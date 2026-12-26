@@ -197,9 +197,14 @@ const between = (a, b, u, shoulder) => {
   return { on: 1, at: point(a.at, b.at), elbow: point(elbowOf(a, shoulder), elbowOf(b, shoulder)), pose: mixPose(a.pose, b.pose, u), turned: turnedBetween(a.turned, b.turned, u) };
 };
 /** The ball as it lies in his arm: middle in units of the body, turn, length */
-export const CRADLED = { at: [84, -668], tilt: 0.2, long: 172 };
+const CRADLED = { at: [84, -668], tilt: 0.2, long: 172 };
 /** Where he stands on the screen: [x, y of the feet, height] */
-export const coachAt = (see) => stand(see, HIM);
+const coachAt = (see) => stand(see, HIM);
+/** The ball in his arm on the screen: its middle and its length. It becomes the bundle in the arm of the mother */
+export function ballOnScreen(t, s) {
+  const [x, y, h] = coachAt(sees(t, coachPlan(s)));
+  return { x: x + (CRADLED.at[0] * h) / 1000, y: y + (CRADLED.at[1] * h) / 1000, long: (CRADLED.long * h) / 1000 };
+}
 
 function whistle(c, x, y, tilt) {
   scaled(c, x, y, 1, (q) => {
@@ -260,7 +265,13 @@ export function coachWorld(ctx, t, s, { him = true } = {}) {
     ballInTheAir(ctx, see, t, p);
     coach(ctx, see, t, p);
   }
-  if (t > p.coaches - 0.12) words(ctx, t, [{ w: 'COACH', t: p.coaches }], 800, 316, { size: 226, color: P.g0 });
+  const leaves = smooth(p.end - 0.56, p.end - 0.3, t);
+  if (t > p.coaches - 0.12 && leaves < 1) {
+    ctx.save();
+    ctx.globalAlpha *= 1 - leaves;
+    words(ctx, t, [{ w: 'COACH', t: p.coaches }], 800, 316, { size: 226, color: P.g0 });
+    ctx.restore();
+  }
 }
 /** 5.30 and 5.31 as one picture */
 export function steamfitter(ctx, t, s) {

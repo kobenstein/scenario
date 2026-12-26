@@ -1,0 +1,311 @@
+// 5.32 to 5.35 · Next door. The football in his arm has become the bundle in the arm of the mother, at the warm corner window of the old clinic, and the floodlight is the lamp of the building site next to it.
+// From below a beam comes up, and on its end sits Kyle. It stops exactly at the height of the window: he took the job next door. The tiny hand waves, he waves back.
+// Then the camera goes straight back. The beam carries him up, storey by storey, he stays the orange dot at the top. After 26 storeys the crane sets the cab on it: it is the tower.
+import { blob, clamp, even, form, glide, H, halo, kf, limb, mix, mixHex, morph, orb, P, rgba, s2, scaled, sh, spline, trace, W, words, xo } from '../../../../bausatz/index.mjs';
+import { hand, mixPose, POSE, wave } from '../../../../bausatz/hands.mjs';
+import { SHOE_SIDE } from '../../../../bausatz/person-parts.mjs';
+import { smooth, timesOf } from './passage.mjs';
+import { CAST } from './people.mjs';
+import { body, LEFT, RIGHT } from './s5_body.mjs';
+import { ballOnScreen } from './s5_coach.mjs';
+import { around, cabOnRopes, craneMast, FLOOR, hourAt, newBuilding, nextEye, nextPlan, oldClinic, STEEL, STOREY, storeysAt, WINDOW } from './s5_newbuilding.mjs';
+import { bank, football, grownFrom, hardHat, softly, tube } from './s5_steel.mjs';
+import { cot, jersey, littleCap, MOM, ringGlow, step } from './s5_teile.mjs';
+import { rolling } from './signs.mjs';
+
+const TURN = 2 * Math.PI;
+const MOTHER = { x: -0.62, z: 0.45, h: 1.78 };
+const HIM = { x: 1.42, h: 1.96 };
+const SEAT = 4 * STOREY; // the upper edge of his beam when it has arrived
+const BEAM = { right: 8.3, high: 0.42, ropes: [2.4, 7], hook: 5.6 };
+const LAMP = { x: 7.49, y: 19.46, z: 11.5, wide: 1.4 }; // where the floodlight of the football field stood on the screen
+
+// ── the bundle ──
+const BALL = () => { const pts = []; const curve = (a, b, c, d) => { for (let i = 0; i < 12; i++) { const u = i / 12; const v = 1 - u; pts.push([0, 1].map((n) => v ** 3 * a[n] + 3 * v * v * u * b[n] + 3 * v * u * u * c[n] + u ** 3 * d[n])); } }; curve([-50, 0], [-36, -30], [-16, -31], [0, -31]); curve([0, -31], [16, -31], [36, -30], [50, 0]); curve([50, 0], [36, 30], [16, 31], [0, 31]); curve([0, 31], [-16, 31], [-36, 30], [-50, 0]); return pts; };
+const CLOTH = [[-122, 4], [-108, -26], [-66, -46], [-8, -58], [44, -62], [88, -54], [104, -26], [110, 8], [100, 36], [52, 56], [-20, 58], [-78, 46], [-114, 28]];
+/** He lies on her forearm, his head in her hand: that is how one holds a football. (0, 0) = the middle, units of the body. share 0..1 = how much the football has become a bundle already, long = the length of the ball, waves 0..1 = his hand is out */
+function bundle(c, share, long, t, { l = 0.9, r = 0.5, waves = 0 } = {}) {
+  const tilt = 0.2;
+  if (share < 1) football(c, 0, 0, long, tilt, { roll: 0.25 + TURN * 2, l: 0.25, r: 1 });
+  if (share <= 0) return;
+  const there = s2(clamp(share * 4));
+  const breath = 1.6 * Math.sin(2.6 * t);
+  const cap = s2(clamp((share - 0.4) / 0.6));
+  c.save();
+  c.rotate(tilt);
+  if (cap > 0) littleCap(c, mix(40, 112, cap), mix(0, -24, cap), 47 * cap, { l, r });
+  if (waves > 0) arm(c, t, waves);
+  c.globalAlpha *= there;
+  const shape = morph(even(BALL().map(([x, y]) => [(x * long) / 100, (y * long) / 100]), 120), even(CLOTH.map(([x, y]) => [x, y < 0 ? y - breath : y]), 120), s2(share));
+  const [base, lit, dark] = [step('#a5552f', '#f6e7c8', share), step('#ffb676', '#fffdf0', share), step('#4f2138', '#cf9a72', share)];
+  form(c, shape, base, sh(-20, 84, 14, 0, dark, 0.95), sh(-120, -50, -30, -10, lit, 0.95 * l), sh(130, -60, 56, -14, step('#ffb676', '#dfe6ff', share), 0.8 * r), (q) => {
+    for (const [at, colour] of [[-46, '#4fae98'], [-34, '#7f9fe0'], [22, '#4fae98'], [34, '#7f9fe0']]) form(q, limb([[at - 20, 70], [at, 6], [at + 24, -70]], [2.7 * share, 2.7 * share, 2.7 * share], 16), colour);
+    form(q, limb(spline([[-116, 26], [-50, 14], [20, -8], [86, -46]], 8), [0.4, 2.4, 0.4], 20), rgba('#cf9a72', 0.75 * share)); // the edge of the cloth
+  });
+  c.restore();
+}
+/** His own small arm, out of the cloth, and her fingers move it */
+const TINY = { ...CAST.child, skin: ['#e3b18a', '#ffe9c6', '#a86f5c'] };
+const waving = (t) => 0.32 * Math.sin(9.5 * t);
+const ARM = { from: [34, -46], long: 68 };
+const handOf = (t, share) => { const a = -Math.PI / 2 + 0.24 + waving(t) * share; return [ARM.from[0] + ARM.long * share * Math.cos(a), ARM.from[1] + ARM.long * share * Math.sin(a), a]; };
+function arm(c, t, share) {
+  const [x, y, a] = handOf(t, share);
+  form(c, limb([[ARM.from[0], ARM.from[1] + 20], [mix(ARM.from[0], x, 0.55), mix(ARM.from[1], y, 0.55)], [mix(ARM.from[0], x, 0.8), mix(ARM.from[1], y, 0.8)]], [17, 15, 13], 16), '#4fae98', sh(ARM.from[0] - 26, 0, ARM.from[0] + 4, 0, '#c9ffe9', 0.8));
+  hand(c, x, y, 40 * share, { side: 'right', look: TINY, pose: POSE.spread, yaw: 10, pitch: 4, roll: (a * 180) / Math.PI + 90, l: 0.9, r: 0.5, shade: 0.5, plain: true });
+}
+
+// ── the room behind the corner window ──
+/** Both panes as one shape. As soon as we stand to the left of the corner one sees only the front one */
+function opening(see) {
+  const { left, sill, top, deep } = WINDOW;
+  const at = (x, y, z) => see([x, y, z]).slice(0, 2);
+  return [at(left, top, 0), at(0, top, 0), ...(see.at[0] > 0.02 ? [at(0, top, deep), at(0, sill, deep)] : []), at(0, sill, 0), at(left, sill, 0)];
+}
+const motherAt = (see) => { const [x, y, k] = see([MOTHER.x, FLOOR, MOTHER.z]); return [x, y, MOTHER.h * k]; };
+const IN_ARM = [84, -668];
+function mother(ctx, see, t, p, share, long) {
+  const at = motherAt(see);
+  const sees = smooth(p.job + 0.1, p.next, t); // she looks up when he comes
+  const waves = smooth(p.door + 0.25, p.close + 0.1, t);
+  const rocks = Math.sin(1.7 * t);
+  const units = (draw) => scaled(ctx, at[0], at[1], at[2] / 1000, draw);
+  const [mx, my] = [IN_ARM[0] + 3 * rocks, IN_ARM[1] + 2 * Math.cos(1.7 * t)];
+  const [hx, hy] = handOf(t, 1);
+  const [tx, ty] = [mx + hx * Math.cos(0.2) - hy * Math.sin(0.2), my + hx * Math.sin(0.2) + hy * Math.cos(0.2)];
+  const she = { t, look: MOM, hair: 'bun', angle: RIGHT, lean: 0.03 * rocks, tip: mix(-0.24, 0.02, sees), l: 1, r: 0.45, shade: 0.75, sun: [-0.8, -0.55], shine: 1, rim: 0.2, size: 106 };
+  const far = { at: [mix(150, tx - 6, waves), mix(-640, ty + 30, waves)], bend: -1, pose: mixPose(POSE.rest, POSE.pinch3, waves), turned: { yaw: mix(20, 14, waves), pitch: 4, roll: mix(84, 40, waves) } };
+  const near = { at: [178 + 3 * rocks, -592], elbow: [-52, -594], pose: mixPose(POSE.rest, POSE.bowl, 0.6), turned: { yaw: 150, pitch: 6, roll: 74 } };
+  body(ctx, ...at, { ...she, legs: false, left: far, right: { hidden: true } });
+  units((c) => { c.translate(mx, my); bundle(c, share, long, t, { waves }); });
+  body(ctx, ...at, { ...she, parts: 'arms', left: { hidden: true }, right: near });
+}
+function room(ctx, see, t, p, share, long) {
+  const shape = opening(see);
+  const [, , k] = see([0, FLOOR, 0]);
+  ctx.save();
+  ctx.beginPath();
+  trace(ctx, shape);
+  ctx.clip();
+  const [lx, ly, lk] = see([-2.5, FLOOR + 1.96, 4]);
+  const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, 3.6 * lk);
+  for (const [at, colour] of [[0, '#ffe3a6'], [0.2, '#ffc97e'], [0.5, '#f0a060'], [0.8, '#cf7550'], [1, '#a0524e']]) g.addColorStop(at, colour);
+  ctx.fillStyle = g;
+  ctx.fillRect(-80, -80, W + 160, H + 160);
+  if (k > 26) {
+    const wall = (x0, x1, y0, y1) => [[x0, y1], [x1, y1], [x1, y0], [x0, y0]].map(([x, y]) => see([x, FLOOR + y, 4.1]).slice(0, 2));
+    form(ctx, wall(-6, 0, 0, 0.98), '#b5624e', sh(lx, ly, lx + 2.6 * lk, ly + 0.8 * lk, '#ffb468', 0.8), sh(0, see([0, FLOOR, 4])[1], 0, see([0, FLOOR + 0.9, 4])[1], '#7c3a52', 0.7));
+    form(ctx, wall(-6, 0, 0.98, 1.05), '#ffd59a');
+    form(ctx, (c) => c.arc(lx, ly, 0.13 * lk, 0, TURN), '#fffdf0');
+    halo(ctx, lx, ly, 1.5 * lk, '#ffd98e', 0.95, { flat: 0.2, grain: 0.2 });
+    const [cx, cy, ck] = see([-2.05, FLOOR + 0.98, 2.4]);
+    cot(ctx, cx, cy, (1.02 * ck) / 250, { t, bundle: 0, l: 0.6, r: 0.4, top: 1 });
+    mother(ctx, see, t, p, share, long);
+    // the tiny jersey hangs in the window
+    const [jx, jy, jk] = see([-1.0, WINDOW.top - 0.13, 0.12]);
+    const [, up] = see([-1.0, WINDOW.top, 0.12]);
+    form(ctx, limb([[jx - 0.045 * jk, jy], [jx, up], [jx + 0.045 * jk, jy]], [0.004 * jk, 0.004 * jk, 0.004 * jk], 12), '#5a3040');
+    jersey(ctx, jx, jy, 0.215 * jk, { back: true, l: 0.5, r: 0.7, top: 0.3, tilt: 0.05 * Math.sin(1.3 * t), sway: 0.4 * Math.sin(1.3 * t - 0.5) });
+    // what is mirrored in the glass
+    const [gx, gy] = see([-1.25, WINDOW.top, 0]);
+    form(ctx, (c) => { for (const [x, w] of [[0.78, 0.13], [0.98, 0.05]]) { c.moveTo(gx + x * k, gy - 10); c.lineTo(gx + (x + w) * k, gy - 10); c.lineTo(gx + (x + w - 0.62) * k, gy + 1.3 * k); c.lineTo(gx + (x - 0.62) * k, gy + 1.3 * k); c.closePath(); } }, null, sh(0, gy, 0, gy + 1.0 * k, '#fff6df', 0.4));
+  } else { // from far away: she is a dark spot in the light
+    const [x, y, hk] = see([MOTHER.x, FLOOR, 0.45]);
+    form(ctx, limb([[x, y - 0.6 * hk], [x, y - 1.3 * hk]], [0.2 * hk, 0.17 * hk], 8), MOM.coat[0]);
+    form(ctx, (c) => c.arc(x + 0.02 * hk, y - 1.62 * hk, 0.12 * hk, 0, TURN), MOM.hair);
+  }
+  ctx.restore();
+}
+/** Frame, sill and the post at the corner */
+function frame(ctx, see, h) {
+  const { left, sill, top, deep } = WINDOW;
+  const at = (x, y, z = 0) => see([x, y, z]).slice(0, 2);
+  const [, , k] = see([0, FLOOR, 0]);
+  const bar = (x0, x1, y0, y1) => [at(x0, y1), at(x1, y1), at(x1, y0), at(x0, y0)];
+  const tones = ['#39429e', '#ffcf8e', '#1b2168'];
+  if (see.at[0] > 0.02) {
+    form(ctx, [at(0, top + 0.06), at(0, top + 0.06, deep + 0.06), at(0, top, deep + 0.06), at(0, top)], tones[0]);
+    form(ctx, [at(0, sill, 0), at(0, sill, deep + 0.06), at(0, sill - 0.09, deep + 0.06), at(0, sill - 0.09)], tones[0], sh(0, at(0, sill)[1] - 4, 0, at(0, sill - 0.09)[1], tones[1], 0.7));
+    form(ctx, [at(0, top, deep), at(0, top, deep + 0.07), at(0, sill, deep + 0.07), at(0, sill, deep)], tones[0]);
+  }
+  form(ctx, bar(left - 0.07, 0.03, top, top + 0.07), tones[0], sh(0, at(0, top)[1] + 3, 0, at(0, top + 0.05)[1], tones[1], 0.55));
+  form(ctx, bar(left - 0.07, left, sill, top), tones[0], sh(at(left, 0)[0] + 3, 0, at(left - 0.05, 0)[0], 0, tones[1], 0.6));
+  form(ctx, bar(-0.035, 0.035, sill, top), tones[0], sh(at(-0.045, 0)[0], 0, at(0.01, 0)[0], 0, tones[1], 0.8), sh(at(0.045, 0)[0], 0, at(0, 0)[0], 0, tones[2], 0.6));
+  form(ctx, bar(left - 0.13, 0.07, sill - 0.1, sill), tones[0], sh(0, at(0, sill)[1] - 0.02 * k, 0, at(0, sill - 0.07)[1], tones[1], 0.95), sh(0, at(0, sill - 0.12)[1], 0, at(0, sill - 0.04)[1], tones[2], 0.7));
+  if (k > 24) return;
+  const [x, y] = at(0.5 * left, 0.5 * (sill + top)); // from far away the light around it
+  halo(ctx, x, y, 26 + 2.2 * k, '#ffb45a', mix(0.55, 1, h.dusk), { flat: 0.2, grain: 0 });
+}
+
+// ── Kyle on his beam ──
+/** The upper edge of his beam: it comes from below, stops at the window, and later goes up with the building */
+const seatAt = (t, p) => {
+  const after = Math.max(0, t - p.next - 0.06);
+  return SEAT + glide(t, [[p.job - 0.55, -2.9], [p.next - 0.2, -0.16], [p.next + 0.06, 0]]) + 0.035 * Math.exp(-6 * after) * Math.sin(17 * after) + STOREY * (Math.max(4, storeysAt(t, p)) - 4);
+};
+/** Both legs hang over the end of the beam. He looks to the left */
+function hanging(c, look, t) {
+  for (const far of [true, false]) {
+    const swing = 0.09 * Math.sin(2.1 * t + (far ? 1.9 : 0)) + (far ? 0.12 : -0.02);
+    const [hip, knee] = [[far ? 0 : 6, far ? -506 : -496], [far ? -246 : -232, far ? -506 : -494]];
+    const a = Math.PI / 2 + 0.08 + swing;
+    const ankle = [knee[0] + 214 * Math.cos(a), knee[1] + 214 * Math.sin(a)];
+    const [base, lit, dark] = look.legs;
+    const tone = far ? mixHex(base, dark, 0.65) : base;
+    scaled(c, ankle[0] + 26 * Math.cos(a), ankle[1] + 26 * Math.sin(a), 1, (q) => { q.translate(0, 14); form(q, (z) => blob(z, SHOE_SIDE.map(([x, y, corner]) => [-x, y - 4, corner])), '#7a4a3a', sh(-60, -30, -10, -20, '#ffcf9a', far ? 0.3 : 0.8), sh(10, 8, 0, -30, '#33193a', 0.7)); }, a - Math.PI / 2 - 0.16);
+    form(c, limb([knee, [mix(knee[0], ankle[0], 0.5) + 5, mix(knee[1], ankle[1], 0.5)], ankle], [49, 42, 33], 30), tone, sh(knee[0] - 62, 0, knee[0] - 14, 0, lit, far ? 0.35 : 0.8), sh(knee[0] + 60, 0, knee[0] + 8, 0, dark, 0.8));
+    form(c, limb([hip, [mix(hip[0], knee[0], 0.5), mix(hip[1], knee[1], 0.5) - 5], knee], [66, 58, 50], 30), tone, sh(0, hip[1] - 72, 0, hip[1] - 24, lit, far ? 0.2 : 0.55), sh(0, hip[1] + 66, 0, hip[1] + 6, dark, 0.85));
+  }
+}
+const STRAP = ['#2f9fc4', '#d4f6ff', '#12507c'];
+function harness(c) {
+  const strap = (points, r = 9) => form(c, limb(points, points.map(() => r), 24), STRAP[0], sh(-90, 0, -10, 0, STRAP[1], 0.7), sh(90, 0, 20, 0, STRAP[2], 0.6));
+  strap([[-20, -806], [-6, -720], [4, -640], [6, -566]]);
+  strap([[-64, -574], [0, -562], [64, -574]], 10);
+  form(c, (q) => { q.arc(58, -704, 12, 0, TURN); q.arc(58, -704, 6.5, 0, TURN, true); }, '#dfe6ff', sh(76, -704, 54, -704, '#7f88cc', 0.8));
+  strap([[-8, -724], [34, -716], [58, -704]], 6);
+}
+function rider(ctx, see, t, p, h) {
+  const seat = seatAt(t, p);
+  const at = (x, y, z = 0) => see([x, y, z]);
+  const [, top, k] = at(0, seat);
+  const [x0, , ] = at(STEEL.left, seat);
+  if (top - 1.1 * k > H + 60) return;
+  const close = k > 34;
+  const x1 = Math.min(at(BEAM.right, seat)[0], W + 80);
+  const swings = 0.012 * Math.sin(2.2 * t) * (1 - smooth(p.next, p.next + 0.4, t));
+  // the two ropes and the hook
+  const hook = at(4.7, seat + BEAM.hook);
+  form(ctx, (c) => { for (const x of BEAM.ropes) { const [rx, ry] = at(x, seat); const w = Math.max(0.7, 0.012 * k); c.moveTo(rx - w, ry); c.lineTo(hook[0] - w, hook[1]); c.lineTo(hook[0] + w, hook[1]); c.lineTo(rx + w, ry); c.closePath(); } c.rect(hook[0] - Math.max(0.7, 0.016 * k), -80, Math.max(1.4, 0.032 * k), Math.max(0, hook[1] + 80)); }, close ? '#8f97dc' : '#5a62b4');
+  const place = (() => { const [x, y] = at(HIM.x, seat); return [x, y + 0.432 * HIM.h * k, HIM.h * k]; })();
+  if (!close) { // the orange dot, a little larger than he would be
+    const [x, y] = at(HIM.x, seat);
+    const d = k * mix(1, 1.9, smooth(34, 9, k));
+    form(ctx, limb([[x, y - 0.1 * d], [x - 0.44 * d, y - 0.1 * d], [x - 0.45 * d, y + 0.42 * d]], [0.12 * d, 0.11 * d, 0.08 * d], 14), '#1d2560');
+    form(ctx, limb([[x, y - 0.06 * d], [x - 0.02 * d, y - 0.6 * d]], [0.2 * d, 0.18 * d], 10), '#ff7d1f');
+    form(ctx, (c) => c.arc(x - 0.04 * d, y - 0.86 * d, 0.15 * d, 0, TURN), '#fff4e4');
+    halo(ctx, x, y - 0.4 * d, 10 + 1.4 * d, '#ff9a4a', 0.6, { flat: 0.2, grain: 0 });
+  }
+  // the beam itself
+  const low = top + BEAM.high * k;
+  form(ctx, [[x0, top], [x1, top], [x1, low], [x0, low]], '#4c54ac', sh(0, low + 4, 0, mix(low, top, 0.7), '#20266e', 0.85), sh(x0 - 4, 0, x0 + 0.5 * k, 0, '#ffb878', 0.75 * h.dusk));
+  if (close) {
+    form(ctx, (c) => { c.rect(x0 - 0.012 * k, top, x1 - x0, 0.052 * k); c.rect(x0 - 0.012 * k, low - 0.052 * k, x1 - x0, 0.052 * k); }, '#8a92e0', sh(x0 - 0.02 * k, 0, x0 + 0.9 * k, 0, '#ffd9a4', 0.9), sh(x1, 0, x0 + 0.9 * k, 0, '#e8edff', 0.7));
+    form(ctx, (c) => { for (const [bx, by] of [[0.16, 0.16], [0.16, 0.27], [0.27, 0.16], [0.27, 0.27]]) { c.moveTo(x0 + bx * k + 0.017 * k, top + by * k); c.arc(x0 + bx * k, top + by * k, 0.017 * k, 0, TURN); } }, '#171c58');
+    // his line runs up to the column
+    const link = [place[0] + (58 * place[2]) / 1000, place[1] - (704 * place[2]) / 1000];
+    const [ax, ay] = at(STEEL.first - 0.12, seat + 1.72);
+    form(ctx, limb(spline([link, [mix(link[0], ax, 0.45), Math.max(link[1], ay) + 0.16 * k], [ax, ay]], 14), [2.4, 2.4], 40), '#f4c25a', sh(0, link[1] - 20, 0, link[1] + 60, '#fff3c8', 0.6));
+    const greets = smooth(p.close - 0.12, p.close + 0.26, t);
+    const w = wave(t, { from: p.close + 0.1, to: p.goes + 1.6, speed: 2, wide: 19 });
+    const he = { t, look: CAST.kyle, short: 1, angle: LEFT, lean: 0.05, tip: 0.05 * greets, l: 1, r: 0.8, shade: 0.8, sun: [-0.85, -0.35], shine: 1, rim: 0.2, wide: [55, 51, 34], size: 126, legs: false, hat: (c) => { c.scale(-1, 1); hardHat(c, { l: 1, r: 1 }); } };
+    const right = { on: greets, at: [-176, -930], bend: 1, free: 1, pose: w.pose, turned: { yaw: 44, pitch: 4, roll: -8 + w.roll } };
+    const left = { at: [58, -452], elbow: [86, -612], pose: mixPose(POSE.rest, POSE.hook, 0.35), turned: { yaw: 178, pitch: 6, roll: 186 } };
+    ctx.save();
+    ctx.translate(place[0], place[1]);
+    ctx.rotate(swings);
+    ctx.translate(-place[0], -place[1]);
+    body(ctx, ...place, { ...he, parts: 'arms', right, left: { hidden: true } });
+    scaled(ctx, place[0], place[1], place[2] / 1000, (c) => hanging(c, CAST.kyle, t));
+    body(ctx, ...place, { ...he, parts: 'body' });
+    scaled(ctx, place[0], place[1], place[2] / 1000, harness);
+    body(ctx, ...place, { ...he, parts: 'arms', left, right: { hidden: true } });
+    ctx.restore();
+  }
+}
+/** The lamp of the site stands on the floor behind him. In front of the football field it was the same one */
+function workLamp(ctx, see, h) {
+  const [x, y, k] = see([LAMP.x, LAMP.y, LAMP.z]);
+  const [, foot] = see([LAMP.x, SEAT, LAMP.z]);
+  const on = 1 - smooth(0.2, 0.7, 1 - h.night);
+  if (k < 8) return;
+  const [left, edge] = see([1.6, SEAT, 2.2]);
+  const deck = [see([1.5, SEAT, 13]), see([STEEL.right, SEAT, 13]), see([STEEL.right, SEAT, 2.2]), see([1.5, SEAT, 2.2])].map((point) => point.slice(0, 2));
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  form(ctx, deck, null, sh(x, foot - 0.4 * k, x - 5.4 * k, foot, '#ffe9c4', 0.75 * on, 1.6)); // the light lies on the floor
+  form(ctx, [[x - 0.66 * k, y + 0.1 * k], [mix(left, x, 0.12), mix(foot, edge, 0.8)], [mix(left, x, 0.3), edge], [x + 2.2 * k, edge], [x + 0.66 * k, y + 0.1 * k]], null, sh(x, y - 0.2 * k, x - 1.6 * k, edge + 0.2 * k, '#ffe9b8', 0.5 * on, 1.5));
+  ctx.restore();
+  tube(ctx, [x, foot], [x, y], 0.05 * k, { tones: ['#6a5fb0', '#ffd0a0', '#2b2768', null] });
+  bank(ctx, x, y + 0.04 * k, LAMP.wide * k, on, {});
+}
+
+// ── type ──
+function writing(ctx, see, t, p) {
+  const leaves = smooth(p.goes - 0.2, p.goes + 0.04, t);
+  if (leaves < 1) {
+    ctx.save();
+    ctx.globalAlpha *= 1 - leaves;
+    if (t > p.next - 0.12) words(ctx, t, [{ w: 'NEXT', t: p.next }], 86, 226, { size: 226, color: P.g0 });
+    if (t > p.door - 0.12) words(ctx, t, [{ w: 'DOOR', t: p.door }], 1052, 226, { size: 226, color: P.g0 });
+    ctx.restore();
+  }
+  const gone = smooth(p.count - 0.32, p.count - 0.06, t);
+  if (t > p.hospitals - 0.12 && gone < 1) {
+    ctx.save();
+    ctx.globalAlpha *= 1 - gone;
+    words(ctx, t, [{ w: 'THE', t: p.hospitals - 0.04 }, { w: 'HOSPITAL\'S', t: p.hospitals }], 92, 206, { size: 96, color: P.g1 });
+    words(ctx, t, [{ w: 'NEW', t: p.fresh }, { w: 'BUILDING', t: p.building }], 86, 352, { size: 146, color: P.g0 });
+    ctx.restore();
+  }
+  // the number stands on the upper edge of the steel and climbs with it
+  const off = smooth(p.end - 0.42, p.end - 0.14, t);
+  const on = smooth(p.count - 0.08, p.count + 0.16, t);
+  if (on <= 0 || off >= 1) return;
+  const [x, y] = see([STEEL.left, storeysAt(t, p) * STOREY, 0]);
+  ctx.save();
+  ctx.globalAlpha *= 1 - off;
+  form(ctx, (c) => c.rect(x - 40 - 520 * on, y - 3, 520 * on, 6), P.g1);
+  ctx.save();
+  ctx.globalAlpha *= on;
+  rolling(ctx, storeysAt(t, p), x - 400, y - 26, { size: 300, color: P.g0 });
+  ctx.restore();
+  if (t > p.stories - 0.12) words(ctx, t, [{ w: 'STORIES', t: p.stories }], x - 72, y + 116, { size: 118, color: P.g1, align: 'right' });
+  ctx.restore();
+}
+
+// ── the picture ──
+/** share 0..1 = how much the football has become the bundle, long = the length of the ball in units of her body */
+export function nextWorld(ctx, t, s, { share = 1, long = 200 } = {}) {
+  const p = nextPlan(s);
+  const see = nextEye(t, p);
+  const h = hourAt(t, p);
+  const [, line] = see([0, see.at[1], 9]);
+  around(ctx, see, t, p, h, line);
+  craneMast(ctx, see, h);
+  cabOnRopes(ctx, see, t, p, h); // from down here the last floor hides its foot
+  newBuilding(ctx, see, t, p, h, { front: t > p.next + 0.1 });
+  workLamp(ctx, see, h);
+  oldClinic(ctx, see, h);
+  room(ctx, see, t, p, share, long);
+  frame(ctx, see, h);
+  rider(ctx, see, t, p, h);
+  writing(ctx, see, t, p);
+}
+export const nextdoor = (ctx, t, s) => nextWorld(ctx, t, s);
+
+// ── 5.31 → 5.32: the football in his arm is the bundle in the arm of the mother, and the floodlight stays where it is. Out of both of them the new picture grows ──
+const twoLights = (...lights) => (m) => softly(m, (q, u) => { q.beginPath(); for (const [x, y, r, soft] of lights) { const reach = r + soft * u; if (reach > 0) { q.moveTo(x + reach, y); q.arc(x, y, reach, 0, TURN); } } q.fill(); });
+export const ballIsABundle = {
+  k: 'fn', lead: 0.45, dur: 1.04,
+  fn(ctx, u, before, after, t, s) {
+    if (u === 0) return before(ctx);
+    if (u >= 1) return after(ctx);
+    const own = timesOf(s, '5.32', '5.36');
+    const ball = ballOnScreen(t, timesOf(s, '5.30', '5.32'));
+    const see = nextEye(t, nextPlan(own));
+    const her = motherAt(see);
+    const goes = 1 - s2(clamp((u - 0.1) / 0.7));
+    const unit = her[2] / 1000;
+    const [dx, dy] = [(ball.x - her[0] - IN_ARM[0] * unit) * goes, (ball.y - her[1] - IN_ARM[1] * unit) * goes];
+    const [lx, ly] = see([LAMP.x, LAMP.y, LAMP.z]);
+    const one = 1240 * clamp((u - 0.02) / 0.98) ** 1.7;
+    const two = 1240 * clamp((u - 0.14) / 0.86) ** 1.7;
+    const soft = (r) => Math.min(1.6 * r, 60 + 0.24 * r);
+    before(ctx);
+    grownFrom(ctx, 'next door', (c) => { c.translate(dx, dy); nextWorld(c, t, own, { share: smooth(0.16, 0.66, u), long: ball.long / unit }); }, twoLights([ball.x, ball.y, one, soft(one)], [lx + dx, ly + dy, two, soft(two)]));
+    ringGlow(ctx, ball.x, ball.y, one + 0.4 * soft(one), 20 + 0.6 * soft(one), '#ffc27a', 0.5 * Math.sin(Math.PI * clamp(1.1 * u)) * smooth(0, 0.1, u));
+    ringGlow(ctx, lx + dx, ly + dy, two + 0.4 * soft(two), 20 + 0.6 * soft(two), '#fff2cf', 0.4 * Math.sin(Math.PI * clamp(1.1 * (u - 0.12))) * smooth(0.14, 0.26, u));
+    return undefined;
+  },
+};

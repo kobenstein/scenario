@@ -71,7 +71,7 @@ export function steamEye(t, p) {
 const liftAt = (t, p) => 96 * smooth(p.pipes + 0.1, p.sites + 0.16, t) + 82 * smooth(p.sites + 0.16, p.side - 0.12, t);
 /** 0 = morning, 1 = dusk: the time runs while he looks up at his pipe */
 const duskAt = (t, p) => smooth(p.sites + 0.42, p.side + 0.02, t);
-const tone = (morning, evening, dusk) => (dusk <= 0 ? morning : dusk >= 1 ? evening : mixHex(morning, evening, Math.round(dusk * 24) / 24));
+export const tone = (morning, evening, dusk) => (dusk <= 0 ? morning : dusk >= 1 ? evening : mixHex(morning, evening, Math.round(dusk * 24) / 24));
 /** Where the pipe stands on the screen: { x, top, foot, r }. From here on it is the mast of a floodlight */
 export function pipeOnScreen(t, p) {
   const see = steamEye(t, p);
@@ -99,18 +99,26 @@ export function warmAir(ctx, x, y, r, colour, a, line, below = false) {
   if (below) ctx.fillRect(-BESIDE, line, W + 2 * BESIDE, H + 120 - line);
   else ctx.fillRect(-BESIDE, -300, W + 2 * BESIDE, line + 302);
 }
-const clouds = () => once('clouds over the building site', () => {
-  const random = prng(5300);
-  return Array.from({ length: 9 }, () => { const wide = mix(190, 520, random()); return { x: random() * 2300 - 190, y: LINE - 190 - 560 * random(), wide, high: wide * mix(0.05, 0.09, random()), speed: mix(6, 16, random()) }; });
+/** Some clouds, their height counted from the horizon: [{ x, y, wide, high, speed }] */
+export const someClouds = (name, seed, count, [low, high]) => once(`clouds: ${name}`, () => {
+  const random = prng(seed);
+  return Array.from({ length: count }, () => { const wide = mix(190, 520, random()); return { x: random() * 2300 - 190, y: -low - (high - low) * random(), wide, high: wide * mix(0.05, 0.09, random()), speed: mix(6, 16, random()) }; });
 });
+/** line = the horizon, gone = seconds they have been on their way. Whoever leaves the picture on the right comes in again on the left */
+export function drawClouds(ctx, list, line, gone, dusk) {
+  for (const one of list) {
+    const round = W + 2 * one.wide + 200;
+    const cx = ((((one.x + one.speed * gone + one.wide + 100) % round) + round) % round) - one.wide - 100;
+    const y = line + one.y;
+    if (y > line || y < -2 * one.high) continue;
+    form(ctx, (c) => { c.moveTo(cx - one.wide, y); c.quadraticCurveTo(cx - 0.3 * one.wide, y - 2.1 * one.high, cx + one.wide, y - 0.2 * one.high); c.quadraticCurveTo(cx + 0.1 * one.wide, y + 1.4 * one.high, cx - one.wide, y); }, tone('#dfe4fb', '#8a5aa4', dusk), sh(0, y - 1.6 * one.high, 0, y + 0.4 * one.high, tone('#ffffff', '#5a489c', dusk), 0.85), sh(0, y + 1.2 * one.high, 0, y - 0.2 * one.high, tone('#ffe9c6', '#ff9f86', dusk), 0.85));
+  }
+}
 function sky(ctx, t, dusk) {
   openSky(ctx, LINE, dusk);
   const [x, y] = [SUN[0], SUN[1] + 250 * dusk];
   warmAir(ctx, x, Math.min(y, LINE - 30), 900, tone('#ffd796', '#ff9a5e', dusk), 0.96, LINE);
-  for (const one of clouds()) {
-    const cx = one.x + one.speed * (t - 890);
-    form(ctx, (c) => { c.moveTo(cx - one.wide, one.y); c.quadraticCurveTo(cx - 0.3 * one.wide, one.y - 2.1 * one.high, cx + one.wide, one.y - 0.2 * one.high); c.quadraticCurveTo(cx + 0.1 * one.wide, one.y + 1.4 * one.high, cx - one.wide, one.y); }, tone('#dfe4fb', '#8a5aa4', dusk), sh(0, one.y - 1.6 * one.high, 0, one.y + 0.4 * one.high, tone('#ffffff', '#5a489c', dusk), 0.85), sh(0, one.y + 1.2 * one.high, 0, one.y - 0.2 * one.high, tone('#ffe9c6', '#ff9f86', dusk), 0.85));
-  }
+  drawClouds(ctx, someClouds('over the building site', 5300, 9, [190, 750]), LINE, t - 890, dusk);
   if (y < LINE + 60) form(ctx, circlePts(x, y, 58, 70), tone('#fffbe8', '#ffd49a', dusk));
   halo(ctx, x, Math.min(y, LINE + 40), 230, tone('#fff6cf', '#ffb070', dusk), 0.95, { flat: 0.25, grain: 0 });
 }
@@ -143,7 +151,7 @@ function frame(ctx, see, { from, bays, size, floors, braces = [], up = 0.45, thi
   }
 }
 /** Somebody far away on the steel: [x, y] = the feet on the screen, k = px per metre, busy = seconds, arm = where the hand is, in metres from the shoulder */
-function mate(ctx, [x, y], k, colour, helmet, [ax, ay], legs = 0) {
+export function mate(ctx, [x, y], k, colour, helmet, [ax, ay], legs = 0) {
   const at = (px, py) => [x + px * k, y - py * k];
   form(ctx, (c) => {
     for (const line of [limb([at(-0.12 - legs, 0), at(-0.07, 0.5), at(-0.05, 0.95)], [0.09 * k, 0.1 * k, 0.12 * k], 8), limb([at(0.12 + legs, 0), at(0.09, 0.5), at(0.05, 0.95)], [0.09 * k, 0.1 * k, 0.12 * k], 8), limb([at(0, 0.9), at(0.01, 1.4)], [0.17 * k, 0.21 * k], 8), limb([at(0.06, 1.42), at(0.06 + 0.5 * ax, 1.42 + 0.5 * ay - 0.12), at(0.06 + ax, 1.42 + ay)], [0.09 * k, 0.08 * k, 0.07 * k], 8), circlePts(...at(0.02, 1.68), 0.13 * k, 16)]) { c.moveTo(...line[0]); for (const point of line) c.lineTo(...point); c.closePath(); }

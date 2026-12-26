@@ -9,6 +9,7 @@ import { eggIsAWindow, hardest } from '../lib/s5_hardest.mjs';
 import { dad, jerseyOpens } from '../lib/s5_jersey.mjs';
 import { backOntoTheRunway, landing, underTheBelly } from '../lib/s5_landing.mjs';
 import { legs } from '../lib/s5_legs.mjs';
+import { ballIsABundle, nextdoor } from '../lib/s5_nextdoor.mjs';
 import { bundleIsPipes, endsAreWindows, pipes, throughHisWindow, windows } from '../lib/s5_pipes.mjs';
 import { strokeIsAPipe } from '../lib/s5_steam.mjs';
 import { ampouleFliesOff, valves } from '../lib/s5_valves.mjs';
@@ -30,5 +31,6 @@ export default () => [
   { id: '5.17', draw: cab, out: glassOpens },
   { id: '5.23', pre: 0.76, draw: yes, fromClip: paneCloses, out: lampIsMedicine },
   { id: '5.25', draw: walk, out: strokeIsAPipe },
-  { id: '5.30', draw: steamfitter },
+  { id: '5.30', draw: steamfitter, out: ballIsABundle },
+  { id: '5.32', draw: nextdoor },
 ];
