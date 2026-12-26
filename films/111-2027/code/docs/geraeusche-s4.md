@@ -57,10 +57,10 @@ Orte: Heckengarten = Wind über Laub, oben weit, unten still. Tokio = große lee
 | 4.15 · the | -0.29 | 10:41.30 | Ein Holzpfosten mit einer Sense zieht vorbei, danach steht reifer Mais: Blätter rauschen | rechts nach links | 1,1 |
 | 4.15 · doctor | -0.45 | 10:42.40 | Ein Telefonmast zieht vorbei, der Draht singt | rechts nach links, oben | 0,4 |
 | 4.15 · doctor | +0.05 | 10:42.90 | Zimmer am Abend: die Lampe summt, das Telefon klingelt nicht. Diese Stille ist der Witz | Mitte rechts | 1,5 |
-| 4.16 · for | -0.33 | 10:45.00 | Der letzte Mast zieht vorbei, danach ist der Raum riesig offen: Flugfeld am Abend | rechts nach links | 0,4 |
+| 4.16 · for | -0.33 | 10:45.00 | Der letzte Mast zieht vorbei, danach ist der Raum riesig offen: Abendhimmel über weitem Land, neun Flugzeuge hängen darin | rechts nach links | 0,4 |
 | 4.16 · first * | +0.00 | 10:45.50 | Neun Paar Landelichter gehen an, eines nach dem anderen: neun weiche, schwere Schalter, darunter kommen neun Triebwerke im Leerlauf dazu, ganz tief | Mitte hinten, von fern nach nah | 1,4 |
 | 4.16 · waiting | +0.04 | 10:47.50 | Sechs Leute setzen sich einer nach dem anderen auf: Fell, Leinen, Wolle, Holzbank | vorn, links nach rechts | 1,2 |
-| 4.16 · us | -0.11 | 10:48.10 | Neun Flugzeuge verneigen sich, tief federn die Bugräder ein und wieder aus | Mitte hinten | 1,2 |
+| 4.16 · us | -0.11 | 10:48.10 | Neun Flugzeuge verneigen sich in der Luft: die Triebwerke geben einmal weich nach und kommen wieder, ein tiefes Ausatmen | Mitte hinten | 1,2 |
 | 4.17 · Because * | -0.50 | 10:48.87 | Aus dem Triebwerk werden zweihundert Scheiben: ein metallisches Rasseln, das von rechts nach links über das ganze Bild läuft und in ein vielstimmiges Schnurren übergeht | rechts nach links, überall | 1,1 |
 | 4.17 · Because | +0.06 | 10:49.43 | Ein goldenes Schild kommt an zwei Ketten herunter: Kettenglieder, weicher Halt, es pendelt | rechts oben | 0,65 |
 | 4.17 · department | +0.00 | 10:50.56 | Sechs Scheiben probieren die Stelle: jede rollt herein (10:50.56, 10:51.23, 10:51.89, 10:52.56, 10:53.22, 10:53.89), wackelt kurz im Loch, kippt nach hinten hinaus und scheppert 1,17 s später tief unten | links der Mitte | 4,5 |
