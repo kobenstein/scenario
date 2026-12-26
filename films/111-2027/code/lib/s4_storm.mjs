@@ -1,7 +1,7 @@
 // 4.50 · What does it look like when one of those years finally lands? We look up along the cone of light over the switch, and it comes out of heavy clouds, in the rain. The one glow becomes two, they sink out of the clouds, and a huge plane comes straight at us. Its beams graze the tower.
 // 4.51 · We fly on to the tower. A light goes on in its cabin, and on the frosted glass stand three shadows (s4_shadows.mjs).
 // In metres: the tower (s1_tower.mjs, the same as in 1.40) stands at [0, 0, 0]. We start beside the runway, 175 m away from it.
-import { art, circlePts, clamp, form, glide, H, halo, lin, mix, prng, rgba, s2, sh, W } from '../../../../bausatz/index.mjs';
+import { art, circlePts, clamp, form, glide, H, halo, lin, mix, mixHex, orb, prng, rgba, s2, sh, W } from '../../../../bausatz/index.mjs';
 import { eye, place } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { plane } from './plane.mjs';
@@ -47,28 +47,17 @@ const ROWS = [
   { y: -190, size: 330, count: 5, drift: 27, tone: '#0f123c', lit: '#2b2f78', shade: '#080a29' },
 ];
 const STRIP = { over: 330, under: 2.1 }; // px above the line, and how many sizes below it
-/** A heap that hangs down, as a shape: its round crowns from left to right, above them everything up to the upper edge of the strip. less = px that it is smaller: what is left over is its bright edge */
-function hanging(crowns, less = 0) {
-  const [first, last] = [crowns[0][0] - crowns[0][2], crowns[6][0] + crowns[6][2]];
-  const thin = 0.4 * less;
-  const line = Array.from({ length: 361 }, (_, i) => {
-    const x = mix(first, last, i / 360);
-    const next = clamp(crowns.filter(([cx]) => cx <= x).length, 1, 6);
-    const [a, b] = [crowns[next - 1], crowns[next]];
-    let y = mix(a[1], b[1], clamp((x - a[0]) / (b[0] - a[0]))) - less; // never higher than the line through the middles
-    for (const [n, [cx, cy, r]] of crowns.entries()) {
-      const [round, off] = [r - thin, x - cx + (n === 0 ? thin : n === 6 ? -thin : 0)]; // at its two ends the bright edge gets thin
-      if (Math.abs(off) < round) y = Math.max(y, cy - 0.6 * less + Math.sqrt(round * round - off * off));
-    }
-    return [x, y];
-  });
-  return [[first, 0], ...line, [last, 0]];
+/** A lobe of cloud that hangs down [x, y, radius]: its belly catches the light, upwards it breaks up in grain, so that no ball is to be seen. rim 0..1 = how bright its lower edge is */
+function lobe(c, [x, y, r], [edge, body, above], rim) {
+  const thin = Math.min(0.05 * r, 8);
+  form(c, circlePts(x, y, r, 72), null, sh(x, y + 0.75 * r, x, y + 0.1 * r, mixHex(body, edge, rim), 1));
+  form(c, circlePts(x, y - thin, r - 0.2 * thin, 72), null, sh(x, y + 0.1 * r, x, y - 0.8 * r, above, 1), orb(x, y + 0.8 * r, 1.36 * r, body, 1, 0.9));
 }
-/** One row. warm = the same heaps with a lamp behind them: their edges burn */
+/** One row of heaps. Every heap has seven big lobes, and small ones hang on them. warm = the same heaps with a lamp behind them: they burn */
 const heaps = (n, warm) => {
   const { size, count, tone, lit, shade } = ROWS[n];
   return art(`ceiling ${n} ${warm}`, LONG, STRIP.over + STRIP.under * size, (c) => {
-    const random = prng(4500 + n);
+    const [random, small] = [prng(4500 + n), prng(4600 + n)];
     const list = Array.from({ length: count }, (_, i) => {
       const middle = ((i + 0.6 * random()) / count) * LONG;
       const [tall, wide, foot] = [0.4 + 0.75 * random(), 1.75 + 0.9 * random(), STRIP.over - size * 0.55 * random()];
@@ -76,14 +65,21 @@ const heaps = (n, warm) => {
         const out = (j - 3) / 3 + 0.12 * (random() - 0.5);
         return [middle + out * wide * size, foot + size * tall * Math.max(0, 1 - out * out) - 0.2 * size * random(), size * (0.98 - 0.42 * Math.abs(out)) * (0.72 + 0.42 * random())];
       });
-      return { crowns, foot, middle, half: wide * size, low: Math.max(...crowns.map(([, y, r]) => y + r)) };
+      const lobes = crowns.toSorted((one, other) => other[1] + other[2] - one[1] - one[2]).flatMap(([x, y, r]) => [[x, y, r, 0.75], ...Array.from({ length: 3 }, (__, j) => { // the higher ones are nearer and hang in front of the low ones
+        const [turn, own, out] = [(j - 1) * 0.85 + 0.7 * (small() - 0.5), r * (0.32 + 0.28 * small()), r * (0.98 + 0.08 * small())];
+        return [x + (out - own) * Math.sin(turn), y + (out - own) * Math.cos(turn), own, 0.3];
+      })]);
+      return { crowns, lobes, foot, middle, half: wide * size, low: Math.max(...crowns.map(([, y, r]) => y + r)) };
     }).sort((one, other) => other.foot - one.foot);
-    const [edge, body, above] = warm ? ['#ffe2a0', '#8c5f94', '#3a2c74'] : [lit, tone, shade];
-    for (const { crowns, foot, middle, half, low } of list) for (const shift of [-LONG, 0, LONG]) {
+    const colours = warm ? ['#ffe2a0', '#9a6898', '#4c3880'] : [lit, tone, shade];
+    const roof = Array.from({ length: Math.ceil(LONG / size) + 3 }, (_, i) => [(i - 1) * size, STRIP.over - (0.95 + 0.3 * small()) * size, 0.95 * size, 0.2]);
+    form(c, (q) => q.rect(0, 0, LONG, STRIP.over - 0.95 * size), colours[2]);
+    for (const own of roof) lobe(c, own, colours, own[3]); // so that there is no gap between the heaps
+    for (const { crowns, lobes, foot, middle, half, low } of list) for (const shift of [-LONG, 0, LONG]) {
       if (middle + shift < -2 * half || middle + shift > LONG + 2 * half) continue;
-      const here = crowns.map(([x, y, r]) => [x + shift, y, r]);
-      form(c, hanging(here), edge, (q) => form(q, hanging(here, Math.min(0.1 * size, 13)), body,
-        sh(0, low, 0, low - 1.5 * size, edge, warm ? 0.85 : 0.6), sh(0, foot - 1.7 * size, 0, foot + 0.55 * size, above, 1)));
+      for (const [x, y, r, rim] of lobes) lobe(c, [x + shift, y, r], colours, rim);
+      form(c, (q) => { for (const [x, y, r] of lobes) { q.moveTo(x + shift + r, y); q.arc(x + shift, y, r, 0, 7); } }, null, // one light for the whole heap, and one darkness above it
+        sh(0, low + 0.2 * size, 0, foot, colours[0], warm ? 0.7 : 0.55), sh(0, foot - 1.1 * size, 0, foot + 0.5 * size, colours[2], 1));
     }
   }, 1);
 };
@@ -100,10 +96,11 @@ function ceiling(ctx, t, see, from, to, warm = false) {
     if (top > -40) form(ctx, (c) => c.rect(-40, -40, W + 80, top + 41), warm ? '#3a2c74' : shade);
   }
 }
-/** The air below the clouds, brighter towards the horizon */
+/** The air below the clouds, brighter towards the horizon, and the dark airfield below it, on which the tower stands */
 function air(ctx, see) {
   const line = 566 + FOCUS * Math.tan(see.pitch);
   form(ctx, (c) => c.rect(-40, -40, W + 80, H + 80), '#564b9e', sh(0, line + 60, 0, line - 420, '#a385c6', 0.8), sh(0, line - 1100, 0, line - 330, '#1c1d58', 0.95));
+  if (line < H + 40) form(ctx, (c) => c.rect(-40, line, W + 80, H + 80 - line), '#1b1650', sh(0, line, 0, line + 90, '#4a3a86', 0.8));
 }
 
 // ── the plane ──
@@ -125,7 +122,7 @@ function hull(ctx, t, see, where, a) {
     c.globalCompositeOperation = 'source-atop';
     c.fillStyle = rgba('#0b0d38', 0.72);
     c.fillRect(0, 0, W, H);
-    for (const [x, y, k, deep] of lampsOf(see, where)) if (deep > 1) halo(c, x, y, 7 * k, '#ffcf86', 0.8, { op: 'source-atop', grain: 0.2 });
+    for (const [x, y, k, deep] of lampsOf(see, where)) if (deep > 1) halo(c, x, y, 4.4 * k, '#ffcf86', 0.7, { op: 'source-atop', grain: 0.2 }); // no wider, or the whole belly shines like a third beam
   });
   ctx.save();
   ctx.globalAlpha *= a;
@@ -245,7 +242,7 @@ export const upTheLight = {
     const night = 1 - smooth(0.34, 0.78, u); // first the hall gets dark, then the sky comes: only the light and the rain are there all the time
     if (night < 1) stormPicture(ctx, t, p);
     if (night > 0) form(ctx, (c) => c.rect(-20, -20, W + 40, H + 40), rgba(NIGHT, night));
-    const back = 1 - smooth(0.04, 0.42, u);
-    if (u < 0.9) hardPicture(ctx, t, old, hardCamera(t, old, { tilt: pitchAt(t, p), rises: 7 * smooth(0.05, 1, u) }), { back: 0.999 * back, beam: 1 - smooth(0.42, 0.9, u) });
+    const back = 1 - smooth(0.04, 0.42, u); // as long as it is 1 the night still covers the whole sky
+    if (u < 0.9) hardPicture(ctx, t, old, hardCamera(t, old, { tilt: pitchAt(t, p), rises: 7 * smooth(0.05, 1, u) }), { back, beam: 1 - smooth(0.42, 0.9, u) });
   },
 };

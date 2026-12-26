@@ -1,8 +1,9 @@
 // 4.30 to 4.32 · The golden link that fell out of the chain spins, gets round and lands as a table, seen from exactly above. Twenty bosses roll in, twenty pairs of cuffs lie on the wood, and between them stands the question. Eight arms shoot up. Then the question changes, everybody looks at everybody, hands slide off the table, and at last a single arm goes up.
 // The table and the people: s4_boardroom.mjs. Everything in px on the screen.
-import { clamp, form, glide, H, lin, memo, mix, mixHex, P, plate, prng, s2, sh, spring, trace, type, W, words, xo } from '../../../../bausatz/index.mjs';
+import { clamp, form, glide, H, lin, memo, mix, mixHex, P, plate, prng, rgba, s2, sh, spring, trace, type, W, words, xo } from '../../../../bausatz/index.mjs';
+import { turbine } from './machine.mjs';
 import { smooth, timesOf } from './passage.mjs';
-import { AWAY, boss, headOf, layCarpet, MIDDLE, pool, raisedArm, raisedShadow, RING, SEATS, sunStripes, tableShadow, tableTop, thingOf } from './s4_boardroom.mjs';
+import { angleOf, AWAY, boss, headOf, layCarpet, MIDDLE, pool, raisedArm, raisedShadow, RING, SEATS, sunStripes, tableShadow, tableTop, thingOf } from './s4_boardroom.mjs';
 import { chainPicture, chainPlan, goldAt } from './s4_chain.mjs';
 import { wayAt } from './s4_crossing.mjs';
 import { goldLink, hang } from './s4_links.mjs';
@@ -13,7 +14,7 @@ export function roundPlan(s) {
   const said = (word) => ({ w: word, t: 0 });
   const line = (...list) => list.map(([w, t]) => ({ ...said(w), t }));
   return {
-    start, come: start - 0.06,
+    start, come: start - 0.06, guest: s.w('companies who') - 0.24,
     question: [
       line(['MACHINES', s.w('machines to decide')], ['DECIDE,', s.w('decide without')]),
       line(['NO', s.w('without a human')], ['HUMAN', s.w('human yes')], ['YES,', s.w('yes in a')]),
@@ -43,17 +44,45 @@ export function raisedAt(t, p, i) {
 }
 /** How far the arms of seat i are drawn back from the table: at the second question one after the other takes his hands off */
 const drawnBack = (t, p, i) => (i === ONE ? 0 : s2(lin(0, 0.5, t - p.ready - 0.3 - 0.62 * PERSONAL[i].late)));
-/** Where he looks: at his neighbours, at the arms that are up, and at last at the one */
+/** Before the question comes, a machine glides once round on the carpet inside the ring, comes out from under the table and goes under it again. Where its middle is, in px */
+const GUEST = { r: 54, long: 1.66, from: 0.66 * Math.PI, way: 1.72 * Math.PI };
+function guestAt(t, p) {
+  const u = lin(p.guest, p.guest + GUEST.long, t);
+  const angle = GUEST.from + GUEST.way * mix(u, s2(u), 0.6);
+  const far = 412 - 182 * s2(lin(0, 0.2, u)) * (1 - s2(lin(0.8, 1, u)));
+  return [MIDDLE[0] + far * Math.cos(angle), MIDDLE[1] + far * Math.sin(angle)];
+}
+function guest(ctx, t, p) {
+  if (t < p.guest || t > p.guest + GUEST.long) return;
+  const [x, y] = guestAt(t, p);
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(...MIDDLE, RING.in + 12, 0, 7);
+  ctx.clip();
+  form(ctx, (c) => c.ellipse(x + 15 * AWAY[0], y + 15 * AWAY[1], GUEST.r, GUEST.r, 0, 0, 7), rgba('#0a0828', 0.6));
+  turbine(ctx, x, y, GUEST.r, { turn: 9 * t, blur: 0.3, lit: 1, glow: 0.9 });
+  ctx.restore();
+}
+/** How far seat i has to turn his head to look at the guest, in radians. Everybody is a little late in his own way */
+function lookAtGuest(t, p, i) {
+  const [qx, qy] = guestAt(t - 0.05 - 0.09 * PERSONAL[i].late, p);
+  const [hx, hy] = [Math.cos(angleOf(i)), Math.sin(angleOf(i))];
+  const [dx, dy] = [qx - MIDDLE[0] - 600 * hx, qy - MIDDLE[1] - 600 * hy];
+  return clamp(Math.atan2(hy * dx - hx * dy, -hx * dx - hy * dy), -0.95, 0.95);
+}
+/** Where he looks: at his neighbours, at the guest, at the arms that are up, and at last at the one */
 function lookAtOthers(t, p, i) {
   const { phase, late, glance, slow } = PERSONAL[i];
+  const follows = s2(lin(p.guest + 0.02 + 0.16 * late, p.guest + 0.32 + 0.16 * late, t)) * (1 - s2(lin(p.guest + GUEST.long - 0.1 + 0.2 * late, p.guest + GUEST.long + 0.3 + 0.2 * late, t)));
+  if (follows > 0) return mix(0.1 * Math.sin(0.9 * slow * t + phase), lookAtGuest(t, p, i), follows);
   const idle = 0.1 * Math.sin(0.9 * slow * t + phase);
-  const pair = (i % 2 ? 1 : -1) * glide(t, [[p.start + 1.35 + 0.5 * late, 0], [p.start + 1.75 + 0.5 * late, 0.62], [p.start + 2.35 + 0.6 * late, 0.55], [p.start + 2.85 + 0.6 * late, 0]]); // good morning to the neighbour
+  const wonders = (i % 2 ? 1 : -1) * glide(t, [[p.guest + 2.1 + 0.4 * late, 0], [p.guest + 2.45 + 0.4 * late, 0.62], [p.guest + 3 + 0.5 * late, 0.55], [p.guest + 3.5 + 0.5 * late, 0]]); // what does the neighbour think of it?
   const eight = 0.42 * glance * s2(lin(p.hands + 0.15 + 0.3 * late, p.hands + 0.5 + 0.3 * late, t)) * (1 - s2(lin(p.ask - 0.1, p.ask + 0.35, t)));
   const start = p.all[0][1].t + 0.35 + 0.45 * late;
   const asks = glide(t, [[start, 0], [start + 0.34, 0.62 * glance], [start + 0.62, 0.62 * glance], [start + 1.05, -0.6 * glance], [start + 1.4, -0.6 * glance], [start + 1.75, 0]]);
   const to = i === ONE ? 0 : (i < 10 ? 1 : -1) * mix(0.75, 0.15, nth(i) / 10); // the way to seat 0
   const seen = s2(lin(p.one + 0.02 + 0.03 * nth(i), p.one + 0.4 + 0.03 * nth(i), t));
-  return mix(idle + pair + eight + (i === ONE ? 0.3 : 1) * asks, to, seen);
+  return mix(idle + wonders + eight + (i === ONE ? 0.3 : 1) * asks, to, seen);
 }
 
 /** px that seat i is still away from the table */
@@ -132,6 +161,7 @@ function writing(ctx, t, p) {
 export function roundPicture(ctx, t, p, { turn = 0, one = true } = {}) {
   layCarpet(ctx);
   pool(ctx, 0.75 + 0.25 * Math.sin(0.5 * t));
+  guest(ctx, t, p);
   tableShadow(ctx);
   layTable(ctx);
   onTheTable(ctx, t, p);

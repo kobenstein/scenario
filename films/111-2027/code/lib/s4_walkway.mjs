@@ -163,7 +163,7 @@ function disc(ctx, see, t, { at, x, r, speed }, z) {
 }
 
 // ── the end of the corridor ──
-const QUESTION = { x: 2.46, y: 2.34, wide: 2.4, high: 1.46 };
+const QUESTION = { x: 2.28, y: 2.36, wide: 1.86, high: 1.13 }; // so large that no bar of the window cuts it, wherever we walk
 /** The board on the wall of the lab: a question, and when it is decided, a tick */
 const board = (done) => art(`board of some lab ${done}`, 500, 300, (c) => {
   form(c, (q) => q.roundRect(0, 0, 500, 300, 18), P.c5, sh(0, 320, 0, 120, '#04182e', 0.9), sh(520, -20, 300, 160, P.c4, 0.8));
