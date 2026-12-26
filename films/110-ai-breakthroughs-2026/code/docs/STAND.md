@@ -95,7 +95,13 @@ Ein harter Schnitt kommt nicht vor. Die Bewegung ist an den schnellen Stellen ri
 `pruefen.py` meldet dazu 22 Sprünge innerhalb der Bilder. Die größten: 0:10,8 (393 Felder um 1321, 328) · 0:33,4 und 0:33,5 (um 1100, 470) · 0:28,8 (um 819, 1012) · 0:42,2 (um 1359, 472) · 0:43,7 (um 1042, 488) · eine Reihe zwischen 0:13,1 und 0:16,2 unten in der Mitte (um 1180, 845). Manches davon kann gewollt sein, etwa ein Licht, das angeht. Niemand hat sie bisher einzeln angesehen: `--ausschnitte <ordner>` legt jedes Bild davor und danach nebeneinander.
 
 ### Teil 3, gemessen am 26.12.
-Bewegung und Sprünge innerhalb der Bilder sind hier noch nicht gemessen. Übergänge, die am Anfang oder Ende nicht im richtigen Bild landen:
+Die Bewegung passt (Mittel 0,86, 90-%-Wert 7,1, Stillstand 0,6 %), aber der Teil ist mit Helligkeit 113 deutlich heller als #123 (79 bis 90). Schnee und Bankhalle machen viel davon aus.
+
+**Muss vor allem anderen weg:**
+- **Flackern an vier Stellen** (`BLITZ`, mehr als drei Wechsel je Sekunde). 12:43,3 (3.10) und 12:51,7 (3.11): Die Kamera rast in etwa einer halben Sekunde an hellen und dunklen Stockwerken vorbei, fast das ganze Bild wechselt. 12:55,5 (3.12): Wolkenbänder. 14:05,8 (3.29): fallende Schilder. Die Fahrten langsamer machen. Das passt auch zu Jakobs „vl minimal zu schnell“ beim Hook von #113.
+- **Harter Sprung bei 14:04,9** (3.29): Der Mensch und die Wand mit der runden Sprechöffnung im Vordergrund verschwinden von einem Bild zum nächsten.
+
+Übergänge, die am Anfang oder Ende nicht im richtigen Bild landen:
 
 | Zeit | Übergang | Felder | bis (von 255) | um |
 |---|---|---|---|---|
@@ -115,6 +121,8 @@ Bewegung und Sprünge innerhalb der Bilder sind hier noch nicht gemessen. Überg
 | **13:59,4** | **3.26 → 3.28, Ende** | 291 | **130** | (959, 933) |
 | **14:11,2** | **3.28 → 3.30, Anfang** | 286 | **168** | (905, 433) |
 | 14:12,1 | 3.28 → 3.30, Ende | 67 | 27 | (1201, 705) |
+
+`pruefen.py` meldet dazu 45 Sprünge innerhalb der Bilder. Die größten: 12:33,3 (459 Felder um 1006, 621) · 13:05,6 (216 Felder um 1157, 277) · 13:14,2 (119 Felder um 1140, 483) · 12:24,0 (um 939, 61) · 12:36,3 (um 1303, 436) · eine Reihe von 13:01,5 bis 13:02,1 (um 1407, 562). Die Reihe von 13:50,6 bis 13:53,0 um (636, 495) sitzt am Suchfeld, vermutlich der blinkende Cursor.
 
 Schrift:
 - 3.02 (12:10,5): „WITH SOFTWARE“ ist am Bildrand abgeschnitten.
