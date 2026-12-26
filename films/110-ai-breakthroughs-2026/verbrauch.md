@@ -65,7 +65,12 @@ Alle Skripte in `code/audio/` hat die Hauptsitzung geschrieben (claude-opus-5-6,
 | Schritt | Agent | Modell | Denkstufe | Zeit | Tokens |
 |---|---|---|---|---|---|
 | `film.mjs`, `look.mjs`, `line.mjs`, Clip-Bilder, Aufträge | Hauptsitzung | claude-opus-5-6 | max | 10:57 bis 11:11 UTC | nicht gemessen |
-| Hook und gemeinsame Dinge | Animation #110 Hook + gemeinsame Dinge | Aufruf mit `model: "opus"` | max | 11:11 bis 14:18 UTC, angehalten | nicht gemeldet, weil abgebrochen |
-| Teil 3 | Animation #110 Teil 3 (Plätze 10 bis 4) | Aufruf mit `model: "opus"` | max | 11:11 bis 14:18 UTC, angehalten | nicht gemeldet, weil abgebrochen |
+| Hook und gemeinsame Dinge | Animation #110 Hook + gemeinsame Dinge | claude-opus-5-6 | max | 11:11 bis 14:18 UTC, angehalten | 234 Antworten: 3,12 Mio. neu gelesen, 57,5 Mio. aus dem Zwischenspeicher |
+| Teil 3 | Animation #110 Teil 3 (Plätze 10 bis 4) | claude-opus-5-6 | max | 11:11 bis 14:18 UTC, angehalten | 209 Antworten: 3,58 Mio. neu gelesen, 52,6 Mio. aus dem Zwischenspeicher |
+| Protokollseiten für die Modell-Sperre (26.12.) | ein Agent | Aufruf mit `model: "opus"` | max | unter 5 Minuten | 171.681 |
 
 **25.12., 14:25 UTC: angehalten** auf Jakobs Wunsch von 13:10 UTC, bis #123, #118 und #111 fertig sind.
+
+Die Zahlen der beiden Bau-Agenten stammen aus dem Sitzungsprotokoll. Was sie geschrieben haben, zählt es nicht vollständig, darum fehlt es hier.
+
+**Modell-Sperre, Schritt render: FREI am 26.12., 09:20 UTC** (`modell-nachweis.json`), für die 41 gebauten Bilder und den Bausatz. Danach nur gemessen und die Übergabe geschrieben (`code/docs/STAND.md`), kein Bau-Agent.

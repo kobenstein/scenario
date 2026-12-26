@@ -1,42 +1,18 @@
 # Film 110 · Code
 
-**Stand 25.12.2026, 14:25 UTC: angehalten.** Jakob, 13:10 UTC: „ok ja dann mach den 30er film erst wenn die anderen fertig sind dann schau ich nochmal aufs guthaben“ (`cmsg_019cyeQ9qTJHa2ogj9Xf24zoHG5fphpf1rW2CgeNHb7ocV`). Gemeint sind #123, #118 und #111. **Nicht von selbst weiterbauen:** Der Koordinator meldet sich, wenn Jakob das Guthaben angesehen hat.
+**Wo der Bau steht, was als Nächstes kommt und was noch schwach ist: [docs/STAND.md](docs/STAND.md).** Dort stehen auch die Befehle, mit denen der Film auf einem neuen Rechner eingerichtet wird.
 
-Gebaut wurde von 11:11 bis 14:18 UTC, beide Agenten sind mitten in der Arbeit angehalten worden:
-
-| Teil | da | fehlt |
-|---|---|---|
-| Gemeinsame Dinge | `look`, `line`, `scan`, `coal`, `files`, `star`, `clinic`, `parking`, `path`, `phone` in `lib/` | `sheets/dinge.mjs` und `docs/dinge.jpg`, der Riss in `path.mjs` soll noch feiner werden |
-| Hook | H.01 bis H.11 mit ihren Übergängen, 0:00 bis 0:57 (`scenes/hook.mjs`, `lib/hook_*.mjs`) | H.12, H.13, der Übergang aus H.11 heraus, Geräusch-Liste |
-| Teil 3 | 3.01 bis 3.30 mit ihren Übergängen, 11:58 bis 14:17, Bühne für Clip C5 (`scenes/s3.mjs`, `lib/s3_*.mjs`) | 3.31 bis 3.46, Zahlen als `numbers`, Geräusch-Liste |
-
-Das sind 41 von 287 Zeilen. Zuletzt in Arbeit war das Bild 3.30 (`lib/s3_studies.mjs`), dort als Erstes nachsehen. Beide Teile sind noch **nicht** mit `pruefen.mjs` und `pruefen.py` geprüft, kein Kritiker hat sie gesehen, die Modell-Sperre ist nicht gelaufen. Die Arbeitsnotizen der beiden Agenten mit Zeiten, Regieplan und Lehren zur Leinwand liegen in `docs/bau-notizen/`, Übersichtsbögen vom angehaltenen Stand und kleine Helfer-Skripte im Projektordner des Films unter `bau-stand-2026-12-25/`.
-
-| Teil | Stand |
+| Datei | Inhalt |
 |---|---|
-| Text V4 (`../skript/skript-v4.md`) | fertig, Zuschauer-Kritik 8,3 / 8,8 / 9, Regel-Check 58 von 62, Faktencheck eingearbeitet |
-| Ton (`audio/`, eigene README) | Stimme, Clips, Musik und Untertitel fertig, 21:15,8. Sechs Geräusche stammen noch aus der Bibliothek und werden durch Geräusche aus Code ersetzt |
-| Bildliste (`docs/pictures.tsv`, daraus `docs/shots.md` und `data/rows.json`) | fertig: 287 Zeilen, 69 % erklären etwas, gegen `films/MOTIVE.md` geprüft und dort eingetragen |
-| `docs/MOTION.md` | fertig: Leitbild, Zeichen, Personen, Farben, Werbepausen, Genauigkeit, Übergangskarte |
-| `docs/BAUBRIEF.md`, `docs/KRITIKBRIEF.md` | fertig: Auftrag für den Hook und neun Teile, gemeinsame Dinge, Tempo · Auftrag für die Kritiker |
-| `film.mjs`, `lib/look.mjs`, `lib/line.mjs` | fertig: Zeitleiste, alle Leute und Farben, die Cyan-Zeile |
-| Clip-Bilder (`audio/clip_frames.sh`, `audio/clip_stage.mjs`) | geschnitten, liegen nur auf dem Rechner. C1, C5 und C8 kommen in die Bühne ihres Teils |
-| Szenen | siehe `docs/motion-kritik.md`, dort steht je Teil Runde und Note |
-
-Die Noten gelten für die Textfassung v10a. Den letzten Schliff danach (v11a) und die Abo-Blöcke hat kein Kritiker mehr gelesen.
-
-## So geht es weiter
-**Zuerst, sobald das Zeichen kommt:**
-- `get_session` (Opus 5.6, max), dann `origin/main` holen: Seit PR 166 stecken die Lehren aus #113 im Bausatz. Zeichen, die unsere Schriften nicht haben, brechen jetzt ab, `pruefen.mjs` misst das Tempo, `pruefen.py --ausschnitte` zeigt jeden Sprung als Streifen, schnelle Stellen kommen in `fast`, Endrender auf 20 GitHub-Rechnern und Master sind fertige Befehle (`bausatz/README.md`, „Endrender und Master“). Die Sperre prüft jetzt den ganzen Ordner `scenes/`, die Kommentarzeile mit dem Import in `film.mjs` darf raus. Danach BAUBRIEF und KRITIKBRIEF an den neuen Stand anpassen.
-- Beide Teile einmal ganz rendern, dann zwei neue Agenten mit dem Rest: Hook (H.12, H.13, `sheets/dinge.mjs`) und Teil 3 (3.31 bis 3.46). Sie lesen zuerst `docs/bau-notizen/` und schreiben am vorhandenen Code weiter.
-- Vor dem Endrender prüfen, ob C1, C5 und C8 mit Anfang und Ende in `audio/timing.json` stehen.
-- Verbrauch der ersten Runde nachmessen (`list_events`, `kinds: ["result"]`, Feld `modelUsage`) und dem Koordinator sagen, was der Rest noch braucht.
-
-1. Vor dem ersten Bild `export CLIP_FRAMES=/tmp/f110/v4/clipframes DISABLE_SYSTEM_FONTS_LOAD=1`. Fehlen die Clip-Bilder: `ton-v4.tar` aus dem Projektordner nach `/tmp/f110/v4` auspacken, dann `bash audio/clip_frames.sh /tmp/f110/v4/clipsrc /tmp/f110/v4/clipframes`.
-2. Runden, immer zwei Teile zugleich, nie Nachbarn: Hook und 3 · 1a und 2a · 1b und 4a · 2c und 4b · 2b und 5. Nach der ersten Runde läuft die Kritik allein, ihre Lehren kommen in den BAUBRIEF. Danach darf die Kritik einer Runde neben dem Bau der nächsten laufen. Jeder Aufruf mit `model: "opus"` und `effort: "max"`.
-3. Nach jedem Teil: `pruefen.mjs`, `pruefen.py`, `python3 tools/modell_sperre.py --film films/110-ai-breakthroughs-2026 --schritt render --einstieg code/film.mjs`, Motion-Kritik nach `docs/KRITIKBRIEF.md`: Runde 1 benotet und baut selbst um, Runde 2 benotet mit frischem Kontext (frei ab 8 ohne offenes Muss, höchstens drei Runden). Vor jeder Kritik den Stand einchecken.
-4. Geräusche aus Code nach den Listen der Bau-Agenten, Ton neu mischen auf −14 LUFS.
-5. Modell-Sperre, Render, Untertitel einbrennen, Endkontrolle, Upload, nächster freier Termin um 17:00, Film in den Feedbackraum. Master nach 6A und über das MacBook nach Drive (Jakob 24.12.: „ja sicher“).
+| `../skript/skript-v4.md` | Text V4: Zuschauer-Kritik 8,3 / 8,8 / 9, Regel-Check 58 von 62, Faktencheck eingearbeitet |
+| `audio/` (eigene README) | Stimme, Clips, Musik, Untertitel, 21:15,8 |
+| `docs/pictures.tsv`, daraus `docs/shots.md` und `data/rows.json` | Bildliste: 287 Zeilen, 69 % erklären etwas, gegen `films/MOTIVE.md` geprüft und dort eingetragen |
+| `docs/MOTION.md` | Bewegungsplan: Leitbild, Zeichen, Personen, Farben, Werbepausen, Genauigkeit, Übergangskarte |
+| `docs/BAUBRIEF.md`, `docs/KRITIKBRIEF.md` | Auftrag für die Bau-Agenten (Hook und neun Teile) und für die Kritiker |
+| `docs/bau-notizen/` | Arbeitsnotizen der ersten beiden Agenten: Zeiten, Kameras, Lehren zur Leinwand |
+| `docs/motion-kritik.md` | je Teil Runde und Note |
+| `film.mjs`, `lib/`, `scenes/` | Zeitleiste, gemeinsame Dinge, Szenen |
+| `audio/clip_frames.sh`, `audio/clip_stage.mjs` | schneiden die Clip-Bilder und setzen C1, C5 und C8 in ihre Bühnen. Die Bilder liegen nur auf dem Rechner |
 
 ## Was wann kommt
 
@@ -67,7 +43,7 @@ Die Noten gelten für die Textfassung v10a. Den letzten Schliff danach (v11a) un
 - Platz 2: Preis noch nicht ausgezahlt, Stand der Erklärungen und des zweiten Beweises
 - Platz 1: Studie NCT07324096, noch ohne Ergebnisse · Platz 21: Geburt des Kindes unbestätigt · Platz 14: Fahrtenzahl · Platz 6: Fristen der Web-Zertifikate
 - `regeln/sponsoren-aktiv.md`
-- Termin: nächster freier Platz um 17:00, nicht neben #118 und nicht direkt nach #115, vorher mit dem Koordinator abstimmen
+- Termin: nächster freier Platz um 17:00 Wien, frisch über die YouTube-API nachsehen. Nicht am Tag direkt neben #118 (beide erzählen von Riemann und der Lång-Studie) und nicht direkt nach #115
 
 ## Alte Fassung V3
 Der frühere Code (Opus 5.5) wird nicht weiterverwendet. Er liegt im Commit `c254ed857d0804d327b394dcbf4a41680251005d` und als `alt-v3/code-v3-alt.tar.gz` im Projektordner des Films.
