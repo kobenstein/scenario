@@ -73,3 +73,18 @@ Disclosure: This film was researched and written with the help of Claude, an AI 
 ## Tags
 
 ai boom, ai bubble, ai business ideas, ai for small business, ai jobs, ai opportunity, ai startups, future of work, how to use ai, the biggest ai boom, the good takeoff
+
+## 24 Stunden nach dem Start, 26.12.2026 (Studio 17:17 bis 17:18 Wien, nur gelesen)
+- **10.145 Aufrufe** (öffentlich gezählt 9.648). Studio nennt als üblichen Bereich 2.800 bis 4.300, der Film liegt also beim 2,4-Fachen der oberen Grenze. Acht der zehn Filme davor haben in ihrer ganzen Laufzeit weniger. Darüber liegen nur #108 und #115
+- **Klickrate 5,4 %** bei 45.977 Impressionen (#89 am selben Punkt: 4,8 % bei 19.013)
+- Im Schnitt 5:44 Minuten gesehen (31 % von 18:31), üblich sind 4:25 bis 4:46. 440,9 Stunden Wiedergabezeit, üblich sind 80 bis 160. Den Halt bei 0:30 und die Ausstiege zeigte Studio noch nicht an
+- 26 neue Abos, 92,9 % positive Bewertungen, 42-mal geteilt
+- Herkunft: Startseite und andere Übersichten 85,8 %, Vorschläge 6,3 %, Suche 4,3 %, weitere YouTube-Funktionen 1,1 %, Sonstiges 2,5 %. Bei #89 kamen 1,8 % aus der Suche
+- Thumbnail-Test nach einem Tag, Anteil an der Wiedergabezeit: **B „AI OPPORTUNITY: WIDE OPEN“ 36,2 %**, C „AI BOOM: WIDE OPEN“ 34,2 %, A „4 IN 5 DON'T USE AI“ 29,6 %. Noch kein Sieger, geschätzte Restdauer 12 Tage 23 Stunden, also bis etwa 8.1.2027
+- Klicks aufs Thumbnail sind nur rund ein Viertel der Aufrufe (45.977 × 5,4 % ≈ 2.500), bringen aber mindestens die Hälfte der Wiedergabezeit (228,7 von 440,9 Stunden, Studio-Kasten „Wie Impressionen zur Wiedergabezeit führen“, der etwas nachhinkt)
+- Kommentare: 11 fremde. Der mit den meisten Likes (3) greift den Gedanken auf, dass Erfahrung schwerer zu kopieren ist als eine Funktion. Einer widerspricht der Zahl „vier von fünf“, weil vielen Gerät oder Internet fehlt. Acht Antwortvorschläge liegen in der Freigabe-Tabelle, zwei Kommentare bleiben unbeantwortet (Parteipolitik, Beschimpfung)
+
+### Einordnung
+- §15.3, 24 Stunden: nichts zu tun, weil der Film über 2.000 Aufrufen liegt. Die Treffer-Grenze für 48 Stunden (10.000) ist laut Studio schon nach einem Tag erreicht
+- §8.10: Die Klickrate liegt unter 6 %. Trotzdem bleibt alles, wie es ist. Jede Änderung an Titel oder Thumbnail würde den laufenden Test beenden, die drei Bilder liegen eng beieinander, und YouTube zeigt den Film schon deutlich öfter als üblich
+- Offen: Ergebnis des Thumbnail-Tests um den 8.1.2027. Die Anteile hier eintragen, bevor im Studio etwas geändert wird
