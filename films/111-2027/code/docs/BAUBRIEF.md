@@ -64,6 +64,10 @@ Alle anderen Dateien `lib/hook_*.mjs`, `lib/s1_*.mjs` und `lib/s3_*.mjs` gehöre
 
 **Ein Ding fehlt noch:** die Haltung des Wartens, Kinn in der Hand (4.14). Station 4 zeichnet sie in `lib/waiting.mjs`, mit Angaben für Ort, Größe und Person und einem Kommentar darüber. Der Schluss nimmt sie von dort (S.05).
 
+**Aus Station 2 und 4 dazugekommen** (Aufruf und Maße stehen im Kommentar über jeder Funktion):
+- Für 5.01 bis S.38 gedacht: `lib/ampoule.mjs` (die goldene Ampulle, `ampouleToBe` ist ihr leerer Umriss für 5.07, 5.08 und 5.10), `lib/closed_cross.mjs` (Landebahn mit dem Kreuz GESPERRT), `lib/two_rings.mjs` (zwei gleiche Ringe für S.11), `lib/waiting.mjs` (Haltung des Wartens für S.05).
+- Zum Mitbenutzen: `s2_cutout` (ganzes Bild in einem runden Umriss) · `s2_page` (Blatt in jeder Lage) · `s2_tape` (Papierband) · `s2_front` (Mensch, der sich wirklich umdreht) · `s2_whitecoat` · `s2_lying` und `s2_pebble` (Gras über uns, durch das Gras) · `s2_crowd` · `s2_rope` · `s2_socket` (Kette und Schild) · `s2_rain` · `longShadow` und `yourShadow` aus `s4_crossing`.
+
 ## Maßstab
 Ein echter Motion-Design-Film, keine animierte Illustration und keine Diashow. Jeder Satz hat sein eigenes, für diesen Film komponiertes Bild, das **wörtlich zeigt, was gesagt wird**.
 Ein Fremder ohne Ton muss das Standbild verstehen.
@@ -126,6 +130,9 @@ Der Hook bekam im zweiten Anlauf 8, Station 1 im ersten 7,5, Station 3 im ersten
 - **Schrift gleitet von selbst** mit den Dingen, auf denen sie steht (`typeGlides` in `film.mjs`). Dafür immer `type`, `words` oder `typed` aus dem Bausatz nehmen, nie `ctx.fillText`.
 - **Schrift** kennt nur Zeichen, die in unseren Schriften stehen. Pfeil, Haken, ≈ und ≤ sind Formen, die du zeichnest, sonst bricht das Programm ab.
 - **Bekannte Sprünge in den Figuren:** `personF` und `headF` von hinten wechseln die Wange, wenn sich der Kopf durch die Mitte dreht, außer `away` ist dort 1. Bei `plane` tauschen Lampen und Leitwerk in einem Bild die Seite, wenn `bank` genau 0 ist. Hände aus `hands.mjs`: Faust und Zeigehand springen leicht um `yaw` 230 und 249, der Griff um 71.
+- **Fallen aus Station 2 und 4:** `prng` gibt für benachbarte Startwerte fast gleiche Zahlen, vorher mischen (`seedOf` in `s2_rain`). `destination-out` wirkt bei verschobenem Koordinatensystem erst ab dem Nullpunkt, vorher `setTransform` zurücksetzen. `form` ohne Umriss beschneidet auf den zuletzt gesetzten Pfad. `sh` lässt am Startpunkt eine Haarlinie. Der Schatten in `fullArm` springt, wenn der Ärmel genau quer zum Licht steht. `personF` mit `arms: 'reach'` beginnt mit gebeugtem Ellbogen und springt aus `'down'`. `plane` tauscht Ober- und Unterseite der Fläche, wenn man genau auf die Kante schaut, sein Fensterlicht springt von vorn (`lit: 0`) und geht bei 9,4 schlagartig aus. In `ring` kippt der Verlauf, wenn der halbe Ring hinter der Linse liegt. `switch` macht YES und NO nur in zehn Stufen heller.
+- **Schatten unter Menschen** sind nie eine harte Ellipse: ein weicher `halo` in Dunkel bindet die Füße an den Boden, dazu der geworfene Schatten. Im Übergang zwischen zwei Bildern bringt nur eines den Schatten mit, sonst liegt er doppelt und springt.
+- **Ein Sprung in einem einzelnen Bild** entgeht auch `pruefen.py`, wenn er klein ist. Station 4 fand so noch sechs: Vorschau Bild für Bild auf Spitzen gegen beide Nachbarbilder prüfen und jede ansehen.
 - **Was drei Bilder lang falsch ist, meldet kein Werkzeug.** Jede Fahrt und jeden Übergang deshalb Bild für Bild ansehen: `python3 ../../../bausatz/streifen.py vorschau.mp4 streifen.jpg --start 61 --from 72 --to 73.5`.
 - **Ein Licht, eine Richtung:** Jeder Schatten im Bild fällt in dieselbe Richtung, auch der von Menschen. Lange, sichtbare Schatten gibt es nur, wenn das Licht hinter oder neben den Dingen steht. Ein Oval unter den Füßen ist kein Schatten. Werkzeug: `castShadow` aus `bausatz/shadow.mjs`.
 - **Menschen sind nie durchsichtig** und liegen nie über einem zweiten Bild. Sie gehen aus dem Bild, oder die Kamera fährt an ihnen vorbei.
