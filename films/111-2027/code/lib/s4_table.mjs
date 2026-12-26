@@ -7,7 +7,7 @@ import {
 import { eye, outline } from './eye.mjs';
 import { turbine } from './machine.mjs';
 import { chance } from './needed.mjs';
-import { COVER, folder, laid } from './s4_folder.mjs';
+import { COVER, folder, laid, onCover } from './s4_folder.mjs';
 import { SIGN_AT, yesSign } from './s4_hole.mjs';
 import { type } from './s3_teile.mjs';
 
@@ -85,7 +85,8 @@ const ticked = (share) => (c) => {
   form(c, circlePts(0, 0, 17 * share, 40), '#0f6f92', sh(18, 18, -6, -10, '#063a56', 0.8));
   form(c, limb([[-8, 0], [-2, 7], [10, -8]], [2.9 * share, 3.2 * share, 2.9 * share], 20), '#dffbff');
 };
-const cover = ({ yours, tick }) => (yours ? [[[0.23, 0], yourName]] : [[[0.29, -0.05], label], ...(tick > 0 ? [[[-0.17, 0.08], ticked(tick)]] : [])]);
+const LABEL = [0.23, 0]; // where your name lies on the cover
+const cover = ({ yours, tick }) => (yours ? [[LABEL, yourName]] : [[[0.29, -0.05], label], ...(tick > 0 ? [[[-0.17, 0.08], ticked(tick)]] : [])]);
 /** Folder n at t: { where, air } — air = it has left the table */
 function folderAt(n, t, p) {
   const base = [n * SPACE, TOP + LIE, 2.16];
@@ -106,7 +107,8 @@ function folderAt(n, t, p) {
   const out = [-Math.sin(turn) * Math.sin(steep), Math.cos(steep), -Math.cos(turn) * Math.sin(steep)];
   return { where: laid([x, y, z], ahead, out, SIZE), air: falling > 0, landed: lin(lands, lands + 0.2, falling) };
 }
-function drawFolder(ctx, see, t, p, n, day) {
+/** bare = only what is round it: its shadow, the paper that slips out, the dark that closes over it. For the way into the next picture, there it stretches */
+function drawFolder(ctx, see, t, p, n, day, bare = false) {
   const { where, air, landed } = folderAt(n, t, p);
   const yours = n === YOURS;
   const done = n !== 0 && !yours ? s2(lin(0.02, 0.16, t - p.wrong - n * BEAT)) : 0;
@@ -117,7 +119,7 @@ function drawFolder(ctx, see, t, p, n, day) {
     const sheet = [[-0.47, -0.3], [0.38, -0.3], [0.38, 0.33], [-0.47, 0.33]].map(([a, r]) => see(where.put([a - 0.17 * s2(landed), -0.01, r])));
     form(ctx, sheet, '#cfc6ea', sh(sheet[0][0], sheet[0][1], sheet[1][0], sheet[1][1], '#5c50a6', 0.5)); // a paper slips out
   }
-  folder(ctx, see, where, { tone, light: [-0.35, 0.75, -0.55], dim: mix(0.3, 0.02, day) * (air && !yours ? 1.5 : 1) + (yours ? 0.1 * (landed ?? 0) + 0.2 * s2(lin(p.you + 0.35, p.out - 0.3, t)) : 0), lies: !air, write: cover({ yours, tick: done }) });
+  if (!bare) folder(ctx, see, where, { tone, light: [-0.35, 0.75, -0.55], dim: mix(0.3, 0.02, day) * (air && !yours ? 1.5 : 1) + (yours ? 0.1 * (landed ?? 0) + 0.2 * s2(lin(p.you + 0.35, p.out - 0.3, t)) : 0), lies: !air, write: cover({ yours, tick: done }) });
   if (landed > 0) form(ctx, (c) => c.rect(-40, see([0, 0, 2.4])[1], W + 80, H), null, sh(W * 0.95, H + 60, W * 0.2, 420, '#07072c', 0.5 * s2(lin(p.you + 0.2, p.out - 0.3, t)))); // and the shadow closes over it
 }
 
@@ -219,8 +221,8 @@ function edge(ctx, see) {
   form(ctx, (c) => c.rect(-40, y1, W + 80, 26), null, sh(0, y1, 0, y1 + 26, '#050524', 0.85));
 }
 
-/** 4.19 to 4.21 */
-export function onAndOn(ctx, t, s) {
+/** 4.19 to 4.21. bare = without the yellow folder, only its shadow */
+function nightShift(ctx, t, s, bare = false) {
   const p = tablePlan(s);
   const see = tableCamera(t, p);
   const day = dayAt(t, p);
@@ -245,8 +247,9 @@ export function onAndOn(ctx, t, s) {
     disc(ctx, see, t, p);
   }
   edge(ctx, see);
-  for (const n of [0, YOURS]) if (Math.abs(n * SPACE - see.at[0]) < 3 && folderAt(n, t, p).air) drawFolder(ctx, see, t, p, n, day);
+  for (const n of [0, YOURS]) if (Math.abs(n * SPACE - see.at[0]) < 3 && folderAt(n, t, p).air) drawFolder(ctx, see, t, p, n, day, bare && n === YOURS);
 }
+export const onAndOn = (ctx, t, s) => nightShift(ctx, t, s);
 
 /** The camera flies up to the golden sign until there is nothing but gold, the sign slides down, and its upper edge is the edge of the table */
 export const signIsTable = {
@@ -280,11 +283,19 @@ export const signIsTable = {
   },
 };
 
-/** For the way into the next picture: where your folder lies on the screen, as an outline, and between which heights the golden edge of the table runs */
+/**
+ * For the way into the next picture. folder = the outline of your folder on the screen · edge = between which heights the golden edge of the table runs
+ * around(ctx) = the picture without your folder · name(ctx) = the label with your name, just where it lies on the cover
+ */
 export function underTheTable(t, s) {
   const p = tablePlan(s);
   const see = tableCamera(t, p);
   const { where } = folderAt(YOURS, t, p);
   const corners = [[-1, -1], [-1, 1], [1, 1], [1, -1]].flatMap(([a, r]) => [-1, 1].map((u) => see(where.put([a * COVER.long, u * COVER.thick, r * COVER.wide]))));
-  return { folder: outline(corners), edge: [see([0, TOP, FRONT])[1], see([0, TOP - THICK, FRONT])[1]] };
+  return {
+    folder: outline(corners),
+    edge: [see([0, TOP, FRONT])[1], see([0, TOP - THICK, FRONT])[1]],
+    around: (ctx) => nightShift(ctx, t, s, true),
+    name: (ctx) => onCover(ctx, (a, r) => see(where.put([a, COVER.thick, r])), ...LABEL, yourName),
+  };
 }

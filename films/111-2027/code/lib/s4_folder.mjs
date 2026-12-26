@@ -13,7 +13,7 @@ const minus = (a, b) => a.map((value, i) => value - b[i]);
 const dot = (a, b) => a.reduce((sum, value, i) => sum + value * b[i], 0);
 const unit = (a) => { const long = Math.hypot(...a) || 1; return a.map((value) => value / long); };
 /** Draws in cm round one point of the cover, tilted as the cover is just there. to(up, right) → the screen */
-function onCover(ctx, to, up, right, draw) {
+export function onCover(ctx, to, up, right, draw) {
   const STEP = 0.04;
   const [m, a, b, c, d] = [to(up, right), to(up, right + STEP), to(up, right - STEP), to(up - STEP, right), to(up + STEP, right)];
   const [ax, ay, bx, by] = [a[0] - b[0], a[1] - b[1], c[0] - d[0], c[1] - d[1]].map((value) => value / (200 * STEP));

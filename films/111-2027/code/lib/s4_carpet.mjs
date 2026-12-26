@@ -1,4 +1,4 @@
-// 4.22 and 4.23 · Three in the morning, down on the carpet: a small hand hangs from the edge of the bed, and you lie awake on the floor and hold it. Then one golden lamp of the runway goes on beside you, as a night light.
+// 4.22 and 4.23 · Three in the morning, down on the carpet: a small hand hangs from the edge of the bed, all alone. You lie awake on the floor, reach up and hold it. Then one golden lamp of the runway goes on beside you, as a night light.
 // Everything in px on the screen. The bed stands behind you, the carpet lies in front of it. Of the child we only see the hand.
 import {
   art, blob, circlePts, clamp, even, form, H, halo, limb, lin, mix, mixHex, morph, orb, osc, P, personS, prng, rgba, s2, scaled, sh, W,
@@ -8,16 +8,18 @@ import { CAST } from './people.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { fullArm } from './s3_teile.mjs';
 import { underTheTable } from './s4_table.mjs';
+import { snapshot } from './s4_tiles.mjs';
 
-const MEET = [1078, 548]; // where the two hands meet
+const MEET = { x: 1112, y: 604, size: 296 }; // the middle of the small hand, and how long yours is
 export const EDGE = 372; // the upper edge of the bed's rail
 const RAIL = 118;
 const FLOOR = 952; // where you lie
 const LAMP = { x: 806, y: 640, r: 92 }; // the middle of its dome
 const BODY = 1.9; // px per unit of a body
 
+/** The small hand hangs there on “your kid”, yours reaches up on “you want somebody”, and on “would” the thumb begins to stroke */
 export function carpetPlan(s) {
-  return { start: s.r('4.22'), hold: s.r('4.22') + 1.4, stroke: s.r('4.22') + 2.24, lamp: s.r('4.23') + 0.04, end: s.r('4.24') };
+  return { start: s.r('4.22'), reach: s.w('you want') - 0.1, hold: s.w('somebody') + 0.12, stroke: s.w('would') + 0.06, lamp: s.r('4.23') + 0.04, end: s.r('4.24') };
 }
 
 // ── colours: moonlight, and the warm light of the lamp ──
@@ -26,8 +28,10 @@ const dressed = (who, coat, skin) => {
   const [coats, skins] = [shades(...coat), shades(...skin)];
   return (g) => ({ ...who, coat: coats(g), skin: skins(g) });
 };
-const YOU = dressed(CAST.you, [['#cf9133', '#f3dfae', '#5b3557'], ['#f0a92c', '#ffeeb0', '#9b511f']], [['#93605c', '#d8b3ba', '#472b5a'], ['#c98a5c', '#ffdfae', '#6f4138']]);
-const KID = dressed(CAST.child, [['#54b49c', '#d4f7f0', '#1d5367'], ['#63cfa2', '#f3ffdc', '#257a60']], [['#c79788', '#f6ddd4', '#6d4260'], ['#e6ac86', '#fff0d2', '#8a5446']]);
+const COAT = [['#cf9133', '#f3dfae', '#5b3557'], ['#f0a92c', '#ffeeb0', '#9b511f']];
+const YOU = dressed(CAST.you, COAT, [['#93605c', '#d8b3ba', '#472b5a'], ['#c98a5c', '#ffdfae', '#6f4138']]);
+const HOLDS = dressed(CAST.you, COAT, [['#7f4f58', '#bd92a4', '#3d2450'], ['#a86c4a', '#ffd9a4', '#5e3438']]); // your hand lies in the shadow of the small one
+const KID = dressed(CAST.child, [['#54b49c', '#d4f7f0', '#1d5367'], ['#63cfa2', '#f3ffdc', '#257a60']], [['#e0b2a8', '#fff1ec', '#93617f'], ['#f3c6a0', '#fff6e0', '#a5655a']]); // and the moon shines on the small one
 const NIGHT = '#0e0b36';
 
 /** A picture that stands still, a little larger than the screen, so the camera can move. Painted finer than the screen, because we come so close */
@@ -76,26 +80,29 @@ function bed(c) {
   c.fillRect(-M, EDGE + RAIL, W + 2 * M, 520);
   form(c, (q) => q.rect(-M, 800, W + 2 * M, 200), '#1a165a', sh(0, 795, 0, 880, NIGHT, 1), sh(-M, 0, 700, 0, NIGHT, 0.8));
   for (const x of [118, 1786]) form(c, (q) => q.rect(x, EDGE + 40, 84, 480), '#3d2c74', sh(x - 10, 0, x + 66, 0, '#191246', 0.95), sh(x + 90, 0, x + 60, 0, '#8d7fd0', x > 900 ? 0.8 : 0.3));
-  form(c, (q) => q.roundRect(-M - 20, EDGE, W + 2 * M + 40, RAIL, 10), '#594092', sh(0, EDGE + RAIL + 6, 0, EDGE + 40, '#251a5c', 0.95), sh(-M, 0, 1000, 0, '#2a1e66', 0.75));
-  form(c, (q) => blob(q, [[960, 366, 1], [1030, 400], [1050, 470], [1150, 482], [1238, 470], [1246, 410], [1330, 366, 1]]), rgba('#0b0830', 0.62)); // the shadow of the blanket
+  form(c, (q) => q.roundRect(-M - 20, EDGE, W + 2 * M + 40, RAIL, 10), '#594092', sh(0, EDGE + RAIL + 6, 0, EDGE + 40, '#251a5c', 0.95), sh(-M, 0, 1000, 0, '#2a1e66', 0.75), (q) => {
+    // the moon stands on the right: the hanging blanket and the small arm throw their shadow down to the left
+    form(q, (r) => blob(r, [[900, 360, 1], [984, 380], [1008, 406], [1014, 436, 1], [1070, 448], [1150, 446], [1200, 426, 1], [1200, 360, 1]]), rgba('#0b0830', 0.6));
+    form(q, limb([[1120, 410], [1090, 460], [1064, 520]], [66, 64, 62], 20), rgba('#0b0830', 0.6));
+  });
   form(c, (q) => q.rect(-M, EDGE, W + 2 * M, 9), '#a9a4ee', sh(-M, 0, 900, 0, '#54479f', 0.9), sh(1000, 0, 1500, 0, '#e4e6ff', 0.25));
 }
-/** The blanket is one piece: a hill, and where the small arm hangs down it falls over the edge with it. Only the hand looks out below */
+/** The blanket is one piece: a hill, and where the small arm hangs down it falls a little over the edge with it. Sleeve and hand look out below */
 const BLANKET = [
-  [520, 344, 1], [566, 262], [690, 176], [838, 132], [990, 138], [1150, 190], [1390, 226], [1690, 238], [W + M, 246, 1], [W + M, 348, 1], [1560, 350], [1410, 354], [1300, 366], [1232, 398], [1206, 440], [1208, 474, 1],
-  [1150, 484], [1092, 480], [1034, 466, 1], [1030, 430], [998, 392], [916, 362], [780, 350], [640, 350],
+  [520, 344, 1], [566, 262], [690, 176], [838, 132], [990, 138], [1150, 190], [1390, 226], [1690, 238], [W + M, 246, 1], [W + M, 348, 1], [1560, 350], [1410, 353], [1304, 358], [1240, 374], [1214, 396], [1213, 418, 1],
+  [1152, 427], [1092, 425], [1032, 413, 1], [1026, 394], [994, 375], [916, 359], [780, 350], [640, 350],
 ];
-const STARS = [[606, 296, 10], [676, 238, 13], [742, 190, 11], [742, 306, 9], [846, 246, 14], [918, 170, 11], [946, 322, 10], [1022, 222, 12], [1066, 302, 13], [1160, 248, 10], [1192, 330, 11], [1100, 392, 10], [1290, 290, 13], [1392, 262, 9], [1470, 316, 11], [1596, 272, 13], [1716, 318, 10], [1812, 276, 12], [1908, 314, 10]];
+const STARS = [[606, 296, 10], [676, 238, 13], [742, 190, 11], [742, 306, 9], [846, 246, 14], [918, 170, 11], [946, 322, 10], [1022, 222, 12], [1066, 302, 13], [1160, 248, 10], [1192, 330, 11], [1112, 372, 10], [1290, 290, 13], [1392, 262, 9], [1470, 316, 11], [1596, 272, 13], [1716, 318, 10], [1812, 276, 12], [1908, 314, 10]];
 function blanket(c) {
   form(c, (q) => blob(q, BLANKET), CLOTH[0],
-    sh(560, 420, 800, 130, CLOTH[2], 0.9), sh(1500, 60, 1040, 330, CLOTH[1], 0.75), sh(1290, 320, 1130, 410, CLOTH[1], 0.85), sh(960, 450, 1080, 380, CLOTH[2], 0.85),
+    sh(560, 420, 800, 130, CLOTH[2], 0.9), sh(1500, 60, 1040, 330, CLOTH[1], 0.75), sh(1290, 300, 1140, 380, CLOTH[1], 0.85), sh(960, 418, 1080, 350, CLOTH[2], 0.85),
     (q) => {
       // the arm shows through the cloth, and folds run towards it
-      form(q, (r) => blob(r, [[1000, 330, 1], [1052, 380], [1068, 500, 1], [1040, 500, 1], [1020, 404]]), rgba(CLOTH[2], 0.5));
-      form(q, (r) => blob(r, [[900, 306, 1], [1010, 350], [1052, 430, 1], [1036, 430, 1], [990, 372]]), rgba(CLOTH[2], 0.5));
-      form(q, (r) => blob(r, [[1360, 306, 1], [1240, 352], [1186, 440], [1178, 500, 1], [1160, 500, 1], [1174, 420], [1226, 342]]), rgba(CLOTH[2], 0.42));
+      form(q, (r) => blob(r, [[1000, 312, 1], [1052, 356], [1066, 460, 1], [1040, 460, 1], [1020, 380]]), rgba(CLOTH[2], 0.5));
+      form(q, (r) => blob(r, [[900, 296, 1], [1008, 332], [1046, 400, 1], [1030, 400, 1], [988, 352]]), rgba(CLOTH[2], 0.5));
+      form(q, (r) => blob(r, [[1360, 298, 1], [1242, 336], [1190, 404], [1182, 460, 1], [1164, 460, 1], [1178, 390], [1228, 326]]), rgba(CLOTH[2], 0.42));
       for (const [x, y, r] of STARS) form(q, star(x, y, r), rgba('#eef0ff', 0.55));
-      form(q, limb([[1030, 440], [1094, 452], [1152, 455], [1216, 446]], [5, 5, 5, 5], 30), rgba('#dfe1ff', 0.55)); // the hem
+      form(q, limb([[1026, 392], [1092, 403], [1152, 405], [1222, 396]], [5, 5, 5, 5], 30), rgba('#dfe1ff', 0.55)); // the hem
     });
 }
 /** Every tuft of the carpet, from far to near. near = the row right in front of our eyes */
@@ -137,18 +144,20 @@ function carpet(c) {
 // ── you ──
 /** From the side on your back, head to the left. up = how far the chest is lifted by breathing, 0..1 */
 function torsoShape(up) {
-  const rise = -9 * up;
+  const rise = -11 * up;
   return [
-    [548, 760], [592, 706], [668, 684 + 0.4 * rise], [784, 676 + rise], [910, 690 + rise], [1040, 716 + 0.7 * rise], [1146, 728], [1240, 684], [1330, 606, 1],
+    [548, 760], [592, 706], [668, 684 + 0.4 * rise], [784, 676 + rise], [906, 696 + rise], [1030, 734 + 0.7 * rise], [1138, 752 + 0.2 * rise], [1240, 700], [1330, 606, 1],
     [1398, 662], [1404, 770], [1372, 880], [1384, FLOOR - 4, 1], [1180, FLOOR + 6], [900, FLOOR + 4], [650, FLOOR], [548, 944], [498, 908], [506, 830],
   ];
 }
+/** The coat lies over you. From the bend at the hip on it climbs with the thigh, that part keeps its own light */
 function torso(ctx, look, up, g) {
   const [coat, light, dark] = look.coat;
+  const thigh = [[1120, 752, 1], [1166, 800], [1198, 870], [1206, 980, 1], [1460, 980, 1], [1460, 560, 1], [1300, 560, 1]];
   form(ctx, (c) => blob(c, torsoShape(up)), coat,
-    sh(900, 1010, 930, 760, dark, 0.95), sh(1420, 940, 1180, 800, dark, 0.7), sh(740, 640, 780, 780, light, 0.55 + 0.3 * g), sh(1270, 610, 1290, 760, light, 0.7 * (1 - 0.5 * g)),
-    (c) => { // folds: from the hip up to the knee, and where the coat falls to the floor
-      form(c, (q) => blob(q, [[1172, 728, 1], [1236, 768], [1296, 850], [1310, 960, 1], [1262, 960, 1], [1240, 850], [1196, 780]]), rgba(dark, 0.55));
+    sh(900, 1010, 930, 760, dark, 0.95), sh(740, 640, 780, 780, light, 0.55 + 0.3 * g),
+    (c) => {
+      form(c, (q) => blob(q, thigh), null, sh(1150, 880, 1262, 838, dark, 0.6), sh(1440, 900, 1290, 830, dark, 0.7), sh(1262, 590, 1300, 760, light, 0.75 * (1 - 0.45 * g)));
       form(c, limb([[600, 700], [640, 780], [650, 870], [636, 950]], [5, 7, 7, 5], 30), rgba(dark, 0.5)); // the collar
     });
 }
@@ -232,7 +241,8 @@ export function lampOnCarpet(t, p) {
   const [x, y] = movedAt(t, p, 0.85)([LAMP.x, LAMP.y]);
   return { x, y, r: LAMP.r * zoomAt(t, p, 0.85) };
 }
-export function carpetAt(ctx, t, p) {
+/** body: false = without your coat and the arm in it, for the way in. There it is still a folder */
+export function carpetAt(ctx, t, p, { body = true } = {}) {
   const layer = (depth, draw) => {
     const [zoom, [x, y]] = [zoomAt(t, p, depth), movedAt(t, p, depth)([0, 0])];
     ctx.save();
@@ -242,7 +252,7 @@ export function carpetAt(ctx, t, p) {
     ctx.restore();
   };
   const g = smooth(p.lamp, p.lamp + 0.5, t);
-  const [you, kid] = [YOU(g), KID(g)];
+  const you = YOU(g);
   const breath = breathAt(t, p);
   layer(0.4, (c) => still(c, 'wall', wall));
   layer(0.75, (c) => {
@@ -254,7 +264,8 @@ export function carpetAt(ctx, t, p) {
     lamp(c, g);
   });
   layer(0.8, (c) => {
-    hands(c, t, p, { you, kid, g });
+    halo(c, MEET.x + 20, MEET.y + 14, 280, '#7480ea', 0.5 * (1 - 0.6 * g), { grain: 0.5 }); // the moon finds the small hand
+    hands(c, t, p, g);
     still(c, 'blanket', blanket);
     warmBlanket(c, g);
   });
@@ -263,67 +274,89 @@ export function carpetAt(ctx, t, p) {
     legs(c, g);
     rabbit(c, g);
     head(c, you, -0.32 + 0.02 * osc(t, 1, 0, 0.5), g);
-    torso(c, you, breath, g);
-    restingArm(c, you, breath, g);
+    if (body) {
+      torso(c, you, breath, g);
+      restingArm(c, you, breath, g);
+    }
     still(c, 'front', (q) => tufts(q, { from: 968, to: 996, seed: 8, tones: ['#241f6c', '#3d379a', '#8f97ea'], light: moonOnCarpet, size: 0.86 }));
   });
   layer(1.7, (c) => still(c, 'near', (q) => tufts(q, { from: 1096, to: 1190, seed: 3, tones: ['#17124e', '#262070', '#2f2a86'], size: 1.9 })));
 }
-function hands(ctx, t, p, { you, kid, g }) {
-  const close = s2(lin(p.hold, p.hold + 0.9, t));
-  // your thumb strokes the back of the small hand, there and back
-  const stroke = t < p.stroke ? 0 : 0.5 - 0.5 * Math.cos((2 * Math.PI * (t - p.stroke)) / 1.7);
-  const held = mixPose(POSE.bowl, POSE.clasp, 0.15 + 0.85 * close);
-  const pose = { ...held, thumb: held.thumb.map((bend, i) => bend + [15, -6, 0, 6, 8][i] * stroke) };
-  const sway = 3 * osc(t, 1, 0.4, 0.55);
-  handInHand(ctx, MEET[0], MEET[1] + 0.6 * sway, 262, {
-    yaw: 4, pitch: 0, roll: 34, small: 0.62,
-    holder: { look: you, pose, elbow: [980, 900], l: 0.12 + 0.75 * g, r: 1, top: 0.55, shade: 0.62 },
-    held: { look: kid, girth: 1.14, pose: mixPose(POSES.small, POSE.rest, 0.45 * close), elbow: [150 + sway, -790], l: 0.1 + 0.8 * g, r: 1, top: 0.7, shade: 0.55 },
+/** The small hand hangs there on its own, fast asleep. Then yours comes up from behind your belly, takes its weight, closes round it, and the thumb strokes its back */
+function hands(ctx, t, p, g) {
+  const come = lin(p.reach, p.hold, t);
+  const below = come > 0 ? 1060 * (1 - come) ** 2 : 2600; // how far your hand is still away, in thousandths of its length. Before it comes it is not in the picture at all
+  const close = s2(lin(p.hold - 0.12, p.hold + 0.4, t));
+  const stroke = t < p.stroke ? 0 : 0.5 - 0.5 * Math.cos((2 * Math.PI * (t - p.stroke)) / 1.7); // there and back
+  const sway = (1 - 0.7 * close) * osc(t, 1, 0.4, 0.55);
+  const held = mixPose(mixPose(POSE.relaxed, POSE.bowl, s2(lin(0.3, 0.95, come))), POSE.clasp, 0.84 * close); // it only opens on its way up
+  handInHand(ctx, MEET.x + 3 * sway, MEET.y - 8 * close + 1.5 * sway, MEET.size, {
+    yaw: 4, pitch: 0, roll: 22, small: 0.62, at: [-16, -240 - below, 132], way: [mix(-0.4, -0.22, close) + 0.02 * sway, 0.94, 0],
+    holder: { side: 'left', look: HOLDS(g), pose: { ...held, thumb: held.thumb.map((bend, i) => bend + [13, -6, 0, 6, 8][i] * stroke) }, elbow: [978, 906 + (MEET.size * below) / 1000], l: 0.12 + 0.75 * g, r: 1, top: 0.5, shade: 0.6 },
+    held: { side: 'right', look: KID(g), girth: 1.12, pose: mixPose(mixPose(POSES.small, POSE.relaxed, 0.35), POSE.rest, 0.5 * close), t, elbow: [70 - 5 * sway, -800], l: 0.25 + 0.6 * g, r: 1, top: 0.7, shade: 0.5 },
   });
 }
-/** The arm on our side lies on your belly and rises with it */
+/** The arm on our side lies on the carpet, only the shoulder rises with your breath */
 function restingArm(ctx, look, breath, g) {
-  const lift = (-8 * breath) / BODY;
-  scaled(ctx, 0, 0, BODY, (c) => fullArm(c, look, [372, 432 + 0.5 * lift], [628, 385 + lift], { pose: POSE.rest, side: 'right', yaw: 196, pitch: -20, roll: 78, l: 0.3 + 0.4 * g, r: 0.5, top: 0.8 }, { elbow: [508, 466], sun: [0.35, -0.9], shine: 0.6 + 0.3 * g }));
+  scaled(ctx, 0, 0, BODY, (c) => fullArm(c, look, [368, 428 - 2 * breath], [634, 474], { pose: POSE.rest, side: 'right', yaw: 222, pitch: 0, roll: 92, l: 0.3 + 0.4 * g, r: 0.5, top: 0.8 }, { elbow: [506, 472 - 0.6 * breath], sun: [0.35, -0.9], shine: 0.6 + 0.3 * g }));
 }
 
 export const carpetNight = (ctx, t, s) => carpetAt(ctx, t, carpetPlan(s));
 
 /**
- * 4.21 → 4.22: the shadow under the table closes. In the dark only two things are left: the golden edge, it sinks and becomes the edge of the bed, and the yellow folder with your name, it stretches and is you, lying on the carpet.
- * Then the moonlight comes in from the right and finds the small hand.
+ * 4.21 → 4.22: the golden edge of the table sinks and pulls the night in the child's room down behind it like a blind, until it is the edge of the bed. Below it the moonlight wanders over the floor from the right and finds the small hand.
+ * All that time the yellow folder stretches and is you, lying on the carpet. Your name stays on it for as long as it is a folder.
  */
 export const shadowIsBed = {
   k: 'fn', lead: 0.52, dur: 1.36,
   fn(ctx, u, before, after, t, s) {
     if (u <= 0) return before(ctx);
-    if (u >= 1) return after(ctx);
-    const DARK = 0.4;
-    const night = (alpha) => form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba(NIGHT, alpha));
-    if (u < DARK) {
-      before(ctx);
-      night(s2(lin(0, DARK - 0.04, u)));
-    } else {
-      after(ctx);
-      const x = mix(W + 320, -1180, s2(lin(DARK, 1, u)));
-      form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), null, sh(x, 300, x + 900, 170, NIGHT, 1, 1.4));
-    }
-    const { folder, edge } = underTheTable(t, s);
+    if (u >= 0.94) return after(ctx);
     const p = carpetPlan(timesOf(s, '4.22', '4.24'));
-    const gone = 1 - s2(lin(0.72, 0.9, u));
-    const down = s2(lin(0.08, 0.62, u));
-    ctx.save();
-    ctx.globalAlpha *= s2(lin(0, 0.14, u)) * gone;
-    // the edge of the table sinks and becomes the edge of the bed
-    const [y0, y1] = [EDGE, EDGE + 9].map((y, i) => mix(edge[i], movedAt(t, p, 0.75)([0, y])[1], down));
-    form(ctx, (c) => c.rect(-60, y0, W + 120, y1 - y0), mixHex(P.g3, '#8f89da', down), sh(0, y1 + 8, 0, mix(y0, y1, 0.2), mixHex('#7a4530', '#54479f', down), 0.85), sh(0, y0 - 6, 0, mix(y0, y1, 0.5), mixHex('#fff3c0', '#c9c5ff', down), 0.9));
-    // the folder is your coat
+    const { folder, edge, around, name } = underTheTable(t, s);
+    const lay = (picture, alpha, clip) => {
+      if (alpha <= 0) return;
+      ctx.save();
+      if (clip) {
+        ctx.beginPath();
+        clip(ctx);
+        ctx.clip();
+      }
+      ctx.globalAlpha *= alpha;
+      ctx.drawImage(picture, 0, 0, W, H);
+      ctx.restore();
+    };
+    const sinks = s2(lin(0.01, 0.52, u));
+    const [y0, y1] = [EDGE, EDGE + 9].map((y, i) => mix(edge[i], movedAt(t, p, 0.75)([0, y])[1], sinks));
+    // what is left of the night shift goes out
+    around(ctx);
+    form(ctx, (c) => c.rect(-60, y1, W + 120, H), rgba(NIGHT, s2(lin(0.04, 0.5, u))));
+    form(ctx, (c) => c.rect(-60, y0, W + 120, y1 - y0), mixHex(P.g3, '#8f89da', sinks), sh(0, y1 + 8, 0, mix(y0, y1, 0.2), mixHex('#7a4530', '#54479f', sinks), 0.85), sh(0, y0 - 6, 0, mix(y0, y1, 0.5), mixHex('#fff3c0', '#c9c5ff', sinks), 0.9));
+    // the room at night: above the edge all of it, below only as far as the moonlight has got
+    const room = snapshot('the room at night', (c) => carpetAt(c, t, p, { body: false }));
+    lay(room, s2(lin(0, 0.13, u)), (c) => c.rect(-10, -10, W + 20, y0 + 10));
+    const x = mix(W + 120, -940, s2(lin(0.3, 0.86, u)));
+    const reaches = snapshot('how far the moonlight reaches', (c) => form(c, (q) => q.rect(-10, -10, W + 20, H + 20), null, sh(x + 640, 380, x, 560, '#000000', 1, 1.5)));
+    const floor = snapshot('the floor in the moonlight', (c) => {
+      c.drawImage(room, 0, 0, W, H);
+      c.globalCompositeOperation = 'destination-in';
+      c.drawImage(reaches, 0, 0, W, H);
+    });
+    lay(floor, 1, (c) => c.rect(-10, y0, W + 20, H));
+    // the folder is your coat, and your name rides along on it
     const share = s2(lin(0.1, 0.66, u));
     const yellow = YOU(0).coat;
-    const lying = even(torsoShape(breathAt(t, p)).map(movedAt(t, p, 1)), 160);
-    form(ctx, morph(even(folder.map(([x, y]) => [x, y, 1]), 160), lying, share), mixHex('#e9a92f', yellow[0], share), sh(900, 1010, 930, 760, yellow[2], 0.85), sh(740, 640, 780, 780, yellow[1], 0.55));
-    ctx.restore();
+    const coat = morph(even(folder.map(([px, py]) => [px, py, 1]), 160), even(torsoShape(breathAt(t, p)).map(movedAt(t, p, 1)), 160), share);
+    const along = (points) => (c) => points.forEach(([px, py], i) => (i ? c.lineTo(px, py) : c.moveTo(px, py)));
+    form(ctx, coat, mixHex('#e9a92f', yellow[0], share), sh(900, 1010, 930, 760, yellow[2], 0.25 + 0.65 * share), sh(740, 640, 780, 780, yellow[1], 0.55 * share));
+    const label = snapshot('your name', (c) => {
+      c.translate(120 * s2(lin(0.1, 0.5, u)), 78 * share);
+      name(c);
+    });
+    lay(label, 1 - s2(lin(0.5, 0.68, u)), along(coat));
+    if (u < 0.2) lay(snapshot('under the table', before), 1 - s2(lin(0, 0.2, u)), along(folder));
+    // and at last there are folds and an arm in it
+    if (u > 0.7) lay(snapshot('you on the carpet', after), s2(lin(0.7, 0.93, u)));
     return undefined;
   },
 };
