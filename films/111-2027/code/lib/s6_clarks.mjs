@@ -1,0 +1,94 @@
+// S.17 · Out of your window and over the sleeping land to Jack Clark's house, much closer than before. Only its round window is awake, and it flickers.
+import { circlePts, form, glide, H, halo, limb, lin, mix, prng, rgba, s2, sh, W } from '../../../../bausatz/index.mjs';
+import { clarksHouse, flicker, roundWindow } from './clarks_house.mjs';
+import { eye } from './eye.mjs';
+import { smooth } from './passage.mjs';
+import { land, sky } from './s6_cab.mjs';
+import { neighbour, roundTree, standsAt } from './s6_house.mjs';
+import { inSteps, underneath } from './s6_teile.mjs';
+
+export function clarksPlan(s) {
+  return { start: s.r('S.17'), name: s.w('Jack Clark'), house: s.w("Clark's house"), end: s.r('S.18') };
+}
+/** Where we end: so many px are one metre of the house, its middle and the ground under it on the screen */
+export const CLOSE = { x: 836, y: 1186, k: 142 };
+const F = 1250;
+/** We never tilt, because the house is flat towards us: the horizon moves instead */
+function flight(t, p) {
+  const go = glide(t, [[p.start - 0.55, 0], [p.house - 0.02, 1]]);
+  const calm = glide(t, [[p.house - 0.3, 0], [p.end + 0.6, 1]]);
+  const far = Math.exp(mix(Math.log(168), Math.log(F / CLOSE.k), go)) * (1 - 0.025 * calm);
+  const high = mix(17, 2.5, go ** 1.4);
+  const horizon = mix(330, CLOSE.y - 2.5 * CLOSE.k, go ** 1.8);
+  const side = mix(4, (W / 2 - CLOSE.x) / CLOSE.k, go);
+  const see = eye({ at: [side, high, -far], f: F, cx: mix(538, W / 2, smooth(0, 0.42, go)), cy: horizon, near: 0.5 });
+  see.horizon = horizon;
+  see.go = go;
+  return see;
+}
+/** Where the house stands then: [x, y, k], and its round window as { x, y, r, frame } */
+export const clarksAt = (t, s) => flight(t, clarksPlan(s))([0, 0, 0]).slice(0, 3);
+export const clarksWindow = (t, s) => roundWindow(...clarksAt(t, s));
+
+const GROVE = [[-15, 14, 9], [14.5, 9, 8.4], [-22, 26, 11], [23, 22, 10.5], [-11.5, 6, 6.2], [31, 6, 8], [-34, 8, 9]];
+const BEFORE = [[-9.5, -9, 5.6], [15.5, -14, 6.4], [-21, -26, 7], [27, -34, 7.5], [-13, -48, 6.6], [12, -66, 6.8], [-34, -70, 8], [36, -84, 8]];
+const OTHERS = [[-48, 30, 0.5, 1.1], [52, 44, -0.5, 1.2], [-30, -60, 0.3, 1], [44, -44, -0.4, 1], [84, 20, -0.6, 1.2], [-86, -16, 0.6, 1.2]];
+/** Hollyhocks at the edge of his garden, close to us and still dark: [x, z, high, bend] in metres */
+const STEMS = [[1.7, -6.8, 2.74, -0.05], [2.42, -6.95, 3.02, 0.08], [1.93, -6.72, 2.98, 0.05], [2.62, -6.7, 2.7, 0.06], [2.17, -6.62, 2.8, 0.09]];
+const petals = (x, y, r, turn) => Array.from({ length: 45 }, (_, i) => {
+  const angle = (i / 45) * 2 * Math.PI;
+  const wide = r * (1 + 0.11 * Math.abs(Math.cos(2.5 * angle + turn)));
+  return [x + wide * Math.cos(angle), y + 0.9 * wide * Math.sin(angle)];
+});
+function hollyhocks(c, see, t) {
+  const [, , near] = see([2.2, 0, -6.7]);
+  if (near < 60) return;
+  const there = lin(60, 170, near);
+  const random = prng(1709);
+  const path = (shapes) => (q) => shapes.forEach((points) => { points.forEach(([x, y], i) => (i ? q.lineTo(x, y) : q.moveTo(x, y))); q.closePath(); });
+  for (const [x, z, high, bend] of STEMS) { // stem by stem, the nearer ones over the others
+    const at = (up) => see([x + (bend + 0.02 * Math.sin(1.1 * t + 5 * x)) * (up / high) ** 2, up, z]);
+    const [topX, topY, k] = at(high);
+    const [green, flowers, inner, hearts] = [[], [], [], []];
+    green.push(limb([at(1), at(0.7 * high), at(high)].map(([a, b]) => [a, b]), [0.02 * k, 0.016 * k, 0.007 * k], 24));
+    for (let i = 0; i < 15; i++) {
+      const [side, tilt, size] = [i % 2 ? 1 : -1, random(), random()];
+      const [sx, sy] = at(high - 0.02 - 0.052 * i - 0.0012 * i * i);
+      const r = Math.min(0.074, 0.012 + 0.0075 * i) * (0.86 + 0.28 * size) * k;
+      const [ox, oy] = [sx + side * r * (0.5 + 0.35 * tilt), sy + 0.1 * r];
+      if (i < 4) green.push(circlePts(ox, oy, r, 16));
+      else { flowers.push(petals(ox, oy, r, 6 * tilt)); inner.push(petals(ox - 0.06 * r, oy + 0.05 * r, 0.62 * r, 6 * tilt)); hearts.push(circlePts(ox - 0.08 * r, oy + 0.08 * r, 0.2 * r, 12)); }
+    }
+    const [left, right] = [topX - 0.13 * k, topX + 0.13 * k];
+    form(c, path(green), rgba('#12123f', there), sh(left, 0, topX + 0.03 * k, 0, '#5a3a62', 0.8 * there));
+    for (const [shapes, tone, warm, cold] of [[flowers, '#211b60', '#c0705c', '#5a68c8'], [inner, '#1a1652', '#7d4664', '#39408e']]) form(c, path(shapes), rgba(tone, there), sh(left - 0.02 * k, topY + 0.5 * k, topX + 0.03 * k, topY + 0.46 * k, warm, 0.85 * there), sh(right + 0.03 * k, topY, topX, topY + 0.1 * k, cold, 0.7 * there));
+    form(c, path(hearts), rgba('#e0a050', 0.5 * there));
+  }
+}
+/** The whole picture: the night outside. t runs through the flight. inside(c) = what we see behind the round window, see clarksHouse() */
+export function clarksNight(ctx, t, s, { inside = null } = {}) {
+  const p = clarksPlan(s);
+  const see = flight(t, p);
+  sky(ctx, see.horizon, 1);
+  land(ctx, see, 1);
+  // the moon, high on the right
+  const [mx, my] = [mix(1150, 1590, see.go), mix(60, 196, see.go)];
+  halo(ctx, mx, my, 300, '#8fa4f0', 0.4, { grain: 0.4 });
+  form(ctx, circlePts(mx, my, 46, 60), '#e6e4fb', sh(mx + 60, my - 20, mx - 26, my + 12, '#7f86d8', 0.95));
+  const things = [
+    ...OTHERS.map(([x, z, turn, size]) => ({ z, draw: () => neighbour(ctx, see, standsAt([x, z], turn, size), 0.5) })),
+    ...GROVE.map(([x, z, high], i) => ({ z, draw: () => roundTree(ctx, see, [x, z], high, i % 4) })),
+    { z: 0, draw: () => {
+      const [x, y, k] = see([0, 0, 0]);
+      underneath(ctx, x + k, y, 9 * k, '#05061f', 0.7, 0.08);
+      clarksHouse(ctx, x, y, k, t, { inside });
+      halo(ctx, x, y + 0.6 * k, 6 * k, '#e08a4a', 0.35 * flicker(t), { flat: 0.16, grain: 0.6 });
+    } },
+    ...BEFORE.map(([x, z, high], i) => ({ z, draw: () => roundTree(ctx, see, [x, z], high, i % 4) })),
+  ].sort((one, other) => other.z - one.z);
+  for (const { z, draw } of things) if (z - see.at[2] > 2.5) draw();
+  hollyhocks(ctx, see, t);
+}
+/** S.17 */
+export const clarks = (ctx, t, s) => clarksNight(ctx, t, s);
+void [H, s2];

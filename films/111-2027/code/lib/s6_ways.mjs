@@ -2,10 +2,11 @@
 import { form, H, halo, lin, mix, mixHex, rgba, s2, scaled, sh, trace, W, withUnit } from '../../../../bausatz/index.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
+import { awake } from './s6_awake.mjs';
 import { doorAt } from './s6_bus.mjs';
 import { cab, fieldHorizon, fieldLamps, grassLamp, STRUT } from './s6_cab.mjs';
 import { callHorizon, callPicture, callSheet, onCallRing } from './s6_call.mjs';
-import { everybody } from './s6_everybody.mjs';
+import { everybody, everybodyPlan, finger, KEY } from './s6_everybody.mjs';
 import { eveningAt, father, receiverAt } from './s6_father.mjs';
 import { drawingInKitchen } from './s6_kitchen.mjs';
 import { LYING, palm, receiverAlone } from './s6_palm.mjs';
@@ -191,6 +192,32 @@ export function pathIsRunway(ctx, u, before, after, t, s) {
   everybody(ctx, t, timesOf(s, 'S.13', 'S.16'), { way: smooth(0.02, 1, u) });
   const drop = smooth(0, 0.52, u);
   if (drop < 1) phoneInHand(ctx, t, s, { drop: [300 * drop, 1300 * drop] });
+}
+
+/** S.15 → S.16 · The finger stays where it is. Out of the talk key comes the light of the lamp beside your bed, and the key is its switch */
+export function keyIsSwitch(ctx, u, before, after, t, s) {
+  if (u === 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const next = timesOf(s, 'S.16', 'S.17');
+  everybody(ctx, t, s, { touch: false });
+  const [x, y] = KEY.press;
+  const open = lin(0.04, 1, u);
+  if (open > 0) {
+    const r = 210 * s2(lin(0, 0.26, open)) + 1560 * open ** 2.1;
+    lightOver(ctx, 'your lamp', (c) => awake(c, t, next, { on: mix(0.45, 1, s2(lin(0, 0.4, open))), touch: false }), ringOfLight(x, y, 0, r, 30 + 0.2 * r));
+    halo(ctx, x, y, 1.2 * r + 60, '#ffd488', 0.75 * Math.sin(Math.PI * Math.min(1, 1.3 * open)), { grain: 0.4 });
+  }
+  finger(ctx, t, everybodyPlan(s), smooth(next.a + 0.42, next.a + 1.02, t));
+}
+
+/** S.16 → S.17 · Out through your window. The room moves past us at its frame, the night behind it goes on */
+export function outOfTheWindow(ctx, u, before, after, t, s) {
+  if (u === 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  after(ctx);
+  const size = Math.exp(Math.log(8.6) * smooth(0, 0.94, u));
+  const [x, y] = [345, 396]; // in the lower left pane, so that no bar comes towards us
+  under(ctx, [size, 0, 0, size, x * (1 - size), y * (1 - size)], (c) => awake(c, t, s, { view: false }));
 }
 
 /** S.02 → S.03 · Down to the drawing that lies on the table. In the light of its door the real bus appears, at the same place */
