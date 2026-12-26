@@ -127,15 +127,18 @@ const SKYLINE = { wide: 2500, high: 700, line: 330 };
 const skyline = (bright) => art(`skyline behind the table ${bright}`, SKYLINE.wide, SKYLINE.high, (c) => {
   const { wide, high, line } = SKYLINE;
   const random = prng(2207);
-  const houses = (count, tallest, [tone, light, foot], dots) => {
+  const house = ([x, top, across], step, [tone, light, foot], dots, attic = false) => {
+    form(c, (q) => { q.rect(x, top, across, high - top); if (attic) q.rect(x + across * 0.3, top - 16, across * 0.3, 18); }, tone, sh(x + across + 6, 0, x + across * 0.35, 0, light, 0.75), sh(0, high, 0, line - 30, foot, 0.8));
+    for (let v = top + 13; v < high - 60; v += step) for (let h = x + 9; h < x + across - 8; h += step * 0.8) { const on = random(); if (dots && on > 0.62) form(c, (q) => q.rect(h, v, 5, 5.5), on > 0.9 ? '#9fe9ff' : '#ffd9a0'); }
+  };
+  const houses = (count, tallest, tones, dots) => {
     let x = -30;
     while (x < wide) {
       const across = 44 + 78 * random();
       if (count === 0 && x + across > 1470 && x < 1590) { x = 1590; continue; } // here stands the tower
       const tall = tallest * (0.42 + 0.58 * random());
-      const [top, gap, step, warm] = [line - tall, 4 + 26 * random() ** 2, 13 + 4 * random(), random()];
-      form(c, (q) => { q.rect(x, top, across, high - top); if (warm > 0.72) q.rect(x + across * 0.3, top - 16, across * 0.3, 18); }, tone, sh(x + across + 6, 0, x + across * 0.35, 0, light, 0.75), sh(0, high, 0, line - 30, foot, 0.8));
-      for (let v = top + 13; v < high - 60; v += step) for (let h = x + 9; h < x + across - 8; h += step * 0.8) { const on = random(); if (dots && on > 0.62) form(c, (q) => q.rect(h, v, 5, 5.5), on > 0.9 ? '#9fe9ff' : '#ffd9a0'); }
+      const [gap, step, warm] = [4 + 26 * random() ** 2, 13 + 4 * random(), random()];
+      house([x, line - tall, across], step, tones, dots, warm > 0.72);
       x += across + gap * (count > 0 ? 1 : 1.6);
     }
   };
@@ -145,7 +148,9 @@ const skyline = (bright) => art(`skyline behind the table ${bright}`, SKYLINE.wi
   for (const side of [-1, 1]) form(c, limb([[x0 + side * 46, line + 60], [x0 + side * 22, line - 70], [x0 + side * 5, line - 200], [x0, line - 268]], [5, 4, 3, 1.4], 40), mast[0], sh(x0 + 40, 0, x0 - 20, 0, mast[1], 0.7));
   for (const [dy, half] of [[-6, 34], [-64, 23], [-118, 14]]) form(c, (q) => q.rect(x0 - half, line + dy, 2 * half, 6), mast[1]);
   for (const [dy, half] of [[30, 41], [-34, 29], [-90, 19], [-146, 10]]) for (const side of [-1, 1]) form(c, limb([[x0 - side * half, line + dy + 24], [x0 + side * half * 0.8, line + dy - 24]], [1.7, 1.7], 4), mast[0]);
-  houses(0, 132, bright ? ['#5b78c0', '#9fb4e2', '#7f94d0'] : ['#23246e', '#3a378c', '#2c2a7a'], !bright);
+  const near = bright ? ['#5b78c0', '#9fb4e2', '#7f94d0'] : ['#23246e', '#3a378c', '#2c2a7a'];
+  houses(0, 132, near, !bright);
+  for (const low of [[1424, line + 4, 48], [1476, line + 34, 62], [1541, line + 20, 45]]) house(low, 14, near, !bright); // low houses hide its feet
 });
 function outside(ctx, see, t, p, day) {
   const line = see([0, see.at[1], 900])[1];

@@ -646,8 +646,8 @@ const treePicture = (mood, kind, seed) => art(`garden tree ${mood.name} ${kind} 
     }
   }
 });
-/** sunk = how deep the hedges and the nearer trees already stand in the ground. The trees at the horizon stay. */
-function distance(ctx, see, moods, sunk = 0) {
+/** sunk = how deep the hedges and the nearer trees already stand in the ground. far 1 … 0 = how much of the trees at the horizon still stands */
+function distance(ctx, see, moods, sunk = 0, far = 1) {
   const [x, , z] = see.at;
   const high = see.at[1] - sunk;
   const [tall, left] = [HIGH - sunk, 1 - sunk / HIGH];
@@ -660,7 +660,7 @@ function distance(ctx, see, moods, sunk = 0) {
     const thick = 0.8 * (1 - Math.exp(-deep / 210));
     if (thing.tree) {
       const [sx, size] = [W / 2 + (thing.x - x) * k, (thing.high * k) / 590];
-      const stays = thing.z > 280 ? 1 : left;
+      const stays = thing.z > 280 ? far : left;
       if (stays <= 0 || sx < -590 * size || sx > W + 590 * size || line + (high - thing.high) * k > H || line + high * k < 0) continue;
       const shown = stays < 1 ? 30 + 590 * stays : 640;
       for (const [mood, share] of moods) {
@@ -742,13 +742,14 @@ export const PLANS = [{ from: [-66, 18], to: [66, 58], k: 14 }, { from: [-60, -1
  * The whole garden for a camera from gardenEye. moods = [[mood, 1], [mood, share]], among = [[z, draw(ctx, see)], …] what stands between the hedges
  * lit = sun on the walls, sun = on the lawn, low = height of the sun, rim = light along the upper edges, plans = which pictures of the tops lie where, onLawn(c, plot) paints on the lawn from above, moves = the light on the lawn changes
  * sunk 0 … HIGH = the hedges sink into the ground until only their golden tops lie on it. The ground then has the height `sunk`, the camera must stand higher by as much. floor(ctx) paints on the ground, under all hedges, bare = it hides the whole lawn
+ * trees 1 … 0 = the trees at the horizon sink as well
  */
-export function garden(ctx, see, t, { moods = [[EVENING, 1]], lit = 1, rim = 0, sun = 1, low = null, haze = 1, plans = PLANS, among = [], sky = {}, onLawn = null, moves = false, sunk = 0, floor = null, bare = false } = {}) {
+export function garden(ctx, see, t, { moods = [[EVENING, 1]], lit = 1, rim = 0, sun = 1, low = null, haze = 1, plans = PLANS, among = [], sky = {}, onLawn = null, moves = false, sunk = 0, floor = null, bare = false, trees = 1 } = {}) {
   const line = horizonOf(see);
   gardenSky(ctx, line, t, moods, sky);
   form(ctx, (c) => c.rect(-60, line, W + 120, H + 80 - line), mixHex(mixTone(moods, 'lawn'), mixTone(moods, 'sunlit'), 0.86 * sun), sh(0, line - 10, 0, line + 190, mixTone(moods, 'haze'), 0.8));
   floor?.(ctx);
-  distance(ctx, see, moods, sunk);
+  distance(ctx, see, moods, sunk, trees);
   const over = see.at[1] - sunk;
   if (!bare) for (const [mood, share] of moods) if (share > 0) { lawn(ctx, see, mood, { sun, low, share, onLawn, moves, sunk }); if (over < 9) grass(ctx, see, mood, share * clamp((9 - over) / 3), sun, sunk); }
   if (floor && !bare) { // once more over the lawn itself, which was laid on it

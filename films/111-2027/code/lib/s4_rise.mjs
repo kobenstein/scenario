@@ -103,7 +103,7 @@ const sunny = (t, p, f = 900) => ({
   moods: [[SUNRISE, 1]], lit: 1, rim: 1, sun: 1, low: mix(0.24, 0.62, s2(lin(p.sun, p.sun + 2.8, t))), moves: t < p.sun + 2.8,
   sky: { sunAt: W / 2 + SUN_AT * f, sun: mix(-80, 26, s2(lin(p.sun, p.sun + 2.7, t))), clouds: [180, 170] },
 });
-/** 4.27: the hedges sink, the taxiway spreads, and then the ground carries nothing but paint, planes, ducks and you. planes = { keep, instead } of crossing(), when the planes become a chain in 4.28, and { gone: true } when the camera has passed them all */
+/** 4.27: the hedges sink, the taxiway spreads, and then the ground carries nothing but paint, planes, ducks and you. planes = { keep, instead } of crossing(), when the planes become a chain in 4.28, { gone: true } when the camera has passed them all, and trees 1 … 0 = the trees at the horizon sink */
 export function andDown(ctx, see, t, p, planes = {}) {
   const { next } = p;
   const line = see.cy;
@@ -114,7 +114,7 @@ export function andDown(ctx, see, t, p, planes = {}) {
   const base = sunny(t, p, see.f);
   const youFar = 1 - s2(lin(next.turn - 0.25, next.turn, t));
   garden(ctx, above, t, {
-    ...base, rim: 1 - 0.6 * (sunk / HIGH), moves: true, sunk, floor: (c) => tarmac(c, see, { wide, line, sunX }), bare: wide > 66,
+    ...base, rim: 1 - 0.6 * (sunk / HIGH), moves: true, sunk, trees: planes.trees ?? 1, floor: (c) => tarmac(c, see, { wide, line, sunX }), bare: wide > 66,
     among: [[0, () => { if (t < next.turn) youInTheO(ctx, see, t, p, youFar); }], [BED.z1 - 0.2, () => flowers(ctx, see, t, p)]].filter(([z]) => z > see.at[2] + 0.35),
   });
   if (!planes.gone) crossing(ctx, see, t, next, { line, sunX, paint: s2(lin(next.sunk - 0.35, next.sunk + 0.1, t)), you: t >= next.turn, ...planes });

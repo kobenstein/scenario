@@ -68,7 +68,7 @@ function jaw(ctx, side, open) {
   const upper = side > 0;
   form(ctx, (c) => blob(c, JAW.outer), '#2b2a80',
     sh(20, 60, 0, -170, '#100d40', 1),
-    sh(-250, -330, -130, -66, upper ? '#8a96f4' : '#ff9f74', 1, 1.5), // every light begins outside of the shape: no line where it ends
+    upper ? sh(-250, -330, -130, -66, '#8a96f4', 1, 1.5) : sh(-250, -300, -170, -120, '#8f7fe0', 0.9, 1.5), // every light begins outside of the shape: no line where it ends. The lower jaw stays dark, so it stands clear of the warm ground
     sh(900, 420, 860, 190, upper ? '#a0668a' : '#4a52b8', 1));
   form(ctx, (c) => blob(c, JAW.edge), '#b9c6fa', upper ? sh(-300, -140, -400, -60, '#666ed0', 1) : sh(-468, 0, -330, -100, '#ffe0ba', 1));
   ctx.restore();
@@ -124,7 +124,8 @@ export function chainPicture(ctx, t, p, { gold = (c, see) => hang(c, see, goldLi
     const done = all.filter((link) => { const [x, z] = wayAt(link.m - 36); return link.q >= 1 && see([x, 0, z])[3] > 6; }); // its right end is still in front of the lens
     chain(c, see, done.map((link) => ({ ...link, disc: link.gold ? null : (q, x, y, r) => turbine(q, x, y, r, { turn: spin + link.i, blur: mix(0.08, 0.3, speed), squash: 0.92, glow: 0.35 }) })), wayAt);
   };
-  andDown(ctx, see, t, p.rise, t < p.there ? { keep: (i) => i < FIRST || becomes(t, p, i) <= 0, instead: drawChain } : { gone: true });
+  const trees = 1 - s2(lin(p.fly + 0.1, p.there - 0.2, t)); // from this height they would only be dots on the ground
+  andDown(ctx, see, t, p.rise, t < p.there ? { keep: (i) => i < FIRST || becomes(t, p, i) <= 0, instead: drawChain, trees } : { gone: true, trees });
   if (t < p.there) return;
   // the sky above goes dark, the light stays at the horizon
   const dark = s2(lin(p.there, p.there + 0.8, t));
