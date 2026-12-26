@@ -1,6 +1,6 @@
 // S.04 and S.05 · Your father in his armchair, a small box on his knee. He lifts the lid, and what comes out is light: SOMETHING NEW. Then through his window over to the practice.
 // There his doctor sits next to the telephone, her chin in her hand, exactly as people have waited in all ages. This time she waits for him.
-import { circlePts, clamp, dress, form, glide, halo, H, limb, lin, mix, orb, P, personS, prng, rgba, s2, scaled, sh, W } from '../../../../bausatz/index.mjs';
+import { art, circlePts, clamp, dress, form, glide, halo, H, limb, lin, mix, orb, P, personS, prng, rgba, s2, scaled, sh, W } from '../../../../bausatz/index.mjs';
 import { POSE } from '../../../../bausatz/hands.mjs';
 import { smooth, through, zoomBetween } from './passage.mjs';
 import { onBody } from './s1_teile.mjs';
@@ -200,12 +200,13 @@ function livingRoom(c, t, s, p) {
   foundByMachine(c, t, p, open);
 }
 
-// ── the practice across the street ──
-const DOCTOR = dress(['#c9c4ee', '#ffffff', '#6a5fae'], ['#8a5a44', '#ffcf98', '#432730'], { hair: '#231638', jaw: 0.92 });
+// ── the practice across the street: one lamp above the telephone, and everything in the room has its light from there ──
+const DOCTOR = dress(['#dcc2e0', '#ffe2ac', '#5b479c'], ['#8f5a44', '#ffcb8c', '#41232f'], { hair: '#231638', jaw: 0.92 });
 export const PHONE = { x: 1262, y: 716, size: 2.05 };
 const DESK = { x0: 1010, x1: 1530, y: 716 };
 function eyeChart(c) {
-  form(c, (q) => q.roundRect(292, 128, 222, 372, 8), '#e8def4', sh(520, 0, 330, 0, '#8f80c4', 0.75));
+  form(c, (q) => q.roundRect(280, 138, 222, 372, 8), rgba('#1a1250', 0.55));
+  form(c, (q) => q.roundRect(292, 128, 222, 372, 8), '#f0dcd8', sh(276, 0, 500, 0, '#6b5aa8', 0.92), sh(528, 0, 470, 0, '#fff0cc', 0.8));
   // rows that become smaller and smaller, drawn as signs, not as letters
   const random = prng(12);
   [[1, 78], [2, 56], [3, 42], [4, 31], [5, 23], [6, 17]].forEach(([count, size], row) => {
@@ -220,43 +221,53 @@ function eyeChart(c) {
     }
   });
 }
-function practiceRoom(c, t, p) {
-  form(c, (q) => q.rect(100, -40, 1720, 900), '#54479e', sh(1900, 0, 900, 0, '#2c2470', 0.85), sh(80, 0, 420, 0, '#2c2470', 0.7), orb(1262, 520, 640, '#e6a56e', 0.7));
-  form(c, (q) => q.rect(100, 838, 1720, 200), '#332a78', sh(0, 1000, 0, 850, '#1b154c', 0.9));
-  form(c, (q) => q.rect(100, 828, 1720, 12), '#7466b8');
+/** The wall, the floor and what stands at the wall. Nothing in here moves, so it is one sheet */
+const practiceRoom = () => art('the practice', 1720, 1000, (c) => {
+  c.translate(-100, 40);
+  const { x } = PHONE;
+  form(c, (q) => q.rect(100, -40, 1720, 880), '#40297c', sh(90, 0, 760, 0, '#1a1350', 0.96), sh(1880, 0, 1480, 0, '#2a1b66', 0.9), orb(x, 430, 940, '#a8486e', 0.92), orb(x, 440, 640, '#ec8650', 0.9), orb(x, 400, 380, '#ffc266', 0.8));
+  form(c, (q) => q.rect(100, 838, 1720, 200), '#2b1c66', sh(90, 0, 700, 0, '#140e42', 0.9), orb(x, 770, 560, '#d0645a', 0.85), sh(0, 1010, 0, 880, '#140e42', 0.7));
+  form(c, (q) => q.rect(100, 824, 1720, 16), '#4a2f7e', orb(x, 830, 620, '#ffb066', 0.9));
   eyeChart(c);
-  // a cupboard with small boxes
-  form(c, (q) => q.roundRect(1570, 236, 240, 600, 8), '#3d338a', sh(1560, 0, 1700, 0, '#c98f86', 0.55), sh(0, 850, 0, 420, '#231c60', 0.8));
+  // a cupboard with small boxes, lit from its left
+  form(c, (q) => q.roundRect(1590, 246, 240, 590, 8), rgba('#1a1250', 0.5));
+  form(c, (q) => q.roundRect(1570, 236, 240, 600, 8), '#55307c', sh(1562, 0, 1640, 0, '#ffb070', 0.9), sh(0, 850, 0, 480, '#231560', 0.7));
   for (let row = 0; row < 3; row++) {
-    form(c, (q) => q.rect(1586, 262 + 182 * row, 220, 160), '#2a2268');
-    for (let i = 0; i < 4; i++) form(c, (q) => q.roundRect(1598 + 40 * i, 422 + 182 * row - [84, 112, 66, 98][(i + row) % 4], 32, [84, 112, 66, 98][(i + row) % 4], 4), ['#8f86c4', '#d9b5a0', '#5f8fd0', '#b9add8'][(i + 2 * row) % 4], sh(1640 + 40 * i, 0, 1606 + 40 * i, 0, '#40368c', 0.7));
+    form(c, (q) => q.rect(1586, 262 + 182 * row, 220, 160), '#251858', sh(1840, 0, 1640, 0, '#120c3c', 0.8));
+    for (let i = 0; i < 4; i++) {
+      const high = [84, 112, 66, 98][(i + row) % 4];
+      form(c, (q) => q.roundRect(1598 + 40 * i, 422 + 182 * row - high, 32, high, 4), ['#a98fd0', '#f0a47c', '#5f9fd8', '#d8b8dc'][(i + 2 * row) % 4], sh(1634 + 40 * i, 0, 1604 + 40 * i, 0, '#3c2c80', 0.85), sh(1596 + 40 * i, 0, 1608 + 40 * i, 0, '#ffe0a8', 0.8));
+    }
   }
-}
+}, 1.25);
+/** The lamp and its cone of light. The cone lies on everything that stands in it */
 function lampAbove(c) {
   const [x, y] = [PHONE.x, 196];
   form(c, limb([[x, -60], [x, y - 60]], [4, 4], 4), '#1b1450');
-  form(c, [[x - 86, y + 14], [x + 86, y + 14], [x + 330, DESK.y + 4], [x - 330, DESK.y + 4]], null, sh(x, y, x, DESK.y + 120, '#ffdc98', 0.62, 1.2));
-  form(c, (q) => { q.moveTo(x - 26, y - 66); q.lineTo(x + 26, y - 66); q.bezierCurveTo(x + 60, y - 30, x + 100, y - 20, x + 106, y + 14); q.lineTo(x - 106, y + 14); q.bezierCurveTo(x - 100, y - 20, x - 60, y - 30, x - 26, y - 66); q.closePath(); }, '#3aa6a0', sh(x - 110, 0, x + 10, 0, '#17405e', 0.9), sh(x + 116, 0, x + 40, 0, '#b8f5e8', 0.8));
-  form(c, (q) => q.ellipse(x, y + 14, 92, 10, 0, 0, 7), '#fff3cf');
-  halo(c, x, y + 20, 330, '#ffd48a', 0.75);
+  form(c, [[x - 92, y + 14], [x + 92, y + 14], [x + 262, DESK.y], [x - 262, DESK.y]], null, sh(x, y, x, DESK.y + 160, '#ffe9b0', 0.6, 1.1));
+  form(c, (q) => { q.moveTo(x - 30, y - 70); q.lineTo(x + 30, y - 70); q.bezierCurveTo(x + 66, y - 34, x + 116, y - 24, x + 124, y + 14); q.lineTo(x - 124, y + 14); q.bezierCurveTo(x - 116, y - 24, x - 66, y - 34, x - 30, y - 70); q.closePath(); }, '#1f8f94', sh(x - 130, 0, x + 6, 0, '#123a5c', 0.95), sh(x + 134, 0, x + 60, 0, '#a8f0e0', 0.85), sh(0, y + 18, 0, y - 6, '#ffdc94', 0.7));
+  form(c, (q) => q.ellipse(x, y + 14, 110, 11, 0, 0, 7), '#fff6d6');
+  halo(c, x, y + 24, 300, '#ffd98e', 0.9);
 }
 function deskWithPhone(c, lifted) {
+  underneath(c, PHONE.x, 926, 330, '#140a3c', 0.75);
   scaled(c, PHONE.x, PHONE.y, PHONE.size, (q) => telephone(q, { up: lifted ? 60 : 0 }));
-  form(c, (q) => { q.rect(DESK.x0 + 40, DESK.y + 20, 22, 174); q.rect(DESK.x1 - 62, DESK.y + 20, 22, 174); }, '#3f2a6a', sh(DESK.x0 + 66, 0, DESK.x0 + 36, 0, '#a86f78', 0.7), sh(DESK.x1 - 66, 0, DESK.x1 - 40, 0, '#a86f78', 0.7));
-  form(c, (q) => q.roundRect(DESK.x0, DESK.y, DESK.x1 - DESK.x0, 28, 6), '#a0688a', sh(DESK.x0 - 10, 0, DESK.x0 + 160, 0, '#5a3570', 0.7), sh(DESK.x1 + 10, 0, DESK.x1 - 160, 0, '#5a3570', 0.7), sh(0, DESK.y - 4, 0, DESK.y + 14, '#ffd9a0', 0.9));
+  form(c, (q) => { q.rect(DESK.x0 + 40, DESK.y + 20, 22, 190); q.rect(DESK.x1 - 62, DESK.y + 20, 22, 190); }, '#3a1c58', sh(DESK.x0 + 66, 0, DESK.x0 + 44, 0, '#e0805c', 0.8), sh(DESK.x1 - 66, 0, DESK.x1 - 46, 0, '#e0805c', 0.8), sh(0, DESK.y + 20, 0, DESK.y + 90, '#1f0f40', 0.8));
+  form(c, (q) => q.roundRect(DESK.x0, DESK.y, DESK.x1 - DESK.x0, 30, 6), '#b0605e', sh(DESK.x0 - 10, 0, DESK.x0 + 170, 0, '#5a2a60', 0.75), sh(DESK.x1 + 10, 0, DESK.x1 - 170, 0, '#5a2a60', 0.75), sh(0, DESK.y - 4, 0, DESK.y + 13, '#fff0bc', 0.95));
 }
 const chair = (c) => {
-  form(c, limb([[-24, -224], [-24, -70]], [12, 12], 6), '#2a2068');
-  for (const [dx, r] of [[-120, 9], [74, 9]]) form(c, limb([[-24, -74], [-24 + dx, -14]], [9, r], 6), '#2a2068', sh(-24 + dx + 10, 0, -24 + dx - 10, 0, '#8f7cc4', 0.6));
+  form(c, limb([[-24, -224], [-24, -70]], [12, 12], 6), '#2a1a5c', sh(-8, 0, -26, 0, '#e08a68', 0.7));
+  for (const [dx, r] of [[-120, 9], [74, 9]]) form(c, limb([[-24, -74], [-24 + dx, -14]], [9, r], 6), '#2a1a5c', sh(-24 + dx + 10, 0, -24 + dx - 10, 0, '#e08a68', 0.6));
   for (const dx of [-144, 50]) form(c, circlePts(dx, -10, 13, 16), '#1b1450');
-  form(c, (q) => q.roundRect(-146, -240, 226, 34, 17), '#2f8f96', sh(-150, 0, -20, 0, '#17405e', 0.85), sh(0, -244, 0, -222, '#8fe0d4', 0.6));
+  form(c, (q) => q.roundRect(-146, -240, 226, 34, 17), '#1f8f94', sh(-150, 0, 0, 0, '#123a5c', 0.9), sh(0, -244, 0, -222, '#a8f0e0', 0.6));
 };
 function doctor(c, t, p) {
   // for a moment she thinks that it rings
   const hopes = 0.42 * s2(lin(p.call - 0.62, p.call - 0.32, t)) * (1 - s2(lin(p.call + 0.02, p.call + 0.5, t)));
-  underneath(c, 640, 934, 330, '#130e40', 0.7);
+  form(c, [[690, 926, 1], [560, 912], [330, 918], [120, 934, 1], [120, 946, 1], [380, 946], [700, 944, 1]], rgba('#0d0835', 0.7)); // the shadow of her and her stool, away from the lamp
+  underneath(c, 640, 934, 330, '#0d0835', 0.8);
   waiting(c, 590, 930, 940, {
-    look: DOCTOR, hair: 'bun', t, l: 0.1, r: 1, shade: 0.72, seat: chair, awake: { up: hopes, hands: [236, -440], nod: 0.6, bow: 0.12 },
+    look: DOCTOR, hair: 'bun', t, l: 0.04, r: 1, shade: 0.9, seat: chair, awake: { up: hopes, hands: [236, -440], nod: 0.6, bow: 0.12 },
     chest: (q) => { // the stethoscope
       form(q, limb([[-20, -776], [36, -740], [62, -660], [52, -590]], [7, 7, 7, 7], 40), '#2b2370');
       form(q, circlePts(52, -578, 17, 24), '#8f86c4', sh(74, 0, 44, 0, '#ffffff', 0.8));
@@ -270,16 +281,18 @@ function practiceWindow(c, t, s, p) {
   c.beginPath();
   c.rect(x0, y0, x1 - x0, y1 - y0);
   c.clip();
-  practiceRoom(c, t, p);
+  c.drawImage(practiceRoom(), 100, -40, 1720, 1000);
   doctor(c, t, p);
   deskWithPhone(c, p.lifted);
   lampAbove(c);
-  form(c, [[x0 + 120, y0], [x0 + 330, y0], [x0 + 20, y1], [x0 - 190, y1]], rgba('#cfd8ff', 0.09));
-  form(c, [[x0 + 380, y0], [x0 + 440, y0], [x0 + 130, y1], [x0 + 70, y1]], rgba('#cfd8ff', 0.09));
+  form(c, [[x0 + 120, y0], [x0 + 330, y0], [x0 + 20, y1], [x0 - 190, y1]], rgba('#a8b8ff', 0.07));
+  form(c, [[x0 + 380, y0], [x0 + 440, y0], [x0 + 130, y1], [x0 + 70, y1]], rgba('#a8b8ff', 0.07));
   c.restore();
+  // the reveal of the window: outside it is evening, its inner edges have the light of the lamp
   const wide = 40;
-  form(c, (q) => { q.rect(x0 - wide, y0 - wide, x1 - x0 + 2 * wide, wide); q.rect(x0 - wide, y0, wide, y1 - y0); q.rect(x1, y0, wide, y1 - y0); }, '#8f82cc', sh(x0 - wide, 0, x0 + 4, 0, '#4a3f92', 0.8), sh(x1 + wide, 0, x1 + 6, 0, '#4a3f92', 0.8));
-  form(c, (q) => q.roundRect(x0 - 84, y1, x1 - x0 + 168, 50, 6), '#a89be0', sh(0, y1 + 60, 0, y1 + 14, '#4a3f92', 0.9), sh(0, y1 - 4, 0, y1 + 18, '#ffdca4', 0.7));
+  form(c, (q) => q.rect(x0 - wide, y0 - wide, x1 - x0 + 2 * wide, wide), '#3a2b80', orb(PHONE.x, y0, 760, '#c9785c', 0.85));
+  for (const [outer, inner] of [[x0 - wide, x0], [x1 + wide, x1]]) form(c, (q) => q.rect(Math.min(outer, inner), y0, wide, y1 - y0), '#5a3f92', sh(outer, 0, mix(outer, inner, 0.7), 0, '#2a2068', 0.95), sh(inner, 0, mix(inner, outer, 0.62), 0, '#ffb26e', 0.95));
+  form(c, (q) => q.roundRect(x0 - 84, y1, x1 - x0 + 168, 50, 6), '#6b4c98', sh(0, y1 + 60, 0, y1 + 16, '#2f2370', 0.95), orb(PHONE.x, y1 - 20, 620, '#ff9f62', 0.8), sh(0, y1 - 4, 0, y1 + 12, '#ffd89a', 0.85));
 }
 /** The house wall round it when we are close: bricks, in the evening */
 function practiceWall(c, a) {
