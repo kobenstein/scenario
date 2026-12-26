@@ -1,9 +1,9 @@
-# #118 · Stand (26.12.2026, 18:20 Wien)
+# #118 · Stand (26.12.2026, 20:05 Wien)
 
 **Hochgeladen: Video `LgQyfYp7Mws`, privat, Termin Sonntag 27.12.2026, 17:00 Wien.** Master 16:57,8, 3.348.674.757 Bytes, sha256 `8c5e5f4a0158d14893a04d2723da90b8dd53eb9a498bb9357c41ff3558ad29a5`, −14,0 LUFS, Spitze −1,3 dBTP. Thumbnail A gesetzt, Playlist Singularity eingetragen. Die Untertitel-Datei nimmt YouTube mit unserem Zugang nicht an (403), sie gehört zu den Studio-Schritten.
 
 **Offen:**
-1. Studio-Schritte am MacBook: Karte an Jakob steht seit 18:17 Wien im Film-Thread. Nach dem Tipp den Auftrag `studio-auftrag.txt` aus dem Projektordner starten (Werbung 3:14:18 · 5:40:00 · 8:45:22 · 13:52:22, Thumbnail-Test A/B/C, Endscreen, Untertitel).
+1. ~~Studio-Schritte am MacBook~~ **erledigt 26.12., 20:01 Wien**, nach dem Neuladen abgelesen: Werbung an („Für Anzeigen geeignet“, Eignung „Nichts davon“), vier feste Pausen 3:14:18 · 5:40:00 · 8:45:22 · 13:52:22 ohne Warnsymbol, Thumbnail-Test A/B/C angelegt (startet mit der Veröffentlichung), Endscreen ab 16:42:24, englische Untertitel veröffentlicht, bezahlte Werbung „Nein“, KI-Kennzeichnung Ja, kein Urheberrechtsanspruch. Bis der Test endet, Titel und Thumbnail nicht ändern.
 2. Master nach Drive „1 Film“ und auf die Platte 6A sichern (Weg: Notiz `master-sicherung-macbook`). Er liegt nur im Container unter `/tmp/f118/final/master.mp4`.
 3. Am 27.12. vor 17:00: ARC-Rangliste, Freelance-Test und Anwalts-Test noch einmal ansehen (`../../verpackung/faktenstand.md`), Beschreibung bei Bedarf nachziehen.
 4. Am 27.12. um 17:20: öffentlich? Test läuft? Werbung an? Kurs-Kommentar anpinnen. Danach Archiv, `films/belegung/118.json` löschen, nach 24 Stunden die Klickrate ansehen.
@@ -42,6 +42,7 @@ Die Modell-Sperre prüft seit dem 24.12. auch den Text. Die Stimme ist vom 23.12
 
 ## Endscreen
 Letztes Wort 16:41,8, Endbild bis 16:57,8. Links Video x 56, y 664, 640 × 360 · rechts Playlist x 1224, y 664, 640 × 360 · Abonnieren als Kreis um 960/868, Radius 110.
+Im Studio sitzen alle drei Elemente rund 100 px höher als oben geplant, weil Studio den unteren Rand nicht zulässt (Videos bei etwa y 564 bis 924, Abo-Kreis rund 300 px). Im fertigen Bild nachgezeichnet: Der Kreis berührt nur die Schuhe, Gesichter und Hände bleiben frei.
 
 ## Herkunft des Codes
 Alles unter `scenes/`, `lib/` und `audio/sfx/` stammt von Opus 5.6 mit Denkstufe max (`../verbrauch.md`). Den Beweis liefert die Modell-Sperre vor dem Endrender.
