@@ -174,22 +174,27 @@ function lampAt(n, side, share) {
 /** How far lamp n has come: the ring opens at its far end first */
 const openAt = (n, t, p) => smooth(p.every - 0.12 + 0.028 * (PAIRS - n), p.every + 0.85 + 0.028 * (PAIRS - n), t);
 
-/** One lamp of the runway: a dome of glass on a short foot, its light lies round it on the ground */
-function lampOn(ctx, see, [x, z], lit, size = 1) {
+/** When the ninth has landed the runway goes to sleep as well: its lamps go out pair by pair, from the far end to your bed. The pair right beside you stays, like the light in the hall. 1 = it burns, 0 = it is out */
+const burnsAt = (n, t, p) => (n === 0 ? 1 : 1 - s2(lin(0, 0.36, t - p.touch[8] - 0.45 - 0.2 * (PAIRS - 1 - n))));
+/** One lamp of the runway: a dome of glass on a short foot, its light lies round it on the ground. there 0..1 = how much of it can be seen, burns 0..1 = its light */
+function lampOn(ctx, see, [x, z], there, size = 1, burns = 1) {
   const [bx, by, px, deep] = see([x, 0, z]);
-  if (lit <= 0 || deep < 4 || bx < -300 || bx > W + 300 || by < -300 || by > H + 300) return;
+  if (there <= 0 || deep < 4 || bx < -300 || bx > W + 300 || by < -300 || by > H + 300) return;
   const k = px * size;
   const [hx, hy] = see([x, 1.25 * size, z]);
   const flat = flatAt(see, z);
-  halo(ctx, bx, by, 9 * k, '#ff9a3c', 0.62 * lit, { flat: Math.max(0.12, flat), grain: 0.45 });
-  halo(ctx, hx, hy, Math.max(9, 3.6 * k), '#ffb95e', 0.9 * lit, { grain: 0.2 });
+  const lit = there * burns;
+  if (lit > 0) {
+    halo(ctx, bx, by, 9 * k, '#ff9a3c', 0.62 * lit, { flat: Math.max(0.12, flat), grain: 0.45 });
+    halo(ctx, hx, hy, Math.max(9, 3.6 * k), '#ffb95e', 0.9 * lit, { grain: 0.2 });
+  }
   const r = Math.max(1.7, 0.62 * k);
-  if (r < 4) { form(ctx, circlePts(hx, hy, r, 10), '#fff3cd'); return; }
+  if (r < 4) { form(ctx, circlePts(hx, hy, r, 10), inSteps('#4b4590', '#fff3cd', burns)); return; }
   ctx.save();
-  ctx.globalAlpha *= lit;
+  ctx.globalAlpha *= there;
   form(ctx, (q) => q.ellipse(bx, by, 1.3 * r, 1.3 * r * Math.max(0.24, flat), 0, 0, 7), inSteps('#4a3a86', '#a4683f', flat), sh(bx, by + r, bx, by - r, inSteps('#1f1a58', '#6a3c3c', flat), 0.6));
   if (flat < 0.8) form(ctx, [[bx - 0.86 * r, by], [bx + 0.86 * r, by], [hx + 0.74 * r, hy], [hx - 0.74 * r, hy]], '#8a78c8', sh(bx - r, 0, bx + 0.3 * r, 0, '#4a3f96', 0.8));
-  form(ctx, circlePts(hx, hy, r, 26), '#ffd778', orb(hx, hy - 0.1 * r, 1.05 * r, '#ffffff', 0.95), sh(hx + r, hy + r, hx, hy + 0.1 * r, '#f09a3c', 0.55));
+  form(ctx, circlePts(hx, hy, r, 26), inSteps('#6a63b4', '#ffd778', burns), orb(hx, hy - 0.1 * r, 1.05 * r, '#ffffff', 0.95 * burns), sh(hx + r, hy + r, hx, hy + 0.1 * r, inSteps('#2f2a78', '#f09a3c', burns), 0.55));
   ctx.restore();
 }
 /** The line of light between the lamps. It is your ring at first, then it gets thinner until only the lamps are left */
@@ -493,7 +498,7 @@ function runway27(ctx, t, p) {
   for (let n = 0; n < PAIRS; n++) for (const side of [-1, 1]) {
     const e = openAt(n, t, p);
     const [x, z] = lampAt(n, side, e);
-    lamps.push({ z, draw: () => lampOn(ctx, see, [x, z], s2(lin(p.every - 0.02, p.every + 0.35, t)), mix(0.8, 1, e)) });
+    lamps.push({ z, draw: () => lampOn(ctx, see, [x, z], s2(lin(p.every - 0.02, p.every + 0.35, t)), mix(0.8, 1, e), burnsAt(n, t, p)) });
   }
   const nine = Array.from({ length: 9 }, (_, i) => ({ z: flightOf(i, t, p).at[2], draw: () => { oneOfNine(ctx, see, i, t, p, s2(lin(0.9, 1, leaves(i, t, p)))); } }));
   if (t < p.land - 0.6) roomLying(ctx, see, t, { metre: 30, warm: 1, cut: 1 - s2(lin(p.every, p.every + 0.45, t)) }); // from above your room still lies on the ground, in the light of the lamps round it
