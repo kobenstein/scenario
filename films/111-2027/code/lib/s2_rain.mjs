@@ -291,11 +291,23 @@ function fromAbove(c, { crouch, way, walk, look }, t, arms) {
 
 // ── her two hands ──
 const RAINY = { t: null, lines: 0.6, l: 0.55, r: 0.05, top: 0.7, shade: 0.8 };
-/** One arm of hers in centimetres: shoulder, elbow and palm, size = the length of the hand, from the wrist to the tip of the middle finger */
-function herArm(c, shoulder, elbow, palm, size, how, { wide = [40, 36, 27], part = 'all' } = {}) {
+/** One arm of hers in centimetres: shoulder, elbow and palm, size = the length of the hand, from the wrist to the tip of the middle finger, sun = where the light on it comes from */
+function herArm(c, shoulder, elbow, palm, size, how, { wide = [40, 36, 27], part = 'all', look = WATCHER, sun = [-0.5, -0.86] } = {}) {
   const unit = size / 118;
   const into = ([x, y]) => [x / unit, y / unit];
-  scaled(c, 0, 0, unit, (d) => fullArm(d, WATCHER, into(shoulder), into(palm), { ...RAINY, ...how }, { elbow: into(elbow), wide, sun: [-0.5, -0.86], shine: 0.95, shade: 0.7, part }));
+  scaled(c, 0, 0, unit, (d) => fullArm(d, look, into(shoulder), into(palm), { ...RAINY, ...how }, { elbow: into(elbow), wide, sun, shine: 0.95, shade: 0.7, part }));
+}
+/** The folds of the forearm's sleeve where the elbow bends: three wedges that begin wide in the bend and run out along the outside. half = half the sleeve there in centimetres, colour = its shadow, a 0..1 = how deep they are */
+function bendFolds(c, shoulder, elbow, wrist, half, colour, a) {
+  if (a <= 0) return;
+  const to = (point) => Math.atan2(point[1] - elbow[1], point[0] - elbow[0]);
+  const [one, two] = [to(shoulder), to(wrist)];
+  const inside = Math.sin(one - two) < 0 ? -1 : 1; // on which side of the forearm the bend lies
+  const [along, across] = [[Math.cos(two), Math.sin(two)], [-Math.sin(two) * inside, Math.cos(two) * inside]];
+  const at = (u, v) => [elbow[0] + half * (u * along[0] + v * across[0]), elbow[1] + half * (u * along[1] + v * across[1])];
+  for (const [from, bow, end, deep, thick] of [[0.55, 0.05, -0.34, -0.55, 0.075], [0.86, 0.62, 0.5, -0.3, 0.1], [1.2, 1.18, 1.32, 0.12, 0.07]]) {
+    form(c, limb([at(from, 1.02), at(bow, 0.35 + 0.4 * deep), at(end, deep)], [half * thick, 0.8 * half * thick, 0.05], 22), rgba(colour, 0.6 * a));
+  }
 }
 const HAND = 31; // her open hand
 /** Where her open hand is. out 0..1 = how far she holds it out */
@@ -316,12 +328,18 @@ function goodHand(t, q) {
   const how = { side: 'left', pose: mixPose(mixPose(POSE.fist, POSE.bottle, 0.35), mixPose(POSE.bowl, POSE.open, 0.2), open), yaw: mix(196, 2, turn), pitch: mix(0, 6, turn), roll: mix(-78, -96, turn), t, shade: mix(0.8, 0.35, open), l: mix(0.55, 1, open), r: mix(0.05, 0.9, open), top: 1 };
   const { grip } = handAt(...palm, size, { ...how, pose: POSE.bottle });
   const middle = [mix(grip.x, palm[0] - 0.1 * size, open), mix(grip.y, palm[1] - 0.03 * size, open)];
-  return { turn, open, up, size, palm, how, middle, elbow: [mix(-13, -7, up), mix(38, 55, up)], tall: mix(0.36, 0.92, open) * size };
+  return { turn, open, up, size, palm, how, middle, elbow: [mix(-13, -15, up), mix(38, 49, up)], tall: mix(0.36, 0.92, open) * size };
 }
+/** The arm that comes up to us: the nearer to the hand, the nearer to us and the wider is the sleeve. The medicine shines on it. part: 'upper' = from the shoulder to the elbow, it lies under her back · 'behind' = forearm, hand and the fingers behind the medicine · 'front' = the fingers before it */
 function drawGood(c, t, g, part) {
-  const wide = [mix(36, 33, g.up), mix(34, 38, g.up), mix(25, 31, g.up)];
-  if (part === 'behind') return herArm(c, [2, 20], g.elbow, g.palm, g.size, { ...g.how, only: 'behind' }, { wide });
-  return herArm(c, [2, 20], g.elbow, g.palm, g.size, g.how, { wide, part: 'front' });
+  const shoulder = [4, 15];
+  const near = Math.round(12 * g.open) / 12;
+  const look = { ...WATCHER, coat: [mixHex(COAT, '#c08c92', near), mixHex(LIT, '#ffe4b2', near), mixHex(SHADED, '#6a3f78', near)], skin: WATCHER.skin.map((tone, i) => mixHex(tone, ['#dd7f35', '#ffc777', '#7c3526'][i], 0.72 * near)) };
+  const how = { wide: [mix(36, 24, g.up), mix(34, 24, g.up), mix(25, 25, g.up)], sun: [mix(-0.5, -0.8, g.open), mix(-0.86, -0.6, g.open)] };
+  if (part === 'upper') return herArm(c, shoulder, g.elbow, g.palm, g.size, g.how, { ...how, part });
+  if (part === 'behind') return herArm(c, shoulder, g.elbow, g.palm, g.size, { ...g.how, only: 'behind' }, { ...how, look, part: 'below' });
+  herArm(c, shoulder, g.elbow, g.palm, g.size, g.how, { ...how, look, part: 'front' });
+  return bendFolds(c, shoulder, g.elbow, g.palm, (how.wide[1] * g.size) / 118, look.coat[2], smooth(0.35, 0.8, g.up));
 }
 
 // ── the recipe ──
@@ -494,6 +512,7 @@ export function rainPicture(ctx, t, s, { opened = () => 1, ground = 1, word = 1,
     onHer((c) => {
       fromAbove(c, her, t, (d) => {
         if (her.crouch > 0.5) openHand(d, t, out);
+        if (her.crouch > 0.5) drawGood(d, t, g, 'upper');
         if (g.up <= 0) goodThing(d);
       });
       waterInHand(c, t, out, t - q.nobody);
@@ -503,11 +522,16 @@ export function rainPicture(ctx, t, s, { opened = () => 1, ground = 1, word = 1,
   let gold = null;
   if (g.up > 0) {
     const [ax, ay] = [960 + (her.x + g.middle[0] - see.x) * see.k, 540 + (her.y + g.middle[1] - see.y) * see.k];
-    form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba('#0b0c30', 0.46 * light)); // the grey steps back
-    halo(ctx, ax, ay, 1050, '#d9683a', 0.5 * light, { grain: 0.25 });
-    halo(ctx, ax, ay, 520, '#ffa53e', 0.62 * light, { grain: 0.1 });
+    ctx.save(); // the grey day steps back, but keeps its shadows: it is multiplied, not covered
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillStyle = rgba('#4c4690', 0.82 * light);
+    ctx.fillRect(-60, -60, W + 120, H + 120);
+    ctx.restore();
+    halo(ctx, ax, ay, 1250, '#ff9a4a', 0.95 * light, { grain: 0.25, op: 'overlay' }); // the light falls on stone, paper and coat
+    halo(ctx, ax, ay, 820, '#ffb35c', 0.8 * light, { grain: 0.2, op: 'overlay' });
+    halo(ctx, ax, ay, 560, '#ff9a3e', 0.42 * light, { grain: 0.12 }); // and a little hangs in the wet air
     onHer(goodThing);
-    halo(ctx, ax, ay, 330, '#ffb350', 0.3 * light, { grain: 0 });
+    halo(ctx, ax, ay, 330, '#ffb350', 0.26 * light, { grain: 0 });
     gold = { x: ax, y: ay, r: 620, a: light };
   }
   rain(ctx, t, q, { a: wet, gold });

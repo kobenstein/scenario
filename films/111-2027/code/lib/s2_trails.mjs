@@ -231,7 +231,7 @@ export const lightIsATrail = {
     if (u < 0.86) {
       if (free < 1) before(ctx);
       else rainPicture(ctx, t, s, { held: false });
-      form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba('#0d1340', 0.86 * smooth(0, 0.5, u)));
+      form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba('#0d1340', smooth(0, 0.41, u))); // the light leaves her before the clouds come
     }
     // the sky opens from the line upwards and downwards
     const open = smooth(0.14, 0.9, u);
