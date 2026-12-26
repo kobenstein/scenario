@@ -24,7 +24,7 @@ const EVENING = { night: 0, evening: 1, last: 0, dusk: 0.72, morning: 0, late: 1
 function fieldPlan(s) {
   const p = nextPlan(timesOf(s, '5.32', '5.37'));
   const turns = p.somethings - 0.02;
-  return { ...p, gone: [p.falls + 0.5, p.falls + 2.02],leavesRing: p.f + 0.12, turns, touches: turns + 0.16, stays: p.you - 0.02, hangs: p.you - 0.24 };
+  return { ...p, gone: [p.falls + 0.5, p.falls + 2.02], leavesRing: p.f + 0.12, turns, touches: turns + 0.16, stays: p.you - 0.02, hangs: p.you - 0.24 };
 }
 /** 0 = late sun … 1 = the sun has gone */
 const sunGone = (t, p) => smooth(p.gone[0], p.gone[1], t);
@@ -47,7 +47,7 @@ function lateGround(ctx, see, last, back) {
 function youAndYourShadow(ctx, see, t, p, last) {
   const [, , k] = see([HERE[0], 0, HERE[1]]);
   const size = largerAt(k);
-  const lift = 1 - smooth(p.upwards - 0.1, p.there - 0.25, t); // your hand shields your eyes from the late sun, and sinks when it has gone
+  const lift = 1 - smooth(p.upwards + 0.02, p.upwards + 0.48, t); // your hand shields your eyes from the late sun, and sinks when it has gone
   yourShadow(ctx, see, HERE, { way: SHADE.way, long: 1.55 * (1 + 0.9 * last), size, a: 0.8 * (1 - smooth(0.1, 0.75, last)), lift });
   youThere(ctx, see, t, HERE, { size, looksUp: looksUpAt(t, p), dusk: last, sun: 1 - last, lift });
 }
@@ -301,7 +301,7 @@ function evening(ctx, see, t, p, last) {
   if (t < p.leavesRing) {
     grass(ctx, see, t, { a: 0 }, 0, close);
     youAndYourShadow(ctx, see, t, p, last);
-    grassInFront(ctx, see, t, 0, close, 0);
+    grassInFront(ctx, see, t, 0, smooth(78, 112, k), 0);
     return;
   }
   const light = ninth(see, far, t, p);
@@ -318,7 +318,7 @@ function evening(ctx, see, t, p, last) {
   if (lamp > 0) { // your shadow: it swings with the light, and then it grows towards us until it leaves the pool
     const from = behindPixel(see, light.x, light.y, light.deep);
     const away = [HERE[0] - from[0], HERE[1] - from[2]];
-    const cast = { way: away.map((value) => value / Math.hypot(...away)), long: glide(t, [[p.stays - 0.2, 0.9], [p.stays + 0.2, 1.1], [p.too, 1.5], [p.cut, 1.92]]), spread: 0.1, lift };
+    const cast = { way: away.map((value) => value / Math.hypot(...away)), long: glide(t, [[p.stays - 0.2, 1.3], [p.stays + 0.3, 1.42], [p.too, 1.62], [p.cut, 1.92]]), spread: 0.1, lift };
     yourShadow(ctx, see, HERE, { ...cast, a: 0.42 * lamp, colour: '#1b1f58' });
     yourShadow(ctx, see, HERE, { ...cast, a: 0.72 * lamp, colour: '#4a2440', within: rim });
   }

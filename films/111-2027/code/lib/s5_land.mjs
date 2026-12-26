@@ -84,7 +84,7 @@ export function sky(ctx, see, h, sun, drift) {
 }
 
 // ── the land behind the buildings ──
-const EARTH = [[0, '#7d4c8c', '#f1d3b0', '#e0a08c'], [2.8, '#523c8e', '#cdaebf', '#a5689a'], [9.8, '#2f2f7e', '#9a90cc', '#65509e'], [19, '#1a1f5c', '#6a6cbc', '#4a5598'], [40, '#1a1f5c', '#6a6cbc', '#3f7486'], [90, '#1a1f5c', '#6a6cbc', '#3f7486']];
+const EARTH = [[0, '#7d4c8c', '#f1d3b0', '#e0a08c'], [2.8, '#523c8e', '#cdaebf', '#a5689a'], [9.8, '#2f2f7e', '#9a90cc', '#65509e'], [14.5, '#24276d', '#8180c4', '#545a9c'], [19, '#1a1f5c', '#6a6cbc', '#477094'], [28, '#1a1f5c', '#6a6cbc', '#43828a'], [90, '#1a1f5c', '#6a6cbc', '#43828a']];
 /** Fields far out: [x0, x1, z0, z1, which tone] */
 const FIELDS = [[-900, -330, 620, 880, 0], [-300, -40, 560, 760, 1], [130, 560, 600, 800, 0], [600, 1000, 640, 900, 1], [-560, -120, 960, 1300, 1], [-60, 330, 900, 1180, 0], [420, 900, 1020, 1400, 0], [-1300, -620, 1000, 1500, 0], [-300, 260, 1420, 2100, 1], [380, 1300, 1700, 2500, 0], [-1500, -480, 1800, 2700, 1], [1000, 1700, 1050, 1500, 1]];
 const RIVER = [[-1500, 1350], [-820, 1120], [-420, 890], [-120, 830], [90, 880], [380, 860], [700, 980], [1200, 1240], [2200, 1500]];
@@ -120,7 +120,7 @@ export function land(ctx, see, t, h) {
     if (!seen.length) continue;
     const [, foot, k] = see([see.at[0], 0, z]);
     if (foot - 10 * k > H + 60) continue;
-    const [leaf, lit] = [[hours(h, '#4b3a86', '#a3a2d8', '#8a5a98'), hours(h, '#352f7c', '#8f92d0', '#67499a'), hours(h, '#252767', '#6f76c0', '#4c4190')][n], hours(h, '#a85c86', above > 0.02 ? '#b9bdec' : '#dfe4ff', '#ffb08a')];
+    const [leaf, lit] = [[hours(h, '#4b3a86', '#a3a2d8', '#8a5a98'), hours(h, '#352f7c', '#8f92d0', '#67499a'), hours(h, '#252767', '#6f76c0', '#43518f')][n], hours(h, '#a85c86', above > 0.02 ? '#b9bdec' : '#dfe4ff', '#ffb08a')];
     const stands = 1 - 0.75 * above; // from above one sees round crowns, from the ground a hedge down to the grass
     const shape = (list) => (c) => { for (const [x, y, r] of list) { c.moveTo(x + r, y); c.arc(x, y, r, 0, TURN); if (stands > 0.3) c.rect(x - 0.86 * r, y, 1.72 * r, Math.max(0, foot - y)); } };
     if (above <= 0.02) { form(ctx, shape(seen), leaf, sh(0, foot - 9.5 * k, 0, foot - 4 * k, lit, 0.7)); continue; }

@@ -1,6 +1,6 @@
 // 5.36 and 5.37 · You on the meadow, for a camera that falls from straight above until it stands behind you.
 // From far above you are built from rings, in metres. Close up you are the figure of the kit, foreshortened by the angle from which we look down on you.
-import { clamp, dress, form, limb, mix, mixHex, rgba, sh, trace } from '../../../../bausatz/index.mjs';
+import { canvas, clamp, dress, form, limb, memo, mix, mixHex, rgba, sh, trace } from '../../../../bausatz/index.mjs';
 import { POSE } from '../../../../bausatz/hands.mjs';
 import { outline, together } from './eye.mjs';
 import { smooth } from './passage.mjs';
@@ -14,9 +14,13 @@ const ARRIVED = 150.75;
 /** So much larger you are drawn than you are, or nobody would find you from far above. It fades out on the way down, and on the screen you always grow */
 export const largerAt = (k) => Math.max(1, (ARRIVED / k) ** 0.71);
 /** Below the first angle (radians the camera looks down) you are the figure of the kit, above the second one you are built from rings */
-const CLOSE = [0.5, 0.6];
+const CLOSE = [0.52, 0.6];
+/** Between these angles the rings take on the measures of the kit, so nobody sees the change from one to the other */
+const SETTLES = [0.63, 1.1];
 /** The coat, from its hem to the neck: [height, half width, half depth, metres in front of the middle] */
 const COAT = [[0.7, 0.24, 0.19, 0], [0.76, 0.237, 0.187, 0], [0.98, 0.205, 0.155, 0], [1.14, 0.19, 0.14, 0], [1.32, 0.215, 0.14, 0], [1.42, 0.19, 0.115, -0.01], [1.49, 0.1, 0.08, -0.02]];
+/** The same coat with the measures of the kit */
+const COAT_OF_KIT = [[0.51, 0.3, 0.2, 0], [0.6, 0.275, 0.185, 0], [0.75, 0.241, 0.161, 0], [1.01, 0.206, 0.137, 0], [1.25, 0.217, 0.143, 0], [1.405, 0.185, 0.119, -0.01], [1.47, 0.08, 0.06, -0.02]];
 
 // ── your shadow ──
 /** Half of your coat as you stand there, from the middle of its hem to your neck: [metres from the middle, height] */
@@ -63,6 +67,7 @@ function fromAbove(ctx, see, [x, z], { size, looksUp, lift, look, sun = [-0.7, -
   const flat = (point) => at(point).slice(0, 2);
   const k = at([0, 1.2, 0])[2] * size;
   const [sin, cos] = [Math.sin(see.tip), Math.cos(see.tip)];
+  const settled = 1 - smooth(...SETTLES, see.tip);
   const across = (high, deep) => Math.hypot(high * cos, deep * sin); // half the height of an egg on the screen
   const ring = ([high, wide, deep, ahead]) => Array.from({ length: 22 }, (_, i) => at([wide * Math.cos((i / 22) * TURN), high, ahead + deep * Math.sin((i / 22) * TURN)]));
   const [coat, lit, dark] = look.coat;
@@ -70,11 +75,11 @@ function fromAbove(ctx, see, [x, z], { size, looksUp, lift, look, sun = [-0.7, -
   const shade = (point, reach, alpha = 0.9) => { const [px, py] = flat(point); return sh(px - sun[0] * reach * k, py - sun[1] * reach * k, px, py, dark, alpha); };
   for (const side of [-1, 1]) { // legs and shoes
     form(ctx, limb([flat([side * 0.085, 0.75, 0]), flat([side * 0.09, 0.4, 0]), flat([side * 0.09, 0.06, 0])], [0.075 * k, 0.065 * k, 0.05 * k], 12), look.legs[0]);
-    form(ctx, limb([flat([side * 0.09, 0.03, -0.07]), flat([side * 0.1, 0.03, 0.17])], [0.045 * k, 0.05 * k], 10), look.shoe);
+    form(ctx, limb([flat([side * 0.09, 0.03, mix(-0.07, 0, settled)]), flat([side * 0.1, 0.03, 0.17])], [0.045 * k, 0.05 * k], 10), look.shoe);
   }
-  const rings = COAT.map(ring);
   const between = (hangs, raised, u) => hangs.map((point, i) => point.map((value, axis) => mix(value, raised[i][axis], u)));
-  const armAt = (side) => between([[side * 0.18, 1.39, -0.01], [side * 0.238, 1.1, -0.03], [side * 0.242, 0.82, 0.05], [side * 0.242, 0.76, 0.07]], [[0.18, 1.41, 0], [0.4, 1.47, 0.08], [0.15, 1.68, 0.13], [0.09, 1.71, 0.14]], side > 0 ? lift : 0);
+  const rings = between(COAT, COAT_OF_KIT, settled).map(ring);
+  const armAt = (side) => between([[side * mix(0.18, 0.165, settled), mix(1.39, 1.325, settled), -0.01], [side * mix(0.238, 0.262, settled), mix(1.1, 1.05, settled), -0.03], [side * 0.242, 0.82, 0.05], [side * 0.242, 0.76, 0.07]],[[0.18, 1.41, 0], [0.4, 1.47, 0.08], [0.15, 1.68, 0.13], [0.09, 1.71, 0.14]], side > 0 ? lift : 0);
   const arm = (side) => {
     const [shoulder, elbow, wrist, palm] = armAt(side).map(flat);
     form(ctx, (c) => c.arc(...palm, 0.05 * k, 0, TURN), look.skin[0], sh(palm[0] - 0.06 * k, palm[1] - 0.06 * k, palm[0], palm[1], look.skin[1], 0.8 * shine));
@@ -84,12 +89,12 @@ function fromAbove(ctx, see, [x, z], { size, looksUp, lift, look, sun = [-0.7, -
   arm(-1);
   if (lift < 0.5) arm(1);
   // the hood hangs on your back
-  const [hx, hy] = flat([0, 1.4, -0.13]);
-  form(ctx, (c) => c.ellipse(hx, hy, 0.135 * k, across(0.1, 0.09) * k, 0, 0, TURN), coat, sh(hx, hy + 0.12 * k, hx, hy - 0.02 * k, dark, 0.8), sh(hx - 0.14 * k, hy - 0.1 * k, hx + 0.02 * k, hy, lit, 0.85 * shine));
+  const [hx, hy] = flat([0, mix(1.4, 1.375, settled), -0.13]);
+  form(ctx, (c) => c.ellipse(hx, hy, mix(0.135, 0.185, settled) * k, across(mix(0.1, 0.15, settled), 0.09) * k, 0, 0, TURN), coat, sh(hx, hy + 0.12 * k, hx, hy - 0.02 * k, dark, 0.8), sh(hx - 0.14 * k, hy - 0.1 * k, hx + 0.02 * k, hy, lit, 0.85 * shine));
   // the head: black hair, and as soon as it leans back, the face
-  const [cx, cy] = flat([0, 1.62, -0.05 * looksUp]);
+  const [cx, cy] = flat([0, mix(1.62, 1.525, settled), -0.05 * looksUp]);
   form(ctx, (c) => c.ellipse(cx, cy, 0.1 * k, across(0.128, 0.118) * k, 0, 0, TURN), look.hair, sh(cx + sun[0] * 0.13 * k, cy + sun[1] * 0.13 * k, cx, cy, mixHex(look.hair, lit, 0.5), 0.8 * shine));
-  const from = mix(Math.PI / 2, 0.42, looksUp); // how far the face is turned away from the sky
+  const from = mix(Math.PI / 2, 0.6, looksUp); // how far the face is turned away from the sky. Seen from behind it has gone
   const facing = Math.sin(see.tip - from);
   if (facing > 0.03) form(ctx, (c) => c.ellipse(cx, cy - 0.07 * Math.cos(see.tip - from) * k, 0.074 * k, 0.092 * facing * k, 0, 0, TURN), look.skin[0], sh(cx + sun[0] * 0.1 * k, cy - 0.1 * k, cx + 0.03 * k, cy - 0.02 * k, look.skin[1], 0.9));
   if (lift >= 0.5) arm(1);
@@ -102,21 +107,38 @@ function fromAbove(ctx, see, [x, z], { size, looksUp, lift, look, sun = [-0.7, -
 export function youThere(ctx, see, t, feet, { size = 1, looksUp = 0, dusk = 0, lamp = 0, lift = 0, wind = 0, sun = 1 } = {}) {
   const look = youIn(dusk * (1 - lamp));
   const near = 1 - smooth(...CLOSE, see.tip);
-  if (near < 1) fromAbove(ctx, see, feet, { size, looksUp, lift, look, shine: mix(0.45, 1, sun) });
+  if (near < 1) {
+    ctx.save();
+    ctx.globalAlpha *= 1 - smooth(0.6, 1, near);
+    fromAbove(ctx, see, feet, { size, looksUp, lift, look, shine: mix(0.45, 1, sun) });
+    ctx.restore();
+  }
   if (near <= 0) return;
   const [x, y, k] = see([feet[0], 0, feet[1]]);
+  const figure = (c) => {
+    c.save();
+    c.translate(x, y);
+    c.scale(1, Math.cos(see.tip));
+    const hangs = (side) => ({ at: [side * 141 - 10 * wind, -446], elbow: [side * 150, -606], free: 1 });
+    const over = { on: lift, at: [42, -946], elbow: [214, -806], up: [1, -0.35, 0.2], face: [0, 0.6, -1], pose: POSE.flat, behind: 1 };
+    body(c, 0, 0, TALL * k * size, {
+      t, look, angle: BACK, hair: 'short', nod: looksUp, bowed: 0.42 * looksUp, wind, size: 112,
+      l: mix(mix(0.62, 1, sun), 0.95, lamp), r: mix(0.4, 0.95, lamp), shade: mix(0.5, 0.42, lamp), sun: [-0.5, -0.85], shine: mix(0.6, 1, Math.max(sun, lamp)), rim: 0.14,
+      left: hangs(-1), right: lift > 0 ? over : hangs(1),
+    });
+    c.restore();
+  };
+  if (near >= 1) { figure(ctx); return; }
+  // for a few frames both are there, and the second one comes as a whole: on a sheet of its own
+  const [sheet, c] = memo('s5 you on a sheet', () => canvas(SHEET, SHEET));
+  c.reset();
+  c.translate(SHEET / 2 - x, 0.8 * SHEET - y);
+  figure(c);
   ctx.save();
   ctx.globalAlpha *= near;
-  ctx.translate(x, y);
-  ctx.scale(1, Math.cos(see.tip));
-  const hangs = (side) => ({ at: [side * 141 - 10 * wind, -446], elbow: [side * 150, -606], free: 1 });
-  const over = { on: lift, at: [42, -946], elbow: [214, -806], up: [1, -0.35, 0.2], face: [0, 0.6, -1], pose: POSE.flat, behind: 1 };
-  body(ctx, 0, 0, TALL * k * size, {
-    t, look, angle: BACK, hair: 'short', nod: looksUp, bowed: 0.42 * looksUp, wind, size: 112,
-    l: mix(mix(0.62, 1, sun), 0.95, lamp), r: mix(0.4, 0.95, lamp), shade: mix(0.5, 0.42, lamp), sun: [-0.5, -0.85], shine: mix(0.6, 1, Math.max(sun, lamp)), rim: 0.14,
-    left: hangs(-1), right: lift > 0 ? over : hangs(1),
-  });
+  ctx.drawImage(sheet, x - SHEET / 2, y - 0.8 * SHEET);
   ctx.restore();
 }
+const SHEET = 420;
 /** Where your head is, for the light that lies on it: [x, y, px per metre] */
 export const headAt = (see, feet, size = 1) => { const [x, y, k] = see([feet[0], 0, feet[1]]); return [x, y - 0.93 * TALL * k * size * Math.cos(see.tip), k]; };
