@@ -120,15 +120,16 @@ Dr. Weber (2.10 bis 2.17) = Gras, Glas, Gewinde, fast nichts. Kein trauernder Ef
 | 2.35 · himself | +0.81 | 5:47.97 | Der Lichtkegel auf dem Pult geht auf, aus dem Saal wird der echte Ton | Mitte nach überall | 1,1 |
 | 2.36 · Clip | +0.00 | 5:48.59 | Echter Film bis 5:55.94: nur der Originalton, sonst nichts | überall | 7,35 |
 | 2.37 · In | -0.90 | 5:55.94 | Der Film schrumpft in einen Rahmen, der eine Landstraße ist: Reifen, offenes Land, ein warmer Abend | überall zur Mitte | 1,3 |
-| 2.37 · dead | -0.27 | 5:56.74 | Auf der Werbetafel rollt ein Plakat herunter; darunter gehen vierzig Laternen an, bis 5:57.2 | Mitte oben, dann die ganze Straße | 0,5 |
-| 2.37 · dead * | +0.20 | 5:57.21 | Fast die halbe Straße wird grau: Achtzehn Laternen gehen aus, ein schneller Lauf dumpfer Klicks, zwei Motoren sterben ab | links nach rechts | 1,0 |
-| 2.37 · patient | +0.06 | 5:58.28 | Die Lampe über der leeren Liege senkt den Kopf, ein müdes Gelenk | links der Mitte | 0,7 |
-| 2.37 · nothing | -0.30 | 5:59.50 | Ein Tuch fällt über das Mikroskop | rechts der Mitte | 1,0 |
-| 2.38 · Mostly | -0.56 | 6:01.19 | Die graue Straße wird Holz: ein Zimmer bei Nacht, eine Uhr | Mitte | 1,1 |
+| 2.37 · dead | -0.40 | 5:56.61 | Auf der Werbetafel rollt ein Plakat herunter, bis 5:57.1; darunter gehen vierzig Laternen an | Mitte oben, dann die ganze Straße | 0,5 |
+| 2.37 · dead * | +0.20 | 5:57.21 | Fast die halbe Straße wird grau: Achtzehn Laternen gehen aus, ein schneller Lauf dumpfer Klicks, ein Motor stirbt ab | links nach rechts | 0,8 |
+| 2.37 · no | -0.14 | 5:57.84 | Wir gehen hinunter auf die graue Strecke, durch dichten Nebel: alles Lebendige wird leise, nur noch Wind | von oben nach Mitte | 0,7 |
+| 2.37 · treated * | +0.16 | 5:59.11 | Die Lampe über der großen leeren Liege geht aus: ein Klick, ihr Hals sinkt, ein loser Schlauch tickt gegen den Ständer | Mitte, nah | 0,5 |
+| 2.37 · nothing | -0.46 | 5:59.34 | Wir gehen an der toten Straße entlang, Kies, Wind | links nach rechts | 0,8 |
+| 2.37 · tested * | +0.18 | 6:00.84 | Das Licht im Fuß des großen Mikroskops geht aus: derselbe Klick, tiefer | Mitte, nah | 0,3 |
+| 2.38 · Mostly | -0.56 | 6:01.19 | Wir gehen vom Asphalt zurück, und wo die Straße aufhört, beginnt eine Tischplatte: der Wind bleibt draußen, ein Zimmer bei Nacht, eine Uhr | Mitte | 1,1 |
 | 2.38 · paper * | -0.32 | 6:02.37 | Die Schreibtischlampe geht an, so groß wie ein Mond: ein schwerer Kippschalter | rechts oben | 0,3 |
-| 2.38 · paper | -0.16 | 6:02.53 | Acht Blätter fallen nacheinander auf den Stapel, jedes klingt wie ein Stockwerk, bis 6:03.67 | rechts der Mitte | 1,2 |
-| 2.38 · desk * | +0.02 | 6:03.89 | Ein Stempel schlägt obenauf, der ganze Tisch zittert | rechts der Mitte | 0,4 |
-| 2.39 · And | -0.66 | 6:04.23 | Die Lampe geht aus, der Schatten des Stapels steht als Turm auf, seine Fenster treiben auseinander und sind die Sterne | Mitte nach oben | 1,3 |
+| 2.38 · paper | +0.04 | 6:02.73 | Vier schwere Packen Papier fallen nacheinander auf den Stapel, jeder klingt wie ein Stockwerk (6:02.73, 6:03.11, 6:03.46, 6:03.90) | rechts der Mitte | 1,2 |
+| 2.39 · And | -0.66 | 6:04.23 | Die Lampe sinkt hinter dem Stapel wie eine Sonne und geht aus, sein Schatten wächst über den ganzen Tisch. Wir schauen hoch: Seine Fenster steigen auf und sind die Sterne, zwei Ringe gehen hinter der Tischkante auf | Mitte nach oben | 1,3 |
 | 2.39 · from | +0.02 | 6:05.01 | Wir sinken ins Gras und schauen hoch: Halme rascheln dicht an den Ohren, Grillen | überall, nah | 0,9 |
 | 2.39 · the | -0.25 | 6:05.58 | Zwei genau gleiche weiche Töne nebeneinander; das Gras bleibt unter uns, wir steigen zwischen ihnen hoch | links und rechts | 3,6 |
 | 2.39 · like | +0.00 | 6:08.51 | Rechts raschelt das Blatt Papier, ein einziges Mal | rechts | 0,5 |

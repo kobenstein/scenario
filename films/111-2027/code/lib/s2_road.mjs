@@ -1,24 +1,28 @@
 // 2.37 · The whole way of a medicine as a country road, from the lab on one hill to your door on the other. In the valley between them it lies grey and still: 45 percent, Marty Makary's own figure.
-// The frame around the real film is this road. It opens at the top, and its two halves fall over the hills; the film itself becomes a board at the roadside.
+// The frame around the real film is this road. It opens at the top, and its two halves fall over the hills; the film itself becomes a board at the roadside. Then we go down to the last two lights on the grey stretch (s2_dead.mjs).
 // All in px of the screen. The road is cut into 400 equal parts, so its shares can be measured in the picture: 112 alive, 180 dead, 108 alive.
-import { art, blob, canvas, clamp, form, H, halo, limb, lin, memo, mix, mixHex, orb, personF, plate, prng, resample, rgba, s2, scaled, sh, soft, spline, trace, type, W } from '../../../../bausatz/index.mjs';
-import { ampouleShape } from './ampoule.mjs';
+import { art, blob, canvas, clamp, form, H, halo, limb, lin, memo, mix, mixHex, orb, personF, plate, prng, rgba, s2, sh, soft, spline, trace, type, W } from '../../../../bausatz/index.mjs';
 import { smooth, through, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
+import { downAt, drawTheVan, lampPost, lastLights, onTheRoad, STAND, wideThrough } from './s2_dead.mjs';
 import { evenly } from './s3_teile.mjs';
 import { crown } from './trees.mjs';
 
 const TURN = 2 * Math.PI;
+/** wave = the grey runs along the road, stop = the van is caught in it, down = we go down there, travel = along the road from the couch to the microscope */
 export function roadPlan(s) {
   const row = timesOf(s, '2.37', '2.38');
-  const dead = row.w('dead');
-  return { a: row.a, b: row.b, dead, time: row.w('time'), patient: row.w('patient'), treated: row.w('treated'), nothing: row.w('nothing'), tested: row.w('tested'), wave: [dead + 0.2, dead + 1.2] };
+  const [dead, no, nothing] = [row.w('dead'), row.w('no'), row.w('nothing')];
+  return {
+    a: row.a, b: row.b, dead, treated: row.w('treated'), nothing, tested: row.w('tested'),
+    wave: [dead + 0.2, dead + 1], stop: dead + 0.9, down: [no - 0.14, no + 0.56], travel: [nothing - 0.46, nothing + 0.34],
+  };
 }
 
 // ── the way ──
 const PARTS = 400;
 const [DEAD, ALIVE] = [112, 292]; // 180 of 400 parts = 45 percent
-export const WAY = evenly(spline([[150, 500], [240, 542], [330, 520], [420, 478], [505, 500], [560, 575], [606, 665], [700, 748], [830, 790], [960, 800], [1090, 790], [1222, 748], [1318, 668], [1366, 575], [1425, 498], [1512, 470], [1600, 500], [1690, 522], [1790, 474]], 900), PARTS + 1);
+const WAY = evenly(spline([[150, 500], [240, 542], [330, 520], [420, 478], [505, 500], [556, 575], [598, 672], [662, 762], [752, 800], [860, 803], [965, 803], [1070, 803], [1178, 800], [1268, 762], [1332, 672], [1374, 575], [1425, 498], [1512, 470], [1600, 500], [1690, 522], [1790, 474]], 900), PARTS + 1);
 const wideAt = (y) => mix(56, 96, smooth(450, 790, y));
 /** The two edges of the road along any line of points. wide(point) = px across */
 function edges(points, wide = ([, y]) => wideAt(y)) {
@@ -211,14 +215,7 @@ export const yourHouse = () => art('house at the end of the road', 190, 190, (c)
   form(c, (q) => q.roundRect(-38, -30, 22, 32, [11, 11, 0, 0]), '#6a3f7a', sh(-14, 0, -34, 0, '#2a2464', 0.7));
   form(c, (q) => q.rect(18, -28, 24, 20), '#ffd98a', sh(42, -8, 20, -28, '#ff9f45', 0.7));
 }, 2);
-/** A street lamp, 100 units high, foot at (0, 0). The light itself is drawn later */
-const lampPost = () => art('street lamp of the road', 60, 120, (c) => {
-  c.translate(24, 114);
-  form(c, limb([[0, 2], [0, -60], [2, -90], [16, -98]], [3.4, 2.6, 2.4, 2.2], 24), '#2a2464', sh(-5, 0, 1, 0, '#a892e0', 0.8));
-  form(c, (q) => blob(q, [[8, -98, 1], [12, -106], [20, -107], [26, -98, 1]], { k: 0.4 }), '#3a3280', sh(6, -108, 18, -100, '#c9b6f0', 0.7));
-  form(c, (q) => q.ellipse(17, -97.5, 8, 3.4, 0, 0, TURN), '#6d6a88');
-}, 2);
-const LAMPS = Array.from({ length: 40 }, (_, i) => 10 * i + 5); // forty of them, and exactly eighteen stand in the grey part
+const LAMPS =Array.from({ length: 40 }, (_, i) => 10 * i + 5); // forty of them, and exactly eighteen stand in the grey part
 const glowSprite = () => soft('glow of a street lamp', 160, 160, (c) => { orbLight(c, 80, 80, 74, '#ffae4a', 0.85); orbLight(c, 80, 80, 34, '#ffe6ae', 1); }, 3, 1);
 function orbLight(c, x, y, r, colour, a) {
   const g = c.createRadialGradient(x, y, 0, x, y, r);
@@ -286,170 +283,35 @@ function pools(ctx, burns) {
   ctx.restore();
 }
 
-const VAN = { w: 156, h: 112 };
-/** A small delivery van that drives to the right, 150 units long, its wheels at (0, 0). In its round window stands the medicine */
-const drawVan = (c) => {
-  c.translate(VAN.w / 2, VAN.h - 12);
-  form(c, (q) => q.ellipse(0, 3, 72, 7, 0, 0, TURN), rgba('#0c0b2c', 0.45));
-  form(c, (q) => blob(q, [[24, -10, 1], [24, -74, 1], [48, -72], [62, -44], [72, -36], [74, -10, 1]], { k: 0.4 }), '#efe6d6', sh(80, 0, 40, -20, '#8a7abf', 0.9), sh(0, -2, 0, -34, '#7a6cb4', 0.7));
-  form(c, (q) => blob(q, [[33, -40, 1], [33, -64, 1], [47, -62], [57, -40, 1]], { k: 0.4 }), '#2a2a72', sh(30, -66, 48, -46, '#8fe6ff', 0.6));
-  form(c, (q) => q.roundRect(-74, -90, 100, 82, 12), '#fbf4e4', sh(30, 0, -20, 0, '#9a8cc8', 0.85), sh(0, -4, 0, -44, '#8a7abf', 0.6), sh(-78, -92, -40, -60, '#ffffff', 0.9));
-  form(c, (q) => { q.rect(-74, -24, 148, 9); }, '#6a55c0', sh(74, 0, 0, 0, '#352a80', 0.7));
-  form(c, (q) => q.arc(-24, -55, 27, 0, TURN), '#3b2f86');
-  form(c, (q) => q.arc(-24, -55, 23, 0, TURN), '#4a2f5e', orb(-24, -52, 26, '#ffb84a', 1));
-  form(c, (q) => ampouleShape(q, -24, -54, 40), '#f6cf62', sh(-10, 0, -26, 0, '#c07a2c', 0.8), sh(-36, 0, -26, 0, '#fffbe2', 0.9));
-  form(c, (q) => q.roundRect(-30.5, -79, 13, 9, 2.5), '#7a5fd0');
-  form(c, (q) => q.roundRect(68, -22, 9, 11, 4), '#fff3cc');
-  for (const x of [-44, 46]) {
-    form(c, (q) => q.arc(x, -9, 16, 0, TURN), '#17143f', sh(x - 14, -24, x, -10, '#6d62ab', 0.7));
-    form(c, (q) => q.arc(x, -9, 6.5, 0, TURN), '#c9c2e4', sh(x + 6, -2, x - 3, -11, '#6d62ab', 0.8));
-  }
-};
-const vanPicture = () => art('van with a medicine', VAN.w, VAN.h, drawVan, 2);
-/** The van that is caught in the grey part, once more: a passage lays something over the road and needs it on top. dark 0..1 = how far it has gone into the night. Same place as in the picture */
-export function vanThatWaits(ctx, dark) {
-  const step = Math.round(12 * dark) / 12;
-  const picture = art(`van in the dark ${step}`, VAN.w, VAN.h, (c) => {
-    c.save();
-    drawVan(c);
-    c.restore();
-    c.globalCompositeOperation = 'saturation';
-    c.fillStyle = 'rgb(122,122,134)';
-    c.fillRect(0, 0, VAN.w, VAN.h);
-    c.globalCompositeOperation = 'source-over';
-    c.fillStyle = rgba('#0c0d38', 0.86 * step);
-    c.fillRect(0, 0, VAN.w, VAN.h);
-    c.globalCompositeOperation = 'destination-in';
-    c.drawImage(vanPicture(), 0, 0, VAN.w, VAN.h);
-    c.globalCompositeOperation = 'source-over';
-  }, 5);
-  const [[x, y], [ax, ay], [bx, by]] = [WAY[176], WAY[169], WAY[184]];
-  const [angle, wide] = [Math.atan2(by - ay, bx - ax), wideAt(y)];
-  const size = (1.06 * wide) / 100;
-  ctx.save();
-  ctx.translate(x - 0.2 * wide * Math.sin(angle), y + 0.2 * wide * Math.cos(angle));
-  ctx.rotate(angle);
-  ctx.drawImage(picture, (-VAN.w / 2) * size, (12 - VAN.h) * size, VAN.w * size, VAN.h * size);
-  ctx.restore();
-}
 /** [part of the road it comes from, when, part where it stops, when]. The first one is caught in the grey part, two wait before it, and one has been through already and brings its medicine home */
+const CAUGHT = 201; // there the first one stops
 const vansOf = (q) => [
-  [104, q.a - 1.1, 176, q.dead + 0.95], [40, q.a - 1, 97, q.patient + 0.2], [-8, q.a - 0.6, 70, q.nothing + 0.2], [290, q.a - 1.4, 388, q.tested + 0.3],
-].map(([from, start, to, end]) => ({ at: (t) => mix(from, to, smooth(start, end, t)), to }));
-/** Draws them on any line of points that has the 401 parts of the road */
-function vans(ctx, t, q, points, lights) {
-  for (const van of vansOf(q)) {
-    const i = van.at(t);
-    if (i < 1) continue;
+  [104, q.a - 1.1, CAUGHT, q.stop], [40, q.a - 1, 97, q.dead + 1.4], [-8, q.a - 0.6, 70, q.treated + 0.6], [290, q.a - 1.4, 388, q.nothing + 1],
+].map(([from, start, to, end]) => ({ at: (t) => mix(from, to, smooth(start, end, t)), to, end }));
+/** Draws them on any line of points that has the 401 parts of the road. They keep to its far side. The one that is caught comes to rest where caughtVan() shows it from then on */
+function vans(ctx, t, q, points, lights, lane) { // lane = how far from the middle of the road they keep, 1 = as usual. On the frame of the film they begin at 0, else they would stick into its picture
+  for (const { at, to, end } of vansOf(q)) {
+    const i = at(t);
+    if (i < 1 || (to === CAUGHT && t >= end)) continue;
     const [k, share] = [Math.floor(clamp(i, 0, PARTS - 1)), i % 1];
     const [a, b] = [points[k], points[k + 1]];
     const [p0, p1] = [points[Math.max(0, k - 7)], points[Math.min(PARTS, k + 8)]];
-    const angle = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]);
+    const rest = to === CAUGHT ? smooth(end - 0.6, end, t) : 0;
+    const angle = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]) * (1 - rest);
     const [x, y] = [mix(a[0], b[0], share), mix(a[1], b[1], share)];
     const wide = wideAt(y);
-    const size = (1.06 * wide) / 100;
+    const size = mix((0.9 * wide) / 100, STAND.vanSize, rest);
     const grey = greyAt(i, t, q);
     const there = clamp((i - 1) / 5);
     ctx.save();
     ctx.globalAlpha *= there;
-    ctx.translate(x - 0.2 * wide * Math.sin(angle), y + 0.2 * wide * Math.cos(angle));
+    ctx.translate(mix(x + 0.16 * lane * wide * Math.sin(angle), STAND.van[0], rest), mix(y - 0.16 * lane * wide * Math.cos(angle), STAND.van[1], rest));
     ctx.rotate(angle);
     ctx.translate(0, -0.6 * size * (1 - grey) * Math.abs(Math.sin(9 * t + k)));
-    ctx.drawImage(vanPicture(), (-VAN.w / 2) * size, (12 - VAN.h) * size, VAN.w * size, VAN.h * size);
+    drawTheVan(ctx, size, grey);
     ctx.restore();
-    if (grey < 1) lights.push({ x: x + 0.72 * wide * Math.cos(angle) + 0.02 * wide, y: y + 0.72 * wide * Math.sin(angle) + 0.02 * wide, angle, wide, a: there * (1 - grey) });
+    if (grey < 1) lights.push({ x: x + 0.6 * wide * Math.cos(angle) + 0.2 * wide * Math.sin(angle), y: y + 0.6 * wide * Math.sin(angle) - 0.3 * wide * Math.cos(angle), angle, wide: 0.85 * wide, a: there * (1 - grey) * lane });
   }
-}
-
-/** The empty couch with its lamp. k = px per unit, the couch is 250 units long, its feet at (x, y). awake 1..0 = the lamp shines on it … it hangs down */
-function couch(ctx, x, y, k, awake) {
-  scaled(ctx, x, y, k, (c) => {
-    form(c, (q) => q.ellipse(6, 4, 150, 13, 0, 0, TURN), rgba('#0b1034', 0.5));
-    // the lamp behind it
-    const sleeps = 1 - awake;
-    const bow = [[88, -150], [88, -218], [88 + 40 * Math.cos(mix(-2.2, -2.75, sleeps)), -218 + 40 * Math.sin(mix(-2.2, -2.75, sleeps))]];
-    const last = [bow[2][0] + 44 * Math.cos(mix(-3.05, -4.45, sleeps)), bow[2][1] + 44 * Math.sin(mix(-3.05, -4.45, sleeps))];
-    form(c, limb([[88, 0], [88, -150]], [4, 3.4], 6), '#4a4690', sh(82, 0, 90, 0, '#c9c2f0', 0.8));
-    form(c, (q) => q.roundRect(66, -7, 46, 9, 4), '#3a3680');
-    if (awake > 0) {
-      c.save();
-      c.globalCompositeOperation = 'screen';
-      const g = c.createLinearGradient(last[0], last[1], last[0] - 20, -90);
-      g.addColorStop(0, rgba('#ffe6b0', 0.55 * awake));
-      g.addColorStop(1, rgba('#ffc878', 0.06 * awake));
-      c.fillStyle = g;
-      c.beginPath();
-      trace(c, [[last[0] - 22, last[1] + 4], [last[0] + 20, last[1] + 8], [70, -88], [-96, -88]]);
-      c.fill();
-      c.restore();
-    }
-    form(c, limb([...bow, last], [3.4, 3, 2.8, 2.8], 34), '#4a4690', sh(80, -240, 96, -210, '#c9c2f0', 0.7));
-    c.save();
-    c.translate(...last);
-    c.rotate(mix(-0.12, 0.62, sleeps));
-    form(c, (q) => blob(q, [[-31, 9, 1], [-24, -9], [0, -19], [24, -9], [31, 9, 1]], { k: 0.45 }), '#5a54a4', sh(-30, -18, 6, 0, '#e4defa', 0.8), sh(32, 10, 4, 0, '#2a2668', 0.7));
-    form(c, (q) => q.ellipse(0, 9, 31, 5.5, 0, 0, TURN), mixHex('#3a3670', '#fff3cc', Math.round(12 * awake) / 12));
-    c.restore();
-    // legs, cushion, the raised head end, a strip of paper and a pillow nobody has touched
-    for (const px of [-74, 92]) form(c, limb([[px, -66], [px, 0]], [4.4, 4], 6), '#3a3680', sh(px - 5, 0, px + 1, 0, '#b6aef0', 0.8));
-    form(c, limb([[-74, -20], [92, -20]], [3, 3], 6), '#3a3680');
-    form(c, (q) => q.roundRect(-84, -72, 188, 10, 5), '#322e74');
-    form(c, (q) => q.roundRect(-72, -96, 182, 27, 11), '#3aa2ae', sh(0, -66, 0, -90, '#1b4a78', 0.85), sh(0, -98, 0, -86, '#c9f2ec', 0.85));
-    c.save();
-    c.translate(-70, -84);
-    c.rotate(0.62);
-    form(c, (q) => q.roundRect(-92, -14, 100, 26, 11), '#3aa2ae', sh(0, 14, 0, -6, '#1b4a78', 0.85), sh(0, -16, 0, -4, '#c9f2ec', 0.85));
-    form(c, (q) => q.roundRect(-84, -29, 46, 19, 9), '#f6efe2', sh(0, -8, 0, -26, '#9a94cc', 0.8));
-    c.restore();
-    form(c, (q) => blob(q, [[-52, -99, 1], [96, -99], [112, -94], [115, -60], [113, -34, 1], [103, -36, 1], [105, -62], [100, -88], [90, -92], [-52, -92, 1]], { k: 0.3 }), '#f6efe2', sh(120, 0, 100, 0, '#a9a2d0', 0.7), sh(0, -88, 0, -98, '#c9c3e2', 0.6));
-  });
-}
-/** The outline of the cloth when it lies over the microscope, from the top to the right. Units of the microscope */
-const COVERED = [[-26, -326], [14, -322], [44, -286], [88, -226], [104, -150], [112, -76], [122, -8], [96, -14], [74, -4], [50, -13], [26, -3], [2, -13], [-24, -3], [-50, -13], [-74, -4], [-96, -13], [-120, -6], [-108, -72], [-94, -132], [-78, -206], [-60, -286]];
-/** The microscope. k = px per unit, it is 310 units high, its foot at (x, y). covered 0..1 = a cloth drops over it from above. It comes out from behind the board, which is drawn after it */
-function microscope(ctx, x, y, k, covered) {
-  scaled(ctx, x, y, k, (c) => {
-    form(c, (q) => q.ellipse(14, 4, 132, 14, 0, 0, TURN), rgba('#0b1034', 0.55));
-    if (covered < 1) {
-      const metal = (path, tone, ...more) => form(c, path, tone, ...more);
-      const [lit, dark] = ['#a7a4ee', '#14143f'];
-      metal((q) => blob(q, [[-92, 2, 1], [-92, -16], [-70, -30], [20, -34], [70, -46], [98, -26], [98, 2, 1]], { k: 0.4 }), '#34368a', sh(0, 6, 0, -34, dark, 0.85), sh(-98, -40, -40, -16, lit, 0.8));
-      metal(limb([[60, -30], [88, -110], [80, -190], [28, -232]], [24, 20, 18, 20], 40), '#34368a', sh(112, 0, 76, 0, dark, 0.85), sh(40, -240, 74, -180, lit, 0.7));
-      metal((q) => q.roundRect(-84, -112, 142, 15, 5), '#4a4ca4', sh(0, -94, 0, -108, dark, 0.8), sh(-88, 0, -30, 0, lit, 0.7)); // the stage with a slide of glass on it
-      metal((q) => q.roundRect(-58, -117, 60, 6, 2), '#8fe6ff', sh(4, 0, -40, 0, '#0f7f9f', 0.7));
-      metal((q) => q.roundRect(-48, -96, 40, 30, 6), '#2a2c74', sh(-50, 0, -30, 0, lit, 0.6));
-      c.save();
-      c.translate(-26, -158);
-      c.rotate(-0.12);
-      metal((q) => q.roundRect(-9, 2, 18, 38, 4), '#d79f38', sh(10, 0, -4, 0, '#6a3f24', 0.8), sh(-10, 0, -2, 0, '#fff2c0', 0.8));
-      metal((q) => q.roundRect(-22, -10, 44, 17, 8), '#c9ccff', sh(24, 0, -6, 0, '#4a4690', 0.9));
-      metal((q) => q.roundRect(-17, -118, 34, 110, 7), '#34368a', sh(20, 0, -4, 0, dark, 0.85), sh(-20, 0, -6, 0, lit, 0.8));
-      metal((q) => q.roundRect(-20, -78, 40, 12, 4), '#d79f38', sh(22, 0, -4, 0, '#6a3f24', 0.8), sh(-22, 0, -8, 0, '#fff2c0', 0.8));
-      metal((q) => q.roundRect(-13, -150, 26, 34, 5), '#d79f38', sh(15, 0, -4, 0, '#6a3f24', 0.8), sh(-15, 0, -5, 0, '#fff2c0', 0.8));
-      metal((q) => q.ellipse(0, -150, 15, 5, 0, 0, TURN), '#1b1b52');
-      c.restore();
-      for (const [px, py, r] of [[84, -128, 22], [84, -76, 14]]) metal((q) => q.arc(px, py, r, 0, TURN), '#d79f38', sh(px + r, py + r, px - 0.2 * r, py - 0.2 * r, '#6a3f24', 0.85), sh(px - r, py - r, px, py, '#fff2c0', 0.75), (q) => form(q, (z) => z.arc(px, py, 0.4 * r, 0, TURN), '#8f6126'));
-    }
-    if (covered <= 0) return;
-    const fall = clamp(covered / 0.55) ** 1.8; // it falls faster and faster, then its hem swings out and comes to rest
-    const rest = clamp((covered - 0.55) / 0.45);
-    const flare = 0.3 * Math.sin(Math.PI * Math.min(1, fall)) + 0.17 * Math.sin(3 * Math.PI * rest) * (1 - rest) ** 1.5;
-    const put = ([px, py]) => {
-      const low = clamp((py + 326) / 326); // 0 at its top, 1 at the hem
-      return [px * (1 + flare * low ** 1.6), py - 345 * (1 - fall) + 12 * flare * low * Math.sin(0.09 * px + 16 * covered)];
-    };
-    const points = memo('cloth on the microscope', () => resample(COVERED, 120)).map(put);
-    form(c, (q) => trace(q, points), '#a19ace', sh(136, -60, 10, -170, '#4d4690', 0.85), sh(-116, -300, -10, -190, '#efeafc', 0.85),
-      (q) => { // folds hang from its highest point, and little stars are printed on it
-        for (const [top, foot, deep] of [[[-30, -300], [-84, -4], 0.7], [[-14, -306], [-38, -4], 0.5], [[4, -300], [14, -4], 0.62], [[40, -268], [62, -6], 0.58], [[80, -210], [100, -8], 0.55]]) form(q, limb([top, [mix(top[0], foot[0], 0.35), mix(top[1], foot[1], 0.5)], foot].map(put), [1, 5, 8], 16), rgba('#5a5398', deep));
-        const random = prng(2377);
-        for (let i = 0; i < 26; i++) {
-          const [px, py] = put([-96 + 200 * random(), -290 + 270 * random()]);
-          form(q, Array.from({ length: 10 }, (_, n) => { const [r, angle] = [n % 2 ? 2.3 : 5.4, (n / 10) * TURN - Math.PI / 2]; return [px + r * Math.cos(angle), py + r * Math.sin(angle)]; }), rgba('#fbf4e4', 0.95));
-        }
-      });
-    form(c, limb(points.slice(38, 92).filter((_, i) => i % 3 === 0), [3.2, 3.2], 60), '#fbf4e4'); // the border of the cloth
-  });
 }
 
 // ── the board ──
@@ -541,7 +403,7 @@ function greyMask(t, q) {
  * The whole picture. road = whether the painted road lies there already (the passage brings its own), line = the points the vans drive on, grown(i) = how far the lamps have come out of the ground,
  * burns(i) = how bright they are, at = where the board stands, film(ctx), rolled, frame as in board(), stands as in legs() · over(ctx, lit) = a road of its own above everything on the land, before the vans come
  */
-function countryside(ctx, t, q, { road = true, line: points = WAY, grown = () => 1, burns = () => 1, at = BOARD, film = null, rolled = 1, stands = 1, frame = 1, over = null } = {}) {
+function countryside(ctx, t, q, { road = true, line: points = WAY, grown = () => 1, burns = () => 1, at = BOARD, film = null, rolled = 1, stands = 1, frame = 1, lane = 1, over = null } = {}) {
   ctx.drawImage(land(), -60, -60);
   const list = EDGES();
   const now = front(t, q);
@@ -567,12 +429,8 @@ function countryside(ctx, t, q, { road = true, line: points = WAY, grown = () =>
   if (still > 0) halo(ctx, 960, 600, 520, '#d5d1e2', 0.86 * still, { flat: 0.36, op: 'source-over', grain: 0.16 });
   legs(ctx, at, stands);
   posts(ctx, grown);
-  const lights = [];
-  couch(ctx, 806, 716, 1.02, 1 - smooth(q.patient + 0.06, q.treated + 0.02, t));
-  microscope(ctx, 1130, 724, 0.92, lin(q.nothing - 0.3, q.nothing + 0.72, t));
   over?.(ctx, lit);
   board(ctx, at, { film, rolled, frame });
-  vans(ctx, t, q, points, lights);
   // the colours go out of the valley, and with them the light
   if (now > DEAD) {
     const mask = greyMask(t, q);
@@ -586,6 +444,8 @@ function countryside(ctx, t, q, { road = true, line: points = WAY, grown = () =>
     ctx.drawImage(mask, -60, -60);
     ctx.restore();
   }
+  const lights = [];
+  vans(ctx, t, q, points, lights, lane);
   lampLight(ctx, t, grown, lit);
   for (const { x, y, angle, wide, a } of lights) {
     halo(ctx, x, y, 0.42 * wide, '#ffd28a', 0.9 * a, { grain: 0.05 });
@@ -607,12 +467,16 @@ function foreground(ctx, t, there = 1) {
   form(ctx, (c) => c.rect(-60, 960, W + 120, 180), null, sh(0, 1130, 0, 950, '#080a2a', 0.8 * there));
 }
 
-/** 2.37 */
-export function roadPicture(ctx, t, s) {
+/** 2.37. First the whole road. With "no patient" we go down to the last two lights on its grey stretch: the land goes away in the fog, and the road comes out of it before our feet */
+export function roadPicture(ctx, t, s, look) {
   const q = roadPlan(s);
-  const closer = 1 + 0.045 * s2(lin(q.a + 0.3, q.b + 0.6, t));
-  through(ctx, { x: 960, y: 560, r: 100 }, { x: 960, y: 560, r: 100 * closer }, (c) => countryside(c, t, q));
-  foreground(ctx, t);
+  const down = downAt(t, q);
+  const air = smooth(0.3, 0.62, down);
+  if (air < 1) {
+    through(ctx, ...wideThrough(t, q), (c) => countryside(c, t, q));
+    foreground(ctx, t, 1 - smooth(0.04, 0.4, down));
+  }
+  onTheRoad(ctx, t, q, { air, clear: smooth(0.6, 0.96, down), look });
 }
 
 // ── out of the real film ──
@@ -670,7 +534,7 @@ export const frameIsARoad = {
       pools(c, lit);
     };
     countryside(ctx, t, q, {
-      road: open >= 1, line: points, at, film: clip, rolled: lin(q.dead - 0.27, q.dead + 0.2, seconds), frame: smooth(0.3, 0.5, u), stands: smooth(0.42, 0.72, u),
+      road: open >= 1, line: points, at, film: clip, rolled: lin(q.dead - 0.4, q.dead + 0.05, seconds), frame: smooth(0.3, 0.5, u), stands: smooth(0.42, 0.72, u), lane: smooth(0.02, 0.3, u),
       grown: (i) => later(i, 0.66, 0.26),
       burns: (i) => later(i, 0.76, 0.18),
       over: (c, lit) => {
@@ -687,5 +551,6 @@ export const frameIsARoad = {
       },
     });
     foreground(ctx, t, smooth(0.12, 0.66, u));
+    lastLights(ctx, t, q, { grown: later(200, 0.64, 0.24) }); // couch and microscope come out of the ground together with the lamps
   },
 };
