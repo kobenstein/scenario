@@ -3,7 +3,7 @@ import { H, LOOK, STRIDE, W, at, bk, blob, box, c3i, c3o, circlePts, clamp, disc
 import * as K6 from '../lib/s6_parts.mjs';
 import { NARA, camW, field5, glowBall, naraS, saucer5, star5 } from '../lib/s5_parts.mjs';
 import { openInto, setClipOut } from './clips123.mjs';
-const { art, sh, shw, leaf6, facade6b, KR, room62, table62, legs62, shadow62, patch62, planeImg, planeRows, carry62, pots62, POTS62, potsOn62, view62, viewP62, HB, PASTE4, blankStrip, hoarding, lampPools, street604, CHRI, balloonPt, field6, rectPt, room622, stripPath, topMan, tree6, DOOR6, KOKO, NEWSP, SHEET, TB, TOYS, back, capBig, chair3, cup6, fibres, FOLK6, forearm, gooseMic, kokoF, marker, megaphone, newsArt, oath6, pen6, reach, senateWall, sheet6, sheetGeo, toy, cam3, clipTo, dist, faded, fill, kokoS, leafShade6, limb, penHand6, restHand6, mixCam, moneyTower, palm6, penBig, paneLight6, paperRoll, planeType, poly, rise, seg, sil6, skyline, typeS: type, veil, WIFE, fine, shf, slack, xl, turned } = K6;
+const { footed6, art, sh, shw, leaf6, facade6b, KR, room62, table62, legs62, shadow62, patch62, planeImg, planeRows, carry62, pots62, POTS62, potsOn62, view62, viewP62, HB, PASTE4, blankStrip, hoarding, lampPools, street604, CHRI, balloonPt, field6, rectPt, room622, stripPath, topMan, tree6, DOOR6, KOKO, NEWSP, SHEET, TB, TOYS, back, capBig, chair3, cup6, fibres, FOLK6, forearm, gooseMic, kokoF, marker, megaphone, newsArt, oath6, pen6, reach, senateWall, sheet6, sheetGeo, toy, cam3, clipTo, dist, faded, fill, kokoS, leafShade6, limb, penHand6, restHand6, mixCam, moneyTower, palm6, penBig, paneLight6, paperRoll, planeType, poly, rise, seg, sil6, skyline, typeS: type, veil, WIFE, fine, shf, slack, xl, turned } = K6;
 
 const c3io = (x) => { x = clamp(x); return x < .5 ? 4 * x ** 3 : 1 - 4 * (1 - x) ** 3; };   // cubic in-out, between s2 and q4
 const flow = (u) => .5 * s2(u) + .5 * c3io(u);   // for long camera moves: no single frame carries more than its share
@@ -234,7 +234,7 @@ export default (T, R) => {
     // the line they did not quite reach
     ctx.save(); ctx.translate(X0 + side, Y0); ctx.scale(near9, near9); ctx.translate(-X0, -Y0);
     const out = c3i(lin(w9.next - .60, w9.next - .22, t)), lu = xo(lin(w9.two - .06, w9.mil + .2, t)); if (lu > 0 && out < 1) { const x1 = 1738, x0 = 905; seg(ctx, mix(x1, x0, lu) + (x1 - x0) * out, T9.line, x1, T9.line, 6, '#ffd48a', 1, 'butt'); }
-    if (t < w9.next) { rise(ctx, t, 'ALMOST', w9.alm + .02, T9.x[1], T9.y - 12 * T9.lh - 13, { size: 92, align: 'center', color: '#ffd48a', out, cut: .1 }); rise(ctx, t, '$2,000,000', w9.two, 1738, T9.line - 23, { size: 128, align: 'right', color: '#fff4d8', dur: .5, out, cut: .18 }); } ctx.restore();
+    if (t < w9.next) { rise(ctx, t, 'ALMOST', w9.alm + .02, T9.x[1], T9.y - 12 * T9.lh - 13, { size: 92, align: 'center', color: '#ffd48a', out, cut: .1 }); rise(ctx, t, '$2,000,000', w9.two, 1738, T9.line - 21, { size: 112, align: 'right', color: '#fff4d8', dur: .5, out, cut: .18 }); } ctx.restore();
     if (tow && n < 1) halo(ctx, SUN9, ys9, 330, '#ffe9a8', .34 * (1 - s2(lin(.3, .9, n))));   // the glare eats a little of the edges
     if (v > 0) frame610(ctx, t, v, nt, dw); folk609(ctx, t, z, v, dk); };
   const folk609 = (ctx, t, z, v, dk) => { const dm = dim9(t) * (1 - dk); if (dm <= .003) return two609(ctx, t, z, v, dk, dm); lay(ctx, 'paar9', .9999, (c) => { two609(c, t, z, v, dk, dm); c.globalCompositeOperation = 'source-atop'; c.globalAlpha = .38 * dm; c.fillStyle = '#2c1a4c'; c.fillRect(-4000, -4000, 10000, 10000); }); };
@@ -624,7 +624,7 @@ export default (T, R) => {
   const wO = { a: R['6.25'], go: g('go', R['6.25']), sl: g('slowly', R['6.25']), op: g('open', R['6.25']), ab: g('about', R['6.25']), ten: g('ten', R['6.25']), next: R['6.26'] };
   const wP = { a: R['6.26'], him: g('him', R['6.26']), most: g('most', R['6.26']), dan: g('danger', R['6.26']), inn: g('in', g('danger', R['6.26'])), hur: g('hurry', R['6.26']), next: R['6.27'] };
   // the lettering on the land, the same from the air (6.24, 6.25) and behind the wall (6.26): text, x, line, size, its word. Both numbers are one man's estimate
-  const LAND24 = [[['MORE THAN', 436, 226, 150, wN.more], ['70 %', 1130, 226, 214, wN.sev], ['DANIEL KOKOTAJLO’S ESTIMATE', 440, 284, 30, wN.ch]], [['ABOUT', 436, 226, 150, wO.ab], ['10 %', 855, 226, 214, wO.ten], ['DANIEL KOKOTAJLO’S ESTIMATE', 440, 284, 30, wO.a - .25], ['· SLOWLY', 1015, 284, 30, wO.sl], [', IN THE OPEN', 1179, 284, 30, wO.op]]];
+  const LAND24 = [[['MORE THAN', 436, 226, 150, wN.more], ['70 %', 1130, 226, 200, wN.sev], ['DANIEL KOKOTAJLO’S ESTIMATE', 440, 284, 30, wN.ch]], [['ABOUT', 436, 226, 150, wO.ab], ['10 %', 855, 226, 200, wO.ten], ['DANIEL KOKOTAJLO’S ESTIMATE', 440, 284, 30, wO.a - .25], ['· SLOWLY', 1015, 284, 30, wO.sl], [', IN THE OPEN', 1179, 284, 30, wO.op]]];
   const FARM6 = [0, 3, 2, 3, 0, 2, 3, 2, 0].map((i) => FOLK6[i]);   // who works on the land: no blue coats, blue is Christiano
   const FA = { x: 60, y: 330, w: 1800, h: 830 }, OB = -1250, RUN = [wN.go - .1, wN.go + .25, wN.says - .2, wN.ch - .30, wN.mac - .2, wN.take - .1, wN.over - .05, wN.more + .1], LAST = [1.9, 1.8, 1.7, 1.5, 1.35, 1.2, 1.05], runA = (i, t) => { const st = RUN[i]; if (st == null) return 0; return i === 7 ? .30 * s2(lin(st, wN.per + .5, t)) + .03 * lin(wN.per, wO.a + 1, t) : s2(lin(st, st + LAST[i], t)); };
   const cam624 = (t) => { const e = flow(lin(wO.a - .46, wO.sl + .30, t)); return { x: 960, y: mix(540, 540 + OB, e), z: 1.0 + .03 * lin(wN.a, wO.a, t) * (1 - e) }; };
@@ -735,5 +735,5 @@ export default (T, R) => {
   S.push({ id: '6.27', draw: (ctx, t) => pic627(ctx, t) });
   // we go in with him: the machine behind the middle door stays where it is, he stays where he is; a wing of the door comes past, and behind it stands the golden door
   out('6.27', { k: 'fn', lead: .64, dur: 1.18, fn(ctx, u, dA, dB, t) { const q0 = lin(.08, .96, u), q = .6 * s2(q0) + .4 * c3io(q0), xw = mix(-1050, 2300, q), w = mix(640, 860, Math.sin(Math.PI * q)); if (u < .9) pic627(ctx, t); ctx.save(); ctx.beginPath(); ctx.rect(-300, -300, xw + 300 + 30, 1800); ctx.clip(); dB(ctx); ctx.restore(); form(ctx, [[xw, -150], [xw + w, -20], [xw + w, 1100], [xw, 1240]], 'rgba(255,214,140,.08)', sh(xw, 0, xw + w * .7, 0, '#fff1cf', .20)); seg(ctx, xw + 20, 640, xw + w, 612, 46, '#e9a63c', 1, 'butt'); seg(ctx, xw + 20, 626, xw + w, 599, 10, '#ffe0a0', .9, 'butt'); seg(ctx, xw + 30, -200, xw + 30, 1300, 66, '#141b48', 1, 'butt'); seg(ctx, xw + 8, -200, xw + 8, 1300, 9, '#7f9bdc', .8, 'butt'); seg(ctx, xw + w, -200, xw + w, 1300, 20, '#b9773f', .8, 'butt'); } });
-  return fine(S);
+  return footed6(fine(S));
 };

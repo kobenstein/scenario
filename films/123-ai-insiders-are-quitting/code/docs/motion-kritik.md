@@ -1938,3 +1938,547 @@ Belege in `/tmp/f123/kritik-H123/snap/`.
 
 - 4:49.0 · 3.04: Das Schild OPENAI kommt links für etwa 0,1 s angeschnitten herein.
 - 5:59.9 · 3.19 und 6:29.4 · 3.26 → 3.27: Papierrolle und Bordkarte bleiben schnell. Jedes Bild zeigt eine Zwischenstufe, ruhiger ginge es nur mit mehr Zeit im Text.
+
+## Hook, Runde 5
+
+Nachprüfung vor dem Endrender: 0:00 bis 1:13.6, Bogen alle 0,5 s, jeder Übergang Bild für Bild, dazu die echten Untertitel ins Bild gebrannt.
+
+| Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | **Gesamt** |
+|---|---|---|---|---|---|---|
+| 9 | 9 | 9 | 9 | 9 | 9 | **8,5** |
+
+Festgelegt, bevor ich die früheren Runden gelesen habe.
+
+### Muss-Prüfung aus Runde 4
+
+- 0:27.60 Schloss: behoben, es fällt über mehrere Bilder herein.
+- 0:42.2 Name unter dem Zitat: behoben, JACOB COXON steht vom ersten Wort an.
+- Offen aus Runde 4, 0:20.4 Coxon doppelt: noch da, im Lauf kaum zu merken, darum Kann.
+
+### Muss
+
+1. **0:00.7 bis 0:05.5 · H.01 und 0:42.2 bis 0:47.9 · H.10:** Der Untertitel steht hell auf dem hellen Lichtweg (Kontrast 1,4 bis 2,0 zu 1). Es ist der allererste Satz des Films. Grund unten abdunkeln.
+
+### Kann
+
+- 0:20.40 bis 0:20.53 · H.04 → H.05: Der kleine Coxon verblasst noch, während er vorn schon groß von hinten hereinkommt.
+- 0:12.1 bis 0:15.9 · H.03: Untertitel auf hellem Türkis, 3,2 zu 1. Geht, dunkler wäre ruhiger.
+- 1:05.9 bis 1:09.5 · H.16: Das geteilte Bild bleibt die unruhigste Stelle, funktioniert aber.
+
+### Bleibt so
+
+- H.01 Tür und Lichtweg, H.03 das Haus mit den zwei Fenstern, H.06 bis H.12, H.14 der Mantel, H.15 der Riesenschuh, H.17 die Gedankenseite. Alle 16 Übergänge sind echte Verwandlungen, keiner springt.
+
+### Messung
+
+`pruefen.py`: 29 Sprünge für Hook und Teil 1 zusammen, alle angesehen, alle gewollt (Schreibmarken, Tippen, schnelle Wischer). `flash.py`: höchstens 23,0 %. Untertitel gemessen: 13 von 49 unter 3 zu 1.
+
+### Repariert
+
+Belege in `/tmp/f123/nach-A/belege/`: links vorher, rechts nachher, mit den echten Untertiteln.
+
+- **Muss 1 · 0:00.7 · H.01 und 0:42.2 · H.10:** Ein weicher Fußschatten für alle Teile. Wo der Grund hinter den Untertiteln hell ist, wird das Bild unten ab y 770 dunkler, immer in derselben Farbe und Höhe, auch durch die Übergänge hindurch (`footed` in `lib/sH_parts.mjs`). Der Lichtweg läuft darin weiter. JACOB COXON unter dem Zitat ist dafür etwas dunkler gesetzt. `hook.jpg`
+- **Kann · 0:20.4 · H.04 → H.05:** Der kleine Coxon ist mit dem Raum weg, bevor er vorn groß hereinkommt. `0_20.jpg`
+- **Kann · 0:12.1 · H.03:** Derselbe Schatten, leichter. `hook.jpg`
+
+Gemessen am neuen Bild: kein Untertitel unter 3 zu 1 (vorher 13 von 49), der schwächste hat 5,0 zu 1 (vorher 1,4). Flackern höchstens 21,6 % (vorher 23,0 %), kein neuer Sprung.
+
+### Offen
+
+- 1:05.9 · H.16: Das geteilte Bild ist unverändert, es funktioniert.
+
+Nach der Reparatur: kein Muss offen.
+
+## Teil 1, Runde 3
+
+Nachprüfung vor dem Endrender: 1:13.6 bis 2:46.5, gleicher Weg wie beim Hook.
+
+| Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | **Gesamt** |
+|---|---|---|---|---|---|---|
+| 9 | 8,5 | 9 | 9 | 9 | 9 | **7,5** |
+
+Festgelegt, bevor ich die früheren Runden gelesen habe. Die Bilder allein sind 8,5 wert. Der Abzug ist nur die Lesbarkeit.
+
+### Muss-Prüfung aus Runde 2
+
+- Runde 2 hatte keinen Muss-Punkt. Die fünf schwächsten Szenen sind sichtbar besser geworden (Wolkenmeer, Mondfenster, Stadt um den Turm).
+- Offen aus Runde 2, 1:43 bis 1:52 Handschrift in der Untertitelzone: nicht behoben, jetzt Muss 1. Es ist mehr als die eine Stelle.
+
+### Muss
+
+1. **Untertitel nicht lesbar** (Kontrast 1,0 bis 1,7 zu 1, gemessen am echten Untertitel):
+   - 1:13.6 bis 1:18.3 · 1.01: weiß auf cremefarbenem Papier, 1,0 zu 1.
+   - 1:26.6 bis 1:38.5 · 1.03 bis 1.05: Fachzeitschrift und I MUST NOT DO THAT, 1,2 zu 1.
+   - 1:43.8 bis 1:51.6 · 1.06 bis 1.08: Handschrift und Telefon laufen durch die Zeile.
+   - 2:16.0 bis 2:22.9 · 1.13 und 1.14: Wolken und beschriebene Bahnen.
+   - 2:34.5 bis 2:45.2 · 1.18 und 1.19: helle Prüfungsblätter.
+
+### Kann
+
+- 2:43.6 bis 2:45.2 · 1.19: Die orange Jacke über deinem Stuhl liest sich von oben im ersten Moment wie ein Bärenkopf. Das Schild YOU löst es auf.
+
+### Bleibt so
+
+- 1.02 das Haus aus Code, 1.03 und 1.04 als Seiten, 1.05, 1.08 die Bettdecke, 1.12 das Paar, 1.13 das Wolkenmeer, 1.14 bis 1.16, 1.18 bis 1.20. Alle Übergänge sauber, Zitate wortgleich.
+
+### Messung
+
+Mit dem Hook zusammen, siehe dort. Untertitel: 24 von 62 unter 3 zu 1, 21 davon unter 2 zu 1.
+
+### Repariert
+
+Belege wie beim Hook.
+
+- **Muss 1 · 1:13.6, 1:26.6, 1:43.8, 2:16.0, 2:34.5:** Fußschatten. Die Handschrift der KI (1:43 bis 1:52) läuft als Bildstoff weiter, unter den Untertiteln aber im Dunkeln. In 1.13 und 1.18 kommt und geht der Schatten langsamer, weil das Bild dort ruhig steht. `teil1.jpg`
+- **Kann · 2:43.6 · 1.19:** Die orange Jacke ist auch von oben als Jacke zu erkennen: gerade Schultern, zwei Ärmel, offene Front mit Kragen, dahinter die Lehne. Sie geht glatt in die Vorderansicht von 1.20 über. `2_44.jpg`
+
+Gemessen am neuen Bild: kein Untertitel unter 3 zu 1 (vorher 24 von 62), der schwächste hat 4,8 zu 1 (vorher 1,0). Flackern höchstens 21,6 % (vorher 23,0 %), kein neuer Sprung.
+
+### Offen
+
+- Nichts.
+
+Nach der Reparatur: kein Muss offen.
+
+## Teil 2, Runde 3
+
+Nachprüfung vor dem Endrender: 2:46.5 bis 4:37.3, gleicher Weg.
+
+| Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | **Gesamt** |
+|---|---|---|---|---|---|---|
+| 9 | 9 | 9 | 9 | 9,5 | 9 | **8** |
+
+Festgelegt, bevor ich die früheren Runden gelesen habe.
+
+### Muss-Prüfung aus Runde 2
+
+- 3:09.6 Fahrt ins Papier: behoben. 3:59.7 Gitter vor HUGGING FACE: behoben, der Name steht davor. 4:25.6 JACOB COXON: behoben, steht ab „he says“.
+- Offen aus Runde 2, 4:31.9 bis 4:34.6 Handschrift in der Untertitelzone: nicht behoben, jetzt Muss 1.
+
+### Muss
+
+1. **Untertitel nicht lesbar:** 2:56.8 bis 3:00.0 · 2.04 (Papier, 1,4 zu 1), 3:09.8 bis 3:13.1 · 2.08 und 2.09 (Papier, 1,3), 4:11.9 bis 4:13.4 · 2.24 (helle Halle, 1,2), 4:29.9 bis 4:36.1 · 2.29 und 2.30 (Weg und Wand aus Handschrift, 1,1).
+
+### Kann
+
+- 3:34.4 bis 3:44.3 · 2.15 bis 2.17, 3:48.3 bis 3:56.2 · 2.19 und 2.20, 4:00.9 bis 4:03.5 · 2.22, 4:26.0 bis 4:29.5 · 2.28: Untertitel lesbar, aber unruhig (2,3 bis 3 zu 1), weil Ringe, Schlösser und Schrift dahinter laufen.
+
+### Bleibt so
+
+- 2.01 das Klassenzimmer, 2.06 der Zähler, 2.10 KEEP OUT, 2.12 der Briefkasten, 2.15 der Hörsaal von oben, 2.16 und 2.17, 2.19 REFUSED, 2.22 die Bekanntmachung, 2.24, 2.28 die Schlösserwand. Die Übergänge sind hier die besten des Films.
+
+### Messung
+
+`pruefen.py`: 35 Sprünge für Teil 2 und 3, alle angesehen, alle gewollt. Kein harter Schnitt. `flash.py`: höchstens 20,7 %. Untertitel: 26 von 70 unter 3 zu 1.
+
+### Repariert
+
+Belege wie beim Hook.
+
+- **Muss 1 · 2:56.8, 3:09.8, 4:11.9, 4:29.9:** Fußschatten. Weg und Wand aus Handschrift (4:32 bis 4:35) sind unter den Untertiteln dunkel. `teil2.jpg`
+- **Kann · 3:34.4, 3:48.3, 4:00.9, 4:26.0:** Derselbe Schatten, leichter. Ringe, Zettel und Schlösser bleiben zu sehen. `teil2.jpg`
+
+Gemessen am neuen Bild: kein Untertitel unter 3 zu 1 (vorher 26 von 70), der schwächste hat 4,7 zu 1 (vorher 1,1). Flackern höchstens 18,4 % (vorher 20,7 %), kein neuer Sprung.
+
+### Offen
+
+- Nichts.
+
+Nach der Reparatur: kein Muss offen.
+
+## Teil 3, Runde 3
+
+Nachprüfung vor dem Endrender: 4:37.3 bis 6:42.4, gleicher Weg.
+
+| Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | **Gesamt** |
+|---|---|---|---|---|---|---|
+| 9 | 8,5 | 8,5 | 8,5 | 9 | 9 | **7,5** |
+
+Festgelegt, bevor ich die früheren Runden gelesen habe. Auch hier zieht nur die Lesbarkeit herunter.
+
+### Muss-Prüfung aus Runde 2
+
+- 6:01.8 Flackern: behoben (20,7 %). 5:00.0 Ärmel: behoben. 5:14.9 und 6:25.6 NEEL NANDA vom ersten Wort: behoben. 5:18.6 TEST 1 bis 3: behoben, alle über y 885.
+- Offen aus Runde 2, 4:49.0 Schild OPENAI angeschnitten: noch da, Kann.
+
+### Muss
+
+1. **Untertitel nicht lesbar:** 4:37.3 bis 4:46.2 · 3.01 bis 3.03 (Papier und Streifen, 1,1 bis 1,8 zu 1), 4:48.0 bis 4:52.1 · 3.04 (helle Stufen, 1,5), 5:17.8 bis 5:21.8 · 3.11 (Prüfblatt, 1,3), 5:22.2 bis 5:39.4 · 3.12 bis 3.15 (Schnee und Gedankenseite, 1,1 bis 1,9), 6:03.8 bis 6:06.1 · 3.21 (1,3), 6:33.1 bis 6:34.9 · 3.28 (1,1).
+
+### Kann
+
+- 4:48.90 bis 4:49.07 · 3.04: Das Schild OPENAI kommt fünf Bilder lang links angeschnitten herein.
+- 4:56.2 bis 4:59.5 · 3.06, 6:07.5 bis 6:12.3 · 3.22, 6:35.1 bis 6:40.9 · 3.29 und 3.30: Untertitel 2 bis 3 zu 1.
+
+### Bleibt so
+
+- 3.03 die kürzer werdenden Streifen, 3.05 der Lesesaal, 3.06, 3.08, 3.09, 3.11, 3.14 die Schere, 3.19 ALL OF US, 3.24 bis 3.27 das Flugzeug, 3.29 die Münze. Die Rechnungen (48 und 510) stimmen an jeder Stelle, die Zitate sind wortgleich.
+
+### Messung
+
+Mit Teil 2 zusammen, siehe dort. Untertitel: 34 von 75 unter 3 zu 1, 27 davon unter 2 zu 1.
+
+### Repariert
+
+Belege wie beim Hook.
+
+- **Muss 1 · 4:37.3, 4:48.0, 5:17.8, 5:22.2, 6:03.8, 6:33.1:** Fußschatten, die Rechnungen und Zitate liegen alle darüber. `teil3.jpg`
+- **Kann · 4:48.9 · 3.04:** Das Schild OPENAI öffnet sich erst, wenn es ganz ins Bild passt. `4_49.jpg`
+- **Kann · 4:56.2, 6:07.5, 6:35.1:** Derselbe Schatten, leichter. `teil3.jpg`
+
+Gemessen am neuen Bild: kein Untertitel unter 3 zu 1 (vorher 34 von 75), der schwächste hat 3,8 zu 1 (vorher 1,1). Flackern höchstens 18,4 % (vorher 20,7 %), kein neuer Sprung.
+
+### Offen
+
+- Nichts.
+
+Nach der Reparatur: kein Muss offen.
+
+## Teil 4, Runde 2
+
+Nachprüfung vor dem Endrender: 6:42.4 bis 8:27.5, gleicher Weg. Der Clip 4.03 ist nur in Rahmen und Schrift bewertet.
+
+| Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | **Gesamt** |
+|---|---|---|---|---|---|---|
+| 9 | 9 | 9 | 9 | 9,5 | 9 | **8,5** |
+
+Festgelegt, bevor ich die früheren Runden gelesen habe.
+
+### Muss-Prüfung aus Runde 1
+
+- 1 · 4.01: behoben, neues Büro von oben, die Kamera fährt vom ersten Bild an. 2 · 4.18 → 4.19 Rahmen: behoben, ganz beleuchtet, ein Schild. 3 · 4.27 Seite: behoben, sie legt sich ganz um. 4 · Bündchen: behoben, rund. 5 · 4.09 Kopf: behoben, er schaut, wohin er geht.
+
+### Muss
+
+1. **6:54.7 bis 7:05.3 · Clip 4.03:** Unser Etikett ORIGINAL FOOTAGE liegt auf der Schrift „Stanford Law School“ und „AI Governance Lab“ im Bild. Drei Schriften übereinander, man liest keine davon.
+2. **Untertitel nicht lesbar:** 6:43.9 bis 6:50.4 · 4.01 (Tische und Bildschirme, 1,4 bis 1,7 zu 1), 7:52.7 bis 7:54.8 · 4.18 (Schild und Griffe, 1,5), 8:17.2 bis 8:18.2 · 4.24 (1,8), 7:12.5 bis 7:14.2 · 4.05 (Gold, 1,8).
+
+### Kann
+
+- 6:54.3 bis 6:56.0 · 4.03 und 7:44.3 bis 7:45.8 · 4.15: Untertitel 2,3 bis 2,4 zu 1.
+
+### Bleibt so
+
+- 4.01, 4.04 bis 4.06, 4.09, 4.11 die goldene Tür von innen, 4.16 NO GOOD PLAN, 4.17, 4.18 aus der Schublade, 4.19 bis 4.22, 4.23 bis 4.28. Der Aufruf (SUBSCRIBE, SOON, WAITLIST) ist Teil der Geschichte und keine Werbetafel.
+
+### Messung
+
+`pruefen.py`: 9 Sprünge für Teil 4 und 5, alle gewollt (fünf im Originalclip). 1 harter Schnitt, gewollt (Werbepause). `flash.py`: höchstens 20,2 %. Untertitel: 10 von 68 unter 3 zu 1.
+
+### Repariert
+
+Belege wie beim Hook.
+
+- **Muss 1 · 6:54.7 · Clip 4.03:** ORIGINAL FOOTAGE und die Quelle stehen oben rechts auf der freien Wand, „AI Governance Lab“ bleibt lesbar. Der zweite Stanford-Clip (8.28 in Teil 8) hat das Etikett an derselben Stelle. `4_03.jpg`, `8_28.jpg`
+- **Muss 2 · 6:43.9, 7:12.5, 7:52.7, 8:17.2:** Fußschatten. `teil4.jpg`
+- **Kann · 6:54.3 und 7:44.3:** Im Clip liegt der untere Schatten vom ersten Bild an, in 4.15 der leichte Fußschatten. `teil4.jpg`
+
+Gemessen am neuen Bild: kein Untertitel unter 3 zu 1 (vorher 10 von 68), der schwächste hat 4,1 zu 1 (vorher 1,4). Flackern höchstens 19,6 % (vorher 20,2 %), kein neuer Sprung.
+
+### Offen
+
+- Nichts. Das Etikett in 8.28 ist in der neuen Vorschau von Teil 8 (`/tmp/f123/nach-B/neu_8.mp4`) schon drin.
+
+Nach der Reparatur: kein Muss offen.
+
+## Teil 5, Runde 2
+
+Nachprüfung vor dem Endrender: 8:27.5 bis 9:54.5, gleicher Weg. Der Clip 5.09 ist nur in Rahmen und Schrift bewertet.
+
+| Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | **Gesamt** |
+|---|---|---|---|---|---|---|
+| 9 | 8,5 | 9 | 9 | 9 | 9 | **8** |
+
+Festgelegt, bevor ich die früheren Runden gelesen habe.
+
+### Muss-Prüfung aus Runde 1
+
+- 1 · 5.11 fehlende Arme: behoben. 2 · 5.10 Figuren stehen plötzlich im Bild: behoben, sie kommen aus der Tür. 3 · 5.06 Stillstand und Kopf: behoben, auf der Bank bleibt nur der gestrichelte Umriss. 4 · 5.03 → 5.04 Reißschwenk: behoben.
+- 5.07 spielt jetzt bei Tag, das bricht die lange Nacht.
+
+### Muss
+
+1. **Untertitel nicht lesbar:** 8:27.5 bis 8:30.1 · 5.01 (Lichtbahn, 1,1 bis 2,0 zu 1), 9:27.6 bis 9:29.6 · 5.11 (Strahl des UFOs, 1,5), 9:34.2 bis 9:37.6 · 5.13 und 5.14 (Laternenlicht, 1,2), 9:49.2 bis 9:54.5 · 5.16 und 5.17 (Lichtweg, 1,3 bis 1,6).
+2. **9:13.5 bis 9:18.3 · Clip 5.09:** Nicht gut genug (6,5). Rechts steht nur kleine Schrift, mehr als die Hälfte des Bildes ist leer. Das einzige Bild der ersten zehn Minuten, das wie eine Folie aussieht.
+
+### Kann
+
+- 8:30.3 bis 8:39.2 · 5.02, 9:04.0 bis 9:07.0 · 5.07, 9:31.5 bis 9:33.9 · 5.12: Untertitel um 2 zu 1.
+- 9:27.5 · 5.11: Die Masten verlieren ihre feine Lichtkante in einem Bild. Im Lauf nicht zu sehen.
+- 8:27.6 bis 8:27.95 · 4.28 → 5.01: Zehn Bilder lang liegen Pfeillicht und Türlicht leicht versetzt übereinander.
+- 9:36.9 bis 9:42.9 · 5.14: Der 10-%-Ballon ist orange wie du. Man versteht es trotzdem.
+
+### Bleibt so
+
+- 5.02 zehn Leute und drei Häuser, 5.03, 5.04 WOW! und ADVERTISING?, 5.05, 5.06, 5.07 der Schirm bei Sonne, 5.08 der Reif an der Wand, 5.10, 5.12 bis 5.17. Das Bild mit den Händen an der Scheibe trägt die Werbepause.
+
+### Messung
+
+Mit Teil 4 zusammen, siehe dort. Untertitel: 28 von 56 unter 3 zu 1.
+
+### Repariert
+
+Belege wie beim Hook.
+
+- **Muss 1 · 8:27.5, 9:27.6, 9:34.2, 9:49.2:** Fußschatten. `teil5.jpg`
+- **Muss 2 · 9:13.5 · Clip 5.09:** Sein Satz steht groß neben ihm und kommt Wort für Wort auf seiner Stimme: “WE DON’T THINK IT’S AN EMERGENCY, BUT WE DO THINK THERE IS URGENCY.” Quelle, Name und Rolle stehen in derselben Spalte. Die rechte Hälfte ist nicht mehr leer. `5_09.jpg`
+- **Kann · 8:27.6 · 4.28 → 5.01:** Die Spitze des Pfeils fällt zuerst und legt sich genau auf das Türlicht, keine doppelte Kante mehr. Nach vorn wird der Weg wärmer, damit er im Schatten golden bleibt. `8_27.jpg`
+- **Kann · 9:27.5 · 5.11:** Die Lichtkante der Masten geht mit dem Strahl weich über. `9_27.jpg`
+- **Kann · 8:30.3, 9:04.0, 9:31.5:** Derselbe Schatten, leichter. `teil5.jpg`
+
+Gemessen am neuen Bild: kein Untertitel unter 3 zu 1 (vorher 28 von 56), der schwächste hat 4,5 zu 1 (vorher 1,1). Flackern höchstens 19,6 % (vorher 20,2 %), kein neuer Sprung.
+
+### Offen
+
+- 9:36.9 · 5.14: Der 10-%-Ballon bleibt orange. Er ist eine von drei Farben für drei Zahlen, man verwechselt ihn nicht mit dir.
+
+Nach der Reparatur: kein Muss offen.
+
+## Teil 6, Runde 2
+
+Nachprüfung vor dem Endrender: 9:54.5 bis 11:55.1, Bogen alle 0,5 s, jeder Übergang Bild für Bild, dazu die echten Untertitel ins Bild gebrannt. Der Clip 6.21 ist nur in Rahmen und Schrift bewertet.
+
+| Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | **Gesamt** |
+|---|---|---|---|---|---|---|
+| 9 | 9 | 9 | 8,5 | 9 | 9 | **9** |
+
+Festgelegt, bevor ich die früheren Runden gelesen habe. Die Note gilt den Bildern. Beim ersten Blick hielt ich die Untertitel wegen ihrer Kontur für lesbar, die Messung danach (gleiche Formel wie in Teil 1 bis 5) widerspricht. Das gilt für alle fünf Teile, sendefähig sind sie erst ohne Muss 1.
+
+### Muss-Prüfung aus Runde 1
+
+- 1 · 6.16 und 6.22 zu blass: behoben, 10:56.6 Nacht mit leuchtenden Platten, 11:24.6 dunkler Saal. 2 · 6.23 Schnur und Schild: behoben. 3 · 6.04 Karton: behoben. 4 · 6.15 Arme: behoben. 5 · 6.03 Wischer: behoben.
+- Offen 10:29.2 · 6.08 Korn an der großen Figur: im Lauf nicht zu sehen (0,1 s mitten im Schwenk). Bleibt. Offen 11:55.1 Blitzregel: 23,3 %, unter der Grenze, nicht angefasst.
+
+### Muss
+
+1. **Untertitel schlecht lesbar** (Kontrast unter 2 zu 1): 9:56.0 bis 10:02.9 · 6.01 und 6.02 (Papierband, 1,5 bis 2,0), 10:13.1 bis 10:24.3 · 6.05 und 6.06 (Tisch und Vertrag, 1,3 bis 1,8), 10:29.0 bis 10:38.9 · 6.08 und 6.09 (Tischplatte und Boden, 1,3 bis 2,0), 10:43.9 bis 10:56.2 · 6.12 bis 6.15 (Vertrag und Zeitung, 1,1 bis 1,9), 11:36.3 bis 11:50.3 · 6.23 bis 6.26 (Felder, 1,3 bis 1,9).
+
+### Kann
+
+- 10:37 bis 10:41 · 6.09: $2,000,000 steht 32 px unter dem oberen Rand, die Regel sagt 54.
+- 11:42 bis 11:51 · 6.24 und 6.25: 70 % und 10 % stehen 44 px unter dem oberen Rand.
+- 9:56.0 bis 10:09.3, 11:25.0 bis 11:29.3: Untertitel 2 bis 3 zu 1.
+
+### Bleibt so
+
+- 6.02 das Papierband als Straße, 6.06 der Vertrag am Küchentisch, 6.12 der Stift, der liegen bleibt, 6.13 die Zeitung, 6.16 die Platten in der Nacht, 6.19 und 6.20, 6.24 bis 6.27 die Felder. Der Übergang 6.04 → 6.05. Alle Zitate wortgleich.
+
+### Messung
+
+`pruefen.py` für Teil 6 und 7: 11 Sprünge, alle angesehen, alle schnelle Bewegung oder Schrift. Kein harter Schnitt gemeldet. `flash.py`: höchstens 23,3 %. Untertitel: 41 von 71 unter 3 zu 1, 31 davon unter 2 zu 1.
+
+### Repariert
+
+Belege in `/tmp/f123/nach-B/beleg/`: oben vorher, unten nachher, mit den echten Untertiteln.
+
+- **Muss 1 · 9:54.5, 10:12.9, 10:28.9, 10:43.8, 11:24.6, 11:33.9:** Derselbe Fußschatten wie in Hook bis Teil 5: Wo der Grund hinter den Untertiteln hell ist, wird das Bild unten ab y 770 dunkler, immer in derselben Farbe, auch durch die Übergänge hindurch (`footed6` in `lib/s6_parts.mjs`, eine Zeitliste für Teil 6 bis 10). Um die vier Clips ist er immer weg. `t6_1.jpg`, `t6_2.jpg`
+- **Kann · 10:37.2 · 6.09:** $2,000,000 ist etwas kleiner und steht jetzt 52 px unter dem oberen Rand. `t6_zahlen.jpg`
+- **Kann · 11:43.3 und 11:47.6 · 6.24 und 6.25:** 70 % und 10 % sind etwas kleiner, jetzt 58 und 52 px unter dem Rand, weiter auf einer Linie mit MORE THAN und ABOUT. `t6_zahlen.jpg`
+
+Gemessen am neuen Bild: kein Untertitel unter 2 zu 1 (vorher 31 von 71). Einer fällt unter 3 (vorher 41), für ein einziges Bild im Schwenk bei 11:05.9. Flackern höchstens 22,9 % (vorher 23,3 %), 11:55.1 ist also nicht heller geworden. 10 Sprünge (vorher 11), kein neuer. Dazu alle Bilder der fünf Teile alt gegen neu verglichen: Über dem Schatten hat sich nur geändert, was in diesen Abschnitten steht, und das Etikett im Clip 8.28 (vom anderen Kritiker nach rechts oben versetzt).
+
+### Offen
+
+- 10:29.2 · 6.08: Korn an der großen Figur, 0,1 s mitten im Schwenk. Fällt nicht auf.
+
+Nach der Reparatur: kein Muss offen.
+
+## Teil 7, Runde 2
+
+Nachprüfung vor dem Endrender: 11:55.1 bis 12:57.4, gleicher Weg. Der Clip 7.06 ist nur in Rahmen und Schrift bewertet.
+
+| Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | **Gesamt** |
+|---|---|---|---|---|---|---|
+| 9 | 9 | 8,5 | 8,5 | 8,5 | 8,5 | **8,5** |
+
+Festgelegt, bevor ich die früheren Runden gelesen habe.
+
+### Muss-Prüfung aus Runde 1
+
+- 1 · 7.07 und 7.08 der Vorsitzende sah aus wie Christiano: behoben, brauner Tweed und graues Haar, an beiden Orten dieselbe Figur.
+
+### Muss
+
+1. **Untertitel schlecht lesbar:** 12:01.3 bis 12:04.5 · 7.02 (helle Halle, 1,6 zu 1), 12:42.2 bis 12:47.4 · 7.09 (weißer Radring und leeres Logbuch, 1,0 bis 1,1), 12:54.9 bis 12:57.4 · 7.11 (helles Tuch, 1,2).
+
+### Kann
+
+- 12:39 bis 12:42 · 7.08: Das blaugraue Haar des Vorsitzenden hat fast den Ton der Wand. Klein im Bild wirkt er kurz wie ohne Kopf.
+
+### Bleibt so
+
+- 7.01, 7.02 die Scheibe, durch die er geht, 7.03 der Tisch als Modell, 7.05 die Waage aus dem Hook, 7.07 der Zug, 7.09 WHEN und WHY, 7.12 das Tuch. Das Tuch trägt über den harten Schnitt nach Teil 8.
+
+### Messung
+
+Mit Teil 6 zusammen, siehe dort. Untertitel: 12 von 41 unter 3 zu 1, 7 davon unter 2 zu 1.
+
+### Repariert
+
+Belege wie bei Teil 6.
+
+- **Muss 1 · 12:01.3, 12:42.3, 12:54.9:** Fußschatten. WHEN und WHY bleiben hell, nur der untere Teil des Logbuchs liegt im Schatten. `t7_1.jpg`
+- **Kann · 12:39 · 7.08:** Der Vorsitzende hat jetzt helles graues Haar, sein Kopf hebt sich von der Wand ab. `t7_haar.jpg`
+- **Dazu · 12:04.9 bis 12:10.2 · 7.03:** derselbe Schatten, ganz leicht. Die Untertitel hatten dort nur 2,9 bis 3,2 zu 1.
+
+Gemessen am neuen Bild: kein Untertitel unter 2 zu 1 (vorher 7 von 41). Zwei fallen unter 3 (vorher 12), je höchstens 0,1 s mitten im Übergang. Flackern und Sprünge siehe Teil 6.
+
+### Offen
+
+- Nichts.
+
+Nach der Reparatur: kein Muss offen.
+
+## Teil 8, Runde 2
+
+Nachprüfung vor dem Endrender: 12:57.4 bis 15:33.1, gleicher Weg. Der Clip 8.28 ist nur in Rahmen und Schrift bewertet.
+
+| Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | **Gesamt** |
+|---|---|---|---|---|---|---|
+| 9 | 9 | 9 | 9 | 9 | 9 | **9** |
+
+Festgelegt, bevor ich die früheren Runden gelesen habe.
+
+### Muss-Prüfung aus Runde 1
+
+- 1 · 8.24 Hände am Hebel: behoben, sie greift den Griff und zieht. 2 · 8.13 und 8.14 Taschenlampe: behoben, sie liegt in der Hand. 3 · 8.36 Zitat: behoben, von der ersten Silbe an lesbar. 4 · 8.15 → 8.16: behoben, keine Kreisblende mehr. 5 · Seil 8.34 bis 8.36: behoben, ein Seil mit Knoten. 6 · Schatten 8.06 → 8.07: behoben.
+- Offen 8.24 → 8.25 zwei Räder (14:36.1): Alle Räder heben von ihren Ständern ab und werden Schilder. Im Lauf eine klare Verwandlung. Bleibt.
+- Offen 8.08 Zahl 10: 43 px unter dem Rand, das Buch selbst 28 px. Fällt niemandem auf, siehe Kann.
+
+### Muss
+
+1. **Untertitel schlecht lesbar:** 13:00.6 bis 13:10.3 · 8.02 bis 8.04 (Sand und Schnee, 1,2 bis 2,0 zu 1), 13:35.7 bis 13:44.9 · 8.11 und 8.12 (Rumpf und weiße Wolken, 0,9 bis 1,9), 13:49.5 bis 13:58.3 · 8.14 und 8.15 (Papierboden, 1,0 bis 1,5), 14:07.7 bis 14:10.3 · 8.17 (Laufbahn, 1,4), 14:43.4 bis 14:44.6 · 8.27 (1,8), 15:07.3 bis 15:09.7 · 8.31 (Baumstamm, 1,7 bis 2,0).
+2. **14:19.9 bis 14:27.4 · 8.22 und 8.23:** Dieselbe Schwäche, dazu laufen die Unterschriften genau durch die Untertitel (1,1 zu 1). Schlechteste Stelle meiner fünf Teile, 7 s lang.
+
+### Kann
+
+- 13:08 bis 13:10 · 8.04: NEEL NANDA rückt mit der Kamerafahrt bis auf 38 px an den linken Rand, die Regel sagt 54.
+- 13:25 bis 13:26.5 · 8.08: Buch und Zahl 10 dicht am oberen Rand.
+- 13:26.9 bis 13:33.9, 14:27.4 bis 14:31.5, 14:36.0 bis 14:43.2, 14:59.5 bis 15:06.9, 15:25.3 bis 15:28.2: Untertitel 2 bis 3 zu 1.
+
+### Bleibt so
+
+- 8.09 → 8.10 Bücher werden Blume, dann Flugapparate, 8.11 der Rumpf aus Teilen, 8.18 bis 8.21 die Klasse und der Zettel, 8.22 der Brief so weit wie ein Land, 8.23 bis 8.25, 8.30 die Schaukel, 8.31 bis 8.33 die Kasse, 8.36 das Zitat im ersten Licht. 8.19 und 8.20 ohne Anführungszeichen, wie 2.08.
+
+### Messung
+
+`pruefen.py`: 8 Sprünge, alle schnelle Bewegung oder der gewollte harte Schnitt 12:57.4. `flash.py`: höchstens 20,6 %. Untertitel: 51 von 99 unter 3 zu 1, 29 davon unter 2 zu 1.
+
+### Repariert
+
+Belege wie bei Teil 6.
+
+- **Muss 1 · 12:57.4, 13:34.2, 13:50.2, 14:07.7, 14:36.0, 15:07.8:** Fußschatten. `t8_1.jpg`
+- **Muss 2 · 14:17.1 bis 14:27.2 · 8.22 und 8.23:** Hier ist der Schatten am stärksten. Der Brief bleibt so weit wie ein Land, die unteren Unterschriften liegen im Dunkeln, der Untertitel steht klar davor. `t8_2.jpg`
+- **Kann · 13:08 · 8.04:** NEEL NANDA steht am Ende der Kamerafahrt 62 statt 38 px vom linken Rand. `t8_1.jpg`
+- **Kann · 13:26.9, 14:27.4, 14:36.0, 14:59.5, 15:25.3:** derselbe Schatten, leichter.
+
+Gemessen am neuen Bild: kein Untertitel unter 3 zu 1 (vorher 51 von 99), der schwächste hat 3,5 zu 1 (vorher 0,9). Flackern höchstens 20,6 % (gleich), dieselben 8 Sprünge.
+
+### Offen
+
+- 13:25 · 8.08: Buch und Zahl 10 dicht am oberen Rand (28 und 43 px). Fällt nicht auf.
+- 13:54.0 · 8.14 → 8.15: Die Blätter wachsen vor der Figur hoch, ihre Beine enden zwei Bilder lang an einer geraden Kante. Im Lauf nicht zu sehen.
+- 14:36.1 · 8.24 → 8.25: zwei Räder schweben 0,2 s. Alle Räder werden dort zu Schildern, das liest man als Verwandlung.
+
+Nach der Reparatur: kein Muss offen.
+
+## Teil 9, Runde 2
+
+Nachprüfung vor dem Endrender: 15:33.1 bis 18:38.3, gleicher Weg. Der Clip 9.37 ist nur in Rahmen und Schrift bewertet.
+
+| Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | **Gesamt** |
+|---|---|---|---|---|---|---|
+| 9,5 | 9 | 9 | 9 | 9 | 9 | **9** |
+
+Festgelegt, bevor ich die früheren Runden gelesen habe. Eine Ausnahme: Beim Suchen nach dem Untertitelstil kamen mir vorher ein paar Zeilen der alten Runde zu diesem Teil vor die Augen (Schrift im Untertitelband, die Frau in Rosa). Die Noten stützen sich nicht darauf.
+
+### Muss-Prüfung aus Runde 1
+
+- 1 · Die Frau in Rosa war zu früh da: behoben, am Tisch und auf dem Hügel trägt niemand mehr Rosa. 2 · Schrift im Untertitelband: behoben, FOR LIFE, NEVER HEARD OF IT, ALMOST 10 YEARS und 1893 enden über y 885. 3 · 9.18 Unterarm ohne Ärmel: behoben, orange bis ans Handgelenk.
+
+### Muss
+
+1. **Untertitel schlecht lesbar:** 16:15.0 bis 16:18.5 · 9.09 (Briefhaufen, 1,2 zu 1), 16:49.0 bis 16:55.4 · 9.18 bis 9.20 (Zettel und Bahnsteig, 1,2 bis 1,4), 17:14.5 bis 17:26.3 · 9.25 bis 9.27 (weißes Tischtuch, 1,0 bis 1,7), 17:29.1 bis 17:40.8 · 9.28 und 9.29 (Preisschild und Türlicht, 1,0 bis 1,6), 18:07.5 bis 18:11.6 · 9.36 (1,4 bis 1,9), 18:21.2 bis 18:37.5 · 9.38 bis 9.44 (heller Platz und Papier, 1,1 bis 1,2).
+2. **16:32.2 bis 16:40.0 · 9.14 und 9.15:** Dieselbe Schwäche (1,1 bis 1,7), dazu laufen die Zeilen des Gesetzes durch den Untertitel. Er sieht aus wie durchgestrichen.
+
+### Kann
+
+- 15:55.7 bis 15:55.9 · 9.05: Der Personenwagen kommt drei Bilder lang mit senkrechter Kante herein. Im Lauf ein Schwung, nicht zu merken.
+- 16:55.5 bis 17:02.5, 17:48.8 bis 17:50.5, 17:58.9 bis 18:07.0: Untertitel 2 bis 3 zu 1.
+
+### Bleibt so
+
+- 9.03 der Mann auf den Dächern, 9.06 bis 9.08 Preistafel, Sargdeckel, Postsäcke, 9.11 LESS THAN A FIFTH, 9.13 bis 9.15 vom Setzkasten zum Gesetz und der Zug durch das Blatt, 9.17 ALMOST 10 YEARS, 9.19, 9.22, 9.25 bis 9.28, 9.32 bis 9.35, 9.38 bis 9.44. Der Aufruf (SUBSCRIBE, SOON, WAITLIST) bleibt Teil der Geschichte. Alle Zitate und Zahlen wortgleich.
+
+### Messung
+
+`pruefen.py` für Teil 9 und 10: 17 Sprünge, alle angesehen, alle schnelle Bewegung oder Schrift. 7 „harte Schnitte“, einer echt und gewollt (15:33.1), die anderen sind schnelle Kamerafahrten. `flash.py`: höchstens 22,7 %. Untertitel: 58 von 119 unter 3 zu 1, 46 davon unter 2 zu 1.
+
+### Repariert
+
+Belege wie bei Teil 6.
+
+- **Muss 1 · 16:14.9, 16:49.0, 17:14.3 bis 17:40.9, 18:07.6, 18:21.3:** Fußschatten, auch über den Übergängen. `t9_1.jpg`, `t9_2.jpg`
+- **Muss 2 · 16:32.1 bis 16:39.1 · 9.14 und 9.15:** Fußschatten, dazu sind die Zeilen des Gesetzes blasser. Sie streichen den Untertitel nicht mehr durch. `t9_1.jpg`
+- **Kann · 16:55.4, 17:48.9 bis 18:07.6:** derselbe Schatten, leichter. Dazu kurz bei 17:09.8 · 9.23, wo das Gesetz hochklappt.
+
+Gemessen am neuen Bild: Fünf Untertitel fallen noch unter 3 zu 1 (vorher 58 von 119), je höchstens 0,3 s mitten in einem schnellen Übergang. Einer davon ist 0,1 s lang unter 2 (vorher 46). Flackern höchstens 22,7 % (gleich). 20 Sprünge (vorher 17): Die vier neuen sind Rennen, Zoom und fallende Blätter, am Bild selbst hat sich dort nichts geändert.
+
+### Offen
+
+- 15:55.7 · 9.05: Der Wagen kommt drei Bilder lang mit senkrechter Kante herein. Im Lauf ein Schwung.
+- 16:00.0 · 9.06: Der Himmel läuft 0,1 s hell hinter dem Untertitel durch (siehe oben).
+
+Nach der Reparatur: kein Muss offen.
+
+## Teil 10, Runde 2
+
+Nachprüfung vor dem Endrender: 18:38.3 bis 19:37.1, gleicher Weg, dazu der Abspann.
+
+| Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | **Gesamt** |
+|---|---|---|---|---|---|---|
+| 9 | 9 | 9 | 8,5 | 9 | 9 | **9** |
+
+Festgelegt, bevor ich die früheren Runden gelesen habe.
+
+### Muss-Prüfung aus Runde 1
+
+- Runde 1 hatte keinen Muss-Punkt.
+- Offen 10.04: Auf „nobody“ schiebt die Chefin den Füller aus 6.12 vom Tisch. Man versteht es sofort: Hier unterschreibt niemand mehr. Bleibt, die Papiere (`shots.md`, `pictures.tsv`, `rows.json`) ziehe ich nach.
+- Offen 10.07 → 10.08, linke Hand (19:07.0): im Lauf nicht zu sehen. Bleibt.
+
+### Muss
+
+1. **Untertitel schlecht lesbar:** 18:38.6 bis 19:04.6 · 10.01 bis 10.06 (heller Raum, die Seite, Tisch, 1,1 bis 1,7 zu 1) und 19:10.7 bis 19:21.3 · 10.09 bis 10.11 (Gedankenseite und Lichtweg, 1,0 bis 1,8). Es sind die letzten Sätze des Films.
+
+### Kann
+
+- 19:04.6 bis 19:10.4 · 10.07 und 10.08: Untertitel 2,5 bis 2,9 zu 1.
+- 18:46.4 bis 18:48.9 · 10.02: Die Handschrift läuft links durch den Untertitel.
+
+### Bleibt so
+
+- 10.01 bis 10.11 als eine Kette, vor allem 10.02 die Seite, die nicht leer ist, 10.04 → 10.05 der Hebel, 10.05 → 10.06 das Gesetz wird Teller, 10.06 der Zweig mit den Jahreszeiten, 10.10 → 10.11 der Fingerabdruck mit der Tür. Die letzten 15 s lassen links und rechts der Tür ruhige Wand für den Endscreen.
+
+### Messung
+
+Mit Teil 9 zusammen, siehe dort. Untertitel: 27 von 28 unter 3 zu 1, 24 davon unter 2 zu 1.
+
+### Repariert
+
+Belege wie bei Teil 6.
+
+- **Muss 1 · 18:38.3 bis 19:21.4 · 10.01 bis 10.11:** Fußschatten bis zum letzten Satz. Danach geht er in 2,4 s weg, wie zunehmendes Licht aus der Tür. Ab 19:23.8 ist das Bild wieder genau das alte. `t10_1.jpg`, `t10_2.jpg`
+- **Kann · 18:46.4 · 10.02:** Die Handschrift läuft weiter durch die Untertitelzone, liegt dort aber im Schatten. `t10_1.jpg`
+- **10.04:** Der Füller auf „nobody“ steht jetzt auch in `docs/shots.md`, `docs/pictures.tsv` und `data/rows.json`.
+
+Gemessen am neuen Bild: kein Untertitel unter 2 zu 1 (vorher 24 von 28). Einer fällt unter 3 (vorher 27), 0,2 s mitten im Übergang. Flackern und Sprünge siehe Teil 9.
+
+**Abspann für YouTube** (ab 19:22): Links und rechts der Tür ist ruhige Wand, die Tür selbst steht zwischen 38 und 62 % der Breite. Video: linke Kante 4,2 %, Oberkante 24 %, Breite 31,8 %. Playlist: linke Kante 64 %, Oberkante 24 %, Breite 31,8 %. Abo-Knopf: Mitte bei 20,1 % und 67,5 %, unter dem Video, Durchmesser bis 8,5 % der Breite. Tür und Frau bleiben frei. `abspann.jpg`
+
+### Offen
+
+- 19:07.0 · 10.07 → 10.08: Die linke Hand ist ein Bild lang halb durchsichtig. Im Lauf nicht zu sehen.
+
+Nach der Reparatur: kein Muss offen.

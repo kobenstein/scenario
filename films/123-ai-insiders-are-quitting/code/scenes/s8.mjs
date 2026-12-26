@@ -5,6 +5,7 @@ import * as K8 from '../lib/s8_parts.mjs';
 import { glasses, grip, nandaF, nandaS, nandaT, topMan } from '../lib/s3_parts.mjs';
 import { CELL, ROWD, cells, coin, floorType, handOut, note, pen, pool, pupil, schoolChair, scribble, scribbled, writer } from '../lib/s2_parts.mjs';
 import { benchBack, leaves, moths, parkBack, parkLantern, parkTrees, rope, ropePts } from '../lib/sH_parts.mjs';
+import { footed6 } from '../lib/s6_parts.mjs';
 import { openInto, setClipOut } from './clips123.mjs';
 const { signAir8, dawn8, sheet8, lamp8, cut8, lane8, petal, petals8, petalPts, core8, belt8, fist8, strand8, belay8, knot8, loco8, mast8, post8, puller8, track8, lit8, tail8, stars8, stool8, vial8, KNOB31, shelf31, till31, bench27, crown, fall30, leaves30, swing30, tree30, board25, flat8, fly24, sparks24, stand24, cloth9, cog8, dome8, frieze8, lever8, leverTip, armSpace, clasp8, workLamp8, mouth8, boltShadow8, oil8, pot8, wing8, wrench8, BOLT, CHRI, HX, hall8, ladder8, onLadder, p3, prints8, roofs8, tweezers, CL8, CLOCKPTS, DAD, KOKO, MOTHER, MUM, FLY, NANDA, TAU, along, back, bloom, bolt8, book8, chunk8, clipTo, cloth8, crouched, curls, dial8, dist, faded, fill, flood8, foot, hgPts, hgW, hourglass, jet8, LP, label, accordion8, leafG, letterArt, letters, lightClock, mop, poly, put, reachS, rise, rnd, say, seg, sig8, sign8, sheetArt, sheetBack, shMix, snip, snow8, stream, tide8, turn8, upto, veil } = K8;
 // in a transition a part of a picture always goes through a layer of its own, also at full strength: light ('screen') looks different on an empty layer than on the picture, so changing over to direct drawing at a = 1 would be a jump
@@ -114,7 +115,7 @@ export default (T, R) => {
       const B = [-200, 1650, 756]; seg(c, B[0], B[2] + 6, B[1], B[2] + 6, 16, '#1a1d52', 1, 'butt'); seg(c, B[0], B[2] - 1, B[1], B[2] - 1, 3, '#ffd9a0', .9, 'butt');
       say(c, t, [['“I’M', w4.im], ['SHIFTING', w4.shi], ['FOCUS', w4.foc]], D4.x, 345, Q4.size, { align: 'center', color: '#1d2256' });
       const f = o[o.length - 1][4]; for (const [w, X, , u] of o) if (u > 0 && f > X) clipTo(c, [X - 14, 560, f - X + 14 + 26 * u, 240], () => type(c, w, X - (1 - u) * 22, Q4.y, { size: Q4.size, color: '#1d2256' })); // the hand uncovers the words from left to right, never ahead of it
-      label(c, t, 'NEEL NANDA', w4.im, 80, 812, { size: 32, color: '#ffe2ac', sp: 4 });
+      label(c, t, 'NEEL NANDA', w4.im, 104, 812, { size: 32, color: '#ffe2ac', sp: 4 });
       // he leans into the sentence; every word costs him a step
       const st = lin(w4.to - .2, w4.time + .1, t), jolt = [w4.to, w4.buy, w4.us, w4.time].reduce((q, x) => q + ring(t - x + .08, 2.2, 7), 0), x = 480 + 7 * jolt, h = 262; foot(c, x, B[2] - 1, 80, '#8a5a3c', .5); nandaS(c, x, B[2] - 2, h, { t, lean: .9 * s2(lin(w4.a, w4.to, t)) + .14 * jolt, arms: reachS([236, -620], [226, -700]), l: 1, r: .4 });
   }, pic804m = (ctx, t) => put(ctx, [D4.x, 500], [D4.x, 500], 1 + .03 * lin(w4.a, w4.next + .5, t), (c) => mid4(c, t, push4(t).o));
@@ -1241,5 +1242,5 @@ export default (T, R) => {
     const wa = 1 - s2(lin(.02, .24, u)); if (wa > 0) lays(c, 'T2', Math.min(1, wa), (n) => { n.translate(0, -40 * (1 - wa)); pic834(n, t, { bg: 0, team: 0, him: 0, belt: 0, cure: 0, ropes: 0, tail: 0 }); });
     const fg = 1 - s2(lin(.62, .92, u)); if (fg < 1) { c.save(); c.translate(0, 260 * fg); pic837(c, t, { S: S0, bg: 0, land: 0, main: 0, loco: 0 }); c.restore(); }
   });
-  return S;
+  return footed6(S);
 };

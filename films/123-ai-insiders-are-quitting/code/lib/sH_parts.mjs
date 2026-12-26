@@ -217,3 +217,31 @@ export function page17(T, R, start = null) {
   const draw = (ctx, t, o) => { hall(ctx, t); eyeDraw(ctx, t); page(ctx, t, o); };
   return { cam, draw, page, hall, eyeDraw, eye, slit, reel, far, pull, dive, g, base, w, T0, T1, T2, T3, live: LIVE17 };
 }
+
+// ───────────────────────── The foot of the picture (hook to part 5): where the ground behind the subtitles is bright, it falls into shade ─────────────────────────
+// The strength depends on the second of the film alone, so the shade runs through cuts between shots and through carriers without a jump.
+// [from, to, strength, seconds to come, seconds to go]: full from … to, it comes before and goes after. 0 = there with a hard cut. Where windows overlap the stronger one counts.
+const FOOT = [
+  [0, 6.1, .66, 0], [12.5, 15.9, .38], [23.3, 25.3, .4], [41.5, 46.8, .52], [52, 52.6, .45, .4], [69.1, 70.6, .48],                                        // hook
+  [72.4, 78.8, .72], [86.6, 97.8, .7], [102.6, 112.4, .68], [121.2, 121.9, .48, .4], [133.4, 141.9, .7, 1.1], [146.9, 147.3, .5, .4], [154.7, 155.3, .5, .4], [158.9, 165.3, .68, .8],   // part 1
+  [178, 179.7, .64], [189.7, 193.6, .66], [215.5, 224.4, .56], [228.5, 243.4, .54], [251.7, 258.2, .66], [265.5, 270.2, .5], [270.8, 292.9, .71],        // part 2, 3.01 to 3.05
+  [296.4, 299.5, .56], [310.4, 310.7, .6], [310.4, 315, .42], [317.9, 339.7, .7], [363.9, 366, .68], [368.5, 372.3, .54], [380, 381.6, .42], [389, 401, .58],   // part 3
+  [402.41, 412.6, .62, 0], [432.8, 436.1, .58], [453.6, 457.4, .2], [464.2, 465, .5, .3], [472.7, 474.8, .62, .4], [479.1, 479.7, .42, .4], [497.2, 497.6, .62, .3],   // part 4
+  [507.6, 508.3, .62], [507.6, 528.5, .5], [519.5, 519.8, .62], [527.8, 528.2, .64], [538.9, 546.9, .56], [563.1, 577, .66], [589.6, 594.55, .67, .5, 0],     // part 5
+];
+export const footAt = (t) => { let a = 0; for (const [from, to, full, come = .5, go = .5] of FOOT) if (t >= from - come && t < to + go) a = Math.max(a, full * (t < from ? s2(lin(from - come, from, t)) : t > to ? 1 - s2(lin(to, to + go, t)) : 1)); return a; };
+const foot = (ctx, t) => {
+  const a = footAt(t); if (a <= 0) return; const dusk = ctx.createLinearGradient(0, 770, 0, 925); for (let i = 0; i <= 8; i++) dusk.addColorStop(i / 8, rgba('#2b2f78', a * s2(i / 8)));
+  ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = dusk; ctx.fillRect(-W, 770, 3 * W, 2 * H); ctx.restore();
+};
+let carried = 0;                                                                                                                                             // inside a carrier the shots leave the shade to the carrier, which lays it once over the whole sheet
+/** Gives a list of shots their shade: over each picture, and over each carrier as a whole. */
+export function footed(shots) {
+  const wrap = (c) => (c?.k === 'fn' ? { ...c, fn: (ctx, u, drawA, drawB, t, s) => { carried++; ctx.save(); try { c.fn(ctx, u, drawA, drawB, t, s); } finally { ctx.restore(); carried--; } foot(ctx, t); } } : c);
+  for (const shot of shots) {
+    const { draw, out } = shot;
+    shot.draw = (ctx, t, s) => { ctx.save(); draw.call(shot, ctx, t, s); ctx.restore(); if (!carried) foot(ctx, t); };
+    if (out) shot.out = typeof out === 'function' ? (next, s) => wrap(out(next, s)) : wrap(out);
+  }
+  return shots;
+}

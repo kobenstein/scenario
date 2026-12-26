@@ -48,6 +48,7 @@ Roboterkopf) · Creme (Papier, Schrift). Station 9 Prärie-Dämmerung, Station 1
   Wo `docs/shots.md` bei „du“ noch „gelber Mantel“ sagt (3.27, 4.02), gilt Orange.
 - Alle anderen (Kollegen, Lesende, Kokotajlo, Chefin, Passanten) tragen Blau, Violett oder Petrol (`LOOK.indigo`, `plum`, `slate` und eigene), nie Gelb oder Orange.
 Instrument Serif für Zahlen, Zitate, Titel, Inter für Beschriftung. Untere 18 % bleiben für Untertitel frei.
+Hook bis Teil 5, Fußschatten: Ist der Grund dort hell (Papier, Licht am Boden, Handschrift), fällt der untere Bildrand von y 770 bis 925 weich in Schatten (`footed` in `lib/sH_parts.mjs`, `#2b2f78`, multipliziert). Er hängt nur an der Filmsekunde und liegt auch über den Übergängen, die Fenster stehen in `FOOT`. Wer eine Szene heller macht oder verschiebt, prüft ihr Fenster mit den echten Untertiteln.
 
 ## Bau-Stationen (vier Agenten)
 
@@ -67,7 +68,7 @@ Die beiden großen Blöcke werden im Bau in je zwei Durchgänge geteilt (4+5 / 6
 | H.01 | H.02 | Schatten der Figur und Lichtkeil → Namenslinie (Kamera geht hoch und herum); die Wand fliegt als festes, noch beleuchtetes Stück nach oben hinaus, dahinter liegt die Karte schon bereit |
 | H.02 | H.03 | ein Sturzflug ohne Schnitt: sein Karton auf der Karte wächst zum Haus ANTHROPIC, der Schlitz des Kartons wird der Eingang; die Warnwelle legt den Boden des nächsten Bildes frei |
 | H.03 | H.04 | die zwei gleichen Fenster drehen sich auseinander: CLAUDE auf die Kante → Bildschirm der Chefin (sein cyanes Zimmer faltet sich als festes Stück zum Lichtschein dieses Bildschirms), CHATGPT → Bürofenster zur Stadt |
-| H.04 | H.05 | erst leuchtet die Kante des Bildschirms auf, dann schwenkt er zu uns und bleibt mit seinem Rand im Bild stehen, dahinter liegen Fenster und Schreibtisch unscharf; danach wächst die Sprechblase aus ihrer eigenen Spitze in sein Licht |
+| H.04 | H.05 | erst leuchtet die Kante des Bildschirms auf, dann schwenkt er zu uns und bleibt mit seinem Rand im Bild stehen, dahinter liegen Fenster und Schreibtisch unscharf; danach wächst die Sprechblase aus ihrer eigenen Spitze in sein Licht; Coxon von der Seite ist mit dem Raum weg, bevor er vorn von hinten hereinkommt |
 | H.05 | H.06 | Chat-Cursor → Kante des Glaskrugs, Antwort zerfällt in Goldplatten |
 | H.06 | H.07 | das Schloss ist in H.06 an die Kette gefallen und zugeschnappt; aus dem Fuß des Krugs läuft eine Goldlinie über den Tisch → Zeitschiene, zwei leere Monatsscheiben klappen aus ihr hoch, das Licht vom Krug scheint durch sie hindurch |
 | H.07 | H.08 | Schlüsselloch → Türspalt |
@@ -185,7 +186,7 @@ Die beiden großen Blöcke werden im Bau in je zwei Durchgänge geteilt (4+5 / 6
 | 4.25 | 4.26 | das ganze Bild war ein Ebenenstapel: es kippt weg, hängt auf einer dunklen Bühne und fächert sich auf |
 | 4.26 | 4.27 | die Ebenen schließen sich zu einem flachen Blatt, es ist die erste Seite eines Buchs; darüber klappt der Deckel zu |
 | 4.27 | 4.28 | das Buch wird Teil einer Pinnwand, die von unten kommt; der Zettel fährt daneben |
-| 4.28 | 5.01 | die Kamera fährt, wohin der Pfeil zeigt, über den unteren Rand der Pinnwand: der Pfeil → Lichtteppich aus der Tür von oben |
+| 4.28 | 5.01 | die Kamera fährt, wohin der Pfeil zeigt, über den unteren Rand der Pinnwand: der Pfeil → Lichtteppich aus der Tür von oben, seine Spitze fällt zuerst |
 | 5.01 | 5.02 | ein Kranschwenk über demselben Platz: von senkrecht oben auf Augenhöhe, die Leute kommen auf uns zu und gehen vorbei |
 | 5.02 | 5.03 | auf dem Lichtteppich durch die Tür hinein; was dort leuchtet, ist die Papieruhr |
 | 5.03 | 5.04 | die bernsteinfarbene 12 steigt zuerst, die Kamera hinterher: am Dachträger vorbei, die 12 drückt das Oberlicht auf, draußen liegt schon das Neonlicht der Straße auf dem Hallendach; über der Straße wird sie zum Warndreieck |
@@ -389,6 +390,7 @@ Der Satz bleibt, das Motiv ist genauer, reicher oder wäre sonst schon verbrauch
 - **5.02** ein Platz statt dreier Schnitte: die drei Namen an den Häusern, zehn Leute mit Kartons, 10 am Himmel, die Gründe auf dem Lichtteppich. **5.03** Nanda zählt mit der Taschenlampe: Zahlen, die der Strahl berührt hat, bleiben dunkel und klar. **5.05** Schaufenster mit Drehtafel statt Fünfziger-Plakat.
 - **5.06** der andere Coxon, der noch dort wäre, ist nur ein gestrichelter Umriss mit dem Schild ANTHROPIC: zwei Monde ziehen darüber, das Schloss springt auf, das Gold fliegt hin und fällt durch ihn hindurch; der echte ist schon gegangen. **5.07** Schirm bei klarem Himmel statt Kompass, am hellen Tag.
 - **5.08/5.10** Flur mit Alarmlicht FIRE, er fühlt die kühle Wand: aus seiner Hand läuft Reif über Wand, Boden und Decke, auf „fire“ ist der ganze Flur blau. Danach prüft jemand in Ruhe den Schaltkasten, drei Leute kommen hinter ihm aus der Tür und gehen zum EXIT, er bleibt stehen. **5.12** Ausweise SCIENTIST, er trägt denselben. **5.13** offener Koffer EVIDENCE mit leeren Mulden.
+- **Clips 4.03, 5.09 (und 8.28)** Stanford hat oben links eigene Schrift, unser Etikett ORIGINAL FOOTAGE steht dort oben rechts (`label` in `scenes/clips123.mjs`). In 5.09 steht der Professor hochkant links, rechts groß sein Satz, Wort für Wort auf seiner Stimme (`said`).
 - **5.14** die Zahlen sind Ballons aus dem leeren Koffer. **5.16** Kreide an einer langen Stange, die Wand sinkt in der Linie weg. Narayanan trägt Graphit (Export `NARA` in `lib/s5_parts.mjs`), Blau gehört Christiano.
 
 ### Teil 6 und 7: Abweichungen vom Bildplan (`docs/shots.md`)
@@ -409,6 +411,7 @@ Der Satz bleibt, das Motiv zeigt ihn ohne Ton genauer oder war im Film schon ver
 - **7.05** Auf der einen Schale die Päckchen der drei, auf der anderen seine Worte, bis sie gleich schwer sind. **7.07** Stellwerk: Er bekommt den leeren Stuhl in der Reihe, auf „stop“ fällt der Signalarm, und der Zug NEXT CHATGPT bremst mit Funken. Am Hebel sitzt der Vorsitzende: brauner Tweed, graues Haar, damit ihn niemand für Christiano (blau) hält.
 - **7.08** NOBODY PUSHED BACK ist sinngemäß, daher ohne Anführungszeichen; am Pult steht COMMITTEE CHAIRMAN, IN COURT, und dort steht derselbe Mann in braunem Tweed. **7.09** Bremse am Rad der Maschine, daneben das Buch: zwei Einträge, unter WHEN und WHY nichts.
 - **7.10** Laub statt Schnee oder Grundriss: drei Spuren vom Licht der Tür weg, eine zurück. **7.11** Vier Fäuste an vier Hebeln, jede zieht verschieden stark, alle Seile laufen in denselben Ring.
+- **Teil 6 bis 10, Fußschatten** Wo der Grund hinter den Untertiteln hell ist, fällt der untere Bildrand in Schatten: dieselbe Farbe (#2b2f78, multipliziert) und Höhe (y 770 bis 925) wie `footed` in `lib/sH_parts.mjs` für Hook bis Teil 5. Die Stärke hängt nur an der Filmsekunde, die Fenster stehen in `lib/s6_parts.mjs` (`FOOT6`). Um die vier Clips ist er immer weg. Wer eine Szene heller macht, prüft ihr Fenster mit den echten Untertiteln.
 
 ## Werbepausen (harter Schnitt genau an der Marke, mit Formreim)
 

@@ -3,6 +3,7 @@
 import { H, LOOK, P, PAGE, STRIDE, W, art, at, bk, blob, c3i, c3o, chain, clamp, disc, flatLook, form, glide, halo, kf, lantern, lay, limb, lin, memo, mix, mixHex, monkey, morph, orb, orbIn, pageLine, personF, personS, plate, prng, q4, rgba, ring, s2, scaled, scrawl, script, seamless, sh, spline, spring, stage, thoughtPage, thoughtText, trace, type, widthOf, words, xo, zoomTo } from '../lib/f123_kit.mjs';
 import { PX, PY, arcType, back, beam, coin, dist, fill, pen, poly, reachArm, ribbon, scrawlMap, seg, sheet, slab, tower, turned, upto, veil, writer } from '../lib/s2_parts.mjs';
 import { NANDA, PASS, above, archive, beadsSorted, betCoin, bigPencil, boardingPass, brain, chamber, checkHouse, cityArt, coinStack, crowdArt, elbow, gauge, giantLegs, glasses, gondola, grip, handN, imprint, knot, lapArt, lensRim, nandaF, nandaS, nandaT, neckLamp, openPalm, orbL, paneArt, paxArt, pilotBack, placeArt, planeArt, planeBack, planeTurn, ringOf, scissors, seatArt, shade30, shaving, strap, taxiSign, tendrils, topMan, torch, tube } from '../lib/s3_parts.mjs';
+import { footed } from '../lib/sH_parts.mjs';
 import { openInto, setClipOut } from './clips123.mjs';
 
 export default (T, R) => {
@@ -121,7 +122,7 @@ export default (T, R) => {
     if (eye) { const [x, y, r, sq, rot] = eye304(t); halo(ctx, x, y, r * 2.2, '#37bde0', .55, { flat: 1 }); ctx.save(); ctx.translate(x, y + r); ctx.scale(1 / Math.sqrt(sq), sq); coin(ctx, 0, -r, r, t, { rot, think: .5, glow: 0, phase: 1 }); ctx.restore();
       if (eye === 1) tag304(ctx, t); }
   };
-  const tag304 = (ctx, t, fall = 0) => { const [ex, ey, r] = eye304(t), tg = bk(lin(w304.oai - .10, w304.oai + .18, t), 1.4); if (tg <= 0) return; /* the name flies behind it like a banner */ const [lx, ly] = eye304(t - .09), sw = .05 * Math.sin(t * 3.4) + .22 * ring(t - w304.huge, 1.6, 3), sx = lx - (r + 40 + 92) * mix(.6, 1, tg), sy = ly - 6 + 9 * Math.sin(t * 2.6) + 1100 * fall;
+  const tag304 = (ctx, t, fall = 0) => { const [ex, ey, r] = eye304(t), tg = bk(lin(w304.oai + .02, w304.oai + .24, t), 1.4); if (tg <= 0) return; /* the name flies behind it like a banner, and opens once there is room for all of it on the left */ const [lx, ly] = eye304(t - .09), sw = .05 * Math.sin(t * 3.4) + .22 * ring(t - w304.huge, 1.6, 3), sx = lx - (r + 40 + 92) * mix(.6, 1, tg), sy = ly - 6 + 9 * Math.sin(t * 2.6) + 1100 * fall;
     if (fall < .02) { ctx.save(); ctx.globalAlpha *= 1 - fall / .02; ctx.strokeStyle = '#f0d9a0'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(ex - r * .97, ey); ctx.quadraticCurveTo((ex - r + sx + 92 * tg) / 2, (ey + sy) / 2 + 12, sx + 90 * tg, sy); ctx.stroke(); ctx.restore(); }
     ctx.save(); ctx.translate(sx, sy); ctx.rotate(sw + 1.2 * fall); ctx.scale(tg, tg); form(ctx, (c) => c.roundRect(-92, -31, 184, 62, 8), '#f4e6c4', sh(-92, -31, 60, 30, '#fffbee', .8), sh(92, 40, 0, -10, '#c2a98e', .7)); type(ctx, 'OPENAI', 0, 14, { size: 39, font: 'sans', weight: 800, color: '#1f2460', align: 'center', sp: 1 }); ctx.restore(); };
   // the strips roll up into the machines, and the paper grows on downwards from their ends: steps
@@ -832,5 +833,5 @@ export default (T, R) => {
   // §TAIL
   // grain and small edges never change within one frame: the first and last frames of these carriers melt into the real pictures
   for (const [id, q] of [['3.02', { a: .08, b: .08 }], ['3.04', { b: .10 }], ['3.05', { b: .12 }], ['3.07', { a: .09 }], ['3.10', { a: .08 }], ['3.15', { b: .12 }], ['3.21', { a: .09 }], ['3.23', { b: .12 }], ['3.29', { a: .08, b: .12 }]]) out(id, seamless(S.find((s) => s.id === id).out, { ...q, key: '3' }));
-  return S;
+  return footed(S);
 };

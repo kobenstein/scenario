@@ -2,6 +2,7 @@
 // Film 123 · PART 2 · 2.01–2.30 (2:46.5–4:37.3): the class that cheats. Plan: docs/MOTION.md, docs/shots.md. Kit: lib/f123_kit.mjs, props of this part: lib/s2_parts.mjs.
 import { BIG, H, LOOK, P, STRIDE, W, art, at, bigText, bk, blob, box, c3i, c3o, chain, circlePts, clamp, disc, even, form, glide, halo, lay, layer, limb, lin, memo, mix, mixHex, orb, orbitStage, osc, personF, personS, plate, prng, q4, rgba, ring, s2, scaled, scrawl, script, seamless, sh, soft, spline, stage, thoughtPage, trace, type, widthOf, words, xo } from '../lib/f123_kit.mjs';
 import { scribble, scribbled, CELL, CLASS, LOCKS, NOTEPTS, PY, ROWD, TOWER, archLine, back, beam, caps, cells, coin, crane, dialArt, discSprite, dist, envelope, fill, floorType, gear, hall, handOut, hugHouse, lineAt, lock, mailbox, note, pen, poly, pool, portcullis, post, pupil, reachArm, ribbon, rulerArt, rulesBoard, schoolChair, schoolDesk, scrawlMap, seg, shadowBoard, shadowDisc, shadowNote, shadowPiece, sheet, slab, sneaker, teenDoor, tongue, tongueMap, tower, towerPts, turnMap, turned, upto, vaultArt, veil, writer } from '../lib/s2_parts.mjs';
+import { footed } from '../lib/sH_parts.mjs';
 
 import { canvas } from '../engine.mjs';
 
@@ -791,5 +792,5 @@ export default (T, R) => {
   // §TAIL
   // grain and small parts never change within one frame: the first and last frames of these carriers melt into the real pictures
   for (const [id, q] of [['2.01', { a: .10 }], ['2.05', { a: .10, b: .10 }], ['2.10', { a: .08 }], ['2.28', { a: .06 }]]) { const s = S.find((s) => s.id === id); s.out = seamless(s.out, { ...q, key: '2' }); }
-  return S;
+  return footed(S);
 };

@@ -14,20 +14,33 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Image } from '@napi-rs/canvas';
 import { W, H, C, clamp, eio, eout, lin, mix, rgba, sky, text } from '../engine.mjs';
+import { words } from '../lib/f123_kit.mjs';
+import { footed } from '../lib/sH_parts.mjs';
 
 // row    script row the clip runs on
 // cut    [x, y, w, h] the part of the frame that is shown (default: all of it)
 // first  frame it begins with (default 1)
 // name   what the plate says, if it is not just the speaker
 // plate  width of the plate behind name and role (default 660)
+// label  [left edge, width] of the plate with mark and source (default [80, 420]). Stanford has lettering of its own upper left, there it stands upper right
+// early  the shade behind the subtitles lies there from the first picture on: the wall is as bright as they are
 // tall   an upright picture on the left, the lettering in its own column on the right
+// said   his sentence, large in that column, word by word on his voice: { size, y, color, line: [[word, seconds after the start], …] }
 const CLIPS = {
   C2: { row: '3.18' },
-  C4: { row: '4.03', cut: [50, 0, 1838, 1034] },                    // leaves out the label of the room, lower left
-  C5: { row: '5.09', cut: [1302, 24, 598, 916], tall: true },       // his tile of a split screen with three people
+  C4: { row: '4.03', cut: [50, 0, 1838, 1034], label: [1560, 306], early: true },   // the cut leaves out the label of the room, lower left
+  C5: {
+    row: '5.09', cut: [1302, 24, 598, 916], tall: true,             // his tile of a split screen with three people
+    said: [
+      { size: 88, y: 304, line: [['“WE', .64], ['DON’T', .78], ['THINK', 1.05], ['IT’S', 1.25], ['AN', 1.57]] },
+      { size: 152, y: 438, line: [['EMERGENCY,', 1.68]] },
+      { size: 88, y: 542, line: [['BUT', 2.37], ['WE', 2.5], ['DO', 2.66], ['THINK', 2.82], ['THERE', 3.07], ['IS', 3.28]] },
+      { size: 222, y: 728, color: C.amber, line: [['URGENCY.”', 3.52]] },
+    ],
+  },
   C10: { row: '6.21' },
   C8: { row: '7.06', name: 'Paul Christiano, with Dwarkesh Patel', plate: 860 },
-  C6: { row: '8.28', cut: [50, 0, 1838, 1034], first: 8 },          // the frames before that show another camera
+  C6: { row: '8.28', cut: [50, 0, 1838, 1034], first: 8, label: [1560, 306] },   // the frames before that show another camera
   C3: { row: '9.37' },
 };
 const CREDITS = JSON.parse(readFileSync(new URL('../audio/clips_cfg.json', import.meta.url), 'utf8'));
@@ -69,23 +82,25 @@ function shade(ctx, [y0, from], [y1, to], top, bottom) {
 }
 
 /** Dark plates over the running picture, so that cream lettering can be read on any footage. */
-function underlay(ctx, width, u) {
-  shade(ctx, [560, 0], [900, .7 * u], 560, H + 560);
+function underlay(ctx, { plate: width = 660, label = LABEL, early }, u) {
+  shade(ctx, [560, 0], [900, .7 * (early ? 1 : u)], 560, H + 560);
+  if (u === 0) return;   // the picture has a moment to itself
   shade(ctx, [0, .65 * u], [170, 0], -H, 170);
   ctx.fillStyle = rgba(C.ink, .72 * u);
-  for (const plate of [[84, 709, width, 138], [80, 58, 420, 86]]) {
+  for (const plate of [[84, 709, width, 138], [label[0], 58, label[1], 86]]) {
     ctx.beginPath();
     ctx.roundRect(...plate, 8);
     ctx.fill();
   }
 }
 
-// Baselines of the three blocks: who speaks (his role stands 46 px below), the mark, the source.
-const OVER_PICTURE = { who: [130, 775], mark: [100, 92], source: [100, 126] };
-const OWN_COLUMN = { who: [1010, 480], mark: [1010, 330], source: [1010, 366] };
+// Baselines of the three blocks: who speaks (his role stands 46 px below), the mark, the source (both 20 px inside the plate).
+const LABEL = [80, 420], TILE = [170, 90, 560, 797.94];   // the tile ends above the subtitles
+const OVER_PICTURE = ([left]) => ({ who: [130, 775], mark: [left + 20, 92], source: [left + 20, 126] });
+const OWN_COLUMN = { who: [848, 824], mark: [848, 122], source: [848, 156] };
 
-function credits(ctx, { name, speaker, role, year, source, tall }, u) {
-  const place = tall ? OWN_COLUMN : OVER_PICTURE, [x, y] = place.who;
+function credits(ctx, { name, speaker, role, year, source, tall, label = LABEL }, u) {
+  const place = tall ? OWN_COLUMN : OVER_PICTURE(label), [x, y] = place.who;
   ctx.fillStyle = rgba(C.amber, u);
   ctx.fillRect(x - 28, y - 48, 5, 104 * u);   // the stroke grows downwards
   text(ctx, name ?? speaker, x, y + mix(14, 0, u), { font: 'Instrument Serif', size: 58, alpha: u });
@@ -144,7 +159,7 @@ const closeInto = (rect) => ({
 
 // ───────── shots ─────────
 function clipShot(T, id) {
-  const { start } = T.clip(id), clip = { ...CREDITS[id], ...CLIPS[id] }, { row, cut = [0, 0, W, H], first = 1, plate = 660, tall } = clip;
+  const { start } = T.clip(id), clip = { ...CREDITS[id], ...CLIPS[id] }, { row, cut = [0, 0, W, H], first = 1, tall, said = [] } = clip;
 
   let count;   // looked up when the clip is needed for the first time
   function fileAt(t) {
@@ -164,9 +179,9 @@ function clipShot(T, id) {
     if (!tall) return ctx.drawImage(picture, ...cut, 0, 0, W, H);
     ctx.save();
     ctx.beginPath();
-    ctx.roundRect(300, 90, 560, 797.94, 14);   // ends above the subtitles
+    ctx.roundRect(...TILE, 14);
     ctx.clip();
-    ctx.drawImage(picture, ...cut, 300, 90, 560, 560 * cut[3] / cut[2]);
+    ctx.drawImage(picture, ...cut, TILE[0], TILE[1], TILE[2], TILE[2] * cut[3] / cut[2]);
     ctx.restore();
   }
 
@@ -184,11 +199,11 @@ function clipShot(T, id) {
       ctx.fillRect(-W, -H, 3 * W, 3 * H);
       if (tall) sky(ctx, t, { stars: .25 });
       footage(ctx, t);
-      if (u === 0) return;   // the picture has a moment to itself
-      if (!tall) underlay(ctx, plate, u);
-      credits(ctx, clip, u);
+      if (!tall) underlay(ctx, clip, u);
+      if (u > 0) credits(ctx, clip, u);
+      for (const { size, y, color = C.cream, line } of said) words(ctx, t, line.map(([w, after]) => ({ w, t: start + after })), OWN_COLUMN.who[0], y, { size, color });
     },
   };
 }
 
-export default (T) => Object.keys(CLIPS).map((id) => clipShot(T, id));
+export default (T) => footed(Object.keys(CLIPS).map((id) => clipShot(T, id)));

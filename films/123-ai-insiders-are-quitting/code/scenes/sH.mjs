@@ -1,7 +1,7 @@
 // Film 123 · HOOK · H.01–H.17 (0:00–1:13.6). Plan: docs/MOTION.md, docs/shots.md. Kit: lib/f123_kit.mjs, props of this station only: lib/sH_parts.mjs.
 import { W, H, P, LOOK, flatLook, rgba, clamp, lin, mix, q4, s2, xo, xi, c3o, c3i, bk, spring, ring, at, osc, kf, glide, sh, orb, orbIn, halo, form, blob, limb, spline, resample, morph, circlePts, rrPts, memo, swap, plate, soft, art, stage, orbitStage, layer, type, widthOf, disc, DOOR, goldenDoor, doorFloor, castShadow, box, lantern, personF, personS, personT, STRIDE, even, scaled, worldDots, CITIES, mixHex } from '../lib/f123_kit.mjs';
 import { words, typed, spoken, freeze, pixels, unit, trace, jug, tag, padlock, chain, PLATES, plateArt, jugOutline, monkey, scrawl, thoughtText, PAGE, BIG, pageLine, seamless } from '../lib/f123_kit.mjs';
-import { bubblePts, WIN, chatWindow, officeWall, officeWindow, deskLamp, desk, monitorSide, chair, plantSoft, BOSS, BACKLIT, screenArt, room5Soft, shoulderSoft, roomSoft, monthFrame, parkBack, parkTrees, parkLantern, moths, benchBack, boardArt, dividers, bend, bandPath, wall13, column, pan, flyCoat, namePlate, shoe, SHOE_OUT, rope, ropePts, sky15, hall17, page17, WIDE17 } from '../lib/sH_parts.mjs';
+import { footed, bubblePts, WIN, chatWindow, officeWall, officeWindow, deskLamp, desk, monitorSide, chair, plantSoft, BOSS, BACKLIT, screenArt, room5Soft, shoulderSoft, roomSoft, monthFrame, parkBack, parkTrees, parkLantern, moths, benchBack, boardArt, dividers, bend, bandPath, wall13, column, pan, flyCoat, namePlate, shoe, SHOE_OUT, rope, ropePts, sky15, hall17, page17, WIDE17 } from '../lib/sH_parts.mjs';
 
 export default (T, R) => {
   const g = (ph, after = 0, nth = 0) => T.G(ph, nth, after);
@@ -237,14 +237,14 @@ export default (T, R) => {
     }); ctx.restore();
   };
   const back5 = (ctx, t, u) => {
-    layer(ctx, cam5(t), 1.55, (c) => { const e = xo(lin(.30, 1.1, u)); c.save(); c.translate(mix(-900, -226, e), 118 + 7 * Math.sin(t * .9)); c.rotate(.012 * Math.sin(t * .7) - .02 * s2(lin(w5.clE + .3, w5.next, t))); c.drawImage(shoulderSoft(), 0, 0, 1000, 1100); c.restore(); });
+    layer(ctx, cam5(t), 1.55, (c) => { const e = xo(lin(.42, 1.1, u)); c.save(); c.translate(mix(-900, -226, e), 118 + 7 * Math.sin(t * .9)); c.rotate(.012 * Math.sin(t * .7) - .02 * s2(lin(w5.clE + .3, w5.next, t))); c.drawImage(shoulderSoft(), 0, 0, 1000, 1100); c.restore(); });
   };
   // the waiting cursor; grow 0..1: it stretches into the edge of the glass jug
   const cursor5 = (c, t, grow) => { const on = grow > 0 ? 1 : s2(lin(w5.clE + .2, w5.clE + .34, t)), b = on * (grow > 0 ? 1 : mix(.06, 1, s2(lin(-.75, .15, Math.cos((t - T6) * 2 * Math.PI * 1.7 - .5))))); if (b <= 0) return; const x = RB.x + 66, y = RB.y + 24; halo(c, x + 8, y + 52, 190, P.c1, .22 * on + .34 * b, { grain: .15 }); c.save(); c.globalAlpha *= b; c.fillStyle = '#f2fdff'; c.fillRect(x, y, 16, 104); c.restore(); };
   // carrier H.04 → H.05
   const turn45 = { k: 'fn', lead: .0, dur: .72, fn: (ctx, u, dA, dB, t) => {
     dA(ctx); const f = (a, b) => q4(lin(a, b, u)), m = layerPt(cam4(t), .8, D4.mon, 0), A = [[m[0] - 13, m2(t, D4.y - 254)], [m[0] + 14, m2(t, D4.y - 254)], [m[0] + 14, m2(t, D4.y - 58)], [m[0] - 13, m2(t, D4.y - 58)]], B = mon5(t), r = f(0, .74), l = f(.16, .96), v = f(.02, .86);
-    const rm = s2(lin(.30, .60, u)); if (rm > 0) { ctx.save(); ctx.globalAlpha *= rm; room5(ctx, t); ctx.restore(); }
+    const rm = s2(lin(.22, .45, u)) /* he has left the room before his back comes into the picture */; if (rm > 0) { ctx.save(); ctx.globalAlpha *= rm; room5(ctx, t); ctx.restore(); }
     const M = [[mix(A[0][0], B[0][0], l), mix(A[0][1], B[0][1], f(.12, .94))], [mix(A[1][0], B[1][0], r), mix(A[1][1], B[1][1], v)], [mix(A[2][0], B[2][0], r), mix(A[2][1], B[2][1], v)], [mix(A[3][0], B[3][0], l), mix(A[3][1], B[3][1], f(.12, .94))]]; ctx.save(); ctx.globalAlpha *= s2(lin(0, .17, u)); glass5(ctx, t, u, false, M, l); ctx.restore(); back5(ctx, t, u); } };      // the edge of the monitor lights up first, then it turns to us
   const layerPt = (cam, d, x, y) => { const z = 1 + (cam.z - 1) * (.35 + .65 * d); return [W / 2 + (x - W / 2 - cam.x * d) * z, H / 2 + (y - H / 2 - cam.y * d) * z]; }, m2 = (t, y) => layerPt(cam4(t), .8, 0, y)[1];
 
@@ -408,7 +408,7 @@ export default (T, R) => {
   // the lamp goes out and takes the words back with it (gone 0..1)
   const text10 = (ctx, t, gone = 0) => { const { hd } = lamp10(t), dim = dim10(t), k = Math.max(.001, 1 - gone), A = [hd[0], hd[1] - 30]; if (gone < .97) scaled(ctx, A[0], A[1], k, (c) => { c.translate(-A[0], -A[1]);
       for (const [i0, i1, y, size] of L10) words(c, t, q10.slice(i0, i1), hd[0] + 4, y + 4 * Math.sin(t * .6), { size, align: 'center', dur: .34, lead: .09, tint: () => mixHex('#1d1031', i0 === 9 ? '#fff0b8' : '#ffcf7e', s2(lin(w10.end + .16 + y * .00012, w10.end + .28 + y * .00012, t))) });
-      const n = xo(lin(a10 + .06, a10 + .50, t)) /* the name stands from the first word on */, nx = hd[0]; c.save(); c.beginPath(); c.rect(nx - 500, 820, 1000, 52); c.clip(); type(c, 'JACOB COXON', nx, 860 + 44 * (1 - n), { size: 40, font: 'sans', weight: 600, sp: 9, align: 'center', color: mixHex('#5a3414', '#e9b060', dim), a: n }); c.restore(); }); };
+      const n = xo(lin(a10 + .06, a10 + .50, t)) /* the name stands from the first word on */, nx = hd[0]; c.save(); c.beginPath(); c.rect(nx - 500, 820, 1000, 52); c.clip(); type(c, 'JACOB COXON', nx, 860 + 44 * (1 - n), { size: 40, font: 'sans', weight: 600, sp: 9, align: 'center', color: mixHex('#301707', '#e9b060', dim), a: n }); c.restore(); }); };
   const quote10 = (ctx, t, gone = 0) => { world89(ctx, t, dim10(t)); text10(ctx, t, gone); };
 
   // ───────────────────────── H.11 + H.12 · one board: a ruler of years bends into the race track, the camera comes down to eye level ─────────────────────────
@@ -605,7 +605,7 @@ export default (T, R) => {
     const c = cam16(t), z = mix(c.z, .95, e) * (pg.base(t).s / (t < pg.T1 ? pg.base(t).s : WIDE17.s)) ** 1.35, cx = mix(c.x, 1206, e), cy = mix(mix(c.y, 511, e), 290, lin(0, .8, e2)); if (e2 < .86) { ctx.save(); ctx.translate(960, 520); ctx.scale(k, k); ctx.translate(0, 20); scaled(ctx, 0, 0, z, (q) => { q.translate(-cx, -cy); if (e > .5) { q.save(); q.translate(1206, GY - 4); q.scale(1, .13); form(q, (p) => p.arc(0, 0, 420, 0, 7), null, orb(0, 0, 420, '#030617', .75 * s2(lin(.5, 1, e)))); q.restore(); } people16(q, t, 1, s2(lin(pg.T0 + .30, pg.w.read + .25, t))); }); ctx.restore(); }
   };
 
-  return [
+  return footed([
     { id: 'H.01', draw: doorWorld },
     { id: 'H.02', draw: doorWorld },
     { id: 'H.03', draw: doorWorld },
@@ -623,5 +623,5 @@ export default (T, R) => {
     { id: 'H.15', draw: leash15, pre: a15 - T15, out: leg1516 },
     { id: 'H.16', draw: scene16, pre: a16 - TW },
     { id: 'H.17', draw: scene17, pre: .56 },
-  ];
+  ]);
 };

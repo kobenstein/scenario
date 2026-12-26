@@ -2,7 +2,7 @@
 import { bk, blob, c3i, clamp, disc, form, glide, halo, kf, lay, lin, LOOK, mix, personF, personS, personT, q4, rgba, ring, s2, scaled, script, seamless, sh, soft, STRIDE, swap, xo } from '../lib/f123_kit.mjs';
 import { along, fade, penHand, push, round9, sleeve9, spotOn, view3 } from '../lib/s9_parts.mjs';
 import { answer9, arm8, beam7, bones10, BOSS, bough10, by10, chair10, desk10, drift10, eyeA, front10, hall10, hang10, heap9, HER, HM, home10, inside11, LAST10, LAY9, DAB10, MONTH10, lever10, lift8, line10, lineMid, machine10, notch10, OFF, office10, onDesk10, onPage, open9, out11, page10, pane10, pen10, phone8, point10, print10, racer10, reader10, reins10, ROOM, room7, rope10, shafts10, sheet10, sheetMid, sign10, start10, step10, supper10, table10, thumb10, track10, turnT, twig10, way11, wings11, word10, WRONG, yard10, you7 } from '../lib/s10_parts.mjs';
-import { DAYLOOKS } from '../lib/s6_parts.mjs';
+import { DAYLOOKS, footed6 } from '../lib/s6_parts.mjs';
 
 export default (T, R) => {
   const S = [], say = (word, row, nth = 0) => T.G(word, nth, R[row] - .05), shot = (id, draw, o = {}) => S.push({ id, draw: (ctx, t) => draw(ctx, t), ...o }), out = (id, lead, dur, fn, soft) => { const o = { k: 'fn', lead, dur, fn: (ctx, u, dA, dB, t) => fn(ctx, u, t, dA, dB) }; S.find((q) => q.id === id).out = soft ? seamless(o, soft) : o; };
@@ -107,5 +107,5 @@ export default (T, R) => {
   const flat11 = (c, x, yb, a) => { c.save(); c.globalAlpha *= a; c.strokeStyle = '#fff0b4'; c.lineWidth = .5; c.beginPath(); c.moveTo(x, yb); c.lineTo(x, yb - 22 * a); c.stroke(); c.restore(); };
   shot('10.11', (c, t) => (t < TD1 ? pic1006(c, t) : pic11(c, t)));
 
-  return S;
+  return footed6(S);
 };

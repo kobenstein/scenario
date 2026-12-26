@@ -3,7 +3,7 @@ import { art, at, BIG, bigText, bk, blob, c3i, c3o, clamp, disc, flatLook, form,
 import { along, alongside, arm38, band3, barnWall, beamArt, bench9, bigLamp, bill9, blur25, cloud3, boxcar, boxF, braker, brakeman, brakeWheel, button38, capWidth, CAR, car3, card9, carPicture, coach, COFFIN, cover, corners, CREW, discBack, discShade, door31, dotLine, dust, express3, eye32, fade, farmerBack, figShade, fillAll, fist, flask, flat, flat3, flatDark, FLATS, frame3, front36, gap31, gardenBack, gardenTable, glasses25, gardenWall, gauss, glove, glow3, goldGlass, grass, grass32, hammer, handShade, hatTop, hayfork, hayHeap, headwear, heaven, hill, hill32, house3, HOUSE9, houseWall, hull, inRoom, laid25, lamp3, lamp36, lampion, lampTop, land3, lawArt, lawPage, lens, letter, letterNear, limb9, line3, links, ln, LOCO, loco, loco3, mailSack, man, meadow38, member, motes, NAP25, napkin, nearBack, nearEdge, nearS, nearTop, nearY, oilLamp, pen38, penHand, penned, pin3, plain, plain31, PLAN, plan38, plankBoard, platform3, plaza3, pole, prairie3, puff3, push, quad2, quad3, quill, R4, rails, rectPts, ribbon, ridges, ring3, ringPts, round9, ringZ, rises, roadOf, RUN, SALT25, shade3, shade32, shaft, sign3, SIGN9, sky3, sleeve9, smoke, smoke3, sparks, spotOn, spr, station3, stool25, streaks, sun32, sunX, tag9, theatre, tickerArt, TONE, TOPHAT, trackPts, tree3, trestle, trunkEnd, typeBlock, umriss, under, view3, wheel3, wide, windowLight3, within, WX19 } from '../lib/s9_parts.mjs';
 import { coin, discSprite } from '../lib/s2_parts.mjs';
 import { grip, NANDA, nandaS } from '../lib/s3_parts.mjs';
-import { DAYLOOKS as DAY6, DOOR6, facade6, KOKO, kokoF, paneLight6, sil6 } from '../lib/s6_parts.mjs';
+import { footed6, DAYLOOKS as DAY6, DOOR6, facade6, KOKO, kokoF, paneLight6, sil6 } from '../lib/s6_parts.mjs';
 import { start10 } from '../lib/s10_parts.mjs';
 import { openInto, setClipOut } from './clips123.mjs';
 
@@ -686,5 +686,5 @@ export default (T, R) => {
   const dive44 = (t) => { const V0 = cam38(t), e = s2(lin(TS44 - .74, TS44, t)), R1 = 1.7 * 1500 / start10(TS44, k44.next, n44), H = HD44, d0 = V0.eye.map((v, i) => v - H[i]), L0 = Math.hypot(...d0), F = [Math.sin(V0.az) * Math.cos(V0.el), -Math.sin(V0.el), Math.cos(V0.az) * Math.cos(V0.el)], w = s2(lin(0, .8, e)), dir = d0.map((v, i) => mix(v / L0, -F[i], w)), n = Math.hypot(...dir), D = Math.exp(mix(Math.log(L0), Math.log(1500 * H[3] / R1), e)); return view3({ at: H.slice(0, 3).map((v, i) => v + dir[i] / n * D), d: 0, el: V0.el, az: V0.az, f: 1500, cx: 960, cy: 540 }); };
   out('9.38', 1.06, 1.5, (c, u, t, dA, dB) => { if (t >= TS44) return dB(); if (t <= TS44 - .74) return dA(); const V = dive44(t); pic938(c, t, { V }); const [x, y, r] = PIN44.p, g = s2(lin(TS44 - .36, TS44 - .02, t)); lay(c, 'pin44', .10 * g, (q) => disc(q, x, y, r, t, { hue: 'gold', think: .5, glow: .55 })); });
 
-  return S;
+  return footed6(S);
 };

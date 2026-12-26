@@ -1,6 +1,6 @@
 // Film 123 · PART 7 · 7.01–7.12 (11:55.1–12:57.4): one of them walks back in. Plan: docs/MOTION.md, docs/shots.md. Kit: lib/f123_kit.mjs, props: lib/s7_parts.mjs, lib/s6_parts.mjs.
 import { DOOR, H, LOOK, P, STRIDE, W, at, lay, orb, orbitStage, ring, trace, circlePts, personT, swap, bk, blob, box, c3i, c3o, clamp, disc, doorFloor, flatLook, form, glide, goldenDoor, halo, lin, mix, mixHex, orbIn, personF, personS, prng, q4, s2, scaled, spline, widthOf, xo } from '../lib/f123_kit.mjs';
-import { art, sh, shw, CHRI, FOLK6, KOKO, limb, cam3, fine, planeImg, planeType, back, clipTo, faded, fill, kokoF, poly, reach, rise, seg, shf, topMan, typeS as type, upto, veil } from '../lib/s6_parts.mjs';
+import { footed6, art, sh, shw, CHRI, FOLK6, KOKO, limb, cam3, fine, planeImg, planeType, back, clipTo, faded, fill, kokoF, poly, reach, rise, seg, shf, topMan, typeS as type, upto, veil } from '../lib/s6_parts.mjs';
 import { NANDA } from '../lib/s3_parts.mjs';
 import { FR2, LOG9, OPEN7, PEWS8, arm703, ask7, aud708, beam7, book7, carpet7, desk7, doorway7, eaves7, fist7, front7, ground7, hull7, leaf7, leafArt, leafDark, lit710, logRow, pageArt, point7, quad7, sparks7, wheel7, yard7, balance7, box3, card7, crown703, curtain7, door703, sign703, front702, grip7, model703, label7, mic7, panes703, parcel7, room703, sema7, side703, shop703, train7, turn3, wall708 } from '../lib/s7_parts.mjs';
 import { openInto, setClipOut } from './clips123.mjs';
@@ -202,7 +202,7 @@ export default (T, R) => {
   // §7.07 · the signal box at dusk: he gets a chair in the row, and the row has a lever that can hold the train
   const w7 = { a: T.clip('C8').end, got: g('got', R['7.07']), seat: g('seat', R['7.07']), com: g('committee', R['7.07']), can: g('can', R['7.07']), dem: g('demand', R['7.07']), stop: g('stop', R['7.07']), bef: g('before', R['7.07']), nxt: g('next', R['7.07']), gpt: g('ChatGPT', R['7.07']), next: R['7.08'] };
   const w8 = { a: R['7.08'], ask: g('asked', R['7.08']), two: g('two', R['7.08']), del: g('delays', R['7.08']), its: g('its', R['7.08']), chm: g('chairman', R['7.08']), said: g('said', R['7.08']), crt: g('court', R['7.08']), nob: g('nobody', R['7.08']), psh: g('pushed', R['7.08']), bk: g('back', R['7.08']), next: R['7.09'] };
-  const MO7 = [140, 214, 440], CHAIR7 = { ...FOLK6[3], coat: ['#6b4a40', '#eccba8', '#36222e'], hair: '#9a97b0' }, TEAM7 = [[FOLK6[0], 'bob'], [FOLK6[2], 'curl'], [CHRI, 'short'], [{ ...WINE3, coat: ['#8f8b9c', '#f4f0ff', '#4b4868'] }, 'bob'], [CHAIR7, 'short']]; setClipOut('7.07', MO7);
+  const MO7 = [140, 214, 440], CHAIR7 = { ...FOLK6[3], coat: ['#6b4a40', '#eccba8', '#36222e'], hair: '#d9d1cb' }, TEAM7 = [[FOLK6[0], 'bob'], [FOLK6[2], 'curl'], [CHRI, 'short'], [{ ...WINE3, coat: ['#8f8b9c', '#f4f0ff', '#4b4868'] }, 'bob'], [CHAIR7, 'short']]; setClipOut('7.07', MO7);
   const drop7 = (t, t0) => { const u = lin(t0 - .22, t0 + .04, t), q = t - t0 - .04; return u < 1 ? u * u : 1 - .10 * Math.abs(Math.sin(q * 12)) * Math.exp(-6 * q); }, roll7 = (t, t0) => lin(t0 - .18, t0 + .04, t), sig0 = (t) => drop7(t, w7.stop) * (1 - s2(lin(w8.a - .2, w8.a + .3, t)));
   const step707 = (t) => c3io(lin(w8.a - .42, w8.two - .12, t));
   // the track runs from the horizon towards us. far707 = distance of the train: even pace, and from "stop" on it brakes, .8 s to the halt; k = 1 / far = how far down the track it is, and how big
@@ -344,5 +344,5 @@ export default (T, R) => {
     if (u < .54) PATH.slice(0, 3).forEach((p, i) => { const q = at7(p, U[i]), f = c3i(lin(.12, .54, u)), o = G(q[0], q[1]); man710(ctx, i, o[0] + (o[0] - 960) * .5 * f, o[1] + 900 * f, 86 * (1 + .9 * f), q[2] + Math.PI / 2); }); if (u < .14) lay(ctx, 'kipp', 1 - s2(lin(.02, .14, u)), dA);
     ctx.save(); ctx.translate(0, 760 * up); for (let i = 0; i < 4; i++) { const l = lev7(i, t); quad7(ctx, l.x, PV, 158, l.q, .5 + .5 * clamp(Math.abs(l.q))); } for (const i of [1, 2, 0, 3]) hand711(ctx, t, i); ctx.restore(); if (d > .7) faded(ctx, s2(lin(.7, 1, d)), () => { form(ctx, (c) => c.arc(dx, dy + 3, 17, 0, 7), '#c9ab7c', sh(dx, dy + 20, dx, dy, '#7a5240', .7)); form(ctx, (c) => ring7(c, dx, dy, 17, 29), '#dfae52', sh(dx + 26, dy + 26, dx - 6, dy - 8, '#8a4f2a', .7)); }); } });
   S.push({ id: '7.11', draw: (ctx, t) => pic712(ctx, t) });
-  return fine(S);
+  return footed6(fine(S));
 };

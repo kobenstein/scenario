@@ -399,3 +399,23 @@ export const shadow62 = (ctx, C, x, z, w, h, { a = .5, col = '#9a5a6c', y = 0, k
 
 // the company's door without the joints of the wall that ran across its glass
 export const facade6b = () => art('fac601b', 2700, 1500, (c) => { c.drawImage(facade6a(), 0, 0, 2700, 1500); c.clearRect(520 + DOOR6.pane[0], 260 + DOOR6.pane[1], DOOR6.pane[2], DOOR6.pane[3]); });
+
+// ───────────────────────── The foot of the picture (parts 6 to 10): where the ground behind the subtitles is bright, it falls into shade ─────────────────────────
+// The same shade as footed() in sH_parts.mjs lays under the first half of the film: same colour, same height. Only the windows are ours.
+// [from, to, strength, seconds to come, seconds to go] in seconds of the film: full from … to. 0 = there with a hard cut. Where windows overlap the stronger one counts. Around the four clips it is always gone.
+const FOOT6 = [
+  [594.55, 609.7, .56, 0, .4], [612.9, 624.4, .66, .4, 1.2], [628.9, 638.9, .65, .4, 1.4], [643.8, 656.3, .64], [684.6, 689.4, .44, .3, .8], [693.9, 711.75, .56], [711.75, 717.6, .4, 0],   // part 6, 7.01
+  [721.3, 724.88, .58, .5, 1.1], [724.88, 730.2, .3, 0], [762.3, 767.5, .7, .4], [774.9, 790.4, .63, .4, .7],                                                                                                  // part 7 to 8.04
+  [806.9, 814, .4], [814.2, 820, .58, .6, .4], [820.1, 825, .73], [830.2, 838.4, .63], [847.7, 850.4, .6], [857.1, 867.2, .7, .4, .8], [867.2, 871.6, .42], [876, 886.1, .42], [899.6, 907, .4], [907.8, 909.8, .54, .4], [925.3, 933.07, .42, .5, 0],   // part 8
+  [974.9, 978.9, .64, .5, .4], [992.1, 999.1, .64], [1009, 1015.4, .64], [1015.4, 1023.3, .42, .5, .4], [1029.8, 1030.2, .66, .3, .5], [1034.3, 1054.9, .68, .5, 1], [1054.9, 1060.9, .6], [1069, 1087.6, .3], [1087.6, 1093.2, .54, .4, .6],   // part 9
+  [1101.3, 1143.6, .67, .4, .9], [1143.6, 1149.2, .34], [1149, 1154.9, .56], [1154.9, 1161.4, .68, .5, 2.4],                                                                         // 9.38 to the end
+];
+export const footAt6 = (t) => { let a = 0; for (const [from, to, full, come = .5, go = .5] of FOOT6) if (t >= from - come && t < to + go) a = Math.max(a, full * (t < from ? s2(lin(from - come, from, t)) : t > to ? 1 - s2(lin(to, to + go, t)) : 1)); return a; };
+const foot6 = (ctx, t) => { const a = footAt6(t); if (a <= 0) return; const dusk = ctx.createLinearGradient(0, 770, 0, 925); for (let i = 0; i <= 8; i++) dusk.addColorStop(i / 8, rgba('#2b2f78', a * s2(i / 8))); ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = dusk; ctx.fillRect(-W, 770, 3 * W, 2 * H); ctx.restore(); };
+let carried6 = 0;   // inside a carrier the shots leave the shade to the carrier, which lays it once over the whole sheet
+/** Gives a list of shots their shade: over each picture, and over each carrier as a whole. */
+export function footed6(shots) {
+  const wrap = (c) => (c?.k === 'fn' ? { ...c, fn: (ctx, u, drawA, drawB, t, s) => { carried6++; ctx.save(); try { c.fn(ctx, u, drawA, drawB, t, s); } finally { ctx.restore(); carried6--; } foot6(ctx, t); } } : c);
+  for (const shot of shots) { const { draw, out } = shot; shot.draw = (ctx, t, s) => { ctx.save(); draw.call(shot, ctx, t, s); ctx.restore(); if (!carried6) foot6(ctx, t); }; if (out) shot.out = typeof out === 'function' ? (next, s) => wrap(out(next, s)) : wrap(out); }
+  return shots;
+}
