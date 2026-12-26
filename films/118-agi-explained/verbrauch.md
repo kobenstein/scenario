@@ -38,6 +38,8 @@ Denkstufe „max“ heißt: als Parameter `effort: "max"` im Agenten-Aufruf gese
 | Station 4 neu gebaut (Nacht auf 25.12.) | Opus 5.6 | max (Parameter) | 303.024 Tokens, 67 min, alle 38 Zeilen, `pruefen.mjs` ohne Fund |
 | Station 3 fertig gebaut (25.12.) | Opus 5.6 | max (Parameter) | 368.485 Tokens, 3:39 h, alle 47 Zeilen |
 | Station 5 neu gebaut (25.12.) | Opus 5.6 | max (Parameter) | 339.983 Tokens, 2:02 h, alle 46 Zeilen, `pruefen.mjs` ohne Fund |
+| Station 2 fertig gebaut (Nacht auf 26.12.) | Opus 5.6 | max (Parameter) | 345.487 Tokens, 1:33 h, alle 38 Zeilen |
+| Station 6 neu gebaut (Nacht auf 26.12.) | Opus 5.6 | max (Parameter) | 342.945 Tokens, 1:20 h, alle 52 Zeilen, `pruefen.mjs` ohne Fund |
 | Gerüst, Bauchbinden, Shotliste, Briefe | Opus 5.6, Hauptsitzung | unter max bis 24.12. 11:45, seitdem max | `film.mjs` und `clips118.mjs` werden neu geschrieben |
 
 Übernommener Code aus früheren Filmen: siehe `code/docs/STAND.md`.

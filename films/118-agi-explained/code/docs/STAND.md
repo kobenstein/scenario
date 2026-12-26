@@ -1,11 +1,11 @@
-# #118 · Stand (25.12.2026, 19:35 Wien)
+# #118 · Stand (26.12.2026, 05:10 Wien)
 
 **Es wird gebaut.** Jakob am 24.12. um 22:26 Wien: „ok passt kannst so weitermachen und die ersten 5 filme komplett machen wenn das script überall top is“, um 22:27: „für die brauchst meine freigabe
 nicht also bau sie durch“ und „top quality“. Also: durchbauen bis zum eingeplanten Upload, ohne Abnahme, nächster freier 17:00-Termin (frisch per API prüfen, Ziel Sonntag 27.12., nicht direkt neben #110). Für die Schritte im Studio braucht die
 Sitzung am MacBook eine Antwort von Jakob in diesem Thread: genau eine Karte, spätestens beim Upload (Skill `good-takeoff-upload` §3).
 Der fertige Film kommt trotzdem in den Feedbackraum, der Termin wird gemeldet. Lieber einen Tag später als schwächer.
 Tempo (22:27 und 22:29): „vielleicht minimal zu schnell“, „sonst war die Animation top, also auch nicht zu viel verändern“. Nur wirklich hektische Stellen beruhigen.
-Höchstens zwei Agenten gleichzeitig (Wochenlimit bis 30.12.). Geräusche per Code, kein Mirelo. Master-Sicherung über das MacBook nach Drive ist erlaubt (22:30).
+Höchstens zwei Agenten gleichzeitig. Das Wochenlimit steht seit 26.12. auf Warnung (72 % um 00:27 Wien, Reset 30.12. 01:00), Reihenfolge des Koordinators: #123, dann #118, dann #111. Geht es aus: sofort melden, was gesichert ist und was fehlt. Geräusche per Code, kein Mirelo. Master-Sicherung über das MacBook nach Drive ist erlaubt (22:30).
 
 | Teil | Zeit im Film | Stand |
 |---|---|---|
@@ -14,11 +14,11 @@ Höchstens zwei Agenten gleichzeitig (Wochenlimit bis 30.12.). Geräusche per Co
 | Film-Kit `lib/f118_kit*` | | fertig, Licht und Korn aus dem Bausatz |
 | Hook `s0.mjs` | 0:00 bis 0:42,9 | im neuen Stil, Vorschau gezeigt, noch zu verfeinern |
 | Station 1 | 0:42,9 bis 3:14,2 | **fertig gebaut (25.12.)**, `pruefen.mjs` ohne Fund, Kritik offen. Etwas hell (96,4), 1.38 bis 1.40 recht viel Bewegung (2,9) |
-| Station 2 | 3:14,2 bis 5:39,3 | **Runde C läuft seit 25.12., 19:40.** Alle 38 Zeilen laufen, zwölf schwächere Bilder werden neu komponiert, alter Block wird gelöscht |
+| Station 2 | 3:14,2 bis 5:39,3 | **fertig gebaut (26.12.)**, 19 Bilder neu komponiert, alter Block gelöscht. Wechsel liegen innerhalb der Shots, `pruefen.mjs` sieht sie nicht (dafür `pops.py`). Kritik offen |
 | Station 3 | 5:39,3 bis 8:45,2 | **fertig gebaut (25.12.)**, alle 47 Zeilen neu, ein Fund: 7:29,44, Ende von 3.18 → 3.26, sechs Felder. Kritik offen |
 | Station 4 | 8:45,2 bis 11:05,7 | **neu gebaut (25.12.), alle 38 Zeilen**, `pruefen.mjs` ohne Fund, Kritik offen. Zum Verfeinern: 4.10/4.11 Schrift läuft aus dem Bild, 4.12 und 4.19 fast still, 4.30/4.31 unten fast schwarz, 4.34 erfundene Punktzahl entfernen |
 | Station 5 | 11:05,7 bis 13:52,4 | **neu gebaut (25.12.), alle 46 Zeilen**, `pruefen.mjs` ohne Fund, Kritik offen. Zum Verfeinern: 5.43/5.44 ITS · YOURS liest sich wie ein Schreibfehler, 5.14 besser MISSED: NOT MORE, Schrift auf den Stufen in 5.06 und 5.14, kurze Bilder 5.26, 5.32, 5.37 |
-| Station 6 | 13:52,4 bis 16:57,8 | **Runde C läuft seit 25.12., 19:40**, alle 52 Zeilen werden neu gebaut |
+| Station 6 | 13:52,4 bis 16:57,8 | **fertig gebaut (26.12.)**, alle 52 Zeilen, `pruefen.mjs` ohne Fund, Kritik offen. Freie Flächen für den Endscreen: `ENDSCREEN` oben in `lib/f118_s6.mjs` |
 | Musik, Geräusche, Mischung, Untertitel, Render, Upload | | offen |
 
 Die ersten drei Bau-Agenten wurden am 24.12. um 18:03 Wien vom Wochenlimit abgebrochen, mitten in der Verbesserung. `origin/main` ist seit 22:35 Wien im Branch (neue Schrift, neues Korn), alle Bögen von
@@ -31,12 +31,12 @@ Bögen aller Zeilen, die Pläne der Agenten und ihre Teil-Dateien: `/mnt/project
 Immer zwei Agenten nebeneinander, nie an Nachbarstationen, `model: "opus"`, `effort: "max"`:
 1. **Runde A (fertig, 25.12.):** Station 1 fertig gebaut + Station 4 gebaut.
 2. **Runde B (fertig, 25.12.):** Station 3 fertig gebaut + Station 5 gebaut.
-3. **Runde C (läuft seit 25.12., 19:40 Wien):** Station 2 fertig (Abschnitt „OLD PARTS“ in `lib/f118_s2.mjs` löschen) + Station 6 bauen. Aufträge: `auftraege/runde-c-s2.md` und `runde-c-s6.md` im Projektordner.
-4. Je Station ein Kritiker mit frischem Kopf (`KRITIKBRIEF.md`), frei ab Note 8 in „Eigene Motive“ und „Stil“, höchstens drei Runden. Nach jeder Station `tools/modell_sperre.py`.
+3. **Runde C (fertig, 26.12.):** Station 2 fertig gebaut + Station 6 gebaut.
+4. **Kritikrunden (seit 26.12., 05:15 Wien):** je Station ein Agent mit frischem Kopf, der zuerst benotet und danach selbst ausbessert. Auftrag `auftraege/kritik-bau.md`, bekannte Funde `auftraege/bekannt-sN.md` im Projektordner, Bögen von `werkzeug/material.py`. Paare: 6 + 1, dann 2 + 4, dann 3 + 5. Frei ab 8 in „Eigene Motive“ und „Stil“ ohne offenen Muss-Punkt, sonst benotet ein neuer Kritiker. Danach `tools/modell_sperre.py`.
 5. Hook verfeinern (mehr Bewegung, etwas heller). Musik, Geräusche per Code, Mischung, Render in 1080p, Untertitel, Endprüfung, Feedbackraum, Upload, Master-Sicherung.
 
 ## Offene Funde aus `pruefen.mjs`, 25.12., 19:20 Wien, mit dem neuen Bausatz (PR 166)
-Station 1, 4 und 5 ohne Fund. Station 3: KANTE 7:29,44, Ende von 3.18 → 3.26, sechs Felder springen, bis 22 von 255, um x 1130, y 615. Station 2 und 6 werden gerade gebaut, der Hook ist mit dem neuen Bausatz noch nicht geprüft.
+Station 1, 4 und 5 ohne Fund. Station 3: KANTE 7:29,44, Ende von 3.18 → 3.26, sechs Felder springen, bis 22 von 255, um x 1130, y 615. Station 2 und 6 ohne Fund (26.12.), der Hook ist mit dem neuen Bausatz noch nicht geprüft.
 
 Hook, gemessen am 24.12.: Bewegung im Mittel 0,69 (Ziel 0,8 bis 1,8), obere zehn Prozent 3,61 (Ziel 4 bis 8), Stillstand 7,4 % (Ziel unter 2,7 %), Helligkeit 73,8 (Ziel 79 bis 90).
 

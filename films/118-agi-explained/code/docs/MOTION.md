@@ -61,11 +61,11 @@ Demis Hassabis (6.11) dunkelblauer Pullover · der Verkäufer (5.39) Schiefer mi
 |---|---|---|---|
 | `s0.mjs` Hook | H.01 bis H.14 | 0:01 bis 0:42,9 | neu im Bausatz, wird noch verfeinert |
 | `s1.mjs` | 1.01 bis 1.41 | 0:42,9 bis 3:14,6 | fertig gebaut (25.12.), ohne Fund, Kritik offen |
-| `s2.mjs` | 2.01 bis 2.38 | 3:14,2 bis 5:39,3 | alle Zeilen laufen, Feinschliff seit 25.12. |
+| `s2.mjs` | 2.01 bis 2.38 | 3:14,2 bis 5:39,3 | fertig gebaut (26.12.), Kritik offen |
 | `s3.mjs` | 3.01 bis 3.47 | 5:39,3 bis 8:45,2 | fertig gebaut (25.12.), Kritik offen |
 | `s4.mjs` | 4.01 bis 4.38 | 8:45,7 bis 11:05,7 | gebaut (25.12.), ohne Fund, Kritik offen |
 | `s5.mjs` | 5.01 bis 5.46 | 11:05,7 bis 13:52,4 | gebaut (25.12.), ohne Fund, Kritik offen |
-| `s6.mjs` | 6.01 bis 6.52 | 13:52,4 bis 16:57,8 | wird gebaut (seit 25.12.) |
+| `s6.mjs` | 6.01 bis 6.52 | 13:52,4 bis 16:57,8 | gebaut (26.12.), ohne Fund, Kritik offen |
 
 ### Was bei Station 1 bis 3 bleibt und was neu wird
 
