@@ -280,10 +280,18 @@ function girl(c, t, p) {
     form(c, limb([[fx + side * 3, top - 10], [fx, top + 24 - 3 * f]], [8.5, 7.5], 8), '#a86f55', sh(fx + side * 12, 0, fx - side * 4, 0, '#ffcf94', 0.7));
   }
 }
+const pushAt = (t, p) => glide(t, [[p.start - 0.5, 0], [p.first, 0.12], [p.end + 0.8, 1]]);
+/** Where the open door is in the picture: [left, right, top, bottom] */
+export function doorAt(t, s) {
+  const push = pushAt(t, busPlan(s));
+  const size = 1 + 0.13 * push;
+  const [x0, x1, y0, y1] = BUS.door;
+  return [...[x0, x1].map((x) => 1290 + 30 * push + (x - 1290) * size), ...[y0, y1].map((y) => 560 + (y - 560) * size)];
+}
 /** S.03 */
 export function bus(ctx, t, s) {
   const p = busPlan(s);
-  const push = glide(t, [[p.start - 0.5, 0], [p.first, 0.12], [p.end + 0.8, 1]]);
+  const push = pushAt(t, p);
   const size = 1 + 0.13 * push;
   scaled(ctx, 1290 + 30 * push, 560, size, (c) => {
     c.translate(-1290, -560);

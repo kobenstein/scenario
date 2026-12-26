@@ -35,6 +35,32 @@ export function typeOn(ctx, place, text, { size = 1, font = 'serif', weight = 60
   });
   return all * one;
 }
+/**
+ * Type whose letters travel, each on its own: way(i, [x, y], share) → { x, y, size, turn, a } or null = not there. [x, y] = the place of the letter in the finished line (middle, base line), size = 1 there.
+ * at = { x, y, size, font, weight, sp (em), align, color } of the finished line
+ */
+export function flyingType(ctx, text, { x, y, size, font = 'serif', weight = 600, sp = 0, align = 'center', color = '#f3efe2' }, way) {
+  const style = { size, font, weight };
+  const letters = [...text];
+  const wide = letters.map((letter) => (letter === ' ' ? 0.27 * size : widthOf(ctx, letter, style)) + sp * size);
+  const all = wide.reduce((sum, value) => sum + value, 0) - sp * size;
+  let gone = x - all * (BEFORE[align] ?? 0);
+  letters.forEach((letter, i) => {
+    const middle = gone + (wide[i] - sp * size) / 2;
+    gone += wide[i];
+    if (letter === ' ') return;
+    const now = way(i, [middle, y], i / Math.max(1, letters.length - 1));
+    if (!now || !(now.a > 0) || !(now.size > 0)) return;
+    withUnit(now.size, () => {
+      ctx.save();
+      ctx.translate(now.x, now.y);
+      ctx.rotate(now.turn ?? 0);
+      ctx.scale(now.size, now.size);
+      type(ctx, letter, 0, 0, { ...style, align: 'center', color: now.color ?? color, a: now.a });
+      ctx.restore();
+    });
+  });
+}
 /** A line of points on the screen as place() for typeOn(): s in px along it, v in px to its left side (up, when it runs to the right) */
 export function wayOf(points) {
   const far = [0];
