@@ -1,6 +1,6 @@
 // 2.03 · The letters leave the spot as a paper tape and wind round the ampoule. Then the ampoule stands like a lighthouse in a crowd that reaches to the horizon. Its light passes over everybody and stays with one.
 import {
-  art, clamp, dress, form, H, halo, lin, memo, mix, mixHex, personF, prng, rgba, s2, sh, trace, W, words, xo,
+  art, canvas, clamp, dress, form, H, halo, lin, memo, mix, mixHex, personF, prng, rgba, s2, sh, trace, W, words, xo,
 } from '../../../../bausatz/index.mjs';
 import { ampoule } from './ampoule.mjs';
 import { eye, outline } from './eye.mjs';
@@ -76,10 +76,29 @@ const COATS = [
 ];
 const HAIR = ['short', 'bob', 'curl', 'short', 'bun', 'short'];
 const SPRITE = 260;
-/** One of them, frozen: in the dark, or with the light of the ampoule on them. Grey stays grey */
-const somebody = (who, lit) => art(`crowd ${who} ${lit}`, 0.6 * SPRITE, 1.1 * SPRITE, (c) => personF(c, 0.3 * SPRITE, 1.05 * SPRITE, SPRITE, {
-  look: shaded(COATS[who], lit ? '#a5a2cf' : '#17184a', lit ? 0.36 : 0.66), hair: HAIR[who], arms: who % 3 === 1 ? 'pocket' : 'down', turn: -0.15 - (who % 3) * 0.2, l: lit ? 1 : 0.4, r: lit ? 0.2 : 0.15, shade: lit ? 0.5 : 0.8,
-}), 1);
+const EMBER = '#ffab78'; // the glow of the ampoule on somebody in the dark
+/** The same clothes in the dark, with that glow on one edge */
+const glowing = (look) => ({ ...look, coat: [look.coat[0], EMBER, look.coat[2]], skin: [look.skin[0], '#ffc59a', look.skin[2]], legs: [look.legs[0], '#e08a66', look.legs[2]] });
+/** One of them, frozen. how: 'dark' · 'lit' = in the beam of the ampoule, grey stays grey · 'left', 'right' = in the dark, and on this side they have its glow */
+const somebody = (who, how) => art(`crowd ${who} ${how}`, 0.6 * SPRITE, 1.1 * SPRITE, (c) => {
+  const lit = how === 'lit';
+  const side = { left: -1, right: 1 }[how] ?? 0;
+  const look = shaded(COATS[who], lit ? '#a5a2cf' : '#17184a', lit ? 0.36 : 0.66);
+  const [l, r] = { dark: [0.4, 0.15], lit: [1, 0.2], left: [1, 0], right: [0, 1] }[how];
+  personF(c, 0.3 * SPRITE, 1.05 * SPRITE, SPRITE, {
+    look: side ? glowing(look) : look, hair: HAIR[who], arms: who % 3 === 1 ? 'pocket' : 'down', turn: -0.15 - (who % 3) * 0.2, l, r, shade: lit ? 0.5 : 0.8,
+  });
+  if (!side) return;
+  const [rim, q] = canvas(0.6 * SPRITE, 1.1 * SPRITE); // and a fine line of light along that side: the whole figure without the same figure moved a little away from the light
+  q.drawImage(somebody(who, 'dark'), 0, 0);
+  q.globalCompositeOperation = 'source-in';
+  q.fillStyle = '#ffd0a4';
+  q.fillRect(0, 0, 0.6 * SPRITE, 1.1 * SPRITE);
+  q.globalCompositeOperation = 'destination-out';
+  q.drawImage(somebody(who, 'dark'), -3.6 * side, 2.4);
+  c.globalAlpha = 0.62;
+  c.drawImage(rim, 0, 0);
+}, 1);
 const ROWS = [14.2, 15.7, 17.6, 19.8, 22.4, 25.8, 29.9, 34.8, 41, 49, 60, 74, 93, 120, 160, 225];
 const crowd = () => memo('the crowd of 2.03', () => {
   const random = prng(203);
@@ -162,6 +181,8 @@ export function crowdPicture(ctx, t, s, { dark = 0, lamp: withLamp = true } = {}
     ctx.fill();
   };
   const hit = strong * clamp((beam.half - Math.abs(beam.angle - GOAL)) / 0.05 + 0.5); // how much of the light is on the one
+  /** Whoever stands between the ampoule and us has its glow on one edge and throws a faint shadow towards us. far = metres from it, z = how deep in the picture */
+  const glowAt = (far, z) => clamp(1.4 - far / 34) * (1 - smooth(LIGHTHOUSE[1] - 5, LIGHTHOUSE[1] + 3, z));
   if (awake > 0 && hit > 0.05) shadow(...ONE, 1.76, hit);
   if (awake > 0) for (const one of crowd()) {
     const [x, y, k, deep] = see([one.x, 0, one.z]);
@@ -171,14 +192,21 @@ export function crowdPicture(ctx, t, s, { dark = 0, lamp: withLamp = true } = {}
     if (near <= 0) continue;
     const off = one.far > reach * 1.05 ? 9 : Math.abs(Math.atan2(Math.sin(one.angle - beam.angle), Math.cos(one.angle - beam.angle)));
     const lit = strong * clamp((beam.half - off) / 0.05 + 0.5) * mix(1, 0.75, clamp(one.far / 120));
-    if (lit > 0.05 && deep < 70) shadow(one.x, one.z, one.high, lit);
+    const edge = (1 - lit) * full * glowAt(one.far, one.z);
+    if (Math.max(lit, 0.4 * edge) > 0.05 && deep < 70) shadow(one.x, one.z, one.high, Math.max(lit, 0.4 * edge));
     const box = [x - 0.3 * high, y - 1.05 * high, 0.6 * high, 1.1 * high];
     ctx.save();
     ctx.globalAlpha *= near;
-    ctx.drawImage(somebody(one.who, false), ...box);
+    ctx.drawImage(somebody(one.who, 'dark'), ...box);
+    if (edge > 0.02) {
+      ctx.save();
+      ctx.globalAlpha *= edge;
+      ctx.drawImage(somebody(one.who, x > lamp.x ? 'left' : 'right'), ...box);
+      ctx.restore();
+    }
     if (lit > 0.02) {
       ctx.globalAlpha *= lit;
-      ctx.drawImage(somebody(one.who, true), ...box);
+      ctx.drawImage(somebody(one.who, 'lit'), ...box);
     }
     ctx.restore();
   }
@@ -187,14 +215,17 @@ export function crowdPicture(ctx, t, s, { dark = 0, lamp: withLamp = true } = {}
     const high = 1.76 * ok;
     const [night, day] = [shaded(PATIENT, '#17184a', 0.84), shaded(PATIENT, '#8b89c2', 0.66)]; // in the dark and in the light like everybody else, until the light stays
     const tone = (dim, pale, gold) => mixHex(mixHex(dim, pale, Math.round(hit * 8) / 8), gold, Math.round(found * 12) / 12);
+    const edge = Math.round(16 * full * (1 - hit) * (1 - found) * glowAt(Math.hypot(ONE[0] - LIGHTHOUSE[0], ONE[1] - LIGHTHOUSE[1]), ONE[1])) / 16; // the same glow as on all the others
+    const [dusk, ember] = [night, glowing(night)];
     const look = {
       ...night,
-      coat: night.coat.slice(0, 3).map((colour, i) => tone(colour, day.coat[i], ['#ffe3ae', '#fffdf2', '#d08a5c'][i])),
-      skin: night.skin.map((colour, i) => tone(colour, day.skin[i], ['#d99a68', '#ffe2b8', '#96543f'][i])),
+      coat: night.coat.slice(0, 3).map((colour, i) => tone(mixHex(dusk.coat[i], ember.coat[i], edge), day.coat[i], ['#ffe3ae', '#fffdf2', '#d08a5c'][i])),
+      skin: night.skin.map((colour, i) => tone(mixHex(dusk.skin[i], ember.skin[i], edge), day.skin[i], ['#d99a68', '#ffe2b8', '#96543f'][i])),
+      legs: night.legs.map((colour, i) => mixHex(colour, ember.legs[i], edge)),
       hair: tone(night.hair, day.hair, '#4a2a3a'),
     };
     if (found > 0) halo(ctx, ox, oy - 0.55 * high, 1.5 * high, '#ffb14e', 0.75 * found, { grain: 0.35 });
-    personF(ctx, ox, oy, high * (1 + 0.03 * found), { t, look, hair: 'bun', arms: 'down', nod: 0.5 * found, turn: -0.35 * found, l: 0.4 + 0.6 * found, r: 0.3 + 0.2 * found, shade: 0.55 });
+    personF(ctx, ox, oy, high * (1 + 0.03 * found), { t, look, hair: 'bun', arms: 'down', nod: 0.5 * found, turn: -0.35 * found, l: 0.4 + 0.6 * Math.max(found, edge), r: (0.3 + 0.2 * found) * (1 - edge), shade: 0.55 });
   }
   // the light in the air, over the heads: five layers, so that its edges are soft
   if (awake > 0 && strong > 0) {

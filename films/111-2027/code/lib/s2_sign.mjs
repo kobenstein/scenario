@@ -68,6 +68,7 @@ export function outside(ctx, see, t, q, { word = 1, beside = 0 } = {}) {
   night(ctx, see, t, { steep: 1 + 4 * clamp((see.f - 1500) / (LONG - 1500)) });
   const runs = q.lands.map((land) => [DOWN + 720 * (t - land), t - land]);
   landBeside(ctx, see, t, {
+    strip: beside < 0.6, // by then the runway has gone down out of the picture
     lamps: (x) => 0.5 + 0.5 * runs.reduce((most, [at, since]) => (since < 0 || since > 1 ? most : Math.max(most, Math.exp(-(((x - at) / 62) ** 2)))), 0),
     puffs: q.lands.map((land) => [DOWN, t - land]),
     planes: (c) => {
@@ -257,10 +258,10 @@ function writingArm(ctx, [tx, ty], t) {
 }
 /** Your left hand lies on the edge of the paper and holds it. It gives a little every time a page leaves */
 function holdingArm(ctx, t, q) {
-  const { now } = work(t, q);
-  const [x, y] = paperAt(0, highOf(COUNT - now))(0.03, 0.62);
+  const gone = q.signed.reduce((sum, [, end]) => sum + smooth(end, end + 0.14, t), 0); // it sinks with the pile, sheet by sheet, but softly
+  const [x, y] = paperAt(0, highOf(COUNT - gone))(0.03, 0.62);
   const coming = 1 - xo(lin(q.begin - 0.7, q.begin - 0.1, t));
-  const jolt = q.signed.reduce((sum, [, end]) => sum + (t > end ? Math.exp(-(t - end) * 16) * Math.min(1, (t - end) * 40) : 0), 0);
+  const jolt = q.signed.reduce((sum, [, end]) => sum + (t > end ? 1.5 * Math.exp(-(t - end) * 14) * smooth(0, 0.1, t - end) : 0), 0);
   const away = s2(lin(q.signed.at(-1)[1] + 0.1, q.signed.at(-1)[1] + 0.8, t));
   const size = 356;
   const how = { pose: mixPose(POSE.flat, POSE.rest, 0.35 + 0.2 * jolt), side: 'left', yaw: 172, pitch: -36, roll: 26 - 4 * jolt, t, l: 0.1, r: 0.95, top: 0.5, shade: 0.7 };
@@ -288,7 +289,8 @@ function flyingPages(ctx, t, q) {
     const wide = Math.exp(mix(Math.log(430), Math.log(15), along ** 0.86));
     const air = pageInTheAir({ x, y, wide, spin: -1.5 * u, tilt: mix(0.98, 0.5, u), roll: 0.7 * Math.sin(Math.PI * u), bend: 0.7 * Math.sin(Math.PI * Math.min(1, 1.6 * u)) });
     const point = u < 0.34 ? between(lies, air, smooth(0, 0.34, u)) : air;
-    pageOn(ctx, point, { seed: i % 7, steps: 12, light: (v) => 0.2 - 0.4 * v });
+    const dim = smooth(0, 0.4, u); // it leaves the light of your lamp. Seven white sheets that flash up in two seconds would hurt the eyes
+    pageOn(ctx, point, { seed: i % 7, steps: 12, light: (v) => mix(0.2 - 0.4 * v, -0.66 + 0.16 * v, dim) });
     ink(ctx, point, 1, Math.max(0.6, (3.2 * wide) / 430));
   }
 }

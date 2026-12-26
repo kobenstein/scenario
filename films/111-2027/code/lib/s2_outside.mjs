@@ -142,9 +142,9 @@ const lampGlow = (tone) => soft(`glow of a lamp beside the runway ${tone}`, 80, 
 }, 1, 1);
 /**
  * The land with the runway across it. see = a camera that looks along z · lamps(x) 0..1 = light of the lamps at this place · puffs = [[x, seconds since a plane touched the ground there], …]
- * planes(ctx) draws what stands and rolls on the runway
+ * planes(ctx) draws what stands and rolls on the runway · strip = false leaves the runway out: for a camera so high above it that it lies below the picture, where its corners come to lie behind the lens
  */
-export function landBeside(ctx, see, t, { lamps = () => 0.6, puffs = [], planes = () => {} } = {}) {
+export function landBeside(ctx, see, t, { lamps = () => 0.6, puffs = [], planes = () => {}, strip: withStrip = true } = {}) {
   const line = horizonOf(see);
   if (line > H + 60) return;
   const { lowRidges } = LAND();
@@ -168,7 +168,7 @@ export function landBeside(ctx, see, t, { lamps = () => 0.6, puffs = [], planes 
     form(ctx, (c) => { c.moveTo(-2000, at(0, z)[1]); for (const [x, y] of top) c.lineTo(x, y); c.lineTo(W + 2000, at(0, z)[1]); c.closePath(); }, tone, sh(0, at(0, z, high)[1] - 6, 0, at(0, z)[1], '#5a4aa0', 0.5));
   }
   const { z, half, long } = RUNWAY;
-  if (at(0, z + half + 9)[1] > H + 260 || at(0, z - half - 9)[3] < 60) return; // far below us and behind the lens
+  if (!withStrip || at(0, z + half + 9)[1] > H + 260 || at(0, z - half - 9)[3] < 60) return; // far below us and behind the lens
   const strip = (z0, z1, x0 = -long, x1 = long) => [at(x0, z1), at(x1, z1), at(x1, z0), at(x0, z0)];
   form(ctx, strip(z - half - 9, z + half + 9), '#4b4fae', sh(...at(0, z + half + 9).slice(0, 2), ...at(0, z - half - 9).slice(0, 2), '#8f7fd0', 0.6));
   form(ctx, strip(z - half, z + half), '#1c2163');

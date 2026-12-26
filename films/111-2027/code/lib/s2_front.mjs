@@ -2,6 +2,7 @@
 import { blob, circlePts, form, limb, mix, mixHex, rgba, scaled, sh } from '../../../../bausatz/index.mjs';
 import { mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { breath, handShape, headF, legShape, SHOE_SIDE, shoeFront } from '../../../../bausatz/person-parts.mjs';
+import { smooth } from './passage.mjs';
 import { CAST } from './people.mjs';
 import { fullArm, lowElbow } from './s3_teile.mjs';
 
@@ -66,12 +67,14 @@ export function whiteCoatFront(ctx, x, y, h, { t = 0, look = CAST.weber, hair = 
     form(c, (q) => q.ellipse(0, -831 + low, 6.5, 9, 0, 0, 7), '#39438f', sh(6, -820 + low, -4, -838 + low, '#141a50', 0.7));
     form(c, limb([[70, -714 + low], [71, -676 + low]], [3.4, 3.4]), '#1a1f5a'); // the pen in his pocket
     form(c, (q) => q.roundRect(50, -692 + low, 48, 5, 2), mixHex(coat, dark, 0.6));
+    const close = 1 - smooth(0.66, 1, turn); // while he still turns, his arms lie close to his body
     for (const side of [-1, 1]) {
       const lifted = side > 0 && reach;
-      const at = lifted ? reach : [side * mix(142, 92, sit), mix(-438, -262, sit)];
+      const at = lifted ? reach : [side * mix(mix(142, 92, sit), 112, close), mix(-438, -262, sit)];
       const how = lifted ? handUp(up) : sit > 0.5 ? RESTING(side) : HANGING(side);
       const shoulder = [side * 104, -768 + low];
-      const elbow = lifted ? bentLow(shoulder, at) : lowElbow(shoulder, at, side);
+      const free = lifted ? bentLow(shoulder, at) : lowElbow(shoulder, at, side);
+      const elbow = [mix(free[0], side * 116, close), free[1]];
       fullArm(c, look, shoulder, at, { t, ...how }, { elbow, wide: [45, 41, lifted ? 31 * mix(1, big, up) : 31], size: lifted ? 118 * mix(1, big, up) : 118, sun: [l >= r ? -0.9 : 0.9, -0.45], shine: side < 0 ? l : r, rim: 0.1, shade });
     }
     if (head) {

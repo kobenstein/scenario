@@ -103,17 +103,21 @@ function bothTrails(ctx, x0, t, tip) {
   if (until <= from) return;
   const wide = (x) => mix(27, 15, clamp((x + 100) / 2100));
   streak(ctx, x0, t, from, Math.min(until, SPLIT + 1500), (x) => level(x) + sunk(x), wide);
-  const end = Math.min(until, PAPER + 60);
+  const end = Math.min(until, PAPER);
   if (end <= from + 60) return;
-  // the golden one lies exactly on the pale one, a line of light in the cloud
+  // the golden one lies exactly on the pale one, a line of light in the cloud. Before the tape begins it runs quite straight, and its shine gets thinner until nothing is left of it
   const upper = (x) => level(x) - 0.028 * Math.max(0, x - SPLIT);
   const steps = 60;
-  const line = Array.from({ length: steps + 1 }, (_, i) => { const x = mix(from, end, i / steps); return [x - x0 + 960, upper(x) + 0.1 * wide(x) * Math.sin(0.021 * x + 0.3 * t), wide(x) * smooth(0, 110, until - x)]; });
-  const body = (share, up = 0) => (c) => blob(c, [...line.map(([x, y, r]) => [x, y - (share + up) * r]), ...line.toReversed().map(([x, y, r]) => [x, y + (share - up) * r])], { k: 0.5 });
+  const line = Array.from({ length: steps + 1 }, (_, i) => {
+    const x = mix(from, end, i / steps);
+    const r = wide(x) * smooth(0, 110, until - x);
+    return [x - x0 + 960, upper(x) + 0.1 * wide(x) * smooth(0, 300, PAPER - 60 - x) * Math.sin(0.021 * x + 0.3 * t), r, r * smooth(0, 320, PAPER + 30 - x)];
+  });
+  const body = (share, up = 0, n = 2) => (c) => blob(c, [...line.map((p) => [p[0], p[1] - (share + up) * p[n]]), ...line.toReversed().map((p) => [p[0], p[1] + (share - up) * p[n]])], { k: 0.5 });
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
-  form(ctx, body(1.9), rgba('#d9683a', 0.12));
-  form(ctx, body(1.2), rgba('#e8853a', 0.2));
+  form(ctx, body(1.9, 0, 3), rgba('#d9683a', 0.12));
+  form(ctx, body(1.2, 0, 3), rgba('#e8853a', 0.2));
   ctx.restore();
   form(ctx, body(0.4), '#ee9a3a');
   form(ctx, body(0.28, 0.08), '#ffe19a');
@@ -124,7 +128,7 @@ const LETTERS = 55;
 function ribbonRows(x0, t) {
   const { points, start, long } = withIt();
   const seen = partOf(points, start + 4, long);
-  const wide = (u) => mix(14, 106, smooth(0.01, 0.2, u)) * mix(1, 0.62, smooth(0.36, 0.86, u));
+  const wide = (u) => mix(12, 106, smooth(0.015, 0.2, u)) * mix(1, 0.62, smooth(0.36, 0.86, u)); // it begins exactly as thick as the golden line
   const moved = seen.map(([x, y], i) => { const u = i / (seen.length - 1); return [x - x0 + 960 + 5 * Math.sin(0.11 * i - 2.1 * t) * u, y + 9 * Math.sin(0.07 * i - 1.7 * t) * smooth(0, 0.2, u)]; });
   const rows = along(moved, wide, { start });
   const share = (long - start) / (rows.at(-1).s - start);
@@ -158,6 +162,13 @@ function ribbon(ctx, x0, t, done, a = 1) {
   ctx.globalAlpha *= a;
   tape(ctx, rows, { pitch: LETTERS, size: 0.62, lit: written(done), paper: '#fdf1e0' });
   ribbonShade(ctx, rows, x0);
+  // the golden line runs on into the paper and is lost in it
+  const first = rows.filter((row) => row.s < rows[0].s + 420).map(({ a: [ax, ay], b: [bx, by] }) => [(ax + bx) / 2, (ay + by) / 2]);
+  if (first.length > 2) {
+    const [[x1, y1], [x2, y2]] = [first[0], first.at(-1)];
+    form(ctx, limb(first.map(([x, y]) => [x, y]), [6, 6, 5, 3], 40), null, sh(mix(x1, x2, -0.05), mix(y1, y2, -0.05), mix(x1, x2, 0.75), mix(y1, y2, 0.75), '#ee9a3a', 1, 1.4));
+    form(ctx, limb([[x1 - 14, y1 + 0.3], ...first.map(([x, y]) => [x, y - 1.2])], [4.2, 4.2, 3.4, 1.6], 40), null, sh(mix(x1, x2, -0.1), mix(y1, y2, -0.1), mix(x1, x2, 1.05), mix(y1, y2, 1.05), '#ffe19a', 1, 1.4));
+  }
   ctx.restore();
   freshLetters(ctx, rows, done);
 }
