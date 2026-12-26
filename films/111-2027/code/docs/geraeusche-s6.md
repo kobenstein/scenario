@@ -101,7 +101,7 @@ KJ und das Kind von Jack Clark sind echte Kinder: keine erfundene Kinderstimme, 
 | S.18 · learn * | +0.05 | 16:16.20 | Die ganze Nacht war nur ein Bogen Karton mit einem Loch, und du hebst ihn ab: ein großes, steifes Blatt, das sich biegt und wegschwingt | unten nach oben, überall | 1,0 | 3 |
 | S.18 · this | +0.07 | 16:17.30 | Darunter liegt eine Zeichnung, und das Gold ist noch nass: ein trockener heller Raum, drei Tropfen laufen | Mitte oben | 0,8 | 1 |
 | S.19 · I | -0.69 | 16:17.70 | Hinunter zum Gartenzaun | oben nach unten | 0,7 | 2 |
-| S.19 · I * | -0.26 | 16:18.13 | Du sprühst SOON auf die Latten, vier Züge mit kleinen Pausen (978.13, .48, .84, 979.19): Zischen, und das Holz klingt hohl mit | links der Mitte nach rechts | 1,35 | 4 |
+| S.19 · I * | -0.26 | 16:18.13 | Du sprühst SOON auf die Latten, vier Züge mit kleinen Pausen (978.13, .46, .82, 979.18): Zischen, und das Holz klingt hohl mit | links der Mitte nach rechts | 1,35 | 4 |
 | S.20 · The * | -0.45 | 16:19.68 | Ein Zettel weht heran und legt sich an den Zaun: festes Papier in der Luft, bei 980.6 ein flacher Schlag auf Holz | rechts außen nach rechts | 0,95 | 3 |
 | S.20 · pinned * | +0.03 | 16:21.17 | Eine Nadel trifft ihn: tock. Sie zittert nach | rechts | 0,45 | 4 |
 | S.20 · comment | +0.44 | 16:21.95 | Den Zaun entlang, Latte um Latte klappert vorbei, erst dicht, dann mit immer mehr Luft: es werden Lampen | rechts nach links | 1,5 | 3 |

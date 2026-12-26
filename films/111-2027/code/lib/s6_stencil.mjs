@@ -56,7 +56,7 @@ const alongLetter = ({ points, far, long }, share) => {
 };
 /** What is written at time t: shares = how much of every letter, at = where the paint falls (on the fence), on 0..1 = whether it comes out */
 function writing(t, [from, to]) {
-  const GAP = 0.07;
+  const GAP = 0.1; // from the end of one letter to the beginning of the next
   const all = LETTERS.reduce((sum, { long }) => sum + long, 0);
   const each = LETTERS.map(({ long }) => ((to - from - GAP * (LETTERS.length - 1)) * long) / all);
   let begins = from;
@@ -95,7 +95,6 @@ export const LAMPS = { from: 18, count: 12, first: 190, pitch: PITCH, pan: 18 * 
 export function canHand(ctx, t, s) {
   const p = stencilPlan(s);
   const at = windowThen(s);
-  const { near } = rideAt(t, p);
   const pen = writing(t, p.write);
   const REST = [1210, 700];
   const first = LETTERS[0].points[0];
@@ -111,14 +110,15 @@ export function canHand(ctx, t, s) {
     aim = [mix(pen.at[0], out[0], gone), mix(pen.at[1], out[1], gone)];
     turn = 0.58 - ((pen.at[1] - WORD.y) / HIGH - 0.5) * 0.36;
   }
+  const fence = rideAt(t, p).near[1] * glide(t, [[p.tilt[0] + 0.08, 0], [p.write[0], 1]]); // the fence is still coming up when you reach it: from the first letter on your hand goes with it
   const reach = turned(REACH, turn);
   const nozzle = turned(NOZZLE, turn);
-  const grip = [aim[0] - reach[0], aim[1] - reach[1] + (t < p.write[0] ? 0 : near[1])];
+  const grip = [aim[0] - reach[0], aim[1] - reach[1] + fence];
   const puff = s2(lin(p.puff[0] - 0.02, p.puff[0] + 0.07, t)) * (1 - s2(lin(p.puff[1] - 0.06, p.puff[1] + 0.02, t)));
   const spray = Math.max(puff, pen.on);
   if (spray > 0) {
     const [nx, ny] = [grip[0] + nozzle[0], grip[1] + nozzle[1]];
-    const [dx, dy] = [aim[0] - nx, aim[1] + (t < p.write[0] ? 0 : near[1]) - ny];
+    const [dx, dy] = [aim[0] - nx, aim[1] + fence - ny];
     const long = Math.hypot(dx, dy);
     const angle = Math.atan2(dy, dx);
     const wide = mix(120, 300, puff) + 8 * Math.sin(t * 47);

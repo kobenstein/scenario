@@ -341,7 +341,7 @@ function dot(ctx, see, where, on) {
 }
 
 const TEXT = 'MARK AS UNREAD';
-const CLOTH = { long: 800, wide: 122 };
+const CLOTH = { long: 800, wide: 122, lines: 63 }; // lines = how long the two lines are that hold it behind the tail
 /** The banner behind it unrolls as it flies up. It hangs in the air like cloth */
 function banner(ctx, see, where, t, p) {
   const since = t - p.blows;
@@ -350,13 +350,11 @@ function banner(ctx, see, where, t, p) {
   const long = CLOTH.long * s2(lin(0.08, 0.62, since));
   if (long < 12) return;
   const gone = Math.max(0, t - p.away);
-  const points = Array.from({ length: 41 }, (_, i) => {
-    const s = (i / 40) * (long + 70);
+  const cloth = Array.from({ length: 41 }, (_, i) => {
+    const s = mix(CLOTH.lines, long + 70, i / 40);
     const free = Math.min(1, s / 300);
     return [tx + s * 0.985, ty + 0.115 * s + free * (15 * Math.sin(s / 118 - 5.2 * t) + 6 * Math.sin(s / 61 - 7.1 * t)) - 60 * gone * free];
   });
-  const cloth = points.filter(([x]) => x >= tx + 62);
-  if (cloth.length < 3) return;
   const rows = along(cloth, CLOTH.wide);
   const upper = rows.map((row) => row.a);
   const lower = rows.map((row) => row.b);
