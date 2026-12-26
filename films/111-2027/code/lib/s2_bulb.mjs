@@ -11,6 +11,16 @@ const half = [[36, -60, 1], [38, -84], [51, -122], [80, -164], [100, -226], [88,
 const GLASS = [...half, [0, -328], ...half.toReversed().map(([x, y, ...rest]) => [-x, y, ...rest])];
 const glass = (c) => blob(c, GLASS, { k: 0.45 });
 export const BRASS = { base: '#b87a3c', lit: '#ffdf9c', dark: '#5a2f3c', deep: '#341a35' };
+/** The dark on something round. side = where the light comes from (−1 left … 1 right, 0 from above: then both edges are a little dark), from … to = px from the middle, on the far side … past the middle */
+const darkSide = (side, from, to, colour, a) => [-1, 1].map((way) => {
+  const share = clamp(0.5 - 0.5 * way * side);
+  return share > 0.02 && sh(way * from, 0, -way * to, 0, colour, a * share);
+});
+/** The light on its edge, from … to = px from the middle, on the side of the light */
+const litEdge = (side, from, to, colour, a) => [-1, 1].map((way) => {
+  const share = clamp(way * side);
+  return share > 0.02 && sh(way * from, 0, way * to, 0, colour, a * share);
+});
 
 /**
  * One bulb, the end of its thread at (x, y), k = px per metre, tilt = radians.
@@ -21,8 +31,9 @@ export function bulb(ctx, x, y, k, { turn = 0, lit = 0, sun = [-1, 1], tone = '#
   const fine = k > 150;
   scaled(ctx, x, y, k / 1000, (c) => {
     const [side, strong] = sun;
+    const above = Math.sqrt(Math.max(0, 1 - side * side)); // how much of the light comes from above
     // the thread: its ridges stand still in the room while the bulb goes down, so on the bulb they wander upwards
-    form(c, (q) => blob(q, [[-36, -64, 1], [36, -64, 1], [36, -16], [22, -5], [10, 0], [-10, 0], [-22, -5], [-36, -16]], { k: 0.3 }), BRASS.base, sh(side * -40, 0, side * 6, 0, BRASS.deep, 0.9), sh(side * 40, 0, side * 12, 0, tone, 0.9 * strong), fine && ((q) => {
+    form(c, (q) => blob(q, [[-36, -64, 1], [36, -64, 1], [36, -16], [22, -5], [10, 0], [-10, 0], [-22, -5], [-36, -16]], { k: 0.3 }), BRASS.base, ...darkSide(side, 40, 6, BRASS.deep, 0.9), ...litEdge(side, 40, 12, tone, 0.9 * strong), fine && ((q) => {
       const first = (((turn / TURN) % 1) + 1) % 1;
       for (let i = -1; i < 5; i++) {
         const at = -64 + (i + 1 - first) * 15;
@@ -46,7 +57,7 @@ export function bulb(ctx, x, y, k, { turn = 0, lit = 0, sun = [-1, 1], tone = '#
     }
     // the front of the glass: edges, the light that has gone through it, a mirrored window, a stamp that turns with it
     const cold = 1 - 0.85 * lit;
-    form(c, glass, null, sh(side * -108, -226, side * -76, -226, sky, 0.6 * cold), sh(side * 110, -232, side * 62, -226, tone, 0.95 * strong * cold), orb(side * -46, -196, 46, tone, 0.55 * strong * cold, 1.2));
+    form(c, glass, null, sh(side * -108, -226 + 108 * above, side * -76, -226 + 76 * above, sky, 0.6 * cold), sh(side * 110, -232 - 104 * above, side * 62, -226 - 62 * above, tone, 0.95 * strong * cold), orb(side * -46, -196 + 24 * above, 46, tone, 0.55 * strong * cold, 1.2));
     if (fine) {
       const stamp = Math.sin(turn + 0.5);
       if (Math.cos(turn + 0.5) > 0.05) {
@@ -59,8 +70,11 @@ export function bulb(ctx, x, y, k, { turn = 0, lit = 0, sun = [-1, 1], tone = '#
         c.restore();
       }
     }
-    form(c, limb([[side * 58, -290], [side * 80, -252], [side * 82, -206], [side * 72, -178]], [2, 6.5, 6.5, 2], 24), rgba('#fffaf0', 0.92 * cold * (0.35 + 0.65 * strong)));
-    form(c, circlePts(side * 60, -150, 5, 16), rgba('#fffaf0', 0.8 * cold * strong));
+    const [way, mirrored] = [side < 0 ? -1 : 1, clamp((Math.abs(side) - 0.15) / 0.5)]; // the bright window in the glass, on the side of the light
+    if (mirrored > 0) {
+      form(c, limb([[way * 58, -290], [way * 80, -252], [way * 82, -206], [way * 72, -178]], [2, 6.5, 6.5, 2], 24), rgba('#fffaf0', 0.92 * mirrored * cold * (0.35 + 0.65 * strong)));
+      form(c, circlePts(way * 60, -150, 5, 16), rgba('#fffaf0', 0.8 * mirrored * cold * strong));
+    }
     c.save();
     c.globalAlpha *= 0.85;
     c.lineWidth = fine ? 3 : 5;
@@ -88,23 +102,20 @@ export function post(ctx, x, y, k, { part = 'front', down = k, sun = [-1, 1], to
   const flat = Math.max(0.015, dip);
   scaled(ctx, x, y, k / 1000, (c) => {
     if (part === 'back') {
-      form(c, (q) => q.ellipse(0, 0, 58, 58 * flat, 0, 0, 7), BRASS.lit, sh(side * -60, 0, side * 30, 0, BRASS.dark, 0.9));
+      form(c, (q) => q.ellipse(0, 0, 58, 58 * flat, 0, 0, 7), BRASS.lit, ...darkSide(side, 60, 30, BRASS.dark, 0.9));
       form(c, (q) => q.ellipse(0, 1, 44, 44 * flat, 0, 0, 7), '#2a1636');
       return;
     }
     const rim = (r, up, from, to) => Array.from({ length: 25 }, (_, i) => [r * Math.cos(mix(from, to, i / 24)), up + r * flat * Math.sin(mix(from, to, i / 24))]);
     const tube = (r0, y0, r1, y1) => [...rim(r0, y0, Math.PI, 0), ...rim(r1, y1, 0, Math.PI)];
-    const lights = (r, light, dark, more = 1) => [sh(side * -r, 0, side * r * 0.35, 0, dark, 0.95), sh(side * r * 1.05, 0, side * r * 0.5, 0, light, 0.95 * strong * more)];
-    // plate on the ground, post, collar, brass socket
-    if (high > 200) {
-      form(c, tube(128, high - 34, 150, high - 4), metal.base, ...lights(150, metal.lit, metal.dark));
-      form(c, tube(34, 128, 40, high - 26), metal.base, ...lights(40, metal.lit, metal.dark), sh(0, high - 20, 0, high - 330, metal.dark, 0.7), warm > 0 && sh(0, 120, 0, 420, '#ffb45c', 0.6 * warm));
-    }
+    const lights = (r, light, dark) => [...darkSide(side, r, 0.35 * r, dark, 0.95), ...litEdge(side, 1.05 * r, 0.5 * r, light, 0.95 * strong)];
+    // post (its foot stands in the grass), collar, brass socket
+    if (high > 200) form(c, tube(34, 128, 40, high - 26), metal.base, ...lights(40, metal.lit, metal.dark), sh(0, high - 20, 0, high - 330, metal.dark, 0.7), warm > 0 && sh(0, 120, 0, 420, '#ffb45c', 0.6 * warm));
     form(c, tube(50, 116, 72, 160), metal.base, ...lights(72, metal.lit, metal.dark));
     form(c, tube(56, 0, 56, 118), BRASS.base, ...lights(58, tone, BRASS.deep), sh(0, 118, 0, 60, BRASS.deep, 0.5), warm > 0 && sh(0, 0, 0, 90, '#ffe6a0', 0.8 * warm));
     for (const up of [22, 92]) form(c, tube(59, up, 59, up + 11), mixHex(BRASS.base, BRASS.lit, 0.35), ...lights(60, BRASS.lit, BRASS.deep));
     const lip = 7 * Math.max(0.3, Math.min(1, 1.6 * flat));
-    form(c, limb(rim(51, 0, Math.PI, 0), [lip * 0.5, lip, lip * 0.5], 30), mixHex(BRASS.base, BRASS.lit, 0.6), sh(side * -60, 0, side * 20, 0, BRASS.dark, 0.8)); // the front half of its upper edge
+    form(c, limb(rim(51, 0, Math.PI, 0), [lip * 0.5, lip, lip * 0.5], 30), mixHex(BRASS.base, BRASS.lit, 0.6), ...darkSide(side, 60, 20, BRASS.dark, 0.8)); // the front half of its upper edge
   });
 }
 

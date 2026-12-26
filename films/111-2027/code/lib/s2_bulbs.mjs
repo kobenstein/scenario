@@ -1,7 +1,7 @@
 // 2.10 and 2.15 to 2.17 · An evening in August on the runway. Dr. Weber screws bulb after bulb into the dark golden row. Then the sun is gone, and so is he, and only his crate stands in the grass.
 // Two years and one day pass over it. The sun of that one day comes down into the first bulb, and his lamps go on, one after the other, to the horizon.
 import {
-  art, at as rises, blob, circlePts, clamp, form, glide, H, halo, limb, lin, mix, mixHex, rgba, s2, sh, W, words, xo,
+  art, at as rises, blob, canvas, circlePts, clamp, form, glide, H, halo, limb, lin, memo, mix, mixHex, rgba, s2, sh, W, words, xo,
 } from '../../../../bausatz/index.mjs';
 import { hand, handAt, mixPose, POSE, turnTo } from '../../../../bausatz/hands.mjs';
 import { eye } from './eye.mjs';
@@ -178,7 +178,8 @@ export function place(ctx, see, t, { sky, sun = null, side = -1, snow = 0, holds
       form(ctx, [[cx - w, cy], [cx + w, cy], [mix(cx, tx, top) + w * 1.1, mix(cy, ty, top)], [mix(cx, tx, top) - w * 1.1, mix(cy, ty, top)]], rgba('#120d3e', 0.5 * shades));
     }
     const warm = clamp(0.75 * lit(0) + 0.35 * lit(1));
-    crate(ctx, see, CRATE, { left, sun: [side, 0.25 + 0.75 * clamp((sky + 3) / 9)], tone: '#ffcf8a', night: clamp((3 - sky) / 11), warm, old, snow });
+    const tone = mixHex('#ffcf8a', '#fff6e2', Math.round(8 * smooth(12, 34, sky)) / 8); // white at noon
+    crate(ctx, see, CRATE, { left, sun: [side, 0.25 + 0.75 * clamp((sky + 3) / 9)], tone, night: clamp((3 - sky) / 11), warm, old, snow });
     grassAtItsFoot(ctx, see, [CRATE[0], CRATE[1] - 0.34], 1.12, blades);
   };
   const cut = split * LAMP.step + 1;
@@ -307,6 +308,16 @@ function oneDay(t, p, see) {
   return { x: middle + wide * Math.cos(angle), y: horizon - high * Math.sin(angle), r: mix(74, 0.1 * bk, small), sky: -11 + 47 * clamp(Math.sin(Math.PI * smooth(0.02, 0.98, share))) ** 0.85, power: smooth(0, 0.06, u) * (1 - smooth(p.landing, p.landing + 0.14, t)), small };
 }
 
+/** A place for words in the sky with soft edges. What passes behind them fades out there. wide, high = half its size in px */
+const room = (wide, high) => art(`room for words ${wide} ${high}`, 2 * wide, 2 * high, (c) => {
+  c.translate(wide, high);
+  c.scale(1, high / wide);
+  const soft = c.createRadialGradient(0, 0, 0, 0, 0, wide);
+  for (const [at, a] of [[0, 1], [0.62, 1], [0.8, 0.5], [1, 0]]) soft.addColorStop(at, `rgba(0,0,0,${a})`);
+  c.fillStyle = soft;
+  c.fillRect(-wide, -wide, 2 * wide, 2 * wide);
+});
+
 /** 2.16 */
 export function yearsPicture(ctx, t, s) {
   const p = bulbPlan(s);
@@ -341,22 +352,36 @@ export function yearsPicture(ctx, t, s) {
       sun: null, over: (c) => { if (t > p.rise) sunDisc(c, sun.x, sun.y, sun.r, sun.power, clamp((14 - sun.sky) / 22)); },
     });
   });
-  for (const r of [first * 0.5, second * 0.5]) { // the edge of the melting snow
-    if (r < 2 || r > 1400) continue;
-    for (const [wide, a] of [[26, 0.12], [9, 0.3], [2.5, 0.7]]) {
-      ctx.lineWidth = wide;
-      ctx.strokeStyle = rgba('#dfe6ff', a);
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, 7);
-      ctx.stroke();
+  // the rings and the edges of the melting snow, on a sheet of their own: behind the words they fade out
+  if (rings.some((r) => r >= 3 && r * 0.5 <= 1400)) {
+    const [sheet, layer] = memo('the rings of the two years', () => canvas(W + 160, H + 160));
+    layer.reset();
+    layer.translate(80, 80);
+    for (const r of [first * 0.5, second * 0.5]) {
+      if (r < 2 || r > 1400) continue;
+      for (const [wide, a] of [[26, 0.12], [9, 0.3], [2.5, 0.7]]) {
+        layer.lineWidth = wide;
+        layer.strokeStyle = rgba('#dfe6ff', a);
+        layer.beginPath();
+        layer.arc(cx, cy, r, 0, 7);
+        layer.stroke();
+      }
     }
-  }
-  for (const r of [first, second]) {
-    if (r < 3 || r > 1700) continue;
-    ctx.save();
-    ctx.globalAlpha *= clamp(r / 30);
-    yearRing(ctx, cx, cy, r, { gold: 1, marks: 1, glow: 0.7 });
-    ctx.restore();
+    for (const r of [first, second]) {
+      if (r < 3 || r > 1700) continue;
+      layer.save();
+      layer.globalAlpha *= clamp(r / 30);
+      yearRing(layer, cx, cy, r, { gold: 1, marks: 1, glow: 0.7 });
+      layer.restore();
+    }
+    layer.setTransform(1, 0, 0, 1, 0, 0);
+    layer.globalCompositeOperation = 'destination-out';
+    for (const [x, y, wide, high, share] of [[1118, 212, 470, 190, lin(p.years - 0.1, p.years + 0.15, t)], [1124, 386, 330, 130, lin(p.one - 0.2, p.one, t)]]) {
+      if (share <= 0) continue;
+      layer.globalAlpha = share;
+      layer.drawImage(room(wide, high), 80 + x - wide, 80 + y - high, 2 * wide, 2 * high);
+    }
+    ctx.drawImage(sheet, -80, -80, W + 160, H + 160);
   }
   const shown = 1 - smooth(p.rise + 0.5, p.rise + 0.95, t);
   if (shown > 0) {

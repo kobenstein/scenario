@@ -19,7 +19,7 @@ export function crowdPlan(s) {
   const out = skinPlan(s).leave;
   return {
     a: row.a, out, reach: row.w('writes') - 0.12, top: row.w('for') + 0.18, gone: row.w('vaccine') + 0.55,
-    back: row.w('for') + 0.02, wide: row.w('would') + 0.2, sweep: row.w('would') + 0.02, found: row.w('Earth') - 0.12, text: row.w('Earth') - 0.04, end: row.b,
+    back: row.w('for') + 0.02, wide: row.w('would') + 0.2, sweep: row.w('would') + 0.02, found: row.w('Earth') - 0.12, text: row.w('else') + 0.02, end: row.b,
   };
 }
 
@@ -61,7 +61,7 @@ function recipe(ctx, t, p, part = 'front') {
 
 // ── the crowd ──
 const LIGHTHOUSE = [-9.2, 34]; // where the ampoule stands, metres
-const TALL = 11;
+const TALL = 11.8;
 const ONE = [3.9, 15.6]; // the one person
 const HIGH = 5.7;
 const LINE = 326;
@@ -136,19 +136,33 @@ export function crowdPicture(ctx, t, s, { dark = 0, lamp: withLamp = true } = {}
   const full = s2(lin(p.reach + 0.05, p.top + 0.1, t));
   form(ctx, (c) => c.rect(-60, -60, W + 120, line + 62), '#141650', sh(0, line + 10, 0, line - 420, '#8f83d6', 0.95), sh(0, line + 6, 0, line - 120, '#f0c9c4', 0.6));
   form(ctx, (c) => c.rect(-60, line, W + 120, H + 60 - line), '#443e94', sh(0, line, 0, line + 160, '#a79adf', 0.7), sh(0, H + 60, 0, line + 300, '#0d0e3a', 0.97));
-  // the light on the ground
-  const ray = (angle, far, height = 0) => see([LIGHTHOUSE[0] + far * Math.cos(angle), height, LIGHTHOUSE[1] + far * Math.sin(angle)]);
+  // the light on the ground. A ray that comes towards us ends just in front of the lens
+  const ray = (angle, far, height = 0) => {
+    const ahead = -Math.sin(angle) * far > LIGHTHOUSE[1] - see.at[2] - 1.6 ? (LIGHTHOUSE[1] - see.at[2] - 1.6) / -Math.sin(angle) : far;
+    return see([LIGHTHOUSE[0] + ahead * Math.cos(angle), height, LIGHTHOUSE[1] + ahead * Math.sin(angle)]);
+  };
   const reach = mix(230, 32, Math.max(0, -Math.sin(beam.angle)) ** 0.5);
-  const fan = (far, height) => Array.from({ length: 13 }, (_, i) => ray(beam.angle + mix(-beam.half, beam.half, i / 12), far, height)).filter((point) => point[3] > 1);
+  const fan = (far, height) => Array.from({ length: 13 }, (_, i) => ray(beam.angle + mix(-beam.half, beam.half, i / 12), far, height));
   if (awake > 0 && strong > 0) {
-    const [ex, ey] = ray(beam.angle, reach * 0.94);
-    const ground = [ray(beam.angle - beam.half, 1.8), ...fan(reach, 0), ray(beam.angle + beam.half, 1.8)];
-    if (ground.length > 3) form(ctx, ground, rgba('#8f86d4', 0.6 * strong), sh(lamp.x, lamp.foot, ex, ey, '#fff0cf', 0.95 * strong));
+    const [ex, ey] = ray(beam.angle, Math.min(0.94 * reach, mix(27, 230, smooth(-0.35, 0.25, Math.sin(beam.angle)))));
+    form(ctx, [ray(beam.angle - beam.half, 1.8), ...fan(reach, 0), ray(beam.angle + beam.half, 1.8)], rgba('#8f86d4', 0.6 * strong), sh(lamp.x, lamp.foot, ex, ey, '#fff0cf', 0.95 * strong));
   }
   if (found > 0) { // round the one it becomes a pool of light
     const [x, y, k] = see([ONE[0], 0, ONE[1]]);
     halo(ctx, x, y, 3.4 * k, '#ffb765', 0.95 * found, { flat: 0.3, grain: 0.4 });
   }
+  /** The shadow of somebody on the ground, away from the light. tall in metres, lit 0..1 = how much light is on them */
+  const shadow = (px, pz, tall, lit) => {
+    const [x, y, k] = see([px, 0, pz]);
+    const far = Math.hypot(px - LIGHTHOUSE[0], pz - LIGHTHOUSE[1]);
+    const [sx, sy] = see([px + (1.5 * tall * (px - LIGHTHOUSE[0])) / far, 0, pz + (1.5 * tall * (pz - LIGHTHOUSE[1])) / far]);
+    ctx.fillStyle = rgba('#14144a', 0.6 * lit);
+    ctx.beginPath();
+    trace(ctx, [[x - 0.14 * tall * k, y], [x + 0.14 * tall * k, y], [sx + 0.1 * tall * k, sy], [sx - 0.1 * tall * k, sy]]);
+    ctx.fill();
+  };
+  const hit = strong * clamp((beam.half - Math.abs(beam.angle - GOAL)) / 0.05 + 0.5); // how much of the light is on the one
+  if (awake > 0 && hit > 0.05) shadow(...ONE, 1.76, hit);
   if (awake > 0) for (const one of crowd()) {
     const [x, y, k, deep] = see([one.x, 0, one.z]);
     if (deep < 7 || x < -90 || x > W + 90) continue;
@@ -157,13 +171,7 @@ export function crowdPicture(ctx, t, s, { dark = 0, lamp: withLamp = true } = {}
     if (near <= 0) continue;
     const off = one.far > reach * 1.05 ? 9 : Math.abs(Math.atan2(Math.sin(one.angle - beam.angle), Math.cos(one.angle - beam.angle)));
     const lit = strong * clamp((beam.half - off) / 0.05 + 0.5) * mix(1, 0.75, clamp(one.far / 120));
-    if (lit > 0.05 && deep < 70) { // their shadows lie away from the light
-      const [sx, sy] = see([one.x + (one.high * 1.5 * (one.x - LIGHTHOUSE[0])) / one.far, 0, one.z + (one.high * 1.5 * (one.z - LIGHTHOUSE[1])) / one.far]);
-      ctx.fillStyle = rgba('#14144a', 0.6 * lit);
-      ctx.beginPath();
-      trace(ctx, [[x - 0.14 * high, y], [x + 0.14 * high, y], [sx + 0.1 * high, sy], [sx - 0.1 * high, sy]]);
-      ctx.fill();
-    }
+    if (lit > 0.05 && deep < 70) shadow(one.x, one.z, one.high, lit);
     const box = [x - 0.3 * high, y - 1.05 * high, 0.6 * high, 1.1 * high];
     ctx.save();
     ctx.globalAlpha *= near;
@@ -177,23 +185,31 @@ export function crowdPicture(ctx, t, s, { dark = 0, lamp: withLamp = true } = {}
   const [ox, oy, ok, od] = see([ONE[0], 0, ONE[1]]);
   if (od > 7 && awake > 0) {
     const high = 1.76 * ok;
-    const warm = (colour, gold) => mixHex(colour, gold, Math.round(found * 12) / 12);
-    const dim = shaded(PATIENT, '#1f1f57', 0.76); // grey like everybody else, until the light stays
-    const look = { ...dim, coat: [warm(dim.coat[0], '#ffe3ae'), warm(dim.coat[1], '#fffdf2'), warm(dim.coat[2], '#d08a5c')], skin: dim.skin.map((colour, i) => warm(colour, ['#d99a68', '#ffe2b8', '#96543f'][i])), hair: warm(dim.hair, '#4a2a3a') };
+    const [night, day] = [shaded(PATIENT, '#17184a', 0.84), shaded(PATIENT, '#8b89c2', 0.66)]; // in the dark and in the light like everybody else, until the light stays
+    const tone = (dim, pale, gold) => mixHex(mixHex(dim, pale, Math.round(hit * 8) / 8), gold, Math.round(found * 12) / 12);
+    const look = {
+      ...night,
+      coat: night.coat.slice(0, 3).map((colour, i) => tone(colour, day.coat[i], ['#ffe3ae', '#fffdf2', '#d08a5c'][i])),
+      skin: night.skin.map((colour, i) => tone(colour, day.skin[i], ['#d99a68', '#ffe2b8', '#96543f'][i])),
+      hair: tone(night.hair, day.hair, '#4a2a3a'),
+    };
     if (found > 0) halo(ctx, ox, oy - 0.55 * high, 1.5 * high, '#ffb14e', 0.75 * found, { grain: 0.35 });
     personF(ctx, ox, oy, high * (1 + 0.03 * found), { t, look, hair: 'bun', arms: 'down', nod: 0.5 * found, turn: -0.35 * found, l: 0.4 + 0.6 * found, r: 0.3 + 0.2 * found, shade: 0.55 });
   }
   // the light in the air, over the heads: five layers, so that its edges are soft
   if (awake > 0 && strong > 0) {
-    const [ex, ey] = ray(beam.angle, reach * 0.92, 2.6);
-    const tall = Math.sin(beam.angle) > 0 ? 8 : 4.4;
+    const [ex, ey] = ray(beam.angle, Math.min(0.92 * reach, mix(25, 230, smooth(-0.35, 0.25, Math.sin(beam.angle)))), 2.6);
+    const tall = mix(4.4, 8, smooth(-0.3, 0.3, Math.sin(beam.angle)));
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
     for (let i = 0; i < 5; i++) {
       const grow = mix(0.3, 1, i / 4);
       const half = beam.half * mix(0.7, 1.06, i / 4);
-      const edge = (height) => Array.from({ length: 9 }, (_, j) => ray(beam.angle + mix(-half, half, j / 8), reach, height)).filter((point) => point[3] > 1);
+      const edge = (height) => Array.from({ length: 9 }, (_, j) => ray(beam.angle + mix(-half, half, j / 8), reach, height));
       const hull = outline([[lamp.x, lamp.y + 0.26 * grow * lamp.h, 1, 9], [lamp.x, lamp.y - 0.3 * grow * lamp.h, 1, 9], ...edge(0.2 + 0.8 * (1 - grow)), ...edge(tall * grow)]);
-      if (hull.length > 2) form(ctx, hull, null, sh(lamp.x, lamp.y + 0.05 * lamp.h, ex, ey, '#ffd58e', 0.2 * strong, 1.4));
+      form(ctx, hull, null, sh(lamp.x, lamp.y + 0.05 * lamp.h, ex, ey, '#e39a58', 0.2 * strong, 1.4));
     }
+    ctx.restore();
   }
   if (awake < 1) form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba(DARK, 1 - awake), sh(-60, 900, 1180, 400, '#3a3596', 0.75 * (1 - awake) * (1 - dark)));
   if (!withLamp) return;
@@ -213,10 +229,10 @@ export function crowdPicture(ctx, t, s, { dark = 0, lamp: withLamp = true } = {}
   const paper = (i) => lin(p.top - 0.42 + 0.1 * i, p.top - 0.2 + 0.1 * i, t); // the label is there when the tape has gone over it
   ampoule(ctx, lamp.x, lamp.y, lamp.h, t, { glow: mix(0.25, 1, full), shine: 0.75 * full, full: 0.04 + 0.96 * full, label: paper(0) > 0, words: [paper(0), paper(1), paper(2)] });
   close(() => recipe(ctx, t, p, 'front'));
-  if (dark < 1) {
+  if (dark < 0.5) { // the words are gone before the camera pushes them out of the picture
     ctx.save();
-    ctx.globalAlpha *= 1 - dark;
-    words(ctx, t, [{ w: 'FITS', t: p.text }, { w: 'ONE', t: p.text + 0.13 }, { w: 'PERSON', t: p.text + 0.26 }], 1318, 204, { size: 96, font: 'sans', weight: 800, sp: 1, gap: 0.3, lead: 0, dur: 0.34, align: 'center' });
+    ctx.globalAlpha *= 1 - 2 * dark;
+    words(ctx, t, [{ w: 'FITS', t: p.text }, { w: 'ONE', t: p.text + 0.15 }, { w: 'PERSON', t: p.text + 0.3 }], 1318, 204, { size: 96, font: 'sans', weight: 800, sp: 1, gap: 0.3, lead: 0, dur: 0.34, align: 'center' });
     ctx.restore();
   }
 }

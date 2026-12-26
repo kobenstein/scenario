@@ -100,6 +100,11 @@ const meadow = (n, kind) => art(`meadow of the row ${n} ${kind}`, LONG, TALL, (c
     form(c, limb([[foot, TALL + 4], [mix(foot, top[0], 0.3), mix(TALL, top[1], 0.55)], top], [wide, wide * 0.8, 0.5], 12), k < many * 0.4 ? dark : mixHex(body, dark, 0.5 * pick), sh(0, TALL + 8, 0, TALL - 52, dark, 0.8), sh(0, top[1] - 4, 0, top[1] + 46, tip, k < many * 0.4 ? 0.55 : 0.9, 1.7));
   }
   if (kind === 4) form(c, (q) => blob(q, [[0, TALL + 6, 1], ...Array.from({ length: 15 }, (_, i) => [LONG * ((i + 0.5) / 15), TALL - 26 - 16 * Math.sin(2.3 * i + n)]), [LONG, TALL + 6, 1]]), '#c3caf8', sh(0, TALL, 0, TALL - 46, '#7480da', 0.85));
+  const soil = c.createLinearGradient(0, TALL, 0, TALL - 58); // the feet melt into the ground: from above nobody sees where a strip ends
+  for (const [at, a] of [[0, 0], [0.3, 0.12], [0.7, 0.7], [1, 1]]) soil.addColorStop(at, `rgba(0,0,0,${a})`);
+  c.globalCompositeOperation = 'destination-in';
+  c.fillStyle = soil;
+  c.fillRect(0, 0, LONG, TALL);
 });
 
 /** The same strip in the light of the lamps, which reaches it from its left end and fades out to the right */
@@ -117,8 +122,9 @@ const gilded = (n) => art(`meadow by lamplight ${n}`, LONG, TALL, (c) => {
 });
 
 /** The rows of the meadow: distance from the first lamp in metres (negative = nearer to us), height, which strip, phase of the wind, and whether it is only needed when the lens stands higher and looks into the gaps */
-const ROWS = [30, 24, 19, 15, 11.7, 8.9, 6.6, 4.8, 3.3, 2.05, 1.03, 0.2, -0.49, -1.05, -1.51, -1.89, -2.2, -2.45, 7.7, 5.6, 4, 2.65, 1.5, 0.6, -3, -3.7, -4.4, -5.2, -6, -6.9, -7.8, -8.7, -9.6, -10.5, -11.3, -12, -12.7, -13.3, -13.9, -14.4, -14.9, -15.3, -15.7, -16]
-  .map((z, i) => [z, (0.36 + 0.05 * Math.sin(3.7 * i)) * (z < 0.3 ? 0.86 : 1), i % 3, 1.9 * i, i > 17 && i < 24]);
+const ROWS = [30, 24, 19, 15, 11.7, 8.9, 6.6, 4.8, 3.3, 2.05, 1.03, 0.2, -0.49, -1.05, -1.51, -1.89, -2.2, -2.45, 7.7, 5.6, 4, 2.65, 1.5, 0.6, -3, -3.7, -4.4, -5.2, -6, -6.9, -7.8, -8.7, -9.6, -10.5, -11.3, -12, -12.7, -13.3, -13.9, -14.4, -14.9, -15.3, -15.7, -16,
+  27, 21.4, 16.9, 13.3, 10.2, -0.15, -0.78, -1.28, -3.35, -4.05, -4.8, -5.6, -6.45, -7.35, -8.25, -9.15, -10.05, -10.9, -11.65, -12.35, -13]
+  .map((z, i) => [z, (0.36 + 0.05 * Math.sin(3.7 * i)) * (z < 0.3 ? 0.86 : 1), i % 3, 1.9 * i, (i > 17 && i < 24) || i > 43]);
 /** Single clumps that stand higher: [x, z, size in metres, which, phase] from the back to the front */
 const TUFTS = (() => {
   const random = prng(77);
@@ -287,7 +293,7 @@ export function grass(ctx, see, t, { height, from = -99, to = 99, snow = 0, grow
 export function grassAtItsFoot(ctx, see, [x, z], wide, { height, snow = 0, grown = 0, lamp = null }) {
   const [sx, sy, k] = see([x - wide / 2, 0, z]);
   const [w, h] = [wide * k, 0.15 * (1 + 0.9 * grown) * k];
-  const strip = (picture) => ctx.drawImage(picture, 120, 0, (w * TALL) / h, TALL, sx, sy - h * 0.9, w, h);
+  const strip = (picture) => ctx.drawImage(picture, 120, 0, (w * TALL) / h, TALL, sx, sy - h * 0.72, w, h);
   if (snow) { strip(meadow(1, 4)); return; }
   faded(ctx, height, (i) => strip(meadow(1, KIND[i])));
   const gold = lamp ? lamp(x, z) : 0;
@@ -313,9 +319,10 @@ export function shadowTip(see, [x, z], high, [az, height]) {
  */
 export function lamps(ctx, see, { from = 0, to = FAR, holds = () => 0, lit = () => 0, turned = (i) => 1.7 * i, sun = [0, 5], side = -1, height = 5, snow = 0, shadows = 1, glowing = 1 }) {
   const day = clamp((height + 3) / 9);
-  const tone = mixHex('#7c88e4', '#ffd092', Math.round(day * 8) / 8);
+  const noon = Math.round(8 * smooth(12, 34, height)) / 8;
+  const tone = mixHex(mixHex('#7c88e4', '#ffd092', Math.round(day * 8) / 8), '#fff6e2', noon);
   const sky = mixHex('#5a66c8', '#d5d0f6', Math.round(clamp((height + 8) / 14) * 8) / 8);
-  const metal = height < -4 ? { base: '#2c2f7e', lit: '#7c88e4', dark: '#12154c' } : { base: '#48428c', lit: '#ffbe86', dark: '#221d5a' };
+  const metal = height < -4 ? { base: '#2c2f7e', lit: '#7c88e4', dark: '#12154c' } : { base: mixHex('#48428c', '#6f74c0', noon), lit: mixHex('#ffbe86', '#fff0d8', noon), dark: mixHex('#221d5a', '#31387f', noon) };
   for (let i = to; i >= from; i--) {
     const z = i * LAMP.step;
     const [x, y, k, deep] = see([0, LAMP.high, z]);
