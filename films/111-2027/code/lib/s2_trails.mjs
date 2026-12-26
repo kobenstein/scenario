@@ -1,7 +1,7 @@
 // 2.29, 2.30 · Two trails of light in the evening sky, one lies on the other: with the medicine and without it. For half a year nobody can tell them apart, only far to the right do they part.
 // The upper one goes on and becomes a blank paper tape, and the machine races along it and writes it full: the next medicine.
 // The world is a strip of sky, much wider than the picture, in px. The camera only moves to the right.
-import { art, blob, canvas, clamp, form, glide, H, halo, limb, lin, memo, mix, mixHex, orb, P, plate, prng, rgba, s2, sh, type, W, words } from '../../../../bausatz/index.mjs';
+import { art, blob, canvas, clamp, form, glide, H, halo, limb, memo, mix, mixHex, orb, P, plate, prng, rgba, sh, type, W, words } from '../../../../bausatz/index.mjs';
 import { ampoule } from './ampoule.mjs';
 import { spin, turbine } from './machine.mjs';
 import { smooth, timesOf } from './passage.mjs';

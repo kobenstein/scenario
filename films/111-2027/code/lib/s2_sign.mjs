@@ -1,7 +1,7 @@
 // 2.40 · Your desk at night, seen with your own eyes. Seven papers, seven signatures: each signed page flies out of the window, and where it arrives a plane touches the ground.
 // Then the desk is empty, seven planes stand on the runway, and high above them one still goes round and round: the one with the clean power.
 // The room is measured in centimetres (a lens of its own), the night outside in metres. In px of the screen: the horizon lies at 215, the runway at 425.
-import { blob, canvas, clamp, form, H, halo, limb, lin, LOOK, memo, mix, mixHex, P, prng, rgba, s2, scaled, sh, trace, W, words, xo } from '../../../../bausatz/index.mjs';
+import { blob, clamp, form, H, halo, limb, lin, LOOK, memo, mix, mixHex, P, prng, rgba, s2, scaled, sh, W, words, xo } from '../../../../bausatz/index.mjs';
 import { handAt, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { ampoule } from './ampoule.mjs';
 import { eye } from './eye.mjs';

@@ -31,7 +31,7 @@ export function weberPlan(s) {
     a: film.a, weber: film.w('Weber'), jeffrey: film.w('Jeffrey'), led: film.w('led'), one: film.w('one'), studies, tie: [studies + 1.1, studies + 1.52, hospital - 0.38, hospital + 0.02], b: film.b,
     walk: [[film.a + 0.42, 0], [film.a + 1.7, 1.5], [studies + 1, 2.86]], go: [studies + 0.94, hospital - 0.06], turn: [hospital - 0.04, hospital + 0.46], sit: [hospital + 0.38, hospital + 1.06], near: [waiting - 0.3, film.b + 0.7], live: film.w('told'),
     heard: heard.a, out: heard.w('hear'), dark: heard.b,
-    glass: glass.a, lift: [glass.a + 0.2, glass.w('cancer') - 0.04], touch: glass.w('cancer') - 0.02, himself: glass.w('himself'), lower: [glass.b - 0.66, glass.b - 0.2], end: glass.b,
+    glass: glass.a, lift: [glass.a + 0.2, glass.w('cancer') - 0.04], touch: glass.w('cancer') - 0.02, lower: [glass.b - 0.66, glass.b - 0.2], end: glass.b,
   };
 }
 
@@ -188,7 +188,6 @@ function rig(ctx, see, t, { lamp, picture }) {
   onFace(ctx, to, [-fz, fy + tall, fx - half], (c) => {
     form(c, (q) => q.rect(0, 0, 30, 30 * TALL16), '#0d1040');
     clipped(c, (q) => q.rect(0, 0, 30, 30 * TALL16), picture);
-    form(c, (q) => { q.rect(-0.9, -0.9, 31.8, 30 * TALL16 + 1.8); q.roundRect(0, 0, 30, 30 * TALL16, 0.7); }, null);
   });
 }
 

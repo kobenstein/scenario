@@ -1,6 +1,6 @@
 // Dr. Weber's row, the world of 2.10 and 2.15 to 2.18: the golden side of the runway, lamp behind lamp to the horizon, seen from the grass beside it. Its light follows the height of the sun.
 // Metres: x to the right, z away from us to the place where the sun goes down, y up. His row stands at x = 0, the runway lies to the left of it, the grass to the right.
-import { art, blob, circlePts, clamp, form, H, halo, limb, mix, mixHex, orbIn, P, prng, rgba, sh, W } from '../../../../bausatz/index.mjs';
+import { art, blob, circlePts, clamp, form, H, halo, limb, mix, mixHex, P, prng, rgba, sh, W } from '../../../../bausatz/index.mjs';
 import { BULB, bulb, glowOf, LAMP, post } from './s2_bulb.mjs';
 import { smooth } from './passage.mjs';
 import { firm } from './s3_teile.mjs';

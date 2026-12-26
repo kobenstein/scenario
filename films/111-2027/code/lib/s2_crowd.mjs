@@ -1,6 +1,6 @@
 // 2.03 · The letters leave the spot as a paper tape and wind round the ampoule. Then the ampoule stands like a lighthouse in a crowd that reaches to the horizon. Its light passes over everybody and stays with one.
 import {
-  art, clamp, dress, form, H, halo, lin, memo, mix, mixHex, P, personF, prng, rgba, s2, sh, trace, W, words, xo,
+  art, clamp, dress, form, H, halo, lin, memo, mix, mixHex, personF, prng, rgba, s2, sh, trace, W, words, xo,
 } from '../../../../bausatz/index.mjs';
 import { ampoule } from './ampoule.mjs';
 import { eye, outline } from './eye.mjs';

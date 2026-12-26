@@ -539,7 +539,7 @@ function greyMask(t, q) {
 }
 /**
  * The whole picture. road = whether the painted road lies there already (the passage brings its own), line = the points the vans drive on, grown(i) = how far the lamps have come out of the ground,
- * burns(i) = how bright they are, at = where the board stands, film(ctx), rolled, frame as in board(), stands as in legs() · over(ctx) = something that lies on the land before the vans come
+ * burns(i) = how bright they are, at = where the board stands, film(ctx), rolled, frame as in board(), stands as in legs() · over(ctx, lit) = a road of its own above everything on the land, before the vans come
  */
 function countryside(ctx, t, q, { road = true, line: points = WAY, grown = () => 1, burns = () => 1, at = BOARD, film = null, rolled = 1, stands = 1, frame = 1, over = null } = {}) {
   ctx.drawImage(land(), -60, -60);
@@ -556,8 +556,8 @@ function countryside(ctx, t, q, { road = true, line: points = WAY, grown = () =>
       ctx.drawImage(roadPainting(true), -60, -60);
     }
     ctx.restore();
+    pools(ctx, lit);
   }
-  if (!over) pools(ctx, lit);
   trees(ctx, t);
   ctx.drawImage(lab(), 30, 340, 172, 154);
   ctx.drawImage(yourHouse(), 1722, 296, 176, 176);
@@ -570,10 +570,7 @@ function countryside(ctx, t, q, { road = true, line: points = WAY, grown = () =>
   const lights = [];
   couch(ctx, 806, 716, 1.02, 1 - smooth(q.patient + 0.06, q.treated + 0.02, t));
   microscope(ctx, 1130, 724, 0.92, lin(q.nothing - 0.3, q.nothing + 0.72, t));
-  if (over) {
-    over(ctx);
-    pools(ctx, lit);
-  }
+  over?.(ctx, lit);
   board(ctx, at, { film, rolled, frame });
   vans(ctx, t, q, points, lights);
   // the colours go out of the valley, and with them the light
@@ -660,23 +657,33 @@ export const frameIsARoad = {
     const w = Math.exp(mix(Math.log(W), Math.log(BOARD.w), small));
     const along = (W - w) / (W - BOARD.w);
     const at = { x: 960, y: mix(540, BOARD.y, along), w };
-    const open = lin(0.36, 0.94, u);
+    const open = lin(0.33, 0.88, u);
     const points = wire(frameLine(at, 54), open);
     const wide = ([, y]) => mix(92, wideAt(y), smooth(0.4, 1, open));
     const seconds = q.a - 0.9 + 1.3 * u;
     const later = (i, from, long) => smooth(0, 1, clamp((u - from - 0.06 * Math.abs(i - 200) / 200) / long)); // the middle of the road lies there first
+    const lay = (c, lit) => {
+      const list = edges(points, wide);
+      const floats = 1 - smooth(0.5, 1, open);
+      if (floats > 0) for (let i = 0; i < 4; i++) form(c, (z) => trace(z, strip(list, 0, PARTS).map(([x, y]) => [x + (3 + 5 * i) * floats, y + 9 + (3 + 9 * i) * floats])), rgba('#070a2c', 0.12));
+      layRoad(c, list, ALIVE_ROAD);
+      pools(c, lit);
+    };
     countryside(ctx, t, q, {
       road: open >= 1, line: points, at, film: clip, rolled: lin(q.dead - 0.27, q.dead + 0.2, seconds), frame: smooth(0.3, 0.5, u), stands: smooth(0.42, 0.72, u),
-      grown: (i) => later(i, 0.68, 0.26),
+      grown: (i) => later(i, 0.66, 0.26),
       burns: (i) => later(i, 0.76, 0.18),
-      over: (c) => { // once it lies there, it is exactly the painted road below it
-        const list = edges(points, wide);
-        const floats = 1 - smooth(0.5, 1, open);
+      over: (c, lit) => {
+        if (open < 1) return lay(c, lit);
+        // now it is exactly the painted road, only above all that stands on the land. So it gives way to that one, as one picture
+        const [picture, own] = memo('road that has just landed', () => canvas(W + 120, H + 120));
+        own.reset();
+        own.translate(60, 60);
+        lay(own, lit);
         c.save();
-        c.globalAlpha *= 1 - smooth(0.94, 1, u);
-        if (floats > 0) for (let i = 0; i < 4; i++) form(c, (z) => trace(z, strip(list, 0, PARTS).map(([x, y]) => [x + (3 + 5 * i) * floats, y + 9 + (3 + 9 * i) * floats])), rgba('#070a2c', 0.12));
-        layRoad(c, list, ALIVE_ROAD);
-        c.restore();
+        c.globalAlpha *= 1 - smooth(0.88, 1, u);
+        c.drawImage(picture, -60, -60);
+        return c.restore();
       },
     });
     foreground(ctx, t, smooth(0.12, 0.66, u));

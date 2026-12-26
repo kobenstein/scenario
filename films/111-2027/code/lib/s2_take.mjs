@@ -1,5 +1,5 @@
 // 2.01 · The nine lights still circle, closer than before the break. Your hand takes one plane out of its ring like a model, turns it over, and in its belly the medicine glows that was made for one person.
-import { circlePts, clamp, form, halo, lin, LOOK, mix, mixHex, orb, P, rgba, s2, scaled, sh, trace, xo } from '../../../../bausatz/index.mjs';
+import { clamp, form, halo, lin, LOOK, mix, mixHex, orb, P, rgba, s2, scaled, sh, xo } from '../../../../bausatz/index.mjs';
 import { aim, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { ampoule } from './ampoule.mjs';
 import { eye, place } from './eye.mjs';
@@ -150,13 +150,3 @@ export function ampouleInPlane(t, s) {
   const [nose, tail] = [see(where.put(belly(1, 0))), see(where.put(belly(-1, 0)))];
   return { x: (nose[0] + tail[0]) / 2, y: (nose[1] + tail[1]) / 2, h: 0.86 * Math.hypot(nose[0] - tail[0], nose[1] - tail[1]) };
 }
-
-/** A soft round light that grows until it fills the picture. share 0..1 of the way from radius r0 to beyond the corners */
-export function lightFills(ctx, x, y, r, { tone = '#f3b45c', bright = '#fff0c8', a = 1 } = {}) {
-  if (r <= 0 || a <= 0) return;
-  ctx.save();
-  ctx.globalAlpha *= a;
-  form(ctx, circlePts(x, y, r, 72), tone, orb(x, y, r * 0.95, bright, 0.95));
-  ctx.restore();
-}
-export const outlineOf = (points) => (c) => trace(c, points);

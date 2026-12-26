@@ -1,6 +1,6 @@
 // 2.24 · One low lamp swings in front of two ampoules from two companies. Their shadows go over the wall, pass each other and come to rest one on the other: practically sisters.
 // Everything is measured in px of the screen.
-import { canvas, clamp, form, H, halo, limb, memo, mix, mixHex, morph, P, prng, resample, rgba, s2, sh, W, words } from '../../../../bausatz/index.mjs';
+import { canvas, clamp, form, H, halo, limb, memo, mix, mixHex, morph, prng, resample, rgba, s2, sh, W, words } from '../../../../bausatz/index.mjs';
 import { ampoule, AMPOULE, ampoulePoints, ROSE } from './ampoule.mjs';
 import { smooth, through, timesOf } from './passage.mjs';
 import { BRASS, bulb, glowOf } from './s2_bulb.mjs';

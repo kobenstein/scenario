@@ -1,7 +1,7 @@
 // 2.38 and 2.39 · The grey stretch of the road is the top of a desk at night. Paper falls on one pile, and the pile throws the shadow of a skyscraper: windows, a roof, a mast on top.
 // The shadow stands up, the lamp goes out, and what is left of the tower are its lit windows: the stars. Up there hang two rings of light that look exactly the same.
 // The desk is measured in centimetres: y = 0 is the wood, z goes away from us, the lens hangs over it like a plane over a city.
-import { blob, form, H, halo, limb, lin, memo, mix, mixHex, P, personF, prng, rgba, s2, sh, soft, trace, W, words } from '../../../../bausatz/index.mjs';
+import { blob, form, H, halo, limb, lin, memo, mix, mixHex, personF, prng, rgba, s2, sh, soft, trace, W, words } from '../../../../bausatz/index.mjs';
 import { eye } from './eye.mjs';
 import { smooth, through, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
