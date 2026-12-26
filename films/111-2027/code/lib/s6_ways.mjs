@@ -11,6 +11,8 @@ import { eveningAt, father, receiverAt } from './s6_father.mjs';
 import { drawingInKitchen } from './s6_kitchen.mjs';
 import { LYING, palm, receiverAlone } from './s6_palm.mjs';
 import { onPhone, pathPicture, phoneInHand } from './s6_path.mjs';
+import { fence, gold, goldAt, LAMPS, rideAt, sheetComesOff, slat, stencilPlan, stencilWorld } from './s6_stencil.mjs';
+import { falling, lampLit, monthLamps, ROW, rowLamp, sunAt, walkBehind, walkPlan } from './s6_walk.mjs';
 
 // ── transforms as [a, b, c, d, e, f], like ctx.transform ──
 export const joined = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
@@ -218,6 +220,46 @@ export function outOfTheWindow(ctx, u, before, after, t, s) {
   const size = Math.exp(Math.log(8.6) * smooth(0, 0.94, u));
   const [x, y] = [345, 396]; // in the lower left pane, so that no bar comes towards us
   under(ctx, [size, 0, 0, size, x * (1 - size), y * (1 - size)], (c) => awake(c, t, s, { view: false }));
+}
+
+/** S.17 → S.18 · Your hand sprays gold into the round window and lifts the whole night off like a stencil. The gold stays */
+export function nightIsStencil(ctx, u, before, after, t, s) {
+  if (u === 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  sheetComesOff(ctx, t, timesOf(s, 'S.18', 'S.21'));
+}
+
+/** S.20 → S.21 · On along the fence. The gold on the drawing is the sun of a new year, round it the sky opens, and plank by plank the fence shrinks to the lamps of the runway */
+export function slatsAreLamps(ctx, u, before, after, t, s) {
+  if (u === 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const next = timesOf(s, 'S.21', 'S.22');
+  const [sx, sy, sr] = sunAt(t, walkPlan(next));
+  const from = goldAt(t, s);
+  const share = smooth(0, 1, u);
+  const at = { x: mix(from.x, sx, share), y: mix(from.y, sy, share), r: mix(from.r, sr, share) };
+  stencilWorld(ctx, t, s, { disc: false, before: false });
+  gold(ctx, t, s, { at, wet: 1 - s2(lin(0, 0.3, u)) });
+  const open = lin(0.1, 0.92, u);
+  if (open > 0) {
+    const r = at.r * 0.9 * s2(lin(0, 0.12, open)) + 1750 * open ** 1.7;
+    lightOver(ctx, 'the year behind the fence', (c) => walkBehind(c, t, next, { sun: [at.x, at.y, at.r] }), ringOfLight(at.x, at.y, 0, r, 40 + 0.22 * r));
+  }
+  const [x] = rideAt(t, stencilPlan(s)).near;
+  const small = (j) => smooth(0.1 + 0.036 * j, 0.5 + 0.036 * j, u);
+  fence(ctx, t, s, {
+    gone: smooth(0.7, 0.99, u),
+    lamps: () => {
+      monthLamps(ctx, t, next, { a: (j) => s2(lin(0.86, 1, small(j))), lamps: false, shift: x + LAMPS.pan });
+      for (let j = 0; j < LAMPS.count; j++) {
+        const mid = (LAMPS.from + j) * LAMPS.pitch + 61 + x;
+        if (mid < -140 || mid > W + 200) continue;
+        slat(ctx, LAMPS.from + j, mid, small(j), [ROW.y, ROW.high]);
+        rowLamp(ctx, mid, ROW.y, lampLit(j, t, walkPlan(next)), s2(lin(0.6, 0.9, small(j))));
+      }
+    },
+  });
+  falling(ctx, t, s2(lin(0.7, 1, u)));
 }
 
 /** S.02 → S.03 · Down to the drawing that lies on the table. In the light of its door the real bus appears, at the same place */

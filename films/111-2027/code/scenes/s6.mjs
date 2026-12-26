@@ -3,14 +3,15 @@ import { awake } from '../lib/s6_awake.mjs';
 import { bus } from '../lib/s6_bus.mjs';
 import { cab } from '../lib/s6_cab.mjs';
 import { callPicture } from '../lib/s6_call.mjs';
-import { clarks } from '../lib/s6_clarks.mjs';
 import { everybody } from '../lib/s6_everybody.mjs';
 import { father } from '../lib/s6_father.mjs';
 import { kitchen } from '../lib/s6_kitchen.mjs';
 import { palm } from '../lib/s6_palm.mjs';
 import { pathPicture } from '../lib/s6_path.mjs';
+import { clarksHouseAndHand, stencil } from '../lib/s6_stencil.mjs';
+import { walk } from '../lib/s6_walk.mjs';
 import {
-  barIsStrut, doorIsWindow, intoTheDrawing, keyIsSwitch, lampsAreRings, outOfTheWindow, pathIsRunway, receiverToHand, sheetIsPhone,
+  barIsStrut, doorIsWindow, intoTheDrawing, keyIsSwitch, lampsAreRings, nightIsStencil, outOfTheWindow, pathIsRunway, receiverToHand, sheetIsPhone, slatsAreLamps,
 } from '../lib/s6_ways.mjs';
 
 export default () => [
@@ -23,5 +24,7 @@ export default () => [
   { id: 'S.12', draw: pathPicture, out: { k: 'fn', lead: 0.4, dur: 1.4, fn: pathIsRunway } }, // the garden path grows into the great runway
   { id: 'S.13', draw: everybody, out: { k: 'fn', lead: 0.3, dur: 0.95, fn: keyIsSwitch } }, // with S.14 and S.15. The talk key of the microphone is the switch of the lamp beside your bed
   { id: 'S.16', draw: awake, out: { k: 'fn', lead: 0.5, dur: 1.3, fn: outOfTheWindow } }, // out through your window
-  { id: 'S.17', draw: clarks },
+  { id: 'S.17', draw: clarksHouseAndHand, out: { k: 'fn', lead: 0, dur: 1.36, fn: nightIsStencil } }, // the whole night is a stencil, and the light in the window is paint
+  { id: 'S.18', draw: stencil, out: { k: 'fn', lead: 0.5, dur: 1.3, fn: slatsAreLamps } }, // with S.19 and S.20: one ride along the fence. Its planks are the lamps of runway 27
+  { id: 'S.21', draw: walk },
 ];
