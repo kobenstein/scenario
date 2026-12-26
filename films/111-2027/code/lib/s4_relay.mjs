@@ -321,7 +321,7 @@ export const tableIsSun = {
       const sun = { x: FIRST_SUN[0], y: FIRST_SUN[1], day: 1 };
       const page = snapshot('chain on its way up', (c) => {
         const first = firstParcel(t, p);
-        const people = chainPage(t, p, { sun, first, second: null, bareArm: u < 0.9 });
+        const people = chainPage(t, p, { sun, first, second: null, bareArm: u < HERS });
         const child = childPage(t, p, { sun, first });
         shadows(c, 'shadows of the sun', figures(people, child), sun.x, 0.55);
         for (const one of [people, child]) c.drawImage(one, 0, 0, W, H);
@@ -330,9 +330,10 @@ export const tableIsSun = {
       halo(ctx, sun.x, HORIZON + 24 + world[1], 700, '#ff9a5c', 0.5, { flat: 0.16, grain: 0.3 });
       ctx.drawImage(page, 0, world[1], W, H);
     }
-    if (u < 0.985) arm(ctx, u, { disc, spin, size, world });
+    arm(ctx, u, { disc, spin, size, world });
   },
 };
+const HERS = 0.86; // from here on the arm lies exactly where hers is, and hers takes over
 /** The arm on its way from the table to the chain. It lies over everything, because it is nearest to us */
 function arm(ctx, u, { disc, spin, size, world }) {
   const [from, to] = [raisedGeometry(0), raisedPlaces()];
@@ -348,11 +349,16 @@ function arm(ctx, u, { disc, spin, size, world }) {
   const [shoulder, elbow, cuff] = [place(from.sleeve[0], to.shoulder), place(from.sleeve[1], to.elbow), place(from.sleeve[2], wrist)];
   const wide = from.radii.map((one, i) => mix(one * near, to.wide[i], v));
   const turnedBy = (spin * 180) / Math.PI;
+  const page = snapshot('arm on its way to the sun', (c) => {
+    hand(c, ...palm, mix(from.size * near, to.size, v), { ...from.how, elbow, yaw: mix(180, 0, v), pitch: mix(from.how.pitch, 0, v), roll: mix(from.how.roll + turnedBy, -5, v), sleeve: false });
+    const coat = FOLK[0].look.coat;
+    tube(c, shoulder, elbow, wide[0], wide[1], coat, false);
+    tube(c, elbow, cuff, wide[1], wide[2], coat, true);
+    const light = smooth(0.4, HERS, u); // the light that lies on all of them in chainPage() comes over it while the disc begins to glow
+    lightOn(c, () => { veil(c, '#421c5c', 0.24 * light); lamp(c, [disc.x, disc.y], 340, '#ffb676', 0.62 * light); });
+  });
   ctx.save();
-  ctx.globalAlpha *= smooth(0, 0.09, u) * (1 - smooth(0.92, 0.985, u));
-  hand(ctx, ...palm, mix(from.size * near, to.size, v), { ...from.how, elbow, yaw: mix(180, 0, v), pitch: mix(from.how.pitch, 0, v), roll: mix(from.how.roll + turnedBy, -5, v), sleeve: false });
-  const coat = FOLK[0].look.coat;
-  tube(ctx, shoulder, elbow, wide[0], wide[1], coat, false);
-  tube(ctx, elbow, cuff, wide[1], wide[2], coat, true);
+  ctx.globalAlpha *= smooth(0, 0.09, u) * (1 - smooth(HERS, 1, u));
+  ctx.drawImage(page, 0, 0, W, H);
   ctx.restore();
 }

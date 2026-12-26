@@ -130,8 +130,17 @@ export function chainPicture(ctx, t, p, { gold = (c, see) => hang(c, see, goldLi
   // the sky above goes dark, the light stays at the horizon
   const dark = s2(lin(p.there, p.there + 0.8, t));
   form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), null, (c) => { c.globalCompositeOperation = 'multiply'; sh(0, -40, 0, 760, '#3f3c9a', 0.75 * dark)(c); });
-  const before = (link) => { const [x, z] = wayAt(link.m - 36); return see([x, 0, z + SHADOW[1] * (HANG + 20)])[3] > 9; }; // so much of the ground lies in front of the lens
-  const shade = snapshot('shadow of the chain', (c) => chainShadow(c, see, links.filter(before), wayAt, SHADOW));
+  // 9 m in front of the lens the ground ends for a shadow: on the way there it fades, so that none of them goes out in one frame
+  const seenOf = (link) => { const [x, z] = wayAt(link.m - 36); return s2(lin(9, 24, see([x, 0, z + SHADOW[1] * (HANG + 20)])[3])); };
+  const shade = snapshot('shadow of the chain', (c) => {
+    for (const link of links) {
+      const seen = seenOf(link);
+      if (seen <= 0) continue;
+      const one = seen < 1 ? snapshot(`shadow of link ${link.i}`, (q) => chainShadow(q, see, [link], wayAt, SHADOW)) : null;
+      if (!one) chainShadow(c, see, [link], wayAt, SHADOW);
+      else { c.save(); c.globalAlpha *= seen; c.drawImage(one, 0, 0, W, H); c.restore(); }
+    }
+  });
   ctx.save();
   ctx.globalAlpha *= 0.55 * dark;
   ctx.drawImage(shade, 0, 0, W, H);

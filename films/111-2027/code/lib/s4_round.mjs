@@ -2,7 +2,7 @@
 // The table and the people: s4_boardroom.mjs. Everything in px on the screen.
 import { clamp, form, glide, H, lin, memo, mix, mixHex, P, plate, prng, s2, sh, spring, trace, type, W, words, xo } from '../../../../bausatz/index.mjs';
 import { smooth, timesOf } from './passage.mjs';
-import { AWAY, boss, layCarpet, MIDDLE, pool, raisedArm, raisedShadow, RING, SEATS, sunStripes, tableShadow, tableTop, thingOf } from './s4_boardroom.mjs';
+import { AWAY, boss, headOf, layCarpet, MIDDLE, pool, raisedArm, raisedShadow, RING, SEATS, sunStripes, tableShadow, tableTop, thingOf } from './s4_boardroom.mjs';
 import { chainPicture, chainPlan, goldAt } from './s4_chain.mjs';
 import { wayAt } from './s4_crossing.mjs';
 import { goldLink, hang } from './s4_links.mjs';
@@ -78,14 +78,21 @@ export function bosses(ctx, t, p, { one = true } = {}) {
   const arms = armsUp(t, p);
   // what everybody does all the time: he breathes, sways a little, and every fifth drums with his fingers
   const alive = (i) => { const { phase } = PERSONAL[i]; return { out: outAt(t, p, i) + 2.2 * Math.sin(1.1 * t + phase), turn: 0.025 * Math.sin(0.7 * t + phase), beat: i % 5 === 1 ? Math.max(0, Math.sin(19 * t + phase)) * s2(lin(0.1, 0.3, Math.sin(0.9 * t + phase))) : 0 }; };
-  for (const i of seats) {
-    boss(ctx, i, { ...alive(i), back: drawnBack(t, p, i), look: lookAtOthers(t, p, i), nod: 0.5 * Math.sin(0.8 * t + 2 * PERSONAL[i].phase), without: arms.some((arm) => arm.i === i) ? -1 : 0 });
-  }
+  const doing = (i) => ({ ...alive(i), back: drawnBack(t, p, i), look: lookAtOthers(t, p, i), nod: 0.5 * Math.sin(0.8 * t + 2 * PERSONAL[i].phase) });
+  for (const i of seats) boss(ctx, i, { ...doing(i), without: arms.some((arm) => arm.i === i) ? -1 : 0 });
   for (const { i, q } of arms) {
     if (i === ONE && !one) continue;
     const goes = i === ONE ? p.get - 0.1 : p.hands + 0.082 * EIGHT.indexOf(i);
     const still = Math.abs(q - 1) < 0.004 && t > goes + 0.5;
     raisedArm(ctx, i, q, { ...alive(i), still, sway: 2.5 * Math.sin(1.7 * t + i) * s2(lin(goes + 0.4, goes + 1, t)) });
+    // an arm on the table begins under his head, an arm that is up passes in front of it
+    const under = 1 - s2(lin(0.06, 0.5, q));
+    if (under > 0) {
+      ctx.save();
+      ctx.globalAlpha *= under;
+      headOf(ctx, i, doing(i));
+      ctx.restore();
+    }
   }
 }
 

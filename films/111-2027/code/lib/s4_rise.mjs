@@ -126,18 +126,20 @@ export function slowGarden(ctx, t, s) {
     andDown(ctx, see, t, p);
     return;
   }
-  const among = [[0, () => youInTheO(ctx, see, t, p)], [BED.z1 - 0.2, () => flowers(ctx, see, t, p)]].filter(([z]) => z > see.at[2] + 0.35);
+  const inFront = ([z]) => z > see.at[2] + 0.35;
+  const you = [[0, (c) => youInTheO(c, see, t, p)]].filter(inFront); // always between the hedges, so that the front one hides your legs when the camera comes down
+  const beds = [[BED.z1 - 0.2, (c) => flowers(c, see, t, p)]].filter(inFront);
   const tide = lin(p.sun + 0.02, p.sun + 1.5, t);
-  if (tide < 1) garden(ctx, see, t, { ...before(t, p), among: among.slice(0, 1) });
+  if (tide < 1) garden(ctx, see, t, { ...before(t, p), among: you });
   if (tide <= 0) return;
   if (tide >= 1) {
-    garden(ctx, see, t, { ...sunny(t, p), among });
+    garden(ctx, see, t, { ...sunny(t, p), among: [...you, ...beds] });
     return;
   }
   const [x, y] = [mix(2060, -420, s2(tide)), mix(-460, 1500, s2(tide))]; // from the sun, top right, to the bottom left
   const lightTo = snapshot('how far the sun reaches', (c) => form(c, (q) => q.rect(-10, -10, W + 20, H + 20), null, sh(x + 70, y - 100, x - 170, y + 240, '#000000', 1, 1.6)));
   const page = snapshot('garden in the sun', (c) => {
-    garden(c, see, t, { ...sunny(t, p), among: [] });
+    garden(c, see, t, { ...sunny(t, p), among: you });
     c.globalCompositeOperation = 'destination-in';
     c.drawImage(lightTo, 0, 0, W, H);
     c.globalCompositeOperation = 'source-over';
@@ -151,7 +153,7 @@ export function slowGarden(ctx, t, s) {
     form(c, [...line, [x - 2200, y - 720], [x + 1400, y + 1820]], null, sh(x, y, x - 175, y + 248, '#ff9a4c', 0.42 * glow));
     form(c, [...line, [x - 1400, y - 1820], [x + 2200, y + 720]], null, sh(x, y, x + 175, y - 248, '#ff9a4c', 0.42 * glow));
   });
-  for (const [, draw] of among) draw();
+  for (const [, draw] of beds) draw(ctx);
 }
 
 /**

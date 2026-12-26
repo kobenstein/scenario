@@ -36,7 +36,7 @@ export const turnedAt = (t, p) => DEGREE * glide(t, [
   [p.start - 0.62, -64], [p.start + 0.3, -15], [p.start + 1.1, 2], [p.music + 0.3, 40], [p.but + 0.45, 150], [p.day - 0.75, 545], [p.day - 0.05, 634], [p.day + 0.28, 650], [p.again - 0.02, 650], [p.stop, 740],
 ]);
 /** 0 = morning … 1 = night. Once through the day, then back to the morning */
-export const dayAt = (t, p) => glide(t, [[p.start - 1, 0.13], [p.but + 0.2, 0.15], [p.day - 0.1, 0.95], [p.day + 0.24, 1], [p.day + 0.36, 1], [p.again + 0.06, 0.13], [p.end + 1, 0.14]]);
+export const dayAt = (t, p) => glide(t, [[p.start - 1, 0.13], [p.but + 0.2, 0.15], [p.day - 0.1, 0.95], [p.day + 0.24, 1], [p.day + 0.31, 1], [p.day + 0.56, 0.9], [p.again + 0.36, 0.13], [p.end + 1, 0.14]]); // out of the night slowly, so that the window does not flash
 
 // ── the hall ──
 const WALL = { z: 7, x: -11, wide: 27, high: 11.6 };

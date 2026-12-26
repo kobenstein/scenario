@@ -233,6 +233,10 @@ export function thingOf(ctx, i, out) {
   layAt(ctx, i, thingPicture(i), 160, [x * 0.72, y - out], { turn: thing === 'phone' ? 0.12 : 0 });
 }
 
+/** The head of seat i, options as in boss() */
+export function headOf(ctx, i, { out = 0, look = 0, nod = 0 } = {}) {
+  layAt(ctx, i, headPicture(i), 180, [0, -(i % 10 === 3 || i % 10 === 7 ? 136 : 146) - out + 10 * nod], { turn: look });
+}
 /**
  * One of the twenty. out = px that he is still away from the table · back 0..1 = his hands are drawn back from the table · look = turn of the head in radians, + = to his right · beat 0..1 = his fingers drum
  * without = the arm of this side (−1 = right) is drawn by somebody else, because it is raised
@@ -254,7 +258,7 @@ export function boss(ctx, i, { out = 0, back = 0, look = 0, nod = 0, turn = 0, w
     for (const side of [-1, 1]) if (side !== without) sleeveOf(ctx, i, side, back);
     ctx.restore();
   }
-  layAt(ctx, i, headPicture(i), 180, [0, -(i % 10 === 3 || i % 10 === 7 ? 136 : 146) - out + 10 * nod], { turn: look });
+  headOf(ctx, i, { out, look, nod });
 }
 
 // ── a raised arm ──

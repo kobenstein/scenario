@@ -1,8 +1,11 @@
 // 4.06 and 4.11 to 4.13 · The boss of the department: the highest chair, the largest desk, behind it the lights of Tokyo. Then the chair turns round.
 // Metres: x to the right, y up, z away from us. The front of the desk stands at z = 0. Everything of his is five times as large as at the other desks.
+import { collar } from '../../../../bausatz/coat.mjs';
 import {
-  circlePts, clamp, dress, form, glide, H, halo, kf, lin, mix, mixHex, orb, P, personF, prng, rgba, s2, sh, spring, type, W, words,
+  circlePts, clamp, dress, form, glide, H, halo, handShape, kf, limb, lin, mix, mixHex, orb, P, personF, prng, rgba, s2, scaled, sh, spring, type, W, words,
 } from '../../../../bausatz/index.mjs';
+import { breath } from '../../../../bausatz/person-parts.mjs';
+import { seenFrom } from '../../../../bausatz/slices.mjs';
 import { eye } from './eye.mjs';
 import { spin, turbine } from './machine.mjs';
 import { through, timesOf, zoomBetween } from './passage.mjs';
@@ -213,6 +216,25 @@ function petition(ctx, see, t, p) {
     c.restore();
   });
 }
+/** A way from … to that is pulled towards over, u 0..1 */
+const arched = (from, over, to, u) => from.map((value, i) => mix(mix(value, over[i], u), mix(over[i], to[i], u), u));
+/** The arms of the visitor in the units of the body: at up = 0 they hang as the kit lets them hang, then the right hand goes up in an arc. The arm 'reach' of the kit begins with a bent elbow, that would be a jump */
+function visitorsArms(c, t, up, { l, r }) {
+  const [coat, lit, dark] = VISITOR.coat;
+  const arm = (side, [ex, ey], [wx, wy], cuff, rim, thumb) => {
+    const sleeve = limb([[side * 98, -768], [side * ex, ey], [side * wx, wy]], [47, 45, cuff]);
+    const outer = Math.max(...sleeve.map(([x]) => side * x));
+    form(c, sleeve, coat, sh(side * 40, -640, side * 160, -640, dark, 0.5), sh(side * (outer + 22), ey, side * (outer - 44), ey + 10, lit, rim));
+    const angle = Math.atan2(wy - ey, side * (wx - ex));
+    handShape(c, VISITOR, side * wx + 26 * Math.cos(angle), wy + 26 * Math.sin(angle), angle, side, 1, thumb);
+  };
+  c.save();
+  c.translate(0, -breath(t));
+  arm(-1, [138, -606], [134, -466], 31, l, 0);
+  arm(1, arched([138, -606], [231, -713], [160, -848], up), arched([134, -466], [380, -760], [183, -960], up), mix(31, 28, up), r, -up);
+  collar(c, VISITOR, seenFrom(Math.PI), { l, r }); // the hood lies over his shoulders
+  c.restore();
+}
 /** The visitor, seen from behind: a small bow, then he raises his hand and looks up. Where the machine looks it becomes light */
 function visitor(ctx, see, t, p, looksDown) {
   const [x, y, k] = see(STANDS);
@@ -234,8 +256,10 @@ function visitor(ctx, see, t, p, looksDown) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(1, 1 - 0.07 * bow);
-  personF(ctx, 0, 0, high, { look: VISITOR, t, back: 1, nod: mix(-0.9 * bow, 0.95, s2(lin(p.asked - 0.2, p.asked + 0.35, t))), hair: 'short', arms: raise > 0 ? 'reach' : 'down', raise: 0.8 * raise, l: 0.9, r: 0.4 });
   const u = high / 1000;
+  const light = { l: 0.9, r: 0.4 };
+  personF(ctx, 0, 0, high, { look: VISITOR, t, back: 1, nod: mix(-0.9 * bow, 0.95, s2(lin(p.asked - 0.2, p.asked + 0.35, t))), hair: 'short', arms: 'none', ...light });
+  scaled(ctx, 0, 0, u, (c) => visitorsArms(c, t, raise, light));
   const [cx, cy] = [-137 * u, -430 * u]; // the briefcase in his left hand
   form(ctx, (c) => c.roundRect(cx - 86 * u, cy + 16 * u, 172 * u, 128 * u, 12 * u), '#8f5a46', sh(cx + 80 * u, cy + 140 * u, cx - 40 * u, cy + 30 * u, '#3a2142', 0.85), sh(cx - 86 * u, cy, cx - 30 * u, cy + 40 * u, '#e0a070', 0.7));
   form(ctx, (c) => c.rect(cx - 86 * u, cy + 66 * u, 172 * u, 9 * u), '#4a2a34');
