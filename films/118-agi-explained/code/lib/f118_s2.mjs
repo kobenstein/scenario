@@ -1548,7 +1548,7 @@ export const ROOM12 = { foot: -1.42, head: 1.22, near: 0, far: 1.25, top: 0.52, 
 const PANE = { x0: -1.5, x1: 0.62, y0: 1.12, y1: 2.42, columns: 3, rows: 2, bar: 0.045 };
 /** Heights of the sleeping body under the blanket, from the feet to the shoulders: on your back, on your side */
 const ONBACK = [[-1.42, 0], [-1.12, 0.02], [-0.92, 0.21], [-0.78, 0.14], [-0.45, 0.13], [-0.05, 0.18], [0.2, 0.22], [0.42, 0.21], [0.62, 0.1]];
-const ONSIDE = [[-1.42, 0], [-1.08, 0.02], [-0.85, 0.11], [-0.52, 0.16], [-0.3, 0.19], [-0.04, 0.25], [0.18, 0.2], [0.44, 0.27], [0.62, 0.2]];
+const ONSIDE = [[-1.42, 0], [-1.08, 0.02], [-0.85, 0.11], [-0.52, 0.16], [-0.3, 0.19], [-0.04, 0.26], [0.18, 0.21], [0.42, 0.33], [0.64, 0.2]];
 const along1 = (points, x) => {
   let k = 1;
   while (k < points.length - 1 && x > points[k][0]) k++;
@@ -1560,10 +1560,10 @@ const bodyHeight = (x, z, turned) => {
   const off = Math.abs(z - ROOM12.you) / wide;
   return off >= 1 ? 0 : lerp(along1(ONBACK, x), along1(ONSIDE, x), turned) * (0.5 + 0.5 * Math.cos(Math.PI * off)) ** lerp(0.8, 0.62, turned);
 };
-const CLOTH = { to: 0.4, hang: 0.42, thick: 0.035 };
+const CLOTH = { to: 0.4, up: 0.585, hang: 0.42, thick: 0.035 }; // up = how far it reaches once you have pulled it over your shoulder
 /** Where the knot (i, j) of the net lies when it is the blanket: i from the wall over you and down on our side, j from your feet to your shoulders */
 export function blanketAt(i, j, { turned = 0, breath: b = 0 } = {}) {
-  const x = lerp(ROOM12.foot, CLOTH.to, j / NET.m);
+  const x = lerp(ROOM12.foot, lerp(CLOTH.to, CLOTH.up, E.sio(seg(turned, 0.5, 1))), j / NET.m);
   const flat = ROOM12.far - ROOM12.near;
   const way = (i / NET.n) * (flat + CLOTH.hang);
   const crease = 0.012 * Math.sin(x * 11 + i * 1.7) + 0.01 * Math.sin(x * 5.3 - i * 2.3);
@@ -1867,6 +1867,12 @@ export function asleep(ctx, C, t, { turned = 0, breath: b = 0, part, full = 0 })
     for (const s of [1, -1]) bone([[-0.02, y + 0.02, ROOM12.you + 0.1 * s], [-0.46, y + 0.03, ROOM12.you + 0.12 * s], [-0.84, y, ROOM12.you + 0.1 * s]], [0.095, 0.075, 0.055], YOU.leg);
     const body = hull([[0.42, 0.17, 0.12], [0.2, 0.17, 0.12], [-0.06, 0.15, 0.12]].flatMap(([x, wide, r]) => [0.45, -1].flatMap((s) => { const [a, c, k] = at([x, y + 0.03, ROOM12.you + wide * s * lerp(1, 0.5, turned)]); return Array.from({ length: 12 }, (_, i) => [a + r * k * Math.cos((i / 12) * TAU), c + r * k * 0.8 * Math.sin((i / 12) * TAU)]); })));
     solid(ctx, poly(body), { fill: YOU.coat.fill, light: [-0.7, -0.75], lit: YOU.coat.lit, litW: 40, shade: YOU.coat.shade, shadeW: 60 });
+    // on your side: the shoulder on top and the back. The blanket lies over them, only the way to the nape comes out of it
+    if (turned > 0.3) {
+      const top = [[0.34, 0.05, 0.13], [0.45, 0.13, 0.115], [0.58, 0.08, 0.1]].flatMap(([x, up, q]) => { const [a, c, kk] = at([x, y + up * turned, ROOM12.you - 0.02]); return Array.from({ length: 14 }, (_, i) => [a + q * kk * Math.cos((i / 14) * TAU), c + q * kk * 0.92 * Math.sin((i / 14) * TAU)]); });
+      const kk = at([0.45, y, ROOM12.you])[2];
+      solid(ctx, blob(hull(top), 0.5), { fill: YOU.coat.fill, light: [-0.7, -0.75], lit: YOU.coat.lit, litW: 0.06 * kk, shade: YOU.coat.shade, shadeW: 0.1 * kk, rim: '#cfe0ff', rimW: 2, rimA: 0.3 + 0.5 * full });
+    }
     return;
   }
   if (part === 'arm') {
@@ -1914,26 +1920,22 @@ export function asleep(ctx, C, t, { turned = 0, breath: b = 0, part, full = 0 })
   }
   // the head: a ball with a hairline. It rolls from looking up to looking at the wall
   const centre = [0.76, y + 0.13 + 0.03 * turned, ROOM12.you + 0.05 * turned];
-  const roll = 1.15 * turned;
+  const roll = 1.5 * turned; // at the end we see nothing but hair and the ear on top
   const r = 0.115;
   const face = [-0.1, Math.cos(roll), Math.sin(roll)];
-  const ear = [0, Math.sin(roll), -Math.cos(roll)];
+  const ear = [0, Math.sin(roll) - 0.09 * turned, -Math.cos(roll) - 0.33 * turned];
   const spot = (d, far = 1) => at(centre.map((v, i) => v + d[i] * r * far));
   const [cx, cy, k] = at(centre);
   const light = [-0.7, -0.75];
   const cloth = { fill: YOU.coat.fill, light, lit: YOU.coat.lit, litW: 0.04 * k, shade: YOU.coat.shade, shadeW: 0.06 * k };
   // the hood behind the neck
-  const hood = hull([[0.5, 0.06, 0.13], [0.62, 0.05, 0.11], [0.5, -0.02, 0.15]].flatMap(([x, up, q]) => [1, -1].map((s) => [x, up, q * s])).flatMap(([x, up, z]) => { const [a, c, kk] = at([x, y + up, ROOM12.you + z]); return Array.from({ length: 8 }, (_, i) => [a + 0.05 * kk * Math.cos((i / 8) * TAU), c + 0.045 * kk * Math.sin((i / 8) * TAU)]); }));
+  // (on your side it is rolled up in your nape, towards us)
+  const hood = hull([[[0.5, 0.06, 0.13], [0.57, 0.2, 0.04]], [[0.62, 0.05, 0.11], [0.65, 0.19, 0.03]], [[0.5, -0.02, 0.15], [0.58, 0.08, 0.06]], [[0.5, 0.06, -0.13], [0.57, 0.12, -0.1]], [[0.62, 0.05, -0.11], [0.65, 0.11, -0.1]], [[0.5, -0.02, -0.15], [0.59, 0, -0.11]]].flatMap(([a, b]) => { const [x, up, z] = a.map((v, i) => lerp(v, b[i], turned)), [p, c, kk] = at([x, y + up, ROOM12.you + z]); return Array.from({ length: 8 }, (_, i) => [p + 0.05 * kk * Math.cos((i / 8) * TAU), c + 0.045 * kk * Math.sin((i / 8) * TAU)]); }));
   solid(ctx, blob(hood, 0.8), cloth);
   const skin = { fill: YOU.skin.fill, light, lit: YOU.skin.lit, litW: 0.045 * k, shade: YOU.skin.shade, shadeW: 0.06 * k };
   const nose = spot(face, 0.99);
   if (turned < 0.6) fill(ctx, ell(nose[0] - 0.01 * k, nose[1], 0.021 * k, 0.017 * k, -0.4), mixc(YOU.skin.fill, YOU.skin.lit, 0.6));
   solid(ctx, circ(cx, cy, r * k), skin);
-  // the shoulder that is on top when you lie on your side
-  if (turned > 0.3) {
-    const top = [[0.36, 0.1, 0.12], [0.46, 0.17, 0.13], [0.56, 0.06, 0.1]].flatMap(([x, up, q]) => { const [a, c, kk] = at([x, y + up * turned, ROOM12.you - 0.02]); return Array.from({ length: 14 }, (_, i) => [a + q * kk * Math.cos((i / 14) * TAU), c + q * kk * 0.9 * Math.sin((i / 14) * TAU)]); });
-    solid(ctx, poly(hull(top)), { ...cloth, litW: 0.06 * k, shadeW: 0.1 * k, rim: '#cfe0ff', rimW: 2, rimA: 0.3 + 0.5 * full });
-  }
   const toUs = C.at.map((v, i) => v - centre[i]);
   const far = Math.hypot(...toUs);
   const hair = [];
@@ -1942,7 +1944,7 @@ export function asleep(ctx, C, t, { turned = 0, breath: b = 0, part, full = 0 })
     const d = [Math.cos(up), Math.sin(up) * Math.cos(turn), Math.sin(up) * Math.sin(turn)];
     if (d.reduce((sum, v, a) => sum + v * toUs[a], 0) / far < -0.05) continue;
     const front = d.reduce((sum, v, a) => sum + v * face[a], 0);
-    if (d[0] * 0.9 - front * 0.75 > 0.1) hair.push(spot(d, 1.07).slice(0, 2));
+    if (d[0] * 0.9 - front * 0.75 > lerp(0.1, -0.3, turned)) hair.push(spot(d, 1.07).slice(0, 2));
   }
   if (hair.length > 3) solid(ctx, blob(hull(hair), 0.5), { fill: YOU.hair.fill, light, lit: '#5d6bb0', litW: 0.03 * k, shade: YOU.hair.shade, shadeW: 0.05 * k, rim: '#cfe0ff', rimW: 2, rimA: 0.35 + 0.5 * full });
   if (ear.reduce((sum, v, a) => sum + v * toUs[a], 0) / far > -0.1) {

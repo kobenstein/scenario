@@ -239,12 +239,13 @@ const deskCam = (t) => {
   ]));
 };
 const lineIn = (i) => { const q = QD(); return [q.decide - 0.1 + (i - 4) * 0.12, q.next + 0.3 + (i - 4) * 0.14]; };
-// the light: all over the table at first, then the frame of the window cuts it off half way
+// the light: all over the table at first, then the frame of the window cuts it off half way. For "The cheap grades went first" it draws back up to the heading, line by line, and comes down once more: it never goes out
+const HEAD = L.PAGE.row(0) + 0.215;
 function listLook(t) {
-  const q = QD(), swap = q.the - 0.02, come = ease(t, q.r - 0.12, 1.3, E.sio), run = seg(t, swap, q.first + 0.12);
-  const rowT = (i) => { const u = clamp((3.1 - (L.PAGE.row(i) + 0.05)) / (3.1 - HALFWAY)); return swap + (q.first + 0.12 - swap) * Math.acos(1 - 2 * u) / Math.PI; };
+  const q = QD(), swap = q.the - 0.02, come = ease(t, q.r - 0.12, 1.3, E.sio), back = ease(t, swap - 0.8, 0.8, E.sio), run = seg(t, swap, q.first + 0.12);
+  const rowT = (i) => { const u = clamp((HEAD - (L.PAGE.row(i) + 0.05)) / (HEAD - HALFWAY)); return swap + (q.first + 0.12 - swap) * Math.acos(1 - 2 * u) / Math.PI; };
   return {
-    edge: t < swap ? lerp(-1.15, HALFWAY, come) : lerp(3.1, HALFWAY, E.sio(run)), sun: t < swap ? 1 - ease(t, swap - 0.36, 0.36) : ease(t, swap, 0.2, (x) => x),
+    edge: t < swap ? lerp(lerp(-1.15, HALFWAY, come), HEAD, back) : lerp(HEAD, HALFWAY, E.sio(run)),
     blaze: (i) => Math.max(flash(t, rowT(i), { up: 0.05, down: 0.55 }), 0.8 * flash(t, q.done + i * 0.07, { up: 0.06, down: 0.4 })),
     grades: seg(t, q.grades - 0.12, q.grades + 0.62),
     lines: (i) => E.sio(seg(t, ...lineIn(i))), ran: (i) => lineIn(i)[1], lineA: 1 - ease(t, q.end - 0.05, 0.6),

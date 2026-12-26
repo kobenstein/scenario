@@ -1519,7 +1519,7 @@ function small1859(ctx, t, eyes) {
 // ---------- 2.17 / 2.18  the end of the line, and behind it the light of the code ----------
 const GATE218 = memo('2.18', () => {
   const q = A15();
-  return { still: q.helpEnd + 0.85, opens: q.proof + 0.16, paper: q.paper, snaps: q.pe - 0.2, frees: q.pe + 0.02, through: q.pe - 0.02, gone: q.it19 + 0.52 };
+  return { still: q.helpEnd + 0.85, opens: q.proof + 0.16, paper: q.paper, snaps: q.pe - 0.06, frees: q.pe + 0.15, through: q.pe - 0.02, gone: q.it19 + 0.52 };
 });
 /** How the sheet hangs: it turns its empty back to us; then its left cord snaps, it swings down on the right one, slips off and sails down in an arc */
 function sheetPose(t) {

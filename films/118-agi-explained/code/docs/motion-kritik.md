@@ -1007,3 +1007,395 @@ Kein Muss-Punkt offen. Was bleibt:
 - Die Treppenhalle bleibt hell (Helligkeit 123, Ziel 79 bis 90), das ist als Lösungsstation gewollt.
 - Zeichenzeit in 1080p über 250 ms je Bild: Menschenmenge 678 bis 682 s (0,8 bis 1,1 s) und 708 bis 712 s (0,4 bis 2 s), Flug durch das Fenster 702 s, Fahrt ins Archiv 724,5 bis 725,5 s. Die Mengen waren vorher genauso langsam; das kostet nur Renderzeit.
 - 762,6 s: Die Lichtwelle läuft in drei Bildern über das Bild. `pops.py` meldet sie, es ist kein Sprung.
+
+## Hook · Runde 1 · Note 7,5
+
+Geprüft: 0:00 bis 0:42,9, Zeilen H.01 bis H.14. Grundlage: Vorschau `/tmp/f118/ganz/s0.mp4`, 3 Bögen, 2 Blätter Übergangsstreifen, 2 Blätter Zeilen, 3 Blätter Sprünge, dazu 28 Einzelbilder und 7 eigene Streifen
+an Zweifelsstellen. Werkzeuge: `pruefen.py` 15 Sprünge, davon **sechs echt** (6,77 · 24,23 · 25,07 · 27,83 · 37,97 · 38,87), keine Blitze, kein harter Schnitt. Bewegung 0,63 (#123: 0,8 bis 1,8), p90 3,47 (4 bis 8),
+**Stillstand 9,95 %** (0,3 bis 2,7), Helligkeit 73,7 (79 bis 90).
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 7,5 |
+| Eigene Motive (vor den Referenzbildern benotet) | 8 |
+| Bewegung und Kamera | 7 |
+| Übergänge | 7 |
+| Abwechslung | 8 |
+| **Gesamt** | **7,5** |
+
+Es trägt: eine klare Geschichte in zwölf Bildern, die man ohne Ton versteht. Riesiges Blatt, fünf Minuten, die Fremde mit zwei Leitungen, dieselben drei Blasen noch einmal in Cyan, der Finger wandert von dir zur
+Scheibe, HUMAN klebt auf der falschen Seite. Dazu starke Verwandlungen (Uhr wird Tisch, Lehnen werden Kästchen, Kasten wird Fenster, Lichtfleck wird Blatt).
+Es hält von der 8 ab: Ausgerechnet die ersten drei Sekunden stehen fast still (nur die Titelwörter hellen sich auf), der Titel ist im allerersten Bild grau, und die Haken sind schon da, bevor es eine Maschine gibt.
+Danach stehen mehrere Bilder als einzelnes Ding im leeren Dunkel (H.02, H.05 bis H.09, H.13), sechs Dinge springen in einem Einzelbild, und zwischen 24 und 27 s fährt dieselbe Hand viermal durchs Bild.
+Schwächer gezeichnet als die Referenz: das Telefon vor schwarzem Grund (dort hätte derselbe Zeichner Küche, Lampenlicht und etwas Dunkles vorn), die lila Zeigehand ohne klares Licht und die braune, flache Liste in H.12.
+
+### Motiv-Abgleich
+Alle Bilder eigen, kein Treffer. Knapp daneben und in Ordnung: Blatt als goldenes Tor vor Nachtblau mit kleiner Figur (Leitbild #123 ist eine Tür in einer Wand; bei uns freier Himmel, Kästchen, Falz, Scheibe dahinter.
+Darum nie Wand, Türrahmen oder Lichtspalt daneben zeichnen) · zwei Leitungen (#113 Dosentelefone) · Tisch bei Nacht (#123 Morgenküche von der Seite).
+
+### Die fünf schwächsten Szenen
+
+**1. H.01, das erste Bild · 0:00 bis 0:03,2**
+Was stört: Drei Sekunden lang ändert sich fast nichts (mittlere Bildänderung 0,3 bis 0,5), der Titel ist in Bild 0 grau und wird Wort für Wort erst hell. Die drei Haken stehen schon da, die Scheibe kommt erst bei 3,4 s
+und färbt sie nur um. Damit fehlt genau die Geschichte: Eine Maschine setzt Haken für Haken. Links und rechts vom Blatt leerer Himmel, vorn nichts.
+Stattdessen: Bild 0 ist das fertige Plakat, Titel voll lesbar, Licht auf dem Boden, dein Mantel bewegt sich im Wind. Auf „Artificial“, „general“, „intelligence“ fällt je ein Haken in einem Zug ins Kästchen, cyan glühend,
+von niemandem gesetzt. Erst auf „machine“ geht dahinter auf, wer das war. Der vierte Kasten bleibt leer. Hügel am Horizont und etwas Dunkles ganz vorn geben Tiefe.
+
+**2. H.02, die Stoppuhr · 0:06,4 bis 0:09,1**
+Was stört: Überschrift, Zeilen und Haken verblassen in 0,15 s, dann schließt sich eine Kreisblende, deren harter Rand als dunkler Bogen im helleren Himmel steht (7,0 bis 7,1). Der Schatten springt bei 6,77 in einem Bild
+von zwei Beinen auf ein Trapez. Danach hängt eine Uhr 1,7 s vor leerem Himmel, nur der Zeiger läuft.
+Stattdessen: Das Blatt bleibt der Ort. Der leere Kasten löst sich, wird rund, wächst zur Uhr und nimmt das Gold des Blatts mit; Licht und Schatten laufen stetig mit. Auf „five minutes“ füllen sich fünf Teile des Rings,
+dann springt der Zeiger mit sichtbarem Ruck an, der Schein schlägt mit jeder Sekunde.
+
+**3. H.05 und H.06, dein Chat · 0:17,2 bis 0:22,5**
+Was stört: fünf Sekunden Telefon vor schwarzem Grund, der Tisch verschwindet im Dunkel, zwischen den Blasen steht das Bild (18,0 · 19,5 · 20,7 bis 21,4). Bei „What do you have that it doesn't?“ bleibt ein zwei Pixel breiter Strich
+im weißen Feld übrig, die Antwort auf die Frage übersieht man.
+Stattdessen: Es bleibt dein Küchentisch: warmes Lampenlicht auf dem Holz, Tasse mit Dampf und angeschnittene Dinge in der Unschärfe, der Schein des Telefons auf den Fingern. Auf „What do you have“ wird alles ruhig und nur
+dein Cursor blinkt, groß genug und warm, als letzter Rest von dir.
+
+**4. H.07 bis H.09, die Wahl · 0:23,7 bis 0:26,8**
+Was stört: 0:00 liegt auf der schrumpfenden hellen Scheibe und ist unlesbar (23,7). Die Cyan-Scheibe steht bei 24,23 in einem Bild fertig im Ring. Bei 25,07 wird die ganze rechte Hälfte in einem Bild hell. Die Hand kommt, wandert, geht
+(25,8), kommt 0,2 s später mit dem Schild wieder und geht nochmal: vier Fahrten in 2,5 s. Der Finger liegt mitten auf dem Wort HUMAN.
+Stattdessen: eine einzige Geste. Der Finger zögert über dir, wandert, drückt, das Licht läuft vom Finger aus über die Scheibe. Das Schild hängt noch von vorhin an seiner Schnur und kommt von oben herunter, die Hand geht nur einmal
+weg, HUMAN ist sofort frei zu lesen. Dann wird dein Licht schwach.
+
+**5. H.12, die endlose Liste · 0:34,9 bis 0:36,8**
+Was stört: Vier Kästchen fliegen durch die Überschrift PICKED ALMOST, die Zahl ist nur 1,0 s vollständig zu lesen. Danach eine flache Folie: Kästchen, Balken, in Braun abgedunkelt.
+Stattdessen: Die Zahl steht, bis das Papier sie von unten überdeckt. Die Liste ist Papier an einem Ort: es hängt in die Tiefe, die Zeilen werden nach unten kleiner und dunkler, der leere Kasten fällt mit seinem eigenen Licht
+voraus und beleuchtet, woran er vorbeifällt.
+
+### Muss
+1. **H.01, 0,0 s:** Titel im allerersten Bild voll lesbar, kein Grau.
+2. **H.01, 0,0 bis 3,3 s:** Haken nicht vor der Maschine, sondern sichtbar gesetzt; kein Stillstand in den ersten drei Sekunden.
+3. **H.02, 6,77:** Schatten deiner Figur springt in einem Einzelbild.
+4. **H.02, 7,0 bis 7,1:** harter Kreisrand im Himmel.
+5. **H.08, 24,23:** Cyan-Scheibe erscheint in einem Einzelbild im Ring.
+6. **H.08, 25,07:** rechte Bildhälfte wird in einem Einzelbild hell (351 Felder).
+7. **H.09, 25,7 bis 26,8:** Hand weg, wieder da, wieder weg; Finger auf dem Wort HUMAN.
+8. **H.09, 27,83:** Lampe und Telefon gehen in einem Einzelbild aus.
+9. **H.13 > H.14, 37,97:** Kasten wird in einem Einzelbild 7 % größer.
+10. **H.14, 38,87:** Die Sonne im Fenster verschwindet in einem Einzelbild.
+11. **H.04, 14,6 bis 16,1:** HUMAN? kommt angeschnitten herein, pendelt weit und ist keine Sekunde ruhig zu lesen, dann fährt schon die Kamera.
+12. **H.11, 33,9 bis 34,9:** Die Aussage steht nur 1,0 s vollständig, die Quelle PNAS, 2026 ebenso kurz und klein.
+
+### Kann
+- **H.02 > H.03, 9,15 bis 9,36:** Die Wischkante läuft quer durch 4:57. Uhr und Tischplatte sind dieselbe Scheibe, die Kante dürfte sie nicht zerschneiden.
+- **H.09 > H.10, 28,1 bis 28,4:** rund 0,35 s fast schwarz, während der Tisch aufkippt.
+- **H.07, 23,7:** Ziffern nicht auf der schrumpfenden Scheibe.
+- **H.03:** Zwischen 9,2 und 12,2 s vier große Fahrten (Wischer, Landung, hinein, hinaus). Die Landung auf dem Tisch hat nur 0,4 s Ruhe.
+- **H.08:** Zeigehand mit klarer heller und dunkler Seite: warm von deiner Lampe, kalt von der Scheibe.
+- **H.04, H.11:** Fingerkuppen am Telefon als einzelne Raupen; ruhiger und kürzer.
+- **H.11, 30,7 bis 31,5:** Vor dem Aufgang der Scheibe steht das Bild.
+- **H.12:** Balken wirken verwischt statt schnell.
+- **H.14:** Die Hand verdeckt den Ring fast ganz, und sie fällt in 0,3 s aus dem Bild. Der Ring soll sich sichtbar vom Haken heben, was daran hängt, bleibt angeschnitten.
+- **H.14 > 1.01:** nach dem Schließen der Sprossen 0,5 s nur ein leeres Blatt an der Wand, Staub und Sekundenzeiger dürfen weiterlaufen.
+
+### Bleibt so
+Reihenfolge und Zeiten aller Bilder · Blatt, Falz, Figur, Schatten auf uns zu · Scheibe hinter dem Blatt · Uhr wird Tischplatte · die Fremde mit Amber- und Cyan-Leitung und dem zweigeteilten Telefon · „my back“, das sich krümmt, und
+das weggewischte „the“ · dieselben drei Blasen in Cyan · Finger, der erst über dir zögert · du allein unter der Lampe mit dem leeren Stuhl · deine Nachricht, die von Telefon zu Telefon springt · Lehnen, die sich füllen, die dritte
+nur fast, die vierte bernstein · Lehnen werden Kästchen · Kasten wird Fenster · Flur mit 8:47, goldenem Keil vor neun und Lichtfleck · Lichtfleck wird Blatt.
+
+### Satz für Satz
+| Zeile | Satz | was das Bild ohne Ton sagt | Urteil |
+|---|---|---|---|
+| H.01 | Artificial general intelligence arrives the day a machine can do everything your mind can do. | Riesige Liste EVERYTHING YOUR MIND CAN DO, fast alles abgehakt, dahinter geht eine Maschine auf | stark, aber die ersten 3 s stehen, und die Haken sind schon da |
+| H.02 | You have five minutes to prove it isn't today. | 5:00, die Zeit läuft gegen dich | klar, leer drumherum |
+| H.03 | You're at your kitchen table, texting with a stranger. | Du am runden Tisch, eine Nachricht geht hinaus | gut |
+| H.04 | The stranger is also texting with a machine, and has to pick the human. | Jemand chattet mit dir und mit einer Maschine, HUMAN? | sehr gut, Schild zu unruhig |
+| H.05 | You tell a joke, you complain about your back, you leave in a typo on purpose. | Witz, krummer Rücken, absichtlicher Tippfehler | sehr gut, Umgebung fehlt |
+| H.06 | What do you have that it doesn't? | Dasselbe kommt von der Maschine | sehr gut, der Rest von dir ist zu klein |
+| H.07 | Time's up. | 0:00 | gut |
+| H.08 | The stranger picks the machine. | Finger wandert von dir zur Scheibe | sehr gut, zwei Sprünge |
+| H.09 | You were the human, and you lost. | HUMAN klebt auf der Scheibe, dein Licht geht aus | sehr gut, zu viele Handfahrten |
+| H.10 | Don't take it personally. | Du allein am Tisch, leerer Stuhl | gut |
+| H.11 | People have really played this game, and the best machine got picked almost three times out of four. | Vier Leute, drei wählen Cyan, Zahl mit Quelle | gut, Zahl zu kurz |
+| H.12 | There must be something it still can't do. | Lauter Haken, ein leerer Kasten fällt heraus | Idee gut, Bild flach |
+| H.13 | There is. | Der eine Kasten leuchtet | gut |
+| H.14 | You did it this morning, before nine, without even noticing. | Morgen, kurz vor neun, eine Hand nimmt etwas vom Haken | gut, Hand ungelenk |
+
+### Selbst ausgebessert
+Nur `scenes/s0.mjs` und in `docs/pictures.tsv` die 14 Zeilen H.xx. Reihenfolge, Zeiten, Texte und alles unter „Bleibt so“ sind gleich. Geprüft: Einzelbilder und Streifen jeder Stelle selbst angesehen, dazu die Werkzeuge
+am Ende dieses Abschnitts.
+
+**Pflichtaufgabe (drei Teile neu gezeichnet, eigener Code)**
+- Licht hinter dem Blatt, deine Figur und ihr Schatten: H.01, 0:00 bis 0:03,4 (neu: Lichtstrahlen seitlich am Blatt und auf dem Boden, Mantel im Wind, langer weicher Schatten).
+- Beine unter dem Sitz: H.10 und H.11, 0:28,2 bis 0:35,0 (neu: Hosen mit Umschlag, Turnschuhe, jede Person sitzt anders, deine Füße gekreuzt).
+- Leerer Stuhl in Dreiviertelansicht: H.10, 0:28,2 bis 0:30,2 (neu: Lehne mit senkrechten Sprossen, Sitzkissen mit Knopf, Querstreben, eigener Schatten).
+- Nachweis: `zeilen26-kurz.txt` ergibt **0**.
+
+**Muss**
+1. H.01, 0:00: Titel ab Bild 0 voll lesbar, das erste Bild ist das fertige Plakat. Einzelbild in 1080p.
+2. H.01, 0:00,5 bis 0:03,2: Ein Cyan-Funke schreibt auf „Artificial“, „general“, „intelligence“ je einen Haken, am vierten Kasten scheitert er und fliegt hinter das Blatt, dort geht die Maschine auf. Gras, Mantel,
+   Goldstaub und Licht bewegen sich dauernd. Streifen in Zehntelsekunden.
+3. H.02, 0:06,8: Schatten läuft stetig mit. 4. H.02, 0:06,5 bis 0:07,3: kein Kreisrand mehr, das Blatt läuft selbst zur Uhr zusammen, fünf Ringteile füllen sich.
+5. H.08, 0:24,2: Scheibe geht weich auf. 6. H.08, 0:25,1: Das Licht läuft von der Fingerspitze aus, kein Einzelbild mehr, das hell wird.
+7. H.08 und H.09, 0:24,3 bis 0:27,5: Die Hand kommt und geht nur einmal; HUMAN kommt an seiner Schnur von oben und ist frei zu lesen. 8. H.09, 0:27,8: Lampe und Telefon gehen weich aus.
+9. H.13 zu H.14, 0:38,0: Kasten wächst ohne Sprung zum Fenster. 10. H.14, 0:38,9: Sonne bleibt.
+11. H.04, 0:14,4 bis 0:16,1: HUMAN? wird ganz ins Bild gelassen (ab 0:14,6) und hängt ab 0:15,7 waagrecht, erst dann fährt die Kamera los.
+12. H.11, 0:32,4 bis 0:35,2: Zahl vollständig von 0:33,9 bis 0:35,1, Quelle ab 0:32,6; das Papier deckt sie von unten zu, nichts fliegt mehr hindurch.
+
+**Schwächste Szenen**
+- H.05 und H.06, 0:16,5 bis 0:22,8: dein warmer Küchentisch statt Schwarz, Tasse und Lampe unscharf am Rand, Schein auf den Fingern; bei der Frage geht das Lampenlicht zurück und dein Cursor blinkt groß und warm allein.
+- H.07, 0:22,8 bis 0:24,0: 0:00 steht ruhig auf dem Zifferblatt und bleibt im leeren Ring lesbar.
+- H.12, 0:35,0 bis 0:36,9: Die Liste ist ein hängendes Blatt, das im Bogen in die Nacht läuft, tieferes Gold, Welle mit Licht und Schatten; der leere Kasten löst sich und fällt daran entlang.
+
+**Kann und Beiwerk**
+- H.03, 0:09,2 bis 0:11,5: Küche von oben mit rundem Teppich, Mondfenster auf den Dielen und leerem Stuhl; die Wischkante zerschneidet 4:57 nicht mehr.
+- H.04 und H.07 bis H.09: Dunst zwischen Tisch und Scheibe, bernstein und cyan beleuchtet, Blasen laufen in beide Richtungen.
+- H.10, 0:28,1 bis 0:30,0: Küche von der Seite mit Fenster, Mond, Pflanze, Teppich, Dampf; kein fast schwarzer Moment mehr.
+- H.11, 0:30,3 bis 0:32,0: Strahlen und glimmender Staub kündigen die Maschine an, bevor sie aufgeht; danach gleichmäßige, langsame Drift bis 0:35.
+- H.13, 0:37,4 bis 0:38,2: Schein läuft weich aus, Staub statt gepunktetem Kreis.
+- H.14, 0:38,3 bis 0:42,9: Daumen und Zeigefinger nehmen den Ring sichtbar vom Haken, Schatten der Hand an der Wand, Flur rechts dunkler. Übergabe an 1.01 (`open71`) unverändert, 0:42 bis 0:44 als Streifen geprüft.
+- Speicher: Vorgemalte Tafeln behalten nur noch ihre Bildpunkte. Mit den neuen Lichtern hätte ein Prozess sonst 5,7 GB gebraucht, jetzt 2,5 GB wie vor der Runde.
+
+**Messwerte** (`nachher.mp4`, 0 bis 44 s, gemessen wie vorher)
+| | vorher | nachher | Ziel |
+|---|---|---|---|
+| Bewegung, Mittel | 0,63 | **0,80** | 0,8 bis 1,8 |
+| Bewegung, obere zehn Prozent | 3,47 | **3,70** | 4 bis 8 |
+| Stillstand | 9,95 % | **1,14 %** | unter 2,7 % |
+| Helligkeit | 73,7 | **90,7** | 79 bis 90 |
+| Harte Schnitte, Blitze | 0 | **0** | 0 |
+| Sprünge | 15, davon 6 echt | **11, alle gewollt** | |
+
+Die elf gemeldeten Sprünge: drei Sekundenschläge (7,80 · 8,40 · 8,97), drei Nachrichten (17,07 · 18,20 · 19,03), drei Schläge deines Cursors (21,53 · 21,97 · 22,57), die Ziffer 0:00 (23,33) und einer in Station 1 (43,97).
+`pruefen.mjs` 0 bis 15, 15 bis 30, 30 bis 44: jedes Mal „Alles in Ordnung“. Malzeit in 1080p im Mittel 258 ms (vorher 254), teuer sind nur die Fahrten in den Tisch hinein und hinaus und Bilder, in denen eine Tafel zum ersten Mal gemalt wird.
+
+### Noch offen
+Kein Muss-Punkt offen.
+- Bewegung, obere zehn Prozent: 3,70 statt 4. Mehr ginge nur mit schnelleren Fahrten, und Jakob fand den Hook eher „minimal zu schnell“. Absichtlich so gelassen.
+- Helligkeit 0,7 über dem Zielbereich; Flur im ersten Tageslicht und Lampentisch sind bewusst hell.
+- Malzeit im Mittel 8 ms über 250 ms.
+- H.14 zu 1.01, 0:42,5 bis 0:43,6: Das leere Blatt liegt rund eine Sekunde ruhig. Das ist die Übergabe an Station 1, sie sollte gleich bleiben.
+- `docs/shots.md` ist noch der alte Text: `python3 tools/shots118.py .` schreibt sie aus `pictures.tsv` neu.
+
+- Für den Ton (Zeiten in s, falls die Geräusche schon gesetzt sind): Haken schreiben 0,54 · 1,15 · 1,71, Fehlversuche 2,35 bis 2,85, Funke fliegt weg 2,85 bis 3,17 · Sekundenschläge 7,79 · 8,37 · 8,96 · Schild HUMAN? fällt ein
+  14,36 bis 14,82 · 0:00 bei 23,31 · Finger drückt 25,06 · HUMAN landet 26,44 · Lampe geht wieder an 28,1 bis 29,0 · Haken in der Liste 35,3 bis 35,5, Kasten löst sich 35,37 und fällt bis 37,3 · Licht im Kasten 37,54 ·
+  Ring gegriffen 41,04, vom Haken 41,1 bis 41,4.
+- Bausatz (nicht meine Datei): `plate()` in `lib/f118_kit/core.mjs` behält zu jeder vorgemalten Tafel alle Striche, das kostet Gigabytes und kann bei mehreren Prozessen den Render abbrechen. `flat()` in `scenes/s0.mjs` zeigt die
+  Lösung: malen, nur die Bildpunkte kopieren, Malfläche mit `reset()` leeren.
+
+## Station 2 · Runde 2 · Note 8,4
+
+Geprüft: 3:14,2 bis 5:39,3 (194,2 bis 339,3 s), Zeilen 2.01 bis 2.38. Grundlage: frische Vorschau, zehn Bögen, fünf Bögen Übergänge, Einzelbilder an acht Stellen. Kein Code, keine frühere Kritik.
+Werkzeuge: `pruefen.py` zehn Sprünge gemeldet, alle angesehen: wandernde Schattenkanten des Klotzes (3:23, 3:24, 3:25), Tag-und-Nacht-Streifen (4:33, 4:35), Lichtwelle über die Dächer (4:46), Blattkante (5:00). Keiner ist ein Fehler.
+Ein harter Schnitt (Clip), Bewegung 1,47 im Mittel und 6,45 oben, Stillstand 2,0 %, Helligkeit 80: alles im Zielbereich von #123.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 8,5 |
+| Eigene Motive | 9 |
+| Bewegung und Kamera | 8 |
+| Übergänge | 8,5 |
+| Abwechslung | 9 |
+| **Gesamt** | **8,4** |
+
+Was trägt: Jede Zeile hat ihren eigenen Ort und ist ohne Ton zu verstehen. Der neue Stern über der schlafenden Stadt (2.22) und die abgewischten Haken im Wischwasser (2.38) hängen neben den besten Bildern des Kanals.
+Was die Station von der 9 trennt: ein schwach gezeichneter Körper in 2.13 und drei Sekunden in 2.17 bis 2.19, in denen sich sehr viel auf einmal ändert.
+
+### Motiv-Abgleich
+Alle Bilder eigen.
+
+### Die schwächsten Szenen
+**1. 2.13 Du drehst dich im Schlaf um · 245,7 bis 247,0 s**
+Was stört: Nach dem Umdrehen liegt im Bett eine gelbe Wolke. Kein Rücken, keine Schulter, der Arm endet als kleiner Zipfel, und auf dem Hinterkopf sitzt ein orangefarbener Fleck Haut wie ein Ohr an der falschen Stelle.
+Stattdessen: Du liegst mit dem Rücken zu uns. Man sieht eine Schulter und einen ruhigen Rücken, der in die Decke läuft, die Decke ist bis zur Schulter hochgezogen, der Kopf von hinten ist nur Haar mit einem Ohr.
+
+**2. 2.17 bis 2.19 Preisschild, Wand, Zahl · 267,8 bis 270,8 s**
+Was stört: Schild dreht sich, Wand geht auf, Schnur reißt, Schild fällt, die 17 leuchtet auf. Fünf Ereignisse in drei Sekunden. Es bleibt lesbar, weil alles an einem Ort passiert.
+Stattdessen: dieselbe Folge, aber das Schild hängt 0,2 s länger still, bevor es fällt.
+
+**3. 2.23 Der Stern wird zum Knopf · 291,1 bis 291,5 s**
+Was stört: Der Lichtkreis füllt für drei Zehntel fast das ganze Bild als weiße Fläche.
+Stattdessen: Rand und Schatten des Knopfs sind schon zu sehen, solange er noch groß ist.
+
+### Muss
+- 2.13: der umgedrehte Körper und der Hinterkopf (245,7 bis 247,0 s).
+
+### Kann
+- 2.18: Schild einen Hauch länger stehen lassen.
+- 2.23: Knopfrand früher zeigen.
+
+### Bleibt so
+2.01 weiße Leere bekommt Fugen · 2.06 und 2.07 Stadion mit Glühbirnen, die halbe Birne, in der du dich spiegelst · 2.09 und 2.25 Zaun OURS mit den Monaten · 2.12 das Netz wird deine Decke · 2.14 Perlenschnur zum Stern ·
+2.16 Bücherturm von oben · 2.19 bis 2.21 die Wand aus Codezeilen mit Tag und Nacht unter den Füßen · **2.22** · 2.26 Blick über die Blattkante · 2.28 das Blatt von der Kante gesehen · 2.34 bis 2.36 Frage, Abgrund, Leiter · 2.37 · **2.38**
+
+### Bild und Satz
+Keine Zeile, deren Bild den Satz verfehlt.
+
+### Selbst ausgebessert
+| Zeile | was | Zeitbereich | geprüft mit |
+|---|---|---|---|
+| 2.13 (Muss) | Du liegst nach dem Umdrehen mit dem Rücken zu uns: Die Decke ist bis zur Schulter hochgezogen, die Schulter ist ein Hügel darin, heraus schauen nur Kapuze, Haare und ein Ohr. Keine gelbe Wolke und kein Hautfleck mehr | 245,7 bis 246,8 s | Standbilder, Vorschau, pops.py, pruefen.mjs |
+| 2.18 | Das Preisschild hängt 0,14 s länger still, bevor die Schnur reißt | 269,2 bis 270,0 s | Vorschau, pops.py, pruefen.mjs |
+
+Nahtbilder 2.01 und 2.38 vor und nach dem Umbau gleich, Byte für Byte.
+
+### Noch offen
+- Kein Muss.
+- Kann: 2.23 Rand des Knopfs schon bei 291,1 s andeuten (liegt genau auf der Naht zweier Einstellungen, deshalb gelassen) · 2.10, 2.15, 2.25 und 2.34 auf 2.35 brauchen lange zum Rechnen, sichtbar ist davon nichts
+
+Motion-Kritik ✓ – frei zum Render
+
+## Station 4 · Runde 2 · Note 8,1
+
+Geprüft: 8:45,2 bis 11:05,7 (525,2 bis 665,7 s), Zeilen 4.01 bis 4.38. Grundlage: frische Vorschau, zehn Bögen, drei Bögen Übergänge, dichte Streifen und große Einzelbilder. Kein Code, keine frühere Kritik.
+Werkzeuge: `pruefen.py` keine Sprünge, keine Blitze. Bewegung 0,90 im Mittel und 4,61 oben, Stillstand 1,2 %, Helligkeit 92: im Zielbereich.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 8 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 8 |
+| Übergänge | 7,5 |
+| Abwechslung | 8,5 |
+| **Gesamt** | **8,1** |
+
+Was trägt: Zahlen werden Orte. Vierzig beschlagene Scheiben, fünf Schatten auf dem Boden, Tische, die von oben eine Strichliste sind, eine Etage als Tablett. Das Boot führt in einem Zug vom Spiel bis in den Flur des Krankenhauses.
+Was die Station von der 8,5 trennt: Sieben von neun Übergängen sind derselbe Trick. Das neue Bild steht in einer Form (Blatt, Sonne, Glas, Lichtfeld, Kugel, Brandloch, Lampenkreis), und die Form wächst. Jeder einzelne ist begründet, zusammen merkt man es.
+
+### Motiv-Abgleich
+Alle Bilder eigen.
+
+### Die schwächsten Szenen
+**1. 4.15 Fünf Schatten · 574,9 bis 577,9 s**
+Was stört: die starrste Aufteilung der Station. Das Gestell klemmt klein am oberen Rand, die fünf Schatten liegen genau symmetrisch, darunter ein leeres dunkles Viertel.
+Stattdessen: derselbe Gedanke, näher und tiefer: Die Schatten laufen auf uns zu bis an den unteren Bildrand, das Glas oben ist größer und angeschnitten.
+
+**2. 4.09 zu 4.10 Das Licht geht aus · 554,2 bis 554,9 s**
+Was stört: Die Sonne auf der Liste verlischt in zwei Zehnteln und kommt eine halbe Sekunde später von oben zurück. Das wirkt wie ein Flackern, nicht wie eine wandernde Kante.
+Stattdessen: Die Lichtkante zieht sich sichtbar nach oben zurück, bis über die erste Zeile, und wandert dann Zeile für Zeile herunter.
+
+**3. 4.27 Ein Stift für eine ganze Etage · 610,9 bis 616,0 s**
+Was stört: gut fünf Sekunden fast dasselbe Bild. Papier fliegt, sonst passiert nichts Neues. Auf „sign“ und „a whole floor used to write“ gehört je ein Beat.
+Stattdessen: Auf „sign“ setzt der Stift seinen Zug, auf „a whole floor“ gehen hinten die Lampen über den leeren Händen an, oder der nächste Bogen landet unter dem Stift.
+
+**4. 4.23 Dein Name daneben · 601,2 bis 602,9 s**
+Was stört: Der Finger steht rechts neben SUBSCRIBE und ritzt etwas Winziges. „Put your name next to ours“ erkennt man nicht.
+Stattdessen: Unter deinem Finger beginnt eine Linie wie die unsere, mit einem kleinen Kreuz davor.
+
+**5. 4.03 Der Kopf von hinten · 531 bis 537 s**
+Was stört: Dein Hinterkopf ist eine glatte Kugel mit senkrechten Linien und wirkt wie ein Helm. Derselbe Kopf steht in 4.13 und 4.27 groß im Bild.
+Stattdessen: Haar mit unregelmäßigem Ansatz im Nacken, etwas Licht nur auf der Seite des Bildschirms.
+
+### Muss
+- 4.09 zu 4.10: Lichtkante zieht sich zurück, statt auszugehen (554,2 bis 554,9 s).
+
+### Kann
+- 4.15: näher und tiefer.
+- 4.27: ein zweiter Beat auf „a whole floor“.
+- 4.23: Linie für deinen Namen.
+- 4.03, 4.13, 4.27: Haaransatz, falls es in den eigenen Dateien geht.
+- Einer der sieben Formübergänge als Kamerafahrt. 4.37 zu 4.38 bleibt, der Lampenkreis ist der beste davon.
+
+### Bleibt so
+4.01 und 4.02 Sonne wird Münze · 4.05 bis 4.08 Kästchen und Quote im Beschlag, vierzig Scheiben · 4.11 Pausenbrot als Grenze · 4.12 NEXT YEAR und NEVER · 4.13 und 4.14 geschliffenes Glas mit dem Sprung · 4.16 bis 4.18 · 4.19 der Flur ·
+4.20 bis 4.22 nasser Beton · 4.24 bis 4.26 Strichfigur durch alle Stufen · **4.28 Tische als Strichliste** · 4.30 und 4.31 die Etage als Tablett · 4.32 bis 4.36 vom Joystick bis zur brennenden Urkunde · 4.37 Monster und Mantel · **4.38**
+
+### Bild und Satz
+- 4.23 zeigt „subscribe“, aber nicht „put your name next to ours“. Alle anderen Zeilen tragen.
+
+### Blick über alle drei Stationen
+- **Form, aus der das nächste Bild wächst:** 4.04, 4.08, 4.18, 4.19, 4.31, 4.36, 4.37 in Station 4, dazu 6.02, 6.06, 6.14 und 6.24 in Station 6 und 2.22 in Station 2. Über den ganzen Film fällt es auf, innerhalb von Station 2 und 6 nicht. Keine weiteren davon bauen.
+- **Du von hinten vor etwas Großem:** 2.20, 2.27, 4.03, 4.13, 6.07, 6.15, 6.47. Das ist das Leitbild und darf wiederkommen; 4.03 und 4.13 liegen nah beieinander, der Blickwinkel ist aber verschieden.
+- **Tafel mit Haken und Fragen:** 2.30 bis 2.38 und 6.30, 6.31. Gewollt, es ist derselbe Ort, die Farbwelt ist eine andere (Kreidelicht gegen Feuer).
+- **Kreis im Flur:** 4.38 und 6.05, 6.06. Gewollt, 6.06 antwortet auf 4.38.
+- Keine Kamerafahrt kommt zweimal hintereinander.
+
+### Selbst ausgebessert
+| Zeile | was | Zeitbereich | geprüft mit |
+|---|---|---|---|
+| 4.09 auf 4.10 (Muss) | Das Licht geht nicht mehr aus: Die Kante zieht sich Zeile um Zeile bis unter TODAY zurück und kommt dann auf „The cheap grades went first“ wieder herunter, jeder Haken leuchtet im Vorbeigehen | 553,6 bis 555,5 s | Vorschau, pops.py (0 Stellen), pruefen.mjs |
+
+Nahtbilder 4.01 und 4.38 vor und nach dem Umbau gleich, Byte für Byte.
+
+### Noch offen
+- Kein Muss.
+- Kann: 4.23 Linie für deinen Namen. Nicht gebaut: Dort ritzt dein Finger schon die Figur im Regenmantel, die in 4.24 aufsteht, eine zweite Linie würde ihr die Aufmerksamkeit nehmen · 4.15 näher und tiefer · 4.27 zweiter Schlag auf „a whole floor“ · eine der sieben Formen, aus denen das nächste Bild wächst, als Kamerafahrt
+
+Motion-Kritik ✓ – frei zum Render
+
+## Station 6 · Runde 2 · Note 8,0
+
+Geprüft: 13:52,4 bis 16:57,8 (832,4 bis 1017,8 s), Zeilen 6.01 bis 6.52. Grundlage: frische Vorschau, dreizehn Bögen, sechs Bögen Übergänge, dichte Streifen an drei Stellen. Kein Code, keine frühere Kritik.
+Werkzeuge: `pruefen.py` acht Sprünge gemeldet, alle angesehen: Wundertrommel (15:16 und 15:17, die Schlitze drehen sich), Clipgrenze (14:23), Kreidestück (14:30), Notenlinie (15:54). Keiner ist ein Fehler. `pruefen.mjs` ohne Fund.
+Bewegung 0,72 im Mittel und 3,87 oben (Ziel 0,8 bis 1,8 und 4 bis 8, wegen des ruhigen Endbilds in Ordnung), Stillstand 1,9 %, Helligkeit 100: heller als #123, weil die Station am Morgen endet.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 8 |
+| Eigene Motive | 9 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 8,5 |
+| Abwechslung | 8,5 |
+| **Gesamt** | **8,0** |
+
+Was trägt: ein durchgehender Faden vom See bis zum Kinderzimmer und ein Schluss, der das Blatt umdreht. Fragezeichen als Sterne, das Lied als Decke, die Hand der Tochter vor und hinter dem Blatt: Diese Bilder gibt es nur hier.
+Was die Station an der unteren Kante der 8 hält: Der wichtigste Moment des Films, du gehst vor deiner Tochter in die Hocke, dauert gut eine Sekunde, und das Kreidespiel in 6.11 erkennt man nicht.
+
+### Motiv-Abgleich
+Alle Bilder eigen.
+
+### Die schwächsten Szenen
+**1. 6.11 Das Kreidespiel · 867,4 bis 874,7 s**
+Was stört: Der goldene Halbkreis ist doppelt so breit wie die Kästchen und liest sich als Strohhut oder Schirm. Die Kästchen sind ein schiefes Trapez mit vier Querstrichen, eher eine Straße als ein Spiel. YEARS, das wichtigste Wort, klemmt
+im kleinsten Kasten direkt unter dem Halbkreis.
+Stattdessen: ein Hüpfspiel, das man sofort erkennt: Kästchen in einer Reihe, dazwischen ein Doppelfeld, am Ende ein Halbkreis, der genau so breit ist wie das letzte Feld und flach auf dem Asphalt liegt. Der Blick kommt etwas mehr von oben, damit die Felder das Bild füllen und YEARS frei steht.
+
+**2. 6.52 Du gehst in die Hocke · 1001,3 bis 1002,5 s**
+Was stört: drei Schritte, Drehung, Hocke, dazu eine Kamerafahrt und das Verschwinden ihrer Geschichte in 1,2 s. Danach stehen 15 s still. Der Höhepunkt ist vorbei, bevor man ihn gesehen hat.
+Stattdessen: dieselbe Bewegung in gut zwei Sekunden. Erst zwei ruhige Schritte, dann die Hocke, die Kamera folgt weich und kommt erst nach dem letzten Wort an.
+
+**3. 6.49 Kratzer im Morgenhimmel · 991,7 bis 996,0 s**
+Was stört: dünne helle Bögen, wohl Fasern aus dem Papier, hängen im Himmel und über dem Weg. Ohne Blatt sehen sie aus wie Haare auf der Linse, mitten im WOW der Station.
+Stattdessen: Die Fasern gehören nur zum Papier und verschwinden mit ihm, oder sie sind als leuchtender Staub klein und rund.
+
+**4. 6.31 Haken verschwinden und kommen wieder · 928,1 bis 931,1 s**
+Was stört: Die Haken aus 6.30 verlöschen ohne Grund, während die Fragen aufflammen, und eine Sekunde später kommen sie wieder und löschen die Fragen. Der Satz beginnt mit „he said they gave the wrong impression“, dazu passt die Schleife nicht ganz.
+Stattdessen: kein neues Bild, nur weicher: Die Haken verblassen im Licht der Fragen langsamer, damit man sieht, dass das Licht sie überstrahlt.
+
+**5. 6.44 Gelber Block am linken Rand · 974,3 bis 974,9 s**
+Was stört: Dein Mantelsaum hat gerade Kanten und sieht für eine halbe Sekunde aus wie ein Brett.
+Stattdessen: ein Saum mit Schwung und Falte, dazu ein Stiefel.
+
+### Muss
+- 6.11: Kreidespiel neu zeichnen (867,4 bis 874,7 s), YEARS frei.
+- 6.52: Gang und Hocke strecken (1001,3 bis etwa 1003,8 s).
+- 6.49: helle Fasern vor dem Himmel (991,7 bis 996,0 s).
+
+### Kann
+- 6.31: Verblassen der Haken weicher.
+- 6.44: Mantelsaum.
+- 6.12: Das Zitat steht aufrecht im Bild statt auf dem nassen Boden. Es liest sich gut, darum nur Kann.
+- Endbild: Der Kasten stößt oben fast an den Bildrand. Unten ist Platz für den Endscreen, das ist richtig so; eine Spur mehr Luft oben täte gut.
+
+### Bleibt so
+6.01 und 6.02 See und Bett · 6.03 Schneiderpuppe · 6.04 Haken als Zugvögel · 6.05 und 6.06 Flur und Kreis · 6.07 bis 6.09 Blatt mit dem winzigen Tisch · 6.13 und 6.14 Partyspiel · 6.17 bis 6.19 ein Bord für beide · 6.20 bis 6.25 ·
+6.32 bis 6.34 Himmel aus Fragezeichen · **6.35 bis 6.37 das Lied als Decke** · 6.38 und 6.39 nasse Zehen werden Tinte · 6.45 und 6.46 dieselbe Stelle im Bild · **6.47 bis 6.49 das Blatt zwischen euch** · 6.50 die Geschichte mit dem Wal
+
+### Bild und Satz
+- 6.11 zeigt „a few short years“ in den Worten, aber das Spiel selbst erkennt man nicht. Alle anderen Zeilen tragen.
+
+### Selbst ausgebessert
+| Zeile | was | Zeitbereich | geprüft mit |
+|---|---|---|---|
+| 6.11 (Muss) | Hüpfspiel neu gezeichnet: ein Feld, zwei nebeneinander, ein Feld, und der goldene Halbkreis liegt flach am Ende, genau so breit wie das letzte Feld. FEW und SHORT stehen nebeneinander, YEARS hat Platz. Augenhöhe 1,35 m statt 0,9 m, die Kamera schiebt sich auf die Sonne zu. Der Clip davor schließt sich in das Feld A, die Namenskarte steht frei | 866,9 bis 875,4 s | Standbilder, Vorschau, pops.py, pruefen.mjs |
+| 6.12 | nur mitgezogen: Er steht weiter im Bild, sein Spiegelbild darunter, der Satz unverändert | 874,2 bis 877,8 s | Standbilder, pruefen.mjs |
+| 6.16 | CHECKED IT? hält Abstand zum Zettelrand | 890,5 bis 892,5 s | Standbild |
+| 6.25 (offen aus Runde 1) | SUBSCRIBE steht jetzt von 914,4 bis 915,4 s frei, eine ganze Sekunde | 914,1 bis 916,2 s | Vorschau, pruefen.mjs |
+| 6.44 | Mantelsaum mit Falten, Naht und Schwung statt gerader Kante | 974,2 bis 976 s | Standbilder, pruefen.mjs |
+| 6.49 (Muss) | statt heller Fasern kleine runde Lichtpunkte, die nach gut zwei Sekunden vergehen | 991,8 bis 995,5 s | Standbilder, pruefen.mjs |
+| 6.52 (Muss) | zwei Sekunden ruhiger Gang, der letzte Schritt geht schon in die Hocke, gelandet bei 1003,7 s. Kamera kommt mit an, ihre Geschichte sinkt erst, während du gehst. Endbild steht ab da 14 Sekunden | 1001,1 bis 1003,7 s | Vorschau, pops.py (0 Stellen), pruefen.mjs |
+
+Nahtbilder 6.01 vor und nach dem Umbau gleich, Byte für Byte.
+
+### Noch offen
+- Kein Muss.
+- Kann: 6.31 Haken noch weicher vergehen lassen (928,1 bis 929,2 s) · 6.12 Satz perspektivisch auf den Boden legen (bewusst aufrecht, weil lesbar) · COMFORT A CHILD bekommt weiter keinen Haken (Entscheidung aus Runde 1)
+- `docs/pictures.tsv` Zeile 6.11 ist angepasst, `docs/shots.md` noch nicht neu erzeugt (`python3 tools/shots118.py .`).
+
+Motion-Kritik ✓ – frei zum Render
