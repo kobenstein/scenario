@@ -15,7 +15,7 @@ export function dovesPlan(s) {
 /** First a crane that rises along the stem, then a long look, then quickly to the railing */
 export function dovesCamera(t, p) {
   const key = (list) => glide(t, [p.start - 0.3, p.tower + 0.16, p.off + 0.1, p.how - 0.1, p.end + 0.8].map((time, i) => [time, list[i]]));
-  const horizon = key([690, 612, 620, 640, 640]);
+  const horizon = key([611, 612, 620, 640, 640]); // it begins on the horizon of the meadow in s4_relay.mjs
   return Object.assign(eye({ at: [key([-13, -11, -7, 0.4, 0.7]), key([3, 43, 47.6, 45.7, 45.5]), key([-118, -103, -94, -31.8, -30.8])], f: 1700, cx: key([700, 700, 740, 925, 935]), cy: horizon }), { horizon });
 }
 
