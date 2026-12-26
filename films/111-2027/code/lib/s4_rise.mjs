@@ -85,20 +85,24 @@ const bed = (word) => art(`flower bed ${word}`, BED.wide * BED.k, BED.deep * BED
     const facing = (0.42 * dx - 0.91 * dz) / (Math.hypot(dx, dz) || 1); // 1 = this side of the box looks at the sun
     drops[Math.round(clamp(1.25 + 1.75 * facing + 1.4 * (chance - 0.5), 0, 4))].push([x, z, 0.12 + 0.07 * lie, Math.atan2(dz, dx) + 2 * (lie - 0.5)]);
   }
-  const dots = (tone, list) => {
-    c.fillStyle = tone;
-    c.beginPath();
-    for (const [x, z, r] of list) { c.moveTo((x + r) * k, z * k); c.arc(x * k, z * k, r * k, 0, 7); }
-    c.fill();
+  /** Many small shapes of one colour on the canvas q. In portions, because one path with thousands of them takes a minute. The portions overlap, so the colour has to be opaque. */
+  const scatter = (q, tone, list, shape) => {
+    q.fillStyle = tone;
+    for (let from = 0; from < list.length; from += 200) {
+      q.beginPath();
+      for (const one of list.slice(from, from + 200)) shape(q, ...one);
+      q.fill();
+    }
   };
-  dots(rgba('#231a55', 0.76), shadow);
-  dots('#3a2152', earth);
-  drops.forEach((list, tone) => {
-    c.fillStyle = GREEN[tone];
-    c.beginPath();
-    for (const [x, z, long, turn] of list) { c.moveTo(x * k + Math.cos(turn) * long * 0.5 * k, z * k + Math.sin(turn) * long * 0.5 * k); c.ellipse(x * k, z * k, long * 0.5 * k, long * 0.24 * k, turn, 0, 7); }
-    c.fill();
-  });
+  const dot = (q, x, z, r) => { q.moveTo((x + r) * k, z * k); q.arc(x * k, z * k, r * k, 0, 7); };
+  const young = (q, x, z, long, turn) => { q.moveTo(x * k + Math.cos(turn) * long * 0.5 * k, z * k + Math.sin(turn) * long * 0.5 * k); q.ellipse(x * k, z * k, long * 0.5 * k, long * 0.24 * k, turn, 0, 7); };
+  const [dark, darkCtx] = canvas(Math.ceil(wide * k), Math.ceil(deep * k)); // the shadow has a canvas of its own: opaque there, and here all of it lets the lawn through
+  scatter(darkCtx, '#231a55', shadow, dot);
+  c.globalAlpha = 0.76;
+  c.drawImage(dark, 0, 0);
+  c.globalAlpha = 1;
+  scatter(c, '#3a2152', earth, dot);
+  drops.forEach((list, tone) => scatter(c, GREEN[tone], list, young));
 });
 /** One blossom from above: five petals and a warm middle. kind = its colour, turn = how it is turned */
 const PETALS = [['#ffffff', '#cdbff0'], ['#fff5d2', '#e6b9b4'], ['#ffd669', '#e58a3a'], ['#ffc096', '#d8686a']];
