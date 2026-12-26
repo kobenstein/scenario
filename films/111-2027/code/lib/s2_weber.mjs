@@ -547,21 +547,26 @@ function atTheWindow(ctx, t, p) {
   });
 }
 
-/** 2.14 */
-export function glassPicture(ctx, t, s) {
-  const p = weberPlan(s);
+/** The window at night with him in the glass, without the wall and without himself before it */
+function windowPane(ctx, t, p) {
   night(ctx, 1);
   const { x0, y0, x1, y1 } = PANE;
   clipped(ctx, (c) => c.rect(x0, y0, x1 - x0, y1 - y0), (c) => {
     inTheGlass(c, t, p, 1);
     onTheGlass(c, t, 1);
   });
+}
+
+/** 2.14 */
+export function glassPicture(ctx, t, s) {
+  const p = weberPlan(s);
+  windowPane(ctx, t, p);
   wallAround(ctx);
   atTheWindow(ctx, t, p);
 }
 
 const MIDDLE = { x: (PANE.x0 + PANE.x1) / 2, y: (PANE.y0 + PANE.y1) / 2, w: PANE.x1 - PANE.x0, h: PANE.y1 - PANE.y0 };
-/** 2.13 → 2.14: we go up to the finder that has gone dark, and its black glass is a window at night */
+/** 2.13 → 2.14: we go up to the finder that has gone dark, and its black glass is a window at night. He comes out of the dark: first a dark shape before the glass, then there is light on him */
 export const screenIsTheWindow = {
   k: 'fn',
   lead: 0.55,
@@ -569,7 +574,8 @@ export const screenIsTheWindow = {
   fn(ctx, u, before, after, t, s) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    const from = finderOnScreen(leaving(t, weberPlan(s)));
+    const p = weberPlan(s);
+    const from = finderOnScreen(leaving(t, p));
     const share = smooth(0, 0.94, u);
     const grow = (a, b) => Math.exp(mix(Math.log(a), Math.log(b), share));
     const now = { w: grow(from.w, MIDDLE.w), h: grow(from.h, MIDDLE.h) };
@@ -580,17 +586,26 @@ export const screenIsTheWindow = {
     const here = { x: now.x, y: now.y, r: now.w / 2 };
     const pane = (c) => c.rect(now.x - now.w / 2, now.y - now.h / 2, now.w, now.h);
     const full = (c) => c.rect(-60, -60, W + 120, H + 120);
-    const him = (a) => { // he stands before the window, so its edges never cut him
+    const him = () => { // he stands before the window, so its edges never cut him
+      const lit = smooth(0.4, 0.68, u);
+      if (lit >= 1) return through(ctx, seen, here, (c) => atTheWindow(c, t, p));
+      const [picture, c] = memo('he before the window', () => canvas(W, H)); // as one picture, so that nobody can look through him
+      c.reset();
+      through(c, seen, here, (q) => atTheWindow(q, t, p));
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.globalCompositeOperation = 'source-atop';
+      c.fillStyle = rgba('#120c42', 1 - lit);
+      c.fillRect(0, 0, W, H);
       ctx.save();
-      ctx.globalAlpha *= a;
-      through(ctx, seen, here, (c) => atTheWindow(c, t, weberPlan(s)));
-      ctx.restore();
+      ctx.globalAlpha *= smooth(0.26, 0.5, u);
+      ctx.drawImage(picture, 0, 0);
+      return ctx.restore();
     };
     const black = smooth(0, 0.12, u); // the glass of the finder gets quite dark, then there is something behind it
     if (u < 0.6) {
       through(ctx, { x: from.x, y: from.y, r: from.w / 2 }, here, before);
       form(ctx, full, rgba('#120c42', smooth(0.06, 0.56, u)));
-      if (black >= 1) clipped(ctx, pane, (c) => through(c, seen, here, after));
+      if (black >= 1) clipped(ctx, pane, (c) => through(c, seen, here, (q) => windowPane(q, t, p)));
     } else {
       through(ctx, seen, here, after);
       form(ctx, (c) => {
@@ -604,7 +619,7 @@ export const screenIsTheWindow = {
       }, rgba('#120c42', 1 - smooth(0.62, 0.99, u)));
     }
     form(ctx, pane, rgba('#0c1042', black * (1 - smooth(0.2, 0.86, u))));
-    if (u > 0.3) him(u < 0.6 ? smooth(0.3, 0.6, u) : 1);
+    if (u > 0.26) him();
     return undefined;
   },
 };

@@ -51,13 +51,17 @@ export function onAmpoule([right, down], x, y, h, turn = 0) {
   return [x + k * (right * Math.cos(turn) - down * Math.sin(turn)), y + k * (right * Math.sin(turn) + down * Math.cos(turn))];
 }
 
+/** Where the surface of the fluid is: up = "up" of the world in the measures of the glass, height = how far the surface lies from the middle in that direction */
+function levelOf(turn, full) {
+  const reach = mix(0.59, 0.24, Math.abs(Math.sin(turn)) ** 0.7); // from its middle to the end the fluid would reach if it were full
+  return { up: [-Math.sin(turn), -Math.cos(turn)], height: mix(-reach, mix(0.205, 0.17, Math.abs(Math.sin(turn))), full) };
+}
+
 /** The fluid: its surface stays level however the glass is turned. full 0..1 */
 function fluid(c, t, turn, full, glow) {
   if (full <= 0) return;
-  const up = [-Math.sin(turn), -Math.cos(turn)]; // "up" of the world, in the measures of the glass
+  const { up, height } = levelOf(turn, full);
   const along = [-up[1], up[0]];
-  const reach = mix(0.59, 0.24, Math.abs(Math.sin(turn)) ** 0.7); // from its middle to the end the fluid would reach if it were full
-  const height = mix(-reach, mix(0.205, 0.17, Math.abs(Math.sin(turn))), full);
   const at = (s, rise) => [0, 0.0].map((_, i) => up[i] * (height + rise) + along[i] * s);
   const wave = (s) => 0.012 * Math.sin(t * 2.1 + s * 5) + 0.05 * s * Math.sin(t * 1.3);
   const surface = Array.from({ length: 15 }, (_, i) => { const s = -0.7 + i * 0.1; return at(s, wave(s)); });
@@ -76,11 +80,12 @@ function fluid(c, t, turn, full, glow) {
   }
 }
 
-/** The paper label. spin = how far the glass is turned around its own axis (radians) · words = [made for, one, person], each 0..1. A word that would be smaller than 26 px on the screen is a bar */
-function label(c, words, spin, glow) {
+/** The paper label. spin = how far the glass is turned around its own axis (radians) · words = [made for, one, person], each 0..1. A word that would be smaller than 26 px on the screen is a bar · laid 0..1 = how much of the paper already lies on the glass, from the left */
+function label(c, words, spin, glow, laid) {
   const cos = Math.cos(spin);
-  if (cos <= 0.05) return;
-  const [left, right] = [spin > 0 ? -0.245 * cos : -0.245, spin < 0 ? 0.245 * cos : 0.245];
+  if (cos <= 0.05 || laid <= 0) return;
+  const left = spin > 0 ? -0.245 * cos : -0.245;
+  const right = mix(left, spin < 0 ? 0.245 * cos : 0.245, laid);
   const [top, foot] = AMPOULE.label;
   const bend = 0.012; // the paper goes round the glass
   const paper = (q) => {
@@ -134,10 +139,11 @@ function cap(c, dim, tones) {
  * The ampoule. x, y = its middle on the screen · h = height in px, cap included · t = film time (the fluid moves, bubbles rise)
  * turn = how far it leans (radians, the fluid stays level) · spin = turned around its own axis (0 = the label looks at us)
  * glow 0..1 = how much it shines, shine = how much of that reaches the air around it · full 0..1 = how much is in it
- * label = false leaves the paper off, a function(c) draws another one in the measures of the glass · words = [made for, one, person], each 0..1 = what already stands on it
+ * clear 0..1 = how far one looks through the glass where nothing is in it: 1 for an empty one before something dark (0 = the glass itself is full of light)
+ * label = false leaves the paper off, a function(c) draws another one in the measures of the glass · laid 0..1 = how much of the paper already lies on the glass, from the left · words = [made for, one, person], each 0..1 = what already stands on it
  * cap = the colours of the cap, see ROSE
  */
-export function ampoule(ctx, x, y, h, t, { turn = 0, spin = 0, glow = 1, shine = 1, full = 1, label: paper = true, words = [1, 1, 1], cap: tones = VIOLET } = {}) {
+export function ampoule(ctx, x, y, h, t, { turn = 0, spin = 0, glow = 1, shine = 1, full = 1, clear = 0, label: paper = true, laid = 1, words = [1, 1, 1], cap: tones = VIOLET } = {}) {
   const k = h / AMPOULE.high;
   const breath = 0.9 + 0.1 * Math.sin(t * 2.6);
   if (glow * shine > 0) {
@@ -145,12 +151,22 @@ export function ampoule(ctx, x, y, h, t, { turn = 0, spin = 0, glow = 1, shine =
     halo(ctx, x, y, 1.3 * k, '#ffb350', 0.62 * glow * shine * breath, { grain: 0 });
   }
   scaled(ctx, x, y, k, (c) => {
+    c.save();
+    if (clear > 0) { // of the wall only the bright edge, so that what stands behind the glass shows through it
+      c.beginPath();
+      glass()(c);
+      glass(-0.013)(c);
+      c.clip('evenodd');
+    }
     form(c, glass(), mixHex('#a7a4dc', '#fffdf2', glow), sh(0.26, 0, 0.2, 0, mixHex('#4a4790', '#ffd98a', glow), 0.8)); // the wall of the glass, a bright edge all around
-    form(c, glass(-0.013), mixHex('#4d477c', '#fff0c4', glow), sh(0.26, 0, 0.12, 0, mixHex('#2c2a66', '#e2b46a', glow), 0.7), sh(-0.26, 0, -0.17, 0, mixHex('#8a86d0', '#ffffff', glow), 0.6),
+    c.restore();
+    const { up, height } = levelOf(turn, full);
+    form(c, glass(-0.013), rgba(mixHex('#4d477c', '#fff0c4', glow), 1 - 0.78 * clear), sh(0.26, 0, 0.12, 0, mixHex('#2c2a66', '#e2b46a', glow), 0.7), sh(-0.26, 0, -0.17, 0, mixHex('#8a86d0', '#ffffff', glow), 0.6 * (1 - 0.5 * clear)),
+      clear > 0 && sh(up[0] * height, up[1] * height, up[0] * (height + 0.62), up[1] * (height + 0.62), P.amber, 0.7 * clear * Math.min(1, 2 * glow), 1.5), // the light of the fluid goes up in the empty glass
       (q) => fluid(q, t, turn, full, glow));
     form(c, (q) => q.roundRect(0.2, -0.12, 0.013, 0.6, 0.006), rgba('#fff4d0', 0.35 + 0.3 * glow)); // light that comes through on the far side
     if (typeof paper === 'function') paper(c);
-    else if (paper) label(c, words, spin, glow);
+    else if (paper) label(c, words, spin, glow, laid);
     form(c, (q) => q.roundRect(-0.21, -0.145, 0.028, 0.66, 0.014), rgba('#ffffff', 0.9)); // gleam on the glass
     form(c, (q) => q.ellipse(-0.105, -0.262, 0.05, 0.013, -0.62, 0, 7), rgba('#ffffff', 0.85)); // and on its shoulder
     cap(c, 0.55 * (1 - glow), tones);

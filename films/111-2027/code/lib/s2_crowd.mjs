@@ -6,7 +6,7 @@ import { ampoule } from './ampoule.mjs';
 import { eye, outline } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { PATIENT, skinPlan, SPOT } from './s2_skin.mjs';
-import { along, flowing, lengthOf, partOf, tape, wound } from './s2_tape.mjs';
+import { along, flowing, lengthOf, meeting, partOf, tape, wound } from './s2_tape.mjs';
 
 const TURN = 2 * Math.PI;
 const DARK = '#0b0c36';
@@ -26,7 +26,7 @@ export function crowdPlan(s) {
 // ── the tape ──
 const BOTTLE = { x: 1090, y: 566, h: 800 }; // the ampoule when we stand close to it
 const WIND = { r: 214, rise: 208, y: 880, wide: 104, squash: 0.17 };
-const [ON, UNTIL] = [0.25, 2.5]; // the tape touches the glass in front, and leaves it on the left after this many turns
+const [ON, UNTIL] = [0.25, 2.25]; // the tape touches the glass in front, and two turns later it leaves it in front
 const STEP = 66; // px from letter to letter
 const LONG = 2100; // px of tape
 const at = (turn) => [BOTTLE.x - WIND.r * Math.cos(turn * TURN), WIND.y - turn * WIND.rise + WIND.r * WIND.squash * Math.sin(turn * TURN)];
@@ -35,12 +35,19 @@ const WAY = flowing([[SPOT[0] - APART + 4, SPOT[1]], [SPOT[0] - APART + 300, SPO
 const FIRST = lengthOf(WAY);
 const ROUND = (UNTIL - ON) * TURN * WIND.r;
 const TOP = at(UNTIL);
-const OFF = flowing([TOP, [TOP[0] + 130, TOP[1] - 10], [TOP[0] + 400, TOP[1] - 96], [TOP[0] + 800, TOP[1] - 320], [TOP[0] + 1300, TOP[1] - 500]], 40);
+const OFF = flowing([TOP, [TOP[0] + 190, TOP[1] - 30], [TOP[0] + 480, TOP[1] - 132], [TOP[0] + 880, TOP[1] - 350], [TOP[0] + 1400, TOP[1] - 560]], 60);
 const LAST = lengthOf(OFF);
 /** How far the head of the tape has come, px along its way. Its end follows LONG px behind */
 function headAt(t, p) {
   const first = lin(p.out, p.reach, t);
   return FIRST * (0.55 * first + 0.45 * s2(first)) + (ROUND + LAST + LONG) * lin(p.reach, p.gone + 0.3, t);
+}
+
+/** 0..1: how much of the label lies on the glass. The head of the tape goes over that place in its second round and leaves the paper behind it, from the left to the right */
+function laidAt(t, p) {
+  const turn = ON + (headAt(t, p) - FIRST) / (TURN * WIND.r);
+  if (turn <= 1) return 0;
+  return turn >= 1.5 ? 1 : lin(-0.8, 0.8, -Math.cos(turn * TURN));
 }
 
 /** The tape in the measures of this picture while we stand close to the ampoule. part 'back' = behind the glass, 'front' = everything else */
@@ -50,13 +57,15 @@ function recipe(ctx, t, p, part = 'front') {
   if (until <= 0 || from >= FIRST + ROUND + LAST) return;
   const look = { pitch: STEP, shift: until - 8 * STEP, count: 260 };
   const turn = (s) => clamp(ON + (s - FIRST) / (TURN * WIND.r), ON, UNTIL);
-  const over = FIRST + ROUND;
-  if (part === 'back' && until > over && from < over + LAST) tape(ctx, along(partOf(OFF, Math.max(0, from - over), Math.min(LAST, until - over)), WIND.wide, { start: Math.max(over, from), light: (u) => -0.3 + 0.3 * Math.sin(u * 7) }), look);
   for (const run of wound(BOTTLE.x, WIND.y, WIND.r, { ...WIND, from: turn(from), until: turn(until), start: FIRST - ON * TURN * WIND.r, part })) tape(ctx, run, look);
   if (part === 'back') return;
   const end = Math.min(until, FIRST);
   const free = partOf(WAY, from, end);
-  if (free.length > 1) tape(ctx, along(free, (u) => WIND.wide * mix(0.66, 1, clamp((from + u * (end - from)) / 260)), { start: from, light: (u) => 0.3 * Math.sin((from + u * (end - from)) / 230) }), look);
+  if (free.length > 1) tape(ctx, meeting(along(free, (u) => WIND.wide * mix(0.66, 1, clamp((from + u * (end - from)) / 260)), { start: from, light: (u) => 0.3 * Math.sin((from + u * (end - from) - FIRST) / 230) }), FIRST), look);
+  const over = FIRST + ROUND; // from here on it has left the glass
+  const [low, high] = [Math.max(0, from - over), Math.min(LAST, until - over)];
+  const away = high > low ? partOf(OFF, low, high) : [];
+  if (away.length > 1) tape(ctx, meeting(along(away, WIND.wide, { start: over + low, light: (u) => -0.42 * Math.sin((low + u * (high - low)) / 210) }), over), look);
 }
 
 // ── the crowd ──
@@ -257,8 +266,8 @@ export function crowdPicture(ctx, t, s, { dark = 0, lamp: withLamp = true } = {}
   halo(ctx, lamp.x, lamp.foot, 0.8 * lamp.h, '#e8805a', 0.8 * full, { flat: 0.2 });
   halo(ctx, lamp.x, lamp.y, 1.05 * lamp.h, '#e8805a', 0.4 * full * awake);
   close(() => recipe(ctx, t, p, 'back'));
-  const paper = (i) => lin(p.top - 0.42 + 0.1 * i, p.top - 0.2 + 0.1 * i, t); // the label is there when the tape has gone over it
-  ampoule(ctx, lamp.x, lamp.y, lamp.h, t, { glow: mix(0.25, 1, full), shine: 0.75 * full, full: 0.04 + 0.96 * full, label: paper(0) > 0, words: [paper(0), paper(1), paper(2)] });
+  const printed = (i) => lin(p.top - 0.42 + 0.1 * i, p.top - 0.2 + 0.1 * i, t);
+  ampoule(ctx, lamp.x, lamp.y, lamp.h, t, { glow: full, shine: 0.75 * full, full: 0.04 + 0.96 * full, clear: 1 - smooth(0.15, 0.95, full), laid: laidAt(t, p), words: [printed(0), printed(1), printed(2)] });
   close(() => recipe(ctx, t, p, 'front'));
   if (dark < 0.5) { // the words are gone before the camera pushes them out of the picture
     ctx.save();

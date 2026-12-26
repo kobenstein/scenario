@@ -98,6 +98,47 @@ export function wound(x, y, r, { from = 0, until = 3, rise = 190, wide = 110, sq
   return runs;
 }
 
+/** Lighter and darker where the tape bends. A piece that runs from one side to the other gets it as one gradient, so that no stripes can be seen. Any other piece gets it in small steps */
+function bends(ctx, rows, bright, shade) {
+  const [first, last] = [rows[0], rows.at(-1)];
+  const [x0, x1] = [first.here[0], last.here[0]];
+  const way = Math.sign(x1 - x0);
+  const level = Math.abs(x1 - x0) > 2 && rows.every(({ here, squeeze }, i) => {
+    if (!i) return true;
+    const [dx, dy] = [way * (here[0] - rows[i - 1].here[0]), Math.abs(here[1] - rows[i - 1].here[1])];
+    return squeeze === undefined ? dx >= 1.2 * dy : dx >= 0;
+  });
+  if (level) {
+    if (rows.every(({ light }) => Math.abs(light) < 0.02)) return;
+    const across = ctx.createLinearGradient(x0, 0, x1, 0);
+    for (const { here, light } of rows) across.addColorStop(clamp((here[0] - x0) / (x1 - x0)), rgba(light > 0 ? bright : shade, Math.min(1, Math.abs(light))));
+    ctx.fillStyle = across;
+    ctx.beginPath();
+    trace(ctx, [...rows.map((row) => row.a), ...rows.toReversed().map((row) => row.b)]);
+    ctx.fill();
+    return;
+  }
+  for (let i = 1; i < rows.length; i++) {
+    const light = (rows[i - 1].light + rows[i].light) / 2;
+    if (Math.abs(light) < 0.04) continue;
+    ctx.fillStyle = rgba(light > 0 ? bright : shade, Math.round(Math.min(1, Math.abs(light)) * 24) / 24);
+    ctx.beginPath();
+    trace(ctx, [rows[i - 1].a, rows[i].a, rows[i].b, rows[i - 1].b]);
+    ctx.fill();
+  }
+}
+
+/** Where the free tape touches something it winds round, its edges stand upright as those of the winding do. So the two meet without a gap. s = the distance along the tape where they meet, over = px on which it turns that way */
+export function meeting(rows, s, over = 200) {
+  return rows.map((row) => {
+    const share = clamp(1 - Math.abs(row.s - s) / over);
+    if (share <= 0) return row;
+    const middle = [(row.a[0] + row.b[0]) / 2, (row.a[1] + row.b[1]) / 2];
+    const half = Math.hypot(row.a[0] - row.b[0], row.a[1] - row.b[1]) / 2;
+    return { ...row, a: [mix(row.a[0], middle[0], share), mix(row.a[1], middle[1] - half, share)], b: [mix(row.b[0], middle[0], share), mix(row.b[1], middle[1] + half, share)] };
+  });
+}
+
 /**
  * Draws the tape. rows = [{ a: [x, y] upper edge, b: [x, y] lower edge, light: −1 … 1 (how bright it is there), face: true = the printed side, s = distance along the tape }, …], from left to right where it has to be read
  * pitch = distance of two letters in px (default 0.62 of its width), shift = distance of letter 0 · lit(i, s) 0..1 = how much letter i already stands there
@@ -111,16 +152,11 @@ export function tape(ctx, rows, { pitch = null, shift = 0, lit = () => 1, size =
   for (let i = 1; i <= all.length; i++) { // the paper: one piece for every run of the same side
     if (i < all.length && all[i].face === all[start].face) continue;
     const run = all.slice(start, Math.min(all.length, i + 1));
-    if (run.length > 1) form(ctx, [...run.map((row) => row.a), ...run.toReversed().map((row) => row.b)], all[start].face ? face : reverse);
+    if (run.length > 1) {
+      form(ctx, [...run.map((row) => row.a), ...run.toReversed().map((row) => row.b)], all[start].face ? face : reverse);
+      bends(ctx, run, bright, shade);
+    }
     start = i;
-  }
-  for (let i = 1; i < all.length; i++) { // lighter and darker where it bends
-    const light = (all[i - 1].light + all[i].light) / 2;
-    if (Math.abs(light) < 0.04) continue;
-    ctx.fillStyle = rgba(light > 0 ? bright : shade, Math.round(Math.min(1, Math.abs(light)) * 24) / 24);
-    ctx.beginPath();
-    trace(ctx, [all[i - 1].a, all[i].a, all[i].b, all[i - 1].b]);
-    ctx.fill();
   }
   const step = pitch ?? 0.62 * Math.max(...all.map(({ a, b }) => Math.hypot(a[0] - b[0], a[1] - b[1])));
   const first = Math.ceil((all[0].s - shift) / step - 0.5);
