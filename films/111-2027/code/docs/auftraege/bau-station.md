@@ -51,3 +51,6 @@ Ein frischer Kritiker benotet danach sieben Dinge von 1 bis 10: zeigt das Bild d
 
 ## Abgabe
 Letzte Nachricht, höchstens 60 Zeilen, und wortgleich als `/tmp/claude-0/sN/bericht.txt`: Dateien, Pfad der Vorschau der ganzen Station, Messwerte, bekannte Schwächen, was in `lib/` oder in den Bausatz gehört, neue starke Bilder für die Motivliste, jede Abweichung von shots.md und MOTION.md mit dem neuen Wortlaut. Keine Selbstbenotung.
+
+## Zwischenstand für die Checkliste
+Lino sieht nur die Checkliste, solange gebaut wird. Nach jedem Sichern (alle 10 bis 18 Zeilen) bringst du sie auf den Stand: `bash /tmp/claude-0/liste.sh s5 "12 von 37 Bildern stehen"` gibt die ganze Liste aus, und genau diesen Text gibst du unverändert an das Werkzeug `mcp__hearthbot__update_progress_checklist` (vorher einmal mit ToolSearch laden: `select:mcp__hearthbot__update_progress_checklist`). Am Ende mit `"alle 37 Bilder stehen, letzte Prüfung"` und nach der Abgabe mit `fertig`. Das ist die einzige Nachricht nach außen, kein anderes Werkzeug dieser Art. Gibt es das Werkzeug bei dir nicht, lass es weg.
