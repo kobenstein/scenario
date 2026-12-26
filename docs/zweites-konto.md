@@ -41,3 +41,16 @@ Die geplanten Aufgaben laufen nur in Konto A. In Konto B nicht noch einmal anleg
 4. `films/111-2027/code/docs/STAND.md` lesen. Dort stehen die Reihenfolge, die bekannten Schwächen, das Einrichten (Bilder der Clips schneiden, Vorschauen rendern) und die Angaben für den Upload. Danach `BAUBRIEF.md` und `MOTION.md` im selben Ordner, die fertigen Aufträge für Agenten liegen in `auftraege/`.
    Der Bausatz ist auf diesem Branch erweitert. Der Film braucht diese Fassung. Auf main kommt sie als eigener Pull Request.
 5. Für Upload und Studio-Schritte gilt der Skill `good-takeoff-upload`. Vor dem Einplanen den freien Termin frisch über die YouTube-API prüfen, weil auch Konto A einplant.
+
+## Übergabe Film #110 „The 30 Biggest AI Breakthroughs of 2026“
+
+**Stand:** Text, Stimme, Clips, Musik, Untertitel und Bildliste fertig (21:16). Vom Bild stehen 41 von 287 Bildern (0:00 bis 0:57 und 11:58 bis 14:17), noch ohne Kritik. Es fehlen der Rest der Animation, Geräusche, Render und Upload, geschätzt 35 Stunden.
+
+**In Konto A erledigt:** Die Modell-Sperre ist frei und der Nachweis eingecheckt, auch ohne das Sitzungsprotokoll von Konto A geprüft. Das Material liegt im privaten Repo, die Einrichtung ist in einer frischen Kopie ausprobiert. `films/belegung/110.json` wird erst `frei`, wenn Jakob in Konto B startet.
+
+**Dann in Konto B:**
+1. In `films/belegung/110.json` Konto B eintragen und mergen. Der ganze Film liegt auf main, ein zweiter Branch muss nicht dazugeholt werden.
+2. `films/110-ai-breakthroughs-2026/code/docs/STAND.md` lesen. Dort stehen die Befehle zum Einrichten, die Reihenfolge, der Zeitplan und die bekannten Schwächen. Danach `BAUBRIEF.md` und `MOTION.md` im selben Ordner.
+3. Material nach `/tmp/f110/v4` auspacken, wie es `STAND.md` zeigt. Die README im privaten Repo nennt noch einen anderen Ordner, den die Skripte nicht kennen.
+4. Die Modell-Sperre beim ersten Lauf mit `--anfang` aufrufen, weil die Sitzung in Konto B jünger ist als der Nachweis.
+5. Upload und Termin wie bei #111, Schritt 5. Nicht am Tag direkt neben #118 einplanen, beide Filme erzählen von Riemann und der Lång-Studie.
