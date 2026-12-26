@@ -13,7 +13,7 @@ def fix(s):
     for a, b in NUM: s = re.sub(r'\b' + a + r'\b', b, s, flags=re.I)
     return s
 MAX = 34   # one line at the large size (~72 px on 1080p), Jakob 2026-10-21
-FN = set('a an the to of and or that in on for was is it its by with as at from than but if we our'.split())
+FN = set('a an the to of and or that in on for was is it its by with as at from than but if we our my your his her their no not are were very more one two who back'.split())   # Film 123: + my … back (a cue must not end on a word that belongs to the next one: "a back | door")
 def length(ws): return len(fix(' '.join(x['w'] for x in ws)))
 def split(ws):
     if length(ws) <= MAX or len(ws) < 2: return [ws]

@@ -84,23 +84,20 @@ function settle(sheet) {
 }
 
 // ───────── lettering ─────────
-// Instrument Serif lies in the repo. Inter is taken from the machine (Debian/Ubuntu package fonts-inter), because the labels need its true weights;
-// the Inter file in the repo knows the regular weight only. If a face is missing the film stops here: the library would quietly take another one,
-// and a whole render in the wrong lettering is easily overlooked.
+// Both faces lie in the repo, so every machine draws the same letters. Inter are five true cuts of Inter 4.0 (Debian package fonts-inter), reduced to Latin letters, figures and marks;
+// the licence stands next to them. If a face is missing the film stops here: the library would quietly take another one, and a whole render in the wrong lettering is easily overlooked.
 const SERIF_FILES = { 'Instrument Serif': 'InstrumentSerif.woff2', 'Instrument Serif Italic': 'InstrumentSerif-400-italic.woff2' };
-const SANS_WEIGHTS = [400, 500, 600, 700, 800];
+const SANS_CUTS = { 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold' };
 
 function loadLettering() {
-  const inRepo = 'stil/tests/shared/fonts', repo = resolve(import.meta.dirname, '../../..');
-  const places = [process.env.F123FONTS, process.env.F63FONTS, join(repo, inRepo), join('/home/user/scenario', inRepo)].filter(Boolean);
-  const folder = places.find((place) => Object.values(SERIF_FILES).every((file) => existsSync(join(place, file))));
-  if (!folder) throw new Error(`engine: Instrument Serif not found. Looked in ${places.join(' · ')}. Point F123FONTS to the folder with ${SERIF_FILES['Instrument Serif']}.`);
-  for (const [family, file] of Object.entries(SERIF_FILES)) {
-    if (!GlobalFonts.registerFromPath(join(folder, file), family)) throw new Error(`engine: ${join(folder, file)} is not a readable font.`);
-  }
-  const upright = GlobalFonts.families.find((face) => face.family === 'Inter')?.styles.filter((cut) => cut.style === 'normal') ?? [];
-  const missing = SANS_WEIGHTS.filter((weight) => !upright.some((cut) => cut.weight === weight));
-  if (missing.length) throw new Error(`engine: Inter ${missing.join(', ')} is not installed on this machine. Run: apt-get install fonts-inter`);
+  const register = (file, family) => {
+    if (!existsSync(file) || !GlobalFonts.registerFromPath(file, family)) throw new Error(`engine: ${file} is missing or not a readable font.`);
+  };
+  for (const [family, file] of Object.entries(SERIF_FILES)) register(resolve(import.meta.dirname, '../../../stil/tests/shared/fonts', file), family);
+  for (const cut of Object.values(SANS_CUTS)) register(join(import.meta.dirname, 'fonts', `Inter-${cut}.woff2`), 'Inter');
+  const known = GlobalFonts.families.find(({ family }) => family === 'Inter')?.styles ?? [];
+  const missing = Object.keys(SANS_CUTS).filter((weight) => !known.some((cut) => cut.style === 'normal' && cut.weight === Number(weight)));
+  if (missing.length) throw new Error(`engine: Inter ${missing.join(', ')} did not arrive.`);
 }
 loadLettering();
 

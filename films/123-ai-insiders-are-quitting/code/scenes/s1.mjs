@@ -14,7 +14,7 @@ export default (T, R) => {
   const BADLINE = 'hm… what if i just', TX = (i) => (i === 9 ? BADLINE : bigText(i)), T2 = w1.end + .04;
   const feed1 = (t) => bk(lin(w1.tr + .10, w1.tr + .44, t), 1.1), LOOPX = 34 + 56, LW = script(BADLINE).w * BIG.xh;
   // the camera: as in H.17, then the paper moves up by one line, then closer to the idea. F2 = the framing in which the page becomes a wall
-  const F2 = (() => { const s = 2.16, X = BIG.left + LW + LOOPX, Y = PAGE.first + 9 * BIG.pitch; return { s, x: 1556 - X * s, y: 430 - Y * s }; })();
+  const F2 = (() => { const s = 2.16, X = BIG.left + LW + LOOPX, Y = PAGE.first + 9 * BIG.pitch; return { s, x: 1632 - X * s, y: 430 - Y * s }; })();
   const cam1 = (t) => { const c = pg.cam(t), z = { ...c, y: c.y - feed1(t) * BIG.pitch * c.s }; return t < w1.bad - .40 ? z : zoomTo(z, F2, q4(lin(w1.bad - .40, T2, t))); };
   const u8 = (t) => lin(w1.goo + .42, w1.still + .10, t), u9 = (t) => lin(w1.tr + .46, w1.bad + .04, t);
   const web1 = (ctx, t, o = {}) => { const C = cam1(t); pg.page(ctx, t, { ...C, text: TX, lines: (i) => (i < 8 ? 1 : i === 8 ? u8(t) : i === 9 ? u9(t) : 0), bright: (i) => (i === 8 ? s2(lin(w1.goo + .4, w1.goo + .5, t)) * (1 - s2(lin(w1.tr, w1.tr + .5, t))) : i === 9 ? 1 : i === 7 ? 1 - s2(lin(a1 - .1, a1 + .7, t)) : 0), loop: { i: 9, u: s2(lin(w1.idea - .10, w1.end - .06, t)), n: 210 }, ...o }); };

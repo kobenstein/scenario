@@ -2482,3 +2482,91 @@ Gemessen am neuen Bild: kein Untertitel unter 2 zu 1 (vorher 24 von 28). Einer f
 - 19:07.0 · 10.07 → 10.08: Die linke Hand ist ein Bild lang halb durchsichtig. Im Lauf nicht zu sehen.
 
 Nach der Reparatur: kein Muss offen.
+
+## Teil 1, Runde 4
+
+Frischer Blick kurz vor dem Endrender: 1:13.6 bis 2:46.5, Vorschau 960 × 540 mit den endgültigen Untertiteln und dem endgültigen Ton.
+
+| Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | **Gesamt** |
+|---|---|---|---|---|---|---|
+| 9 | 9 | 9 | 8,5 | 9 | 9 | **9** |
+
+Festgelegt, bevor ich Runde 3 gelesen habe. Bewegung habe ich an Bildfolgen und Messwerten beurteilt. Den Ton konnte ich nur messen, nicht hören (−14,3 LUFS, Spitze −1,4 dBTP).
+
+### Muss-Prüfung aus Runde 3
+
+- Muss 1, Untertitel nicht lesbar: behoben an allen fünf Stellen. Der schwächste Untertitel hat 4,4 zu 1 (1:15.7), im Mittel sind es 10 zu 1.
+- Kann, orange Jacke von oben (2:43.6): behoben, sie liest sich als Jacke.
+
+### Muss
+
+- Keiner. 20 gemeldete Sprünge einzeln angesehen, alle harmlos (Tippen, Blinken, Kamerafahrt). Kein doppeltes Bild, kein Stillstand.
+
+### Kann
+
+- 1:17.5 bis 1:18.2 · 1.01: Die Kamera fährt so nah heran, dass das h von „hm… what if i just“ am linken Bildrand abgeschnitten ist. Den Zielpunkt der Fahrt weiter nach links legen.
+- 1:18.7 bis 1:21.3 · 1.02: Der Untertitel trennt „back“ und „door“. „It considered hiding a back door“ und „in a piece of software,“ passen beide in eine Zeile.
+- 1:46.4 bis 1:48.8 · 1.07: Der Untertitel liegt auf der Handschrift im Telefon. Er ist lesbar, der Grund ist dort aber unruhig.
+- 1:13.6, 1:27.1, 1:33.0 · 1.01, 1.03, 1.04: Auf hellem Papier sieht man den Fußschatten als graues Band. Ein längerer Verlauf nach oben sähe mehr nach Licht aus.
+
+### Urteil
+
+Teil 1 darf so in den Endrender: Fast jeder Satz hat ein Bild, das man auch ohne Ton sofort versteht, und die Übergänge sind durchgehend eigene Ideen.
+
+## Teil 3, Runde 4
+
+Frischer Blick kurz vor dem Endrender: 4:37.3 bis 6:42.4, gleicher Weg.
+
+| Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | **Gesamt** |
+|---|---|---|---|---|---|---|
+| 9 | 8,5 | 9 | 8,5 | 9 | 8,5 | **8,5** |
+
+Festgelegt, bevor ich Runde 3 gelesen habe. Ton auch hier nur gemessen (−14,1 LUFS, Spitze −1,4 dBTP).
+
+### Muss-Prüfung aus Runde 3
+
+- Muss 1, Untertitel nicht lesbar: behoben an allen sechs Stellen. Der schwächste Untertitel dort hat 4,7 zu 1 (5:38.1), im ganzen Teil sind es im Mittel 12 zu 1.
+- Kann, Schild OPENAI angeschnitten (4:48.9): behoben, es öffnet sich erst im Bild.
+
+### Muss
+
+- Keiner. 15 gemeldete Sprünge einzeln angesehen, alle harmlos. Kein doppeltes Bild. Die Rechnungen (510 und 48) stimmen, die Zitate passen zur Stimme.
+
+### Kann
+
+- 5:19.1 bis 5:22.2 · 3.11: Die Brille ist auf dem Blatt fast doppelt so breit wie sein Kopf und wächst schon in der Hand. Etwa zwei Drittel der Größe reichen, der Flug durchs Glas geht auch dann.
+- 5:15.0 bis 5:17.5 · 3.10: Der Saal wird dunkel, aber der Mantel der dritten Prüferin wird heller. Er soll mit den anderen beiden abdunkeln. Das Bild steht hier auch 1,9 s fast still, eine kleine Geste von Nanda genügt.
+- 5:07.8 · 3.08: Der Zettel fliegt vier Bilder lang (0,13 s) hinter „and the next best needed“ hoch. Dort fällt der Kontrast auf 1,4 zu 1. Er könnte wie der Bleistift von oben kommen.
+- 4:41.2 bis 4:41.9 · 3.02: 47 und 15 liegen kurz übereinander, und die Figur klappt beim Drehen für etwa drei Bilder schmal zusammen.
+- 4:57 bis 5:32 · 3.06 bis 3.13: Bis auf 3.11 baut jedes Bild auf große Kreise. Jedes für sich ist gut, zusammen ist es die gleichförmigste Strecke.
+
+### Urteil
+
+Teil 3 darf so in den Endrender: Er hat ein paar kleine Zeichenfehler mehr als Teil 1, aber keinen, der den Zuschauer aus dem Film wirft.
+
+## Schlussstand vor dem Endrender (26.12.2026)
+
+| Teil | Letzte Note | Runde | Muss offen |
+|---|---|---|---|
+| Hook | 8,5 | 5 | keiner |
+| Teil 1 | 9 | 4 | keiner |
+| Teil 2 | 8 | 3 | keiner |
+| Teil 3 | 8,5 | 4 | keiner |
+| Teil 4 | 8,5 | 2 | keiner |
+| Teil 5 | 8 | 2 | keiner |
+| Teil 6 | 9 | 2 | keiner |
+| Teil 7 | 8,5 | 2 | keiner |
+| Teil 8 | 9 | 2 | keiner |
+| Teil 9 | 9 | 2 | keiner |
+| Teil 10 | 9 | 2 | keiner |
+
+Nach den letzten Runden noch behoben und an Standbildern geprüft, ohne neue Note:
+
+- 1:17.5 · 1.01: Die Kamera zielt weiter nach links, das h von „hm…“ ist ganz im Bild.
+- 1:18.7 · 1.02: Der Untertitel lässt „back door“ zusammen. Schwache Zeilenenden wie „my“, „not“ oder „very“ kommen im ganzen Film nicht mehr vor.
+- 5:15.0 · 3.10: Der Mantel der dritten Prüferin wird mit dem Saal dunkel.
+- 5:19.1 · 3.11: Die Brille auf dem Blatt ist ein Drittel kleiner, der Flug durchs Glas bleibt.
+
+Bewusst offen, alles im Lauf kaum zu sehen: 3.08 (Zettel hinter dem Untertitel, vier Bilder), 3.02 (47 und 15 kurz übereinander), der Fußschatten auf hellem Papier, die Strecke mit großen Kreisen 3.06 bis 3.13.
+
+Nähte: An 57 Stellen, an denen ein neuer Render-Prozess beginnen kann (alle 20 s), ist das Bild gleich dem eines durchlaufenden Prozesses.

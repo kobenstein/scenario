@@ -19,6 +19,7 @@
 //   · Do not fade a drawing made of several parts with globalAlpha (its inside shows through). Let it grow, or lay darkness over it; flatLook(colour) gives a one-colour silhouette.
 //   · film.mjs calls draw(ctx, t, s): wrap functions that have an optional third parameter: draw: (ctx, t) => fn(ctx, t).
 //   · personS walks without sliding when ph = distance / (STRIDE * height). Seats: y of the seat = feet − .265 × height.
+import { existsSync, readFileSync } from 'node:fs';
 import { W, H, rgba, clamp, lin, mix, canvas, prng } from '../engine.mjs';
 export { W, H, rgba, clamp, lin, mix, prng };
 
@@ -57,7 +58,11 @@ export function glide(t, keys) {
 }
 
 // ═════ 3 · GRAIN: plates, ramps, halos (all cached) ═════
-const mem = new Map(); export const memo = (k, f) => { let v = mem.get(k); if (v === undefined) { v = f(); mem.set(k, v); } return v; };
+// memo(key, f): made once, used from then on. Grain comes in the size it needs on the sheet when a thing is painted for the first time (U, see scaled). A film that is rendered in pieces would
+// give the same thing another grain in every piece, so data/grain.json says for every key how large it was in one run through the whole film (tools/grain.mjs). A key that is not in it takes U as it is.
+const SIZES = new URL('../data/grain.json', import.meta.url), grainOf = !process.env.GRAIN_LOG && existsSync(SIZES) ? JSON.parse(readFileSync(SIZES, 'utf8')) : {};
+const mem = new Map(); export const firstSizes = new Map();
+export const memo = (k, f) => { let v = mem.get(k); if (v === undefined) { const u0 = U; U = grainOf[k] ?? U; firstSizes.set(k, U); try { v = f(); } finally { U = u0; } mem.set(k, v); } return v; };
 // one whole picture laid over another at strength a (0 … 1), pixel by pixel in the size of the film. Only for a few frames: the buffer is repainted every time
 export const lay = (ctx, key, a, fn) => { if (a <= 0) return; if (a >= 1) { ctx.save(); fn(ctx); ctx.restore(); return; } const cw = ctx.canvas.width, ch = ctx.canvas.height, [c, x] = memo('lay' + key + cw, () => canvas(cw, ch)); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, cw, ch); x.setTransform(ctx.getTransform()); fn(x); x.restore(); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha *= a; ctx.drawImage(c, 0, 0); ctx.restore(); };
 // two drawings of the same thing (profile → turning figure, one pose → the next) change places over a = 0..1: B comes up behind A, then A goes. Never a gap, never a jump

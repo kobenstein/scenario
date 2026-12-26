@@ -151,20 +151,18 @@
   "transcript": "But you're on OpenAI's board. It's very important in this conversation that I'm not speaking as an OpenAI board member. But you are on OpenAI's board. That is a true fact about the world.",
   "cues": [
    "But you're on OpenAI's board.",
-   "It's very important",
-   "in this conversation that I'm not",
-   "speaking as an OpenAI",
-   "board member.",
+   "It's very important in this",
+   "conversation that I'm not speaking",
+   "as an OpenAI board member.",
    "But you are on OpenAI's board.",
    "That is a true fact",
    "about the world."
   ],
   "align": [
    "but you're on openai's board",
-   "it's very important",
-   "in this conversation that i'm not",
-   "speaking as an openai",
-   "board member",
+   "it's very important in this",
+   "conversation that i'm not speaking",
+   "as an openai board member",
    "but you are on openai's board",
    "that is a true fact",
    "about the world"
@@ -177,9 +175,8 @@
   "starts": [
    0.05,
    3.52,
-   4.16,
-   5.34,
-   6.2,
+   4.42,
+   5.58,
    6.45,
    7.72,
    8.42
