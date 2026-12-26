@@ -862,7 +862,12 @@ export const hangCam = (V) => { const k = V.p(V.x, V.y, 0)[2], z = k * 0.001; re
 /** Where a point of the page lies in space */
 export const pageAt = (u, v) => { const px = PG.x - PG.w / 2 + PG.w * u, py = PG.y - PG.h / 2 + PG.h * v; return py < EDGE ? [(px - PG.x) * 0.001, 0.0015, (EDGE - py) * 0.001] : [(px - PG.x) * 0.001, (EDGE - py) * 0.001, -0.002]; };
 const NU = 9, NV = 13;
-const CRUMPLED = Array.from({ length: (NU + 1) * (NV + 1) }, (_, n) => { const i = n % (NU + 1), j = (n / (NU + 1)) | 0, u = i / NU, v = j / NV, r = (k) => rn(n * 7 + k) - 0.5, a = (u - 0.5) * 2.3 + r(1) * 0.9; return [0.24 * Math.sin(a) + 0.09 * r(2), 0.09 + 0.13 * Math.cos(a) * (0.5 + rn(n * 3)) + 0.1 * r(3), 0.42 + (0.5 - v) * 0.26 + 0.12 * r(4)]; });
+/** The page wrapped round a ball: its middle looks at the camera of 3.08, its edges are gathered behind; every corner stands in or out a little, that makes the facets */
+const CRUMPLED = Array.from({ length: (NU + 1) * (NV + 1) }, (_, n) => {
+  const i = n % (NU + 1), j = (n / (NU + 1)) | 0, r = (k) => rn(n * 7 + k) - 0.5, dx = (i / NU - 0.5) * 0.66 + 0.022 * r(1), dy = (j / NV - 0.5) * 0.94 + 0.022 * r(2), th = Math.min(2.75, Math.hypot(dx, dy) * 5.6), ph = Math.atan2(dy, dx);
+  const R = 0.172 * (1 + 0.34 * r(3) * (0.5 + 0.5 * Math.min(1, th)) - 0.05 * Math.cos(3 * ph + 1)), [a, b, c] = [Math.sin(th) * Math.cos(ph) * 1.12, Math.sin(th) * Math.sin(ph), Math.cos(th)]; // right, down the page, towards the camera
+  return [R * a, 0.15 + R * (0.806 * c - 0.59 * b), 0.44 + R * (-0.59 * c - 0.806 * b)];
+});
 /** A triangle of a picture, moved to three points of the screen */
 function triangle(ctx, im, s, d) {
   const [[x0, y0], [x1, y1], [x2, y2]] = s, [[X0, Y0], [X1, Y1], [X2, Y2]] = d, q = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0);
@@ -877,7 +882,7 @@ function triangle(ctx, im, s, d) {
 /** The page as a net of small faces: open 0 = a crumpled ball, 1 = flat. rows = which part of the page, 0 … 1 */
 const netPoint = (open) => (i, j) => {
     const u = i / NU, v = j / NV, n = j * (NU + 1) + i, far = Math.hypot(u - 0.5, (v - 0.45) * 1.2);
-    const e = E.io(seg(open, 0.42 * far, 0.42 * far + 0.62)), a = CRUMPLED[n], b = pageAt(u, v), k = 0.05 * Math.sin(Math.PI * e) * (rn(n * 5) - 0.3);
+    const e = E.io(seg(open, 0.42 * far, 0.42 * far + 0.62)), a = CRUMPLED[n], b = pageAt(u, v), k = 0.018 * Math.sin(Math.PI * e) * (rn(n * 5) - 0.3);
     return [lerp(a[0], b[0], e), lerp(a[1], b[1], e) + k, lerp(a[2], b[2], e) - Math.abs(k), e];
 };
 /** The frame of the net on the screen: middle, lower edge, width */
@@ -905,7 +910,8 @@ export function pageNet(ctx, V, im, open, { to = 1, born = null } = {}) {
         const [p, q, r] = tri.map((k) => c[k]), ux = q[0] - p[0], uy = q[1] - p[1], uz = q[2] - p[2], vx = r[0] - p[0], vy = r[1] - p[1], vz = r[2] - p[2];
         let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz) || 1, s = nz > 0 ? -1 : 1; [nx, ny, nz] = [nx, ny, nz].map((w) => (w / l) * s);
         const sun = -0.8 * nx + 0.5 * ny - 0.2 * nz; void n;
-        fill(ctx, poly(tri.map((k) => d[k])), sun > 0.1 ? rgba('#ffe9b8', 0.5 * sun * rough) : rgba('#4b2a6c', clamp((0.72 - sun * 0.6) * rough)));
+        fill(ctx, poly(tri.map((k) => d[k])), sun > 0.3 ? rgba('#fff3cf', 0.55 * sun * rough) : rgba(sun > -0.1 ? '#c9a09a' : '#8b6a98', clamp((0.34 + 0.42 * (0.3 - sun)) * rough))); // cream, rose and mauve: it stays paper
+        if (rough > 0.3) line(ctx, [d[tri[0]], d[tri[2]]].map((v) => v.slice(0, 2)), sun > 0 ? '#fff8e0' : '#7a5a8c', 1.6, { a: 0.4 * rough });
       }
     }
   }
@@ -1035,61 +1041,106 @@ export function relief(g, V, { x0, x1, z0, z1, floor = 0, h, light, nx = 46, nz 
 }
 export const SHEETS = ['#1d1650', '#33296f', '#51438f', '#7c68ac', '#b28db4', '#e8ae9c', '#ffd49a', '#fff0c6'];
 
-// ---------- you make your bed: seen from its foot, bent over it, the phone between ear and shoulder ----------
-const flatHand = (c, k, dir) => { // a hand lying on the cloth, fingers towards us, seen a little from above. dir −1 = the hand at our left
-  const F = [[-34, 8, -44, 74, 11], [-12, 14, -15, 96, 12], [12, 14, 15, 92, 12], [33, 8, 43, 70, 10]], skin = { fill: '#c98866', light: [-1, -0.4], lit: '#ffdcae', shade: '#7c4a58' };
-  c.save(); c.scale(k * dir, k); c.rotate(-0.12);
-  solid(c, limb([[-36, -8], [-62, 14], [-72, 42]], [15, 13, 9], { n: 12 }), { ...skin, litW: 8, shadeW: 10 });
-  for (const [ax, ay, bx, by, r] of F) solid(c, limb([[ax, ay], [(ax + bx) / 2 + 1, (ay + by) / 2], [bx, by]], [r * 1.12, r, r * 0.8], { n: 12 }), { ...skin, litW: 8, shadeW: 10 });
-  solid(c, blob([[-46, -44], [-50, 6], [-38, 26], [0, 32], [38, 24], [48, 2], [42, -44]], 0.8), { ...skin, litW: 26, shadeW: 30 });
-  c.restore();
-};
+// ---------- you make your bed: from the side, bent far over it, both hands on the cloth, the phone wedged between ear and shoulder ----------
+const COAT13 = { fill: '#d9962f', lit: '#ffe08c', shade: '#6a3c4c', line: '#7c4640' }, SKIN13 = { fill: K.SKIN.you.fill, lit: K.SKIN.you.lit, shade: '#94504a' }, HAIR13 = { fill: '#1e1a5a', lit: '#9a88cc', shade: '#0b0832' };
+/** An arm in space: from the shoulder to the wrist, the elbow gives way towards `out`. Too far away = the arm gets a little longer instead of tearing off */
+const elbowOf = (S, W, out, UP, FORE) => { const way = minus(W, S), far = Math.hypot(...way), stretch = Math.max(1, far / (UP + FORE - 0.004)), d = Math.max(0.16, far / stretch), along = (UP * UP - FORE * FORE + d * d) / (2 * d), bow = Math.sqrt(Math.max(0, UP * UP - along * along)), dir = unitOf(way), o = dot(out, dir), side = unitOf(out.map((v, i) => v - o * dir[i])); return S.map((v, i) => v + (dir[i] * along + side[i] * bow) * stretch); };
+/** A hand that lies on a cloth, joint by joint in space. [x, y, z] = middle of the palm on the cloth, a = which way the fingers point in the plan (0 = to the left), thumb 1 = its thumb lies away from us, −1 = towards us */
+function handOnCloth(ctx, V, [x, y, z], a, thumb, { size = 1.25, skin = SKIN13, light = [-0.8, -0.8], press = 1, wrist = null } = {}) {
+  const F = [-Math.cos(a), Math.sin(a)], S = [Math.sin(a), Math.cos(a)], tip = 0.05 * (1 - press), q = (f, s, h) => V.p(x + (F[0] * f + S[0] * s) * size, y + (h + 0.42 * s) * size, z + (F[1] * f + S[1] * s) * size), xy = (f, s, h) => q(f, s, h).slice(0, 2), k = q(0, 0, 0.02)[2] * size;
+  const part = (pts, r) => solid(ctx, limb(pts, r.map((v) => v * k), { n: 14 }), { ...skin, light, litW: r[0] * 0.8 * k, shadeW: r[0] * 1.15 * k });
+  fill(ctx, blob([xy(-0.05, -0.05, -0.004), xy(0.06, -0.075, -0.004), xy(0.135, -0.062, -0.004), xy(0.13, 0.03, -0.004), xy(0.02, 0.05, -0.004)].map(([u, v]) => [u + 0.02 * k, v + 0.006 * k]), 0.9), 'rgba(24,12,66,.5)');
+  const thumbNow = () => part([xy(-0.02, thumb * 0.03, 0.02), xy(0.026, thumb * 0.064, 0.016), xy(0.064, thumb * 0.076, 0.008 - tip)], [0.016, 0.0135, 0.0105]);
+  if (thumb > 0) thumbNow();
+  const fingers = [[0.032, 0.076, 0.2], [0.0105, 0.086, 0.05], [-0.011, 0.079, -0.1], [-0.031, 0.061, -0.28]].map(([s, l, w]) => [thumb * s, l, thumb * w]).sort((m, n) => n[0] - m[0]); // the far ones first
+  for (const [s, l, w] of fingers) part([xy(0.036, s, 0.026), xy(0.05 + l * 0.52 * Math.cos(w), s + l * 0.52 * Math.sin(w), 0.024 - tip * 0.4), xy(0.05 + l * Math.cos(w), s + l * Math.sin(w), 0.008 - tip)], [0.0125, 0.0115, 0.0092]);
+  // the back of the hand runs into the wrist, the wrist into the sleeve
+  const [w0, w1] = wrist ? wrist.map((v) => { const p = V.p(...v); return [p[0], p[1]]; }) : [xy(-0.08, 0, 0.05), xy(-0.12, 0, 0.09)], n = Math.atan2(w1[1] - w0[1], w1[0] - w0[0]) + Math.PI / 2, rw = 0.027 * k, side = (p, v) => [p[0] + Math.cos(n) * rw * v, p[1] + Math.sin(n) * rw * v];
+  solid(ctx, blob([side(w1, 1), side(w0, 1), xy(-0.03, -0.034, 0.014), xy(0.044, -0.045, 0.014), xy(0.064, -0.012, 0.03), xy(0.056, 0.03, 0.036), xy(-0.012, 0.036, 0.044), side(w0, -1), side(w1, -1)], 0.85), { ...skin, light, litW: 0.026 * k, shadeW: 0.032 * k });
+  if (thumb < 0) thumbNow();
+}
 /**
- * V = the camera, at = [x, z] where you stand, hands = [[x, z], [x, z]] on the bed (its height: bed), nod 0…1, lift 0…1 = shoulder at the phone, call 0…1 = somebody talks,
- * edge = far edge of the bed on the screen, from left to right: it hides your legs
+ * V = the camera, at = [x, z] = where you stand (you look to the left), hands = the near and the far palm in space, lean = how far the back is bent (0 upright, 1.1 far over the bed), nod 0…1 the head sinks,
+ * lift 0…1 = shoulder at the phone, call 0…1 = somebody talks, light = towards the window
  */
-export function youMakingBed(ctx, V, t, { at = [0, 1.7], hands, bed = 0.6, nod = 0, lift = 1, call = 0, sway: sw = 0, edge } = {}) {
-  const [bx, bz] = at, p = (x, y, z) => V.p(bx + x + sw * (y - 0.6), y - 0.03 * nod, bz + z), q = (x, y, z = 0) => p(x, y, z).slice(0, 2), k = p(0, 1.2, 0)[2], up = 0.055 * lift;
-  const coat = { fill: '#d6942f', light: [-1, -0.4], lit: '#ffe08c', shade: '#5b3350' };
-  const arm = ([hx, hz], side) => { const S = [side * 0.215, 1.19 + (side > 0 ? up : 0), 0], W = [hx - bx, bed + 0.085, hz - bz + 0.12], M = [lerp(S[0], W[0], 0.52) + side * 0.13, lerp(S[1], W[1], 0.44) + 0.02, lerp(S[2], W[2], 0.5)], a = p(...S), b = p(...M), c = p(...W); return { a, b, c, limb: limb([a, b, c].map((v) => v.slice(0, 2)), [0.098 * a[2], 0.08 * b[2], 0.058 * c[2]], { n: 30 }) }; };
-  const L0 = arm(hands[0], -1), R0 = arm(hands[1], 1);
-  const back = blob([q(-0.19, 0.6), q(-0.25, 0.98), q(-0.31, 1.13), q(-0.285, 1.27), q(-0.16, 1.375), q(0.0, 1.41), q(0.15, 1.405 + up * 0.5), q(0.285, 1.3 + up), q(0.325, 1.17 + up * 0.6), q(0.26, 0.98), q(0.2, 0.6)], 0.9);
-  const above = poly([[-200, -200], [2120, -200], [2120, edge.at(-1)[1]], ...edge.slice().reverse(), [-200, edge[0][1]]]);
-  const sleeves = () => { for (const [A, side] of [[L0, -1], [R0, 1]]) {
-    solid(ctx, A.limb, { ...coat, litW: 0.055 * k, shadeW: 0.1 * k });
-    const [x0, y0] = q(side * 0.19, 1.2 + (side > 0 ? up : 0)); clipTo(ctx, A.limb, () => { // the sleeve grows out of the shoulder, without a seam
-      ctx.fillStyle = gradR(ctx, x0, y0, 0.19 * k, [0, side < 0 ? '#e9b75a' : '#c98a35'], [0.5, rgba(side < 0 ? '#e2a944' : '#cf8f33', 0.95)], [1, rgba('#d6942f', 0)]); ctx.fillRect(x0 - 0.2 * k, y0 - 0.2 * k, 0.4 * k, 0.4 * k); });
-    for (const [u, w] of [[0.8, 0.05], [1, 0.036]]) { const m = [lerp(A.a[0], A.b[0], u), lerp(A.a[1], A.b[1], u)]; line(ctx, curveOpen([[m[0] - w * k, m[1] - 0.012 * k], [m[0], m[1] + 0.012 * k], [m[0] + w * k * 0.7, m[1]]], 6), '#7c4640', 0.006 * k, { a: 0.55 }); }
-  } };
-  clipTo(ctx, above, () => {
-    solid(ctx, back, { ...coat, litW: 0.1 * k, shadeW: 0.36 * k });
-    clipTo(ctx, back, () => { const a = q(0, 0.66), b = q(0.02, 1.12); speck(ctx, a[0], a[1], b[0], b[1], '#3a1f4c', 0.95); }); // the shade under your chest
-    sleeves();
-  });
-  const over2px = edge.map(([x, y]) => [x, y - 2]); // the two halves overlap a little, otherwise a hairline runs across the sleeves
-  clipTo(ctx, poly([[-200, 1400], [-200, over2px[0][1]], ...over2px, [2120, over2px.at(-1)[1]], [2120, 1400]]), sleeves);
-  for (const [[hx, hz], A, side] of [[hands[0], L0, -1], [hands[1], R0, 1]]) {
-    const h = V.p(hx, bed + 0.03, hz), { c } = A; ctx.save(); ctx.translate(h[0], h[1]); flatHand(ctx, h[2] * 0.00104, side); ctx.restore();
-    const cuff = limb([[c[0] - 0.05 * c[2], c[1] + 0.035 * c[2]], [c[0] + 0.05 * c[2], c[1] + 0.035 * c[2]]], [0.03 * c[2], 0.03 * c[2]], { n: 8 }); solid(ctx, cuff, { fill: '#c5842c', light: [-1, -0.5], lit: '#ffe08e', litW: 0.02 * k, shade: '#5b3350', shadeW: 0.03 * k });
-  }
-  // the hood lies on the neck
-  const hood = blob([q(-0.19, 1.22), q(-0.175, 1.34), q(-0.03, 1.415), q(0.13, 1.385 + up * 0.4), q(0.2, 1.27 + up * 0.5), q(0.02, 1.15)], 0.95); solid(ctx, hood, { fill: '#e8a93a', light: [-1, -0.5], lit: '#ffe9a4', litW: 0.06 * k, shade: '#7c4640', shadeW: 0.13 * k });
-  const hi = blob([q(-0.145, 1.2), q(-0.13, 1.3), q(-0.01, 1.355), q(0.11, 1.32), q(0.15, 1.2), q(0.0, 1.12)], 0.95); fill(ctx, hi, '#6b3a4c');
-  // the phone, wedged between ear and shoulder: its back is dark, its lit side lights ear, hood and shoulder
-  const H = [0.0 + 0.045 * lift, 1.225 - 0.035 * nod, -0.2], ph = p(H[0] + 0.205, H[1] + 0.03 + up * 0.4, -0.2), pk = ph[2] * 1.42, tilt = -0.5 - 0.1 * lift + 0.04 * nod + 0.015 * Math.sin(t * 2.2);
-  wash(ctx, ph[0], ph[1], 0.36 * pk, '#46c6ee', 0.5 * (0.7 + 0.3 * call));
-  ctx.save(); ctx.translate(ph[0], ph[1]); ctx.rotate(tilt); solid(ctx, rrect(-0.024 * pk, -0.12 * pk, 0.07 * pk, 0.235 * pk, 0.017 * pk), { fill: '#aab4f2', light: [1, -0.5], lit: '#f1f4ff', litW: 0.022 * pk, shade: '#5a5cb4', shadeW: 0.045 * pk }); fill(ctx, rrect(-0.047 * pk, -0.114 * pk, 0.03 * pk, 0.223 * pk, 0.012 * pk), '#d6f9ff'); fill(ctx, rrect(0.0 * pk, -0.108 * pk, 0.036 * pk, 0.05 * pk, 0.01 * pk), '#6f74c8'); for (const [cx, cy] of [[0.012, -0.095], [0.024, -0.072]]) fill(ctx, circ(cx * pk, cy * pk, 0.0085 * pk), '#14123e'); ctx.restore();
-  // the head: hair from above, still in the shape of the pillow
-  const h = p(...H), hk = h[2] * 1.2; ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(0.42 + 0.08 * lift + 0.06 * nod + 0.012 * Math.sin(t * 1.4)); const m = (pts) => pts.map(([a, b, ...r]) => [a * hk, b * hk, ...r]);
-  solid(ctx, blob(m([[0.106, -0.03], [0.134, -0.042], [0.142, 0.0], [0.128, 0.045], [0.102, 0.05]]), 0.9), { fill: '#b97460', light: [1, -0.1], lit: '#bdf1ff', litW: 0.012 * hk, shade: '#7c4a58', shadeW: 0.02 * hk });
-  const tuft = (pts) => fill(ctx, blob(m(pts), 0.8), '#1a1750'); const w = 0.006 * Math.sin(t * 2.6);
-  tuft([[0.02, -0.128], [0.05, -0.172 + w], [0.1, -0.178 + w], [0.142, -0.148 + w, 1], [0.108, -0.142], [0.082, -0.102]]); tuft([[0.055, -0.115], [0.1, -0.142 + w], [0.146, -0.128], [0.168, -0.092 + w, 1], [0.136, -0.098], [0.104, -0.066]]); tuft([[-0.03, -0.13], [-0.012, -0.168 + w], [0.034, -0.186 + w, 1], [0.022, -0.156], [0.034, -0.126]]);
-  const hair = blob(m([[-0.12, 0.0], [-0.11, -0.076], [-0.062, -0.128], [0.01, -0.142], [0.078, -0.118], [0.118, -0.056], [0.12, 0.022], [0.094, 0.092], [0.05, 0.13], [-0.004, 0.142], [-0.056, 0.128], [-0.1, 0.076]]), 0.95); solid(ctx, hair, { fill: '#221d5e', light: [-1, -0.35], lit: '#a893d2', litW: 0.055 * hk, shade: '#0c0932', shadeW: 0.12 * hk });
-  clipTo(ctx, hair, () => { for (let i = 0; i < 17; i++) { const a = -2.9 + i * 0.37; line(ctx, curveOpen(m([[0.02 + 0.012 * Math.cos(a), -0.05 + 0.01 * Math.sin(a)], [0.02 + 0.075 * Math.cos(a + 0.28), -0.05 + 0.08 * Math.sin(a + 0.28)], [0.02 + 0.17 * Math.cos(a + 0.42), -0.05 + 0.2 * Math.sin(a + 0.42)]]), 8), i % 3 ? '#0d0a38' : '#554f9c', 0.0046 * hk, { a: 0.62 }); } });
-  line(ctx, curveOpen(m([[-0.121, 0.03], [-0.117, -0.03], [-0.098, -0.092], [-0.05, -0.133]]), 10), '#ffdca0', 0.009 * hk, { a: 0.95 }); line(ctx, curveOpen(m([[0.121, 0.012], [0.112, 0.062], [0.078, 0.112]]), 8), '#7fe4fb', 0.007 * hk, { a: 0.85 });
-  ctx.restore();
+export function youMakingBed(ctx, V, t, { at: [X, Z], hands, lean = 0.95, nod = 0, lift = 1, call = 0, light = [-1, -0.55], press = [1, 1] } = {}) {
+  const U1 = 0.0178, breathe = 0.5 * Math.sin(t * 1.9), H = [X + 0.05 * lean, 0.9 - 0.03 * lean], sn = Math.sin(lean), cs = Math.cos(lean), k = V.p(X, 1, Z)[2] * U1;
+  // units of the kit (100 = your height): f forward, d down, from the hip · s along the back, b out of the back
+  const W3 = (f, d, dz = 0) => [H[0] - f * U1, H[1] - d * U1, Z + dz], w2 = (f, d, dz = 0) => V.p(...W3(f, d, dz)).slice(0, 2), along = (s, b) => [s * sn - b * cs, -s * cs - b * sn], P3 = (s, b, dz = 0) => W3(...along(s, b), dz), p2 = (s, b, dz = 0) => V.p(...P3(s, b, dz)).slice(0, 2);
+  const mat = { ...COAT13, light }, dim = { fill: mixc(COAT13.fill, COAT13.shade, 0.5), lit: mixc(COAT13.lit, COAT13.fill, 0.5), shade: mixc(COAT13.shade, '#1d1650', 0.4), light };
+  // legs and shoes: the bed hides most of them
+  for (const [dz, col, f] of [[0.05, '#0d1238', 3], [-0.05, '#17205a', -2]]) { solid(ctx, limb([w2(-1, 15, dz), w2(1 + f * 0.5, 26, dz), w2(f - 1.5, 47, dz)], [5 * k, 4.6 * k, 3.8 * k], { capB: 0.4 }), { fill: col, light, lit: '#4458a8', litW: 2.6 * k, shade: '#070b28', shadeW: 5 * k }); const a = w2(f, 49, dz); solid(ctx, blob([[-5, -3], [-3, -5], [2, -4.4], [8, -1], [9.6, 2.4, 1], [-5, 2.4, 1]].map(([u, v, c]) => [a[0] - u * k, a[1] + v * k, ...(c ? [1] : [])]), 0.8), { fill: '#0a0e30', light, lit: '#38488e', litW: 2 * k, shade: '#04061a', shadeW: 3 * k }); }
+  // arms
+  const arm = (i, dz, m, up) => { const S = P3(27.4 + up * 2.6, -1.4 + up * 1.2, dz), h = hands[i], W = [h[0] + 0.082, h[1] + 0.05, h[2] + (i ? -0.004 : 0.01)], E3 = elbowOf(S, W, [0.75, 0.25, i ? 0.5 : -0.6], 0.31, 0.27), [a, e, w] = [S, E3, W].map((v) => V.p(...v)), up1 = W.map((v, j) => lerp(v, E3[j], 0.24)); return { a, e, w, m, h, wrist: [W, up1] }; };
+  const sleeve = ({ a, e, w, m }, near) => {
+    const [A, B, C] = [a, e, w].map((v) => v.slice(0, 2)), mid = (p, q, u) => [lerp(p[0], q[0], u), lerp(p[1], q[1], u)], cuff = mid(B, C, 0.93), r = 0.066 * e[2], cloth = limb([A, B, cuff], [0.078 * a[2], r, 0.057 * w[2]], { n: 26, k: 0.55, capB: 0.1 });
+    solid(ctx, cloth, { ...m, litW: 0.04 * k / U1, shadeW: 0.07 * k / U1 });
+    const across = (u, over = 1) => { const p = mid(B, C, u), n = Math.atan2(C[1] - B[1], C[0] - B[0]) + Math.PI / 2, q = 0.058 * w[2] * over; return [[p[0] - Math.cos(n) * q, p[1] - Math.sin(n) * q], [p[0] + Math.cos(n) * q, p[1] + Math.sin(n) * q]]; };
+    clipTo(ctx, cloth, () => {
+      line(ctx, across(0.76), COAT13.line, 0.008 * k / U1, { a: 0.7 }); line(ctx, across(0.8), COAT13.lit, 0.005 * k / U1, { a: near ? 0.55 : 0.25 });
+      // the bend of the elbow: two folds that start on its inner side, the cloth between them in shade
+      const d1 = unitOf([B[0] - A[0], B[1] - A[1], 0]), d2 = unitOf([C[0] - B[0], C[1] - B[1], 0]), inn = unitOf([d2[0] - d1[0], d2[1] - d1[1], 0]), at3 = (u, v) => [B[0] + inn[0] * r * u + d2[0] * r * v, B[1] + inn[1] * r * u + d2[1] * r * v];
+      const s0 = at3(1.1, 0); K.speckR(ctx, s0[0], s0[1], 0, r * 1.05, COAT13.shade, near ? 0.55 : 0.4, { soft: 0.8, grain: 0.4 });
+      for (const [u0, v0, u1, v1] of [[1.05, -0.35, -0.2, -0.85], [1.05, 0.3, -0.05, 0.62]]) line(ctx, curveOpen([at3(u0, v0), at3(lerp(u0, u1, 0.5), lerp(v0, v1, 0.5) + 0.08), at3(u1, v1)], 7), COAT13.line, 0.007 * k / U1, { a: near ? 0.55 : 0.35 });
+    });
+  };
+  const far = arm(1, 0.17, dim, 0), near = arm(0, -0.19, mat, lift);
+  handOnCloth(ctx, V, far.h, 0.12, -1, { light: [-0.8, -0.8], press: press[1], wrist: far.wrist, skin: { fill: mixc(SKIN13.fill, SKIN13.shade, 0.3), lit: SKIN13.lit, shade: SKIN13.shade } }); sleeve(far, false);
+  // the coat: one piece from the collar over the round back down to the hem
+  const trunk = blob([p2(33.4, 3), p2(27, 8.2), p2(16, 10.8 + breathe * 0.4), p2(5, 10.8), w2(-11.6, -1.5), w2(-13, 9), w2(-12.4, 23.5).concat(1), w2(0, 25.6), w2(11.4, 22.6).concat(1), w2(10.4, 11), p2(5.6, -8.8), p2(14, -9.4 + breathe * 0.3), p2(23, -8.4), p2(31.6, -4.4)], 0.95);
+  solid(ctx, trunk, { ...mat, litW: 5 * k, shadeW: 15 * k });
+  clipTo(ctx, trunk, () => { const a = w2(6, 26), b = p2(12, 3); speck(ctx, a[0], a[1], b[0], b[1], '#46264c', 0.9); const c = p2(20, -10), d = p2(20, 1); speck(ctx, c[0], c[1], d[0], d[1], '#5b3350', 0.75);
+    for (const [q0, q1, q2] of [[p2(6, -9), p2(6.5, -3), p2(9, 2)], [p2(3.6, -9), p2(2.4, -2.6), p2(3, 4)], [w2(9, 8), w2(4, 7), w2(-1, 9)]]) line(ctx, curveOpen([q0, q1, q2], 7), COAT13.line, 0.5 * k, { a: 0.6 }); line(ctx, curveOpen([w2(-12, 21), w2(0, 23.2), w2(11, 20.4)], 8), COAT13.line, 0.42 * k, { a: 0.55 }); });
+  // the head hangs, sinks to the shoulder and holds the phone there. round = its hair as in the whole film, only still in the shape of the pillow
+  const turn = 0.7 * lean + 0.3 * nod + 0.012 * Math.sin(t * 1.4), N3 = P3(33, -0.6), hs = 1.08, C2 = (() => { const a = lean + 0.1 + 0.16 * nod, r = 11.2 - 1.8 * lift; const [f, d] = along(33, -0.6); return w2(f + r * Math.sin(a) - 1.2 * lift, d - r * Math.cos(a) + 1.2 * lift + 1.4 * nod); })(), M = (pts) => xf(pts, { x: C2[0], y: C2[1], s: k * hs, r: -turn, flip: -1 }), at2 = (a, b) => M([[a, b]])[0].slice(0, 2);
+  const nk = V.p(...N3).slice(0, 2); solid(ctx, limb([p2(31, -0.4), [lerp(nk[0], C2[0], 0.75), lerp(nk[1], C2[1], 0.75) + 1.2 * k]], [4.2 * k, 3.7 * k]), { ...SKIN13, light, litW: 1.6 * k, shadeW: 4 * k });
+  const hood = blob([p2(26.5, 3), p2(27.4, 9.4), p2(32.6, 9.8), p2(36.4, 5.6), p2(35.6, 0.8), p2(31.4, -1)], 0.95); solid(ctx, hood, { ...mat, fill: '#e6a63a', litW: 2.6 * k, shadeW: 5 * k });
+  solid(ctx, blob(M([[-1, -7.4], [4.8, -6.4], [7, -2.6], [7.3, -0.2], [8.7, 1.7], [7.5, 2.7], [7.1, 5], [5, 7.3], [1, 7.4], [-2, 4]]), 0.9), { ...SKIN13, light, litW: 2.6 * k, shadeW: 4.4 * k });
+  const w = 0.5 * Math.sin(t * 2.6), hair = blob(M([[5.8, -6.4], [1.6, -8.6], [-4.6, -7.5], [-8.1, -2.6], [-7.8, 2.6], [-5.4, 6.2], [-2, 7], [-0.8, 3.4], [0.8, 0.4], [3.6, -2.8]]), 0.95);
+  for (const [deg, len, out] of [[-104, 2.6, 1.0], [-136, 3.6, 1.7], [-166, 3.1, 1.3], [-196, 2.4, 0.9]]) { const g = (deg * Math.PI) / 180, o = [Math.cos(g), Math.sin(g)], b = [Math.sin(g), -Math.cos(g)], v = (r, u) => [o[0] * r + b[0] * u, o[1] * r + b[1] * u]; fill(ctx, blob(M([v(7.2, -2.4), v(8.4, -0.8), [...v(8 + out + 0.3 * w, len), 1], v(7.6, 1.2), v(6.4, 1.4)]), 0.85), HAIR13.fill); }
+  solid(ctx, hair, { ...HAIR13, light, litW: 3 * k, shadeW: 6 * k }); clipTo(ctx, hair, () => { for (let i = 0; i < 9; i++) { const u = i / 8; line(ctx, curveOpen(M([[4.6 - 2.4 * u, -6.6 + 5 * u], [-1.6 - 1.6 * u, -6.4 + 7.4 * u], [-6.2 + 0.6 * u, -3.4 + 8.6 * u]]), 7), i % 2 ? '#4c449a' : HAIR13.shade, 0.3 * k, { a: 0.6 }); } });
+  // the phone: its lit side lies on the cheek, its back looks at us
+  const pc = at2(1.2, 2.6), pa = Math.atan2(at2(1.2 + 0.2, 2.6 + 1)[1] - pc[1], at2(1.2 + 0.2, 2.6 + 1)[0] - pc[0]) - Math.PI / 2 + 0.02 * Math.sin(t * 2.2);
+  wash(ctx, pc[0], pc[1], 21 * k, '#4cc8ee', 0.55 * (0.65 + 0.35 * call));
+  ctx.save(); ctx.translate(pc[0], pc[1]); ctx.rotate(pa); fill(ctx, rrect(-3.8 * k, -5.9 * k, 6 * k, 11.8 * k, 1.05 * k), '#c9f6ff'); solid(ctx, rrect(-2.9 * k, -5.9 * k, 5.9 * k, 11.8 * k, 1.05 * k), { fill: '#a3adf0', light: [-1, -0.5], lit: '#f1f4ff', litW: 1.2 * k, shade: '#5457b0', shadeW: 2.6 * k }); fill(ctx, rrect(-2.2 * k, -5.2 * k, 2.3 * k, 3.5 * k, 0.65 * k), '#7d82d2'); for (const y of [-4.4, -2.75]) fill(ctx, circ(-1.05 * k, y * k, 0.62 * k), '#14123e'); ctx.restore();
+  // the near arm: its shoulder is up at the phone and holds it from below
+  handOnCloth(ctx, V, near.h, -0.1, 1, { press: press[0], wrist: near.wrist }); sleeve(near, true);
+  { const [x0, y0] = near.a, r = 0.15 * near.a[2]; clipTo(ctx, limb([near.a, near.e].map((v) => v.slice(0, 2)), [0.078 * near.a[2], 0.068 * near.e[2]], { n: 18 }), () => { const g = p2(24, 3); ctx.fillStyle = grad(ctx, g[0], g[1], lerp(x0, near.e[0], 0.42), lerp(y0, near.e[1], 0.42), rgba(COAT13.fill, 0.95), [0.35, rgba(COAT13.fill, 0.7)], [1, rgba(COAT13.fill, 0)]); ctx.fillRect(x0 - r, y0 - r, 2 * r, 2 * r); }); }
   // somebody talks
-  for (let i = 0; i < 3; i++) { const u = (t * 1.5 + i / 3) % 1, r = (0.05 + 0.15 * u) * pk; ctx.save(); ctx.globalAlpha *= call * Math.sin(Math.PI * u) * 0.95; ctx.beginPath(); ctx.strokeStyle = '#b4efff'; ctx.lineWidth = 0.014 * pk; ctx.lineCap = 'round'; ctx.arc(ph[0] + 0.02 * pk, ph[1] - 0.11 * pk, r, -1.35, -0.1); ctx.stroke(); ctx.restore(); }
+  const m0 = at2(4.6, 5.4); for (let i = 0; i < 3; i++) { const u = (t * 1.1 + i / 3) % 1, r = (6.4 + 8.6 * u) * k; ctx.save(); ctx.globalAlpha *= call * Math.sin(Math.PI * u) * 0.85; ctx.beginPath(); ctx.strokeStyle = '#a5e6fa'; ctx.lineWidth = 0.72 * k; ctx.lineCap = 'round'; ctx.arc(m0[0], m0[1], r, 2.86, 3.72); ctx.stroke(); ctx.restore(); }
+}
+
+/**
+ * A near arm in the side view that ends in a hand with a pen, seen from its thumb side: thumb and curled index finger hold it, two more fingers stand behind them.
+ * sh, el, wr = shoulder, elbow, wrist on the picture, k = px per body unit (100 = the standing height), dir = the way he looks (1 right, −1 left),
+ * pen = { a: direction from its tip up the shaft, at: how far from the tip it is held (body units), s: size }, cloth and skin = colours
+ */
+export function penArm(ctx, sh, el, wr, k, { dir = -1, pen, cloth, skin, light = [-1, -0.35], rim = '#ffd9a6' }) {
+  const f = unitOf([wr[0] - el[0], wr[1] - el[1], 0]), b = [-dir * f[1], dir * f[0]], T = (u, v) => [wr[0] + (f[0] * u + b[0] * v) * k, wr[1] + (f[1] * u + b[1] * v) * k], TT = (pts) => pts.map(([u, v, c]) => (c ? [...T(u, v), 1] : T(u, v)));
+  const paint = (sh2, m, w = 1) => solid(ctx, sh2, { fill: m.fill, light, lit: m.lit, litW: 1.5 * k * w, litA: 0.85, shade: m.shade, shadeW: 2 * k * w, shadeA: 0.9, soft: 0.8, grain: 0.3, rim, rimW: Math.max(1, 0.22 * k), rimA: 0.7 }), finger = (pts, r, m, w = 0.6) => paint(limb(TT(pts), r.map((v) => v * k), { n: 12, k: 0.9 }), m, w);
+  const far = { fill: mixc(skin.fill, skin.shade, 0.38), lit: mixc(skin.lit, skin.fill, 0.35), shade: skin.shade }, crease = mixc(skin.shade, '#2a1448', 0.35);
+  // the fingers behind: ring and middle finger, bent the same way, a little higher and further out
+  finger([[4.2, 2.5], [7.6, 3.5], [9.5, 1.5], [8.6, -0.8]], [1.2, 1.1, 0.95, 0.75], far);
+  finger([[4.6, 2.2], [8.7, 2.5], [10.3, 0.4], [9.2, -1.6]], [1.3, 1.18, 1.02, 0.8], far);
+  // wrist and back of the hand
+  const palm = blob(TT([[-3, 1.7], [0.2, 1.75], [3, 2.7], [5.6, 3.1], [6.7, 2], [6, -0.4], [4, -1.9], [1.8, -2.5], [-0.4, -1.8], [-3, -1.7]]), 0.95); paint(palm, skin, 1.2);
+  if (pen) { const g = T(8.1, -1.7); K.pen(ctx, g[0] - Math.cos(pen.a) * pen.at * k, g[1] - Math.sin(pen.a) * pen.at * k, pen.s * k, pen.a, { light: [-1, -0.4] }); }
+  finger([[4.6, 1.7], [8.2, 1.3], [9.3, -0.7], [7.9, -2.1]], [1.42, 1.26, 1.08, 0.84], skin); // the index finger curls over the pen
+  finger([[1.4, -1.2], [4.3, -2.3], [6.4, -2.6], [8.2, -2.2]], [1.75, 1.42, 1.2, 0.92], skin, 0.7); // the thumb from below
+  for (const q of [[[5.1, 0.7], [4.3, 0.1], [3.2, -0.1]], [[8.9, 1.2], [8.6, 0.5], [8.7, -0.1]]]) line(ctx, curveOpen(TT(q), 7), crease, 0.2 * k, { a: 0.6 });
+  { const n = TT([[7.7, -2.9], [8.7, -2.75], [8.75, -2.1], [7.8, -2.1]]); fill(ctx, blob(n, 0.9), rgba(mixc(skin.lit, '#ffffff', 0.25), 0.75)); } // its nail
+  // the sleeve in one piece, round at the elbow, with a cuff and the folds of the bend
+  const mid = (p, q, u) => [lerp(p[0], q[0], u), lerp(p[1], q[1], u)], end = mid(el, wr, 0.95), R = [4.7, 4.5, 3.15], sleeve = limb([sh, el, end], R.map((v) => v * k), { n: 26, k: 0.6, capB: 0.12 });
+  solid(ctx, sleeve, { fill: cloth.fill, light, lit: cloth.lit, litW: 3.4 * k, litA: 0.75, shade: cloth.shade, shadeW: 5 * k, shadeA: 0.9, soft: 0.85, grain: 0.3, rim, rimW: Math.max(1, 0.4 * k), rimA: 0.8 });
+  clipTo(ctx, sleeve, () => {
+    const across = (u) => { const c = mid(el, wr, u); return [[c[0] + b[0] * 4 * k, c[1] + b[1] * 4 * k], [c[0] - b[0] * 4 * k, c[1] - b[1] * 4 * k]]; };
+    line(ctx, across(0.78), cloth.dark, 0.34 * k, { a: 0.75 }); line(ctx, across(0.805), cloth.lit, 0.2 * k, { a: 0.5 });
+    const d1 = unitOf([el[0] - sh[0], el[1] - sh[1], 0]), inn = unitOf([f[0] - d1[0], f[1] - d1[1], 0]), crook = Math.min(15, 4.2 / Math.max(0.2, Math.sqrt((1 + d1[0] * f[0] + d1[1] * f[1]) / 2) < 0.999 ? Math.sin(Math.acos(clamp(-(d1[0] * f[0] + d1[1] * f[1]), -1, 1)) / 2) : 1)); // how far the inner corner of the bend lies from the joint
+    const out = [-inn[1], inn[0]], at = (u, v) => [el[0] + (inn[0] * (crook - u) + out[0] * v) * k, el[1] + (inn[1] * (crook - u) + out[1] * v) * k], g = at(1, 0);
+    K.speckR(ctx, g[0], g[1], 0, 6 * k, cloth.dark, 0.62, { soft: 0.8, grain: 0.35 });
+    for (const [[u0, v0], [u1, v1], [u2, v2]] of [[[0.4, 0.3], [3.4, 1.1], [6, 2.9]], [[0.4, 0], [4, -0.2], [7.4, 0.3]], [[0.4, -0.3], [2.8, -1.5], [4.8, -3.2]]]) line(ctx, curveOpen([at(u0, v0), at(u1, v1), at(u2, v2)], 8), cloth.dark, 0.3 * k, { a: 0.6 });
+  });
+  return { pinch: T(8.1, -1.7) };
 }
 
 // =====================================================================================================================
@@ -1519,21 +1570,40 @@ export function robotArm(ctx, V, base, tip, t, { reach = 1.15, side = 1, open = 
   link(Q[1], Q[2], 0.075, 0.062); joint(Q[2], 0.088, 0.7 + 0.3 * Math.sin(t * 6)); link(Q[0], Q[1], 0.105, 0.085); joint(Q[1], 0.12, 0.8);
   ctx.restore(); return Q[3];
 }
-/** Somebody seen from above. at = [x, z], dir = the way he faces (angle in the plan, 0 = to the right, up = +), y0 = the floor, hands = two points in space, step = walking phase */
-export function personAbove(ctx, V, [x, z], dir, t, { y0 = -1.1, hands = null, lean = 0.5, step = 0, coat = { fill: '#8d8f86', lit: '#f3e2b8', shade: '#45425c' }, skin = { fill: '#a06a54', lit: '#f0b98c', shade: '#54324c' }, hair = { fill: '#2c1e46', lit: '#b07a8c', shade: '#120c2c' }, light = [0.8, -0.42, -0.1] } = {}) {
+/** The card on its stand beside the table: here the machine grades. An empty box, a check in it, and wiped clean again. [x, y, z] = the middle of its top */
+export function gradeStand(ctx, V, [x, y, z], floor, { tick = 0, wiped = 0, light = [0.8, -0.42, -0.1], sun = [-0.72, 0.5, 0.42], half = 0.42, only = null } = {}) {
+  if (V.depth(x, y, z) < 0.4) return; const hy = (y - floor) / 2, c = boxCorners([x, floor + hy, z], [half, hy, half], [0, 0.06, 0]);
+  if (only !== 'stand') boxShade(ctx, V, c, light, 'rgba(14,8,46,.6)', floor); if (only === 'shade') return; solidBox(ctx, V, c, { fill: '#7d4c69', lit: '#c98a7c', shade: '#38204f' }, sun, { grain: 0.5 });
+  const mid = [3, 6].reduce((s, i) => s.map((v, k) => v + c[i][k] / 2), [0, 0, 0]), U = [0, 1, 2].map((k) => (c[2][k] - c[3][k]) / (2 * half)), D = [0, 1, 2].map((k) => (c[3][k] - c[7][k]) / (2 * half)), at = (a, b, h = 0.002) => [mid[0] + U[0] * a + D[0] * b, mid[1] + h, mid[2] + U[2] * a + D[2] * b], w = half * 0.88, on = E.sio(clamp(tick * 1.4)) * (1 - wiped), sheet4 = (dx, dy) => [at(-w + dx, -w + dy), at(w + dx, -w + dy), at(w + dx, w + dy), at(-w + dx, w + dy)];
+  face(ctx, V, sheet4(0.02, 0.012), 'rgba(20,10,48,.55)'); face(ctx, V, sheet4(0, 0), [at(-w, w * 0.4), at(w, -w * 0.3), '#fff0cf', mixc('#ecc7b0', '#ffe2a8', on), mixc('#c795a4', '#f6c088', on)], [[at(w, w * 0.6), at(-w * 0.2, -w * 0.2), '#8a5c8e', 0.55 - 0.3 * on]]);
+  planeText(ctx, V, 'GRADE', at(0, -0.19), U, D, 0.155, { font: 'sans', weight: 700, col: '#241a5c', track: 0.08 });
+  onPlane(ctx, V, at(0, 0.1), U, D, (g) => { tickbox(g, 0, 0, 390, 1, { seed: 77, w: 38, col: '#241a5c' }); if (tick > 0 && wiped < 1) { g.globalAlpha *= 1 - wiped; check(g, 0, 0, 450, tick, { col: '#241a5c' }); } }, { unit: 1000 });
+}
+/**
+ * Somebody seen from above. at = [x, z], dir = the way he faces (angle in the plan, 0 = to the right, up = +), y0 = the floor, hands = two points in space, step = walking phase,
+ * lean 0 upright … 1 bent over a table: shoulders and head come forward, the back shows. Every arm has a shoulder, an elbow and a cuff.
+ * part: 'floor' = only shadow and shoes (before the table is drawn), 'body' = all the rest
+ */
+export function personAbove(ctx, V, [x, z], dir, t, { y0 = -1.1, hands = null, lean = 0.5, step = 0, coat = { fill: '#8d8f86', lit: '#f3e2b8', shade: '#45425c' }, skin = { fill: '#a06a54', lit: '#f0b98c', shade: '#54324c' }, hair = { fill: '#2c1e46', lit: '#b07a8c', shade: '#120c2c' }, light = [0.8, -0.42, -0.1], part = null } = {}) {
   const F = [Math.cos(dir), Math.sin(dir)], S = [F[1], -F[0]], W = (f, s, y) => [x + F[0] * f + S[0] * s, y0 + y, z + F[1] * f + S[1] * s], p = (f, s, y) => V.p(...W(f, s, y)), q = (f, s, y) => p(f, s, y).slice(0, 2), k = p(0, 0, 1.4)[2]; if (p(0, 0, 1.7)[3] < 0.2) return;
-  const sh = (list) => poly(hull2(list.map((w) => V.p(...shadeOf(w, light, y0)).slice(0, 2)))); fill(ctx, sh([W(-0.14, -0.2, 0), W(0.1, -0.2, 0), W(0.1, 0.2, 0), W(-0.14, 0.2, 0), W(0, -0.24, 1.4), W(0, 0.24, 1.4), W(0.1, 0, 1.7)]), 'rgba(13,8,52,.42)');
+  const sh = (list) => poly(hull2(list.map((w) => V.p(...shadeOf(w, light, y0)).slice(0, 2)))); if (part !== 'body') fill(ctx, sh([W(-0.14, -0.2, 0), W(0.1, -0.2, 0), W(0.1, 0.2, 0), W(-0.14, 0.2, 0), W(0, -0.24, 1.4), W(0, 0.24, 1.4), W(0.1, 0, 1.7)]), 'rgba(13,8,52,.42)');
   const L1 = [-1, -0.4], st = Math.sin(step ?? 0), c0 = { ...coat, light: L1, litW: 0.07 * k, shadeW: 0.12 * k };
-  if (step !== null) for (const s of [-1, 1]) solid(ctx, blob([q(0.2 + 0.2 * st * s, s * 0.09 - 0.04, 0.03), q(0.2 + 0.2 * st * s, s * 0.09 + 0.04, 0.03), q(-0.06 + 0.2 * st * s, s * 0.09 + 0.045, 0.03), q(-0.06 + 0.2 * st * s, s * 0.09 - 0.045, 0.03)], 0.8), { fill: '#2c2560', light: L1, lit: '#8a7fc0', litW: 0.03 * k, shade: '#120d38', shadeW: 0.05 * k });
+  if (step !== null && part !== 'body') for (const s of [-1, 1]) solid(ctx, blob([q(0.2 + 0.2 * st * s, s * 0.09 - 0.04, 0.03), q(0.2 + 0.2 * st * s, s * 0.09 + 0.04, 0.03), q(-0.06 + 0.2 * st * s, s * 0.09 + 0.045, 0.03), q(-0.06 + 0.2 * st * s, s * 0.09 - 0.045, 0.03)], 0.8), { fill: '#2c2560', light: L1, lit: '#8a7fc0', litW: 0.03 * k, shade: '#120d38', shadeW: 0.05 * k });
+  if (part === 'floor') return;
   solid(ctx, blob([[-0.16, -0.19], [-0.17, 0.19], [0.06, 0.2], [0.12, 0], [0.06, -0.2]].map(([f, s]) => q(f, s, 0.95)), 0.9), { ...c0, fill: mixc(coat.fill, coat.shade, 0.4) });
-  const f0 = 0.16 * lean, H = hands ?? [-1, 1].map((s) => W(0.24, s * 0.26, 0.95));
-  H.forEach((h, i) => { const s = i ? 1 : -1, a = p(f0, s * 0.2, 1.36), b = V.p(...h), m0 = W(f0, s * 0.2, 1.36), m = V.p((m0[0] + h[0]) / 2 + S[0] * s * 0.1, (m0[1] + h[1]) / 2 - 0.06, (m0[2] + h[2]) / 2 + S[1] * s * 0.1), an = Math.atan2(b[1] - m[1], b[0] - m[0]), R = 0.052 * b[2], g = (u, v) => [b[0] + u * R * Math.cos(an) - v * R * Math.sin(an), b[1] + u * R * Math.sin(an) + v * R * Math.cos(an)], sk = { fill: skin.fill, light: L1, lit: skin.lit, shade: skin.shade };
+  const f0 = 0.3 * lean, low = 0.14 * lean, UP = 0.3, FORE = 0.27, H = hands ?? [-1, 1].map((s) => W(0.24, s * 0.26, 0.95));
+  // the back, from the hips to the shoulders
+  solid(ctx, limb([q(-0.03, 0, 0.98), q(f0 * 0.5 - 0.03, 0, 1.24 - low * 0.4), q(f0 - 0.01, 0, 1.36 - low)], [0.155 * k, 0.165 * k, 0.17 * k], { n: 24 }), { ...c0, litW: 0.09 * k, shadeW: 0.14 * k }); if (lean > 0.4) line(ctx, [q(-0.12, 0.01, 1.02), q(f0 * 0.5 - 0.04, 0.014, 1.3 - low * 0.4), q(f0 - 0.06, 0, 1.4 - low)], coat.shade, 0.012 * k, { a: 0.45 * seg(lean, 0.4, 0.8), cap: 'round' });
+  H.forEach((h, i) => { const s = i ? 1 : -1, a3 = W(f0 + 0.01, s * 0.185, 1.36 - low), way = minus(h, a3), far = Math.hypot(...way), stretch = Math.max(1, far / (UP + FORE - 0.004)), d = Math.max(0.14, far / stretch), along3 = (UP * UP - FORE * FORE + d * d) / (2 * d), bow = Math.sqrt(Math.max(0, UP * UP - along3 * along3)), dir3 = unitOf(way), o0 = [S[0] * s, -0.5, S[1] * s], side = unitOf(o0.map((v, j) => v - dot(o0, dir3) * dir3[j])), el3 = a3.map((v, j) => v + (dir3[j] * along3 + side[j] * bow) * stretch), a = V.p(...a3), b = V.p(...h), m = V.p(...el3), an = Math.atan2(b[1] - m[1], b[0] - m[0]), R = 0.052 * b[2], g = (u, v) => [b[0] + u * R * Math.cos(an) - v * R * Math.sin(an), b[1] + u * R * Math.sin(an) + v * R * Math.cos(an)], sk = { fill: skin.fill, light: L1, lit: skin.lit, shade: skin.shade };
     for (const v of [-0.7, -0.24, 0.24, 0.7]) solid(ctx, limb([g(0.5, v), g(1.9 - 0.4 * Math.abs(v), v * 1.25)], [0.27 * R, 0.21 * R], { n: 8 }), { ...sk, litW: 0.2 * R, shadeW: 0.24 * R }); solid(ctx, limb([g(-0.1, -s * 0.9), g(0.9, -s * 1.5)], [0.28 * R, 0.22 * R], { n: 8 }), { ...sk, litW: 0.2 * R, shadeW: 0.24 * R });
     solid(ctx, blob([g(-0.9, -0.62), g(0.7, -0.95), g(0.95, 0), g(0.7, 0.95), g(-0.9, 0.62)], 0.8), { ...sk, litW: 0.5 * R, shadeW: 0.6 * R });
-    solid(ctx, limb([a.slice(0, 2), m.slice(0, 2), g(-0.7, 0)], [0.082 * a[2], 0.066 * m[2], 0.052 * b[2]], { n: 22 }), c0); });
-  solid(ctx, blob([[-0.12, -0.15], [-0.13, 0.15], [-0.04, 0.25], [0.08, 0.2], [0.11, 0], [0.08, -0.2], [-0.04, -0.25]].map(([f, s]) => q(f + f0, s, 1.42)), 0.9), c0);
-  line(ctx, [q(f0 - 0.1, 0, 1.44), q(f0 - 0.02, 0, 1.46)], coat.shade, 0.012 * k, { a: 0.6 });
-  const hx = f0 * 1.9 + 0.03, nod = 0.01 * Math.sin(t * 1.7), kH = p(hx, 0, 1.66)[2]; solid(ctx, circ(...q(hx + 0.115 + nod, 0, 1.56), 0.022 * kH), { fill: skin.fill, light: L1, lit: skin.lit, litW: 0.01 * kH, shade: skin.shade, shadeW: 0.016 * kH }); for (const s of [-1, 1]) fill(ctx, circ(...q(hx - 0.005, s * 0.1, 1.56), 0.022 * kH), skin.shade);
+    // sleeve: the forearm with its cuff, the elbow with its folds, the upper arm over it
+    const wr = g(-1.0, 0), e2 = m.slice(0, 2), a2 = a.slice(0, 2), re = 0.066 * m[2], fold = (t0, deg, len) => { const u1 = [e2[0] - a2[0], e2[1] - a2[1]], u2 = [wr[0] - e2[0], wr[1] - e2[1]], l1 = Math.hypot(...u1) || 1, l2 = Math.hypot(...u2) || 1, inn = [u2[0] / l2 - u1[0] / l1, u2[1] / l2 - u1[1] / l1], l3 = Math.hypot(...inn) || 1, w0 = Math.atan2(inn[1] / l3, inn[0] / l3) + deg, p0 = [e2[0] + inn[0] / l3 * re * t0, e2[1] + inn[1] / l3 * re * t0]; line(ctx, [p0, [p0[0] - Math.cos(w0) * len * re, p0[1] - Math.sin(w0) * len * re]], coat.shade, 0.014 * m[2], { a: 0.7, cap: 'round' }); };
+    solid(ctx, limb([e2, wr], [0.066 * m[2], 0.05 * b[2]], { n: 14 }), c0); const cx2 = (v) => [lerp(e2[0], wr[0], v), lerp(e2[1], wr[1], v)], nn = Math.atan2(wr[1] - e2[1], wr[0] - e2[0]) + Math.PI / 2, cw = 0.052 * b[2], cc = cx2(0.84); line(ctx, [[cc[0] - Math.cos(nn) * cw, cc[1] - Math.sin(nn) * cw], [cc[0] + Math.cos(nn) * cw, cc[1] + Math.sin(nn) * cw]], coat.shade, 0.012 * b[2], { a: 0.8 });
+    solid(ctx, limb([a2, e2], [0.084 * a[2], 0.07 * m[2]], { n: 14 }), c0); fold(0.95, 0.35, 1.1); fold(0.95, -0.45, 0.9); });
+  solid(ctx, blob([[-0.12, -0.15], [-0.13, 0.15], [-0.05, 0.245], [0.06, 0.215], [0.1, 0], [0.06, -0.215], [-0.05, -0.245]].map(([f, s]) => q(f + f0, s, 1.42 - low)), 0.9), c0);
+  for (const s of [-1, 1]) line(ctx, [q(f0 - 0.09, s * 0.165, 1.43 - low), q(f0 + 0.0, s * 0.188, 1.43 - low), q(f0 + 0.06, s * 0.17, 1.42 - low)], coat.shade, 0.01 * k, { a: 0.55, cap: 'round' }); /* seams of the sleeves */
+  const hx = f0 * 1.45 + 0.05, nod = 0.01 * Math.sin(t * 1.7), kH = p(hx, 0, 1.66)[2]; solid(ctx, circ(...q(hx + 0.115 + nod, 0, 1.56), 0.022 * kH), { fill: skin.fill, light: L1, lit: skin.lit, litW: 0.01 * kH, shade: skin.shade, shadeW: 0.016 * kH }); for (const s of [-1, 1]) fill(ctx, circ(...q(hx - 0.005, s * 0.1, 1.56), 0.022 * kH), skin.shade);
   const head = blob([[-0.12, 0], [-0.08, 0.085], [0.02, 0.095], [0.1, 0.055], [0.115, 0], [0.1, -0.055], [0.02, -0.095], [-0.08, -0.085]].map(([f, s]) => q(hx + f + nod, s, 1.66)), 1); solid(ctx, head, { ...hair, light: L1, litW: 0.045 * kH, shadeW: 0.07 * kH }); solid(ctx, circ(...q(hx - 0.13 + nod, 0, 1.68), 0.052 * kH), { ...hair, light: L1, litW: 0.03 * kH, shadeW: 0.04 * kH }); line(ctx, [q(hx + 0.1 + nod, 0.01, 1.7), q(hx - 0.02, 0.018, 1.72), q(hx - 0.09, 0, 1.7)], hair.lit, 0.008 * kH, { a: 0.5 });
 }
 /** Four walls that fold up round the table like the sides of a box. b = [x0, x1, z0, z1], up(i) 0 … 1 for left, far, right, near, seen(i) = how far each of them has come up out of the floor */
@@ -1596,7 +1666,7 @@ export function coinHeap(ctx, V, to, t, when, { dim = 0, sun = [-0.72, 0.5, 0.42
 /** The long shade of what lies there so far, on the plane y: every coin throws its own, all in one stroke */
 export function heapShade(ctx, V, to, t, when, light, y, colour = 'rgba(13,8,52,.5)') {
   ctx.beginPath(); let any = false;
-  HEAP36.forEach((c, i) => { if (t < when(i) - 0.04) return; const pts = []; for (let k = 0; k < 9; k++) { const w = (k * TAU) / 9, p = to(c.x + c.r * Math.cos(w), c.y + 0.015, c.z + c.r * Math.sin(w)), s = shadeOf(p, light, y); pts.push([s[0], s[2]]); if (c.y < 0.16) pts.push([p[0], p[2]]); } const q = V.cut(hull2(pts).map(([x, z]) => [x, y, z])); if (q.length > 2) { any = true; q.forEach((p, j) => (j ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); } });
+  HEAP36.forEach((c, i) => { const w0 = when(i); if (t < w0 - 0.02) return; const pts = [], out = E.out(seg(t, w0 - 0.02, w0 + 0.12)); /* it runs out from under the coin when that has landed */ for (let k = 0; k < 9; k++) { const w = (k * TAU) / 9, p = to(c.x + c.r * Math.cos(w), c.y + 0.015, c.z + c.r * Math.sin(w)), s = shadeOf(p, light, y); pts.push([lerp(p[0], s[0], out), lerp(p[2], s[2], out)]); if (c.y < 0.16) pts.push([p[0], p[2]]); } const q = V.cut(hull2(pts).map(([x, z]) => [x, y, z])); if (q.length > 2) { any = true; q.forEach((p, j) => (j ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); } });
   if (any) { ctx.fillStyle = colour; ctx.fill(); }
 }
 /** The towel once it is neatly folded: two thick folds of terry with a blue border. to(x, y, z) brings it into the room, its near edge lies at z = -0.25 */
@@ -1804,7 +1874,6 @@ function bush(ctx, x, y, r, day, seed) {
 /** A pale path that climbs the hill, beside it lies the price */
 const PATHX = (u) => 9.4 + 3.4 * Math.sin(u * 7.2 + 0.4) * (1 - 0.35 * u);
 const PATH = (() => { const l = [], r = []; for (let i = 0; i <= 40; i++) { const u = lerp(-0.2, 0.985, i / 40), X = PATHX(u), w = 0.55; l.push(onSlope(X - w, u, 0.62)); r.push(onSlope(X + w, u, 0.62)); } return [...l, ...r.reverse()]; })();
-export const pathX = PATHX;
 /** The line where the light ends, as points in space */
 export const lightLine = (edge, n = 72) => Array.from({ length: n + 1 }, (_, i) => { const X = lerp(-SLOPE.wide, SLOPE.wide, i / n); return onSlope(X, lightAt(X, edge), BANK * 0.4); });
 /**
@@ -1873,16 +1942,16 @@ export function marker(ctx, k, t, { lit = 0, tick = 0, size = 1.5, planted = 1, 
   const s = size * k, drop = planted < 1 ? (1 - E.back(clamp(planted))) * -lift * k : 0, lean = 0.05 * (rn(seed) - 0.5) + (planted < 1 ? 0.16 * Math.sin(planted * 14) * (1 - planted) : 0);
   const y = -post * k - s / 2, sh = poly([[-s / 2, y - s / 2], [s / 2, y - s * 0.52], [s * 0.51, y + s * 0.49], [-s * 0.49, y + s / 2]]), pole = poly([[-0.07 * k, 0.12 * k], [0.07 * k, 0.12 * k], [0.06 * k, -(post + 0.05) * k], [-0.06 * k, -(post + 0.05) * k]]);
   const near = s > 120, board = (day) => {
-    const ink = day > 0.5 ? '#241a5c' : mixc('#1b1548', '#241a5c', day);
-    fill(ctx, pole, day > 0.5 ? '#8a4c5e' : '#1a1446');
+    const ink = mixc('#1b1548', '#241a5c', day);
+    fill(ctx, pole, mixc('#1a1446', '#8a4c5e', day));
     if (near) fill(ctx, poly([[s * 0.5, y - s * 0.52], [s * 0.5 + 0.07 * k, y - s * 0.5], [s * 0.51 + 0.07 * k, y + s * 0.5], [-s * 0.45, y + s * 0.5 + 0.07 * k], [-s * 0.49, y + s * 0.49], [s * 0.51, y + s * 0.49]]), day > 0.5 ? '#a65a5c' : '#120d38'); // the thickness of the wood
-    fill(ctx, sh, day > 0.5 ? '#fff1c6' : mixc('#6a5aa2', '#fff1c6', day));
-    if (s > 34) clipTo(ctx, sh, () => { speck(ctx, s * 0.6, y + s * 0.4, -s * 0.2, y - s * 0.1, day > 0.5 ? '#e2a77e' : '#2e2566', 0.75); if (near) { speck(ctx, -s * 0.52, 0, -s * 0.2, 0, day > 0.5 ? '#ffffff' : '#9a86c8', 0.7); for (const v of [-0.17, 0.18]) line(ctx, [[-s * 0.5, y + v * s], [s * 0.52, y + (v + 0.01) * s]], day > 0.5 ? '#c98d6e' : '#3a2f78', 0.008 * s, { a: 0.55 }); } });
+    fill(ctx, sh, mixc('#6a5aa2', '#fff1c6', day));
+    if (s > 34) clipTo(ctx, sh, () => { speck2(ctx, s * 0.6, y + s * 0.4, -s * 0.2, y - s * 0.1, '#2e2566', '#e2a77e', day, 0.75); if (near) { speck(ctx, -s * 0.52, 0, -s * 0.2, 0, day > 0.5 ? '#ffffff' : '#9a86c8', 0.7); for (const v of [-0.17, 0.18]) line(ctx, [[-s * 0.5, y + v * s], [s * 0.52, y + (v + 0.01) * s]], day > 0.5 ? '#c98d6e' : '#3a2f78', 0.008 * s, { a: 0.55 }); } });
     if (!name) tickbox(ctx, 0, y, s * 0.6, 1, { col: ink, w: s * 0.06, seed: 3 + (seed % 7) });
   };
   ctx.save(); ctx.rotate(lean); ctx.translate(0, drop); if (grow < 1) ctx.scale(grow, grow);
   if (flash > 0) glow(ctx, 0, y, s * (near ? 1.25 : 1.9), '#ffd27a', 0.95 * flash);
-  if (!near || lit <= 0 || lit >= 1) board(near && lit < 1 ? 0 : lit);
+  if (!near || lit <= 0 || lit >= 1) board(near ? (lit < 1 ? 0 : 1) : E.sio(seg(lit, 0.1, 0.55))); // a far one grows bright as a whole
   else { board(0); const cut = lerp(y - 0.6 * s, y + 0.62 * s, lit); clipTo(ctx, rrect(-s, y - s, 2 * s, cut - y + s, 0), () => board(1)); line(ctx, [[-s * 0.5, cut], [s * 0.52, cut]], '#ffe9a8', Math.max(2, 0.02 * s), { a: 0.9 }); }
   if (!name && tick > 0) check(ctx, 0, y, s * 0.68, tick, { col: '#241a5c' });
   ctx.restore();
@@ -2101,6 +2170,16 @@ export function daughter(ctx, x, y, h, t, { dir = -1, tell = 0, sheet = 'back', 
 }
 // ---------- what the shadow tells: figures cut from one dark paper. Units: 100 = the height of a door; (0, 0) = left foot, up is negative ----------
 const hole = (ctx, sh, light) => fill(ctx, sh, light);
+/** What a school bag holds, as small dark shapes of radius 1: a star, a pencil, a paper plane, an apple, an open book, a ball, a kite */
+const LOOSE = [
+  (c, k) => fill(c, poly(Array.from({ length: 10 }, (_, e) => { const q = -Math.PI / 2 + (e * Math.PI) / 5, R = e % 2 ? 0.46 : 1.08; return [Math.cos(q) * R, Math.sin(q) * R]; })), k),
+  (c, k, hi) => { fill(c, poly([[-1.3, -0.24], [0.75, -0.24], [1.3, 0], [0.75, 0.24], [-1.3, 0.24]]), k); fill(c, rrect(-0.98, -0.24, 0.12, 0.48, 0), hi); },
+  (c, k, hi) => { fill(c, poly([[-1.15, -0.5], [1.25, 0], [-1.15, 0.62], [-0.72, 0.06]]), k); line(c, [[-0.72, 0.06], [1.05, 0]], hi, 0.09); },
+  (c, k) => { fill(c, blob([[0, -0.5], [0.55, -0.72], [0.95, -0.1], [0.55, 0.8], [0, 0.68], [-0.55, 0.8], [-0.95, -0.1], [-0.55, -0.72]], 0.95), k); line(c, [[0, -0.5], [0.12, -1.08]], k, 0.17); fill(c, blob([[0.12, -0.88], [0.5, -1.22], [0.72, -0.98], [0.42, -0.76]], 0.9), k); },
+  (c, k, hi) => { fill(c, poly([[0, -0.42], [-1.15, -0.62], [-1.15, 0.5], [0, 0.72], [1.15, 0.5], [1.15, -0.62]]), k); line(c, [[0, -0.36], [0, 0.66]], hi, 0.1); for (const v of [-0.2, 0.1]) for (const d of [-1, 1]) line(c, [[d * 0.28, v], [d * 0.88, v - 0.1]], hi, 0.08); },
+  (c, k, hi) => { fill(c, circ(0, 0, 0.86), k); line(c, curveOpen([[-0.78, -0.3], [0, 0.02], [0.78, -0.3]], 8), hi, 0.1); line(c, curveOpen([[-0.7, 0.42], [0, 0.26], [0.7, 0.42]], 8), hi, 0.1); },
+  (c, k) => { fill(c, poly([[0, -1], [0.72, -0.12], [0, 0.95], [-0.72, -0.12]]), k); line(c, curveOpen([[0, 0.95], [0.3, 1.25], [0.05, 1.5], [0.32, 1.8]], 6), k, 0.12); },
+];
 const TALE = [
   { w: 118, draw(ctx, t, c, hi) { // the school
     fill(ctx, poly([[4, 0], [4, -58], [-3, -58], [30, -80], [42, -88], [42, -104], [37, -104], [50, -124], [63, -104], [58, -104], [58, -88], [70, -80], [103, -58], [96, -58], [96, 0]]), c);
@@ -2135,16 +2214,20 @@ const TALE = [
 const TALEX = TALE.reduce((l, f) => [...l, l.at(-1) + f.w + 10], [0]);
 /**
  * HER SHADOW TELLS: the figures stand on one dark ribbon that runs to the right, each grows out of the end of the one before.
- * (x, y) = where the ribbon leaves her hand / its base line, s = px per unit, front(i) = 0…1 how far figure i has grown, light = colour of the wall that shines through the holes
+ * (x, y) = the left end of its base line, s = px per unit, front(i) = 0…1 how far figure i has grown, light = colour of the wall that shines through the holes
+ * from = the open school bag on the screen: what is in it springs out in a small arc and tumbles down to the base line, pour = seconds since the lid is open
  */
-export function shadowTale(ctx, x, y, s, t, front, { colour = '#4a3578', light = '#ffe9b4', from = null } = {}) {
+export function shadowTale(ctx, x, y, s, t, front, { colour = '#4a3578', light = '#ffe9b4', from = null, pour = 1 } = {}) {
   const n = TALE.length; let last = -1; for (let i = 0; i < n; i++) if (front(i) > 0) last = i;
+  if (from && pour > 0) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); const [a, b] = [(from[0] - x) / s, (from[1] - y) / s], sw = 3 * Math.sin(t * 2.6), way = curveOpen([[a - 1, b + 2], [a + 5, b - 18], [a + 22, b - 22 + 0.4 * sw], [a + 38, b + 12 + sw], [a + 45 - sw, b * 0.5], [-10 + 0.5 * sw, b * 0.24], [4, -10], [12, -3]], 9), m = way.length - 1, gone = 0.32 * pour + 1.02 * (1 - Math.exp(-4.2 * pour));
+    for (let i = Math.max(0, Math.ceil((gone - 1) / 0.132)); i * 0.132 < gone; i++) { const v = gone - i * 0.132, j = Math.min(m - 1, Math.floor(v * m)), f = v * m - j, p = [lerp(way[j][0], way[j + 1][0], f), lerp(way[j][1], way[j + 1][1], f)], r = lerp(6.5, 11.5, Math.min(1, v * 1.6)) * Math.min(1, v * 14) * (1 - 0.7 * E.inQ(seg(v, 0.9, 1)));
+      ctx.save(); ctx.translate(p[0] + 4 * (rn(i + 5) - 0.5), p[1] + 3 * (rn(i + 9) - 0.5)); ctx.rotate(1.1 * Math.sin(i * 2.3) + (i % 2 ? 1 : -1) * 1.4 * v); ctx.scale(r, r); LOOSE[i % LOOSE.length](ctx, colour, light); ctx.restore(); }
+    ctx.restore(); }
   if (last < 0) return;
   const end = TALEX[last] + (TALE[last].w + 4) * E.sio(clamp(front(last) * 1.3));
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   const top = [], N = 60; for (let i = 0; i <= N; i++) { const X = (end * i) / N; top.push([X, -1.6 - 1.5 * Math.sin(X * 0.05 + t * 3) - 3 * Math.exp(-(((X - end) / 14) ** 2)) * 2]); }
   fill(ctx, poly([...top, [end + 5, 2], [0, 7]]), colour);
-  if (from) { const [a, b] = [(from[0] - x) / s, (from[1] - y) / s]; fill(ctx, limb([[a, b], [a + 26, b + 34 + 4 * Math.sin(t * 3)], [2, -26], [10, 0]], [3.4, 5, 7, 9], { n: 30 }), colour); }
   for (let i = 0; i <= last; i++) { const u = front(i); if (u <= 0) continue; ctx.save(); ctx.translate(TALEX[i], 0); const g = E.back(clamp(u)), w = 1 - clamp(u); ctx.transform(0.55 + 0.45 * Math.min(1, g), 0, -0.5 * w, g, 0, 0); TALE[i].draw(ctx, t, colour, light); ctx.restore(); }
   ctx.restore();
 }
@@ -2286,9 +2369,9 @@ export function carBeforeHouse(ctx, t, { pull = 1, from = null, push = 0, key = 
   if (low > 0.5) about(S(2.1), 0, low, () => ctx.drawImage(C, 0, 436 * ky, 2120 * kx, 804 * ky, -100, 376, 2120, 804));
   about(S(2.1), 0, 0, () => (low > 0.5 ? ctx.drawImage(C, 0, 0, 2120 * kx, 440 * ky, -100, -60, 2120, 440) : ctx.drawImage(C, -100, -60)));
   about(S(3.2), 0, 0, () => { ctx.drawImage(nextSeat(), 1600 - 280, 560 - 40);
-    // the hand with the key comes up from behind the seat
-    const up = 1 - key, hx = 1012 - 150 * up, hy = 584 + 330 * up + 3 * Math.sin(t * 1.7) * swing, a = 0.3 * swing * Math.sin(t * 8.2) + 0.03;
-    ctx.save(); ctx.translate(hx, hy); ctx.rotate(-0.42 + 0.25 * up); ctx.translate(-TIPS[0], -TIPS[1]); const ring = (part) => { ctx.save(); ctx.translate(...TIPS); ctx.rotate(0.42 - 0.25 * up); keys3(ctx, 1, 0, 1.02, a, part, Math.PI - 0.1 - a); ctx.restore(); };
+    // the hand with the key comes up from behind the seat: it is further away than your head and so smaller, and the yellow sleeve leads to it
+    const up = 1 - key, hx = 1090 - 130 * up, hy = 612 + 290 * up + 3 * Math.sin(t * 1.7) * swing, a = 0.3 * swing * Math.sin(t * 8.2) + 0.03;
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(-0.34 + 0.25 * up); ctx.scale(0.72, 0.72); ctx.translate(-TIPS[0], -TIPS[1]); const ring = (part) => { ctx.save(); ctx.translate(...TIPS); ctx.rotate(0.34 - 0.25 * up); keys3(ctx, 1, 0, 1.24, a, part, Math.PI - 0.1 - a); ctx.restore(); };
     ring(1); ctx.drawImage(keyHand(), 0, 0); ring(2); ctx.restore();
     if (glint > 0.02) { wash(ctx, hx + 4, hy + 60, 120, '#ffe6a8', 0.75 * glint); for (const r of [0, Math.PI / 2]) { const l = 62 * glint; line(ctx, [[hx + 2 - Math.cos(r) * l, hy + 58 - Math.sin(r) * l], [hx + 2 + Math.cos(r) * l, hy + 58 + Math.sin(r) * l]], '#fff8e2', 3.4, { a: glint }); } }
     ctx.save(); ctx.translate(500 + 7 * look, 404); ctx.rotate(0.03 * look); ctx.drawImage(driver(), -430, -300); ctx.restore(); });

@@ -681,3 +681,329 @@ Kein Muss-Punkt offen. Was bleibt:
 - 4.19: Die erste Sekunde ist absichtlich ruhig.
 - Rechenzeit in 1080p teils über der Vorgabe von 250 ms je Bild: 4.30 und 4.31 bis 290 ms, die Übergänge bei 585,4 bis 585,8 s 0,6 bis 0,9 s, bei 616 s rund 1 s, bei 623,2 bis 624 s bis 2,2 s. Bei 629,8 s malt ein Bild einmalig rund 18 s vor. Das kostet nur Renderzeit, man sieht es nicht.
 - `docs/shots.md` und `data/rows.json` sind erzeugt und kennen meine letzte Korrektur an der Bildzeile 4.30 noch nicht. Einmal `python3 tools/shots118.py .` laufen lassen, wenn beide Stationen fertig sind.
+
+# Motion-Kritik · Film 118 · AGI, Explained in 20 Minutes
+
+## Station 3 · Runde 1 · Note 7,3
+
+Geprüft: 5:39,95 bis 8:45,73 (339,95 bis 525,73 s), Zeilen 3.01 bis 3.47. Grundlage: `/tmp/f118/s3/abgabe.mp4` (960×540), Bögen, Streifen, Einzelbilder.
+Werkzeuge: `pruefen.mjs` 1 Fund (KANTE 7:29,44, 3.18 → 3.26, bis 22 von 255) · `pruefen.py` 19 Sprünge (echt: 7:22,92 und 7:25,32 Roboterarm, 7:43,92 dunkles Vollbild), keine Blitze, 4 harte Schnitte (Werbepause und drei im Interviewclip), Bewegung 1,04 / 5,60, Stillstand 1,9 %.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 7,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 8 |
+| Eigene Motive (vor den Referenzbildern benotet) | 8,5 |
+| Bewegung und Kamera | 6,5 |
+| Übergänge | 7 |
+| Abwechslung | 8 |
+| **Gesamt** | **7,3** |
+
+Die Station trägt: Domino-Allee, Turm aus Decken, Lichtkante über den Hang, Tür und Lichtstrich im Flur, Blatt als Horizont des Lebens sind eigen und stehen neben den Referenzbildern. Von der 8 halten sie ab:
+der runde Tisch (3.24), wo gerade die Note fehlt, um die es geht, und alles in Einzelbildern umschlägt; gezeichnete Körper, sobald Arme etwas tun (3.13, 3.24, 3.33, 3.47); drei Orte in dreieinhalb Sekunden (3.06) und fünf Übergänge, die durch ein einfarbiges Vollbild gehen.
+
+### Motiv-Abgleich
+Alle Bilder eigen. Knapp daneben, aber deutlich anders: 3.41 (ein Brief, durch den die Stadt scheint) zu #113 S.16 (Blatt für Blatt gegen das Fenster) · 3.05 (Bodenfahrt mit tastendem Licht) zu #126 · kleines Waagen-Zeichen in 3.43 zu #123 und #102.
+
+### Die fünf schwächsten Szenen
+**1. 3.24 Der runde Tisch · 439,2 bis 445,6**
+Was stört: Ohne Ton sieht man falten, drehen, zerknüllen, aber keine Note, obwohl genau die Schleife „versuchen, benoten, noch einmal“ gemeint ist. Das Tuch liegt von einem Bild aufs andere flach (440,14 · 443,26), wird in 0,1 s halb, in 0,1 s viertel (443,44 bis 443,86), der Ellbogen des Arms klappt in zwei Bildern um (442,84 → 442,92). Die Helferin hat Schläuche statt Arme, viereinhalb Köpfe lang.
+Stattdessen: Eine klare Runde auf ihr Wort statt zweieinhalb. Der Arm zieht das Tuch glatt und faltet zweimal (sichtbar, je 0,4 s), der Tisch trägt es herüber, am Tischrand steht das Notenschild, sein Kasten füllt sich, dann drückt die Helferin das Tuch mit beiden Händen zusammen, der Haken geht wieder aus, und der Tisch dreht zurück. Arme mit Ellbogen, Person näher am Tisch.
+Code: `scenes/s3.mjs`, Bild 3.24
+
+**2. 3.33 Ihr Schatten erzählt · 475,5 bis 479,0**
+Was stört: Der Schatten hat 0,35 s keinen Kopf und bis 476,35 nur eine halbe Stirn, weil er schneller wächst als der Lichtfleck. Danach steht ihr Arm nach hinten über den Ranzen ab, aus der Hand fällt ein Schlauch zu Boden.
+Stattdessen: Kopf vom ersten Bild an ganz im Licht. Die Geschichte kommt aus ihrem Schulranzen: Die Klappe springt auf, ein Band aus Schatten fließt heraus und wird Schulhaus, Hund, Freundin, Regen, Bus. Beide Arme reden vorn.
+
+**3. 3.13 bis 3.15 Du am Bett · 395,6 bis 409,2**
+Was stört: Arme sind gebogene Rohre ohne Ellbogen, dicker als der Hals, der Rumpf hängt als Sack zwischen den Kissen, der Kopf von oben sieht aus wie ein Schirm. Sechs Sekunden lang das größte Ding im Bild.
+Stattdessen: Schultern, Oberarm, Ellbogen, Unterarm mit Falten am Knick, Hände, die den Stoff wirklich greifen; Telefon sichtbar zwischen Ohr und Schulter. Gleiche Kamera, gleiches Licht.
+
+**4. 3.06 Drei Orte in einem Satz · 361,0 bis 364,8**
+Was stört: Jeder Ort steht 0,6 bis 0,8 s, dazwischen ein dunkles (361,9) und ein lila Vollbild (363,25), danach Stoffstreifen, die in Dielen überblenden. Man erkennt Korb und Tisch, das Bett kaum: Es ist ein Zelt mit Bettgestell, und das Laken fällt nie auf ein Bett.
+Stattdessen: Schnitte über Dinge, nie über Farbe: Klotz fällt an der Linse vorbei und gibt den Tisch frei, während er noch zu sehen ist; das Laken wird vom Tisch hochgeworfen und fällt auf ein Bett, das man von Anfang an sieht. Jeder Ort steht ab seinem Wort mindestens 0,8 s frei.
+
+**5. 3.29 Keine Note, für kein Geld · 463,9 bis 467,1**
+Was stört: Beginnt mit 0,15 s Schwarz (463,98). Ein Mann bietet einer runden Scheibe Münzen an: Verkehrsschild, Spiegel, Mond? Bis hier war eine Note immer ein Kasten mit Haken, erst in 3.46 heißt der leere Kreis GRADE.
+Stattdessen: Am Pfosten hängt dasselbe kleine GRADE wie in 3.46, der leere Kreis ist damit vom ersten Augenblick an die fehlende Note; der Hügel schiebt sich so davor, dass über seiner Kante immer schon die nächste Landschaft steht.
+
+### Muss
+1. **3.24** Note sichtbar machen, Falten ohne Umschlag, Roboterellbogen ohne Klappen, Arme der Helferin mit Ellbogen und richtiger Länge (Szene 1).
+2. **3.33** Schatten nie ohne Kopf, Arm nicht nach hinten (Szene 2).
+3. **3.13 bis 3.15** Arme, Schultern und Hände am Bett neu (Szene 3).
+4. **3.47** (524,3 bis 525,7) Die Hand mit dem Schlüssel wächst ohne Unterarm und Ärmel aus der Schulter.
+5. **3.09** (372,0 bis 375,0) Hand am Kinn ist ein Klumpen ohne Finger, der Ellbogen eine Ecke.
+6. **Einfarbige Vollbilder:** 3.04 → 3.05 (356,97 bis 357,15), 3.06 (361,9 und 363,25), 3.12 → 3.13 (395,36 reines Blau), 3.28 → 3.29 (463,98 Schwarz).
+7. **3.06** beruhigen (Szene 4).
+8. **3.07 → 3.08** (369,2 bis 369,6) Das Knäuel wird ein Haufen weißer Scherben mit lila Splittern statt zerknülltem Papier.
+9. **3.22** NOTHING steht bis etwa y = 914, also im Untertitelband.
+10. **3.18 → 3.26** KANTE 449,44 bei u = 1 (6 Felder).
+
+### Kann
+1. **3.26, 3.27** Preis an jedes Schild: Nur am Weg liegen Münzen, die Schilder selbst haben keinen Preis. An jeden Fuß einen Stapel, oben eine Münze, unten ein Turm; oben stehen drei Schilderpaare aufeinander, lieber drei Schilder weniger.
+2. **3.29** GRADE am Pfosten (Szene 5).
+3. **3.25** Schatten der Münzen liegen zwei Bilder vor den Münzen auf dem Tisch (446,85).
+4. **3.32** Beim Hereinkommen (470,68 bis 470,82) ist der Zeigefinger ein hoher Bogen ohne Gelenk.
+5. **3.16** Die Kamera steht nach der Landung unruhig, weil Urkunden, Scheibe und Lichtkegel gleichzeitig ziehen.
+
+### Bleibt so
+3.02 Lichthaken über dem Blatt · 3.03 Umschlag · 3.04 Handtuch als Gebirge · 3.05 Fahrt durch die drei Wohnungen (nur der dunkle Anfang nicht) · 3.07 Dielen mit 25 Versuchen · 3.11, 3.12 zwei Bäume · 3.14 HER MOTHER am Deckenturm · 3.16, 3.17 Kinderzimmer · 3.18 Weg der Ahnen ·
+3.19 bis 3.21 Domino-Allee mit Strichliste · 3.25 Münzregen · 3.27 Lichtkante (Timing, Haken, die zwei leeren Kästen im Licht) · 3.28 beide Hälften samt Puppenmantel · 3.30 bis 3.32 Flur mit Schärfewechsel · 3.34 bis 3.39 · 3.40 bis 3.46
+
+### Satz für Satz
+| Zeile | was das Bild ohne Ton sagt | Urteil |
+|---|---|---|
+| 3.01 | Ein müder Mann knipst morgens vor einer Tafel voller offener Kästen die Lampe aus | gut |
+| 3.02 | Du legst den Stift hin, alle Kästen füllen sich mit Maschinenlicht | sehr gut |
+| 3.03 | Ein Umschlag mit seinem Grund, das Siegel glüht | sehr gut |
+| 3.04 | Eine Greifhand scheitert an einem Berg, der ein Handtuch ist | sehr gut |
+| 3.05 | Eine Greifhand tastet sich durch fremde Wohnungen | sehr gut |
+| 3.06 | Klötze, Handtuch, Zelt? Alles vorbei, bevor man es hat | Muss |
+| 3.07 | Viele Versuche, etwa jeder zweite ist ein Knäuel | sehr gut |
+| 3.08 | Ein Knäuel zersplittert und ist meine Liste, das Licht liegt auf FOLD A TOWEL | Idee gut, Übergang Muss |
+| 3.09 | Ein Mann, sprechende Scheiben, er schreibt BOOK A RESTAURANT dazwischen | gut, Hand am Kinn Muss |
+| 3.10 | Echter Clip | gut |
+| 3.11, 3.12 | Ein Baum wächst von unten nach oben, einer kopfüber aus der Maschine | sehr gut |
+| 3.13 | Jemand macht mit Telefon am Ohr ein Bett | verständlich, Körper Muss |
+| 3.14 | Unter meinem Bett liegen die Decken aller Mütter | sehr gut |
+| 3.15 | Hände: Millionen Jahre, Algebra: ein paar tausend | sehr gut |
+| 3.16 | Die Maschine nimmt meine Urkunden von der Wand | sehr gut |
+| 3.17 | An Schuh, Handtuch und Bett rutscht sie ab | gut |
+| 3.18 | Hinter mir stehen alle, hinter ihr niemand | sehr gut |
+| 3.19 | Sie stellt sich allein eine Reihe Steine auf | gut |
+| 3.20 | Die Reihe bricht ab, der Kasten bleibt leer | sehr gut |
+| 3.21 | Die ganze Nacht, Strich um Strich, dann der Haken | sehr gut |
+| 3.22 | Aus dem Haken fällt eine einzige Münze | sehr gut |
+| 3.23 | Dieselbe Scheibe vor einem Berg aus Handtuch | gut |
+| 3.24 | Ein Arm faltet, jemand zerknüllt. Wer benotet? | Muss |
+| 3.25 | Das Handtuch versinkt in Münzen | sehr gut |
+| 3.26 | Schilder an einem Hang, Münzen am Weg, jemand prüft | halb klar |
+| 3.27 | Licht läuft den Hang herunter und hakt ab, oben zuerst | sehr gut |
+| 3.28 | Stern geschafft, Mantel eingelaufen | sehr gut |
+| 3.29 | Ein Mann auf Geld vor einer runden Scheibe | halb klar |
+| 3.30, 3.31 | Der Flur, mein Mantel, die Uhr springt an: 8:47 | sehr gut |
+| 3.32 | Schlüssel in der Hand, dahinter wird sie scharf | sehr gut |
+| 3.33 | Ihr Schatten erzählt eine lange Geschichte | Idee sehr gut, Kopf und Arm Muss |
+| 3.34, 3.35 | Uhr, dann sie | sehr gut |
+| 3.36 | Wir sitzen auf der Treppe, die Blase platzt | sehr gut |
+| 3.37 | Ich gehe, das Licht wird schmal, sie lässt das Blatt sinken | sehr gut, bestes Bild der Station |
+| 3.38, 3.39 | Der Lichtstrich wird meine Zeile: DECIDE WHAT MATTERS | sehr gut |
+| 3.40 | Ich will etwas sagen und lasse es | sehr gut |
+| 3.41 | Durch den Brief scheint die andere Stadt | sehr gut |
+| 3.42 | Auf dieser einen Linie steht mein Leben | sehr gut |
+| 3.43 | Das Telefon ordnet meinen Morgen | gut |
+| 3.44 | Es rät nach, und über jedem Versuch bleibt der Kasten leer | sehr gut |
+| 3.45 | Abends stehe ich selbst davor | gut |
+| 3.46 | Jeden Morgen, nie eine Note | sehr gut |
+| 3.47 | Im Auto, der Motor aus, sie steht im Fenster | gut, Hand Muss |
+
+### Selbst ausgebessert
+Ganze Station im neuen Stand: `/tmp/f118/kritik/s3/neu/nachher.mp4` (960×540, Sekunde 0 = 339,97) · Bogen nur mit den geänderten Zeilen: `/tmp/f118/kritik/s3/nachher.jpg`. Geändert wurden nur `scenes/s3.mjs`, `lib/f118_s3.mjs` und neun Zeilen in `docs/pictures.tsv` (3.06, 3.08, 3.09, 3.13, 3.24, 3.26, 3.29, 3.33, 3.47). „Reihe“ heißt: Bild für Bild angesehen.
+
+| Punkt | Zeile | Was jetzt zu sehen ist | Zeitbereich | geprüft mit |
+|---|---|---|---|---|
+| Muss 1 | 3.24 | Am runden Tisch steht die Karte GRADE mit einem Kasten. Arm zieht glatt, faltet, faltet, Haken. Halbe Drehung, ein Mensch zerknüllt das Tuch mit beiden Händen, der Haken geht aus, noch einmal. Alle Arme mit Ellbogen, nichts schlägt mehr in einem Bild um | 439,2 bis 445,3 | Reihe, `pruefen.mjs`, `pruefen.py` |
+| Muss 2 | 3.33 | Schatten vom ersten Bild an mit Kopf, beide Hände reden vorn, die Geschichte purzelt aus dem Ranzen | 475,4 bis 479,0 | Reihe, `pruefen.mjs` |
+| Muss 3 | 3.13 bis 3.15 | Du im Profil über dem Bett: Schulter, Ellbogen, Unterarm, Hände am Stoff, Telefon zwischen Ohr und Schulter | 395,5 bis 409,5 | Reihe, `pruefen.mjs` |
+| Muss 4 | 3.47 | Schlüsselhand kleiner, gelber Ärmel mit Bündchen führt zu ihr | 523,8 bis 525,7 | Reihe, KANTE 524,33 behoben |
+| Muss 5 | 3.09 | Ellbogen auf dem Knie, Hand mit Fingern, Stiftende an den Lippen | 371,8 bis 375,1 | Standbilder, `pruefen.mjs` |
+| Muss 6 | 3.04 → 3.05 | In der dunklen Falte steht schon die Hausfront mit dem Lichtspalt | 356,7 bis 357,7 | Reihe |
+| Muss 6 | 3.12 → 3.13 | Ein Laken fliegt vor den Bäumen hoch, darauf der Schatten der Person, die es wirft; es fällt auf dein Bett | 394,8 bis 395,7 | Reihe, `pruefen.mjs` |
+| Muss 6 | 3.28 → 3.29 | Statt Schwarz geht hinter dem Hügel die Sonne auf | 463,2 bis 464,6 | Reihe, `pruefen.mjs` |
+| Muss 6, 7 | 3.06 | Drei Orte mit Schnitten über Dinge: Ein langer Bauklotz fällt an der Linse vorbei und gibt den Tisch frei, dann fährt die Kamera am Stapel der gefalteten Tücher vorbei ins Schlafzimmer. Bett von Anfang an zu sehen. Beide Vorbeifahrten dauern nach der Nachprüfung noch einmal gut ein Drittel länger | 361,0 bis 364,9 | Reihe, `pruefen.mjs`, `pruefen.py` (keine harten Schnitte mehr) |
+| Muss 8 | 3.07 → 3.08 | Das Tuch wird eine Papierkugel mit Schrift und geht als Liste auf, keine lila Splitter | 369,0 bis 369,9 | Reihe, `pruefen.mjs` |
+| Muss 9 | 3.22 | NEXT TO NOTHING liegt weiter hinten, Unterkante y = 834 | 435,5 bis 437,4 | Standbild gemessen |
+| Muss 10 | 3.18 → 3.26 | Kein Sprung am Ende des Übergangs, keine weißen Schlitze | 448,1 bis 449,5 | `pruefen.mjs`, Reihe |
+| Kann 1 | 3.26, 3.27 | Münzstapel als Preis am Fuß jedes Schildes: oben eine Münze, unten Türme. Drei doppelte Schilder weg | 448,5 bis 456,6 | Reihe |
+| Kann 2 | 3.29 | GRADE hängt am Pfosten unter der leeren Tafel | 463,9 bis 467,4 | Standbilder |
+| Kann 3 | 3.25 | Schatten läuft erst beim Aufprall unter der Münze heraus | 445,9 bis 448,2 | Reihe |
+| Kann 4 | 3.32 | Schlüssel kommen von links herein, kein hoher Fingerbogen | 470,6 bis 470,9 | Reihe |
+| zusätzlich | 3.23 → 3.24 → 3.25 | Kamerakippung nach oben und wieder hinunter gleichmäßiger geführt, Spitzentempo 48 und 40 % niedriger | 438,5 bis 439,7 und 445,2 bis 446,3 | Reihe, `pruefen.py` |
+| zusätzlich | 3.28 | Fernes Schild wird weich hell statt in einem Bild | 463,4 bis 463,8 | Reihe |
+
+Messwerte vorher → nachher: harte Schnitte 4 → 3 (alle drei im Interviewclip) · Blitze keine → keine · Bewegung Mitte 1,04 → 0,97, obere 10 % 5,60 → 5,49 · Stillstand 1,9 → 2,2 % · Rechenzeit je Bild fast unverändert (454 bis 455 s: 348 → 349 ms; 463 bis 464 s: 305 → 342 ms).
+`pruefen.mjs` über die ganze Station in Stücken: überall „Alles in Ordnung“, ebenso die Nähte zu Station 2 und Station 4. `pruefen.py` meldet noch 20 Sprünge (vorher 19); alle angesehen, es sind schnelle Gegenstände (Hand, Münze, Vorhang, Seifenblase, Tür) und keine Umschaltungen.
+Gemeinsam genutzte Funktionen (Station 2: `LECT`, `lectBenches`, `readingLamp`; Station 6: 13 Namen): Text samt allem, was sie aufrufen, mit dem Ausgangsstand verglichen, unverändert.
+
+### Noch offen
+Kein Muss-Punkt.
+- **3.16** Kamera nach der Landung (Kann 5) bewusst nicht angefasst: Die Szene steht unter „Bleibt so“.
+- **3.47** steht vor dem harten Schnitt auf 4.01 nur 1,4 s ohne Übergang; das gibt der Sprechtext vor und war vorher schon so.
+
+## Station 5 · Runde 1 · Note 7
+
+Geprüft: 11:05,7 bis 13:52,7 (665,74 bis 832,7 s), Zeilen 5.01 bis 5.46. Grundlage: `/tmp/f118/s5/abgabe.mp4`, Zeilenbilder, Halbsekunden-Bögen, Übergangsstreifen, große Einzelbilder bei Zweifel.
+Werkzeuge: `pruefen.mjs` ohne Sprung, Schrift lesbar, `KURZ` bei 5.26 (0,6 s), 5.32 (0,8 s), 5.37 (0,9 s) · `pruefen.py` keine Sprünge, keine Blitze, 1 harter Schnitt, Bewegung 0,88 / 5,39, Stillstand 1,7 %, Helligkeit 120 (#123: 79 bis 90).
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 7,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 7,5 |
+| Eigene Motive (vor den Referenzbildern benotet) | 7 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 7 |
+| Abwechslung | 7,5 |
+| **Gesamt** | **7** |
+
+Ab 5.18 trägt fast alles: Flaschendrehen mit dem Bleistift, Elchfisch, Finsternis, Kaugummiturm, Vorhang zur Küche, Boxenstopp, Sämann, Papageienschatten, Scheibe in der Kapuze. Das ist Referenzniveau.
+Unter der 8 hält die Station die Treppenhalle (5.04 bis 5.14, 40 s fast immer dieselbe Vorderansicht): mittleres Lila von Wand zu Wand, kaum gerichtete Schatten, und genau dort, wo die Studie ihre Ergebnisse zeigt, zerschneiden die Stufen jeden Buchstaben. Dazu 5.16 (dunkel, halb leer), 5.27 (Lichtnetz über allem) und fünf Kreisblenden, vier davon in 13 Sekunden.
+
+### Motiv-Abgleich
+Kein Bild gehört einem anderen Film. Zwei Dinge sind trotzdem zu ändern:
+
+| Zeile | Bild | steht schon bei | Muss: neu als |
+|---|---|---|---|
+| 5.16, 5.17 | leerer Stuhl vor der Leuchtwand | „Abgenutzt“ (nur wenn der Satz ihn nennt, einmal je Film; Station 6 hat den Stuhl von 1859) | jemand, der die Mühe macht oder eben geht, kein Möbel |
+| 5.16 | ovale Aufnahme leuchtet als einziges Fenster in nachtblauer Wand | knapp neben dem Leitbild von #110 (ovales Schnittbild, beleuchtet wie ein Fenster in nachtblauer Wand) | nicht frontal, nicht das Oval allein: die Wand der dunklen Kästen muss das Bild sein |
+
+### Die fünf schwächsten Szenen
+**1. 5.06 und 5.14, Ergebnisse auf den Stufen · 11:29,9 bis 11:35,1 und 11:59,8 bis 12:02,3**
+Was stört: Neun Trittkanten schneiden MORE CANCERS FOUND, 44% LESS TO READ und MISSED / NOT MORE in Streifen, die 44 % sind kaum als Zahl zu erkennen. „MISSED NOT MORE“ ist kein Englisch. Welche Treppe die mit der Maschine ist, muss man sich seit 5.04 merken.
+Stattdessen: Die Halle bekommt feste Orte für Schrift. Die Gruppen stehen an der Wand unter ihrem Raum, das Ergebnis steht unzerschnitten auf glattem Grund. Der Satz zu 5.14 muss heißen: nicht mehr übersehen, ohne dass man „keine mehr übersehen“ lesen kann.
+
+**2. 5.04 Zwei Räume · 11:22,9 bis 11:27,3**
+Was stört: Größtes Ding im Bild ist das Schild des vorigen Satzes, hellstes Ding ein leeres Fenster in der Mitte. Die zwei Räume, um die es geht, hängen klein am Rand, der rechte ist drei Sekunden leer.
+Stattdessen: Die zwei Räume sind das Bild, groß, angestrichen als zwei Gruppen, und der einzige Unterschied ist die Scheibe: links eine Ärztin mit ihr, rechts zwei ohne.
+
+**3. 5.16 und 5.17 Wand der dunklen Kästen · 12:06,2 bis 12:11,4**
+Was stört: Rechte Bildhälfte fast schwarz, ein leerer Stuhl als Hauptdarsteller, fünf Sekunden kaum Bewegung. YEARS allein ist kein Schild. „Nobody goes to that trouble“ ist nicht zu sehen.
+Stattdessen: Kristina Lång, klein, mit ihrem Schlüsselbund aus Arbeit fertig: Sie hat diesen einen Kasten angemacht. Ringsum Hunderte dunkle, die man als Knochen, Zähne, Lungen erkennt. Bei „nobody“ geht sie, und niemand steht mehr vor der Wand.
+
+**4. 5.27 Tisch von oben · 12:44,9 bis 12:47,9**
+Was stört: Ein dichtes helles Adernetz läuft über Holz, Tassen, Ärmel und Hände. Das Auge findet weder die zwei Hände noch den dunklen Fleck, und wer „It“ ist, sieht man nicht.
+Stattdessen: Die zwei Hände sind das Hellste, das Licht der Aufnahme fällt ruhig und weich auf den Tisch und hört vor den Händen auf. Die Scheibe liegt mit auf dem Tisch und hält ihren feinen Ring um genau den einen dunklen Fleck.
+
+**5. 5.22 Aufnahme am Fenster · 12:25,1 bis 12:30,3**
+Was stört: Fünf Sekunden fast Standbild in einem Satz mit drei Gedanken. „You ask the machine“ ist nur ein Aufblinken am Rand.
+Stattdessen: gleiches Bild (es ist schön), aber drei Beats: Du hältst die Aufnahme hoch, deine Mutter hebt den Kopf dazu, dann hebt sich die Scheibe vom Fensterbrett und kommt an den Schatten heran.
+
+### Muss
+1. 5.06, 5.08, 5.12, 5.14: Schrift unzerschnitten (11:29,9 · 11:39,9 · 11:54,7 · 11:59,8).
+2. 5.14: MISSED / NOT MORE neu formulieren.
+3. 5.16: YEARS allein ist missverständlich; leerer Stuhl raus.
+4. 5.33, 5.34: CHECK IN TWO YEARS liest sich wie „einchecken“ und sagt das Gegenteil des Satzes. Es geht darum, dass die Prüfung zwei Jahre dauert.
+5. 5.08 zu 5.09 (11:41,9 bis 11:42,6): Durch das Fenster stehen halb durchsichtige rosa Frauen genau in Kristina Långs Gesicht und Hand, die Füße in der Luft. Doppelbelichtung.
+6. 5.08 (11:39,5 bis 11:42): Der Haken kippt so flach und ist so angeschnitten, dass er ein L ist.
+7. 5.09, 5.13: Der Lichtfleck auf dem Absatz hat Sägezähne (11:42,2 bis 11:42,7).
+8. 5.11 bis 5.14: Der Haken steht frei auf seiner Spitze über einem runden Schatten, statt an der Wand zu lehnen.
+9. 5.15 (12:03,5 bis 12:05): Hinter dem Haken steht Kristina Lång als kopfloser weißer Kittel.
+10. 5.26: Ihr linker Unterarm ist halb so lang wie der Oberarm, der Ellbogen sieht aus wie ein Stumpf.
+11. 5.29: Du stehst mit dem ganzen Körper im Untertitelband (y 850 bis 1030).
+12. 5.39 zu 5.40 (13:30,8 bis 13:31,2): ein praktisch schwarzes Bild.
+13. 5.41: Deine Hand sitzt ohne Unterarm an der Schulter.
+14. 5.02: Namenskarte reicht unter y = 885 (bis 894); Titel gegen eine heutige Quelle prüfen.
+15. Übergänge: fünf Kreisblenden (5.20, 5.24, 5.26, 5.27, 5.28), vier davon zwischen 12:35 und 12:48. Mindestens zwei brauchen einen anderen Weg.
+
+### Kann
+- 5.03: Die Lostrommel ist klein und hinter Köpfen; die Lose in den Händen tragen kaum zwei Farben. „Gelost“ kommt nur mit Ton an.
+- Treppenhalle: gerichtete lange Schatten vom Fenster nach vorn, etwas Dunkles vorn an den Ecken, damit sie nicht flach wirkt.
+- 5.04: Das Schild zittert beim langsamen Zoom um einen Pixel.
+- 5.01 (11:06,5): Das warme Licht im Flur fällt in einem Einzelbild.
+- 5.16 zu 5.18: Das fliegende Blatt ist ein glattes graues Viereck ohne Papier und Licht.
+- 5.25: I DON'T KNOW steht 0,8 s frei.
+- 5.31: Die Hand der Frau am Hammer greift neben den Stiel.
+- 5.33: Der dritte Haken schwebt ohne Schatten vor dem Tank.
+- 5.38: Der Schatten ist eher Adler als Papagei (langer Hals, hängende Krallenfedern).
+- 5.39: Die Sprechblase setzt am Haar statt am Mund an.
+
+### Bleibt so
+5.01 Papier gegen Lampe · 5.03 Doppeltreppe · 5.05 Licht klettert die Stufen · 5.07 Träger mit dem Haken · 5.09, 5.10 Schnee, Birken, Brief, Bernsteinlicht · 5.12 Papierstern und Birkengrün im Fenster · 5.15 Haken als Lichtquelle mit dir und deiner Mutter · 5.18 bis 5.21 komplett · 5.23 Torbogen · 5.24, 5.25 · 5.28 · Turm, Schraube, Übungsblätter, Auktion, Vorhang zur Küche (5.29 bis 5.32) · 5.33 Reifen und Klatscher · 5.35 bis 5.37 · 5.39 Verkäufer mit Blase · 5.42 bis 5.46 komplett.
+
+### Satz für Satz
+| Zeile | was das Bild ohne Ton sagt | Urteil |
+|---|---|---|
+| 5.01 | Zwei gleiche Scheiben, die eine ist bedrucktes Papier mit Orden, die andere eine Lampe | trifft |
+| 5.02 | Winzige Ärztin zieht eine Aufnahme an einer Leuchtwand hoch, Namenskarte | trifft |
+| 5.03 | Menge teilt sich auf zwei Treppen, 100,000+ WOMEN | zwei Gruppen ja, Los nur halb |
+| 5.04 | Schild, Fenster, am Rand zwei kleine Räume, links eine Scheibe | schwach |
+| 5.05 | Goldenes Licht steigt beide Treppen hoch, links weiter | trifft |
+| 5.06 | Zerschnittene Schrift, links fliegen Blätter von den Stufen | Idee trifft, Schrift nicht |
+| 5.07 | Menge trägt einen riesigen goldenen Haken herein | trifft sehr |
+| 5.08 | Ärztin stoppt die Menge, der Haken ist ein L | trifft, Haken unklar |
+| 5.09 | Eine Frau liest YOU'RE FINE und geht in den Schnee | trifft, Weg dorthin doppelt belichtet |
+| 5.10 | In ihr glimmt ein Licht, das sie nicht sieht | trifft sehr |
+| 5.11 | Ärztin wartet, Haken steht herum | trifft |
+| 5.12 | Leute ziehen vorbei, Jahreszeiten wechseln, 2 YEARS | trifft |
+| 5.13 | Eine Frau bringt ihr einen Umschlag | trifft |
+| 5.14 | Gleich viele Lampen links und rechts, MISSED NOT MORE | Licht trifft, Schild nicht |
+| 5.15 | Der Haken leuchtet, du und deine Mutter davor | trifft sehr |
+| 5.16 | Eine helle Aufnahme in dunkler Wand, leerer Stuhl | Aufnahme ja, Mühe nein |
+| 5.17 | Licht flackert und geht aus | trifft |
+| 5.18 | Kind allein am Pult mit leerem Blatt | trifft |
+| 5.19 | Leeres Feld gibt 0, Bleistift dreht sich, Kreuz bei B | trifft sehr |
+| 5.20 | I DON'T KNOW gibt 0, auch hier kreist der Stift | trifft sehr |
+| 5.21 | Er zeichnet ein Tier, das es nicht gibt | trifft sehr |
+| 5.22 | Du hältst eine Aufnahme mit Schatten ans Licht, deine Mutter daneben | trifft, steht aber still |
+| 5.23 | Tor mit IT'S NOTHING., unten im Sand may contain mistakes | trifft sehr |
+| 5.24 | Die Aufnahme leuchtet als Himmel, I'M SURE OF THAT | trifft sehr |
+| 5.25 | Dunkle Scheibe mit Lichtring, I DON'T KNOW | trifft sehr |
+| 5.26 | Ärztin mit Stethoskop als Fragezeichen, deine Mutter vor ihr | trifft, Arm falsch |
+| 5.27 | Lichtnetz über einem Tisch, irgendwo zwei Hände | schwach |
+| 5.28 | Die 0 wird wegradiert, ein goldener Punkt geklebt | trifft sehr |
+| 5.29 | Riesiger Automat voller Punkte, du davor | trifft, du im Untertitel |
+| 5.30 | Leute im Sockel drehen, die Punkte rollen in ihre Scheibe | trifft |
+| 5.31 | Sie schreiben Blätter, dann hängt dein Schulblatt in der Auktion für $2,000 | trifft sehr |
+| 5.32 | Dasselbe Blatt am Kühlschrank deiner Kindheit | trifft sehr |
+| 5.33 | Boxenstopp, Haken auf alles, SAFE? liegt am Boden | trifft |
+| 5.34 | SAFE? mit leerem Kasten bleibt liegen, CHECK IN TWO YEARS | Schild missverständlich |
+| 5.35 | Riese sät Punkte, du arbeitest im Haus | trifft sehr |
+| 5.36 | Andere kommen dazu und säen mit | trifft |
+| 5.37 | Pflegerin legt eine Spur von Tür zu Tür, das Boot folgt | trifft |
+| 5.38 | Kind sagt auf, sein Schatten ist ein Vogel, der Punkt bleibt hinter dem Rücken | trifft |
+| 5.39 | Verkäufer mit TRUST US, Pflegerin zeigt auf die Spur | trifft sehr |
+| 5.40 | Lampe geht an, du sitzt am Tisch | trifft, davor schwarz |
+| 5.41 | Du prüfst, die Scheibe sitzt klein auf Büchern | trifft, Arm falsch |
+| 5.42 | Zehn Karten, die Namen werden geschwärzt | trifft sehr |
+| 5.43 | Untere Hälften bleiben, obere kommen zurück: YOURS, ITS | trifft sehr |
+| 5.44 | Drei Paare passen nicht und glühen | trifft sehr |
+| 5.45 | Erbauer pressen sich ans Fenster und schauen auf dein Blatt | trifft sehr |
+| 5.46 | Dein Mantel dreht sich um, in der Kapuze leuchtet die Scheibe | trifft sehr |
+
+### Selbst ausgebessert
+
+Geprüft mit: **B** = Standbild selbst angesehen · **V** = Vorschau in halber Größe, Streifen selbst angesehen, dazu `pruefen.py` und `pops.py` · **P** = `pruefen.mjs` (665,8 bis 834 s in Stücken: überall kein Sprung, Schrift lesbar).
+
+**Fünf schwächste Szenen, neu gebaut**
+| Zeile | was sich geändert hat | Zeit | geprüft |
+|---|---|---|---|
+| 5.03 bis 5.15 | Treppenhalle: Alle Worte stehen als Buchstaben aus Licht auf einem glatten Fries über den Fenstern, keine Stufe schneidet sie mehr. Darunter zwei große Lesesäle mit WITH AI und WITHOUT AI: links eine Ärztin mit der Scheibe, rechts zwei Ärztinnen. Lose und Trommel in zwei Farben. 5.14 heißt jetzt MISSED: NO MORE THAN WITHOUT AI | 677,6 bis 725 s | B V P |
+| 5.07, 5.08, 5.11 bis 5.14 | Der Haken wird an Stangen getragen, ist immer als Haken zu lesen und lehnt danach mit Schatten am Treppenlauf. Lichtfleck ohne Sägezähne | 695 bis 722 s | B V P |
+| 5.15 | Du und deine Mutter kommt an der Kamera vorbei herein (sie sprangen vorher in einem Einzelbild auf). Kristina Lång steht frei, nicht mehr hinter dem Haken | 722 bis 724 s | B V P |
+| 5.16, 5.17 | Archivwand: ein heller Kasten mit goldenem Haken unter Hunderten dunklen. Kristina Lång zieht drei Schilder herunter, BREAST SCANS, SWEDEN, IT TOOK YEARS, und geht ins Dunkel. Der Stuhl ist weg, das Blatt hat Papier und Licht | 724,9 bis 732,5 s | B V P |
+| 5.22 | drei Schläge: hochhalten, die Mutter hebt den Kopf, die Scheibe steigt vom Fensterbrett und legt ihren Ring um den Schatten | 743,9 bis 750,6 s | B V P |
+| 5.27 | Tisch: Das Licht der Aufnahme liegt unter Tassen und Händen, die Hände sind am hellsten, die Scheibe hält den Ring um den dunklen Fleck | 764,2 bis 767,7 s | B V P |
+
+**Übrige Muss-Punkte**
+| Zeile | was sich geändert hat | Zeit | geprüft |
+|---|---|---|---|
+| 5.02 | Namenskarte höher (Unterkante y 858), neuer Titel: Associate professor, Lund University (lunduniversity.lu.se, 30. Januar 2026) | 673 bis 676,5 s | B V P |
+| 5.08 zu 5.09 | keine halb durchsichtigen Frauen mehr in Gesicht und Hand | 701,9 bis 702,7 s | B V P |
+| 5.26 | Arm der Ärztin mit Ellbogen und ganzem Unterarm | 762,4 bis 764,2 s | B V P |
+| 5.26 zu 5.27 | statt Kreisblende: Das Fensterlicht schiebt sich als vier Felder über das Bild | 764,2 bis 765,3 s | B V P |
+| 5.27 zu 5.28 | statt Kreisblende: Der alte Testbogen wird mit weichem Schatten über den Tisch geschoben | 767,6 bis 768,7 s | B V P |
+| 5.29 | Du stehst frei über dem Untertitelband (Füße y 880) | 772,3 bis 774 s | B V P |
+| 5.33, 5.34 | SAFE? · TAKES TWO YEARS statt CHECK IN TWO YEARS | 786 bis 792,2 s | B V P |
+| 5.39 zu 5.40 | kein schwarzes Bild mehr: Der Platz wird dunkel, der goldene Punkt wird die Lampe | 810,1 bis 811,5 s | B V P |
+| 5.41 | Schulter, Ellbogen und Unterarm liegen auf dem Tisch, Hand mit Stift neben der Karte TEN CASES | 811,5 bis 816 s | B V P |
+| 5.43, 5.44 | Beschriftung AI und YOU statt ITS und YOURS | 822 bis 827 s | B V P |
+| 5.26, 5.32, 5.37 | stehen länger frei: 1,0 s (vorher 0,6), 1,1 s (0,8), 1,0 s (0,9) | 762 / 783 / 799 s | V P |
+
+**Kleine Kann-Punkte**
+| Zeile | was sich geändert hat | Zeit | geprüft |
+|---|---|---|---|
+| 5.01 | Das warme Licht geht über eine Sekunde zurück; ein Lichtschleier, der bei 666,5 in einem Bild aufsprang, ist weg | 666,1 bis 667,2 s | B V P |
+| 5.25 | I DON'T KNOW steht 1,0 s frei | 761,4 bis 762,4 s | V P |
+| 5.31 | Der Hammerstiel liegt in der Faust | 780 bis 783 s | B |
+| 5.33 | Der dritte Haken hat einen Schatten | 789,2 s | B V |
+| 5.38 | Der Schatten ist ein Papagei: runder Schnabel, Auge, Haube | 803,5 bis 805 s | B V |
+| 5.39 | Die Sprechblase setzt am Gesicht des Verkäufers an | 807 bis 810 s | B V |
+
+Erstes und letztes Bild der Station sind Punkt für Punkt gleich geblieben (Vergleich alt gegen neu bei 665,75 · 830,5 · 832,0 · 832,66: Abweichung 0). Von `lib/f118_s5.mjs` benutzt Station 6 nur `S5.dot5`, die Funktion ist unberührt. `docs/pictures.tsv` (Zeilen 5.xx) ist nachgeführt, `docs/shots.md` und die Bildtexte in `data/rows.json` sind daraus neu erzeugt (Zeiten unverändert).
+
+### Noch offen
+
+Kein Muss-Punkt offen. Was bleibt:
+- Drei Blenden aus einem Kreis bleiben mit Absicht (5.20, 5.24, 5.26): Dort trägt der Kreis die Bedeutung (Scheibe, Sonne im Tor, Ring des Stethoskops).
+- Die Treppenhalle bleibt hell (Helligkeit 123, Ziel 79 bis 90), das ist als Lösungsstation gewollt.
+- Zeichenzeit in 1080p über 250 ms je Bild: Menschenmenge 678 bis 682 s (0,8 bis 1,1 s) und 708 bis 712 s (0,4 bis 2 s), Flug durch das Fenster 702 s, Fahrt ins Archiv 724,5 bis 725,5 s. Die Mengen waren vorher genauso langsam; das kostet nur Renderzeit.
+- 762,6 s: Die Lichtwelle läuft in drei Bildern über das Bild. `pops.py` meldet sie, es ist kein Sprung.
