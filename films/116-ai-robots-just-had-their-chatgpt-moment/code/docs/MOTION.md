@@ -369,7 +369,7 @@ Beats im selben Bild stehen nicht hier. „⇒“ heißt: wird zu.
 | 9.11 | 9.12 | der reparierte Greifer geht auf und steht vor dem gerissenen Karton |
 | 9.13 | 9.14 | die goldene Linie läuft weiter ⇒ der erste Streifen Morgenlicht durch alle Tore |
 | 9.14 | 9.15 | das letzte, winzige Tor ⇒ die Kapsel der Rohrpost |
-| 9.18 | 9.19 | der Cyan-Mond ⇒ die runde Lampe im Umkleideraum |
+| 9.18 | 9.19 | der Cyan-Mond ⇒ die runde Lampe im Pausenraum |
 | 10.03 | 10.04 | der Vorhang fällt ganz ⇒ das Tischtuch |
 | 10.04 | 10.05 | die Platzkarte ⇒ das Deckblatt des obersten Berichts |
 | 10.06 | 10.07 | die Kamera fährt auf das Telefon in deiner Hand |

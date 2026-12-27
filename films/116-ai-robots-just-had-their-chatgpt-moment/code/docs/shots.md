@@ -312,7 +312,7 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 9.16 | 15:01.3 | 1.3 | M | No retraining. | Eine Reihe alter Fernseher aus H.20, alle dunkel: NO RETRAINING | B |
 | 9.17 | 15:02.6 | 3.2 | E | One correction, everywhere, overnight. | Genau von oben über dem Schnee: in einem Dach glüht ein goldener Punkt, sein Ring läuft über alle anderen Dächer: ONE CORRECTION | B |
 | 9.18 | 15:05.9 | 2.9 | E | That's what one shared brain makes possible. | Die Kamera kippt hoch: die Cyan-Scheibe steht als Mond über allen Hallen | B |
-| 9.19 | 15:08.8 | 3.1 | M | It's also why the night shift is down to two people. | Der Umkleideraum der Nachtschicht: hundert leere Haken, nur zwei Mäntel | N* |
+| 9.19 | 15:08.8 | 3.1 | M | It's also why the night shift is down to two people. | Der Pausenraum der Nachtschicht: ein Tisch, so lang wie die Halle, alle Stühle umgedreht hochgestellt, nur zwei stehen unten, davor zwei dampfende Thermobecher | N* |
 | 9.20 | 15:11.9 | 2.5 | E | That night is still years away. | Alles läuft rückwärts: der Schnee steigt, wird Popcorn, fällt in die Pfanne zurück, der Deckel legt sich darauf: STILL YEARS AWAY | B |
 | 9.21 | 15:14.4 | 3.4 | S | So will you see it coming? | Du am Küchenfenster, mit dem Rücken zum Herd; hinter dir zittert der Deckel; harter Schnitt | B MR |
 
