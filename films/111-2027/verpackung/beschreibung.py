@@ -52,7 +52,7 @@ IN_THIS_FILM = (
 )
 
 MADE = ("Every animation in this film was built from scratch for it, in code: no stock footage, no AI-generated images "
-        "or video. Clips marked ORIGINAL FOOTAGE are real recordings, credited below. The narration uses a synthetic "
+        "or video. Clips marked ORIGINAL FOOTAGE or AUDIO are real recordings, credited below. The narration uses a synthetic "
         "voice. " + ERROR_LINE)
 
 QUESTION = "What's circling over your house, waiting for a yes?"

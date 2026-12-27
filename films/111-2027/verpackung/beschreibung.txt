@@ -6,7 +6,7 @@ AI in 2027 is going to feel like ten times this year, says Jack Clark, one of th
 
 In this film: a cancer vaccine made for one person at a time, a small star in a furnace near Boston, a store in San Francisco with an AI as the boss, and an office in Tokyo where the machines complain about the humans. And a mom and dad who had to give the hardest yes of all.
 
-Every animation in this film was built from scratch for it, in code: no stock footage, no AI-generated images or video. Clips marked ORIGINAL FOOTAGE are real recordings, credited below. The narration uses a synthetic voice. Spotted an error? Mention it in the comments.
+Every animation in this film was built from scratch for it, in code: no stock footage, no AI-generated images or video. Clips marked ORIGINAL FOOTAGE or AUDIO are real recordings, credited below. The narration uses a synthetic voice. Spotted an error? Mention it in the comments.
 
 CHAPTERS
 0:00 AI in 2027: ten years packed into one
