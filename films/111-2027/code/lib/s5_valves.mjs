@@ -1,14 +1,14 @@
-// 5.08 · The empty ampoule flies head first along a wall of valves without an end. Every wheel is a letter, golden water runs behind all of them; only one row is violet and then dry.
+// 5.08 · The wall of the doctor's office goes on, and there it is full of valves, without an end. Every wheel is a letter, golden water runs behind all of them; only one row is violet and then dry.
+// The empty ampoule flies head first along it, and its glow is the only light: whatever it passes shows its letter and sinks back into the night.
 // It shoots past the one letter that hangs upside down, brakes, comes back, takes hold of the rim like a wrench and turns it the right way round.
 // Measures of the wall: 1 = the radius of a wheel, [x to the right, y up, z away from us], the one wheel at [0, 0, 0].
-import { art, circlePts, clamp, form, glide, H, halo, kf, lin, mix, P, prng, q4, rgba, ring, s2, scaled, trace, W } from '../../../../bausatz/index.mjs';
+import { art, canvas, circlePts, clamp, form, freeze, glide, H, halo, lin, memo, mix, P, prng, q4, rgba, ring, scaled, sh, trace, W } from '../../../../bausatz/index.mjs';
 import { ampouleShape, ampouleToBe } from './ampoule.mjs';
 import { eye } from './eye.mjs';
 import { smooth } from './passage.mjs';
-import { lightOver, ringOfLight } from './s2_light.mjs';
 import { cursorPlan, dashedAmpoule, EMPTY, office, onWallNow, THERE } from './s5_cursor.mjs';
 import { GOLD, VIOLET } from './s5_pipework.mjs';
-import { BRASS, cruise, letterWheel, once, ringGlow, step } from './s5_teile.mjs';
+import { BRASS, cruise, hump, letterWheel, once, step } from './s5_teile.mjs';
 
 const TURN = 2 * Math.PI;
 const F = 1500;
@@ -28,14 +28,30 @@ export function valvesPlan(s) {
 }
 
 // ── where the camera is ──
-/** The place of the wall in the middle of the picture: it flies by too far and comes back, at a pace at which one can still count the wheels */
-const along = (t, p) => (t < p.one + 0.06 ? mix(-38, 5.2, cruise(lin(p.start, p.one + 0.06, t), 0.31, 0.19)) : mix(5.2, 0, smooth(p.one + 0.06, p.letter + 0.2, t)));
+const AWAY = 15.5; // so far from the wall it flies along it
+const LOOKS = 1.012; // so far it looks along the wall then, in radians
+const LINE = 0.35; // so high it flies above the one row
+const START = -44; // here it stands before the doctor, and her office fills the picture
+const PAST = 3; // so far it flies past the wrong letter
+const SPARE = 110; // px that the office reaches beyond the picture
+/** A point of the office, in px of the screen, as a place on the wall */
+const inOffice = ([x, y]) => [START + ((x - ONE_WHEEL.x) * AWAY) / F, LINE - ((y - ONE_WHEEL.y) * AWAY) / F, 0];
+/** Here the office ends, and the pipes come out of its wall */
+const CORNER = inOffice([W + SPARE, 0])[0];
+/** How far it has turned round from the office, after the ampoule: 0 = it looks straight at the wall, LOOKS = along it */
+const turnedIn = (t, p) => LOOKS * cruise(lin(p.start + 0.2, p.start + 0.98, t), 0.42);
+/** The place of the wall in the middle of the picture: it turns round, flies along the wall, by too far, and comes back, at a pace at which one can count the wheels */
+function along(t, p) {
+  if (t >= p.one + 0.06) return mix(PAST, 0, smooth(p.one + 0.06, p.letter + 0.2, t));
+  const stands = START + AWAY * Math.tan(LOOKS); // here it would look if it only turned round
+  return START + AWAY * Math.tan(turnedIn(t, p)) + (PAST - stands) * cruise(lin(p.start + 0.3, p.one + 0.06, t), 0.36, 0.26);
+}
 export function valvesEye(t, p) {
   const face = cruise(lin(p.one - 0.28, p.letter + 0.26, t), 0.35); // it turns towards the wall while it still brakes
-  const yaw = mix(1.012, 0, face);
+  const yaw = turnedIn(t, p) * (1 - face);
   const slow = lin(p.letter + 0.2, p.end, t);
-  const away = mix(15.5, NEAR * 1.045, face) - 0.045 * NEAR * slow;
-  return eye({ at: [along(t, p) - away * Math.tan(yaw), 0.35 * (1 - face), -away], yaw, f: F, cx: ONE_WHEEL.x, cy: ONE_WHEEL.y });
+  const away = mix(AWAY, NEAR * 1.045, face) - 0.045 * NEAR * slow;
+  return eye({ at: [along(t, p) - away * Math.tan(yaw), LINE * (1 - face), -away], yaw, f: F, cx: ONE_WHEEL.x, cy: ONE_WHEEL.y });
 }
 
 // ── the wheels as pictures ──
@@ -63,15 +79,23 @@ const strip = (variant, density) => art(`strip of valves ${variant} ${density}`,
   for (let row = LOW; row <= HIGH; row++) c.drawImage(one(letterAt(variant, row), density), 0, (HIGH - row + 0.5) * UP * 100 - 130, 310, 260);
 }, density);
 
+/** Everything on the wall sinks into the night, the farther it is from (x, y) on the screen. much 0..1 */
+function nightAround(ctx, [x, y, much]) {
+  if (much <= 0) return;
+  const dark = ctx.createRadialGradient(x, y, 120, x, y, 1080);
+  for (const [at, a] of [[0, 0], [0.12, 0.12], [0.3, 0.46], [0.52, 0.7], [0.78, 0.82], [1, 0.86]]) dark.addColorStop(at, rgba('#070b34', a * much));
+  ctx.fillStyle = dark;
+  ctx.fillRect(-60, -60, W + 120, H + 120);
+}
 /**
  * The wall. full = how far the golden water has come behind the wrong wheel, stuck = from where to the wheel the water stands violet,
- * clean 0..1 = the violet light has gone again, wheel = [turn, lit, ill] of the one
+ * clean 0..1 = the violet light has gone again, wheel = [turn, lit, ill] of the one · begin = here it begins · light = [x, y, much]: only there on the screen it is lit, and round it is night
  */
-export function wallOfValves(ctx, see, t, { full = 0, stuck = STUCK, clean = 0, wheel = [Math.PI, 0, 1], live = true } = {}) {
+export function wallOfValves(ctx, see, t, { full = 0, stuck = STUCK, clean = 0, wheel = [Math.PI, 0, 1], live = true, begin = -1e9, light = [0, 0, 0] } = {}) {
   const [cos, sin] = [Math.cos(see.yaw), Math.sin(see.yaw)];
   const away = -see.at[2];
   const nearest = sin > 0.02 ? (0.9 - away * cos) / sin : -1e9; // what lies farther to the left is behind the camera
-  const from = see.at[0] + Math.max(nearest, -40);
+  const from = Math.max(begin, see.at[0] + Math.max(nearest, -40));
   const to = see.at[0] + (sin > 0.02 ? FAR : 44);
   const [top, foot] = [(HIGH + 0.75) * UP, (LOW - 0.75) * UP];
   // where the wall ends: a dark hall, its floor mirrors the gold
@@ -156,6 +180,7 @@ export function wallOfValves(ctx, see, t, { full = 0, stuck = STUCK, clean = 0, 
     letterWheel(ctx, 0, 0, k, 'A', wheel[0], { lit: wheel[1], ill: wheel[2], plate: PLATE });
     ctx.restore();
   }
+  nightAround(ctx, light);
   if (sin > 0.02) { // far away everything becomes one golden light
     halo(ctx, vx, vy, 620, '#d9793a', 0.5 * clamp(sin * 1.3), { grain: 0.25 });
     halo(ctx, vx, vy, 260, '#ffd889', 0.95 * clamp(sin * 1.3), { grain: 0 });
@@ -166,10 +191,11 @@ export function wallOfValves(ctx, see, t, { full = 0, stuck = STUCK, clean = 0, 
 const [DOCK, SIZE] = [-150 * (Math.PI / 180), 352];
 /** How far it has turned the wheel, 0..1 with a little too much */
 const wrench = (t, p) => q4(lin(p.docks + 0.1, p.turned, t)) + 0.05 * ring(t - p.turned + 0.05, 2.6, 6);
-/** Where it is on the screen: { x, y, h, turn, slim } · slim = how much it is foreshortened along its axis · p.from = [x, y, scale] of the outline it starts from */
+/** Where it is on the screen: { x, y, h, turn, slim } · slim = how much it is foreshortened along its axis · p.from = [x, y, scale] of the outline it starts from. It leans back, tips over and is off to the right; only then the camera catches up with it */
 export function flying(t, p) {
-  const launch = q4(lin(p.start + 0.06, p.start + 0.82, t));
-  const back = Math.sin(Math.PI * lin(p.start, p.start + 0.36, t)) ** 2 * 0.16; // it leans back before it starts
+  const since = t - p.start;
+  const [fromX, fromY, large] = p.from ?? [THERE.x, THERE.y, 1];
+  const launch = smooth(0.14, 0.94, since);
   const brake = smooth(p.one - 0.2, p.one + 0.04, t) * (1 - smooth(p.one + 0.06, p.letter - 0.06, t));
   const come = q4(lin(p.one + 0.08, p.letter + 0.12, t));
   const grip = q4(lin(p.docks - 0.14, p.docks, t));
@@ -177,12 +203,21 @@ export function flying(t, p) {
   const wheel = see0(t, p);
   const rho = wheel.r * 0.8 + SIZE / 2 + 74 * (1 - grip) + 7 * Math.sin((t - p.letter) * 5) * (1 - grip);
   const held = [wheel.x + rho * Math.cos(angle), wheel.y + rho * Math.sin(angle)];
-  const fly = [850 + 10 * Math.sin(t * 3.1) + 150 * brake, 372 + 9 * Math.sin(t * 4.3) - 20 * brake];
-  const [fromX, fromY, large] = p.from ?? [THERE.x, THERE.y, 1];
-  const way = [mix(mix(fromX, fly[0], launch), held[0], come), mix(mix(fromY, fly[1], launch) - 70 * Math.sin(Math.PI * launch), held[1], come) - 60 * Math.sin(Math.PI * come)];
-  const turnFly = 1.5 * launch - back - 0.62 * brake + 0.03 * launch * Math.sin(t * 5);
+  const fly = [
+    glide(since, [[0, fromX], [0.15, fromX - 16], [0.36, fromX + 116], [0.52, fromX + 20], [0.82, 930], [1.04, 850]]) + 10 * launch * Math.sin(t * 3.1) + 150 * brake,
+    glide(since, [[0, fromY], [0.36, 436], [0.82, 376], [1.04, 372]]) + 9 * launch * Math.sin(t * 4.3) - 20 * brake,
+  ];
+  const way = [mix(fly[0], held[0], come), mix(fly[1], held[1], come) - 60 * Math.sin(Math.PI * come)];
+  const turnFly = 1.5 * smooth(0.13, 0.54, since) - 0.17 * hump(since, 0, 0.36) - 0.62 * brake + 0.03 * launch * Math.sin(t * 5);
   const turnHeld = angle - DOCK + (120 * Math.PI) / 180;
-  return { x: way[0], y: way[1], h: Math.exp(mix(mix(Math.log(THERE.h * large), Math.log(430), launch), Math.log(SIZE), come)), turn: mix(turnFly, turnHeld, come), slim: 1, dark: smooth(0.1, 0.7, launch) };
+  const size = glide(since, [[0, Math.log(THERE.h * large)], [0.15, Math.log(THERE.h * large)], [1, Math.log(430)]]);
+  return { x: way[0], y: way[1], h: Math.exp(mix(size, Math.log(SIZE), come)), turn: mix(turnFly, turnHeld, come), slim: 1, dark: smooth(0.1, 0.5, since), come };
+}
+/** What it lights up on the wall, [x, y, much]: while it searches, what lies ahead of it and the violet row below; then the one wheel. When it has found it, the night round it lifts */
+function itsLight(t, p, see, now) {
+  const [x, y] = see([0, 0, 0]);
+  const much = clamp(turnedIn(t, p) / LOOKS) * (1 - smooth(p.letter + 0.02, p.docks, t));
+  return [mix(now.x + 90, x, now.come), mix(now.y + 70, y, now.come), much];
 }
 function see0(t, p) {
   const [x, y, r] = valvesEye(t, p)([0, 0, 0]);
@@ -206,10 +241,10 @@ export function waterAt(t, p) {
   const stuck = glide(since, [[0, STUCK], [0.12, -9], [0.2, -3.6], [0.26, -2.2], [0.42, -0.95], [0.5, 0]]); // the piece of pipe before the wheel is big in the picture: there the front takes its time
   return { full: since > 0 ? 1 + 74 * since ** 1.4 : 0, stuck, clean: smooth(p.turned - 0.1, p.turned + 0.4, t), wheel: [Math.PI * (1 + wrench(t, p)), smooth(p.turned - 0.08, p.turned + 0.12, t), 1 - smooth(p.turned - 0.16, p.turned + 0.04, t)] };
 }
-/** see = another camera: 5.09 draws back from the same wall */
-export function valvesWorld(ctx, t, p, { ampoule = true, see = valvesEye(t, p) } = {}) {
+/** see = another camera: 5.09 draws back from the same wall · now = the ampoule, if it still comes from the office · begin = where the wall begins */
+export function valvesWorld(ctx, t, p, { ampoule = true, see = valvesEye(t, p), now = flying(t, p), begin } = {}) {
   const water = waterAt(t, p);
-  wallOfValves(ctx, see, t, water);
+  wallOfValves(ctx, see, t, { ...water, begin, light: itsLight(t, p, see, now) });
   const [wx, wy, wr] = see([0, 0, 0]);
   const place = { x: wx, y: wy, r: wr };
   const click = t - p.turned + 0.04;
@@ -224,29 +259,54 @@ export function valvesWorld(ctx, t, p, { ampoule = true, see = valvesEye(t, p) }
       form(ctx, circlePts(place.x + far * Math.cos(angle), place.y + far * Math.sin(angle) + 520 * click * click, size * (1 - life), 12), P.g1);
     }
   }
-  if (ampoule) emptyAmpoule(ctx, flying(t, p), t);
+  if (ampoule) emptyAmpoule(ctx, now, t);
 }
 export function valves(ctx, t, s) {
   valvesWorld(ctx, t, valvesPlan(s));
 }
 
-// ── 5.07 → 5.08: the ampoule tips over and shoots off, and from it the wall with the valves spreads ──
+// ── 5.07 → 5.08: the ampoule tips over and is off along the wall, and the camera turns round after it ──
+/** The office on its wall, for a camera that turns round: the finished picture in narrow upright strips, each as high as its place on the wall is seen */
+function officeOnTheWall(ctx, see, picture) {
+  const [sheet, c] = memo('sheet for the office on its wall', () => canvas(W + 2 * SPARE, H + 2 * SPARE));
+  c.reset();
+  c.translate(SPARE, SPARE);
+  picture(c);
+  freeze(sheet); // once for all strips
+  const wide = 4;
+  for (let x = -SPARE; x < W + SPARE; x += wide) {
+    const [left, , , near] = see(inOffice([x, 0]));
+    const [right, , , far] = see(inOffice([x + wide, 0]));
+    if (Math.min(near, far) < 1 || right < 0 || left > W) continue;
+    const [top, foot] = [-SPARE, H + SPARE].map((y) => see(inOffice([x + wide / 2, y]))[1]);
+    ctx.drawImage(sheet, x + SPARE, 0, wide, H + 2 * SPARE, left, top, right - left + 0.7, foot - top);
+  }
+}
+/** The end of the office: a post, on which the gold of the pipes shines */
+function corner(ctx, see) {
+  const [x0, x1, z] = [CORNER - 0.3, CORNER + 0.24, -0.45];
+  if (see([x0, 0, z])[3] < 1.2) return;
+  const face = (...points) => points.map((point) => see(point).slice(0, 2));
+  form(ctx, face([x0, 14, z], [x0, 14, 0], [x0, -14, 0], [x0, -14, z]), '#0d1347');
+  const front = face([x0, 14, z], [x1, 14, z], [x1, -14, z], [x0, -14, z]);
+  form(ctx, front, '#2b3494', sh(front[1][0] + 3, 0, front[0][0], 0, '#ffcf8a', 0.9));
+}
 export const ampouleFliesOff = {
   k: 'fn', lead: 0.56, dur: 1.06,
   fn(ctx, u, before, after, t, s) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
     const p = valvesPlan(s);
-    const now = flying(t, { ...p, from: onWallNow([THERE.x, THERE.y], p.start, cursorPlan(s)) }); // it starts exactly where it hung on the wall
-    const open = lin(0.04, 0.94, u);
-    office(ctx, t, cursorPlan(s), { shine: 0, bar: 0, s, bare: true });
-    const radius = 60 + 2150 * open ** 1.9;
-    const spread = smooth(0.04, 0.3, u);
-    ctx.save();
-    ctx.globalAlpha *= spread;
-    lightOver(ctx, 'valves', (c) => valvesWorld(c, t, p, { ampoule: false }), ringOfLight(now.x, now.y, 0, radius, 40 + 0.22 * radius));
-    ctx.restore();
-    ringGlow(ctx, now.x, now.y, radius + 20, 60 + 0.12 * radius, '#b9c2ff', 0.75 * spread * (1 - smooth(0.6, 0.95, u)));
+    const mail = cursorPlan(s);
+    const now = flying(t, { ...p, from: onWallNow([THERE.x, THERE.y], p.start, mail) }); // it starts exactly where it hung on the wall
+    const see = valvesEye(t, p);
+    const room = (c) => office(c, t, mail, { shine: 0, bar: 0, s, bare: true });
+    if (see.yaw <= 0) room(ctx);
+    else {
+      valvesWorld(ctx, t, p, { ampoule: false, see, now, begin: CORNER });
+      officeOnTheWall(ctx, see, room);
+      corner(ctx, see);
+    }
     emptyAmpoule(ctx, now, t);
     return undefined;
   },
