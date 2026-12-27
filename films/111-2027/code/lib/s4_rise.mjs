@@ -36,7 +36,9 @@ export function riseCamera(t, p) {
 const lifted = (see, lift) => Object.assign(([x, y, z]) => see([x, y - lift, z]), { at: [see.at[0], see.at[1] + lift, see.at[2]], f: see.f, near: see.near });
 
 /** The words lie on the lawn as beds of flowers: a low edge of clipped box, and inside of it one blossom beside the other. All in metres, left = how far the first letter stands from the left edge of its bed, high = how high the blossoms stand */
-const BED = { z1: -13.7, deep: 5.6, k: 56, wide: 14.4, size: 3.85, left: 0.5, high: 0.3 };
+const BED = { z1: -13.7, deep: 5.6, k: 56, wide: 17.6, size: 3.85, left: 2.1, high: 0.3 };
+/** The gardener has laid the letters out for somebody who looks down from the camera: towards the back they fan out, so that from up there every one of them stands upright. Without it the last 7 leans over so far that it reads as a 1. from = [x, z] of the camera while the words are read, still = how deep in the bed nothing moves, share 0..1 = how much of the lean is taken back */
+const FAN = { from: [-1.4, -40.2], still: 2.6, share: 0.85 };
 const STYLE = { size: 100, font: 'sans', weight: 800, sp: 6 }; // every letter has its own bed, so there is lawn between them
 /** Every word and where it begins, in metres: the line and its shadow have their middle in front of the O */
 function words(ctx) {
@@ -50,11 +52,15 @@ const letterAt = (word) => memo(`letters of the bed ${word}`, () => {
   const [fine, taller] = [40, 1.46]; // the letters are longer than usual: seen at an angle they look right again
   const [w, h] = [Math.round(BED.wide * fine), Math.round(BED.deep * fine)];
   const [, c] = canvas(w, h);
+  const [, start] = words(c).find(([name]) => name === word);
+  const axis = FAN.from[0] - (start - BED.left); // where the camera looks straight ahead, seen from the left edge of this bed
+  const away = (z) => BED.z1 - z - FAN.from[1]; // metres in front of the camera
+  const wider = (z) => 1 + FAN.share * (away(z) / away(FAN.still) - 1);
   c.scale(1, taller);
   type(c, word, BED.left * fine, (4.62 / taller) * fine, { ...STYLE, size: BED.size * fine, sp: (STYLE.sp / STYLE.size) * BED.size * fine, color: '#ffffff' });
   const { data } = c.getImageData(0, 0, w, h);
   return (x, z) => {
-    const [i, j] = [Math.round(x * fine), Math.round(z * fine)];
+    const [i, j] = [Math.round((axis + (x - axis) / wider(z)) * fine), Math.round(z * fine)];
     return i >= 0 && i < w && j >= 0 && j < h && data[(j * w + i) * 4 + 3] > 127;
   };
 });
@@ -67,7 +73,7 @@ const bed = (word) => art(`flower bed ${word}`, BED.wide * BED.k, BED.deep * BED
   const random = prng(2026);
   const drops = GREEN.map(() => []);
   const [shadow, earth] = [[], []];
-  for (let i = 0; i < 30000; i++) {
+  for (let i = 0; i < 36700; i++) {
     const [x, z, lie, chance] = [random() * wide, random() * deep, random(), random()];
     if (inside(x, z)) { // young leaves under the blossoms
       if (chance < 0.4) shadow.push([x - 0.24 * lie, z + 0.46 * lie, 0.13]); // from the foot of the box to the end of its shadow, without a gap
@@ -118,7 +124,7 @@ const blossoms = (word) => memo(`blossoms of ${word}`, () => {
   const inside = letterAt(word);
   const random = prng(2027);
   const list = [];
-  for (const [tries, edge, apart] of [[16000, true, 0.185], [12000, false, 0.2]]) {
+  for (const [tries, edge, apart] of [[19600, true, 0.185], [14700, false, 0.2]]) {
     for (let i = 0; i < tries; i++) {
       const [x, z, tone, big, turn, late] = [random() * BED.wide, random() * BED.deep, random(), random(), random(), random()];
       if (!inside(x, z) || !ROUND.every(([dx, dz]) => inside(x + 0.06 * dx, z + 0.06 * dz))) continue;
@@ -143,12 +149,12 @@ function flowers(ctx, see, t, p) {
   line.forEach(([word, x, long], i) => { // first the green, a little ahead of the blossoms
     const front = lin(starts[i] - 0.14, starts[i] + 0.34, t);
     if (front <= 0) return;
-    const until = x - 1.6 + (long + 3.2) * front;
+    const until = x - 2.6 + (long + 5.4) * front; // the fanned letters reach up to 1.6 m beyond their word
     ctx.save();
     if (front < 1) { // it does not come with a straight edge, but in bushes
       const edge = Array.from({ length: 57 }, (_, n) => [until + 0.62 * Math.sin(0.29 * n + 2 * i) + 0.36 * Math.sin(0.83 * n + 9 * front) + 0.2 * Math.abs(Math.sin(1.4 * n)), z1 + 0.3 - (n / 56) * (deep + 0.6)]);
       ctx.beginPath();
-      [[x - 2, z1 + 0.3], ...edge, [x - 2, z1 - deep - 0.3]].forEach(([px, pz], n) => { const [sx, sy] = see([px, 0, pz]); if (n) ctx.lineTo(sx, sy); else ctx.moveTo(sx, sy); });
+      [[x - 3.4, z1 + 0.3], ...edge, [x - 3.4, z1 - deep - 0.3]].forEach(([px, pz], n) => { const [sx, sy] = see([px, 0, pz]); if (n) ctx.lineTo(sx, sy); else ctx.moveTo(sx, sy); });
       ctx.closePath();
       ctx.clip();
     }
