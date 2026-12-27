@@ -55,7 +55,8 @@ export const TONGUE = 700; // where a thing stands on it, in the middle
  * gape: 0 = teeth on teeth, 1 = open, over 1 = the teeth leave the picture · view(c) paints what lies outside · on(c) = what lies on the tongue, before(c) = what hangs between teeth and tongue
  */
 export function mouth(ctx, { gape = 1, view = outside, on = null, between = null, push = 0 } = {}) {
-  const away = Math.max(0, gape - 1);
+  const over = Math.max(0, gape - 1);
+  const away = over ** 2 / (over + 0.06 || 1); // sets in gently, or the upper teeth would jerk
   const [up, down] = [-30 * gape - 620 * away, 170 * (gape - 1) * (gape < 1 ? 1 : 0) + 760 * away];
   view(ctx);
   // daylight falls in, the cheeks are dark
@@ -243,7 +244,7 @@ export function tasting(ctx, t, s, { wide = 0, view = outside, gap = 0, stage = 
   const gape = 1 + 0.035 * osc(t, 1, 1)
     - 0.13 * Math.sin(Math.PI * lin(starts, starts + 0.8, t)) ** 2
     - chews.reduce((sum, at) => sum + 0.62 * Math.sin(Math.PI * lin(at - 0.2, at + 0.2, t)) ** 1.6, 0)
-    + kf(t, [[bite - 0.5, 0], [bite - 0.12, 0.13, s2], [bite + 0.12, 0.13], [rye - 0.26, -0.68, s2], [rye - 0.14, -0.68], [rye + 0.24, 0, s2]]);
+    + kf(t, [[bite - 0.5, 0], [bite - 0.12, 0.17, s2], [bite + 0.12, 0.17], [rye - 0.26, -0.68, s2], [rye - 0.14, -0.68], [rye + 0.24, 0, s2]]);
   const comes = xo(lin(number - 0.52, number - 0.04, t));
   const fold = lin(number - 0.06, number + 0.5, t);
   const chewed = lin(chews[0] - 0.02, chews[2], t);

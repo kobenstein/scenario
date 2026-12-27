@@ -238,8 +238,10 @@ export function unravels(ctx, t, s, { bottle = true, ball = true } = {}) {
   const stitched = s2(lin(w.eighteen + 0.5, w.eighteen + 1.05, t));
   const turned = kf(t, [[w.reach - 0.2, 1.15], [w.reach + 0.5, 0.9, s2], [w.eighteen - 0.34, 0.9], [w.eighteen + 0.1, 0, s2]]);
   const knock = 0.05 * ring(t - w.bottle - 0.02, 2.6, 3.4);
-  if (bottle) {
-    contact(ctx, at.x + 30, at.y + 4, at.h * 0.3, '#050d18', 0.8 * (1 - undo * 0.6), 0.12);
+  const gone = s2(lin(w.eighteen + 0.25, w.eighteen + 0.8, t));
+  const grips = s2(lin(w.reach - 0.08, w.reach + 0.24, t));
+  const held = bottle && grips > 0.5 && gone < 1; // then it stands between your thumb and your fingers and is drawn there, once
+  const standing = () => {
     ctx.save();
     ctx.translate(at.x, at.y);
     ctx.rotate(knock);
@@ -252,7 +254,9 @@ export function unravels(ctx, t, s, { bottle = true, ball = true } = {}) {
       ctx.restore();
     }
     ctx.restore();
-  }
+  };
+  if (bottle) contact(ctx, at.x + 30, at.y + 4, at.h * 0.3, '#050d18', 0.8 * (1 - undo * 0.6), 0.12);
+  if (bottle && !held) standing();
 
   // the golden tangle pulls the thread to itself and lets it go in equal pearls
   const comes = xo(lin(w.take - 0.05, w.take + 0.5, t));
@@ -288,24 +292,18 @@ export function unravels(ctx, t, s, { bottle = true, ball = true } = {}) {
   words(ctx, t, [{ w: 'BUILDING', t: w.building - 0.05 }, { w: 'BLOCKS', t: w.blocks - 0.05 }], 960, 300, { size: 150, align: 'center', color: '#e9fff2' });
 
   // your hand, feeling its way
-  const gone = s2(lin(w.eighteen + 0.25, w.eighteen + 0.8, t));
   if (gone < 1) {
     const path = [[s.a - 0.6, 260, 800], [s.a + 0.35, 520, 846], [s.a + 0.62, 600, 800], [w.plastic - 0.05, 760, 852], [w.bottle - 0.24, 900, 790], [w.bottle, 1062, 716], [w.bottle + 0.24, 1010, 726], [w.reach - 0.1, 1010, 720], [w.reach + 0.22, 1180, 640]];
     const x = kf(t, path.map(([a, b], i) => (i ? [a, b, s2] : [a, b]))) - 1700 * gone;
     const y = kf(t, path.map(([a, , b], i) => (i ? [a, b, s2] : [a, b]))) + 200 * gone;
-    const grips = s2(lin(w.reach - 0.08, w.reach + 0.24, t));
     const tap = 0.5 + 0.5 * Math.sin(t * 9);
     const pose = mixPose(mixPose(POSE.hover, POSE.reach, 0.5 * tap * (1 - grips)), POSE.bottle, grips);
     const turnHand = kf(t, [[w.eighteen - 0.34, 0], [w.eighteen + 0.1, 1, s2]]);
     contact(ctx, x + 60, 930, 330, '#060f1c', 0.6 * (1 - grips), 0.16);
     const options = { look: WHO.you.look, pose, yaw: mix(150, 168, grips) - 14 * turnHand, pitch: 0.6, roll: mix(104, 86, grips), t, l: 0.9, r: 0.1, top: 0.7, shade: 0.8, elbow: [x - 1300, y + mix(220, 560, grips)] };
-    if (grips > 0.5) {
+    if (held) {
       hand(ctx, x, y, 640, { ...options, only: 'behind' });
-      ctx.save();
-      ctx.translate(at.x, at.y);
-      ctx.rotate(knock);
-      smooth(ctx, 0, 0, at.h, { turned, t });
-      ctx.restore();
+      standing();
       hand(ctx, x, y, 640, { ...options, only: 'before' });
     } else hand(ctx, x, y, 640, options);
   }
