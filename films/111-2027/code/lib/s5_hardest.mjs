@@ -43,8 +43,8 @@ export function hardestEye(t, p, still = { turn: 0, go: 0 }) {
   return eye({ at, yaw: Math.atan2(dx, dz), pitch: 0, f: 1500, cx: mix(400, W / 2, go) + still.turn, cy: mix(640, 560, go) });
 }
 
-/** The milk glass of the tower in its warm light, and on it the shadows of two people with a crib between them */
-function milkGlass(ctx, see, t) {
+/** The milk glass of the tower in its warm light, and on it the shadows of two people with a crib between them. middle 0..1 = its bar in the middle is there */
+function milkGlass(ctx, see, t, middle = 1) {
   const [x, z] = TOWER;
   const [ex, , ez] = see.at;
   const towards = Math.atan2(ez - z, ex - x);
@@ -73,12 +73,12 @@ function milkGlass(ctx, see, t) {
       crib(c, see2, t, { flat: SHADOW });
       c.restore();
     }));
-  if (k > 2.4) for (let i = -4; i <= 4; i++) { // the bars between the panes
-    const [low, high] = [on((i / 4.6) * half, 0), on((i / 4.6) * half, 1)];
-    form(ctx, limb([low.slice(0, 2), high.slice(0, 2)], [0.13 * k, 0.17 * k], 4), rgba('#5a45a8', 0.85));
-  }
+  // the bars between the panes, each from its foot to its head. Close by they stay where they are on the round glass, so they pass us on both sides
+  const bars = Array.from({ length: 9 }, (_, i) => { const turn = Math.sign(i - 4) * Math.min(half, (Math.abs(i - 4) / 4.6) * Math.max(half, 1.1)); return [0, 1].map((share) => on(turn, share).slice(0, 2)); });
+  const bar = (c, i, a = 1) => { if (a > 0) form(c, limb(bars[i], [0.13 * k, 0.17 * k], 4), rgba('#5a45a8', 0.85 * a)); };
+  if (k > 2.4) bars.forEach((_, i) => bar(ctx, i, i === 4 ? middle : 1));
   halo(ctx, cx, cy, Math.max(60, Math.min(900, 1.25 * wide)), '#ffb26a', 0.42 * mix(1, 0, smooth(260, 900, wide)), { flat: 0.55, grain: 0.3 });
-  return { x: cx, y: cy, wide, outline, floor, k: THROWN * k };
+  return { x: cx, y: cy, wide, outline, floor, k: THROWN * k, bars, bar };
 }
 
 /** On the other side the airport sleeps: a long hall with dark glass, and over its roof the fins of the planes. So in this night only one window is awake */
@@ -101,8 +101,8 @@ function sleepingHall(ctx, see) {
   draw(ctx);
 }
 
-/** The night with the switch, the lamps and the tower. Returns the glass of the tower: { x, y, wide = half its width, outline, floor = the height of its floor on the screen, k = px per metre of the room in its shadows } */
-export function hardestWorld(ctx, t, s, still) {
+/** The night with the switch, the lamps and the tower. Returns the glass of the tower: { x, y, wide = half its width, outline, floor = the height of its floor on the screen, k = px per metre of the room in its shadows, bars = [[foot, head], …] of its nine bars, bar(ctx, i) draws one of them again } */
+export function hardestWorld(ctx, t, s, still, middle = 1) {
   const p = hardestPlan(s);
   const see = hardestEye(t, p, still);
   let glass = null;
@@ -112,7 +112,7 @@ export function hardestWorld(ctx, t, s, still) {
   const far = (c) => {
     streak(c, see, [x, 9, z], 4, '#ffb45e', 0.55 * smooth(60, 200, Math.hypot(see.at[0] - x, see.at[2] - z)), { long: 4 });
     tower(c, see, t, { at: TOWER, people: 0, lit: 1, light: ['#e79a86', -1] });
-    glass = milkGlass(c, see, t);
+    glass = milkGlass(c, see, t, middle);
   };
   // it was not up to the FDA: the golden row, which its YES had lit, goes out again, from here to the far end
   const waits = (at) => 1 - s2(clamp((t - p.wasnt - 0.12 - (at - RUNWAY.from) / 760) / 0.22));

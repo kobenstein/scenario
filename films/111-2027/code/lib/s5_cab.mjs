@@ -2,7 +2,7 @@
 // His doctor kneels down before them, we see her from behind against the small lamp. What she says stands word for word on the dark glass above the three heads.
 // Then she goes, to the left, while the camera draws back to the right, and the two of them stand alone before a switch of their own, each with one hand on the crib. At last they turn to the window, and the glass clears onto the real picture.
 // Metres: x to the right, y up from the floor, z away from us. The parents stand on the line z = 0. The night outside is the airfield of s5_night.mjs, fifty metres below.
-import { clamp, form, H, halo, kf, limb, lin, mix, mixHex, P, prng, q4, rgba, s2, sh, spoken, trace, W, words } from '../../../../bausatz/index.mjs';
+import { canvas, clamp, form, H, halo, kf, limb, lin, memo, mix, mixHex, P, prng, q4, rgba, s2, sh, spoken, trace, W, words } from '../../../../bausatz/index.mjs';
 import { POSE } from '../../../../bausatz/hands.mjs';
 import { eye, inside } from './eye.mjs';
 import { smooth, through, timesOf } from './passage.mjs';
@@ -13,7 +13,7 @@ import { BACK, body, LEFT, RIGHT } from './s5_body.mjs';
 import { CRIB, crib, father, inUnits, KYLE, mother, MOTHER, pinned, stand } from './s5_family.mjs';
 import { hardestWorld } from './s5_hardest.mjs';
 import { farWood, field, mirrored, pearls, RUNWAY } from './s5_night.mjs';
-import { cruise, once, ringGlow } from './s5_teile.mjs';
+import { cruise, once } from './s5_teile.mjs';
 import { lever, leverAt } from './switch.mjs';
 
 const TURN = 2 * Math.PI;
@@ -238,29 +238,43 @@ function quote(ctx, t, p, s, see) {
 }
 export const cab = (ctx, t, s) => cabWorld(ctx, t, s);
 
-// ── 5.16 → 5.17: through the glass. The milk clears from the middle, and the shadows are two people: the room begins exactly as large as its shadow ──
+// ── 5.16 → 5.17: through the glass. The milk clears pane by pane, from the two in the middle to both sides, and the shadows are two people: the room begins exactly as large as its shadow. Then the bars of the window pass us on the left and the right ──
+/** So many panes away from the middle, [left, right] = the bars at their sides: 0 = the two in the middle, together */
+const panesAt = (bars, away) => (away === 0 ? [[bars[3], bars[5]]] : [[bars[3 - away] ?? null, bars[4 - away]], [bars[4 + away], bars[5 + away] ?? null]]);
 export const throughTheGlass = {
   k: 'fn', lead: 0.5, dur: 1.1,
   fn(ctx, u, before, after, t, s) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    const glass = hardestWorld(ctx, t, s);
+    const clear = [0, 1, 2, 3, 4].map((away) => smooth(0.08 + 0.12 * away, 0.34 + 0.12 * away, u));
+    const glass = hardestWorld(ctx, t, s, undefined, 1 - clear[0]); // we go in where the bar in the middle was
+    if (clear[0] <= 0) return undefined;
     const own = timesOf(s, '5.17', '5.22');
     const [fx, fy, fk] = eye(cabPose(t, cabPlan(own)))([0, 0, 0]);
     const free = smooth(0.4, 0.9, u);
     const size = Math.exp(mix(Math.log(Math.min(1, glass.k / fk)), 0, free));
     const [x, y] = [mix(glass.x, fx, free), mix(glass.floor, fy, free)];
-    const [mx, my] = [x + (W / 2 - fx) * size, y + (H / 2 - fy) * size]; // the middle of the room's picture
-    const open = clamp((u - 0.04) / 0.5);
-    const radius = 0.86 * (H / 2) * size * s2(open) + 1500 * smooth(0.78, 1, u);
-    if (radius < 0.5) return undefined;
-    lightOver(ctx, 'through the glass', (c) => {
-      c.beginPath();
-      trace(c, glass.outline);
-      if (u < 0.9) c.clip();
-      through(c, { x: fx, y: fy, r: 1 }, { x, y, r: size }, (q) => cabWorld(q, t, own));
-    }, ringOfLight(mx, my, 0, radius, Math.min(20, 2 * radius) + 0.25 * radius));
-    ringGlow(ctx, mx, my, radius, 40 + 0.25 * radius, '#ffcf87', 0.4 * smooth(0.02, 0.2, u) * Math.sin(Math.PI * clamp(u / 0.8)));
+    const [sheet, c] = memo('sheet for the room behind the glass', () => canvas(W + 120, H + 120));
+    c.reset();
+    c.translate(60, 60);
+    through(c, { x: fx, y: fy, r: 1 }, { x, y, r: size }, (q) => cabWorld(q, t, own));
+    if (u >= 0.9) { ctx.drawImage(sheet, -60, -60); return undefined; } // the whole window has passed us
+    ctx.save();
+    ctx.beginPath();
+    trace(ctx, glass.outline);
+    ctx.clip();
+    clear.forEach((a, away) => {
+      if (a <= 0) return;
+      ctx.save();
+      ctx.beginPath();
+      for (const [left, right] of panesAt(glass.bars, away)) trace(ctx, [left?.[1] ?? [-60, -60], right?.[1] ?? [W + 60, -60], right?.[0] ?? [W + 60, H + 60], left?.[0] ?? [-60, H + 60]]);
+      ctx.clip();
+      ctx.globalAlpha *= a;
+      ctx.drawImage(sheet, -60, -60);
+      ctx.restore();
+    });
+    ctx.restore();
+    glass.bars.forEach((_, i) => { if (i !== 4 && clear[Math.abs(i - 4) - 1] > 0) glass.bar(ctx, i); }); // they stand in front of the room
     return undefined;
   },
 };
