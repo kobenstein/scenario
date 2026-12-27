@@ -1,11 +1,21 @@
-# Studio-Schritte, Film 111
+# Studio-Schritte, Film 111: erledigt am 27.12.2026
 
-**Video `peieDTZ0MlU`**, „AI Insiders: 2027 Will Feel Like 10 Years“, Kanal The Good Takeoff. Am 27.12.2026 privat hochgeladen, Termin **Mo 28.12.2026, 17:00 Uhr Wien**. Thumbnail A, Beschreibung, Schlagwörter und Playlist sind gesetzt. Lino hat am 27.12. auf einer Karte zugesagt: einplanen, mit Untertiteln, Werbung, Abspann und Kurs-Kommentar.
+**Video `peieDTZ0MlU`**, „AI Insiders: 2027 Will Feel Like 10 Years“, Kanal The Good Takeoff. Privat hochgeladen, Termin **Mo 28.12.2026, 17:00 Uhr Wien**. Lino hat am 27.12. auf einer Karte zugesagt: einplanen, mit Untertiteln, Werbung, Abspann und Kurs-Kommentar.
 
-Hier steht, was nicht per API geht. Es braucht einen Mac mit Chrome, angemeldet als The Good Takeoff, und die Claude-Erweiterung. Von Hand geht es genauso, in derselben Reihenfolge.
-Titel, Beschreibung, Termin und Sichtbarkeit bleiben, wie sie sind. Nichts löschen.
+Konto B hat die Schritte am 27.12. zwischen 12:18 und 12:36 Uhr über Chrome am MacBook gesetzt, danach neu geladen und jeden Punkt abgelesen. Vorher war davon noch nichts erledigt. **Bitte nichts davon noch einmal setzen.** Titel, Beschreibung, Schlagwörter, Termin und Sichtbarkeit sind unverändert (Beschreibung nach dem letzten Speichern mit der Datei verglichen).
 
-**Zuerst laden** (immer `https://raw.githubusercontent.com/kobenstein/scenario/main/` davor) und die Prüfsumme (`shasum -a 256`) vergleichen:
+| Schritt | So steht es im Studio |
+|---|---|
+| Monetarisierung | An. Eignung ehrlich ausgefüllt („Nichts davon“, Begründung in [anzeigen.md](anzeigen.md)), Ergebnis „Für Anzeigen geeignet“ |
+| Werbepausen | „Automatisch platzieren“ ist aus. Fünf Stellen (Minuten:Sekunden:Bilder): **3:41:00 · 6:22:26 · 9:40:15 · 12:50:11 · 15:14:22**, kein Warnsymbol |
+| Untertitel | Englisch, Datei mit Zeitangaben, 608 Einträge, veröffentlicht |
+| Abspann | 17:20,7 bis 17:35,7. Links das Video „MIT's 12 Possible Endings for AI“ (`9oR0hyWowPo`), rechts die Playlist „AI Singularity Explained“ (`PLKfmvJ6WBdJE`), Abo-Kreis in der Mitte (x 961, y 289). Geplant war y 180, höher lässt Studio ihn nicht zu |
+| Thumbnail-Test | A/B-Test mit A, B und C gespeichert. Solange der Film privat ist, zeigt Studio „Nicht berechtigt“. Der Test startet mit der Veröffentlichung, bei #118 war es genauso |
+| Angaben | KI-Kennzeichnung Ja, nicht für Kinder, bezahlte Werbung Nein (laut `regeln/sponsoren-aktiv.md` am 28.12. keine) |
+| Urheberrecht | Kein Anspruch, „keine urheberrechtlich geschützten Inhalte gefunden“ |
+| Filmtabelle | Zeile #111 in „Filme und Ideen“ eingetragen: geplant, Termin, Links zu YouTube, Repo und Drive-Ordner |
+
+**Die Dateien dazu** (`https://raw.githubusercontent.com/kobenstein/scenario/main/` davor):
 
 | Wofür | Datei | sha256 beginnt mit |
 |---|---|---|
@@ -14,24 +24,19 @@ Titel, Beschreibung, Termin und Sichtbarkeit bleiben, wie sie sind. Nichts lösc
 | Thumbnail C | `films/111-2027/verpackung/thumbs/f111-v2-c-crazy-1280.jpg` | `c2a8faaaee4a6a38` |
 | Untertitel | `films/111-2027/code/audio/subtitles.srt` | `5601e45a6b02b4fa` |
 
-1. **Monetarisierung an.** Eignung ehrlich ausfüllen, Vorlage: [anzeigen.md](anzeigen.md) („Nichts davon“).
-2. **Werbepausen von Hand.** „Automatisch platzieren“ ausschalten, genau diese fünf Stellen setzen (Minuten:Sekunden:Bilder): **3:41:00 · 6:22:26 · 9:40:15 · 12:50:11 · 15:14:22**. Erscheint ein Warnsymbol, melden und nichts verschieben.
-3. **Test & Compare, nur Thumbnails:** A, B und C aus der Tabelle.
-4. **Endscreen von 17:20,7 bis zum Schluss:** links das Video „MIT's 12 Possible Endings for AI“ (`9oR0hyWowPo`), rechts die Playlist „AI Singularity Explained“ (`PLKfmvJ6WBdJE`), der Abo-Kreis oben in der Mitte (Mitte bei x 960, y 180). Freie Flächen: [playlist.md](playlist.md).
-5. **Untertitel Englisch**, Datei „Mit Zeitangaben“, veröffentlichen.
-6. **Nachsehen:** KI-Kennzeichnung Ja, nicht für Kinder, bezahlte Werbung laut `regeln/sponsoren-aktiv.md` (am 28.12.: keine).
-7. **Neu laden und jeden Punkt ablesen.** Urheberrechtsprüfung, Eignung für Werbung und Termin melden.
+## Offen am Release-Tag (Mo 28.12.)
+1. **Kurz nach 17:00 der Kurs-Kommentar** als @thegoodtakeoff, oben angepinnt: „Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course“. Der Film sagt zweimal „The waitlist is in the pinned comment“, darum darf er hier auf keinen Fall fehlen. Den setzt die tägliche Aufgabe von Konto A um 17:02 Uhr, Konto B sieht um 17:20 Uhr nach.
+2. **17:20 Uhr:** öffentlich, Beschreibung, Untertitel, Werbung an, Thumbnail-Test läuft.
+3. In der Filmtabelle den Status auf „online“ stellen, `films/belegung/111.json` löschen, Archivzeile melden. Nach 24 Stunden die Klickrate lesen.
 
-**Am Release-Tag kurz nach 17:00:** Kurs-Kommentar als @thegoodtakeoff schreiben und oben anpinnen: „Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course“. Der Film sagt zweimal „The waitlist is in the pinned comment“, darum darf er hier auf keinen Fall fehlen.
+## Offen: Kopie des Films in Drive und auf „Jakob - 6A“
+Der Drive-Ordner „#111 …“ ist da, mit Thumbnails, Clips und Hörfassungen. Nur „1 Film“ ist noch leer. Das Original (3.681.700.959 Bytes, sha256 `574fc74023dc6b16b4fa6289c9a6b862d3dc42060372a7699f2f61f7ab6d692b`) liegt im Projektordner von Konto B unter `film-111/master/`, in Teilen und mit Anleitung.
 
-**Für den Auftrag an eine Sitzung am Mac gilt immer:** Niemals Schlüsselbund, Browser-Cookies oder Passwörter lesen; wenn Chrome nicht verbunden ist, sofort abbrechen und melden.
-
-## Sicherung in Drive und auf „Jakob - 6A“ (fehlt noch)
-Konto B erreicht beides nicht. Das Original (3.681.700.959 Bytes, sha256 `574fc74023dc6b16b4fa6289c9a6b862d3dc42060372a7699f2f61f7ab6d692b`) liegt im Projektordner von Konto B unter `film-111/master/`, in Teilen und mit Anleitung.
-
-Ist ein Mac mit Konto B verbunden, kopiert Konto B es dorthin. Sonst baut Konto A denselben Film in rund 15 Minuten nach. Die gerenderten Teile liegen bis **Mo 28.12., 08:20 Uhr Wien** bei GitHub, danach kommen 24 Minuten für einen neuen Render dazu:
+Konto B kopiert es über das MacBook nach Drive, sobald die Ordner dort freigegeben sind. „Jakob - 6A“ hängt am iMac und bleibt offen, bis der erreichbar ist. Klappt es so nicht, baut Konto A denselben Film in rund 15 Minuten nach. Die gerenderten Teile liegen bis **Mo 28.12., 08:20 Uhr Wien** bei GitHub, danach kommen 24 Minuten für einen neuen Render dazu:
 
 1. Bilder der Clips bereitlegen: `code/docs/STAND.md`, „Einrichten auf einem anderen Rechner“, Schritt 0 und 1.
 2. `CLIP_FRAMES=<Ordner der Bilder> node tools/cloud_render.mjs fetch films/111-2027/code film.mp4`
 3. `python3 bausatz/master.py film.mp4 f111-ton.m4a f111-subtitles.ass f111-master.mp4 --worte films/111-2027/code/audio/timing.json` (Ton und Untertitel: `uebergabe/111/` in good-takeoff-intern)
 4. Nach Drive „#111 …/1 Film“ und auf „Jakob - 6A“ kopieren, Prüfsumme der Kopie vergleichen.
+
+**Für jeden Auftrag an eine Sitzung am Mac gilt:** Niemals Schlüsselbund, Browser-Cookies oder Passwörter lesen; wenn Chrome nicht verbunden ist, sofort abbrechen und melden.
