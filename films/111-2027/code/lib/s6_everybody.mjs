@@ -254,8 +254,8 @@ function microphoneHead(c, x, y, size, turn, warm) {
     if (warm > 0) halo(c, ex, ey, 0.85 * A, '#ffd98a', 0.8 * warm * cos, { grain: 0.2 });
   }
 }
-/** It comes up from below, turns to you, and at its foot lights the key with one word on it */
-function microphone(c, t, p) {
+/** It comes up from below, turns to you, and at its foot lights the key with one word on it. pan = px it has moved aside */
+function microphone(c, t, p, pan) {
   const comes = smooth(p.are - 0.6, p.are + 0.06, t);
   if (comes <= 0) return;
   const lit = s2(lin(p.subscribe - 0.06, p.subscribe + 0.12, t));
@@ -265,7 +265,7 @@ function microphone(c, t, p) {
   const near = s2(lin(p.are + 0.1, p.are + 0.6, t));
   form(c, (q) => q.rect(0, 0, W, H), rgba('#060820', 0.46 * s2(comes))); // everything behind it steps back
   c.save();
-  c.translate(0, drop);
+  c.translate(pan, drop);
   const size = 1 + 0.06 * near + 0.012 * down;
   const [x, y] = [KEY.x, HEAD.bottom - HEAD.high * size];
   halo(c, x, y, 660, '#5a54cc', 0.6 * s2(lin(0, 0.4, comes)), { grain: 0.5 }); // its light is above the edge before it is
@@ -288,12 +288,12 @@ function microphone(c, t, p) {
 /** 0..1 = how far the finger holds the key down */
 export const pressed = (t, p) => s2(lin(p.press - 0.05, p.press + 0.02, t));
 const PRESS = { look: CAST.you, pose: POSE.press, side: 'right', yaw: 152, pitch: 14, roll: -46, l: 0.95, r: 0.3, top: 0.7, shade: 0.8 };
-/** Your hand with the finger on the key. leaves 0..1 = it goes away again, for the picture after this one */
-export function finger(c, t, p, leaves = 0) {
+/** Your hand with the finger on the key. For the picture after this one: leaves 0..1 = it goes away again, lifted 0..1 = it has let go of the key and is on its way to the next, ahead = px it is in front of the camera then */
+export function finger(c, t, p, leaves = 0, { lifted = 0, ahead = 0 } = {}) {
   const comes = glide(t, [[p.press - 0.62, 0], [p.press - 0.1, 0.94], [p.press, 1]]);
   if (comes <= 0 || leaves >= 1) return;
   const far = 1 - comes + leaves;
-  const tip = [KEY.press[0] + 620 * far, KEY.press[1] + 640 * far - 26 * (1 - pressed(t, p))];
+  const tip = [KEY.press[0] + 620 * far + ahead, KEY.press[1] + 640 * far - 26 * (1 - pressed(t, p)) - 74 * lifted];
   const size = 430;
   const palm = aim(tip, 'index', size, PRESS);
   hand(c, ...palm, size, { ...PRESS, elbow: [palm[0] + 760, palm[1] + 700] });
@@ -422,10 +422,15 @@ function deskLamp(c) {
   form(c, limb([[-166, -154], [-34, -116]], [8, 8], 4), '#fff3c8');
 }
 
-/** S.13 to S.15. way 0..1 = how far the path in your garden has become the runway · touch = whether your finger is drawn, for the way out where it lies on top of both pictures */
-export function everybody(ctx, t, s, { way = 1, touch = true } = {}) {
+/**
+ * S.13 to S.15. way 0..1 = how far the path in your garden has become the runway
+ * For the way out: touch = whether your finger is drawn, there it lies on top of both pictures · pan = px the microphone has moved aside, everything far behind it moves less
+ */
+export function everybody(ctx, t, s, { way = 1, touch = true, pan = 0 } = {}) {
   const p = everybodyPlan(s);
   const see = camera(t, s, p, way);
+  ctx.save();
+  ctx.translate(0.3 * pan, 0);
   sky(ctx, see.horizon, 1);
   farGiant(ctx, t, p, FAR.y + 1.7 * (see.horizon - 802), s2(lin(0.12, 0.5, see.up)));
   land(ctx, see, 1);
@@ -445,6 +450,7 @@ export function everybody(ctx, t, s, { way = 1, touch = true } = {}) {
   if (way >= 1) rows(ctx, see, t, s, p, 1);
   crowd(ctx, see, t, p, way);
   front(ctx, see, t, p);
-  microphone(ctx, t, p);
+  ctx.restore();
+  microphone(ctx, t, p, pan);
   if (touch) finger(ctx, t, p);
 }

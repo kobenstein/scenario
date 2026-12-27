@@ -108,18 +108,30 @@ const drawing = () => art('her drawing on your wall', 360, 250, (c) => {
 export function awakePlan(s) {
   return { start: s.r('S.16'), bed: s.w('go to bed'), end: s.r('S.17') };
 }
-/** S.16. on 0..1 = the lamp · touch = whether your finger is drawn here · view = whether the night is drawn in the window, for the way out */
-export function awake(ctx, t, s, { on = 1, touch = true, view = true } = {}) {
+/** The end of the wall, on the left of this room: we pass it when we come in from outside. In the measures of the picture */
+export const WALL_ENDS = { from: -236, to: -64 };
+function endOfWall(c, on) {
+  const { from, to } = WALL_ENDS;
+  form(c, (q) => q.rect(from, -60, to - from, H + 120), '#231b58', sh(from - 30, 0, from + 0.55 * (to - from), 0, '#8d5c50', 0.5), sh(to + 10, 0, to - 0.6 * (to - from), 0, inSteps('#120f3c', '#e08a4a', on), 0.75), sh(0, H + 60, 0, 420, '#0d0b30', 0.7));
+  form(c, (q) => { q.rect(from, -60, 7, H + 120); q.rect(to - 7, -60, 7, H + 120); }, inSteps('#6a5aa8', '#ffcf8f', 0.5 * on), sh(0, H, 0, 200, '#2a2060', 0.7));
+}
+/** As long as the lamp is off, the night lies over everything in the room. Only the glass stays as it is */
+const nightOver = (c, on) => { if (on < 1) form(c, (q) => q.rect(-2 * W, -60, 5 * W, H + 120), rgba('#0b0c3a', 0.62 * (1 - on))); };
+/**
+ * S.16. on 0..1 = the lamp · touch = whether your finger is drawn here
+ * For the ways: away = px the room is still away on the right, what is nearer to us is further away · view = whether the night is drawn in the window
+ */
+export function awake(ctx, t, s, { on = 1, touch = true, view = true, away = 0 } = {}) {
   const p = awakePlan(s);
   const { x0, x1, y0, y1 } = PANE;
-  if (view) {
-    ctx.save();
+  const at = (nearer, draw) => { ctx.save(); ctx.translate(nearer * away, 0); draw(); ctx.restore(); };
+  if (view) at(1, () => {
     ctx.beginPath();
     ctx.rect(x0 - 2, y0 - 2, x1 - x0 + 4, y1 - y0 + 4);
     ctx.clip();
+    ctx.translate(-0.7 * away, 0); // the night is far behind the window
     clarksNight(ctx, t, timesOf(s, 'S.17', 'S.18'));
-    ctx.restore();
-  }
+  });
   const round = (draw) => { // everything but the glass
     ctx.save();
     ctx.beginPath();
@@ -129,15 +141,21 @@ export function awake(ctx, t, s, { on = 1, touch = true, view = true } = {}) {
     draw();
     ctx.restore();
   };
-  round(() => {
-    ctx.drawImage(wall(), 0, 0);
-    halo(ctx, FOOT[0], 260, 1250, '#ff9d4a', 0.55 * on, { grain: 0.5 });
+  at(1, () => {
+    round(() => {
+      ctx.drawImage(wall(), 0, 0);
+      halo(ctx, FOOT[0], 260, 1250, '#ff9d4a', 0.55 * on, { grain: 0.5 });
+    });
+    windowFrame(ctx);
+    ctx.drawImage(drawing(), 930, 498);
+    round(() => halo(ctx, FOOT[0], 230, 1080, '#ffab52', 0.8 * on, { grain: 0.4 }));
   });
-  windowFrame(ctx);
-  ctx.drawImage(drawing(), 930, 498);
-  round(() => halo(ctx, FOOT[0], 230, 1080, '#ffab52', 0.8 * on, { grain: 0.4 }));
-  blanket(ctx, t, glide(t, [[p.start + 0.2, 0], [p.bed, 1], [p.end + 0.1, 0.5]]));
-  table(ctx, on);
-  bedsideLamp(ctx, on);
+  at(1.12, () => blanket(ctx, t, glide(t, [[p.start + 0.2, 0], [p.bed, 1], [p.end + 0.1, 0.5]])));
+  at(1.24, () => {
+    table(ctx, on);
+    bedsideLamp(ctx, on);
+  });
+  at(1, () => round(() => nightOver(ctx, on)));
+  if (away > 0) at(1, () => endOfWall(ctx, on));
   if (touch) finger(ctx, t, { press: p.start - 0.28 }, smooth(p.start + 0.42, p.start + 1.02, t));
 }
