@@ -90,6 +90,9 @@ Vergleich: #111 brauchte in Konto B 47 bis 49 Prozentpunkte auf max, ab einem zu
 | Teil 2a, vier Szenen neu | Animation #110 Teil 2a, vier Szenen neu | claude-opus-5-6 | high | 59 Min | 230.693 |
 | Teil 3 repariert und fertig gebaut (16 neue Bilder) | Animation #110 Teil 3 fertig bauen | claude-opus-5-6 | high | 3 Std. 6, am 5-Stunden-Limit abgebrochen | 355.564 |
 | Teil 2a, Schlussnote Runde 3 | Motion-Kritik #110 Teil 2a Runde 3 | claude-opus-5-6 | high | 3 Min | 226.690 |
+| Teil 3 benotet und umgebaut | Motion-Kritik #110 Teil 3 Runde 1 | claude-opus-5-6 | high | 1 Std. 28 | 126.324 |
+| Teil 1a gebaut (34 Bilder) | Animation #110 Teil 1a (Plätze 29 bis 25) | claude-opus-5-6 | high | 2 Std. 9 | 322.290 |
+| Teil 4a gebaut (24 Bilder) | Animation #110 Teil 4a (Plätze 3 und 2) | claude-opus-5-6 | high | 2 Std. 26 | 85.986 |
 
 | Zeitpunkt (Wien) | Wochenguthaben verbraucht | was dazwischen lief |
 |---|---|---|

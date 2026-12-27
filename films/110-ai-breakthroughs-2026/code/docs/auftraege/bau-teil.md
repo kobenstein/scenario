@@ -8,6 +8,9 @@ Du baust einen Teil dieses Films fertig, alle Bilder und alle Bewegungen, in Can
 3. Dein Teil von `docs/shots.md` (nur deine Zeilen, die Datei ist lang) und in `docs/MOTION.md` Leitbild, feste Zeichen, Personen, Genauigkeit und die Übergangskarte deines Teils.
 4. Drei Bilder aus dem fertigen Hook ansehen, damit dein Teil aus derselben Hand ist: `/tmp/f110/bau/probe-hook.jpg`.
 
+## Erst der Bildplan, dann der Code
+In `docs/bau-notizen/<teil>.md` steht für jede Zeile eine Zeile: Lichtquelle und wohin ihr Schatten fällt, was vorn angeschnitten ist, wohin der Boden läuft, Blickwinkel, Grundfarbe. Lies die Liste danach einmal quer: Steht zweimal hintereinander derselbe Blickwinkel, sind mehr als zwei Plätze nacheinander im selben Ton, oder steht irgendwo ein Ding vor leerer Wand oder leerem Verlauf, dann ändere den Plan. Dann erst Standbilder, dann Bewegung. Gemessen wird am Ende: Bewegung im Median 0,8 bis 1,8, Stillstand höchstens 2,7 %, Helligkeit 79 bis 90. Plane helle Flächen (Papier, Himmel, Wände) gleich mit Licht aus einer Richtung und einer dunklen Seite.
+
 ## Sparsam arbeiten, nicht sparsam zeichnen
 - Von langen Dateien nur lesen, was du brauchst (`grep -n`, `sed -n`), nichts zweimal lesen.
 - Mehrere Bilder auf einem Bogen ansehen statt einzeln. Einzelne Bilder groß nur dort, wo Hände, Figuren oder Schrift sind.
@@ -21,7 +24,8 @@ Nach jedem fertigen Stück (acht bis zehn Bilder), nie am Stück länger als ein
 - Deine Notizen führst du in `docs/bau-notizen/<teil>.md`: was steht, was offen ist, welche Kameras und Zeiten gelten. Bricht deine Arbeit ab, macht ein anderer damit weiter.
 
 ## Rechner
-Vier Kerne, 16 GB, neben dir arbeitet ein zweiter Agent. Höchstens zwei Programme gleichzeitig, die Filmbilder zeichnen (`--jobs 2` zählt als zwei). Was länger als zwei Minuten dauert, in Stücken. Beende nur Programme, die du selbst gestartet hast, und ändere keine Datei, die gerade gerendert wird.
+Vier Kerne, 16 GB, mehrere Agenten gleichzeitig. Ein Programm, das Filmbilder zeichnet (`--jobs 1`), zwei nur kurz. Vor jedem schweren Lauf `free -g`: Sind weniger als 4 GB frei, eine andere Arbeit vorziehen. Kein `git fetch`, das holt mehrere Gigabyte. Bausatz und Dateien anderer Teile nicht ändern. Was länger als zwei Minuten dauert, in Stücken. Beende nur Programme, die du selbst gestartet hast, und ändere keine Datei, die gerade gerendert wird.
 
 ## Abgabe
+Code nur mit Write und Edit, ganze Funktionen am Stück, keine Ersetzungen per Skript. Keine weiteren Agenten. Beide Prüfungen über den ganzen Teil, alle Funde behoben, alle Bögen und Übergangsstreifen selbst angesehen. Geräusch-Liste `docs/geraeusche/<teil>.md` nach dem Muster von `s2a.md`. Kommst du an eine Grenze deines Kontexts, sichere, schreib in die Notizen, wo es weitergeht, und gib ab.
 Wie im BAUBRIEF, höchstens 40 Zeilen, wortgleich als `/tmp/f110/bau/<teil>/bericht.txt`. Die Vorschau des ganzen Teils liegt als `/tmp/f110/bau/<teil>/vorschau.mp4` (halbe Größe, ohne Ton).

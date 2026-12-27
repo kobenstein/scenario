@@ -83,3 +83,8 @@
 - Vorbehalte (ONLY IN THE LAB) hell auf dunkel, mindestens 0,8 s frei, bei kurzen Sätzen ab dem ersten Wort.
 - **Aus der Schlussnote 8 für 2a:** Trägt eine kleine Geste den Satz (ein Fuß hebt sich), bekommt genau sie das Licht. Was im Übergang neu entsteht, ist vom ersten Bild an ganz (Kanten, Striche, Schrift), nur kleiner. Wandernde Lichtflecken legen sich über Möbel, sie decken sie nicht zu.
 - Gute Vorbilder im eigenen Film: 2.18 bis 2.20 (Abendsonne, Schatten an der Wand, Profil am Tisch) und 2.25 (Baugrube bei Nacht), Bögen `/tmp/f110/bau/s2a/boegen/bogen-07.jpg`, `bogen-08.jpg`, `bogen-10.jpg`.
+- **Aus der Kritik an Teil 3 (7):** Direkt nach einem echten Clip nie dieselbe Person frontal zeichnen. In Gefühlsszenen tragen Rücken, Profil, Hände und Licht mehr als große Köpfe ohne Gesicht.
+- Schrift auf Kleidung wirkt wie ein Aufdruck, Licht durch den Stoff nicht. Mehrere Rücken nebeneinander sehen aus wie Papierpuppen: schräg stellen, etwas tun lassen.
+- Jeder Innenraum braucht eine Lichtquelle und eine dunkle Seite. `lib/s3_light.mjs` legt das um alle Szenen eines Teils.
+- `arms: 'reach'` springt aus `'down'`: mit kleinem `raise` beginnen oder `my.armTo` nehmen. `kf` startet ohne eigene Kurve mit voller Geschwindigkeit, das sieht man als Ruck.
+- Bei u = 1 ist ein Übergang genau das neue Bild. Hunderte kleine Formen in Häufchen zu 24 füllen (`inHeaps` in `lib/s1a_hall.mjs`), das ist dreimal so schnell. Schlüssel von `art`, `soft`, `memo` gelten für den ganzen Film: mit dem Teilnamen beginnen.

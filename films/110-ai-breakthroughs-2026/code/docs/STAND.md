@@ -1,6 +1,6 @@
 # Film 110 · Stand des Baus
 
-Stand 27.12.2026, 21:30. **Konto B baut** (Branch `claude/project-thread-dz7r3k`). Text, Stimme, Clips, Musik, Untertitel und Bildliste sind fertig, der Film ist 21:15,8 lang. Gebaut sind 89 von 287 Zeilen: Hook, Teil 2a und Teil 3. 2a hat die Schlussnote 8 und ist frei. Der Hook (7,5) ist umgebaut und braucht noch die Schlussnote. Teil 3 geht in die erste Kritik, daneben werden 1a und 4a gebaut. Nichts ist hochgeladen, kein Termin ist belegt.
+Stand 28.12.2026, 00:50. **Termin: Di 29.12., 17:00 (Lino). Lino soll den fertigen Film am 28.12. abends sehen.** **Konto B baut** (Branch `claude/project-thread-dz7r3k`). Text, Stimme, Clips, Musik, Untertitel und Bildliste sind fertig, der Film ist 21:15,8 lang. Gebaut sind 147 von 287 Zeilen: Hook, 1a, 2a, 3 und 4a. 2a hat die Schlussnote 8 und ist frei. Der Hook (7,5) ist umgebaut und braucht noch die Schlussnote. Teil 3 (7) ist umgebaut und braucht noch die Schlussnote. 1a und 4a gehen in die erste Kritik, 1b und 4b werden gebaut, dann 2c und 5, zuletzt 2b. Nichts ist hochgeladen, kein Termin ist belegt.
 
 **Weitermachen nach einem Abbruch:** Die Tabelle unten sagt, was steht. Die Notizen der Agenten liegen in `bau-notizen/`, die Berichte der Kritiker in `kritik/`, die Aufträge in `auftraege/`. Ein neuer Agent macht mit denselben Aufträgen dort weiter. Verbrauch: `../../verbrauch.md`.
 
@@ -9,13 +9,13 @@ Stand 27.12.2026, 21:30. **Konto B baut** (Branch `claude/project-thread-dz7r3k`
 | Teil | Zeilen | Zeit | Datei | Gebaut |
 |---|---|---|---|---|
 | Hook | H.01 bis H.13 | 0:00 bis 1:06 | `scenes/hook.mjs` | ja, dazu alle gemeinsamen Dinge (`docs/dinge.jpg`) |
-| 1a | 1.01 bis 1.34 | 1:06 bis 3:31 | `scenes/s1a.mjs` | nein |
+| 1a | 1.01 bis 1.34 | 1:06 bis 3:31 | `scenes/s1a.mjs` | ja, 27.12. auf high |
 | 1b | 1.35 bis 1.63 | 3:31 bis 5:36 | `scenes/s1b.mjs` | nein |
 | 2a | 2.01 bis 2.30 | 5:38 bis 7:45 | `scenes/s2a.mjs` | ja, 27.12. auf high, Schlussnote 8 |
 | 2b | 2.31 bis 2.56 | 7:46 bis 9:43 | `scenes/s2b.mjs` | nein |
 | 2c | 2.57 bis 2.79, A.01 bis A.10 | 9:44 bis 11:56 | `scenes/s2c.mjs` | nein |
 | 3 | 3.01 bis 3.46 | 11:58 bis 15:24 | `scenes/s3.mjs` | ja, 27.12., dazu die Bühne für Clip C5 |
-| 4a | 4.01 bis 4.24 | 15:26 bis 17:25 | `scenes/s4a.mjs` | nein |
+| 4a | 4.01 bis 4.24 | 15:26 bis 17:25 | `scenes/s4a.mjs` | ja, 28.12. auf high |
 | 4b | 4.25 bis 4.55 | 17:25 bis 19:40 | `scenes/s4b.mjs` | nein |
 | 5 | S.01 bis S.15, E.01 bis E.06, Schlussbild | 19:40 bis 21:16 | `scenes/s5.mjs` | nein |
 
