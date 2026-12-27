@@ -184,7 +184,7 @@ export function counted(ctx, S, t, number, apex, { turned = Infinity, ...made } 
 }
 
 const glowPicture = (half) => memo(`meadow glow ${half}`, () => plate(2 * half, 2 * half, (x, y) => clamp(1 - Math.hypot(x - half, y - half) / (half - 2)) ** 1.8, [[0, GOLD.deep, 0], [0.4, '#c98f2f', 0.2], [1, GOLD.light, 0.75]], { grain: 0.16, step: 4, seed: 5 }));
-const glow = (ctx, x, y, r, a) => {
+export const glow = (ctx, x, y, r, a) => {
   ctx.save();
   ctx.globalAlpha *= a;
   ctx.drawImage(glowPicture(r > 110 ? 320 : 100), x - r, y - r, 2 * r, 2 * r);

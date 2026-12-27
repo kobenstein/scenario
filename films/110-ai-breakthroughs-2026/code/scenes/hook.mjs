@@ -3,8 +3,10 @@ import { lin, q4, s2, xo } from '../../../../bausatz/index.mjs';
 import { toTheMeadow } from '../lib/hook_ash.mjs';
 import { asTheScan, overYourHeads, turnSheet } from '../lib/hook_behind.mjs';
 import { archive, standUp } from '../lib/hook_files.mjs';
+import { toYourFeet, underYourFeet } from '../lib/hook_ground.mjs';
 import { meadow } from '../lib/hook_meadow.mjs';
 import { exam, intoTheOval, layDownThePage, lookAtScan, roof, toTheClinic } from '../lib/hook_parts.mjs';
+import { toThePath, underTheScan } from '../lib/hook_path.mjs';
 import { tipUp, volcano } from '../lib/hook_volcano.mjs';
 import { parking } from '../lib/parking.mjs';
 
@@ -56,6 +58,13 @@ const erupting = (s) => ({ burned: s.w('burned it'), black: s.w('black'), slip: 
 /** H.11: one sheep after the other, 2 and 3 turn to gold on "hiding", and on "past all your life" the camera draws back and the whole sky does */
 const asleep = (s) => ({ first: s.a + 1.49, hiding: s.w('hiding'), past: s.w('past'), life: s.we('your life') });
 
+/** H.12: the camera has arrived before "this scan", and a shimmer runs once round the planet on "then you'll see it" */
+const LEAVE_BED = 0.4;
+const atLast = (s) => ({ land: s.a + 1.05, word: s.w('this scan'), see: s.w("then you'll") });
+
+/** H.13: your foot comes down on "feet", and on "thirty" we go down through the crack */
+const treading = (s) => ({ step: s.w('feet with'), dive: s.w('thirty') + 0.04 });
+
 export default () => [
   {
     id: 'H.01',
@@ -94,5 +103,20 @@ export default () => [
     draw: (ctx, t, s) => volcano(ctx, t, erupting(s)),
     out: (next) => way(0.42, 1.3, (ctx, u, { t, s, start, end }) => toTheMeadow(ctx, u, t, { start, end, volcano: erupting(s), meadow: asleep(next.s) })),
   },
-  { id: 'H.11', draw: (ctx, t, s) => meadow(ctx, t, asleep(s)) },
+  {
+    id: 'H.11',
+    draw: (ctx, t, s) => meadow(ctx, t, asleep(s)),
+    out: (next) => way(LEAVE_BED, 1.45, (ctx, u, { t, s, start }) => toThePath(ctx, u, t, { start, meadow: asleep(s), path: atLast(next.s) })),
+  },
+  {
+    id: 'H.12',
+    draw: (ctx, t, s) => underTheScan(ctx, t, atLast(s)),
+    out: (next) => way(0.35, 1.3, (ctx, u, { t, s }) => toYourFeet(ctx, u, t, { path: atLast(s), ground: treading(next.s) })),
+  },
+  {
+    id: 'H.13',
+    draw: (ctx, t, s) => underYourFeet(ctx, t, treading(s)),
+    fast: (s) => [[treading(s).dive + 0.3, treading(s).dive + 1.4]],
+    out: (next) => next.wayIn, // row 1.01 makes the seam its joint, see SEAM in lib/hook_ground.mjs
+  },
 ];
