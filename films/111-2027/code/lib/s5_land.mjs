@@ -92,11 +92,16 @@ const RIVER = [[-1500, 1350], [-820, 1120], [-420, 890], [-120, 830], [90, 880],
 const woods = () => once('trees behind the new building', () => [[5324, 240, 7.4, 150, 3, 30], [5325, 110, 5.6, 140, 1, 0], [5326, 46, 5, 140, 1, 0]].map(([seed, z, every, count, layers, deep]) => { const random = prng(seed); return { z, trees: Array.from({ length: layers }, (_, n) => Array.from({ length: count }, (_, i) => [(i - count / 2) * every + 3 * random(), 5.4 + 3.4 * random(), 2.7 + 1.5 * random(), ((layers - 1 - n) / Math.max(1, layers - 1)) * deep + 0.3 * deep * random()])).flat() }; }));
 /** Dark little rows far out, one sees them only from high up: [x, z] */
 const farTrees = () => once('trees far out', () => { const random = prng(5327); return [[-320, 590, 260], [560, 700, 330], [-100, 1250, 420], [-900, 960, 300], [900, 1540, 600]].flatMap(([x, z, long]) => Array.from({ length: 16 }, (_, i) => [x + (long * i) / 16 + 9 * random(), z + 60 * Math.sin(i * 0.5) * random(), 5 + 4 * random()])); });
-export function land(ctx, see, t, h) {
+/** The bare ground, from the horizon down, or from a height on the screen */
+export function earth(ctx, see, h, from = horizon(see)) {
+  ctx.fillStyle = byAngle(ctx, see, EARTH.map(([angle, night, noon, evening]) => [angle, hours(h, night, noon, evening)]));
+  ctx.fillRect(-60, Math.max(-60, from), W + 120, H + 120);
+}
+/** Ground, fields and three rows of trees. lower = [far, middle, near]: only the rows, each with the ground in front of it, and so many px too low. So they come up from below, one behind the other, and cover what was there before */
+export function land(ctx, see, t, h, lower = null) {
   const line = horizon(see);
   const [, high] = see.at;
-  ctx.fillStyle = byAngle(ctx, see, EARTH.map(([angle, night, noon, evening]) => [angle, hours(h, night, noon, evening)]));
-  ctx.fillRect(-60, Math.max(-60, line), W + 120, H + 120);
+  if (!lower) earth(ctx, see, h);
   const above = clamp((high - 24) / 40); // from the ground one sees nothing of the fields
   if (above > 0 && line > -400) {
     ctx.save();
@@ -123,7 +128,13 @@ export function land(ctx, see, t, h) {
     const [leaf, lit] = [[hours(h, '#4b3a86', '#a3a2d8', '#8a5a98'), hours(h, '#352f7c', '#8f92d0', '#67499a'), hours(h, '#252767', '#6f76c0', '#43518f')][n], hours(h, '#a85c86', above > 0.02 ? '#b9bdec' : '#dfe4ff', '#ffb08a')];
     const stands = 1 - 0.75 * above; // from above one sees round crowns, from the ground a hedge down to the grass
     const shape = (list) => (c) => { for (const [x, y, r] of list) { c.moveTo(x + r, y); c.arc(x, y, r, 0, TURN); if (stands > 0.3) c.rect(x - 0.86 * r, y, 1.72 * r, Math.max(0, foot - y)); } };
-    if (above <= 0.02) { form(ctx, shape(seen), leaf, sh(0, foot - 13.2 * k, 0, foot - 2.6 * k, lit, 0.78)); continue; } // it begins above the highest crown: inside of them one would see the line where it starts
+    if (above <= 0.02) { // the light on them begins above the highest crown: inside of them one would see the line where it starts
+      ctx.save();
+      if (lower) { ctx.translate(0, lower[n]); earth(ctx, see, h, foot - 1); }
+      form(ctx, shape(seen), leaf, sh(0, foot - 13.2 * k, 0, foot - 2.6 * k, lit, 0.78));
+      ctx.restore();
+      continue;
+    }
     seen.sort((one, other) => other[3] - one[3]);
     const every = Math.ceil(seen.length / 6);
     for (let i = 0; i < seen.length; i += every) { // from the back to the front, each row with its own light

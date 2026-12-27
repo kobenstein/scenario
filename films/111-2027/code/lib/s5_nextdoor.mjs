@@ -6,7 +6,6 @@ import { blob, even, form, glide, H, halo, limb, mix, mixHex, P, rgba, scaled, s
 import { hand, mixPose, POSE, wave } from '../../../../bausatz/hands.mjs';
 import { smooth, through, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
-import { lightOver } from './s2_light.mjs';
 import { body, LEFT, RIGHT } from './s5_body.mjs';
 import { coachWorld, MAST } from './s5_coach.mjs';
 import { crown, lastBeams, storeysCounted } from './s5_crown.mjs';
@@ -307,10 +306,11 @@ export function nextWorld(ctx, t, s, { ground = null, closing = null } = {}) {
   const [west, east] = [before(0.03, 0.72), before(0.01, 0.56)]; // the steel is there first: it hides the players, and the clinic hides the coach
   const see = west > 0 ? lower(still, west * (COACH_LINE - horizon(still))) : still;
   const lit = closing ? smooth(0.3, 0.66, closing.u) : 1; // 0 = the lamp shines on the football field, 1 = on the floor next door
-  const there = closing ? smooth(0.62, 0.86, closing.u) : 1; // only when nobody is to be seen between the buildings any more, the field in the gap becomes the land next door
-  if (there < 1) closing.field(ctx, horizon(see), see([1.5, SEAT, 13])[1], 1 - lit);
-  if (there >= 1) around(ctx, see, t, p, h);
-  else if (there > 0) lightOver(ctx, 'the land next door', (c) => around(c, see, t, p, h), () => `rgba(0, 0, 0, ${there})`);
+  const there = closing ? smooth(0.62, 0.86, closing.u) : 1; // only when nobody is to be seen between the buildings any more, the sky over the football field becomes the one next door
+  if (there < 1) { // and we have drawn back behind three rows of trees: the nearest comes up first, and they cover the field
+    closing.field(ctx, horizon(see), see([1.5, SEAT, 13])[1], 1 - lit);
+    around(ctx, see, t, p, h, { there, lower: [[740, 0.46, 0.86], [690, 0.4, 0.8], [630, 0.34, 0.74]].map(([px, from, to]) => px * (1 - smooth(from, to, closing.u))) });
+  } else around(ctx, see, t, p, h);
   ground?.(see, h, p);
   if (see([0, 0, 0])[1] > -60) { // from straight above only the ground is left: both buildings leave the picture at its upper edge, with their feet last
     craneMast(ctx, see, h);

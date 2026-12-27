@@ -4,7 +4,8 @@
 // Metres: x to the right, 0 = the corner of the old clinic · y up from the ground · z away from us, 0 = both fronts.
 import { clamp, form, glide, H, halo, limb, lin, mix, P, prng, rgba, sh, type, W } from '../../../../bausatz/index.mjs';
 import { smooth } from './passage.mjs';
-import { hours, land, lens, lying, panel, piece, pieces, sky } from './s5_land.mjs';
+import { lightOver } from './s2_light.mjs';
+import { earth, hours, land, lens, lying, panel, piece, pieces, sky } from './s5_land.mjs';
 import { mate } from './s5_steam.mjs';
 import { beam, beams, crane } from './s5_steel.mjs';
 import { cruise } from './s5_teile.mjs';
@@ -73,9 +74,16 @@ export const depthOf = (h) => (1 - h.night) * mix(0.86, 0.62, h.evening) * (1 - 
 export const sunAt = (t, p) => (t < p.up + 0.5
   ? glide(t, [[p.c + 0.3, [27, -3]], [p.c + 1.4, [25, 14]], [p.up + 0.4, [21, 31]]])
   : glide(t, [[p.count + 0.1, [-23, 42]], [p.stories + 0.35, [-23, 25]], [p.tower + 0.2, [-23, 19.5]], [p.end + 1.6, [-23, 18.4]]]));
-export function around(ctx, see, t, p, h) {
-  sky(ctx, see, h, sunAt(t, p), 3 * t + 60 * smooth(p.c, p.tower, t));
-  land(ctx, see, t, h);
+/** Sky and land. comes = while it takes the place of the football field (5.31 → 5.32): { there 0..1 = how much of its sky one sees, lower = [far, middle, near] = so many px its rows of trees still lie too low } */
+export function around(ctx, see, t, p, h, comes = null) {
+  const over = (c) => sky(c, see, h, sunAt(t, p), 3 * t + 60 * smooth(p.c, p.tower, t));
+  if (!comes) {
+    over(ctx);
+    land(ctx, see, t, h);
+    return;
+  }
+  if (comes.there > 0) lightOver(ctx, 'the sky next door', (c) => { over(c); earth(c, see, h); }, () => `rgba(0, 0, 0, ${comes.there})`);
+  land(ctx, see, t, h, comes.lower);
 }
 const boxOf = (points) => { const [xs, ys] = [points.map(([x]) => x), points.map(([, y]) => y)]; return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }; };
 
