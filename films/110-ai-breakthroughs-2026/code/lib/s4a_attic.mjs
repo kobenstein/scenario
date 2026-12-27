@@ -179,7 +179,7 @@ function you(t, m) {
   const [x, z, dir, step] = glide(t, [
     [m.a - 0.5, [-1.62, 0.95, 0.42, 0]], [m.wanted - 0.35, [-1.62, 0.95, 0.42, 0]], [m.wanted + 0.05, [-1.4, 0.75, -0.1, 2]],
     [m.long + 0.1, [2.1, 0.3, 0.02, 17]], [m.long + 0.62, [4.05, 0.27, 0.0, 24]], [m.there - 0.12, [4.12, 0.27, 0.0, 24.5]],
-    [m.there + 0.62, [2.35, 0.34, 0.0, 33]], [m.first + 0.75, [2.28, 0.36, 0.0, 33.4]], [m.e + 1, [2.28, 0.36, 0.0, 33.5]]]);
+    [m.there + 0.62, [1.62, 0.3, 0.0, 35]], [m.first + 0.72, [1.55, 0.24, 0.5, 36.4]], [m.e + 1, [1.55, 0.24, 0.52, 36.5]]]);
   const v = glide(t + 0.05, [[m.wanted - 0.3, 0], [m.wanted + 0.1, 1], [m.long + 0.45, 1], [m.long + 0.75, 0], [m.there - 0.15, 0], [m.there + 0.05, 1], [m.there + 0.5, 1], [m.there + 0.72, 0]]);
   return { x, z, dir, step, go: clamp(v) };
 }
@@ -215,7 +215,7 @@ function room(ctx, cam, t, s, { lay = null, near = 1 } = {}) {
   // the sun comes through the hatch: a slanting strip, everything else lies in the dark of the roof
   const strip = [[-3.6, 0, -5], [-1.5, 0, -5], [1.35, 0, 4], [-1.75, 0, 4]].map((p) => cam.put(p).slice(0, 2));
   form(ctx, (c) => { c.rect(-90, -90, W + 180, H + 180); trail(c, strip.toReversed()); }, null, sh(W + 200, 300, 200, 300, '#170b18', 0.62 * near), sh(-300, 800, 500, 500, '#170b18', 0.6 * near));
-  form(ctx, strip, rgba('#ffcf8a', 0.17 * near), sh(...strip[0], ...strip[2], '#ffe9b8', 0.32 * near));
+  form(ctx, strip, rgba('#ffb868', 0.16 * near), sh(...strip[0], ...strip[2], '#ffdc9a', 0.34 * near));
   // the line and its piece
   const run = s2(lin(m.else - 0.5, snap - 0.05, t));
   const back = s2(lin(snap + 0.12, snap + 0.75, t));
@@ -240,8 +240,7 @@ function room(ctx, cam, t, s, { lay = null, near = 1 } = {}) {
   const [px, py, k] = cam.put([p.x, 0.42, p.z]);
   const wag = s2(lin(m.long + 0.62, m.long + 0.85, t)) * (1 - s2(lin(m.there - 0.2, m.there, t)));
   const holds = t > taken ? 1 : 0;
-  const proud = s2(lin(m.there + 0.5, m.there + 0.85, t)); // holds it up, then sees the floor
-  const turn = -0.6 * s2(lin(m.a + 0.1, m.a + 0.35, t)) * (1 - s2(lin(m.wanted - 0.45, m.wanted - 0.2, t))) + 0.5 * osc(t, 1, 4, 0.9) * (1 - lin(m.wanted - 0.3, m.wanted, t)) + 2.5 * s2(lin(m.first + 0.32, m.first + 0.66, t));
+  const turn = -0.6 * s2(lin(m.a + 0.1, m.a + 0.35, t)) * (1 - s2(lin(m.wanted - 0.45, m.wanted - 0.2, t))) + 0.5 * osc(t, 1, 4, 0.9) * (1 - lin(m.wanted - 0.3, m.wanted, t)) + 1.75 * s2(lin(m.first + 0.3, m.first + 0.62, t));
   ctx.save();
   ctx.translate(px + 0.3 * k, py + 0.24 * k);
   ctx.rotate(p.dir);
@@ -254,15 +253,12 @@ function room(ctx, cam, t, s, { lay = null, near = 1 } = {}) {
   ctx.scale(k * 1.12, k * 1.12);
   crawler(ctx, t, { ...p, turn, wag, holds });
   ctx.restore();
-  if (holds && proud > 0) {
-    const reach = [px + (0.96 * Math.cos(p.dir) + 0.2 * Math.sin(p.dir)) * k * 1.12, py + (0.96 * Math.sin(p.dir) - 0.2 * Math.cos(p.dir)) * k * 1.12];
-    void reach;
-  }
   trunk(ctx, cam);
   if (holds && t > m.there) { // yours, in your hand, still golden
-    const x = p.x + 1.16;
-    const show = s2(lin(m.there + 0.3, m.there + 0.7, t));
-    if (x < TRUNK[0] + 0.1 || show > 0) piece(ctx, cam, s, [mix(x, p.x + 1.02, show), p.z - 0.24 - 0.1 * show], -0.3 + 0.2 * Math.sin(t * 2), 0.5 + 0.25 * show, 1 + 0.25 * show);
+    const [cos, sin] = [Math.cos(p.dir), Math.sin(p.dir)];
+    const [x, z] = [p.x + 1.12 * cos + 0.26 * sin, p.z + 1.12 * sin - 0.26 * cos]; // where his left hand is
+    const show = s2(lin(m.there + 0.4, m.there + 0.75, t));
+    if (x < TRUNK[0] - 0.05) piece(ctx, cam, s, [x, z], -0.3 + 0.12 * Math.sin(t * 2), 0.42 + 0.2 * show, 1 + 0.2 * show);
   }
   // rafters right in front of the lens
   const slide = 1100 * (1 - near);
@@ -305,7 +301,7 @@ export const apart = way(0.5, 1.15, (ctx, u, { before, after }) => {
     ctx.drawImage(flip > 0 ? old : fresh, -i * w, -j * h);
     if (hop > 0.02) form(ctx, box(-w, -h, 3 * w, 3 * h), rgba(flip > 0 ? '#fff0d8' : '#170b18', Math.round(18 * hop) / 60));
     ctx.restore();
-    if (hop > 0.02) { ctx.globalAlpha *= Math.min(1, hop * 2); ctx.strokeStyle = '#fff1d6'; ctx.lineWidth = 3; ctx.stroke(); }
+    if (hop > 0.02) { ctx.globalAlpha *= 0.7 * Math.min(1, hop * 2); ctx.strokeStyle = '#fff1d6'; ctx.lineWidth = 2; ctx.beginPath(); trail(ctx, shape); ctx.stroke(); }
     ctx.restore();
   };
   // those that lie still as one piece of picture, so no seam shows
@@ -331,7 +327,7 @@ export const dive = way(LEAD, 1.15, (ctx, u, { after, before, t, s }) => {
   const m = when(s);
   const from = viewAt(t, m);
   const v = s2(lin(0, 0.92, u));
-  const cam = camera({ eye: [mix(from.eye[0], -1.25, v), Math.exp(mix(Math.log(from.eye[1]), Math.log(1.75), v)), mix(from.eye[2], 0.35, v)], at: [mix(from.look[0], -1.2, v), 0, mix(from.look[2], -0.1, v)], f: 1250 });
+  const cam = camera({ eye: [mix(from.eye[0], -1.85, v), Math.exp(mix(Math.log(from.eye[1]), Math.log(1.75), v)), mix(from.eye[2], 0.35, v)], at: [mix(from.look[0], -1.8, v), 0, mix(from.look[2], -0.1, v)], f: 1250 });
   const live = sheet(2, after);
   const real = s2(lin(0.18, 0.95, u)); // 0 = flat on the floor, 1 = the room itself
   room(ctx, cam, t, s, {
