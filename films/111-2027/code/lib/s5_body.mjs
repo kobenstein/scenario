@@ -1,6 +1,6 @@
 // One body for people who stand large in this station. It turns to any side, bends over, kneels down, walks from the side, and has two real arms (s5_arm.mjs).
 // Its measures are those of the kit: 1000 = its height, the feet at 0, y down. Standing from the side it looks like personS, from behind like personF, so it can take over from both.
-import { blob, clamp, even, form, limb, mix, mixHex, morph, s2, scaled, sh } from '../../../../bausatz/index.mjs';
+import { blob, clamp, even, form, limb, mix, mixHex, morph, s2, scaled, sh, trace } from '../../../../bausatz/index.mjs';
 import { mixPose, POSE, turnTo } from '../../../../bausatz/hands.mjs';
 import { coatBody, coatCut, collar, hoodBehind, neckline } from '../../../../bausatz/coat.mjs';
 import { breath, headF, joint, legShape, shading, SHOE_SIDE, shoeFront } from '../../../../bausatz/person-parts.mjs';
@@ -45,7 +45,7 @@ function step(phase) {
  * body(ctx, x, y, h, options): feet at (x, y), h = height in px.
  * angle   where the front looks: 0 to us, RIGHT, BACK, LEFT and everything between · short 1 = a jacket · down 0..1 = kneels, seen from behind · lean, bow (radians) = bends over, only from the side
  * ph, amp walk, ph counts two steps · boots(c, x, y, side, lift) = draws a foot instead of the shoe, seen from the front or from behind
- * head    how far the head turns further than the body, in radians · nod −1..1 · tip = from the side: radians the head leans back, with everything it wears, less than 0 = down · bowed 0..1 = the head sinks forward into the collar (draw the hair over the face with hat(c, looks))
+ * head    how far the head turns further than the body, in radians · nod −1..1 · tip = from the side: radians the head leans back, with everything it wears, less than 0 = down · bowed 0..1 = the head sinks forward into the collar (draw the hair over the face with hat(c, looks)) · over 0..1 = it hangs forward over the collar
  * left, right = its own two arms: { on: 0 hangs … 1 where it has to be, at: [x, y] = the middle of the palm in units from the feet on the screen, or to: [aside to its left, y, ahead] on the body,
  *         up, face = where fingers and palm point, as [aside to its left, y down, ahead], or turned = { yaw, pitch, roll } of the hand on the screen (free: 1 = it turns into that while the arm goes up), pose, elbow: [x, y] in units from the feet or bend,
  *         only, holds, size, last: 1 = in front of the head, hidden: 1 = not drawn }
@@ -54,7 +54,7 @@ function step(phase) {
  */
 export function body(ctx, x, y, h, options) {
   const {
-    t = 0, angle = RIGHT, down = 0, short = 0, lean = 0, bow = 0, ph = 0, amp = 0, head = 0, nod = 0, tip = 0, bowed = 0, look, hair = 'short', left = null, right = null,
+    t = 0, angle = RIGHT, down = 0, short = 0, lean = 0, bow = 0, ph = 0, amp = 0, head = 0, nod = 0, tip = 0, bowed = 0, over = 0, look, hair = 'short', left = null, right = null,
     l = 1, r = 1, shade = 0.6, front = 0, sun = [0.8, -0.5], shine = 0.9, rim = 0.12, legs = true, boots = null, size = 114, wide = [50, 46, 31], wind = 0, hat = null, parts = 'all',
   } = options;
   const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
@@ -183,15 +183,27 @@ export function body(ctx, x, y, h, options) {
     const around = Math.abs(looks) / RIGHT;
     inside(() => {
       if (Math.abs(bends) > 0.001) upper();
+      const ahead = Math.sin(looks);
+      const headAlone = (jaw) => { // jaw: only what lies above the line from the chin to the ear, without the neck
+        c.save();
+        c.translate(12 * ahead, -922 + 58 * bowed + 3 * amp * Math.sin(2 * cycle - 0.5));
+        c.rotate(0.012 * Math.sin(t * 0.8) - 0.35 * bends - 0.06 * leaning);
+        if (tip) { c.translate(-8 * ahead, 46); c.rotate(-tip * ahead); c.translate(8 * ahead, -46); }
+        if (jaw) {
+          const under = (px) => [px, 76 - 14 * Math.abs(ahead) + 0.7 * ahead * px];
+          c.globalAlpha *= over;
+          c.beginPath();
+          trace(c, [[-300, -400], [300, -400], under(300), under(-300)]);
+          c.clip();
+        }
+        headF(c, look, hair, Math.sign(looks || 1) * Math.min(1, around), nod, { l, r, back: clamp(around - 1) });
+        hat?.(c, looks);
+        c.restore();
+      };
       neckline(c, look, seen);
-      c.save();
-      c.translate(12 * Math.sin(looks), -922 + 58 * bowed + 3 * amp * Math.sin(2 * cycle - 0.5));
-      c.rotate(0.012 * Math.sin(t * 0.8) - 0.35 * bends - 0.06 * leaning);
-      if (tip) { c.translate(-8 * Math.sin(looks), 46); c.rotate(-tip * Math.sin(looks)); c.translate(8 * Math.sin(looks), -46); }
-      headF(c, look, hair, Math.sign(looks || 1) * Math.min(1, around), nod, { l, r, back: clamp(around - 1) });
-      hat?.(c, looks);
-      c.restore();
+      headAlone(false);
       collar(c, look, seen, light);
+      if (over > 0) headAlone(true);
     });
     for (const arm of arms) if (arm.own.last) arm.draw();
   });

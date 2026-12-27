@@ -62,23 +62,6 @@ function workBoot(c, x, y, s, lift) {
   }, 0.05 * s);
 }
 
-/** His father bows his head over him, so one sees the top of his head, his ears and no face. Drawn over the head of the body, share 0..1 = how far he has bowed */
-const crownOf = (bowed) => (c) => {
-  const share = smooth(0.3, 1, bowed); // until then one still sees his face from the side
-  if (share <= 0) return;
-  const edge = (y0, y1) => mix(y0, y1, share ** 0.5); // the hair comes down over the forehead
-  const [skin, skinLit, skinDark] = KYLE.skin;
-  form(c, (q) => blob(q, [[-58, edge(-20, 16)], [0, edge(-26, 26)], [58, edge(-20, 16)], [54, 50], [0, 70], [-54, 50]]), skin, sh(0, 70, 0, 20, skinDark, 0.9));
-  for (const s of [-1, 1]) form(c, (q) => q.ellipse(s * 64, edge(4, 20), 10, 18, s * 0.14, 0, TURN), skin, sh(s * 78, 16, s * 57, 22, skinLit, s > 0 ? 0.95 : 0.35), sh(0, 44, 0, 14, skinDark, 0.6));
-  form(c, (q) => blob(q, [[0, -97], [44, -84], [66, -42], [67, edge(-14, 6)], [56, edge(-18, 32)], [34, edge(-26, 44)], [0, edge(-30, 48)], [-34, edge(-26, 44)], [-56, edge(-18, 32)], [-67, edge(-14, 6)], [-66, -42], [-44, -84]]), KYLE.hair, sh(84, -30, 36, -20, '#d98f5a', 0.95), sh(-84, -36, -48, -26, '#9a684c', 0.6), sh(0, -112, 0, -66, '#a86f48', 0.6), sh(0, 62, 0, 4, '#1c1026', 0.8),
-    (q) => { // short hair that grows from the whirl at the crown to all sides
-      for (let i = 0; i < 9; i++) {
-        const a = mix(-0.2, Math.PI + 0.2, i / 8);
-        const at = (r, bend) => [8 + r * Math.cos(a + bend), -52 + 1.12 * r * Math.sin(a + bend)];
-        form(q, limb([at(16 + 5 * (i % 2), 0), at(42 + 9 * (i % 2), 0.16), at(68 + 12 * (i % 3), 0.42)], [0.5, 2.2, 0.4], 14), rgba(i % 2 ? '#1c1026' : '#9a6644', 0.26));
-      }
-    });
-};
 /** From standing to sitting on his heels, both knees on the floor, left and right of the boy. Units of the body, the floor at 0. wide = how much of the width of his hips one sees while he turns */
 function goesDown(c, share, wide) {
   const boots = () => { for (const s of [-1, 1]) workBoot(c, s * mix(45 * wide, 60, share), mix(0, -34, share), s, 0); };
@@ -117,48 +100,63 @@ const babble = () => once('what a small boy says', () => {
   lines.push(['#2f8f9c', Array.from({ length: 66 }, (_, i) => { const u = i / 65; const a = u * TURN * 4; return [mix(-108, 82, u) + 17 * Math.sin(a), 92 + 23 * -Math.cos(a)]; })]);
   return lines.map(([tone, points]) => [tone, evenly(points, 90)]);
 });
+/** A shirt in the colour of the bubble, before it gets the one of the team: [base, lit, dark, line] */
+const BLANK = [P.cream, '#ffffff', '#b9a6de', '#d6c8ea'];
+/** u 0..1 = it becomes the tiny jersey, one thing after another: first its form, with two sleeves, then the green runs over it, then comes the 1 */
 function bubble(ctx, t, p, u, place) {
   const born = s2(clamp((t - p.talks + 0.34) / 0.3)) + 0.05 * Math.sin(Math.PI * clamp((t - p.talks + 0.1) / 0.24));
   if (t < p.talks - 0.34) return;
   const [x, y, k] = place;
-  const shape = even(bubbleShape(), 200);
   const size = 1.72; // of the unfolded jersey, in units of the bubble for one of its own
-  const goal = even(cut(1, 0).map(([px, py, ...rest]) => [size * px, size * (py - 64), ...rest]), 200, 0.4);
-  const outline = u <= 0 ? shape : morph(shape, goal, s2(clamp(u / 0.72)));
-  const green = clamp((u - 0.05) / 0.5);
+  const formed = 0.4; // then it is a shirt
   const breathe = 1 + 0.012 * Math.sin(3 * t);
   const grown = Math.max(0.02, born) * breathe;
   ctx.save();
   ctx.translate(x, y);
-  const [ox, oy] = [TAIL[0] * (1 - s2(clamp(2 * u))), TAIL[1] * (1 - s2(clamp(2 * u)))]; // it grows out of his head
+  const [ox, oy] = [TAIL[0] * (1 - s2(clamp(2.6 * u))), TAIL[1] * (1 - s2(clamp(2.6 * u)))]; // it grows out of his head
   ctx.translate(ox * k, oy * k);
   ctx.rotate(0.05 * Math.sin(2.2 * t) * (1 - u));
   scaled(ctx, 0, 0, k * grown, (c) => {
     c.translate(-ox, -oy);
-    const trace = (q) => { q.moveTo(...outline[0]); for (const point of outline) q.lineTo(...point); q.closePath(); };
-    form(c, trace, P.cream, sh(0, 260, 0, 40, '#c9b6e6', 0.75), sh(340, 60, 180, 40, '#ffe7b4', 0.9), sh(0, -230, 0, -150, '#ffffff', 0.7),
-      green > 0 && ((q) => { // the green runs through it from the tail to the other end
-        const front = mix(430, -430, s2(green));
-        const edge = Array.from({ length: 21 }, (_, i) => { const y = mix(-330, 330, i / 20); return [front + 26 * Math.sin(i * 0.9 + 9 * green) + 0.5 * y * -0.5, y]; });
-        form(q, [...edge, [700, 330], [700, -330]], GREEN[0], sh(0, 110, 0, 20, GREEN[2], 0.75 * green), sh(180, -40, 70, -40, GREEN[1], 0.8 * green), sh(-180, -40, -80, -40, GREEN[2], 0.5 * green));
-      }));
+    if (u < formed) {
+      const shape = even(bubbleShape(), 200);
+      const goal = () => even(cut(1, 0).map(([px, py, ...rest]) => [size * px, size * (py - 64), ...rest]), 200, 0.4);
+      const outline = u <= 0 ? shape : morph(shape, goal(), s2(clamp(u / formed)));
+      const trace = (q) => { q.moveTo(...outline[0]); for (const point of outline) q.lineTo(...point); q.closePath(); };
+      form(c, trace, P.cream, sh(0, 260, 0, 40, '#c9b6e6', 0.75), sh(340, 60, 180, 40, '#ffe7b4', 0.9), sh(0, -230, 0, -150, '#ffffff', 0.7));
+    }
+    const shirt = (options) => jersey(c, 0, -64 * size, 100 * size, { back: true, l: 0.35, r: 0.95, top: 0.3, ...options });
+    if (u > 0.26) {
+      c.save();
+      c.globalAlpha *= smooth(0.26, formed, u);
+      shirt({ tones: BLANK, one: 0 });
+      c.restore();
+    }
+    const green = clamp((u - formed) / 0.22);
+    if (green > 0) {
+      const front = mix(-290, 290, s2(green)); // it runs over the cloth from the sleeve on the left to the hem on the right, with a clean edge
+      c.save();
+      c.beginPath();
+      c.moveTo(-600, -400);
+      c.lineTo(front + 160, -400);
+      c.lineTo(front - 160, 400);
+      c.lineTo(-600, 400);
+      c.closePath();
+      c.clip();
+      shirt({ one: smooth(formed + 0.2, formed + 0.34, u) });
+      c.restore();
+    }
     const said = clamp((t - p.talks + 0.12) / 0.62);
-    const gone = clamp(u / 0.42);
-    if (gone < 1) for (const [i, [tone, points]] of babble().entries()) {
+    const gone = clamp(u / 0.3);
+    if (gone < 1) for (const [i, [tone, points]] of babble().entries()) { // everything he said is drawn into the cloth
       const own = clamp(said * 5.6 - i);
       if (own <= 0) continue;
-      const pulled = points.map(([px, py]) => [mix(px, 0.08 * px, s2(gone)), mix(py, 0.12 * py + 10, s2(gone))]);
+      const pulled = points.map(([px, py]) => [mix(px, 0.3 * px, s2(gone)), mix(py, 0.3 * py, s2(gone))]);
       const drawn = evenly(pulled, 90, own);
-      form(c, limb(drawn, drawn.map((_, n) => 6.4 * (1 - 0.5 * gone) * Math.min(1, (n + 2) / 5, (92 - n) / 5)), 110), mixHex(tone, P.cream, s2(gone)));
+      form(c, limb(drawn, drawn.map((_, n) => 6.4 * (1 - 0.8 * gone) * Math.min(1, (n + 2) / 5, (92 - n) / 5)), 110), mixHex(tone, P.cream, gone ** 1.4));
     }
   });
   ctx.restore();
-  if (u > 0.5) { // now it is the jersey, with everything that belongs to it
-    ctx.save();
-    ctx.globalAlpha *= s2(clamp((u - 0.5) / 0.22));
-    jersey(ctx, x, y - 64 * size * k * breathe, 100 * size * k * breathe, { back: true, l: 0.35, r: 0.95, top: 0.3 });
-    ctx.restore();
-  }
 }
 
 // ── his father holds the jerseys against his back ──
@@ -255,8 +253,8 @@ export function walkWorld(ctx, t, s, { one = 1, here = 1 } = {}) {
   const rightArm = front ? { on: reach, at: palmAt(heldL, -1), bend: -1, turned: { yaw: 182, pitch: 10, roll: 124 }, pose: pinch, size } : null;
   const angle = BACK * (1 - turned);
   const down = 1.24 * kneels; // he sits on his heels
-  const bows = smooth(0.47, 0.66, turned); // he bows while he comes round, so his face is never seen from the front
-  const father = { t, look: KYLE, short: 1, angle, down, ph, amp: steps * (1 - turned), head: front ? 0 : -0.55 * smooth(p.b, p.walks, t) * (1 - turned), nod: mix(-0.4, -0.7, turned), bowed: bows, wide: [54, 50, 34], boots: workBoot, legs: turned <= 0, hat: crownOf(bows), ...light };
+  const bows = smooth(0.5, 0.95, turned); // he turns his head on and bows it: from the side he looks down on the jersey on the back of the boy
+  const father = { t, look: KYLE, short: 1, angle, down, ph, amp: steps * (1 - turned), head: front ? -1.32 * bows : -0.55 * smooth(p.b, p.walks, t) * (1 - turned), nod: mix(-0.4, -1, turned), bowed: 0.45 * bows, over: bows, tip: -0.36 * bows, wide: [54, 50, 34], boots: workBoot, legs: turned <= 0, ...light };
   const behind = turned > 0.35; // he is on the far side now
   const drawBoy = () => {
     const tinyHere = fold >= 1 && t < p.e + 0.08;
