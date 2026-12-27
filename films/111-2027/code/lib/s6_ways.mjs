@@ -1,5 +1,5 @@
 // The ways from one picture of the ending into the next.
-import { form, H, halo, lin, mix, mixHex, prng, rgba, s2, scaled, sh, trace, W } from '../../../../bausatz/index.mjs';
+import { form, H, halo, limb, lin, mix, mixHex, prng, rgba, s2, scaled, sh, trace, W } from '../../../../bausatz/index.mjs';
 import { eye } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { hoop } from './ring.mjs';
@@ -17,7 +17,7 @@ import { cityAtMidnight, comets, confetti, FAR_AWAY, housesAtMidnight, midnightC
 import { LYING, palm, receiverAlone } from './s6_palm.mjs';
 import { pathLens, pathPicture, phoneInHand } from './s6_path.mjs';
 import { fence, gold, goldAt, LAMPS, rideAt, sheetComesOff, slat, stencilPlan, stencilWorld } from './s6_stencil.mjs';
-import { between, joined, reversed, sizeOf, through2, under } from './s6_teile.mjs';
+import { between, joined, layDown, page, reversed, sizeOf, through2, under } from './s6_teile.mjs';
 import { atTheEdge, falling, lampLit, monthLamps, ROW, rowLamp, sunAt, walkBehind, walkPlan, yearLand, yearSky, you } from './s6_walk.mjs';
 import { fallingDrop, nine, nineEye, ninePlan, ringSinks } from './s6_nine.mjs';
 import { school, schoolEye, schoolPlan, sunAt as schoolSun, sunDisc } from './s6_school.mjs';
@@ -373,19 +373,49 @@ export function sunIsLamp(ctx, u, before, after, t, s) {
   if (night > 0) lightOver(ctx, 'the night round your lamp', yours, ringOfLight(x, y, 0, r + 1750 * night ** 1.55, 8 + 420 * night));
 }
 
-/** S.02 → S.03 · Down to the drawing that lies on the table. In the light of its door the real bus appears, at the same place */
+/** One stroke of a crayon from a to b: solid in the middle, to both sides it breaks up into grain. half = half its width */
+function crayonStroke(c, [ax, ay], [bx, by], half, colour, alpha = 1) {
+  const long = Math.hypot(bx - ax, by - ay) || 1;
+  const [nx, ny] = [(-(by - ay) / long) * half, ((bx - ax) / long) * half];
+  for (const side of [-1, 1]) {
+    const at = (x, y, share) => [x + side * share * nx, y + side * share * ny, 1];
+    form(c, [at(ax, ay, -0.05), at(bx, by, -0.05), at(bx, by, 1), at(ax, ay, 1)], null, sh(...at(ax, ay, 0.5).slice(0, 2), ...at(ax, ay, 1).slice(0, 2), colour, alpha));
+  }
+}
+const HATCH = { from: -1750, to: 2100, gap: 170, top: -660, foot: 1580, lean: 0.5, start: 0.4, end: 0.82, lasts: 0.045 };
+/** The strokes that have been drawn at u, side by side from the left to the right and slanted like those in her drawing: [from, to, age] */
+function hatching(u) {
+  const { from, to, gap, top, foot, lean, start, end, lasts } = HATCH;
+  const random = prng(77);
+  return Array.from({ length: Math.ceil((to - from) / gap) + 1 }, (_, i) => {
+    const x = from + gap * i;
+    const ends = [[x + 24 * random(), foot + 50 * random()], [x + lean * (foot - top) + 24 * random(), top - 50 * random()]];
+    const [a, b] = i % 2 ? ends.reverse() : ends; // to and fro
+    const age = u - mix(start, end, (x - from) / (to - from));
+    const drawn = lin(0, lasts, age);
+    return [a, [mix(a[0], b[0], drawn), mix(a[1], b[1], drawn)], age];
+  }).filter(([, , age]) => age > 0);
+}
+/** S.02 → S.03 · Down to the drawing that lies on the table. Somebody goes over it with a crayon, to and fro, and under the strokes the bus is the real one, at the same place */
 export function intoTheDrawing(ctx, u, before, after, t, s) {
   if (u === 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const lies = drawingInKitchen(t, s);
-  const share = smooth(0, 1, u);
-  const door = [1331, 480];
-  const now = between(lies, [1, 0, 0, 1, 0, 0], share, door);
+  const now = between(lies, [1, 0, 0, 1, 0, 0], smooth(0, 1, u), [1331, 480]);
+  if (u > 0.95) return under(ctx, now, after); // nothing of the paper is left in the picture
   under(ctx, joined(now, reversed(lies)), before);
-  const open = lin(0.44, 1, u);
-  if (open <= 0) return;
-  const [x, y] = through2(now, door);
-  const r = 60 * s2(lin(0, 0.2, open)) + 2050 * open ** 2.4;
-  lightOver(ctx, 'the real bus', (c) => under(c, now, after), ringOfLight(x, y, 0, r, 30 + 0.22 * r));
-  halo(ctx, x, y, 1.25 * r + 60, '#ffd488', 0.7 * Math.sin(Math.PI * Math.min(1, 1.25 * open)), { grain: 0.4 });
+  const strokes = hatching(u);
+  if (!strokes.length) return;
+  const mask = page(ctx, 'the strokes over her drawing', (c) => under(c, now, (q) => {
+    for (const [a, b, age] of strokes) {
+      if (age > 0.22) form(q, limb([a, b], [0.8 * HATCH.gap, 0.8 * HATCH.gap], 2), '#000000'); // the next ones lie over its edges long since
+      else crayonStroke(q, a, b, HATCH.gap * mix(0.36, 1.25, s2(lin(0.03, 0.17, age))), '#000000');
+    }
+  }));
+  layDown(ctx, page(ctx, 'the real bus under them', (c) => {
+    under(c, now, after);
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.globalCompositeOperation = 'destination-in';
+    c.drawImage(mask, 0, 0);
+  }));
 }
