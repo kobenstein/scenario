@@ -1,6 +1,6 @@
 # Film 111 · Stand des Baus
 
-Stand 26.12.2026, 16:00 Wien. Text, Stimme, Clips, Musik und Untertitel sind fertig (1.055,7 s). Vom Bild stehen Hook und Station 1 bis 4, das sind 12:50 von 17:36 Minuten, alle fünf Teile sind einmal kritisiert und ausgebessert. Station 5 und Schluss werden gerade gebaut (Konto B, Branch `claude/project-thread-ib2j2q`). Wer weiterbaut, steht in `films/belegung/111.json` auf main.
+Stand 27.12.2026, 03:30 Wien. Text, Stimme, Clips, Musik und Untertitel sind fertig (1.055,7 s). **Alle sieben Teile des Bilds stehen.** Hook und Station 1 bis 4 sind einmal kritisiert und ausgebessert, Station 5 und Schluss sind gerade in der ersten Kritik (Konto B, Branch `claude/project-thread-ib2j2q`). Wer weiterbaut, steht in `films/belegung/111.json` auf main.
 
 | Teil | Sekunden | Datei | Gebaut | Kritik | Geräusche |
 |---|---|---|---|---|---|
@@ -9,13 +9,13 @@ Stand 26.12.2026, 16:00 Wien. Text, Stimme, Clips, Musik und Untertitel sind fer
 | Station 2 | 221,0 bis 382,85 | `scenes/s2.mjs` | ja | 6,5, danach alle Muss-Punkte ausgebessert | `audio/sfx/s2.json`, nach der Kritik gegen `geraeusche-s2.md` abgleichen |
 | Station 3 | 382,85 bis 580,49 | `scenes/s3.mjs` | ja | 7, danach alle Muss-Punkte ausgebessert | `audio/sfx/s3.json` fertig |
 | Station 4 | 580,49 bis 770,34 | `scenes/s4.mjs` | ja | 7,5, danach alle Muss-Punkte ausgebessert | Liste `geraeusche-s4.md` |
-| Station 5 | 770,34 bis 914,71 | `scenes/s5.mjs` | im Bau | | |
-| Schluss | 914,71 bis 1.055,7 | `scenes/s6.mjs` | im Bau | | |
+| Station 5 | 770,34 bis 914,71 | `scenes/s5.mjs` | ja | Runde 1 läuft | Liste `geraeusche-s5.md` |
+| Schluss | 914,71 bis 1.055,7 | `scenes/s6.mjs` | ja | Runde 1 läuft | Liste `geraeusche-s6.md` |
 
 ## Reihenfolge ab hier
 1. ✓ Kritik mit Ausbesserung an Station 2 und 4, jede geänderte Stelle angesehen.
 2. ✓ Abweichungen in `pictures.tsv`, `shots.md` und `MOTION.md` nachgetragen, neue Motive in `films/MOTIVE.md`, Lehren in `BAUBRIEF.md`.
-3. Station 5 und Schluss bauen (zwei Agenten), danach Kritik mit Ausbesserung.
+3. ✓ Station 5 und Schluss gebaut. Kritik mit Ausbesserung läuft (`auftraege/s5-kritik.md`, `s6-kritik.md`).
 4. Neue Kritiker benoten alle Teile noch einmal. Frei ab 8 ohne offenen Muss-Punkt, Zeile „Motion-Kritik ✓ – frei zum Render“ in `motion-kritik.md`.
 5. Geräusche je Station aus den Listen, dann `audio/mix.py` neu laufen lassen. Die Musik blendet seit der letzten Änderung vor jeder Werbung aus, mit dieser Fassung wurde noch nie gemischt.
 6. main holen, Modell-Sperre für Film und Bausatz (siehe unten), Endrender auf den GitHub-Rechnern, Vergleich mit der Vorschau, `bausatz/master.py`, drei Standbilder mit Untertiteln ansehen.
@@ -38,7 +38,7 @@ Alle Befehle und Aufträge rechnen mit diesen Orten: Repo in `/home/user/scenari
 0. **Bausatz:** einmal `npm ci --prefix bausatz` im Repo.
 1. **Bilder der Clips** (ohne sie bleiben die Clip-Plätze schwarz, geprüft: gibt genau dieselben Bilder):
    ```
-   for x in "C2 0.76 8.20" "C3 6.80 14.40" "C4 3.80 8.35" "C6 4.36 9.23" "C7 7.28 17.03" "C8 10.47 19.14"; do set -- $x; mkdir -p /tmp/claude-0/f111v7/frames/$1; ffmpeg -v error -y -ss $2 -to $3 -i /tmp/claude-0/f111v7/clips/$1.mp4 -vf "fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080" -q:v 2 /tmp/claude-0/f111v7/frames/$1/f%05d.jpg </dev/null; done
+   for x in "C2 0.76 8.20" "C3 6.80 14.40" "C4 3.80 8.35" "C6 4.36 9.23" "C7 7.28 17.03" "C8 10.47 18.9"; do set -- $x; mkdir -p /tmp/claude-0/f111v7/frames/$1; ffmpeg -v error -y -ss $2 -to $3 -i /tmp/claude-0/f111v7/clips/$1.mp4 -vf "fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080" -q:v 2 /tmp/claude-0/f111v7/frames/$1/f%05d.jpg </dev/null; done
    ```
    C1 hat kein Bild, nur Ton. Danach bei jedem Zeichenbefehl `CLIP_FRAMES=/tmp/claude-0/f111v7/frames` davorsetzen.
 2. **Stimme:** `python3 audio/timeline.py /tmp/claude-0/f111v7/audio` baut `vo_only.wav` und `vo_master.wav` aus den Aufnahmen in `dl/` und `clipwav/`. `timing.json` darf sich dabei nicht ändern (`git diff` muss leer bleiben).

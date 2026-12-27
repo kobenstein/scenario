@@ -195,41 +195,42 @@ Zeilen mit der Marke B sind Beats im selben Bild und stehen nicht hier. Dasselbe
 | 5.01 | 5.02 | Das Bündel wird ein Rohrsystem |
 | 5.02 | 5.03 | Die zehn Enden der Rohre werden zehn Fenster |
 | 5.03 | 5.04 | Hinter eins der hellen Fenster |
-| 5.05 | 5.06 | Der Rand des Clips klappt zu, von seinem Licht bleibt ein Cursor |
-| 5.08 | 5.09 | Das Ventilrad wird ein Jahresring |
+| 5.05 | 5.06 | Der Clip klappt von beiden Seiten auf Kyle zu, übrig bleibt der Strich eines Cursors |
+| 5.08 | 5.09 | Das Ventilrad wird ein goldener Ring aus zwölf Monaten |
 | 5.10 | 5.11 | Der halbe Ring ist der Bogen, den die Klinge schlägt |
-| 5.12 | 5.13 | Die Kamera taucht im Aufsetzen unter das Flugzeug |
-| 5.14 | 5.15 | Die Platzrunde wird die Laufbahn eines Sportplatzes |
+| 5.12 | 5.13 | Die Kamera taucht im Aufsetzen unter den Bauch |
+| 5.14 | 5.15 | Das Mützchen im winzigen Sitz wird ein Ei, darum herum öffnet sich das Stadion |
 | 5.15 | 5.16 | Eins der Eier wird ein fernes helles Fenster |
 | 5.16 | 5.17 | Fahrt in dieses Fenster |
-| 5.22 | 5.23 | Der Clip schließt sich in das Fenster über dem Fensterbrett |
+| 5.22 | 5.23 | Zwischen den beiden im Clip öffnet sich die Nacht hinter dem Fensterbrett |
 | 5.24 | 5.25 | Die letzte goldene Lampe wird der leuchtende Medikamentenbeutel |
 | 5.26 | 5.27 | Die Sprechblase faltet sich zum Trikot |
 | 5.29 | 5.30 | Der Strich der 1 wird ein Rohr |
-| 5.31 | 5.32 | Das Flutlicht wird die Baulampe |
-| 5.35 | 5.36 | Über das Geländer gekippt, senkrecht hinunter |
-| 5.36 | 5.37 | Die Kamera fällt bis hinter deine Schultern |
+| 5.31 | 5.32 | Das Flutlicht wird die Baulampe, der Ball in seinem Arm das Bündel im Arm der Mutter |
+| 5.35 | 5.36 | Kein Schnitt: am langen Schatten des Towers entlang zurück und senkrecht hinunter gekippt |
+| 5.36 | 5.37 | Kein Schnitt: Sturz bis hinter deine Schultern, dabei geht die Sonne unter |
 | 5.37 | S.01 | **Werbepause**, Reim: Lichtkegel auf dir → Hängelampe über deinem Tisch |
-| S.02 | S.03 | Das weggepustete Flugzeug wird ein Schulbus |
-| S.03 | S.04 | Das Licht der Bustür wird Abendlicht im Wohnzimmer |
-| S.05 | S.06 | Der Hörer ihres Telefons liegt in deiner offenen Hand und wird drei kleine Schalter |
+| S.02 | S.03 | In die Buntstiftzeichnung auf dem Tisch, der gemalte Bus wird der echte |
+| S.03 | S.04 | Die Falttür des Busses schließt sich, ihre Scheiben sind das Wohnzimmerfenster |
+| S.05 | S.06 | Der Hörer ihres Telefons liegt in deiner offenen Hand und zerspringt in drei kleine Schalter |
 | S.06 | S.07 | Der Kupferbügel wird die Fensterstrebe der Kanzel |
-| S.08 | S.09 | Die Kamera folgt den Worten am Himmel hinunter zum Schreibtisch |
-| S.09 | S.10 | Das gelandete Flugzeug rollt aus, seine Kurve hebt sich als Ring über dein Dach |
-| S.11 | S.12 | Das Blatt wird dein Telefon |
-| S.12 | S.13 | Die Weglampen werden die große Landebahn |
+| S.08 | S.09 | Durchs Glas über die Landebahn hinaus auf das dunkle Feld |
+| S.09 | S.10 | Ihre Lampen steigen auf und schließen sich zu den zwei Ringen über deinem Dach |
+| S.11 | S.12 | Das Blatt rutscht vom Ring und wird dein Telefon |
+| S.12 | S.13 | Der Gartenweg wird die große Landebahn |
 | S.15 | S.16 | Die Sprechtaste wird der Schalter der Nachttischlampe |
-| S.16 | S.17 | Der Lichtkreis der Lampe wird das runde Fenster |
-| S.17 | S.18 | Fahrt so nah heran, dass das Licht frische Sprühfarbe ist |
-| S.20 | S.21 | Die Zaunlatten werden Landebahnlampen |
-| S.21 | S.22 | Hinter der letzten Lampe kippt die Kamera in den Himmel |
-| S.23 | S.24 | Das Feuerwerk steht hinter eurem Fenster |
+| S.16 | S.17 | Zu deinem Fenster hinaus |
+| S.17 | S.18 | Die ganze Nacht ist eine Schablone, das Licht im Fenster frische Farbe |
+| S.20 | S.21 | Die Zaunlatten werden Landebahnlampen, das Gold wird die Sonne |
+| S.21 | S.22 | Flug über die Lampe DEC und den letzten Hügel zum Hafen |
+| S.23 | S.24 | Zurück durch euer Fenster, das Feuerwerk steht dahinter |
+| S.24 | S.25 | Die letzte Rakete geht auf, im Herzen der Blüte sitzt Clarks rundes Fenster |
 | S.25 | S.26 | Durch das runde Fenster hinein |
-| S.29 | S.30 | Durch dasselbe Fenster hinaus |
-| S.31 | S.32 | Der Tropfen fällt und wird dein Haus auf dem Hügel |
-| S.32 | S.33 | Ein Ring sinkt und wird die Sonne über dem Schulweg |
-| S.34 | S.35 | Die Sonne wird der Lichtkreis der Nachttischlampe, wieder genau von oben |
-| S.37 | S.38 | Der Ring um dein Bett zieht sich auf zur Landebahn |
+| S.29 | S.30 | Kein Schnitt: Die Maschine hält draußen vor dem runden Fenster |
+| S.31 | S.32 | Der Tropfen fällt in die Nacht und wird das Licht in deinem Haus |
+| S.32 | S.33 | Ein Ring sinkt, füllt sich mit Licht und ist die Sonne über der Schule |
+| S.34 | S.35 | Flug in die Sonne, sie ist deine Nachttischlampe, wieder genau von oben |
+| S.37 | S.38 | Der goldene Ring öffnet sich zu 24 Lampen, sie sind die Landebahn |
 
 ## Echte Clips
 C1 (1.35) hat nur eine Textfolie im Bild: gezeichnete Karte mit Originalton und Satz Wort für Wort. C2 (2.12), C3 (2.36), C4 (3.11), C6 (4.03), C7 (5.05), C8 (5.22) öffnen sich aus einem gezeichneten Rahmen (`openInto`) und schließen sich wieder in einen (`closeInto`).
@@ -264,10 +265,10 @@ Das sind zugleich alle Nähte zwischen den Stationen. Die einzige Naht ohne Schn
 
 ## Nicht wiederholen
 Die ganze Bildliste ist gegen [MOTIVE.md](../../../MOTIVE.md) und die Bildlisten von 14 Filmen geprüft. Knapp daneben liegt:
-- **Flugzeug, #123 3.24 und 3.27** (Seitenansicht im Hangar mit langer Fensterreihe, Kabine von hinten mit Gurten). Hier: Flugzeuge nur draußen am Himmel oder beim Landen, nie im Hangar, nie als flache Seitenansicht mit vielen kleinen Fenstern. Immer zwölf große runde Fenster (einzige Ausnahme 3.13: siebzehn, eins je Buchstabe von SUPERINTELLIGENCE). Die Kabine nur in H.13, als leerer Sitzplan von oben.
+- **Flugzeug, #123 3.24 und 3.27** (Seitenansicht im Hangar mit langer Fensterreihe, Kabine von hinten mit Gurten). Hier: Flugzeuge nur draußen am Himmel oder beim Landen, nie im Hangar, nie als flache Seitenansicht mit vielen kleinen Fenstern. Immer zwölf große runde Fenster (einzige Ausnahme 3.13: siebzehn, eins je Buchstabe von SUPERINTELLIGENCE). Von der Seite steht es nur in 5.13 und 5.14, weil man sonst die Beine nicht sieht. Die Kabine nur in H.13, als leerer Sitzplan von oben.
 - **Ringe, #123 3.06** (Papierringe mit Handschrift um einen Schreibtisch). Hier: leuchtendes Metall und Licht, stehend wie ein Tor oder flach gestapelt am Himmel, nie Papier, nie Handschrift.
 - **Lampenraster, #123** (Schreibtische schräg von oben). Hier: 1.07 auf Augenhöhe im Nebel, 4.05 dicht über den Tischplatten.
-- **Wäscheleine, Türspalt, Parkbank, Rennbahn von oben, Papierrolle, Jahresringe, Lampe als SUBSCRIBE-Knopf** gehören #123. 5.14 zeigt darum Beine von der Seite, keine Bahn von oben. 5.15 läuft auf uns zu.
+- **Wäscheleine, Türspalt, Parkbank, Rennbahn von oben, Papierrolle, Jahresringe, Lampe als SUBSCRIBE-Knopf** gehören #123. 5.14 zeigt darum Beine von der Seite, keine Bahn von oben. In 5.15 laufen wir neben dem Eierlauf her, auf Augenhöhe.
 - **Hebel, #123**: Hier ist es ein Messerschalter aus Kupfer mit zwei Backen, haushoch.
 - **Kinderzimmer mit Nachtlicht, #118**: 4.22 schaut vom Teppich hoch, vom Kind sieht man nur die Hand.
 - **Leerer Umriss eines Menschen, #116 3.15** (einmal, klein): Hier festes Zeichen und groß, immer als Loch, durch das Licht kommt.

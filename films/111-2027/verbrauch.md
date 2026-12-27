@@ -37,6 +37,10 @@ Bis zum 24.12.2026, 11:46 (Wien) lief hier alles auf Opus 5.5 oder Fable 5.2, au
 | 26.12. | Konto B übernimmt (11:02, Guthaben 8 % verbraucht): Aufträge, Geräusche Hook bis Station 3 | Hauptsitzung | claude-opus-5-6 | max | |
 | 26.12. | Motion-Kritik mit Ausbesserung: Station 2 | Agent | claude-opus-5-6 | max | 380.793 |
 | 26.12. | Motion-Kritik mit Ausbesserung: Station 4 | Agent | claude-opus-5-6 | max | 367.013 |
+| 26.12. | Bau Station 5, Zeilen 5.01 bis 5.35 (durch das 5-Stunden-Limit unterbrochen) | Agent | claude-opus-5-6 | max | |
+| 26.12. | Bau Schluss, Zeilen S.01 bis S.34 (durch das 5-Stunden-Limit unterbrochen) | Agent | claude-opus-5-6 | max | 256.116 bis zur Unterbrechung |
+| 26./27.12. | Station 5 zu Ende gebaut und geprüft | Agent | claude-opus-5-6 | max | 97.828 (Anzeige am Ende, das Gespräch wurde unterwegs gekürzt) |
+| 26./27.12. | Schluss zu Ende gebaut und geprüft | Agent | claude-opus-5-6 | max | 78.120 (Anzeige am Ende, das Gespräch wurde unterwegs gekürzt) |
 
 ## Messung in Konto B (Wochenguthaben, Werte von Lino)
 
@@ -45,5 +49,7 @@ Bis zum 24.12.2026, 11:46 (Wien) lief hier alles auf Opus 5.5 oder Fable 5.2, au
 | 26.12., 11:02 | 8 % | Start |
 | 26.12., 16:43 | 25 % | Kritik mit Ausbesserung an Station 2 und 4, Geräusche Hook bis Station 3, Bildlisten, Beginn der letzten zwei Teile |
 | 26.12., 19:24 | 33 % | Station 5 bis Bild 31, Schluss bis Bild 34 |
+| 26.12., 20:24 | 36 % | Vorschau fürs Handy, beide Teile weitergebaut |
+| 26.12., 23:57 | 45 % | letzte Bilder von Station 5 und Schluss, Selbstprüfung beider Teile |
 
 Andere Dienste (vidIQ, fal, ElevenLabs) wurden in diesem Konto für den Film bisher nicht benutzt.
