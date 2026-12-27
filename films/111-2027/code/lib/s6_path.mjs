@@ -16,11 +16,13 @@ export function pathPlan(s) {
 export const HOME = standsAt([-DOOR, 7.7]); // the door is at x = 0, the path runs straight towards us
 
 // ── the garden ──
-export function pathCamera(t, s) {
+/** Where the camera stands and looks, as the options of eye() */
+export function pathLens(t, s) {
   const p = pathPlan(s);
   const near = glide(t, [[p.start - 0.8, 0], [p.end + 0.8, 1]]);
-  return eye({ at: [0, 2.0, -13.6 + 0.9 * near], f: 1250, cx: 716, pitch: -0.03, near: 0.4 });
+  return { at: [0, 2.0, -13.6 + 0.9 * near], f: 1250, cx: 716, pitch: -0.03, near: 0.4 };
 }
+export const pathCamera = (t, s) => eye(pathLens(t, s));
 /** The answer on its way: how far up the path it is at time t, in metres in front of the door, or null */
 const runs = (t, p) => { const u = t - p.sent - 0.12; return u < 0 ? null : 19 - 21 * u; };
 /** Light of the pair of lamps i, 0 = next to the door */
@@ -30,16 +32,17 @@ export const grown = (see, size) => (size === 1 ? see : Object.assign((point) =>
 /**
  * The garden in its own metres. For the way out: home = the camera for the house, the trees and the others when they have moved away, there 0..1 = how much of them one sees · size = how large flowers and lights still are
  * stones 0..1 = how much of the path is left · ground() draws something flat under the path · lamps() draws other lamps instead of the ones of the path
+ * For the way in: cyan 0..1 = how much of the light of S.11 still lies on the house, when the two rings hang over it
  */
-export function gardenAtNight(ctx, see, t, p, { home = see, size = 1, there = 1, stones = 1, ground = null, lamps = null } = {}) {
+export function gardenAtNight(ctx, see, t, p, { home = see, size = 1, there = 1, stones = 1, ground = null, lamps = null, cyan = 0 } = {}) {
   const arrived = s2(lin(p.sent + 0.98, p.sent + 1.2, t));
   const own = grown(see, size);
   const faint = (draw) => { if (there <= 0) return; ctx.save(); ctx.globalAlpha *= there; draw(); ctx.restore(); };
   faint(() => sleepingLand(ctx, home));
   ground?.();
-  if (stones > 0) garden(ctx, own, HOME, { on: pathLight(t, p), glow: mix(0.5, 0.9, arrived) * stones, stones, lamps: !lamps });
+  if (stones > 0) garden(ctx, own, HOME, { on: pathLight(t, p), glow: mix(mix(0.5, 0.9, arrived), 1, cyan) * stones, stones, lamps: !lamps });
   lamps?.();
-  faint(() => yourHouse(ctx, home, HOME, t, { glow: mix(0.55, 1, arrived), on: mix(0.25, 1, arrived), sky: ['#8fb0f0', 0.35] }));
+  faint(() => yourHouse(ctx, home, HOME, t, { glow: mix(mix(0.55, 1, arrived), 1, cyan), on: mix(mix(0.25, 1, arrived), 1, cyan), sky: [inSteps('#8fb0f0', '#7fd8f6', cyan), mix(0.35, 0.7, cyan)] }));
   if (size > 0.12) flowers(ctx, own, t, pathLight(t, p));
   const way = runs(t, p);
   if (way !== null && way > -0.3) {
@@ -182,13 +185,12 @@ export const written = (t, p) => ({
   press: s2(lin(p.sent - 0.06, p.sent, t)) * (1 - s2(lin(p.sent + 0.1, p.sent + 0.22, t))), sent: lin(p.sent, p.sent + 0.6, t),
 });
 
-/** S.12. held = whether the phone and the hand are drawn, for the ways where they lie on top of both worlds */
-export function pathPicture(ctx, t, s, { held = true } = {}) {
-  const see = pathCamera(t, s);
+/** S.12. For the way in: see = a camera that is still on its way, cyan as in gardenAtNight(), held = whether the phone and the hand are drawn */
+export function pathPicture(ctx, t, s, { see = pathCamera(t, s), cyan = 0, held = true } = {}) {
   see.horizon = see([0, see.at[1], 5000])[1];
   sky(ctx, see.horizon, 1);
   land(ctx, see, 1);
-  gardenAtNight(ctx, see, t, pathPlan(s));
+  gardenAtNight(ctx, see, t, pathPlan(s), { cyan });
   if (held) phoneInHand(ctx, t, s);
 }
 const swayAt = (t) => [3 * Math.sin(0.9 * t), 5 * Math.sin(1.25 * t + 1)];

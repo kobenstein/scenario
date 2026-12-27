@@ -21,7 +21,7 @@ export const quick = {
   // out through the glass of the tower, down to her desk, then the letters fall out of the sky
   cab: rides(cabPlan, (p) => [[p.row9 - 0.52, p.person - 0.6], [p.evening - 0.12, p.wrote + 0.75]]),
   // up over your roof, then over to the sheet of paper
-  call: rides(callPlan, (p) => [[p.done + 0.12, p.careful + 0.05], [p.careful + 0.5, p.paper + 0.08]]),
+  call: rides(callPlan, (p) => [[p.done + 0.42, p.careful + 0.14], [p.careful + 0.52, p.paper + 0.08]]),
   // on between the people and up to the one as large as the sky, then the microphone comes and turns
   everybody: rides(everybodyPlan, (p) => [[p.after - 0.1, p.after + 0.66], [p.are - 0.45, p.are + 0.35]]),
   // the last metres to Clark's house, then your hand comes with the can

@@ -9,7 +9,8 @@ import { circling } from './ring.mjs';
 import { onBody } from './s1_teile.mjs';
 import { fullArm } from './s3_teile.mjs';
 import { land, sky } from './s6_cab.mjs';
-import { garden, sleepingLand, standsAt, yourHouse } from './s6_house.mjs';
+import { garden, sleepingLand, yourHouse } from './s6_house.mjs';
+import { HOME } from './s6_path.mjs';
 import { evenGrain, typeOn, wayOf } from './s6_teile.mjs';
 import { sheetOnRing, TWO, twoRings } from './two_rings.mjs';
 
@@ -20,8 +21,7 @@ export function callPlan(s) {
   };
 }
 
-// ── where everything is, in metres ──
-const HOME = standsAt([1.8, 7.7]);
+// ── where everything is, in metres. Your house stands exactly where it stands in S.12, because the camera goes down to it there ──
 const RINGS = { at: [0, 10.8, 0], size: 1.2, turn: 0.77 };
 const YOU = { x: 0.06, z: -18.6, h: 1.76 };
 /** The world of the two rings: they hang askew, the left one is closer to us */
@@ -38,13 +38,16 @@ const LOW = { at: [1.5, 0.9, -23.35], pitch: 0.252 };
 const DOLLY = 1.7; // so far we come closer until you have called
 const LOOKS_UP = 0.036; // and so much higher we look by then, so that the near ring stays whole below the upper edge
 function camera(t, p) {
-  const drift = glide(t, [[p.start - 1, 0], [p.done, 1]]);
-  const up = smooth(p.done + 0.02, p.careful + 0.12, t);
-  const over = smooth(p.careful + 0.42, p.paper + 0.16, t);
+  const drift = glide(t, [[p.start - 1, 0], [p.done + 0.4, 1]]);
+  const up = smooth(p.done + 0.33, p.careful + 0.24, t); // not before the whole call could be read
+  const over = smooth(p.careful + 0.44, p.paper + 0.16, t);
   const calm = glide(t, [[p.paper - 0.4, 0], [p.end + 1, 1]]);
   const at = [mix(mix(LOW.at[0], 1.5, up), 3.35, over), mix(mix(LOW.at[1], 12.9, up), 12.0, over), mix(mix(LOW.at[2] + DOLLY * drift, -11.06, up ** 1.5), -6.3, over) + 0.3 * calm];
-  return Object.assign(eye({ at, pitch: mix(mix(LOW.pitch + LOOKS_UP * drift, -0.262, up), -0.21, over), f: 1300, near: 0.4 }), { up, over });
+  const lens = { at, pitch: mix(mix(LOW.pitch + LOOKS_UP * drift, -0.262, up), -0.21, over), f: 1300, near: 0.4 };
+  return Object.assign(eye(lens), { up, over, lens });
 }
+/** For the way out: where this camera stands and looks, as the options of eye() */
+export const callLens = (t, s) => camera(t, callPlan(s)).lens;
 /** The point of the world that lies `deep` metres in front of a camera at [x, y] of the picture */
 function behindGlass({ at, pitch, yaw, f }, x, y, deep) {
   const [right, down] = [((x - W / 2) * deep) / f, ((y - H / 2) * deep) / f];
@@ -123,7 +126,7 @@ function call(c, see, t, p) {
     const [px, py] = way((first * all * (GROWS ** share - 1)) / g + 4, v * first * GROWS ** share);
     return see(behindGlass(base, px, py + 5 * Math.sin(1.4 * t - 5 * share), 9));
   };
-  const starts = [p.ask, p.ask + 0.17, p.ask + 0.32, p.waiting, p.waiting + 0.36];
+  const starts = [p.ask, p.ask + 0.17, p.ask + 0.32, p.waiting - 0.02, p.waiting + 0.3];
   const word = [...CALL].map((_, i) => CALL.slice(0, i).split(' ').length - 1);
   const inWord = [...CALL].map((_, i) => i - (CALL.lastIndexOf(' ', i - 1) + 1));
   typeOn(c, place, CALL, { size: 100, sp: 0.02, align: 'left', color: '#fff3d4', a: 1 - s2(lin(0.4, 0.72, see.up)), rise: 0.35, there: (i) => s2(lin(starts[word[i]] + 0.028 * inWord[i] - 0.05, starts[word[i]] + 0.028 * inWord[i] + 0.14, t)) });
@@ -148,11 +151,29 @@ export function onCallRing(t, s, side, angle) {
   const r = (TWO.r - TWO.w / 2) * RINGS.size;
   return own([x + r * Math.cos(angle), y, z + r * Math.sin(angle)]);
 }
-/** For the way out: the surface of the sheet, point(u, v) → [x, y], u 0..1 across, v 0..1 from its end on the ring to its foot. off as in callPicture() */
+/** For the way out: the surface of the sheet, point(u, v) → [x, y], u 0..1 across, v 0..1 from its end on the ring to its foot. off as in callRings() */
 export const callSheet = (t, s, off) => sheetOnRing(ringEye(camera(t, callPlan(s))), t, { at: RINGS.at, size: RINGS.size, swing: 1.6, off });
 
-/** S.10 and S.11. lit 0..1 = light of the rings and of the house, for the way in · off = how far the sheet has slid off its ring, for the way out · sheet = whether it is there */
-export function callPicture(ctx, t, s, { lit = 1, off = 0, sheet = 1 } = {}) {
+/**
+ * Both rings with what circles on them. lit 0..1 = their light · up 0..1 = how far the camera has risen: from down in the grass nobody can see who or what is on them
+ * off = how far the sheet has slid off its ring · sheet = whether it is there · high = so many metres they have risen themselves
+ */
+export function callRings(ctx, see, t, s, { lit = 1, up = 1, off = 0, sheet = 1, high = 0 } = {}) {
+  const p = callPlan(s);
+  const own = ringEye(see);
+  const shown = s2(lin(0.12, 0.4, up));
+  const [x, y, z] = RINGS.at;
+  twoRings(ctx, own, t, {
+    at: [x, y + high, z], size: RINGS.size, lit: [lit, lit], there: [shown, shown * sheet], off, swing: 1 + 0.6 * s2(lin(p.paper - 0.3, p.paper + 0.2, t)), nod: mix(-0.25, 0.2, s2(lin(p.careful - 0.2, p.careful + 0.15, t))), note: 0.5 + 0.5 * Math.sin(2 * t),
+  });
+  for (const side of [-1, 1]) { // with 1.35 the haze of both lights keeps its grain all the way round
+    const [mx, my, mz] = middleOf(side);
+    evenGrain(1.35, 1, () => circling(ctx, own, { at: [mx, my + high, mz], r: TWO.r * RINGS.size, w: TWO.w * RINGS.size, angle: side * 1.1 - 0.62 * t, size: mix(0.8, 0.22, up), a: lit }));
+  }
+}
+
+/** S.10 and S.11. lit 0..1 = light of the rings and of the house, for the way in */
+export function callPicture(ctx, t, s, { lit = 1 } = {}) {
   const p = callPlan(s);
   const see = camera(t, p);
   see.time = t;
@@ -161,18 +182,9 @@ export function callPicture(ctx, t, s, { lit = 1, off = 0, sheet = 1 } = {}) {
   land(ctx, see, 1);
   sleepingLand(ctx, see);
   garden(ctx, see, HOME, { glow: lit * mix(0.55, 1, s2(lin(p.house - 0.1, p.house + 0.3, t))) });
-  const home = () => yourHouse(ctx, see, HOME, t, { glow: lit * mix(0.35, 1, s2(lin(p.house - 0.1, p.house + 0.3, t))), on: lit, sky: ['#7fd8f6', 0.7 * lit] });
-  const own = ringEye(see);
-  const shown = s2(lin(0.12, 0.4, see.up)); // from down there nobody can see who or what is on them
-  const rings = () => {
-    twoRings(ctx, own, t, {
-      at: RINGS.at, size: RINGS.size, lit: [lit, lit], there: [shown, shown * sheet], off, swing: 1 + 0.6 * s2(lin(p.paper - 0.3, p.paper + 0.2, t)), nod: mix(-0.25, 0.2, s2(lin(p.careful - 0.2, p.careful + 0.15, t))), note: 0.5 + 0.5 * Math.sin(2 * t),
-    });
-    for (const side of [-1, 1]) evenGrain(1.35, 1, () => circling(ctx, own, { at: middleOf(side), r: TWO.r * RINGS.size, w: TWO.w * RINGS.size, angle: side * 1.1 - 0.62 * t, size: mix(0.8, 0.22, see.up), a: lit })); // with 1.35 the haze of both lights keeps its grain all the way round
-  };
-  home();
-  rings();
-  names(ctx, own, p, t, lit * (1 - s2(lin(0.1, 0.45, see.up))));
+  yourHouse(ctx, see, HOME, t, { glow: lit * mix(0.35, 1, s2(lin(p.house - 0.1, p.house + 0.3, t))), on: lit, sky: ['#7fd8f6', 0.7 * lit] });
+  callRings(ctx, see, t, s, { lit, up: see.up });
+  names(ctx, ringEye(see), p, t, lit * (1 - s2(lin(0.1, 0.45, see.up))));
   call(ctx, see, t, p);
   caller(ctx, see, t, p);
   meadow(ctx, see);

@@ -1,5 +1,6 @@
 // The ways from one picture of the ending into the next.
 import { form, H, halo, lin, mix, mixHex, prng, rgba, s2, scaled, sh, trace, W } from '../../../../bausatz/index.mjs';
+import { eye } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { hoop } from './ring.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
@@ -7,14 +8,14 @@ import { asleepCamera, asleepPlan, insideYourRoom, OUTSIDE, PANE } from './s6_as
 import { awake } from './s6_awake.mjs';
 import { doorAt } from './s6_bus.mjs';
 import { cab, fieldHorizon, fieldLamps, grassLamp, strutNow } from './s6_cab.mjs';
-import { callHorizon, callPicture, callSheet, onCallRing } from './s6_call.mjs';
+import { callHorizon, callLens, callPicture, callRings, callSheet, onCallRing } from './s6_call.mjs';
 import { everybody, everybodyPlan, finger, KEY } from './s6_everybody.mjs';
 import { eveningAt, father, receiverAt } from './s6_father.mjs';
 import { drawingInKitchen } from './s6_kitchen.mjs';
 import { lampLight } from './s6_landing.mjs';
 import { cityAtMidnight, comets, confetti, FAR_AWAY, housesAtMidnight, midnightCamera, midnightPlan, quay, seaAtMidnight, SHORE, skyAtMidnight } from './s6_midnight.mjs';
 import { LYING, palm, receiverAlone } from './s6_palm.mjs';
-import { onPhone, pathPicture, phoneInHand } from './s6_path.mjs';
+import { pathLens, pathPicture, phoneInHand } from './s6_path.mjs';
 import { fence, gold, goldAt, LAMPS, rideAt, sheetComesOff, slat, stencilPlan, stencilWorld } from './s6_stencil.mjs';
 import { between, joined, reversed, sizeOf, through2, under } from './s6_teile.mjs';
 import { atTheEdge, falling, lampLit, monthLamps, ROW, rowLamp, sunAt, walkBehind, walkPlan, yearLand, yearSky, you } from './s6_walk.mjs';
@@ -149,25 +150,20 @@ export function lampsAreRings(ctx, u, before, after, t, s) {
   });
 }
 
-/** S.11 → S.12 · The sheet slides off its ring and sails down to us. Behind it your garden opens, and in your hand the sheet is a phone */
+/** S.11 → S.12 · One world: the sheet slides off its ring and sails down with us. The rings stay up there, your house rises before us to the path that leads to its door, and in your hand the sheet is a phone */
 export function sheetIsPhone(ctx, u, before, after, t, s) {
   if (u === 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const next = timesOf(s, 'S.12', 'S.13');
-  const off = 0.75 * smooth(0, 0.6, u);
-  const mine = s2(lin(0, 0.12, u));
-  callPicture(ctx, t, s, { off, sheet: 1 - s2(lin(0.1, 0.18, u)) });
-  const from = callSheet(t, s, off);
+  const down = smooth(0.08, 0.97, u);
+  const [over, below] = [callLens(t, s), pathLens(t, next)];
+  const see = eye({ at: over.at.map((value, i) => mix(value, below.at[i], down)), pitch: mix(over.pitch, below.pitch, down), f: mix(over.f, below.f, down), cx: mix(W / 2, below.cx, down), near: 0.4 });
+  pathPicture(ctx, t, next, { see, cyan: 1 - down, held: false });
+  const off = 0.75 * smooth(0, 0.5, u);
+  callRings(ctx, see, t, s, { off, sheet: 1 - s2(lin(0.1, 0.18, u)), high: 5 * smooth(0.2, 1, u) });
   const share = (v) => smooth(0.08 + 0.1 * v, 0.84 + 0.1 * v, u);
-  const middle = [from(0.5, 0.5), onPhone(0.5, 0.5)];
-  const open = lin(0.26, 0.96, u);
-  if (open > 0) {
-    const [x, y] = [0, 1].map((i) => mix(middle[0][i], middle[1][i], share(0.5)));
-    const r = 260 * s2(lin(0, 0.3, open)) + 2000 * open ** 1.9;
-    lightOver(ctx, 'your garden behind the sheet', (c) => pathPicture(c, t, next, { held: false }), ringOfLight(x, y, 0, r, 60 + 0.25 * r));
-  }
   const comes = 1 - smooth(0.4, 0.97, u);
-  phoneInHand(ctx, t, next, { from, share, phone: smooth(0.24, 0.94, u), reach: [620 * comes, 980 * comes], a: mine });
+  phoneInHand(ctx, t, next, { from: callSheet(t, s, off), share, phone: smooth(0.24, 0.94, u), reach: [620 * comes, 980 * comes], a: s2(lin(0, 0.12, u)) });
 }
 
 /** S.12 → S.13 · One world: we rise from your garden path, the house moves away to the vanishing point, and the path between its lamps becomes as wide as the great runway */
