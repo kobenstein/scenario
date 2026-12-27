@@ -24,7 +24,7 @@ KJ ist ein echtes Kind: kein Weinen, kein Schmerz, keine erfundene Kinderstimme.
 | 5.02 · wrong | -0.05 | 13:01.37 | Das Rad ruckt noch einmal gegen seinen Anschlag | Mitte rechts, groß | 0,5 | 3 |
 | 5.02 · letter | +0.45 | 13:02.20 | Und ein drittes Mal, schwächer | Mitte rechts | 0,4 | 2 |
 | 5.03 · Half | -1.00 | 13:02.96 | Am leeren Rohr die Wand hinauf: hohles Blech, Nachtluft, am Ende öffnen sich zehn Rohre zu zehn Fenstern | Mitte nach rechts oben | 1,0 | 3 |
-| 5.03 · Half | +0.06 | 13:04.02 | Nacht vor der Klinik. Zehn kleine Lampen summen zusammen, ein Akkord aus zehn Stimmen, so leise, dass man ihn erst bemerkt, wenn etwas fehlt | rechts, breit | 3,2 | 2 |
+| 5.03 · Half | +0.06 | 13:04.02 | Nacht vor der Klinik. Zehn kleine Lampen summen zusammen, ein Akkord aus zehn Stimmen, so leise, dass man ihn erst bemerkt, wenn etwas fehlt | rechts, breit | 3,45 | 2 |
 | 5.03 · with | -0.02 | 13:04.75 | Die erste Stimme hört auf. Kein Klick, kein Hall, sie ist einfach nicht mehr da | rechts oben | 0,55 | 1 |
 | 5.03 · illness | +0.11 | 13:05.21 | Die zweite | Mitte unten | 0,55 | 1 |
 | 5.03 · die | -0.03 | 13:05.67 | Die dritte | Mitte oben | 0,55 | 1 |
