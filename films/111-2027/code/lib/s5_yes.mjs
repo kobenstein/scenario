@@ -1,18 +1,18 @@
 // 5.23 and 5.24 · The night by the window, and the yes. One place, one way of the camera.
 // Cups gather on the windowsill, one after another, and over each of them the steam curls into a question mark, whose dot is the cup. Behind them it gets light.
 // Then we go on to the next window: there the two of them stand with their own switch, all four hands at the lever, and push it up. Copper meets copper, and outside the golden row goes on.
+// And we go on once more, past the switch and past the end of the wall: in the hall next to it it is already morning (5.25).
 // Metres: x along the window, y up from the floor, z away from us. Everything outside is so far away that it stands still on the screen.
 import { clamp, form, glide, H, halo, kf, limb, lin, mix, mixHex, prng, rgba, s2, sh, spline, trace, W, xo } from '../../../../bausatz/index.mjs';
 import { aim, handAt, POSE } from '../../../../bausatz/hands.mjs';
 import { eye, inside } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
-import { lightOver } from './s2_light.mjs';
 import { body, RIGHT } from './s5_body.mjs';
 import { sparks } from './s5_decade.mjs';
 import { inUnits, stand } from './s5_family.mjs';
 import { pearls, RUNWAY } from './s5_night.mjs';
-import { cruise, MOM, once, ringGlow, withoutNo } from './s5_teile.mjs';
+import { cruise, MOM, once, withoutNo } from './s5_teile.mjs';
 import { gripAt, lever, leverAt } from './switch.mjs';
 
 const TURN = 2 * Math.PI;
@@ -32,12 +32,15 @@ export function yesPlan(s) {
   const w = (phrase, from) => s.T.G(phrase, 0, from - 0.1);
   return { a, start: a - 0.88, lot: w('lot', a), questions: w('questions', a), b, said: w('said', b), yes: w('yes', b), end: s.r('5.25') };
 }
-export function yesEye(t, p) {
+/** So far we go from the switch to the hall next to it: metres to the right, and closer to the window */
+const ONWARDS = [2.06, 0.4];
+/** on 0..1 = how far we have gone on to the hall */
+export function yesEye(t, p, on = 0) {
   // first we step back from the pane, then a little further, so that all cups are seen, then along the wall to the next window, at an even pace: it must not be a whip
   const x = kf(t, [[p.start, 0], [p.start + 0.98, 0], [p.questions + 0.4, 0.07, s2], [p.said - 0.16, 3.0, cruise], [p.yes - 0.04, 3.12, s2], [p.end + 0.8, 3.26, s2]]);
   const y = kf(t, [[p.start, 1.52], [p.start + 0.98, 1.2], [p.questions + 0.3, 1.2], [p.said - 0.25, 1.31], [p.end + 0.8, 1.32, s2]]);
   const z = kf(t, [[p.start, 0.74], [p.start + 0.98, 0.16], [p.questions + 0.05, 0.13, s2], [p.said - 0.3, -1.42, cruise], [p.yes - 0.04, -1.4, s2], [p.yes + 0.9, -1.27, xo], [p.end + 0.8, -1.22, s2]]);
-  return eye({ at: [x, y, z], yaw: 0, pitch: 0, f: F, cx: W / 2, cy: LINE, near: 0.1 });
+  return eye({ at: [x + ONWARDS[0] * on, y, z + ONWARDS[1] * on], yaw: 0, pitch: 0, f: F, cx: W / 2, cy: LINE, near: 0.1 });
 }
 /** How light it is outside: 0 the night of 5.21 … 1 the moment of the YES */
 const dawnAt = (t, p) => 0.72 * smooth(p.start + 0.5, p.said, t) + 0.28 * smooth(p.yes - 0.05, p.yes + 0.8, t);
@@ -54,10 +57,8 @@ const cloudsHere = () => once('clouds over the sill', () => {
 const hillsHere = () => once('hills over the sill', () => [[5233, 34, 20], [5234, 16, 26]].map(([seed, low, more]) => { const random = prng(seed); return Array.from({ length: 24 }, (_, i) => [-160 + i * 98, LINE - low - more * random() + 8 * Math.sin(i * 0.7 + seed)]); }));
 /** The camera out there: beside the runway, whose rows run through the whole picture, from the left edge to the horizon on the right */
 const OUT = eye({ at: [RUNWAY.x + RUNWAY.half + 155, 14, -95], yaw: -0.75, pitch: 0, f: F, cx: W / 2, cy: LINE });
-/** The last golden lamp, there the next picture begins */
-export const LAST_LAMP = OUT([RUNWAY.x + RUNWAY.half, 1, RUNWAY.from + (RUNWAY.count - 1) * RUNWAY.step]);
-/** The land in the light of the hour. d = dawn 0..1, gold(z) = light in the golden row, star = how bright its last lamp is */
-function outside(ctx, t, d, gold, star) {
+/** The land in the light of the hour. d = dawn 0..1, gold(z) = light in the golden row */
+function outside(ctx, t, d, gold) {
   const sky = ctx.createLinearGradient(0, LINE, 0, LINE - 600);
   for (const [up, dark, light] of SKY) sky.addColorStop(up / 600, mixHex(dark, light, d));
   ctx.fillStyle = sky;
@@ -77,10 +78,6 @@ function outside(ctx, t, d, gold, star) {
   ctx.fillStyle = ground;
   ctx.fillRect(-60, LINE, W + 120, H + 60 - LINE);
   pearls(ctx, OUT, { cyan: () => 1 - 0.55 * d, gold, size: 1.15, goldSize: 1.6, white: 0.3 });
-  if (star > 0) { // the last of them shines on, from it comes the next morning
-    halo(ctx, LAST_LAMP[0], LAST_LAMP[1], 130 * star, '#ff9f3e', 0.9 * star, { flat: 0.1, grain: 0.2 });
-    halo(ctx, LAST_LAMP[0], LAST_LAMP[1], 40 * star, '#ffe9b4', star, { flat: 0.25, grain: 0 });
-  }
 }
 
 // ── the window ──
@@ -105,6 +102,18 @@ function sill(ctx, see, d) {
   const low = see([0, SILL.y - 0.07, SILL.front])[1];
   form(ctx, (c) => c.rect(-60, low - 1, W + 120, H + 120 - low), '#171b60', sh(0, low, 0, low + 90, '#0b0e40', 0.9));
   form(ctx, (c) => c.rect(-60, front[1] - 1, W + 120, low - front[1] + 1), mixHex('#7d80dc', '#a79ad8', d), sh(0, low, 0, front[1], '#3b3f9e', 0.8));
+}
+/** The end of the wall between this room and the hall, close to us and from the floor to the ceiling: x and z of its near left corner, how wide and how deep it is */
+const END = { x: 4.14, z: -0.06, wide: 0.24, deep: 0.2 };
+/** Where on the screen the hall begins, to the right of it */
+export const hallFrom = (see) => Math.max(...[END.z, END.z + END.deep].map((z) => see([END.x + END.wide, 0, z])[0]));
+export function endOfWall(ctx, see) {
+  const at = (x, z) => see([END.x + x, 0, END.z + z])[0];
+  const [near, far] = [[at(0, 0), at(END.wide, 0)], [at(0, END.deep), at(END.wide, END.deep)]];
+  const side = (x0, x1, ...tones) => form(ctx, (c) => c.rect(Math.min(x0, x1), -60, Math.abs(x1 - x0) + 0.6, H + 120), ...tones);
+  if (far[0] < near[0]) side(far[0], near[0], '#4a4aa6', sh(near[0], 0, far[0], 0, '#8f79c4', 0.7)); // the light of this room lies on its left side
+  if (far[1] > near[1]) side(near[1], far[1], '#a27aa6', sh(far[1], 0, near[1], 0, '#ffd3a0', 0.95), sh(0, H + 40, 0, 560, '#6a56a8', 0.8)); // and the morning of the hall on the right one
+  side(near[0], near[1], '#242a84', sh(near[0], 0, mix(near[0], near[1], 0.8), 0, '#141852', 0.85), sh(near[1] + 6, 0, mix(near[1], near[0], 0.16), 0, '#e59a86', 0.55));
 }
 
 // ── the cups ──
@@ -253,45 +262,46 @@ function atTheLever(ctx, see, t, p) {
   }
 }
 
-/** Everything in order from far to near. behind(ctx) = what stands behind the panes instead of the land */
-export function yesWorld(ctx, t, s, { behind = null } = {}) {
+/** Everything in order from far to near. behind(ctx) = what stands behind the panes instead of the land · on 0..1 = how far we have gone on to the hall next to it */
+export function yesWorld(ctx, t, s, { behind = null, on = 0 } = {}) {
   const p = yesPlan(s);
-  const see = yesEye(t, p);
+  const see = yesEye(t, p, on);
   const d = dawnAt(t, p);
   const gold = (z) => s2(clamp((t - p.yes - 0.04 - (z - RUNWAY.from) / 1150) / 0.16));
-  outside(ctx, t, d, gold, smooth(p.yes + 0.62, p.yes + 1, t));
+  outside(ctx, t, d, gold);
   behind?.(ctx);
   sill(ctx, see, d);
   for (const part of [[-4, FIRST[0]], [FIRST[1], SECOND[0]]]) pier(ctx, see, part, d);
   if (see([1.1, 1, CUPS_AT])[0] > -100) cups(ctx, see, t, p, d);
-  if (see([1.5, 1, 0.6])[0] < W + 300) atTheLever(ctx, see, t, p);
+  if (see([1.5, 1, 0.6])[0] < W + 300 && see([SWITCH_AT[0] + 0.5, 1, 0.26])[0] > -200) atTheLever(ctx, see, t, p);
   const flash = Math.exp(-4.5 * Math.max(0, t - p.yes)) * smooth(p.yes - 0.02, p.yes + 0.05, t);
   if (flash > 0.01) halo(ctx, 1180, 420, 900, '#ffd27e', 0.4 * flash, { grain: 0.2 });
 }
 export const yes = (ctx, t, s) => yesWorld(ctx, t, s);
 
-// ── C8 → 5.23: we step back from the pane, and it is the window again ──
-export const paneCloses = {
+// ── C8 → 5.23: it was the glass of this window that showed the real picture. Its two wings slide apart into the wall, and behind them is the night ──
+const PARTS = 820; // here the picture parts: between the two of them, through nobody
+export const wingsOpen = {
   k: 'fn', lead: 0.12, dur: 0.84,
   fn(ctx, u, clip, after, t, s) {
     if (u === 0) return clip(ctx);
     if (u >= 1) return after(ctx);
-    const own = timesOf(s, '5.23', '5.25');
-    const open = clamp((u - 0.06) / 0.8);
-    const radius = 1300 * s2(open) ** 1.25;
-    const [x, y] = [W / 2, 430];
-    yesWorld(ctx, t, own, {
-      behind: (c) => { // the real picture stands still behind the pane, the morning spreads over it
-        if (open >= 1) return;
-        lightOver(c, 'the pane closes', clip, (q) => {
-          const g = q.createRadialGradient(x, y, Math.max(0, radius - 60 - 0.2 * radius), x, y, radius + 1);
-          g.addColorStop(0, 'rgba(0,0,0,0)');
-          g.addColorStop(1, 'rgba(0,0,0,1)');
-          return g;
-        });
-        ringGlow(c, x, y, radius, 50 + 0.2 * radius, '#b9a4ff', 0.4 * Math.sin(Math.PI * open));
-      },
-    });
+    const goes = cruise(u / 0.9, 0.36, 0.3);
+    const bar = 20 * smooth(0, 0.14, u);
+    const wing = (c, side) => {
+      const far = side * goes * ((side < 0 ? PARTS : W - PARTS) + 40);
+      const edge = PARTS + far;
+      c.save();
+      c.beginPath();
+      c.rect(side < 0 ? -90 : edge, -90, side < 0 ? edge + 90 : W + 90 - edge, H + 180);
+      c.clip();
+      c.translate(far, 0);
+      clip(c);
+      c.restore();
+      const inner = edge + side * bar; // its frame
+      form(c, (q) => q.rect(Math.min(edge, inner), -90, bar, H + 180), '#5a55b0', sh(edge, 0, inner, 0, '#b7a4f0', 0.8));
+    };
+    yesWorld(ctx, t, timesOf(s, '5.23', '5.25'), { behind: (c) => { if (goes < 1) for (const side of [-1, 1]) wing(c, side); } });
     return undefined;
   },
 };

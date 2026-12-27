@@ -15,8 +15,8 @@ import { bundleIsPipes, endsAreWindows, pipes, throughHisWindow, windows } from 
 import { quick } from '../lib/s5_quick.mjs';
 import { strokeIsAPipe } from '../lib/s5_steam.mjs';
 import { ampouleFliesOff, valves } from '../lib/s5_valves.mjs';
-import { lampIsMedicine, walk } from '../lib/s5_walk.mjs';
-import { paneCloses, yes } from '../lib/s5_yes.mjs';
+import { onToTheMorning, walk } from '../lib/s5_walk.mjs';
+import { wingsOpen, yes } from '../lib/s5_yes.mjs';
 
 export default () => [
   { id: '5.01', pre: 1.4, draw: crib, out: bundleIsPipes },
@@ -31,7 +31,7 @@ export default () => [
   { id: '5.15', draw: eggs, fast: quick.eggs, out: pastTheStand },
   { id: '5.16', draw: hardest, fast: quick.hardest, out: throughTheGlass },
   { id: '5.17', draw: cab, fast: quick.cab, out: glassOpens },
-  { id: '5.23', pre: 0.76, draw: yes, fast: quick.yes, fromClip: paneCloses, out: lampIsMedicine },
+  { id: '5.23', pre: 0.76, draw: yes, fast: quick.yes, fromClip: wingsOpen, out: onToTheMorning },
   { id: '5.25', draw: walk, fast: quick.walk, out: strokeIsAPipe },
   { id: '5.30', draw: steamfitter, fast: quick.steamfitter, out: betweenTwoHouses },
   { id: '5.32', draw: nextdoor, fast: quick.nextdoor },

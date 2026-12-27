@@ -4,16 +4,16 @@
 import { blob, clamp, even, form, halo, kf, limb, mix, mixHex, morph, orb, P, q4, rgba, s2, scaled, sh, spline, spring, W, words, xo } from '../../../../bausatz/index.mjs';
 import { mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { eye } from './eye.mjs';
-import { smooth, through, timesOf, zoomBetween } from './passage.mjs';
+import { smooth, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
-import { lightOver, ringOfLight } from './s2_light.mjs';
+import { lightOver } from './s2_light.mjs';
 import { evenly } from './s3_teile.mjs';
 import { BACK, body } from './s5_body.mjs';
 import { inUnits, stand } from './s5_family.mjs';
 import { kj } from './s5_kj.mjs';
 import { hall, LINE, medicineStand, shadowOf } from './s5_morning.mjs';
-import { byDay, cruise, cut, deepen, GREEN, jersey, once, ringGlow } from './s5_teile.mjs';
-import { LAST_LAMP } from './s5_yes.mjs';
+import { byDay, cruise, cut, deepen, GREEN, jersey, once } from './s5_teile.mjs';
+import { endOfWall, hallFrom, yesEye, yesPlan, yesWorld } from './s5_yes.mjs';
 
 const TURN = 2 * Math.PI;
 const F = 1500;
@@ -36,13 +36,15 @@ function walked(t, p) {
   const stop = p.talks + 0.55;
   return SPEED * (Math.min(t, stop) - p.b) + (t > stop ? SPEED * 0.2 * (1 - Math.exp(-(t - stop) / 0.2)) : 0);
 }
-/** Our place: [x, y, how far behind him]. By his medicine, then low behind the two of them, then close to his back */
-function walkEye(t, p) {
+/** We come from the room next door: so many metres to the left of our first place, and behind it */
+const COMES = [1.55, 0.5];
+/** Our place: [x, y, how far behind him]. By his medicine, then low behind the two of them, then close to his back. here 0..1 = how far we have come in from the room next door */
+function walkEye(t, p, here = 1) {
   const [low, fold, near] = [p.walks + 0.1, p.talks + 0.66, p.jersey + 0.27];
   const x = kf(t, [[p.start, -0.715], [p.b - 0.1, -0.69, s2], [low, -0.13, cruise], [fold, -0.1, s2], [near, -0.587, q4], [p.end + 0.8, -0.6, s2]]);
   const y = kf(t, [[p.start, 1.8], [p.b - 0.1, 1.82, s2], [low, 0.62, cruise], [fold, 0.62], [near, 0.5, q4], [p.end + 0.8, 0.5]]);
   const back = kf(t, [[p.start, 0.92], [p.b - 0.1, 0.86, s2], [low, 3.88, cruise], [fold, 3.7, s2], [near, 1.62, q4], [p.end + 0.8, 1.54, s2]]);
-  return eye({ at: [x, y, FIRST + walked(t, p) - back], yaw: 0, pitch: 0, f: F, cx: W / 2, cy: LINE, near: 0.12 });
+  return eye({ at: [x - COMES[0] * (1 - here), y, FIRST + walked(t, p) - back - COMES[1] * (1 - here)], yaw: 0, pitch: 0, f: F, cx: W / 2, cy: LINE, near: 0.12 });
 }
 /** In the end we look up a little, so that his father has room above him: px */
 const looksUp = (t, p) => 84 * smooth(p.talks + 0.7, p.jersey + 0.3, t);
@@ -173,10 +175,10 @@ export function strokeOnScreen(t, s) {
   const k = (h * SIZES.bigger) / 1e5; // px for one unit of the jersey, its 1 is 0.56 of that
   return { x: x + 0.42 * k, y: y + looksUp(t, p) + (COLLAR * h) / 1000 + 70 * k, high: 56 * k, wide: 11.5 * k };
 }
-/** one 0..1 = how much of the 1 is still on the bigger jersey */
-export function walkWorld(ctx, t, s, { one = 1 } = {}) {
+/** one 0..1 = how much of the 1 is still on the bigger jersey · here 0..1 = how far we have come in from the room next door */
+export function walkWorld(ctx, t, s, { one = 1, here = 1 } = {}) {
   const p = walkPlan(s);
-  const see = walkEye(t, p);
+  const see = walkEye(t, p, here);
   const far = FIRST + walked(t, p); // how far away he is now
   const fold = clamp((t - p.talks - 0.68) / 0.82); // the bubble becomes the jersey
   const steps = 1 - smooth(p.talks + 0.2, p.talks + 0.58, t); // both feet are on the floor before he turns round
@@ -313,22 +315,26 @@ const bigPlace = (heldL, heldR, on) => { const [x, y] = [mix(heldL[0] + 60, 0, o
 
 export const walk = (ctx, t, s) => walkWorld(ctx, t, s);
 
-// ── 5.24 → 5.25: the last golden lamp outside comes closer, and it is his medicine in the light of the morning ──
-export const lampIsMedicine = {
-  k: 'fn', lead: 0.3, dur: 1.02,
+// ── 5.24 → 5.25: we go on, past the switch and past the end of the wall. In the hall next to it it is already morning, and there hangs his medicine ──
+export const onToTheMorning = {
+  k: 'fn', lead: 0.45, dur: 1,
   fn(ctx, u, before, after, t, s) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    const own = timesOf(s, '5.25', '5.30');
-    const p = walkPlan(own);
-    const [x, y] = walkEye(t, p)([STAND.x + 0.106, 1.85, FIRST + walked(t, p) + STAND.z]);
-    const near = zoomBetween({ x: LAST_LAMP[0], y: LAST_LAMP[1], r: 0.035 }, { x, y, r: 1 }, s2(clamp(u / 0.7)));
-    const r = (near.r * 380 + 1650 * s2(clamp((u - 0.5) / 0.5)) ** 1.5) * smooth(0, 0.14, u); // it grows out of the lamp
-    const soft = Math.min(0.36 * r, 260);
-    before(ctx);
-    halo(ctx, near.x, near.y, Math.min(900, 1.7 * r + 60), '#ffb04a', 0.75 * smooth(0, 0.16, u) * (1 - smooth(0.55, 1, u)), { flat: 0.2, grain: 0.2 });
-    lightOver(ctx, 'the lamp is his medicine', (c) => through(c, { x, y, r: 1 }, near, (q) => walkWorld(q, t, own)), ringOfLight(near.x, near.y, 0, r, soft));
-    ringGlow(ctx, near.x, near.y, r + 0.4 * soft, 40 + 0.5 * soft, '#ffd48a', 0.55 * Math.sin(Math.PI * clamp(1.15 * u)));
+    const on = cruise(u, 0.5, 0.42); // slowly first: one still reads the YES while it moves
+    const room = timesOf(s, '5.23', '5.25');
+    const see = yesEye(t, yesPlan(room), on);
+    const from = hallFrom(see);
+    if (from > 0) yesWorld(ctx, t, room, { on });
+    if (from < W) {
+      lightOver(ctx, 'the hall next door', (c) => walkWorld(c, t, timesOf(s, '5.25', '5.30'), { here: on }), (c) => {
+        const edge = c.createLinearGradient(from - 1, 0, from + 1, 0);
+        edge.addColorStop(0, 'rgba(0,0,0,0)');
+        edge.addColorStop(1, 'rgba(0,0,0,1)');
+        return edge;
+      });
+    }
+    endOfWall(ctx, see);
     return undefined;
   },
 };
