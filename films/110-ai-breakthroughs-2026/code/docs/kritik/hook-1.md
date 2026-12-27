@@ -77,3 +77,47 @@ Benotet am 27.12. auf dem abgegebenen Stand (Vorschau `/tmp/f110/bau/hook/vorsch
 Der Hook braucht in den ersten sieben Sekunden eine Geschichte statt eines Plakats, in H.05 einen Ort und in H.07 eine Geste. Alles andere ist schon da.
 
 **Für die anderen Teile:** Ein großer Mantel mit `arms: 'pocket'` ist im Nahen eine Glocke ohne Arme. Wer über etwa 700 px hoch ist, bekommt sichtbare Arme mit einer Aufgabe (`carry` mit einem Ding, eigene Arme mit `hand()`). Geht ein Licht aus, bleibt der Boden unter den Füßen sichtbar. Ein Schild braucht nach dem Ausschwingen noch 0,8 s, bevor der Übergang beginnt.
+
+---
+
+## Umbau nach der Note (Runde 1)
+Die Noten oben gelten für den Stand davor und bleiben so. Der umgebaute Stand hat noch keine Note.
+
+### Muss, Punkt für Punkt
+1. **H.01 Kamera:** Sie geht von 0 bis 7,2 s stetig auf dich und den Stern zu, die Schrift bleibt stehen. Das erste Bild ist gleich komponiert wie vorher. Der Flug ins Oval startet genau aus der neuen Stellung.
+2. **H.01 das Fehlen:** Auf „thirty“ flammen die Lichter der Reihe nach groß auf. Von jedem läuft Gold nach innen, prallt bei rund 4,2 s am Oval ab und rieselt als dreißig Funken ins Wasser. In der Mitte bleibt es grau.
+3. **H.02 YOURS:** steht jetzt etwa 1,1 s lesbar (10,6 bis 11,7 s), vorher 0,55 s.
+4. **H.03 Ärztin:** Ärmel, zwei Hände, ein Klemmbrett vor dem Bauch. Das Klemmbrett ist auch im Bogen der Dinge (`docs/dinge.jpg`). Der tippende Finger aus dem Vorschlag ist nicht gebaut.
+5. **H.05 leeres Schwarz:** Die Reihen des Archivs stehen von Anfang an als dunkle Umrisse bis zum Horizont. Wenn das Feld wächst, läuft das Licht nach hinten durch.
+6. **H.05 Boden:** Nach dem Schlag des Deckels bleiben heller Boden und Schatten unter deinen Füßen.
+7. **H.07 Haltung:** Er hebt auf „straight at it“ die Hand über die Brauen, du machst es auf „just like you“ spiegelbildlich nach. In H.08 fallen beide Arme.
+8. **H.09 A BOOK:** Der Klumpen liegt frei, das Schild hängt etwa 1,0 s still (45,35 bis 46,35 s).
+9. **H.11 goldene Zahlen:** Die 3 und die 5 haben eigene Plätze, zwischen 54 und 56,5 s verdeckt sie kein weißes Schaf mehr.
+10. **Stillstand:** 1,21 % (vorher 3,03 %, Grenze 2,7 %).
+11. **Rechenzeit:** nur zum Teil unter der Grenze von 250 ms, Zahlen unter „Offen“.
+
+### Kann
+- H.07: Wolken der Organe kräftiger. **Erledigt.**
+- H.10: Die Buchstaben hören vor dem kleinsten Ring auf. **Erledigt.**
+- H.12: Die Kamera geht dir langsam nach. **Erledigt.**
+- H.05: Du bist im Feld heller. **Erledigt.**
+- H.01: weiche Dinge am unteren Rand. **Gelassen**, sie geben Tiefe.
+
+### Prüfungen
+- `pruefen.mjs` über den ganzen Teil: alles in Ordnung. Nach den letzten Änderungen an den Armen nur 36 bis 46 s neu geprüft, auch in Ordnung.
+- `pruefen.py`: 0 harte Schnitte, Bewegung im Median 0,69 (Ziel 0,8 bis 1,8, vorher 0,68), p90 5,72, Stillstand 1,21 %, Helligkeit 79,23 (vorher 78,76, Ziel ab 79). Dreizehn gemeldete Sprünge: neun Papierknittern, ein Deckelschlag, zwei beim herausschießenden Blatt, alle gewollt; einer bei 55,30 s, siehe unten.
+
+### Offen
+- Der Median der Bewegung liegt mit 0,69 unter dem Ziel und hat sich kaum bewegt.
+- Rechenzeit: 65,07 bis 65,27 s (wenige Bilder mit Bewegungsunschärfe) 400 bis 660 ms, der rollende Klumpen 44,4 bis 45,1 s 190 bis 300 ms, das Heben des Arms in H.07 rund 300 ms. Bei 46,2 bis 46,9 s werden einmal 29 Wolken gemalt, danach 106 bis 140 ms.
+- 55,30 s: ein paar Grashalme vorn tauchen beim Zurückfahren auf. Sehr klein, war vorher schon so.
+- 57,0 s: Das weiße Schaf 11 fliegt kurz vor der goldenen 3 und 5 vorbei, schon im Übergang zu H.12.
+
+### Geänderte Bilder
+H.01, H.01 → H.02, H.02, H.02 → H.03, H.03, H.03 → H.04, H.04 → H.05, H.05, H.05 → H.06, H.06, H.07, H.08, H.09, H.09 → H.10, H.10, H.11, H.12, H.12 → H.13, H.13 (nur der Sturz bei 65 s, schneller gerechnet). Das letzte Bild von H.13 ist unverändert.
+
+### Geänderte Geräuschstellen
+In `docs/geraeusche/hook.md` nachgezogen. Neu: Lichter ab 2,0 s, Abprallen 4,2 s, Funken im Wasser 4,8 bis 5,7 s, Arme 38,1, 39,47 und 41,3 s. Verschoben: Scheibe steht 10,7 s, H.02 → H.03 ab 11,65 s, letztes Licht 42,97 s, Flug ab 43,2 s, Mappe fällt auf 44,67 s, Schild still ab 45,35 s, H.09 → H.10 ab 46,25 s.
+
+### Geteilte Dateien
+Alle alten Aufrufe bleiben gültig: `lib/star.mjs` kennt `bold` (Stärke des Glanzes, ohne Angabe 1), `lib/clinic.mjs` gibt `clipboard` heraus.

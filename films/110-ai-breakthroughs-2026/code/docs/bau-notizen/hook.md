@@ -64,3 +64,10 @@ H.11 –57.17 (hiding 53.63, counted past 54.85, all your life 55.68) · H.12 �
 - Lehre: Stillstand kommt nicht von fehlenden Bewegungen, sondern von zu leisen. Unter .15 Unterschied zählt ein Bild als still; Glitzern, Nebel, Staub im Lampenlicht und atmende Lichthöfe reichen, wenn sie groß genug sind.
 - Speicher: Spitze 1,94 GB je Prozess. Der Zwischenspeicher des Bausatzes wirft die ältesten Blätter selbst weg, von Hand muss nichts frei werden.
 - Helfer in /tmp/f110/bau/hook: snap.sh (Bilder), test/seam.mjs (Naht), test/calm.py (Stillstand), test/ms.mjs (Zeit), test/peak.py (Speicher).
+
+## Umbau nach Kritik 1
+- Neu: `closer`, `sparks` (hook_parts), `clipboard` (clinic), `farRows`, `moonFloor`, `moonShadow` (hook_files), `person({ peer })` mit `peeringArm` (hook_archive), `walkingUp` (hook_path), `bold` (star).
+- Lehre: Der Name eines gemerkten Bilds muss alles nennen, was sich ändern kann. „looks too“ ohne Arm und Licht brachte bei 44,0 s den gehobenen Arm zurück, und je nach Renderstück sah es anders aus.
+- Lehre: Statt leerem Schwarz den Ort als dunkle Umrisse stehen lassen und nur das Licht wandern lassen.
+- Lehre: Ein gehobener Arm deckt den Kragen zu. Kragen und Stethoskop danach noch einmal zeichnen, die Manschette weich einblenden.
+- Lehre: Ein großer Zoom auf eine teure Zeichnung (H.13) fährt auf ein einmal gemaltes Bild in doppelter Dichte.
