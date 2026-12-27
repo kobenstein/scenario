@@ -2,7 +2,7 @@
 // Cups gather on the windowsill, one after another, and over each of them the steam curls into a question mark, whose dot is the cup. Behind them it gets light.
 // Then we go on to the next window: there the two of them stand with their own switch, all four hands at the lever, and push it up. Copper meets copper, and outside the golden row goes on.
 // Metres: x along the window, y up from the floor, z away from us. Everything outside is so far away that it stands still on the screen.
-import { clamp, form, glide, H, halo, kf, limb, lin, mix, mixHex, prng, q4, rgba, s2, sh, spline, trace, W, xo } from '../../../../bausatz/index.mjs';
+import { clamp, form, glide, H, halo, kf, limb, lin, mix, mixHex, prng, rgba, s2, sh, spline, trace, W, xo } from '../../../../bausatz/index.mjs';
 import { aim, handAt, POSE } from '../../../../bausatz/hands.mjs';
 import { eye, inside } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
@@ -12,7 +12,7 @@ import { body, RIGHT } from './s5_body.mjs';
 import { sparks } from './s5_decade.mjs';
 import { inUnits, stand } from './s5_family.mjs';
 import { pearls, RUNWAY } from './s5_night.mjs';
-import { MOM, once, ringGlow, withoutNo } from './s5_teile.mjs';
+import { cruise, MOM, once, ringGlow, withoutNo } from './s5_teile.mjs';
 import { gripAt, lever, leverAt } from './switch.mjs';
 
 const TURN = 2 * Math.PI;
@@ -33,10 +33,10 @@ export function yesPlan(s) {
   return { a, start: a - 0.88, lot: w('lot', a), questions: w('questions', a), b, said: w('said', b), yes: w('yes', b), end: s.r('5.25') };
 }
 export function yesEye(t, p) {
-  // first we step back from the pane, then a little further, so that all cups are seen, then along the wall to the next window
-  const x = kf(t, [[p.start, 0], [p.start + 0.98, 0], [p.questions + 0.5, 0.07, s2], [p.said - 0.1, 3.0, q4], [p.yes - 0.04, 3.12, s2], [p.end + 0.8, 3.26, s2]]);
+  // first we step back from the pane, then a little further, so that all cups are seen, then along the wall to the next window, at an even pace: it must not be a whip
+  const x = kf(t, [[p.start, 0], [p.start + 0.98, 0], [p.questions + 0.4, 0.07, s2], [p.said - 0.16, 3.0, cruise], [p.yes - 0.04, 3.12, s2], [p.end + 0.8, 3.26, s2]]);
   const y = kf(t, [[p.start, 1.52], [p.start + 0.98, 1.2], [p.questions + 0.3, 1.2], [p.said - 0.25, 1.31], [p.end + 0.8, 1.32, s2]]);
-  const z = kf(t, [[p.start, 0.74], [p.start + 0.98, 0.16], [p.questions + 0.05, 0.13, s2], [p.said - 0.35, -1.42, q4], [p.yes - 0.04, -1.4, s2], [p.yes + 0.9, -1.27, xo], [p.end + 0.8, -1.22, s2]]);
+  const z = kf(t, [[p.start, 0.74], [p.start + 0.98, 0.16], [p.questions + 0.05, 0.13, s2], [p.said - 0.3, -1.42, cruise], [p.yes - 0.04, -1.4, s2], [p.yes + 0.9, -1.27, xo], [p.end + 0.8, -1.22, s2]]);
   return eye({ at: [x, y, z], yaw: 0, pitch: 0, f: F, cx: W / 2, cy: LINE, near: 0.1 });
 }
 /** How light it is outside: 0 the night of 5.21 … 1 the moment of the YES */

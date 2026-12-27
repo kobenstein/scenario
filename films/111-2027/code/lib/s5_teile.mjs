@@ -14,15 +14,18 @@ export const WHITES = ['#c9d2ee', '#ffffff', '#6c79b4'];
 export const step = (from, to, share, steps = 14) => mixHex(from, to, Math.round(clamp(share) * steps) / steps);
 /**
  * The last thing in every picture that plays by day: the picture times itself, share 0..1. Light stays light, everything else gets deeper and stronger in colour,
- * so that the day is as deep as the nights of this film and not pale. For pictures without transparent places; type comes after it
+ * so that the day is as deep as the nights of this film and not pale. For pictures without transparent places; type comes after it.
+ * Black in soft light is exactly that square. Do not draw the page onto itself for it: whoever reads the page while he draws it loses the motion blur of the final render,
+ * because all of its moments then show the last one
  */
 export function deepen(ctx, share) {
   if (share <= 0.004) return;
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.globalCompositeOperation = 'multiply';
+  ctx.globalCompositeOperation = 'soft-light';
   ctx.globalAlpha *= share;
-  ctx.drawImage(ctx.canvas, 0, 0);
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   ctx.restore();
 }
 /** The colour one has to paint so that it comes out as this one when the picture is deepened by `share` afterwards */

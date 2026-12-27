@@ -21,7 +21,7 @@ const TURN = 2 * Math.PI;
 const HERE = [YOU[0], YOU[2]];
 const EVENING = { night: 0, evening: 1, last: 0, dusk: 0.72, morning: 0, late: 1 };
 
-function fieldPlan(s) {
+export function fieldPlan(s) {
   const p = nextPlan(timesOf(s, '5.32', '5.37'));
   const turns = p.somethings - 0.02;
   return { ...p, gone: [p.falls + 0.5, p.falls + 2.02], leavesRing: p.f + 0.12, turns, touches: turns + 0.16, stays: p.you - 0.02, hangs: p.you - 0.24 };

@@ -29,16 +29,19 @@ const heightAt = (t, p) => {
 /** The lamp behind the glass: it comes on, sinks once and then burns. Slow enough that nobody takes it for a fault */
 const lampAt = (t, p) => glide(t - p.lands - 0.06, [[0, 0], [0.12, 0.56], [0.24, 0.34], [0.44, 1]]);
 
-/** The shadow on the glass, in the measures of the one in 1.40: origin on the middle of the sill, y up is negative. An empty chair, and in front of it the microphone */
+/**
+ * The shadow on the glass, as large as the one in 1.40: origin on the middle of the sill, y up is negative. An empty chair, and in front of it the microphone.
+ * It stands on a console with a high back, as in the cab of the ending: on a table with one thin leg the chair and the bent neck are read as a 4 and a 2 from far away
+ */
 function emptyChair(c, t, p) {
   const dark = '#4a2a72';
   const after = Math.max(0, t - p.lands);
   const turned = 1 - 0.42 * Math.exp(-1.5 * after) * Math.sin(3.4 * after) ** 2; // the knock makes the chair swing
   c.save();
   c.scale(1.2, 1.2);
-  form(c, (q) => { q.rect(0.7, -2.35, 5.4, 0.34); q.rect(5.2, -2.2, 0.36, 2.8); q.roundRect(1.75, -2.62, 1.3, 0.3, 0.1); }, dark);
-  form(c, limb([[2.55, -2.5], [2.78, -3.7], [2.35, -4.72], [1.45, -4.98], [0.8, -4.62]], [0.09, 0.08, 0.08, 0.08, 0.08], 40), dark);
-  form(c, (q) => q.ellipse(0.62, -4.42, 0.36, 0.21, 2.2, 0, TURN), dark);
+  form(c, [[1.0, -2.16], [4.5, -2.42], [4.95, -3.5], [6.5, -3.62], [6.66, 0.9], [2.3, 0.9], [1.7, -1.74], [1.04, -1.84]], dark);
+  form(c, limb([[3.85, -2.3], [4.0, -3.5], [3.5, -4.66], [2.4, -5.04], [1.5, -4.62]], [0.12, 0.09, 0.08, 0.08, 0.08], 40), dark);
+  form(c, (q) => q.ellipse(1.3, -4.4, 0.4, 0.24, 2.2, 0, TURN), dark);
   c.translate(-2.35, 0);
   c.scale(turned, 1);
   form(c, (q) => q.roundRect(-1.2, -1.72, 2.5, 0.46, 0.2), dark); // seat, back, arm and foot
