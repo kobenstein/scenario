@@ -30,7 +30,7 @@ function houseEye(t, s) {
   const top = up + 2.05;
   const roof = [0, ROOF + 1019, -372, 1.35];
   const base = kf(t, [
-    [start, [0, 304, 540, 1]], [grown, [0, ROOF - 0.55 * STOREY, 560, 0.84], (u) => u * u * (3 - 2 * u) * 0.55 + u * 0.45], [down, [0, ROOF - 0.5 * STOREY, 560, 0.84]], [land, [215, 118, 585, 1.5]],
+    [start, [0, 304, 540, 1]], [grown, [0, ROOF - 0.55 * STOREY, 560, 0.84], (u) => u * u * (3 - 2 * u) * 0.55 + u * 0.45], [down, [0, ROOF - 0.5 * STOREY, 560, 0.84]], [land, [215, 118, 585, 1.5], (u) => s2(u ** 0.7)],
     [cellar, [222, 110, 585, 1.53]], [cellar + 0.95, [0, -322, 404, 1]], [up, [0, -318, 306, 1.02]], [top, roof], [near, [0, ROOF + 1012, -368, 1.36]], [near + 1.05, [205, ROOF + 724, -532, 1.9]],
   ]);
   // on its two long ways the camera steps back until it sees the whole house. Close by, one lit floor after the other rushed past and flashed
