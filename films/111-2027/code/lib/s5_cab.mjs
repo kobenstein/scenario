@@ -157,14 +157,14 @@ function doctor(ctx, t, see, { there, x, z, amp, angle, down, hand, head }) {
   const [dx, dy, dh] = at;
   if (dx - 0.4 * dh > W + 60) return;
   halo(ctx, dx, dy, mix(0.24, 0.36, down) * dh, '#070a30', 0.7, { flat: 0.16, op: 'multiply', grain: 0.3 });
-  const rim = inUnits(see([DOCTOR.x - 0.3, CRIB.rim + 0.04, -0.02]), at);
+  const his = inUnits(see([DOCTOR.x - 0.47, CRIB.rim + 0.0, -0.02]), at); // his hand on the rim of the crib. Hers comes to lie on it
   const towards = clamp(1 - Math.abs(angle - BACK) / RIGHT); // with her back to us the lamp only draws her edges
   const [base, lit, dark] = CAST.rebecca.coat;
   const her = {
     t, look: { ...CAST.rebecca, coat: [mixHex(base, dark, 0.42 * towards), lit, mixHex(dark, '#1d3a74', 0.5 * towards)] }, hair: 'bun', angle, down, head, nod: 0.45 * down, amp, ph: (x > DOCTOR.x + 0.001 && angle < BACK ? Math.hypot(x - DOCTOR.x, 0.5 * (z - DOCTOR.z)) : Math.abs(x - DOCTOR.from)) / (0.6 * DOCTOR.h),
     l: mix(1, 0.85, towards), r: mix(0.3, 0.6, towards), shade: mix(0.6, 1, towards), sun: [-0.75, -0.65], shine: 0.95, rim: 0.2, size: 104,
   };
-  const arm = { on: hand, at: rim, elbow: [rim[0] - 44, rim[1] + 176], up: [0.06, -0.5, 0.86], face: [0, 0.86, 0.5], pose: POSE.rest };
+  const arm = { on: hand, at: his, elbow: [his[0] + 66, his[1] + 158], up: [0.72, -0.24, 0.5], face: [0.1, 0.86, 0.5], pose: POSE.rest };
   if (hand <= 0) { body(ctx, ...at, { ...her, left: { ...arm, last: true } }); return; }
   // she lifts it in front of herself: for us it goes behind her coat and behind her upper arm, and comes out over her shoulder
   const only = (part) => body(ctx, ...at, { ...her, parts: 'arms', right: { hidden: true }, left: { ...arm, part } });

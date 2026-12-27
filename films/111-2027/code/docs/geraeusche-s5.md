@@ -85,7 +85,7 @@ KJ ist ein echtes Kind: kein Weinen, kein Schmerz, keine erfundene Kinderstimme.
 | 5.17 · It * | -0.50 | 14:08.89 | Durch das Milchglas: Es klart auf wie Reif, der schmilzt, feines Knistern, dann reißt der Wind ab. Drinnen ist der stillste Raum des Films | Mitte nach überall | 1,1 | 3 |
 | 5.17 · up | +0.36 | 14:09.99 | Kanzel: dickes Glas, sehr tief der Wind dahinter, eine kleine Lampe, zwei Menschen, ein Atem alle 2,4 s | Mitte | 15,0 | 1 |
 | 5.18 · His | -0.50 | 14:11.44 | Die Ärztin kommt von rechts dazu, fünf weiche Schritte auf Teppich, sie bleibt stehen (14:12.6) | rechts nach Mitte | 1,2 | 2 |
-| 5.18 · them | +0.07 | 14:12.82 | Sie geht vor der Wiege in die Knie: Kittelstoff, ein Knie auf dem Boden (14:13.75), dann ihre Hand auf dem Rand | Mitte | 1,0 | 2 |
+| 5.18 · them | +0.07 | 14:12.82 | Sie geht vor der Wiege in die Knie: Kittelstoff, ein Knie auf dem Boden (14:13.75), dann legt sie ihre Hand auf die des Vaters: Haut auf Haut, wie der Finger in 5.01 | Mitte | 1,0 | 2 |
 | 5.19 · "I | -0.20 | 14:14.71 | Ihr Satz schreibt sich an das Glas, Wort für Wort: eine Fingerkuppe auf kalter Scheibe, kaum da. Neue Zeilen bei 14:16.40, 14:17.54 und 14:19.17, jede schiebt die davor ein Stück hinauf | Mitte oben | 5,7 | 1 |
 | 5.19 · promise * | -0.15 | 14:16.71 | Bei PROMISE wird die kleine Lampe ein wenig heller: ein warmes Aufatmen, der Glaston auf F von ganz fern | Mitte | 0,6 | 2 |
 | 5.19 · safe." | +0.02 | 14:20.19 | Sie steht auf: Stoff, ein Knie | Mitte | 0,7 | 2 |
