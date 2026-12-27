@@ -201,13 +201,13 @@ export function windows(ctx, t, s) {
   world(ctx, FRONT_VIEW, t, pipesPlan(timesOf(s, '5.02', '5.03')), { open: 1, lamp: (i) => lampAt(t, p, i), win: hisWindow(FRONT_VIEW, t, s) });
   halfWords(ctx, t, s);
 }
-// ── 5.03 → 5.04: through the one window that stands open ──
+// ── 5.03 → 5.04: through the one window that stands open. It waits until WEEK has stood there for 0.8 seconds ──
 export const throughHisWindow = {
-  k: 'fn', lead: 0.56, dur: 1.26,
+  k: 'fn', lead: 0.31, dur: 1.18,
   fn(ctx, u, before, after, t, s) {
     const [p, q] = [pipesPlan(timesOf(s, '5.02', '5.03')), windowsPlan(s)];
     const goal = lookIn(PANES[HIS]);
-    const go = cruise(u); // twenty-two times nearer
+    const go = cruise(u, 0.18, 0.25); // twenty-two times nearer, at most 12 % a frame
     const size = Math.exp(mix(Math.log(FRONT_VIEW.size), Math.log(goal.size), go));
     const [wx, wy] = PANES[HIS];
     const near = smooth(0, 0.72, u);

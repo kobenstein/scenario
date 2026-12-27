@@ -30,7 +30,7 @@ KJ ist ein echtes Kind: kein Weinen, kein Schmerz, keine erfundene Kinderstimme.
 | 5.03 · die | -0.03 | 13:05.67 | Die dritte | Mitte oben | 0,55 | 1 |
 | 5.03 · in | +0.13 | 13:06.13 | Die vierte | rechts unten | 0,55 | 1 |
 | 5.03 · first | +0.27 | 13:06.59 | Die fünfte. Fünf Stimmen bleiben, und das ist deutlich weniger als vorher. Sonst nichts, auch keine Musik darüber | rechts der Mitte unten | 0,55 | 1 |
-| 5.04 · His | -0.56 | 13:07.17 | Durch das eine offene Fenster hinein: Vorhangstoff, der Raum wird klein und warm | rechts oben nach überall | 1,25 | 2 |
+| 5.04 · His | -0.31 | 13:07.42 | Durch das eine offene Fenster hinein: Vorhangstoff, der Raum wird klein und warm | rechts oben nach überall | 1,2 | 2 |
 | 5.04 · already * | -0.20 | 13:09.05 | Kyle greift in eine Papiertüte: trockenes, kräftiges Packpapier raschelt, sie wackelt dabei | Mitte, nah | 0,8 | 3 |
 | 5.04 · bought | -0.02 | 13:09.65 | Ein kleines Stück Stoff gleitet über den gezackten Papierrand | Mitte | 0,4 | 2 |
 | 5.04 · him * | +0.03 | 13:10.01 | Das winzige Trikot fällt an seinen Fingern auf: ein einziger weicher Stoffschlag, dann pendelt es aus | rechts der Mitte | 1,0 | 3 |
@@ -108,8 +108,8 @@ KJ ist ein echtes Kind: kein Weinen, kein Schmerz, keine erfundene Kinderstimme.
 | 5.26 · But | -0.10 | 14:40.93 | Die Kamera sinkt hinter die beiden bis auf Kniehöhe | oben nach unten | 1,1 | 2 |
 | 5.26 · he * | +0.00 | 14:41.73 | Zwei Paar Schuhe nebeneinander: kleine schnelle, alle 0,43 s, und schwere Arbeitsstiefel, alle 1,25 s. Bis 14:43.4 | Mitte, nah | 1,7 | 3 |
 | 5.26 · talks * | -0.34 | 14:42.55 | Eine Sprechblase springt auf, ein trockenes, rundes Plopp, und wird vollgekritzelt: Buntstift auf Papier im Rhythmus eines kleinen Kindes, fünf Zeilen ohne ein einziges Wort | rechts oben | 0,9 | 3 |
-| 5.27 · And | -0.46 | 14:43.44 | Sie bleiben stehen, die Rollen rollen aus. Der Vater kommt herum und kniet sich hin: Stiefel, zwei Knie auf dem Boden (14:44.34) | Mitte | 0,9 | 3 |
-| 5.27 · And | -0.33 | 14:43.57 | Die Blase wird das kleine Trikot: Das Gekritzel wird eingezogen, Papier wird Stoff und schlägt einmal auf, ein weißes Hemd mit zwei Ärmeln. Ab 14:43.9 läuft Grün darüber, ab 14:44.1 sitzt die 1, bei 14:44.4 liegt es an seinem Rücken | rechts oben nach Mitte | 0,8 | 2 |
+| 5.27 · And | -0.46 | 14:43.44 | Sie bleiben stehen, die Rollen rollen aus. Der Vater kommt herum und kniet sich in Ruhe hin: Stiefel, zwei Knie auf dem Boden (14:44.57) | Mitte | 1,15 | 3 |
+| 5.27 · And | -0.41 | 14:43.49 | Die Blase wird das kleine Trikot: Das Gekritzel wird eingezogen, Papier wird Stoff und schlägt einmal auf, ein weißes Hemd mit zwei Ärmeln. Ab 14:43.9 läuft Grün darüber, ab 14:44.1 sitzt die 1, dann fliegt es zu ihm und liegt bei 14:44.6 an seinem Rücken | rechts oben nach Mitte | 1,1 | 2 |
 | 5.28 · Too | -0.36 | 14:44.71 | Ein Zug nach unten, der Stoff dehnt sich, die Naht quietscht fast | Mitte | 0,3 | 2 |
 | 5.28 · Too * | -0.02 | 14:45.05 | Er lässt los, und es schnellt hoch: flipp, ein Gummiband mit gutem Humor, es zittert dreimal nach. Danach eine halbe Sekunde nichts, das ist der Lacher | Mitte | 0,45 | 4 |
 | 5.29 · dad | -0.12 | 14:46.14 | Das winzige Trikot wandert in KJs eigene Hand | Mitte nach rechts | 0,4 | 1 |

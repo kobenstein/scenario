@@ -35,8 +35,8 @@ export const quick = {
   cab: rides(cabPlan, (p) => [[p.quote - 0.44, p.quote - 0.1], [p.rest - 0.42, p.rest + 0.12], [p.kyle + 0.74, p.kyle + 1.28]]),
   // along the wall to the next window, then the lever
   yes: rides(yesPlan, (p) => [[p.questions + 0.45, p.said - 0.2], [p.said, p.yes + 0.06]]),
-  // down to his boots, then the bubble becomes a jersey
-  walk: rides(walkPlan, (p) => [[p.b + 0.1, p.today + 0.47], [p.c + 0.02, p.c + 0.3]]),
+  // back from the bag until both of them are seen from their heads to their boots, then the jersey flies to his back
+  walk: rides(walkPlan, (p) => [[p.b + 0.1, p.today + 0.47], [p.folds + 0.34, p.lands - 0.1]]),
   // back from the pipe, the light folds open, the ball comes to him
   steamfitter: rides(coachPlan, (p) => [[p.b, p.pipes + 0.1], [p.side + 0.07, p.coaches + 0.04], [p.thrown, p.caught]]),
   // he comes up on his beam, back until both buildings stand there, up with the storeys until the cab lands
