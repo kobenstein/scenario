@@ -25,7 +25,7 @@ export default () => [
   { id: 'S.01', pre: 1.4, draw: kitchen, out: { k: 'fn', lead: 0.36, dur: 1.36, fn: intoTheDrawing } }, // with S.02. The camera goes down into the drawing on the table, and the bus in it is the real one
   { id: 'S.03', draw: bus, out: { k: 'fn', lead: 0.3, dur: 1.2, fn: doorIsWindow } }, // the door of the bus is the window of the living room
   { id: 'S.04', draw: father, fast: quick.father, out: { k: 'fn', lead: 0.52, dur: 0.92, fn: receiverToHand } }, // with S.05. The receiver of the doctor's telephone lies in your hand
-  { id: 'S.06', draw: palm, out: { k: 'fn', lead: 0.46, dur: 1.0, fn: barIsStrut } }, // a copper bar of the lever is the strut of the cab
+  { id: 'S.06', draw: palm, fast: quick.palm, out: { k: 'fn', lead: 0.46, dur: 1.0, fn: barIsStrut } }, // a copper bar of the lever is the strut of the cab
   { id: 'S.07', draw: cab, fast: quick.cab, out: { k: 'fn', lead: 0.3, dur: 1.36, fn: lampsAreRings } }, // with S.08 and S.09: one ride from the tower down to the desk on the field. Its lamps rise and are the two rings over your house
   { id: 'S.10', draw: callPicture, fast: quick.call, out: { k: 'fn', lead: 0.36, dur: 1.16, fn: sheetIsPhone } }, // with S.11. The sheet on the ring is your phone
   { id: 'S.12', draw: pathPicture, out: { k: 'fn', lead: 0.4, dur: 1.4, fn: pathIsRunway } }, // the garden path grows into the great runway
