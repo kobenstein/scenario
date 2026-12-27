@@ -12,6 +12,6 @@
 
 **Clips:** Alle fünf Quellvideos der sieben Clips sind heute öffentlich, bei keinem meldet YouTube lizenzierte Inhalte (Oxford Institute for Ethics in AI, NYU Langone Health, FDA, Commonwealth Fusion Systems, Children's Hospital of Philadelphia). Nach dem Upload trotzdem auf Ansprüche achten.
 
-**Zeitwörter im Text:** Der Film spricht von 2027 als dem nächsten Jahr („By June twenty-eighth“, „by November“, „It's New Year's Eve, twenty twenty-seven“). Das trägt vor und nach Silvester. „This winter“ trägt bis etwa Ende Februar.
+**Zeitwörter im Text:** Der Film spricht von 2027 als dem nächsten Jahr („By June twenty-eighth“, „by November“, „It's New Year's Eve, twenty twenty-seven“). Das trägt vor und nach Silvester. „Just before Christmas“ und „this winter“ klingen bis Anfang Jänner frisch, falsch werden sie auch danach nicht.
 
 **Am Erscheinungstag noch einmal ansehen:** FDA-Termin und NEC (je eine Seite, zwei Minuten).

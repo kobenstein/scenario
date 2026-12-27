@@ -50,6 +50,7 @@ Er ist auf diesem Branch erweitert: `moments` in `createFilm` (so viele Augenbli
 ## Für den Upload
 - Titel: „AI Insiders: 2027 Will Feel Like 10 Years“. Thumbnails sind freigegeben: A „AI IN 2027: 10X FASTER“ hochladen, B „WILDEST AI YEAR“ und C „2027 WILL BE CRAZY“ in Test & Compare (`verpackung/thumbs/`).
 - Auftrag vom 24.12.: durchbauen ohne weitere Abnahme und in den nächsten freien Termin um 17:00 Wien einplanen, nicht direkt neben #126. Den fertigen Film trotzdem in den Feedbackraum legen und den Termin melden. Lieber einen Tag später als schwächer.
-- Beschreibung und Schlagwörter in `verpackung/` stammen aus einer früheren Fassung und müssen an den Text v7 angepasst werden (Kapitel aus `audio/timing.json`, Clips aus `audio/clips.json`, Quellen aus `skript/ampelseite-v7.md`).
+- Beschreibung, Kapitel und Schlagwörter sind am 27.12. auf den Text v7 umgeschrieben (`verpackung/beschreibung.py` rechnet die Kapitel aus `audio/timing.json` und prüft Länge und Suchbegriff). Hochladen mit `code/tools/upload111.py`, die Schritte in YouTube Studio stehen fertig in `verpackung/studio-auftrag.md`.
 - Werbung von Hand (Minuten:Sekunden:Bilder): 3:41:00, 6:22:26, 9:40:15, 12:50:10, 15:14:21. Der Abspann beginnt bei 17:20,7.
-- Vorher frisch prüfen: FDA-Entscheidung zum Impfstoff, Gesetzentwurf in Delaware, Termin des Fusionsofens, neue Messung von METR, Zahl der Maschinen bei NEC. Die Zeitangaben im Text („this winter“, „just before Christmas“, „next Christmas“) passen bis Anfang Jänner.
+- Fakten am 27.12. frisch geprüft, alles stimmt noch (`verpackung/faktenstand.md`). „This winter“ und „just before Christmas“ passen bis Anfang Jänner.
+- Der Feedbackraum gehört zu Konto A und ist von Konto B aus nicht erreichbar (27.12. versucht: „not found“). Der fertige Film liegt darum für Lino im Projektordner von Konto B, in den Feedbackraum muss ihn Konto A legen.
