@@ -76,7 +76,7 @@ function lens(t, s) {
   const road = [driven(m.swap, s) + 0.55 * (1 - Math.exp(-2 * (t - m.swap))), 0, 0];
   const low = { at: road, px: [800, 822], k: 900, d: 1.9, horizon: 716 };
   const u = lin(m.swap, m.low, t);
-  const way = between({ ...high, at: road, px: [900, 520] }, low, s2(u));
+  const way = between({ ...high, at: road, px: [900, 540 + LANE * high.k * Math.sin(high.pitch)] }, low, s2(u)); // the middle of the road, seen from where the car was
   return { ...way, pitch: mix(1.5, eye(low).pitch, s2(lin(0.3, 1, u))) };
 }
 
@@ -743,7 +743,7 @@ function stripOfDay(ctx, t, s, v, sunk) {
   if (lamp > 0) lampLight(ctx, v, down > 0 ? right : 0, lamp);
   if (down <= 0) return;
   for (const x of [left, right]) { // its edges shine into the dark
-    halo(ctx, x, reach / 2, 330, '#ffe9b4', 0.5 * (1 - sunk), { flat: 2.6, grain: 0.7 });
+    halo(ctx, x, reach / 2, 330, '#ffe9b4', 0.5 * s2(lin(0.05, 0.75, down)) * (1 - sunk), { flat: 2.6, grain: 0.7 });
     form(ctx, [[x - 3, -40], [x + 3, -40], [x + 3, reach], [x - 3, reach]], rgba('#fff8e0', 0.95));
   }
   if (down < 1) form(ctx, [[left, reach - 7], [right, reach - 7], [right, reach + 3], [left, reach + 3]], '#fff8e0');

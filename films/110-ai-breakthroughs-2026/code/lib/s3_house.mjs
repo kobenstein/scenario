@@ -25,8 +25,8 @@ const eye = ([x, y, horizon, zoom]) => {
 };
 function houseEye(t, s) {
   const [start, grown, down, land] = [s.a + 0.55, s.w('equations') + 0.45, s.w('without') - 1.15, s.w('foundation') + 0.1];
-  const [cellar, up, near] = [s.w('Now a machine') - 0.35, s.w('relief') - 1.0, s.w('upstairs') - 0.75];
-  const top = up + 1.5;
+  const [cellar, up, near] = [s.w('Now a machine') - 0.35, s.w('relief') - 1.28, s.w('upstairs') - 0.7];
+  const top = up + 2.05;
   const roof = [0, ROOF + 1019, -372, 1.35];
   const base = kf(t, [
     [start, [0, 304, 540, 1]], [grown, [0, ROOF - 0.55 * STOREY, 560, 0.84], (u) => u * u * (3 - 2 * u) * 0.55 + u * 0.45], [down, [0, ROOF - 0.5 * STOREY, 560, 0.84]], [land, [215, 118, 585, 1.5]],
@@ -35,7 +35,7 @@ function houseEye(t, s) {
   // on its two long ways the camera steps back until it sees the whole house. Close by, one lit floor after the other rushed past and flashed
   const away = Math.sin(Math.PI * s2(lin(down, land, t))) + Math.sin(Math.PI * s2(lin(up, top, t)));
   base[3] *= 1 - 0.56 * away;
-  return eye(base);
+  return Object.assign(eye(base), { dusk: 0.62 * Math.max(0, away) });
 }
 /** How far a storey has grown, 0..1 */
 const grown = (i, t, s) => (i === 0 ? 1 : lin(0, 0.95, t - (s.a + 0.62 + (i - 1) * ((s.w('equations') - s.a - 0.35) / 5))));
@@ -728,6 +728,14 @@ function sceneHouse(ctx, t, s, { fingers = null, u = 1 } = {}) {
   for (let i = 0; i < 6; i++) shell(ctx, v, i, t, s);
   fiveCheck(ctx, v, t, s);
   roofTop(ctx, v, t, s);
+  if (v.dusk > 0.01) { // while floor after floor goes by it is dimmer, light and dark lie closer together
+    ctx.save();
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.globalAlpha *= v.dusk;
+    ctx.fillStyle = '#4a4488';
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
   // dust trickles into the dark when he taps
   for (const when of [s.w('foundation') + 0.08, s.w('holds') + 0.02]) {
     const q = t - when;

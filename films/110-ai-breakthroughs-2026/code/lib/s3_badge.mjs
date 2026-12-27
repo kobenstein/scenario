@@ -24,8 +24,8 @@ const NEAR = 70;
 const DAY = { haze: '#3b2348', roof: '#1e1029' };
 
 const when = (s) => memo('moments of the badge', () => ({
-  hall: s.r('3.28'), crack: s.w('risk') + 0.04, go: s.w('that proves') - 0.08, round: s.w('really') + 0.3, fly: s.we('your bank') + 0.02, close: s.w('Those cards') + 0.42,
-  more: s.w('Those cards') + 0.1, rise: s.w('are now') - 0.12, swap: s.w('swapped') - 0.02, horizon: s.we('all over the web') + 0.1,
+  hall: s.r('3.28'), crack: s.w('risk') + 0.04, go: s.w('that proves') - 0.08, round: s.w('really') + 0.3, fly: s.we('your bank') - 0.36, close: s.w('Those cards') + 0.55,
+  more: s.w('Those cards') + 0.12, rise: s.w('are now') - 0.04, swap: s.w('swapped') - 0.02, horizon: s.we('all over the web') + 0.1,
   night: s.w('so when') - 0.1, phone: s.w('when your phone') - 0.1, asks: s.w('asks to install') - 0.06, question: s.w('install an update') - 0.1, let: s.w('let it'), press: s.w('let it') + 0.22,
 }));
 
@@ -551,10 +551,11 @@ export function sceneBadge(ctx, t, s) {
     ctx.drawImage(farAway(m), 0, 0, W, H);
     ctx.restore();
   }
-  if (dark > 0) {
+  const dusk = 0.75 * s2(lin(m.fly - 0.1, m.rise + 0.3, t)); // the lights in the hall go down as the cards multiply: white cards on dark marble flashed
+  if (dark > 0 || dusk > 0) {
     ctx.save();
     ctx.globalCompositeOperation = 'multiply';
-    ctx.fillStyle = mixHex('#ffffff', '#4d54a8', dark);
+    ctx.fillStyle = mixHex(mixHex('#ffffff', '#7468ae', dusk), '#4d54a8', dark);
     ctx.fillRect(-50, -50, W + 100, H + 100);
     ctx.restore();
   }

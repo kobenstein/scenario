@@ -465,33 +465,6 @@ export const overTheBack = (next) => ({
   },
 });
 
-/** The figure of place four: a 4 knitted from rose wool, foot in the middle at (x, y), h px high */
-export function knittedFour(ctx, x, y, h) {
-  const picture = art('a knitted four', 620, 800, (c) => {
-    const has = FOUR();
-    for (let j = 10; j < 43; j++) for (let i = 28; i < 57; i++) if (has(i, j)) stitch(c, 310 + (i - 41.6) * 24, 785 + (j - 39.5) * 30, WOOL, clamp(0.95 - 0.75 * ((i - 30) / 26) + 0.12 * ((j * 7 + i * 3) % 5) / 5), 1.3);
-  }, 1);
-  const k = h / 756;
-  ctx.save();
-  ctx.translate(x + 0.03 * h, y + 0.045 * h);
-  ctx.scale(k, k);
-  ctx.globalAlpha *= 0.45;
-  ctx.drawImage(memo('shadow of the knitted four', () => {
-    const [sheet, c] = canvas(620, 800);
-    c.drawImage(picture, 0, 0, 620, 800);
-    c.globalCompositeOperation = 'source-in';
-    c.fillStyle = '#12081c';
-    c.fillRect(0, 0, 620, 800);
-    return sheet;
-  }), -310, -792);
-  ctx.restore();
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(k, k);
-  ctx.drawImage(picture, -310, -792, 620, 800);
-  ctx.restore();
-}
-
 export const maryShots = (out) => [
   { id: '3.36', draw: sceneRoom, out: overTheBack, fast: (s) => [[when(s).hardly - 0.2, when(s).out + 0.5]] },
   { id: '3.37', draw: sceneLap, out },

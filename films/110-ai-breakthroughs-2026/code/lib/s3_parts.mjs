@@ -416,4 +416,4 @@ export function smallWoman(ctx, i, x, y, h, light, { squash = 1, shadow = null }
 }
 
 // ── numbers in their own stuff, for the wall of all thirty in S.02: (ctx, x, y, h) with y = foot of the digits ──
-export const numbers = {};
+export { numbers } from './s3_numbers.mjs';

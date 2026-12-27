@@ -451,7 +451,7 @@ const pull = (t, s) => {
 };
 function atomCore(ctx, t, s, gather = 0) {
   const back = s.w('together') + 0.19;
-  const flash = t > back ? Math.exp(-2.1 * (t - back)) : 0;
+  const flash = t > back ? s2(lin(0, 0.17, t - back)) * Math.exp(-2.1 * (t - back)) : 0; // it swells over five pictures, so nothing flashes
   const power = 1 + 1.3 * flash;
   const away = pull(t, s);
   const yaw = 0.5 + 0.34 * (t - s.w('force'));
