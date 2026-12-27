@@ -229,7 +229,7 @@ function crackLine(ctx, on) {
 export const nightSky = (ctx) => ctx.drawImage(memo('volcano sky', () => plate(W + 2 * PAD, H, (px, y) => {
   const x = px - PAD;
   const away = Math.hypot((x - CRATER.x) * 0.72, (y - CRATER.y + 60) * 1.05);
-  return 0.19 + 0.13 * clamp(y / 900) + 0.7 * Math.exp(-((away / 270) ** 1.15)) - 0.1 * clamp((Math.abs(x - CRATER.x) - 700) / 500);
+  return 0.22 + 0.13 * clamp(y / 900) + 0.7 * Math.exp(-((away / 270) ** 1.15)) - 0.1 * clamp((Math.abs(x - CRATER.x) - 700) / 500);
 }, [[0, '#050820'], [0.16, '#0a1040'], [0.32, '#1d1a58'], [0.5, '#4a2a58'], [0.74, '#a85535'], [1, '#ffbd78']], { grain: 0.17, seed: 6 })), -PAD, 0);
 
 /** The pillar of light over the crater. Its box on the screen comes from fire(). Hot: as gold as the folder it has been a moment ago */

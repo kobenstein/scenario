@@ -169,11 +169,11 @@ function put(ctx, at, k, mood, { text = 'NORMAL', after = 'UNKNOWN', flip = 0, t
     inside(ctx, place);
   }
   inLight((name) => {
-    if (open >= 0.004) flap(ctx, at, MOOD[name], open, gold);
-    if (open >= 0.06) return;
-    ctx.save(); // the notch for the finger goes while it begins to fall
-    ctx.globalAlpha *= 1 - s2(lin(0.004, 0.06, open));
-    part(ctx, `front ${name}`, at(0, 0), near, frontPart(MOOD[name]), 'front', { cut });
+    if (open < 0.06) part(ctx, `front ${name}`, at(0, 0), near, frontPart(MOOD[name]), 'front', { cut });
+    if (open < 0.004) return;
+    ctx.save(); // the notch for the finger closes while the front begins to fall
+    ctx.globalAlpha *= s2(lin(0.004, 0.06, open));
+    flap(ctx, at, MOOD[name], open, gold);
     ctx.restore();
   });
   if (gold > 0) glowBefore(ctx, at, near, gold, beam, open);

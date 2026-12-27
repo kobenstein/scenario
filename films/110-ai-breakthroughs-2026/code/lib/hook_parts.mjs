@@ -41,7 +41,7 @@ const nightSky = () => memo('roof sky', () => plate(W + 2 * PAD, H + 2 * PAD, (p
     return sum + strength * Math.exp(-(across ** 2)) * clamp(1.15 - y / 900);
   }, 0);
   const shine = 0.22 * Math.exp(-((Math.hypot(x - STAR.x, (y - STAR.y) * 1.1) / 420) ** 2));
-  return 0.17 + 0.64 * clamp(y / SHORE) ** 1.9 + 1.25 * beam + shine;
+  return 0.21 + 0.62 * clamp(y / SHORE) ** 1.9 + 1.25 * beam + shine;
 }, [[0, '#050820'], [0.22, '#0a1040'], [0.5, '#17236c'], [0.75, '#26358f'], [1, '#4a5fc6']], { grain: 0.24, seed: 3 }));
 
 const smallStars = () => art('roof stars', W + 2 * PAD, SHORE, (c) => {
@@ -143,7 +143,7 @@ export function roof(ctx, t, { gold = 0, count = 2.1, list = null, cam = { x: 0,
 
   // ── the star, and the pale oval where its biggest light belongs ──
   at(0.8, 1.35, (c) => {
-    halo(c, STAR.x, STAR.y, 560, GOLD.base, 0.22 + osc(t, 0.07, 0, 3.4), { grain: 0 });
+    halo(c, STAR.x, STAR.y, 560, GOLD.base, 0.26 + osc(t, 0.12, 0, 3.4), { grain: 0 });
     const wave = (i) => {
       const since = t - count - i * 0.034;
       return since <= 0 ? 0 : Math.exp(-since * 4.2) * s2(since / 0.08);
@@ -444,7 +444,8 @@ export function intoTheOval(ctx, u, t, { list, end }) {
   const shut = q4(lin(0.3, 0.96, u));
   if (shut < 1) roof(ctx, t, { list, fly: { s: w / STAR.w, x, y } });
   if (shut > 0) {
-    const wall = art('window wall and you', W, H, (c) => lookAtScan(c, end, { bare: true }));
+    if (shut < 1) form(ctx, [[0, 0], [W, 0], [W, H], [0, H]], rgba('#0b1148', 0.8 * shut)); // what is left between the doors goes dark
+    const wall =art('window wall and you', W, H, (c) => lookAtScan(c, end, { bare: true }));
     const [left, right] = [BIG.x * shut, W - (W - BIG.x) * shut];
     for (const [from, wide, to, edge, way] of [[0, BIG.x, left - BIG.x, left, -1], [BIG.x, W - BIG.x, right, right, 1]]) {
       form(ctx, [[edge, 0], [edge - way * 90, 0], [edge - way * 90, H], [edge, H]], null, sh(edge, 0, edge - way * 90, 0, '#030516', 0.9 * (1 - shut)));

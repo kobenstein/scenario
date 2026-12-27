@@ -186,7 +186,7 @@ const flicker = (u) => (u > 0.86 ? 0.55 + 0.45 * s2(lin(0.86, 0.94, u)) : u > 0.
 /** px the oval bobs while it hovers */
 const hover = (t, when) => osc(t - when.on, 9, 1, 2.6);
 /** The old lamp behind it never burns quite evenly */
-const hum = (t) => osc(t, 0.09, 3, 8);
+const hum = (t) => osc(t, 0.12, 3, 8);
 /** Has to stand by the scan whenever it is large */
 const illustration = (ctx, dy, a) => type(ctx, 'ILLUSTRATION', HOVER.x + HOVER.w / 2 + 28, HOVER.y + (HOVER.w * RATIO) / 2 + 27 + dy, { size: 27, font: 'sans', weight: 600, sp: 4.6, align: 'right', color: '#93a0c4', a });
 /** Your head: it follows the scan into the folder, looks for what grows around you, and comes back to the sheet */
@@ -266,7 +266,7 @@ export function archive(ctx, t, when) {
     each: (column, row) => (column === 0 && row === 0 ? own : null),
     lines: t > leave ? [{ z, on: s2(lin(leave, leave + 0.25, t)) }] : [],
     things: [
-      { z: 9, draw: (c, eyeNow) => mist(c, W / 2, eyeNow.yh + 20, t - 28, { k: 1.25, a: s2(lin(when.on + 0.45, when.on + 1.2, t)) * (1 - s2(lin(shut, grow + 0.3, t))), layers: [[0, 0.7, 34], [70, 0.6, -27]] }) },
+      { z: 9, draw: (c, eyeNow) => mist(c, W / 2, eyeNow.yh + 20, t - 28, { k: 1.25, a: s2(lin(when.on + 0.42, when.on + 0.8, t)) * (1 - s2(lin(shut, grow + 0.3, t))), layers: [[0, 0.7, 34], [70, 0.6, -27]] }) },
       { z: YOU.z, draw: (c, eyeNow) => {
         if (shine > 0.1) longShadow(c, eyeNow, t, when, shine);
         person(c, eyeNow, 'you', { ...YOU, ...watching(t, when), dark: mix(mix(0.68, 0.34, shine), 0.3, near), tint: near > 0.15 ? LINE.light : shine > 0.1 ? FILM_LIGHT : MOONLIGHT, l: Math.max(shine, near, 0.3), r: Math.max(0.3 * shine, near, 0.55 * (1 - shine)) });

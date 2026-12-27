@@ -53,7 +53,7 @@ const skyPicture = () => art('meadow sky', SKY.w, SKY.h, (c) => {
   c.drawImage(plate(SKY.w, SKY.h, (px, py) => {
     const [q, e] = [px - SKY.left, SKY.up - py];
     const far = Math.hypot(q, (e - MOON.up) * 1.1);
-    return 0.17 + 0.25 * Math.exp(-Math.max(0, e) / 260) + 0.62 * Math.exp(-((far / 210) ** 0.92));
+    return 0.2 + 0.24 * Math.exp(-Math.max(0, e) / 260) + 0.62 * Math.exp(-((far / 210) ** 0.92));
   }, [[0, '#050827'], [0.14, '#0a1040'], [0.3, '#172463'], [0.5, '#2c3f96'], [0.74, '#6b81cd'], [1, '#c3d0f6']], { grain: 0.13, seed: 11 }), 0, 0);
   const random = prng(88);
   for (let i = 0; i < 230; i++) {
