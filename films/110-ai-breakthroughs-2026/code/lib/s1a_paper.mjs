@@ -179,7 +179,7 @@ function holding(t, when) {
   const n = written(t, when);
   const [nx, nz] = nib(n);
   const down = s2(lin(when.number - 0.62, when.number - 0.34, t)) * (1 - s2(lin(when.number + 0.26, when.number + 0.62, t)));
-  const stagger = Math.exp(-2.6 * Math.max(0, t - caught)) * (t > caught ? 1 : 0);
+  const stagger = Math.exp(-2.6 * Math.max(0, t - caught)) * s2(lin(caught, caught + 0.14, t));
   const x = 0.95 + 0.42 * Math.sin((t - caught) * 7) * stagger + 0.24 * (nx + 1.8) * down;
   const z = 0.75 + 0.1 * (nz) * down;
   const hands = [x - 0.34, 1.42 - 0.24 * stagger * Math.abs(Math.sin((t - caught) * 7)), z + 0.12];

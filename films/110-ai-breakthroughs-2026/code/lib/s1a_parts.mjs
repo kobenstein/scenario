@@ -1,10 +1,11 @@
 // What the pictures of part 1a (1.01 to 1.34) share: stills, floors seen at an angle, dust, light that falls through openings. The things themselves live in one file per place, lib/s1a_*.mjs.
 // numbers and keepsakes for the other parts stand in lib/s1a_numbers.mjs, the stage of clip C1 in lib/s1a_deep.mjs. Both are passed on here.
 import {
-  canvas, form, freeze, halo, mix, prng, scaled, sh,
+  canvas, form, freeze, halo, lin, mix, prng, scaled, sh,
 } from '../../../../bausatz/index.mjs';
+import { way as bareWay } from './s2a_parts.mjs';
 
-export { ALL, arm, box, contact, dim, eye, hull, swing, turnBy, way } from './s2a_parts.mjs';
+export { ALL, arm, box, contact, dim, eye, hull, swing, turnBy } from './s2a_parts.mjs';
 export { stageC1 } from './s1a_deep.mjs';
 export { keepsakes, numbers } from './s1a_numbers.mjs';
 
@@ -17,6 +18,26 @@ export function still(i, draw) {
   draw(ctx);
   return freeze(picture);
 }
+const EDGE = canvas();
+const laidOver = (ctx, a, draw) => { // the picture as one sheet, so that its layers do not shine through one another
+  const [picture, page] = EDGE;
+  page.reset();
+  draw(page);
+  ctx.save();
+  ctx.globalAlpha *= a;
+  ctx.drawImage(freeze(picture), 0, 0);
+  ctx.restore();
+};
+/**
+ * A way into the next shot: draw(ctx, u, { before, after, t, s, start, end }), start and end are the seconds at which it leaves and lands.
+ * Its first and its last `soft` seconds blend out of the old picture and into the new one: small things that only one of the two has do not pop
+ */
+export const way = (lead, dur, draw, soft = 0.13) => bareWay(lead, dur, (ctx, u, how) => {
+  draw(ctx, u, how);
+  const [first, last] = [1 - lin(0, soft / dur, u), lin(1 - soft / dur, 1, u)];
+  if (first > 0 && u > 0) laidOver(ctx, first, how.before);
+  if (last > 0 && u < 1) laidOver(ctx, last, how.after);
+});
 /** The picture `s` times as large, with its point `from` at `to` on the screen */
 export function placed(ctx, picture, s, from, to, turn = 0) {
   ctx.save();

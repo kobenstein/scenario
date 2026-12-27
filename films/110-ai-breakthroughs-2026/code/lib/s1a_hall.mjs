@@ -26,7 +26,7 @@ function column(ctx, see, X, Z, grown = 1) {
   form(ctx, box(x - r, y - 0.3 * k - high, r * 2, high), base, sh(x - r * 1.25, 0, x + r * 0.1, 0, lit, 0.9), sh(x + r * 1.1, 0, x - r * 0.1, 0, deep, 0.85));
   if (k > 60) for (const s of [-0.62, -0.28, 0.1, 0.46, 0.76]) form(ctx, box(x + s * r - 0.02 * k, y - 0.3 * k - high, 0.045 * k, high), rgba(s < 0 ? deep : '#061d2b', 0.35));
 }
-const hall = () => art('1a hall', W + 120, H + 120, (c) => {
+const hall = () => art('1a colonnade', W + 120, H + 120, (c) => {
   c.translate(60, 60);
   const { see } = standing;
   const flat = (X, Z) => see([X, 0, Z]).slice(0, 2);

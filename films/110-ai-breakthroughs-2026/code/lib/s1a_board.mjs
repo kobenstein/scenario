@@ -67,7 +67,14 @@ export function scratching(ctx, t, when) {
   const leave = q4(lin(when.ready, when.ready + 0.55, t));
   const come = 1 - q4(lin(when.scratch - 0.5, when.scratch, t));
   if (leave < 1) {
-    const [hx, hy] = [tip[0] + 900 * Math.max(leave, come), tip[1] + 620 * Math.max(leave, come)];
+    // the hand is slower than the nail: where a line ends and the next begins elsewhere it glides
+    const [mx, my] = [-3, -2, -1, 0, 1, 2, 3].map((step) => {
+      const m = Math.min(LINES.length - 0.001, Math.max(0, scratched(t + step * 0.02, when)));
+      const j = Math.floor(m);
+      const [a, b] = [NODES[LINES[j][0]], NODES[LINES[j][1]]];
+      return put([mix(a[0], b[0], m - j), mix(a[1], b[1], m - j)]);
+    }).reduce(([x, y], p) => [x + p[0] / 7, y + p[1] / 7], [0, 0]);
+    const [hx, hy] = [mx + 900 * Math.max(leave, come), my + 620 * Math.max(leave, come)];
     ctx.save();
     ctx.globalAlpha *= 0.4;
     form(ctx, limb([[hx + 36, hy + 26], [hx + 330, hy + 330], [hx + 700, hy + 760]], [10, 120, 150], 40), '#17150f');

@@ -28,6 +28,7 @@ const scrap = (seed, wide, high) => {
 };
 
 const bubbles = (c) => {
+  type(c, '29', 0, 0, { size: 1428, align: 'center', color: '#a9e6ee', a: 0.42 }); // foam between them, so that it can be read when it is small
   for (const [x, y, r] of bubbles29()) airBubble(c, x * 1000, y * 1000, Math.max(9, r * 1000), { rim: '#f2feff' });
 };
 const printed = (c) => {

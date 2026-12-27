@@ -79,7 +79,7 @@ const lies = (side, t, when) => {
   const apart = q4(lin(when.split - 0.04, when.split + 0.42, t));
   const drift = 0.9 * lin(when.split, when.split + 3, t);
   const jolt = ring(t - when.split, 7, 9) * 6;
-  return { x: PLACE.x + side * (apart * 74 + drift * 14) + jolt, y: PLACE.y + side * apart * -10 + 3 * apart, turn: PLACE.turn + side * (0.034 * apart + 0.006 * drift) };
+  return { x: PLACE.x + side * (apart * 74 + drift * 14) + jolt, y: PLACE.y + side * apart * 10 - 88 * apart, turn: PLACE.turn + side * (0.034 * apart + 0.006 * drift) };
 };
 const onTable = (side, t, when) => { const { x, y, turn } = lies(side, t, when); const [c, s] = [Math.cos(turn), Math.sin(turn)]; return ([px, py]) => { const [a, b] = [(px - PHOTO.w / 2) * PLACE.k, (py - PHOTO.h / 2) * PLACE.k]; return [x + a * c - b * s, y + a * s + b * c]; }; };
 export const halfOnTable = (side, t, when) => half(side).map(onTable(side, t, when));
@@ -129,7 +129,8 @@ export function familyPhoto(ctx, t, when, { bg = true, a = 1 } = {}) {
       ctx.beginPath();
       ctx.rect(align === 'right' ? px - wide : px - 8, 266, 8 + wide * (align === 'right' ? 1 : u), 140);
       ctx.clip();
-      type(ctx, text, px, 364, { ...style, align, a: clamp(u * 3) });
+      type(ctx, text, px, 350, { // above the subtitles
+ ...style, align, a: clamp(u * 3) });
       ctx.restore();
     };
     if (side < 0) { ink('90 ', when.ninety, -470, 'left'); ink('MILLION', when.million, -366, 'left'); } else { ink('YEARS ', when.years, 54, 'left'); ink('AGO', when.ago, 302, 'left'); }

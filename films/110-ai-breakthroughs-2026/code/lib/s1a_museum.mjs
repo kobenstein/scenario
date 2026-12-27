@@ -53,11 +53,11 @@ const plinth = (ctx, lift = 0) => {
 };
 /** The slip of cardboard on a thread */
 function tag(ctx, t, put, a = 1) {
-  const [x, y] = put([424, 190]);
+  const [x, y] = put([452, -190]); // the number stays above the subtitles
   const swing = 0.05 * Math.sin(t * 1.6);
   ctx.save();
   ctx.globalAlpha *= a;
-  form(ctx, limb([put([330, 250]), [x + 30, y + 36], [x + 96, y + 74]], [2.4, 2, 2.4], 24), '#6b2f42');
+  form(ctx, limb([put([350, -160]),[x + 30, y + 36], [x + 96, y + 74]], [2.4, 2, 2.4], 24), '#6b2f42');
   ctx.translate(x + 96, y + 74);
   ctx.rotate(0.1 + swing);
   form(ctx, [[8, 22], [286, 22], [320, 70], [22, 84]], 'rgba(20,22,16,0.45)');
