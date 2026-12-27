@@ -1,6 +1,6 @@
 # Film 111 · Stand des Baus
 
-Stand 27.12.2026, 08:20 Wien. Text, Stimme, Clips, Musik und Untertitel sind fertig (1.055,7 s). **Alle sieben Teile sind abgenommen:** Jeder hat bei einem neuen Kritiker mindestens eine 8, kein Muss-Punkt ist offen („Motion-Kritik ✓ – frei zum Render“ in `motion-kritik.md`). Nahtprobe: 103 Nähte, alle gleich (drei ausgebessert). Modell-Sperre für Film und Bausatz: FREI, Nachweise eingecheckt. Der Endrender läuft auf den GitHub-Rechnern (`render-job.json`), danach Vergleich, Master mit Untertiteln, Upload (Konto B, Branch `claude/project-thread-ib2j2q`). Wer weiterbaut, steht in `films/belegung/111.json` auf main.
+Stand 27.12.2026, 08:20 Wien. Text, Stimme, Clips, Musik und Untertitel sind fertig (1.055,7 s). **Alle sieben Teile sind abgenommen:** Jeder hat bei einem neuen Kritiker mindestens eine 8, kein Muss-Punkt ist offen („Motion-Kritik ✓ – frei zum Render“ in `motion-kritik.md`). Nahtprobe: 103 Nähte, alle gleich (drei ausgebessert). Modell-Sperre für Film und Bausatz: FREI, Nachweise eingecheckt. Der Endrender ist auf den GitHub-Rechnern fertig (Lauf 52073674151), Konto B darf die Teile dort aber nicht abholen (Netzwerk-Einstellung, siehe `docs/zweites-konto.md`). Sie werden darum hier noch einmal gerendert. Danach Vergleich, Master mit Untertiteln, Upload (Konto B, Branch `claude/project-thread-ib2j2q`). Wer weiterbaut, steht in `films/belegung/111.json` auf main.
 
 | Teil | Sekunden | Datei | Erste Note | Zweite Note | Geräusche |
 |---|---|---|---|---|---|

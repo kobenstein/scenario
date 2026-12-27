@@ -142,6 +142,7 @@ python3 bausatz/master.py film.mp4 ton.m4a untertitel.ass master.mp4 --worte fil
 
 - `--blur` macht die Bewegungsunschärfe. Schnelle Bilder dauern damit fünfmal so lange, darum nur hier. Sieht man in einem sehr schnellen Schwenk einzelne Kanten nebeneinander, hilft `moments: 11` in `createFilm` (dann elfmal so lange).
 - Echte Clips liegen nie im Repo. Die GitHub-Rechner lassen ihre Sekunden aus, `fetch` rendert sie auf dem eigenen Rechner. Bricht der Aufruf ab, macht der nächste dort weiter.
+- Kommen die Teile von GitHub nicht an („does not come through“), fehlt die Freigabe für `*.blob.core.windows.net` in den Netzwerk-Einstellungen der Umgebung. `fetch` rendert dann alles auf dem eigenen Rechner, für 17 Minuten Film rund zwei Stunden.
 - Noch ein Lauf nach einer Korrektur: `note` ändern und pushen. Geänderte Szenen allein starten nichts. Ein Stück des Films: `"from": 60, "to": 90`.
 - **Das gesprochene Wort steht auf Goldgelb** (Jakob 26.12., REGELN §14.4). Das macht `master.py` über `wortgold.py` von selbst: Die `untertitel.ass` des Films bleibt, wie sie ist, die Zeiten kommen aus `timing.json`. Zahlen bekommen die Zeit der Wörter, für die sie stehen. In den echten Clips gibt es keine Wortzeiten, dort verteilt sich die Zeit der Zeile auf ihre Wörter: kurz mitlesen, ob es passt.
 - `master.py` meldet fehlende Untertitel, fehlendes Gold, falsche Lautheit (−14 LUFS, Spitze −1 dBTP) und ungleiche Länge von Bild und Ton. Seine drei Standbilder mit Untertiteln trotzdem ansehen, erst dann hochladen (REGELN §14.4).
