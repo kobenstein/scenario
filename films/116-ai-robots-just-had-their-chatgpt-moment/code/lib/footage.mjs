@@ -10,7 +10,7 @@ const NEAR = 1.5; // seconds before and after a clip in which a transition may s
 
 /** layout: 'full' = name at the bottom left · 'top' = everything at the top left, the maker's own box with prompt and clock stands at the bottom · 'day' and 'night' = the tile on the table */
 const CLIPS = {
-  C1: { row: 'H.18', layout: 'top', name: ['Physical Intelligence'], role: ['π1 film, 2026'], source: '17 Dec 2026' },
+  C1: { row: 'H.18', layout: 'top', name: ['Physical Intelligence'], role: ['Demo film, 2026'], source: '17 Dec 2026' },
   C3: { row: '2.18', layout: 'night', name: ['Deepak', 'Pathak'], role: ['Co-founder & CEO, Skild AI', '2026'], source: 'AI Engineer World’s Fair 2026' },
   C13: { row: '3.17', layout: 'full', name: ['Rodney Brooks'], role: ['Co-founder, iRobot', 'Co-founder & CTO, Robust.AI, 2026'], source: 'Automated Podcast (A3) · 28 Oct 2026' },
   C5: { row: '6.23', layout: 'day', name: ['Carolina', 'Parada'], role: ['VP & Head of Robotics,', 'Google DeepMind, 2026'], source: 'Automated Podcast (A3) · 17 Sep 2026' },

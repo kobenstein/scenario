@@ -22,7 +22,7 @@ Die Bildliste sagt, **was** zu sehen ist. Aufteilung, Blickwinkel, Tiefe und Vor
 - Gezeichnet wird in Canvas 2D mit dem gemeinsamen Bausatz: aus `scenes/` und `lib/` heraus `import { … } from '../../../../bausatz/index.mjs'`. Keine eigene Engine, kein 3D, kein Code und kein Motiv aus früheren Filmen, auch nicht als Vorlage lesen. Dazu gehört die alte Fassung dieses Films in der Git-Geschichte und unter `/tmp/alt-116/`. `@napi-rs/canvas` nicht selbst installieren.
 - Nur deine Dateien ändern. Fehlt im Bausatz oder in `lib/signs.mjs` etwas, schreibst du es in `lib/<deine Station>.mjs` und meldest es bei der Abgabe. Ist an einem Zeichen selbst etwas falsch, melde es ebenso.
 - **Neue Dinge baust du aus `matter` und `part`** (`lib/matter.mjs`): ein Umriss aus Punkten, ein Stoff, eine Lampe. Dann haben sie dasselbe Licht und dasselbe Korn wie die Roboter und Teller daneben. `lamp` ist immer eine Stelle im Bild, dieselbe für alles in einem Bild.
-- **≈ und π:** Instrument Serif hat beide nicht (leeres Kästchen). Jede Serifenzeile mit ≈ oder π schreibst du mit `label()` statt `type()`, in Inter gehen beide.
+- **≈ und π:** Instrument Serif hat beide nicht (leeres Kästchen). Jede Serifenzeile mit ≈ oder π schreibst du mit `label()` statt `type()`. Inter hat beide auch nicht, `label()` hilft dort nicht: Eine Zeile mit ≈ oder π steht immer in der Serife (Muster `sourceWithSign` in `lib/s4*.mjs`).
 - Code und Kommentare auf Englisch, knapp, wie in `bausatz/`: sprechende Namen, eine Funktion je Ding, Angaben als Kommentar darüber. Keine Reste, keine auskommentierten Versuche.
 - Jedes Bild ist eine reine Funktion von `t`. Kein `Math.random`, kein `Date`. `ctx.globalAlpha` nur multiplizieren.
 - Bilder hängen an Zeilen und gesprochenen Wörtern, nie an Sekunden. In der Bildliste stehen die Wörter in „…“, das Bild dahinter kommt auf dieses Wort. Zeilen mit Marke B sind Beats im laufenden Bild und brauchen kein neues. Zeilen über 5 s haben zwei bis drei Beats.
@@ -123,3 +123,9 @@ Die Bildliste sagt, **was** zu sehen ist. Aufteilung, Blickwinkel, Tiefe und Vor
 - 9.13, 9.14 erklären den gemeinsamen Kopf: einmal gezeigt, überall gekonnt. Die goldene Linie kommt von ihrer Hand.
 - 9.20 läuft dieselbe Verwandlung wie 8.33 rückwärts, mit demselben Code.
 - Ende: harter Schnitt nach 9.21 (Pause 5): du von hinten am Fenster, x = 760, Füße y = 800, 460 hoch, rechts der runde Pfannendeckel bei (1330, 560).
+
+## Stand der Nachbarn und fertige Helfer (28.12.)
+- Fertig gebaut: Hook, Stationen 4 und 5. Wer wissen will, wie ein Shot mit Beats und Ausgang aufgebaut ist, liest `lib/s4-tables.mjs`.
+- Zum Wiederbenutzen: `lib/hook.mjs` (“Never.”, Apfelschale, Schublade von oben, fremde Wohnung, Fernsehzimmer), `lib/s4.mjs` (`pepperMill`, `flight`, `wander`, `platter`, `falling`, `boulder`), `lib/hook-parts.mjs` (`settled` für Übergänge ohne Sprung an den Rändern).
+- **Nach einem harten Schnitt an einer Werbepause** bekommt der erste Shot ein `pre` bis zur Marke `T.MR(n)`, sonst läuft das alte Bild weiter. 6.01: `pre` ab `T.MR(3)`.
+- Jeder Zeile mit einem Bild über 250 ms (1080p) früh nachgehen: ruhende Ebenen einmal malen und einfrieren.
