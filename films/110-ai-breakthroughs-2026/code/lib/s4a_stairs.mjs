@@ -327,7 +327,7 @@ function underground(ctx, cam, t, m, mood) {
       prize(c, cam, t, { mood: early ? 'against' : 'morning', load: loaded, lands: m.proof + 0.06 });
     },
   });
-  if (side > 0) curtain(ctx, cam, t, { mood: 'morning', writing: YEARS(), write: s2(lin(m.hundred, m.years + 0.1, t)), at: { z0: 2.9, z1: 9.3, y: -0.2 } });
+  if (side > 0) curtain(ctx, cam, t, { mood: 'morning', writing: YEARS(), write: s2(lin(m.hundred, m.years + 0.1, t)), at: { z0: -0.7, z1: 4.9, y: -2.75 } }); // under the stairs, where nothing stands in front of it
   const dark = s2(lin(m.best - 0.3, m.step, t));
   if (dark > 0) form(ctx, [[-90, -90], [W + 90, -90], [W + 90, 1200], [-90, 1200]], null, sh(0, 760, 0, -500, '#04051a', 0.8 * dark), sh(W + 90, 0, 500, 0, '#04051a', 0.6 * dark)); // what is under the last step is nothing
   const found = s2(lin(m.found - 0.3, m.found + 0.3, t));

@@ -64,7 +64,7 @@ function why(ctx, cam, t, m, step) {
     if (at !== step) return;
     const share = q - at;
     const height = (n) => (n < 0 ? 0 : -STEP.high * (Math.min(n, 9) + 1));
-    const [x, y, k] = cam.put([1.3 - i * 0.86, mix(height(at), height(at + 1), share) + 0.62 * Math.sin(Math.PI * share), STEP.deep * (at + 0.45 + share)]);
+    const [x, y, k] = cam.put([1.04 - i * 0.74,mix(height(at), height(at + 1), share) + 0.62 * Math.sin(Math.PI * share), STEP.deep * (at + 0.45 + share)]);
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(0.16 * Math.sin(q * Math.PI + i));
