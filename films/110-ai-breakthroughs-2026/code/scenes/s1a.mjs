@@ -21,7 +21,7 @@ import { way } from '../lib/s1a_parts.mjs';
 import { fiveRecords, goldenFoot, rollsUp } from '../lib/s1a_records.mjs';
 
 // ── the seconds of each place, from the words ──
-const silent = (s) => ({ rise: s.w('that an earthquake') });
+const silent = (s) => ({ start: s.a + 0.5, rise: s.w('that an earthquake'), crumble: s.w('without') });
 const played = (s) => ({ start: s.r('1.02'), computer: s.w('computer') + 0.1, records: s.w('records'), five: s.w('five') + 0.35, weeks: s.w('weeks'), three: s.w('three'), quiet: s.w('quietly'), strange: s.w('strangely'), end: s.b + 0.6 });
 const opens = (s) => ({ open: s.w('announce') - 0.62 });
 const listening = (s) => ({ start: s.a - 0.5, california: s.w('california'), back: s.w('now there') - 0.2, listen: s.w('listen'), end: s.b - 0.42 });
@@ -32,7 +32,7 @@ const leaning = (s) => ({ start: s.a, runs: s.a - 2, pull: s.w('thing') + 0.32, 
 const oneClick = (s) => ({ a: s.w('vowels'), i: s.w('in there') });
 const torn = (s) => ({ split: s.w('split'), ninety: s.w('ninety'), million: s.w('million'), years: s.w('years'), ago: s.w('ago') });
 const sings = (s) => ({ start: s.a, good: s.w('good'), morning: s.w('morning') });
-const empty = (s) => ({ start: s.a - 0.1, pops: [s.w('we don'), s.w('know'), s.w('yet') - 0.05, s.w('yet') + 0.3, s.w('don') + 0.1] });
+const empty = (s) => ({ start: s.a - 0.1, pops: [s.w('we don') + 0.04, s.w('know') + 0.02, s.w('know') + 0.24, s.w('yet') + 0.04, s.w('we don') + 0.22] });
 const copying = (s) => ({ start: s.a, first: s.w('programs') - 0.42, step: 0.285, rise: s.w('repeat') + 0.35, vowel: s.w('vowels'), shut: s.w('weren') + 0.05 });
 const reading = (s) => ({ start: s.a, news: s.w('news') });
 const scarred = (s) => ({ start: s.a, slowly: s.w('slowly'), scars: s.w('scars'), flight: s.w('flight'), much: s.w('too much') });
@@ -85,7 +85,7 @@ export default (T) => [
   {
     id: '1.09',
     draw: (ctx, t, s) => clicksWall(ctx, t, leaning(s)),
-    out: () => way(0.5, 0.5, (ctx, u, how) => patchToCard(ctx, u, how, clipWater)),
+    out: () => way(0.5, 0.5, (ctx, u, how) => patchToCard(ctx, u, how, clipWater, leaning(how.s)), 0.05),
   },
   {
     id: '1.11',

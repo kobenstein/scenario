@@ -96,53 +96,90 @@ function house(c, x, y, h, { side = -1, wall = '#3d3767', lamp = '#d8c4d0', roof
 
 /** An empty speech bubble made of nothing but dust: dense at its rim, nearly nothing inside. Its tail ends in the joint */
 const BUBBLE = { w: 760, h: 420, tail: [120, 412], middle: [400, 180] };
-const bubble = () => pixels('1a dust bubble', BUBBLE.w, BUBBLE.h, (x, y, noise) => {
+const CRUMBS = 16; // steps in which it crumbles, from its upper right to its tail
+const bubble = (gone) => pixels(`1a dust bubble ${gone}`, BUBBLE.w, BUBBLE.h, (x, y, noise) => {
   const wobble = 9 * Math.sin(x * 0.021 + y * 0.013) + 6 * Math.sin(y * 0.043 - x * 0.017);
   const oval = (1 - (Math.abs((x - 400) / 322) ** 2.5 + Math.abs((y - 180) / 150) ** 2.5) ** 0.4) * 160 + wobble * 0.5;
   const down = lin(270, 412, y);
   const tail = y > 262 ? mix(62, 2, down) - Math.abs(x - mix(228, 120, down ** 0.8)) : -99;
   const inside = Math.max(oval, tail);
   const density = inside < -16 ? 0 : 0.05 + 0.96 * Math.exp(-((Math.max(0, inside - 4) / 17) ** 1.1)) * lin(-16, 4, inside) + 0.16 * lin(-6, 10, inside);
-  const dots = clamp(0.5 + (density - (noise * 1.06 + 0.5)) * 3.2);
+  const left = lin(1.25, 0, (gone / CRUMBS) * 2.1 - 0.75 * (1 - (x / BUBBLE.w) * 0.6 - 0.4 * (1 - y / BUBBLE.h)));
+  const dots = clamp(0.5 + (density * left - (noise * 1.06 + 0.5)) * 3.2);
   const light = lin(620, 60, x + y * 0.7);
   return dots < 0.02 ? null : [mix(150, 246, light), mix(128, 222, light), mix(158, 205, light), dots * 0.92];
 });
 
-/** t in seconds, when = { rise: second at which the bubble leaves the joint } */
-export function closedLips(ctx, t, { rise }) {
-  ctx.drawImage(sky(), -60, -20);
+/** How far the plates have crept past each other, in px: the upper one to the left, the lower one to the right. They start slowly and never stop */
+const crept = (t, from) => { const s = Math.max(0, t - from); return 17 * (s < 0.8 ? (s * s) / 1.6 : s - 0.4); };
+/** One of the two plates, `d` px away from where it was painted. side −1 = above the joint, 1 = below it */
+function creepingPlate(ctx, side, d) {
+  ctx.save();
+  ctx.beginPath();
+  trace(ctx, [...Array.from({ length: 101 }, (_, k) => [-40 + k * 20, lip(-40 + k * 20 - side * d) + (side < 0 ? 0 : -13)]), [W + 60, side * 2000], [-60, side * 2000]]);
+  ctx.clip();
+  ctx.drawImage(cutEarth(), -60 + side * d, TURF - 30);
+  ctx.restore();
+}
+/** You on the meadow, in the units of your body: one hand at your ear, the longer it stays quiet the deeper you bend to the ground */
+function listener(ctx, t, [x, y], h, bend) {
+  const k = h / 1000;
+  const [lean, sink] = [mix(-14, -74, bend), 88 * bend];
+  personF(ctx, x, y, h, { ...WHO.you, t, sit: 0.41 * bend, turn: mix(-0.35, -0.7, bend), nod: mix(-0.5, -1, bend), lean, arms: 'none', l: 1, r: 0.1 });
+  withUnit(k, () => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(k, k);
+    ctx.translate(lean + 14, sink);
+    arm(ctx, WHO.you.look, [98, -768], [mix(116, 150, bend), mix(-470, -500, bend)], { bend: -1, rim: -1 });
+    arm(ctx, WHO.you.look, [-112, -768], [-78, -902], { bend: -1, rim: -1, turn: -1.2 });
+    ctx.restore();
+  });
+}
+
+/** t in seconds, when = { start: the plates begin to creep, rise: second at which the bubble leaves the joint, crumble: it falls to dust again } */
+export function closedLips(ctx, t, { start, rise, crumble }) {
+  const d = crept(t, start);
+  ctx.save(); // sky, meadow, house and you ride on the upper plate
+  ctx.translate(-d, 0);
+  ctx.drawImage(sky(), -60 + 0.7 * d, -20);
   halo(ctx, ...MOON, 250, '#e9c9b8', 0.6);
   form(ctx, circlePts(...MOON, 33, 60), '#fff1dc', orb(MOON[0] + 16, MOON[1] + 14, 26, '#d5b2b6', 0.5));
   for (const [i, x, y, long] of [[0, 640, 72, 300], [1, 1130, 50, 420], [2, 1720, 82, 330]]) form(ctx, limb([[x + 7 * t, y], [x + long * 0.5 + 7 * t, y - 6], [x + long + 7 * t, y + 3]], [2, 7 + i, 2], 20), rgba('#8a77ad', 0.5));
   ctx.drawImage(meadow(), -60, 110);
   // long shadows of the house and of you, away from the moon
-  const [house1, foot] = [[1420, 186], [1096, 206]];
-  form(ctx, [[1372, 187], [1468, 187], [1800, 199], [1930, 206], [1790, 208], [1690, 205]], '#12122f', sh(1920, 0, 1500, 0, '#1b1c40', 0.7));
-  castShadow(ctx, S1, S1.x + (foot[0] - 960) / S1.k(0), 0, { light: [-9, 2.4, 0], tip: [1378, 211], a: 0.85, fig: (q) => personF(q, 0, 0, 1000, { t, look: flatLook('#12122f') }), col: '#12122f' });
-  house(ctx, ...house1, 128);
-  personF(ctx, ...foot, 88, { ...WHO.you, t, back: 0, turn: -0.35, nod: -0.5, lean: -14, arms: 'none', l: 1, r: 0.1 });
-  withUnit(0.088, () => { // one hand at your ear
-    ctx.save();
-    ctx.translate(...foot);
-    ctx.scale(0.088, 0.088);
-    arm(ctx, WHO.you.look, [98, -768], [116, -470], { bend: -1, rim: -1 });
-    arm(ctx, WHO.you.look, [-112, -768], [-78, -902], { bend: -1, rim: -1, turn: -1.2 });
-    ctx.restore();
-  });
-  ctx.drawImage(cutEarth(), -60, TURF - 30);
+  const [house1, foot] = [[1452, 187], [1096, 207]];
+  form(ctx, [[1392, 188], [1512, 188], [1850, 200], [2010, 208], [1850, 210], [1740, 206]], '#12122f', sh(1990, 0, 1560, 0, '#1b1c40', 0.7));
+  castShadow(ctx, S1, S1.x + (foot[0] - 960) / S1.k(0), 0, { light: [-9, 2.4, 0], tip: [1392, 212], a: 0.85, fig: (q) => personF(q, 0, 0, 1000, { t, look: flatLook('#12122f') }), col: '#12122f' });
+  for (let i = 0; i < 7; i++) { // smoke from the chimney: up there it is an evening like any other
+    const age = (((t * 0.16 + i / 7) % 1) + 1) % 1;
+    halo(ctx, house1[0] + 34 + 150 * age + 8 * Math.sin(t + i * 2), 30 - 46 * age, 15 + 44 * age, '#a99ac4', Math.round(0.4 * Math.sin(Math.PI * age ** 0.7) * 40) / 40, { grain: 0.5 });
+  }
+  house(ctx, ...house1, 158);
+  halo(ctx, house1[0] + 39, house1[1] - 46, 60, '#ffc070', 0.6);
+  form(ctx, box(house1[0] + 26, house1[1] - 64, 26, 31), '#ffd793', sh(house1[0] + 56, 0, house1[0] + 34, 0, '#e08a4a', 0.6));
+  listener(ctx, t, foot, 122, s2(lin(rise - 0.1, crumble + 0.3, t)));
+  ctx.restore();
 
-  // the bubble: it swells out of the joint, stands, and there is nothing in it
+  // the joint: the two plates creep past each other without a sound, only grains trickle out between them
+  creepingPlate(ctx, 1, d);
+  creepingPlate(ctx, -1, d);
+  dust(ctx, t, { seed: 14, count: 150, from: [40, 556, 1840, 20], fly: [46, 210], life: 1.6, sway: 14, size: [1.5, 5], colour: '#e6cbbd', on: (born) => 0.9 * lin(start + 0.2, start + 1.2, born) });
+
+  // the bubble: it swells out of the joint, stands, and there is nothing in it. Then it falls back to the dust it was made of
+  const [gone, step] = [CRUMBS * 0.62 * s2(lin(crumble, crumble + 1.5, t)), CRUMBS];
   const up = at(t, rise, 0.75, (u) => s2(clamp(u)) * 0.35 + xo(u) * 0.65);
+  dust(ctx, t, { seed: 15, count: 170, from: [520, 230, 620, 230], fly: [30, 300], life: 1.3, sway: 22, size: [1.5, 5.5], colour: '#e2cbd0', on: (born) => 0.95 * lin(crumble - 0.1, crumble + 0.4, born) });
   if (up > 0.02) {
-    const [tipX, tipY] = [500, lip(500) - 6];
-    halo(ctx, 780, 330, 430 * up, '#c5a8b4', 0.2, { grain: 0.5 });
+    const [tipX, tipY] = [500 - d, lip(500) - 6];
+    halo(ctx, 780 - d, 330, 430 * up, '#c5a8b4', 0.2, { grain: 0.5 });
     ctx.save();
     ctx.globalAlpha *= clamp(up * 3);
     ctx.translate(tipX, tipY);
-    ctx.rotate(0.012 * Math.sin(t * 1.3));
-    const grow = up * (1 + 0.012 * Math.sin(t * 1.7));
-    ctx.scale(grow, up * (1 - 0.012 * Math.sin(t * 1.7)));
-    ctx.drawImage(bubble(), -BUBBLE.tail[0], -BUBBLE.tail[1]);
+    ctx.rotate(0.03 * Math.sin(t * 1.9));
+    ctx.scale(up * (1 + 0.03 * Math.sin(t * 2.6)), up * (1 - 0.03 * Math.sin(t * 2.6)));
+    const level = Math.min(step - 1, Math.floor(gone));
+    ctx.drawImage(bubble(level), -BUBBLE.tail[0], -BUBBLE.tail[1]);
     ctx.restore();
   }
   dust(ctx, t, { seed: 4, count: 80, from: [420, 545, 150, 10], fly: [240, -260], life: 1.7, sway: 60, size: [1.5, 5], colour: '#d9c0bd', on: (born) => at(born, rise - 0.3, 0.4) * (0.35 + 0.65 * (1 - lin(rise + 0.4, rise + 1.2, born))) });

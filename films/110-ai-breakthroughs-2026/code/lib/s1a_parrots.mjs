@@ -15,15 +15,27 @@ const BIRDS = [[196, 356, 0], [470, 312, 1], [716, 276, 2], [936, 246, 3], [1132
 const FEATHERS = [['#2e8b57', '#c9f29a', '#123f45', '#3b6fd0'], ['#2f6fd0', '#a9e4ff', '#1a2764', '#38b29a'], ['#1d9a9a', '#c6ffe0', '#0f3f58', '#7a4fc0'], ['#7a50c4', '#f0c4ff', '#33205f', '#2f9f8f'], ['#c9cfe6', '#ffffff', '#6d6aa0', '#7a86d6']];
 
 /** A parrot on its feet at 0, 0, 1000 units high with its tail below, looking to the right. jaw 0..1 = beak open, look = how far the head is tipped back */
-export function parrot(c, colour, { jaw = 0, look = 0, t = 0, puff = 0 } = {}) {
+export function parrot(c, colour, { jaw = 0, look = 0, t = 0, puff = 0, fly = 0, beat = 0 } = {}) {
   const [coat, light, dark, wing] = FEATHERS[colour];
   const rim = (x0, x1, a = 0.85) => sh(x0, -500, x1, -440, '#ffd49a', a);
+  const spread = (side, colours, a) => { // a wing out to one side, seen from the front: fly = how far it is out, beat −1..1 = its stroke
+    c.save();
+    c.translate(side > 0 ? 60 : -90, -560);
+    c.scale(side * Math.max(0.02, fly), 1);
+    c.rotate(-0.25 - 0.75 * beat);
+    form(c, (q) => blob(q, [[-20, -50], [180, -130], [420, -120], [640, -30, 1], [500, 40], [560, 110, 1], [380, 110], [400, 190, 1], [220, 160], [40, 130]]), colours, sh(300, 260, 220, 20, dark, 0.7), sh(300, -190, 260, 0, light, a));
+    c.restore();
+  };
+  if (fly > 0) spread(1, wing, 0.6);
   form(c, (q) => blob(q, [[-130, -260], [-60, -150], [-130, 40], [-196, 150, 1], [-216, 20], [-220, -120]]), wing, sh(-240, 100, -130, 100, dark, 0.7));
   form(c, (q) => blob(q, [[-96, -260], [-20, -170], [-80, 20], [-136, 108, 1], [-160, 0], [-170, -160]]), coat, sh(-200, 60, -100, 20, dark, 0.65));
   for (const x of [-26, 66]) form(c, limb([[x, -60], [x + 10, -6], [x + 44, 6]], [22, 20, 13], 14), '#5b4a66', rim(x + 70, x));
   form(c, (q) => blob(q, [[-60, -700], [80, -706], [180, -560], [206 + puff * 20, -380], [150, -180], [40, -70], [-90, -120], [-176, -300], [-160, -540]]), coat, sh(-240, -200, 20, -340, dark, 0.8), rim(270, 90), sh(120, -40, 60, -220, light, 0.35));
-  form(c, (q) => blob(q, [[-90, -600], [30, -540], [60, -380], [10, -210], [-110, -40, 1], [-190, -220], [-190, -460]]), wing, sh(-220, -100, -40, -300, dark, 0.7), sh(110, -600, -10, -460, light, 0.55));
-  for (const [x, y] of [[-30, -300], [-76, -210], [-116, -130]]) form(c, limb([[x - 70, y - 60], [x - 20, y - 20], [x + 34, y - 30]], [3, 10, 3], 14), rgba(light, 0.4));
+  if (fly < 0.35) {
+    form(c, (q) => blob(q, [[-90, -600], [30, -540], [60, -380], [10, -210], [-110, -40, 1], [-190, -220], [-190, -460]]), wing, sh(-220, -100, -40, -300, dark, 0.7), sh(110, -600, -10, -460, light, 0.55));
+    for (const [x, y] of [[-30, -300], [-76, -210], [-116, -130]]) form(c, limb([[x - 70, y - 60], [x - 20, y - 20], [x + 34, y - 30]], [3, 10, 3], 14), rgba(light, 0.4));
+  }
+  if (fly > 0) spread(-1, wing, 0.75);
   c.save();
   c.translate(30, -690);
   c.rotate(-0.55 * look);
@@ -99,11 +111,23 @@ export function wire(ctx, t = 0) {
   halo(ctx, 100 + ((t * 700) % 2200), 860 - ((t * 700) % 2200) * 0.2, 150, '#8fe4ff', 0.22);
   ctx.restore();
 }
-/** when = { start, first: the first one speaks, step, rise: the whale, vowel, shut } */
-export function row(ctx, t, when, { bubbles = true } = {}) {
+/** when = { start, first: the first one speaks, step, rise: the whale, vowel, shut } · here(i) 0..1 = how far bird i has come down to its place, it flies in from above on the right */
+export function row(ctx, t, when, { bubbles = true, here = () => 1 } = {}) {
   const up = s2(lin(when.shut + 0.05, when.shut + 0.5, t));
   BIRDS.toReversed().forEach(([x, h, colour], k) => {
     const i = 8 - k;
+    const landed = here(i);
+    if (landed <= 0) return;
+    if (landed < 1) {
+      const { y, r } = cableAt(x);
+      const v = 1 - (1 - landed) ** 2;
+      ctx.save();
+      ctx.translate(x + 620 * (1 - v) ** 1.2, y - r * 0.94 - 780 * (1 - v) - 26 * Math.sin(Math.PI * v));
+      ctx.rotate(-0.3 * Math.sin(Math.PI * Math.min(1, landed * 1.1)));
+      scaled(ctx, 0, 0, h / 1060, (c) => parrot(c, colour, { t, fly: 1 - s2(lin(0.8, 1, landed)), beat: Math.sin(t * 34 + i * 1.3) }));
+      ctx.restore();
+      return;
+    }
     const { y, slope, r } = cableAt(x);
     const born = when.first + when.step * i;
     const talk = t > born && t < when.shut ? (0.45 + 0.55 * Math.abs(Math.sin((t - born) * 13 + i))) * (t < born + 0.62 || i % 3 === Math.floor(t * 5) % 3 ? 1 : 0.35) : 0;
@@ -175,13 +199,7 @@ export function surfaceToCable(ctx, u, { before, after, t }, when) {
     ctx.drawImage(picture, (i / count) * picture.width, 0, picture.width / count, picture.height, x, mid - high / 2, W / count + 1, high);
   }
   ctx.restore();
-  // the birds land, one after the other
-  const land = lin(0.45, 1, u);
-  if (land > 0) {
-    ctx.save();
-    ctx.translate(0, -960 * (1 - q4(land)));
-    row(ctx, t, when, { bubbles: false });
-    ctx.restore();
-  }
-  ctx.drawImage(twig(), 1590 + osc(t, 7), 820 + 400 * (1 - q4(land)), 420, 420);
+  // the birds fly in and land, one after the other, the nearest first
+  row(ctx, t, when, { bubbles: false, here: (i) => lin(0.3 + 0.034 * i, 0.58 + 0.034 * i, u) });
+  ctx.drawImage(twig(), 1590 + osc(t, 7), 820 + 400 * (1 - q4(lin(0.45, 0.88, u))), 420, 420);
 }

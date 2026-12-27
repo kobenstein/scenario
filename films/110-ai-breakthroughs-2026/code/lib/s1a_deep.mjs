@@ -87,10 +87,11 @@ export function sleepers(ctx, t, { start, words }, { bg = true, dy = 0, clicks =
   ctx.save();
   ctx.translate(0, dy);
   halo(ctx, 1080, -120, 1000, '#5fb7e0', 0.42, { grain: 0 });
-  rays(ctx, t, 0.8 * lin(700, 60, dy), { low: 1080, lean: 60, count: 11, seed: 8 });
+  rays(ctx, t, 0.8 * lin(700, 60, dy), { from: -60 - Math.max(0, dy), low: 1080, lean: 60, count: 11, seed: 8 }); // however far we have sunk, they come in at the upper edge
   for (const [x, y, long, tone, phase] of SLEEPERS) {
     const near = long / 900;
-    const [px, py, turn] = [x + osc(t, 9 * near, phase), y + 10 * near * Math.sin(t * 0.7 + phase), Math.PI / 2 + 0.03 * Math.sin(t * 0.45 + phase)];
+    const loose = tone === 'sea' ? 1 : 1.9; // the one that clicks keeps its mouth where the clicks leave it
+    const [px, py, turn] = [x + osc(t, 9 * near * loose, phase), y + 10 * near * loose * Math.sin(t * 0.9 + phase), Math.PI / 2 + 0.03 * loose * Math.sin(t * 0.6 + phase)];
     // what stands in the light throws a lane of darkness into the depth
     form(ctx, [[px - long * 0.1, py - long * 0.2], [px + long * 0.13, py - long * 0.2], [px + long * 0.3, H + 80 - dy], [px - long * 0.16, H + 80 - dy]], null, sh(px, py - long * 0.1, px + long * 0.05, py + long * 1.1, '#050b2a', 0.6, 1.2));
     whale(ctx, px, py, long, { turn: near > 1.5 ? -turn : turn, flip: near > 1.5, t: t + phase, swim: 0.25, beat: 0.8, sun: [0.12, -1], tone, lit: 1 });
@@ -127,10 +128,15 @@ export const CARD = { x: 980, y: 250, w: 760, h: 430 };
 export function clipWater(ctx, t, glow = 1) {
   water(ctx, 1500);
   halo(ctx, 420, -160, 900, '#3f7fd0', 0.4, { grain: 0 });
-  rays(ctx, t, 0.5, { low: 900, lean: 90, count: 7, seed: 3, colour: '#6fb4e6' });
+  rays(ctx, t * 2.4, 0.5, { low: 900, lean: 90, count: 7, seed: 3, colour: '#6fb4e6' });
   const go = t - 106;
-  whale(ctx, 1520 - 26 * go, 880 + 8 * Math.sin(t * 0.6), 620, { t: t + 2, tone: 'deep', sun: [-0.1, -1], lit: 0.8, turn: 0.05 });
-  whale(ctx, 640 - 17 * go, 372 + 12 * Math.sin(t * 0.5), 1060, { t, tone: 'deep', sun: [0.7, -0.5], lit: 0.9, turn: -0.03 });
+  whale(ctx, 1620 - 78 * go, 880 + 16 * Math.sin(t * 0.9), 620, { t: t + 2, tone: 'deep', sun: [-0.1, -1], lit: 0.8, turn: 0.05 + 0.02 * Math.cos(t * 0.9), beat: 2 });
+  whale(ctx, 680 - 46 * go, 392 + 20 * Math.sin(t * 0.8), 1060, { t, tone: 'deep', sun: [0.7, -0.5], lit: 0.9, turn: -0.03 + 0.02 * Math.cos(t * 0.8), beat: 1.8 });
+  // air that got away from the big one climbs past it
+  for (let i = 0; i < 9; i++) {
+    const age = (((go * 0.36 + i * 0.37) % 1) + 1) % 1;
+    airBubble(ctx, 150 + 62 * i + 16 * Math.sin(go * 2.6 + i * 2) - 34 * go, 760 - 760 * age, mix(5, 15, (i * 0.31) % 1) * mix(0.7, 1.3, age), { a: 0.8 * Math.sin(Math.PI * age), wobble: 1, t: t + i });
+  }
   halo(ctx, CARD.x + CARD.w / 2, CARD.y + CARD.h / 2, 760, '#7fb6e8', 0.36 * glow, { flat: 0.7 });
   specks(ctx, t, 0.5);
 }
@@ -140,7 +146,7 @@ export function stageC1(ctx, t, tile) {
   form(ctx, (c) => c.roundRect(CARD.x + 10, CARD.y + 18, CARD.w + 12, CARD.h + 12, 10), 'rgba(3,8,32,0.55)');
   form(ctx, (c) => c.roundRect(CARD.x - 12, CARD.y - 12, CARD.w + 24, CARD.h + 24, 10), '#e9dfc8', sh(0, CARD.y + CARD.h + 14, 0, CARD.y + 200, '#9a8f9c', 0.6));
   if (tile) ctx.drawImage(tile, CARD.x, CARD.y, CARD.w, CARD.h);
-  ctx.drawImage(kelp(1), 1450 + osc(t, 10, 2), 610, 620, 900);
+  ctx.drawImage(kelp(1), 1450 + 20 * Math.sin(t * 1.3), 610, 620, 900);
 }
 
 // ── 1.11 · one click, close up ──
@@ -276,21 +282,28 @@ const TOWERS = [
   { tail: [1560, 90], nose: [1290, 176], wide: [46, 34], hue: 0.34 }, { tail: [760, 60], nose: [930, 180], wide: [56, 36], hue: 0.3 }, { tail: [1650, 700], nose: [1270, 400], wide: [108, 58], hue: 0.14 },
   { tail: [1010, 900], nose: [1050, 470], wide: [122, 62], hue: 0.1 }, { tail: [150, 830], nose: [760, 330], wide: [236, 86], hue: 0 },
 ];
-/** Speech bubbles: from which whale, where they stand, how large */
+/** They climb towards the light, stroke by stroke: how far the fluke swings and how far the body has come */
+function swims(t, i, start) {
+  const { tail, nose, wide } = TOWERS[i];
+  const [beat, long] = [t * 2.1 + i * 1.7, Math.hypot(nose[0] - tail[0], nose[1] - tail[1])];
+  const way = long * (0.024 * (t - start - 1.4) + 0.007 * Math.sin(beat * 2));
+  return { sway: wide[0] * 0.34 * Math.sin(beat), shift: [(way * (nose[0] - tail[0])) / long, (way * (nose[1] - tail[1])) / long] };
+}
+/** Speech bubbles: from which whale, where they stand, how large. The largest stays the longest */
 const SPEECH = [[3, [1130, 350], 74], [2, [1400, 250], 92], [1, [820, 200], 66], [4, [560, 200], 128], [0, [1240, 110], 50]];
 /** when = { pops: seconds at which one after the other bursts } */
 export function fromBelow(ctx, t, { start, pops }, { bubbles = true } = {}) {
   ctx.drawImage(surface(), -60 + osc(t, 8), -40 + osc(t, 6, 2));
   // the light breaks into beams that wander
   for (let i = 0; i < 11; i++) {
-    const a = i * 0.571 + 0.05 * Math.sin(t * 0.7 + i) + 0.03 * t;
+    const a = i * 0.571 + 0.07 * Math.sin(t * 1.3 + i) + 0.07 * (t - 123);
     const [c, s] = [Math.cos(a), Math.sin(a)];
     const wide = 0.045 + 0.02 * Math.sin(t * 0.9 + i * 2);
     shaft(ctx, [LIGHT, [LIGHT[0] + 1700 * Math.cos(a - wide), LIGHT[1] + 1700 * Math.sin(a - wide)], [LIGHT[0] + 1700 * Math.cos(a + wide), LIGHT[1] + 1700 * Math.sin(a + wide)]], [LIGHT[0] + 90 * c, LIGHT[1] + 90 * s], [LIGHT[0] + 1000 * c, LIGHT[1] + 1000 * s], '#c9f7dc', 0.3 + 0.1 * Math.round(3 * Math.sin(t * 0.8 + i)) / 3);
   }
   TOWERS.forEach(({ tail, nose, wide, hue }, i) => {
-    const sway = wide[0] * 0.16 * Math.sin(t * 0.8 + i * 1.7);
-    whaleBelow(ctx, [tail[0] + osc(t, 8, i), tail[1] + osc(t, 6, i + 3)], [nose[0] + osc(t, 4, i), nose[1]], wide, { colour: mixHex('#052341', '#2b8f9c', hue), rim: '#a4f2dd', sway });
+    const { sway, shift } = swims(t, i, start);
+    whaleBelow(ctx, [tail[0] + shift[0] + osc(t, 8, i), tail[1] + shift[1] + osc(t, 6, i + 3)], [nose[0] + shift[0] * 0.8 + osc(t, 4, i), nose[1] + shift[1] * 0.8], wide, { colour: mixHex('#052341', '#2b8f9c', hue), rim: '#a4f2dd', sway });
   });
   if (bubbles) {
     SPEECH.forEach(([who, spot, r], i) => {

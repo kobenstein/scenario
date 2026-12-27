@@ -1,6 +1,6 @@
 // Row 1.09: six researchers lean on the word CLICKS as if it were a wall. The line pulls it away from behind them, and what is left is a bright rectangle.
 import {
-  art, clamp, form, H, halo, limb, lin, mix, osc, personS, prng, q4, rgba, ring, s2, scaled, sh, soft, stage, trace, type, W, widthOf, xi,
+  art, clamp, form, H, halo, limb, lin, mix, osc, personS, prng, q4, rgba, s2, scaled, sh, soft, stage, trace, type, W, widthOf, xi,
 } from '../../../../bausatz/index.mjs';
 import { flatLook } from '../../../../bausatz/person-parts.mjs';
 import { CARD } from './s1a_deep.mjs';
@@ -65,12 +65,12 @@ const near = () => soft('1a street lamp', 520, H + 60, (c) => {
 }, 8);
 
 /** when = { start, runs: the line arrives, pull, fall } */
-export function clicksWall(ctx, t, when, { word = true } = {}) {
+export function clicksWall(ctx, t, when, { rect = PATCH } = {}) {
   ctx.drawImage(wall(), -100, -60);
   const gone = xi(lin(when.pull, when.pull + 0.5, t));
   // the clean rectangle, it was there all the time
   const seen = lin(0.02, 0.5, gone);
-  if (seen > 0 && word) patch(ctx, PATCH, seen);
+  if (seen > 0) patch(ctx, rect, seen);
   const all = letters(ctx);
   if (gone < 1) {
     all.forEach(({ letter, x }, i) => {
@@ -101,25 +101,28 @@ export function clicksWall(ctx, t, when, { word = true } = {}) {
     lit(ctx, [-60, BASE + 16], [mix(-60, W + 60, run), BASE + 16], { reach: 130, strength: 0.55 * (1 - clamp(gone)), behind: 0 });
     line(ctx, cloth, { t, w: 6, to: run, from: gone });
   }
-  // the six: they rest, they hang in the air, they drop
+  // the six: they rest, the wall leaves, they tread the air like people who have not looked down yet, and tip over slowly. The water of the next picture is there before the pavement
   SIX.forEach(([x, h, who, side, tilt], i) => {
-    const hang = lin(when.pull + 0.1, when.pull + 0.3, t);
-    const drop = c3(lin(when.fall + 0.045 * i, when.fall + 0.3 + 0.045 * i, t));
-    const turn = side * (tilt + 0.05 * hang + 0.012 * hang * Math.sin(t * 17 + i) + (1.5 - tilt) * drop) - side * 0.07 * ring(t - when.fall - 0.3 - 0.045 * i, 3.2, 7) * (drop >= 1 ? 1 : 0);
+    const own = when.pull + 0.06 + 0.035 * ((i * 4) % 6); // each notices at a moment of its own
+    const hang = lin(own, own + 0.24, t);
+    const drop = clamp((t - when.fall - 0.04 * ((i * 5) % 6)) / 0.85) ** 1.7;
+    const turn = side * (tilt + 0.16 * s2(hang) + 0.07 * hang * Math.sin(t * 8.2 + i * 1.9) + drop);
     const { look, hair } = crowd(who);
-    const pose = { t: t + i, flip: side > 0, l: side > 0 ? 0.2 : 1, r: side > 0 ? 1 : 0.2, arms: hang > 0.3 ? 'open' : 'down', act: hang, nod: 0.25 - 0.6 * hang, turn: 0.6 - 0.6 * hang, hair, sit: 0.12 * drop };
-    const lift = 26 * Math.sin(Math.PI * clamp(hang)) * (1 - drop);
-    ctx.save(); // shadow to the right and towards us
-    ctx.globalAlpha *= 0.42;
-    ctx.transform(1, 0, -1.25, -0.36, x + 6, BASE + 74);
+    const pose = { t: t + i, flip: side > 0, l: side > 0 ? 0.2 : 1, r: side > 0 ? 1 : 0.2, arms: hang > 0 ? 'open' : 'down', act: hang * (0.5 + 0.5 * Math.sin(t * 11 + i * 2.3)), nod: 0.25 - 0.75 * hang, turn: 0.6 - 0.6 * hang, hair, ph: hang * (t - own) * 1.9 + i * 0.17, amp: 0.62 * hang };
+    // from the pull on they turn around the hip, no longer around the feet: the feet slide out in front
+    const [free, resting] = [s2(hang), side * tilt];
+    const slide = [free * 0.5 * h * (Math.sin(resting) - Math.sin(turn)), free * 0.5 * h * (Math.cos(turn) - Math.cos(resting))];
+    const lift = 58 * q4(hang) + 7 * hang * Math.sin(t * 6 + i) - 40 * drop;
+    ctx.save(); // shadow to the right and towards us, paler and further off once they float
+    ctx.globalAlpha *= mix(0.42, 0.3, hang);
+    ctx.transform(1, 0, -1.25, -0.36, x + 6 + slide[0] + 0.9 * lift, BASE + 74);
     scaled(ctx, 0, 0, 1, (c) => personS(c, 0, 0, h, { ...pose, look: flatLook('#2c1636') }), -turn * 0.8);
     ctx.restore();
-    scaled(ctx, x, BASE + 74 - lift - 22 * drop, 1, (c) => personS(c, 0, 0, h, { ...pose, look }), turn);
+    scaled(ctx, x + slide[0], BASE + 74 - lift + slide[1], 1, (c) => personS(c, 0, 0, h, { ...pose, look }), turn);
   });
-  if (t > when.pull) dust(ctx, t, { seed: 9, count: 60, from: [120, BASE - 20, 1700, 60], fly: [150, -90], life: 1.3, size: [3, 11], colour: '#f2b48a', a: 0.7, on: (born) => (born > when.pull && born < when.pull + 0.5 ? 1 : 0) + (born > when.fall + 0.25 && born < when.fall + 0.6 ? 1 : 0) });
+  if (t > when.pull) dust(ctx, t, { seed: 9, count: 60, from: [120, BASE - 20, 1700, 60], fly: [190, -120], life: 1.3, size: [3, 11], colour: '#f2b48a', a: 0.7, on: (born) => (born > when.pull && born < when.pull + 0.5 ? 1 : 0) });
   ctx.drawImage(near(), 1560 + osc(t, 5), -20, 520, H + 60);
 }
-const c3 = (u) => clamp(u) ** 2.2;
 /** The rectangle that was hidden: fresh, bright plaster */
 function patch(ctx, { x, y, w, h }, a = 1) {
   ctx.save();
@@ -130,27 +133,24 @@ function patch(ctx, { x, y, w, h }, a = 1) {
   ctx.restore();
 }
 
-/** 1.09 ⇒ 1.10: the rectangle draws together into the frame of the interview, and deep water rises around it */
-export function patchToCard(ctx, u, { before, after, t }, water) {
+/** 1.09 ⇒ 1.10: the rectangle draws together into the frame of the interview, and deep water rises over it and takes the six along in the middle of their fall */
+export function patchToCard(ctx, u, { before, after, t }, water, when) {
   if (u <= 0) { before(ctx); return; }
   if (u >= 1) { after(ctx); return; }
-  before(ctx);
-  const v = q4(u);
-  const edge = mix(H + 90, -120, q4(lin(0, 0.95, u)));
+  const goal = { x: CARD.x - 12, y: CARD.y - 12, w: CARD.w + 24, h: CARD.h + 24 };
+  const v = s2(q4(u));
+  const now = Object.fromEntries(Object.entries(goal).map(([k, value]) => [k, mix(PATCH[k], value, v)]));
+  clicksWall(ctx, t, when, { rect: now });
+  const edge = mix(H + 60, -120, s2(lin(0, 0.95, u)));
+  const shore = Array.from({ length: 41 }, (_, i) => [-60 + i * 51, edge + 30 * Math.sin(i * 0.55 + t * 5) + 14 * Math.sin(i * 1.4 - t * 7)]);
   ctx.save();
   ctx.beginPath();
-  const shore = Array.from({ length: 41 }, (_, i) => [-60 + i * 51, edge + 30 * Math.sin(i * 0.55 + t * 5) + 14 * Math.sin(i * 1.4 - t * 7)]);
   trace(ctx, [...shore, [W + 60, H + 60], [-60, H + 60]]);
   ctx.clip();
   water(ctx, t);
-  ctx.restore();
-  form(ctx, limb(shore, [5, 11, 5], 60), rgba('#dff6ff', 0.8));
-  const goal = { x: CARD.x - 12, y: CARD.y - 12, w: CARD.w + 24, h: CARD.h + 24 };
-  const now = Object.fromEntries(Object.entries(goal).map(([k, value]) => [k, mix(PATCH[k], value, s2(v))]));
   patch(ctx, now);
-  const open = s2(lin(0.5, 1, u)); // the interview shines through it
+  const open = s2(lin(0.45, 0.8, u)); // under water the interview shines through it
   if (open > 0) {
-    ctx.save();
     ctx.beginPath();
     ctx.rect(now.x, now.y, now.w, now.h);
     ctx.clip();
@@ -159,8 +159,9 @@ export function patchToCard(ctx, u, { before, after, t }, water) {
     ctx.scale(now.w / goal.w, now.h / goal.h);
     ctx.translate(-goal.x, -goal.y);
     after(ctx);
-    ctx.restore();
   }
+  ctx.restore();
+  form(ctx, limb(shore, [5, 11, 5], 60), rgba('#dff6ff', 0.8));
 }
 /** 1.08 ⇒ 1.09: the line on the wall calms down and falls. It pulls the wall with the word down behind it like a blind, the pavement comes to meet it from below */
 export function lineToGround(ctx, u, { before, after, t }) {
