@@ -18,7 +18,7 @@ import { LYING, palm, receiverAlone } from './s6_palm.mjs';
 import { pathLens, pathPicture, phoneInHand } from './s6_path.mjs';
 import { fence, gold, goldAt, LAMPS, rideAt, sheetComesOff, slat, stencilPlan, stencilWorld } from './s6_stencil.mjs';
 import { between, joined, layDown, page, reversed, sizeOf, through2, under } from './s6_teile.mjs';
-import { atTheEdge, falling, lampLit, monthLamps, ROW, rowLamp, sunAt, walkBehind, walkPlan, yearLand, yearSky, you } from './s6_walk.mjs';
+import { atTheEdge, falling, lampLit, monthLamps, ROW, rowGlows, rowLamp, sunAt, walkBehind, walkPlan, yearLand, yearSky, you } from './s6_walk.mjs';
 import { fallingDrop, nine, nineEye, ninePlan, ringSinks } from './s6_nine.mjs';
 import { school, schoolEye, schoolPlan, sunAt as schoolSun, sunDisc } from './s6_school.mjs';
 import { edgeOfFloor, weekendPlan } from './s6_weekend.mjs';
@@ -188,23 +188,24 @@ export function slatsAreLamps(ctx, u, before, after, t, s) {
   const at = { x: mix(from.x, sx, share), y: mix(from.y, sy, share), r: mix(from.r, sr, share) };
   stencilWorld(ctx, t, s, { disc: false, before: false });
   gold(ctx, t, s, { at, wet: 1 - s2(lin(0, 0.3, u)) });
+  const [x] = rideAt(t, stencilPlan(s)).near;
+  const small = (j) => smooth(0.1 + 0.036 * j, 0.5 + 0.036 * j, u);
+  const lampAt = (j) => [(LAMPS.from + j) * LAMPS.pitch + 61 + x, s2(lin(0.6, 0.9, small(j)))];
   const open = lin(0.1, 0.92, u);
   if (open > 0) {
     const r = at.r * 0.9 * s2(lin(0, 0.12, open)) + 1750 * open ** 1.7;
-    lightOver(ctx, 'the year behind the fence', (c) => walkBehind(c, t, next, { sun: [at.x, at.y, at.r] }), ringOfLight(at.x, at.y, 0, r, 40 + 0.22 * r));
+    lightOver(ctx, 'the year behind the fence', (c) => walkBehind(c, t, next, { sun: [at.x, at.y, at.r], lampAt }), ringOfLight(at.x, at.y, 0, r, 40 + 0.22 * r));
   }
-  const [x] = rideAt(t, stencilPlan(s)).near;
-  const small = (j) => smooth(0.1 + 0.036 * j, 0.5 + 0.036 * j, u);
   fence(ctx, t, s, {
     gone: smooth(0.7, 0.99, u),
     rail: 1 - s2(lin(0, 0.3, u)),
     lamps: () => {
       monthLamps(ctx, t, next, { a: (j) => s2(lin(0.86, 1, small(j))), lamps: false, shift: x + LAMPS.pan });
       for (let j = 0; j < LAMPS.count; j++) {
-        const mid = (LAMPS.from + j) * LAMPS.pitch + 61 + x;
+        const [mid, there] = lampAt(j);
         if (mid < -140 || mid > W + 200) continue;
         slat(ctx, LAMPS.from + j, mid, small(j), [ROW.y, ROW.high]);
-        rowLamp(ctx, mid, ROW.y, lampLit(j, t, walkPlan(next)), s2(lin(0.6, 0.9, small(j))));
+        rowLamp(ctx, mid, ROW.y, lampLit(j, t, walkPlan(next)), there);
       }
     },
   });
@@ -242,6 +243,7 @@ export function pastDecember(ctx, u, before, after, t, s) {
   if (u > 0.4) under(ctx, joined([1, 0, 0, 1, 0, 640 * (1 - smooth(0.42, 1, u))], lies), (c) => quay(c, t, p));
   if (u > 0.92) return;
   under(ctx, near, (c) => {
+    rowGlows(c, t, year);
     you(c, t, year, sun);
     monthLamps(c, t, s);
     atTheEdge(c);

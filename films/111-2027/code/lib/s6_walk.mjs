@@ -66,9 +66,9 @@ const land = () => art('the land of the year', W + BEYOND, H, (c) => {
   // rows of corn on the golden hill, patches of old snow on the second one
   for (let i = 0; i < 13; i++) { const x = 960 + 34 * i; form(c, limb([[x + 40, FAR - 4], [mix(x, 1150, 0.35) + 10, 476]], [3, 1], 10), rgba('#3a3a34', 0.35)); }
   for (const [x, y, wide] of [[360, 500, 60], [470, 482, 80], [560, 512, 52], [420, 530, 90]]) form(c, (q) => q.ellipse(x, y, wide, 9, 0, 0, 7), rgba('#dcd6f2', 0.8));
-  // the trees
-  bareTree(c, 128, 548, 300, { seed: 3, colour: '#2a2560', lit: '#ffcfae', snowy: 1, levels: 5 });
-  bareTree(c, 420, 548, 290, { seed: 8, colour: '#33285c', lit: '#e9a48c', levels: 5 });
+  // the trees. The bare ones are light enough for the night at the end of the year
+  bareTree(c, 128, 548, 300, { seed: 3, colour: '#6a5fae', lit: '#ffcfae', snowy: 1, levels: 5 });
+  bareTree(c, 420, 548, 290, { seed: 8, colour: '#6c5592', lit: '#e9a48c', levels: 5 });
   for (let i = 0; i < 90; i++) { const [angle, out] = [Math.PI + Math.PI * random(), 0.35 + 0.65 * random()]; form(c, circlePts(420 + 120 * out * Math.cos(angle), 420 + 128 * out * Math.sin(angle) + 20, 2 + 1.5 * random(), 8), rgba(['#b7d06a', '#e6efa0'][i % 2], 0.85)); }
   const trunk = (x, high, bend, colour, lit) => form(c, limb([[x, 556], [x + bend * 0.5, 556 - high * 0.5], [x + bend, 556 - high]], [11, 8, 5], 20), colour, sh(x - 12, 0, x + 6, 0, lit, 0.7));
   trunk(672, 130, 6, '#3b2350', '#d98a92');
@@ -79,7 +79,7 @@ const land = () => art('the land of the year', W + BEYOND, H, (c) => {
   crown(c, 1194, 386, 102, 84, ['#27502f', '#4c7a35', '#86a440', '#cfd162', '#fbf0a2'], { seed: 9, count: 900, size: 7 });
   trunk(1450, 128, 6, '#42234a', '#f0a45e');
   crown(c, 1456, 388, 98, 80, ['#6b2b3c', '#ad5030', '#e58a34', '#ffc35c', '#fff0b0'], { seed: 11, count: 900, size: 7 });
-  bareTree(c, 1662, 550, 280, { seed: 14, colour: '#3a2348', lit: '#c98a80', levels: 5 });
+  bareTree(c, 1662, 550, 280, { seed: 14, colour: '#6e4a78', lit: '#d99a84', levels: 5 });
   for (let i = 0; i < 34; i++) { const [angle, out] = [Math.PI + Math.PI * random(), 0.4 + 0.6 * random()]; form(c, circlePts(1662 + 118 * out * Math.cos(angle), 440 + 124 * out * Math.sin(angle), 3 + 2 * random(), 8), rgba(['#d97a34', '#f0a848'][i % 2], 0.9)); }
   firTree(c, 1893, 560, 206, { seed: 2, tone: '#1c3a5c', lit: '#8fc0d6', snowy: 1 });
   // the runway
@@ -169,16 +169,24 @@ export function falling(c, t, a) {
   }
 }
 
-/** One lamp of the near row. lit 0..1 */
+/** The light round a lamp of the near row. It is drawn behind you, so that your shoes stay dark before it */
+function rowGlow(c, x, y, lit, a = 1) {
+  halo(c, x, y - 4, 132, '#ff9a3c', 0.55 * lit * a, { flat: 0.2, grain: 0.6 });
+  halo(c, x, y - ROW.high + 16, 150, '#ffa94e', 0.75 * lit * a, { grain: 0.4 });
+}
+/** … of all twelve. at(j) = [x, a] as long as they are still on their way */
+export function rowGlows(c, t, p, at = (j) => [lampX(j), 1]) {
+  for (let j = 0; j < 12; j++) {
+    const [x, a] = at(j);
+    rowGlow(c, x, ROW.y, lampLit(j, t, p), a);
+  }
+}
+/** One lamp of the near row, without its light. lit 0..1 */
 export function rowLamp(c, x, y, lit, a = 1) {
   if (a <= 0) return;
   c.save();
   c.globalAlpha *= a;
   const h = ROW.high;
-  if (lit > 0) {
-    halo(c, x, y - 4, 132, '#ff9a3c', 0.55 * lit, { flat: 0.2, grain: 0.6 });
-    halo(c, x, y - h + 16, 150, '#ffa94e', 0.75 * lit, { grain: 0.4 });
-  }
   form(c, (q) => q.ellipse(x, y, 25, 7, 0, 0, 7), '#1a1748');
   form(c, limb([[x, y - 2], [x, y - h + 34]], [6.5, 5], 8), '#3a3478', sh(x - 8, 0, x + 3, 0, '#a79be0', 0.8));
   form(c, (q) => q.roundRect(x - 17, y - h + 26, 34, 12, 5), '#c98f32', sh(x + 18, 0, x - 4, 0, '#6b3f1a', 0.8));
@@ -200,13 +208,14 @@ export function yearSky(ctx, t, p, [x, y, r]) {
   halo(ctx, x, y, 4.2 * r, '#ff9a4c', 0.62 * (1 - 0.5 * dark), { grain: 0.6 });
   form(ctx, circlePts(x, y, r, 90), '#f5bd42', orb(x - 0.36 * r, y - 0.42 * r, 1.25 * r, '#fff1ba', 0.95), sh(x + r, y + 1.05 * r, x - 0.1 * r, y - 0.2 * r, '#d17a24', 0.8));
 }
-/** Everything behind the near row of lamps. sun = [x, y, r] when it is still somewhere else */
-export function walkBehind(ctx, t, s, { sun = null } = {}) {
+/** Everything behind the near row of lamps, with their light. sun = [x, y, r] when it is still somewhere else, lampAt as in rowGlows() */
+export function walkBehind(ctx, t, s, { sun = null, lampAt } = {}) {
   const p = walkPlan(s);
   const light = sun ?? sunAt(t, p);
   yearSky(ctx, t, p, light);
   cityFarAway(ctx, s2(lin(0.2, 0.9, nightAt(t, p))));
   yearLand(ctx, t, p, light);
+  rowGlows(ctx, t, p, lampAt);
   you(ctx, t, p, light);
 }
 /** The hills with their trees and the runway */
@@ -230,7 +239,7 @@ export function you(ctx, t, p, [sunX, sunY]) {
   const long = clamp((sunY - 100) / 300) * 260;
   form(ctx, [[x - 40, y - 4], [x + 44, y - 4], [x + 60 + (from - 0.5) * 2 * long, y + 34], [x - 50 + (from - 0.5) * 2 * long, y + 34]], rgba('#120f3c', 0.45));
   halo(ctx, x + 10, y, 120, '#120f3c', 0.6, { flat: 0.14, op: 'source-over', grain: 0.3 });
-  personS(ctx, x, y, h, { ...CAST.you, look: CAST.you, t, ph: (PACE * (x - 100)) / (0.6 * h), amp: 1 - still, lean: 0.03 * (1 - still), arms: 'down', nod: 0.34 * still, l: from, r: 1 - from, shade: 0.12 });
+  personS(ctx, x, y, h, { ...CAST.you, look: CAST.you, t, ph: (PACE * (x - 100)) / (0.6 * h), amp: 1 - still, lean: 0.03 * (1 - still), arms: 'down', nod: 0.34 * still, l: from, r: 1 - from, shade: mix(0.12, 0.62, nightAt(t, p)) }); // in the dark the light comes from the lamps, and the arm stands out from the coat
 }
 /** The near row with the names of the months. a(j) = how much of its name is seen, lamps = whether the lamps are drawn here, shift = px the row is still away from its place */
 export function monthLamps(ctx, t, s, { a = () => 1, lamps = true, shift = 0 } = {}) {
