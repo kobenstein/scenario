@@ -1,6 +1,6 @@
 // 5.17 to 5.21 · In the cabin of the tower, one room, one way of the camera. Behind the shadows of 4.51 stand two people. Between them the crib with the tiny jersey pinned to it, behind them the whole night.
 // His doctor kneels down before them, we see her from behind against the small lamp. What she says stands word for word on the dark glass above the three heads.
-// Then she goes round a switch of their own and is gone, and the two of them stand alone before it, each with one hand on the crib. At last they turn to the window, and the glass clears onto the real picture.
+// Then she goes, to the left, while the camera draws back to the right, and the two of them stand alone before a switch of their own, each with one hand on the crib. At last they turn to the window, and the glass clears onto the real picture.
 // Metres: x to the right, y up from the floor, z away from us. The parents stand on the line z = 0. The night outside is the airfield of s5_night.mjs, fifty metres below.
 import { clamp, form, H, halo, kf, limb, lin, mix, mixHex, P, prng, q4, rgba, s2, sh, spoken, trace, W, words } from '../../../../bausatz/index.mjs';
 import { POSE } from '../../../../bausatz/hands.mjs';
@@ -122,18 +122,17 @@ function nightLight(ctx, see, lamp) {
 /** What everybody does */
 function acting(t, p) {
   const comes = lin(p.doctor - 0.72, p.doctor + 0.52, t);
-  const out = smooth(p.safe + 0.74, p.safe + 1.14, t);
-  const goes = Math.max(0, t - p.safe - 1.02);
-  const walked = goes > 0 ? 1.55 * (goes - 0.2 * (1 - Math.exp(-goes / 0.2))) : 0; // metres
+  const out = smooth(p.safe + 0.5, p.safe + 0.92, t);
+  const goes = Math.max(0, t - p.safe - 0.74);
+  const walked = 1.75 * (goes - 0.2 * (1 - Math.exp(-goes / 0.2))); // metres. She came from the right and goes on to the left, while the camera goes to the right: nobody walks between the two of them and their switch
   const away = smooth(p.kyle + 0.12, p.puts + 0.42, t); // they turn to the glass, he first
   const late = smooth(p.kyle + 0.3, p.puts + 0.62, t);
   const arrives = smooth(p.doctor - 0.35, p.doctor + 0.5, t); // both look at the one who comes in
   const listens = smooth(p.doctor + 0.6, p.promise, t) * (1 - smooth(p.safe, p.safe + 0.7, t));
-  const round = clamp((walked - 0.4) / 3); // she goes round their switch and is gone behind it
   return {
     doctor: {
-      there: comes > 0, x: walked > 0 ? DOCTOR.x + walked : mix(DOCTOR.from, DOCTOR.x, 0.75 * comes + 0.25 * s2(comes)), z: mix(DOCTOR.z, 1, cruise(round, 0.3)), amp: walked > 0 ? smooth(0.05, 0.4, goes) : 1 - smooth(0.76, 0.98, comes),
-      angle: out > 0 ? mix(BACK, RIGHT + 0.55 * Math.sin(Math.PI * round), out) : mix(LEFT, BACK, smooth(p.doctor + 0.4, p.doctor + 0.82, t)),
+      there: comes > 0 && walked < 2.6, x: mix(DOCTOR.from, DOCTOR.x, 0.75 * comes + 0.25 * s2(comes)) - walked, z: DOCTOR.z - 0.16 * walked, amp: walked > 0 ? smooth(0.05, 0.4, goes) : 1 - smooth(0.76, 0.98, comes),
+      angle: out > 0 ? mix(BACK, LEFT - 0.42, out) : mix(LEFT, BACK, smooth(p.doctor + 0.4, p.doctor + 0.82, t)), // we see her go from behind, so her face never meets his
       down: smooth(p.doctor + 0.66, p.promise - 0.02, t) * (1 - smooth(p.safe + 0.02, p.safe + 0.72, t)),
       hand: smooth(p.doctor + 0.85, p.promise + 0.1, t) * (1 - smooth(p.safe - 0.1, p.safe + 0.5, t)),
       // first she looks at him, with the promise at her, then at him again
@@ -160,9 +159,10 @@ function doctor(ctx, t, see, { there, x, z, amp, angle, down, hand, head }) {
   const his = inUnits(see([DOCTOR.x - 0.47, CRIB.rim + 0.0, -0.02]), at); // his hand on the rim of the crib. Hers comes to lie on it
   const towards = clamp(1 - Math.abs(angle - BACK) / RIGHT); // with her back to us the lamp only draws her edges
   const [base, lit, dark] = CAST.rebecca.coat;
+  const past = 1 - smooth(DOCTOR.x - 0.6, DOCTOR.x, x); // 0..1 = when she goes, the lamp comes to stand on her other side
   const her = {
-    t, look: { ...CAST.rebecca, coat: [mixHex(base, dark, 0.42 * towards), lit, mixHex(dark, '#1d3a74', 0.5 * towards)] }, hair: 'bun', angle, down, head, nod: 0.45 * down, amp, ph: (x > DOCTOR.x + 0.001 && angle < BACK ? Math.hypot(x - DOCTOR.x, 0.5 * (z - DOCTOR.z)) : Math.abs(x - DOCTOR.from)) / (0.6 * DOCTOR.h),
-    l: mix(1, 0.85, towards), r: mix(0.3, 0.6, towards), shade: mix(0.6, 1, towards), sun: [-0.75, -0.65], shine: 0.95, rim: 0.2, size: 104,
+    t, look: { ...CAST.rebecca, coat: [mixHex(base, dark, 0.42 * towards), lit, mixHex(dark, '#1d3a74', 0.5 * towards)] }, hair: 'bun', angle, down, head, nod: 0.45 * down, amp, ph: Math.abs(x - DOCTOR.from) / (0.6 * DOCTOR.h),
+    l: mix(mix(1, 0.85, towards), 0.3, past), r: mix(mix(0.3, 0.6, towards), 1, past), shade: mix(0.6, 1, towards), sun: [mix(-0.75, 0.75, past), -0.65], shine: 0.95, rim: 0.2, size: 104,
   };
   const arm = { on: hand, at: his, elbow: [his[0] + 66, his[1] + 158], up: [0.72, -0.24, 0.5], face: [0.1, 0.86, 0.5], pose: POSE.rest };
   if (hand <= 0) { body(ctx, ...at, { ...her, left: { ...arm, last: true } }); return; }
@@ -201,8 +201,6 @@ export function cabWorld(ctx, t, s, { type: withType = true, behind = null, lamp
   const floor = see([0, 0, 0])[1];
   if (floor < H + 40) mirrored(ctx, floor, 0.15, people, { from: floor });
   nightLight(ctx, see, lamp * (1 + 0.45 * smooth(p.swears - 0.15, p.swears + 0.45, t) * (1 - smooth(p.safe + 0.6, p.rest + 0.3, t)))); // with the promise it gets a little lighter
-  const past = acts.doctor.x > 1.95 && acts.doctor.z > DOCTOR.z + 0.1; // she has left the crib and goes round their switch
-  if (past) doctor(ctx, t, see, acts.doctor);
   if (see([SWITCH_AT[0] - 1, 0, 0])[0] < W + 80) {
     const [x, y, k] = see([SWITCH_AT[0], 0, SWITCH_AT[1]]);
     halo(ctx, x, y, 1.5 * k, '#070a30', 0.6, { flat: 0.2, op: 'multiply', grain: 0.3 });
@@ -210,7 +208,7 @@ export function cabWorld(ctx, t, s, { type: withType = true, behind = null, lamp
   }
   if (floor < H + 200) shadows(ctx, t, see);
   people(ctx);
-  if (!past) doctor(ctx, t, see, acts.doctor);
+  doctor(ctx, t, see, acts.doctor);
   if (withType) title(ctx, t, p);
 }
 function title(ctx, t, p) {
