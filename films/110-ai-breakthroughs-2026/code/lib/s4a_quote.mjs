@@ -2,7 +2,7 @@
 // Then the line is the edge of the lowest step again: on every step somebody sits bent over a board and draws the step he sits on. One has been at it so long that his beard hangs down two steps.
 import { blob, circlePts, clamp, form, glide, halo, limb, lin, mix, mixHex, orb, osc, personS, rgba, s2, scaled, sh, type, W, widthOf } from '../../../../bausatz/index.mjs';
 import { crowd, GOLD } from './look.mjs';
-import { ALL, arm, box, camera, H, shadowOn, way } from './s4a_parts.mjs';
+import { ALL, arm, box, camera, H, shadowOn, turnBy, way } from './s4a_parts.mjs';
 import { vessel } from './s4a_stairs.mjs';
 import { below, stairs, STEP } from './s4a_yard.mjs';
 
@@ -86,7 +86,7 @@ export function quote(ctx, t, s) {
 }
 
 // ── row 4.22: they draw the steps ──
-const viewAt = (t, m) => { const [ex, ey, ez, ax, ay, az, f] = glide(t, [[m.b - 0.6, [-6.9, -4.55, 12.4, 0.6, -4.05, 10.2, 1240]], [m.b + 0.35, [-6.9, -4.5, 12.2, 0.6, -4.0, 9.8, 1220]], [m.slow - 0.6, [-7.0, -3.7, 10.6, 0.6, -3.05, 7.2, 1200]], [m.e + 0.6, [-6.9, -3.1, 9.2, 0.6, -2.5, 5.6, 1200]]]); return camera({ eye: [ex, ey, ez], at: [ax, ay, az], f }); };
+export const viewAt = (t, m) => { const [ex, ey, ez, ax, ay, az, f] = glide(t, [[m.b - 0.6, [-6.9, -4.55, 12.4, 0.6, -4.05, 10.2, 1240]], [m.b + 0.35, [-6.9, -4.5, 12.2, 0.6, -4.0, 9.8, 1220]], [m.slow - 0.6, [-7.0, -3.7, 10.6, 0.6, -3.05, 7.2, 1200]], [m.e + 0.6, [-6.9, -3.1, 9.2, 0.6, -2.5, 5.6, 1200]]]); return camera({ eye: [ex, ey, ez], at: [ax, ay, az], f }); };
 const SEATS = [[0, 1.0, 31], [1, -1.5, 12], [2, 0.7, 23], [3, -1.7, 5], [4, 0.6, 16], [5, -1.6, 41], [6, 0.8, 8], [7, -1.5, 27], [8, -0.2, 36]]; // step, x, person
 /** Somebody on a folding stool, bent over a board on the knees, drawing. Units of a body, feet at 0. write = phase of the pencil */
 function drawer(c, who, t, { beard = 0, warm = 1, stop = 0, bend = 0.4 } = {}) {
@@ -97,15 +97,16 @@ function drawer(c, who, t, { beard = 0, warm = 1, stop = 0, bend = 0.4 } = {}) {
   for (const [a, b] of [[[-130, 0], [60, -258]], [[60, 0], [-130, -258]]]) { c.strokeStyle = '#3b4a54'; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); }
   form(c, box(-150, -276, 230, 26), '#4c6470', sh(90, 0, -60, 0, '#ffcf8a', 0.5));
   const write = [10 * Math.sin(t * 7.3 + who) * (1 - stop), 7 * Math.sin(t * 11.1 + who) * (1 - stop)];
-  arm(c, lamp, [130, -690], [330 + write[0], -432 + write[1]], { far: true, bend: 1, rim: 1, lit: warm });
+  const bent = (p) => { const [x, y] = turnBy(p, bend, [0, -474]); return [x - 30, y + 214]; }; // where a point of the standing body is now
+  arm(c, lamp, bent([14, -764]), [330 + write[0], -432 + write[1]], { far: true, bend: 1, rim: 1, lit: warm });
   personS(c, 0, 0, 1000, { look: lamp, hair, t: t + who, sit: 1, bow: bend, nod: -0.75 + 0.2 * osc(t, 1, who, 1.7), arms: 'none', l: 0.12, r: warm, shade: 0.85, front: 1 });
   if (beard) { // it hangs from the chin over the knees and down
     const sway = 12 * Math.sin(t * 1.3);
-    form(c, (q) => blob(q, [[196, -770], [262, -740], [330, -560], [392, -350], [430, -60], [470 + sway, 420], [440 + sway, 820, 1], [404 + sway, 420], [340, -30], [280, -330], [220, -560]]), '#cfd3dc', sh(480, -500, 300, -300, '#fff2d8', 0.85), sh(200, 0, 340, 0, '#5a6c80', 0.7));
-    for (let i = 0; i < 4; i++) { c.strokeStyle = '#8a97a8'; c.lineWidth = 4; c.beginPath(); c.moveTo(250 + i * 14, -640 + i * 60); c.quadraticCurveTo(380 + i * 10, -200, 420 + i * 10 + sway, 420 + 60 * i); c.stroke(); }
+    form(c, (q) => blob(q, [[156, -668], [214, -650], [292, -560], [392, -350], [430, -60], [470 + sway, 420], [440 + sway, 820, 1], [404 + sway, 420], [340, -30], [270, -330], [186, -540]]), '#cfd3dc', sh(480, -500, 300, -300, '#fff2d8', 0.85), sh(200, 0, 340, 0, '#5a6c80', 0.7));
+    for (let i = 0; i < 4; i++) { c.strokeStyle = '#8a97a8'; c.lineWidth = 4; c.beginPath(); c.moveTo(222 + i * 18, -570 + i * 60); c.quadraticCurveTo(380 + i * 10, -200, 420 + i * 10 + sway, 420 + 60 * i); c.stroke(); }
   }
   form(c, [[210, -372], [452, -470], [470, -450], [228, -350]], '#e8dcc0', sh(470, -470, 260, -360, '#fff7e0', 0.8)); // the board and on it the step
-  arm(c, lamp, [96, -690], [372 + write[0], -452 + write[1]], { bend: 1, rim: 1, lit: warm, held: (q, [px, py]) => form(q, limb([[px - 8, py + 14], [px + 26, py - 62]], [5, 5], 8), '#f0c89a') });
+  arm(c, lamp, bent([-10, -762]), [372 + write[0], -452 + write[1]], { bend: 1, rim: 1, lit: warm, held: (q, [px, py]) => form(q, limb([[px - 8, py + 14], [px + 26, py - 62]], [5, 5], 8), '#f0c89a') });
 }
 function lampOn(ctx, cam, spot, t, i) {
   const [x, y, k] = cam.put(spot);
@@ -134,13 +135,15 @@ export function seat(ctx, cam, i, t, { stop = 0 } = {}) {
 }
 export function drawers(ctx, t, s) {
   const m = when(s);
-  const cam = viewAt(t, m);
+  drawerRoom(ctx, viewAt(t, m), t, 1, t - m.b);
+}
+/** The room of 4.22 with any camera. near 1 = the bent back in front is there … 0 = it has slid out on the left */
+export function drawerRoom(ctx, cam, t, near = 1, since = 5.6) {
   below(ctx, cam, t, { mood: 'dusk', open: 1, tone: '#0a1f2c', cloth: '#17414e', beam: 0.35, up: null });
   stairs(ctx, cam, t, { stone: 'lamp', gold: 1, on: (c, i) => seat(c, cam, i, t) });
-  // a bent back with a drawing board, close to us on the left
-  const [bx, by] = [250 - 60 * (t - m.b) * 0.3, 1530];
-  scaled(ctx, bx, by, 1.22, (c) => drawer(c, 44, t, { warm: 0.9, bend: 0.34 }));
-  halo(ctx, 760, 1010, 620, '#ffc67c', 0.32, { grain: 0.4 });
+  if (near <= 0) return;
+  scaled(ctx, 225 - 18 * since - 1100 * (1 - near), 1330 + 500 * (1 - near), 1.3, (c) => drawer(c, 44, t, { warm: 0.9, bend: 0.3 }));
+  halo(ctx, 760, 1010, 620, '#ffc67c', 0.32 * near, { grain: 0.4 });
 }
 /** Into 4.22: the line stays where it is and is the edge of the lowest step, the room opens above and below it */
 export const edgeAgain = way(0.4, 1.0, (ctx, u, { before, after, t, s }) => {

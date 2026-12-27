@@ -62,7 +62,7 @@ export function camera({ eye, at, f = 1500, cx = W / 2, cy = H / 2, roll = 0 }) 
     const [x, y, k, depth] = put(point);
     if (depth > CLOSEST * 2) scaled(ctx, x, y, k, draw);
   };
-  return { put, face, outline, sh: light, on, eye, ahead, right, up, f, depth: (point) => seen(point)[2], faces: (point, normal) => dot(add(eye, point, -1), normal) > 0 };
+  return { put, face, outline, sh: light, on, eye, look: at, ahead, right, up, f, depth: (point) => seen(point)[2], faces: (point, normal) => dot(add(eye, point, -1), normal) > 0 };
 }
 /** Between two cameras given as { eye, at, f } */
 export const between = (a, b, u) => ({ eye: mid(a.eye, b.eye, u), at: mid(a.at, b.at, u), f: Math.exp(mix(Math.log(a.f ?? 1500), Math.log(b.f ?? 1500), u)), cx: mix(a.cx ?? W / 2, b.cx ?? W / 2, u), cy: mix(a.cy ?? H / 2, b.cy ?? H / 2, u), roll: mix(a.roll ?? 0, b.roll ?? 0, u) });
