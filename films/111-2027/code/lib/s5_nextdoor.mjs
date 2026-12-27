@@ -1,52 +1,44 @@
-// 5.32 to 5.35 · Next door. The football in his arm has become the bundle in the arm of the mother, at the warm corner window of the old clinic, and the floodlight is the lamp of the building site next to it.
+// 5.32 to 5.35 · Next door. We draw back from the football field between two buildings: from the left comes the old clinic, and at its warm corner window the mother holds KJ just as the coach held his ball.
+// From the right comes the steel of the building site next to it, and the floodlight is its lamp.
 // From below a beam comes up, and on its end sits Kyle. It stops exactly at the height of the window: he took the job next door. The tiny hand waves, he waves back.
 // Then the camera goes straight back. The beam carries him up, storey by storey, he stays the orange dot at the top. After 26 storeys the crane sets the cab on it: it is the tower.
-import { blob, clamp, even, form, glide, H, halo, limb, mix, mixHex, morph, P, rgba, s2, scaled, sh, spline, trace, W, words } from '../../../../bausatz/index.mjs';
+import { blob, even, form, glide, H, halo, limb, mix, mixHex, P, rgba, scaled, sh, spline, trace, W, words } from '../../../../bausatz/index.mjs';
 import { hand, mixPose, POSE, wave } from '../../../../bausatz/hands.mjs';
-import { SHOE_SIDE } from '../../../../bausatz/person-parts.mjs';
-import { smooth, timesOf } from './passage.mjs';
+import { smooth, through, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
+import { lightOver } from './s2_light.mjs';
 import { body, LEFT, RIGHT } from './s5_body.mjs';
-import { ballOnScreen } from './s5_coach.mjs';
+import { coachWorld, MAST } from './s5_coach.mjs';
 import { crown, lastBeams, storeysCounted } from './s5_crown.mjs';
-import { horizon, hours } from './s5_land.mjs';
+import { horizon, hours, lens } from './s5_land.mjs';
 import { alley, around, craneMast, depthOf, EYE, FLOOR, hourAt, newBuilding, nextEye, nextPlan, oldClinic, STEEL, STOREY, storeysAt, tarpaulin, WINDOW } from './s5_newbuilding.mjs';
-import { bank, football, grownFrom, hardHat, softly, tube } from './s5_steel.mjs';
-import { byDay, cot, deepen, jersey, littleCap, MOM, ringGlow, step } from './s5_teile.mjs';
+import { bank, hardHat, tube } from './s5_steel.mjs';
+import { byDay, cot, cruise, deepen, jersey, littleCap, MOM } from './s5_teile.mjs';
 
 const TURN = 2 * Math.PI;
 const MOTHER = { x: -0.62, z: 0.45, h: 1.78 };
 const HIM = { x: 1.42, h: 1.96 };
 const SEAT = 4 * STOREY; // the upper edge of his beam when it has arrived
 const BEAM = { right: 8.3, high: 0.42, ropes: [2.4, 7], hook: 5.6 };
-const LAMP = { x: 7.49, y: 19.46, z: 11.5, wide: 1.4 }; // where the floodlight of the football field stood on the screen
+const LAMP = { x: 7.49, y: 19.497, z: 11.5, wide: 1.405 }; // where the floodlight of the football field stood on the screen
 
 // ── the bundle ──
-const BALL = () => { const pts = []; const curve = (a, b, c, d) => { for (let i = 0; i < 12; i++) { const u = i / 12; const v = 1 - u; pts.push([0, 1].map((n) => v ** 3 * a[n] + 3 * v * v * u * b[n] + 3 * v * u * u * c[n] + u ** 3 * d[n])); } }; curve([-50, 0], [-36, -30], [-16, -31], [0, -31]); curve([0, -31], [16, -31], [36, -30], [50, 0]); curve([50, 0], [36, 30], [16, 31], [0, 31]); curve([0, 31], [-16, 31], [-36, 30], [-50, 0]); return pts; };
 const CLOTH = [[-124, 6], [-112, -24], [-76, -52], [-22, -72], [34, -78], [80, -66], [104, -36], [112, 4], [101, 36], [52, 57], [-20, 60], [-78, 48], [-115, 29]];
 /** The cloth is wrapped twice round him, as in the crib of 5.01: [the edge of the layer, on which side of its way it lies, the corners that close it outside the bundle]. The second lies on top */
 const WRAPS = [[[[118, 40], [72, 12], [18, -24], [-26, -94]], -1, [[-150, -94], [-150, 90], [118, 90]]], [[[96, -84], [50, -50], [6, 2], [-22, 84]], 1, [[-150, 84], [-150, -94]]]];
 /** A line beside a line: so many units to the side of its way */
 const beside = (points, far) => points.map(([x, y], i) => { const [[ax, ay], [bx, by]] = [points[Math.max(0, i - 1)], points[Math.min(points.length - 1, i + 1)]]; const long = Math.hypot(bx - ax, by - ay) || 1; return [x - (far * (by - ay)) / long, y + (far * (bx - ax)) / long]; });
-/** He lies on her forearm, his head in her hand: that is how one holds a football. (0, 0) = the middle, units of the body. share 0..1 = how much the football has become a bundle already, long = the length of the ball, waves 0..1 = his hand is out */
-function bundle(c, share, long, t, { l = 0.9, r = 0.5, waves = 0 } = {}) {
-  const tilt = 0.2;
-  if (share < 1) football(c, 0, 0, long, tilt, { roll: 0.25 + TURN * 2, l: 0.25, r: 1 });
-  if (share <= 0) return;
-  const there = s2(clamp(share * 4));
+/** He lies on her forearm, his head in her hand: that is how one holds a football. (0, 0) = the middle, units of the body. waves 0..1 = his hand is out */
+function bundle(c, t, { l = 0.9, r = 0.5, waves = 0 } = {}) {
   const breath = 1.6 * Math.sin(2.6 * t);
-  const cap = s2(clamp((share - 0.4) / 0.6));
   c.save();
-  c.rotate(tilt);
-  if (cap > 0) littleCap(c, mix(40, 114, cap), mix(0, -28, cap), 50 * cap, { l, r });
+  c.rotate(0.2);
+  littleCap(c, 114, -28, 50, { l, r });
   if (waves > 0) arm(c, t, waves);
-  c.globalAlpha *= there;
-  const shape = morph(even(BALL().map(([x, y]) => [(x * long) / 100, (y * long) / 100]), 120), even(CLOTH.map(([x, y]) => [x, y < 0 ? y - breath : y]), 120), s2(share));
-  const [base, lit, dark] = [step('#a5552f', '#f6e7c8', share), step('#ffb676', '#fffdf0', share), step('#4f2138', '#cf9a72', share)];
-  const light = [sh(-20, 88, 14, -4, dark, 0.95), sh(-120, -60, -30, -14, lit, 0.95 * l), sh(130, -70, 56, -18, step('#ffb676', '#dfe6ff', share), 0.8 * r)];
+  const shape = even(CLOTH.map(([x, y]) => [x, y < 0 ? y - breath : y]), 120);
+  const [base, lit, dark] = ['#f6e7c8', '#fffdf0', '#cf9a72'];
+  const light = [sh(-20, 88, 14, -4, dark, 0.95), sh(-120, -60, -30, -14, lit, 0.95 * l), sh(130, -70, 56, -18, '#dfe6ff', 0.8 * r)];
   form(c, shape, base, ...light, (q) => {
-    if (cap <= 0) return;
-    q.globalAlpha *= cap;
     for (const [edge, side, corners] of WRAPS) {
       const line = spline(edge, 10);
       const along = (far, wide) => limb(beside(line, side * far), [wide, wide], 34);
@@ -79,7 +71,7 @@ function opening(see) {
 }
 const motherAt = (see) => { const [x, y, k] = see([MOTHER.x, FLOOR, MOTHER.z]); return [x, y, MOTHER.h * k]; };
 const IN_ARM = [84, -668];
-function mother(ctx, see, t, p, share, long) {
+function mother(ctx, see, t, p) {
   const at = motherAt(see);
   const sees = smooth(p.job + 0.1, p.next, t); // she looks up when he comes
   const waves = smooth(p.door + 0.25, p.close + 0.1, t);
@@ -92,10 +84,10 @@ function mother(ctx, see, t, p, share, long) {
   const far = { at: [mix(150, tx - 6, waves), mix(-640, ty + 30, waves)], bend: -1, pose: mixPose(POSE.rest, POSE.pinch3, waves), turned: { yaw: mix(20, 14, waves), pitch: 4, roll: mix(84, 40, waves) } };
   const near = { at: [178 + 3 * rocks, -592], elbow: [-52, -594], pose: mixPose(POSE.rest, POSE.bowl, 0.6), turned: { yaw: 150, pitch: 6, roll: 74 } };
   body(ctx, ...at, { ...she, legs: false, left: far, right: { hidden: true } });
-  units((c) => { c.translate(mx, my); bundle(c, share, long, t, { waves }); });
+  units((c) => { c.translate(mx, my); bundle(c, t, { waves }); });
   body(ctx, ...at, { ...she, parts: 'arms', left: { hidden: true }, right: near });
 }
-function room(ctx, see, t, p, share, long) {
+function room(ctx, see, t, p) {
   const shape = opening(see);
   const [, , k] = see([0, FLOOR, 0]);
   ctx.save();
@@ -115,7 +107,7 @@ function room(ctx, see, t, p, share, long) {
     halo(ctx, lx, ly, 1.5 * lk, '#ffd98e', 0.95, { flat: 0.2, grain: 0.2 });
     const [cx, cy, ck] = see([-2.05, FLOOR + 0.98, 2.4]);
     cot(ctx, cx, cy, (1.02 * ck) / 250, { t, bundle: 0, l: 0.6, r: 0.4, top: 1 });
-    mother(ctx, see, t, p, share, long);
+    mother(ctx, see, t, p);
     // the tiny jersey hangs in the window
     const [jx, jy, jk] = see([-1.0, WINDOW.top - 0.13, 0.12]);
     const [, up] = see([-1.0, WINDOW.top, 0.12]);
@@ -158,19 +150,32 @@ const seatAt = (t, p) => {
   const after = Math.max(0, t - p.next - 0.06);
   return SEAT + glide(t, [[p.job - 0.55, -2.9], [p.next - 0.2, -0.16], [p.next + 0.06, 0]]) + 0.035 * Math.exp(-6 * after) * Math.sin(17 * after) + STOREY * (Math.max(4, storeysAt(t, p)) - 4);
 };
+/** One of his work boots from the side, the same as in 5.26: a high shaft over the trousers, laces, a heavy dark sole. The origin lies on the ground under the ankle, the toe points to the left */
+const BOOT = [[37, -124, 1], [-32, -124, 1], [-37, -78], [-47, -54], [-74, -43], [-95, -27], [-101, -4, 1], [44, -4, 1], [47, -28], [40, -72]];
+const SOLE = [[52, -11, 1], [-105, -11, 1], [-108, 1], [-101, 11, 1], [-48, 11, 1], [-39, 4], [-8, 4], [-1, 13, 1], [50, 13, 1]];
+function workBoot(c, far) {
+  const [leather, lit, dark] = far ? ['#5b3436', '#b06a52', '#2c1734'] : ['#8a4f35', '#ffd296', '#3f1f38'];
+  form(c, (q) => blob(q, BOOT, { k: 0.45 }), leather, sh(-112, -52, -34, -40, lit, 0.95), sh(-56, -110, -14, -106, lit, 0.7), sh(62, -60, 8, -56, dark, 0.9), sh(0, 6, 0, -34, dark, 0.7), (q) => {
+    form(q, limb([[-8, -128], [-16, -82], [-34, -50], [-58, -34]], [2.4, 2.4, 2.4], 16), dark); // where the tongue lies
+    for (const [x, y] of [[-24, -108], [-27, -90], [-33, -72], [-45, -56]]) form(q, limb([[x - 9, y - 4], [x + 13, y + 6]], [3.4, 3.4], 4), '#f0c58a');
+    form(q, limb([[-100, -26], [-72, -22], [-60, -4]], [2.2, 2.2, 2.2], 12), dark); // the cap over the toes
+  });
+  form(c, (q) => q.roundRect(-39, -134, 80, 17, 8), far ? '#4a2a34' : '#6d3b30', sh(-46, 0, -10, 0, lit, 0.8));
+  form(c, (q) => blob(q, SOLE, { k: 0.4 }), '#241a4c', sh(-116, 0, -60, 0, '#c98f8a', far ? 0.3 : 0.75));
+}
 /** Both legs hang over the end of the beam. He looks to the left */
 function hanging(c, look, t) {
   for (const far of [true, false]) {
     const swing = 0.09 * Math.sin(2.1 * t + (far ? 1.9 : 0)) + (far ? 0.12 : -0.02);
     const [hip, knee] = [[far ? 0 : 6, far ? -506 : -496], [far ? -246 : -232, far ? -506 : -494]];
     const a = Math.PI / 2 + 0.08 + swing;
-    const ankle = [knee[0] + 214 * Math.cos(a), knee[1] + 214 * Math.sin(a)];
+    const ankle = [knee[0] + 200 * Math.cos(a), knee[1] + 200 * Math.sin(a)];
     const [base, lit, dark] = look.legs;
     const tone = far ? mixHex(base, dark, 0.65) : base;
-    scaled(c, ankle[0] + 26 * Math.cos(a), ankle[1] + 26 * Math.sin(a), 1, (q) => { q.translate(0, 14); form(q, (z) => blob(z, SHOE_SIDE.map(([x, y, corner]) => [-x, y - 4, corner])), '#7a4a3a', sh(-60, -30, -10, -20, '#ffcf9a', far ? 0.3 : 0.8), sh(10, 8, 0, -30, '#33193a', 0.7)); }, a - Math.PI / 2 - 0.16);
     const [mx, my] = [mix(knee[0], ankle[0], 0.5), mix(knee[1], ankle[1], 0.5)];
     const across = (from, to, colour, alpha) => sh(mx - from * Math.sin(a), my + from * Math.cos(a), mx - to * Math.sin(a), my + to * Math.cos(a), colour, alpha); // light and shadow run along the shin, however it swings
     form(c, limb([knee, [mx + 5, my], ankle], [49, 42, 33], 30), tone, across(56, 10, lit, far ? 0.35 : 0.8), across(-56, -6, dark, 0.8));
+    scaled(c, ankle[0] + 62 * Math.cos(a), ankle[1] + 62 * Math.sin(a), 1, (q) => workBoot(q, far), a - Math.PI / 2 - 0.1);
     form(c, limb([hip, [mix(hip[0], knee[0], 0.5), mix(hip[1], knee[1], 0.5) - 5], knee], [66, 58, 50], 30), tone, sh(0, hip[1] - 72, 0, hip[1] - 24, lit, far ? 0.2 : 0.55), sh(0, hip[1] + 66, 0, hip[1] + 6, dark, 0.85));
   }
 }
@@ -233,12 +238,13 @@ export function rider(ctx, see, t, p, h) {
   body(ctx, ...place, { ...he, parts: 'arms', left, right: { hidden: true } });
   ctx.restore();
 }
-/** The lamp of the site stands on the floor behind him. In front of the football field it was the same one */
-function workLamp(ctx, see, h) {
+const lampOn = (h) => 1 - smooth(0.2, 0.7, 1 - h.night);
+/** What the lamp of the site throws on the floor and into the air. much 0..1 = less, while the floor still comes to it */
+function lampLight(ctx, see, h, much = 1) {
   const [x, y, k] = see([LAMP.x, LAMP.y, LAMP.z]);
   const [, foot] = see([LAMP.x, SEAT, LAMP.z]);
-  const on = 1 - smooth(0.2, 0.7, 1 - h.night);
-  if (k < 8) return;
+  const on = much * lampOn(h);
+  if (k < 8 || on <= 0) return;
   const [left, edge] = see([1.6, SEAT, 2.2]);
   const deck = [see([1.5, SEAT, 13]), see([STEEL.right, SEAT, 13]), see([STEEL.right, SEAT, 2.2]), see([1.5, SEAT, 2.2])].map((point) => point.slice(0, 2));
   ctx.save();
@@ -246,8 +252,19 @@ function workLamp(ctx, see, h) {
   form(ctx, deck, null, sh(x, foot - 0.4 * k, x - 5.4 * k, foot, '#ffe9c4', 0.75 * on, 1.6)); // the light lies on the floor
   form(ctx, [[x - 0.66 * k, y + 0.1 * k], [mix(left, x, 0.12), mix(foot, edge, 0.8)], [mix(left, x, 0.3), edge], [x + 2.2 * k, edge], [x + 0.66 * k, y + 0.1 * k]], null, sh(x, y - 0.2 * k, x - 1.6 * k, edge + 0.2 * k, '#ffe9b8', 0.5 * on, 1.5));
   ctx.restore();
+}
+/** The lamp itself stands on the floor behind him, foot = where its post ends on the screen. In front of the football field it was the same one */
+function lampPost(ctx, see, foot, alpha = 1) {
+  const [x, y, k] = see([LAMP.x, LAMP.y, LAMP.z]);
+  if (k < 8 || alpha <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= alpha;
   tube(ctx, [x, foot], [x, y], 0.05 * k, { tones: ['#6a5fb0', '#ffd0a0', '#2b2768', null] });
-  bank(ctx, x, y + 0.04 * k, LAMP.wide * k, on, {});
+  ctx.restore();
+}
+function workLamp(ctx, see, h) {
+  const [x, y, k] = see([LAMP.x, LAMP.y, LAMP.z]);
+  if (k >= 8) bank(ctx, x, y + 0.04 * k, LAMP.wide * k, lampOn(h), {});
 }
 
 // ── type ──
@@ -270,29 +287,51 @@ function writing(ctx, see, t, p) {
 }
 
 // ── the picture ──
+/** So many px the two buildings stand farther apart at first: the clinic to the left, the steel to the right */
+const APART = { west: 980, east: 900 };
+const COACH_LINE = MAST.foot - 34; // the horizon of the football field on the screen
+/** The same camera, but everything lies so many px lower on the screen */
+const lower = (see, px) => lens({ at: see.at, tip: see.tip, f: see.f, cx: see.cx, cy: see.cy + px, near: see.near });
+/** draw() so many px farther to the right */
+const aside = (ctx, px, draw) => { ctx.save(); ctx.translate(px, 0); draw(); ctx.restore(); };
 /**
- * share 0..1 = how much the football has become the bundle, long = the length of the ball in units of her body
  * ground(see, h, p) = what lies on the ground in front of the two buildings. One sees it when the camera draws back from the tower (5.36)
+ * closing = { u 0..1, field(ctx, line, steel, much) } while the two buildings still come in from both sides, in front of the football field with its horizon at `line`; steel = the upper edge of the new floor on the screen, much = how much light the lamp still throws on the field.
+ * The lamp stands where it stood there
  */
-export function nextWorld(ctx, t, s, { share = 1, long = 200, ground = null } = {}) {
+export function nextWorld(ctx, t, s, { ground = null, closing = null } = {}) {
   const p = nextPlan(s);
-  const see = nextEye(t, p);
+  const still = nextEye(t, p);
   const h = hourAt(t, p);
-  around(ctx, see, t, p, h);
+  const before = (from, long) => (closing ? 1 - cruise((closing.u - from) / long, 0.3, 0.46) : 0); // how much of its way lies before a building
+  const [west, east] = [before(0.03, 0.72), before(0.01, 0.56)]; // the steel is there first: it hides the players, and the clinic hides the coach
+  const see = west > 0 ? lower(still, west * (COACH_LINE - horizon(still))) : still;
+  const lit = closing ? smooth(0.3, 0.66, closing.u) : 1; // 0 = the lamp shines on the football field, 1 = on the floor next door
+  const there = closing ? smooth(0.62, 0.86, closing.u) : 1; // only when nobody is to be seen between the buildings any more, the field in the gap becomes the land next door
+  if (there < 1) closing.field(ctx, horizon(see), see([1.5, SEAT, 13])[1], 1 - lit);
+  if (there >= 1) around(ctx, see, t, p, h);
+  else if (there > 0) lightOver(ctx, 'the land next door', (c) => around(c, see, t, p, h), () => `rgba(0, 0, 0, ${there})`);
   ground?.(see, h, p);
   if (horizon(see) > -700) { // from straight above only the ground is left
     craneMast(ctx, see, h);
-    alley(ctx, see, h);
-    lastBeams(ctx, see, t, p, h);
-    crown(ctx, see, t, p, h); // from down here the last floor hides its foot
-    newBuilding(ctx, see, t, p, h, { front: t > p.next + 0.1 });
-    workLamp(ctx, see, h);
+    aside(ctx, -west * APART.west, () => alley(ctx, see, h));
+    if (closing) lampPost(ctx, still, MAST.foot, there); // the field has it already. The steel comes in front of its foot
+    aside(ctx, east * APART.east, () => {
+      lastBeams(ctx, see, t, p, h);
+      crown(ctx, see, t, p, h); // from down here the last floor hides its foot
+      newBuilding(ctx, see, t, p, h, { front: t > p.next + 0.1 });
+    });
+    lampLight(ctx, still, h, lit);
+    lampPost(ctx, still, see([LAMP.x, SEAT, LAMP.z])[1], lit);
+    workLamp(ctx, still, h);
     tarpaulin(ctx, see, t, p, h);
-    oldClinic(ctx, see, h);
-    if (see([0, FLOOR, 0])[1] > -60 && see([0, FLOOR, 0])[1] < H + 900) {
-      room(ctx, see, t, p, share, long);
+    aside(ctx, -west * APART.west, () => {
+      oldClinic(ctx, see, h);
+      const [, floor] = see([0, FLOOR, 0]);
+      if (floor < -60 || floor > H + 900) return;
+      room(ctx, see, t, p);
       frame(ctx, see, h);
-    }
+    });
     rider(ctx, see, t, p, h);
   }
   deepen(ctx, depthOf(h));
@@ -301,28 +340,20 @@ export function nextWorld(ctx, t, s, { share = 1, long = 200, ground = null } = 
 }
 export const nextdoor = (ctx, t, s) => nextWorld(ctx, t, s);
 
-// ── 5.31 → 5.32: the football in his arm is the bundle in the arm of the mother, and the floodlight stays where it is. Out of both of them the new picture grows ──
-const twoLights = (...lights) => (m) => softly(m, (q, u) => { q.beginPath(); for (const [x, y, r, soft] of lights) { const reach = r + soft * u; if (reach > 0) { q.moveTo(x + reach, y); q.arc(x, y, reach, 0, TURN); } } q.fill(); });
-export const ballIsABundle = {
-  k: 'fn', lead: 0.45, dur: 1.04,
+// ── 5.31 → 5.32: we draw back from the football field, between two houses. The clinic passes over the coach, and at the same place, in the same pose, the mother stands behind its window ──
+export const betweenTwoHouses = {
+  k: 'fn', lead: 0.45, dur: 1.12,
   fn(ctx, u, before, after, t, s) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    const own = timesOf(s, '5.32', '5.36');
-    const ball = ballOnScreen(t, timesOf(s, '5.30', '5.32'));
-    const see = nextEye(t, nextPlan(own));
-    const her = motherAt(see);
-    const goes = 1 - s2(clamp((u - 0.1) / 0.7));
-    const unit = her[2] / 1000;
-    const [dx, dy] = [(ball.x - her[0] - IN_ARM[0] * unit) * goes, (ball.y - her[1] - IN_ARM[1] * unit) * goes];
-    const [lx, ly] = see([LAMP.x, LAMP.y, LAMP.z]);
-    const one = 1240 * clamp((u - 0.02) / 0.98) ** 1.7;
-    const two = 1240 * clamp((u - 0.14) / 0.86) ** 1.7;
-    const soft = (r) => Math.min(1.6 * r, 60 + 0.24 * r);
-    before(ctx);
-    grownFrom(ctx, 'next door', (c) => { c.translate(dx, dy); nextWorld(c, t, own, { share: smooth(0.16, 0.66, u), long: ball.long / unit }); }, twoLights([ball.x, ball.y, one, soft(one)], [lx + dx, ly + dy, two, soft(two)]));
-    ringGlow(ctx, ball.x, ball.y, one + 0.4 * soft(one), 20 + 0.6 * soft(one), '#ffc27a', 0.5 * Math.sin(Math.PI * clamp(1.1 * u)) * smooth(0, 0.1, u));
-    ringGlow(ctx, lx + dx, ly + dy, two + 0.4 * soft(two), 20 + 0.6 * soft(two), '#fff2cf', 0.4 * Math.sin(Math.PI * clamp((u - 0.12) / 0.8)) * smooth(0.14, 0.26, u));
+    const coach = timesOf(s, '5.30', '5.32');
+    const rise = 1.7 * smooth(0.44, 0.7, u); // as soon as the clinic hides the coach we go up, and his players sink behind the steel
+    const r = 1 - 0.06 * smooth(0, 0.9, u);
+    const field = (c, line, steel, much) => {
+      const back = (q) => { q.translate(W / 2, COACH_LINE); q.scale(1 / r, 1 / r); q.translate(-W / 2, -line); };
+      through(c, { x: W / 2, y: COACH_LINE, r: 1 }, { x: W / 2, y: line, r }, (q) => coachWorld(q, t, coach, { rise, steel: COACH_LINE + (steel - line) / r, back, much }));
+    };
+    nextWorld(ctx, t, timesOf(s, '5.32', '5.36'), { closing: { u, field } });
     return undefined;
   },
 };

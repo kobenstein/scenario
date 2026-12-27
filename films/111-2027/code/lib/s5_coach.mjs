@@ -49,7 +49,9 @@ function lamps(ctx, t, p, glow = 1) {
 }
 
 // ── the field ──
-const sees = (t, p) => eye({ at: [0, EYE, 0], f: F, cx: W / 2 + panAt(t, p), cy: mastAt(t, p).foot - 34, near: 0.4 });
+/** rise = so many metres we have gone up already on our way to the fourth floor of 5.32 */
+const sees = (t, p, rise = 0) => eye({ at: [0, EYE + rise, 0], f: F, cx: W / 2 + panAt(t, p), cy: mastAt(t, p).foot - 34, near: 0.4 });
+const horizonOf = (see) => see([0, see.at[1], 9])[1];
 const quad = (see, points) => points.map((point) => see(point).slice(0, 2));
 /** The land behind the field: trees and a water tower against the last light, y = 0 at the horizon */
 function land(ctx) {
@@ -62,11 +64,11 @@ function land(ctx) {
 }
 const LINES = 1.75; // metres: so far to the right of us lies the nearest yard line, so none of them stands upright in the middle
 function grass(ctx, see, pan) {
-  const line = see([0, EYE, 9])[1];
+  const line = horizonOf(see);
   const g = ctx.createLinearGradient(0, line, 0, H + 40);
   for (const [at, colour] of [[0, '#1d6f66'], [0.1, '#239069'], [0.4, '#27a572'], [0.8, '#1a7a64'], [1, '#125556']]) g.addColorStop(at, colour);
   ctx.fillStyle = g;
-  ctx.fillRect(-60, line, W + 120, H + 120 - line);
+  ctx.fillRect(-60, line, W + 120, H + 420 - line); // far below the picture too: on the way to 5.32 all of this moves up
   const { near, far } = FIELD;
   // mown in stripes, every second one darker
   const mown = [];
@@ -82,10 +84,10 @@ function grass(ctx, see, pan) {
   }
   beams(ctx, lines, chalk);
 }
-/** What the lamps throw down on the field, and the haze in it */
-function light(ctx, t, p, see) {
+/** What the lamps throw down on the field, and the haze in it. much 0..1 = less of it */
+function light(ctx, t, p, see, much = 1) {
   const { x, top } = mastAt(t, p);
-  const on = lampsOn(t, p);
+  const on = much * lampsOn(t, p);
   const [, low] = see([0, 0, 12]);
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
@@ -143,12 +145,13 @@ const flight = (t, p) => {
   const u = clamp((t - p.thrown) / (p.caught - p.thrown));
   return { u, at: [mix(HAND[0], HIM.x + 0.42, u), mix(HAND[1], 1.24, u) + 1.7 * u * (1 - u), mix(HAND[2], HIM.z - 0.02, u)] };
 };
-function team(ctx, see, t, p) {
+/** steel = the height on the screen of a floor that comes in front of them: whoever has sunk below its edge is gone */
+function team(ctx, see, t, p, steel) {
   const at = (x, z) => { const [sx, sy, k] = see([x, 0, z]); return [[sx, sy], 1.8 * k]; };
   const people = [];
-  const add = (x, z, dir, options) => people.push([z, () => { const [feet, h] = at(x, z); player(ctx, feet, h, dir, options); }]);
+  const add = (x, z, dir, options) => people.push([z, () => { const [feet, h] = at(x, z); if (feet[1] - h < steel) player(ctx, feet, h, dir, options); }]);
   const pumping = (phase) => [[190 * Math.sin(TURN * phase), 130 - 90 * Math.max(0, Math.sin(TURN * phase))], [-190 * Math.sin(TURN * phase), 130 - 90 * Math.max(0, -Math.sin(TURN * phase))]];
-  for (const [x0, z, dir, speed, off, tone] of [[-2.2, 21, 1, 4.4, 0, 0.12], [12.4, 18.5, -1, 4, 0.4, 0.08], [-3.4, 24.5, 1, 4.9, 0.7, 0.2]]) {
+  for (const [x0, z, dir, speed, off, tone] of [[-2.2, 21, 1, 4.4, 0, 0.12], [13.6, 18.5, -1, 3.4, 0.4, 0.08], [-3.4, 24.5, 1, 4.9, 0.7, 0.2]]) {
     const run = (t * speed) / 1.43 + off;
     add(x0 + dir * speed * (t - p.coaches), z, dir, { run, arms: pumping(run + 0.5), lean: 0.2, tone });
   }
@@ -200,13 +203,8 @@ const between = (a, b, u, shoulder) => {
 };
 /** The ball as it lies in his arm: middle in units of the body, turn, length */
 const CRADLED = { at: [84, -668], tilt: 0.2, long: 172 };
-/** Where he stands on the screen: [x, y of the feet, height] */
+/** Where he stands on the screen: [x, y of the feet, height]. In 5.32 the mother stands at the same place and holds KJ just as he holds the ball */
 const coachAt = (see) => stand(see, HIM);
-/** The ball in his arm on the screen: its middle and its length. It becomes the bundle in the arm of the mother */
-export function ballOnScreen(t, s) {
-  const [x, y, h] = coachAt(sees(t, coachPlan(s)));
-  return { x: x + (CRADLED.at[0] * h) / 1000, y: y + (CRADLED.at[1] * h) / 1000, long: (CRADLED.long * h) / 1000 };
-}
 
 function whistle(c, x, y, tilt) {
   scaled(c, x, y, 1, (q) => {
@@ -246,12 +244,15 @@ function coach(ctx, see, t, p) {
   body(ctx, ...at, { ...him, parts: 'arms', left: { hidden: true }, right: near });
 }
 
-/** The football field in the evening. him: false = without the coach and his ball */
-export function coachWorld(ctx, t, s, { him = true } = {}) {
+/**
+ * The football field in the evening. On the way to 5.32: rise = so many metres we have gone up already · steel = where the edge of the steel floor lies on the screen, behind which the players sink
+ * back(ctx) = puts the paper back as it was, so that the mast stays where it stands on the screen while the field moves · much 0..1 = how much light it still throws on the field
+ */
+export function coachWorld(ctx, t, s, { rise = 0, steel = Infinity, back = null, much = 1 } = {}) {
   const p = coachPlan(s);
-  const see = sees(t, p);
+  const see = sees(t, p, rise);
   const pan = panAt(t, p);
-  const line = see([0, EYE, 9])[1];
+  const line = horizonOf(see);
   openSky(ctx, line, 1);
   warmAir(ctx, 800 + pan, line + 30, 820, '#ffb072', 0.95, line);
   ctx.save();
@@ -260,13 +261,14 @@ export function coachWorld(ctx, t, s, { him = true } = {}) {
   ctx.restore();
   grass(ctx, see, pan);
   const { x, top, foot, r } = mastAt(t, p);
+  ctx.save();
+  back?.(ctx);
   tube(ctx, [x, foot], [x, top], r, { tones: ['#6a5fb0', '#ffd0a0', '#2b2768', null] });
-  light(ctx, t, p, see);
-  team(ctx, see, t, p);
-  if (him) {
-    ballInTheAir(ctx, see, t, p);
-    coach(ctx, see, t, p);
-  }
+  light(ctx, t, p, sees(t, p), much);
+  ctx.restore();
+  team(ctx, see, t, p, steel);
+  ballInTheAir(ctx, see, t, p);
+  coach(ctx, see, t, p);
   deepen(ctx, DEEP);
   const leaves = smooth(p.end - 0.56, p.end - 0.3, t);
   if (t > p.coaches - 0.12 && leaves < 1) {
@@ -290,6 +292,7 @@ export function steamfitter(ctx, t, s) {
   if (fan > 0) ctx.translate(x - pipeOnScreen(p.side, p).x, 0); // the camera turns to the left, the building site goes with its pipe
   siteWorld(ctx, t, s);
   ctx.restore();
-  if (fan > 0) grownFrom(ctx, 'the light of the mast', (c) => coachWorld(c, t, s), beamOf(x, top, Math.PI / 2, 3.34 * s2(fan), 0.02 + 0.24 * smooth(0, 0.2, fan)));
+  // the edge of a light, sharp enough that nobody stands there half transparent when it passes him
+  if (fan > 0) grownFrom(ctx, 'the light of the mast', (c) => coachWorld(c, t, s), beamOf(x, top, Math.PI / 2, 3.34 * s2(fan), 0.016 + 0.014 * smooth(0, 0.2, fan)));
   lamps(ctx, t, p, 1 + 0.5 * (1 - fan));
 }
