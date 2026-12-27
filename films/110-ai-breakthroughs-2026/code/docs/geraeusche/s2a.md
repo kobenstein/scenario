@@ -45,13 +45,15 @@ Zeiten in Filmsekunden. Seite = wo es im Bild ist.
 | 2.16 | 407.3 bis 409.0 | Flasche ribbelt sich auf, Perlen fallen | Faden schnurrt, viele kleine Glasperlen | kräftig | Mitte |
 | 2.17 | 409.7 bis 410.4 | goldenes Knäuel rollt über uns weg | schweres Seil, tiefes Rollen | kräftig | Mitte |
 | 2.17 | 411.0 bis 411.7 | sechs Schilder drehen sich um | Pappe, sechsmal | mittel | links nach rechts |
-| 2.18 | 413.6 bis 414.8 | Zeile zeichnet das Knäuel | gläserner Faden, summend | mittel | Mitte |
-| 2.18 | 414.8 | das goldene Knäuel springt auf die rechte Flasche | schweres Seil, federnder Aufschlag | kräftig | Mitte nach rechts |
-| 2.18 | 415.0 bis 416.6 | es reißt die Flasche herunter, die Perlen häufen sich auf der Werkbank | dichter Perlenregen auf Holz | kräftig | rechts |
-| 2.18 | ab 415.4 alle 0,8 s | das graue Knäuel zupft eine einzige Perle heraus | gespannter Faden, ein einzelnes Klick | leise | links |
-| 2.19 | 418.3 bis 419.3 | wir fahren aus dem Reagenzglas | Glas, Klang wird dumpf und wieder klar | mittel | Mitte |
-| 2.20 | 420.4 | Perlen rollen auf den Tisch | Perlen auf Holz | mittel | links |
-| 2.20 | 421.0 bis 424.4 | viermal stricken, dreimal trinken, immer schneller | Nadeln, Schlucken, Perlen | mittel | Mitte |
+| 2.18 | 413.5 bis 413.8 | das goldene Knäuel trennt sich auf | schweres Seil, rasch abgewickelt | leise | links |
+| 2.18 | 413.8 bis 414.8 | die Zeile zeichnet das Knäuel neu, riesig auf der Werkbank | gläserner Faden, summend | mittel | links |
+| 2.18 | 414.9 bis 416.3 | es dreht sich und reißt die große Flasche herunter, die Perlen rollen auf uns zu | Seil schnurrt, dichter Perlenregen auf Holz | kräftig | links nach rechts |
+| 2.18 | 415.0, 415.8, 416.6, 417.4 | ganz hinten zupft das graue Knäuel jeweils eine Perle heraus | gespannter Faden, ein einzelnes Klick | leise | rechts |
+| 2.19 | 418.1 bis 419.0 | wir fahren zurück, ein Ständer mit Reagenzgläsern kommt von unten vor uns hoch | Glas an Glas, Holz | mittel | unten, breit |
+| 2.20 | 420.2 bis 420.7 | das volle Glas hebt sich und kippt | Glas schabt, Perlen rutschen im Glas | mittel | Mitte nach links |
+| 2.20 | 420.6 bis 421.2 | die Perlen fallen auf deinen Tisch und stricken sich zur Flasche | Perlen auf Holz, dann schnelle Nadeln | mittel | links |
+| 2.20 | 421.8 bis 422.3, 423.7 bis 424.2 | zweimal trinken, Kopf im Nacken | drei Schlucke, Wasser gluckert | mittel | Mitte |
+| 2.20 | 422.7 bis 423.2, 424.5 bis 425.0 | die leere Flasche zerfällt zu Perlen, daraus wird die nächste. Das Licht wandert, ein Tag vergeht | Perlen auf Holz, Nadeln, ein leiser Uhrenschlag | leise | links |
 | 2.21 | 425.4 | Flasche dreht sich und hängt am Ständer | Wasser gluckert kopfüber, Haken | leise | Mitte |
 | 2.21 | 426 bis 430.5 | Klinikflur | Tropfen vom Mantel, Infusion tropft, sehr leise Lüftung | leise | links / Mitte |
 | 2.22 | 431.4 bis 432.8, 433.2 bis 433.6 | Reißverschluss zu, dahinter wieder auf | grober Metallreißverschluss, zweimal, der zweite schneller | kräftig | links nach rechts |
@@ -60,7 +62,8 @@ Zeiten in Filmsekunden. Seite = wo es im Bild ist.
 | 2.23 | „gloves“ 437.9 bis 439.0 | sie zieht ihn am Bund über die Hand und lässt los | Gummi dehnt sich, schnalzt bei 439.0 | mittel | links |
 | 2.24 | 440.1 bis 444.0 | ein umgekipptes Pillenglas schießt Kapsel um Kapsel | hohles Plastik, kurze Plopps, zuerst einzeln, dann dicht | mittel | links unten |
 | 2.24 | 440.4 bis 444.3 | die Kapseln prallen vom Keim ab und fallen auf den Haufen davor | Kapseln auf Glasmurmeln, dann auf Kapseln | mittel | Mitte |
-| 2.25 | 444.8 bis 448.1 | der Sand schießt aus der Mulde des Lasters auf den Hügel | Hydraulik, viel Sand | kräftig | links oben nach Mitte |
+| 2.25 | 444.8 bis 448.1 | Baugrube bei Nacht: der Sand schießt aus der Mulde des Lasters auf den Hügel | Hydraulik, viel Sand, Arbeitslampen summen | kräftig | links oben nach Mitte |
+| 2.25 | 446.2 bis 446.7 | der Sand begräbt die Kapseln | Kapseln knirschen unter Sand | leise | Mitte |
 | 2.25 | „picked one“ 448.8 | Zeile zieht ein Korn heraus | Faden, dann heller Ton | leise | Mitte |
 | 2.26 | 450.4 bis 453.5 | Maus schläft | winziger Atem | leise | rechts |
 | 2.26 | 451.4 | Korn landet mitten im Feld, von dort gehen 99 Kugeln aus | Glöckchen, dann Welle von Klicks nach außen | mittel | Mitte |

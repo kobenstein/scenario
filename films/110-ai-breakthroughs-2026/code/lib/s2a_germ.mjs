@@ -290,7 +290,7 @@ function smallYou(ctx, t, nod) {
   const [dx, dy] = [450, 262];
   const pose = { t, hair: WHO.you.hair, back: 1, away: 0.5, arms: 'down', nod };
   ctx.save();
-  ctx.transform(h / 1000, 0.03, -dx / 1000, -dy / 1000 * -1 * -1, x, y);
+  ctx.transform(h / 1000, 0.03, -dx / 1000, -dy / 1000, x, y);
   ctx.globalAlpha *= 0.8;
   personF(ctx, 0, 0, 1000, { ...pose, look: flatLook('#1a0f28') });
   ctx.restore();
@@ -317,7 +317,8 @@ export function sandHill(ctx, t, s, { grain = true, heap = true } = {}) {
   const mouth = truckAbove(ctx, t, tip, running ? 0.006 * Math.sin(t * 50) : 0);
   if (g > 0.001) contact(ctx, TOP + 60, FOOT + 40 + 100 * g, 330 + 700 * g, '#170d22', 0.75, 0.16);
   const buried = s2(lin(w.billion, w.billion + 0.5, t)); // the capsules lie where they fell, until the sand has pushed them under
-  if (heap && buried < 1) scaled(ctx, 110 * buried, -40 * buried, 1, (c) => capsules(c, 1e6, { first: 0, last: 1 }));
+  const pressed = 1 - 0.55 * buried; // they give way towards the middle of the hill, so the sand covers the last one before they are gone
+  if (heap && buried < 1) scaled(ctx, (TOP + 20) * (1 - pressed), 950 * (1 - pressed), pressed, (c) => capsules(c, 1e6, { first: 0, last: 1 }));
   const shape = hill(g);
   const top = [TOP, shape[24][1]];
   const [dip, out] = [s2(lin(w.program - 0.1, w.picked - 0.28, t)), s2(lin(w.picked - 0.12, w.one - 0.02, t))];

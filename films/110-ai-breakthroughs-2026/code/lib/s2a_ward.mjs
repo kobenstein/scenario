@@ -130,7 +130,7 @@ function hanging(ctx, t, { x, y, h }, tube) {
 export function upToTheWard(ctx, u, { t, s }, next) {
   const share = q4(u);
   const y = (H + 40) * share;
-  const [old, fresh] = [sheet(0, (c) => onceAgain(c, t, s, { lastBottle: false })), sheet(1, (c) => corridorNight(c, t, next, { bag: false }))];
+  const [old, fresh] = [sheet(0, (c) => onceAgain(c, t, s, { lastBottle: false, itsShadow: 1 - s2(lin(0.04, 0.24, u)) })), sheet(1, (c) => corridorNight(c, t, next, { bag: false }))];
   ctx.drawImage(fresh, 0, y - H - 40);
   ctx.drawImage(old, 0, y);
   form(ctx, box(-60, y - 50, W + 120, 56), '#0a1230', sh(0, y + 8, 0, y - 20, '#8fc0bc', 0.6));
@@ -143,7 +143,7 @@ export function upToTheWard(ctx, u, { t, s }, next) {
   ctx.save();
   ctx.translate(...foot);
   ctx.rotate(turn);
-  smooth(ctx, 0, 0, h, { t, turned: 1.15 * s2(lin(0.05, 0.6, u)), water: mix(0.8, 0.5, share) });
+  smooth(ctx, 0, 0, h, { t, turned: 1.15 * s2(lin(0.05, 0.6, u)), water: mix(0.66, 0.5, share) });
   ctx.restore();
 }
 

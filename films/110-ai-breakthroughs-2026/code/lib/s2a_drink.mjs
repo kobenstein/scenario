@@ -189,7 +189,7 @@ const plan = (s) => {
   return [
     turn(your, -0.58, -0.18, -0.14, 0.34, 0.9, 1.24, 1.5),
     turn(again, -0.56, -0.24, -0.2, 0.2, 0.68, 0.98, 1.2),
-    { knit: again + 1.2, whole: again + 1.5, lift: never, mouth: never, empty: never, down: never, gone: never },
+    { knit: again + 1.2, whole: again + 1.5, lift: never, mouth: never, empty: never, down: never, gone: never + 1 },
   ];
 };
 /** Where the light stands on the wall: it creeps while you drink, and between two bottles a day goes by */
@@ -235,7 +235,7 @@ function plant(ctx, t, grown) {
   form(ctx, (c) => c.roundRect(x - w - 16, y - 56, 2 * w + 32, 58, 8), '#7d3f4c', sh(x - w - 20, 0, x, 0, '#ffc99c', 0.85), sh(x + w + 10, 0, x + 20, 0, '#26132c', 0.8));
 }
 /** lastBottle: false leaves out the third one, for the way into the next picture */
-export function onceAgain(ctx, t, s, { lastBottle = true } = {}) {
+export function onceAgain(ctx, t, s, { lastBottle = true, itsShadow = 1 } = {}) {
   const turns = plan(s);
   const i = Math.max(0, turns.findLastIndex(({ knit: from }) => t >= from));
   const one = turns[i];
@@ -261,13 +261,13 @@ export function onceAgain(ctx, t, s, { lastBottle = true } = {}) {
     if (solid <= 0) return;
     c.save();
     c.globalAlpha *= solid;
-    smooth(c, 0, 0, h, { t, water: i === 2 ? 0.8 : 0.013, closed: i === 2 });
+    smooth(c, 0, 0, h, { t, water: i === 2 ? 0.66 : 0.013, closed: i === 2 });
     if (i < 2) liquid(c, h, angle, full);
     c.restore();
   };
   // the light on the wall, and in it your shadow
   form(ctx, (c) => sunny(c, 0, 0), '#e88a56', (c) => {
-    for (const x of days) { sh(x - 420, 0, x + 120, 700, '#ffd592', 0.95)(c); }
+    for (const x of days) { sh(x - 420, 0, x + 120, 700, '#ffd592', 0.8)(c); }
     for (let k = 0; k < 4; k++) form(c, box(-60, 500 + k * 98, W + 120, 5), '#c46c4c');
     c.save();
     c.translate(AWAY, LOWER);
@@ -279,22 +279,25 @@ export function onceAgain(ctx, t, s, { lastBottle = true } = {}) {
   const look = { ...WHO.you.look, hair };
   const dusky = (c) => {
     c.globalCompositeOperation = 'source-atop';
-    c.beginPath();
-    c.rect(-60, -60, W + 120, H + 120);
-    sunny(c, -AWAY, -LOWER, false); // without the cross: nothing runs through your face
-    c.fillStyle = 'rgba(48,18,54,0.46)';
-    c.fill('evenodd');
+    c.fillStyle = 'rgba(48,18,54,0.116)';
+    for (const aside of [-22, -11, 0, 11, 22]) { // five times a little: a soft edge, 0.46 in all
+      c.beginPath();
+      c.rect(-60, -60, W + 120, H + 120);
+      sunny(c, aside - AWAY, -LOWER, false); // without the cross: nothing runs through your face
+      c.fill('evenodd');
+    }
   };
   ctx.drawImage(sheet(2, (c) => { body(c, t, { back, look }); dusky(c); }), 0, 0);
 
   ctx.drawImage(table(), -60, TABLE);
   form(ctx, (c) => days.forEach((x) => onTable(x - AWAY)(c)), '#d98452', sh(0, H + 60, 0, TABLE + 40, '#8a4640', 0.5), sh(0, TABLE - 60, 0, TABLE + 170, '#ffd592', 0.7), (c) => { // on the table only the bottle and the plant throw one
     const { x, y, h } = STANDS;
-    const stands = (1 - s2(lin(0, 0.3, up))) * Math.min(1, rows / 3);
+    const stands = itsShadow * (1 - s2(lin(0, 0.3, up))) * Math.min(1, rows / 3);
     if (stands > 0) { c.globalAlpha *= stands; form(c, bottleOutline(h, Math.max(0.1, 0.93 * Math.min(1, rows / ROWS))).map(([px, py]) => [x + px + 0.86 * py, y - 0.26 * py]), '#6b3040'); }
   });
-  plant(ctx, t, mix(0.12, 1, age / 2 + 0.1 * lin(one.knit, one.gone, t) * (i < 2 ? 1 : 0)));
-  contact(ctx, STANDS.x, STANDS.y + 6, 0.26 * STANDS.h, '#2a1026', 0.75 * (1 - s2(lin(0, 0.25, up))) * Math.min(1, rows / 6), 0.16);
+  const rounds = i < 2 ? i + lin(one.knit, one.gone, t) : 2;
+  plant(ctx, t, mix(0.12, 1, 0.4 * age + 0.1 * rounds)); // mostly while a day goes by, a little all the time
+  contact(ctx, STANDS.x, STANDS.y + 6, 0.26 * STANDS.h, '#2a1026', 0.75 * itsShadow * (1 - s2(lin(0, 0.25, up))) * Math.min(1, rows / 6), 0.16);
   theHeap(ctx, t, turns, i);
   ctx.drawImage(sheet(3, (c) => { armAndBottle(c, t, { up, back, holds, look, bottle: bottle(false) }); dusky(c); }), 0, 0);
 }

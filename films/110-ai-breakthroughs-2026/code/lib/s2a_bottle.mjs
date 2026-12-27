@@ -147,6 +147,7 @@ export function tangle(ctx, x, y, r, { spin = 0, to = 1, w = 0.115, roll = 0, fl
   const order = points.slice(1).map((p, i) => [points[i], p, points[Math.min(count, i + 2)], (p[2] + points[i][2]) / 2]).sort((a, b) => a[3] - b[3]);
   ctx.save();
   ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
   for (let layer = 0; layer < 6; layer++) { // from the back to the front, in six slices
     const slice = order.slice(Math.floor((layer / 6) * order.length), Math.floor(((layer + 1) / 6) * order.length));
     const path = trace();
@@ -183,20 +184,20 @@ export const heap = (count, wide = 13) => {
 const DESK = 800;
 const BOTTLE = { x: 1430, y: 992, h: 930 };
 const room = () => memo('2a dusk', () => art('2a dusk', W + 120, DESK + 80, (c) => {
-  c.drawImage(litPlate('dusk wall', W + 120, DESK + 80, [430, 430], 720, [[0, '#0b1c30'], [0.35, '#143c4c'], [0.7, '#2f7a78'], [1, '#a9dcc0']], { low: 0.08, high: 0.95, power: 1.25, seed: 111 }), 0, 0);
+  c.drawImage(litPlate('dusk wall', W + 120, DESK + 80, [430, 430], 720, [[0, '#1b0f26'], [0.35, '#43203c'], [0.7, '#a0554c'], [1, '#f5c08a']], { low: 0.08, high: 0.95, power: 1.25, seed: 111 }), 0, 0);
   // the screen, close by and out of focus at the left edge
   c.translate(60, 60);
-  form(c, (q) => q.roundRect(-160, 90, 860, 540, 26), '#0c1826', sh(700, 0, 560, 0, '#5fb7a4', 0.4));
-  form(c, (q) => q.roundRect(-130, 118, 800, 480, 12), '#8cc4b0', sh(-130, 600, 300, 200, '#4f9a90', 0.7), sh(670, 100, 300, 360, '#dcf7e2', 0.85));
-  for (let i = 0; i < 9; i++) form(c, (q) => q.roundRect(40, 176 + i * 42, [420, 540, 360, 500, 280, 520, 440, 330, 480][i], 16, 8), '#5fa595');
-  form(c, [[210, 630], [330, 630], [356, 800], [184, 800]], '#0c1826', sh(360, 0, 270, 0, '#3f8a86', 0.6));
+  form(c, (q) => q.roundRect(-160, 90, 860, 540, 26), '#1a0f26', sh(700, 0, 560, 0, '#b8694c', 0.4));
+  form(c, (q) => q.roundRect(-130, 118, 800, 480, 12), '#e6b48a', sh(-130, 600, 300, 200, '#b8705a', 0.7), sh(670, 100, 300, 360, '#fff0cf', 0.85));
+  for (let i = 0; i < 9; i++) form(c, (q) => q.roundRect(40, 176 + i * 42, [420, 540, 360, 500, 280, 520, 440, 330, 480][i], 16, 8), '#bd7a62');
+  form(c, [[210, 630], [330, 630], [356, 800], [184, 800]], '#1a0f26', sh(360, 0, 270, 0, '#8a4a44', 0.6));
 }));
 const deskTop = () => memo('2a dusk desk', () => art('2a dusk desk', W + 120, 360, (c) => {
-  c.drawImage(litPlate('dusk desk', W + 120, 360, [480, 20], 700, [[0, '#121a2c'], [0.4, '#2c4450'], [0.75, '#5f8f86'], [1, '#d0ecc9']], { flat: 0.34, low: 0.12, high: 0.96, power: 1.2, seed: 112 }), 0, 0);
-  form(c, box(0, 0, W + 120, 9), '#8fd0b8', sh(W, 0, 700, 0, '#24404c', 0.9));
+  c.drawImage(litPlate('dusk desk', W + 120, 360, [480, 20], 700, [[0, '#1f1129'], [0.4, '#55293a'], [0.75, '#b06a4a'], [1, '#ffd79c']], { flat: 0.34, low: 0.12, high: 0.96, power: 1.2, seed: 112 }), 0, 0);
+  form(c, box(0, 0, W + 120, 9), '#f0a878', sh(W, 0, 700, 0, '#4a2438', 0.9));
   const cable = [[-20, 210], [240, 150], [420, 236], [640, 176], [820, 250], [1010, 190], [1160, 110], [1300, 40]];
-  form(c, limb(cable.map(([x, y]) => [x + 4, y + 13]), cable.map(() => 9)), '#0e1a28');
-  form(c, limb(cable, cable.map(() => 9)), '#243848', sh(0, 60, 0, 220, '#9fdcc4', 0.7));
+  form(c, limb(cable.map(([x, y]) => [x + 4, y + 13]), cable.map(() => 9)), '#1c0f26');
+  form(c, limb(cable, cable.map(() => 9)), '#3b2238', sh(0, 60, 0, 220, '#f0b088', 0.7));
   const random = prng(113);
   for (let i = 0; i < 44; i++) {
     const [x, y, r] = [520 + 820 * random(), 60 + 230 * random(), 4 + 9 * random()];
@@ -218,7 +219,7 @@ function bottleAt(t, s, w) {
 export function unravels(ctx, t, s, { bottle = true, ball = true } = {}) {
   const w = when(s);
   const at = bottleAt(t, s, w);
-  form(ctx, ALL, '#0b1c30');
+  form(ctx, ALL, '#1b0f26');
   // the room follows the camera, less than the bottle does
   const deep = 1 + (at.k - 1) * 0.55;
   const [rx, ry] = [at.x - BOTTLE.x * deep, at.y - 0.45 * at.h - (BOTTLE.y - 0.45 * BOTTLE.h) * deep];
@@ -233,8 +234,8 @@ export function unravels(ctx, t, s, { bottle = true, ball = true } = {}) {
     }
     c.drawImage(deskTop(), -60, DESK);
   });
-  halo(ctx, 1000, 560, 1500, '#1f7470', 0.85 * at.out, { flat: 0.7, grain: 0 });
-  halo(ctx, at.x - 120, at.y - at.h * 0.4, 560, '#5fd0b4', 0.34 + 0.2 * at.out, { grain: 0.2 });
+  halo(ctx, 1000, 560, 1500, '#7a3f3c', 0.85 * at.out, { flat: 0.7, grain: 0 });
+  halo(ctx, at.x - 120, at.y - at.h * 0.4, 560, '#e8935c', 0.34 + 0.2 * at.out, { grain: 0.2 });
 
   const undo = t < w.take + 0.2 ? 0 : lin(w.take + 0.2, w.building + 0.42, t) ** 1.35;
   const rows = ROWS * (1 - undo);
@@ -258,7 +259,7 @@ export function unravels(ctx, t, s, { bottle = true, ball = true } = {}) {
     }
     ctx.restore();
   };
-  if (bottle) contact(ctx, at.x + 30, at.y + 4, at.h * 0.3, '#050d18', 0.8 * (1 - undo * 0.6), 0.12);
+  if (bottle) contact(ctx, at.x + 30, at.y + 4, at.h * 0.3, '#1a0d24', 0.8 * (1 - undo * 0.6), 0.12);
   if (bottle && !held) standing();
 
   // the golden tangle pulls the thread to itself and lets it go in equal pearls
@@ -288,7 +289,7 @@ export function unravels(ctx, t, s, { bottle = true, ball = true } = {}) {
     bead(ctx, x, y, r);
   }
   if (ball && comes > 0) {
-    contact(ctx, gx, G.y + G.r * 0.96, G.r * 1.4, '#050d18', 0.8 * comes, 0.2);
+    contact(ctx, gx, G.y + G.r * 0.96, G.r * 1.4, '#1a0d24', 0.8 * comes, 0.2);
     halo(ctx, gx, gy, G.r * 2.6, GOLD.base, 0.4 * comes, { grain: 0.2 });
     tangle(ctx, gx, gy, G.r, { spin: t * 0.9, roll });
   }
@@ -302,7 +303,7 @@ export function unravels(ctx, t, s, { bottle = true, ball = true } = {}) {
     const tap = 0.5 + 0.5 * Math.sin(t * 9);
     const pose = mixPose(mixPose(POSE.hover, POSE.reach, 0.5 * tap * (1 - grips)), POSE.bottle, grips);
     const turnHand = kf(t, [[w.eighteen - 0.34, 0], [w.eighteen + 0.1, 1, s2]]);
-    contact(ctx, x + 60, 930, 330, '#060f1c', 0.6 * (1 - grips), 0.16);
+    contact(ctx, x + 60, 930, 330, '#1a0d24', 0.6 * (1 - grips), 0.16);
     const options = { look: WHO.you.look, pose, yaw: mix(150, 168, grips) - 14 * turnHand, pitch: 0.6, roll: mix(104, 86, grips), t, l: 0.9, r: 0.1, top: 0.7, shade: 0.8, elbow: [x - 1300, y + mix(220, 560, grips)] };
     if (held) {
       hand(ctx, x, y, 640, { ...options, only: 'behind' });
@@ -321,13 +322,13 @@ export function glassToBottle(ctx, u, { t, s }, next) {
   const [old, fresh] = [sheet(0, (c) => basinMirror(c, t, s, { glass: false })), sheet(1, (c) => unravels(c, t, next, { bottle: false }))];
   ctx.drawImage(old, x, 0);
   ctx.drawImage(fresh, x + W + 40, 0);
-  form(ctx, box(x + W - 16, -60, 72, H + 120), '#0b1c30', sh(x + W - 16, 0, x + W + 30, 0, '#5fa98a', 0.6));
+  form(ctx, box(x + W - 16, -60, 72, H + 120), '#1b0f26', sh(x + W - 16, 0, x + W + 30, 0, '#c97a5c', 0.6));
   // both at the same place and of the same height, and the plastic climbs up the glass
   const from = glassAt(t, s);
   const to = bottleAt(t, next, when(next));
   const [px, foot, h] = [mix(from.x, to.x, share), mix(from.y, to.y, share), mix(from.h, to.h, share)];
   const line = mix(foot + 60, foot - 1.1 * h, s2(lin(0.25, 0.72, u)));
-  contact(ctx, px + 30, foot + 4, h * 0.3, '#050d18', 0.8 * s2(lin(0.6, 1, u)), 0.12);
+  contact(ctx, px + 30, foot + 4, h * 0.3, '#1a0d24', 0.8 * s2(lin(0.6, 1, u)), 0.12);
   form(ctx, box(-60, -60, W + 120, line + 60), null, (c) => waterGlass(c, t, { x: px, y: foot, h, slim: mix(1, 0.52, s2(lin(0.1, 0.6, u))) }));
   form(ctx, box(-60, line, W + 120, H + 200 - line), null, (c) => smooth(c, px, foot, h, { turned: 1.15, t }));
 }

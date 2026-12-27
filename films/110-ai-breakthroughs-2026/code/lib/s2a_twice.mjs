@@ -119,7 +119,7 @@ function rolling(t, w) {
 const PEARL = 1.5;
 const dolly = (t, w) => BACK * s2(lin(w.far - 0.56, w.far + 0.62, t));
 
-/** Rows 2.18 and 2.19. ball: false leaves out the big tangle · tube: false the tube that tips over */
+/** Rows 2.18 and 2.19. ball: false leaves out the big tangle but not its shadow · tube: false the tube that tips over */
 export function compared(ctx, t, s, { ball = true, tube = true } = {}) {
   const w = when(s);
   const back = dolly(t, w);
@@ -139,7 +139,7 @@ export function compared(ctx, t, s, { ball = true, tube = true } = {}) {
     const shade = '#54283c';
     for (const [X, Z, h] of [[22, 206, 24], [46, 200, 17]]) form(c, cast(see, SUN, X, Z, [[-0.36 * h, 0], [0.36 * h, 0], [0.1 * h, 0.66 * h], [0.1 * h, h], [-0.1 * h, h], [-0.1 * h, 0.66 * h]]), '#a5553f');
     if (rows > 0.4) form(c, cast(see, SUN, PULLED.X, PULLED.Z, bottleOutline(PULLED.h, 0.93 * Math.min(1, rows / ROWS))), shade);
-    const there = ball ? lin(w.computer + 0.3, w.works - 0.1, t) : 0; // it throws its shadow as soon as it is written
+    const there = lin(w.computer + 0.3, w.works - 0.1, t); // it throws its shadow as soon as it is written
     if (there > 0) { c.save(); c.globalAlpha *= there; form(c, cast(see, SUN, GOLDEN.X, GOLDEN.Z, ballOutline(GOLDEN.r)), shade); c.restore(); }
     form(c, (q) => pearls.forEach(([X, Y, Z]) => { cast(see, SUN, X, Z, ballOutline(PEARL).map(([a, b]) => [a, b + Y - PEARL])).forEach((p, i) => q[i ? 'lineTo' : 'moveTo'](...p)); q.closePath(); }), '#8f4a40');
   });
@@ -195,7 +195,7 @@ export function compared(ctx, t, s, { ball = true, tube = true } = {}) {
   contact(ctx, bx, by + 6, PULLED.h * 0.32 * bk, '#2a1026', 0.75 * lin(0, 5, rows), 0.14);
   const scale = bk * see(GOLDEN.X, 0, GOLDEN.Z)[2] / bk / eyeAt(0)(GOLDEN.X, 0, GOLDEN.Z)[2];
   const [gx, gy] = see(GOLDEN.X, GOLDEN.r, GOLDEN.Z);
-  if (ball) contact(ctx, gx + 20, gy + 0.98 * BALL.r * scale, 0.72 * BALL.r * scale, '#2a1026', 0.85 * lin(w.computer + 0.4, w.works, t), 0.16);
+  contact(ctx, gx + 20, gy + 0.98 * BALL.r * scale, 0.72 * BALL.r * scale, '#2a1026', 0.85 * lin(w.computer + 0.4, w.works, t), 0.16);
   const top = knit(ctx, bx + 5 * works * Math.sin(t * 50), by, PULLED.h * bk, { rows, t });
   halo(ctx, gx, gy, BALL.r * 1.55 * scale, GOLD.base, 0.34 * lin(w.computer + 0.5, w.works, t), { grain: 0.2 });
   if (ball) scaled(ctx, gx - BALL.x * scale, gy - BALL.y * scale, scale, (c) => rewritten(c, t, s));
@@ -210,12 +210,18 @@ export function compared(ctx, t, s, { ball = true, tube = true } = {}) {
     const at = 1.08 * PEARL * kk;
     ctx.drawImage(big(), x - at, y - at, 2 * at, 2 * at);
   }
-  if (back > 24) rack(ctx, back, tube);
+  if (back > RISES[0]) { // the rack comes up from below while the camera draws back
+    ctx.save();
+    ctx.translate(0, (H + 160) * (1 - s2(lin(...RISES, back))));
+    rack(ctx, Math.max(back, 46), tube);
+    ctx.restore();
+  }
   words(ctx, t, [{ w: 'ONLY', t: w.only - 0.24 }, { w: 'IN', t: w.only - 0.19 }, { w: 'THE', t: w.only - 0.14 }, { w: 'LAB', t: w.only - 0.09 }], 960, 838, { size: 204, align: 'center', color: '#fff3cf', dur: 0.32 });
 }
 
 // ── 2.19 · the rack between us and all of that ──
 const RACK = { Z: -20, top: 24, deep: 13, tubes: [-59.5, -42.5, -25.5, -8.5, 8.5, 25.5, 42.5, 59.5], r: 5, lip: 42.8, filled: 4 };
+const RISES = [4, 66]; // from where to where the camera is when the rack comes into the picture
 const plank = () => memo('2a rack board', () => art('2a rack board', 2400, 760, (c) => {
   form(c, box(0, 0, 2400, 760), '#371a30', sh(0, 0, 0, 220, '#4d2539', 0.9), sh(0, 760, 0, 300, '#1c0d26', 0.85), sh(0, 0, 700, 0, '#1c0d26', 0.6), sh(2400, 0, 1800, 0, '#1c0d26', 0.6));
   const random = prng(183);
@@ -309,7 +315,8 @@ export function poursOut(ctx, u, { t, s, start, end }, next) {
   ctx.restore();
   const { half, long, angle, middle } = tipping(u);
   if (middle[1] < -900) return;
-  const board = eyeAt(BACK)(0, RACK.top, RACK.Z)[1] + y; // until it is out, its lower end is behind the board
+  const [, edge, k] = eyeAt(BACK)(0, RACK.top, RACK.Z);
+  const board = edge - 0.05 * k + y; // until it is out, its lower end is behind the board
   ctx.save();
   ctx.beginPath();
   ctx.rect(-60, -900, W + 120, (u < 0.22 ? board : H + 200) + 900);
