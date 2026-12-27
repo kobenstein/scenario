@@ -236,6 +236,23 @@ const lampOfSign = (n, row) => (row ? SIGNS + 2 * (4 - (n % 5)) + (n < 5 ? 0 : 1
 const comes = (row, p) => (row ? p.evening : p.person);
 const falls = (i, p) => (i < SIGNS ? p.sat + 0.36 + 0.05 * i : p.wrote + 0.04 + 0.03 * (i - SIGNS));
 const FALL = 0.52;
+/** The dark meadow has been mown: long strips run to the place where his plane comes down. So the ground has a depth, long before the lamps are there */
+function mown(c, see, night) {
+  const on = s2(lin(0.3, 0.8, night));
+  if (on <= 0) return;
+  const WIDE = 3.1;
+  const tone = c.createLinearGradient(0, see.horizon, 0, see.horizon + 420);
+  for (const [stop, colour, a] of [[0.02, '#33318a', 0], [0.17, '#33318a', 0.5], [1, '#20226a', 0.55]]) tone.addColorStop(stop, rgba(colour, a * on)); // far away they are finer than a pixel
+  form(c, (q) => {
+    for (let i = -44; i < 44; i++) {
+      const sides = [2 * i * WIDE, (2 * i + 1) * WIDE];
+      const first = sides.map((side) => (see.at[2] + 0.9 - LANE.from[1] + side * Math.sin(LANE.turn)) / Math.cos(LANE.turn)); // right before the lens
+      const corners = [onLane(first[0], sides[0]), onLane(900, sides[0]), onLane(900, sides[1]), onLane(first[1], sides[1])].map((point) => see(point));
+      corners.forEach(([x, y], n) => (n ? q.lineTo(x, y) : q.moveTo(x, y)));
+      q.closePath();
+    }
+  }, tone, sh(0, see.horizon - 200, 0, see.horizon + 420, '#3c3a96', 0.3 * on));
+}
 function field(c, see, t, p, night) {
   if (night <= 0.3) return;
   const [x, y, k] = see([HER.x + 0.7, 0, 0.1]);
@@ -387,6 +404,7 @@ export function cab(ctx, t, s, { tilt = 0, lifted = false } = {}) {
   see.horizon = see([0, see.at[1], 5000])[1];
   sky(ctx, see.horizon, night);
   land(ctx, see, night);
+  mown(ctx, see, night);
   const paved = 1 - s2(lin(0.05, 0.42, night));
   if (paved > 0) {
     ctx.save();
