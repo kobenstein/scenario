@@ -8,7 +8,7 @@ import { AMBER, LINE, WHO } from './look.mjs';
 import { ALL, arm, box, contact, litPlate, sheet } from './s2a_parts.mjs';
 import { smooth } from './s2a_bottle.mjs';
 import { coil, lying } from './s2a_tape.mjs';
-import { LAST_BOTTLE, onceAgain } from './s2a_twice.mjs';
+import { onceAgain, STANDS as LAST_BOTTLE } from './s2a_drink.mjs';
 
 export const GLOVE = { ...WHO.you.look, skin: ['#7fcdb8', '#ecfff4', '#1d6664'] };
 const LAVENDER = WHO.inBed.look.coat;

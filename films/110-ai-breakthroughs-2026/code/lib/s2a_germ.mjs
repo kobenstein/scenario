@@ -1,6 +1,6 @@
 // Place 17, rows 2.24 to 2.27: the germ, hard as marbles. A truckload of sand, one golden grain, a sleeping mouse, and a dish that says who has had it so far.
 import {
-  art, blob, form, H, halo, limb, lin, memo, mix, orb, osc, personF, prng, q4, ring, s2, scaled, sh, W, words, xo,
+  art, blob, flatLook, form, H, halo, limb, lin, memo, mix, orb, osc, personF, prng, q4, ring, s2, scaled, sh, W, words, xo,
 } from '../../../../bausatz/index.mjs';
 import { line, lit } from './line.mjs';
 import { AMBER, GOLD, LINE, WHO } from './look.mjs';
@@ -164,28 +164,40 @@ export function intoTheGlove(ctx, u, { t, s }, next) {
 }
 
 // ── 2.25 · forty-six billion grains ──
-const SAND = ['#b58d5e', '#f7dfae', '#7a5340'];
-const LEDGE = 470; // top of the ramp
-const [TOP, FOOT] = [960, 980]; // the hill: x of its top, y of its foot
+const SAND = ['#94593a', '#ffd38c', '#331a30'];
+const LEDGE = 352; // the edge the truck stands on, high above us
+const [TOP, FOOT] = [830, 842]; // the hill: x of its top, y of its foot. We stand at the bottom of it and look up
+const TRUCK = { k: 0.68, x: 34 };
+const LAMPS = [TRUCK.x + TRUCK.k * 196, LEDGE - TRUCK.k * 426]; // the two work lights above its cab, all the light there is
 const yard = () => memo('2a yard', () => art('2a yard', W + 120, H + 120, (c) => {
-  c.drawImage(litPlate('yard sky', W + 120, H + 120, [1150, 640], 640, [[0, '#103446'], [0.4, '#215c62'], [0.75, '#64a288'], [1, '#e6daa6']], { low: 0.08, high: 0.94, seed: 155 }), 0, 0);
+  c.drawImage(litPlate('yard sky', W + 120, H + 120, [LAMPS[0] + 180, LAMPS[1] + 160], 1000, [[0, '#17112c'], [0.3, '#3a2140'], [0.62, '#874a3e'], [1, '#f0ac68']], { low: 0.1, high: 0.96, power: 1.1, seed: 155 }), 0, 0);
   c.translate(60, 60);
-  form(c, box(-60, FLOOR - 24, W + 120, 300), '#5a5648', sh(0, FLOOR - 30, 0, FLOOR + 50, '#d9c48c', 0.7), sh(0, H + 60, 0, FLOOR + 60, '#2a2a3c', 0.8));
-  // the ramp the truck stands on, high above the yard
-  form(c, [[-60, LEDGE], [470, LEDGE], [470, FLOOR + 40], [-60, FLOOR + 90]], '#2c4c58', sh(520, 0, 200, 0, '#8fb49a', 0.6), sh(0, FLOOR + 90, 0, 560, '#101c34', 0.75));
-  for (let i = 1; i < 4; i++) form(c, box(-60, LEDGE + i * 108, 530, 5), '#1d3746');
-  form(c, box(-60, LEDGE - 6, 552, 30), '#6d8c84', sh(0, LEDGE - 12, 0, LEDGE + 10, '#f3e8b4', 0.8));
-  form(c, [[-60, FLOOR + 90], [470, FLOOR + 40], [640, H + 60], [-60, H + 60]], '#2a2a3c');
+  // other hills far behind, the lamps only touch their edges
+  for (const [x, y, w, tone] of [[1640, 640, 520, '#2c1a33'], [1230, 716, 420, '#3a2036']]) form(c, [[x - w, FOOT], [x - w * 0.42, y + 66], [x - 30, y], [x + 40, y + 6], [x + w * 0.5, y + 84], [x + w, FOOT]], tone, sh(x - w * 0.55, y - 20, x - w * 0.36, y + 60, '#c97f54', 0.6));
+  c.drawImage(litPlate('yard ground', W + 120, 320, [1420, 60], 880, [[0, '#1f1230'], [0.35, '#5a3038'], [0.7, '#b56c44'], [1, '#f0b26c']], { flat: 0.32, low: 0.1, high: 1.02, power: 1.3, seed: 191 }), -60, FOOT - 14);
+  const random = prng(192);
+  for (let i = 0; i < 90; i++) { // stones and wheel tracks
+    const [x, d, r] = [-60 + 2040 * random(), random(), random()];
+    const y = FOOT + 210 * d * d + 14;
+    const size = (3 + 9 * r) * (0.5 + d);
+    form(c, limb([[x + size * 0.6, y + size * 0.3], [x + size * 4, y + size * 1.7]], [size * 0.7, size * 0.3]), '#2a1630');
+    form(c, (q) => q.ellipse(x, y, size, size * 0.62, 0.2, 0, 7), '#5e3638', sh(x - size, y - size, x + size * 0.2, y + size * 0.2, '#ffc583', 0.85));
+  }
+  // the edge the truck stands on: concrete, seen from below, so nearly all of it lies in the dark
+  form(c, [[-60, LEDGE], [430, LEDGE], [404, FOOT + 6], [-60, FOOT + 60]], '#291831', sh(470, 0, 330, 0, '#8a4d42', 0.55), sh(0, FOOT + 60, 0, 520, '#120b20', 0.85));
+  for (let i = 1; i < 5; i++) form(c, box(-60, LEDGE + i * 92, 480, 4), '#170e24');
+  form(c, box(-60, LEDGE - 4, 512, 26), '#5e3640', sh(0, LEDGE - 10, 0, LEDGE + 8, '#ffcf92', 0.85));
 }));
-/** The hill at growth g: its outline from the left foot over the top to the right foot, and back in a flat bow in front */
+/** The hill at growth g: its outline from the left foot over the top to the right foot, and back in a bow that comes down close to us */
 const hill = (g) => {
-  const [high, half] = [100 + 500 * g, 300 + 540 * g];
+  const [high, left, right] = [70 + 432 * g, 260 + 610 * g, 260 + 580 * g];
+  const at = (u) => TOP + u * (u < 0 ? left : right);
   const over = Array.from({ length: 49 }, (_, i) => {
     const u = i / 24 - 1;
-    const slope = Math.max(0, 1 - Math.abs(u) ** 1.25) ** 1.08;
-    return [TOP + u * half, FOOT - high * slope * (1 + 0.012 * Math.sin(i * 0.9) + 0.006 * Math.sin(i * 2.3))];
+    const slope = Math.max(0, 1 - Math.abs(u) ** 1.2) ** 1.1;
+    return [at(u), FOOT - high * slope * (1 + 0.012 * Math.sin(i * 0.9) + 0.006 * Math.sin(i * 2.3))];
   });
-  const front = Array.from({ length: 23 }, (_, i) => { const u = 1 - (i + 1) / 12; return [TOP + u * half, FOOT + (20 + 26 * g) * Math.sqrt(1 - u * u) + 3 * Math.sin(i * 2.7)]; });
+  const front = Array.from({ length: 35 }, (_, i) => { const u = 1 - (i + 1) / 18; return [at(u), FOOT + (24 + 190 * g) * (1 - u * u) ** 1.7 + 4 * Math.sin(i * 1.7) * (1 - u * u)]; });
   return [...over, ...front];
 };
 const grains = () => memo('2a grains', () => art('2a grains', 1800, 760, (c) => {
@@ -217,10 +229,15 @@ function truck(ctx, t, x, y, tip, shake) {
   halo(ctx, x - 172, y - 104, 70, AMBER.light, 0.8, { grain: 0.1 });
   for (const wx of [x - 96, x + 230, x + 346]) wheel(wx);
 }
-/** The truck large on the ramp, its cab is out of the picture. Returns where the sand leaves it */
+/** The truck, small and high above us, with two work lights over its cab. Returns where the sand leaves it */
 function truckAbove(ctx, t, tip, shake) {
-  const [k, x] = [1.5, -290];
-  scaled(ctx, x, LEDGE, k, (c) => truck(c, t, 170, 0, tip, shake));
+  const { k, x } = TRUCK;
+  scaled(ctx, x, LEDGE, k, (c) => {
+    form(c, box(190, -440, 13, 300), '#241630', sh(206, 0, 194, 0, '#ffc583', 0.6));
+    truck(c, t, 170, 0, tip, shake);
+    form(c, box(142, -444, 108, 12), '#241630');
+    for (const lx of [164, 228]) { form(c, (q) => q.arc(lx, -426, 27, 0, 7), '#241630'); form(c, (q) => q.arc(lx + 3, -424, 20, 0, 7), '#fff6d8'); }
+  });
   const [a, out] = [0.72 * tip, [40, -44]];
   return [x + k * (580 + out[0] * Math.cos(a) - out[1] * Math.sin(a)), LEDGE + k * (-104 + out[0] * Math.sin(a) + out[1] * Math.cos(a))];
 }
@@ -237,9 +254,9 @@ function pouring(ctx, t, from, to, head, tail) {
   const via = [mix(from[0], to[0], 0.62), from[1] + 0.1 * (to[1] - from[1])];
   const at = (u) => [(1 - u) ** 2 * from[0] + 2 * u * (1 - u) * via[0] + u * u * to[0], (1 - u) ** 2 * from[1] + 2 * u * (1 - u) * via[1] + u * u * to[1]];
   const way = Array.from({ length: 9 }, (_, i) => at(mix(tail, head, i / 8)));
-  form(ctx, limb(way, way.map((_, i) => (1 - tail) * mix(26, 50, mix(tail, head, i / 8)) + 3 * Math.sin(t * 31 + i * 2))), SAND[0], (c) => {
+  form(ctx, limb(way, way.map((_, i) => (1 - tail) * mix(15, 44, mix(tail, head, i / 8)) + 2 * Math.sin(t * 31 + i * 2))), SAND[0], (c) => {
     for (let n = -1; n < 3; n++) c.drawImage(grains(), 0, ((t * 1300) % 700) - 760 + n * 700);
-  }, sh(to[0] + 90, 0, to[0] - 60, 0, SAND[1], 0.7), sh(from[0] + 60, from[1] + 160, from[0] + 130, from[1] + 40, SAND[2], 0.35));
+  }, sh(from[0] - 20, from[1] - 60, from[0] + 170, from[1] + 90, SAND[1], 0.95), sh(to[0] - 90, 0, to[0] + 30, 0, SAND[1], 0.6)); // the lamps shine through it from the left
   // loose grains beside it
   const random = prng(163);
   for (let i = 0; i < 60; i++) {
@@ -249,15 +266,56 @@ function pouring(ctx, t, from, to, head, tail) {
     form(ctx, (c) => c.arc(x + off * (34 + 60 * u), y - off * 24, r, 0, 7), SAND[i % 2]);
   }
 }
+/** The light of the two lamps in the dust: it runs over the hill and past you, down to us */
+function dusty(ctx, t, thick) {
+  const [x, y] = LAMPS;
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  for (const [a, b, strong] of [[0.1, 0.72, 0.16], [0.24, 0.56, 0.16]]) {
+    const far = (angle) => [x + 2400 * Math.cos(angle), y + 2400 * Math.sin(angle)];
+    ctx.save();
+    ctx.globalAlpha *= strong * thick;
+    form(ctx, [[x, y - 12], far(a), far(b), [x, y + 12]], null, sh(x + 60, y + 30, x + 1300, y + 640, '#ffc583', 1, 1.2));
+    ctx.restore();
+  }
+  ctx.restore();
+  for (let i = 0; i < 5; i++) halo(ctx, 420 + i * 190 + 30 * osc(t, 1, i), 330 + 60 * (i % 2) + 24 * osc(t, 1, i + 4), 300 + 40 * i, '#e39a5e', 0.2 * thick, { flat: 0.6, grain: 0.5 }); // dust that hangs in it
+  halo(ctx, x, y, 420, '#ffd594', 0.8, { grain: 0.2 });
+  halo(ctx, x, y, 150, '#fff6d8', 1, { grain: 0 });
+  for (const side of [-1, 1]) { halo(ctx, x + side * 22, y, 60, '#ffffff', 1, { grain: 0 }); form(ctx, (c) => c.arc(x + side * 22, y, 14, 0, 7), '#ffffff'); }
+}
+/** You with your back to us, and the shadow that the lamps throw from your feet down to us */
+function smallYou(ctx, t, nod) {
+  const [x, y, h] = [1500, 912, 372];
+  const [dx, dy] = [450, 262];
+  const pose = { t, hair: WHO.you.hair, back: 1, away: 0.5, arms: 'down', nod };
+  ctx.save();
+  ctx.transform(h / 1000, 0.03, -dx / 1000, -dy / 1000 * -1 * -1, x, y);
+  ctx.globalAlpha *= 0.8;
+  personF(ctx, 0, 0, 1000, { ...pose, look: flatLook('#1a0f28') });
+  ctx.restore();
+  contact(ctx, x + 12, y + 2, 90, '#120a1c', 0.8, 0.16);
+  personF(ctx, x, y, h, { ...pose, look: WHO.you.look, l: 1, r: 0.05 });
+}
+/** Close to us: a shovel stuck in the ground. That is what you would have to search with */
+function shovel(ctx) {
+  const [x, y] = [1846, 1010];
+  const top = [1770, 300];
+  form(ctx, limb([[x + 20, y + 60], [x + 200, y + 150]], [60, 20]), '#1a0f28');
+  form(ctx, limb([[x, y - 160], [mix(x, top[0], 0.5), mix(y - 160, top[1], 0.5)], top], [17, 15, 15]), '#6b3a34', sh(x - 90, 700, x - 22, 700, '#ffc583', 0.95), sh(x + 20, 640, x - 30, 640, '#24122a', 0.7));
+  form(ctx, limb([[top[0] - 74, top[1] + 8], [top[0] + 72, top[1] - 10]], [19, 19]), '#6b3a34', sh(0, top[1] - 24, 0, top[1] + 8, '#ffd9a0', 0.9), sh(0, top[1] + 30, 0, top[1], '#24122a', 0.7));
+  form(ctx, (c) => blob(c, [[x - 92, y - 176, 1], [x - 20, y - 196], [x + 78, y - 190, 1], [x + 112, y + 20], [x + 60, y + 150], [x - 60, y + 130], [x - 110, y - 10]]), '#4c4356', sh(x - 130, y - 80, x + 10, y - 40, '#ffd9a8', 0.85), sh(x + 140, y + 60, x + 10, y - 20, '#171022', 0.85));
+  form(ctx, limb([[x - 4, y - 190], [x + 8, y - 60], [x + 10, y + 40]], [20, 13, 3]), '#6f5f6c', sh(x - 26, 0, x + 6, 0, '#ffe3b8', 0.8));
+}
 export function sandHill(ctx, t, s, { grain = true, heap = true } = {}) {
   const w = sandWhen(s);
-  form(ctx, ALL, '#123a4c');
+  form(ctx, ALL, '#1a1028');
   ctx.drawImage(yard(), -60, -60);
   const [pours, g] = poured(t, w);
   const running = pours > 0 && t < w.program - 0.1;
   const tip = s2(lin(w.forty - 1.1, w.forty - 0.4, t)) * (1 - 0.3 * s2(lin(w.program - 0.3, w.program + 0.5, t)));
   const mouth = truckAbove(ctx, t, tip, running ? 0.006 * Math.sin(t * 50) : 0);
-  if (g > 0.001) contact(ctx, TOP + 60, FOOT + 22, 330 + 640 * g, '#1a1a2c', 0.75, 0.09);
+  if (g > 0.001) contact(ctx, TOP + 60, FOOT + 40 + 100 * g, 330 + 700 * g, '#170d22', 0.75, 0.16);
   const buried = s2(lin(w.billion, w.billion + 0.5, t)); // the capsules lie where they fell, until the sand has pushed them under
   if (heap && buried < 1) scaled(ctx, 110 * buried, -40 * buried, 1, (c) => capsules(c, 1e6, { first: 0, last: 1 }));
   const shape = hill(g);
@@ -266,7 +324,14 @@ export function sandHill(ctx, t, s, { grain = true, heap = true } = {}) {
   // the first of the sand is in the air for a moment, the last too
   const [head, tail] = [lin(w.forty - 0.7, w.forty - 0.4, t) ** 1.5, lin(w.program - 0.45, w.program - 0.1, t) ** 1.5];
   if (running) pouring(ctx, t, mouth, [top[0], top[1] + 70], head, tail); // its end is lost behind the top of the hill
-  if (g > 0.001) form(ctx, shape, SAND[0], (c) => { c.drawImage(grains(), 60, FOOT + 60 - 760); }, sh(1700, 260, 1000, 640, SAND[1], 0.75), sh(200, 940, 900, 640, SAND[2], 0.8));
+  // the lamps are on the left behind it: the slope towards them is bright, the one towards us goes dark
+  if (g > 0.001) form(ctx, shape, SAND[0], (c) => { c.drawImage(grains(), 0, H - 760); c.drawImage(grains(), 60, H - 1420); }, (c) => {
+    const [size, low] = [0.3 + 0.7 * g, FOOT + 24 + 190 * g];
+    // a ridge comes down from the top towards us, on its right begins the shade
+    const ridge = Array.from({ length: 41 }, (_, i) => { const u = i / 40; return [TOP + size * (190 * u ** 1.3 + (40 * Math.sin(u * 8.5) + 13 * Math.sin(u * 23) + 5 * Math.sin(u * 61)) * u ** 0.7), mix(top[1] - 6, low + 20, u)]; });
+    form(c, [...ridge, [W + 100, low + 20], [W + 100, top[1] - 80], [TOP, top[1] - 80]], 'rgba(95,49,56,0.86)', sh(TOP + 620 * size, 0, TOP + 40, 0, SAND[2], 0.95), sh(0, low + 30, 0, FOOT - 120 * size, SAND[2], 0.6));
+    form(c, [...ridge, [TOP - 100, low + 40], [-100, low + 40], [-100, top[1] - 80], [TOP, top[1] - 80]], null, sh(TOP - 560 * size, top[1] + 60 * size, TOP + 60 * size, low - 40, SAND[1], 0.95), sh(0, low + 10, 0, low - 170 * size, '#5f3138', 0.7));
+  });
   if (running) {
     // what jumps off where it lands
     const random = prng(157);
@@ -277,15 +342,15 @@ export function sandHill(ctx, t, s, { grain = true, heap = true } = {}) {
       if (head >= 1 && tail <= 0) form(ctx, (c) => c.arc(top[0] + way * 360 * age, top[1] - 90 * Math.sin(Math.PI * age * 0.9) * up + 260 * age * age, r, 0, 7), i % 2 ? SAND[1] : SAND[0]);
     }
   }
-  // you in front of it
-  contact(ctx, 1716, 1012, 130, '#1a1a2c', 0.8, 0.14);
-  personF(ctx, 1712, 1010, 480, { t, look: WHO.you.look, hair: WHO.you.hair, back: 1, away: 0.5, arms: 'pocket', nod: 0.5 * s2(lin(w.forty, w.billion + 0.5, t)), l: 0.9, r: 0.2 });
-  words(ctx, t, [{ w: '46', t: w.forty - 0.04 }, { w: 'BILLION', t: w.billion - 0.04 }], 1408, 214 - 330 * s2(lin(w.program - 0.35, w.program + 0.05, t)), { size: 186, align: 'center', color: '#fff6dc' });
+  smallYou(ctx, t, 0.6 * s2(lin(w.forty, w.billion + 0.5, t)));
+  dusty(ctx, t, 0.6 + 0.4 * s2(lin(w.forty - 0.5, w.billion, t)));
+  shovel(ctx);
+  words(ctx, t, [{ w: '46', t: w.forty - 0.04 }, { w: 'BILLION', t: w.billion - 0.04 }], 1360, 224 - 340 * s2(lin(w.program - 0.35, w.program + 0.05, t)), { size: 200, align: 'center', color: '#fff6dc' });
 
   // the line goes in like a needle and comes out with one grain
   if (t > w.program - 0.42) {
     const from = [1330, -120];
-    const goal = [930, 640];
+    const goal = [850, 560];
     const deep = dip * (1 - out);
     const tipAt = [mix(mix(from[0], goal[0], dip), HELD[0], out), mix(mix(from[1], goal[1], dip), HELD[1], out)];
     const start = [mix(from[0], 1180, out), -120];
@@ -302,7 +367,7 @@ export function sandHill(ctx, t, s, { grain = true, heap = true } = {}) {
     if (deep > 0.4) halo(ctx, tipAt[0], tipAt[1], 200, LINE.base, 0.5 * deep, { grain: 0.4 });
     if (out > 0.02) {
       const random = prng(158); // sand trickles off
-      for (let i = 0; i < 26; i++) { const age = lin(w.picked - 0.05 + 0.02 * i, w.picked + 0.7 + 0.02 * i, t); if (age > 0 && age < 1) form(ctx, (c) => c.arc(goal[0] + 50 + (random() - 0.5) * 170, mix(420, 700, age * age) - 180 * out * (1 - age), 2.4 + 2 * random(), 0, 7), SAND[1]); }
+      for (let i = 0; i < 26; i++) { const age = lin(w.picked - 0.05 + 0.02 * i, w.picked + 0.7 + 0.02 * i, t); if (age > 0 && age < 1) form(ctx, (c) => c.arc(goal[0] + 50 + (random() - 0.5) * 170, mix(400, 640, age * age) - 180 * out * (1 - age), 2.4 + 2 * random(), 0, 7), SAND[1]); }
       if (grain) goldGrain(ctx, tipAt[0], tipAt[1] + 18, 30 * s2(lin(0.12, 0.5, out)), t);
     }
   }
