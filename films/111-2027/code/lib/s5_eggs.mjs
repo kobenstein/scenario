@@ -1,14 +1,15 @@
 // 5.15 · The same people, now in full: an egg race in white coats. All of them run as fast as they can, their bodies fly up and down, and every egg lies still.
 // The camera runs beside them at the height of the eggs. So all eggs, near and far, lie exactly on the horizon: one straight line, and everything else is storm.
-import { art, blob, clamp, form, glide, H, halo, kf, lin, limb, mix, mixHex, orb, P, prng, q4, rgba, s2, sh, trace, W, words, xo } from '../../../../bausatz/index.mjs';
+// The way into it: the light in the cabin goes out, only his cap stays bright. It is an egg. Then the lamps of a stadium spring on, one mast after the other.
+import { art, blob, canvas, clamp, form, glide, H, halo, kf, lin, limb, memo, mix, mixHex, orb, P, prng, rgba, s2, sh, trace, W, words, xo } from '../../../../bausatz/index.mjs';
 import { POSE } from '../../../../bausatz/hands.mjs';
 import { dress, handShape, headF } from '../../../../bausatz/person-parts.mjs';
 import { smooth, through, timesOf } from './passage.mjs';
-import { lightOver, ringOfLight } from './s2_light.mjs';
+import { lightOver } from './s2_light.mjs';
 import { longArm } from './s5_arm.mjs';
 import { CAP, legsPlan, legsPose, legsWorld } from './s5_legs.mjs';
 import { bounce, ROUND, runningLegs, RUNNERS, stride } from './s5_run.mjs';
-import { cruise, once, ringGlow } from './s5_teile.mjs';
+import { cruise, hump, once } from './s5_teile.mjs';
 
 const TURN = 2 * Math.PI;
 const PERIOD = 0.54;
@@ -18,11 +19,12 @@ export const LINE = 632;
 const EGG = { up: 742, ahead: 318, tall: 128 };
 const COAT = ['#d8d6f6', '#fff3de', '#7f7acb'];
 
+/** dims = the light in the cabin goes, dark = only the cap is bright, swap = from here on it is the stadium, still without light, lamps = when the three masts spring on: the middle one, the right one, the left one */
 export function eggsPlan(s) {
   const a = s.r('5.15');
   const w = (phrase) => s.T.G(phrase, 0, a - 0.1);
   const end = s.r('5.16');
-  return { a, start: a - 0.42, nobody: w('nobody'), anymore: w('anymore'), careful: w('careful'), has: w('has'), slow: w('slow'), leaves: end - 0.62, end };
+  return { a, start: a - 0.42, dims: a - 0.2, dark: a + 0.08, swap: a + 0.14, lamps: [a + 0.2, a + 0.31, a + 0.41], lit: a + 0.66, nobody: w('nobody'), anymore: w('anymore'), careful: w('careful'), has: w('has'), slow: w('slow'), leaves: end - 0.62, end };
 }
 
 const shell = (x, y, size) => (q) => {
@@ -56,8 +58,23 @@ const FIELD = (p) => [
   { h: 880, kind: 0, hair: 'bun', skin: 'tan', off: 0.44, way: [[p.start, -560], [p.nobody, -420], [p.anymore, 30], [p.careful, 86], [p.end + 0.6, 120]] },
   { h: 1500, kind: 3, hair: 'short', skin: 'tan', off: 0, way: [[p.start, 690], [p.nobody + 0.4, 652], [p.slow, 640], [p.end + 0.6, 610]] },
 ];
-/** How close the camera is. It draws back from the egg of the nearest runner and then hardly moves */
-const zoomAt = (t, p) => Math.exp(kf(t, [[p.start, Math.log(3.1), q4], [p.nobody + 0.35, Math.log(1.0), s2], [p.end + 0.6, Math.log(1.03), s2]]));
+/** So close the camera is when the egg of the nearest runner lies there in the dark: it is as wide as the cap was */
+const NEAR = 1.36;
+/** How close the camera is. It draws back from that egg and then hardly moves */
+const zoomAt = (t, p) => Math.exp(kf(t, [[p.swap, Math.log(NEAR), s2], [p.nobody + 0.4, 0, s2], [p.end + 0.6, Math.log(1.03), s2]]));
+/** The camera on the field. put(c) = from its places to the screen, on(x, y) = the same for one point. At first that egg is in the middle · turned = so many px it has turned away to the right */
+function lensAt(t, p, turned = 0) {
+  const zoom = zoomAt(t, p);
+  const out = clamp((NEAR - zoom) / (NEAR - 1));
+  const nearest = FIELD(p).at(-1);
+  const middle = mix(glide(t, nearest.way) + (EGG.ahead * nearest.h) / 1000, W / 2, out);
+  const [x, y] = [W / 2 - turned, mix(560, LINE, out)];
+  return {
+    zoom,
+    put: (c) => { c.translate(x, y); c.scale(zoom, zoom); c.translate(-middle, -LINE); },
+    on: (px, py) => [x + zoom * (px - middle), y + zoom * (py - LINE)],
+  };
+}
 
 const lookOf = (skin, far) => once(`runner ${skin} ${far}`, () => {
   const look = dress(COAT, skin, { hair: { light: '#6b4528', tan: '#2a1c3a', brown: '#120f2c', deep: '#0c0a24' }[skin] });
@@ -154,12 +171,15 @@ const stand = () => art('stand of the egg race', STAND + LAPS, 330, (c) => {
 const sky = () => art('sky of the egg race', W + 120, H + 120, (c) => {
   form(c, (q) => q.rect(0, 0, W + 120, H + 120), '#12143f', sh(0, 700, 0, 120, '#7a4a9c', 0.95), sh(0, 0, 0, 420, '#0a0d38', 0.8));
 }, 0.6);
+/** How high their lamps hang */
+const LAMPS = LINE - 316;
+/** Where mast number i stands behind the stand */
+const mastAt = (i, moved) => ((((i * 760 - moved) % 3040) + 3040) % 3040) - 460;
 /** Light masts behind the stand, low enough to leave the sky to the words. None of them stands beyond its end */
 function masts(ctx, moved, ends) {
   for (let i = 0; i < 4; i++) {
-    const x = ((((i * 760 - moved) % 3040) + 3040) % 3040) - 460;
+    const [x, y] = [mastAt(i, moved), LAMPS];
     if (x > ends - 200) continue;
-    const y = LINE - 316;
     form(ctx, (q) => q.rect(x - 7, y, 14, 220), '#2b2874');
     halo(ctx, x, y, 330, '#ffd9a0', 0.5, { grain: 0.35 });
     halo(ctx, x, y, 150, '#fff2d2', 0.85, { grain: 0.2 });
@@ -249,19 +269,12 @@ const ranBy = (t, p) => (ROUND / PERIOD) * (t - p.a);
 function eggsWorld(ctx, t, s, past = null) {
   const p = eggsPlan(s);
   const run = ranBy(t, p);
-  const zoom = zoomAt(t, p);
   const turned = past?.turned ?? 0;
+  const lens = lensAt(t, p, turned);
   const people = FIELD(p).map((one, i, all) => ({ ...one, x: glide(t, one.way) - 0.0009 * one.h * turned, far: [0.42, 0.32, 0.2, 0.08, 0][i], near: i === all.length - 1 }));
-  const first = people.at(-1);
-  const out = clamp((3.1 - zoom) / 2.1);
-  const lens = (c) => {
-    c.translate(W / 2 - turned, mix(560, LINE, out));
-    c.scale(zoom, zoom);
-    c.translate(-mix(first.x + (EGG.ahead * first.h) / 1000, W / 2, out), -LINE);
-  };
   const ends = 1936 - GLIDES * (run - ranBy(p.leaves, p)); // the end of the stand: its pennant comes into the picture first, then its wall, and what lies behind it only when we turn
-  const seen = W / 2 - turned + zoom * (ends - W / 2);
-  const lean = (0.9 * (seen - W / 2)) / zoom;
+  const [seen] = lens.on(ends, LINE);
+  const lean = (0.9 * (seen - W / 2)) / lens.zoom;
   const over = (c) => {
     for (const x of past ? [-60, W + 60] : [-60]) c.drawImage(sky(), x, -60, W + 120, H + 120);
     masts(c, 0.05 * run, ends);
@@ -269,14 +282,14 @@ function eggsWorld(ctx, t, s, past = null) {
   if (past) {
     past.beyond(ctx);
     if (seen < -560) return;
-    lightOver(ctx, 'the sky of the stadium', (c) => { lens(c); over(c); }, (c) => { // its light reaches a little way beyond the wall
+    lightOver(ctx, 'the sky of the stadium', (c) => { lens.put(c); over(c); }, (c) => { // its light reaches a little way beyond the wall
       const mask = c.createLinearGradient(seen - 40, 0, seen + 520, 0);
       for (const [at, a] of [[0, 1], [0.25, 0.8], [0.6, 0.25], [1, 0]]) mask.addColorStop(at, `rgba(0,0,0,${a})`);
       return mask;
     });
   }
   ctx.save();
-  lens(ctx);
+  lens.put(ctx);
   if (!past) over(ctx);
   ctx.save();
   if (past) {
@@ -293,7 +306,7 @@ function eggsWorld(ctx, t, s, past = null) {
   ctx.restore();
   if (ends < W + 240) lastWall(ctx, ends, lean, t);
   for (const one of people) {
-    if (W / 2 - turned + zoom * (one.x + 0.6 * one.h - W / 2) < 0) continue;
+    if (lens.on(one.x + 0.6 * one.h, 0)[0] < 0) continue;
     if (floor(one.h) < H + 20) castShadow(ctx, one, t);
     runner(ctx, one.x, one.h, t, one);
   }
@@ -319,24 +332,81 @@ function text(ctx, t, p) {
 }
 export const eggs = (ctx, t, s) => eggsWorld(ctx, t, s);
 
-// ── 5.14 → 5.15: his cap becomes an egg ──
+// ── 5.14 → 5.15: the light in the cabin goes out, and his cap is an egg ──
+/** Makes night of the picture, except where lamps shine. pools = [x, y, radius, much, core] on the screen, core = up to this share of the radius all is bright · day 0..1 = light everywhere · deep 0..1 = how dark the night is: at 1 nothing can be made out any more */
+function lampsOnly(ctx, { day, deep, pools }) {
+  const [rim, small] = [40, 0.25];
+  const [sheet, c] = memo('sheet for the lamps of the egg race', () => canvas((W + 2 * rim) * small, (H + 2 * rim) * small));
+  const all = () => c.fillRect(-rim, -rim, W + 2 * rim, H + 2 * rim);
+  c.reset();
+  c.scale(small, small);
+  c.translate(rim, rim);
+  c.fillStyle = mixHex('#14164a', '#05061c', deep);
+  all();
+  c.globalCompositeOperation = 'lighter';
+  for (const [x, y, radius, much, core = 0.5] of pools) {
+    if (much <= 0 || radius < 2) continue;
+    const light = c.createRadialGradient(x, y, 0, x, y, radius);
+    for (const [share, a] of [[0, 1], [0.32, 0.62], [0.64, 0.2], [1, 0]]) light.addColorStop(mix(core, 1, share), rgba('#ffffff', a * much));
+    c.fillStyle = light;
+    all();
+  }
+  c.globalCompositeOperation = 'source-over';
+  c.fillStyle = rgba('#ffffff', clamp(day));
+  all();
+  ctx.save();
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.drawImage(sheet, -rim, -rim, W + 2 * rim, H + 2 * rim);
+  ctx.restore();
+}
+/** The one egg in the dark, (x, y) = its middle, size = px per unit of the nearest runner. shell 0..1 = as round as the cap … an egg, held = how much of the rim of the spoon is before it */
+function eggInTheDark(ctx, x, y, size, shell, held) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(size, size * mix(0.8, 1, shell));
+  ctx.globalAlpha *= shell;
+  egg(ctx, 0, 0, EGG.tall, { glow: 0.35 * (1 - held) });
+  ctx.globalAlpha *= held;
+  spoon(ctx, 0, 0, [0, 0], true);
+  ctx.restore();
+}
 export const capIsAnEgg = {
-  k: 'fn', lead: 0.42, dur: 1.02,
+  k: 'fn', lead: 0.42, dur: 1.1,
   fn(ctx, u, before, after, t, s) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    const { zoom, x, ground } = legsPose(t, legsPlan(s));
-    const cap = { x: W / 2 + (CAP.x - x) * zoom, y: ground + CAP.y * zoom, r: 1 };
-    const near = cruise(u / 0.9);
-    const closer = Math.exp(Math.log(6.2) * near);
-    const [mx, my] = [mix(cap.x, W / 2, near), mix(cap.y, 560, near)]; // where the cap is now. The egg grows out of it and moves with it
-    through(ctx, cap, { x: mx, y: my, r: closer }, (c) => legsWorld(c, t, s, { closer }));
-    const open = clamp((u - 0.27) / 0.73);
-    const radius = 1350 * open ** 2.1;
-    if (radius > 1) {
-      lightOver(ctx, 'the egg', (c) => { c.save(); c.translate(mx - W / 2, my - 560); eggsWorld(c, t, timesOf(s, '5.15', '5.16')); c.restore(); }, ringOfLight(mx, my, 0, radius, Math.min(50, 3 * radius) + 0.4 * radius));
-      ringGlow(ctx, mx, my, radius, 70 + 0.3 * radius, '#ffe2ae', 0.5 * Math.sin(Math.PI * open));
+    const own = timesOf(s, '5.15', '5.16');
+    const p = eggsPlan(own);
+    const size = (NEAR * FIELD(p).at(-1).h) / 1000;
+    const deep = 1 - smooth(0.02, 0.12, Math.abs(t - p.swap)); // one place becomes the other while only the egg can be seen
+    if (t < p.swap) { // closer to the cap, while the light goes. At last only it is bright
+      const { zoom, x, ground } = legsPose(t, legsPlan(s));
+      const cap = { x: W / 2 + (CAP.x - x) * zoom, y: ground + CAP.y * zoom, r: 1 };
+      const near = cruise(lin(p.start, p.swap, t));
+      const last = (0.385 * EGG.tall * size) / (CAP.r * zoom); // then the cap is as wide as the egg
+      const closer = Math.exp(Math.log(last) * near);
+      const [mx, my] = [mix(cap.x, W / 2, near), mix(cap.y, 560, near)];
+      through(ctx, cap, { x: mx, y: my, r: closer }, (c) => legsWorld(c, t, s, { closer }));
+      const light = [mx, my, mix(1500, 430, smooth(p.dims, p.swap, t)), 1 - smooth(p.dark - 0.04, p.swap, t), 0.06];
+      lampsOnly(ctx, { day: 1 - smooth(p.dims, p.dark, t), deep, pools: [light] });
+      const shell = smooth(p.dark - 0.1, p.dark, t);
+      if (shell > 0) eggInTheDark(ctx, mx, my, (size * closer) / last, shell, 0);
+      return undefined;
     }
+    const lens = lensAt(t, p);
+    const nearest = FIELD(p).at(-1);
+    const [ex, ey] = lens.on(glide(t, nearest.way) + (EGG.ahead * nearest.h) / 1000, LINE);
+    eggsWorld(ctx, t, own);
+    const held = smooth(p.swap, p.swap + 0.16, t);
+    const three = [2, 3, 1].map((i, turn) => { // the middle one first, then the right one, then the left one. The lamps themselves are there at once, their light on the field takes a moment
+      const [x, y] = lens.on(mastAt(i, 0.05 * ranBy(t, p)), LAMPS);
+      const since = t - p.lamps[turn];
+      return { x, y, lamp: smooth(0, 0.08, since), field: smooth(0, 0.24, since), first: hump(since, 0, p.lit - p.lamps[2]) };
+    });
+    const pools = [[ex, ey, 430 * held, held], ...three.flatMap(({ x, y, lamp, field }) => [[x, y, 240, lamp, 0.35], [x, y + 560, 1250, 0.75 * field, 0.3]])];
+    lampsOnly(ctx, { day: smooth(p.lamps[2], p.lit, t), deep, pools });
+    for (const { x, y, first } of three) halo(ctx, x, y, 520, '#fff2d2', 0.5 * first, { grain: 0.25 });
+    if (held < 1) eggInTheDark(ctx, ex, ey, (lens.zoom * nearest.h) / 1000, 1, held);
     return undefined;
   },
 };
