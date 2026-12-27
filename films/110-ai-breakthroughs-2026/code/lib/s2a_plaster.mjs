@@ -7,7 +7,7 @@ import { aim, hand, POSE } from '../../../../bausatz/hands.mjs';
 import { line } from './line.mjs';
 import { LINE, WHO } from './look.mjs';
 import { ALL, box, contact, litPlate, sheet } from './s2a_parts.mjs';
-import { TAPE } from './s2a_tape.mjs';
+import { coil, TAPE } from './s2a_tape.mjs';
 import { footUp, GLOVE, reelAt } from './s2a_ward.mjs';
 
 export const PLASTER = { x: 1120, y: 470, r: 150 };
@@ -44,6 +44,7 @@ function unitWord(ctx, x, flip) {
   const lean = Math.cos(Math.PI * flip);
   ctx.save();
   ctx.translate(x, 0);
+  form(ctx, box(-270, -92, 540, 184), '#8b7a68'); // the metal window in which the flap sits
   form(ctx, box(-262, -84, 524, 168), '#f6ecd0', sh(0, 90, 0, -60, '#b9a486', 0.4));
   ctx.transform(1, 0, 0, Math.max(0.03, Math.abs(lean)), 0, 0);
   form(ctx, box(-262, -84, 524, 168), lean > 0 ? '#f6ecd0' : '#2f8f78', sh(0, 90, 0, -60, lean > 0 ? '#b9a486' : '#0d4a4a', 0.4 + 0.4 * (1 - Math.abs(lean))));
@@ -64,6 +65,7 @@ export function feetToDays(ctx, t, s, { tape = true } = {}) {
   halo(ctx, 1500, 250, 560, '#ffd9a8', 0.35, { grain: 0.1 });
   halo(ctx, 960, BAND.y + 190, 1500, '#0a0c26', 0.6, { op: 'source-over', flat: 0.13, grain: 0 });
   if (!tape) return;
+  holding(ctx, t, s, 'behind');
   ctx.save();
   ctx.translate(BAND.x, BAND.y + 4 * osc(t));
   ctx.rotate(BAND.tilt);
@@ -71,15 +73,15 @@ export function feetToDays(ctx, t, s, { tape = true } = {}) {
   const flip = lin(soon - 0.1, soon + 0.2, t);
   unitWord(ctx, 0, s2(flip));
   ctx.restore();
-  holding(ctx, t, s);
+  holding(ctx, t, s, 'before');
 }
-/** Your fingers hold the tape at the right. away 0..1 = they let go and leave the picture */
-function holding(ctx, t, s, away = 0) {
+/** Your hand holds the tape at the right, the fingers behind it, the thumb on it. only = 'behind' | 'before' the tape, away 0..1 = it lets go and leaves the picture */
+function holding(ctx, t, s, only, away = 0) {
   if (away >= 1) return;
-  const options = { look: GLOVE, plain: true, girth: 1.06, pose: POSE.fold, yaw: 196, pitch: 0.6, roll: -62, t, l: 0.4, r: 0.9, top: 0.7, shade: 0.75 };
-  const grip = [1560 + pullOf(t, s) * 0.5 + 420 * away, 520 + 120 + 760 * away];
+  const options = { look: GLOVE, plain: true, girth: 1.06, pose: POSE.fold, yaw: 24, pitch: 0.6, roll: -58, grip: { face: [0, 0, 1], along: [1, 0, 0] }, t, l: 0.4, r: 0.9, top: 0.7, shade: 0.75 };
+  const grip = [1560 + pullOf(t, s) * 0.5 + 420 * away, 520 + 56 + 760 * away];
   const [x, y] = aim(grip, 'thumb', 660, options);
-  hand(ctx, x, y, 660, { ...options, elbow: [x + 700, y + 560] });
+  hand(ctx, x, y, 660, { ...options, only, elbow: [x + 700, y + 560] });
 }
 /** 2.28 → 2.29: the roll runs towards us and pulls its tape across the whole picture */
 export function rollsToUs(ctx, u, { t, s }, next) {
@@ -133,26 +135,35 @@ const back = () => memo('2a behind the arm', () => art('2a behind the arm', W + 
   c.translate(60, 60);
   form(c, box(-60, 520, W + 120, 14), '#1a4a54', sh(0, 518, 0, 534, '#b9e6c0', 0.5));
 }));
-/** Upper and lower edge of the arm at x */
-const upper = (x) => 292 + 44 * Math.cos((x - 1180) / 330) * -1 + (x < 700 ? (700 - x) * 0.13 : 0);
-const lower = (x) => 786 - 26 * Math.cos((x - 1050) / 380) - (x < 700 ? (700 - x) * 0.11 : 0);
-const bareArm = () => memo('2a bare arm', () => art('2a bare arm', W + 320, 700, (c) => {
+/** You hold it out to us, the hand a little higher than the shoulder: turned by TILT round the plaster. Along it runs its own x, upper and lower are its edges */
+const TILT = 0.2;
+const tilted = (ctx, paint) => {
+  ctx.save();
+  ctx.translate(PLASTER.x, PLASTER.y);
+  ctx.rotate(TILT);
+  ctx.translate(-PLASTER.x, -PLASTER.y);
+  paint(ctx);
+  ctx.restore();
+};
+const upper = (x) => 292 - 26 * Math.cos((x - 1180) / 330) + (x < 700 ? (700 - x) * 0.09 : 0);
+const lower = (x) => 652 + 18 * Math.cos((x - 1150) / 380) - (x < 700 ? (700 - x) * 0.1 : 0);
+const bareArm = () => memo('2a bare arm', () => art('2a bare arm', W + 320, 620, (c) => {
   const [base, light, dark] = WHO.you.look.skin;
   c.translate(160, -180);
-  const xs = Array.from({ length: 60 }, (_, i) => -140 + i * 38);
+  const xs = Array.from({ length: 45 }, (_, i) => -140 + i * 38); // it ends inside the sleeve
   form(c, [...xs.map((x) => [x, upper(x)]), ...xs.slice().reverse().map((x) => [x, lower(x)])], base,
-    sh(0, 230, 0, 460, light, 0.6), sh(0, 840, 0, 480, dark, 0.95), sh(-140, 0, 420, 0, dark, 0.35));
-  form(c, limb([[420, 610], [640, 660], [900, 668]], [3, 12, 3]), null, sh(0, 700, 0, 620, dark, 0.35)); // the muscle
-  form(c, limb([[210, 392], [240, 470], [226, 560]], [2, 6, 2]), null, sh(200, 0, 250, 0, dark, 0.4)); // the crook of the arm
+    sh(0, 230, 0, 430, light, 0.7), sh(0, 710, 0, 430, dark, 0.95), sh(-140, 0, 420, 0, dark, 0.35));
+  form(c, limb([[420, 540], [640, 572], [900, 580]], [3, 12, 3]), null, sh(0, 610, 0, 540, dark, 0.35)); // the muscle
+  form(c, limb([[210, 372], [240, 440], [226, 520]], [2, 6, 2]), null, sh(200, 0, 250, 0, dark, 0.4)); // the crook of the arm
 }));
-/** The sleeve, pushed up to x: a thick roll, behind it the coat */
+/** The sleeve, pushed up to x: a thick roll, behind it the coat as far as the shoulder */
 function sleeve(ctx, x) {
   const [base, light, dark] = WHO.you.look.coat;
-  const tall = (px) => [upper(px) - 34, lower(px) + 40];
-  const [top, foot] = tall(x);
-  form(ctx, (c) => blob(c, [[x + 40, top - 6], [x + 360, top - 60], [W + 160, top - 90], [W + 160, foot + 120], [x + 360, foot + 60], [x + 40, foot + 6]]), base, sh(0, top - 80, 0, top + 230, light, 0.75), sh(0, foot + 90, 0, foot - 210, dark, 0.85));
-  for (const [dx, deep] of [[250, 20], [420, 34]]) form(ctx, limb([[x + dx, top - 20], [x + dx + deep, (top + foot) / 2], [x + dx - 10, foot + 26]], [3, 15, 4]), dark, sh(x + dx + 24, 0, x + dx, 0, light, 0.6));
-  for (const [dx, w] of [[86, 54], [30, 56]]) form(ctx, limb([[x + dx, top - 26], [x + dx - 14, top + 60], [x + dx - 20, (top + foot) / 2], [x + dx - 14, foot - 60], [x + dx, foot + 26]], [w * 0.6, w, w * 1.04, w, w * 0.6]), base, sh(x + dx - w * 1.2, 0, x + dx, 0, light, 0.8), sh(x + dx + w, 0, x + dx + w * 0.2, 0, dark, 0.7), sh(0, foot + 40, 0, foot - 200, dark, 0.7));
+  const [top, foot] = [upper(x) - 28, lower(x) + 30];
+  const middle = (top + foot) / 2;
+  form(ctx, (c) => blob(c, [[x + 40, top - 4], [1500, top - 26], [1660, top + 20], [1740, middle - 20], [1690, foot + 10], [1520, foot + 34], [x + 40, foot + 4]]), base, sh(0, top - 70, 0, top + 190, light, 0.8), sh(0, foot + 60, 0, foot - 190, dark, 0.8));
+  for (const [dx, deep] of [[170, 18]]) form(ctx, limb([[x + dx, top - 2], [x + dx + deep, middle], [x + dx - 10, foot + 8]], [3, 12, 4]), dark, sh(x + dx + 20, 0, x + dx, 0, light, 0.6));
+  for (const [dx, w] of [[78, 44], [28, 46]]) form(ctx, limb([[x + dx, top - 20], [x + dx - 12, top + 50], [x + dx - 16, middle], [x + dx - 12, foot - 50], [x + dx, foot + 20]], [w * 0.6, w, w * 1.04, w, w * 0.6]), base, sh(x + dx - w * 1.2, 0, x + dx, 0, light, 0.8), sh(x + dx + w, 0, x + dx + w * 0.2, 0, dark, 0.7), sh(0, foot + 40, 0, foot - 160, dark, 0.7));
 }
 const when = (s) => ({ hold: s.w('hold'), arm: s.w('arm'), number: s.w('number'), sixteen: s.w('sixteen') });
 /** The arm breathes a little, and lies still when the plaster has to be in its exact place */
@@ -170,18 +181,25 @@ export function yourArm(ctx, t, s, { strip = true } = {}) {
   const deep = (k - 1) * 260;
   ctx.drawImage(back(), -60 + deep, -60);
   halo(ctx, 1240, 180, 560, '#fff0c0', 0.3, { grain: 0.1 });
-  // far behind you look away, on purpose
-  const away = s2(lin(w.hold - 0.1, w.hold + 0.5, t));
-  personF(ctx, 330 + deep, 742, 640, { t, look: WHO.you.look, hair: WHO.you.hair, arms: 'down', turn: mix(0.1, -0.85, away), nod: mix(0, 0.5, away) + 0.06 * osc(t, 1, 2), lean: -20 * away, l: 0.4, r: 1 });
+  // in front, half out of the picture, the roll it was torn from
+  form(ctx, box(-160, 984, W + 320, 200), '#17424c', sh(0, 978, 0, 1040, '#b9e6c0', 0.55));
+  contact(ctx, 330 + deep, 1064, 300, '#071c28', 0.8, 0.12);
+  coil(ctx, 330 + deep, 906, 166, 0.4, { light: [1, -1] });
+  // your arm leads to you: you look at it once, and then away, on purpose
+  const away = s2(lin(w.arm - 0.25, w.arm + 0.35, t));
+  personF(ctx, 1758, 2350, 2260, { t, look: WHO.you.look, hair: WHO.you.hair, arms: 'none', turn: mix(-0.62, 0.86, away), nod: mix(-0.3, 0.35, away) + 0.05 * osc(t, 1, 2), l: 0.8, r: 0.4 });
   ctx.translate(0, liftOf(t, s));
-  form(ctx, (c) => blob(c, [[-160, 840], [500, 900], [1200, 890], [2100, 960], [2100, 1240], [-160, 1240]]), null, (c) => { c.globalAlpha *= 0.6; sh(0, 800, 0, 1010, '#071c28', 1)(c); });
-  ctx.drawImage(bareArm(), -160, 180);
+  tilted(ctx, (c) => c.drawImage(bareArm(), -160, 180));
   if (strip) {
     const u = roundness(t, w);
-    disc(ctx, PLASTER.x, PLASTER.y, PLASTER.r, { u, shown: xo(lin(w.sixteen - 0.3, w.sixteen + 0.02, t)) });
+    ctx.save();
+    ctx.translate(PLASTER.x, PLASTER.y);
+    ctx.rotate(TILT * (1 - u)); // a strip lies across the arm, the round plaster has its number upright
+    disc(ctx, 0, 0, PLASTER.r, { u, shown: xo(lin(w.sixteen - 0.3, w.sixteen + 0.02, t)) });
+    ctx.restore();
   }
-  const edge = kf(t, [[w.hold - 0.5, 600], [w.hold - 0.2, 820, s2], [w.hold - 0.14, 820], [w.hold + 0.24, 1430, s2]]) + 10 * osc(t, 1, 3);
-  sleeve(ctx, edge);
+  const edge = kf(t, [[w.hold - 0.5, 600], [w.hold - 0.2, 820, s2], [w.hold - 0.14, 820], [w.hold + 0.24, 1386, s2]]) + 8 * osc(t, 1, 3);
+  tilted(ctx, (c) => sleeve(c, edge));
   // the line waits above it, curious, and does not touch
   const comes = xo(lin(w.number - 0.1, w.number + 0.5, t));
   if (comes > 0) {
@@ -204,24 +222,27 @@ export function roundTheArm(ctx, u, { t, s }, next) {
   // the strip: full width → upright, as long as the arm is thick. In the end it is the one that lies on the arm
   const k = mix(1.1, 1, s2(lin(next.a - 0.4, endOf(next) - 0.02, t)));
   const long = mix(1300, LONG * k, s2(lin(0.2, 1, u)));
+  const lets = lin(0, 0.5, u) ** 1.6;
+  holding(ctx, t, s, 'behind', lets);
   ctx.save();
   const foot = PLASTER.y + liftOf(t, next) * k;
+  const across = TILT * (1 - roundness(t, when(next)));
   ctx.translate(mix(BAND.x, PLASTER.x, share), mix(BAND.y + 4 * osc(t), foot, share));
-  ctx.rotate(mix(BAND.tilt, -Math.PI / 2, s2(u)));
+  ctx.rotate(mix(BAND.tilt, across - Math.PI / 2, s2(u)));
   ctx.transform(k ** share, 0, 0, k ** share, 0, 0);
   contact(ctx, 0, 40, long, '#0a0c26', 0.4 * s2(lin(0, 0.3, u)) * (1 - share), 0.2);
   band(ctx, long / k ** share, pullOf(t, s));
   const word = 1 - s2(lin(0, 0.45, u));
   if (word > 0.02) { ctx.save(); ctx.transform(1, 0, 0, word, 0, 0); unitWord(ctx, 0, 1); ctx.restore(); }
   ctx.restore();
-  holding(ctx, t, s, lin(0, 0.5, u) ** 1.6);
+  holding(ctx, t, s, 'before', lets);
   const lies = s2(lin(0.7, 0.95, u)); // the last bit of the way it takes on the light of the arm
   if (lies <= 0) return;
   // the plaster goes along with the strip: same place, same turn, same length, so there is only ever one
   ctx.save();
   ctx.globalAlpha *= lies;
   ctx.translate(mix(BAND.x, PLASTER.x, share), mix(BAND.y + 4 * osc(t), foot, share));
-  ctx.rotate(mix(BAND.tilt, -Math.PI / 2, s2(u)) + Math.PI / 2);
+  ctx.rotate(mix(BAND.tilt, across - Math.PI / 2, s2(u)) + Math.PI / 2);
   ctx.transform(k ** share, 0, 0, long / LONG, 0, 0);
   disc(ctx, 0, 0, PLASTER.r, { u: roundness(t, when(next)), shown: 0 });
   ctx.restore();
