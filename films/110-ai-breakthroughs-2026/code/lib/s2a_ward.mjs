@@ -2,7 +2,7 @@
 import {
   art, blob, clamp, form, H, halo, kf, limb, lin, memo, mix, orb, osc, personF, personS, plate, prng, q4, ring, rgba, s2, scaled, sh, spline, type, W, xo,
 } from '../../../../bausatz/index.mjs';
-import { aim, changeHand, hand, handInHand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
+import { aim, hand, handAt, handInHand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { line, lit } from './line.mjs';
 import { AMBER, LINE, WHO } from './look.mjs';
 import { ALL, arm, box, contact, litPlate, sheet } from './s2a_parts.mjs';
@@ -60,13 +60,14 @@ const behindGlass = () => memo('2a room behind', () => art('2a room behind', PAN
   c.drawImage(litPlate('room behind', PANE[2], PANE[3], [760, 190], 560, [[0, '#1c1c46'], [0.35, '#4d3f6c'], [0.7, '#b07a6c'], [1, '#ffd49a']], { low: 0.06, high: 0.95, power: 1.2, seed: 143 }), 0, 0);
   form(c, box(0, 486, PANE[2], 80), '#2b2552', sh(PANE[2], 480, 300, 540, '#c98a6c', 0.6));
 }));
-const lampStand = (c, x, y) => {
-  form(c, limb([[x, y + 250], [x, y + 40], [x - 26, y - 20], [x - 70, y - 26]], [6, 6, 6, 6]), '#5a4a5c');
+/** foot = where its pole ends */
+const lampStand = (c, x, y, foot = y + 250) => {
+  form(c, limb([[x, foot], [x, y + 40], [x - 26, y - 20], [x - 70, y - 26]], [6, 6, 6, 6]), '#5a4a5c', sh(x - 14, 0, x + 2, 0, AMBER.light, 0.7));
   form(c, [[x - 118, y + 18], [x - 88, y - 44], [x - 46, y - 40], [x - 34, y + 22]], '#d98a50', sh(x - 76, y + 30, x - 76, y - 30, AMBER.core, 0.9));
 };
 /** Water runs off the coat and stands in a puddle */
 function drips(ctx, t, x, y) {
-  form(ctx, (c) => c.ellipse(x + 14, y + 4, 172, 22, 0, 0, 7), '#2b5478', sh(x + 190, 0, x - 60, 0, '#e0a878', 0.7));
+  form(ctx, (c) => blob(c, [[-150, 2], [-96, -12], [-20, -8], [70, -17], [150, -9], [236, -3], [250, 9], [150, 15], [96, 25], [10, 20], [-70, 27], [-138, 16]].map(([a, b]) => [x + a, y + 4 + b])), '#1b3c60', sh(x + 270, 0, x + 60, 0, '#c98f70', 0.75), sh(0, y + 34, 0, y + 2, '#0c1a3a', 0.6));
   for (let i = 0; i < 3; i++) {
     const age = (t * 0.9 + i * 0.37) % 1;
     form(ctx, (c) => c.ellipse(x - 60 + 66 * i, y + 4, 8 + 44 * age, 2 + 6 * age, 0, 0, 7), null, (c) => { c.globalAlpha *= 0.35 * (1 - age); c.fillStyle = '#d8f0f4'; c.fillRect(0, 0, W, H); });
@@ -229,9 +230,10 @@ export function kneeZip(ctx, t, s, { bare = false } = {}) {
   return [mix(960, tab[0], near), mix(500, tab[1], near)];
 }
 const PULL = { size: 560, look: WHO.you.look, pose: POSE.pinch, yaw: 58, pitch: 0.6, roll: -46, l: 0.3, r: 0.9, top: 0.8, shade: 0.7 };
+const [PULL_ARM, PULL_WAY] = [1700, -0.54]; // its arm: long enough to leave the picture, and in which direction
 function pullHand(ctx, t, [tx, ty]) {
   const [x, y] = aim([tx + 12, ty - 6], 'grip', PULL.size, PULL);
-  hand(ctx, x, y, PULL.size, { ...PULL, t, elbow: [x + 700, y - 420] });
+  hand(ctx, x, y, PULL.size, { ...PULL, t, elbow: [x + PULL_ARM * Math.cos(PULL_WAY), y + PULL_ARM * Math.sin(PULL_WAY)] });
 }
 
 /** 2.21 → 2.22: through the pane, down to the blanket. Its fold is the seam of the zip */
@@ -255,8 +257,10 @@ export function toTheKnee(ctx, u, { before, after }) {
 const linen = () => memo('2a linen', () => art('2a linen', W + 120, H + 120, (c) => {
   c.drawImage(litPlate('linen', W + 120, H + 120, [1200, 330], 680, [[0, '#26295a'], [0.4, '#57538a'], [0.75, '#bda8bd'], [1, '#ffe9c8']], { flat: 0.7, low: 0.06, high: 0.97, seed: 146 }), 0, 0);
   c.translate(60, 60);
-  for (const [a, b, d, r] of [[[-60, 700], [480, 820], [1100, 1140], 30], [[1980, 560], [1500, 900], [1260, 1140], 34], [[-60, 420], [300, 520], [560, 470], 20], [[1980, 330], [1640, 440], [1480, 420], 18], [[620, 1140], [800, 960], [980, 900], 22]]) {
-    form(c, limb([a, b, d], [5, r, 4]), '#8f86b4', sh(0, b[1] + r * 2, 0, b[1] - r * 1.4, '#fff3e0', 0.75));
+  for (const [a, b, d, r] of [[[-120, 780], [480, 860], [1000, 1200], 44], [[2040, 640], [1560, 900], [1300, 1200], 48], [[-120, 330], [240, 430], [560, 440], 26], [[2040, 250], [1700, 380], [1440, 400], 24]]) {
+    // a fold: a soft valley in the shadow and beside it the ridge that catches the lamp
+    form(c, limb([a, b, d].map(([px, py]) => [px, py + r]), [r * 1.6, r, 1]), '#3c3b74', sh(0, b[1] + r * 3, 0, b[1], '#4b4880', 0.9));
+    form(c, limb([a, b, d], [r * 1.2, r * 0.7, 1]), '#4e4a84', sh(0, b[1] - r * 1.6, 0, b[1] + r * 0.5, '#8d84b0', 0.6));
   }
 }));
 /** Three times the same two hands, earlier: each is painted once, 720×400 */
@@ -286,8 +290,10 @@ const reachOut = (t, s) => {
   const [held, now, pull, gloves] = [s.w('that hand'), s.w('now'), s.w('pull'), s.w('gloves')];
   const back = s2(lin(now - 0.1, now + 0.6, t)); // it draws back
   return {
-    held, back, gloves,
-    on: lin(pull - 0.16, gloves + 0.1, t),
+    held, back,
+    brings: s2(lin(now + 0.1, pull, t)), // the other hand comes with the glove …
+    on: s2(lin(pull - 0.1, gloves + 0.5, t)), // … pulls it on …
+    lets: s2(lin(gloves + 0.52, gloves + 0.95, t)), // … and goes
     x: YOURS.x + 46 * s2(lin(held - 0.4, held + 0.3, t)) - 170 * back + 4 * osc(t),
     y: YOURS.y - 92 * back + 5 * osc(t, 1, 1),
     options: { size: YOURS.size, pose: mixPose(mixPose(POSE.relaxed, POSE.pat, 0.6), POSE.open, 0.75 * back), yaw: 180 + 6 * back, pitch: 0.6, roll: 80 - 26 * back, t, l: 0.25, r: 0.95, top: 0.6, shade: 0.75 },
@@ -322,12 +328,35 @@ export function twoHands(ctx, t, s, { yours = true } = {}) {
     if (yours) yourHand(c, m);
   });
 }
+const TUG = { size: 560, look: WHO.you.look, side: 'left', pose: POSE.pinch3, yaw: -40, pitch: 0.5, roll: -34, l: 0.25, r: 0.95, top: 0.6, shade: 0.75 };
+/** Your hand, and over it the glove: a whole empty glove slides from the fingertips to the wrist, its rim in the grip of your other hand */
 function yourHand(ctx, m) {
   const { size, ...options } = m.options;
   contact(ctx, m.x - 20, m.y + 70, 340, '#3a3568', 0.6 * (1 - 0.6 * m.back), 0.32);
-  const all = { ...options, look: WHO.you.look, elbow: [m.x - 1100, m.y + 330] };
-  const snap = 1 + 0.03 * ring(m.on >= 1 ? (options.t - m.gloves - 0.1) : 0, 4, 6);
-  changeHand(ctx, m.x, m.y, size * snap, s2(m.on), { ...all, from: {}, to: { look: GLOVE, plain: true, girth: 1.06, sleeve: 30 }, edge: '#f2fff8' });
+  const bare = { ...options, look: WHO.you.look, elbow: [m.x - 1100, m.y + 330] };
+  if (m.brings <= 0) { hand(ctx, m.x, m.y, size, bare); return; }
+  const { palm, wrist } = handAt(m.x, m.y, size, bare);
+  const long = Math.hypot(wrist[0] - palm[0], wrist[1] - palm[1]);
+  const [dx, dy] = [(wrist[0] - palm[0]) / long, (wrist[1] - palm[1]) / long]; // from the palm down the arm
+  const cuff = long + 0.05 * size;
+  const off = size * mix(1.16, 0, m.on);
+  const from = [360 * (1 - m.brings), 900 * (1 - m.brings)]; // it comes from below
+  const place = (a, b) => [m.x + dx * (a - off) - dy * b + from[0], m.y + dy * (a - off) + dx * b + from[1]];
+  const wide = size * kf(m.on, [[0, 0.17], [0.3, 0.22], [0.55, 0.29], [0.8, 0.25], [1, 0.165]]); // the hand stretches the opening
+  const rim = (more, bow = 0.05) => Array.from({ length: 21 }, (_, i) => i / 10 - 1).map((v) => place(cuff + more + bow * size * (1 - v * v), wide * v));
+  // what is not inside yet
+  if (m.on < 1) form(ctx, [...rim(0, 0), place(9 * size, 9 * size), place(9 * size, -9 * size)].map(([px, py], i) => (i === 0 || i === 20 ? place(cuff, (i ? 3 : -3) * size) : [px, py])), null, (c) => hand(c, m.x, m.y, size, bare));
+  else hand(ctx, m.x, m.y, size, bare);
+  const [gx, gy] = [m.x - dx * off + from[0], m.y - dy * off + from[1]];
+  const glove = { ...bare, look: GLOVE, plain: true, girth: 1.06, sleeve: false, elbow: [gx - 1100, gy + 330] };
+  const skin = GLOVE.skin;
+  form(ctx, [place(-9 * size, -9 * size), place(cuff, -9 * size), place(cuff, 9 * size), place(-9 * size, 9 * size)], null, (c) => hand(c, gx, gy, size, glove));
+  form(ctx, [place(cuff - 0.3 * size, -wide * 0.86), ...rim(0), place(cuff - 0.3 * size, wide * 0.86)], skin[0], sh(...place(cuff + 0.1 * size, 0), ...place(cuff - 0.16 * size, 0), skin[2], 0.5));
+  form(ctx, limb(rim(-0.012 * size), Array(21).fill(0.022 * size), 21), skin[0], sh(...place(cuff - 0.03 * size, 0), ...place(cuff + 0.07 * size, 0), skin[1], 0.9));
+  if (m.lets >= 1) return;
+  const pinch = place(cuff - 0.02 * size, wide * 0.7);
+  const [x, y] = aim([pinch[0] + 260 * m.lets, pinch[1] + 900 * m.lets], 'grip', TUG.size, TUG);
+  hand(ctx, x, y, TUG.size, { ...TUG, pose: mixPose(TUG.pose, POSE.relaxed, s2(clamp(m.lets * 3))), t: options.t, elbow: [x + 260, y + 1300] });
 }
 
 /** 2.22 → 2.23: fresh linen is drawn over the knee, your hand stays where it is and lets go of the slider */
@@ -350,7 +379,7 @@ export function overTheSheet(ctx, u, { t, s }, next) {
   contact(ctx, x - 20 * nearer, y + 70 * nearer, 340 * nearer, '#3a3568', 0.6 * (1 - 0.6 * m.back) * s2(lin(0.5, 1, u)), 0.32);
   hand(ctx, x, y, mix(PULL.size * near, size * nearer, way), {
     ...options, look: WHO.you.look, pose: mixPose(POSE.pinch, options.pose, way), yaw: mix(PULL.yaw, options.yaw, way), roll: mix(PULL.roll, options.roll, way), l: mix(PULL.l, options.l, way), r: mix(PULL.r, options.r, way), top: mix(PULL.top, options.top, way), shade: mix(PULL.shade, options.shade, way),
-    elbow: [x + mix(816 * near, 1148 * nearer, way) * Math.cos(mix(-0.54, 2.85, way)), y + mix(816 * near, 1148 * nearer, way) * Math.sin(mix(-0.54, 2.85, way))], // the arm goes round below
+    elbow: [x + mix(PULL_ARM * near, 1148 * nearer, way) * Math.cos(mix(PULL_WAY, 2.85, way)), y + mix(PULL_ARM * near, 1148 * nearer, way) * Math.sin(mix(PULL_WAY, 2.85, way))], // the arm goes round below
   });
 }
 
@@ -375,9 +404,11 @@ export function footUp(ctx, t, s, { tape = true } = {}) {
   form(ctx, ALL, '#14183e');
   scaled(ctx, 960 * (1 - near), 640 * (1 - near), near, (c) => {
     c.drawImage(inside(), -60, -60);
-    lampStand(c, 1862, 330);
+    contact(c, 1800, GROUND + 6, 90, '#0c1030', 0.6, 0.16);
+    lampStand(c, 1800, 330, GROUND + 4);
     lampLight(c, 1700, 420, 520, 1);
-    contact(c, 1500, GROUND + 10, 420, '#0c1030', 0.7, 0.14);
+    contact(c, 1500, GROUND + 8, 640, '#0c1030', 0.6, 0.1);
+    for (const x of [-429, 285]) contact(c, 1480 + x, GROUND + 16, 70, '#0c1030', 0.8, 0.2);
     bed(c, 1480, GROUND + 14, 830, t);
     // you, one foot on the end of the tape
     const { look, hair } = WHO.you;
@@ -394,11 +425,10 @@ export function footUp(ctx, t, s, { tape = true } = {}) {
     const tapeEnd = mix(FOOT[0], REEL - 20, back);
     if (tape) lying(c, tapeEnd, REEL, FOOT[1] - 6, 34, 42);
     scaled(c, ...toe, 1, (q) => {
-      form(q, (p) => blob(p, [[-74, -46], [-24, -50], [18, -22], [62, -10], [72, 8], [-72, 8]]), '#0f1436', sh(80, -40, 0, 0, '#6f74b8', 0.7));
-      form(q, box(-74, 4, 146, 8), '#c9b9a8');
+      form(q, (p) => blob(p, [[-74, -46], [-24, -50], [18, -22], [62, -10], [74, 4], [70, 13], [-72, 13]]), '#0f1436', sh(80, -40, 0, 0, '#6f74b8', 0.7), sh(0, 16, 0, 2, '#565a94', 0.9));
     }, -0.42 * up);
 
-    if (tape && back < 1) for (let i = 0; i < 2; i++) form(c, limb([[tapeEnd - 30 * i, FOOT[1] + 6], [tapeEnd - 40 - 120 * Math.sin(Math.PI * back) - 30 * i, FOOT[1] - 6 - 46 * Math.sin(Math.PI * back)]], [2, 1]), '#e9dcc0');
+    if (tape && back > 0 && back < 1) for (let i = 0; i < 2; i++) form(c, limb([[tapeEnd - 30 * i, FOOT[1] + 6], [tapeEnd - 160 * Math.sin(Math.PI * back) - 30 * i,FOOT[1] - 6 - 46 * Math.sin(Math.PI * back)]], [2, 1]), '#e9dcc0');
     const reel = mix(48, 66, back);
     const place = [mix(REEL, REEL + 60, comes), FOOT[1] + 30];
     // and the line comes and bows over the bed

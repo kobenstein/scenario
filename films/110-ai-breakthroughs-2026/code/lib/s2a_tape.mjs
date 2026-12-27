@@ -17,8 +17,9 @@ export function coil(ctx, x, y, r, a = 0, { light = [-1, -1] } = {}) {
   ctx.strokeStyle = rgba(TAPE.ink, 0.5);
   ctx.lineWidth = Math.max(1, r * 0.012);
   ctx.beginPath();
-  for (let i = 0; i <= 420; i++) {
-    const u = i / 420;
+  const steps = Math.round(clamp(r * 3, 420, 3600)); // so that it stays round when it fills the picture
+  for (let i = 0; i <= steps; i++) {
+    const u = i / steps;
     const [angle, far] = [a - u * 11 * 2 * Math.PI, r * mix(0.99, 0.24, u)];
     const [px, py] = [x + Math.cos(angle) * far, y + Math.sin(angle) * far];
     if (i) ctx.lineTo(px, py);

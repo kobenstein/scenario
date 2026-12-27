@@ -330,11 +330,11 @@ function bouncer(ctx, x, y, { t, lean, shrug, said, bump, grown = 1, from = null
     for (const side of [-1, 1]) form(c, (q) => blob(q, [[0, -14, 1], [side * 78, -46], [side * 92, 0], [side * 78, 46], [0, 14, 1]]), '#0d1030', sh(0, 60, 0, -10, '#d9a86a', 0.55));
     form(c, rrPts(-19, -22, 38, 44, 10), '#1a1f4a', sh(0, 30, 0, -10, '#ffd9a0', 0.7));
   }, 0.05 * lean);
-  // the arm with the picture
+  // the arm with the picture: he holds it at the top of its edge, the three words stay free
   const shoulder = [body[0] - 180, body[1] - 100];
-  const palm = reach(shoulder, [body[0] - mix(300, 270, lean), body[1] + mix(130, 0, lean) - 60 * shrug]);
-  scaled(ctx, palm[0] - 146 * out, palm[1] + 150 * out, out, (c) => warrant(c, said, t), -0.06 + 0.03 * osc(t, 1, 5) - 0.1 * lean);
-  const front = [shoulder, reach(shoulder, [body[0] - 340, body[1] + mix(60, 20, lean)]), palm];
+  const palm = reach(shoulder, [body[0] - mix(300, 270, lean), body[1] + mix(10, -110, lean) - 60 * shrug]);
+  scaled(ctx, palm[0] - 158 * out, palm[1] + 262 * out, out, (c) => warrant(c, said, t), -0.06 + 0.03 * osc(t, 1, 5) - 0.1 * lean);
+  const front = [shoulder, reach(shoulder, [body[0] - 330, body[1] + mix(40, 10, lean)]), palm];
   form(ctx, limb(front, [56, 48, 36]), skin, sh(front[1][0] - 60, front[1][1] - 40, front[1][0] + 30, front[1][1], GERM.dark, 0.7), sh(front[1][0] + 90, front[1][1] + 70, front[1][0] - 10, front[1][1] - 10, '#ffd9a0', 0.6));
   form(ctx, (c) => blob(c, MITT.map(([a, b]) => [palm[0] - a * 1.25 * out, palm[1] + b * 1.25 * out])), skin, sh(palm[0] + 50, palm[1] + 40, palm[0] - 10, palm[1], '#ffd9a0', 0.8));
 }
