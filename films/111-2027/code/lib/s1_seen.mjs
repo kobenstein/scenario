@@ -16,7 +16,9 @@ const PLAYER = dress(['#2a3f86', '#9ff2ff', '#101a4a'], ['#694435', '#a8f4ff', '
 /** The table at eye level, and where the machine stands on it */
 const LOW = { x: 560, y: 1060, r: 1560, squash: 0.105 };
 const MACHINE = { x: 92, y: 520, r: 452, squash: 0.5 };
-const HAND = { x: 640, y: 486 }; // the middle of the fan
+/** Where he holds his two cards, and how they stand there: reach = from his fist to the middle of a card, in units of a card (100 × 140), size = px per unit, narrow = turned away from us, lean = how the pair leans */
+const GRIP = { x: 654, y: 584 };
+const HELD = { reach: 86, size: 1.62, narrow: 0.72, lean: 0.03 };
 const SEAT = { x: 985, y: 1900, h: 1720 };
 
 export const wall = () => memo('wall behind the player', () => plate(W + 80, H + 80, (x, y) => {
@@ -24,21 +26,21 @@ export const wall = () => memo('wall behind the player', () => plate(W + 80, H +
   return 0.12 + 0.5 * near + 0.18 * (y / H);
 }, [[0, '#0f0c3a'], [0.3, '#1d1b62'], [0.6, '#2b3f97'], [1, '#3f86b8']], { grain: 0.3, seed: 61 }));
 
-/** The fan of five cards. draw(c, i, kind) draws card number i with its middle at 0, upright. units: a card is 100 × 140 */
-const FAN = [{ kind: 1 }, { kind: 6 }, { kind: 10 }, { kind: 5 }, { kind: 16 }];
-const spread = (i) => (i - 2) * 0.24;
-function fan(c, draw, open = 1) {
-  FAN.forEach(({ kind }, i) => {
+/** His two cards, as everybody at this table has two: the king of hearts and the king of spades. draw(c, i, kind) draws card number i with its middle at 0, upright. units: a card is 100 × 140, reach = from the place where the pair is held to the middle of a card */
+const PAIR = [{ kind: 6 }, { kind: 5 }];
+const spread = (i) => (i - 0.5) * 0.48;
+function pair(c, draw, open = 1, reach = 118) {
+  PAIR.forEach(({ kind }, i) => {
     c.save();
     c.rotate(spread(i) * open);
-    c.translate(0, -118);
+    c.translate(0, -reach);
     draw(c, i, kind);
     c.restore();
   });
 }
 const SUITS = ['spade', 'heart', 'club', 'diamond'];
 
-/** What the light throws on the wall: bright cards, and on them dark and huge what stands on them. shows 0..1 = how bright, stays 0..1 = the cards are gone, but the machine keeps the suits */
+/** What the light throws on the wall: his two cards, bright, and on them dark and huge what stands on them. shows 0..1 = how bright, stays 0..1 = the cards are gone, but the machine keeps the suits */
 function projection(ctx, t, shows, stays, shift) {
   if (shows <= 0 && stays <= 0) return;
   const open = 1.72;
@@ -48,11 +50,10 @@ function projection(ctx, t, shows, stays, shift) {
       c.save();
       c.globalAlpha *= shows;
       halo(c, 0, -110, 230, P.c2, 0.8, { grain: 0.4 });
-      fan(c, (q, i) => form(q, (r) => r.roundRect(-50, -70, 100, 140, 9), step('#4fb9d6', '#c4f8ff', 0.2 + 0.2 * i), sh(56, 60, -30, -20, '#2f7fae', 0.75), sh(-58, -60, -14, -30, '#ffffff', 0.8)), open);
+      pair(c, (q, i) => form(q, (r) => r.roundRect(-50, -70, 100, 140, 9), step('#4fb9d6', '#c4f8ff', 0.45 + 0.35 * i), sh(56, 60, -30, -20, '#2f7fae', 0.75), sh(-58, -60, -14, -30, '#ffffff', 0.8)), open);
       c.restore();
     }
-    fan(c, (q, i, kind) => { // the two that everybody can read
-      if (i !== 1 && i !== 3) return;
+    pair(c, (q, i, kind) => { // everybody can read them
       q.save();
       q.globalAlpha *= Math.max(shows, stays);
       q.rotate(-spread(i) * open * 0.55);
@@ -65,15 +66,21 @@ function projection(ctx, t, shows, stays, shift) {
   });
 }
 
-/** The cards in his hand, lit from behind. open 0..1 = how far they are spread, without = the card that is not there yet */
+/** The two cards in his hand, lit from behind: [x, y] = the place where he holds them. open 0..1 = how far they are spread, without = the card that is not there yet */
 function inHand(ctx, x, y, size, turn, narrow, light, open = 1, without = -1) {
   scaled(ctx, x, y, size, (c) => {
     c.scale(narrow, 1);
-    fan(c, (q, i, kind) => {
+    pair(c, (q, i, kind) => {
       if (i === without) return;
       litCard(q, kind, light);
-    }, open);
+    }, open, HELD.reach);
   }, turn);
+}
+/** Where the middle of card number i is when he holds the pair, open as far as `open` */
+function placeInHand(i, open) {
+  const angle = spread(i) * open;
+  const [dx, dy] = [HELD.size * HELD.narrow * HELD.reach * Math.sin(angle), -HELD.size * HELD.reach * Math.cos(angle)];
+  return [GRIP.x + dx * Math.cos(HELD.lean) - dy * Math.sin(HELD.lean), GRIP.y + dx * Math.sin(HELD.lean) + dy * Math.cos(HELD.lean)];
 }
 /** One card, upright, 100 × 140 units: the light of the machine comes through it */
 function litCard(q, kind, light) {
@@ -82,18 +89,20 @@ function litCard(q, kind, light) {
   form(q, (r) => r.rect(-50, -62, 3, 124), rgba('#0f2a5e', 0.35));
 }
 
-/** The player from the side, both hands at his cards. hides 0..1 = he presses them to his chest */
-function playerAt(ctx, t, p, { x, y, h }, hides, light, { open = 1, without = -1 } = {}) {
+/** The player from the side, both hands at his cards. hides 0..1 = he presses them to his chest · takes(ctx) draws a card that just now comes into his hand: in front of the other one, behind his fist */
+function playerAt(ctx, t, p, { x, y, h }, hides, light, { open = 1, without = -1, takes = null } = {}) {
   const unit = h / 1000;
   const leans = 0.14 * at(t, p.thing, 0.3);
   const pose = { t, flip: true, arms: 'none', look: PLAYER, nod: -0.1 - 0.35 * hides + 0.18 * leans, lean: -0.25 + 1.1 * leans + 0.55 * hides, turn: mix(1, 0.75, hides), l: 0.12, r: 1, shade: 0.85, front: 1 };
-  const grip = [mix(HAND.x + 14, x - 150, hides), mix(HAND.y + 118, y - 0.628 * h, hides)]; // where the lower end of the fan is held
+  const grip = [mix(GRIP.x, x - 150, hides), mix(GRIP.y, y - 0.628 * h, hides)]; // where the lower end of the pair is held
+  const fist = [mix(GRIP.x + 24, x - 150, hides), grip[1]]; // the hand itself: its middle lies in front of the lower edge of the cards
   const to = (sx, sy) => [-(sx - x) / unit, (sy - y) / unit];
-  const [hx, hy] = to(...grip);
+  const [hx, hy] = to(...fist);
   const back = -40 * pose.lean;
   scaled(ctx, x, y, unit, (c) => arm(c, PLAYER, [18 + back, -752], [hx + 14, hy + 20], { back: true, bend: -1, wide: [44, 42, 28], palm: -1.2 }), 0, true);
   personS(ctx, x, y, h, pose);
-  inHand(ctx, grip[0], grip[1] + mix(0, 40, hides), mix(1.62, 1.5, hides), mix(0.03, -0.12, hides), mix(0.72, 0.5, hides), light * (1 - 0.8 * hides), mix(open, 0.3, hides), without);
+  inHand(ctx, ...grip, mix(HELD.size, 1.5, hides), mix(HELD.lean, -0.12, hides), mix(HELD.narrow, 0.5, hides), light * (1 - 0.8 * hides), mix(open, 0.3, hides), without);
+  takes?.(ctx);
   scaled(ctx, x, y, unit, (c) => arm(c, PLAYER, [-14 + back, -758], [hx - 4, hy + mix(6, -30, hides)], { l: 0.05, r: 0.9, shade: 0.8, bend: -1, wide: [50, 47, 31], palm: mix(-1.35, -2.6, hides), thumb: 1, size: 1.2 }), 0, true);
 }
 
@@ -196,11 +205,39 @@ export const cardToHand = {
     });
     const light = 0.35;
     there(() => dust(ctx, t, light * smooth(0.5, 1, u)));
+    // the card: from the felt into his hand, and on its way it turns its face to us. It stands in the air, and his hand comes and takes it to the other one
+    const TAKEN = 1;
+    const opens = smooth(0.7, 1, u);
+    const lifts = smooth(0.05, 0.94, u);
+    const flies = (c, a) => {
+      const card = chosen();
+      const [cx, cy] = [cam.x + (card.x * r) / 500, cam.y + (card.y * r * cam.squash) / 500].map((v, i) => [W, H][i] / 2 + (v - [W, H][i] / 2) / push);
+      const [gx, gy] = placeInHand(TAKEN, opens);
+      const flips = lin(0.22, 0.72, u) * Math.PI;
+      const size = Math.exp(mix(Math.log((card.size * from.r) / 50000 / push), Math.log(HELD.size), smooth(0.02, 0.9, u)));
+      c.save();
+      c.globalAlpha *= a;
+      c.translate(mix(cx, gx, lifts), mix(cy, gy, lifts) - 120 * Math.sin(Math.PI * lifts));
+      c.rotate(mix(card.turn, HELD.lean, lifts));
+      c.scale(size * mix(1, HELD.narrow, smooth(0.6, 0.95, u)) * Math.max(0.04, Math.abs(Math.cos(flips))), size);
+      c.rotate(spread(TAKEN) * opens);
+      if (lifts < 0.4) { c.fillStyle = rgba('#160b34', 0.45 * (1 - lifts * 2.5)); c.beginPath(); c.roundRect(-46 + 90 * lifts, -62 + 120 * lifts, 100, 140, 9); c.fill(); }
+      if (flips < Math.PI / 2) c.drawImage(cardPicture(0), -58, -78, 116, 156);
+      else litCard(c, PAIR[TAKEN].kind, light);
+      c.restore();
+    };
     const enters = smooth(0.34, 0.98, u);
-    const joined = u > 0.93;
+    const joined = u > 0.98;
+    const his = smooth(0.84, 0.89, u); // from here on the card belongs to him: the light of the machine falls on it, and his fist closes in front of it
     if (enters > 0) there(() => {
-      ctx.translate(820 * (1 - enters), 900 * (1 - enters));
-      playerAt(ctx, t, p, SEAT, 0, light, { open: smooth(0.7, 1, u), without: joined ? -1 : 2 });
+      const [dx, dy] = [820 * (1 - enters), 900 * (1 - enters)];
+      ctx.translate(dx, dy);
+      playerAt(ctx, t, p, SEAT, 0, light, { open: opens, without: joined ? -1 : TAKEN, takes: his > 0 && !joined ? (c) => {
+        c.save();
+        c.translate(-dx, -dy);
+        flies(c, 1);
+        c.restore();
+      } : null });
     });
     cardTable(ctx, t, s, { over: cam, light: mix(1, 0.25, tilts), taken: -1, pot: 1 - smooth(0.5, 0.88, u), haze: 1 - tilts });
     const settled = smooth(0.6, 1, u);
@@ -212,23 +249,8 @@ export const cardToHand = {
     // the machine sits up from the middle of the table
     const [mx, my] = at1(MACHINE.x, MACHINE.y);
     there(() => eyeOfIt(ctx, t, p, { x: W / 2 + (mix(cam.x, mx, tilts) - W / 2) / push, y: H / 2 + (mix(cam.y, my, tilts) - H / 2) / push, r: Math.exp(mix(Math.log((122 * from.r) / 500 / push), Math.log(MACHINE.r), tilts)), squash: mix(1, MACHINE.squash, tilts) }, light, { up: tilts }));
-    // the card: from the felt into his hand, and on its way it turns its face to us
-    if (!joined) {
-      const lifts = smooth(0.05, 0.94, u);
-      const card = chosen();
-      const [cx, cy] = [cam.x + (card.x * r) / 500, cam.y + (card.y * r * cam.squash) / 500];
-      const [gx, gy] = at1(HAND.x + 14 + 0.03 * 191, HAND.y + 118 - 191);
-      const flips = lin(0.22, 0.72, u) * Math.PI;
-      const size = Math.exp(mix(Math.log((card.size * from.r) / 50000), Math.log(1.62 * push), smooth(0.02, 0.9, u)));
-      ctx.save();
-      ctx.translate(mix(cx, gx, lifts), mix(cy, gy, lifts) - 120 * Math.sin(Math.PI * lifts));
-      ctx.rotate(mix(card.turn, 0.03, lifts));
-      ctx.scale(size * mix(1, 0.72, smooth(0.6, 0.95, u)) * Math.max(0.04, Math.abs(Math.cos(flips))), size);
-      if (lifts < 0.4) { ctx.fillStyle = rgba('#160b34', 0.45 * (1 - lifts * 2.5)); ctx.beginPath(); ctx.roundRect(-46 + 90 * lifts, -62 + 120 * lifts, 100, 140, 9); ctx.fill(); }
-      if (flips < Math.PI / 2) ctx.drawImage(cardPicture(0), -58, -78, 116, 156);
-      else litCard(ctx, FAN[2].kind, light);
-      ctx.restore();
-    }
+    // as long as it is in the air, the card is nearer to us than everything on the table
+    if (his < 1) there(() => flies(ctx, 1 - his));
     count(ctx, t, old);
   },
 };
