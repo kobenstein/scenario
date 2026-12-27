@@ -1,7 +1,7 @@
 // 5.25 to 5.29 · The morning after. One hall, one way of the camera, always behind KJ.
 // First the medicine: it still hangs on its stand and shines before the sun, NOT CURED. Then we come down along the stand: he walks, one hand on his medicine, the other on a finger of his father.
 // He talks, and his speech bubble is larger than he is. It folds up into the tiny jersey and lands on his back: too small. His father has a bigger one.
-import { blob, clamp, even, form, halo, kf, limb, mix, mixHex, morph, orb, P, q4, rgba, s2, scaled, sh, spline, spring, W, words, xo } from '../../../../bausatz/index.mjs';
+import { blob, clamp, even, form, halo, kf, limb, mix, mixHex, morph, orb, P, rgba, s2, scaled, sh, spline, spring, W, words, xo } from '../../../../bausatz/index.mjs';
 import { mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { eye } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
@@ -26,9 +26,11 @@ const MORNING = 0.72; // how deep this morning is, see deepen()
 
 export function walkPlan(s) {
   const w = (phrase, id) => s.T.G(phrase, 0, s.r(id) - 0.1);
+  const [talks, jersey] = [w('talks', '5.26'), w('jersey', '5.27')];
   return {
-    a: s.r('5.25'), start: s.r('5.25') - 0.2, isnt: w('isn\'t', '5.25'), cured: w('cured', '5.25'), b: s.r('5.26'), today: w('today', '5.26'), walks: w('walks', '5.26'), talks: w('talks', '5.26'),
-    c: s.r('5.27'), jersey: w('jersey', '5.27'), too: w('Too', '5.28'), small: w('small', '5.28'), e: s.r('5.29'), bigger: w('bigger', '5.29'), one: w('one', '5.29'), end: s.r('5.30'),
+    a: s.r('5.25'), start: s.r('5.25') - 0.2, isnt: w('isn\'t', '5.25'), cured: w('cured', '5.25'), b: s.r('5.26'), today: w('today', '5.26'), walks: w('walks', '5.26'), talks,
+    c: s.r('5.27'), jersey, too: w('Too', '5.28'), small: w('small', '5.28'), e: s.r('5.29'), bigger: w('bigger', '5.29'), one: w('one', '5.29'), end: s.r('5.30'),
+    folds: talks + 0.6, lands: jersey + 0.53, // the bubble begins to fold up · the jersey lies on his back, just before his father tugs at it
   };
 }
 /** How far they have come. They stop when he has told everything */
@@ -40,14 +42,14 @@ function walked(t, p) {
 const COMES = [1.55, 0.5];
 /** Our place: [x, y, how far behind him]. By his medicine, then low behind the two of them, then close to his back. here 0..1 = how far we have come in from the room next door */
 function walkEye(t, p, here = 1) {
-  const [low, fold, near] = [p.walks + 0.1, p.talks + 0.66, p.jersey + 0.27];
-  const x = kf(t, [[p.start, -0.715], [p.b - 0.1, -0.69, s2], [low, -0.13, cruise], [fold, -0.1, s2], [near, -0.587, q4], [p.end + 0.8, -0.6, s2]]);
-  const y = kf(t, [[p.start, 1.8], [p.b - 0.1, 1.82, s2], [low, 0.62, cruise], [fold, 0.62], [near, 0.5, q4], [p.end + 0.8, 0.5]]);
-  const back = kf(t, [[p.start, 0.92], [p.b - 0.1, 0.86, s2], [low, 3.88, cruise], [fold, 3.7, s2], [near, 1.62, q4], [p.end + 0.8, 1.54, s2]]);
+  const [low, fold, near] = [p.walks + 0.1, p.folds, p.lands + 0.06]; // the way to his back is even: with a steeper curve he grew by 13 % a picture while his father knelt down
+  const x = kf(t, [[p.start, -0.715], [p.b - 0.1, -0.69, s2], [low, -0.13, cruise], [fold, -0.1, s2], [near, -0.587, s2], [p.end + 0.8, -0.6, s2]]);
+  const y = kf(t, [[p.start, 1.8], [p.b - 0.1, 1.82, s2], [low, 0.62, cruise], [fold, 0.62], [near, 0.5, s2], [p.end + 0.8, 0.5]]);
+  const back = kf(t, [[p.start, 0.92], [p.b - 0.1, 0.86, s2], [low, 3.88, cruise], [fold, 3.7, s2], [near, 1.62, s2], [p.end + 0.8, 1.54, s2]]);
   return eye({ at: [x - COMES[0] * (1 - here), y, FIRST + walked(t, p) - back - COMES[1] * (1 - here)], yaw: 0, pitch: 0, f: F, cx: W / 2, cy: LINE, near: 0.12 });
 }
 /** In the end we look up a little, so that his father has room above him: px */
-const looksUp = (t, p) => 84 * smooth(p.talks + 0.7, p.jersey + 0.3, t);
+const looksUp = (t, p) => 84 * smooth(p.folds, p.lands + 0.06, t);
 
 // ── what they wear: the light stands behind them, so what looks to us lies in the shadow ──
 const KYLE = byDay({ ...CAST.kyle, coat: ['#cc5a1c', '#ffb272', '#682816'], skin: ['#ab724c', '#ffc890', '#643a30'] }, MORNING);
@@ -108,7 +110,7 @@ function bubble(ctx, t, p, u, place) {
   if (t < p.talks - 0.34) return;
   const [x, y, k] = place;
   const size = 1.72; // of the unfolded jersey, in units of the bubble for one of its own
-  const formed = 0.4; // then it is a shirt
+  const formed = 0.35; // then it is a shirt
   const breathe = 1 + 0.012 * Math.sin(3 * t);
   const grown = Math.max(0.02, born) * breathe;
   ctx.save();
@@ -126,13 +128,13 @@ function bubble(ctx, t, p, u, place) {
       form(c, trace, P.cream, sh(0, 260, 0, 40, '#c9b6e6', 0.75), sh(340, 60, 180, 40, '#ffe7b4', 0.9), sh(0, -230, 0, -150, '#ffffff', 0.7));
     }
     const shirt = (options) => jersey(c, 0, -64 * size, 100 * size, { back: true, l: 0.35, r: 0.95, top: 0.3, ...options });
-    if (u > 0.26) {
+    if (u > 0.22) {
       c.save();
-      c.globalAlpha *= smooth(0.26, formed, u);
+      c.globalAlpha *= smooth(0.22, formed, u);
       shirt({ tones: BLANK, one: 0 });
       c.restore();
     }
-    const green = clamp((u - formed) / 0.22);
+    const green = clamp((u - formed) / 0.18);
     if (green > 0) {
       const front = mix(-290, 290, s2(green)); // it runs over the cloth from the sleeve on the left to the hem on the right, with a clean edge
       c.save();
@@ -143,7 +145,7 @@ function bubble(ctx, t, p, u, place) {
       c.lineTo(-600, 400);
       c.closePath();
       c.clip();
-      shirt({ one: smooth(formed + 0.2, formed + 0.34, u) });
+      shirt({ one: smooth(formed + 0.15, formed + 0.26, u) }); // the word is "jersey", so it hangs in the air as one before his father takes it
       c.restore();
     }
     const said = clamp((t - p.talks + 0.12) / 0.62);
@@ -178,12 +180,12 @@ export function walkWorld(ctx, t, s, { one = 1, here = 1 } = {}) {
   const p = walkPlan(s);
   const see = walkEye(t, p, here);
   const far = FIRST + walked(t, p); // how far away he is now
-  const fold = clamp((t - p.talks - 0.68) / 0.82); // the bubble becomes the jersey
+  const fold = clamp((t - p.folds) / (p.lands - p.folds)); // the bubble becomes the jersey
   const steps = 1 - smooth(p.talks + 0.2, p.talks + 0.58, t); // both feet are on the floor before he turns round
-  const turned = smooth(p.talks + 0.6, p.jersey + 0.24, t); // his father comes round to the other side of him and kneels down
+  const turned = smooth(p.talks + 0.55, p.lands - 0.14, t); // his father comes round to the other side of him and kneels down
   const boy = { x: BOY.x, z: far, h: BOY.h };
   const at0 = stand(see, boy);
-  const further = far + 0.44 * smooth(p.talks + 0.55, p.jersey, t);
+  const further = far + 0.44 * smooth(p.talks + 0.5, p.lands - 0.3, t);
   const behindHim = see.at[0] + ((BOY.x - see.at[0]) * (further - see.at[2])) / (far - see.at[2]); // so that he is exactly behind the boy for our eye
   const dad = { x: mix(DAD.x, behindHim, turned), z: further, h: DAD.h };
   ctx.save();
@@ -191,7 +193,7 @@ export function walkWorld(ctx, t, s, { one = 1, here = 1 } = {}) {
   hall(ctx, see, t);
 
   // ── shadows ──
-  const place = { x: STAND.x - 0.35 * smooth(p.talks + 0.4, p.jersey + 0.3, t), z: far + STAND.z + 0.75 * smooth(p.talks + 0.4, p.jersey + 0.5, t) };
+  const place = { x: STAND.x - 0.35 * smooth(p.talks + 0.4, p.lands, t), z: far + STAND.z + 0.75 * smooth(p.talks + 0.4, p.lands + 0.1, t) };
   shadowOf(ctx, see, [place.x, place.z], [[0, 0.02], [1.6, 0.02]], 0.5);
   for (const side of [-1, 1]) {
     shadowOf(ctx, see, [boy.x + side * 0.062, boy.z], [[0, 0.045], [0.2, 0.055], [0.26, 0.06], [0.5, 0.05], [0.8, 0.05]], 0.55);
@@ -218,9 +220,9 @@ export function walkWorld(ctx, t, s, { one = 1, here = 1 } = {}) {
 
   const dadAt = stand(see, dad);
   const ph = walked(t, p) / 1.05;
-  const kneels = smooth(p.c - 0.1, p.jersey + 0.25, t);
+  const kneels = smooth(p.c - 0.12, p.lands + 0.02, t); // nearly a second: somebody who goes down on his knees faster than that falls
   const onScreen = ([ux, uy]) => [at0[0] + (ux * at0[2]) / 1000, at0[1] + (uy * at0[2]) / 1000];
-  const reach = smooth(p.jersey - 0.12, p.jersey + 0.26, t);
+  const reach = smooth(p.jersey, p.lands + 0.01, t);
   // hands: his right one is on the left of the screen as soon as he looks to us
   const size = (190 * at0[2]) / 1000 / (dadAt[2] / 1000);
   const tug = smooth(p.too - 0.36, p.too - 0.06, t) * (1 - xo(clamp((t - p.too + 0.02) / 0.1)));
@@ -273,7 +275,7 @@ export function walkWorld(ctx, t, s, { one = 1, here = 1 } = {}) {
   // ── what he says, and what becomes of it ──
   const [cx, cy] = onScreen([0, COLLAR]);
   const small = (tiny * at0[2]) / 1000 / 172; // px for one unit of the bubble when it has become the tiny jersey
-  const way = s2(clamp((fold - 0.12) / 0.88));
+  const way = s2(clamp((fold - 0.3) / 0.7)); // first it becomes a shirt where it is, then it sets out, and on its way it turns green
   if (fold < 1) bubble(ctx, t, p, fold, [mix(BUBBLE.x, cx, way), mix(BUBBLE.y, cy + 64 * 1.72 * small, way) - 40 * Math.sin(Math.PI * way), mix(1, small, way)]);
   if (behind) body(ctx, ...dadAt, { ...father, left: leftArm, right: rightArm, parts: 'arms' });
   // the tiny one wanders into his own hand and hangs there
