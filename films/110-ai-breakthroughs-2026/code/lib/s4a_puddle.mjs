@@ -303,17 +303,20 @@ export const intoWater = way(0.45, 1.1, (ctx, u, { before, after, t, s, next }) 
   edge.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)));
   ctx.closePath();
   ctx.clip();
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(zoom, zoom);
-  ctx.translate(-goal[0], -goal[1]);
-  after(ctx);
-  ctx.restore();
-  const gold = 1 - s2(lin(0.02, 0.4, u));
+  const melts = lin(0, 0.14, u); // first the step itself turns liquid, then one sees into it
+  if (melts >= 1) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(zoom, zoom);
+    ctx.translate(-goal[0], -goal[1]);
+    after(ctx);
+    ctx.restore();
+  }
+  const gold = melts * (1 - s2(lin(0.14, 0.42, u)));
   if (gold > 0) form(ctx, ALL, rgba(GOLD.base, gold), sh(0, y - h, 0, y + h, GOLD.light, 0.6 * gold));
   ctx.restore();
   ctx.save();
-  ctx.globalAlpha *= 1 - s2(lin(0.75, 1, u));
+  ctx.globalAlpha *= melts * (1 - s2(lin(0.75, 1, u)));
   ctx.strokeStyle = mixHex(GOLD.light, '#d7f0ea', Math.round(v * 12) / 12);
   ctx.lineWidth = 5;
   ctx.beginPath();

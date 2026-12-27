@@ -253,7 +253,7 @@ export const intoKeys = way(0.45, 1.1, (ctx, u, { before, after, t, s, next }) =
   ctx.beginPath();
   for (const shape of shapes) { path(shape); ctx.closePath(); }
   ctx.clip();
-  after(ctx);
+  if (u >= 0.12) after(ctx); // until then the stones only light up
   ctx.restore();
   for (const shape of shapes) {
     const a = 1 - s2(lin(0.34, 0.66, shape.v));

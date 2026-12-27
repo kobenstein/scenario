@@ -149,9 +149,10 @@ export const throughFire = (sunAt) => way(0.35, 0.95, (ctx, u, { before, after, 
   ctx.scale(back, back);
   ctx.translate(-sx, -sy);
   const seen = s2(lin(0.3, 0.75, u));
-  after(ctx);
-  halo(ctx, sx, sy, 2100, '#ffb45c', 1 - seen, { op: 'source-over', grain: 0.2 });
-  halo(ctx, sx, sy, 1300, AMBER.core, 1 - seen, { op: 'source-over', grain: 0.2 });
+  const flares = s2(lin(0, 0.24, u)); // the fire flares up until there is nothing but light in the mouth
+  if (flares >= 1) after(ctx);
+  halo(ctx, sx, sy, 2100, '#ffb45c', flares * (1 - seen), { op: 'source-over', grain: 0.2 });
+  halo(ctx, sx, sy, 1300, AMBER.core, flares * (1 - seen), { op: 'source-over', grain: 0.2 });
   ctx.restore();
   return null;
 });

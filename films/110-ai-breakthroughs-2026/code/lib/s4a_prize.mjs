@@ -127,13 +127,13 @@ function bridson(ctx, cam, t, lean) {
   });
 }
 /** The pole of the microphone as points on the screen, from somewhere on the right to its tip in front of his mouth */
-export function pole(t, m, cam = lowCam(t, m)) {
+export function pole(t, m, cam = lowCam(t, m), n = 40) {
   const u = s2(lin(m.institute + 0.7, m.ask + 0.12, t));
   const [hx, hy] = cam.put([-0.56, 1.5, -1.5]);
   const tip = [mix(W + 420, hx + 236, u), hy + 26 + 14 * Math.sin(t * 2.4)];
   const start = [tip[0] + 2500, tip[1] - 160];
   const bounce = 1 + 0.12 * Math.sin(t * 5.2) * (1 - 0.6 * u);
-  return Array.from({ length: 41 }, (_, i) => { const v = i / 40; return [mix(start[0], tip[0], v), mix(start[1], tip[1], v) + 560 * Math.sin(Math.PI * v) ** 0.8 * bounce]; });
+  return Array.from({ length: n + 1 }, (_, i) => { const v = i / n; return [mix(start[0], tip[0], v), mix(start[1], tip[1], v) + 560 * Math.sin(Math.PI * v) ** 0.8 * bounce]; });
 }
 function boom(ctx, points) {
   form(ctx, limb(points.filter((_, i) => i % 4 === 0), points.filter((_, i) => i % 4 === 0).map((_, i) => 15 - i * 0.75), 10), '#262a4a', sh(0, points[20][1] - 60, 0, points[20][1] + 60, '#aebbe6', 0.6));
@@ -172,9 +172,9 @@ export function prizeRide(ctx, t, s, { still = false } = {}) {
   nearRim(ctx, cam, t, { mood: 'noon' });
   const name = s2(lin(m.man + 0.02, m.man + 0.35, t));
   const job = s2(lin(m.institute - 0.65, m.institute - 0.3, t));
+  if (name > 0) form(ctx, ALL, null, sh(0, H + 80, 0, 690, '#17153c', 0.75 * name));
   if (t > m.institute + 0.6 && t < m.e - 0.35) boom(ctx, pole(t, m, cam)); // after that the way into 4.21 draws it
   if (name > 0) {
-    form(ctx, ALL, null, sh(0, H + 80, 0, 690, '#17153c', 0.75 * name));
     type(ctx, 'MARTIN BRIDSON', 92, 806, { size: 104, color: '#fff6e2', a: name });
     type(ctx, 'RUNS THE PRIZE INSTITUTE', 96, 870, { size: 44, font: 'sans', weight: 600, sp: 3, color: '#ffe0a8', a: job });
   }
@@ -183,16 +183,17 @@ export function prizeRide(ctx, t, s, { still = false } = {}) {
 export const springs = (quiet, level, golden) => way(0.35, 1.0, (ctx, u, { before, after, t, s, next }) => {
   if (u >= 1) return after(ctx);
   const m = when(s);
-  const now = pole(t, m);
+  const N = 160;
+  const now = pole(t, m, undefined, N);
   const v = s2(lin(0, 0.75, u));
   const ring = Math.exp(-3.4 * u) * Math.sin(u * 21) * 130 * s2(u * 4);
-  const line = Array.from({ length: 41 }, (_, i) => { const x = mix(now[i][0], W + 120 - (i / 40) * (W + 240), v); return [x, mix(now[i][1], level, v) + ring * Math.sin((Math.PI * i) / 40)]; });
+  const line = Array.from({ length: N + 1 }, (_, i) => { const x = mix(now[i][0], W + 120 - (i / N) * (W + 240), v); return [x, mix(now[i][1], level(x, t, next), v) + ring * Math.sin((Math.PI * i) / N) * (1 - s2(lin(0.85, 1, u)))]; });
   const gap = (1 - s2(lin(0.05, 0.7, u))) * 1300;
   quiet(ctx, t, next);
   if (gap > 1) {
     ctx.save();
     ctx.beginPath();
-    const wide = [[W + 200, line[0][1]], ...line, [-200, line[40][1]]];
+    const wide = [[W + 200, line[0][1]], ...line, [-200, line[N][1]]];
     wide.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](x, y - gap));
     wide.toReversed().forEach(([x, y]) => ctx.lineTo(x, y + gap));
     ctx.closePath();
@@ -201,7 +202,7 @@ export const springs = (quiet, level, golden) => way(0.35, 1.0, (ctx, u, { befor
     ctx.restore();
   }
   const wood = 1 - lin(0.3, 0.6, u);
-  if (wood > 0) { ctx.save(); ctx.globalAlpha *= wood; boom(ctx, line); ctx.restore(); }
+  if (wood > 0) { ctx.save(); ctx.globalAlpha *= wood; boom(ctx, line.filter((_, i) => i % 4 === 0)); ctx.restore(); }
   ctx.save();
   ctx.globalAlpha *= lin(0.12, 0.45, u);
   golden(ctx, line, t, lin(0.1, 0.7, u));

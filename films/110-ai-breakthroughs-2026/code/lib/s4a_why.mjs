@@ -129,7 +129,7 @@ export const upAndOver = way(0.55, 1.2, (ctx, u, { before, after, t, s, next }) 
   const now = glide(u, [[0, [...from.eye, ...from.look, from.f]], [0.5, [-2.3, 0.05, 6.2, 0.1, -3.9, 5.7, 1000]], [1, [0.2, ey, ez, ax, ay, az, f]]]);
   const cam = camera({ eye: now.slice(0, 3), at: now.slice(3, 6), f: now[6] });
   const light = s2(lin(0.4, 0.62, u)); // lamp light down there, evening light up here
-  const low = (c) => drawerRoom(c, cam, t, 1 - s2(lin(0, 0.35, u)));
+  const low = (c) => drawerRoom(c, cam, t, 1 - s2(lin(0, 0.35, u)), t - whenDrawn(s).b);
   const high = (c) => evening(c, cam, t, m, s2(lin(0.5, 1, u)));
   if (light < 1) low(ctx);
   if (light >= 1) high(ctx);

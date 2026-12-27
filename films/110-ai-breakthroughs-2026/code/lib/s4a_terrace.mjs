@@ -180,7 +180,8 @@ export const round = (scene, target) => way(0.3, 1.05, (ctx, u, { before, after,
   if (u >= 1) return after(ctx);
   const v = s2(u);
   const x = mix(W + 520, -520, v);
-  terrace(ctx, t, s, { bare: true });
+  const burnt = s2(lin(0, 0.2, u)); // under the ash the two rolls bake together into one lump
+  terrace(ctx, t, s, { bare: burnt >= 1 });
   ctx.save();
   ctx.beginPath();
   ctx.rect(x, -90, W + 1200, H + 180);
@@ -191,8 +192,13 @@ export const round = (scene, target) => way(0.3, 1.05, (ctx, u, { before, after,
   // the column itself, out of focus because it is so near
   form(ctx, box(x - 230, -90, 460, H + 180), '#5b4c56', sh(x + 230, 0, x - 40, 0, '#c8977c', 0.8), sh(x - 230, 0, x + 60, 0, '#1d1822', 0.9));
   for (let i = -2; i <= 2; i++) form(ctx, box(x + 200 * Math.sin(i * 0.62) - 16, -90, 26, H + 180), rgba('#1f1a26', 0.4));
+  ctx.save();
+  ctx.globalAlpha *= burnt * (1 - s2(lin(0.87, 1, u)));
   lump(ctx, mix(REST.x, to.x, v), mix(REST.y, to.y, v), REST.w * Math.exp(v * Math.log((to.r * 5.6) / REST.w)), { roll: 0.2 + 0.4 * v, rot: mix(1.45, 0.1, s2(lin(0, 0.8, u))), open: s2(lin(0.1, 1, u)) * 0.98, light: mix(-0.6, -2.4, v), colour: mixHex(AMBER.light, '#dff0e4', Math.round(v * 8) / 8), power: 0.85, back: '#4a5a58' });
-  const close = lin(0.72, 1, u);
+  ctx.restore();
+  const close = lin(0.77, 0.88, u);
   if (close > 0) { ctx.save(); ctx.globalAlpha *= close; to.draw(ctx); ctx.restore(); }
+  const lands = lin(0.88, 1, u);
+  if (lands > 0) { ctx.save(); ctx.globalAlpha *= lands; ctx.drawImage(sheet(1, after), 0, 0); ctx.restore(); }
   return null;
 });

@@ -2,7 +2,7 @@
 // Golden waves run underneath, and every marble lies exactly over the spot where all of them dip at once. Then the hem slips out of his hands and falls shut.
 import { blob, clamp, form, glide, halo, lin, memo, mix, mixHex, osc, personS, rgba, s2, scaled, sh, type, W } from '../../../../bausatz/index.mjs';
 import { crowd, GOLD, WHO } from './look.mjs';
-import { arm, camera, chalked, H, kneel, shadowOn, way } from './s4a_parts.mjs';
+import { arm, camera, chalked, H, kneel, laid, shadowOn, sheet, way } from './s4a_parts.mjs';
 import { chalkFigure, chalkLine, figureWide } from './s4a_numbers.mjs';
 import { above, marble, MOODS, PRIMES, waves } from './s4a_yard.mjs';
 
@@ -159,13 +159,21 @@ function riemann(ctx, cam, t, m, hem, up) {
   kneel(ctx, x, y, h, { ...WHO.riemann, flip: true, bow: 0.3 + pull - 0.1 * s2(back), t, nod: -0.55 + 0.3 * up, hands, rim: -1, lit: 1, shade: 0.5 });
 }
 /** Row 4.08 and 4.09 */
-export function marbles(ctx, t, s) {
+export function marbles(ctx, t, s, { cam = viewAt(t, when(s)), ground = null, here = 1 } = {}) {
   const m = when(s);
-  const cam = viewAt(t, m);
   const lifted = s2(lin(m.guessed - 0.85, m.guessed + 0.35, t));
   const falls = lin(m.slip + 0.28, m.slip + 0.72, t);
   const up = lifted * (1 - falls ** 2) + 0.03 * Math.sin(t * 2.6) * lifted * (1 - falls);
   above(ctx, cam, t, { mood: 'morning', bare: true });
+  if (ground) { // on the way down from 4.07 there is no more to be seen than the ground and what rolls on it
+    ground(ctx);
+    ctx.save();
+    ctx.globalAlpha *= here;
+    numberLine(ctx, cam, t, m);
+    ctx.restore();
+    if (here > 0) for (const [side, draw] of [[1, () => riemann(ctx, cam, t, m, hemLine(cam, t, 0), 0)], [-1, () => pourer(ctx, cam, t, m)]]) { ctx.save(); ctx.translate(side * 900 * (1 - here), 0); draw(); ctx.restore(); }
+    return;
+  }
   const hem = hemLine(cam, t, Math.max(0, up));
   if (up > 0.01) {
     underneath(ctx, cam, t, m, hem, up);
@@ -205,14 +213,40 @@ function shut(ctx, t, m) {
   form(ctx, [...low.map(([x, y]) => [x, y - 3]), ...low.map(([x, y]) => [x, y + 7]).toReversed()], '#ffc998');
   if (after > 0) halo(ctx, 960, edge + 6, 1100, '#ffc998', 0.4 * after, { flat: 0.12 });
 }
+/** From 4.07: we come down from above and tilt up. The yard with its rings of children is the ground under us, it wears off, and a line with marbles is left */
+export const comeDown = way(0.35, 1.0, (ctx, u, { before, after, t, next }) => {
+  if (u <= 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const low = viewAt(t, when(next));
+  const v = s2(u);
+  const [wide, mx, mz] = [15.7, 0.6, -2.2]; // the piece of yard that 4.07 shows, and where it lies here
+  const [f, tall] = [1120, (1120 * 15.7) / W];
+  const path = (a, b) => mix(a, b, v);
+  const eye = [path(mx, low.eye[0]), Math.exp(path(Math.log(tall), Math.log(low.eye[1]))), path(mz + 0.02, low.eye[2])];
+  const z = path(mz, low.look[2]);
+  const turn = v * ((low.look[0] - low.eye[0]) / (low.look[2] - low.eye[2])); // it turns aside bit by bit, straight down that would be a jerk
+  const cam = camera({ eye, at: [eye[0] + turn * (z - eye[2]), path(0, low.look[1]), z], f });
+  const yard = sheet(0, before);
+  const stays = 1 - s2(lin(0.42, 0.86, u));
+  marbles(ctx, t, next, { cam, here: s2(lin(0.5, 1, u)), ground: (c) => {
+    if (stays <= 0) return;
+    c.save();
+    c.globalAlpha *= stays;
+    const still = 1 - s2(lin(0, 0.3, u)); // at first it also covers what lies beside the piece we saw
+    if (still > 0) { c.save(); c.globalAlpha *= still; c.drawImage(yard, 0, 0); c.restore(); }
+    laid(c, cam, yard, [mx - wide / 2, 0, mz - (wide * H) / W / 2], [wide, 0, 0], [0, 0, (wide * H) / W], { nu: 34, nv: 28 });
+    c.restore();
+  } });
+  return null;
+});
 /** Into 4.10: the slit opens again, and this time we look out from the very bottom */
 export const opens = way(0.3, 0.75, (ctx, u, { before, after }) => {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const v = s2(u);
-  const [up, low] = [mix(945, -120, v ** 1.15), mix(955, H + 130, s2(u * 1.4))];
+  const [up, low] = [mix(948, -120, v ** 1.15), mix(948, H + 130, s2(u * 1.4))];
   const edge = (y, k) => Array.from({ length: 41 }, (_, i) => [-60 + i * 51, y + (1 - v) * (12 * Math.sin(i * 0.7 + 1 + k) + 8 * Math.sin(i * 1.9 + k)) - 150 * v * Math.sin((Math.PI * i) / 40)]);
-  const [top, foot] = [edge(up, 0), edge(low, 0).map(([x, y]) => [x, Math.max(y, up + 8)])];
+  const [top, foot] = [edge(up, 0), edge(low, 0).map(([x, y]) => [x, Math.max(y, up - 20)])];
   before(ctx);
   ctx.save();
   ctx.beginPath();
@@ -220,6 +254,6 @@ export const opens = way(0.3, 0.75, (ctx, u, { before, after }) => {
   ctx.clip();
   after(ctx);
   ctx.restore();
-  form(ctx, [...top.map(([x, y]) => [x, y - 5]), ...top.map(([x, y]) => [x, y + 5]).toReversed()], '#ffc998');
+  form(ctx, [...top.map(([x, y]) => [x, y - 3]), ...top.map(([x, y]) => [x, y + 7]).toReversed()], '#ffc998');
   return null;
 });

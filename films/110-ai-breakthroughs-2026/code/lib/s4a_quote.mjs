@@ -33,18 +33,18 @@ export function golden(ctx, points, t, a = 1) {
   stroke(mix(17, 11, a), mixHex('#262a4a', GOLD.base, u), 1);
   stroke(mix(5, 5, a), mixHex('#8f9cc8', GOLD.core, u), 1);
 }
-export function voiceLine(t, m) {
+/** Height of the line at x while he speaks */
+function levelAt(x, t, m) {
   const q = t - m.clip;
-  return Array.from({ length: 161 }, (_, i) => {
-    const x = -60 + (i / 160) * (W + 120);
-    const far = Math.abs(x - W / 2) / 960;
-    const heard = loud(q - far * 0.28); // it runs from the middle to both ends
-    const swing = Math.sin(x * 0.021 - q * 21 * Math.sign(x - W / 2 || 1)) * 0.65 + Math.sin(x * 0.047 + q * 27) * 0.35;
-    return [x, LEVEL + swing * 62 * heard * (1 - 0.55 * far) + 1.2 * Math.sin(x * 0.01 + t * 2)];
-  });
+  const far = Math.abs(x - W / 2) / 960;
+  const heard = loud(q - far * 0.28); // it runs from the middle to both ends
+  const swing = Math.sin(x * 0.021 - q * 21 * Math.sign(x - W / 2 || 1)) * 0.65 + Math.sin(x * 0.047 + q * 27) * 0.35;
+  return LEVEL + swing * 62 * heard * (1 - 0.55 * far) + 1.2 * Math.sin(x * 0.01 + t * 2);
 }
+export const level = (x, t, s) => levelAt(x, t, when(s));
+export const voiceLine = (t, m) => Array.from({ length: 161 }, (_, i) => { const x = -60 + (i / 160) * (W + 120); return [x, levelAt(x, t, m)]; });
 /** Everything but the line and the words */
-export function quiet(ctx, t, s) {
+function quiet(ctx, t, s) {
   const m = when(s);
   const q = t - m.clip;
   const heard = loud(q);
@@ -67,8 +67,12 @@ export function quiet(ctx, t, s) {
 }
 /** Row 4.21, clip C7 */
 export function quote(ctx, t, s) {
-  const m = when(s);
-  const q = t - m.clip;
+  spoken(ctx, t, s);
+  golden(ctx, voiceLine(t, when(s)), t);
+}
+/** The picture without its line */
+export function spoken(ctx, t, s) {
+  const q = t - when(s).clip;
   quiet(ctx, t, s);
   const size = 106;
   LINES.forEach((words, row) => {
@@ -80,7 +84,6 @@ export function quote(ctx, t, s) {
       x += widthOf(ctx, text, { size }) + 20;
     }
   });
-  golden(ctx, voiceLine(t, m), t);
   const small = s2(lin(0.05, 0.35, q));
   if (small > 0) type(ctx, 'MARTIN BRIDSON · ORIGINAL AUDIO · NUMBERPHILE · NOV 2026', 122, 862, { size: 30, font: 'sans', weight: 600, sp: 2, color: '#e9d6ac', a: small });
 }
@@ -138,7 +141,7 @@ export function drawers(ctx, t, s) {
   drawerRoom(ctx, viewAt(t, m), t, 1, t - m.b);
 }
 /** The room of 4.22 with any camera. near 1 = the bent back in front is there … 0 = it has slid out on the left */
-export function drawerRoom(ctx, cam, t, near = 1, since = 5.6) {
+export function drawerRoom(ctx, cam, t, near, since) {
   below(ctx, cam, t, { mood: 'dusk', open: 1, tone: '#0a1f2c', cloth: '#17414e', beam: 0.35, up: null });
   stairs(ctx, cam, t, { stone: 'lamp', gold: 1, on: (c, i) => seat(c, cam, i, t) });
   if (near <= 0) return;
@@ -168,7 +171,7 @@ export const edgeAgain = way(0.4, 1.0, (ctx, u, { before, after, t, s }) => {
   after(ctx);
   ctx.restore();
   ctx.save();
-  ctx.globalAlpha *= 1 - s2(lin(0.7, 1, u));
+  ctx.globalAlpha *= lin(0, 0.2, u) * (1 - s2(lin(0.7, 1, u)));
   golden(ctx, [[left, at(left)], [right, at(right)]], t);
   ctx.restore();
   return null;
