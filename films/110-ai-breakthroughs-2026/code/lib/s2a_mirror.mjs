@@ -122,8 +122,26 @@ function evening(ctx, a) {
   form(ctx, ALL, rgba('#04222c', Math.round(a * 135) / 200));
   for (const [x] of [HANDS.left, HANDS.right]) halo(ctx, x, 470, 560, '#8fe0b4', 0.5 * a, { grain: 0.2 });
 }
+/** How far flower i has grown and withered */
+const growth = (t, w, i) => {
+  const starts = i ? w.other - 0.16 : w.heal - 0.66;
+  return [xo(lin(starts, starts + 1.1, t)), i ? s2(lin(w.hurt - 0.34, w.hurt + 0.5, t)) : 0];
+};
+/** Flower i on its way from the hand to a vase at [x, y, h], share 1 = there */
+export function flowers(ctx, t, s, i, [x, y, h], share = 1) {
+  const mirror = i ? -1 : 1;
+  if (share >= 1) {
+    flower(ctx, t, x, y - h * 0.36, h, 1, i, -mirror, mirror);
+    return;
+  }
+  const size = HANDS.size;
+  const [hx, hy] = HANDS[i ? 'right' : 'left'];
+  const options = { side: i ? 'left' : 'right', pose: POSE.bowl, pitch: -58, yaw: mirror * -4, roll: mirror * 6, elbow: [hx - mirror * 190, 1420] };
+  const [px, py] = handAt(hx, hy + 190 + 7 * osc(t, 1, mirror), size, { ...options, side: i ? 'right' : 'left', t }).palm;
+  flower(ctx, t, mix(px + 2 * mirror, x, share), mix(py - 66, y - h * 0.36, share), mix(420, h, share), ...growth(t, when(s), i), -mirror, mirror);
+}
 /** Rows 2.10 and 2.11. from = 0..1 how far the atoms have come out of the gum and the seeds, for the way in */
-export function mirrored(ctx, t, s, { stage = true, come = 1, falling = true } = {}) {
+export function mirrored(ctx, t, s, { stage = true, come = 1, falling = true, plants = true } = {}) {
   const w = when(s);
   if (stage) {
     form(ctx, ALL, '#0b2b33');
@@ -174,10 +192,7 @@ export function mirrored(ctx, t, s, { stage = true, come = 1, falling = true } =
         const [px, py] = handAt(...place, size, options).palm;
         const [ax, ay] = [px - mirror * 4, py - 58 - 700 * (1 - drop * drop) - 34 * Math.sin(Math.PI * lin(w.medicine + 0.34, w.medicine + 0.6, t))];
         halo(ctx, px, py - 26, 130, '#3a1f28', 0.55 * drop, { op: 'source-over', flat: 0.4, grain: 0.2 });
-        const starts = name === 'left' ? w.heal - 0.66 : w.other - 0.16;
-        const grow = xo(lin(starts, starts + 1.1, t));
-        const sad = name === 'left' ? 0 : s2(lin(w.hurt - 0.34, w.hurt + 0.5, t));
-        flower(ctx, t, ax + 6 * mirror, ay - 8, 420, grow, sad, -mirror, mirror);
+        if (plants) flower(ctx, t, ax + 6 * mirror, ay - 8, 420, ...growth(t, w, name === 'left' ? 0 : 1), -mirror, mirror);
         pill(ctx, ax, ay, 150, mirror * (0.14 + 2.4 * (1 - drop)));
       }
     }
