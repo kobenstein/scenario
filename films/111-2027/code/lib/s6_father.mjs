@@ -29,7 +29,10 @@ const CARDIGAN = ['#37356b', '#8583c4', '#161437'];
 const dadLook = (glow) => dress([CARDIGAN[0], inSteps(CARDIGAN[1], '#9cecff', glow), CARDIGAN[2]], ['#a97a62', inSteps('#e9b48c', '#c3f3ff', glow), '#5a3a44'], { hair: '#a9a4c6' });
 
 function wall(c, t, p, open) {
-  form(c, (q) => q.rect(-80, -80, W + 160, 1000), '#1f1950', sh(-60, 0, 760, 0, '#100d33', 0.95), sh(0, 930, 0, 420, '#140f3b', 0.8), orb(960, 260, 760, '#1c5f86', 0.75 * open));
+  form(c, (q) => {
+    q.rect(-80, -80, W + 160, 1000);
+    if (p.hole) q.rect(VIEW.x1 + 4, VIEW.y0 - 4, VIEW.x0 - VIEW.x1 - 8, VIEW.y1 - VIEW.y0 + 8); // the other way round
+  }, '#1f1950', sh(-60, 0, 760, 0, '#100d33', 0.95), sh(0, 930, 0, 420, '#140f3b', 0.8), orb(960, 260, 760, '#1c5f86', 0.75 * open));
   // pictures of the family, dark now: a boat, a child on somebody's shoulders, a house on a hill
   const ink = '#140f3e';
   const inside = [
@@ -44,30 +47,37 @@ function wall(c, t, p, open) {
   form(c, (q) => q.rect(-80, 884, W + 160, 300), '#17123f', sh(0, H + 60, 0, 900, '#0c0929', 0.9));
   form(c, (q) => q.rect(-80, 866, W + 160, 20), '#2a2260');
 }
-/** The evening sky with the houses over there, a wall and a hedge before them. Painted only twice, for far and near (fine = px per unit of its grain): so the grain does not hop while the camera comes closer */
+/** The evening sky with the houses over there, a wall and a hedge before them. Painted only twice, for far and near (fine = px per unit of its grain): so the grain does not hop while the camera comes closer. And once wider than his window, for the way from S.03 */
 const EVENING = { x: VIEW.x0 - 12, y: VIEW.y0 - 12, w: 616, h: 730 };
-const evening = (fine) => art(`evening behind the window of the living room ${fine}`, EVENING.w, EVENING.h, (c) => withUnit(fine, () => {
-  c.translate(-EVENING.x, -EVENING.y);
-  form(c, (q) => q.rect(VIEW.x0 - 300, VIEW.y0 - 300, 1300, 1400), '#1b2c7c', sh(0, 700, 0, 250, '#ef9a72', 0.95), sh(0, 700, 0, 460, '#ffd092', 0.75));
-  form(c, [[1100, 1200], [1100, 540], [1330, 540], [1330, 474], [1392, 420], [1454, 474], [1454, 560], [1476, 560], [1476, 330], [1500, 330], [1500, 306], [1732, 306], [1732, 330], [1756, 330], [1756, 520], [1822, 452], [1888, 520], [2200, 520], [2200, 1200]], '#2a2264', sh(0, 300, 0, 560, '#5b4a9c', 0.55));
-  for (const [x, y] of [[1528, 372], [1690, 372], [1528, 566], [1618, 566], [1690, 566], [1368, 512]]) form(c, (q) => q.rect(x - 17, y - 24, 34, 48), '#1a1650');
+const WIDE = { x: 860, y: -120, w: 1080, h: 1080 };
+const evening = (fine, { x: left, y: top, w, h } = EVENING) => art(`evening behind the window of the living room ${fine} ${w}`, w, h, (c) => withUnit(fine, () => {
+  c.translate(-left, -top);
+  form(c, (q) => q.rect(700, -300, 1700, 1500), '#1b2c7c', sh(0, 700, 0, 250, '#ef9a72', 0.95), sh(0, 700, 0, 460, '#ffd092', 0.75));
+  form(c, [[700, 1200], [700, 496], [960, 496], [960, 540], [1330, 540], [1330, 474], [1392, 420], [1454, 474], [1454, 560], [1476, 560], [1476, 330], [1500, 330], [1500, 306], [1732, 306], [1732, 330], [1756, 330], [1756, 520], [1822, 452], [1888, 520], [2200, 520], [2200, 1200]], '#2a2264', sh(0, 300, 0, 560, '#5b4a9c', 0.55));
+  for (const [x, y] of [[1528, 372], [1690, 372], [1528, 566], [1618, 566], [1690, 566], [1368, 512], [1060, 610], [1160, 610], [1250, 610]]) form(c, (q) => q.rect(x - 17, y - 24, 34, 48), '#1a1650');
   form(c, (q) => q.rect(1592, 638, 52, 100), '#161246');
   const random = prng(31);
-  form(c, (q) => q.rect(1100, 752, 1000, 300), '#17134a', sh(0, 740, 0, 800, '#2d2566', 0.7));
-  for (let i = 0; i < 26; i++) form(c, circlePts(1270 + 26 * i, 752 + 5 * random(), 20 + 11 * random(), 18), '#17134a');
+  form(c, (q) => q.rect(700, 752, 1500, 460), '#17134a', sh(0, 740, 0, 800, '#2d2566', 0.7));
+  for (let i = 0; i < 42; i++) form(c, circlePts(1270 + 26 * (i < 26 ? i : 25 - i), 752 + 5 * random(), 20 + 11 * random(), 18), '#17134a');
 }), Math.max(1.5, fine));
 /** What one sees through his window. The opening of the practice is drawn by S.05 itself, only small */
-function street(c, t, s, p) {
+function street(c, t, s, p, place = EVENING) {
   const near = smooth(1.35, 2.2, 960 / p.r);
-  const lay = (picture) => c.drawImage(picture, EVENING.x, EVENING.y, EVENING.w, EVENING.h);
-  if (near < 1) lay(evening(1));
-  if (near > 0) { c.save(); c.globalAlpha *= near; lay(evening(3)); c.restore(); }
+  const lay = (picture) => c.drawImage(picture, place.x, place.y, place.w, place.h);
+  if (near < 1) lay(evening(1, place));
+  if (near > 0) { c.save(); c.globalAlpha *= near; lay(evening(3, place)); c.restore(); }
   scaled(c, ACROSS.x, ACROSS.y, ACROSS.size, (q) => {
     q.translate(-PRACTICE.middle[0], -PRACTICE.middle[1]);
     practiceWindow(q, t, s, p);
   });
   const shines = 1 - s2(lin(460, 170, p.r)); // from close by one sees into the room, not its light in the air
   if (shines > 0) halo(c, ACROSS.x, ACROSS.y, 150, '#ffc873', 0.55 * shines);
+}
+/** The same without his window before it, in the measure of the living room. For the way from S.03 */
+export function outsideHisWindow(c, t, s) {
+  c.fillStyle = '#1b2c7c';
+  c.fillRect(-4 * W, -4 * H, 9 * W, 9 * H); // the sky goes on
+  street(c, t, s, { ...fatherPlan(s), r: 960 }, WIDE);
 }
 function windowFrame(c) {
   const { x0, x1, y0, y1 } = VIEW;
@@ -190,13 +200,16 @@ function dad(c, t, p, open) {
 function livingRoom(c, t, s, p) {
   const open = s2(lin(p.opens, p.opens + 0.5, t)) * (1 - s2(lin(p.shut, p.shut + 0.4, t)));
   wall(c, t, p, open);
-  c.save();
-  c.beginPath();
-  c.rect(VIEW.x0 - 4, VIEW.y0 - 4, VIEW.x1 - VIEW.x0 + 8, VIEW.y1 - VIEW.y0 + 8);
-  c.clip();
-  street(c, t, s, p);
-  c.restore();
+  if (!p.hole) {
+    c.save();
+    c.beginPath();
+    c.rect(VIEW.x0 - 4, VIEW.y0 - 4, VIEW.x1 - VIEW.x0 + 8, VIEW.y1 - VIEW.y0 + 8);
+    c.clip();
+    street(c, t, s, p);
+    c.restore();
+  }
   windowFrame(c);
+  if (p.from > 1000) return; // nothing else of the room is in the picture yet
   for (const [a, b] of [[0, 0.24], [0.28, 1]]) { // the evening on the floor, cut by the bar of the window
     form(c, [[mix(1190, 1720, a), 902], [mix(1190, 1720, b), 902], [mix(800, 1500, b), 1110], [mix(800, 1500, a), 1110]], rgba('#a8627a', 0.26), sh(1700, 890, 1000, 1100, '#e08c70', 0.36, 1.2));
   }
@@ -328,15 +341,15 @@ function gaze(t, p) {
   const over = 1 - (1 - (start.r - r) / (start.r - goal.r)) ** 2; // the lit window comes to the middle early, so the way there is never empty
   return { r, x: mix(start.x, goal.x, over), y: mix(start.y, goal.y, over) };
 }
-/** Where the window of the living room is in the picture: [left, right, top, bottom], and how large everything is */
-export function eveningAt(t, s) {
+/** How the living room lies in the picture, as a transform of its own measure */
+export function roomAt(t, s) {
   const { x, y, r } = gaze(t, fatherPlan(s));
   const size = 960 / r;
-  return { box: [960 + (VIEW.x0 - x) * size, 960 + (VIEW.x1 - x) * size, 540 + (VIEW.y0 - y) * size, 540 + (VIEW.y1 - y) * size], size };
+  return [size, 0, 0, size, 960 - x * size, 540 - y * size];
 }
-/** S.04 and S.05. lifted = the receiver is off the telephone, for the way out, where it is drawn on top of both worlds */
-export function father(ctx, t, s, { lifted = false } = {}) {
-  const p = { ...fatherPlan(s), lifted };
+/** S.04 and S.05. lifted = the receiver is off the telephone, for the way out, where it is drawn on top of both worlds. For the way in: hole = one sees through his window what has been drawn before, from = where the picture begins on the left, in the measure of the room */
+export function father(ctx, t, s, { lifted = false, hole = false, from = 0 } = {}) {
+  const p = { ...fatherPlan(s), lifted, hole, from };
   const seen = gaze(t, p);
   p.r = seen.r;
   const now = { x: 960, y: 540, r: 960 };

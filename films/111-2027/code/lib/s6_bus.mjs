@@ -142,18 +142,31 @@ function kids(c, i, t, p) {
     for (let f = -2; f <= 1; f++) form(q, limb([[f * 9 + 4, -18], [f * 13 + 5, -50 + 3 * Math.abs(f)]], [6, 5], 6), SHADE.kid);
   }, swing);
 }
-function flank(c, t, p) {
+/** A wheel, the light of the door falls on it from the front (flip = false) or from behind. It turns with every px the bus has gone */
+function wheel(c, x, gone, flip) {
+  scaled(c, x, 806, 1, (q) => {
+    form(q, (b) => { b.arc(0, 0, 150, Math.PI, 0); b.closePath(); }, SHADE.dark);
+    form(q, circlePts(0, 0, 120, 60), '#141031', sh(-130, 0, -40, 0, '#b06a3c', 0.85));
+    form(q, circlePts(0, 0, 56, 40), '#6a5a8c', sh(-60, 0, 30, 0, '#f0b468', 0.9), sh(60, 0, -10, 0, SHADE.dark, 0.8));
+    for (let i = 0; i < 6; i++) {
+      const a = i * 1.047 + (flip ? -1 : 1) * (gone / 120);
+      form(q, circlePts(34 * Math.cos(a), 34 * Math.sin(a), 6, 10), SHADE.dark);
+    }
+  }, 0, flip);
+}
+function flank(c, t, p, gone) {
   const { left, right, roof, floor, door } = BUS;
-  const [dx0, dx1, , dy1] = door;
+  const [dx0] = door;
   // the bonnet, in front of it the light of the lamps in the haze
   form(c, (q) => { q.moveTo(right - 30, 452); q.lineTo(1850, 480); q.quadraticCurveTo(2010, 500, 2016, 640); q.lineTo(2016, 806); q.lineTo(right - 30, 806); q.closePath(); }, '#8f6233', sh(0, 830, 0, 560, SHADE.low, 0.9), sh(0, 446, 0, 520, SHADE.roof, 0.7), sh(right - 40, 0, right + 210, 0, '#f0a94c', 0.7));
   form(c, (q) => q.rect(right - 10, 600, 420, 12), SHADE.dark);
-  form(c, (q) => q.rect(left - 900, floor - 20, right - left + 1300, 130), '#120d30'); // the dark under it
-  // the body
-  const body = (q) => q.roundRect(left - 900, roof, right - left + 900, floor - roof, [70, 78, 10, 10]);
-  form(c, body, SHADE.body, sh(0, floor + 20, 0, 420, SHADE.low, 0.92), sh(0, roof - 8, 0, roof + 96, SHADE.roof, 0.85), sh(dx0 + 40, 0, dx0 - 420, 0, '#eea94a', 0.85), sh(left - 200, 0, 420, 0, SHADE.low, 0.55));
-  form(c, (q) => q.rect(left - 900, roof + 84, dx0 - left + 850, 7), rgba(SHADE.dark, 0.75));
-  for (const [y, h] of [[436, 13], [642, 13], [706, 9]]) form(c, (q) => q.rect(left - 900, y, dx0 - 52 - left + 900, h), SHADE.dark, sh(dx0, 0, dx0 - 300, 0, '#7a4a3a', 0.8));
+  form(c, (q) => q.rect(left + 40, floor - 20, right - left + 360, 130), '#120d30'); // the dark under it
+  // the body. Its rear end is where she has drawn it
+  form(c, (q) => q.roundRect(left - 26, floor - 52, 90, 50, 8), SHADE.dark);
+  const body = (q) => q.roundRect(left, roof, right - left, floor - roof, [70, 78, 10, 10]);
+  form(c, body, SHADE.body, sh(0, floor + 20, 0, 420, SHADE.low, 0.92), sh(0, roof - 8, 0, roof + 96, SHADE.roof, 0.85), sh(dx0 + 40, 0, dx0 - 420, 0, '#eea94a', 0.85), sh(left - 200, 0, 420, 0, SHADE.low, 0.55), sh(left - 30, 0, left + 70, 0, SHADE.low, 0.8));
+  form(c, (q) => q.rect(left + 6, roof + 84, dx0 - left - 56, 7), rgba(SHADE.dark, 0.75));
+  for (const [y, h] of [[436, 13], [642, 13], [706, 9]]) form(c, (q) => q.rect(left, y, dx0 - 52 - left, h), SHADE.dark, sh(dx0, 0, dx0 - 300, 0, '#7a4a3a', 0.8));
   // the lit windows
   for (let i = 0; i < BUS.windows; i++) {
     const [x, y] = BUS.window(i);
@@ -166,13 +179,11 @@ function flank(c, t, p) {
     halo(c, x, y, 190, '#ffb456', 0.32, { grain: 0.3 });
   }
   type(c, 'SCHOOL BUS', 742, 586, { size: 94, font: 'sans', weight: 700, sp: 0.075, align: 'center', color: '#21143a' });
-  // the front wheel
-  const wheel = [1748, 806, 120];
-  form(c, (q) => { q.arc(wheel[0], wheel[1], 150, Math.PI, 0); q.closePath(); }, SHADE.dark);
-  form(c, circlePts(...wheel, 60), '#141031', sh(wheel[0] - 130, 0, wheel[0] - 40, 0, '#b06a3c', 0.85));
-  form(c, circlePts(wheel[0], wheel[1], 56, 40), '#6a5a8c', sh(wheel[0] - 60, 0, wheel[0] + 30, 0, '#f0b468', 0.9), sh(wheel[0] + 60, 0, wheel[0] - 10, 0, SHADE.dark, 0.8));
-  for (let i = 0; i < 6; i++) form(c, circlePts(wheel[0] + 34 * Math.cos(i * 1.047), wheel[1] + 34 * Math.sin(i * 1.047), 6, 10), SHADE.dark);
-  return [dx1, dy1];
+  wheel(c, 1748, gone, false);
+  wheel(c, -330, gone, true);
+  // its tail lamp
+  form(c, (q) => q.roundRect(left + 9, 520, 24, 74, 9), '#ff7048', sh(0, 600, 0, 530, '#a02c3c', 0.8));
+  halo(c, left + 10, 557, 210, '#ff5a40', 0.75, { grain: 0.4 });
 }
 function doorway(c, t) {
   const [x0, x1, y0, y1] = BUS.door;
@@ -198,12 +209,38 @@ function doorway(c, t) {
   }
   halo(c, 1331, 470, 720, '#ffbe62', 0.5, { grain: 0.5 });
 }
-function street(c, t) {
+/** The two leaves of the door while they unfold in front of her, shut 0..1. Through their panes one still sees her and the light */
+function leaves(c, shut) {
+  const [x0, x1, y0, y1] = BUS.door;
+  const middle = (x0 + x1) / 2;
+  const [top, high] = [y0 - 6, y1 - y0 - 2];
+  for (const side of [-1, 1]) {
+    const edge = side < 0 ? x0 - 30 : x1 + 31;
+    const inner = edge - side * mix(27, Math.abs(edge - middle) - 1, shut);
+    const [a, b] = [Math.min(edge, inner), Math.max(edge, inner)];
+    const post = Math.min(23, 0.34 * (b - a));
+    const panes = [[top + 26, 0.56 * high - 40], [top + 0.56 * high + 12, 0.44 * high - 44]];
+    for (const [y, h] of panes) {
+      form(c, (q) => q.rect(a + post, y, b - a - 2 * post, h), rgba('#3b3f9c', 0.3 * shut));
+      form(c, [[mix(a, b, 0.62), y, 1], [mix(a, b, 0.84), y, 1], [mix(a, b, 0.44), y + h, 1], [mix(a, b, 0.22), y + h, 1]], rgba('#fff0cc', 0.17 * shut));
+    }
+    form(c, (q) => {
+      q.roundRect(a, top, b - a, high, 10);
+      for (const [y, h] of panes) q.rect(b - post, y, 2 * post - (b - a), h); // the other way round: a hole
+    }, '#6a4632', sh(edge - 10 * side, 0, edge - 27 * side, 0, '#ffd488', 0.85 * (1 - shut)), sh(inner, 0, inner + 0.5 * (edge - inner), 0, '#d8924a', 0.7 * shut), sh(0, y1 + 40, 0, mix(y0, y1, 0.3), SHADE.low, 0.7 * shut), (q) => halo(q, 1331, 470, 720, '#ffbe62', 0.5, { grain: 0.5 }));
+  }
+}
+/** The road. The light out of the door lies on it and goes with the bus, light 0..1 */
+function street(c, t, gone, light) {
   form(c, (q) => q.rect(FAR.x, 868, FAR.w, 1400), '#221a50', sh(0, 1230, 0, 880, '#110d33', 0.9));
   form(c, (q) => q.rect(FAR.x, 862, FAR.w, 32), '#120d30');
+  c.save();
+  c.translate(gone, 0);
+  c.globalAlpha *= light;
   form(c, [[1106, 884], [1556, 884], [2010, 1500], [470, 1500]], '#c9793a', sh(0, 870, 0, 1180, '#ffd58a', 0.95), sh(470, 1180, 860, 1040, '#221a50', 0.9), sh(1980, 1180, 1660, 1060, '#221a50', 0.9));
   // her shadow comes towards us
   form(c, (q) => { q.moveTo(1290, 886); q.lineTo(1372, 886); q.bezierCurveTo(1430, 960, 1470, 1010, 1540, 1120); q.lineTo(1100, 1120); q.bezierCurveTo(1190, 1010, 1244, 960, 1290, 886); q.closePath(); }, rgba('#3a1a3e', 0.72));
+  c.restore();
   form(c, (q) => q.rect(FAR.x, 884, FAR.w, 6), rgba('#8f6a9e', 0.4));
   for (let i = 0; i < 5; i++) { // the engine is running: breath of the exhaust under the bus
     const u = (t * 0.32 + i / 5) % 1;
@@ -281,27 +318,35 @@ function girl(c, t, p) {
   }
 }
 const pushAt = (t, p) => glide(t, [[p.start - 0.5, 0], [p.first, 0.12], [p.end + 0.8, 1]]);
-/** Where the open door is in the picture: [left, right, top, bottom] */
-export function doorAt(t, s) {
-  const push = pushAt(t, busPlan(s));
-  const size = 1 + 0.13 * push;
-  const [x0, x1, y0, y1] = BUS.door;
-  return [...[x0, x1].map((x) => 1290 + 30 * push + (x - 1290) * size), ...[y0, y1].map((y) => 560 + (y - 560) * size)];
-}
-/** S.03 */
-export function bus(ctx, t, s) {
+/** The bus with everything round it, as S.03 shows it. For the way out: shut 0..1 = its door closes, gone = how far it has driven in its own measure, dawn 1..0 = the morning behind it goes */
+export function busOnTheRoad(ctx, t, s, { shut = 0, gone = 0, dawn = 1 } = {}) {
   const p = busPlan(s);
   const push = pushAt(t, p);
   const size = 1 + 0.13 * push;
   evenGrain(1.06, size, () => scaled(ctx, 1290 + 30 * push, 560, size, (c) => {
     c.translate(-1290, -560);
-    morning(c);
-    street(c, t);
-    flank(c, t, p);
+    if (dawn > 0) {
+      c.save();
+      c.globalAlpha *= dawn;
+      morning(c);
+      c.restore();
+    }
+    street(c, t, gone, 1 - 0.5 * shut);
+    c.translate(gone, 0);
+    flank(c, t, p, gone);
     doorway(c, t);
     girl(c, t, p);
+    if (shut > 0) leaves(c, shut);
   }));
-  // you stand in front of her, close to the lens
+}
+/** You stand in front of her, close to the lens */
+export function youAtTheBus(ctx, t, s) {
+  const push = pushAt(t, busPlan(s));
   const near = 1 + 0.32 * push;
   evenGrain(1.15, near, () => scaled(ctx, 188 - 150 * push, 356, near, (c) => personF(c, 0, 0.922 * 2060, 2060, { t, back: 1, look: CAST.you, hair: 'short', arms: 'down', l: 0.05, r: 1, shade: 0.9, ...glance(0.62) })));
+}
+/** S.03 */
+export function bus(ctx, t, s) {
+  busOnTheRoad(ctx, t, s);
+  youAtTheBus(ctx, t, s);
 }

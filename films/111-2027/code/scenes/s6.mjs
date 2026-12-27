@@ -18,12 +18,12 @@ import { nine } from '../lib/s6_nine.mjs';
 import { quick } from '../lib/s6_quick.mjs';
 import { school } from '../lib/s6_school.mjs';
 import {
-  backThroughYourWindow, barIsStrut, blossomIsWindow, doorIsWindow, dropFalls, intoTheDrawing, keyIsSwitch, lampsAreRings, nightIsStencil, outOfTheWindow, pastDecember, pathIsRunway, receiverToHand, ringIsSun, sheetIsPhone, slatsAreLamps, sunIsLamp,
+  backThroughYourWindow, barIsStrut, blossomIsWindow, busDrivesOff, dropFalls, intoTheDrawing, keyIsSwitch, lampsAreRings, nightIsStencil, outOfTheWindow, pastDecember, pathIsRunway, receiverToHand, ringIsSun, sheetIsPhone, slatsAreLamps, sunIsLamp,
 } from '../lib/s6_ways.mjs';
 
 export default () => [
   { id: 'S.01', pre: 1.4, draw: kitchen, out: { k: 'fn', lead: 0.36, dur: 1.36, fn: intoTheDrawing } }, // with S.02. The camera goes down into the drawing on the table, and the bus in it is the real one
-  { id: 'S.03', draw: bus, out: { k: 'fn', lead: 0.3, dur: 1.2, fn: doorIsWindow } }, // the door of the bus is the window of the living room
+  { id: 'S.03', draw: bus, out: { k: 'fn', lead: 0.3, dur: 1.3, fn: busDrivesOff } }, // the bus drives off with her, past the window of your father's living room
   { id: 'S.04', draw: father, fast: quick.father, out: { k: 'fn', lead: 0.58, dur: 0.98, fn: receiverToHand } }, // with S.05. We go away from the lit window of the practice, and the receiver of her telephone lies in your hand
   { id: 'S.06', draw: palm, fast: quick.palm, out: { k: 'fn', lead: 0.46, dur: 1.0, fn: barIsStrut } }, // a copper bar of the lever is the strut of the cab
   { id: 'S.07', draw: cab, fast: quick.cab, out: { k: 'fn', lead: 0.3, dur: 1.36, fn: lampsAreRings } }, // with S.08 and S.09: one ride from the tower down to the desk on the field. Its lamps rise and are the two rings over your house

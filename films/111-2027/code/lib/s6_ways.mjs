@@ -6,11 +6,11 @@ import { hoop } from './ring.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
 import { asleepCamera, asleepPlan, insideYourRoom, OUTSIDE, PANE } from './s6_asleep.mjs';
 import { awake, WALL_ENDS } from './s6_awake.mjs';
-import { doorAt } from './s6_bus.mjs';
+import { busOnTheRoad, youAtTheBus } from './s6_bus.mjs';
 import { cab, fieldHorizon, fieldLamps, grassLamp, strutNow } from './s6_cab.mjs';
 import { callHorizon, callLens, callPicture, callRings, callSheet, onCallRing } from './s6_call.mjs';
 import { everybody, everybodyPlan, finger } from './s6_everybody.mjs';
-import { eveningAt, practiceFarAway, receiverAt } from './s6_father.mjs';
+import { father, outsideHisWindow, practiceFarAway, receiverAt, roomAt } from './s6_father.mjs';
 import { drawingInKitchen } from './s6_kitchen.mjs';
 import { lampLight } from './s6_landing.mjs';
 import { cityAtMidnight, comets, confetti, FAR_AWAY, housesAtMidnight, midnightCamera, midnightPlan, quay, seaAtMidnight, SHORE, skyAtMidnight } from './s6_midnight.mjs';
@@ -24,50 +24,22 @@ import { school, schoolEye, schoolPlan, sunAt as schoolSun, sunDisc } from './s6
 import { edgeOfFloor, weekendPlan } from './s6_weekend.mjs';
 import { blossomAt, goldToSnow, windowOutside } from './s6_winter.mjs';
 
-/** S.03 → S.04 · The door of the bus closes, the evening lies in its panes, and it is the window in your father's living room */
-export function doorIsWindow(ctx, u, before, after, t, s) {
+/** S.03 → S.04 · One street. The door closes, the bus drives off with her, and we go back from a pane right behind which we have stood: its bars and the wall of your father's living room come in from the sides. Where the bus has been, there are the houses of the evening with their one lit window */
+export function busDrivesOff(ctx, u, before, after, t, s) {
   if (u === 0) return before(ctx);
   if (u >= 1) return after(ctx);
-  const door = doorAt(t, s);
-  const { box } = eveningAt(t, s);
-  const middle = ([x0, x1, y0, y1]) => [(x0 + x1) / 2, (y0 + y1) / 2];
-  const [from, to] = [middle(door), middle(box)];
-  const share = smooth(0.14, 0.92, u);
-  const size = mix((door[3] - door[2]) / (box[3] - box[2]), 1, share);
-  const [cx, cy] = [mix(from[0], to[0], share), mix(from[1], to[1], share)];
-  under(ctx, [1, 0, 0, 1, cx - from[0], cy - from[1]], before);
-  const wide = mix(door[1] - door[0], (box[1] - box[0]) * size, s2(lin(0.16, 0.5, u)));
-  const high = (box[3] - box[2]) * size;
-  const [x0, x1, y0, y1] = [cx - wide / 2, cx + wide / 2, cy - high / 2, cy + high / 2];
-  const closed = s2(lin(0, 0.3, u));
-  const halves = [[x0, mix(x0 + 24, mix(x0, x1, mix(0.5, 0.279, share)), closed)], [mix(x1 - 24, mix(x0, x1, mix(0.5, 0.279, share)), closed), x1]];
-  const glass = 0.5 * closed;
-  for (const [a, b] of halves) form(ctx, (q) => q.rect(a, y0, b - a, high), rgba('#2a2f86', glass), sh(0, y1, 0, y0 + 0.4 * high, '#e98f74', 0.55 * closed));
-  const open = lin(0.2, 1, u);
-  if (open > 0) {
-    const r = 470 * s2(lin(0, 0.42, open)) + 1650 * lin(0.36, 1, open) ** 1.9;
-    lightOver(ctx, 'the evening behind the door', (c) => under(c, [size, 0, 0, size, cx - to[0] * size, cy - to[1] * size], after), ringOfLight(cx, cy, 0, r, 40 + 0.16 * r));
-  }
-  const still = s2(lin(0, 0.14, u)) * (1 - s2(lin(0.62, 0.86, u))); // the frame of the door goes over into the frame of the window, which is at the same place by then
-  if (still <= 0) return;
-  ctx.save();
-  ctx.globalAlpha *= still;
-  const tone = mixHex('#2a1a44', '#4d4296', share);
-  const f = mix(20, 26 * size, share);
-  form(ctx, (q) => {
-    for (const [a, b] of halves) {
-      q.rect(a - 1, y0, 0.55 * f, high);
-      q.rect(b - 0.55 * f + 1, y0, 0.55 * f, high);
-      q.rect(a, y0 + 0.262 * high, b - a, 0.62 * f);
-      q.rect(a, y0, b - a, 0.55 * f);
-      q.rect(a, y1 - 0.55 * f, b - a, 0.55 * f);
-    }
-    q.rect(x0 - f, y0 - f, wide + 2 * f, f);
-    q.rect(x0 - f, y1, wide + 2 * f, f);
-    q.rect(x0 - f, y0, f, high);
-    q.rect(x1, y0, f, high);
-  }, tone, sh(x0 - 40, 0, x0 + 0.5 * wide, 0, '#c98a5c', 0.7 * (1 - share)));
-  ctx.restore();
+  const next = timesOf(s, 'S.04', 'S.06');
+  const BACK = 4.75; // so many times further away from the pane in the end
+  const deep = BACK ** smooth(0, 0.96, u);
+  const [vx, vy] = [1866, 490]; // where we go away from. From here nothing of the window is in the picture at first
+  const layer = (far, at) => { const k = (at + far) / (deep + far); return [k, 0, 0, k, vx * (1 - k), vy * (1 - k)]; }; // a thing so far behind the pane, that is in its place when we are `at` away from it
+  under(ctx, joined(layer(30, BACK), roomAt(t, next)), (c) => outsideHisWindow(c, t, next));
+  const x = lin(0.12, 0.88, u);
+  const gone = 2600 * (x < 0.5 ? x * x : x - 0.25) / 0.75;
+  if (x < 1) under(ctx, layer(12, 1), (c) => busOnTheRoad(c, t, s, { shut: s2(lin(0.02, 0.2, u)), gone, dawn: 1 - s2(lin(0.4, 0.6, u)) }));
+  const pane = BACK / deep;
+  if (pane > 2.2) under(ctx, [1, 0, 0, 1, -140 * smooth(0.1, 0.6, u), 0], (c) => youAtTheBus(c, t, s)); // after that you stand behind the wall
+  under(ctx, layer(0, BACK), (c) => father(c, t, next, { hole: true, from: vx * (1 - 1 / pane) }));
 }
 
 /** S.05 → S.06 · The receiver leaves her telephone and comes with us: we go away from the house until its one lit window stands far off under the evening sky. The great lever comes in before it, and the receiver lies in your hand */
