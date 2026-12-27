@@ -1,6 +1,6 @@
 # Film 111 · Stand des Baus
 
-Stand 27.12.2026, 11:20 Wien. Text, Stimme, Clips, Musik und Untertitel sind fertig (1.055,7 s). **Alle sieben Teile sind abgenommen:** Jeder hat bei einem neuen Kritiker mindestens eine 8, kein Muss-Punkt ist offen („Motion-Kritik ✓ – frei zum Render“ in `motion-kritik.md`). Nahtprobe: 103 Nähte, alle gleich (drei ausgebessert). Modell-Sperre für Film und Bausatz: FREI, Nachweise eingecheckt. Der Endrender ist fertig (GitHub-Lauf 52073674151, 31.670 Bilder), Vergleich mit der Vorschau und Master mit Untertiteln laufen. Danach Upload (Konto B, Branch `claude/project-thread-ib2j2q`). Wer weiterbaut, steht in `films/belegung/111.json` auf main.
+Stand 27.12.2026, 11:40 Wien. Text, Stimme, Clips, Musik und Untertitel sind fertig (1.055,7 s). **Alle sieben Teile sind abgenommen:** Jeder hat bei einem neuen Kritiker mindestens eine 8, kein Muss-Punkt ist offen („Motion-Kritik ✓ – frei zum Render“ in `motion-kritik.md`). Nahtprobe: 103 Nähte, alle gleich (drei ausgebessert). Modell-Sperre für Film und Bausatz: FREI, Nachweise eingecheckt. Der Endrender ist fertig (GitHub-Lauf 52073674151, 31.670 Bilder), der Master auch: 17:36, Untertitel eingebrannt, −14,0 LUFS, Spitze −1,1 dBTP. Vergleich mit der Vorschau: keine Blitze, sieben harte Schnitte, alle Abweichungen sind die gewollten letzten Ausbesserungen. Danach Upload (Konto B, Branch `claude/project-thread-ib2j2q`). Wer weiterbaut, steht in `films/belegung/111.json` auf main.
 
 | Teil | Sekunden | Datei | Erste Note | Zweite Note | Geräusche |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Stand 27.12.2026, 11:20 Wien. Text, Stimme, Clips, Musik und Untertitel sind fer
 3. ✓ Station 5 und Schluss gebaut, kritisiert, ausgebessert und jede geänderte Stelle angesehen.
 4. ✓ Neue Kritiker haben alle Teile noch einmal benotet, alle Teile bei 8 oder 8,5, ihre Muss-Punkte sind behoben und jede geänderte Stelle ist angesehen.
 5. ✓ Geräusche: alle sieben Listen (1.732 Klänge) an die letzten Bildänderungen angepasst, Mischung neu gerechnet. Texte im Bild gegen beide Faktenprüfungen verglichen, eine Stelle berichtigt (5.02: A WRONG LETTER, es sind zwei).
-6. main holen, Modell-Sperre für Film und Bausatz (siehe unten), Endrender auf den GitHub-Rechnern, Vergleich mit der Vorschau, `bausatz/master.py`, drei Standbilder mit Untertiteln ansehen.
+6. ✓ main geholt, Modell-Sperre für Film und Bausatz (siehe unten), Endrender auf den GitHub-Rechnern, Vergleich mit der Vorschau, `bausatz/master.py`, Standbilder mit Untertiteln angesehen. AAC hob eine einzige Stelle (13:53,9) auf −0,4 dBTP, `audio/mix.py` senkt solche Stellen jetzt von selbst ab.
 7. Upload, Studio-Schritte, Archiv.
 
 ## Anschluss 4.51 → 5.01

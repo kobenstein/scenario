@@ -25,7 +25,7 @@ from level import SR, good_size, load, lufs, save, weighted  # noqa: E402
 WORK = sys.argv[1]
 MUSIC, SPEECH, INTERVIEW, ROOM = -12, -7, -8, 14      # dB, see above
 STEP_BACK, DIP, CLEAR = -7, -6, 15          # effects under a sentence: everything, 1 to 4 kHz on top, distance to the voice
-TARGET, CEILING = -14.0, -1.5               # LUFS, dBTP of the limiter: AAC adds about 0.2 dB to the peaks, and -1 dBTP is the limit
+TARGET, CEILING, PEAK = -14.0, -1.5, -1.0   # LUFS, dBTP of the limiter (AAC adds about 0.2 dB to the peaks), dBTP that the finished sound may reach
 
 T = json.load(open(f'{HERE}/timing.json', encoding='utf8'))
 N = int(round(T['duration'] * SR))
@@ -193,7 +193,28 @@ for _ in range(6):
     if abs(loud - TARGET) < .06:
         break
     gain += TARGET - loud
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{WORK}/mix.wav', '-af', 'alimiter=limit=0.84:level=false:attack=1:release=50', '-c:a', 'aac', '-b:a', '256k', f'{WORK}/mix.m4a'], check=True)
+
+
+def too_loud(path, rate=192000):
+    """[(second, dB over PEAK)] for every tenth of a second in which the encoded sound goes over the limit"""
+    sound = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', path, '-af', f'aresample={rate}', '-ac', '2', '-f', 'f32le', '-'], stdout=subprocess.PIPE).stdout
+    tenths = iter(lambda: sound.read(rate // 10 * 8), b'')
+    levels = [20 * np.log10(np.abs(np.frombuffer(tenth, np.float32)).max() + 1e-9) for tenth in tenths]
+    return [(i / 10 + .05, level - PEAK) for i, level in enumerate(levels) if level > PEAK]
+
+
+# AAC lifts a single hard sound by a whole decibel now and then: such a spot is turned down for a fifth of a second and encoded again
+for _ in range(5):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{WORK}/mix.wav', '-af', 'alimiter=limit=0.84:level=false:attack=1:release=50', '-c:a', 'aac', '-b:a', '256k', f'{WORK}/mix.m4a'], check=True)
+    spots = too_loud(f'{WORK}/mix.m4a')
+    if not spots:
+        break
+    finished = track(f'{WORK}/mix.wav')
+    for second, over in spots:
+        print(f'{second:.1f} s is {over:.2f} dB too loud after encoding, turned down')
+        i, j = max(0, int((second - .3) * SR)), min(N, int((second + .3) * SR))
+        finished[i:j] *= db(-(over + .3) * np.exp(-((np.arange(i, j) / SR - second) / .1) ** 2)).astype(np.float32)[:, None]
+    save(f'{WORK}/mix.wav', finished)
 
 print('how far music and effects lie below the voice, dB: middle sentence, closest sentence')
 under = [distance(heard, in_blocks(weighted, x)) for x in (music, effects)]
