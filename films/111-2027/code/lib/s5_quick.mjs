@@ -41,6 +41,6 @@ export const quick = {
   steamfitter: rides(coachPlan, (p) => [[p.b, p.pipes + 0.1], [p.side + 0.07, p.coaches + 0.04], [p.thrown, p.caught]]),
   // he comes up on his beam, back until both buildings stand there, up with the storeys until the cab lands
   nextdoor: rides(nextPlan, (p) => [[p.job, p.job + 0.4], [p.goes + 0.08, p.goes + 1.32], [p.up - 0.25, p.up2 - 0.05]]),
-  // over the edge and straight down along the shadow, the fall behind your shoulders, the light comes over the meadow
-  field: rides(fieldPlan, (p) => [[p.leaves, p.above - 0.03], [p.falls + 0.2, p.there - 0.15], [p.touches, p.stays]]),
+  // back until the whole tower stands there, over the edge and straight down along the shadow, the fall behind your shoulders, the light comes over the meadow
+  field: rides(fieldPlan, (p) => [[p.leaves, p.seen + 0.04], [p.tips - 0.02, p.above - 0.03], [p.falls + 0.2, p.there - 0.15], [p.touches, p.stays]]),
 };

@@ -33,12 +33,12 @@ export function nextPlan(s) {
     f: s.r('5.37'), what: w('what if', '5.37'), somethings: w('something\'s', '5.37'), waiting: w('waiting', '5.37'), you: w('you', '5.37'), too: w('too', '5.37'), cut: s.r('S.01') - 1.4,
   };
   const leaves = p.end - 0.27;
-  return { ...p, goes: p.him + 0.3, up2: p.stories + 0.92, lands: p.tower - 0.08, leaves, above: leaves + 1.72, falls: p.ground - 0.04, there: p.ground + 2.3 };
+  return { ...p, goes: p.him + 0.3, up2: p.stories + 0.92, lands: p.tower - 0.08, leaves, seen: leaves + 0.82, tips: leaves + 1.36, above: leaves + 2.14, falls: p.ground + 0.12, there: p.ground + 2.34 };
 }
 /** The knock when the cab lands, in px: the whole picture gives a little */
 const knock = (t, p) => { const after = t - p.lands; return after <= 0 || after > 1.2 ? 0 : 8 * Math.exp(-7.5 * after) * Math.sin(34 * after); };
-/** How steeply it looks down, in radians. It tips over until it looks straight down on you, and comes up again while it falls */
-const tipAt = (t, p) => glide(t, [[p.leaves + 0.1, 0], [p.leaves + 0.85, 0.43], [p.above, 1.36], [p.falls - 0.08, Math.PI / 2], [p.falls + 0.05, Math.PI / 2], [p.there, 0.302], [p.cut - 1 / 30, 0.28274]]);
+/** How steeply it looks down, in radians. First only so far that both buildings and the beginning of their shadow stand in the picture, and there it nearly rests, for half a second. Then it tips over until it looks straight down on you, and comes up again while it falls */
+const tipAt = (t, p) => glide(t, [[p.leaves + 0.06, 0], [p.seen, 0.435], [p.tips, 0.465], [p.above, 1.36], [p.falls - 0.08, Math.PI / 2], [p.falls + 0.05, Math.PI / 2], [p.there, 0.302], [p.cut - 1 / 30, 0.28274]]);
 /** So many metres from you, always so that you stand on the axis of the lens */
 function roundYou(t, p, tip) {
   const far = Math.exp(glide(t, [[p.leaves, Math.log(224)], [p.falls, Math.log(200)], [p.there, Math.log(9.95)], [p.cut - 1 / 30, Math.log(9.071)]]));
@@ -46,7 +46,7 @@ function roundYou(t, p, tip) {
 }
 /**
  * One flight without a cut, and the camera always looks the same way. Close in front of the corner · straight back until both buildings stand there · up with the steel until the last storey lies a little above our eyes ·
- * back along the shadow of the tower while it tips over, until it looks straight down on you · and down, until it stands behind you
+ * back until the whole tower stands in its field with its shadow, a breath · over the edge until it looks straight down on you · and down, until it stands behind you
  */
 export function nextEye(t, p) {
   const tip = tipAt(t, p);
@@ -55,8 +55,8 @@ export function nextEye(t, p) {
   const deep = Math.exp(glide(t, [[p.start, Math.log(2.55)], [p.start + 1, Math.log(2.62)], [p.next - 0.15, Math.log(3.41)], [p.goes, Math.log(3.5)], [far, Math.log(62)], [p.up - 0.1, Math.log(64.5)], [p.up2, Math.log(82)], [p.leaves, Math.log(83.5)]]));
   const x = glide(t, [[p.start, 0.446], [p.start + 1, 0.46], [p.next - 0.15, 0.73], [p.next + 1, 0.73]]) + 13.27 * clamp((deep - 3.5) / 58.5) - glide(t, [[p.building + 0.35, 0], [p.up2, 11.1]]);
   const y = EYE + 86.65 * cruise(lin(p.building + 0.36, p.up2, t), 0.2, 0.35);
-  const cy = glide(t, [[p.start, 435], [p.start + 1, 442], [p.next - 0.15, 560], [p.goes, 562], [far, 604], [p.up, 670], [p.up2, 770], [p.leaves, 772], [p.above, 815]]) + knock(t, p);
-  const back = glide(t, [[p.leaves, 0], [p.above, 1]]);
+  const cy = glide(t, [[p.start, 435], [p.start + 1, 442], [p.next - 0.15, 560], [p.goes, 562], [far, 604], [p.up, 670], [p.up2, 770], [p.leaves, 772], [p.seen, 792], [p.tips, 794], [p.above, 815]]) + knock(t, p);
+  const back = glide(t, [[p.leaves, 0], [p.seen, 0.49], [p.tips, 0.515], [p.above, 1]]);
   const over = roundYou(t, p, Math.max(tip, 1.1));
   return lens({ at: [x, y, -deep].map((value, axis) => mix(value, over[axis], back)), tip, cy });
 }

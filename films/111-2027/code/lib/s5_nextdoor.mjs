@@ -312,7 +312,7 @@ export function nextWorld(ctx, t, s, { ground = null, closing = null } = {}) {
   if (there >= 1) around(ctx, see, t, p, h);
   else if (there > 0) lightOver(ctx, 'the land next door', (c) => around(c, see, t, p, h), () => `rgba(0, 0, 0, ${there})`);
   ground?.(see, h, p);
-  if (horizon(see) > -700) { // from straight above only the ground is left
+  if (see([0, 0, 0])[1] > -60) { // from straight above only the ground is left: both buildings leave the picture at its upper edge, with their feet last
     craneMast(ctx, see, h);
     aside(ctx, -west * APART.west, () => alley(ctx, see, h));
     if (closing) lampPost(ctx, still, MAST.foot, there); // the field has it already. The steel comes in front of its foot
