@@ -64,5 +64,6 @@ Bis zum 24.12.2026, 11:46 (Wien) lief hier alles auf Opus 5.5 oder Fable 5.2, au
 | 26.12., 20:24 | 36 % | Vorschau fürs Handy, beide Teile weitergebaut |
 | 26.12., 23:57 | 45 % | letzte Bilder von Station 5 und Schluss, Selbstprüfung beider Teile |
 | 27.12., 08:02 | 55 % | zweite Benotung aller sieben Teile mit Ausbesserung, Geräusche, Schlussmischung, Nahtprobe, Modell-Nachweis |
+| 27.12., 11:37 | 55 % | Endrender auf den GitHub-Rechnern, Verpackung, Master mit Untertiteln, Durchsicht: **Film fertig, 47 Prozentpunkte für den Bau in Konto B** |
 
 Andere Dienste (vidIQ, fal, ElevenLabs) wurden in diesem Konto für den Film bisher nicht benutzt.
