@@ -185,11 +185,12 @@ function storm(ctx, { born, turn, over = null }) {
       c.globalCompositeOperation = 'destination-in';
       c.lineCap = 'round';
       c.beginPath();
-      const last = mix(-0.6, 1.3, grown);
+      const last = mix(-0.6, 1.65, grown);
       for (let share = -0.6; share <= last; share += 0.01) {
         const [x, y, r] = armAt(share);
-        c.moveTo(x + 0.44 * r + 26, y);
-        c.arc(x, y, 0.44 * r + 26, 0, 7);
+        const wide = (0.44 * r + 26) * s2(clamp((last - share) / 0.35)); // its front is a point, so that nothing pops up
+        c.moveTo(x + wide, y);
+        c.arc(x, y, wide, 0, 7);
       }
       c.fill();
     }

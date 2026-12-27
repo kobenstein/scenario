@@ -18,7 +18,7 @@ const when = (s) => memo('moments of the sofa', () => {
 
 // ── the room: everything in the coordinates of the wide picture. The coffee table begins below it, at y = 1180 ──
 const wall = () => memo('wall on a Sunday', () => plate(W + 300, 1300, (x, y) => 0.98 - Math.hypot((x - 120) / 1.5, y - 240) / 1250 + 0.02 * Math.sin(x * 0.045), [
-  [0, '#3a1d14'], [0.3, '#6a3a1f'], [0.55, '#a0632f'], [0.78, '#d59a50'], [1, '#f6cf87'],
+  [0, '#2c140f'], [0.34, '#552c1a'], [0.6, '#87502a'], [0.82, '#c4863f'], [1, '#f0c47a'],
 ], { grain: 0.32, seed: 45 }));
 /** The low sun comes in from the left and throws the window on the wall, with the leaves of a plant in it */
 const patch = () => art('window on the wall', 1500, 900, (c) => {

@@ -140,7 +140,7 @@ const hill = (kind) => memo(`noodle hill ${kind}`, () => {
         c.translate(x, y);
         c.rotate(turned);
         form(c, my.box(-w / 2 + 5, -h / 2 + 8, w, h), 'rgba(44,30,84,.6)');
-        form(c, my.box(-w / 2, -h / 2, w, h), ['#efe2c4', '#dccbb8', '#c4b1ba', '#a893b4', '#8d7aa8', '#f8edd0'][Math.round(shade * 5)], sh(-w * 0.7, -h * 0.6, w * 0.2, h * 0.1, '#fff4d2', 0.75 * (1 - layer / 14)), sh(w * 0.7, h * 0.7, 0, 0, '#5a478a', 0.5));
+        form(c, my.box(-w / 2, -h / 2, w, h), ['#d9c8ab', '#b9a6a4', '#9a87a2', '#7e6b99', '#64538a', '#f1e2bf'][Math.round(shade * 5)], sh(-w * 0.7, -h * 0.6, w * 0.2, h * 0.1, '#fbe9c0', 0.65 * (1 - layer / 14)), sh(w * 0.7, h * 0.7, 0, 0, '#43336f', 0.6));
         c.fillStyle = 'rgba(43,34,80,.38)';
         for (let k = 0; k < 6; k++) c.fillRect(-w * 0.36, -h * 0.32 + k * h * 0.12, w * (k % 3 === 2 ? 0.44 : 0.72), 3.2);
         c.restore();

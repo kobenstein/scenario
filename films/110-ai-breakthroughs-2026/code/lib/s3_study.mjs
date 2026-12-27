@@ -61,7 +61,7 @@ const BRICK = { w: 57, h: 32 };
 const SIGNS = ['a + b', 'x = y', 'p | q', 'n > 2', 'g · h', 'f (x)', 'k + 1', 'y : E'];
 const TONES = {
   his: { base: '#e3d8c2', lit: '#fffaf0', dark: '#8a80a6', ink: '#24408e' },
-  new: { base: '#e9c27a', lit: '#fff2c8', dark: '#93603f', ink: '#6b3f22' },
+  new: { base: '#d3a35c', lit: '#ffe7b0', dark: '#744531', ink: '#59331d' },
 };
 const brickArt = (i, tone) => art(`brick ${i} ${tone}`, 65, 40, (c) => {
   const { base, lit: light, dark, ink } = TONES[tone];

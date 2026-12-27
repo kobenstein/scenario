@@ -165,8 +165,7 @@ function and(ctx, cam, t, m) {
   const { z, wide, tall, x, up } = squeezing(t, m);
   const place = ['AND', x, up, z, wide, tall];
   const far = ['AND', x, up, z + 0.3, wide, tall];
-  const shade = 1 - lin(ROOM.back - 0.25, ROOM.back + 1.1, z); // once it is through the door, its shadow pales on the floor
-  if (shade > 0) wordShadow(ctx, cam, x, Math.min(z, ROOM.back), wide, tall, shade);
+  if (z <= ROOM.back) wordShadow(ctx, cam, x, z, wide, tall);
   solid(ctx, 'AND', onScreen(cam, place), onScreen(cam, far), { colours: z > ROOM.back + 0.3 ? ['#a8616c', '#d89a92', '#7a3b55'] : WINE });
 }
 
@@ -221,9 +220,11 @@ export function sceneRoom(ctx, t, s, { without = null } = {}) {
     return { text, x: x - 0.32 * go * Math.sign(x), y, z: z + (z > 3.5 ? 0.35 : 1) * go, wide, tall, deep };
   });
   for (const { text, x, y, z, wide, tall } of pieces) if (y === 0 && text !== without) wordShadow(ctx, cam, x, z, wide, tall);
-  const outside = squeezing(t, m).z >= 3.4;
-  if (outside && squeezing(t, m).z > ROOM.back) { // once it is out, the wall stands in front of it
+  const goes = squeezing(t, m);
+  if (goes.z > ROOM.back) { // once it is out, the wall stands in front of it, and its shadow pales on the floor
     const { back, door, lintel } = ROOM;
+    const pale = 1 - lin(back, back + 1.6, goes.z);
+    if (pale > 0) wordShadow(ctx, cam, goes.x, back, goes.wide, goes.tall, pale);
     ctx.save();
     ctx.beginPath();
     for (const [i, p] of [[-door, 0], [door, 0], [door, lintel], [-door, lintel]].entries()) ctx[i ? 'lineTo' : 'moveTo'](...cam.put([p[0], p[1], back]).slice(0, 2));

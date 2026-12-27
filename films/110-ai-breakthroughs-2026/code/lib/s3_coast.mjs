@@ -239,7 +239,7 @@ function house(ctx, t, v, { glow = 0, open = 0 }) {
   ctx.translate(left, foot);
   ctx.scale(1, Math.max(0.001, v.level));
   scaled(ctx, 0, 0, q, (c) => {
-    form(c, [[0, 0], [10, 0], [10, -wall], [0, -wall]], '#b29fae', sh(10.4, 0, 3, 0, '#ffdca6', 0.95), sh(-0.6, 0, 5, 0, '#4f4c80', 0.85), sh(0, -wall - 0.1, 0, -wall + 1.1, '#433f72', 0.85), (k) => {
+    form(c, [[0, 0], [10, 0], [10, -wall], [0, -wall]], '#8d7a99', sh(10.4, 0, 4.4, 0, '#f8cc94', 0.9), sh(-0.6, 0, 6, 0, '#3b3a70', 0.88), sh(0, -wall - 0.1, 0, -wall + 1.1, '#433f72', 0.85), (k) => {
       k.fillStyle = 'rgba(96,98,156,.25)';
       for (let y = 0.24; y < wall; y += 0.24) k.fillRect(0, -y, 10, 0.028);
     });
@@ -253,11 +253,11 @@ function house(ctx, t, v, { glow = 0, open = 0 }) {
     form(c, [[4.15, -0.14], [5.85, -0.14], [5.85, -0.28], [4.15, -0.28]], '#bdbcd6');
   });
   ctx.restore();
-  roof([[x0 - 0.55, wall - 0.25, z0 - 0.6], [x1 + 0.55, wall - 0.25, z0 - 0.6], [x1 + 0.5, ridge, middle], [x0 - 0.5, ridge, middle]], '#6576b2', (c) => {
+  roof([[x0 - 0.55, wall - 0.25, z0 - 0.6], [x1 + 0.55, wall - 0.25, z0 - 0.6], [x1 + 0.5, ridge, middle], [x0 - 0.5, ridge, middle]], '#4b5a96', (c) => {
     const [ax, ay] = v.put(x1, ridge, middle);
     const [bx, by] = v.put(x0, wall, z0);
-    sh(ax, ay, mix(ax, bx, 0.8), by, '#ffdfae', 0.85)(c);
-    sh(bx, by, mix(bx, ax, 0.4), ay, '#33427e', 0.8)(c);
+    sh(ax, ay, mix(ax, bx, 0.6), by, '#f3c894', 0.75)(c);
+    sh(bx, by, mix(bx, ax, 0.5), ay, '#263468', 0.85)(c);
     c.strokeStyle = 'rgba(38,46,98,.3)';
     c.lineWidth = Math.max(1, 0.035 * q);
     c.beginPath();

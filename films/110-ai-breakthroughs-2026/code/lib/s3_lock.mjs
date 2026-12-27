@@ -73,7 +73,7 @@ function address(ctx, t, m) {
     type(ctx, old, TEXT.x, TEXT.y, { ...style, color: '#131b52' });
     type(ctx, text.at(-1), TEXT.x + widthOf(ctx, old, style), TEXT.y + 10 * young, { ...style, color: '#131b52', a: 1 - 0.5 * young });
   }
-  if (!count) type(ctx, 'Search or type an address', TEXT.x + 34, TEXT.y - 30, { size: 62, font: 'sans', weight: 400, color: '#a9b2d8' });
+  if (!count) type(ctx, 'Search or type an address', TEXT.x + 34, TEXT.y - 30, { size: 62, font: 'sans', weight: 400, color: '#a9b2d8', a: lin(m.street + 0.5, m.street + 0.9, t) * (1 - lin(m.types - 0.2, m.types + 0.02, t)) });
 }
 /** Wet paving stones, in front of them the kerb and the road */
 const paving = () => art('wet paving', 2300, 420, (c) => {

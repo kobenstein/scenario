@@ -98,7 +98,7 @@ const dial = () => art('dial', 720, 720, (c) => {
   c.translate(360, 360);
   form(c, (q) => q.arc(0, 0, 344, 0, 7), '#8d9bc0', sh(-260, -260, 60, 60, '#ffffff', 1), sh(280, 270, 0, 0, '#26356b', 1));
   form(c, (q) => q.arc(0, 0, 318, 0, 7), '#4a5b91', sh(260, 260, -80, -80, '#e9eefb', 1), sh(-250, -250, 0, 0, '#1c2a5c', 0.9));
-  form(c, (q) => q.arc(0, 0, 303, 0, 7), '#f7efdb', orbIn(0, 0, 304, '#c9b8a6', 0.8), sh(230, 280, -60, -40, '#d9c7b8', 0.7), orb(-90, -120, 300, '#fffdf4', 0.9));
+  form(c, (q) => q.arc(0, 0, 303, 0, 7), '#dccdb8', orbIn(0, 0, 304, '#8f7f98', 0.85), sh(230, 280, -60, -40, '#9588a8', 0.8), orb(-90, -120, 260, '#fff6e2', 0.9));
   c.strokeStyle = '#41579b';
   for (let i = 0; i < 100; i++) {
     const angle = (i / 100) * 2 * Math.PI;
@@ -112,7 +112,7 @@ const dial = () => art('dial', 720, 720, (c) => {
   for (let i = -4; i <= 5; i++) {
     if (i === 0) continue;
     const angle = (i * Math.PI) / 5;
-    type(c, String(9 + i), Math.sin(angle) * 226, -Math.cos(angle) * 226 + 35, { size: 106, color: '#7f8fc4', align: 'center' });
+    type(c, String(9 + i), Math.sin(angle) * 226, -Math.cos(angle) * 226 + 35, { size: 106, color: '#4b5b9c', align: 'center' });
   }
 }, 1);
 /** Angle of the needle in radians, 0 = at the nine */
@@ -380,7 +380,8 @@ function sceneScale(ctx, t, s, { spread = 0, coat = 1 } = {}) {
       type(ctx, 'STUFF', to + 0.04 * k, y - 0.012 * k, { size: 34, font: 'sans', weight: 600, sp: 9, color: '#dfe4f2', a: s2(lin(stuff, stuff + 0.25, t)) });
       type(ctx, '1 %', to + 0.036 * k, y + 0.17 * k, { size: 118, color: '#eef1fa', a: s2(lin(stuff + 0.06, stuff + 0.32, t)) });
     }
-    emptyCoat(ctx, cx, cy, S.k(COAT_Z) / 1000, t, mix(0.7, 1, dark) * (1 + 0.05 * osc(t, 1, 0, 1.7)), thimble(lin(stuff - 0.05, stuff + 0.9, t)));
+    const lands = s2(lin(0, 0.3, t - (s.w('ninety-nine') - 1.0))); // it comes down onto the scale from above, its light with it
+    emptyCoat(ctx, cx, cy - 420 * (1 - lands), S.k(COAT_Z) / 1000, t, lands * mix(0.7, 1, dark) * (1 + 0.05 * osc(t, 1, 0, 1.7)), thimble(lin(stuff - 0.05, stuff + 0.9, t)));
     const [nine, percent] = [s.w('ninety-nine'), s.w('percent')];
     const wall = S.k(WALL) / 380;
     const write = (text, x, y, when, options) => {

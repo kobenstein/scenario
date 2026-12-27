@@ -93,7 +93,7 @@ const LAMP = [1700, 372];
 const night = () => memo('her wall at night', () => plate(W + 200, H + 200, (x, y) => {
   const far = Math.hypot((x - LAMP[0] - 100) / 1.25, (y - LAMP[1] - 60) / 1.05);
   return 1.05 - far / 1420 + 0.03 * Math.sin(x * 0.05); // a striped wallpaper that you hardly notice
-}, [[0, '#0b1033'], [0.24, '#18235c'], [0.48, '#31397c'], [0.68, '#7a5d86'], [0.86, '#e3a07c'], [1, '#ffdca4']], { grain: 0.3, seed: 38 }));
+}, [[0, '#090d2c'], [0.3, '#121b4c'], [0.56, '#262d69'], [0.75, '#614a77'], [0.89, '#d08d6f'], [1, '#ffd79c']], { grain: 0.3, seed: 38 }));
 const MARY = { x: 1080, y: 1240, h: 1220 };
 const sitting = { sit: 1, turn: 1, nod: 0.14, arms: 'none', shade: 0.6 };
 /** Her shadow on the wall, thrown by the lamp */

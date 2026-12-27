@@ -804,7 +804,13 @@ export const handToHouse = (next) => ({
       ctx.restore();
       pillars(ctx, v, build, fingers, t);
       shell(ctx, v, -1, t, next);
-      if (open === 1) shell(ctx, v, 0, t, next);
+      const covers = s2(lin(0.45, 0.92, build)); // the ceiling with its papers comes in front of the fingertips
+      if (covers > 0) {
+        ctx.save();
+        ctx.globalAlpha *= covers;
+        shell(ctx, v, 0, t, next);
+        ctx.restore();
+      }
     }
     ctx.restore();
   },

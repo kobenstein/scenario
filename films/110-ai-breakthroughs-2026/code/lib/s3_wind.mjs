@@ -24,7 +24,7 @@ const sky = () => memo('sky over the pages', () => plate(SKY.w, SKY.h, (x, y) =>
   const far = Math.hypot((x - SKY.x) / 1.7, y - SKY.y);
   const streak = 0.035 * Math.sin(y * 0.03 + 1.4 * Math.sin(x * 0.0022)) + 0.03 * Math.sin(y * 0.011 + x * 0.0016);
   return 1.02 - far / 930 + streak;
-}, [[0, '#142a55'], [0.28, '#23447a'], [0.5, '#4f76a0'], [0.68, '#a9b89e'], [0.84, '#eedd9a'], [1, '#fff8d0']], { grain: 0.34, seed: 35 }));
+}, [[0, '#0e1f47'], [0.32, '#183364'], [0.56, '#355a88'], [0.75, '#80968a'], [0.88, '#dcc684'], [1, '#fff4c4']], { grain: 0.34, seed: 35 }));
 
 /** A bare tree against the light, 600 × 900, its foot at (300, 880) */
 const tree = (kind) => art(`tree at the curb ${kind}`, 600, 900, (c) => {
@@ -58,7 +58,7 @@ function houses(ctx, cam) {
 function street(ctx, cam) {
   const [vx, vy] = cam.put([0, 0, 4000]);
   ctx.drawImage(sky(), vx - SKY.x, vy - SKY.y);
-  halo(ctx, vx, vy - 34, 760, '#fff3bd', 0.8, { grain: 0.25 });
+  halo(ctx, vx, vy - 34, 640, '#fbe3a0', 0.6, { grain: 0.25 });
   halo(ctx, vx, vy - 34, 150, '#fffef0', 1, { grain: 0 });
   houses(ctx, cam);
   const far = 90;
@@ -263,8 +263,8 @@ const RUSH = memo('sheets that rush past', () => {
 });
 export const tipsOver = () => ({
   k: 'fn',
-  lead: 0.75,
-  dur: 1.25,
+  lead: 0.85,
+  dur: 1.5,
   fn(ctx, u, before, after, t, s) {
     const edge = mix(-1130, W + 1130, mix(u, s2(u), 0.6)); // at both ends every sheet is outside the picture
     if (edge < W + 40) deskPicture(ctx, t, s, { tip: lin(0, 0.5, u) ** 2.2 });

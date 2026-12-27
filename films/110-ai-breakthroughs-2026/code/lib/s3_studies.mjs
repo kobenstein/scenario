@@ -64,7 +64,7 @@ function print(c) {
 /** The page, its middle in the origin. lamp [x, y] = where the light stands behind it, flood 0..1 = lit all over, ink 0..1, mark 0..1 = how much of the factory shines through, behind(c) paints what is seen through it */
 function page(c, t, { lamp: [lx, ly], flood = 0, ink = 1, mark = 0, w = PAGE.w, h = PAGE.h, corner = 2, behind = null }) {
   const shape = (q) => q.roundRect(-w / 2, -h / 2, w, h, corner);
-  form(c, shape, '#e2b179', orb(lx, ly, 620, '#ffdfa6', 1), orb(lx, ly, 300, '#ffefcc', 1));
+  form(c, shape, '#b98658', orb(lx, ly, 560, '#f4cc8c', 1), orb(lx, ly, 270, '#ffeac0', 1));
   c.save();
   c.beginPath();
   shape(c);

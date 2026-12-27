@@ -261,7 +261,8 @@ const COAT = WHO.doctor.look;
 function doctor(ctx, cam, t, m) {
   const u = taking(t, m);
   const bite = kf(t, [[m.careful - 0.5, 0], [m.careful - 0.1, 1, s2], [m.careful + 0.12, 1], [m.careful + 0.55, 0.12, s2]]);
-  const [x, y, k] = cam.put([4.5, -7.6, 6.8]);
+  const aside = 7 * (1 - s2(lin(m.back - 0.1, m.back + 1.0, t))); // she comes into the picture from the right, by the breath of the camera
+  const [x, y, k] = cam.put([4.5 + aside, -7.6, 6.8]);
   const h = 17.4 * k;
   const nod = kf(t, [[m.pull - 0.4, 0.1], [m.pull, -0.5, s2], [m.pull + 1.5, -0.62], [m.careful - 0.3, -0.05, s2]]);
   const look = kf(t, [[m.pull - 0.4, 0.1], [m.pull, -0.62, s2], [m.pull + 1.2, -0.3, s2], [m.careful - 0.2, 0.3, s2]]);
@@ -281,19 +282,18 @@ function doctor(ctx, cam, t, m) {
     form(c, limb([[98, -552], elbow, wrist], [48, 45, 29], 40), COAT.coat[0], sh(300, 0, 190, 0, COAT.coat[1], 0.8), sh(60, -380, 170, -500, COAT.coat[2], 0.7));
     handShape(c, COAT, at[0], at[1], mix(-1.75, -2.0, bite), 1, 1, -1);
   });
-  return { x, y, h, u };
+  return { x, y, h, u, aside };
 }
 /** Her right arm comes over the desk to the stack, takes a sheet out of it and lays it down in front of us */
-function takes(ctx, cam, t, m, { x, y, h }, u) {
-  const reach = s2(lin(m.pull, m.pull + 0.45, t));
+function takes(ctx, cam, t, m, { x, y, h, aside }, u) {
+  const reach = s2(lin(m.pull, m.pull + 0.45, t)); // until then her hand rests on the desk
   const back = u.leaves;
-  if (reach <= 0) return;
   const spot = lies(1.05, 0.55, (TAKEN + 0.5) * THICK);
   const laid = [4.2, 0.05, 0.9];
   const away = [spot[0] + 1.5 * u.out, spot[1] + 0.35 * Math.sin(Math.PI * u.out) + 1.2 * u.over * (1 - u.over), spot[2] - 0.2 * u.out];
   const grip = away.map((v, i) => mix(v, laid[i], u.over));
   const waits = [4.4, 0.3, 3.4];
-  const from = [4.6, -0.6, 5.2];
+  const from = [waits[0] + aside, waits[1], waits[2]];
   const palm = grip.map((v, i) => mix(mix(from[i], v, reach), waits[i], back));
   const [px, py, k] = cam.put(palm);
   // the sheet with its note
@@ -319,7 +319,7 @@ function takes(ctx, cam, t, m, { x, y, h }, u) {
   const elbow = [mix(shoulder[0], wrist[0], 0.42) - 0.36 * k, mix(shoulder[1], wrist[1], 0.6) + 0.34 * k];
   const sleeve = limb([shoulder, elbow, wrist], [0.05 * h, 0.046 * h, 0.33 * k], 34);
   form(ctx, sleeve, COAT.coat[0], sh(0, shoulder[1] - 40, 0, elbow[1] + 10, COAT.coat[1], 0.7), sh(0, elbow[1] + 0.6 * k, 0, elbow[1] - 0.1 * k, COAT.coat[2], 0.85));
-  hand(ctx, px + 0.24 * k, py - 0.3 * k, 1.75 * k, { look: COAT, pose: mixPose(POSE.pinch, POSE.rest, back), yaw: -45, pitch: -20, roll: -138, elbow: [elbow[0], elbow[1]], t, l: 0.3, r: 0.9, top: 0.7, shade: 0.7 });
+  hand(ctx, px + 0.24 * k, py - 0.3 * k, 1.75 * k, { look: COAT, pose: mixPose(POSE.pinch, POSE.rest, Math.max(back, 1 - reach)), yaw: -45, pitch: -20, roll: -138, elbow: [elbow[0], elbow[1]], t, l: 0.3, r: 0.9, top: 0.7, shade: 0.7 });
 }
 const contact = (ctx, k, flat, a) => form(ctx, [[-1.5 * k, 0.1 * k], [1.35 * k, 0.12 * k], [1.2 * k, -1.7 * flat * k], [-1.7 * k, -1.8 * flat * k]], `rgba(5,16,20,${0.55 * a})`);
 
@@ -386,6 +386,15 @@ const paperFlies = (next) => ({
       ctx.rotate(mix(turn * mix(0.4, 0.3, rise) + 0.2 * Math.sin(u * 5 + i), 0, land));
       ctx.scale(big, big * mix(1, 0.03, land));
       ctx.drawImage(flyingSheet(Math.floor(tone * 3)), -150, -200, 300, 400);
+      ctx.restore();
+    }
+    const between = s2(lin(0.06, 0.36, u)) * (1 - s2(lin(0.55, 0.95, u))); // hanging in front of the lens the sheets are in their own shade: pale paper everywhere flashed
+    if (between > 0) {
+      ctx.save();
+      ctx.globalAlpha *= between;
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillStyle = '#8c7fc2';
+      ctx.fillRect(0, 0, W, H);
       ctx.restore();
     }
     if (u >= 0.4) numbersOnTheLeft(ctx, t, m, next); // nothing flies in front of the words

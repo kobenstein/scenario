@@ -448,8 +448,8 @@ export function sceneKnot(ctx, t, s, { way = null, dim = 1, aside = 0, laidOut =
 const FURROWS = [[-0.93, -0.78], [-0.4, -0.78], [-0.4, -0.35], [-0.6, -0.22], [-0.6, 0.2], [-0.4, 0.35], [-0.2, 0.2], [-0.2, -0.22], [0, -0.35], [0, -0.78], [0.4, -0.78], [0.4, -0.35], [0.2, -0.22], [0.2, 0.2], [0.4, 0.35], [0.6, 0.2], [0.6, -0.22], [0.78, -0.35], [0.93, -0.5]];
 export const shellToKnot = (next) => ({
   k: 'fn',
-  lead: 0.5,
-  dur: 1.08,
+  lead: 0.66,
+  dur: 1.36,
   fn(ctx, u, before, after, t, s) {
     const here = s2(lin(0.44, 0.6, u)); // the desk under the rope
     const drawn = s2(lin(0.46, 1, u));
