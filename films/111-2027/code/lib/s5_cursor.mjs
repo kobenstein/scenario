@@ -410,30 +410,26 @@ export function email(ctx, t, s) {
 }
 
 // ── 5.05 → 5.06: the real picture folds shut from both sides, and of its light a cursor remains ──
+// The picture itself stands still. It shuts onto the father, who speaks: the cursor stands where his face was. The child is covered first
 export const clipBecomesCursor = {
   k: 'fn', lead: 0.12, dur: 0.84,
   fn(ctx, u, clip, after, t, s) {
     if (u === 0) return clip(ctx);
     if (u >= 1) return after(ctx);
     const p = cursorPlan(s);
-    const shut = s2(lin(0, 0.86, u));
-    const low = smooth(0.3, 0.98, u);
+    const low = smooth(0.42, 0.98, u);
     const [bx, by, k] = onWallNow([BAR.from, (BAR.top + BAR.foot) / 2], t, p); // there the cursor stands on the wall
-    const x = mix(W / 2, bx, shut);
+    const thin = (k * BAR.wide) / 2;
+    const [left, right] = [mix(0, bx - thin, s2(lin(0, 0.78, u))), mix(W, bx + thin, s2(lin(0.1, 0.9, u)))];
+    const x = (left + right) / 2;
     const y = mix(H / 2, by, low);
-    const half = [Math.exp(mix(Math.log(W / 2), Math.log((k * BAR.wide) / 2), shut)), Math.exp(mix(Math.log(H / 2), Math.log((k * (BAR.foot - BAR.top)) / 2), low))];
+    const half = [(right - left) / 2, Math.exp(mix(Math.log(H / 2), Math.log((k * (BAR.foot - BAR.top)) / 2), low))];
     office(ctx, t, p, { shine: smooth(0.1, 0.95, u), bar: 0 });
-    const gold = smooth(0.42, 0.94, u);
+    const gold = smooth(0.56, 0.95, u);
     const box = (c) => c.roundRect(x - half[0], y - half[1], 2 * half[0], 2 * half[1], 7 * k);
     const asOnWall = (size, draw) => { ctx.save(); ctx.translate(x, y); ctx.scale(size, size); draw(ctx); ctx.restore(); }; // in the measures of the wall, so that in the end it is the cursor to the last grain
     asOnWall(mix(1, k, gold), (c) => halo(c, 0, 0, 300 + 200 * (1 - gold), P.g2, 0.42 * gold, { grain: 0.2 }));
-    const size = Math.max(half[0] / (W / 2), half[1] / (H / 2)); // the picture is always as large as the opening
-    if (gold < 1) clipped(ctx, box, (c) => {
-      c.translate(x, y);
-      c.scale(size, size);
-      c.translate(-W / 2, -H / 2);
-      clip(c);
-    });
+    if (gold < 1) clipped(ctx, box, clip);
     asOnWall(k, (c) => {
       const [wide, high] = half.map((value) => value / k);
       c.globalAlpha *= gold;

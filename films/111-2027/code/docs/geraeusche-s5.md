@@ -35,7 +35,7 @@ KJ ist ein echtes Kind: kein Weinen, kein Schmerz, keine erfundene Kinderstimme.
 | 5.04 · bought | -0.02 | 13:09.65 | Ein kleines Stück Stoff gleitet über den gezackten Papierrand | Mitte | 0,4 | 2 |
 | 5.04 · him * | +0.03 | 13:10.01 | Das winzige Trikot fällt an seinen Fingern auf: ein einziger weicher Stoffschlag, dann pendelt es aus | rechts der Mitte | 1,0 | 3 |
 | 5.05 · Clip, Anfang | -0.45 | 13:11.37 | Das Trikot wird groß und geht auf: Stoff über alles, darunter kommt der Raum des Clips hoch, danach nur noch Originalton | rechts der Mitte nach überall | 0,95 | 2 |
-| 5.05 · Clip, Ende * | +0.02 | 13:21.34 | Der Clip klappt von beiden Seiten zusammen wie ein Buch, sein Raumton wird zu einem einzigen dünnen Ton auf F: der Schreibcursor | überall nach rechts | 0,85 | 3 |
+| 5.05 · Clip, Ende * | +0.02 | 13:21.34 | Der Clip klappt auf Kyle zu wie ein Buch, erst von links, dann auch von rechts, sein Raumton wird zu einem einzigen dünnen Ton auf F: der Schreibcursor, er steht, wo Kyles Gesicht war | links nach rechts | 0,85 | 3 |
 | 5.06 · one | +0.10 | 13:22.50 | Der Cursor blinkt, ein großes warmes Relais an einer Wand: aus bei 13:22.38, an bei 13:22.88, aus bei 13:23.44, an bei 13:23.94, aus bei 13:24.50, an bei 13:25.00. Zwischen zwei Schlägen ist nur ein leeres Büro am Abend zu hören | rechts, groß | 2,2 | 2 |
 | 5.06 · that | +0.00 | 13:23.19 | Wir fahren zurück, der Raum wird dabei größer und leerer | nah nach fern | 2,6 | 1 |
 | 5.06 · doctor | -0.25 | 13:24.67 | Ihre Hand geht vom Kinn an die Tasten: Ärmel, der Stuhl knarrt | links unten | 0,5 | 2 |
