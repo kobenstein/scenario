@@ -49,9 +49,9 @@ function sky(ctx) {
 }
 /** The address bar. At u = 0 it is the pale round end of the arm of the chair, at u = 1 a wall of light */
 function bar(ctx, { x, y, w, h, r }, u) {
-  if (u > 0) for (const share of [0.12, 0.37, 0.63, 0.88]) halo(ctx, x + w * share, y + h / 2, h * 2.7, '#a9bdff', 0.66 * u, { flat: 0.66, grain: 0.5 });
+  if (u > 0) for (const share of [0.12, 0.37, 0.63, 0.88]) halo(ctx, x + w * share, y + h / 2, h * 2.2, '#8ea6f6', 0.44 * u, { flat: 0.6, grain: 0.5 });
   const step = Math.round(12 * u) / 12;
-  form(ctx, (c) => c.roundRect(x, y, w, h, r), mixHex('#efe6d8', '#fbfaf2', step), sh(0, y - h * 0.2, 0, y + h * 0.9, '#fffdf4', 1), sh(0, y + h * 1.12, 0, y + h * 0.7, mixHex('#dccbd9', '#b4c3f6', step), 0.8));
+  form(ctx, (c) => c.roundRect(x, y, w, h, r), mixHex('#efe6d8', '#f1efe9', step), sh(0, y - h * 0.2, 0, y + h * 0.7, '#fffdf4', 1), sh(0, y + h * 1.12, 0, y + h * 0.55, mixHex('#dccbd9', '#93a4e2', step), 0.85));
   if (u <= 0) return;
   ctx.save();
   ctx.globalAlpha *= u;
@@ -109,7 +109,7 @@ function pavement(ctx, u, mirror) {
   ctx.scale(1, -0.86);
   mirror(ctx);
   ctx.restore();
-  form(ctx, [[-300, GROUND - 2], [W + 300, GROUND - 2], [W + 300, H + 300], [-300, H + 300]], null, sh(0, H + 10, 0, GROUND + 90, '#0e1343', 0.94), sh(0, GROUND - 20, 0, GROUND + 330, '#7f97f2', 0.3 * u));
+  form(ctx, [[-300, GROUND - 2], [W + 300, GROUND - 2], [W + 300, H + 300], [-300, H + 300]], null, sh(0, H + 10, 0, GROUND + 90, '#0e1343', 0.94), sh(0, GROUND - 20, 0, GROUND + 260, '#7f97f2', 0.2 * u));
   ctx.drawImage(paving(), -190, GROUND, 2300, 420);
   ctx.restore();
 }

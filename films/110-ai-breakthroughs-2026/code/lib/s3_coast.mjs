@@ -81,7 +81,7 @@ function lens(t, s) {
 }
 
 // ── sky, land, road, sand, sea: all of them run along the road, so every edge is level on screen ──
-const morning = () => memo('morning at the coast', () => plate(W + 80, 1000, (x, y) => clamp(1.02 - Math.hypot((x - 1560) / 2300, (y - 700) / 900) + 0.02 * Math.sin(x * 0.004 + 2)), [[0, '#24497f'], [0.3, '#3d74a4'], [0.55, '#7fa3ac'], [0.76, '#dfa97e'], [0.92, '#ffc476'], [1, '#ffe6ac']], { grain: 0.3 }));
+const morning = () => memo('morning at the coast', () => plate(W + 80, 1000, (x, y) => clamp(1.02 - Math.hypot((x - 1560) / 2300, (y - 700) / 900) + 0.02 * Math.sin(x * 0.004 + 2)), [[0, '#173664'], [0.3, '#2a5a88'], [0.55, '#5f8597'], [0.76, '#cd8e69'], [0.92, '#fdb767'], [1, '#ffe2a2']], { grain: 0.3 }));
 const streaks = () => soft('morning streaks', 2200, 500, (c) => {
   for (const [x, y, w, h] of [[300, 120, 420, 26], [420, 150, 300, 20], [980, 60, 520, 30], [1240, 92, 320, 20], [1750, 200, 460, 28], [1600, 236, 340, 20], [620, 330, 380, 20], [2000, 380, 300, 18]]) {
     for (const [dx, dy, k] of [[-0.24, 0.3, 0.7], [0.2, 0.1, 0.9], [0, -0.7, 0.5], [0.44, 0.8, 0.5]]) form(c, (q) => q.ellipse(x + dx * w, y + dy * h, (k * w) / 2, 0.52 * h, 0, 0, 7), '#7f8fae', sh(x + w / 2, y + h, x - w / 3, y - h, '#ffc998', 0.9));
@@ -118,15 +118,15 @@ function ground(ctx, t, v) {
       form(ctx, (c) => c.ellipse(px, py - 0.5 * r, 1.5 * r, r, 0, 0, 7), i % 2 ? '#274f59' : '#325d5c', sh(px + 1.5 * r, py - r, px - 0.6 * r, py, '#e2a46c', 0.6));
     }
   }
-  band(ctx, v, KERB - 0.1, 26, '#3b7257', sh(right + 200, 0, right - 1300, 0, '#d9bd62', 0.7), sh(-60, 0, 800, 0, '#173f4c', 0.75));
+  band(ctx, v, KERB - 0.1, 26, '#2a5a49', sh(right + 200, 0, right - 1100, 0, '#d0a955', 0.6), sh(-60, 0, 900, 0, '#10303e', 0.8));
   tufts(ctx, v);
-  band(ctx, v, -KERB, KERB, '#4a4f7c', sh(right + 100, 0, right - 1700, 0, '#d59c86', 0.6), sh(-100, 0, 700, 0, '#262a58', 0.75));
+  band(ctx, v, -KERB, KERB, '#353a68', sh(right + 100, 0, right - 1400, 0, '#c98a76', 0.55), sh(-100, 0, 800, 0, '#1c2049', 0.8));
   for (const z of [-KERB + 0.25, KERB - 0.25]) band(ctx, v, z - 0.07, z + 0.07, 'rgba(255,246,226,.75)');
   for (let i = Math.floor((v.ax - 60) / 9); i < (v.ax + 60) / 9; i++) { // the line in the middle
     const corners = [[9 * i, -0.08], [9 * i + 3.4, -0.08], [9 * i + 3.4, 0.08], [9 * i, 0.08]].map(([x, z]) => v.put(x, 0, z));
     if (corners[1][0] > -40 && corners[0][0] < W + 40) form(ctx, corners, '#f2dfaa');
   }
-  band(ctx, v, -40, -KERB, '#c0946c', sh(right + 100, 0, right - 1500, 0, '#f8d597', 0.85), sh(-60, 0, 700, 0, '#64506e', 0.75));
+  band(ctx, v, -40, -KERB, '#9c705c', sh(right + 100, 0, right - 1300, 0, '#f0c284', 0.8), sh(-60, 0, 800, 0, '#4d3d5e', 0.8));
   surf(ctx, t, v);
 }
 function tufts(ctx, v) {

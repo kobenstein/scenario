@@ -33,8 +33,8 @@ const slab = (x, z, half, deep, radius, count = 72) => rrPts(x - half, z - deep,
 function bathFloor(ctx, S, dark) {
   const d = step16(dark);
   const back = S.Y(0, WALL);
-  form(ctx, [[-60, back], [W + 60, back], [W + 60, H + 60], [-60, H + 60]], mixHex('#37686c', '#17345f', d),
-    sh(-200, 0, 1300, 700, mixHex('#5f938a', '#2a5a86', d), mix(0.7, 0.3, d)), sh(1980, 1100, 500, 200, mixHex('#12303c', '#0a1a3c', d), 0.95));
+  form(ctx, [[-60, back], [W + 60, back], [W + 60, H + 60], [-60, H + 60]], mixHex('#254c55', '#17345f', d),
+    sh(-200, 0, 1300, 700, mixHex('#4c8079', '#2a5a86', d), mix(0.6, 0.3, d)), sh(1980, 1100, 500, 200, mixHex('#0d2431', '#0a1a3c', d), 0.95));
   ctx.save();
   ctx.lineWidth = mix(4, 2.4, dark);
   ctx.strokeStyle = mixHex('#234e55', '#0d2145', dark);
@@ -76,10 +76,10 @@ function mat(ctx, S, spread, dark) {
     return [x + (out * x) / half, z + (out * (z - 0.13)) / deep];
   });
   form(ctx, flat(S, wool.map(([x, z]) => [x + 0.03, z - 0.035])), rgba(mixHex('#0f2a33', '#081430', d), 0.6));
-  form(ctx, flat(S, wool), mixHex('#a8a09a', '#34507d', d), sh(300, 0, 1300, 900, mixHex('#f0dcb8', '#54749f', d), 0.8), sh(1800, 1100, 700, 300, mixHex('#4f6076', '#152c57', d), 0.95), (c) => {
+  form(ctx, flat(S, wool), mixHex('#77728a', '#34507d', d), sh(100, -200, 1100, 800, mixHex('#dcb994', '#54749f', d), 0.75), sh(1800, 1100, 600, 200, mixHex('#2b3a58', '#152c57', d), 0.95), (c) => {
     if (spread > 0.98) return;
     c.globalAlpha *= 0.5 * (1 - spread);
-    c.strokeStyle = mixHex('#6d6f7c', '#1c386a', d);
+    c.strokeStyle = mixHex('#474a66', '#1c386a', d);
     c.lineWidth = mix(5, 2.5, dark);
     for (let j = 0; j < 27; j++) {
       const z = -0.55 + j * 0.05;

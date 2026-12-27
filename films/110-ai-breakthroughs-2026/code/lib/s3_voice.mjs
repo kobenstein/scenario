@@ -168,7 +168,7 @@ function film(c, t, m) {
   c.arc(58, 60, 15, 0, 7);
   c.fill();
   type(c, 'REC', 88, 74, { size: 42, font: 'sans', weight: 600, sp: 4, color: '#fffaf0' });
-  type(c, 'HOME VIDEO', 44, SCREEN.h - 40, { size: 44, font: 'sans', weight: 600, sp: 5, color: '#fffaf0', a: lin(m.video - 0.08, m.video + 0.2, t) });
+  type(c, 'HOME VIDEO', 44, SCREEN.h - 84, { size: 44, font: 'sans', weight: 600, sp: 5, color: '#fffaf0', a: lin(m.video - 0.08, m.video + 0.2, t) });
 }
 const CAMERA = { x: 474, y: 640, turn: -0.055 };
 function camcorder(ctx, t, m, come) {
@@ -290,9 +290,9 @@ const wallBehind = () => memo('the room from the rug', () => plate(W + 120, H + 
 }, [[0, '#090d2c'], [0.3, '#141d52'], [0.55, '#2b3172'], [0.74, '#6b5486'], [0.9, '#d8937a'], [1, '#ffd49c']], { grain: 0.32, seed: 39 }));
 const VOICE = [1236, 690, 58]; // the loudspeaker from down here
 /** Every word with the x of its left edge, its baseline and its size: two lines, both from the left margin */
-const SAYS = [['“Okay,', 90, 240, 250], ...['I', 'have', 'a', 'lot', 'to', 'say.”'].map((word, i, line) => {
-  const before = line.slice(0, i).reduce((sum, other) => sum + widthOf(my.IDLE, other, { size: 214 }) + 50, 0);
-  return [word, 128 + before, 456, 214];
+const SAYS = [['“Okay,', 158, 274, 234], ...['I', 'have', 'a', 'lot', 'to', 'say.”'].map((word, i, line) => {
+  const before = line.slice(0, i).reduce((sum, other) => sum + widthOf(my.IDLE, other, { size: 200 }) + 47, 0);
+  return [word, 194 + before, 476, 200];
 })];
 const saidAt = (s) => memo('when she says what', () => {
   const first = s.T.words.findIndex((word) => word.s >= when(s).said1 - 0.02);
@@ -333,8 +333,9 @@ function dog(ctx, t, up, light, twitch) {
     const random = prng(seed);
     return points.map(([x, y], i) => (i % 2 && y < 1040 ? [x + tuft * (random() - 0.2), y - tuft * random()] : [x, y]));
   };
-  const back = even([[-180, 1180], [-160, 860 - breathing], [60, 742 - breathing], [330, 716 - breathing], [560, 764], [760, 850], [900, 1010], [930, 1180]], 130);
-  form(ctx, fur(3, back, 13), FUR.base, sh(0, 690, 0, 880, FUR.lit, 0.95 * rim), sh(0, 1140, 0, 880, FUR.dark, 0.85));
+  // the tufts are fixed to the fur; only then does the back rise and fall with its breath
+  const back = memo('the back of the dog', () => fur(3, even([[-180, 1180], [-160, 860], [60, 742], [330, 716], [560, 764], [760, 850], [900, 1010], [930, 1180]], 130), 13));
+  form(ctx, back.map(([x, y]) => [x, y - breathing * clamp((620 - x) / 260) * clamp((1000 - y) / 140)]), FUR.base, sh(0, 690, 0, 880, FUR.lit, 0.95 * rim), sh(0, 1140, 0, 880, FUR.dark, 0.85));
   // foreleg on the rug
   form(ctx, limb([[700, 1010], [900, 1052], [1130, 1050]], [92, 58, 50]), '#553748', sh(0, 980, 0, 1050, FUR.lit, 0.75 * rim), sh(0, 1110, 0, 1040, FUR.dark, 0.8));
   for (let i = 0; i < 2; i++) form(ctx, limb([[1140 + i * 4, 1034 + i * 22], [1176, 1040 + i * 22]], [4, 3], 8), FUR.dark);

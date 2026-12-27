@@ -21,11 +21,11 @@ const shadowEdge = () => memo('shadow edge', () => my.treetops(-140, 2080, (x) =
 export const sunnySnow = () => memo('sunny snow', () => plate(2120, 900, (x, y) => {
   const fold = 0.5 * Math.sin(x * 0.0046 + y * 0.0026 + 0.6) + 0.32 * Math.sin(x * 0.0098 - y * 0.0061 + 2.1) + 0.18 * Math.sin(x * 0.021 + y * 0.013);
   return clamp(0.7 + 0.24 * fold - 0.14 * (x / 2120) + 0.08 * (y / 900));
-}, [[0, '#4a62ad'], [0.36, '#8290c8'], [0.58, '#c3a0b2'], [0.78, '#eebf92'], [1, '#ffe3b2']], { grain: 0.5, seed: 3 }));
+}, [[0, '#33478f'], [0.36, '#626eac'], [0.58, '#a67d9c'], [0.78, '#dfa27b'], [1, '#ffdba2']], { grain: 0.5, seed: 3 }));
 export const shadySnow = () => memo('shady snow', () => plate(2120, SLOPE_H - 400, (x, y) => {
   const fold = 0.5 * Math.sin(x * 0.0036 + y * 0.0031 + 1.9) + 0.34 * Math.sin(x * 0.0082 - y * 0.0052 + 0.7) + 0.16 * Math.sin(x * 0.017 + y * 0.012);
   return clamp(0.5 + 0.24 * fold + 0.1 * Math.cos((y / 1600) * 5));
-}, [[0, '#1b2e6c'], [0.4, '#31509f'], [0.7, '#5674c0'], [1, '#86a0dc']], { grain: 0.5, seed: 9 }));
+}, [[0, '#13225a'], [0.4, '#233d86'], [0.7, '#3f59a2'], [1, '#6d88c9']], { grain: 0.5, seed: 9 }));
 const morningSky = () => memo('morning sky', () => plate(2120, 420, (x, y) => clamp(1.02 - Math.hypot((x - 330) / 1500, (y - 260) / 520)), [[0, '#4a62ad'], [0.35, '#7f83c0'], [0.62, '#d9a19c'], [0.85, '#fbc98a'], [1, '#ffe9b8']], { grain: 0.3 }));
 
 /** Trees that stand on the slope: [x, y of the foot, height, kind] */
@@ -177,12 +177,12 @@ const SIX_Z = SQUARE.z + 2 * SQUARE.deep;
 /** Where the light ends on the square. sun = metres it still has to come, back 0..1 = how far it has gone back from the six */
 const lightEnds = (x, sun, back) => SQUARE.z + 1.5 * SQUARE.deep + 0.03 * (x - SQUARE.x) + sun + back * SQUARE.deep * s2(lin(SQUARE.x - 2.0, SQUARE.x - 1.5, x));
 
-const valleySky = () => memo('valley sky', () => plate(2400, 900, (x, y) => clamp(1.04 - Math.hypot((x - 640) / 1500, (y - 850) / 800)), [[0, '#2b4a9e'], [0.3, '#6d83cb'], [0.55, '#c3a9cd'], [0.74, '#ffcf9f'], [0.9, '#ffe9b0'], [1, '#fffbe6']], { grain: 0.34 }));
+const valleySky = () => memo('valley sky', () => plate(2400, 900, (x, y) => clamp(1.04 - Math.hypot((x - 640) / 1500, (y - 850) / 800)), [[0, '#1b337c'], [0.3, '#4c60a9'], [0.55, '#a888b4'], [0.74, '#f5ba8a'], [0.9, '#ffe2a4'], [1, '#fffbe6']], { grain: 0.34 }));
 const valleyGround = () => memo('valley ground', () => plate(2120, 1760, (x, y) => {
   const fold = 0.5 * Math.sin(x * 0.004 + y * 0.0061 + 1.2) + 0.3 * Math.sin(x * 0.0091 - y * 0.008 + 0.3) + 0.2 * Math.sin(x * 0.019 + y * 0.016);
   const glow = clamp(1.05 - Math.hypot((x - 640) / 1500, y / 210)); // the sun behind the trees grazes the far snow
   return clamp(Math.max(0.42 + 0.17 * fold, 0.5 + 0.5 * glow));
-}, [[0, '#1b2e6c'], [0.32, '#31509f'], [0.5, '#5c79c4'], [0.68, '#a9b0dd'], [0.84, '#f7d3b0'], [1, '#fff0c6']], { grain: 0.45, seed: 21 }));
+}, [[0, '#13225a'], [0.32, '#233d86'], [0.5, '#425ba4'], [0.68, '#8a8cc2'], [0.84, '#efc099'], [1, '#ffecbe']], { grain: 0.45, seed: 21 }));
 const SKYLINE_K = 17.8; // px per metre at which the forest is painted
 const forest = (key, tall, colour, glow, seed) => art(`forest ${key}`, 5200, 420, (c) => {
   form(c, my.treetops(-60, 5260, () => 402, tall, seed, 10).concat([[5260, 420], [-60, 420]]), colour, sh(0, 0, 0, 300, glow, 0.45), sh(0, 420, 0, 330, glow, 0.35));
@@ -454,7 +454,7 @@ function sceneValley(ctx, t, s, parts = {}) {
 const lateSnow = () => memo('late snow', () => plate(2120, 1240, (x, y) => {
   const fold = 0.5 * Math.sin(x * 0.0046 + y * 0.0056 + 0.6) + 0.32 * Math.sin(x * 0.0098 - y * 0.0101 + 2.1) + 0.18 * Math.sin(x * 0.021 + y * 0.019);
   return clamp(0.86 + 0.22 * fold - 0.42 * (x / 2120) - 0.1 * (y / 1240));
-}, [[0, '#33478f'], [0.3, '#5f6fb4'], [0.5, '#a58bb0'], [0.68, '#dda48e'], [0.85, '#f7c88f'], [1, '#ffe2ad']], { grain: 0.5, seed: 3 }));
+}, [[0, '#26377a'], [0.3, '#4a5799'], [0.5, '#886d99'], [0.68, '#c58a79'], [0.85, '#eeb67d'], [1, '#ffdca2']], { grain: 0.5, seed: 3 }));
 /** Shadows of the forest on the left. They lie across the lit snow: [x, z] of their foot and how far they reach, in metres */
 const FOREST_SHADOWS = [[6, 58, 27, 2.6], [10, 47, 15, 2.1], [15, 64, 24, 2.8], [23, 62, 17, 2.2], [31, 66, 26, 3], [38, 58, 22, 2.6]];
 function treeShadows(ctx, S) {
@@ -487,7 +487,7 @@ const intoTheValley = (next) => ({
     const beside = 800 * (1 - s2(lin(0, 0.24, e)) - s2(lin(0.76, 1, e)));
     my.spruce(ctx, W - shift + beside, 1900, 3000, { kind: 1, shade: 1 });
     const S = valleyCamera(t, next);
-    swingRound(ctx, e, t, now, frontSkis(S, t, next));
+    swingRound(ctx, e, t, now, frontSkis(S, t, next), S);
     ctx.save();
     ctx.translate(0, 420 * (1 - e) ** 1.4); // the camera levels out, so the snow in front of us comes up
     snowWall(ctx, S, t, next);
@@ -495,12 +495,16 @@ const intoTheValley = (next) => ({
   },
 });
 /** The pair of skis with both doctors on the way from the front view (e 0) to the side view (1) */
-function swingRound(ctx, e, t, now, there) {
+function swingRound(ctx, e, t, now, there, S) {
   const [x, y, h] = [mix(now.x, there.bx, e), mix(now.y, there.by + 6, e), mix(now.h, there.h, e)];
   const phi = e * (Math.PI / 2);
   const tilt = mix(0.6, 0.14, e);
   const spot = my.onSkis(x, y, h, phi, tilt);
   my.skis(ctx, x, y, h, { phi, tilt });
+  const low = s2(lin(0.62, 1, e)); // down in the valley the sun is low, and their shadows grow towards us
+  if (low > 0) {
+    for (const [at2, who, a] of [[there.x0 - there.step, { ...WHO.colleagueB }, 0.55], [there.x0, { ...WHO.lang, arms: 'carry', loadH: 190, hold: 0, load: () => {} }, 0.6]]) shadowTowardsUs(ctx, S, at2, 0, h, (q, more) => personS(q, 0, 0, 1000, { ...who, t, ...SUN, ...more }), a * low);
+  }
   const light = { l: mix(0.35, SUN.l, e), r: mix(0.4, SUN.r, e), shade: mix(0.75, 0.5, e) };
   const sit = (0.12 + 0.34 * now.knees) * (1 - lin(0, 0.7, e));
   const [bx, by, near] = spot(-my.BEHIND);
@@ -515,7 +519,7 @@ function swingRound(ctx, e, t, now, there) {
   } else {
     turn(x, y - 6 * e, h, WHO.lang, 0);
     const wide = mix(0.75, 0.5, e);
-    scaled(ctx, x + (mix(-134, 14, e) * h) / 1000, y - 0.446 * h, h / 1000, (c) => my.xray(c, 0, 0, 205, { turn: wide, glow: mix(0.95, 0.22, e) }));
+    scaled(ctx, x + (mix(-134, 14, e) * h) / 1000, y - 0.447 * h, h / 1000, (c) => my.xray(c, 0, 0, 205, { turn: wide, glow: mix(0.95, 0.22, e) }), 0.12 * s2(lin(0.6, 1, e)));
   }
 }
 

@@ -207,7 +207,7 @@ function plain(c, base, stripe) {
 }
 /** The wall with the windows: the rain is over, the sun is low above the wet roofs */
 const windowWall = () => art('throne room, window wall', 2240, ROOM.tall, (c) => {
-  plain(c, '#5a6bb2', 'rgba(190,206,255,.1)');
+  plain(c, '#434f94', 'rgba(190,206,255,.08)');
   form(c, [[0, 44], [2240, 44], [2240, 752], [0, 752]], null, orb(480, 420, 520, '#f3bf95', 0.75), orb(1760, 420, 520, '#f3bf95', 0.75));
   [480, 1760].forEach((x, i) => {
     const [left, top, w, h] = [x - 200, 104, 400, 640];
@@ -237,8 +237,8 @@ const windowWall = () => art('throne room, window wall', 2240, ROOM.tall, (c) =>
 }, 1);
 /** The wall at the side: the five boards are empty now, everything went into the chair */
 const shelfWall = () => art('throne room, shelf wall', 2240, ROOM.tall, (c) => {
-  plain(c, '#7788cc', 'rgba(210,222,255,.13)');
-  form(c, [[0, 44], [2240, 44], [2240, 752], [0, 752]], null, sh(2300, 0, 900, 0, '#ffd3a0', 0.85), sh(-60, 0, 700, 0, '#4a59a4', 0.8));
+  plain(c, '#5160a6', 'rgba(210,222,255,.1)');
+  form(c, [[0, 44], [2240, 44], [2240, 752], [0, 752]], null, sh(2300, 0, 1200, 0, '#f6bd8c', 0.75), sh(-60, 0, 900, 0, '#323e84', 0.85));
   [190, 300, 410, 520, 630].forEach((y, i) => {
     form(c, [[1250, y + 26], [1960, y + 26], [1920, y + 62], [1210, y + 62]], null, sh(0, y + 22, 0, y + 64, '#3d4a94', 0.7));
     form(c, [[1240, y], [1960, y], [1960, y + 28], [1240, y + 28]], '#8d5f66', sh(1990, 0, 1300, 0, '#e9ab86', 0.9));
@@ -250,15 +250,15 @@ const shelfWall = () => art('throne room, shelf wall', 2240, ROOM.tall, (c) => {
 }, 1);
 /** The last wall: the sun reaches it, and the chair throws its shadow on it */
 const sunnyWall = () => art('throne room, sunny wall', 2240, ROOM.tall, (c) => {
-  plain(c, '#93a2dc', 'rgba(228,234,255,.16)');
-  form(c, [[0, 44], [2240, 44], [2240, 752], [0, 752]], null, sh(-80, 0, 900, 0, '#6474bd', 0.8), orb(1560, 420, 760, '#ffdcb0', 0.55));
+  plain(c, '#5a67ac', 'rgba(228,234,255,.11)');
+  form(c, [[0, 44], [2240, 44], [2240, 752], [0, 752]], null, sh(-80, 0, 1000, 0, '#38458c', 0.85), orb(1560, 420, 700, '#f0b893', 0.5));
   const light = (dx, k) => {
     for (const pane of PANES) form(c, pane.map(([x, y]) => [1120 + dx + k * x, ROOM.tall - 40 - 0.98 * y]), '#ffe2ac', sh(1120 + dx + 480 * k, 0, 1120 + dx - 120 * k, 0, '#fff6dc', 0.9));
   };
   light(-790, 1.1);
   light(520, 1.15);
   const chairShade = [[-330, 0], [-330, 594], [-242, 594], [-242, 742], [-154, 742], [-154, 841], [154, 841], [154, 742], [242, 742], [242, 594], [330, 594], [330, 0]].map(([x, y]) => [1120 + x - 260 - 0.12 * y, ROOM.tall - 0.9 * y]);
-  form(c, chairShade, '#6e7bc4', sh(420, 0, 900, 0, '#5a66b2', 0.7));
+  form(c, chairShade, '#38427f', sh(420, 0, 900, 0, '#2a3370', 0.7));
 }, 1.4);
 /** The floor from above: a round rug, the light from the windows, the shadow of the chair. 3000 × 3000, the chair in the middle */
 const floorPlan = () => art('throne room, floor', 3000, 3000, (c) => {
@@ -274,8 +274,8 @@ const floorPlan = () => art('throne room, floor', 3000, 3000, (c) => {
 function room(ctx, a) {
   const { half, tall } = ROOM;
   const wall = (picture, corner, facing) => on(ctx, a, corner, FACING[facing], DOWNWARDS, (c) => c.drawImage(picture, 0, 0, 2 * half + 1, tall));
-  form(ctx, [[-200, -500], [W + 200, -500], [W + 200, 700], [-200, 700]], '#8d9cd8'); // the ceiling
-  form(ctx, [[-200, 700], [W + 200, 700], [W + 200, H + 500], [-200, H + 500]], '#6a5a9c', sh(0, H + 160, 0, 900, '#3a2f70', 0.9));
+  form(ctx, [[-200, -500], [W + 200, -500], [W + 200, 700], [-200, 700]], '#5663a8'); // the ceiling
+  form(ctx, [[-200, 700], [W + 200, 700], [W + 200, H + 500], [-200, H + 500]], '#4f427f', sh(0, H + 160, 0, 860, '#2a2158', 0.9));
   on(ctx, a, [-1500, 0, -1500], [1, 0, 0], [0, 0, 1], (c) => c.drawImage(floorPlan(), 0, 0, 3000, 3000));
   if (Math.cos(a) < -1e-3) wall(windowWall(), [half, tall, half], 'back');
   if (Math.sin(a) < -1e-3) wall(shelfWall(), [half, tall, -half], 'side');

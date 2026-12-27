@@ -147,10 +147,10 @@ function shell(ctx, cam) {
   ctx.restore();
 }
 /** The shadow of a word on the floor: from its foot away from the light. a = the width of its foot */
-function wordShadow(ctx, cam, x, z, wide, tall) {
+function wordShadow(ctx, cam, x, z, wide, tall, a = 1) {
   const share = tall < LAMP[1] - 0.2 ? Math.min(1.2, tall / (LAMP[1] - tall)) : 1.2;
   const away = (px, pz) => [px + (px - LAMP[0]) * share, 0.006, pz + (pz - LAMP[2]) * share];
-  cam.face(ctx, [[x - wide / 2, 0.006, z], [x + wide / 2, 0.006, z], away(x + wide / 2, z), away(x - wide / 2, z)], 'rgba(24,6,22,.62)');
+  cam.face(ctx, [[x - wide / 2, 0.006, z], [x + wide / 2, 0.006, z], away(x + wide / 2, z), away(x - wide / 2, z)], `rgba(24,6,22,${(0.62 * a).toFixed(3)})`);
 }
 
 /** AND wants out. Seconds → where it stands, how wide it has made itself, how tall */
@@ -165,7 +165,8 @@ function and(ctx, cam, t, m) {
   const { z, wide, tall, x, up } = squeezing(t, m);
   const place = ['AND', x, up, z, wide, tall];
   const far = ['AND', x, up, z + 0.3, wide, tall];
-  if (z < ROOM.back) wordShadow(ctx, cam, x, z, wide, tall);
+  const shade = 1 - lin(ROOM.back - 0.25, ROOM.back + 1.1, z); // once it is through the door, its shadow pales on the floor
+  if (shade > 0) wordShadow(ctx, cam, x, Math.min(z, ROOM.back), wide, tall, shade);
   solid(ctx, 'AND', onScreen(cam, place), onScreen(cam, far), { colours: z > ROOM.back + 0.3 ? ['#a8616c', '#d89a92', '#7a3b55'] : WINE });
 }
 
@@ -441,7 +442,7 @@ export const overTheBack = (next) => ({
     // its back comes up like a hill: velvet, a seam, buttons
     const top = H - gap + 60 - way + 420 * (1 - lin(0, 0.3, u));
     if (u > 0 && u < 1) {
-      const low = lap + 60;
+      const low = lap + mix(60, -24, lin(0.7, 1, u)); // at the end it has left the picture completely
       const hill = (q) => {
         q.moveTo(-60, top + 260);
         q.quadraticCurveTo(300, top, 960, top);

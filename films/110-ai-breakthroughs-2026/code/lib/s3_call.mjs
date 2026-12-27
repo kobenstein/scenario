@@ -21,13 +21,13 @@ export const waveAt = (t, y, loud, { x0 = -160, x1 = W + 160, count = 150 } = {}
   const envelope = 0.3 + 0.7 * Math.abs(Math.sin(x * 0.0031 - t * 1.9)) * Math.abs(Math.sin(x * 0.0013 + t * 0.8 + 1));
   return [x, y + loud * envelope * Math.sin(x * 0.0115 - t * 7) + 0.25 * loud * Math.sin(x * 0.0043 + t * 2.3)];
 });
-export function wave(ctx, t, y, loud, { from = 0, to = 1, wide = 30, a = 1 } = {}) {
+export function wave(ctx, t, y, loud, { from = 0, to = 1, wide = 30, a = 1, others = 1 } = {}) {
   ctx.save();
   ctx.globalAlpha *= a;
   for (const [k, strength] of [[-0.62, 0.35], [0.7, 0.45]]) { // two thinner voices swing along behind it
     const thin = waveAt(t * 0.93 + k, y, loud * k * 1.25);
     ctx.strokeStyle = GOLD.base;
-    ctx.globalAlpha = ctx.globalAlpha > 0 ? a * strength : 0;
+    ctx.globalAlpha = ctx.globalAlpha > 0 ? a * strength * others : 0;
     ctx.lineWidth = 5;
     ctx.beginPath();
     trace(ctx, thin.slice(Math.floor(from * 150), Math.ceil(to * 150) + 1), false);
@@ -117,7 +117,7 @@ function seenFromAbove(ctx, back, draw) {
 }
 const WAVE_Y = 300;
 const loudness = (t, m) => 105 * s2(lin(m.b, m.b + 0.7, t)) * (0.72 + 0.28 * Math.sin(t * 2.7));
-export function sceneCall(ctx, t, s, { voiceOn = true } = {}) {
+export function sceneCall(ctx, t, s, { waveOn = true } = {}) {
   const m = when(s);
   const back = s2(lin(m.b - 0.3, m.b + 0.75, t));
   const gold = s2(lin(m.b + 0.1, m.b + 0.8, t));
@@ -141,9 +141,8 @@ export function sceneCall(ctx, t, s, { voiceOn = true } = {}) {
     ctx.restore();
     halo(ctx, 960, WAVE_Y, 1300, GOLD.base, 0.34 * gold, { flat: 0.5, grain: 0.5 });
   }
-  if (!voiceOn) return;
   const u = q4(lin(m.b - 0.02, m.b + 0.62, t));
-  if (u > 0) {
+  if (waveOn && u > 0) {
     // it rises out of the phone and spreads to both sides
     const y = mix(mix(570, 1040, back), WAVE_Y, s2(u));
     wave(ctx, t, y, loudness(t, m), { from: 0.5 - 0.5 * u, to: 0.5 + 0.5 * u, wide: mix(12, 34, u) });
@@ -229,11 +228,12 @@ const waveOpens = {
   lead: 0.78,
   dur: 0.95,
   fn(ctx, u, before, clip, t, s) {
-    sceneCall(ctx, t, s, { voiceOn: u < 0.02 });
+    sceneCall(ctx, t, s, { waveOn: false });
     const m = when(s);
     const open = q4(u);
     const loud = loudness(t, m) * (1 - 0.5 * open);
-    const [top, bottom] = [waveAt(t, mix(WAVE_Y, -190, open), loud), waveAt(t, mix(WAVE_Y, H + 190, open), loud)];
+    const high = mix(WAVE_Y, -190, open);
+    const [top, bottom] = [waveAt(t, high, loud), waveAt(t, mix(WAVE_Y, H + 190, open), loud)];
     ctx.save();
     ctx.beginPath();
     trace(ctx, [...top, ...bottom.toReversed()]);
@@ -241,8 +241,8 @@ const waveOpens = {
     clip(ctx);
     ctx.restore();
     if (u < 1) {
-      voice(ctx, top, { t, wide: 34 });
-      voice(ctx, bottom, { t, wide: 34 });
+      wave(ctx, t, high, loud, { wide: 34, others: 1 - lin(0, 0.3, u) });
+      voice(ctx, bottom, { t, wide: 34, a: lin(0, 0.12, u) }); // at first there is only one of them
     }
   },
 };

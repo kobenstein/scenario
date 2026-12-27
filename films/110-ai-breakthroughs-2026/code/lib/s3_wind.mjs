@@ -266,7 +266,7 @@ export const tipsOver = () => ({
   lead: 0.75,
   dur: 1.25,
   fn(ctx, u, before, after, t, s) {
-    const edge = mix(-900, W + 900, mix(u, s2(u), 0.6));
+    const edge = mix(-1130, W + 1130, mix(u, s2(u), 0.6)); // at both ends every sheet is outside the picture
     if (edge < W + 40) deskPicture(ctx, t, s, { tip: lin(0, 0.5, u) ** 2.2 });
     if (edge > -40) {
       ctx.save();
