@@ -486,3 +486,36 @@ Vier Kann-Punkte sind erledigt: Schuhe und kahle Bäume vor dem Nachthimmel (S.2
 **Hektischste Stellen jetzt:** 966,9 bis 971,9 (vier neue Dinge in 5 s, der Text verlangt es) · 956,9 bis 957,8 s.
 
 **Stand nach dieser Runde:** alle 20 Muss-Punkte behoben, jede geänderte Stelle Bild für Bild angesehen (Hauptsitzung, 27.12.). `pruefen.mjs` in Ordnung, `pruefen.py` keine Blitze, keine harten Schnitte außerhalb der Clips und der Werbung. Schluss: Bewegung 0,92 (Spitzen 5,55), Stillstand 0,24 %, Helligkeit 81,1. Noch nicht neu benotet.
+
+# Zweite Benotung aller übrigen Teile, 27.12.2026
+
+Sechs neue Kritiker, jeder nur für einen Teil und ohne die alten Noten zu kennen (`auftraege/zweite-benotung.md`). Die Noten standen fest, bevor sie die frühere Runde gelesen und etwas geändert haben. Der Hook hatte seine 8 schon.
+
+| | Station 1 | Station 2 | Station 3 | Station 4 | Station 5 | Schluss |
+|---|---|---|---|---|---|---|
+| Bild zeigt den Satz | 9 | 9 | 9 | 9 | 9 | 9 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 8,5 | 8,5 | 8,5 | 8,5 | 8,5 | 8,5 |
+| Eigene Motive | 9 | 9 | 9 | 9 | 9 | 9 |
+| Bewegung und Kamera | 8,5 | 8 | 8 | 8 | 8 | 8,5 |
+| Übergänge | 9 | 8,5 | 8,5 | 8 | 8 | 8 |
+| Abwechslung | 9 | 9 | 9 | 9 | 8,5 | 9 |
+| **Gesamt** | **8,5** | **8** | **8,5** | **8** | **8** | **8,5** |
+| Muss-Punkte der ersten Runde noch offen | 0 von 9 | 0 von 22 | 0 von 14 | 0 von 12 | 0 von 12 | 0 von 8 |
+
+| Muss, alle behoben | was störte | jetzt |
+|---|---|---|
+| 1.06 | die Karten schwebten über der Faust, und es waren fünf statt zwei | König Herz und König Pik stecken in der Faust, dieselben zwei stehen an der Wand |
+| 2.19 | die Oberkante des Mantels kam als gerader Schnitt ins Bild, der Oberschenkel stand davor | der Mantel liegt über dem Bein und reicht über den Bildrand |
+| 2.39 → 2.40 | der Aufdruck des Blatts wechselte in zwei Bildern | dasselbe Blatt löst sich, der Aufdruck deiner Papiere kommt erst im Flug |
+| 4.50 | unter der Wolke hing ein hartes graues Trapez statt eines Strahls | die Wolke glüht, der Strahl kommt weich aus ihr heraus |
+| 4.26 | die 7 von 2027 kippte und las sich wie eine 1 | die Beete fächern sich auf, jede Ziffer steht aufrecht |
+| 4.33 | ein Halm machte aus „+ 1 DAY“ ein „÷ 1 DAY“ | der Halm ist weg |
+| 5.27 | fünf Dinge in einer Dreiviertelsekunde, der Vater kniete mit einem Ruck | Hemd, Grün und die 1 nacheinander, er kniet sich in Ruhe hin |
+| S.06 → S.07 | ein Kupferpfosten deckte fünf Bilder lang fast das ganze Bild | so breit wie das halbe Bild, links noch die Hand, rechts schon die Kanzel |
+| Lesezeit: 2.18, 2.30, 2.32, 2.40, 4.26, 4.40, 4.41, 5.03, S.09, S.10, S.13, S.15, S.35 | dreizehn Texte standen 0,5 bis 0,75 s ganz da | alle 0,8 bis 0,95 s |
+
+Dazu 3.02 (2027 stand matt in der Bildecke, jetzt leuchtet es am Kranbalken) und die Haarfarbe von Kyle, jetzt rötlich wie in den echten Aufnahmen daneben.
+Offen und klein, bleibt so: READY?, 1 OF 20 und SECONDS in Station 4 stehen 0,67 bis 0,73 s, weil sie mit der Stimme kommen · 4.17 Scheiben im Loch sehr dunkel · 4.48 → 4.49 kurz fast schwarz · 1.37 das S von „subsequently“ links angeschnitten · beim Rohr von 5.30 steht Kyle sechs Bilder lang doppelt da.
+Alle Teile haben jetzt eine Liste ihrer schnellen Stellen (`lib/*_quick.mjs`), der Endrender gibt ihnen Bewegungsunschärfe.
+
+Motion-Kritik ✓ – frei zum Render

@@ -4,7 +4,7 @@ import { headF } from '../../../../bausatz/person-parts.mjs';
 
 export const CAST = {
   you: LOOK.yellow,
-  kyle: dress('orange', 'light', { hair: '#3b2418', jaw: 1.08 }),
+  kyle: dress('orange', 'light', { hair: '#7a3e1f', jaw: 1.08 }), // reddish, like his real hair in the clips
   clark: dress(['#125e66', '#9fe9dc', '#07303a'], 'light', { hair: '#2b1c22' }),
   brown: dress(['#5b2450', '#ffc3a4', '#2a0f2b'], 'light', { hair: '#1d1322', jaw: 1.03 }),
   weber: dress(['#d3daee', '#ffffff', '#7682b2'], 'light', { hair: '#aab2cf' }),

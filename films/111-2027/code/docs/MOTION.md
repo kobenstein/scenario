@@ -83,7 +83,7 @@ Zeilen mit der Marke B sind Beats im selben Bild und stehen nicht hier. Dasselbe
 | 1.01 | 1.02 | Das Mühlrad bleibt stehen und ist ein leerer Jahresring |
 | 1.02 | 1.03 | Der Ring wird der Lichtkreis der Kartenlampe |
 | 1.03 | 1.04 | Die Kamera steigt über seine Schulter senkrecht über den Tisch, der Lichtkreis bleibt stehen |
-| 1.05 | 1.06 | Die Kamera sinkt von der Decke auf Tischhöhe, eine Karte steht aus dem Filz auf, dreht uns ihr Gesicht zu und ist eine von fünf in seiner Hand |
+| 1.05 | 1.06 | Die Kamera sinkt von der Decke auf Tischhöhe, eine Karte steht aus dem Filz auf, dreht uns ihr Gesicht zu und wird die zweite in seiner Hand |
 | 1.06 | 1.07 | Der Tisch mit dem Spieler geht in den Nebel, bis nichts mehr von ihm da ist, und durch den Nebel kommen die Lampen, eine nach der anderen bis zum Horizont |
 | 1.07 | 1.08 | Wir fliegen die Lampenreihe entlang, die letzte Lampe hängt über seinem Schreibtisch, und hinter dem Fenster liegt eine verschneite Straße |
 | 1.08 | 1.09 | Das Licht geht aus, vom Raum bleibt nur der Rand der Scheibe |
@@ -122,12 +122,12 @@ Zeilen mit der Marke B sind Beats im selben Bild und stehen nicht hier. Dasselbe
 | 2.23 | 2.24 | Die Lampen des X gehen von den Spitzen her aus, die mittlere bleibt und ist die Lampe vor der Wand mit den zwei Schatten |
 | 2.24 | 2.25 | Die zwei Schatten werden zwei Gruppen von oben |
 | 2.28 | 2.29 | Der Lichtstreif der Ampulle wird ein Kondensstreifen |
-| 2.30 | 2.31 | Das volle Band hebt sich über uns weg, unter seiner Kante liegt die Wiese |
+| 2.30 | 2.31 | YOUR MEDICINE steht am Himmel, bis sich das volle Band über uns weghebt, unter seiner Kante liegt die Wiese |
 | 2.34 | 2.35 | Eins der Blätter kommt auf uns zu, es wird dunkel, im Saal gehen die Lampen an, es liegt auf dem Rednerpult |
 | 2.36 | 2.37 | Der Film bleibt als Werbetafel an der Landstraße stehen, darüber rollt das nächste Plakat |
 | 2.37 | 2.38 | Die graue Strecke endet an der Kante des Schreibtischs |
 | 2.38 | 2.39 | Der Schatten wächst über alles, wir schauen hoch, seine Fenster steigen auf und sind die Sterne, und die zwei Ringe gehen hinter der Tischkante auf |
-| 2.39 | 2.40 | Wir schauen dem Blatt nach, es segelt über die Kante deines Tischs auf den Stapel |
+| 2.39 | 2.40 | Das Blatt rutscht als dasselbe Blatt vom Ring, im Flug wird es zu deinen Papieren und segelt über die Kante deines Tischs auf den Stapel |
 | 2.42 | 2.43 | Alles um die Halterung geht aus, dann geht das Ladenlicht an, und der Ring ist der Holzrand eines Fachs in der Eisenwarenhandlung |
 | 2.43 | 3.01 | **Werbepause**, Reim: rundes leeres Fach → Stahlring |
 | 3.01 | 3.02 | Rückfahrt, der Ring schrumpft zwischen winzige Leitern |
@@ -189,7 +189,7 @@ Zeilen mit der Marke B sind Beats im selben Bild und stehen nicht hier. Dasselbe
 | 4.44 | 4.45 | Das ganze Dach des Karussells wird der Schirm der Leselampe |
 | 4.47 | 4.48 | Du trittst zur Seite wie ein Vorhang, dahinter steht der Schalter |
 | 4.48 | 4.49 | Lampe um Lampe geht die Halle aus, zuletzt glüht nur die leere Linie, und sie ist die Klinge des Kupferschalters |
-| 4.49 | 4.50 | Ein Schwenk am Lichtkegel hinauf, die Lampe war ein Licht in den Wolken |
+| 4.49 | 4.50 | Ein Schwenk am Lichtkegel hinauf, der Kegel bleibt gleich breit, die Lampe war ein Licht in den Wolken |
 | 4.50 | 4.51 | Eine Einstellung: Das Flugzeug geht über uns weg, sein Strahl streift den Tower, wir fliegen hin |
 | 4.51 | 5.01 | **Werbepause**, Reim: der ganz kleine Schatten → das Bündel |
 | 5.01 | 5.02 | Das Bündel wird ein Rohrsystem |

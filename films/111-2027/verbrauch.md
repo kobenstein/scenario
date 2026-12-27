@@ -43,6 +43,13 @@ Bis zum 24.12.2026, 11:46 (Wien) lief hier alles auf Opus 5.5 oder Fable 5.2, au
 | 26./27.12. | Schluss zu Ende gebaut und geprüft | Agent | claude-opus-5-6 | max | 78.120 (Anzeige am Ende, das Gespräch wurde unterwegs gekürzt) |
 | 27.12. | Motion-Kritik mit Ausbesserung: Station 5 | Agent | claude-opus-5-6 | max | 239.381 |
 | 27.12. | Motion-Kritik mit Ausbesserung: Schluss | Agent | claude-opus-5-6 | max | 355.018 |
+| 27.12. | Zweite Benotung mit Ausbesserung: Station 2 | Agent | claude-opus-5-6 | max | 307.741 |
+| 27.12. | Zweite Benotung mit Ausbesserung: Station 4 | Agent | claude-opus-5-6 | max | 265.183 |
+| 27.12. | Zweite Benotung mit Ausbesserung: Station 3 | Agent | claude-opus-5-6 | max | 332.860 |
+| 27.12. | Zweite Benotung mit Ausbesserung: Station 5 | Agent | claude-opus-5-6 | max | 205.829 |
+| 27.12. | Zweite Benotung mit Ausbesserung: Station 1, schnelle Stellen im Hook | Agent | claude-opus-5-6 | max | 259.639 |
+| 27.12. | Zweite Benotung mit Ausbesserung: Schluss | Agent | claude-opus-5-6 | max | 307.747 |
+| 27.12. | Geräusche Station 4 bis Schluss, Mischung, Faktencheck der Texte im Bild | Hauptsitzung | claude-opus-5-6 | max | |
 
 ## Messung in Konto B (Wochenguthaben, Werte von Lino)
 

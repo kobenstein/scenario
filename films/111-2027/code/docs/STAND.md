@@ -1,36 +1,31 @@
 # Film 111 · Stand des Baus
 
-Stand 27.12.2026, 06:05 Wien. Text, Stimme, Clips, Musik und Untertitel sind fertig (1.055,7 s). **Alle sieben Teile des Bilds stehen.** Alle Teile sind einmal kritisiert, und alle Muss-Punkte daraus sind behoben. Jetzt läuft die zweite Benotung mit neuen Kritikern (Konto B, Branch `claude/project-thread-ib2j2q`). Wer weiterbaut, steht in `films/belegung/111.json` auf main.
+Stand 27.12.2026, 07:50 Wien. Text, Stimme, Clips, Musik und Untertitel sind fertig (1.055,7 s). **Alle sieben Teile sind abgenommen:** Jeder hat bei einem neuen Kritiker mindestens eine 8, kein Muss-Punkt ist offen („Motion-Kritik ✓ – frei zum Render“ in `motion-kritik.md`). Jetzt kommen Modell-Sperre, Nahtprobe und Endrender (Konto B, Branch `claude/project-thread-ib2j2q`). Wer weiterbaut, steht in `films/belegung/111.json` auf main.
 
-| Teil | Sekunden | Datei | Gebaut | Kritik | Geräusche |
+| Teil | Sekunden | Datei | Erste Note | Zweite Note | Geräusche |
 |---|---|---|---|---|---|
-| Hook | 0,6 bis 61,0 | `scenes/hook.mjs` | ja | Runde 2: 8, danach ausgebessert | `audio/sfx/hook.json` fertig |
-| Station 1 | 61,0 bis 221,0 | `scenes/s1.mjs` | ja | 7,5, danach alle Muss-Punkte ausgebessert | `audio/sfx/s1.json` fertig |
-| Station 2 | 221,0 bis 382,85 | `scenes/s2.mjs` | ja | 6,5, danach alle Muss-Punkte ausgebessert | `audio/sfx/s2.json` fertig, an die ausgebesserten Bilder angepasst |
-| Station 3 | 382,85 bis 580,49 | `scenes/s3.mjs` | ja | 7, danach alle Muss-Punkte ausgebessert | `audio/sfx/s3.json` fertig |
-| Station 4 | 580,49 bis 770,34 | `scenes/s4.mjs` | ja | 7,5, danach alle Muss-Punkte ausgebessert | `audio/sfx/s4.json` fertig |
-| Station 5 | 770,34 bis 914,71 | `scenes/s5.mjs` | ja | 7,5, danach alle Muss-Punkte ausgebessert | `audio/sfx/s5.json` fertig |
-| Schluss | 914,71 bis 1.055,7 | `scenes/s6.mjs` | ja | 7,5, danach alle Muss-Punkte ausgebessert | `audio/sfx/s6.json` fertig |
+| Hook | 0,6 bis 61,0 | `scenes/hook.mjs` | 6 | **8** | `audio/sfx/hook.json` |
+| Station 1 | 61,0 bis 221,0 | `scenes/s1.mjs` | 7,5 | **8,5** | `audio/sfx/s1.json` |
+| Station 2 | 221,0 bis 382,85 | `scenes/s2.mjs` | 6,5 | **8** | `audio/sfx/s2.json` |
+| Station 3 | 382,85 bis 580,49 | `scenes/s3.mjs` | 7 | **8,5** | `audio/sfx/s3.json` |
+| Station 4 | 580,49 bis 770,34 | `scenes/s4.mjs` | 7,5 | **8** | `audio/sfx/s4.json` |
+| Station 5 | 770,34 bis 914,71 | `scenes/s5.mjs` | 7,5 | **8** | `audio/sfx/s5.json` |
+| Schluss | 914,71 bis 1.055,7 | `scenes/s6.mjs` | 7,5 | **8,5** | `audio/sfx/s6.json` |
 
 ## Reihenfolge ab hier
 1. ✓ Kritik mit Ausbesserung an Station 2 und 4, jede geänderte Stelle angesehen.
 2. ✓ Abweichungen in `pictures.tsv`, `shots.md` und `MOTION.md` nachgetragen, neue Motive in `films/MOTIVE.md`, Lehren in `BAUBRIEF.md`.
 3. ✓ Station 5 und Schluss gebaut, kritisiert, ausgebessert und jede geänderte Stelle angesehen.
-4. **Läuft:** Neue Kritiker benoten alle Teile noch einmal (`auftraege/zweite-benotung.md`, in den Paaren Station 2 und 4, 3 und 5, 1 und Schluss, der Hook hat seine 8). Frei ab 8 ohne offenen Muss-Punkt, Zeile „Motion-Kritik ✓ – frei zum Render“ in `motion-kritik.md`.
-5. Geräusche: alle sieben Listen sind geschrieben (1.732 Klänge), Probe-Mischung mit −14,0 LUFS und −1,4 dBTP in Ordnung. Verschiebt die zweite Benotung noch Bilder, danach `sfx/moments.py` laufen lassen, die Listen nachziehen, `sfx/all.py` und `audio/mix.py` neu.
+4. ✓ Neue Kritiker haben alle Teile noch einmal benotet, alle Teile bei 8 oder 8,5, ihre Muss-Punkte sind behoben und jede geänderte Stelle ist angesehen.
+5. ✓ Geräusche: alle sieben Listen (1.732 Klänge) an die letzten Bildänderungen angepasst, Mischung neu gerechnet. Texte im Bild gegen beide Faktenprüfungen verglichen, eine Stelle berichtigt (5.02: A WRONG LETTER, es sind zwei).
 6. main holen, Modell-Sperre für Film und Bausatz (siehe unten), Endrender auf den GitHub-Rechnern, Vergleich mit der Vorschau, `bausatz/master.py`, drei Standbilder mit Untertiteln ansehen.
 7. Upload, Studio-Schritte, Archiv.
-
-## Bekannte Schwächen für die zweite Benotung
-**Station 2:** 2.13, 2.28 und 2.34 sind sehr kurz. STARS in 2.43 steht nur rund 0,85 s ganz frei vor der Werbung. Zeichenzeit der neuen Übergänge nicht gemessen, dort werden kurz zwei Welten zugleich gezeichnet. Bei 229,8 s ein Bild lang ein schmaler Bandstreifen.
-**Station 4:** 4.07 und 4.49 stehen nur 1,5 und 1,2 s. 4.45 bis 4.48 liegen bei Helligkeit 105. „+ 1 DAY“ steht fünfmal, das sind die fünf Hände.
-**Noch im Faktencheck mitzulesen, weil es als Schrift neu ist:** BY JUNE 28 (2.04, 2.18), 9 DAYS LATER (2.23), WITH IT / WITHOUT IT und AFTER HALF A YEAR: NO DIFFERENCE (2.29, 2.30), RUNNING THE FDA, APRIL 2026 (2.35), 45% DEAD TIME · MARTY MAKARY'S FIGURE (2.37).
 
 ## Anschluss 4.51 → 5.01
 Letztes Bild von 4.51 (770,30 s, volle Größe): Schatten des Babys x 850 bis 1055, y 465 bis 600, Kopf um (1025, 555) mit Radius 32, kleine Hand (950, 480), Kyles Fingerspitze (925, 475), Bettwanne x 830 bis 1080, y 595 bis 680, warmes rundes Licht um (950, 540). 5.01 beginnt nach der Werbung mit dem Bündel an derselben Stelle.
 
 ## Übergabe 5.37 → S.01 und Abspann
-Letztes Bild von 5.37 und erstes Bild von S.01 haben denselben Lichtkegel: Strahl von oben aus (960, 90), dort rund 110 px breit, Lichtfleck unten um (960, 800) mit den Halbachsen 430 × 120. Im Abspann (1.040,67 bis 1.055,67 s) bleiben links x 100 bis 740 und rechts x 1180 bis 1820, beide y 170 bis 530, nur ruhiger Nachthimmel für die Karten von YouTube, dazu ein Kreis von rund 150 px um (960, 150).
+Letztes Bild von 5.37 und erstes Bild von S.01 haben denselben Lichtkegel: Strahl von oben aus (960, 90), dort rund 110 px breit, Lichtfleck unten um (960, 800) mit den Halbachsen 430 × 120. Im Abspann (1.040,67 bis 1.055,67 s) bleiben links x 100 bis 740 und rechts x 1180 bis 1820, beide y 170 bis 530, nur ruhiger Nachthimmel für die Karten von YouTube, dazu der runde Abo-Knopf: 300 px Durchmesser um (960, 180) sind frei.
 
 ## Einrichten auf einem anderen Rechner
 Alle Befehle und Aufträge rechnen mit diesen Orten: Repo in `/home/user/scenario`, Arbeitsordner `/tmp/claude-0/f111v7/` mit `audio/`, `clips/` und `frames/`, Hilfswerkzeuge in `/tmp/claude-0/` (`t/`, `r2/`, `blick/`, `s4/werkzeug/`, `listen/`). Ton, Musik, Clips und Hilfswerkzeuge liegen im gesicherten Arbeitsstand, nicht in diesem Repo.
