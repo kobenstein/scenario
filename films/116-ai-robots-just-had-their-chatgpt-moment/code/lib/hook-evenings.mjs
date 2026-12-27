@@ -1,8 +1,8 @@
 // H.04 to H.07: he knows every drawer, he gives you your evenings back, he takes the pay slip, he works behind every counter.
-import { art, at, bk, c3o, clamp, even, form, glide, H, halo, lin, mix, mixHex, orb, orbIn, P, personF, plate, prng, rgba, ring, s2, scaled, sh, soft, W, xi, xo } from '../../../../bausatz/index.mjs';
+import { art, at, clamp, even, form, glide, H, halo, lin, mix, mixHex, orb, P, personF, plate, rgba, ring, s2, scaled, sh, soft, W, xo } from '../../../../bausatz/index.mjs';
 import { drawersAbove, drawerSpot } from './hook.mjs';
 import { around, backdrop, gloom } from './hook-rooms.mjs';
-import { disc, handShade, nested, rod, slab, through } from './hook-parts.mjs';
+import { disc, handShade, nested, rod, settled, slab, through } from './hook-parts.mjs';
 import { nightView } from './hook-home.mjs';
 import { BEAM, handNow, steel, trades, worlds } from './hook-trades.mjs';
 import { between, BOX, CAST, CHINA, cupTop, dayPlate, eveningSlice, GOLD, handT, label, lunchbox, matter, oval, part, plank, put, robotS, SHELL, shellBetween, trail, YOURS } from './signs.mjs';
@@ -56,7 +56,7 @@ function cellOn([x, y, r], u, k = 1, turned = GRID.rot) {
 /** Path of the tray with the lids; open 1 = so wide that the whole cell shows, 0 = only the tray itself */
 const trayWindow = (cell, open, k = 1) => (c) => {
   const [tx, ty] = inPicture(LID.x, LID.y, k);
-  const [w, h] = [mix((LID.w - 30) * k, cell.w * 1.04, open), mix((LID.h - 30) * k, cell.w * 0.6, open)];
+  const [w, h] = [mix((LID.w - 30) * k, cell.w * 1.3, open), mix((LID.h - 30) * k, cell.w * 0.9, open)];
   c.save();
   c.translate(mix(tx, cell.x, open), mix(ty, cell.y, open));
   c.rotate(GRID.rot);
@@ -103,12 +103,20 @@ const WEEK = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
 const ROW = { x: 264, step: 232, y: 604, r: 205 }; // seven evenings side by side, tips up
 const evenings = {
   id: 'H.05',
-  draw(ctx, t, s) {
+  draw(ctx, t, s, { wide = false } = {}) {
     const lamp = [2300, -500];
     const [back, every, evening, lose, chores] = [s.w('back'), s.w('every'), s.w('evening'), s.w('lose'), s.w('chores')];
-    form(ctx, plank(-5000, -3000, 12000, 7000), '#241f6a'); // the cloth goes on outside the frame: H.04 looks at it from further away
-    backdrop(ctx, 'evening cloth', around(1500, 260, 2100, 1500, 0.8), [[0, '#0a0f38'], [0.4, '#1b2064'], [0.75, '#3a3387'], [1, '#6a549e']]);
-    for (const [x, w] of [[-60, 60], [30, 16], [470, 16], [500, 60], [586, 16]]) form(ctx, [[x, -80], [x + w, -80], [x + w + 90, 1160], [x + 90, 1160]], rgba('#a99bd8', 0.2));
+    const under = (c) => backdrop(c, 'evening cloth', around(1500, 260, 2100, 1500, 0.8), [[0, '#0a0f38'], [0.4, '#1b2064'], [0.75, '#3a3387'], [1, '#6a549e']]);
+    if (wide) for (const [i, k] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]]) { // the cloth goes on outside the frame, H.04 looks at it from further away: the same piece mirrored on every side
+      ctx.save();
+      ctx.translate(i ? W / 2 + i * (W + 178) : 0, k ? H / 2 + k * (H + 178) : 0);
+      ctx.scale(i ? -1 : 1, k ? -1 : 1);
+      ctx.translate(i ? -W / 2 : 0, k ? -H / 2 : 0);
+      under(ctx);
+      ctx.restore();
+    }
+    under(ctx);
+    for (const [x, w] of [[-60, 60], [30, 16], [470, 16], [500, 60], [586, 16]]) form(ctx, [[x - 90, -1320], [x + w - 90, -1320], [x + w + 180, 2400], [x + 180, 2400]], rgba('#a99bd8', 0.2));
     dayPlate(ctx, ...DAY.slice(0, 2), DAY[2], { slice: null, lamp, words: false });
     // the evening itself, golden under all of it
     const glow = lin(back + 0.05, back + 0.4, t);
@@ -149,12 +157,12 @@ const evenings = {
 };
 const wedgeOf = (r) => [[0, 0], ...Array.from({ length: 21 }, (_, i) => [r * Math.cos(Math.PI + (i / 20) * 1.309), r * Math.sin(Math.PI + (i / 20) * 1.309)])];
 /** H.04 to H.05: the bright lid is the plate of your day */
-const lidToDay = { k: 'fn', lead: 0.72, dur: 1.15, fn(ctx, u, before, after, t, s) {
+const lidToDay = (next) => settled({ k: 'fn', lead: 0.72, dur: 1.15, fn(ctx, u, before, after, t, s) {
   const v = 1 - s2(u);
   const k = 1 + 0.012 * (t - s.r('H.04'));
   const cell = cellOn(DAY, -0.31, k, 0);
-  nested(ctx, v, { cell, outer: before, inner: after, window: trayWindow(cell, s2(lin(0.05, 0.6, 1 - v)), k), show: lin(0.02, 0.4, 1 - v) });
-} };
+  nested(ctx, v, { cell, outer: before, inner: (c) => evenings.draw(c, t, next.s, { wide: true }), window: trayWindow(cell, s2(lin(0.05, 0.6, 1 - v)), k), show: lin(0.02, 0.4, 1 - v) });
+} });
 drawers.out = lidToDay;
 
 // ── H.06: the lunch box goes ──
@@ -297,11 +305,11 @@ evenings.out = (next) => ({ k: 'fn', lead: 0.6, dur: 1.15, fn(ctx, u, before, af
   ctx.globalAlpha *= lin(0, 0.06, u) * (1 - lin(0.62, 1, u));
   ctx.drawImage(flying(), x - 0.8 * r, y - 0.05 * r, 1.6 * r, 1.2 * r);
   ctx.restore();
-  label(ctx, 'WED', x, y + r * 0.76, { size: (66 * r) / ROW.r, color: '#3a1f2c', align: 'center', a: 1 - lin(0.05, 0.3, u), sp: 1 });
+  label(ctx, 'WED', x, y + r * 0.76, { size: (66 * r) / ROW.r, color: '#3a1f2c', align: 'center', a: lin(0, 0.05, u) * (1 - lin(0.05, 0.3, u)), sp: 1 });
 } });
 
 /** H.06 to H.07: in the dark only the lintel of the door is left. It grows longer and is the beam on the crane, and his hand comes down on it */
-paycheck.out = (next) => ({ k: 'fn', lead: 0.5, dur: 1.2, fn(ctx, u, before, after, t, s) {
+paycheck.out = (next) => settled({ k: 'fn', lead: 0.5, dur: 1.2, fn(ctx, u, before, after, t, s) {
   const dark = (share) => form(ctx, plank(-90, -90, 2100, 1260), rgba('#060a2b', share));
   const view = view6(t, s);
   const go = s2(lin(0.08, 0.66, u));
@@ -319,6 +327,6 @@ paycheck.out = (next) => ({ k: 'fn', lead: 0.5, dur: 1.2, fn(ctx, u, before, aft
   const [hx, hy, lamp] = handNow(t, next.s);
   const land = lin(0.4, 0.86, u);
   if (land > 0) trades.hand(ctx, hx, hy - 980 * (1 - xo(land)), lamp, { shade: s2(lin(0.5, 1, land)) });
-} });
+} }, { first: 0.07 });
 
 export default [drawers, evenings, paycheck];

@@ -1,6 +1,6 @@
 // H.01 to H.03 in one take through your kitchen: he stands at your stove, his hand comes down beside your cup, the drawer that always sticks, the pan on the flame.
-import { at, bk, c3o, even, form, glide, halo, kf, lin, clamp, mix, orb, orbIn, osc, P, personS, ring, s2, scaled, sh, spring, stage, W, xi, xo } from '../../../../bausatz/index.mjs';
-import { arm, bone, capsule, CAST, giant, GOLD, handT, IRON, matter, oval, part, SHELL, shellBetween, skillet } from './signs.mjs';
+import { at, bk, c3o, even, form, glide, halo, kf, lin, clamp, mix, orb, orbIn, osc, P, personS, ring, s2, scaled, sh, spring, stage, W, xo } from '../../../../bausatz/index.mjs';
+import { arm, bone, capsule, CAST, giant, GOLD, handT, matter, oval, part, SHELL, shellBetween, skillet } from './signs.mjs';
 import { dust, drawerBar, giantShadow, HOME, homeFloor, homeWall, moonPatch, onTheWorktop, worktop } from './hook-home.mjs';
 import { crown, curl, dinner, flame, hob, panTop, sizzle, stoveBlock } from './hook-stove.mjs';
 

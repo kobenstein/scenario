@@ -1,15 +1,16 @@
 // H.10: he sweeps the popcorn off the table and folds the card ROBOT flat.
-import { art, circlePts, clamp, even, form, H, halo, lin, limb, mix, orb, P, personS, plate, prng, rgba, ring, s2, sh, spline, trace, type, W, xi } from '../../../../bausatz/index.mjs';
+import { art, circlePts, clamp, even, form, H, halo, lin, limb, mix, orb, P, personS, plate, prng, rgba, s2, sh, spline, trace, type, W, xi } from '../../../../bausatz/index.mjs';
+import { settled } from './hook-parts.mjs';
 import { popcorn } from './hook-wave.mjs';
 import { card, CAST, elbow, handS, matter, oval, palmOf, part, plank, popped, put, towards } from './signs.mjs';
 
 const EDGE = 604; // the far edge of the table
-const CARD = [606, 838, 480];
+export const CARD = [606, 838, 480];
 const SHOULDER = [1432, 532];
 const CLOTH = matter('#7a6bb8', '#e6cdd8', '#2a2468', '#ffffff');
 const COAT = matter('#1a2566', '#ffd98a', '#0a0f36', '#ffe6b0');
 const HIS = palmOf('#d9a67e', '#ffe6c4', '#7a4a48', COAT);
-const lampAt = (t) => [890 + 16 * Math.sin(t * 1.3), 84];
+export const lampAt = (t) => [890 + 16 * Math.sin(t * 1.3), 84];
 
 /** A dining room at night: wooden panels, empty chairs, one lamp that sways a little */
 function room(ctx, t) {
@@ -74,7 +75,7 @@ function man(ctx, t, s) {
   const press = s2(lin(s.w('that'), s.w('never') + 0.04, t));
   personS(ctx, 1662 + 10 * push, 2060 + 3 * Math.sin(t * 1.5) + 16 * press, 1900, { ...CAST.wozniak, t, flip: true, arms: 'none', lean: 2.3 + 1.5 * push + 1.3 * press, nod: -0.25 - 0.35 * press, l: 1, r: 0.15 });
 }
-function arm(ctx, t, s) {
+export function arm(ctx, t, s) {
   const { spot, angle, drum, down } = reach(t, s);
   const lamp = lampAt(t);
   const [from, to] = sweep(s);
@@ -96,6 +97,15 @@ function arm(ctx, t, s) {
   const tap = (i) => -0.34 * Math.max(0, Math.sin(drum * 9 - i * 0.8)) * lin(0, 0.05, drum);
   handS(ctx, ...spot, 1.62, { who: HIS, pose: { f: [0, 0, 0], fan: 0, th: [0.3, -0.1], each: Object.fromEntries([0, 1, 2, 3].map((i) => [i, [0.02 + tap(i), 0.06 - tap(i) * 0.8, 0.05]])) }, angle, flip: true, lamp, arm: 0 });
 }
+/** The shadow of the card on the cloth, flap 0..1 = how flat it is folded */
+export function cardShade(ctx, t, flap, a = 1) {
+  if (a <= 0) return;
+  const [x, y, w] = CARD;
+  const high = w * 0.56 * (1 - flap);
+  const fall = high * 0.5;
+  const aside = ((x - lampAt(t)[0]) / 700) * high * 0.9;
+  form(ctx, [[x - w / 2, y + 2], [x + w / 2, y + 2], [x + w * 0.52 + aside, y + fall + 10], [x - w * 0.52 + aside, y + fall + 10]], null, sh(x, y - 10, x + aside * 0.7, y + fall + 26, '#2b2470', 0.8 * a, 1.4));
+}
 /** ROBOT: it stands up as soon as the table is clean, and he folds it flat */
 function robotCard(ctx, t, s) {
   const [, to] = sweep(s);
@@ -104,23 +114,20 @@ function robotCard(ctx, t, s) {
   const { down } = reach(t, s);
   const flap = clamp(1 - s2(up) * (1 + 0.16 * Math.sin(Math.PI * lin(0.4, 1, up)) * (1 - up))) * (1 - down) + 0.68 * down;
   const [x, y, w] = CARD;
-  const [lampX] = lampAt(t);
-  const high = w * 0.56 * (1 - flap);
-  const fall = high * 0.5;
-  const aside = ((x - lampX) / 700) * high * 0.9;
-  form(ctx, [[x - w / 2, y + 2], [x + w / 2, y + 2], [x + w * 0.52 + aside, y + fall + 10], [x - w * 0.52 + aside, y + fall + 10]], null, sh(x, y - 10, x + aside * 0.7, y + fall + 26, '#2b2470', 0.8, 1.4));
+  cardShade(ctx, t, flap);
   card(ctx, x, y, w, { text: 'ROBOT', flap, lamp: lampAt(t) });
 }
-const sure = {
+/** popcorn(ctx) = what still lies on the table · folded false = without the card, for the way into the next picture */
+export const sure = {
   id: 'H.10',
-  draw(ctx, t, s, { popcorn: heap = null } = {}) {
+  draw(ctx, t, s, { popcorn: heap = null, folded = true } = {}) {
     const before = reach(t, s).turn < 0; // his arm is still behind the edge of the table
     room(ctx, t);
     man(ctx, t, s);
     if (before) arm(ctx, t, s);
     cloth(ctx, t);
     heap?.(ctx);
-    robotCard(ctx, t, s);
+    if (folded) robotCard(ctx, t, s);
     if (!before) arm(ctx, t, s);
     const show = s2(lin(s.w('steve') - 0.3, s.w('steve') + 0.15, t)) * (1 - lin(s.b - 0.6, s.b - 0.3, t));
     if (show <= 0) return;
@@ -133,13 +140,15 @@ const loose = (() => { // the pieces he pushes along: how far out they lie, how 
   return Array.from({ length: 46 }, (_, i) => ({ out: 150 + 36 * i + 30 * random(), ahead: 20 + 90 * random() ** 1.4, w: 74 + 66 * random(), seed: i % 12, roll: random() * 6 }));
 })();
 /** H.09 to H.10: the popcorn lies down flat on his table, and he sweeps it off with his forearm */
-const swept = (next) => ({ k: 'fn', lead: 0.42, dur: 1.42, fn(ctx, u, before, after, t, s) {
+const swept = (next) => settled({ k: 'fn', lead: 0.42, dur: 1.42, fn(ctx, u, before, after, t, s) {
   const down = s2(lin(0, 0.44, u));
   const { turn } = reach(t, next.s);
   const top = mix(-60, EDGE, down);
   const flat = mix(1, (H - EDGE) / H, down);
+  const flung = lin(0.8, 1, u) ** 1.5; // what is still ahead of his arm slides off the end of the table
   const heap = (c) => {
     c.save();
+    c.translate(-1600 * flung, 0);
     // what still lies there: everything ahead of the arm
     const rays = Array.from({ length: 12 }, (_, i) => mix(turn, Math.PI + 0.5, i / 11));
     c.beginPath();
@@ -159,7 +168,7 @@ const swept = (next) => ({ k: 'fn', lead: 0.42, dur: 1.42, fn(ctx, u, before, af
     for (const { out, ahead, w, seed, roll } of loose) {
       const angle = turn + (ahead / (out + 60)) * come;
       const spot = [SHOULDER[0] + Math.cos(angle) * out, SHOULDER[1] + 40 + Math.sin(angle) * out * 0.62];
-      if (spot[1] > EDGE - 14) popped(c, ...spot, w * (0.6 + spot[1] / 2200), { seed, angle: roll + turn * 5, lamp: lampAt(t) });
+      if (spot[1] > EDGE - 14) popped(c, spot[0] - 1500 * flung, spot[1], w * (0.6 + spot[1] / 2200), { seed, angle: roll + turn * 5, lamp: lampAt(t) });
     }
   };
   sure.draw(ctx, t, next.s, { popcorn: heap });

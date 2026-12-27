@@ -1,7 +1,7 @@
 // Your kitchen at night, as one room in metres for stage(): the big wall with the moonlight on it, far below your own worktop with window, cup and board. Used by H.01 to H.03.
 import { canvas, circlePts, clamp, even, form, freeze, halo, lin, memo, orb, orbIn, P, plate, prng, rgba, ring, scaled, sh, trace } from '../../../../bausatz/index.mjs';
 import { giant } from './giant.mjs';
-import { cup, drawer, FRONT, GOLD, skillet } from './kitchen.mjs';
+import { cup, drawer, GOLD, skillet } from './kitchen.mjs';
 import { curl } from './hook-stove.mjs';
 import { capsule, flatMatter, lampFor, matter, part, plank, put } from './matter.mjs';
 

@@ -1,5 +1,5 @@
 // Sets and things of the hook that later stations use again: the drawers from above.
-import { art, clamp, circlePts, even, form, halo, limb, mix, orb, orbIn, P, prng, rgba, scaled, sh, spline, trace } from '../../../../bausatz/index.mjs';
+import { art, circlePts, even, form, halo, orb, orbIn, rgba, scaled, sh } from '../../../../bausatz/index.mjs';
 import { CHINA, cupTop, GOLD, IRON } from './kitchen.mjs';
 import { matter, oval, part, plank, put } from './matter.mjs';
 import { disc, rod, slab } from './hook-parts.mjs';
@@ -236,3 +236,9 @@ function one(c, house, r, i, lit) {
     halo(c, x + w * 0.1, y - h * 0.1, w * 0.62, '#ffb35c', 0.32 * lit, { grain: 0.3 });
   }
 }
+
+// ── the other sets that come back, each in its own file ──
+export { cat, FLAT, strangeFlat } from './hook-flat.mjs'; //            H.11, 10.22: the stranger's flat, cut open along its length
+export { NEVER, neverLine, neverTable, TOPS_OF } from './hook-never.mjs'; // H.12, 6.30, 10.25: “Never.” on the table top with the cup as its full stop
+export { applePeel, bandOf } from './hook-peel.mjs'; //                 H.16, 3.x, 10.08: the apple peeled in one band with the timecode on it
+export { LESSON, lesson, onScreen, pot } from './hook-lesson.mjs'; //      H.20 to H.22, 9.16, 10.24: the robot in front of the television, the golden bow into his arm

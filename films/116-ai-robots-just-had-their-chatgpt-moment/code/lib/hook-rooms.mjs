@@ -1,6 +1,6 @@
 // What the rooms of the hook are built from: light that falls off in grain, tiles, boards, windows at night. Everything here is large and calm, the things that act stand in front of it.
-import { clamp, form, H, halo, memo, mix, mixHex, orb, P, plate, prng, sh, trace, W } from '../../../../bausatz/index.mjs';
-import { matter, oval, part, plank } from './matter.mjs';
+import { clamp, H, memo, P, plate, W } from '../../../../bausatz/index.mjs';
+
 
 const SPARE = 90; // px that a full plate reaches over the edge of the picture, so that it may move a little
 /** Brightness round a spot, 1 in the middle, 0 at the radii */

@@ -1,10 +1,10 @@
 // H.07: one beam, one robot hand, and behind it the world changes: a building site, a coffee counter, an auto shop.
-import { art, at, circlePts, clamp, even, form, glide, H, halo, lin, mix, mixHex, orb, P, personF, personS, plate, prng, rgba, ring, s2, sh, soft, W } from '../../../../bausatz/index.mjs';
+import { art, clamp, even, form, glide, H, halo, lin, mix, orb, P, personF, personS, plate, prng, rgba, ring, s2, sh, soft, W } from '../../../../bausatz/index.mjs';
 import { curl } from './hook-stove.mjs';
 import { arm, capsule, CHINA, cup, GOLD, IRON, matter, other, oval, part, plank, put, SHELL } from './signs.mjs';
 
 const BEAM = [512, 606]; // top and bottom of the beam in all three worlds
-const STEP = 2100; // px from world to world
+const STEP = 2250; // px from world to world
 const POST = 250; // the dark post between two of them
 
 // ── the building site in the evening ──
@@ -192,9 +192,10 @@ const trades = {
     arm(ctx, [x + 900, y - 900], [x, y], { bend: -1, pose, angle }, { who, lamp, upper: 212 * k * 1.25, fore: 244 * k * 1.25, thick: 1.34 * k * 1.25, palm: k, mirror: true, light: { wrap: 0.5, edge: 0.05 } });
   },
 };
+const REST = 160; // so far behind the left edge of the frame a post comes to rest
 const drive = (t, s) => {
   const [behind, coffee, auto] = [s.w('behind'), s.w('coffee'), s.w('auto')];
-  return glide(t, [[s.a - 1, 0], [behind - 0.24, 46], [coffee + 0.2, STEP], [auto - 0.5, STEP + 46], [auto + 0.22, 2 * STEP], [auto + 4, 2 * STEP + 90]]);
+  return glide(t, [[s.a - 1, 0], [behind - 0.24, 46], [coffee + 0.2, STEP + REST], [auto - 0.5, STEP + REST + 30], [auto + 0.22, 2 * STEP + REST], [auto + 4, 2 * STEP + REST + 60]]);
 };
 /** Everything but the hand. further = px by which the drive goes on beyond the last world */
 export function worlds(ctx, t, s, further = 0) {
@@ -206,7 +207,7 @@ export function worlds(ctx, t, s, further = 0) {
     ctx.beginPath();
     ctx.rect(left - 4, -100, STEP + 8, H + 300);
     ctx.clip();
-    draw(ctx, t, s, left);
+    draw(ctx, t, s, left + (i ? POST / 2 - 5 : 0)); // a world begins where the post before it ends
     ctx.restore();
   });
   for (const i of [1, 2]) postAt(ctx, i * STEP - x);

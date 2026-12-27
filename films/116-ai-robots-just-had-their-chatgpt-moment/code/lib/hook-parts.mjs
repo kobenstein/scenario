@@ -1,7 +1,7 @@
 // Small helpers of the hook: looking through one picture into the next, shadows of hands, rods and discs that lie on something.
-import { canvas, clamp, form, freeze, H, memo, mix, rgba, scaled, W } from '../../../../bausatz/index.mjs';
+import { canvas, form, freeze, H, limb, memo, mix, rgba, scaled, spline, W } from '../../../../bausatz/index.mjs';
 import { handS, handT } from './hands.mjs';
-import { capsule, flatMatter, oval, part } from './matter.mjs';
+import { capsule, elbow, flatMatter, oval, part, towards } from './matter.mjs';
 
 // ── one picture inside another ──
 /** From one such look to another on the shortest way: one spot of the picture stays where it is while everything grows or shrinks round it. share 0..1 */
@@ -36,6 +36,20 @@ export function nested(ctx, v, { cell, outer, inner, window = null, show = 1, tu
     c.restore();
   });
 }
+
+/**
+ * A way that paints the two pictures itself, without a jump at its ends: for the first and the last moment (in seconds) the finished picture still lies over it and clears. For light and shade that differ a little, not for things in another place
+ */
+export const settled = (way, { first = 0.034, last = 0.034 } = {}) => ({ ...way, fn(ctx, u, before, after, ...rest) {
+  way.fn(ctx, u, before, after, ...rest);
+  for (const [picture, there] of [[before, 1 - (u * way.dur) / first], [after, 1 - ((1 - u) * way.dur) / last]]) {
+    if (!(there > 0)) continue;
+    ctx.save();
+    ctx.globalAlpha *= there;
+    picture(ctx);
+    ctx.restore();
+  }
+} });
 
 // ── hands and their shadows ──
 const FLAT = { shell: flatMatter('#050820'), joint: flatMatter('#050820'), skin: null };
@@ -72,4 +86,32 @@ export const disc = (c, x, y, r, light, at, options) => {
 export const slab = (c, outline, light, at, options) => {
   form(c, outline.map(([x, y, k]) => [x + 6, y + 9, k]), SHADE);
   part(c, outline, light, at, options);
+};
+
+/**
+ * The arm of a person who is large in the picture: a sleeve from shoulder to wrist and a hand from the side. who = YOURS or palmOf(…), wide = half widths of the sleeve at shoulder and wrist in px, size = px per unit of the hand (handS)
+ * bend 1 | −1 = to which side the elbow points · long = length of both halves · turn = the hand bent against the forearm · flip = the thumb side turned over · hand(ctx, x, y, angle) = draw another hand there. Returns the angle of the forearm
+ */
+export function sleeve(ctx, shoulder, wrist, { who, wide = [46, 30], size = 0.8, bend = 1, long = null, pose = 'rest', turn = 0, flip = false, lamp, light, inside = null, hand = null }) {
+  const reach = Math.hypot(wrist[0] - shoulder[0], wrist[1] - shoulder[1]);
+  const [upper, fore] = long ?? [reach * 0.54, reach * 0.52];
+  const joint = elbow(shoulder, wrist, upper, fore, bend);
+  const way = Math.atan2(wrist[1] - joint[1], wrist[0] - joint[0]);
+  const cuff = towards(wrist, way, -14 * size);
+  part(ctx, limb(spline([shoulder, joint, cuff], 30), [wide[0], mix(...wide, 0.45), wide[1]], 80), who.sleeve, lamp, { edge: 0.07, wrap: 0.44, ...light });
+  form(ctx, oval(cuff, wide[1] * 0.24, wide[1] * 0.98, way), who.sleeve.dark);
+  if (hand) hand(ctx, ...wrist, way);
+  else handS(ctx, ...wrist, size, { who, pose, angle: flip ? way + turn - Math.PI : way + turn, flip, lamp, arm: 0, light, inside });
+  return way;
+}
+
+/** What a hand of handS() holds, drawn in the picture instead of in the hand: handS(ctx, x, y, size, { angle, flip, inside: inHand(x, y, size, angle, flip, (c) => …) }) */
+export const inHand = (x, y, size, angle, flip, draw) => (c) => {
+  c.save();
+  if (flip) c.scale(-1, 1);
+  c.rotate(-angle);
+  c.scale(1 / size, 1 / size);
+  c.translate(-x, -y);
+  draw(c);
+  c.restore();
 };

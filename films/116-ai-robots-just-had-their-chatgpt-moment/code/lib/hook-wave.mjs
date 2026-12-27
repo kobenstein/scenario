@@ -1,10 +1,10 @@
 // H.08 to H.10: two pairs of hands in one dough, nothing, nothing, everywhere, and the man who was sure.
-import { art, at, circlePts, clamp, even, form, H, halo, kf, lin, limb, mix, orb, P, personF, personS, plate, prng, rgba, ring, s2, scaled, sh, soft, spline, type, W, xi, xo } from '../../../../bausatz/index.mjs';
-import { around, backdrop, gloom } from './hook-rooms.mjs';
-import { glideTo, through } from './hook-parts.mjs';
+import { art, at, circlePts, clamp, even, form, H, lin, limb, mix, orb, personS, plate, prng, rgba, ring, s2, scaled, sh, soft, spline, type, W, xo } from '../../../../bausatz/index.mjs';
+import { around, backdrop } from './hook-rooms.mjs';
+import { glideTo, settled, through } from './hook-parts.mjs';
 import { flame } from './hook-stove.mjs';
-import { BEAM, beyond, handNow, postAt, STEP, trades, worlds } from './hook-trades.mjs';
-import { blend, capsule, card, CAST, CHINA, GOLD, grainsAt, handS, IRON, label, lampFor, matter, openHand, oval, palmOf, panCut, part, plank, popStorm, put, SHELL, skillet, YOURS } from './signs.mjs';
+import { BEAM, beyond, handNow, postAt, trades, worlds } from './hook-trades.mjs';
+import { blend, capsule, CAST, GOLD, grainsAt, handS, IRON, matter, openHand, palmOf, panCut, part, plank, popStorm, SHELL, skillet, YOURS } from './signs.mjs';
 
 // ── H.08: two pairs of hands ──
 const CLOSE = { x: 663, y: 798.4, s: 12.7 }; // what the frame shows of the room while we are at the board
@@ -42,7 +42,7 @@ const view8 = (t, s) => {
 };
 const press = (t, s) => 0.5 - 0.5 * Math.cos((2 * Math.PI * (t - s.w('do') + 0.27)) / 0.54) ; // both pairs of hands keep this beat, down on “do”, “hands”, “do”
 /** Everything on the board, in px of the close view */
-function kneading(c, t, s, lamp, { robot = true } = {}) {
+function kneading(c, t, s, lamp, { robot = 1 } = {}) {
   const go = s2(lin(s.a + 0.35, s.a + 0.85, t));
   const [p, q] = [press(t, s) * go, (1 - press(t, s)) * go];
   const leave = lin(s.w('do', 1) + 0.12, s.w('will') - 0.06, t); // the strange hands go up into the dark, before the look goes back
@@ -56,7 +56,8 @@ function kneading(c, t, s, lamp, { robot = true } = {}) {
   const his = (x, y, share, front) => leave < 1 && trades.hand(c, x + ux, y + uy, lamp, { pose: blend('rest', 'flat', 0.35 * share), angle: Math.PI - 0.1 * share, shade: 0, who: front ? SHELL.flame : FAR });
   const [pc, qc] = [p * calm, q * calm];
   yours(236 + 46 * qc, 232 + 34 * qc, 0.16 + 0.05 * qc, qc * 0.6, 0.35);
-  if (robot) his(1330 - 46 * q, 296 + 30 * q, q, false);
+  const far = 1 - robot; // on the way in from H.07 the second hand comes down from above
+  if (far < 1) his(1330 - 46 * q + 240 * far, 296 + 30 * q - 1300 * far, q, false);
   // the dough gives where a hand presses
   const top = [[352, 512, 1], [338, 470], [380 - 14 * pc, 400 + 18 * pc], [500, 344 + 52 * pc], [640, 322 + 62 * pc], [760, 312 - 26 * pc], [880, 322 + 62 * p], [1010, 344 + 50 * p], [1130 + 14 * p, 404 + 18 * p], [1170, 470], [1156, 512, 1]];
   form(c, even([[330, 516, 1], [1190, 516, 1], [1290, 560, 1], [420, 560, 1]], 40), null, sh(0, 500, 0, 590, '#2a1540', 0.7));
@@ -68,7 +69,7 @@ function kneading(c, t, s, lamp, { robot = true } = {}) {
     const [x, y, r, v] = [300 + 950 * random(), 180 + 380 * random(), 1.5 + 4 * random(), random() * 6.28];
     form(c, circlePts(x + 26 * Math.sin(t * 0.9 + v), y - 24 * Math.sin(t * 0.7 + v * 2) - 30 * p, r, 8), rgba('#fff3dc', 0.55));
   }
-  return { his: () => robot && his(mix(1420, 1450, go) - 46 * p, mix(414, 318, go) + 34 * p, p, true) };
+  return { his: () => robot === 1 && his(mix(1420, 1450, go) - 46 * p, mix(414, 318, go) + 34 * p, p, true) };
 }
 const FAR = { shell: matter('#a5774f', '#e9b878', '#352a55', '#ffd9a0'), joint: SHELL.flame.joint };
 const inClose = (c, draw) => scaled(c, CLOSE.x, CLOSE.y, 1 / CLOSE.s, (q) => { q.translate(-W / 2, -H / 2); draw(q); });
@@ -82,7 +83,7 @@ const palmAt = (t, s) => {
 };
 const hands = {
   id: 'H.08',
-  draw(ctx, t, s, { robot = true } = {}) {
+  draw(ctx, t, s, { robot = 1 } = {}) {
     const view = view8(t, s);
     const far = { x: mix(960, 600, lin(1, 12.7, view.s)), y: mix(540, 760, lin(1, 12.7, view.s)), s: view.s ** 0.32 };
     const blur = lin(2, 5, view.s);
@@ -120,7 +121,7 @@ const hands = {
   },
 };
 /** H.07 to H.08: the drive goes on by one more world, the hand stays, the arm of the lift is the edge of your table */
-trades.out = (next) => ({ k: 'fn', lead: 0.55, dur: 1.15, fn(ctx, u, before, after, t, s) {
+trades.out = (next) => settled({ k: 'fn', lead: 0.55, dur: 1.15, fn(ctx, u, before, after, t, s) {
   const go = s2(u);
   const further = go * beyond(t, s);
   worlds(ctx, t, s, further);
@@ -128,14 +129,22 @@ trades.out = (next) => ({ k: 'fn', lead: 0.55, dur: 1.15, fn(ctx, u, before, aft
   ctx.save();
   ctx.translate(left, 0);
   ctx.beginPath();
-  ctx.rect(-left * 0 - 20, -100, W + 200, H + 200);
+  ctx.rect(-20, -100, W + 200, H + 200);
   ctx.clip();
-  hands.draw(ctx, t, next.s, { robot: false });
+  hands.draw(ctx, t, next.s, { robot: s2(lin(0.45, 1, u)) * 0.9999 });
   ctx.restore();
-  postAt(ctx, left - 60 * go);
-  // one hand, all the way
+  postAt(ctx, left - 260 * go);
+  // one hand, all the way: from the beam to its place in the dough
   const [x, y, lamp] = handNow(t, s);
-  trades.hand(ctx, x, y, [mix(lamp[0], -900, go), mix(lamp[1], 260, go)], { shade: 1 - go });
+  const view = view8(t, next.s);
+  const k = view.s / CLOSE.s;
+  const onScreen = ([px, py]) => [W / 2 + (CLOSE.x - view.x) * view.s + (px - W / 2) * k, H / 2 + (CLOSE.y - view.y) * view.s + (py - H / 2) * k];
+  const up = s2(lin(next.s.a + 0.35, next.s.a + 0.85, t));
+  const p = press(t, next.s) * up;
+  const there = onScreen([mix(1420, 1450, up) - 46 * p, mix(414, 318, up) + 34 * p]);
+  const settle = s2(lin(0.35, 1, u));
+  const light = onScreen([-900, 260]);
+  trades.hand(ctx, mix(x, there[0], settle), mix(y, there[1], settle), [mix(lamp[0], light[0], go), mix(lamp[1], light[1], go)], { k: 3.05 * mix(1, k, settle), pose: blend('rest', 'flat', 0.35 * p * settle), angle: Math.PI - 0.1 * p * settle, shade: 1 - go });
 } });
 
 // ── H.09: nothing, nothing, everywhere ──
