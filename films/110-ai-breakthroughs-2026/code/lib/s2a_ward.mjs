@@ -2,7 +2,7 @@
 import {
   art, blob, clamp, form, H, halo, kf, limb, lin, memo, mix, orb, osc, personF, personS, plate, prng, q4, ring, rgba, s2, scaled, sh, spline, type, W, xo,
 } from '../../../../bausatz/index.mjs';
-import { aim, hand, handAt, handInHand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
+import { aim, hand, handAt, handInHand, handPath, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { line, lit } from './line.mjs';
 import { AMBER, LINE, WHO } from './look.mjs';
 import { ALL, arm, box, contact, litPlate, sheet } from './s2a_parts.mjs';
@@ -301,6 +301,15 @@ const reachOut = (t, s) => {
 };
 /** Middle of the gloved palm on the screen */
 export const palmAt = (t, s) => { const m = reachOut(t, s); const near = 1 + 0.04 * lin(s.a, s.b, t); return [960 + (m.x - 960) * near, 640 + (m.y - 640) * near]; };
+/** The same hand k times as large, its place at [x, y]: size, way = the direction from the arm to the fingertips, path = its outline */
+export function gloveAt(t, s, [x, y], k) {
+  const m = reachOut(t, s);
+  const size = m.options.size * k * (1 + 0.04 * lin(s.a, s.b, t));
+  const options = { ...m.options, plain: true, girth: 1.06, elbow: [x - 1.83 * size, y + 0.55 * size] };
+  const { palm, wrist } = handAt(x, y, size, options);
+  const long = Math.hypot(palm[0] - wrist[0], palm[1] - wrist[1]);
+  return { palm, size, way: [(palm[0] - wrist[0]) / long, (palm[1] - wrist[1]) / long], path: handPath(x, y, size, options) };
+}
 export function twoHands(ctx, t, s, { yours = true } = {}) {
   const m = reachOut(t, s);
   form(ctx, ALL, '#26295a');
@@ -351,7 +360,8 @@ function yourHand(ctx, m) {
   const glove = { ...bare, look: GLOVE, plain: true, girth: 1.06, sleeve: false, elbow: [gx - 1100, gy + 330] };
   const skin = GLOVE.skin;
   form(ctx, [place(-9 * size, -9 * size), place(cuff, -9 * size), place(cuff, 9 * size), place(-9 * size, 9 * size)], null, (c) => hand(c, gx, gy, size, glove));
-  form(ctx, [place(cuff - 0.3 * size, -wide * 0.86), ...rim(0), place(cuff - 0.3 * size, wide * 0.86)], skin[0], sh(...place(cuff + 0.1 * size, 0), ...place(cuff - 0.16 * size, 0), skin[2], 0.5));
+  const deep = size * mix(0.05, 0.3, clamp((wide / size - 0.165) / 0.1)); // so far the stretched cuff reaches up the glove
+  form(ctx, [place(cuff - deep, -wide * 0.86), ...rim(0), place(cuff - deep, wide * 0.86)], skin[0], sh(...place(cuff + 0.1 * size, 0), ...place(cuff - 0.16 * size, 0), skin[2], 0.5));
   form(ctx, limb(rim(-0.012 * size), Array(21).fill(0.022 * size), 21), skin[0], sh(...place(cuff - 0.03 * size, 0), ...place(cuff + 0.07 * size, 0), skin[1], 0.9));
   if (m.lets >= 1) return;
   const pinch = place(cuff - 0.02 * size, wide * 0.7);

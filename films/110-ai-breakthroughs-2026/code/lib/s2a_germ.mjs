@@ -4,14 +4,15 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { line, lit } from './line.mjs';
 import { AMBER, GOLD, LINE, WHO } from './look.mjs';
-import { ALL, box, contact, litPlate, sheet } from './s2a_parts.mjs';
+import { ALL, box, contact, eye, litPlate, sheet } from './s2a_parts.mjs';
 import { pill } from './s2a_mirror.mjs';
 import { coil } from './s2a_tape.mjs';
-import { footUp, palmAt, reelAt, twoHands } from './s2a_ward.mjs';
+import { footUp, gloveAt, palmAt, reelAt, twoHands } from './s2a_ward.mjs';
 
 // ── things ──
 const VIOLET = ['#6a4cae', '#e6d3ff', '#22124e'];
-const marbleArt = (dead) => memo(`2a marble ${dead}`, () => art(`2a marble ${dead}`, 200, 200, (c) => {
+const marbleArt = (dead) => memo(`2a marble ${dead}`, () => art(`2a marble ${dead}`, 340, 340, (c) => {
+  c.scale(1.7, 1.7);
   if (dead) {
     form(c, (q) => { q.arc(100, 100, 84, 0, 7); }, '#2a3a5c', sh(100, 200, 100, 90, '#54688e', 0.5));
     form(c, (q) => { q.arc(100, 100, 66, 0, 7); }, '#1a2747');
@@ -37,91 +38,149 @@ const GRAPE = (() => {
 
 // ── 2.24 · nothing gets through ──
 const FLOOR = 884;
-const CLUSTER = { x: 1010, y: 372, r: 84 };
+const CLUSTER = { x: 1440, y: 418, r: 130, foot: 930 }; // so big that it leaves the picture at the top and on the right
 const under = () => memo('2a under the lens', () => art('2a under the lens', W + 120, H + 120, (c) => {
-  c.drawImage(litPlate('under the lens', W + 120, H + 120, [1070, 420], 680, [[0, '#0d2446'], [0.4, '#1f5a72'], [0.75, '#5fae9f'], [1, '#b9ecd0']], { low: 0.05, high: 0.93, seed: 152 }), 0, 0);
-  c.translate(60, 60);
-  form(c, box(-60, FLOOR, W + 120, 260), '#14365a', sh(0, FLOOR - 6, 0, FLOOR + 60, '#9fdcc4', 0.6), sh(0, H + 60, 0, FLOOR + 40, '#0a1a38', 0.8));
+  c.drawImage(litPlate('under the lens', W + 120, H + 120, [900, 460], 760, [[0, '#0d2446'], [0.4, '#1f5a72'], [0.75, '#5fae9f'], [1, '#b9ecd0']], { low: 0.05, high: 0.93, seed: 152 }), 0, 0);
+  // the floor runs towards us, the light of the wall lies on it
+  c.drawImage(litPlate('under the lens floor', W + 120, 460, [900, 20], 860, [[0, '#0a1c3c'], [0.4, '#1a4866'], [0.75, '#4f9c94'], [1, '#a9e2c6']], { flat: 0.34, low: 0.06, high: 0.95, power: 1.2, seed: 161 }), 0, 780);
+  form(c, box(0, 774, W + 120, 10), '#123a5a', sh(300, 0, 960, 0, '#8fd4bc', 0.7));
 }));
 const COLOURS = [['#efe6cf', '#e0a45c'], ['#efe6cf', '#5fc39a'], ['#d9e4ee', '#5f86b8'], ['#efe6cf', '#c98a9c']];
-const SHOTS = 62;
-/** Where capsule n comes to lie: a low heap round x = 960 */
+const SHOTS = 40;
+const LONG = 128;
+/** Where capsule n comes to lie: a heap at the foot of the germ, filled row by row but not in order */
 const LIES = (() => {
   const random = prng(153);
   const list = [];
-  for (let row = 0; list.length < SHOTS; row++) for (let i = 0; i < 17 - row * 2.6 && list.length < SHOTS; i++) list.push([960 + (i - (16 - row * 2.6) / 2) * 62 + 24 * (random() - 0.5), FLOOR + 22 - row * 31 + 8 * random(), (random() - 0.5) * 1.1]);
-  return list;
+  for (let row = 0; list.length < SHOTS; row++) {
+    const count = 12 - 2 * row; // 12 + 10 + 8 + 6 + 4
+    const places = Array.from({ length: count }, (_, i) => [random(), [800 + (i - (count - 1) / 2) * 76 + 26 * (random() - 0.5), 972 - row * 38 + 10 * random(), (random() - 0.5) * 1.1]]);
+    list.push(...places.sort((a, b) => a[0] - b[0]).map(([, one]) => one));
+  }
+  return list.slice(0, SHOTS);
 })();
+const MOUTH = [440, 764]; // of the pill bottle
+const AIR = [0.34, 0.6]; // seconds a capsule needs up to the germ and back down to the floor
+const when = (n, w) => mix(w.first, w.last, (n / (SHOTS - 1)) ** 0.9);
+/** One capsule after the other flies out of the bottle, springs off the germ and falls on the heap before its foot */
 const capsules = (ctx, t, w) => {
   const random = prng(154);
   for (let n = 0; n < SHOTS; n++) {
-    const hit = mix(w.first, w.last, (n / SHOTS) ** 0.85);
-    const [side, a, colours, speed] = [n % 2 ? 1 : -1, (random() - 0.5) * 1.9, COLOURS[Math.floor(random() * 4)], 0.3 + 0.1 * random()];
-    const point = [CLUSTER.x + side * Math.cos(a) * CLUSTER.r * 4.7, CLUSTER.y + Math.sin(a) * CLUSTER.r * 3.4];
-    if (t < hit - speed) continue;
+    const hit = when(n, w);
+    const [a, colours, spin] = [(random() - 0.45) * 1.7, COLOURS[Math.floor(random() * 4)], 5 + 4 * random()];
+    const point = [CLUSTER.x - Math.cos(a) * CLUSTER.r * 4.5, CLUSTER.y + Math.sin(a) * CLUSTER.r * 3];
+    if (t < hit - AIR[0]) continue;
     if (t < hit) {
-      const u = lin(hit - speed, hit, t);
-      pill(ctx, mix(side > 0 ? W + 120 : -120, point[0], u), mix(point[1] - side * 40 - 60, point[1], u), 104, (side > 0 ? 0.1 : -0.1) + a * 0.3, colours);
+      const u = lin(hit - AIR[0], hit, t);
+      const bow = 4 * u * (1 - u) * 90;
+      pill(ctx, mix(MOUTH[0], point[0], u), mix(MOUTH[1], point[1], u) - bow, LONG, mix(-0.5, 0.5 + a, u), colours);
       continue;
     }
     const [lx, ly, angle] = LIES[n];
-    const u = lin(hit, hit + 0.62, t);
-    const x = mix(point[0], lx, 1 - (1 - u) ** 1.5) + side * 150 * Math.sin(Math.PI * u);
-    const y = mix(point[1], ly, u * u) - 110 * Math.sin(Math.PI * u) * (1 - u) - 18 * Math.abs(Math.sin(Math.PI * lin(hit + 0.62, hit + 0.8, t)));
-    pill(ctx, x, y, 104, angle + (1 - u) * side * 7, colours);
+    const u = lin(hit, hit + AIR[1], t);
+    const x = mix(point[0], lx, 1 - (1 - u) ** 1.4) - 120 * Math.sin(Math.PI * u) * (1 - u);
+    const y = mix(point[1], ly, u * u) - 90 * Math.sin(Math.PI * u) * (1 - u) - 16 * Math.sin(Math.PI * lin(hit + AIR[1], hit + AIR[1] + 0.16, t));
+    pill(ctx, x, y, LONG, angle - (1 - u) * spin, colours);
+    const flash = lin(hit, hit + 0.16, t); // short strokes where it sprang off
+    if (flash < 1) for (const b of [-0.9, 0, 0.9]) {
+      const way = Math.PI + b - a * 0.4;
+      const reach = (far) => [point[0] + Math.cos(way) * far, point[1] + Math.sin(way) * far];
+      form(ctx, limb([reach(30 + 60 * flash), reach(62 + 90 * flash)], [5 * (1 - flash), 2 * (1 - flash)]), '#fff6e6');
+    }
   }
 };
-const hits = (s) => ({ first: s.w('germ') + 0.42, last: s.w('work') + 0.1 });
+/** The pill bottle has fallen over in front of us, half out of the picture. kick 0..1 = the recoil, full 1..0 = how many are still in it */
+function vial(ctx, t, kick, full) {
+  const angle = -0.42 - 0.03 * kick;
+  const at = [MOUTH[0] - 330 * Math.cos(angle) - 16 * kick, MOUTH[1] - 330 * Math.sin(angle) + 10 * kick];
+  contact(ctx, 190, 1050, 420, '#061028', 0.8, 0.16);
+  scaled(ctx, ...at, 1, (c) => {
+    form(c, (q) => { q.roundRect(-620, -186, 860, 372, 70); }, '#2f6f9c', sh(0, -210, 0, 10, '#cdeefa', 0.8), sh(0, 210, 0, 20, '#0d2148', 0.85));
+    form(c, (q) => { q.roundRect(-600, -160, 820, 320, 56); }, '#153a66', (q) => { // looking through its wall: what is still in it
+      const random = prng(162);
+      for (let n = 0; n < 26; n++) {
+        const [px, py, turn, colours] = [-420 + 600 * random(), 126 - 150 * random() * random() * 2, (random() - 0.5) * 2, COLOURS[Math.floor(random() * 4)]];
+        if (n / 26 < full) pill(q, px + 14 * kick * Math.sin(n), py - 12 * kick * Math.abs(Math.cos(n * 2)), LONG, turn, colours);
+      }
+    }, sh(0, -180, 0, -60, '#9fd6ec', 0.55), sh(0, 180, 0, 110, '#0d2148', 0.6));
+    form(c, (q) => q.roundRect(-600, -148, 780, 24, 12), '#d9f6ff', (q) => { q.globalAlpha *= 0.4; });
+    form(c, (q) => q.roundRect(-560, -90, 440, 200, 12), '#f0eadb', sh(0, -100, 0, 0, '#ffffff', 0.7), sh(0, 130, 0, 0, '#7f86a8', 0.7)); // the label
+    for (const [y, long] of [[-44, 300], [0, 360], [44, 240]]) form(c, (q) => q.roundRect(-520, y - 8, long, 16, 8), '#8d9cb8');
+    form(c, (q) => q.roundRect(226, -128, 96, 256, 18), '#3f86b0', sh(0, -140, 0, 0, '#d9f6ff', 0.85), sh(0, 140, 0, 20, '#0d2148', 0.8)); // neck
+    for (const x of [246, 276]) form(c, box(x, -128, 7, 256), '#22567f');
+    form(c, (q) => q.ellipse(324, 0, 26, 122, 0, 0, 7), '#0c2348', sh(300, -130, 330, 0, '#bfe9f6', 0.7));
+  }, angle);
+}
+const hits = (s) => ({ first: s.w('germ') + 0.5, last: s.w('work') + 0.08 });
 export function hardGerm(ctx, t, s, { grown = 1, heap: withHeap = true } = {}) {
   const w = hits(s);
   const name = s.w('MRSA');
   form(ctx, ALL, '#0d2446');
   ctx.drawImage(under(), -60 + 10 * osc(t), -60);
-  halo(ctx, CLUSTER.x, CLUSTER.y, 560, '#a98af0', 0.4 * grown, { grain: 0.2 });
-  halo(ctx, CLUSTER.x, FLOOR + 30, 460, '#0a1a38', 0.7 * grown, { op: 'source-over', flat: 0.12, grain: 0.2 });
-  // every hit makes it tremble, more it does not do
-  const shake = Math.sin(t * 60) * 3.4 * (t > w.first && t < w.last ? 1 : 0);
-  const near = 1 + 0.07 * lin(s.a, s.b, t);
+  halo(ctx, CLUSTER.x - 100, CLUSTER.y, 760, '#a98af0', 0.42 * grown, { grain: 0.2 });
+  contact(ctx, CLUSTER.x, CLUSTER.foot + 6, 720, '#081430', 0.85 * grown, 0.12);
+  // it sits there like a rock: whatever hits it, not one ball moves
+  const near = 1 + 0.05 * lin(s.a, s.b, t);
   GRAPE.forEach(([x, y, z], i) => {
     const own = s2(lin(0.5 * (i / GRAPE.length), 0.5 + 0.5 * (i / GRAPE.length), grown));
-    const angle = 0.05 * Math.sin(t * 0.8);
-    const [px, py] = [x * Math.cos(angle) - y * Math.sin(angle), y * Math.cos(angle) + x * Math.sin(angle)];
-    marble(ctx, CLUSTER.x + shake + px * CLUSTER.r * near, CLUSTER.y + py * CLUSTER.r * near + 6 * osc(t), CLUSTER.r * near * (0.94 + 0.05 * z) * own);
+    marble(ctx, CLUSTER.x + x * CLUSTER.r * near, CLUSTER.foot + (CLUSTER.y - CLUSTER.foot + y * CLUSTER.r) * near, CLUSTER.r * near * (0.94 + 0.05 * z) * own);
   });
-  if (withHeap) capsules(ctx, t, w);
   words(ctx, t, [{ w: 'MRSA', t: name - 0.05 }], 84, 262, { size: 190, color: '#f0e6ff' });
+  if (withHeap) capsules(ctx, t, w);
+  let kick = 0;
+  for (let n = 0; n < SHOTS; n++) kick = Math.max(kick, t < when(n, w) - AIR[0] ? 0 : 1 - lin(0, 0.12, t - when(n, w) + AIR[0]));
+  vial(ctx, t, kick, 1 - 0.75 * lin(w.first, w.last, t));
 }
-/** 2.23 → 2.24: into the glove, until its rubber is the whole picture and its nubs are balls */
+/** 2.23 → 2.24: the glove comes at us, and from its rim to its fingertips it becomes a window: in it sits the germ */
 export function intoTheGlove(ctx, u, { t, s }, next) {
   const [px, py] = palmAt(t, s);
-  const share = u ** 2.2 * 0.5 + 0.5 * s2(u);
-  const k = 1 + 15 * share ** 1.6;
-  const [x, y] = [mix(px, CLUSTER.x, share), mix(py, CLUSTER.y, share)];
+  const share = u ** 2.2 * 0.4 + 0.6 * s2(u);
+  const k = 1 + 13 * share ** 1.5;
+  const [x, y] = [mix(px, 900, share), mix(py, 540, share)];
   const old = sheet(0, (c) => twoHands(c, t, s));
   scaled(ctx, x - px * k, y - py * k, k, (c) => c.drawImage(old, 0, 0));
-  // from the middle of the palm the close view opens
-  const r = 1500 * s2(lin(0.3, 1, u)) ** 1.4;
-  if (r < 2) return;
-  const fresh = sheet(1, (c) => hardGerm(c, t, next, { grown: s2(lin(0.38, 1, u)) }));
-  form(ctx, (c) => c.arc(x, y, r + 16, 0, 7), '#e6fff2', sh(0, y - r, 0, y + r, '#1d6664', 0.5));
-  form(ctx, (c) => c.arc(x, y, r, 0, 7), '#5fae9f', (c) => c.drawImage(fresh, 0, 0));
+  const runs = s2(lin(0.12, 0.72, u));
+  if (runs <= 0) return;
+  const fresh = sheet(1, (c) => hardGerm(c, t, next, { grown: s2(lin(0.2, 0.95, u)) }));
+  if (runs >= 1 && k > 12) { ctx.drawImage(fresh, 0, 0); return; }
+  const { palm, size, way, path } = gloveAt(t, s, [x, y], k);
+  // the window ends in a bow round the hand, like the rim before it
+  const edge = mix(-0.75, 0.75, runs) * size;
+  const bow = (more) => Array.from({ length: 25 }, (_, i) => i / 12 - 1).map((v) => {
+    const [a, b] = [edge + more - 0.1 * size * (1 - v * v), v * size];
+    return [palm[0] + way[0] * a - way[1] * b, palm[1] + way[1] * a + way[0] * b];
+  });
+  const behind = [[palm[0] - way[0] * 4 * size + way[1] * 4 * size, palm[1] - way[1] * 4 * size - way[0] * 4 * size], [palm[0] - way[0] * 4 * size - way[1] * 4 * size, palm[1] - way[1] * 4 * size + way[0] * 4 * size]];
+  form(ctx, path, null, (c) => {
+    form(c, [...bow(0.03 * size), behind[1], behind[0]], '#e6fff2');
+    form(c, [...bow(0), behind[1], behind[0]], null, (q) => q.drawImage(fresh, 0, 0));
+  });
 }
 
 // ── 2.25 · forty-six billion grains ──
 const SAND = ['#b58d5e', '#f7dfae', '#7a5340'];
+const LEDGE = 470; // top of the ramp
+const [TOP, FOOT] = [960, 980]; // the hill: x of its top, y of its foot
 const yard = () => memo('2a yard', () => art('2a yard', W + 120, H + 120, (c) => {
   c.drawImage(litPlate('yard sky', W + 120, H + 120, [1150, 640], 740, [[0, '#123a4c'], [0.4, '#27686b'], [0.75, '#78b796'], [1, '#f3e8b4']], { low: 0.08, high: 0.94, seed: 155 }), 0, 0);
   c.translate(60, 60);
   form(c, box(-60, FLOOR - 24, W + 120, 300), '#5a5648', sh(0, FLOOR - 30, 0, FLOOR + 50, '#d9c48c', 0.7), sh(0, H + 60, 0, FLOOR + 60, '#2a2a3c', 0.8));
+  // the ramp the truck stands on, high above the yard
+  form(c, [[-60, LEDGE], [470, LEDGE], [470, FLOOR + 40], [-60, FLOOR + 90]], '#2c4c58', sh(520, 0, 200, 0, '#8fb49a', 0.6), sh(0, FLOOR + 90, 0, 560, '#101c34', 0.75));
+  for (let i = 1; i < 4; i++) form(c, box(-60, LEDGE + i * 108, 530, 5), '#1d3746');
+  form(c, box(-60, LEDGE - 6, 552, 30), '#6d8c84', sh(0, LEDGE - 12, 0, LEDGE + 10, '#f3e8b4', 0.8));
+  form(c, [[-60, FLOOR + 90], [470, FLOOR + 40], [640, H + 60], [-60, H + 60]], '#2a2a3c');
 }));
-/** The hill at growth g: the outline from left to right */
+/** The hill at growth g: its outline from the left foot over the top to the right foot, and back in a flat bow in front */
 const hill = (g) => {
-  const [high, half] = [90 + 520 * g, 300 + 520 * g];
-  return Array.from({ length: 49 }, (_, i) => {
+  const [high, half] = [100 + 500 * g, 300 + 540 * g];
+  const over = Array.from({ length: 49 }, (_, i) => {
     const u = i / 24 - 1;
     const slope = Math.max(0, 1 - Math.abs(u) ** 1.25) ** 1.08;
-    return [960 + u * half, FLOOR + 34 - high * slope * (1 + 0.03 * Math.sin(i * 2.1))];
+    return [TOP + u * half, FOOT - high * slope * (1 + 0.012 * Math.sin(i * 0.9) + 0.006 * Math.sin(i * 2.3))];
   });
+  const front = Array.from({ length: 23 }, (_, i) => { const u = 1 - (i + 1) / 12; return [TOP + u * half, FOOT + (20 + 26 * g) * Math.sqrt(1 - u * u) + 3 * Math.sin(i * 2.7)]; });
+  return [...over, ...front];
 };
 const grains = () => memo('2a grains', () => art('2a grains', 1800, 760, (c) => {
   const random = prng(156);
@@ -152,7 +211,13 @@ function truck(ctx, t, x, y, tip, shake) {
   halo(ctx, x - 172, y - 104, 70, AMBER.light, 0.8, { grain: 0.1 });
   for (const wx of [x - 96, x + 230, x + 346]) wheel(wx);
 }
-const TIP = [806, 690]; // where the sand leaves the truck
+/** The truck large on the ramp, its cab is out of the picture. Returns where the sand leaves it */
+function truckAbove(ctx, t, tip, shake) {
+  const [k, x] = [1.5, -290];
+  scaled(ctx, x, LEDGE, k, (c) => truck(c, t, 170, 0, tip, shake));
+  const [a, out] = [0.72 * tip, [40, -44]];
+  return [x + k * (580 + out[0] * Math.cos(a) - out[1] * Math.sin(a)), LEDGE + k * (-104 + out[0] * Math.sin(a) + out[1] * Math.cos(a))];
+}
 const sandWhen = (s) => ({ forty: s.w('forty-six'), billion: s.w('billion'), program: s.w('a program'), picked: s.w('picked'), one: s.w('one') });
 /** The grain at the tip of the line at the end of 2.25 */
 const HELD = [1010, 214];
@@ -161,41 +226,55 @@ const poured = (t, w) => {
   const pours = lin(w.forty - 0.7, w.program - 0.3, t);
   return [pours, s2(pours) * 0.5 + pours * 0.5];
 };
-const hillShape = (g) => [...hill(g), [960 + 900, FLOOR + 60], [960 - 900, FLOOR + 60]];
+/** Sand that shoots out of the truck at `from` and falls onto the top of the hill. head, tail 0..1: how far the first of it has come, and the last */
+function pouring(ctx, t, from, to, head, tail) {
+  const via = [mix(from[0], to[0], 0.62), from[1] + 0.1 * (to[1] - from[1])];
+  const at = (u) => [(1 - u) ** 2 * from[0] + 2 * u * (1 - u) * via[0] + u * u * to[0], (1 - u) ** 2 * from[1] + 2 * u * (1 - u) * via[1] + u * u * to[1]];
+  const way = Array.from({ length: 9 }, (_, i) => at(mix(tail, head, i / 8)));
+  form(ctx, limb(way, way.map((_, i) => (1 - tail) * mix(26, 50, mix(tail, head, i / 8)) + 3 * Math.sin(t * 31 + i * 2))), SAND[0], (c) => {
+    for (let n = -1; n < 3; n++) c.drawImage(grains(), 0, ((t * 1300) % 700) - 760 + n * 700);
+  }, sh(to[0] + 90, 0, to[0] - 60, 0, SAND[1], 0.7), sh(from[0] + 60, from[1] + 160, from[0] + 130, from[1] + 40, SAND[2], 0.35));
+  // loose grains beside it
+  const random = prng(163);
+  for (let i = 0; i < 60; i++) {
+    const [u, off, r] = [(t * 1.7 + random()) % 1, (random() - 0.5) * 2, 2 + 2.6 * random()];
+    if (u > head || u < tail) continue;
+    const [x, y] = at(u);
+    form(ctx, (c) => c.arc(x + off * (34 + 60 * u), y - off * 24, r, 0, 7), SAND[i % 2]);
+  }
+}
 export function sandHill(ctx, t, s, { grain = true, heap = true } = {}) {
   const w = sandWhen(s);
   form(ctx, ALL, '#123a4c');
   ctx.drawImage(yard(), -60, -60);
   const [pours, g] = poured(t, w);
-  const running = t > w.forty - 0.75 && t < w.program - 0.2;
+  const running = pours > 0 && t < w.program - 0.1;
   const tip = s2(lin(w.forty - 1.1, w.forty - 0.4, t)) * (1 - 0.3 * s2(lin(w.program - 0.3, w.program + 0.5, t)));
-  truck(ctx, t, 260, FLOOR + 30, tip, running ? 0.006 * Math.sin(t * 50) : 0);
+  const mouth = truckAbove(ctx, t, tip, running ? 0.006 * Math.sin(t * 50) : 0);
   if (heap && t < w.billion + 0.6) capsules(ctx, 1e6, { first: 0, last: 1 }); // they lie where they fell, until the sand covers them
-  const shape = hillShape(g);
+  const shape = hill(g);
+  const top = [TOP, shape[24][1]];
   const [dip, out] = [s2(lin(w.program - 0.1, w.picked - 0.28, t)), s2(lin(w.picked - 0.12, w.one - 0.02, t))];
-  if (g > 0.001) form(ctx, shape, SAND[0], (c) => { c.drawImage(grains(), 60, FLOOR + 40 - 700); }, sh(1700, 260, 1000, 640, SAND[1], 0.75), sh(200, 900, 900, 620, SAND[2], 0.8));
-  if (g > 0.001) form(ctx, box(-60, FLOOR + 32, W + 120, 30), null, (c) => sh(0, FLOOR + 30, 0, FLOOR + 62, '#5a5648', 1)(c));
-  // the stream and what jumps off it
+  // the first of the sand is in the air for a moment, the last too
+  const [head, tail] = [lin(w.forty - 0.7, w.forty - 0.4, t) ** 1.5, lin(w.program - 0.45, w.program - 0.1, t) ** 1.5];
+  if (running) pouring(ctx, t, mouth, [top[0], top[1] + 70], head, tail); // its end is lost behind the top of the hill
+  if (g > 0.001) {
+    contact(ctx, TOP + 60, FOOT + 22, 330 + 640 * g, '#1a1a2c', 0.75, 0.09);
+    form(ctx, shape, SAND[0], (c) => { c.drawImage(grains(), 60, FOOT + 60 - 760); }, sh(1700, 260, 1000, 640, SAND[1], 0.75), sh(200, 940, 900, 640, SAND[2], 0.8));
+  }
   if (running) {
-    const top = hill(g)[22];
-    const flow = (points, wide, a) => {
-      if (a <= 0.02) return;
-      form(ctx, limb(points, points.map((_, n) => wide * a * (0.7 + 0.22 * n))), SAND[0], (c) => { for (let n = -1; n < 3; n++) c.drawImage(grains(), 0, ((t * 1100) % 700) - 760 + n * 700); }, sh(points.at(-1)[0] - wide * 1.4, 0, points.at(-1)[0] + wide * 0.2, 0, SAND[1], 0.6), sh(points.at(-1)[0] + wide * 1.5, 0, points.at(-1)[0] + wide * 0.3, 0, SAND[2], 0.5));
-    };
-    // first out of the truck, and then from above, load after load
-    flow([TIP, [860, 700], [904, 752], [926, Math.max(800, top[1] + 30)]], 40, Math.min(1, 9 * (pours + 0.03)) * s2(lin(TIP[1] - 60, TIP[1] + 20, top[1])));
-    const more = lin(0.1, 0.2, pours) * (1 - lin(0.93, 1, pours));
-    if (more > 0) flow([[966, -160], [962, mix(-150, 0.4 * top[1], lin(0.1, 0.17, pours))], [958, mix(-140, top[1] + 40, lin(0.1, 0.2, pours))]], 44, more);
+    // what jumps off where it lands
     const random = prng(157);
     for (let i = 0; i < 70; i++) {
       const age = (t * 1.5 + random()) % 1;
       const way = (random() - 0.5) * 2;
-      form(ctx, (c) => c.arc(top[0] + way * 360 * age, top[1] - 90 * Math.sin(Math.PI * age * 0.9) * random() + 260 * age * age, 2 + 3 * random(), 0, 7), i % 2 ? SAND[1] : SAND[0]);
+      const [up, r] = [random(), 2 + 3 * random()];
+      if (head >= 1 && tail <= 0) form(ctx, (c) => c.arc(top[0] + way * 360 * age, top[1] - 90 * Math.sin(Math.PI * age * 0.9) * up + 260 * age * age, r, 0, 7), i % 2 ? SAND[1] : SAND[0]);
     }
   }
   // you in front of it
-  contact(ctx, 1716, FLOOR + 62, 120, '#1a1a2c', 0.8, 0.14);
-  personF(ctx, 1712, FLOOR + 62, 430, { t, look: WHO.you.look, hair: WHO.you.hair, back: 1, away: 0.5, arms: 'pocket', nod: 0.5 * s2(lin(w.forty, w.billion + 0.5, t)), l: 0.9, r: 0.2 });
+  contact(ctx, 1716, 1012, 130, '#1a1a2c', 0.8, 0.14);
+  personF(ctx, 1712, 1010, 480, { t, look: WHO.you.look, hair: WHO.you.hair, back: 1, away: 0.5, arms: 'pocket', nod: 0.5 * s2(lin(w.forty, w.billion + 0.5, t)), l: 0.9, r: 0.2 });
   words(ctx, t, [{ w: '46', t: w.forty - 0.04 }, { w: 'BILLION', t: w.billion - 0.04 }], 1408, 214 - 330 * s2(lin(w.program - 0.35, w.program + 0.05, t)), { size: 186, align: 'center', color: '#fff6dc' });
 
   // the line goes in like a needle and comes out with one grain
@@ -246,7 +325,7 @@ export function heapStays(ctx, u, { t, s }, next) {
   if (pours > 0) { // where the hill has come in already, it lies in front of the heap
     ctx.beginPath();
     ctx.rect(-60, -60, W + 120, H + 120);
-    hillShape(g).forEach(([px, py], i) => (i ? ctx.lineTo(px + x + W + 40, py) : ctx.moveTo(px + x + W + 40, py)));
+    hill(g).forEach(([px, py], i) => (i ? ctx.lineTo(px + x + W + 40, py) : ctx.moveTo(px + x + W + 40, py)));
     ctx.closePath();
     ctx.clip('evenodd');
   }
@@ -254,13 +333,20 @@ export function heapStays(ctx, u, { t, s }, next) {
   ctx.restore();
 }
 // ── 2.26 and 2.27 · the mouse ──
-const FIELD = { x: 1010, y: 214, step: 84, r: 35 };
-const HIT = [4, 5];
-const LEFT = [6, 7];
-const place = (i, j) => [FIELD.x + i * FIELD.step, FIELD.y + j * FIELD.step * 0.84];
+/** The germs lie on the floor in front of the mouse, ten times ten, the front row close to us. see([X, Y, Z]) as in eye(), 1 = from ball to ball */
+const FIELD = eye({ at: [0, 0, 0], px: [930, 760], k: 84, up: 19, far: 16 });
+const HIT = [5, 6];
+const LEFT = [7, 7];
+const BALL = 0.42; // radius of one of them
+/** Middle of ball i, j on the screen and its radius: [x, y, r] */
+const place = (i, j) => { const [x, y, k] = FIELD.see([i - 4.5, BALL, j - 4.5]); return [x, y, BALL * k]; };
+const BENCH = 560; // where the floor begins
 const night = () => memo('2a mouse night', () => art('2a mouse night', W + 120, H + 120, (c) => {
-  c.drawImage(litPlate('mouse night', W + 120, H + 120, [560, 560], 700, [[0, '#0f1f44'], [0.4, '#28487a'], [0.75, '#7a8fb4'], [1, '#f3d8b4']], { low: 0.1, high: 0.9, seed: 159 }), 0, 0);
+  c.drawImage(litPlate('mouse night', W + 120, BENCH + 80, [1080, 330], 760, [[0, '#0f1f44'], [0.4, '#28487a'], [0.75, '#7a8fb4'], [1, '#f3d8b4']], { low: 0.1, high: 0.9, seed: 159 }), 0, 0);
+  c.drawImage(litPlate('mouse floor', W + 120, H + 60 - BENCH, [1020, 90], 900, [[0, '#0c1a3c'], [0.4, '#26406e'], [0.75, '#7f86a8'], [1, '#ecc9a4']], { flat: 0.62, low: 0.08, high: 0.95, power: 1.2, seed: 164 }), 0, BENCH + 60);
+  form(c, box(0, BENCH + 54, W + 120, 8), '#1b2f58', sh(400, 0, 1000, 0, '#f0d2b4', 0.7));
 }));
+const shadowArt = () => memo('2a ball shadow', () => art('2a ball shadow', 240, 90, (c) => contact(c, 120, 45, 110, '#0a1430', 0.85, 0.36)));
 /** A mouse asleep on cotton wool, a tiny bandage round its back. (x, y) = the middle of the cotton's foot, k = size */
 function mouse(ctx, t, x, y, k) {
   scaled(ctx, x, y, k, (c) => {
@@ -292,32 +378,35 @@ export function asleep(ctx, t, s, { grain = true } = {}) {
   const near = 1 + 0.04 * lin(s.a, w.person, t);
   scaled(ctx, 960 * (1 - near), 540 * (1 - near), near, (c) => {
     c.drawImage(night(), -60, -60);
-    lampGlow(c);
-    form(c, box(-60, 866, W + 120, 280), '#33497a', sh(0, 860, 0, 940, '#f0d2b4', 0.55), sh(0, H + 40, 0, 900, '#0f1f44', 0.7));
-    mouse(c, t, 470, 900, 1.06);
-    // ten times ten
-    const [hx, hy] = place(...HIT);
+    halo(c, 1080, 270, 560, AMBER.light, 0.34, { grain: 0.2 });
+    mouse(c, t, 1200, 650, 1.36);
+    // ten times ten, the rear row first
     for (let j = 0; j < 10; j++) for (let i = 0; i < 10; i++) {
-      const [x, y] = place(i, j);
       const comes = xo(lin(w.infected - 0.62 + 0.026 * (i + j), w.infected - 0.3 + 0.026 * (i + j), t));
       if (comes <= 0) continue;
+      const [x, y, full] = place(i, j);
       const one = i === LEFT[0] && j === LEFT[1];
-      const far = Math.hypot(x - hx, (y - hy) * 1.2);
-      const dies = one ? 0 : s2(lin(lands + 0.1 + far / 820, lands + 0.34 + far / 820, t));
-      const wave = 10 * Math.sin(Math.PI * lin(lands + far / 820, lands + 0.36 + far / 820, t));
+      const far = Math.hypot(i - HIT[0], j - HIT[1]) / 9;
+      const dies = one ? 0 : s2(lin(lands + 0.08 + far, lands + 0.32 + far, t));
+      const hop = 0.8 * full * Math.sin(Math.PI * lin(lands + far, lands + 0.34 + far, t)); // the wave runs through under it
       const gone = 1 - bowl;
-      const r = FIELD.r * comes;
-      if (dies > 0 && gone > 0.02) marble(c, x, y + 4, r * 0.86 * s2(dies) * gone, true);
-      if (dies < 1 && !(one && bowl > 0)) marble(c, x, y - wave, r * (1 - 0.94 * dies) * (one ? 1 : gone));
+      const r = full * comes;
+      const alive = one ? (bowl > 0 ? 0 : 1) : (1 - dies) * gone;
+      if (dies > 0 && gone > 0.02) c.drawImage(marbleArt(true), x - r * 0.9 * dies * gone, y + r - r * 0.3 * dies * gone, r * 1.8 * dies * gone, r * 0.6 * dies * gone); // a dull spot stays
+      if (alive > 0.03) {
+        c.drawImage(shadowArt(), x - r * 1.5 * alive, y + r - r * 0.56 * alive, r * 3 * alive, r * 1.12 * alive);
+        marble(c, x, y + r * (1 - alive) - hop, r * alive);
+      }
     }
-    // the grain has fallen in between them
-    if (grain && t > lands - 0.02 && bowl <= 0) goldGrain(c, hx + 40, hy + 34 - 24 * Math.abs(ring(t - lands, 2.4, 6)), 24, t);
     words(c, t, [{ w: '100×', t: w.hundred - 0.04 }], 84, 262 - 420 * bowl, { size: 210, color: '#fff3cf' });
     words(c, t, [{ w: 'FEWER', t: w.fewer - 0.04 }], 92, 400 - 420 * bowl, { size: 120, color: '#fff3cf' });
+    // the grain has fallen in between them
+    if (grain && t > lands - 0.02 && bowl <= 0) goldGrain(c, GRAIN[0], GRAIN[1] - 30 * Math.abs(ring(t - lands, 2.4, 6)), GRAIN[2], t);
   });
   if (bowl > 0) dish(ctx, t, bowl, w);
 }
-const lampGlow = (c) => halo(c, 420, 300, 540, AMBER.light, 0.34, { grain: 0.2 });
+/** Where the grain lies between the germs: [x, y, r] */
+const GRAIN = (() => { const [x, y, k] = FIELD.see([HIT[0] - 4, BALL, HIT[1] - 4]); return [x, y, 0.36 * k]; })();
 /** The dish comes from below and catches the last ball and the grain */
 export const RIM = { x: 1160, y: 500, rx: 620, ry: 120 };
 function dish(ctx, t, bowl, w) {
@@ -329,11 +418,12 @@ function dish(ctx, t, bowl, w) {
   form(ctx, (c) => c.ellipse(x, y, rx, ry, 0, 0, 7), '#eef0ee', sh(x - rx, 0, x + rx, 0, '#ffffff', 0.8));
   form(ctx, (c) => c.ellipse(x, y + 8, rx - 26, ry - 16, 0, 0, 7), '#8fa0c0', sh(x + rx, y, x - rx * 0.2, y, '#f4f6f4', 0.8), sh(x, y - ry, x, y, '#4a5a88', 0.75));
   // both in the dish, from where they were
-  const [bx, by] = place(...LEFT);
-  const [gx, gy] = place(...HIT);
+  const near = ([px, py]) => [960 + (px - 960) * 1.04, 540 + (py - 540) * 1.04]; // the picture behind has come this much closer
+  const last = place(...LEFT);
+  const [[bx, by], [gx, gy]] = [near(last), near(GRAIN)];
   const bob = 5 * osc(t, 1, 1);
-  marble(ctx, mix(bx, x + 150, bowl), mix(by, y - 2, bowl) - 120 * Math.sin(Math.PI * bowl) + bob * 0.4, mix(FIELD.r, 62, bowl));
-  goldGrain(ctx, mix(gx + 40, x - 130, bowl), mix(gy + 34, y + 26, bowl) - 160 * Math.sin(Math.PI * bowl), mix(24, 36, bowl), t);
+  marble(ctx, mix(bx, x + 150, bowl), mix(by, y - 2, bowl) - 320 * Math.sin(Math.PI * bowl) + bob * 0.4, mix(last[2] * 1.04, 62, bowl));
+  goldGrain(ctx, mix(gx, x - 130, bowl), mix(gy, y + 26, bowl) - 360 * Math.sin(Math.PI * bowl), mix(GRAIN[2] * 1.04, 36, bowl), t);
   form(ctx, wall, null, (c) => {
     words(c, t, [{ w: 'TESTED', t: w.person - 0.02 }, { w: 'IN', t: w.person + 0.1 }, { w: 'MICE.', t: w.person + 0.2 }], x, y + 250, { size: 118, align: 'center', color: '#1f2c58' });
     words(c, t, [{ w: 'NOT', t: w.yet - 0.5 }, { w: 'IN', t: w.yet - 0.4 }, { w: 'PEOPLE.', t: w.yet - 0.3 }], x, y + 372, { size: 118, align: 'center', color: '#1f2c58' });
@@ -351,10 +441,11 @@ export function grainFalls(ctx, u, { t, s }, next) {
 }
 /** Until it lands it hangs in the air in front of the picture, slower and slower */
 function fallingGrain(ctx, t, next, share) {
-  const lands = mouseWhen(next).left - 0.42;
-  const [hx, hy] = place(...HIT);
+  const w = mouseWhen(next);
+  const lands = w.left - 0.42;
+  const near = 1 + 0.04 * lin(next.a, w.person, lands); // so close the picture has come when it lands
   const v = lin(next.a - 0.1, lands, t);
-  goldGrain(ctx, mix(HELD[0], hx + 40, s2(v)), mix(mix(HELD[1] + 18, 150, share), hy + 34, v ** 3), mix(30, 24, s2(v)), t);
+  goldGrain(ctx, mix(HELD[0], 960 + (GRAIN[0] - 960) * near, s2(v)), mix(mix(HELD[1] + 18, 150, share), 540 + (GRAIN[1] - 540) * near, v ** 3), mix(30, GRAIN[2] * near, s2(v)), t);
 }
 export function mouseNight(ctx, t, s) {
   asleep(ctx, t, s);
