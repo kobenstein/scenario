@@ -2,16 +2,17 @@
 // One of them settles in yours. Then your ring bends open and is runway 27, the other nine fly ahead and land in it, one after the other, while you sleep. They come to rest round your bed.
 // Metres, for a camera of eye.mjs: x to the right, y up, z away from us, the origin on the ground under your bed. Your ring has a radius of 25 m there, exactly as far as the lamps of the runway stand from its middle.
 import {
-  art, circlePts, clamp, form, glide, H, halo, lin, memo, mix, mixHex, orb, P, plate, prng, rgba, s2, scaled, sh, trace, W,
+  art, canvas, circlePts, clamp, form, glide, H, halo, limb, lin, memo, mix, mixHex, orb, P, plate, prng, rgba, s2, scaled, sh, trace, W,
 } from '../../../../bausatz/index.mjs';
 import { bedAbove, POOL, rimOfLight } from './bed.mjs';
-import { eye, place } from './eye.mjs';
+import { eye, outline, place, together } from './eye.mjs';
 import { smooth } from './passage.mjs';
 import { plane } from './plane.mjs';
 import { circling } from './ring.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
 import { BED, roomFrom, roomLying } from './s6_room.mjs';
-import { sleeperOnRunway } from './s6_sleeper.mjs';
+import { sunDisc } from './s6_school.mjs';
+import { rugOnRunway, sleeperOnRunway } from './s6_sleeper.mjs';
 import { evenGrain, inSteps, layDown, page } from './s6_teile.mjs';
 
 const TURN = 2 * Math.PI;
@@ -53,11 +54,32 @@ function strip(see, x0, x1, z0, z1) {
 /** How flat a circle on the ground looks from here: 1 = from above */
 const flatAt = (see, z) => see.at[1] / Math.hypot(see.at[1], z - see.at[2]);
 
+// ── the last morning ──
+const SUN = { r: 168, hidden: 36, up: 158 }; // px: its radius, where its upper edge waits behind the hills (above the horizon), how much higher it has come in the last picture. So it stands free between the two cards of the end screen
+/**
+ * The sun comes up where the runway ends, straight behind the ninth, which flies in front of it.
+ * x, y, r = its disc on the screen · out 0..1 = how far it has come · light 0..1 = its light on everything that stands high · field 0..1 = its light on the grass · low = how steeply it shines down, for the shadows
+ */
+function morningOf(t, p, see) {
+  const out = glide(t, [[p.touch[8] - 7.4, 0], [p.touch[8] - 2.4, 0.56], [p.end + 0.6, 1]]);
+  const y = see.horizon - SUN.hidden - SUN.up * out + SUN.r;
+  return { x: W / 2, y, r: SUN.r, out, light: s2(lin(0.04, 0.62, out)), field: s2(lin(0.12, 0.95, out)), low: mix(0.03, 0.064, out) };
+}
+/** Its light comes down the runway to you. It begins as the ninth comes down, passes one pair of lamps after the other, and in the end the 27 lies in it. The second at which it reaches the place of lamp n (n also between two lamps, below 0 = in front of the last pair) */
+const RUN = { from: 11.6, to: -1.7, quick: 2.3, brakes: 1.15 };
+const reaches = (n, p) => { const u = (RUN.from - n) / (RUN.from - RUN.to); return p.touch[8] - 0.72 + RUN.quick * u + RUN.brakes * u * u; };
+/** The other way round: how far it has come at time t, counted in lamps */
+function reached(t, p) {
+  const since = t - p.touch[8] + 0.72;
+  const u = since <= 0 ? since / RUN.quick : (Math.sqrt(RUN.quick ** 2 + 4 * RUN.brakes * since) - RUN.quick) / (2 * RUN.brakes);
+  return RUN.from - (RUN.from - RUN.to) * Math.min(1.6, u);
+}
+
 // ── the sky ──
 const [SKY, BESIDE] = [1100, 60]; // height of the sheet above the horizon, how far it reaches beyond the frame
 const skySheet = (dawn) => art(`the last sky ${dawn}`, W + 2 * BESIDE, SKY, (c) => {
   const stops = dawn
-    ? [[0, '#0a1140'], [0.3, '#17237c'], [0.52, '#3a3a9e'], [0.7, '#7a519e'], [0.83, '#cc7690'], [0.93, '#ff9f78'], [1, '#ffd694']]
+    ? [[0, '#0c1448'], [0.26, '#1b2a88'], [0.46, '#4040a6'], [0.64, '#8055a2'], [0.78, '#cf7590'], [0.89, '#ff9c74'], [1, '#ffd08c']]
     : [[0, '#070b30'], [0.34, '#0e1654'], [0.6, '#1d2378'], [0.8, '#3a3290'], [0.92, '#65458f'], [1, '#93588e']];
   c.drawImage(plate(W + 2 * BESIDE, SKY, (x, y) => (y / SKY) ** 1.5 * (1 - 0.12 * ((x - W / 2 - BESIDE) / (W / 2)) ** 2), stops, { grain: 0.15, seed: dawn ? 381 : 380 }), 0, 0);
   const random = prng(3801);
@@ -92,6 +114,15 @@ function sky(ctx, see, dawn) {
     ctx.restore();
   }
   halo(ctx, W / 2, see.horizon + 4, 900, '#ff9a68', 0.22 + 0.4 * dawn, { flat: 0.2, grain: 0.3 });
+}
+/** The sun of the school, once more. The hills are drawn over it afterwards */
+function sunrise(ctx, sun) {
+  if (sun.out > 0) sunDisc(ctx, [sun.x, sun.y, sun.r], { glow: s2(lin(0, 0.4, sun.out)) });
+}
+/** Its light runs over the edge of the hills and stands in the air above the field */
+function overTheHills(ctx, see, sun) {
+  halo(ctx, sun.x, see.horizon - 40, 760, '#ff9a58', 0.62 * sun.light, { flat: 0.13, grain: 0.5 });
+  halo(ctx, sun.x, see.horizon - 34, 330, '#ffd99a', 0.66 * sun.light, { flat: 0.14, grain: 0.3 });
 }
 
 // ── the ground ──
@@ -130,6 +161,14 @@ const DIGITS = [
   [[1.5, 0], [3.3, 0], [6, 7.4], [6, 9], [0, 9], [0, 7.4], [4.3, 7.4]],
 ];
 const PAINT = { near: -38, far: -20.5, wide: 10.6, gap: 4.2 }; // where the number lies, in front of your bed
+/** The corners of digit i of the number as the camera sees them, or null when it lies behind the lens */
+function digitOf(see, i) {
+  const { wide, gap, near, far } = PAINT;
+  const x0 = i ? gap / 2 : -gap / 2 - wide;
+  const corners = DIGITS[i].map(([gx, gy]) => see([x0 + (gx / 6) * wide, 0, mix(near, far, gy / 9)]));
+  return corners.every((point) => point[3] > 3) ? corners : null;
+}
+const LONG = 1700; // m: the runway goes on to the foot of the hills
 /** far = how far away the asphalt has come, in metres. number 0..1 = the paint on it */
 function asphalt(ctx, see, far, { a = 1, number = 1 } = {}) {
   const [near, half] = [-70, 29];
@@ -139,20 +178,18 @@ function asphalt(ctx, see, far, { a = 1, number = 1 } = {}) {
   ctx.globalAlpha *= a;
   const [top, wide] = [Math.max(-60, see.horizon), over(see)];
   const deep = [sh(0, top, 0, top + 120, '#7a558c', 0.7 * wide), sh(0, H + 120, 0, top + 260, '#0a0d3c', 0.8 * wide)];
-  lay(-half, half, near, 900, '#262d86', ...deep);
-  lay(-half + 1.2, half - 1.2, near, 900, '#1a1f66', ...deep);
+  lay(-half, half, near, LONG, '#262d86', ...deep);
+  lay(-half + 1.2, half - 1.2, near, LONG, '#1a1f66', ...deep);
   for (const [x, w, strength] of [[-6.4, 1.1, 0.3], [-4.6, 0.5, 0.2], [5, 1, 0.3], [6.9, 0.6, 0.22]]) lay(x - w, x + w, 13, 640, rgba('#0a0c38', strength * wide)); // where thousands of wheels have touched it
   for (const side of [-1, 1]) lay(side * 21.6 - 0.32, side * 21.6 + 0.32, near, 900, rgba('#b9bdf0', 0.8));
-  for (let z = 30; z < far; z += 34) lay(-0.62, 0.62, z, z + 19, rgba('#dcdcf6', 0.85));
+  for (let z = 30; z < Math.min(far, 900); z += 34) lay(-0.62, 0.62, z, z + 19, rgba('#dcdcf6', 0.85));
   if (number > 0) {
-    const { wide: digitWide, gap } = PAINT;
     ctx.globalAlpha *= number;
-    for (const [i, digit] of DIGITS.entries()) {
-      const x0 = i ? gap / 2 : -gap / 2 - digitWide;
-      const corners = digit.map(([gx, gy]) => see([x0 + (gx / 6) * digitWide, 0, mix(PAINT.near, PAINT.far, gy / 9)]));
-      if (!corners.every((point) => point[3] > 3)) continue;
+    for (const i of DIGITS.keys()) {
+      const corners = digitOf(see, i);
+      if (!corners) continue;
       const [low, high] = [Math.max(...corners.map(([, y]) => y)), Math.min(...corners.map(([, y]) => y))];
-      const outer = see([(i ? 1 : -1) * (gap / 2 + digitWide), 0, PAINT.near])[0];
+      const outer = see([(i ? 1 : -1) * (PAINT.gap / 2 + PAINT.wide), 0, PAINT.near])[0];
       const tall = low - high; // 106 px when the camera has arrived, 90 in the last second
       evenGrain(Math.max(150, tall), tall, () => form(ctx, corners, '#efe3cc', sh(0, high - 0.1 * tall, 0, high + 0.75 * tall, '#9a93c8', 0.6), sh(outer, 0, mix(outer, W / 2, 0.75), 0, '#ffd592', 0.75)));
     }
@@ -162,7 +199,8 @@ function asphalt(ctx, see, far, { a = 1, number = 1 } = {}) {
 
 // ── your ring, which becomes the lamps ──
 const PAIRS = 12;
-const AWAY = Array.from({ length: PAIRS }, (_, n) => -100 + 78 * (900 / 78) ** (n / (PAIRS - 1))); // so that all twelve pairs can be counted from behind the bed
+const awayAt = (n) => -100 + 78 * (900 / 78) ** (n / (PAIRS - 1)); // so that all twelve pairs can be counted from behind the bed
+const AWAY = Array.from({ length: PAIRS }, (_, n) => awayAt(n));
 /** Where the lamp n of one side stands (n also between two lamps): share 0 = on the ring, 1 = in its row. The ring bends open like a clasp, and only then its two halves grow long */
 function lampAt(n, side, share) {
   const along = ((n + 0.5) / PAIRS - 0.5) * Math.PI * R; // metres along the ring, from the point where it lies farthest to the side
@@ -176,8 +214,8 @@ function lampAt(n, side, share) {
 /** How far lamp n has come: the ring opens at its far end first */
 const openAt = (n, t, p) => smooth(p.every - 0.12 + 0.028 * (PAIRS - n), p.every + 0.85 + 0.028 * (PAIRS - n), t);
 
-/** When the ninth has landed the runway goes to sleep as well: its lamps go out pair by pair, from the far end to your bed. The pair right beside you stays, like the light in the hall. 1 = it burns, 0 = it is out */
-const burnsAt = (n, t, p) => (n === 0 ? 1 : 1 - s2(lin(0, 0.36, t - p.touch[8] - 0.45 - 0.2 * (PAIRS - 1 - n))));
+/** Where the light of the morning has come to them, nobody needs the lamps of the runway any more: they go out pair by pair, from the far end to your bed. The pair right beside you burns longest, like the light in the hall. 1 = it burns, 0 = it is out */
+const burnsAt = (n, t, p) => 1 - s2(lin(0, 0.36, t - reaches(n, p) - 0.05));
 /** One lamp of the runway: a dome of glass on a short foot, its light lies round it on the ground. there 0..1 = how much of it can be seen, burns 0..1 = its light */
 function lampOn(ctx, see, [x, z], there, size = 1, burns = 1) {
   const [bx, by, px, deep] = see([x, 0, z]);
@@ -338,7 +376,50 @@ function fromAbove(ctx, t, p) {
 
 // ── the nine, how they come down ──
 const DOWN = { z: 330, slope: 0.26, speed: 75, size: 1.26 }; // where they set down, how steep they come, metres in a second
-const FLOOR = 4.3; // height of the middle of the cabin when they stand
+const FLOOR = 7.4; // height of the middle of the cabin when they stand: so there is air under their engines
+/** Their wheels, in metres of the plane: [ahead, up where the leg begins, right]. WHEEL = radius, half its width, how far the two of one leg stand from its middle */
+const LEGS = [[-1.6, -1.9, 2.9], [-1.6, -1.9, -2.9], [14, -2.3, 0]];
+const WHEEL = { r: 0.7, wide: 0.24, apart: 0.46 };
+const GROUND = -FLOOR / DOWN.size; // how far below the middle of the cabin the ground lies, in metres of the plane
+/** The legs with their wheels. They are drawn before the plane, whose belly hides where they begin */
+function wheels(ctx, see, where) {
+  const k = see(where.put([0, GROUND, 0]))[2] * DOWN.size;
+  const there = lin(1.1, 2.4, WHEEL.r * k);
+  if (there <= 0) return;
+  const to = (point) => see(where.put(point));
+  ctx.save();
+  ctx.globalAlpha *= there;
+  for (const [ahead, up, right] of LEGS) {
+    const axle = GROUND + WHEEL.r;
+    const [a, b] = [to([ahead, up, right]), to([ahead, axle, right])];
+    form(ctx, limb([a, [mix(a[0], b[0], 0.5), mix(a[1], b[1], 0.5)], b], [0.24 * k, 0.17 * k, 0.15 * k], 8), '#6f74cc', sh(a[0], a[1], b[0], b[1], '#232a7c', 0.8));
+    for (const side of [-1, 1]) {
+      const round = (across) => Array.from({ length: 14 }, (_, i) => to([ahead + WHEEL.r * Math.cos((TURN * i) / 14), axle + WHEEL.r * Math.sin((TURN * i) / 14), right + side * WHEEL.apart + across]));
+      const [x, y] = to([ahead, axle, right + side * WHEEL.apart]);
+      form(ctx, outline([...round(-WHEEL.wide), ...round(WHEEL.wide)]), '#17123f', sh(x, y - 1.05 * WHEEL.r * k, x, y + 0.1 * WHEEL.r * k, '#7f82d6', 0.75));
+    }
+  }
+  ctx.restore();
+}
+/**
+ * Everything of a plane that stands between the sun and the grass, as outlines on the ground. The light comes low along the runway, so all of it falls long and straight towards us.
+ * low = how steeply the light comes down, whole = false: only the cabin and the legs
+ */
+function thrownBy(see, where, low, whole = true) {
+  const floor = nearest(see) + 2;
+  const cast = (points) => outline(points.map((point) => { const [x, y, z] = where.put(point); return see([x, 0, Math.max(floor, z - Math.max(0, y) / low)]); }));
+  const round = ([ahead, radius, up], right = 0) => Array.from({ length: 10 }, (_, i) => [ahead, up + radius * Math.sin((TURN * i) / 10), right + radius * Math.cos((TURN * i) / 10)]);
+  const tube = [[20, 0.2, -0.6], [18.4, 1.9, -0.4], [13.2, 3, 0], [-11, 3, 0], [-16.5, 1.7, 0.9], [-21, 0.3, 2.2]].map((ring) => round(ring));
+  const pieces = tube.slice(1).map((ring, i) => cast([...tube[i], ...ring]));
+  for (const side of whole ? [-1, 1] : []) {
+    pieces.push(cast([[6.6, -1.1, 2.3 * side], [6.6, -1.9, 2.3 * side], [-4.4, 0, 19.6 * side], [-6.6, -0.2, 19.6 * side], [-4.4, -1.9, 2.3 * side], [-4.4, -1.3, 2.3 * side]]));
+    pieces.push(cast([[-15.6, 2.1, 1.7 * side], [-19.7, 2.4, 7.4 * side], [-21, 2.2, 7.4 * side], [-19.8, 1.7, 0.8 * side]]));
+    pieces.push(cast([...round([9.2, 1.4, -3.3], 6.9 * side), ...round([6.4, 1.66, -3.3], 6.9 * side), ...round([2.9, 0.8, -3.3], 6.9 * side)]));
+  }
+  if (whole) pieces.push(cast([[-13.4, 3, 0.12], [-13.4, 3, -0.12], [-18.8, 9.4, 0.12], [-18.8, 9.4, -0.12], [-21.4, 9.4, 0.12], [-21.4, 9.4, -0.12], [-19.6, 2.4, 0.12], [-19.6, 2.4, -0.12]]));
+  for (const [ahead, up, right] of LEGS) pieces.push(cast([-0.62, 0.62].flatMap((aside) => [[ahead, GROUND, right + aside], [ahead, GROUND + 2 * WHEEL.r, right + aside], [ahead, up, right + 0.4 * aside]])));
+  return pieces;
+}
 /** Where they come to rest: four on each side of your bed, the ninth stays on the middle line. The wings of the first two end well before the edge of the picture, their other ends are behind your bed */
 const SPOTS = [[-54, 28], [54, 28], [-62, 70], [62, 70], [-64, 132], [64, 132], [-64, 230], [64, 230], [0, 232]];
 const LOOKS_AT = [0, -56];
@@ -425,28 +506,95 @@ function otherOrder(ctx, see, pose, options) {
   const share = smooth(-soft, soft, beyond);
   layDown(ctx, sheet, beyond < 0 ? share : 1 - share);
 }
+/** Where a plane is, for plane() and for its shadow */
+const poseOf = ({ at, heading, climb, bank }) => ({ at, heading, climb, bank, size: DOWN.size });
 function drawPlane(ctx, see, i, t, p, flight) {
-  const pose = { at: flight.at, heading: flight.heading, climb: flight.climb, bank: flight.bank, size: DOWN.size };
+  const pose = poseOf(flight);
   const where = place(pose);
   const options = { t: clockOf(i, t, p), lit: (0.35 + 0.65 * s2(lin(0, 0.7, flight.since))) * (1 - 0.7 * flight.stands) * sideOf(see, flight), fin: FINS[i % 3] };
   ctx.save();
   ctx.imageSmoothingQuality = 'medium';
+  wheels(ctx, see, where);
   plane(ctx, see, where, options);
   otherOrder(ctx, see, pose, options);
   ctx.restore();
   return where;
 }
-/** Plane i once it sleeps: a picture of it as the camera saw it in that moment. Afterwards only the camera still drifts */
+/** The part of the picture that a plane takes up: [left, upper, right, lower edge] */
+function boundsOf(see, where, more) {
+  const seen = [[20, 0, 0], [-22, 10, 0], [-22, -3, 0], [-5, 3, 21], [-5, 3, -21], [9.5, GROUND, 7], [9.5, GROUND, -7], [0, 4, 0]].map((point) => see(where.put(point)));
+  const [xs, ys] = [0, 1].map((axis) => seen.map((point) => point[axis]));
+  return [Math.floor(Math.min(...xs) - more), Math.floor(Math.min(...ys) - more), Math.ceil(Math.max(...xs) + more), Math.ceil(Math.max(...ys) + more)];
+}
+
+// ── things before the sun ──
+const ROOMS = [[230, 140], [440, 250], [780, 420], [1240, 700]]; // the sizes of the pages, in units of the picture: the smaller, the quicker
+/** A small page for a thing that takes up only the part `box` of the picture, wiped and ready. key = one per use in a frame, because the canvas looks at a page only when it is done itself. at, size = where it lies on the canvas, in pixels */
+function patch(ctx, key, [x0, y0, x1, y1], draw) {
+  const m = ctx.getTransform();
+  const at = [Math.floor(m.a * x0 + m.e), Math.floor(m.d * y0 + m.f)];
+  const room = (ROOMS.find(([w, h]) => x1 - x0 <= w && y1 - y0 <= h) ?? ROOMS.at(-1)).map((length) => Math.ceil(length * m.a) + 2);
+  const size = [m.a * (x1 - x0), m.d * (y1 - y0)].map((length, axis) => Math.min(room[axis], Math.ceil(length) + 1));
+  const [sheet, c] = memo(`patch of the last morning ${key} ${room}`, () => canvas(...room));
+  c.reset();
+  c.setTransform(m.a, 0, 0, m.d, m.e - at[0], m.f - at[1]);
+  draw(c);
+  return { key, sheet, c, at, size };
+}
+/** Lays a patch() down pixel by pixel */
+function putDown(ctx, { sheet, at, size }, a = 1) {
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha *= a;
+  ctx.drawImage(sheet, 0, 0, ...size, ...at, ...size);
+  ctx.restore();
+}
+/**
+ * What stands between us and the sun: the side it shows us lies in its own shadow, and only the edge that looks at the sun shines. thing = the patch() on which it is painted, box = the part of the picture it takes up,
+ * wide = width of the bright edge in px · light 0..1 = how much of the sun reaches it · dark 0..1 = how deep its shadow side is
+ */
+function againstTheSun(ctx, sun, thing, box, { wide, light, dark = 0.4, colour = '#2b1a5c' }) {
+  if (light <= 0) return;
+  const { sheet, c: page, size } = thing;
+  const scale = ctx.getTransform().a;
+  const [dx, dy] = [(box[0] + box[2]) / 2 - sun.x, (box[1] + box[3]) / 2 - sun.y];
+  const long = Math.hypot(dx, dy) || 1;
+  const edges = [['warm edge', '#ff9a5a', 3.6 * wide, 0.42], ['bright edge', '#ffe9b4', wide, 0.96]].map(([name, fill, away, strength]) => [strength, patch(ctx, `${name} of ${thing.key}`, box, (c) => {
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.drawImage(sheet, 0, 0);
+    c.globalCompositeOperation = 'source-in';
+    c.fillStyle = fill;
+    c.fillRect(0, 0, ...size);
+    c.globalCompositeOperation = 'destination-out';
+    c.drawImage(sheet, (dx / long) * away * scale, (dy / long) * away * scale);
+  }).sheet]);
+  page.save();
+  page.setTransform(1, 0, 0, 1, 0, 0);
+  page.globalCompositeOperation = 'source-atop';
+  page.globalAlpha = dark * light;
+  page.fillStyle = colour;
+  page.fillRect(0, 0, ...size);
+  for (const [strength, edge] of edges) { page.globalAlpha = strength * light; page.drawImage(edge, 0, 0); }
+  page.restore();
+}
+/** How wide the bright edge of a plane is, k = px per metre */
+const edgeOf = (k) => clamp(0.3 * k, 1, 3.2);
+/** Plane i once it sleeps: a picture of it as the camera saw it in that moment, and one more in the light of the morning. Afterwards only the camera still drifts */
 const sleepingPlane = (i, p) => memo(`plane ${i} asleep`, () => {
   const t = asleepAt(i, p);
   const see = camera(t, p);
   const flight = flightOf(i, t, p);
-  const where = place({ at: flight.at, heading: flight.heading, size: DOWN.size });
-  const seen = [[20, 0, 0], [-22, 10, 0], [-22, -3, 0], [-5, 3, 21], [-5, 3, -21], [9.5, -5.4, 7], [9.5, -5.4, -7], [0, 4, 0]].map((point) => see(where.put(point)));
-  const [x0, y0] = [0, 1].map((axis) => Math.floor(Math.min(...seen.map((point) => point[axis])) - 40));
-  const [x1, y1] = [0, 1].map((axis) => Math.ceil(Math.max(...seen.map((point) => point[axis])) + 40));
+  const box = boundsOf(see, place(poseOf(flight)), 40);
+  const [x0, y0, x1, y1] = box;
+  const from = see(flight.at);
   const sheet = art(`sheet of plane ${i} asleep`, x1 - x0, y1 - y0, (c) => { c.translate(-x0, -y0); drawPlane(c, see, i, t, p, flight); }, 1);
-  return { sheet, x0, y0, from: see(flight.at) };
+  const lit = art(`sheet of plane ${i} in the morning`, x1 - x0, y1 - y0, (c) => {
+    c.translate(-x0, -y0);
+    const thing = patch(c, `plane ${i} asleep`, box, (q) => q.drawImage(sheet, x0, y0));
+    againstTheSun(c, morningOf(t, p, see), thing, box, { wide: edgeOf(from[2]), light: 1 });
+    putDown(c, thing);
+  }, 1);
+  return { sheet, lit, x0, y0, from };
 });
 /** A light that comes towards us. warm 0..1 = it has landed, so it has our colour */
 function beam(ctx, x, y, r, a, warm) {
@@ -456,7 +604,7 @@ function beam(ctx, x, y, r, a, warm) {
   form(ctx, circlePts(x, y, r * Math.min(1, 1.5 * a), 16), '#ffffff');
 }
 /** One of the nine. there 0..1 = how much of it can be seen, before that it is one of their rings */
-function oneOfNine(ctx, see, i, t, p, there = 1) {
+function oneOfNine(ctx, see, i, t, p, sun, there = 1) {
   const flight = flightOf(i, t, p);
   const { at, since, stands } = flight;
   const [x, y, k, deep] = see(at);
@@ -465,19 +613,22 @@ function oneOfNine(ctx, see, i, t, p, there = 1) {
   if (since > -0.6) {
     const [gx, gy] = see([at[0], 0, at[2]]);
     const flat = Math.max(0.1, flatAt(see, at[2]));
-    halo(ctx, gx, gy, 27 * k, '#05071f', 0.6 * lin(-0.6, 0, since), { flat, op: 'source-over', grain: 0.2 });
+    halo(ctx, gx, gy, 25 * k, '#05071f', 0.5 * lin(-0.6, 0, since), { flat, op: 'source-over', grain: 0.2 });
     halo(ctx, gx, gy, 34 * k, '#ffa95a', 0.3 * warm * (1 - 0.35 * stands), { flat, grain: 0.5 });
   }
   if (t >= asleepAt(i, p)) {
-    const { sheet, x0, y0, from } = sleepingPlane(i, p);
+    const { sheet, lit, x0, y0, from } = sleepingPlane(i, p);
     const grown = k / from[2];
-    ctx.drawImage(sheet, x + (x0 - from[0]) * grown, y + (y0 - from[1]) * grown, sheet.width * grown, sheet.height * grown);
+    const lay = (picture, a) => { ctx.save(); ctx.globalAlpha *= a; ctx.drawImage(picture, x + (x0 - from[0]) * grown, y + (y0 - from[1]) * grown, picture.width * grown, picture.height * grown); ctx.restore(); };
+    if (sun.light < 1) lay(sheet, 1);
+    if (sun.light > 0) lay(lit, sun.light);
     return;
   }
-  ctx.save();
-  ctx.globalAlpha *= there;
-  const where = drawPlane(ctx, see, i, t, p, flight);
-  ctx.restore();
+  const where = place(poseOf(flight));
+  const box = boundsOf(see, where, 10 + 2 * k);
+  const thing = patch(ctx, `plane ${i}`, box, (c) => { drawPlane(c, see, i, t, p, flight); });
+  againstTheSun(ctx, sun, thing, box, { wide: edgeOf(k), light: sun.light });
+  putDown(ctx, thing, there);
   // what the wheels stir up when they touch the ground
   if (since > 0 && since < 1.3) for (const side of [-1, 1]) for (let n = 0; n < 3; n++) {
     const u = lin(0, 1.3, since - 0.05 * n);
@@ -512,27 +663,92 @@ function ringOnItsWay(ctx, see, i, t, p) {
   if (e > 0.6) beam(ctx, x, y, Math.max(2.3, 1.7 * toK), s2(lin(0.6, 0.93, e)), 0);
 }
 
+// ── the morning on the ground ──
+const BESIDE_YOU = 20.9; // m: where the posts of your bed stand
+/** The light of the morning on the ground, on its own page: the runway as far as it has come, the grass, and then everything that stands in its way is cut out of it */
+function daylight(ctx, see, t, p, sun) {
+  if (sun.light <= 0) return;
+  const top = see.horizon + 17; // where the hills end
+  const floor = nearest(see) + 2;
+  const sheet = page(ctx, 'light of the morning on the ground', (c) => {
+    const smoothly = (y0, colour0, a0, y1, colour1, a1) => (q) => { const fall = q.createLinearGradient(0, y0, 0, y1); fall.addColorStop(0, rgba(colour0, a0)); fall.addColorStop(1, rgba(colour1, a1)); q.fillStyle = fall; q.fillRect(-60, -60, W + 120, H + 200); };
+    const way = strip(see, -29, 29, awayAt(reached(t, p)), LONG);
+    if (way) {
+      form(c, way, null, smoothly(top, '#f0a45c', 0.85, H, '#a9545c', 0.6), sh(0, top, 0, H + 420, '#ee964e', 0.62), sh(0, top, 0, top + 400, '#ffdc92', 0.95),
+        (q) => { for (const i of DIGITS.keys()) { const corners = digitOf(see, i); if (corners) form(q, corners, '#fff0c2'); } });
+      const near = way[0][1];
+      const soft = mix(14, 190, lin(top, H, near));
+      if (near < H + soft) { // it has no edge where it ends
+        const ends = c.createLinearGradient(0, near, 0, near - soft);
+        for (const [at, a] of [[0, 1], [0.25, 0.86], [0.5, 0.5], [0.75, 0.14], [1, 0]]) ends.addColorStop(at, `rgba(0,0,0,${a})`);
+        c.globalCompositeOperation = 'destination-out';
+        c.fillStyle = ends;
+        c.fillRect(-60, near - soft, W + 120, soft + 60);
+      }
+    }
+    c.globalCompositeOperation = 'destination-over';
+    c.globalAlpha = sun.field;
+    const beside = (q) => { q.rect(-60, top, W + 120, H + 60 - top); trace(q, strip(see, -29, 29, floor, LONG)); }; // the runway stays dark until its own light has come, so the 27 and the lamps keep theirs
+    form(c, beside, null, (q) => halo(q, sun.x, top, 1400, '#f7a062', 0.8, { flat: 0.26, op: 'destination-over', grain: 0.6 }), sh(0, top, 0, H + 120, '#c8656a', 0.6), smoothly(top, '#b85c70', 0.5, H - 40, '#5a3478', 0.1));
+    c.globalAlpha = 0.9;
+    c.globalCompositeOperation = 'destination-out';
+    const thrown = [];
+    for (let i = 0; i < 9; i++) thrown.push(...thrownBy(see, place(poseOf(flightOf(i, t, p))), sun.low, i < 8)); // of the ninth only the cabin and the legs: its engines would lie as black spots behind your back, its fin would draw a line through the number
+    const ground = (x0, x1, z0, z1) => { const edge = strip(see, x0, x1, Math.max(floor, z0), z1); if (edge) thrown.push(outline(edge.map(([x, y]) => [x, y, 1, 1]))); };
+    for (const side of [-1, 1]) {
+      ground(side * BESIDE_YOU - 0.95, side * BESIDE_YOU + 0.95, floor, -10.1); // the posts of your bed. Under the blanket the light runs through, and lies on the 27
+      for (let n = 0; n < 7; n++) ground(side * R - 0.5, side * R + 0.5, AWAY[n] - 1.9 / sun.low, AWAY[n]);
+    }
+    ground(-BESIDE_YOU, BESIDE_YOU, floor, -10.4 - 2.7 / sun.low);
+    form(c, together(thrown), '#000000');
+  });
+  layDown(ctx, sheet);
+}
+/** You in your bed. In the morning the same bed once more in other colours, with the light over its back */
+function yourBed(ctx, see, t, p, sun) {
+  const k = see([0, 0, 0])[2]; // in the end the camera only drifts back: from 90 m on the grain of your bed keeps its scale
+  const grain = (draw) => evenGrain(Math.max(k, F / 90), k, draw);
+  if (sun.light < 1) grain(() => sleeperOnRunway(ctx, see, t, { look: 'night', glow: burnsAt(0, t, p), behind: 0.34 }));
+  if (sun.light <= 0) return;
+  const under = smooth(reaches(1, p), reaches(-0.8, p), t); // the light that runs through under you
+  const corners = [[-22.4, 0, -10.4], [22.4, 0, -10.4], [-21, 20.4, -10.1], [-20.6, 19.6, 0], [0, 17.2, 3], [21, 14, -10.1]].map((point) => see(point));
+  const [xs, ys] = [0, 1].map((axis) => corners.map((point) => point[axis]));
+  const box = [Math.min(...xs) - 10, Math.min(...ys) - 14, Math.max(...xs) + 10, Math.max(...ys) + 10];
+  const thing = patch(ctx, 'your bed', box, (c) => {
+    grain(() => sleeperOnRunway(c, see, t, { look: 'morning', glow: 0.7 * burnsAt(0, t, p), behind: 1 }));
+    const [x, y] = see([6, 2.6, -10.4]);
+    halo(c, x, y, 25 * k, '#ff9c50', 0.62 * under, { flat: 0.17, op: 'source-atop', grain: 0.5 });
+    const [middle, back] = see([4, 16.2, 0]); // the sun stands behind you and shines over your back
+    halo(c, middle, back, 15.5 * k, '#fff0b4', 0.85, { flat: 0.34, op: 'source-atop', grain: 0.6 });
+  });
+  againstTheSun(ctx, sun, thing, box, { wide: clamp(0.24 * k, 1.4, 3.6), light: 1, dark: 0 });
+  putDown(ctx, thing, sun.light);
+}
+
 /** S.38 and the end screen */
 function runway27(ctx, t, p) {
   const see = camera(t, p);
-  const dawn = smooth(p.end - 11, p.end - 0.4, t);
+  const sun = morningOf(t, p, see);
+  const dawn = smooth(p.touch[8] - 10.8, p.touch[8] + 0.4, t);
   const opened = openAt(PAIRS, t, p);
   const [mx, my] = see([0, 0, 0]);
-  sky(ctx, see, 0.8 * dawn);
+  sky(ctx, see, 0.94 * dawn);
+  sunrise(ctx, sun);
   lawn(ctx, see, dawn);
+  overTheHills(ctx, see, sun);
   const fromHere = 1 - s2(lin(p.every, p.every + 0.5, t)); // the lawn as it looked from above
   if (fromHere > 0) { ctx.save(); ctx.globalAlpha *= fromHere; lawnBelow(ctx, mx, my, 1); ctx.restore(); }
   if (opened < 0.7) halo(ctx, mx, my, 1150, P.c3, 0.4 * (1 - fromHere) * (1 - s2(lin(0.1, 0.7, opened))), { grain: 0.3 });
   const line = 1 - s2(lin(0.05, 0.75, opened));
   yourLight(ctx, mx, my, RING, line);
-  asphalt(ctx, see, mix(-10, 900, opened ** 1.7), { a: s2(lin(0.01, 0.2, opened)), number: s2(lin(p.theirs - 0.3, p.theirs + 0.2, t)) });
+  asphalt(ctx, see, mix(-10, 900, opened ** 1.7) * mix(1, LONG / 900, s2(lin(0.7, 1, opened))), { a: s2(lin(0.01, 0.2, opened)), number: s2(lin(p.theirs - 0.3, p.theirs + 0.2, t)) });
   const lamps = [];
   for (let n = 0; n < PAIRS; n++) for (const side of [-1, 1]) {
     const e = openAt(n, t, p);
     const [x, z] = lampAt(n, side, e);
     lamps.push({ z, draw: () => lampOn(ctx, see, [x, z], s2(lin(p.every - 0.02, p.every + 0.35, t)), mix(0.8, 1, e), burnsAt(n, t, p)) });
   }
-  const nine = Array.from({ length: 9 }, (_, i) => ({ z: flightOf(i, t, p).at[2], draw: () => { oneOfNine(ctx, see, i, t, p, s2(lin(0.9, 1, leaves(i, t, p)))); } }));
+  const nine = Array.from({ length: 9 }, (_, i) => ({ z: flightOf(i, t, p).at[2], draw: () => { oneOfNine(ctx, see, i, t, p, sun, s2(lin(0.9, 1, leaves(i, t, p)))); } }));
   if (t < p.land - 0.6) roomLying(ctx, see, t, { metre: 30, warm: 1, cut: 1 - s2(lin(p.every, p.every + 0.45, t)) }); // from above your room still lies on the ground, in the light of the lamps round it
   if (line > 0) {
     const round = 1 - s2(lin(p.every - 0.04, p.every + 0.12, t));
@@ -541,10 +757,14 @@ function runway27(ctx, t, p) {
   }
   const things = [...lamps, ...nine].sort((one, other) => other.z - one.z);
   const seen = t > p.land - 0.35; // your bed comes into the picture from below
+  daylight(ctx, see, t, p, sun);
+  if (seen) {
+    const k = see([0, 0, 0])[2];
+    evenGrain(Math.max(k, F / 90), k, () => rugOnRunway(ctx, see, { glow: burnsAt(0, t, p), lit: smooth(reaches(1.6, p), reaches(-0.7, p), t) }));
+  }
   for (const { z, draw } of things) if (z > -9.5 || !seen) draw();
   if (seen) {
-    const k = see([0, 0, 0])[2]; // in the end the camera only drifts back: from 90 m on the grain of your bed keeps its scale
-    evenGrain(Math.max(k, F / 90), k, () => sleeperOnRunway(ctx, see, t, { glow: 1, behind: 1 }));
+    yourBed(ctx, see, t, p, sun);
     for (const { z, draw } of things) if (z <= -9.5) draw();
   }
   for (let i = 8; i >= 0; i--) ringOnItsWay(ctx, see, i, t, p);
