@@ -77,3 +77,7 @@
 - Der Name eines gemerkten Bilds (`art`, `still`) nennt alles, was sich ändern kann. Sonst kommt ein altes Bild zurück, und `pruefen.mjs` merkt es nicht.
 - Großer Zoom auf eine teure Zeichnung: einmal in doppelter Dichte malen und das Bild fahren.
 - Tag und Nacht im Zeitraffer blitzt schnell: Nächte blasser machen.
+- **Aus der Schlussnote von 2a (7,5):** Eine Wand mit weichem Lichtfleck und Bodenlinie gilt nicht als Ort. Jedes Bild hat eine Lichtquelle, die einen sichtbaren Schatten wirft, und etwas Angeschnittenes vorn.
+- Grundfarbe je Platz festlegen, höchstens zwei Plätze hintereinander im selben Ton.
+- Trinken und Beißen: Kopf im Profil, Berührung zuerst als großes Standbild. Zwei lesbare Runden sind besser als drei schnelle.
+- Vorbehalte (ONLY IN THE LAB) hell auf dunkel, mindestens 0,8 s frei, bei kurzen Sätzen ab dem ersten Wort.
