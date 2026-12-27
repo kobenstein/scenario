@@ -68,6 +68,7 @@ function street(c, t, s, p, place = EVENING) {
   if (near > 0) { c.save(); c.globalAlpha *= near; lay(evening(3, place)); c.restore(); }
   scaled(c, ACROSS.x, ACROSS.y, ACROSS.size, (q) => {
     q.translate(-PRACTICE.middle[0], -PRACTICE.middle[1]);
+    practiceHouse(q, s2(lin(520, 260, p.r)));
     practiceWindow(q, t, s, p);
   });
   const shines = 1 - s2(lin(460, 170, p.r)); // from close by one sees into the room, not its light in the air
@@ -315,19 +316,33 @@ function practiceWindow(c, t, s, p) {
   for (const [outer, inner] of [[x0 - wide, x0], [x1 + wide, x1]]) form(c, (q) => q.rect(Math.min(outer, inner), y0, wide, y1 - y0), '#5a3f92', sh(outer, 0, mix(outer, inner, 0.7), 0, '#2a2068', 0.95), sh(inner, 0, mix(inner, outer, 0.62), 0, '#ffb26e', 0.95));
   form(c, (q) => q.roundRect(x0 - 84, y1, x1 - x0 + 168, 50, 6), '#6b4c98', sh(0, y1 + 60, 0, y1 + 16, '#2f2370', 0.95), orb(PHONE.x, y1 - 20, 620, '#ff9f62', 0.8), sh(0, y1 - 4, 0, y1 + 12, '#ffd89a', 0.85));
 }
-/** The house wall round it when we are close: bricks, in the evening */
-function practiceWall(c, a) {
+/** Its house, in the same measure: a flat roof with a low wall round it. The places are those of the painting of the evening */
+const HOUSE = { x0: -744, x1: 2616, top: -1197, roof: -1485, foot: 3867, windows: [[-120, -693], [1824, -693], [-120, 1635], [960, 1635], [1824, 1635]] };
+/** … with everything that one sees only from near, a 0..1: the bricks round the lit window, the frames of all the others. Nobody has lit one of those */
+function practiceHouse(c, a) {
   if (a <= 0) return;
   const { x0, x1, y0, y1 } = PRACTICE;
+  const { x0: left, x1: right, top, roof, foot } = HOUSE;
   c.save();
   c.globalAlpha *= a;
-  form(c, (q) => { q.rect(-1500, -1500, 5000, 4400); q.rect(x1 + 40, y0 - 40, -(x1 - x0 + 80), y1 - y0 + 60); }, '#241d5c', sh(0, 1500, 0, 500, '#14103e', 0.9), orb(960, 480, 1500, '#6b4a86', 0.6));
+  c.beginPath();
+  trace(c, [[left, foot, 1], [left, top, 1], [left + 288, top, 1], [left + 288, roof, 1], [right - 288, roof, 1], [right - 288, top, 1], [right, top, 1], [right, foot, 1]]);
+  c.clip();
+  form(c, (q) => { q.rect(-1500, -1500, 5000, 5500); q.rect(x1 + 40, y0 - 40, -(x1 - x0 + 80), y1 - y0 + 60); }, '#241d5c', sh(0, 1500, 0, 500, '#14103e', 0.9), orb(960, 480, 1500, '#6b4a86', 0.6));
   const random = prng(5);
   for (let i = 0; i < 70; i++) {
     const [x, y] = [Math.round(mix(-2, 26, random())) * 84 - 60, Math.round(mix(-1, 28, random())) * 42 - 20];
     if (x > x0 - 160 && x < x1 + 60 && y > y0 - 100 && y < y1 + 60) continue;
     form(c, (q) => q.roundRect(x, y, 74, 32, 4), i % 3 ? '#2f2769' : '#1c164c');
   }
+  form(c, (q) => { q.rect(left, top - 26, right - left, 52); q.rect(left, 1130, right - left, 34); }, '#372d78', sh(right, 0, left, 0, '#8a5a86', 0.6));
+  for (const [x, y] of HOUSE.windows) {
+    form(c, (q) => q.roundRect(x - 214, y - 298, 428, 596, 14), '#3d3283');
+    form(c, (q) => q.rect(x - 180, y - 264, 360, 528), '#151147', sh(x + 180, y - 264, x - 120, y + 264, '#4a3f94', 0.6));
+    form(c, (q) => { q.rect(x - 9, y - 264, 18, 528); q.rect(x - 180, y - 70, 360, 18); }, '#3d3283');
+  }
+  form(c, (q) => q.roundRect(604, 2455, 712, 1420, 20), '#3d3283');
+  form(c, (q) => q.rect(648, 2499, 624, 1400), '#1a1450', sh(1290, 0, 800, 0, '#4a3f94', 0.5));
   c.restore();
 }
 
@@ -353,13 +368,11 @@ export function father(ctx, t, s, { lifted = false, hole = false, from = 0 } = {
   const seen = gaze(t, p);
   p.r = seen.r;
   const now = { x: 960, y: 540, r: 960 };
-  if (seen.r > 132) through(ctx, seen, now, (c) => livingRoom(c, t, s, p));
-  const alone = s2(lin(230, 150, seen.r));
-  if (alone <= 0) return;
-  through(ctx, seen, now, (c) => scaled(c, ACROSS.x, ACROSS.y, ACROSS.size, (q) => {
+  if (seen.r > 130) return through(ctx, seen, now, (c) => livingRoom(c, t, s, p));
+  through(ctx, seen, now, (c) => scaled(c, ACROSS.x, ACROSS.y, ACROSS.size, (q) => { // now the house over there is wider than the picture
     q.translate(-PRACTICE.middle[0], -PRACTICE.middle[1]);
-    practiceWall(q, alone);
-    if (seen.r <= 132) practiceWindow(q, t, s, p);
+    practiceHouse(q, 1);
+    practiceWindow(q, t, s, p);
   }));
 }
 /** How the practice lies in the picture at the end of S.05, as a transform of its own measure */
@@ -374,29 +387,13 @@ export function receiverAt(t, s) {
   const m = practiceAt(t, s);
   return [...through2(m, [PHONE.x, PHONE.y - 106 * PHONE.size]), PHONE.size * m[0]];
 }
-/** The house of the practice, in its own measure: a flat roof with a low wall round it, its foot on the ground */
-const HOUSE = { x0: -744, x1: 2616, top: -1197, roof: -1485, foot: 2683 };
-/** … and how it stands far away under the evening sky of S.06, exactly behind the board of the great lever */
+/** How her house stands far away under the evening sky of S.06, exactly behind the board of the great lever */
 const FAR_AWAY = [0.146, 0, 0, 0.146, 1360, 507];
-/** For the way out: we go away from the practice, far 0..1. Nobody has lit another window in this house. lifted as in father() */
+/** For the way out: we go away from the practice, far 0..1. lifted as in father() */
 export function practiceFarAway(ctx, t, s, far, lifted) {
   const p = { ...fatherPlan(s), lifted };
-  const { x0, x1, top, roof, foot } = HOUSE;
   under(ctx, between(practiceAt(t, s), FAR_AWAY, far, [0, 0]), (c) => {
-    c.save();
-    c.beginPath();
-    trace(c, [[x0, foot, 1], [x0, top, 1], [x0 + 288, top, 1], [x0 + 288, roof, 1], [x1 - 288, roof, 1], [x1 - 288, top, 1], [x1, top, 1], [x1, foot, 1]]);
-    c.clip();
-    practiceWall(c, 1);
-    form(c, (q) => { q.rect(x0, top - 26, x1 - x0, 52); q.rect(x0, 1130, x1 - x0, 34); }, '#372d78', sh(x1, 0, x0, 0, '#8a5a86', 0.6));
-    for (const [x, y] of [[-120, -650], [960, -650], [1824, -650], [-120, 1720], [1824, 1720]]) {
-      form(c, (q) => q.roundRect(x - 214, y - 288, 428, 576, 14), '#3d3283');
-      form(c, (q) => q.rect(x - 180, y - 254, 360, 508), '#151147', sh(x + 180, y - 254, x - 120, y + 254, '#4a3f94', 0.6));
-      form(c, (q) => { q.rect(x - 9, y - 254, 18, 508); q.rect(x - 180, y - 60, 360, 18); }, '#3d3283');
-    }
-    form(c, (q) => q.roundRect(700, 1500, 520, 1200, 20), '#3d3283');
-    form(c, (q) => q.rect(744, 1548, 432, 1140), '#1a1450', sh(1190, 0, 800, 0, '#4a3f94', 0.5));
-    c.restore();
+    practiceHouse(c, 1);
     practiceWindow(c, t, s, p);
     if (far > 0.2) halo(c, 960, 500, 1900, '#ffc06a', 0.5 * s2(lin(0.2, 0.8, far)), { grain: 0.4 }); // from far away its light hangs in the air
   });
