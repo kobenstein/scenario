@@ -160,7 +160,7 @@ const knee = () => memo('2a knee', () => art('2a knee', W + 120, H + 120, (c) =>
   form(c, (q) => blob(q, leg), LAVENDER[0], sh(0, 180, 0, 420, LAVENDER[1], 0.85), sh(0, 920, 0, 560, LAVENDER[2], 0.85));
   // the bandage: gauze in slanting turns
   const gauze = [[176, 352], [560, 214], [960, 182], [1360, 214], [1744, 352], [1760, 600], [1740, 868], [1360, 888], [960, 896], [560, 888], [180, 868], [160, 600]];
-  form(c, (q) => blob(q, gauze), '#ddd3c8', (q) => {
+  form(c, (q) => blob(q, gauze), '#cec3bb', (q) => {
     for (let i = 0; i < 13; i++) {
       const x = 80 + i * 142;
       form(q, [[x, 100], [x + 150, 100], [x + 20, 960], [x - 130, 960]], i % 2 ? '#e6ddd0' : '#d6cabf', sh(x - 60, 0, x + 60, 0, '#8d8098', 0.35));

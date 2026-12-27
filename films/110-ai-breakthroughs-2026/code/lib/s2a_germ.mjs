@@ -108,7 +108,7 @@ export function intoTheGlove(ctx, u, { t, s }, next) {
 }
 
 // ── 2.25 · forty-six billion grains ──
-const SAND = ['#c39a67', '#ffe9b8', '#7a5340'];
+const SAND = ['#b58d5e', '#f7dfae', '#7a5340'];
 const yard = () => memo('2a yard', () => art('2a yard', W + 120, H + 120, (c) => {
   c.drawImage(litPlate('yard sky', W + 120, H + 120, [1150, 640], 740, [[0, '#123a4c'], [0.4, '#27686b'], [0.75, '#78b796'], [1, '#f3e8b4']], { low: 0.08, high: 0.94, seed: 155 }), 0, 0);
   c.translate(60, 60);
@@ -206,11 +206,15 @@ export function sandHill(ctx, t, s, { grain = true, heap = true } = {}) {
     const tipAt = [mix(mix(from[0], goal[0], dip), HELD[0], out), mix(mix(from[1], goal[1], dip), HELD[1], out)];
     const start = [mix(from[0], 1180, out), -120];
     const spine = Array.from({ length: 30 }, (_, i) => { const u = i / 29; return [mix(start[0], tipAt[0], u) + 26 * Math.sin(Math.PI * u) * (1 - deep), mix(start[1], tipAt[1], u)]; });
-    const surface = hill(g)[24][1] + 40;
-    form(ctx, box(-60, -200, W + 120, (deep > 0.02 && out < 0.7 ? Math.max(surface, 0) : H + 260) + 200), null, (c) => {
-      lit(c, spine[10], spine.at(-1), { reach: 220, strength: 0.4 });
-      line(c, spine, { t, w: 9, alive: 0.6, shiver: 0.8 * deep });
-    });
+    ctx.save(); // everywhere but on the hill: what is in the sand cannot be seen
+    ctx.beginPath();
+    ctx.rect(-60, -200, W + 120, H + 460);
+    shape.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)));
+    ctx.closePath();
+    ctx.clip('evenodd');
+    lit(ctx, spine[10], spine.at(-1), { reach: 220, strength: 0.4 });
+    line(ctx, spine, { t, w: 9, alive: 0.6, shiver: 0.8 * deep });
+    ctx.restore();
     if (deep > 0.4) halo(ctx, tipAt[0], tipAt[1], 200, LINE.base, 0.5 * deep, { grain: 0.4 });
     if (out > 0.02) {
       const random = prng(158); // sand trickles off
@@ -379,7 +383,7 @@ export function rimToRoll(ctx, u, { t, s }, next) {
     ctx.restore();
     return;
   }
-  const v = q4(0.5 + 0.5 * ((u - half) / (1 - half))) * 2 - 1;
+  const v = s2((u - half) / (1 - half)); // the reel lets the new room in little by little
   footUp(ctx, t, next);
-  if (v < 1) coil(ctx, mix(960, tx, v), mix(540, ty, v), mix(1160, tr, v ** 0.8), 1.5 + 3 * v, { light: [mix(-1, 1, v), -1] });
+  if (v < 1) coil(ctx, mix(960, tx, v), mix(540, ty, v), mix(1160, tr, v), 1.5 + 3 * v, { light: [mix(-1, 1, v), -1] });
 }

@@ -30,7 +30,7 @@ const cells = memo('2a cells on the felt', () => {
 });
 /** Fifteen of them work, and the one made of letters. They lie well apart all over the field */
 const WORK = [[2, 1], [5, 4], [4, 8], [8, 2], [9, 6], [7, 10], [11, 9], [12, 4], [14, 1], [15, 7], [17, 10], [18, 3], [20, 6], [21, 9], [16, 5]].map(([column, row]) => row * 24 + column);
-const slotInRows = (i) => [X - 9.1 + (i % 8) * 2.6, i < 8 ? -12.6 : -9.9];
+const slotInRows = (i) => [X - 9.1 + (i % 8) * 2.6, i < 8 ? -12.9 : -10.2];
 /** Round your chair, open towards us */
 const slotRound = (i) => {
   const angle = (((20 + (i % 8) * 15) * Math.PI) / 180) * (i < 8 ? -1 : 1);
@@ -319,7 +319,7 @@ function sixteenWorked(ctx, cam, t, w) {
   list.forEach(([text, start], i) => {
     const u = xo(lin(start, start + 0.4, t));
     if (u > 0 && cam.up > 30) {
-      const [px, py, k] = cam.see([x, 0, -5.9]);
+      const [px, py, k] = cam.see([x, 0, -6.55]);
       ctx.save();
       ctx.transform(1, 0, 0, cam.sin * 1.06, px, py);
       ctx.beginPath();

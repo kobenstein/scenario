@@ -8,7 +8,7 @@ import { ALL, box, contact, litPlate, sheet, swing } from './s2a_parts.mjs';
 
 const LAMP = [1240, 210];
 const tiles = () => memo('2a tiles', () => art('2a tiles', W + 120, H + 120, (c) => {
-  c.drawImage(litPlate('tile light', W + 120, H + 120, [LAMP[0] + 60, LAMP[1] + 100], 620, [[0, '#0d2f38'], [0.35, '#1f6460'], [0.7, '#5fa98a'], [1, '#d8e6b4']], { low: 0.1, high: 0.96, power: 1.3, seed: 101 }), 0, 0);
+  c.drawImage(litPlate('tile light', W + 120, H + 120, [LAMP[0] + 60, LAMP[1] + 100], 620, [[0, '#0d2f38'], [0.35, '#1f6460'], [0.7, '#5fa98a'], [1, '#d8e6b4']], { low: 0.1, high: 0.84, power: 1.3, seed: 101 }), 0, 0);
   c.strokeStyle = 'rgba(8,38,44,.42)';
   c.lineWidth = 5;
   for (let i = 0; i < 10; i++) { c.beginPath(); c.moveTo(0, 60 + i * 132); c.lineTo(W + 120, 60 + i * 132); c.stroke(); }
@@ -124,7 +124,7 @@ function turning(ctx, x, y, size, u, r) {
   ctx.arc(x, y, r, 0, 7);
   ctx.clip();
   hand(ctx, x - mix(4 / 240, 4 / 400, u) * size, y + mix(4 / 240, (14 - 9) / 400, u) * size, mix(186 / 240, 330 / 400, u) * size, {
-    look: WHO.you.look, side: 'right', pose: mixPose(POSE.spread, POSE.thumb, u), yaw: mix(2, 12, u), pitch: 0.6, roll: -84 * u, sleeve: false, l: 0.9, r: mix(0.4, 0.5, u), top: mix(0.6, 0.7, u), elbow: [x + 1.1 * size * u, y + mix(1.3, 0.2, u) * size],
+    look: WHO.you.look, side: 'right', pose: mixPose(POSE.spread, POSE.thumb, u), yaw: mix(2, 12, u), pitch: 0.6, roll: -84 * u, sleeve: false, l: 0.9, r: mix(0.4, 0.5, u), top: mix(0.6, 0.7, u), elbow: [x + 1.1 * size * u, y + mix(1.3, 0.1275, u) * size],
   });
   ctx.restore();
 }

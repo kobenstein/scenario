@@ -141,7 +141,7 @@ const bareArm = () => memo('2a bare arm', () => art('2a bare arm', W + 320, 700,
   c.translate(160, -180);
   const xs = Array.from({ length: 60 }, (_, i) => -140 + i * 38);
   form(c, [...xs.map((x) => [x, upper(x)]), ...xs.slice().reverse().map((x) => [x, lower(x)])], base,
-    sh(0, 230, 0, 500, light, 0.8), sh(0, 840, 0, 540, dark, 0.9), sh(-140, 0, 420, 0, dark, 0.35));
+    sh(0, 230, 0, 460, light, 0.6), sh(0, 840, 0, 480, dark, 0.95), sh(-140, 0, 420, 0, dark, 0.35));
   form(c, limb([[420, 610], [640, 660], [900, 668]], [3, 12, 3]), null, sh(0, 700, 0, 620, dark, 0.35)); // the muscle
   form(c, limb([[210, 392], [240, 470], [226, 560]], [2, 6, 2]), null, sh(200, 0, 250, 0, dark, 0.4)); // the crook of the arm
 }));

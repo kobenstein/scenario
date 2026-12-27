@@ -11,7 +11,7 @@ const FLESH = { base: '#91527c', lit: '#f3b3bd', dark: '#3a1a45', deep: '#1d0f2c
 
 /** What can be seen through the open mouth: the wall of the hall with its window light, from close by. k and x as at the end of the way in */
 export const OUTSIDE = { k: 1.45, x: 590, y: 40 };
-const daylight = (ctx, a) => halo(ctx, 960, 400, 1150, '#ffe3a0', 0.42 * a, { flat: 0.55, grain: 0 });
+const daylight = (ctx, a) => halo(ctx, 960, 400, 1150, '#ffe3a0', 0.33 * a, { flat: 0.55, grain: 0 });
 export const outside = (ctx, { k, x, y } = OUTSIDE) => {
   const wall = hallWall();
   ctx.drawImage(wall, (-60 - x) * k, (-60 - y) * k, (W + 120) * k, wall.height * k * ((W + 120) / wall.width));

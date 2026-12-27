@@ -65,7 +65,7 @@ export function eye({ at = [0, 0, 0], px = [960, 540], k = 100, up = 40, far = 3
 // ── light on surfaces ──
 /** A wall or a floor lit from one spot [x, y] in px of the plate. reach = px until the light is down to a third, flat < 1 squashes it, low = what is left in the dark. stops as in plate() */
 export const litPlate = (key, w, h, [cx, cy], reach, stops, { flat = 1, low = 0.05, high = 0.95, power = 1.5, grain = 0.3, seed = 0, more = null } = {}) => memo(`2a ${key}`, () => plate(w, h, (x, y) => (
-  0.85 * (low + (high - low) * Math.exp(-((Math.hypot(x - cx, (y - cy) / flat) / reach) ** power))) + (more ? more(x, y) : 0)
+  0.73 * (low + (high - low) * Math.exp(-((Math.hypot(x - cx, (y - cy) / flat) / reach) ** power))) + (more ? more(x, y) : 0)
 ), stops, { grain, seed }));
 
 /** A soft dark spot that ties a thing to the ground it stands on */

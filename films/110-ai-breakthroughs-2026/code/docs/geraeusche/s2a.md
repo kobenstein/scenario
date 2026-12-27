@@ -34,7 +34,7 @@ Zeiten in Filmsekunden. Seite = wo es im Bild ist.
 | 2.12 | 388.1, 392.2 | Shaker | Eis im Metallbecher | mittel | Mitte |
 | 2.12 | 389.7, 390.7, 391.1, 392.8 | Arm greift, stellt zurück | kleine Motoren, Glas an Glas | mittel | links |
 | 2.12 | 389.6 bis 390.8 | Zahl läuft auf 3,000 | Fallblattanzeige | mittel | Mitte |
-| 2.13 | 393.6 bis 394.0 | vier Gläser gleiten her | Glas auf Holz, viermal | mittel | rechts nach links |
+| 2.13 | 393.1 bis 394.3 | ein Glas gleitet her, drei fächern sich aus ihm auf | Glas auf Holz, dann drei schnelle Klacks | mittel | rechts nach links |
 | 2.13 | 396.0 bis 398.0 | Buch blättert durch | dickes Buch, schnell | mittel | rechts |
 | 2.14 | „swallows“ 400.3 | schlucken, Tablette rutscht | Schluck, kleines Klopfen | mittel | links |
 | 2.15 | 402.6 bis 403.5 | Hand tastet über den Tisch | Krümel, Kabel auf Holz | leise | links |

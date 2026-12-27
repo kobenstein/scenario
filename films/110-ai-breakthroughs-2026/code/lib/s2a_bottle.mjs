@@ -315,7 +315,7 @@ const HEAP = 88;
 
 /** 2.14 → 2.15: along the basin to the right, and what stood there as a glass stands on your desk as a plastic bottle */
 export function glassToBottle(ctx, u, { t, s }, next) {
-  const share = q4(u);
+  const share = mix(s2(u), q4(u), 0.25); // slow enough that the eye keeps hold of the glass
   const x = -(W + 40) * share;
   const [old, fresh] = [sheet(0, (c) => basinMirror(c, t, s, { glass: false })), sheet(1, (c) => unravels(c, t, next, { bottle: false }))];
   ctx.drawImage(old, x, 0);
