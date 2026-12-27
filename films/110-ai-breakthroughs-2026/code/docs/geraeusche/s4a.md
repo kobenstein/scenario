@@ -51,6 +51,7 @@ Zeiten in Filmsekunden. Seite = wo es im Bild ist.
 | 4.17 | „there“ 1007.9 | die Zeile schiebt das letzte Teil hinein | ein einziges sattes Pappklick | kräftig | Mitte |
 | 4.18 | 1009.3 bis 1009.9 | wir tauchen ins Puzzlebild, es wird die echte Treppe | Luftzug, der Raum wird groß und hallt | mittel | Mitte |
 | 4.18 | 1009.8 bis 1012.8, alle 0,31 s | der Elefant kommt Stufe für Stufe herunter, die Kannen hüpfen | sehr tiefer weicher Tritt auf Stein, Kannen klirren nach. Auf der goldenen klingt es wie eine Glocke | kräftig | oben nach Mitte |
+| 4.18 | 1012.5 bis 1012.8 | der Elefant geht links an uns vorbei aus dem Bild | schwerer Luftzug, Haut streift Stein | mittel | Mitte nach links |
 | 4.19 | 1013.0 bis 1013.6 | hinaus in die Sonne | der Hall fällt weg, Schulhof am Mittag, ferne Vögel | leise | breit |
 | 4.19 | „paid“ 1014.1 | eine Taube landet auf dem Sparschwein | Flügel, Krallen auf Porzellan | mittel | Mitte |
 | 4.20 | 1016.2 bis 1018.0 | die Taube dreht sich zweimal und setzt sich | Krallen trippeln auf Porzellan, Gurren | leise | rechts |
@@ -62,6 +63,6 @@ Zeiten in Filmsekunden. Seite = wo es im Bild ist.
 | 4.23 | 1036.6 bis 1037.4 | Leute aus allen Zeiten rufen WHY? | ein Chor von Rufen ohne deutliches Wort, Hall in der Tiefe | mittel | links und rechts |
 | 4.23 | 1037.5 bis 1039.6, alle 0,24 s | vier Buchstaben hüpfen die Stufen hinab und werden klein | vier Holzklötze auf Stein, jedes Mal leiser und tiefer | mittel, dann leise | Mitte nach unten |
 | 4.23 | „no“ 1038.9 bis 1040.2 | nichts kommt zurück | nur Hall, der verschwindet | leise | Mitte |
-| 4.24 | „there“ 1041.7 | YES. steigt haushoch aus der Tiefe | tiefer goldener Ton, wächst, viel Metall | kräftig | unten nach Mitte |
+| 4.24 | „there“ 1041.4 bis 1042.0 | YES. steigt hinter der goldenen Stufe haushoch aus der Tiefe | tiefer goldener Ton, wächst, viel Metall | kräftig | unten nach Mitte |
 | 4.24 | 1041.6 | die Bleistifte halten an | das Kratzen hört auf einmal auf | leise | breit |
 | 4.24 | „explain“ 1043.1 | alle schauen einander an und zucken die Schultern | viele Mäntel, ein Fell | leise | breit |

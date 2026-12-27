@@ -50,5 +50,9 @@ Ausgang ist `(next) => next.wayIn`. Angaben in Pixeln bei 1920 × 1080:
 
 ## Stand
 - Alle 24 Zeilen stehen, Übergänge ohne Sprung. Geräusche in `docs/geraeusche/s4a.md`.
+- Geprüft: `pruefen.mjs` über den ganzen Teil in Ordnung. `pruefen.py`: 0 harte Schnitte, 0 Blitze, Helligkeit 84, Bewegung 1,18 und 4,9, Stillstand 0,2 %. Die sechs gemeldeten Sprünge sind schnelle Bewegung (Schulhof klappt zu, Vorhang geht auf), einzeln angesehen.
+- Wo die Kamera durch den Schulhof fährt (978,3 / 982,5 / 1013,4), liegen für 0,32 s beide Räume übereinander. Vorher sprang dort das Licht.
+- Zeit je Bild bei 1080p liegt an der Treppe über der Vorgabe von 250 ms: 450 bis 900 ms, in den drei Fahrten durch den Boden und den zwei Übergängen 1003,7 und 1036,8 bis 2,4 s. Teuer sind die großen körnigen Flächen des Raums. Wer dort spart, fängt bei `below`, `curtain`, `flap` und `above` in `lib/s4a_yard.mjs` an. Stehende Leute werden schon nur einmal gemalt (`standing` in `lib/s4a_stairs.mjs`).
+- Die Gasse in 4.04 nicht schneller machen: Mit mehr als etwa 3 m je Sekunde flackern Gold und Schwarz am Bildrand.
 - 4.24 prüfen, sobald 4.25 steht: Der Übergang gehört dem nächsten Teil.
 - 924.39 allein mit CHUNKS=s3,s4a prüfen, sonst fehlt der Nachbar davor.

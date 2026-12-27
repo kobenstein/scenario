@@ -1,7 +1,7 @@
 // Place two, rows 4.10 to 4.13, one ride through the room under the yard. From the dark we look up: people lay step after step, then the stairs stop, and the prize waits at the rim. Up through the opening into the fog:
 // FRIDAY, NOVEMBER 20. The yard lifts like a curtain, and on the pig lies a PROOF. Down the stairs again past everything they drank from, to a shoe that feels for a step in the dark. The line finds it.
 import {
-  blob, circlePts, clamp, form, glide, halo, limb, lin, memo, mix, mixHex, orb, osc, personF, personS, s2, scaled, sh, type, W,
+  art, blob, circlePts, clamp, form, glide, halo, limb, lin, memo, mix, mixHex, orb, osc, personF, personS, s2, scaled, sh, type, W,
 } from '../../../../bausatz/index.mjs';
 import { line, lit } from './line.mjs';
 import { crowd, GOLD } from './look.mjs';
@@ -117,19 +117,31 @@ const CROWD = Array.from({ length: 20 }, (_, i) => {
   const count = step === 7 ? 6 : 7;
   return { step, x: -2.15 + (4.3 * (n + (step === 6 ? 0.5 : 0.2))) / count, z: 0.3 + 0.32 * ((n * 5) % 3) / 2, who: 20 + i * 3, h: 1.68 + 0.16 * ((i * 7) % 5) / 4, beat: 0.4 + 0.13 * (i % 5) };
 });
+/** Somebody who only stands there is painted once, 1000 high, and then only sways a little. That spares a third of a second on every picture */
+function standing(ctx, key, [x, y], height, sway, draw) {
+  const picture = art(`4a stands ${key}`, 900, 1240, (c) => { c.translate(450, 1120); draw(c); }, 0.62);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(sway);
+  ctx.scale(height / 1000, height / 1000);
+  ctx.drawImage(picture, -450, -1120, 900, 1240);
+  ctx.restore();
+}
 /** They drink and talk, and on „proof" every flask stays where it is */
 function tea(ctx, cam, t, m, step) {
   CROWD.filter((one) => one.step === step).forEach(({ x, z, who, h, beat }, i) => {
     const place = [x, -STEP.high * (step + 1), STEP.deep * (step + z)];
     const [px, py, k, depth] = cam.put(place);
-    if (depth < 0.5) return;
+    if (depth < 0.5 || px < -0.5 * k || px > W + 0.5 * k || py - 1.25 * h * k > H + 40) return;
     const held = Math.min(t, m.proof + 0.05 * (i % 4));
     const { look, hair } = crowd(who);
     const face = s2(lin(m.proof + 0.08 + 0.05 * (i % 5), m.proof + 0.5 + 0.05 * (i % 5), t));
-    personF(ctx, px, py, h * k, {
-      look, hair, t: t + i, arms: 'hold', raise: 0.55 + 0.4 * Math.sin(held * (1.7 + beat) + who), thing: flaskInHand(0.1), l: 0.35, r: 0.8, shade: 0.7,
+    const person = (c, at, height, time) => personF(c, ...at, height, {
+      look, hair, t: time, arms: 'hold', raise: 0.55 + 0.4 * Math.sin(held * (1.7 + beat) + who), thing: flaskInHand(0.1), l: 0.35, r: 0.8, shade: 0.7,
       back: 1, turn: mix(0.7 * Math.sin(who + held * beat), x < 1 ? 0.5 : -0.3, face), nod: mix(-0.1, 0.4, face), // they stand with their backs to us and look at the prize
     });
+    if (face < 1) person(ctx, [px, py], h * k, t + i);
+    else standing(ctx, `tea ${step} ${i}`, [px, py], h * k, 0.006 * Math.sin(t * 1.4 + i) * s2(lin(m.proof + 0.8, m.proof + 1.3, t)), (c) => person(c, [0, 0], 1000, m.proof + 0.7 + i));
   });
 }
 const KINDS = [['pot', 'pot'], ['pot', 'jug'], ['jug'], ['jug', 'flask'], ['flask', 'flask'], ['cup', 'flask', 'cup'], ['cup', 'cup']];
@@ -153,7 +165,7 @@ function queue(ctx, cam, t, m, step) {
     const [px, py, k, depth] = cam.put(place);
     if (depth < 0.5 || px < -300 || px > W + 300) return;
     const { look, hair } = against(who);
-    personS(ctx, px, py, h * k, { look, hair, t: t + i, arms: i % 3 ? 'down' : 'carry', load: i % 3 ? null : () => {}, lean: -0.25 + 0.1 * osc(t, 1, i, 1.3), bow: 0.1 + 0.06 * (i % 2), nod: -0.5, l: 0.95, r: 0.15, shade: 0.8 });
+    standing(ctx, `queue ${step} ${i}`, [px, py], h * k, 0.014 * osc(t, 1, i, 1.3), (c) => personS(c, 0, 0, 1000, { look, hair, t: i, arms: i % 3 ? 'down' : 'carry', load: i % 3 ? null : () => {}, lean: -0.25, bow: 0.1 + 0.06 * (i % 2), nod: -0.5, l: 0.95, r: 0.15, shade: 0.8 }));
   });
 }
 
