@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { canvas, H, personF, stage, type, W } from '../../../../bausatz/index.mjs';
-import { behindCouch, doctor, fromCouch, page } from '../lib/clinic.mjs';
+import { behindCouch, clipboard, doctor, fromCouch, page } from '../lib/clinic.mjs';
 import { crumbs, lump, lumpFoot, windings } from '../lib/coal.mjs';
 import { field, folder, heaven, TOP } from '../lib/files.mjs';
 import { crowd, FOUR, GOLD, WHO } from '../lib/look.mjs';
@@ -83,14 +83,14 @@ const THINGS = [
 
   ['The clinic', 'clinic.mjs', (c) => {
     behindCouch(c, 1);
-    doctor(c, 330, 1478, 1360, { t: 1, sheet: { settle: 1 } });
+    doctor(c, 330, 1478, 1360, { t: 1, arms: 'carry', load: clipboard, loadW: 236, sheet: { settle: 1 } });
   }, [(c) => fromCouch(c, 1, {}), (c) => {
     fill(c, '#4c4a50');
     page(c, 960, 540, 760, { t: 1, settle: 0 });
   }, (c) => {
     fill(c, '#4c4a50');
     doctor(c, 960, 1800, 1700, { t: 1, sheet: null });
-  }], ['behindCouch(ctx, t, { on: 1, crinkle: 1 }); doctor(ctx, x, y, h, { t, sheet: { settle: 1 } })', 'small: fromCouch(ctx, t, {}) · page(ctx, x, y, w, { t, settle: 0 }) · doctor with { sheet: null }']],
+  }], ['behindCouch(ctx, t, { on: 1, crinkle: 1 }); doctor(ctx, x, y, h, { t, sheet: { settle: 1 }, arms: \'carry\', load: clipboard, loadW: 236 })', 'small: fromCouch(ctx, t, {}) · page(ctx, x, y, w, { t, settle: 0 }) · doctor with { sheet: null }']],
 
   ['The parking lot', 'parking.mjs', (c) => parking(c, 1.4, { at: [900, 668], leaps: [1.1] }), [(c) => {
     lot(c, 'O');

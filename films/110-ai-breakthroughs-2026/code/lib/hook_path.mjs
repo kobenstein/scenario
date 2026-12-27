@@ -114,7 +114,9 @@ export function valley(ctx, S, t, { up = 1, rim = 0, label = 0, step = 0, crack 
 export const rising = (t, { land, see }) => s2(lin(land - 0.9, see + 0.4, t));
 /** What the planet does at second t */
 export const planetNow = (t, when) => ({ up: rising(t, when), rim: lin(when.see, when.see + 1.5, t), label: s2(lin(when.word - 0.25, when.word + 0.05, t)) });
-export const underTheScan = (ctx, t, when) => valley(ctx, eye(VIEW.path), t, planetNow(t, when));
+/** The camera walks a few steps up to you, the planet stays as large as it is. The ride to your feet sets off from here */
+export const walkingUp = (t, { land, see }) => ({ ...VIEW.path, d: VIEW.path.d - 1.1 * s2(lin(land, see + 1.9, t)) });
+export const underTheScan = (ctx, t, when) => valley(ctx, eye(walkingUp(t, when)), t, planetNow(t, when));
 
 // ── H.11 ⇒ H.12 ──
 /** Where the thing in the sky is on its way from moon to oval: [x, y, w]. go 0..1 */

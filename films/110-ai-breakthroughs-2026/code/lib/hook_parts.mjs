@@ -509,7 +509,7 @@ export function intoTheOval(ctx, u, t, { from, end }) {
     const wall =art('window wall and you', W, H, (c) => lookAtScan(c, end, { bare: true }));
     const [left, right] = [BIG.x * shut, W - (W - BIG.x) * shut];
     for (const [from, wide, to, edge, way] of [[0, BIG.x, left - BIG.x, left, -1], [BIG.x, W - BIG.x, right, right, 1]]) {
-      form(ctx, [[edge, 0], [edge - way * 90, 0], [edge - way * 90, H], [edge, H]], null, sh(edge, 0, edge - way * 90, 0, '#030516', 0.9 * (1 - shut)));
+      form(ctx, [[edge, 0], [edge - way * 90, 0], [edge - way * 90, H], [edge, H]], null, sh(edge, 0, edge - way * 90, 0, '#030516', 0.9 * (1 - shut) * s2(lin(0, 0.3, shut))));
       ctx.drawImage(wall, from, 0, wide, H, to, 0, wide, H);
       if (shut < 1) form(ctx, [[edge, 0], [edge + way * 150, 0], [edge + way * 150, H], [edge, H]], null, sh(edge, 0, edge + way * 150, 0, FILM_LIGHT, 0.7 * (1 - shut)));
     }

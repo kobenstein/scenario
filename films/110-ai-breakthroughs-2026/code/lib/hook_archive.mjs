@@ -62,8 +62,8 @@ function peeringArm(c, look, side, up, { l, r, shade = 0.6 }) {
   const onSleeve = (along, across) => [wrist[0] + ax * along - ay * across, wrist[1] + ay * along + ax * across];
   form(c, limb([[98, -768], elbow, wrist], [47, 46, 36]), base,
     sh(elbow[0] - 60, elbow[1] + 74, elbow[0] - 6, elbow[1] - 50, deep, shade * 1.15), sh(elbow[0] + 60, elbow[1] - 40, elbow[0] - 8, elbow[1] - 10, lit, 0.7 * (side < 0 ? l : r)),
-    (q) => { // the hem of the cuff
-      form(q, [onSleeve(8, -60), onSleeve(8, 60), onSleeve(60, 60), onSleeve(60, -60)], mixHex(deep, '#0a1040', 0.45));
+    (q) => { // we look into the cuff, as soon as it has left the pocket
+      form(q, [onSleeve(8, -60), onSleeve(8, 60), onSleeve(60, 60), onSleeve(60, -60)], rgba(mixHex(deep, '#0a1040', 0.45), s2(lin(0.06, 0.45, up))));
     });
   c.restore();
 }
@@ -87,8 +87,8 @@ export function person(ctx, S, who, { x, z, h = YOU.h, dark = 0.4, tint, tilt = 
       personF(c, 0, y, size, all);
       c.restore();
     }
-    worn?.(c, y, size);
     if (up > 0) scaled(c, 0, y, size / 1000, (q) => peeringArm(q, all.look, side, up, all));
+    worn?.(c, y, size);
   };
   ctx.save();
   ctx.translate(px, py - 0.46 * tall);

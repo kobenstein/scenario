@@ -6,7 +6,7 @@
 import { art, c3i, circlePts, clamp, form, H, lin, memo, mix, mixHex, orb, plate, prng, q4, rgba, ring, s2, scaled, sh, spline, trace, W } from '../../../../bausatz/index.mjs';
 import { between, eye, VIEW } from './hook_night.mjs';
 import { zoomed } from './hook_parts.mjs';
-import { planetNow, valley, you } from './hook_path.mjs';
+import { planetNow, valley, walkingUp, you } from './hook_path.mjs';
 import { broken, crackLine, gape, onStone } from './path.mjs';
 
 const S = eye(VIEW.feet);
@@ -267,5 +267,5 @@ export function underYourFeet(ctx, t, when) {
 /** path, ground = the seconds of the two rows */
 export function toYourFeet(ctx, u, t, { path, ground }) {
   const planet = planetNow(t, path);
-  stoneAt(ctx, eye(between(VIEW.path, VIEW.feet, s2(u))), t, ground, { ...planet, label: planet.label * (1 - lin(0, 0.25, u)) });
+  stoneAt(ctx, eye(between(walkingUp(t, path), VIEW.feet, s2(u))), t, ground, { ...planet, label: planet.label * (1 - lin(0, 0.25, u)) });
 }

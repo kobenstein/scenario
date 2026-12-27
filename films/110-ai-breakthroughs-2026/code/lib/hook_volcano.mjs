@@ -133,7 +133,7 @@ const rings = () => art('volcano rings', W + 2 * PAD, H + PAD, inBox((c) => form
   trace(q, cut.map(([x, y]) => [x, y + 6]));
   q.stroke();
 })), 1.5);
-const written = (c) => windings(c, place, { ...ROLL, power: 0, hollow: null, sheet: 'rgba(0, 0, 0, 0)', letters: 1, letterSize: 14.5, lettersFrom: 0.02, lettersTo: 0.985 });
+const written = (c) => windings(c, place, { ...ROLL, power: 0, hollow: null, sheet: 'rgba(0, 0, 0, 0)', letters: 1, letterSize: 14.5, lettersFrom: 0.02, lettersTo: 0.89 }); // further in they would lie on top of each other
 const letters = () => art('volcano letters', W + 2 * PAD, H + PAD, inBox(written), 1.6);
 const lettersGlow = () => soft('volcano letters glow', W + 2 * PAD, H + PAD, inBox((c) => {
   written(c);
