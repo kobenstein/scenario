@@ -375,28 +375,29 @@ export function sunIsLamp(ctx, u, before, after, t, s) {
   if (night > 0) lightOver(ctx, 'the night round your lamp', yours, ringOfLight(x, y, 0, r + 1750 * night ** 1.55, 8 + 420 * night));
 }
 
-/** One stroke of a crayon from a to b: solid in the middle, to both sides it breaks up into grain. half = half its width */
-function crayonStroke(c, [ax, ay], [bx, by], half, colour, alpha = 1) {
-  const long = Math.hypot(bx - ax, by - ay) || 1;
-  const [nx, ny] = [(-(by - ay) / long) * half, ((bx - ax) / long) * half];
+/** One stroke of a crayon from a to b, from there on it runs out into its point: solid in the middle, to both sides it breaks up into grain. half = half its width */
+function crayonStroke(c, a, b, point, half, colour, alpha = 1) {
+  const long = Math.hypot(point[0] - a[0], point[1] - a[1]) || 1;
+  const [nx, ny] = [(-(point[1] - a[1]) / long) * half, ((point[0] - a[0]) / long) * half];
   for (const side of [-1, 1]) {
-    const at = (x, y, share) => [x + side * share * nx, y + side * share * ny, 1];
-    form(c, [at(ax, ay, -0.05), at(bx, by, -0.05), at(bx, by, 1), at(ax, ay, 1)], null, sh(...at(ax, ay, 0.5).slice(0, 2), ...at(ax, ay, 1).slice(0, 2), colour, alpha));
+    const at = ([x, y], share) => [x + side * share * nx, y + side * share * ny, 1];
+    form(c, [at(a, -0.05), at(b, -0.05), at(point, 0), at(b, 1), at(a, 1)], null, sh(...at(a, 0.5).slice(0, 2), ...at(a, 1).slice(0, 2), colour, alpha));
   }
 }
-const HATCH = { from: -1750, to: 2100, gap: 170, top: -660, foot: 1580, lean: 0.5, start: 0.4, end: 0.82, lasts: 0.045 };
-/** The strokes that have been drawn at u, side by side from the left to the right and slanted like those in her drawing: [from, to, age] */
+const HATCH = { from: -1750, to: 2100, gap: 170, top: -660, foot: 1580, lean: 0.5, start: 0.4, end: 0.82, lasts: 0.045, runsOut: 0.5 }; // runsOut = how long the point of a stroke is, in lengths of a stroke. A blunt end would stand there as a row of steps in the motion blur
+/** The strokes that have been drawn at u, side by side from the left to the right and slanted like those in her drawing: [from, to, the end of its point, age] */
 function hatching(u) {
-  const { from, to, gap, top, foot, lean, start, end, lasts } = HATCH;
+  const { from, to, gap, top, foot, lean, start, end, lasts, runsOut } = HATCH;
   const random = prng(77);
   return Array.from({ length: Math.ceil((to - from) / gap) + 1 }, (_, i) => {
     const x = from + gap * i;
     const ends = [[x + 24 * random(), foot + 50 * random()], [x + lean * (foot - top) + 24 * random(), top - 50 * random()]];
     const [a, b] = i % 2 ? ends.reverse() : ends; // to and fro
     const age = u - mix(start, end, (x - from) / (to - from));
-    const drawn = lin(0, lasts, age);
-    return [a, [mix(a[0], b[0], drawn), mix(a[1], b[1], drawn)], age];
-  }).filter(([, , age]) => age > 0);
+    const drawn = (1 + runsOut) * lin(0, lasts, age); // in the end its point lies far outside the picture
+    const on = (share) => [mix(a[0], b[0], share), mix(a[1], b[1], share)];
+    return [a, on(lin(runsOut, 1 + runsOut, drawn)), on(drawn), age];
+  }).filter(([, , , age]) => age > 0);
 }
 /** S.02 → S.03 · Down to the drawing that lies on the table. Somebody goes over it with a crayon, to and fro, and under the strokes the bus is the real one, at the same place */
 export function intoTheDrawing(ctx, u, before, after, t, s) {
@@ -409,9 +410,9 @@ export function intoTheDrawing(ctx, u, before, after, t, s) {
   const strokes = hatching(u);
   if (!strokes.length) return;
   const mask = page(ctx, 'the strokes over her drawing', (c) => under(c, now, (q) => {
-    for (const [a, b, age] of strokes) {
+    for (const [a, b, point, age] of strokes) {
       if (age > 0.22) form(q, limb([a, b], [0.8 * HATCH.gap, 0.8 * HATCH.gap], 2), '#000000'); // the next ones lie over its edges long since
-      else crayonStroke(q, a, b, HATCH.gap * mix(0.36, 1.25, s2(lin(0.03, 0.17, age))), '#000000');
+      else crayonStroke(q, a, b, point, HATCH.gap * mix(0.36, 1.25, s2(lin(0.03, 0.17, age))), '#000000');
     }
   }));
   layDown(ctx, page(ctx, 'the real bus under them', (c) => {
