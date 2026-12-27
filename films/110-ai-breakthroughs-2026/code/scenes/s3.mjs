@@ -6,6 +6,7 @@ import { forceShots } from '../lib/s3_force.mjs';
 import { handToHouse, houseShots } from '../lib/s3_house.mjs';
 import { knotShots, shellToKnot } from '../lib/s3_knot.mjs';
 import { lanternShots } from '../lib/s3_lantern.mjs';
+import { underTheLamp } from '../lib/s3_light.mjs';
 import { armToBar, lockShots } from '../lib/s3_lock.mjs';
 import { maryShots, wordStays } from '../lib/s3_mary.mjs';
 import { noodleShots } from '../lib/s3_noodles.mjs';
@@ -19,7 +20,7 @@ import { throneShots } from '../lib/s3_throne.mjs';
 import { comesUndone, voiceShots } from '../lib/s3_voice.mjs';
 import { tipsOver, windShots } from '../lib/s3_wind.mjs';
 
-export default (T) => [
+export default (T) => underTheLamp([
   ...snowShots(T),
   ...forceShots(handToHouse),
   ...houseShots(roofToSea),
@@ -39,4 +40,4 @@ export default (T) => [
   ...callShots(),
   ...lanternShots((next) => leafToGarden(next.s)),
   ...sofaShots(),
-];
+]);

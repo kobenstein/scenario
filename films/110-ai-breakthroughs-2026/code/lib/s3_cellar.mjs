@@ -48,7 +48,7 @@ function room(ctx, cam, e) {
   const [cx, cy] = cam.put([right, FOOT, 0]);
   const [, top] = cam.put([right, 0, 0]);
   // floor: next to the wall the gold lies on it
-  cam.face(ctx, [[left, FOOT, 0], [right, FOOT, 0], [right, FOOT, -long], [left, FOOT, -long]], '#1b1638', sh(cx - 300, cy - 60, cx + 40, cy + 420, '#a06a26', 0.85));
+  cam.face(ctx, [[left, FOOT, 0], [right, FOOT, 0], [right, FOOT, -2640], [left, FOOT, -2640]], '#1b1638', sh(cx - 300, cy - 60, cx + 40, cy + 420, '#a06a26', 0.85));
   // the ceiling with its beams
   cam.face(ctx, [[left, 0, 0], [right, 0, 0], [right, 0, -long], [left, 0, -long]], '#1a1534', sh(cx - 360, top + 20, cx - 60, top - 360, '#6d4826', 0.7));
   for (let x = -800; x < right; x += 180) {

@@ -476,7 +476,8 @@ function atomCore(ctx, t, s, gather = 0) {
     ...balls.map((ball) => ({ z: ball.z, draw: () => ballOf(ctx, ball, power) })),
     ...BANDS.map(([i, j]) => {
       const [a, b] = [balls[i], balls[j]];
-      return { z: (a.z + b.z) / 2 - (i === RUNAWAY || j === RUNAWAY ? 0.02 : 0.05), draw: () => band(ctx, a, b, t, power, i === RUNAWAY || j === RUNAWAY ? away : 0) };
+      return { z: Math.min(a.z, b.z) - 0.01, draw: // always behind both of its balls: sorted by its middle it jumped in front of one of them while they turn
+ () => band(ctx, a, b, t, power, i === RUNAWAY || j === RUNAWAY ? away : 0) };
     }),
     { z: 0, draw: () => halo(ctx, CORE.x, CORE.y, 300, GOLD.light, 0.75 + 0.25 * flash, { grain: 0.4 }) },
   ].sort((a, b) => a.z - b.z);

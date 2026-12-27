@@ -162,12 +162,12 @@ export function sceneSofa(ctx, t, s, falls = true) {
   ctx.scale(zoom, zoom);
   ctx.translate(-mx, -my1);
   if (y - high < TABLE_AT + 120) family(ctx, t, m, falls !== false);
+  const shade = ctx.createLinearGradient(0, TABLE_AT - 260, 0, TABLE_AT + 10); // under the edge of the sofa it gets dark
+  shade.addColorStop(0, 'rgba(28,14,8,0)');
+  shade.addColorStop(1, 'rgba(28,14,8,1)');
+  ctx.fillStyle = shade;
+  ctx.fillRect(-200, TABLE_AT - 260, W + 400, 272);
   if (y + high > TABLE_AT - 10) {
-    const shade = ctx.createLinearGradient(0, TABLE_AT - 260, 0, TABLE_AT + 10); // under the edge of the sofa it gets dark
-    shade.addColorStop(0, 'rgba(28,14,8,0)');
-    shade.addColorStop(1, 'rgba(28,14,8,1)');
-    ctx.fillStyle = shade;
-    ctx.fillRect(-200, TABLE_AT - 260, W + 400, 272);
     ctx.save();
     ctx.translate(0, TABLE_AT);
     coffeeTable(ctx, t);
