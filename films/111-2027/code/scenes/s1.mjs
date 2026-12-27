@@ -14,25 +14,26 @@ import { lightToJuly } from '../lib/s1_daybreak.mjs';
 import { clarksGarden, ringToWindow } from '../lib/s1_garden.mjs';
 import { intoTheHall, lectureHall } from '../lib/s1_hall.mjs';
 import { discToRing, markToClay, potter } from '../lib/s1_potter.mjs';
+import { quick } from '../lib/s1_quick.mjs';
 import { july } from '../lib/s1_skywriting.mjs';
 import { prizeToEngine, takeOff } from '../lib/s1_takeoff.mjs';
 
 export default () => [
-  { id: '1.01', draw: theMill, out: ringToTable },
-  { id: '1.03', draw: cardTable, out: cardToHand },
+  { id: '1.01', draw: theMill, fast: quick.mill, out: ringToTable },
+  { id: '1.03', draw: cardTable, fast: quick.cards, out: cardToHand },
   { id: '1.06', draw: seen, out: lampsMultiply },
   { id: '1.07', draw: evenings, out: toTheLastLamp },
-  { id: '1.08', draw: friday, out: throughTheDoor },
+  { id: '1.08', draw: friday, fast: quick.friday, out: throughTheDoor },
   { id: '1.10', draw: lumber, out: kiteToSail },
   { id: '1.11', draw: workshop, out: ontoTheShelf },
-  { id: '1.12', draw: sting, out: mastToPencil },
+  { id: '1.12', draw: sting, fast: quick.sting, out: mastToPencil },
   { id: '1.14', draw: page, out: loopToHedge },
-  { id: '1.17', draw: overYourHouse, out: lightToJuly },
-  { id: '1.19', draw: july, out: markToClay },
+  { id: '1.17', draw: overYourHouse, fast: quick.house, out: lightToJuly },
+  { id: '1.19', draw: july, fast: quick.july, out: markToClay },
   { id: '1.28', draw: potter, out: discToRing },
-  { id: '1.29', draw: caliper, out: ringToWindow },
-  { id: '1.32', draw: clarksGarden, out: intoTheHall },
-  { id: '1.35', draw: lectureHall, out: prizeToEngine },
-  { id: '1.38', draw: takeOff, out: tiltDown },
-  { id: '1.39', draw: fromFenceToTower },
+  { id: '1.29', draw: caliper, fast: quick.caliper, out: ringToWindow },
+  { id: '1.32', draw: clarksGarden, fast: quick.garden, out: intoTheHall },
+  { id: '1.35', draw: lectureHall, fast: quick.hall, out: prizeToEngine },
+  { id: '1.38', draw: takeOff, fast: quick.takeOff, out: tiltDown },
+  { id: '1.39', draw: fromFenceToTower, fast: quick.tower },
 ];
