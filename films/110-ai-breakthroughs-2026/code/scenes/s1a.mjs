@@ -1,6 +1,13 @@
 // Part 1a, rows 1.01 to 1.34: places twenty-nine to twenty-five. Every place has a file of its own with its things and its pictures, here they only come together and get their seconds.
-import { coastRoad, restSpot, roadSwells, tearsOpen, whaleRide } from '../lib/s1a_coast.mjs';
-import { cardToClick, fromBelow, sleepers, vowels } from '../lib/s1a_deep.mjs';
+import { attic, clicksToCable } from '../lib/s1a_attic.mjs';
+import { clicksWall, lineToGround, patchToCard } from '../lib/s1a_clicks.mjs';
+import { coastRoad, roadSwells, sinksDown, tearsOpen, whaleRide } from '../lib/s1a_coast.mjs';
+import { cardToClick, clipWater, fromBelow, sleepers, vowels } from '../lib/s1a_deep.mjs';
+import { halvesToHeads, steamToBubbles, twoHeads } from '../lib/s1a_heads.mjs';
+import { barkWall, pageToTree, toTheWall, treeThenStairs } from '../lib/s1a_lungs.mjs';
+import { breakfast, parrotsToPapers } from '../lib/s1a_papers.mjs';
+import { parrots,surfaceToCable } from '../lib/s1a_parrots.mjs';
+import { familyPhoto, openingsToHalves } from '../lib/s1a_photo.mjs';
 import { closedLips, closesIn, openAt, openLips, outOfTheSeam } from '../lib/s1a_quake.mjs';
 import { way } from '../lib/s1a_parts.mjs';
 import { fiveRecords, goldenFoot, rollsUp } from '../lib/s1a_records.mjs';
@@ -12,8 +19,16 @@ const opens = (s) => ({ open: s.w('announce') - 0.62 });
 const listening = (s) => ({ start: s.a - 0.5, california: s.w('california'), back: s.w('now there') - 0.2, listen: s.w('listen'), end: s.b - 0.42 });
 const riding = (s) => ({ start: s.a, under: s.w('lives') + 0.2, breath: s.w('ocean') + 0.25, end: s.b + 0.6 });
 const asleep = (s) => ({ start: s.w('make') - 0.05, words: [s.w('clicking'), s.w('clicking', 1), s.w('all')] });
+const hears = (s) => ({ start: s.a, name: s.a + 0.46, begus: s.a + 0.89, linguist: s.w('linguist'), berkeley: s.w('berkeley'), software: s.w('software'), listen: s.w('listen') });
+const leaning = (s) => ({ start: s.a, runs: s.a - 2, pull: s.w('thing') + 0.32, fall: s.w('sure') + 0.3 });
 const oneClick = (s) => ({ a: s.w('vowels'), i: s.w('in there') });
+const torn = (s) => ({ split: s.w('split'), ninety: s.w('ninety'), million: s.w('million'), years: s.w('years'), ago: s.w('ago') });
+const sings = (s) => ({ start: s.a, good: s.w('good'), morning: s.w('morning') });
 const empty = (s) => ({ start: s.a - 0.1, pops: [s.w('we don'), s.w('know'), s.w('yet') - 0.05, s.w('yet') + 0.3, s.w('don') + 0.1] });
+const copying = (s) => ({ start: s.a, first: s.w('programs') - 0.42, step: 0.285, rise: s.w('repeat') + 0.35, vowel: s.w('vowels'), shut: s.w('weren') + 0.05 });
+const reading = (s) => ({ start: s.a, news: s.w('news') });
+const scarred = (s) => ({ start: s.a, slowly: s.w('slowly'), scars: s.w('scars'), flight: s.w('flight'), much: s.w('too much') });
+const knocking = (s) => ({ found: s.w('found'), weak: s.w('weak'), spot: s.w('spot'), drug: s.w('drug'), aimed: s.w('aimed'), there: s.w('that spot'), phases: [s.w('now in') - 0.02, s.w('its final'), s.w('final') + 0.1], testing: s.w('trials') });
 
 export default (T) => [
   {
@@ -37,11 +52,71 @@ export default (T) => [
     draw: (ctx, t, s) => coastRoad(ctx, t, listening(s)),
     out: (next) => way(0.42, 1.15, (ctx, u, how) => roadSwells(ctx, u, how, riding(next.s), listening(how.s))),
   },
-  { id: '1.06', draw: (ctx, t, s) => whaleRide(ctx, t, riding(s), ON_ROAD(T)) },
-  { id: '1.07', draw: (ctx, t, s) => sleepers(ctx, t, asleep(s)) },
-  { id: '1.11', pre: 0.76, screen: [980, 250, 760], fromClip: way(0.05, 0.8, cardToClick), draw: (ctx, t, s) => vowels(ctx, t, oneClick(s)) },
-  { id: '1.14', draw: (ctx, t, s) => fromBelow(ctx, t, empty(s)) },
+  {
+    id: '1.06',
+    draw: (ctx, t, s) => whaleRide(ctx, t, riding(s), onRoad(T)),
+    out: (next) => way(0.36, 1.2, (ctx, u, how) => sinksDown(ctx, u, how, asleep(next.s))),
+  },
+  {
+    id: '1.07',
+    draw: (ctx, t, s) => sleepers(ctx, t, asleep(s)),
+    out: (next) => way(0.4, 1.15, (ctx, u, how) => clicksToCable(ctx, u, how, hears(next.s), asleep(how.s).start, (c) => sleepers(c, how.t, { start: asleep(how.s).start }, { clicks: false }))),
+  },
+  {
+    id: '1.08',
+    draw: (ctx, t, s) => attic(ctx, t, hears(s)),
+    out: () => way(0.4, 1.05, lineToGround),
+  },
+  {
+    id: '1.09',
+    draw: (ctx, t, s) => clicksWall(ctx, t, leaning(s)),
+    out: () => way(0.5, 0.5, (ctx, u, how) => patchToCard(ctx, u, how, clipWater)),
+  },
+  {
+    id: '1.11',
+    pre: 0.76,
+    screen: [980, 250, 760],
+    fromClip: way(0.05, 0.8, cardToClick),
+    draw: (ctx, t, s) => vowels(ctx, t, oneClick(s)),
+    out: (next) => way(0.12, 1.05, (ctx, u, how) => openingsToHalves(ctx, u, how, oneClick(how.s), torn(next.s))),
+  },
+  {
+    id: '1.12',
+    draw: (ctx, t, s) => familyPhoto(ctx, t, torn(s)),
+    out: () => way(0.35, 1.1, (ctx, u, how) => halvesToHeads(ctx, u, how, torn(how.s))),
+  },
+  {
+    id: '1.13',
+    draw: (ctx, t, s) => twoHeads(ctx, t, sings(s)),
+    out: () => way(0.3, 1.1, steamToBubbles),
+  },
+  {
+    id: '1.14',
+    draw: (ctx, t, s) => fromBelow(ctx, t, empty(s)),
+    out: (next) => way(0.35, 1.1, (ctx, u, how) => surfaceToCable(ctx, u, how, copying(next.s))),
+  },
+  {
+    id: '1.15', // and 1.16
+    draw: (ctx, t, s) => parrots(ctx, t, copying(s)),
+    out: (next) => way(0.3, 1.1, (ctx, u, how) => parrotsToPapers(ctx, u, how, copying(how.s), reading(next.s))),
+  },
+  {
+    id: '1.17',
+    draw: (ctx, t, s) => breakfast(ctx, t, reading(s)),
+    out: (next) => way(0.35, 1.2, (ctx, u, how) => pageToTree(ctx, u, how, reading(how.s), scarred(next.s))),
+  },
+  {
+    id: '1.18',
+    draw: (ctx, t, s) => treeThenStairs(ctx, t, scarred(s)),
+    out: () => way(0.3, 1.0, toTheWall),
+  },
+  {
+    id: '1.19',
+    draw: (ctx, t, s) => barkWall(ctx, t, knocking(s)),
+  },
 ];
 /** The seconds of the road for the picture after it */
-const ON_ROAD = (T) => { const start = T.G('Nobody can warn'); const next = T.G('Number twenty-nine'); return { start: start - 0.5, california: T.G('California yet'), back: T.G('now there', 0, start) - 0.2, listen: T.G('listen for'), end: next - 0.42 }; };
-export { restSpot };
+function onRoad(T) {
+  const [start, next] = [T.G('Nobody can warn'), T.G('Number twenty-nine')];
+  return { start: start - 0.5, california: T.G('California yet'), back: T.G('now there', 0, start) - 0.2, listen: T.G('listen for'), end: next - 0.42 };
+}

@@ -2,7 +2,7 @@
 import {
   art, blob, canvas, circlePts, clamp, form, glide, H, halo, limb, lin, memo, mix, mixHex, osc, plate, prng, q4, resample, rgba, s2, sh, soft, stage, trace, type, W, xo,
 } from '../../../../bausatz/index.mjs';
-import { airBubble, rays, specks, water } from './s1a_deep.mjs';
+import { airBubble, rays, sleepers, specks, water } from './s1a_deep.mjs';
 import { WHO } from './look.mjs';
 import { lying, lyingShade } from './s1a_lying.mjs';
 import { box, still } from './s1a_parts.mjs';
@@ -291,6 +291,22 @@ export function youThere(ctx, t, when, road) {
   const heave = 0.004 * long * Math.sin((t - when.start) * 1.9) * s2(lin(when.start, when.start + 0.8, t));
   const size = 1.75 * camera(road.end, road).k(0) * (long / 5300) * mix(1, 0.82, lin(5300, 2420, long));
   lying(ctx, x, y + heave + 4 * (long / 5300), size, { ...WHO.you, t, hush: 1, l: 1, tip: 0.012 });
+}
+
+/** 1.06 ⇒ 1.07: we sink. One and the same water all the way down, the whale stays above, the sleepers come up from below */
+export function sinksDown(ctx, u, { before, t }, asleep) {
+  const way = 970 * q4(u);
+  water(ctx, 210 + way);
+  if (way < 969) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(-60, -60, W + 120, H + 60 - way);
+    ctx.clip();
+    ctx.translate(0, -way);
+    before(ctx);
+    ctx.restore();
+  }
+  sleepers(ctx, t, asleep, { bg: false, dy: 970 - way });
 }
 
 /** 1.05 ⇒ 1.06: the land goes under, the road swells and is a back. You do not move */

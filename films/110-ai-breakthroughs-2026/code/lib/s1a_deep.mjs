@@ -87,7 +87,7 @@ export function sleepers(ctx, t, { start, words }, { bg = true, dy = 0, clicks =
   ctx.save();
   ctx.translate(0, dy);
   halo(ctx, 1080, -120, 1000, '#5fb7e0', 0.42, { grain: 0 });
-  rays(ctx, t, 0.8, { low: 1080, lean: 60, count: 11, seed: 8 });
+  rays(ctx, t, 0.8 * lin(700, 60, dy), { low: 1080, lean: 60, count: 11, seed: 8 });
   for (const [x, y, long, tone, phase] of SLEEPERS) {
     const near = long / 900;
     const [px, py, turn] = [x + osc(t, 9 * near, phase), y + 10 * near * Math.sin(t * 0.7 + phase), Math.PI / 2 + 0.03 * Math.sin(t * 0.45 + phase)];
@@ -223,10 +223,16 @@ export function vowels(ctx, t, when, { shapes = true } = {}) {
 export const openings = (t, when) => { const { round, slim, leave } = vowelState(t, when); return [openingPts({ ...ROUND, x: mix(960, ROUND.x, round) }, round), openingPts({ ...SLIM, x: mix(960, SLIM.x, leave) }, slim * leave)]; };
 
 /** 1.10 ⇒ 1.11: the card draws together to one bright stroke, a single click. The water stays, the ground of the sea comes up below it */
-export function cardToClick(ctx, u, { before, after }) {
+export function cardToClick(ctx, u, { before, after, t }) {
   const rise = q4(u);
   if (u <= 0) { before(ctx); return; }
   before(ctx);
+  ctx.save(); // where the card hung there is water now
+  ctx.beginPath();
+  ctx.rect(CARD.x - 20, CARD.y - 20, CARD.w + 60, CARD.h + 70);
+  ctx.clip();
+  clipWater(ctx, t, 1 - u);
+  ctx.restore();
   ctx.save(); // the new depth rises from below
   ctx.beginPath();
   const edge = mix(H + 60, -160, rise);
@@ -236,7 +242,8 @@ export function cardToClick(ctx, u, { before, after }) {
   ctx.restore();
   if (u >= 0.999) return;
   const lid = s2(lin(0, 0.86, u));
-  const [x, y] = [mix(CARD.x + CARD.w / 2, 960, s2(u)), mix(CARD.y + CARD.h / 2, 372, s2(u))];
+  const on = s2(lin(0, 0.72, u));
+  const [x, y] = [mix(CARD.x + CARD.w / 2, 960, on), mix(CARD.y + CARD.h / 2, 372, on)];
   const [w, h] = [mix(CARD.w + 24, 10, lid ** 0.8), mix(CARD.h + 24, 224, lid)];
   halo(ctx, x, y, 200 + w * 0.5, '#fff0c0', 0.6 * lid);
   ctx.save();
