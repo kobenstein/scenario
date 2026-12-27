@@ -27,7 +27,7 @@ Stand 26.12.2026. Konto A ist das Projekt, in dem der Kanal bisher entstanden is
 
 Pfade unter `/mnt/project-files/` gibt es nur in Konto A. Kleine Textdateien von dort liegen unter gleichem Pfad im privaten Repo in `projektordner/`. `tools/sync_projektordner.py` in Konto B nicht benutzen.
 
-Die geplanten Aufgaben laufen nur in Konto A. In Konto B nicht noch einmal anlegen, sonst gehen Mails und Kommentare doppelt raus.
+Die geplanten Aufgaben laufen nur in Konto A. In Konto B nicht noch einmal anlegen, sonst gehen Mails und Kommentare doppelt raus. Einzige Ausnahme ist der Kurs-Kommentar: Bei eigenen Filmen setzt und pinnt ihn Konto B selbst, mit einem einmaligen Termin kurz nach der Sendezeit (Skill `good-takeoff-upload` §4, Lino 27.12.).
 
 ## Übergabe Film #111 „AI Insiders: 2027 Will Feel Like 10 Years“
 
