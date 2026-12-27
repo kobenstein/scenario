@@ -218,7 +218,7 @@ export function piano(ctx, t, s) {
 }
 /** From 4.14: the stones along the edge of the puddle, one light, one dark, stand up in a row and grow into the keys */
 const LANES = 22;
-export const intoKeys = way(0.45, 1.1, (ctx, u, { before, after, t, s, next }) => {
+export const intoKeys = way(0.45, 1.06, (ctx, u, { before, after, t, s, next }) => {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const cam = viewAt(t, when(next));

@@ -254,6 +254,6 @@ export const opens = way(0.3, 0.75, (ctx, u, { before, after }) => {
   ctx.clip();
   after(ctx);
   ctx.restore();
-  form(ctx, [...top.map(([x, y]) => [x, y - 3]), ...top.map(([x, y]) => [x, y + 7]).toReversed()], '#ffc998');
+  form(ctx, [...top.map(([x, y]) => [x, y - 3]), ...top.map(([x, y]) => [x, y + 7]).toReversed()], rgba('#ffc998', Math.round(20 * lin(0, 0.2, u)) / 20));
   return null;
 });
