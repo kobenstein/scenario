@@ -6,12 +6,13 @@ import {
 import { handAt } from '../../../../bausatz/hands.mjs';
 import { line, lit } from './line.mjs';
 import { crowd, GOLD, WHO } from './look.mjs';
+import { alongTheWall, five, swing } from './s3_cellar.mjs';
 import { bathroomWindow, handNow, sceneHand, windowGlow } from './s3_force.mjs';
 import * as my from './s3_parts.mjs';
 
 const STOREY = 430;
 const SLAB = 44; // the sheets that every floor is made of
-const HALF = 640; // half the width of the house
+export const HALF = 640; // half the width of the house
 const DEEP = 380; // of a room
 const LENS = 1500;
 const PERSON = 288;
@@ -30,7 +31,7 @@ function houseEye(t, s) {
   const roof = [0, ROOF + 1019, -372, 1.35];
   const base = kf(t, [
     [start, [0, 304, 540, 1]], [grown, [0, ROOF - 0.55 * STOREY, 560, 0.84], (u) => u * u * (3 - 2 * u) * 0.55 + u * 0.45], [down, [0, ROOF - 0.5 * STOREY, 560, 0.84]], [land, [215, 118, 585, 1.5]],
-    [cellar, [222, 110, 585, 1.53]], [cellar + 0.95, [0, -322, 404, 1]], [up, [0, -318, 402, 1.02]], [top, roof], [near, [0, ROOF + 1012, -368, 1.36]], [near + 1.05, [205, ROOF + 724, -532, 1.9]],
+    [cellar, [222, 110, 585, 1.53]], [cellar + 0.95, [0, -322, 404, 1]], [up, [0, -318, 306, 1.02]], [top, roof], [near, [0, ROOF + 1012, -368, 1.36]], [near + 1.05, [205, ROOF + 724, -532, 1.9]],
   ]);
   // on its two long ways the camera steps back until it sees the whole house. Close by, one lit floor after the other rushed past and flashed
   const away = Math.sin(Math.PI * s2(lin(down, land, t))) + Math.sin(Math.PI * s2(lin(up, top, t)));
@@ -329,9 +330,9 @@ function shell(ctx, v, i, t, s) {
 }
 
 // ── 3.11 · the foundation ──
-const COURSE = 120;
+export const COURSE = 120;
 const WORDS = ['I', 'T', '', 'H', 'O', 'L', 'D', 'S'];
-const STONES = Array.from({ length: 5 }, (_, row) => {
+export const STONES =Array.from({ length: 5 }, (_, row) => {
   const random = prng(60 + row);
   const shifted = row % 2 === 0;
   return Array.from({ length: shifted ? 9 : 8 }, (_, i) => {
@@ -341,7 +342,7 @@ const STONES = Array.from({ length: 5 }, (_, row) => {
     return { row, i, x0, x1, y: -row * COURSE, loose: [9 * (random() - 0.5), 8 * (random() - 0.5), 0.05 * (random() - 0.5)], letter: row === 1 ? WORDS[i] : '', tone: random() };
   });
 }).flat();
-const stone = (index, gold) => art(`stone ${index} ${gold}`, 184, 144, (c) => {
+export const stone = (index, gold) => art(`stone ${index} ${gold}`, 184, 144, (c) => {
   const { x0, x1, letter, tone } = STONES[index];
   const wide = x1 - x0;
   c.translate(92, 72);
@@ -417,59 +418,12 @@ function foundation(ctx, v, t, s) {
     line(ctx, [[fx, top + 6], [fx, foot - 4]], { t, w: 6, a: Math.min(1, 14 * share, 14 * (1 - share)) });
   }
 }
-const CHECKERS = [WHO.colleague, crowd(5), WHO.colleagueB, crowd(16), crowd(11)];
-const PLACES = [-470, -235, 0, 235, 470];
-/** The five with their helmets, seen from behind: they knock at the wall one after the other, the fifth one twice */
-function fiveCheck(ctx, v, t, s) {
-  const first = s.w('five') + 0.02;
-  const come = s2(lin(s.w('Now a machine') + 0.25, s.w('proof'), t));
-  if (v.put(0, 0)[1] > H) return;
-  const again = s.w('agree') + 0.34;
-  CHECKERS.forEach((who, i) => {
-    const [px, py] = v.put(mix(PLACES[i] + (i < 2.5 ? -900 : 900), PLACES[i], c3o(come)), -5 * COURSE - 8, -150);
-    const h = PERSON * 1.14 * v.k(-150);
-    const when = first + 0.3 * i;
-    const hit = (moment) => Math.max(0, 1 - Math.abs(t - moment) / 0.1);
-    const up = s2(lin(when - 0.34, when - 0.06, t)) * (1 - s2(lin((i === 4 ? again : when) + 0.2, (i === 4 ? again : when) + 0.52, t)));
-    const beat = Math.max(hit(when), i === 4 ? hit(again) : 0);
-    const nod = Math.max(0, Math.sin(Math.PI * lin(when + 0.3, when + 0.66, t))) + Math.max(0, Math.sin(Math.PI * lin(when + 0.72, when + 1.0, t))) * 0.7;
-    const walking = come > 0 && come < 1 ? 0.8 : 0;
-    ctx.save();
-    castOnFloor(ctx, px, py, h);
-    ctx.restore();
-    const reach = up > 0.02;
-    personF(ctx, px, py + 5 * nod, h, { ...who, back: 1, t: t + i, ph: come * 3 + i * 0.3, amp: walking * (1 - come), arms: reach ? 'reach' : 'down', raise: 0.36 * up + 0.05 * beat, lean: 5 * beat, nod: 0.25 - 1.1 * nod, l: 0.9, r: 0.5, shade: 0.7 });
-    helmet(ctx, px + (5 * beat * h) / 1000, py + 5 * nod - h * 0.006 * Math.sin((t + i) * 1.85) + 9 * nod, h, i);
-    if (beat > 0) {
-      const [hx, hy] = [px + 0.196 * h, py - 0.79 * h];
-      ctx.save();
-      ctx.lineWidth = 4;
-      for (const k of [0, 1]) {
-        ctx.strokeStyle = rgba('#fff3c4', 0.8 * beat);
-        ctx.beginPath();
-        ctx.arc(hx, hy, 20 + 26 * (1 - beat) + 18 * k, -2.5, -0.6);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-  });
-  const label = at(t, first - 0.05, 0.5);
-  if (t <= first - 0.05) return;
-  const [lx, ly] = v.put(0, -5 * COURSE - 74, -150);
-  ctx.save();
-  ctx.globalAlpha *= clamp(1.4 * label);
-  type(ctx, '5', lx - 190, ly + 34 + 26 * (1 - label), { size: 126, color: '#ffe7a4', align: 'center' });
-  type(ctx, 'PHYSICISTS', lx - 134, ly + 24 + 26 * (1 - label), { size: 46, font: 'sans', weight: 600, sp: 10, color: '#ffe7a4' });
-  ctx.restore();
-}
-const castOnFloor = (ctx, x, y, h) => form(ctx, (c) => c.ellipse(x, y + 4, 0.17 * h, 0.035 * h, 0, 0, 7), 'rgba(6,6,28,.6)');
-function helmet(ctx, x, y, h, i) {
-  const [base, light, dark] = [['#dfe5f2', '#fff4d0', '#6d78a8'], ['#4b78c4', '#ffe9b4', '#1f3672'], ['#e9dfc8', '#fff4d0', '#8d7d92']][i % 3];
-  scaled(ctx, x, y, h / 1000, (c) => {
-    form(c, (q) => blob(q, [[-76, -944, 1], [-74, -1000], [-40, -1040], [0, -1050], [40, -1040], [74, -1000], [76, -944, 1]], { k: 0.45 }), base, sh(-78, -980, 10, -980, light, 0.95), sh(80, -960, 0, -980, dark, 0.85));
-    form(c, (q) => blob(q, [[-92, -950], [-60, -962], [0, -966], [60, -962], [92, -950], [60, -936], [0, -932], [-60, -936]]), base, sh(-92, -950, 0, -950, light, 0.9), sh(94, -940, 0, -950, dark, 0.9));
-    form(c, [[-9, -1056], [9, -1056], [11, -964], [-11, -964]], mixHex(base, dark, 0.25), sh(-10, -1000, 6, -1000, light, 0.8));
-  });
+/** The five who check it, and the camera that swings round to them and back again: s3_cellar.mjs */
+function inTheCellar(ctx, v, t, s) {
+  if (t < s.w('Now a machine') - 0.2 || v.put(0, 0)[1] > H) return;
+  const { e } = swing(t, s);
+  if (e <= 0) five(ctx, v, t, s);
+  else alongTheWall(ctx, v, t, s, e < 1 ? my.sheet(3, (c) => theHouse(c, v, t, s)) : null);
 }
 
 // ── 3.12 · the roof ──
@@ -717,8 +671,7 @@ function street(ctx, v) {
   if (y > H + 20 || y < -80) return;
   form(ctx, [[-40, y - 3], [W + 40, y - 3], [W + 40, y + 46 * v.zoom], [-40, y + 46 * v.zoom]], '#2a2450', sh(0, y - 6, 0, y + 30, '#8a5c74', 0.8));
 }
-function sceneHouse(ctx, t, s, { fingers = null, u = 1 } = {}) {
-  const v = houseEye(t, s);
+function theHouse(ctx, v, t, s, { fingers = null, u = 1 } = {}) {
   outsideTheHouse(ctx, v);
   foundation(ctx, v, t, s);
   street(ctx, v);
@@ -726,7 +679,11 @@ function sceneHouse(ctx, t, s, { fingers = null, u = 1 } = {}) {
   pillars(ctx, v, u, fingers, t);
   shell(ctx, v, -1, t, s);
   for (let i = 0; i < 6; i++) shell(ctx, v, i, t, s);
-  fiveCheck(ctx, v, t, s);
+}
+function sceneHouse(ctx, t, s, options) {
+  const v = houseEye(t, s);
+  theHouse(ctx, v, t, s, options);
+  inTheCellar(ctx, v, t, s);
   roofTop(ctx, v, t, s);
   if (v.dusk > 0.01) { // while floor after floor goes by it is dimmer, light and dark lie closer together
     ctx.save();

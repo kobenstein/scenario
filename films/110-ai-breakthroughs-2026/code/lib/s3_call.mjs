@@ -1,10 +1,9 @@
-// Place four, rows 3.40 and 3.41: her words run through the telephone line to a dark hall, where three grandchildren share one phone, ear to ear to ear.
-// Then the camera goes back, her voice crosses the whole picture as a golden wave, and the wave opens: behind it is the real Mary (clip C6).
+// Place four, rows 3.40 and 3.41: her words run through the telephone line to a dark hall, where three grandchildren hold one phone, and its light is in their faces.
+// Then the camera goes back, her voice crosses the whole picture as a golden wave, they look up after it, and the wave opens: behind it is the real Mary (clip C6).
 import {
-  art, clamp, dress, form, H, halo, lin, memo, mix, personF, prng, q4, s2, sh, spline, trace, type, W, xo,
+  art, clamp, dress, form, H, halo, limb, lin, memo, mix, personF, prng, q4, s2, sh, spline, trace, type, W, xo,
 } from '../../../../bausatz/index.mjs';
 import { GOLD } from './look.mjs';
-import { inHand, SCREEN } from './phone.mjs';
 import { heardFrom } from './s3_mary.mjs';
 import * as my from './s3_parts.mjs';
 import { sceneRug, voice } from './s3_voice.mjs';
@@ -75,41 +74,75 @@ function kid(ctx, i, x, y, h, lean, options) {
   personF(ctx, 0, 0.792 * h, h, { ...KIDS[i], arms: 'none', shade: 0.75, ...options });
   ctx.restore();
 }
-const PHONE = { x: 960, y: 610, size: 600 };
-/** What the phone shows: a call that is waiting for her voice, then her voice */
-function screenOf(c, t, speaks) {
-  form(c, my.box(-SCREEN.w / 2, -SCREEN.h / 2, SCREEN.w, SCREEN.h), '#d6f4ea', sh(0, 420, 0, -240, '#8fd0c6', 0.7));
-  for (let i = 0; i < 3; i++) { // rings, as long as nobody says anything
-    const u = (t * 0.55 + i / 3) % 1;
-    c.strokeStyle = `rgba(16,92,98,${(0.6 * (1 - u) * (1 - speaks)).toFixed(3)})`;
-    c.lineWidth = 9;
+/** We look at them past the back of the phone: its screen shines in their faces. w × h, its upper edge at y */
+const PHONE = { x: 960, y: 648, w: 344, h: 690 };
+const backOfPhone = () => art('back of the phone in the hall', 460, 800, (c) => {
+  c.translate(230, 50);
+  const { w, h } = PHONE;
+  form(c, (q) => q.roundRect(-w / 2, 0, w, h, 54), '#dffbf0');
+  form(c, (q) => q.roundRect(-w / 2 + 7, 7, w - 14, h, 48), '#123845', sh(0, -10, 0, 120, '#4a9a98', 0.55), sh(0, 700, 0, 200, '#061820', 0.8));
+  form(c, (q) => q.roundRect(-w / 2 + 34, 34, 118, 118, 34), '#0b2530', sh(-w / 2 + 20, 20, -w / 2 + 90, 90, '#5fa9a4', 0.5));
+  for (const [x, y, r] of [[-w / 2 + 66, 66, 22], [-w / 2 + 118, 118, 22], [-w / 2 + 120, 64, 9]]) {
+    form(c, (q) => q.arc(x, y, r, 0, 7), '#04141c');
+    if (r > 10) form(c, (q) => q.arc(x - 6, y - 7, 6, 0, 7), '#8fd6cc');
+  }
+  // a sticker, a sun that has been scratched a little
+  form(c, (q) => q.arc(0, 236, 32, 0, 7), '#e9b04a', sh(-30, 200, 4, 236, '#fff0b8', 0.7));
+  c.strokeStyle = '#e9b04a';
+  c.lineWidth = 8;
+  c.lineCap = 'round';
+  for (let i = 0; i < 9; i++) {
+    const angle = (i / 9) * 2 * Math.PI + 0.2;
     c.beginPath();
-    c.arc(0, -40, 34 + 130 * u, 0, 7);
+    c.moveTo(43 * Math.cos(angle), 236 + 43 * Math.sin(angle));
+    c.lineTo(55 * Math.cos(angle), 236 + 55 * Math.sin(angle));
     c.stroke();
   }
-  form(c, (q) => q.arc(0, -40, 32, 0, 7), '#12686c');
-  if (speaks > 0) voice(c, waveAt(t, -40, 70 * speaks, { x0: -190, x1: 190, count: 60 }), { t, wide: 22, a: speaks });
+}, 1.4);
+/** Four fingers round the edge of the phone and the sleeve they come from. side −1 = the hand on the left */
+function holdsEdge(ctx, side, look, sleeve) {
+  const edge = PHONE.x + side * (PHONE.w / 2);
+  const [skin, lit, dark] = look.skin;
+  const x = (px) => edge + side * px;
+  form(ctx, limb(sleeve.map(([px, py]) => [x(px), py]), [150, 124, 92]), look.coat[0], sh(x(260), 1100, x(40), 900, look.coat[2], 0.7), sh(x(-20), 760, x(70), 900, look.coat[1], 0.6));
+  form(ctx, limb([[x(78), 936], [x(34), 884], [x(14), 836]], [66, 62, 46]), skin, sh(x(120), 980, x(40), 880, dark, 0.7), sh(x(0), 790, x(30), 860, lit, 0.8));
+  for (let i = 3; i >= 0; i--) {
+    const y = 786 + i * 47;
+    const long = [66, 82, 78, 58][i];
+    form(ctx, limb([[x(26), y + 6], [x(-0.55 * long), y], [x(-long), y + 7]], [27, 24, 19]), skin, sh(0, y + 34, 0, y - 6, dark, 0.75), sh(x(34), y - 10, x(-4), y, lit, 0.85));
+  }
 }
 function three(ctx, t, m, gold) {
   ctx.drawImage(hall(), HALL.x, HALL.y, HALL.w, HALL.h);
   const breath = 5 * Math.sin(t * 1.5);
-  const hush = s2(lin(m.who - 0.2, m.who + 0.5, t)); // they come closer and hold their breath
-  const beat = gold * Math.sin(t * 12) * 0.5;
-  halo(ctx, 960, 900, 1500, '#031018', 0.7, { grain: 0.1, op: 'source-over', flat: 0.7 });
-  kid(ctx, 1, 966, mix(150, 186, hush) + breath * 0.4, 2560, 0.02 * Math.sin(t * 0.9), { t, turn: 0.12, nod: -0.8, l: 0.7, r: 0.7 });
-  kid(ctx, 0, mix(610, 654, hush), mix(516, 496, hush) + breath * 0.6, 2800, mix(0.12, 0.18, hush), { t: t + 1, turn: 0.42 + 0.04 * beat, nod: -0.15, l: 0.12, r: 1 });
-  kid(ctx, 2, mix(1316, 1270, hush), mix(570, 548, hush) + breath * 0.6, 2700, -mix(0.11, 0.18, hush), { t: t + 2, turn: -0.42 - 0.04 * beat, nod: -0.1, l: 1, r: 0.12 });
+  const hush = s2(lin(m.who - 0.2, m.who + 0.6, t)); // they come closer and hold their breath
+  const up = s2(lin(m.b + 0.12, m.b + 0.85, t)); // then her voice rises, and they look up after it
   const speaks = lin(m.b - 0.05, m.b + 0.25, t);
-  halo(ctx, PHONE.x, PHONE.y - 40, 860, '#bff2e4', 0.5 * (1 - 0.5 * speaks), { grain: 0.4 });
-  inHand(ctx, PHONE.x, PHONE.y + 20, PHONE.size, { look: KIDS[1].look, t, l: 0.5, r: 0.5, top: 0.5, shade: 0.85, elbow: [1130, 1720], show: (c) => screenOf(c, t, speaks) });
-  halo(ctx, PHONE.x, PHONE.y - 30, 330, '#eafff4', 0.35 * (1 - 0.6 * speaks), { grain: 0.15 });
+  const rings = 0.5 + 0.5 * Math.cos(t * 5.2); // as long as nobody says anything the light of the call comes and goes
+  const light = (0.75 + 0.25 * rings) * (1 - speaks) + 0.45 * speaks;
+  halo(ctx, 960, 900, 1500, '#031018', 0.7, { grain: 0.1, op: 'source-over', flat: 0.7 });
+  kid(ctx, 1, 972, mix(214, 236, hush) + breath * 0.4, 2500, 0.03 * Math.sin(t * 0.9) - 0.03, { t, turn: 0.1 + 0.14 * up, nod: mix(-0.85, 0.75, up), l: 0.8, r: 0.8, shade: 0.9 });
+  kid(ctx, 0, mix(486, 566, hush), mix(440, 424, hush) + breath * 0.6, 2700, mix(0.05, 0.15, hush) - 0.1 * up, { t: t + 1, turn: mix(0.78, 0.6, up), nod: mix(-0.5, 0.8, up), l: 0.1, r: 1, shade: 0.9 });
+  kid(ctx, 2, mix(1452, 1366, hush), mix(486, 468, hush) + breath * 0.6, 2600, -mix(0.05, 0.15, hush) + 0.1 * up, { t: t + 2, turn: -mix(0.8, 0.62, up), nod: mix(-0.45, 0.85, up), l: 1, r: 0.1, shade: 0.9 });
+  // the screen shines up at them from behind the phone
+  halo(ctx, PHONE.x, PHONE.y + 40, 820, '#a9ecdd', 0.62 * light, { grain: 0.4 });
+  halo(ctx, PHONE.x, PHONE.y + 60, 380, '#eafff4', 0.7 * light, { grain: 0.15 });
+  if (speaks > 0) halo(ctx, PHONE.x, PHONE.y + 20, 620, GOLD.base, 0.6 * speaks, { grain: 0.35 });
+  ctx.save();
+  ctx.translate(PHONE.x, PHONE.y + 0.4 * breath);
+  ctx.rotate(0.012 * Math.sin(t * 0.9));
+  ctx.drawImage(backOfPhone(), -230, -50, 460, 800);
+  ctx.restore();
+  holdsEdge(ctx, -1, KIDS[0].look, [[330, 1300], [250, 1080], [96, 960]]);
+  holdsEdge(ctx, 1, KIDS[2].look, [[330, 1320], [250, 1090], [96, 964]]);
 }
 
 /** The camera is right among them, then goes back until there is room for her voice above them. back 0..1 */
+const LOW = 1000;
 function seenFromAbove(ctx, back, draw) {
   const k = mix(1, 0.6, back);
   ctx.save();
-  ctx.translate(960, mix(540, 1030, back));
+  ctx.translate(960, mix(540, LOW, back));
   ctx.scale(k, k);
   ctx.translate(-960, -540);
   draw(ctx);
@@ -130,7 +163,7 @@ export function sceneCall(ctx, t, s, { waveOn = true } = {}) {
   ctx.restore();
   if (gold > 0) { // now her voice lights them from above, everything below goes dark
     ctx.save();
-    ctx.globalAlpha *= 0.62 * gold;
+    ctx.globalAlpha *= 0.44 * gold;
     const dark = ctx.createLinearGradient(0, 560, 0, H);
     dark.addColorStop(0, 'rgba(3,18,28,0)');
     dark.addColorStop(1, 'rgba(3,14,24,1)');
@@ -140,14 +173,15 @@ export function sceneCall(ctx, t, s, { waveOn = true } = {}) {
     ctx.fillRect(0, 0, W, H);
     ctx.restore();
     halo(ctx, 960, WAVE_Y, 1300, GOLD.base, 0.34 * gold, { flat: 0.5, grain: 0.5 });
+    halo(ctx, 960, 800, 460, GOLD.base, 0.4 * gold, { flat: 0.42, grain: 0.35 }); // and it lies on their hair and faces
   }
   const u = q4(lin(m.b - 0.02, m.b + 0.62, t));
   if (waveOn && u > 0) {
     // it rises out of the phone and spreads to both sides
-    const y = mix(mix(570, 1040, back), WAVE_Y, s2(u));
+    const y = mix(mix(PHONE.y, LOW + 0.6 * (PHONE.y - 540), back), WAVE_Y, s2(u));
     wave(ctx, t, y, loudness(t, m), { from: 0.5 - 0.5 * u, to: 0.5 + 0.5 * u, wide: mix(12, 34, u) });
   }
-  const name = xo(lin(m.mary + 0.28, m.mary + 0.8, t));
+  const name = xo(lin(m.mary + 0.46, m.mary + 0.96, t)); // not before the wave has passed and there is room for it
   type(ctx, 'MARY', 960, 566 + 40 * (1 - name), { size: 168, align: 'center', color: '#fff6dc', a: clamp(2 * name) });
   const how = xo(lin(m.speaking - 0.08, m.speaking + 0.4, t));
   type(ctx, 'SPEAKING THROUGH THE CHIP', 960 + 5, 640 + 24 * (1 - how), { size: 47, font: 'sans', weight: 600, sp: 9, align: 'center', color: '#fff6dc', a: clamp(2 * how) });
