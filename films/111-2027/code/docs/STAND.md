@@ -1,23 +1,23 @@
 # Film 111 · Stand des Baus
 
-Stand 27.12.2026, 05:45 Wien. Text, Stimme, Clips, Musik und Untertitel sind fertig (1.055,7 s). **Alle sieben Teile des Bilds stehen.** Alle Teile sind einmal kritisiert, und alle Muss-Punkte daraus sind behoben. Jetzt läuft die zweite Benotung mit neuen Kritikern (Konto B, Branch `claude/project-thread-ib2j2q`). Wer weiterbaut, steht in `films/belegung/111.json` auf main.
+Stand 27.12.2026, 06:05 Wien. Text, Stimme, Clips, Musik und Untertitel sind fertig (1.055,7 s). **Alle sieben Teile des Bilds stehen.** Alle Teile sind einmal kritisiert, und alle Muss-Punkte daraus sind behoben. Jetzt läuft die zweite Benotung mit neuen Kritikern (Konto B, Branch `claude/project-thread-ib2j2q`). Wer weiterbaut, steht in `films/belegung/111.json` auf main.
 
 | Teil | Sekunden | Datei | Gebaut | Kritik | Geräusche |
 |---|---|---|---|---|---|
 | Hook | 0,6 bis 61,0 | `scenes/hook.mjs` | ja | Runde 2: 8, danach ausgebessert | `audio/sfx/hook.json` fertig |
 | Station 1 | 61,0 bis 221,0 | `scenes/s1.mjs` | ja | 7,5, danach alle Muss-Punkte ausgebessert | `audio/sfx/s1.json` fertig |
-| Station 2 | 221,0 bis 382,85 | `scenes/s2.mjs` | ja | 6,5, danach alle Muss-Punkte ausgebessert | `audio/sfx/s2.json`, nach der Kritik gegen `geraeusche-s2.md` abgleichen |
+| Station 2 | 221,0 bis 382,85 | `scenes/s2.mjs` | ja | 6,5, danach alle Muss-Punkte ausgebessert | `audio/sfx/s2.json` fertig, an die ausgebesserten Bilder angepasst |
 | Station 3 | 382,85 bis 580,49 | `scenes/s3.mjs` | ja | 7, danach alle Muss-Punkte ausgebessert | `audio/sfx/s3.json` fertig |
-| Station 4 | 580,49 bis 770,34 | `scenes/s4.mjs` | ja | 7,5, danach alle Muss-Punkte ausgebessert | Liste `geraeusche-s4.md` |
-| Station 5 | 770,34 bis 914,71 | `scenes/s5.mjs` | ja | 7,5, danach alle Muss-Punkte ausgebessert | Liste `geraeusche-s5.md` |
-| Schluss | 914,71 bis 1.055,7 | `scenes/s6.mjs` | ja | 7,5, danach alle Muss-Punkte ausgebessert | Liste `geraeusche-s6.md` |
+| Station 4 | 580,49 bis 770,34 | `scenes/s4.mjs` | ja | 7,5, danach alle Muss-Punkte ausgebessert | `audio/sfx/s4.json` fertig |
+| Station 5 | 770,34 bis 914,71 | `scenes/s5.mjs` | ja | 7,5, danach alle Muss-Punkte ausgebessert | `audio/sfx/s5.json` fertig |
+| Schluss | 914,71 bis 1.055,7 | `scenes/s6.mjs` | ja | 7,5, danach alle Muss-Punkte ausgebessert | `audio/sfx/s6.json` fertig |
 
 ## Reihenfolge ab hier
 1. ✓ Kritik mit Ausbesserung an Station 2 und 4, jede geänderte Stelle angesehen.
 2. ✓ Abweichungen in `pictures.tsv`, `shots.md` und `MOTION.md` nachgetragen, neue Motive in `films/MOTIVE.md`, Lehren in `BAUBRIEF.md`.
 3. ✓ Station 5 und Schluss gebaut, kritisiert, ausgebessert und jede geänderte Stelle angesehen.
 4. **Läuft:** Neue Kritiker benoten alle Teile noch einmal (`auftraege/zweite-benotung.md`, in den Paaren Station 2 und 4, 3 und 5, 1 und Schluss, der Hook hat seine 8). Frei ab 8 ohne offenen Muss-Punkt, Zeile „Motion-Kritik ✓ – frei zum Render“ in `motion-kritik.md`.
-5. Geräusche je Station aus den Listen, dann `audio/mix.py` neu laufen lassen. Die Musik blendet seit der letzten Änderung vor jeder Werbung aus, mit dieser Fassung wurde noch nie gemischt.
+5. Geräusche: alle sieben Listen sind geschrieben (1.732 Klänge), Probe-Mischung mit −14,0 LUFS und −1,4 dBTP in Ordnung. Verschiebt die zweite Benotung noch Bilder, danach `sfx/moments.py` laufen lassen, die Listen nachziehen, `sfx/all.py` und `audio/mix.py` neu.
 6. main holen, Modell-Sperre für Film und Bausatz (siehe unten), Endrender auf den GitHub-Rechnern, Vergleich mit der Vorschau, `bausatz/master.py`, drei Standbilder mit Untertiteln ansehen.
 7. Upload, Studio-Schritte, Archiv.
 
@@ -50,7 +50,7 @@ Der Nachweis vom 26.12. deckt alle 207 Dateien des Bilds und den Bausatz (21 Dat
 Protokollseiten sparsam holen: Ein Aufruf von `list_events` mit `kinds: ["keep_alive"]` und `limit: 97` nennt nur die nächste Grenze, derselbe Aufruf ohne `kinds` und mit `limit: 100` legt die volle Seite ab. So braucht jede Seite nur eine Runde, und benachbarte Seiten überlappen um drei Ereignisse.
 
 ## Bausatz
-Er ist auf diesem Branch erweitert: Speichergrenzen, `pruefen.mjs`, `streifen.py`, gleitende Schrift (`typeGlides`) und der eigene Weg aus einem Clip (`fromClip`). Der Film braucht diese Fassung. Auf main kommt sie als eigener Pull Request samt `bausatz/modell-nachweis.json`, danach läuft die Sperre in jedem anderen Film im Bau einmal neu.
+Er ist auf diesem Branch erweitert: `moments` in `createFilm` (so viele Augenblicke mischt die Bewegungsunschärfe, dieser Film nimmt elf), Speichergrenzen, `pruefen.mjs`, `streifen.py`, gleitende Schrift (`typeGlides`) und der eigene Weg aus einem Clip (`fromClip`). Der Film braucht diese Fassung. Auf main kommt sie als eigener Pull Request samt `bausatz/modell-nachweis.json`, danach läuft die Sperre in jedem anderen Film im Bau einmal neu.
 
 ## Für den Upload
 - Titel: „AI Insiders: 2027 Will Feel Like 10 Years“. Thumbnails sind freigegeben: A „AI IN 2027: 10X FASTER“ hochladen, B „WILDEST AI YEAR“ und C „2027 WILL BE CRAZY“ in Test & Compare (`verpackung/thumbs/`).
