@@ -224,7 +224,7 @@ export function stone(ctx, text, x, y, h, { crack = 0 } = {}) {
     for (let i = 0; i < 60; i++) orb(random() * wide, 80 + 740 * random(), mix(12, 90, random() ** 2), random() < 0.5 ? ROCK.shade : ROCK.lit, 0.4, 1)(f);
     if (run) {
       const line = broken([[-330, 40], [-262, 180], [-330, 310], [-214, 400], [-262, 520], [-186, 610], [-250, 720], [-150, 860]], 0.6, prng(12)).map(([px, py, ...rest]) => [px + wide / 2, py, ...rest]);
-      for (const [move, colour] of [[6, ROCK.lit], [0, ROCK.deep]]) form(f, gape(line, run / 8, 9).map(([px, py]) => [px + move, py + 0.6 * move]), colour);
+      for (const [move, colour] of [[6, ROCK.lit], [0, ROCK.deep]]) form(f, gape(line, run / 8, 6).map(([px, py]) => [px + move, py + 0.6 * move]), colour);
     }
     c.drawImage(front, 0, 0);
   }, 0.9);

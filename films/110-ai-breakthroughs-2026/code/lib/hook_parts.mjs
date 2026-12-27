@@ -7,8 +7,12 @@ import { BEHIND, behindCouch, BOX, boxOnScreen, doctor, page, PAGE_RATIO, SEAT }
 import { mist } from './hook_mist.mjs';
 import { AMBER, GOLD, WHO } from './look.mjs';
 import { BASE, LETTERS } from './parking.mjs';
+import { stone } from './path.mjs';
 import { FILM_LIGHT, ovalPts, RATIO, scan, SHEET } from './scan.mjs';
 import { star, starPts } from './star.mjs';
+
+/** The place number of the hook, in the stone of the path: x, y = the middle of its foot */
+export const numbers = { 30: (ctx, x, y, h) => stone(ctx, '30', x, y, h, { crack: 1 }) };
 
 /** Draws s times as big, with the point `from` moved to the point `to`. The grain keeps its size. */
 export function zoomed(ctx, s, from, to, draw) {
