@@ -158,6 +158,8 @@ function you(c, t, pull, down) {
   }
   const lift = s2(lin(0, 0.3, pull)) * (1 - s2(lin(0.45, 1, down))); // arms from the lap to the neck, then they take the cloth along and sink again
   if (lift <= 0.02) return;
+  c.save();
+  c.globalAlpha *= s2(lin(0.02, 0.3, lift)); // they melt into the coat instead of vanishing
   for (const side of [-1, 1]) {
     const at = [side * mix(150, mix(88, 62, pull), lift), mix(-560, Math.min(-800, edge + 34), lift) + 90 * down];
     const p = ([px, py]) => [x + px * k, y + sink + py * k];
@@ -166,6 +168,7 @@ function you(c, t, pull, down) {
     form(c, limb(bones.map(([px, py]) => p([px - 6, py + 9])), [44 * k, 38 * k, 25 * k], 50), rgba(WHO.you.look.coat[2], 0.7));
     form(c, limb(bones.map(p), [42 * k, 36 * k, 24 * k], 50), WHO.you.look.coat[0], sh(...p([side * 100 + 110, -800]), ...p([side * 100 - 20, -780]), WHO.you.look.coat[1], 0.75), sh(...p([side * 130, -690]), ...p([side * 130, -800]), WHO.you.look.coat[2], 0.6));
   }
+  c.restore();
 }
 const holding = (c, x, y, shade) => {
   const options = { look: WHO.you.look, side: 'left', pose: POSE.phoneFar, yaw: 0, pitch: 0.6, roll: 50, elbow: [x - 250, y + 400], l: 0.1, r: 0.9, top: 0.6, shade };

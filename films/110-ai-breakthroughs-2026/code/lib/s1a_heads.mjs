@@ -133,8 +133,8 @@ export function twoHeads(ctx, t, when, { cup = true } = {}) {
   // it comes out of your mouth, letter by letter, as wide as the chamber lets it
   const text = 'GOOD MOOORNING';
   const style = { size: 124 };
-  let x = 90;
-  const scale = 860 / widthOf(ctx, text, style);
+  let x = 112;
+  const scale = 836 / widthOf(ctx, text, style);
   Array.from(text).forEach((letter, i) => {
     const w = widthOf(ctx, letter, style) * scale;
     const born = i < 4 ? when.good - 0.04 + i * 0.03 : when.morning - 0.06 + (i - 5) * 0.045;

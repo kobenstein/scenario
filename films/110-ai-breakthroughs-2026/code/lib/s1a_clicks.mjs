@@ -98,7 +98,7 @@ export function clicksWall(ctx, t, when, { word = true } = {}) {
   const run = q4(lin(when.runs, when.pull - 0.1, t));
   if (run > 0 && gone < 1) {
     const cloth = Array.from({ length: 41 }, (_, i) => [-60 + i * 51, BASE + 16 + 4 * Math.sin(i * 0.5 + t * 7) * (1 - run) + 10 * gone * Math.sin(i * 0.9 + t * 30)]);
-    lit(ctx, [-60, BASE + 16], [mix(-60, W + 60, run), BASE + 16], { reach: 130, strength: 0.55, behind: 0 });
+    lit(ctx, [-60, BASE + 16], [mix(-60, W + 60, run), BASE + 16], { reach: 130, strength: 0.55 * (1 - clamp(gone)), behind: 0 });
     line(ctx, cloth, { t, w: 6, to: run, from: gone });
   }
   // the six: they rest, they hang in the air, they drop

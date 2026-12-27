@@ -133,11 +133,11 @@ export function land(ctx, t, when, { you = true, sink = 0, noRoad = false } = {}
   ctx.drawImage(roadside(), 1330 + osc(t, 14, 2), 780 + sink * 1.2 + 90 * (1 - s2(lin(when.back, when.listen, t))), 900, 420);
 }
 const spot = (S) => S.pt(-0.18, 0, 0);
-export function youOnRoad(ctx, t, when, S = camera(t, when)) {
+export function youOnRoad(ctx, t, when, S = camera(t, when), shadow = 1) {
   const [x, y] = spot(S);
   const long = 1.75 * S.k(0);
   if (y > H + 330) return;
-  lyingShade(ctx, x, y, long, 210, '#17143a', 0.6);
+  if (shadow > 0) lyingShade(ctx, x, y, long, 210, '#17143a', 0.6 * shadow);
   lying(ctx, x, y, long, { ...WHO.you, t, hush: q4(lin(when.listen - 0.35, when.listen + 0.25, t)), l: 1 });
 }
 export function coastRoad(ctx, t, when, options) {
@@ -337,6 +337,6 @@ export function roadSwells(ctx, u, { before, after, t }, when, road) {
   // the line in the middle is laid flat along the ridge and is the glint on it
   form(ctx, resample(middleLine(t, road).map(([px, py]) => [px, Math.min(py, H + 200)]), 160).map(([px, py]) => [820 + (px - 820) * (1 + 5 * v), mix(py, y + 10 + (py - y) * 0.03, v)]), rgba('#ffd98a', 1 - 0.75 * lin(0.6, 1, u)));
   if (u > 0.8) { ctx.save(); ctx.globalAlpha *= s2(lin(0.8, 1, u)); after(ctx); ctx.restore(); }
-  if (u < 0.5) youOnRoad(ctx, t, road);
+  if (u < 0.5) youOnRoad(ctx, t, road, S, 1 - s2(lin(0.12, 0.48, u))); // the shadow goes with the land
   else youThere(ctx, t, when, road);
 }

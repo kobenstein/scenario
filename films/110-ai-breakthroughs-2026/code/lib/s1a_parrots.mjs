@@ -166,12 +166,12 @@ export function surfaceToCable(ctx, u, { before, after, t }, when) {
   if (on > 0) { ctx.save(); ctx.globalAlpha *= on; wire(ctx, t); ctx.restore(); }
   ctx.save();
   ctx.globalAlpha *= 1 - on;
-  const count = 240;
+  const count = 640; // narrow enough that the wave has no steps
   for (let i = 0; i < count; i++) {
     const x = (i / count) * W;
     const { y, r } = cableAt(x + 12);
     const own = q4(lin(0.16 * Math.abs(i / count - 0.5), 0.86 + 0.12 * Math.abs(i / count - 0.5), u));
-    const [mid, high] = [mix(H / 2, y, own) + 26 * Math.sin(Math.PI * own) * Math.sin(i * 0.25 + t * 5), mix(H + 4, 2 * r, own)];
+    const [mid, high] = [mix(H / 2, y, own) + 26 * Math.sin(Math.PI * own) * Math.sin((x / W) * 60 + t * 5), mix(H + 4, 2 * r, own)];
     ctx.drawImage(picture, (i / count) * picture.width, 0, picture.width / count, picture.height, x, mid - high / 2, W / count + 1, high);
   }
   ctx.restore();
@@ -179,7 +179,7 @@ export function surfaceToCable(ctx, u, { before, after, t }, when) {
   const land = lin(0.45, 1, u);
   if (land > 0) {
     ctx.save();
-    ctx.translate(0, -720 * (1 - q4(land)));
+    ctx.translate(0, -960 * (1 - q4(land)));
     row(ctx, t, when, { bubbles: false });
     ctx.restore();
   }

@@ -219,13 +219,13 @@ export function fiveRecords(ctx, t, when, { bare = -1 } = {}) {
   // what it found, inlaid in the free corner of the table
   if (golden > 0) {
     const words = s2(lin(when.three + 0.1, when.three + 0.5, t));
-    const [x, y] = [74, 236];
+    const [x, y] = [98, 236];
     ctx.save();
     ctx.beginPath();
     ctx.rect(0, 90, 460, 156);
     ctx.clip();
-    type(ctx, '3 OF 5', x + 2, y + 5 + 150 * (1 - words), { size: 150, color: '#1b0912', a: 0.8 });
-    type(ctx, '3 OF 5', x, y + 150 * (1 - words), { size: 150, color: GOLD.light });
+    type(ctx, '3 OF 5', x + 2, y + 5 + 150 * (1 - words), { size: 134, color: '#1b0912', a: 0.8 });
+    type(ctx, '3 OF 5', x, y + 150 * (1 - words), { size: 134, color: GOLD.light });
     ctx.restore();
     ['WEEKS BEFORE', 'THE QUAKE'].forEach((text, i) => {
       const weeks = xo(lin(when.quiet + 0.1 + 0.14 * i, when.quiet + 0.6 + 0.14 * i, t));

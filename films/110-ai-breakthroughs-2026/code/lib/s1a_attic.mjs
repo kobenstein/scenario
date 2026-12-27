@@ -143,11 +143,12 @@ export function attic(ctx, t, when, { withCable = true } = {}) {
     ctx.restore();
   };
   const scale = 640 / wide;
-  chalk('GAŠPER', 58, 372, 0.17, scale, s2(lin(when.name - 0.1, when.name + 0.42, t)), style);
-  chalk('BEGUŠ', 58 + first * scale, 372 + first * scale * 0.17, 0.17, scale, s2(lin(when.begus - 0.08, when.begus + 0.4, t)), style);
-  chalk('LINGUIST,', 62, 446, 0.1, 1, s2(lin(when.linguist - 0.08, when.linguist + 0.4, t)), { size: 37, font: 'sans', weight: 600, sp: 3 });
+  const left = 118; // the camera moves in, so more than the margin of 54
+  chalk('GAŠPER', left, 382, 0.17, scale, s2(lin(when.name - 0.1, when.name + 0.42, t)), style);
+  chalk('BEGUŠ', left + first * scale, 382 + first * scale * 0.17, 0.17, scale, s2(lin(when.begus - 0.08, when.begus + 0.4, t)), style);
+  chalk('LINGUIST,', left + 4, 456, 0.1, 1, s2(lin(when.linguist - 0.08, when.linguist + 0.4, t)), { size: 37, font: 'sans', weight: 600, sp: 3 });
   const half = widthOf(ctx, 'LINGUIST, ', { size: 37, font: 'sans', weight: 600, sp: 3 });
-  chalk('BERKELEY', 62 + half, 446 + half * 0.1, 0.1, 1, s2(lin(when.berkeley - 0.08, when.berkeley + 0.4, t)), { size: 37, font: 'sans', weight: 600, sp: 3 });
+  chalk('BERKELEY', left + 4 + half, 456 + half * 0.1, 0.1, 1, s2(lin(when.berkeley - 0.08, when.berkeley + 0.4, t)), { size: 37, font: 'sans', weight: 600, sp: 3 });
 
   lamp(ctx, t);
   contact(ctx, 1180, 1012, 420, '#120e0a', 0.6, 0.12);
