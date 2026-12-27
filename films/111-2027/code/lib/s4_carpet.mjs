@@ -146,19 +146,20 @@ function carpet(c) {
 function torsoShape(up) {
   const rise = -11 * up;
   return [
-    [548, 760], [592, 706], [668, 684 + 0.4 * rise], [784, 676 + rise], [906, 696 + rise], [1030, 734 + 0.7 * rise], [1138, 752 + 0.2 * rise], [1240, 700], [1330, 606, 1],
-    [1398, 662], [1404, 770], [1372, 880], [1384, FLOOR - 4, 1], [1180, FLOOR + 6], [900, FLOOR + 4], [650, FLOOR], [548, 944], [498, 908], [506, 830],
+    [548, 760], [592, 706], [668, 684 + 0.4 * rise], [784, 676 + rise], [906, 696 + rise], [1030, 734 + 0.7 * rise], [1138, 756 + 0.2 * rise], [1226, 726], [1306, 654], [1346, 632],
+    [1384, 676], [1392, 774], [1374, 884], [1384, FLOOR - 4, 1], [1180, FLOOR + 6], [900, FLOOR + 4], [650, FLOOR], [548, 944], [498, 908], [506, 830],
   ];
 }
-/** The coat lies over you. From the bend at the hip on it climbs with the thigh, that part keeps its own light */
+/** The coat lies over you. From the bend at the hip on it climbs with the thigh, that part keeps its own light. It ends above the knee in a hem with a seam */
 function torso(ctx, look, up, g) {
   const [coat, light, dark] = look.coat;
   const thigh = [[1120, 752, 1], [1166, 800], [1198, 870], [1206, 980, 1], [1460, 980, 1], [1460, 560, 1], [1300, 560, 1]];
   form(ctx, (c) => blob(c, torsoShape(up)), coat,
     sh(900, 1010, 930, 760, dark, 0.95), sh(740, 640, 780, 780, light, 0.55 + 0.3 * g),
     (c) => {
-      form(c, (q) => blob(q, thigh), null, sh(1150, 880, 1262, 838, dark, 0.6), sh(1440, 900, 1290, 830, dark, 0.7), sh(1262, 590, 1300, 760, light, 0.75 * (1 - 0.45 * g)));
+      form(c, (q) => blob(q, thigh), null, sh(1150, 880, 1262, 838, dark, 0.6), sh(1440, 900, 1290, 830, dark, 0.7), sh(1262, 610, 1300, 770, light, 0.75 * (1 - 0.45 * g)));
       form(c, limb([[600, 700], [640, 780], [650, 870], [636, 950]], [5, 7, 7, 5], 30), rgba(dark, 0.5)); // the collar
+      form(c, limb([[1304, 636], [1346, 690], [1358, 776], [1342, 882], [1350, 1020]], [4, 5, 5, 5, 5], 40), rgba(dark, 0.5)); // the seam along the hem
     });
 }
 /** One bent leg: a single outline from the hip over the knee to the ankle, and a thick sock */

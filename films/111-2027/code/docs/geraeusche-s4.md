@@ -147,7 +147,7 @@ Orte: Heckengarten = Wind über Laub, oben weit, unten still. Tokio = große lee
 | 4.40 · kind | -0.04 | 12:11.90 | Die Scheibe über dem Tor dreht hoch | links oben | 0,4 |
 | 4.40 · kind * | +0.18 | 12:12.12 | Das Glastor geht von selbst auf, ohne Griff, ohne Frage: ein weiches Zischen, helles Anschwellen | links | 1,0 |
 | 4.40 · machine | +0.00 | 12:14.81 | MACHINE leuchtet auf, ein kleiner heller Klick | links | 0,2 |
-| 4.41 · A | -0.40 | 12:15.44 | Schwenk zurück zum Schalter, die Wärme bleibt links liegen, Stein und Stille kommen wieder | links nach rechts | 0,9 |
+| 4.41 · A | -0.36 | 12:15.48 | Schwenk zurück zum Schalter, die Wärme bleibt links liegen, Stein und Stille kommen wieder | links nach rechts | 1,1 |
 | 4.41 · A | -0.14 | 12:15.70 | Sie beugt sich ins Licht und nimmt das Blatt auf: Stoff, ein Stuhl knarrt, Papier. Danach liest sie, sonst nichts | Mitte | 0,6 |
 | 4.41 · no * | +0.00 | 12:15.90 | NO: ein kurzer trockener Schlag auf Glas; 12:16.93 A PERSON, derselbe, weicher | links und rechts der Mitte | 0,2 |
 | 4.41 · person | +0.52 | 12:17.45 | Der ganze Schalter dreht sich weg, als stünde er auf einer Bühne: Holzgetriebe, tiefes Rollen, bei 12:18.10 zieht eine Messingstange nah vorbei | Mitte nach rechts | 0,8 |

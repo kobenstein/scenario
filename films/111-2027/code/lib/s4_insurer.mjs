@@ -22,9 +22,9 @@ export function insurerPlan(s) {
 }
 const [NEAR, FAR] = [1.9, 11.8]; // metres from the wall
 const STANDS_LEFT = -0.3; // x of the camera when it is far away
-/** Near the counter, then quickly back until we see both ways, then again to the counter. The distance runs evenly in its logarithm, so that everything grows and shrinks evenly */
+/** Near the counter, then quickly back until we see both ways, then again to the counter, a little calmer. The distance runs evenly in its logarithm, so that everything grows and shrinks evenly */
 export function insurerCamera(t, p) {
-  const times = [p.start, p.easy - 0.3, p.easy + 0.98, p.no - 0.46, p.no + 0.42, p.end + 0.8];
+  const times = [p.start, p.easy - 0.3, p.easy + 0.98, p.no - 0.42, p.no + 0.66, p.end + 0.8];
   const near = Math.exp(glide(t, times.map((time, i) => [time, Math.log([NEAR, 2.05, FAR, 11.4, 2.05, 1.94][i])])));
   const share = s2((Math.log(near) - Math.log(NEAR)) / (Math.log(FAR) - Math.log(NEAR)));
   return eye({ at: [mix(SLOT.x, STANDS_LEFT, share), mix(1.9, 1.5, share), -near], f: 1700, cx: 960, cy: mix(772 - (0.9 * 1700) / near, 756, share), near: 0.05 });
