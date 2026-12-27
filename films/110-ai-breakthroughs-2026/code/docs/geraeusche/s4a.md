@@ -43,7 +43,7 @@ Zeiten in Filmsekunden. Seite = wo es im Bild ist.
 | 4.14 | 990.0 bis 990.9 | das Gold sinkt ins Wasser | Klang geht unter Wasser | mittel | Mitte |
 | 4.14 | 990.5 bis 994.9 | Regen auf dem Campus | Regen auf Pflaster und Pfützen | mittel | breit |
 | 4.14 | 991.7, 992.9, 994.3 | drei Sprünge, jede Pfütze größer | Schuh, Platschen, jedes Mal schwerer | mittel, zuletzt kräftig | links nach rechts |
-| 4.15 | 994.6 bis 999.7 | Hände und Zeile spielen dasselbe Stück | leises Klavier, links warm, rechts drei Oktaven höher und gläsern. Takt 0,25 s aus `lib/s4a_piano.mjs` (`BEAT`) | mittel | links und rechts |
+| 4.15 | 994.6 bis 999.7 | Hände und Zeile spielen dasselbe Stück | leises Klavier, links warm, rechts drei Oktaven höher und gläsern. Takt 0,2 s aus `lib/s4a_piano.mjs` (`BEAT`) | mittel | links und rechts |
 | 4.16 | 999.8 bis 1001.8 | rechts läuft es schneller und kommt herüber | dieselben Töne, immer dichter | mittel | rechts nach links |
 | 4.16 | „outpaced“ 1002.2 | er nimmt die Hände hoch, das Klavier spielt allein weiter | die warme Hälfte bricht ab, Stoff | mittel | links |
 | 4.17 | 1003.3 bis 1004.3 | das Bild zerspringt in Puzzleteile, die sich umdrehen | hundert Pappplättchen | kräftig | breit |

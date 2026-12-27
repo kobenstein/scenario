@@ -33,5 +33,22 @@ Quergelesen: kein Blickwinkel zweimal nacheinander (4.15/16, 4.19/20 und 4.23/24
 ## Der Raum unter dem Schulhof (`lib/s4a_yard.mjs`)
 Meter. X nach rechts, Y nach oben, Z auf den Betrachter zu, wenn er am Fuß der Treppe steht. Asphalt Y = 0. Öffnung X −3 bis 3, Z 0 bis 12. Die Treppe beginnt am Rand Z = 0 und führt zu +Z hinunter: Platten 6 m breit, 1,3 m tief, 0,55 m Stufenhöhe. Acht alte Stufen (0 bis 7), die goldene ist Stufe 8, dahinter weit unten die goldenen Wellen aus 4.08.
 
+## Dateien
+- `scenes/s4a.mjs` setzt nur zusammen. Jeder Ort hat seine Datei in `lib/`: cellar 4.01, terrace 4.02, unroll 4.03/04, books 4.05/06, chalk 4.07, marbles 4.08/09, stairs 4.10 bis 4.13, puddle 4.14, piano 4.15/16, attic 4.17, prize 4.18 bis 4.20, quote 4.21/22, why 4.23/24.
+- Geteilt: `s4a_yard.mjs` (Schulhof, Öffnung, Treppe von jeder Seite), `s4a_parts.mjs` (Kamera, Blätter, Übergänge), `s4a_pig.mjs` (Sparschwein, Taube), `s4a_numbers.mjs` (die Nummern 3 und 2 im Stoff ihres Ortes, auch für S.02).
+- Jede Datei hat oben ein `when(s)`: dort stehen alle Zeiten, an gesprochenen Wörtern festgemacht.
+- Regeln, die im Bild gelten: Gelb trägt nur „du“. Nie ein Schnitt durch Erdreich. Das Sparschwein bleibt ganz. Bridson kommt in 4.21 nicht vor. Gold erscheint immer erst hinter der Cyan-Zeile.
+
+## Das letzte Bild von 4.24 (1044.9), für den nächsten Teil
+Ausgang ist `(next) => next.wayIn`. Angaben in Pixeln bei 1920 × 1080:
+- Das Wort YES. in der Serifenschrift, Grundlinie y 408, von x 622 bis 1246, Versalhöhe 105 bis 408, also Mitte etwa (934, 258). Vorderseite `GOLD.light`, sieben Lagen Dicke nach rechts unten (bis 12, 17 px) von `GOLD.deep` nach `GOLD.dark`. Dahinter ein körniger Hof in `GOLD.base`. Es schwebt mit ±0,05 m auf und ab.
+- Dahinter die Öffnung als Trapez: oben x 715 bis 1165 bei y 195, unten bis etwa x 560 und 1330 bei y 560. Innen Olivgold.
+- Die Treppe läuft von uns weg hinunter, von (700 bis 1240, y 710) bis zur goldenen Stufe (770 bis 1112, y 527). Vier Leute sitzen darauf und schauen hinauf, ihre Bleistifte ruhen.
+- Vorn vier Rücken, von unten angeschnitten: Fell x 170 (Kopf y 300), Toga x 540 (Kopf y 460), Regenmantel in Petrol x 1392 (Kopf y 455), Zylinder x 1770 (Kopf y 380, Hut bis y 125). Je zwei schauen einander an, die Hände offen zur Seite, Schultern hoch.
+- Farben: Abend in Violett `#4a2a63` links bis Magenta `#8a3f66` rechts, Licht nur aus der Tiefe. Unten Mitte (700 bis 1230, ab y 850) ist frei und dunkel.
+- Gut aufzunehmen: das YES. selbst, weil es als Einziges leuchtet, oder das helle Trapez um die Treppe.
+
 ## Stand
-- Plan steht, noch kein Bild gebaut.
+- Alle 24 Zeilen stehen, Übergänge ohne Sprung. Geräusche in `docs/geraeusche/s4a.md`.
+- 4.24 prüfen, sobald 4.25 steht: Der Übergang gehört dem nächsten Teil.
+- 924.39 allein mit CHUNKS=s3,s4a prüfen, sonst fehlt der Nachbar davor.

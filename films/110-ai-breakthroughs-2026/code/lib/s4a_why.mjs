@@ -35,7 +35,7 @@ function caller(ctx, one, t, { call, gold, glance, shrug, drop = 0 }) {
     };
     for (const s of [-1, 1]) arm(c, look, [s * 98, -768 - up], reach(s), { bend: s, rim: s, lit: 0.9, turn: shrug > 0.4 ? (s > 0 ? -0.35 : Math.PI + 0.35) : null });
     personF(c, 0, 0, 1000, { look, hair: one.hair, t: t + one.x, back: 1, away: 1 - 0.62 * glance, arms: 'none', turn: one.to * glance, nod: mix(0.25 * call, -0.05, glance) - 0.2 * shrug, l: 0.9, r: 0.9, shade: 0.75 });
-    if (up > 0) form(c, (q) => blob(q, [[-134, -742], [-112, -806 - up], [-40, -838 - up * 0.6], [40, -838 - up * 0.6], [112, -806 - up], [134, -742]]), look.coat[0], sh(0, -850 - up, 0, -770, look.coat[1], 0.75));
+    if (up > 0) form(c, (q) => blob(q, [[-134, -742], [-112, -806 - up], [-40, -838 - up * 0.6], [40, -838 - up * 0.6], [112, -806 - up], [134, -742], [96, -782], [0, -812], [-96, -782]]), look.coat[0], sh(0, -850 - up, 0, -770, look.coat[1], 0.75));
     dressUp(c, one.kind, look, warm);
   });
 }
