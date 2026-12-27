@@ -20,3 +20,5 @@
 **Zeitwörter im Text:** „This winter“ und „In November“ tragen bis etwa Ende Januar 2027.
 
 **Am Erscheinungstag noch einmal ansehen:** ARC-Rangliste, Freelance-Test, Anwalts-Test (je eine Seite, zwei Minuten).
+
+**Nachgesehen am Erscheinungstag (So 27.12., 13:35 Wien):** alles unverändert. ARC-Daten und Anwalts-Test Byte für Byte gleich wie gestern (86,56 / 82,96 / 81,17 und 20,8 %), Freelance-Test 52,92 %, Blooms Lieblingsfragen weiter 26 von 68, Erklärung der Lean-Teams unverändert.
