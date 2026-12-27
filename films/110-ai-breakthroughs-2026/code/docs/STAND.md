@@ -1,13 +1,17 @@
 # Film 110 · Stand des Baus
 
-Stand 26.12.2026. Text, Stimme, Clips, Musik, Untertitel und Bildliste sind fertig, der Film ist 21:15,8 lang. Vom Bild sind 41 von 287 Zeilen gebaut: 0:00 bis 0:57 und 11:58 bis 14:17. Kein Kritiker hat davon etwas gesehen. Es läuft kein Agent, nichts ist hochgeladen, kein Termin ist belegt.
+Stand 27.12.2026, 15:35. **Konto B baut** (Branch `claude/project-thread-dz7r3k`). Text, Stimme, Clips, Musik, Untertitel und Bildliste sind fertig, der Film ist 21:15,8 lang. Gebaut sind 73 von 287 Zeilen: Hook, Teil 2a und Teil 3 bis 3.30. Hook und 2a sind gerade in der ersten Kritik. Nichts ist hochgeladen, kein Termin ist belegt.
+
+**Weitermachen nach einem Abbruch:** Die Tabelle unten sagt, was steht. Die Notizen der Agenten liegen in `bau-notizen/`, die Berichte der Kritiker in `kritik/`, die Aufträge in `auftraege/`. Ein neuer Agent macht mit denselben Aufträgen dort weiter. Verbrauch: `../../verbrauch.md`.
+
+**Freigaben von Lino (27.12.):** Denkstufe high nur für diesen Film (REGELN §10). Skript und Hörfassung: „ok kannst den film bauen“ (13:22), der Text bleibt, wie er ist. **Die Veröffentlichung ist noch nicht freigegeben,** davor Lino fragen.
 
 | Teil | Zeilen | Zeit | Datei | Gebaut |
 |---|---|---|---|---|
-| Hook | H.01 bis H.13 | 0:00 bis 1:06 | `scenes/hook.mjs` | bis H.11, dazu fast alle gemeinsamen Dinge in `lib/` |
+| Hook | H.01 bis H.13 | 0:00 bis 1:06 | `scenes/hook.mjs` | ja, dazu alle gemeinsamen Dinge (`docs/dinge.jpg`) |
 | 1a | 1.01 bis 1.34 | 1:06 bis 3:31 | `scenes/s1a.mjs` | nein |
 | 1b | 1.35 bis 1.63 | 3:31 bis 5:36 | `scenes/s1b.mjs` | nein |
-| 2a | 2.01 bis 2.30 | 5:38 bis 7:45 | `scenes/s2a.mjs` | nein |
+| 2a | 2.01 bis 2.30 | 5:38 bis 7:45 | `scenes/s2a.mjs` | ja, 27.12. auf high |
 | 2b | 2.31 bis 2.56 | 7:46 bis 9:43 | `scenes/s2b.mjs` | nein |
 | 2c | 2.57 bis 2.79, A.01 bis A.10 | 9:44 bis 11:56 | `scenes/s2c.mjs` | nein |
 | 3 | 3.01 bis 3.46 | 11:58 bis 15:24 | `scenes/s3.mjs` | bis 3.30, dazu die Bühne für Clip C5 |
@@ -77,7 +81,7 @@ Pausen durch Nutzungslimits und das Einrichten kommen dazu.
 
 ## Bekannte Schwächen
 
-### Hook, gemessen am 26.12.
+### Hook, gemessen am 26.12. (seit 27.12. behoben: alle Übergänge der Tabelle; Stillstand 3,0 %, Helligkeit 78,8)
 Ein harter Schnitt kommt nicht vor. Die Bewegung ist an den schnellen Stellen richtig (90-%-Wert 5,2), im Mittel etwas zu still: 7,1 % Stillstand, bei #123 sind es höchstens 2,7 %. Mit Helligkeit 77 ist er eine Spur zu dunkel, #123 liegt zwischen 79 und 90. Ein Bild steht im Mittel lange genug.
 
 Übergänge, die am Anfang oder Ende nicht im richtigen Bild landen (`pruefen.mjs`). Je mehr Felder und je höher der Wert, desto sichtbarer. Fett ist sicher zu sehen:

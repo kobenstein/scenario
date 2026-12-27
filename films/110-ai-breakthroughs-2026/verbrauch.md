@@ -74,3 +74,18 @@ Alle Skripte in `code/audio/` hat die Hauptsitzung geschrieben (claude-opus-5-6,
 Die Zahlen der beiden Bau-Agenten stammen aus dem Sitzungsprotokoll. Was sie geschrieben haben, zählt es nicht vollständig, darum fehlt es hier.
 
 **Modell-Sperre, Schritt render: FREI am 26.12., 09:20 UTC** (`modell-nachweis.json`), für die 41 gebauten Bilder und den Bausatz. Danach nur gemessen und die Übergabe geschrieben (`code/docs/STAND.md`), kein Bau-Agent.
+
+## Fertigbau in Konto B, Denkstufe high (ab 27.12., 12:33 Wien)
+
+Vergleich: #111 brauchte in Konto B 47 bis 49 Prozentpunkte auf max, ab einem zu rund 70 % fertigen Film.
+
+| Schritt | Agent | Modell | Denkstufe | Dauer | Tokens (Anzeige am Ende) |
+|---|---|---|---|---|---|
+| Regeln, Aufträge, Schrift mit š | Hauptsitzung | claude-opus-5-6 | high | 30 Min | |
+| Teil 2a gebaut (30 Bilder) | Animation #110 Teil 2a (Plätze 20 bis 16) | claude-opus-5-6 | high | 2 Std. 51 | 230.209 |
+| Hook fertig gebaut (H.12, H.13, alle Fundstellen, Bogen der gemeinsamen Dinge) | Animation #110 Hook fertig bauen | claude-opus-5-6 | high | 1 Std. 25 | 111.731 |
+
+| Zeitpunkt (Wien) | Wochenguthaben verbraucht | was dazwischen lief |
+|---|---|---|
+| 27.12., 12:33 | 57 % (Lino) | Start |
+| 27.12., 15:33 | 61 % (Sitzungsprotokoll) | Regeln, Teil 2a, Hook. Darin steckt alles, was im Konto sonst noch lief |
