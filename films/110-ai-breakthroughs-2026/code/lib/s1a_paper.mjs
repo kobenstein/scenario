@@ -8,7 +8,7 @@ import { GOLD, WHO } from './look.mjs';
 import { walker } from './parking.mjs';
 
 const YOU = WHO.you.look;
-const SHADE = '#8f83b8'; // every shadow on the paper
+const SHADE = '#6f619f'; // every shadow on the paper
 /** The sun stands low on the left, a little behind: a thing `Y` high throws its shadow this far */
 const SUN = [1.25, 0.34];
 
@@ -134,7 +134,7 @@ const desk = () => soft('1a desk', W + 160, 560, (c) => {
   form(c, limb([[1660, 300], [1980, 330], [2100, 420]], [6, 40, 70], 20), 'rgba(86,64,118,0.5)');
   form(c, limb([[590, 300], [860, 320], [1080, 350]], [40, 34, 4], 20), 'rgba(120,84,118,0.45)');
 }, 16, 3);
-const sheetLight = () => art('1a sheet', W, H, (c) => form(c, box(0, 0, W, H), '#efe6de', sh(-100, 100, 1100, 620, '#fffaf0', 0.95), sh(W + 200, H + 100, 900, 420, '#b9add6', 0.75)), 1);
+const sheetLight = () => art('1a sheet', W, H, (c) => form(c, box(0, 0, W, H), '#d8cace', sh(-160, 60, 1150, 640, '#fff4e2', 0.95), sh(W + 160, H + 60, 760, 380, '#8a7cb4', 0.85)), 1);
 function paper(ctx, see, { u = 1 } = {}) {
   ctx.drawImage(sheetLight(), 0, 0);
   if (u < 0.7) {
@@ -177,7 +177,8 @@ const TALL = 2.1;
 function holding(t, when) {
   const caught = when.pencil + 0.28;
   const n = written(t, when);
-  const [nx, nz] = nib(n);
+  // the heavy pencil glides from the end of one stroke to the beginning of the next
+  const [nx, nz] = [-3, -2, -1, 0, 1, 2, 3].map((step) => nib(written(t + step * 0.022, when))).reduce(([x, z], p) => [x + p[0] / 7, z + p[1] / 7], [0, 0]);
   const down = s2(lin(when.number - 0.62, when.number - 0.34, t)) * (1 - s2(lin(when.number + 0.26, when.number + 0.62, t)));
   const stagger = Math.exp(-2.6 * Math.max(0, t - caught)) * s2(lin(caught, caught + 0.14, t));
   const x = 0.95 + 0.42 * Math.sin((t - caught) * 7) * stagger + 0.24 * (nx + 1.8) * down;
@@ -245,7 +246,7 @@ function running(ctx, see, t, when) {
   const [x, y, k] = see([me[0], 0, me[1]]);
   const size = 0.52 * k;
   form(ctx, (c) => blob(c, [[x - 0.3 * size, y - 0.4 * size], [x + 0.5 * size, y - 0.35 * size], [x + 3.0 * size, y + 0.42 * size], [x + 3.2 * size, y + 0.86 * size], [x + 2.8 * size, y + 1.1 * size], [x + 0.2 * size, y + 0.6 * size]]), rgba(SHADE, 0.42));
-  const clap = lin(when.grid - 0.05, when.grid + 0.1, t);
+  const clap = s2(lin(when.grid - 0.16, when.grid + 0.1, t));
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(turn);
@@ -253,8 +254,9 @@ function running(ctx, see, t, when) {
   if (clap <= 0) walker(ctx, 0, 0, size, { look: YOU, t: t * (0.25 + 1.6 * clamp(speed)), calling: 0 });
   else { // the work is done: hands together, dust flies
     for (const side of [-1, 1]) {
-      form(ctx, limb([[-0.04 * size, side * 0.42 * size], [0.3 * size, side * 0.58 * size], [0.62 * size, side * (0.1 + 0.07 * (1 + beat)) * size]], [0.17 * size, 0.15 * size, 0.1 * size], 24), YOU.coat[0], sh(0, 0.8 * size, 0, 0.2 * size, YOU.coat[1], 0.7));
-      form(ctx, circlePts(0.68 * size, side * (0.06 + 0.07 * (1 + beat)) * size, 0.1 * size, 16), YOU.skin[0]);
+      const palm = [mix(0.16, 0.66, clap) * size, side * mix(0.52, 0.07 + 0.07 * (1 + beat), clap) * size]; // up from the sides of the body
+      form(ctx, limb([[-0.04 * size, side * 0.42 * size], [mix(0.06, 0.3, clap) * size, side * 0.58 * size], palm], [0.17 * size, 0.15 * size, 0.1 * size], 24), YOU.coat[0], sh(0, 0.8 * size, 0, 0.2 * size, YOU.coat[1], 0.7));
+      form(ctx, circlePts(palm[0] + 0.05 * size, palm[1], 0.1 * size, 16), YOU.skin[0]);
     }
     walker(ctx, 0, 0, size, { look: YOU, t: 0, calling: 0 });
   }
@@ -300,9 +302,12 @@ export function onPaper(ctx, t, when) {
     form(ctx, limb([p, end], [0.034 * k, 0.034 * k], 8), GOLD.deep);
     form(ctx, limb([p, end], [0.024 * k, 0.024 * k], 8), GOLD.base);
   };
-  const loosened = 1 - lin(when.neat - 0.1, when.neat, t);
+  const loosened = 1 - lin(when.neat - 0.22, when.neat - 0.02, t);
   let count = 0;
-  if (loosened > 0) for (const { pair: [a, b], at } of right) { count++; stroke(dots[a], dots[b], q4(lin(at, at + 0.2, t)), 1 - lin(at + 0.1, at + 0.5, t)); }
+  ctx.save();
+  ctx.globalAlpha *= loosened;
+  if (loosened > 0) for (const { pair: [a, b], at } of right) { count++; stroke(dots[a], dots[b], s2(lin(at, at + 0.22, t)), lin(at, at + 0.12, t) - lin(at + 0.14, at + 0.55, t)); }
+  ctx.restore();
   if (neat > 0) for (const [a, b] of PAIRS) if (oneInch(GRID[a], GRID[b])) { count++; stroke(dots[a], dots[b], neat); }
 
   // the dots

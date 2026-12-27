@@ -96,7 +96,7 @@ const fender = () => soft('1a near mailbox', 420, 620, (c) => {
 /** when = { start, price, car, driveway, now, sixty: the digits have arrived, dollars, down: towards the plate, number } */
 const camera = (t, when) => {
   const back = q4(lin(when.now - 0.15, when.now + 0.85, t));
-  const down = q4(lin(when.down, when.number + 0.02, t));
+  const down = s2(lin(when.down, when.number + 0.1, t));
   const creep = 0.02 * lin(when.start, when.now, t);
   const k0 = mix(1.4 + creep, 0.93, back);
   // [size of the car, x and y of its foot], then straight at the plate
@@ -136,25 +136,35 @@ export function driveway(ctx, t, when, { gleam = 1 } = {}) {
   halo(ctx, 96, 520, 420, '#fff0b4', 0.8);
   // the same car, one driveway after the other
   DRIVES.forEach(([x, y, k], i) => {
-    const u = q4(lin(when.sixty - 0.5 + 0.09 * i, when.sixty - 0.1 + 0.09 * i, t));
+    const u = lin(when.sixty - 0.42 + 0.09 * i, when.sixty + 0.09 * i, t) ** 1.6; // they fall from the sky, one after the other
     if (u <= 0) return;
     const px = x + 900 * k * 0.3;
     form(ctx, [[px - 420 * k, y + 60], [px + 440 * k, y + 60], [px + 900 * k, y + 60 + 130 * k], [px, y + 60 + 130 * k]], rgba('#3a2e60', 0.45 * u));
-    scaled(ctx, px, y + 62 - 190 * (1 - u) + 20 * ring(t - when.sixty - 0.09 * i, 4, 8), k, (c) => c.drawImage(small(), -540, -720, 1080, 760));
+    scaled(ctx, px, y + 62 - 760 * (1 - u) + 20 * ring(t - when.sixty - 0.09 * i, 4, 8), k, (c) => c.drawImage(small(), -540, -720, 1080, 760));
   });
   ctx.restore();
-  if (cam.k < 4) {
-    // your side of the hedge: only the hood
+  const withCar = (draw) => { // what stands beside the car comes nearer together with it
+    if (cam.k > 6) return;
+    ctx.save();
+    ctx.translate(cam.x, cam.y);
+    ctx.scale(cam.k / cam.k0, cam.k / cam.k0);
+    ctx.translate(-cam.x0, -cam.y0);
+    draw();
+    ctx.restore();
+  };
+  withCar(() => { // your side of the hedge: only the hood
     const peek = 14 * Math.sin(t * 1.4) - 40 * s2(lin(when.sixty, when.sixty + 0.4, t));
     const [hx, hy] = [mix(1618, 1560, cam.back), mix(500, 520, cam.back)];
     personF(ctx, hx + mix(160, 200, cam.back), hy + 610 + peek, 640, { ...WHO.you, hood: 1, t, turn: -0.4, l: 1, r: 0.1 });
     ctx.drawImage(hedge(), hx, hy, 760, 640);
-  }
+  });
   const { x, y, k } = cam;
   form(ctx, [[x - 470 * k, y + 4], [x + 470 * k, y + 4], [x + 1000 * k, y + 170 * k], [x - 60 * k, y + 190 * k]], 'rgba(44,32,76,0.55)');
   scaled(ctx, x, y + 0.004 * k * 100 * ring(t - when.sixty, 4, 6), k, (c) => car(c, { glass: price(ctx, t, when), gleam }));
-  if (cam.k < 4) neighbor(ctx, t, when, cam);
-  if (cam.k < 4) ctx.drawImage(fender(), -120 - 260 * cam.back + osc(t, 4), 600 + 120 * cam.back, 420, 620);
+  withCar(() => {
+    neighbor(ctx, t, when, cam);
+    ctx.drawImage(fender(), -120 - 260 * cam.back + osc(t, 4), 600 + 120 * cam.back, 420, 620);
+  });
 }
 const small = () => art('1a small car', 1080, 760, (c) => { c.translate(540, 720); car(c, { glass: (q) => type(q, '$69', 0, -478, { size: 160, align: 'center', color: '#fffaf0' }), plateText: false }); }, 0.6);
 /** He polishes with a tiny cloth, until he hears the price */

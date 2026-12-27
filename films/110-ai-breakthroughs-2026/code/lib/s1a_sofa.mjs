@@ -43,7 +43,7 @@ function shadows(ctx, t, hood) {
   const on = (x, y, k, lean, draw) => { ctx.save(); ctx.globalAlpha *= 0.42; ctx.translate(x, y + breath); ctx.transform(k, lean * k, 0, k, 0, 0); draw(ctx); ctx.restore(); };
   const colour = '#121a4c';
   const body = (c) => form(c, (q) => { q.ellipse(0, 0, 100, 126, 0, 0, 6.29); blob(q, [[-52, 90], [52, 90], [210, 170], [270, 330], [280, 900, 1], [-280, 900, 1], [-270, 330], [-210, 170]]); }, colour);
-  on(196, 236, 1.32, 0.34, (c) => { body(c); if (hood > 0) form(c, (q) => blob(q, [[-112 * hood, 130], [-128, 0], [-70, -130 - 30 * hood], [10, -140 - 60 * hood], [80, -120 - 20 * hood], [126, 10], [112 * hood, 130]]), colour); });
+  on(196, 236, 1.32, 0.34, (c) => { body(c); if (hood > 0) form(c, (q) => blob(q, [[-60 - 52 * hood, 130], [-98 - 30 * hood, 0], [-62 - 8 * hood, -94 - 66 * hood], [6, -122 - 78 * hood], [66 + 14 * hood, -90 - 50 * hood], [98 + 28 * hood, 10], [60 + 52 * hood, 130]]), colour); });
   on(1722, 236, 1.32, -0.34, (c) => { body(c); for (let i = 0; i < 9; i++) { const a = -2.9 + i * 0.33; form(c, limb([[96 * Math.cos(a), 118 * Math.sin(a)], [138 * Math.cos(a - 0.12), 160 * Math.sin(a - 0.12)]], [16, 3], 12), colour); } });
 }
 

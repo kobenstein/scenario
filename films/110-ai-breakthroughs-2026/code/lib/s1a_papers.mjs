@@ -2,7 +2,7 @@
 import {
   art, blob, circlePts, clamp, form, H, halo, lin, limb, memo, mix, osc, personF, plate, prng, q4, rgba, ring, s2, scaled, sh, soft, trace, type, W,
 } from '../../../../bausatz/index.mjs';
-import { box, contact, shaft } from './s1a_parts.mjs';
+import { box, contact, shaft, still } from './s1a_parts.mjs';
 import { dress, handShape } from '../../../../bausatz/person-parts.mjs';
 import { crowd } from './look.mjs';
 import { cableAt, CABLE_LINE, evening, row, wire } from './s1a_parrots.mjs';
@@ -153,7 +153,13 @@ export function parrotsToPapers(ctx, u, { before, after, t }, was, when) {
   ctx.restore();
   form(ctx, limb([[-60, edge + 60], [W + 60, edge - 60]], [9, 7], 10), '#c9d8bd');
   const people = s2(lin(0.5, 0.7, u));
-  if (people >= 1) papers(ctx, t, when, { wall: false, people: true, rise: () => 0 });
+  if (people > 0.02) { // the five sit down at it
+    const seated = still(1, (c) => papers(c, t, when, { wall: false, people: true, rise: () => 0 }));
+    ctx.save();
+    ctx.globalAlpha *= people;
+    ctx.drawImage(seated, 0, 0);
+    ctx.restore();
+  }
   // cable ⇒ table
   const w = q4(lin(0.05, 0.85, u));
   const edgeOf = (sign, from) => CABLE_LINE.filter((_, i) => i % 5 === 0).map(([x, y]) => { const r = cableAt(x).r; const goal = sign < 0 ? mix(880, 560, (x + 160) / 2120) : mix(1260, 640, (x + 160) / 2120); return [x, mix(y + sign * r, goal, from)]; });

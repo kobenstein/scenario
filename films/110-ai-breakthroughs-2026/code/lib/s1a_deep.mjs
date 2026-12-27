@@ -100,7 +100,7 @@ export function sleepers(ctx, t, { start, words }, { bg = true, dy = 0, clicks =
       const age = t - born;
       const x = CLICKS.x + CLICKS.pace * age;
       click(ctx, x, CLICKS.y + 3 * Math.sin(age * 3), mix(30, strong ? 104 : 74, xo(age * 2.4)), clamp(age * 9) * (1 - lin(1300, 1900, x)));
-      if (age < 0.3) halo(ctx, SPEAKER[0] + 10, 176, 150, '#c8f4ff', 0.5 * (1 - age / 0.3));
+      if (age < 0.3) halo(ctx, SPEAKER[0] + 10, 176, 150, '#c8f4ff', 0.5 * clamp(age / 0.1) * (1 - age / 0.3));
     }
   }
   specks(ctx, t, 0.55);

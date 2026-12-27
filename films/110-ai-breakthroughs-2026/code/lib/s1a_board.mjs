@@ -1,6 +1,6 @@
 // Rows 1.26 and 1.27: the stone from straight above. A hand scratches lines into it, heads bend over it for centuries. After the break two programs play on it until their tracks fit the worn places.
 import {
-  art, blob, circlePts, clamp, form, H, halo, limb, lin, memo, mix, plate, q4, rgba, ring, s2, sh, spring, type, W,
+  art, blob, circlePts, clamp, form, H, halo, limb, lin, memo, mix, mixHex, plate, q4, rgba, ring, s2, sh, spring, type, W,
 } from '../../../../bausatz/index.mjs';
 import { hand, POSE } from '../../../../bausatz/hands.mjs';
 import { box, dust } from './s1a_parts.mjs';
@@ -90,9 +90,9 @@ export function scratching(ctx, t, when) {
     const y = mix(1500, 640, enter) + 500 * go;
     ctx.save();
     ctx.globalCompositeOperation = 'multiply';
-    ctx.globalAlpha *= 0.58;
+    ctx.globalAlpha *= 0.48;
     ctx.translate(x, y);
-    ctx.rotate(0.24 + 0.13 * Math.sin(age * 17) * s2(lin(0.36, 0.5, age)) * (1 - go) - 0.3 * (1 - enter));
+    ctx.rotate(0.24 + 0.1 * Math.sin(age * 11) * s2(lin(0.36, 0.5, age)) * (1 - go) - 0.3 * (1 - enter));
     ctx.scale(1.45, 1.45);
     ctx.drawImage(shadowOf(k), -450, -400, 900, 1100);
     ctx.restore();
@@ -180,16 +180,20 @@ export function playing(ctx, t, when) {
     form(ctx, (c) => c.ellipse(x + 17, y + 17, 44, 32, 0.3, 0, 6.29), 'rgba(40,30,34,0.42)');
     ctx.drawImage(pebble(colour), x - 58, y - 48 - 8 * Math.sin(Math.PI * u), 116, 97);
     if (moving) { // a stroke of light behind it, that pushes
+      const there = s2(lin(0, 0.22, done % 1)) * (1 - s2(lin(0.7, 1, done % 1)));
+      ctx.save();
+      ctx.globalAlpha *= there;
       const angle = Math.atan2(b[1] - a[1], b[0] - a[0]);
       const [cx, cy] = [x - Math.cos(angle) * 62, y - Math.sin(angle) * 62];
       const [sx, sy] = [-Math.sin(angle) * 92, Math.cos(angle) * 92];
       halo(ctx, cx, cy, 170, colour ? '#ffffff' : LINE.base, 0.5);
       if (colour) { form(ctx, limb([[cx - sx, cy - sy], [cx + sx, cy + sy]], [5, 5], 8), 'rgba(255,255,255,0.5)'); form(ctx, limb([[cx - sx, cy - sy], [cx + sx, cy + sy]], [3, 3], 8), '#ffffff'); } else line(ctx, [[cx - sx, cy - sy], [cx + sx, cy + sy]], { t, w: 6 });
+      ctx.restore();
     }
   });
   cards(ctx, t, when);
 }
-const mixTone = (gold) => (gold > 0.5 ? GOLD.base : '#4ccbe6');
+const mixTone = (gold) => mixHex('#4ccbe6', GOLD.base, s2(gold));
 /** The rules, a pile of cards on the right that is leafed through */
 function cards(ctx, t, when) {
   const [x, y, w, h] = [1622, 196, 236, 316];
