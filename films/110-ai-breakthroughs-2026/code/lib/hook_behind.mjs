@@ -95,14 +95,16 @@ function theTwo(ctx, S, t, { straight, like }, { gold = 0, down = 0 } = {}) {
   const light = { dark: mix(0.42, 0.06, glass), tint: gold > 0.4 ? GOLD.light : FILM_LIGHT, l: mix(0.5, 0.8, Math.max(glass, gold)), r: mix(0.5, 0.8, Math.max(glass, gold)), shade: mix(0.6, 0.35, glass), arms: 'pocket', t };
   const his = lin(straight - 0.2, straight + 0.4, t) * (1 - down);
   const yours = lin(like - 0.06, like + 0.42, t) * (1 - down);
+  /** The name says everything that can be different, else an older picture of them comes back later: arm, head and light */
+  const still = (up, where = '') => (glass === 1 && up % 1 === 0 && down % 1 === 0 ? `looks ${where} ${up} ${down} ${light.tint}` : '');
   person(ctx, S, 'colleague', {
     ...light, x: 0.7, z: 1.06 - 0.09 * closer, h: 1.76, tilt: LEAN * mix(0.4, 1, closer) + osc(t, 0.014, 2, 1.9), turn: 0.1, nod: mix(0.1, -0.5, down), worn: stethoscope, peer: [-1, his],
-    still: his === 0 ? 'looks' : his === 1 ? 'peers' : '',
+    still: still(his),
   });
   person(ctx, S, 'you', {
     peer: [1, yours],
     ...light, x: 1.21, z: 1 - 0.03 * clamp(same), tilt: LEAN * same + osc(t, 0.01, 5, 1.3), turn: mix(-0.6, 0.1, clamp(same)), nod: mix(mix(0.2, 0.1, clamp(same)), -0.5, down),
-    still: same === 0 ? 'looks at him' : t > like + 0.42 ? 'looks too' : '',
+    still: same === 0 ? still(yours, 'at him') : t > like + 0.42 ? still(yours) : '',
   });
 }
 

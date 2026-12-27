@@ -3,7 +3,9 @@
 //   person(ctx, S, 'you', { x, z, dark, tint, … })     somebody between the rows, in clothes for the night
 //   turned(ctx, filmBack(), x, y, [w, h], angle)       the sheet turned about its upright middle · cornersOf(x, y, w, angle) its corners
 import { art, canvas, clamp, form, glide, limb, lin, memo, mix, mixHex, personF, rgba, s2, scaled, sh, stage } from '../../../../bausatz/index.mjs';
+import { collar } from '../../../../bausatz/coat.mjs';
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
+import { seenFrom } from '../../../../bausatz/slices.mjs';
 import { WHO } from './look.mjs';
 import { SHEET, sheet } from './scan.mjs';
 
@@ -87,7 +89,10 @@ export function person(ctx, S, who, { x, z, h = YOU.h, dark = 0.4, tint, tilt = 
       personF(c, 0, y, size, all);
       c.restore();
     }
-    if (up > 0) scaled(c, 0, y, size / 1000, (q) => peeringArm(q, all.look, side, up, all));
+    if (up > 0) scaled(c, 0, y, size / 1000, (q) => {
+      peeringArm(q, all.look, side, up, all);
+      collar(q, all.look, seenFrom(0), all); // the collar lies over the shoulder, as it does with the arm in the pocket
+    });
     worn?.(c, y, size);
   };
   ctx.save();
