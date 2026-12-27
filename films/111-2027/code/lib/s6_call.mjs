@@ -36,13 +36,14 @@ const middleOf = (side) => [side * TWO.apart * RINGS.size, RINGS.at[1], 0];
 /** Through the grass towards you, up over the roof, then over to the paper */
 const LOW = { at: [1.5, 0.9, -23.35], pitch: 0.252 };
 const DOLLY = 1.7; // so far we come closer until you have called
+const LOOKS_UP = 0.036; // and so much higher we look by then, so that the near ring stays whole below the upper edge
 function camera(t, p) {
   const drift = glide(t, [[p.start - 1, 0], [p.done, 1]]);
   const up = smooth(p.done + 0.02, p.careful + 0.12, t);
   const over = smooth(p.careful + 0.42, p.paper + 0.16, t);
   const calm = glide(t, [[p.paper - 0.4, 0], [p.end + 1, 1]]);
   const at = [mix(mix(LOW.at[0], 1.5, up), 3.35, over), mix(mix(LOW.at[1], 12.9, up), 12.0, over), mix(mix(LOW.at[2] + DOLLY * drift, -11.06, up ** 1.5), -6.3, over) + 0.3 * calm];
-  return Object.assign(eye({ at, pitch: mix(mix(LOW.pitch, -0.262, up), -0.21, over), f: 1300, near: 0.4 }), { up, over });
+  return Object.assign(eye({ at, pitch: mix(mix(LOW.pitch + LOOKS_UP * drift, -0.262, up), -0.21, over), f: 1300, near: 0.4 }), { up, over });
 }
 /** The point of the world that lies `deep` metres in front of a camera at [x, y] of the picture */
 function behindGlass({ at, pitch, yaw, f }, x, y, deep) {

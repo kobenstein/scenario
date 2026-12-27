@@ -76,6 +76,8 @@ function writing(t, [from, to]) {
 
 const PITCH = 140;
 const TOP = 566;
+const RESTS = 516; // px the fence has gone to the left when the ride stops for the note: the word and the note then have the same air to the left and to the right
+const RISES = 150; // px the drawing goes up when we look down to the fence: its gold stays whole below the upper edge
 /** How the ride goes: far = the drawing [x, y], near = the fence [x, y] on the screen */
 export function rideAt(t, p) {
   const down = glide(t, [[p.tilt[0], 0], [p.tilt[1], 1]]);
@@ -86,7 +88,7 @@ export function rideAt(t, p) {
   const all = t1 - t0;
   const path = (v) => (v < ease ? v ** 2 / (2 * ease) : v > all - ease ? all - ease - (all - v) ** 2 / (2 * ease) : v - ease / 2);
   const on = path(u) / (all - ease);
-  return { down, over, on, far: [120 * down - 200 * over - 560 * on, -190 * down], near: [-560 * over - (LAMPS.pan - 560) * on, 440 * (1 - down)] };
+  return { down, over, on, far: [120 * down - 200 * over - 560 * on, -RISES * down], near: [-RESTS * over - (LAMPS.pan - RESTS) * on, 440 * (1 - down)] };
 }
 /** From this plank on the fence becomes the lamps of the runway: its middle is then at `first` on the screen */
 export const LAMPS = { from: 18, count: 12, first: 190, pitch: PITCH, pan: 18 * PITCH + 61 - 190 };

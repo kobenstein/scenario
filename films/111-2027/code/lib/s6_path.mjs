@@ -70,7 +70,7 @@ function flowers(ctx, see, t, on) {
 
 // ── the phone ──
 /** It in the picture: middle, width and height of the screen, turn */
-export const PHONE = { x: 1492, y: 486, w: 452, h: 880, turn: -0.045, round: 54, rim: 17 };
+export const PHONE = { x: 1492, y: 514, w: 452, h: 880, turn: -0.045, round: 54, rim: 17 };
 /** The place of (u, v) on the screen of the phone, both 0..1 */
 export const onPhone = (u, v, { x, y, w, h, turn } = PHONE) => {
   const [dx, dy] = [(u - 0.5) * w, (v - 0.5) * h];

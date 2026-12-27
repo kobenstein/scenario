@@ -34,7 +34,7 @@ const viewBetween = (from, to, share, on) => (share <= 0 ? from : share >= 1 ? t
 const VIEWS = { // u 0..1 = how far the camera has drifted from one moment of the plan to the other
   bundle: { during: ['in', 'spent'], at: (u) => ({ x: 690 + 24 * u, y: 540, zoom: 1.1 + 0.04 * u }) },
   him: { during: ['spent', 'tea'], at: (u) => ({ x: 1668 + 20 * u, y: 520, zoom: 0.88 + 0.03 * u }) },
-  tea: { during: ['tea', 'machine'], at: (u) => ({ x: 1590 + 10 * u, y: 436 + 6 * u, zoom: 1.6 + 0.07 * u }) },
+  tea: { during: ['tea', 'machine'], at: (u) => ({ x: 1590 + 10 * u, y: 424 + 6 * u, zoom: 1.54 + 0.07 * u }) }, // when he sits upright for the tea his head is still whole in the picture
   machine: { during: ['machine', 'inside'], at: (u) => ({ x: 1600, y: 72, zoom: 0.62 + 0.012 * u }) },
   drop: { during: ['inside', 'end'], at: (u) => ({ x: 1650, y: 514, zoom: 3.2 + 0.3 * u }) },
 };
@@ -392,5 +392,6 @@ function attic(ctx, t, p, cam) {
     scaled(c, HIM.x, FLOOR, HIM.k, (q) => nearArm(q, now, hold));
     drop(c, t, p);
   });
-  on(DEEP.table, (c) => smallTable(c, t, glide(t, [[p.name, 0.16], [p.fever, 0.24], [p.fever + 0.55, 0.78], [p.spent, 0.8]])));
+  // the small table is before the head of the sofa. As soon as the camera is with him it is out of the picture, and it stays away: from the machine on only a slice of its glass would stand at the edge
+  if (t < p.spent + 1) on(DEEP.table, (c) => smallTable(c, t, glide(t, [[p.name, 0.16], [p.fever, 0.24], [p.fever + 0.55, 0.78], [p.spent, 0.8]])));
 }

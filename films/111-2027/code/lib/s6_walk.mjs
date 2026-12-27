@@ -30,10 +30,10 @@ export function yearAt(t, p) {
 const PACE = 1; // the way of one step belongs to the height, see personS
 const YOU = { h: 590, y: 752 };
 export const youAt = (t, p) => mix(lampX(0), lampX(11), yearAt(t, p)) - 34;
-/** The sun: [x, y, r] on the screen */
+/** The sun: [x, y, r] on the screen. In June it stands behind your head, still whole below the upper edge */
 export function sunAt(t, p) {
   const year = Math.max(0, yearAt(t, p));
-  return [mix(268, 1668, year), 356 - 214 * Math.sin(Math.PI * Math.min(1, year * 0.92 + 0.04)) + 190 * smooth(0.7, 1.02, year), mix(150, 118, year)];
+  return [mix(268, 1668, year), 356 - 168 * Math.sin(Math.PI * Math.min(1, year * 0.92 + 0.04)) + 190 * smooth(0.7, 1.02, year), mix(150, 118, year)];
 }
 const nightAt = (t, p) => smooth(0.66, 1.02, yearAt(t, p));
 

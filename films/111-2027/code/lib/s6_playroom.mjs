@@ -372,7 +372,7 @@ function thermometer(c, x, y, high, level) {
   form(c, (q) => { q.moveTo(x - 5.5, y - 14); q.lineTo(x - 5.5, column + 6); q.arc(x, column + 6, 5.5, Math.PI, 0); q.lineTo(x + 5.5, y - 14); q.closePath(); }, '#ffc04e', sh(x + 6, 0, x - 3, 0, '#fff6cf', 0.9));
   form(c, limb([[x - 13, y - 80], [x - 13, top + 34]], [2.2, 2.2], 8), rgba('#eef2ff', 0.6));
 }
-const TABLE = { x: 300, y: 852 };
+const TABLE = { x: 300, y: 806 }; // so high that the foot of the glass still stands in the picture
 export function smallTable(ctx, t, level) {
   const { x, y } = TABLE;
   form(ctx, (q) => q.ellipse(x, y + 26, 360, 74, 0, 0, TURN), '#160d36');

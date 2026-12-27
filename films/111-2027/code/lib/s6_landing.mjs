@@ -30,14 +30,15 @@ export function landingPlan(s) {
 }
 
 // ── the camera ──
+const BEHIND = { arrives: 100, drifts: 8, up: 23.4, pitch: -0.0077 }; // metres behind your bed, and how far it still drifts back while they land. So the 27 lies free above the lower edge, and the horizon below the two cards of the end screen
 /** From straight above the bed down to a place behind it, the look goes from the ground to the horizon. see.horizon = its height on the screen */
 function camera(t, p) {
   const tilt = smooth(p.every - 0.04, p.land - 0.16, t);
   const sinks = smooth(p.every + 0.1, p.yours + 1.1, t);
   const back = smooth(p.theirs - 0.25, p.yours + 1.5, t);
   const calm = glide(t, [[p.yours + 0.3, 0], [p.yours + 5, 0.55], [p.end + 1, 1]]);
-  const pitch = mix(-Math.PI / 2, -0.0077, tilt);
-  const see = eye({ at: [0, Math.exp(mix(Math.log(ABOVE), Math.log(23.4), sinks)) + 0.9 * calm, -90 * back - 10 * calm], pitch, f: F, near: 1 });
+  const pitch = mix(-Math.PI / 2, BEHIND.pitch, tilt);
+  const see = eye({ at: [0, Math.exp(mix(Math.log(ABOVE), Math.log(BEHIND.up), sinks)) + 0.9 * calm, -BEHIND.arrives * back - BEHIND.drifts * calm], pitch, f: F, near: 1 });
   see.cy = H / 2;
   see.horizon = pitch < -1.2 ? -9000 : H / 2 + F * Math.tan(pitch);
   return see;
@@ -152,7 +153,7 @@ function asphalt(ctx, see, far, { a = 1, number = 1 } = {}) {
       if (!corners.every((point) => point[3] > 3)) continue;
       const [low, high] = [Math.max(...corners.map(([, y]) => y)), Math.min(...corners.map(([, y]) => y))];
       const outer = see([(i ? 1 : -1) * (gap / 2 + digitWide), 0, PAINT.near])[0];
-      const tall = low - high; // 147 px when the camera has arrived, 112 in the last second
+      const tall = low - high; // 106 px when the camera has arrived, 90 in the last second
       evenGrain(Math.max(150, tall), tall, () => form(ctx, corners, '#efe3cc', sh(0, high - 0.1 * tall, 0, high + 0.75 * tall, '#9a93c8', 0.6), sh(outer, 0, mix(outer, W / 2, 0.75), 0, '#ffd592', 0.75)));
     }
   }
@@ -289,23 +290,26 @@ function yourLight(ctx, x, y, r, a, flash = 0) {
 
 /** How much nearer than in the end we are to your bed when we come to it, 1 … 0 */
 const nearer = (t, p) => 1 - s2(lin(p.a - 0.4, p.machines - 0.3, t));
+const LOWER = 14; // px your bed lies lower than in the first picture of the film, because here the camera floats up at that moment
+/** Where the middle of the light of your lamp is while we draw back, and how much larger it is: [x, y, times]. Its upper end keeps its height, so the light never touches the edge of the picture */
+const lampNow = (t, p) => { const more = 0.06 * nearer(t, p); return [POOL.x, POOL.y + LOWER + more * POOL.r, 1 + more]; };
 /** The circle of light of your lamp on the screen: [x, y, radius] */
-export const lampLight = (t, s) => [POOL.x, POOL.y, POOL.r * (1 + 0.06 * nearer(t, landingPlan(s)))];
+export const lampLight = (t, s) => { const [x, y, times] = lampNow(t, landingPlan(s)); return [x, y, POOL.r * times]; };
 
 /** S.35 to S.37, everything from straight above */
 function fromAbove(ctx, t, p) {
   const lamp = 1 - s2(lin(p.click, p.click + 0.13, t));
   const rise = smooth(p.machines - 0.34, p.years + 0.5, t);
   if (rise <= 0) {
-    const near = nearer(t, p);
-    scaled(ctx, POOL.x, POOL.y, 1 + 0.06 * near, (c) => {
+    const [lx, ly, times] = lampNow(t, p);
+    scaled(ctx, lx, ly, times, (c) => {
       c.translate(-POOL.x, -POOL.y);
       if (lamp > 0) bedAbove(c, t, { lamp, rim: 1 - lamp });
       else { roomFrom(c, t, { x: POOL.x, y: POOL.y }); rimOfLight(c, POOL.x, POOL.y, POOL.r); }
-    }, -0.024 * near);
+    }, -0.024 * nearer(t, p));
     return;
   }
-  const [x, y] = [mix(POOL.x, W / 2, rise), mix(POOL.y, H / 2, rise)];
+  const [x, y] = [mix(POOL.x, W / 2, rise), mix(POOL.y + LOWER, H / 2, rise)];
   const r = Math.exp(mix(Math.log(POOL.r), Math.log(RING), rise));
   const size = Math.exp(mix(0, Math.log(RING / (R * 30)), rise)); // px per px of the room: at the end it is the size it has on the runway
   const turn = (-Math.PI / 2) * smooth(p.machines - 0.2, p.years + 0.5, t);
@@ -334,9 +338,9 @@ function fromAbove(ctx, t, p) {
 // ── the nine, how they come down ──
 const DOWN = { z: 330, slope: 0.26, speed: 75, size: 1.26 }; // where they set down, how steep they come, metres in a second
 const FLOOR = 4.3; // height of the middle of the cabin when they stand
-/** Where they come to rest: four on each side of your bed, the ninth stays on the middle line */
-const SPOTS = [[-57, 25], [57, 25], [-60, 67], [60, 67], [-61, 130], [61, 130], [-61, 230], [61, 230], [0, 232]];
-const LOOKS_AT = [0, -52];
+/** Where they come to rest: four on each side of your bed, the ninth stays on the middle line. The wings of the first two end well before the edge of the picture, their other ends are behind your bed */
+const SPOTS = [[-54, 28], [54, 28], [-62, 70], [62, 70], [-64, 132], [64, 132], [-64, 230], [64, 230], [0, 232]];
+const LOOKS_AT = [0, -56];
 /** The way of plane i on the ground: points with the metres it has rolled until there */
 const ways = SPOTS.map(([x, z], i) => {
   const straight = i === 8;
@@ -512,7 +516,7 @@ function runway27(ctx, t, p) {
   const seen = t > p.land - 0.35; // your bed comes into the picture from below
   for (const { z, draw } of things) if (z > -9.5 || !seen) draw();
   if (seen) {
-    const k = see([0, 0, 0])[2]; // in the end the camera only drifts back, from 90 to 100 m behind your bed: from then on its grain keeps its scale
+    const k = see([0, 0, 0])[2]; // in the end the camera only drifts back: from 90 m on the grain of your bed keeps its scale
     evenGrain(Math.max(k, F / 90), k, () => sleeperOnRunway(ctx, see, t, { glow: 1, behind: 1 }));
     for (const { z, draw } of things) if (z <= -9.5) draw();
   }

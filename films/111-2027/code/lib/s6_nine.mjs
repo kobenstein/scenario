@@ -44,9 +44,10 @@ const placed = ([sx, sy], deep) => {
   return [STAND[0] + x, STAND[1] + y * c + deep * s, STAND[2] + deep * c - y * s];
 };
 // on the screen, half as wide there, metres away, how open the ellipse is, which way its short axis points (degrees, 90 = up), seconds for one round of its light
+// The nearest one is cut by the edge, and clearly. All the others hang free, so that one can count them: none touches the edge or its neighbour
 const NINE = [
-  [[1592, 218], 396, 46, 0.42, 60, 3.1], [[352, 186], 318, 62, 0.4, 114, 2.7], [[978, 150], 226, 84, 0.34, 80, 2.3], [[1322, 562], 166, 104, 0.46, 102, 2.9], [[776, 396], 124, 128, 0.42, 64, 2.1],
-  [[146, 500], 150, 116, 0.44, 72, 2.5], [[1068, 404], 84, 170, 0.42, 116, 1.9], [[1742, 640], 112, 150, 0.4, 78, 2.2], [[452, 448], 64, 210, 0.44, 96, 1.8],
+  [[1610, 218], 396, 46, 0.42, 60, 3.1], [[396, 190], 272, 62, 0.4, 114, 2.7], [[958, 150], 206, 84, 0.34, 80, 2.3], [[1322, 562], 166, 104, 0.46, 102, 2.9], [[770, 396], 124, 128, 0.42, 64, 2.1],
+  [[250, 508], 132, 116, 0.44, 72, 2.5], [[1068, 404], 84, 170, 0.42, 116, 1.9], [[1690, 640], 112, 150, 0.4, 78, 2.2], [[526, 462], 62, 210, 0.44, 96, 1.8],
 ].map(([on, half, deep, open, angle, round], i) => ({ i, at: placed(on, deep), r: (half / LENS.f) * deep, deep, open, angle: (angle * Math.PI) / 180, round }));
 const SINKS = 2; // this one will be the sun
 
