@@ -1,6 +1,6 @@
 # Film 111 · Stand des Baus
 
-Stand 27.12.2026, 11:40 Wien. Text, Stimme, Clips, Musik und Untertitel sind fertig (1.055,7 s). **Alle sieben Teile sind abgenommen:** Jeder hat bei einem neuen Kritiker mindestens eine 8, kein Muss-Punkt ist offen („Motion-Kritik ✓ – frei zum Render“ in `motion-kritik.md`). Nahtprobe: 103 Nähte, alle gleich (drei ausgebessert). Modell-Sperre für Film und Bausatz: FREI, Nachweise eingecheckt. Der Endrender ist fertig (GitHub-Lauf 52073674151, 31.670 Bilder), der Master auch: 17:36, Untertitel eingebrannt, −14,0 LUFS, Spitze −1,1 dBTP. Vergleich mit der Vorschau: keine Blitze, sieben harte Schnitte, alle Abweichungen sind die gewollten letzten Ausbesserungen. Danach Upload (Konto B, Branch `claude/project-thread-ib2j2q`). Wer weiterbaut, steht in `films/belegung/111.json` auf main.
+Stand 27.12.2026, 12:10 Wien. **Hochgeladen: `peieDTZ0MlU`, privat, Termin Mo 28.12.2026, 17:00 Wien** (Lino, 27.12. auf der Karte: „Ja, so einplanen“). Thumbnail A und Playlist gesetzt. **Offen:** Studio-Schritte (Untertitel, Werbung, Thumbnail-Test, Abspann, Kurs-Kommentar) und die Sicherung in Drive, beides fertig beschrieben in `verpackung/studio-auftrag.md`. Text, Stimme, Clips, Musik und Untertitel sind fertig (1.055,7 s). **Alle sieben Teile sind abgenommen:** Jeder hat bei einem neuen Kritiker mindestens eine 8, kein Muss-Punkt ist offen („Motion-Kritik ✓ – frei zum Render“ in `motion-kritik.md`). Nahtprobe: 103 Nähte, alle gleich (drei ausgebessert). Modell-Sperre für Film und Bausatz: FREI, Nachweise eingecheckt. Der Endrender ist fertig (GitHub-Lauf 52073674151, 31.670 Bilder), der Master auch: 17:36, Untertitel eingebrannt, −14,0 LUFS, Spitze −1,1 dBTP. Vergleich mit der Vorschau: keine Blitze, sieben harte Schnitte, alle Abweichungen sind die gewollten letzten Ausbesserungen. Der fertige Film liegt in Teilen im Projektordner von Konto B (`film-111/master/`, mit Anleitung), Mischung und Untertitel in good-takeoff-intern (`uebergabe/111/`). Wer weiterbaut, steht in `films/belegung/111.json` auf main.
 
 | Teil | Sekunden | Datei | Erste Note | Zweite Note | Geräusche |
 |---|---|---|---|---|---|
@@ -19,7 +19,7 @@ Stand 27.12.2026, 11:40 Wien. Text, Stimme, Clips, Musik und Untertitel sind fer
 4. ✓ Neue Kritiker haben alle Teile noch einmal benotet, alle Teile bei 8 oder 8,5, ihre Muss-Punkte sind behoben und jede geänderte Stelle ist angesehen.
 5. ✓ Geräusche: alle sieben Listen (1.732 Klänge) an die letzten Bildänderungen angepasst, Mischung neu gerechnet. Texte im Bild gegen beide Faktenprüfungen verglichen, eine Stelle berichtigt (5.02: A WRONG LETTER, es sind zwei).
 6. ✓ main geholt, Modell-Sperre für Film und Bausatz (siehe unten), Endrender auf den GitHub-Rechnern, Vergleich mit der Vorschau, `bausatz/master.py`, Standbilder mit Untertiteln angesehen. AAC hob eine einzige Stelle (13:53,9) auf −0,4 dBTP, `audio/mix.py` senkt solche Stellen jetzt von selbst ab.
-7. Upload, Studio-Schritte, Archiv.
+7. ✓ Upload und Termin. Offen: Studio-Schritte, Archiv.
 
 ## Anschluss 4.51 → 5.01
 Letztes Bild von 4.51 (770,30 s, volle Größe): Schatten des Babys x 850 bis 1055, y 465 bis 600, Kopf um (1025, 555) mit Radius 32, kleine Hand (950, 480), Kyles Fingerspitze (925, 475), Bettwanne x 830 bis 1080, y 595 bis 680, warmes rundes Licht um (950, 540). 5.01 beginnt nach der Werbung mit dem Bündel an derselben Stelle.
@@ -51,6 +51,6 @@ Er ist auf diesem Branch erweitert: `moments` in `createFilm` (so viele Augenbli
 - Titel: „AI Insiders: 2027 Will Feel Like 10 Years“. Thumbnails sind freigegeben: A „AI IN 2027: 10X FASTER“ hochladen, B „WILDEST AI YEAR“ und C „2027 WILL BE CRAZY“ in Test & Compare (`verpackung/thumbs/`).
 - Auftrag vom 24.12.: durchbauen ohne weitere Abnahme und in den nächsten freien Termin um 17:00 Wien einplanen, nicht direkt neben #126. Den fertigen Film trotzdem in den Feedbackraum legen und den Termin melden. Lieber einen Tag später als schwächer.
 - Beschreibung, Kapitel und Schlagwörter sind am 27.12. auf den Text v7 umgeschrieben (`verpackung/beschreibung.py` rechnet die Kapitel aus `audio/timing.json` und prüft Länge und Suchbegriff). Hochladen mit `code/tools/upload111.py`, die Schritte in YouTube Studio stehen fertig in `verpackung/studio-auftrag.md`.
-- Werbung von Hand (Minuten:Sekunden:Bilder): 3:41:00, 6:22:26, 9:40:15, 12:50:10, 15:14:21. Der Abspann beginnt bei 17:20,7.
+- Werbung von Hand (Minuten:Sekunden:Bilder): 3:41:00, 6:22:26, 9:40:15, 12:50:11, 15:14:22. Der Abspann beginnt bei 17:20,7.
 - Fakten am 27.12. frisch geprüft, alles stimmt noch (`verpackung/faktenstand.md`). „This winter“ und „just before Christmas“ passen bis Anfang Jänner.
 - Der Feedbackraum gehört zu Konto A und ist von Konto B aus nicht erreichbar (27.12. versucht: „not found“). Der fertige Film liegt darum für Lino im Projektordner von Konto B, in den Feedbackraum muss ihn Konto A legen.

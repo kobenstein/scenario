@@ -8,4 +8,4 @@
 - **Freie Flächen im Schlussbild (1920 × 1080):** links x 100 bis 740, rechts x 1180 bis 1820, beide y 170 bis 530. Sie enden weit über y 924, die Studio-Grenze am unteren Bildrand (Lehre aus #118) stört also nicht.
 - **Themenfamilie** für `kanalanalyse/familien.json`: `person` (Person mit Ansage plus Du-Bezug): Jack Clark sagt „Get some sleep“, der Film fragt, was das für deinen Alltag heißt.
 
-**Werbepausen (Minuten:Sekunden:Bilder, aus `timing.json`, immer nach der offenen Frage):** 3:41:00 · 6:22:26 · 9:40:15 · 12:50:10 · 15:14:21
+**Werbepausen (Minuten:Sekunden:Bilder, aus `timing.json`, immer nach der offenen Frage):** 3:41:00 · 6:22:26 · 9:40:15 · 12:50:11 · 15:14:22 (am fertigen Film auf das Bild genau nachgemessen)

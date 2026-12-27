@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25",
+ "stand": "2026-12-27",
  "erklaerung": "Themenfamilien für die Treffer-Schleife (REGELN.md §15). Jede neue Film-ID hier eintragen, bevor der Film einen Sendeplatz bekommt. Punktestand rechnet tools/treffer_schleife.py aus der Analytics API.",
  "familien": {
   "koerper": {
@@ -335,6 +335,10 @@
   {
    "video": "LgQyfYp7Mws",
    "familie": "ankunft"
+  },
+  {
+   "video": "peieDTZ0MlU",
+   "familie": "person"
   }
  ]
 }
