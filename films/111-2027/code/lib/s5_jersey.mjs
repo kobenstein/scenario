@@ -1,6 +1,6 @@
 // 5.04 · Kyle in the room of his son at night. The only light is a small star on the table before him. Out of a paper bag he pulls a jersey, so tiny that two fingers hold it, and on the wall behind it stands its shadow, as large as the jersey of a grown man.
 // One sees this room already in 5.03, small, behind the one window that stands open.
-import { art, clamp, form, glide, H, halo, limb, lin, mix, orb, P, personS, plate, rgba, s2, sh, soft, spring, W, words } from '../../../../bausatz/index.mjs';
+import { art, clamp, form, glide, H, halo, limb, lin, mix, mixHex, orb, P, personS, plate, rgba, s2, sh, soft, spring, W, words } from '../../../../bausatz/index.mjs';
 import { aim, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { smooth, through } from './passage.mjs';
 import { CAST } from './people.mjs';
@@ -62,12 +62,15 @@ function bagFront(c, t, p) {
 const at = ([ux, uy]) => [KYLE.x + ux * (KYLE.h / 1000), KYLE.y + uy * (KYLE.h / 1000)];
 const NEAR = at([8, -760]);
 const FAR = at([34, -752]);
-/** Where two fingers of his left hand hold the jersey, and the elbow of this arm. First they are deep in the bag */
+/** Where two fingers of his left hand hold the jersey. First they are deep in the bag */
 const heldAt = (t, p) => {
   const [x, y] = glide(t, [[p.pulls - 0.06, [890, 830]], [p.pulls + 0.5, [940, 640]], [p.opens + 0.02, [1090, 530]], [p.opens + 0.55, [1226, 468]], [p.clip - 0.3, [1238, 452]]]);
   return [x, y + 3 * Math.sin(t * 1.5)];
 };
-const elbowAt = (t, p) => glide(t, [[p.pulls - 0.06, [822, 470]], [p.pulls + 0.5, [840, 520]], [p.opens + 0.02, [862, 606]], [p.opens + 0.55, [882, 644]], [p.clip - 0.3, [886, 640]]]);
+/** The elbow of this arm. It never rises above his shoulder: in the same cloth as the rest it would look like a knee */
+const elbowAt = (t, p) => glide(t, [[p.pulls - 0.06, [776, 584]], [p.pulls + 0.5, [806, 624]], [p.opens + 0.02, [856, 640]], [p.opens + 0.55, [882, 644]], [p.clip - 0.3, [886, 640]]]);
+/** The sleeve on the far side, a little darker than the one before us */
+const FAR_SIDE = { ...CAST.kyle, coat: CAST.kyle.coat.map((colour) => mixHex(colour, '#6a2348', 0.2)) };
 const LAMPLIGHT = { sun: [0.62, 0.78], shine: 0.95, shade: 0.85, rim: 0 };
 const HAND = 232;
 const holdsIt = (t, p) => {
@@ -108,17 +111,23 @@ export function dadScene(ctx, now, p, s = null) {
   // his far arm goes into the bag and comes out with the jersey
   bagBack(ctx);
   const how = holdsIt(t, p);
-  const palm = aim([hx, hy], 'grip', HAND, { look: CAST.kyle, ...how, sleeve: false });
+  const palm = aim([hx, hy], 'grip', HAND, { look: FAR_SIDE, ...how, sleeve: false });
   const arm = { elbow: elbowAt(t, p), size: HAND, wide: [92, 82, 58], ...LAMPLIGHT };
-  longArm(ctx, CAST.kyle, FAR, palm, { ...how, only: 'behind' }, arm);
+  longArm(ctx, FAR_SIDE, FAR, palm, { ...how, only: 'behind' }, arm);
   if (t > p.pulls - 0.02) {
     ctx.save();
+    if (t < p.opens) { // as long as a part of it is in the bag, it does not look out beside it
+      ctx.beginPath();
+      ctx.rect(ROOM_WALL.x, ROOM_WALL.y, ROOM_WALL.w, BAG.y - ROOM_WALL.y);
+      ctx.rect(BAG.x - BAG.w / 2, BAG.y, BAG.w, BAG.h);
+      ctx.clip();
+    }
     ctx.translate(hx, hy);
     ctx.scale(mix(0.42, 1, open), 1);
     jersey(ctx, 1, 4, SIZE, { hang: open, sway: sways(t, p), tilt: 0.04 + 0.06 * sways(t, p), l: 0.95, r: 0.15, under: 0.9, one: s2(lin(p.pulls + 0.4, p.opens, t)) });
     ctx.restore();
   }
-  longArm(ctx, CAST.kyle, FAR, palm, how, { ...arm, part: 'front' });
+  longArm(ctx, FAR_SIDE, FAR, palm, how, { ...arm, part: 'front' });
   personS(ctx, KYLE.x, KYLE.y, KYLE.h, { t, arms: 'none', look: CAST.kyle, hair: 'short', nod: mix(-0.55, -0.25, s2(lin(p.pulls + 0.3, p.opens + 0.5, t))) - 0.12 * s2(lin(p.wear, p.wear + 0.6, t)), lean: 0.12, l: 0, r: 1, shade: 0.95, front: 1 });
   bagFront(ctx, t, p);
   // his near arm holds the bag
