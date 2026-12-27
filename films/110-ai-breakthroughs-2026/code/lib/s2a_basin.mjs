@@ -58,6 +58,9 @@ export function tablet(ctx, x, y, r, { body = 1, inside = 1, glow = 1 } = {}) {
 const YOU = { x: 560, y: 2150, h: 2020 };
 const UNIT = YOU.h / 1000;
 const LIFTED = [1010, 372]; // the tablet against the lamp
+const LIPS = [652, 326]; // your mouth with the head laid back
+const MOUTH = [748, 382]; // there your fingers stop and let the tablet go
+const RESTS = [1126, 846]; // on the rim of the basin
 const SIZE = 400;
 const R = 58;
 
@@ -87,72 +90,62 @@ export function basinMirror(ctx, t, s, { glass = true } = {}) {
     form(c, (q) => q.arc(...LAMP, 88, 0, 7), '#fff6d6');
     c.drawImage(basin(), 960, 806);
 
+    // the hand with the tablet, on the way to the lamp, to the mouth and down to the rim of the basin, where it rests beside the glass
+    const target = down > 0 ? swing(MOUTH, RESTS, down, 60) : swing([LIFTED[0], LIFTED[1] + 3 * osc(t) * lin(s.a + 0.6, s.a + 1.2, t)], MOUTH, goes, 60);
+    const options = { look: WHO.you.look, pose: mixPose(POSE.fine, POSE.rest, down), yaw: mix(mix(38, 34, goes), 172, down), pitch: 0.6, roll: mix(mix(24, -26, goes), 92, down), t, l: 0.2, r: 0.9, top: 0.7, shade: 0.7 };
+    const [hx, hy] = aim(target, 'grip', SIZE, options);
+    const inMouth =s2(lin(0.86, 1, goes)); // from here on it goes in between the lips: behind the outline of the face
+    const { x: gx, y: gy } = handAt(hx, hy, SIZE, options).grip;
+    const holds = () => tablet(c, mix(gx, LIPS[0], inMouth), mix(gy, LIPS[1], inMouth), R * mix(1, 0.5, goes), { glow: 1 - goes, inside: 1 - goes });
+    if (inMouth > 0 && down <= 0) holds();
     const body = [YOU.x - 20 * back, YOU.y];
     const lean = 0.05 - 0.05 * back;
     personS(c, ...body, YOU.h, { t, look: WHO.you.look, hair: WHO.you.hair, arms: 'none', lean, nod: nod - 0.3 * back, l: 0.2, r: 1, shade: 0.55, front: 0.4 });
-    // the pill goes down, one can see where it is
+    // the pill goes down: a light under the skin and the coat shows where it is
     const sinks = lin(w.swallow + 0.14, w.pill + 0.42, t);
-    if (sinks > 0 && sinks < 1) {
-      const [px, py] = [mix(YOU.x + 48, YOU.x + 26, sinks), mix(430, 1160, sinks ** 1.3)];
-      halo(c, px, py, 130, '#fff0c0', 0.85 * Math.sin(Math.PI * sinks) ** 0.5, { grain: 0.1 });
-      tablet(c, px, py, 34, { glow: 0 });
-    }
-    // the hand with the tablet, on the way to the lamp, to the mouth and down again
-    const mouthAt = [YOU.x + 166, 384];
-    const target = down > 0 ? swing(mouthAt, [GLASS.x - 120, GLASS.y - 120], down, 60) : swing([LIFTED[0], LIFTED[1] + 3 * osc(t) * lin(s.a + 0.6, s.a + 1.2, t)], mouthAt, goes, 90);
-    const options = { look: WHO.you.look, pose: mixPose(POSE.fine, POSE.reach, down), yaw: mix(mix(38, 70, goes), 172, down), pitch: 0.6, roll: mix(mix(24, -52, goes), 84, down), t, l: 0.2, r: 0.9, top: 0.7, shade: 0.7 };
-    const [hx, hy] = aim(target, 'grip', SIZE, options);
+    if (sinks > 0 && sinks < 1) halo(c, mix(YOU.x + 40, YOU.x + 10, sinks), mix(450, 1160, sinks ** 1.3), 120, '#fff0c0', 0.8 * Math.sin(Math.PI * sinks) ** 0.5, { grain: 0.1 });
     const shoulder = [body[0] - 14 * UNIT, body[1] - 758 * UNIT];
     const reach = Math.hypot(hx - shoulder[0], hy - shoulder[1]);
-    const elbow = [mix(shoulder[0], hx, 0.46) + 60 - 40 * goes * (1 - down), Math.max(shoulder[1] + 210, mix(shoulder[1], hy, 0.5) + clamp(560 - reach * 0.45, 120, 420))];
+    const elbow = [mix(shoulder[0], hx, 0.46) + 60 + 40 * goes * (1 - down), Math.max(shoulder[1] + 210, mix(shoulder[1], hy, 0.5) + clamp(560 - reach * 0.45, 120, 420))];
     form(c, limb([shoulder, elbow], [96, 86]), WHO.you.look.coat[0], sh(shoulder[0] - 150, elbow[1], shoulder[0] + 60, elbow[1] - 80, WHO.you.look.coat[2], 0.8), sh(0, elbow[1] - 260, 0, elbow[1] - 60, WHO.you.look.coat[1], 0.45));
     form(c, (q) => q.arc(...elbow, 86, 0, 7), WHO.you.look.coat[0], sh(elbow[0] - 60, elbow[1] + 100, elbow[0], elbow[1], WHO.you.look.coat[2], 0.8));
-    const holding = t < w.swallow - 0.01;
+    if (down > 0) contact(c, hx + 10, 872, 150 * down, '#12303a', 0.5 * s2(lin(0.7, 1, down)), 0.12);
     hand(c, hx, hy, SIZE, { ...options, elbow });
-    if (holding) {
-      const { x, y } = handAt(hx, hy, SIZE, options).grip;
-      tablet(c, x, y, R * mix(1, 0.62, goes), { glow: 1 - goes });
-    }
-    if (glass) waterGlass(c, t); // the hand reaches round it from behind
+    if (inMouth <= 0) holds();
+    if (glass) waterGlass(c, t);
   });
 }
 
 /** The tiny hand between floating (0) and thumb up (1), in a box of `size` px round (x, y) */
 function turning(ctx, x, y, size, u, r) {
+  const way = mix(Math.PI / 2, 0.115, u); // the arm turns with it and always reaches beyond the rim
   ctx.save();
   ctx.beginPath();
   ctx.arc(x, y, r, 0, 7);
   ctx.clip();
   hand(ctx, x - mix(4 / 240, 4 / 400, u) * size, y + mix(4 / 240, (14 - 9) / 400, u) * size, mix(186 / 240, 330 / 400, u) * size, {
-    look: WHO.you.look, side: 'right', pose: mixPose(POSE.spread, POSE.thumb, u), yaw: mix(2, 12, u), pitch: 0.6, roll: -84 * u, sleeve: false, l: 0.9, r: mix(0.4, 0.5, u), top: mix(0.6, 0.7, u), elbow: [x + 1.1 * size * u, y + mix(1.3, 0.1275, u) * size],
+    look: WHO.you.look, side: 'right', pose: mixPose(POSE.spread, POSE.thumb, u), yaw: mix(2, 12, u), pitch: 0.6, roll: -84 * u, sleeve: false, l: 0.9, r: mix(0.4, 0.5, u), top: mix(0.6, 0.7, u), elbow: [x + 4 * size * Math.cos(way), y + 4 * size * Math.sin(way)],
   });
   ctx.restore();
 }
 
-/** 2.13 → 2.14: into the last glass, its hand becomes the hand in the tablet. hold = [x, y, size] of that hand at the end of 2.13 */
+/** 2.13 → 2.14: into the last glass. Behind its hand the tablet comes towards us until its chalk is everywhere, the hand puts its thumb up, and the tablet goes back between your fingers. [hx, hy, size] = that hand at the end of 2.13 */
 export function intoTheGlass(ctx, u, { before, after }, [hx, hy, size]) {
   const share = q4(u);
-  const k = mix(1, (296 * 1.72) / size, share);
+  const k = mix(1, (296 * 1.72) / size, share) * (1 + 0.8 * Math.sin(Math.PI * u) ** 2); // in the middle the hand is largest
   const [x, y] = [mix(hx, 960, share), mix(hy, 540, share)];
-  const old = sheet(0, before);
-  scaled(ctx, x - hx * k, y - hy * k, k, (c) => c.drawImage(old, 0, 0));
-  const close = s2(lin(0.3, 1, u));
-  const r = mix(1300, 296, close);
-  const next = sheet(1, after);
-  if (close > 0) form(ctx, (c) => { c.rect(-60, -60, W + 120, H + 120); c.moveTo(960 + r, 540); c.arc(960, 540, r, 0, 2 * Math.PI, true); c.closePath(); }, null, (c) => c.drawImage(next, 0, 0));
-  if (close > 0) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(960, 540, r + 1, 0, 7);
-    ctx.clip();
-    tablet(ctx, 960, 540, r, { body: s2(lin(0.5, 0.94, u)), inside: 0, glow: 0 });
-    ctx.restore();
-  }
-  const still = s2(lin(0.86, 1, u)); // in the end it is exactly the one in the tablet
-  if (u > 0.3 && still < 1) turning(ctx, x, y, size * k, s2(lin(0.4, 0.96, u)), mix(size * k * 0.56, r * 0.87, s2(lin(0.3, 0.75, u))));
+  const full = 0.52; // here the chalk fills the picture and what lies behind it changes
+  const wide = 1340;
+  const r = u < full ? wide * s2(lin(0.06, full, u)) ** 1.3 : mix(wide, 296, s2(lin(full, 1, u)) ** 0.8);
+  if (u < full) scaled(ctx, x - hx * k, y - hy * k, k, (c) => c.drawImage(sheet(0, before), 0, 0));
+  else ctx.drawImage(sheet(1, after), 0, 0);
+  if (r < 2) return;
+  tablet(ctx, x, y, r, { inside: 0, glow: 0 });
+  const still = s2(lin(0.9, 1, u)); // in the end it is exactly the one in the tablet
+  if (still < 1) turning(ctx, x, y, size * k, s2(lin(0.3, 0.92, u)), r * 0.87);
   if (still <= 0) return;
   ctx.save();
   ctx.globalAlpha *= still;
-  tablet(ctx, 960, 540, r, { body: 0, glow: 0 });
+  tablet(ctx, x, y, r, { body: 0, glow: 0 });
   ctx.restore();
 }
