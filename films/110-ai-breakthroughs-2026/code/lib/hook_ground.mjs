@@ -236,7 +236,9 @@ function goDown(ctx, t, when) {
     stoneAt(ctx, S, t, when);
     return;
   }
-  zoomed(ctx, zoom, from, to, (c) => stoneAt(c, S, t, when, { body: false }));
+  // the pebbles have come to rest: the slab is a picture now, twice as fine as the screen. The crack covers it before the zoom goes further
+  const slabStill = art('ground slab at the dive', W, H, (c) => stoneAt(c, S, dive, when, { body: false }), 2);
+  zoomed(ctx, zoom, from, to, (c) => c.drawImage(slabStill, 0, 0, W, H));
   // the crack opens: both its edges keep their shape and move apart
   const wide = 2 + 640 * u ** 2.3;
   const line = crackLine();
