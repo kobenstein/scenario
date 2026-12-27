@@ -153,7 +153,10 @@ function you(c, t, pull, down) {
     c.beginPath();
     blob(c, [[x - 420, y + sink + (edge + 60) * k], [x - 120, y + sink + (edge + 12) * k], [x, y + sink + edge * k], [x + 120, y + sink + (edge + 12) * k], [x + 420, y + sink + (edge + 60) * k], [x + 420, H + 80, 1], [x - 420, H + 80, 1]]);
     c.clip();
-    personF(c, x, y + sink, h, { ...same, hood: 1 });
+    if (pull < 0.2) { // the hood on the back does not vanish at once, it is gathered up
+      c.globalAlpha *= s2(lin(0, 0.2, pull));
+      c.drawImage(still(2, (own) => personF(own, x, y + sink, h, { ...same, hood: 1 })), 0, 0);
+    } else personF(c, x, y + sink, h, { ...same, hood: 1 });
     c.restore();
   }
   const lift = s2(lin(0, 0.3, pull)) * (1 - s2(lin(0.45, 1, down))); // arms from the lap to the neck, then they take the cloth along and sink again

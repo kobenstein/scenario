@@ -166,12 +166,15 @@ export function outOfTheSeam(ctx, u, { before, after }) {
   // the old picture shrinks at the same pace and melts into the beds it was cut from: the same colours lie next to it
   const piece = still(0, (c) => {
     before(c);
-    const fade = s2(lin(0.12, 0.86, u));
+    const fade = lin(0, 0.62, u) ** 0.7;
     if (fade <= 0) return;
     c.globalCompositeOperation = 'destination-out';
-    for (const side of [0, 1]) { // from its rim inwards, the seam goes last
-      sh(side ? W + 60 : -60, 0, side ? mix(W + 40, 700, fade) : mix(-40, 1220, fade), 0, '#000000', clamp(fade * 1.6), 0.7)(c);
-      sh(0, side ? H + 40 : -40, 0, side ? mix(H + 40, JOINT - 60, fade) : mix(-40, JOINT + 60, fade), '#000000', clamp(fade * 1.6), 0.7)(c);
+    // from its rim inwards, the seam goes last. The rim itself is gone from the first moment on, so that no edge of a picture is ever seen
+    for (const [x0, y0, x1, y1] of [[0, 0, 900 * fade, 0], [W, 0, W - 900 * fade, 0], [0, 0, 0, (JOINT - 30) * fade], [0, H, 0, H - (H - JOINT - 30) * fade]]) {
+      const soft = c.createLinearGradient(x0, y0, x1, y1);
+      for (let i = 0; i <= 8; i++) soft.addColorStop(i / 8, `rgba(0,0,0,${(1 - s2(i / 8)).toFixed(3)})`);
+      c.fillStyle = soft;
+      c.fillRect(0, 0, W, H);
     }
     c.globalCompositeOperation = 'source-over';
   });
