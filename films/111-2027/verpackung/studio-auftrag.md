@@ -4,6 +4,8 @@
 
 Konto B hat die Schritte am 27.12. zwischen 12:18 und 12:36 Uhr über Chrome am MacBook gesetzt, danach neu geladen und jeden Punkt abgelesen. Vorher war davon noch nichts erledigt. **Bitte nichts davon noch einmal setzen.** Titel, Beschreibung, Schlagwörter, Termin und Sichtbarkeit sind unverändert (Beschreibung nach dem letzten Speichern mit der Datei verglichen).
 
+**Nachtrag 27.12., nach 12:48 Uhr:** Die Beschreibung ist per API geändert (Lino, Karte „Liste in die Beschreibung“): fünf Vorhersagen für 2027 als Liste oben, dafür Hook und „In this film“ gekürzt, Kommentar-Frage gestrichen. YouTube und `beschreibung.txt` sind gleich. Studio-Seiten vor dem nächsten Speichern neu laden, sonst schreibt Studio die alte Fassung zurück.
+
 | Schritt | So steht es im Studio |
 |---|---|
 | Monetarisierung | An. Eignung ehrlich ausgefüllt („Nichts davon“, Begründung in [anzeigen.md](anzeigen.md)), Ergebnis „Für Anzeigen geeignet“ |
