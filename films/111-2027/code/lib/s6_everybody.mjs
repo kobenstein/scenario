@@ -438,7 +438,7 @@ export function everybody(ctx, t, s, { way = 1, touch = true, pan = 0 } = {}) {
   ctx.save();
   ctx.translate(0.3 * pan, 0);
   sky(ctx, see.horizon, 1);
-  farGiant(ctx, t, p, FAR.y + 1.7 * (see.horizon - 802), see.up);
+  farGiant(ctx, t, p, FAR.y + 2.5 * (see.horizon - 802), see.up); // it comes in over our heads and leaves over our heads: when we no longer look up, all of it is above the picture, its lights too
   land(ctx, see, 1);
   const road = s2(lin(0.1, 0.5, way));
   if (way < 1) {
