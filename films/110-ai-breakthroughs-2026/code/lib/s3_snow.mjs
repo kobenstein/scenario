@@ -181,7 +181,7 @@ const valleySky = () => memo('valley sky', () => plate(2400, 900, (x, y) => clam
 const valleyGround = () => memo('valley ground', () => plate(2120, 1760, (x, y) => {
   const fold = 0.5 * Math.sin(x * 0.004 + y * 0.0061 + 1.2) + 0.3 * Math.sin(x * 0.0091 - y * 0.008 + 0.3) + 0.2 * Math.sin(x * 0.019 + y * 0.016);
   const glow = clamp(1.05 - Math.hypot((x - 640) / 1500, y / 210)); // the sun behind the trees grazes the far snow
-  return clamp(Math.max(0.42 + 0.17 * fold, 0.5 + 0.5 * glow));
+  return clamp(Math.max(0.34 + 0.16 * fold, 0.4 + 0.6 * glow));
 }, [[0, '#13225a'], [0.32, '#233d86'], [0.5, '#425ba4'], [0.68, '#8a8cc2'], [0.84, '#efc099'], [1, '#ffecbe']], { grain: 0.45, seed: 21 }));
 const SKYLINE_K = 17.8; // px per metre at which the forest is painted
 const forest = (key, tall, colour, glow, seed) => art(`forest ${key}`, 5200, 420, (c) => {
@@ -508,7 +508,18 @@ function swingRound(ctx, e, t, now, there, S) {
   const light = { l: mix(0.35, SUN.l, e), r: mix(0.4, SUN.r, e), shade: mix(0.75, 0.5, e) };
   const sit = (0.12 + 0.34 * now.knees) * (1 - lin(0, 0.7, e));
   const [bx, by, near] = spot(-my.BEHIND);
-  const turn = (px, py, size, who, later) => personT(ctx, px, py, size, { ...who, t: t + later, u: 1 - e, side: 1, sit, nod: -0.55 * (1 - e), ...light });
+  const stands = s2(lin(0.8, 0.96, e)); // at the end they stand as they do in the next picture, one foot a little in front
+  const turn = (px, py, size, who, later, then = {}) => {
+    ctx.save();
+    ctx.globalAlpha *= 1 - s2(lin(0.96, 1, e));
+    personT(ctx, px, py, size, { ...who, t: t + later, u: 1 - e, side: 1, sit, nod: -0.55 * (1 - e), ...light });
+    ctx.restore();
+    if (stands <= 0) return;
+    ctx.save();
+    ctx.globalAlpha *= stands;
+    scaled(ctx, px, py, size / 1000, (q) => personS(q, 0, 0, 1000, { ...who, t, ...light, ...then }));
+    ctx.restore();
+  };
   turn(bx, by - 6 * e, h * near, WHO.colleagueB, 0.4 * (1 - e));
   const lower = s2(lin(0, 0.3, e));
   if (e < 0.3) {
@@ -517,7 +528,7 @@ function swingRound(ctx, e, t, now, there, S) {
       load: (c, lx, ly) => my.xray(c, mix(lx, -134, lower), mix(ly - 26, -440, lower), mix(300, 215, lower), { glow: 0.95 }),
     });
   } else {
-    turn(x, y - 6 * e, h, WHO.lang, 0);
+    turn(x, y - 6 * e, h, WHO.lang, 0, { nod: -0.35, arms: 'carry', loadH: 190, hold: 0, load: () => {} });
     const wide = mix(0.75, 0.5, e);
     scaled(ctx, x + (mix(-134, 14, e) * h) / 1000, y - 0.447 * h, h / 1000, (c) => my.xray(c, 0, 0, 205, { turn: wide, glow: mix(0.95, 0.22, e) }), 0.12 * s2(lin(0.6, 1, e)));
   }

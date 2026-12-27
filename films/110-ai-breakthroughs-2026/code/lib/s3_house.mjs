@@ -606,7 +606,7 @@ function roofTop(ctx, v, t, s) {
   }
   const corner = (x, z, y = ROOF) => v.put(x, y, z);
   // the shadow of the house and the wall behind the roof
-  form(ctx, [corner(-HALF, 0), corner(-HALF, FAR), corner(HALF, FAR), corner(HALF, 0)], '#d9a792', sh(-300, far, W * 0.85, near, '#ffe8b6', 1), sh(W * 1.05, near, W * 0.5, far, '#7a5f9e', 0.85), (c) => {
+  form(ctx, [corner(-HALF, 0), corner(-HALF, FAR), corner(HALF, FAR), corner(HALF, 0)], '#a97b86', sh(-300, far, W * 0.62, near, '#fbd6a0', 0.95), sh(W * 1.05, near, W * 0.4, far, '#4c3d7a', 0.9), (c) => {
     c.strokeStyle = 'rgba(92,66,128,.34)';
     c.lineWidth = 3;
     c.beginPath();

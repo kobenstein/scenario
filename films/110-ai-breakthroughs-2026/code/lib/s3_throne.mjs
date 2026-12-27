@@ -86,7 +86,7 @@ const sideOf = (name, facing) => {
       form(c, (q) => q.roundRect(x + 1, y + 1, 86, 47.5, 4), '#fff0d2', sh(x + 100, y + 60, x + 30, y + 16, '#d9a878', 0.8));
     }
     c.globalCompositeOperation = 'multiply';
-    c.fillStyle = { back: '#8d7cb6', side: '#ab98c4', front: '#a893bd' }[facing];
+    c.fillStyle = { back: '#74649f', side: '#8c79ab', front: '#8873a4' }[facing];
     c.fillRect(0, 0, w, h);
     c.globalCompositeOperation = 'source-over';
     if (facing === 'back') form(c, rect, null, sh(-14, 0, 40, 0, '#ffd8a0', 0.8), sh(w + 14, 0, w - 40, 0, '#ffd8a0', 0.8), sh(0, -16, 0, 40, '#ffe2b0', name === 'low' ? 0.2 : 0.9), sh(0, h + below + 90, 0, h + below - 520, '#1f1747', 0.85));
