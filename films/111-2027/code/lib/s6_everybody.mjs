@@ -18,7 +18,7 @@ export function everybodyPlan(s) {
   const nine = s.w('nine years');
   const every = s.w('for everybody');
   const end = s.r('S.16');
-  return { start: s.r('S.13'), nine, land: s.w('land well'), every, body: s.w('everybody'), after: s.w('and after them'), word: s.w('superintelligence'), are: s.r('S.14'), then: s.r('S.15'), subscribe: s.w('subscribe'), press: end - 0.28, end };
+  return { start: s.r('S.13'), nine, land: s.w('land well'), every, body: s.w('everybody'), after: s.w('and after them'), word: s.w('superintelligence'), are: s.r('S.14'), then: s.r('S.15'), press: end - 0.28, end };
 }
 
 // ── the world of the runway, in its own metres ──
@@ -258,7 +258,7 @@ function microphoneHead(c, x, y, size, turn, warm) {
 function microphone(c, t, p, pan) {
   const comes = smooth(p.are - 0.6, p.are + 0.06, t);
   if (comes <= 0) return;
-  const lit = s2(lin(p.subscribe - 0.06, p.subscribe + 0.12, t));
+  const lit = s2(lin(p.then - 0.04, p.then + 0.12, t)); // it is quite there when the word begins: so SUBSCRIBE stands 0.8 s before we leave with your finger
   const down = pressed(t, p);
   const drop = 1050 * (1 - comes);
   const turn = -1.3 * (1 - smooth(p.are - 0.1, p.are + 0.42, t));

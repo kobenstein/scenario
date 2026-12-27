@@ -61,37 +61,37 @@ export function receiverToHand(ctx, u, before, after, t, s) {
   ctx.restore();
 }
 
-/** S.06 → S.07 · A copper bar of the great lever passes right before us. Behind it is the cab of the tower, and the bar stays as the strut of its window */
+/** S.06 → S.07 · A copper bar of the great lever passes right before us, never wider than half the picture: left of it your hand with the three switches still moves on, right of it stands the cab of the tower already. The bar stays as the strut of its window */
 export function barIsStrut(ctx, u, before, after, t, s) {
   if (u === 0) return before(ctx);
   if (u >= 1) return after(ctx);
   // the strut goes on above and below the picture; its two edges at y = −40 and y = H + 40
   const { top, bottom, wide } = strutNow(t, timesOf(s, 'S.07', 'S.10'));
   const at = (y, half) => mix(top[0], bottom[0], (y - top[1]) / (bottom[1] - top[1])) - half * mix(wide[0], wide[1], (y - top[1]) / (bottom[1] - top[1]));
-  const share = smooth(0, 1, u);
-  const COVERS = 0.6; // from here on the old picture is gone behind the bar, and its left edge comes back to where the strut ends
-  const edge = (y, half) => {
-    const slant = 120 * (1 - y / H);
-    if (!half) return mix(W + 460 + slant, at(y, 0), share);
-    return u < COVERS ? mix(W + 60 + slant, -260, smooth(0, COVERS, u)) : mix(-260, at(y, 1), smooth(COVERS, 1, u));
-  };
+  const BAR = 860; // px it is wide while it passes
+  const COVERS = 0.63; // from here on its left edge is outside, the old picture is gone, and the bar grows as thin as the strut
+  const lands = 1 - (1 - u) ** 1.7; // like everything near a lens it goes by evenly and only slows down at its place: no picture is quite another one than the one before
+  const thin = smooth(COVERS, 1, u);
+  const first = (y) => W + 60 + BAR + 120 * (1 - y / H); // its right edge at the start, leaning like the strut
+  const right = (y) => mix(first(y), at(y, 0), lands);
+  const left = (y) => right(y) - mix(BAR, at(y, 0) - at(y, 1), thin);
   const [y0, y1] = [-40, H + 40];
-  const bar = [[edge(y0, 1), y0], [edge(y0, 0), y0], [edge(y1, 0), y1], [edge(y1, 1), y1]];
-  if (u < COVERS) scaled(ctx, 0, 0, 1, (c) => { c.translate(-0.3 * (W + 460 - bar[1][0]) * share, 0); before(c); });
+  const bar = [[left(y0), y0], [right(y0), y0], [right(y1), y1], [left(y1), y1]];
+  if (u < COVERS) scaled(ctx, 0, 0, 1, (c) => { c.translate(-560 * smooth(0, 0.72, u), 0); before(c); });
   ctx.save();
   if (u < COVERS) {
     ctx.beginPath();
-    trace(ctx, [[bar[1][0] - 2, y0], [W + 700, y0], [W + 700, y1], [bar[2][0] - 2, y1]].map(([x, y]) => [x, y, 1]));
+    trace(ctx, [[right(y0) - 2, y0], [W + 700, y0], [W + 700, y1], [right(y1) - 2, y1]].map(([x, y]) => [x, y, 1]));
     ctx.clip();
   }
-  scaled(ctx, 0, 0, 1, (c) => { c.translate(0.12 * (bar[1][0] - at(y0, 0)), 0); after(c); });
+  scaled(ctx, 0, 0, 1, (c) => { c.translate(0.12 * (right(y0) - at(y0, 0)), 0); after(c); });
   ctx.restore();
-  const dark = s2(lin(0.45, 0.9, u));
+  const dark = s2(lin(0.5, 0.95, u));
   const tone = (a, b) => mixHex(a, b, dark);
-  const [left, right] = [Math.min(bar[0][0], bar[3][0]), Math.max(bar[1][0], bar[2][0])];
+  const [from, to] = [Math.min(left(y0), left(y1)), Math.max(right(y0), right(y1))];
   ctx.save();
   ctx.globalAlpha *= 1 - s2(lin(0.9, 1, u)); // it lies exactly on the strut by then
-  form(ctx, bar.map(([x, y]) => [x, y, 1]), tone('#c56f3c', '#1d1140'), sh(left - 10, 0, mix(left, right, 0.55), 0, tone('#4a1f28', '#0f0a2c'), 0.9), sh(right + 6, 0, mix(right, left, 0.4), 0, tone('#ffd9a0', '#e89a62'), 0.8));
+  form(ctx, bar.map(([x, y]) => [x, y, 1]), tone('#c56f3c', '#1d1140'), sh(from - 10, 0, mix(from, to, 0.55), 0, tone('#4a1f28', '#0f0a2c'), 0.9), sh(to + 6, 0, mix(to, from, 0.4), 0, tone('#ffd9a0', '#e89a62'), 0.8));
   ctx.restore();
 }
 

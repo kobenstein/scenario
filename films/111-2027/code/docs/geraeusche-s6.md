@@ -51,7 +51,7 @@ KJ und das Kind von Jack Clark sind echte Kinder: keine erfundene Kinderstimme, 
 | S.06 · yours * | +0.02 | 15:37.86 | Dein Finger legt den ersten kleinen Schalter um: klick, hell und leicht, auf C | links unten | 0,12 | 3 |
 | S.06 · to * | -0.07 | 15:38.14 | Den zweiten: klick, Es | links unten | 0,12 | 3 |
 | S.06 · give * | +0.18 | 15:38.45 | Den dritten: klick, As. Die drei kleinen sind der Akkord zu dem großen Schlag | links der Mitte unten | 0,12 | 3 |
-| S.07 · You're | -0.46 | 15:38.72 | Eine Kupferstange, breiter als das Bild, zieht an uns vorbei: Metall brummt tief, Luft wird davor hergeschoben | rechts nach links | 1,0 | 3 |
+| S.07 · You're | -0.46 | 15:38.72 | Eine Kupferstange, so breit wie das halbe Bild, zieht gleichmäßig von rechts nach links dicht an uns vorbei (in der Mitte bei 939.10) und bleibt links als Fensterstrebe stehen (939.60): Metall brummt tief, Luft wird davor hergeschoben | rechts nach links | 1,0 | 3 |
 | S.07 · up * | -0.06 | 15:39.30 | Dahinter die Kanzel: dickes Glas, Teppich, der stillste Raum des Films. Weit draußen neun Triebwerke als ein einziger Atem | überall | 4,7 | 1 |
 | S.07 · tower | +0.15 | 15:39.80 | Von der Treppe zu euch hinein, die Jalousien gehen links und rechts an uns vorbei: dünnes Blech, Stoff | beide Seiten nach hinten | 1,2 | 1 |
 | S.07 · right | +0.06 | 15:40.45 | Du und Kyle seht euch an: zwei Jackenkragen, sonst nichts | links und rechts der Mitte | 0,5 | 1 |
@@ -93,7 +93,7 @@ KJ und das Kind von Jack Clark sind echte Kinder: keine erfundene Kinderstimme, 
 | S.14 · Are * | -0.55 | 16:08.80 | Ein großes altes Mikrofon steigt vor uns auf: ein schwerer Fuß, eine Säule in ihrer Messinghülse | Mitte | 0,6 | 3 |
 | S.14 · Are | -0.10 | 16:09.25 | Sein Kopf dreht sich zu dir und rastet bei 969.75 ein: Rippen, ein Kugellager, klack | Mitte, groß | 0,5 | 3 |
 | S.14 · in | +0.19 | 16:09.80 | Die große Maschine ist über uns weg. Alle warten auf dich | überall | 0,5 | 1 |
-| S.15 · subscribe * | -0.06 | 16:10.32 | Unter dem Mikrofon geht die Taste an, SUBSCRIBE: ein warmes Relais, und das Mikrofon leuchtet von innen mit | Mitte unten | 0,2 | 3 |
+| S.15 · Then * | -0.04 | 16:10.21 | Unter dem Mikrofon geht die Taste an, SUBSCRIBE: ein warmes Relais, und das Mikrofon leuchtet von innen mit | Mitte unten | 0,2 | 3 |
 | S.15 · subscribe | +0.07 | 16:10.45 | Dahinter rollt eines der neun vorbei | links hinten | 1,0 | 2 |
 | S.15 · subscribe * | +0.80 | 16:11.18 | Dein Finger drückt sie: ein Klick mit langem Weg | rechts der Mitte unten | 0,1 | 4 |
 | S.16 · But | -0.25 | 16:11.25 | Wir gehen mit deinem Finger nach rechts: das Mikrofon und die Stadt bleiben draußen, das Ende einer Wand zieht dicht an uns vorbei (971.45 bis 971.70), und der weite Platz wird ein kleines, dunkles Zimmer | rechts nach links | 0,6 | 3 |
