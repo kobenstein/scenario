@@ -1,14 +1,58 @@
 // Film 118 · station 1 · own drawings (only for scenes/s1.mjs). Everything is a pure function of t, drawn with Canvas 2D over the kit of the film.
 // Cameras are MAPPINGS (C.p(x, y), C.z), never ctx.scale, so grain and ink stay sharp from close by.
 import * as K from './f118_kit.mjs';
-const { P, E, seg, go, lerp, clamp, sway, breath, prng, check, fill, clipTo, line, wire, poly, blob, circ, ell, rrect, solid, form, curve, curveOpen, limb, speck, speckR, glow, grad, gradR, rgba, mixc, type, textW, drop } = K;
+import { canvas, freeze, rgb } from '../../../../bausatz/index.mjs';
+const { P, E, seg, lerp, clamp, prng, fill, clipTo, line, poly, blob, circ, rrect, solid, curveOpen, speck, speckR, grad, rgba, mixc, type, textW, drop } = K;
+
+// ---------- plates without their history: K.plate keeps every drawing command with its own copy of the grain (8 MB for one little person), here only the pixels stay ----------
+const lean = (x) => { const c = x.canvas, d = x.getImageData(0, 0, c.width, c.height); c.width = c.width + 0; x.putImageData(d, 0, 0); };
+export const baked = (key, w, h, paint) => K.plate(key, w, h, (x, W, H) => { paint(x, W, H); lean(x); });
+export const bg = (ctx, key, paint, dx = 0, dy = 0) => ctx.drawImage(baked('bg:' + key, 2400, 1360, (x) => { x.translate(240, 140); paint(x); }), -240 + dx, -140 + dy);
+
+// ---------- big discs of light and grain, painted once. Same looks as K.glow, K.speckR and K.stipple; for discs that keep their colour ----------
+const pxOf = (ctx) => { const { a, b, c, d } = ctx.getTransform(); return Math.sqrt(Math.abs(a * d - b * c)) || 1; };
+const SHELF = new Map(); let shelfPx = 0; const SHELF_PX = 3e7;   // least recently used first, 120 MB at most
+const shelf = (key, w, h, draw) => { let e = SHELF.get(key); if (e) { SHELF.delete(key); SHELF.set(key, e); return e; } const [cv, x] = canvas(Math.ceil(w), Math.ceil(h)); draw(x); lean(x); e = freeze(cv); SHELF.set(key, e); shelfPx += cv.width * cv.height; while (shelfPx > SHELF_PX && SHELF.size > 1) { const [k, v] = SHELF.entries().next().value; SHELF.delete(k); shelfPx -= v.width * v.height; } return e; };
+const near6 = (c) => '#' + rgb(c).map((v) => Math.min(255, Math.round(v / 6) * 6).toString(16).padStart(2, '0')).join('');   // the grain knows no finer colours
+export const quick = { on: false };   // while the camera rushes in, one disc serves for a longer stretch
+const step12 = (v, q = quick.on ? 1.7 : 1.12) => q ** Math.ceil(Math.log(v) / Math.log(q) - 1e-6);
+// R = radius of the whole disc, sy = squashed by. The sprite is never blown up, unless it would need more than 6 million dots
+const discOf = (ctx, x, y, R, sy, key, draw, op, snap) => { const r = R * pxOf(ctx), q = step12(Math.max(.02, sy)), rq = Math.min(step12(r), Math.sqrt(1.5e6 / q)), w = Math.ceil(rq) + 2, h = Math.ceil(rq * q) + 2, im = shelf(`${key}|${rq.toFixed(1)}|${q.toFixed(3)}`, 2 * w, 2 * h, (c) => { c.translate(w, h); draw(c, rq, q); }), k = R / rq, ky = k * sy / q; ctx.save(); if (op) ctx.globalCompositeOperation = op; let D = [x - w * k, y - h * ky, x + w * k, y + h * ky]; if (snap) D = D.map(Math.round); ctx.drawImage(im, D[0], D[1], D[2] - D[0], D[3] - D[1]); ctx.restore(); return D; };
+const bigDisc = (ctx, R, sy = 1) => R * pxOf(ctx) >= 560 || (sy <= .7 && R * pxOf(ctx) > 60);
+export function stippleS(ctx, x, y, R, col, a = 1, o = {}) { if (a <= 0 || R <= 0) return; if (!bigDisc(ctx, R, o.sy)) return K.stipple(ctx, x, y, R, col, a, o); col = near6(col); ctx.save(); ctx.globalAlpha *= Math.min(1, a * (o.top ?? .6) * 1.35); discOf(ctx, x, y, R, o.sy ?? 1, `st|${col}|${o.pow ?? 1.6}`, (c, r, q) => K.stipple(c, 0, 0, r, col, 1, { pow: o.pow ?? 1.6, top: 1 / 1.35, sy: q })); ctx.restore(); }
+export function glowS(ctx, x, y, R, col, a = 1, o = {}) { if (a <= 0 || R <= 0) return; if (!bigDisc(ctx, R, o.sy)) return K.glow(ctx, x, y, R, col, a, o); col = near6(col); ctx.save(); ctx.globalAlpha *= a; discOf(ctx, x, y, R, o.sy ?? 1, `gl|${col}|${o.core ?? ''}|${o.hard ?? .25}|${o.dust ?? 0}`, (c, r, q) => K.glow(c, 0, 0, r, col, 1, { ...o, sy: q, op: 'lighter' }), o.op ?? 'lighter'); ctx.restore(); }
+export function speckRS(ctx, x, y, r0, r1, col, a = 1, o = {}) {
+  if (a <= 0) return; const R = Math.max(r0, r1); if (!bigDisc(ctx, R, o.sy)) return K.speckR(ctx, x, y, r0, r1, col, a, o); col = near6(col); const st = Math.min(1, ((o.soft ?? .6) + (o.grain ?? .6)) / .95) * Math.min(1.1, (o.top ?? .8) / .75), sy = o.sy ?? 1;
+  ctx.save(); ctx.globalAlpha *= Math.min(1, a * st); const f = Math.min(r0, r1) / R, D = discOf(ctx, x, y, R, sy, `sp|${col}|${f.toFixed(3)}|${r0 > r1}`, (c, r, q) => K.speckR(c, 0, 0, r0 > r1 ? r : f * r, r0 > r1 ? f * r : r, col, 1, { soft: .95, grain: 0, top: .75, sy: q }), null, r0 > r1);
+  if (r0 > r1) { ctx.fillStyle = col; const F = 4000; ctx.beginPath(); ctx.rect(x - F, y - F, 2 * F, 2 * F); ctx.rect(D[0], D[1], D[2] - D[0], D[3] - D[1]); ctx.fill('evenodd'); } ctx.restore();
+}
+// a straight fade. It used to keep its ramps as pictures after a few uses: that saved no time in 1080p, and the grain jumped where a part of the final render starts with empty memory
+export const speckS = K.speck;
+/** Light or shade that follows a line: n bands on both sides of it, dense at the line, gone after w. Every band is painted once, with the grain that n strokes on top of each other would give */
+const BANDS = new Map();
+const bandsOf = (col, a, n) => { const key = `${col}|${a}|${n}`; let e = BANDS.get(key); if (!e) { e = []; for (let s = 1; s <= n; s++) { const [cv, x] = canvas(256, 256); x.globalAlpha = a; for (let j = n; j >= s; j--) { x.fillStyle = K.pat(col, (1 - (j - .5) / n) ** 1.15 * K.LV); x.fillRect(0, 0, 256, 256); } e.push(x.createPattern(freeze(cv), 'repeat')); } } else BANDS.delete(key); BANDS.set(key, e); if (BANDS.size > 40) BANDS.delete(BANDS.keys().next().value); return e; };
+export function under(ctx, pts, col, w, a = 1, n = 9) {
+  if (a <= 0) return; const m = pts.length, ring = Math.hypot(pts[0][0] - pts[m - 1][0], pts[0][1] - pts[m - 1][1]) < .5, N = pts.map((p, i) => { const q = pts[i ? i - 1 : ring ? m - 2 : 0], r = pts[i < m - 1 ? i + 1 : ring ? 1 : i], dx = r[0] - q[0], dy = r[1] - q[1], l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; }), P2 = bandsOf(near6(col), Math.round(a * 40) / 40, n);
+  const mt = ctx.getTransform(), { a: A, b: B, c: C, d: D } = mt, k = A * D - B * C || 1; Object.assign(mt, { a: D / k, b: -B / k, c: -C / k, d: A / k, e: 0, f: 0 }); const at = (h) => pts.map((p, i) => [p[0] + N[i][0] * h, p[1] + N[i][1] * h]), go = (L) => L.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+  for (let s = n; s >= 1; s--) { const h1 = w * (s / n) ** 1.25, h0 = s > 1 ? w * ((s - 1) / n) ** 1.25 : 0; P2[s - 1].setTransform(mt); ctx.fillStyle = P2[s - 1]; ctx.beginPath(); if (s > 1) { go([...at(-h1), ...at(-h0).reverse()]); ctx.closePath(); go([...at(h0), ...at(h1).reverse()]); } else go([...at(-h1), ...at(h1).reverse()]); ctx.closePath(); ctx.fill(); }
+}
+
+/** A layer that stands still for a while. slot = its name, key = everything it depends on. The second time in a row it is painted on a plate, from then on only the plate is drawn */
+const HOLD = new Map();
+export function hold(ctx, slot, key, draw, m = 40) {
+  const { a, b, c, d, e, f } = ctx.getTransform(); if (Math.abs(a - 1) + Math.abs(b) + Math.abs(c) + Math.abs(d - 1) + Math.abs(e) + Math.abs(f) > 1e-6 || ctx.globalAlpha < .999) return draw(ctx);
+  const h = HOLD.get(slot); if (!h || h.key !== key) { HOLD.delete(slot); HOLD.set(slot, { key, im: null }); return draw(ctx); }
+  if (!h.im) { const [cv, x] = canvas(1920 + 2 * m, 1080 + 2 * m); x.translate(m, m); draw(x); h.im = freeze(cv); } HOLD.delete(slot); HOLD.set(slot, h); let n = 0; for (const [k, v] of [...HOLD].reverse()) if (v.im && ++n > 8) HOLD.delete(k); ctx.drawImage(h.im, -m, -m);
+}
+
+/** One picture per slot that stays as long as its key stays: for things that change so slowly that a new painting every few frames is enough */
+const STILL = new Map();
+export function still(slot, key, w, h, paint) { let s = STILL.get(slot); if (!s || s.key !== key) { const [cv, x] = canvas(Math.ceil(w), Math.ceil(h)); paint(x); lean(x); s = { key, im: freeze(cv) }; STILL.set(slot, s); } return s.im; }
 
 // ---------- camera as a mapping ----------
 export const cam = ([cx, cy, z = 1]) => ({ z, cx, cy, p: (x, y) => [(x - cx) * z + 960, (y - cy) * z + 540], X: (x) => (x - cx) * z + 960, Y: (y) => (y - cy) * z + 540, m: (pts) => pts.map((q) => [(q[0] - cx) * z + 960, (q[1] - cy) * z + 540, ...q.slice(2)]) });
 // keys = [[time, [cx, cy, z], ease?], …]: rests on a key until the next move starts. Each entry: [t0, dur, state, ease]
 export const camPath = (t, first, moves) => { let c = first; for (const [t0, d, to, e] of moves) { if (t <= t0) break; c = K.camMix(c, to, (e || E.sio)(seg(t, t0, t0 + d))); } return c; };
-// position along moves: [[t0, dur, [x, y], ease?, bow?], …] with a bow (px sideways) for arcs
-export const path = (t, first, moves) => { let c = first; for (const [t0, d, to, e, bow] of moves) { if (t <= t0) break; const u = (e || E.sio)(seg(t, t0, t0 + d)), b = (bow ?? 0) * Math.sin(Math.PI * u), dx = to[0] - c[0], dy = to[1] - c[1], l = Math.hypot(dx, dy) || 1; c = c.map((v, i) => lerp(v, to[i] ?? v, u)); if (b) { c[0] += -dy / l * b; c[1] += dx / l * b; } } return c; };
 
 // ---------- your handwriting: capitals of single strokes (units: cap height 1, y down, base line y = 1). Written stroke by stroke, so the pen can ride on it ----------
 const L_ = (...p) => ({ p }), C_ = (...p) => ({ p, c: 1 });
@@ -61,7 +105,7 @@ const WOOD = (() => { const r = prng(31), o = []; for (let i = -5; i < 14; i++) 
 export function wood(ctx, C, o = {}) {
   const g = o.col || ['#a56a3c', '#7f4c2d', '#532e1f'], y = (v) => C.Y(v), z = Math.min(2, Math.max(1, C.z ** .5)); ctx.fillStyle = grad(ctx, 0, -40, 0, 1120, g[0], [.55, g[1]], [1, g[2]]); ctx.fillRect(-1920, -1080, 5760, 3240);
   for (const b of WOOD) { const y0 = y(b.y0), y1 = y(b.y0 + 152); if (y1 < -60 || y0 > 1140) continue; ctx.save(); ctx.globalAlpha *= .1; ctx.fillStyle = b.k < .5 ? '#2c1522' : '#f2c078'; ctx.globalAlpha *= Math.abs(b.k - .5) * 2; ctx.fillRect(-1920, y0, 5760, y1 - y0); ctx.restore(); for (const l of b.g) line(ctx, C.m(l.p), l.d ? '#4a271c' : '#d39a5c', l.w * z, { a: l.a }); line(ctx, [[-1920, y0], [3840, y0]], '#2c1720', 3.2 * z, { a: .7 }); line(ctx, [[-1920, y0 + 3 * z], [3840, y0 + 3 * z]], '#e0a868', 1.4 * z, { a: .25 }); const jx = C.X(b.j); line(ctx, [[jx, y0], [jx, y1]], '#2c1720', 2.6 * z, { a: .6 }); }
-  if (o.light !== false) { const [lx, ly] = o.at || [860, 420]; const im = K.plate('woodlight', 4000, 2500, (c) => { c.translate(2000, 1250); speckR(c, 0, 0, 1500, 480, '#26111f', .95, { soft: .5, grain: .5 }); speckR(c, 0, 0, 40, 880, '#ffcf8a', .34, { soft: .42, grain: .5, top: .5 }); }); ctx.drawImage(im, Math.round(clamp(lx, -40, 1960)) - 2000, Math.round(clamp(ly, -130, 1210)) - 1250); }   // painted once at full size, moves with the lamp
+  if (o.light !== false) { const [lx, ly] = o.at || [860, 420]; const im = baked('woodlight', 4000, 2500, (c) => { c.translate(2000, 1250); speckR(c, 0, 0, 1500, 480, '#26111f', .95, { soft: .5, grain: .5 }); speckR(c, 0, 0, 40, 880, '#ffcf8a', .34, { soft: .42, grain: .5, top: .5 }); }); ctx.drawImage(im, Math.round(clamp(lx, -40, 1960)) - 2000, Math.round(clamp(ly, -130, 1210)) - 1250); }   // painted once at full size, moves with the lamp
 }
 // a sheet for close views: q = { x, y, w, h } (centre, table coordinates). Everything on it is drawn by o.on(C)
 export function sheet(ctx, C, q, o = {}) {
@@ -87,112 +131,19 @@ export function penHand(ctx, x, y, s, t, o = {}) {   // o.sr: the shadow turns w
   K.hand(ctx, 'pinch', x, y - lift * 18 * s, s, t, { close: o.close ?? 1, light: o.light, m: o.m, sl: o.sl, r: o.r, sleeveLen: o.sleeveLen, item: (c, k) => K.pen(c, k.x, k.y, k.s, a + (o.r ?? 0), { light: o.light }) });
 }
 
-// ---------- calendar leaves (1.05 / 1.06). LEAF = size of one leaf in wall coordinates; painted once per word and scale ----------
-export const LEAF = { w: 640, h: 720, px: 706, py: 806 };
-export function leafPlate(word, k, o = {}) {
-  const w = LEAF.w * k, h = LEAF.h * k; return K.plate(['leaf', word, k, o.torn ? 1 : 0, o.bar ? 1 : 0].join('|'), w, h, (c) => {
-    const r = prng(77), top = o.torn ? Array.from({ length: 41 }, (_, i) => [w * i / 40, (i % 2 ? 9 : 2) * k * (.7 + r() * .7)]) : [[0, 0], [w, 0]], sh = poly([...top, [w, h], [0, h]]);
-    fill(c, sh, grad(c, 0, 0, w, h, '#fffbe6', [.5, '#f8edcb'], [1, '#e6d3a6'])); clipTo(c, sh, () => { K.fibreFill(c, rrect(0, 0, w, h)); speck(c, w * 1.05, h * 1.05, w * .4, h * .4, '#d3b57e', .5, { soft: .4, grain: .5, top: .7 });
-      line(c, [[26 * k, 92 * k], [w - 26 * k, 92 * k]], P.ink, Math.max(1, 3 * k), { a: .8 }); line(c, [[26 * k, 100 * k], [w - 26 * k, 100 * k]], P.ink, Math.max(.6, 1.2 * k), { a: .6 }); line(c, [[26 * k, h - 40 * k], [w - 26 * k, h - 40 * k]], P.ink, Math.max(.6, 1.6 * k), { a: .5 });
-      const sz = Math.min(216, 566 / textW(word, { size: 1 })) * k; type(c, word, w / 2, 92 * k + (h - 132 * k) / 2 + sz * .33, { size: sz, col: P.ink, align: 'center' });
-      if (o.bar) { c.fillStyle = '#141d5a'; c.fillRect(0, 0, w, 26 * k); c.fillStyle = '#5f7ccf'; c.fillRect(0, 0, w, Math.max(1, 3 * k)); } line(c, [[0, h - 1], [w, h - 1]], '#a98553', Math.max(1, 2 * k), { a: .6 }); }); });
-}
-
 // the same, but as a mesh of triangles: for strong bends and turns (no gaps on the outer side). f as in bent(), strips from top to bottom
 export function bentMesh(ctx, im, f, n = 16, o = {}) {
   const w = im.width, h = im.height, tri = (S0, S1, S2, D0, D1, D2) => { const a = [S1[0] - S0[0], S1[1] - S0[1]], b = [S2[0] - S0[0], S2[1] - S0[1]], d = a[0] * b[1] - b[0] * a[1]; if (Math.abs(d) < 1e-6) return; const C = [D1[0] - D0[0], D1[1] - D0[1]], D = [D2[0] - D0[0], D2[1] - D0[1]], m = [(C[0] * b[1] - D[0] * a[1]) / d, (C[1] * b[1] - D[1] * a[1]) / d, (D[0] * a[0] - C[0] * b[0]) / d, (D[1] * a[0] - C[1] * b[0]) / d]; const cx = (D0[0] + D1[0] + D2[0]) / 3, cy = (D0[1] + D1[1] + D2[1]) / 3, ex = (p) => { const l = Math.hypot(p[0] - cx, p[1] - cy) || 1; return [p[0] + (p[0] - cx) / l * 1.1, p[1] + (p[1] - cy) / l * 1.1]; }; ctx.save(); ctx.beginPath(); poly([ex(D0), ex(D1), ex(D2)])(ctx); ctx.clip(); ctx.transform(m[0], m[1], m[2], m[3], D0[0] - m[0] * S0[0] - m[2] * S0[1], D0[1] - m[1] * S0[0] - m[3] * S0[1]); ctx.drawImage(im, 0, 0); ctx.restore(); };
   let q = f(0); for (let i = 0; i < n; i++) { const r = f((i + 1) / n), y0 = h * i / n, y1 = h * (i + 1) / n; tri([0, y0], [w, y0], [0, y1], q.a, q.b, r.a); tri([w, y0], [w, y1], [0, y1], q.b, r.b, r.a); if (q.sh) { ctx.save(); ctx.globalAlpha *= Math.min(.9, Math.abs(q.sh)); fill(ctx, poly([q.a, q.b, r.b, r.a]), q.sh < 0 ? (o.dark || '#1a1440') : (o.light || '#fffbe6')); ctx.restore(); } q = r; }
 }
 
-// ---------- PAPERLAND: the page as a landscape. World: X to the right, Z up the page (away from us), Y up; rows lie every 110 units. R = relief 0 (flat sheet) … 1 (hills); the crest of the first hill is at Z = 0.
-// One orbit camera from straight above (phi = 90°: the sheet as you know it) down to a man's eye: q = { x, h, z (the point we look at), D (distance), phi (degrees), cy (its place on the screen) } ----------
-export const LD = { dz: 110, F: 1500, crest: 300 };
-const bump = (x) => (Math.abs(x) >= 1 ? 0 : Math.cos(Math.PI * x / 2) ** 2);
-const HILLS = [[0, 760, 300, .9], [1560, 800, 128, -1.6], [2950, 860, 150, 2.4], [4500, 1000, 150, -.7], [6300, 1200, 190, 1.7], [8600, 1500, 230, .3]];
-export const landH = (X, Z, R = 1, B = 1) => { if (R <= 0) return 0; let h = 0; for (const [z, w, a0, p] of HILLS) { const a = z ? a0 * B : a0; const c = z + (z ? 130 : 46) * Math.sin(X * .00115 + p * 2) , d = (Z - c) / w; if (d > -1 && d < 1) h += a * bump(d) * (1 - .1 * Math.min(1.6, (X / 1900) ** 2) + (z ? .16 * Math.sin(X * .0016 + p) : 0)); } return h * R; };
-export function landCam(q) { const a = q.phi * Math.PI / 180, s = Math.sin(a), c = Math.cos(a), cy = q.cy ?? 540, cx = q.cx ?? 960; return { q, s, c, p: (X, Y, Z) => { const dy = Y - q.h, dz = Z - q.z, d = Math.max(40, q.D - dy * s + dz * c), k = LD.F / d; return [cx + (X - q.x) * k, cy - (dy * c + dz * s) * k, k, d]; } }; }
-export const landMix = (a, b, u) => { const o = {}; for (const k of ['x', 'h', 'z', 'phi', 'cy', 'cx', 'W', 'R']) o[k] = lerp(a[k] ?? { cy: 540, cx: 960, W: 1100, R: 0 }[k], b[k] ?? { cy: 540, cx: 960, W: 1100, R: 0 }[k], u); o.D = Math.exp(lerp(Math.log(a.D), Math.log(b.D), u)); return o; };
-const RAMP = ['#4c4482', '#6a5a92', '#94799a', '#c09c91', '#dfc193', '#f3dfae', '#fcf0ca', '#fff9e4'], ramp = (v) => { const x = clamp(v) * (RAMP.length - 1), i = Math.min(RAMP.length - 2, x | 0); return mixc(RAMP[i], RAMP[i + 1], x - i); };
-const EDGES = (() => { const o = []; for (let z = -2600; z < -900; z += 110) o.push(z); for (let z = -900; z < 800; z += 40) o.push(z); for (let z = 800; z < 4200; z += 85) o.push(z); for (let z = 4200; z < 10600; z += 220) o.push(z); return o; })();
-const affine4 = (ctx, a, b, d, S) => ctx.transform((b[0] - a[0]) / S, (b[1] - a[1]) / S, (d[0] - a[0]) / S, (d[1] - a[1]) / S, a[0], a[1]);   // unit square S × S onto three corners TL, TR, BL
-// o: { W (width of the sheet), R, cols: [X of the boxes], row(k, c) → { check, gold, bar (0…1 written), a }, things: [{ z, draw(C) }], haze (colour), far, light 0…1, words: { k: 'TEXT' } }
-export function land(ctx, t, q, o = {}) {
-  const C = landCam(q), R = q.R ?? 1, B = q.B ?? 1, W = (q.W ?? 1e6) / 2, NX = R > .01 ? 13 : 2, far = o.far ?? 10400, haze = o.haze || '#2b3a86', cols = o.cols || [-430], g0 = ctx.globalAlpha, goy = Math.round((q.z * C.s * LD.F / q.D) % 256), things = (o.things || []).slice().sort((a, b) => b.z - a.z), dz = LD.dz;
-  let ti = 0; const lH = (X, Z) => landH(X, Z, R, B), HT = (z) => { const k = C.p(q.x, lH(q.x, z), z)[2], v = 1130 / k, a = Math.max(-W, q.x - v), b = Math.min(W, q.x + v); return Array.from({ length: NX }, (_, i) => { const x = a + (b - a) * i / (NX - 1); return C.p(x, lH(x, z), z); }); }, fl = Math.max(o.flat ?? 0, 1 - E.sio(clamp(R / .5)));
-  const rowAt = (k) => { const z = k * dz; for (let c = 0; c < cols.length; c++) { const r = o.row ? o.row(k, c) : {}; const x = cols[c], out = W - Math.abs(x) - 60; if (!r || out < 0) continue; const P = (dx, dzz) => C.p(x + dx, lH(x + dx, z + dzz), z + dzz), S = 27, a = P(-S, S), b = P(S, S), d = P(-S, -S), e = P(S, -S), kk = a[2]; if (Math.max(a[0], b[0], e[0]) < -900 || a[0] > 2000 || Math.min(a[1], b[1]) > 1130 || d[1] < -40) continue; const px = Math.abs(d[1] - a[1]), al = clamp((px - .6) / 2.4) * (r.a ?? 1); if (al <= 0) continue; ctx.save(); ctx.globalAlpha = g0 * al;
-      const hz = clamp((a[3] - 1900) / 6400) * .8, ink = mixc('#1a2150', haze, hz); if (r.gold > 0) { ctx.save(); ctx.globalAlpha *= r.gold; fill(ctx, poly([a, b, e, d]), mixc('#f7bb45', haze, hz * .6)); ctx.restore(); } if (px > 5) wire(ctx, poly([a, b, e, d]), ink, Math.max(.8, 5.2 * kk * Math.min(1, .35 + px / (54 * kk)))); else fill(ctx, poly([a, b, e, d]), rgba(ink, .55));
-      const len = 330 + 440 * ((((k * 53 + c * 31) % 17) + 17) % 17) / 17, wd = o.words?.[k + ',' + c]; if (wd && px > 14) { ctx.save(); const A = P(62, 19), B = P(162, 19), D = P(62, -19); affine4(ctx, A, B, D, 100); ctx.scale(1, 100 / 38); hw(ctx, wd, 0, 38, 38, r.bar ?? 1, { col: ink }); ctx.restore(); } else { const x0 = 62, bu = (r.bar ?? 1) * clamp((W - x - 62) / len), n = R > .01 ? 5 : 1, up = [], lo = []; for (let i = 0; i <= n; i++) { const dx = x0 + len * bu * i / n; up.push(P(dx, 12)); lo.unshift(P(dx, -12)); } if (bu > 0) fill(ctx, poly([...up, ...lo]), ink); }
-      if (r.check > 0 && px < 26) {   // far away a check is two strokes: its dry brush would cost much and nobody could see it
-        const Q = (p) => [a[0] + (b[0] - a[0]) * (.5 + p[0]) + (d[0] - a[0]) * (.5 + p[1]), a[1] + (b[1] - a[1]) * (.5 + p[0]) + (d[1] - a[1]) * (.5 + p[1])], c = K.CHECK, u1 = clamp(r.check / .4), u2 = clamp((r.check - .4) / .6), A = Q(c.a), M = Q(c.k), E1 = Q(c.e), w = Math.max(.9, .155 * Math.sqrt(px * Math.abs(b[0] - a[0]))), cc = Q([0, 0]);
-        if (r.glow > 0) glow(ctx, cc[0], cc[1], 1.35 * Math.abs(b[0] - a[0]), '#f2a93a', r.glow, { sy: clamp(px / Math.abs(b[0] - a[0]), .2, 1) });
-        const pts = [A, [lerp(A[0], M[0], u1), lerp(A[1], M[1], u1)]]; if (u2 > 0) pts.push([lerp(M[0], E1[0], u2), lerp(M[1], E1[1], u2)]); line(ctx, pts, r.glow > 0 ? mixc(r.col || ink, '#c8791c', .5 * r.glow) : r.col || ink, w);
-      } else if (r.check > 0) { ctx.save(); affine4(ctx, a, b, d, 100); if (r.glow > 0) glow(ctx, 50, 50, 130, '#f2a93a', r.glow); check(ctx, 50, 50, 100, r.check, { col: r.col || (hz > .02 ? ink : P.ink), glow: r.glow > 0 ? '#ffb648' : null, glowA: r.glow }); ctx.restore(); } ctx.restore(); } };
-  // close to the camera a strip can be higher than a hand: it is split, so that light and grain change without steps
-  const raw = EDGES.filter((z) => z <= far), zs = []; raw.forEach((z, i) => { if (i) { const z1 = raw[i - 1], a = C.p(q.x, lH(q.x, z1), z1), b = C.p(q.x, lH(q.x, z), z), d = Math.abs(a[1] - b[1]); if (a[3] > 60 && d > 40 && Math.min(a[1], b[1]) < 1160 && Math.max(a[1], b[1]) > -60) { const n = Math.min(9, Math.ceil(d / 26)); for (let j = 1; j < n; j++) zs.push(lerp(z1, z, j / n)); } } zs.push(z); });
-  let up = HT(zs[zs.length - 1]), kNext = Math.floor(zs[zs.length - 1] / dz);
-  for (let i = zs.length - 2; i >= 0; i--) { const z1 = zs[i + 1], z0 = zs[i], lo = HT(z0), ym = Math.min(...up.map((p) => p[1]), ...lo.map((p) => p[1])), yM = Math.max(...up.map((p) => p[1]), ...lo.map((p) => p[1])), vis = yM > -60 && ym < 1160 && lo[0][3] > 60;
-    if (vis) { const zm = (z0 + z1) / 2, sl = (lH(q.x, zm + 30) - lH(q.x, zm - 30)) / 60, front = lo.some((p, j) => p[1] >= up[j][1] - .5), hz = clamp((lo[NX >> 1][3] - 1900) / 6400) * .82, tone = lerp(clamp(.6 + sl * .62 + .1 * clamp(lH(q.x, zm) / 300)), .8, fl), col = mixc(ramp(tone), haze, hz);
-      if (front) { const sh = poly([...up, ...lo.slice().reverse().map((p) => [p[0], p[1] + .9])]); fill(ctx, sh, NX > 2 ? grad(ctx, up[0][0], 0, up[NX - 1][0], 0, mixc(ramp(tone * lerp(.8, 1, fl)), haze, hz), [.36, col], [.62, col], [1, mixc(ramp(tone * lerp(.72, 1, fl)), haze, hz)]) : col);
-        const lv = Math.round(lerp(clamp(1.02 - tone) * .8 + .08, .16, fl) * 13); ctx.save(); ctx.globalAlpha = g0 * .42; ctx.translate(0, goy); fill(ctx, poly([...up, ...lo.slice().reverse()].map((p) => [p[0], p[1] - goy])), K.pat(mixc(ramp(Math.round(Math.max(0, tone - .42) * 18) / 18), haze, Math.round(hz * 12) / 12), lv)); ctx.restore(); } }
-    while (kNext * dz - 29 >= z0) { rowAt(kNext); kNext--; }   // a row is written when the paper under its lower edge is there
-    while (ti < things.length && things[ti].z >= z0) { ctx.save(); things[ti].draw(C); ctx.restore(); ti++; }
-    up = lo; }
-  while (ti < things.length) { ctx.save(); things[ti].draw(C); ctx.restore(); ti++; }
-  return C;
-}
-// night sky over the paperland: yh = height of the horizon on the screen; glowA: the light behind the crest
-export function landSky(ctx, t, yh, o = {}) {
-  const d = yh - 640; K.flat(ctx, '#070a26'); K.bg(ctx, 'landsky', (x) => { x.fillStyle = grad(x, 0, -140, 0, 720, '#070a26', [.42, '#0c1a56'], [.72, '#21409a'], [.9, '#7a6aa6'], [1, '#e7b471']); x.fillRect(-240, -140, 2400, 1360); speck(x, 960, 700, 960, 330, '#f0b767', .5, { soft: .3, grain: .6, top: .62 }); speck(x, 960, -140, 960, 380, '#05071f', .8, { soft: .3, grain: .5 }); }, 0, d); if (d > 60) { ctx.fillStyle = '#070a26'; ctx.fillRect(-1920, -1080, 5760, 1080 - 138 + d); }
-  K.stars(ctx, t, { a: o.starA ?? .9, dy: d * .3, dx: o.dx ?? 0, hide: (X, Y) => Y > yh - 60 }); glow(ctx, o.gx ?? 960, yh + 40, 1100, '#f5b45a', (o.glowA ?? .5) * (.92 + .08 * breath(t)), { sy: .5, hard: .35 });
-}
 // a flag on a pole. (x, y) = foot of the pole, H = length of the pole in px, o: { label, col: [light, base, dark], ink, un 0…1 (unfurled), a (lean), w (length of the cloth / H), dir }
 export function flag(ctx, x, y, H, t, o = {}) {
   const a = o.a ?? 0, un = o.un ?? 1, dir = o.dir ?? 1, M = (px, py) => [x + (px * Math.cos(a) - py * Math.sin(a)) * H, y + (px * Math.sin(a) + py * Math.cos(a)) * H], top = M(0, -1), c = o.col || ['#ffe08a', '#f4b542', '#b46d26'], w = o.w ?? .86, hh = o.h ?? .3;
-  if (un > .01) { const [tw, th] = o.tex || [w, hh], im = K.plate(['flag', o.label, c[1], tw, th].join('|'), 900, 900 * th / tw, (g, W, Q) => { g.fillStyle = grad(g, 0, 0, W, Q, c[0], [.5, c[1]], [1, c[2]]); g.fillRect(0, 0, W, Q); speck(g, W, Q, W * .3, 0, c[2], .5, { soft: .3, grain: .6 }); const sz = Math.min(Q * .62, W * .84 / textW(o.label, { size: 1 })); type(g, o.label, W / 2, Q / 2 + sz * .34, { size: sz, col: o.ink || P.ink, align: 'center' }); g.fillStyle = rgba(c[2], .6); g.fillRect(0, 0, 10, Q); });
+  if (un > .01) { const [tw, th] = o.tex || [w, hh], im = baked(['flag', o.label, c[1], tw, th].join('|'), 900, 900 * th / tw, (g, W, Q) => { g.fillStyle = grad(g, 0, 0, W, Q, c[0], [.5, c[1]], [1, c[2]]); g.fillRect(0, 0, W, Q); speck(g, W, Q, W * .3, 0, c[2], .5, { soft: .3, grain: .6 }); const sz = Math.min(Q * .62, W * .84 / textW(o.label, { size: 1 })); type(g, o.label, W / 2, Q / 2 + sz * .34, { size: sz, col: o.ink || P.ink, align: 'center' }); g.fillStyle = rgba(c[2], .6); g.fillRect(0, 0, 10, Q); });
     const n = o.n ?? 16, sag = 1 - un, f = (v) => { const wv = Math.sin(v * 6.2 - t * 5.4 + (o.ph ?? 0)) * .03 * v * un, wx = v * w * (un * .97 + .03) * dir, dr = sag * v * (1.1 - v * .2) * .7 + .05 * v * v; const A = M(wx, -.985 + dr + wv), B = M(wx - .02 * v * dir, -.985 + hh + dr * .92 + wv * 1.2); return { a: A, b: B, sh: Math.cos(v * 6.2 - t * 5.4 + (o.ph ?? 0)) * .16 * (.3 + v) }; };
     if (dir > 0) bent(ctx, im, f, n, { vertical: true, dark: c[2], light: '#fff6d2' }); else { const g = (v) => f(1 - v); bent(ctx, im, g, n, { vertical: true, dark: c[2], light: '#fff6d2' }); } }
   const b = M(0, .01), pw = Math.max(2.4, H * .016); line(ctx, [b, top], o.pole || '#4a2f2c', pw); line(ctx, [[b[0] - pw * .28, b[1]], [top[0] - pw * .28, top[1]]], '#ffd999', pw * .3, { a: .9 }); solid(ctx, circ(top[0], top[1], pw * 1.15), { fill: '#f0b04a', light: [-.5, -.8], lit: '#fff0c0', litW: pw * .7, shade: '#8a5224', shadeW: pw }); return { top, M };
-}
-
-// the tape with the word FULL (1.08): two ends on the screen, slack 0…1
-export function tape(ctx, a, b, t, o = {}) {
-  const im = K.plate('tapeFULL', 1300, 110, (g, W, Q) => { g.fillStyle = grad(g, 0, 0, 0, Q, '#2c3d92', [.4, '#1c2a70'], [1, '#111a4c']); g.fillRect(0, 0, W, Q); speck(g, 0, Q, 0, Q * .2, '#0a1036', .7, { soft: .3, grain: .6 }); g.fillStyle = '#f5bf52'; g.fillRect(0, 7, W, 3.4); g.fillRect(0, Q - 10, W, 3.4); for (let i = 0; i <= 52; i++) { const x = i * 25, l = i % 4 ? 9 : 17; if (Math.abs(x - W / 2) < 176) continue; g.globalAlpha = .8; g.fillRect(x - 1, 12, 2.2, l); g.fillRect(x - 1, Q - 12 - l, 2.2, l); } g.globalAlpha = 1; type(g, 'FULL', W / 2 + 9, 88, { size: 100, col: '#fff3c8', align: 'center', track: .1 }); });
-  const sl = o.slack ?? .1, dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, H = o.h ?? 98, f = (v) => { const s = Math.sin(Math.PI * v) * sl * 60 + Math.sin(v * 9 - t * 3) * 3 * sl, x = a[0] + dx * v + nx * s, y = a[1] + dy * v + ny * s; return { a: [x - nx * H / 2, y - ny * H / 2], b: [x + nx * H / 2, y + ny * H / 2], sh: Math.sin(v * 9 - t * 3) * .1 * sl }; };
-  const sd = o.shadow ?? 26; ctx.save(); ctx.globalAlpha *= .3; const up = [], lo = []; for (let i = 0; i <= 12; i++) { const q = f(i / 12); up.push([q.a[0] + sd * .5, q.a[1] + sd]); lo.unshift([q.b[0] + sd * .5, q.b[1] + sd]); } fill(ctx, poly([...up, ...lo]), '#4a2a30'); ctx.restore(); bent(ctx, im, f, 18, { vertical: true, ov: 1.2 });
-}
-
-// ---------- small ink drawings for the lines of the page (units: −1 … 1), drawn stroke by stroke ----------
-const arcP = (x, y, r, a0, a1, n = 14, ry = r) => Array.from({ length: n + 1 }, (_, i) => { const a = lerp(a0, a1, i / n); return [x + r * Math.cos(a), y + ry * Math.sin(a)]; }), PI = Math.PI;
-const ICON = {
-  wrench: [[[-.78, .62], [.18, -.3]], [[-.56, .84], [.4, -.08]], arcP(-.67, .73, .16, -.8, -PI - .8), arcP(.46, -.4, .44, 2.2, 5.1), arcP(.46, -.4, .44, 1.75, -.35), [[.62, -.82], [.36, -.46], [.52, -.26], [.88, -.56]]],
-  bill: [[[-.55, -.9], [.55, -.9], [.55, .82], [.37, .66], [.18, .84], [0, .66], [-.18, .84], [-.37, .66], [-.55, .82], [-.55, -.9]], [[-.3, -.55], [.3, -.55]], [[-.3, -.22], [.05, -.22]], [[-.3, .1], [.3, .1]]],
-  contract: [[[-.62, -.9], [.3, -.9], [.62, -.56], [.62, .9], [-.62, .9], [-.62, -.9]], [[-.36, -.4], [.36, -.4]], [[-.36, -.1], [.3, -.1]], [[-.4, .55], [-.26, .3], [-.16, .6], [-.02, .36], [.08, .58], [.4, .48]]],
-  heart: [[[0, .72], [-.6, .16], [-.82, -.24], [-.62, -.62], [-.28, -.64], [0, -.32], [.28, -.64], [.62, -.62], [.82, -.24], [.6, .16], [0, .72]]],
-  moon: [arcP(.0, .05, .72, -1.2, -5.2, 18), arcP(.42, -.2, .62, 4.35 - 2 * PI, 1.35 - 2 * PI, 12).reverse()],
-  frame: [[[-.75, -.7], [.75, -.7], [.75, .7], [-.75, .7], [-.75, -.7]], arcP(0, -.14, .2, 0, 2 * PI, 12), arcP(0, .62, .44, PI, 2 * PI, 10)],
-  note: [arcP(-.42, .56, .24, 0, 2 * PI, 12), [[-.18, .56], [-.18, -.72], [.62, -.86], [.62, .38]], arcP(.38, .4, .24, 0, 2 * PI, 12)],
-  smile: [arcP(0, 0, .8, 0, 2 * PI, 22), [[-.3, -.34], [-.28, -.12]], [[.28, -.34], [.3, -.12]], arcP(0, .06, .44, .15, PI - .15)],
-  hands: [[[-.95, .1], [-.5, -.28], [-.05, -.08], [.3, .2], [.1, .4], [-.2, .2]], [[.95, .1], [.5, -.28], [.05, -.22], [-.12, -.04]], [[.95, .5], [.5, .56], [.1, .4]], [[-.95, .5], [-.55, .5], [-.1, .66], [.2, .52]]],
-  ring: [arcP(0, 0, .82, 0, 2 * PI, 24), arcP(0, 0, .36, 0, 2 * PI, 14), ...[.25, .75, 1.25, 1.75].map((k) => [[.36 * Math.cos(k * PI), .36 * Math.sin(k * PI)], [.82 * Math.cos(k * PI), .82 * Math.sin(k * PI)]])],
-  star: [[[0, -.85], [.2, -.24], [.82, -.24], [.32, .14], [.5, .76], [0, .38], [-.5, .76], [-.32, .14], [-.82, -.24], [-.2, -.24], [0, -.85]]],
-  ear: [[[-.3, .8], [-.1, .84], [.06, .6], [.1, .3], [.46, 0], [.5, -.5], [.12, -.84], [-.34, -.7], [-.5, -.3]], [[-.2, -.24], [-.06, -.5], [.2, -.36], [.12, -.06], [-.1, .1]]],
-  leaf: [[[-.7, .75], [-.2, .2], [.7, -.75]], [[-.4, .42], [-.6, -.2], [-.1, -.72], [.7, -.75], [.72, 0], [.2, .52], [-.4, .42]]],
-  kite: [[[0, -.9], [.55, -.2], [0, .5], [-.55, -.2], [0, -.9]], [[0, -.9], [0, .5]], [[-.55, -.2], [.55, -.2]], [[0, .5], [.2, .66], [-.1, .8], [.15, .95]]],
-  cup: [[[-.6, -.4], [-.5, .6], [.3, .6], [.4, -.4], [-.6, -.4]], arcP(.44, .05, .26, -1.3, 1.5), [[-.3, -.6], [-.2, -.8]], [[.05, -.6], [.15, -.85]]],
-};
-export function icon(ctx, name, x, y, s, u = 1, o = {}) {
-  if (u <= 0) return; const L = ICON[name], len = (p) => { let l = 0; for (let i = 1; i < p.length; i++) l += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return l; }, tot = L.reduce((a, p) => a + len(p), 0); let left = u * tot;
-  for (const p of L) { if (left <= 0) break; const out = [p[0]]; for (let i = 1; i < p.length && left > 0; i++) { const d = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]), k = Math.min(1, left / (d || 1)); out.push([lerp(p[i - 1][0], p[i][0], k), lerp(p[i - 1][1], p[i][1], k)]); left -= d; } line(ctx, out.map(([a, b]) => [x + a * s, y + b * s]), o.col || P.ink, o.w ?? s * .13); }
-}
-// a gold coin without any currency: ring and a dot row. sp = turn (−1 … 1 narrows it)
-export function coin(ctx, x, y, r, sp = 1, o = {}) {
-  const k = Math.max(.12, Math.abs(sp)); if (o.shadow !== false) drop(ctx, ell(x, y, r * k, r), r * .12, r * .2, o.shadow || '#6a4a30', .55, 3);
-  solid(ctx, ell(x, y, r * k, r), { fill: '#f0ab36', light: [-.5, -.8], lit: '#fff0b8', litW: r * .4, shade: '#a8641f', shadeW: r * .6, rim: '#fff6d0', rimW: Math.max(1.2, r * .05) }); wire(ctx, ell(x, y, r * .72 * k, r * .72), '#a8641f', Math.max(1.2, r * .07), .8); wire(ctx, ell(x - r * .03, y - r * .03, r * .72 * k, r * .72), '#fff0b8', Math.max(.8, r * .035), .8);
-}
-// match, but B is seen through a SHAPE that both pictures share (a bubble, a bell, a moon), and the shape grows over the whole picture. outline(g) → shape function in B's coordinates, g = growth 1 … 14
-export function through(ctx, u, QA, QB, dA, dB, outline, o = {}) {
-  const [o0, o1] = o.open || [.2, .85], g = Math.exp(Math.log(o.max ?? 14) * E.in(seg(u, o0, o1)) * .55 + Math.log(o.max ?? 14) * .45 * seg(u, o0, o1));
-  K.match(ctx, u, QA, QB, dA, (c) => { c.save(); if (u < o1) { c.beginPath(); outline(g)(c); c.clip(); } dB(c); c.restore(); if (u < o1 && o.edge) wire(c, outline(g), o.edge, 3, .8); }, { clip: false, ease: o.ease || E.ioC, open: [2, 3], fade: o.fade ?? .16 });
 }
 
 // =====================================================================================================================

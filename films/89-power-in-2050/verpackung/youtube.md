@@ -121,3 +121,8 @@ Selbstprüfung der zwei Vorschläge:
 - **Bis zum Testende Titel und Thumbnail nicht ändern**, weder in Studio noch per API, sonst endet der Test. Die Beschreibung möglichst auch nicht per API: `videos.update` schickt den Titel mit, und ob das den Test beendet, ist nicht geprüft
 - Vergleichswert vor dem Start: Klickrate 4,7 % seit der Veröffentlichung (21:44)
 - YouTube wertet die Wiedergabezeit. Ohne klaren Sieger bleibt der bisherige Titel stehen. Auswertung am 9.1.2027
+
+## 48 Stunden nach dem Start, 26.12.2026 (18:25 Wien, per API)
+- 4.692 Aufrufe, 49 Likes, 9 Kommentare (8 fremde und der angepinnte eigene). Seit dem Start des Titel-Tests sind 544 Aufrufe dazugekommen (4.148 am 25.12. um 22:00)
+- Einordnung nach §15.3: weder Treffer (ab 10.000 in 48 Stunden) noch Flop (unter 3.000). Es ist nichts zu tun, der Titel-Test läuft weiter
+- Keine neuen Kommentare. Der Kommentar mit den meisten Likes (8, Wunsch nach 2027 bis 2030 statt 2050) ist über die API nicht mehr zu finden, also gelöscht oder ausgeblendet. Der Antwortvorschlag dazu entfällt, die anderen vier warten auf Jakobs „ok“

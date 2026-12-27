@@ -1,6 +1,6 @@
 # #113 · The Biggest AI Boom Has Barely Begun
 
-- Video: https://youtu.be/nmxe1k7ya4I (die erste Fassung GpcIHO5tEps bleibt privat)
+- Video: https://youtu.be/nmxe1k7ya4I (die erste Fassung GpcIHO5tEps war nie öffentlich, seit 26.12.2026 findet die YouTube-API sie nicht mehr)
 - Online seit 25.12.2026, 17:00 Wien
 - Master: 3.131.365.468 Bytes, 33.311 Bilder, sha256 `13f9100c2c7a12f42e88cbbc648c8d4613308f0c7250b70981156301e385931e`
 - Länge: 18:30, 351 Sätze, fünf Werbepausen auf Bildschnitten (im Studio 4:05:28 · 6:30:19 · 9:51:28 · 13:11:29 · 16:06:05)
@@ -24,4 +24,4 @@ node tools/cloud_render.mjs fetch films/113-the-biggest-ai-boom-has-barely-begun
 bash code/tools/final.sh film.mp4 mix.m4a ausgabe            # Untertitel einbrennen, Master, kleine Vorschau
 ```
 
-Eine erste Fassung mit anderer Animation ist privat und wird nicht veröffentlicht.
+Eine erste Fassung mit anderer Animation wurde nie veröffentlicht.

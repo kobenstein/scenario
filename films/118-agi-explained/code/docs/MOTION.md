@@ -1,6 +1,6 @@
 # Film 118 · AGI, Explained in 20 Minutes · Bewegungsplan
 
-Stand 24.12.2026. Gezeichnet wird mit dem gemeinsamen Bausatz (`bausatz/`, Stil von #123) und den Bauteilen dieses Films (`lib/f118_kit.mjs`).
+Stand 25.12.2026. Gezeichnet wird mit dem gemeinsamen Bausatz (`bausatz/`, Stil von #123) und den Bauteilen dieses Films (`lib/f118_kit.mjs`).
 Bildliste: `docs/shots.md`, erzeugt mit `python3 tools/shots118.py .` aus `audio/timing.json` und `docs/pictures.tsv`. Die Zeiten enthalten die echten Interviewclips.
 Regeln für Bau-Agenten: `docs/BAUBRIEF.md`. Für den Kritiker: `docs/KRITIKBRIEF.md`.
 
@@ -60,12 +60,12 @@ Demis Hassabis (6.11) dunkelblauer Pullover · der Verkäufer (5.39) Schiefer mi
 | Datei | Zeilen | Zeit | Stand |
 |---|---|---|---|
 | `s0.mjs` Hook | H.01 bis H.14 | 0:01 bis 0:42,9 | neu im Bausatz, wird noch verfeinert |
-| `s1.mjs` | 1.01 bis 1.41 | 0:42,9 bis 3:14,6 | Umbau nach neuer Bildliste |
-| `s2.mjs` | 2.01 bis 2.38 | 3:14,6 bis 5:40,0 | Umbau nach neuer Bildliste |
-| `s3.mjs` | 3.01 bis 3.47 | 5:40,0 bis 8:45,7 | Umbau nach neuer Bildliste |
-| `s4.mjs` | 4.01 bis 4.38 | 8:45,7 bis 11:05,7 | wird nach neuer Bildliste (24.12., abends) gebaut |
-| `s5.mjs` | 5.01 bis 5.46 | 11:05,7 bis 13:52,7 | neue Bildliste steht, noch nicht gebaut |
-| `s6.mjs` | 6.01 bis 6.52 | 13:52,7 bis 16:57,8 | neue Bildliste steht, noch nicht gebaut |
+| `s1.mjs` | 1.01 bis 1.41 | 0:42,9 bis 3:14,6 | fertig gebaut (25.12.), ohne Fund, Kritik offen |
+| `s2.mjs` | 2.01 bis 2.38 | 3:14,2 bis 5:39,3 | fertig gebaut (26.12.), Kritik offen |
+| `s3.mjs` | 3.01 bis 3.47 | 5:39,3 bis 8:45,2 | fertig gebaut (25.12.), Kritik offen |
+| `s4.mjs` | 4.01 bis 4.38 | 8:45,7 bis 11:05,7 | gebaut (25.12.), ohne Fund, Kritik offen |
+| `s5.mjs` | 5.01 bis 5.46 | 11:05,7 bis 13:52,4 | gebaut (25.12.), ohne Fund, Kritik offen |
+| `s6.mjs` | 6.01 bis 6.52 | 13:52,4 bis 16:57,8 | gebaut (26.12.), ohne Fund, Kritik offen |
 
 ### Was bei Station 1 bis 3 bleibt und was neu wird
 
@@ -92,18 +92,19 @@ Dasselbe Ding trägt nie zweimal. Fehlende Grenzen entwirft der Bau-Agent und tr
 | 1.12 | 1.13 | Rippe im Stiefelabdruck → Kamm der Landschaft |
 | 1.13 | 1.14 | Buchstabe I → Pfosten der Hochsprunganlage |
 | 1.17 | 1.18 | Latte → Horizont → Umriss deines Kopfes |
-| 1.21 | 1.22 | der Riese richtet sich auf → du am Tisch |
-| 1.22 | 1.23 | Kegel der Küchenlampe → Scheinwerfer |
+| 1.21 | 1.22 | die Lichter im Kopf gehen aus, die beiden steigen dahinter ab, die Kamera fährt zurück: Es war dein Hinterkopf am Küchentisch |
+| 1.22 | 1.23 | ein Vorhang schließt sich vor der Küche, die Lampe bleibt und hängt jetzt über einer Bühne |
 | 1.24 | 1.25 | Schatten bleibt an der Wand, die Kamera fährt weiter zu deinem Turm |
 | 1.26 | 1.27 | die Wand mit dem Schatten → der Bühnenvorhang |
-| 1.28 | 1.29 | Glocke → Haube über dem Sandwich |
+| 1.28 | 1.29 | der Vorhang geht über einem Park am Mittag auf, die Glocke kommt am Seil herunter und ist die Haube über deinem Burger |
 | 1.29 | 1.30 | Streifen der Tischdecke → Zeilen bis zum Horizont |
+| 1.30 | 1.31 | der Mittag geht zu Ende, hinter der goldenen Zeile wächst der Kopf des Blatts als drei Stufen auf, die Kamera sinkt zu deinen Schuhen |
 | 1.32 | 1.33 | Wort GENERAL → Kopf deines Blatts |
 | 1.33 | 1.34 | Zeile MENTAL MATH stellt sich auf → Turm |
 | 1.34 | 1.35 | Taschenrechner von vorn → von oben, darunter das Land |
-| 1.35 | 1.36 | letztes Licht am Rand des Landes → Mond im Kinderzimmerfenster |
+| 1.35 | 1.36 | Nacht fällt über das Land, die Kamera sinkt zu dem einen Kasten, in dem es um ein Kind geht: ein Fenster mit Licht, dann mit Mond |
 | 1.36 | 1.36 b | Mond → Teller |
-| 1.36 | 1.37 | Tintenkringel um die 20 → Lampe von oben |
+| 1.36 | 1.37 | der Rechnungszettel dreht sich um und ist der Karton eines Spiels, genau von oben; aus Mittag wird Abend |
 | 1.37 | 1.38 | die gelbe Figur am Tisch steht auf und geht, der Raum rollt weg |
 | 1.39 | 1.40 | die zusammengelaufenen Schatten → Boden der Bücherschlucht |
 | 1.40 | 1.41 | dein Buch → weiße Landschaft |
@@ -163,7 +164,7 @@ Dasselbe Ding trägt nie zweimal. Fehlende Grenzen entwirft der Bau-Agent und tr
 | 4.33 | 4.36 | eine Kamera: hinein ins Spiel, hinunter ans Wasser, wieder hinauf |
 | 4.36 | 4.37 | Glut im Papier → runder Lichtfleck an der Schlafzimmerwand |
 | 4.37 | 4.38 | Lichtkreis der Nachttischlampe → Lichtring auf dem Flurboden, darin dreht das Boot aus 4.34 |
-| 4.38 | 5.01 | derselbe Flur, der Blick hebt sich |
+| 4.38 | 5.01 | derselbe Flur, der Blick hebt sich (`corridor()` und `CORRIDOR_END` in `lib/f118_s4.mjs`) |
 | 5.02 | 5.03 | zwei Halbmonde aus Licht → die zwei Läufe der Treppe |
 | 5.03 | 5.08 | eine Halle, eine Kamera: hinauf zu den zwei Räumen, hinunter zur Tür |
 | 5.15 | 5.16 | rückwärts, die Halle wird ein Leuchtkasten unter vielen |
@@ -212,7 +213,8 @@ Clipbilder: Bei 1.11 wechselt das Original von der Nahaufnahme in die Totale, be
 
 - **Haken:** heißt immer „Die Maschine kann es auch“, nie „erledigt“ und nie für etwas, das du gerade tust. Was einmal abgehakt ist, bleibt abgehakt.
   Die Zeilen deines Blatts: SMALL TALK, MENTAL MATH, TRANSLATE, A NEW GAME, WRITE A LETTER, COMFORT A CHILD, PLAN A TRIP, FOLD A TOWEL. Haken ab Station 1: SMALL TALK, MENTAL MATH,
-  TRANSLATE, WRITE A LETTER, PLAN A TRIP. Ab 2.26 auch A NEW GAME. COMFORT A CHILD und FOLD A TOWEL bleiben leer.
+  TRANSLATE, WRITE A LETTER, PLAN A TRIP. Ab 2.26 auch A NEW GAME. COMFORT A CHILD und FOLD A TOWEL bleiben leer; erst in 6.34, beim Blick nach vorn („It will go on filling up“), bekommt FOLD A TOWEL seinen Haken,
+  COMFORT A CHILD nie.
 - **Umschlag HIS REASON** (3.03, 6.17, 6.19, 6.29): hält die offene Frage, warum Thomas Bloom die Haken löscht.
 - **Schlüssel und 8:47** (H.14 nur angeschnitten, 3.30 bis 3.37, 3.47, 4.19, 6.41 bis 6.52): nie vor 3.32 als Szene mit der Tochter auflösen.
 - **Der Flur** (H.14, 3.30 bis 3.37, 3.44 bis 3.46, 6.18, 6.41, 6.46, 6.50 bis 6.52): immer derselbe Ort. Fenster links in Perspektive mit orangen Hügeln, weiße Wanduhr, schräger Fleck
@@ -297,6 +299,13 @@ Vergeben ist alles in `films/MOTIVE.md`. Unsere neuen Bilder liegen an manchen S
 | 5.29 | #113 2.101 Greifautomat | Kaugummiautomat als Turm |
 | 5.33, 5.34 | #123 Rennbahn von oben | Boxenstopp vom Boden aus, keine Bahn im Bild |
 | 5.35 | #113 3.55 Kürbisfeld | Sämann im Schnee, er sät Noten |
+| 4.38, 5.01 | #110 „Flur um drei Uhr nachts“ | unser Flur gehört zum Boot: Lichtring am Boden, Ruflampen, am Ende zwei gleiche Scheiben |
+| 5.16, 5.17 | #110 Wand aus 376 Akten, Aktenfeld | dunkle Leuchtkästen, nur einer brennt, und auch der geht aus |
+| 5.24, 5.25 | #110 Hook „Scan geht als Planet auf“, „Ohr am Scan“ | die Sonne steht **hinter** der Aufnahme, ihr seht am Küchenfenster hindurch; kein Planet, keine Umlaufbahn, niemand lauscht |
+| 5.26 | #110 Ärztin mit leerem Blatt statt Gesicht | der Schlauch des Stethoskops führt hinauf, sie beugt sich zu deiner Mutter |
+| 6.04 | #110 „hundert Vögel“ | Haken als Zugvögel im Keil, kein Schwarm |
+| 6.15, 6.16 | #110 goldener Ballon FOR EVERYBODY | Paradeballon aus Buchstaben AGI HAS ARRIVED an Seilen über einer Straße, darunter zwei kleine Zettel |
+| 6.35 bis 6.37 | #111 4.22 Kinderbett | Notenlinien als Decke, die zweite Stimme ist cyan |
 | 6.01, 6.02 | #113 Hafen bei Nacht, zugefrorener See | leerer See aus Cyan-Licht, dein Bett am Ufer |
 | 6.09 | #116 gedeckter Tisch | ein einziger winziger Tisch am Fuß des Blatts |
 | 6.15 | #123 5.14 Ballons mit Zahlen | ein Umzugsballon, groß wie ein Haus |

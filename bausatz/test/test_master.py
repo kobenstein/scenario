@@ -1,4 +1,5 @@
 """python3 -m unittest discover -s bausatz/test"""
+import json
 import subprocess
 import sys
 import tempfile
@@ -6,6 +7,9 @@ import unittest
 from pathlib import Path
 
 MASTER = Path(__file__).resolve().parents[1] / 'master.py'
+sys.path.insert(0, str(MASTER.parent))
+from wortgold import times  # noqa: E402
+
 HEAD = """[Script Info]
 PlayResX: 384
 PlayResY: 288
@@ -32,11 +36,17 @@ class Master(unittest.TestCase):
     def make(cls, name, source, *options):
         subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', source, *options, cls.dir / name], check=True)
 
-    def master(self, lines, sound='ton.wav', font='Inter'):
+    def master(self, lines, sound='ton.wav', font='Inter', spoken=None):
         """lines = [(start, end, text)] in seconds"""
         events = ''.join(f'Dialogue: 0,0:00:0{start:.2f},0:00:0{end:.2f},Sub,,0,0,0,,{text}\n' for start, end, text in lines)
         (self.dir / 'text.ass').write_text(HEAD.format(font=font) + events, encoding='utf-8')
-        return subprocess.run([sys.executable, MASTER, self.dir / 'film.mp4', self.dir / sound, self.dir / 'text.ass', self.dir / 'master.mov'], capture_output=True, text=True)
+        words = []
+        for start, end, text in lines:
+            said = spoken or text.split()
+            step = (end - start) / max(len(said), 1)
+            words += [{'w': word, 's': start + i * step, 'e': start + (i + 1) * step} for i, word in enumerate(said)]
+        (self.dir / 'timing.json').write_text(json.dumps({'words': words}), encoding='utf-8')
+        return subprocess.run([sys.executable, MASTER, self.dir / 'film.mp4', self.dir / sound, self.dir / 'text.ass', self.dir / 'master.mov', '--worte', self.dir / 'timing.json'], capture_output=True, text=True)
 
     def test_a_film_with_subtitles(self):
         run = self.master([(0.2, 1.2, 'One light.'), (1.4, 2.8, 'And the next one.')])
@@ -59,6 +69,27 @@ class Master(unittest.TestCase):
         run = self.master([(0.2, 1.2, 'One light.')], font='No Such Font')
         self.assertEqual(run.returncode, 1)
         self.assertIn('does not have the font of the subtitles: No Such Font', run.stderr)
+
+    def test_a_timing_file_of_another_version(self):
+        run = self.master([(0.2, 1.2, 'One light.')], spoken=['Something', 'else'])
+        self.assertEqual(run.returncode, 1)
+        self.assertIn('another version of the voice', run.stderr)
+
+
+class Times(unittest.TestCase):
+    def spans(self, written, spoken):
+        """every spoken word takes one second"""
+        spans, _ = times(written.split(), [{'w': word, 's': i, 'e': i + 1} for i, word in enumerate(spoken.split())])
+        return [(round(start, 2), round(end, 2)) for start, end in spans]
+
+    def test_words_written_as_spoken(self):
+        self.assertEqual(self.spans('and the "light"', 'and the light'), [(0, 1), (1, 2), (2, 3)])
+
+    def test_figures_take_the_time_of_their_words(self):
+        self.assertEqual(self.spans('spent $800 billion on it', 'spent eight hundred billion dollars on it'), [(0, 1), (1, 3), (3, 5), (5, 6), (6, 7)])
+
+    def test_a_word_nobody_says_still_gets_a_time(self):
+        self.assertEqual(len(self.spans('oh well then', 'well then')), 3)
 
 
 if __name__ == '__main__':
