@@ -7,6 +7,7 @@ export const build = () => createFilm({
   dir: import.meta.url,
   chunks: ['hook', 's1', 's2', 's3', 's4', 's5', 's6'],
   typeGlides: true,
+  moments: 11, // the pans of stations 5 and 6 are so quick that five would leave single edges standing
   // the breath of the kit, but it always leans to the same side: at the moment it stood quite level, the slope of all words would flip
   float: (t) => ({ ...cameraFloat(t), r: 0.0012 + 0.0006 * Math.sin(t * 0.27 + 2) }),
   // C1 is only a slide in the original, so station 1 draws it (row 1.35) and only its sound is real.
