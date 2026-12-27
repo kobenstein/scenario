@@ -536,18 +536,35 @@ export function tipUp(ctx, u, t, { book, when }) {
   const flame = { left: mix(588, FIRE.left, narrow), right: mix(1340, FIRE.right, narrow), foot: mix(430, FIRE.foot, narrow), gold: 1 - s2(lin(0.2, 0.58, u)) };
   night(ctx, t, when, {
     flame, power: s2(lin(0, 0.14, u)), glow: s2(lin(0.4, 1, u)), foot: 460 * (1 - c3o(lin(0.34, 0.98, u))),
-    mass: (c) => form(c, now, '#16111d', (q) => {
-      const skinned = s2(lin(0.4, 0.72, u));
-      q.save();
-      q.globalAlpha *= 1 - s2(lin(0.38, 0.64, u));
-      q.translate(...middle);
-      q.rotate(angle);
-      q.scale(k * (1 + 0.5 * spread), k * (1 + 1.2 * spread)); // the skin stretches with the outline
-      restingLog(q);
-      q.restore();
-      q.globalAlpha *= skinned;
-      q.drawImage(skin(), -PAD, 0, W + 2 * PAD, H + PAD);
-    }),
+    mass: (c) => {
+      const log = (q, a) => {
+        q.save();
+        q.globalAlpha *= a;
+        q.translate(...middle);
+        q.rotate(angle);
+        q.scale(k * (1 + 0.5 * spread), k * (1 + 1.2 * spread)); // the skin stretches with the outline
+        restingLog(q);
+        q.restore();
+      };
+      const whole = (q, a) => {
+        q.save();
+        q.globalAlpha *= a;
+        q.drawImage(skin(), -PAD, 0, W + 2 * PAD, H + PAD);
+        q.restore();
+      };
+      const solid = s2(lin(0.12, 0.3, u)) * lin(1, 0.95, u); // before that it is the log with its own ragged edge, after that the mountain with its own rim
+      if (u < 0.3) log(c, 1);
+      if (solid > 0) {
+        c.save();
+        c.globalAlpha *= solid;
+        form(c, now, '#16111d', (q) => {
+          log(q, 1 - s2(lin(0.38, 0.64, u)));
+          whole(q, s2(lin(0.4, 0.72, u)));
+        });
+        c.restore();
+      }
+      if (u > 0.85) whole(c, lin(0.85, 0.95, u));
+    },
   });
   if (u < 0.3) glare(ctx, { ...lying, a: 1 - lin(0, 0.3, u) });
   const drop = lin(0.06, 0.7, u); // the thread of the tag breaks
@@ -557,7 +574,7 @@ export function tipUp(ctx, u, t, { book, when }) {
     tag(ctx, lying.x - 60 * drop, lying.y - 40 * s2(lin(0, 0.1, u)), lying.w, t - book.name + 0.12, 1.4 * drop);
     ctx.restore();
   }
-  drawPines(ctx, 0, 660 * (1 - c3o(lin(0.45, 1, u))));
   flakes(ctx, t, snowing(t, when), 1);
+  drawPines(ctx, 0, 660 * (1 - c3o(lin(0.45, 1, u))));
   nearFlakes(ctx, t, snowing(t, when));
 }

@@ -86,7 +86,7 @@ export function yourShadow(ctx, S, a = 1) {
 const LIGHT = { l: 1, r: 1, shade: 0.7 };
 const breezy = (t) => 0.07 + 0.06 * Math.sin(t * 1.3) + 0.035 * Math.sin(t * 2.9);
 /** step 0..1 = your left foot is off the ground · wind 0..1 = how much of the breeze there is */
-export const you = (ctx, S, t, { step = 0, wind = 1 } = {}) => personF(ctx, ...heels(S), TALL * S.k(FOOT), { ...WHO.you, ...LIGHT, back: 1, t, ph: 0.75, amp: step, nod: 0.35 * wind, wind: wind * breezy(t) });
+export const you = (ctx, S, t, { step = 0, wind = 1 } = {}) => personF(ctx, ...heels(S), TALL * S.k(FOOT), { ...WHO.you, ...LIGHT, back: 1, t, ph: 0.75, amp: step, nod: 0.35, wind: wind * breezy(t) });
 
 /** The nightcap has fallen into the grass beside the first slab: metres, and its turn */
 const CAP = { x: 1.72, y: 0.05, z: 0.3, turn: 6.55 };
@@ -141,7 +141,7 @@ const ovalFrom0 = (x, y, w) => {
   return [...points.slice(first), ...points.slice(0, first)];
 };
 /** The moon swells and is the oval, its dark plains are organs */
-function moonToScan(ctx, S, go, up) {
+function moonToScan(ctx, S, go, { up, label }) {
   const [x, y, w] = swelling(S, go, up);
   const round = s2(lin(0.1, 0.75, go));
   planetGlow(ctx, x, y, mix(w * 1.6, w, s2(go)), s2(lin(0, 0.7, go)));
@@ -157,7 +157,7 @@ function moonToScan(ctx, S, go, up) {
       c.restore();
     });
   }
-  withAlpha(ctx, seen, () => scan(ctx, x, y, w));
+  withAlpha(ctx, seen, () => scan(ctx, x, y, w, { label, ...wordAt(S) }));
 }
 /** A golden sheep flies round it, never across it */
 const roundThe = ([x, y, w], px, py) => {
@@ -226,9 +226,10 @@ function getUp(ctx, S, u, t, posture) {
   if (quiltOver) body();
   if (stone < 1) bedFront(ctx, S, at);
   if (u < 0.1) withAlpha(ctx, 1 - u / 0.1, () => inBed(() => scaled(ctx, 0, 502 * unit, unit, (c) => HAND.forEach(([x, y, turn]) => handShape(c, WHO.you.look, x, y, turn, 1)))));
-  withAlpha(ctx, stone, () => slab(ctx, S, 0, 0, 30));
+  withAlpha(ctx, stone, () => path(ctx, S, { from: 0, to: 0 }));
   if (stone > 0) yourShadow(ctx, S, s2(lin(0.6, 1, u)));
-  if (!quiltOver) body();
+  if (turned === 1) you(ctx, S, t, { wind: lin(0.86, 1, u) });
+  else if (!quiltOver) body();
   if (off > 0) {
     const start = [place[0] + 0.02, place[1] + 0.42 * TALL, place[2]];
     const [x, y, z] = [mix(start[0], CAP.x, off), mix(start[1], CAP.y, off) + 1.15 * 4 * off * (1 - off) * 0.42, mix(start[2], CAP.z, off)];
@@ -255,30 +256,24 @@ export function toThePath(ctx, u, t, { start, meadow, path: when }) {
     return { gone, px, py, left: Math.max(0.03, (1 - gone) ** 1.3) };
   };
   STARS.forEach((_, i) => i >= leaving.size && drawStar(ctx, i, t, ...starAt(S, i), s2(lin(0.3, 0.8, u))));
-  moonToScan(ctx, S, swell, rising(t, when));
-  const seen = new Set();
-  for (const { number, px: x, py: y, k } of inTheSky(S, t)) {
-    if (!leaving.has(number)) continue;
-    seen.add(number);
-    const { gone, px, py, left } = becoming(leaving.get(number), x, y);
-    if (gone >= 0.985) continue;
-    glow(ctx, px, py, 1.3 * k * left + 5 * gone, 0.75 * (1 - lin(0.8, 0.98, gone)));
-    smallSheep(ctx, number, 'gold', px, py, k * left);
-  }
+  moonToScan(ctx, S, swell, planetNow(t, when));
+  const flock = inTheSky(S, t).filter(({ number }) => leaving.has(number)).map(({ number, px, py, k }) => ({ number, k, ...becoming(leaving.get(number), px, py) }));
+  const seen = new Set(flock.map(({ number }) => number));
   for (const [number, i] of leaving) if (!seen.has(number) && !STAY.includes(number)) drawStar(ctx, i, t, ...starAt(S, i), s2(lin(0.5, 1, u))); // the camera has lost its sheep
   hill(ctx, S, { warm: 1 - s2(lin(0, 0.5, u)) });
   mist(ctx, S, t, s2(lin(0.45, 1, u)));
   shadows(ctx, S, { a: 1 - s2(lin(0, 0.4, u)) });
+  for (const { number, k, gone, px, py, left } of flock) {
+    if (gone >= 0.985) continue;
+    glow(ctx, px, py, 1.3 * k * left + 5 * gone, 0.75 * (1 - lin(0.8, 0.98, gone)));
+    smallSheep(ctx, number, 'gold', px, py, k * left);
+  }
   tufts(ctx, S, t, { near: S.d + NEAR });
   // ── the fence is the path
   fence(ctx, S, { up: (i) => (turnOf(i, u) > 0 ? 0 : 1), rails: 1 - s2(lin(0, 0.2, u)) });
   for (let i = SLATS; i > 0; i--) if (turnOf(i, u) > 0) slatToSlab(ctx, S, i, turnOf(i, u));
   // ── the ones that stay in the air become stars too, the others run off
-  apex.forEach((second, i) => {
-    const number = i + 1;
-    if (!STAY.includes(number)) counted(ctx, S, t, number, second);
-  });
-  for (const number of STAY) {
+  for (const number of apex.map((second, i) => i + 1).filter((one) => STAY.includes(one))) {
     const now = whereIs(S, t, number, apex[number - 1]);
     const { gone, px, py, left } = becoming(leaving.get(number), now.x, now.y);
     if (gone >= 0.985) continue;
@@ -287,6 +282,9 @@ export function toThePath(ctx, u, t, { start, meadow, path: when }) {
       counted(c, S, t, number, apex[number - 1], { turned: Math.min(turned[number - 1], start + 0.3) });
     });
   }
+  apex.forEach((second, i) => {
+    if (!STAY.includes(i + 1)) counted(ctx, S, t, i + 1, second);
+  });
   getUp(ctx, S, u, t, following(t, apex));
   tufts(ctx, S, t, { near: mix(0.6, 0.75, u), far: S.d + NEAR, grown: (px, py, away) => mix(1, s2(lin(0.75, 1.7, away)), clamp(u * 5)) });
 }

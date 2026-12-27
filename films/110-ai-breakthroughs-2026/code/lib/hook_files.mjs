@@ -140,7 +140,7 @@ function becomesOval(ctx, u, t, move, when) {
   };
   const lamp = flicker(u);
   const [xs, ys] = [0, 1].map((axis) => hole.map((point) => point[axis]));
-  const [x, y, w] = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2, (Math.max(...xs) - Math.min(...xs)) / 0.985];
+  const [x, y, w] = move < 1 ? [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2, (Math.max(...xs) - Math.min(...xs)) / 0.985] : [HOVER.x, HOVER.y + hop, HOVER.w];
   lightOnFloor(ctx, eye(VIEW.folder), lamp * s2(lin(0.6, 0.95, u)));
   halo(ctx, x, y, w * 0.95, FILM_LIGHT, 0.4 * lamp, { flat: 0.82, grain: 0.3 });
   for (let i = 5; i > 0 && thick > 0.3; i--) form(ctx, ringOf(i * thick * 0.42, -i * thick * 0.5), mixHex('#a06a78', '#3c2c62', i / 5));
@@ -149,9 +149,11 @@ function becomesOval(ctx, u, t, move, when) {
   if (u > 0.5) {
     ctx.save();
     ctx.globalAlpha *= s2(lin(0.5, 0.62, u));
-    ctx.beginPath();
-    trace(ctx, hole);
-    ctx.clip();
+    if (move < 1) {
+      ctx.beginPath();
+      trace(ctx, hole);
+      ctx.clip();
+    }
     scan(ctx, x, y, w, { lit: lamp });
     ctx.restore();
   }

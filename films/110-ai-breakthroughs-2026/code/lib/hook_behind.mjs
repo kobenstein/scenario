@@ -142,7 +142,7 @@ export function turnSheet(ctx, u, t, { when, next, end }) {
   if (u < 0.97) found(ctx, TABS, t, when, { as: now, on: 1 - s2(lin(0, 0.22, u)), gold: gold * (1 - s2(lin(1.4, 2, angle))) });
   if (angle < Math.PI / 2) {
     turned(ctx, filmBack(), x, y, [FILM[0] * w, FILM[1] * w], angle);
-    throughTheFilm(ctx, now, gold);
+    throughTheFilm(ctx, now, gold, y + 0.4 * SHEET[1] * w, 0.5 * (1 - s2(lin(0, 0.24, u))));
     return;
   }
   const away = angle - Math.PI;

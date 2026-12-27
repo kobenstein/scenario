@@ -374,12 +374,16 @@ export function layDownThePage(ctx, u, t, { push, from, lying }) {
   if (u < 0.5) { // it comes loose, tips over and flies towards us until there is nothing but paper
     const start = pageAt(push);
     const a = s2(u / 0.5);
-    exam(ctx, t, { push, settle: 1, read: false });
+    const loose = lin(0, 0.06, u); // until then she still holds it
+    exam(ctx, t, { push, settle: 1, read: loose < 1 });
     const place = { x: mix(start.x, W / 2, a), y: mix(start.y, 640, a) + 120 * Math.sin(Math.PI * a), w: Math.exp(mix(Math.log(start.w), Math.log(COVER), a)), tip: 0.95 * Math.sin(Math.PI * a) };
     const under = tipped(ctx, null, LOOSE.page, { ...place, x: place.x + 0.05 * place.w * a, y: place.y + 0.1 * place.w * a });
     form(ctx, [under(-500, -630), under(500, -630), under(500, 630), under(-500, 630)], rgba('#070c1c', 0.45 * Math.min(1, a * 6)));
+    ctx.save();
+    ctx.globalAlpha *= loose;
     tipped(ctx, loosePage(from), LOOSE.page, place);
     tipped(ctx, looseWord(), LOOSE.word, place);
+    ctx.restore();
     return;
   }
   const b = q4(lin(0.5, 1, u));
@@ -427,6 +431,6 @@ export function intoTheOval(ctx, u, t, { list, end }) {
       if (shut < 1) form(ctx, [[edge, 0], [edge + way * 150, 0], [edge + way * 150, H], [edge, H]], null, sh(edge, 0, edge + way * 150, 0, FILM_LIGHT, 0.7 * (1 - shut)));
     }
   }
-  halo(ctx, x, y, w * 0.86, FILM_LIGHT, 0.36 * (1 - shut), { flat: 0.86, grain: 0 });
-  scan(ctx, x, y, w, { lit: mix(0.94, 1, u) });
+  halo(ctx, x, y, w * 0.86, FILM_LIGHT, 0.36 * s2(lin(0, 0.24, u)) * (1 - shut), { flat: 0.86, grain: 0 });
+  if (shut > 0) scan(ctx, x, y, w, { lit: mix(0.94, 1, lin(0.3, 1, u)) });
 }
