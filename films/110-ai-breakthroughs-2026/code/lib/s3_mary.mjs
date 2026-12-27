@@ -1,7 +1,7 @@
 // Place four, rows 3.36 and 3.37: a living room in Michigan. Her words stand in it like heavy furniture up to the ceiling, and all of them want through one narrow door.
 // The only light comes in through that door, so every word throws its shadow at us. Then we look over the back of her chair down to the blanket on her knees.
 import {
-  art, c3i, canvas, clamp, form, H, halo, kf, lin, memo, mix, mixHex, personF, prng, rrPts, s2, sh, type, W, widthOf, xo,
+  art, blob, c3i, canvas, clamp, form, H, halo, kf, lin, memo, mix, mixHex, personF, prng, rrPts, s2, sh, type, W, widthOf, xo,
 } from '../../../../bausatz/index.mjs';
 import { hand, POSE } from '../../../../bausatz/hands.mjs';
 import { WHO } from './look.mjs';
@@ -31,7 +31,7 @@ const front = (text, colours) => {
   });
 };
 const WINE = ['#5c2742', '#9a4b61', '#2a1026'];
-const ROSE = ['#ffd2b4', '#e08a82', '#8a3b55'];
+const ROSE = ['#e8a48e', '#994a5c', '#411733'];
 /**
  * A word as a solid body that faces us. near, far = [x, y, wide, tall] of its front and of its back on screen: x = its middle, y = its foot
  * lit 0..1 = how much of the light behind it reaches its sides
@@ -69,14 +69,32 @@ function solid(ctx, text, near, far, { lit = 1, colours = WINE, sides = ROSE, a 
 // ── the room, in metres ──
 const ROOM = { x: 3.1, high: 2.72, back: 5.2, door: 0.36, lintel: 2.06 };
 const LAMP = [0, 1.7, 7.2]; // where the light behind the door seems to come from
-/** [word, x of its middle, y of its foot, z of its front, how wide, how tall, how deep]. From the back to the front */
+const PLUM = ['#5b3a78', '#c29ad2', '#26153f'];
+const CLAY = ['#a9563f', '#ffc188', '#4d1d2c'];
+const MOSS = ['#2c655c', '#a6d3a4', '#123439'];
+const BERRY = ['#93344f', '#f09a86', '#3a1130'];
+/**
+ * [word, x of its middle, y of its foot, z of its front, how wide, how tall, how deep, its colours]. From the back to the front.
+ * Few and big, none in front of another one, all of them above the subtitles
+ */
 const FURNITURE = [
-  ['REMEMBER', -1.72, 2.02, 4.3, 2.6, 0.6, 0.4], ['SUNDAY', -1.78, 0, 4.2, 2.3, 1.05, 0.45], ['LISTEN', -1.82, 1.07, 4.1, 2.2, 0.92, 0.4],
-  ['COFFEE', 1.8, 0, 4.3, 2.3, 0.95, 0.45], ['GARDEN', 1.76, 0.96, 4.2, 2.4, 0.9, 0.4], ['THANK YOU', 1.86, 1.9, 4.15, 2.5, 0.7, 0.4],
-  ['PANCAKES', 1.95, 0, 2.7, 2.2, 0.8, 0.45], ['STAY', -2.15, 0, 2.6, 1.6, 1.12, 0.5], ['WINTER', -2.2, 1.14, 2.5, 1.75, 0.8, 0.45],
-  ['LATER', 2.15, 0.82, 2.55, 1.7, 0.86, 0.45], ['HOME', -2.02, 0, 0.95, 2.35, 1.16, 0.55],
+  ['COFFEE', 1.56, 1.8, 4.05, 1.9, 0.62, 0.4, CLAY], ['GARDEN', 1.56, 0.86, 3.95, 2.0, 0.9, 0.42, MOSS],
+  ['LISTEN', -1.8, 1.9, 3.75, 2.0, 0.66, 0.4, PLUM], ['SUNDAY', -1.84, 1.05, 3.65, 2.2, 0.82, 0.44, CLAY], ['HOME', -1.86, 0, 3.55, 2.35, 1.02, 0.5, BERRY],
 ];
 const HOME = FURNITURE.at(-1);
+/** The sideboard the words on the right stand on: x from, to · height · z from, to */
+const BOARD = { x: [0.52, 2.62], high: 0.86, z: [3.9, 4.45] };
+function sideboard(ctx, cam) {
+  const { x: [x0, x1], high, z: [z0, z1] } = BOARD;
+  cam.face(ctx, [[x0, 0, z0], [x0, high, z0], [x0, high, z1], [x0, 0, z1]], '#c06a5e', sh(0, 900, 0, 500, '#5a2138', 0.8)); // the side that looks at the door
+  const [left, top, k] = cam.put([x0, high, z0]);
+  const [right, foot] = cam.put([x1, 0.08, z0]);
+  cam.face(ctx, [[x0, 0.08, z0], [x1, 0.08, z0], [x1, high, z0], [x0, high, z0]], '#4a1c38', sh(left - 20, 0, left + 260, 0, '#a84f5a', 0.7), sh(0, foot + 30, 0, foot - 150, '#1c0819', 0.8));
+  ctx.strokeStyle = 'rgba(255,190,150,.32)';
+  ctx.lineWidth = 4;
+  for (let i = 0; i < 2; i++) ctx.strokeRect(left + 0.07 * k + (i * (right - left)) / 2, top + 0.1 * k, (right - left) / 2 - 0.14 * k, foot - top - 0.18 * k);
+  cam.face(ctx, [[x0 - 0.03, high, z0 - 0.03], [x1 + 0.03, high, z0 - 0.03], [x1, high, z1], [x0 - 0.03, high, z1]], '#e0958a');
+}
 
 const cameraAt = (t, m) => {
   const go = s2(lin(m.a - 0.6, m.b + 0.6, t));
@@ -193,7 +211,23 @@ const chairBack = () => art('back of her chair', 860, 1000, (c) => {
   c.lineTo(796, 990);
   c.stroke();
 }, 1.2);
-const CHAIR = { x: 1500, y: 575 };
+/** Her grey hair from behind, soft waves down to the collar, the light of the door on the left. (0, 0) = the middle of her head, 200 px wide */
+const herHair = () => art('her hair from behind', 300, 330, (c) => {
+  c.translate(150, 150);
+  const hair = [[-6, -124], [-62, -108], [-98, -54], [-106, 8], [-120, 66], [-108, 108], [-74, 104], [-52, 122], [-18, 110], [14, 124], [48, 108], [82, 114], [112, 92], [108, 44], [104, -8], [94, -62], [56, -110]];
+  form(c, (q) => blob(q, hair), '#75666f', sh(-124, 0, -34, 6, '#ffdcc4', 1), sh(0, -140, 0, -60, '#d8bcb8', 0.55), sh(130, 40, -20, 10, '#30202f', 0.85));
+  c.lineCap = 'round';
+  for (const [k, colour, wide] of [[-0.86, 'rgba(255,232,214,.75)', 4], [-0.62, 'rgba(255,226,206,.6)', 5], [-0.34, 'rgba(240,210,200,.45)', 5], [-0.08, 'rgba(60,42,58,.35)', 5], [0.22, 'rgba(50,34,50,.4)', 6], [0.52, 'rgba(44,28,46,.45)', 6], [0.8, 'rgba(190,150,160,.35)', 4]]) {
+    c.strokeStyle = colour;
+    c.lineWidth = wide;
+    c.beginPath();
+    c.moveTo(20 * k - 4, -112);
+    c.bezierCurveTo(112 * k, -84, 96 * k, -10, 104 * k - 10, 34);
+    c.bezierCurveTo(108 * k - 18, 60, 104 * k + 12, 78, 92 * k, 100);
+    c.stroke();
+  }
+}, 1.6);
+const CHAIR = { x: 1610, y: 690 };
 function inHerChair(ctx, t, m) {
   const near = s2(lin(m.a - 0.6, m.b + 0.6, t));
   const tries = s2(lin(m.hardly - 0.2, m.get, t)) * (1 - s2(lin(m.out, m.out + 0.5, t))); // she bends towards the door
@@ -204,6 +238,13 @@ function inHerChair(ctx, t, m) {
   // the arm of the chair, her sleeve and her hand on it
   form(ctx, rrPts(-520, 262, 250, 700, 70), '#4a1a38', sh(-520, 0, -430, 0, '#f0927e', 0.8), sh(0, 262, 0, 320, '#e88a80', 0.6));
   personF(ctx, -14 * tries, 830 - 6 * tries, 1330, { ...WHO.mary, t, sit: 1, back: 1, arms: 'none', turn: -0.35 - 0.1 * tries, nod: 0.12 + 0.1 * Math.sin(t * 0.9), away: 0.94, l: 1, r: 0.12, shade: 0.8 });
+  const [hx, hy] = [2 - 14 * tries, -132 - 6 * tries + 1.4 * Math.sin(t * 1.85)];
+  halo(ctx, hx - 40, hy, 190, '#ff9f86', 0.3, { grain: 0.4 });
+  ctx.save();
+  ctx.translate(hx, hy);
+  ctx.rotate(-0.035 - 0.05 * tries + 0.012 * Math.sin(t * 0.8));
+  ctx.drawImage(herHair(), -150, -150, 300, 330);
+  ctx.restore();
   my.contact(ctx, -372, 318, 90, '#1a0616', 0.6, 0.3);
   hand(ctx, -372 - 10 * tries, 262, 260, { look: WHO.mary.look, pose: POSE.rest, yaw: 118, roll: -84, elbow: [-60, 330], t, l: 1, r: 0.05, top: 0.6, shade: 0.85 });
   ctx.drawImage(chairBack(), -430, -20, 860, 1000);
@@ -215,11 +256,12 @@ export function sceneRoom(ctx, t, s, { without = null } = {}) {
   const cam = cameraAt(t, m);
   shell(ctx, cam);
   const pieces = FURNITURE.map((piece, i) => {
-    const [text, x, y, z, wide, tall, deep] = piece;
-    const go = pushed(t, m, (i * 5) % 11);
-    return { text, x: x - 0.32 * go * Math.sign(x), y, z: z + (z > 3.5 ? 0.35 : 1) * go, wide, tall, deep };
+    const [text, x, y, z, wide, tall, deep, colours] = piece;
+    const go = pushed(t, m, (i * 3) % 5);
+    return { text, x: x - 0.3 * go * Math.sign(x), y, z: z + 0.35 * go, wide, tall, deep, colours };
   });
   for (const { text, x, y, z, wide, tall } of pieces) if (y === 0 && text !== without) wordShadow(ctx, cam, x, z, wide, tall);
+  wordShadow(ctx, cam, (BOARD.x[0] + BOARD.x[1]) / 2, BOARD.z[0], BOARD.x[1] - BOARD.x[0], BOARD.high);
   const goes = squeezing(t, m);
   if (goes.z > ROOM.back) { // once it is out, the wall stands in front of it, and its shadow pales on the floor
     const { back, door, lintel } = ROOM;
@@ -232,13 +274,14 @@ export function sceneRoom(ctx, t, s, { without = null } = {}) {
     and(ctx, cam, t, m);
     ctx.restore();
   }
-  for (const { text, x, y, z, wide, tall, deep } of pieces) {
+  sideboard(ctx, cam);
+  for (const { text, x, y, z, wide, tall, deep, colours } of pieces) {
     if (text === without) continue;
     if (y > 0) { // what stands on another word presses its shadow on it
       const [px, py, k] = cam.put([x, y, z]);
       my.contact(ctx, px, py + 4, wide * 0.5 * k, '#1a0616', 0.5, 0.06);
     }
-    solid(ctx, text, onScreen(cam, [text, x, y, z, wide, tall]), onScreen(cam, [text, x, y, z + deep, wide, tall]), { lit: clamp(0.35 + z / 5.5) });
+    solid(ctx, text, onScreen(cam, [text, x, y, z, wide, tall]), onScreen(cam, [text, x, y, z + deep, wide, tall]), { lit: 1, colours });
   }
   if (squeezing(t, m).z <= ROOM.back) and(ctx, cam, t, m);
   const [gx, gy] = cam.put([0, 1.15, ROOM.back]);
@@ -411,8 +454,8 @@ export const wordStays = (next) => ({
     }
     const cold = 1 - s2(lin(0.3, 0.6, u));
     solid(ctx, 'HOME', nearNow, farNow, {
-      lit: mix(0, clamp(0.35 + HOME[3] / 5.5), heavy), a: lin(0, 0.12, u),
-      colours: WINE.map((c, i) => mixHex(c, ['#16204e', '#24356e', '#0c1434'][i], Math.round(cold * 6) / 6)),
+      lit: heavy, a: lin(0, 0.12, u),
+      colours: HOME[7].map((c, i) => mixHex(c, ['#16204e', '#24356e', '#0c1434'][i], Math.round(cold * 6) / 6)),
     });
     const last = lin(0.94, 1, u); // the last bit: she and her chair stand in front of it again
     if (last > 0) {

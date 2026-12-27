@@ -101,7 +101,7 @@ function worker(c, t, i, turn, part) {
     const feeds = inBody([-262, -716 + 10 * Math.sin(turn * 4 * Math.PI)]); // on the edge of the blank paper
     const turns = inBody(handle(turn));
     const arms = () => {
-      my.armTo(q, look, [-98, -768], feeds, { bend: 1, rim: -1, lit: 0.9, turn: 0.5, wide: 0.82, cuff: 26 });
+      my.armTo(q, look, [-98, -768], feeds, { bend: -1, rim: -1, lit: 0.9, turn: 0.5, wide: 0.82, cuff: 26 });
       my.armTo(q, look, [98, -768], turns, { bend: -1, rim: -1, lit: 0.7, thumb: 1, wide: 0.82, cuff: 26 });
     };
     if (part === 'body') {
