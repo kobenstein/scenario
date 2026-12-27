@@ -1,0 +1,407 @@
+// Place 17 at the hospital, rows 2.21 to 2.23 and 2.28: quiet, at night, a reading lamp. You in the corridor, the bed behind the glass, the bandage that does not close, the two hands.
+import {
+  art, blob, clamp, form, H, halo, kf, limb, lin, memo, mix, orb, osc, personF, personS, plate, prng, q4, ring, rgba, s2, scaled, sh, type, W, xo,
+} from '../../../../bausatz/index.mjs';
+import { aim, changeHand, hand, handInHand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
+import { line, lit } from './line.mjs';
+import { AMBER, LINE, WHO } from './look.mjs';
+import { ALL, arm, box, contact, litPlate, sheet } from './s2a_parts.mjs';
+import { smooth } from './s2a_bottle.mjs';
+import { coil, lying } from './s2a_tape.mjs';
+import { LAST_BOTTLE, onceAgain } from './s2a_twice.mjs';
+
+export const GLOVE = { ...WHO.you.look, skin: ['#7fcdb8', '#ecfff4', '#1d6664'] };
+const LAVENDER = WHO.inBed.look.coat;
+const SHEET = ['#a9a4c8', '#fff1dc', '#4b4a78'];
+
+// ── the bed. Origin = middle of the floor under it, 1000 units = its length, head end on the right ──
+const bedArt = () => memo('2a bed', () => art('2a bed', 1240, 760, (c) => {
+  c.translate(120, 700);
+  const pipe = (points, r = 9) => form(c, limb(points, points.map(() => r)), '#8d9bb0', sh(0, points[0][1] - 40, 0, points[0][1] + 60, '#f6efe0', 0.35), sh(points[0][0] - 12, 0, points[0][0] + 4, 0, '#33406a', 0.6));
+  for (const x of [70, 930]) { pipe([[x, -250], [x, -28]]); form(c, (q) => q.arc(x, -20, 20, 0, 7), '#2b3560', orb(x - 6, -26, 14, '#8d9bb0', 0.7)); }
+  form(c, box(20, -270, 960, 34), '#5d6a92', sh(0, -274, 0, -236, '#c9cfe6', 0.6));
+  pipe([[24, -210], [24, -430], [24, -470]], 12);
+  pipe([[982, -210], [982, -500], [982, -560]], 12);
+  form(c, (q) => q.roundRect(966, -560, 34, 330, 14), '#6d5f8a', sh(960, 0, 990, 0, AMBER.light, 0.6));
+  form(c, (q) => blob(q, [[14, -300], [30, -352], [500, -360], [960, -352], [988, -300], [960, -262], [500, -256], [30, -262]]), '#c9c2d8', sh(0, -370, 0, -310, '#fff4e0', 0.85), sh(0, -240, 0, -300, '#5a5688', 0.7));
+  form(c, (q) => blob(q, [[740, -356], [752, -420], [830, -440], [930, -436], [976, -396], [964, -350], [850, -340]]), '#e4dcea', sh(980, -460, 820, -380, '#fff4dc', 0.9), sh(740, -330, 840, -390, '#7a74a4', 0.7));
+}));
+/** With somebody in it: breath makes the blanket rise a little */
+export function bed(ctx, x, y, long, t, { hand: showHand = true } = {}) {
+  const k = long / 1000;
+  scaled(ctx, x, y, k, (c) => {
+    c.drawImage(bedArt(), -620, -700, 1240, 760);
+    const breath = 5 * Math.sin(t * 1.5);
+    form(c, box(40, -700, 460, 420), null, (p) => scaled(p, -300, -388, 1, (q) => personS(q, 0, 0, 690, { t, look: WHO.inBed.look, hair: WHO.inBed.hair, arms: 'none', flip: true, l: 0.1, r: 1, nod: -0.12 }), Math.PI / 2));
+    const top = [[-492, -300], [-486, -396], [-420, -430], [-300, -420], [-160, -446], [-30, -470 - breath], [70, -484 - breath], [128, -452 - breath * 0.6], [150, -392], [146, -320], [120, -270], [-100, -258], [-460, -262]];
+    form(c, (q) => blob(q, top), '#5b569a', sh(150, -520, -40, -380, '#d9cdf0', 0.8), sh(-480, -240, -260, -360, '#262a5c', 0.75));
+    for (const [from, via, to] of [[[120, -450], [40, -400], [-60, -268]], [[40, -478], [-80, -400], [-210, -266]], [[-300, -418], [-330, -350], [-390, -268]]]) form(c, limb([from, [via[0], via[1] - breath * 0.4], to], [2, 9, 3]), '#3f3d7c');
+    form(c, (q) => blob(q, [[92, -476 - breath], [150, -440], [170, -380], [160, -300], [128, -292], [118, -380], [84, -446 - breath]]), '#efe6f2', sh(190, -460, 110, -380, '#fffaf0', 0.8), sh(80, -290, 140, -380, '#8c84b4', 0.6));
+    if (showHand) arm(c, WHO.inBed.look, [236, -410], [16, -470 - breath], { bend: -1, rim: 1, thumb: 1, turn: Math.PI + 0.12, lit: 0.9, cuff: 26 });
+  });
+}
+const lampLight = (ctx, x, y, r, a = 1) => { halo(ctx, x, y, r, AMBER.light, 0.62 * a, { flat: 0.8, grain: 0.2 }); halo(ctx, x, y, r * 0.45, AMBER.core, 0.5 * a, { grain: 0.1 }); };
+
+// ── 2.21 · the corridor ──
+const PANE = [820, 150, 960, 560];
+const IV = { x: 940, y: 214, h: 188 }; // the bottle on its hook, upside down: x, y = its foot, which is on top
+const corridor = () => memo('2a corridor', () => art('2a corridor', W + 120, H + 120, (c) => {
+  c.drawImage(litPlate('corridor', W + 120, H + 120, [1360, 560], 1000, [[0, '#0a1230'], [0.4, '#17305a'], [0.75, '#33607c'], [1, '#6f9c98']], { low: 0.08, high: 0.75, seed: 141 }), 0, 0);
+  c.translate(60, 60);
+  form(c, box(-60, 700, W + 120, 14), '#0f2144', sh(0, 698, 0, 714, '#7fb0b4', 0.6));
+  c.drawImage(litPlate('corridor floor', W + 120, 260, [1360, 20], 820, [[0, '#091028'], [0.5, '#1f3e5e'], [1, '#c08a62']], { flat: 0.4, low: 0.08, high: 0.95, seed: 142 }), -60, 900);
+  form(c, box(-60, 884, W + 120, 18), '#0a1634', sh(0, 882, 0, 900, '#5f94a4', 0.5));
+  // the door on the left of the pane, half in the picture of the number
+  form(c, box(470, 96, 268, 790), '#1f4668', sh(740, 0, 520, 0, '#6fa4ac', 0.5), sh(0, 900, 0, 400, '#0f2144', 0.6));
+  form(c, box(488, 114, 232, 772), '#2a5a78', sh(720, 0, 560, 0, '#8fc0bc', 0.45), sh(0, 890, 0, 500, '#12284c', 0.6));
+  form(c, (q) => q.roundRect(678, 520, 16, 90, 8), '#c9d6da', sh(0, 520, 0, 610, '#5a7490', 0.7));
+}));
+const behindGlass = () => memo('2a room behind', () => art('2a room behind', PANE[2], PANE[3], (c) => {
+  c.drawImage(litPlate('room behind', PANE[2], PANE[3], [760, 190], 560, [[0, '#1c1c46'], [0.35, '#4d3f6c'], [0.7, '#b07a6c'], [1, '#ffd49a']], { low: 0.06, high: 0.95, power: 1.2, seed: 143 }), 0, 0);
+  form(c, box(0, 486, PANE[2], 80), '#2b2552', sh(PANE[2], 480, 300, 540, '#c98a6c', 0.6));
+}));
+const lampStand = (c, x, y) => {
+  form(c, limb([[x, y + 250], [x, y + 40], [x - 26, y - 20], [x - 70, y - 26]], [6, 6, 6, 6]), '#5a4a5c');
+  form(c, [[x - 118, y + 18], [x - 88, y - 44], [x - 46, y - 40], [x - 34, y + 22]], '#d98a50', sh(x - 76, y + 30, x - 76, y - 30, AMBER.core, 0.9));
+};
+/** Water runs off the coat and stands in a puddle */
+function drips(ctx, t, x, y) {
+  form(ctx, (c) => c.ellipse(x + 14, y + 4, 172, 22, 0, 0, 7), '#2b5478', sh(x + 190, 0, x - 60, 0, '#e0a878', 0.7));
+  for (let i = 0; i < 3; i++) {
+    const age = (t * 0.9 + i * 0.37) % 1;
+    form(ctx, (c) => c.ellipse(x - 60 + 66 * i, y + 4, 8 + 44 * age, 2 + 6 * age, 0, 0, 7), null, (c) => { c.globalAlpha *= 0.35 * (1 - age); c.fillStyle = '#d8f0f4'; c.fillRect(0, 0, W, H); });
+    const fall = (t * 0.9 + i * 0.37 + 0.24) % 1;
+    if (fall < 0.32) form(ctx, (c) => c.ellipse(x - 60 + 66 * i, mix(y - 230, y, (fall / 0.32) ** 2), 3.4, 7, 0, 0, 7), '#d8f0f4');
+  }
+}
+const YOU = { x: 330, y: 984, h: 800 };
+export function corridorNight(ctx, t, s, { bag = true } = {}) {
+  const [seventeen, hospital, somebody] = [s.w('seventeen'), s.w('a hospital'), s.w('somebody')];
+  const near = 1 + 0.16 * s2(lin(hospital - 0.3, s.b + 0.1, t));
+  form(ctx, ALL, '#0a1230');
+  scaled(ctx, 1240 * (1 - near), 470 * (1 - near), near, (c) => {
+    c.drawImage(corridor(), -60, -60);
+    const [x, y, w, h] = PANE;
+    form(c, box(x - 26, y - 26, w + 52, h + 52), '#1f4668', sh(x + w, y + h + 30, x + w - 200, y + 200, '#e0a878', 0.5), sh(x, y - 30, x + 100, y + 100, '#8fc0bc', 0.5));
+    const wakes = s2(lin(hospital - 0.35, hospital + 0.25, t)); // the lamp is turned up
+    form(c, box(x, y, w, h), '#1c1c46', (q) => {
+      q.drawImage(behindGlass(), x, y);
+      q.fillStyle = rgba('#14143a', Math.round(110 * (1 - wakes)) / 200);
+      q.fillRect(x, y, w, h);
+      lampLight(q, x + 760, y + 200, 420, 0.4 + 0.6 * wakes);
+      lampStand(q, x + 876, y + 176);
+      bed(q, x + 500, y + h - 26, 740, t);
+      // the stand with the bottle
+      form(q, limb([[IV.x + 46, y + h - 20], [IV.x + 46, 190], [IV.x, 186]], [5, 5, 4]), '#aab6cc', sh(IV.x + 56, 0, IV.x + 42, 0, '#3a4470', 0.6));
+      if (bag) hanging(q, t, IV);
+      // the pane mirrors the corridor a little
+      for (const [a, b] of [[120, 70], [230, 24]]) form(q, [[x + a, y], [x + a + b, y], [x + a + b - 210, y + h], [x + a - 210, y + h]], null, (p) => { p.globalAlpha *= 0.1; p.fillStyle = '#d8f4f4'; p.fillRect(x, y, w, h); });
+      form(q, box(x, y, w, h), rgba('#ffd9a8', 0.02));
+    });
+    form(c, box(x + w * 0.5 - 7, y, 14, h), '#1f4668', sh(x + w * 0.5 + 9, 0, x + w * 0.5 - 4, 0, '#e0a878', 0.6));
+    // the number on the door
+    const shown = xo(lin(seventeen - 0.12, seventeen + 0.3, t));
+    form(c, (q) => q.roundRect(508, 214, 192, 190, 16), '#12284c', sh(0, 210, 0, 410, '#5f94a4', 0.25));
+    if (shown > 0) form(c, box(508, 214, 192, 190), null, (q) => type(q, '17', 604, 366 + 190 * (1 - shown), { size: 176, align: 'center', color: '#dff5e4' }));
+    // light through the pane on the floor
+    form(c, [[x - 60, 905], [x + w + 30, 905], [x + w + 260, H + 60], [x - 330, H + 60]], null, (q) => { q.globalAlpha *= 0.3 + 0.25 * wakes; sh(0, 880, 0, 1200, AMBER.light, 1)(q); });
+    contact(c, YOU.x + 6, YOU.y + 4, 170, '#050a1c', 0.8, 0.16);
+    drips(c, t, YOU.x, YOU.y);
+    personF(c, YOU.x + 3 * osc(t, 1, 1), YOU.y, YOU.h, { t, look: WHO.you.look, hair: WHO.you.hair, back: 1, away: 1 - 0.35 * s2(lin(hospital - 0.2, somebody, t)), arms: 'down', nod: -0.2 * s2(lin(somebody - 0.2, somebody + 0.5, t)), l: 0, r: 1, shade: 0.75 });
+  });
+}
+/** The bottle upside down with its thin tube: x, y = its foot on top */
+function hanging(ctx, t, { x, y, h }, turn = Math.PI) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(turn);
+  smooth(ctx, 0, 0, h, { t, turned: 1.15, water: 0.5 });
+  ctx.restore();
+  if (Math.abs(turn - Math.PI) > 0.02) return;
+  const neck = y + h;
+  form(ctx, limb([[x, neck - 4], [x + 3, neck + 70], [x + 40, neck + 130], [x + 180, neck + 118]], [2, 2, 2, 2]), '#cfe8ea');
+  const fall = (t * 1.1) % 1;
+  form(ctx, (c) => c.arc(x, neck + 4 + 54 * fall ** 2, 3, 0, 7), '#f2ffff');
+}
+
+/** 2.20 → 2.21: the kitchen sinks, the bottle goes up, turns over and hangs on the stand beside the bed */
+export function upToTheWard(ctx, u, { t, s }, next) {
+  const share = q4(u);
+  const y = (H + 40) * share;
+  const [old, fresh] = [sheet(0, (c) => onceAgain(c, t, s, { lastBottle: false })), sheet(1, (c) => corridorNight(c, t, next, { bag: false }))];
+  ctx.drawImage(fresh, 0, y - H - 40);
+  ctx.drawImage(old, 0, y);
+  form(ctx, box(-60, y - 50, W + 120, 56), '#0a1230', sh(0, y + 8, 0, y - 20, '#8fc0bc', 0.6));
+  const turn = Math.PI * s2(lin(0.12, 0.95, u));
+  const h = mix(LAST_BOTTLE.h, IV.h, share);
+  // it turns round its middle
+  const [ax, ay] = [LAST_BOTTLE.x, LAST_BOTTLE.y - LAST_BOTTLE.h / 2];
+  const middle = [mix(ax, IV.x, share), mix(ay, IV.y + IV.h / 2, share)];
+  const foot = [middle[0] - Math.sin(turn) * h * 0.5, middle[1] + Math.cos(turn) * h * 0.5];
+  ctx.save();
+  ctx.translate(...foot);
+  ctx.rotate(turn);
+  smooth(ctx, 0, 0, h, { t, turned: 1.15 * s2(lin(0.05, 0.6, u)), water: mix(0.8, 0.5, share) });
+  ctx.restore();
+}
+
+// ── 2.22 · the knee and the zip ──
+const X0 = 250;
+const X1 = 1700;
+const seam = (x) => 520 - 116 * Math.sin((Math.PI * (x - 60)) / 1800) ** 1.4;
+const knee = () => memo('2a knee', () => art('2a knee', W + 120, H + 120, (c) => {
+  c.drawImage(litPlate('sheet', W + 120, H + 120, [1260, 260], 1150, [[0, '#2a2c5c'], [0.4, '#5c5a92'], [0.75, '#b9a8c4'], [1, '#ffe3bd']], { low: 0.08, high: 0.96, seed: 144 }), 0, 0);
+  c.translate(60, 60);
+  for (const [a, b, d] of [[[-60, 150], [340, 90], [700, -60]], [[1300, 1140], [1560, 960], [1980, 900]], [[-60, 980], [260, 1010], [520, 1140]]]) form(c, limb([a, b, d], [6, 34, 6]), '#6f6aa0', sh(0, b[1] + 60, 0, b[1] - 50, '#efe0ea', 0.55));
+  // trousers left and right of the bandage
+  const leg = [[-80, 420], [200, 330], [560, 226], [960, 196], [1360, 226], [1720, 330], [2000, 430], [2000, 860], [1720, 860], [1360, 872], [960, 880], [560, 872], [200, 860], [-80, 860]];
+  form(c, limb([[-80, 930], [960, 960], [2000, 930]], [30, 60, 30]), '#2b2a58');
+  form(c, (q) => blob(q, leg), LAVENDER[0], sh(0, 180, 0, 420, LAVENDER[1], 0.85), sh(0, 920, 0, 560, LAVENDER[2], 0.85));
+  // the bandage: gauze in slanting turns
+  const gauze = [[176, 352], [560, 214], [960, 182], [1360, 214], [1744, 352], [1760, 600], [1740, 868], [1360, 888], [960, 896], [560, 888], [180, 868], [160, 600]];
+  form(c, (q) => blob(q, gauze), '#ddd3c8', (q) => {
+    for (let i = 0; i < 13; i++) {
+      const x = 80 + i * 142;
+      form(q, [[x, 100], [x + 150, 100], [x + 20, 960], [x - 130, 960]], i % 2 ? '#e6ddd0' : '#d6cabf', sh(x - 60, 0, x + 60, 0, '#8d8098', 0.35));
+    }
+    q.strokeStyle = 'rgba(120,104,130,.24)';
+    q.lineWidth = 2;
+    for (let i = 0; i < 62; i++) { q.beginPath(); q.moveTo(100 + i * 30, 100); q.lineTo(-30 + i * 30, 960); q.stroke(); }
+    for (let i = 0; i < 30; i++) { q.beginPath(); q.moveTo(100, 170 + i * 26); q.quadraticCurveTo(960, 90 + i * 28, 1800, 170 + i * 26); q.stroke(); }
+  }, sh(0, 160, 0, 420, '#fffaf0', 0.8), sh(0, 930, 0, 600, '#5d5482', 0.8));
+}));
+/** open(x) = 0..1, how far the zip gapes at x */
+function zip(ctx, t, slider, open) {
+  const steps = Array.from({ length: 96 }, (_, i) => mix(X0, X1, i / 95));
+  const gap = (x) => 78 * open(x) * Math.sin(Math.PI * clamp((x - X0) / (X1 - X0), 0.02, 0.98)) ** 0.5;
+  const edge = (side, more = 0) => steps.map((x) => [x, seam(x) + side * (gap(x) + more)]);
+  // the tape of the zip on the gauze
+  form(ctx, [...edge(-1, 46), ...edge(1, 46).reverse()], '#8a80b4', sh(0, 330, 0, 480, '#ddd2f2', 0.6), sh(0, 620, 0, 480, '#443f78', 0.6));
+  form(ctx, [...edge(-1), ...edge(1).reverse()], '#1c1238', (c) => { // what lies under it: dark, and a glimmer of the germs
+    const random = prng(145);
+    for (let i = 0; i < 70; i++) {
+      const [x, off, r] = [mix(X0 + 40, X1 - 40, random()), (random() - 0.5) * 110, 7 + 13 * random()];
+      form(c, (q) => q.arc(x + 4 * osc(t, 1, i), seam(x) + off, r, 0, 7), '#5a3f96', orb(x - r * 0.3, seam(x) + off - r * 0.4, r * 0.8, '#cdb4ff', 0.7));
+    }
+  }, sh(0, 380, 0, 470, '#0c0820', 0.6));
+  steps.forEach((x, i) => { // the teeth: together they mesh, apart every one stands alone
+    for (const side of [-1, 1]) {
+      if (i % 2 === (side > 0 ? 1 : 0)) continue;
+      const [y, g] = [seam(x), gap(x)];
+      const inner = y + side * (g - 9);
+      form(ctx, box(x - 6.4, Math.min(inner, inner + side * 27), 12.8, 27), '#e2b25a', sh(x - 8, 0, x + 5, 0, '#fff3cf', 0.9), sh(0, Math.max(inner, inner + side * 27) + 6, 0, y, '#6a4430', 0.45));
+    }
+  });
+  const y = seam(slider);
+  const slope = Math.atan2(seam(slider + 20) - seam(slider - 20), 40);
+  scaled(ctx, slider, y, 1, (c) => {
+    contact(c, 0, 26, 80, '#3a3060', 0.6, 0.5);
+    form(c, (q) => blob(q, [[-52, -44], [10, -50], [54, -24], [54, 24], [10, 50], [-52, 44], [-38, 0]]), '#c9ced8', sh(0, -56, 0, 10, '#ffffff', 0.95), sh(0, 60, 0, 0, '#4a5478', 0.85));
+    form(c, (q) => q.roundRect(-14, -14, 44, 28, 10), '#8d97ae', sh(0, -16, 0, 8, '#ffffff', 0.7));
+    form(c, (q) => q.roundRect(16, -11, 116, 22, 11), '#b9c0cf', sh(0, -14, 0, 6, '#ffffff', 0.9), sh(0, 16, 0, 0, '#4a5478', 0.6));
+  }, slope);
+  return [slider + Math.cos(slope) * 104, y + Math.sin(slope) * 104];
+}
+const zipMoves = (t, s) => {
+  const [knee1, wound, wont, close] = [s.w('knee'), s.w('the wound'), s.w('won\'t'), s.w('close')];
+  const slider = kf(t, [[knee1 - 0.42, X0 + 60], [wound + 0.02, X1 - 210, s2], [wound + 0.2, X1 - 210], [wont - 0.02, X0 + 70, s2], [wont + 0.06, X0 + 70], [close + 0.06, X1 - 210, s2], [close + 0.3, X1 - 230, s2]]);
+  const [first, second] = [lin(wound - 0.32, wound + 0.3, t), lin(close - 0.24, close + 0.42, t)];
+  return { slider, wont, first, second };
+};
+export function kneeZip(ctx, t, s, { bare = false } = {}) {
+  const { slider, wont, first, second } = zipMoves(t, s);
+  const near = 1 + 0.05 * lin(s.a, s.b, t);
+  form(ctx, ALL, '#2a2c5c');
+  let tab;
+  scaled(ctx, 960 * (1 - near), 500 * (1 - near), near, (c) => {
+    c.drawImage(knee(), -60, -60);
+    const round = t < wont + 0.03 ? first : second;
+    const until = mix(X0 - 80, X1 + 160, round ** 1.5); // so far it has opened again behind the slider
+    const open = (x) => {
+      const ahead = s2(clamp((x - slider + 20) / 90)); // in front of the slider it is still open
+      const behind = 1 - s2(clamp((x - until + 80) / 90));
+      return Math.max(ahead, behind);
+    };
+    tab = zip(c, t, slider, open);
+    if (!bare) pullHand(c, t, tab);
+  });
+  return [mix(960, tab[0], near), mix(500, tab[1], near)];
+}
+const PULL = { size: 560, look: WHO.you.look, pose: POSE.pinch, yaw: 58, pitch: 0.6, roll: -46, l: 0.3, r: 0.9, top: 0.8, shade: 0.7 };
+function pullHand(ctx, t, [tx, ty]) {
+  const [x, y] = aim([tx + 12, ty - 6], 'grip', PULL.size, PULL);
+  hand(ctx, x, y, PULL.size, { ...PULL, t, elbow: [x + 700, y - 420] });
+}
+
+/** 2.21 → 2.22: through the pane, down to the blanket. Its fold is the seam of the zip */
+export function toTheKnee(ctx, u, { before, after }) {
+  const share = q4(u);
+  const old = sheet(0, before);
+  const k = mix(1, 5.2, share);
+  const place = [1180, 505]; // the fold of the blanket
+  const [x, y] = [mix(place[0], 960, share), mix(place[1], 470, share)];
+  scaled(ctx, x - place[0] * k, y - place[1] * k, k, (c) => c.drawImage(old, 0, 0));
+  // from the fold the close picture opens upwards and downwards, like cloth that is pulled apart
+  const open = s2(lin(0.34, 1, u));
+  if (open <= 0) return;
+  const next = sheet(1, after);
+  const half = (side) => Array.from({ length: 41 }, (_, i) => { const px = -60 + i * 51; return [px, seam(clamp(px, 0, W)) + side * 760 * open * (0.35 + 0.65 * Math.sin((Math.PI * (i + 4)) / 48))]; });
+  form(ctx, [...half(-1), ...half(1).reverse()], null, (c) => c.drawImage(next, 0, 0));
+  if (open < 0.98) for (const side of [-1, 1]) form(ctx, limb(half(side), half(side).map(() => 16 * (1 - open)), 41), '#efe6f2', sh(0, 0, 0, H, '#8c84b4', 0.4));
+}
+
+// ── 2.23 · two hands ──
+const linen = () => memo('2a linen', () => art('2a linen', W + 120, H + 120, (c) => {
+  c.drawImage(litPlate('linen', W + 120, H + 120, [1200, 330], 1080, [[0, '#26295a'], [0.4, '#6a659c'], [0.75, '#cbb7c6'], [1, '#ffe9c8']], { flat: 0.7, low: 0.06, high: 0.97, seed: 146 }), 0, 0);
+  c.translate(60, 60);
+  for (const [a, b, d, r] of [[[-60, 700], [480, 820], [1100, 1140], 30], [[1980, 560], [1500, 900], [1260, 1140], 34], [[-60, 420], [300, 520], [560, 470], 20], [[1980, 330], [1640, 440], [1480, 420], 18], [[620, 1140], [800, 960], [980, 900], 22]]) {
+    form(c, limb([a, b, d], [5, r, 4]), '#8f86b4', sh(0, b[1] + r * 2, 0, b[1] - r * 1.4, '#fff3e0', 0.75));
+  }
+}));
+/** Three times the same two hands, earlier: each is painted once, 720×400 */
+const EARLIER = ['cinema', 'beach', 'swing'];
+const earlier = (name) => memo(`2a earlier ${name}`, () => art(`2a earlier ${name}`, 720, 400, (c) => {
+  const other = { look: { ...WHO.inBed.look } };
+  const both = (x, y, size, roll) => handInHand(c, x, y, size, { yaw: 50, roll, u: 1, holder: { look: WHO.you.look }, held: other, l: 0.4, r: 0.9, top: 0.6 });
+  if (name === 'cinema') {
+    c.drawImage(plate(720, 400, (x, y) => 0.1 + 0.8 * Math.exp(-(((x - 430) / 300) ** 2) - ((y + 30) / 260) ** 2), [[0, '#0d1230'], [0.5, '#2a3f78'], [1, '#b7d3ea']], { seed: 1 }), 0, 0);
+    for (let i = 0; i < 6; i++) form(c, (q) => { q.roundRect(-30 + i * 136, 190 + 8 * (i % 2), 118, 260, 40); }, '#43204c', sh(0, 180, 0, 260, '#a06aa8', 0.7));
+    form(c, box(-10, 316, 740, 100), '#2b1636', sh(0, 312, 0, 350, '#8a5a94', 0.7));
+    both(370, 270, 330, 84);
+  } else if (name === 'beach') {
+    c.drawImage(plate(720, 400, (x, y) => (y < 170 ? 0.52 + y / 420 : y < 236 ? 0.32 + 0.1 * Math.sin(y * 0.6 + x * 0.02) : 0.86 + 0.1 * Math.sin(x * 0.02 + y * 0.05)), [[0, '#1c5a78'], [0.35, '#3f97a4'], [0.6, '#9fd8d4'], [0.8, '#f0d2a0'], [1, '#ffe9c0']], { seed: 2 }), 0, 0);
+    form(c, (q) => q.arc(560, 90, 40, 0, 7), '#fff6d8');
+    form(c, limb([[-20, 240], [200, 232], [430, 244], [740, 234]], [4, 9, 6, 9]), '#f6fbf4');
+    both(370, 236, 330, 96);
+  } else {
+    c.drawImage(plate(720, 400, (x, y) => 0.95 - y / 640, [[0, '#4f9a6c'], [0.45, '#8fcf9c'], [1, '#e4f5d0']], { seed: 3 }), 0, 0);
+    form(c, (q) => blob(q, [[-40, 320], [160, 270], [420, 300], [760, 262], [760, 460], [-40, 460]]), '#3f8a5c', sh(0, 260, 0, 380, '#b9e59a', 0.6));
+    for (const x of [150, 590]) { form(c, limb([[x - 14, -20], [x, 420]], [5, 5]), '#7a5a4c'); for (let i = 0; i < 15; i++) form(c, (q) => q.ellipse(x - 13 + i * 0.95, i * 30, 5, 13, 0, 0, 7), '#8d9bb0', sh(x - 20, 0, x, 0, '#f4fbff', 0.7)); }
+    both(370, 230, 330, 84);
+  }
+}));
+const YOURS = { x: 600, y: 668, size: 600 };
+const reachOut = (t, s) => {
+  const [held, now, pull, gloves] = [s.w('that hand'), s.w('now'), s.w('pull'), s.w('gloves')];
+  const back = s2(lin(now - 0.1, now + 0.6, t)); // it draws back
+  return {
+    held, back, gloves,
+    on: lin(pull - 0.16, gloves + 0.1, t),
+    x: YOURS.x + 46 * s2(lin(held - 0.4, held + 0.3, t)) - 170 * back + 4 * osc(t),
+    y: YOURS.y - 92 * back + 5 * osc(t, 1, 1),
+    options: { size: YOURS.size, pose: mixPose(mixPose(POSE.relaxed, POSE.pat, 0.6), POSE.open, 0.75 * back), yaw: 180 + 6 * back, pitch: 0.6, roll: 80 - 26 * back, t, l: 0.25, r: 0.95, top: 0.6, shade: 0.75 },
+  };
+};
+/** Middle of the gloved palm on the screen */
+export const palmAt = (t, s) => { const m = reachOut(t, s); const near = 1 + 0.04 * lin(s.a, s.b, t); return [960 + (m.x - 960) * near, 640 + (m.y - 640) * near]; };
+export function twoHands(ctx, t, s, { yours = true } = {}) {
+  const m = reachOut(t, s);
+  form(ctx, ALL, '#26295a');
+  const near = 1 + 0.04 * lin(s.a, s.b, t);
+  scaled(ctx, 960 * (1 - near), 640 * (1 - near), near, (c) => {
+    c.drawImage(linen(), -60, -60);
+    // the thousand times before pass by
+    const run = lin(m.held - 0.3, m.held + 2.35, t);
+    if (run > 0 && run < 1) EARLIER.forEach((name, i) => {
+      const x = mix(W + 60 + i * 760, -2300 + i * 760, 0.5 * run + 0.5 * s2(run));
+      if (x < -800 || x > W + 80) return;
+      const [y, tilt] = [58 + 10 * osc(t, 1, i), 0.025 * (i - 1) + 0.01 * osc(t, 1, i + 2)];
+      c.save();
+      c.translate(x + 370, y + 220);
+      c.rotate(tilt);
+      form(c, box(-374, -200, 760, 448), rgba('#2a2850', 0.35));
+      form(c, box(-384, -222, 768, 448), '#f1e6d6', sh(0, 260, 0, 100, '#a894a8', 0.4));
+      c.drawImage(earlier(name), -360, -200, 720, 400);
+      c.restore();
+    });
+    // the other hand waits
+    const waits = [1390 + 3 * osc(t, 1, 3), 700 + 4 * osc(t, 1, 3)];
+    contact(c, waits[0] + 40, waits[1] + 60, 330, '#3a3568', 0.65, 0.34);
+    hand(c, ...waits, 560, { look: WHO.inBed.look, side: 'left', pose: mixPose(POSE.limp, POSE.relaxed, 0.55 + 0.35 * s2(lin(s.w('gloves') + 0.1, s.w('gloves') + 0.6, t))), yaw: 176, pitch: 0.6, roll: -74, t: t * 0.6, l: 0.6, r: 0.5, top: 0.8, shade: 0.7, elbow: [2200, 900] });
+    if (yours) yourHand(c, m);
+  });
+}
+function yourHand(ctx, m) {
+  const { size, ...options } = m.options;
+  contact(ctx, m.x - 20, m.y + 70, 340, '#3a3568', 0.6 * (1 - 0.6 * m.back), 0.32);
+  const all = { ...options, look: WHO.you.look, elbow: [m.x - 1100, m.y + 330] };
+  const snap = 1 + 0.03 * ring(m.on >= 1 ? (options.t - m.gloves - 0.1) : 0, 4, 6);
+  changeHand(ctx, m.x, m.y, size * snap, s2(m.on), { ...all, from: {}, to: { look: GLOVE, plain: true, girth: 1.06, sleeve: 30 }, edge: '#f2fff8' });
+}
+
+/** 2.22 → 2.23: fresh linen is drawn over the knee, your hand stays where it is and lets go of the slider */
+export function overTheSheet(ctx, u, { t, s }, next) {
+  const share = q4(u);
+  let tab = [0, 0];
+  const old = sheet(0, (c) => { tab = kneeZip(c, t, s, { bare: true }); });
+  ctx.drawImage(old, 0, 0);
+  const fresh = sheet(1, (c) => twoHands(c, t, next, { yours: false }));
+  const edge = (more) => Array.from({ length: 33 }, (_, i) => { const x = -60 + i * 64; return [x, mix(H + 150, -190, share) + 60 * Math.sin(i * 0.34 + u * 5) * Math.sin(Math.PI * share) + more]; });
+  form(ctx, [...edge(0), [W + 60, H + 60], [-60, H + 60]], null, (c) => c.drawImage(fresh, 0, 0));
+  form(ctx, [...edge(-18), ...edge(34).reverse()], '#efe0ea', sh(0, edge(0)[16][1] + 40, 0, edge(0)[16][1] - 20, '#7a74a4', 0.6));
+  const m = reachOut(t, next);
+  const { size, ...options } = m.options;
+  const [ax, ay] = aim([tab[0] + 12, tab[1] - 6], 'grip', PULL.size, PULL);
+  const way = s2(u);
+  const [x, y] = [mix(ax, m.x, way), mix(ay, m.y, way) - 90 * Math.sin(Math.PI * way)];
+  hand(ctx, x, y, mix(PULL.size, size, way), {
+    ...options, look: WHO.you.look, pose: mixPose(POSE.pinch, options.pose, way), yaw: mix(PULL.yaw, options.yaw, way), roll: mix(PULL.roll, options.roll, way), l: mix(PULL.l, options.l, way), r: mix(PULL.r, options.r, way), top: mix(PULL.top, options.top, way), shade: mix(PULL.shade, options.shade, way),
+    elbow: [x + mix(816, 1148, way) * Math.cos(mix(-0.54, 2.85, way)), y + mix(816, 1148, way) * Math.sin(mix(-0.54, 2.85, way))], // the arm goes round below
+  });
+}
+
+// ── 2.28 · at the bed, the tape on the floor ──
+const GROUND = 900;
+const inside = () => memo('2a at the bed', () => art('2a at the bed', W + 120, H + 120, (c) => {
+  c.drawImage(litPlate('bedside wall', W + 120, GROUND + 60, [1560, 330], 1080, [[0, '#14183e'], [0.35, '#3d3d6c'], [0.7, '#a87a78'], [1, '#ffd49a']], { low: 0.06, high: 0.95, power: 1.25, seed: 147 }), 0, 0);
+  c.drawImage(litPlate('bedside floor', W + 120, 260, [1500, 20], 1000, [[0, '#121638'], [0.45, '#3f4470'], [0.8, '#a07a80'], [1, '#e8b48a']], { flat: 0.36, low: 0.08, high: 0.95, seed: 148 }), 0, GROUND - 30);
+  c.translate(60, 60);
+  form(c, box(-60, GROUND - 100, W + 120, 16), '#1c2050', sh(0, GROUND - 102, 0, GROUND - 84, '#d8a490', 0.5));
+}));
+const FOOT = [452, 948];
+const REEL = 1130;
+/** Where the roll stands on the screen when nobody has moved yet: [x, y, r] */
+export const reelAt = (t, s) => { const near = 1 + 0.05 * lin(s.a, s.b, t); return [960 + (REEL + 6 - 960) * near, 640 + (FOOT[1] + 30 - 48 - 640) * near, 48 * near]; };
+export function footUp(ctx, t, s, { tape = true } = {}) {
+  const [ask, close, come] = [s.w('ask how') - 0.1, s.w('close'), s.w('may come')];
+  const up = s2(lin(close - 0.22, close + 0.06, t)) * (1 - 0.8 * s2(lin(close + 0.5, close + 0.9, t)));
+  const back = lin(close + 0.06, close + 0.4, t) ** 1.8;
+  const comes = s2(lin(close + 0.42, come + 0.2, t));
+  const near = 1 + 0.05 * lin(s.a, s.b, t);
+  form(ctx, ALL, '#14183e');
+  scaled(ctx, 960 * (1 - near), 640 * (1 - near), near, (c) => {
+    c.drawImage(inside(), -60, -60);
+    lampStand(c, 1862, 330);
+    lampLight(c, 1700, 420, 520, 1);
+    contact(c, 1500, GROUND + 10, 420, '#0c1030', 0.7, 0.14);
+    bed(c, 1480, GROUND + 14, 830, t);
+    // you, one foot on the end of the tape
+    const { look, hair } = WHO.you;
+    const [x, y, h] = [380, 962, 800];
+    const unit = h / 1000;
+    contact(c, x, y + 4, 190, '#0a0e2a', 0.8, 0.14);
+    const nerve = up;
+    scaled(c, x, y, unit, (q) => arm(q, look, [14, -764], [mix(120, 176, nerve), mix(-520, -560, nerve)], { far: true, bend: 1, handLook: GLOVE }));
+    personS(c, x, y, h, { t, look, hair, arms: 'none', lean: 0.1 - 0.25 * nerve, bow: 0.06, nod: -0.3 + 0.35 * s2(lin(ask, close, t)), ph: 0.02, amp: 0, l: 0.2, r: 1, shade: 0.6, front: 0.4 });
+    scaled(c, x, y, unit, (q) => arm(q, look, [-10, -762], [mix(86, 132, nerve), mix(-486, -520, nerve)], { bend: 1, rim: 1, handLook: GLOVE, thumb: -1, turn: 0.5 }));
+    // the foot in front is drawn on its own: it holds the tape and lets go
+    const toe = [x + 78, y - 6 - 92 * up];
+    form(c, box(x - 160, y - 226, 420, 240), null, (q) => form(q, limb([[x + 14, y - 250], [x + 40 + 22 * up, y - 176 - 40 * up], [x + 30, y - 42 - 84 * up]], [36, 33, 27]), '#1c2562', sh(x + 90, 0, x + 30, 0, '#8d8fd0', 0.6)));
+    const tapeEnd = mix(FOOT[0], REEL - 20, back);
+    if (tape) lying(c, tapeEnd, REEL, FOOT[1] - 6, 34, 42);
+    scaled(c, ...toe, 1, (q) => {
+      form(q, (p) => blob(p, [[-74, -46], [-24, -50], [18, -22], [62, -10], [72, 8], [-72, 8]]), '#0f1436', sh(80, -40, 0, 0, '#6f74b8', 0.7));
+      form(q, box(-74, 4, 146, 8), '#c9b9a8');
+    }, -0.42 * up);
+
+    if (tape && back < 1) for (let i = 0; i < 2; i++) form(c, limb([[tapeEnd - 30 * i, FOOT[1] + 6], [tapeEnd - 40 - 120 * Math.sin(Math.PI * back) - 30 * i, FOOT[1] - 6 - 46 * Math.sin(Math.PI * back)]], [2, 1]), '#e9dcc0');
+    const reel = mix(48, 66, back);
+    const place = [mix(REEL, REEL + 60, comes), FOOT[1] + 30];
+    coil(c, place[0] + 6, place[1] - reel, reel, -(back * 9) - comes, { light: [1, -1] });
+    // and the line comes and bows over the bed
+    lit(c, [place[0], FOOT[1] + 20], [place[0], 240], { reach: 230, strength: 0.4 * (1 - s2(Math.min(1, 2 * comes))) });
+    const spine = Array.from({ length: 34 }, (_, i) => { const u = i / 33; return [place[0] + 6 + 300 * comes * u ** 2.4 + 10 * osc(t, 1, 1) * u * u, FOOT[1] - 40 - 640 * u + 190 * comes * u ** 3]; });
+    halo(c, spine.at(-1)[0], spine.at(-1)[1], 260, LINE.base, 0.4, { grain: 0.2 });
+    line(c, spine, { t, w: 11, alive: 0.7 });
+  });
+}

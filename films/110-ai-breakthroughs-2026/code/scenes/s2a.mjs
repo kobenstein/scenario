@@ -1,5 +1,7 @@
 // Part 2a, rows 2.01 to 2.30: places twenty to sixteen. Every place has a file of its own with its things and its pictures, here they only come together.
 import { bar, downToTheBar, lastHand } from '../lib/s2a_bar.mjs';
+import { grainFalls, hardGerm, heapStays, intoTheGlove, mouseNight, rimToRoll, sandHill } from '../lib/s2a_germ.mjs';
+import { feetToDays, rollsToUs, roundTheArm, yourArm } from '../lib/s2a_plaster.mjs';
 import { basinMirror, intoTheGlass } from '../lib/s2a_basin.mjs';
 import { glassToBottle, unravels } from '../lib/s2a_bottle.mjs';
 import { feltRide } from '../lib/s2a_dice.mjs';
@@ -11,6 +13,7 @@ import { compared, onceAgain, poursOut, throughTheFloor } from '../lib/s2a_twice
 import { mirrored, opensWide } from '../lib/s2a_mirror.mjs';
 import { swallowed, tasting } from '../lib/s2a_mouth.mjs';
 import { morningHall, rollsOut } from '../lib/s2a_tape.mjs';
+import { corridorNight, footUp, kneeZip, overTheSheet, toTheKnee, twoHands, upToTheWard } from '../lib/s2a_ward.mjs';
 
 export default (T) => [
   {
@@ -31,5 +34,14 @@ export default (T) => [
   { id: '2.15', draw: unravels, out: (next) => way(0.55, 1.15, (ctx, u, how) => rollsOver(ctx, u, how, next.s)) }, // and 2.16
   { id: '2.17', draw: parade, out: (next) => way(0.4, 1.05, (ctx, u, how) => throughTheFloor(ctx, u, how, next.s)) },
   { id: '2.18', draw: compared, out: (next) => way(0.35, 1.0, (ctx, u, how) => poursOut(ctx, u, how, next.s)) }, // and 2.19
-  { id: '2.20', draw: onceAgain },
+  { id: '2.20', draw: onceAgain, out: (next) => way(0.5, 1.1, (ctx, u, how) => upToTheWard(ctx, u, how, next.s)) },
+  { id: '2.21', draw: corridorNight, out: way(0.42, 1.05, toTheKnee) },
+  { id: '2.22', draw: kneeZip, out: (next) => way(0.3, 1.0, (ctx, u, how) => overTheSheet(ctx, u, how, next.s)) },
+  { id: '2.23', draw: twoHands, out: (next) => way(0.35, 1.0, (ctx, u, how) => intoTheGlove(ctx, u, how, next.s)) },
+  { id: '2.24', draw: hardGerm, out: (next) => way(0.4, 1.0, (ctx, u, how) => heapStays(ctx, u, how, next.s)) },
+  { id: '2.25', draw: sandHill, out: (next) => way(0.45, 1.05, (ctx, u, how) => grainFalls(ctx, u, how, next.s)) },
+  { id: '2.26', draw: mouseNight, out: (next) => way(0.4, 1.1, (ctx, u, how) => rimToRoll(ctx, u, how, next.s)) }, // and 2.27
+  { id: '2.28', draw: footUp, out: (next) => way(0.4, 1.0, (ctx, u, how) => rollsToUs(ctx, u, how, next.s)) },
+  { id: '2.29', draw: feetToDays, out: (next) => way(0.6, 1.1, (ctx, u, how) => roundTheArm(ctx, u, how, next.s)) },
+  { id: '2.30', draw: yourArm },
 ];
