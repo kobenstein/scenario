@@ -41,6 +41,8 @@ Bis zum 24.12.2026, 11:46 (Wien) lief hier alles auf Opus 5.5 oder Fable 5.2, au
 | 26.12. | Bau Schluss, Zeilen S.01 bis S.34 (durch das 5-Stunden-Limit unterbrochen) | Agent | claude-opus-5-6 | max | 256.116 bis zur Unterbrechung |
 | 26./27.12. | Station 5 zu Ende gebaut und geprüft | Agent | claude-opus-5-6 | max | 97.828 (Anzeige am Ende, das Gespräch wurde unterwegs gekürzt) |
 | 26./27.12. | Schluss zu Ende gebaut und geprüft | Agent | claude-opus-5-6 | max | 78.120 (Anzeige am Ende, das Gespräch wurde unterwegs gekürzt) |
+| 27.12. | Motion-Kritik mit Ausbesserung: Station 5 | Agent | claude-opus-5-6 | max | 239.381 |
+| 27.12. | Motion-Kritik mit Ausbesserung: Schluss | Agent | claude-opus-5-6 | max | 355.018 |
 
 ## Messung in Konto B (Wochenguthaben, Werte von Lino)
 

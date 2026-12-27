@@ -196,29 +196,30 @@ Zeilen mit der Marke B sind Beats im selben Bild und stehen nicht hier. Dasselbe
 | 5.02 | 5.03 | Die zehn Enden der Rohre werden zehn Fenster |
 | 5.03 | 5.04 | Hinter eins der hellen Fenster |
 | 5.05 | 5.06 | Der Clip klappt von beiden Seiten auf Kyle zu, übrig bleibt der Strich eines Cursors |
+| 5.07 | 5.08 | Die Bürowand geht hinter einem Pfosten als Ventilwand weiter, die Kamera dreht sich nach der Ampulle um |
 | 5.08 | 5.09 | Das Ventilrad wird ein goldener Ring aus zwölf Monaten |
 | 5.10 | 5.11 | Der halbe Ring ist der Bogen, den die Klinge schlägt |
 | 5.12 | 5.13 | Die Kamera taucht im Aufsetzen unter den Bauch |
-| 5.14 | 5.15 | Das Mützchen im winzigen Sitz wird ein Ei, darum herum öffnet sich das Stadion |
-| 5.15 | 5.16 | Eins der Eier wird ein fernes helles Fenster |
-| 5.16 | 5.17 | Fahrt in dieses Fenster |
-| 5.22 | 5.23 | Zwischen den beiden im Clip öffnet sich die Nacht hinter dem Fensterbrett |
-| 5.24 | 5.25 | Die letzte goldene Lampe wird der leuchtende Medikamentenbeutel |
-| 5.26 | 5.27 | Die Sprechblase faltet sich zum Trikot |
+| 5.14 | 5.15 | Licht aus, nur das Mützchen bleibt hell und ist ein Ei, dann springen die Flutlichtmasten an |
+| 5.15 | 5.16 | Schwenk am Ende der Tribüne vorbei, dahinter liegt das Flugfeld |
+| 5.16 | 5.17 | Das Milchglas wird Scheibe für Scheibe klar, die Stäbe ziehen an uns vorbei |
+| 5.22 | 5.23 | Das echte Bild stand auf dem Fensterglas: Zwei Flügel gleiten auseinander, dazwischen ist die Nacht, davor stehen die ersten Becher |
+| 5.24 | 5.25 | Gang am Schalter und am Ende der Wand vorbei in den Morgen |
+| 5.26 | 5.27 | Die Sprechblase wird erst Hemd, dann grün, dann Nummer 1 |
 | 5.29 | 5.30 | Der Strich der 1 wird ein Rohr |
-| 5.31 | 5.32 | Das Flutlicht wird die Baulampe, der Ball in seinem Arm das Bündel im Arm der Mutter |
-| 5.35 | 5.36 | Kein Schnitt: am langen Schatten des Towers entlang zurück und senkrecht hinunter gekippt |
+| 5.31 | 5.32 | Zwischen zwei Häuser zurück: Flutlicht wird Baulampe, wo der Trainer stand, steht die Mutter |
+| 5.35 | 5.36 | Kein Schnitt: zurück, bis der ganze Bau eine halbe Sekunde ruhig steht, dann am langen Schatten entlang senkrecht hinunter gekippt |
 | 5.36 | 5.37 | Kein Schnitt: Sturz bis hinter deine Schultern, dabei geht die Sonne unter |
 | 5.37 | S.01 | **Werbepause**, Reim: Lichtkegel auf dir → Hängelampe über deinem Tisch |
-| S.02 | S.03 | In die Buntstiftzeichnung auf dem Tisch, der gemalte Bus wird der echte |
-| S.03 | S.04 | Die Falttür des Busses schließt sich, ihre Scheiben sind das Wohnzimmerfenster |
-| S.05 | S.06 | Der Hörer ihres Telefons liegt in deiner offenen Hand und zerspringt in drei kleine Schalter |
+| S.02 | S.03 | Zur Buntstiftzeichnung auf dem Tisch, Striche von links nach rechts machen den gemalten Bus zum echten |
+| S.03 | S.04 | Die Falttür schließt sich, der Bus fährt am Fenster deines Vaters vorbei, wir gehen von der Scheibe zurück |
+| S.05 | S.06 | Zurück von dem einen hellen Fenster der Praxis, der Hörer kommt mit, landet in deiner Hand und zerspringt in drei kleine Schalter |
 | S.06 | S.07 | Der Kupferbügel wird die Fensterstrebe der Kanzel |
 | S.08 | S.09 | Durchs Glas über die Landebahn hinaus auf das dunkle Feld |
 | S.09 | S.10 | Ihre Lampen steigen auf und schließen sich zu den zwei Ringen über deinem Dach |
-| S.11 | S.12 | Das Blatt rutscht vom Ring und wird dein Telefon |
+| S.11 | S.12 | Eine Fahrt mit dem Blatt vom Ring hinunter in deinen Garten, unten ist es dein Telefon |
 | S.12 | S.13 | Der Gartenweg wird die große Landebahn |
-| S.15 | S.16 | Die Sprechtaste wird der Schalter der Nachttischlampe |
+| S.15 | S.16 | Mit dem Finger von der Sprechtaste am Wandende vorbei zum Schalter der Nachttischlampe |
 | S.16 | S.17 | Zu deinem Fenster hinaus |
 | S.17 | S.18 | Die ganze Nacht ist eine Schablone, das Licht im Fenster frische Farbe |
 | S.20 | S.21 | Die Zaunlatten werden Landebahnlampen, das Gold wird die Sonne |

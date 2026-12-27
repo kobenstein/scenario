@@ -418,3 +418,71 @@ Vier von fünf Kann-Punkten sind erledigt, 4.49 bleibt kurz, weil der Satz so ku
 **Bleibt so:** 4.01 · 4.04 · Flug in 4.05 · 4.06 bis 4.10 · 4.12 bis 4.16 · 4.19 bis 4.21 · 4.28, 4.29 · 4.31, 4.32 · 4.37 · 4.39 bis 4.49 · 4.51.
 
 **Stand nach dieser Runde:** alle 34 Muss-Punkte behoben, jede geänderte Stelle mit zehn Bildern je Sekunde angesehen (Hauptsitzung, 26.12.). `pruefen.mjs` in Ordnung, `pruefen.py` keine Blitze, keine harten Schnitte. Station 2: Bewegung 1,22 (Spitzen 5,07), Stillstand 0,91 %, Helligkeit 88,7 ohne die Clips. Station 4: 1,61 (5,89), 0,84 %, 88,6. Noch nicht neu benotet.
+
+## Station 5, Runde 1
+
+Geprüft 12:50 bis 15:14, Zeilen 5.01 bis 5.37 mit C7 und C8. Noten vor den Korrekturen.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 8 |
+| Eigene Motive | 9 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 6,5 |
+| Abwechslung | 8,5 |
+| **Gesamt** | **7,5** |
+
+Es tragen die Landung, das Flugzeug auf Beinen, die Eltern in der Kanzel und der Neubau, der der Tower ist, für den Kritiker die stärkste Kette des Films. Unter der 8 hielten die Station neun Übergänge mit derselben weichen Scheibe, ein Vater, der dem Kind scheinbar den Rücken zudreht, und zwei zu schnelle Fahrten.
+
+| Muss | was störte | jetzt |
+|---|---|---|
+| 1 · 5.15 → 5.16 | Geist des Läufers, das Ei als zweites Fenster im Tower | Schwenk am Ende der Tribüne vorbei, Wimpel und Ziellinie, dahinter das Flugfeld |
+| 2 · 5.31 → 5.32 | zwei Blasen, die Mutter auf den Beinen des Trainers | zwischen zwei Häuser zurück, wo der Trainer stand, steht die Mutter, Buschreihen decken das Spielfeld zu |
+| 3 · 5.24 → 5.25 | eine Blase vom Rand frisst das YES | Gang am Schalter und am Wandende vorbei, dahinter der Morgen und sein Beutel |
+| 4 · 5.22 → 5.23 | violetter Ball im Haar der echten Mutter | zwei Fensterflügel gleiten mit dem echten Bild auseinander, die Teilung geht durch niemanden |
+| 5 · 5.26 bis 5.29 | Hinterkopf und Nacken, als kehre der Vater dem Kind den Rücken zu | er schaut im Profil auf das Trikot hinunter |
+| 6 · 5.27 | die Blase wurde ein grüner Lappen | erst Hemd, dann Grün, dann die 1 |
+| 7 · 5.36 | der ganze Bau stand 0,3 s | er ruht eine halbe Sekunde, dann kippt der Blick. Beide Häuser verlassen das Bild jetzt oben, statt zu verschwinden |
+| 8 · 5.08 | der Flug an der Ventilwand flimmerte | die Bürowand geht hinter einem Pfosten weiter, nur der Schein der Ampulle macht Licht, halber Weg |
+| 9 · 5.20 | Ärztin und Mutter wurden ein Körper mit zwei Köpfen | die Ärztin geht nach links hinaus |
+| 10 · 5.06 | Frau vor einer Leuchtröhre, die E-Mail fehlte | ein Briefumschlag aus Licht, den der Cursor beim Schreiben in Zeilen verwandelt |
+| 11 · 5.31 | durchsichtiger Rohrmonteur | scharfe Lichtkante |
+| 12 · 5.32 | Kyle wirkte barfuß | Arbeitsstiefel |
+
+Dazu alle Kann-Punkte bis auf einen: Milchglas wird Scheibe für Scheibe klar (5.16 → 5.17), das Kabinenlicht geht aus und das Mützchen ist ein Ei (5.14 → 5.15), Läuferarm und Publikum (5.15), Arm in der Tüte (5.04), Kante am Rohr (5.29 → 5.30).
+**Bleibt so:** 5.01 bis 5.05 · 5.07 · 5.09 bis 5.14 · 5.17 bis 5.19 · 5.24 · 5.25 · 5.26 mit den Kringeln · die Pointe mit den zwei Trikots · 5.30 · 5.33 bis 5.35 · 5.36 von oben · 5.37.
+**Hektischste Stellen jetzt:** 839,3 · 844,6 · 879,1 s.
+
+## Schluss, Runde 1
+
+Geprüft 15:14 bis 17:36, Zeilen S.01 bis S.38 und Abspann. Noten vor den Korrekturen.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 7,5 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 8 |
+| Übergänge | 6,5 |
+| Abwechslung | 8 |
+| **Gesamt** | **7,5** |
+
+Es tragen der Küchentisch mit den kreisenden Fliegern, die Lampen von zu Hause, der Silvester-Lichterbaum, das Zimmer von Jack Clark, KJ vor der Sonne und das Bett in der Mitte der zehn Ringe. Unter der 8 hielten den Schluss zehn von achtzehn Übergängen als weiche Kreisblende und das letzte Bild, in dem es Morgen wird, ohne dass davon Licht auf Bett, Beton und Flugzeuge fällt.
+
+| Muss | was störte | jetzt |
+|---|---|---|
+| 1 · S.38 mit Abspann | kein Licht, Flugzeuge ohne Räder und Schatten, kein Schlusspunkt | genau am Ende der Bahn geht die Sonne auf, das neunte Flugzeug kommt aus ihr, ihr Licht läuft die Bahn herunter und löscht Paar für Paar die Lampen, nur die an deinem Bett bleiben an |
+| 2 · S.11 → S.12 | zwei Häuser halb durchsichtig übereinander | eine Fahrt mit dem Blatt vom Ring hinunter in deinen Garten |
+| 3 · S.15 → S.16 | halbes Wort SUB in der Kreisblende | dein Finger geht am Wandende vorbei ins dunkle Zimmer und drückt den Lampenschalter |
+| 4 · S.05 → S.06 | Kreisblende um den Hörer | die Kamera geht zurück, bis die Praxis ein helles Fenster ist, der Hörer landet in deiner Hand |
+| 5 · S.03 → S.04 | Kopf des Vaters durchsichtig über dem Bus | die Falttür geht zu, der Bus fährt an seinem Fenster vorbei |
+| 6 · S.02 → S.03 | wieder derselbe Kreis | Buntstiftstriche machen den gemalten Bus zum echten |
+| 7 · S.13 | SUPERINTELLIGENCE sah aus wie eine Glühbirne | genau von vorn, über unsere Köpfe herein, breiter als das Bild |
+| 8 · S.10 | WHAT ARE YOU WAITING FOR? stand 0,33 s | 0,8 s, erst dann steigt die Kamera |
+
+Vier Kann-Punkte sind erledigt: Schuhe und kahle Bäume vor dem Nachthimmel (S.21), Fenster in der Hauswand (S.04 → S.05), Buchstaben ohne Überdeckung und gemähte Streifen (S.09). Offen und klein: Du und Kyle von hinten ähnlich (S.07), S.16 nur 0,7 s, weil der Satz so kurz ist, ein Kinderkopf am Rand der Morgenblende (S.32 → S.33).
+**Bleibt so:** S.01 · S.02 · S.04 mit der Schachtel · S.06 · S.09 → S.10 · S.11 · S.12 · S.12 → S.13 · FOR EVERYBODY · S.16 bis S.18 · SOON und WAITLIST · S.21 bis S.31 · S.33 bis S.37 · der Rhythmus der neun Landungen · die 27.
+**Hektischste Stellen jetzt:** 966,9 bis 971,9 (vier neue Dinge in 5 s, der Text verlangt es) · 956,9 bis 957,8 s.
+
+**Stand nach dieser Runde:** alle 20 Muss-Punkte behoben, jede geänderte Stelle Bild für Bild angesehen (Hauptsitzung, 27.12.). `pruefen.mjs` in Ordnung, `pruefen.py` keine Blitze, keine harten Schnitte außerhalb der Clips und der Werbung. Schluss: Bewegung 0,92 (Spitzen 5,55), Stillstand 0,24 %, Helligkeit 81,1. Noch nicht neu benotet.
