@@ -6,6 +6,7 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { AMBER, WHO } from './look.mjs';
 import { screenAt } from './s3_badge.mjs';
+import { sheet as ownPage } from './s3_parts.mjs';
 
 const PAGE = { x: 1160, w: 430, h: 608, low: 640, high: 404 }; // low, high = its middle before and after she lifts it
 const LAMP = { x: 1160, y: 330, r: 116 };
@@ -87,7 +88,7 @@ function page(c, t, { lamp: [lx, ly], flood = 0, ink = 1, mark = 0, w = PAGE.w, 
 
 // ── lunch ──
 /** Two slices of bread with cheese and cucumber, seen from the side, 370 × 210 with the middle in the origin. bites = how often she has bitten into its right end */
-const sandwich = (bites) => art(`sandwich ${bites}`, 370, 210, (c) => {
+export const sandwich = (bites) => art(`sandwich ${bites}`, 370, 210, (c) => {
   c.translate(185, 105);
   const crumb = ['#edcf9b', '#fff3d3', '#a87a58'];
   const leaf = Array.from({ length: 15 }, (_, i) => [-170 + 24.5 * i, (i % 2 ? 22 : 3) + 5 * Math.sin(i * 2.7)]);
@@ -166,8 +167,7 @@ const pageAt = (t, m) => [PAGE.x, mix(PAGE.low, PAGE.high, lifted(t, m)) + 3 * M
  * The whole picture. For the way into it: come 0..1 = how far she and her hands are in it already · above = px of the screen that the room still hangs too high
  * sheet = { x, y, w, h, turn, corner } of the page on the screen, if it is not in its place yet · flood, ink see page()
  */
-function lunch(ctx, t, m, { come = 1, above = 0, sheet = null, flood = 0, ink = 1 } = {}) {
-  const cam = cameraAt(t, m);
+function lunch(ctx, t, m, { come = 1, above = 0, sheet = null, flood = 0, ink = 1, cam = cameraAt(t, m) } = {}) {
   const world = (dx, dy, draw) => scaled(ctx, cam.x + dx, cam.y + dy, cam.s, draw);
   const away = 1 - come;
   world(0, -above, (c) => {
@@ -257,4 +257,34 @@ export const screenToPage = (next) => ({
   },
 });
 
-export const studiesShots = (out) => [{ id: '3.30', draw: sceneLunch, out }];
+/** 3.30 → 3.31: straight into the paper and through the gate of the small factory. Behind it lies the hall */
+export const throughTheGate = {
+  k: 'fn',
+  lead: 0.7,
+  dur: 1.4,
+  fn(ctx, u, before, after, t, s) {
+    const m = when(s);
+    const from = cameraAt(t, m);
+    const [px, py, turn] = pageAt(t, m);
+    // the gate lies in the turned page, so its middle has turned with it
+    const [dx, dy] = [LAMP.x - px, LAMP.y + 92 - GATE.h / 2 - py];
+    const e = s2(u);
+    const straight = turn * (1 - e);
+    const [gx, gy] = [px + dx * Math.cos(straight) - dy * Math.sin(straight), py + dx * Math.sin(straight) + dy * Math.cos(straight)];
+    const cam = zoomTo(from, onto(gx, gy, W / GATE.w), e);
+    lunch(ctx, t, m, { cam, ink: 1 - 0.8 * s2(lin(0.34, 0.72, u)), sheet: { x: cam.x + px * cam.s, y: cam.y + py * cam.s, w: PAGE.w * cam.s, h: PAGE.h * cam.s, turn: straight, corner: 2 } });
+    const size = (GATE.w * cam.s) / W;
+    ctx.save();
+    ctx.globalAlpha *= lin(0, 0.14, u);
+    ctx.translate(cam.x + gx * cam.s, cam.y + gy * cam.s);
+    ctx.rotate(straight);
+    ctx.beginPath();
+    ctx.rect((-W / 2) * size, (-H / 2) * size, W * size, H * size);
+    ctx.clip();
+    ctx.scale(size, size);
+    ctx.drawImage(ownPage(3, after), -W / 2, -H / 2);
+    ctx.restore();
+  },
+};
+
+export const studiesShots = (out = throughTheGate) => [{ id: '3.30', draw: sceneLunch, out }];

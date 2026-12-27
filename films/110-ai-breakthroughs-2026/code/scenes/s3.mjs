@@ -5,11 +5,14 @@ import { forceShots } from '../lib/s3_force.mjs';
 import { handToHouse, houseShots } from '../lib/s3_house.mjs';
 import { knotShots, shellToKnot } from '../lib/s3_knot.mjs';
 import { armToBar, lockShots } from '../lib/s3_lock.mjs';
+import { noodleShots } from '../lib/s3_noodles.mjs';
 import { snowShots } from '../lib/s3_snow.mjs';
+import { paperFlies, stackShots } from '../lib/s3_stack.mjs';
 import { roofToSea, stormShots } from '../lib/s3_storm.mjs';
 import { screenToPage, studiesShots } from '../lib/s3_studies.mjs';
 import { ropeToInk, studyShots } from '../lib/s3_study.mjs';
 import { throneShots } from '../lib/s3_throne.mjs';
+import { tipsOver, windShots } from '../lib/s3_wind.mjs';
 
 export default (T) => [
   ...snowShots(T),
@@ -23,4 +26,7 @@ export default (T) => [
   ...lockShots((next) => wheelsToWindows(next.s)),
   ...badgeShots((next) => screenToPage(next.s)),
   ...studiesShots(),
+  ...noodleShots((next) => paperFlies(next.s)),
+  ...stackShots((next) => tipsOver(next.s)),
+  ...windShots(),
 ];

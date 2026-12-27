@@ -18,6 +18,47 @@ export function sheet(i, draw) {
   return picture;
 }
 
+// ── a camera that may look down, up and aside ──
+const CLOSEST = 0.12; // metres in front of the lens where surfaces are cut off
+/**
+ * at = [x, y, z] of the lens in metres (X right, Y up, Z away from us), yaw = turned to the right, pitch = tilted down, both in radians, f = focal length in px, cx, cy = the middle of the picture
+ * Returns put([X, Y, Z]) → [x, y, px per metre there, depth] · face(ctx, points, colour, ...steps) = a flat surface, cut off in front of the lens · on(ctx, [X, Y, Z], draw) = a figure or a thing that faces us, one unit = one metre
+ */
+export function camera({ at: [ex, ey, ez], yaw = 0, pitch = 0, f = 1500, cx = 960, cy = 540 }) {
+  const [cosY, sinY, cosP, sinP] = [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch)];
+  const seen = ([X, Y, Z]) => {
+    const [dx, dy, dz] = [X - ex, Y - ey, Z - ez];
+    const ahead = dx * sinY + dz * cosY;
+    return [dx * cosY - dz * sinY, dy * cosP + ahead * sinP, ahead * cosP - dy * sinP];
+  };
+  const onScreen = ([across, up, depth]) => {
+    const k = f / Math.max(CLOSEST, depth);
+    return [cx + across * k, cy - up * k, k, depth];
+  };
+  const put = (point) => onScreen(seen(point));
+  /** The part of a surface that lies in front of the lens */
+  const outline = (points) => {
+    const all = points.map(seen);
+    return all.flatMap((a, i) => {
+      const b = all[(i + 1) % all.length];
+      const cut = (a[2] > CLOSEST) !== (b[2] > CLOSEST) ? [a.map((v, k) => mix(v, b[k], (CLOSEST - a[2]) / (b[2] - a[2])))] : [];
+      return a[2] > CLOSEST ? [a, ...cut] : cut;
+    }).map((p) => onScreen(p).slice(0, 2));
+  };
+  const face = (ctx, points, colour, ...steps) => {
+    const shape = outline(points);
+    if (shape.length > 2) form(ctx, shape, colour, ...steps);
+  };
+  const on = (ctx, point, draw) => {
+    const [x, y, k, depth] = put(point);
+    if (depth > CLOSEST * 2) scaled(ctx, x, y, k, draw);
+  };
+  return { put, face, on, outline, yaw, pitch, eye: [ex, ey, ez] };
+}
+/** A soft dark spot that ties a thing to the ground it stands on */
+export const contact = (ctx, x, y, r, colour = '#0a0a1c', a = 0.7, flat = 0.28) => halo(ctx, x, y, r, colour, a, { flat, grain: 0.2, op: 'source-over' });
+export const box = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+
 /** A tiny sheet, only to measure text on */
 export const MEASURE = canvas(8, 8);
 /** Takes drawings that nobody will see */
