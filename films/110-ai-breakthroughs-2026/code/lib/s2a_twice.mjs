@@ -45,7 +45,7 @@ function comparison(c, t, s, { ball = true } = {}) {
 
   // the same time for both
   const run = lin(w.works - 0.1, w.times + 0.25, t);
-  const left = ROWS - 1 * s2(lin(w.works + 0.1, w.times + 0.2, t));
+  const left = ROWS - 0.97 * s2(lin(w.works + 0.1, w.times + 0.2, t));
   const right = ROWS - (ROWS - 1.5) * run ** 1.15;
   [left, right].forEach((rows, i) => {
     const { x, y, h } = PAIR[i];
@@ -168,7 +168,7 @@ const cycles = (s) => {
   const turn = (a, ...steps) => Object.fromEntries(['a', 'whole', 'up', 'drunk', 'down', 'gone'].map((name, i) => [name, i ? a + steps[i - 1] : a]));
   const never = 1e9;
   return [
-    turn(one - 1.66, 0.46, 0.48, 1.04, 1.24, 1.48), turn(one - 0.18, 0.28, 0.29, 0.6, 0.74, 0.9), turn(again - 0.24, 0.2, 0.21, 0.46, 0.58, 0.72),
+    turn(one - 1.66, 0.46, 0.48, 1.04, 1.24, 1.48), turn(one - 0.18, 0.24, 0.25, 0.52, 0.64, 0.77), turn(again - 0.24, 0.2, 0.21, 0.46, 0.58, 0.72),
     { a: Math.max(last - 0.34, again + 0.49), whole: last + 0.04, up: never, drunk: never, down: never, gone: never },
   ];
 };
@@ -185,7 +185,7 @@ export function onceAgain(ctx, t, s, { pour = 1, lastBottle = true } = {}) {
   form(ctx, box(-60, -60, W + 120, TABLE + 60), rgba('#12284e', Math.round((Math.cos(2 * Math.PI * day) * 0.5 + 0.5) * 24) / 50));
 
   const rows = before ? 0 : ROWS * lin(one.a, one.whole, t) * (1 - lin(one.down, one.gone, t));
-  const lifted = before ? 0 : s2(lin(one.up, one.up + (one.drunk - one.up) * 0.5, t)) * (1 - s2(lin(one.drunk, one.down, t)));
+  const lifted = before ? 0 : s2(lin(one.up, one.up + (one.drunk - one.up) * 0.6, t)) * (1 - s2(lin(one.drunk, one.down, t)));
   const reach = before ? 0 : s2(lin(one.whole - 0.16, one.up, t)) * (1 - s2(lin(one.down, one.down + 0.18, t)));
   const water = before ? 0.8 : mix(0.8, 0.04, lin(mix(one.up, one.drunk, 0.4), one.drunk, t));
   // your hair, a little greyer after every one

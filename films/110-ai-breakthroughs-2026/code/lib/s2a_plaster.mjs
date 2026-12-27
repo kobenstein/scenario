@@ -215,12 +215,14 @@ export function roundTheArm(ctx, u, { t, s }, next) {
   if (word > 0.02) { ctx.save(); ctx.transform(1, 0, 0, word, 0, 0); unitWord(ctx, 0, 1); ctx.restore(); }
   ctx.restore();
   holding(ctx, t, s, lin(0, 0.5, u) ** 1.6);
-  const lies = s2(lin(0.8, 1, u)); // the last bit of the way it takes on the light of the arm
+  const lies = s2(lin(0.7, 0.95, u)); // the last bit of the way it takes on the light of the arm
   if (lies <= 0) return;
+  // the plaster goes along with the strip: same place, same turn, same length, so there is only ever one
   ctx.save();
   ctx.globalAlpha *= lies;
-  ctx.translate(PLASTER.x, foot);
-  ctx.transform(k, 0, 0, k, 0, 0);
+  ctx.translate(mix(BAND.x, PLASTER.x, share), mix(BAND.y + 4 * osc(t), foot, share));
+  ctx.rotate(mix(BAND.tilt, -Math.PI / 2, s2(u)) + Math.PI / 2);
+  ctx.transform(k ** share, 0, 0, long / LONG, 0, 0);
   disc(ctx, 0, 0, PLASTER.r, { u: roundness(t, when(next)), shown: 0 });
   ctx.restore();
 }

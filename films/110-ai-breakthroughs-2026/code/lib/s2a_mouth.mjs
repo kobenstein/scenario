@@ -267,7 +267,7 @@ export function tasting(ctx, t, s, { wide = 0, view = outside, gap = 0, stage = 
     if (chewed < 1 && comes > 0) {
       const h = mix(60, 470, comes);
       const [x, y] = [mix(1000, 960, comes) - 40 * s2(lin(starts + 0.3, chews[0], t)), mix(430, foot, comes ** 1.5) - 26 * Math.sin(Math.PI * comes)];
-      contact(c, x, y + 8, h * 1.15, '#2a1038', 0.6 * comes, 0.12);
+      contact(c, x, y + 8, h * 1.15, '#2a1038', 0.6 * comes * (1 - s2(lin(0.5, 0.95, chewed))), 0.12);
       const bounce = 1 + 0.05 * ring(t - number - 0.42, 3, 5);
       const down = chews.reduce((flat, at, i) => flat - [0.42, 0.3, 0.2][i] * s2(lin(at - 0.12, at + 0.02, t)), 1);
       const melt = s2(lin(0.66, 0.97, chewed)); // what is left of the strip disappears in the lump

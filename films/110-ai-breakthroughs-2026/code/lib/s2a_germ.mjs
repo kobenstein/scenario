@@ -183,7 +183,7 @@ export function sandHill(ctx, t, s, { grain = true, heap = true } = {}) {
       form(ctx, limb(points, points.map((_, n) => wide * a * (0.7 + 0.22 * n))), SAND[0], (c) => { for (let n = -1; n < 3; n++) c.drawImage(grains(), 0, ((t * 1100) % 700) - 760 + n * 700); }, sh(points.at(-1)[0] - wide * 1.4, 0, points.at(-1)[0] + wide * 0.2, 0, SAND[1], 0.6), sh(points.at(-1)[0] + wide * 1.5, 0, points.at(-1)[0] + wide * 0.3, 0, SAND[2], 0.5));
     };
     // first out of the truck, and then from above, load after load
-    if (top[1] > TIP[1] - 40) flow([TIP, [860, 700], [904, 752], [926, Math.max(800, top[1] + 30)]], 40, Math.min(1, 9 * (pours + 0.03)));
+    flow([TIP, [860, 700], [904, 752], [926, Math.max(800, top[1] + 30)]], 40, Math.min(1, 9 * (pours + 0.03)) * s2(lin(TIP[1] - 60, TIP[1] + 20, top[1])));
     const more = lin(0.1, 0.2, pours) * (1 - lin(0.93, 1, pours));
     if (more > 0) flow([[966, -160], [962, mix(-150, 0.4 * top[1], lin(0.1, 0.17, pours))], [958, mix(-140, top[1] + 40, lin(0.1, 0.2, pours))]], 44, more);
     const random = prng(157);

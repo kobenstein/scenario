@@ -46,9 +46,10 @@ export function smooth(ctx, x, y, h, { turned = 0, label = '18', water = 0.52, b
     const [top, tall] = [y - 0.57 * h, 0.24 * h];
     form(ctx, box(x - w, top, 2 * w, tall), '#e9e0c2', (c) => {
       const px = x + turned * 2.4 * w;
-      type(c, label, px, top + tall * 0.76, { size: tall * 0.82, align: 'center', color: '#173f42' });
       for (const v of [0.075, 0.9]) c.drawImage(stripe(), x - w, top + tall * v, 2 * w, tall * 0.045);
       for (let i = 0; i < 9; i++) form(c, box(x + ((((i / 9 + turned * 0.55) % 1) + 1) % 1) * 4 * w - 2 * w + 1.35 * w, top + tall * (0.24 + 0.055 * i), w * (0.5 + 0.2 * (i % 3)), tall * 0.022), '#6fa394');
+      form(c, box(px - w * 0.66, top + tall * 0.14, w * 1.32, tall * 0.72), '#e9e0c2'); // the number has a field of its own, no small print runs through it
+      type(c, label, px, top + tall * 0.76, { size: tall * 0.82, align: 'center', color: '#173f42' });
     }, sh(x - w * 1.02, 0, x - w * 0.55, 0, '#8b7a70', 0.75), sh(x + w * 1.02, 0, x + w * 0.2, 0, '#5c4f5c', 0.85), sh(x - w * 0.55, 0, x - w * 0.1, 0, '#ffffff', 0.4));
   }
   form(ctx, limb([[x - w * 0.74, y - 0.05 * h], [x - w * 0.78, y - 0.4 * h], [x - w * 0.74, y - 0.66 * h], [x - w * 0.5, y - 0.78 * h], [x - w * 0.27, y - 0.86 * h]], [0.004, 0.011, 0.012, 0.008, 0.004].map((v) => v * h)), '#ffffff');
@@ -290,7 +291,7 @@ export function unravels(ctx, t, s, { bottle = true, ball = true } = {}) {
   const gone = s2(lin(w.eighteen + 0.25, w.eighteen + 0.8, t));
   if (gone < 1) {
     const path = [[s.a - 0.6, 260, 800], [s.a + 0.35, 520, 846], [s.a + 0.62, 600, 800], [w.plastic - 0.05, 760, 852], [w.bottle - 0.24, 900, 790], [w.bottle, 1062, 716], [w.bottle + 0.24, 1010, 726], [w.reach - 0.1, 1010, 720], [w.reach + 0.22, 1180, 640]];
-    const x = kf(t, path.map(([a, b], i) => (i ? [a, b, s2] : [a, b]))) - 900 * gone;
+    const x = kf(t, path.map(([a, b], i) => (i ? [a, b, s2] : [a, b]))) - 1700 * gone;
     const y = kf(t, path.map(([a, , b], i) => (i ? [a, b, s2] : [a, b]))) + 200 * gone;
     const grips = s2(lin(w.reach - 0.08, w.reach + 0.24, t));
     const tap = 0.5 + 0.5 * Math.sin(t * 9);
