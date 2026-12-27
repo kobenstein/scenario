@@ -226,11 +226,13 @@ const LANE = { from: [2.45, 4.7], turn: 0.5, step: 4.5, half: 2.9 };
 const onLane = (along, side = 0) => [LANE.from[0] + along * Math.sin(LANE.turn) + side * Math.cos(LANE.turn), 0, LANE.from[1] + along * Math.cos(LANE.turn) - side * Math.sin(LANE.turn)];
 const HER = { x: -1.62, h: 1.7 };
 const SCREEN = [HER.x + 0.63, 1.02, 0.34];
-/** What she writes: it stands in the sky, then each of its twenty signs (the comma too) falls down and is a lamp. The last sign of a line falls first, so none has to pass another. The far lamps first, the ones next to her at the end */
+/** What she writes: it stands in the sky, then each of its twenty signs (the comma too) falls down and is a lamp. The far lamps first, the ones next to her at the end */
 const LINES = [{ text: 'ONE PERSON,', y: 178 }, { text: 'ONE EVENING', y: 318 }];
 const SIZE = 148;
 const SIGNS = 10; // in each line
 const lampOf = (i) => onLane(LANE.step * (SIGNS - 1 - Math.floor(i / 2)), (i % 2 ? 1 : -1) * LANE.half);
+/** Which lamp the sign n of a line becomes, so that none has to pass another. Upper line: the last sign goes first, they all have the same way to the far end. Lower line: its left half is the left row, its right half the right one, and in each half the last one goes first */
+const lampOfSign = (n, row) => (row ? SIGNS + 2 * (4 - (n % 5)) + (n < 5 ? 0 : 1) : SIGNS - 1 - n);
 const comes = (row, p) => (row ? p.evening : p.person);
 const falls = (i, p) => (i < SIGNS ? p.sat + 0.36 + 0.05 * i : p.wrote + 0.04 + 0.03 * (i - SIGNS));
 const FALL = 0.52;
@@ -271,7 +273,7 @@ function letters(c, see, t, p) {
       n++;
       const up = lin(comes(row, p) - 0.3 + 0.026 * index, comes(row, p) + 0.1 + 0.026 * index, t);
       if (up <= 0) return null;
-      const i = SIGNS - 1 - n + SIGNS * row;
+      const i = lampOfSign(n, row);
       const down = lin(falls(i, p), falls(i, p) + FALL, t);
       if (down >= 1) return null;
       if (down <= 0) {
@@ -279,8 +281,10 @@ function letters(c, see, t, p) {
         return { x: mix(from[0], x, e), y: mix(from[1], y, e) - 50 * Math.sin(Math.PI * e), size: mix(0.12, 1, e), turn: 0.35 * (1 - e), a: Math.min(1, 5 * up) };
       }
       const [gx, gy, k] = see(lampOf(i));
-      const e = down ** 2.1;
-      const at = { x: mix(x, gx, s2(down) * 0.6 + 0.4 * down), y: mix(y, gy - 0.12 * k, e) - 26 * Math.sin(Math.PI * down), size: mix(1, (0.3 * k) / SIZE, s2(down)) };
+      const share = row // the upper line flies away over the lower one and falls late, the lower one falls first and then goes aside, under the signs that still stand
+        ? { x: s2(lin(0.3, 1, down)), y: s2(lin(0, 0.9, down)), size: s2(lin(0, 0.7, down)) }
+        : { x: s2(down) * 0.6 + 0.4 * down, y: down ** 3.2, size: s2(down) };
+      const at = { x: mix(x, gx, share.x), y: mix(y, gy - 0.12 * k, share.y) - (row ? 0 : 26 * Math.sin(Math.PI * down)), size: mix(1, (0.3 * k) / SIZE, share.size) };
       halo(c, at.x, at.y - 40 * at.size, (110 + 60 * down) * at.size + 10, '#ffb64e', 0.75 * s2(lin(0, 0.5, down)) * (1 - s2(lin(0.82, 1, down))), { grain: 0.2 }); // the lamp it becomes takes its light over
       return { ...at, turn: 0.5 * down * (n % 2 ? 1 : -1), a: Math.min(1, 6 * (1 - down)) };
     });
