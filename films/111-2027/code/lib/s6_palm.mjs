@@ -60,12 +60,16 @@ function waiting(ctx, t, p) {
     farPlane(ctx, x + 60 * sinks, y + 60 * sinks, 6.2 + 1.5 * Math.sin(turn) + 1.6 * gold, gold);
   });
 }
-/** At "Kyle's" it flies up into YES. His helmet sits on the end of its handle like a cap */
-function great(ctx, t, p, see) {
+/** At "Kyle's" it flies up into YES. His helmet sits on the end of its handle like a cap. behind, aside as in palm() */
+function great(ctx, t, p, see, { behind, aside }) {
   const v = t - meets(p);
   const lit = s2(lin(-0.02, 0.1, v));
   ground(ctx, see, lit);
   waiting(ctx, t, p);
+  behind?.(ctx);
+  if (aside > W - 760) return; // it is still beside the picture
+  ctx.save();
+  ctx.translate(aside, 0);
   const mine = inside(see, GREAT.at, GREAT.size);
   const angle = blade(t, p);
   lever(ctx, mine, STANDS, { angle, yes: lit, date: 1, dateText: ['FOR', 'KJ'], t });
@@ -79,6 +83,7 @@ function great(ctx, t, p, see) {
     halo(ctx, sx, sy, 2.2 * sk, '#fff0c0', 0.95 * Math.exp(-4 * v) * lin(0, 0.05, v), { grain: 0.2 });
     sparks(ctx, sx, sy, v, sk / 330, { seed: 606, count: 100 });
   }
+  ctx.restore();
 }
 
 // ── what lies in your hand ──
@@ -145,16 +150,19 @@ function breaks(ctx, hx, hy, u) {
     halo(ctx, x, y, 170, '#ffd27a', 0.85 * Math.sin(Math.PI * share), { grain: 0.3 });
   });
 }
-/** S.06. lying = false: without the receiver, for the way in, where it is drawn on top of both worlds */
-export function palm(ctx, t, s, { lying = true } = {}) {
+/**
+ * S.06. For the way in: lying = false: without the receiver, there it is drawn on top of everything · behind(ctx) draws something that stands far behind the great lever
+ * aside = px the lever is still away on the right · reach = px your hand is still away, [x, y]
+ */
+export function palm(ctx, t, s, { lying = true, behind = null, aside = 0, reach = [0, 0] } = {}) {
   const p = palmPlan(s);
   const { rise, hx, hy: calm } = handPlace(t, p);
   const v = t - meets(p);
   const hy = calm + 9 * blow(t, p) * Math.sin(36 * Math.max(0, v)); // the ground shakes when the great one hits
   const see = lookUp(rise);
-  great(ctx, t, p, see);
+  great(ctx, t, p, see, { behind, aside });
   const light = flips(p).map((from) => s2(lin(from, from + 0.12, t)));
-  ctx.drawImage(openHand(), hx - 640, hy - 460);
+  ctx.drawImage(openHand(), hx - 640 + reach[0], hy - 460 + reach[1]);
   const all = light.reduce((sum, value) => sum + value, 0) / 3;
   if (all > 0) halo(ctx, hx + 30, hy - 90, 520, '#ffbe58', 0.35 * all, { flat: 0.5 });
   const breaksAt = p.start + 0.41; // not before the way in is over, because until then the whole receiver is drawn on top

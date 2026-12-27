@@ -10,7 +10,7 @@ import { doorAt } from './s6_bus.mjs';
 import { cab, fieldHorizon, fieldLamps, grassLamp, strutNow } from './s6_cab.mjs';
 import { callHorizon, callLens, callPicture, callRings, callSheet, onCallRing } from './s6_call.mjs';
 import { everybody, everybodyPlan, finger } from './s6_everybody.mjs';
-import { eveningAt, father, receiverAt } from './s6_father.mjs';
+import { eveningAt, practiceFarAway, receiverAt } from './s6_father.mjs';
 import { drawingInKitchen } from './s6_kitchen.mjs';
 import { lampLight } from './s6_landing.mjs';
 import { cityAtMidnight, comets, confetti, FAR_AWAY, housesAtMidnight, midnightCamera, midnightPlan, quay, seaAtMidnight, SHORE, skyAtMidnight } from './s6_midnight.mjs';
@@ -70,7 +70,7 @@ export function doorIsWindow(ctx, u, before, after, t, s) {
   ctx.restore();
 }
 
-/** S.05 → S.06 · The receiver leaves her telephone and comes to you. Round it your world opens, and it lies in your hand */
+/** S.05 → S.06 · The receiver leaves her telephone and comes with us: we go away from the house until its one lit window stands far off under the evening sky. The great lever comes in before it, and the receiver lies in your hand */
 export function receiverToHand(ctx, u, before, after, t, s) {
   if (u === 0) return before(ctx);
   if (u >= 1) return after(ctx);
@@ -81,13 +81,8 @@ export function receiverToHand(ctx, u, before, after, t, s) {
   const lies = LYING.at(t, next);
   const [x, y] = [mix(from[0], lies[0], share), mix(from[1], lies[1], share) - 150 * Math.sin(Math.PI * share)];
   const lifted = u > 0.1; // before that the one on top comes in softly, because it lies outside the light of her lamp
-  father(ctx, t, s, { lifted });
-  const open = lin(0.26, 1, u);
-  if (open > 0) {
-    const r = 130 * s2(lin(0, 0.24, open)) + 1700 * open ** 2.1;
-    lightOver(ctx, 'your hand under the receiver', (c) => palm(c, t, next, { lying: false }), ringOfLight(x, y + 30 * size, 0, r, 40 + 0.2 * r));
-    halo(ctx, x, y + 30 * size, r + 90, '#ffd9a0', 0.55 * Math.sin(Math.PI * Math.min(1, 1.2 * open)), { grain: 0.4 });
-  }
+  const [lever, hand] = [1 - smooth(0.3, 0.98, u), 1 - smooth(0.26, 0.92, u)];
+  palm(ctx, t, next, { lying: false, aside: 1160 * lever, reach: [-820 * hand, 420 * hand], behind: (c) => practiceFarAway(c, t, s, s2(lin(0.1, 0.97, u)), lifted) });
   ctx.save();
   ctx.globalAlpha *= lifted ? 1 : lin(0, 0.1, u);
   scaled(ctx, x, y, size, receiverAlone, 0.34 * Math.sin(Math.PI * share));

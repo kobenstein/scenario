@@ -1,12 +1,12 @@
 // S.04 and S.05 · Your father in his armchair, a small box on his knee. He lifts the lid, and what comes out is light: SOMETHING NEW. Then through his window over to the practice.
 // There his doctor sits next to the telephone, her chin in her hand, exactly as people have waited in all ages. This time she waits for him.
-import { art, circlePts, clamp, dress, form, glide, halo, H, limb, lin, mix, orb, P, personS, prng, rgba, s2, scaled, sh, W, withUnit } from '../../../../bausatz/index.mjs';
+import { art, circlePts, clamp, dress, form, glide, halo, H, limb, lin, mix, orb, P, personS, prng, rgba, s2, scaled, sh, trace, W, withUnit } from '../../../../bausatz/index.mjs';
 import { POSE } from '../../../../bausatz/hands.mjs';
 import { smooth, through, zoomBetween } from './passage.mjs';
 import { onBody } from './s1_teile.mjs';
 import { fullArm } from './s3_teile.mjs';
 import { telephone } from './s4_ages.mjs';
-import { inSteps, typeOn, underneath } from './s6_teile.mjs';
+import { between, inSteps, through2, typeOn, under, underneath } from './s6_teile.mjs';
 import { waiting } from './waiting.mjs';
 
 export function fatherPlan(s) {
@@ -349,10 +349,42 @@ export function father(ctx, t, s, { lifted = false } = {}) {
     if (seen.r <= 132) practiceWindow(q, t, s, p);
   }));
 }
-/** Where the telephone stands in the picture at the end of S.05: [x, y, size] of its receiver */
-export function receiverAt(t, s) {
+/** How the practice lies in the picture at the end of S.05, as a transform of its own measure */
+function practiceAt(t, s) {
   const p = fatherPlan(s);
   const calm = glide(t, [[p.doctor - 0.4, 0], [p.end + 1, 1]]);
   const size = 1 / mix(1, 0.93, calm);
-  return [960 + (PHONE.x - PRACTICE.middle[0] - 26 * calm) * size, 540 + (PHONE.y - 106 * PHONE.size - 540 + 10 * calm) * size, PHONE.size * size];
+  return [size, 0, 0, size, 960 - (PRACTICE.middle[0] + 26 * calm) * size, 540 - (540 - 10 * calm) * size];
+}
+/** Where the telephone stands in the picture at the end of S.05: [x, y, size] of its receiver */
+export function receiverAt(t, s) {
+  const m = practiceAt(t, s);
+  return [...through2(m, [PHONE.x, PHONE.y - 106 * PHONE.size]), PHONE.size * m[0]];
+}
+/** The house of the practice, in its own measure: a flat roof with a low wall round it, its foot on the ground */
+const HOUSE = { x0: -744, x1: 2616, top: -1197, roof: -1485, foot: 2683 };
+/** … and how it stands far away under the evening sky of S.06, exactly behind the board of the great lever */
+const FAR_AWAY = [0.146, 0, 0, 0.146, 1360, 507];
+/** For the way out: we go away from the practice, far 0..1. Nobody has lit another window in this house. lifted as in father() */
+export function practiceFarAway(ctx, t, s, far, lifted) {
+  const p = { ...fatherPlan(s), lifted };
+  const { x0, x1, top, roof, foot } = HOUSE;
+  under(ctx, between(practiceAt(t, s), FAR_AWAY, far, [0, 0]), (c) => {
+    c.save();
+    c.beginPath();
+    trace(c, [[x0, foot, 1], [x0, top, 1], [x0 + 288, top, 1], [x0 + 288, roof, 1], [x1 - 288, roof, 1], [x1 - 288, top, 1], [x1, top, 1], [x1, foot, 1]]);
+    c.clip();
+    practiceWall(c, 1);
+    form(c, (q) => { q.rect(x0, top - 26, x1 - x0, 52); q.rect(x0, 1130, x1 - x0, 34); }, '#372d78', sh(x1, 0, x0, 0, '#8a5a86', 0.6));
+    for (const [x, y] of [[-120, -650], [960, -650], [1824, -650], [-120, 1720], [1824, 1720]]) {
+      form(c, (q) => q.roundRect(x - 214, y - 288, 428, 576, 14), '#3d3283');
+      form(c, (q) => q.rect(x - 180, y - 254, 360, 508), '#151147', sh(x + 180, y - 254, x - 120, y + 254, '#4a3f94', 0.6));
+      form(c, (q) => { q.rect(x - 9, y - 254, 18, 508); q.rect(x - 180, y - 60, 360, 18); }, '#3d3283');
+    }
+    form(c, (q) => q.roundRect(700, 1500, 520, 1200, 20), '#3d3283');
+    form(c, (q) => q.rect(744, 1548, 432, 1140), '#1a1450', sh(1190, 0, 800, 0, '#4a3f94', 0.5));
+    c.restore();
+    practiceWindow(c, t, s, p);
+    if (far > 0.2) halo(c, 960, 500, 1900, '#ffc06a', 0.5 * s2(lin(0.2, 0.8, far)), { grain: 0.4 }); // from far away its light hangs in the air
+  });
 }
