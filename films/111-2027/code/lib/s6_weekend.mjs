@@ -284,10 +284,12 @@ function onTheWall(ctx, t, cam, p) {
   line('DECEMBER 2026', -800, 172, p.name + 0.34, { size: 92, font: 'sans', weight: 600, sp: 0.13, align: 'left', color: '#f2cf9c' }, 0.02, p.spent - 0.36);
   if (t > p.machine) {
     const [left, right] = [-90, 3290];
-    line('6', left, -170, p.six, { size: 860, color: P.c0 }, 0);
-    line('YEARS', left, 70, p.six + 0.2, { size: 216, color: P.c0, sp: 0.03 });
-    line('1', right, -170, p.one, { size: 860, color: '#ffe9b4' }, 0);
-    line('WEEKEND', right, 70, p.one + 0.14, { size: 216, color: '#ffe9b4', sp: 0.03 }, 0.028);
+    const leaves = p.inside + 0.16; // both go when the camera leaves for the popsicle. Otherwise a slice of them would come back into the corner when it falls after the drop
+    const rise = t > leaves ? 0 : 0.26; // they come from below, but they go where they stand: the number must not sink into its word
+    line('6', left, -170, p.six, { size: 860, color: P.c0, rise }, 0, leaves);
+    line('YEARS', left, 70, p.six + 0.2, { size: 216, color: P.c0, sp: 0.03, rise }, 0.035, leaves);
+    line('1', right, -170, p.one, { size: 860, color: '#ffe9b4', rise }, 0, leaves);
+    line('WEEKEND', right, 70, p.one + 0.14, { size: 216, color: '#ffe9b4', sp: 0.03, rise }, 0.028, leaves);
   }
 }
 
