@@ -40,22 +40,25 @@ CHAPTERS = [
 
 HOOK = (
     "AI in 2027 is going to feel like ten times this year, says Jack Clark, one of the people behind these machines. "
-    "So the machines get ten years, and you get one. Where do the other nine go? They're circling, like your flight "
-    "home at night, until somebody clears them to land. This film takes the AI predictions for 2027 and asks who's "
-    "sitting in that tower."
+    "So the machines get ten years, and you get one. Where do the other nine go?"
 )
+
+# The predictions as a plain list, so viewers can see at a glance what 2027 may bring (Lino, 27.12.2026).
+PREDICTIONS = """AI PREDICTIONS FOR 2027
+• April: a discovery made with AI that later wins a Nobel Prize (Jack Clark's hunch)
+• By June 28: the FDA aims to decide on a personal skin cancer vaccine
+• By July: AI finishes a five-week programming job, on a good day, if the pace holds
+• By November: companies run by AI take in tens of millions (Clark)
+• During 2027: a furnace near Boston should light a small star for ten seconds"""
 
 IN_THIS_FILM = (
-    "In this film: a cancer vaccine made for one person at a time, a small star in a furnace near Boston, a store in "
-    "San Francisco with an AI as the boss, and an office in Tokyo where the machines complain about the humans. "
-    "And a mom and dad who had to give the hardest yes of all."
+    "Also in this film: a store with an AI as the boss, an office in Tokyo whose machines complain "
+    "about humans, and parents with the hardest yes of all."
 )
 
-MADE = ("Every animation in this film was built from scratch for it, in code: no stock footage, no AI-generated images "
-        "or video. Clips marked ORIGINAL FOOTAGE or AUDIO are real recordings, credited below. The narration uses a synthetic "
+MADE = ("Every animation in this film was built from scratch, in code. "
+        "Clips marked ORIGINAL FOOTAGE or AUDIO are real recordings, credited below. The narration uses a synthetic "
         "voice. " + ERROR_LINE)
-
-QUESTION = "What's circling over your house, waiting for a yes?"
 
 SOURCES = """SOURCES (2026 unless noted)
 
@@ -152,8 +155,8 @@ def main():
     tp = timing_path()
     t = json.load(open(tp))
     chapters = chapter_lines(t)
-    paras = [HOOK, SPONSOR, COURSE, *SPONSOR_LINES, IN_THIS_FILM, MADE,
-             "CHAPTERS\n" + "\n".join(chapters), QUESTION, SOURCES, DISCLOSURE]
+    paras = [HOOK, SPONSOR, COURSE, *SPONSOR_LINES, PREDICTIONS, IN_THIS_FILM, MADE,
+             "CHAPTERS\n" + "\n".join(chapters), SOURCES, DISCLOSURE]
     desc = "\n\n".join(paras) + "\n"
 
     problems = []
