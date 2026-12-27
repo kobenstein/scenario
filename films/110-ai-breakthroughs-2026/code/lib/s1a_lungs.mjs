@@ -228,6 +228,8 @@ const wall = () => memo('1a bark wall', () => plate(W + 120, H + 120, (x, y) => 
   return clamp(0.36 + 0.95 * slope + 0.16 * (deep - 0.9) + 0.2 * Math.exp(-Math.hypot(x - 300, y - 60) / 900) - 0.16 * (x / W) * (y / H));
 }, [[0, '#14161f'], [0.25, '#343a4a'], [0.5, '#5f6570'], [0.74, '#a48a62'], [1, '#f3d79c']], { grain: 0.3, step: 3, seed: 6 }));
 const CRACK = [[1096, 330], [1084, 392], [1112, 446], [1094, 506], [1122, 566], [1104, 628], [1130, 690], [1116, 748]];
+/** The crack from the upper to the lower edge of the picture, for the way out */
+export const crackLine = () => [[1090, -80], [1102, 180], ...CRACK, [1096, 900], [1112, H + 80]];
 const GLOVE = { skin: ['#5fa7a4', '#dff7e6', '#1f4f5c'], coat: ['#dfe6e0', '#ffffff', '#7c8f94'] };
 const capsuleHand = () => art('1a capsule hand', 1100, 1000, (c) => {
   c.save(); // the capsule sticks out between thumb and finger, towards the crack
@@ -293,7 +295,7 @@ export function barkWall(ctx, t, when) {
   const come = q4(lin(when.drug - 0.15, when.there + 0.05, t));
   if (come > 0) {
     const [hx, hy] = [mix(2050, 962, come) + osc(t, 3), mix(480, -62, come) + osc(t, 3, 2)];
-    form(ctx, (c) => c.ellipse(hx + 560, hy + 660, 420, 120, 0.7, 0, 6.29), rgba('#0c0f18', 0.35 * come));
+    form(ctx, (c) => c.ellipse(hx + 560, hy + 800, 330, 70, 0.5, 0, 6.29), rgba('#0c0f18', 0.4 * come));
     ctx.drawImage(capsuleHand(), hx, hy, 1100, 1000);
   }
   // three stations click in along the upper edge

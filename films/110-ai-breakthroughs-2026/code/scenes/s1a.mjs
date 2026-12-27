@@ -8,6 +8,11 @@ import { barkWall, pageToTree, toTheWall, treeThenStairs } from '../lib/s1a_lung
 import { breakfast, parrotsToPapers } from '../lib/s1a_papers.mjs';
 import { parrots,surfaceToCable } from '../lib/s1a_parrots.mjs';
 import { familyPhoto, openingsToHalves } from '../lib/s1a_photo.mjs';
+import { hallToStone, playing, scratching } from '../lib/s1a_board.mjs';
+import { filmToField, manyLines } from '../lib/s1a_field.mjs';
+import { folderToHall, museum } from '../lib/s1a_museum.mjs';
+import { plateToSign, pumpNight } from '../lib/s1a_pump.mjs';
+import { crackToGleam, driveway } from '../lib/s1a_street.mjs';
 import { closedLips, closesIn, openAt, openLips, outOfTheSeam } from '../lib/s1a_quake.mjs';
 import { way } from '../lib/s1a_parts.mjs';
 import { fiveRecords, goldenFoot, rollsUp } from '../lib/s1a_records.mjs';
@@ -29,6 +34,12 @@ const copying = (s) => ({ start: s.a, first: s.w('programs') - 0.42, step: 0.285
 const reading = (s) => ({ start: s.a, news: s.w('news') });
 const scarred = (s) => ({ start: s.a, slowly: s.w('slowly'), scars: s.w('scars'), flight: s.w('flight'), much: s.w('too much') });
 const knocking = (s) => ({ found: s.w('found'), weak: s.w('weak'), spot: s.w('spot'), drug: s.w('drug'), aimed: s.w('aimed'), there: s.w('that spot'), phases: [s.w('now in') - 0.02, s.w('its final'), s.w('final') + 0.1], testing: s.w('trials') });
+const polished = (s) => ({ start: s.a, price: s.w('fifty'), now: s.r('1.21') + 0.05, sixty: s.w('sixty'), down: s.r('1.22') - 0.42, number: s.w('twenty-seven') });
+const emptied = (s) => ({ start: s.a, one: s.w('good') - 0.2, good: s.w('good'), answer: s.w('answer'), falls: s.w('become') - 0.1, cheaper: s.w('cheaper'), less: s.w('less than') });
+const looked = (s) => ({ start: s.a, second: s.w('second'), almost: s.w('almost'), everything: s.w('everything') });
+const hung = (s) => ({ start: s.a });
+const cut = (s) => ({ start: s.a, scratch: s.a + 0.34, ready: s.w('roman') - 0.08, roman: s.w('roman'), times: s.w('times'), heads: [0, 1, 2, 3].map((i) => s.w('roman') + 0.2 + 0.43 * i) });
+const played2 = (s, start) => ({ start, played: s.w('played'), changing: s.w('changing'), until: s.w('until'), fit: s.w('fit'), spots: s.w('spots'), worn: s.w('worn') });
 
 export default (T) => [
   {
@@ -113,6 +124,33 @@ export default (T) => [
   {
     id: '1.19',
     draw: (ctx, t, s) => barkWall(ctx, t, knocking(s)),
+    out: (next) => way(0.2, 1.15, (ctx, u, how) => crackToGleam(ctx, u, how, polished(next.s))),
+  },
+  {
+    id: '1.20', // to 1.22
+    draw: (ctx, t, s) => driveway(ctx, t, polished(s)),
+    out: (next) => way(0.2, 1.1, (ctx, u, how) => plateToSign(ctx, u, how, polished(how.s), emptied(next.s))),
+  },
+  {
+    id: '1.23',
+    draw: (ctx, t, s) => pumpNight(ctx, t, emptied(s)),
+    out: () => way(0.35, 1.2, filmToField),
+  },
+  {
+    id: '1.24',
+    draw: (ctx, t, s) => manyLines(ctx, t, looked(s)),
+    out: (next) => way(0.35, 1.2, (ctx, u, how) => folderToHall(ctx, u, how, looked(how.s), (c, stones) => manyLines(c, how.t, looked(how.s), { stones, without: true }), hung(next.s))),
+  },
+  {
+    id: '1.25',
+    draw: (ctx, t, s) => museum(ctx, t, hung(s)),
+    out: () => way(0.35, 1.05, (ctx, u, how) => hallToStone(ctx, u, how, hung(how.s))),
+  },
+  { id: '1.26', draw: (ctx, t, s) => scratching(ctx, t, cut(s)) }, // the ad break follows, so nothing leads out of it
+  {
+    id: '1.27',
+    pre: T.G('So two', 0, T.MR(1)) - T.MR(1),
+    draw: (ctx, t, s) => playing(ctx, t, played2(s, T.MR(1))),
   },
 ];
 /** The seconds of the road for the picture after it */
