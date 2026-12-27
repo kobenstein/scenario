@@ -21,10 +21,18 @@ const cannotSee = (s) => {
   return [['YOU', cannot - 0.2], ['CAN’T', cannot], ['SEE', see], ['THIS', it], ['ONE', it + 0.07], ['YET', yet]].map(([w, t]) => ({ w, t, e: t + 0.3 }));
 };
 
-/** H.02: the slice slides out on "yours" and stands on "just the same" */
+/** H.01: we walk towards the star from the first picture on. The lights are counted on "thirty", and then the glints find nothing in the middle */
+const WALK = 7.2; // seconds
+const starry = (t, s) => {
+  const count = s.w('thirty') - 0.1;
+  return { list: cannotSee(s), push: t / WALK, count, miss: count + 2.15 };
+};
+
+/** H.02: the slice slides out on "yours" and stands before "just the same", so that YOURS can be read */
 const two = (t, s) => {
   const [yours, same] = [s.w('yours'), s.w('just the same')];
-  return { pull: q4(lin(yours - 0.5, same, t)), out: xo(lin(yours - 0.1, yours + 0.34, t)), rise: lin(yours + 0.36, same + 0.08, t), land: t - same - 0.08, said: t - same - 0.12 };
+  const lands = same - 0.12;
+  return { pull: q4(lin(yours - 0.5, same - 0.08, t)), out: xo(lin(yours - 0.1, yours + 0.3, t)), rise: lin(yours + 0.28, lands, t), land: t - lands, said: t - lands + 0.12 };
 };
 
 /** H.03: paper rustles on "crinkly paper", the lines hold still on "normal" */
@@ -49,8 +57,8 @@ const filing = (s) => ({
 /** H.07: he leans in on "straight at it", you do the same on "just like you". The next shot takes over the same picture PRE seconds before its first word */
 const PRE = 0.41;
 const looking = (s) => ({ straight: s.w('straight at it'), like: s.w('just like you'), lift: s.w('so what else') - PRE });
-/** H.08 and H.09: the first folder glows on "else", the thirtieth on "missed", then the camera dives, and the tag swings in on "one" */
-const leaving = (s) => ({ straight: 0, like: 0, lift: s.w('so what else') - PRE, first: s.w('else') - 0.04, all: s.w('missed') + 0.06, down: s.we('missed') - 0.06, tips: s.w('whole book') + 0.04, name: s.w('for one') + 0.18 });
+/** H.08 and H.09: the first folder glows on "else", the thirtieth on "missed", then the camera dives, and the tag swings in before "for one": it has to hang still for a second */
+const leaving = (s) => ({ straight: 0, like: 0, lift: s.w('so what else') - PRE, first: s.w('else') - 0.04, all: s.w('missed') - 0.06, down: s.we('missed') - 0.32, tips: s.w('whole book') - 0.16, name: s.w('for one') - 0.1 });
 
 /** H.10: the mountain blows on "burned", the town goes dark on "black", the flank slides off before "the words still inside" */
 const erupting = (s) => ({ burned: s.w('burned it'), black: s.w('black'), slip: s.w('with the words') + 0.02, words: s.w('words still') + 0.12, inside: s.w('inside') });
@@ -68,13 +76,13 @@ const treading = (s) => ({ step: s.w('feet with'), dive: s.w('thirty') + 0.04 })
 export default () => [
   {
     id: 'H.01',
-    draw: (ctx, t, s) => roof(ctx, t, { list: cannotSee(s) }),
-    out: way(0.45, 1.2, (ctx, u, { t, s, end }) => intoTheOval(ctx, u, t, { list: cannotSee(s), end })),
+    draw: (ctx, t, s) => roof(ctx, t, starry(t, s)),
+    out: way(0.45, 1.2, (ctx, u, { t, s, end }) => intoTheOval(ctx, u, t, { from: starry(t, s), end })),
   },
   {
     id: 'H.02',
     draw: (ctx, t, s) => lookAtScan(ctx, t, two(t, s)),
-    out: way(0.55, 1.15, (ctx, u, { t, s, start }) => toTheClinic(ctx, u, t, (c, more) => lookAtScan(c, start, { ...two(start, s), ...more }))),
+    out: way(0.4, 1.12, (ctx, u, { t, s, start }) => toTheClinic(ctx, u, t, (c, more) => lookAtScan(c, start, { ...two(start, s), ...more }))),
   },
   {
     id: 'H.03',
@@ -96,7 +104,7 @@ export default () => [
     id: 'H.08', // runs through H.09, one ride
     pre: PRE,
     draw: (ctx, t, s) => overYourHeads(ctx, t, leaving(s)),
-    out: (next) => way(0.2, 1.12, (ctx, u, { t, s }) => tipUp(ctx, u, t, { book: leaving(s), when: erupting(next.s) })),
+    out: (next) => way(0.06, 1.1, (ctx, u, { t, s }) => tipUp(ctx, u, t, { book: leaving(s), when: erupting(next.s) })),
   },
   {
     id: 'H.10',

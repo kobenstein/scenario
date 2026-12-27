@@ -115,7 +115,61 @@ function glitter(ctx, t) {
   }
 }
 
-const roofStage =orbitStage({ px: [YOU.x, YOU.y], k: YOU.h / 1.75, tilt: 0.3 });
+const roofStage = orbitStage({ px: [YOU.x, YOU.y], k: YOU.h / 1.75, tilt: 0.3 });
+
+/** Where the camera is after push 0..1 of its walk towards the star, as `fly` of roof(): the upper tip of the star keeps its distance to the title */
+export const closer = (push) => {
+  const s = 1 + 0.12 * push;
+  return { s, x: STAR.x, y: STAR.y - STAR.r + STAR.r * s ** 1.35 };
+};
+
+/** Half width and half height of the empty place in the star, a little larger than the oval */
+const EDGE = [STAR.w / 2 + 9, (STAR.w * RATIO) / 2 + 9];
+/** Thirty sparks, three from every line of the star: they bounce off the edge of the oval and fall into the water behind you. since = seconds since they got there */
+function sparks(ctx, since) {
+  if (since <= 0 || since > 2.6) return;
+  const list = memo('roof sparks', () => {
+    const random = prng(43);
+    return starPts(STAR.x, STAR.y, STAR.r).filter(({ size }) => size >= 0.72).flatMap(({ x, y }) => {
+      const [dx, dy] = [x - STAR.x, y - STAR.y];
+      const share = 1 / Math.hypot(dx / EDGE[0], dy / EDGE[1]);
+      const far = Math.hypot(dx, dy);
+      return [0, 1, 2].map(() => {
+        const out = mix(50, 170, random());
+        return { x: STAR.x + dx * share, y: STAR.y + dy * share, vx: (dx / far) * out + mix(-70, 70, random()), vy: (dy / far) * out - mix(20, 120, random()), wait: 0.2 * random(), big: mix(2.6, 4.8, random()), low: mix(804, 850, random()) };
+      });
+    });
+  });
+  const G = 560;
+  ctx.save();
+  ctx.lineCap = 'round';
+  for (const { x, y, vx, vy, wait, big, low } of list) {
+    const now = since - wait;
+    if (now <= 0) continue;
+    const lands = (-vy + Math.sqrt(vy ** 2 + 2 * G * (low - y))) / G;
+    if (now < lands) {
+      const [px, py] = [x + vx * now, y + vy * now + (G * now ** 2) / 2];
+      const tail = Math.min(now, 0.07);
+      const on = s2(now / 0.07) * mix(1, 0.7, now / lands);
+      halo(ctx, px, py, big * 7, GOLD.base, 0.6 * on, { grain: 0 });
+      ctx.strokeStyle = rgba(GOLD.core, on);
+      ctx.lineWidth = big;
+      ctx.beginPath();
+      ctx.moveTo(px - vx * tail, py - (vy + G * now) * tail);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+      continue;
+    }
+    const ring = (now - lands) / 0.55; // and a ring of light where it went into the water
+    if (ring >= 1) continue;
+    ctx.strokeStyle = rgba(GOLD.light, 0.85 * (1 - ring));
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.ellipse(x + vx * lands, low, mix(4, 44, ring), mix(1, 6, ring), 0, 0, 7);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
 
 /**
  * t      seconds since the picture began. At 0 everything is already there
@@ -123,9 +177,11 @@ const roofStage =orbitStage({ px: [YOU.x, YOU.y], k: YOU.h / 1.75, tilt: 0.3 });
  * count  second at which the 29 lights flare up one after the other, and the glints run inwards and stop at the edge of the oval
  * list   the words of the second line as words() wants them, null = without
  * cam    camera like layer() · title 0..1
+ * push   0..1 the camera walks up to you and the star, below the title, which stays where it is
+ * miss   second at which the glints reach the oval, find nothing there to light, and fall into the water as sparks. null = they only go out
  * fly    { s, x, y } the camera on its way into the oval, which has grown s times and has its middle at x, y. Near things grow faster than far ones
  */
-export function roof(ctx, t, { gold = 0, count = 2.1, list = null, cam = { x: 0, y: 0, z: 1 }, title = 1, fly = { ...STAR, s: 1 } } = {}) {
+export function roof(ctx, t, { gold = 0, count = 2.1, list = null, cam = { x: 0, y: 0, z: 1 }, title = 1, push = 0, miss = null, fly = closer(push) } = {}) {
   const at = (depth, power, draw) => layer(ctx, cam, depth, (c) => zoomed(c, fly.s ** power, [STAR.x, STAR.y], [fly.x, fly.y], draw));
   at(0.35, 0.25, (c) => {
     c.drawImage(nightSky(), -PAD, -PAD);
@@ -143,17 +199,21 @@ export function roof(ctx, t, { gold = 0, count = 2.1, list = null, cam = { x: 0,
 
   // ── the star, and the pale oval where its biggest light belongs ──
   at(0.8, 1.35, (c) => {
-    halo(c, STAR.x, STAR.y, 560, GOLD.base, 0.26 + osc(t, 0.12, 0, 3.4), { grain: 0 });
+    const failed = miss === null || t < miss ? 0 : s2((t - miss) / 0.16) * Math.exp(-(t - miss) * 0.95); // the whole star sinks when the middle stays dark
+    halo(c, STAR.x, STAR.y, 560, GOLD.base, (0.26 + osc(t, 0.12, 0, 3.4)) * (1 - 0.7 * failed), { grain: 0 });
     const wave = (i) => {
-      const since = t - count - i * 0.034;
-      return since <= 0 ? 0 : Math.exp(-since * 4.2) * s2(since / 0.08);
+      const since = t - count - i * 0.046;
+      return since <= 0 ? 0 : Math.exp(-since * 3.4) * s2(since / 0.09);
     };
-    const run = lin(count + 1.05, count + 2.1, t) || lin(count + 3.6, count + 4.6, t);
-    const oval = [STAR.w / 2 + 9, (STAR.w * RATIO) / 2 + 9];
-    star(c, STAR.x, STAR.y, STAR.r, { t, on: (i) => 0.9 + 1.5 * wave(i), gap: oval, run, size: 1.08 });
+    const run = miss === null ? lin(count + 1.4, count + 2.4, t) || lin(count + 3.9, count + 4.9, t) : lin(miss - 0.74, miss + 0.41, t);
+    star(c, STAR.x, STAR.y, STAR.r, { t, on: (i) => (0.9 + 1.9 * wave(i)) * (1 - 0.5 * failed), gap: EDGE, run, bold: miss === null ? 1 : 2.4, size: 1.08 });
+    if (miss !== null) sparks(c, t - miss);
     if (list) sayings(c, t, list);
-    if (title > 0) headline(c, t, title, count);
   });
+  if (title > 0) {
+    const near = closer(push);
+    layer(ctx, cam, 0.8, (c) => zoomed(c, (fly.s / near.s) ** 1.35, [near.x, near.y], [fly.x, fly.y], (q) => headline(q, t, title, count)));
+  }
   at(0.8, 1, (c) => scan(c, STAR.x, STAR.y, STAR.w, { gold, lit: 0.94, glow: 0.32 }));
 
   // ── you, the roof, and the dark things close to the lens ──
@@ -437,12 +497,13 @@ export function layDownThePage(ctx, u, t, { push, from, lying }) {
 
 /**
  * H.01 ⇒ H.02 in one flight: the oval grows and never stops, the lights fly past us, and behind the oval the wall closes from both sides like two doors.
- * u = progress · list = the words of H.01 · end = second at which the flight lands
+ * u = progress · from = the options of roof() in H.01, its walk goes on while we take off · end = second at which the flight lands
  */
-export function intoTheOval(ctx, u, t, { list, end }) {
-  const { s: w, x, y } = zoomTo({ s: STAR.w, x: STAR.x, y: STAR.y }, { s: BIG.w, x: BIG.x, y: BIG.y }, s2(u) ** 1.15);
+export function intoTheOval(ctx, u, t, { from, end }) {
+  const start = closer(from.push ?? 0);
+  const { s: w, x, y } = zoomTo({ s: STAR.w * start.s, x: start.x, y: start.y }, { s: BIG.w, x: BIG.x, y: BIG.y }, s2(u) ** 1.15);
   const shut = q4(lin(0.3, 0.96, u));
-  if (shut < 1) roof(ctx, t, { list, fly: { s: w / STAR.w, x, y } });
+  if (shut < 1) roof(ctx, t, { ...from, fly: { s: w / STAR.w, x, y } });
   if (shut > 0) {
     if (shut < 1) form(ctx, [[0, 0], [W, 0], [W, H], [0, H]], rgba('#0b1148', 0.8 * shut)); // what is left between the doors goes dark
     const wall =art('window wall and you', W, H, (c) => lookAtScan(c, end, { bare: true }));
