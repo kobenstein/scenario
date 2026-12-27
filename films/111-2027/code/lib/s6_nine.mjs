@@ -249,11 +249,16 @@ function dust(ctx, t, p) {
   }
 }
 
-/** The drop while it falls through the night: it leaves the attic where that camera sees it and ends in your house */
+/** The drop while it falls through the night: it leaves the attic where that camera sees it and ends in your house. There its light opens up behind the window and goes over into the lamp */
 export function fallingDrop(ctx, t, p) {
-  if (t >= p.lands) return;
-  const from = dropOnScreen(t, p.drop);
+  const opens = lin(p.lands, p.lands + 0.4, t);
+  if (opens >= 1) return;
   const [hx, hy, k] = nineEye(t, p)([HOUSE.x, 3.7, HOUSE.z]);
+  if (opens > 0) {
+    halo(ctx, hx, hy, (1.54 * k + 20) * (1 + 1.7 * s2(opens)), '#ffa63c', 0.75 * (1 - opens) ** 1.4, { grain: 0.3 });
+    return;
+  }
+  const from = dropOnScreen(t, p.drop);
   const share = smooth(p.falls + 0.34, p.lands, t);
   const [x, y] = [mix(from.x, hx, share), mix(Math.min(from.y, 640), Math.min(hy, 900), share ** 1.6)]; // it waits at the lower edge until the hill comes up to it
   const r = Math.exp(mix(Math.log(Math.max(6, from.r)), Math.log(0.22 * k), share));
@@ -270,7 +275,7 @@ export function nine(ctx, t, s, { instead = null, dip = 0 } = {}) {
   nineRings(ctx, t, p, see, { instead });
   dust(ctx, t, p);
   hillAndHouse(ctx, t, see, {
-    light: s2(lin(p.lands - 0.05, p.lands + 0.17, t)) * (1 - 0.06 * clamp(Math.sin(1.7 * t))), burst: t - p.lands,
+    light: s2(lin(p.lands - 0.08, p.lands + 0.13, t)) * (1 - 0.06 * clamp(Math.sin(1.7 * t))), burst: t - p.lands, // the window takes over the light of the drop, there is no dark moment in between
     counts: smooth(p.nine - 0.3, p.nine + 0.12, t) * (1 - smooth(p.go + 0.22, p.go + 0.7, t)), along: smooth(p.nine - 0.1, p.go + 0.2, t),
   });
   blades(ctx, t, 16 * (see.at[1] - STAND[1]) - LENS.f * dip);

@@ -10,7 +10,7 @@ import { onBody } from './s1_teile.mjs';
 import { fullArm } from './s3_teile.mjs';
 import { land, sky } from './s6_cab.mjs';
 import { garden, sleepingLand, standsAt, yourHouse } from './s6_house.mjs';
-import { typeOn, wayOf } from './s6_teile.mjs';
+import { evenGrain, typeOn, wayOf } from './s6_teile.mjs';
 import { sheetOnRing, TWO, twoRings } from './two_rings.mjs';
 
 export function callPlan(s) {
@@ -168,7 +168,7 @@ export function callPicture(ctx, t, s, { lit = 1, off = 0, sheet = 1 } = {}) {
     twoRings(ctx, own, t, {
       at: RINGS.at, size: RINGS.size, lit: [lit, lit], there: [shown, shown * sheet], off, swing: 1 + 0.6 * s2(lin(p.paper - 0.3, p.paper + 0.2, t)), nod: mix(-0.25, 0.2, s2(lin(p.careful - 0.2, p.careful + 0.15, t))), note: 0.5 + 0.5 * Math.sin(2 * t),
     });
-    for (const side of [-1, 1]) circling(ctx, own, { at: middleOf(side), r: TWO.r * RINGS.size, w: TWO.w * RINGS.size, angle: side * 1.1 - 0.62 * t, size: mix(0.8, 0.22, see.up), a: lit });
+    for (const side of [-1, 1]) evenGrain(1.35, 1, () => circling(ctx, own, { at: middleOf(side), r: TWO.r * RINGS.size, w: TWO.w * RINGS.size, angle: side * 1.1 - 0.62 * t, size: mix(0.8, 0.22, see.up), a: lit })); // with 1.35 the haze of both lights keeps its grain all the way round
   };
   home();
   rings();

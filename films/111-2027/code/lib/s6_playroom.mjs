@@ -116,13 +116,14 @@ function floor(ctx, cam) {
   for (let px = -2600; px < 5600; px += 170) joints.push([cam.on(DEEP.wall, [px, FLOOR]), cam.on(near, [px, FLOOR])]);
   form(ctx, (q) => { for (const [[ax, ay], [bx, by]] of joints) { if (Math.max(ax, bx) < -300 || Math.min(ax, bx) > W + 300) continue; q.moveTo(ax - 1, ay); q.lineTo(ax + 1, ay); q.lineTo(bx + 4, by); q.lineTo(bx - 4, by); q.closePath(); } }, rgba('#170b30', 0.5));
 }
-/** A braided rug under the toy kitchen, ring by ring */
+/** A braided rug under the toy kitchen, ring by ring. It is drawn until its far edge has left the picture as well */
 function rug(ctx, cam) {
   const at = (r) => Array.from({ length: 72 }, (_, i) => { const angle = (i / 72) * TURN; return cam.on(0.05 + (r / METRE) * Math.sin(angle), [1890 + r * Math.cos(angle), FLOOR]).slice(0, 2); });
   const [x, y, k] = cam.on(0, [1890, FLOOR]);
-  if (y > H + 260) return;
+  const RINGS = [['#6a3a78', 720], ['#c98a90', 640], ['#7a4588', 560], ['#e0b79a', 420], ['#6a3a78', 330], ['#b8708e', 170]];
+  if (cam.on(0.05 + RINGS[0][1] / METRE, [1890, FLOOR])[1] > H + 40) return;
   const light = [sh(x - 900 * k, y, x + 560 * k, y + 30 * k, '#ffc27e', 0.75), sh(x + 900 * k, y, x + 60 * k, y, '#22123f', 0.85)];
-  [['#6a3a78', 720], ['#c98a90', 640], ['#7a4588', 560], ['#e0b79a', 420], ['#6a3a78', 330], ['#b8708e', 170]].forEach(([tone, r]) => form(ctx, at(r), tone, ...light));
+  RINGS.forEach(([tone, r]) => form(ctx, at(r), tone, ...light));
 }
 
 // ── the sofa and the bundle of blankets ──

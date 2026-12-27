@@ -12,7 +12,7 @@ import { circling } from './ring.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
 import { BED, roomFrom, roomLying } from './s6_room.mjs';
 import { sleeperOnRunway } from './s6_sleeper.mjs';
-import { evenGrain, inSteps } from './s6_teile.mjs';
+import { evenGrain, inSteps, layDown, page } from './s6_teile.mjs';
 
 const TURN = 2 * Math.PI;
 const [F, ABOVE, R] = [1300, 108, 25]; // focal length, height of the camera over your ring, radius of your ring
@@ -304,8 +304,9 @@ function fromAbove(ctx, t, p) {
     const [lx, ly, times] = lampNow(t, p);
     scaled(ctx, lx, ly, times, (c) => {
       c.translate(-POOL.x, -POOL.y);
+      roomFrom(c, t, { x: POOL.x, y: POOL.y }); // wider than the picture: we still turn a little, and the room of the first picture of the film would end before the upper left corner
       if (lamp > 0) bedAbove(c, t, { lamp, rim: 1 - lamp });
-      else { roomFrom(c, t, { x: POOL.x, y: POOL.y }); rimOfLight(c, POOL.x, POOL.y, POOL.r); }
+      else rimOfLight(c, POOL.x, POOL.y, POOL.r);
     }, -0.024 * nearer(t, p));
     return;
   }
@@ -401,11 +402,37 @@ function sideOf(see, { at, heading }) {
   const [dx, dz] = [see.at[0] - at[0], see.at[2] - at[2]];
   return s2(lin(0.1, 0.36, Math.abs(Math.cos(heading) * dz - Math.sin(heading) * dx) / (Math.hypot(dx, dz) || 1)));
 }
+/**
+ * From steeply above plane() draws both wings below the cabin, from the side it draws the nearer one before it. A plane that turns crosses this line in one frame, and the root of its wing would jump.
+ * So close to the line it is drawn in both orders, and where wing and tail grow out of the tube the one goes over into the other
+ */
+const STEEP = 1.4; // on the line the camera is so many times farther above the plane than beside it
+function otherOrder(ctx, see, pose, options) {
+  const [ahead, up, right] = place(pose).local(see.at);
+  const soft = 180 / ahead; // metres to both sides of the line. When they stand, all of them are farther away from it
+  const beyond = Math.abs(right) - up / STEEP; // above 0 the nearer wing lies before the cabin
+  if (up < 3 || Math.abs(beyond) >= soft) return;
+  const side = Math.sign(right);
+  const wish = side * (up / STEEP - 0.04 * Math.sign(beyond));
+  const across = place({ ...pose, heading: pose.heading + (wish - right) / ahead }); // its nose a hair to the side, just across the line
+  const k = see(pose.at)[2] * pose.size;
+  const sheet = page(ctx, 'a plane in the other order', (c) => {
+    c.beginPath();
+    for (const [point, r] of [[[1.5, -1.8, 2.3 * side], 5.5], [[-17.5, 2.8, 0], 4]]) { const [x, y] = see(across.put(point)); c.moveTo(x + r * k, y); c.arc(x, y, r * k, 0, TURN); }
+    c.clip();
+    plane(c, see, across, options);
+  });
+  const share = smooth(-soft, soft, beyond);
+  layDown(ctx, sheet, beyond < 0 ? share : 1 - share);
+}
 function drawPlane(ctx, see, i, t, p, flight) {
-  const where = place({ at: flight.at, heading: flight.heading, climb: flight.climb, bank: flight.bank, size: DOWN.size });
+  const pose = { at: flight.at, heading: flight.heading, climb: flight.climb, bank: flight.bank, size: DOWN.size };
+  const where = place(pose);
+  const options = { t: clockOf(i, t, p), lit: (0.35 + 0.65 * s2(lin(0, 0.7, flight.since))) * (1 - 0.7 * flight.stands) * sideOf(see, flight), fin: FINS[i % 3] };
   ctx.save();
   ctx.imageSmoothingQuality = 'medium';
-  plane(ctx, see, where, { t: clockOf(i, t, p), lit: (0.35 + 0.65 * s2(lin(0, 0.7, flight.since))) * (1 - 0.7 * flight.stands) * sideOf(see, flight), fin: FINS[i % 3] });
+  plane(ctx, see, where, options);
+  otherOrder(ctx, see, pose, options);
   ctx.restore();
   return where;
 }
