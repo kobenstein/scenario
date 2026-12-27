@@ -15,7 +15,7 @@ const PAIR = [{ x: 452, y: FLOOR, h: 620 }, { x: 1468, y: FLOOR, h: 620 }];
 const [WIDE, HIGH] = [2600, 2600];
 /** Its walls go on far beyond the picture, because later the camera draws back */
 const dark = () => memo('2a two bottles', () => art('2a two bottles', WIDE, HIGH, (c) => {
-  c.drawImage(litPlate('two bottles', WIDE, HIGH, [WIDE / 2, 1090], 1150, [[0, '#0a2632'], [0.4, '#12454c'], [0.8, '#2c7f72'], [1, '#69b894']], { low: 0.06, high: 0.92, seed: 131 }), 0, 0);
+  c.drawImage(litPlate('two bottles', WIDE, HIGH, [WIDE / 2, 1090], 900, [[0, '#0a2632'], [0.4, '#12454c'], [0.8, '#2c7f72'], [1, '#69b894']], { low: 0.06, high: 0.92, seed: 131 }), 0, 0);
 }));
 const shelfBoard = () => memo('2a pair shelf', () => art('2a pair shelf', WIDE, 220, (c) => {
   form(c, box(0, 0, WIDE, 60), '#2f7a70', sh(0, -10, 0, 50, '#c8f0c4', 0.8), sh(0, 0, 700, 0, '#0f3a44', 0.7), sh(WIDE, 0, WIDE - 700, 0, '#0f3a44', 0.7));
@@ -25,22 +25,23 @@ const N = 220;
 const drawn = Array.from({ length: N + 1 }, (_, i) => strand(i / N, 0.3)).map(([x, y]) => [BALL.x + BALL.r * x, BALL.y + BALL.r * y]);
 const when = (s) => ({ computer: s.w('computer'), drew: s.w('drew'), works: s.w('works'), more: s.w('more than thirty'), times: s.w('times better'), nature: s.w('from'), end: s.w('nature'), only: s.w('only'), lab: s.w('in the lab') });
 
+/** The tangle in the middle: the old one unwinds, then the line writes it anew in one stroke, gold behind it. spin and roll = how the old one lies */
+function rewritten(c, t, s, { spin = 0.3, roll = 0 } = {}) {
+  const w = when(s);
+  const writes = lin(w.computer + 0.36, w.works - 0.06, t);
+  const undone = lin(w.computer + 0.04, w.computer + 0.38, t);
+  if (undone < 1) tangle(c, BALL.x, BALL.y, BALL.r, { spin, roll, to: 1 - undone });
+  const gold = Math.max(0, writes - 0.12) / 0.88;
+  if (writes > 0) tangle(c, BALL.x, BALL.y, BALL.r, { spin: 0.3 + 0.7 * Math.max(0, t - w.works), to: gold });
+  if (writes > 0 && writes < 1) line(c, drawn, { t, w: 8, from: Math.max(0, gold * 0.98 - 0.02), to: writes });
+}
 function comparison(c, t, s, { ball = true } = {}) {
   const w = when(s);
   c.drawImage(dark(), (W - WIDE) / 2, -760);
   c.drawImage(shelfBoard(), (W - WIDE) / 2, FLOOR);
-  const writes = lin(w.computer + 0.06, w.works - 0.06, t);
-  const glow = s2(lin(w.computer, w.drew, t));
-  halo(c, BALL.x, BALL.y, 520, GOLD.base, 0.3 * s2(writes), { grain: 0.2 });
+  halo(c, BALL.x, BALL.y, 520, GOLD.base, 0.3 * s2(lin(w.computer + 0.36, w.works, t)), { grain: 0.2 });
   for (const { x, h } of PAIR) halo(c, x, FLOOR - 0.5 * h, 500, '#8fe6c4', 0.34, { grain: 0.2 });
-  if (ball) {
-    // the old one unwinds, then the line writes it anew in one stroke, gold behind it
-    const undone = lin(w.computer - 0.22, w.computer + 0.08, t);
-    if (undone < 1) tangle(c, BALL.x, BALL.y, BALL.r, { spin: 0.3 + (1 - s2(lin(w.computer - 0.7, w.computer - 0.2, t))) * 2, to: 1 - undone });
-    const gold = Math.max(0, writes - 0.12) / 0.88;
-    if (writes > 0) tangle(c, BALL.x, BALL.y, BALL.r, { spin: 0.3 + 0.7 * Math.max(0, t - w.works), to: gold });
-    if (glow > 0 && writes < 1) line(c, drawn, { t, w: 8, from: Math.max(0, gold * 0.98 - 0.02), to: writes });
-  }
+  if (ball) rewritten(c, t, s);
 
   // the same time for both
   const run = lin(w.works - 0.1, w.times + 0.25, t);
@@ -75,7 +76,7 @@ function comparison(c, t, s, { ball = true } = {}) {
 const TUBE = { x: 960, half: 372, top: 70, floor: 880 };
 const K = 0.372;
 const lab = () => memo('2a lab', () => art('2a lab', W + 120, H + 120, (c) => {
-  c.drawImage(litPlate('lab wall', W + 120, H + 120, [1020, 380], 1050, [[0, '#0d2c36'], [0.4, '#2a6a64'], [0.75, '#8cc4a0'], [1, '#e4efca']], { low: 0.12, high: 0.94, seed: 132 }), 0, 0);
+  c.drawImage(litPlate('lab wall', W + 120, H + 120, [1020, 380], 680, [[0, '#0d2c36'], [0.4, '#2a6a64'], [0.75, '#8cc4a0'], [1, '#e4efca']], { low: 0.12, high: 0.94, seed: 132 }), 0, 0);
   c.translate(60, 60);
   for (const [x, tone] of [[-120, '#2f8f86'], [2040, '#6f64b0']]) { // its neighbours in the stand
     form(c, (q) => { q.moveTo(x - 372, -80); q.lineTo(x - 372, 560); q.arc(x, 560, 372, Math.PI, 0, true); q.lineTo(x + 372, -80); }, '#a5cfb6', sh(x - 372, 0, x, 0, '#ffffff', 0.4), sh(x + 372, 0, x + 100, 0, '#2f6660', 0.6));
@@ -134,15 +135,15 @@ export function throughTheFloor(ctx, u, { t, s }, next) {
   const [x, by, r] = [mix(from.x, BALL.x, share), mix(from.y, BALL.y, share), mix(from.r, BALL.r, share)];
   contact(ctx, x, by + r * 0.95, r * 1.5, '#0a2530', 0.8 * (1 - s2(lin(0, 0.5, u))), 0.22);
   halo(ctx, x, by, Math.min(520, r * 2.8), GOLD.base, mix(0.55, 0.0, share), { grain: 0.2 });
-  const w = when(next);
-  tangle(ctx, x, by, r, { spin: mix(t * 0.9, 0.3 + (1 - s2(lin(w.computer - 0.7, w.computer - 0.2, t))) * 2, s2(u)), roll: 7 * (1 - s2(u)) });
+  const turned = s2(u);
+  scaled(ctx, x - BALL.x * (r / BALL.r), by - BALL.y * (r / BALL.r), r / BALL.r, (c) => rewritten(c, t, next, { spin: mix(t * 0.9, 0.3, turned), roll: 7 * (1 - turned) }));
 }
 
 // ── 2.20 · on your table, again and again ──
 const TABLE = 812;
 const YOU = { x: 960, y: 1450, h: 1330 };
 const kitchen = () => memo('2a kitchen', () => art('2a kitchen', W + 120, TABLE + 80, (c) => {
-  c.drawImage(litPlate('kitchen wall', W + 120, TABLE + 80, [1500, 330], 1100, [[0, '#123c44'], [0.4, '#3a8076'], [0.75, '#9fcf9f'], [1, '#f3efc2']], { low: 0.12, high: 0.95, seed: 134 }), 0, 0);
+  c.drawImage(litPlate('kitchen wall', W + 120, TABLE + 80, [1500, 330], 680, [[0, '#123c44'], [0.4, '#2b6863'], [0.75, '#8abf92'], [1, '#f3efc2']], { low: 0.12, high: 0.95, seed: 134 }), 0, 0);
 }));
 /** The window behind you: the light in it runs from morning to evening with every bottle */
 function windowLight(ctx, t, day) {
@@ -155,7 +156,7 @@ function windowLight(ctx, t, day) {
   for (const [a1, b, c1, d] of [[x + w / 2 - 8, y, 16, h], [x, y + h * 0.45, w, 14]]) form(ctx, box(a1, b, c1, d), '#8a6a50');
 }
 const tableTop = () => memo('2a table', () => art('2a table', W + 120, 340, (c) => {
-  c.drawImage(litPlate('table light', W + 120, 340, [1300, 30], 1100, [[0, '#4a2c2c'], [0.4, '#8a5a3e'], [0.8, '#d09a62'], [1, '#ffdca0']], { flat: 0.3, low: 0.15, high: 0.95, seed: 135 }), 0, 0);
+  c.drawImage(litPlate('table light', W + 120, 340, [1300, 30], 740, [[0, '#4a2c2c'], [0.4, '#8a5a3e'], [0.8, '#d09a62'], [1, '#ffdca0']], { flat: 0.3, low: 0.15, high: 0.95, seed: 135 }), 0, 0);
   form(c, box(0, 0, W + 120, 10), '#ffe2ac', sh(0, 0, 900, 0, '#8a5a3e', 0.6));
   const random = prng(136);
   for (let i = 0; i < 30; i++) { const [x, y, long] = [random() * W, 24 + 290 * random(), 220 + 500 * random()]; form(c, limb([[x, y], [x + long / 2, y + 5], [x + long, y]], [0.8, 2.6, 0.8]), '#6a4032'); }
@@ -167,11 +168,11 @@ const cycles = (s) => {
   const turn = (a, ...steps) => Object.fromEntries(['a', 'whole', 'up', 'drunk', 'down', 'gone'].map((name, i) => [name, i ? a + steps[i - 1] : a]));
   const never = 1e9;
   return [
-    turn(one - 1.66, 0.58, 0.6, 1.12, 1.18, 1.46), turn(one - 0.2, 0.36, 0.38, 0.64, 0.68, 0.88), turn(again - 0.24, 0.24, 0.26, 0.44, 0.48, 0.62),
-    { a: Math.max(last - 0.34, again + 0.38), whole: last + 0.04, up: never, drunk: never, down: never, gone: never },
+    turn(one - 1.66, 0.46, 0.48, 1.04, 1.24, 1.48), turn(one - 0.18, 0.28, 0.29, 0.6, 0.74, 0.9), turn(again - 0.24, 0.2, 0.21, 0.46, 0.58, 0.72),
+    { a: Math.max(last - 0.34, again + 0.49), whole: last + 0.04, up: never, drunk: never, down: never, gone: never },
   ];
 };
-export const LAST_BOTTLE = { x: 1236, y: TABLE + 96, h: 500 };
+export const LAST_BOTTLE = { x: 1322, y: TABLE + 96, h: 500 };
 export function onceAgain(ctx, t, s, { pour = 1, lastBottle = true } = {}) {
   const turns = cycles(s);
   const i = Math.max(0, turns.findLastIndex(({ a }) => t >= a));
@@ -184,9 +185,9 @@ export function onceAgain(ctx, t, s, { pour = 1, lastBottle = true } = {}) {
   form(ctx, box(-60, -60, W + 120, TABLE + 60), rgba('#12284e', Math.round((Math.cos(2 * Math.PI * day) * 0.5 + 0.5) * 24) / 50));
 
   const rows = before ? 0 : ROWS * lin(one.a, one.whole, t) * (1 - lin(one.down, one.gone, t));
-  const lifted = before ? 0 : s2(lin(one.up, one.up + (one.drunk - one.up) * 0.34, t)) * (1 - s2(lin(one.drunk, one.down, t)));
+  const lifted = before ? 0 : s2(lin(one.up, one.up + (one.drunk - one.up) * 0.5, t)) * (1 - s2(lin(one.drunk, one.down, t)));
   const reach = before ? 0 : s2(lin(one.whole - 0.16, one.up, t)) * (1 - s2(lin(one.down, one.down + 0.18, t)));
-  const water = before ? 0.8 : mix(0.8, 0.04, lin(mix(one.up, one.drunk, 0.3), one.drunk, t));
+  const water = before ? 0.8 : mix(0.8, 0.04, lin(mix(one.up, one.drunk, 0.4), one.drunk, t));
   // your hair, a little greyer after every one
   const age = Math.min(3, before ? 0 : i + (t > one.down ? s2(lin(one.down, one.gone, t)) : 0));
   const step = Math.min(2, Math.floor(age));
@@ -222,7 +223,7 @@ export function onceAgain(ctx, t, s, { pour = 1, lastBottle = true } = {}) {
   const pile = heap(54, 11);
   pile.forEach(([px, py], n) => {
     const r = 12;
-    const home = [x - 620 + px * r, y + 20 + py * r];
+    const home = [x - 720 + px * r, y + 20 + py * r];
     const late = n / 54;
     let u; // 0 = in the heap, 1 = in the bottle
     if (before) u = 0;

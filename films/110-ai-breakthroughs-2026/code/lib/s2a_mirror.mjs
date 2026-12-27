@@ -127,6 +127,18 @@ const growth = (t, w, i) => {
   const starts = i ? w.other - 0.16 : w.heal - 0.66;
   return [xo(lin(starts, starts + 1.1, t)), i ? s2(lin(w.hurt - 0.34, w.hurt + 0.5, t)) : 0];
 };
+/** The palm of the open hand i at the end of 2.11 */
+const openPalm = (t, i) => {
+  const mirror = i ? -1 : 1;
+  const [hx, hy] = HANDS[i ? 'right' : 'left'];
+  return handAt(hx, hy + 190 + 7 * osc(t, 1, mirror), HANDS.size, { side: i ? 'right' : 'left', pose: POSE.bowl, pitch: -58, yaw: mirror * -4, roll: mirror * 6, elbow: [hx - mirror * 190, 1420], t }).palm;
+};
+/** The pill lies in that hand in front of its flower, dy = how far the hand has gone */
+export function pillInHand(ctx, t, s, i, dy) {
+  const mirror = i ? -1 : 1;
+  const [px, py] = openPalm(t, i);
+  pill(ctx, px - 4 * mirror, py - 58 + dy, 150, mirror * 0.14);
+}
 /** Flower i on its way from the hand to a vase at [x, y, h], share 1 = there */
 export function flowers(ctx, t, s, i, [x, y, h], share = 1) {
   const mirror = i ? -1 : 1;
@@ -134,10 +146,7 @@ export function flowers(ctx, t, s, i, [x, y, h], share = 1) {
     flower(ctx, t, x, y - h * 0.36, h, 1, i, -mirror, mirror);
     return;
   }
-  const size = HANDS.size;
-  const [hx, hy] = HANDS[i ? 'right' : 'left'];
-  const options = { side: i ? 'left' : 'right', pose: POSE.bowl, pitch: -58, yaw: mirror * -4, roll: mirror * 6, elbow: [hx - mirror * 190, 1420] };
-  const [px, py] = handAt(hx, hy + 190 + 7 * osc(t, 1, mirror), size, { ...options, side: i ? 'right' : 'left', t }).palm;
+  const [px, py] = openPalm(t, i);
   flower(ctx, t, mix(px + 2 * mirror, x, share), mix(py - 66, y - h * 0.36, share), mix(420, h, share), ...growth(t, when(s), i), -mirror, mirror);
 }
 /** Rows 2.10 and 2.11. from = 0..1 how far the atoms have come out of the gum and the seeds, for the way in */
@@ -176,10 +185,10 @@ export function mirrored(ctx, t, s, { stage = true, come = 1, falling = true, pl
         const own = s2(lin(0.035 * i, 0.6 + 0.035 * i, come));
         const start = name === 'left' ? [742 + 60 * Math.sin(i * 2.4), 770 + 26 * Math.cos(i * 1.9)] : [1180 + ((i * 137) % 520), 690 + ((i * 53) % 60)];
         const [bx, by] = [mix(start[0], ax, own), mix(start[1], ay, own) - 130 * Math.sin(Math.PI * own) * (0.4 + 0.1 * (i % 5))];
-        return goal ? [mix(bx, goal[i][0], u), mix(by, goal[i][1], u), mix(r, 30, u), z] : [bx, by, r * mix(0.3, 1, own), z];
+        return goal ? [mix(bx, goal[i][0], u), mix(by, goal[i][1], u), mix(r, 30, u), z] : [bx, by, r * mix(0.3 * s2(lin(0, 0.12, come)), 1, own), z];
       });
       if (becomes > 0.3) {
-        const reach = 330 * s2(lin(0.3, 1, becomes)) ** 1.2;
+        const reach = 820 * s2(lin(0.3, 1, becomes)) ** 1.7; // in the end the last ring has passed the sleeve
         form(ctx, (c) => now.forEach(([ax, ay]) => { c.moveTo(ax + reach, ay); c.arc(ax, ay, reach, 0, 7); }), null, (c) => hand(c, ...place, size, options));
       }
       const melt = 1 - s2(lin(0.5, 0.95, becomes));
@@ -204,8 +213,8 @@ export function mirrored(ctx, t, s, { stage = true, come = 1, falling = true, pl
     words(ctx, t, spoken(s.T, 'same molecule', 'molecule', w.same - 0.02), 140, 168 + gone, { size: 104, color: '#fff6dc' });
     words(ctx, t, spoken(s.T, 'only mirrored', 'mirrored', w.only - 0.05, { 'mirrored,': 'MIRRORED' }), 1780, 168 + gone, { size: 104, color: '#fff6dc', align: 'right' });
   }
-  words(ctx, t, [{ w: 'HEALS', t: w.heal - 0.03 }], 96, 280, { size: 128, color: '#e9ffe9' });
-  words(ctx, t, [{ w: 'HURTS', t: w.hurt - 0.03 }], 1824, 280, { size: 128, color: '#e6dcee', align: 'right' });
+  words(ctx, t, [{ w: 'HEALS', t: w.heal - 0.03 }], 84, 176, { size: 128, color: '#e9ffe9' });
+  words(ctx, t, [{ w: 'HURTS', t: w.hurt - 0.03 }], 1836, 176, { size: 128, color: '#e6dcee', align: 'right' });
 }
 
 /** 2.09 → 2.10: the mouth opens as wide as it can and is gone, out of gum and seeds rise the atoms */

@@ -8,7 +8,7 @@ import { ALL, box, contact, litPlate, sheet, swing } from './s2a_parts.mjs';
 
 const LAMP = [1240, 210];
 const tiles = () => memo('2a tiles', () => art('2a tiles', W + 120, H + 120, (c) => {
-  c.drawImage(litPlate('tile light', W + 120, H + 120, [LAMP[0] + 60, LAMP[1] + 100], 900, [[0, '#0d2f38'], [0.35, '#1f6460'], [0.7, '#5fa98a'], [1, '#d8e6b4']], { low: 0.1, high: 0.96, power: 1.3, seed: 101 }), 0, 0);
+  c.drawImage(litPlate('tile light', W + 120, H + 120, [LAMP[0] + 60, LAMP[1] + 100], 620, [[0, '#0d2f38'], [0.35, '#1f6460'], [0.7, '#5fa98a'], [1, '#d8e6b4']], { low: 0.1, high: 0.96, power: 1.3, seed: 101 }), 0, 0);
   c.strokeStyle = 'rgba(8,38,44,.42)';
   c.lineWidth = 5;
   for (let i = 0; i < 10; i++) { c.beginPath(); c.moveTo(0, 60 + i * 132); c.lineTo(W + 120, 60 + i * 132); c.stroke(); }
@@ -66,7 +66,7 @@ const when = (s) => ({ lot: s.w('a lot'), one: s.w('the one'), swallow: s.w('swa
 export const glassAt = (t, s) => { const { k, at } = camera(t, s); return { x: at[0] + (GLASS.x - LIFTED[0]) * k, y: at[1] + (GLASS.y - LIFTED[1]) * k, h: GLASS.h * k }; };
 /** The camera: it begins close to the tablet and draws back */
 function camera(t, s) {
-  const back = s2(lin(s.a + 0.26, s.a + 1.15, t));
+  const back = s2(lin(s.a + 0.58, s.a + 1.3, t)); // only when the way in is over
   const k = mix(5.1, 1 + 0.03 * lin(s.a + 1, s.b, t), back ** 0.55);
   return { k, at: [mix(960, LIFTED[0], back), mix(540, LIFTED[1], back)], back };
 }
@@ -86,7 +86,6 @@ export function basinMirror(ctx, t, s, { glass = true } = {}) {
     halo(c, ...LAMP, 560, '#ffe9b0', 0.7, { grain: 0.1 });
     form(c, (q) => q.arc(...LAMP, 88, 0, 7), '#fff6d6');
     c.drawImage(basin(), 960, 806);
-    if (glass) waterGlass(c, t);
 
     const body = [YOU.x - 20 * back, YOU.y];
     const lean = 0.05 - 0.05 * back;
@@ -100,7 +99,7 @@ export function basinMirror(ctx, t, s, { glass = true } = {}) {
     }
     // the hand with the tablet, on the way to the lamp, to the mouth and down again
     const mouthAt = [YOU.x + 166, 384];
-    const target = down > 0 ? swing(mouthAt, [GLASS.x - 120, GLASS.y - 120], down, 60) : swing([LIFTED[0], LIFTED[1] + 3 * osc(t)], mouthAt, goes, 90);
+    const target = down > 0 ? swing(mouthAt, [GLASS.x - 120, GLASS.y - 120], down, 60) : swing([LIFTED[0], LIFTED[1] + 3 * osc(t) * lin(s.a + 0.6, s.a + 1.2, t)], mouthAt, goes, 90);
     const options = { look: WHO.you.look, pose: mixPose(POSE.fine, POSE.reach, down), yaw: mix(mix(38, 70, goes), 172, down), pitch: 0.6, roll: mix(mix(24, -52, goes), 84, down), t, l: 0.2, r: 0.9, top: 0.7, shade: 0.7 };
     const [hx, hy] = aim(target, 'grip', SIZE, options);
     const shoulder = [body[0] - 14 * UNIT, body[1] - 758 * UNIT];
@@ -114,6 +113,7 @@ export function basinMirror(ctx, t, s, { glass = true } = {}) {
       const { x, y } = handAt(hx, hy, SIZE, options).grip;
       tablet(c, x, y, R * mix(1, 0.62, goes), { glow: 1 - goes });
     }
+    if (glass) waterGlass(c, t); // the hand reaches round it from behind
   });
 }
 
@@ -132,7 +132,7 @@ function turning(ctx, x, y, size, u, r) {
 /** 2.13 → 2.14: into the last glass, its hand becomes the hand in the tablet. hold = [x, y, size] of that hand at the end of 2.13 */
 export function intoTheGlass(ctx, u, { before, after }, [hx, hy, size]) {
   const share = q4(u);
-  const k = mix(1, (300 * 1.72) / size, share);
+  const k = mix(1, (296 * 1.72) / size, share);
   const [x, y] = [mix(hx, 960, share), mix(hy, 540, share)];
   const old = sheet(0, before);
   scaled(ctx, x - hx * k, y - hy * k, k, (c) => c.drawImage(old, 0, 0));
@@ -145,8 +145,14 @@ export function intoTheGlass(ctx, u, { before, after }, [hx, hy, size]) {
     ctx.beginPath();
     ctx.arc(960, 540, r + 1, 0, 7);
     ctx.clip();
-    tablet(ctx, 960, 540, r, { body: s2(lin(0.3, 0.75, u)), inside: 0, glow: 0 });
+    tablet(ctx, 960, 540, r, { body: s2(lin(0.5, 0.94, u)), inside: 0, glow: 0 });
     ctx.restore();
   }
-  if (u > 0.3) turning(ctx, x, y, size * k, s2(lin(0.4, 0.96, u)), mix(size * k * 0.56, r * 0.87, s2(lin(0.3, 0.75, u))));
+  const still = s2(lin(0.86, 1, u)); // in the end it is exactly the one in the tablet
+  if (u > 0.3 && still < 1) turning(ctx, x, y, size * k, s2(lin(0.4, 0.96, u)), mix(size * k * 0.56, r * 0.87, s2(lin(0.3, 0.75, u))));
+  if (still <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= still;
+  tablet(ctx, 960, 540, r, { body: 0, glow: 0 });
+  ctx.restore();
 }

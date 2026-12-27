@@ -11,10 +11,11 @@ const FLESH = { base: '#91527c', lit: '#f3b3bd', dark: '#3a1a45', deep: '#1d0f2c
 
 /** What can be seen through the open mouth: the wall of the hall with its window light, from close by. k and x as at the end of the way in */
 export const OUTSIDE = { k: 1.45, x: 590, y: 40 };
-const daylight = (ctx, a) => halo(ctx, 960, 400, 1150, '#ffe3a0', 0.62 * a, { flat: 0.55, grain: 0 });
+const daylight = (ctx, a) => halo(ctx, 960, 400, 1150, '#ffe3a0', 0.42 * a, { flat: 0.55, grain: 0 });
 export const outside = (ctx, { k, x, y } = OUTSIDE) => {
   const wall = hallWall();
   ctx.drawImage(wall, (-60 - x) * k, (-60 - y) * k, (W + 120) * k, wall.height * k * ((W + 120) / wall.width));
+  form(ctx, ALL, 'rgba(4,34,44,.2)');
   daylight(ctx, 1);
 };
 
@@ -25,7 +26,7 @@ const bend = (x) => ((x - 960) / 880) ** 2;
 /** One tooth in art: 340×440, its root at the top. Seen from behind, so it is dark and only its edges catch the daylight */
 const tooth = (kind) => memo(`2a tooth ${kind}`, () => art(`2a tooth ${kind}`, 340, 440, (c) => {
   const cut = [[26, 0], [314, 0], [322, 180], [308, 372], [250, 424], [170, 432], [88, 424], [32, 372], [18, 180]];
-  form(c, (q) => blob(q, cut), '#c9c7bb', sh(170, 40, 170, 330, '#5a4668', 0.85), sh(170, 440, 170, 300, '#fff6da', 1), sh(0, 200, 70, 200, '#fff3d4', 0.75), sh(340, 200, 280, 200, '#fff3d4', kind ? 0.7 : 0.4));
+  form(c, (q) => blob(q, cut), '#aca8a8', sh(170, 40, 170, 350, '#4a3860', 0.92), sh(170, 440, 170, 310, '#fff3d2', 0.95), sh(0, 200, 70, 200, '#fff3d4', 0.75), sh(340, 200, 280, 200, '#fff3d4', kind ? 0.7 : 0.4));
   form(c, limb([[110, 60], [120, 200], [104, 330]], [6, 12, 4]), null, sh(80, 0, 150, 0, '#5f4a6c', 0.4));
   form(c, limb([[226, 90], [220, 220], [236, 340]], [5, 11, 4]), null, sh(260, 0, 200, 0, '#5f4a6c', 0.4));
 }));
@@ -199,15 +200,15 @@ function mist(ctx, t, x, y, u, a) {
 }
 
 // ── rye bread ──
-/** A slice from the side it was cut on, about 900×760, with a bite taken out where it has been in the mouth */
-const slice = (bitten) => memo(`2a rye ${bitten}`, () => art(`2a rye ${bitten}`, 1000, 820, (c) => {
+/** A slice from the side it was cut on, about 900×760. kind: whole, bitten = without what the teeth took, piece = only that */
+const slice = (kind) => memo(`2a rye ${kind}`, () => art(`2a rye ${kind}`, 1000, 820, (c) => {
   const outline = [[120, 150], [250, 60], [500, 34], [760, 60], [890, 150], [900, 420], [880, 700], [500, 740], [140, 700], [110, 420]];
   const bite = [[20, 330], [150, 300], [236, 352], [330, 330], [392, 420], [380, 520], [420, 610], [330, 700], [300, 860], [-40, 860]];
   const cutOut = (draw) => {
     c.save();
-    if (bitten) {
+    if (kind !== 'whole') {
       c.beginPath();
-      c.rect(-50, -50, 1100, 920);
+      if (kind === 'bitten') c.rect(-50, -50, 1100, 920);
       c.moveTo(...bite[0]);
       bite.slice(1).forEach((p) => c.lineTo(...p));
       c.closePath();
@@ -230,16 +231,19 @@ const slice = (bitten) => memo(`2a rye ${bitten}`, () => art(`2a rye ${bitten}`,
 }));
 
 /** Places of the caraway seeds that sail over the tongue: x, y at rest, length, tilt */
-const SEEDS = [[1530, 650, 150, -0.5], [1290, 640, 170, 0.4], [1160, 742, 290, -0.12], [1700, 660, 170, 0.3], [1440, 716, 250, 0.2], [1640, 746, 270, -0.2]];
+const SEEDS = [[1530, 650, 150, -0.5], [1290, 640, 170, 0.4], [1160, 736, 290, -0.12], [1710, 636, 170, 0.3], [1420, 706, 250, 0.2], [1640, 696, 260, -0.2]];
 
-/** Rows 2.08 and 2.09 */
-export function tasting(ctx, t, s, { wide = 0 } = {}) { // wide 0..1 = it opens until it has left the picture
+/**
+ * Rows 2.08 and 2.09. wide 0..1 = it opens until it has left the picture
+ * For the way in: view(c) = what lies outside, gap = so much farther apart are the teeth, stage 0..1 = how much of the camera's own way counts already
+ */
+export function tasting(ctx, t, s, { wide = 0, view = outside, gap = 0, stage = 1 } = {}) {
   const [number, starts, spearmint, chewy, bite, rye, seeds] = [s.w('nineteen'), s.w('starts in'), s.w('spearmint'), s.w('gum'), s.w('bite into'), s.w('bread'), s.w('caraway')];
   const chews = [spearmint - 0.24, chewy - 0.02, chewy + 0.42];
   const gape = 1 + 0.035 * osc(t, 1, 1)
-    - 0.13 * Math.sin(Math.PI * lin(starts, starts + 0.7, t))
+    - 0.13 * Math.sin(Math.PI * lin(starts, starts + 0.8, t)) ** 2
     - chews.reduce((sum, at) => sum + 0.62 * Math.sin(Math.PI * lin(at - 0.2, at + 0.2, t)) ** 1.6, 0)
-    + kf(t, [[bite - 0.5, 0], [bite - 0.12, 0.13, s2], [bite + 0.12, 0.13], [rye - 0.28, -0.5, s2], [rye - 0.12, -0.5], [rye + 0.22, 0, s2]]);
+    + kf(t, [[bite - 0.5, 0], [bite - 0.12, 0.13, s2], [bite + 0.12, 0.13], [rye - 0.26, -0.68, s2], [rye - 0.14, -0.68], [rye + 0.24, 0, s2]]);
   const comes = xo(lin(number - 0.52, number - 0.04, t));
   const fold = lin(number - 0.06, number + 0.5, t);
   const chewed = lin(chews[0] - 0.02, chews[2], t);
@@ -250,13 +254,13 @@ export function tasting(ctx, t, s, { wide = 0 } = {}) { // wide 0..1 = it opens 
     const inU = s2(lin(bite - 0.42, bite + 0.18, t));
     const outU = s2(lin(rye - 0.06, rye + 0.62, t));
     if (inU <= 0 || outU >= 1) return;
-    const bitten = t > rye - 0.2;
-    const [x, y] = [mix(2050, 1030, inU) + 1050 * outU, mix(120, 70, inU) - 40 * outU + 10 * ring(t - rye + 0.2, 5, 6)];
-    c.save();
-    c.translate(x + 500, y + 400);
-    c.rotate(0.24 * (1 - inU) + 0.1 * outU);
-    c.drawImage(slice(bitten), -500, -400, 1000, 820);
-    c.restore();
+    const age = t - rye + 0.2; // since the bite
+    const [x, y] = [mix(2050, 1030, inU) + 1050 * outU, mix(120, 70, inU) - 40 * outU + (age > 0 ? 10 * ring(age, 5, 6) : 0)];
+    const piece = (kind, px, py, turn, k = 1) => scaled(c, px + 500, py + 400, k, (q) => q.drawImage(slice(kind), -500, -400, 1000, 820), turn);
+    piece(age > 0 ? 'bitten' : 'whole', x, y, 0.24 * (1 - inU) + 0.1 * outU);
+    // what was bitten off drops behind the tongue and crumbles
+    const falls = lin(0, 0.42, age);
+    if (age > 0 && falls < 1) piece('piece', 1030 - 60 * falls, 70 + 420 * falls ** 2, -0.5 * falls, 1 - 0.55 * falls ** 2);
   };
   const onTongue = (c) => {
     const foot = TONGUE + 130;
@@ -266,16 +270,17 @@ export function tasting(ctx, t, s, { wide = 0 } = {}) { // wide 0..1 = it opens 
       contact(c, x, y + 8, h * 1.15, '#2a1038', 0.6 * comes, 0.12);
       const bounce = 1 + 0.05 * ring(t - number - 0.42, 3, 5);
       const down = chews.reduce((flat, at, i) => flat - [0.42, 0.3, 0.2][i] * s2(lin(at - 0.12, at + 0.02, t)), 1);
+      const melt = s2(lin(0.66, 0.97, chewed)); // what is left of the strip disappears in the lump
       const points = folded(x, y, h, fold, t).map(([px, py], i) => [
-        mix(px, x - 180 + 200 * Math.sin(i * 0.31) * (1 - 0.4 * chewed), 0.92 * chewed), y - (y - py) * bounce * down - 26 * chewed * Math.sin(i * 0.8) * (1 - chewed),
+        mix(mix(px, x - 180 + 200 * Math.sin(i * 0.31) * (1 - 0.4 * chewed), 0.92 * chewed), 742, 0.9 * melt), mix(y - (y - py) * bounce * down - 26 * chewed * Math.sin(i * 0.8) * (1 - chewed), foot - 44, 0.9 * melt),
       ]);
-      gum(c, points, h * mix(0.155, 0.15, chewed));
+      gum(c, points, h * 0.155 * mix(1, 0.4, melt));
     }
-    if (chewed >= 1 || chewed > 0.7) { // the lump that is left
-      const u = lin(0.7, 1, chewed);
+    if (chewed > 0.6) { // the lump that is left
+      const u = s2(lin(0.6, 0.95, chewed));
       const [x, y] = [742, foot - 14];
       contact(c, x, y + 10, 190, '#2a1038', 0.6 * u, 0.2);
-      form(c, (q) => blob(q, [[-130, 0], [-120, -52], [-60, -88], [10, -74], [70, -96], [128, -44], [136, 4], [40, 18], [-60, 18]].map(([px, py]) => [x + px * mix(0.7, 1, u), y + py * mix(0.7, 1, u) * (1 + 0.04 * osc(t))])), MINT.base, sh(x, y - 110, x, y - 10, MINT.lit, 0.95), sh(x + 40, y + 50, x + 10, y - 50, MINT.dark, 0.8));
+      form(c, (q) => blob(q, [[-130, 0], [-120, -52], [-60, -88], [10, -74], [70, -96], [128, -44], [136, 4], [40, 18], [-60, 18]].map(([px, py]) => [x + px * mix(0.2, 1, u), y + py * mix(0.1, 1, u) * (1 + 0.04 * osc(t))])), MINT.base, sh(x, y - 110, x, y - 10, MINT.lit, 0.95), sh(x + 40, y + 50, x + 10, y - 50, MINT.dark, 0.8));
     }
     if (spread > 0) {
       mist(c, t, 520, 690, spread, 0.95 * spread);
@@ -291,7 +296,7 @@ export function tasting(ctx, t, s, { wide = 0 } = {}) { // wide 0..1 = it opens 
     if (t > falls) {
       const random = prng(80);
       for (let i = 0; i < 46; i++) {
-        const [fx, fy, r, late] = [1060 + 760 * random(), 742 + 100 * random(), 8 + 20 * random() ** 2, 0.3 * random()];
+        const [fx, fy, r, late] = [1060 + 760 * random(), 742 + 100 * random(), 8 + 20 * random() ** 2, 0.3 * random()].map((v, k, all) => (k === 1 && all[0] > 1360 ? 700 + (v - 742) * 0.4 : v)); // none under the word
         const u = lin(falls + late, falls + late + 0.42, t);
         if (!u) continue;
         const x = mix(1280 + 240 * random(), fx, u);
@@ -307,32 +312,32 @@ export function tasting(ctx, t, s, { wide = 0 } = {}) { // wide 0..1 = it opens 
       contact(c, px, py + long * 0.17, long * 0.62, '#2a1038', 0.65 * u, 0.2);
       caraway(c, px, py, long * mix(0.5, 1, u), tilt + 5 * (1 - u) + 0.07 * osc(t, 1, i));
     });
-    const last = 880;
+    const last = 846;
     words(c, t, spoken(s.T, 'spearmint', 'spearmint', spearmint - 0.05), 160, last, { size: 100, color: '#e9ffe9' });
     words(c, t, spoken(s.T, 'caraway', 'caraway', seeds - 0.05), 1764, last, { size: 100, color: '#ffe9c4', align: 'right' });
   };
   form(ctx, ALL, FLESH.deep);
   // the camera breathes in, step by step
   const near = kf(t, [[s.a, 1], [starts + 0.5, 1.05, s2], [spearmint - 0.7, 1.05], [spearmint + 0.2, 1.1, s2], [bite - 0.4, 1.1], [bite + 0.1, 1, s2], [rye + 0.3, 1], [seeds + 1.2, 1.05, s2]]) * (1 - wide) + wide;
-  scaled(ctx, 960 * (1 - near), 620 * (1 - near), near, (c) => mouth(c, { gape: clamp(gape, 0.3, 1.2) * (1 - wide) + 2.2 * wide, on: onTongue, between: bread }));
+  const k = mix(1, near, stage);
+  scaled(ctx, 960 * (1 - k), 620 * (1 - k), k, (c) => mouth(c, { gape: clamp(gape, 0.3, 1.2) * (1 - wide) + 2.2 * wide + gap, view, on: onTongue, between: bread }));
 }
 
 /** 2.07 → 2.08: we go in between the teeth, the hall stays outside as daylight */
-export function swallowed(ctx, u, { before, after }) {
+export function swallowed(ctx, u, { before, t }, next) {
   const share = q4(u);
   const { k, x, y } = OUTSIDE;
   const zoom = mix(1, k, share);
   const hall = sheet(0, before);
-  const picture = (c) => {
-    const [left, top] = [-x * k * share, -y * k * share];
-    c.drawImage(hall, left, top, W * zoom, H * zoom);
+  const view = (c) => {
+    c.drawImage(hall, -x * k * share, -y * k * share, W * zoom, H * zoom);
+    daylight(c, s2(u));
+    const clean = s2(lin(0.7, 1, u)); // the light of the line goes out of the wall, you and the tape are out of the picture by then
+    if (clean <= 0) return;
+    c.save();
+    c.globalAlpha *= clean;
+    outside(c);
+    c.restore();
   };
-  if (u >= 1) {
-    after(ctx);
-    return;
-  }
-  const inside = sheet(1, (c) => mouth(c, { gape: 1 + 1.15 * (1 - s2(lin(0.05, 1, u))) ** 1.3, view: () => {} }));
-  picture(ctx);
-  daylight(ctx, s2(u));
-  ctx.drawImage(inside, 0, 0);
+  tasting(ctx, t, next, { view, gap: 1.15 * (1 - s2(lin(0.05, 1, u))) ** 1.3, stage: s2(lin(0.3, 1, u)) });
 }

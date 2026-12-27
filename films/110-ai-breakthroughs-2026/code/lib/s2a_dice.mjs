@@ -6,8 +6,8 @@ import {
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { line } from './line.mjs';
 import { LINE, WHO } from './look.mjs';
-import { ALL, arm, contact, eye, hull, litPlate, turnBy } from './s2a_parts.mjs';
-import { CORNERS, die, dullDie, EDGES, height, LIES, ONE, roll, shadowOf, times, turn } from './s2a_die.mjs';
+import { ALL, arm, contact, eye, hull, litPlate } from './s2a_parts.mjs';
+import { CORNERS, die, dullDie, EDGES, height, roll, shadowOf, times, turn } from './s2a_die.mjs';
 
 const FELT = [[0, '#020b0c'], [0.3, '#062021'], [0.62, '#0f473f'], [0.85, '#1f6f58'], [1, '#4f9a6c']];
 /** Where things happen on the felt, in radii of the die */
@@ -30,7 +30,7 @@ const cells = memo('2a cells on the felt', () => {
 });
 /** Fifteen of them work, and the one made of letters. They lie well apart all over the field */
 const WORK = [[2, 1], [5, 4], [4, 8], [8, 2], [9, 6], [7, 10], [11, 9], [12, 4], [14, 1], [15, 7], [17, 10], [18, 3], [20, 6], [21, 9], [16, 5]].map(([column, row]) => row * 24 + column);
-const slotInRows = (i) => [X - 9.1 + (i % 8) * 2.6, i < 8 ? -12 : -9.3];
+const slotInRows = (i) => [X - 9.1 + (i % 8) * 2.6, i < 8 ? -12.6 : -9.9];
 /** Round your chair, open towards us */
 const slotRound = (i) => {
   const angle = (((20 + (i % 8) * 15) * Math.PI) / 180) * (i < 8 ? -1 : 1);
@@ -277,7 +277,7 @@ function seated(ctx, cam, t, w) {
   const tall = 7 * k * (0.945 + 0.055 * straight);
   const { look, hair } = WHO.you;
   const shape = [[-2.6, 1.4], [2.6, 1.4], [4.9, -2.6], [-0.2, -3.4]].map(([a, b]) => cam.see([x + a, 0, z + b]).slice(0, 2));
-  form(ctx, shape, '#021011bb'.slice(0, 7), null);
+  form(ctx, shape, '#021011');
   chair(ctx, cam, false);
   personF(ctx, px, py, tall, { t, look, hair, sit: 1, arms: 'none', nod: mix(-0.5, 0.05, clamp(straight)) + osc(t, 0.05), turn: 0.35 * osc(t, 1, 3, 1.4) * lin(w.sit + 0.5, w.sit + 1, t), l: 1, r: 0.45, shade: 0.5 });
   ctx.save();
@@ -313,19 +313,19 @@ function lampAbove(ctx, cam, t) {
 /** 16 WORKED, chalked on the felt */
 function sixteenWorked(ctx, cam, t, w) {
   const list = [['16', w.sixteen + 0.04], ['WORKED', w.worked - 0.02]];
-  const size = 4.4;
+  const size = 3.5;
   const widths = list.map(([text]) => widthOf(ctx, text, { size, sp: 0.06 }));
   let x = X - (widths[0] + widths[1] + 1.1) / 2;
   list.forEach(([text, start], i) => {
     const u = xo(lin(start, start + 0.4, t));
     if (u > 0 && cam.up > 30) {
-      const [px, py, k] = cam.see([x, 0, -4.7]);
+      const [px, py, k] = cam.see([x, 0, -5.9]);
       ctx.save();
       ctx.transform(1, 0, 0, cam.sin * 1.06, px, py);
       ctx.beginPath();
       ctx.rect(-0.4 * k, -4 * k, (widths[i] + 0.9) * k, 5.2 * k);
       ctx.clip();
-      type(ctx, text, 0, (1 - u) * 4.4 * k, { size: size * k, sp: 0.06 * k, color: i ? '#f3efe2' : '#ffe79a' });
+      type(ctx, text, 0, (u - 1) * 3.6 * k, { size: size * k, sp: 0.06 * k, color: i ? '#f3efe2' : '#ffe79a' });
       ctx.restore();
     }
     x += widths[i] + 1.1;
@@ -364,8 +364,8 @@ export function feltRide(ctx, t, s) {
   }
   sixteenWorked(ctx, cam, t, w);
 
-  if (cam.see([DOG[0], 0, DOG[1]])[1] < H + 500) {
-    const first = firstDie(t, w);
+  const first = firstDie(t, w);
+  if (cam.see([first.x, 0, first.z])[1] < H + 500) {
     shadow(ctx, cam, first, 1, { turn: first.way, spikes: first.spikes });
     onFelt(ctx, cam, first, 1, { turn: first.way, spikes: first.spikes, kind: 'ivory' });
     yourHand(ctx, cam, t, w);
@@ -400,5 +400,3 @@ export function feltRide(ctx, t, s) {
   }
   lampAbove(ctx, cam, t);
 }
-
-export { ONE, LIES, turnBy };

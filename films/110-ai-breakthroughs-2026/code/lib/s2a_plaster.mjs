@@ -53,7 +53,7 @@ function unitWord(ctx, x, flip) {
 
 // ── 2.29 ──
 const near = () => memo('2a tape near', () => art('2a tape near', W + 120, H + 120, (c) => {
-  c.drawImage(litPlate('tape near', W + 120, H + 120, [1400, 330], 1050, [[0, '#14183e'], [0.4, '#4a4678'], [0.75, '#a87a78'], [1, '#ffd49a']], { low: 0.08, high: 0.9, seed: 162 }), 0, 0);
+  c.drawImage(litPlate('tape near', W + 120, H + 120, [1400, 330], 680, [[0, '#14183e'], [0.4, '#4a4678'], [0.75, '#a87a78'], [1, '#ffd49a']], { low: 0.08, high: 0.9, seed: 162 }), 0, 0);
 }));
 const BAND = { x: 960, y: 520, tilt: -0.045 };
 const pullOf = (t, s) => -90 * lin(s.a - 0.6, s.w('how soon') - 0.1, t) - 60 * s2(lin(s.w('how soon') - 0.12, s.w('how soon') + 0.22, t)) - 26 * lin(s.w('how soon'), s.b + 0.9, t);
@@ -62,8 +62,8 @@ export function feetToDays(ctx, t, s, { tape = true } = {}) {
   form(ctx, ALL, '#14183e');
   ctx.drawImage(near(), -60, -60);
   halo(ctx, 1500, 250, 560, '#ffd9a8', 0.35, { grain: 0.1 });
-  if (!tape) return;
   halo(ctx, 960, BAND.y + 190, 1500, '#0a0c26', 0.6, { op: 'source-over', flat: 0.13, grain: 0 });
+  if (!tape) return;
   ctx.save();
   ctx.translate(BAND.x, BAND.y + 4 * osc(t));
   ctx.rotate(BAND.tilt);
@@ -71,9 +71,13 @@ export function feetToDays(ctx, t, s, { tape = true } = {}) {
   const flip = lin(soon - 0.1, soon + 0.2, t);
   unitWord(ctx, 0, s2(flip));
   ctx.restore();
-  // your fingers hold it at the right
+  holding(ctx, t, s);
+}
+/** Your fingers hold the tape at the right. away 0..1 = they let go and leave the picture */
+function holding(ctx, t, s, away = 0) {
+  if (away >= 1) return;
   const options = { look: GLOVE, plain: true, girth: 1.06, pose: POSE.fold, yaw: 196, pitch: 0.6, roll: -62, t, l: 0.4, r: 0.9, top: 0.7, shade: 0.75 };
-  const grip = [1560 + pullOf(t, s) * 0.5, 520 + 120];
+  const grip = [1560 + pullOf(t, s) * 0.5 + 420 * away, 520 + 120 + 760 * away];
   const [x, y] = aim(grip, 'thumb', 660, options);
   hand(ctx, x, y, 660, { ...options, elbow: [x + 700, y + 560] });
 }
@@ -103,7 +107,7 @@ export function disc(ctx, x, y, r, { u = 1, long = LONG, shown = 1, soft = 1 } =
   const half = mix(long, r, u);
   const corner = Math.min(r, mix(4, r, s2(Math.min(1, u * 1.6))));
   const shape = (more) => (c) => c.roundRect(x - r - more, y - half - more, 2 * (r + more), 2 * (half + more), corner + more);
-  if (soft) form(ctx, (c) => c.roundRect(x - r + 5, y - half + 11, 2 * r, 2 * half, corner), '#6b3f38');
+  if (soft) form(ctx, (c) => c.roundRect(x - r * 0.97, y - half + r * 0.07, 2 * r, 2 * half, corner), '#6b3f38');
   form(ctx, shape(0), TAPE.base, (c) => { c.save(); c.translate(x, y); c.rotate(-Math.PI / 2); c.drawImage(cloth(), -8 * r, -r, 16 * r, 2 * r); c.restore(); },
     sh(x - 1.13 * r, 0, x - 0.4 * r, 0, TAPE.lit, 0.8 * (1 - u)), sh(x + 1.07 * r, 0, x + 0.4 * r, 0, TAPE.dark, 0.6 * (1 - u)), sh(x - r, y - r, x + r * 0.2, y + r * 0.2, TAPE.lit, 0.85 * u), sh(x + r, y + r, x, y, TAPE.dark, 0.6 * u));
   ctx.save();
@@ -125,7 +129,7 @@ export function disc(ctx, x, y, r, { u = 1, long = LONG, shown = 1, soft = 1 } =
   if (shown > 0) form(ctx, (c) => c.arc(x, y, r * 0.8, 0, 7), null, (c) => type(c, '16', x, y + r * 0.37 + r * 1.5 * (1 - shown), { size: r * 1.08, align: 'center', color: TAPE.ink }));
 }
 const back = () => memo('2a behind the arm', () => art('2a behind the arm', W + 120, H + 120, (c) => {
-  c.drawImage(litPlate('behind the arm', W + 120, H + 120, [1240, 240], 1000, [[0, '#0f2e3c'], [0.4, '#2a6c6c'], [0.75, '#7fbf9f'], [1, '#e4f0c4']], { low: 0.08, high: 0.93, seed: 163 }), 0, 0);
+  c.drawImage(litPlate('behind the arm', W + 120, H + 120, [1240, 240], 640, [[0, '#0f2e3c'], [0.4, '#2a6c6c'], [0.75, '#7fbf9f'], [1, '#e4f0c4']], { low: 0.08, high: 0.93, seed: 163 }), 0, 0);
   c.translate(60, 60);
   form(c, box(-60, 520, W + 120, 14), '#1a4a54', sh(0, 518, 0, 534, '#b9e6c0', 0.5));
 }));
@@ -151,10 +155,12 @@ function sleeve(ctx, x) {
   for (const [dx, w] of [[86, 54], [30, 56]]) form(ctx, limb([[x + dx, top - 26], [x + dx - 14, top + 60], [x + dx - 20, (top + foot) / 2], [x + dx - 14, foot - 60], [x + dx, foot + 26]], [w * 0.6, w, w * 1.04, w, w * 0.6]), base, sh(x + dx - w * 1.2, 0, x + dx, 0, light, 0.8), sh(x + dx + w, 0, x + dx + w * 0.2, 0, dark, 0.7), sh(0, foot + 40, 0, foot - 200, dark, 0.7));
 }
 const when = (s) => ({ hold: s.w('hold'), arm: s.w('arm'), number: s.w('number'), sixteen: s.w('sixteen') });
-/** How the strip lies: share of its way round the arm, and how round it is */
+/** The arm breathes a little, and lies still when the plaster has to be in its exact place */
+const endOf = (s) => Math.min(s.b, s.T.MR(3)); // the break comes at the cut
+const liftOf = (t, s) => 5 * osc(t, 1, 1) * (1 - s2(lin(endOf(s) - 0.6, endOf(s) - 0.05, t)));
 export function yourArm(ctx, t, s, { strip = true } = {}) {
   const w = when(s);
-  const end = s.b;
+  const end = endOf(s);
   form(ctx, ALL, '#0f2e3c');
   const k = mix(1.1, 1, s2(lin(s.a - 0.4, end - 0.02, t))); // draws back to the plaster's exact place
   ctx.save();
@@ -167,8 +173,7 @@ export function yourArm(ctx, t, s, { strip = true } = {}) {
   // far behind you look away, on purpose
   const away = s2(lin(w.hold - 0.1, w.hold + 0.5, t));
   personF(ctx, 330 + deep, 742, 640, { t, look: WHO.you.look, hair: WHO.you.hair, arms: 'down', turn: mix(0.1, -0.85, away), nod: mix(0, 0.5, away) + 0.06 * osc(t, 1, 2), lean: -20 * away, l: 0.4, r: 1 });
-  const lift = 5 * osc(t, 1, 1) * (1 - s2(lin(end - 0.6, end - 0.05, t)));
-  ctx.translate(0, lift);
+  ctx.translate(0, liftOf(t, s));
   form(ctx, (c) => blob(c, [[-160, 840], [500, 900], [1200, 890], [2100, 960], [2100, 1240], [-160, 1240]]), null, (c) => { c.globalAlpha *= 0.6; sh(0, 800, 0, 1010, '#071c28', 1)(c); });
   ctx.drawImage(bareArm(), -160, 180);
   if (strip) {
@@ -197,15 +202,25 @@ export function roundTheArm(ctx, u, { t, s }, next) {
   ctx.drawImage(fresh, x + W + 40, 0);
   form(ctx, box(x + W - 10, -60, 60, H + 120), '#0f2e3c', sh(x + W - 12, 0, x + W + 30, 0, '#b9e6c0', 0.5));
   // the strip: full width → upright, as long as the arm is thick. In the end it is the one that lies on the arm
-  const k = mix(1.1, 1, s2(lin(next.a - 0.4, next.b - 0.02, t)));
+  const k = mix(1.1, 1, s2(lin(next.a - 0.4, endOf(next) - 0.02, t)));
   const long = mix(1300, LONG * k, s2(lin(0.2, 1, u)));
   ctx.save();
-  ctx.translate(mix(BAND.x, PLASTER.x, share), mix(BAND.y + 4 * osc(t), PLASTER.y, share));
+  const foot = PLASTER.y + liftOf(t, next) * k;
+  ctx.translate(mix(BAND.x, PLASTER.x, share), mix(BAND.y + 4 * osc(t), foot, share));
   ctx.rotate(mix(BAND.tilt, -Math.PI / 2, s2(u)));
   ctx.transform(k ** share, 0, 0, k ** share, 0, 0);
-  contact(ctx, 0, 40, long, '#0a0c26', 0.4 * (1 - share), 0.2);
+  contact(ctx, 0, 40, long, '#0a0c26', 0.4 * s2(lin(0, 0.3, u)) * (1 - share), 0.2);
   band(ctx, long / k ** share, pullOf(t, s));
   const word = 1 - s2(lin(0, 0.45, u));
   if (word > 0.02) { ctx.save(); ctx.transform(1, 0, 0, word, 0, 0); unitWord(ctx, 0, 1); ctx.restore(); }
+  ctx.restore();
+  holding(ctx, t, s, lin(0, 0.5, u) ** 1.6);
+  const lies = s2(lin(0.8, 1, u)); // the last bit of the way it takes on the light of the arm
+  if (lies <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= lies;
+  ctx.translate(PLASTER.x, foot);
+  ctx.transform(k, 0, 0, k, 0, 0);
+  disc(ctx, 0, 0, PLASTER.r, { u: roundness(t, when(next)), shown: 0 });
   ctx.restore();
 }

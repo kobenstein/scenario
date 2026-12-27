@@ -39,7 +39,7 @@ const GRAPE = (() => {
 const FLOOR = 884;
 const CLUSTER = { x: 1010, y: 372, r: 84 };
 const under = () => memo('2a under the lens', () => art('2a under the lens', W + 120, H + 120, (c) => {
-  c.drawImage(litPlate('under the lens', W + 120, H + 120, [1070, 420], 900, [[0, '#0d2446'], [0.4, '#1f5a72'], [0.75, '#5fae9f'], [1, '#b9ecd0']], { low: 0.05, high: 0.93, seed: 152 }), 0, 0);
+  c.drawImage(litPlate('under the lens', W + 120, H + 120, [1070, 420], 680, [[0, '#0d2446'], [0.4, '#1f5a72'], [0.75, '#5fae9f'], [1, '#b9ecd0']], { low: 0.05, high: 0.93, seed: 152 }), 0, 0);
   c.translate(60, 60);
   form(c, box(-60, FLOOR, W + 120, 260), '#14365a', sh(0, FLOOR - 6, 0, FLOOR + 60, '#9fdcc4', 0.6), sh(0, H + 60, 0, FLOOR + 40, '#0a1a38', 0.8));
 }));
@@ -108,9 +108,9 @@ export function intoTheGlove(ctx, u, { t, s }, next) {
 }
 
 // ── 2.25 · forty-six billion grains ──
-const SAND = ['#d9b27c', '#ffe9b8', '#7a5340'];
+const SAND = ['#c39a67', '#ffe9b8', '#7a5340'];
 const yard = () => memo('2a yard', () => art('2a yard', W + 120, H + 120, (c) => {
-  c.drawImage(litPlate('yard sky', W + 120, H + 120, [1150, 640], 1150, [[0, '#123a4c'], [0.4, '#2f7a78'], [0.75, '#8cc9a4'], [1, '#f3e8b4']], { low: 0.08, high: 0.94, seed: 155 }), 0, 0);
+  c.drawImage(litPlate('yard sky', W + 120, H + 120, [1150, 640], 740, [[0, '#123a4c'], [0.4, '#27686b'], [0.75, '#78b796'], [1, '#f3e8b4']], { low: 0.08, high: 0.94, seed: 155 }), 0, 0);
   c.translate(60, 60);
   form(c, box(-60, FLOOR - 24, W + 120, 300), '#5a5648', sh(0, FLOOR - 30, 0, FLOOR + 50, '#d9c48c', 0.7), sh(0, H + 60, 0, FLOOR + 60, '#2a2a3c', 0.8));
 }));
@@ -156,17 +156,22 @@ const TIP = [806, 690]; // where the sand leaves the truck
 const sandWhen = (s) => ({ forty: s.w('forty-six'), billion: s.w('billion'), program: s.w('a program'), picked: s.w('picked'), one: s.w('one') });
 /** The grain at the tip of the line at the end of 2.25 */
 const HELD = [1010, 214];
-export function sandHill(ctx, t, s, { grain = true } = {}) {
+/** How much of the sand has been poured, and how far the hill has grown */
+const poured = (t, w) => {
+  const pours = lin(w.forty - 0.7, w.program - 0.3, t);
+  return [pours, s2(pours) * 0.5 + pours * 0.5];
+};
+const hillShape = (g) => [...hill(g), [960 + 900, FLOOR + 60], [960 - 900, FLOOR + 60]];
+export function sandHill(ctx, t, s, { grain = true, heap = true } = {}) {
   const w = sandWhen(s);
   form(ctx, ALL, '#123a4c');
   ctx.drawImage(yard(), -60, -60);
-  const pours = lin(w.forty - 0.7, w.program - 0.3, t);
-  const g = s2(pours) * 0.5 + pours * 0.5;
+  const [pours, g] = poured(t, w);
   const running = t > w.forty - 0.75 && t < w.program - 0.2;
   const tip = s2(lin(w.forty - 1.1, w.forty - 0.4, t)) * (1 - 0.3 * s2(lin(w.program - 0.3, w.program + 0.5, t)));
   truck(ctx, t, 260, FLOOR + 30, tip, running ? 0.006 * Math.sin(t * 50) : 0);
-  if (t < w.billion + 0.6) capsules(ctx, 1e6, { first: 0, last: 1 }); // they lie where they fell, until the sand covers them
-  const shape = [...hill(g), [960 + 900, FLOOR + 60], [960 - 900, FLOOR + 60]];
+  if (heap && t < w.billion + 0.6) capsules(ctx, 1e6, { first: 0, last: 1 }); // they lie where they fell, until the sand covers them
+  const shape = hillShape(g);
   const [dip, out] = [s2(lin(w.program - 0.1, w.picked - 0.28, t)), s2(lin(w.picked - 0.12, w.one - 0.02, t))];
   if (g > 0.001) form(ctx, shape, SAND[0], (c) => { c.drawImage(grains(), 60, FLOOR + 40 - 700); }, sh(1700, 260, 1000, 640, SAND[1], 0.75), sh(200, 900, 900, 620, SAND[2], 0.8));
   if (g > 0.001) form(ctx, box(-60, FLOOR + 32, W + 120, 30), null, (c) => sh(0, FLOOR + 30, 0, FLOOR + 62, '#5a5648', 1)(c));
@@ -228,11 +233,21 @@ export function goldGrain(ctx, x, y, r, t) {
 export function heapStays(ctx, u, { t, s }, next) {
   const share = q4(u);
   const x = -(W + 40) * share;
-  const [old, fresh] = [sheet(0, (c) => hardGerm(c, t, s, { heap: false })), sheet(1, (c) => sandHill(c, t, next))];
+  const [old, fresh] = [sheet(0, (c) => hardGerm(c, t, s, { heap: false })), sheet(1, (c) => sandHill(c, t, next, { heap: false }))];
   ctx.drawImage(old, x, 0);
   ctx.drawImage(fresh, x + W + 40, 0);
   form(ctx, box(x + W - 10, -60, 60, H + 120), '#0d2446', sh(x + W - 12, 0, x + W + 30, 0, '#9fdcc4', 0.5));
+  const [pours, g] = poured(t, sandWhen(next));
+  ctx.save();
+  if (pours > 0) { // where the hill has come in already, it lies in front of the heap
+    ctx.beginPath();
+    ctx.rect(-60, -60, W + 120, H + 120);
+    hillShape(g).forEach(([px, py], i) => (i ? ctx.lineTo(px + x + W + 40, py) : ctx.moveTo(px + x + W + 40, py)));
+    ctx.closePath();
+    ctx.clip('evenodd');
+  }
   capsules(ctx, t, hits(s));
+  ctx.restore();
 }
 // ── 2.26 and 2.27 · the mouse ──
 const FIELD = { x: 1010, y: 214, step: 84, r: 35 };
@@ -240,7 +255,7 @@ const HIT = [4, 5];
 const LEFT = [6, 7];
 const place = (i, j) => [FIELD.x + i * FIELD.step, FIELD.y + j * FIELD.step * 0.84];
 const night = () => memo('2a mouse night', () => art('2a mouse night', W + 120, H + 120, (c) => {
-  c.drawImage(litPlate('mouse night', W + 120, H + 120, [560, 560], 1050, [[0, '#0f1f44'], [0.4, '#28487a'], [0.75, '#7a8fb4'], [1, '#f3d8b4']], { low: 0.1, high: 0.9, seed: 159 }), 0, 0);
+  c.drawImage(litPlate('mouse night', W + 120, H + 120, [560, 560], 700, [[0, '#0f1f44'], [0.4, '#28487a'], [0.75, '#7a8fb4'], [1, '#f3d8b4']], { low: 0.1, high: 0.9, seed: 159 }), 0, 0);
 }));
 /** A mouse asleep on cotton wool, a tiny bandage round its back. (x, y) = the middle of the cotton's foot, k = size */
 function mouse(ctx, t, x, y, k) {
@@ -306,7 +321,7 @@ function dish(ctx, t, bowl, w) {
   const y = RIM.y + 760 * (1 - bowl);
   contact(ctx, x, 968 + 500 * (1 - bowl), 640, '#0a1430', 0.7 * bowl, 0.1);
   const wall = (c) => { c.moveTo(x - rx, y); c.bezierCurveTo(x - rx + 24, y + 260, x - rx * 0.66, y + 440, x - rx * 0.44, y + 452); c.lineTo(x + rx * 0.44, y + 452); c.bezierCurveTo(x + rx * 0.66, y + 440, x + rx - 24, y + 260, x + rx, y); };
-  form(ctx, wall, '#d6dbe2', sh(x - rx, y, x - rx * 0.1, y + 160, '#fffdf4', 0.85), sh(x + rx, y + 380, x, y + 120, '#5c6c98', 0.7));
+  form(ctx, wall, '#c3cad8', sh(x - rx, y, x - rx * 0.1, y + 160, '#fffdf4', 0.75), sh(x + rx, y + 380, x - rx * 0.2, y + 120, '#46568a', 0.8));
   form(ctx, (c) => c.ellipse(x, y, rx, ry, 0, 0, 7), '#eef0ee', sh(x - rx, 0, x + rx, 0, '#ffffff', 0.8));
   form(ctx, (c) => c.ellipse(x, y + 8, rx - 26, ry - 16, 0, 0, 7), '#8fa0c0', sh(x + rx, y, x - rx * 0.2, y, '#f4f6f4', 0.8), sh(x, y - ry, x, y, '#4a5a88', 0.75));
   // both in the dish, from where they were
@@ -335,7 +350,7 @@ function fallingGrain(ctx, t, next, share) {
   const lands = mouseWhen(next).left - 0.42;
   const [hx, hy] = place(...HIT);
   const v = lin(next.a - 0.1, lands, t);
-  goldGrain(ctx, mix(HELD[0], hx + 40, s2(v)), mix(mix(HELD[1] + 18, 150, share), hy + 34, v ** 3), 26, t);
+  goldGrain(ctx, mix(HELD[0], hx + 40, s2(v)), mix(mix(HELD[1] + 18, 150, share), hy + 34, v ** 3), mix(30, 24, s2(v)), t);
 }
 export function mouseNight(ctx, t, s) {
   asleep(ctx, t, s);
@@ -366,5 +381,5 @@ export function rimToRoll(ctx, u, { t, s }, next) {
   }
   const v = q4(0.5 + 0.5 * ((u - half) / (1 - half))) * 2 - 1;
   footUp(ctx, t, next);
-  if (v < 1) coil(ctx, mix(960, tx, v), mix(540, ty, v), mix(1160, tr, v ** 0.6), 1.5 + 3 * v, { light: [mix(-1, 1, v), -1] });
+  if (v < 1) coil(ctx, mix(960, tx, v), mix(540, ty, v), mix(1160, tr, v ** 0.8), 1.5 + 3 * v, { light: [mix(-1, 1, v), -1] });
 }

@@ -78,7 +78,7 @@ const dishBack = () => litPlate('dish glass', W + 120, 860, [1020, 830], 900, [[
 const jelly = () => memo('2a jelly', () => plate(W + 120, 420, (x, y) => {
   const middle = Math.exp(-(((x - 1000) / 900) ** 2));
   return y < 160 ? 0.32 + 0.5 * middle * (0.45 + y / 290) : 0.55 + 0.45 * middle - (y - 160) / 700;
-}, [[0, '#0d3a3c'], [0.4, '#2f8f74'], [0.72, '#b9dc8c'], [1, '#fff0b4']], { grain: 0.28, seed: 32 }));
+}, [[0, '#0d3a3c'], [0.4, '#277c69'], [0.76, '#9fcb80'], [1, '#fdeaac']], { grain: 0.28, seed: 32 }));
 /** Height of the jelly's surface seen from the front: it curves like the dish */
 const surface = (x, z = 0) => DISH.floor + z * 120 - 46 * (1 - ((x - 960) / 1200) ** 2) * (1 - z);
 
@@ -116,9 +116,9 @@ const drops = memo('2a drops', () => {
 });
 
 const sliding = (t, s) => mix(18, -18, lin(s.a, s.b, t));
-/** fat: false leaves out the one that will get up */
-export function dish(ctx, t, s, { fat = true } = {}) {
-  const [never, attack, bacteria] = [s.w('never left'), s.w('attack'), s.w('bacteria')];
+/** fat: false leaves out the one that will get up, front: false what stands in front of it */
+export function dish(ctx, t, s, { fat = true, front = true } = {}) {
+  const [never, bacteria] = [s.w('never left'), s.w('bacteria')];
   const slide = sliding(t, s);
   form(ctx, ALL, '#04101a');
   // the lab outside, far away and out of focus: lamps over a bench
@@ -167,7 +167,14 @@ export function dish(ctx, t, s, { fat = true } = {}) {
     rod(ctx, x, y, w, h, { t, ...how });
   }
 
-  // the small fat one in front, and what happens to it
+  if (front) inFront(ctx, t, s);
+  // front glass: one long reflection close to the lens
+  form(ctx, [[1300, -60], [1420, -60], [1110, H + 60], [930, H + 60]], rgba('#e6fff0', 0.045));
+}
+/** What happens in the dish in front of the fat one: the small one, the golden die that rolls up to it, and the five that hop out */
+function inFront(ctx, t, s) {
+  const [attack, bacteria] = [s.w('attack'), s.w('bacteria')];
+  const slide = sliding(t, s);
   const dock = bacteria - 0.34;
   const u = lin(attack - 1.15, dock, t);
   const dieX = mix(2060, 648, 1 - (1 - u) ** 1.6);
@@ -217,8 +224,6 @@ export function dish(ctx, t, s, { fat = true } = {}) {
     contact(ctx, dieX, 842, 130, '#0b3a3a', 0.7, 0.24);
     die(ctx, dieX + (burst > 0 ? 60 * xo(lin(0, 0.5, burst)) : 0), y, 92, { turn: way, up: 18, spikes: 1, kind: 'gold', numbers: 0, lamp: [0.2, -0.45, 0.87] });
   }
-  // front glass: one long reflection close to the lens
-  form(ctx, [[1300, -60], [1420, -60], [1110, H + 60], [930, H + 60]], rgba('#e6fff0', 0.045));
 }
 
 /** 2.03 → 2.04: the rim of the dish grows up around the feet of your chair until it stands higher than you */
@@ -401,9 +406,14 @@ export function doorway(ctx, t, s, { man = true, legs = 1, aside = 0, up: raised
   const greyX = t < hit ? mix(startX, hitX, goes ** 1.5) : mix(hitX, restX, 1 - (1 - back) ** 2) + cam;
   const up = t < hit ? 30 * Math.abs(Math.sin(goes * 11)) + 210 * goes ** 6 : (4 * back * (1 - back) * 260 + 210 * (1 - back)) + 40 * Math.abs(Math.sin(lin(hit + 0.75, hit + 1.1, t) * Math.PI)) * (1 - lin(hit + 0.75, hit + 1.1, t));
   const greyWay = times(roll([1, 0], t < hit ? goes * 7 : 7 - back * 9), turn([0, 1, 0], 0.4));
-  if (man) guard(ctx, t, s, aside);
-  contact(ctx, greyX, 940, 130, '#03060f', 0.8 * (1 - up / 420), 0.2);
-  die(ctx, greyX, 938 - 96 - up, 82, { turn: greyWay, up: 16, spikes: 1, kind: 'grey', numbers: 0, lamp: [0.75, 0.3, 0.58] });
+  let standing = false;
+  const stand = () => { // he stands between those that are through and those that still wait, the grey one before him
+    if (standing) return;
+    standing = true;
+    if (man) guard(ctx, t, s, aside);
+    contact(ctx, greyX, 940, 130, '#03060f', 0.8 * (1 - up / 420), 0.2);
+    die(ctx, greyX, 938 - 96 - up, 82, { turn: greyWay, up: 16, spikes: 1, kind: 'grey', numbers: 0, lamp: [0.75, 0.3, 0.58] });
+  };
 
   // the written ones: every one a little different. They stop, he compares, and they are through
   const written5 = [
@@ -411,7 +421,7 @@ export function doorway(ctx, t, s, { man = true, legs = 1, aside = 0, up: raised
   ].map((one, i) => {
     const waits = 800 - i * 100;
     const come = 1 - (1 - lin(written - 0.75 + 0.07 * i, written + 0.25 + 0.05 * i, t)) ** 2.2;
-    const through = lin(got - 0.16 + 0.1 * i, got + 0.44 + 0.1 * i, t) ** 1.3;
+    const through = lin(got - 0.18 + 0.08 * i, got + 0.42 + 0.08 * i, t) ** 1.3;
     const px = mix(mix(-240 - 130 * i, waits, come), x + one.lane, s2(clamp(through * 1.7)));
     const deep = mix(one.z, -96, s2(clamp((through - 0.35) / 0.65)));
     const size = one.r * (1 - 0.32 * s2(clamp((through - 0.3) / 0.7)));
@@ -420,6 +430,7 @@ export function doorway(ctx, t, s, { man = true, legs = 1, aside = 0, up: raised
     return { ...one, px, deep, size, gone, way, hop: 26 * Math.abs(Math.sin((t - i * 0.13) * 6.5)) * (1 - through) * lin(written + 0.3, written + 0.5, t) };
   }).filter(({ gone, px }) => gone < 1 && px > -200).sort((a, b) => a.deep - b.deep);
   for (const { px, deep, size, way, hop, spikes, gone } of written5) {
+    if (deep >= -30) stand();
     const ground = floor + 58 + deep;
     ctx.save();
     if (deep < -30) { // under the door
@@ -432,6 +443,7 @@ export function doorway(ctx, t, s, { man = true, legs = 1, aside = 0, up: raised
     die(ctx, px, ground - size * 1.08 - hop, size, { turn: way, up: 16, spikes, kind: 'gold', numbers: 0, lamp: [0.7, 0.35, 0.62] });
     ctx.restore();
   }
+  stand();
 }
 
 /** 2.04 → 2.05: the fat one gets up. It rises out of the jelly, and where it stands, there is a door */
@@ -439,7 +451,7 @@ export function getsUp(ctx, u, { t, s }, next) {
   const share = q4(u);
   const grown = s2(lin(0.02, 0.96, u));
   const picture = sheet(0, (c) => doorway(c, t, next, { man: false, legs: s2(lin(0.45, 1, grown)) }));
-  const away = sheet(1, (c) => dish(c, t, s, { fat: false }));
+  const away = sheet(1, (c) => dish(c, t, s, { fat: false, front: false }));
   // the dish sinks out of the picture like a floor that is lowered, and over its rim the street comes down
   const y = mix(0, H + 90, share);
   ctx.drawImage(picture, 0, Math.min(0, y - H + 70 * (1 - share)));
@@ -455,4 +467,9 @@ export function getsUp(ctx, u, { t, s }, next) {
   ctx.restore();
   // it stands up while everything else goes by
   bouncer(ctx, HE.x + pan(t, next), HE.y, { ...hisMoves(t, next), grown, from: asleep(t, sliding(t, s)) });
+  if (y > H) return;
+  ctx.save(); // the little ones go down with their dish, in front of its legs
+  ctx.translate(0, y);
+  inFront(ctx, t, s);
+  ctx.restore();
 }

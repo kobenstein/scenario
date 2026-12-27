@@ -6,7 +6,7 @@ import { hand, POSE } from '../../../../bausatz/hands.mjs';
 import { line } from './line.mjs';
 import { WHO } from './look.mjs';
 import { ALL, box, contact, litPlate, sheet } from './s2a_parts.mjs';
-import { flowers, mirrored, petal, petals } from './s2a_mirror.mjs';
+import { flowers, mirrored, petal, petals, pillInHand } from './s2a_mirror.mjs';
 
 const TOP = 800; // the upper edge of the counter
 const MIRROR = [640, 84, 640, 436];
@@ -140,7 +140,11 @@ function tumbler(ctx, t, x, y, h, i, wave) {
   ctx.rotate(0.07 * osc(t, 1, i * 2.1) + 0.34 * wave);
   ctx.drawImage(tinyHand(), -size * 0.41, -size / 2, size * 0.83, size);
   ctx.restore();
-  for (const [dx, dy, r] of [[-0.12, 0.6, 0.012], [0.14, 0.68, 0.016], [0.1, 0.24, 0.01]]) form(ctx, (c) => c.arc(x + dx * h, y - h * (0.1 + ((dy + t * 0.12) % 0.68)), r * h, 0, 7), '#d8ffe8');
+  for (const [dx, dy, r] of [[-0.12, 0.6, 0.012], [0.14, 0.68, 0.016], [0.1, 0.24, 0.01]]) {
+    const up = (dy + t * 0.12) % 0.68;
+    const size2 = r * h * s2(lin(0, 0.08, up)) * s2(lin(0.68, 0.6, up)); // they are born small and burst small
+    if (size2 > 0.1) form(ctx, (c) => c.arc(x + dx * h, y - h * (0.1 + up), size2, 0, 7), '#d8ffe8');
+  }
   form(ctx, (c) => c.ellipse(x, y - h * 0.8, b * 0.94, h * 0.035, 0, 0, 7), '#7fdcb8', sh(x - b, 0, x + b, 0, '#eafff2', 0.8));
   for (const side of [-1, 1]) form(ctx, limb([[x + side * a, y - 2], [x + side * b, y - h]], [2.4, 1.6]), '#e4fff2');
   form(ctx, limb([[x - a * 0.78, y - h * 0.1], [x - b * 0.82, y - h * 0.9]], [1.4, 3.4]), '#f4fff8');
@@ -162,13 +166,15 @@ function book(ctx, x, y, flick) {
     }
   }
   for (let i = 0; i < 6; i++) { // six pages are always in the air while it leafs
-    const run = (flick - 0.03) * 24 - i / 6;
+    const run = (flick - 0.03) * 8.5 - i / 6;
     const own = run - Math.floor(run);
-    if (run < 0 || Math.floor(run) >= 21 || own < 0.02 || own > 0.98) continue;
+    if (run <= 0 || run >= 7) continue;
     const a = Math.PI * own;
     const curl = Math.sin(a) * 0.7;
-    const root = [x, y - 13 - mix(thick(1), thick(-1), own)];
-    const at = (r, more) => [root[0] + Math.cos(a - curl * r * 0.8) * 196 * r, root[1] - Math.sin(a - curl * r * 0.8) * 196 * r * 0.92 - more];
+    const z = mix(thick(1), thick(-1), own);
+    const root = [x, y - 13 - z];
+    const lies = Math.cos(a) ** 6 * Math.min(1, z / 40); // flat on the pile it follows the bend of the pile
+    const at = (r, more) => [root[0] + Math.cos(a - curl * r * 0.8) * 196 * r, root[1] + lies * (0.1 * r * z - 16 * Math.sin(Math.PI * Math.min(1, r * 1.25))) - Math.sin(a - curl * r * 0.8) * 196 * r * 0.92 - more];
     const edge = Array.from({ length: 9 }, (_, n) => at(n / 8, 0));
     form(ctx, [...edge, ...edge.map(([px, py]) => [px, py + 9]).reverse()], '#fff7dc', sh(x + 200, 0, x - 200, 0, '#a8988a', 0.5));
   }
@@ -184,9 +190,9 @@ const vase = (ctx, [x, y, h], kind) => { contact(ctx, x, y + 3, 62, '#1a0d18', 0
 const route = (w) => {
   const [a, b, c1, pour] = [[374, 338 - 40], [546, 206 - 40], [202, 470 - 40], [806, 584]];
   return [
-    [w.robot - 1, 800, 470, 0], [w.robot + 0.5, 740, 430, 0], [w.decided - 0.16, ...a, 0], [w.decided, ...a, 1], [w.decided + 0.36, a[0] + 90, a[1] + 60, 1], [w.decided + 0.6, a[0] + 96, a[1] + 64, 1], // takes one, thinks
-    [w.thousands + 0.2, ...a, 1], [w.thousands + 0.3, ...a, 0], [w.alone - 0.62, ...b, 0], [w.alone - 0.5, ...b, 1], [w.alone + 0.1, ...pour, 1], [w.alone + 0.6, ...pour, 1], [w.mix + 0.2, ...b, 1], [w.mix + 0.28, ...b, 0],
-    [w.next + 0.02, ...c1, 0], [w.next + 0.1, ...c1, 1], [w.next + 0.6, ...pour, 1], [w.next + 1.1, ...pour, 1],
+    [w.robot - 1, 800, 470, 0], [w.robot + 0.5, 740, 430, 0], [w.decided - 0.16, ...a, 0], [w.decided, ...a, 1], [w.decided + 0.34, a[0] + 90, a[1] + 60, 1], [w.decided + 0.46, a[0] + 94, a[1] + 63, 1], // takes one, thinks
+    [w.thousands + 0.04, ...a, 1], [w.thousands + 0.1, ...a, 0], [w.alone - 0.5, ...b, 0], [w.alone - 0.42, ...b, 1], [w.alone + 0.14, ...pour, 1], [w.alone + 0.58, ...pour, 1], [w.mix + 0.28, ...b, 1], [w.mix + 0.36, ...b, 0],
+    [w.next + 0.12, ...c1, 0], [w.next + 0.2, ...c1, 1], [w.next + 0.68, ...pour, 1], [w.next + 1.1, ...pour, 1],
   ];
 };
 const along = (t, keys, i) => kf(t, keys.map((key, n) => (n ? [key[0], key[i], s2] : [key[0], key[i]])));
@@ -197,15 +203,20 @@ export function lastHand(t, s) {
   const k = 2 * drifted(t, s, when(s));
   return [960 + (GLASSES[3] - 1236) * k, 640 + (TOP + 40 - 188 * 0.41 - 750) * k, 188 * 0.72 * k];
 }
-export function bar(ctx, t, s, { vases = true } = {}) {
+/** The camera: a place [x, y] of the bar is on the screen at left + x · k, top + y · k */
+function lens(t, s) {
   const w = when(s);
-  const near = s2(lin(w.next + 0.36, w.found - 0.12, t));
-  const drift = drifted(t, s, w);
-  const k = mix(1, 2, near) * drift;
+  const near = s2(lin(w.next + 0.3, w.found + 0.02, t));
+  const k = mix(1, 2, near) * drifted(t, s, w);
   const from = [mix(960, 1236, near), mix(600, 430 + 320, near)]; // this place of the world stays at …
   const to = [960, mix(600, 640, near)];
+  return { near, k, left: to[0] - from[0] * k, top: to[1] - from[1] * k };
+}
+export function bar(ctx, t, s, { vases = true } = {}) {
+  const w = when(s);
+  const { near, k, left, top } = lens(t, s);
   form(ctx, ALL, '#071a26');
-  scaled(ctx, to[0] - from[0] * k, to[1] - from[1] * k, k, (c) => {
+  scaled(ctx, left, top, k, (c) => {
     c.drawImage(backbar(), -60, -60);
     pane(c, t);
     // the mirror counts
@@ -230,20 +241,21 @@ export function bar(ctx, t, s, { vases = true } = {}) {
     const [x, close] = [along(t, keys, 1) + 3 * osc(t), along(t, keys, 3)];
     const y = mix(along(t, keys, 2) + 3 * osc(t, 1, 2), 60, near);
     const pouring = Math.max(Math.sin(Math.PI * lin(w.alone + 0.06, w.alone + 0.66, t)), Math.sin(Math.PI * lin(w.next + 0.56, w.next + 1.1, t)));
-    const holding = [[w.decided, w.thousands + 0.26, 2], [w.alone - 0.5, w.mix + 0.24, 3], [w.next + 0.08, 1e9, 1]].find(([a, b]) => t >= a && t < b);
+    const holding = [[w.decided, w.thousands + 0.08, 2], [w.alone - 0.44, w.mix + 0.32, 3], [w.next + 0.18, 1e9, 1]].find(([a, b]) => t >= a && t < b);
     // the vials it takes are darker places on the shelf until they come back
     const shaken = 0.09 * Math.sin(t * 31) * Math.max(lin(w.robot - 0.4, w.robot - 0.2, t) * (1 - lin(w.robot + 0.5, w.robot + 0.7, t)), lin(w.alone + 0.7, w.alone + 0.8, t) * (1 - lin(w.mix + 0.1, w.mix + 0.3, t)));
     if (near < 0.9) shaker(c, 836, TOP + 30, 200, shaken);
     if (pouring > 0.02 && near < 0.5) form(c, limb([[x + 20, y + 40], [830, y + 80], [836, TOP - 158]], [2, 5 * pouring, 4 * pouring]), GLASS[holding?.[2] ?? 1][0], sh(x, 0, x + 60, 0, '#ffffff', 0.5));
     robot(c, t, [x, y], { close, tilt: 0.9 * pouring, held: holding && ((q) => scaled(q, x, y + 22, 1, (p) => vial(p, 0, 40, 88, holding[2], 0.7), -1.5 * pouring)) });
 
-    GLASSES.forEach((gx, i) => {
-      const at = w.found - 0.34 + 0.13 * i;
-      const slide = xo(lin(at, at + 0.42, t));
-      if (slide <= 0) return;
+    // one glass comes along the counter, and out of it slide the other three like cards
+    const first = xo(lin(w.found - 0.62, w.found + 0.06, t));
+    if (first > 0) for (let i = 3; i >= 0; i--) {
+      const fan = s2(lin(w.found - 0.02 + 0.07 * i, w.found + 0.42 + 0.09 * i, t));
+      if (i && fan <= 0) continue;
       const wave = 0.8 * ring(t - w.one - 0.09 * i, 1.7, 2.4);
-      tumbler(c, t, gx + 900 * (1 - slide), TOP + 40, 188, i, wave);
-    });
+      tumbler(c, t, mix(GLASSES[0], GLASSES[i], fan) + 760 * (1 - first), TOP + 40, 188, i, wave);
+    }
     const bookIn = xo(lin(w.one - 0.1, w.one + 0.5, t));
     if (bookIn > 0) scaled(c, 1494, TOP + 42 + 420 * (1 - bookIn), 0.95, (q) => book(q, 0, 0, lin(w.one + 0.55, w.no + 1.1, t) * 0.93 + 0.03));
   });
@@ -257,9 +269,12 @@ export function downToTheBar(ctx, u, { t, s }, next) {
   ctx.drawImage(fresh, 0, y + H + 40);
   ctx.drawImage(old, 0, y);
   form(ctx, box(-60, y + H - 10, W + 120, 60), '#0a2028', sh(0, y + H - 14, 0, y + H + 16, '#4f9a78', 0.6));
-  VASES.forEach((one, i) => {
-    vase(ctx, [one[0], one[1] + (H + 40) * (1 - share), one[2]], i ? 3 : 0);
+  const { k, left, top } = lens(t, next);
+  VASES.forEach(([vx, vy, vh], i) => {
+    const one = [left + vx * k, top + vy * k, vh * k];
     flowers(ctx, t, s, i, one, share);
+    if (share < 1) pillInHand(ctx, t, s, i, y);
+    vase(ctx, [one[0], one[1] + (H + 40) * (1 - share), one[2]], i ? 3 : 0);
   });
-  petals(t, s).forEach(([x, py, turn, age]) => { if (age > 0 && py < H + 60) petal(ctx, x, py, mix(44, 12, share), turn); });
+  petals(t, s).forEach(([x, py, turn, age]) => { if (age > 0 && py < H + 60) petal(ctx, x, py, mix(44, 0, share ** 3), turn); });
 }

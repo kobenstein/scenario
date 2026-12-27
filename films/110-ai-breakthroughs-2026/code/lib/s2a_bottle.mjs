@@ -179,16 +179,16 @@ export const heap = (count, wide = 13) => {
 const DESK = 800;
 const BOTTLE = { x: 1430, y: 992, h: 930 };
 const room = () => memo('2a dusk', () => art('2a dusk', W + 120, DESK + 80, (c) => {
-  c.drawImage(litPlate('dusk wall', W + 120, DESK + 80, [430, 430], 980, [[0, '#0b1c30'], [0.35, '#143c4c'], [0.7, '#2f7a78'], [1, '#a9dcc0']], { low: 0.08, high: 0.95, power: 1.25, seed: 111 }), 0, 0);
+  c.drawImage(litPlate('dusk wall', W + 120, DESK + 80, [430, 430], 720, [[0, '#0b1c30'], [0.35, '#143c4c'], [0.7, '#2f7a78'], [1, '#a9dcc0']], { low: 0.08, high: 0.95, power: 1.25, seed: 111 }), 0, 0);
   // the screen, close by and out of focus at the left edge
   c.translate(60, 60);
   form(c, (q) => q.roundRect(-160, 90, 860, 540, 26), '#0c1826', sh(700, 0, 560, 0, '#5fb7a4', 0.4));
-  form(c, (q) => q.roundRect(-130, 118, 800, 480, 12), '#bfe9d2', sh(-130, 600, 300, 200, '#7cc7b2', 0.7), sh(670, 100, 300, 360, '#f4fff0', 0.9));
-  for (let i = 0; i < 9; i++) form(c, (q) => q.roundRect(40, 176 + i * 42, [420, 540, 360, 500, 280, 520, 440, 330, 480][i], 16, 8), '#8fcdb8');
+  form(c, (q) => q.roundRect(-130, 118, 800, 480, 12), '#8cc4b0', sh(-130, 600, 300, 200, '#4f9a90', 0.7), sh(670, 100, 300, 360, '#dcf7e2', 0.85));
+  for (let i = 0; i < 9; i++) form(c, (q) => q.roundRect(40, 176 + i * 42, [420, 540, 360, 500, 280, 520, 440, 330, 480][i], 16, 8), '#5fa595');
   form(c, [[210, 630], [330, 630], [356, 800], [184, 800]], '#0c1826', sh(360, 0, 270, 0, '#3f8a86', 0.6));
 }));
 const deskTop = () => memo('2a dusk desk', () => art('2a dusk desk', W + 120, 360, (c) => {
-  c.drawImage(litPlate('dusk desk', W + 120, 360, [480, 20], 900, [[0, '#121a2c'], [0.4, '#2c4450'], [0.75, '#5f8f86'], [1, '#d0ecc9']], { flat: 0.34, low: 0.12, high: 0.96, power: 1.2, seed: 112 }), 0, 0);
+  c.drawImage(litPlate('dusk desk', W + 120, 360, [480, 20], 700, [[0, '#121a2c'], [0.4, '#2c4450'], [0.75, '#5f8f86'], [1, '#d0ecc9']], { flat: 0.34, low: 0.12, high: 0.96, power: 1.2, seed: 112 }), 0, 0);
   form(c, box(0, 0, W + 120, 9), '#8fd0b8', sh(W, 0, 700, 0, '#24404c', 0.9));
   const cable = [[-20, 210], [240, 150], [420, 236], [640, 176], [820, 250], [1010, 190], [1160, 110], [1300, 40]];
   form(c, limb(cable.map(([x, y]) => [x + 4, y + 13]), cable.map(() => 9)), '#0e1a28');
@@ -324,7 +324,8 @@ export function glassToBottle(ctx, u, { t, s }, next) {
   const from = glassAt(t, s);
   const to = bottleAt(t, next, when(next));
   const [px, foot, h] = [mix(from.x, to.x, share), mix(from.y, to.y, share), mix(from.h, to.h, share)];
-  const line = foot - 1.1 * h * s2(lin(0.3, 0.72, u));
+  const line = mix(foot + 60, foot - 1.1 * h, s2(lin(0.25, 0.72, u)));
+  contact(ctx, px + 30, foot + 4, h * 0.3, '#050d18', 0.8 * s2(lin(0.6, 1, u)), 0.12);
   form(ctx, box(-60, -60, W + 120, line + 60), null, (c) => waterGlass(c, t, { x: px, y: foot, h, slim: mix(1, 0.52, s2(lin(0.1, 0.6, u))) }));
   form(ctx, box(-60, line, W + 120, H + 200 - line), null, (c) => smooth(c, px, foot, h, { turned: 1.15, t }));
 }

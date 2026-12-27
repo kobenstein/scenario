@@ -62,7 +62,7 @@ const lightOn = (c, x, w) => {
   for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) {
     const [a, b] = [x + (i * w) / 2 + 9, 70 + j * 226];
     const lean = (y) => (y - 70) * -0.22;
-    form(c, [[a + lean(b), b], [a + w / 2 - 18 + lean(b), b], [a + w / 2 - 18 + lean(b + 206), b + 206], [a + lean(b + 206), b + 206]], '#7f7a52', sh(0, 900, 0, 40, '#f3cf86', 0.6));
+    form(c, [[a + lean(b), b], [a + w / 2 - 18 + lean(b), b], [a + w / 2 - 18 + lean(b + 206), b + 206], [a + lean(b + 206), b + 206]], '#69694a', sh(0, 900, 0, 40, '#eac57e', 0.5));
   }
 };
 export const hallWall = () => memo('2a hall wall', () => art('2a hall', W + 120, FLOOR + 60, (c) => {

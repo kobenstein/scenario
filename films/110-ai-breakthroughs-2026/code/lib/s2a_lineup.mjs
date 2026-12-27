@@ -9,7 +9,7 @@ import { BALL, tangle, unravels } from './s2a_bottle.mjs';
 
 const FLOOR = 800;
 const wall = () => memo('2a parade wall', () => art('2a parade wall', W + 120, H + 120, (c) => {
-  c.drawImage(litPlate('parade light', W + 120, FLOOR + 60, [1020, 470], 1000, [[0, '#17545a'], [0.4, '#3f9080'], [0.75, '#94cfa6'], [1, '#dff0c4']], { flat: 0.75, low: 0.12, high: 0.96, seed: 121 }), 0, 0);
+  c.drawImage(litPlate('parade light', W + 120, FLOOR + 60, [1020, 470], 680, [[0, '#0f3f49'], [0.4, '#2d766c'], [0.75, '#85c49b'], [1, '#dff0c4']], { flat: 0.75, low: 0.12, high: 0.96, seed: 121 }), 0, 0);
   c.translate(60, 60);
   for (let i = 0; i < 9; i++) {
     const y = FLOOR - 78 - i * 92;
@@ -17,7 +17,7 @@ const wall = () => memo('2a parade wall', () => art('2a parade wall', W + 120, H
     if (!(i % 2)) for (const x of [28, W - 28]) form(c, box(x - 26, y - 26, 52, 60), '#1d6263');
   }
   form(c, box(-60, FLOOR - 16, W + 120, 18), '#123f48', sh(0, FLOOR - 18, 0, FLOOR, '#7cc2a6', 0.5));
-  c.drawImage(litPlate('parade floor', W + 120, 400, [1020, 90], 880, [[0, '#0d2c3a'], [0.45, '#23605e'], [0.8, '#5da085'], [1, '#b2dca4']], { flat: 0.3, low: 0.08, high: 0.95, seed: 122 }), -60, FLOOR);
+  c.drawImage(litPlate('parade floor', W + 120, 400, [1020, 90], 660, [[0, '#0d2c3a'], [0.45, '#23605e'], [0.8, '#5da085'], [1, '#b2dca4']], { flat: 0.3, low: 0.08, high: 0.95, seed: 122 }), -60, FLOOR);
 }));
 
 // ── who stands there. Every one is painted once, its foot in the middle of the lower edge ──
@@ -178,6 +178,8 @@ export function rollsOver(ctx, u, { t, s }, next) {
   const r = mix(base.r, 1500, grow);
   const [x, y] = [mix(base.x, 960, Math.min(1, grow * 2.2)), mix(base.y, 560, Math.min(1, grow * 2.2))];
   if (grow > 0.02) form(ctx, (c) => c.arc(x, y, r * 0.97 * clamp(grow * 9), 0, 7), GOLD.dark, orb(x, y, r, GOLD.deep, 0.8));
-  halo(ctx, x, y, Math.min(560, r * 2.6), GOLD.base, 0.4, { grain: 0.2 });
+  const [leaves, lands] = [1 - s2(lin(0, 0.25, u)), s2(lin(0.7, 1, u))]; // its shadow on the desk, and the one on the other floor
+  contact(ctx, x, y + r * mix(0.96, 0.95, lands), Math.min(700, r * mix(1.4, 1.5, lands)), leaves > 0 ? '#050d18' : '#0a2530', 0.8 * (leaves + lands), mix(0.2, 0.22, lands));
+  halo(ctx, x, y, Math.min(560, r * mix(2.6, 2.8, lands)), GOLD.base, mix(0.4, 0.55, lands), { grain: 0.2 });
   tangle(ctx, x, y, r, { spin: t * 0.9, roll: 7 });
 }
