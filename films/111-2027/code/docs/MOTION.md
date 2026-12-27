@@ -16,11 +16,12 @@ Dazwischen kommt sie nur als kleine Lichter im Hintergrund vor (1.39, 1.40, 2.39
 
 ## Feste Zeichen
 - **Landebahn 27** (H.12, 2.10 bis 2.23, 5.12, S.13, S.21, S.38): zwei Lampenreihen. Links Cyan = der Teil der Maschinen, immer an. Rechts Gold = unser Teil, geht nur mit einem Ja an. Bei KJ (5.12) ohne „27“, das war 2025.
-- **Messerschalter aus Kupfer** (H.16, 2.18, 4.49, 5.11, 5.16, 5.20, 5.24, S.06): YES oben, NO unten, Klinge waagerecht = noch nichts entschieden. Doppelt so hoch wie ein Mensch.
+- **Messerschalter aus Kupfer** (H.16, 2.18, 4.49, 5.11, 5.16, 5.20, 5.24, S.06): eine Tafel, doppelt so hoch wie ein Mensch, YES oben, NO unten, dazwischen ein Schild, worum es geht. Der Hebel mit dem gelben Ring steht waagerecht in der Luft = noch nichts entschieden.
 - **Tower** (H.11 winzig, 1.40, 2.19, 3.19, 4.37, 4.51, 5.17, 5.35, S.07): Kanzel aus Milchglas. Die Frage „Wer sitzt darin?“ läuft durch den ganzen Film. Antwort: Kyle, dann du.
 - **Goldenes Schild** NEEDED FOR: ____ (3.50, 3.53) → SAYING YES (4.18). **Umriss eines Menschen als helles Loch**: 3.35 Kaia fehlt → 3.51 nirgends ein Loch für dich → 4.17 da ist eins → 4.18 du passt hinein.
 - **Kinn in der Hand** = warten (4.14, 4.15) → in S.05 wartet die Ärztin so auf dich.
-- **Holzkasten** COMPLAINTS (H.17, 4.04). **Clarks Haus** mit dem runden flackernden Fenster (1.32, S.17, S.25, S.26). **Tannenkranz** (H.03, H.04, 3.44).
+- **Schilder am Rand der Landebahn** (H.14, H.15: THE MACHINES · DONE, OURS · MISSING): so beschriftet dieser Film die zwei Lampenreihen.
+- **Holzkasten** COMPLAINTS mit Vorhängeschloss (H.17, 4.04). **Clarks Haus** mit dem runden flackernden Fenster (1.32, S.17, S.25, S.26). **Tannenkranz** (H.03, H.04, 3.44).
 - **Zettel mit Nadel** WAITLIST · PINNED COMMENT (3.18, S.20).
 
 ## Bewegung
@@ -68,167 +69,169 @@ Zeilen mit der Marke B sind Beats im selben Bild und stehen nicht hier. Dasselbe
 
 | von | nach | was sich verwandelt |
 |---|---|---|
-| H.01 | H.02 | Der glühende Rand des Lampenlichts richtet sich auf und ist der goldene Ring |
-| H.02 | H.03 | Der Ring wird ein Tannenkranz, Schnee fällt |
-| H.03 | H.04 | Der Kranz schrumpft an den Kühler eines Autos |
-| H.04 | H.05 | Die Scheinwerfer werden die Morgensonne im Fenster |
-| H.05 | H.06 | Die Kamera fliegt rückwärts durch dieses Fenster hinaus, es bleibt als Licht in deinem Haus |
-| H.09 | H.10 | Das unterste Licht kommt näher und ist ein Flugzeug |
-| H.10 | H.11 | Dein rundes Fenster wächst über den Bildrand, wir sehen mit deinen Augen hinaus |
-| H.11 | H.12 | Die drei leeren Striche werden die Mittellinie der Landebahn |
-| H.12 | H.13 | Die Kamera kippt senkrecht nach unten, die Mittellinie wird der Mittelgang der Kabine |
-| H.13 | H.14 | Die zwei Sitzreihen werden die zwei Lampenreihen |
-| H.15 | H.16 | Fahrt an der dunklen Reihe entlang bis zu ihrem Fuß, dort steht der Schalter |
-| H.16 | H.17 | Der Spalt zwischen den Kupferbacken wird der Schlitz des Holzkastens |
-| H.17 | 1.01 | Die Zettel strömen aus dem Kasten und werden das Wasser auf dem Mühlrad |
+| H.01 | H.02 | Die Kamera schaut hoch, der Boden des Zimmers kippt weg und ist eine Ebene. Der glühende Rand des Lampenlichts ist der goldene Ring, die Lampe in seiner Mitte wird die Maschine am Horizont |
+| H.02 | H.03 | Diese Maschine kommt durch die Mitte des Rings auf uns zu, über das Gold wachsen Tannennadeln |
+| H.03 | H.04 | Hinein in die drehenden Schaufeln und wieder heraus: Sie sind der Kühler eines Autos, der Kranz hängt noch daran |
+| H.04 | H.05 | Ein Scheinwerfer wird der runde Schein hinter zugezogenen Vorhängen, hinter ihnen steht die Morgensonne |
+| H.05 | H.06 | Die Kamera fliegt rückwärts durch dieses Fenster hinaus, dabei geht die Sonne unter, es bleibt als Licht in deinem Haus |
+| H.06 | H.12 | Eine einzige Kamerafahrt ohne Übergang: unter die Ringe, in den Stapel, zum untersten Flugzeug, an deiner Schulter vorbei in die gespiegelte Stadt, am Tower vorbei zur Landebahn |
+| H.12 | H.13 | Die Kamera bleibt senkrecht über der Landebahn stehen, ein Flugzeug schiebt sich darunter und öffnet sein Dach |
+| H.13 | H.14 | Der Sitz mit der Ampulle wird klein, das Dach schließt sich, das Flugzeug zieht uns voraus die Landebahn entlang und muss durchstarten. Die Kamera schaut ihm erst nach und sinkt dabei bis fast auf den Boden |
+| H.15 | H.16 | Fahrt an der dunklen Reihe entlang bis zu ihrem Ende, dort steht der Schalter |
+| H.16 | H.17 | Der dunkle Spalt zwischen den Kupferbacken wird der Schlitz im Deckel des Holzkastens: gleicher Ort, gleiche Größe, gleiche Drehung, die Kamera ruht in dem Moment, nur die Drehung läuft weiter |
+| H.17 | 1.01 | Hinter dem Kasten läuft die Turbine des Büros weiter, rund hundert große Blätter gleiten heraus, legen sich gemeinsam als ruhiger Kranz um sie und werden das Wasser auf dem Mühlrad |
 | 1.01 | 1.02 | Das Mühlrad bleibt stehen und ist ein leerer Jahresring |
 | 1.02 | 1.03 | Der Ring wird der Lichtkreis der Kartenlampe |
 | 1.03 | 1.04 | Die Kamera steigt über seine Schulter senkrecht über den Tisch, der Lichtkreis bleibt stehen |
-| 1.05 | 1.06 | Eine Karte vor uns richtet sich auf und ist eine von fünf in seiner Hand |
-| 1.06 | 1.07 | Die Lampe hinter den Karten vervielfacht sich bis zum Horizont |
-| 1.07 | 1.08 | Die letzte Lampe der Reihe kommt nah, es schneit vor ihrem Fenster |
+| 1.05 | 1.06 | Die Kamera sinkt von der Decke auf Tischhöhe, eine Karte steht aus dem Filz auf, dreht uns ihr Gesicht zu und wird die zweite in seiner Hand |
+| 1.06 | 1.07 | Der Tisch mit dem Spieler geht in den Nebel, bis nichts mehr von ihm da ist, und durch den Nebel kommen die Lampen, eine nach der anderen bis zum Horizont |
+| 1.07 | 1.08 | Wir fliegen die Lampenreihe entlang, die letzte Lampe hängt über seinem Schreibtisch, und hinter dem Fenster liegt eine verschneite Straße |
 | 1.08 | 1.09 | Das Licht geht aus, vom Raum bleibt nur der Rand der Scheibe |
-| 1.09 | 1.10 | Ihr Luftzug drückt die Tür der Abstellkammer auf |
-| 1.10 | 1.11 | Die Drachenschnur wird der Faden, der die Segel aufrichtet |
-| 1.11 | 1.12 | Das Licht in der Flasche bleibt, wir fahren zurück: Sie steht im Regal hinter deinem Sofa |
-| 1.13 | 1.14 | Die Mastspitze wird die Bleistiftspitze |
-| 1.16 | 1.17 | Der letzte Kringel ist der Umriss deines Grundstücks von oben |
-| 1.18 | 1.19 | Das vorderste Licht kommt näher, wird Tag und ist ein Bannerflugzeug |
-| 1.22 | 1.23 | Hinter dem Banner bleibt Rauch stehen und wird Schrift |
+| 1.09 | 1.10 | Die Kamera fährt rückwärts durch die Tür, die der Luftzug der neuen Scheibe aufdrückt, und steht in der Abstellkammer |
+| 1.10 | 1.11 | Der Drachen wird das Großsegel des Schiffs, seine Schnur der Faden, der die Segel aufrichtet |
+| 1.11 | 1.12 | Das Licht in der Flasche bleibt, wir fahren zurück: Sie steht auf dem Sideboard hinter deinem Sofa, davor rollt die Scheibe herein |
+| 1.13 | 1.14 | Der Bugspriet dreht sich um seine eigene Spitze und ist der Bleistift, unter ihm schiebt sich die Zeitungsseite ins Bild |
+| 1.16 | 1.17 | Aus der Kaffeetasse öffnet sich die Nacht, der letzte Kringel ist die Hecke um deinen Garten von oben |
+| 1.18 | 1.19 | Das vorderste Landelicht wird die Sonne, eine Welle aus Tageslicht mit körniger Kante läuft über den Schnee, und wo das Licht war, dreht der Propeller des ersten Bannerflugzeugs |
+| 1.22 | 1.23 | Aus dem Ende des Tuchs quillt Rauch und wird Schrift |
 | 1.24 | 1.25 | Die Kamera folgt der Rauchspur hinunter bis zur Hand, die sie schreibt |
-| 1.27 | 1.28 | Das Fragezeichen aus Rauch sinkt auf eine Drehscheibe und ist Ton |
-| 1.28 | 1.29 | Die neue Scheibe kippt zu uns und ist der Ring vom letzten Jahr |
-| 1.31 | 1.32 | Clarks Ring wird das runde Fenster seines Hauses |
-| 1.33 | 1.34 | Eine der Scheiben ist im Steigflug ein Flugzeug geworden und zieht dicht an uns vorbei |
-| 1.34 | 1.35 | Das vierte Fenster, APRIL, wird der Lichtkegel des Projektors im Hörsaal |
-| 1.36 | 1.37 | In die Lücken zwischen den Buchstaben setzen sich Menschen |
-| 1.37 | 1.38 | Die goldene Scheibe des Preises wird das Triebwerk über uns |
-| 1.38 | 1.39 | Der Schatten des startenden Flugzeugs läuft über den Zaun und die Leute |
-| 1.39 | 1.40 | Ein Zaunpfahl vor der Linse wächst in den Himmel und ist der Tower |
+| 1.27 | 1.28 | Wir fahren rückwärts durch ein Fenster, das Fragezeichen fließt auf eine Drehscheibe und ist Ton. Clarks Name verblasst, sobald das Fenster klein wird |
+| 1.28 | 1.29 | Die Kamera fährt seitlich durch die Wand, die Mitte der neuen Scheibe öffnet sich, sie rastet als Ring vom letzten Jahr in den Hallenboden ein, davor gleitet die Schiene des Messschiebers ins Bild |
+| 1.31 | 1.32 | In der Halle gehen die Lampen aus, vom Ring aus läuft das Kerzenlicht über die Bretter seines Hauses, Clark ist der Schatten hinter dem runden Fenster |
+| 1.33 | 1.34 | Eines der neun Flugzeuge zieht dicht an uns vorbei |
+| 1.34 | 1.35 | Durch das vierte Fenster, APRIL, hinein: Dahinter liegt der Hörsaal |
+| 1.36 | 1.37 | Die Buchstaben drehen sich in die Tiefe und schweben über den Reihen, unter ihnen sitzen Menschen |
+| 1.37 | 1.38 | Die goldene Scheibe des Preises teilt sich in achtzehn Schaufeln, die sich wie Fächer schließen, darunter dreht das Triebwerk |
+| 1.38 | 1.39 | Die Kamera kippt vom Himmel zum Horizont, zwei Lichtspuren führen hinunter, der Schatten des Flugzeugs läuft über die Leute am Zaun |
+| 1.39 | 1.40 | Kein Übergang, ein Flug: über deine Schulter, über Startbahn und Rollbahn, am Tower hoch |
 | 1.40 | 2.01 | **Werbepause**, Reim: kreisende Lichter → Hand greift ein Flugzeug aus dem Kreis |
 | 2.01 | 2.02 | Das Leuchten der Ampulle wird der Lichtkreis der Hautarztlampe |
 | 2.02 | 2.03 | Die Buchstaben laufen als Papierband aus dem Fleck |
-| 2.03 | 2.04 | Eine Glasscheibe schließt sich vor der Ampulle, das Licht der Menge erlischt |
-| 2.04 | 2.05 | Im Glas spiegelt sich die Scheibe, wir drehen uns zu ihr um |
-| 2.06 | 2.07 | Der gravierte Rand wird die Flugbahn der alten Maschine |
-| 2.07 | 2.08 | Die Kamera sinkt an der Bahn entlang bis hinter den dunklen Hügel |
-| 2.09 | 2.10 | Das Licht in deinem Fenster schrumpft zu einer Glühbirne in einer Hand |
-| 2.10 | 2.11 | Die Birne wird die Lampe über der Kamera im Flur |
-| 2.13 | 2.14 | Das Fenster ist dunkel geworden und spiegelt |
-| 2.14 | 2.15 | Die Glasscheibe wird der Augusthimmel |
+| 2.03 | 2.04 | Ein Stahlrahmen schließt sich um die Ampulle, wir gehen rückwärts aus dem Wandschrank, die Glastür schwingt zu |
+| 2.04 | 2.05 | Wir gehen an der Wand entlang nach rechts, hinter dem nächsten Pfosten steht die Scheibe im Lager |
+| 2.06 | 2.07 | Aus dem gravierten Rand wachsen die Stränge eines Taus, es ist die Flugbahn der alten Maschine |
+| 2.07 | 2.08 | Die Kamera kippt vom Tau hinunter zu deinem Haus, dahinter gehen die neun Lichter auf |
+| 2.09 | 2.10 | Wir gehen auf dein Fenster zu, sein Licht wird rund und ist das Glas der Birne in seiner Hand |
+| 2.10 | 2.11 | Die tiefe Sonne genau hinter der Birne leuchtet weiter und ist die Kugellampe über der Filmkamera, wir gehen rückwärts durchs Fenster in den Flur |
+| 2.13 | 2.14 | Kein Übergang, ein Weg: Monitor und Lampe sind aus, am Ende des Flurs steht er von hinten am Fenster |
+| 2.14 | 2.15 | Wir gehen an ihm vorbei durchs Fenster, das Licht eines Augustabends läuft von der Sonne über das Feld |
 | 2.15 | 2.16 | Um den Punkt, an dem die Sonne verschwand, legen sich zwei Ringe |
-| 2.16 | 2.17 | Die letzte aufgehende Sonne ist die erste Birne |
-| 2.18 | 2.19 | Die Kamera fällt am Fuß des Schalters bis auf den Boden, dort liegt der Kiesel |
-| 2.19 | 2.20 | Der Kiesel rollt weiter, an der Cyan-Reihe entlang |
-| 2.20 | 2.21 | Das hohe Gras teilt sich, dahinter sitzt die Menge |
-| 2.22 | 2.23 | Die Kamera dreht mit allen Köpfen nach rechts |
-| 2.23 | 2.24 | Die Balken des X werden die Schatten zweier Ampullen |
+| 2.16 | 2.17 | Die Sonne des einen Tages zieht einmal über den Himmel und landet in seiner ersten Birne |
+| 2.18 | 2.19 | Die Kamera sinkt ins hohe Gras und schiebt sich zwischen den Halmen hindurch zu deinem Fuß, dort liegt der Kiesel |
+| 2.19 | 2.20 | Kein Übergang, ein Flug bis 2.23: Der Kiesel rollt an der Cyan-Reihe entlang bis zu einer Thermosflasche, dahinter sitzt die Menge |
+| 2.23 | 2.24 | Die Lampen des X gehen von den Spitzen her aus, die mittlere bleibt und ist die Lampe vor der Wand mit den zwei Schatten |
 | 2.24 | 2.25 | Die zwei Schatten werden zwei Gruppen von oben |
 | 2.28 | 2.29 | Der Lichtstreif der Ampulle wird ein Kondensstreifen |
-| 2.30 | 2.31 | Das volle Band flattert davon, unter ihm liegt die Wiese |
-| 2.34 | 2.35 | Eins der Blätter landet auf dem Rednerpult |
-| 2.36 | 2.37 | Der Bildrand des Clips wird eine Landstraße |
-| 2.37 | 2.38 | Die graue Strecke wird die Schreibtischplatte |
-| 2.38 | 2.39 | Der Schatten des Stapels kippt nach oben und ist der Nachthimmel |
-| 2.39 | 2.40 | Das Blatt vom zweiten Ring rutscht auf deinen Tisch |
-| 2.42 | 2.43 | Die runde Halterung wird das runde Fach in der Eisenwarenhandlung |
+| 2.30 | 2.31 | YOUR MEDICINE steht am Himmel, bis sich das volle Band über uns weghebt, unter seiner Kante liegt die Wiese |
+| 2.34 | 2.35 | Eins der Blätter kommt auf uns zu, es wird dunkel, im Saal gehen die Lampen an, es liegt auf dem Rednerpult |
+| 2.36 | 2.37 | Der Film bleibt als Werbetafel an der Landstraße stehen, darüber rollt das nächste Plakat |
+| 2.37 | 2.38 | Die graue Strecke endet an der Kante des Schreibtischs |
+| 2.38 | 2.39 | Der Schatten wächst über alles, wir schauen hoch, seine Fenster steigen auf und sind die Sterne, und die zwei Ringe gehen hinter der Tischkante auf |
+| 2.39 | 2.40 | Das Blatt rutscht als dasselbe Blatt vom Ring, im Flug wird es zu deinen Papieren und segelt über die Kante deines Tischs auf den Stapel |
+| 2.42 | 2.43 | Alles um die Halterung geht aus, dann geht das Ladenlicht an, und der Ring ist der Holzrand eines Fachs in der Eisenwarenhandlung |
 | 2.43 | 3.01 | **Werbepause**, Reim: rundes leeres Fach → Stahlring |
 | 3.01 | 3.02 | Rückfahrt, der Ring schrumpft zwischen winzige Leitern |
-| 3.02 | 3.03 | Fahrt an die Wand des Rings, die Wand öffnet sich im Schnitt |
-| 3.03 | 3.04 | Der Reif an den Magneten wird die Winterlandschaft |
-| 3.04 | 3.05 | Der Winterhimmel wölbt sich zur Kuppel |
-| 3.07 | 3.08 | Die Hand im Handschuh setzt die Messuhr auf |
-| 3.09 | 3.10 | Der letzte goldene Bolzen wird die Stirnlampe |
-| 3.12 | 3.13 | Der Ofenring, in den sie steigt, wird das Triebwerk |
-| 3.13 | 3.14 | Das Licht des Flugzeugs fällt auf das Feld und auf alle, die dort stehen |
+| 3.02 | 3.03 | Fahrt an die rechte Seite des Rings, zwei Schnitte gehen auseinander, das Wandstück liegt mit derselben Krümmung da |
+| 3.03 | 3.04 | Der bereifte Block kippt um 90 Grad in den Schnee, seine Krümmung ist der Grund des Tals |
+| 3.04 | 3.05 | Die Landschaft sinkt wie eine Theaterkulisse, die Krümmung des Tals ist der Rand der Kuppel |
+| 3.07 | 3.08 | Die Gipskuppel ist der Kopf des Bolzens, die Hand setzt die Messuhr auf |
+| 3.08 | 3.09 | Hinein in die Messuhr, drei Stahlringe schieben sich unter ihr hervor, ihre Striche sind die Bolzen |
+| 3.09 | 3.10 | Der zwölfte goldene Bolzen wird die Stirnlampe, sie kommt erst mit dem Wort „crew“ |
+| 3.10 | 3.11 | Der echte Film geht aus dem umgedrehten Helm auf |
+| 3.11 | 3.12 | Der echte Film schließt sich rund in die Öffnung des Helms und geht mit dessen Licht aus, dieselbe Gestalt hält ihn |
+| 3.12 | 3.13 | Rückwärts aus dem Rohr, seine Mündung ist der Einlass des Triebwerks |
+| 3.13 | 3.14 | Das Licht unter dem Flugzeug klappt auf wie ein Fächer, dann zieht das Flugzeug nach oben hinaus und nimmt es mit |
 | 3.14 | 3.15 | Die Kamera sinkt zwischen den Leuten bis auf den Boden |
-| 3.15 | 3.16 | Das Licht des Stabs wird Farbe aus der Dose |
-| 3.18 | 3.19 | Die Nadel wird der Stiel des Hammers |
-| 3.20 | 3.21 | Die Holzscheibe BOLTS saust davon und ist der Propeller |
-| 3.21 | 3.22 | Das verlorene Rad rollt weiter und ist die Scheibe hinter der Theke |
-| 3.23 | 3.24 | Das kleine Schild wird der Laptop |
-| 3.26 | 3.27 | Das schwarze Fenster im Gespräch wird das dunkle Schaufenster |
-| 3.27 | 3.28 | Durch das Schaufenster nach innen, sein Dunkel ist der geschlossene Rollladen |
-| 3.28 | 3.29 | Der letzte Lichtstreifen wird das Passwortfeld |
+| 3.15 | 3.16 | Das Licht geht als Front durchs Bild und lässt Farbe zurück |
+| 3.18 | 3.19 | Die Tischplatte fällt weg, die Nadel bleibt und ist der Stiel des Hammers |
+| 3.20 | 3.21 | Die Holzscheibe BOLTS dreht sich zu uns und ist der Propeller, aus Nacht wird Morgen |
+| 3.21 | 3.22 | Das Rad rollt vor einer Nebelbank aus runden Ballen her und wird die Scheibe |
+| 3.23 | 3.24 | Der goldene Rahmen des Namensschilds öffnet sich auf den Rücken eines Hemds |
+| 3.26 | 3.27 | Das O von NO geht auf und ist die Scheibe im dunklen Laden |
+| 3.27 | 3.28 | Einmal um die Scheibe herum, hinter ihr der geschlossene Rollladen |
+| 3.28 | 3.29 | Um die Ecke des Raums, der Lichtstreifen wird das Passwortfeld |
 | 3.29 | 3.30 | Ein Punkt rollt aus der Tür und ist die Scheibe |
-| 3.31 | 3.32 | Ein Zettel hängt gerahmt an der Wand |
-| 3.33 | 3.34 | Die Streifen einer Krawatte werden die Markise |
-| 3.34 | 3.35 | Der Balken TAKEN IN wird die Garderobenleiste, an die Kaia ihre Schürze hängt |
+| 3.31 | 3.32 | Zehn Zettel werden Bilder, das Bild mit Luna hängt schon außerhalb |
+| 3.33 | 3.34 | In die Krawatte hinein, ihre Streifen sind Markisenstoff |
+| 3.34 | 3.35 | Beide Bahnen rollen in den Pfosten zurück, die Kamera tritt zurück bis zum Haken |
 | 3.35 | 3.36 | Durch das helle Loch ins Labor |
-| 3.38 | 3.39 | Durch die zugeklappte Markise des letzten Ladens nach innen, seine Rückwand ist die Rechenwand |
+| 3.38 | 3.39 | Die Markise des letzten Ladens geht für uns auf |
 | 3.39 | 3.40 | Rückfahrt aus dem Laden, die Glashaube schiebt sich vor uns |
-| 3.44 | 3.45 | Der Turm wird einer von vielen |
+| 3.41 | 3.42 | Ein goldener Klopfring geht auf, dahinter du |
+| 3.44 | 3.45 | Der Anhänger fällt ab, die Halle ist auf eine Spielkarte gedruckt |
 | 3.46 | 3.47 | Das gestrichelte Blatt faltet sich zu einem Haus |
-| 3.48 | 3.49 | Das Wasser aus der Gießkanne läuft auf das Mühlrad |
-| 3.49 | 3.50 | Die Säcke werden die Wand aus Scheiben |
-| 3.51 | 3.52 | Die Oberkante der Wand wird die Hochstraße |
+| 3.48 | 3.49 | Dem Gießwasser nach senkrecht durch die Erde |
+| 3.49 | 3.50 | Die Kamera schaut senkrecht hinunter, jeder Knoten ist eine Scheibe, das Feld ist die Wand |
+| 3.51 | 3.52 | Die Oberkante der Wand ist die Brüstung der Hochstraße, aus Nacht wird goldener Abend |
 | 3.52 | 3.53 | Die Kamera sinkt mit ihrem Schatten zu dir |
 | 3.53 | 4.01 | **Werbepause**, Reim: leere Linie → Oberkante der Hecke |
 | 4.01 | 4.02 | Über die Oberkante der Hecke kommt eine Hand |
 | 4.03 | 4.04 | Die Blüten fallen ab, die Stiele stecken im Kasten |
 | 4.04 | 4.05 | Die Kamera hebt vom Kasten ab und fliegt über die Tische |
-| 4.05 | 4.06 | Der blanke Boden vor dem Schuhregal spiegelt die große Scheibe, wir drehen uns um |
-| 4.06 | 4.07 | Das Fenster hinter ihr wölbt sich und ist die Wasserflasche |
+| 4.05 | 4.06 | Die Null von 0 PEOPLE auf dem Schuhregal wird die Lehne des Chefsessels |
+| 4.06 | 4.07 | Das ganze Zimmer wölbt sich, wir haben es durch die Wasserflasche gesehen |
 | 4.07 | 4.08 | Das Licht des Wasserspenders fällt auf den Fragebogen |
 | 4.10 | 4.11 | Das Blatt kippt nach hinten und ist die Platte des riesigen Schreibtischs |
 | 4.13 | 4.14 | Eine Mappe wird der Felsen am Meer |
-| 4.16 | 4.17 | Das größte Flugzeug kommt so nah, dass sein Bug die Wand aus Scheiben ist |
-| 4.18 | 4.19 | Die Kante des goldenen Schilds wird die Tischkante |
-| 4.21 | 4.22 | Der Schatten unter dem Tisch wird der Schatten unter dem Bett |
-| 4.23 | 4.24 | Die eine Lampe wird eine von vielen in der Decke des Gangs |
-| 4.24 | 4.25 | Der Gang wird ein Weg zwischen den Hecken |
-| 4.26 | 4.27 | Der Weg im O wird eine Rollbahn |
-| 4.27 | 4.28 | Die Reihe der Flugzeuge wird eine Kette |
-| 4.29 | 4.30 | Das fallende Glied wird der runde Tisch |
-| 4.32 | 4.33 | Der einzige Arm, der oben ist, wird die erste Hand der Kette |
-| 4.36 | 4.37 | Rückfahrt vom X durch das Fenster der Kanzel hinaus in den Tag |
-| 4.38 | 4.39 | Das letzte Blatt wird unter der Scheibe durchgeschoben |
-| 4.39 | 4.40 | Die gefalteten Hände öffnen sich und zeigen in zwei Wege |
+| 4.16 | 4.17 | Das Triebwerk des nächsten Flugzeugs ist eine der zweihundert Scheiben, um es wächst die Wand |
+| 4.18 | 4.19 | Das goldene Schild gleitet nach unten, seine Oberkante bleibt als Tischkante liegen |
+| 4.21 | 4.22 | Die goldene Tischkante sinkt wie ein Rollo, zieht das Kinderzimmer herunter und wird die Bettkante, die gelbe Mappe streckt sich und ist dein Mantel auf dem Teppich |
+| 4.23 | 4.24 | Wir tauchen in die Lampe ein und schauen an einer ganzen Reihe davon herunter, sie hängt in der Decke des Gangs |
+| 4.24 | 4.25 | Der Gang wächst zu und wird ein Weg zwischen den Hecken |
+| 4.26 | 4.27 | Kein Schnitt: Die Hecken sinken, SLOW bleibt als goldene Farbe auf einer Rollbahn liegen, die Kamera taucht auf Entenhöhe |
+| 4.27 | 4.28 | Flug an den Flugzeugen entlang, Rumpf um Rumpf öffnet sich zum Kettenglied, das neunte ist golden |
+| 4.29 | 4.30 | Das fallende Glied dreht sich wie eine Münze und liegt als Ring da, es ist der runde Konferenztisch |
+| 4.32 | 4.33 | Der runde Teppich mit dem Tisch zieht sich zusammen und ist die Sonne hinter der Menschenkette |
+| 4.36 | 4.37 | Die Kamera steigt wie ein Kran am Tower hoch, dabei wird es Tag |
+| 4.38 | 4.39 | Vier Blöcke Stein schließen sich um die Frau hinter der Scheibe bis auf den Schlitz des Schalters |
+| 4.39 | 4.40 | Eine der gefalteten Hände öffnet sich und zeigt nach links zum Tor |
 | 4.41 | 4.42 | Der Schalter dreht sich weg, er steht auf dem Karussell |
-| 4.44 | 4.45 | Das Licht des Karussells wird die Leselampe |
-| 4.47 | 4.48 | Dieselbe Hand zieht das Blatt wieder aus der Tasche und legt es hin |
-| 4.48 | 4.49 | Lampe um Lampe geht die Halle aus, nur der Schalter bleibt im Licht |
-| 4.49 | 4.50 | Der Lichtkegel wird der Strahl der Landelichter |
-| 4.50 | 4.51 | Die Landelichter streifen den Tower, die Kamera bleibt an ihm hängen |
+| 4.44 | 4.45 | Das ganze Dach des Karussells wird der Schirm der Leselampe |
+| 4.47 | 4.48 | Du trittst zur Seite wie ein Vorhang, dahinter steht der Schalter |
+| 4.48 | 4.49 | Lampe um Lampe geht die Halle aus, zuletzt glüht nur die leere Linie, und sie ist die Klinge des Kupferschalters |
+| 4.49 | 4.50 | Ein Schwenk am Lichtkegel hinauf, der Kegel bleibt gleich breit, die Lampe war ein Licht in den Wolken |
+| 4.50 | 4.51 | Eine Einstellung: Das Flugzeug geht über uns weg, sein Strahl streift den Tower, wir fliegen hin |
 | 4.51 | 5.01 | **Werbepause**, Reim: der ganz kleine Schatten → das Bündel |
 | 5.01 | 5.02 | Das Bündel wird ein Rohrsystem |
 | 5.02 | 5.03 | Die zehn Enden der Rohre werden zehn Fenster |
 | 5.03 | 5.04 | Hinter eins der hellen Fenster |
-| 5.05 | 5.06 | Der Rand des Clips klappt zu, von seinem Licht bleibt ein Cursor |
-| 5.08 | 5.09 | Das Ventilrad wird ein Jahresring |
+| 5.05 | 5.06 | Der Clip klappt von beiden Seiten auf Kyle zu, übrig bleibt der Strich eines Cursors |
+| 5.07 | 5.08 | Die Bürowand geht hinter einem Pfosten als Ventilwand weiter, die Kamera dreht sich nach der Ampulle um |
+| 5.08 | 5.09 | Das Ventilrad wird ein goldener Ring aus zwölf Monaten |
 | 5.10 | 5.11 | Der halbe Ring ist der Bogen, den die Klinge schlägt |
-| 5.12 | 5.13 | Die Kamera taucht im Aufsetzen unter das Flugzeug |
-| 5.14 | 5.15 | Die Platzrunde wird die Laufbahn eines Sportplatzes |
-| 5.15 | 5.16 | Eins der Eier wird ein fernes helles Fenster |
-| 5.16 | 5.17 | Fahrt in dieses Fenster |
-| 5.22 | 5.23 | Der Clip schließt sich in das Fenster über dem Fensterbrett |
-| 5.24 | 5.25 | Die letzte goldene Lampe wird der leuchtende Medikamentenbeutel |
-| 5.26 | 5.27 | Die Sprechblase faltet sich zum Trikot |
+| 5.12 | 5.13 | Die Kamera taucht im Aufsetzen unter den Bauch |
+| 5.14 | 5.15 | Licht aus, nur das Mützchen bleibt hell und ist ein Ei, dann springen die Flutlichtmasten an |
+| 5.15 | 5.16 | Schwenk am Ende der Tribüne vorbei, dahinter liegt das Flugfeld |
+| 5.16 | 5.17 | Das Milchglas wird Scheibe für Scheibe klar, die Stäbe ziehen an uns vorbei |
+| 5.22 | 5.23 | Das echte Bild stand auf dem Fensterglas: Zwei Flügel gleiten auseinander, dazwischen ist die Nacht, davor stehen die ersten Becher |
+| 5.24 | 5.25 | Gang am Schalter und am Ende der Wand vorbei in den Morgen |
+| 5.26 | 5.27 | Die Sprechblase wird erst Hemd, dann grün, dann Nummer 1 |
 | 5.29 | 5.30 | Der Strich der 1 wird ein Rohr |
-| 5.31 | 5.32 | Das Flutlicht wird die Baulampe |
-| 5.35 | 5.36 | Über das Geländer gekippt, senkrecht hinunter |
-| 5.36 | 5.37 | Die Kamera fällt bis hinter deine Schultern |
+| 5.31 | 5.32 | Zwischen zwei Häuser zurück: Flutlicht wird Baulampe, wo der Trainer stand, steht die Mutter |
+| 5.35 | 5.36 | Kein Schnitt: zurück, bis der ganze Bau eine halbe Sekunde ruhig steht, dann am langen Schatten entlang senkrecht hinunter gekippt |
+| 5.36 | 5.37 | Kein Schnitt: Sturz bis hinter deine Schultern, dabei geht die Sonne unter |
 | 5.37 | S.01 | **Werbepause**, Reim: Lichtkegel auf dir → Hängelampe über deinem Tisch |
-| S.02 | S.03 | Das weggepustete Flugzeug wird ein Schulbus |
-| S.03 | S.04 | Das Licht der Bustür wird Abendlicht im Wohnzimmer |
-| S.05 | S.06 | Der Hörer ihres Telefons liegt in deiner offenen Hand und wird drei kleine Schalter |
+| S.02 | S.03 | Zur Buntstiftzeichnung auf dem Tisch, Striche von links nach rechts machen den gemalten Bus zum echten |
+| S.03 | S.04 | Die Falttür schließt sich, der Bus fährt am Fenster deines Vaters vorbei, wir gehen von der Scheibe zurück |
+| S.05 | S.06 | Zurück von dem einen hellen Fenster der Praxis, der Hörer kommt mit, landet in deiner Hand und zerspringt in drei kleine Schalter |
 | S.06 | S.07 | Der Kupferbügel wird die Fensterstrebe der Kanzel |
-| S.08 | S.09 | Die Kamera folgt den Worten am Himmel hinunter zum Schreibtisch |
-| S.09 | S.10 | Das gelandete Flugzeug rollt aus, seine Kurve hebt sich als Ring über dein Dach |
-| S.11 | S.12 | Das Blatt wird dein Telefon |
-| S.12 | S.13 | Die Weglampen werden die große Landebahn |
-| S.15 | S.16 | Die Sprechtaste wird der Schalter der Nachttischlampe |
-| S.16 | S.17 | Der Lichtkreis der Lampe wird das runde Fenster |
-| S.17 | S.18 | Fahrt so nah heran, dass das Licht frische Sprühfarbe ist |
-| S.20 | S.21 | Die Zaunlatten werden Landebahnlampen |
-| S.21 | S.22 | Hinter der letzten Lampe kippt die Kamera in den Himmel |
-| S.23 | S.24 | Das Feuerwerk steht hinter eurem Fenster |
+| S.08 | S.09 | Durchs Glas über die Landebahn hinaus auf das dunkle Feld |
+| S.09 | S.10 | Ihre Lampen steigen auf und schließen sich zu den zwei Ringen über deinem Dach |
+| S.11 | S.12 | Eine Fahrt mit dem Blatt vom Ring hinunter in deinen Garten, unten ist es dein Telefon |
+| S.12 | S.13 | Der Gartenweg wird die große Landebahn |
+| S.15 | S.16 | Mit dem Finger von der Sprechtaste am Wandende vorbei zum Schalter der Nachttischlampe |
+| S.16 | S.17 | Zu deinem Fenster hinaus |
+| S.17 | S.18 | Die ganze Nacht ist eine Schablone, das Licht im Fenster frische Farbe |
+| S.20 | S.21 | Die Zaunlatten werden Landebahnlampen, das Gold wird die Sonne |
+| S.21 | S.22 | Flug über die Lampe DEC und den letzten Hügel zum Hafen |
+| S.23 | S.24 | Zurück durch euer Fenster, das Feuerwerk steht dahinter |
+| S.24 | S.25 | Die letzte Rakete geht auf, im Herzen der Blüte sitzt Clarks rundes Fenster |
 | S.25 | S.26 | Durch das runde Fenster hinein |
-| S.29 | S.30 | Durch dasselbe Fenster hinaus |
-| S.31 | S.32 | Der Tropfen fällt und wird dein Haus auf dem Hügel |
-| S.32 | S.33 | Ein Ring sinkt und wird die Sonne über dem Schulweg |
-| S.34 | S.35 | Die Sonne wird der Lichtkreis der Nachttischlampe, wieder genau von oben |
-| S.37 | S.38 | Der Ring um dein Bett zieht sich auf zur Landebahn |
+| S.29 | S.30 | Kein Schnitt: Die Maschine hält draußen vor dem runden Fenster |
+| S.31 | S.32 | Der Tropfen fällt in die Nacht und wird das Licht in deinem Haus |
+| S.32 | S.33 | Ein Ring sinkt, füllt sich mit Licht und ist die Sonne über der Schule |
+| S.34 | S.35 | Flug in die Sonne, sie ist deine Nachttischlampe, wieder genau von oben |
+| S.37 | S.38 | Der goldene Ring öffnet sich zu 24 Lampen, sie sind die Landebahn |
 
 ## Echte Clips
 C1 (1.35) hat nur eine Textfolie im Bild: gezeichnete Karte mit Originalton und Satz Wort für Wort. C2 (2.12), C3 (2.36), C4 (3.11), C6 (4.03), C7 (5.05), C8 (5.22) öffnen sich aus einem gezeichneten Rahmen (`openInto`) und schließen sich wieder in einen (`closeInto`).
@@ -236,6 +239,7 @@ Immer ORIGINAL FOOTAGE und Name im Bild. C4 ohne Personennamen.
 
 ## Werbepausen
 Harter Schnitt genau an der Marke, mit Formreim: 3:41 nach 1.40 · 6:22 nach 2.43 · 9:40 nach 3.53 · 12:50 nach 4.51 · 15:14 nach 5.37.
+Das sind zugleich alle Nähte zwischen den Stationen. Die einzige Naht ohne Schnitt ist H.17 → 1.01, sie gehört Station 1.
 
 ## Fäden
 - **Schlafen:** H.01 Bett von oben → 1.17 du verschläfst sechs Jahre → 1.28 niemand ist wach → 4.20 die Maschine braucht keinen Schlaf → 4.22 du liegst wach → S.16 noch nicht → S.35 jetzt.
@@ -262,10 +266,10 @@ Harter Schnitt genau an der Marke, mit Formreim: 3:41 nach 1.40 · 6:22 nach 2.4
 
 ## Nicht wiederholen
 Die ganze Bildliste ist gegen [MOTIVE.md](../../../MOTIVE.md) und die Bildlisten von 14 Filmen geprüft. Knapp daneben liegt:
-- **Flugzeug, #123 3.24 und 3.27** (Seitenansicht im Hangar mit langer Fensterreihe, Kabine von hinten mit Gurten). Hier: Flugzeuge nur draußen am Himmel oder beim Landen, nie im Hangar, nie als flache Seitenansicht mit vielen kleinen Fenstern. Immer zwölf große runde Fenster. Die Kabine nur in H.13, als leerer Sitzplan genau von oben.
+- **Flugzeug, #123 3.24 und 3.27** (Seitenansicht im Hangar mit langer Fensterreihe, Kabine von hinten mit Gurten). Hier: Flugzeuge nur draußen am Himmel oder beim Landen, nie im Hangar, nie als flache Seitenansicht mit vielen kleinen Fenstern. Immer zwölf große runde Fenster (einzige Ausnahme 3.13: siebzehn, eins je Buchstabe von SUPERINTELLIGENCE). Von der Seite steht es nur in 5.13 und 5.14, weil man sonst die Beine nicht sieht. Die Kabine nur in H.13, als leerer Sitzplan von oben.
 - **Ringe, #123 3.06** (Papierringe mit Handschrift um einen Schreibtisch). Hier: leuchtendes Metall und Licht, stehend wie ein Tor oder flach gestapelt am Himmel, nie Papier, nie Handschrift.
 - **Lampenraster, #123** (Schreibtische schräg von oben). Hier: 1.07 auf Augenhöhe im Nebel, 4.05 dicht über den Tischplatten.
-- **Wäscheleine, Türspalt, Parkbank, Rennbahn von oben, Papierrolle, Jahresringe, Lampe als SUBSCRIBE-Knopf** gehören #123. 5.14 zeigt darum Beine von der Seite, keine Bahn von oben. 5.15 läuft auf uns zu.
+- **Wäscheleine, Türspalt, Parkbank, Rennbahn von oben, Papierrolle, Jahresringe, Lampe als SUBSCRIBE-Knopf** gehören #123. 5.14 zeigt darum Beine von der Seite, keine Bahn von oben. In 5.15 laufen wir neben dem Eierlauf her, auf Augenhöhe.
 - **Hebel, #123**: Hier ist es ein Messerschalter aus Kupfer mit zwei Backen, haushoch.
 - **Kinderzimmer mit Nachtlicht, #118**: 4.22 schaut vom Teppich hoch, vom Kind sieht man nur die Hand.
 - **Leerer Umriss eines Menschen, #116 3.15** (einmal, klein): Hier festes Zeichen und groß, immer als Loch, durch das Licht kommt.

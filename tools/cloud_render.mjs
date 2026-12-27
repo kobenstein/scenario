@@ -55,7 +55,11 @@ else {
   for (const x of api(`actions/runs/${run.id}/artifacts?per_page=100`).artifacts) {
     if (fs.existsSync(file(+x.name.split('-')[1]))) continue;
     const zip = path.join(tmp, `${x.name}.zip`);
-    fs.writeFileSync(zip, execFileSync('gh', ['api', `repos/${repo}/actions/artifacts/${x.id}/zip`], { maxBuffer: 1 << 30 })); sh('unzip', ['-o', '-q', zip, '-d', tmp]);
+    try {
+      fs.writeFileSync(zip, execFileSync('gh', ['api', `repos/${repo}/actions/artifacts/${x.id}/zip`], { maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'pipe'] })); sh('unzip', ['-o', '-q', zip, '-d', tmp]);
+    } catch (error) {      // GitHub keeps the parts on hosts of its own (productionresultssa0 … 19.blob.core.windows.net). Where the network settings do not allow them, nothing comes through and the part is rendered here
+      console.log(`${x.name} does not come through from ${/https:\/\/([^/?"]+)/.exec(error.stderr ?? '')?.[1] ?? 'GitHub'}`);
+    }
   }
   const lost = cloud.map((_, i) => i).filter((i) => !fs.existsSync(file(i)));
   if (lost.length) console.log(`lost on the way, rendered here: ${lost.join(', ')} (${run.html_url})`);

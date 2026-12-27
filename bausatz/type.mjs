@@ -42,6 +42,14 @@ export function widthOf(ctx, text, { size = 40, font = 'serif', weight = 600, sp
   return size * known.get(text) + sp * text.length;
 }
 
+/** Slope that every line has at least, see letTypeGlide() */
+let least = 0;
+/**
+ * From now on no line is quite level. The drawing library puts the foot of a level line on whole pixels, so on a thing that drifts or grows slowly the words tick up and down.
+ * With a slope that nobody sees, half a pixel on a line of 800, they glide along with it. A film switches it on for all its pictures: createFilm({ typeGlides: true }).
+ */
+export const letTypeGlide = (on = true) => { least = on ? 0.0006 : 0; };
+
 /** One line, y = its baseline. align: which end of the line stands at x. a = alpha, on top of what is already set. */
 export function type(ctx, text, x, y, { color = P.cream, align = 'left', a = 1, ...style } = {}) {
   if (a < 0.004) return;
@@ -50,6 +58,11 @@ export function type(ctx, text, x, y, { color = P.cream, align = 'left', a = 1, 
   const share = BEFORE[align] ?? 0;
   const before = share && share * (widthOf(ctx, text, style) - sp);
   ctx.save();
+  const { b, d } = least ? ctx.getTransform() : {};
+  if (d && Math.abs(b) < least) { // the line turns round its middle, so neither of its ends moves
+    const slope = ((b < 0 ? -least : least) - b) / d;
+    ctx.transform(1, slope, 0, 1, 0, -slope * (x - before + widthOf(ctx, text, style) / 2));
+  }
   Object.assign(ctx, {
     font: face(size, font, weight), letterSpacing: `${sp}px`, textAlign: 'left', textBaseline: 'alphabetic', fillStyle: color, globalAlpha: ctx.globalAlpha * clamp(a),
   });

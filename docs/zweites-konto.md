@@ -16,6 +16,7 @@ Stand 26.12.2026. Konto A ist das Projekt, in dem der Kanal bisher entstanden is
 1. In Konto B ein Projekt anlegen und beide Repos verbinden: `kobenstein/scenario` und `kobenstein/good-takeoff-intern`. Konto B muss mit demselben GitHub-Konto verbunden sein.
 2. In die Projektanweisungen von Konto B den Text aus `good-takeoff-intern/projekt/projektanweisungen.md` kopieren. Darin steht auch der Satz „Du bist Konto B“.
 3. Zugänge in der Cloud-Umgebung von Konto B eintragen, Liste in `good-takeoff-intern/projekt/zugaenge.md`. Die Werte trägt Jakob selbst ein, sie stehen in keinem Repo.
+4. In den Netzwerk-Einstellungen derselben Umgebung (Projekteinstellungen, Cloud environment, Zahnrad, „Allowed domains“) `productionresultssa0.blob.core.windows.net` erlauben. Dort holt der Endrender die fertigen Teile von GitHub ab. In Konto B seit 27.12.2026 freigegeben. GitHub kann auch eine andere Nummer nehmen (sa0 bis sa19): Dann meldet `cloud_render.mjs` „does not come through from …“, und Claude lässt sich genau diese Adresse mit `update_environment` freigeben. Ohne Freigabe rendert der eigene Rechner alles noch einmal, bei #111 wären das über drei Stunden statt 25 Minuten gewesen.
 
 ## So fängt jede Sitzung an (Claude)
 

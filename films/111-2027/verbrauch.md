@@ -25,3 +25,44 @@ Bis zum 24.12.2026, 11:46 (Wien) lief hier alles auf Opus 5.5 oder Fable 5.2, au
 | 24.12. | Schlusskritik, Durchgang 4 | Agent | claude-opus-5-6 | max | 265.880 |
 | 24.12. | Fundament, Gerüst v7 bis v9, Aufträge | Hauptsitzung | claude-opus-5-6 | max | |
 | 24.12. | Text r5: Punkte der Schlusskritik, 17 Sätze frisch | Hauptsitzung | claude-opus-5-6 | max | |
+| 25.12. | Motion-Kritik am Hook, Runde 1 | Agent | claude-opus-5-6 | max | 377.022 |
+| 25.12. | Station 1 gebaut (1.01 bis 1.40) | Agent | claude-opus-5-6 | max | 299.232 |
+| 25.12. | Station 3 gebaut (3.01 bis 3.53) | Agent | claude-opus-5-6 | max | 379.557 |
+| 25.12. | Protokollseiten für die Modell-Sperre, zweite Runde | Agent | claude-opus-5-6 | max | 378.616 |
+| 25.12. | Motion-Kritik mit Ausbesserung: Hook Runde 2 und Station 1 | Agent | claude-opus-5-6 | max | 225.193 |
+| 25.12. | Motion-Kritik mit Ausbesserung: Station 3 | Agent | claude-opus-5-6 | max | 163.542 |
+| 26.12. | Station 2 gebaut (2.01 bis 2.43) | Agent | claude-opus-5-6 | max | 311.953 |
+| 26.12. | Station 4 gebaut (4.01 bis 4.51) | Agent | claude-opus-5-6 | max | 337.257 |
+| 26.12. | Protokollseiten für die Modell-Sperre, dritte Runde | Agent | claude-opus-5-6 | max | 114.068 |
+| 26.12. | Konto B übernimmt (11:02, Guthaben 8 % verbraucht): Aufträge, Geräusche Hook bis Station 3 | Hauptsitzung | claude-opus-5-6 | max | |
+| 26.12. | Motion-Kritik mit Ausbesserung: Station 2 | Agent | claude-opus-5-6 | max | 380.793 |
+| 26.12. | Motion-Kritik mit Ausbesserung: Station 4 | Agent | claude-opus-5-6 | max | 367.013 |
+| 26.12. | Bau Station 5, Zeilen 5.01 bis 5.35 (durch das 5-Stunden-Limit unterbrochen) | Agent | claude-opus-5-6 | max | |
+| 26.12. | Bau Schluss, Zeilen S.01 bis S.34 (durch das 5-Stunden-Limit unterbrochen) | Agent | claude-opus-5-6 | max | 256.116 bis zur Unterbrechung |
+| 26./27.12. | Station 5 zu Ende gebaut und geprüft | Agent | claude-opus-5-6 | max | 97.828 (Anzeige am Ende, das Gespräch wurde unterwegs gekürzt) |
+| 26./27.12. | Schluss zu Ende gebaut und geprüft | Agent | claude-opus-5-6 | max | 78.120 (Anzeige am Ende, das Gespräch wurde unterwegs gekürzt) |
+| 27.12. | Motion-Kritik mit Ausbesserung: Station 5 | Agent | claude-opus-5-6 | max | 239.381 |
+| 27.12. | Motion-Kritik mit Ausbesserung: Schluss | Agent | claude-opus-5-6 | max | 355.018 |
+| 27.12. | Zweite Benotung mit Ausbesserung: Station 2 | Agent | claude-opus-5-6 | max | 307.741 |
+| 27.12. | Zweite Benotung mit Ausbesserung: Station 4 | Agent | claude-opus-5-6 | max | 265.183 |
+| 27.12. | Zweite Benotung mit Ausbesserung: Station 3 | Agent | claude-opus-5-6 | max | 332.860 |
+| 27.12. | Zweite Benotung mit Ausbesserung: Station 5 | Agent | claude-opus-5-6 | max | 205.829 |
+| 27.12. | Zweite Benotung mit Ausbesserung: Station 1, schnelle Stellen im Hook | Agent | claude-opus-5-6 | max | 259.639 |
+| 27.12. | Zweite Benotung mit Ausbesserung: Schluss | Agent | claude-opus-5-6 | max | 307.747 |
+| 27.12. | Geräusche Station 4 bis Schluss, Mischung, Faktencheck der Texte im Bild | Hauptsitzung | claude-opus-5-6 | max | |
+| 27.12. | Protokollseiten für die Modell-Sperre, vierte Runde (jüngere Hälfte) | Agent | claude-opus-5-6 | max | 317.325 |
+| 27.12. | Protokollseiten für die Modell-Sperre, vierte Runde (ältere Hälfte) | Agent | claude-opus-5-6 | max | 136.259 |
+| 27.12. | Nahtprobe, drei Nähte ausgebessert, Modell-Sperre, Endrender | Hauptsitzung | claude-opus-5-6 | max | |
+
+## Messung in Konto B (Wochenguthaben des ganzen Kontos; Werte von Lino, der letzte aus dem Sitzungsprotokoll abgelesen, das mit Linos Werten übereinstimmt)
+
+| Zeitpunkt (Wien) | verbraucht | was dazwischen lief |
+|---|---|---|
+| 26.12., 11:02 | 8 % | Start |
+| 26.12., 16:43 | 25 % | Kritik mit Ausbesserung an Station 2 und 4, Geräusche Hook bis Station 3, Bildlisten, Beginn der letzten zwei Teile |
+| 26.12., 19:24 | 33 % | Station 5 bis Bild 31, Schluss bis Bild 34 |
+| 26.12., 20:24 | 36 % | Vorschau fürs Handy, beide Teile weitergebaut |
+| 26.12., 23:57 | 45 % | letzte Bilder von Station 5 und Schluss, Selbstprüfung beider Teile |
+| 27.12., 08:02 | 55 % | zweite Benotung aller sieben Teile mit Ausbesserung, Geräusche, Schlussmischung, Nahtprobe, Modell-Nachweis |
+
+Andere Dienste (vidIQ, fal, ElevenLabs) wurden in diesem Konto für den Film bisher nicht benutzt.

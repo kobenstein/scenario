@@ -25,7 +25,7 @@ from level import SR, good_size, load, lufs, save, weighted  # noqa: E402
 WORK = sys.argv[1]
 MUSIC, SPEECH, INTERVIEW, ROOM = -12, -7, -8, 14      # dB, see above
 STEP_BACK, DIP, CLEAR = -7, -6, 15          # effects under a sentence: everything, 1 to 4 kHz on top, distance to the voice
-TARGET, CEILING = -14.0, -1.3               # LUFS, dBTP of the limiter
+TARGET, CEILING, PEAK = -14.0, -1.5, -1.0   # LUFS, dBTP of the limiter (AAC adds about 0.2 dB to the peaks), dBTP that the finished sound may reach
 
 T = json.load(open(f'{HERE}/timing.json', encoding='utf8'))
 N = int(round(T['duration'] * SR))
@@ -135,27 +135,30 @@ def long_enough(x, need, usual):
     return np.concatenate([x[:-k], x[-k:] * down + x[:k] * down[::-1], x[k:]])[:need]
 
 
+# At an ad break a track dies away under the last words and is silent at the cut, the next one begins there, with the new picture: nobody comes back from an ad into the middle of a chord.
+# Between two other chapters they cross.
 chapters = list(T['levels'].items())
-starts, fades = [0.0], [2.0]
+spans = [{'start': 0.0, 'rise': 2.0}]      # seconds: where a track begins and ends, how long it takes to rise and to die away
 for (_, before), (_, chapter) in zip(chapters, chapters[1:]):
     cut = [m['studio_time'] for m in T['midrolls'] if before['end'] - .1 <= m['studio_time'] <= chapter['start']]
-    starts.append(cut[0] if cut else chapter['start'] - .6)
-    fades.append(1.4 if cut else 3.0)
-music = np.zeros((N, 2), np.float32)
-for i, start in enumerate(starts):
-    x, usual = even(load(f'{WORK}/music/M{i}.mp3'))
-    a, last = int(start * SR), i + 1 == len(starts)
-    need = N - a if last else int((starts[i + 1] + fades[i + 1]) * SR) - a
-    x = x[-need:] if last and len(x) > need else long_enough(x, need, usual)      # the last track ends with the film
-    x = np.pad(x[:need], ((0, need - len(x[:need])), (0, 0))) * SPEAKING * db(MUSIC) / rms(x)
-    k = int(fades[i] * SR)
-    x[:k] *= np.sin(np.linspace(0, np.pi / 2, k))[:, None]
-    if not last:
-        k = int(fades[i + 1] * SR)
-        x[-k:] *= np.cos(np.linspace(0, np.pi / 2, k))[:, None]
+    if cut:
+        spans[-1].update(end=cut[0], fall=1.8)
+        spans.append({'start': cut[0], 'rise': .35})
     else:
-        k = 6 * SR
-        x[-k:] *= np.cos(np.linspace(0, np.pi / 2, k))[:, None]
+        begin = chapter['start'] - .6
+        spans[-1].update(end=begin + 3, fall=3.0)
+        spans.append({'start': begin, 'rise': 3.0})
+spans[-1].update(end=T['duration'], fall=6.0)
+music = np.zeros((N, 2), np.float32)
+for i, span in enumerate(spans):
+    x, usual = even(load(f'{WORK}/music/M{i}.mp3'))
+    a = int(span['start'] * SR)
+    need = min(N, int(span['end'] * SR)) - a
+    x = x[-need:] if i + 1 == len(spans) and len(x) > need else long_enough(x, need, usual)      # the last track ends with the film
+    x = np.pad(x[:need], ((0, need - len(x[:need])), (0, 0))) * SPEAKING * db(MUSIC) / rms(x)
+    rise, fall = int(span['rise'] * SR), int(span['fall'] * SR)
+    x[:rise] *= np.sin(np.linspace(0, np.pi / 2, rise))[:, None]
+    x[-fall:] *= np.cos(np.linspace(0, np.pi / 2, fall))[:, None]
     music[a:a + need] += x.astype(np.float32)
 music *= db(fader)
 music *= quieter(np.minimum(0, distance(heard, in_blocks(weighted, music)) - ROOM), 1.5).astype(np.float32)
@@ -190,12 +193,33 @@ for _ in range(6):
     if abs(loud - TARGET) < .06:
         break
     gain += TARGET - loud
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{WORK}/mix.wav', '-af', 'alimiter=limit=0.84:level=false:attack=1:release=50', '-c:a', 'aac', '-b:a', '256k', f'{WORK}/mix.m4a'], check=True)
+
+
+def too_loud(path, rate=192000):
+    """[(second, dB over PEAK)] for every tenth of a second in which the encoded sound goes over the limit"""
+    sound = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', path, '-af', f'aresample={rate}', '-ac', '2', '-f', 'f32le', '-'], stdout=subprocess.PIPE).stdout
+    tenths = iter(lambda: sound.read(rate // 10 * 8), b'')
+    levels = [20 * np.log10(np.abs(np.frombuffer(tenth, np.float32)).max() + 1e-9) for tenth in tenths]
+    return [(i / 10 + .05, level - PEAK) for i, level in enumerate(levels) if level > PEAK]
+
+
+# AAC lifts a single hard sound by a whole decibel now and then: such a spot is turned down for a fifth of a second and encoded again
+for _ in range(5):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{WORK}/mix.wav', '-af', 'alimiter=limit=0.84:level=false:attack=1:release=50', '-c:a', 'aac', '-b:a', '256k', f'{WORK}/mix.m4a'], check=True)
+    spots = too_loud(f'{WORK}/mix.m4a')
+    if not spots:
+        break
+    finished = track(f'{WORK}/mix.wav')
+    for second, over in spots:
+        print(f'{second:.1f} s is {over:.2f} dB too loud after encoding, turned down')
+        i, j = max(0, int((second - .3) * SR)), min(N, int((second + .3) * SR))
+        finished[i:j] *= db(-(over + .3) * np.exp(-((np.arange(i, j) / SR - second) / .1) ** 2)).astype(np.float32)[:, None]
+    save(f'{WORK}/mix.wav', finished)
 
 print('how far music and effects lie below the voice, dB: middle sentence, closest sentence')
 under = [distance(heard, in_blocks(weighted, x)) for x in (music, effects)]
-for (key, _), start in zip(chapters, starts):
+for (key, _), track in zip(chapters, spans):
     rows = np.array([i for i, row in enumerate(T['lines']) if row['sec'] == key])
     close = [(np.median(d[rows]), d[rows].min(), T['lines'][rows[d[rows].argmin()]]['id']) for d in under]
-    print(f'{key}  music from {start:6.1f} s  ' + '   '.join(f'{m:5.1f} {c:5.1f} at {name}' for m, c, name in close))
+    print(f'{key}  music from {track["start"]:6.1f} s  ' + '   '.join(f'{m:5.1f} {c:5.1f} at {name}' for m, c, name in close))
 print(f"mix.wav {loud} LUFS, true peak {peak} dBTP, range {span} LU · mix.m4a true peak {measure(f'{WORK}/mix.m4a')[1]} dBTP")
