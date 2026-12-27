@@ -135,6 +135,7 @@ KJ ist ein echtes Kind: kein Weinen, kein Schmerz, keine erfundene Kinderstimme.
 | 5.35 · It's | -0.90 | 15:05.16 | Von oben sinkt etwas Riesiges an vier Seilen herunter: ein tiefes Summen, das näher kommt, die Seile singen | oben Mitte nach unten | 1,0 | 4 |
 | 5.35 · tower * | -0.08 | 15:06.15 | Die Kanzel setzt auf: der tiefste Schlag der ganzen Station, der Stahl darunter antwortet bis ins Erdgeschoss, Staub, die Seile werden schlaff und klatschen gegen das Dach. Das ist der Tower, um den es die ganze Zeit ging | Mitte, riesig | 1,1 | 5 |
 | 5.35 · tower | +0.04 | 15:06.27 | Drinnen geht das Licht an, ein kleiner Schalter, er flackert einmal: derselbe wie um 12:48 | Mitte | 0,25 | 3 |
+| 5.35 · tower | +0.22 | 15:06.45 | Vom Aufsetzen wippt im hellen Milchglas noch der Hals des Mikrofons: eine kleine Stahlfeder, drei Schwünge | Mitte | 0,8 | 1 |
 | 5.36 · This * | -0.27 | 15:07.02 | Rückwärts vom Tower weg, und der Blick kippt langsam nach unten: Der Wind oben wird mit jedem Meter leiser, am Ende schauen wir aus zweihundert Metern senkrecht auf eine Wiese, fast ganz still | Mitte, oben nach unten | 1,75 | 3 |
 | 5.36 · you | -0.30 | 15:08.74 | Oben: Höhenluft, eine Lerche, sehr weit unten ein gelber Punkt | überall | 0,7 | 1 |
 | 5.36 · ground * | -0.04 | 15:09.44 | Wir stürzen hinunter: Luft, die immer schneller und tiefer wird, ab 15:10.6 bremst sie weich, dann ist hohes Gras um uns | oben nach unten | 2,2 | 4 |

@@ -1,5 +1,5 @@
 // 5.34 and 5.35 · The last storey and what comes on top of it. The crane lets down the cab with the milk glass, it lands with all its weight, its lamp goes on: the new building is the tower of the whole film.
-// On the glass lies the shadow of a chair and a microphone. Nobody sits there yet.
+// On the glass lies the shadow of what you will stand at in the ending: a long console, two screens, and a microphone that nobody speaks into yet.
 import { clamp, form, glide, H, halo, lin, limb, mix, P, prng, rgba, s2, sh, W, words, xo } from '../../../../bausatz/index.mjs';
 import { outline, together } from './eye.mjs';
 import { smooth } from './passage.mjs';
@@ -30,25 +30,27 @@ const heightAt = (t, p) => {
 const lampAt = (t, p) => glide(t - p.lands - 0.06, [[0, 0], [0.12, 0.56], [0.24, 0.34], [0.44, 1]]);
 
 /**
- * The shadow on the glass, as large as the one in 1.40: origin on the middle of the sill, y up is negative. An empty chair, and in front of it the microphone.
- * It stands on a console with a high back, as in the cab of the ending: on a table with one thin leg the chair and the bent neck are read as a 4 and a 2 from far away
+ * The shadow on the glass: origin on the middle of the sill, y up is negative, about 25 px to one step when the cab is large.
+ * It is what you and Kyle stand at in S.07: the long console with its two screens, between them the microphone on its bent neck. The knock still swings in the neck
  */
-function emptyChair(c, t, p) {
+function console5(c, t, p) {
   const dark = '#4a2a72';
   const after = Math.max(0, t - p.lands);
-  const turned = 1 - 0.42 * Math.exp(-1.5 * after) * Math.sin(3.4 * after) ** 2; // the knock makes the chair swing
+  const swing = Math.exp(-2.1 * after) * Math.sin(9.2 * after);
+  form(c, (q) => q.roundRect(-8.7, -1.66, 17.4, 3, 0.4), dark);
+  for (const side of [-1, 1]) {
+    form(c, (q) => q.rect(side * 6.1 - 0.4, -2.5, 0.8, 1.2), dark);
+    form(c, (q) => q.roundRect(side * 6.1 - 2.1, -4.96, 4.2, 2.72, 0.26), dark);
+  }
+  const head = [-0.16 + 0.62 * swing, -4.72 + 0.12 * swing];
+  form(c, limb([[1.36, -1.5], [1.92 + 0.05 * swing, -2.72], [1.6 + 0.26 * swing, -3.9], head], [0.2, 0.17, 0.15, 0.14], 60), dark);
   c.save();
-  c.scale(1.2, 1.2);
-  form(c, [[1.0, -2.16], [4.5, -2.42], [4.95, -3.5], [6.5, -3.62], [6.66, 0.9], [2.3, 0.9], [1.7, -1.74], [1.04, -1.84]], dark);
-  form(c, limb([[3.85, -2.3], [4.0, -3.5], [3.5, -4.66], [2.4, -5.04], [1.5, -4.62]], [0.12, 0.09, 0.08, 0.08, 0.08], 40), dark);
-  form(c, (q) => q.ellipse(1.3, -4.4, 0.4, 0.24, 2.2, 0, TURN), dark);
-  c.translate(-2.35, 0);
-  c.scale(turned, 1);
-  form(c, (q) => q.roundRect(-1.2, -1.72, 2.5, 0.46, 0.2), dark); // seat, back, arm and foot
-  form(c, limb([[-1.0, -1.5], [-1.22, -2.5], [-1.42, -3.7], [-1.62, -5.0]], [0.16, 0.24, 0.27, 0.2], 30), dark);
-  form(c, limb([[-1.2, -2.72], [0.1, -2.76], [0.72, -2.7]], [0.12, 0.13, 0.1], 20), dark);
-  form(c, limb([[0.42, -2.7], [0.36, -1.5]], [0.09, 0.09], 8), dark);
-  form(c, limb([[0, -1.4], [0, 0.9]], [0.16, 0.18], 8), dark);
+  c.translate(...head);
+  c.rotate(-0.42 + 0.13 * swing);
+  form(c, (q) => { // the head: between its ribs the light shines through. The slits run the other way round, so they stay open
+    q.roundRect(-0.64, -2.02, 1.28, 2.3, 0.64);
+    for (const [y, half] of [[-1.56, 0.36], [-1.2, 0.44], [-0.84, 0.44], [-0.48, 0.44]]) { q.moveTo(-half, y); q.lineTo(-half, y + 0.15); q.lineTo(half, y + 0.15); q.lineTo(half, y); q.closePath(); }
+  }, dark);
   c.restore();
 }
 
@@ -66,9 +68,9 @@ function dust(ctx, see, t, p, h) {
   }
 }
 
-/** The glass all round. In daylight the milk is pale. Then the lamp burns behind it, in the colours of the tower of 5.16, and throws the shadow of the chair on it */
+/** The glass all round. In daylight the milk is pale. Then the lamp burns behind it, in the colours of the tower of 5.16, and throws the shadow of the console on it */
 function milkGlass(ctx, t, p, h, { k, lit, side, at, across, near, pane }) {
-  const [cx, cy] = at(9.6, 0);
+  const [cx, cy] = at(11.6, 0);
   const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, 27 * k);
   for (const [share, colour] of [[0, '#fffbe8'], [0.16, '#fff0c8'], [0.4, '#ffd096'], [0.68, '#f2a184'], [0.9, '#c4749c'], [1, '#a4609e']]) glow.addColorStop(share, rgba(colour, lit));
   const [, sill] = at(GLASS.low, 0);
@@ -79,14 +81,14 @@ function milkGlass(ctx, t, p, h, { k, lit, side, at, across, near, pane }) {
     lit > 0 && ((c) => { c.fillStyle = glow; c.fillRect(cx - 40 * k, cy - 30 * k, 80 * k, 60 * k); }),
     lit > 0 && sh(...across(-26 * side, -13 * side, 11), '#7a4a96', 0.75 * lit),
     lit > 0 && sh(...across(26 * side, 19 * side, 11), '#ffd9a8', 0.6 * lit),
-    sh(0, lintel - 0.4 * k, 0, lintel + 2.6 * k, '#6a4a9c', 0.7),
-    lit > 0 && k > 2.4 && ((c) => {
-      const metre = 1.75 * k;
+    sh(0, lintel - 5.6 * k, 0, lintel - 0.6 * k, '#6a4a9c', 0.7),
+    lit > 0 && k > 1.6 && ((c) => {
+      const step = 2.1 * k;
       c.save();
-      c.globalAlpha *= 0.94 * lit;
-      c.translate(cx - 1.5 * k, sill);
-      c.scale(metre, metre);
-      emptyChair(c, t, p);
+      c.globalAlpha *= 0.94 * lit * smooth(1.6, 3.2, k);
+      c.translate(cx + 0.6 * k, sill);
+      c.scale(step, step);
+      console5(c, t, p);
       c.restore();
     }));
   for (let i = -5; i <= 5; i++) { // the bars between the panes

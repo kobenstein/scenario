@@ -95,9 +95,9 @@ function leg(c, { hip, knee, ankle, pitch }, look, far, side) {
 
 /**
  * Somebody who runs, up to the waist. x = the hip, ground = the height of the ground, h = height of the person in px, phase = rounds of the near foot, look = one of RUNNERS
- * far 0..1 = how deep in the dark · top = how far up the coat is drawn (it vanishes in the belly of the plane) · under = how dark it is up there
+ * far 0..1 = how deep in the dark · top = how far up the coat is drawn (it vanishes in the belly of the plane) · under = how dark it is up there, cast = from where on
  */
-export function runningLegs(ctx, x, ground, h, phase, look, { far = 0, top = -560, sway = 0, under = 0.8 } = {}) {
+export function runningLegs(ctx, x, ground, h, phase, look, { far = 0, top = -560, sway = 0, under = 0.8, cast = top } = {}) {
   scaled(ctx, x, ground, h / 1000, (c) => {
     const drop = bounce(phase);
     const hip = HIP + drop;
@@ -117,7 +117,7 @@ export function runningLegs(ctx, x, ground, h, phase, look, { far = 0, top = -56
     form(c, (q) => blob(q, shape), dim(tone),
       sh(front[0] + 6, front[1], front[0] - 120, front[1] - 30, dim(light), 0.95),
       sh(back[0] - 6, back[1] + 10, 6, -390, dim(dark), 0.95),
-      under > 0 && sh(0, top + 60, 0, top + 230, dim(dark, 0.15), under));
+      under > 0 && sh(0, cast + 60, 0, cast + 230, dim(dark, 0.15), under));
     if (!long || far > 0.3) return;
     form(c, limb([[30, -520 + drop], [38, -420 + drop], [mix(38, front[0], 0.45), mix(-420 + drop, front[1], 0.86)]], [1.5, 3, 2], 18), dim(dark)); // where the coat closes
     form(c, (q) => { q.moveTo(-52, -432 + drop); q.lineTo(-2, -436 + drop); q.lineTo(-4, -384 + drop); q.lineTo(-56 - 3 * flies, -378 + drop); q.closePath(); }, dim('#bdb9ec'), sh(-56, -432, 0, -400, dim(dark), 0.4));

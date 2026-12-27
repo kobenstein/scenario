@@ -1,7 +1,7 @@
 // 5.13 and 5.14 · The fast ones were people. We run beside the plane: where its wheels should be, dozens of legs run, in white coats, sneakers and clogs. The camera draws back until the whole plane is there, on all its legs.
 // Before that they had practised: the skin of the plane goes, only a dashed outline is left. First everybody stumbles for himself, then all of them run in step. Then the outline fills with light: a long empty cabin, one tiny seat.
 // One world, one way of the camera. x = px along the runway at the size of a runner of 1000, the ground is 0. The camera is an eye.mjs camera beside the runway, so sky, lamps and wet ground are the ones of 5.12.
-import { blob, form, kf, lin, limb, mix, orb, P, prng, q4, rgba, s2, sh, W, words } from '../../../../bausatz/index.mjs';
+import { blob, clamp, form, H, kf, lin, limb, mix, orb, P, prng, q4, rgba, s2, sh, W, words } from '../../../../bausatz/index.mjs';
 import { eye } from './eye.mjs';
 import { smooth } from './passage.mjs';
 import { field, lampRows, RUNWAY } from './s5_night.mjs';
@@ -41,16 +41,24 @@ const eyeOf = (t, p, { zoom, ground }) => {
 const HULL = [[3060, -985], [2870, -1330], [2500, -1590], [2000, -1722], [1300, TOP], [0, TOP], [-1500, TOP], [-2700, -1728], [-3420, -1690], [-3560, -1610], [-3380, -1490], [-2700, -1070], [-1950, -640], [-1500, -492], [-1000, BELLY], [500, BELLY], [1700, BELLY], [2350, -500], [2840, -700]];
 const FIN = [[-2380, -1700, 1], [-3020, -2990, 1], [-3440, -2990, 1], [-3330, -1640, 1]];
 const TAIL = [[-2700, -1540, 1], [-3500, -1700, 1], [-3860, -1700, 1], [-3420, -1500, 1]];
-const WING = [[760, -742, 1], [-460, -716, 1], [-1660, -862], [-1880, -1070], [-1760, -1072], [-1490, -900]];
+const WING = [[760, -742, 1], [-460, -716, 1], [-1660, -850], [-1880, -1036], [-1760, -1038], [-1490, -888]];
 const POD = [[1010, -760], [960, -930], [560, -960], [120, -900], [-190, -760], [120, -620], [560, -570], [960, -600]];
+// twelve, and large: one for each month, like every plane of this film
 const WINDOWS = Array.from({ length: 12 }, (_, i) => 2130 - 372 * i);
-const WINDOW = { y: -1240, r: 112 };
+const WINDOW = { y: -1240, r: 138, rim: 164 };
 /** Everything wobbles while they still practise: uneven 1 = every pair of legs carries its own part of the plane */
 const wobble = (t, uneven) => (points) => (uneven <= 0 ? points : points.map(([x, y, hard]) => [x + uneven * 26 * Math.sin(t * 6.1 + x * 0.0031), y + uneven * (62 * Math.sin(t * 7.3 + x * 0.00235) + 34 * Math.sin(t * 11.7 - x * 0.0041)), hard]));
 const hullPath = (shape = (points) => points) => (c) => blob(c, shape(HULL));
+/** From here on only what lies outside of a shape is painted */
+function outside(c, path) {
+  c.beginPath();
+  c.rect(-4400, -3500, 8400, 3900);
+  path(c);
+  c.clip('evenodd');
+}
 
 function windowsLit(c) {
-  form(c, (q) => { for (const x of WINDOWS) { q.moveTo(x + WINDOW.r + 26, WINDOW.y); q.arc(x, WINDOW.y, WINDOW.r + 26, 0, TURN); } }, '#5a62c4');
+  form(c, (q) => { for (const x of WINDOWS) { q.moveTo(x + WINDOW.rim, WINDOW.y); q.arc(x, WINDOW.y, WINDOW.rim, 0, TURN); } }, '#5a62c4');
   form(c, (q) => { for (const x of WINDOWS) { q.moveTo(x + WINDOW.r, WINDOW.y); q.arc(x, WINDOW.y, WINDOW.r, 0, TURN); } }, P.g2, sh(0, WINDOW.y + WINDOW.r, 0, WINDOW.y - 0.4 * WINDOW.r, '#c96f3c', 0.7));
 }
 /** The plane with its skin */
@@ -63,7 +71,7 @@ function solid(c) {
     sh(-3560, -1500, -1500, -900, '#3d44a8', 0.8),
     orb(2900, -900, 900, '#ffffff', 0.45),
     (q) => { // seams and the golden line below the windows
-      form(q, (z) => { for (const x of [-1900, -1130, -330, 1180, 1690, 2420]) z.rect(x, TOP, 9, 1400); }, rgba('#454bb0', 0.5));
+      form(q, (z) => { for (const x of [-1776, -1032, -288, 1200, 1944, 2420]) z.rect(x - 4, TOP, 9, 1400); }, rgba('#454bb0', 0.5));
       form(q, (z) => { z.rect(-3700, -1010, 6900, 52); }, P.g2, sh(-3000, 0, 400, 0, P.g4, 0.7));
     });
   windowsLit(c);
@@ -75,30 +83,45 @@ function solid(c) {
 /** Its wing and its engine on our side */
 function wingOf(c) {
   form(c, (q) => blob(q, WING), '#5a62c4', sh(-1800, -1000, -700, -800, '#c9cdfb', 0.8), sh(500, -716, 200, -760, '#20267a', 0.8));
-  form(c, limb([[770, -748], [-460, -778], [-1520, -906], [-1790, -1074]], [16, 13, 9, 7], 30), '#eceeff');
+  form(c, limb([[770, -748], [-460, -778], [-1520, -894], [-1790, -1040]], [16, 13, 9, 7], 30), '#eceeff');
   form(c, (q) => blob(q, POD), '#a6acf0', sh(0, -970, 0, -740, '#353ca2', 0.95), sh(0, -560, 0, -720, '#fff0d2', 0.85), sh(-190, 0, 260, 0, '#3d44a8', 0.8));
   form(c, (q) => q.ellipse(985, -766, 34, 150, 0, 0, TURN), '#0b4a62', sh(1000, -900, 985, -700, '#8fe6ff', 0.8));
   form(c, (q) => q.ellipse(-172, -760, 22, 74, 0, 0, TURN), P.c1);
 }
-const DASHES = [hullPath, FIN, TAIL, WING, POD];
-/** Only the outline of it, dashed: it does not exist yet. fade = how much of wing and engine is there */
-function dashed(c, shape, { a = 1, parts = 1, move = 0 } = {}) {
-  if (a <= 0) return;
+/** What the wet ground shows of it: more than its lower half never fits into the picture. open = the cabin is cut open */
+function bellyInTheWet(c, open) {
+  form(c, hullPath(), open ? '#dfe1ff' : '#a6acf0', sh(0, BELLY + 6, 0, BELLY - 300, '#fff0d2', 0.95), sh(-3560, -1500, -1500, -900, '#3d44a8', 0.8));
+  if (open) {
+    form(c, ROOM, '#8a5470');
+    return;
+  }
+  form(c, (q) => q.roundRect(-1790, BELLY - 34, 3940, 60, 30), '#23277c');
+  form(c, (q) => blob(q, POD), '#a6acf0', sh(0, -970, 0, -740, '#353ca2', 0.95), sh(0, -560, 0, -720, '#fff0d2', 0.85));
+}
+const EDGE_OF_WING = [[-190, -752], [-1000, -736], [-1650, -820], [-1830, -1034]];
+/** Only the outline of it, dashed: it does not exist yet. Few lines, as somebody draws a plane: hull, fin, engine, and the wing as one line. parts = how much of fin, wing and engine is there */
+function dashed(c, shape, { parts = 1, move = 0 } = {}) {
   c.save();
-  c.globalAlpha *= a;
   c.strokeStyle = '#d5dafe';
   c.lineWidth = 27;
   c.lineCap = 'round';
   c.setLineDash([96, 76]);
   c.lineDashOffset = move;
-  for (const part of DASHES) {
-    const own = part === hullPath ? 1 : parts;
-    if (own <= 0) continue;
+  c.beginPath();
+  hullPath(shape)(c);
+  c.stroke();
+  if (parts > 0) {
     c.save();
-    c.globalAlpha *= own;
+    c.globalAlpha *= parts;
     c.beginPath();
-    if (part === hullPath) hullPath(shape)(c);
-    else blob(c, shape(part));
+    blob(c, shape(POD));
+    const [from, a, b, to] = shape(EDGE_OF_WING);
+    c.moveTo(from[0], from[1]);
+    c.bezierCurveTo(a[0], a[1], b[0], b[1], to[0], to[1]);
+    c.stroke();
+    outside(c, hullPath(shape));
+    c.beginPath();
+    blob(c, shape(FIN));
     c.stroke();
     c.restore();
   }
@@ -113,8 +136,8 @@ function dashed(c, shape, { a = 1, parts = 1, move = 0 } = {}) {
 // ── the cabin, cut open ──
 const ROOM = (c) => c.roundRect(-1760, -1652, 4060, 1652 + FLOOR, 90);
 function cabin(c, scrolled) {
+  form(c, (q) => blob(q, FIN), P.g2, sh(-2400, -1650, -2900, -2600, P.g4, 0.85), sh(-3400, -3000, -3200, -2300, P.g0, 0.75));
   form(c, hullPath(), '#dfe1ff', sh(0, TOP, 0, -1300, '#8289dd', 0.9), sh(0, BELLY, 0, BELLY - 190, '#fff0d2', 0.9), sh(-3560, -1500, -1700, -900, '#5c63c4', 0.85));
-  form(c, (q) => blob(q, FIN), P.g2, sh(-2400, -1650, -2900, -2600, P.g4, 0.85));
   form(c, ROOM, '#f0b46c', sh(0, -1660, 0, -1130, '#fff0c4', 0.95), sh(0, FLOOR, 0, -1010, '#a85f58', 0.62), sh(-1760, 0, -900, 0, '#b86f55', 0.7), sh(2300, 0, 1500, 0, '#b86f55', 0.7),
     (q) => { // a soft light round the one seat. Without grain: we go very close to it
       const light = q.createRadialGradient(SEAT.x, -920, 0, SEAT.x, -920, 900);
@@ -126,8 +149,8 @@ function cabin(c, scrolled) {
       // the far wall: ribs, one window after the other, nothing else
       form(q, (z) => { for (const x of WINDOWS) z.rect(x + 180, -1652, 12, 1012); }, rgba('#b9764f', 0.35));
       form(q, (z) => z.rect(-1800, -1560, 4200, 30), rgba('#fffbe8', 0.9));
-      form(q, (z) => { for (const x of WINDOWS) { z.moveTo(x + 138, WINDOW.y); z.arc(x, WINDOW.y, 138, 0, TURN); } }, '#ffe7b6', sh(0, WINDOW.y + 150, 0, WINDOW.y - 40, '#c98a5c', 0.8));
-      form(q, (z) => { for (const x of WINDOWS) { z.moveTo(x + 104, WINDOW.y); z.arc(x, WINDOW.y, 104, 0, TURN); } }, '#2b2f86', sh(0, WINDOW.y + 110, 0, WINDOW.y - 90, '#b56fae', 0.95), (z) => {
+      form(q, (z) => { for (const x of WINDOWS) { z.moveTo(x + WINDOW.rim, WINDOW.y); z.arc(x, WINDOW.y, WINDOW.rim, 0, TURN); } }, '#ffe7b6', sh(0, WINDOW.y + 176, 0, WINDOW.y - 46, '#c98a5c', 0.8));
+      form(q, (z) => { for (const x of WINDOWS) { z.moveTo(x + 128, WINDOW.y); z.arc(x, WINDOW.y, 128, 0, TURN); } }, '#2b2f86', sh(0, WINDOW.y + 134, 0, WINDOW.y - 110, '#b56fae', 0.95), (z) => {
         for (let i = -2; i < 9; i++) { const x = -2200 + 620 * i - (scrolled % 620); form(z, (y) => y.arc(x, WINDOW.y + 66, 13, 0, TURN), '#ffe9b0'); } // the lamps of the runway fly past
       });
       // the floor, with the rails for all the seats that are not there
@@ -162,7 +185,7 @@ function runners(c, t, { view, row, step, uneven, far, ground, closer = 1 }) {
   for (const { x, kind, off, h } of row) {
     if (Math.abs(x - view.x) * view.zoom > (W / 2) / closer + 330 * view.zoom + 80) continue;
     const phase = t / PERIOD + mix(off, 0.25 * (row === FAR), step) + uneven * 0.16 * Math.sin(t * 5.1 + 7 * off);
-    runningLegs(c, x + uneven * 70 * Math.sin(t * 3.4 + 9 * off), ground, 1000 * h, phase, RUNNERS[kind], { far });
+    runningLegs(c, x + uneven * 70 * Math.sin(t * 3.4 + 9 * off), ground, 1000 * h, phase, RUNNERS[kind], { far, top: -780, cast: -560 }); // high enough for the last ones, where the belly already rises
   }
 }
 const splashes = () => once('drops under the runners', () => { const random = prng(5130); return Array.from({ length: 190 }, () => [random(), random(), random(), random(), random()]); });
@@ -197,14 +220,24 @@ export function legsWorld(ctx, t, s, { type: withType = true, closer = 1 } = {})
   field(ctx, see, t, { stars: 1, warm: 0.5 });
   lampRows(ctx, see, { cyan: () => 1, gold: () => 1, paint: 1 });
   const world = (draw) => { ctx.save(); ctx.translate(W / 2 - view.x * zoom, ground); ctx.scale(zoom, zoom); draw(ctx); ctx.restore(); };
+  const there = Math.max(skin, filled); // left of it the plane is real, right of it only drawn
+  const shape = (points) => (uneven <= 0 ? points : points.map((point) => wobble(t, uneven * clamp((point[0] - there) / 700))([point])[0])); // where the skin ends the dashed line begins, without a step
   const all = (c, mirror) => {
     const how = { view, step, uneven, closer };
+    c.save();
+    outside(c, hullPath(shape)); // the runners come out of its belly, also when it is only drawn
     runners(c, t, { ...how, row: FAR, far: 0.34, ground: mirror ? 0 : -34 });
     runners(c, t, { ...how, row: NEAR, far: 0, ground: 0 });
-    if (mirror) return;
+    c.restore();
     const inside = (from, to, draw) => { c.save(); c.beginPath(); c.rect(from, -3300, to - from, 3500); c.clip(); draw(); c.restore(); };
-    const there = Math.max(skin, filled); // left of it the plane is real, right of it only drawn
-    if (there < 3400) inside(there, 3700, () => dashed(c, wobble(t, uneven), { parts: 1 - smooth(p.it, p.it + 0.5, t), move: 60 * t }));
+    if (mirror && (H - ground) / zoom < 420) return; // from close the wet shows only the shoes
+    if (there < 3400) inside(there, 3700, () => dashed(c, shape, { parts: 1 - smooth(p.it, p.it + 0.5, t), move: 60 * t }));
+    if (mirror) {
+      c.globalAlpha *= 0.7; // the wet is rough: what is higher up shows less
+      if (skin > -4100) inside(-4200, skin, () => bellyInTheWet(c, false));
+      if (filled > -4100) inside(-4200, filled, () => bellyInTheWet(c, true));
+      return;
+    }
     if (skin > -4100) {
       inside(-4200, skin, () => { solid(c); wingOf(c); });
       if (skin < 3400) edge(c, skin, 1);

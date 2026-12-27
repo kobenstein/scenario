@@ -159,13 +159,13 @@ export const backOntoTheRunway = {
 };
 // ── 5.12 → 5.13: under the belly. The light behind the runners opens, and we run beside them ──
 export const underTheBelly = {
-  k: 'fn', lead: 0.12, dur: 0.62,
+  k: 'fn', lead: 0.2, dur: 0.9,
   fn(ctx, u, before, after, t, s) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
     landingWorld(ctx, t, s);
-    const [x, y] = [W / 2, 720];
-    const radius = 1500 * u ** 1.9;
+    const [x, y] = [W / 2, mix(634, 720, smooth(0.1, 0.7, u))]; // it opens light on light, on a white coat under the pale belly
+    const radius = 1500 * u ** 2.1;
     lightOver(ctx, 'under the belly', (c) => legsWorld(c, t, timesOf(s, '5.13', '5.15')), ringOfLight(x, y, 0, radius, Math.min(60, 2 * radius) + 0.45 * radius));
     ringGlow(ctx, x, y, radius, 90 + 0.35 * radius, '#ffb861', 0.55 * Math.sin(Math.PI * u));
     return undefined;
