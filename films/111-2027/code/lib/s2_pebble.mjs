@@ -396,11 +396,12 @@ function trouser(ctx, hip, knee, ankle, dark) {
   form(ctx, line, tone(TROUSERS[0]), sh(knee[0] - 150, knee[1], knee[0] + 20, knee[1], tone(TROUSERS[2]), 1), sh(knee[0] + 116, knee[1] - 40, knee[0] + 24, knee[1] + 10, tone('#e39ba6'), 0.9),
     sh(ankle[0], ankle[1] + 10, ankle[0], ankle[1] - 170, tone(TROUSERS[2]), 0.55), dark > 0 && sh(ankle[0] - 150, ankle[1] - 60, ankle[0] - 10, ankle[1] - 130, P.c2, 0.5));
 }
-/** Both legs and the lower half of the yellow coat */
+/** Both legs and the lower half of the yellow coat. The coat goes on far above the picture, because the camera sees more of it when it follows the pebble */
 function yourLegs(ctx, t, p) {
   const [ax, ay, up] = footOf(t, p);
   const swing = clamp((ax - 330) / 480, -0.7, 1);
   const hip = [LEG.hip[0] + 26 * swing, LEG.hip[1]];
+  const knee = kneeOf(hip, [ax, ay], LEG.thigh, LEG.shin);
   const stand = [118, 918];
   const place = (x, y, angle, draw) => { ctx.save(); ctx.translate(x, y); ctx.rotate(-angle); draw(ctx); ctx.restore(); };
   for (const [x, y, a] of [[stand[0], 1014, 1], [ax, 1030, clamp(1 - (930 - ay) / 320)]]) { // shadows on the ground, towards us
@@ -410,19 +411,24 @@ function yourLegs(ctx, t, p) {
   const other = [hip[0] - 80, hip[1]];
   trouser(ctx, other, kneeOf(other, stand, LEG.thigh, LEG.shin), stand, 0.45);
   place(...stand, 0, (c) => boot(c, 0.4));
-  trouser(ctx, hip, kneeOf(hip, [ax, ay], LEG.thigh, LEG.shin), [ax, ay], 0);
+  trouser(ctx, hip, knee, [ax, ay], 0);
   place(ax, ay, up, boot);
-  // the yellow coat lies over the thigh, so the leg pushes its front ahead. A moment later than the foot
+  // the yellow coat lies over the thigh: its front edge runs a finger's breadth ahead of the trouser leg, so the knee pushes it forward. The hem behind it follows a moment later
   const [coat, lit, dark] = CAST.you.coat;
   const ahead = clamp((footOf(t - 0.05, p)[0] - 330) / 516, -0.7, 1);
   const late = ahead > 0 ? ahead : 0.5 * ahead;
-  const hem = [[-214, 372 - 10 * late, 1], [-60, 398 - 14 * late], [80 + 30 * late, 410 - 12 * late], [220 + 170 * late, 404 - 26 * late], [368 + 306 * late, 366 - 62 * late, 1]];
-  form(ctx, (c) => blob(c, [[-150, -80, 1], [330 + 120 * late, -80, 1], [350 + 222 * late, 140 - 20 * late], ...hem.toReversed(), [-196, 150]], { k: 0.5 }), coat,
-    sh(-220, 0, 130, 0, dark, 0.95), sh(60 * late, 420, 20 * late, 190, dark, 0.6), sh(420 + 290 * late, 100, 240 + 220 * late, 170, lit, 0.95));
+  const [dx, dy] = [(knee[0] - hip[0]) / LEG.thigh, (knee[1] - hip[1]) / LEG.thigh];
+  const over = (share, more) => [mix(hip[0], knee[0], share) + dy * (mix(128, 98, share) + more), mix(hip[1], knee[1], share) - dx * (mix(128, 98, share) + more)];
+  const front = over(1, 24);
+  const corner = [front[0] + 4 + 10 * Math.max(0, swing), front[1] + 46, 1];
+  const middle = [80 + 30 * late, 410 - 12 * late];
+  const hem = [[-214, 372 - 10 * late, 1], [-60, 398 - 14 * late], middle, [mix(middle[0], corner[0], 0.52), mix(middle[1], corner[1], 0.52) + 6 + 20 * Math.max(0, late)], corner];
+  form(ctx, (c) => blob(c, [[-128, -420, 1], [322 + 26 * swing, -420, 1], [338 + 26 * swing, -230], over(0.25, 22), over(0.62, 30), front, ...hem.toReversed(), [-196, 150], [-150, -80]], { k: 0.5 }), coat,
+    sh(-220, 0, 130, 0, dark, 0.95), sh(60 * late, 420, 20 * late, 190, dark, 0.6), sh(front[0] + 20, 96, front[0] - 176 - 40 * late, 168, lit, 0.95));
   for (const [x, wide] of [[0.34, 0.75 * late], [0.62, 0.5 * late]]) if (wide > 0.05) { // folds run from the hip to where the knee pushes
-    form(ctx, limb([[mix(-40, 330, x) + 40 * late, -80], [mix(-30, 350, x) + 150 * late * x, 130], [mix(-20, 368, x) + 290 * late * x, 330 - 30 * late]], [1, 7 * wide + 1, 1.4], 24), rgba(dark, 0.55 * Math.min(1, 1.6 * wide)));
+    form(ctx, limb([[mix(-40, 350, x) + 40 * late, -150], [mix(-30, 400, x) + 150 * late * x, 110], [mix(-20, 450, x) + 290 * late * x, 330 - 34 * late]], [1, 7 * wide + 1, 1.4], 24), rgba(dark, 0.55 * Math.min(1, 1.6 * wide)));
   }
-  form(ctx, limb([[210 + 62 * late, -80], [214 + 118 * late, 150], [204 + 176 * late, 392 - 30 * late]], [2.6, 2.6, 2.6], 20), rgba(dark, 0.75));
+  form(ctx, limb([[196 + 26 * late, -420], [210 + 62 * late, -80], [214 + 118 * late, 150], [204 + 176 * late, 394 - 30 * late]], [2.6, 2.6, 2.6, 2.6], 28), rgba(dark, 0.75));
   form(ctx, limb(hem.map(([x, y]) => [x, y - 17]), hem.map(() => 2.2), 30), rgba(dark, 0.5));
 }
 /** Your legs stay where you stand when the camera goes on with the pebble */

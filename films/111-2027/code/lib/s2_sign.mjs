@@ -13,6 +13,7 @@ import { DOWN, greatRing, HIGH, landBeside, LAST, lastPlane, night, rolls } from
 import { between, PAGE, pageInTheAir, pageOn, pageOutline } from './s2_page.mjs';
 import { hold, SOCKET, socketPlan } from './s2_socket.mjs';
 import { evenly, fullArm } from './s3_teile.mjs';
+import { paintSheet } from './two_rings.mjs';
 
 const TURN = 2 * Math.PI;
 const COUNT = 7;
@@ -434,46 +435,51 @@ export const downToYourDesk = {
     const q = signPlan(s);
     const down = smooth(0.05, 0.84, u);
     const off = lin(0, 0.16, u) ** 1.7; // first it slides over the edge of its ring
-    const mine = smooth(0, 0.1, u); // the page we follow lies exactly over the one on the ring, only its print is that of your papers
+    const way = lin(0.13, 0.82, u); // then it lets go and comes to us
+    const lift = -900 * down;
     ctx.save();
-    ctx.translate(0, -900 * down);
-    ringsPicture(ctx, t, s, { sheet: mine < 1 ? 1 : 0, off });
+    ctx.translate(0, lift);
+    ringsPicture(ctx, t, s, { sheet: way > 0 ? 0 : 1, off });
     ctx.restore();
     // your desk, from below the picture up to where we are close to your paper
     const { seen, now: rests, at } = fromNear(nearness(t, q));
     const now = { ...rests, y: rests.y + 1135 * (1 - down) };
     const onScreen = (point) => (a, b) => { const [x, y] = at(point(a, b)); return [x, y + now.y - rests.y]; };
     through(ctx, seen, now, (c) => room(c, t, q, { first: false }));
-    // the sheet: over the edge of its ring, towards us, and down on the pile
-    const [flat, under] = [paperAt(0, highOf(COUNT)), paperAt(0, highOf(COUNT - 1))];
-    const lies = onScreen(flat);
-    const way = lin(0.13, 0.82, u);
-    const hangs = ringsSheet(t, s, off);
-    const [[hx, hy], [lx, ly]] = [hangs(0.5, 0.5), lies(0.5, 0.5)];
-    const stops = [[-0.2, [hx + 10, hy - 110, 226]], [0, [hx, hy, 226]], [0.22, [hx - 40, hy + 62, 262]], [0.46, [1230, 650, 370]], [0.72, [1000, 452, 590]], [1, [lx, ly, 4.3 * now.r]], [1.2, [lx, ly, 4.3 * now.r]]];
-    const n = Math.max(2, stops.findIndex(([when]) => when >= way));
-    const [[t0, a], [t1, b]] = [stops[n - 1], stops[n]];
-    const [p, z] = [stops[n - 2][1], stops[n + 1][1]];
-    const e = (way - t0) / (t1 - t0);
-    const [x, y, wide] = [0, 1, 2].map((axis) => 0.5 * (2 * a[axis] + (b[axis] - p[axis]) * e + (2 * p[axis] - 5 * a[axis] + 4 * b[axis] - z[axis]) * e * e + (3 * a[axis] - p[axis] - 3 * b[axis] + z[axis]) * e ** 3));
-    const loose = 1 - way;
-    const air = pageInTheAir({ x, y, wide, spin: 0.19 - 0.46 * Math.sin(Math.PI * way), tilt: mix(0.2, 0.98, smooth(0.2, 0.95, way)), roll: 0.55 * Math.sin(TURN * 0.9 * way) * loose, bend: 0.8 * Math.sin(TURN * 1.05 * way) * loose });
-    const leaves = (a, b) => { const [px, py] = hangs(a, b); return [px + x - hx, py + y - hy]; }; // still bent as it hung there
-    const point = way > 0.62 ? between(air, lies, smooth(0.62, 1, way)) : between(leaves, air, smooth(0, 0.34, way));
-    const lands = smooth(0.7, 1, way);
-    const above = smooth(0.34, 0.8, way); // its shadow comes over the wood and runs together under it
-    if (above > 0 && lands < 1) through(ctx, seen, now, (c) => {
-      const high = 1 - lands;
-      for (let i = 0; i < 9; i++) form(c, pageOutline((a, b) => { const [px, py] = flat(a, b); return [px + (7 * (a - 0.5) * i - 96) * high, py + (6 * (b - 0.5) * i + 58) * high]; }), rgba('#2a1650', 0.055 * above));
-    });
-    ctx.save();
-    ctx.globalAlpha *= mine;
-    const free = smooth(0.05, 0.4, way); // on its ring its foot is in the dark, later its head
-    // it carries its other sheets with it, on the pile we see their edge
-    if (lands > 0) paperEdge(ctx, point, (a, b) => { const [p0, p1, p2] = [point(a, b), lies(a, b), onScreen(under)(a, b)]; return [0, 1].map((i) => p0[i] + (p2[i] - p1[i]) * lands); }, 0, lands, now.r / 100);
-    pageOn(ctx, point, { seed: 0, steps: 24, light: (v) => mix(0.1 - 0.38 * v, mix(0.1, 0.12, lands) - mix(0.3, 0.34, lands) * (1 - v), free) });
-    if (work(t, q).now === 0) ink(ctx, point, work(t, q).w, 0.027 * now.r); // you begin to sign as soon as it lies there
-    ctx.restore();
+    if (way > 0) {
+      // the sheet: over the edge of its ring, towards us, and down on the pile
+      const [flat, under] = [paperAt(0, highOf(COUNT)), paperAt(0, highOf(COUNT - 1))];
+      const lies = onScreen(flat);
+      const hangs = ringsSheet(t, s, off);
+      const [[hx, hy], [lx, ly]] = [hangs(0.5, 0.5), lies(0.5, 0.5)];
+      const stops = [[-0.2, [hx + 10, hy - 110, 226]], [0, [hx, hy, 226]], [0.22, [hx - 40, hy + 62, 262]], [0.46, [1230, 650, 370]], [0.72, [1000, 452, 590]], [1, [lx, ly, 4.3 * now.r]], [1.2, [lx, ly, 4.3 * now.r]]];
+      const n = Math.max(2, stops.findIndex(([when]) => when >= way));
+      const [[t0, a], [t1, b]] = [stops[n - 1], stops[n]];
+      const [p, z] = [stops[n - 2][1], stops[n + 1][1]];
+      const e = (way - t0) / (t1 - t0);
+      const [x, high, wide] = [0, 1, 2].map((axis) => 0.5 * (2 * a[axis] + (b[axis] - p[axis]) * e + (2 * p[axis] - 5 * a[axis] + 4 * b[axis] - z[axis]) * e * e + (3 * a[axis] - p[axis] - 3 * b[axis] + z[axis]) * e ** 3));
+      const y = high + lift * (1 - smooth(0, 0.3, way)); // where it lets go it still moves with its ring
+      const loose = 1 - way;
+      const air = pageInTheAir({ x, y, wide, spin: 0.19 - 0.46 * Math.sin(Math.PI * way), tilt: mix(0.2, 0.98, smooth(0.2, 0.95, way)), roll: 0.55 * Math.sin(TURN * 0.9 * way) * loose, bend: 0.8 * Math.sin(TURN * 1.05 * way) * loose });
+      const leaves = (a, b) => { const [px, py] = hangs(a, b); return [px + x - hx, py + y - hy]; }; // still bent as it hung there
+      const point = way > 0.62 ? between(air, lies, smooth(0.62, 1, way)) : between(leaves, air, smooth(0, 0.34, way));
+      const lands = smooth(0.7, 1, way);
+      const above = smooth(0.34, 0.8, way); // its shadow comes over the wood and runs together under it
+      if (above > 0 && lands < 1) through(ctx, seen, now, (c) => {
+        const over = 1 - lands;
+        for (let i = 0; i < 9; i++) form(c, pageOutline((a, b) => { const [px, py] = flat(a, b); return [px + (7 * (a - 0.5) * i - 96) * over, py + (6 * (b - 0.5) * i + 58) * over]; }), rgba('#2a1650', 0.055 * above));
+      });
+      const free = smooth(0.05, 0.4, way); // on its ring its foot is in the dark, later its head
+      const mine = smooth(0.12, 0.46, u); // it leaves as the very sheet that hung there. Only in the air its print slowly becomes that of your papers
+      if (mine < 1) for (const part of ['top', 'front']) paintSheet(ctx, point, { part, lit: 1 - free, off });
+      ctx.save();
+      ctx.globalAlpha *= mine;
+      // it carries its other sheets with it, on the pile we see their edge
+      if (lands > 0) paperEdge(ctx, point, (a, b) => { const [p0, p1, p2] = [point(a, b), lies(a, b), onScreen(under)(a, b)]; return [0, 1].map((i) => p0[i] + (p2[i] - p1[i]) * lands); }, 0, lands, now.r / 100);
+      pageOn(ctx, point, { seed: 0, steps: 24, light: (v) => mix(0.1 - 0.38 * v, mix(0.1, 0.12, lands) - mix(0.3, 0.34, lands) * (1 - v), free) });
+      if (work(t, q).now === 0) ink(ctx, point, work(t, q).w, 0.027 * now.r); // you begin to sign as soon as it lies there
+      ctx.restore();
+    }
     through(ctx, seen, now, (c) => arms(c, t, q));
     return undefined;
   },

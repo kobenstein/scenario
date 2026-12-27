@@ -191,17 +191,19 @@ export function sheetOnRing(see, t, { at = [0, 0, 0], size = 1, apart = TWO.apar
   return (u, v) => point(u - 0.5, v * PAGE.long).slice(0, 2);
 }
 
-/** The sheet over the edge of the right ring: a printed page, and at its foot an empty line to sign on. part 'top' = what lies on the band, 'front' = what hangs down */
-function sheet(ctx, see, middle, t, { part, size = 1, swing = 1, lit = 1, off = 0 }) {
+/**
+ * The paper of that sheet with its shade and its print, on any surface: a printed page, and at its foot an empty line to sign on. twoRings() paints it with this, and so does a picture in which the sheet leaves its ring
+ * point(u, v) → [x, y] on the screen, u 0..1 across, v 0..1 from the end on the band to the foot, as sheetOnRing() gives it · part 'top' = what lies on the band, 'front' = what hangs down · lit = light of the ring on its foot · off as in twoRings()
+ */
+export function paintSheet(ctx, point, { part, lit = 1, off = 0 }) {
   const { top, long } = PAGE;
   const lying = top * (1 - off);
-  const point = onSheet(see, middle, DRAPED, t, { size, swing, off });
+  const on = (u, s) => point(u + 0.5, s / long);
   const patch = (u0, u1, s0, s1, steps = 1) => {
     const down = Array.from({ length: steps + 1 }, (_, i) => mix(s0, s1, i / steps));
-    return [...down.map((s) => point(u0, s)), ...down.toReversed().map((s) => point(u1, s))];
+    return [...down.map((s) => on(u0, s)), ...down.toReversed().map((s) => on(u1, s))];
   };
-  const [upper, edge, foot] = [point(0, 0), point(0, lying + 0.1), point(0, long)];
-  if (Math.min(upper[3], edge[3], foot[3]) < 0.5) return;
+  const [upper, edge, foot] = [on(0, 0), on(0, lying + 0.1), on(0, long)];
   if (part === 'top') {
     if (lying > 0.01) form(ctx, patch(-0.5, 0.5, 0, lying + 0.06, 6), '#fbf6e6', sh(upper[0], upper[1], mix(upper[0], edge[0], 0.8), mix(upper[1], edge[1], 0.8), '#b9b2da', 0.6));
     return;
@@ -214,8 +216,15 @@ function sheet(ctx, see, middle, t, { part, size = 1, swing = 1, lit = 1, off = 
   for (const [i, end] of [0.38, 0.33, 0.37, 0.18].entries()) print(-0.38, end, top + 0.3 + 0.085 * i, top + 0.325 + 0.085 * i, '#7d76b4', 0.75);
   print(-0.24, 0.38, long - 0.185, long - 0.168, '#2a2470', 1); // the line nobody has signed, with a cross in front of it
   for (const [a, b] of [[-0.38, -0.3], [-0.3, -0.38]]) {
-    form(ctx, [point(a - 0.008, long - 0.255), point(a + 0.012, long - 0.255), point(b + 0.012, long - 0.18), point(b - 0.008, long - 0.18)], '#2a2470');
+    form(ctx, [on(a - 0.008, long - 0.255), on(a + 0.012, long - 0.255), on(b + 0.012, long - 0.18), on(b - 0.008, long - 0.18)], '#2a2470');
   }
+}
+/** The sheet where it hangs over the edge of the right ring */
+function sheet(ctx, see, middle, t, { part, size = 1, swing = 1, lit = 1, off = 0 }) {
+  const hangs = onSheet(see, middle, DRAPED, t, { size, swing, off });
+  const { top, long } = PAGE;
+  if (Math.min(...[0, top * (1 - off) + 0.1, long].map((s) => hangs(0, s)[3])) < 0.5) return;
+  paintSheet(ctx, (u, v) => hangs(u - 0.5, v * long).slice(0, 2), { part, lit, off });
 }
 
 /**
