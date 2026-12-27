@@ -56,6 +56,8 @@ words(ctx, t, spoken(s.T, 'one', 'light', s.a), 850, 262, { size: 200 });       
 
 Korn, Vignette und der Atem der Kamera kommen von `createFilm`.
 
+**Zwischenbilder gehören nie dem Bild, das zufällig zuerst kommt.** `memo` und `art` malen je Schlüssel einmal, so groß und so dicht wie beim ersten Aufruf. Wird dasselbe Ding groß und klein gebraucht, gehört die Dichte in den Schlüssel, und die Fläche hat eine feste Größe. Sonst sieht das Korn anders aus, je nachdem, bei welcher Sekunde ein Rechner anfängt, und im Endrender springt es zwischen zwei Teilen (#111: 3 von 103 Nähten).
+
 ## Was es gibt
 
 | Datei | Inhalt |
