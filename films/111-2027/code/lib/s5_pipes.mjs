@@ -176,11 +176,12 @@ export function world(ctx, view, t, p, { open = 0, lamp = () => 1, win = () => (
   });
   nearTree(ctx, view);
 }
+/** He has two of them, one from each parent, so the picture says "a wrong letter", as the voice does */
 export function wrongWords(ctx, t, s, p, a = 1) {
   if (a <= 0) return;
   ctx.save();
   ctx.globalAlpha *= a;
-  words(ctx, t, [{ w: 'ONE', t: p.wrong - 0.1 }, { w: 'WRONG', t: p.wrong + 0.02 }], 962, 214, { size: 164 });
+  words(ctx, t, [{ w: 'A', t: p.wrong - 0.1 }, { w: 'WRONG', t: p.wrong + 0.02 }], 962, 214, { size: 164 });
   words(ctx, t, [{ w: 'LETTER', t: p.letter }], 962, 368, { size: 164, color: '#d9b4ff' });
   ctx.restore();
 }
