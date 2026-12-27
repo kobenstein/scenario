@@ -208,9 +208,14 @@ function pepper(ctx, t, when) {
       flying.push([mix(from[0], x, u), mix(from[1], y, u * u * 0.75 + u * 0.25), size * mix(1.5, 1, u), spin + 9 * u, y]);
     }
   }
-  form(ctx, (c) => { for (const [x, , r, , y] of lying) { c.moveTo(x + 2.6 * r, y + 0.35 * r); c.ellipse(x + 0.9 * r, y + 0.35 * r, 1.7 * r, 0.6 * r, 0.12, 0, 6.29); } }, 'rgba(84,40,78,0.5)');
-  form(ctx, (c) => { for (const [x, y, r, spin] of [...lying, ...flying]) { c.moveTo(x + r * Math.cos(spin), y - 0.4 * r + 0.86 * r * Math.sin(spin)); c.ellipse(x, y - 0.4 * r, r, 0.86 * r, spin, 0, 6.29); } }, '#1d1530');
-  form(ctx, (c) => { for (const [x, y, r] of [...lying, ...flying]) if (r > 3) { c.moveTo(x - 0.05 * r, y - 0.7 * r); c.arc(x - 0.35 * r, y - 0.75 * r, 0.3 * r, 0, 6.29); } }, 'rgba(224,196,222,0.75)');
+  inHeaps(ctx, lying, 'rgba(84,40,78,0.5)', (c, [x, , r, , y]) => { c.moveTo(x + 2.6 * r, y + 0.35 * r); c.ellipse(x + 0.9 * r, y + 0.35 * r, 1.7 * r, 0.6 * r, 0.12, 0, 6.29); });
+  const all = [...lying, ...flying];
+  inHeaps(ctx, all, '#1d1530', (c, [x, y, r, spin]) => { c.moveTo(x + r * Math.cos(spin), y - 0.4 * r + 0.86 * r * Math.sin(spin)); c.ellipse(x, y - 0.4 * r, r, 0.86 * r, spin, 0, 6.29); });
+  inHeaps(ctx, all.filter(([, , r]) => r > 3), 'rgba(224,196,222,0.75)', (c, [x, y, r]) => { c.moveTo(x - 0.05 * r, y - 0.7 * r); c.arc(x - 0.35 * r, y - 0.75 * r, 0.3 * r, 0, 6.29); });
+}
+/** Hundreds of small forms of one colour. In heaps of 24, because one outline with a thousand parts takes the library a second */
+function inHeaps(ctx, list, colour, one) {
+  for (let i = 0; i < list.length; i += 24) form(ctx, (c) => { for (const part of list.slice(i, i + 24)) one(c, part); }, colour);
 }
 /** The true pairs: strokes that jump up between the corns, from the front to the back */
 function strokes(ctx, t, when) {
@@ -232,11 +237,14 @@ function strokes(ctx, t, when) {
     const [nx, ny] = [(-dy / long) * w, (dx / long) * w];
     for (const [k, [grow, down]] of [[1.7, 0.6], [0.95, 0]].entries()) parts[k].push([[p[0] + nx * grow, p[1] + lift + ny * grow + down * w], [e[0] + nx * grow, e[1] + lift + ny * grow + down * w], [e[0] - nx * grow, e[1] + lift - ny * grow + down * w], [p[0] - nx * grow, p[1] + lift - ny * grow + down * w]]);
   }
-  const all = (list) => (c) => { for (const [a, ...rest] of list) { c.moveTo(...a); for (const p of rest) c.lineTo(...p); c.closePath(); } };
+  const one = (c, [a, ...rest]) => { c.moveTo(...a); for (const p of rest) c.lineTo(...p); c.closePath(); };
   const glow = s2(lin(from, when.wins + 0.2, t));
   halo(ctx, 960, 800, 1150, GOLD.base, Math.round(0.34 * glow * 40) / 40, { flat: 0.45 });
-  form(ctx, all(parts[0]), rgba('#7a3f3a', 0.75));
-  form(ctx, all(parts[1]), GOLD.base, sh(500, 1000, 960, 560, GOLD.light, 0.7));
+  inHeaps(ctx, parts[0], rgba('#7a3f3a', 0.75), one);
+  const gold = ctx.createLinearGradient(500, 1000, 960, 560); // the strokes are too thin for grain, a plain gradient does it
+  gold.addColorStop(0, GOLD.base);
+  gold.addColorStop(1, GOLD.light);
+  inHeaps(ctx, parts[1], gold, one);
   // it sparkles
   for (let i = 0; i < 26; i++) {
     const [X, Z] = CORNS[(i * 37) % CORNS.length];
