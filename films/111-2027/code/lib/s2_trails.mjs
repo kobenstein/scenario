@@ -201,7 +201,8 @@ export function trailsPicture(ctx, t, s, { tip = Infinity, word = 1, band = 1, m
   if (word > 0) saying(ctx, t, q, x0, word);
 }
 
-function saying(ctx, t, q, x0, a) {
+/** names 0..1 = how much of the names beside the trails is there */
+function saying(ctx, t, q, x0, a, names = 1) {
   ctx.save();
   ctx.globalAlpha *= a;
   const first = 1 - smooth(q.all + 0.5, q.all + 0.86, t);
@@ -212,14 +213,19 @@ function saying(ctx, t, q, x0, a) {
     words(ctx, t, [{ w: 'NO', t: q.think + 0.26 }, { w: 'DIFFERENCE', t: q.nothing - 0.06 }], 104, 318, { size: 146, lead: 0 });
     ctx.restore();
   }
-  const name = (text, x, y, color, from, size = 48) => type(ctx, text, x - x0 + 960, y, { size, font: 'sans', weight: 700, sp: 2, color, a: smooth(from, from + 0.3, t), align: 'left' });
+  const name = (text, x, y, color, from, size = 48) => type(ctx, text, x - x0 + 960, y, { size, font: 'sans', weight: 700, sp: 2, color, a: names * smooth(from, from + 0.3, t), align: 'left' });
   name('WITH IT', 170, level(170) - 66, '#ffe3a0', q.a + 0.62, 60);
   name('WITHOUT IT', 170, level(170) + 104, '#eee9ff', q.a + 0.82, 60);
   name('WITH IT', 2290, level(2290) - 74, '#ffe3a0', q.all + 0.5);
   name('WITHOUT IT', 2020, level(2020) + 146, '#eee9ff', q.all + 0.44);
-  words(ctx, t, [{ w: 'YOUR', t: q.your }], 104, 232, { size: 148, lead: 0.05 });
-  words(ctx, t, [{ w: 'MEDICINE', t: q.medicine }], 104, 378, { size: 148, lead: 0.05 });
+  words(ctx, t, [{ w: 'YOUR', t: q.your }], 104, 232, { size: 148, lead: 0.1 });
+  words(ctx, t, [{ w: 'MEDICINE', t: q.medicine }], 104, 378, { size: 148, lead: 0.1 });
   ctx.restore();
+}
+/** Only what is written in 2.29 and 2.30, for a passage that lays something over the sky but not over the words. a and names as in saying() */
+export function writtenInTheSky(ctx, t, s, a, names) {
+  const q = trailsPlan(s);
+  if (a > 0) saying(ctx, t, q, cameraAt(t, q), a, names);
 }
 
 /** 2.28 → 2.29: the light of the ampoule draws a line across the rain, and the line opens to an evening sky. The ampoule flies off along it and gets small, what stays is its trail */

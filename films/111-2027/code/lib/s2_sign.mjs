@@ -125,7 +125,7 @@ export function outside(ctx, see, t, q, { word = 1, beside = 0 } = {}) {
   if (word > 0 && t > q.clean - 0.1) {
     ctx.save();
     ctx.globalAlpha *= word;
-    words(ctx, t, [{ w: 'CLEAN', t: q.clean }, { w: 'POWER', t: q.power }], x, y + 128, { size: 96, lead: 0.04, align: 'center' });
+    words(ctx, t, [{ w: 'CLEAN', t: q.clean }, { w: 'POWER', t: q.power - 0.08 }], x, y + 128, { size: 96, lead: 0.04, align: 'center' });
     ctx.restore();
   }
 }
@@ -409,7 +409,7 @@ export function signPicture(ctx, t, s) {
   const size = nearness(t, q);
   if (size > 1) { closeToThePaper(ctx, t, q, size); return; }
   const { see, share, magnified = 1 } = flightTo(t, q);
-  outside(ctx, see, t, q, { word: 1 - smooth(q.go - 0.1, q.go + 0.22, t), beside: share });
+  outside(ctx, see, t, q, { word: 1 - smooth(q.go, q.go + 0.26, t), beside: share });
   const more = closer(t, q) * magnified ** 1.25;
   if (more > 6) return;
   // the room grows with what lies beyond the glass: the last plane stays at the same place of the pane

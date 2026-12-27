@@ -504,7 +504,7 @@ export function juneFirst(ctx, t, s, { see: other = null, word = 1 } = {}) {
   ctx.save();
   ctx.globalAlpha *= word;
   words(ctx, t, [{ w: 'FDA', t: p.fda }], 560, 300, { size: 230, align: 'center', lead: 0 });
-  words(ctx, t, [{ w: 'IT', t: p.could - 0.16 }, { w: 'COULD', t: p.could }, { w: 'SAY', t: p.say }, { w: 'NO', t: p.no }], 560, 414, { size: 92, align: 'center', lead: 0 });
+  words(ctx, t, [{ w: 'IT', t: p.could - 0.16 }, { w: 'COULD', t: p.could }, { w: 'SAY', t: p.say }, { w: 'NO', t: p.no }], 560, 414, { size: 92, align: 'center', lead: 0.1 });
   ctx.restore();
 }
 

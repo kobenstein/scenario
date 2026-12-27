@@ -540,7 +540,7 @@ export const downToThePebble = {
     if (u < COVERED) {
       const from = lensAtTheLever(t, s);
       const down = smooth(0, 0.62, u);
-      juneFirst(ctx, t, s, { see: eye({ at: [from.at[0] + 0.1 * down, mix(from.at[1], 0.42, down), from.at[2] + 0.35 * down], yaw: from.yaw + 0.04 * down, pitch: from.pitch + 0.05 * down, f: from.f }), word: 1 - smooth(0.02, 0.3, u) });
+      juneFirst(ctx, t, s, { see: eye({ at: [from.at[0] + 0.1 * down, mix(from.at[1], 0.42, down), from.at[2] + 0.35 * down], yaw: from.yaw + 0.04 * down, pitch: from.pitch + 0.05 * down, f: from.f }), word: 1 - smooth(0.16, 0.36, u) }); // “no” is the last word, it stays until the grass comes up to it
       const inside = line + (1100 / (ROWS[0].z + 0.1 - way)) * (eyes - 0.5 * HIGH); // up to here one cannot look between the blades of the last row
       if (inside < H) form(ctx, (c) => c.rect(-60, inside, W + 120, H + 60 - inside), '#23256f', sh(0, H, 0, inside, '#0d1148', 0.9));
     } else after(ctx);

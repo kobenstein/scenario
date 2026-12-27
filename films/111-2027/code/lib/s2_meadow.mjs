@@ -7,7 +7,7 @@ import { spin } from './machine.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { leaf } from './s1_teile.mjs';
 import { letterAt, tape } from './s2_tape.mjs';
-import { machineInTheSky, shiningMachine, tapeInTheSky, trailsPicture, trailsPlan } from './s2_trails.mjs';
+import { machineInTheSky, shiningMachine, tapeInTheSky, trailsPicture, trailsPlan, writtenInTheSky } from './s2_trails.mjs';
 import { hills, crown } from './trees.mjs';
 import { watcher } from './two_rings.mjs';
 
@@ -491,7 +491,7 @@ function writing(ctx, t, q, a) {
     ctx.restore();
   };
   block([[[{ w: 'WILL', t: q.will - 0.04 }, { w: 'IT', t: q.will + 0.07 }], 300, 156], [[{ w: 'COME', t: q.come - 0.03 }, { w: 'BACK?', t: q.back - 0.03 }], 456, 156]], q.will, q.fronts[0] - 0.12, 420, 330, 720);
-  block([[[{ w: '2', t: q.two - 0.04 }, { w: 'YEARS', t: q.years - 0.04 }], 404, 250]], q.two, q.sink + 0.02, 440, 330, 760);
+  block([[[{ w: '2', t: q.two - 0.04 }, { w: 'YEARS', t: q.years - 0.1 }], 404, 250]], q.two, q.sink + 0.1, 440, 330, 760);
   const gone = 1 - smooth(q.not + 0.02, q.not + 0.4, t);
   if (gone > 0 && t > q.wait - 0.2) {
     ctx.globalAlpha *= gone;
@@ -640,8 +640,9 @@ export const tapeFliesOff = {
       for (let n = 0; n < 5; n++) { const v = n / 5; finer.push({ ...row, s: mix(row.s, nextRow.s, v), a: [mix(row.a[0], nextRow.a[0], v), mix(row.a[1], nextRow.a[1], v)], b: [mix(row.b[0], nextRow.b[0], v), mix(row.b[1], nextRow.b[1], v)] }); }
     });
     const flying = finer.map((row) => ({ ...row, a: put(row.a, row), b: put(row.b, row) }));
-    trailsPicture(ctx, t, s, { band: 0, machine: 0, word: 1 - smooth(0, 0.16, u) });
+    trailsPicture(ctx, t, s, { band: 0, machine: 0, word: 0 });
     form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba('#141c58', 0.4 * smooth(0, 0.4, u)));
+    writtenInTheSky(ctx, t, s, 1 - smooth(0.26, 0.4, u), 1 - smooth(0, 0.16, u)); // YOUR MEDICINE stays in the sky until the tape lifts
     if (u > 0.36) { // below the lower edge of the tape lies the meadow
       const near = flying.filter((row) => row.b[0] > -700 && row.b[0] < W + 700 && Math.abs(row.s - middle.s) < 420);
       const on = ([x, y], way) => [x + way * 4000 * Math.cos(angle), y + way * 4000 * Math.sin(angle)]; // the edge goes on straight to both sides
