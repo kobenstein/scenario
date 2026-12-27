@@ -31,14 +31,11 @@ Konto B hat die Schritte am 27.12. zwischen 12:18 und 12:36 Uhr über Chrome am 
 2. **17:20 Uhr:** öffentlich, Beschreibung, Untertitel, Werbung an, Thumbnail-Test läuft.
 3. In der Filmtabelle den Status auf „online“ stellen, `films/belegung/111.json` löschen, Archivzeile melden. Nach 24 Stunden die Klickrate lesen.
 
-## Offen: Kopie des Films in Drive und auf „Jakob - 6A“
-Der Drive-Ordner „#111 …“ ist da, mit Thumbnails, Clips und Hörfassungen. Nur „1 Film“ ist noch leer. Das Original (3.681.700.959 Bytes, sha256 `574fc74023dc6b16b4fa6289c9a6b862d3dc42060372a7699f2f61f7ab6d692b`) liegt im Projektordner von Konto B unter `film-111/master/`, in Teilen und mit Anleitung.
+## Kopie des Films: in Drive erledigt, auf „Jakob - 6A“ offen
+**Google Drive ✓ (27.12.2026, 13:48 Uhr nachgesehen):** In „#111 …/1 Film“ liegt `f111-ai-insiders-2027-master-2026-12-27.mp4`, 3.681.700.959 Bytes, sha256 `574fc74023dc6b16b4fa6289c9a6b862d3dc42060372a7699f2f61f7ab6d692b`. Die Prüfsumme der Kopie im Drive-Ordner am MacBook ist gleich wie beim Original, Drive zeigt 3,43 GB. Thumbnails, Clips und Hörfassungen lagen schon in den anderen drei Ordnern.
 
-Konto B kopiert es über das MacBook nach Drive, sobald die Ordner dort freigegeben sind. „Jakob - 6A“ hängt am iMac und bleibt offen, bis der erreichbar ist. Klappt es so nicht, baut Konto A denselben Film in rund 15 Minuten nach. Die gerenderten Teile liegen bis **Mo 28.12., 08:20 Uhr Wien** bei GitHub, danach kommen 24 Minuten für einen neuen Render dazu:
+**„Jakob - 6A“ fehlt noch.** Die Platte hängt am iMac, der ist mit Konto B nicht verbunden. Ist er erreichbar: die Datei aus Drive auf die Platte kopieren („2026_TheGoodTakeoff/#111_…“) und die Prüfsumme vergleichen.
 
-1. Bilder der Clips bereitlegen: `code/docs/STAND.md`, „Einrichten auf einem anderen Rechner“, Schritt 0 und 1.
-2. `CLIP_FRAMES=<Ordner der Bilder> node tools/cloud_render.mjs fetch films/111-2027/code film.mp4`
-3. `python3 bausatz/master.py film.mp4 f111-ton.m4a f111-subtitles.ass f111-master.mp4 --worte films/111-2027/code/audio/timing.json` (Ton und Untertitel: `uebergabe/111/` in good-takeoff-intern)
-4. Nach Drive „#111 …/1 Film“ und auf „Jakob - 6A“ kopieren, Prüfsumme der Kopie vergleichen.
+Eine zweite Kopie liegt im Projektordner von Konto B unter `film-111/master/`, in Teilen und mit Anleitung. Ton und Untertitel liegen unter `uebergabe/111/` in good-takeoff-intern. Nachbauen geht so: Bilder der Clips bereitlegen (`code/docs/STAND.md`, „Einrichten auf einem anderen Rechner“), Endrender mit `tools/cloud_render.mjs` neu starten (24 Minuten), dann `python3 bausatz/master.py film.mp4 f111-ton.m4a f111-subtitles.ass f111-master.mp4 --worte films/111-2027/code/audio/timing.json`.
 
 **Für jeden Auftrag an eine Sitzung am Mac gilt:** Niemals Schlüsselbund, Browser-Cookies oder Passwörter lesen; wenn Chrome nicht verbunden ist, sofort abbrechen und melden.
