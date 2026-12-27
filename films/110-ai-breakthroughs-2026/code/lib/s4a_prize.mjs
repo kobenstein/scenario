@@ -60,12 +60,12 @@ const lowCam = (t, m, lowest = -99, highest = 99) => {
 /** The stairs from their foot. walks = null: without the elephant, a still for the puzzle on the attic floor */
 export function fromFoot(ctx, t, m, { cam = lowCam(t, m), animal = true, floorless = false } = {}) {
   const q = Math.max(-1.4, onStep(t, m));
-  const past = clamp((q - 8.6) / 1.6); // over the last step and past us on the left
+  const past = clamp((q - 8.6) / 2.2); // over the last step and past us on the left
   const at = Math.min(q, 8.6);
   const low = Math.floor(at);
   const share = at - low;
   const height = (n) => (n < 0 ? 0 : -STEP.high * (Math.min(8, n) + 1));
-  const place = [-0.5 - 6.8 * past ** 1.5, mix(height(low), height(low + 1), s2(lin(0.35, 0.95, share))), STEP.deep * (at + 0.5) + 2.3 * past];
+  const place = [-0.5 - 6.8 * past ** 1.5, mix(height(low), height(low + 1), s2(lin(0.35, 0.95, share))), STEP.deep * (at + 0.5) + 0.9 * past]; // it goes past us on the left, not so near that it is gone from one picture to the next
   const layer = clamp(Math.floor(at + 0.55), -1, 8);
   const shade = animal && q < 2.2 ? 0.75 * s2(lin(-1.4, -0.7, q)) * (1 - s2(lin(0.4, 2.2, q))) : 0;
   const beast = (c) => {

@@ -173,7 +173,7 @@ function wool(ctx, x, y, front) {
 }
 export function unroll(ctx, t, s, { bare = false } = {}) {
   const m = when(s);
-  const [z, low] = glide(t, [[m.a - 0.4, [1, 0]], [m.hits[0] + 0.1, [1, 0]], [m.hits[1] + 0.3, [1.06, 0.6]], [m.part, [1.12, 1]], [m.next + 0.2, [1.16, 1]], [m.closed + 0.7, [1.75, 1]], [m.software - 0.15, [1.95, 1]]]);
+  const [z, low] = glide(t, [[m.a - 0.4, [1, 0]], [m.hits[0] + 0.1, [1, 0]], [m.hits[1] + 0.3, [1.06, 0.6]], [m.part, [1.12, 1]], [m.next + 0.2, [1.16, 1]], [m.software, [1.95, 1]]]);
   const { x, y } = coreAt(t, m);
   const toward = s2(lin(m.next, m.closed + 0.7, t));
   // the line runs into the rim on the left and round one turn, then we go in after it
