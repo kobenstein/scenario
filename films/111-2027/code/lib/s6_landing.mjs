@@ -214,8 +214,8 @@ function lampAt(n, side, share) {
 /** How far lamp n has come: the ring opens at its far end first */
 const openAt = (n, t, p) => smooth(p.every - 0.12 + 0.028 * (PAIRS - n), p.every + 0.85 + 0.028 * (PAIRS - n), t);
 
-/** Where the light of the morning has come to them, nobody needs the lamps of the runway any more: they go out pair by pair, from the far end to your bed. The pair right beside you burns longest, like the light in the hall. 1 = it burns, 0 = it is out */
-const burnsAt = (n, t, p) => 1 - s2(lin(0, 0.36, t - reaches(n, p) - 0.05));
+/** Where the light of the morning has come to them, nobody needs the lamps of the runway any more: they go out pair by pair, from the far end to your bed. Only the pair right in front of you stays on, like the light in the hall. 1 = it burns, 0 = it is out */
+const burnsAt = (n, t, p) => (n < 1 ? 1 : 1 - s2(lin(0, 0.36, t - reaches(n, p) - 0.05)));
 /** One lamp of the runway: a dome of glass on a short foot, its light lies round it on the ground. there 0..1 = how much of it can be seen, burns 0..1 = its light */
 function lampOn(ctx, see, [x, z], there, size = 1, burns = 1) {
   const [bx, by, px, deep] = see([x, 0, z]);
