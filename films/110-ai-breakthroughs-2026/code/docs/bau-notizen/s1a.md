@@ -40,4 +40,27 @@ Quer gelesen: Blickwinkel wechselt bei jedem Bild, Blau steht nur in 1.06 bis 1.
 ## Dateien
 `scenes/s1a.mjs` fügt zusammen. Je Ort eine Datei `lib/s1a_*.mjs`, Gemeinsames in `s1a_parts`. `lib/whale.mjs` und `lib/stone.mjs` gehören auch anderen Teilen.
 
+| Datei | Zeilen |
+|---|---|
+| `s1a_quake`, `s1a_records` | 1.01 und 1.04, 1.02 und 1.03 |
+| `s1a_coast`, `s1a_lying`, `s1a_deep` | 1.05 und 1.06, du liegend, 1.07 und 1.10 (Bühne `stageC1`), 1.11, 1.14 |
+| `s1a_attic`, `s1a_clicks` | 1.08, 1.09 |
+| `s1a_photo`, `s1a_heads`, `s1a_parrots` | 1.12, 1.13, 1.15 und 1.16 |
+| `s1a_papers`, `s1a_lungs` | 1.17, 1.18 und 1.19 |
+| `s1a_street`, `s1a_pump`, `s1a_field` | 1.20 bis 1.22, 1.23, 1.24 |
+| `s1a_museum`, `s1a_board`, `s1a_sofa` | 1.25, 1.26 und 1.27, 1.28 |
+| `s1a_paper`, `s1a_hall` | 1.29 bis 1.31, 1.32 bis 1.34 |
+| `s1a_numbers` | Zahlen 29 bis 25 und Andenken (Platte, Papagei, Stein) für andere Teile |
+
 ## Stand
+Alle 34 Zeilen stehen, die Geräuschliste ist geschrieben. Es fehlt nur die Note.
+
+**Zeiten:** Jeder Shot holt seine Sekunden aus den Wörtern, die Funktionen dafür stehen oben und unten in `scenes/s1a.mjs`. Übergänge laufen über `way` aus `s1a_parts`: Die ersten und letzten 0,13 s mischen sich mit dem Bild davor und danach, damit nichts Kleines aufspringt.
+
+**Offen:**
+- Helligkeit 105 statt 79 bis 90. Am hellsten ist das Blatt Papier (189 bis 200 s, etwa 160 bis 175). Regler: `sheetLight` und `SHADE` in `s1a_paper`.
+- Bewegung im Median 0,51 statt 0,8 bis 1,8, Stillstand 3,7 statt höchstens 2,7 %.
+- Rechenzeit: 44 von 96 gemessenen Stellen über 250 ms je Bild. Am teuersten sind das Aktenfeld (1.24, Zeit steckt in `lib/files.mjs`) und die Übergänge 1.12 ⇒ 1.13, 1.17 ⇒ 1.18, 1.31 ⇒ 1.32.
+- 21 Meldungen SPRUNG in `pruefen.py`, einzeln angesehen: rollende Ziffern, platzende Blasen, reißendes Foto, Schnitt nach der Werbung (176.84) und Zähler.
+
+**Hier gemerkt:** Hunderte kleine Formen nie in einem einzigen Pfad füllen, in Häufchen zu 24 geht es dreimal so schnell (`inHeaps` in `s1a_hall`). Schlüssel von `art`, `soft`, `memo` gelten für den ganzen Film, darum beginnen meine alle mit `1a`.
