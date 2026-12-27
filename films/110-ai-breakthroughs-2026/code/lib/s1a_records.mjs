@@ -90,6 +90,23 @@ const label = (i) => art(`1a label ${i}`, 400, 400, (c) => {
   form(c, circlePts(0, 0, 14, 30), '#e8c9a0');
 }, 1.4);
 
+/** One of the records seen straight on, its middle at 0, 0, 1000 units wide, for the keepsake */
+export function recordFace(c, i = 0) {
+  c.drawImage(vinyl(), -520, -520, 1040, 1040);
+  c.drawImage(sheen(), -520, -520);
+  c.lineWidth = 7;
+  c.strokeStyle = 'rgba(236,205,184,0.75)';
+  c.beginPath();
+  trace(c, arc(-Math.PI, Math.PI, RECORDS[i].seed, 0, 900), false);
+  c.stroke();
+  c.lineWidth = 12;
+  c.strokeStyle = GOLD.base;
+  c.beginPath();
+  trace(c, arc(-1.6, -0.09, RECORDS[i].seed, 1, 260), false);
+  c.stroke();
+  c.drawImage(label(i), -200, -200, 400, 400);
+}
+
 function record(ctx, see, i, t, when, { ring = 0, ripple = 0, only = false } = {}) {
   const { at, turn, seed } = RECORDS[i];
   onFloor(ctx, see, at, PER, (c) => {

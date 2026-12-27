@@ -10,8 +10,11 @@ import { parrots,surfaceToCable } from '../lib/s1a_parrots.mjs';
 import { familyPhoto, openingsToHalves } from '../lib/s1a_photo.mjs';
 import { hallToStone, playing, scratching } from '../lib/s1a_board.mjs';
 import { filmToField, manyLines } from '../lib/s1a_field.mjs';
+import { gridToHall, inTheHall } from '../lib/s1a_hall.mjs';
 import { folderToHall, museum } from '../lib/s1a_museum.mjs';
 import { plateToSign, pumpNight } from '../lib/s1a_pump.mjs';
+import { onPaper, tabletToPaper } from '../lib/s1a_paper.mjs';
+import { onTheSofa, SCREEN, stoneToTablet } from '../lib/s1a_sofa.mjs';
 import { crackToGleam, driveway } from '../lib/s1a_street.mjs';
 import { closedLips, closesIn, openAt, openLips, outOfTheSeam } from '../lib/s1a_quake.mjs';
 import { way } from '../lib/s1a_parts.mjs';
@@ -40,6 +43,7 @@ const looked = (s) => ({ start: s.a, second: s.w('second'), almost: s.w('almost'
 const hung = (s) => ({ start: s.a });
 const cut = (s) => ({ start: s.a, scratch: s.a + 0.34, ready: s.w('roman') - 0.08, roman: s.w('roman'), times: s.w('times'), heads: [0, 1, 2, 3].map((i) => s.w('roman') + 0.2 + 0.43 * i) });
 const played2 = (s, start) => ({ start, played: s.w('played'), changing: s.w('changing'), until: s.w('until'), fit: s.w('fit'), spots: s.w('spots'), worn: s.w('worn') });
+const lost = (s) => ({ start: s.a, likely: s.w('likely'), board: s.w('board'), tonight: s.w('tonight'), lose: s.w('lose'), online: s.w('online') });
 
 export default (T) => [
   {
@@ -151,8 +155,38 @@ export default (T) => [
     id: '1.27',
     pre: T.G('So two', 0, T.MR(1)) - T.MR(1),
     draw: (ctx, t, s) => playing(ctx, t, played2(s, T.MR(1))),
+    out: (next) => way(0.1, 1.0, (ctx, u, how) => stoneToTablet(ctx, u, how, lost(next.s))),
+  },
+  {
+    id: '1.28',
+    draw: (ctx, t, s) => onTheSofa(ctx, t, lost(s)),
+    out: () => way(0.35, 0.95, (ctx, u, how) => tabletToPaper(ctx, u, how, SCREEN)),
+  },
+  {
+    id: '1.29', // to 1.31
+    draw: (ctx, t) => onPaper(ctx, t, onSheet(T)),
+    out: () => way(0.3, 1.1, gridToHall),
+  },
+  {
+    id: '1.32', // to 1.34
+    draw: (ctx, t) => inTheHall(ctx, t, peppered(T)),
+    out: (next) => next.wayIn,
   },
 ];
+/** The seconds of the sheet of paper, over three rows */
+function onSheet(T) {
+  const start = T.G('Grab a pencil');
+  const at = (phrase) => T.G(phrase, 0, start);
+  const number = at('twenty-five');
+  const dots = at('dots on');
+  return { start, pencil: at('pencil'), number, rise: number + 0.42, flat: dots + 0.1, dots, many: at('many'), pairs: at('pairs'), exactly: at('exactly'), inch: at('one inch'), apart: at('apart'), neat: at('neat'), grid: at('grid') };
+}
+/** The seconds of the hall, over three rows */
+function peppered(T) {
+  const start = T.G('So did the best');
+  const at = (phrase, nth = 0) => T.G(phrase, nth, start);
+  return { start, eighty: at('eighty'), years: at('years'), computer: at('computer'), spilled: at('spilled'), pepper: at('pepper', 1), wins: at('wins') };
+}
 /** The seconds of the road for the picture after it */
 function onRoad(T) {
   const [start, next] = [T.G('Nobody can warn'), T.G('Number twenty-nine')];

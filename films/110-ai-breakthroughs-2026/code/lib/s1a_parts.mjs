@@ -4,7 +4,7 @@ import {
   canvas, form, freeze, halo, mix, prng, scaled, sh,
 } from '../../../../bausatz/index.mjs';
 
-export { ALL, arm, box, contact, dim, hull, swing, turnBy, way } from './s2a_parts.mjs';
+export { ALL, arm, box, contact, dim, eye, hull, swing, turnBy, way } from './s2a_parts.mjs';
 export { stageC1 } from './s1a_deep.mjs';
 export { keepsakes, numbers } from './s1a_numbers.mjs';
 
