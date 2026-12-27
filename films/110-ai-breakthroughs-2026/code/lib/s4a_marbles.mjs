@@ -205,7 +205,7 @@ function shut(ctx, t, m) {
     const x = 60 + i * 168 + 30 * Math.sin(i * 2.2);
     form(ctx, (c) => blob(c, [[x, edge - 900], [x + 40, edge - 420], [x + 22, edge - 6], [x - 30, edge - 6], [x - 26, edge - 420]]), null, sh(x - 40, 0, x + 40, 0, '#070818', 0.55));
   }
-  form(ctx, [...low, [W + 90, 1200], [-90, 1200]], null, sh(0, edge + 150, 0, edge, '#0a0b22', 0.3));
+  form(ctx, [...low, [W + 90, 1200], [-90, 1200]], null, sh(0, edge + 150, 0, edge, '#0a0b22', 0.3 * s2(lin(0, 0.8, down))));
   // the waves go on glowing in the dark, wide and slow
   const after = s2(lin(m.slip + 0.7, m.slip + 1.05, t));
   if (after > 0) waves(ctx, (x, h) => [mix(-60, W + 60, (x - 1) / 17), 770 - 260 * h, 110], t * 1.5, { from: 1, to: 18, count: 4, a: (n) => after * (0.5 - 0.1 * n), wide: 0.05, body: 0.5 });

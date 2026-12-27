@@ -2,7 +2,7 @@
 // We come out into the noon sun: the pig is still whole, a pigeon sits down on it. Next to it stands Martin Bridson, and a microphone on a very long pole comes across the yard.
 import { blob, clamp, form, glide, halo, limb, lin, memo, mix, mixHex, osc, personF, prng, rgba, s2, scaled, sh, type, W } from '../../../../bausatz/index.mjs';
 import { GOLD, WHO } from './look.mjs';
-import { ALL, arm, camera, H, shadowOn, way } from './s4a_parts.mjs';
+import { ALL, arm, camera, H, shadowOn, sheet, way } from './s4a_parts.mjs';
 import { pig, pigeon, pigShade } from './s4a_pig.mjs';
 import { leftThere } from './s4a_stairs.mjs';
 import { above, below, nearRim, pit, stairs, STEP, tread } from './s4a_yard.mjs';
@@ -53,9 +53,9 @@ export function elephant(c, t, { walk = 0, gold = 0 } = {}) {
 // ── row 4.18 ──
 const PACE = 0.31; // seconds for each step
 const onStep = (t, m) => (t - m.a + 0.1) / PACE - 1; // which step it stands on: −1 = at the rim
-const lowCam = (t, m) => {
+const lowCam = (t, m, lowest = -99, highest = 99) => {
   const [ex, ey, ez, ax, ay, az, f] = glide(t, [[m.a - 1, [-1.7, -4.5, 15.6, 0.3, -2.7, 5, 1060]], [m.a + 1.2, [-1.6, -4.52, 15.4, 0.3, -2.75, 5, 1080]], [m.step + 0.4, [-1.3, -4.5, 15.1, 0.3, -2.8, 5, 1100]], [m.prize + 0.1, [0.8, -2.6, 12.6, 0.9, -0.9, 0, 1120]], [m.prize + 0.62, [1.1, 1.1, 8.6, 1.3, 1.0, -1.7, 1240]], [m.paid + 0.1, [2.1, 0.95, 2.9, 2.0, 1.76, -1.7, 1270]], [m.man - 0.1, [2.12, 1.0, 2.75, 2.02, 1.78, -1.7, 1280]], [m.man + 0.95, [-0.35, 1.42, 2.75, -0.3, 1.2, -1.7, 1310]], [m.ask, [-0.34, 1.42, 2.62, -0.3, 1.2, -1.7, 1310]], [m.e + 0.5, [-0.4, 1.44, 2.45, -0.34, 1.22, -1.7, 1310]]]);
-  return camera({ eye: [ex, ey, ez], at: [ax, ay, az], f });
+  return camera({ eye: [ex, clamp(ey, lowest, highest), ez], at: [ax, ay, az], f });
 };
 /** The stairs from their foot. walks = null: without the elephant, a still for the puzzle on the attic floor */
 export function fromFoot(ctx, t, m, { cam = lowCam(t, m), animal = true, floorless = false } = {}) {
@@ -65,7 +65,7 @@ export function fromFoot(ctx, t, m, { cam = lowCam(t, m), animal = true, floorle
   const low = Math.floor(at);
   const share = at - low;
   const height = (n) => (n < 0 ? 0 : -STEP.high * (Math.min(8, n) + 1));
-  const place = [-0.5 - 3.4 * s2(past), mix(height(low), height(low + 1), s2(lin(0.35, 0.95, share))), STEP.deep * (at + 0.5) + 3.4 * past];
+  const place = [-0.5 - 6.8 * past ** 1.5, mix(height(low), height(low + 1), s2(lin(0.35, 0.95, share))), STEP.deep * (at + 0.5) + 2.3 * past];
   const layer = clamp(Math.floor(at + 0.55), -1, 8);
   const shade = animal && q < 2.2 ? 0.75 * s2(lin(-1.4, -0.7, q)) * (1 - s2(lin(0.4, 2.2, q))) : 0;
   const beast = (c) => {
@@ -149,11 +149,18 @@ function boom(ctx, points) {
   for (const [a, b, c] of fur) { const [u, v] = [a * 150 - 10, (b - 0.5) * 78 * Math.sqrt(Math.max(0, 1 - ((a - 0.45) / 0.6) ** 2))]; ctx.strokeStyle = v < 0 ? '#dfe5f7' : '#646b8c'; ctx.beginPath(); ctx.moveTo(u, v); ctx.lineTo(u - 12 - 8 * c, v + Math.sign(v) * (4 + 6 * c)); ctx.stroke(); }
   ctx.restore();
 }
+const UNDER = -0.6; // so close to the ground the light begins to change on the way up, from nearer the yard would be a flat line
+const surfaces = new WeakMap();
+/** When the camera is just under the ground on its way out of the opening */
+function surface(m) {
+  if (!surfaces.has(m)) { let t = m.prize; while (t < m.prize + 1 && lowCam(t, m).eye[1] < UNDER) t += 0.005; surfaces.set(m, t); }
+  return surfaces.get(m);
+}
 /** Rows 4.18, 4.19 and 4.20 */
 export function prizeRide(ctx, t, s, { still = false } = {}) {
   const m = when(s);
   const cam = lowCam(t, m);
-  if (cam.eye[1] < 0) {
+  if (cam.eye[1] < UNDER) {
     fromFoot(ctx, t, m, { cam, animal: !still });
     const a = [s2(lin(m.lean - 0.02, m.lean + 0.25, t)), s2(lin(m.checked - 0.02, m.checked + 0.25, t))].map((v) => v * (1 - s2(lin(m.prize - 0.1, m.prize + 0.15, t))));
     if (!still && a[0] > 0) {
@@ -163,6 +170,16 @@ export function prizeRide(ctx, t, s, { still = false } = {}) {
     }
     return;
   }
+  inTheSun(ctx, lowCam(t, m, 0.2), t, m);
+  const dark = 1 - s2(lin(surface(m), surface(m) + 0.32, t)); // the room under the yard lies over it and fades, so that nothing jumps
+  if (dark <= 0) return;
+  const low = sheet(3, (c) => fromFoot(c, t, m, { cam: lowCam(t, m, -99, UNDER), animal: false }));
+  ctx.save();
+  ctx.globalAlpha *= dark;
+  ctx.drawImage(low, 0, 0);
+  ctx.restore();
+}
+function inTheSun(ctx, cam, t, m) {
   above(ctx, cam, t, { mood: 'noon' });
   pit(ctx, cam, t, { mood: 'noon' });
   if (cam.eye[2] > 6) stairs(ctx, cam, t, { stone: 'day' });

@@ -33,7 +33,7 @@ function caller(ctx, one, t, { call, gold, glance, shrug, drop = 0 }) {
       const p = [mix(down[0], mouth[0], call) + s * 60 * Math.sin(Math.PI * call), mix(down[1], mouth[1], call)];
       return [mix(p[0], open[0], shrug), mix(p[1], open[1], shrug)];
     };
-    for (const s of [-1, 1]) arm(c, look, [s * 98, -768 - up], reach(s), { bend: s, rim: s, lit: 0.9, turn: shrug > 0.4 ? (s > 0 ? -0.35 : Math.PI + 0.35) : null });
+    for (const s of [-1, 1]) arm(c, look, [s * 98, -768 - up], reach(s), { bend: s, rim: s, lit: 0.9, turn: shrug > 0 ? mix(Math.PI / 2, s > 0 ? -0.35 : Math.PI + 0.35, s2(lin(0, 0.8, shrug))) : null });
     personF(c, 0, 0, 1000, { look, hair: one.hair, t: t + one.x, back: 1, away: 1 - 0.62 * glance, arms: 'none', turn: one.to * glance, nod: mix(0.25 * call, -0.05, glance) - 0.2 * shrug, l: 0.9, r: 0.9, shade: 0.75 });
     if (up > 0) form(c, (q) => blob(q, [[-134, -742], [-112, -806 - up], [-40, -838 - up * 0.6], [40, -838 - up * 0.6], [112, -806 - up], [134, -742], [96, -782], [0, -812], [-96, -782]]), look.coat[0], sh(0, -850 - up, 0, -770, look.coat[1], 0.75));
     dressUp(c, one.kind, look, warm);
@@ -74,11 +74,11 @@ function why(ctx, cam, t, m, step) {
 }
 /** YES. comes up out of the depth in front of the far wall. rise 0..1 */
 function yes(ctx, cam, t, m) {
-  const rise = s2(lin(m.there - 0.42, m.there + 0.42, t));
+  const rise = s2(lin(m.there - 0.58, m.there + 0.34, t));
   if (rise <= 0) return;
   const over = 1 + 0.05 * Math.sin(lin(m.there + 0.3, m.there + 1, t) * Math.PI);
-  const [x, y, k] = cam.put([0, mix(-9.5, -2.05, rise) + 0.05 * Math.sin(t * 1.6), 9.6]);
-  const size = 5.3 * k * over;
+  const [x, y, k] = cam.put([0, mix(-12.5, -2.05, rise) + 0.05 * Math.sin(t * 1.6), mix(15.5, 9.6, rise)]); // from behind the last step
+  const size = mix(3, 5.3, rise) * k * over;
   halo(ctx, x, y - size * 0.32, size * 1.25, GOLD.base, 0.8 * rise, { grain: 0.35 });
   for (let i = 7; i > 0; i--) type(ctx, 'YES.', x + i * 1.7, y + i * 2.4, { size, align: 'center', color: mixHex(GOLD.dark, GOLD.deep, 1 - i / 8) });
   type(ctx, 'YES.', x, y, { size, align: 'center', color: GOLD.light });
@@ -88,6 +88,7 @@ function evening(ctx, cam, t, m, stand = 1) {
   const gold = s2(lin(m.there - 0.35, m.there + 0.4, t));
   above(ctx, cam, t, { mood: 'dusk', behind: 1, bare: true });
   pit(ctx, cam, t, { mood: 'dusk', glow: gold * 0.9 });
+  yes(ctx, cam, t, m); // the stairs stand in front of it, so it comes up from behind them
   stairs(ctx, cam, t, { // those who draw sit on them, small from here. Their pencils stop
     stone: 'dusk', gold: 1,
     on: (c, i) => {
@@ -95,7 +96,6 @@ function evening(ctx, cam, t, m, stand = 1) {
       why(c, cam, t, m, i);
     },
   });
-  yes(ctx, cam, t, m);
   why(ctx, cam, t, m, -1);
   nearRim(ctx, cam, t, { mood: 'dusk' });
   const call = s2(lin(m.a - 0.1, m.a + 0.5, t)) * (1 - s2(lin(m.none + 0.5, m.none + 1.2, t)));

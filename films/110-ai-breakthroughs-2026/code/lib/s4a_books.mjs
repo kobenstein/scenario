@@ -206,33 +206,36 @@ export function lozenges(ctx, t, s, { dust = 0 } = {}) {
   const reach = grabs >= 0 ? s2(1 - Math.abs(t - T0[grabs + 1] + 0.1) / 0.42) : 0;
   const passes = s2(lin(m.not - 0.1, m.not + 0.25, t)) * (1 - back); // the hand goes through the gold
   const wipe = Math.sin(clamp((t - m.not - 0.1) / 1.3) * Math.PI * 3) * passes;
-  const look = state === 3 ? SHADOW.look : state === 0 ? WHO.you.look : { ...BARE.look, shoe: '#c98f6e' };
-  const alpha = state === 3 ? mix(0.98, 0.88, s2(lin(T0[3], m.not + 0.4, t))) : 1;
+  const clothes = (n) => (n === 3 ? SHADOW.look : n === 0 ? WHO.you.look : { ...BARE.look, shoe: '#c98f6e' });
+  const fades = s2(lin(T0[3] - 0.04, T0[3] + 0.3, t)); // the colour goes out of it, only the shadow is left
+  const alpha = mix(1, 0.88, s2(lin(T0[3] + 0.3, m.not + 0.5, t)));
   const [gx, gy] = cam.put([GOLDEN[0], GOLDEN[1] - 0.2, 0.1]);
   const to = ([sx, sy]) => [(sx - px) / (h / 1000), (sy - py) / (h / 1000)];
   const target = passes > 0 ? to([mix(px + 200, gx + 50 * wipe, passes), mix(py - 0.6 * h, gy + 30 * wipe, passes)]) : null;
   const holdAt = grabs >= 0 ? cam.put([[-4, -2, 0][grabs] * CELL, 1.3, 0.05]) : null;
-  const drawArm = (c) => {
+  const drawArm = (c, look) => {
     if (target) arm(c, look, [-10, -762], target, { bend: 1, rim: 1, lit: 0.9 });
     else if (reach > 0) arm(c, look, [-10, -762], [mix(110, to(holdAt)[0], reach), mix(-560, to(holdAt)[1], reach)], { bend: 1, rim: 1, lit: 0.9 });
     else arm(c, look, [-10, -762], [120 + 60 * amp * Math.sin((x / 1.03) * 6.283), -500], { bend: 1, rim: 1, lit: 0.9 });
   };
-  const figure = (c) => {
-    personS(c, px, py, h, { look, hair: WHO.you.hair, hood: state < 2 ? 1 : 0, t, ph: x / 1.03, amp, arms: 'none', turn: mix(1, -1, back), nod: 0.1 + 0.25 * passes - 0.2 * back, l: state === 3 ? 0 : 0.2, r: state === 3 ? 0 : 1, shade: state === 3 ? 0 : 0.8, front: 1 });
-    scaled(c, px, py, h / 1000, drawArm);
+  const figure = (n) => (c) => {
+    const look = clothes(n);
+    personS(c, px, py, h, { look, hair: WHO.you.hair, hood: n < 2 ? 1 : 0, t, ph: x / 1.03, amp, arms: 'none', turn: mix(1, -1, back), nod: 0.1 + 0.25 * passes - 0.2 * back, l: n === 3 ? 0 : 0.2, r: n === 3 ? 0 : 1, shade: n === 3 ? 0 : 0.8, front: 1 });
+    scaled(c, px, py, h / 1000, (q) => drawArm(q, look));
   };
-  if (alpha < 1) { // all of the shadow at once, so that no part of it is darker than another
-    const picture = sheet(3, figure);
+  if (fades < 1) figure(Math.min(state, 2))(ctx);
+  if (fades > 0) { // all of the shadow at once, so that no part of it is darker than another
+    const picture = sheet(3, figure(3));
     ctx.save();
-    ctx.globalAlpha *= alpha;
+    ctx.globalAlpha *= fades * alpha;
     ctx.drawImage(picture, 0, 0);
     ctx.restore();
-  } else figure(ctx);
+  }
   // the golden one, in front of the hand: it goes in behind the light
   const [ax, ay, ak] = goldAt(t, m);
   halo(ctx, ax, ay, 2.1 * ak, GOLD.base, 0.6 * (1 - dust), { grain: 0.35 });
   scaled(ctx, ax, ay, ak, (c) => goldRoll(c, t, dust));
-  if (passes > 0.2) { ctx.save(); ctx.globalAlpha *= 0.5 * passes * alpha; scaled(ctx, px, py, h / 1000, drawArm); ctx.restore(); }
+  if (passes > 0.2) { ctx.save(); ctx.globalAlpha *= 0.5 * passes * alpha; scaled(ctx, px, py, h / 1000, (c) => drawArm(c, SHADOW.look)); ctx.restore(); }
   halo(ctx, ax, ay, 0.8 * ak, GOLD.core, 0.5 * (0.9 + 0.1 * Math.sin(t * 5)) * (1 - dust), { grain: 0.2 });
   // on „who you are" what you left behind lights up once more
   const call = s2(lin(m.who - 0.15, m.who + 0.3, t)) * (1 - dust);

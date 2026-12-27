@@ -225,7 +225,7 @@ function bend(start, ahead, step = 0.5) {
 }
 export function lane(ctx, t, m) {
   const from = m.software + 0.62;
-  const gone = glide(t, [[from - 0.2, 0], [from + 0.8, 5.5], [m.end + 0.5, 14], [m.out + 0.6, 24]]); // metres walked
+  const gone = glide(t, [[from - 0.2, 0], [from + 0.8, 2.2], [m.end + 0.5, 4.6], [m.out + 0.6, 8]]); // metres walked. No faster: gold and black in turn at the edge of the picture would flash
   const head = glide(t, [[from - 0.15, 3], [from + 0.5, 12], [m.end, 34], [m.end + 0.55, 62], [m.out, 90]]); // how far the line has read
   const path = bend(gone, 58);
   const put = (x, y, z) => [W / 2 + (x * WALL.f) / z, H * 0.62 + ((WALL.eye - y) * WALL.f) / z, WALL.f / z];
@@ -237,17 +237,17 @@ export function lane(ctx, t, m) {
   const LONG = 3.1; // metres from one letter to the next
   const letter = (n, side, row) => {
     const d = n * LONG - gone + (side > 0 ? 1.2 : 0);
-    if (d < 1.9 || d > 52) return;
+    if (d < 1.1 || d > 52) return;
     const [y0, y1] = [0.9 + row * 6.1, 6 + row * 6.1];
     const [p, q, o, r] = [edge(d, side, y1), edge(d + 2.3, side, y1), edge(d, side, y0), edge(d + 2.3, side, y0)];
     if (!p || !q || !o || !r || Math.max(p[0], q[0]) < -200 || Math.min(p[0], q[0]) > W + 200) return;
     const across = [((q[0] - p[0]) + (r[0] - o[0])) / 2, ((q[1] - p[1]) + (r[1] - o[1])) / 2];
     if (side * across[0] > 0) return; // the wall has turned away from us
     const [midTop, midLow] = [[(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], [(o[0] + r[0]) / 2, (o[1] + r[1]) / 2]];
-    const u = Math.round(isLit(d) * 10) / 10;
+    const u = Math.round(isLit(d) * 40) / 40;
     ctx.save(); // it lies on the wall: across along the wall, down along the height
     ctx.transform((-side * across[0]) / 78, (-side * across[1]) / 78, (midLow[0] - midTop[0]) / 100, (midLow[1] - midTop[1]) / 100, (midTop[0] + midLow[0]) / 2, (midTop[1] + midLow[1]) / 2);
-    greek(ctx, ALPHABET[Math.abs(n * 7 + side * 5 + row * 11) % ALPHABET.length], 0, 0, 100, { colour: mixHex('#3a2a30', GOLD.base, u), core: mixHex('#46343a', GOLD.core, u), weight: 0.13, glow: u > 0.3 && d < 24 ? 0.6 * u : 0 });
+    greek(ctx, ALPHABET[Math.abs(n * 7 + side * 5 + row * 11) % ALPHABET.length], 0, 0, 100, { colour: mixHex('#3a2a30', GOLD.base, u), core: mixHex('#46343a', GOLD.core, u), weight: 0.13, glow: Math.round(15 * lin(0.3, 1, u) * lin(24, 17, d)) / 25 });
     ctx.restore();
   };
   // from the far end towards us: a piece of floor, a piece of each wall, and the letters that begin there
@@ -256,12 +256,12 @@ export function lane(ctx, t, m) {
     const shine = isLit(d);
     const quad = (points) => { if (points.every(Boolean)) return points.map(([x, y]) => [x, y]); return null; };
     const floor = quad([edge(d, -1, 0), edge(d, 1, 0), edge(e, 1, 0), edge(e, -1, 0)]);
-    if (floor) form(ctx, floor, mixHex(mixHex('#0d0a10', '#2a1c1c', near(d)), GOLD.deep, Math.round(shine * 0.5 * 10) / 10));
+    if (floor) form(ctx, floor, mixHex(mixHex('#0d0a10', '#2a1c1c', near(d)), GOLD.deep, Math.round(shine * 0.5 * 60) / 60));
     for (const side of [1, -1]) {
       const wall = quad([edge(d, side, 0), edge(d, side, WALL.high), edge(e, side, WALL.high), edge(e, side, 0)]);
       if (!wall) continue;
       const wave = 0.5 + 0.5 * Math.sin(k * 0.95 + side + 0.7 * Math.sin(k * 0.31));
-      form(ctx, wall, mixHex(mixHex('#0e0b11', '#33262c', near(d) * (0.4 + 0.6 * wave)), '#a5722a', Math.round(shine * (0.1 + 0.22 * wave) * 20) / 20));
+      form(ctx, wall, mixHex(mixHex('#0e0b11', '#33262c', near(d) * (0.7 + 0.3 * wave)), '#a5722a', Math.round(shine * (0.17 + 0.12 * wave) * 90) / 90));
       const n = Math.ceil((k * 0.5 - (side > 0 ? 1.2 : 0)) / LONG);
       const starts = n * LONG + (side > 0 ? 1.2 : 0);
       if (starts >= k * 0.5 && starts < (k + 1) * 0.5) for (const row of [1, 0]) letter(n, side, row);
@@ -281,7 +281,8 @@ export function lane(ctx, t, m) {
   }
   const [hx, hy] = points.at(-1);
   line(ctx, points, { t, w: 5 });
-  if (points.length === 90) { halo(ctx, hx, hy, 300, LINE.base, 0.8); halo(ctx, hx, hy, 90, LINE.light, 0.8); }
+  const seen = lin(0, 170, corner - hx); // its light goes out bit by bit on the way behind the bend
+  if (seen > 0) { halo(ctx, hx, hy, 300, LINE.base, 0.8 * seen); halo(ctx, hx, hy, 90, LINE.light, 0.8 * seen); }
   const done = s2(lin(m.end + 0.3, m.end + 0.85, t));
   if (done > 0) { const [x, z] = path.at(-8); const [px, py] = put(x, 5, z); halo(ctx, px, py, 900, GOLD.light, 0.6 * done); }
   halo(ctx, W / 2, H + 60, 900, '#060509', 0.5, { flat: 0.3, op: 'source-over' });

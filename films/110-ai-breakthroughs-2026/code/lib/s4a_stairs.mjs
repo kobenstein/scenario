@@ -228,9 +228,11 @@ const EYES = (m) => [
   [m.machine + 0.4, [-4.55, -4.42, 10.88], [-2.3, -4.76, 11.12], 1540],
   [m.end + 0.7, [-4.7, -4.5, 11.0], [-2.3, -4.72, 11.12], 1560],
 ];
-export function rideAt(t, m) {
+/** The eye is not allowed below lowest or above highest */
+export function rideAt(t, m, lowest = -99, highest = 99) {
   const keys = EYES(m);
-  const [eye, at] = [1, 2].map((n) => glide(t, keys.map((key) => [key[0], key[n]])));
+  const [[ex, ey, ez], at] = [1, 2].map((n) => glide(t, keys.map((key) => [key[0], key[n]])));
+  const eye = [ex, clamp(ey, lowest, highest), ez];
   return camera({ eye, at, f: glide(t, keys.map((key) => [key[0], key[3]])) });
 }
 const DATE = [() => chalked('friday', 620, 260, (c) => type(c, 'FRIDAY,', 310, 200, { size: 205, align: 'center' }), { density: 1.5, worn: 0.2 }), () => chalked('november', 620, 200, (c) => type(c, 'NOVEMBER 20', 310, 140, { size: 118, align: 'center' }), { density: 1.5, worn: 0.2 })];
@@ -273,23 +275,50 @@ const veil = (ctx, a, colour = '#c3c9d3') => { // fog in three slow banks
   halo(ctx, 960, 940, 1500, colour, 0.42 * a, { flat: 0.3, grain: 0.2, op: 'source-over' });
 };
 
-/** One state of the whole room */
+const SURFACE = 0.32; // seconds in which the light changes when the camera comes up through the ground or goes down through it
+const UNDER = -0.6; // so close to the ground the change begins: from nearer everything would be a flat line
+const crossings = new WeakMap();
+/** When the camera is just under the ground: [on its way up, on its way down] */
+function crossing(m) {
+  if (!crossings.has(m)) {
+    const first = (from, higher) => { let t = from; while (t < from + 1.5 && rideAt(t, m).eye[1] > UNDER !== higher) t += 0.005; return t; };
+    crossings.set(m, [first(m.then - 0.2, true), first(m.down, false)]);
+  }
+  return crossings.get(m);
+}
+/** One state of the whole room. While the camera passes the ground, the room under it lies over the yard and fades, so that nothing jumps */
 function room(ctx, t, m, mood) {
   const cam = rideAt(t, m);
+  if (cam.eye[1] <= UNDER) { underground(ctx, cam, t, m, mood); return; }
+  overground(ctx, rideAt(t, m, 0.2), t, m, mood);
+  const [up, down] = crossing(m);
+  const still = Math.max(1 - s2(lin(up, up + SURFACE, t)), s2(lin(down - SURFACE, down, t)));
+  if (still <= 0) return;
+  const low = rideAt(t, m, -99, UNDER);
+  const picture = sheet(2, (c) => underground(c, low, t, m, mood));
+  ctx.save();
+  ctx.globalAlpha *= still;
+  ctx.drawImage(picture, 0, 0);
+  ctx.restore();
+}
+const shown = (ctx, a, draw) => { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; draw(); ctx.restore(); };
+const isLoaded = (t, m) => (t > m.proof - 0.36 ? 1 : 0); // it falls out of the fog on the word
+function overground(ctx, cam, t, m, mood) {
   const early = t < m.november;
   const closed = 1 - s2(lin(m.then + 0.42, m.friday + 0.16, t)) + s2(lin(m.november + 0.86, m.proof + 0.62, t)); // 1 = turned over, 0 = shut
-  const loaded = t > m.proof - 0.36 ? 1 : 0; // it falls out of the fog on the word
-  if (cam.eye[1] > 0) {
-    above(ctx, cam, t, { mood });
-    pit(ctx, cam, t, { mood });
-    prize(ctx, cam, t, { mood: mood === 'noon' ? 'noon' : 'morning', load: loaded, lands: m.proof + 0.06 });
-    stairs(ctx, cam, t, { stone: 'day', on: (c, i) => { if (early) firstOnes(c, cam, t, m, i); else { leftThere(c, cam, i, { lights: '#1b1740', power: 0.9, tint: 0 }); tea(c, cam, t, m, i); } } });
-    nearRim(ctx, cam, t, { mood });
-    const [a, b] = [s2(lin(m.friday - 0.06, m.friday + 0.2, t)), s2(lin(m.november - 0.06, m.november + 0.2, t))].map((v) => Math.round(v * 8) / 8);
-    flap(ctx, cam, t, closed, { mood, writing: a + b > 0 ? dateOn(a, b) : null });
-    return;
-  }
+  above(ctx, cam, t, { mood });
+  pit(ctx, cam, t, { mood });
+  prize(ctx, cam, t, { mood: mood === 'noon' ? 'noon' : 'morning', load: isLoaded(t, m), lands: m.proof + 0.06 });
+  stairs(ctx, cam, t, { stone: 'day', on: (c, i) => { if (early) firstOnes(c, cam, t, m, i); else { leftThere(c, cam, i, { lights: '#1b1740', power: 0.9, tint: 0 }); tea(c, cam, t, m, i); } } });
+  nearRim(ctx, cam, t, { mood });
+  const [a, b] = [s2(lin(m.friday - 0.06, m.friday + 0.2, t)), s2(lin(m.november - 0.06, m.november + 0.2, t))].map((v) => Math.round(v * 8) / 8);
+  flap(ctx, cam, t, closed, { mood, writing: a + b > 0 ? dateOn(a, b) : null });
+}
+function underground(ctx, cam, t, m, mood) {
+  const early = t < m.november;
+  const loaded = isLoaded(t, m);
   const side = s2(lin(m.down + 0.5, m.down + 1.2, t));
+  const lines = s2(lin(m.down + 0.68, m.down + 0.98, t)); // those who drank tea have lined up along the stairs
   below(ctx, cam, t, {
     mood, beam: 1 - 0.6 * side, tone: '#0a0c28', open: 1,
     up: (c) => {
@@ -307,11 +336,11 @@ function room(ctx, t, m, mood) {
     on: (c, i) => {
       if (early) return firstOnes(c, cam, t, m, i);
       leftThere(c, cam, i);
-      if (i > 4 && i < 8) { if (side > 0.5) queue(c, cam, t, m, i); else tea(c, cam, t, m, i); }
+      if (i > 4 && i < 8) { shown(c, 1 - lines, () => tea(c, cam, t, m, i)); shown(c, lines, () => queue(c, cam, t, m, i)); }
       return null;
     },
   });
-  if (side > 0.5) lastStep(ctx, cam, t, m, found);
+  shown(ctx, lines, () => lastStep(ctx, cam, t, m, found));
 }
 /** The step that is not there, as a dotted chalk outline in the empty air. u = how much of it is drawn, from = left of this x it is already real */
 function missingStep(ctx, cam, u, a, from) {

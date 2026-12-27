@@ -56,8 +56,8 @@ function piece(m) {
 function pressed(t, m) {
   const deep = Array.from({ length: NOTES }, () => [0, 0]);
   for (const { n, from, long, who } of piece(m)) {
-    if (t < from - 0.05 || t > from + long + 0.14) continue;
-    const v = s2(lin(from - 0.045, from + 0.02, t)) * (1 - s2(lin(from + long, from + long + 0.13, t)));
+    if (t < from - 0.1 || t > from + long + 0.14) continue;
+    const v = s2(lin(from - 0.09, from + 0.03, t)) * (1 - s2(lin(from + long, from + long + 0.13, t)));
     deep[n][0] = Math.max(deep[n][0], v);
     if (who) deep[n][1] = Math.max(deep[n][1], v);
   }
@@ -108,7 +108,7 @@ function body(ctx, cam, t, m) {
   if (write > 0) {
     const [from, wide] = [-1.35, 4.4];
     laid(ctx, cam, NAME(), [from, 1.18, z + 0.02], [wide, 0, 0], [0, (-wide * 160) / 1500, 0], { nu: 24, nv: 2, to: [write, 1] });
-    if (write < 1) { const [x, y, k] = cam.put([from + wide * write, 0.95, z]); halo(ctx, x, y, 0.6 * k, GOLD.light, 0.9 * (1 - lin(0.85, 1, write)), { grain: 0.2 }); }
+    if (write < 1) { const [x, y, k] = cam.put([from + wide * write, 0.95, z]); halo(ctx, x, y, 0.6 * k, GOLD.light, 0.9 * lin(0, 0.12, write) * (1 - lin(0.85, 1, write)), { grain: 0.2 }); }
   }
   cam.face(ctx, [[-9, 0.06, z + 0.02], [4.52, 0.06, z + 0.02], [4.52, -0.02, z + 0.1], [-9, -0.02, z + 0.1]], '#8e2440', cam.sh([-5, 0, z], [3, 0, z], '#ff8f8a', 0.6)); // the strip of felt
 }
@@ -165,7 +165,7 @@ function reach(t, m, which) {
 function hands(ctx, cam, t, m, deep) {
   const { look } = WHO.alpoge;
   const off = s2(lin(m.out - 0.12, m.out + 0.45, t));
-  const jolt = Math.exp(-5 * Math.max(0, t - m.out - 0.4)) * (t > m.out + 0.4 ? 1 : 0);
+  const jolt = Math.exp(-5 * Math.max(0, t - m.out - 0.4)) * s2(lin(m.out + 0.3, m.out + 0.46, t));
   for (const which of [1, 0]) {
     const [low, high] = which ? [21, 30] : [9, 19];
     const push = Math.max(...deep.slice(low, high).map(([d, byLine]) => (byLine > 0.5 ? 0 : d))) * (1 - off);
