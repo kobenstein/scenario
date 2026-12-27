@@ -3,12 +3,11 @@
 import { clamp, flatLook, form, glide, halo, limb, mix, orb, rgba, s2, sh, trace, W } from '../../../../bausatz/index.mjs';
 import { eye } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
-import { lightOver, ringOfLight } from './s2_light.mjs';
 import { decadePlan, theSwitch } from './s5_decade.mjs';
-import { egg, eggsPlan, FAR_EGG } from './s5_eggs.mjs';
+import { leaveTheStadium } from './s5_eggs.mjs';
 import { crib, father, mother } from './s5_family.mjs';
 import { farWood, field, lampRows, mirrored, RUNWAY, streak, SWITCH } from './s5_night.mjs';
-import { ringGlow } from './s5_teile.mjs';
+import { cruise } from './s5_teile.mjs';
 import { CAB, tower } from './tower.mjs';
 
 /** Where the tower stands: far out beside the runway */
@@ -25,22 +24,23 @@ const SHADOW = '#4a2a72';
 export function hardestPlan(s) {
   const a = s.r('5.16');
   const w = (phrase) => s.T.G(phrase, 0, a - 0.1);
-  return { a, start: a - 0.5, hardest: w('hardest'), yes: w('yes'), story: w('story'), wasnt: w("wasn't"), fda: w('FDA'), end: s.r('5.17') };
+  return { a, start: a - 0.62, hardest: w('hardest'), yes: w('yes'), story: w('story'), wasnt: w("wasn't"), fda: w('FDA'), end: s.r('5.17') };
 }
 /** The straight way through the air: metres to the tower. First we hardly creep, then it grows evenly for the eye */
 const farAt = (t, p) => Math.exp(glide(t, [
   [p.start, Math.log(ALL + 1.4)], [p.wasnt - 0.1, Math.log(ALL - 1)], [p.wasnt + 0.5, Math.log(ALL - 9)], [p.fda, Math.log(262)], [p.fda + 0.42, Math.log(160)],
   [p.end - 0.5, Math.log(92)], [p.end, Math.log(46)], [p.end + 0.3, Math.log(33)], [p.end + 0.6, Math.log(27)],
 ]));
-export function hardestEye(t, p) {
+/** still = on the way here: so many px we still have to turn to the right, so many metres still to go to the right */
+export function hardestEye(t, p, still = { turn: 0, go: 0 }) {
   const go = smooth(p.wasnt, p.end - 0.2, t);
   const flown = ALL - farAt(t, p);
   const [tx, tz] = TOWER;
   const [dx, dz] = [(tx - BESIDE[0]) / ALL, (tz - BESIDE[2]) / ALL];
-  const aside = -PASSES * smooth(0.4, 7.2, flown);
+  const aside = -PASSES * smooth(0.4, 7.2, flown) - still.go;
   const at = [BESIDE[0] + dx * flown + dz * aside, mix(BESIDE[1], GLASS - 1.6, clamp(flown / (ALL - 50))), BESIDE[2] + dz * flown - dx * aside];
-  // the window begins where the egg was, on the left, and comes to the middle
-  return eye({ at, yaw: Math.atan2(dx, dz), pitch: 0, f: 1500, cx: mix(400, W / 2, go), cy: mix(640, 560, go) });
+  // the window begins on the left and comes to the middle
+  return eye({ at, yaw: Math.atan2(dx, dz), pitch: 0, f: 1500, cx: mix(400, W / 2, go) + still.turn, cy: mix(640, 560, go) });
 }
 
 /** The milk glass of the tower in its warm light, and on it the shadows of two people with a crib between them */
@@ -102,9 +102,9 @@ function sleepingHall(ctx, see) {
 }
 
 /** The night with the switch, the lamps and the tower. Returns the glass of the tower: { x, y, wide = half its width, outline, floor = the height of its floor on the screen, k = px per metre of the room in its shadows } */
-export function hardestWorld(ctx, t, s) {
+export function hardestWorld(ctx, t, s, still) {
   const p = hardestPlan(s);
-  const see = hardestEye(t, p);
+  const see = hardestEye(t, p, still);
   let glass = null;
   field(ctx, see, t, { warm: 0.3 });
   farWood(ctx, see, [[860, 9, 9], [700, 5, 8]]);
@@ -122,33 +122,19 @@ export function hardestWorld(ctx, t, s) {
 }
 export const hardest = (ctx, t, s) => { hardestWorld(ctx, t, s); };
 
-// ── 5.15 → 5.16: an egg is a far bright window ──
-export const eggIsAWindow = {
-  k: 'fn', lead: 0.5, dur: 1.12,
+// ── 5.15 → 5.16: beyond the last wall of the stand lies the airfield ──
+/** So many px we turn to the right on this way, so many metres we go */
+const TURNS = 2145;
+const GOES = 4;
+export const pastTheStand = {
+  k: 'fn', lead: 0.62, dur: 1.25,
   fn(ctx, u, before, after, t, s) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
     const own = timesOf(s, '5.16', '5.17');
-    const one = FAR_EGG(eggsPlan(s), t);
-    const see = hardestEye(t, hardestPlan(own));
-    const [wx, wy, wk] = see([TOWER[0], GLASS, TOWER[1]]);
-    const share = s2(clamp((u - 0.3) / 0.46)); // it flies off when the night has reached all of it, so the spoon stays behind with the runner
-    const [x, y] = [mix(one.x, wx, share), mix(one.y, wy, share)];
-    before(ctx);
-    const open = clamp((u - 0.06) / 0.94);
-    const radius = 2100 * open ** 1.8;
-    if (radius > 1) {
-      const left = 1 - smooth(0.62, 0.8, u); // it is as small as the glass of the tower before it lies on it
-      lightOver(ctx, 'the far window', (c) => {
-        hardestWorld(c, t, own);
-        if (left <= 0) return;
-        c.save();
-        c.globalAlpha *= left;
-        egg(c, x, y, Math.exp(mix(Math.log(one.size), Math.log(17 * wk), share)), { glow: 0.5, window: share });
-        c.restore();
-      }, ringOfLight(x, y, 0, radius, 40 + 0.4 * radius));
-      ringGlow(ctx, x, y, radius, 70 + 0.3 * radius, '#ffcf87', 0.5 * Math.sin(Math.PI * open));
-    }
+    const round = cruise(u, 0.36, 0.42);
+    const still = { turn: TURNS * (1 - round), go: GOES * (1 - round) };
+    leaveTheStadium(ctx, t, s, TURNS * round, (c) => hardestWorld(c, t, own, still));
     return undefined;
   },
 };

@@ -6,7 +6,7 @@ import { clipBecomesCursor, email } from '../lib/s5_cursor.mjs';
 import { decade, wheelIsAYear } from '../lib/s5_decade.mjs';
 import { capIsAnEgg, eggs } from '../lib/s5_eggs.mjs';
 import { field } from '../lib/s5_field.mjs';
-import { eggIsAWindow, hardest } from '../lib/s5_hardest.mjs';
+import { hardest, pastTheStand } from '../lib/s5_hardest.mjs';
 import { dad, jerseyOpens } from '../lib/s5_jersey.mjs';
 import { backOntoTheRunway, landing, underTheBelly } from '../lib/s5_landing.mjs';
 import { legs } from '../lib/s5_legs.mjs';
@@ -28,7 +28,7 @@ export default () => [
   { id: '5.09', draw: decade, fast: quick.decade, out: backOntoTheRunway },
   { id: '5.12', draw: landing, out: underTheBelly },
   { id: '5.13', draw: legs, fast: quick.legs, out: capIsAnEgg },
-  { id: '5.15', draw: eggs, fast: quick.eggs, out: eggIsAWindow },
+  { id: '5.15', draw: eggs, fast: quick.eggs, out: pastTheStand },
   { id: '5.16', draw: hardest, fast: quick.hardest, out: throughTheGlass },
   { id: '5.17', draw: cab, fast: quick.cab, out: glassOpens },
   { id: '5.23', pre: 0.76, draw: yes, fast: quick.yes, fromClip: paneCloses, out: lampIsMedicine },

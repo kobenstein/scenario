@@ -21,22 +21,21 @@ const COAT = ['#d8d6f6', '#fff3de', '#7f7acb'];
 export function eggsPlan(s) {
   const a = s.r('5.15');
   const w = (phrase) => s.T.G(phrase, 0, a - 0.1);
-  return { a, start: a - 0.42, nobody: w('nobody'), anymore: w('anymore'), careful: w('careful'), has: w('has'), slow: w('slow'), end: s.r('5.16') };
+  const end = s.r('5.16');
+  return { a, start: a - 0.42, nobody: w('nobody'), anymore: w('anymore'), careful: w('careful'), has: w('has'), slow: w('slow'), leaves: end - 0.62, end };
 }
 
-const shell = (x, y, size, flat = 0) => (q) => {
-  const [w, h] = [mix(0.385, 0.62, flat) * size, mix(0.5, 0.2, flat) * size];
-  const top = mix(0.18, 0, flat); // flat 1: no egg any more but a wide window
-  q.moveTo(x, y - h); q.bezierCurveTo(x + 0.66 * w, y - h, x + w, y - top * h, x + w, y + 0.2 * h); q.bezierCurveTo(x + w, y + 0.72 * h, x + 0.52 * w, y + h, x, y + h);
-  q.bezierCurveTo(x - 0.52 * w, y + h, x - w, y + 0.72 * h, x - w, y + 0.2 * h); q.bezierCurveTo(x - w, y - top * h, x - 0.66 * w, y - h, x, y - h); q.closePath();
+const shell = (x, y, size) => (q) => {
+  const [w, h] = [0.385 * size, 0.5 * size];
+  q.moveTo(x, y - h); q.bezierCurveTo(x + 0.66 * w, y - h, x + w, y - 0.18 * h, x + w, y + 0.2 * h); q.bezierCurveTo(x + w, y + 0.72 * h, x + 0.52 * w, y + h, x, y + h);
+  q.bezierCurveTo(x - 0.52 * w, y + h, x - w, y + 0.72 * h, x - w, y + 0.2 * h); q.bezierCurveTo(x - w, y - 0.18 * h, x - 0.66 * w, y - h, x, y - h); q.closePath();
 };
-/** An egg, (x, y) = its middle, size = its height · window 0..1 = how far it has become a far lit window */
-export function egg(c, x, y, size, { glow = 0, window = 0 } = {}) {
+/** An egg, (x, y) = its middle, size = its height */
+function egg(c, x, y, size, { glow = 0 } = {}) {
   if (glow > 0) halo(c, x, y, size * 1.5, '#ffe2ae', glow, { grain: 0.2 });
   const [w, h] = [0.385 * size, 0.5 * size];
-  const shade = 1 - window;
-  form(c, shell(x, y, size, window), mixHex('#f4e3c4', '#ffe0a0', window),
-    shade > 0 && sh(x - 1.05 * w, y + 0.9 * h, x + 0.25 * w, y - 0.1 * h, '#b98f9c', 0.9 * shade), sh(x + 0.95 * w, y - 0.8 * h, x - 0.1 * w, y + 0.15 * h, '#fffdf4', 0.95), size > 60 && shade > 0 && orb(x + 0.36 * w, y - 0.42 * h, 0.42 * w, '#ffffff', 0.9 * shade));
+  form(c, shell(x, y, size), '#f4e3c4',
+    sh(x - 1.05 * w, y + 0.9 * h, x + 0.25 * w, y - 0.1 * h, '#b98f9c', 0.9), sh(x + 0.95 * w, y - 0.8 * h, x - 0.1 * w, y + 0.15 * h, '#fffdf4', 0.95), size > 60 && orb(x + 0.36 * w, y - 0.42 * h, 0.42 * w, '#ffffff', 0.9));
 }
 /** The wooden spoon, (x, y) = the middle of the egg in it. front: only the rim in front of the egg */
 function spoon(c, x, y, hand, front) {
@@ -59,9 +58,6 @@ const FIELD = (p) => [
 ];
 /** How close the camera is. It draws back from the egg of the nearest runner and then hardly moves */
 const zoomAt = (t, p) => Math.exp(kf(t, [[p.start, Math.log(3.1), q4], [p.nobody + 0.35, Math.log(1.0), s2], [p.end + 0.6, Math.log(1.03), s2]]));
-/** The runner on the left, whose egg becomes the far window of 5.16 */
-const GIVES = 3;
-export const FAR_EGG = (p, t) => { const { h, way } = FIELD(p)[GIVES]; const zoom = zoomAt(t, p); return { x: W / 2 + zoom * (glide(t, way) + (EGG.ahead * h) / 1000 - W / 2), y: LINE, size: (zoom * EGG.tall * h) / 1000 }; };
 
 const lookOf = (skin, far) => once(`runner ${skin} ${far}`, () => {
   const look = dress(COAT, skin, { hair: { light: '#6b4528', tan: '#2a1c3a', brown: '#120f2c', deep: '#0c0a24' }[skin] });
@@ -85,9 +81,9 @@ function runner(ctx, x, h, t, { kind, hair, skin, off, far, near }) {
   const [cos, sin] = [Math.cos(lean), Math.sin(lean)];
   const on = ([px, py]) => [px * cos - (py + 500) * sin, -500 + px * sin + (py + 500) * cos + drop];
   const units = (draw) => { ctx.save(); ctx.translate(x, ground); ctx.scale(k, k); draw(ctx); ctx.restore(); };
-  units((c) => { // the arm on the far side pumps
+  units((c) => { // the arm on the far side pumps. Its elbow stays in front of the line of his back, or it would stand out behind him like a hump
     const chest = on([44, -752]);
-    const a = -0.35 - 0.95 * swing;
+    const a = -0.16 - 0.66 * swing + 0.1 * swing * swing;
     const elbow = [chest[0] + 150 * Math.sin(a), chest[1] + 150 * Math.cos(a)];
     const wrist = [elbow[0] + 128 * Math.sin(a + 1.75), elbow[1] + 128 * Math.cos(a + 1.75)];
     handShape(c, look, wrist[0] + 16 * Math.sin(a + 1.75), wrist[1] + 16 * Math.cos(a + 1.75), Math.PI / 2 - a - 1.75, 1, 1);
@@ -140,25 +136,29 @@ function runner(ctx, x, h, t, { kind, hair, skin, off, far, near }) {
 
 // ── the ground ──
 const HAZE = '#5a3d8f';
-/** The stand on the far side: a strip that repeats */
+/** The stand on the far side: a strip that repeats, a little longer than that, so that no seam shows between two of them */
 const STAND = 2400;
-const stand = () => art('stand of the egg race', STAND, 330, (c) => {
+const LAPS = 6;
+const stand = () => art('stand of the egg race', STAND + LAPS, 330, (c) => {
   const random = prng(5150);
-  form(c, (q) => q.rect(0, 70, STAND, 260), '#221f63', sh(0, 330, 0, 120, '#11103f', 0.9), sh(0, 60, 0, 170, '#5b49a4', 0.6));
+  const long = STAND + LAPS;
+  form(c, (q) => q.rect(0, 70, long, 260), '#221f63', sh(0, 330, 0, 120, '#11103f', 0.9), sh(0, 60, 0, 170, '#5b49a4', 0.6));
   for (let row = 0; row < 7; row++) {
-    form(c, (q) => q.rect(0, 112 + row * 27, STAND, 3), '#3b3488');
-    const people = Array.from({ length: 74 }, (_, i) => [((i + 0.5 * (row % 2) + 0.5 * random()) / 74) * STAND, random(), random()]);
+    form(c, (q) => q.rect(0, 112 + row * 27, long, 3), '#3b3488');
+    const people = Array.from({ length: 74 }, (_, i) => [((i + 0.5 * (row % 2) + 0.5 * random()) / 74) * STAND, random(), random()])
+      .flatMap(([x, ...rest]) => [-STAND, 0, STAND].map((lap) => [x + lap, ...rest])).filter(([x]) => x > -12 && x < long + 12); // whoever sits on the seam is there at both ends
     for (const [tone, from, to] of [['#6a5cb8', 0, 0.42], ['#8f86d8', 0.42, 0.68], ['#3f8fb4', 0.68, 0.82], ['#c9c4f2', 0.82, 0.92]]) form(c, (q) => { for (const [x, pick, high] of people) if (pick >= from && pick < to) { const y = 108 + row * 27 - 7 * high; q.moveTo(x + 7, y - 9); q.arc(x, y - 9, 7, 0, TURN); q.roundRect(x - 10, y - 2, 20, 17, 7); } }, tone);
   }
-  form(c, (q) => { q.rect(0, 40, STAND, 16); for (let x = 60; x < STAND; x += 300) q.rect(x, 50, 9, 74); }, '#3f3890', sh(0, 40, 0, 60, '#a79af0', 0.5));
+  form(c, (q) => { q.rect(0, 40, long, 16); for (let x = 60; x < STAND; x += 300) q.rect(x, 50, 9, 74); }, '#3f3890', sh(0, 40, 0, 60, '#a79af0', 0.5));
 }, 1);
 const sky = () => art('sky of the egg race', W + 120, H + 120, (c) => {
   form(c, (q) => q.rect(0, 0, W + 120, H + 120), '#12143f', sh(0, 700, 0, 120, '#7a4a9c', 0.95), sh(0, 0, 0, 420, '#0a0d38', 0.8));
 }, 0.6);
-/** Light masts behind the stand, low enough to leave the sky to the words */
-function masts(ctx, moved) {
+/** Light masts behind the stand, low enough to leave the sky to the words. None of them stands beyond its end */
+function masts(ctx, moved, ends) {
   for (let i = 0; i < 4; i++) {
     const x = ((((i * 760 - moved) % 3040) + 3040) % 3040) - 460;
+    if (x > ends - 200) continue;
     const y = LINE - 316;
     form(ctx, (q) => q.rect(x - 7, y, 14, 220), '#2b2874');
     halo(ctx, x, y, 330, '#ffd9a0', 0.5, { grain: 0.35 });
@@ -169,28 +169,48 @@ function masts(ctx, moved) {
 /** Distance from the horizon to the ground, for the size of a runner there */
 const floor = (h) => LINE + (EGG.up * h) / 1000;
 const EDGES = [330, 424, 536, 728, 1130, 2500]; // where the lines of the lanes run, as sizes of a runner there
-function track(ctx, run) {
-  const top = LINE + 74;
-  form(ctx, (q) => q.rect(-60, top, W + 120, 190), '#1c6f78', sh(0, top, 0, top + 120, '#0f3d66', 0.9), sh(0, top + 190, 0, top + 90, '#5fd0b4', 0.35));
+const GRASS = LINE + 74;
+/** Grass and lanes. more = so many px it reaches on to the right */
+function track(ctx, run, more = 0) {
+  const wide = W + 120 + more;
+  form(ctx, (q) => q.rect(-60, GRASS, wide, 190), '#1c6f78', sh(0, GRASS, 0, GRASS + 120, '#0f3d66', 0.9), sh(0, GRASS + 190, 0, GRASS + 90, '#5fd0b4', 0.35));
   const first = floor(EDGES[0]);
-  form(ctx, (q) => q.rect(-60, first, W + 120, H + 120 - first), '#2c4fc4', sh(0, first, 0, first + 260, '#7f6fe0', 0.75), sh(0, H + 60, 0, H - 250, '#152a86', 0.9));
+  form(ctx, (q) => q.rect(-60, first, wide, H + 120 - first), '#2c4fc4', sh(0, first, 0, first + 260, '#7f6fe0', 0.75), sh(0, H + 60, 0, H - 250, '#152a86', 0.9));
   // marks across the lanes: they show how fast it goes. Every one runs towards the point below the camera
   const middle = W / 2;
   const marks = [];
   for (let i = -3; i <= 6; i++) {
     const X = i * 1500 - (run % 1500);
     const at = (h) => middle + (X * h) / 1000;
-    const wide = (h) => 0.05 * h;
+    const half = (h) => 0.05 * h;
     for (let lane = 0; lane < EDGES.length - 1; lane++) {
       const [far, near] = [mix(EDGES[lane], EDGES[lane + 1], 0.12), mix(EDGES[lane], EDGES[lane + 1], 0.4)];
-      if (Math.max(at(near), at(far)) > -200 && Math.min(at(near), at(far)) < W + 200) marks.push([[at(far) - wide(far), floor(far)], [at(far) + wide(far), floor(far)], [at(near) + wide(near), floor(near)], [at(near) - wide(near), floor(near)]]);
+      if (Math.max(at(near), at(far)) > -200 && Math.min(at(near), at(far)) < W + 200 + more) marks.push([[at(far) - half(far), floor(far)], [at(far) + half(far), floor(far)], [at(near) + half(near), floor(near)], [at(near) - half(near), floor(near)]]);
     }
   }
   form(ctx, (q) => { for (const points of marks) { q.moveTo(...points[0]); for (const point of points.slice(1)) q.lineTo(...point); q.closePath(); } }, rgba('#dfe3ff', 0.5));
   for (const h of EDGES) {
     const [y, thick] = [floor(h), 0.012 * h];
-    form(ctx, (q) => q.rect(-60, y - thick / 2, W + 120, thick), rgba('#f0f1ff', 0.9));
+    form(ctx, (q) => q.rect(-60, y - thick / 2, wide, thick), rgba('#f0f1ff', 0.9));
   }
+}
+/** Where the stadium ends: a finish line from the foot of the stand towards us. x = the end of the stand, lean = so many px farther to the right it lies at the lower edge of the picture. Returns where it lies at a height on the screen */
+const finish = (x, lean) => (y) => x + (lean * (y - GRASS)) / (H + 60 - GRASS);
+/** The last wall of the stand with a pennant above it, and the finish line in its checks */
+function lastWall(ctx, x, lean, t) {
+  const at = finish(x, lean);
+  const half = (y) => mix(9, 62, (y - GRASS) / (H + 60 - GRASS));
+  const rows = Array.from({ length: 10 }, (_, i) => mix(GRASS, H + 60, (i / 9) ** 1.5));
+  form(ctx, [[at(GRASS) - half(GRASS), GRASS], [at(GRASS) + half(GRASS), GRASS], [at(H + 60) + half(H + 60), H + 60], [at(H + 60) - half(H + 60), H + 60]], '#f0f1ff', sh(0, GRASS - 20, 0, GRASS + 190, '#8d86d6', 0.8));
+  form(ctx, (q) => rows.slice(1).forEach((low, i) => { const [top, side] = [rows[i], i % 2 ? 1 : 0]; trace(q, [[at(top) - (1 - side) * half(top), top], [at(top) + side * half(top), top], [at(low) + side * half(low), low], [at(low) - (1 - side) * half(low), low]]); }), '#232a86');
+  const roof = LINE - 240;
+  const flies = (share) => 13 * share * Math.sin(t * 17 - 5 * share);
+  form(ctx, (q) => q.rect(x - 50, roof - 176, 9, 180), '#8f8ad6', sh(x - 38, 0, x - 48, 0, '#ffc9b4', 0.8));
+  form(ctx, (q) => { q.moveTo(x - 50, roof - 172); q.quadraticCurveTo(x - 118, roof - 176 + flies(0.5), x - 206, roof - 126 + flies(1)); q.quadraticCurveTo(x - 118, roof - 96 + flies(0.5), x - 50, roof - 92); q.closePath(); }, '#ffcf70', sh(x - 206, roof - 90, x - 110, roof - 140, '#c2643f', 0.85), sh(x - 40, roof - 180, x - 100, roof - 130, '#fff2c4', 0.8));
+  form(ctx, (q) => q.rect(x - 122, roof, 122, GRASS + 4 - roof), '#2f2a7c', sh(x + 6, 0, x - 76, 0, '#e08fa6', 0.8), sh(x - 130, 0, x - 70, 0, '#151348', 0.9), sh(0, GRASS + 20, 0, GRASS - 150, '#14134a', 0.85));
+  form(ctx, (q) => q.rect(x - 134, roof - 14, 142, 18), '#5a50b4', sh(0, roof - 16, 0, roof + 2, '#c5b8ff', 0.8));
+  halo(ctx, x - 62, LINE - 60, 190, '#ffce8c', 0.42, { grain: 0.35 });
+  form(ctx, (q) => q.roundRect(x - 74, LINE - 176, 24, 214, 5), '#ffe7bd', sh(0, LINE + 50, 0, LINE - 60, '#ff9d5e', 0.8));
 }
 const streaks = () => once('wind of the egg race', () => { const random = prng(5151); return Array.from({ length: 26 }, () => [random(), random(), random(), random()]); });
 /** Thin lines of wind, never in front of a face or an egg */
@@ -219,32 +239,72 @@ function castShadow(ctx, { x, h, off }, t) {
   form(ctx, (q) => { for (const part of parts) trace(q, part.map(falls)); }, rgba('#0c1458', 0.5));
 }
 
-/** Everything of 5.15. The camera draws back from the egg of the nearest runner */
-function eggsWorld(ctx, t, s) {
+/** How fast the stand glides by: its px for one unit of the runners' way */
+const GLIDES = 0.16;
+const ranBy = (t, p) => (ROUND / PERIOD) * (t - p.a);
+/**
+ * Everything of 5.15. The camera draws back from the egg of the nearest runner.
+ * past = { turned, beyond } as soon as we turn away to the right, past the end of the stand: turned = px, beyond(ctx) = the place that lies there. The runners fall back, the nearest fastest
+ */
+function eggsWorld(ctx, t, s, past = null) {
   const p = eggsPlan(s);
-  const run = (ROUND / PERIOD) * (t - p.a);
+  const run = ranBy(t, p);
   const zoom = zoomAt(t, p);
-  const people = FIELD(p).map((one, i, all) => ({ ...one, x: glide(t, one.way), far: [0.42, 0.32, 0.2, 0.08, 0][i], near: i === all.length - 1 }));
+  const turned = past?.turned ?? 0;
+  const people = FIELD(p).map((one, i, all) => ({ ...one, x: glide(t, one.way) - 0.0009 * one.h * turned, far: [0.42, 0.32, 0.2, 0.08, 0][i], near: i === all.length - 1 }));
   const first = people.at(-1);
   const out = clamp((3.1 - zoom) / 2.1);
+  const lens = (c) => {
+    c.translate(W / 2 - turned, mix(560, LINE, out));
+    c.scale(zoom, zoom);
+    c.translate(-mix(first.x + (EGG.ahead * first.h) / 1000, W / 2, out), -LINE);
+  };
+  const ends = 1936 - GLIDES * (run - ranBy(p.leaves, p)); // the end of the stand: its pennant comes into the picture first, then its wall, and what lies behind it only when we turn
+  const seen = W / 2 - turned + zoom * (ends - W / 2);
+  const lean = (0.9 * (seen - W / 2)) / zoom;
+  const over = (c) => {
+    for (const x of past ? [-60, W + 60] : [-60]) c.drawImage(sky(), x, -60, W + 120, H + 120);
+    masts(c, 0.05 * run, ends);
+  };
+  if (past) {
+    past.beyond(ctx);
+    if (seen < -560) return;
+    lightOver(ctx, 'the sky of the stadium', (c) => { lens(c); over(c); }, (c) => { // its light reaches a little way beyond the wall
+      const mask = c.createLinearGradient(seen - 40, 0, seen + 520, 0);
+      for (const [at, a] of [[0, 1], [0.25, 0.8], [0.6, 0.25], [1, 0]]) mask.addColorStop(at, `rgba(0,0,0,${a})`);
+      return mask;
+    });
+  }
   ctx.save();
-  ctx.translate(W / 2, mix(560, LINE, out));
-  ctx.scale(zoom, zoom);
-  ctx.translate(-mix(first.x + (EGG.ahead * first.h) / 1000, W / 2, out), -LINE);
-  ctx.drawImage(sky(), -60, -60, W + 120, H + 120);
-  masts(ctx, 0.05 * run);
-  const shift = (((0.16 * run) % STAND) + STAND) % STAND;
-  for (const x of [-shift, STAND - shift]) if (x < W + 60) ctx.drawImage(stand(), x, LINE - 246, STAND, 330);
+  lens(ctx);
+  if (!past) over(ctx);
+  ctx.save();
+  if (past) {
+    const at = finish(ends, lean);
+    ctx.beginPath();
+    trace(ctx, [[-80, -80], [ends, -80], [ends, GRASS], [at(H + 60), H + 60], [-80, H + 60]]);
+    ctx.clip();
+  }
+  const shift = (((GLIDES * run) % STAND) + STAND) % STAND;
+  for (const x of [-shift, STAND - shift]) if (x < W + 60) ctx.drawImage(stand(), x, LINE - 246, STAND + LAPS, 330);
   form(ctx, (q) => q.rect(-60, LINE - 160, W + 120, 250), rgba(HAZE, 0.25));
-  track(ctx, run);
+  track(ctx, run, past ? 1000 : 0);
   wind(ctx, t, p);
+  ctx.restore();
+  if (ends < W + 240) lastWall(ctx, ends, lean, t);
   for (const one of people) {
+    if (W / 2 - turned + zoom * (one.x + 0.6 * one.h - W / 2) < 0) continue;
     if (floor(one.h) < H + 20) castShadow(ctx, one, t);
     runner(ctx, one.x, one.h, t, one);
   }
   ctx.restore();
+  ctx.save();
+  ctx.translate(-1.15 * turned, 0);
   text(ctx, t, p);
+  ctx.restore();
 }
+/** On the way out of it: `turned` px to the right, where beyond(ctx) lies */
+export const leaveTheStadium = (ctx, t, s, turned, beyond) => eggsWorld(ctx, t, s, { turned, beyond });
 function text(ctx, t, p) {
   const [size, y] = [142, 184];
   words(ctx, t, [{ w: 'CAREFUL', t: p.careful }], 496, y, { size });
