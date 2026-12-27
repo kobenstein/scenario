@@ -4,6 +4,7 @@ import {
   art, canvas, castShadow, clamp, flatLook, form, H, halo, layer, lin, memo, mix, mixHex, orbitStage, osc, P, personF, personS, plate, prng, q4, rgba, s2, sh, soft, type, W, widthOf, withUnit, words, zoomTo,
 } from '../../../../bausatz/index.mjs';
 import { BEHIND, behindCouch, BOX, boxOnScreen, doctor, page, PAGE_RATIO, SEAT } from './clinic.mjs';
+import { mist } from './hook_mist.mjs';
 import { AMBER, GOLD, WHO } from './look.mjs';
 import { BASE, LETTERS } from './parking.mjs';
 import { FILM_LIGHT, ovalPts, RATIO, scan, SHEET } from './scan.mjs';
@@ -36,7 +37,7 @@ const nightSky = () => memo('roof sky', () => plate(W + 2 * PAD, H + 2 * PAD, (p
     return sum + strength * Math.exp(-(across ** 2)) * clamp(1.15 - y / 900);
   }, 0);
   const shine = 0.22 * Math.exp(-((Math.hypot(x - STAR.x, (y - STAR.y) * 1.1) / 420) ** 2));
-  return 0.1 + 0.66 * clamp(y / SHORE) ** 2.1 + 1.25 * beam + shine;
+  return 0.17 + 0.64 * clamp(y / SHORE) ** 1.9 + 1.25 * beam + shine;
 }, [[0, '#050820'], [0.22, '#0a1040'], [0.5, '#17236c'], [0.75, '#26358f'], [1, '#4a5fc6']], { grain: 0.24, seed: 3 }));
 
 const smallStars = () => art('roof stars', W + 2 * PAD, SHORE, (c) => {
@@ -98,7 +99,19 @@ function reflection(ctx, t, on) {
   }
 }
 
-const roofStage = orbitStage({ px: [YOU.x, YOU.y], k: YOU.h / 1.75, tilt: 0.3 });
+/** The rest of the water glitters blue, from shore to shore */
+function glitter(ctx, t) {
+  const waves = memo('roof glitter', () => {
+    const random = prng(77);
+    return Array.from({ length: 150 }, () => ({ x: mix(-PAD, W + PAD, random()), y: mix(SHORE + 5, ROOF - 3, random()), wide: mix(16, 74, random()), phase: random() * 7, pace: mix(1.1, 2.3, random()) }));
+  });
+  for (const { x, y, wide, phase, pace } of waves) {
+    const crest = Math.sin(t * pace + phase);
+    if (crest > 0.05) form(ctx, (c) => c.ellipse(x + 9 * Math.sin(t * 0.8 + phase), y, wide * crest, mix(1.2, 2.6, (y - SHORE) / (ROOF - SHORE)), 0, 0, 7), rgba('#6f86e2', 0.6 * crest));
+  }
+}
+
+const roofStage =orbitStage({ px: [YOU.x, YOU.y], k: YOU.h / 1.75, tilt: 0.3 });
 
 /**
  * t      seconds since the picture began. At 0 everything is already there
@@ -119,12 +132,14 @@ export function roof(ctx, t, { gold = 0, count = 2.1, list = null, cam = { x: 0,
     c.drawImage(town(true), -PAD, SHORE - 336);
     form(c, [[-PAD, SHORE], [W + PAD, SHORE], [W + PAD, H + PAD], [-PAD, H + PAD]], '#0c1450', sh(0, SHORE - 2, 0, SHORE + 40, '#2c3f9e', 0.8), sh(0, H, 0, ROOF - 20, '#060a28', 0.95));
     halo(c, STAR.x, SHORE + 20, 640, GOLD.base, 0.34, { flat: 0.09, grain: 0 });
+    glitter(c, t);
     reflection(c, t, 0.9);
+    mist(c, W / 2, SHORE - 34, t - 3.5, { layers: [[0, 0.8, 34], [26, 0.7, -27]] });
   });
 
   // ── the star, and the pale oval where its biggest light belongs ──
   at(0.8, 1.35, (c) => {
-    halo(c, STAR.x, STAR.y, 560, GOLD.base, 0.2, { grain: 0 });
+    halo(c, STAR.x, STAR.y, 560, GOLD.base, 0.22 + osc(t, 0.07, 0, 3.4), { grain: 0 });
     const wave = (i) => {
       const since = t - count - i * 0.034;
       return since <= 0 ? 0 : Math.exp(-since * 4.2) * s2(since / 0.08);
@@ -248,7 +263,9 @@ export function lookAtScan(ctx, t, { pull = 0, out = 0, rise = 0, land = -1, lab
   const shine = 1 + osc(t, 0.03, 0, 3);
   litWindow(ctx, first, base, { bare }, shine);
   const arrived = land >= 0;
+  const landing = s2(lin(0.55, 1, rise)); // its light is on the wall and on the floor before it stands
   if (arrived) litWindow(ctx, second, base, { yours: true }, shine * (1 + 0.5 * Math.exp(-land * 5)));
+  else if (landing > 0) litWindow(ctx, second, base, { yours: true, bare: true }, shine * 1.5 * landing);
 
   const you = { x: mix(1486, 960, pull), y: mix(1000, 897, pull), h: mix(262, 196, pull) };
   const S = orbitStage({ px: [you.x, you.y], k: you.h / 1.75, tilt: 0.3 });
@@ -278,7 +295,7 @@ function slice(ctx, you, goal, out, rise) {
   const w = Math.exp(mix(Math.log(small), Math.log(goal.w), up));
   const flat = mix(0.3, 1, s2(lin(0.05, 0.85, rise)));
   const thick = w * 0.075 * (1 - flat);
-  halo(ctx, x, y, w * 1.05, FILM_LIGHT, 0.95 * out, { flat: Math.max(0.5, flat), grain: 0.12 });
+  halo(ctx, x, y, w * 1.05, FILM_LIGHT, 0.95 * out * (1 - s2(lin(0.55, 1, rise))), { flat: Math.max(0.5, flat), grain: 0.12 });
   ctx.save();
   if (rise <= 0) { // what is still inside you stays hidden behind the coat
     ctx.beginPath();
@@ -311,7 +328,7 @@ export function exam(ctx, t, { on = 1, push = 0, rustle = 0, settle = 0, read = 
     behindCouch(c, t, { on, rustle });
     const [x, y] = BEHIND.pt(...SEAT);
     const h = 1.72 * BEHIND.k(SEAT[2]);
-    personS(c, x, y + 0.265 * h, h, { ...WHO.you, t, sit: 1, amp: 0.12, ph: t * 0.42, flip: true, l: on, r: 0.1, nod: 0.25 * osc(t, 0.5, 0, 0.8), shade: 0.8 });
+    personS(c, x, y + 0.265 * h, h, { ...WHO.you, t, sit: 1, amp: 0.2, ph: t * 0.55, flip: true, l: on, r: 0.1, nod: 0.25 * osc(t, 0.5, 0, 0.8), shade: 0.8 });
   });
   const { x, y, w } = pageAt(push);
   zoomed(ctx, w / PAGE.w, [PAGE.x, PAGE.y], [x, y], (c) => doctor(c, HER.x, HER.y, HER.h, { t, r: on, sheet: read ? { settle } : null }));

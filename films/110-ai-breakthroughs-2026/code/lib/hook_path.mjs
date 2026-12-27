@@ -6,6 +6,7 @@
 import { circlePts, clamp, form, lin, memo, mix, mixHex, morph, orb, personF, personS, personT, plate, prng, q4, rgba, s2, scaled, sh } from '../../../../bausatz/index.mjs';
 import { handShape } from '../../../../bausatz/person-parts.mjs';
 import { BED, bedBehind, bedFront, counting, fence, following, HAND, HIP, LEAN, NEAR, nightcap, shadows, slat, SLATS, slatPicture, WOOD } from './hook_meadow.mjs';
+import { mist } from './hook_mist.mjs';
 import { between, endOf, eye, hill, moon, moonAt, size, sky, spot, tufts, VIEW } from './hook_night.mjs';
 import { counted, glow, inTheSky, smallSheep, STAY, whereIs } from './hook_sheep.mjs';
 import { GOLD, WHO } from './look.mjs';
@@ -36,19 +37,8 @@ const planetGlow = (ctx, x, y, w, a) => {
 /** ILLUSTRATION stands in the sky at the lower right of the oval */
 const wordAt = (S) => ({ labelAt: [endOf(S) + 728 * lens(S), S.yh - 204 * lens(S)], labelSize: 26 * lens(S), labelColor: '#a9b6e0' });
 
-/** Ground mist drifts over the hill in the light of the planet, two veils against each other: [px below the crest, alpha, px per second] */
-const MIST = [[6, 0.75, 26], [60, 0.55, -19]];
-const VEIL = { w: 2700, h: 150 };
-const veil = (i) => memo(`path veil ${i}`, () => plate(VEIL.w, VEIL.h, (x, y) => {
-  const wisp = 0.5 + 0.5 * Math.sin(x * 0.0061 + i * 2 + 0.9 * Math.sin(x * 0.0023)) * Math.sin(x * 0.0137 + y * 0.03 + i);
-  const middle = VEIL.h * (0.5 + 0.16 * Math.sin(x * 0.0049 + i * 3));
-  return wisp * Math.exp(-(((y - middle) / 24) ** 2)) * Math.min(1, x / 300, (VEIL.w - x) / 300);
-}, [[0, '#a9bcf6', 0], [0.3, '#a9bcf6', 0.1], [1, '#d3defe', 0.5]], { grain: 0.34, seed: 21 + i }));
-const mist = (ctx, S, t, a) => {
-  const k = lens(S);
-  const crest = S.yh + (S.h - 7.6) * (S.f / (62 + S.d));
-  MIST.forEach(([below, alpha, pace], i) => withAlpha(ctx, a * alpha, () => ctx.drawImage(veil(i), endOf(S) + (pace * (t - 59) - VEIL.w / 2) * k, crest + (below - VEIL.h / 2) * k, VEIL.w * k, VEIL.h * k)));
-};
+/** Ground mist drifts over the hill in the light of the planet */
+const onTheHill = (ctx, S, t, a) => mist(ctx, endOf(S), S.yh + (S.h - 7.6) * (S.f / (62 + S.d)), t - 59, { k: lens(S), a });
 
 // ── the stars that were sheep ──
 /** One for every golden sheep of the last picture of H.11, as px beside the end of the path and above the horizon. None stands on the oval */
@@ -110,7 +100,7 @@ export function valley(ctx, S, t, { up = 1, rim = 0, label = 0, step = 0, crack 
     scan(ctx, x, y, w, { rim, rimFrom: 0.68, label, ...wordAt(S) }); // the shimmer comes up over the hill on the left
   }
   hill(ctx, S, { warm: 0.55 * Math.sin(Math.PI * lin(0.04, 0.86, rim)) });
-  if (S.yh > 40) mist(ctx, S, t, 1);
+  if (S.yh > 40) onTheHill(ctx, S, t, 1);
   tufts(ctx, S, t, { near: S.d + NEAR });
   path(ctx, S, { crack, open });
   yourShadow(ctx, S);
@@ -261,7 +251,7 @@ export function toThePath(ctx, u, t, { start, meadow, path: when }) {
   const seen = new Set(flock.map(({ number }) => number));
   for (const [number, i] of leaving) if (!seen.has(number) && !STAY.includes(number)) drawStar(ctx, i, t, ...starAt(S, i), s2(lin(0.5, 1, u))); // the camera has lost its sheep
   hill(ctx, S, { warm: 1 - s2(lin(0, 0.5, u)) });
-  mist(ctx, S, t, s2(lin(0.45, 1, u)));
+  onTheHill(ctx, S, t, s2(lin(0.45, 1, u)));
   shadows(ctx, S, { a: 1 - s2(lin(0, 0.4, u)) });
   for (const { number, k, gone, px, py, left } of flock) {
     if (gone >= 0.985) continue;

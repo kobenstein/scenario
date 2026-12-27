@@ -48,7 +48,7 @@ function pane(ctx, x, y, w, t, fog = 1) {
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
   ctx.globalAlpha *= 0.34 * fog;
-  ctx.drawImage(clouds(), x - wide / 2 + osc(t, 16, 1, 1.7) * k, y - high / 2 + osc(t, 10, 4, 1.7) * k, wide, high);
+  ctx.drawImage(clouds(), x - wide / 2 + osc(t, 34, 1, 2.3) * k, y - high / 2 + osc(t, 20, 4, 2.3) * k, wide, high);
   ctx.restore();
   ctx.drawImage(paneEdge(), x - wide / 2, y - high / 2, wide, high);
 }
@@ -93,7 +93,7 @@ function theTwo(ctx, S, t, { straight, like }, { gold = 0, down = 0 } = {}) {
   const closer = s2(lin(straight - 0.15, straight + 0.55, t));
   const glass = s2(lin(420, 702, YOU.h * S.k(1))); // 1 = they stand right before us, in the light of the film
   const light = { dark: mix(0.42, 0.06, glass), tint: gold > 0.4 ? GOLD.light : FILM_LIGHT, l: mix(0.5, 0.8, Math.max(glass, gold)), r: mix(0.5, 0.8, Math.max(glass, gold)), shade: mix(0.6, 0.35, glass), arms: 'pocket', t };
-  person(ctx, S, 'colleague', { ...light, x: 0.7, z: 1.06 - 0.09 * closer, h: 1.76, tilt: LEAN + osc(t, 0.012, 2, 1.3), turn: 0.1, nod: mix(0.1, -0.5, down), worn: stethoscope, still: 'looks' });
+  person(ctx, S, 'colleague', { ...light, x: 0.7, z: 1.06 - 0.09 * closer, h: 1.76, tilt: LEAN + osc(t, 0.014, 2, 1.9), turn: 0.1, nod: mix(0.1, -0.5, down), worn: stethoscope, still: 'looks' });
   person(ctx, S, 'you', {
     ...light, x: 1.21, z: 1 - 0.03 * clamp(same), tilt: LEAN * same + osc(t, 0.01, 5, 1.3), turn: mix(-0.6, 0.1, clamp(same)), nod: mix(mix(0.2, 0.1, clamp(same)), -0.5, down),
     still: same === 0 ? 'looks at him' : t > like + 0.42 ? 'looks too' : '',
@@ -108,7 +108,9 @@ const paintWindow = (c) => {
 };
 const archiveBehind = () => art('archive behind the two', W, H, paintWindow);
 const archiveBlurred = () => soft('archive behind the two, soft', W, H, paintWindow, 7, 2);
-const frameWord = (ctx, a) => type(ctx, 'ILLUSTRATION', 1858, 64, { size: 26, font: 'sans', weight: 600, sp: 2, align: 'right', color: '#a9b4d6', a });
+/** The rows between them and the film: only the edge of one folder looks into the picture */
+const beforeTheTwo = () => art('archive before the two', W, H, (c) => field(c, WINDOW, 0, { mood: 'late', from: 0, reach: 0.99, shade: 0, bare: true }));
+const frameWord =(ctx, a) => type(ctx, 'ILLUSTRATION', 1858, 64, { size: 26, font: 'sans', weight: 600, sp: 2, align: 'right', color: '#a9b4d6', a });
 
 /** when = seconds at which: straight he looks closer, like you do the same, lift the camera leaves. Before that the focus goes from the two to the field behind them */
 export function asTheScan(ctx, t, when) {
@@ -116,8 +118,9 @@ export function asTheScan(ctx, t, when) {
   if (blur < 1) ctx.drawImage(archiveBehind(), 0, 0);
   over(ctx, blur, (c) => c.drawImage(archiveBlurred(), 0, 0, W, H));
   theTwo(ctx, WINDOW, t, when);
+  ctx.drawImage(beforeTheTwo(), 0, 0);
   nightfall(ctx, WINDOW, { mood: 'late' });
-  pane(ctx, W / 2, H / 2, PANE.w, t);
+  pane(ctx,W / 2, H / 2, PANE.w, t);
   frameWord(ctx, 1);
 }
 /** The same, but the whole film with everything that the frame cuts off */
@@ -127,6 +130,7 @@ const wholeFilm = (t, when) => art('as the scan, whole film', ...PANE_BOX, (c) =
   form(c, [[-400, 300], [W + 400, 300], [W + 400, H + 600], [-400, H + 600]], '#0a0f3a');
   c.drawImage(archiveBlurred(), 0, 0, W, H);
   theTwo(c, WINDOW, t, when);
+  c.drawImage(beforeTheTwo(), 0, 0);
   nightfall(c, WINDOW, { mood: 'late' });
   pane(c, W / 2, H / 2, PANE.w, t);
   frameWord(c, 1);
@@ -212,7 +216,7 @@ function behindThem(ctx, t, when) {
   const ducks = (column, row) => (row >= TARGET.row ? 1 : 1 - s2(lin(down + 0.5 + row * 0.045, down + 0.85 + row * 0.045, t))); // the rows before it make way
   heaven(ctx, S.yh, 'late');
   field(ctx, S, t, {
-    mood: 'late', from: t > down + 1.25 ? TARGET.row : 0, each, rise: t > down + 0.45 ? ducks : null, shade: mix(1, 0.55, s2(lin(down, tips, t))),
+    mood: 'late', from: t > down + 1.25 ? TARGET.row : 0, each, rise: t > down + 0.45 ? ducks : null, shade: mix(mix(1, 0.66, s2(lin(lift, lift + 1.2, t))), 0.45, s2(lin(down, tips, t))),
     things: S.d > -0.45 ? [{ z: 1, draw: (c, eyeNow) => theTwo(c, eyeNow, t, when, { gold: s2(lin(first, all, t)), down: s2(lin(lift + 0.6, lift + 1.4, t)) }) }] : [],
   });
   if (S.d + PANE.z > 0.3) hangs(ctx, S, t, lift);

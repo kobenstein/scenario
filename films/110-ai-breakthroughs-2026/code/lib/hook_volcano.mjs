@@ -27,7 +27,7 @@ export const flank = (x) => {
   return mix(FOOT, CRATER.y, (1 - u) ** 2.1) + 60 * u * (1 - u) * (Math.sin(x * 0.019) + 0.5 * Math.sin(x * 0.053 + 1));
 };
 const outline = memo('volcano outline', () => {
-  const top = Array.from({ length: 117 }, (_, i) => -PAD - 60 + i * 20).map((x) => [x, flank(x)]);
+  const top = Array.from({ length: 465 }, (_, i) => -PAD - 60 + i * 5).map((x) => [x, flank(x)]);
   return [...top, [top.at(-1)[0], H + 200], [top[0][0], H + 200]];
 });
 
@@ -77,22 +77,38 @@ const skin = () => art('volcano skin', W + 2 * PAD, H + PAD, (c) => {
 // ── the section ──
 const CRUST = 27;
 const COUNT = 260;
+const FINE = 4; // so many times more points for the broken edge than for the windings
 /** Where the flank breaks away */
 const cut = memo('volcano cut', () => {
   const random = prng(8);
-  const edge = Array.from({ length: 98 }, (_, i) => CRATER.x - 990 + i * 20).map((x) => {
+  const edge = rounded(Array.from({ length: 98 }, (_, i) => CRATER.x - 990 + i * 20).map((x) => {
     const away = Math.abs(x - CRATER.x) / CRATER.half;
     const under = away < 1.35 ? 34 * (1 - (away / 1.35) ** 2) : 0; // below the crater more is left standing
-    return [x, flank(x) + CRUST + under + 7 * (random() - 0.5)];
-  });
-  return even([...edge, [edge.at(-1)[0], 985], [edge[0][0], 985]], COUNT);
+    return [x, flank(x) + CRUST + under + 16 * (random() - 0.5)];
+  }), 1);
+  return even([...edge, [edge.at(-1)[0], 985], [edge[0][0], 985]], FINE * COUNT);
 });
+/** Takes the corners off a line: every point moves to the middle of its `reach` neighbours on both sides, three times. Its ends stay */
+function rounded(points, reach) {
+  let list = points;
+  for (let pass = 0; pass < 3; pass++) {
+    const last = list;
+    list = last.map((_, i) => {
+      const near = Math.min(reach, i, last.length - 1 - i);
+      const some = last.slice(i - near, i + near + 1);
+      return [0, 1].map((axis) => some.reduce((sum, point) => sum + point[axis], 0) / some.length);
+    });
+  }
+  return list;
+}
 /** Place function for the windings: outside they have the shape of the mountain, and further in they become a roll that was crushed flat */
 const HEART = [CRATER.x - 6, 668];
 const CRUSHED = [560, 232]; // half axes of that roll
 const rim = memo('volcano rim of the roll', () => {
   const edge = Array.from({ length: 78 }, (_, i) => CRATER.x - 790 + i * 20).map((x) => [x, flank(x) + CRUST + 20]);
-  return even([...edge, [edge.at(-1)[0] - 60, 985], [edge[0][0] + 60, 985]], COUNT);
+  const whole = even([...edge, [edge.at(-1)[0] - 60, 985], [edge[0][0] + 60, 985]], COUNT);
+  const round = rounded([...whole, ...whole, ...whole], 6).slice(COUNT, 2 * COUNT);
+  return even(round, COUNT);
 });
 const place = (round, share) => {
   const at = (((round % 1) + 1) % 1) * COUNT;
@@ -173,7 +189,7 @@ function mountain(ctx, t, { slip, crack, front }) {
   ctx.drawImage(rings(), -PAD, 0, W + 2 * PAD, H + PAD);
   writing(ctx, t, front);
   if (slip < 620) {
-    const ragged = cut.map(([x, y], i) => [x, y + slip + (y < 860 ? 22 * Math.sin(i * 1.7) * Math.sin(i * 0.41) : 0)]);
+    const ragged = cut.filter((_, i) => i % FINE === 0).map(([x, y], i) => [x, y + slip + (y < 860 ? 22 * Math.sin(i * 1.7) * Math.sin(i * 0.41) : 0)]);
     form(ctx, ragged.map(([x, y]) => [x, y - 7]), mixHex(AMBER.base, '#5a4668', Math.round(8 * lin(0, 420, slip)) / 8));
     ctx.beginPath();
     trace(ctx, ragged);
@@ -186,7 +202,7 @@ function mountain(ctx, t, { slip, crack, front }) {
   ctx.lineWidth = 3.5;
   ctx.strokeStyle = 'rgba(139, 111, 134, .75)';
   ctx.beginPath();
-  trace(ctx, cut.filter(([, y]) => y < 900), false);
+  trace(ctx, cut.filter(([, y]) => y < 900));
   ctx.stroke();
   ctx.restore();
 }
@@ -213,7 +229,7 @@ function crackLine(ctx, on) {
 export const nightSky = (ctx) => ctx.drawImage(memo('volcano sky', () => plate(W + 2 * PAD, H, (px, y) => {
   const x = px - PAD;
   const away = Math.hypot((x - CRATER.x) * 0.72, (y - CRATER.y + 60) * 1.05);
-  return 0.13 + 0.13 * clamp(y / 900) + 0.7 * Math.exp(-((away / 270) ** 1.15)) - 0.1 * clamp((Math.abs(x - CRATER.x) - 700) / 500);
+  return 0.19 + 0.13 * clamp(y / 900) + 0.7 * Math.exp(-((away / 270) ** 1.15)) - 0.1 * clamp((Math.abs(x - CRATER.x) - 700) / 500);
 }, [[0, '#050820'], [0.16, '#0a1040'], [0.32, '#1d1a58'], [0.5, '#4a2a58'], [0.74, '#a85535'], [1, '#ffbd78']], { grain: 0.17, seed: 6 })), -PAD, 0);
 
 /** The pillar of light over the crater. Its box on the screen comes from fire(). Hot: as gold as the folder it has been a moment ago */
