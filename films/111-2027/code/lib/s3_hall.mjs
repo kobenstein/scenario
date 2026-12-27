@@ -367,23 +367,23 @@ function crane(ctx, S, plan, t, glow, gapX) {
   if (y(low) > -40) {
     form(ctx, [[-100, y(high)], [W + 100, y(high)], [W + 100, y(low)], [-100, y(low)]], '#222a78', sh(0, y(low) + 6, 0, y(high) + 0.5 * k, '#0c1040', 0.9), sh(0, y(high) - 4, 0, y(high) + 1.1 * k, '#8b96ee', 0.8), glow > 0 && sh(0, y(low) + 4, 0, y(high) + 0.9 * k, P.g3, 0.7 * glow));
     for (const Y of [low, high - 0.42]) form(ctx, [[-100, y(Y + 0.42)], [W + 100, y(Y + 0.42)], [W + 100, y(Y)], [-100, y(Y)]], '#303a92', sh(0, y(Y + 0.42) - 2, 0, y(Y) - 2, '#aab4ff', 0.7), glow > 0 && Y === low && sh(0, y(Y) + 3, 0, y(Y + 0.4), P.g1, 0.8 * glow));
-    // stiffeners
+    // stiffeners, none where the number is
     form(ctx, (c) => {
-      for (let X = -44; X < 26; X += 4.4) if (X < -31.5 || X > -19.5) c.rect(S.X(X, 0), y(high - 0.42), 0.3 * k, (high - low - 0.84) * k);
+      for (let X = -44; X < 26; X += 4.4) if (X < -22.5 || X > -11) c.rect(S.X(X, 0), y(high - 0.42), 0.3 * k, (high - low - 0.84) * k);
     }, '#161c5c', sh(0, y(high), 0, y(low), '#5a66cc', 0.4));
-    // the number: nobody sees it before it is switched on
+    // the number: nobody sees it before it is switched on. Its light lies on the beam behind it, and it keeps clear of the dark corner of the picture, so the figures are the brightest thing in the hall until the star is lit
     const size = 3.6 * k;
     const style = { size, font: 'serif' };
-    const x = S.X(-29.1, 0);
     const base = y(low + 0.86);
-    ['20', '27'].forEach((text, i) => {
-      const on = at(t, plan.year[i] - 0.05, 0.2, s2);
-      if (on <= 0) return;
-      const left = x + i * widthOf(ctx, '20', style);
-      type(ctx, text, left + 3, base + 3, { ...style, color: '#0a0e38', a: on });
-      type(ctx, text, left, base, { ...style, color: P.g1, a: on });
-      halo(ctx, left + 0.45 * size, base - 0.32 * size, 1.5 * size, P.g2, 0.42 * on, { grain: 0.15 });
-    });
+    const figures = ['20', '27'].map((text, i) => ({ text, left: S.X(-20.1, 0) + i * widthOf(ctx, '20', style), on: at(t, plan.year[i] - 0.05, 0.2, s2) })).filter(({ on }) => on > 0);
+    for (const { left, on } of figures) {
+      halo(ctx, left + 0.45 * size, base - 0.32 * size, 3.4 * size, P.g3, 0.6 * on, { flat: 0.6, grain: 0.3 });
+      halo(ctx, left + 0.45 * size, base - 0.32 * size, 1.4 * size, P.g2, 0.3 * on, { grain: 0.15 });
+    }
+    for (const { text, left, on } of figures) {
+      type(ctx, text, left + 2, base + 2, { ...style, color: '#3a2a2c', a: 0.7 * on });
+      type(ctx, text, left, base, { ...style, color: P.g0, a: on });
+    }
   }
   // the trolleys and the chains that hold the two halves
   for (const side of [-1, 1]) {

@@ -13,8 +13,8 @@ Vier Orte: Ofen = Stahl, großer kalter Raum, links heiß, rechts still. Flugfel
 | 3.02 · furnace * | +0.05 | 6:28.26 | Es rutscht in die Lücke, der Ring ist zu: Stahl auf Stahl, tiefer und runder als der erste Schlag, Funken prasseln auf den Hallenboden, die Leute machen einen kleinen Hopser. Vorn klatschen zwei Handschuhe über dem Kopf zusammen | Mitte rechts oben, riesig; der Klatscher vorn rechts nah | 1,5 |
 | 3.02 · furnace | +0.45 | 6:28.66 | Die Seile schnappen los, der Haken fährt hoch und aus dem Bild; die heißen Fugen ticken beim Abkühlen | rechts oben nach oben | 0,9 |
 | 3.02 · furnace | +0.67 | 6:28.88 | Die Leute räumen den Platz vor dem Ring: Schritte auf Hallenboden, Leitersprossen, bis 6:30.4 | Mitte nach links und rechts, fern | 1,5 |
-| 3.02 · twenty | +0.00 | 6:29.21 | Die ersten beiden Ziffern am Kranträger gehen an, ein Relais, warmes Glühen | links oben | 0,3 |
-| 3.02 · twenty-seven | +0.00 | 6:29.47 | Die letzten beiden, dasselbe Relais eine Spur höher | links oben | 0,3 |
+| 3.02 · twenty | +0.00 | 6:29.21 | Die ersten beiden Ziffern am Kranträger gehen an, ein Relais, warmes Glühen | oben, links der Mitte | 0,3 |
+| 3.02 · twenty-seven | +0.00 | 6:29.47 | Die letzten beiden, dasselbe Relais eine Spur höher | oben, links der Mitte | 0,3 |
 | 3.02 · is | -0.03 | 6:30.22 | Drei Arbeitslampen gehen nacheinander aus, drei schwere Schalter (6:30.22, 6:30.48, 6:30.74), zuletzt bei 6:30.76 der Scheinwerfer am Kran, der schwerste von allen. Danach hält die Halle die Luft an: ein halber Atemzug fast ohne Ton | links oben, rechts oben, links unten, dann oben | 1,0 |
 | 3.02 · light * | +0.05 | 6:31.28 | Der Ring zündet: ein weicher tiefer Stoß, dann ein sonniges, sattes Brausen, irgendwo klirrt loses Blech | Mitte, groß | 1,0 |
 | 3.02 · ten | +0.10 | 6:32.30 | Zehn Lichtschlitze gehen nacheinander aus, zehn gedämpfte Klacks im gleichen Abstand (0,13 s), das Brausen wird mit jedem kürzer | rund um den Ring | 1,3 |
