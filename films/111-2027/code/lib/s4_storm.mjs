@@ -132,12 +132,15 @@ function hull(ctx, t, see, where, a) {
 
 // ── its light ──
 const GOLD = '#ffe0a0';
-/** The two beams: apex, direction (0 = straight down, positive = to the right), half their width in radians, how strong */
+/** The two beams: apex, direction (0 = straight down, positive = to the right), half their width in radians, how strong. Far away in the cloud both come from one glow, or their edges would lie side by side like glass */
 function beamsOf(t, p, see) {
   const swing = glide(t, [[p.out - 0.5, 0], [p.lands - 0.2, 0.3], [p.over - 0.25, 0.75], [p.over + 0.12, 1.75]]);
-  const wide = glide(t, [[p.start, 0.36], [p.out, 0.2], [p.over, 0.17]]);
+  const wide = glide(t, [[p.start + 0.8, 0.285], [p.out, 0.2], [p.over, 0.17]]); // at first exactly as wide as the cone over the switch, it is the same light
   const a = 1 - smooth(p.over - 0.02, p.over + 0.3, t);
-  return lampsOf(see, planeAt(t, p)).map(([x, y, k, deep], i) => ({ x, y, k, deep, turn: (i ? -0.8 : 1) * swing, wide, a })).sort((one, other) => one.turn - other.turn);
+  const lamps = lampsOf(see, planeAt(t, p));
+  const middle = (lamps[0][0] + lamps[1][0]) / 2;
+  const apart = s2(lin(p.out - 0.95, p.out - 0.05, t));
+  return lamps.map(([x, y, k, deep], i) => ({ x: mix(middle, x, apart), y, k, deep, turn: (i ? -0.8 : 1) * swing, wide, a })).sort((one, other) => one.turn - other.turn);
 }
 function drawBeams(ctx, beams, a, colour) {
   ctx.save();
@@ -147,6 +150,19 @@ function drawBeams(ctx, beams, a, colour) {
     const at = (angle, long) => [x + long * Math.sin(angle), y + long * Math.cos(angle)];
     rayInto(ctx, [[x, y], at(turn - wide, 2600), at(turn + wide, 2600)], [x, y], at(turn, 1500), [[colour, 1]], a * own, 0.5);
   }
+  ctx.restore();
+}
+/** The same beams while the lamps are still inside the cloud: round [x, y] they are lost in its glow, and they get clear on their way down into the rain. deep 0..1 = how far inside */
+function beamsInCloud(ctx, beams, a, [x, y], reach, deep) {
+  const cloud = snapshot('cloud round the lamps', (c) => halo(c, x, y, reach, '#ffffff', deep, { op: 'source-over', grain: 0.4 })); // on a canvas of its own: destination-out only works where the origin has not been moved
+  const page = snapshot('beams that come out of the cloud', (c) => {
+    drawBeams(c, beams, a, GOLD);
+    c.globalCompositeOperation = 'destination-out';
+    c.drawImage(cloud, 0, 0);
+  });
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  ctx.drawImage(page, 0, 0, W, H);
   ctx.restore();
 }
 /** What we see of the lamps themselves: a glare that grows as they come closer */
@@ -187,19 +203,18 @@ export function stormPicture(ctx, t, p, see = stormCamera(t, p)) {
   const [mx, my] = [(beams[0].x + beams[1].x) / 2, (beams[0].y + beams[1].y) / 2];
   const flies = t < p.over + 0.3 && beams[0].deep > 1;
   const free = s2(lin(p.out - 0.2, p.out + 0.12, t)); // the lamps come out of the cloud
-  const past = s2(lin(p.out - 0.15, p.out + 0.3, t)); // 0 = the front clouds still hang before its light, 1 = it has left them behind
+  const past = s2(lin(p.out - 0.15, p.out + 0.3, t)); // 0 = the lamps are still inside the cloud, 1 = they have left it behind
   const near = s2(lin(p.out - 0.04, p.out + 0.46, t)); // the plane itself comes out of the mist
   const light = mix(0.5, 0.64, free);
   air(ctx, see);
-  ceiling(ctx, t, see, 0, 3);
-  if (flies && past < 1) drawBeams(ctx, beams, light * (1 - past), GOLD);
-  ceiling(ctx, t, see, 4, 5);
+  ceiling(ctx, t, see, 0, 5);
   const burns = flies ? 1 - smooth(p.out, p.lands + 0.3, t) : 0;
-  if (burns > 0) { // the heaps round the lamps burn
+  if (burns > 0) { // the heaps round the lamps burn, and below them the last heap that the light has to go through
     const reach = mix(560, 760, lin(p.start + 0.4, p.out, t));
     const page = snapshot('burning clouds', (c) => ceiling(c, t, see, 2, 5, true));
     const lit = snapshot('clouds with a lamp behind them', (c) => {
       halo(c, mx, my, reach, '#ffffff', 1, { op: 'source-over', grain: 0.5 });
+      halo(c, mx, my + 0.78 * reach, 0.8 * reach, '#ffffff', 0.7, { op: 'source-over', grain: 0.5 });
       c.globalCompositeOperation = 'source-in';
       c.drawImage(page, 0, 0);
     });
@@ -212,7 +227,8 @@ export function stormPicture(ctx, t, p, see = stormCamera(t, p)) {
   if (flies) {
     if (near > 0) hull(ctx, t, see, where, near);
     glare(ctx, beams, free);
-    if (past > 0) drawBeams(ctx, beams, light * past, GOLD);
+    if (past < 1) beamsInCloud(ctx, beams, light, [mx, my], 520, 1 - past);
+    else drawBeams(ctx, beams, light, GOLD);
   }
   darkTower(ctx, see, t, p);
   // the rain: it shines where a beam goes through it. In front of the three shadows there is none

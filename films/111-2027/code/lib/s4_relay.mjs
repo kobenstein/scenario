@@ -335,8 +335,8 @@ function crossInGrass(ctx, see, t, p, place) {
   crossOnScreen(ctx, place.folk.at(-1).x + 4, y, 3.02 * k, { below: 1, up: crossUp(t, p), lit: (arm, n) => lampLit(t, p, n), glow: 0.94 + 0.06 * Math.sin(2.4 * t), rim: ['#8d7be0', -1] });
   ctx.restore();
 }
-/** A few blades of grass before the feet of somebody, so that he stands in the meadow */
-const atHisFeet = ([x, z]) => [[-0.2, 0.05, -0.3], [-0.11, 0.034, 0.1], [0.02, 0.03, -0.1], [0.13, 0.04, 0.2], [0.22, 0.055, 0.4]].map(([aside, high, lean], i) => [x + aside, z - 0.05, high, lean, 0.3 + 0.12 * i, 0]);
+/** A few blades of grass before the feet of somebody, so that he stands in the meadow. right = so far to his right they may grow, in metres: beside the last one of the chain the + 1 DAY begins there, and a blade before its plus makes it ÷ 1 DAY */
+const atHisFeet = ([x, z], right = 1) => [[-0.2, 0.05, -0.3], [-0.11, 0.034, 0.1], [0.02, 0.03, -0.1], [0.13, 0.04, 0.2], [0.22, 0.055, 0.4]].filter(([aside]) => aside < right).map(([aside, high, lean], i) => [x + aside, z - 0.05, high, lean, 0.3 + 0.12 * i, 0]);
 /** Everybody on the meadow with shadows, words and parcels. sun = null: the one of this moment, bare = true: somebody else draws the raised arm */
 function folkOnMeadow(ctx, see, t, p, place, { sun = sunAt(t, p, place), bare = false } = {}) {
   const first = firstParcel(t, p, place);
@@ -361,7 +361,7 @@ function folkOnMeadow(ctx, see, t, p, place, { sun = sunAt(t, p, place), bare = 
       ctx.save();
       ctx.globalAlpha *= 1 - s2(lin(0.45, 1, goneAt(t, p, k)));
       layPage(ctx, page);
-      grass(ctx, see, t, sun.day, lights, atHisFeet(FOLK[k].at));
+      grass(ctx, see, t, sun.day, lights, atHisFeet(FOLK[k].at, k === LAST ? 0.1 : 1));
       ctx.restore();
     }
     if (first.holder === k && first.there > 0) drawParcel(ctx, first, night);
