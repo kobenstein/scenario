@@ -1,6 +1,6 @@
 // An office in Tokyo at night. At every desk sits a machine, and in front of them stands the box for their complaints. Metres: x to the right, y up, z away from us.
 import {
-  canvas, circlePts, clamp, form, halo, H, limb, lin, memo, mix, mixHex, orb, P, plate, prng, rgba, s2, scaled, sh, type, W,
+  art, circlePts, clamp, form, halo, H, limb, lin, mix, mixHex, orb, P, plate, prng, rgba, s2, scaled, sh, type, W,
 } from '../../../../bausatz/index.mjs';
 import { spin, turbine } from './machine.mjs';
 import { box, onFace } from './solid.mjs';
@@ -17,8 +17,7 @@ export const machineAt = ([x, z]) => [x, 1.22, z];
 const WIDE = 2600;
 /** Tokyo from the 20th floor, HORIZON px from the upper edge, one px = one px of a lens with 1250 px */
 const HORIZON = 620;
-const city = () => memo('Tokyo at night', () => {
-  const [picture, c] = canvas(WIDE, 900);
+const city = () => art('Tokyo at night', WIDE, 900, (c) => {
   const random = prng(41);
   c.drawImage(plate(WIDE, 900, (x, y) => clamp(y / 640) ** 1.6 * (0.72 + 0.28 * Math.exp(-(((x - WIDE / 2) / 900) ** 2))), [[0, '#0b1140', 1], [0.45, '#262b7c', 1], [0.75, '#5b4690', 1], [1, '#b2769a', 1]], { grain: 0.16, step: 6, seed: 5 }), 0, 0, WIDE, 900);
   const house = (x, w, h, tone, lit, share, cell) => {
@@ -49,7 +48,6 @@ const city = () => memo('Tokyo at night', () => {
     const high = 80 + random() * 130;
     if (Math.abs(x + w / 2 - WIDE / 2 - 132) > 105) house(x, w, high, '#2a2f83', '#ffd28c', 0.42, 7.4);
   }
-  return picture;
 });
 
 /** Its sign on a roof, as light: on 0..1 */

@@ -86,7 +86,7 @@ const painted = (key, density, gone) => art(`${key} ${gone}`, VAN.w, VAN.h, (c) 
   c.fillRect(0, 0, VAN.w, VAN.h);
   c.globalAlpha = 1;
   c.globalCompositeOperation = 'destination-in';
-  c.drawImage(art('van with a medicine, its outline', VAN.w, VAN.h, drawVan, density), 0, 0, VAN.w, VAN.h);
+  c.drawImage(art(`${key}, its outline`, VAN.w, VAN.h, drawVan, density), 0, 0, VAN.w, VAN.h); // one outline per density: a shared one would be as sharp as the first van that a render machine draws
   c.globalCompositeOperation = 'source-over';
   c.translate(VAN.w / 2, VAN.h - 12);
   vanWindow(c); // only the medicine keeps its colour

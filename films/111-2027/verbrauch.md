@@ -50,8 +50,11 @@ Bis zum 24.12.2026, 11:46 (Wien) lief hier alles auf Opus 5.5 oder Fable 5.2, au
 | 27.12. | Zweite Benotung mit Ausbesserung: Station 1, schnelle Stellen im Hook | Agent | claude-opus-5-6 | max | 259.639 |
 | 27.12. | Zweite Benotung mit Ausbesserung: Schluss | Agent | claude-opus-5-6 | max | 307.747 |
 | 27.12. | Geräusche Station 4 bis Schluss, Mischung, Faktencheck der Texte im Bild | Hauptsitzung | claude-opus-5-6 | max | |
+| 27.12. | Protokollseiten für die Modell-Sperre, vierte Runde (jüngere Hälfte) | Agent | claude-opus-5-6 | max | 317.325 |
+| 27.12. | Protokollseiten für die Modell-Sperre, vierte Runde (ältere Hälfte) | Agent | claude-opus-5-6 | max | 136.259 |
+| 27.12. | Nahtprobe, drei Nähte ausgebessert, Modell-Sperre, Endrender | Hauptsitzung | claude-opus-5-6 | max | |
 
-## Messung in Konto B (Wochenguthaben, Werte von Lino)
+## Messung in Konto B (Wochenguthaben des ganzen Kontos; Werte von Lino, der letzte aus dem Sitzungsprotokoll abgelesen, das mit Linos Werten übereinstimmt)
 
 | Zeitpunkt (Wien) | verbraucht | was dazwischen lief |
 |---|---|---|
@@ -60,5 +63,6 @@ Bis zum 24.12.2026, 11:46 (Wien) lief hier alles auf Opus 5.5 oder Fable 5.2, au
 | 26.12., 19:24 | 33 % | Station 5 bis Bild 31, Schluss bis Bild 34 |
 | 26.12., 20:24 | 36 % | Vorschau fürs Handy, beide Teile weitergebaut |
 | 26.12., 23:57 | 45 % | letzte Bilder von Station 5 und Schluss, Selbstprüfung beider Teile |
+| 27.12., 08:02 | 55 % | zweite Benotung aller sieben Teile mit Ausbesserung, Geräusche, Schlussmischung, Nahtprobe, Modell-Nachweis |
 
 Andere Dienste (vidIQ, fal, ElevenLabs) wurden in diesem Konto für den Film bisher nicht benutzt.

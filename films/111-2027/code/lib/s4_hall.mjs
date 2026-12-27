@@ -1,7 +1,7 @@
 // 4.04 and 4.05 · A department in Tokyo at night: more than two hundred desks, and at every one sits a machine. One take from the box for complaints to the shoe rack at the other end.
 // One hall for all of it, in metres: x to the right, y up, z along the hall. The box stands at (0, 0), the first row of desks behind it, the left side is glass.
 import {
-  art, canvas, circlePts, clamp, form, freeze, glide, H, halo, limb, lin, memo, mix, mixHex, orb, P, prng, rgba, s2, scaled, sh, type, W, widthOf,
+  art, circlePts, clamp, form, glide, H, halo, limb, lin, memo, mix, mixHex, orb, P, prng, rgba, s2, scaled, sh, type, W, widthOf,
 } from '../../../../bausatz/index.mjs';
 import { eye } from './eye.mjs';
 import { spin, turbine } from './machine.mjs';
@@ -17,10 +17,8 @@ const FLOWERS = 0.0019; // metres per unit of the bouquet
 // ── Tokyo ──
 /** The city from the office of the hook as a flat picture: its horizon lies `line` px below the upper edge, its middle in the middle, px of a lens with 1250 px. TOKYO stands 184 px left of the middle, the tower 132 px right of it. */
 export const CITY = { wide: 2600, high: 900, line: 620 };
-export const cityPicture = () => memo('Tokyo as a picture', () => {
-  const [picture, c] = canvas(CITY.wide, CITY.high);
+export const cityPicture = () => art('Tokyo as a picture', CITY.wide, CITY.high, (c) => {
   office(c, eye({ at: [2.35, 3, 14.9], f: 1250, cx: CITY.wide / 2, cy: CITY.line }), 0);
-  return freeze(picture);
 });
 /** The city far away in the direction `towards` (radians, 0 = straight ahead along the hall) */
 function city(ctx, see, towards) {
