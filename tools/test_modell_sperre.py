@@ -193,6 +193,18 @@ class Sperre(unittest.TestCase):
         self.datei('code/lib/alt.mjs', code(3)); self.datei('code/scenes/a.mjs', code(1)); self.p.agent('Szene bauen', code(1), effort=STUFE, modell=ALT); self.lauf('--anfang', endet=2, sagt='code/scenes/a.mjs')
         self.p.agent('Szene neu bauen', code(2), effort=STUFE); self.datei('code/scenes/a.mjs', code(2)); self.assertIn('nicht geprüft: code/lib/alt.mjs', self.lauf('--anfang', sagt='FREI: 3 Datei(en)'))
 
+    def test_film_ausnahme_gilt_nur_fuer_diesen_film_und_nie_fuer_den_bausatz(self):
+        self.p.agent('Szene bauen', code(1), effort=STUFE); self.p.agent('Szene 2 bauen', code(2), effort='high'); self.p.agent('Szene 3 bauen', code(3), effort='medium')
+        self.datei('code/scenes/a.mjs', code(1)); self.datei('code/scenes/b.mjs', code(2)); self.lauf('--anfang', endet=2, sagt='Denkstufe high')
+        ziel = self.repo / 'regeln/modell.json'; mit = lambda nr: ziel.write_text(json.dumps({**CFG, 'film_ausnahmen': {nr: {'auch_denkstufen': ['high']}}}), encoding='utf-8')
+        mit('2'); self.lauf('--anfang', endet=2, sagt='Denkstufe high')
+        mit('1'); self.datei('code/scenes/c.mjs', code(3)); self.lauf('--anfang', endet=2, sagt='Denkstufe medium'); (self.film / 'code/scenes/c.mjs').unlink()
+        self.lauf('--anfang', sagt=f'Denkstufe {STUFE} oder high entstanden'); self.lauf(stufe='high', sagt='unverändert seit dem Nachweis')
+        self.datei('code/film.mjs', "import '../../../bausatz/figur.mjs';\nexport const build = () => import('./scenes/a.mjs');\n"); self.datei('../../bausatz/figur.mjs', code(5, 'figur'))
+        self.p.agent('Bausatz schreiben', code(5, 'figur'), effort='high'); self.lauf('--anfang', endet=2, sagt='bausatz/figur.mjs')
+        (self.repo / 'bausatz/figur.mjs').unlink(); self.datei('code/film.mjs', "export const build = () => import('./scenes/a.mjs');\n")
+        mit('2'); self.lauf('--anfang', endet=2, sagt='Denkstufe high')
+
     def test_ohne_sitzung_und_ohne_nachweis(self): self.datei('code/scenes/a.mjs', code(1)); self.lauf(sitzung=None, endet=3, sagt='keine Claude-Sitzung')
 
     def test_modellwechsel_nur_in_einer_datei(self):

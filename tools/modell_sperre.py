@@ -23,6 +23,9 @@ Anfang jedes Film-Threads. Übliche Formeln findet das Skript nicht eindeutig wi
 Skript stehen nirgends am Stück. Reicht das Protokoll bis zur Umstellung zurück, erkennt das Skript sie als Nähte, siehe naehte(). Das Siegel im Nachweis fängt Versehen ab, es ist
 keine Verschlüsselung.
 
+Darf ein einzelner Film auch mit einer anderen Denkstufe entstehen, steht das mit Freigabe in regeln/modell.json unter film_ausnahmen. Es gilt nur für dessen eigene Dateien, nie für
+den Bausatz, und sein Nachweis macht nichts für andere Filme frei. Wird der Eintrag gelöscht, gilt für den Film wieder nur die geforderte Denkstufe.
+
 Ausnahme nur, wenn Jakob für genau diesen Film schreibt, dass Vorhandenes bleiben darf: --ausnahme <id seiner Nachricht>. Sie steht danach sichtbar im Nachweis."""
 import argparse, base64, hashlib, itertools, json, os, re, subprocess, sys, time, zlib
 from bisect import bisect_left, bisect_right
@@ -53,6 +56,11 @@ OHNE_STUFE = 'Denkstufe der Hauptsitzung steht nicht im Protokoll'
 
 def passt(modell):
     return any(re.match(re.escape(m) + r'(?![0-9])', modell or '') for m in [SOLL, *CFG.get('auch_erlaubt', [])])
+
+
+def stufen_fuer(film):
+    """Denkstufen, die für diesen Film zählen: immer die geforderte, dazu was film_ausnahmen in regeln/modell.json für seine Nummer erlaubt."""
+    return [STUFE, *CFG.get('film_ausnahmen', {}).get(film.name.split('-')[0], {}).get('auch_denkstufen', [])]
 
 
 def sekunden(iso): return datetime.fromisoformat(iso[:19] + '+00:00').timestamp()
@@ -177,8 +185,8 @@ def auftrag(name):
 
 
 class Sitzung:
-    def __init__(self, ketten):
-        self.ketten, self.agenten, self.umstellung, self.beginn = ketten, defaultdict(Agent), None, {}
+    def __init__(self, ketten, stufen=(STUFE,)):
+        self.erlaubt = stufen; self.ketten, self.agenten, self.umstellung, self.beginn = ketten, defaultdict(Agent), None, {}
         self.stufen = []                                                           # (Zeit, Denkstufe der Hauptsitzung, True = umgestellt / False = mit get_session gemessen)
         self.ereignisse = sorted((e for k in ketten for e in k), key=lambda e: e.zeit); modell, messungen = None, set()
         for e in self.ereignisse:
@@ -204,20 +212,20 @@ class Sitzung:
         if a.stufe and a.typ != 'fork': return a.stufe
         if a.start and a.typ in ERBT_STUFE: return self.stufe_agent(self.agenten[a.start.teil]) if a.start.teil else self.stufe_haupt(a.start)
 
-    def urteil_agent(self, a):
-        """('ok' | 'falsch' | 'offen', Grund)"""
+    def urteil_agent(self, a, erlaubt=None):
+        """('ok' | 'falsch' | 'offen', Grund). erlaubt: Denkstufen, die hier zählen, sonst die des Films"""
         if falsch := sorted(m for m in a.gelaufen if not passt(m)): return 'falsch', 'lief auf ' + ', '.join(falsch)
         if not a.start: return 'offen', 'Start des Agenten steht nicht im geholten Protokoll'
         s = self.stufe_agent(a)
-        if s and s != STUFE: return 'falsch', f'Denkstufe {s}'
+        if s and s not in (erlaubt or self.erlaubt): return 'falsch', f'Denkstufe {s}'
         if not s: return ('offen', OHNE_STUFE) if a.typ in ERBT_STUFE else ('falsch', 'Denkstufe nicht nachweisbar, im Aufruf fehlt effort')
         return ('ok', '') if a.gelaufen else ('offen', 'Modell steht noch nicht im Protokoll')
 
-    def urteil(self, e):
-        if e.teil: return self.urteil_agent(self.agenten[e.teil])
+    def urteil(self, e, erlaubt=None):
+        if e.teil: return self.urteil_agent(self.agenten[e.teil], erlaubt)
         if not passt(e.modell): return 'falsch', f'lief auf {e.modell}'
         s = self.stufe_haupt(e)
-        return ('ok', '') if s == STUFE else ('falsch', f'Denkstufe {s}') if s else ('offen', OHNE_STUFE)
+        return ('ok', '') if s in (erlaubt or self.erlaubt) else ('falsch', f'Denkstufe {s}') if s else ('offen', OHNE_STUFE)
 
     def wer(self, e):
         return f'Agent „{self.agenten[e.teil].name}“' + (f' vom {wien(self.agenten[e.teil].start.zeit)}' if self.agenten[e.teil].start else '') if e.teil else f'Hauptsitzung am {wien(e.zeit)}'
@@ -294,11 +302,11 @@ def anderer_thread(p, eigene):
 def siegel(d): return hashlib.sha256((json.dumps({k: v for k, v in d.items() if k != 'siegel'}, sort_keys=True, ensure_ascii=False) + 'the-good-takeoff').encode()).hexdigest()[:24]
 
 
-def lade_nachweis(film):
+def lade_nachweis(film, stufen=(STUFE,)):
     try: d = json.loads((film / NACHWEIS).read_text(encoding='utf-8'))
     except (OSError, ValueError): return {}
     if d.get('siegel') != siegel(d): print(f'Hinweis: {rel(film / NACHWEIS)} wurde von Hand geändert und zählt nicht.'); return {}
-    return d if passt(d.get('modell')) and d.get('denkstufe') == STUFE else {}
+    return d if passt(d.get('modell')) and d.get('denkstufe') in (STUFE, ' oder '.join(stufen)) else {}
 
 
 def schreibe_nachweis(film, d, nur_lesen):
@@ -324,17 +332,18 @@ def main():
     a = ap.parse_args(); stufe_jetzt = os.environ.get('CLAUDE_EFFORT'); art = 'text' if a.schritt == 'stimme' else 'code'
     finde = lambda t, *orte: next((p.resolve() for o in orte for p in [Path(o, t)] if p.exists()), None) or sys.exit(f'Nicht gefunden: {t}')
     film = finde(a.film, '.', ROOT); befehl = 'python3 tools/modell_sperre.py ' + ' '.join(x for x in sys.argv[1:] if x != '--anfang')
-    print(f'MODELL-SPERRE · {rel(film)} · Schritt {a.schritt} · gefordert: {SOLL}, Denkstufe {STUFE}')
+    stufen = stufen_fuer(film); gefordert = ' oder '.join(stufen)
+    print(f'MODELL-SPERRE · {rel(film)} · Schritt {a.schritt} · gefordert: {SOLL}, Denkstufe {gefordert}')
 
     # 1. Was wird geprüft?
     if art == 'text': texte = {p: sprechtext(p) for t in a.text or sys.exit('--text <Datei mit dem Sprechtext> fehlt') for p in [finde(t, '.', film, ROOT)]}
     else: texte = {p: p.read_text(encoding='utf-8', errors='replace') for p in bild_dateien(finde(a.einstieg, '.', film, ROOT), film)}
-    stand = {rel(p): pruefsumme(p) for p in texte}; nw = lade_nachweis(film)
+    stand = {rel(p): pruefsumme(p) for p in texte}; nw = lade_nachweis(film, stufen)
     if art == 'code' and film != GEMEINSAM and (ungeladen := sorted(str(p.relative_to(film)) for p in (film / 'code').rglob('*') if im_bild(p, film) and p not in texte)):
         print(f"Hinweis: Diese Dateien lädt der Film nicht, darum sind sie nicht geprüft: {', '.join(ungeladen[:8])}{f' und {len(ungeladen) - 8} weitere' if ungeladen[8:] else ''}")
     if a.ausnahme:
         if not re.fullmatch(r'cmsg_\w{20,}', a.ausnahme): sys.exit('--ausnahme braucht die id von Jakobs Nachricht (cmsg_…)')
-        nw = {'modell': SOLL, 'denkstufe': STUFE, **nw, 'dateien': {**nw.get('dateien', {}), **stand}, 'ausnahmen': [*nw.get('ausnahmen', []), {'schritt': a.schritt, 'nachricht': a.ausnahme, 'dateien': stand}],
+        nw = {'modell': SOLL, 'denkstufe': gefordert, **nw, 'dateien': {**nw.get('dateien', {}), **stand}, 'ausnahmen': [*nw.get('ausnahmen', []), {'schritt': a.schritt, 'nachricht': a.ausnahme, 'dateien': stand}],
               'spuren': packe(entpacke(nw.get('spuren')) | {kurz(n) for t in texte.values() for n in spuren(t, art)})}
         schreibe_nachweis(film, nw, a.nur_lesen); print(f'AUSNAHME auf Jakobs Nachricht {a.ausnahme}: Dieser Stand ist ohne Modell-Nachweis frei, nur für diesen Film. Alles Neue braucht wieder einen Nachweis.'); return 0
     if stand.items() <= nw.get('dateien', {}).items() and not nw.get('offen'):
@@ -348,8 +357,8 @@ def main():
     # 2. Protokoll
     gruppen = defaultdict(list)
     for ev in lade_seiten(a.protokoll or [SEITEN]): gruppen[ev[0].sitzung].append(ev)
-    sitzungen = {s: Sitzung(ketten_aus(g)) for s, g in gruppen.items()}
-    ich = sitzungen.pop(a.sitzung, None) or Sitzung([]); k = ich.ketten; fern = os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID', '').replace('cse_', 'session_') or '<session_id aus get_session>'
+    sitzungen = {s: Sitzung(ketten_aus(g), stufen) for s, g in gruppen.items()}
+    ich = sitzungen.pop(a.sitzung, None) or Sitzung([], stufen); k = ich.ketten; fern = os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID', '').replace('cse_', 'session_') or '<session_id aus get_session>'
 
     # 3. Wer hat was zuerst geschrieben?
     gesichert = entpacke(nw.get('spuren')); bedarf = {n for t in teile.values() for n in t}; neues = {n for n in bedarf if kurz(n) not in gesichert}; alt = altbestand(film, bedarf, frei) if art == 'code' else {}
@@ -359,7 +368,7 @@ def main():
         urteile, gruende, bausatz, erlaubt = Counter(), Counter(), Counter(alt[n] for n in liste if n in alt), max(OHNE_NACHWEIS * len(liste), 10); wann, tabu = {}, {n for n in liste if n in alt}
         for n in liste:
             schrieb, las = belege[n]; zuerst = schrieb if schrieb and not (las and las.zeit < schrieb.zeit) else None
-            urteil, grund = ich.urteil(zuerst) if zuerst else ('offen', 'nur abgeschrieben, stand vorher schon da' if schrieb else 'im Protokoll nirgends geschrieben')
+            urteil, grund = ich.urteil(zuerst, (STUFE,) if GEMEINSAM in p.parents else None) if zuerst else ('offen', 'nur abgeschrieben, stand vorher schon da' if schrieb else 'im Protokoll nirgends geschrieben')
             zeiten = [zuerst.zeit] if urteil == 'ok' else []
             if n not in neues: urteil, grund = 'ok', ''; zeiten.append(nw.get('bis') or UNBEKANNT)                      # spätestens beim letzten Nachweis stand es da
             elif kurz(n) in frei_gemeinsam and GEMEINSAM in p.parents: urteil, grund = 'ok', ''; zeiten.append(UNBEKANNT)
@@ -378,7 +387,7 @@ def main():
     ok |= genaeht
 
     # 4. Steht die Sitzung jetzt richtig?
-    jetzt = [f'Denkstufe {s}' for s in dict.fromkeys([stufe_jetzt, *(s for _, s, _ in ich.stufen[-1:])]) if s not in (None, STUFE)]
+    jetzt = [f'Denkstufe {s}' for s in dict.fromkeys([stufe_jetzt, *(s for _, s, _ in ich.stufen[-1:])]) if s not in (None, *stufen)]
     letzte = next((e for e in reversed(ich.ereignisse) if e.modell and not e.teil), None)
     if letzte and not passt(letzte.modell): jetzt.append(f'Modell {letzte.modell}')
 
@@ -415,7 +424,7 @@ def main():
     if ohne_beitrag: print(f"Hinweis: {len(ohne_beitrag)} Agenten liefen falsch, von ihnen steckt aber nichts im geprüften Material: {', '.join(ohne_beitrag[:5])}{' …' if ohne_beitrag[5:] else ''}")
 
     # 7. Urteil. Gesichert wird nur, was aus einem lückenlosen Protokoll stammt.
-    neu = {'hinweis': 'Von tools/modell_sperre.py aus dem echten Sitzungsprotokoll geschrieben. Von Hand geändert zählt diese Datei nicht.', 'modell': SOLL, 'denkstufe': STUFE,
+    neu = {'hinweis': 'Von tools/modell_sperre.py aus dem echten Sitzungsprotokoll geschrieben. Von Hand geändert zählt diese Datei nicht.', 'modell': SOLL, 'denkstufe': gefordert,
            **{x: nw.get(x) for x in ('zeit', 'ausnahmen', 'sitzung', 'bis', 'bis_id', 'dateien', 'agenten')}, 'spuren': packe(gesichert),
            'offen': [{'name': n, 'zeit': z, 'grund': g} for (n, z), g in sorted(kritik.items(), key=lambda x: x[0][1])]}
     if not aufrufe:
@@ -426,7 +435,7 @@ def main():
         melde_falsch(a, film, jetzt, kritik, rot, fremd, sum(bool(belege[n][0]) for n in neues) > .05 * len(neues), aufrufe, fern, befehl); return 2
     if aufrufe: print('\nGESPERRT: Falsches ist nicht gefunden, aber der Nachweis ist noch nicht vollständig.\n' + '\n'.join('  ' + f for f in fehlt)); melde_seiten(aufrufe, befehl); return 3
     neu.update(dateien={**(nw.get('dateien') or {}), **stand}, zeit=datetime.now(timezone.utc).isoformat(timespec='seconds')); schreibe_nachweis(film, neu, a.nur_lesen)
-    print(f"FREI: {len(stand)} Datei(en) nachweislich mit {SOLL} und Denkstufe {STUFE} entstanden, {len(neu['agenten'])} saubere Agenten, Protokoll lückenlos ab {wien(seit or k[-1][0].zeit)}. Nachweis: {rel(film / NACHWEIS)} (mit einchecken).")
+    print(f"FREI: {len(stand)} Datei(en) nachweislich mit {SOLL} und Denkstufe {gefordert} entstanden, {len(neu['agenten'])} saubere Agenten, Protokoll lückenlos ab {wien(seit or k[-1][0].zeit)}. Nachweis: {rel(film / NACHWEIS)} (mit einchecken).")
     return 0
 
 

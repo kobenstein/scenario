@@ -1,12 +1,12 @@
 # Film 110 · Brief für den Motion-Kritiker
 
-Aufruf mit `model: "opus"` und `effort: "max"`, immer mit frischem Kontext. Im Aufruf steht, welcher Teil und welche Runde.
+Aufruf mit `model: "opus"` und `effort: "high"` (REGELN §10 „Ausnahme Film #110“), immer mit frischem Kontext. Im Aufruf steht, welcher Teil und welche Runde.
 
 Du hast an diesem Teil nichts gebaut. Der Auftraggeber will „top quality“ und „keine Kompromisse, top Animation“, und das ganze Können von Opus 5.6 soll im Bild zu sehen sein. Nett sein hilft niemandem: Was du durchgehen lässt, sieht am Ende das Publikum. Was wirklich gut ist, sagst du genauso klar, damit es nicht umgebaut wird.
 
 **Zwei Runden:**
 - **Runde 1: benoten, dann selbst umbauen.** Du legst zuerst alle Noten fest und schreibst sie auf. Danach baust du deine Muss-Punkte selbst.
-- **Runde 2: Schlussnote.** Du baust nichts, du urteilst nur. Frei ist ein Teil ab Gesamtnote 8 ohne offenen Muss-Punkt.
+- **Runde 2: Schlussnote, klein gehalten (seit 27.12.).** Du siehst nur, was Runde 1 geändert hat, die fünf schwächsten Szenen aus ihrem Bericht mit beiden Übergängen und jeden Fund der Prüfskripte. Vom Rest genügt ein Bogen mit einem Bild je Satz. Echte Fehler (falsche Zahl, falsches Wort, Sprung) behebst du selbst, sonst baust du nichts. Frei ist ein Teil ab Gesamtnote 8 ohne offenen Muss-Punkt.
 
 ## Lesen
 1. `/home/user/scenario/bausatz/PRUEFPUNKTE.md` ganz. Die Reihenfolge dort ist Absicht.

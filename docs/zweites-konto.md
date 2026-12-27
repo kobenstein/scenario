@@ -47,7 +47,7 @@ Die geplanten Aufgaben laufen nur in Konto A. In Konto B nicht noch einmal anleg
 
 **Stand:** Text, Stimme, Clips, Musik, Untertitel und Bildliste fertig (21:16). Vom Bild stehen 41 von 287 Bildern (0:00 bis 0:57 und 11:58 bis 14:17), noch ohne Kritik. Es fehlen der Rest der Animation, Geräusche, Render und Upload, geschätzt 35 Stunden.
 
-**In Konto A erledigt:** Die Modell-Sperre ist frei und der Nachweis eingecheckt, auch ohne das Sitzungsprotokoll von Konto A geprüft. Das Material liegt im privaten Repo, die Einrichtung ist in einer frischen Kopie ausprobiert. `films/belegung/110.json` wird erst `frei`, wenn Jakob in Konto B startet.
+**In Konto A erledigt:** Die Modell-Sperre ist frei und der Nachweis eingecheckt, auch ohne das Sitzungsprotokoll von Konto A geprüft. Das Material liegt im privaten Repo, die Einrichtung ist in einer frischen Kopie ausprobiert. **Seit 27.12. baut Konto B** (von Lino gestartet), mit Denkstufe high nur für diesen Film: REGELN §10, „Ausnahme Film #110“.
 
 **Dann in Konto B:**
 1. In `films/belegung/110.json` Konto B eintragen und mergen. Der ganze Film liegt auf main, ein zweiter Branch muss nicht dazugeholt werden.
