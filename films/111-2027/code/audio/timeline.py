@@ -11,6 +11,7 @@ writes  timing.json    words, sentences, takes, chapters, clips, ad breaks, call
 
 usage: timeline.py <work_dir>"""
 import json
+import math
 import os
 import re
 import subprocess
@@ -56,8 +57,8 @@ def speech_level(x):
 
 
 def timecode(t):
-    """m:ss:ff at 30 frames per second, as YouTube Studio wants it"""
-    frame = round(t * 30)
+    """m:ss:ff at 30 frames per second, as YouTube Studio wants it: the first frame that already shows the next scene"""
+    frame = math.ceil(t * 30 - 1e-6)
     return f'{frame // 1800}:{frame // 30 % 60:02d}:{frame % 30:02d}'
 
 
