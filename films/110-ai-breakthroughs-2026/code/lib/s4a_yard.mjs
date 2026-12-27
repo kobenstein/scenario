@@ -216,8 +216,8 @@ const CURTAIN = 4.6;
 export function curtain(ctx, cam, t, { mood = 'noon', light = 1, writing = null, at = { z0: 1.5, z1: 10.5, y: -0.5 }, write = 1 } = {}) {
   const { ground: [, dark, base], sky } = MOODS[mood];
   const x = HOLE.x + 0.25;
-  const n = 64;
-  const spot = (i, y) => [x + 0.12 * Math.sin(i * 0.9 + 0.3 * y + t * 0.5) * Math.min(1, -y), y, mix(-1.6, 14.5, i / n)];
+  const n = 92;
+  const spot = (i, y) => [x + 0.12 * Math.sin(i * 0.9 + 0.3 * y + t * 0.5) * Math.min(1, -y), y, mix(-1.6, 21.6, i / n)];
   const top = Array.from({ length: n + 1 }, (_, i) => spot(i, 0));
   const foot = top.map((_, i) => spot(i, -CURTAIN - 0.5 * Math.sin(i * 0.41) - 0.2 * Math.sin(i * 1.13)));
   cam.face(ctx, [...top, ...foot.toReversed()], mixHex(mixHex(dark, '#10133a', 0.35), base, 0.12), cam.sh([x, 0.4, 3], [x, -3.4, 9], mixHex(base, sky[2], 0.42), 0.8 * light), cam.sh([x, -CURTAIN - 0.5, 6], [x, -1.7, 5], '#0a0c28', 0.95));

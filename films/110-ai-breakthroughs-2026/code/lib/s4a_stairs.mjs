@@ -1,13 +1,13 @@
 // Place two, rows 4.10 to 4.13, one ride through the room under the yard. From the dark we look up: people lay step after step, then the stairs stop, and the prize waits at the rim. Up through the opening into the fog:
 // FRIDAY, NOVEMBER 20. The yard lifts like a curtain, and on the pig lies a PROOF. Down the stairs again past everything they drank from, to a shoe that feels for a step in the dark. The line finds it.
 import {
-  blob, circlePts, clamp, flatLook, form, glide, halo, lin, memo, mix, mixHex, orb, osc, personF, personS, rgba, s2, scaled, sh, type, W, xo, limb, shading, bk,
+  blob, circlePts, clamp, form, glide, halo, limb, lin, memo, mix, mixHex, orb, osc, personF, personS, s2, scaled, sh, type, W,
 } from '../../../../bausatz/index.mjs';
 import { line, lit } from './line.mjs';
 import { crowd, GOLD } from './look.mjs';
 import { pig, pigShade } from './s4a_pig.mjs';
-import { arm, camera, chalked, H, laid, shadowOn, sheet } from './s4a_parts.mjs';
-import { above, below, curtain, flap, nearRim, pit, stairs, STEP, tread } from './s4a_yard.mjs';
+import { arm, camera, chalked, H, shadowOn, sheet } from './s4a_parts.mjs';
+import { above, below, curtain, flap, nearRim, pit, slab, stairs, STEP, tread } from './s4a_yard.mjs';
 
 const memoWhen = new WeakMap();
 /** Every moment of the ride, from the words. s = helpers of any shot of part 4a */
@@ -81,13 +81,13 @@ const pack = (c, look = '#10132f', edge = '#a9c9f4') => { // the backpack shows 
 
 // ── row 4.10: who comes down, on which step they stop, when ──
 const FIRST = [ // [step, x, hat, person, second after the row begins at which they arrive]
-  [0, -1.5, 'top', 0, -9], [1, 0.9, 'top', 12, -9], [2, -0.7, 'top', 3, -9], [3, 1.5, 'top', 8, 0.75], [4, -1.5, 'felt', 4, 1.15], [5, 0.6, 'felt', 10, 1.5], [6, -0.9, 'wool', 6, 1.85], [7, 1.1, 'wool', 11, 2.2],
+  [0, -1.9, 'top', 0, -9], [1, -0.5, 'top', 12, -9], [2, -1.7, 'top', 3, -9], [3, 0.1, 'top', 8, 0.75], [4, -1.5, 'felt', 4, 1.15], [5, -0.2, 'felt', 10, 1.5], [6, -1.6, 'wool', 6, 1.85], [7, -0.4, 'wool', 11, 2.2],
 ];
 const PER_STEP = 0.2; // seconds
 const slabOut = (i, t, m) => { const arrives = FIRST[i][4]; return arrives < 0 ? 1 : s2(lin(m.a + arrives - 0.46, m.a + arrives - 0.14, t)); };
 function walker(i, t, m) {
   const [goal, x, , , arrives] = FIRST[i];
-  const q = goal - Math.max(0, (m.a + arrives - t) / PER_STEP);
+  const q = goal - Math.max(0, (m.a + arrives - t) / PER_STEP) + clamp((t - m.then - 0.2) / PER_STEP, 0, Math.min(3.4, 7 - goal)); // before the blanket falls they all go further down
   const [low, share] = [Math.floor(q), q - Math.floor(q)];
   const height = (n) => (n < 0 ? 0 : -STEP.high * (n + 1));
   return { q, x: mix(x * 0.4, x, clamp(1 - (goal - q) / 3)), y: mix(height(low), height(low + 1), s2(lin(0.45, 1, share))), z: q < -0.5 ? -2 + 2.65 * (q + 1.5) : STEP.deep * (q + 0.42), going: goal - q > 0.001 ? 1 : 0 };
@@ -128,7 +128,7 @@ function tea(ctx, cam, t, m, step) {
     const face = s2(lin(m.proof + 0.08 + 0.05 * (i % 5), m.proof + 0.5 + 0.05 * (i % 5), t));
     personF(ctx, px, py, h * k, {
       look, hair, t: t + i, arms: 'hold', raise: 0.55 + 0.4 * Math.sin(held * (1.7 + beat) + who), thing: flaskInHand(0.1), l: 0.35, r: 0.8, shade: 0.7,
-      turn: mix(0.5 * Math.sin(who), x < 1 ? 1 : -1, face), nod: mix(-0.1, 0.5, face),
+      back: 1, turn: mix(0.7 * Math.sin(who + held * beat), x < 1 ? 0.5 : -0.3, face), nod: mix(-0.1, 0.4, face), // they stand with their backs to us and look at the prize
     });
   });
 }
@@ -212,20 +212,20 @@ function seeker(ctx, cam, t, m, { toe, tip, gold }) {
 const PIG = [1.5, 0, -1.7];
 const EYES = (m) => [
   [m.a - 1.4, [-1.3, -5.75, 17.4], [0, -1.5, 4], 1250],
-  [m.a + 1.7, [-1.1, -5.35, 16.4], [0.1, -0.9, 3.6], 1290],
-  [m.million + 0.25, [0.9, -2.6, 10.4], [1.35, 1.0, -1.7], 1750],
-  [m.then - 0.2, [0.9, -2.3, 10.2], [1.35, 0.95, -1.7], 1800],
+  [m.a + 1.7, [-0.9, -5.35, 16.4], [0.1, -0.9, 3.6], 1290],
+  [m.million + 0.2, [2.3, -1.9, 9.6], [1.2, 0.95, -1.7], 1850],
+  [m.then - 0.2, [2.25, -1.7, 9.3], [1.22, 0.95, -1.7], 1900],
   [m.then + 0.28, [0.8, 0.5, 11.2], [0.7, 0.3, 0], 1560],
   [m.then + 0.95, [0.5, 6.9, 18.2], [0, -0.6, 4.2], 1500],
   [m.november + 0.85, [0.5, 6.6, 17.8], [0, -0.5, 4], 1500],
-  [m.proof + 0.5, [0.9, 3.7, 10], [1.4, 1.5, -1.7], 1640],
-  [m.down + 0.02, [0.9, 3.5, 9.6], [1.4, 1.5, -1.7], 1700],
-  [m.down + 0.75, [-1.2, -0.3, 9.6], [0.8, -2.6, 1.2], 1400],
+  [m.proof + 0.1, [0.7, 5.1, 18.4], [0.8, 0.0, 0.6], 1700],
+  [m.down + 0.02, [0.7, 4.7, 17.2], [0.9, -0.1, 0.6], 1760],
+  [m.down + 0.7, [-2.4, -0.2, 11.6], [0.4, -2.2, 2.2], 1400],
   [m.down + 1.45, [-7.2, -2.2, 3.3], [3, -2.35, 3.5], 1430],
   [m.best + 0.1, [-7.2, -2.7, 4.7], [3, -2.9, 5.0], 1430],
   [m.missing - 0.15, [-6.4, -3.5, 8.9], [3, -3.7, 9.3], 1480],
-  [m.step + 0.1, [-4.55, -4.36, 10.72], [-2.3, -4.5, 10.9], 1560],
-  [m.machine + 0.4, [-4.5, -4.42, 10.8], [-2.3, -4.6, 10.98], 1560],
+  [m.step + 0.1, [-4.6, -4.36, 10.8], [-2.3, -4.72, 11.05], 1540],
+  [m.machine + 0.4, [-4.55, -4.42, 10.88], [-2.3, -4.76, 11.12], 1540],
   [m.end + 0.7, [-4.7, -4.5, 11.0], [-2.3, -4.72, 11.12], 1560],
 ];
 export function rideAt(t, m) {
@@ -251,15 +251,19 @@ export function proof(c, { word = 1, side = -1, t = 0, settle = 1 } = {}) {
     form(c, [[-w / 2 + off, y0], [w / 2 + off, y0], [w / 2 + off, y1], [-w / 2 + off, y1]], i % 2 ? '#e4d6bc' : '#f4ead2', sh((-side * w) / 2 + off, 0, side * 0.1, 0, '#8d7a9c', 0.75), sh((side * w) / 2 + off, y1, side * 0.3, y0, '#fffaf0', 0.8));
   }
   form(c, [[-0.62, -h - 0.03], [0.62, -h - 0.03], [0.62, 0.02], [-0.62, 0.02]], '#2b2560', sh((side * w) / 2, -h, -side * 0.4, 0, '#5b56a4', 0.7)); // the band that holds it together
-  if (word > 0) type(c, 'PROOF', 0, -0.13, { size: 0.5, align: 'center', color: '#fbe9b8', a: word });
+  if (word > 0) scaled(c, 0, -0.15, 0.01, (q) => type(q, 'PROOF', 0, 0, { size: 48, align: 'center', color: '#fbe9b8', a: word }));
   scaled(c, 0.16, -h - 0.03, 1, (q) => { form(q, circlePts(0, -0.12, 0.12, 30), '#2f6fc4', orb(side * 0.05, -0.04, 0.12, '#bfe6ff', 0.8), sh(-side * 0.14, 0, 0.02, 0, '#12245e', 0.8)); form(q, circlePts(side * 0.045, -0.165, 0.026, 12), '#ffffff'); });
 }
-const prize = (ctx, cam, t, { mood = 'noon', load = 0, word = 1 } = {}) => {
+/** What falls on the pig: v 0..1 = where it is in its fall, then it gives under the weight and comes back up */
+const prize = (ctx, cam, t, { mood = 'noon', load = 0, word = 1, lands = -99 } = {}) => {
+  const after = t - lands;
+  const give = after < 0 ? 0 : 0.17 * Math.exp(-7 * after) * Math.cos(after * 17) * s2(lin(0, 0.05, after));
+  const fall = 7 * Math.max(0, 1 - ((0.42 + after) / 0.42) ** 2) * (after < 0 ? 1 : 0);
   shadowOn(ctx, cam, PIG, 2.2, mood === 'fog' ? [-0.4, 0.1] : [-1.3, 0.25], pigShade('#1b1740'), mood === 'fog' ? 0.25 : 0.55);
   cam.on(ctx, PIG, (c) => {
-    c.scale(1.5, 1.5);
+    c.scale(1.5 * (1 + 0.6 * give), 1.5 * (1 - give));
     pig(c, { mood });
-    if (load > 0) { c.translate(-0.06, -1.42); proof(c, { word, side: 1, t }); }
+    if (load > 0) { c.translate(-0.06, -1.42 - fall / 1.5); proof(c, { word, side: 1, t, settle: clamp(after * 2) }); }
   });
 };
 const veil = (ctx, a, colour = '#c3c9d3') => { // fog in three slow banks
@@ -274,11 +278,11 @@ function room(ctx, t, m, mood) {
   const cam = rideAt(t, m);
   const early = t < m.november;
   const closed = 1 - s2(lin(m.then + 0.42, m.friday + 0.16, t)) + s2(lin(m.november + 0.86, m.proof + 0.62, t)); // 1 = turned over, 0 = shut
-  const loaded = t > m.november + 0.4 ? 1 : 0; // it is put there while the blanket hides the pig
+  const loaded = t > m.proof - 0.36 ? 1 : 0; // it falls out of the fog on the word
   if (cam.eye[1] > 0) {
     above(ctx, cam, t, { mood });
     pit(ctx, cam, t, { mood });
-    prize(ctx, cam, t, { mood: mood === 'noon' ? 'noon' : 'morning', load: loaded });
+    prize(ctx, cam, t, { mood: mood === 'noon' ? 'noon' : 'morning', load: loaded, lands: m.proof + 0.06 });
     stairs(ctx, cam, t, { stone: 'day', on: (c, i) => { if (early) firstOnes(c, cam, t, m, i); else { leftThere(c, cam, i, { lights: '#1b1740', power: 0.9, tint: 0 }); tea(c, cam, t, m, i); } } });
     nearRim(ctx, cam, t, { mood });
     const [a, b] = [s2(lin(m.friday - 0.06, m.friday + 0.2, t)), s2(lin(m.november - 0.06, m.november + 0.2, t))].map((v) => Math.round(v * 8) / 8);
@@ -291,13 +295,15 @@ function room(ctx, t, m, mood) {
     up: (c) => {
       above(c, cam, t, { mood, under: true });
       if (early) firstOnes(c, cam, t, m, -1);
-      prize(c, cam, t, { mood: early ? 'against' : 'morning', load: loaded });
+      prize(c, cam, t, { mood: early ? 'against' : 'morning', load: loaded, lands: m.proof + 0.06 });
     },
   });
-  if (side > 0) curtain(ctx, cam, t, { mood: 'morning', writing: YEARS(), write: s2(lin(m.hundred, m.years + 0.1, t)), at: { z0: -0.6, z1: 8.4, y: -0.75 } });
-  const found = s2(lin(m.found - 0.06, m.found + 0.34, t));
+  if (side > 0) curtain(ctx, cam, t, { mood: 'morning', writing: YEARS(), write: s2(lin(m.hundred, m.years + 0.1, t)), at: { z0: 2.9, z1: 9.3, y: -0.2 } });
+  const dark = s2(lin(m.best - 0.3, m.step, t));
+  if (dark > 0) form(ctx, [[-90, -90], [W + 90, -90], [W + 90, 1200], [-90, 1200]], null, sh(0, 760, 0, -500, '#04051a', 0.8 * dark), sh(W + 90, 0, 500, 0, '#04051a', 0.6 * dark)); // what is under the last step is nothing
+  const found = s2(lin(m.found - 0.3, m.found + 0.3, t));
   stairs(ctx, cam, t, {
-    stone: 'dark', gold: early ? 0 : found, out: (i) => (early ? slabOut(i, t, m) : 1),
+    stone: 'dark', out: (i) => (early ? slabOut(i, t, m) : 1),
     on: (c, i) => {
       if (early) return firstOnes(c, cam, t, m, i);
       leftThere(c, cam, i);
@@ -307,8 +313,48 @@ function room(ctx, t, m, mood) {
   });
   if (side > 0.5) lastStep(ctx, cam, t, m, found);
 }
+/** The step that is not there, as a dotted chalk outline in the empty air. u = how much of it is drawn, from = left of this x it is already real */
+function missingStep(ctx, cam, u, a, from) {
+  if (u <= 0) return;
+  const i = STEP.count;
+  const [x, top, z0, z1] = [STEP.wide, -STEP.high * (i + 1), STEP.deep * i, STEP.deep * (i + 1)];
+  const low = top - STEP.thick;
+  const at = (...p) => cam.put(p).slice(0, 2);
+  const ways = [[at(-x, top, z0), at(-x, top, z1), at(x * 0.6, top, z1)], [at(-x, top, z1), at(-x, low, z1)], [at(-x, top, z0), at(-x, low, z0), at(-x, low, z1)], [at(-x, top, z0), at(x * 0.6, top, z0)]];
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(from, -90, W + 180, H + 180);
+  ctx.clip();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#efe6cf';
+  ctx.lineWidth = 5;
+  for (const [n, way] of ways.entries()) {
+    const long = way.slice(1).reduce((sum, p, j) => sum + Math.hypot(p[0] - way[j][0], p[1] - way[j][1]), 0);
+    const v = s2(lin(0.12 * n, 0.64 + 0.12 * n, u));
+    ctx.globalAlpha = 0.85 * a * Math.min(1, v * 4);
+    const dashes = [];
+    for (let done = 0; done < long * v; done += 44) dashes.push(Math.min(22, long * v - done), 22);
+    if (!dashes.length) continue;
+    ctx.setLineDash([...dashes, 0, long * 2]);
+    ctx.beginPath();
+    way.forEach((p, j) => (j ? ctx.lineTo(...p) : ctx.moveTo(...p)));
+    ctx.stroke();
+  }
+  ctx.restore();
+}
 /** The end of the stairs from the side: a shoe that looks for a step, the line that passes under it, the step */
 function lastStep(ctx, cam, t, m, found) {
+  const head = mix(-120, W + 260, s2(lin(m.machine + 0.02, m.found + 0.02, t)));
+  missingStep(ctx, cam, lin(m.missing + 0.45, m.step + 0.35, t), 0.6 + 0.4 * Math.sin(t * 3.4) ** 2, head);
+  if (head > 0) { // gold only stands where the line has been
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(-90, -90, head - 40, H + 180);
+    ctx.clip();
+    slab(ctx, cam, STEP.count, { stone: 'dark', gold: 1 });
+    ctx.restore();
+  }
   const surface = -STEP.high; // the golden step lies this much below the old one, relative to it
   const feel = s2(lin(m.missing - 0.5, m.missing + 0.2, t));
   const lands = lin(m.it - 0.1, m.it + 0.3, t);
@@ -316,6 +362,13 @@ function lastStep(ctx, cam, t, m, found) {
   const hunt = feel * (1 - s2(lin(m.found, m.it - 0.1, t)));
   const toe = [mix(mix(0.12, 0.66, feel) + hunt * 0.13 * Math.sin(t * 3.1), 0.62, set), mix(mix(0, surface + 0.2, feel) + hunt * 0.075 * Math.sin(t * 4.3 + 1), surface, set)];
   const tip = mix(feel * (0.2 + 0.24 * Math.sin(t * 3.7)), 0, set);
+  const drop = t - m.missing - 0.25; // a crumb breaks off the edge, and nothing ever answers
+  for (let i = 0; i < 5; i++) {
+    const v = drop - 0.05 * i;
+    if (v < 0 || v > 1.1) continue;
+    const [sx, sy, sk] = cam.put([-STEP.wide - 0.05, -STEP.high * 8 - STEP.thick * 0.4 * (i % 2) - 3.4 * v * v, STEP.deep * 8 + 0.04 + 0.1 * i + 0.22 * v]);
+    form(ctx, circlePts(sx, sy, sk * (0.045 - 0.006 * i), 7), mixHex('#8fa6dd', '#141a45', Math.round(clamp(v * 1.1) * 16) / 16), sh(sx - 0.05 * sk, sy - 0.05 * sk, sx, sy, '#cfe0ff', 0.6 * (1 - clamp(v))));
+  }
   const ends = [STEP.deep * 8 - 3.2, STEP.deep * 8 + 3.6].map((z) => cam.put([-STEP.wide, -STEP.high * 9 + 0.0, z]).slice(0, 2));
   if (found > 0) { // the light of the find on everything above it
     const [gx, gy, gk] = cam.put([-STEP.wide, -STEP.high * 9, STEP.deep * 8.5]);
@@ -327,7 +380,7 @@ function lastStep(ctx, cam, t, m, found) {
   if (run > 0 && gone < 1) {
     const y = ends[0][1];
     const [from, to] = [mix(-120, W + 260, s2(run) - 0.3), mix(-120, W + 260, s2(run))];
-    lit(ctx, [from, y], [to, y], { reach: 200, strength: 0.75 * (1 - gone) });
+    lit(ctx, [from, y], [to, y], { reach: 110, strength: 0.6 * (1 - gone) });
     line(ctx, [[from, y], [to, y]], { t, w: 5, a: 1 - gone });
   }
 }
@@ -355,4 +408,3 @@ export function ride(ctx, t, s) {
   veil(ctx, s2(lin(m.then - 0.05, m.then + 0.6, t)) * (1 - s2(lin(m.november + 0.8, m.proof + 0.3, t))));
 }
 export const rideFast = (s) => { const m = when(s); return [[m.even, m.million + 0.3], [m.then - 0.25, m.friday + 0.2], [m.november + 0.86, m.proof + 0.6], [m.down, m.down + 1.5]]; };
-export { flatLook, xo, laid, rgba, shading, bk };
