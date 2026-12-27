@@ -5,7 +5,7 @@ import { smooth, timesOf } from './passage.mjs';
 import { hoop } from './ring.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
 import { asleepCamera, asleepPlan, insideYourRoom, OUTSIDE, PANE } from './s6_asleep.mjs';
-import { awake, WALL_ENDS } from './s6_awake.mjs';
+import { awake, letsGo, WALL_ENDS } from './s6_awake.mjs';
 import { busOnTheRoad, youAtTheBus } from './s6_bus.mjs';
 import { cab, fieldHorizon, fieldLamps, grassLamp, strutNow } from './s6_cab.mjs';
 import { callHorizon, callLens, callPicture, callRings, callSheet, onCallRing } from './s6_call.mjs';
@@ -157,7 +157,7 @@ export function keyIsSwitch(ctx, u, before, after, t, s) {
   ctx.clip();
   awake(ctx, t, next, { on: s2(lin(0.84, 0.97, u)), touch: false, away });
   ctx.restore();
-  finger(ctx, t, everybodyPlan(s), smooth(next.a + 0.48, next.a + 1.06, t), { lifted: s2(lin(0.03, 0.2, u)) * (1 - s2(lin(0.72, 0.85, u))), ahead: 70 * Math.sin(Math.PI * gone) });
+  finger(ctx, t, everybodyPlan(s), letsGo(t, next.a), { lifted: s2(lin(0.03, 0.2, u)) * (1 - s2(lin(0.72, 0.85, u))), ahead: 70 * Math.sin(Math.PI * gone) });
 }
 
 /** S.16 → S.17 · Out through your window. The room moves past us at its frame, the night behind it goes on */

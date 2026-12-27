@@ -108,6 +108,8 @@ const drawing = () => art('her drawing on your wall', 360, 250, (c) => {
 export function awakePlan(s) {
   return { start: s.r('S.16'), bed: s.w('go to bed'), end: s.r('S.17') };
 }
+/** 0..1 = how far your finger has gone away again from the switch, once the light is on. The way in from the microphone goes on with it */
+export const letsGo = (t, start) => smooth(start + 0.48, start + 1.06, t);
 /** The end of the wall, on the left of this room: we pass it when we come in from outside. In the measures of the picture */
 export const WALL_ENDS = { from: -236, to: -64 };
 function endOfWall(c, on) {
@@ -157,5 +159,5 @@ export function awake(ctx, t, s, { on = 1, touch = true, view = true, away = 0 }
   });
   at(1, () => round(() => nightOver(ctx, on)));
   if (away > 0) at(1, () => endOfWall(ctx, on));
-  if (touch) finger(ctx, t, { press: p.start - 0.28 }, smooth(p.start + 0.42, p.start + 1.02, t));
+  if (touch) finger(ctx, t, { press: p.start - 0.28 }, letsGo(t, p.start));
 }
