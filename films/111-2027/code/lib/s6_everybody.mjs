@@ -300,28 +300,34 @@ export function finger(c, t, p, leaves = 0, { lifted = 0, ahead = 0 } = {}) {
 }
 
 // ── the one as large as the sky ──
-const FAR = { rise: 0.24, deep: 300, y: 492, span: 1 };
-const ARCH = { top: 236, r: 2500, size: 150 }; // the word over its wings
-/** It is so far away that we see it through a long lens. Its middle lies at y on the screen */
-function farGiant(c, t, p, y, a) {
-  if (a <= 0 || y < -560) return;
-  const see = eye({ at: [0, 0, 0], pitch: FAR.rise, f: 6000, cx: W / 2 + 6 * Math.sin(0.4 * t), cy: y, near: 1 });
-  const where = place({ at: [0, Math.sin(FAR.rise) * FAR.deep, Math.cos(FAR.rise) * FAR.deep], heading: -Math.PI / 2, climb: 0.03, bank: 0.012 * Math.sin(0.7 * t) });
-  c.save();
-  c.globalAlpha *= a;
-  halo(c, W / 2, y + 40, 1200, '#5a56c8', 0.7, { flat: 0.4, grain: 0.5 });
-  layDown(c, page(c, 'the one as large as the sky', (q) => {
-    giant(q, see, where, { t, lit: () => 0.25, turn: 3 * t });
-    q.globalCompositeOperation = 'source-atop'; // the haze of the night lies over its belly and its tail
-    form(q, (b) => b.rect(0, y - 40, W, 460), null, sh(0, y + 90, 0, y - 20, '#3a378e', 0.72, 1.6), sh(0, y + 250, 0, y + 60, '#2b2a7c', 0.95, 1.4));
-    q.globalCompositeOperation = 'source-over';
-  }));
-  // seventeen letters in an arch over its wings, the middle one above its forehead
+/** It comes straight towards us, a little above us: how far away it is at first and at last (one unit of it is 4.4 metres), the lens, and the height of its middle on the screen while we look up */
+const FAR = { rise: 0.044, from: 146, to: 98, f: 2840, y: 552, tail: -36 };
+const ARCH = { top: 220, r: 2500, size: 150 }; // the word over its fin
+/** Its wings do not fit into the picture. Its middle lies at y on the screen, up 0..1 = how far we look up to it already */
+function farGiant(c, t, p, y, up) {
+  if (up <= 0 || y < -420) return;
+  const deep = mix(FAR.from, FAR.to, glide(t, [[p.after - 0.3, 0], [p.are + 0.5, 1]]));
+  const see = eye({ at: [0, 0, 0], pitch: FAR.rise, f: FAR.f, cx: W / 2 + 6 * Math.sin(0.4 * t), cy: y, near: 1 });
+  const where = place({ at: [0, Math.sin(FAR.rise) * deep, Math.cos(FAR.rise) * deep], heading: -Math.PI / 2, climb: 0.004, bank: 0.012 * Math.sin(0.7 * t) });
+  const to = (point) => see(where.put(point));
+  const front = Object.assign((point) => { const [x, py, k, away] = see(point); return [x, py, k, where.local(point)[0] < FAR.tail ? -1 : away]; }, see); // its tail lies behind its body, giant() would draw it on top
+  halo(c, W / 2, y + 30, 1300, '#5a56c8', 0.75 * s2(lin(0.05, 0.5, up)), { flat: 0.42, grain: 0.5 });
+  // its fin stands upright behind it, from the front it is as slim as a blade
+  const fin = [[-33, 4, -1.15], [-45, 15.2, -0.5], [-45, 15.2, 0.5], [-33, 4, 1.15]].map(to);
+  form(c, fin, '#e2a63c', sh(fin[3][0] + 4, 0, mix(fin[3][0], fin[0][0], 0.8), 0, '#8c4a2c', 0.9), sh(0, fin[1][1] - 6, 0, mix(fin[1][1], fin[0][1], 0.5), '#fff0bc', 0.8));
+  giant(c, front, where, { t, lit: () => 0.25, turn: 3 * t });
+  // the two great lights at the roots of its wings
+  for (const side of [-1, 1]) {
+    const [x, ly, k] = to([7, 2.4, 6.6 * side]);
+    halo(c, x, ly, 13 * k, '#ffc070', 0.5, { grain: 0.4 });
+    halo(c, x, ly, 3.2 * k, '#fff0c4', 1, { grain: 0.2 });
+    form(c, circlePts(x, ly, 0.62 * k, 30), '#fffbe8');
+  }
+  // seventeen letters in an arch over it, the middle one above its fin
   const top = ARCH.top + y - FAR.y;
   typeOn(c, (x, v) => { const angle = x / ARCH.r; return [W / 2 + (ARCH.r + v) * Math.sin(angle), top + ARCH.r - (ARCH.r + v) * Math.cos(angle)]; }, WORD, {
-    size: ARCH.size, sp: 0.012, weight: 700, color: '#fff1c8', rise: 0.3, there: (i) => s2(lin(p.word - 0.1 + 0.026 * i, p.word + 0.12 + 0.026 * i, t)), // complete half a second before the microphone comes
+    size: ARCH.size, sp: 0.012, weight: 700, color: '#fff1c8', rise: 0.3, there: (i) => s2(lin(p.word - 0.14 + 0.02 * i, p.word + 0.06 + 0.02 * i, t)), // whole for almost a second before the microphone comes
   });
-  c.restore();
 }
 
 // ── those in front, with their lamps from home ──
@@ -432,7 +438,7 @@ export function everybody(ctx, t, s, { way = 1, touch = true, pan = 0 } = {}) {
   ctx.save();
   ctx.translate(0.3 * pan, 0);
   sky(ctx, see.horizon, 1);
-  farGiant(ctx, t, p, FAR.y + 1.7 * (see.horizon - 802), s2(lin(0.12, 0.5, see.up)));
+  farGiant(ctx, t, p, FAR.y + 1.7 * (see.horizon - 802), see.up);
   land(ctx, see, 1);
   const road = s2(lin(0.1, 0.5, way));
   if (way < 1) {
