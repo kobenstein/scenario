@@ -148,7 +148,12 @@ const [YB, YL, YD] = WHO.you.look.coat;
 const LEFT = { // what of you stays in the compartments
   boots: (c) => { for (const x of [-0.16, 0.13]) form(c, (q) => blob(q, [[x - 0.1, -0.3, 1], [x + 0.06, -0.3, 1], [x + 0.07, -0.04], [x + 0.2, 0.06], [x + 0.2, 0.17, 1], [x - 0.1, 0.17, 1]]), YB, sh(x + 0.22, -0.2, x - 0.04, 0, YL, 0.9), sh(x - 0.12, 0.2, x + 0.05, 0, YD, 0.8)); },
   hood: (c) => { form(c, (q) => blob(q, [[-0.3, 0.2, 1], [-0.33, -0.12], [-0.08, -0.4], [0.2, -0.3], [0.3, -0.02], [0.34, 0.2, 1]]), YB, sh(0.36, -0.2, -0.06, 0, YL, 0.9), sh(-0.36, 0.2, 0, 0, YD, 0.8)); form(c, (q) => blob(q, [[-0.02, 0.18], [-0.05, -0.1], [0.11, -0.22], [0.24, -0.06], [0.25, 0.18]]), '#3a2412'); },
-  coat: (c) => { form(c, (q) => blob(q, [[-0.42, 0.16, 1], [-0.38, -0.06], [-0.2, -0.2], [0.1, -0.26], [0.36, -0.12], [0.44, 0.16, 1]]), YB, sh(0.44, -0.3, -0.1, 0.1, YL, 0.9), sh(-0.4, 0.2, 0, 0, YD, 0.8)); form(c, (q) => blob(q, [[-0.4, 0.17, 1], [-0.24, 0.02], [0.06, 0.04], [0.02, 0.17, 1]]), YB, sh(0.05, -0.1, -0.2, 0.1, YL, 0.8)); form(c, (q) => blob(q, [[-0.06, -0.24], [-0.02, 0.06], [-0.06, 0.17, 1], [-0.02, 0.17, 1], [0.03, 0.04], [-0.02, -0.25]]), YD); },
+  coat: (c) => { // it hangs from the upper corner by its loop, both sleeves down
+    for (const side of [-1, 1]) form(c, (q) => blob(q, [[side * 0.1, -0.44], [side * 0.27, -0.36], [side * 0.37, 0.0], [side * 0.36, 0.3], [side * 0.25, 0.32], [side * 0.2, 0.0]]), YB, sh(0.4 * side + 0.06, -0.3, 0.2 * side - 0.05, 0, side > 0 ? YL : YD, 0.8));
+    form(c, (q) => blob(q, [[-0.1, -0.48], [0.1, -0.48], [0.24, -0.36], [0.24, 0.1], [0.32, 0.58, 1], [0, 0.62], [-0.32, 0.58, 1], [-0.24, 0.1], [-0.24, -0.36]]), YB, sh(0.34, -0.3, -0.05, 0, YL, 0.9), sh(-0.34, 0.5, 0, 0, YD, 0.8));
+    form(c, (q) => blob(q, [[-0.012, -0.4], [0.018, 0.1], [0.012, 0.61, 1], [-0.016, 0.61, 1], [-0.01, 0.1], [-0.03, -0.4]]), YD);
+    form(c, (q) => q.ellipse(0, -0.45, 0.1, 0.045, 0, 0, 7), '#5a3a14');
+  },
 };
 /** The golden roll in the compartment in front of us. It is the lamp of the whole wall. gone 0..1 = it falls to chalk dust */
 function goldRoll(c, t, dust = 0) {
@@ -202,7 +207,7 @@ export function lozenges(ctx, t, s, { dust = 0 } = {}) {
   const passes = s2(lin(m.not - 0.1, m.not + 0.25, t)) * (1 - back); // the hand goes through the gold
   const wipe = Math.sin(clamp((t - m.not - 0.1) / 1.3) * Math.PI * 3) * passes;
   const look = state === 3 ? SHADOW.look : state === 0 ? WHO.you.look : { ...BARE.look, shoe: '#c98f6e' };
-  const alpha = state === 3 ? mix(0.96, 0.72, s2(lin(T0[3], m.not + 0.4, t))) : 1;
+  const alpha = state === 3 ? mix(0.98, 0.88, s2(lin(T0[3], m.not + 0.4, t))) : 1;
   const [gx, gy] = cam.put([GOLDEN[0], GOLDEN[1] - 0.2, 0.1]);
   const to = ([sx, sy]) => [(sx - px) / (h / 1000), (sy - py) / (h / 1000)];
   const target = passes > 0 ? to([mix(px + 200, gx + 50 * wipe, passes), mix(py - 0.6 * h, gy + 30 * wipe, passes)]) : null;

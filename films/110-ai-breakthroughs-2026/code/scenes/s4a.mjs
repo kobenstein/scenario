@@ -3,8 +3,11 @@ import { books, crumbles, intoWall, lozenges } from '../lib/s4a_books.mjs';
 import { cellar, throughFire } from '../lib/s4a_cellar.mjs';
 import { yardFromAbove } from '../lib/s4a_chalk.mjs';
 import { marbles, opens } from '../lib/s4a_marbles.mjs';
+import { prizeRide, springs } from '../lib/s4a_prize.mjs';
+import { drawers, edgeAgain, golden, LEVEL, quiet, quote } from '../lib/s4a_quote.mjs';
 import { ride, rideFast } from '../lib/s4a_stairs.mjs';
 import { round, sunAt, terrace } from '../lib/s4a_terrace.mjs';
+import { calls } from '../lib/s4a_why.mjs';
 import { intoBooks, rollTarget, unroll } from '../lib/s4a_unroll.mjs';
 
 export default (T) => [
@@ -16,4 +19,8 @@ export default (T) => [
   { id: '4.07', draw: yardFromAbove, fast: (s) => [[s.w('prime') - 1.7, s.w('prime') + 0.6], [s.w('seven') - 0.5, s.w('eleven') + 0.4]] },
   { id: '4.08', draw: marbles, fast: (s) => [[s.a - 0.5, s.a + 0.6], [s.r('4.09') + 0.25, s.r('4.09') + 0.8]], out: opens }, // with 4.09
   { id: '4.10', draw: ride, fast: rideFast }, // one ride, runs through 4.11, 4.12 and 4.13
+  { id: '4.18', draw: prizeRide, fast: (s) => [[s.r('4.19') - 0.4, s.r('4.19') + 0.8]], out: springs(quiet, LEVEL, golden) }, // with 4.19 and 4.20
+  { id: '4.21', draw: quote, out: edgeAgain },
+  { id: '4.22', draw: drawers },
+  { id: '4.23', draw: calls, out: (next) => next.wayIn }, // with 4.24
 ];
