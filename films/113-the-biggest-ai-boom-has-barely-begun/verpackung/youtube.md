@@ -88,3 +88,12 @@ ai boom, ai bubble, ai business ideas, ai for small business, ai jobs, ai opport
 - §15.3, 24 Stunden: nichts zu tun, weil der Film über 2.000 Aufrufen liegt. Die Treffer-Grenze für 48 Stunden (10.000) ist laut Studio schon nach einem Tag erreicht
 - §8.10: Die Klickrate liegt unter 6 %. Trotzdem bleibt alles, wie es ist. Jede Änderung an Titel oder Thumbnail würde den laufenden Test beenden, die drei Bilder liegen eng beieinander, und YouTube zeigt den Film schon deutlich öfter als üblich
 - Offen: Ergebnis des Thumbnail-Tests um den 8.1.2027. Die Anteile hier eintragen, bevor im Studio etwas geändert wird
+
+## LinkedIn-Fassung (27.12.2026)
+
+Jakob postet den Film selbst auf LinkedIn und wollte ihn dafür kürzer: „einfach bei 14 minuten ausblenden“, ohne Hinweis auf YouTube im Film.
+
+- Datei `f113-linkedin-14min.mp4`, 14:00 Minuten, 867 MB, 1080p. Liegt in Drive und auf dem MacBook, nicht im Repo.
+- Geschnitten aus dem Master vom 25.12., blendet bei 13:59 aus, nach „The older one is almost twice as likely to build such a company.“ Sonst ist nichts geändert.
+- Der Abo-Block mit der Warteliste „in the pinned comment“ (10:37 bis 10:57) ist drin geblieben.
+- Weg: am MacBook mit ffmpeg aus dem Master in Drive, das Rechnen dauert dort unter einer Minute.
