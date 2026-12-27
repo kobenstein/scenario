@@ -14,7 +14,8 @@ Text, Stimme, Clips, Musik und Untertitel von „AI Insiders: 2027 Will Feel Lik
 | Aufnahmen prüfen | `check_takes.py`, `hear_takes.py` | Wortlaut, Tempo, abgeschnittene Enden, Flüstern |
 | Clip-Ton schneiden | `clips_wav.py <work>/clipwav <clips>` | nach den Schnitten in `clips_cfg.json` |
 | Alles auf eine Zeitachse legen | `timeline.py <work>` | `timing.json`, `clips.json`, `vo_only.wav`, `vo_master.wav` |
-| Geräusche | `sfx/render.py` | `<work>/effects.wav` |
+| Geräusche | `sfx/all.py <work>` (alle Teile) oder `sfx/all.py <work> s4 s6` (nur diese), je Teil eine Liste `sfx/<teil>.json` | `<work>/effects/<teil>.wav`, zusammen `<work>/effects.wav` |
+| Geräusche prüfen | `sfx/moments.py <work> s4 s6` | Momente aus `docs/geraeusche-<teil>.md`, zu denen kein Klang da ist |
 | Mischen | `mix.py <work>` | `mix.wav`, `mix.m4a` mit −14 LUFS |
 | Untertitel | `subs.py <out>` | `subtitles.ass` (eingebrannt), `subtitles.srt` |
 
