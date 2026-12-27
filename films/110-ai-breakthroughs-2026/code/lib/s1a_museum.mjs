@@ -11,7 +11,7 @@ export const REST = { x: 740, y: 792, wide: 1010, up: 24, turn: -0.05 }; // how 
 export const ABOVE = { x: 960, y: 480, wide: 1200, up: 90, turn: 0 }; // and how it lies from straight above
 const HORIZON = 430;
 const hall = () => art('1a hall', W + 120, H + 120, (c) => {
-  c.drawImage(memo('1a hall wall', () => plate(W + 120, H + 120, (x, y) => clamp(0.86 - Math.hypot((x - 380) * 0.55, y - 330) / 1150 + 0.02 * Math.sin(x * 0.03)), [[0, '#59414a'], [0.35, '#a27a66'], [0.7, '#e0b98c'], [1, '#fdebc2']], { grain: 0.26, seed: 25 })), 0, 0);
+  c.drawImage(memo('1a hall wall', () => plate(W + 120, H + 120, (x, y) => clamp(0.86 - Math.hypot((x - 380) * 0.55, y - 330) / 1150 + 0.02 * Math.sin(x * 0.03)), [[0, '#3f2c3a'], [0.35, '#7d594f'], [0.72, '#c29a72'], [1, '#f6deae']], { grain: 0.26, seed: 25 })), 0, 0);
   c.translate(60, 60);
   // blocks of the wall
   for (let r = 0; r < 5; r++) for (let i = -1; i < 9; i++) form(c, box(i * 260 + (r % 2) * 130, r * 112 - 20, 256, 108), null, sh(i * 260 + (r % 2) * 130, r * 112 - 40, i * 260 + 80 + (r % 2) * 130, r * 112 + 60, '#fff0cc', 0.14));
@@ -23,7 +23,7 @@ const hall = () => art('1a hall', W + 120, H + 120, (c) => {
   // door into the next hall
   form(c, (q) => { q.moveTo(1690, 470); q.lineTo(1690, 190); q.arc(1782, 190, 92, Math.PI, 0); q.lineTo(1874, 470); q.closePath(); }, '#6a4a50', sh(1660, 200, 1840, 400, '#d9a078', 0.6));
   // floor of stone slabs
-  form(c, box(-60, HORIZON + 40, W + 120, 800), '#a37d6c', sh(200, 430, 900, 820, '#f6d7a6', 0.7), sh(W, H + 100, 1000, 640, '#4d353f', 0.8));
+  form(c, box(-60, HORIZON + 40, W + 120, 800), '#7e5c54', sh(200, 430, 820, 780, '#eec994', 0.7), sh(W, H + 100, 900, 600, '#3a2733', 0.85));
   for (let i = -14; i < 18; i++) form(c, [[960 + i * 86, HORIZON + 40], [962 + i * 86, HORIZON + 40], [964 + i * 330, H + 60], [956 + i * 330, H + 60]], 'rgba(76,48,52,0.4)');
   for (const y of [486, 512, 552, 612, 706, 860]) form(c, box(-60, y, W + 120, 2 + (y - 470) * 0.012), 'rgba(76,48,52,0.4)');
 }, 1);
@@ -44,7 +44,8 @@ const giant = () => art('1a giant', 760, 640, (c) => {
 const VISITORS = [[1000, 716, 300, 2], [1096, 744, 330, 11], [1212, 730, 312, 7], [1322, 764, 350, 18], [1446, 742, 322, 4], [1560, 770, 352, 13], [1672, 744, 318, 9], [900, 738, 326, 15]];
 const rope = () => soft('1a near rope', 900, 420, (c) => {
   form(c, limb([[760, 30], [760, 440]], [22, 24], 8), '#8a5d3c', sh(690, 0, 780, 0, '#ffdf9f', 0.8));
-  form(c, limb([[740, 60], [520, 210], [200, 250], [-40, 170]], [24, 25, 25, 24], 60), '#6a2f4a', sh(300, 120, 300, 270, '#e7a3a8', 0.6));
+  form(c, limb([[740, 60], [520, 210], [230, 240], [90, 150]], [24, 25, 25, 24], 60), '#6a2f4a', sh(300, 120, 300, 270, '#e7a3a8', 0.6));
+  form(c, limb([[80, 110], [80, 460]], [22, 24], 8), '#8a5d3c', sh(10, 0, 100, 0, '#ffdf9f', 0.8));
 }, 8);
 const plinth = (ctx, lift = 0) => {
   const y = 1010 + lift;
@@ -64,7 +65,7 @@ function tag(ctx, t, put, a = 1) {
   form(ctx, [[0, 0], [34, -44], [286, -62], [298, 62], [30, 52]], '#f6ead0', sh(-20, -60, 200, 40, '#ffffff', 0.6), sh(330, 90, 200, 0, '#c9a98a', 0.6));
   form(ctx, (c) => c.ellipse(32, 2, 10, 10, 0, 0, 6.29), '#6b2f42');
   ctx.transform(1, -0.07, 0.03, 1, 0, 0);
-  type(ctx, '26', 170, 48, { size: 132, align: 'center', color: '#3b2333' });
+  type(ctx, '26', 172, 47, { size: 116,align: 'center', color: '#3b2333' });
   ctx.restore();
 }
 export function museum(ctx, t, when, { item = true, lift = 0 } = {}) {
@@ -74,7 +75,7 @@ export function museum(ctx, t, when, { item = true, lift = 0 } = {}) {
   ctx.save();
   ctx.translate(-drift * 0.4, 0);
   ctx.drawImage(hall(), -60, -60);
-  ctx.drawImage(giant(), 940, 76, 720, 606);
+  ctx.drawImage(giant(), 868, -52, 872, 734); // reaches past the upper edge
   // the light of the window as a lane through the room
   shaft(ctx, [[150, -80], [430, -80], [1540, 1150], [420, 1180]], [260, 60], [960, 980], '#ffe2a6', 0.5);
   VISITORS.toSorted((a, b) => a[1] - b[1]).forEach(([x, y, h, who], i) => {

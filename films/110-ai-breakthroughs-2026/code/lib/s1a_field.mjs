@@ -26,7 +26,7 @@ export function manyLines(ctx, t, when, { stones = 0, without = false } = {}) {
   halo(ctx, 700, S.yh, 760, '#ffdca0', 0.55, { flat: 0.45 });
   const lines = linesAt(t, when);
   field(ctx, S, t, {
-    mood: 'dawn', lamp: 700, shade: 0.55, reach: 60,
+    mood: 'dawn', lamp: 700, shade: 1, reach: 60,
     lines: lines.filter((_, i) => i < 8 || i % 2 === 0).map(({ z, i }) => ({ z, w: 4, on: 0.8, alive: i % 3 ? 0.4 : 1 })),
     each: (column, row) => {
       const text = wordAt(column, row);

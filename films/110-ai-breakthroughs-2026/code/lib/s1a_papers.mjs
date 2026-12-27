@@ -33,7 +33,7 @@ export function printedLung(c, colour = INK) {
 export const PAGE = { w: 560, h: 700, lung: [150, -232] };
 export const frontPage = () => art('1a front page', PAGE.w + 20, PAGE.h + 20, (c) => {
   c.translate(PAGE.w / 2 + 10, PAGE.h + 10);
-  form(c, box(-280, -700, 560, 700), '#ece7d8', sh(320, -300, -200, -420, '#ffffff', 0.6), sh(-320, 0, 60, -300, '#9aa79e', 0.55));
+  form(c, box(-280, -700, 560, 700), '#cfccbd', sh(320, -300, -160, -420, '#fffbe9', 0.7), sh(-320, 40, 120, -340, '#6f8480', 0.75));
   form(c, box(-3, -700, 6, 700), 'rgba(80,96,92,0.35)');
   const random = prng(28);
   const lines = (x, y, w, count, gap = 13) => { for (let i = 0; i < count; i++) form(c, box(x, y + i * gap, w * (i === count - 1 ? 0.6 : mix(0.88, 1, random())), 4), 'rgba(44,51,52,0.5)'); };
@@ -51,7 +51,7 @@ export const frontPage = () => art('1a front page', PAGE.w + 20, PAGE.h + 20, (c
 const SEATS = [[250, 985, 690, 3], [735, 868, 520, 8], [1106, 782, 410, 12], [1398, 716, 330, 5], [1634, 664, 272, 10]];
 const doctor = (who) => memo(`1a doctor ${who}`, () => { const { look, hair } = crowd(who); return { look: { ...dress(['#c9d2cc', '#ffffff', '#6d807c'], 'light', { hair: look.hair, jaw: look.jaw }), skin: look.skin }, hair }; });
 const room = () => art('1a breakfast room', W + 120, H + 120, (c) => {
-  c.drawImage(plate(W + 120, H + 120, (x, y) => clamp(0.98 - Math.hypot((x - 1720) * 0.62, y - 330) / 1120), [[0, '#1f3a38'], [0.35, '#46685e'], [0.7, '#93b19a'], [1, '#e6efcb']], { grain: 0.28, seed: 17 }), 0, 0);
+  c.drawImage(plate(W + 120, H + 120, (x, y) => clamp(0.98 - Math.hypot((x - 1720) * 0.62, y - 330) / 1120), [[0, '#17302f'], [0.4, '#365850'], [0.76, '#7c9d88'], [1, '#dfe8c2']], { grain: 0.28, seed: 17 }), 0, 0);
   c.translate(60, 60);
   // the wall runs away from us to the right: rail, tiles
   const slant = (x, y0, y1) => mix(y0, y1, x / W);
