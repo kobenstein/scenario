@@ -5,7 +5,7 @@
 import {
   art, bk, c3i, canvas, castShadow, circlePts, clamp, flatLook, form, freeze, H, halo, kf, lin, memo, mix, mixHex, morph, orb, osc, personF, plate, prng, rgba, ring, rrPts, s2, sh, soft, stage, trace, type, W,
 } from '../../../../bausatz/index.mjs';
-import { field, folderAt, heaven, nightfall, TOP } from './files.mjs';
+import { field, folderAt, GRID, heaven, nightfall, TOP } from './files.mjs';
 import { cornersOf, dressed, eye, F, FILM, filmBack, filmFront, INSIDE, OUT, over, person, reached, ride, TILT, turned, VIEW, YOU } from './hook_archive.mjs';
 import { mist } from './hook_mist.mjs';
 import { line } from './line.mjs';
@@ -16,6 +16,47 @@ import { FILM_LIGHT, ovalPts, RATIO, scan, SHEET } from './scan.mjs';
 const MOONLIGHT = '#8fa2ea';
 /** Where the oval hovers when the night has come, on the screen of VIEW.folder */
 const HOVER = { x: 799, y: 296, w: 560 };
+
+// ── the archive at night: long before we notice them, the rows are out there ──
+const FAR_ROW = 19; // from here on they stand in the dark from the first moment, the nearer ones come up later
+const FAR_Z = FAR_ROW * GRID.away;
+const DIM = 0.5; // how dark the field gets towards us as long as there is only one folder
+/** Night over the far rows, only on them. gone 0..1 = it draws back from us to the horizon */
+function veil(c, S, gone) {
+  const [near, far] = [S.Y(0, FAR_Z) + 10, S.yh - 190];
+  const front = mix(near + 120, far, gone);
+  c.globalCompositeOperation = 'source-atop';
+  sh(0, front - 120, 0, front, '#070c34', 0.62)(c);
+  c.globalCompositeOperation = 'source-over';
+}
+const farRows = (c, S, t) => field(c, S, t, { from: FAR_ROW, shade: 0, bare: true });
+const farStill = () => art('archive far rows', W, H, (c) => {
+  farRows(c, eye(VIEW.folder), 0);
+  veil(c, eye(VIEW.folder), 0);
+});
+/** The light of the horizon on the bare floor, strongest below it, and a pale spot where you stand */
+const moonFloor = () => art('archive moon on the floor', W, H, (c) => {
+  const top = VIEW.folder.yh + 60;
+  c.drawImage(plate(W, H - top, (x, y) => {
+    const lane = 0.95 *Math.exp(-(((x - 1190) / mix(560, 1000, y / (H - top))) ** 2)) * (1 - y / (H - top)) ** 0.9;
+    const spot = 0.34 * Math.exp(-(((x - 1267) / 430) ** 2) - (((y + top - 822) / 120) ** 2));
+    return Math.min(1, lane + spot) * s2(lin(0, 90, y));
+  }, [[0, '#2a3a92', 0], [0.5, '#3d50ae', 0.42], [1, '#7f92e2', 0.7]], { grain: 0.34, seed: 7 }), 0, top);
+});
+/** Everything behind you before the field comes up. gone 0..1 the night over the rows draws back · bare 0..1 how much of the floor is still empty */
+function outThere(c, S, t, { gone = 0, bare = 1 } = {}) {
+  const dy = S.yh - VIEW.folder.yh;
+  over(c, bare, (q) => q.drawImage(moonFloor(), 0, dy));
+  if (bare === 1 && gone === 0) {
+    c.drawImage(farStill(), 0, dy);
+    return;
+  }
+  const [layer, q] = memo('archive far layer', () => canvas(W, H));
+  q.reset();
+  farRows(q, S, t);
+  veil(q, S, gone);
+  c.drawImage(layer, 0, 0);
+}
 
 // ── H.04 ⇒ H.05 · the O stands up ──
 /** The ground as a picture, laid out in front of a camera that lifts its eyes. foot = spot of the picture that stays at the screen point `to`, pitch π/2 = straight down, zoom = px on screen per px there */
@@ -54,8 +95,9 @@ export function standUp(ctx, u, t, { walk, when }) {
   const move = s2(lin(0.05, 0.84, u));
   heaven(ctx, S.yh);
   field(ctx, S, t, {
-    reach: -1, from: 0, shade: s2(lin(0.1, 0.95, u)),
+    reach: -1, from: 0, shade: DIM * s2(lin(0.1, 0.95, u)),
     things: [
+      { z: 901, draw: (c, eyeNow) => outThere(c, eyeNow, t) },
       { z: 900, draw: (c) => evening(c, u, t, lens, walk, move) },
       { z: YOU.z, draw: (c) => fromAboveToFront(c, u, t, lens, walk, when) },
       { z: 0.05, draw: (c) => becomesOval(c, u, t, move, when) },
@@ -222,6 +264,14 @@ function longShadow(ctx, S, t, when, a) {
   castShadow(ctx, S, YOU.x, YOU.z, { tip: [x + 400, y - 165], light: [-1.2, 1.4, -0.6], a: 0.9 * a, fig: (c) => personF(c, 0, 0, 1000, { ...watching(t, when), look: flatLook('#030517') }) });
 }
 
+/** When the lamp is shut away, the pale sky behind you throws a short one towards us: you still stand on something */
+function moonShadow(ctx, S, t, when, a) {
+  if (a <= 0) return;
+  const [x, y] = S.pt(YOU.x, 0, YOU.z);
+  halo(ctx, x + 4, y, 110, '#02040f', 0.7 * a, { flat: 0.16, grain: 0 });
+  castShadow(ctx, S, YOU.x, YOU.z, { tip: [x + 150, y + 235], light: [0.9, 1.4, 3], a: 0.8 * a, col: '#030517', fig: (c) => personF(c, 0, 0, 1000, { ...watching(t, when), look: flatLook('#030517') }) });
+}
+
 /** Metres in front of row 0 where the line runs. It comes from the horizon, at a pace that looks even, and stops dead over the folder */
 const lineAt = (t, { leave, stop }) => 65 * (3 / 65) ** (1 - (1 - lin(leave, stop, t)) ** 1.25) - 3;
 
@@ -254,22 +304,27 @@ export function archive(ctx, t, when) {
   const own = { side: 0, open: swing, flip: 0.5 * (1 - bk(lin(called - 0.1, called + 0.16, t), 2.2)), inside: t > away - 0.3 ? oval : null };
   const grown = (column, row) => {
     if (column === 0 && row === 0) return up;
+    if (row >= FAR_ROW) return 1;
     const wait = 0.95 * (Math.hypot(column * 1.7, row * 0.42) / 70) ** 0.6;
     return bk(lin(grow + wait, grow + wait + 0.4, t), 1.6);
   };
   const z = lineAt(t, when);
   const near = Math.exp(-((Math.max(0, z - YOU.z) / 0.9) ** 2)) * lin(leave, leave + 0.2, t); // past you it shines on your front
   const shine = lamp * (1 - 0.6 * sink) * (1 + hum(t) * s2(lin(when.on + 0.45, when.on + 0.95, t)));
+  const gone = lin(grow + 0.25, grow + 1, t);
+  const afterDark = lin(shut, shut + 0.1, t) * (1 - s2(lin(grow, grow + 0.5, t)));
   heaven(ctx, S.yh);
   field(ctx, S, t, {
-    from: 0, reach: t < grow ? 0 : 74, rise: t < grow + 1.6 ? grown : null,
+    from: 0, reach: t < grow ? 0 : gone < 1 ? FAR_Z - 0.1 : 74, rise: t < grow + 1.6 ? grown : null, shade: mix(DIM, 1, s2(lin(grow, grow + 1, t))),
     each: (column, row) => (column === 0 && row === 0 ? own : null),
     lines: t > leave ? [{ z, on: s2(lin(leave, leave + 0.25, t)) }] : [],
     things: [
-      { z: 9, draw: (c, eyeNow) => mist(c, W / 2, eyeNow.yh + 20, t - 28, { k: 1.25, a: s2(lin(when.on + 0.42, when.on + 0.8, t)) * (1 - s2(lin(shut, grow + 0.3, t))), layers: [[0, 0.7, 34], [70, 0.6, -27]] }) },
+      ...(gone < 1 ? [{ z: FAR_Z, draw: (c, eyeNow) => outThere(c, eyeNow, t, { gone, bare: 1 - s2(lin(grow, grow + 0.7, t)) }) }] : []),
+      { z: FAR_Z - 0.05, draw: (c, eyeNow) => mist(c, W / 2, eyeNow.yh + 20, t - 28, { k: 1.25, a: s2(lin(when.on + 0.42, when.on + 0.8, t)) * (1 - s2(lin(shut, grow + 0.3, t))), layers: [[0, 0.7, 34], [70, 0.6, -27]] }) },
       { z: YOU.z, draw: (c, eyeNow) => {
         if (shine > 0.1) longShadow(c, eyeNow, t, when, shine);
-        person(c, eyeNow, 'you', { ...YOU, ...watching(t, when), dark: mix(mix(0.68, 0.34, shine), 0.3, near), tint: near > 0.15 ? LINE.light : shine > 0.1 ? FILM_LIGHT : MOONLIGHT, l: Math.max(shine, near, 0.3), r: Math.max(0.3 * shine, near, 0.55 * (1 - shine)) });
+        moonShadow(c, eyeNow, t, when, afterDark);
+        person(c, eyeNow, 'you', { ...YOU, ...watching(t, when), dark: mix(mix(0.52, 0.34, shine), 0.3, near), tint: near > 0.15 ? LINE.light : shine > 0.1 ? FILM_LIGHT : MOONLIGHT, l: Math.max(shine, near, 0.3), r: Math.max(0.3 * shine, near, 0.55 * (1 - shine)) });
       } },
       ...(t < shut ? [{ z: 0.05, draw: (c, eyeNow) => {
         lightOnFloor(c, eyeNow, (shine / lamp) * (1 - s2(lin(away - 0.3, away + 0.3, t)))); // the folder takes the light from the floor
