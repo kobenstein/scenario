@@ -151,7 +151,7 @@ export function insurerPicture(ctx, t, p, see) {
     const open = doorsOpen(t, p);
     lightOnFloor(ctx, see, open);
     columns(ctx, see);
-    gate(ctx, see, t, { open, turn: turned(t, [[p.start, 0.6], [p.nobody - 0.5, 0.6], [p.nobody - 0.1, 7], [p.end, 7]]), lit: 0.55 + 0.45 * open, easy: p.easy, yes: p.yes, machine: p.machine, gone: s2(lin(p.no - 0.42, p.no - 0.22, t)) });
+    gate(ctx, see, t, { open, turn: turned(t, [[p.start, 0.6], [p.nobody - 0.5, 0.6], [p.nobody - 0.1, 7], [p.end, 7]]), lit: 0.55 + 0.45 * open, easy: p.easy, yes: p.yes, machine: p.machine - 0.1, gone: s2(lin(p.no - 0.42, p.no - 0.22, t)) }); // MACHINE has to stand for 0.8 s before we leave
     const [sx, sy] = see([SLOT.x, 1.3, 0]);
     halo(ctx, sx, sy, 3 * k, '#f08a3e', 0.6 * far, { grain: 0.3 }); // the warm slot shines into the hall
     halo(ctx, sx, see([0, 0, -1.6])[1], 2.6 * k, '#e58a45', 0.5 * far, { flat: 0.3, grain: 0.3 });
@@ -180,7 +180,7 @@ function verdict(ctx, see, t, p, k) {
   const [nx, y] = see([SLOT.x - 0.6, SLOT.low + 0.265, 0]);
   const [px] = see([SLOT.x + 0.6, 0, 0]);
   words(ctx, t, [{ w: 'NO', t: p.no }], nx, y, { size: 0.38 * k, align: 'center', color: GOLD });
-  words(ctx, t, [{ w: 'A', t: p.person - 0.04 }, { w: 'PERSON', t: p.person }], px, y, { size: 0.118 * k, align: 'center', color: GOLD });
+  words(ctx, t, [{ w: 'A', t: p.person - 0.24 }, { w: 'PERSON', t: p.person - 0.2 }], px, y, { size: 0.118 * k, align: 'center', color: GOLD }); // ahead of the voice, so that it stands for 0.8 s before the counter turns away
 }
 export function insurer(ctx, t, s) {
   const p = insurerPlan(s);

@@ -91,7 +91,7 @@ Orte: Heckengarten = Wind über Laub, oben weit, unten still. Tokio = große lee
 | 4.25 · Well * | +0.09 | 11:17.25 | Wir steigen aus dem Gang hoch in die Luft: ein langer Zug nach oben, der Wind wird weit | unten nach oben | 1,2 |
 | 4.25 · slow | +0.00 | 11:18.32 | Oben: nur noch Wind, sehr viel Himmel. Kurz fast nichts | überall | 1,0 |
 | 4.26 · And * | +0.02 | 11:19.31 | Die Sonne rollt über die Hecken von rechts oben nach links unten: ein warmes Anschwellen, dahinter wachen Vögel auf | rechts oben nach links unten | 1,5 |
-| 4.26 · the | -0.01 | 11:19.71 | Blumenbeete springen Blüte für Blüte auf und werden Wörter, viermal ein Rieseln aus vielen kleinen weichen Tupfern: BEST 11:19.71, NEWS 11:20.20, OF 11:22.45, 2027 11:22.95 | unten Mitte | 0,7 |
+| 4.26 · the | -0.01 | 11:19.71 | Blumenbeete springen Blüte für Blüte auf und werden Wörter, viermal ein Rieseln aus vielen kleinen weichen Tupfern: BEST 11:19.71, NEWS 11:20.20, OF 11:22.45, 2027 11:22.80 | unten Mitte | 0,7 |
 | 4.27 · The * | -0.45 | 11:23.90 | Neun riesige Flugzeuge rollen heran, ihr Ton schwillt schnell an; bei 11:25.73 bremst das erste, kurzes tiefes Quietschen, die anderen je 0,055 s später, die Nasen nicken nach | links nach Mitte, riesig | 1,9 |
 | 4.27 · The | -0.36 | 11:23.99 | Alle Hecken sinken in den Boden: ein tiefes, weiches Rumpeln, Laub, dann glatter Beton | überall, unten | 0,75 |
 | 4.27 · The | -0.30 | 11:24.05 | Die Kamera stürzt hinunter bis auf Entenhöhe, Luft, sie fängt sich weich | oben nach unten | 1,3 |
@@ -146,10 +146,10 @@ Orte: Heckengarten = Wind über Laub, oben weit, unten still. Tokio = große lee
 | 4.40 · yes | +0.43 | 12:11.40 | Deine Schritte auf Stein, jeder mit Echo; ab 12:13.13 ins Helle hinein | Mitte nach links | 2,5 |
 | 4.40 · kind | -0.04 | 12:11.90 | Die Scheibe über dem Tor dreht hoch | links oben | 0,4 |
 | 4.40 · kind * | +0.18 | 12:12.12 | Das Glastor geht von selbst auf, ohne Griff, ohne Frage: ein weiches Zischen, helles Anschwellen | links | 1,0 |
-| 4.40 · machine | +0.00 | 12:14.81 | MACHINE leuchtet auf, ein kleiner heller Klick | links | 0,2 |
+| 4.40 · machine | -0.10 | 12:14.71 | MACHINE leuchtet auf, ein kleiner heller Klick | links | 0,2 |
 | 4.41 · A | -0.36 | 12:15.48 | Schwenk zurück zum Schalter, die Wärme bleibt links liegen, Stein und Stille kommen wieder | links nach rechts | 1,1 |
 | 4.41 · A | -0.14 | 12:15.70 | Sie beugt sich ins Licht und nimmt das Blatt auf: Stoff, ein Stuhl knarrt, Papier. Danach liest sie, sonst nichts | Mitte | 0,6 |
-| 4.41 · no * | +0.00 | 12:15.90 | NO: ein kurzer trockener Schlag auf Glas; 12:16.93 A PERSON, derselbe, weicher | links und rechts der Mitte | 0,2 |
+| 4.41 · no * | +0.00 | 12:15.90 | NO: ein kurzer trockener Schlag auf Glas; 12:16.73 A PERSON, derselbe, weicher | links und rechts der Mitte | 0,2 |
 | 4.41 · person | +0.52 | 12:17.45 | Der ganze Schalter dreht sich weg, als stünde er auf einer Bühne: Holzgetriebe, tiefes Rollen, bei 12:18.10 zieht eine Messingstange nah vorbei | Mitte nach rechts | 0,8 |
 | 4.42 · You | -0.20 | 12:17.80 | Alte Karussellpferde und Stangen knarren; Drehorgel, gedämpft, wie durch einen Telefonhörer | überall | 6,9 |
 | 4.42 · You | +0.05 | 12:18.05 | Die Steinblöcke fahren auseinander | Mitte nach außen | 0,7 |

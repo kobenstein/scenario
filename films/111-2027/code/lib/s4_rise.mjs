@@ -143,7 +143,7 @@ const LOOSE = (() => {
 function flowers(ctx, see, t, p) {
   const { wide, z1, deep, left, k: fine } = BED;
   const line = words(ctx);
-  const starts = [p.best, p.news, p.of, p.year];
+  const starts = [p.best, p.news, p.of, p.year - 0.15]; // the year comes a little ahead of the voice, so that it stands for 0.8 s before the camera leaves
   /** When the blossoms at this place of a word open: from left to right */
   const opens = (i, x) => starts[i] - 0.06 + 0.4 * clamp((x - left) / line[i][2]);
   line.forEach(([word, x, long], i) => { // first the green, a little ahead of the blossoms
