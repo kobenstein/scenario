@@ -358,9 +358,9 @@ function sceneScale(ctx, t, s, { spread = 0, coat = 1 } = {}) {
     ctx.globalAlpha *= 0.78 * (1 - dark) * (1 - spread);
     for (const pane of panes(S)) form(ctx, pane, '#fff1c9', sh(1700, 900, 900, 300, '#ffd996', 0.6));
     ctx.restore();
-  } else {
-    halo(ctx, S.X(0, 0.3), S.Y(0, 0.3), 1000, '#c98f2a', 0.42, { flat: 0.4, grain: 0.7 });
   }
+  // the light of the coat on the floor comes with the coat
+  if (dark > 0.3) halo(ctx, S.X(0, 0.3), S.Y(0, 0.3), 1000, '#c98f2a', 0.42 * lin(0.3, 1, dark), { flat: 0.4, grain: 0.7 });
   scale(ctx, S, t, s, dark);
   if (e > 0 && coat) {
     const [cx, cy] = S.pt(0, TOP, COAT_Z);
@@ -817,9 +817,10 @@ function glassHand(ctx, t, s, power, now = handNow(t, s)) {
   const falling = drop(t, { from: s.w('lifting') - 0.36 });
   if (opened > 0.02 && falling < 900) { // it falls while we marvel at the hand
     const { grip } = handAt(x, y, size, { ...options, pose: POSE.grip });
-    const roll = grip.angle + 0.05 * falling;
+    const roll = (grip.angle * 180) / Math.PI + 0.05 * falling; // handAt counts in radians, a thing in degrees
+    const out = 0.25 * size * Math.cos((grip.tilt * Math.PI) / 180); // from the hand to the middle of the brush, as we see it
     const along = [Math.cos((roll * Math.PI) / 180), Math.sin((roll * Math.PI) / 180)];
-    brush(ctx, grip.x + 0.25 * size * along[0], grip.y + falling + 0.25 * size * along[1], size, { roll, tilt: grip.tilt, turn: grip.turn, l: 0.9, r: 0.9, top: 1 });
+    brush(ctx, grip.x + out * along[0], grip.y + falling + out * along[1], size, { roll, tilt: grip.tilt, turn: grip.turn, l: 0.9, r: 0.9, top: 1 });
   }
   hand(ctx, x, y, size, { ...options, look: CLEAR, holds: opened > 0.02 ? null : brush.held({ at: [-250, 0] }) });
   bandsInside(ctx, t, x, y, size, options, power);

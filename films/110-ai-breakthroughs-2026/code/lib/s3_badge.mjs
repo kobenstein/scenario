@@ -456,7 +456,7 @@ const PHONE = { x: 930, y: 448, size: 1050 };
 const bobbing = (t) => 5 * Math.sin(t * 1.4);
 /** Where its screen stands in the picture after the last press, x, y = the middle: there the light turns into the next picture */
 export const screenAt = (t) => ({ x: PHONE.x, y: PHONE.y + bobbing(t), w: (SCREEN.w * PHONE.size) / 1000, h: (SCREEN.h * PHONE.size) / 1000, corner: (SCREEN.r * PHONE.size) / 1000 });
-const [LATER, INSTALL] = [[94, 250], [70, 118]];
+const [LATER, INSTALL] = [[106, 256], [70, 118]];
 /** The thumb: it waits over LATER, as every evening, and then goes to INSTALL */
 function thumbAt(t, m) {
   const over = s2(lin(m.let - 0.34, m.press - 0.1, t));

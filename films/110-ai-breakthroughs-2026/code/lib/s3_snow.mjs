@@ -302,7 +302,8 @@ function skiPeople(ctx, S, t, s, { pair = true } = {}) {
   }
   const back = s2(lin(name - 0.1, name + 0.35, t)) * (1 - s2(lin(clack + 0.15, clack + 0.55, t)));
   const knees = 0.5 - 0.5 * Math.cos(Math.max(0, t - along - 0.2) * 5.4);
-  const hold = s2(lin(few, few + 0.55, t));
+  const lifts = Math.max(few, s.a + 0.62); // not before the way into this picture is over
+  const hold = s2(lin(lifts, lifts + 0.55, t));
   const kristina = (q, more) => personS(q, 0, 0, 1000, {
     ...WHO.lang, t, turn: mix(1, -0.75, back), nod: -0.35 * (1 - back), sit: 0.16 * knees, arms: 'carry', loadH: 190, hold, ...SUN,
     load: more ? () => {} : (c, lx, ly) => filmInHand(c, hold, [lx + 46, ly - 40]), ...more,
@@ -337,18 +338,29 @@ function snowWall(ctx, S, t, s) {
   const [name, second] = [s.w('Kristina'), s.w('Lång')];
   const near = -1.3;
   if (near + S.d < 0.9) return;
-  const k = S.k(near);
-  const [left, top] = [S.X(ride(s.w('Kristina'), s) - 7, near), S.Y(0.16, near)];
+  const place = (V) => [V.X(ride(name, s) - 7, near), V.Y(0.16, near), V.k(near)];
+  const [left, top, k] = place(S);
   scaled(ctx, left, top, k / 460, (c) => {
     const crest = Array.from({ length: 40 }, (_, i) => [i * 170, 16 * Math.sin(i * 0.8) + 11 * Math.sin(i * 1.9 + 1)]);
     form(c, (q) => {
       blob(q, [...crest.map(([x, y]) => [x, y]), [39 * 170, 700, 1], [0, 700, 1]], { k: 0.5 });
     }, '#27418f', sh(0, -30, 0, 60, '#ffe0b6', 0.95), sh(0, 40, 0, 190, '#5b78c6', 0.7), sh(0, 460, 0, 200, '#142361', 0.8));
   });
+  const up = s.w('With it') - 0.36;
+  const gone = s2(lin(up - 0.1, up + 0.3, t));
+  if (t < name - 0.06 || gone >= 1) return;
+  // the words belong to the wall: as soon as the skis or the camera move on they go with it
+  const [left0, top0, k0] = place(valleyCamera(s.we('along') - 0.25, s));
   const x = 880;
+  ctx.save();
+  ctx.translate(left, top);
+  ctx.scale(k / k0, k / k0);
+  ctx.translate(-left0, -top0);
+  ctx.globalAlpha *= 1 - gone;
   type(ctx, 'RADIOLOGIST, MALMÖ', x + 4, 800, { size: 27, font: 'sans', weight: 600, sp: 5, color: '#c9d7f7', a: s2(lin(second + 0.35, second + 0.8, t)) });
   pressWord(ctx, t, 'KRISTINA', 88, x, 878, name - 0.06, SHADED, { deep: 3 });
   pressWord(ctx, t, 'LÅNG', 88, x + 356, 878, second - 0.06, SHADED, { deep: 3 });
+  ctx.restore();
 }
 
 /** The hundred women, far ones first. The six come closer together when we come down to them */
@@ -374,13 +386,21 @@ function hundredWomen(ctx, S, t, s, sun, back, near) {
     const up = waves ? s2(lin(know - 0.45, know + 0.05, t)) : 0;
     const swing = Math.sin((t - know) * 11) * lin(know - 0.05, know + 0.2, t);
     const pose = woman(i);
-    const raise = up * (0.93 + 0.07 * swing);
-    const lean = 7 * swing * up;
-    personF(ctx, px + nudge, py, size, {
-      ...pose, look: my.inShade(pose.look), t: t + pose.t, turn: waves ? mix(-0.3, 0.5, up) : pose.turn, nod: waves ? mix(-0.9, 0.3, up) : -0.45 + 0.35 * Math.sin(i * 2.1),
-      ...(up > 0 ? { arms: 'reach', raise, lean } : {}), l: 1, r: 0.1, shade: 0.7,
+    const figure = (more) => personF(ctx, px + nudge, py, size, {
+      ...pose, look: my.inShade(pose.look), t: t + pose.t, turn: waves ? mix(-0.3, 0.5, up) : pose.turn, nod: waves ? mix(-0.9, 0.3, up) : -0.45 + 0.35 * Math.sin(i * 2.1), l: 1, r: 0.1, shade: 0.7, ...more,
     });
-    if (waves) my.friendWool(ctx, px + nudge, py, size, { t: t + pose.t, raise: up > 0 ? raise : null, lean });
+    if (waves) { // one hand stays in its pocket, the other one comes out: each half of her is drawn with its own arm
+      for (const [from, wide, arms] of [[-2, 2, 'pocket'], [0, 2, 'none']]) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(px + nudge + from * size, py - 2 * size, wide * size, 3 * size);
+        ctx.clip();
+        figure({ arms });
+        ctx.restore();
+      }
+      my.friendWool(ctx, px + nudge, py, size, { t: t + pose.t });
+      scaled(ctx, px + nudge, py, size / 1000, (c) => my.friendArm(c, my.inShade(pose.look), up, swing));
+    } else figure();
     const pace = 2.6 + 0.4 * Math.sin(i * 3);
     const side = pose.turn < 0 ? -1 : 1;
     my.breathCloud(ctx, px + size * 0.045 * side, py - size * 0.885, size * 0.2, (((t + i * 0.83) % pace) / pace) * 1.7, side);
@@ -403,8 +423,9 @@ function snowWords(ctx, S, t, s) {
     draw(ctx);
     ctx.restore();
   };
-  const label = (text, colour, when) => (c) => type(c, text, 0, 0, { size: 42, font: 'sans', weight: 700, sp: 7, color: colour, a: s2(lin(when, when + 0.4, t)) });
-  onSnow([134, 292], label('WITH SOFTWARE', '#24397f', s.w('eighty') - 0.1));
+  const label = (text, colour, when, size = 46) => (c) => type(c, text, 0, 0, { size, font: 'sans', weight: 700, sp: 7, color: colour, a: s2(lin(when, when + 0.4, t)) });
+  onSnow([134, 222], label('WITH', '#1b2c70', s.w('eighty') - 0.1, 62));
+  onSnow([134, 282], label('SOFTWARE', '#1b2c70', s.w('eighty') - 0.02, 62));
   onSnow([124, 500], (c) => pressWord(c, t, '80', 372, 0, 0, s.w('eighty') - 0.08, SUNLIT, { deep: 11, sp: 6 }));
   onSnow([130, 604], (c) => pressWord(c, t, 'OF 100', 148, 0, 0, s.w('out of'), SUNLIT, { lag: 0.13, deep: 6 }));
   onSnow([114, 838], label('WITHOUT', '#e6edff', s.w('Without') - 0.06));
@@ -456,7 +477,7 @@ const lateSnow = () => memo('late snow', () => plate(2120, 1240, (x, y) => {
   return clamp(0.86 + 0.22 * fold - 0.42 * (x / 2120) - 0.1 * (y / 1240));
 }, [[0, '#26377a'], [0.3, '#4a5799'], [0.5, '#886d99'], [0.68, '#c58a79'], [0.85, '#eeb67d'], [1, '#ffdca2']], { grain: 0.5, seed: 3 }));
 /** Shadows of the forest on the left. They lie across the lit snow: [x, z] of their foot and how far they reach, in metres */
-const FOREST_SHADOWS = [[6, 58, 27, 2.6], [10, 47, 15, 2.1], [15, 64, 24, 2.8], [23, 62, 17, 2.2], [31, 66, 26, 3], [38, 58, 22, 2.6]];
+const FOREST_SHADOWS = [[8.6, 60, 22, 2.4], [12.4, 48, 12, 2.1], [15, 64, 24, 2.8], [23, 62, 17, 2.2], [31, 66, 26, 3], [38, 58, 22, 2.6]];
 function treeShadows(ctx, S) {
   for (const [x, z, long, wide] of FOREST_SHADOWS) {
     const [dx, dz] = [0.52 * long, -0.85 * long]; // the sun stands on the left behind them

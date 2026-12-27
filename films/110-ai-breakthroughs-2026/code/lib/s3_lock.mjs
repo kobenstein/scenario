@@ -506,13 +506,13 @@ export const armToBar = (next) => ({
     if (night > 0) {
       ctx.save();
       ctx.globalCompositeOperation = 'multiply';
-      ctx.fillStyle = mixHex('#ffffff', '#1b2466', night);
+      ctx.fillStyle = mixHex('#ffffff', '#5664ba', night); // dusk, never black: the bar would flash in it
       ctx.fillRect(-50, -50, W + 100, H + 100);
       ctx.restore();
     }
     const size = { w: (x1 - x0) * zoom, h: mix((SLAB.y[1] - SLAB.y[0]) * zoom, BAR.h, go) };
     street(ctx, t, m, {
-      rise: q4(lin(0.42, 1, u)), glow: s2(lin(0.4, 0.95, u)), dark: s2(lin(0.45, 0.72, u)),
+      rise: 1 - (1 - lin(0.4, 1, u)) ** 2.6, glow: s2(lin(0.3, 0.95, u)), dark: s2(lin(0.4, 0.72, u)),
       at: { x: x - size.w / 2, y: y - size.h / 2, ...size, r: mix(12 * zoom, BAR.r, go) },
     });
     you(ctx, t, m);

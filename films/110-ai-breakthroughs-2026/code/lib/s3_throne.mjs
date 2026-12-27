@@ -36,7 +36,7 @@ const quad = (ctx, a, corners, colour, ...steps) => form(ctx, corners.map(seen(a
 const when = (s) => memo('moments of the throne', () => {
   const check = s.w('check himself');
   return {
-    start: s.r('3.24'), taps: Array.from({ length: 7 }, (_, i) => check + 0.5 * i), round: [s.r('3.24') + 0.62, s.w('machine hands') + 0.5], turn: s.w('hands you') - 0.02, grab: s.w('hands you') + 0.5, land: s.w('holds') + 0.02,
+    start: s.r('3.24'), taps: Array.from({ length: 7 }, (_, i) => check + 0.5 * i), round: [s.r('3.24') + 0.86, s.w('machine hands') + 0.5], turn: s.w('hands you') - 0.02, grab: s.w('hands you') + 0.62, land: s.w('holds') + 0.02,
   };
 });
 
@@ -379,7 +379,8 @@ function sitter(ctx, t, m) {
     draw(c);
   });
   const { grab, land } = m;
-  const tea = kf(t, [[grab - 0.22, [-134, -440]], [grab, [-226, -596], s2], [grab + 0.05, [-226, -598]], [grab + 0.28, [-186, -700], s2], [land - 0.2, [-190, -716]], [land - 0.04, [-212, -846], s2], [land + 0.12, [-196, -640], s2], [land + 0.34, [-190, -676], s2], [land + 0.55, [-190, -676]], [land + 0.95, [-206, -772], s2]]);
+  const tea = kf(t, [[m.turn + 0.34, [-134, -440]], [grab, [-226, -596], s2], [grab + 0.03, [-226, -598]], [grab + 0.24, [-186, -700], s2], [land - 0.18, [-190, -716]], [land - 0.04, [-212, -836], s2], [land + 0.12, [-196, -640], s2], [land + 0.34, [-190, -676], s2], [land + 0.5, [-190, -676]], [land + 0.95, [-122, -874], s2]]);
+  const drinks = s2(lin(land + 0.5, land + 0.95, t)); // and only now, when it has held, he drinks
   const free = kf(t, [[grab, [134, -440]], [land - 0.28, [140, -450]], [land - 0.06, [286, -720], s2], [land + 0.14, [120, -486], s2], [land + 0.3, [112, -500], s2]]);
   if (sit > 0) { // his shadow on the back of the chair
     const shadow = my.sheet(2, (c) => {
@@ -396,7 +397,7 @@ function sitter(ctx, t, m) {
     ctx.drawImage(shadow, 0, 0);
     ctx.restore();
   }
-  personF(ctx, x, y + give * 0.4, MAN, { ...LOOK, t, sit, arms: 'none', nod: 0.4 * falls * (1 - lin(land, land + 0.3, t)) - 0.12, turn: -0.3 * lin(land + 0.4, land + 0.8, t), l: 0.3, r: 1, shade: 0.5 });
+  personF(ctx, x, y + give * 0.4, MAN, { ...LOOK, t, sit, arms: 'none', nod: 0.4 * falls * (1 - lin(land, land + 0.3, t)) - 0.12 - 0.2 * drinks, turn: -0.92 * s2(lin(m.turn + 0.34, grab, t)), l: 0.3, r: 1, shade: 0.5 }); // he only has eyes for his tea
   let palm = null;
   const arm = (c, hand) => my.armTo(c, LOOK.look, [-98, -768], tea, { bend: -1, rim: 1, lit: 0.4, hand, turn: mix(Math.PI / 2, Math.PI - 0.2, s2(lin(grab - 0.2, grab, t))) });
   inUnits((c) => {
@@ -405,8 +406,8 @@ function sitter(ctx, t, m) {
   });
   if (t < grab) return null;
   const lifted = sit * 214 + give - 1.6 * Math.sin(t * 1.85);
-  const place = [x + palm[0] * 0.4 - 19, y + (palm[1] + lifted) * 0.4 + 15];
-  cup(ctx, ...place, { t });
+  const place = [x + palm[0] * 0.4 + mix(-19, 15, drinks), y + (palm[1] + lifted) * 0.4 + mix(15, 9, drinks)];
+  cup(ctx, ...place, { t, lean: 0.4 * drinks });
   inUnits((c) => handShape(c, LOOK.look, ...palm, Math.PI - 0.2, 1, 1, -1));
   return place;
 }
@@ -440,19 +441,46 @@ const STONE_PLACE = (() => {
   return [x, y, 2 * STONE.w * NEAR];
 })();
 const angleAt = (t, m) => mix(Math.PI, 2 * Math.PI, s2(lin(...m.round, t)));
+/** How far the interview has shrunk, 0..1: it gets smaller by the same factor in every moment, so the eye can follow */
+const CLOSING = [0.12, 1.16]; // seconds before the row, how long
+const shrunk = (u) => {
+  const small = STONE_PLACE[2] / W;
+  return (1 - Math.exp(Math.log(small) * s2(u))) / (1 - small);
+};
+/** The way out of the interview, in step with the lens */
+const intoTheBrick = {
+  k: 'fn',
+  lead: CLOSING[0],
+  dur: CLOSING[1],
+  fn(ctx, u, clip, after) {
+    after(ctx);
+    const [x, y, w] = STONE_PLACE;
+    const share = shrunk(u);
+    const size = mix(1, w / W, share);
+    ctx.save();
+    ctx.globalAlpha *= 1 - s2(lin(0.8, 1, u));
+    ctx.beginPath();
+    ctx.roundRect(x * share, y * share, W * size, H * size, 12 * share);
+    ctx.clip();
+    ctx.translate(x * share, y * share);
+    ctx.scale(size, size);
+    clip(ctx);
+    ctx.restore();
+  },
+};
 /** Middle of the picture and zoom. While the interview shrinks to its brick, the camera flies back from this very brick */
 function lens(t, m) {
-  const closing = lin(m.start - 0.12, m.start + 0.58, t);
+  const closing = lin(m.start - CLOSING[0], m.start - CLOSING[0] + CLOSING[1], t);
   if (closing < 1) {
     const [x, y, w] = STONE_PLACE;
-    const share = q4(closing);
+    const share = shrunk(closing);
     const size = mix(1, w / W, share);
     const k = (W * size) / w; // how much nearer than at the end
     const [mx, my] = [(W / 2 - x * share) / k + x, (H / 2 - y * share) / k + y];
     return [OPENING[0] + (mx - W / 2) / NEAR, OPENING[1] + (my - H / 2) / NEAR, NEAR * k];
   }
   const near = q4(lin(m.turn + 0.35, m.land + 0.1, t));
-  const zoom = Math.exp(mix(Math.log(mix(NEAR, 0.97, lin(m.round[0], m.round[1], t))), Math.log(1.56), near)) * (1 + 0.03 * lin(m.land, m.land + 1.6, t));
+  const zoom = Math.exp(mix(Math.log(mix(NEAR, 0.97, lin(m.round[0], m.round[1], t))), Math.log(1.42), near)) * (1 + 0.03 * lin(m.land, m.land + 1.6, t));
   return [mix(960, 982, near), mix(556, 668, near), zoom];
 }
 /** The same for the way out, which starts from here: [x, y, zoom] */
@@ -493,4 +521,4 @@ export function throneRoom(ctx, t, s, view = null) {
     }
   });
 }
-export const throneShots = (out) => [{ id: '3.24', draw: throneRoom, out, screen: STONE_PLACE }];
+export const throneShots = (out) => [{ id: '3.24', draw: throneRoom, out, screen: STONE_PLACE, fromClip: intoTheBrick }];

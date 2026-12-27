@@ -358,19 +358,32 @@ export const inShade = (look) => memo(`in shade ${look.coat} ${look.skin} ${look
 });
 /** The one you know: she wears a pale woollen hat and mittens, so we find her in the crowd too */
 export const FRIEND = 26;
-/** Her hat and her raised mitten, over the figure that personF drew with the same numbers. raise null = her arms hang down */
-export function friendWool(ctx, x, y, h, { t = 0, raise = null, lean = 0 } = {}) {
-  const [wool, lit, dark] = ['#e9dfd2', '#fff6e2', '#8f88b8'];
+const WOOL = ['#e9dfd2', '#fff6e2', '#8f88b8'];
+/** Her hat, over the figure that personF drew with the same numbers */
+export function friendWool(ctx, x, y, h, { t = 0 } = {}) {
+  const [wool, lit, dark] = WOOL;
   scaled(ctx, x, y - (h / 1000) * 1.6 * -Math.sin(t * 1.85), h / 1000, (c) => {
-    c.translate(lean, 0);
     form(c, (q) => blob(q, [[-61, -936], [-60, -990], [-34, -1026], [2, -1034], [38, -1024], [62, -988], [62, -936], [2, -950]]), wool, sh(-64, -980, 10, -970, lit, 1), sh(66, -960, 0, -980, dark, 0.8));
     form(c, (q) => blob(q, [[-66, -930], [-64, -962], [2, -974], [66, -962], [68, -930], [2, -942]]), lit, sh(70, -950, -10, -950, dark, 0.7));
     form(c, (q) => q.arc(2, -1042, 25, 0, 7), wool, sh(-24, -1050, 12, -1040, lit, 1), sh(28, -1036, 2, -1042, dark, 0.7));
-    if (raise === null) return;
-    const [mx, my] = [mix(212, 178, raise), mix(-586, -1086, raise)];
-    form(c, (q) => blob(q, [[mx - 26, my + 40], [mx - 34, my - 6], [mx - 14, my - 46], [mx + 14, my - 46], [mx + 34, my - 6], [mx + 26, my + 40]]), wool, sh(mx - 34, my, mx + 14, my, lit, 1), sh(mx + 36, my, mx, my, dark, 0.7));
-    form(c, limb([[mx - 22, my + 10], [mx - 40, my - 6], [mx - 46, my - 24]], [13, 12, 9], 14), wool, sh(mx - 58, my, mx - 30, my, lit, 1));
   });
+}
+/** Her right arm on its way from the pocket (up 0) to a wave high over her head (1), swing −1 … 1 = how far it is waved out. In units of her body, drawn over a figure with arms: 'none' */
+export function friendArm(c, look, up, swing) {
+  const [wool, lit, dark] = WOOL;
+  const angle = mix(1.565, -1.24 + 0.16 * swing, up);
+  const reach = mix(304, 306, up) + 10 * Math.sin(Math.PI * up);
+  const out = clamp(up / 0.16); // the mitten comes out of the pocket
+  const { wrist, angle: along } = armTo(c, look, [98, -768], [98 + reach * Math.cos(angle), -768 + reach * Math.sin(angle)], { bend: mix(-1, 1, up), rim: 1, lit: 0.02, shade: 1, hand: false, cuff: 34 });
+  if (out <= 0) return;
+  c.save();
+  c.translate(...wrist);
+  c.rotate(along + Math.PI / 2);
+  c.scale(0.7 + 0.3 * out, out);
+  form(c, (q) => blob(q, [[-30, 6], [-36, -42], [-16, -86], [14, -86], [36, -44], [30, 6]]), wool, sh(-36, -40, 14, -40, lit, 1), sh(38, -40, 2, -40, dark, 0.7));
+  form(c, limb([[-24, -22], [-42, -40], [-48, -60]], [13, 12, 9], 14), wool, sh(-60, -40, -30, -40, lit, 1));
+  form(c, (q) => blob(q, [[-34, 14], [-34, -6], [0, -10], [34, -6], [34, 14], [0, 18]]), lit, sh(36, 0, -8, 0, dark, 0.7));
+  c.restore();
 }
 /** The same woman as a small sprite, 300 px high, in the sun (light 1) or in the blue shadow (0) */
 const womanSprite = (i, light) => art(`woman ${i} ${light}`, 190, 330, (c) => {

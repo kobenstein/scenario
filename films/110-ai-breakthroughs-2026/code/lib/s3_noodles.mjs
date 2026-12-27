@@ -83,11 +83,11 @@ function machine(c, turn, from, same) {
   }
   form(c, [[-392, -706], [392, -706], [344, -548], [-344, -548]], IRON[0], sh(-400, 0, -90, 0, IRON[1], 0.9), sh(0, -540, 0, -640, IRON[2], 0.8), sh(420, 0, 180, 0, IRON[2], 0.6));
 }
-const CRANK = { x: 506, y: -420, r: 118 };
+const CRANK = { x: 524, y: -424, r: 82 }; // small enough that the arm never has to fold on its way round
 const handle = (turn) => [CRANK.x + CRANK.r * Math.cos(turn * 2 * Math.PI), CRANK.y + CRANK.r * Math.sin(turn * 2 * Math.PI)];
 function crank(c, turn) {
   const [x, y] = handle(turn);
-  form(c, my.box(436, CRANK.y - 26, 70, 52), '#6d5f9f', sh(0, CRANK.y - 30, 0, CRANK.y, '#fff2cf', 0.9), sh(0, CRANK.y + 28, 0, CRANK.y, '#1d1545', 0.8));
+  form(c, my.box(436, CRANK.y - 26, CRANK.x - 436, 52), '#6d5f9f', sh(0, CRANK.y - 30, 0, CRANK.y, '#fff2cf', 0.9), sh(0, CRANK.y + 28, 0, CRANK.y, '#1d1545', 0.8));
   form(c, limb([[CRANK.x, CRANK.y], [mix(CRANK.x, x, 0.5), mix(CRANK.y, y, 0.5)], [x, y]], [34, 24, 26], 20), '#7d70b4', sh(CRANK.x - 200, CRANK.y - 160, CRANK.x + 40, CRANK.y + 40, '#fff2cf', 0.8));
   form(c, (q) => q.arc(x, y, 36, 0, 7), '#c98a58', sh(x - 40, y - 30, x + 14, y + 10, '#ffe6bd', 1), sh(x + 40, y + 30, x, y, '#5b3340', 0.8));
 }
@@ -98,11 +98,22 @@ function worker(c, t, i, turn, part) {
   const [x, foot] = [70, 540];
   const inBody = ([px, py]) => [(px - x) / PERSON, (py - foot) / PERSON];
   scaled(c, x, foot, PERSON, (q) => {
+    const feeds = inBody([-262, -716 + 10 * Math.sin(turn * 4 * Math.PI)]); // on the edge of the blank paper
+    const turns = inBody(handle(turn));
+    const arms = () => {
+      my.armTo(q, look, [-98, -768], feeds, { bend: 1, rim: -1, lit: 0.9, turn: 0.5, wide: 0.82, cuff: 26 });
+      my.armTo(q, look, [98, -768], turns, { bend: -1, rim: -1, lit: 0.7, thumb: 1, wide: 0.82, cuff: 26 });
+    };
     if (part === 'body') {
+      arms(); // the shoulders stay behind the machine and behind the coat
       personF(q, 0, 0, 1000, { look, hair, t: t + i, arms: 'none', nod: -0.5 + 0.12 * Math.sin(turn * 2 * Math.PI), turn: -0.25 + 0.2 * Math.sin(i * 2.3), lean: 8 * Math.cos(turn * 2 * Math.PI), l: 1, r: 0.15, shade: 0.75 });
-    } else {
-      my.armTo(q, look, [-98, -768], inBody([-318, -612 + 10 * Math.sin(turn * 4 * Math.PI)]), { bend: 1, rim: -1, lit: 0.9, turn: 0.5 });
-      my.armTo(q, look, [98, -768], inBody(handle(turn)), { bend: -1, rim: -1, lit: 0.7, thumb: 1 });
+    } else { // only the hand on the paper and the forearm at the crank come in front of it
+      q.beginPath();
+      q.arc(...feeds, 52, 0, 7);
+      const [edge] = inBody([438, 0]);
+      q.rect(edge, -1100, 700, 1100);
+      q.clip();
+      arms();
     }
   });
 }

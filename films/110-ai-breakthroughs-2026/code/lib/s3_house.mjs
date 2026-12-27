@@ -680,7 +680,7 @@ function pillars(ctx, v, u, fingers, t) {
     const tip = [mix(from.tip[0], px, e), mix(from.tip[1], top - 10, e)];
     const shape = limb([root, [mix(root[0], tip[0], 0.5), mix(root[1], tip[1], 0.5)], tip], [mix(from.r[0], r, e), mix((from.r[0] + from.r[1]) / 2, r, e), mix(from.r[1], r, e)], 40);
     const stony = Math.round(s2(lin(0.45, 1, u)) * 16) / 16;
-    form(ctx, shape, mixHex('#c4761f', '#d6c6ba', stony), sh(root[0] - 1.3 * r, 0, root[0] + 0.6 * r, 0, mixHex('#ffd98c', '#fff3dc', stony), 0.9), sh(root[0] + 1.4 * r, 0, root[0] - 0.2 * r, 0, mixHex('#6d2f12', '#5a4d86', stony), 0.85), (c) => {
+    form(ctx, shape, mixHex('#a8571f', '#d6c6ba', stony), sh(root[0] - 1.3 * r, 0, root[0] + 0.6 * r, 0, mixHex('#e79a3c', '#fff3dc', stony), 0.9), sh(root[0] + 1.4 * r, 0, root[0] - 0.2 * r, 0, mixHex('#5a2210', '#5a4d86', stony), 0.85), (c) => {
       c.strokeStyle = `rgba(70,58,112,${0.4 * stony})`; // paper as well: a pillar is a pile of sheets
       c.lineWidth = 1.8;
       c.beginPath();
@@ -753,10 +753,11 @@ export const handToHouse = (next) => ({
   lead: 0.62,
   dur: 1.15,
   fn(ctx, u, before, after, t, s) {
-    const [sink, build] = [s2(lin(0, 0.5, u)), lin(0.42, 1, u)];
+    const [sink, build] = [s2(lin(0, 0.43, u)), lin(0.42, 1, u)];
     const now = handNow(t, s);
-    const low = 392 * sink;
+    const low = 500 * sink; // the palm goes under completely, only the four fingers still stand out of the floor
     const v = houseEye(t, next);
+    const [, floor] = v.put(0, SLAB, 24);
     // evening falls outside of the window, and the window opens over the whole picture
     const wide = Math.exp(1.55 * s2(lin(0, 0.8, u)));
     const dusk = s2(lin(0.12, 0.62, u));
@@ -774,12 +775,13 @@ export const handToHouse = (next) => ({
     const at0 = handAt(now.x, now.y + low, now.size, now.options);
     const fingers = ['little', 'ring', 'middle', 'index', 'thumb'].map((name) => {
       const [tip, knuckle] = [at0[name], at0.knuckles[name]];
-      const r = name === 'thumb' ? 34 : 29;
-      return { root: [mix(knuckle[0], tip[0], 0.12), mix(knuckle[1], tip[1], 0.12)], tip: [tip[0], tip[1]], r: [r, r * 0.9] };
+      if (name === 'thumb') return { root: [tip[0], floor + 90], tip: [tip[0], floor + 50], r: [32, 29] }; // it lies under the floor and comes up as a pillar
+      const under = (floor + 34 - tip[1]) / (knuckle[1] - tip[1]); // its lower end hides in the floor, nothing ever floats
+      return { root: [mix(tip[0], knuckle[0], under), floor + 34], tip: [tip[0], tip[1]], r: [30, 26] };
     });
     if (build <= 0) sceneHand(ctx, t, s, { low, bare: true });
     // the house comes up from below, first only its floor
-    const rise = 420 * (1 - s2(lin(0.05, 0.5, u)));
+    const rise = 420 * (1 - s2(lin(0.05, 0.42, u)));
     ctx.save();
     if (build <= 0) {
       ctx.translate(0, rise);
