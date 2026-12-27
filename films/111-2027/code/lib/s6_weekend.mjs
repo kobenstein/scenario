@@ -289,7 +289,7 @@ function onTheWall(ctx, t, cam, p) {
     line('6', left, -170, p.six, { size: 860, color: P.c0, rise }, 0, leaves);
     line('YEARS', left, 70, p.six + 0.2, { size: 216, color: P.c0, sp: 0.03, rise }, 0.035, leaves);
     line('1', right, -170, p.one, { size: 860, color: '#ffe9b4', rise }, 0, leaves);
-    line('WEEKEND', right, 70, p.one + 0.14, { size: 216, color: '#ffe9b4', sp: 0.03, rise }, 0.028, leaves);
+    line('WEEKEND', right, 70, p.one + 0.04, { size: 216, color: '#ffe9b4', sp: 0.03, rise }, 0.018, leaves); // so it stands whole for 0.8 s before the camera leaves
   }
 }
 

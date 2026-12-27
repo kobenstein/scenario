@@ -233,8 +233,8 @@ const SIGNS = 10; // in each line
 const lampOf = (i) => onLane(LANE.step * (SIGNS - 1 - Math.floor(i / 2)), (i % 2 ? 1 : -1) * LANE.half);
 /** Which lamp the sign n of a line becomes, so that none has to pass another. Upper line: the last sign goes first, they all have the same way to the far end. Lower line: its left half is the left row, its right half the right one, and in each half the last one goes first */
 const lampOfSign = (n, row) => (row ? SIGNS + 2 * (4 - (n % 5)) + (n < 5 ? 0 : 1) : SIGNS - 1 - n);
-const comes = (row, p) => (row ? p.evening : p.person);
-const falls = (i, p) => (i < SIGNS ? p.sat + 0.36 + 0.05 * i : p.wrote + 0.04 + 0.03 * (i - SIGNS));
+const comes = (row, p) => (row ? p.evening - 0.04 : p.person);
+const falls = (i, p) => (i < SIGNS ? p.sat + 0.36 + 0.05 * i : p.wrote + 0.12 + 0.03 * (i - SIGNS)); // the lower line stands whole for 0.8 s before its first letter falls
 const FALL = 0.52;
 /** The dark meadow has been mown: long strips run to the place where his plane comes down. So the ground has a depth, long before the lamps are there */
 function mown(c, see, night) {
@@ -288,7 +288,8 @@ function letters(c, see, t, p) {
     let n = -1;
     flyingType(c, text, { x: 960, y: line, size: SIZE, color: '#fff3d4' }, (index, [x, y]) => {
       n++;
-      const up = lin(comes(row, p) - 0.3 + 0.026 * index, comes(row, p) + 0.1 + 0.026 * index, t);
+      const later = (row ? 0.018 : 0.026) * index;
+      const up = lin(comes(row, p) - 0.3 + later, comes(row, p) + 0.1 + later, t);
       if (up <= 0) return null;
       const i = lampOfSign(n, row);
       const down = lin(falls(i, p), falls(i, p) + FALL, t);

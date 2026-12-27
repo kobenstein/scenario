@@ -19,11 +19,11 @@ export const quick = {
   // the great lever swings over to YES
   palm: rides(palmPlan, (p) => [[p.kyle - 0.12, p.kyle + 0.26]]),
   // out through the glass of the tower, down to her desk until the first letter comes, then the letters fall out of the sky
-  cab: rides(cabPlan, (p) => [[p.row9 - 0.52, p.person - 0.26], [p.sat + 0.34, p.wrote + 0.86]]),
+  cab: rides(cabPlan, (p) => [[p.row9 - 0.52, p.person - 0.26], [p.sat + 0.34, p.wrote + 0.94]]),
   // up over your roof, then over to the sheet of paper
-  call: rides(callPlan, (p) => [[p.done + 0.42, p.careful + 0.14], [p.careful + 0.52, p.paper + 0.08]]),
+  call: rides(callPlan, (p) => [[p.done + 0.54, p.careful + 0.22], [p.careful + 0.52, p.paper + 0.08]]),
   // on between the people and up to the one as large as the sky, then the microphone comes and turns
-  everybody: rides(everybodyPlan, (p) => [[p.after - 0.1, p.after + 0.66], [p.are - 0.45, p.are + 0.35]]),
+  everybody: rides(everybodyPlan, (p) => [[p.after + 0.04, p.after + 0.72], [p.are - 0.45, p.are + 0.35]]),
   // the last metres to Clark's house, then your hand comes with the can
   clarks: rides(clarksPlan, (p) => [[p.start, p.house], [p.end - 0.3, p.end]]),
   // down to the fence, the hand that writes, over to the note, the needle, along the planks

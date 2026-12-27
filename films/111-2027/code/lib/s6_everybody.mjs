@@ -30,8 +30,8 @@ const BASE = { high: 14, z: -9, pitch: -0.0878 };
 /** way 0 = the camera of S.12 in this world, 1 = our own */
 function camera(t, s, p, way) {
   const near = 0.8 * glide(t, [[p.start + 0.5, 0], [p.after + 0.2, 1]]);
-  const up = smooth(p.after - 0.16, p.after + 0.72, t) * (1 - smooth(p.are - 0.42, p.are + 0.3, t));
-  const past = smooth(p.after - 0.16, p.after + 0.72, t); // we go on between those in front
+  const past = smooth(p.after - 0.02, p.after + 0.78, t); // we go on between those in front, but not before FOR EVERYBODY has stood for 0.8 s
+  const up = past * (1 - smooth(p.are - 0.42, p.are + 0.3, t));
   let at = { high: BASE.high - 2 * past, z: BASE.z + 1.3 * near + 8 * past, pitch: BASE.pitch + 0.295 * up, cx: W / 2 };
   if (way < 1) {
     const from = pathCamera(t, timesOf(s, 'S.12', 'S.13'));
@@ -451,7 +451,10 @@ export function everybody(ctx, t, s, { way = 1, touch = true, pan = 0 } = {}) {
     town(ctx, see, 1);
   }
   const looksAway = 1 - s2(lin(0.7, 0.95, see.past)); // when they lie below the picture they are gone
-  for (const [i, text] of PAINT.entries()) paint(ctx, see, text, (n) => looksAway * s2(lin((i ? p.body : p.every) - 0.08 + 0.035 * n, (i ? p.body : p.every) + 0.14 + 0.035 * n, t)));
+  for (const [i, text] of PAINT.entries()) { // the long word comes quicker letter by letter, so that it is whole while everybody still stands
+    const [from, step] = i ? [p.body - 0.02, 0.018] : [p.every, 0.035];
+    paint(ctx, see, text, (n) => looksAway * s2(lin(from - 0.08 + step * n, from + 0.14 + step * n, t)));
+  }
   nine(ctx, see, t, p);
   if (way >= 1) rows(ctx, see, t, s, p, 1);
   crowd(ctx, see, t, p, way);

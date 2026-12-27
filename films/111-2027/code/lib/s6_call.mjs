@@ -38,8 +38,8 @@ const LOW = { at: [1.5, 0.9, -23.35], pitch: 0.252 };
 const DOLLY = 1.7; // so far we come closer until you have called
 const LOOKS_UP = 0.036; // and so much higher we look by then, so that the near ring stays whole below the upper edge
 function camera(t, p) {
-  const drift = glide(t, [[p.start - 1, 0], [p.done + 0.4, 1]]);
-  const up = smooth(p.done + 0.33, p.careful + 0.24, t); // not before the whole call could be read
+  const drift = glide(t, [[p.start - 1, 0], [p.done + 0.5, 1]]);
+  const up = smooth(p.done + 0.46, p.careful + 0.32, t); // not before the whole call has stood for 0.8 s
   const over = smooth(p.careful + 0.44, p.paper + 0.16, t);
   const calm = glide(t, [[p.paper - 0.4, 0], [p.end + 1, 1]]);
   const at = [mix(mix(LOW.at[0], 1.5, up), 3.35, over), mix(mix(LOW.at[1], 12.9, up), 12.0, over), mix(mix(LOW.at[2] + DOLLY * drift, -11.06, up ** 1.5), -6.3, over) + 0.3 * calm];
@@ -126,10 +126,10 @@ function call(c, see, t, p) {
     const [px, py] = way((first * all * (GROWS ** share - 1)) / g + 4, v * first * GROWS ** share);
     return see(behindGlass(base, px, py + 5 * Math.sin(1.4 * t - 5 * share), 9));
   };
-  const starts = [p.ask, p.ask + 0.17, p.ask + 0.32, p.waiting - 0.02, p.waiting + 0.3];
+  const starts = [p.ask, p.ask + 0.17, p.ask + 0.32, p.waiting - 0.02, p.waiting + 0.24];
   const word = [...CALL].map((_, i) => CALL.slice(0, i).split(' ').length - 1);
   const inWord = [...CALL].map((_, i) => i - (CALL.lastIndexOf(' ', i - 1) + 1));
-  typeOn(c, place, CALL, { size: 100, sp: 0.02, align: 'left', color: '#fff3d4', a: 1 - s2(lin(0.4, 0.72, see.up)), rise: 0.35, there: (i) => s2(lin(starts[word[i]] + 0.028 * inWord[i] - 0.05, starts[word[i]] + 0.028 * inWord[i] + 0.14, t)) });
+  typeOn(c, place, CALL, { size: 100, sp: 0.02, align: 'left', color: '#fff3d4', a: 1 - s2(lin(0.4, 0.72, see.up)), rise: 0.35, there: (i) => s2(lin(starts[word[i]] + 0.022 * inWord[i] - 0.05, starts[word[i]] + 0.022 * inWord[i] + 0.13, t)) });
 }
 
 /** What hangs in the middle of each ring */

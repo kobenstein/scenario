@@ -61,7 +61,7 @@ KJ und das Kind von Jack Clark sind echte Kinder: keine erfundene Kinderstimme, 
 | S.09 · KJ's | -0.29 | 15:44.12 | Durch die Scheibe hinaus und die Bahn hinunter: Glas, Wind, und der Morgen läuft zurück in den Abend, an dem alles anfing | Mitte nach vorn | 1,1 | 3 |
 | S.09 · landed | +0.00 | 15:45.22 | Weit hinten dreht KJs kleines Flugzeug seine Runde: ein einzelner, dünner Motor in sehr viel Nacht | rechts hinten | 3,4 | 1 |
 | S.09 · because * | +0.06 | 15:45.90 | Rebecca Ahrens-Nicklas sitzt mitten im dunklen Feld an ihrem Schreibtisch und schreibt: weiche Tasten, ungleichmäßig, jedes Wort überlegt, Grillen ringsum | links | 3,2 | 2 |
-| S.09 · down * | +0.07 | 15:47.40 | Ihre Buchstaben fallen aus dem Himmel ins Gras, und jeder ist eine Landelampe: zwanzig weiche Tupfer auf As und Es, die fernen zuerst, bis 949.4 | rechts hinten nach Mitte | 2,0 | 3 |
+| S.09 · down * | +0.07 | 15:47.40 | Ihre Buchstaben fallen aus dem Himmel ins Gras, und jeder ist eine Landelampe: zwanzig weiche Tupfer auf As und Es, die fernen zuerst (947.83 bis 948.28, die nahen 949.04 bis 949.31), bis 949.4 | rechts hinten nach Mitte | 2,0 | 3 |
 | S.09 · email * | -0.03 | 15:48.71 | KJs Flugzeug setzt zwischen ihnen auf: kleine Räder im Gras, ein Motor, der in den Leerlauf fällt. Sonst nichts, und keine Stimme | rechts | 0,7 | 4 |
 | S.10 · So * | -0.30 | 15:49.48 | Die Lampen lösen sich vom Boden, steigen und werden kalt: aus warmen Tupfern werden Glastöne | rechts nach oben | 1,0 | 3 |
 | S.10 · So | +0.12 | 15:49.90 | Du kommst durch hohes Gras: vier Schritte, Halme streichen am Mantel entlang, du bleibst stehen | links | 1,4 | 2 |
@@ -70,9 +70,9 @@ KJ und das Kind von Jack Clark sind echte Kinder: keine erfundene Kinderstimme, 
 | S.10 · a | +0.01 | 15:53.05 | TREATMENT steht im linken Ring: das G wird einen Moment dichter | links oben | 0,3 | 1 |
 | S.10 · permit | -0.06 | 15:53.93 | PERMIT im rechten, das B | Mitte oben | 0,3 | 1 |
 | S.10 · ask | -0.50 | 15:54.50 | Du legst die Hände an den Mund: Ärmel, ein tiefer Atemzug | links | 0,5 | 2 |
-| S.10 · ask * | +0.00 | 15:55.00 | WHAT ARE YOU WAITING FOR? verlässt deine Hände, klein bei dir und riesig am Himmel: fünf Stöße Atem (955.00, .17, .32, .53, .85) und ihr Echo über dem Feld. Kein gesprochenes Wort | links nach rechts oben | 1,3 | 3 |
-| S.11 · Somebody | +0.01 | 15:56.70 | Die Kamera steigt über das Dach zu den Ringen hinauf, der Ruf bleibt unten: Wind, das Gras wird leiser | Mitte nach oben | 1,05 | 3 |
-| S.11 · who's | +0.23 | 15:57.30 | Auf dem ersten Ring sitzt jemand im weißen Kittel auf einem Hocker und schreibt: ein Stift auf Papier, sorgfältig, ohne Eile | links der Mitte | 1,0 | 2 |
+| S.10 · ask * | +0.00 | 15:55.00 | WHAT ARE YOU WAITING FOR? verlässt deine Hände, klein bei dir und riesig am Himmel: fünf Stöße Atem (955.00, .17, .32, .53, .79) und ihr Echo über dem Feld. Kein gesprochenes Wort | links nach rechts oben | 1,3 | 3 |
+| S.11 · Somebody | +0.14 | 15:56.83 | Die Kamera steigt über das Dach zu den Ringen hinauf, der Ruf bleibt unten: Wind, das Gras wird leiser | Mitte nach oben | 1,05 | 3 |
+| S.11 · who's | +0.31 | 15:57.38 | Auf dem ersten Ring sitzt jemand im weißen Kittel auf einem Hocker und schreibt: ein Stift auf Papier, sorgfältig, ohne Eile | links der Mitte | 1,0 | 2 |
 | S.11 · or | -0.32 | 15:58.00 | Weiter zum zweiten Ring. Dort sitzt niemand, da hängt nur ein Blatt und flattert | Mitte rechts | 1,6 | 2 |
 | S.12 · And * | -0.36 | 15:59.54 | Das Blatt rutscht vom Ring und fliegt auf uns zu: Papier, das unterwegs steif und glatt wird | Mitte nach rechts | 0,9 | 3 |
 | S.12 · And | +0.05 | 15:59.95 | Wir sinken mit dem Blatt in deinen Garten hinunter, und der Ring zieht dicht über uns weg: ein großes Glas, das einmal tief aufsummt. Unten ist wieder Gras, und die Grillen kommen zurück | oben, sehr breit, dann unten | 0,6 | 3 |
@@ -87,8 +87,8 @@ KJ und das Kind von Jack Clark sind echte Kinder: keine erfundene Kinderstimme, 
 | S.13 · land * | +0.00 | 16:05.10 | Das erste setzt auf, weit hinten: ein weicher Stoß, Reifen fassen | Mitte hinten | 0,5 | 4 |
 | S.13 · for | +0.00 | 16:05.72 | FOR EVERYBODY läuft als Farbe über den Beton | Mitte unten | 0,6 | 2 |
 | S.13 · for * | +0.06 | 16:05.78 | Alle heben ihre Lampen, die vorn zuerst: eine Welle aus Stoff und dünnem Metall, die nach hinten läuft | beide Seiten, nah nach fern | 0,8 | 3 |
-| S.13 · and | -0.14 | 16:06.75 | Zwischen den Köpfen hindurch, der Blick geht nach oben: der Boden wird leise | Mitte nach oben | 0,9 | 2 |
-| S.13 · after * | +0.06 | 16:07.07 | Über unsere Köpfe herein kommt die eine, so breit, dass ihre Flügel nicht ins Bild passen, und sieht uns von vorn an: vier Triebwerke, so tief, dass man sie eher im Bauch hat als im Ohr, auf As, vollkommen ruhig. Sie kommt die ganze Zeit näher, und bei 969.1 bis 969.4 geht sie über uns weg | von hinten über uns nach vorn, dann wieder über uns weg, sehr breit | 2,4 | 4 |
+| S.13 · and | +0.00 | 16:06.89 | Zwischen den Köpfen hindurch, der Blick geht nach oben: der Boden wird leise | Mitte nach oben | 0,9 | 2 |
+| S.13 · after * | +0.15 | 16:07.16 | Über unsere Köpfe herein kommt die eine, so breit, dass ihre Flügel nicht ins Bild passen, und sieht uns von vorn an: vier Triebwerke, so tief, dass man sie eher im Bauch hat als im Ohr, auf As, vollkommen ruhig. Sie kommt die ganze Zeit näher, und bei 969.1 bis 969.4 geht sie über uns weg | von hinten über uns nach vorn, dann wieder über uns weg, sehr breit | 2,4 | 4 |
 | S.13 · superintelligence | -0.14 | 16:07.60 | SUPERINTELLIGENCE geht über ihrer Flosse an: siebzehn Buchstaben in einer halben Sekunde | oben, links nach rechts | 0,5 | 2 |
 | S.14 · Are * | -0.55 | 16:08.80 | Ein großes altes Mikrofon steigt vor uns auf: ein schwerer Fuß, eine Säule in ihrer Messinghülse | Mitte | 0,6 | 3 |
 | S.14 · Are | -0.10 | 16:09.25 | Sein Kopf dreht sich zu dir und rastet bei 969.75 ein: Rippen, ein Kugellager, klack | Mitte, groß | 0,5 | 3 |
