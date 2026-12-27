@@ -37,7 +37,7 @@ Im Paket liegen alle 60 Sprachaufnahmen mit Wortzeiten, elf Musikstücke, alle I
 
 ## Reihenfolge ab hier
 
-1. **Zuerst das „š“ reparieren, sonst läuft `pruefen.mjs` bei keinem Teil.** Der Name Gašper Beguš (Clip C1, 1:46) enthält ein Zeichen, das den Schriftdateien im Bausatz fehlt, und der Bausatz bricht dann ab. Den Namen nicht falsch schreiben. Google Fonts hat für Instrument Serif und Inter auch die Dateien „latin-ext“ mit diesem Zeichen: in `bausatz/fonts/` dazulegen und anmelden. Danach `npm test` und den Modell-Nachweis des Bausatzes neu (`bausatz/README.md`, letzter Abschnitt). Weil das alle Filme betrifft, vorher auf main nachsehen, ob es schon jemand gemacht hat.
+1. **„š“ ist repariert (27.12.):** `bausatz/fonts/InstrumentSerif.woff2` kennt jetzt š Š č Č ž Ž, aus derselben Ausgabe der Schrift. Alle alten Zeichen zeichnen Punkt für Punkt gleich, der Code des Bausatzes und sein Nachweis sind unverändert. Inter hat die Zeichen weiterhin nicht.
 2. **Hook und Teil 3 fertig bauen,** zwei Agenten nach `BAUBRIEF.md`. Beide lesen zuerst `bau-notizen/hook.md` und `bau-notizen/s3.md` und schreiben am vorhandenen Code weiter.
    - Hook: die Fundstellen unten reparieren, dann H.12, H.13 und der Übergang aus H.11 heraus (geplant in `lib/hook_path.mjs`). Der Riss in `lib/path.mjs` soll feiner werden, der Rand der Ringe in `lib/hook_volcano.mjs` glatter. Zuletzt `sheets/dinge.mjs`, der daraus `docs/dinge.jpg` zeichnet: Diesen Bogen brauchen alle anderen Agenten.
    - Teil 3: die Fundstellen unten reparieren, dann 3.31 bis 3.46. Zuletzt in Arbeit war 3.30 (`lib/s3_studies.mjs`), dort als Erstes nachsehen. Die Platzzahlen fehlen noch, `numbers` in `lib/s3_parts.mjs` ist leer. Kleine Korrekturen in `lib/s3_snow.mjs`.

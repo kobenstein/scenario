@@ -1,0 +1,66 @@
+# Lehren aus Film #111
+
+Übernommen aus dem Baubrief von #111 (gekürzt um Verweise auf dessen Code). Zeilennummern in Klammern meinen #111.
+
+**Menschen**
+- Schläuche als Arme, Kissen als Oberarme, Kartoffeln als Hände. Wer groß im Bild steht, bekommt `fullArm`: zwei Stücke, Ellbogen, Hand aus `hands.mjs`, die das Ding wirklich hält. Bei Händen am Ding zuerst den Berührungspunkt festlegen und die Hand von dort aus rechnen (`aim(punkt, 'grip', …)`).
+- Gesichter bleiben frei und ganz: kein Arm, kein Griff, kein Bildrand darüber.
+- Eine Geste muss ohne Ton zu lesen sein. Ein Schulterzucken sind beide Schultern, beide offenen Hände und der Kopf. Lachen ist der Kopf im Nacken und die Hand auf dem Bauch.
+- Ursache und Wirkung im selben Augenblick: Der Stich leuchtet auf der Berührung, die Hand zuckt zwei Bilder später zurück.
+- Wer weit weg sitzt oder steht, wird als Ganzes dunkler, nie nur der Körper ohne die Hände.
+- Mehrere Leute staffelst du in die Tiefe: einer riesig und angeschnitten, die anderen dahinter immer kleiner, sie verdecken einander. Gleich groß nebeneinander sind es Papierpuppen (4.33).
+- Ein echter Mensch, von dem der Satz spricht, steht mit dem Rücken zu uns oder ist fern. Von vorn ohne Gesicht ist er eine Schaufensterpuppe (2.11, 2.14).
+- Hände, um die es geht, sind das Hellste im Bild und liegen auf dunklem Grund (4.22).
+
+**Licht**
+- Milchig heißt: helle Flächen ohne tiefe Schatten. Tageslicht wird schnell so. Dunkle, farbige Wände und Böden, ein klares Licht, dunkler Vordergrund. Ziel im Mittel 79 bis 90, einzelne helle Bilder dürfen darüber liegen.
+- Dunkel auf dunkel ist genauso schlimm: Jedes Bild braucht ein klares Licht, das zeigt, wohin man schaut.
+- Steht das Licht hinter etwas, liegt alles, was zu uns zeigt, im Schatten, auch Bettkanten und Gesichter. Der Lichtfleck eines Fensters liegt nie auf der Wand, in der das Fenster ist.
+- Ein Schatten hat die Form des Dings, das ihn wirft. Vor und hinter ihm scheint die Sonne, sonst sieht man ihn nicht. Schneide ihn aus dem Licht heraus, statt Dunkel darüberzumalen.
+- Wolken und Laub bekommen Körper durch viele Lappen mit gemeinsamem Licht, nicht durch Umrisslinien. Flächen mit glatter Kante sehen gerechnet aus.
+- Flackert eine Lampe, flackert nur sie und ihr Schein, nicht der Hintergrund.
+
+**Bewegung**
+- Direkt nach der Werbung und direkt davor darf nichts stehen bleiben. Dort schalten Leute weg.
+- Eins nach dem anderen. Vier Dinge gleichzeitig sind Lärm, und nichts fliegt durch eine Schrift.
+- Viele kleine helle Formen, die sich einzeln drehen, flimmern (`BLITZ`). Lieber wenige große in gemeinsamer Richtung, im Schatten dunkler.
+- Ein Bild, das länger als 6 s steht, braucht eine Entwicklung, die man sieht, nicht nur eine Drift.
+
+**Übergänge**
+- Zwei Räume nie durcheinander blenden, auch nicht vier Bilder lang. Entweder läuft das Licht vom gemeinsamen Ding aus (runde Maske), oder der alte Raum verschwindet erst ganz im Nebel.
+- **Nie: ein Ding bleibt, alles andere fällt in Schwarz.** Das kostete Station 2 die Note (6 für Übergänge). Die alte Welt bleibt stehen, bis die neue da ist: Die neue wächst als Scheibe aus dem gemeinsamen Ding, oder sie wechselt hinter etwas, das das Bild kurz ganz schließt (Gras), oder das Ding trägt die neue Welt herein. Nirgends ein einfarbiges Bild.
+- Arme, Kameras und Schrift nie mit einer Bedingung ein- oder ausschalten. Sie kommen von außerhalb des Bildes. Drei Sprünge kamen daher, kein Werkzeug hat sie gemeldet.
+- Jedes Licht eines Übergangs ist vor dessen letztem Bild aus. Was sich öffnet, öffnet sich über den Bildrand hinaus und lässt keinen Keil vom alten Bild stehen.
+- Leuchtet am Ende des alten Bilds etwas Neues, benutzt der Übergang dieselbe Funktion dafür, sonst springt es (`KANTE`).
+
+**Dinge**
+- Das, worauf es im Satz ankommt, ist das Größte im Bild. Sechs kleine Dinge nebeneinander sind keins (2.37).
+- Keine abgenutzten Zeichen, die der Satz nicht nennt: Lupe, Stempel, leerer Stuhl, aufgeschnittenes Haus. Die Liste steht in `films/MOTIVE.md` unter „Abgenutzt“.
+- Wer spricht oder fragt, von dem kommt auch das Blatt mit der Frage (4.11).
+- Zählt der Satz etwas, stehen genau so viele im Bild (2.23: neun Tage, neun Lampen).
+
+**Schrift und Zahlen**
+- Schrift erscheint erst mit ihrem Wort. Vorher ist sie gar nicht da, auch nicht als Schatten oder Gravur. Sie kommt in mindestens vier Bildern.
+- Buchstaben so setzen, dass man Wörter liest. Zu weit gesperrt zerfallen sie. Keine Linie, Fuge oder Kante läuft durch sie hindurch.
+- Vergleiche sind wirkliche Dinge in zwei Reihen (Karten gegen Bolzen, Banner gegen Banner). Leuchtende Balken, die im Nichts schweben, sind eine Benutzeroberfläche.
+
+**Code**
+- `at()` startet hart. Bei großen hellen Flächen `s2` nehmen oder über fünf Bilder anschwellen lassen.
+- `smooth(a, b, t)` nur mit a kleiner als b, sonst ist es schon vorher fertig. Haltepunkte einer Fahrt müssen zeitlich aufsteigen.
+- In Schleifen mit `prng` zieht jedes Ding alle seine Zufallszahlen vor dem ersten `continue`, sonst springen die folgenden.
+- Farben immer sechsstellig: aus `'#fff'` macht `rgba()` ein Blau.
+- Eigene Mess-Skripte zeichnen höchstens 20 s Film je Programm, sonst läuft der Speicher voll.
+
+**Technik**
+- **So geht ein Übergang:** `out: { k: 'fn', lead: .5, dur: 1.3, fn(ctx, u, before, after, t, s) {…} }`. Ohne `k: 'fn'` wird er ohne Meldung zum harten Schnitt. Bei `u = 0` steht genau das alte Bild da, mit seiner Kamera, seinem Licht und seinen Spiegelungen, bei `u = 1` genau das neue. `s` gehört zum alten Bild, für Zeiten aus dem neuen `timesOf(s, '1.05', '1.06')` nehmen. Zeichnest du `before` oder `after` verkleinert, dann mit `scaled(…)`, sonst passt das Korn nicht.
+- **Fahrt mit Umkehr:** Der Zoom kommt genau dort zur Ruhe, wo das Bild wechselt, nur die Drehung läuft weiter.
+- **Was schneller oder langsamer wird, wird aufsummiert** (`spin(t, start, tempo, anlauf)`), nie `tempo(t) * t`: Das springt.
+- **Nichts taucht in einem einzigen Bild auf oder verschwindet so.** `pruefen.py` findet jede solche Stelle in der Vorschau, `pruefen.mjs` nicht. Die häufigsten Ursachen im Hook: Ein Ding neben oder hinter der Linse wird weggelassen, sein Lichtschein füllte aber noch das halbe Bild (erst ausblenden, dann weglassen, siehe `lampRow` in `lib/runway.mjs`). Ein Licht springt an (mindestens 0,2 s). Eine Fahrt kommt einer Fläche zu nah (höchstens 12 % Vergrößerung je Bild, sonst zählt sie als harter Schnitt).
+- **Schnelle Stellen melden:** Was in einem Bild besonders schnell ist, steht in seiner Zeile als `fast: (s) => [[s.w('falls'), s.w('falls') + .4]]`. Dort und in allen Übergängen rechnet der Endrender Bewegungsunschärfe.
+- **Nach einem echten Clip** liegen 0,9 s bis zum nächsten Satz, so lange stünde das letzte Bild des Clips still. `pre: 0.76` an der Zeile danach behebt das. Der Clip schließt sich in das Rechteck `screen: [x, y, breite]` dieser Zeile. War der Rahmen vorher nicht eckig, bringt sie mit `fromClip: { k: 'fn', … }` ihren eigenen Weg heraus mit: So wie er aufging, geht er auch zu (Vorbild: `helmetOpens` und `helmetCloses` in `lib/s3_crew.mjs`). Eigene Öffnungen zwischen zwei Clipbildern enden lassen, sonst meldet `pruefen.mjs` eine falsche `KANTE`.
+- **Bekannte Sprünge in den Figuren:** `personF` und `headF` von hinten wechseln die Wange, wenn sich der Kopf durch die Mitte dreht, außer `away` ist dort 1. Bei `plane` tauschen Lampen und Leitwerk in einem Bild die Seite, wenn `bank` genau 0 ist. Hände aus `hands.mjs`: Faust und Zeigehand springen leicht um `yaw` 230 und 249, der Griff um 71.
+- **Viele kleine Formen** (Blüten, Blätter, Halme) in Portionen von einigen Hundert füllen, nie als einen einzigen Pfad (das Beet brauchte so 63 s, jetzt 9 s). Halb Durchsichtiges nie überlappen lassen, das gibt Streifen. Auf einer eigenen Leinwand nie erst zeichnen und dann `translate()`. Gemalte Grasbüschel scheren statt drehen, sonst sieht man Kacheln.
+- **Fallen aus Station 2 und 4:** `prng` gibt für benachbarte Startwerte fast gleiche Zahlen, vorher mischen (`seedOf` in `s2_rain`). `destination-out` wirkt bei verschobenem Koordinatensystem erst ab dem Nullpunkt, vorher `setTransform` zurücksetzen. `form` ohne Umriss beschneidet auf den zuletzt gesetzten Pfad. `sh` lässt am Startpunkt eine Haarlinie. Der Schatten in `fullArm` springt, wenn der Ärmel genau quer zum Licht steht. `personF` mit `arms: 'reach'` beginnt mit gebeugtem Ellbogen und springt aus `'down'`. `plane` tauscht Ober- und Unterseite der Fläche, wenn man genau auf die Kante schaut, sein Fensterlicht springt von vorn (`lit: 0`) und geht bei 9,4 schlagartig aus. In `ring` kippt der Verlauf, wenn der halbe Ring hinter der Linse liegt. `switch` macht YES und NO nur in zehn Stufen heller.
+- **Schatten unter Menschen** sind nie eine harte Ellipse: ein weicher `halo` in Dunkel bindet die Füße an den Boden, dazu der geworfene Schatten. Im Übergang zwischen zwei Bildern bringt nur eines den Schatten mit, sonst liegt er doppelt und springt.
+- **Ein Sprung in einem einzelnen Bild** entgeht auch `pruefen.py`, wenn er klein ist. Station 4 fand so noch sechs: Vorschau Bild für Bild auf Spitzen gegen beide Nachbarbilder prüfen und jede ansehen.
+- `hand()` und `handInHand()` mit Ärmel nie mit `pitch: 0`, sonst zittert die Manschette. 0,6 genügt.
