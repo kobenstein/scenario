@@ -64,3 +64,16 @@
 - **Schatten unter Menschen** sind nie eine harte Ellipse: ein weicher `halo` in Dunkel bindet die Füße an den Boden, dazu der geworfene Schatten. Im Übergang zwischen zwei Bildern bringt nur eines den Schatten mit, sonst liegt er doppelt und springt.
 - **Ein Sprung in einem einzelnen Bild** entgeht auch `pruefen.py`, wenn er klein ist. Station 4 fand so noch sechs: Vorschau Bild für Bild auf Spitzen gegen beide Nachbarbilder prüfen und jede ansehen.
 - `hand()` und `handInHand()` mit Ärmel nie mit `pitch: 0`, sonst zittert die Manschette. 0,6 genügt.
+
+## Dazu aus der Kritik an #110 (Hook 7,5 und Teil 2a 7, 27.12.)
+- **Vor dem Bauen je Szene eine Zeile:** Was ist vorn angeschnitten, wohin läuft der Boden, woher kommt das Licht, von wo schauen wir (mindestens jedes dritte Bild von oben, von unten oder über eine Schulter)? Sonst wird es eine gerade Wand mit Bodenstreifen, daran hat 2a den Stil verloren.
+- Jede Szene hat ihren eigenen Ort und ihre eigene Farbe. Nie länger als 10 Sekunden dieselbe Wand, nicht den halben Teil in einer Farbe.
+- Vergleiche („dreißigmal“, „hundertmal“) sind zwei Handelnde, nie zwei Dinge mit Schrift.
+- Schlucken, Trinken, Anziehen, Halten: zuerst die Berührung festlegen und groß prüfen. Kein loser Ärmel, kein Armstumpf, kein Farbwechsel statt einer Handlung.
+- Wer höher als etwa 700 px ist, hat sichtbare Arme mit einer Aufgabe. `arms: 'pocket'` sieht nah wie eine Glocke aus.
+- Nie leeres Schwarz: Der Ort steht als dunkle Umrisse da, nur das Licht bewegt sich.
+- Ein Schild steht nach dem Ausschwingen noch 0,8 s, bevor der Übergang beginnt. Schrift wird von keinem Finger verdeckt.
+- Übergänge gehen durch ein Ding, das ohnehin im Bild ist, nicht jedes Mal als Fahrt an einer Wandkante vorbei.
+- Der Name eines gemerkten Bilds (`art`, `still`) nennt alles, was sich ändern kann. Sonst kommt ein altes Bild zurück, und `pruefen.mjs` merkt es nicht.
+- Großer Zoom auf eine teure Zeichnung: einmal in doppelter Dichte malen und das Bild fahren.
+- Tag und Nacht im Zeitraffer blitzt schnell: Nächte blasser machen.

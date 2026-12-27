@@ -4,10 +4,10 @@ Maßstab: [`PRUEFPUNKTE.md`](../../../../bausatz/PRUEFPUNKTE.md), Auftrag: [`KRI
 
 | Teil | Zeit | Runde 1 (vor dem Umbau) | Runde 2 | Stand |
 |---|---|---|---|---|
-| Hook | 0:00 bis 1:06 | | | angehalten am 25.12., H.01 bis H.11 gebaut |
+| Hook | 0:00 bis 1:06 | **7,5** (Satz 8, Stil 8, Motive 8,5, Bewegung 7, Übergänge 8,5, Abwechslung 7,5) | | umgebaut am 27.12., 10 von 11 Muss erledigt, Rest: Rechenzeit einzelner Bilder |
 | 1a | 1:06 bis 3:31 | | | offen |
 | 1b | 3:31 bis 5:36 | | | offen |
-| 2a | 5:38 bis 7:45 | | | offen |
+| 2a | 5:38 bis 7:45 | **7** (Satz 8, Stil 7, Motive 8, Bewegung 7, Übergänge 7,5, Abwechslung 7) | läuft | umgebaut am 27.12., 14 von 14 Muss erledigt |
 | 2b | 7:46 bis 9:43 | | | offen |
 | 2c | 9:44 bis 11:56 | | | offen |
 | 3 | 11:58 bis 15:24 | | | angehalten am 25.12., 3.01 bis 3.30 gebaut |

@@ -1,6 +1,6 @@
 # Film 110 · Stand des Baus
 
-Stand 27.12.2026, 15:35. **Konto B baut** (Branch `claude/project-thread-dz7r3k`). Text, Stimme, Clips, Musik, Untertitel und Bildliste sind fertig, der Film ist 21:15,8 lang. Gebaut sind 73 von 287 Zeilen: Hook, Teil 2a und Teil 3 bis 3.30. Hook und 2a sind gerade in der ersten Kritik. Nichts ist hochgeladen, kein Termin ist belegt.
+Stand 27.12.2026, 16:50. **Konto B baut** (Branch `claude/project-thread-dz7r3k`). Text, Stimme, Clips, Musik, Untertitel und Bildliste sind fertig, der Film ist 21:15,8 lang. Gebaut sind 73 von 287 Zeilen: Hook, Teil 2a und Teil 3 bis 3.30. Hook (7,5) und 2a (7) sind benotet und danach umgebaut, 2a wird gerade nachbenotet. Teil 3 wird fertig gebaut. Nichts ist hochgeladen, kein Termin ist belegt.
 
 **Weitermachen nach einem Abbruch:** Die Tabelle unten sagt, was steht. Die Notizen der Agenten liegen in `bau-notizen/`, die Berichte der Kritiker in `kritik/`, die Aufträge in `auftraege/`. Ein neuer Agent macht mit denselben Aufträgen dort weiter. Verbrauch: `../../verbrauch.md`.
 
