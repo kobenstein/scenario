@@ -1,9 +1,18 @@
 // Part 4a, rows 4.01 to 4.24: places three and two. Every place has a file of its own with its things and its pictures, here they only come together.
+import { books, crumbles, intoWall, lozenges } from '../lib/s4a_books.mjs';
+import { cellar, throughFire } from '../lib/s4a_cellar.mjs';
 import { yardFromAbove } from '../lib/s4a_chalk.mjs';
 import { marbles, opens } from '../lib/s4a_marbles.mjs';
 import { ride, rideFast } from '../lib/s4a_stairs.mjs';
+import { round, sunAt, terrace } from '../lib/s4a_terrace.mjs';
+import { intoBooks, rollTarget, unroll } from '../lib/s4a_unroll.mjs';
 
-export default () => [
+export default (T) => [
+  { id: '4.01', pre: T.G('Number three looks', 0, T.MR(6)) - T.MR(6), draw: cellar, out: throughFire(sunAt) }, // begins with the hard cut after the break
+  { id: '4.02', draw: terrace, out: round(unroll, rollTarget), fast: (s) => [[s.w('volcano') - 0.1, s.w('volcano') + 0.8]] },
+  { id: '4.03', draw: unroll, out: intoBooks, fast: (s) => [[s.r('4.04') + 2, s.r('4.04') + 2.6]] }, // with 4.04
+  { id: '4.05', draw: books, out: intoWall },
+  { id: '4.06', draw: lozenges, out: crumbles },
   { id: '4.07', draw: yardFromAbove, fast: (s) => [[s.w('prime') - 1.7, s.w('prime') + 0.6], [s.w('seven') - 0.5, s.w('eleven') + 0.4]] },
   { id: '4.08', draw: marbles, fast: (s) => [[s.a - 0.5, s.a + 0.6], [s.r('4.09') + 0.25, s.r('4.09') + 0.8]], out: opens }, // with 4.09
   { id: '4.10', draw: ride, fast: rideFast }, // one ride, runs through 4.11, 4.12 and 4.13
