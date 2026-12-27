@@ -188,7 +188,8 @@ export function football(ctx, x, y, long, tilt, { roll = 0, l = 0.3, r = 1, squa
     const skin = (q) => { q.moveTo(-50, 0); q.bezierCurveTo(-36, -30, -16, -31, 0, -31); q.bezierCurveTo(16, -31, 36, -30, 50, 0); q.bezierCurveTo(36, 30, 16, 31, 0, 31); q.bezierCurveTo(-16, 31, -36, 30, -50, 0); q.closePath(); };
     const [cos, sin] = [Math.cos(tilt), Math.sin(tilt)];
     const sun = ([px, py]) => [px * cos + py * sin, -px * sin + py * cos]; // the light stays where it is while the ball tilts
-    form(c, skin, '#a5552f', sh(...sun([-34, 30]), ...sun([8, -8]), '#4f2138', 0.95), sh(...sun([40, -30]), ...sun([-6, 6]), '#ffb676', 0.95 * r), sh(...sun([-50, -10]), ...sun([-20, 0]), '#ffb676', 0.6 * l), (q) => {
+    // its light stays darker than the evening sky: in the colour of the sky the tip was gone, and the ball ended at its white stripe
+    form(c, skin, '#a5552f', sh(...sun([-34, 30]), ...sun([8, -8]), '#4f2138', 0.95), sh(...sun([40, -30]), ...sun([-6, 6]), '#d98f58', 0.9 * r), sh(...sun([-50, -10]), ...sun([-20, 0]), '#d98f58', 0.6 * l), (q) => {
       for (const s of [-1, 1]) form(q, limb([[s * 31, -34], [s * 35, 0], [s * 31, 34]], [2.6, 3, 2.6], 16), P.cream);
       const front = Math.cos(roll);
       if (front > 0.05) { // the lace
