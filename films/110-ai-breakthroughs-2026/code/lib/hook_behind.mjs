@@ -47,7 +47,7 @@ function pane(ctx, x, y, w, t, fog = 1) {
   const [wide, high] = PANE_BOX.map((size) => size * k);
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
-  ctx.globalAlpha *= 0.34 * fog;
+  ctx.globalAlpha *= 0.46 * fog;
   ctx.drawImage(clouds(), x - wide / 2 + osc(t, 34, 1, 2.3) * k, y - high / 2 + osc(t, 20, 4, 2.3) * k, wide, high);
   ctx.restore();
   ctx.drawImage(paneEdge(), x - wide / 2, y - high / 2, wide, high);
@@ -85,16 +85,22 @@ function stethoscope(ctx, y, tall) {
 
 const LEAN = -0.075;
 /**
- * The doctor and you, shoulder to shoulder. He looks straight at the scan with his head on one side, and then you do just the same
- * gold 0..1 light in their backs · down 0..1 the scan has sunk, they look down at it
+ * The doctor and you, shoulder to shoulder. He leans his head to one side, puts a hand over his brow and looks straight at the scan, and then you do just the same: his mirror image
+ * gold 0..1 light in their backs · down 0..1 the scan has sunk, they let the arm fall and look down at it
  */
 function theTwo(ctx, S, t, { straight, like }, { gold = 0, down = 0 } = {}) {
   const same = bk(lin(like - 0.06, like + 0.42, t), 1.3);
   const closer = s2(lin(straight - 0.15, straight + 0.55, t));
   const glass = s2(lin(420, 702, YOU.h * S.k(1))); // 1 = they stand right before us, in the light of the film
   const light = { dark: mix(0.42, 0.06, glass), tint: gold > 0.4 ? GOLD.light : FILM_LIGHT, l: mix(0.5, 0.8, Math.max(glass, gold)), r: mix(0.5, 0.8, Math.max(glass, gold)), shade: mix(0.6, 0.35, glass), arms: 'pocket', t };
-  person(ctx, S, 'colleague', { ...light, x: 0.7, z: 1.06 - 0.09 * closer, h: 1.76, tilt: LEAN + osc(t, 0.014, 2, 1.9), turn: 0.1, nod: mix(0.1, -0.5, down), worn: stethoscope, still: 'looks' });
+  const his = lin(straight - 0.2, straight + 0.4, t) * (1 - down);
+  const yours = lin(like - 0.06, like + 0.42, t) * (1 - down);
+  person(ctx, S, 'colleague', {
+    ...light, x: 0.7, z: 1.06 - 0.09 * closer, h: 1.76, tilt: LEAN * mix(0.4, 1, closer) + osc(t, 0.014, 2, 1.9), turn: 0.1, nod: mix(0.1, -0.5, down), worn: stethoscope, peer: [-1, his],
+    still: his === 0 ? 'looks' : his === 1 ? 'peers' : '',
+  });
   person(ctx, S, 'you', {
+    peer: [1, yours],
     ...light, x: 1.21, z: 1 - 0.03 * clamp(same), tilt: LEAN * same + osc(t, 0.01, 5, 1.3), turn: mix(-0.6, 0.1, clamp(same)), nod: mix(mix(0.2, 0.1, clamp(same)), -0.5, down),
     still: same === 0 ? 'looks at him' : t > like + 0.42 ? 'looks too' : '',
   });

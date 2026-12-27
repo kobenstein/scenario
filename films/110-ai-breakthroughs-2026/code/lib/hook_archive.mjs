@@ -2,7 +2,8 @@
 //   eye(VIEW.tabs), ride(t, [[second, VIEW.x], …])     the camera and its one unbroken way
 //   person(ctx, S, 'you', { x, z, dark, tint, … })     somebody between the rows, in clothes for the night
 //   turned(ctx, filmBack(), x, y, [w, h], angle)       the sheet turned about its upright middle · cornersOf(x, y, w, angle) its corners
-import { art, canvas, clamp, glide, memo, mixHex, personF, stage } from '../../../../bausatz/index.mjs';
+import { art, canvas, clamp, form, glide, limb, lin, memo, mix, mixHex, personF, rgba, s2, scaled, sh, stage } from '../../../../bausatz/index.mjs';
+import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { WHO } from './look.mjs';
 import { SHEET, sheet } from './scan.mjs';
 
@@ -38,16 +39,56 @@ export const dressed = (who, dark, tint = '') => {
   });
 };
 const LARGE = 1560;
+const GLOVE = { pose: mixPose(POSE.flat, POSE.open, 0.15), yaw: -112, pitch: 0, roll: -80, side: 'left', sleeve: false, lines: 0 };
+/**
+ * One arm comes out of its pocket and lies over the brow like the shade of a lamp: somebody who really looks. In units of the body, feet at 0
+ * side 1 = the arm at the right in the picture · up 0..1 its way
+ */
+function peeringArm(c, look, side, up, { l, r, shade = 0.6 }) {
+  const [first, late] = [s2(lin(0, 0.8, up)), s2(lin(0.12, 1, up))];
+  const elbow = [mix(158, 236, first), mix(-606, -776, first)];
+  const wrist = [mix(108, 136, late) + 96 * Math.sin(Math.PI * late), mix(-478, -944, late)];
+  const [base, lit, deep] = look.coat;
+  c.save();
+  c.scale(side, 1);
+  if (up > 0.08) {
+    const away = Math.atan2(wrist[1] - elbow[1], wrist[0] - elbow[0]); // the hand follows the forearm, and lies level at the end
+    const roll = mix((away * 180) / Math.PI + 90, GLOVE.roll, s2(lin(0.45, 1, up)));
+    const reach = mix(26, 58, late);
+    const turn = ((roll - 90) * Math.PI) / 180;
+    hand(c, wrist[0] + reach * Math.cos(turn), wrist[1] + reach * Math.sin(turn), 128 * s2(lin(0.04, 0.3, up)), { ...GLOVE, roll, look, elbow, l: side < 0 ? r : l, r: side < 0 ? l : r, shade: 0.5 });
+  }
+  const [ax, ay] = [0, 1].map((axis) => (wrist[axis] - elbow[axis]) / Math.hypot(wrist[0] - elbow[0], wrist[1] - elbow[1])); // along the forearm
+  const onSleeve = (along, across) => [wrist[0] + ax * along - ay * across, wrist[1] + ay * along + ax * across];
+  form(c, limb([[98, -768], elbow, wrist], [47, 46, 36]), base,
+    sh(elbow[0] - 60, elbow[1] + 74, elbow[0] - 6, elbow[1] - 50, deep, shade * 1.15), sh(elbow[0] + 60, elbow[1] - 40, elbow[0] - 8, elbow[1] - 10, lit, 0.7 * (side < 0 ? l : r)),
+    (q) => { // the hem of the cuff
+      form(q, [onSleeve(8, -60), onSleeve(8, 60), onSleeve(60, 60), onSleeve(60, -60)], mixHex(deep, '#0a1040', 0.45));
+    });
+  c.restore();
+}
+
 /**
  * Somebody in the archive, seen from the front. tilt = radians the whole person leans to the side, from the hip · worn(ctx, foot y, tall) = what else hangs on them
  * still = a name for this pose: as long as they are large, they are a picture that only moves and leans. All other options as for personF()
+ * peer = [side, 0..1]: this arm goes up over the brow, the other one stays in its pocket (with arms: 'pocket')
  */
-export function person(ctx, S, who, { x, z, h = YOU.h, dark = 0.4, tint, tilt = 0, worn, still, t = 0, ...pose }) {
+export function person(ctx, S, who, { x, z, h = YOU.h, dark = 0.4, tint, tilt = 0, worn, still, peer: [side, up] = [1, 0], t = 0, ...pose }) {
   const [px, py] = S.pt(x, 0, z);
   const tall = h * S.k(z);
   const figure = (c, y, size, moment) => {
-    personF(c, 0, y, size, { ...dressed(who, dark, tint), ...pose, t: moment });
+    const all = { ...dressed(who, dark, tint), ...pose, t: moment };
+    personF(c, 0, y, size, up > 0 ? { ...all, arms: 'none' } : all);
+    if (up > 0) { // the other half of the picture keeps its arm
+      c.save();
+      c.beginPath();
+      c.rect(side > 0 ? -size : 0, y - 1.2 * size, size, 1.3 * size);
+      c.clip();
+      personF(c, 0, y, size, all);
+      c.restore();
+    }
     worn?.(c, y, size);
+    if (up > 0) scaled(c, 0, y, size / 1000, (q) => peeringArm(q, all.look, side, up, all));
   };
   ctx.save();
   ctx.translate(px, py - 0.46 * tall);
