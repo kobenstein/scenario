@@ -205,8 +205,9 @@ function lunch(ctx, t, m, { come = 1, above = 0, sheet = null, flood = 0, ink = 
     page(c, t, {
       lamp: [(cam.x + LAMP.x * cam.s - place.x) / cam.s, (cam.y + LAMP.y * cam.s - above - place.y) / cam.s], w: place.w / cam.s, h: place.h / cam.s, corner: place.corner,
       flood, ink, mark: s2(lin(m.shines, m.shines + 0.55, t)),
-      behind: come < 1 ? null : (q) => {
+      behind: come <= 0.6 ? null : (q) => {
         q.save();
+        q.globalAlpha *= lin(0.6, 1, come);
         q.globalCompositeOperation = 'multiply';
         form(q, fingersBehind, 'rgba(196,128,98,.6)');
         q.restore();
@@ -247,6 +248,8 @@ export const screenToPage = (next) => ({
     if (dark > 0) form(ctx, (q) => q.roundRect(screen.x - screen.w / 2, screen.y - screen.h / 2, screen.w, screen.h, screen.corner), `rgba(13,19,64,${dark})`);
     ctx.restore();
     const go = s2(lin(0, 0.86, u));
+    ctx.save();
+    ctx.globalAlpha *= lin(0, 0.16, u); // the light of the press grows into the white page
     lunch(ctx, t, m, {
       come: s2(lin(0.3, 1, u)), above: way * (1 - tilt), flood: mix(1, 0.5, s2(lin(0.45, 1, u))), ink: s2(lin(0.32, 0.8, u)),
       sheet: {
@@ -254,6 +257,7 @@ export const screenToPage = (next) => ({
         w: mix(screen.w, PAGE.w * cam.s, go), h: mix(screen.h, PAGE.h * cam.s, go), turn: mix(0, turn, go) + 0.05 * Math.sin(Math.PI * go), corner: mix(screen.corner / cam.s, 2, go),
       },
     });
+    ctx.restore();
   },
 });
 

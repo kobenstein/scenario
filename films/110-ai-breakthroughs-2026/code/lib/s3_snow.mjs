@@ -21,12 +21,12 @@ const shadowEdge = () => memo('shadow edge', () => my.treetops(-140, 2080, (x) =
 export const sunnySnow = () => memo('sunny snow', () => plate(2120, 900, (x, y) => {
   const fold = 0.5 * Math.sin(x * 0.0046 + y * 0.0026 + 0.6) + 0.32 * Math.sin(x * 0.0098 - y * 0.0061 + 2.1) + 0.18 * Math.sin(x * 0.021 + y * 0.013);
   return clamp(0.7 + 0.24 * fold - 0.14 * (x / 2120) + 0.08 * (y / 900));
-}, [[0, '#6d86c9'], [0.36, '#a3b4e2'], [0.58, '#e5cfd0'], [0.78, '#ffe9c2'], [1, '#fff8ea']], { grain: 0.5, seed: 3 }));
+}, [[0, '#4a62ad'], [0.36, '#8290c8'], [0.58, '#c3a0b2'], [0.78, '#eebf92'], [1, '#ffe3b2']], { grain: 0.5, seed: 3 }));
 export const shadySnow = () => memo('shady snow', () => plate(2120, SLOPE_H - 400, (x, y) => {
   const fold = 0.5 * Math.sin(x * 0.0036 + y * 0.0031 + 1.9) + 0.34 * Math.sin(x * 0.0082 - y * 0.0052 + 0.7) + 0.16 * Math.sin(x * 0.017 + y * 0.012);
   return clamp(0.5 + 0.24 * fold + 0.1 * Math.cos((y / 1600) * 5));
 }, [[0, '#1b2e6c'], [0.4, '#31509f'], [0.7, '#5674c0'], [1, '#86a0dc']], { grain: 0.5, seed: 9 }));
-const morningSky = () => memo('morning sky', () => plate(2120, 420, (x, y) => clamp(1.02 - Math.hypot((x - 330) / 1500, (y - 260) / 520)), [[0, '#6f86c8'], [0.35, '#a7a9d8'], [0.62, '#f1c7b4'], [0.85, '#ffdf9f'], [1, '#fff4d2']], { grain: 0.3 }));
+const morningSky = () => memo('morning sky', () => plate(2120, 420, (x, y) => clamp(1.02 - Math.hypot((x - 330) / 1500, (y - 260) / 520)), [[0, '#4a62ad'], [0.35, '#7f83c0'], [0.62, '#d9a19c'], [0.85, '#fbc98a'], [1, '#ffe9b8']], { grain: 0.3 }));
 
 /** Trees that stand on the slope: [x, y of the foot, height, kind] */
 const TREES = [
@@ -404,11 +404,11 @@ function snowWords(ctx, S, t, s) {
     ctx.restore();
   };
   const label = (text, colour, when) => (c) => type(c, text, 0, 0, { size: 42, font: 'sans', weight: 700, sp: 7, color: colour, a: s2(lin(when, when + 0.4, t)) });
-  onSnow([84, 292], label('WITH SOFTWARE', '#3f5cae', s.w('eighty') - 0.35));
-  onSnow([74, 500], (c) => pressWord(c, t, '80', 372, 0, 0, s.w('eighty') - 0.08, SUNLIT, { deep: 11, sp: 6 }));
-  onSnow([80, 604], (c) => pressWord(c, t, 'OF 100', 148, 0, 0, s.w('out of'), SUNLIT, { lag: 0.13, deep: 6 }));
-  onSnow([74, 838], label('WITHOUT', '#e6edff', s.w('Without') - 0.06));
-  onSnow([352, 846], (c) => pressWord(c, t, '74', 250, 0, 0, s.w('seventy-four') - 0.08, SHADED, { deep: 6, sp: 4 }));
+  onSnow([134, 292], label('WITH SOFTWARE', '#24397f', s.w('eighty') - 0.1));
+  onSnow([124, 500], (c) => pressWord(c, t, '80', 372, 0, 0, s.w('eighty') - 0.08, SUNLIT, { deep: 11, sp: 6 }));
+  onSnow([130, 604], (c) => pressWord(c, t, 'OF 100', 148, 0, 0, s.w('out of'), SUNLIT, { lag: 0.13, deep: 6 }));
+  onSnow([114, 838], label('WITHOUT', '#e6edff', s.w('Without') - 0.06));
+  onSnow([380, 846], (c) => pressWord(c, t, '74', 250, 0, 0, s.w('seventy-four') - 0.08, SHADED, { deep: 6, sp: 4 }));
 }
 
 /** Your own arm comes up at the edge of the picture and waves back */
@@ -435,7 +435,7 @@ function sceneValley(ctx, t, s, parts = {}) {
       const x = SQUARE.x - 30 + i;
       return S.fl(x, lightEnds(x, sun, back));
     });
-    form(ctx, [...rim, S.fl(SQUARE.x + 60, 160), S.fl(SQUARE.x - 60, 160)], '#ffe9c6', (c) => c.drawImage(sunnySnow(), -100, Math.min(0, S.yh + 200), 2120, 1240));
+    form(ctx, [...rim, S.fl(SQUARE.x + 60, 160), S.fl(SQUARE.x - 60, 160)], '#d9a48c', (c) => c.drawImage(lateSnow(), -100, Math.min(0, S.yh + 200), 2120, 1240), (c) => treeShadows(c, S));
   }
   if (t > eighty - 1) snowWords(ctx, S, t, s);
   hundredWomen(ctx, S, t, s, sun, back, near);
@@ -449,6 +449,22 @@ function sceneValley(ctx, t, s, parts = {}) {
     line(ctx, reach, { t, w: 6, alive: sun > 0.1 ? 1 : 0.15 });
   }
   yourWave(ctx, t, s);
+}
+/** The square in the low sun: warm only where the light grazes it, blue in every fold and towards the right */
+const lateSnow = () => memo('late snow', () => plate(2120, 1240, (x, y) => {
+  const fold = 0.5 * Math.sin(x * 0.0046 + y * 0.0056 + 0.6) + 0.32 * Math.sin(x * 0.0098 - y * 0.0101 + 2.1) + 0.18 * Math.sin(x * 0.021 + y * 0.019);
+  return clamp(0.86 + 0.22 * fold - 0.42 * (x / 2120) - 0.1 * (y / 1240));
+}, [[0, '#33478f'], [0.3, '#5f6fb4'], [0.5, '#a58bb0'], [0.68, '#dda48e'], [0.85, '#f7c88f'], [1, '#ffe2ad']], { grain: 0.5, seed: 3 }));
+/** Shadows of the forest on the left. They lie across the lit snow: [x, z] of their foot and how far they reach, in metres */
+const FOREST_SHADOWS = [[6, 58, 27, 2.6], [10, 47, 15, 2.1], [15, 64, 24, 2.8], [23, 62, 17, 2.2], [31, 66, 26, 3], [38, 58, 22, 2.6]];
+function treeShadows(ctx, S) {
+  for (const [x, z, long, wide] of FOREST_SHADOWS) {
+    const [dx, dz] = [0.52 * long, -0.85 * long]; // the sun stands on the left behind them
+    const teeth = Array.from({ length: 13 }, (_, i) => [i / 12, wide * (1 - i / 12) * (i % 2 ? 0.62 : 1) + 0.05]);
+    const at2 = (u, side) => S.fl(x + dx * u + side * 0.85, z + dz * u + side * 0.52);
+    if (z + dz + S.d < 1.5) continue;
+    form(ctx, [...teeth.map(([u, w]) => at2(u, w)), ...teeth.toReversed().map(([u, w]) => at2(u, -w))], 'rgba(52,72,146,.72)');
+  }
 }
 
 /** From the slope into the valley: the skis swing round from towards us to the right, a big spruce passes behind them, and behind it lies the flat country */
@@ -465,9 +481,11 @@ const intoTheValley = (next) => ({
     ctx.drawImage(left, -shift, 0);
     ctx.drawImage(right, W - shift, 0);
     const passing = (x, y, h, kind, speed, flip = false) => my.spruce(ctx, (1 + x) * W - speed * shift, y, h, { kind, shade: 1, flip });
-    passing(0.24, 1190, 900, 3, 1.25);
-    passing(-0.2, 1250, 1050, 4, 0.84, true);
-    passing(0, 1380, 1900, 1, 1);
+    passing(0.24, 1190, 900, 3, 1.42);
+    passing(0.19, 1250, 1050, 4, 1.38, true);
+    // the big one hides the seam between the two pictures. It comes from outside of the picture and leaves it again
+    const beside = 800 * (1 - s2(lin(0, 0.24, e)) - s2(lin(0.76, 1, e)));
+    my.spruce(ctx, W - shift + beside, 1900, 3000, { kind: 1, shade: 1 });
     const S = valleyCamera(t, next);
     swingRound(ctx, e, t, now, frontSkis(S, t, next));
     ctx.save();

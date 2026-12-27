@@ -6,7 +6,7 @@ import {
 import { handAt } from '../../../../bausatz/hands.mjs';
 import { line, lit } from './line.mjs';
 import { crowd, GOLD, WHO } from './look.mjs';
-import { bathroomWindow, handNow, sceneHand } from './s3_force.mjs';
+import { bathroomWindow, handNow, sceneHand, windowGlow } from './s3_force.mjs';
 import * as my from './s3_parts.mjs';
 
 const STOREY = 430;
@@ -24,13 +24,17 @@ const eye = ([x, y, horizon, zoom]) => {
   return { x, y, horizon, zoom, k, put: (px, py, z = 0) => [W / 2 + (px - x) * k(z), horizon + (y - py) * k(z)] };
 };
 function houseEye(t, s) {
-  const [start, grown, down, land] = [s.a + 0.55, s.w('equations') + 0.75, s.w('without') - 0.3, s.w('foundation') - 0.12];
-  const [cellar, up, near] = [s.w('Now a machine') - 0.35, s.w('relief') - 0.86, s.w('upstairs') - 0.85];
+  const [start, grown, down, land] = [s.a + 0.55, s.w('equations') + 0.45, s.w('without') - 1.15, s.w('foundation') + 0.1];
+  const [cellar, up, near] = [s.w('Now a machine') - 0.35, s.w('relief') - 1.0, s.w('upstairs') - 0.75];
+  const top = up + 1.5;
   const roof = [0, ROOF + 1019, -372, 1.35];
   const base = kf(t, [
     [start, [0, 304, 540, 1]], [grown, [0, ROOF - 0.55 * STOREY, 560, 0.84], (u) => u * u * (3 - 2 * u) * 0.55 + u * 0.45], [down, [0, ROOF - 0.5 * STOREY, 560, 0.84]], [land, [215, 118, 585, 1.5]],
-    [cellar, [222, 110, 585, 1.53]], [cellar + 0.95, [0, -322, 404, 1]], [up, [0, -318, 402, 1.02]], [up + 1.12, roof], [near, [0, ROOF + 1012, -368, 1.36]], [near + 1.05, [205, ROOF + 724, -532, 1.9]],
+    [cellar, [222, 110, 585, 1.53]], [cellar + 0.95, [0, -322, 404, 1]], [up, [0, -318, 402, 1.02]], [top, roof], [near, [0, ROOF + 1012, -368, 1.36]], [near + 1.05, [205, ROOF + 724, -532, 1.9]],
   ]);
+  // on its two long ways the camera steps back until it sees the whole house. Close by, one lit floor after the other rushed past and flashed
+  const away = Math.sin(Math.PI * s2(lin(down, land, t))) + Math.sin(Math.PI * s2(lin(up, top, t)));
+  base[3] *= 1 - 0.56 * away;
   return eye(base);
 }
 /** How far a storey has grown, 0..1 */
@@ -57,7 +61,7 @@ function outsideTheHouse(ctx, v) {
   }, 13, 3));
   ctx.save();
   ctx.globalAlpha *= 0.5;
-  for (const k of [-1, 0]) ctx.drawImage(clouds, -190, 40 + ((0.55 * v.y * v.zoom) % 900) + 900 * k, 2300, 900);
+  for (const k of [-1, 0]) ctx.drawImage(clouds, -190, 40 + ((0.3 * v.y) % 900) + 900 * k, 2300, 900);
   ctx.restore();
   const [, street] = v.put(0, 0, 900);
   if (street > -200 && street < H + 900) {
@@ -80,7 +84,8 @@ function sheetOf(c, x, y, w, h, turn, seed, tint = '#efe6cf') {
   c.rect(0, 0, w, h);
   c.clip();
   const size = Math.min(0.3 * w, 0.62 * h, 46);
-  for (let line = 0; line * size * 1.25 < h - size * 0.5; line++) type(c, FORMULAS[(seed * 5 + line * 7) % FORMULAS.length], 0.08 * w + random() * 0.12 * w, size * (1.05 + 1.25 * line), { size: size * mix(0.7, 1, random()), font: 'italic', color: '#27367c', a: 0.85 });
+  if (size < 26) form(c, [[0.1 * w, 0.4 * h], [0.8 * w, 0.4 * h], [0.8 * w, 0.52 * h], [0.1 * w, 0.52 * h]], '#7480b0'); // too flat to read: a stroke
+  else for (let line = 0; line * size * 1.25 < h - size * 0.5; line++) type(c, FORMULAS[(seed * 5 + line * 7) % FORMULAS.length], 0.08 * w + random() * 0.12 * w, size * (1.05 + 1.25 * line), { size: size * mix(0.7, 1, random()), font: 'italic', color: '#27367c', a: 0.85 });
   c.restore();
 }
 /** The front edge of a floor: sheets on top of each other, others hanging over like shingles. 1280 px wide, SLAB + 60 high */
@@ -117,7 +122,8 @@ function yearSign(ctx, v, i, u, t) {
     c.translate(-165, 22);
     c.transform(1, 0, 0.05 * Math.sin(t * 1.5 + i) + 0.3 * (1 - bk(fall, 2)), Math.max(0.02, bk(fall, 1.4)), 0, 0);
     form(c, [[-122, 0], [122, 0], [126, 128], [-120, 132]], '#f3e9d2', sh(-126, 0, 60, 90, '#fffaf0', 0.95), sh(130, 140, -10, 50, '#a08fc0', 0.75));
-    type(c, YEARS[i], 2, 102, { size: 122, align: 'center', color: '#1b2769' });
+    const seen = 1 - lin(730, 800, py); // on their way down they fade before they reach the subtitles
+    if (seen > 0) type(c, YEARS[i], 2, 102, { size: 122, align: 'center', color: '#1b2769', a: seen });
   });
 }
 
@@ -754,7 +760,7 @@ export const handToHouse = (next) => ({
         c.translate(-W / 2, -440);
         c.drawImage(bathroomWindow(), -60, -60);
       });
-      halo(ctx, 830, 420, 900, '#fff3d2', 0.42, { grain: 0.5 });
+      windowGlow(ctx);
       ctx.restore();
     }
     const at0 = handAt(now.x, now.y + low, now.size, now.options);
@@ -774,6 +780,7 @@ export const handToHouse = (next) => ({
       shell(ctx, v, -1, t, next);
     } else {
       const inside = my.sheet(1, (c) => {
+        outsideTheHouse(c, v);
         foundation(c, v, t, next);
         street(c, v);
         storey(c, v, 0, t, next);

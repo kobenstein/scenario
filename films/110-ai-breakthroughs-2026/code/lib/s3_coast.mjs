@@ -81,10 +81,10 @@ function lens(t, s) {
 }
 
 // ── sky, land, road, sand, sea: all of them run along the road, so every edge is level on screen ──
-const morning = () => memo('morning at the coast', () => plate(W + 80, 1000, (x, y) => clamp(1.02 - Math.hypot((x - 1560) / 2300, (y - 700) / 900) + 0.02 * Math.sin(x * 0.004 + 2)), [[0, '#5a83c8'], [0.3, '#7fa9dc'], [0.55, '#b9d2e8'], [0.76, '#f4e3c8'], [0.92, '#ffe3a4'], [1, '#fff6d8']], { grain: 0.3 }));
+const morning = () => memo('morning at the coast', () => plate(W + 80, 1000, (x, y) => clamp(1.02 - Math.hypot((x - 1560) / 2300, (y - 700) / 900) + 0.02 * Math.sin(x * 0.004 + 2)), [[0, '#24497f'], [0.3, '#3d74a4'], [0.55, '#7fa3ac'], [0.76, '#dfa97e'], [0.92, '#ffc476'], [1, '#ffe6ac']], { grain: 0.3 }));
 const streaks = () => soft('morning streaks', 2200, 500, (c) => {
   for (const [x, y, w, h] of [[300, 120, 420, 26], [420, 150, 300, 20], [980, 60, 520, 30], [1240, 92, 320, 20], [1750, 200, 460, 28], [1600, 236, 340, 20], [620, 330, 380, 20], [2000, 380, 300, 18]]) {
-    for (const [dx, dy, k] of [[-0.24, 0.3, 0.7], [0.2, 0.1, 0.9], [0, -0.7, 0.5], [0.44, 0.8, 0.5]]) form(c, (q) => q.ellipse(x + dx * w, y + dy * h, (k * w) / 2, 0.52 * h, 0, 0, 7), '#dfe6f2', sh(x + w / 2, y + h, x - w / 3, y - h, '#fff0cc', 0.9));
+    for (const [dx, dy, k] of [[-0.24, 0.3, 0.7], [0.2, 0.1, 0.9], [0, -0.7, 0.5], [0.44, 0.8, 0.5]]) form(c, (q) => q.ellipse(x + dx * w, y + dy * h, (k * w) / 2, 0.52 * h, 0, 0, 7), '#7f8fae', sh(x + w / 2, y + h, x - w / 3, y - h, '#ffc998', 0.9));
   }
 }, 12, 3);
 /** A band of ground between z0 (near) and z1 (far) */
@@ -105,28 +105,28 @@ function ground(ctx, t, v) {
     ctx.globalAlpha *= 0.8;
     ctx.drawImage(streaks(), -140 + 6 * t % 40, horizon - 620, 2200, 500);
     ctx.restore();
-    form(ctx, [[-20, horizon - 1], [W + 20, horizon - 1], [W + 20, H], [-20, H]], '#86ab8f');
+    form(ctx, [[-20, horizon - 1], [W + 20, horizon - 1], [W + 20, H], [-20, H]], '#3a6a5e');
   }
-  const right = W + 260; // the sun stands there
-  band(ctx, v, 26, Infinity, '#7da491', sh(right + 300, 0, right - 1500, 0, '#e8dfa8', 0.6));
+  const right = W + 260; // the sun stands there, low: what it does not graze is deep green, violet and brown
+  band(ctx, v, 26, Infinity, '#3f6f63', sh(right + 300, 0, right - 1500, 0, '#d8b26e', 0.7));
   if (horizon > -100) { // a line of far trees
     const random = prng(17);
     for (let i = 0; i < 90; i++) {
       const [x, z] = [v.ax + 26 * (i - 45) - (v.ax % 26), 240 + 60 * random()];
       const [px, py, q] = v.put(x, 0, z);
       const r = q * mix(3, 8, random());
-      form(ctx, (c) => c.ellipse(px, py - 0.5 * r, 1.5 * r, r, 0, 0, 7), i % 2 ? '#5d8f88' : '#6d9c8e');
+      form(ctx, (c) => c.ellipse(px, py - 0.5 * r, 1.5 * r, r, 0, 0, 7), i % 2 ? '#274f59' : '#325d5c', sh(px + 1.5 * r, py - r, px - 0.6 * r, py, '#e2a46c', 0.6));
     }
   }
-  band(ctx, v, KERB - 0.1, 26, '#7fae7e', sh(right + 200, 0, right - 1500, 0, '#f1e39b', 0.75), sh(-60, 0, 700, 0, '#4a7f86', 0.5));
+  band(ctx, v, KERB - 0.1, 26, '#3b7257', sh(right + 200, 0, right - 1300, 0, '#d9bd62', 0.7), sh(-60, 0, 800, 0, '#173f4c', 0.75));
   tufts(ctx, v);
-  band(ctx, v, -KERB, KERB, '#6f7da6', sh(right + 100, 0, right - 1900, 0, '#e3cfc0', 0.62), sh(-100, 0, 500, 0, '#4a5890', 0.5));
+  band(ctx, v, -KERB, KERB, '#4a4f7c', sh(right + 100, 0, right - 1700, 0, '#d59c86', 0.6), sh(-100, 0, 700, 0, '#262a58', 0.75));
   for (const z of [-KERB + 0.25, KERB - 0.25]) band(ctx, v, z - 0.07, z + 0.07, 'rgba(255,246,226,.75)');
   for (let i = Math.floor((v.ax - 60) / 9); i < (v.ax + 60) / 9; i++) { // the line in the middle
     const corners = [[9 * i, -0.08], [9 * i + 3.4, -0.08], [9 * i + 3.4, 0.08], [9 * i, 0.08]].map(([x, z]) => v.put(x, 0, z));
     if (corners[1][0] > -40 && corners[0][0] < W + 40) form(ctx, corners, '#f2dfaa');
   }
-  band(ctx, v, -40, -KERB, '#e9d3a6', sh(right + 100, 0, right - 1700, 0, '#fff3d0', 0.8), sh(-60, 0, 500, 0, '#b59a92', 0.5));
+  band(ctx, v, -40, -KERB, '#c0946c', sh(right + 100, 0, right - 1500, 0, '#f8d597', 0.85), sh(-60, 0, 700, 0, '#64506e', 0.75));
   surf(ctx, t, v);
 }
 function tufts(ctx, v) {
@@ -138,7 +138,7 @@ function tufts(ctx, v) {
     const [px, py, q] = v.put(x, 0, z);
     const r = q * mix(0.3, 0.8, random());
     form(ctx, (c) => c.ellipse(px - 0.7 * r, py, 1.5 * r, 0.8 * r, 0, 0, 7), 'rgba(40,84,96,.4)');
-    form(ctx, (c) => blob(c, [[px - r, py], [px - 0.5 * r, py - 0.8 * r], [px + 0.4 * r, py - 0.7 * r], [px + r, py - 0.1 * r], [px + 0.5 * r, py + 0.7 * r], [px - 0.5 * r, py + 0.8 * r]]), i % 3 ? '#5d9a7c' : '#79ac70', sh(px + r, py - r, px - 0.4 * r, py + 0.3 * r, '#f6eba6', 0.8));
+    form(ctx, (c) => blob(c, [[px - r, py], [px - 0.5 * r, py - 0.8 * r], [px + 0.4 * r, py - 0.7 * r], [px + r, py - 0.1 * r], [px + 0.5 * r, py + 0.7 * r], [px - 0.5 * r, py + 0.8 * r]]), i % 3 ? '#2f6a58' : '#477c52', sh(px + r, py - r, px - 0.4 * r, py + 0.3 * r, '#edcf78', 0.8));
   }
 }
 function surf(ctx, t, v) {
@@ -150,12 +150,12 @@ function surf(ctx, t, v) {
   });
   if (shore(0)[30][1] > H + 60) return;
   const sea = (points, colour, ...light) => form(ctx, [...points, [W + 80, H + 80], [-80, H + 80]], colour, ...light);
-  sea(shore(0.9, 0.5), '#c9ad8e');
-  sea(shore(0.16), '#fffaf0');
-  sea(shore(-0.12), '#3f93b8', sh(W, H, 500, 300, '#9ad6dc', 0.7));
-  sea(shore(-1.3, 0.8), 'rgba(255,250,240,.75)');
-  sea(shore(-1.46, 0.8), '#2f7fb0', sh(W + 100, 0, 300, 0, '#8fd0dc', 0.6));
-  sea(shore(-3.2, 1.7), '#2467a6', sh(W + 100, 0, 300, 0, '#6db8d2', 0.55), sh(0, H + 40, 0, H - 260, '#12407f', 0.6));
+  sea(shore(0.9, 0.5), '#8f6b5c');
+  sea(shore(0.16), '#f6dcbc');
+  sea(shore(-0.12), '#226c88', sh(W, H, 700, 300, '#e0ab8c', 0.55));
+  sea(shore(-1.3, 0.8), 'rgba(250,226,196,.7)');
+  sea(shore(-1.46, 0.8), '#1c5a80', sh(W + 100, 0, 500, 0, '#c79a92', 0.5));
+  sea(shore(-3.2, 1.7), '#174a78', sh(W + 100, 0, 600, 0, '#8f86a0', 0.45), sh(0, H + 40, 0, H - 260, '#0c2c5c', 0.7));
 }
 
 // ── palms ──
@@ -196,7 +196,7 @@ function palmShadows(ctx, t, v, wind) {
       trace(c, limb(trunk.map(flat), [0.13 * q * thin, 0.11 * q * thin, 0.09 * q * thin], 10));
       for (const frond of fronds) trace(c, limb(frond.map(flat), [0.05 * q * thin, 0.24 * q * thin, 0.2 * q * thin, 0.02 * q * thin], 12));
     });
-  }, 'rgba(22,34,92,.42)');
+  }, 'rgba(14,20,66,.6)');
 }
 function palm(ctx, t, v, i, wind) {
   if (!seen(v, i)) return;
@@ -239,7 +239,7 @@ function house(ctx, t, v, { glow = 0, open = 0 }) {
   ctx.translate(left, foot);
   ctx.scale(1, Math.max(0.001, v.level));
   scaled(ctx, 0, 0, q, (c) => {
-    form(c, [[0, 0], [10, 0], [10, -wall], [0, -wall]], '#e5e0e6', sh(10.4, 0, 2, 0, '#fff3d6', 0.95), sh(-0.6, 0, 4.4, 0, '#9d9cc6', 0.75), sh(0, -wall - 0.1, 0, -wall + 0.9, '#8a8ab6', 0.7), (k) => {
+    form(c, [[0, 0], [10, 0], [10, -wall], [0, -wall]], '#b29fae', sh(10.4, 0, 3, 0, '#ffdca6', 0.95), sh(-0.6, 0, 5, 0, '#4f4c80', 0.85), sh(0, -wall - 0.1, 0, -wall + 1.1, '#433f72', 0.85), (k) => {
       k.fillStyle = 'rgba(96,98,156,.25)';
       for (let y = 0.24; y < wall; y += 0.24) k.fillRect(0, -y, 10, 0.028);
     });
@@ -704,7 +704,7 @@ function sceneCoast(ctx, t, s, v = eye(lens(t, s)), seven = 1) {
   if (swapped >= 1) turtle(ctx, t, v, standing(t, s), gait(t, s, v, seven));
   if (night > 0) stripOfDay(ctx, t, s, v, sunk);
   const wall = wallFoot(t, s, sunk);
-  if (t < m.above && wall > -300) rainWall(ctx, t, wall - 700 * s2(lin(m.rise, m.above, t)), v.put(0, 0, 8)[1], Math.max(0, ring(t - s.w('gain') + 0.1, 1.2, 5)));
+  if (t < m.above && wall > -300) rainWall(ctx, t, wall - 700 * s2(lin(m.rise, m.above, t)), v.put(0, 0, 8)[1], s2(lin(-0.1, 0.12, t - s.w('gain'))) * Math.max(0, ring(t - s.w('gain') + 0.1, 1.2, 5)));
 }
 /** x of the foot of the rain on screen: it creeps up to the house, the day pushes it back */
 function wallFoot(t, s, sunk) {
@@ -756,9 +756,9 @@ function stripOfDay(ctx, t, s, v, sunk) {
     c.rect(612 - mx, -900, 1118 - 612, 900 + (reach - my0));
     if (sunk <= 0) c.clip();
     const drop = -(1 - c3i(down)) * 500;
-    type(c, '+1', -6, 40 + drop, { size: 330, align: 'center', color: '#17348a' });
+    type(c, '+1', -6, 40 + drop, { size: 330, align: 'center', color: '#fff3d0' });
     const day = lin(s.w('day') - 0.1, s.w('day') + 0.24, t);
-    if (day > 0) type(c, 'DAY', 8, 178 + 30 * (1 - bk(day, 1.5)), { size: 118, font: 'sans', weight: 600, sp: 16, align: 'center', color: '#17348a', a: clamp(2 * day) });
+    if (day > 0) type(c, 'DAY', 8, 178 + 30 * (1 - bk(day, 1.5)), { size: 118, font: 'sans', weight: 600, sp: 16, align: 'center', color: '#fff3d0', a: clamp(2 * day) });
   });
 }
 /** Metres the turtle has walked, and where she stands once the car is gone */
@@ -785,7 +785,7 @@ function turning(ctx, t, s, v, u, carPicture) {
   ctx.restore();
   if (u < 0.8) {
     ctx.save();
-    ctx.globalAlpha *= 1 - lin(0.45, 0.8, u);
+    ctx.globalAlpha *= s2(lin(0, 0.3, u)) * (1 - lin(0.45, 0.8, u)); // it grows out of the car, not over it
     form(ctx, shape, mixHex(PAINT.base, '#4f8a72', u), sh(cx + 2.2 * q, cy - q, cx - 0.6 * q, cy + 0.3 * q, PAINT.lit, 0.8), sh(cx - 2.4 * q, cy + q, cx, cy, PAINT.dark, 0.6));
     ctx.restore();
   }
