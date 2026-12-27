@@ -4,6 +4,7 @@
 //   couchPaper(ctx, S, { press, crinkle, calm })       only the paper, for any camera S made with stage(). calm 0..1 lays its wrinkles down one after the other
 //   lightBox(ctx, x, y, w, { on })                     the lit panel with both scans, its middle at (x, y)
 //   doctor(ctx, x, y, h, { t, sheet: {…} })            the doctor in her cream coat, feet at (x, y). With sheet she has a page where her face would be, sheet: null = a person like all others
+//   clipboard                                          what she carries: doctor(…, { arms: 'carry', load: clipboard, loadW: 236 })
 //   page(ctx, x, y, w, { t, settle, word })            that page alone: it hangs softly, grey lines twitch on it, and while settle runs from 0 to 1 they stand still and are the word
 //   onPage(ctx, x, y, w, t, draw)                      draws on the hanging page yourself, 1000 units = its width, origin in its middle
 //   room(key, S, { … })                                walls, floor and ceiling for any camera S, lit by lamps, as a cached picture
@@ -295,6 +296,16 @@ export function page(ctx, x, y, w, { t = 0, settle = 0, word = 'NORMAL', size = 
     if (settle >= 1) type(c, word, 0, size * 0.35, { size, align: 'center', color: ink[1] });
   });
 }
+
+/** A clipboard seen from behind, her other papers look out at its sides. For doctor(…, { arms: 'carry', load: clipboard, loadW: 236 }), so she has arms and hands */
+export const clipboard = (ctx, x, y, w, h, { l = 0.2, r = 1, shade = 0.6 } = {}) => {
+  const high = w * 0.8;
+  const half = w / 2;
+  form(ctx, [[x - half + 13, y - 9], [x + half - 9, y - 13], [x + half + 5, y + high - 22], [x - half + 20, y + high - 18]], '#e6decd', sh(x - half, y, x + half * 0.4, y, '#a79fae', 0.8));
+  form(ctx, (c) => c.roundRect(x - half, y, w, high, 11), '#6d4a38',
+    sh(x - half, y + high, x + half * 0.5, y, '#2b1c26', shade), sh(x + half + 8, y, x + half * 0.2, y + 30, '#c98e5f', 0.75 * r), sh(x - half - 4, y, x - half + 26, y, '#a98a78', 0.6 * l));
+  form(ctx, (c) => c.roundRect(x - 40, y - 15, 80, 27, 8), '#8e979f', sh(x - 40, y + 12, x + 30, y - 12, '#454c58', 0.7), sh(x + 46, y, x + 14, y, '#f2f6fa', 0.8 * r));
+};
 
 /**
  * The doctor. x, y = her feet, h = height in px. Everything personF() or personT() knows can be passed on.

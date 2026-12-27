@@ -1,5 +1,5 @@
 // The hook, rows H.01 to H.13: everybody looked and saw nothing. docs/shots.md says what each row shows, lib/hook_*.mjs how it looks. Here is only when it happens.
-import { lin, q4, s2, xo } from '../../../../bausatz/index.mjs';
+import { lin, mix, q4, s2, xo } from '../../../../bausatz/index.mjs';
 import { toTheMeadow } from '../lib/hook_ash.mjs';
 import { asTheScan, overYourHeads, turnSheet } from '../lib/hook_behind.mjs';
 import { archive, standUp } from '../lib/hook_files.mjs';
@@ -39,7 +39,8 @@ const two = (t, s) => {
 const reading = (t, s) => {
   const [crinkly, read, normal] = [s.w('crinkly'), s.w('read the'), s.w('normal')];
   const rustle = Math.max(s2(lin(crinkly - 0.1, crinkly + 0.1, t)) * (1 - s2(lin(crinkly + 0.75, crinkly + 1.2, t))), 0.7 * s2(lin(read + 0.5, read + 0.6, t)) * (1 - s2(lin(read + 0.9, read + 1.15, t))));
-  return { push: s2(lin(read - 0.4, normal + 0.1, t)), rustle, settle: lin(normal - 0.55, normal + 0.12, t) };
+  const drift = 0.22 * s2(lin(s.a + 0.72, normal + 0.1, t)); // the camera never quite stands, also between two rustles
+  return { push: mix(drift, 1, s2(lin(read - 0.4, normal + 0.1, t))), rustle, settle: lin(normal - 0.55, normal + 0.12, t) };
 };
 
 /** H.04: you walk through the word, and the shadow leaps on "good news" */

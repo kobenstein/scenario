@@ -3,7 +3,7 @@
 import {
   art, canvas, castShadow, clamp, flatLook, form, H, halo, layer, lin, memo, mix, mixHex, orbitStage, osc, P, personF, personS, plate, prng, q4, rgba, s2, sh, soft, type, W, widthOf, withUnit, words, zoomTo,
 } from '../../../../bausatz/index.mjs';
-import { BEHIND, behindCouch, BOX, boxOnScreen, doctor, page, PAGE_RATIO, SEAT } from './clinic.mjs';
+import { BEHIND, behindCouch, BOX, boxOnScreen, clipboard, doctor, page, PAGE_RATIO, SEAT } from './clinic.mjs';
 import { mist } from './hook_mist.mjs';
 import { AMBER, GOLD, WHO } from './look.mjs';
 import { BASE, LETTERS } from './parking.mjs';
@@ -395,7 +395,7 @@ export function exam(ctx, t, { on = 1, push = 0, rustle = 0, settle = 0, read = 
     personS(c, x, y + 0.265 * h, h, { ...WHO.you, t, sit: 1, amp: 0.2, ph: t * 0.55, flip: true, l: on, r: 0.1, nod: 0.25 * osc(t, 0.5, 0, 0.8), shade: 0.8 });
   });
   const { x, y, w } = pageAt(push);
-  zoomed(ctx, w / PAGE.w, [PAGE.x, PAGE.y], [x, y], (c) => doctor(c, HER.x, HER.y, HER.h, { t, r: on, sheet: read ? { settle } : null }));
+  zoomed(ctx, w / PAGE.w, [PAGE.x, PAGE.y], [x, y], (c) => doctor(c, HER.x, HER.y, HER.h, { t, r: on, arms: 'carry', load: clipboard, loadW: 236, sheet: read ? { settle } : null }));
 }
 
 /**
