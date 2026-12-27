@@ -461,10 +461,10 @@ def coins(rng, dur=1.0, peak=.4, rate=40, notes=('C7', 'D7', 'G7', 'A7', 'C8'), 
     return place(stack(*y), pan)
 
 
-def glow(rng, dur=2.0, peak=.8, notes=('F4', 'C5', 'A5'), breath=.5, pan=0):
-    """Light that swells: breath over the rims of glasses. Noise so narrow that it almost sings, never a plain tone."""
+def glow(rng, dur=2.0, peak=.8, notes=('F4', 'C5', 'A5'), breath=.5, pan=0, hold=False):
+    """Light that swells: breath over the rims of glasses. Noise so narrow that it almost sings, never a plain tone. hold = stands after its peak until it is cut."""
     n = samples(dur)
-    v, t, layers = bell(n, peak, .8), np.arange(n) / SR, []
+    v, t, layers = curve(n, (0, 0), (peak, 1), (dur + .01, 1)) if hold else bell(n, peak, .8), np.arange(n) / SR, []
     for i, note in enumerate(notes):
         for k, level in ((1, 0), (2.003, -13)):
             f = k * hz(note)

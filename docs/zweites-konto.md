@@ -16,6 +16,7 @@ Stand 26.12.2026. Konto A ist das Projekt, in dem der Kanal bisher entstanden is
 1. In Konto B ein Projekt anlegen und beide Repos verbinden: `kobenstein/scenario` und `kobenstein/good-takeoff-intern`. Konto B muss mit demselben GitHub-Konto verbunden sein.
 2. In die Projektanweisungen von Konto B den Text aus `good-takeoff-intern/projekt/projektanweisungen.md` kopieren. Darin steht auch der Satz „Du bist Konto B“.
 3. Zugänge in der Cloud-Umgebung von Konto B eintragen, Liste in `good-takeoff-intern/projekt/zugaenge.md`. Die Werte trägt Jakob selbst ein, sie stehen in keinem Repo.
+4. In den Netzwerk-Einstellungen derselben Umgebung (Projekteinstellungen, Cloud environment, Zahnrad, „Allowed domains“) `productionresultssa0.blob.core.windows.net` erlauben. Dort holt der Endrender die fertigen Teile von GitHub ab. In Konto B seit 27.12.2026 freigegeben. GitHub kann auch eine andere Nummer nehmen (sa0 bis sa19): Dann meldet `cloud_render.mjs` „does not come through from …“, und Claude lässt sich genau diese Adresse mit `update_environment` freigeben. Ohne Freigabe rendert der eigene Rechner alles noch einmal, bei #111 wären das über drei Stunden statt 25 Minuten gewesen.
 
 ## So fängt jede Sitzung an (Claude)
 
@@ -46,7 +47,7 @@ Die geplanten Aufgaben laufen nur in Konto A. In Konto B nicht noch einmal anleg
 
 **Stand:** Text, Stimme, Clips, Musik, Untertitel und Bildliste fertig (21:16). Vom Bild stehen 41 von 287 Bildern (0:00 bis 0:57 und 11:58 bis 14:17), noch ohne Kritik. Es fehlen der Rest der Animation, Geräusche, Render und Upload, geschätzt 35 Stunden.
 
-**In Konto A erledigt:** Die Modell-Sperre ist frei und der Nachweis eingecheckt, auch ohne das Sitzungsprotokoll von Konto A geprüft. Das Material liegt im privaten Repo, die Einrichtung ist in einer frischen Kopie ausprobiert. `films/belegung/110.json` wird erst `frei`, wenn Jakob in Konto B startet.
+**In Konto A erledigt:** Die Modell-Sperre ist frei und der Nachweis eingecheckt, auch ohne das Sitzungsprotokoll von Konto A geprüft. Das Material liegt im privaten Repo, die Einrichtung ist in einer frischen Kopie ausprobiert. **Seit 27.12. baut Konto B** (von Lino gestartet), mit Denkstufe high nur für diesen Film: REGELN §10, „Ausnahme Film #110“.
 
 **Dann in Konto B:**
 1. In `films/belegung/110.json` Konto B eintragen und mergen. Der ganze Film liegt auf main, ein zweiter Branch muss nicht dazugeholt werden.

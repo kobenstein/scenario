@@ -56,6 +56,8 @@ words(ctx, t, spoken(s.T, 'one', 'light', s.a), 850, 262, { size: 200 });       
 
 Korn, Vignette und der Atem der Kamera kommen von `createFilm`.
 
+**Zwischenbilder gehören nie dem Bild, das zufällig zuerst kommt.** `memo` und `art` malen je Schlüssel einmal, so groß und so dicht wie beim ersten Aufruf. Wird dasselbe Ding groß und klein gebraucht, gehört die Dichte in den Schlüssel, und die Fläche hat eine feste Größe. Sonst sieht das Korn anders aus, je nachdem, bei welcher Sekunde ein Rechner anfängt, und im Endrender springt es zwischen zwei Teilen (#111: 3 von 103 Nähten).
+
 ## Was es gibt
 
 | Datei | Inhalt |
@@ -65,13 +67,13 @@ Korn, Vignette und der Atem der Kamera kommen von `createFilm`.
 | `light` | **`sh`** gerades Licht · **`orb orbIn`** rundes Licht · `halo` Lampe · `plate` große Fläche · `memo art soft freeze` einmal malen, oft benutzen · `scaled` |
 | `shapes` | **`form`** · `blob` Kurve · `limb` Arm, Bein, Schwanz · `spline trace` · `even morph resample circlePts rrPts` Umriss A wird zu Umriss B |
 | `camera` | `stage` Kamera mit Boden in Metern · `orbitStage` dieselbe, gesteuert über das, was man sehen will · `layer` Parallaxe · `zoomTo` ein sauberer Zoom |
-| `type` | `type` eine Zeile · **`words` + `spoken`** Wort für Wort mit der Stimme · `typed` getippt · `widthOf` |
+| `type` | `type` eine Zeile · **`words` + `spoken`** Wort für Wort mit der Stimme · `typed` getippt · `widthOf` · `letTypeGlide` Schrift gleitet mit ihrem Ding, statt von Pixel zu Pixel zu rucken (für den ganzen Film: `createFilm({ typeGlides: true })`) |
 | `handwriting`, `world` | `scrawl` leuchtende Handschrift · `worldDots CITIES` Weltkarte aus Punkten |
 | `person-*` | `personF` von vorn und hinten · `personS` von der Seite · `personT` dreht sich dazwischen · `LOOK` fertige Leute · `dress` eigene: `dress('plum', 'light', { hair: '#3a2230', jaw: 0.9 })` · `hair`: `short`, `bun`, `bob`, `curl` · `flatLook` Silhouette. Was sie tragen oder halten, zeichnet der Film (`load`, `thing`) |
 | `hands` | **Hände ganz nah.** Nicht in `index.mjs`, sondern `import { hand, POSE } from '…/bausatz/hands.mjs'` · `hand` mit 33 Haltungen, frei drehbar · `mixPose` von einer Haltung zur nächsten · `aim` legt einen Finger auf einen Punkt · `handAt` sagt, wo Finger und Griff liegen · `press wave snap pat roll` Bewegungen · `handInHand` · `letGo` · `makeThing` mit `board` und `turnedBody` für alles, was sie hält |
 | `shadow` | `castShadow` langer Schatten auf dem Boden |
 | `timing` | `T.G('spoken phrase')` Beginn · `T.GE` Ende · `T.MR(1)` Werbepause · `T.clip('C2')` |
-| `film`, `clips` | `createFilm` Zeitleiste · `openInto closeInto` in ein echtes Interview hinein und heraus |
+| `film`, `clips` | `createFilm` Zeitleiste · `openInto closeInto` in ein echtes Interview hinein und heraus. Die Zeile danach nennt mit `screen` das Rechteck, in das es sich schließt, oder bringt mit `fromClip` einen eigenen Weg heraus mit |
 
 Alle Angaben zu einer Funktion stehen als Kommentar direkt über ihr.
 
@@ -122,6 +124,7 @@ Alle Angaben zu einer Funktion stehen als Kommentar direkt über ihr.
 | `node --expose-gc …/pruefen.mjs` | `KANTE` Übergang beginnt oder endet nicht im richtigen Bild · `LEER` leeres Bild · `SCHRIFT` in der Untertitelzone, angeschnitten, zu klein · `WORT` Satz, den niemand sagt. Dazu als Hinweis das `TEMPO` und jedes Bild, das zu `KURZ` steht |
 | `python3 …/pruefen.py vorschau.mp4` | `SPRUNG` in einem einzelnen Bild · `BLITZ` gefährliches Flackern · dazu Ruhe und Helligkeit neben den Werten von #123 |
 | … mit `--ausschnitte ordner/` | legt vor und nach jedem `SPRUNG` zwei Bilder nebeneinander. Alle ansehen: Bei #113 war einer von 94 echt, und den hätte sonst niemand bemerkt |
+| `python3 …/streifen.py vorschau.mp4 streifen.jpg --start 60 --from 72 --to 73.5` | nichts von selbst, aber jedes einzelne Bild einer Fahrt nebeneinander. Was nur zwei oder drei Bilder lang falsch ist, meldet kein anderes Werkzeug |
 
 Beide Prüfungen laufen auf der Vorschau jeder Station, bevor der Motion-Kritiker schaut. Er vergleicht jeden Film mit den Bildern in [`referenz/`](referenz/).
 
@@ -139,8 +142,9 @@ python3 bausatz/pruefen.py film.mp4 --vergleich vorschau.mp4                    
 python3 bausatz/master.py film.mp4 ton.m4a untertitel.ass master.mp4 --worte films/NN-titel/code/audio/timing.json   # Untertitel mit Gold einbrennen, Ton dazu, Master prüfen
 ```
 
-- `--blur` macht die Bewegungsunschärfe. Schnelle Bilder dauern damit fünfmal so lange, darum nur hier.
+- `--blur` macht die Bewegungsunschärfe. Schnelle Bilder dauern damit fünfmal so lange, darum nur hier. Sieht man in einem sehr schnellen Schwenk einzelne Kanten nebeneinander, hilft `moments: 11` in `createFilm` (dann elfmal so lange).
 - Echte Clips liegen nie im Repo. Die GitHub-Rechner lassen ihre Sekunden aus, `fetch` rendert sie auf dem eigenen Rechner. Bricht der Aufruf ab, macht der nächste dort weiter.
+- Kommen die Teile von GitHub nicht an („does not come through from …“), ist diese Adresse in den Netzwerk-Einstellungen der Umgebung nicht erlaubt. `fetch` rendert dann alles auf dem eigenen Rechner, für 17 Minuten Film über drei Stunden. Besser die Adresse freigeben lassen, siehe [docs/zweites-konto.md](../docs/zweites-konto.md).
 - Noch ein Lauf nach einer Korrektur: `note` ändern und pushen. Geänderte Szenen allein starten nichts. Ein Stück des Films: `"from": 60, "to": 90`.
 - **Das gesprochene Wort steht auf Goldgelb** (Jakob 26.12., REGELN §14.4). Das macht `master.py` über `wortgold.py` von selbst: Die `untertitel.ass` des Films bleibt, wie sie ist, die Zeiten kommen aus `timing.json`. Zahlen bekommen die Zeit der Wörter, für die sie stehen. In den echten Clips gibt es keine Wortzeiten, dort verteilt sich die Zeit der Zeile auf ihre Wörter: kurz mitlesen, ob es passt.
 - `master.py` meldet fehlende Untertitel, fehlendes Gold, falsche Lautheit (−14 LUFS, Spitze −1 dBTP) und ungleiche Länge von Bild und Ton. Seine drei Standbilder mit Untertiteln trotzdem ansehen, erst dann hochladen (REGELN §14.4).

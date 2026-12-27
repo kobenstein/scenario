@@ -186,3 +186,28 @@ test('stage: what stands on the floor gets smaller towards the horizon', () => {
   assert.deepEqual(S.fl(0, 0).map(Math.round), [W / 2, Math.round(500 + 1.6 * 170)]);
   assert.ok(H === 1080);
 });
+
+test('words glide with the thing they stand on instead of ticking from pixel to pixel', () => {
+  const [picture, ctx] = canvas(500, 120);
+  const heightOfInk = (y) => {
+    ctx.reset();
+    kit.type(ctx, 'NEEDED FOR', 20, y, { size: 60 });
+    const bytes = picture.data();
+    let [ink, sum] = [0, 0];
+    for (let i = 3; i < bytes.length; i += 4) {
+      ink += bytes[i];
+      sum += bytes[i] * Math.floor(i / 4 / 500);
+    }
+    return sum / ink;
+  };
+  /** The largest jump while the line sinks by a twentieth of a pixel at a time */
+  const jump = () => {
+    const heights = Array.from({ length: 41 }, (_, i) => heightOfInk(80 + i / 20));
+    return Math.max(...heights.slice(1).map((height, i) => height - heights[i]));
+  };
+  assert.ok(jump() > 0.9, 'the library no longer puts type on whole pixels: letTypeGlide() is not needed any more');
+  kit.letTypeGlide();
+  const gliding = jump();
+  kit.letTypeGlide(false);
+  assert.ok(gliding < 0.3, `jumps by ${gliding.toFixed(2)} px`);
+});

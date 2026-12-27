@@ -1,6 +1,6 @@
 # Film 110 · Brief für jeden Bau-Agenten
 
-Aufruf jedes Agenten mit den Parametern `model: "opus"` und `effort: "max"`. Welches Teil deines ist, steht im Aufruf und unten.
+Aufruf jedes Agenten mit den Parametern `model: "opus"` und `effort: "high"` (seit 27.12., REGELN §10 „Ausnahme Film #110“; bis dahin max). Welches Teil deines ist, steht im Aufruf und unten.
 
 ## Zuerst laden und lesen
 1. Skills, volle Texte **aus dem Repo** (`regeln/skills/<Name>/SKILL.md`, die installierte Kopie ist älter): `scenario-motion` (Kanalstil, gilt bei Widerspruch), `motion-director-gates`, `fluid-motion-design`, `world-class-motion-design`. Für Bilder mit Zahlen dazu der installierte Skill `dataviz`.

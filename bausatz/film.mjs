@@ -23,18 +23,20 @@ import { canvas, clamp, grain, H, vignette, W } from './base.mjs';
 import { cameraFloat } from './camera.mjs';
 import { interviewClips } from './clips.mjs';
 import { timing } from './timing.mjs';
+import { letTypeGlide } from './type.mjs';
 
 const readJson = (url) => JSON.parse(fs.readFileSync(url, 'utf8'));
 
-// Motion blur: how long the shutter stands open, a good half of a frame at 30 per second, and how many moments of that time are mixed
+// Motion blur: how long the shutter stands open, a good half of a frame at 30 per second
 const SHUTTER = 0.55 / 30;
-const MOMENTS = 5;
 
 /**
  * dir      import.meta.url of the film, next to data/rows.json ([{ id, start, dur, text }], one row per sentence) and audio/timing.json
  * chunks   names of the files in scenes/. CHUNKS=hook,s1 in the environment builds only some of them
  * clips    { C2: { row: '3.18' } }, see clips.mjs. Their frames lie in the folder CLIP_FRAMES (environment)
  * finish   what lies over every finished picture
+ * typeGlides   true: words move as smoothly as the things they stand on, see letTypeGlide() in type.mjs
+ * moments  how many pictures of the open shutter are mixed into one blurred frame. 5 is enough for most; in a very quick pan bright edges then stand side by side, 11 make one soft trail of them
  *
  * Returns { duration, T, shots, problems, complete(from, to), prepare(t), frame(t) }. Call prepare(t) before frame(t). frame returns the same canvas every time.
  * Both take { blur: true } as well: then everything quick (each transition, the `fast` seconds of a shot) gets motion blur.
@@ -45,7 +47,9 @@ export async function createFilm({
     vignette(ctx, 0.32);
     grain(ctx, t, 0.05);
   },
+  typeGlides = false, moments = 5,
 }) {
+  letTypeGlide(typeGlides);
   const rows = new Map(readJson(new URL('data/rows.json', dir)).map((row) => [row.id, row]));
   const T = timing(new URL('audio/timing.json', dir));
   const problems = new Set();
@@ -161,7 +165,7 @@ export async function createFilm({
     if (!blur || !(way || shot.fast?.(shot.s).some(([from, to]) => t >= from && t < to))) return [t];
     const first = earlier && !transition(earlier) ? shot.a : 0;
     const last = (shot.next && !transition(shot) ? shot.b : T.duration) - 1e-6;
-    return Array.from({ length: MOMENTS }, (_, i) => clamp(t + SHUTTER * ((i + 0.5) / MOMENTS - 0.5), first, last));
+    return Array.from({ length: moments }, (_, i) => clamp(t + SHUTTER * ((i + 0.5) / moments - 0.5), first, last));
   }
 
   async function prepare(t, { blur = false } = {}) {

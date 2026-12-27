@@ -17,7 +17,7 @@ Stand 26.12.2026. Text, Stimme, Clips, Musik, Untertitel und Bildliste sind fert
 
 **Modell-Sperre, Schritt render: FREI** am 26.12. für alles Gebaute und den Bausatz (`../../modell-nachweis.json`). Alles stammt nachweislich von Opus 5.6 mit Denkstufe max.
 
-**Was Jakob festgelegt hat:** Titel „The 30 Biggest AI Breakthroughs of 2026“, Bildtext „30 AI Breakthroughs 2026“, die drei Thumbnails (A Sternbild, B Schriftrolle, C Planet). Aller Code von Opus 5.6 max. „top quality“, an der Qualität wird nie gespart. Ruhiges Tempo. Nach dem Bau ohne Abnahme in den nächsten freien Termin um 17:00 Wien, nicht am Tag direkt neben #118.
+**Was Jakob festgelegt hat:** Titel „The 30 Biggest AI Breakthroughs of 2026“, Bildtext „30 AI Breakthroughs 2026“, die drei Thumbnails (A Sternbild, B Schriftrolle, C Planet). Aller Code von Opus 5.6 max (seit 27.12. auf Linos Freigabe high). „top quality“, an der Qualität wird nie gespart. Ruhiges Tempo. Nach dem Bau ohne Abnahme in den nächsten freien Termin um 17:00 Wien, nicht am Tag direkt neben #118.
 
 ## Einrichten auf einem neuen Rechner
 
@@ -49,7 +49,7 @@ Im Paket liegen alle 60 Sprachaufnahmen mit Wortzeiten, elf Musikstücke, alle I
 7. **Modell-Sperre, Endrender auf den GitHub-Rechnern, Untertitel, Master, Endkontrolle** nach `bausatz/README.md`, Abschnitt „Endrender und Master“. Vorher `code/docs/LEHREN.md` von #113 und #123 lesen: Bildkorn einfrieren, damit das Bild an den Nähten der 20 Rechner nicht springt, dann die Nahtprobe.
 8. **Vor dem Upload** die flüchtigen Fakten neu prüfen (`../README.md`), dann der Skill `good-takeoff-upload`. Werbepausen auf das erste Bild nach dem Schnitt legen, also Zeit mal 30 aufrunden (Lehre aus #123). Den freien Termin frisch über die YouTube-API nachsehen.
 
-Jeder Agent läuft mit `model: "opus"` und `effort: "max"`, höchstens zwei Bau-Agenten gleichzeitig. Nach jedem Schritt einchecken und diese Datei nachziehen.
+Jeder Agent läuft mit `model: "opus"` und seit 27.12. mit `effort: "high"` (REGELN §10 „Ausnahme Film #110“), höchstens zwei Bau-Agenten gleichzeitig. Nach jedem Schritt einchecken und diese Datei nachziehen.
 
 ## Zeitplan
 

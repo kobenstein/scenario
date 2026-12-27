@@ -28,6 +28,7 @@ Gleiche Motive sind darum nie ein Plus und andere Motive nie ein Minus.
 - [ ] Körper statt flacher Karten: Dinge haben eine helle und eine dunkle Seite und stehen auf etwas.
 - [ ] Kein totes Bilddrittel, kein leeres erstes Bild. Das allererste Bild des Films ist fehlerfrei.
 - [ ] Schatten sind als das zu erkennen, was sie wirft.
+- [ ] Alle Schatten im Bild fallen in dieselbe Richtung, auch die der Menschen. Ein Oval unter den Füßen ist kein Schatten.
 
 ## Übergänge
 
@@ -36,6 +37,8 @@ Gleiche Motive sind darum nie ein Plus und andere Motive nie ein Minus.
 - [ ] Nirgends ein leeres, schwarzes oder einfarbiges Bild dazwischen, keine Doppelbelichtung. Ein Schleier deckt höchstens gut die Hälfte.
 - [ ] 0,9 bis 1,5 s mit Landung auf dem Wort, danach kommt das Auge eine halbe Sekunde an. Der Wow-Moment bekommt Zeit und ist nicht vor seinem Wort vorbei.
 - [ ] Kreisblenden höchstens einmal im Hook.
+- [ ] Jeder Übergang ist Bild für Bild angesehen (`streifen.py`). Zwei Bilder lang ein Keil über dem halben Bild: Das hat im Hook von #111 kein Werkzeug gemeldet.
+- [ ] Was an der Linse vorbeizieht, ist ausgeblendet, bevor es neben ihr liegt.
 
 ## Bewegung
 
@@ -51,6 +54,7 @@ Gleiche Motive sind darum nie ein Plus und andere Motive nie ein Minus.
 - [ ] Sie stehen und gehen auf sichtbarem Boden, beide Beine sind vor dem Grund lesbar, die Füße rutschen nicht.
 - [ ] Arme sind durchgehend geführt und hängen am Körper. Was sie halten, liegt wirklich in der Hand und hat die richtige Größe.
 - [ ] Der Kopf dreht nie weiter als über die Schulter. Ein Telefon zeigt seinen Bildschirm dem, der es liest. Im Gesicht liegen keine Punkte oder Linien.
+- [ ] Menschen sind nie durchsichtig. Sie gehen aus dem Bild, oder die Kamera fährt an ihnen vorbei.
 - [ ] Eine Mantelfarbe je Person, den ganzen Film. Niemand sonst trägt Gelb oder Orange.
 - [ ] Wer von einem Bild ins nächste geht, ist dort noch da: gleiche Leute, gleiche Zahl.
 
@@ -60,6 +64,7 @@ Gleiche Motive sind darum nie ein Plus und andere Motive nie ein Minus.
 - [ ] Zitate stehen Wort für Wort und in Anführungszeichen da. Der Name ist vom ersten Wort an lesbar und bleibt, bis das Zitat vorbei ist. Daneben steht kein erfundener Satz.
 - [ ] Um ein Zitat herum lebt eine Szene, die auf die Wörter reagiert.
 - [ ] Nichts ist verdeckt oder angeschnitten, nichts liegt unter `y = 885`.
+- [ ] Jedes Wort steht mindestens 0,8 s ganz und frei da, bevor die Kamera losfährt. Vor dem Wort, auf das es ankommt, fliegt nichts vorbei.
 - [ ] Karten zeigen den richtigen Ort.
 
 ## Abwechslung

@@ -820,5 +820,17 @@
   ],
   "thumbnail_quelle": "drive:#118/2 Thumbnails (a-liste = Upload, b-haken, c-stift)",
   "code_herkunft": "films/118-agi-explained/code"
+ },
+ {
+  "nr": 111,
+  "ordner": "111-2027",
+  "titel": "AI Insiders: 2027 Will Feel Like 10 Years",
+  "video": "peieDTZ0MlU",
+  "veroeffentlicht": "2026-12-28T16:00:00Z",
+  "skript_quellen": [
+   "films/111-2027/skript"
+  ],
+  "thumbnail_quelle": "films/111-2027/verpackung/thumbs (a-10x = Upload, b-wildest, c-crazy)",
+  "code_herkunft": "films/111-2027/code"
  }
 ]

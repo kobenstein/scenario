@@ -55,7 +55,11 @@ class Text:
         self.lines, self.words = {l['id']: l for l in t['lines']}, t['words']
 
     def at(self, cue):
-        """{'at': 'H.05'} or {'word': 'barely', 'line': 'H.01', 'nth': 0}, both with 'dt' in seconds."""
+        """{'at': 'H.05'} or {'word': 'barely', 'line': 'H.01', 'nth': 0}, both with 'dt' in seconds. Short: {'on': 'H.05 -.4'}, {'on': 'H.01 barely .1'}, {'on': 'H.01 the#1 .1'} = the second "the"."""
+        if 'on' in cue:
+            line, *word, dt = cue['on'].split()
+            word, _, nth = word[0].partition('#') if word else ('', '', '')
+            return self.at({'word': word, 'line': line, 'nth': int(nth or 0), 'dt': float(dt)} if word else {'at': line, 'dt': float(dt)})
         if 'at' in cue:
             return self.lines[cue['at']]['start'] + cue.get('dt', 0)
         plain = lambda w: re.sub(r"[^\w'-]", '', w.replace('’', "'")).lower()
