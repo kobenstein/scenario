@@ -3,7 +3,7 @@
 Jede Zeile ist ein Moment, den man hören würde. Der Versatz zählt vom Anfang des genannten Wortes (gibt es das Wort in der Zeile mehrmals, zählt das erste; im Abspann immer von „yours“), die Filmzeit ist daraus gerechnet (`audio/timing.json`). Zeiten im Text sind Sekunden des Films. Stern = Akzent, darf vorn stehen. Alles andere liegt unter der Stimme.
 Laut: 1 = ahnt man nur, 2 = leise, 3 = deutlich unter der Stimme, 4 = kräftig, 5 = steht vorn. Im ganzen Schluss gibt es nur vier Fünfer: 15:36.72, 16:33.39, 17:12.73, 17:18.50. Nach 17:19 redet niemand mehr, dort darf auch eine Zwei vorn stehen.
 Tonart As-Dur, c-Moll und f-Moll. Alles, was klingt wie ein Ton, nimmt nur As, B, C, Es, F und G (B ist das deutsche B, also b), die passen in alle drei. Kein D und kein Des.
-Was wiederkommt: **Jahre der Maschinen** = kühles Glas, zehn Töne, die immer gleich fallen: F, Es, C, B, As, F, Es, C, B, As. Beim Countdown (16:27.75 bis 16:32.25) langsam, bei „ten years“ (17:13.01) viermal so schnell, bei den neun Landungen (ab 17:18.50) ganz tief und mit viel Zeit. Das zehnte, das tiefe As, ist jedes Mal deines: „one“, der Tropfen, die letzte Ruhe. **Lampen einer Bahn** = weiche Tupfer. **Kupfer** = der einzige harte Klang, ohne Tonhöhe, nur bei Kyles Hebel und der Stange danach. **Der Riegel der Nachttischlampe** aus der ersten Sekunde des Films (`01-click` in `audio/sfx/hook.json`) kommt dreimal wieder: 16:11.24 geht sie an, 17:12.73 geht sie aus, und ab 17:32.52 schließt er elfmal ganz leise die Bahn.
+Was wiederkommt: **Jahre der Maschinen** = kühles Glas, zehn Töne, die immer gleich fallen: F, Es, C, B, As, F, Es, C, B, As. Beim Countdown (16:27.75 bis 16:32.25) langsam, bei „ten years“ (17:13.01) viermal so schnell, bei den neun Landungen (ab 17:18.50) ganz tief und mit viel Zeit. Das zehnte, das tiefe As, ist jedes Mal deines: „one“, der Tropfen, die letzte Ruhe. **Lampen einer Bahn** = weiche Tupfer. **Kupfer** = der einzige harte Klang, ohne Tonhöhe, nur bei Kyles Hebel und der Stange danach. **Der Riegel der Nachttischlampe** aus der ersten Sekunde des Films (`01-click` in `audio/sfx/hook.json`) kommt dreimal wieder: 16:11.90 geht sie an, 17:12.73 geht sie aus, und ab 17:31.61 schließt er zwölfmal ganz leise die Bahn, während die Sonne aufgeht.
 Räume, damit es zusammengehört: Küche, Wohnzimmer, Praxis = klein, Holz, Stoff, abends. Kanzel = dickes Glas, der stillste Raum des Films. Feld und Bahn bei Nacht = sehr weit, Grillen oder Wind, nie beides laut. Hafen = Wasser, viele Menschen, hohe Häuser geben ein Echo. Dachzimmer = Schnee liegt auf allem, kein Hall, nur Blech, Holz und Porzellan in Spielzeuggröße. Schulweg = heller Morgen, Beton, Laub. Dein Zimmer = genau das aus 0:00.
 KJ und das Kind von Jack Clark sind echte Kinder: keine erfundene Kinderstimme, kein Husten, kein Weinen, kein Lachen. Man hört nur Schritte, Stoff und das, was sie in der Hand haben. Jack Clark, Kyle und Rebecca Ahrens-Nicklas sprechen hier ebenfalls nicht, auch kein Murmeln.
 
@@ -21,13 +21,15 @@ KJ und das Kind von Jack Clark sind echte Kinder: keine erfundene Kinderstimme, 
 | S.02 · marking | -0.05 | 15:21.12 | Dein Atem wirft auch die anderen aus der Bahn, die nächsten zuerst: sieben Motoren schwanken und fangen sich | rechts, dann ringsum | 1,6 | 2 |
 | S.02 · marking | +0.03 | 15:21.20 | Hinter ihm rollt sich ein Banner ab, MARK AS UNREAD: Stoff knallt einmal auf und flattert dann | Mitte oben nach rechts | 0,6 | 3 |
 | S.02 · unread | +0.00 | 15:21.79 | Der goldene Punkt geht wieder an, nicht gelesen: ein kleiner, heller Ton auf G, der offen stehen bleibt | links der Mitte oben | 0,3 | 2 |
-| S.03 · The | -0.36 | 15:22.43 | Hinunter in die Kinderzeichnung auf dem Tisch: Wachsmalstift auf Papier, erst ein Strich, dann viele, und die Striche werden ein Motor | links nach überall | 1,1 | 3 |
-| S.03 · to * | +0.04 | 15:23.50 | Der gezeichnete Bus ist der echte: ein alter Diesel im Leerlauf, Blech zittert mit, früher Morgen, leere Straße | Mitte, breit | 2,6 | 3 |
+| S.03 · The | -0.36 | 15:22.43 | Hinunter zur Kinderzeichnung auf dem Tisch: ein kurzer Zug Luft, das Papier kommt näher, bis es das ganze Bild ist | Mitte nach überall | 0,6 | 2 |
+| S.03 · The * | +0.21 | 15:23.00 | Ein Buntstift schraffiert schnell quer über das ganze Blatt, bis 923.65: harte Striche auf rauem Papier, einer nach dem anderen von links nach rechts. Unter jedem Strich steht schon der echte Bus, und aus dem Schraffieren wird ein Motor | links nach rechts | 0,65 | 3 |
+| S.03 · to * | +0.04 | 15:23.50 | Der gezeichnete Bus ist der echte: ein alter Diesel im Leerlauf, Blech zittert mit, früher Morgen, leere Straße | Mitte, breit | 2,7 | 3 |
 | S.03 · if | +0.00 | 15:23.79 | Hinter den Scheiben sitzt ein ganzer Bus voller Kinder: nur ein dumpfes Murmeln hinter Glas, kein Wort | links nach Mitte | 2,3 | 1 |
 | S.03 · first | +0.23 | 15:24.23 | Die Köpfe drehen sich zum Fenster, einer nach dem anderen: Sitzbezug, wie eine kleine Welle von links nach rechts | links nach Mitte | 0,9 | 1 |
 | S.03 · go | -0.08 | 15:24.83 | Dein Kind streckt dir den Zettel hin: Jackenstoff, eine Stufe knarrt | rechts der Mitte | 0,3 | 2 |
 | S.03 · on * | -0.03 | 15:25.02 | Der Zettel klappt auf, FIELD TRIP, YES, NO: festes Papier, ein Knick, ein flacher Schlag | rechts der Mitte | 0,5 | 3 |
-| S.04 · And * | -0.30 | 15:26.04 | Die Bustür faltet sich zu: Druckluft zischt, Gummi trifft auf Gummi. Ihre Scheiben sind ein Wohnzimmerfenster, und der Diesel ist weg | rechts der Mitte | 1,0 | 3 |
+| S.04 · And * | -0.27 | 15:26.07 | Die Bustür faltet sich zu: Druckluft zischt, bei 926.30 trifft Gummi auf Gummi | rechts der Mitte | 0,25 | 3 |
+| S.04 · And * | -0.14 | 15:26.20 | Der Diesel zieht an, der Bus fährt mit deinem Kind ab und rollt dicht am Fenster deines Vaters vorbei: Blech, ein schweres Hinterrad (926.80), das rote Rücklicht (927.05). Dabei gehen wir von der Scheibe zurück ins Wohnzimmer, und das Glas nimmt dem Motor die Höhen weg, bis er bei 927.2 fort ist | Mitte nach rechts | 1,0 | 3 |
 | S.04 · doctor | +0.00 | 15:26.97 | Bei deinem Vater: Teppich und Bücher schlucken alles, nur der alte Sessel knarrt, wenn er atmet | links | 4,2 | 1 |
 | S.04 · put * | +0.07 | 15:27.77 | Er hebt den Deckel einer kleinen Schachtel, und heraus kommt Licht: ein winziges Scharnier, dann ein Glaston auf Es, der sich öffnet wie ein Fächer | links der Mitte | 0,5 | 3 |
 | S.04 · on | -0.02 | 15:27.99 | SOMETHING NEW steigt im Licht auf: neun feine Tupfer, dann drei (928.47) | Mitte oben | 0,95 | 2 |
@@ -39,7 +41,9 @@ KJ und das Kind von Jack Clark sind echte Kinder: keine erfundene Kinderstimme, 
 | S.05 · for | -0.19 | 15:33.40 | Die Ärztin richtet sich auf, die Hand geht zum Hörer: Kittel, der Hocker federt | links nach Mitte | 0,35 | 2 |
 | S.05 · call | +0.02 | 15:34.04 | Und sinkt wieder zusammen. Es hat nicht geklingelt | links | 0,48 | 2 |
 | S.05 · back * | +0.40 | 15:34.62 | Der Hörer hebt sich von der Gabel: Bakelit, zwei Kontakte springen hoch, klick | rechts der Mitte nach links | 0,2 | 4 |
-| S.06 · are | +0.01 | 15:35.30 | Er liegt schwer in deiner offenen Hand: Bakelit auf Haut. Dahinter ist es Nacht und sehr hoch | links unten | 0,3 | 2 |
+| S.05 · back | +0.48 | 15:34.70 | Wir gehen von der Praxis zurück, bis sie ein einziges helles Fenster in einem dunklen Haus ist: die Lampe summt immer weiter weg, Abendluft, dann wird es Nacht und sehr hoch | Mitte nach fern | 0,65 | 2 |
+| S.06 · are | -0.26 | 15:35.03 | Von rechts schiebt sich der große Kupferhebel mit seiner Tafel vor das Haus: schweres Metall gleitet auf Stahl | rechts außen nach rechts | 0,4 | 2 |
+| S.06 · are | +0.08 | 15:35.37 | Der Hörer landet in deiner offenen Hand: Bakelit auf Haut | links unten | 0,2 | 2 |
 | S.06 · smaller * | +0.14 | 15:35.52 | Der Hörer bricht in drei Stücke, und jedes schnappt zu einem kleinen goldenen Schalter zusammen: dreimal feines Metall | links unten, von links nach rechts | 0,46 | 3 |
 | S.06 · than | +0.05 | 15:36.40 | Der große Kupferhebel setzt sich in Bewegung: ein Scharnier, schwer wie ein Kirchentor | rechts der Mitte | 0,32 | 3 |
 | S.06 · Kyle's * | +0.20 | 15:36.72 | Er schlägt in YES ein: Kupfer auf Kupfer, der härteste Schlag im ganzen Schluss, ohne Tonhöhe, er bebt nach. Kyles Helm klappert am Griff | rechts der Mitte | 1,1 | 5 |
@@ -66,11 +70,12 @@ KJ und das Kind von Jack Clark sind echte Kinder: keine erfundene Kinderstimme, 
 | S.10 · a | +0.01 | 15:53.05 | TREATMENT steht im linken Ring: das G wird einen Moment dichter | links oben | 0,3 | 1 |
 | S.10 · permit | -0.06 | 15:53.93 | PERMIT im rechten, das B | Mitte oben | 0,3 | 1 |
 | S.10 · ask | -0.50 | 15:54.50 | Du legst die Hände an den Mund: Ärmel, ein tiefer Atemzug | links | 0,5 | 2 |
-| S.10 · ask * | +0.00 | 15:55.00 | WHAT ARE YOU WAITING FOR? verlässt deine Hände, klein bei dir und riesig am Himmel: fünf Stöße Atem (955.00, .17, .32, .55, .91) und ihr Echo über dem Feld. Kein gesprochenes Wort | links nach rechts oben | 1,3 | 3 |
-| S.11 · Somebody | -0.39 | 15:56.30 | Die Kamera steigt mit dem Ruf über das Dach: Wind, das Gras bleibt unten zurück | Mitte nach oben | 1,3 | 3 |
-| S.11 · who's | +0.03 | 15:57.10 | Auf dem ersten Ring sitzt jemand im weißen Kittel auf einem Hocker und schreibt: ein Stift auf Papier, sorgfältig, ohne Eile | links der Mitte | 1,0 | 2 |
+| S.10 · ask * | +0.00 | 15:55.00 | WHAT ARE YOU WAITING FOR? verlässt deine Hände, klein bei dir und riesig am Himmel: fünf Stöße Atem (955.00, .17, .32, .53, .85) und ihr Echo über dem Feld. Kein gesprochenes Wort | links nach rechts oben | 1,3 | 3 |
+| S.11 · Somebody | +0.01 | 15:56.70 | Die Kamera steigt über das Dach zu den Ringen hinauf, der Ruf bleibt unten: Wind, das Gras wird leiser | Mitte nach oben | 1,05 | 3 |
+| S.11 · who's | +0.23 | 15:57.30 | Auf dem ersten Ring sitzt jemand im weißen Kittel auf einem Hocker und schreibt: ein Stift auf Papier, sorgfältig, ohne Eile | links der Mitte | 1,0 | 2 |
 | S.11 · or | -0.32 | 15:58.00 | Weiter zum zweiten Ring. Dort sitzt niemand, da hängt nur ein Blatt und flattert | Mitte rechts | 1,6 | 2 |
 | S.12 · And * | -0.36 | 15:59.54 | Das Blatt rutscht vom Ring und fliegt auf uns zu: Papier, das unterwegs steif und glatt wird | Mitte nach rechts | 0,9 | 3 |
+| S.12 · And | +0.05 | 15:59.95 | Wir sinken mit dem Blatt in deinen Garten hinunter, und der Ring zieht dicht über uns weg: ein großes Glas, das einmal tief aufsummt. Unten ist wieder Gras, und die Grillen kommen zurück | oben, sehr breit, dann unten | 0,6 | 3 |
 | S.12 · is | -0.01 | 16:00.50 | Es ist dein Telefon und liegt in deiner Hand: Glas in Haut | rechts, nah | 0,2 | 2 |
 | S.12 · write * | -0.04 | 16:01.40 | Du tippst Y, E, S (961.40, .57, .74): drei kleine Tipper auf Es, F und G, eine Treppe ohne letzte Stufe | rechts | 0,45 | 3 |
 | S.12 · tonight * | -0.06 | 16:01.86 | Senden. Ein Klick auf Gold | rechts | 0,12 | 4 |
@@ -83,17 +88,17 @@ KJ und das Kind von Jack Clark sind echte Kinder: keine erfundene Kinderstimme, 
 | S.13 · for | +0.00 | 16:05.72 | FOR EVERYBODY läuft als Farbe über den Beton | Mitte unten | 0,6 | 2 |
 | S.13 · for * | +0.06 | 16:05.78 | Alle heben ihre Lampen, die vorn zuerst: eine Welle aus Stoff und dünnem Metall, die nach hinten läuft | beide Seiten, nah nach fern | 0,8 | 3 |
 | S.13 · and | -0.14 | 16:06.75 | Zwischen den Köpfen hindurch, der Blick geht nach oben: der Boden wird leise | Mitte nach oben | 0,9 | 2 |
-| S.13 · after * | +0.09 | 16:07.10 | Hinter allen kommt die eine, so groß wie der Himmel: vier Triebwerke, so tief, dass man sie eher im Bauch hat als im Ohr, auf As, vollkommen ruhig | oben, sehr breit | 1,9 | 4 |
-| S.13 · superintelligence | -0.10 | 16:07.64 | SUPERINTELLIGENCE geht über ihren Flügeln an: siebzehn Buchstaben in vier Zehnteln | oben, links nach rechts | 0,55 | 2 |
+| S.13 · after * | +0.06 | 16:07.07 | Über unsere Köpfe herein kommt die eine, so breit, dass ihre Flügel nicht ins Bild passen, und sieht uns von vorn an: vier Triebwerke, so tief, dass man sie eher im Bauch hat als im Ohr, auf As, vollkommen ruhig. Sie kommt die ganze Zeit näher, und bei 969.1 bis 969.4 geht sie über uns weg | von hinten über uns nach vorn, dann wieder über uns weg, sehr breit | 2,4 | 4 |
+| S.13 · superintelligence | -0.14 | 16:07.60 | SUPERINTELLIGENCE geht über ihrer Flosse an: siebzehn Buchstaben in einer halben Sekunde | oben, links nach rechts | 0,5 | 2 |
 | S.14 · Are * | -0.55 | 16:08.80 | Ein großes altes Mikrofon steigt vor uns auf: ein schwerer Fuß, eine Säule in ihrer Messinghülse | Mitte | 0,6 | 3 |
 | S.14 · Are | -0.10 | 16:09.25 | Sein Kopf dreht sich zu dir und rastet bei 969.75 ein: Rippen, ein Kugellager, klack | Mitte, groß | 0,5 | 3 |
-| S.14 · in | +0.19 | 16:09.80 | Die große Maschine tritt zurück. Alle warten auf dich | überall | 0,5 | 1 |
+| S.14 · in | +0.19 | 16:09.80 | Die große Maschine ist über uns weg. Alle warten auf dich | überall | 0,5 | 1 |
 | S.15 · subscribe * | -0.06 | 16:10.32 | Unter dem Mikrofon geht die Taste an, SUBSCRIBE: ein warmes Relais, und das Mikrofon leuchtet von innen mit | Mitte unten | 0,2 | 3 |
 | S.15 · subscribe | +0.07 | 16:10.45 | Dahinter rollt eines der neun vorbei | links hinten | 1,0 | 2 |
 | S.15 · subscribe * | +0.80 | 16:11.18 | Dein Finger drückt sie: ein Klick mit langem Weg | rechts der Mitte unten | 0,1 | 4 |
-| S.16 · But * | -0.26 | 16:11.24 | Derselbe Klick ist der Schalter deiner Nachttischlampe: die Lampe summt an, und der ganze Himmel wird ein kleines Zimmer | rechts | 0,6 | 3 |
-| S.16 · don't | +0.08 | 16:11.72 | Die Decke rutscht, zwei Füße schauen heraus und sind kein bisschen müde: Wolle | links unten | 0,35 | 2 |
-| S.16 · to | +0.01 | 16:11.95 | Deine Hand geht vom Schalter weg | rechts unten | 0,5 | 1 |
+| S.16 · But | -0.25 | 16:11.25 | Wir gehen mit deinem Finger nach rechts: das Mikrofon und die Stadt bleiben draußen, das Ende einer Wand zieht dicht an uns vorbei (971.45 bis 971.70), und der weite Platz wird ein kleines, dunkles Zimmer | rechts nach links | 0,6 | 3 |
+| S.16 · to * | -0.04 | 16:11.90 | Der Finger trifft den Schalter deiner Nachttischlampe: derselbe kleine Riegel wie `01-click`, die Lampe summt an | rechts | 0,3 | 4 |
+| S.16 · to | +0.10 | 16:12.04 | Deine Hand geht vom Schalter weg. Im Licht liegen zwei Füße unter der Decke und sind kein bisschen müde: Wolle | rechts unten, dann links unten | 0,5 | 2 |
 | S.17 · We * | -0.20 | 16:12.75 | Zum Fenster hinaus: der Rahmen streift vorbei, kalte Nachtluft, weites Land | links nach überall | 1,2 | 3 |
 | S.17 · Jack * | -0.01 | 16:13.95 | Jack Clark geht hinter dem runden Fenster vorbei, ein Tablett in den Händen: Kanne und Tasse klirren im Takt seiner Schritte, dumpf, hinter Glas | Mitte, rechts nach links | 1,55 | 2 |
 | S.18 · Want | -0.27 | 16:15.58 | Deine Hand kommt mit einer Sprühdose ins Bild: die Kugel darin klackert zweimal | rechts nach Mitte | 0,27 | 3 |
@@ -170,16 +175,16 @@ KJ und das Kind von Jack Clark sind echte Kinder: keine erfundene Kinderstimme, 
 | Abspann · yours | +2.13 | 17:21.20 | Das erste rollt links an deinem Bett vor und dreht die Nase zu dir: ein Triebwerk im Leerlauf, Reifen im Gras. Jedes weitere kommt genauso, abwechselnd links und rechts | links, von hinten nach vorn | 5,9 | 2 |
 | Abspann · yours * | +3.25 | 17:22.32 | Das dritte setzt auf, C | Mitte hinten | 0,6 | 4 |
 | Abspann · yours * | +4.88 | 17:23.95 | Das vierte setzt auf, B | Mitte hinten | 0,6 | 3 |
+| Abspann · yours | +5.63 | 17:24.70 | Genau dort, wo die Bahn aufhört, geht hinter den Hügeln die Sonne auf (ihr erster Rand etwa bei 1046.5) und steigt bis zum letzten Bild: kein Geräusch, nur der Akkord bekommt eine Stimme mehr | Mitte hinten, wird sehr breit | 10,3 | 1 |
 | Abspann · yours * | +6.50 | 17:25.57 | Das fünfte setzt auf, As | Mitte hinten | 0,6 | 3 |
 | Abspann · yours | +8.10 | 17:27.17 | Das erste steht: das Triebwerk läuft aus, ein langer Atem abwärts, seine Lichter gehen aus | links vorn | 1,6 | 2 |
 | Abspann · yours * | +8.13 | 17:27.20 | Das sechste setzt auf, F | Mitte hinten | 0,6 | 3 |
-| Abspann · yours | +8.43 | 17:27.50 | Hinter dem Horizont wird es Morgen: kein Geräusch, nur der Akkord bekommt eine Stimme mehr | hinten, sehr breit | 7,0 | 1 |
 | Abspann · yours * | +9.75 | 17:28.82 | Das siebte setzt auf, Es | Mitte hinten | 0,6 | 2 |
 | Abspann · yours | +10.30 | 17:29.37 | Das zweite steht und atmet aus | rechts | 1,4 | 2 |
 | Abspann · yours | +10.70 | 17:29.77 | Das dritte. Die nächsten folgen dicht: 1051.31 links, 1052.07 links, 1052.94 rechts, 1053.70 rechts, jedes weiter hinten und leiser | links und rechts | 4,6 | 1 |
 | Abspann · yours * | +11.38 | 17:30.45 | Das achte setzt auf, C | Mitte hinten | 0,6 | 2 |
 | Abspann · yours | +12.33 | 17:31.40 | Das vierte steht und atmet aus | rechts | 1,4 | 1 |
-| Abspann · yours * | +13.00 | 17:32.07 | Das neunte und letzte setzt auf, B: ein Ton, der nach Hause will | Mitte hinten | 0,6 | 3 |
-| Abspann · yours * | +13.45 | 17:32.52 | Die Lampen der Bahn gehen Paar für Paar aus, von hinten nach vorn: elf winzige Riegel, alle 0,2 s, derselbe wie deine Nachttischlampe, jeder leiser als der davor. Nur das Paar an deinem Bett bleibt an | Mitte hinten nach vorn | 2,2 | 2 |
-| Abspann · yours * | +15.61 | 17:34.68 | Das neunte steht. B sinkt nach As, zum ersten Mal ist alles da | Mitte, hinter deinem Bett | 1,0 | 3 |
+| Abspann · yours * | +12.54 | 17:31.61 | Das Morgenlicht läuft die Bahn herunter zu dir, und wo es ankommt, braucht man die Lampen nicht mehr. Sie gehen Paar für Paar aus, von hinten nach vorn: zwölf winzige Riegel, derselbe wie deine Nachttischlampe, jeder leiser als der davor und mit etwas mehr Zeit (1051.61, .79, 1052.00, .21, .43, .67, .92, 1053.19, .47, .76, 1054.06, .38). Der letzte ist das Paar an deinem Bett | Mitte hinten nach vorn | 2,9 | 2 |
+| Abspann · yours * | +13.00 | 17:32.07 | Das neunte und letzte kommt aus der Sonne und setzt auf, B: ein Ton, der nach Hause will | Mitte hinten | 0,6 | 3 |
+| Abspann · yours * | +15.61 | 17:34.68 | Das neunte steht, und das Licht liegt auf der 27 und auf dir. B sinkt nach As, zum ersten Mal ist alles da | Mitte, hinter deinem Bett | 1,0 | 3 |
 | Abspann · yours | +16.03 | 17:35.10 | Das As und dein Atem bleiben allein übrig und verklingen im Bild. Nicht abschneiden | Mitte, nah | 0,57 | 1 |
