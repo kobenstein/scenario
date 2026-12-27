@@ -186,12 +186,11 @@ export function throughTheFloor(ctx, u, { t, s }, next) {
 const TABLE = 812;
 const YOU = { x: 960, y: 1450, h: 1330 };
 const kitchen = () => memo('2a kitchen', () => art('2a kitchen', W + 120, TABLE + 80, (c) => {
-  c.drawImage(litPlate('kitchen wall', W + 120, TABLE + 80, [1500, 330], 680, [[0, '#123c44'], [0.4, '#2b6863'], [0.75, '#8abf92'], [1, '#f3efc2']], { low: 0.12, high: 0.95, seed: 134 }), 0, 0);
+  c.drawImage(litPlate('kitchen wall', W + 120, TABLE + 80, [1500, 330], 600, [[0, '#123c44'], [0.4, '#265e5b'], [0.75, '#74a882'], [1, '#e0dcae']], { low: 0.12, high: 0.95, seed: 134 }), 0, 0);
 }));
-/** The window behind you: the light in it runs from morning to evening with every bottle */
-function windowLight(ctx, t, day) {
+/** The window behind you: the light in it runs from morning to evening with every bottle. low 1 = night */
+function windowLight(ctx, day, low) {
   const [x, y, w, h] = [1330, 90, 440, 480];
-  const low = Math.cos(2 * Math.PI * day) * 0.5 + 0.5; // 1 = night
   form(ctx, box(x - 22, y - 22, w + 44, h + 44), '#8a6a50', sh(x, y, x + 90, y + 90, '#ffe2b0', 0.7));
   form(ctx, box(x, y, w, h), '#8fd0c4', sh(0, y, 0, y + h, '#2c4f86', 0.9 * low), sh(0, y + h, 0, y + h * 0.3, '#fff0c0', 0.9 * (1 - low)));
   const a = Math.PI * (day % 1);
@@ -199,7 +198,7 @@ function windowLight(ctx, t, day) {
   for (const [a1, b, c1, d] of [[x + w / 2 - 8, y, 16, h], [x, y + h * 0.45, w, 14]]) form(ctx, box(a1, b, c1, d), '#8a6a50');
 }
 const tableTop = () => memo('2a table', () => art('2a table', W + 120, 340, (c) => {
-  c.drawImage(litPlate('table light', W + 120, 340, [1300, 30], 740, [[0, '#4a2c2c'], [0.4, '#8a5a3e'], [0.8, '#d09a62'], [1, '#ffdca0']], { flat: 0.3, low: 0.15, high: 0.95, seed: 135 }), 0, 0);
+  c.drawImage(litPlate('table light', W + 120, 340, [1300, 30], 660, [[0, '#442828'], [0.4, '#7c5038'], [0.8, '#be8a58'], [1, '#f0cb92']], { flat: 0.3, low: 0.15, high: 0.95, seed: 135 }), 0, 0);
   form(c, box(0, 0, W + 120, 10), '#ffe2ac', sh(0, 0, 900, 0, '#8a5a3e', 0.6));
   const random = prng(136);
   for (let i = 0; i < 30; i++) { const [x, y, long] = [random() * W, 24 + 290 * random(), 220 + 500 * random()]; form(c, limb([[x, y], [x + long / 2, y + 5], [x + long, y]], [0.8, 2.6, 0.8]), '#6a4032'); }
@@ -222,10 +221,13 @@ export function onceAgain(ctx, t, s, { pour = 1, lastBottle = true } = {}) {
   const one = turns[i];
   const before = t < turns[0].a;
   const day = before ? 0.3 : i + 0.3 + lin(one.a, Math.min(one.gone, one.a + 2.4), t);
+  // the faster the days go by, the paler their nights: nothing flashes
+  const depth = mix(1, 0.05, s2(lin(turns[0].drunk, turns[1].whole, t)));
+  const low = mix(0.35, Math.cos(2 * Math.PI * day) * 0.5 + 0.5, depth);
   form(ctx, ALL, '#123c44');
   ctx.drawImage(kitchen(), -60, -60);
-  windowLight(ctx, t, day);
-  form(ctx, box(-60, -60, W + 120, TABLE + 60), rgba('#12284e', Math.round((Math.cos(2 * Math.PI * day) * 0.5 + 0.5) * 24) / 50));
+  windowLight(ctx, day, low);
+  form(ctx, box(-60, -60, W + 120, TABLE + 60), rgba('#12284e', Math.round(low * 48) / 100));
 
   const rows = before ? 0 : ROWS * lin(one.a, one.whole, t) * (1 - lin(one.down, one.gone, t));
   const lifted = before ? 0 : s2(lin(one.up, one.up + (one.drunk - one.up) * 0.6, t)) * (1 - s2(lin(one.drunk, one.down, t)));

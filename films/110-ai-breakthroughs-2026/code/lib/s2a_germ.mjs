@@ -100,7 +100,8 @@ function vial(ctx, t, kick, full) {
       const random = prng(162);
       for (let n = 0; n < 26; n++) {
         const [px, py, turn, colours] = [-420 + 600 * random(), 126 - 150 * random() * random() * 2, (random() - 0.5) * 2, COLOURS[Math.floor(random() * 4)]];
-        if (n / 26 < full) pill(q, px + 14 * kick * Math.sin(n), py - 12 * kick * Math.abs(Math.cos(n * 2)), LONG, turn, colours);
+        const left = s2(lin(0, 1.6, n - 26 * full + 1.6)); // it slides out through the neck
+        if (left < 1) pill(q, mix(px, 420, left) + 14 * kick * Math.sin(n), mix(py, 0, left) - 12 * kick * Math.abs(Math.cos(n * 2)), LONG, mix(turn, 0, left), colours);
       }
     }, sh(0, -180, 0, -60, '#9fd6ec', 0.55), sh(0, 180, 0, 110, '#0d2148', 0.6));
     form(c, (q) => q.roundRect(-600, -148, 780, 24, 12), '#d9f6ff', (q) => { q.globalAlpha *= 0.4; });
@@ -126,7 +127,12 @@ export function hardGerm(ctx, t, s, { grown = 1, heap: withHeap = true } = {}) {
     marble(ctx, CLUSTER.x + x * CLUSTER.r * near, CLUSTER.foot + (CLUSTER.y - CLUSTER.foot + y * CLUSTER.r) * near, CLUSTER.r * near * (0.94 + 0.05 * z) * own);
   });
   words(ctx, t, [{ w: 'MRSA', t: name - 0.05 }], 84, 262, { size: 190, color: '#f0e6ff' });
-  if (withHeap) capsules(ctx, t, w);
+  if (!withHeap) return;
+  capsules(ctx, t, w);
+  shoots(ctx, t, w);
+}
+/** The bottle at time t, with the recoil of every shot */
+function shoots(ctx, t, w) {
   let kick = 0;
   for (let n = 0; n < SHOTS; n++) kick = Math.max(kick, t < when(n, w) - AIR[0] ? 0 : 1 - lin(0, 0.12, t - when(n, w) + AIR[0]));
   vial(ctx, t, kick, 1 - 0.75 * lin(w.first, w.last, t));
@@ -162,7 +168,7 @@ const SAND = ['#b58d5e', '#f7dfae', '#7a5340'];
 const LEDGE = 470; // top of the ramp
 const [TOP, FOOT] = [960, 980]; // the hill: x of its top, y of its foot
 const yard = () => memo('2a yard', () => art('2a yard', W + 120, H + 120, (c) => {
-  c.drawImage(litPlate('yard sky', W + 120, H + 120, [1150, 640], 740, [[0, '#123a4c'], [0.4, '#27686b'], [0.75, '#78b796'], [1, '#f3e8b4']], { low: 0.08, high: 0.94, seed: 155 }), 0, 0);
+  c.drawImage(litPlate('yard sky', W + 120, H + 120, [1150, 640], 640, [[0, '#103446'], [0.4, '#215c62'], [0.75, '#64a288'], [1, '#e6daa6']], { low: 0.08, high: 0.94, seed: 155 }), 0, 0);
   c.translate(60, 60);
   form(c, box(-60, FLOOR - 24, W + 120, 300), '#5a5648', sh(0, FLOOR - 30, 0, FLOOR + 50, '#d9c48c', 0.7), sh(0, H + 60, 0, FLOOR + 60, '#2a2a3c', 0.8));
   // the ramp the truck stands on, high above the yard
@@ -251,17 +257,16 @@ export function sandHill(ctx, t, s, { grain = true, heap = true } = {}) {
   const running = pours > 0 && t < w.program - 0.1;
   const tip = s2(lin(w.forty - 1.1, w.forty - 0.4, t)) * (1 - 0.3 * s2(lin(w.program - 0.3, w.program + 0.5, t)));
   const mouth = truckAbove(ctx, t, tip, running ? 0.006 * Math.sin(t * 50) : 0);
-  if (heap && t < w.billion + 0.6) capsules(ctx, 1e6, { first: 0, last: 1 }); // they lie where they fell, until the sand covers them
+  if (g > 0.001) contact(ctx, TOP + 60, FOOT + 22, 330 + 640 * g, '#1a1a2c', 0.75, 0.09);
+  const buried = s2(lin(w.billion, w.billion + 0.5, t)); // the capsules lie where they fell, until the sand has pushed them under
+  if (heap && buried < 1) scaled(ctx, 110 * buried, -40 * buried, 1, (c) => capsules(c, 1e6, { first: 0, last: 1 }));
   const shape = hill(g);
   const top = [TOP, shape[24][1]];
   const [dip, out] = [s2(lin(w.program - 0.1, w.picked - 0.28, t)), s2(lin(w.picked - 0.12, w.one - 0.02, t))];
   // the first of the sand is in the air for a moment, the last too
   const [head, tail] = [lin(w.forty - 0.7, w.forty - 0.4, t) ** 1.5, lin(w.program - 0.45, w.program - 0.1, t) ** 1.5];
   if (running) pouring(ctx, t, mouth, [top[0], top[1] + 70], head, tail); // its end is lost behind the top of the hill
-  if (g > 0.001) {
-    contact(ctx, TOP + 60, FOOT + 22, 330 + 640 * g, '#1a1a2c', 0.75, 0.09);
-    form(ctx, shape, SAND[0], (c) => { c.drawImage(grains(), 60, FOOT + 60 - 760); }, sh(1700, 260, 1000, 640, SAND[1], 0.75), sh(200, 940, 900, 640, SAND[2], 0.8));
-  }
+  if (g > 0.001) form(ctx, shape, SAND[0], (c) => { c.drawImage(grains(), 60, FOOT + 60 - 760); }, sh(1700, 260, 1000, 640, SAND[1], 0.75), sh(200, 940, 900, 640, SAND[2], 0.8));
   if (running) {
     // what jumps off where it lands
     const random = prng(157);
@@ -330,6 +335,8 @@ export function heapStays(ctx, u, { t, s }, next) {
     ctx.clip('evenodd');
   }
   capsules(ctx, t, hits(s));
+  ctx.translate(x, 0); // the bottle in front of it leaves with its picture
+  shoots(ctx, t, hits(s));
   ctx.restore();
 }
 // ── 2.26 and 2.27 · the mouse ──
@@ -342,7 +349,7 @@ const BALL = 0.42; // radius of one of them
 const place = (i, j) => { const [x, y, k] = FIELD.see([i - 4.5, BALL, j - 4.5]); return [x, y, BALL * k]; };
 const BENCH = 560; // where the floor begins
 const night = () => memo('2a mouse night', () => art('2a mouse night', W + 120, H + 120, (c) => {
-  c.drawImage(litPlate('mouse night', W + 120, BENCH + 80, [1080, 330], 760, [[0, '#0f1f44'], [0.4, '#28487a'], [0.75, '#7a8fb4'], [1, '#f3d8b4']], { low: 0.1, high: 0.9, seed: 159 }), 0, 0);
+  c.drawImage(litPlate('mouse night', W + 120, BENCH + 80, [1080, 330], 660, [[0, '#0f1f44'], [0.4, '#28487a'], [0.75, '#7a8fb4'], [1, '#f3d8b4']], { low: 0.1, high: 0.9, seed: 159 }), 0, 0);
   c.drawImage(litPlate('mouse floor', W + 120, H + 60 - BENCH, [1020, 90], 900, [[0, '#0c1a3c'], [0.4, '#26406e'], [0.75, '#7f86a8'], [1, '#ecc9a4']], { flat: 0.62, low: 0.08, high: 0.95, power: 1.2, seed: 164 }), 0, BENCH + 60);
   form(c, box(0, BENCH + 54, W + 120, 8), '#1b2f58', sh(400, 0, 1000, 0, '#f0d2b4', 0.7));
 }));

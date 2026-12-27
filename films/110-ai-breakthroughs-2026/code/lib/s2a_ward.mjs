@@ -95,8 +95,8 @@ export function corridorNight(ctx, t, s, { bag = true } = {}) {
       // the stand with the bottle
       form(q, limb([[IV.x + 46, y + h - 20], [IV.x + 46, 190], [IV.x, 186]], [5, 5, 4]), '#aab6cc', sh(IV.x + 56, 0, IV.x + 42, 0, '#3a4470', 0.6));
       if (bag) hanging(q, t, IV, s2(lin(s.a + 0.62, s.a + 1.2, t)));
-      // the pane mirrors the corridor a little
-      for (const [a, b] of [[120, 70], [230, 24]]) form(q, [[x + a, y], [x + a + b, y], [x + a + b - 210, y + h], [x + a - 210, y + h]], null, (p) => { p.globalAlpha *= 0.1; p.fillStyle = '#d8f4f4'; p.fillRect(x, y, w, h); });
+      // the pane mirrors the corridor a little, beside the bottle, not on it
+      for (const [a, b] of [[430, 80], [550, 26]]) form(q, [[x + a, y], [x + a + b, y], [x + a + b - 210, y + h], [x + a - 210, y + h]], null, (p) => { p.globalAlpha *= 0.1; p.fillStyle = '#d8f4f4'; p.fillRect(x, y, w, h); });
       form(q, box(x, y, w, h), rgba('#ffd9a8', 0.02));
     });
     form(c, box(x + w * 0.5 - 7, y, 14, h), '#1f4668', sh(x + w * 0.5 + 9, 0, x + w * 0.5 - 4, 0, '#e0a878', 0.6));
@@ -432,8 +432,8 @@ export function footUp(ctx, t, s, { tape = true } = {}) {
     // the foot in front is drawn on its own: it holds the tape and lets go
     const toe = [x + 78, y - 6 - 92 * up];
     form(c, box(x - 160, y - 226, 420, 240), null, (q) => form(q, limb([[x + 14, y - 250], [x + 40 + 22 * up, y - 176 - 40 * up], [x + 30, y - 42 - 84 * up]], [36, 33, 27]), '#1c2562', sh(x + 90, 0, x + 30, 0, '#8d8fd0', 0.6)));
-    const tapeEnd = mix(FOOT[0], REEL - 20, back);
-    if (tape) lying(c, tapeEnd, REEL, FOOT[1] - 6, 34, 42);
+    const tapeEnd = mix(FOOT[0], REEL, back);
+    if (tape && back < 1) lying(c, tapeEnd, REEL, FOOT[1] - 6, 34, 42);
     scaled(c, ...toe, 1, (q) => {
       form(q, (p) => blob(p, [[-74, -46], [-24, -50], [18, -22], [62, -10], [74, 4], [70, 13], [-72, 13]]), '#0f1436', sh(80, -40, 0, 0, '#6f74b8', 0.7), sh(0, 16, 0, 2, '#565a94', 0.9));
     }, -0.42 * up);

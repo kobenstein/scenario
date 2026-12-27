@@ -120,7 +120,7 @@ export function petal(ctx, x, y, r, turn, colour = ['#8d8399', '#c9bccb', '#3d33
 // ── the dressing room: on the left the wall with its paper, on the right the tall mirror in which it all stands once more ──
 const GLASS = 986; // from here on everything is mirrored
 const wall = () => memo('2a dressing wall', () => art('2a dressing wall', 1040, H + 120, (c) => {
-  c.drawImage(litPlate('dressing light', 1040, H + 120, [600, 500], 640, [[0, '#24163e'], [0.35, '#543a72'], [0.7, '#a8708e'], [1, '#f6c6a0']], { low: 0.1, high: 0.95, power: 1.2, seed: 171 }), 0, 0);
+  c.drawImage(litPlate('dressing light', 1040, H + 120, [600, 500], 580, [[0, '#24163e'], [0.35, '#4a3268'], [0.7, '#92607f'], [1, '#e2ad92']], { low: 0.1, high: 0.95, power: 1.2, seed: 171 }), 0, 0);
   c.globalAlpha = 0.16;
   for (let i = 0; i < 9; i++) form(c, box(30 + i * 124, 0, 56, H + 120), '#2a1748');
   c.globalAlpha = 0.3;
@@ -153,7 +153,7 @@ const room = () => memo('2a dressing room', () => art('2a dressing room', W + 12
 function dressing(ctx, t, s, w = when(s)) {
   const near = mix(1, 1.07, s2(lin(s.a, w.hurt + 1, t)));
   scaled(ctx, GLASS * (1 - near), 420 * (1 - near), near, (c) => c.drawImage(room(), -60, -60));
-  for (const [x] of [HANDS.left, HANDS.right]) halo(ctx, x, 520, 520, '#bff0d8', 0.42, { grain: 0.2 });
+  for (const [x] of [HANDS.left, HANDS.right]) halo(ctx, x, 520, 520, '#bff0d8', 0.3, { grain: 0.2 });
 }
 /** How far flower i has grown and withered */
 const growth = (t, w, i) => {

@@ -54,7 +54,7 @@ function unitWord(ctx, x, flip) {
 
 // ── 2.29 ──
 const near = () => memo('2a tape near', () => art('2a tape near', W + 120, H + 120, (c) => {
-  c.drawImage(litPlate('tape near', W + 120, H + 120, [1400, 330], 680, [[0, '#14183e'], [0.4, '#4a4678'], [0.75, '#a87a78'], [1, '#ffd49a']], { low: 0.08, high: 0.9, seed: 162 }), 0, 0);
+  c.drawImage(litPlate('tape near', W + 120, H + 120, [1400, 330], 600, [[0, '#14183e'], [0.4, '#4a4678'], [0.75, '#a87a78'], [1, '#ffd49a']], { low: 0.08, high: 0.9, seed: 162 }), 0, 0);
 }));
 const BAND = { x: 960, y: 520, tilt: -0.045 };
 const pullOf = (t, s) => -90 * lin(s.a - 0.6, s.w('how soon') - 0.1, t) - 60 * s2(lin(s.w('how soon') - 0.12, s.w('how soon') + 0.22, t)) - 26 * lin(s.w('how soon'), s.b + 0.9, t);
@@ -131,7 +131,7 @@ export function disc(ctx, x, y, r, { u = 1, long = LONG, shown = 1, soft = 1 } =
   if (shown > 0) form(ctx, (c) => c.arc(x, y, r * 0.8, 0, 7), null, (c) => type(c, '16', x, y + r * 0.37 + r * 1.5 * (1 - shown), { size: r * 1.08, align: 'center', color: TAPE.ink }));
 }
 const back = () => memo('2a behind the arm', () => art('2a behind the arm', W + 120, H + 120, (c) => {
-  c.drawImage(litPlate('behind the arm', W + 120, H + 120, [1240, 240], 640, [[0, '#0f2e3c'], [0.4, '#2a6c6c'], [0.75, '#7fbf9f'], [1, '#e4f0c4']], { low: 0.08, high: 0.93, seed: 163 }), 0, 0);
+  c.drawImage(litPlate('behind the arm', W + 120, H + 120, [1240, 240], 580, [[0, '#0f2e3c'], [0.4, '#245e62'], [0.75, '#6cab90'], [1, '#d6e4b6']], { low: 0.08, high: 0.93, seed: 163 }), 0, 0);
   c.translate(60, 60);
   form(c, box(-60, 520, W + 120, 14), '#1a4a54', sh(0, 518, 0, 534, '#b9e6c0', 0.5));
 }));
