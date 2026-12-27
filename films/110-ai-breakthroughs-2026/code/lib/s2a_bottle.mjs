@@ -131,8 +131,11 @@ export const strand = (u, spin = 0) => {
   const [c, s] = [Math.cos(spin), Math.sin(spin)];
   return [q[0] * c + q[2] * s, q[1], q[2] * c - q[0] * s];
 };
-/** from, to = the part of the strand that is there · w = its thickness in radii */
-export function tangle(ctx, x, y, r, { spin = 0, to = 1, w = 0.115, roll = 0, flat = false } = {}) {
+/** How it is painted, six slices from the back to the front: rim, body and shine. DULL = the one that nature made */
+const GOLDEN = { rim: '#80551f', body: ['#7d5420', '#a06c1c', '#c48d2c', '#e0ab3a', '#f7c948', '#f7c948'], shine: [GOLD.deep, '#c99a3c', '#e8bd55', GOLD.light, GOLD.light, GOLD.core] };
+export const DULL = { rim: '#33505a', body: ['#3f5c66', '#4d6c74', '#5d7d82', '#6f8f92', '#81a0a0', '#8fadab'], shine: ['#4d6c74', '#5d7d82', '#76969a', '#8fadab', '#a9c4c0', '#bcd3ce'] };
+/** to = so far the strand is there · w = its thickness in radii */
+export function tangle(ctx, x, y, r, { spin = 0, to = 1, w = 0.115, roll = 0, flat = false, tones = GOLDEN } = {}) {
   const N = 230;
   const count = Math.round(N * clamp(to));
   if (count < 2) return;
@@ -151,9 +154,9 @@ export function tangle(ctx, x, y, r, { spin = 0, to = 1, w = 0.115, roll = 0, fl
     const depth = layer / 5;
     const wide = w * r * mix(0.78, 1.12, depth);
     const pass = (width, colour, d = 0) => { ctx.save(); ctx.translate(-d, -d); ctx.lineWidth = width; ctx.strokeStyle = colour; draw(ctx, path); ctx.restore(); };
-    if (!flat) pass(wide * 1.5, GOLD.dark);
-    pass(wide, ['#7d5420', '#a06c1c', '#c48d2c', '#e0ab3a', '#f7c948', '#f7c948'][layer]);
-    pass(wide * 0.36, [GOLD.deep, '#c99a3c', '#e8bd55', GOLD.light, GOLD.light, GOLD.core][layer], wide * 0.18);
+    if (!flat) pass(wide * 1.42, tones.rim);
+    pass(wide, tones.body[layer]);
+    pass(wide * 0.36, tones.shine[layer], wide * 0.18);
   }
   ctx.restore();
 }

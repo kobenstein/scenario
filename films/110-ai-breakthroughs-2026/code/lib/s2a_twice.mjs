@@ -6,21 +6,38 @@ import { line } from './line.mjs';
 import { GOLD, WHO } from './look.mjs';
 import { ALL, arm, box, contact, litPlate, sheet, swing } from './s2a_parts.mjs';
 import { ballAt, parade } from './s2a_lineup.mjs';
-import { bead, heap, knit, ROWS, smooth, strand, tangle } from './s2a_bottle.mjs';
+import { bead, DULL, heap, knit, ROWS, smooth, strand, tangle } from './s2a_bottle.mjs';
 
 // ── 2.18 ──
-const BALL = { x: 960, y: 330, r: 190 };
-const FLOOR = 905;
-const PAIR = [{ x: 452, y: FLOOR, h: 620 }, { x: 1468, y: FLOOR, h: 620 }];
+const BALL = { x: 960, y: 360, r: 180 };
+const BENCH = 716; // rear edge of the workbench, it is 90 deep on the screen
+const FLOOR = 770; // on it both bottles stand
+const PAIR = [{ x: 430, y: FLOOR, h: 580 }, { x: 1400, y: FLOOR, h: 580 }];
+const SLOW = { x: 690, y: FLOOR - 84, r: 96 }; // the tangle that nature made
 const [WIDE, HIGH] = [2600, 2600];
 /** Its walls go on far beyond the picture, because later the camera draws back */
 const dark = () => memo('2a two bottles', () => art('2a two bottles', WIDE, HIGH, (c) => {
   c.drawImage(litPlate('two bottles', WIDE, HIGH, [WIDE / 2, 1090], 900, [[0, '#0a2632'], [0.4, '#12454c'], [0.8, '#2c7f72'], [1, '#69b894']], { low: 0.06, high: 0.92, seed: 131 }), 0, 0);
 }));
-const shelfBoard = () => memo('2a pair shelf', () => art('2a pair shelf', WIDE, 220, (c) => {
-  form(c, box(0, 0, WIDE, 60), '#2f7a70', sh(0, -10, 0, 50, '#c8f0c4', 0.8), sh(0, 0, 700, 0, '#0f3a44', 0.7), sh(WIDE, 0, WIDE - 700, 0, '#0f3a44', 0.7));
-  form(c, box(0, 60, WIDE, 160), '#0e3440', sh(0, 50, 0, 150, '#2a6c68', 0.6));
+/** The workbench: its top runs towards us, on its front edge stand the names. In the middle the sheet with the plan */
+const bench = () => memo('2a bench', () => art('2a bench', WIDE, 420, (c) => {
+  c.drawImage(litPlate('bench top', WIDE, 90, [WIDE / 2, 20], 900, [[0, '#3a2a34'], [0.35, '#84583f'], [0.7, '#d09a62'], [1, '#ffe2ac']], { flat: 0.2, low: 0.14, high: 1.2, power: 1.2, seed: 165 }), 0, 0);
+  const middle = WIDE / 2;
+  form(c, [[middle - 170, 16], [middle + 170, 16], [middle + 230, 78], [middle - 230, 78]], '#efe6cf', sh(middle - 260, 0, middle - 60, 0, '#8f8a9a', 0.6));
+  c.strokeStyle = '#6f7f94';
+  c.lineWidth = 2.4;
+  for (const [rx, ry] of [[104, 22], [104, 8], [46, 22]]) { c.beginPath(); c.ellipse(middle, 47, rx, ry, 0, 0, 7); c.stroke(); }
+  form(c, limb([[middle + 196, 34], [middle + 330, 58]], [5, 5]), '#5fae9f', sh(0, 28, 0, 50, '#e6fff2', 0.8));
+  form(c, box(0, 90, WIDE, 112), '#6a4438', sh(0, 84, 0, 116, '#ffcf9a', 0.85), sh(0, 220, 0, 130, '#2f1c2a', 0.7), sh(middle - 1300, 0, middle - 700, 0, '#1c1a2c', 0.8), sh(middle + 1300, 0, middle + 700, 0, '#1c1a2c', 0.8));
+  form(c, box(0, 202, WIDE, 218), '#0a2029', sh(0, 200, 0, 330, '#12343c', 0.8));
 }));
+/** A lamp hangs over it, its cable comes from far above */
+const lamp = (c) => {
+  form(c, box(956, -760, 8, 800), '#0b2430');
+  halo(c, 960, 120, 560, '#ffe0a8', 0.3, { grain: 0.2 });
+  form(c, [[930, 22], [990, 22], [1110, 96], [810, 96]], '#1d5a5c', sh(830, 0, 940, 0, '#9fe0c4', 0.7), sh(1120, 0, 1000, 0, '#0a2632', 0.7));
+  form(c, (q) => q.ellipse(960, 96, 150, 13, 0, 0, 7), '#fff0c8');
+};
 const N = 220;
 const drawn = Array.from({ length: N + 1 }, (_, i) => strand(i / N, 0.3)).map(([x, y]) => [BALL.x + BALL.r * x, BALL.y + BALL.r * y]);
 const when = (s) => ({ computer: s.w('computer'), drew: s.w('drew'), works: s.w('works'), more: s.w('more than thirty'), times: s.w('times better'), nature: s.w('from'), end: s.w('nature'), only: s.w('only'), lab: s.w('in the lab') });
@@ -32,44 +49,70 @@ function rewritten(c, t, s, { spin = 0.3, roll = 0 } = {}) {
   const undone = lin(w.computer + 0.04, w.computer + 0.38, t);
   if (undone < 1) tangle(c, BALL.x, BALL.y, BALL.r, { spin, roll, to: 1 - undone });
   const gold = Math.max(0, writes - 0.12) / 0.88;
-  if (writes > 0) tangle(c, BALL.x, BALL.y, BALL.r, { spin: 0.3 + 0.7 * Math.max(0, t - w.works), to: gold });
-  if (writes > 0 && writes < 1) line(c, drawn, { t, w: 8, from: Math.max(0, gold * 0.98 - 0.02), to: writes });
+  if (writes > 0 && writes < 1) {
+    tangle(c, BALL.x, BALL.y, BALL.r, { to: gold, spin: 0.3 });
+    line(c, drawn, { t, w: 8, from: Math.max(0, gold * 0.98 - 0.02), to: writes });
+  }
+}
+const TALL = 0.93 / ROWS; // one row of stitches, in heights of the bottle
+/** The left bottle: the dull tangle sits beside it and pulls, once every 0.8 s, and what it gets is one pearl */
+function slowly(c, t, w) {
+  const { x, y, h } = PAIR[0];
+  const pulls = Array.from({ length: 5 }, (_, i) => w.works + 0.16 + i * 0.8);
+  const tug = pulls.reduce((sum, a) => sum + s2(lin(a, a + 0.42, t)) - s2(lin(a + 0.44, a + 0.6, t)), 0);
+  const got = pulls.reduce((sum, a) => sum + lin(a + 0.42, a + 0.5, t), 0);
+  contact(c, x, y + 8, h * 0.3, '#1a1420', 0.75, 0.14);
+  const end = knit(c, x + 5 * tug, y + 6, h, { rows: ROWS - 0.36 - 0.2 * got, t });
+  const [px, py] = [SLOW.x + 44 * tug, SLOW.y + 5 * tug];
+  contact(c, px, FLOOR + 6, 130, '#1a1420', 0.75, 0.16);
+  const taken = [px - SLOW.r * 0.5, py - SLOW.r * 0.66];
+  const thread = [end, [mix(end[0], taken[0], 0.5), mix(end[1], taken[1], 0.5) + 130 * (1 - tug)], taken];
+  form(c, limb(thread, [6, 5, 6]), '#7fd0bc', sh(0, end[1], 0, taken[1], '#0f4a50', 0.35));
+  tangle(c, px, py, SLOW.r, { spin: 0.9, roll: 0.3 * tug, tones: DULL });
+  pulls.forEach((a, i) => {
+    const u = lin(a + 0.42, a + 0.86, t);
+    if (u > 0) bead(c, mix(end[0], 556 + i * 28, xo(u)), mix(end[1], FLOOR + 20, u * u) - 60 * Math.sin(Math.PI * u), 13); // it drops at the foot of the bottle
+  });
+}
+/** The right one: the golden tangle drops onto it and tears it down to the last row */
+function fast(c, t, w) {
+  const { x, y, h } = PAIR[1];
+  const lands = w.works + 0.12;
+  const run = lin(lands, w.times + 0.2, t);
+  const rows = ROWS - (ROWS - 1.5) * run ** 1.1;
+  const works = run > 0 && run < 1 ? 1 : 0;
+  contact(c, x, y + 8, h * 0.3, '#1a1420', 0.75, 0.14);
+  knit(c, x + 5 * works * Math.sin(t * 50), y + 6, h, { rows, t });
+  const pile = heap(78, 13);
+  const sits = (at) => y + 6 - h * TALL * at - 88;
+  pile.forEach(([px, py], i) => {
+    const a = lands + 0.04 + (i / 78) * (w.times + 0.1 - lands);
+    const u = lin(a, a + 0.46, t);
+    if (u <= 0) return;
+    const from = sits(ROWS - (ROWS - 1.5) * lin(lands, w.times + 0.2, a) ** 1.1);
+    bead(c, mix(x + 70, 1712 + px * 13, u), mix(from, FLOOR + 20 + py * 13, u * u) - 190 * Math.sin(Math.PI * u), 13);
+  });
+  if (t < w.works - 0.06) return;
+  const u = s2(lin(w.works - 0.06, lands, t));
+  const [gx, gy, r] = [mix(BALL.x, x, u), mix(BALL.y, sits(rows), u) - 170 * Math.sin(Math.PI * u) - 5 * works * Math.abs(Math.sin(t * 24)), mix(BALL.r, 122, u)];
+  halo(c, gx, gy, r * 2.8, GOLD.base, 0.36, { grain: 0.2 });
+  tangle(c, gx, gy, r, { spin: 0.3 + 0.7 * (t - w.works + 0.06), roll: 9 * run + 1.6 * u });
 }
 function comparison(c, t, s, { ball = true } = {}) {
   const w = when(s);
   c.drawImage(dark(), (W - WIDE) / 2, -760);
-  c.drawImage(shelfBoard(), (W - WIDE) / 2, FLOOR);
-  halo(c, BALL.x, BALL.y, 520, GOLD.base, 0.3 * s2(lin(w.computer + 0.36, w.works, t)), { grain: 0.2 });
-  for (const { x, h } of PAIR) halo(c, x, FLOOR - 0.5 * h, 500, '#8fe6c4', 0.34, { grain: 0.2 });
-  if (ball) rewritten(c, t, s);
-
-  // the same time for both
-  const run = lin(w.works - 0.1, w.times + 0.25, t);
-  const left = ROWS - 0.97 * s2(lin(w.works + 0.1, w.times + 0.2, t));
-  const right = ROWS - (ROWS - 1.5) * run ** 1.15;
-  [left, right].forEach((rows, i) => {
-    const { x, y, h } = PAIR[i];
-    contact(c, x, y + 8, h * 0.3, '#06202a', 0.75, 0.14);
-    knit(c, x, y + 6, h, { rows, t });
-  });
-  const pile = heap(66, 12);
-  pile.forEach(([px, py], i) => {
-    const u = lin(w.works + 0.06 + (i / 66) * (w.times - w.works), w.works + 0.42 + (i / 66) * (w.times - w.works), t);
-    if (u <= 0) return;
-    const r = 13;
-    const from = [PAIR[1].x + 60, FLOOR - 600 * (1 - (i / 66)) ** 1.1];
-    bead(c, mix(from[0], PAIR[1].x + 290 + px * r, xo(u)), mix(from[1], FLOOR + 8 + py * r, u * u) - 60 * Math.sin(Math.PI * u), r);
-  });
-  [[0, 0.3], [1, 0.8], [2, 1.2]].forEach(([i, late]) => {
-    const u = lin(w.works + late, w.works + late + 0.4, t);
-    if (u > 0) bead(c, mix(PAIR[0].x + 40, PAIR[0].x + 170 + i * 27, xo(u)), mix(FLOOR - 590, FLOOR - 5, u * u), 13);
-  });
-
+  lamp(c);
+  c.drawImage(bench(), (W - WIDE) / 2, BENCH);
   const big = xo(lin(w.more + 0.1, w.more + 0.5, t));
-  if (big > 0) form(c, box(560, 560, 800, 300), null, (q) => type(q, '30×', BALL.x, 790 + 240 * (1 - big), { size: 250, align: 'center', color: '#fff3cf' }));
-  words(c, t, [{ w: 'MORE', t: w.more - 0.04 }, { w: 'THAN', t: w.more + 0.06 }], BALL.x, 596, { size: 64, align: 'center', color: '#fff3cf' });
-  words(c, t, [{ w: 'DRAWN', t: w.drew - 0.03 }], PAIR[1].x, 216, { size: 96, align: 'center', color: '#fff3cf' });
-  words(c, t, [{ w: 'FROM', t: w.nature - 0.03 }, { w: 'NATURE', t: w.end - 0.03 }], PAIR[0].x, 216, { size: 96, align: 'center', color: '#dff5e4' });
+  if (big > 0) form(c, box(560, 340, 800, 330), null, (q) => type(q, '30×', BALL.x - 10, 608 + 280 * (1 - big), { size: 290, align: 'center', color: '#fff3cf' }));
+  words(c, t, [{ w: 'MORE', t: w.more - 0.04 }, { w: 'THAN', t: w.more + 0.06 }], BALL.x - 10, 356, { size: 76, align: 'center', color: '#fff3cf' });
+  halo(c, BALL.x, BALL.y, 520, GOLD.base, 0.3 * s2(lin(w.computer + 0.36, w.works, t)) * (1 - s2(lin(w.works, w.works + 0.3, t))), { grain: 0.2 });
+  if (ball) rewritten(c, t, s);
+  // the same time for both
+  slowly(c, t, w);
+  fast(c, t, w);
+  words(c, t, [{ w: 'DRAWN', t: w.drew - 0.03 }], PAIR[1].x, 884, { size: 80, align: 'center', color: '#ffe79a' });
+  words(c, t, [{ w: 'FROM', t: w.nature - 0.03 }, { w: 'NATURE', t: w.end - 0.03 }], 560, 884, { size: 80, align: 'center', color: '#cfe0dc' });
 }
 
 // ── 2.19 · all of it stands in a test tube ──
@@ -202,7 +245,7 @@ export function onceAgain(ctx, t, s, { pour = 1, lastBottle = true } = {}) {
   // the bottle on the table, at the mouth, on the table
   const { x, y, h } = LAST_BOTTLE;
   const rest = [x, y];
-  const drink = [seat[0] + 14 + 0.985 * h, seat[1] - 868 * unit - 0.17 * h]; // then its neck is at your mouth
+  const drink = [seat[0] + 26 + 0.985 * h, seat[1] - 906 * unit - 0.17 * h]; // then its neck is at your mouth
   const [bx, by] = swing(rest, drink, lifted, -30);
   const tilt = -1.74 * lifted;
   const grip = [bx + Math.sin(tilt) * 0.36 * h + 0.1 * h * Math.cos(tilt), by - Math.cos(tilt) * 0.36 * h + 0.1 * h * Math.sin(tilt)];
@@ -232,7 +275,7 @@ export function onceAgain(ctx, t, s, { pour = 1, lastBottle = true } = {}) {
     const inBottle = [x, y - h * 0.9 * late];
     const rolled = xo(lin(0.25 + 0.4 * late, 0.62 + 0.38 * late, pour));
     if (rolled <= 0) return;
-    bead(ctx, mix(mix(home[0], inBottle[0], u), 980 + 40 * Math.sin(n), 1 - rolled), mix(mix(home[1], inBottle[1], u) - 70 * Math.sin(Math.PI * u), -60, (1 - rolled) ** 1.4), r);
+    bead(ctx, mix(mix(home[0], inBottle[0], u), 420 + 50 * Math.sin(n), 1 - rolled), mix(mix(home[1], inBottle[1], u) - 70 * Math.sin(Math.PI * u), -60, (1 - rolled) ** 1.4), r);
   });
 }
 const mixTone = (a, b, u) => {
