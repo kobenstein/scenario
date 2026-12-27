@@ -1,6 +1,6 @@
 # Film 110 · Stand des Baus
 
-Stand 27.12.2026, 16:50. **Konto B baut** (Branch `claude/project-thread-dz7r3k`). Text, Stimme, Clips, Musik, Untertitel und Bildliste sind fertig, der Film ist 21:15,8 lang. Gebaut sind 73 von 287 Zeilen: Hook, Teil 2a und Teil 3 bis 3.30. Hook (7,5) und 2a (7) sind benotet und danach umgebaut, 2a wird gerade nachbenotet. Teil 3 wird fertig gebaut. Nichts ist hochgeladen, kein Termin ist belegt.
+Stand 27.12.2026, 21:30. **Konto B baut** (Branch `claude/project-thread-dz7r3k`). Text, Stimme, Clips, Musik, Untertitel und Bildliste sind fertig, der Film ist 21:15,8 lang. Gebaut sind 89 von 287 Zeilen: Hook, Teil 2a und Teil 3. 2a hat die Schlussnote 8 und ist frei. Der Hook (7,5) ist umgebaut und braucht noch die Schlussnote. Teil 3 geht in die erste Kritik, daneben werden 1a und 4a gebaut. Nichts ist hochgeladen, kein Termin ist belegt.
 
 **Weitermachen nach einem Abbruch:** Die Tabelle unten sagt, was steht. Die Notizen der Agenten liegen in `bau-notizen/`, die Berichte der Kritiker in `kritik/`, die Aufträge in `auftraege/`. Ein neuer Agent macht mit denselben Aufträgen dort weiter. Verbrauch: `../../verbrauch.md`.
 
@@ -11,10 +11,10 @@ Stand 27.12.2026, 16:50. **Konto B baut** (Branch `claude/project-thread-dz7r3k`
 | Hook | H.01 bis H.13 | 0:00 bis 1:06 | `scenes/hook.mjs` | ja, dazu alle gemeinsamen Dinge (`docs/dinge.jpg`) |
 | 1a | 1.01 bis 1.34 | 1:06 bis 3:31 | `scenes/s1a.mjs` | nein |
 | 1b | 1.35 bis 1.63 | 3:31 bis 5:36 | `scenes/s1b.mjs` | nein |
-| 2a | 2.01 bis 2.30 | 5:38 bis 7:45 | `scenes/s2a.mjs` | ja, 27.12. auf high |
+| 2a | 2.01 bis 2.30 | 5:38 bis 7:45 | `scenes/s2a.mjs` | ja, 27.12. auf high, Schlussnote 8 |
 | 2b | 2.31 bis 2.56 | 7:46 bis 9:43 | `scenes/s2b.mjs` | nein |
 | 2c | 2.57 bis 2.79, A.01 bis A.10 | 9:44 bis 11:56 | `scenes/s2c.mjs` | nein |
-| 3 | 3.01 bis 3.46 | 11:58 bis 15:24 | `scenes/s3.mjs` | bis 3.30, dazu die Bühne für Clip C5 |
+| 3 | 3.01 bis 3.46 | 11:58 bis 15:24 | `scenes/s3.mjs` | ja, 27.12., dazu die Bühne für Clip C5 |
 | 4a | 4.01 bis 4.24 | 15:26 bis 17:25 | `scenes/s4a.mjs` | nein |
 | 4b | 4.25 bis 4.55 | 17:25 bis 19:40 | `scenes/s4b.mjs` | nein |
 | 5 | S.01 bis S.15, E.01 bis E.06, Schlussbild | 19:40 bis 21:16 | `scenes/s5.mjs` | nein |
@@ -98,7 +98,7 @@ Ein harter Schnitt kommt nicht vor. Die Bewegung ist an den schnellen Stellen ri
 
 `pruefen.py` meldet dazu 22 Sprünge innerhalb der Bilder. Die größten: 0:10,8 (393 Felder um 1321, 328) · 0:33,4 und 0:33,5 (um 1100, 470) · 0:28,8 (um 819, 1012) · 0:42,2 (um 1359, 472) · 0:43,7 (um 1042, 488) · eine Reihe zwischen 0:13,1 und 0:16,2 unten in der Mitte (um 1180, 845). Manches davon kann gewollt sein, etwa ein Licht, das angeht. Niemand hat sie bisher einzeln angesehen: `--ausschnitte <ordner>` legt jedes Bild davor und danach nebeneinander.
 
-### Teil 3, gemessen am 26.12.
+### Teil 3, gemessen am 26.12. (seit 27.12. repariert, letzter Stand in `bau-notizen/s3.md`)
 Die Bewegung passt (Mittel 0,86, 90-%-Wert 7,1, Stillstand 0,6 %), aber der Teil ist mit Helligkeit 113 deutlich heller als #123 (79 bis 90). Am hellsten sind 3.03, 3.04, 3.06, 3.09, 3.16, 3.17 und 3.28 mit 139 bis 154.
 
 **Muss vor allem anderen weg:**

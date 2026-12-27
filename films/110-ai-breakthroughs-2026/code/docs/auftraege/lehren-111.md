@@ -81,3 +81,5 @@
 - Grundfarbe je Platz festlegen, höchstens zwei Plätze hintereinander im selben Ton.
 - Trinken und Beißen: Kopf im Profil, Berührung zuerst als großes Standbild. Zwei lesbare Runden sind besser als drei schnelle.
 - Vorbehalte (ONLY IN THE LAB) hell auf dunkel, mindestens 0,8 s frei, bei kurzen Sätzen ab dem ersten Wort.
+- **Aus der Schlussnote 8 für 2a:** Trägt eine kleine Geste den Satz (ein Fuß hebt sich), bekommt genau sie das Licht. Was im Übergang neu entsteht, ist vom ersten Bild an ganz (Kanten, Striche, Schrift), nur kleiner. Wandernde Lichtflecken legen sich über Möbel, sie decken sie nicht zu.
+- Gute Vorbilder im eigenen Film: 2.18 bis 2.20 (Abendsonne, Schatten an der Wand, Profil am Tisch) und 2.25 (Baugrube bei Nacht), Bögen `/tmp/f110/bau/s2a/boegen/bogen-07.jpg`, `bogen-08.jpg`, `bogen-10.jpg`.

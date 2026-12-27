@@ -86,9 +86,16 @@ Vergleich: #111 brauchte in Konto B 47 bis 49 Prozentpunkte auf max, ab einem zu
 | Hook fertig gebaut (H.12, H.13, alle Fundstellen, Bogen der gemeinsamen Dinge) | Animation #110 Hook fertig bauen | claude-opus-5-6 | high | 1 Std. 25 | 111.731 |
 | Teil 2a benotet und umgebaut | Motion-Kritik #110 Teil 2a | claude-opus-5-6 | high | bis 16:44 | 208.112 |
 | Hook benotet und umgebaut | Motion-Kritik #110 Hook | claude-opus-5-6 | high | bis 16:30 | 111.716 |
+| Teil 2a, Schlussnote Runde 2 | Motion-Kritik #110 Teil 2a Runde 2 | claude-opus-5-6 | high | 4 Min | 274.052 |
+| Teil 2a, vier Szenen neu | Animation #110 Teil 2a, vier Szenen neu | claude-opus-5-6 | high | 59 Min | 230.693 |
+| Teil 3 repariert und fertig gebaut (16 neue Bilder) | Animation #110 Teil 3 fertig bauen | claude-opus-5-6 | high | 3 Std. 6, am 5-Stunden-Limit abgebrochen | 355.564 |
+| Teil 2a, Schlussnote Runde 3 | Motion-Kritik #110 Teil 2a Runde 3 | claude-opus-5-6 | high | 3 Min | 226.690 |
 
 | Zeitpunkt (Wien) | Wochenguthaben verbraucht | was dazwischen lief |
 |---|---|---|
 | 27.12., 12:33 | 57 % (Lino) | Start |
 | 27.12., 15:33 | 61 % (Sitzungsprotokoll) | Regeln, Teil 2a, Hook. Darin steckt alles, was im Konto sonst noch lief |
 | 27.12., 16:45 | 69 % (Sitzungsprotokoll) | beide Kritiken mit Umbau, dazu alles andere im Konto |
+| 27.12., 19:44 | 86 % (Lino), 80 % (Sitzungsprotokoll) | 2a neu, Teil 3. Seit dem Nachmittag laufen auch Filme im Projekt designroom auf demselben Konto (Lino, 19:47) |
+| 27.12., 19:57 | 81 % (Sitzungsprotokoll) | 5-Stunden-Limit erreicht, Pause bis 21:11 |
+| 27.12., 21:11 | 0 % (Sitzungsprotokoll) | die Anzeige steht wieder auf null, ab hier neu zählen |
