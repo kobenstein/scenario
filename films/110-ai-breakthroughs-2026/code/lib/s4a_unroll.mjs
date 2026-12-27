@@ -247,7 +247,7 @@ export function lane(ctx, t, m) {
     const u = Math.round(isLit(d) * 40) / 40;
     ctx.save(); // it lies on the wall: across along the wall, down along the height
     ctx.transform((-side * across[0]) / 78, (-side * across[1]) / 78, (midLow[0] - midTop[0]) / 100, (midLow[1] - midTop[1]) / 100, (midTop[0] + midLow[0]) / 2, (midTop[1] + midLow[1]) / 2);
-    greek(ctx, ALPHABET[Math.abs(n * 7 + side * 5 + row * 11) % ALPHABET.length], 0, 0, 100, { colour: mixHex('#3a2a30', GOLD.base, u), core: mixHex('#46343a', GOLD.core, u), weight: 0.13, glow: Math.round(15 * lin(0.3, 1, u) * lin(24, 17, d)) / 25 });
+    greek(ctx, ALPHABET[Math.abs(n * 7 + side * 5 + row * 11) % ALPHABET.length], 0, 0, 100, { colour: mixHex('#3a2a30', GOLD.base, u), core: mixHex('#46343a', GOLD.core, u), weight: 0.13, glow: Math.round(60 * lin(0.3, 1, u) * lin(24, 17, d) * lin(2.4, 6, d)) / 100 }); // close to us it shines on half the picture, so the light goes before the letter does
     ctx.restore();
   };
   // from the far end towards us: a piece of floor, a piece of each wall, and the letters that begin there
