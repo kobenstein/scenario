@@ -212,7 +212,7 @@ const chairBack = () => art('back of her chair', 860, 1000, (c) => {
   c.stroke();
 }, 1.2);
 /** Her grey hair from behind, soft waves down to the collar, the light of the door on the left. (0, 0) = the middle of her head, 200 px wide */
-const herHair = () => art('her hair from behind', 300, 330, (c) => {
+export const herHair = () => art('her hair from behind', 300, 330, (c) => {
   c.translate(150, 150);
   const hair = [[-6, -124], [-62, -108], [-98, -54], [-106, 8], [-120, 66], [-108, 108], [-74, 104], [-52, 122], [-18, 110], [14, 124], [48, 108], [82, 114], [112, 92], [108, 44], [104, -8], [94, -62], [56, -110]];
   form(c, (q) => blob(q, hair), '#75666f', sh(-124, 0, -34, 6, '#ffdcc4', 1), sh(0, -140, 0, -60, '#d8bcb8', 0.55), sh(130, 40, -20, 10, '#30202f', 0.85));

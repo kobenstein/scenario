@@ -1,7 +1,7 @@
 // Place four, rows 3.43 and 3.44: her room from above, by night. All the words she could have said hang in the air like paper lanterns, and they are the only light.
 // Then the window flies open, the autumn sun throws its cross on the floor, every word turns into a leaf, and one of them comes down on her hand.
 import {
-  art, bk, blob, form, H, halo, lin, memo, mix, mixHex, personF, plate, prng, q4, rrPts, s2, scaled, sh, trace, type, W, widthOf,
+  art, bk, blob, canvas, form, H, halo, lin, memo, mix, mixHex, personF, plate, prng, q4, rrPts, s2, scaled, sh, trace, type, W, widthOf,
 } from '../../../../bausatz/index.mjs';
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { AMBER, GOLD, WHO } from './look.mjs';
@@ -214,11 +214,12 @@ const flightOf = (t, m, i) => {
     size: mix(size, 0.26, s2(turned)), kind, turned, spin: u * (2.4 - (i % 3)) + i, tumble: Math.cos(u * (3 + (i % 3)) + i * 0.3), land: 0,
   };
 };
-function flying(ctx, cam, t, m, i) {
+function flying(ctx, cam, t, m, i, round = 0) {
   const { at, size, kind, turned, spin, tumble } = flightOf(t, m, i);
-  const [x, y, k, depth] = cam.put(at);
-  if (depth < 0.35 || x < -500 || x > W + 500 || y < -500 || y > H + 500) return;
+  const [px, py, k, depth] = cam.put(at);
+  if (depth < 0.35 || px < -500 || px > W + 500 || py < -500 || py > H + 500) return;
   const wide = size * k;
+  const [x, y] = round > 0 ? aside(cam, round, px, py, wide) : [px, py];
   if (turned < 0.5) {
     const flip = 1 - s2(turned * 2);
     if (turned < 0.2) halo(ctx, x, y, wide * 1.15, PAPER[kind][0], 0.42 * (1 - turned * 5), { grain: 0.35 });
@@ -231,14 +232,15 @@ function flying(ctx, cam, t, m, i) {
   } else drawLeaf(ctx, x, y, wide, spin, mix(0.1, tumble, s2(turned * 2 - 1)), [0, 1, 2, 3][(kind + i) % 4]);
 }
 /** Real leaves that come in through the window with the wind */
-function leavesFromOutside(ctx, cam, t, m, front) {
+function leavesFromOutside(ctx, cam, t, m, front, round = 0) {
   for (let i = 0; i < 34; i++) {
     const u = t - m.open - 0.18 - i * 0.055;
     if (u <= 0 || u > 2.2 || (i % 3 === 0) !== front) continue;
     const [a, b, c] = [Math.sin(i * 12.9) * 0.5 + 0.5, Math.sin(i * 7.7) * 0.5 + 0.5, Math.sin(i * 3.3) * 0.5 + 0.5];
     const at = [mix(1.1, 2.4, a) - (1.5 + 1.2 * b) * u + 0.25 * Math.sin(u * 5 + i), mix(1.1, 2.4, b) - 0.35 * u + 0.25 * Math.sin(u * 4 + i * 2), 4.25 - (2.1 + 1.4 * c) * u];
-    const [x, y, k, depth] = cam.put(at);
+    const [px, py, k, depth] = cam.put(at);
     if (depth < 0.55) continue;
+    const [x, y] = round > 0 ? aside(cam, round, px, py, 0.17 * k) : [px, py];
     drawLeaf(ctx, x, y, 0.17 * k * lin(0, 0.12, u), u * 3 + i, Math.cos(u * 6 + i), i % 4);
   }
 }
@@ -273,36 +275,39 @@ function mary(ctx, cam, t, m, day) {
     for (const side of [-1, 1]) form(c, rrPts(side * 230 - 62, -400, 124, 400, 56), velvet, sh(0, -416, 0, -330, bright, 0.8), sh(0, 10, 0, -200, dim, 0.8));
     my.armTo(c, WHO.mary.look, [98, -556], [222, -410], { bend: 1, rim: 1, lit: 0.8, turn: 1.4 });
   });
-  // the arm that is held out, and a real hand on it
+  // the arm that is held out hangs on her shoulder, and a real hand is on it
   const [hx, hy, hk] = cam.put([mix(0.14, HAND[0], reaches), mix(0.7, HAND[1], reaches), HAND[2]]);
-  const [ex, ey] = [x - mix(196, 168, reaches) * unit, y - 455 * unit];
   const look = WHO.mary.look;
-  const arm = [[x - 104 * unit, y - 556 * unit], [ex, ey]];
-  const way = Math.atan2(hy - ey, hx - ex);
-  const wrist = [hx - Math.cos(way) * 0.1 * hk, hy - Math.sin(way) * 0.1 * hk + 0.012 * hk];
-  form(ctx, limbOf([...arm, wrist], unit), look.coat[0], sh(0, ey + 70 * unit, 0, ey - 20 * unit, look.coat[2], 0.6), sh(0, ey - 80 * unit, 0, ey - 10 * unit, look.coat[1], 0.7));
-  hand(ctx, hx, hy, 0.215 * hk, { look, side: 'right', pose: mixPose(POSE.rest, POSE.bowl, reaches), yaw: mix(-150, -62, reaches), pitch: 8, roll: mix(-120, -94, reaches), elbow: [ex, ey], t, l: 0.3, r: 1, top: 0.8, shade: 0.7, lines: 0.6 });
+  const inBody = (px, py) => [(px - x) / unit, (py - y) / unit];
+  const [tx, ty] = inBody(hx + 0.07 * hk, hy + 0.012 * hk);
+  const sleeve = (c) => my.armTo(c, look, [-96, -552], [tx, ty], { bend: -1, rim: 1, lit: 0.25, shade: 0.3, hand: false, cuff: 33 });
+  const { elbow } = sleeve(NOWHERE());
+  hand(ctx, hx, hy, 0.215 * hk, { look, side: 'right', sleeve: false, pose: mixPose(POSE.rest, POSE.bowl, reaches), yaw: mix(-150, -62, reaches), pitch: 8, roll: mix(-120, -94, reaches), elbow: [x + elbow[0] * unit, y + elbow[1] * unit], t, l: 0.3, r: 1, top: 0.8, shade: 0.7, lines: 0.6 });
+  scaled(ctx, x, y, unit, sleeve);
 }
-const limbOf = ([a, b, c], unit) => {
-  const side = (p, q, r) => {
-    const angle = Math.atan2(q[1] - p[1], q[0] - p[0]) + Math.PI / 2;
-    return [Math.cos(angle) * r * unit, Math.sin(angle) * r * unit];
-  };
-  const [n0, n1] = [side(a, b, 48), side(b, c, 40)];
-  const n2 = side(b, c, 30);
-  const upper = [[a[0] + n0[0], a[1] + n0[1]], [b[0] + (n0[0] + n1[0]) / 2, b[1] + (n0[1] + n1[1]) / 2], [c[0] + n2[0], c[1] + n2[1]]];
-  const lower = [[c[0] - n2[0], c[1] - n2[1]], [b[0] - (n0[0] + n1[0]) / 2, b[1] - (n0[1] + n1[1]) / 2], [a[0] - n0[0], a[1] - n0[1]]];
-  return (q) => blob(q, [...upper, ...lower], { k: 0.4 });
+/** A canvas of one pixel, to ask armTo() where the elbow is before the arm is drawn */
+const NOWHERE = () => memo('a canvas nobody sees', () => canvas(1, 1)[1]);
+/** Leaves in front of her go round her face, not over it. Returns the place on screen and how far they must keep away */
+const aside = (cam, day, x, y, wide) => {
+  const [px, py, k] = cam.put(SEAT);
+  const unit = (1.66 * k) / 1000;
+  const [hx, hy] = [px, py - 690 * unit];
+  const keep = day * (125 * unit + 0.55 * wide);
+  const [dx, dy] = [x - hx, y - hy];
+  const far = Math.hypot(dx, dy) || 1;
+  const now = far >= 2 * keep ? far : keep + (far * far) / (4 * keep || 1);
+  return [hx + (dx / far) * now, hy + (dy / far) * now];
 };
 
-/** Where the leaf lies in the end, on screen: [x, y, wide] */
-export const leafAt = (t, s) => {
+/** The leaf for her on screen: [x, y, wide, rotation, how narrow it is while it turns, how flat it lies in her palm] */
+export const leafPose = (t, s) => {
   const m = when(s);
-  const { at, size } = flightOf(t, m, 1);
+  const { at, size, turned, spin, tumble, land } = flightOf(t, m, 1);
   const [x, y, k] = cameraAt(t, m).put(at);
-  return [x, y, size * k];
+  return [x, y, size * k, spin + 0.5, mix(0.1, tumble, s2(turned * 2 - 1)), mix(1, 0.62, s2(lin(0.6, 1, land)))];
 };
-export function sceneLanterns(ctx, t, s) {
+/** own = false: without the leaf for her, because the transition draws it. Its shadow stays in her palm and goes while the leaf rises */
+export function sceneLanterns(ctx, t, s, own = true) {
   const m = when(s);
   const cam = cameraAt(t, m);
   const open = bk(lin(m.open, m.open + 0.62, t), 0.9);
@@ -318,27 +323,22 @@ export function sceneLanterns(ctx, t, s) {
   });
   const order = PLACES.map((_, i) => ({ i, z: flightOf(t, m, i).at[2] })).filter(({ i }) => i !== 1).toSorted((a, b) => b.z - a.z);
   leavesFromOutside(ctx, cam, t, m, false);
-  for (const { i, z } of order) if (z >= SEAT[2]) flying(ctx, cam, t, m, i);
+  for (const { i, z } of order) if (z >= SEAT[2]) flying(ctx, cam, t, m, i, 0);
   shaft(ctx, cam, day);
   mary(ctx, cam, t, m, day);
-  const landed = flightOf(t, m, 1).land;
-  if (landed > 0.6) {
-    const [x, y, wide] = leafAt(t, s);
-    my.contact(ctx, x + 0.06 * wide, y + 0.14 * wide, 0.55 * wide, '#5a2418', 0.5 * lin(0.6, 1, landed), 0.4);
+  const { land, turned } = flightOf(t, m, 1);
+  const [x, y, wide, spin, narrow, flat] = leafPose(t, s);
+  if (land > 0.6) my.contact(ctx, x + 0.06 * wide, y + 0.14 * wide, 0.55 * wide, '#5a2418', 0.5 * lin(0.6, 1, land) * (own ? 1 : 1 - s2(lin(m.c - 0.52, m.c - 0.3, t))), 0.4);
+  if (turned < 0.5) flying(ctx, cam, t, m, 1, 0);
+  else if (own) { // lying in her palm we see it at a slant
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(1, flat);
+    drawLeaf(ctx, 0, 0, wide, spin, narrow, 0);
+    ctx.restore();
   }
-  if (landed > 0) { // lying in her palm we see it at a slant
-    const { turned, spin, tumble } = flightOf(t, m, 1);
-    if (turned >= 0.5) {
-      const [x, y, wide] = leafAt(t, s);
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(1, mix(1, 0.62, s2(lin(0.6, 1, landed))));
-      drawLeaf(ctx, 0, 0, wide, spin + 0.5, mix(0.1, tumble, s2(turned * 2 - 1)), 0);
-      ctx.restore();
-    } else flying(ctx, cam, t, m, 1);
-  } else flying(ctx, cam, t, m, 1);
-  for (const { i, z } of order) if (z < SEAT[2]) flying(ctx, cam, t, m, i);
-  leavesFromOutside(ctx, cam, t, m, true);
+  for (const { i, z: depth } of order) if (depth < SEAT[2]) flying(ctx, cam, t, m, i, day);
+  leavesFromOutside(ctx, cam, t, m, true, day);
   if (day > 0) halo(ctx, 1500, 200, 1200, AMBER.light, 0.22 * day, { grain: 0.5 });
 }
 

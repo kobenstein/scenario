@@ -10,7 +10,7 @@ import { armToBar, lockShots } from '../lib/s3_lock.mjs';
 import { maryShots, wordStays } from '../lib/s3_mary.mjs';
 import { noodleShots } from '../lib/s3_noodles.mjs';
 import { snowShots } from '../lib/s3_snow.mjs';
-import { leafToHand, sofaShots } from '../lib/s3_sofa.mjs';
+import { leafToGarden, sofaShots } from '../lib/s3_sofa.mjs';
 import { paperFlies, stackShots } from '../lib/s3_stack.mjs';
 import { roofToSea, stormShots } from '../lib/s3_storm.mjs';
 import { screenToPage, studiesShots } from '../lib/s3_studies.mjs';
@@ -37,6 +37,6 @@ export default (T) => [
   ...maryShots((next) => comesUndone(next.s)),
   ...voiceShots((next) => intoTheLine(next.s)),
   ...callShots(),
-  ...lanternShots((next) => leafToHand(next.s)),
+  ...lanternShots((next) => leafToGarden(next.s)),
   ...sofaShots(),
 ];
