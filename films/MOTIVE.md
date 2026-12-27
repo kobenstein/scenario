@@ -52,7 +52,7 @@ oder ein Cyan-Ring für die Maschine, Gold für Menschen und Licht, der Zettel m
 | Schneefeld von oben, zugefrorener See | #113 1.44, 2.110 | #110 3.01 bis 3.05 ✓ neu geplant: Hang mit Loipe, von gegenüber gesehen |
 | Treppe mit Jahreszahlen | #103, erschienen am 14.12. | #110 4.10 bis 4.24 ✓ Stufen ohne Jahreszahl, dafür mit den Kannen und Bechern ihrer Zeit |
 | Hüpfspiel, Tintenwolke, Turm aus Beweisen, beschlagene Scheiben | #118 | #110 ✓ neu geplant |
-| Koffer im Gepäckfach | #117 | #110 ✓ neu geplant |
+| Koffer im Gepäckfach | #117, seit 27.12. gesperrt, siehe „Gesperrt für neue Filme“ | #110 ✓ neu geplant |
 
 **Dasselbe Ding, vom Text verlangt. Beide behalten es, aber deutlich verschieden:**
 - Küchentisch mit einem Blatt: #118 bei Nacht, Lampe von oben, Kästchen. #123 (6.05 bis 6.15) im Morgengrau von der Seite, Stift mit Kappe.
@@ -74,6 +74,14 @@ oder ein Cyan-Ring für die Maschine, Gold für Menschen und Licht, der Zettel m
 - Hüpfkästchen aus Kreide: #118 6.11 als Hüpfspiel im Regen. #111 S.33 als trockener Schulweg in der Morgensonne, ein Junge geht darüber, er hüpft nicht.
 - Gartenzaun: #118 mit OURS und Monatspfosten. #111 S.19 bis S.21 als Teil einer Bauzeichnung mit SOON, seine Latten werden die Lampen einer Landebahn.
 - Kinderbett bei Nacht: #118 zeigt das Zimmer mit Nachtlicht und dir singend am Bett, #111 (4.22) den Blick vom Teppich hoch zur Bettkante, nur die Hand des Kindes ist zu sehen.
+
+## Gesperrt für neue Filme
+
+| Motiv | Warum | Gilt |
+|---|---|---|
+| Flugzeug, auch Kabine, Gepäckfach, Cockpit, Hangar, Landebahn und Tower (Lino, 27.12.) | kurz in #79 (G.15 bis G.19), dann in #123 (26.12.) und als Hauptsymbol in #111 (28.12.) | bis #111 unten aus „Zuletzt erschienen“ herausfällt. #111 selbst bleibt, wie es ist |
+
+**Vorgemerkt zum Umplanen, bevor der Film weitergebaut wird:** #117 H.08, 5.23 und S.06 (Koffer im Gepäckfach, bei H.08 und 5.23 in der Flugzeugkabine). Der Satz bei H.08 nennt das Gepäckfach („overhead bin“), also dort auch den Text prüfen.
 
 ## Abgenutzt
 
