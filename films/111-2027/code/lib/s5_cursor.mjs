@@ -1,5 +1,5 @@
-// 5.06 and 5.07. One evening, every coat but one has gone home. A doctor sits small beside a dark field as high as the wall, and a golden cursor, larger than she is, waits for her.
-// She types. Then the words of her e-mail leave their lines and become the outline of a medicine that does not exist yet; the cursor itself is the last piece.
+// 5.06 and 5.07. One evening, every coat but one has gone home. A doctor sits small beside a dark field as high as the wall, and a golden cursor, larger than she is, waits for her. An envelope of light draws itself beside it: this is going to be an e-mail.
+// She types, the cursor writes over the envelope, and behind it stand the lines. Then the words leave their lines and become the outline of a medicine that does not exist yet; the cursor itself is the last piece.
 import { art, blob, circlePts, clamp, form, glide, H, halo, kf, lin, limb, mix, mixHex, P, personS, plate, prng, q4, rgba, s2, scaled, sh, soft, W, words } from '../../../../bausatz/index.mjs';
 import { flatLook } from '../../../../bausatz/person-parts.mjs';
 import { AMPOULE, ampouleToBe } from './ampoule.mjs';
@@ -7,7 +7,7 @@ import { smooth } from './passage.mjs';
 import { CAST } from './people.mjs';
 import { arm, onBody, reachS } from './s1_teile.mjs';
 import { clipped } from './s3_teile.mjs';
-import { once, step, WHITES } from './s5_teile.mjs';
+import { cruise, once, step, WHITES } from './s5_teile.mjs';
 
 const MORE = 130; // px that the pictures of the room reach beyond the screen
 const FLOOR = 862; // here the wall ends
@@ -280,7 +280,7 @@ const STAYS = [122, 700];
 /** The way of the camera. close = first we sit beside her and see her think; until she writes we draw back, and she becomes as small as the field is large. push and drift = then it still breathes */
 function lens(t, p) {
   const come = kf(t, [[p.wrote - 4.4, 0], [p.name + 0.6, 1], [p.end, 1.5]]);
-  return { close: Math.exp(glide(t, [[p.wrote - 3.5, Math.log(1.94)], [p.wrote - 2.1, Math.log(1.83)], [p.wrote + 0.5, 0]])), push: 1.012 + 0.03 * come, drift: 14 * Math.sin((t - p.wrote) * 0.42) };
+  return { close: Math.exp(glide(t, [[p.wrote - 3.5, Math.log(1.94)], [p.wrote - 2.8, Math.log(1.88)], [p.wrote - 1.75, Math.log(1.46)], [p.wrote + 0.5, 0]])), push: 1.012 + 0.03 * come, drift: 14 * Math.sin((t - p.wrote) * 0.42) };
 }
 /** Where a point of the wall lies on the screen, and how large the wall is there: [x, y, scale] */
 export function onWallNow([x, y], t, p) {
@@ -347,6 +347,7 @@ export function office(ctx, t, p, { shine = 1, bar = 1, s = null, bare = false }
     ctx.drawImage(shadowOnWall(), HER.x - 480, FLOOR - 344);
     ctx.restore();
     ctx.drawImage(hooks(), 66, 372, 640, 420);
+    if (!bare) envelope(ctx, t, p, x, l);
     if (!bare) letter(ctx, t, p, x, gone);
     if (bar > 0) cursor(ctx, t, x, gone, bar);
   });
@@ -359,6 +360,51 @@ export function office(ctx, t, p, { shine = 1, bar = 1, s = null, bare = false }
     desk(ctx, t, l, p);
   });
   ctx.restore();
+}
+const ENVELOPE = { x0: 1004, x1: 1336, y0: 364, y1: 584, r: 18 };
+/** Its lines as points: the outline from its lower left corner upwards and once round, and the flap from the left to the right */
+const envelopeLines = () => once('lines of the envelope', () => {
+  const { x0, x1, y0, y1, r } = ENVELOPE;
+  const corner = (cx, cy, from) => Array.from({ length: 7 }, (_, i) => { const a = from + (i / 6) * (Math.PI / 2); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+  const outline = [...corner(x0 + r, y1 - r, Math.PI / 2), ...corner(x0 + r, y0 + r, Math.PI), ...corner(x1 - r, y0 + r, 1.5 * Math.PI), ...corner(x1 - r, y1 - r, 0)];
+  return [[...outline, outline[0]], [[x0 + 9, y0 + 9], [(x0 + x1) / 2 - 12, y0 + 124], [(x0 + x1) / 2, y0 + 130], [(x0 + x1) / 2 + 12, y0 + 124], [x1 - 9, y0 + 9]]];
+});
+/** The first `share` of a line */
+function begun(points, share) {
+  const long = points.slice(1).map((point, i) => Math.hypot(point[0] - points[i][0], point[1] - points[i][1]));
+  let left = share * long.reduce((sum, one) => sum + one, 0);
+  const part = [points[0]];
+  for (const [i, one] of long.entries()) {
+    if (left <= 0) break;
+    const u = Math.min(1, left / one);
+    part.push([mix(points[i][0], points[i + 1][0], u), mix(points[i][1], points[i + 1][1], u)]);
+    left -= one;
+  }
+  return part;
+}
+/** What she is going to write: an envelope of light, as wide as she is tall. It draws itself beside the cursor while she still thinks, and shines with it. The cursor writes over it: behind it there are only the lines. x = where the cursor stands, l = its light */
+function envelope(ctx, t, p, x, l) {
+  const [outline, flap] = [cruise(lin(p.wrote - 2.24, p.wrote - 1.4, t)), cruise(lin(p.wrote - 1.52, p.wrote - 1.1, t))];
+  const { x0, x1, y0, y1 } = ENVELOPE;
+  const edge = x + BAR.wide / 2; // so far the cursor has come
+  if (outline <= 0 || edge > x1 + 20) return;
+  const bright = 0.42 + 0.58 * l;
+  clipped(ctx, (c) => c.rect(edge, -MORE, W + 2 * MORE, FLOOR + MORE), (c) => {
+    halo(c, (x0 + x1) / 2, (y0 + y1) / 2, 330, '#f0a050', 0.5 * outline * (1 - 0.55 * l), { grain: 0.35 });
+    form(c, (q) => q.roundRect(x0, y0, x1 - x0, y1 - y0, ENVELOPE.r), rgba('#ffdf9a', 0.1 * flap * bright));
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    for (const [wide, colour] of [[26, rgba('#ffb45a', 0.2 * bright)], [9, step('#d9904e', '#fff1c4', bright, 10)]]) {
+      c.lineWidth = wide;
+      c.strokeStyle = colour;
+      for (const [line, share] of [[envelopeLines()[0], outline], [envelopeLines()[1], flap]]) {
+        if (share <= 0) continue;
+        c.beginPath();
+        begun(line, share).forEach((point, i) => (i ? c.lineTo(...point) : c.moveTo(...point)));
+        c.stroke();
+      }
+    }
+  });
 }
 /** The words on the field, written, then on their way */
 function letter(ctx, t, p, x, gone) {
