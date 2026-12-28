@@ -95,7 +95,7 @@ function cables(ctx, t, s, { metal = 0, light = 1 } = {}) {
     // the light that travels: from the eye it always comes, past the crossing only what gets through
     const track = spline(path.map(([x, y]) => [x, y]), 20);
     for (let i = 0; i < 5; i++) {
-      const u = (((t * 0.36 + i / 5 + which * 0.1) % 1) + 1) % 1;
+      const u = (((t * 0.25 + i / 5 + which * 0.1) % 1) + 1) % 1;
       const place = track[Math.min(track.length - 1, Math.floor(u * track.length))];
       const strong = (u < 0.47 ? 1 : light ** 1.5) * Math.sin(Math.PI * Math.min(1, u * 1.05)) * (1 - 2 * metal);
       if (strong > 0.03) halo(ctx, place[0], place[1], mix(50, 190, u), GOLD.light, 0.85 * strong, { grain: 0.1 });

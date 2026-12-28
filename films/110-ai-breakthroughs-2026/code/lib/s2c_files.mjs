@@ -7,7 +7,7 @@ import { field, folder, GRID, heaven, placeOf, TOP } from './files.mjs';
 import { GOLD, WHO } from './look.mjs';
 import { scan } from './scan.mjs';
 import { drawingTable, notePts, noteOnScreen } from './s2c_desk.mjs';
-import { carried } from './s2c_parts.mjs';
+import { carried, graded } from './s2c_parts.mjs';
 
 const YELLOW = '#f0b02c';
 const LAMP = 1240; // the light on the horizon, behind the last file
@@ -27,7 +27,8 @@ const room = () => soft('2c file room', W + 160, H + 80, (c) => { // rows of fil
   field(c, S, 0, { mood: 'night', lamp: 1500, hills: 0, reach: 24 });
 }, 13, 2);
 
-export function yourFile(ctx, t, s) {
+export const yourFile = graded(liftedOut, { x: 1100, y: 420, r: 1250, near: '#fff8ee', far: '#8a78a4' });
+function liftedOut(ctx, t, s) {
   const drift = lin(s.a - 0.6, s.b + 0.4, t);
   ctx.drawImage(room(), -60 - 40 * drift, -20 - 14 * drift, W + 160, H + 80);
   halo(ctx, 1640, 60, 1100, '#ffcf86', 0.55); // the lamp on the doctor's desk
@@ -46,9 +47,9 @@ export function yourFile(ctx, t, s) {
   one(1500, 1190, 1160, 0.016, { text: 'UNKNOWN', side: 0.22 });
   const [tx, ty, tw] = tabOf(t, s);
   halo(ctx, tx, ty + 60, 760, GOLD.base, 0.36 * lin(20, 220, up));
+  const lit = lin(s.w('you') - 0.06, s.w('you') + 0.12, t); // the word shines from behind, so it stays dark on its yellow
+  if (lit > 0) halo(ctx, tx, ty, 520, GOLD.core, 0.75 * lit * (0.85 + 0.15 * Math.sin(t * 3)));
   one(MINE.x - 30 + slide, MINE.y - up, MINE.w, -0.003, { text: 'YOU', tab: YELLOW, side: 0.02 });
-  const lit = lin(s.w('you') - 0.06, s.w('you') + 0.12, t);
-  if (lit > 0) halo(ctx, tx, ty, 420, GOLD.core, 0.34 * lit * (0.8 + 0.2 * Math.sin(t * 3)));
   // the hand from above: thumb before the tab, fingers behind it
   const grab = q4(lin(s.a - 0.35, s.w('doctor') - 0.25, t));
   const gone = s2(lin(s.b - 0.1, s.b + 0.5, t));
@@ -94,6 +95,8 @@ const walker = (t, s) => kf(t, [[s.r('A.09') - 0.8, 4.6, (u) => u], [s.r('A.10')
 const END = { z: 6, h: 5, yh: 530, away: 60 };
 const PER = 1500 / END.away;
 const GIANTS = [372, 806, 1240].map((x, i) => ({ x: (x - 960) / PER, z: END.z + END.away, w: 392 / PER, i }));
+
+const DRAWN_AT = 460; // px
 
 /** The twenty that are found and the ten that still are dark: a way that winds from here to the horizon. Column and row of each */
 const PLACES = (() => {
@@ -181,14 +184,24 @@ export function amongTheFiles(ctx, t, s) {
       const wide = w * S.k(z);
       const on = gap[i];
       halo(c, px, py - wide * 0.3, wide * 0.9, i === 2 ? '#cfdcf2' : GOLD.base, (i === 2 ? 0.3 : 0.4) * on);
-      folder(c, px, py, wide, {
+      const fit = wide / DRAWN_AT; // always drawn in one size, so that coming nearer changes nothing but the size
+      c.save();
+      c.translate(px, py);
+      c.scale(fit, fit);
+      folder(c, 0, 0, DRAWN_AT, {
         mood: 'night', eye: S.h / w, text: '', side: [-0.2, 0.02, 0.22][i], open: (i === 2 ? 0.58 : 0.45) * on, gold: [0.75, 0.3, 0][i] * on,
-        inside: on > 0.01 ? (q, place) => {
-          if (i < 2) { INSIDE[i](q, place, on, t); return; }
-          const [ox, oy] = [px, mix(place(0, 0.4)[1], S.yh - 150, on)]; // in the end exactly (1240, 380)
-          scan(q, ox, oy, (260 / 392) * wide, { lit: 0.35 + 0.65 * on, glow: on * (0.8 + 0.2 * Math.sin(t * 2.2)) });
-        } : null,
+        inside: (q, place) => {
+          if (on <= 0) return;
+          q.save();
+          q.globalAlpha *= lin(0, 0.3, on);
+          if (i < 2) INSIDE[i](q, place, on, t);
+          else { // in the end exactly (1240, 380), 260 wide
+            scan(q, 0, mix(place(0, 0.22)[1], (S.yh - 150 - py) / fit, on), (260 / 392) * DRAWN_AT, { lit: 0.35 + 0.65 * on, glow: on * (0.8 + 0.2 * Math.sin(t * 2.2)) });
+          }
+          q.restore();
+        },
       });
+      c.restore();
     },
   }));
 

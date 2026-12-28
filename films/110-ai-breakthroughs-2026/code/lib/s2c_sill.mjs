@@ -9,7 +9,7 @@ import { greyField, kyrasTab } from './s2c_field.mjs';
 import { kyraF } from './kyra.mjs';
 import { WHO } from './look.mjs';
 import { lying } from './phone.mjs';
-import { carried, gloom, onWallQuad } from './s2c_parts.mjs';
+import { carried, gloom, graded, onWallQuad } from './s2c_parts.mjs';
 
 // ── 2.66 ──
 /** Her window on the screen, x, y, w, h of the glass, and the phone where it comes to lie: middle of its underside and length */
@@ -60,7 +60,8 @@ const curtain66 = () => soft('2c sill curtain', 420, 1200, (c) => {
   for (const x of [150, 240, 330]) form(c, limb([[x, -20], [x + 16, 500], [x - 16, 1200]], [8, 16, 22]), '#3b2836');
 }, 7);
 
-export function byTheWindow(ctx, t, s) {
+export const byTheWindow = graded(herSill, { x: 1180, y: 420, r: 1200, near: '#fbf4ee', far: '#7a6284' });
+function herSill(ctx, t, s) {
   const lay = s.w('stopped');
   const drift = lin(s.a - 0.6, s.b, t);
   ctx.save();
@@ -122,7 +123,8 @@ const shingles = () => art('2c notes wall', 3000, 1500, (c) => {
 }, 0.62);
 /** Corners of the wall on the screen while we glide along it: near left huge, far right by the window */
 const along = (u) => { const go = 1 - (1 - u) ** 1.7; const x = -760 * go; return [[-560 + x, -760 - 60 * go], [1580 + 0.36 * x, 176], [1580 + 0.36 * x, 800], [-560 + x, 1900 + 60 * go]]; };
-export function notes(ctx, t, s) {
+export const notes = graded(wall, { x: 1120, y: 420, r: 1250, near: '#f2e6e0', far: '#6e4c74' });
+function wall(ctx, t, s) {
   const u = lin(s.a - 0.7, s.b + 0.35, t);
   const quad = along(u);
   form(ctx, [[0, 0], [W, 0], [W, H], [0, H]], '#2a1b2a');
@@ -189,7 +191,7 @@ const RING = [
 ];
 const EDGE_AT = 661.12;
 /** 0..1 how strongly it hums at t */
-const hums = (t) => Math.max(...RING.map(([a, b]) => s2(lin(a, a + 0.05, t)) * (1 - s2(lin(b, b + 0.08, t)))));
+const hums = (t) => Math.max(...RING.map(([a, b]) => s2(lin(a, a + 0.05, t)) * (1 - s2(lin(b, b + 0.22, t)))));
 const travelled = (t) => RING.reduce((sum, [a, b]) => sum + lin(a, b, t), 0) / 2;
 /** The phone on the night sill: middle of its underside, how far it hangs over, 0..1 caught */
 function phone74(t, s) {

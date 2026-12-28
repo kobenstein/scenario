@@ -4,7 +4,7 @@ import { art, blob, form, H, halo, limb, lin, mix, mixHex, orb, osc, prng, q4, r
 import { folder } from './files.mjs';
 import { bow, line } from './line.mjs';
 import { GLASS } from './s2c_sill.mjs';
-import { box, camera, inside, sheet, spreading, through, way } from './s2c_parts.mjs';
+import { box, camera, graded, inside, sheet, spreading, through, way } from './s2c_parts.mjs';
 
 /** The opening of the window on the screen: x, y, w, h */
 const OPEN = [404, 236, 1112, 742];
@@ -89,7 +89,8 @@ function room(ctx, t, s, u) {
   form(ctx, (q) => q.ellipse(lx, ly + 0.2 * lk, 0.42 * lk, 0.09 * lk, 0, 0, 7), '#fff1c8', orb(lx, ly + 0.2 * lk, 0.4 * lk, '#fffdf0', 1));
 }
 
-export function brickHouse(ctx, t, s, { only = null } = {}) {
+export const brickHouse = graded(house, { x: 960, y: 260, r: 1300, near: '#fff8f0', far: '#7a5672', unless: (t, s, { only = null } = {}) => only });
+function house(ctx, t, s, { only = null } = {}) {
   const u = lin(s.a - 0.6, s.b + 0.5, t);
   const zoom = 1 + 0.07 * u;
   ctx.save();

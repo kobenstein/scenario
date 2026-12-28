@@ -4,7 +4,7 @@ import { art, at, flatLook, form, glide, H, halo, lin, mix, mixHex, osc, q4, s2,
 import { kyraF, pace, TRACK } from './kyra.mjs';
 import { crowd, WHO } from './look.mjs';
 import { LABEL, RULED } from './s2c_jars.mjs';
-import { camera, gloom, inside, laid, sheet, shadowOn, shrug, way } from './s2c_parts.mjs';
+import { camera, gloom, graded, inside, laid, sheet, shadowOn, shrug, way } from './s2c_parts.mjs';
 
 const TALL = 1.7;
 const [HALF, HIGH, END] = [2.25, 3.4, -17.5];
@@ -107,7 +107,9 @@ const pushing = (roll) => {
   return [-1, 1].map((side) => [side * (214 + 6 * swing), -372 + 34 * swing]);
 };
 
-export function corridorOf(ctx, t, s, { alone = false } = {}) {
+/** alone = only she, for the way into the field */
+export const corridorOf = graded(withHer, { x: 960, y: 420, r: 1150, near: '#f6f2ee', far: '#6a7290', unless: (t, s, { alone = false } = {}) => alone });
+function withHer(ctx, t, s, { alone = false } = {}) {
   const cam = eyeAt(t, s);
   const z = hers(t, s);
   const roll = ((-z * 1000) / TALL) % 100000;

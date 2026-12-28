@@ -5,7 +5,7 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
 import { GOLD, WHO } from './look.mjs';
-import { box, carried, inside, sheet, tube } from './s2c_parts.mjs';
+import { box, carried, graded, inside, sheet, tube } from './s2c_parts.mjs';
 import { buttonOf, pillPts } from './s2c_phone.mjs';
 
 // ── the table, in px of the picture. The camera moves over it ──
@@ -165,7 +165,7 @@ function strip(c, word, y, t, at, lit) {
   if (come <= 0) return;
   const [x, w] = [96, 300];
   c.save();
-  c.translate(x - 420 * (1 - come), y - 40 * (1 - come));
+  c.translate(x - 660 * (1 - come), y - 40 * (1 - come));
   c.rotate(0.16 * (1 - come) + (y % 7) * 0.004 - 0.012);
   form(c, box(12 + 30 * (1 - come), 14 + 40 * (1 - come), w, 116), 'rgba(40,16,30,.42)');
   form(c, box(0, 0, w, 116), mixHex('#e4d8c4', '#ffd66e', lit), sh(0, 0, 160, 60, '#fffaf0', 0.7), sh(w, 130, 160, 70, '#a98c74', 0.5));
@@ -207,7 +207,7 @@ function pin(c, t, s) {
   const high = 420 * (1 - fall ** 2.2);
   const shake = Math.exp(-Math.max(0, t - at) * 6) * Math.sin(Math.max(0, t - at) * 52) * 0.12;
   const [x, y] = [NOTE.x + NOTE.w / 2 - 10, NOTE.y + 96];
-  form(c, limb([[x + 4, y + 4], [x + 60 + high * 0.6, y + 46 + high * 0.5]], [5, 22]), 'rgba(40,16,30,.42)');
+  form(c, limb([[x + 4, y + 4], [x + 60 + high * 0.6, y + 46 + high * 0.5]], [5, 22]), rgba('#28101e', 0.42 * s2(lin(0, 0.6, fall))));
   c.save();
   c.translate(x, y - high * 0.8);
   c.rotate(0.3 + shake);
@@ -218,7 +218,8 @@ function pin(c, t, s) {
 }
 
 /** bare = without the note, once it has left for A.08 */
-export function drawingTable(ctx, t, s, bare = false) {
+export const drawingTable = graded(table, { x: 960, y: 500, r: 1250, near: '#fff4e6', far: '#6a4670' });
+function table(ctx, t, s, bare = false) {
   const [drawn, shape, light, step, wait] = [DRAWN(s), SHAPE(s), LIGHT(s), STEP(s), s.w('waitlist')];
   const [cx, cy, z] = kf(t, [
     [s.a - 0.7, [712, 540, 1.16]], [drawn, [730, 540, 1.1]], [light + 0.3, [760, 540, 1.06]], [step, [790, 540, 1.05]], [wait + 0.2, [1905, 560, 0.985]], [s.b + 0.6, [1935, 556, 1.02]],

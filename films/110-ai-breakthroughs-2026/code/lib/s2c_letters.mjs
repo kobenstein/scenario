@@ -7,7 +7,7 @@ import {
 import { hand, POSE } from '../../../../bausatz/hands.mjs';
 import { kyraS } from './kyra.mjs';
 import { GOLD, WHO } from './look.mjs';
-import { block, box, camera, carried, laid, onQuad, sheet, way } from './s2c_parts.mjs';
+import { block, box, camera, carried, graded, laid, onQuad, sheet, way } from './s2c_parts.mjs';
 
 const LETTERS = [...'THEDOGSAWTHECAT'];
 const NEW = 4; // the second D stands here
@@ -77,7 +77,8 @@ function file(ctx, cam, t, s) {
   laid(ctx, cam, page(), [PAGE.x, 0.006, PAGE.z], [PAGE.w, 0, 0], [0, 0, PAGE.h], cam.eye[1] < 1.6 ? { nu: 14, nv: 52 } : { nu: 10, nv: 14 });
 }
 
-export function sentence(ctx, t, s) {
+export const sentence = graded(oneTypo, { x: 1000, y: 460, r: 1200, near: '#fff6ec', far: '#7a5a78' });
+function oneTypo(ctx, t, s) {
   const cam = eyeAt(t, s);
   const typo = s.w('typo');
   const sink = q4(lin(s.r('2.76') - 0.15, s.r('2.76') + 0.75, t)); // from above the letters are print on the page
@@ -123,6 +124,8 @@ export function sentence(ctx, t, s) {
       ctx.restore();
     }
     if (tall < 0.004) continue;
+    ctx.save();
+    ctx.globalAlpha *= lin(1, 0.72, sink); // the wood goes while the print comes
     const near = 0.75 * glow * Math.exp(-Math.abs(one.x - slot(NEW)) / 0.28);
     const left = one.x < slot(NEW);
     block(cam, [x0, x1, one.y, one.y + tall, 0, DEEP], (name, points) => {
@@ -130,6 +133,7 @@ export function sentence(ctx, t, s) {
       if (name !== 'front') cam.face(ctx, points, one.glows ? (top ? '#ffe9a0' : '#e9a437') : top ? '#c8925c' : '#6b4029', !one.glows && cam.sh([left ? x1 : x0, one.y + tall, DEEP], [left ? x0 : x1, one.y, 0], '#ffd894', name === 'top' ? 0.5 : 0.9 * near));
       else onQuad(ctx, letter(one.char, one.glows), points.map((p) => cam.put(p).slice(0, 2)), { nu: 2, nv: 2 });
     });
+    ctx.restore();
   }
   if (glow > 0 && sink < 1) halo(ctx, gx, gy, 0.3 * gk * (1 + 0.05 * ring(t - typo, 2, 3)), GOLD.light, 0.62 * glow * (1 - sink), { grain: 0.1 });
   if (sink < 1) ctx.drawImage(blurred(), 1330, 640 + 900 * sink + osc(t, 3), 700, 520);
@@ -177,7 +181,8 @@ function openFile(c, turn) {
   form(c, [[48, -428], [192, -480], [214, -456], [70, -402]], '#f6ead2', sh(230, -500, 90, -410, '#fffdf2', 0.9));
   form(c, limb([[128, -452], [128 - 50 * Math.cos(Math.PI * turn), -452 - 62 * Math.sin(Math.PI * turn) + 22 * Math.cos(Math.PI * turn) * 0.4]], [3, 2]), '#fffdf2'); // a page she turns
 }
-export function reading(ctx, t, s) {
+export const reading = graded(inTheMorning, { x: 1150, y: 460, r: 1250, near: '#fff6ea', far: '#7c6890' });
+function inTheMorning(ctx, t, s) {
   const drift = lin(s.a - 0.5, s.b + 0.5, t);
   ctx.save();
   ctx.translate(960, 620);

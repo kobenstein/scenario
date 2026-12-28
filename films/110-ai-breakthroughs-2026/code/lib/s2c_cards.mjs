@@ -40,12 +40,20 @@ const back = () => art('2c card back', 960, 540, (c) => {
   c.restore();
 }, 0.8);
 
+/** The four corners of a card on the screen: far left, far right, near right, near left of the side that is up */
+function cornersOf([x, z], turned, { lift = 0, tilt = 0 } = {}) {
+  const angle = Math.PI * turned;
+  const [half, deep] = [CARD[0] / 2, CARD[1] / 2];
+  const up = lift + deep * Math.abs(Math.sin(angle));
+  const put = (u, v) => { const [px, pz] = [u * half, v * deep * Math.cos(angle)]; return cam.put([x + px * Math.cos(tilt) - pz * Math.sin(tilt), up + v * deep * -Math.sin(angle) + 0.002, z + px * Math.sin(tilt) + pz * Math.cos(tilt)]); };
+  const flip = turned > 0.5 ? -1 : 1;
+  return [put(-1, -flip), put(1, -flip), put(1, flip), put(-1, flip)].map((p) => p.slice(0, 2));
+}
 /** A card on or over the table: middle [x, z], turned 0 = its back is up … 1 = its face is up, lift in metres, tilt in radians on the table */
 function card(ctx, kind, [x, z], turned, { lift = 0, tilt = 0, glow = 0 } = {}) {
   const angle = Math.PI * turned;
   const [half, deep] = [CARD[0] / 2, CARD[1] / 2];
   const up = lift + deep * Math.abs(Math.sin(angle));
-  const put = (u, v) => { const [px, pz] = [u * half, v * deep * Math.cos(angle)]; return cam.put([x + px * Math.cos(tilt) - pz * Math.sin(tilt), up + v * deep * -Math.sin(angle) + 0.002, z + px * Math.sin(tilt) + pz * Math.cos(tilt)]); };
   const shown = turned > 0.5;
   // shadow to the left, away from the lamp
   const low = (u, v) => cam.put([x + u * half - 0.05 - 0.55 * up, 0.001, z + v * deep * Math.max(0.12, Math.abs(Math.cos(angle))) + 0.03]).slice(0, 2);
@@ -53,10 +61,8 @@ function card(ctx, kind, [x, z], turned, { lift = 0, tilt = 0, glow = 0 } = {}) 
   ctx.globalAlpha *= 0.62;
   form(ctx, [low(-1, -1), low(1, -1), low(1, 1), low(-1, 1)], '#04140f');
   ctx.restore();
-  const flip = shown ? -1 : 1;
-  const corners = [put(-1, -flip), put(1, -flip), put(1, flip), put(-1, flip)].map((p) => p.slice(0, 2));
   if (glow > 0) { const [a, b, k] = cam.put([x, 0, z]); halo(ctx, a, b, 0.42 * k, GOLD.base, 0.8 * glow, { flat: 0.62 }); }
-  onQuad(ctx, shown ? face(kind) : back(), shown ? corners : [corners[0], corners[1], corners[2], corners[3]], { nu: 5, nv: 4 });
+  onQuad(ctx, shown ? face(kind) : back(), cornersOf([x, z], turned, { lift, tilt }), { nu: 5, nv: 4 });
 }
 
 // ── the table, the lamp, the name ──
@@ -100,17 +106,20 @@ const caption = () => art('2c card caption', 1500, 260, (c) => {
 const COLUMNS = [-0.42, 0.14, 0.7];
 const [THEIRS, HERS] = [-0.56, -0.2];
 const LAST = [0.32, 0.3];
+const ODD = [LAST[0] + 0.3, LAST[1] - 0.04, 0.06]; // hers that does not match: x, z, turned by
 /** When the line turns up card i, and when hers lies beside it */
 const beats = (s) => [s.w('named') + 0.25, s.w('Catherine') + 1.0, s.w('tested') + 0.72];
 const FAN = [0, 1, 2, 3, 4];
-/** Her fan: five cards, their faces to her and to us */
+/** Her fan: five cards, their faces to her and to us. given = how many have left it, a broken number while one is being drawn out */
 function fan(ctx, t, s, given) {
-  const left = 5 - given;
   FAN.forEach((k) => {
-    if (k >= left) return;
+    const out = lin(4 - k, 5 - k, given);
+    if (out >= 1) return;
     ctx.save();
+    ctx.globalAlpha *= 1 - out;
     ctx.translate(742, 1130);
     ctx.rotate(-0.72 + 0.3 * k + 0.012 * Math.sin(t * 1.4 + k));
+    ctx.translate(0, -170 * out);
     form(ctx, [[-94, -410], [84, -420], [92, -96], [-88, -90]], '#0c0a1c');
     ctx.translate(0, -404);
     ctx.rotate(Math.PI / 2);
@@ -133,13 +142,13 @@ function brownstein(ctx, t, s, lean, reach) {
 const beside = (t, begin) => { // 0 → 1 a card on its way from her hand to its place, and 1 → 0 the hand on its way back
   const go = q4(lin(begin - 0.5, begin, t));
   const home = q4(lin(begin + 0.06, begin + 0.55, t));
-  return { go, home, near: go * (1 - home) };
+  return { go, home, near: go * (1 - home), out: lin(begin - 0.5, begin - 0.26, t) };
 };
 
 /** Where the odd card is while it rises: the four corners on the screen, 0..1 */
 const SCREEN = [604, 262, 712];
 export { SCREEN as C2_SCREEN };
-export function cards(ctx, t, s, { dark = true } = {}) {
+export function cards(ctx, t, s) {
   const one = s.r('2.69');
   const odd = s.w('match') - 0.28;
   const lean = q4(lin(odd - 0.35, odd + 0.8, t));
@@ -149,7 +158,7 @@ export function cards(ctx, t, s, { dark = true } = {}) {
   ctx.translate(1060, 640);
   ctx.scale(push, push);
   ctx.translate(-1060, -640);
-  if (dark) ctx.drawImage(table(), -40, -40);
+  ctx.drawImage(table(), -40, -40);
   nameplate(ctx, at(t, s.w('Catherine') - 0.35, 0.5, bk));
   const told = q4(lin(s.w('cases') - 0.15, s.w('cases') + 0.35, t)) * (1 - q4(lin(one - 0.1, one + 0.35, t)));
   if (told > 0) {
@@ -168,10 +177,13 @@ export function cards(ctx, t, s, { dark = true } = {}) {
     const same = at(t, begin + 0.62, 0.3, s2) * (1 - 0.65 * at(t, begin + 1.0, 0.7, s2));
     if (come > 0) card(ctx, i, [COLUMNS[i] + 1.6 * (1 - come), THEIRS], turned, { tilt: 0.02 * (i - 1), glow: same });
     if (turned > 0 && turned < 1) lineAt(ctx, t, COLUMNS[i], THEIRS);
-    if (mine.go > 0) {
-      given++;
+    if (mine.out > 0) {
+      given += mine.out;
       const [x, z] = [mix(-0.5, COLUMNS[i], mine.go), mix(0.62, HERS, mine.go)];
+      ctx.save();
+      ctx.globalAlpha *= mine.out;
       card(ctx, i, [x, z], 1, { lift: 0.26 * Math.sin(Math.PI * mine.go) + 0.1 * (1 - mine.go), tilt: 0.5 * (1 - mine.go) - 0.015 * i, glow: same });
+      ctx.restore();
       if (mine.near > 0.02) near = [cam.put([x - 0.02, 0.03, z + 0.16]), mine.near];
     }
   });
@@ -183,14 +195,17 @@ export function cards(ctx, t, s, { dark = true } = {}) {
     card(ctx, 3, at0, open, { tilt: -0.03 });
     if (open > 0 && open < 1) lineAt(ctx, t, at0[0], at0[1]);
     const mine = beside(t, odd - 0.02);
-    if (mine.go > 0) {
-      given++;
-      const [x, z] = [mix(-0.5, LAST[0] + 0.3, mine.go), mix(0.62, LAST[1] - 0.04, mine.go)];
-      if (rise <= 0) card(ctx, 4, [x, z], 1, { lift: 0.2 * Math.sin(Math.PI * mine.go), tilt: 0.06 });
+    if (mine.out > 0) {
+      given += mine.out;
+      const [x, z] = [mix(-0.5, ODD[0], mine.go), mix(0.62, ODD[1], mine.go)];
+      ctx.save();
+      ctx.globalAlpha *= mine.out;
+      if (rise <= 0) card(ctx, 4, [x, z], 1, { lift: 0.2 * Math.sin(Math.PI * mine.go), tilt: ODD[2] });
+      ctx.restore();
       if (mine.near > 0.02) near = [cam.put([x - 0.02, 0.03, z + 0.16]), mine.near];
     }
   }
-  if (dark) ctx.drawImage(lamp(), 1378, -110 + osc(t, 3), 760, 460);
+  ctx.drawImage(lamp(), 1378, -110 + osc(t, 3), 760, 460);
   fan(ctx, t, s, Math.min(4, given));
   const rest = [560, 1240];
   const palm = near ? [mix(rest[0], near[0][0], near[1]), mix(rest[1], near[0][1], near[1])] : rest;
@@ -199,16 +214,18 @@ export function cards(ctx, t, s, { dark = true } = {}) {
   ctx.restore();
   // the odd card comes up to us and turns its back
   if (rise > 0) {
-    const mid = cam.put([LAST[0] + 0.3, 0, LAST[1] - 0.04]);
-    const start = [1060 + (mid[0] - 1060) * push, 640 + (mid[1] - 640) * push];
+    const lies = cornersOf(ODD, 1, { tilt: ODD[2] }).map(([x, y]) => [1060 + (x - 1060) * push, 640 + (y - 640) * push]); // exactly as it lay
+    const start = [0, 1].map((i) => lies.reduce((sum, p) => sum + p[i], 0) / 4);
     const spin = lin(0.3, 1, rise);
-    const wide = mix(0.52 * mid[2], SCREEN[2], rise);
-    const high = wide * (9 / 16) * mix(0.72, 1, rise);
     const [cx, cy] = [mix(start[0], SCREEN[0] + SCREEN[2] / 2, rise), mix(start[1], SCREEN[1] + (SCREEN[2] * 9) / 32, rise)];
-    const half = (wide / 2) * Math.abs(Math.cos(Math.PI * spin));
+    const turn = Math.abs(Math.cos(Math.PI * spin));
     const slant = 40 * Math.sin(Math.PI * spin);
-    halo(ctx, cx - 60, cy + 90, wide * 0.8, '#04140f', 0.7 * rise, { op: 'source-over', flat: 0.7 });
-    onQuad(ctx, spin < 0.5 ? face(4) : back(), [[cx - half, cy - high / 2 - slant], [cx + half, cy - high / 2 + slant], [cx + half, cy + high / 2 - slant], [cx - half, cy + high / 2 + slant]], { nu: 6, nv: 4 });
+    halo(ctx, cx - 60, cy + 90, mix(300, SCREEN[2] * 0.8, rise), '#04140f', 0.7 * rise, { op: 'source-over', flat: 0.7 });
+    const quad = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v], i) => [
+      cx + mix(lies[i][0] - start[0], (u * SCREEN[2]) / 2, rise) * turn,
+      cy + mix(lies[i][1] - start[1], (v * SCREEN[2] * 9) / 32, rise) + u * v * -slant,
+    ]);
+    onQuad(ctx, spin < 0.5 ? face(4) : back(), quad, { nu: 6, nv: 4 });
   }
 }
 /** The cyan line lies along the front edge of the card that it turns up */

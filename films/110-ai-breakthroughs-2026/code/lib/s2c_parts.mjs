@@ -1,6 +1,6 @@
 // What the pictures of part 2c (2.57 to 2.79, A.01 to A.10) share. The things live in one file per place, lib/s2c_*.mjs.
 // The camera that may stand anywhere, bent pictures, arms, gloom and ways come from the parts before: metres, X right, Y up, Z towards us.
-import { art, canvas, clamp, form, freeze, H, halo, lin, memo, mix, osc, personF, q4, rgba, s2, soft, W } from '../../../../bausatz/index.mjs';
+import { art, canvas, clamp, form, freeze, H, halo, lin, memo, mix, mixHex, osc, personF, q4, rgba, s2, soft, W } from '../../../../bausatz/index.mjs';
 import { arm, spreading, through, way } from './s4b_parts.mjs';
 
 export {
@@ -34,8 +34,8 @@ const tinted = (key, picture, colour) => memo(`2c tinted ${key} ${colour}`, () =
 export function focused(ctx, key, x, y, w, h, focus, draw, { blur = 26, density = 1, dark = 0, tone = '#15143c' } = {}) {
   const share = clamp(focus);
   const layers = [];
-  if (share < 1) layers.push([`${key} soft`, soft(`2c ${key}`, w, h, draw, blur, 3), 1]);
-  if (share > 0) layers.push([key, art(`2c ${key}`, w, h, draw, density), share]);
+  if (share < 1) layers.push([`${key} soft`, soft(`2c ${key}`, w, h, draw, blur, 3), 1 - lin(0.7, 1, share)]);
+  if (share > 0) layers.push([key, art(`2c ${key}`, w, h, draw, density), Math.min(1, share / 0.7)]);
   for (const [name, picture, a] of layers) {
     ctx.save();
     ctx.globalAlpha *= a;
@@ -46,6 +46,30 @@ export function focused(ctx, key, x, y, w, h, focus, draw, { blur = 26, density 
     }
     ctx.restore();
   }
+}
+
+/**
+ * A picture in the light of the hour: near = what is left of the light round (x, y), far = what is left of it r px away from there, both multiplied into the whole finished picture.
+ * It goes round the draw function itself, so every way in and out shows the same light. unless(...rest) = the calls that draw only one thing of the picture and stay as they are
+ */
+export const graded = (draw, { unless = () => false, ...hour }) => (ctx, ...rest) => {
+  draw(ctx, ...rest);
+  if (!unless(...rest)) dusk(ctx, hour);
+};
+/** The same light on a finished picture, or on one thing alone: cut = a picture on which only that thing stands */
+export function dusk(ctx, { x = 960, y = 440, r = 1150, near = '#ffffff', far = '#6a6a9a', cut = null }) {
+  const light = ctx.createRadialGradient(x, y, 0, x, y, r);
+  light.addColorStop(0, near);
+  light.addColorStop(0.35, mixHex(near, far, 0.2));
+  light.addColorStop(1, far);
+  ctx.save();
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.fillStyle = light;
+  ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'destination-in';
+  if (cut) ctx.drawImage(cut, 0, 0);
+  ctx.restore();
 }
 
 /** Somebody who does not know: both shoulders, both open hands and the head. u 0..1 = how far they are up. Everything else as in personF */

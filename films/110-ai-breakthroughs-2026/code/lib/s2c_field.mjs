@@ -2,7 +2,7 @@
 import { art, at, form, halo, lin, mix, osc, q4, s2, sh, stage } from '../../../../bausatz/index.mjs';
 import { field, folder, GRID, heaven } from './files.mjs';
 import { corridorOf, windowAt } from './s2c_corridor.mjs';
-import { blade, sheet, swelling, through, way } from './s2c_parts.mjs';
+import { blade, dusk, graded, sheet, swelling, through, way } from './s2c_parts.mjs';
 
 const NAMES = ['LEO', 'MAYA', 'JONAS', 'AMIRA', 'TOM', 'NOOR', 'IVY', 'OMAR', 'RUTH', 'ELI'];
 const OURS = { x: 660, y: 1236, w: 1010 };
@@ -20,7 +20,9 @@ const reed = () => art('2c field reed', 620, 560, (c) => {
 });
 
 /** bare = without what stands in front · gone = her folder without its tab */
-export function greyField(ctx, t, s, { bare = false, gone = false } = {}) {
+const HOUR = { x: 1240, y: 330, r: 1350, near: '#e2dfdc', far: '#5a5a78' }; // the light of a day that does not get bright
+export const greyField = graded(manyNames, HOUR);
+function manyNames(ctx, t, s, { bare = false, gone = false } = {}) {
   const S = view(t, s);
   heaven(ctx, S.yh, 'day', 1290);
   halo(ctx, 1290, S.yh - 30, 640, '#fff6e2', 0.6);
@@ -50,8 +52,6 @@ export const windowToField = way(0.6, 1.2, (ctx, u, { before, t, s, next }) => {
   if (u < 0.86) corridorOf(ctx, t, s, { alone: true });
   if (u < 0.3) return;
   // the folder in front rises before her: the lower part of the new picture, pushed down
-  ctx.save();
-  ctx.translate(0, 900 * (1 - up));
-  folder(ctx, OURS.x, OURS.y, OURS.w, { mood: 'day', text: 'KYRA', after: 'UNKNOWN', eye: 0.98 });
-  ctx.restore();
+  const alone = sheet(1, (c) => folder(c, OURS.x, OURS.y + 900 * (1 - up), OURS.w, { mood: 'day', text: 'KYRA', after: 'UNKNOWN', eye: 0.98 }));
+  ctx.drawImage(sheet(2, (c) => { c.drawImage(alone, 0, 0); dusk(c, { ...HOUR, cut: alone }); }), 0, 0);
 });

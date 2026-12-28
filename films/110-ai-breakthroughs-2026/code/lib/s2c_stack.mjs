@@ -81,6 +81,7 @@ export function pile(ctx, t, s) {
   const x0 = LEFT + pushed(t, s);
   const x1 = x0 + COLS * WIDE;
   const scan = lin(s.w('Eighteen') - 0.75, s.w('Eighteen') + 0.45, t);
+  const there = lin(0, 0.1, scan) * lin(1, 0.86, scan); // how much of the line is there while it goes down
   const drift = lin(s.a - 0.6, s.b + 0.4, t);
   ctx.save();
   ctx.translate(960, 700);
@@ -96,7 +97,13 @@ export function pile(ctx, t, s) {
   inside(ctx, face, (c) => {
     const [a, b] = [cam.put([x0, 0.2, 0]), cam.put([x1, 3.2, 0])];
     form(c, face, null, sh(b[0] + 200, a[1] + 120, mix(a[0], b[0], 0.35), 400, '#0f1322', 0.72));
-    if (scan > 0 && scan < 1) { const y = lineY(t, s); lit(c, cam.put([x0, y, 0]).slice(0, 2), cam.put([x1, y, 0]).slice(0, 2), { reach: 230, behind: -1 }); }
+    if (there > 0) {
+      const y = lineY(t, s);
+      c.save();
+      c.globalAlpha *= there;
+      lit(c, cam.put([x0, y, 0]).slice(0, 2), cam.put([x1, y, 0]).slice(0, 2), { reach: 230, behind: -1 });
+      c.restore();
+    }
   });
   // the edges that have an answer: gold, each a moment after the line has gone over it
   const y = lineY(t, s);
@@ -113,7 +120,7 @@ export function pile(ctx, t, s) {
     halo(ctx, mx, my, 210 * beat, GOLD.base, 0.62 * since, { flat: 0.42, grain: 0.2 });
   });
   strap(ctx, x0, x1, t, s);
-  if (scan > 0 && scan < 1) line(ctx, [cam.put([x0 - 0.12, y, 0.02]).slice(0, 2), cam.put([x1 + 0.12, y, 0.02]).slice(0, 2)], { t, w: 7 });
+  if (there > 0) line(ctx, [cam.put([x0 - 0.12, y, 0.02]).slice(0, 2), cam.put([x1 + 0.12, y, 0.02]).slice(0, 2)], { t, w: 7, a: there });
   // it waits on the other side until the pile arrives
   const wait = 1 - at(t, s.w('Eighteen') - 0.85, 0.25, s2);
   if (wait > 0) {
@@ -134,7 +141,7 @@ export function pile(ctx, t, s) {
 }
 /** A band of paper round the pile with what is in it */
 function strap(ctx, x0, x1, t, s) {
-  const on = q4(lin(s.w('cases') - 0.2, s.w('cases') + 0.35, t));
+  const on = q4(lin(s.w('cases') - 0.35, s.w('cases') + 0.45, t));
   if (on <= 0) return;
   const quad = quadOf(x0 - 0.01, mix(x0, x1 + 0.01, on), ...STRAP, 0.02);
   form(ctx, quad.map(([x, y]) => [x + 6, y + 14]), rgba('#0c1020', 0.6));

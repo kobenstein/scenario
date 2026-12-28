@@ -7,7 +7,7 @@ import { hand, POSE } from '../../../../bausatz/hands.mjs';
 import { B, balloon, crew, tether } from './balloon.mjs';
 import { crowd, WHO } from './look.mjs';
 import { sunOnScreen } from './s2c_garden.mjs';
-import { arm, blade, box, carried } from './s2c_parts.mjs';
+import { arm, blade, box, carried, graded } from './s2c_parts.mjs';
 
 const HORIZON = 716;
 /** The balloon: middle of the underside of the basket, px per metre */
@@ -119,7 +119,8 @@ function holder(ctx, t, grip, pull) {
 }
 
 /** away = [x, y of the foot, px per metre, share 0..1 of the way there]: the balloon is on its way into the phone (A.02 → A.03) */
-export function meadowOf(ctx, t, s, away = null) {
+export const meadowOf = graded(forEverybody, { x: 1180, y: 380, r: 1250, near: '#fff6ea', far: '#6c5286' });
+function forEverybody(ctx, t, s, away = null) {
   const drift = lin(s.a - 0.6, s.b + 0.4, t);
   const lift = tug(t);
   const last = s.w('everybody') + 0.05;

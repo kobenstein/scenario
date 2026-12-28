@@ -2,7 +2,7 @@
 import { art, at, blob, circlePts, form, H, halo, lin, limb, memo, mix, orb, osc, personS, plate, q4, rgba, s2, scaled, sh, type, W } from '../../../../bausatz/index.mjs';
 import { mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { WHO } from './look.mjs';
-import { sheet, spreading, through, way } from './s2c_parts.mjs';
+import { graded, sheet, spreading, through, way } from './s2c_parts.mjs';
 import { LAMPS } from './s2c_theatre.mjs';
 import { handArm } from './s4b_parts.mjs';
 
@@ -74,7 +74,8 @@ const boards = () => art('2c jars boards', W + 160, H + 160, (c) => {
   form(c, [[1886, -90], [2010, -90], [2010, 1170], [1912, 1170]], '#1a0f1a', sh(1870, 500, 1940, 500, '#8a5030', 0.8));
 });
 
-export function twoJars(ctx, t, s) {
+export const twoJars = graded(jars, { x: 1100, y: 420, r: 1200, near: '#fff8f0', far: '#74587e' });
+function jars(ctx, t, s) {
   const drift = lin(s.a - 0.6, s.b, t);
   const know = at(t, s.w('knew') - 0.1, 0.4);
   const wrong = s.w('wrong');

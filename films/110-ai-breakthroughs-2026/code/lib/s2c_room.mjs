@@ -6,7 +6,7 @@ import {
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { greatLampAt } from './s2c_ceiling.mjs';
 import { WHO } from './look.mjs';
-import { focused, gloom, swelling, through, sheet, tube, way } from './s2c_parts.mjs';
+import { focused, gloom, graded, swelling, through, sheet, tube, way } from './s2c_parts.mjs';
 
 const DARK = '#17153c';
 /** Where the bars cross, and the framing that shows the hand: { s, x, y } */
@@ -89,7 +89,8 @@ function rail(ctx, warm) {
   tube(ctx, [CROSS[0] - 480, RAIL], [W + 200, RAIL], 46, metal, sh(780, 0, 1200, 0, '#ffe2ac', 0.7 * warm), sh(1980, 0, 1600, 0, DARK, 0.7));
 }
 
-export function awake(ctx, t, s) {
+export const awake = graded(ward, { x: 1000, y: 380, r: 1250, near: '#eae2e6', far: '#6d5f92' });
+function ward(ctx, t, s) {
   const [again, wakes] = [s.r('2.59'), s.a];
   // when each thing is found, and when it is lost again
   const find = { curtain: s.w('up,') - 0.05, coat: s.w('could') - 0.05, tray: s.w('see') + 0.2 };

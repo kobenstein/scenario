@@ -247,7 +247,7 @@ export function garden(ctx, t, s) {
     line(y, w, 0, Math.min(W, front), '#a9c4ff', glimmer);
     line(y, w, Math.max(0, front), W, GOLD.light, 0.85 * (1 - 0.75 * wide));
   }
-  if (dawn > 0 && dawn < 1) halo(ctx, front, 540 + (146 - cy) * z, 620, '#ffd890', 0.85 * Math.sin(Math.PI * dawn), { flat: 0.42 });
+  if (dawn > 0 && dawn < 1) halo(ctx, front, 540 + (146 - cy) * z, 620, '#ffd890', 0.5 * Math.sin(Math.PI * dawn), { flat: 0.42 });
   // grass in front, close to us
   const low = mix(0, 620, q4(lin(0.72, 0.5, z)));
   if (low < 600) for (let i = -1; i < 3; i++) {
