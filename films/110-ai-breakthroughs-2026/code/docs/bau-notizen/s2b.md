@@ -38,7 +38,7 @@ Quer gelesen: Blickwinkel frontal, Sitzhöhe, durchs Netz, von oben, tief, über
 - 2.55: Die Frau tastet mit den Fingern an der leeren Mulde.
 
 ## Dateien
-`scenes/s2b.mjs` ist nur die Reihenfolge. Je Ort eine Datei: `s2b_family` 2.31/2.32 · `s2b_gym` 2.33/2.34 · `s2b_robot` 2.35 bis 2.37 (Tanzhaltungen in `s2b_dancer`) · `s2b_shop` 2.38 · `s2b_phoenix` 2.39 (Wagen in `s2b_car`) · `s2b_ride` 2.40/2.41 · `s2b_doors` 2.43/2.44 · `s2b_sill` 2.45/2.46 · `s2b_recipe` 2.47 · `s2b_pots` 2.48 bis 2.50 · `s2b_horns` 2.51 · `s2b_carpet` 2.52 · `s2b_stilts` 2.53 · `s2b_chip` 2.54/2.55 · `s2b_theatre` 2.56. `s2b_numbers` gibt 15, 14, 13 an s5, bei 1185,5 s angesehen. `s2b_parts` sammelt die Werkzeuge.
+`scenes/s2b.mjs` ist nur die Reihenfolge. Je Ort eine Datei: `s2b_family` 2.31/2.32 · `s2b_gym` 2.33/2.34 · `s2b_robot` 2.35 bis 2.37 (Tanzhaltungen in `s2b_dancer`) · `s2b_shop` 2.38 · `s2b_phoenix` 2.39 (Wagen in `s2b_car`) · `s2b_ride` 2.40/2.41 · `s2b_doors` 2.43/2.44 · `s2b_sill` 2.45/2.46 · `s2b_recipe` 2.47 · `s2b_pots` 2.48 bis 2.50 · `s2b_horns` 2.51 · `s2b_carpet` 2.52 · `s2b_stilts` 2.53 · `s2b_chip` 2.54/2.55 · `s2b_theatre` 2.56. `s2b_numbers` gibt 15, 14, 13 an s5, bei 1185,5 s angesehen. `s2b_parts` sammelt die Werkzeuge. `s2b_arms` (neu, Kritik 1): `jointedArm` malt für große Menschen Schulter, Ellbogen, Unterarm mit Bündchen und eine Hand aus dem Bausatz, `over: true` für jemanden, der uns ansieht. Benutzt in 2.35 bis 2.38, 2.40 und 2.41. Der alte Schlauch `arm` bleibt nur für kleine oder verdeckte Leute.
 
 ## Was nicht verrutschen darf
 - 2.31 beginnt mit der Kugel im Sessel bei (1120, 470), Radius 150. 2.56 endet mit dem runden Fenster bei (960, 330), Radius 190 (`PUSH` läuft auf genau 1).

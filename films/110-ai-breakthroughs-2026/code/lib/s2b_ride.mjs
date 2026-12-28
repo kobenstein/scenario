@@ -1,7 +1,7 @@
 // Rows 2.40 to 2.42: inside the car, seen from its nose towards the back. First the two front seats, the wheel that turns by itself, the buckled belt round nobody, and your head between the seats.
 // Then between the seats to the back bench: you, and Tekedra Mawakana, who looks out of the window and counts down on her fingers until you say it.
 import {
-  art, bk, blob, circlePts, clamp, form, halo, limb, lin, memo, mix, orb, osc, personF, plate, prng, q4, rrPts, s2, sh, spoken, type, words, xo,
+  art, blob, circlePts, clamp, form, halo, limb, lin, memo, mix, orb, osc, personF, plate, prng, q4, rrPts, s2, sh, spoken, type, words, xo,
 } from '../../../../bausatz/index.mjs';
 import { mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { WHO } from './look.mjs';
@@ -94,7 +94,7 @@ export function backBench(ctx, t, s, { names = true } = {}) {
   // you hold your breath, then you say it
   contact(ctx, YOURS.x - 60, 800, 360, '#1c0d22', 0.6, 0.9);
   put(ctx, YOURS.x, YOURS.y, 1, (c) => { c.scale(1 + 0.012 * inhale, 1 + 0.022 * inhale); personF(c, 0, 0, YOURS.h, { ...WHO.you, t, sit: 1, turn: mix(0.35, 0.78, ramp(m.name, m.company, t)), nod: 0.05 + 0.2 * inhale, arms: 'none', l: 0.1, r: 1, shade: 0.9 }); });
-  const says = bk(lin(m.say - 0.24, m.say + 0.2, t), 1.3);
+  const says = s2(lin(m.say - 0.52, m.say + 0.16, t)); // the whole arm has to come up out of the lap, that takes a moment
   lapArm(ctx, WHO.you.look, YOURS, -1, LAP, LAP, 0, t);
   lapArm(ctx, WHO.you.look, YOURS, 1, LAP, SAYING, says, t, POSE.point);
   if (names) {

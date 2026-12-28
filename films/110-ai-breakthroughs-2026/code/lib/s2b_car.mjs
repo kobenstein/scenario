@@ -59,7 +59,7 @@ export function car(ctx, cam, { x = 0, z = 0, door = 0, on = 1, glow = 0, lamps 
   const pane = (points) => { const p = points.map(([u, v]) => at(u, v, s * (mix(WIDE, ROOF, (v - 1.05) / 0.45) + 0.006))); face(p, tone.glass, cam.sh(p[0], p[2], '#9fb4ec', 0.45), ...(glow > 0 ? [cam.sh(p[3], p[0], '#ffcf92', 0.7 * glow)] : [])); };
   pane([[-0.02, 1.44], [0.46, 1.4], [0.94, 1.12], [-0.02, 1.12]]);
   pane([[-1.08, 1.42], [-0.14, 1.44], [-0.12, 1.12], [-1.36, 1.12]]); // its last corner stays with the body when the door opens
-  if (s > 0 && door > 0) opened(cam, at, face, door, glow, tone);
+  if (s > 0) opened(cam, at, face, door, glow, tone); // also when it is shut: the same leaf, so nothing jumps when it begins to turn
   if (!simple) {
     for (const [u0, u1] of [[-0.08, -0.06], [1.0, 1.02], [-1.14, -1.12]]) face([at(u0, 0.36, s * (WIDE + 0.004)), at(u1, 0.36, s * (WIDE + 0.004)), at(u1, 1.05, s * (WIDE + 0.004)), at(u0, 1.05, s * (WIDE + 0.004))], 'rgba(10,14,44,0.6)');
     face([at(0.06, 0.86, s * (WIDE + 0.01)), at(0.28, 0.86, s * (WIDE + 0.01)), at(0.28, 0.89, s * (WIDE + 0.01)), at(0.06, 0.89, s * (WIDE + 0.01))], '#c9d2ee');
@@ -85,16 +85,19 @@ function opened(cam, at, face, door, glow, tone) {
   const w = WIDE + 0.006;
   const { hinge, back, low, belt, high } = DOOR;
   const inner = [at(back, low, w), at(hinge, low, w), at(hinge, belt, w), at(hinge, high, ROOF + 0.02), at(back + 0.02, high - 0.02, ROOF + 0.02), at(back - 0.02, belt, w)];
-  face(inner, '#6b3a2c', cam.sh(at(back, high, w), at(hinge, low, w), '#ffdca0', 0.95), cam.sh(at(hinge, low, w), at(back, belt, w), '#2c1230', 0.7));
-  face([at(back + 0.02, 0.6, w + 0.002), at(hinge - 0.24, 0.6, w + 0.002), at(hinge - 0.22, 0.42, w + 0.002), at(back + 0.02, 0.42, w + 0.002)], '#c07a4a', cam.sh(at(back, 0.62, w), at(hinge, 0.44, w), '#ffe6b8', 0.8));
-  face([at(back + 0.03, 1.12, w + 0.002), at(back + 0.22, 1.12, w + 0.002), at(back + 0.3, 0.6, w + 0.002), at(back + 0.02, 0.6, w + 0.002)], '#a9623e', cam.sh(at(back, 1.1, w), at(back + 0.3, 0.7, w), '#ffe6b8', 0.7));
+  if (door > 0) {
+    face(inner, '#6b3a2c', cam.sh(at(back, high, w), at(hinge, low, w), '#ffdca0', 0.95), cam.sh(at(hinge, low, w), at(back, belt, w), '#2c1230', 0.7));
+    face([at(back + 0.02, 0.6, w + 0.002), at(hinge - 0.24, 0.6, w + 0.002), at(hinge - 0.22, 0.42, w + 0.002), at(back + 0.02, 0.42, w + 0.002)], '#c07a4a', cam.sh(at(back, 0.62, w), at(hinge, 0.44, w), '#ffe6b8', 0.8));
+    face([at(back + 0.03, 1.12, w + 0.002), at(back + 0.22, 1.12, w + 0.002), at(back + 0.3, 0.6, w + 0.002), at(back + 0.02, 0.6, w + 0.002)], '#a9623e', cam.sh(at(back, 1.1, w), at(back + 0.3, 0.7, w), '#ffe6b8', 0.7));
+  }
   const a = door * 1.12;
   const long = hinge - back;
   const p = (share, v, lean = 0) => at(hinge - long * share * Math.cos(a), v, WIDE + long * share * Math.sin(a) - lean);
   const leaf = [p(0, low), p(1, low), p(1.02, belt), p(0, belt)];
-  face(leaf, tone.base, cam.sh(p(1, belt), p(0.2, 0.6), glow > 0.3 ? '#ffd9a0' : tone.light, 0.75), cam.sh(p(0.5, low), p(0.5, 0.8), tone.dark, 0.9));
+  const apart = s2(lin(0, 0.3, door)); // shut, it has the light of the body and the window of all the others. The lamp inside and its dark frame only show as it turns
+  face(leaf, tone.base, ...(apart > 0 ? [cam.sh(p(1, belt), p(0.2, 0.6), glow > 0.3 ? '#ffd9a0' : tone.light, 0.75 * apart)] : []), cam.sh(p(0.5, mix(0.22, low, apart)), p(0.5, mix(0.75, 0.8, apart)), tone.dark, 0.93));
   const frame = [p(0, belt), p(1.02, belt), p(0.96, high, 0.18), p(0, high, 0.2)];
-  const apart = s2(lin(0, 0.3, door)); // closed, its window looks like all the others, the dark frame only shows as it turns
   face(frame, mixHex(tone.base, tone.dark, apart));
-  face([p(0.07, belt + 0.05, 0.03), p(0.95, belt + 0.05, 0.03), p(0.9, high - 0.04, 0.16), p(0.07, high - 0.04, 0.16)], mixHex(tone.glass, '#4c5d9c', apart), cam.sh(p(0.9, high), p(0.1, belt), '#ffe0b0', 0.6));
+  const pane = [p(0.9, high - 0.04, 0.16), p(0.07, high - 0.04, 0.16), p(0.07, belt + 0.05, 0.03), p(0.95, belt + 0.05, 0.03)];
+  face(pane, mixHex(tone.glass, '#4c5d9c', apart), cam.sh(pane[0], pane[2], mixHex('#9fb4ec', '#ffe0b0', apart), mix(0.45, 0.6, apart)), ...(glow > 0 && apart < 1 ? [cam.sh(pane[3], pane[0], '#ffcf92', 0.7 * glow * (1 - apart))] : []));
 }
