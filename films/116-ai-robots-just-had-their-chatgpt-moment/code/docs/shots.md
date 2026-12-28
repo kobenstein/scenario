@@ -37,7 +37,7 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | H.15 | 0:52.3 | 1.3 | E | Nobody steered it. | Eine Fernbedienung liegt mit offenem Fach auf dem Rücken, die beiden Batterien rollen daneben aus: NOBODY STEERING | N |
 | H.16 | 0:53.6 | 2.3 | E | The camera never cut away. | Ein Apfel wird in einem einzigen Band geschält, auf der Schale läuft der Zeitcode mit und reißt nie ab: ONE TAKE | N |
 | H.17 | 0:56.0 | 2.3 | S | It made the meal. | Der fertige Teller von oben, Dampf steigt; seine runde Fläche öffnet sich in den echten Clip | N |
-| H.18 | 0:58.3 | 7.4 | C | [CLIP C1] | Clip C1 bildfüllend: der echte Roboter in der echten Küche; Einblendung PHYSICAL INTELLIGENCE · π1 FILM · 2026 | N |
+| H.18 | 0:58.3 | 7.4 | C | [CLIP C1] | Clip C1 bildfüllend: der echte Roboter in der echten Küche; Einblendung PHYSICAL INTELLIGENCE · DEMO FILM · 2026 | N |
 | H.19 | 1:05.7 | 3.2 | M | And listen to why Wozniak was so sure. | Du drückst eine Tasse an die Wand und das Ohr daran; auf der anderen Seite der Wand spricht die Figur aus H.10, ihre Worte kommen als goldene Ringe durch den Putz | N |
 | H.20 | 1:08.9 | 5.3 | M | To manage it, he said, a machine would have to watch how other people make coffee. | Ein Roboter sitzt klein im Sessel vor einem dicken alten Fernseher; darin machen drei Leute Kaffee, jeder anders: Filter, Herdkanne, Löffel im Glas | N |
 | H.21 | 1:14.1 | 3.8 | E | And no machine, he figured, could ever learn like that. | Das Fernsehbild zerfällt zu Rauschen; der Roboter hebt die Kanne und gießt sauber neben die Tasse | B |
@@ -115,9 +115,9 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 3.07 | 4:54.4 | 2.2 | M | You may have suspected a trick. | Der Roboter verbeugt sich vor einem Vorhang; unter dem Saum schauen zwei menschliche Schuhe hervor | N |
 | 3.08 | 4:56.6 | 1.9 | M | Often, you'd be right. | Ganz nah am Boden: die Schuhe treten von einem Fuß auf den anderen, der Saum hebt sich eine Handbreit | B |
 | 3.09 | 4:58.5 | 6.1 | M | Two years ago, at a big Tesla event, Optimus robots poured drinks and chatted with guests. | Party unter violetten Scheinwerfern: eine lange Bar mit Tuch bis zum Boden, dahinter schenken zwei Roboter ein, Gäste als Silhouetten davor; Einblendung TESLA “WE, ROBOT” EVENT · OCT 2024 | N |
-| 3.10 | 5:04.7 | 2.9 | E | People behind the scenes were steering them. | Die Kamera taucht unter das Tuch: dort hocken Menschen wie im Handpuppentheater und strecken die Arme nach oben in die Roboter: STEERED BY PEOPLE | N* |
+| 3.10 | 5:04.7 | 2.9 | E | People behind the scenes were steering them. | Die Kamera taucht unter das Tuch: unter der aufgeschnittenen Bar sitzen Menschen an Hebeln, Hebel und Roboterarm laufen im selben Takt: STEERED BY PEOPLE | N* |
 | 3.11 | 5:07.5 | 2.6 | E | But look at what that trick gives away. | Dasselbe als Schnittzeichnung, eine Linie trennt oben und unten: BODY / MIND | B |
-| 3.12 | 5:10.2 | 3.6 | E | With a person at the controls, the body could do the job. | Nur die obere Hälfte: der Körper gießt randvoll ein, kein Tropfen geht daneben, BODY ✓ | B |
+| 3.12 | 5:10.2 | 3.6 | E | With a person at the controls, the body could do the job. | Der Körper gießt randvoll ein, kein Tropfen geht daneben, unter der Bar der Mensch am Hebel, BODY ✓ | B |
 | 3.13 | 5:13.8 | 2.2 | E | Only the mind was borrowed. | In der Ohrscheibe brennt ein warmes, goldenes Menschenlicht statt Cyan, daran hängt ein Leihzettel: BORROWED | N |
 | 3.14 | 5:16.0 | 3.4 | M | Rodney Brooks has spent a career building robots. | Eine Figur (Brooks, oranger Mantel) geht voran, hinter ihr watscheln Roboter aus vier Jahrzehnten im Gänsemarsch, vom sechsbeinigen Insekt bis zum Greifarm; Einblendung RODNEY BROOKS · CO-FOUNDER, iROBOT | N |
 | 3.15 | 5:19.4 | 7.2 | M | He co-founded the company behind the Roomba and, much later, one whose robots look nothing like people. | Zwei treten aus der Reihe: der runde Staubsauger ROOMBA, dann ein Rollwagen mit Säule, daneben ein leerer Menschenumriss, in den er nicht passt: ROBUST.AI | B |
@@ -127,8 +127,8 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 3.19 | 5:41.9 | 8.6 | E | Yet he has bet that even after twenty thirty-six, the skill of robot hands on the job will still be pathetic compared to yours. | Eierkarton von oben, in jeder Mulde ein Jahr, das letzte Ei: AFTER 2036; deine Hand schlägt es am Schüsselrand sauber auf, YOU, die Roboterhand zerdrückt ihres, ROBOT; Einblendung RODNEY BROOKS · PREDICTIONS SCORECARD · 2026 | N* |
 | 3.20 | 5:50.5 | 5.5 | M | It's easy to conclude that robots are flashy toys, decades away from real work. | Riesige Spielzeugverpackung am Haken: der Roboter steif hinter Plastik, Aufdruck BATTERIES NOT INCLUDED, im leeren Fach daneben REAL WORK: SOLD SEPARATELY | N |
 | 3.21 | 5:56.0 | 4.0 | S | And that if you earn your living with your hands, you're safe. | Du treibst auf der Luftmatratze im Planschbecken, Hände hinter dem Kopf, der Werkzeuggürtel hängt am Rand; das Wasser zieht Ringe im Takt schwerer Schritte | N |
-| 3.22 | 5:60.0 | 3.0 | M | Except humanoids have already clocked in. | Werkstor im blauen Morgen, eine Schlange von Leuten mit Brotdosen im Gegenlicht; einer hat statt eines Ohrs eine Scheibe und keine Dose: CLOCKED IN | N* |
-| 3.23 | 6:02.9 | 5.7 | E | At BMW's car plant in South Carolina, they worked real shifts for half a year. | Der Schichtplan ist eine Wand aus Blechtafeln: fünf je Woche klappen um, sechs Monatsreihen füllen sich, 6 MONTHS · MON–FRI · 10-HOUR SHIFTS; Einblendung FIGURE AI (COMPANY FIGURES) · BMW PLANT SPARTANBURG · 2025 | N |
+| 3.22 | 5:60.0 | 3.0 | M | Except humanoids have already clocked in. | Werkstor im blauen Morgen, eine Schlange von Leuten mit Brotdosen im Gegenlicht; einer hat eine Scheibe als Ohr und keine Dose; Leuchtschild CLOCKED IN, weiter durch die Stechuhr | N* |
+| 3.23 | 6:02.9 | 5.7 | E | At BMW's car plant in South Carolina, they worked real shifts for half a year. | Im Hallenfenster geht in 130 Scheiben (26 Wochen mal 5 Tage) die Sonne auf, davor arbeiten drei Humanoide: 6 MONTHS · MON–FRI · 10-HOUR SHIFTS; Einblendung FIGURE AI (COMPANY FIGURES) · BMW PLANT SPARTANBURG · 2025 | N |
 | 3.24 | 6:08.7 | 3.9 | E | Their maker says they handled more than ninety thousand parts. | Ein Teil, ein Strich: die Kamera fährt zurück und hört nicht auf, bis 90.000 kleine Bleche als graues Meer im Bild liegen, der Roboter winzig davor: 90,000+ PARTS | B |
 | 3.25 | 6:12.6 | 1.0 | E | No party. | Ein Blech fällt in die Schweißvorrichtung, klack, eingestanzt: NO PARTY. | B |
 | 3.26 | 6:13.5 | 1.2 | E | No audience. | Das zweite rastet daneben ein: NO AUDIENCE. | B |
@@ -137,10 +137,10 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 3.29 | 6:17.8 | 4.0 | E | But so far, only where every day looks like the last. | Hinter ihm dreht sich wieder die Walze aus 3.01, jede Umdrehung ein Tag, immer dieselben Stifte: MON = TUE = WED | B |
 | 3.30 | 6:21.8 | 3.1 | E | For anything new, a robot needs examples. | Der Roboter vor einer fremden Schublade, die Zange zögert; neben ihm liegt ein aufgeschlagenes Sammelalbum KITCHENS, fast leer | N |
 | 3.31 | 6:24.9 | 4.6 | E | Show a robot enough kitchens, and the next one stops being a stranger. | Bild um Bild klebt sich ein, die Seiten blättern, hunderte Küchen; dann geht die nächste fremde Schublade auf, und er greift sofort richtig | B* |
-| 3.32 | 6:29.5 | 5.1 | E | So where are artificial intelligence robots on that ChatGPT path? | Die Pfanne im Schnitt, am Rand eine Skala NOTHING, NOTHING, EVERYWHERE; ein Zeiger sucht seine Stelle | B |
+| 3.32 | 6:29.5 | 5.1 | E | So where are artificial intelligence robots on that ChatGPT path? | Die Pfanne auf deinem Herd im Schnitt, am Rand eine Skala NOTHING, NOTHING, EVERYWHERE; ein Zeiger sucht seine Stelle | B |
 | 3.33 | 6:34.6 | 1.8 | E | Still at nothing, nothing? | Ganz nah auf den Pfannenboden: die Körner liegen still | B |
 | 3.34 | 6:36.4 | 2.8 | E | Or closer to everywhere than it looks? | Unter einem Korn beginnt das Öl zu perlen, es glüht auf und dreht sich | B |
-| 3.35 | 6:39.2 | 5.0 | E | Your evenings and your paycheck both hang on the answer. | Ein Fragezeichen aus Serifenschrift, groß wie ein Fleischerhaken, daran pendeln dein Abendstück aus H.05 und deine Brotdose; harter Schnitt | N MR |
+| 3.35 | 6:39.2 | 5.0 | E | Your evenings and your paycheck both hang on the answer. | Nachts in deiner Küche hängt ein Fragezeichen aus Serifenschrift, groß wie ein Fleischerhaken, daran pendeln dein Abendstück und deine Brotdose, du siehst hinauf; harter Schnitt | N MR |
 
 ## 4 · TWO CLUES: one brain, the other clock
 
@@ -280,7 +280,7 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 8.22 | 13:15.7 | 2.9 | M | Move toward the messiest part of your work. | Der Rahmen dreht sich um: die Rückseite ist ein Dschungel aus Fäden und Knoten, du gehst mit dem goldenen Faden in der Hand hinein | N* |
 | 8.23 | 13:18.6 | 3.5 | E | That part will shrink too, but it shrinks last. | Von den Rändern her wird der Dschungel glatt gezogen, der wilde Kern mit dir schrumpft als letzter | B |
 | 8.24 | 13:22.1 | 6.7 | M | Be the one who gets called when the plan falls apart, and the one who can show the machine what to do next time. | Ein Werkplan fällt in Streifen auseinander, alle drehen sich um und machen dir Platz; dann führst du die Roboterhand mit der Nadel durch den Knoten | N |
-| 8.25 | 13:28.9 | 6.2 | E | At the auto shop, that's whoever chases down the rattle, not whoever rotates the tires. | Hebebühne von der Seite: oben tauscht der Roboter vier Räder im Kreis, darunter liegst du mit dem Ohr am Bodenblech, dort klappert die goldene Schraube | N |
+| 8.25 | 13:28.9 | 6.2 | E | At the auto shop, that's whoever chases down the rattle, not whoever rotates the tires. | Zwei Roboter werfen sich im gleichen Takt die Räder über das Dach des Autos zu, du gehst dem Klappern nach | N |
 | 8.26 | 13:35.0 | 4.1 | E | As for when, nobody honest can give you a year. | Ein Glückskeks bricht auf, der Zettel darin ist leer: 20__ | N |
 | 8.27 | 13:39.2 | 6.0 | M | But Sergey Levine, whose team built pi one, has a sense of how it will feel. | Levine (Pflaumenmantel) hält die flache Hand über den Pfannendeckel und spürt die Wärme; Einblendung SERGEY LEVINE · CO-FOUNDER, PHYSICAL INTELLIGENCE · 2026; das runde Glas wird zum Bildfenster | N |
 | 8.28 | 13:45.1 | 8.9 | C | [CLIP C8] | Clip C8: Sergey Levine vor dem Bücherregal, Einblendung mit Namen | N |
@@ -297,18 +297,18 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 9.01 | 14:13.7 | 2.4 | W | Some night in the twenty-thirties. | Totale: das Lagerhaus allein in der Schneenacht, SCENARIO · 2030s | N |
 | 9.02 | 14:16.1 | 2.9 | W | A warehouse runs with its lights turned low. | Innen: Gang um Gang geht das Deckenlicht zurück, bis nur schmale Bodenlichter bleiben | B |
 | 9.03 | 14:19.0 | 3.3 | E | Robots move along the aisles, picking and packing. | Die Gänge genau von oben sind ein Webstuhl: Roboter ziehen als Schiffchen hin und her, jedes Paket ein Stich | N |
-| 9.04 | 14:22.3 | 2.9 | M | Nobody hauls heavy boxes until dawn anymore. | Eine Sackkarre und ein Rückengurt an einem Nagel, dicker Staub darauf | N |
+| 9.04 | 14:22.3 | 2.9 | M | Nobody hauls heavy boxes until dawn anymore. | Eine Sackkarre und ein Rückengurt mit Hosenträgern an einem Nagel, dicker Staub darauf | N |
 | 9.05 | 14:25.2 | 3.6 | E | Nobody repeats one motion until a shoulder gives out. | Eine Schulter von hinten, um sie Hunderte gleicher Bögen derselben Bewegung; sie werden weniger, hören auf, die Schulter sinkt | N |
 | 9.06 | 14:28.7 | 2.6 | W | One woman watches the floor on a screen. | Eine Glaskabine hoch über der Halle, darin eine Frau im hellen Fliedermantel vor einem Schirm | N |
 | 9.07 | 14:31.3 | 2.2 | W | She used to work these aisles herself. | Unten im Boden glüht der Weg auf, den sie jahrelang gegangen ist, vom Tor bis unter ihre Kabine | B |
 | 9.08 | 14:33.5 | 4.0 | M | When the first robot rolled in, her employer paid her to learn to run it. | Rückblick im warmen Licht: der erste Roboter rollt herein, sie steht daneben mit dem Handbuch und einer Lohntüte: PAID TO LEARN | N |
-| 9.09 | 14:37.6 | 2.8 | E | Now her whole job is the surprises. | Ihr Schirm groß: der Hallenplan liegt still, hier und da springt eine goldene Feder auf, dort legt sie den Finger hin | B |
-| 9.10 | 14:40.4 | 2.9 | W | A man nearby fixes a gripper that jammed. | Unter einer Werkbanklampe zieht ein Mann ein Stück Klebeband aus einem verklemmten Greifer | N |
-| 9.11 | 14:43.3 | 2.2 | W | He used to drive a forklift. | Die Kamera geht zurück: sein Hocker ist der alte Fahrersitz eines Gabelstaplers | B |
-| 9.12 | 14:45.4 | 4.8 | W | Around two in the morning, a robot meets a torn box it can't figure out. | Ein Karton mit aufgerissener Seite, Tischtennisbälle rollen den dunklen Gang hinunter, der Roboter steht mit offenem Greifer davor: 2:00 AM | N* |
+| 9.09 | 14:37.6 | 2.8 | E | Now her whole job is the surprises. | Durch ihre Augen: vorn unscharf ihr lila Thermobecher, auf dem Schirm liegt der Hallenplan still, hier und da springt eine goldene Feder auf, dort legt sie den Finger hin | B |
+| 9.10 | 14:40.4 | 2.9 | W | A man nearby fixes a gripper that jammed. | Unter einer Werkbanklampe zieht ein Mann durchscheinendes Paketband in drei Zügen aus einem verklemmten Greifer, bis es reißt | N |
+| 9.11 | 14:43.3 | 2.2 | W | He used to drive a forklift. | Die Kamera geht zurück: sein Hocker ist der alte Fahrersitz, rechts steht der Gabelstapler ohne Sitz, die Werkbank liegt auf seinen Gabeln | B |
+| 9.12 | 14:45.4 | 4.8 | W | Around two in the morning, a robot meets a torn box it can't figure out. | Ein Karton mit aufgerissener Seite, Tischtennisbälle rollen am Roboter vorbei den dunklen Gang hinunter, einer rollt gegen seinen Fuß: 2:00 AM | N* |
 | 9.13 | 14:50.2 | 4.2 | E | She takes over from her chair and guides it through, once. | Oben ihre Hand, unten seine, beide ziehen dieselbe goldene Linie: eine Hand unter den Riss, die andere darüber: ONCE | B |
-| 9.14 | 14:54.4 | 6.0 | E | By morning, every robot running that brain, in every warehouse that uses it, knows the move. | Blick durch offene Ladetore von Halle zu Halle zu Halle, bis ins Unendliche; in jeder hebt ein Roboter einen gerissenen Karton von unten, das Morgenlicht läuft von vorn nach hinten durch | N* |
-| 9.15 | 15:00.4 | 0.9 | E | No memo. | Eine Rohrpostkapsel ploppt aus der Wand und geht auf: leer, NO MEMO | N |
+| 9.14 | 14:54.4 | 6.0 | E | By morning, every robot running that brain, in every warehouse that uses it, knows the move. | Blick durch offene Tore von Halle zu Halle, dazwischen verschneite Höfe unter Morgenhimmel; in jeder Halle hebt ein Roboter einen gerissenen Karton von unten | N* |
+| 9.15 | 15:00.4 | 0.9 | E | No memo. | Ein Klemmbrett am Nagel: die Klammer geht auf, das letzte Blatt fällt, darunter steht NO MEMO | N |
 | 9.16 | 15:01.3 | 1.3 | M | No retraining. | Eine Reihe alter Fernseher aus H.20, alle dunkel: NO RETRAINING | B |
 | 9.17 | 15:02.6 | 3.2 | E | One correction, everywhere, overnight. | Genau von oben über dem Schnee: in einem Dach glüht ein goldener Punkt, sein Ring läuft über alle anderen Dächer: ONE CORRECTION | B |
 | 9.18 | 15:05.9 | 2.9 | E | That's what one shared brain makes possible. | Die Kamera kippt hoch: die Cyan-Scheibe steht als Mond über allen Hallen | B |
