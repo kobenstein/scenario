@@ -323,8 +323,10 @@ export function doctor(ctx, x, y, h, { t = 0, u = 1, sheet: written = {}, wide =
 // ── the view of row H.03 ──
 /** Camera behind the head of the couch */
 export const BEHIND = stage({ x: -0.1, h: 1.2, d: 0.45, yh: 430, f: 700 });
-/** Where you sit: [x, height of the seat, z] in metres */
-export const SEAT = [-0.3, 0.75, 1.5];
+/** Where you sit, right at the edge of the couch: [x, height of the seat, z] in metres */
+export const SEAT = [-0.385, 0.75, 1.5];
+/** The long edge you sit on, on screen: from its far to its near end */
+export const COUCH_EDGE = [BEHIND.pt(-0.4, 0.74, 2), BEHIND.pt(-0.4, 0.74, 0.12)];
 const BOX_AT = { x: 2.2, y: 1.74, z: 3.38, wide: 2.95 };
 /** Where the light box is on screen: its middle and the width of the panel */
 export const boxOnScreen = () => {
@@ -349,7 +351,7 @@ export function behindCouch(ctx, t, { on = 1, crinkle = 1, calm = 0, rustle = 0 
   };
   if (on === 1) ctx.drawImage(art('clinic behind', W, H, walls), 0, 0);
   else walls(ctx);
-  couchPaper(ctx, BEHIND, { key: 'behind', press: [[-0.2, 1.4]], folds: 24, reach: 1.25, crinkle, calm, rustle, t, bright: on });
+  couchPaper(ctx, BEHIND, { key: 'behind', press: [[-0.27, 1.42]], folds: 24, reach: 1.25, crinkle, calm, rustle, t, bright: on });
 }
 
 /** A door on the left wall and a chart on the back wall: enough to know where we are */

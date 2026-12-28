@@ -3,12 +3,13 @@
 import {
   art, canvas, castShadow, clamp, flatLook, form, H, halo, kf, layer, lin, memo, mix, mixHex, orbitStage, osc, P, personF, personS, plate, prng, q4, rgba, s2, sh, soft, type, W, widthOf, withUnit, words, zoomTo,
 } from '../../../../bausatz/index.mjs';
-import { BEHIND, behindCouch, BOX, boxOnScreen, clipboard, doctor, page, PAGE_RATIO, SEAT } from './clinic.mjs';
+import { BEHIND, behindCouch, BOX, boxOnScreen, clipboard, COUCH_EDGE, doctor, page, PAGE_RATIO, SEAT } from './clinic.mjs';
 import { mist } from './hook_mist.mjs';
 import { AMBER, GOLD, WHO } from './look.mjs';
 import { BASE, LETTERS } from './parking.mjs';
 import { stone } from './path.mjs';
 import { FILM_LIGHT, ovalPts, RATIO, scan, SHEET } from './scan.mjs';
+import { skyTitle, skyWords } from './sky_title.mjs';
 import { light, star, starPts } from './star.mjs';
 
 /** The place number of the hook, in the stone of the path: x, y = the middle of its foot */
@@ -29,62 +30,106 @@ export function zoomed(ctx, s, from, to, draw) {
 // ── H.01 · the roof: thirty things, and the one in the middle is missing ──
 const PAD = 100; // backgrounds reach this far beyond the frame, for the camera
 /** Where the star hangs, and how wide the oval in its middle is */
-export const STAR = { x: 960, y: 550, r: 318, w: 238 };
+export const STAR = { x: 960, y: 578, r: 306, w: 238 };
 const SHORE = 812; // far edge of the water
 const ROOF = 872; // far edge of the roof
 const YOU = { x: 960, y: 897, h: 172 };
 
-const nightSky = () => memo('roof sky', () => plate(W + 2 * PAD, H + 2 * PAD, (px, py) => {
-  const [x, y] = [px - PAD, py - PAD];
-  const beam = [[-380, 150, 0.09], [240, 90, 0.07], [560, 210, 0.1], [1130, 120, 0.06]].reduce((sum, [from, wide, strength]) => {
-    const across = (x * 0.86 + y * 0.5 - 620 - from) / wide;
-    return sum + strength * Math.exp(-(across ** 2)) * clamp(1.15 - y / 900);
-  }, 0);
-  const shine = 0.22 * Math.exp(-((Math.hypot(x - STAR.x, (y - STAR.y) * 1.1) / 420) ** 2));
-  return 0.21 + 0.62 * clamp(y / SHORE) ** 1.9 + 1.25 * beam + shine;
-}, [[0, '#050820'], [0.22, '#0a1040'], [0.5, '#17236c'], [0.75, '#26358f'], [1, '#4a5fc6']], { grain: 0.24, seed: 3 }));
+const nightSky = () => memo('roof sky', () => {
+  const random = prng(8);
+  const lumps = Array.from({ length: 9 }, () => [mix(120, 420, random()), random() * 7, mix(0.6, 1.6, random())]);
+  return plate(W + 2 * PAD, H + 2 * PAD, (px, py) => {
+    const [x, y] = [px - PAD, py - PAD];
+    // two arms of star haze come down from the upper corners and meet behind the star
+    const side = Math.abs(x - STAR.x) / 960;
+    const lane = 640 - 520 * side ** 1.25;
+    const cloud = 1 + 0.42 * lumps.reduce((sum, [long, phase, tilt]) => sum + Math.sin(x / long + (y * tilt) / 260 + phase), 0) / 3;
+    const haze = 0.2 * clamp(side * 2.2) * Math.max(0, cloud) * Math.exp(-(((y - lane) / (70 + 90 * side)) ** 2));
+    const shine = 0.3 * Math.exp(-((Math.hypot(x - STAR.x, (y - STAR.y) * 1.08) / 390) ** 2));
+    return 0.09 + 0.6 * clamp(y / SHORE) ** 2.6 + haze + shine;
+  }, [[0, '#03051a'], [0.12, '#070c33'], [0.36, '#0e1c6e'], [0.62, '#1d329c'], [0.85, '#3650c8'], [1, '#5c78e6']], { grain: 0.2, seed: 3 });
+});
 
 const smallStars = () => art('roof stars', W + 2 * PAD, SHORE, (c) => {
   const random = prng(29);
-  for (let i = 0; i < 190; i++) {
-    const [x, y, big] = [random() * (W + 2 * PAD), random() ** 1.3 * SHORE, random()];
-    c.fillStyle = rgba('#b9c8ff', mix(0.18, 0.75, big ** 2));
+  const dot = (x, y, r, colour) => {
+    c.fillStyle = colour;
     c.beginPath();
-    c.arc(x, y, mix(0.8, 2.1, big ** 3), 0, 7);
+    c.arc(x, y, r, 0, 7);
     c.fill();
+  };
+  for (let i = 0; i < 330; i++) {
+    const [x, y, big] = [random() * (W + 2 * PAD), random() ** 1.25 * SHORE, random()];
+    dot(x, y, mix(0.7, 1.9, big ** 3), rgba('#c6d2ff', mix(0.16, 0.7, big ** 2)));
+  }
+  for (let i = 0; i < 46; i++) { // the bright ones, some of them warm
+    const [x, y, big] = [random() * (W + 2 * PAD), random() * (SHORE - 190), random()];
+    if (Math.hypot(x - PAD - STAR.x, y + PAD * 0.5 - STAR.y) < STAR.r * 1.1) continue;
+    const colour = random() < 0.4 ? GOLD.light : '#ffffff';
+    halo(c, x, y, mix(9, 20, big), colour, 0.5, { grain: 0 });
+    dot(x, y, mix(1.6, 3, big), colour);
   }
 });
 
-/** Two rows of houses along the shore, low in the middle and higher towards both sides. Their inner sides catch the light of the star. */
-const town = (near) => art(`roof town ${near}`, W + 2 * PAD, 340, (c) => {
-  const random = prng(near ? 17 : 5);
-  const base = 340;
+/** Gold dust in the light of the star. Every grain twinkles for itself */
+function dust(ctx, t, a) {
+  const grains = memo('roof dust', () => {
+    const random = prng(61);
+    return Array.from({ length: 420 }, () => {
+      const [angle, far] = [random() * 2 * Math.PI, STAR.r * mix(0.12, 1.18, random() ** 0.7)];
+      return { x: STAR.x + far * Math.cos(angle), y: STAR.y + far * Math.sin(angle), r: mix(0.7, 2, random() ** 3), phase: random() * 7, pace: mix(0.7, 2.2, random()), fade: 1 - 0.7 * (far / STAR.r / 1.18) };
+    });
+  });
+  for (const { x, y, r, phase, pace, fade } of grains) {
+    ctx.fillStyle = rgba(GOLD.light, a * fade * (0.45 + 0.4 * Math.sin(t * pace + phase)));
+    ctx.beginPath();
+    ctx.arc(x + 3 * Math.sin(t * 0.3 + phase), y + 3 * Math.cos(t * 0.26 + phase), r, 0, 7);
+    ctx.fill();
+  }
+}
+
+const TOWN = 520; // height of the drawing
+/** Three rows of houses along the shore, low in the middle and higher towards both sides. Their inner sides catch the light of the star. row 0 is the farthest */
+const ROWS = [
+  { seed: 5, wide: [30, 66], high: [26, 150], fill: '#1b2b86', lit: '#3f57c4', shade: 0.55, window: 0.1, gap: [12, 15], open: 0 },
+  { seed: 17, wide: [48, 100], high: [10, 250], fill: '#0f1a5a', lit: '#4a4f9e', shade: 0.62, window: 0.15, gap: [14, 18], open: 0.2 },
+  { seed: 44, wide: [92, 168], high: [0, 400], fill: '#060a2c', lit: '#4c4470', shade: 0.6, window: 0.1, gap: [22, 28], open: 0.52 },
+];
+const town = (index) => art(`roof town ${index}`, W + 2 * PAD, TOWN, (c) => {
+  const { seed, wide: [narrow, broad], high: [low, tall], fill, lit, shade, window, gap: [gx, gy], open } = ROWS[index];
+  const random = prng(seed);
   for (let x = -20; x < W + 2 * PAD;) {
-    const wide = mix(near ? 46 : 30, near ? 104 : 70, random());
-    const away = Math.abs(x + wide / 2 - PAD - W / 2) / (W / 2);
-    const high = (near ? mix(8, 215, clamp((away - 0.3) / 0.7) ** 1.35) : mix(30, 175, away ** 1.2)) * mix(0.62, 1.12, random());
-    const left = x + wide / 2 < PAD + W / 2;
-    const top = base - high;
-    const roofs = random();
-    const outline = roofs < 0.16 ? [[x, base], [x, top + 12], [x + wide / 2, top - 16], [x + wide, top + 12], [x + wide, base]] : roofs < 0.3 ? [[x, base], [x, top + 14], [x + wide * 0.3, top + 14], [x + wide * 0.3, top], [x + wide, top], [x + wide, base]] : [[x, base], [x, top], [x + wide, top], [x + wide, base]];
-    const [inner, outer] = left ? [x + wide, x] : [x, x + wide];
-    form(c, outline, near ? '#0a0f38' : '#17205f', sh(inner, 0, mix(inner, outer, 0.42), 0, near ? '#4a4a86' : '#3a4a9c', near ? 0.75 : 0.6));
-    if (near && roofs > 0.86) form(c, [[x + wide / 2 - 1.5, top], [x + wide / 2 + 1.5, top], [x + wide / 2 + 1, top - 34], [x + wide / 2 - 1, top - 34]], '#0a0f38');
-    for (let wy = top + 14; wy < base - 12; wy += near ? 17 : 15) {
-      for (let wx = x + 9; wx < x + wide - 11; wx += near ? 14 : 12) {
-        if (random() > (near ? 0.2 : 0.13)) continue;
-        form(c, [[wx, wy], [wx + 5.5, wy], [wx + 5.5, wy + 8], [wx, wy + 8]], mixHex(AMBER.base, '#ffe0a8', random()));
+    const wide = mix(narrow, broad, random());
+    const middle = x + wide / 2 - PAD - W / 2;
+    const away = clamp((Math.abs(middle) / (W / 2) - open) / (1 - open));
+    const high = mix(low, tall, away ** 1.15) * mix(0.62, 1.1, random());
+    const [top, kind, inner, outer] = [TOWN - high, random(), middle < 0 ? x + wide : x, middle < 0 ? x : x + wide];
+    if (high > 14) {
+      const outline = kind < 0.3 ? [[x, TOWN], [x, top + high * 0.16], [x + wide * 0.22, top + high * 0.16], [x + wide * 0.22, top], [x + wide * 0.78, top], [x + wide * 0.78, top + high * 0.16], [x + wide, top + high * 0.16], [x + wide, TOWN]]
+        : kind < 0.5 ? [[x, TOWN], [x, top + 16], [x + wide * 0.34, top + 16], [x + wide * 0.34, top], [x + wide, top], [x + wide, TOWN]]
+          : [[x, TOWN], [x, top], [x + wide, top], [x + wide, TOWN]];
+      if (index && kind > 0.55 && kind < 0.8) form(c, [[x + wide / 2 - 2, top + 2], [x + wide / 2 + 2, top + 2], [x + wide / 2 + 0.8, top - high * 0.24], [x + wide / 2 - 0.8, top - high * 0.24]], fill);
+      form(c, outline, fill, sh(inner, 0, mix(inner, outer, 0.5), 0, lit, shade));
+      const size = index === 2 ? [10, 15] : [5, 8];
+      for (let wy = top + 24; wy < TOWN - 20; wy += gy) {
+        for (let wx = x + 12; wx < x + wide - 8 - size[0]; wx += gx) {
+          if (random() > window) continue;
+          if (index) halo(c, wx + size[0] / 2, wy + size[1] / 2, size[1] * 1.9, AMBER.base, 0.4, { grain: 0 });
+          form(c, [[wx, wy], [wx + size[0], wy], [wx + size[0], wy + size[1]], [wx, wy + size[1]]], mixHex('#ffb84d', '#ffe3a6', random()));
+        }
       }
     }
     x += wide + (random() < 0.12 ? 12 : 0);
   }
+  if (index) return;
+  for (let x = 6; x < W + 2 * PAD; x += mix(9, 30, random())) form(c, [[x, TOWN - 5], [x + 4, TOWN - 5], [x + 4, TOWN - 1], [x, TOWN - 1]], '#ffd58a'); // lamps along the far shore
 });
 
 const roofFloor = () => memo('roof floor', () => plate(W + 2 * PAD, H + PAD - ROOF, (px, py) => {
   const [x, y] = [px - PAD, py + ROOF];
   const away = Math.hypot((x - YOU.x) / 1.5, (y - YOU.y - 20) * 2.1);
   return 0.08 + 0.72 * Math.exp(-((away / 300) ** 1.25));
-}, [[0, '#070a26'], [0.3, '#121a52'], [0.62, '#4b426f'], [1, '#d9a94e']], { grain: 0.34, seed: 7 }));
+}, [[0, '#050820'], [0.3, '#0c1445'], [0.6, '#3b3560'], [1, '#d9a24a']], { grain: 0.24, seed: 7 }));
 
 /** The star in the water: short level strokes that drift, dense below the lights */
 function reflection(ctx, t, on) {
@@ -197,32 +242,35 @@ export function roof(ctx, t, { gold = 0, count = 2.1, list = null, cam = { x: 0,
     c.drawImage(smallStars(), -PAD, -PAD * 0.5);
   });
   at(0.62, 0.6, (c) => {
-    c.drawImage(town(false), -PAD, SHORE - 340);
-    c.drawImage(town(true), -PAD, SHORE - 336);
+    c.drawImage(town(0), -PAD, SHORE - TOWN);
+    halo(c, STAR.x, SHORE - 10, 1150, '#3f5fe0', 0.42, { flat: 0.16, grain: 0 });
+    c.drawImage(town(1), -PAD, SHORE - TOWN + 2);
+    c.drawImage(town(2), -PAD, SHORE - TOWN + 6);
     form(c, [[-PAD, SHORE], [W + PAD, SHORE], [W + PAD, H + PAD], [-PAD, H + PAD]], '#0c1450', sh(0, SHORE - 2, 0, SHORE + 40, '#2c3f9e', 0.8), sh(0, H, 0, ROOF - 20, '#060a28', 0.95));
     halo(c, STAR.x, SHORE + 20, 640, GOLD.base, 0.34 * (1 - 0.5 * sunk + 0.5 * flicker), { flat: 0.09, grain: 0 });
     glitter(c, t);
     reflection(c, t, 0.9 * (1 - 0.5 * sunk));
-    mist(c, W / 2, SHORE - 34, t - 3.5, { layers: [[0, 0.8, 34], [26, 0.7, -27]] });
+    mist(c, W / 2, SHORE - 14, t - 3.5, { a: 0.42, layers: [[0, 0.8, 34], [26, 0.7, -27]] });
   });
 
   // ── the star, and the pale oval where its biggest light belongs ──
   at(0.8, 1.35, (c) => {
     const failed = miss === null || t < miss ? 0 : s2((t - miss) / 0.16) * Math.exp(-(t - miss) * 0.95); // the whole star sinks when the middle stays dark
     halo(c, STAR.x, STAR.y, 560, GOLD.base, (0.26 + osc(t, 0.12, 0, 3.4)) * (1 - 0.7 * failed) * (1 - 0.7 * sunk) + 0.16 * flicker, { grain: 0 });
+    dust(c, t, 0.75 * (1 - s2(lin(1.15, 1.8, fly.s))) * (1 - 0.6 * failed) * (1 - 0.6 * sunk));
     const wave = (i) => {
       const since = t - count - i * 0.046;
       return since <= 0 ? 0 : Math.exp(-since * 3.4) * s2(since / 0.09);
     };
     const first = tries !== null && t < count; // the glints of the first try reach the oval just when the light catches
     const run = first ? lin(tries - 0.6, tries + 0.34, t) : miss === null ? lin(count + 1.4, count + 2.4, t) || lin(count + 3.9, count + 4.9, t) : lin(miss - 0.74, miss + 0.41, t);
-    star(c, STAR.x, STAR.y, STAR.r, { t, on: (i) => (0.9 + 1.9 * wave(i)) * (1 - 0.5 * failed) * (1 - 0.62 * dim * (1 - back(i))), gap: EDGE, run, bold: miss === null ? 1 : 2.4, size: 1.08 });
+    star(c, STAR.x, STAR.y, STAR.r, { t, on: (i) => (0.9 + 1.9 * wave(i)) * (1 - 0.5 * failed) * (1 - 0.62 * dim * (1 - back(i))), lines: 1.5, gap: EDGE, run, bold: miss === null ? 1 : 2.4, size: 1.08 });
     if (miss !== null) sparks(c, t - miss);
     if (list) sayings(c, t, list);
   });
   if (title > 0) {
     const near = closer(push);
-    layer(ctx, cam, 0.8, (c) => zoomed(c, (fly.s / near.s) ** 1.35, [near.x, near.y], [fly.x, fly.y], (q) => headline(q, t, title, count)));
+    layer(ctx, cam, 0.8, (c) => zoomed(c, (fly.s / near.s) ** 1.35, [near.x, near.y], [fly.x, fly.y], (q) => skyTitle(q, t, { a: title, count })));
   }
   at(0.8, 1, (c) => {
     scan(c, STAR.x, STAR.y, STAR.w, { gold, lit: 0.94, glow: 0.32 });
@@ -268,27 +316,11 @@ const nearRoof = () => soft('near roof', W + 480, 520, (c) => {
   for (const [y, wide] of [[44, 130], [78, 100], [112, 72]]) form(c, [[2176 - wide, y], [2176 + wide, y], [2176 + wide, y + 7], [2176 - wide, y + 7]], '#04061c');
 }, 14);
 
-const TITLE = { size: 206, y: 200 };
-/** 30 AI BREAKTHROUGHS across the sky, the number in gold. A glint crosses the number when it is said. */
-function headline(ctx, t, a, count) {
-  const style = { size: TITLE.size };
-  const parts = [['30', GOLD.base], [' AI BREAKTHROUGHS', P.cream]];
-  const wide = parts.map(([text]) => widthOf(ctx, text, style));
-  let x = W / 2 - (wide[0] + wide[1]) / 2;
-  const flare = Math.exp(-Math.max(0, t - count) * 1.6) * s2(lin(count - 0.12, count + 0.12, t));
-  halo(ctx, x + wide[0] / 2, TITLE.y - 66, 330, GOLD.base, a * (0.3 + 0.5 * flare), { flat: 0.7, grain: 0.12 });
-  parts.forEach(([text, colour], i) => {
-    type(ctx, text, x, TITLE.y, { ...style, color: i ? colour : mixHex('#ffd44e', GOLD.light, 0.2 + 0.75 * flare), a });
-    x += wide[i];
-  });
-}
-
 /** The second line runs through the star, and the oval stands in its middle: YOU CAN'T SEE (oval) THIS ONE YET */
 function sayings(ctx, t, list) {
-  const style = { size: 84 };
-  const y = STAR.y + 100;
-  words(ctx, t, list.slice(0, 3), STAR.x - 186, y, { ...style, align: 'right' });
-  words(ctx, t, list.slice(3), STAR.x + 186, y, style);
+  const y = STAR.y + 98;
+  skyWords(ctx, t, list.slice(0, 3), STAR.x - 190, y, 'right');
+  skyWords(ctx, t, list.slice(3), STAR.x + 190, y);
 }
 
 // ── H.02 · the window: a scan as high as a house, and the slice that slides out of you ──
@@ -395,6 +427,37 @@ const PAGE = { x: HER.x + 0.004 * HER.h, y: HER.y - 0.955 * HER.h + 0.215 * HER.
 /** Middle and width of her page on screen. push as in exam() */
 const pageAt = (push) => ({ x: mix(PAGE.x, 384, push), y: mix(PAGE.y, 392, push), w: PAGE.w * (1 + 0.42 * push) });
 
+/** Both knees of personS() with sit: 1, in thousandths of the height */
+const KNEE = [207, -268];
+const HEM = -237; // the coat ends here, so below it only the legs are cut
+/**
+ * You on the edge of the couch. personS() sits as if the feet stood on the floor, but the couch is too high for that: from the knees down the legs hang free beside it
+ * and swing a little, and whatever would lie behind the couch is hidden by it.
+ */
+function dangling(ctx, x, y, h, t, options) {
+  const unit = h / 1000;
+  const knee = [x - KNEE[0] * unit, y + KNEE[1] * unit];
+  const part = (corners, draw) => {
+    ctx.save();
+    ctx.beginPath();
+    corners.forEach(([px, py], i) => ctx[i ? 'lineTo' : 'moveTo'](px, py));
+    ctx.closePath();
+    ctx.clip();
+    draw();
+    ctx.restore();
+  };
+  const at = (px, py) => [x - px * unit, y + py * unit];
+  const [far, near] = COUCH_EDGE;
+  part([[-W, far[1]], far, near, [near[0], H * 2], [-W, H * 2]], () => {
+    ctx.translate(...knee);
+    ctx.rotate(0.13 + osc(t, 0.05, 0, 1.1));
+    ctx.translate(-knee[0], -knee[1]);
+    part([at(150, HEM - 18), at(900, HEM - 18), at(900, 200), at(120, 200)], () => personS(ctx, x, y, h, { ...options, look: { ...options.look, coat: options.look.legs } })); // no yellow hem may turn with them
+  });
+  // everything else
+  part([at(-900, -1300), at(900, -1300), at(900, HEM), at(172, HEM), at(150, HEM + 24), at(96, HEM + 34), at(96, 200), at(-900, 200)], () => personS(ctx, x, y, h, options));
+}
+
 /**
  * on      0..1 the light box · push 0..1 the camera comes closer to her page, and she moves faster than the room
  * rustle  0..1 how much the paper moves under your hands · settle 0..1 the lines on the page stop and are a word: NORMAL
@@ -405,7 +468,7 @@ export function exam(ctx, t, { on = 1, push = 0, rustle = 0, settle = 0, read = 
     behindCouch(c, t, { on, rustle });
     const [x, y] = BEHIND.pt(...SEAT);
     const h = 1.72 * BEHIND.k(SEAT[2]);
-    personS(c, x, y + 0.265 * h, h, { ...WHO.you, t, sit: 1, amp: 0.2, ph: t * 0.55, flip: true, l: on, r: 0.1, nod: 0.25 * osc(t, 0.5, 0, 0.8), shade: 0.8 });
+    dangling(c, x, y + 0.265 * h, h, t, { ...WHO.you, t, sit: 1, flip: true, l: on, r: 0.1, nod: 0.25 * osc(t, 0.5, 0, 0.8), shade: 0.8 });
   });
   const { x, y, w } = pageAt(push);
   zoomed(ctx, w / PAGE.w, [PAGE.x, PAGE.y], [x, y], (c) => doctor(c, HER.x, HER.y, HER.h, { t, r: on, arms: 'carry', load: clipboard, loadW: 236, sheet: read ? { settle } : null }));
