@@ -189,8 +189,8 @@ const seasonAt = (t, when, late = 0) => when.turns.reduce((value, at, i) => { co
 export function porchStep(ctx, t, when, { roof = 1 } = {}) {
   const drift = lin(when.start, when.end, t);
   const bloom = seasonAt(t, when, 0.5);
-  const cam = { x: mix(-10, 12, drift), z: mix(1, 1.05, drift) };
-  ctx.save(); ctx.translate(1040, 560); ctx.scale(cam.z, cam.z); ctx.translate(-1040 - cam.x, -560);
+  const cam = { x: mix(-10, 12, drift), z: mix(1, 1.13, drift) }; // half year by half year we come closer to the two
+  ctx.save(); ctx.translate(840, 640); ctx.scale(cam.z, cam.z); ctx.translate(-840 - cam.x, -640);
   ctx.drawImage(garden(SPRING), -80, -40, W + 160, H + 80);
   if (bloom < 1) { ctx.save(); ctx.globalAlpha *= 1 - bloom; ctx.drawImage(garden('winter'), -80, -40, W + 160, H + 80); ctx.restore(); }
   halo(ctx, 1290, 590, 420, bloom > 0.5 ? '#ffd9a0' : '#fff4e0', 0.5 + 0.04 * Math.sin(t * 1.4));
@@ -254,7 +254,7 @@ export function porchStep(ctx, t, when, { roof = 1 } = {}) {
   form(ctx, box(-80, -90, W + 160, 136), '#5a3858', sh(0, 60, 0, 10, '#ffc4a0', 0.65));
   form(ctx, box(-80, 40, W + 160, 12), '#a8707e');
   ctx.restore();
-  lamp(ctx, 1240, 560, { a: 0.8 * roof, tone: '#48357c', near: 330, far: 1300 });
+  lamp(ctx, 1000, 540, { a: 0.94 * roof, tone: '#40306e', near: 330, far: 1160 });
 }
 /** 1.48 ⇒ 1.49: the camera sinks down the house, the porch roof goes past, and under it they sit */
 export const downThePorch = way(0.62, 1.4, (ctx, u, { t, s, next }) => {

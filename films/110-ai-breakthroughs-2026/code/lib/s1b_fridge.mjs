@@ -24,7 +24,7 @@ const paper = () => art('1b fridge paper', 940, 1680, (c) => {
 }, 1);
 const TILE = 0.36;
 export const fridgeTimes = (s) => ({ start: s.a, end: s.b, ours: s.w('our description'), hole: s.w('hole') });
-const view = (t, when) => { const u = lin(when.start, when.end, t); return camera({ ...VIEW, eye: [VIEW.eye[0] + 0.09 * u, VIEW.eye[1] + 0.02 * u, VIEW.eye[2] - 0.16 * u] }); };
+const view = (t, when) => { const u = lin(when.start, when.end + 0.6, t); return camera({ ...VIEW, eye: [VIEW.eye[0] + 0.2 * u, VIEW.eye[1] + 0.14 * u, VIEW.eye[2] - 0.36 * u] }); }; // up from the floor towards the hole
 /** The middle of the hole and of the jet on the screen */
 export const holeAt = (t, when) => { const cam = view(t, when); const [x, y, k] = cam.put([HOLE.x, HOLE.y, Z]); return [x, y, HOLE.r * k]; };
 
@@ -115,7 +115,7 @@ export function onTheFridge(ctx, t, when, { jet = null } = {}) {
   form(ctx, (c) => c.ellipse(bx, by - 0.1 * bk2, 0.17 * bk2, 0.035 * bk2, 0, 0, 6.29), '#24466a');
   const [lx] = cam.put([-0.36, 0.4, 2.5]);
   form(ctx, [[lx + 60, -60], [lx + 250, -60], [lx + 204, H + 60], [lx + 84, H + 60]], '#5b3530', sh(lx + 40, 0, lx + 120, 0, '#f2b277', 0.85), sh(lx + 260, 0, lx + 150, 0, '#2c1822', 0.85));
-  lamp(ctx, 860, 480, { a: 0.7, tone: '#46244a', near: 320, far: 1150 });
+  lamp(ctx, 860, 480, { a: 0.86, tone: '#3f2246', near: 300, far: 1100 });
 }
 /** 1.45 ⇒ 1.46: the round rim of your glass is the hole in the sheet */
 export const rimToHole = way(0.38, 1.1, (ctx, u, { t, s, next }) => {

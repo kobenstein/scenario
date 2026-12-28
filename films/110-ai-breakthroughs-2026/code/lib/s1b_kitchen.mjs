@@ -123,10 +123,12 @@ function rings(ctx, x, y, r, flat, t, a, tone = '#ffffff') {
 }
 export const WHIRL = { x: GLASS.x, y: 560, r: 168, flat: 0.3 };
 
+const PUSH = 1.1; // how much closer we are to the glass at the end
 export function atTheTap(ctx, t, when, { whirl = 1 } = {}) {
   const near = q4(lin(when.water - 0.35, when.water + 0.75, t));
   const slow = lin(when.start, when.end, t);
-  const k = mix(1.0, 1.62, near) * mix(1, 1.03, slow);
+  const risen = lin(when.fill, when.full + 0.9, t); // we lean in while the water rises
+  const k = mix(1 + 0.13 * risen, 1.62, near) * mix(1, PUSH, slow);
   const [px, py] = [GLASS.x, mix(560, 590, near)];
   ctx.save();
   ctx.translate(mix(px, 960, near), mix(py, 470, near)); ctx.scale(k, k); ctx.translate(-px, -py);
@@ -218,7 +220,7 @@ export function atTheTap(ctx, t, when, { whirl = 1 } = {}) {
   form(ctx, (c) => c.roundRect(g.x - 54, 88, 108, 26, 9), '#8b9c97', sh(g.x + 60, 0, g.x + 10, 0, '#ffffff', 0.8), sh(g.x - 50, 0, g.x, 0, '#33504f', 0.7));
   motes(ctx, t, { seed: 9, count: 22, from: [380, 160, 900, 420], fly: [26, -30], life: 6, colour: '#fffbe2', a: 0.8 });
   ctx.restore();
-  lamp(ctx, 940, 400, { a: 0.72, tone: '#1c4256', near: 300, far: 1150, over: H });
+  lamp(ctx, 940, 400, { a: 0.9, tone: '#1a3a50', near: 290, far: 1100, over: H });
 }
 /** 1.41 ⇒ 1.42: the ring galaxy turns, comes to us, and through its ring we see the whirl in the glass */
 export const intoTheRing = way(0.55, 1.4, (ctx, u, { t, s, next }) => {
@@ -305,7 +307,7 @@ export const sinkTimes = (s) => ({
 });
 const DIGITS = '1486203975518240639471052863917405826391748205';
 
-const dimmed = (ctx, a) => lamp(ctx, 900, 440, { a: 0.72 * a, tone: '#1c4054', near: 340, far: 1200 });
+const dimmed = (ctx, a) => lamp(ctx, 900, 440, { a: 0.88 * a, tone: '#1a384c', near: 330, far: 1120 });
 export function theSink(ctx, t, when, { lift = 1, glassOnly = false, shade = 1 } = {}) {
   const { x, y, r } = SINK;
   const slow = lin(when.start, when.end, t);
@@ -349,6 +351,7 @@ export function theSink(ctx, t, when, { lift = 1, glassOnly = false, shade = 1 }
   form(ctx, limb([[1600, -80], [1470, 70], [1310, 160]], [46, 42, 34], 40), '#9aaaa4', sh(1390, 20, 1460, 100, '#ffffff', 0.95), sh(1560, 200, 1480, 90, '#3c5a58', 0.85));
   form(ctx, circlePts(1306, 164, 40, 50), '#7c918d', sh(1276, 130, 1310, 168, '#ffffff', 0.8)); form(ctx, circlePts(1304, 166, 22, 40), '#25403f');
   ctx.restore();
+  dimmed(ctx, shade); // before the words, they stay bright
   // DAY 1 to DAY 4, on the worktop to the left
   const day = [when.ten + 0.35, when.went - 0.45, when.went + 0.15, when.days - 0.1];
   const n = day.filter((at) => t >= at).length;
@@ -356,8 +359,9 @@ export function theSink(ctx, t, when, { lift = 1, glassOnly = false, shade = 1 }
   if (n && gone > 0) {
     const push = xo(lin(0, 0.3, t - day[n - 1]));
     ctx.save(); ctx.globalAlpha *= gone * (n === 1 ? s2(lin(0, 0.2, t - day[0])) : 1);
-    type(ctx, 'DAY', 92, 330, { size: 120, color: '#2a1626' });
-    inside(ctx, box(80, 336, 330, 250), (c) => { type(c, String(n), 92, 560 + 220 * (1 - push), { size: 280, color: '#2a1626' }); if (n > 1 && push < 1) type(c, String(n - 1), 92, 560 - 240 * push, { size: 280, color: '#2a1626' }); });
+    const colour = '#ffe6ba';
+    type(ctx, 'DAY', 92, 330, { size: 120, color: colour });
+    inside(ctx, box(80, 336, 330, 250), (c) => { type(c, String(n), 92, 560 + 220 * (1 - push), { size: 280, color: colour }); if (n > 1 && push < 1) type(c, String(n - 1), 92, 560 - 240 * push, { size: 280, color: colour }); });
     ctx.restore();
   }
   // its speed gets more and more digits, until they leave the picture on both sides
@@ -375,7 +379,6 @@ export function theSink(ctx, t, when, { lift = 1, glassOnly = false, shade = 1 }
   }
   // your glass: it dips into the whirl and comes up to us
   const dip = s2(lin(when.fine - 0.62, when.fine - 0.02, t));
-  dimmed(ctx, shade);
   if (dip > 0) glassFromAbove(ctx, t, when, dip);
 }
 const lifted = (t, when) => { const up = q4(lin(when.fine - 0.02, when.is + 0.12, t)); return { r: grow(104, 268, up), up }; };
@@ -409,7 +412,7 @@ export const overTheRim = way(0.55, 1.3, (ctx, u, { t, s, next, before }) => {
   const v = q4(u);
   const when = tapTimes(s);
   const g = GLASS;
-  const k = 1.62 * 1.03;
+  const k = 1.62 * PUSH;
   const { x, y, r } = SINK;
   const level = 0.8; // the water in the full glass becomes the water in the sink
   const rim = { x: 960, y: 470 + (mix(g.foot, g.top, level) - 590) * k, r: ((mix(g.low, g.wide, level) - 9) * k * (r + 58)) / r };

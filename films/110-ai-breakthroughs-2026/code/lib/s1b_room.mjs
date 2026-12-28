@@ -232,7 +232,7 @@ export function thePainters(ctx, t, when, { view = null, outside = null, shadows
     form(ctx, (c) => c.ellipse(bx, by - 0.34 * k, 0.17 * k, 0.045 * k, 0, 0, 6.29), '#e8dfea'); form(ctx, (c) => c.ellipse(bx, by - 0.335 * k, 0.15 * k, 0.036 * k, 0, 0, 6.29), APRICOT.base, sh(bx + 0.16 * k, 0, bx - 0.05 * k, 0, '#ffe9c4', 0.8));
     for (const [dx, long] of [[-0.09, 0.14], [0.02, 0.22], [0.08, 0.1]]) form(ctx, limb([[bx + dx * k, by - 0.31 * k], [bx + dx * k, by - (0.31 - long) * k]], [0.018 * k, 0.012 * k], 8), APRICOT.wet);
   }
-  lamp(ctx, 1400, 460, { a: shade * mix(0.62, 0.92, dusk), tone: '#3f2f6c', near: mix(240, 120, dusk), far: mix(1450, 1150, dusk) });
+  lamp(ctx, 1400, 460, { a: shade * mix(0.8, 0.94, dusk), tone: '#3f2f6c', near: mix(240, 120, dusk), far: mix(1450, 1150, dusk) });
 }
 /** 1.46 ⇒ 1.47: the jet of water becomes wet paint, and stripe by stripe it paints the other room over the picture */
 export const jetToPaint = way(0.5, 1.15, (ctx, u, { t, s, next }) => {
@@ -338,7 +338,7 @@ export function paintAgain(ctx, t, when) {
   form(ctx, (c) => c.ellipse(nx, ny - 0.26 * nk, 0.13 * nk, 0.034 * nk, 0, 0, 6.29), '#3d3f68');
   for (const [a, long, tone] of [[-0.06, 0.24, '#b98a5c'], [0.03, 0.32, '#8d6a5c'], [0.09, 0.2, '#c79a6c']]) { form(ctx, limb([[nx + a * 0.5 * nk, ny - 0.25 * nk], [nx + a * 1.4 * nk, ny - (0.25 + long) * nk]], [0.016 * nk, 0.02 * nk], 8), tone, sh(nx + a * nk + 20, 0, nx + a * nk - 6, 0, '#fff0d2', 0.7)); }
   motes(ctx, t, { seed: 60, count: 26, from: [100, 60, 1500, 700], fly: [30, 20], life: 7, colour: '#fff6dc', a: 0.8 });
-  lamp(ctx, 1080, 430, { a: 0.8, tone: '#43356e', near: 280, far: 1200 });
+  lamp(ctx, 1080, 430, { a: 0.96, tone: '#3b2e66', near: 230, far: 1100 });
 }
 /** 1.60 ⇒ 1.61: the wet stripe widens, and its paint turns out to be grain */
 export const stripeToGrain = way(0.35, 1.15, (ctx, u, { t, s, next }) => {
