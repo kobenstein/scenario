@@ -27,7 +27,7 @@ Konto B hat die Schritte am 27.12. zwischen 12:18 und 12:36 Uhr über Chrome am 
 | Untertitel | `films/111-2027/code/audio/subtitles.srt` | `5601e45a6b02b4fa` |
 
 ## Offen am Release-Tag (Mo 28.12.)
-1. **Kurz nach 17:00 der Kurs-Kommentar** als @thegoodtakeoff, oben angepinnt: „Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course“. Der Film sagt zweimal „The waitlist is in the pinned comment“, darum darf er hier auf keinen Fall fehlen. Den setzt die tägliche Aufgabe von Konto A um 17:02 Uhr, Konto B sieht um 17:20 Uhr nach.
+1. **Kurz nach 17:00 der Kurs-Kommentar** als @thegoodtakeoff, oben angepinnt: „Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course“. Der Film sagt zweimal „The waitlist is in the pinned comment“, darum darf er hier auf keinen Fall fehlen. Den setzt und pinnt **Konto B selbst** um 17:03 Uhr über Chrome am MacBook (Lino 27.12.: „du pinnst alle kommentare“). Vorher nachsehen, ob die tägliche Aufgabe von Konto A (17:02 Uhr) schneller war, und nie einen zweiten schreiben.
 2. **17:20 Uhr:** öffentlich, Beschreibung, Untertitel, Werbung an, Thumbnail-Test läuft.
 3. In der Filmtabelle den Status auf „online“ stellen, `films/belegung/111.json` löschen, Archivzeile melden. Nach 24 Stunden die Klickrate lesen.
 

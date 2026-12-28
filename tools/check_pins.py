@@ -13,6 +13,11 @@ relevance order is treated as pinned; that matched every pinned film on 16.12.
 Usage:
   python3 tools/check_pins.py          # report, exit 1 if a public long film is missing the pin
   python3 tools/check_pins.py --json   # same, machine-readable list of missing videos
+  python3 tools/check_pins.py --chrome [VIDEO_ID ...]
+      # checks nothing itself: prints a script for Chrome, for accounts without YT_API_KEY
+      # (Konto B). Open https://www.youtube.com/robots.txt in an own tab and run it there. It
+      # reads the comments as a viewer sees them, plays no sound and really sees the pin.
+      # Without VIDEO_ID it covers every public long film.
 
 Video list: OAuth (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN) via youtube.googleapis.com.
 Comments: the upload token has no comment scope (403), so comments are read publicly from
@@ -33,6 +38,41 @@ UPLOADS = "UU" + CHANNEL[2:]
 COURSE_LINK = "aistronauts.at/film-course"
 COMMENT_TEXT = "Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course"
 MIN_SECONDS = 181  # long films only (Shorts and teasers are shorter)
+
+CHROME_JS = """window.pins = 'still running';
+(async () => {
+  const ids = __IDS__;
+  const html = await (await fetch('/watch?v=' + ids[0], {credentials: 'omit'})).text();
+  const clientVersion = html.match(/"INNERTUBE_CLIENT_VERSION":"([^"]+)"/)[1];
+  const next = async body => (await fetch('/youtubei/v1/next?prettyPrint=false', {
+    method: 'POST', credentials: 'omit', headers: {'content-type': 'application/json'},
+    body: JSON.stringify({context: {client: {clientName: 'WEB', clientVersion, hl: 'en'}}, ...body}),
+  })).json();
+  const state = async id => {
+    const page = await next({videoId: id});
+    const rows = page.contents?.twoColumnWatchNextResults?.results?.results?.contents ?? [];
+    const box = rows.map(r => r.itemSectionRenderer).find(s => s?.sectionIdentifier === 'comment-item-section');
+    const token = box?.contents?.[0]?.continuationItemRenderer?.continuationEndpoint?.continuationCommand?.token;
+    if (!token) return 'no_comments';
+    const list = await next({continuation: token});
+    const own = (list.frameworkUpdates?.entityBatchUpdate?.mutations ?? [])
+      .map(m => m.payload?.commentEntityPayload)
+      .filter(c => c?.author?.channelId === '__CHANNEL__' && c.properties.content.content.includes('__LINK__'));
+    const pinned = JSON.stringify(list).match(/"pinnedText":"[^"]*","commentId":"([^"]+)"/)?.[1];
+    if (!own.length) return 'missing';
+    if (own.length > 1) return 'double';
+    return own[0].properties.commentId === pinned ? 'ok' : 'not_pinned';
+  };
+  const bad = {}, queue = [...ids];
+  await Promise.all([1, 2, 3, 4, 5].map(async () => {
+    while (queue.length) {
+      const id = queue.shift(), s = await state(id).catch(e => 'error: ' + e.message);
+      if (s !== 'ok') bad[id] = s;
+    }
+  }));
+  window.pins = JSON.stringify({checked: ids.length, bad});
+})().catch(e => { window.pins = 'error: ' + e.message; });
+'started'"""
 
 
 def token():
@@ -92,7 +132,17 @@ def pin_state(video_id):
     return state
 
 
+def chrome_script(ids):
+    js = CHROME_JS.replace("__IDS__", json.dumps(ids))
+    return js.replace("__CHANNEL__", CHANNEL).replace("__LINK__", COURSE_LINK)
+
+
 def main():
+    if "--chrome" in sys.argv:
+        ids = [a for a in sys.argv[1:] if a != "--chrome"] or [v["id"] for v in public_long_films(token())]
+        print(chrome_script(ids))
+        print(f"\n// Read the result after about 20 s ({len(ids)} films): window.pins", file=sys.stderr)
+        return
     films = public_long_films(token())
     bad = []
     for v in sorted(films, key=lambda v: -int(v["statistics"].get("viewCount", 0))):

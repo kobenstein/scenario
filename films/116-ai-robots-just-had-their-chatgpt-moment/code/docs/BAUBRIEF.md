@@ -1,6 +1,6 @@
 # Film 116 · Brief für jeden Bau-Agenten
 
-Aufruf jedes Agenten mit den Parametern `model: "opus"` und `effort: "max"`. Deine Station steht im Aufruf und unten unter „Die Stationen“.
+Aufruf jedes Agenten mit den Parametern `model: "opus"` und `effort: "high"` (seit 27.12., REGELN §10 „Ausnahme Film #116“; bis dahin max). Deine Station steht im Aufruf und unten unter „Die Stationen“.
 
 ## Zuerst laden und lesen
 1. Skills, volle Texte: `anthropic-skills:scenario-motion` (Kanalstil, gilt bei Widerspruch), `anthropic-skills:motion-director-gates`, `anthropic-skills:fluid-motion-design`, `anthropic-skills:world-class-motion-design`, für Zahlen-Grafiken `dataviz`.

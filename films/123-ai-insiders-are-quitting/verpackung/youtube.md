@@ -1,7 +1,7 @@
 # #123 · AI Insiders Are Quitting to Warn You
 
 - Video: https://youtu.be/D3zu9Y29Qcw
-- Veröffentlicht: 2026-12-26 (private)
+- Veröffentlicht: Sa 26.12.2026, 17:00 Wien
 - Länge: 19m38s
 
 ## Titel
@@ -89,3 +89,12 @@ Disclosure: This film was researched and written with the help of Claude, an AI 
 ## Tags
 
 ai insiders, ai insiders quitting, ai researchers, ai risk, ai safety, ai warning, daniel kokotajlo, jacob coxon, neel nanda, paul christiano, rogue ai, superintelligence, the good takeoff
+
+## 24 Stunden nach dem Start, 27.12.2026 (17:41 Wien, öffentliche Zahlen per API)
+- **4.583 Aufrufe**, 53 Likes, 5 fremde Kommentare. Studio nannte am 26.12. als üblichen Bereich nach einem Tag 2.800 bis 4.300, der Film liegt also etwas darüber. #113 stand am selben Punkt bei 9.648
+- Klickrate, Impressionen und Testanteile fehlen noch: MacBook und iMac waren aus, und die Analytics-API liefert Impressionen nicht (geprüft 27.12.). Sie werden am 28.12. zusammen mit #118 im Studio abgelesen
+- Kommentare: Der mit den meisten Likes (6) nennt den Film Panikmache und hält dagegen, dass langsamere KI auch medizinische Durchbrüche verzögert. Vier Antwortvorschläge liegen in der Freigabe-Tabelle (Zeilen 49 bis 52), einer bleibt ohne Antwort, weil er im selben Moment kam wie drei Werbe-Kommentare von Bots
+
+### Einordnung
+- §15.3, 24 Stunden: nichts zu tun. Getauscht wird nur unter 2.000 Aufrufen und unter 6 % Klickrate zugleich
+- §8.10: Der Thumbnail-Test läuft bis etwa 9.1.2027. Bis dahin Titel und Thumbnail nicht anfassen

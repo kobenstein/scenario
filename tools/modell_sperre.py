@@ -23,8 +23,9 @@ Anfang jedes Film-Threads. Übliche Formeln findet das Skript nicht eindeutig wi
 Skript stehen nirgends am Stück. Reicht das Protokoll bis zur Umstellung zurück, erkennt das Skript sie als Nähte, siehe naehte(). Das Siegel im Nachweis fängt Versehen ab, es ist
 keine Verschlüsselung.
 
+Teile von einer Denkstufe unter auch_denkstufen bleiben überall gültig, auch im Bausatz (seit 28.12.2026: gefordert ist high, max zählt weiter).
 Darf ein einzelner Film auch mit einer anderen Denkstufe entstehen, steht das mit Freigabe in regeln/modell.json unter film_ausnahmen. Es gilt nur für dessen eigene Dateien, nie für
-den Bausatz, und sein Nachweis macht nichts für andere Filme frei. Wird der Eintrag gelöscht, gilt für den Film wieder nur die geforderte Denkstufe.
+den Bausatz, und sein Nachweis macht nichts für andere Filme frei. Wird der Eintrag gelöscht, gilt für den Film wieder nur, was für alle gilt.
 
 Ausnahme nur, wenn Jakob für genau diesen Film schreibt, dass Vorhandenes bleiben darf: --ausnahme <id seiner Nachricht>. Sie steht danach sichtbar im Nachweis."""
 import argparse, base64, hashlib, itertools, json, os, re, subprocess, sys, time, zlib
@@ -37,6 +38,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 CFG = json.loads((ROOT / 'regeln/modell.json').read_text(encoding='utf-8'))
 SOLL, STUFE = CFG['modell'], CFG['denkstufe']
+STUFEN = [STUFE, *CFG.get('auch_denkstufen', [])]                                                          # die geforderte zuerst, dahinter die, deren Teile gültig bleiben
 NACHWEIS = 'modell-nachweis.json'
 CODE = {'.mjs', '.js', '.cjs', '.ts', '.jsx', '.tsx', '.html', '.css', '.glsl', '.frag', '.vert', '.wgsl', '.cc', '.cpp', '.c', '.h', '.hpp', '.rs', '.py'}
 NICHT_BILD = {'node_modules', 'vendor', '.git', 'audio', 'tools', 'data', 'docs', 'test', 'tests'}      # fremde Bibliotheken, Ton, Messwerkzeuge, reine Daten
@@ -59,8 +61,8 @@ def passt(modell):
 
 
 def stufen_fuer(film):
-    """Denkstufen, die für diesen Film zählen: immer die geforderte, dazu was film_ausnahmen in regeln/modell.json für seine Nummer erlaubt."""
-    return [STUFE, *CFG.get('film_ausnahmen', {}).get(film.name.split('-')[0], {}).get('auch_denkstufen', [])]
+    """Denkstufen, die für diesen Film zählen: immer die geforderte und auch_denkstufen, dazu was film_ausnahmen in regeln/modell.json für seine Nummer erlaubt."""
+    return list(dict.fromkeys([*STUFEN, *CFG.get('film_ausnahmen', {}).get(film.name.split('-')[0], {}).get('auch_denkstufen', [])]))
 
 
 def sekunden(iso): return datetime.fromisoformat(iso[:19] + '+00:00').timestamp()
@@ -185,7 +187,7 @@ def auftrag(name):
 
 
 class Sitzung:
-    def __init__(self, ketten, stufen=(STUFE,)):
+    def __init__(self, ketten, stufen=STUFEN):
         self.erlaubt = stufen; self.ketten, self.agenten, self.umstellung, self.beginn = ketten, defaultdict(Agent), None, {}
         self.stufen = []                                                           # (Zeit, Denkstufe der Hauptsitzung, True = umgestellt / False = mit get_session gemessen)
         self.ereignisse = sorted((e for k in ketten for e in k), key=lambda e: e.zeit); modell, messungen = None, set()
@@ -302,11 +304,11 @@ def anderer_thread(p, eigene):
 def siegel(d): return hashlib.sha256((json.dumps({k: v for k, v in d.items() if k != 'siegel'}, sort_keys=True, ensure_ascii=False) + 'the-good-takeoff').encode()).hexdigest()[:24]
 
 
-def lade_nachweis(film, stufen=(STUFE,)):
+def lade_nachweis(film, stufen=STUFEN):
     try: d = json.loads((film / NACHWEIS).read_text(encoding='utf-8'))
     except (OSError, ValueError): return {}
     if d.get('siegel') != siegel(d): print(f'Hinweis: {rel(film / NACHWEIS)} wurde von Hand geändert und zählt nicht.'); return {}
-    return d if passt(d.get('modell')) and d.get('denkstufe') in (STUFE, ' oder '.join(stufen)) else {}
+    return d if passt(d.get('modell')) and set((d.get('denkstufe') or '?').split(' oder ')) <= set(stufen) else {}
 
 
 def schreibe_nachweis(film, d, nur_lesen):
@@ -368,7 +370,7 @@ def main():
         urteile, gruende, bausatz, erlaubt = Counter(), Counter(), Counter(alt[n] for n in liste if n in alt), max(OHNE_NACHWEIS * len(liste), 10); wann, tabu = {}, {n for n in liste if n in alt}
         for n in liste:
             schrieb, las = belege[n]; zuerst = schrieb if schrieb and not (las and las.zeit < schrieb.zeit) else None
-            urteil, grund = ich.urteil(zuerst, (STUFE,) if GEMEINSAM in p.parents else None) if zuerst else ('offen', 'nur abgeschrieben, stand vorher schon da' if schrieb else 'im Protokoll nirgends geschrieben')
+            urteil, grund = ich.urteil(zuerst, STUFEN if GEMEINSAM in p.parents else None) if zuerst else ('offen', 'nur abgeschrieben, stand vorher schon da' if schrieb else 'im Protokoll nirgends geschrieben')
             zeiten = [zuerst.zeit] if urteil == 'ok' else []
             if n not in neues: urteil, grund = 'ok', ''; zeiten.append(nw.get('bis') or UNBEKANNT)                      # spätestens beim letzten Nachweis stand es da
             elif kurz(n) in frei_gemeinsam and GEMEINSAM in p.parents: urteil, grund = 'ok', ''; zeiten.append(UNBEKANNT)
@@ -388,6 +390,7 @@ def main():
 
     # 4. Steht die Sitzung jetzt richtig?
     jetzt = [f'Denkstufe {s}' for s in dict.fromkeys([stufe_jetzt, *(s for _, s, _ in ich.stufen[-1:])]) if s not in (None, *stufen)]
+    if stufe_jetzt in stufen and stufe_jetzt != STUFE: print(f'Hinweis: Diese Sitzung steht auf {stufe_jetzt}. Das zählt, gearbeitet wird aber auf {STUFE}: mcp__hearthbot__set_effort_level {{"effort": "{STUFE}"}}.')
     letzte = next((e for e in reversed(ich.ereignisse) if e.modell and not e.teil), None)
     if letzte and not passt(letzte.modell): jetzt.append(f'Modell {letzte.modell}')
 
