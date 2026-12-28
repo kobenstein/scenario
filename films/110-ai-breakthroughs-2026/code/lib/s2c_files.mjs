@@ -44,7 +44,7 @@ function liftedOut(ctx, t, s) {
     ctx.restore();
   };
   one(560, 1150, 1130, -0.012, { text: 'NORMAL', side: -0.24 });
-  one(1500, 1190, 1160, 0.016, { text: 'UNKNOWN', side: 0.22 });
+  one(1500, 1190, 1160, 0.016, { text: 'UNKNOWN', side: 0.13 });
   const [tx, ty, tw] = tabOf(t, s);
   halo(ctx, tx, ty + 60, 760, GOLD.base, 0.36 * lin(20, 220, up));
   const lit = lin(s.w('you') - 0.06, s.w('you') + 0.12, t); // the word shines from behind, so it stays dark on its yellow

@@ -205,7 +205,7 @@ function inTheMorning(ctx, t, s) {
 /** Where the open file lies on the screen in 2.77 */
 export const lapOnScreen = (t, s) => { const z = 1.05 - 0.05 * lin(s.a - 0.5, s.b + 0.5, t); return LAPFILE.map(([px, py]) => [960 + (HER.x + (px * HER.h) / 1000 - 960) * z, 620 + (HER.y + (py * HER.h) / 1000 - 620) * z]); };
 /** 2.76 → 2.77: we go on backwards until the file is only a small thing on her knees */
-export const fileToLap = way(0.5, 1.12, (ctx, u, { before, after, t, next }) => {
+export const fileToLap = way(0.55, 1.0, (ctx, u, { before, after, t, next }) => {
   after(ctx);
   const e = q4(lin(0, 0.94, u));
   const picture = sheet(0, before);

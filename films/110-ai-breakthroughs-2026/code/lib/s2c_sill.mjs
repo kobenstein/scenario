@@ -68,8 +68,16 @@ function herSill(ctx, t, s) {
   ctx.translate(1060 - 14 * drift, 500);
   ctx.scale(1.02 + 0.045 * drift, 1.02 + 0.045 * drift);
   ctx.translate(-1060, -500);
-  ctx.drawImage(outside(), GLASS[0] - 6 + 10 * drift, GLASS[1] - 2, GLASS[2] + 12, GLASS[3] + 4);
-  ctx.drawImage(outside(), 0, 0, GLASS[2], 10, GLASS[0] - 6, GLASS[1] - 130, GLASS[2] + 12, 132);
+  const [vx, vy, vw, vh] = [GLASS[0] - 18 + 10 * drift, GLASS[1] - 2, GLASS[2] + 36, GLASS[3] + 4];
+  ctx.drawImage(outside(), vx, vy, vw, vh);
+  ctx.save(); // above it the same sky once more, mirrored
+  ctx.beginPath();
+  ctx.rect(vx, vy - 132, vw, 133);
+  ctx.clip();
+  ctx.translate(0, 2 * vy);
+  ctx.scale(1, -1);
+  ctx.drawImage(outside(), vx, vy, vw, vh);
+  ctx.restore();
   halo(ctx, 1300, 300, 620, '#fff0dc', 0.42);
   ctx.drawImage(wall66(), -40, -40);
   ctx.drawImage(sill(), -40, -40);

@@ -7,8 +7,8 @@ import { call, inHand, TAKE } from './phone.mjs';
 import { meadowBehind, meadowOf } from './s2c_meadow.mjs';
 import { graded, sheet, spreading, through, way } from './s2c_parts.mjs';
 
-const SIZE = 1230; // the length of the hand: the phone is .8 of it
-const AT = [1010, 530];
+const SIZE = 1180; // the length of the hand: the phone is .8 of it
+const AT = [1010, 486];
 /** The balloon out there: foot of the basket on the screen */
 const balloonAt = (t, up = 0) => [452 + 10 * Math.sin(t * 0.9), 628 - 12 * Math.sin(t * 1.25) - 60 * up];
 const FACE = [30, -212, 172]; // the round picture of the caller on the screen: x, y, width

@@ -131,10 +131,13 @@ export const windowToWindow = way(0.55, 1.15, (ctx, u, { before, after }) => {
   const up = q4(lin(0.16, 0.8, u));
   const shut = h * (1 - up);
   if (shut < 2) return;
+  ctx.save();
+  ctx.globalAlpha *= lin(0, 0.1, u); // at first it is still the window she sits at
   inside(ctx, box(x, y, w, shut), (c) => { // the lower edge of the old pane is on its way up
     c.translate(x - a[0] * (w / a[2]), y - a[1] * (h / a[3]) - h * up * 0.5);
     c.scale(w / a[2], h / a[3]);
     c.drawImage(old, 0, 0);
   });
   form(ctx, box(x, y + shut - 26, w, 30), '#d9c6b8', sh(x + w / 2, y + shut + 8, x + w / 2, y + shut - 30, '#fff3d6', 0.8));
+  ctx.restore();
 });

@@ -194,8 +194,10 @@ function falling(ctx, t, s) {
   ctx.translate(-w / 2, -w * 0.28);
   const h = (w * 9) / 16;
   form(ctx, (q) => q.roundRect(18, 26, w, h, 14), rgba('#0c1020', 0.5));
-  form(ctx, [[60, 6], [82, -64], [284, -64], [306, 6]], '#dedad4', sh(60, -70, 240, 10, '#ffffff', 0.8));
-  type(ctx, 'UNKNOWN', 183, -20, { size: 33, font: 'sans', weight: 700, align: 'center', color: '#2b2d3c' });
+  ctx.drawImage(art('2c stack tab', 260, 80, (c) => {
+    form(c, [[6, 74], [28, 4], [230, 4], [252, 74]], '#dedad4', sh(6, -2, 186, 78, '#ffffff', 0.8));
+    type(c, 'UNKNOWN', 129, 48, { size: 33, font: 'sans', weight: 700, align: 'center', color: '#2b2d3c' });
+  }, 1.5), 54, -68, 260, 80);
   form(ctx, (q) => q.roundRect(0, 0, w, h, 14), '#8a8b95', sh(-60, -60, w * 0.6, h * 0.8, '#e6e2da', 0.8), sh(w, h + 60, w * 0.5, h * 0.4, '#4a4d5e', 0.7));
   ctx.restore();
 }

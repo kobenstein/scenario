@@ -267,7 +267,7 @@ const branch = (ctx, t, a) => ctx.drawImage(twig(), mix(-900, -110, q4(a)) + 5 *
 export const sunOnScreen = (t, s) => { const [cx, cy, z] = eyeAt(t, s); return [960 + (SUN[0] - cx) * z, 540 + (ROOF - cy) * z + 26, 184]; };
 const wheel = (t, s) => { const [cx, cy, z] = eyeAt(t, s); return [960 + (wayOf(t, s).x + 40 - cx) * z, 540 + (150 - cy) * z, 520]; };
 /** 2.77 → 2.78: the edge of the file on her knees becomes the track under her wheels, and the garden opens out of it */
-export const fileToTrack = carried(0.5, 1.15, {
+export const fileToTrack = carried(0.4, 1.05, {
   from: (t, s) => { const [a, b] = lapOnScreen(t, s); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 20, 190]; }, to: wheel,
   ring: (x, y, w, e) => rrPts(x - w / 2, y - w * mix(0.16, 0.02, e), w, w * mix(0.32, 0.05, e), 6, 60), glare: '#f6ead2', fly: 0.55, open: [0.34, 1],
 });
