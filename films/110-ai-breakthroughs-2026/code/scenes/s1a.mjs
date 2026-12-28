@@ -165,7 +165,7 @@ export default (T) => [
   {
     id: '1.29', // to 1.31
     draw: (ctx, t) => onPaper(ctx, t, onSheet(T)),
-    out: () => way(0.3, 1.1, gridToHall),
+    out: () => way(0.3, 1.1, (ctx, u, how) => gridToHall(ctx, u, how, peppered(T)), 0.06),
   },
   {
     id: '1.32', // to 1.34

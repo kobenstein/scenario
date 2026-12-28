@@ -1,14 +1,14 @@
 // Rows 1.29 to 1.31: a sheet of paper as wide as a square, and you with a pencil as long as a tree. First from the side, then the camera climbs until the sheet lies flat below us.
 // World of the sheet: one unit = one inch, X right, Z towards us, Y up. The dots are counted for real: PAIRS says how many of them lie exactly one unit apart.
 import {
-  art, blob, circlePts, clamp, form, H, halo, limb, lin, mix, personS, prng, q4, rgba, s2, sh, soft, spline, type, W, widthOf,
+  art, blob, circlePts, clamp, form, H, halo, limb, lin, mix, personS, prng, q4, rgba, s2, sh, soft, spline, trace, type, W, widthOf,
 } from '../../../../bausatz/index.mjs';
 import { arm, box, dust, eye } from './s1a_parts.mjs';
 import { GOLD, WHO } from './look.mjs';
 import { walker } from './parking.mjs';
 
 const YOU = WHO.you.look;
-const SHADE = '#6f619f'; // every shadow on the paper
+const SHADE = '#30275f'; // every shadow on the paper, dark enough for the shaded part of it too
 /** The sun stands low on the left, a little behind: a thing `Y` high throws its shadow this far */
 const SUN = [1.25, 0.34];
 
@@ -127,16 +127,46 @@ function rulerAt(t, when) {
 // ── the paper ──
 /** Behind the far edge of the sheet: a desk in the morning, far too large to see it sharp */
 const desk = () => soft('1a desk', W + 160, 560, (c) => {
-  form(c, box(0, 0, W + 160, 560), '#e9c3a8', sh(0, 40, 900, 200, '#fff2d2', 0.9), sh(W + 160, 0, 1000, 300, '#a58fc0', 0.7));
-  form(c, box(0, 250, W + 160, 310), '#b9836f', sh(0, 260, 1000, 420, '#ffdcae', 0.8), sh(W + 160, 300, 1100, 460, '#6c4f82', 0.7));
+  form(c, box(0, 0, W + 160, 560), '#8d6a86', sh(0, 40, 800, 200, '#ffcf9c', 0.85), sh(W + 160, 0, 1000, 300, '#463a72', 0.8));
+  form(c, box(0, 250, W + 160, 310), '#84545f', sh(0, 260, 900, 420, '#f2b080', 0.75), sh(W + 160, 300, 1100, 460, '#3b2a5c', 0.8));
   form(c, (q) => { q.roundRect(1330, -120, 330, 420, 50); q.ellipse(1690, 90, 110, 120, 0, 0, 6.29); }, '#4f7f8d', sh(1310, 0, 1500, 60, '#d5f3e2', 0.7), sh(1800, 300, 1600, 200, '#2b3f66', 0.7));
   form(c, (q) => blob(q, [[330, 296, 1], [350, 60], [430, -30], [560, 40], [600, 296, 1]]), '#7fa06b', sh(320, 0, 460, 60, '#eaf3b4', 0.7), sh(620, 300, 500, 200, '#38586a', 0.7));
   form(c, limb([[1660, 300], [1980, 330], [2100, 420]], [6, 40, 70], 20), 'rgba(86,64,118,0.5)');
   form(c, limb([[590, 300], [860, 320], [1080, 350]], [40, 34, 4], 20), 'rgba(120,84,118,0.45)');
 }, 16, 3);
-const sheetLight = () => art('1a sheet', W, H, (c) => form(c, box(0, 0, W, H), '#d8cace', sh(-160, 60, 1150, 640, '#fff4e2', 0.95), sh(W + 160, H + 60, 760, 380, '#8a7cb4', 0.85)), 1);
-function paper(ctx, see, { u = 1 } = {}) {
-  ctx.drawImage(sheetLight(), 0, 0);
+const DIM = '#7f79a0'; // white paper where the sun does not reach it
+const inShade = () => art('1a sheet in the shade', W, H, (c) => form(c, box(0, 0, W, H), DIM, sh(-260, -100, 900, 560, '#b0a9c9', 0.85), sh(W + 160, H + 100, 700, 340, '#4b4574', 0.85)), 1);
+const inSun = () => art('1a sheet in the sun', W, H, (c) => form(c, box(0, 0, W, H), '#ffdfb0', sh(-200, -60, 1000, 560, '#fff4da', 0.9), sh(W + 200, H + 100, 900, 480, '#eeab8c', 0.75)), 1);
+/** The sun comes through two windows of six panes: [X, Z] of their upper left corner. It wanders over the sheet while we count */
+const WINDOWS = [[-5.5, -2.65], [2.2, -3.1]];
+const PANE = { long: 1.95, wide: 1.72, bar: 0.17 };
+const LEAVES = (() => { const random = prng(1129); return WINDOWS.flatMap(([X, Z], n) => Array.from({ length: 13 }, (_, i) => ({ X: X + 0.4 + 5.6 * random(), Z: Z + 0.2 + 4.4 * random(), turn: 0.5 + 1.5 * random(), size: mix(0.3, 0.56, random()), phase: i * 1.3 + n }))); })();
+export function ground(ctx, see, t, sun = 1) {
+  ctx.drawImage(inShade(), 0, 0);
+  if (sun <= 0.01) return;
+  const away = 0.075 * (t - 190);
+  const flat = ([X, Z]) => see([X, 0, Z]).slice(0, 2);
+  ctx.save();
+  ctx.beginPath();
+  for (const [X, Z] of WINDOWS) for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) {
+    const corner = (u, v) => flat([X + away + u - 0.24 * v, Z + 0.25 * u + v]);
+    const [u, v] = [i * (PANE.long + PANE.bar), j * (PANE.wide + PANE.bar)];
+    trace(ctx, [corner(u, v), corner(u + PANE.long, v), corner(u + PANE.long, v + PANE.wide), corner(u, v + PANE.wide)]);
+  }
+  ctx.clip();
+  ctx.globalAlpha *= sun;
+  ctx.drawImage(inSun(), 0, 0);
+  // the tree in front of the windows moves in the wind
+  for (const { X, Z, turn, size, phase } of LEAVES) {
+    const angle = turn + 0.34 * Math.sin(t * 1.7 + phase) + 0.12 * Math.sin(t * 4.1 + phase * 2);
+    const [cx, cz] = [X + away + 0.2 * Math.sin(t * 1.15 + phase * 0.5), Z + 0.1 * Math.sin(t * 1.5 + phase)];
+    const leaf = [[-1, 0, 1], [-0.35, -0.42], [0.35, -0.36], [1, 0, 1], [0.3, 0.36], [-0.4, 0.38]].map(([a, b, sharp]) => { const [p, q] = flat([cx + size * (a * Math.cos(angle) - b * Math.sin(angle)), cz + size * (a * Math.sin(angle) + b * Math.cos(angle))]); return sharp ? [p, q, 1] : [p, q]; });
+    form(ctx, (c) => blob(c, leaf), rgba(DIM, 0.8));
+  }
+  ctx.restore();
+}
+function paper(ctx, see, { u = 1, t = 0 } = {}) {
+  ground(ctx, see, t);
   if (u < 0.7) {
     const edge = see([0, 0, -8.6])[1];
     if (edge > -40) {
@@ -146,7 +176,7 @@ function paper(ctx, see, { u = 1 } = {}) {
       ctx.clip();
       ctx.drawImage(desk(), -80, edge - 452, W + 160, 560);
       ctx.restore();
-      form(ctx, box(-10, edge - 5, W + 20, 9), '#fffdf4', sh(W, 0, 700, 0, '#a394c8', 0.6));
+      form(ctx, box(-10, edge - 5, W + 20, 9), '#efe4f0', sh(W, 0, 700, 0, '#8d7fbb', 0.7));
     }
   }
 }
@@ -167,7 +197,7 @@ function number(ctx, see, n) {
   const flat = flatTo(see);
   const strokes = [TWO.slice(0, n), ...(n > T1 ? [FIVE.slice(0, Math.min(8, n - T1)), FIVE.slice(8, n - T1)] : [])].filter((s) => s.length > 1);
   for (const stroke of strokes) for (const [wide, a] of [[0.1, 0.35], [0.066, 0.85]]) {
-    form(ctx, limb(stroke.map(flat), stroke.map(([X, Z], i) => see([X, 0, Z])[2] * wide * (0.85 + 0.15 * Math.sin(i * 1.7))), Math.min(90, stroke.length * 4)), rgba('#4a4460', a));
+    form(ctx, limb(stroke.map(flat), stroke.map(([X, Z], i) => see([X, 0, Z])[2] * wide * (0.85 + 0.15 * Math.sin(i * 1.7))), Math.min(90, stroke.length * 4)), rgba('#2a2148', a));
   }
 }
 
@@ -200,13 +230,16 @@ function carrying(ctx, see, t, when, a = 1) {
   }
   ctx.save();
   ctx.globalAlpha *= a;
-  const [fx, fy, k] = see([x, 0, z]);
+  // you run onto the sheet from the right and are there just in time to catch it
+  const run = 5.6 * (1 - Math.sin((Math.PI / 2) * lin(when.start - 0.02, caught - 0.04, t)));
+  const mine = x + run;
+  const [fx, fy, k] = see([mine, 0, z]);
   const tall = TALL * k;
   // shadows first: yours and that of the pencil
-  shadowOnPaper(ctx, see, [[x - 0.26, 0, z], [x - 0.3, 1.5, z], [x - 0.16, 1.68, z], [x - 0.17, 2.0, z], [x, 2.14, z], [x + 0.17, 2.0, z], [x + 0.16, 1.68, z], [x + 0.3, 1.5, z], [x + 0.26, 0, z]], 0.42);
+  shadowOnPaper(ctx, see, [[mine - 0.26, 0, z], [mine - 0.3, 1.5, z], [mine - 0.16, 1.68, z], [mine - 0.17, 2.0, z], [mine, 2.14, z], [mine + 0.17, 2.0, z], [mine + 0.16, 1.68, z], [mine + 0.3, 1.5, z], [mine + 0.26, 0, z]], 0.42);
   pencilShadow(ctx, see, A, B, 0.42);
-  const bend = 0.1 * stagger * Math.sin((t - caught) * 7);
-  const walk = stagger > 0.06 ? { ph: (t - caught) * 1.3, amp: 0.8 * stagger } : { ph: 0, amp: 0 };
+  const bend = 0.1 * stagger * Math.sin((t - caught) * 7) - 0.12 * clamp(run * 0.8);
+  const walk = run > 0.02 ? { ph: -run * 0.62, amp: clamp(run * 2.5) } : stagger > 0.06 ? { ph: (t - caught) * 1.3, amp: 0.8 * stagger } : { ph: 0, amp: 0 };
   personS(ctx, fx, fy, tall, { t, look: YOU, hair: WHO.you.hair, flip: true, arms: 'none', lean: 0.16 * stagger - 0.1 * (1 - stagger), nod: falls > 0 ? 0.8 * falls : -0.25, l: 0.2, r: 1, shade: 0.5, ...walk });
   const before = B[0] < A[0];
   if (!before) pencil(ctx, see, A, B);
@@ -269,7 +302,7 @@ function running(ctx, see, t, when) {
 export function onPaper(ctx, t, when) {
   const cam = camera(t, when);
   const { see, u } = cam;
-  paper(ctx, see, { u });
+  paper(ctx, see, { u, t });
   const flat = flatTo(see);
   const n = written(t, when);
   if (n > 1 && see([0, 0, 0])[0] > -60) number(ctx, see, n);
@@ -366,11 +399,12 @@ export function onPaper(ctx, t, when) {
   if (shown > 0) {
     ctx.save();
     ctx.globalAlpha *= shown;
-    type(ctx, 'PAIRS', 1846, 118, { size: 46, font: 'sans', weight: 700, sp: 4, align: 'right', color: '#5b5080' });
+    type(ctx, 'PAIRS', 1846, 118, { size: 46, font: 'sans', weight: 700, sp: 4, align: 'right', color: '#e6dcff' });
     const [was, all] = [found(when).length, PAIRS.filter(([a, b]) => oneInch(GRID[a], GRID[b])).length];
-    type(ctx, String(loosened >= 1 ? count : Math.round(mix(was, all, lin(when.neat - 0.1, when.neat + 0.45, t)))), 1850, 262, { size: 150, align: 'right', color: '#3a2f5c' });
+    type(ctx, String(loosened >= 1 ? count : Math.round(mix(was, all, lin(when.neat - 0.1, when.neat + 0.45, t)))), 1850, 262, { size: 150, align: 'right', color: '#fff3dc' });
     ctx.restore();
-  }}
+  }
+}
 
 /** 1.28 ⇒ 1.29: we go into the bright face of the tablet until there is nothing but paper */
 export function tabletToPaper(ctx, u, { before, after }, screen) {
@@ -385,18 +419,14 @@ export function tabletToPaper(ctx, u, { before, after }, screen) {
   ctx.translate(-mix(960, cx, v), -mix(540, cy, v));
   before(ctx);
   ctx.restore();
-  // on its face the game goes out and there is only light and the grain of paper, then the sheet gets its depth
+  // on its face the game goes out and the sheet lies there in the sun, empty. You come running into it a moment later
   const [x, y] = [960 + (screen.x - mix(960, cx, v)) * zoom, 540 + (screen.y - mix(540, cy, v)) * zoom];
   ctx.save();
   ctx.beginPath();
   ctx.roundRect(x, y, screen.w * zoom, screen.h * zoom, screen.r * zoom);
   ctx.clip();
-  ctx.save();
-  ctx.globalAlpha *= s2(lin(0.04, 0.4, u));
-  ctx.drawImage(sheetLight(), 0, 0);
-  ctx.restore();
-  ctx.globalAlpha *= s2(lin(0.42, 0.74, u));
-  const push = mix(1.25, 1, s2(lin(0.3, 1, u)));
+  ctx.globalAlpha *= s2(lin(0.04, 0.38, u));
+  const push = mix(1.25, 1, s2(lin(0, 0.9, u)));
   ctx.translate(960, 540);
   ctx.scale(push, push);
   ctx.translate(-960, -540);

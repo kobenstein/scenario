@@ -1,12 +1,12 @@
 // Rows 1.32 to 1.34: the squared paper is the tiled floor of a colonnade without an end. Mathematicians of eighty years nod at it, then the line spills pepper over all the joints, and the pepper wins.
 // World of the hall: one unit = one tile = the inch of the sheet before it, X right, Z towards us, Y up. The golden strokes are true: every one of them is exactly one unit long.
 import {
-  art, blob, circlePts, clamp, dress, form, H, halo, limb, lin, memo, mix, mixHex, personF, prng, q4, rgba, s2, scaled, sh, type, W,
+  art, blob, circlePts, clamp, dress, form, H, halo, limb, lin, memo, mix, mixHex, personF, prng, q4, rgba, s2, scaled, sh, trace, type, W,
 } from '../../../../bausatz/index.mjs';
-import { ALL, arm, box, eye } from './s1a_parts.mjs';
+import { ALL, arm, box, dust, eye } from './s1a_parts.mjs';
 import { line } from './line.mjs';
 import { crowd, GOLD } from './look.mjs';
-import { FROM_ABOVE } from './s1a_paper.mjs';
+import { FROM_ABOVE, ground } from './s1a_paper.mjs';
 
 // ── the hall ──
 const VIEW = { at: [0, 0, 0], y: 812, k: 172, up: 14.6, far: 9 };
@@ -109,25 +109,30 @@ const ERA = {
   },
   '': () => {},
 };
-/** lift 0..1 = he does not know where to put his feet */
-function guest(ctx, man, i, t, when, { nod, lift, broomUp = null }) {
-  const { see } = standing;
+/** lift 0..1 = he does not know where to put his feet · bow 0..1 = he agrees with his whole body · see = another camera, up 0..1 = how far he stands up out of the picture, like a figure in a pop-up book */
+function guest(ctx, man, i, t, when, { nod, lift, bow = 0, broomUp = null, see = standing.see, up = 1 }) {
+  if (up < 0.02) return;
   const [x, y, k] = see([man.X, 0, man.Z]);
   const tall = TALL * k;
   const { look, hair } = man.who;
   const hop = lift * Math.max(0, Math.sin(t * 11 + i * 2.1));
+  const sit = 0.13 * bow;
   // his shadow lies across the floor to the right
-  form(ctx, [[-0.2, 0], [0.2, 0], [2.3, 0.52], [2.62, 0.74], [2.3, 0.84], [1.9, 0.86]].map(([dx, dz]) => see([man.X + dx, 0, man.Z + dz]).slice(0, 2)), 'rgba(84,40,78,0.5)');
-  const [sx, sy] = [x + (lift > 0 ? 3 * Math.sin(t * 13 + i) * lift : 0), y - 0.045 * tall * hop];
-  if (man.era === 'pack') scaled(ctx, sx, sy, tall / 1000, (c) => form(c, (q) => q.roundRect(-150, -812, 300, 330, 60), '#3f8a8f', sh(-170, -700, -60, -700, '#c5f2e4', 0.8), sh(170, -500, 60, -600, '#143f52', 0.8)));
-  personF(ctx, sx, sy, tall, {
-    t: t + i, look, hair, arms: man.broom ? 'none' : i % 3 === 1 ? 'pocket' : 'down', short: man.era === 'suit' || man.era === 'flares' ? 1 : 0, nod, turn: clamp(-man.X / 7, -0.4, 0.4), l: 1, r: 0.2, shade: 0.6, ph: t * 1.9 + i * 0.37, amp: lift,
+  form(ctx, [[-0.2, 0], [0.2, 0], [2.3, 0.52], [2.62, 0.74], [2.3, 0.84], [1.9, 0.86]].map(([dx, dz]) => see([man.X + dx * mix(1, up, clamp(dx)), 0, man.Z + dz * up]).slice(0, 2)), 'rgba(84,40,78,0.5)');
+  ctx.save();
+  if (up < 1) { ctx.translate(0, y); ctx.scale(1, up); ctx.translate(0, -y); }
+  const [sx, sy] = [x + (lift > 0 ? 3 * Math.sin(t * 13 + i) * lift : 0), y - 0.15 * tall * hop];
+  if (man.era === 'pack') scaled(ctx, sx, sy + 0.214 * sit * tall, tall / 1000, (c) => form(c, (q) => q.roundRect(-150, -812, 300, 330, 60), '#3f8a8f', sh(-170, -700, -60, -700, '#c5f2e4', 0.8), sh(170, -500, 60, -600, '#143f52', 0.8)));
+  const pocket = i % 3 === 1;
+  personF(ctx, sx, sy, tall, { // with pepper underfoot the hands fly up in front of the chest
+    t: t + i, look, hair, arms: man.broom ? 'none' : pocket ? 'pocket' : lift > 0 ? 'carry' : 'down', hold: lift, loadW: 170, short: man.era === 'suit' || man.era === 'flares' ? 1 : 0, nod, turn: clamp(-man.X / 7, -0.4, 0.4) + 0.5 * lift * Math.sin(t * 5 + i * 1.7), l: 1, r: 0.2, shade: 0.6, ph: t * 1.9 + i * 0.37, amp: lift, sit,
   });
   scaled(ctx, sx, sy, tall / 1000, (c) => {
-    c.translate(0, lift ? lift * (7 - 15 * Math.abs(Math.sin(2 * Math.PI * (t * 1.9 + i * 0.37)))) : -1.6 * Math.sin((t + i) * 1.85));
+    c.translate(0, 214 * sit + (lift ? lift * (7 - 15 * Math.abs(Math.sin(2 * Math.PI * (t * 1.9 + i * 0.37)))) : -1.6 * Math.sin((t + i) * 1.85)));
     ERA[man.era](c, look.coat, nod);
     if (man.broom) broomman(c, look, broomUp);
   });
+  ctx.restore();
 }
 /** Both arms and the broom. up = { fetch 0..1, sweep −1..1, stop 0..1 }, in units of the body */
 function broomman(c, look, { fetch, sweep, stop }) {
@@ -257,15 +262,34 @@ function strokes(ctx, t, when) {
 }
 
 // ── the picture ──
-/** when = { start, mathematicians, eighty, years, computer, back, looks, spilled, pepper, wins, end } */
-export function inTheHall(ctx, t, when) {
-  const push = 1 + 0.035 * s2(lin(when.start - 0.5, when.wins + 1.5, t)); // slowly on into the hall
+const pushed = (ctx, t, when) => { // slowly on into the hall
+  const push = 1 + 0.035 * s2(lin(when.start - 0.5, when.wins + 1.5, t));
   const horizon = standing.see([0, 0, -400])[1];
-  ctx.save();
   ctx.translate(960, horizon);
   ctx.scale(push, push);
   ctx.translate(-960, -horizon);
+};
+/** All of them. up(man) and see for the way in */
+function guests(ctx, t, when, { up = () => 1, see } = {}) {
+  const gone = 1 - s2(lin(when.computer - 0.1, when.computer + 0.35, t));
+  const nodding = lin(when.start + 0.2, when.start + 0.7, t) * gone;
+  const lifting = s2(lin(when.spilled + 0.12, when.spilled + 0.4, t)) * (1 - s2(lin(when.wins - 0.8, when.wins - 0.1, t)));
+  const looking = s2(lin(when.computer + 0.05, when.computer + 0.4, t)) * (1 - s2(lin(when.spilled, when.spilled + 0.3, t)));
+  const down = s2(lin(when.spilled + 0.1, when.spilled + 0.4, t));
+  const stop = q4(lin(when.wins - 0.14, when.wins + 0.1, t));
+  const broomUp = { fetch: s2(lin(when.spilled + 0.35, when.spilled + 1.0, t)), sweep: Math.sin((t - when.spilled - 0.9) * 8.5) * lin(when.spilled + 0.95, when.spilled + 1.1, t) * (1 - stop), stop };
+  GUESTS.forEach((man, i) => { // the nod runs through the rows, from the oldest in front to those of 2026
+    const beat = Math.sin((t - when.start) * 6.6 - (3 - man.Z) * 0.32);
+    const nod = 0.85 * nodding * beat - 0.15 * nodding + 0.75 * looking - 0.7 * down;
+    guest(ctx, man, i, t, when, { nod, bow: nodding * Math.max(0, -beat), lift: 0.95 * lifting, broomUp, up: up(man), see });
+  });
+}
+/** when = { start, mathematicians, eighty, years, computer, back, looks, spilled, pepper, wins, end } */
+export function inTheHall(ctx, t, when, { people = true } = {}) {
+  ctx.save();
+  pushed(ctx, t, when);
   ctx.drawImage(hall(), -60, -60, W + 120, H + 120);
+  dust(ctx, t, { seed: 32, count: 60, from: [60, 160, 1500, 640], fly: [90, 60], life: 5, sway: 30, size: [2, 6], colour: '#fff3cf', a: 0.75, on: () => 1 - s2(lin(when.wins - 0.7, when.wins - 0.1, t)) });
   strokes(ctx, t, when);
   pepper(ctx, t, when);
 
@@ -286,17 +310,7 @@ export function inTheHall(ctx, t, when) {
     ctx.restore();
   }
 
-  const nodding = lin(when.start + 0.2, when.start + 0.7, t) * gone;
-  const lifting = s2(lin(when.spilled + 0.12, when.spilled + 0.4, t)) * (1 - s2(lin(when.pepper - 0.1, when.wins - 0.1, t)));
-  const looking = s2(lin(when.computer + 0.05, when.computer + 0.4, t)) * (1 - s2(lin(when.spilled, when.spilled + 0.3, t)));
-  const down = s2(lin(when.spilled + 0.1, when.spilled + 0.4, t));
-  const stop = q4(lin(when.wins - 0.14, when.wins + 0.1, t));
-  const broomUp = { fetch: s2(lin(when.spilled + 0.35, when.spilled + 1.0, t)), sweep: Math.sin((t - when.spilled - 0.9) * 8.5) * lin(when.spilled + 0.95, when.spilled + 1.1, t) * (1 - stop), stop };
-  GUESTS.forEach((man, i) => {
-    const beat = Math.sin((t - when.start) * 6.6 - (3 - man.Z) * 0.32);
-    const nod = 0.5 * nodding * beat - 0.1 * nodding + 0.75 * looking - 0.7 * down;
-    guest(ctx, man, i, t, when, { nod, lift: 0.95 * lifting, broomUp });
-  });
+  if (people) guests(ctx, t, when);
   if (gone > 0) for (const [text, said, [X, Z], size] of years) {
     const u = q4(lin(said, said + 0.28, t));
     if (u <= 0) continue;
@@ -328,7 +342,7 @@ export function inTheHall(ctx, t, when) {
 }
 
 /** 1.31 ⇒ 1.32: the camera sinks from above until the squares run away from us, and the columns rise out of the joints */
-export function gridToHall(ctx, u, { before, after }) {
+export function gridToHall(ctx, u, { before, after, t }, when) {
   if (u <= 0) { before(ctx); return; }
   if (u >= 1) { after(ctx); return; }
   const v = s2(lin(0, 0.8, u));
@@ -337,7 +351,19 @@ export function gridToHall(ctx, u, { before, after }) {
   const horizon = see([0, 0, -300])[1];
   const stone = s2(lin(0.1, 0.6, u));
   form(ctx, ALL, '#f4cfa0', sh(960, horizon + 40, 960, -300, '#8a5570', 0.8 * stone));
-  form(ctx, [[-60, H + 60], [-60, Math.max(-60, horizon)], [W + 60, Math.max(-60, horizon)], [W + 60, H + 60]], mixHex('#efe6de', '#bd7a7c', stone), sh(-100, 100, 1300, 700, mixHex('#fffaf0', '#ffd9a8', stone), 0.8), sh(W + 100, H, 900, 500, mixHex('#b9add6', '#8a5070', stone), 0.6));
+  const floor = [[-60, H + 60], [-60, Math.max(-60, horizon)], [W + 60, Math.max(-60, horizon)], [W + 60, H + 60]];
+  if (stone < 1) { // the sheet with its two windows of sun, until it has become stone
+    ctx.save();
+    ctx.beginPath();
+    trace(ctx, floor);
+    ctx.clip();
+    ground(ctx, ([X, Y, Z]) => see([X - FROM_ABOVE.at[0], Y, Z]), t);
+    ctx.restore();
+  }
+  ctx.save();
+  ctx.globalAlpha *= stone;
+  form(ctx, floor, '#bd7a7c', sh(-100, 100, 1300, 700, '#ffd9a8', 0.8), sh(W + 100, H, 900, 500, '#8a5070', 0.6));
+  ctx.restore();
   const [near, away] = [4.4, mix(-7, -44, v)];
   const colour = rgba(mixHex(GOLD.base, '#7a4468', stone), 0.85);
   const wide = (Z) => Math.max(0.5, 0.017 * see([0, 0, Z])[2]);
@@ -356,6 +382,11 @@ export function gridToHall(ctx, u, { before, after }) {
   }
   const rise = s2(lin(0.3, 0.9, u));
   if (rise > 0) for (const Z of PLACES.toReversed()) for (const s of [1, -1]) column(ctx, see, s * SIDE, Z, rise);
-  const land = s2(lin(0.72, 1, u));
-  if (land > 0) { ctx.save(); ctx.globalAlpha *= land; after(ctx); ctx.restore(); }
+  const land = s2(lin(0.72, 0.97, u));
+  if (land > 0) { ctx.save(); ctx.globalAlpha *= land; inTheHall(ctx, t, when, { people: false }); ctx.restore(); }
+  // they stand up out of the paper as the floor tilts, the nearest last
+  ctx.save();
+  pushed(ctx, t, when);
+  guests(ctx, t, when, { see, up: (man) => q4(lin(0.3 + 0.012 * (man.Z + 17), 0.68 + 0.012 * (man.Z + 17), u)) });
+  ctx.restore();
 }
