@@ -1,6 +1,6 @@
 // What the pictures of part 2c (2.57 to 2.79, A.01 to A.10) share. The things live in one file per place, lib/s2c_*.mjs.
 // The camera that may stand anywhere, bent pictures, arms, gloom and ways come from the parts before: metres, X right, Y up, Z towards us.
-import { art, canvas, clamp, form, freeze, H, halo, lin, memo, mix, mixHex, osc, personF, q4, rgba, s2, soft, W } from '../../../../bausatz/index.mjs';
+import { art, canvas, clamp, form, freeze, H, halo, lin, memo, mix, mixHex, osc, personF, q4, rgba, s2, sh, soft, W } from '../../../../bausatz/index.mjs';
 import { arm, spreading, through, way } from './s4b_parts.mjs';
 
 export {
@@ -72,18 +72,31 @@ export function dusk(ctx, { x = 960, y = 440, r = 1150, near = '#ffffff', far = 
   ctx.restore();
 }
 
-/** Somebody who does not know: both shoulders, both open hands and the head. u 0..1 = how far they are up. Everything else as in personF */
-export function shrug(ctx, x, y, h, { u = 0, look, lean = 0, t = 0, l = 1, r = 1, ...rest }) {
+/**
+ * Somebody who reads a file and does not know: both shoulders, both open hands and the head. u 0..1 = how far they are up. nod = the head while they still read, file = the colour of the file:
+ * it stays in the hand on the right. Everything else as in personF
+ */
+export function shrug(ctx, x, y, h, { u = 0, look, lean = 0, t = 0, l = 1, r = 1, nod = 0, file = '#2c6a74', ...rest }) {
   const up = s2(u);
   const k = h / 1000;
   ctx.save();
-  personF(ctx, x, y, h, { ...rest, look, t, lean, l, r, arms: 'none', nod: mix(0, -0.35, up) });
+  personF(ctx, x, y, h, { ...rest, look, t, lean, l, r, arms: 'none', nod: mix(nod, 0.12, up) });
   ctx.translate(x, y);
   ctx.scale(k, k);
   for (const side of [-1, 1]) {
-    const palm = [side * mix(134, 268, up), mix(-444, -728, up) + 5 * osc(t, 1, side)];
-    arm(ctx, look, [side * 98, -768 - 34 * up], palm, {
-      bend: side, rim: side, lit: side < 0 ? l : r, shade: 0.7, turn: side > 0 ? mix(Math.PI / 2, -0.35, up) : mix(Math.PI / 2, Math.PI + 0.35, up), thumb: side,
+    const palm = [side * mix(92, 292, up), mix(-588, -752, up) + 5 * osc(t, 1, side)];
+    if (side < 0) { // a folder held before the chest, and then out to the side
+      const right = mix(92, 292, up);
+      ctx.save();
+      ctx.translate(mix(0, right + 34, up), mix(-628, -816, up) + 5 * osc(t, 1, 1));
+      ctx.rotate(0.35 * up);
+      ctx.scale(mix(1, 0.8, up), 1);
+      form(ctx, [[-96, -76], [96, -76], [96, 74], [-96, 74]], file, sh(-120, 0, 10, 0, look.coat[1], 0.6 * l), sh(120, 0, -10, 0, look.coat[1], 0.6 * r));
+      form(ctx, [[-30, -96], [66, -96], [72, -74], [-36, -74]], file);
+      ctx.restore();
+    }
+    arm(ctx, look, [side * 98, -768 - 52 * up], palm, {
+      bend: side * mix(-1, 1, s2(lin(0.2, 0.8, up))), rim: side, lit: side < 0 ? l : r, shade: 0.7, turn: side > 0 ? mix(-2.5, -0.35, up) : mix(-0.64, -2.79, up), thumb: side,
     });
   }
   ctx.restore();
