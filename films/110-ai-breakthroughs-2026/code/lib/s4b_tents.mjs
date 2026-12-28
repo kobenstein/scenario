@@ -208,17 +208,16 @@ function nearGrass(ctx, t, rise, along) {
     const px = x - along * 1000;
     if (px > -60 && px < W + 60) blade(ctx, px, H + 30 + down, long, lean + 10 * Math.sin(t * 1.4 + p), wide, tone ? '#06151d' : '#0a212a');
   }
-  const sprig = [[-60, 40], [120, 96], [300, 128], [470, 122]]; // a branch of a fir, close to the lens
+  const sprig = Array.from({ length: 67 }, (_, i) => [mix(-760, 470, i / 66), 6 + 122 * Math.sin((i / 66) * 1.9)]); // a branch of a fir, close to the lens; it comes in from the edge
   const off = [-560 * along, -down];
   ctx.save();
   ctx.translate(W - 360 + off[0] * 0.9 + 560, off[1] + 6 * Math.sin(t * 0.9));
   ctx.scale(-1, 1);
-  for (let i = 0; i < 34; i++) {
-    const u = i / 33;
-    const [x, y] = [mix(sprig[0][0], sprig[3][0], u), 40 + 92 * Math.sin(u * 1.9)];
+  for (let i = 0; i < 66; i++) {
+    const [x, y] = sprig[i];
     for (const k of [-1, 1]) form(ctx, limb([[x, y], [x + 34, y + k * 26], [x + 58, y + k * 44]], [5, 4, 1.5], 8), '#06151d');
   }
-  form(ctx, limb(sprig, [9, 8, 5, 2], 20), '#06151d');
+  form(ctx, limb(sprig, sprig.map((_, i) => 12 - i * 0.14), 66), '#06151d');
   ctx.restore();
 }
 /** Where a lit tent stands on the screen when the row ends: it becomes the lamp on the desk. [x, y, px per metre] */

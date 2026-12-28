@@ -1,7 +1,7 @@
 // Rows 4.49 and 4.55: the consulting room in the morning, cream above and petrol below. First the line puts itself up on the desk like a finger at school, and the doctor who knows you turns to you.
 // Later it is your turn: you raise your hand, between your fingers the one grey cube of sugar, and she rolls closer.
 import {
-  art, blob, circlePts, flatLook, form, H, halo, lin, limb, memo, mix, osc, personF, plate, q4, rgba, s2, scaled, sh, type, W,
+  art, blob, circlePts, flatLook, form, H, halo, lin, limb, memo, mix, osc, personF, plate, prng, q4, rgba, s2, scaled, sh, type, W,
 } from '../../../../bausatz/index.mjs';
 import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
 import { line } from './line.mjs';
@@ -122,7 +122,7 @@ function file(ctx, cam, t, m) {
     const at = m.knows - 0.1 + i * 0.42;
     const u = lin(at, at + 0.38, t);
     if (u <= 0) return;
-    const strip = art(`4b desk note ${i}`, 760, 96, (c) => type(c, note, 6, 70, { size: 64, font: 'sans', weight: 700, color: '#2b2f4e' }), 1.3);
+    const strip = art(`4b desk note ${i}`, 760, 96, (c) => type(c, note, 6, 70, { size: 57, font: 'sans', weight: 700, color: '#2b2f4e' }), 1.3);
     const [v0, high] = [(300 + i * 150 - 62) / 760, 96 / 760];
     laid(ctx, cam, strip, p((130 / 900) * w, v0 * d, 0.014), [(760 / 900) * w * cos, 0, (760 / 900) * w * sin], [-high * d * sin, 0, high * d * cos], { nu: 7, nv: 1, to: [s2(u), 1] });
   });
@@ -140,14 +140,14 @@ function doctorsArms(ctx, cam, t, m) {
   const give = q4(lin(m.doctor - 0.45, m.knows + 0.1, t));
   scaled(ctx, x + 0.06 * k * give, y, (1.68 * k) / 1000, (c) => {
     c.translate(mix(6, -12, give), 160);
-    arm(c, WHO.doctor.look, [-98, -768], [mix(-60, -238, give), mix(-560, -498, give) + 3 * Math.sin(t * 1.9)], { bend: -1, rim: 1, turn: 2.2 });
-    arm(c, WHO.doctor.look, [98, -768], [mix(160, 150, give), -540 + 3 * Math.sin(t * 1.9)], { bend: -1, rim: 1, turn: 1.7 });
+    arm(c, WHO.doctor.look, [-98, -768], [mix(-96, -190, give), mix(-452, -430, give) + 3 * Math.sin(t * 1.9)], { bend: 1, rim: 1, turn: 1.9 });
+    arm(c, WHO.doctor.look, [98, -768], [mix(120, 128, give), -452 + 3 * Math.sin(t * 1.9)], { bend: -1, rim: 1, turn: 1.7 });
   });
 }
 /** The line lies along the desk and puts one end up */
 function finger(ctx, cam, t, m) {
   const up = s2(lin(m.raise - 0.42, m.raise + 0.12, t));
-  const [X, Z] = [0.74, -0.1];
+  const [X, Z] = [0.6, -0.34];
   const wait = 0.012 * osc(t, 1, 2, 4) + 0.03 * Math.sin(t * 9) * Math.exp(-3 * Math.max(0, t - m.raise - 0.1)) * up;
   const run = Array.from({ length: 26 }, (_, i) => { const u = i / 25; return [mix(1.9, X + 0.1, u), TOP + 0.012, mix(0.44, Z + 0.02, u) + 0.05 * Math.sin(u * 7)]; });
   const high = 0.46 * up;
@@ -176,6 +176,11 @@ export function deskScene(ctx, t, s, { page: withPage = 1 } = {}) {
   shoulder(ctx, t);
   gloom(ctx, 1080, 560, { a: 0.34, near: 560, far: 1450, tone: '#6a4a5c' });
 }
+/** The file with everything written on it, as one picture */
+export const fullPage = () => art('4b desk file full', 900, 760, (c) => {
+  c.drawImage(page(), 0, 0, 900, 760);
+  NOTES.forEach((note, i) => type(c, note, 136, 300 + i * 150 + 8, { size: 57, font: 'sans', weight: 700, color: '#2b2f4e' }));
+}, 1.3);
 /** Corners of the file at the end, for the way to the clipboard */
 export function fileQuad(t, s) {
   const m = when(s);
@@ -209,10 +214,10 @@ export const tentToLamp = way(0.32, 1.25, (ctx, u, { before, after, t, s, next }
 });
 
 // ── 4.55: past your raised hand to the doctor and the window ──
-const ROLL = { x0: 1.35, x1: 0.62, z0: -2.0, z1: -1.12 };
-const askCam = (t, m) => { const u = s2(lin(m.a - 0.5, m.e + 0.2, t)); return camera({ eye: [mix(0.34, 0.26, u), 1.16, mix(1.75, 1.6, u)], at: [mix(0.12, 0.06, u), 1.2, -1.6], f: 1130, cx: 960, cy: 520 }); };
-export const HAND = { x: 560, y: 590, size: 560 };
-const holding = (t) => ({ look: WHO.you.look, pose: POSE.pinch3, yaw: -18, roll: 10, pitch: 4, elbow: [330, 1420], l: 0.15, r: 1, shade: 0.75, sleeve: 34, t });
+const ROLL = { x0: 1.5, x1: 0.64, z0: -2.0, z1: -1.0 };
+const askCam = (t, m) => { const u = s2(lin(m.a - 0.5, m.e + 0.2, t)); return camera({ eye: [mix(0.4, 0.3, u), 1.04, mix(1.72, 1.5, u)], at: [mix(0.02, -0.02, u), 1.22, -1.6], f: 1270, cx: 960, cy: 560 }); };
+export const HAND = { x: 590, y: 610, size: 720 };
+export const holding = (t) => ({ look: WHO.you.look, pose: POSE.pinch3, yaw: -18, roll: 10, pitch: 4, elbow: [330, 1420], l: 0.15, r: 1, shade: 0.75, sleeve: 34, t });
 /** The one grey cube, s = its edge in px */
 export function cube(ctx, x, y, s, turn = 0) {
   scaled(ctx, x, y, s, (c) => {
@@ -238,9 +243,29 @@ function doctorRolls(ctx, cam, t, m) {
   personF(ctx, x, y - 0.02 * k, 1.68 * k, { ...WHO.doctor, t, sit: 1, arms: 'none', turn: mix(-0.55, -0.34, roll), nod: nod - 0.05, lean: -16 * Math.sin(Math.PI * roll) - 6, l: 1, r: 0.2, shade: 0.7 });
   scaled(ctx, x, y - 0.02 * k, (1.68 * k) / 1000, (c) => { // her hands rest on her knees
     c.translate(-6, 214);
-    arm(c, WHO.doctor.look, [-98, -768], [-92, -490], { bend: 1, rim: -1, turn: 1.4 });
-    arm(c, WHO.doctor.look, [98, -768], [92, -490], { bend: -1, rim: -1, lit: 0.3, turn: 1.7 });
+    arm(c, WHO.doctor.look, [-92, -768], [-78, -424], { bend: 1, rim: -1, turn: 1.4 });
+    arm(c, WHO.doctor.look, [92, -768], [78, -424], { bend: -1, rim: -1, lit: 0.3, turn: 1.7 });
   });
+}
+/** A shelf with folders of all the people she knows, and the coat hook next to it. Both throw their shadow to the right, away from the window */
+function shelf(c, cam) {
+  const at = (x, y, z = BACK + 0.02) => [x, y, z];
+  const [x0, x1] = [0.55, 2.35];
+  for (const y of [1.62, 2.14]) {
+    cam.face(c, [at(x0 + 0.12, y), at(x1 + 0.16, y), at(x1 + 0.16, y - 0.1), at(x0 + 0.12, y - 0.1)], 'rgba(120,92,92,0.45)');
+    const random = prng(Math.round(y * 100));
+    for (let x = x0 + 0.06; x < x1 - 0.12;) {
+      const [w, h] = [mix(0.055, 0.1, random()), mix(0.24, 0.35, random())];
+      const tone = ['#d8a95c', '#2c7a7d', '#c98b78', '#f0e2c0', '#5b6f9a'][Math.floor(random() * 5)];
+      if (random() > 0.16) {
+        cam.face(c, [at(x + 0.05, y + h - 0.03), at(x + w + 0.05, y + h - 0.03), at(x + w + 0.05, y), at(x + 0.05, y)], 'rgba(120,92,92,0.4)');
+        cam.face(c, [at(x, y + h, BACK + 0.12), at(x + w, y + h, BACK + 0.12), at(x + w, y, BACK + 0.12), at(x, y, BACK + 0.12)], tone, cam.sh(at(x - 0.02, y + h), at(x + w, y + h * 0.6), '#fff6dc', 0.55), cam.sh(at(x + w, y), at(x, y + h * 0.4), '#4a3a4c', 0.4));
+        cam.face(c, [at(x + w * 0.25, y + h * 0.8, BACK + 0.13), at(x + w * 0.75, y + h * 0.8, BACK + 0.13), at(x + w * 0.75, y + h * 0.6, BACK + 0.13), at(x + w * 0.25, y + h * 0.6, BACK + 0.13)], '#fffaf0');
+      }
+      x += w + 0.008;
+    }
+    block(cam, [x0, x1, y - 0.045, y, BACK, BACK + 0.2], (name, points) => cam.face(c, points, name === 'top' ? '#e8bd84' : '#b98354'));
+  }
 }
 export function askScene(ctx, t, s, { raised = 1, grey = 1 } = {}) {
   const m = whenAsk(s);
@@ -250,6 +275,7 @@ export function askScene(ctx, t, s, { raised = 1, grey = 1 } = {}) {
     c.translate(80, 80);
     shell(c, mid, [-1.1, 2.0, BACK]);
     windowOf(c, mid);
+    shelf(c, mid);
     mid.face(c, [[-1.95, 0.004, BACK + 0.6], [-0.35, 0.004, BACK + 0.6], [1.0, 0.004, 0.7], [-0.9, 0.004, 0.7]], null, mid.sh([-1, 0, BACK + 0.4], [0, 0, 1], '#fff3c8', 0.6)); // the morning lies on the boards
   }, 1);
   const [bx, by] = cam.put([0, 1.2, BACK]);
@@ -279,7 +305,7 @@ function yourHand(ctx, t, s, grey) {
   const [sx, sy] = [x + 190, 1010]; // its shadow lies on the desk
   halo(ctx, sx, sy, 330, '#4a2430', 0.5 * s2(lin(m.a - 0.5, m.a + 0.2, t)), { flat: 0.16, grain: 0.2, op: 'source-over' });
   hand(ctx, x, y, HAND.size, { ...options, only: 'behind' });
-  if (grey) cube(ctx, cx, cy, 96, 0.06 * osc(t, 1, 5));
+  if (grey) cube(ctx, cx, cy, 124, 0.06 * osc(t, 1, 5));
   hand(ctx, x, y, HAND.size, { ...options, only: 'before' });
 }
 export { whenAsk, when as whenDesk };
