@@ -66,7 +66,7 @@ function windowOf(c, cam) {
 const TOP = 0.76;
 const DESK = { x0: -1.35, x1: 1.75, z0: -0.92, z1: 0.62 };
 const LAMP = [1.12, TOP, -0.56];
-const deskCam = (t, m) => { const u = lin(m.a - 0.6, m.e + 0.6, t); return camera({ eye: [mix(-0.68, -0.26, u), mix(1.92, 1.74, u), mix(1.74, 1.38, u)], at: [mix(0.22, 0.2, u), 0.86, -0.5], f: 1240, cx: 960, cy: 560 }); };
+const deskCam = (t, m) => { const u = lin(m.a - 0.6, m.e + 0.6, t); return camera({ eye: [mix(-0.82, -0.16, u), mix(1.94, 1.72, u), mix(1.82, 1.32, u)], at: [mix(0.22, 0.2, u), 0.86, -0.5], f: 1240, cx: 960, cy: 560 }); };
 const roomBehind = (cam) => art('4b desk room', W + 160, H + 160, (c) => {
   c.translate(80, 80);
   shell(c, cam, [2.6, 2.2, BACK]);
@@ -181,7 +181,7 @@ export function deskScene(ctx, t, s, { page: withPage = 1 } = {}) {
   doctorsArms(ctx, cam, t, m);
   finger(ctx, cam, t, m);
   shoulder(ctx, t);
-  gloom(ctx, 1200, 560, { a: 0.7, near: 330, far: 1350, tone: '#4a4470' });
+  gloom(ctx, 1200, 600, { a: 0.92, near: 230, far: 1250, tone: '#3d3a68' });
 }
 /** The file with everything written on it, as one picture */
 export const fullPage = () => art('4b desk file full', 900, 760, (c) => {

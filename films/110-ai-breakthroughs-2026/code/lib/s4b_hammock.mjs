@@ -248,7 +248,7 @@ export function hammockScene(ctx, t, s, { bare = 0 } = {}) {
   ctx.restore();
   const tone = [0, 1].map((k) => mixHex(GREEN[from % 3][k], GREEN[(from + 1) % 3][k], Math.round(share * 10) / 10));
   for (const { x, long, lean, wide, p, tone: k } of GRASS) blade(ctx, x, H + 24, long, lean + 12 * Math.sin(t * 1.7 + p), wide, tone[k]);
-  gloom(ctx, 1080, 480, { a: 0.5, near: 560, far: 1450, tone: '#2a4a5c' });
+  gloom(ctx, 1000, 430, { a: 0.72, near: 420, far: 1300, tone: '#2a4a5c' });
 }
 
 // ── 4.35 ⇒ 4.36: the last moon gets warm and is the sun, and out of its light the leaves grow over the whole picture ──

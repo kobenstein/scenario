@@ -172,7 +172,7 @@ export function birdScene(ctx, t, s, { bare = 0, upTo = 100 } = {}) {
   mast(ctx, mixHex('#ff9f86', '#ffe2b4', dawn));
   if (upTo) birds(ctx, t, m, mixHex('#ffb48c', '#fff0c8', dawn));
   ctx.restore();
-  gloom(ctx, 1150, 560, { a: 0.34, near: 620, far: 1500, tone: '#6a3a78' });
+  gloom(ctx, 1250, 700, { a: mix(0.4, 0.8, dawn), near: 420, far: 1450, tone: mixHex('#6a3a78', '#4a3f86', dawn) });
   if (!bare) captions(ctx, t, m, dawn);
 }
 /** The slow way of the camera towards the wires: [right, down, larger], about the point EYE */

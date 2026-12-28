@@ -55,7 +55,7 @@ function studyCam(t, m) {
   const swing = q4(lin(m.b - 0.55, m.b + 0.5, t));
   const push = s2(lin(m.over - 0.15, m.who + 0.3, t));
   const drift = lin(m.a - 0.6, m.b, t);
-  const here = between({ ...SWING.from, eye: [0.12 - 0.3 * drift, 1.08 + 0.12 * drift, 1.98 - 0.26 * drift] }, { ...SWING.along, eye: [0.2 + 0.42 * lin(m.b - 0.5, m.who, t), 1.72, 2.0] }, swing);
+  const here = between({ ...SWING.from, eye: [0.2 - 0.42 * drift, 1.04 + 0.18 * drift, 2.04 - 0.36 * drift] }, { ...SWING.along, eye: [0.2 + 0.42 * lin(m.b - 0.5, m.who, t), 1.72, 2.0] }, swing);
   const near = between(here, SWING.close, push);
   const creep = 0.13 * lin(m.who, m.time, t);
   return camera({ ...near, eye: [near.eye[0] + creep, near.eye[1], near.eye[2]] });
@@ -355,7 +355,7 @@ function wallScene(ctx, t, m, board, withHand) {
   if (withHand && t < m.b + 0.15) signing(ctx, cam, t, m);
   twig(ctx, t, m);
   petals(ctx, t, s2(lin(m.a + 0.2, m.spring, t)));
-  gloom(ctx, 760, 480, { a: 0.62, near: 380, far: 1400, tone: '#5f4270' });
+  gloom(ctx, 760, 480, { a: 0.9, near: 260, far: 1350, tone: '#54407a' });
   ctx.save();
   ctx.globalAlpha *= 1 - s2(lin(m.b - 0.45, m.b - 0.1, t));
   words(ctx, t, [{ w: 'SINCE', t: m.spring - 0.32, e: m.spring }, { w: 'SPRING', t: m.spring, e: m.spring + 0.5 }], 1160, 330, { size: 116, dur: 0.32, color: '#fffaf0' });
@@ -407,7 +407,7 @@ export function deviceScene(ctx, t, s, { paper = true } = {}) {
   // the donut box, shut, right in front of us
   const near = soft('4b study shut box', 760, 420, (c) => { form(c, [[40, 130], [560, 60], [720, 190], [150, 290]], '#fff8ec', sh(720, 60, 250, 260, '#ffffff', 0.6)); form(c, [[40, 130], [150, 290], [150, 420], [40, 420]], '#a7a79c'); form(c, [[150, 290], [720, 190], [720, 420], [150, 420]], '#dcd6c4', sh(150, 420, 420, 260, '#8fa39c', 0.6)); }, 5, 2);
   ctx.drawImage(near, -260, 760 - 14 * lin(m.time, m.c, t), 760, 420);
-  gloom(ctx, 860, 700, { a: 0.7, near: 330, far: 1300, tone: '#1c5a68' });
+  gloom(ctx, 860, 720, { a: 0.92, near: 230, far: 1150, tone: '#1c5a68' });
 }
 /** The line waits at the end of the tray like somebody who came too early, then it runs over the fresh sheet */
 function reading(ctx, cam, t, m) {
@@ -464,7 +464,7 @@ export function resultsScene(ctx, t, s, { board = true } = {}) {
       pencil(ctx, at(0.51), at(0.285), 0.02 * k);
     }
   }
-  gloom(ctx, 1080, 500, { a: 0.72, near: 300, far: 1250, tone: '#5f4270' });
+  gloom(ctx, 1240, 470, { a: 0.95, near: 170, far: 1150, tone: '#54407a' });
 }
 
 // ── two ways on which a sheet of paper flies from one place to the next and the new place opens round it ──
