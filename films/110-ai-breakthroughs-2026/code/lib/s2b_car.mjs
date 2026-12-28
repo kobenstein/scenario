@@ -1,6 +1,6 @@
 // The car without a driver (2.39 to 2.44): nobody's model, long and round, with a half round dome on its roof. One solid thing in the room, so any camera may look at it and every door opens.
 //   car(ctx, cam, { x, z, door, on, glow, simple, number })   it points along +X, its doors for us are on the side +Z
-import { form, halo, limb, mix, sh } from '../../../../bausatz/index.mjs';
+import { form, halo, limb, lin, mix, mixHex, s2, sh } from '../../../../bausatz/index.mjs';
 import { dome } from './s2b_numbers.mjs';
 
 const WIDE = 0.92;
@@ -58,13 +58,8 @@ export function car(ctx, cam, { x = 0, z = 0, door = 0, on = 1, glow = 0, lamps 
   face(upper, tone.base, cam.sh(upper[1], upper[3], tone.light, 0.7), cam.sh(upper[4], upper[1], tone.dark, 0.5));
   const pane = (points) => { const p = points.map(([u, v]) => at(u, v, s * (mix(WIDE, ROOF, (v - 1.05) / 0.45) + 0.006))); face(p, tone.glass, cam.sh(p[0], p[2], '#9fb4ec', 0.45), ...(glow > 0 ? [cam.sh(p[3], p[0], '#ffcf92', 0.7 * glow)] : [])); };
   pane([[-0.02, 1.44], [0.46, 1.4], [0.94, 1.12], [-0.02, 1.12]]);
-  if (door < 0.04 || s < 0) pane([[-1.08, 1.42], [-0.14, 1.44], [-0.12, 1.12], [-1.36, 1.12]]);
-  if (s > 0 && door > 0) { // the first gap comes softly, the closed door looks a little different
-    ctx.save();
-    ctx.globalAlpha *= Math.min(1, door / 0.04);
-    opened(cam, at, face, door, glow, tone);
-    ctx.restore();
-  }
+  pane([[-1.08, 1.42], [-0.14, 1.44], [-0.12, 1.12], [-1.36, 1.12]]); // its last corner stays with the body when the door opens
+  if (s > 0 && door > 0) opened(cam, at, face, door, glow, tone);
   if (!simple) {
     for (const [u0, u1] of [[-0.08, -0.06], [1.0, 1.02], [-1.14, -1.12]]) face([at(u0, 0.36, s * (WIDE + 0.004)), at(u1, 0.36, s * (WIDE + 0.004)), at(u1, 1.05, s * (WIDE + 0.004)), at(u0, 1.05, s * (WIDE + 0.004))], 'rgba(10,14,44,0.6)');
     face([at(0.06, 0.86, s * (WIDE + 0.01)), at(0.28, 0.86, s * (WIDE + 0.01)), at(0.28, 0.89, s * (WIDE + 0.01)), at(0.06, 0.89, s * (WIDE + 0.01))], '#c9d2ee');
@@ -99,6 +94,7 @@ function opened(cam, at, face, door, glow, tone) {
   const leaf = [p(0, low), p(1, low), p(1.02, belt), p(0, belt)];
   face(leaf, tone.base, cam.sh(p(1, belt), p(0.2, 0.6), glow > 0.3 ? '#ffd9a0' : tone.light, 0.75), cam.sh(p(0.5, low), p(0.5, 0.8), tone.dark, 0.9));
   const frame = [p(0, belt), p(1.02, belt), p(0.96, high, 0.18), p(0, high, 0.2)];
-  face(frame, tone.dark);
-  face([p(0.07, belt + 0.05, 0.03), p(0.95, belt + 0.05, 0.03), p(0.9, high - 0.04, 0.16), p(0.07, high - 0.04, 0.16)], '#4c5d9c', cam.sh(p(0.9, high), p(0.1, belt), '#ffe0b0', 0.6));
+  const apart = s2(lin(0, 0.3, door)); // closed, its window looks like all the others, the dark frame only shows as it turns
+  face(frame, mixHex(tone.base, tone.dark, apart));
+  face([p(0.07, belt + 0.05, 0.03), p(0.95, belt + 0.05, 0.03), p(0.9, high - 0.04, 0.16), p(0.07, high - 0.04, 0.16)], mixHex(tone.glass, '#4c5d9c', apart), cam.sh(p(0.9, high), p(0.1, belt), '#ffe0b0', 0.6));
 }

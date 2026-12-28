@@ -5,7 +5,7 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { hand, POSE } from '../../../../bausatz/hands.mjs';
 import { crowd } from './look.mjs';
-import { carpetNow, carpetPage, premiere } from './s2b_carpet.mjs';
+import { behindSheet, carpetNow, carpetPage, premiere } from './s2b_carpet.mjs';
 import { columns, PAPER } from './s2b_horns.mjs';
 import { box, contact, gloom, heard, inside, mid, onQuad, placed, put, way } from './s2b_parts.mjs';
 
@@ -177,16 +177,18 @@ function scene(ctx, t, s, rods) {
   type(ctx, '63 %', 1120, 486 - 26 * (1 - d), { size: 290, color: '#fff3cf', a: d });
 }
 
-/** The carpet gets up from the street, comes towards us, turns its narrow side to us, and that is the rod */
+/** The carpet gets up in the middle of the crowd and stands there like a post. It turns its narrow side to us, that is the rod, and from behind it the wall opens to both sides */
 export const carpetToRod = way(0.35, 1.25, (ctx, u, { t, s, next }) => {
-  const rises = q4(lin(0, 0.46, u));
-  const turns = q4(lin(0.36, 1, u));
-  const full = [[-160, -900], [W + 160, -900], [W + 160, H + 700], [-160, H + 700]];
+  const rises = q4(lin(0, 0.5, u));
+  const turns = q4(lin(0.34, 1, u));
+  const spread = s2(lin(0.38, 0.84, u));
+  const post = [[660, -200], [1260, -200], [1260, 1600], [660, 1600]];
   const rodQuad = [[ROD.x, -130], [ROD.x + ROD.w, -130], [ROD.x + ROD.w, H + 60], [ROD.x, H + 60]];
-  if (turns <= 0.001) premiere(ctx, t, s, { carpet: 0 });
-  else stilts(ctx, t, next, { rods: 0 });
   const from = carpetNow(t, s);
-  const quad = from.map((p, i) => mid(mid(p, full[i], rises), rodQuad[i], turns));
+  const quad = from.map((p, i) => mid(mid(p, post[i], rises), rodQuad[i], turns));
+  if (spread < 1) premiere(ctx, t, s, { carpet: 0 });
+  if (spread >= 1) stilts(ctx, t, next, { rods: 0 });
+  else if (spread > 0) inside(ctx, behindSheet(quad, spread), (c) => stilts(c, t, next, { rods: 0 }));
   inside(ctx, quad, (c) => onQuad(c, carpetPage(), quad, { nu: 9, nv: 24, over: 1.2 }));
   const wood = lin(0.35, 0.9, turns);
   if (wood > 0) { form(ctx, quad, `rgba(201,150,74,${wood.toFixed(2)})`); if (wood > 0.6) { ctx.save(); ctx.globalAlpha *= lin(0.6, 1, wood); inside(ctx, quad, (c) => { c.translate(quad[1][0] - ROD.x - ROD.w, 0); rod(c); }); ctx.restore(); } }

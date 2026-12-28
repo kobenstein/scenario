@@ -146,16 +146,23 @@ export function premiere(ctx, t, s, { carpet = 1 } = {}) {
   gloom(ctx, 960, 330, { near: 480, far: 1300, a: 0.55, tone: '#372a70' });
 }
 
-/** The breast of the first rooster unfolds until it is all we see, then it falls away from us and lies there as a carpet */
+/** What comes out from behind a tall sheet to both sides, spread 0..1: a band between two straight edges, at first hidden by the sheet */
+export const behindSheet = ([[ax], [bx], [cx], [dx]], spread) => {
+  const [left, right] = [Math.max(ax, dx) + 12, Math.min(bx, cx) - 12];
+  return [[mix(left, -90, spread), -90], [mix(right, W + 90, spread), -90], [mix(right, W + 90, spread), H + 90], [mix(left, -90, spread), H + 90]];
+};
+/** The breast of the first rooster unfolds, tall as a front page. From behind it the evening opens to both sides, and the page falls away from us and lies there as a carpet */
 export const breastToCarpet = way(0.45, 1.25, (ctx, u, { t, s, next }) => {
   const m = times(next);
   const opens = q4(lin(0, 0.43, u));
-  const falls = q4(lin(0.34, 1, u));
-  const sheet = [[-240, -160], [W + 240, -160], [W + 240, 2900], [-240, 2900]];
-  if (falls <= 0.001) placed(ctx, (c) => windowRoom(c, t, s), 1 + 0.35 * opens, [1500, 760], [mix(1500, 1200, opens), 760]);
-  else premiere(ctx, t, next, { carpet: 0 });
+  const falls = q4(lin(0.36, 1, u));
+  const spread = s2(lin(0.3, 0.72, u));
+  const sheet = [[470, -170], [1450, -170], [1450, 2770], [470, 2770]];
+  if (spread < 1) placed(ctx, (c) => windowRoom(c, t, s), 1 + 0.35 * opens, [1500, 760], [mix(1500, 1200, opens), 760]);
   const lies = carpetQuad(view(t, m));
   const quad = sheet.map((p, i) => mid(mid(BREAST[i], p, opens), lies[i], falls));
+  if (spread >= 1) premiere(ctx, t, next, { carpet: 0 });
+  else if (spread > 0) inside(ctx, behindSheet(sheet, spread), (c) => premiere(c, t, next, { carpet: 0 }));
   inside(ctx, quad, (c) => onQuad(c, carpetPage(), quad, { nu: 9, nv: 30, over: 1.2 }));
   if (falls > 0) form(ctx, quad, `rgba(48,34,104,${(Math.round(falls * 34) / 100).toFixed(2)})`);
   const flat = lin(0.93, 1, u);

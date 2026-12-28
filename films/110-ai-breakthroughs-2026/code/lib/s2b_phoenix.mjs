@@ -53,7 +53,7 @@ export function phoenix(ctx, t, s, { round = 0, withWord = true } = {}) {
   const m = times(s);
   const cam = viewAt(t, m, round);
   const { horizon, xOf } = evening(ctx, cam, t);
-  if (withWord && round < 0.5) type(ctx, 'PHOENIX', xOf(0.26), horizon - 400, { size: 190, sp: 26, align: 'center', color: '#fff0d2', a: xo(lin(m.phoenix - 0.15, m.phoenix + 0.35, t)) * (1 - lin(0.1, 0.4, round)) });
+  if (withWord && round < 0.5) type(ctx, 'PHOENIX', xOf(0.26), horizon - 452, { size: 190, sp: 26, align: 'center', color: '#fff0d2', a: xo(lin(m.phoenix - 0.15, m.phoenix + 0.35, t)) * (1 - lin(0.1, 0.4, round)) });
   // road and kerb
   cam.face(ctx, [[-40, 0, 2.4], [40, 0, 2.4], [40, 0, -3], [-40, 0, -3]], '#1d1a48', sh(0, horizon, 0, horizon + 420, '#c4707e', 0.6)); // on the screen: in the room its direction would tip over while we go round
   cam.face(ctx, [[-40, 0.01, 1.7], [40, 0.01, 1.7], [40, 0.01, 1.52], [-40, 0.01, 1.52]], '#8f78a8', cam.sh([2, 0, 1.5], [-2, 0, 1.6], '#ffcfa0', 0.6));
