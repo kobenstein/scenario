@@ -1,8 +1,9 @@
 // What the pictures of part 4b (4.25 to 4.55) share: the fine line of gold, pictures bent onto any four corners, the gloom away from the lamp. The things live in one file per place, lib/s4b_*.mjs.
 // The camera that may stand anywhere, sheets, arms and shadows come from part 4a: metres, X right, Y up, Z towards us.
 import {
-  clamp, form, H, halo, lin, mix, s2, trace, W,
+  clamp, form, H, halo, limb, lin, mix, mixHex, s2, sh, trace, W,
 } from '../../../../bausatz/index.mjs';
+import { hand } from '../../../../bausatz/hands.mjs';
 import { sheet, way as plainWay } from './s4a_parts.mjs';
 import { GOLD } from './look.mjs';
 import { stone } from './path.mjs';
@@ -162,6 +163,25 @@ export function gloom(ctx, x, y, { near = 260, far = 1250, a = 0.6, tone = '#2b2
   ctx.fillStyle = dark;
   ctx.fillRect(-W, -H, 3 * W, 3 * H);
   ctx.restore();
+}
+/** A look for arm(): its light edge is pulled towards the colour of the coat. An arm is narrow, and pale light over all of it looks like a hole in the sleeve */
+export const calm = (look, share = 0.42) => ({ ...look, coat: [look.coat[0], mixHex(look.coat[0], look.coat[1], share), look.coat[2]] });
+/**
+ * An arm close to us that ends in a real hand, in one piece: shoulder, elbow and palm are places on the picture, wide = half of its width at the shoulder, size = length of the hand.
+ * The upper arm lies over the end of the forearm, so the elbow is round. holding(ctx) paints what the hand holds, between its fingers and its thumb. Everything else as in hand()
+ */
+export function handArm(ctx, look, [sx, sy], elbow, [x, y], wide, size, { holding = null, ...options } = {}) {
+  const [coat, light, dark] = look.coat;
+  const all = { look, elbow, l: 1, r: 0.15, shade: 0.8, sleeve: 40, ...options };
+  if (holding) {
+    hand(ctx, x, y, size, { ...all, only: 'behind' });
+    holding(ctx);
+    hand(ctx, x, y, size, { ...all, only: 'before' });
+  } else hand(ctx, x, y, size, all);
+  const side = all.l >= all.r ? -1 : 1;
+  const edge = (side < 0 ? Math.min : Math.max)(sx, elbow[0]) + side * wide;
+  form(ctx, limb([[sx, sy], [mix(sx, elbow[0], 0.5), mix(sy, elbow[1], 0.5)], elbow], [wide, wide * 0.94, wide * 0.8]), coat,
+    sh(sx - side * wide * 1.4, mix(sy, elbow[1], 0.8), sx + side * wide * 0.2, sy, dark, all.shade), sh(edge, elbow[1], edge - side * wide * 0.9, mix(sy, elbow[1], 0.6), light, 0.5));
 }
 /** 0 → 1 → 0: comes between a and b, goes between c and d */
 export const during = (t, a, b, c, d) => { const u = Math.min(lin(a, b, t), 1 - lin(c, d, t)); return u * u * (3 - 2 * u); };

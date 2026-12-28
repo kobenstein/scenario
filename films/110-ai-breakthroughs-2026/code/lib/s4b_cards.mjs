@@ -173,7 +173,7 @@ export const punchOut = way(0, 1.5, (ctx, u, { before, after, t, s, next }) => {
     gateScene(ctx, t, s, {
       instead: (c) => {
         scanPiece(c, outline, e);
-        hair(c, outline, 1, { wide: 5.5, glow: 0.8 * (1 - e) });
+        hair(c, outline, 1, { wide: mix(7.5, 5.5, e), glow: 0.25 * (1 - e) });
       },
     });
     return null;

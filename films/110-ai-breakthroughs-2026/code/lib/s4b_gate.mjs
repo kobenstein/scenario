@@ -1,12 +1,12 @@
 // Place one, rows 4.25 to 4.27. The opening of the schoolyard stands up as a gate, and in it burns the scan of the very first picture. You step onto the last slab.
 // Then the camera walks past your shoulder until there is only grey, and at last the fine line draws itself round the one spot that has been there all along. After that nothing moves.
 import {
-  castShadow, clamp, flatLook, form, H, halo, lin, memo, mix, osc, personF, plate, prng, q4, rgba, s2, scaled, sh, stage, W,
+  castShadow, clamp, flatLook, form, freeze, H, halo, lin, memo, mix, osc, personF, plate, prng, q4, rgba, s2, scaled, sh, stage, trace, W,
 } from '../../../../bausatz/index.mjs';
 import { GOLD, WHO } from './look.mjs';
 import { slab, SLAB } from './path.mjs';
-import { FILM_LIGHT, RATIO, scan } from './scan.mjs';
-import { ALL, fineLine, gloom, inside, onQuad, quadMap, scanAt, sheet } from './s4b_parts.mjs';
+import { FILM_LIGHT, RATIO, scan, spotPts } from './scan.mjs';
+import { ALL, fineLine, gloom, inside, onQuad, quadMap, ROUND, scanAt, sheet } from './s4b_parts.mjs';
 
 export const when = (s) => {
   const w = (phrase, row) => s.T.G(phrase, 0, s.r(row) - 0.05);
@@ -111,9 +111,22 @@ export function gateScene(ctx, t, s, { instead = null } = {}) {
   }
   if (u > 0.55) labelled(ctx, s2(lin(0.8, 1, u)));
   const line = drawn(t, m);
-  if (instead) instead(ctx);
-  else if (line > 0) fineLine(ctx, ...scanAt(spot, w), w, line, { wide: 5.5, glow: 0.8 });
   gloom(ctx, mix(OVAL.x, 960, u), mix(OVAL.y, 500, u), { a: mix(0.45, 0.62, u), near: mix(420, 480, u), far: mix(1300, 1330, u), tone: '#232a62' });
+  if (line > 0) goldLight(ctx, spot, spotPts(...scanAt(spot, w), w, ROUND, 96), line);
+  if (instead) instead(ctx);
+  else if (line > 0) fineLine(ctx, ...scanAt(spot, w), w, line, { wide: 7.5, glow: 0.25 });
+}
+/** While the line closes, the grey round it sinks into the night and its gold falls on what lies next to the spot: it is the only lamp left. Inside the ring the grey stays grey, or the spot would drown in the light */
+function goldLight(ctx, [x, y], ring, line) {
+  gloom(ctx, x, y, { a: 0.9 * line, near: 130, far: 1040, tone: '#0e1338' });
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(-W, -H, 3 * W, 3 * H);
+  trace(ctx, ring);
+  ctx.clip('evenodd');
+  halo(ctx, x, y, 560, GOLD.base, 0.3 * line, { grain: 0.35 });
+  halo(ctx, x, y, 250, GOLD.light, 0.3 * line, { grain: 0.3 });
+  ctx.restore();
 }
 /** ILLUSTRATION once more: the scan fills the picture now */
 function labelled(ctx, a) {
@@ -134,7 +147,7 @@ export const wayIn = {
     form(ctx, ALL, rgba('#0a0f36', 0.62 * out));
     const up = q4(lin(0.02, 0.56, u));
     const quad = LYING.map((p, i) => [mix(p[0], standing[i][0], up), mix(p[1], standing[i][1], up) - (i < 2 ? 0 : 50 * Math.sin(Math.PI * up))]);
-    const now = sheet(3, after);
+    const now = freeze(sheet(3, after));
     if (up < 1) {
       ctx.save();
       ctx.globalAlpha *= out;

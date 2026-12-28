@@ -77,7 +77,7 @@ function side(c, t, m) {
 function pool(c, x, power) {
   const [cx, cy, k, depth] = cam.put([x + 0.5, 0.02, -1.4]);
   if (depth < 0.7 || power <= 0) return;
-  halo(c, cx, cy, k * 1.9, '#d8e6f8', 0.62 * power, { flat: 0.26, grain: 0.3 });
+  halo(c, cx, cy, k * 1.9, '#d8e6f8', 0.62 * power * s2(lin(0.7, 1.7, depth)), { flat: 0.26, grain: 0.3 });
 }
 const GRASS = memo('4b train grass', () => {
   const random = prng(3303);
@@ -100,9 +100,10 @@ export function trainScene(ctx, t, s, { without = null } = {}) {
     if (k === without) continue;
     if (cam.depth([x + OVAL.w * 0.6, OVAL.y, SIDE]) < 0.5) continue;
     const quad = windowQuad(k, t, m);
-    if (Math.min(...quad.map((p) => p[0])) > W + 60) continue;
+    const left = Math.min(...quad.map((p) => p[0]));
+    if (left > W + 60) continue;
     const [cx, cy, scale] = cam.put([x, OVAL.y, SIDE]);
-    halo(ctx, cx, cy, scale * 2.3, '#cfdcf2', 0.42, { grain: 0.2 });
+    halo(ctx, cx, cy, scale * 2.3, '#cfdcf2', 0.42 * s2(lin(W + 60, W - 520, left)), { grain: 0.2 }); // its shine leaves the picture before the window is gone, or the wall jumps
     onQuad(ctx, pane(), quad, { nu: 6, nv: 4 });
   }
   ctx.restore();

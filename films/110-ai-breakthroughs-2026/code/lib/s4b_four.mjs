@@ -1,7 +1,7 @@
 // Rows 4.34 and 4.35, one shot. Four people in lavender gowns on a corridor of the clinic. Time runs backwards: they walk backwards through the sliding door, the gowns turn into coats, back to the evening when each of them held a sheet that said NORMAL.
 // Only there the line comes and reads these sheets. Three of them glow, the third after a moment of doubt. Then time goes on, the sheets go into the pockets, and sixteen moons pass overhead.
 import {
-  art, blob, circlePts, flatLook, form, H, halo, lin, memo, mix, osc, personS, plate, prng, q4, rgba, s2, scaled, sh, STRIDE, type, W, words,
+  art, blob, circlePts, flatLook, form, freeze, H, halo, lin, memo, mix, osc, personS, plate, prng, q4, rgba, s2, scaled, sh, STRIDE, type, W, words,
 } from '../../../../bausatz/index.mjs';
 import { line } from './line.mjs';
 import { FOUR, GOLD, GOWN, LINE } from './look.mjs';
@@ -292,7 +292,8 @@ export const trainToCorridor = way(0.2, 1.15, (ctx, u, { before, after, t, s, ne
   const go = q4(lin(0.04, 0.96, u));
   const full = [[0, 0], [W, 0], [W, H], [0, H]];
   const quad = from.map((p, i) => [mix(p[0], full[i][0], go), mix(p[1], full[i][1], go)]);
-  const bent = sheet(2, (c) => onWallQuad(c, sheet(3, after), quad));
+  const corridorNow = freeze(sheet(3, after)); // painted in hundreds of strips: unfrozen, every strip would copy the whole sheet
+  const bent = sheet(2, (c) => onWallQuad(c, corridorNow, quad));
   // two leaves of the side slide apart like the doors of a train, the slit begins in the middle of the window
   const apart = q4(lin(0, 0.8, u));
   const slit = sideQuad(near - 3.4 * apart, near + 3.4 * apart, mix(0.75, -0.6, go), mix(3.95, 5.4, go));

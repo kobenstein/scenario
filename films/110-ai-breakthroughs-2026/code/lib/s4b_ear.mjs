@@ -1,12 +1,13 @@
 // Rows 4.43 to 4.45. A dark room whose only lamp is a scan as high as the wall. Ajit Goenka does not look at it, he lays his ear against it, like against a wall behind which somebody speaks softly. He waves you over, and you listen too.
 // Then the real interview hangs in the same room as a lit frame. After it the line lies on the wall, right where both ears were, and trembles.
 import {
-  art, flatLook, form, H, halo, lin, memo, mix, osc, personF, prng, q4, rgba, s2, scaled, sh, STRIDE, type, W, words,
+  art, form, freeze, H, halo, lin, memo, mix, osc, personF, personS, personT, prng, q4, rgba, s2, scaled, sh, STRIDE, type, W, words,
 } from '../../../../bausatz/index.mjs';
+import { mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { line } from './line.mjs';
 import { LINE, WHO } from './look.mjs';
-import { arm, camera, gloom, inside, onWallQuad, shadowOn, sheet, way } from './s4b_parts.mjs';
-import { paperQuad } from './s4b_boxes.mjs';
+import { arm, calm, camera, gloom, handArm, inside, onWallQuad, sheet, way } from './s4b_parts.mjs';
+import { lapScene, paperQuad } from './s4b_boxes.mjs';
 import { RATIO, scan } from './scan.mjs';
 
 const when = (s) => {
@@ -20,8 +21,9 @@ const when = (s) => {
 // ── the place, metres: the wall is x = 0, it runs from beside the lens into the depth. The room lies to the right of it ──
 const WALL = { z0: 1.35, z1: -4.05, y0: -0.1, y1: 3.85 };
 const VIEWS = {
-  listen: { eye: [2.35, 1.5, 2.85], at: [0.75, 1.5, -1.4], f: 1240, cx: 960, cy: 520 },
-  near: { eye: [1.1, 1.62, 1.15], at: [0.12, 1.55, -1.3], f: 1240, cx: 900, cy: 540 },
+  listen: { eye: [1.6, 1.5, 1.14], at: [1.6, 1.5, -10], f: 1240, cx: 1590, cy: 500 }, // along the wall, close to the two
+  clip: { eye: [2.19, 1.5, 2.55], at: [0.75, 1.5, -1.4], f: 1240, cx: 960, cy: 520 }, // the pictures of the interview are rendered in it, so it stays
+  near:{ eye: [1.1, 1.62, 1.15], at: [0.12, 1.55, -1.3], f: 1240, cx: 900, cy: 540 },
 };
 const PIC = [1700, Math.round((1700 * (WALL.y1 - WALL.y0)) / (WALL.z0 - WALL.z1))];
 /** The wall as a flat picture: the scan fills it from edge to edge */
@@ -29,11 +31,15 @@ const wallPicture = () => art('4b wall scan', ...PIC, (c) => {
   form(c, [[0, 0], [PIC[0], 0], [PIC[0], PIC[1]], [0, PIC[1]]], '#1b2740', sh(0, 0, 900, 600, '#33476b', 0.6));
   scan(c, PIC[0] / 2, PIC[1] / 2, Math.min(PIC[0] * 0.97, (PIC[1] * 0.97) / RATIO), { lit: 1, glow: 0.1 });
 }, 1);
-const wallQuad = (cam) => [[0, WALL.y1, WALL.z0], [0, WALL.y1, WALL.z1], [0, WALL.y0, WALL.z1], [0, WALL.y0, WALL.z0]].map((p) => cam.put(p).slice(0, 2));
+const wallQuad = (cam, z0 = WALL.z0) => [[0, WALL.y1, z0], [0, WALL.y1, WALL.z1], [0, WALL.y0, WALL.z1], [0, WALL.y0, z0]].map((p) => cam.put(p).slice(0, 2));
+/** Where the camera looks along the wall, the wall begins just in front of the lens: z0 on the wall, and the part of its picture from there on */
+const NEAREST = 0.9;
+const cutAt = (cam) => cam.eye[2] - NEAREST;
+const cropFrom = (z0) => { const x = (PIC[0] * (WALL.z0 - z0)) / (WALL.z0 - WALL.z1); return [x, 0, PIC[0] - x, PIC[1]]; };
 /** A point of the wall on the screen, z = how deep in the room, y = how high */
 const onWall = (cam, z, y) => cam.put([0.01, y, z]);
 
-function room(c, cam, t, { picture = 1 } = {}) {
+function room(c, cam, t, { picture = 1, z0 = WALL.z0 } = {}) {
   const { face, sh: light } = cam;
   form(c, [[-90, -90], [W + 90, -90], [W + 90, H + 90], [-90, H + 90]], '#0b1230');
   face(c, [[0, 4.4, -6.2], [7, 4.4, -6.2], [7, 0, -6.2], [0, 0, -6.2]], '#101a42', light([0, 1.6, -6.2], [4.4, 1.6, -6.2], '#5a74b4', 0.7));
@@ -48,61 +54,110 @@ function room(c, cam, t, { picture = 1 } = {}) {
     for (const [px, pz] of [[0.03, -5.08], [0.45, -5.08]]) face(c, [[x + px, 0.48, pz], [x + px + 0.035, 0.48, pz], [x + px + 0.035, 0, pz], [x + px, 0, pz]], '#0a1130');
   }
   if (!picture) return;
-  onWallQuad(c, wallPicture(), wallQuad(cam));
+  onWallQuad(c, wallPicture(), wallQuad(cam, z0), { crop: cropFrom(z0) });
   const [gx, gy, k] = onWall(cam, -1.4, 1.9);
   halo(c, gx, gy, k * 3.1, '#c6d6f4', 0.34 + 0.03 * osc(t, 1, 3), { grain: 0.2 });
 }
 
-// ── the two who listen. From behind: the head leans to the left, the ear lies on the wall ──
-const HIM = { z: -1.45, h: 1.8 };
-const YOU = { z: -0.35, h: 1.74 };
-/** lean = 0 upright … 1 the ear is on the wall. wave = the other hand beckons */
-function listener(ctx, cam, who, { x: X, z, h }, t, { lean = 1, wave = 0, walk = null }) {
-  const [x, y, k] = cam.put([X, 0, z]);
-  const size = k * h;
-  shadowOn(ctx, cam, [X, 0.01, z], h, [1.75, -0.25], (c) => personF(c, 0, 0, 1000, { look: flatLook('#070d2a'), back: 1, ...walk }), 0.8);
-  scaled(ctx, x, y, size / 1000, (c) => {
-    c.rotate(-0.115 * lean);
-    const still = 3 * Math.sin(t * 1.85);
-    personF(c, 0, 0, 1000, { ...who, t, back: 1, away: 1, turn: -0.55 * lean, nod: 0.05, lean: -10 * lean, arms: 'none', l: 1, r: 0.12, shade: 0.9, ...walk });
-    arm(c, who.look, [-98 - 10 * lean, -768], [mix(-120, -196, lean), mix(-440, -752, lean) + still], { bend: -1, rim: -1, turn: mix(1.5, -1.5, lean) }); // the flat hand beside the ear
-    const beckon = [mix(116, 262, wave), mix(-440, -742, wave) + 34 * wave * Math.sin(t * 9)];
-    arm(c, who.look, [98 - 10 * lean, -768], beckon, { bend: -1, rim: -1, lit: 0.35, turn: wave > 0.1 ? -1.1 + 0.55 * Math.sin(t * 9) : 1.5 });
+// ── the two who listen: he close to us and from behind, you further in and facing him. Heads and shoulders lean against the wall ──
+const HIM = { x: 0.6, z: -0.35, h: 1.8 };
+const YOU = { x: 0.6, z: -1.45, h: 1.74 };
+const TILT = 0.3; // how far a body leans when the ear lies on the wall, in radians round the feet
+/** From units of a body that leans by `angle` to places on the picture */
+const onBody = ([x, y, k], h, angle) => ([px, py]) => [x + ((px * Math.cos(angle) - py * Math.sin(angle)) * k * h) / 1000, y + ((px * Math.sin(angle) + py * Math.cos(angle)) * k * h) / 1000];
+/** The wall is dark right where a head touches it */
+const touching = (ctx, [x, y], r, a) => halo(ctx, x, y, r, '#0b1230', 0.8 * a, { flat: 1.3, grain: 0.3, op: 'source-over' });
+/** Goenka. lean 0 = beside the wall … 1 = the ear lies on it. wave 0..1 = he beckons you over */
+function him(ctx, cam, t, lean, wave) {
+  const foot = cam.put([HIM.x + 0.1 * (1 - lean), 0, HIM.z]);
+  const [x, y, k] = foot;
+  const angle = -TILT * mix(0.45, 1, lean);
+  const at = onBody(foot, HIM.h, angle);
+  const { look } = WHO.goenka;
+  touching(ctx, at([-60, -905]), 0.3 * k, lean);
+  // the flat hand on the wall beside his face, a little closer to us than his head
+  const [px, py] = cam.put([0.02, 1.6, HIM.z + 0.13]);
+  const palmAt = [px, py + 3 * Math.sin(t * 1.85)];
+  scaled(ctx, x, y, (k * HIM.h) / 1000, (c) => {
+    c.rotate(angle);
+    personF(c, 0, 0, 1000, { ...WHO.goenka, t, back: 1, away: mix(0.75, 1, lean), turn: mix(0.1, 0.42, lean), nod: 0.04 * Math.sin(t * 1.3), arms: 'none', l: 1, r: 0.12, shade: 0.9 });
+  });
+  touching(ctx, [palmAt[0] + 0.02 * k, palmAt[1]], 0.16 * k, 0.8);
+  handArm(ctx, look, at([-92, -742]), [px - 0.05 * k, py + 0.52 * k], palmAt, 0.085 * k, 0.26 * k, { side: 'left', pose: POSE.flat, yaw: 205, roll: 7, t });
+  const beat = Math.sin(t * 8.4);
+  const shoulder = at([96, -748]);
+  const elbow = [mix(shoulder[0] + 0.12 * k, shoulder[0] + 0.2 * k, wave), mix(shoulder[1] + 0.42 * k, shoulder[1] + 0.3 * k, wave)];
+  const palm = [mix(elbow[0] + 0.02 * k, elbow[0] + 0.15 * k, wave), mix(elbow[1] + 0.4 * k, elbow[1] - (0.3 + 0.02 * beat) * k, wave)];
+  handArm(ctx, look, shoulder, elbow, palm, 0.085 * k, 0.24 * k, { side: 'right', pose: mixPose(POSE.relaxed, mixPose(POSE.flat, POSE.bowl, 0.5 + 0.5 * beat), wave), yaw: mix(150, 168, wave), roll: mix(178, 16 + 9 * beat, wave), l: 0.7, r: 0.1, t });
+}
+const FAR = 3.4; // outside of the picture on the right
+const STOP = 0.78; // here you stop, turn round to him and lean over
+const yourX = (t, m) => { const v = lin(m.way - 0.5, m.stays - 0.8, t); return mix(FAR, STOP, 0.45 * v + 0.55 * (1 - (1 - v) ** 2)); }; // you come in walking and slow down at the wall
+function youListen(ctx, cam, t, m) {
+  if (t < m.way - 0.5) return;
+  const turned = lin(m.stays - 0.88, m.stays - 0.5, t);
+  const lean = q4(lin(m.stays - 0.55, m.stays, t)); // on "stays with you" the ear lies on the wall
+  const X = mix(yourX(t, m), YOU.x, lean);
+  const foot = cam.put([X, 0, YOU.z]);
+  const [x, y, k] = foot;
+  const h = k * YOU.h;
+  const angle = -TILT * lean;
+  const { look } = WHO.you;
+  if (turned <= 0) {
+    const amp = 1 - s2(lin(m.stays - 1.1, m.stays - 0.88, t));
+    scaled(ctx, x, y, 1, (c) => personS(c, 0, 0, h, { ...WHO.you, t, ph: (FAR - X) / (STRIDE * YOU.h), amp, l: 0.12, r: 1, shade: 0.9 }), 0, true);
+    return;
+  }
+  if (turned < 1) {
+    personT(ctx, x, y, h, { ...WHO.you, t, u: turned, side: -1, l: 1, r: 0.12, shade: 0.9 });
+    return;
+  }
+  const at = onBody(foot, YOU.h, angle);
+  touching(ctx, at([-60, -905]), 0.26 * k, lean);
+  scaled(ctx, x, y, h / 1000, (c) => {
+    c.rotate(angle);
+    personF(c, 0, 0, 1000, { ...WHO.you, t, turn: 0.18 * lean, nod: -0.12 * lean, arms: 'none', l: 1, r: 0.12, shade: 0.9 });
+    arm(c, calm(look), [98, -768], [124, -440], { bend: -1, rim: -1, lit: 0.3, turn: 1.6 });
+    arm(c, calm(look), [-98, -768], [mix(-124, -196, lean), mix(-440, -800, lean) + 2 * Math.sin(t * 1.9)], { bend: -1, rim: -1, turn: mix(1.6, -1.45, lean) });
   });
 }
-const FAR = 4.3; // outside of the picture on the right
-const yourX = (t, m) => { const v = lin(m.way - 0.45, m.stays - 0.05, t); return mix(FAR, 0.36, 0.45 * v + 0.55 * (1 - (1 - v) ** 2)); }; // you come in walking and slow down at the wall
-function people(ctx, cam, t, m) {
-  const wave = s2(lin(m.way - 0.35, m.way, t)) * (1 - s2(lin(m.way + 0.95, m.way + 1.3, t)));
-  const settle = s2(lin(m.a + 0.1, m.role - 0.1, t));
-  listener(ctx, cam, WHO.goenka, { ...HIM, x: mix(0.52, 0.42, settle) }, t, { lean: 0.35 + 0.65 * settle - 0.2 * wave, wave });
-  if (t > m.way - 0.45) {
-    const x = yourX(t, m);
-    const gone = FAR - x;
-    const moving = 1 - s2(lin(m.stays - 0.35, m.stays, t));
-    listener(ctx, cam, WHO.you, { ...YOU, x }, t, { lean: s2(lin(m.stays - 0.4, m.stays + 0.35, t)), walk: { ph: gone / (STRIDE * YOU.h), amp: 0.9 * moving } });
-  }
+/** The lit wall is built of large panes. Their dark joints run into the depth, so one sees that it stands beside the two and not behind them */
+function joints(c, cam, a = 1) {
+  const z0 = cutAt(cam);
+  c.save();
+  c.globalAlpha *= a;
+  for (let y = 0.78; y < WALL.y1; y += 1.02) cam.face(c, [[0.01, y + 0.014, z0], [0.01, y + 0.014, WALL.z1], [0.01, y - 0.014, WALL.z1], [0.01, y - 0.014, z0]], '#2a3658');
+  for (let z = -0.02; z > WALL.z1; z -= 0.92) cam.face(c, [[0.01, WALL.y1, z + 0.016], [0.01, WALL.y1, z - 0.016], [0.01, WALL.y0, z - 0.016], [0.01, WALL.y0, z + 0.016]], '#2a3658');
+  c.restore();
 }
-const push = (t, m) => { const v = VIEWS.listen; const u = lin(m.a - 0.6, m.clip + 0.8, t); return camera({ ...v, eye: [v.eye[0] - 0.22 * u, v.eye[1], v.eye[2] - 0.46 * u] }); };
+/** leave 0..1 = the camera has gone past them to the right, him first and fastest */
+function people(ctx, cam, t, m, leave = 0) {
+  const wave = s2(lin(m.way - 0.4, m.way, t)) * (1 - s2(lin(m.way + 0.95, m.way + 1.35, t)));
+  const settle = q4(lin(m.a - 0.1, m.role, t));
+  const passing = (far, draw) => { ctx.save(); ctx.translate(-far * leave, 0); draw(); ctx.restore(); };
+  passing(1500, () => youListen(ctx, cam, t, m));
+  passing(1750, () => him(ctx, cam, t, settle * (1 - 0.12 * wave), wave));
+}
+const push = (t, m) => { const v = VIEWS.listen; const u = lin(m.a - 0.6, m.clip + 0.8, t); return camera({ ...v, eye: [v.eye[0] - 0.05 * u, v.eye[1], v.eye[2] - 0.17 * u], at: [v.at[0] - 0.05 * u, v.at[1], v.at[2]] }); };
 /** The scan is large here, so it says what it is */
-const labelled = (ctx) => type(ctx, 'ILLUSTRATION', 1850, 866, { size: 27, font: 'sans', weight: 500, sp: 3, align: 'right', color: '#dfe7f8', a: 0.85 });
-export function earScene(ctx, t, s) {
+const labelled = (ctx, y = 866) => type(ctx, 'ILLUSTRATION', 1850, y, { size: 27, font: 'sans', weight: 500, sp: 3, align: 'right', color: '#dfe7f8', a: 0.85 });
+export function earScene(ctx, t, s, { alone = 0 } = {}) {
   const m = when(s);
   const cam = push(t, m);
-  room(ctx, cam, t);
-  people(ctx, cam, t, m);
-  gloom(ctx, 620, 480, { a: 0.42, near: 560, far: 1500, tone: '#1c2a66' });
-  labelled(ctx);
-  words(ctx, t, [{ w: 'AJIT GOENKA', t: m.name, e: m.name + 0.7 }], 1118, 214, { size: 118, dur: 0.35 });
-  words(ctx, t, [{ w: 'RADIOLOGIST,', t: m.role, e: m.role + 0.5 }, { w: 'MAYO CLINIC', t: m.mayo, e: m.mayo + 0.6 }], 1122, 286, { size: 42, font: 'sans', weight: 600, color: '#cbd9f4', dur: 0.3 });
+  room(ctx, cam, t, { z0: cutAt(cam) });
+  joints(ctx, cam);
+  if (!alone) people(ctx, cam, t, m);
+  gloom(ctx, 700, 460, { a: 0.6, near: 460, far: 1300, tone: '#1c2a66' });
+  labelled(ctx, 84); // high up: you walk through the lower part of the picture
+  words(ctx, t, [{ w: 'AJIT GOENKA', t: m.name, e: m.name + 0.7 }], 1256, 226, { size: 112, dur: 0.35 });
+  words(ctx, t, [{ w: 'RADIOLOGIST,', t: m.role, e: m.role + 0.5 }, { w: 'MAYO CLINIC', t: m.mayo, e: m.mayo + 0.6 }], 1260, 296, { size: 42, font: 'sans', weight: 600, color: '#cbd9f4', dur: 0.3 });
 }
 
 // ── 4.44: the same room without anybody, and the frame of the interview is the lamp now ──
 const CARD = { x: 1082, y: 92, w: 716, h: 856 };
 const cardQuad = [[CARD.x, CARD.y], [CARD.x + CARD.w, CARD.y], [CARD.x + CARD.w, CARD.y + CARD.h], [CARD.x, CARD.y + CARD.h]];
 const emptyRoom = () => art('4b clip room', W, H, (c) => {
-  const cam = camera({ ...VIEWS.listen, eye: [2.19, 1.5, 2.55] });
-  room(c, cam, 0);
+  room(c, camera(VIEWS.clip), 0);
   c.fillStyle = 'rgba(8,13,38,0.62)'; // the wall steps back, so that the words on it stay readable
   c.fillRect(0, 0, W, H);
 }, 1);
@@ -152,28 +207,26 @@ export const wallToCard = way(0.55, 0.95, (ctx, u, { before, after, t, s }) => {
   const cam = push(t, m);
   const e = q4(lin(0.26, 0.94, u));
   const empty = s2(lin(0, 0.36, u));
-  before(ctx);
+  earScene(ctx, t, s, { alone: 1 });
   ctx.save();
   ctx.globalAlpha *= empty;
   ctx.drawImage(sheet(2, (c) => stageC8(c, t, null)), 0, 0, W, H);
   ctx.restore();
-  const quad = lerpQuad(wallQuad(cam), cardQuad, e);
+  const quad = lerpQuad(wallQuad(cam, cutAt(cam)), cardQuad, e);
   frame(ctx, quad, s2(lin(0.3, 0.9, u)));
-  const clip = sheet(3, after);
-  lampChange(ctx, quad, u, (c) => { // the wall gets so bright that the two in front of it are lost in the light
-    onWallQuad(c, wallPicture(), quad);
-    if (u >= 0.36) return;
-    c.save();
-    c.globalAlpha *= 1 - s2(lin(0.24, 0.36, u));
-    people(c, cam, t, m);
-    c.restore();
-  }, (c) => onWallQuad(c, clip, quad, { crop: cropOf(clip) }), [0.02, 0.3]);
+  const clip = freeze(sheet(3, after));
+  lampChange(ctx, quad, u, (c) => {
+    onWallQuad(c, wallPicture(), quad, { crop: cropFrom(cutAt(cam)) });
+    if (u < 0.26) joints(c, cam);
+  }, (c) => onWallQuad(c, clip, quad, { crop: cropOf(clip) }), [0.02, 0.24]);
+  const leave = q4(lin(-0.06, 0.5, u));
+  if (leave < 1) people(ctx, cam, t, m, leave); // the camera walks past the two, solid as they are, to the picture
   if (u > 0.86) { ctx.save(); ctx.globalAlpha *= s2(lin(0.86, 1, u)); ctx.drawImage(clip, 0, 0); ctx.restore(); }
   return null;
 });
 
 // ── 4.45: very close along the wall. Nobody is there, only the line, where the two ears were ──
-const EARS = [{ z: HIM.z + 0.05, y: 1.62 }, { z: YOU.z + 0.02, y: 1.55 }];
+const EARS = [{ z: YOU.z + 0.05, y: 1.62 }, { z: HIM.z + 0.02, y: 1.55 }];
 const nearCam = (t, m) => { const v = VIEWS.near; const u = lin(m.end - 0.4, m.e + 0.8, t); return camera({ ...v, eye: [v.eye[0] - 0.1 * u, v.eye[1], v.eye[2] - 0.22 * u] }); };
 /** The line on the screen, from the deep end of the wall to past the lens */
 export function stringAt(t, m, cam = nearCam(t, m)) {
@@ -209,7 +262,7 @@ const leaveCard = way(0.05, 0.95, (ctx, u, { before, after, t, next }) => {
   if (u >= 1) return after(ctx);
   const m = when(next);
   const e = q4(lin(0.02, 0.96, u));
-  const clip = sheet(3, before);
+  const clip = freeze(sheet(3, before));
   stageC8(ctx, t, null);
   if (u < 0.2) { ctx.save(); ctx.globalAlpha *= 1 - s2(lin(0, 0.2, u)); ctx.drawImage(clip, 0, 0); ctx.restore(); } // the two labels leave first
   ctx.save();
@@ -229,23 +282,26 @@ export const paperToWall = way(0.35, 1.2, (ctx, u, { before, after, t, s, next }
   if (u >= 1) return after(ctx);
   const m = when(next);
   const cam = push(t, m);
-  // first it comes up to us until it is larger than the picture, then it turns away to the left and we stand in the room beside it
-  const HALF = 0.46;
+  // the hands let go, it comes up to us until it is larger than the picture, then it turns away to the left and we stand in the room beside it
+  const HALF = 0.5;
   const over = [[-260, -330], [W + 180, -250], [W + 180, H + 260], [-260, H + 330]];
-  if (u < HALF) before(ctx);
+  if (u < HALF) lapScene(ctx, t, s, { away: s2(lin(0, 0.24, u)) });
   else room(ctx, cam, t, { picture: 0 });
-  const quad = u < HALF ? lerpQuad(paperQuad(), over, s2(lin(0.02, HALF, u)) ** 1.4) : lerpQuad(over, wallQuad(cam), q4(lin(HALF, 0.92, u)));
+  const turn = q4(lin(HALF, 0.92, u));
+  const z0 = mix(WALL.z0, cutAt(cam), turn); // while it turns, the part of it beside the lens leaves the picture
+  const quad = u < HALF ? lerpQuad(paperQuad(), over, s2(lin(0.17, HALF, u)) ** 1.4) : lerpQuad(over, wallQuad(cam, cutAt(cam)), turn);
   ctx.save();
-  ctx.globalAlpha *= s2(lin(0, 0.12, u));
+  ctx.globalAlpha *= s2(lin(0.09, 0.19, u)); // the print fades while the sheet still lies on your knee
   form(ctx, quad, '#f6efe4', sh(...quad[2], ...quad[0], '#c9b9c6', 0.5));
   ctx.restore();
-  const show = s2(lin(0.12, 0.42, u)); // the light behind it goes on, and what is printed on the film shows
+  const show = s2(lin(0.2, 0.44, u)); // the light behind it goes on, and what is printed on the film shows
   if (show > 0) {
     ctx.save();
     ctx.globalAlpha *= show;
-    ctx.drawImage(sheet(1, (c) => onWallQuad(c, wallPicture(), quad)), 0, 0);
+    ctx.drawImage(sheet(1, (c) => onWallQuad(c, wallPicture(), quad, { crop: cropFrom(z0) })), 0, 0);
     ctx.restore();
   }
+  if (u > 0.8) joints(ctx, cam, s2(lin(0.8, 0.94, u)));
   if (u >= HALF) { // he already stands there and comes into the picture from the right while we turn
     ctx.save();
     ctx.translate(1300 * (1 - s2(lin(HALF, 0.82, u))), 0);

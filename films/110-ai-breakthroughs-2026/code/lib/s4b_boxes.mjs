@@ -6,7 +6,7 @@ import {
 import { hand, handPath, POSE, mixPose } from '../../../../bausatz/hands.mjs';
 import { birdScene, drawBird, lastBirds, sittingBirds } from './s4b_birds.mjs';
 import { GOLD, WHO } from './look.mjs';
-import { between, camera, gloom, hair, onWallQuad, quadMap, ROUND, shadowOn, sheet, turnBy, way } from './s4b_parts.mjs';
+import { arm, between, camera, gloom, hair, handArm, onWallQuad, quadMap, ROUND, shadowOn, sheet, turnBy, way } from './s4b_parts.mjs';
 import { scan, spotPts } from './scan.mjs';
 
 const when = (s) => {
@@ -88,21 +88,50 @@ function lamp(c, cam, i, t, m) {
     c.restore();
   }
 }
+/** Five people, five ways of looking. from, to = how far beside the middle of the box they stand before and while they search, z = their distance to the wall, tilt = how far they bend to one side, in radians */
+const WAYS = [
+  { from: -0.5, to: -0.92, z: 0.66, h: 1.82, tilt: 0.03 }, // steps aside, so that we see what he sees
+  { from: 0.72, to: 0.8, z: 0.62, h: 1.66, tilt: -0.05 }, // one hand at the chin
+  { from: 0.5, to: 0.62, z: 1.5, h: 1.74, tilt: 0 }, // hands on the hips, two steps back
+  { from: -0.2, to: 0.12, z: 0.34, h: 1.62, tilt: -0.13 }, // nose at the glass
+  { from: 0.7, to: 0.9, z: 2.1, h: 1.8, tilt: 0.06 }, // scratches the back of his head
+];
+/** Their arms over the body, in its units */
+function armsOf(c, i, look, t, m) {
+  const one = (side, palm, options) => arm(c, look, [side * 98, -768], palm, { bend: side < 0 ? 1 : -1, rim: 1, lit: side > 0 ? 0.8 : 0.25, turn: 1.6, ...options });
+  if (i === 1) {
+    one(-1, [-60, -600], { bend: -1, turn: 0.2 });
+    one(1, [70, -800 + 6 * osc(t, 1, 3, 2)], { bend: -1, turn: -1.4 });
+  } else if (i === 2) {
+    one(-1, [-120, -545], { bend: 1, turn: 0.4 });
+    one(1, [120, -545], { bend: -1, turn: 2.7 });
+  } else if (i === 4) {
+    one(-1, [-124, -440]);
+    one(1, [50, -900 + 9 * Math.sin(t * 7) * s2(lin(m.fewer - 0.4, m.fewer, t))], { bend: -1, turn: -2.4 });
+  }
+}
 function team(c, cam, i, t, m) {
   const who = TEAM[i];
-  const here = lin(onAt(i, m), onAt(i, m) + 0.07, t); // nobody is seen before his lamp is on: in 4.40 there is only the first
-  if (!here) return;
+  if (i && t < m.b - 0.1) return; // in 4.40 there is only the first
+  const light = lin(onAt(i, m), onAt(i, m) + 0.12, t); // until his lamp is on he is a dark outline, never a ghost
   const lean = s2(lin(m.b + 0.2 + 0.12 * i, m.looked + 0.4 + 0.1 * i, t));
-  const X = i * GAP - mix(0.5, i < 2 ? 0.92 : 0.72, lean); // steps aside a little, so that we see what he sees
-  const Z = mix(0.86, 0.66, lean);
-  const h = [1.82, 1.68, 1.72, 1.64, 1.78][i];
+  const { from, to, z, h, tilt } = WAYS[i];
+  const [X, Z] = [i * GAP + mix(from, to, lean), mix(z + 0.2, z, lean)];
   const [x, y, k, depth] = cam.put([X, 0, Z]);
   if (depth < 0.7 || x < -700 || x > W + 500) return;
-  const nod = 0.1 * osc(t, 1, i * 2.3, 1.4);
+  const figure = (q, look) => scaled(q, x, y, (k * h) / 1000, (p) => {
+    p.rotate(tilt * lean);
+    const raised = i === 1 || i === 4;
+    if (raised) armsOf(p, i, look, t, m); // hands in front of the face lie behind the head for us
+    personF(p, 0, 0, 1000, { ...who, look, t: t + i, back: 1, away: 1, turn: [0.5, -0.45, 0.1, -0.3, 0.3][i] * lean + 0.1 * osc(t, 1, i * 2.3, 1.4), nod: [-0.05, -0.25, 0.25, -0.35, 0.1][i] * lean, arms: ['down', 'none', 'none', 'pocket', 'none'][i], l: 0.25, r: 1, shade: 0.8 });
+    if (!raised) armsOf(p, i, look, t, m);
+  });
+  if (light > 0) shadowOn(c, cam, [X, 0.01, Z], h, [0.12, 1.5], (q) => personF(q, 0, 0, 1000, { look: flatLook('#06201d'), back: 1 }), 0.7 * light);
+  if (light < 1) figure(c, flatLook('#0c2a27'));
+  if (light <= 0) return;
   c.save();
-  c.globalAlpha *= here;
-  shadowOn(c, cam, [X, 0.01, Z], h, [0.12, 1.5], (q) => personF(q, 0, 0, 1000, { look: flatLook('#06201d'), back: 1 }), 0.7);
-  personF(c, x, y, k * h, { ...who, t: t + i, back: 1, away: 1, turn: 0.35 * lean + nod, nod: -0.2 * lean, lean: 14 * lean, arms: i % 2 ? 'pocket' : 'down', l: 0.25, r: 1, shade: 0.8 });
+  c.globalAlpha *= light;
+  figure(c, who.look);
   c.restore();
 }
 
@@ -154,11 +183,10 @@ function you(ctx, t, m, u, { paper: holding = 1 } = {}) {
   ctx.translate(-1500 * away, 160 * away);
   personF(ctx, 400, 2160 + 20 * away, 2120, { ...WHO.you, t, back: 1, away: 1, arms: 'none', turn: 0.2, nod: 0.05, l: 0.2, r: 1, shade: 0.85 });
   const [hx, hy] = [BALL.x + back * 0.7, BALL.y + 92 + tremble - back * 0.4];
-  const options = { look: WHO.you.look, pose: POSE.mug, yaw: 150, roll: 14, pitch: -10, elbow: [730, 940], l: 0.9, r: 0.2, t, sleeve: 30 };
-  form(ctx, limb([[600, 600], [690, 830], [760, 930]], [150, 138, 124]), WHO.you.look.coat[0], sh(580, 960, 740, 700, WHO.you.look.coat[2], 0.8), sh(880, 700, 740, 800, WHO.you.look.coat[1], 0.7));
-  hand(ctx, hx, hy, 330, { ...options, only: 'behind' });
-  if (holding) ball(ctx, hx - 12, hy - 96, BALL.r, 0.12 * osc(t, 1, 1, 3));
-  hand(ctx, hx, hy, 330, { ...options, only: 'before' });
+  handArm(ctx, WHO.you.look, [610, 650], [838, 962], [hx, hy], 126, 330, {
+    pose: POSE.mug, yaw: 150, roll: 14, pitch: -10, l: 0.2, r: 1, t, sleeve: 30,
+    holding: (c) => holding && ball(c, hx - 12, hy - 96, BALL.r, 0.12 * osc(t, 1, 1, 3)),
+  });
   ctx.restore();
 }
 
@@ -222,7 +250,8 @@ const lapPlace = () => art('4b lap', W + 160, H + 160, (c) => {
   const coat = WHO.you.look.coat;
   form(c, (q) => blob(q, [[300, H + 90, 1], [360, 900], [560, 770], [800, 800], [950, 900], [1100, 800], [1360, 770], [1560, 900], [1620, H + 90, 1]]), coat[0], sh(300, 860, 760, 1000, coat[1], 0.7), sh(1640, 960, 1150, 1000, coat[2], 0.85));
 }, 1);
-export function lapScene(ctx, t, s, { sheetOn = 1 } = {}) {
+/** away 0..1 = both hands have left the sheet, towards us */
+export function lapScene(ctx, t, s, { away = 0 } = {}) {
   const m = when(s);
   const smooth = smoothAt(t, m);
   ctx.save();
@@ -231,12 +260,12 @@ export function lapScene(ctx, t, s, { sheetOn = 1 } = {}) {
   ctx.scale(push, push);
   ctx.translate(-W / 2, -H / 2);
   ctx.drawImage(lapPlace(), -80, -80, W + 160, H + 160);
-  if (sheetOn) onLap(ctx, smooth);
+  onLap(ctx, smooth);
   const { look } = WHO.you;
   const stroke = s2(lin(m.c - 0.2, m.careless + 0.1, t)) - s2(lin(m.careless + 0.08, m.careless + 0.34, t)) + s2(lin(m.careless + 0.34, m.e - 0.25, t)); // twice from the middle outwards
   const lift = 26 * Math.sin(Math.PI * lin(m.careless + 0.08, m.careless + 0.34, t));
-  const right = [mix(1000, 1236, stroke) + lift, mix(770, 700, stroke) - lift];
-  const left = [676 - 10 * stroke, 800 + 4 * Math.sin(t * 1.9)];
+  const right = [mix(1000, 1236, stroke) + lift + 420 * away, mix(770, 700, stroke) - lift + 760 * away];
+  const left = [676 - 10 * stroke - 420 * away, 800 + 4 * Math.sin(t * 1.9) + 700 * away];
   for (const [[x, y], side, options] of [
     [left, 'left', { pose: POSE.rest, yaw: 180, roll: 24, elbow: [420, 1230] }],
     [right, 'right', { pose: mixPose(POSE.flat, POSE.pat, 0.3), yaw: 180, roll: mix(-26, -4, stroke), elbow: [1530, 1240] }],

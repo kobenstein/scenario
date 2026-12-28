@@ -36,6 +36,7 @@ const OUTLINE = [
   [0, 72], [58, 86], [85, 142], [86, 184], [93, 196], [90, 226], [78, 232], [62, 274], [47, 294, 1], [50, 334], [66, 364], [150, 392], [232, 424], [272, 500], [290, 640], [306, 800], [312, 960], [318, 1180],
   [232, 1180, 1], [226, 960], [212, 800], [196, 640, 1], [186, 700], [170, 790], [178, 900], [206, 1020], [214, 1180, 1],
 ];
+const BETWEEN = [[196, 632], [226, 800], [240, 960], [246, 1180], [200, 1180], [190, 1020], [164, 900], [156, 790], [172, 700]];
 const outline = (c) => blob(c, [...OUTLINE, ...OUTLINE.slice(1).reverse().map(([x, y, hard]) => [-x, y, hard])].map(([x, y, hard]) => [BX + x, y, hard]), { k: 0.5 });
 
 const RIBS = memo('4b ribs', () => [0, 1, 2, 3, 4, 5, 6, 7].flatMap((i) => [-1, 1].map((side) => {
@@ -83,6 +84,7 @@ const breath = (t) => 3 * Math.sin(t * 1.85);
 function person(ctx, t, m, { bare = 0 } = {}) {
   const glow = 0.86 + 0.05 * osc(t, 1, 2, 1.6);
   const u = s2(lin(m.of - 0.2, m.name + 0.2, t));
+  for (const side of [-1, 1]) form(ctx, BETWEEN.map(([x, y]) => [BX + side * x, y]), '#2b1437', sh(BX + side * 200, 1180, BX + side * 200, 700, '#5b2f55', 0.5)); // the curtain between arm and body lies in the shadow of both
   form(ctx, outline, '#0f0d26', sh(BX - 330, 0, BX - 235, 0, '#e59a92', 0.75), sh(BX + 330, 0, BX + 235, 0, '#e59a92', 0.75), sh(0, 60, 0, 200, '#5a3560', 0.5));
   ctx.save();
   ctx.beginPath();
