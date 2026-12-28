@@ -10,7 +10,7 @@
 // Posture lean −1..1 backwards, turn and nod as in personS and personF. Reach out: near: [x, y] or far: [x, y] = where that palm lies (S.05: the fingertips on the stone).
 // Light   l, r 0..1 = lit edge on the left and right side of the picture, shade 0..1. rim = colour of the light on the metal. ground 0..1 = the dark where tyres touch the floor.
 // Shadow  flat: '#0b0f2a' paints her and the chair as one silhouette, ready for castShadow({ fig }) or shadowOn().
-import { blob, flatLook, form, limb, mix, mixHex, personF, personS, s2, scaled, sh } from '../../../../bausatz/index.mjs';
+import { blob, flatLook, form, limb, lin, mix, mixHex, personF, personS, s2, scaled, sh } from '../../../../bausatz/index.mjs';
 import { WHO } from './look.mjs';
 import { arm, contact } from './s2a_parts.mjs';
 
@@ -221,6 +221,27 @@ export function chairF(ctx, x, y, h, { back = 0, flat = null, rim = '#ffe3b4', l
   });
 }
 
+/** Her hair from behind, over a head with short hair: it falls to the collar, strands follow the round of the head. turn −1..1 as in personF: the ear and the cheek of that side come into view */
+function bobBack(c, [x, y], { turn, nod, l, r, rim, shade, flat }) {
+  const hair = flat ?? WHO.kyra.look.hair;
+  const [lit, deep] = [mixHex(hair, rim, 0.5), mixHex(hair, '#0c0616', 0.55)];
+  const side = Math.sign(turn) || 1;
+  const seen = lin(0.25, 0.75, Math.abs(turn));
+  c.save();
+  c.translate(x, y - 6 * nod);
+  c.rotate(0.07 * turn);
+  if (seen > 0) form(c, (q) => blob(q, [[side * 30, -18], [side * (50 + 13 * seen), -8], [side * (52 + 15 * seen), 18], [side * (44 + 8 * seen), 44], [side * 26, 50]]), flat ?? WHO.kyra.look.skin[0], !flat && sh(side * 74, 0, side * 40, 0, WHO.kyra.look.skin[1], 0.7 * (side > 0 ? r : l)));
+  const cut = 9 * seen * side; // the hair turns with her
+  form(c, (q) => blob(q, [[-cut - 4, -72], [38 - cut, -62], [61 - cut, -28], [67 - cut, 14], [70 - cut, 58], [52 - cut, 74], [34 - cut, 66], [8 - cut, 76], [-22 - cut, 67], [-48 - cut, 75], [-69 - cut, 60], [-67 - cut, 14], [-62 - cut, -28], [-42 - cut, -62]]), hair,
+    !flat && sh(0, 96, 0, 18, deep, shade), !flat && sh(-78, -30, -34, -14, lit, 0.8 * l), !flat && sh(78, -30, 34, -14, lit, 0.8 * r));
+  if (!flat) { // a few strands, uneven, off a parting that lies beside the middle
+    for (const [out, high, low, wide, bright] of [[-50, -34, 62, 2.6, 0], [-27, -52, 58, 1.8, 1], [6, -46, 68, 2.8, 0], [38, -30, 56, 2, 1], [55, -12, 64, 2.4, 0]]) {
+      form(c, limb([[mix(-14, out, 0.45) - cut, high], [out - cut, mix(high, low, 0.4)], [out * 1.02 - cut, mix(high, low, 0.75)], [out * 0.94 - cut, low]], [0.6, wide, wide, 0.8]), mixHex(hair, bright ? rim : deep, bright ? 0.1 : 0.4));
+    }
+  }
+  c.restore();
+}
+
 /**
  * From the front, or with back: 1 from behind. hands: [[x, y], [x, y]] = left and right palm in the picture, null = in her lap (from behind: on the rims' tops with drive, else out of sight)
  * away as in personF: with back it has to stay 1 while the head turns through the middle · lap(c) paints what lies on her knees, under the hands
@@ -238,7 +259,8 @@ export function kyraF(ctx, x, y, h, {
     if (back) { // legs and casters lie behind the chair
       if (!drive && !hands) [0, 1].forEach(drawArm);
       for (const side of [-1, 1]) casterF(c, side, light);
-      personF(c, 0, -64, 1000, { t, look: dressed, hair: WHO.kyra.hair, sit: 1, back: 1, arms: 'none', turn, nod, away, lean, l, r, shade });
+      personF(c, 0, -64, 1000, { t, look: dressed, hair: 'short', sit: 1, back: 1, arms: 'none', turn, nod, away, lean, l, r, shade });
+      bobBack(c, [lean + 6 * turn, -822], { turn, nod, l, r, rim, shade, flat });
       bar(c, -126, -276, 126, -276, 16, light, METAL.cloth);
       bar(c, -218, -R, 218, -R, 8, light);
       backrest(c, light);

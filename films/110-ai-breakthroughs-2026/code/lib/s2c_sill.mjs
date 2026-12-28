@@ -2,14 +2,13 @@
 // 2.73: the wall beside it, notes of appointments nailed over each other like shingles, FIFTEEN YEARS of them in the evening light.
 // 2.74: the phone in the dark, close. Everything rests, only the phone hums and wanders towards the edge, and her hand catches it.
 import {
-  art, at, bk, blob, circlePts, form, H, halo, limb, lin, mix, orb, osc, plate, prng, q4, rgba, ring, rrPts, s2, sh, soft, spoken, type, W, words,
+  art, at, bk, blob, circlePts, form, H, halo, limb, lin, mix, mixHex, orb, osc, plate, prng, q4, rgba, ring, s2, sh, soft, spoken, type, W, words,
 } from '../../../../bausatz/index.mjs';
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
-import { greyField, kyrasTab } from './s2c_field.mjs';
 import { kyraF } from './kyra.mjs';
 import { WHO } from './look.mjs';
 import { lying } from './phone.mjs';
-import { carried, gloom, graded, onWallQuad } from './s2c_parts.mjs';
+import { dusk, gloom, graded, inside, onWallQuad, sheet, way } from './s2c_parts.mjs';
 
 // ── 2.66 ──
 /** Her window on the screen, x, y, w, h of the glass, and the phone where it comes to lie: middle of its underside and length */
@@ -60,9 +59,10 @@ const curtain66 = () => soft('2c sill curtain', 420, 1200, (c) => {
   for (const x of [150, 240, 330]) form(c, limb([[x, -20], [x + 16, 500], [x - 16, 1200]], [8, 16, 22]), '#3b2836');
 }, 7);
 
-export const byTheWindow = graded(herSill, { x: 1180, y: 420, r: 1200, near: '#fbf4ee', far: '#7a6284' });
-/** empty = only the room and its window, without her and her phone */
-function herSill(ctx, t, s, { empty = false } = {}) {
+const ROSE = { x: 1180, y: 420, r: 1200, near: '#fbf4ee', far: '#7a6284' };
+export const byTheWindow = graded(herSill, ROSE);
+/** empty = only the room and its window, without her and her phone · beyond(c) paints over what lies behind the glass, bars 0..1 = how far the bars and the board of the window are there, low = px she and her phone still are below their place */
+function herSill(ctx, t, s, { empty = false, beyond = null, bars = 1, low = 0 } = {}) {
   const lay = s.w('stopped');
   const drift = lin(s.a - 0.6, s.b, t);
   ctx.save();
@@ -80,8 +80,16 @@ function herSill(ctx, t, s, { empty = false } = {}) {
   ctx.restore();
   ctx.drawImage(outside(), vx, vy, vw, vh);
   halo(ctx, 1300, 300, 620, '#fff0dc', 0.42);
+  if (beyond) {
+    ctx.save();
+    beyond(ctx);
+    ctx.restore();
+  }
   ctx.drawImage(wall66(), -40, -40);
+  ctx.save();
+  ctx.globalAlpha *= bars;
   ctx.drawImage(sill(), -40, -40);
+  ctx.restore();
   if (empty) {
     ctx.restore();
     return;
@@ -93,18 +101,41 @@ function herSill(ctx, t, s, { empty = false } = {}) {
   const k = 1.5;
   const [kx, ky] = [570, 1490];
   const unit = ([x, y]) => [(x - kx) / k, (y - ky) / k];
+  ctx.save();
+  ctx.translate(-0.5 * low, low);
   halo(ctx, 640, 1060, 760, '#1d1520', 0.75, { op: 'source-over', flat: 0.34 });
   lying(ctx, px, py, long, { above: 24, l: 0.3, r: 0.7, top: 0.9 });
   const palm = [mix(px - 76, kx + 214 * k, away), mix(py - 26, ky - 382 * k, away)];
   kyraF(ctx, kx, ky, 1000 * k, { t, back: 1, turn: mix(0.7, 0.42, away), away: 1, nod: mix(-0.35, 0.16, away), hands: [[-216, -378], unit(palm)], l: 0.35, r: 1, shade: 0.75, rim: '#ffe6d2' });
-  ctx.drawImage(curtain66(), 1610 + 6 * Math.sin(t * 0.9), -40, 420, 1200);
+  ctx.restore();
+  ctx.drawImage(curtain66(), 1610 + 0.5 * low + 6 * Math.sin(t * 0.9), -40, 420, 1200);
   ctx.restore();
 }
-/** Where the phone lies on the screen in 2.66 */
-const phone66 = (t, s) => { const d = lin(s.a - 0.6, s.b, t); const z = 1.02 + 0.045 * d; return [1084 - 52 * d + (PHONE[0] - 1060) * z, 500 + (PHONE[1] - 26 - 500) * z, PHONE[2] * z]; };
-/** 2.65 → 2.66: the tab with UNKNOWN on it is the phone in her hand */
-export const tabToPhone = carried(0.55, 1.05, {
-  from: () => kyrasTab(), to: phone66, old: (ctx, t, s) => greyField(ctx, t, s, { gone: true }), ring: (x, y, w, e) => rrPts(x - w / 2, y - w * mix(0.2, 0.17, e), w, w * mix(0.4, 0.3, e), w * 0.06, 60), glare: '#f6f1e4', arc: 40, open: [0.42, 1],
+/** 2.65 → 2.66: we go backwards, and the field lies outside her window: she sits before it. Then only the garden is left of it */
+export const backToHer = way(0.55, 1.15, (ctx, u, { before, t, next }) => {
+  const e = q4(u);
+  const field = sheet(0, before);
+  const drift = lin(next.a - 0.6, next.b, t);
+  const own = 1.02 + 0.045 * drift;
+  const [gx, gy, gw, gh] = GLASS;
+  const [x, y] = [1084 - 52 * drift + (gx + gw / 2 - 1060) * own, 500 + (gy + gh / 2 - 500) * own]; // the middle of the glass in the finished picture
+  const z = Math.exp(mix(Math.log(W / (gw * own)), 0, e));
+  ctx.save();
+  ctx.translate(mix(W / 2, x, e), mix(H / 2, y, e));
+  ctx.scale(z, z);
+  ctx.translate(-x, -y);
+  herSill(ctx, t, next, { bars: s2(lin(0.05, 0.4, u)), low: 460 * (1 - q4(lin(0.04, 0.72, u))), beyond: (c) => {
+    c.globalAlpha *= 1 - s2(lin(0.42, 0.95, u));
+    c.save(); // its sky once more above it, mirrored
+    c.translate(0, 2 * gy + 1);
+    c.scale(1, -1);
+    c.drawImage(field, gx, gy, gw, gh);
+    c.restore();
+    c.drawImage(field, gx, gy, gw, gh);
+  } });
+  ctx.restore();
+  const evening = s2(lin(0, 0.6, u));
+  dusk(ctx, { ...ROSE, near: mixHex('#ffffff', ROSE.near, evening), far: mixHex('#ffffff', ROSE.far, evening) });
 });
 
 // ── 2.73: the wall of notes ──
@@ -172,7 +203,8 @@ function wall(ctx, t, s) {
 }
 
 // ── 2.74: the phone in the dark ──
-const EDGE = 1452; // the end of the sill
+const [EDGE, SILL] = [1180, 800]; // where the sill ends, and its front edge
+const TOP = 748; // the phone lies here, in the middle of the sill
 const nightSill = () => art('2c night sill', W + 80, H + 80, (c) => {
   c.translate(40, 40);
   // the garden at night behind the glass: the moon stands left outside the picture, the path is pale
@@ -187,75 +219,114 @@ const nightSill = () => art('2c night sill', W + 80, H + 80, (c) => {
     for (const [dx, dy, r] of [[-34, -130, 46], [26, -150, 54], [-4, -190, 48], [52, -112, 34]]) form(c, circlePts(x + dx * s, y + dy * s, r * s, 24), '#0f1a50', orb(x + dx * s - 20 * s, y + dy * s - 18 * s, r * s, '#5a76d2', 0.65));
   }
   // the bars of the window
-  for (const [x0, x1] of [[1176, 1214]]) form(c, [[x0, -40], [x1, -40], [x1, 780], [x0, 780]], '#0b1038', sh(x0 - 6, 300, x0 + 16, 300, '#8fa6ee', 0.8));
-  form(c, [[-40, 712], [W + 40, 676], [W + 40, 724], [-40, 762]], '#0b1038', sh(0, 690, 0, 730, '#8fa6ee', 0.6));
-  form(c, [[-40, 726], [EDGE - 60, 706], [EDGE, 800], [-40, 900]], '#33448e', sh(500, 700, 700, 900, '#8fa6ee', 0.6), sh(1500, 760, 1000, 780, '#141b4c', 0.5));
-  form(c, [[-40, 900], [EDGE, 800], [EDGE + 4, 884], [-40, 1010]], '#1a2358', sh(0, 1000, 60, 880, '#080b26', 0.8));
-  form(c, [[EDGE - 60, 706], [EDGE - 52, 706], [EDGE + 8, 800], [EDGE + 4, 884], [EDGE, 800]], '#a9bcf8');
-  form(c, [[-40, 1010], [EDGE + 4, 884], [EDGE - 40, 1160], [-40, 1160]], '#0b0f33');
+  for (const [x0, x1] of [[596, 630]]) form(c, [[x0, -40], [x1, -40], [x1, 720], [x0, 720]], '#0b1038', sh(x0 - 6, 300, x0 + 16, 300, '#8fa6ee', 0.8));
+  // the wall beside the window, and below the sill only depth: it gets darker and darker, and far down the moon lies on the floor
+  form(c, [[1330, -40], [W + 40, -40], [W + 40, H + 40], [-40, H + 40], [-40, 690], [1330, 690]], '#1b2560', sh(1300, 300, 1900, 420, '#0d1338', 0.8), sh(0, 1000, 0, 700, '#05071c', 1));
+  form(c, [[1330, -40], [1372, -40], [1372, 696], [1330, 690]], '#5a72c8', sh(1384, 300, 1340, 300, '#1b2560', 0.6));
+  c.drawImage(soft('2c night floor', 900, 320, (q) => {
+    for (const [a, b] of [[150, 390], [430, 670]]) form(q, [[a, 70], [b, 70], [b + 70, 270], [a + 70, 270]], '#4a62ba');
+    for (let i = 0; i < 7; i++) form(q, [[90 + i * 104, 40], [95 + i * 104, 40], [170 + i * 104, 300], [163 + i * 104, 300]], '#0a0e30');
+  }, 20), 1250, 905, 520, 170);
+  // the sill: its front edge, and where it ends
+  form(c, [[-40, 684], [EDGE - 74, 684], [EDGE, SILL], [-40, SILL]], '#3d50a2', sh(300, 660, 560, SILL, '#8fa6ee', 0.7), sh(EDGE + 60, 760, EDGE - 420, 760, '#1c2662', 0.4));
+  form(c, [[-40, SILL], [EDGE, SILL], [EDGE, SILL + 66], [-40, SILL + 66]], '#1a2358', sh(0, SILL + 80, 0, SILL - 6, '#080b26', 0.8));
+  form(c, [[-40, SILL + 66], [EDGE - 26, SILL + 66], [EDGE - 26, SILL + 112], [-40, SILL + 150]], '#070a22');
+  form(c, [[-40, SILL - 3], [EDGE, SILL - 3], [EDGE, SILL + 3], [-40, SILL + 3]], '#a9bcf8');
+  form(c, [[EDGE - 78, 684], [EDGE - 72, 684], [EDGE + 4, SILL], [EDGE + 4, SILL + 66], [EDGE - 4, SILL + 66], [EDGE - 4, SILL + 2]], '#d3deff');
 });
 const pot = () => soft('2c night pot', 560, 1000, (c) => {
   form(c, [[60, 560], [440, 560], [380, 1000], [120, 1000]], '#0c1036', sh(470, 700, 300, 720, '#7f97ea', 0.7));
   form(c, [[36, 500], [466, 500], [454, 580], [46, 580]], '#121847', sh(490, 540, 330, 540, '#8fa6ee', 0.75));
   for (const [x, y, bend, wide] of [[200, 60, -110, 34], [260, 0, 10, 38], [320, 80, 130, 34], [170, 240, -150, 30], [350, 250, 170, 30]]) form(c, limb([[250, 520], [mix(250, 250 + bend, 0.4), mix(520, y, 0.6)], [x + bend, y]], [8, wide, 4]), '#0f1540', sh(420, 200, 260, 240, '#6f88dc', 0.55));
 }, 9);
-const RING = [
-  [660.04, 660.5], [660.86, 661.32], // two hums
-];
-const EDGE_AT = 661.12;
-/** 0..1 how strongly it hums at t */
-const hums = (t) => Math.max(...RING.map(([a, b]) => s2(lin(a, a + 0.05, t)) * (1 - s2(lin(b, b + 0.22, t)))));
-const travelled = (t) => RING.reduce((sum, [a, b]) => sum + lin(a, b, t), 0) / 2;
-/** The phone on the night sill: middle of its underside, how far it hangs over, 0..1 caught */
+// seconds from the word "rang": two hums push it on until half of it hangs over, it sways on the edge, goes over, and is caught
+const HUMS = [[-0.24, 0.16], [0.38, 0.76]];
+const [OVER, CAUGHT] = [1.26, 1.5];
+const LONG = 560;
+/** 0..1 how strongly it hums, now = seconds from "rang" */
+const humming = (now) => Math.max(...HUMS.map(([a, b]) => s2(lin(a, a + 0.05, now)) * (1 - s2(lin(b, b + 0.2, now)))));
+/** How far it leans over the edge while it still lies on it, radians */
+const leaning = (now) => 0.035 * s2(lin(0.6, 0.78, now)) + 0.075 * Math.sin(Math.PI * lin(0.76, 1.12, now)) ** 2 + 0.16 * lin(1.08, OVER, now) ** 2;
+/** The phone in the night: middle of its underside on the picture, a = how far it is turned, held 0..1 = in her hand */
 function phone74(t, s) {
-  const catching = q4(lin(s.w('rang') + 1.0, s.w('rang') + 1.42, t));
-  const go = travelled(Math.min(t, EDGE_AT + 0.3));
-  const tremble = hums(t) * (1 - catching);
-  return { x: mix(700, 1330, go) + 3.2 * tremble * Math.sin(t * 150), y: mix(806, 792, go) + 1.6 * tremble * Math.sin(t * 190), catching, tremble };
+  const now = t - s.w('rang');
+  const tremble = humming(now) * (now < OVER ? 1 : 0);
+  const out = 640 + 290 * lin(...HUMS[0], now) + 262 * lin(...HUMS[1], now) + 12 * lin(0.76, OVER, now) - EDGE; // its middle, seen from the edge
+  const a = leaning(Math.min(now, OVER));
+  const lies = [EDGE + out * Math.cos(a) + 3 * tremble * Math.sin(t * 150), TOP + out * Math.sin(a) + 1.6 * tremble * Math.sin(t * 190), a];
+  if (now <= OVER) return { x: lies[0], y: lies[1], a, tremble, held: 0 };
+  const fall = lin(OVER, CAUGHT, now);
+  const held = q4(lin(CAUGHT + 0.06, CAUGHT + 0.75, now));
+  const give = 26 * Math.sin(Math.PI * lin(CAUGHT, CAUGHT + 0.24, now)); // her hand gives a little under it
+  return {
+    x: mix(lies[0] + 58 * fall, 1262, held), y: mix(lies[1] + 118 * fall * fall + give, 716, held), a: mix(mix(lies[2], 0.5, fall ** 1.4), -0.05, held), tremble: 0, held,
+  };
 }
 export function rings(ctx, t, s) {
   const p = phone74(t, s);
-  const near = q4(lin(s.a - 0.3, s.w('rang') + 1.2, t));
-  const glow = Math.max(hums(t), 0.55 * lin(s.w('rang') - 0.05, s.w('rang') + 0.15, t));
+  const now = t - s.w('rang');
+  const near = q4(lin(-0.3, 1.1, now)) * (1 - q4(lin(CAUGHT + 0.02, CAUGHT + 0.85, now))); // we lean towards the edge, and back when it is safe
+  const glow = Math.max(humming(now), 0.5 * lin(-0.24, -0.1, now));
   const speaks = lin(s.w('We') - 0.35, s.w('We') + 0.25, t);
+  const z = 1.02 + 0.44 * near;
   ctx.save();
-  ctx.translate(960, 640);
-  ctx.scale(1 + 0.05 * near, 1 + 0.05 * near);
-  ctx.translate(-960 - 24 * near, -640);
+  ctx.translate(mix(960, 940, near), mix(540, 600, near));
+  ctx.scale(z, z);
+  ctx.translate(-mix(960, EDGE, near), -mix(540, 740, near));
   ctx.drawImage(nightSill(), -40, -40);
   // the light from under the phone climbs the wall: there her words will stand
-  halo(ctx, mix(p.x, 900, speaks), mix(560, 380, speaks), mix(620, 980, speaks), '#a9c4ff', 0.34 * glow + 0.3 * speaks, { flat: 0.62, grain: 0.4 });
-  halo(ctx, p.x, p.y - 8, 640, '#cfe0ff', 0.75 * glow, { flat: 0.24, grain: 0.4 });
-  const lift = p.catching;
-  const settle = q4(lin(s.w('rang') + 1.5, s.w('rang') + 2.6, t));
-  const [x, y] = [p.x + 24 * settle, p.y + 14 * lift - 40 * settle];
-  const tip = 0.13 * s2(lin(EDGE_AT - 0.05, EDGE_AT + 0.24, t)) * (1 - 0.8 * settle);
+  halo(ctx, mix(p.x, 800, speaks), mix(600, 380, speaks), mix(620, 980, speaks), '#a9c4ff', 0.3 * glow + 0.3 * speaks, { flat: 0.62, grain: 0.4 });
+  halo(ctx, p.x, p.y - 8, 620, '#cfe0ff', 0.7 * glow, { flat: 0.24, grain: 0.4 });
+  const spill = lin(EDGE, EDGE + 60, p.x) * (1 - p.held); // over the edge its light falls into the depth
+  if (spill > 0) halo(ctx, EDGE + 190, 960, 420, '#8fb0ff', 0.42 * spill * glow, { flat: 1.4, grain: 0.4 });
   const lies = () => {
     ctx.save();
-    ctx.translate(EDGE, 800);
-    ctx.rotate(-0.07 + tip);
-    ctx.translate(-EDGE, -800);
-    lying(ctx, x, y + 12, 600, { above: 15, light: Math.max(glow, 0.9 * speaks), run: (t - s.a) * 0.62, l: 0.2, r: 0.4, top: 0.55, colour: '#f3f8ff' });
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.a);
+    lying(ctx, 0, 0, LONG, {
+      above: 15, light: Math.max(glow, 0.9 * speaks), run: (t - s.a) * 0.62, l: 0.2, r: 0.4, top: 0.55, colour: '#f3f8ff', shadow: rgba('#080a28', 0.5 * (1 - lin(0.02, 0.1, p.a)) * (1 - p.held)),
+    });
     ctx.restore();
   };
-  // her open hand comes from the right, under the end that tips over the edge, and the thumb closes over it
-  const come = q4(lin(s.w('rang') + 0.62, s.w('rang') + 1.2, t));
+  // only now that it falls her hand is there, from below, and the thumb closes over it
+  const come = q4(lin(OVER - 0.2, CAUGHT, now));
   if (come > 0) {
-    const close = s2(lin(s.w('rang') + 1.12, s.w('rang') + 1.5, t));
-    const [hx, hy] = [mix(2300, x + 366, come), mix(1240, y + 98, come)];
-    const options = { look: WHO.kyra.look, pose: mixPose(POSE.bowl, POSE.flat, 0.5 - 0.35 * close), side: 'left', yaw: 62, pitch: 0, roll: -84, elbow: [2160, 1120], l: 0.9, r: 0.1, top: 0.25, under: 0.1, shade: 0.8, sleeve: 60, t };
-    hand(ctx, hx, hy, 620, { ...options, only: 'behind' });
+    const close = s2(lin(CAUGHT - 0.06, CAUGHT + 0.22, now));
+    const turned = p.a * 0.6;
+    const [hx, hy] = [p.x + mix(700, 344 * Math.cos(turned) - 90 * Math.sin(turned), come), p.y + mix(760, 344 * Math.sin(turned) + 92 * Math.cos(turned), come)];
+    const options = {
+      look: WHO.kyra.look, pose: mixPose(POSE.bowl, POSE.flat, 0.5 - 0.35 * close), side: 'left', yaw: 62, pitch: 4, roll: -84 + (turned * 180) / Math.PI, elbow: [hx + 760, hy + 420],
+      l: 0.9, r: 0.1, top: 0.25, under: 0.1, shade: 0.8, sleeve: 60, t,
+    };
+    hand(ctx, hx, hy, 600, { ...options, only: 'behind' });
     lies();
-    hand(ctx, hx, hy, 620, { ...options, only: 'before' });
+    hand(ctx, hx, hy, 600, { ...options, only: 'before' });
   } else lies();
-  ctx.drawImage(pot(), -120, 150, 560, 1000);
+  ctx.drawImage(pot(), -180 - 90 * near, 150, 560, 1000);
   ctx.restore();
   const ink = { size: 136, color: '#f2f6ff', dur: 0.42 };
   words(ctx, t, spoken(s.T, 'We', 'some', s.a, { 0: '“We', 1: 'have', 2: 'some' }), 372, 262, ink);
   words(ctx, t, spoken(s.T, 'news', 'you', s.a, { 0: 'news', 1: 'for', 2: 'you.”' }), 424, 416, ink);
 }
-/** 2.73 → 2.74: one note lets go of the wall, falls and lies there as the phone */
-export const noteToPhone = carried(0.62, 1.12, {
-  from: (t) => [1010 + 6 * Math.sin(t * 9), 470, 250], to: (t, s) => { const p = phone74(t, s); return [p.x, p.y + 6, 600]; },
-  ring: (x, y, w, e) => rrPts(x - w / 2, y - w * mix(0.5, 0.16, e), w, w * mix(1, 0.2, e), w * 0.04, 60), glare: '#f7ead0', arc: 90, fly: 0.6, open: [0.42, 1],
+/** 2.73 → 2.74: the sun goes down in the window at the end of the wall, and we go up to it. The phone lies on its sill */
+export const wallToSill = way(0.62, 1.12, (ctx, u, { before, after, t, s }) => {
+  const edge = along(lin(s.a - 0.7, s.b + 0.35, t))[1][0];
+  const e = q4(lin(0, 0.95, u));
+  const z = Math.exp(Math.log(7.8) * e);
+  const [cx, cy] = [edge + 187, 430]; // the middle of that window
+  const [gx, gy] = [mix(cx, 900, e), mix(cy, 540, e)];
+  const near = ([x, y]) => [gx + (x - cx) * z, gy + (y - cy) * z];
+  const [old, fresh] = [sheet(0, before), sheet(1, after)];
+  ctx.drawImage(old, ...near([0, 0]), W * z, H * z);
+  const night = s2(lin(0.04, 0.5, u));
+  ctx.save();
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.fillStyle = mixHex('#ffffff', '#2c3a86', night);
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+  const k = mix(0.72, 1, e);
+  inside(ctx, [[edge + 44, 190], [edge + 330, 60], [edge + 330, 800], [edge + 44, 740]].map(near), (c) => {
+    c.globalAlpha *= s2(lin(0.02, 0.4, u));
+    c.drawImage(fresh, gx - 900 * k, gy - 540 * k, W * k, H * k);
+  });
 });
