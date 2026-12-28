@@ -93,6 +93,13 @@ Vergleich: #111 brauchte in Konto B 47 bis 49 Prozentpunkte auf max, ab einem zu
 | Teil 3 benotet und umgebaut | Motion-Kritik #110 Teil 3 Runde 1 | claude-opus-5-6 | high | 1 Std. 28 | 126.324 |
 | Teil 1a gebaut (34 Bilder) | Animation #110 Teil 1a (Plätze 29 bis 25) | claude-opus-5-6 | high | 2 Std. 9 | 322.290 |
 | Teil 4a gebaut (24 Bilder) | Animation #110 Teil 4a (Plätze 3 und 2) | claude-opus-5-6 | high | 2 Std. 26 | 85.986 |
+| Hook, Schlussnote | Motion-Kritik #110 Hook Schlussnote | claude-opus-5-6 | high | 4 Min | 170.811 |
+| Teil 3, Schlussnote | Motion-Kritik #110 Teil 3 Schlussnote | claude-opus-5-6 | high | 9 Min | 255.241 |
+| Teil 1a benotet und umgebaut | Motion-Kritik #110 Teil 1a Runde 1 | claude-opus-5-6 | high | 1 Std. 22 | 343.708 |
+| Teil 4a benotet und umgebaut | Motion-Kritik #110 Teil 4a Runde 1 | claude-opus-5-6 | high | 38 Min | 204.910 |
+| Teil 1b gebaut (29 Bilder) | Animation #110 Teil 1b (Plätze 24 bis 21) | claude-opus-5-6 | high | 1 Std. 40 | 367.351 |
+| Teil 4b gebaut (31 Bilder) | Animation #110 Teil 4b (Platz 1) | claude-opus-5-6 | high | 2 Std. 9 | 240.139 |
+| Geräusche für fünf Teile | Geräusche #110 aus Code, erster Teil | claude-opus-5-6 | high | 1 Std. 1 | 310.918 |
 
 | Zeitpunkt (Wien) | Wochenguthaben verbraucht | was dazwischen lief |
 |---|---|---|

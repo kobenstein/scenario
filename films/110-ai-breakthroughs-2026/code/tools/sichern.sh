@@ -11,6 +11,7 @@ case $part in
   s1a) files+=(lib/{whale,stone}.mjs) ;;
   s2c) files+=(lib/{kyra,balloon}.mjs) ;;
   s3) files+=(lib/phone.mjs) ;;
+  ton) files=(audio/sfx/*.{py,json,md} audio/mix.py audio/README.md docs/bau-notizen/ton.md) ;;
 esac
 for file in "${files[@]}"; do [ -f "$file" ] && git add -- "$file"; done
 git diff --cached --quiet && { echo 'nichts Neues'; exit 0; }

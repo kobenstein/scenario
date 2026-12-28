@@ -88,3 +88,11 @@
 - Jeder Innenraum braucht eine Lichtquelle und eine dunkle Seite. `lib/s3_light.mjs` legt das um alle Szenen eines Teils.
 - `arms: 'reach'` springt aus `'down'`: mit kleinem `raise` beginnen oder `my.armTo` nehmen. `kf` startet ohne eigene Kurve mit voller Geschwindigkeit, das sieht man als Ruck.
 - Bei u = 1 ist ein Übergang genau das neue Bild. Hunderte kleine Formen in Häufchen zu 24 füllen (`inHeaps` in `lib/s1a_hall.mjs`), das ist dreimal so schnell. Schlüssel von `art`, `soft`, `memo` gelten für den ganzen Film: mit dem Teilnamen beginnen.
+- **Aus den Kritiken an 1a (7) und 4a (7,5), Hook und Teil 3 (8):** Der weiche Rand eines Übergangs (0,13 s) macht aus Menschen Geister. Mit Menschen im Bild 0,04 bis 0,06 s und sie hereinkommen lassen. Fahrten durch eine Fläche über deren Kante oder einen Gegenstand lösen (`passHem` in `lib/s4a_yard.mjs`), nie über Durchsichtigkeit.
+- Vor jedem Kopf und jeder Hand prüfen, was genau dahinter liegt. Das eine wichtige Wort bekommt den freiesten Platz. Flache Hand an der Stirn liest sich als Gruß.
+- Bewegte Arme Bild für Bild ansehen: Ellbogen klappen in zwei Bildern um, kein Werkzeug meldet es. Nähte zwischen geschobenen Bildern ebenso: keine gerade Bildkante, kein schwarzer Streifen.
+- Bei Verwandlungen zuerst das Material wechseln, dann die Form. Schein nie über Gesichter legen, nur an Kanten.
+- Keine Reihe gleicher Rücken: staffeln, gehen lassen, etwas tun lassen. Auch ruhige Bilder brauchen Bewegung, die zur Geschichte gehört (Median 0,8). Das haben 1a, 1b und 4b verfehlt.
+- Zu hell waren bisher fast alle Teile (Ziel 79 bis 90). Warme und helle Orte (Hängematte, Frühling, Papier) von Anfang an mit tiefer Sonne und dunkler Seite bauen, statt sie am Ende abzudunkeln.
+- **Speicher:** Ein Blatt aus `sheet()`, das in vielen Stücken gemalt wird, braucht `freeze(sheet(…))`, sonst kostet ein einziges Bild bis 8 GB. Eine Hilfsfläche nie zweimal im selben Bild bemalen. `render.mjs --snap` nie ohne `--dir`.
+- `fromClip` muss ein Objekt `{ k, lead, dur, fn }` sein, eine Funktion wird still übergangen und gibt einen harten Schnitt.
