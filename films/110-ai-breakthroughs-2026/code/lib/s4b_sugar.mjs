@@ -155,7 +155,7 @@ export function trailScene(ctx, t, s) {
 }
 
 // ── 4.52 ⇒ 4.53: grains of sugar from the donut trickle down the wall, the camera follows them to the floor ──
-export const grainsToTrail = way(0.16, 1.1, (ctx, u, { before, after, t, s, next }) => {
+export const grainsToTrail = way(0.02, 1.0, (ctx, u, { before, after, t, s, next }) => {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const e = q4(lin(0.06, 0.96, u));
@@ -175,7 +175,7 @@ export const grainsToTrail = way(0.16, 1.1, (ctx, u, { before, after, t, s, next
     const top = mix(300, -60, e);
     const [px, py] = [mix(1050, tx, e) + off * mix(26, 46, v), mix(top, Math.min(H + 40, ty + edge), v * v)];
     const w = mix(2.4, 5, w0);
-    form(ctx, [[px - w, py], [px, py - w * 1.7], [px + w, py], [px, py + w * 1.7]], rgba('#ffffff', on * (1 - lin(0.86, 1, u) * lin(0.3, 0, v))));
+    form(ctx, [[px - w, py], [px, py - w * 1.7], [px + w, py], [px, py + w * 1.7]], rgba('#ffffff', on * (1 - lin(0.8, 0.95, u))));
   }
   return null;
 });

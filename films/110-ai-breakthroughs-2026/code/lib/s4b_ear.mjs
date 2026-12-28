@@ -195,15 +195,16 @@ export function stringScene(ctx, t, s, { bare = 0 } = {}) {
     halo(ctx, x, sy, k * 0.16, '#f4e2cf', 0.3, { grain: 0.2 });
   }
   if (!bare) {
-    const grow = s2(lin(m.end + 0.35, m.b + 0.25, t));
+    const grow = s2(lin(m.end + 0.75, m.b + 0.5, t));
     const points = stringAt(t, m, cam);
-    line(ctx, points, { t, w: 8, a: s2(lin(m.end + 0.3, m.end + 0.55, t)), glow: 1, from: 0.42 * (1 - grow), to: 0.42 + 0.58 * grow, alive: 1 });
+    line(ctx, points, { t, w: 8, a: s2(lin(m.end + 0.7, m.end + 0.85, t)), glow: 1, from: 0.42 * (1 - grow), to: 0.42 + 0.58 * grow, alive: 1 });
   }
   gloom(ctx, 760, 520, { a: 0.4, near: 520, far: 1450, tone: '#1c2a66' });
   labelled(ctx);
 }
-/** Out of the clip: the frame is the lit wall again, and we stand close to it */
-export const cardToWall = way(0.05, 0.95, (ctx, u, { before, after, t, next }) => {
+/** Out of the clip: the frame is the lit wall again, and we stand close to it. The kit takes `fromClip` as it is and does not call it with the next shot, so it is an object; every shot knows all rows, so the times of the clip's own shot will do */
+export const cardToWall = { k: 'fn', lead: 0.05, dur: 0.95, fn: (ctx, u, before, after, t, s) => leaveCard({ s }).fn(ctx, u, before, after, t, s) };
+const leaveCard = way(0.05, 0.95, (ctx, u, { before, after, t, next }) => {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const m = when(next);

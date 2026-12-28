@@ -253,12 +253,12 @@ export function lapScene(ctx, t, s, { sheetOn = 1 } = {}) {
 export const birdsToBall = way(0.4, 1.3, (ctx, u, { before, after, t, s, next }) => {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
-  const wide = s2(lin(0.3, 0.94, u));
+  const wide = mix(lin(0.3, 0.92, u), s2(lin(0.3, 0.92, u)), 0.5);
   const m = when(next);
   birdScene(ctx, t, s, { upTo: 0 });
   if (wide > 0) { // the dark room comes up behind them, from the ball outwards, along the edge of its crumpled outline
     const now = sheet(3, (c) => boxScene(c, t, next, { hands: 0 }));
-    const far = 24 * wide ** 1.7 + 0.9 * lin(0, 0.1, wide);
+    const far = 16 * wide ** 1.4 + 0.9 * lin(0, 0.1, wide);
     const edge = FACETS.outer.map(([x, y]) => [BALL.x + x * BALL.r * far, BALL.y + y * BALL.r * far]);
     ctx.save();
     ctx.beginPath();

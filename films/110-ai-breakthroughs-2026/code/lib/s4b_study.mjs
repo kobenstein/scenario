@@ -487,7 +487,7 @@ export const fileToList = ({ quad, page, scene }) => way(0.42, 1.2, (ctx, u, { b
   return null;
 });
 /** 4.51 ⇒ 4.52: the fresh sheet flies up to the list */
-export const freshToList = way(0.66, 0.92, (ctx, u, { before, after, t, s, next }) => {
+export const freshToList = way(0.82, 0.92, (ctx, u, { before, after, t, s, next }) => {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const m = when(next);
