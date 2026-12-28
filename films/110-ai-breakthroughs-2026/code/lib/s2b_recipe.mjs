@@ -77,7 +77,7 @@ function door(ctx, t, s, m) {
     const ink = { size: 78, color: '#3a1f3c', dur: 0.32 };
     const list = (text, from, each) => text.split(' ').map((w, i) => ({ w, t: from + i * each, e: from + i * each + each }));
     if (t > m.recipe - 0.4) words(c, t, list('STEP 1: SNIP ONE ATOM OUT', m.recipe - 0.1, 0.09), 74, 224, ink);
-    if (t > b.step2 - 0.2) words(c, t, list('STEP 2: JOIN THE TWO PIECES', b.step2, 0.08), 74, 792, ink);
+    if (t > b.step2 - 0.2) words(c, t, list('STEP 2: JOIN THE TWO PIECES', b.step2, 0.08), 74, 744, ink);
     // the chain
     const joins = xi(lin(b.join - 0.28, b.join, t), 1.6);
     const click = ring(t - b.join, 5, 7);

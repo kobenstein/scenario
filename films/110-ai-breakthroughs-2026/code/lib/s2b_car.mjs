@@ -58,10 +58,10 @@ export function car(ctx, cam, { x = 0, z = 0, door = 0, on = 1, glow = 0, lamps 
   face(upper, tone.base, cam.sh(upper[1], upper[3], tone.light, 0.7), cam.sh(upper[4], upper[1], tone.dark, 0.5));
   const pane = (points) => { const p = points.map(([u, v]) => at(u, v, s * (mix(WIDE, ROOF, (v - 1.05) / 0.45) + 0.006))); face(p, tone.glass, cam.sh(p[0], p[2], '#9fb4ec', 0.45), ...(glow > 0 ? [cam.sh(p[3], p[0], '#ffcf92', 0.7 * glow)] : [])); };
   pane([[-0.02, 1.44], [0.46, 1.4], [0.94, 1.12], [-0.02, 1.12]]);
-  if (door < 0.16 || s < 0) pane([[-1.08, 1.42], [-0.14, 1.44], [-0.12, 1.12], [-1.36, 1.12]]);
+  if (door < 0.04 || s < 0) pane([[-1.08, 1.42], [-0.14, 1.44], [-0.12, 1.12], [-1.36, 1.12]]);
   if (s > 0 && door > 0) { // the first gap comes softly, the closed door looks a little different
     ctx.save();
-    ctx.globalAlpha *= Math.min(1, door / 0.16);
+    ctx.globalAlpha *= Math.min(1, door / 0.04);
     opened(cam, at, face, door, glow, tone);
     ctx.restore();
   }

@@ -36,3 +36,20 @@ Quer gelesen: Blickwinkel frontal, Sitzhöhe, durchs Netz, von oben, tief, über
 - 2.51: keine Zeitungstrichter. „Zeitungen als Megafone“ steht seit dem 26.12. bei #123 in `films/MOTIVE.md`. Neu: zwei riesige Hähne, aus Zeitungen gefaltet, krähen durch dein offenes Fenster. In 2.52 rollt sich der erste zum Teppich aus, in 2.54 steht der zweite als Seite da.
 - 2.44: Die Kamera steigt nicht ein. Die letzte Tür schlägt zu, ihr Fenster kommt zu uns, und wir fahren außen mit.
 - 2.55: Die Frau tastet mit den Fingern an der leeren Mulde.
+
+## Dateien
+`scenes/s2b.mjs` ist nur die Reihenfolge. Je Ort eine Datei: `s2b_family` 2.31/2.32 · `s2b_gym` 2.33/2.34 · `s2b_robot` 2.35 bis 2.37 (Tanzhaltungen in `s2b_dancer`) · `s2b_shop` 2.38 · `s2b_phoenix` 2.39 (Wagen in `s2b_car`) · `s2b_ride` 2.40/2.41 · `s2b_doors` 2.43/2.44 · `s2b_sill` 2.45/2.46 · `s2b_recipe` 2.47 · `s2b_pots` 2.48 bis 2.50 · `s2b_horns` 2.51 · `s2b_carpet` 2.52 · `s2b_stilts` 2.53 · `s2b_chip` 2.54/2.55 · `s2b_theatre` 2.56. `s2b_numbers` gibt 15, 14, 13 an s5, bei 1185,5 s angesehen. `s2b_parts` sammelt die Werkzeuge.
+
+## Was nicht verrutschen darf
+- 2.31 beginnt mit der Kugel im Sessel bei (1120, 470), Radius 150. 2.56 endet mit dem runden Fenster bei (960, 330), Radius 190 (`PUSH` läuft auf genau 1).
+- 2.43 ist Echtzeit: alle 0,667 s schlägt eine Tür zu. Wer den Takt ändert, macht „90 RIDES A MINUTE, REAL TIME“ falsch.
+- Übergänge übernehmen die Lage aus dem laufenden Bild, nicht aus festen Zahlen: `rodNow` (2.53), `jarLids` (2.47), `HOLLOW` (2.55), `SCREEN` (2.41). Wer dort die Kamera ändert, ändert nur diese Funktion.
+- `page(0 bis 4)`: dieselbe Nummer nie zweimal in einem Bild.
+
+## Stand
+Alle Zeilen stehen. Gemessen über die ganze Vorschau: Bewegung 0,80, p90 4,10, Stillstand 0,82 %, Helligkeit 89,9, kein Blitzen.
+Noch gemeldet und angesehen, kein Fehler: sechs „harte Schnitte“ sind schnelle Verwandlungen des ganzen Bildes (8:12 Licht aus im Flur, 8:41 in das Wagenfenster, 9:20, 9:24, 9:25). Sprünge 8:28 bis 8:29 Finger klappen, 9:21 bis 9:23 fünf Blitzlichter in 2.52, 9:41 die Tür kommt aus der Mulde. KANTE 8:30,35 ist ihre Hand im Interview, 9:00,61 der laufende Zähler TRIES.
+
+## Offen
+- Zeit je Bild bei 1080p über der Vorgabe von 250 ms: im Mittel um 290 ms, in den Übergängen meist 550 bis 1200 ms, einzelne erste Bilder 2 bis 6 s. Teuer sind Übergänge, in denen zwei ganze Orte zugleich gemalt werden. Wer spart, fängt bei 2.33 auf 2.35, 2.43 auf 2.44 und 2.48 auf 2.49 an.
+- Ruhigste Bilder: 2.31, 2.32 (um 0,4) und 2.54 (0,5).
