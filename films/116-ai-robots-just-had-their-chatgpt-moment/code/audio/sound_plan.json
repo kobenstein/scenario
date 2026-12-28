@@ -1,107 +1,24 @@
 {
- "_comment": "Film 116 sound plan (mix.py, template film 123). Music: Lyria 3.5 tracks M0-M4 (music/cues.json, prompts in music/prompts.json; vocals stem removed with fal-ai/demucs, strip_vocals.py), ducked -7 dB under the voice and a further -8 dB under real clips (C8). SFX from sfx-bibliothek/akzent, only in gaps (mix.py caps every hit at the next spoken word or clip), never over O-Ton. boom_soft after each of the five [MID-ROLL] questions (REGELN mid-roll studio points).",
- "files": {
-  "boom": "sfx/boom_soft.mp3",
-  "shimmer": "sfx/shimmer_rings.mp3",
-  "glass": "sfx/glass_hum.mp3",
-  "lever": "sfx/lever_switch.mp3"
- },
- "beds": [],
- "hits": [
-  {
-   "f": "boom",
-   "what": "MID-ROLL 1 (t08)",
-   "word": "out of reach for decades",
-   "at": "end",
-   "dt": 0.15,
-   "rel": -19,
-   "d": 1.5,
-   "fade": 0.6
-  },
-  {
-   "f": "boom",
-   "what": "MID-ROLL 2 (t20)",
-   "word": "hang on the answer",
-   "at": "end",
-   "dt": 0.15,
-   "rel": -19,
-   "d": 1.5,
-   "fade": 0.6
-  },
-  {
-   "f": "boom",
-   "what": "MID-ROLL 3 (t28)",
-   "word": "between that curve and your home",
-   "at": "end",
-   "dt": 0.15,
-   "rel": -19,
-   "d": 1.5,
-   "fade": 0.6
-  },
-  {
-   "f": "boom",
-   "what": "MID-ROLL 4 (t36)",
-   "word": "simply turn out different",
-   "at": "end",
-   "dt": 0.15,
-   "rel": -19,
-   "d": 1.5,
-   "fade": 0.6
-  },
-  {
-   "f": "boom",
-   "what": "MID-ROLL 5 (t45)",
-   "word": "will you see it coming",
-   "at": "end",
-   "dt": 0.15,
-   "rel": -19,
-   "d": 1.5,
-   "fade": 0.6,
-   "after": 900
-  },
-  {
-   "f": "shimmer",
-   "what": "hook ends, chapter 1 starts",
-   "word": "your own job against it",
-   "at": "end",
-   "dt": 0.08,
-   "rel": -21,
-   "d": 1.2,
-   "fade": 0.25
-  },
-  {
-   "f": "glass",
-   "what": "every new kitchen was a first day",
-   "word": "a first day on the job",
-   "at": "end",
-   "dt": 0.08,
-   "rel": -22,
-   "d": 1.3,
-   "fade": 0.25
-  },
-  {
-   "f": "lever",
-   "what": "one shared brain: one correction, everywhere",
-   "word": "One correction, everywhere, overnight",
-   "at": "end",
-   "dt": 0.08,
-   "rel": -22,
-   "d": 0.8,
-   "fade": 0.2
-  }
- ],
+ "_comment": "Film 116, music plan for mix.py. The sounds are not listed here any more: they are computed, one list per part in sfx/<part>.json. A piece plays `track` from its second `at`, from one border to the next: start, end, end screen, 'clip C3' (silence under the five interview clips), 'break 2' (ad breaks: out after the last word, new with the new picture) or the first words of a chapter (3 s cross-fade). `slower` = stretched at the same pitch. All tracks run at 60 beats a minute, their bars are 4 or 8 s long, so nearly every `at` lies on a beat.",
  "music": {
-  "engine": "google/lyria-3.5 via fal + fal-ai/demucs vocals strip",
-  "tracks": {
-   "M0": "hook + (stand-in) close/end screen",
-   "M1": "sections 1-3",
-   "M2": "sections 4-5",
-   "M3": "section 6 skeptics (darker)",
-   "M4": "sections 7-9 Loesung, jobs, night shift"
-  },
-  "cues": "music/cues.json",
-  "ducking": "-7 dB under voice, extra -8 dB under clips",
-  "end": "music fades out over the 15 s end screen (14 s -> 1 s before the end)",
-  "loudness": "-14 LUFS integrated, true peak <= -1 dBTP"
+  "engine": "Google Lyria 3.5 via fal, vocals stem of M0, M1, M2 and M4 taken out with demucs; M3 as delivered (prompts in music/prompts.json)",
+  "level": "12 dB below the voice, 7 dB more while somebody speaks, silence under the clips",
+  "pieces": [
+   {"track": "M0", "at": 0.0, "from": "start", "to": "clip C1"},
+   {"track": "M0", "at": 59.0, "from": "clip C1", "to": "The robot in that kitchen runs"},
+   {"track": "M1", "at": 0.0, "from": "The robot in that kitchen runs", "to": "break 1"},
+   {"track": "M1", "at": 80.03, "from": "break 1", "to": "clip C3"},
+   {"track": "M1", "at": 0.0, "from": "clip C3", "to": "clip C13"},
+   {"track": "M1", "at": 71.95, "from": "clip C13", "to": "break 2"},
+   {"track": "M2", "at": 5.2, "from": "break 2", "to": "You probably remember your first chat"},
+   {"track": "M2", "at": 5.0, "from": "You probably remember your first chat", "to": "break 3"},
+   {"track": "M3", "at": 0.0, "from": "break 3", "to": "clip C5"},
+   {"track": "M3", "at": 84.0, "from": "clip C5", "to": "Trust the skeptics on the timing"},
+   {"track": "M4", "at": 0.0, "from": "Trust the skeptics on the timing", "to": "break 4"},
+   {"track": "M4", "at": 47.99, "from": "break 4", "to": "clip C8"},
+   {"track": "M4", "at": 0.0, "from": "clip C8", "to": "break 5"},
+   {"track": "M0", "at": 0.05, "slower": 1.14, "from": "break 5", "to": "end screen"},
+   {"track": "M0", "at": 39.1, "from": "end screen", "to": "end"}
+  ]
  }
 }

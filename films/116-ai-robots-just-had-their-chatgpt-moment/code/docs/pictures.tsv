@@ -15,7 +15,7 @@ H.14	E	Zutaten rollen auf dem Schneidebrett von oben zusammen und legen sich zu 
 H.15	E	Eine Fernbedienung liegt mit offenem Fach auf dem Rücken, die beiden Batterien rollen daneben aus: NOBODY STEERING	N	Nobody steered it.
 H.16	E	Ein Apfel wird in einem einzigen Band geschält, auf der Schale läuft der Zeitcode mit und reißt nie ab: ONE TAKE	N	The camera never cut away.
 H.17	S	Der fertige Teller von oben, Dampf steigt; seine runde Fläche öffnet sich in den echten Clip	N	It made the meal.
-H.18	C	Clip C1 bildfüllend: der echte Roboter in der echten Küche; Einblendung PHYSICAL INTELLIGENCE · π1 FILM · 2026	N	[CLIP C1]
+H.18	C	Clip C1 bildfüllend: der echte Roboter in der echten Küche; Einblendung PHYSICAL INTELLIGENCE · DEMO FILM · 2026	N	[CLIP C1]
 H.19	M	Du drückst eine Tasse an die Wand und das Ohr daran; auf der anderen Seite der Wand spricht die Figur aus H.10, ihre Worte kommen als goldene Ringe durch den Putz	N	And listen to why Wozniak was so sure.
 H.20	M	Ein Roboter sitzt klein im Sessel vor einem dicken alten Fernseher; darin machen drei Leute Kaffee, jeder anders: Filter, Herdkanne, Löffel im Glas	N	To manage it, he said, a machine would have to watch how other people make coffee.
 H.21	E	Das Fernsehbild zerfällt zu Rauschen; der Roboter hebt die Kanne und gießt sauber neben die Tasse	B	And no machine, he figured, could ever learn like that.
@@ -78,9 +78,9 @@ H.30	E	Die Kamera fährt am leeren Tischtuch entlang ins Dunkel; am Rand stellst
 3.07	M	Der Roboter verbeugt sich vor einem Vorhang; unter dem Saum schauen zwei menschliche Schuhe hervor	N	You may have suspected a trick.
 3.08	M	Ganz nah am Boden: die Schuhe treten von einem Fuß auf den anderen, der Saum hebt sich eine Handbreit	B	Often, you'd be right.
 3.09	M	Party unter violetten Scheinwerfern: eine lange Bar mit Tuch bis zum Boden, dahinter schenken zwei Roboter ein, Gäste als Silhouetten davor; Einblendung TESLA “WE, ROBOT” EVENT · OCT 2024	N	Two years ago, at a big Tesla event, Optimus robots poured drinks and chatted with guests.
-3.10	E	Die Kamera taucht unter das Tuch: dort hocken Menschen wie im Handpuppentheater und strecken die Arme nach oben in die Roboter: STEERED BY PEOPLE	N*	People behind the scenes were steering them.
+3.10	E	Die Kamera taucht unter das Tuch: unter der aufgeschnittenen Bar sitzen Menschen an Hebeln, Hebel und Roboterarm laufen im selben Takt: STEERED BY PEOPLE	N*	People behind the scenes were steering them.
 3.11	E	Dasselbe als Schnittzeichnung, eine Linie trennt oben und unten: BODY / MIND	B	But look at what that trick gives away.
-3.12	E	Nur die obere Hälfte: der Körper gießt randvoll ein, kein Tropfen geht daneben, BODY ✓	B	With a person at the controls, the body could do the job.
+3.12	E	Der Körper gießt randvoll ein, kein Tropfen geht daneben, unter der Bar der Mensch am Hebel, BODY ✓	B	With a person at the controls, the body could do the job.
 3.13	E	In der Ohrscheibe brennt ein warmes, goldenes Menschenlicht statt Cyan, daran hängt ein Leihzettel: BORROWED	N	Only the mind was borrowed.
 3.14	M	Eine Figur (Brooks, oranger Mantel) geht voran, hinter ihr watscheln Roboter aus vier Jahrzehnten im Gänsemarsch, vom sechsbeinigen Insekt bis zum Greifarm; Einblendung RODNEY BROOKS · CO-FOUNDER, iROBOT	N	Rodney Brooks has spent a career building robots.
 3.15	M	Zwei treten aus der Reihe: der runde Staubsauger ROOMBA, dann ein Rollwagen mit Säule, daneben ein leerer Menschenumriss, in den er nicht passt: ROBUST.AI	B	He co-founded the company behind the Roomba and, much later, one whose robots look nothing like people.
@@ -90,8 +90,8 @@ H.30	E	Die Kamera fährt am leeren Tischtuch entlang ins Dunkel; am Rand stellst
 3.19	E	Eierkarton von oben, in jeder Mulde ein Jahr, das letzte Ei: AFTER 2036; deine Hand schlägt es am Schüsselrand sauber auf, YOU, die Roboterhand zerdrückt ihres, ROBOT; Einblendung RODNEY BROOKS · PREDICTIONS SCORECARD · 2026	N*	Yet he has bet that even after twenty thirty-six, the skill of robot hands on the job will still be pathetic compared to yours.
 3.20	M	Riesige Spielzeugverpackung am Haken: der Roboter steif hinter Plastik, Aufdruck BATTERIES NOT INCLUDED, im leeren Fach daneben REAL WORK: SOLD SEPARATELY	N	It's easy to conclude that robots are flashy toys, decades away from real work.
 3.21	S	Du treibst auf der Luftmatratze im Planschbecken, Hände hinter dem Kopf, der Werkzeuggürtel hängt am Rand; das Wasser zieht Ringe im Takt schwerer Schritte	N	And that if you earn your living with your hands, you're safe.
-3.22	M	Werkstor im blauen Morgen, eine Schlange von Leuten mit Brotdosen im Gegenlicht; einer hat statt eines Ohrs eine Scheibe und keine Dose: CLOCKED IN	N*	Except humanoids have already clocked in.
-3.23	E	Der Schichtplan ist eine Wand aus Blechtafeln: fünf je Woche klappen um, sechs Monatsreihen füllen sich, 6 MONTHS · MON–FRI · 10-HOUR SHIFTS; Einblendung FIGURE AI (COMPANY FIGURES) · BMW PLANT SPARTANBURG · 2025	N	At BMW's car plant in South Carolina, they worked real shifts for half a year.
+3.22	M	Werkstor im blauen Morgen, eine Schlange von Leuten mit Brotdosen im Gegenlicht; einer hat eine Scheibe als Ohr und keine Dose; Leuchtschild CLOCKED IN, weiter durch die Stechuhr	N*	Except humanoids have already clocked in.
+3.23	E	Im Hallenfenster geht in 130 Scheiben (26 Wochen mal 5 Tage) die Sonne auf, davor arbeiten drei Humanoide: 6 MONTHS · MON–FRI · 10-HOUR SHIFTS; Einblendung FIGURE AI (COMPANY FIGURES) · BMW PLANT SPARTANBURG · 2025	N	At BMW's car plant in South Carolina, they worked real shifts for half a year.
 3.24	E	Ein Teil, ein Strich: die Kamera fährt zurück und hört nicht auf, bis 90.000 kleine Bleche als graues Meer im Bild liegen, der Roboter winzig davor: 90,000+ PARTS	B	Their maker says they handled more than ninety thousand parts.
 3.25	E	Ein Blech fällt in die Schweißvorrichtung, klack, eingestanzt: NO PARTY.	B	No party.
 3.26	E	Das zweite rastet daneben ein: NO AUDIENCE.	B	No audience.
@@ -100,10 +100,10 @@ H.30	E	Die Kamera fährt am leeren Tischtuch entlang ins Dunkel; am Rand stellst
 3.29	E	Hinter ihm dreht sich wieder die Walze aus 3.01, jede Umdrehung ein Tag, immer dieselben Stifte: MON = TUE = WED	B	But so far, only where every day looks like the last.
 3.30	E	Der Roboter vor einer fremden Schublade, die Zange zögert; neben ihm liegt ein aufgeschlagenes Sammelalbum KITCHENS, fast leer	N	For anything new, a robot needs examples.
 3.31	E	Bild um Bild klebt sich ein, die Seiten blättern, hunderte Küchen; dann geht die nächste fremde Schublade auf, und er greift sofort richtig	B*	Show a robot enough kitchens, and the next one stops being a stranger.
-3.32	E	Die Pfanne im Schnitt, am Rand eine Skala NOTHING, NOTHING, EVERYWHERE; ein Zeiger sucht seine Stelle	B	So where are artificial intelligence robots on that ChatGPT path?
+3.32	E	Die Pfanne auf deinem Herd im Schnitt, am Rand eine Skala NOTHING, NOTHING, EVERYWHERE; ein Zeiger sucht seine Stelle	B	So where are artificial intelligence robots on that ChatGPT path?
 3.33	E	Ganz nah auf den Pfannenboden: die Körner liegen still	B	Still at nothing, nothing?
 3.34	E	Unter einem Korn beginnt das Öl zu perlen, es glüht auf und dreht sich	B	Or closer to everywhere than it looks?
-3.35	E	Ein Fragezeichen aus Serifenschrift, groß wie ein Fleischerhaken, daran pendeln dein Abendstück aus H.05 und deine Brotdose; harter Schnitt	N MR	Your evenings and your paycheck both hang on the answer.
+3.35	E	Nachts in deiner Küche hängt ein Fragezeichen aus Serifenschrift, groß wie ein Fleischerhaken, daran pendeln dein Abendstück und deine Brotdose, du siehst hinauf; harter Schnitt	N MR	Your evenings and your paycheck both hang on the answer.
 4.01	E	Neben der Pfanne liegen auf dem dunklen Herd zwei aufgesprungene Körner im Mondlicht, groß wie Findlinge: 1 und 2	N	Two clues say it's closer.
 4.02	M	Die Kamera taucht in das erste Popcorn, seine Falten werden zu Dächern: im Inneren steht eine Fabrik	B	The first is in the factories.
 4.03	E	Die Fabrik ist eine Kuckucksuhr: alle zehn Minuten geht das Türchen auf und statt des Kuckucks kommt ein Humanoid heraus und landet in seinem Karton, am Pendel wechseln Sonne und Mond: ONE EVERY ≈ 10 MIN · JAN–JUN 2026; Einblendung IDC (VIA ROBOTICS & AUTOMATION NEWS)	N*	Between January and June, they shipped a new humanoid robot roughly every ten minutes, day and night.
@@ -218,7 +218,7 @@ H.30	E	Die Kamera fährt am leeren Tischtuch entlang ins Dunkel; am Rand stellst
 8.22	M	Der Rahmen dreht sich um: die Rückseite ist ein Dschungel aus Fäden und Knoten, du gehst mit dem goldenen Faden in der Hand hinein	N*	Move toward the messiest part of your work.
 8.23	E	Von den Rändern her wird der Dschungel glatt gezogen, der wilde Kern mit dir schrumpft als letzter	B	That part will shrink too, but it shrinks last.
 8.24	M	Ein Werkplan fällt in Streifen auseinander, alle drehen sich um und machen dir Platz; dann führst du die Roboterhand mit der Nadel durch den Knoten	N	Be the one who gets called when the plan falls apart, and the one who can show the machine what to do next time.
-8.25	E	Hebebühne von der Seite: oben tauscht der Roboter vier Räder im Kreis, darunter liegst du mit dem Ohr am Bodenblech, dort klappert die goldene Schraube	N	At the auto shop, that's whoever chases down the rattle, not whoever rotates the tires.
+8.25	E	Zwei Roboter werfen sich im gleichen Takt die Räder über das Dach des Autos zu, du gehst dem Klappern nach	N	At the auto shop, that's whoever chases down the rattle, not whoever rotates the tires.
 8.26	E	Ein Glückskeks bricht auf, der Zettel darin ist leer: 20__	N	As for when, nobody honest can give you a year.
 8.27	M	Levine (Pflaumenmantel) hält die flache Hand über den Pfannendeckel und spürt die Wärme; Einblendung SERGEY LEVINE · CO-FOUNDER, PHYSICAL INTELLIGENCE · 2026; das runde Glas wird zum Bildfenster	N	But Sergey Levine, whose team built pi one, has a sense of how it will feel.
 8.28	C	Clip C8: Sergey Levine vor dem Bücherregal, Einblendung mit Namen	N	[CLIP C8]
@@ -230,22 +230,22 @@ H.30	E	Die Kamera fährt am leeren Tischtuch entlang ins Dunkel; am Rand stellst
 9.01	W	Totale: das Lagerhaus allein in der Schneenacht, SCENARIO · 2030s	N	Some night in the twenty-thirties.
 9.02	W	Innen: Gang um Gang geht das Deckenlicht zurück, bis nur schmale Bodenlichter bleiben	B	A warehouse runs with its lights turned low.
 9.03	E	Die Gänge genau von oben sind ein Webstuhl: Roboter ziehen als Schiffchen hin und her, jedes Paket ein Stich	N	Robots move along the aisles, picking and packing.
-9.04	M	Eine Sackkarre und ein Rückengurt an einem Nagel, dicker Staub darauf	N	Nobody hauls heavy boxes until dawn anymore.
+9.04	M	Eine Sackkarre und ein Rückengurt mit Hosenträgern an einem Nagel, dicker Staub darauf	N	Nobody hauls heavy boxes until dawn anymore.
 9.05	E	Eine Schulter von hinten, um sie Hunderte gleicher Bögen derselben Bewegung; sie werden weniger, hören auf, die Schulter sinkt	N	Nobody repeats one motion until a shoulder gives out.
 9.06	W	Eine Glaskabine hoch über der Halle, darin eine Frau im hellen Fliedermantel vor einem Schirm	N	One woman watches the floor on a screen.
 9.07	W	Unten im Boden glüht der Weg auf, den sie jahrelang gegangen ist, vom Tor bis unter ihre Kabine	B	She used to work these aisles herself.
 9.08	M	Rückblick im warmen Licht: der erste Roboter rollt herein, sie steht daneben mit dem Handbuch und einer Lohntüte: PAID TO LEARN	N	When the first robot rolled in, her employer paid her to learn to run it.
-9.09	E	Ihr Schirm groß: der Hallenplan liegt still, hier und da springt eine goldene Feder auf, dort legt sie den Finger hin	B	Now her whole job is the surprises.
-9.10	W	Unter einer Werkbanklampe zieht ein Mann ein Stück Klebeband aus einem verklemmten Greifer	N	A man nearby fixes a gripper that jammed.
-9.11	W	Die Kamera geht zurück: sein Hocker ist der alte Fahrersitz eines Gabelstaplers	B	He used to drive a forklift.
-9.12	W	Ein Karton mit aufgerissener Seite, Tischtennisbälle rollen den dunklen Gang hinunter, der Roboter steht mit offenem Greifer davor: 2:00 AM	N*	Around two in the morning, a robot meets a torn box it can't figure out.
+9.09	E	Durch ihre Augen: vorn unscharf ihr lila Thermobecher, auf dem Schirm liegt der Hallenplan still, hier und da springt eine goldene Feder auf, dort legt sie den Finger hin	B	Now her whole job is the surprises.
+9.10	W	Unter einer Werkbanklampe zieht ein Mann durchscheinendes Paketband in drei Zügen aus einem verklemmten Greifer, bis es reißt	N	A man nearby fixes a gripper that jammed.
+9.11	W	Die Kamera geht zurück: sein Hocker ist der alte Fahrersitz, rechts steht der Gabelstapler ohne Sitz, die Werkbank liegt auf seinen Gabeln	B	He used to drive a forklift.
+9.12	W	Ein Karton mit aufgerissener Seite, Tischtennisbälle rollen am Roboter vorbei den dunklen Gang hinunter, einer rollt gegen seinen Fuß: 2:00 AM	N*	Around two in the morning, a robot meets a torn box it can't figure out.
 9.13	E	Oben ihre Hand, unten seine, beide ziehen dieselbe goldene Linie: eine Hand unter den Riss, die andere darüber: ONCE	B	She takes over from her chair and guides it through, once.
-9.14	E	Blick durch offene Ladetore von Halle zu Halle zu Halle, bis ins Unendliche; in jeder hebt ein Roboter einen gerissenen Karton von unten, das Morgenlicht läuft von vorn nach hinten durch	N*	By morning, every robot running that brain, in every warehouse that uses it, knows the move.
-9.15	E	Eine Rohrpostkapsel ploppt aus der Wand und geht auf: leer, NO MEMO	N	No memo.
+9.14	E	Blick durch offene Tore von Halle zu Halle, dazwischen verschneite Höfe unter Morgenhimmel; in jeder Halle hebt ein Roboter einen gerissenen Karton von unten	N*	By morning, every robot running that brain, in every warehouse that uses it, knows the move.
+9.15	E	Ein Klemmbrett am Nagel: die Klammer geht auf, das letzte Blatt fällt, darunter steht NO MEMO	N	No memo.
 9.16	M	Eine Reihe alter Fernseher aus H.20, alle dunkel: NO RETRAINING	B	No retraining.
 9.17	E	Genau von oben über dem Schnee: in einem Dach glüht ein goldener Punkt, sein Ring läuft über alle anderen Dächer: ONE CORRECTION	B	One correction, everywhere, overnight.
 9.18	E	Die Kamera kippt hoch: die Cyan-Scheibe steht als Mond über allen Hallen	B	That's what one shared brain makes possible.
-9.19	M	Der Umkleideraum der Nachtschicht: hundert leere Haken, nur zwei Mäntel	N*	It's also why the night shift is down to two people.
+9.19	M	Der Pausenraum der Nachtschicht: ein Tisch, so lang wie die Halle, alle Stühle umgedreht hochgestellt, nur zwei stehen unten, davor zwei dampfende Thermobecher	N*	It's also why the night shift is down to two people.
 9.20	E	Alles läuft rückwärts: der Schnee steigt, wird Popcorn, fällt in die Pfanne zurück, der Deckel legt sich darauf: STILL YEARS AWAY	B	That night is still years away.
 9.21	S	Du am Küchenfenster, mit dem Rücken zum Herd; hinter dir zittert der Deckel; harter Schnitt	B MR	So will you see it coming?
 10.01	S	Du drehst dich um, dein Blick wandert am Glitzern vorbei und bleibt am gedeckten Tisch hängen	N	You will, if you watch the right thing.

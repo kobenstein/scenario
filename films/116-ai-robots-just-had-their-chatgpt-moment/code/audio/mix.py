@@ -1,126 +1,294 @@
 #!/usr/bin/env python3
-"""Film 116 (from Film 123 / 103) · mix (template: Film 95 mix.py; only slots of kind 'clip' duck the music, ersatz takes are plain VO, anchored on phrases of timing.json).
-vo_master.wav (VO + the interview clips K4/K1/K5/K2 in their slots, silent while placeholders; music ducks a further 8 dB under a clip) + music (Lyria 3.5, music/cues.json: M0..M5 = hook · 2027-2029 · 2030-2032 · 2035-2036 · 2038-2050 arrival · close + end screen;
-vocals stem removed with fal-ai/demucs (strip_vocals.py), each leveled flat, cross-faded at the seams) + bed and accents of sound_plan.json (sfx-bibliothek).
-The VO is always on top: music and beds duck under the voice (voice envelope of vo_only.wav, attack .12 s, release .6 s); accents only in the gaps between sentences.
-End: M5 fades out over the 15 s end screen. Then gain + fast limiter to -14.0 LUFS integrated, true peak <= -1 dBTP; the AAC stays <= -1 dBTP after decoding too.
-usage: mix.py <audio_dir (timing.json, sound_plan.json, music/cues.json)> <wav_dir (vo_master.wav, vo_only.wav, music/M*.mp3, sfx/)>  -> <wav_dir>/mix.wav, mix.m4a"""
-import json, re, subprocess, sys
+"""Film 116 · voice, interview clips, music and sounds to -14 LUFS (pattern: film 110).
+
+The voice is always on top: the music sits 12 dB below it and steps back by another 7 dB while somebody speaks. Under the five interview clips there is silence, neither music nor sounds.
+Before each of the five ad breaks the music rings out after the last word, and it begins anew with the new picture. Which track plays where, and from which of its seconds, stands in sound_plan.json.
+The sounds are computed (sfx/): one list per part of the film, sfx/<part>.json. Every list that lies there is taken, whoever wrote it; one that is missing or broken is reported and the mix runs without
+it (or with its last good track). A list is rendered once and kept in WORK_DIR/sfx/ until it, its instruments or the word times change. sfx/bus.py fits every part under the voice.
+
+usage: mix.py WORK_DIR [--material DIR] [--only-sounds]
+  DIR (default WORK_DIR) holds vo_master and vo_only as .wav or .m4a and music/<track>.mp3 · writes WORK_DIR/mix.wav, mix.m4a and sfx/report.json
+  --only-sounds: takes voice and music as the last full run left them and works on the sounds alone, for quick tries"""
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
 import numpy as np
-A, D = sys.argv[1].rstrip('/') + '/', sys.argv[2].rstrip('/') + '/'
-SR = 48000
-T = json.load(open(A + 'timing.json')); N = int(T['duration'] * SR)
-PLAN = json.load(open(A + 'sound_plan.json')); CUES = json.load(open(A + 'music/cues.json'))
-WORDS = T['words']; END_SCREEN = T['end_screen']['start']
-tok = lambda w: re.sub(r"[.,!?\":;]", '', w.lower())
-def find(ph, after=0.0):
-    """(start, end) of the first occurrence of the phrase at or after `after` seconds (words start-with match, like tools/shots79.py)"""
-    q = [tok(x) for x in ph.split()]
-    for i in range(len(WORDS) - len(q) + 1):
-        if WORDS[i]['s'] < after: continue
-        if all(tok(WORDS[i + j]['w']).startswith(q[j]) for j in range(len(q))): return WORDS[i]['s'], WORDS[i + len(q) - 1]['e']
-    raise SystemExit('phrase not found: ' + ph)
-def load(f):
-    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'])
-    return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
-db = lambda v: 10 ** (v / 20)
-vo, vonly = load(D + 'vo_master.wav')[:N], load(D + 'vo_only.wav')[:N]
-vo = np.pad(vo, ((0, N - len(vo)), (0, 0))); vonly = np.pad(vonly, ((0, N - len(vonly)), (0, 0)))
-hop = SR // 100; e = np.sqrt(np.mean(vonly[: len(vonly) // hop * hop].reshape(-1, hop, 2) ** 2, axis=(1, 2)))
-speak = (20 * np.log10(e + 1e-9) > -38).astype(float)
-for s in [x for x in T['slots'] if x.get('kind') == 'clip']: speak[int(s['start'] * 100): int(s['end'] * 100)] = 1   # the clips are speech too
-sm = np.zeros_like(speak); a_up, a_dn = 1 - np.exp(-1 / 12), 1 - np.exp(-1 / 60); v = 0.0
-for i, x in enumerate(speak): v += (x - v) * (a_up if x > v else a_dn); sm[i] = v
-clip = np.zeros_like(speak)
-for s in [x for x in T['slots'] if x.get('kind') == 'clip']: clip[int((s['start'] - .3) * 100): int((s['end'] + .3) * 100)] = 1
-clip = np.convolve(clip, np.ones(40) / 40, 'same')
-env = lambda x: np.interp(np.arange(N) / SR, np.arange(len(x)) / 100, x)[:, None]
-SPEAK, CLIP = env(sm), env(clip)
-mk = np.repeat(speak, hop) > 0; vrms = float(np.sqrt(np.mean(vonly[:len(mk)][mk] ** 2)))   # the voice's level while it speaks
-def lvl(x): return float(np.sqrt(np.mean(x ** 2)) + 1e-9)
-DUCK = lambda sl: (db(-7) ** SPEAK[sl]) * (db(-8) ** CLIP[sl])
-# ---------------------------------------------------------------- mutes (music + beds only): the kitchen goes dark
-MUTE = np.ones((N, 1))
-for m in PLAN.get('mutes', []):
-    t0 = find(m['word'], m.get('after', 0))[0] + m.get('dt', 0); i0 = int(t0 * SR); i1 = int((t0 + m['hold']) * SR); k = int(m['fade_in'] * SR)
-    MUTE[i0:i1] = 0; MUTE[i1:i1 + k, 0] = np.minimum(MUTE[i1:i1 + k, 0], np.linspace(0, 1, k)[: len(MUTE[i1:i1 + k])] ** 2)
-    k0 = int(.08 * SR); MUTE[i0 - k0:i0, 0] = np.minimum(MUTE[i0 - k0:i0, 0], np.linspace(1, 0, k0))
-def flat(x, target_db=-12, win=2.5, lo=-10, hi=10):
-    """level a music track: slow gain riding toward one level (the tracks swell and fall by up to 30 dB inside), then peak guard"""
-    p = np.mean(x ** 2, axis=1); h = SR // 50; q = np.add.reduceat(p, np.arange(0, len(p), h)) / h
-    k = max(1, int(win * 50)); r = np.sqrt(np.convolve(q, np.ones(k) / k, 'same') + 1e-12)
-    tgt = np.median(r[r > 10 ** (-60 / 20)]) if np.any(r > 10 ** (-60 / 20)) else 1.0
-    g = np.clip(tgt / r, db(lo), db(hi)); g = np.convolve(g, np.ones(k) / k, 'same')
-    g = np.interp(np.arange(len(x)) / SR, np.arange(len(g)) * h / SR, g)[:, None]
-    y = x * g; y *= vrms * db(target_db) / lvl(y)
-    return y
-# ---------------------------------------------------------------- music: seven tracks (film 81: M0..M6), cross-faded at the seams
-starts = []
-for c in CUES:
-    t0 = c['from'] if 'from' in c else find(c['from_word'], c.get('after', 0))[0] + c.get('dt', 0)
-    starts.append(max(0.0, t0))
-music = np.zeros((N, 2), np.float32)
-for i, c in enumerate(CUES):
-    x = flat(load(D + f"music/{c['f']}.mp3")); t0 = starts[i]; i0 = int(t0 * SR)
-    nxt = starts[i + 1] if i + 1 < len(CUES) else None
-    need = int(((nxt + CUES[i + 1]['fin']) if nxt is not None else T['duration']) * SR) - i0 + SR   # a track shorter than its chapter loops with a 3-s cross-fade
-    while len(x) < need:
-        k = 3 * SR; fo = np.linspace(1, 0, k)[:, None]; x = np.concatenate([x[:-k], x[-k:] * fo + x[:k] * (1 - fo), x[k:]]).astype(np.float32); print('  music', c['f'], 'looped to', round(len(x) / SR, 1), 's')
-    n = min(len(x), N - i0)
-    if c.get('use'): n = min(n, int(c['use'] * SR))
-    if nxt is not None: n = min(n, int((nxt + CUES[i + 1]['fin'] - t0) * SR))   # play on until the next track has faded in
-    x = x[:n]; g = np.ones(n)
-    fin = c.get('fin', 0)
-    if fin: g[: int(fin * SR)] = np.sin(np.linspace(0, np.pi / 2, int(fin * SR))) ** 2
-    if nxt is not None:   # fade out over the next track's fade-in
-        k = min(n, int(CUES[i + 1]['fin'] * SR)); g[-k:] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
-    if c.get('fade_end'):   # the end: music out over the end screen
-        a = (T['duration'] - c['fade_end']['start_before_end']) * SR; b = (T['duration'] - c['fade_end']['to_before_end']) * SR
-        t = np.clip((np.arange(n) + i0 - a) / (b - a), 0, 1); g *= np.cos(t * np.pi / 2) ** 2
-    if n < len(x) + 0: pass
-    music[i0: i0 + n] += (x * g[:, None]).astype(np.float32)
-    print('music', c['f'], 'from', round(t0, 2), 'to', round(t0 + n / SR, 2), 's', 'leveled rms', round(20 * np.log10(lvl(x)), 1), 'dB')
-out = vo.copy()
-out += music * DUCK(slice(0, N)) * MUTE
-# ---------------------------------------------------------------- beds (looped), ducked like the music
-def at(word, after=0.0, which='s', dt=0.0):
-    s, e_ = find(word, after); return (s if which == 's' else e_) + dt
-for b in PLAN['beds']:
-    x = load(D + PLAN['files'][b['f']]); x *= vrms * db(b['rel']) / lvl(x)
-    t0 = at(b['from'], b.get('after', 0), 's', b.get('dt', 0)); t1 = at(b['to'], t0 - 0.01, b.get('to_at', 'end'), b.get('to_dt', 0)); i0, i1 = int(t0 * SR), min(N, int(t1 * SR)); n = i1 - i0
-    if n <= 0: raise SystemExit('bed range empty ' + b['what'])
-    y = np.tile(x, (n // len(x) + 1, 1))[:n]; g = np.ones(n); k = int(b.get('fade', 1.5) * SR); g[:k] = np.linspace(0, 1, k); g[-k:] *= np.linspace(1, 0, k)
-    out[i0:i1] += y * g[:, None] * DUCK(slice(i0, i1)) * MUTE[i0:i1]
-    print('bed', b['f'], round(t0, 2), '-', round(t1, 2), b['what'])
-# ---------------------------------------------------------------- accents (peak matched; the voice stays on top)
-for h in PLAN['hits']:
-    x = load(D + PLAN['files'][h['f']]); x = x[int(h.get('skip', 0) * SR):]   # film 95: 'skip' = seconds cut from the file start (library files with a late transient)
-    t = at(h['word'], h.get('after', 0), h.get('at', 's')[0] if h.get('at') else 's', h.get('dt', 0)); i0 = int(t * SR)
-    nxt = min([w['s'] for w in WORDS if w['s'] > t + 0.01] + [c['start'] for c in T['slots'] if c['start'] > t + 0.01] + [1e9])   # nor into a clip   # film 90: a hit never runs into the next spoken word (cap at the gap, 50 ms of air)
-    dmax = min(h.get('d') or 99.0, nxt - t - 0.05)
-    if dmax < (h.get('d') or 0) - 1e-6: print('  hit', h['f'], 'shortened', h.get('d'), '->', round(dmax, 2), 's (gap)')
-    x = x[: int(dmax * SR)]
-    k = min(len(x), int(min(h.get('fade', .3), dmax * .6) * SR)); x[-k:] *= np.linspace(1, 0, k)[:, None]
-    pk = np.max(np.abs(x)) + 1e-9; x = x * (vrms * db(h['rel']) * 3 / pk)
-    n = min(len(x), N - i0)
-    out[i0: i0 + n] += x[:n]
-    print('hit', h['f'], round(t, 2), h['what'])
-# ---------------------------------------------------------------- loudness: -14 LUFS integrated, true peak <= -1 dBTP
-pre = D + 'premix.wav'
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', pre], input=out.astype(np.float32).tobytes(), check=True)
-def meas(f):
-    m = subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; s = m[m.rindex('Summary:'):]
-    return float(re.search(r'I:\s+(-?[\d.]+) LUFS', s).group(1)), float(re.search(r'Peak:\s+(-?[\d.]+) dBFS', s).group(1)), float(re.search(r'LRA:\s+([\d.]+) LU', s).group(1))
-# the voice's peaks sit ~9 dB above its loudness: take them down with a fast limiter at -1.5 dBFS (sample peak) and put the gain in front of it, so the integrated level reaches -14.0 LUFS
-# with a true peak <= -1 dBTP (loudnorm alone would give up 0.4 LU to stay under the peak). Gain refined by measuring (the limiter takes a little loudness).
-g = -14.0 - meas(pre)[0]
-for it in range(6):
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pre, '-af', f'volume={g}dB,alimiter=limit=0.84:level=false:attack=2:release=60', '-ar', '48000', '-c:a', 'pcm_s24le', D + 'mix.wav'], check=True)
-    I, TP, LRA = meas(D + 'mix.wav'); print('pass', it, 'gain', round(g, 2), 'dB ->', I, 'LUFS', TP, 'dBTP')
-    if abs(I + 14.0) < 0.05 and TP <= -1.0: break
-    g += (-14.0 - I)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', D + 'mix.wav', '-af', 'alimiter=limit=0.84:level=false:attack=1:release=50', '-c:a', 'aac', '-b:a', '256k', D + 'mix.m4a'], check=True)   # AAC overshoots ~0.2 dB: limit at -1.5 dBFS so the m4a stays <= -1 dBTP
-for f in ('mix.wav', 'mix.m4a'):
-    m = subprocess.run(['ffmpeg', '-hide_banner', '-i', D + f, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
-    s = m[m.rindex('Summary:'):]
-    print(f, T['duration'], 's · integrated', re.search(r'I:\s+(-?[\d.]+) LUFS', s).group(1), 'LUFS · true peak', re.search(r'Peak:\s+(-?[\d.]+) dBFS', s).group(1), 'dBTP · LRA', re.search(r'LRA:\s+([\d.]+) LU', s).group(1))
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE / 'sfx'))
+sys.dont_write_bytecode = True
+import bus  # noqa: E402
+import level  # noqa: E402
+import render  # noqa: E402
+
+WORK = Path(sys.argv[1])
+MATERIAL = Path(sys.argv[sys.argv.index('--material') + 1]) if '--material' in sys.argv else WORK
+RATE = 48000
+STEP = RATE // 100              # the envelopes run at 100 values a second
+MUSIC, UNDER_VOICE = -12, -7    # dB against the voice
+MUSIC_CLEAR, MIDDLE_CLEAR = 14.0, 15.0      # dB between every phrase and the music under it: over all, and between 1 and 5 kHz, where speech is understood
+CROSSFADE = 3.0                 # from chapter to chapter
+TARGET, PEAK = -14.0, -1.0      # LUFS, dBTP (measured in the coded m4a)
+
+timing = json.loads((HERE / 'timing.json').read_text(encoding='utf-8'))
+plan = json.loads((HERE / 'sound_plan.json').read_text(encoding='utf-8'))
+words, clips = timing['words'], timing['clips']
+size = int(round(timing['duration'] * RATE))
+gain = lambda db: 10 ** (db / 20)
+plain = lambda text: re.sub(r"[^a-z0-9']", '', text.lower())
+
+
+def phrase(text):
+    """second at which this is said; it must be said only once"""
+    wanted = [plain(w) for w in text.split()]
+    found = [i for i in range(len(words) - len(wanted) + 1) if all(plain(words[i + k]['w']) == w for k, w in enumerate(wanted))]
+    if len(found) != 1:
+        sys.exit(f'"{text}" is said {len(found)} times')
+    return words[found[0]]['s']
+
+
+def material(name):
+    for path in (MATERIAL / f'{name}.wav', MATERIAL / f'{name}.m4a'):
+        if path.exists():
+            x = load(path)[:size]
+            return np.pad(x, ((0, size - len(x)), (0, 0)))
+    sys.exit(f'{name}.wav or .m4a is missing in {MATERIAL}')
+
+
+def load(path, effect=None):
+    command = ['ffmpeg', '-v', 'error', '-i', str(path), *(['-af', effect] if effect else []), '-f', 'f32le', '-ac', '2', '-ar', str(RATE), '-']
+    return np.frombuffer(subprocess.check_output(command), np.float32).reshape(-1, 2).copy()
+
+
+def loudness(path):
+    report = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(path), '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    report = report[report.rindex('Summary:'):]
+    return [float(re.search(pattern, report).group(1)) for pattern in (r'I:\s+(-?[\d.]+) LUFS', r'Peak:\s+(-?[\d.]+) dBFS', r'LRA:\s+([\d.]+) LU')]
+
+
+def rms(x):
+    return np.sqrt(np.mean(x ** 2)) + 1e-9
+
+
+def even(x, seconds=2.5):
+    """a track at one level: the gain follows the loudness slowly, at most 10 dB up or down"""
+    power = np.add.reduceat(np.mean(x ** 2, axis=1), np.arange(0, len(x), STEP)) / STEP
+    window = np.ones(int(seconds * 100)) / int(seconds * 100)
+    now = np.sqrt(np.convolve(power, window, 'same') + 1e-12)
+    ride = np.convolve(np.clip(np.median(now[now > 1e-3]) / now, gain(-10), gain(10)), window, 'same')
+    return x * np.interp(np.arange(len(x)), np.arange(len(ride)) * STEP, ride)[:, None].astype(np.float32)
+
+
+def follow(active, rise, fall):
+    """0/1 per hundredth of a second -> an envelope that opens within `rise` and closes within `fall` seconds"""
+    out, value = np.empty(len(active)), 0.0
+    up, down = 1 - np.exp(-0.01 / rise), 1 - np.exp(-0.01 / fall)
+    for i, target in enumerate(active):
+        value += (target - value) * (up if target > value else down)
+        out[i] = value
+    return out
+
+
+# ── music ──
+
+def border(name, leaving):
+    """(second, length of the fade) for one end of a piece of music: "start", "end", "end screen", "clip C3", "break 2" or a phrase that is spoken there (a new chapter)"""
+    if name == 'start':
+        return 0.0, .02
+    if name == 'end':
+        return timing['duration'] - .6, 8.0
+    kind, _, which = name.partition(' ')
+    if kind == 'clip':
+        clip = next(c for c in clips if c['id'] == which)
+        return (clip['start'] - .03, .55) if leaving else (clip['end'] + .10, .60)
+    if kind == 'break' and which.isdigit():
+        cut = timing['midrolls'][int(which) - 1]
+        last = max(w['e'] for w in words if w['e'] <= cut['studio_time'])
+        return (cut['studio_time'] - .02, cut['studio_time'] - .02 - (last - .12)) if leaving else (cut['studio_time'], .05)
+    at = timing['end_screen']['start'] - 1.0 if name == 'end screen' else phrase(name) - .8
+    return (at + CROSSFADE, CROSSFADE) if leaving else (at, CROSSFADE)
+
+
+def play_music(spoken):
+    music, tracks = np.zeros((size, 2), np.float32), {}
+    for part in plan['music']['pieces']:
+        name, slower = part['track'], part.get('slower', 1.0)
+        first, rise = border(part['from'], False)
+        last, drop = border(part['to'], True)
+        if (name, slower) not in tracks:
+            tracks = {k: v for k, v in tracks.items() if k[0] == name}      # keep only what may come again right away
+            tracks[name, slower] = even(load(MATERIAL / 'music' / f'{name}.mp3', f'rubberband=tempo={1 / slower:.4f}:transients=smooth:window=long' if slower != 1 else None))
+        x = tracks[name, slower]
+        i, n, k = int(first * RATE), int((last - first) * RATE), int(part['at'] * slower * RATE)
+        if k + n > len(x):
+            sys.exit(f"{name} from {part['at']} s is {(k + n - len(x)) / RATE:.1f} s too short for {part['from']} -> {part['to']}")
+        x = x[k:k + n] * (spoken * gain(MUSIC) / rms(x[k:k + n]))
+        t = np.arange(n) / RATE
+        x *= (np.sin(np.clip(t / rise, 0, 1) * np.pi / 2) ** 2 * np.sin(np.clip((n / RATE - t) / drop, 0, 1) * np.pi / 2) ** 2)[:, None].astype(np.float32)
+        music[i:i + n] += x
+        print(f"{name} {first:7.2f} … {last:7.2f} s  from its second {part['at']:5.1f}" + (f', slowed by {(slower - 1) * 100:.0f} %' if slower != 1 else '') + f"  {part['from']} -> {part['to']}")
+    return music
+
+
+def give_way(music, voice):
+    """Where a swell of the music comes too close to a phrase it is lowered, first as a whole, then between 1 and 5 kHz alone. The curve moves within a quarter of a second."""
+    count = size // STEP
+    whole, middle = np.zeros(count), np.zeros(count)
+    block, pad = 60 * 100, 200                                 # in hundredths of a second
+    parts = [(max(0, a - pad), a, min(count, a + block), min(count, a + block + pad)) for a in range(0, count, block)]
+    power = lambda x: np.sum(x[:len(x) // STEP * STEP] ** 2, axis=1).reshape(-1, STEP).mean(axis=1)
+    loud = np.zeros((4, count))
+    for p, a, b, q in parts:
+        for i, x in enumerate((voice, music)):
+            x = x[p * STEP:q * STEP].astype(float)
+            for j, own in enumerate((x, level.presence(x))):
+                loud[2 * i + j, a:b] = power(level.weighted(own))[a - p:b - p]
+    for start, end in bus.runs(words, [], .24):
+        i, j = int(start * 100), max(int(start * 100) + 5, int(end * 100))
+        voice_all, voice_mid, music_all, music_mid = 10 * np.log10(loud[:, i:j].mean(axis=1) + 1e-12)
+        whole[i:j] = min(0, voice_all - MUSIC_CLEAR - music_all)
+        middle[i:j] = min(0, voice_mid - MIDDLE_CLEAR - music_mid - whole[i])
+    print(f'music lowered further: as a whole up to {-whole.min():.1f} dB, between 1 and 5 kHz up to {-middle.min():.1f} dB')
+    whole, middle = bus.smooth(whole, 25), bus.smooth(middle, 25)
+    out = np.zeros_like(music)
+    for p, a, b, q in parts:
+        x = music[p * STEP:q * STEP].astype(float)
+        x = (x - level.presence(x) * (1 - bus.curve(gain(middle[p:q]), len(x)))) * bus.curve(gain(whole[p:q]), len(x))
+        out[a * STEP:b * STEP] = x[(a - p) * STEP:(b - p) * STEP]
+    return out
+
+
+# ── sounds ──
+
+def lists():
+    """Every list of sounds in film order. What cannot be read is reported and left out."""
+    parts = []
+    for path in sorted((HERE / 'sfx').glob('*.json')):
+        try:
+            sheet = json.loads(path.read_text(encoding='utf-8'))
+            if 'cues' in sheet and sheet['part'] == path.stem and sheet['from'] < sheet['to']:
+                parts.append(sheet)
+            else:
+                print(f'       {path.name} is no list of sounds, left out')
+        except (ValueError, KeyError, TypeError) as error:
+            print(f'       {path.name} cannot be read ({error}), left out')
+    parts.sort(key=lambda p: p['from'])
+    reached = 0.0
+    for p in parts + [{'part': 'end', 'from': timing['duration']}]:
+        if p['from'] > reached + .05:
+            print(f"       no list of sounds for {reached:.1f} … {p['from']:.1f} s")
+        reached = max(reached, p.get('to', 0))
+    return parts
+
+
+def instruments(part):
+    """All files that the sounds of a part may depend on: the shared ones and its own kit with every kit it takes over"""
+    names, open_ = ['synth.py', 'foley.py', 'kit.py', 'level.py', 'render.py'], [f'kit_{part}.py']
+    while open_:
+        name = open_.pop()
+        if name not in names and (HERE / 'sfx' / name).exists():
+            names.append(name)
+            open_ += [f'{k}.py' for k in re.findall(r'^\s*(?:from|import)\s+(kit_\w+)', (HERE / 'sfx' / name).read_text(encoding='utf-8'), re.M)]
+    return [HERE / 'sfx' / name for name in names]
+
+
+def rendered(sheet):
+    """(finished track of a list, its report, message), from WORK_DIR/sfx/ if nothing it depends on has changed"""
+    key = hashlib.sha256(b''.join(p.read_bytes() for p in instruments(sheet['part'])) + level.TIMING.read_bytes() + json.dumps(sheet).encode()).hexdigest()
+    kept, facts = WORK / 'sfx' / f"{sheet['part']}.npy", WORK / 'sfx' / f"{sheet['part']}.json"
+    old = json.loads(facts.read_text()) if kept.exists() and facts.exists() else None
+    if old and old['key'] == key:
+        return kept, old['cues'], None
+    try:
+        hits, beds, report = render.render(sheet, level.Text())
+    except Exception as error:      # another part may be in the middle of being written: the mix goes on without it
+        return (kept, old['cues'], f'{error} · its last good track is used') if old and old.get('span') == [sheet['from'], sheet['to']] else (None, [], f'{error} · left out')
+    np.save(kept, np.stack([hits, beds]).astype(np.float32))
+    facts.write_text(json.dumps({'key': key, 'span': [sheet['from'], sheet['to']], 'cues': report}, indent=1))
+    return kept, report, None
+
+
+def sounds(voice, music):
+    """All parts, each fitted under its voice, on the time axis of the film"""
+    out, sheets, report = np.zeros_like(voice), lists(), {}
+    with ProcessPoolExecutor(2) as pool:
+        tracks = list(pool.map(rendered, sheets))
+    cuts = [m['studio_time'] for m in timing['midrolls']]
+    talk = [w for w in words if w['s'] < 180]
+    spoken = float(level.lufs(np.mean([np.sum(level.weighted(voice[int(a * RATE):int(b * RATE)]) ** 2, axis=1).mean() for a, b in bus.runs(talk, [], 0.24) if b - a > 0.5])))
+    for sheet, (kept, cues, trouble) in zip(sheets, tracks):
+        if trouble:
+            print(f"{sheet['part']:5s} {trouble}")
+        if kept is None:
+            continue
+        hits, beds = np.load(kept).astype(float)
+        first = int(round(sheet['from'] * RATE))
+        n = min(len(hits), size - first)
+        end = sheet['from'] + n / RATE
+        near_words, near_clips = ([x for x in some if x[last] > sheet['from'] - 2 and x[start] < end + 2] for some, start, last in ((words, 's', 'e'), (clips, 'start', 'end')))
+        own = bus.fit(sheet['part'], hits[:n], beds[:n], voice[first:first + n].astype(float), spoken - render.VOICE, spoken, near_words, near_clips, [c for c in cuts if c > sheet['from'] + 0.5], sheet['from'], sheet['to'])
+        out[first:first + n] += own
+        heard = bus.loudness(level.weighted(own.astype(float))) - spoken
+        for cue in cues:
+            k = int((cue['time'] - sheet['from']) * 100)
+            cue['in_mix'] = round(float(heard[max(0, k):k + max(12, int(100 * cue['length']))].max()), 1)
+        report[sheet['part']] = {'cues': cues, 'phrases': bus.margins(own, music[first:first + n], voice[first:first + n], near_words, near_clips, sheet['from'], sheet['to'])}
+        table = np.array([p[1:] for p in report[sheet['part']]['phrases']])
+        print(f"{sheet['part']:5s} {sheet['from']:7.1f} … {sheet['to']:7.1f} s  {len(cues):3d} sounds, lowest distance of the voice: sounds {table[:, 0].min():.1f}, loudest single sound {table[:, 3].min():.1f}, "
+              f"with music {table[:, 1].min():.1f}, 1 to 5 kHz {table[:, 2].min():.1f} dB; median with music {np.median(table[:, 1]):.1f} dB")
+        if lost := [c['id'] for c in cues if c['in_mix'] < -35]:
+            print('       not to be heard:', ', '.join(lost))
+    (WORK / 'sfx' / 'report.json').write_text(json.dumps(report, indent=1))
+    return out
+
+
+def master(raw):
+    """Gain and a fast limiter until the wav stands at TARGET and the coded m4a stays under PEAK"""
+    for ceiling in (.81, .79, .77):
+        lift = TARGET - loudness(raw)[0]
+        for _ in range(6):
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', f'volume={lift}dB,alimiter=limit={ceiling}:level=false:attack=2:release=60:latency=1', '-ar', str(RATE), '-c:a', 'pcm_s24le', str(WORK / 'mix.wav')], check=True)
+            now = loudness(WORK / 'mix.wav')[0]
+            if abs(now - TARGET) < 0.05:
+                break
+            lift += TARGET - now
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(WORK / 'mix.wav'), '-af', f'alimiter=limit={ceiling}:level=false:attack=1:release=50:latency=1', '-c:a', 'aac', '-b:a', '256k', str(WORK / 'mix.m4a')], check=True)
+        print(f'limiter at {ceiling}, gain {lift:.1f} dB')
+        if loudness(WORK / 'mix.m4a')[1] <= PEAK - .1:
+            break
+    for name in ('mix.wav', 'mix.m4a'):
+        now, peak, span = loudness(WORK / name)
+        print(f'{name}: {now} LUFS, true peak {peak} dBTP, range {span} LU, {len(load(WORK / name)) / RATE:.2f} s (film {timing["duration"]} s)')
+
+
+def main():
+    (WORK / 'sfx').mkdir(parents=True, exist_ok=True)
+    everything = material('vo_master')
+    if '--only-sounds' in sys.argv:
+        level.save(WORK / 'sfx' / 'sounds.wav', sounds(everything, np.load(WORK / 'sfx' / 'music.npy', mmap_mode='r')))
+        return
+    voice = material('vo_only')
+    frames = np.sqrt(np.mean(voice[:size // STEP * STEP].reshape(-1, STEP, 2) ** 2, axis=(1, 2)))
+    del voice
+    speaking = np.append((frames > gain(-40)).astype(float), 0)
+    spoken = float(np.sqrt(np.mean(frames[speaking[:-1] > 0] ** 2)))  # level of the voice while it speaks
+    duck = follow(speaking, 0.12, 0.6)
+    duck = np.interp(np.arange(size), np.arange(len(duck)) * STEP, 10 ** (UNDER_VOICE * duck / 20))[:, None].astype(np.float32)
+    music = give_way(play_music(spoken) * duck, everything)
+    del duck
+    np.save(WORK / 'sfx' / 'music.npy', music)
+    out = everything + music + sounds(everything, music)
+    raw = WORK / 'premix.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', str(raw)], input=out.astype(np.float32).tobytes(), check=True)
+    del everything, music, out
+    master(raw)
+    raw.unlink()
+
+
+if __name__ == '__main__':
+    main()

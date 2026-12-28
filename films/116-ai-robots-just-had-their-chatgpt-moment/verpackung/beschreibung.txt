@@ -1,0 +1,60 @@
+AI robots just had their ChatGPT moment. A robot was brought into a home it had never seen and cooked a meal, and nobody steered it. So how long until humanoid robots can do what your hands do?
+
+✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff
+
+✨ 🎬 Want to learn how these films are made? I'll share everything I know soon: https://aistronauts.at/film-course
+
+In this film: the one number that shows how fast AI robots are learning, from eight seconds in 2025 to nearly seven minutes today. Why robots stayed clumsy for decades. What still keeps a home robot out of your kitchen. And which jobs robots take first, with a simple test for your own.
+
+Every animation in this film was built from scratch for it, in code. Clips marked ORIGINAL FOOTAGE are real recordings, credited below. The narration uses a synthetic voice. Spotted an error? Mention it in the comments.
+
+CHAPTERS
+0:00 AI robots and their ChatGPT moment
+1:47 The number that shows how fast robots learn
+3:15 Why robots had nothing to learn from
+4:47 Are humanoid robot videos fake?
+5:59 Humanoid robots at work in a BMW plant
+6:44 A new humanoid robot every ten minutes
+7:33 AI robots vs. ChatGPT on the same clock
+9:14 Why home robots aren't ready yet
+11:25 Which jobs will robots take first?
+12:52 Learn a trade: is that still safe from AI?
+14:13 A night in the 2030s
+15:17 How to see it coming
+15:57 Measure your own job
+
+SOURCES (2026 unless noted)
+
+The robot in the kitchen
+• π1, Physical Intelligence, Dec 17: https://youtu.be/4-RioE5w_tM
+• How long π1 works alone, Dec 16: https://vectorwire.ai/article/physical-intelligence-s-1-robot-model-extends-task-horizon-to-nearly-seven-minut-793226
+• Uncut footage: https://www.theglobalspy.com/2026/12/pi-1-robot-model-stretches-task-horizon.html
+• Steve Wozniak's coffee test, 2007: https://www.macworld.com/article/186578/wozniak-2.html
+• Sergey Levine, Dec 22: https://www.dwarkesh.com/p/sergey-levine-2
+
+Why it took decades
+• 100,000 years of reading, 2025: https://www.eurekalert.org/news-releases/1096187
+• Tesla's remote-controlled robots, 2024: https://techcrunch.com/2024/10/14/tesla-optimus-bots-were-controlled-by-humans-during-the-we-robot-event/
+• Rodney Brooks's predictions, Jan 1: https://rodneybrooks.com/predictions-scorecard-2026-january-01/
+• Brooks on humanoids and safety, 2025: https://rodneybrooks.com/why-todays-humanoids-wont-learn-dexterity/
+
+Robots at work
+• BMW plant, Figure, 2025: https://www.figure.ai/news/production-at-bmw
+• Humanoid shipments, IDC, Oct 2: https://roboticsandautomationnews.com/2026/10/02/idc-data-shows-agibot-led-global-humanoid-robot-shipments-in-h1-2026/105463/
+• Humanoid Olympics, Jan 22: https://generalrobots.substack.com/p/physical-intelligence-wins-the-olympics
+
+The chatbot clock
+• METR, how long a task AI can do, 2025: https://arxiv.org/abs/2503.14499
+• The 36 seconds of GPT-3.5: https://epoch.ai/benchmarks/metr-time-horizons
+• ChatGPT's launch, 2022: https://openai.com/index/chatgpt/
+
+ORIGINAL FOOTAGE
+• Physical Intelligence, π1 film: https://youtu.be/4-RioE5w_tM
+• Deepak Pathak, Skild AI, AI Engineer World's Fair: https://youtu.be/jFHteJjRl8A
+• Rodney Brooks, Automated Podcast: https://youtu.be/moSlD1rUJzI
+• Carolina Parada, Google DeepMind, Automated Podcast: https://youtu.be/YQmVLjt2PCA
+• Sergey Levine, Dwarkesh Podcast: https://youtu.be/ZEheHVY89Iw
+
+Robots and chatbots are timed on different work and different tests, so the comparison shows a direction, not a score. The warehouse night in the 2030s is a scenario.
+
+Disclosure: This film was researched and written with the help of Claude, an AI model made by Anthropic. Facts as of Dec 27, 2026.
