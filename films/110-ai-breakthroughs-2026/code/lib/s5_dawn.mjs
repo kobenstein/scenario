@@ -138,7 +138,7 @@ export function dawnScene(ctx, t, s) {
 }
 
 // ── S.15 ──
-const PAGE = { x: 800, y: 486, w: 716 };
+export const PAGE = { x: 800, y: 486, w: 716 };
 const WORD = 'EARLY';
 const BIG = 318;
 /** The room behind her, out of focus, with the morning in it */
@@ -172,7 +172,9 @@ function early(c, t, m, gold) {
     from += own;
   });
 }
-/** gone = 1 when the word is drawn by the way into the next picture */
+/** The finished word in gold round the origin, 1000 units = the width of the page */
+export const wordInGold = (c, s) => early(c, s.r('E.01') + 9, times(s), 1);
+/** word = 0 when the way into the next picture draws it */
 export function earlyScene(ctx, t, s, { word = 1 } = {}) {
   const m = times(s);
   const gold = s2(lin(m.early - 0.05, m.stands - 0.05, t));
@@ -227,6 +229,7 @@ export const paperToCouch = way(0, 1.05, (ctx, u, { before, after, t, next }) =>
   ctx.restore();
 });
 
+const glare = () => soft('5 glare', 700, 700, (c) => form(c, [[92, 92], [608, 92], [608, 608], [92, 608]], '#f6eedb'), 26, 2);
 // ── S.14 ⇒ S.15: the bright window is the blank page ──
 export const windowToPage = way(0.45, 1.15, (ctx, u, { before, after, t, s }) => {
   const S = lens(t, times(s));
@@ -238,7 +241,7 @@ export const windowToPage = way(0.45, 1.15, (ctx, u, { before, after, t, s }) =>
   // the window grows to exactly the size and the place of the page
   const box = [mix(left, PAGE.x - tw / 2, go), mix(top, PAGE.y - th / 2, go), mix(right, PAGE.x + tw / 2, go), mix(bottom, PAGE.y + th / 2, go)];
   const [kx, ky] = [(box[2] - box[0]) / (right - left), (box[3] - box[1]) / (bottom - top)];
-  const melt = s2(lin(0.42, 0.76, u));
+  const melt = s2(lin(0.46, 0.7, u));
   if (melt < 1) ctx.drawImage(still(0, before), box[0] - left * kx, box[1] - top * ky, W * kx, H * ky);
   if (melt > 0) {
     ctx.save();
@@ -246,6 +249,11 @@ export const windowToPage = way(0.45, 1.15, (ctx, u, { before, after, t, s }) =>
     ctx.drawImage(still(1, after), 0, 0);
     ctx.restore();
   }
-  const white = s2(lin(0.06, 0.4, u)) * (1 - s2(lin(0.76, 0.96, u))); // in between it is only light
-  form(ctx, [[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]], rgba('#f4ecd8', white));
+  const white = s2(lin(0.04, 0.42, u)) * (1 - s2(lin(0.7, 0.96, u))); // in between it is only light, it eats the edges
+  const [w, h] = [box[2] - box[0], box[3] - box[1]];
+  halo(ctx, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, 0.95 * Math.max(w, h), '#fff0d0', 0.9 * white, { grain: 0.2 });
+  ctx.save();
+  ctx.globalAlpha *= white;
+  ctx.drawImage(glare(), box[0] - 0.2 * w, box[1] - 0.2 * h, 1.4 * w, 1.4 * h);
+  ctx.restore();
 });

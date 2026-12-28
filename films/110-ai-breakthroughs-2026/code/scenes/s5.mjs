@@ -1,4 +1,5 @@
 // Part 5, rows S.01 to E.06 and the end picture: what else did we miss, your own scan, EARLY, and the balloon. Every place lives in its own file, lib/s5_*.mjs; here is only the order.
+import { balloonScene, pullScene, upIntoIt, wordToHorizon } from '../lib/s5_balloon.mjs';
 import { cursorScene, waveToCursor } from '../lib/s5_cursor.mjs';
 import { dawnScene, earlyScene, paperToCouch, windowToPage } from '../lib/s5_dawn.mjs';
 import { alongTheRows, fieldScene, numbersScene, wayIn } from '../lib/s5_field.mjs';
@@ -24,5 +25,7 @@ export default () => [
   { id: 'S.11', draw: roomScene, out: afterTheLetters }, // and S.12
   { id: 'S.13', draw: paperScene, out: paperToCouch },
   { id: 'S.14', draw: dawnScene, out: windowToPage },
-  { id: 'S.15', draw: earlyScene },
+  { id: 'S.15', draw: earlyScene, out: wordToHorizon },
+  { id: 'E.01', draw: balloonScene, out: upIntoIt }, // and E.02
+  { id: 'E.03', draw: pullScene },
 ];
