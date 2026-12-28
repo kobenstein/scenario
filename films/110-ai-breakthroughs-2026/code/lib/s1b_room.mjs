@@ -150,12 +150,16 @@ function painter(ctx, cam, X, Z, high, who, { t, lean = 0, hands, nod = 0, turn 
   });
   return { x, y, k, h };
 }
-/** The long shadow of somebody on the wall, to the left */
-function onWall(ctx, cam, X, high, strength, draw) {
+/** The long shadows of the people on the wall, to the left. people: [X, height, draw] */
+function onWall(ctx, cam, strength, people) {
   if (strength <= 0) return;
-  const [x, y, k] = cam.put([X, 0.06, 0.02]);
   // painted in one colour on a sheet of its own first, so that arms and coat do not shine through one another
-  const sheet = still(3, (c) => { c.transform(1, 0, 0.12, 1, x, y); c.scale((high * k) / 1000, (high * k) / 1000); draw(c); });
+  const sheet = still(3, (c) => {
+    for (const [X, high, draw] of people) {
+      const [x, y, k] = cam.put([X, 0.06, 0.02]);
+      c.save(); c.transform(1, 0, 0.12, 1, x, y); c.scale((high * k) / 1000, (high * k) / 1000); draw(c); c.restore();
+    }
+  });
   ctx.save(); ctx.globalAlpha *= 0.4 * strength; ctx.drawImage(sheet, 0, 0); ctx.restore();
 }
 const LADDER = (ctx, cam) => {
@@ -187,7 +191,10 @@ export function thePainters(ctx, t, when, { view = null, outside = null, shadows
   const held = [-268, mix(-560, -850, share)]; // his hand on the pole: it goes up and down much less than the roller
   const left = held.map((v, i) => mix(v, [-186, -424][i], rests));
   const breath = 5 * Math.sin(t * 1.9) * tired; // they stand and breathe, nobody goes away
-  onWall(ctx, cam, A.X - 0.95, A.high * 1.02, shadows * (1 - dusk), (c) => { arm(c, BLACK, [-98, -768], left, { bend: -mix(-1, 1, s2(lin(-560, -860, left[1]))) }); personF(c, 0, 0, 1000, { ...A.who, look: BLACK, back: 1, arms: 'none', l: 0, r: 0, shade: 0 }); });
+  onWall(ctx, cam, shadows * (1 - dusk), [
+    [A.X - 0.95, A.high * 1.02, (c) => { arm(c, BLACK, [-98, -768], left, { bend: -mix(-1, 1, s2(lin(-560, -860, left[1]))) }); personF(c, 0, 0, 1000, { ...A.who, look: BLACK, back: 1, arms: 'none', l: 0, r: 0, shade: 0 }); }],
+    [B.X - 0.95, B.high * 1.02, (c) => { arm(c, BLACK, [98, -768], [196, -985 - 60 * Math.sin(t * 5.2) * (1 - tired)], { bend: 1 }); personF(c, 0, 0, 1000, { ...B.who, look: BLACK, back: 1, arms: 'none', l: 0, r: 0, shade: 0 }); }],
+  ]);
   const near = (P) => cam.put([P.X, 0, 0.62])[3] > 0.7; // on the way to the window the camera goes past them
   if (near(B)) {
     // the second one paints the corner with a brush, turns the head to the first, lets the brush sink
@@ -291,7 +298,7 @@ export function paintAgain(ctx, t, when) {
   const B = { X: 1.62, high: 1.64, who: WHO.painterB };
   const drum = [mix(0.16, (x0 + x1) / 2, load), share > 0 ? top - 0.01 : mix(0.9, STOP - 0.03, load), mix(0.3, 0.05, load)];
   // shadows of the two on the wall, long and low
-  onWall(ctx, cam, A.X - 1.27,A.high * 0.98, 0.55, (c) => personF(c, 0, 0, 1000, { ...A.who, look: BLACK, back: 1, arms: 'down', l: 0, r: 0, shade: 0 }));
+  onWall(ctx, cam, 0.55, [A, B].map((P) => [P.X - 1.27, P.high * 0.98, (c) => personF(c, 0, 0, 1000, { ...P.who, look: BLACK, back: 1, arms: 'down', l: 0, r: 0, shade: 0 })]));
   const [sx, sy, sk] = cam.put([drum[0] - 0.05, drum[1] - 0.05, 0.002]);
   form(ctx, (c) => c.roundRect(sx - STRIPE * 0.47 * sk, sy - 0.035 * sk, STRIPE * 0.94 * sk, 0.07 * sk, 0.03 * sk), 'rgba(96,56,62,0.42)');
   const local = (P, Z, [qx, qy]) => { const [px, py, pk] = cam.put([P.X, 0, Z]); const s = (P.high * pk) / 1000; return [(qx - px) / s, (qy - py) / s]; };

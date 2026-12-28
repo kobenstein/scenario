@@ -410,8 +410,9 @@ export const overTheRim = way(0.55, 1.3, (ctx, u, { t, s, next, before }) => {
   const when = tapTimes(s);
   const g = GLASS;
   const k = 1.62 * 1.03;
-  const rim = { x: 960, y: 470 + (g.top - 590) * k, r: g.wide * k };
   const { x, y, r } = SINK;
+  const level = 0.8; // the water in the full glass becomes the water in the sink
+  const rim = { x: 960, y: 470 + (mix(g.foot, g.top, level) - 590) * k, r: ((mix(g.low, g.wide, level) - 9) * k * (r + 58)) / r };
   const R = grow(rim.r, r + 58, v);
   const at = [mix(rim.x, x, v), mix(rim.y, y, s2(lin(0, 0.5, u)))];
   const flat = mix(0.17, 1, s2(lin(0.0, 0.55, u)));
@@ -420,6 +421,7 @@ export const overTheRim = way(0.55, 1.3, (ctx, u, { t, s, next, before }) => {
   // the worktop comes from behind the rim, seen steeper and steeper
   const show = (c) => { c.save(); c.translate(...at); c.scale(R / (r + 58), (R / (r + 58)) * flat); c.translate(-x, -y); endless(c); theSink(c, t, sinkTimes(next), { shade: 0 }); c.restore(); dimmed(c, s2(lin(0.1, 0.9, u))); }; // the shade belongs to the picture, not to the worktop, or its edges are seen
   const wide = grow(R, 2400, s2(lin(0.06, 0.5, u)));
-  inside(ctx, (c) => c.ellipse(...at, wide, wide * flat, 0, 0, 6.29), show);
+  const broad = grow(1, 5, s2(lin(0.04, 0.16, u))); // soon from edge to edge: a worktop that tips up, no disc in the air
+  inside(ctx, (c) => c.ellipse(...at, wide * broad, wide * flat, 0, 0, 6.29), show);
   ctx.save(); ctx.globalAlpha *= 1 - s2(lin(0.5, 0.8, u)); ctx.lineWidth = 11; ctx.strokeStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(...at, R, R * flat, 0, 0, 6.29); ctx.stroke(); ctx.restore();
 });
