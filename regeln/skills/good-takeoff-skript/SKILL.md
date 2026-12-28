@@ -48,7 +48,7 @@ Alle Rollen laufen auf Opus 5.6 (Agent model "opus") mit Denkstufe max, kein Fab
 4. Das Gerüst.
 5. Der Staunen-Faktenzettel aus Schritt 3.
 6. Haupttitel und Bildtext von Thumbnail A.
-7. Zielumfang in Wörtern (REGELN §5.5, heute ~2.600–3.200) und die Zahl der geplanten Stationen.
+7. Zielumfang in Wörtern (REGELN §5.5, heute ~2.400–2.700) und die Zahl der geplanten Stationen.
 
 ## Für den Texter
 

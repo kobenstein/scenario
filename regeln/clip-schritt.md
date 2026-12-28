@@ -17,7 +17,7 @@ Deshalb gilt eine eigene, vorsichtige Grenze mit Puffer: **Ziel ≤ 8 % der Lauf
 
 | Regel | Wert |
 |---|---|
-| Clips pro Film | 5–10 (Filme 15–25 Min, Jakob 17.12.; vorher 3–6) |
+| Clips pro Film | 5–10 (bei 15–17 Min eher 5–7; Filmlänge Jakob 28.12.) |
 | Länge pro Clip | 4–15 s (Ziel 6–12 s), nie über 20 s |
 | Anteil am Film | Ziel ≤ 8 %, hart ≤ 10 % (20-Min-Film: Ziel ≤ 96 s, hart ≤ 120 s) |
 | Aus einem Quellvideo | höchstens 2 Clips und zusammen ≤ 20 s |
