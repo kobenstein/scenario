@@ -63,7 +63,8 @@ export function quadMap([a, b, c, d]) {
   };
 }
 /** Bends a picture onto four screen points. nu, nv = cells, more where the perspective is strong. crop = [x, y, w, h] of the picture in its own px */
-export function onQuad(ctx, picture, corners, { nu = 12, nv = 8, crop = [0, 0, picture.width, picture.height] } = {}) {
+/** over = how many px every cell reaches beyond its edge, more where the picture is steeply bent */
+export function onQuad(ctx, picture, corners, { nu = 12, nv = 8, over = 0.7, crop = [0, 0, picture.width, picture.height] } = {}) {
   const place = quadMap(corners);
   const [left, top, wide, high] = crop;
   for (let j = 0; j < nv; j++) {
@@ -78,7 +79,7 @@ export function onQuad(ctx, picture, corners, { nu = 12, nv = 8, crop = [0, 0, p
       const [mx, my] = [(xs[0] + xs[1] + xs[2] + xs[3]) / 4, (ys[0] + ys[1] + ys[2] + ys[3]) / 4];
       ctx.save();
       ctx.transform(ax[0] / sw, ax[1] / sw, ay[0] / shigh, ay[1] / shigh, mx - (ax[0] + ay[0]) / 2, my - (ax[1] + ay[1]) / 2);
-      const [px, py] = [0.7 * (sw / (Math.hypot(...ax) || 1)), 0.7 * (shigh / (Math.hypot(...ay) || 1))]; // a hair wider than its cell, or the seams show
+      const [px, py] = [over * (sw / (Math.hypot(...ax) || 1)), over * (shigh / (Math.hypot(...ay) || 1))]; // a hair wider than its cell, or the seams show
       const [x0, y0, x1, y1] = [Math.max(0, i * sw - px), Math.max(0, j * shigh - py), Math.min(wide, (i + 1) * sw + px), Math.min(high, (j + 1) * shigh + py)];
       ctx.drawImage(picture, left + x0, top + y0, x1 - x0, y1 - y0, x0 - i * sw, y0 - j * shigh, x1 - x0, y1 - y0);
       ctx.restore();
@@ -139,6 +140,13 @@ function ray(points, [cx, cy], dx, dy) {
     if (r > far && s >= -0.001 && s <= 1.001) far = r;
   }
   return far;
+}
+/** The outline of a thing that swells and keeps its shape until the whole picture lies inside, e 0..1. at = [x, y] it swells from, else its middle */
+export function swelling(points, e, at = [0, 1].map((k) => points.reduce((sum, p) => sum + p[k], 0) / points.length)) {
+  const inner = Math.min(...Array.from({ length: 24 }, (_, i) => ray(points, at, Math.cos((i / 24) * 2 * Math.PI), Math.sin((i / 24) * 2 * Math.PI))));
+  const far = Math.max(...[[0, 0], [W, 0], [W, H], [0, H]].map(([x, y]) => Math.hypot(x - at[0], y - at[1])));
+  const k = Math.exp(Math.log(Math.max(1, (far + 60) / inner)) * e);
+  return points.map(([x, y]) => [at[0] + (x - at[0]) * k, at[1] + (y - at[1]) * k]);
 }
 const EDGE = [[-60, -60], [W + 60, -60], [W + 60, H + 60], [-60, H + 60]];
 /** The outline of a thing that widens until it holds the whole picture, e 0..1: the new world spreads out of that thing */

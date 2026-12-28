@@ -162,7 +162,7 @@ export const cardToLeaf = way(0.12, 1.2, (ctx, u, { before, after, t, s, next })
 });
 
 // ── 4.29 ⇒ 4.30: out of the fine line the camera shoots back, all the way to your roof ──
-const PUSH = (t, s) => 0.15 + 0.2 * lin(s.r('4.30') - 0.7, s.r('4.30') + 2.4, t);
+export const PUSH = (t, s) => 0.15 + 0.2 * lin(s.r('4.30') - 0.7, s.r('4.30') + 2.4, t);
 /** The picture of the hook. Only the line round the spot is new. fly = { s, x, y } of the scan while the camera is on its way */
 export function firstPicture(ctx, t, s, fly) {
   const a = s.r('4.30');
