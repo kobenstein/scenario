@@ -325,7 +325,8 @@ export const intoThePot = way(0.0, 1.25, (ctx, u, { t, s, next }) => {
   const at = [980, 610];
   placed(ctx, (c) => stoveScene(c, t, s), grow(1, 5, e), at, [mix(at[0], 960, e), mix(at[1], 540, e)]);
   // the smoke stays a wreath round the mouth of the pot: it opens with it and leaves over the edges of the picture
-  const opens = grow(1, 9, q4(lin(0.24, 0.94, u)));
+  const wide = s2(lin(0.26, 0.96, u)); // soft, or it bursts open within three frames and looks like a cut
+  const opens = grow(1, 9, wide);
   const wreath = 0.9 * Math.min(1, u * 9) * (1 - lin(0.62, 0.9, u));
   if (wreath > 0) {
     ctx.save();
@@ -342,9 +343,9 @@ export const intoThePot = way(0.0, 1.25, (ctx, u, { t, s, next }) => {
     }), 0, 0);
     ctx.restore();
   }
-  const hole = swelling(Array.from({ length: 60 }, (_, i) => [960 + 130 * Math.cos((i / 60) * 6.283), 520 + 96 * Math.sin((i / 60) * 6.283)]), q4(lin(0.3, 0.96, u)));
-  const shown = lin(0.3, 0.42, u);
-  if (shown > 0) { const k = mix(0.55, 1, q4(lin(0.3, 1, u))); through(ctx, hole, page(1, (c) => placed(c, (q) => insidePot(q, t, next), k, [960, 520], [960, 520])), shown); }
+  const hole = swelling(Array.from({ length: 60 }, (_, i) => [960 + 130 * Math.cos((i / 60) * 6.283), 520 + 96 * Math.sin((i / 60) * 6.283)]), wide);
+  const shown = lin(0.26, 0.38, u);
+  if (shown > 0) { const k = mix(0.55, 1, s2(lin(0.26, 1, u))); through(ctx, hole, page(1, (c) => placed(c, (q) => insidePot(q, t, next), k, [960, 520], [960, 520])), shown); }
 });
 /** The two pots stand side by side, the camera draws back, and there are seven */
 export const twoToSeven = way(0.5, 1.2, (ctx, u, { t, s, next }) => {
