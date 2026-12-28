@@ -72,7 +72,7 @@ export function atTheField(ctx, t, when, { pane = null, whole = 1 } = {}) {
   // through the rear window: her back over the wheel
   const { w, h } = REAR;
   const shape = (c) => blob(c, [[x - w * 0.42, y - 426], [x + w * 0.42, y - 426], [x + w / 2, y - 306, 1], [x - w / 2, y - 306, 1]], { k: 0.2 });
-  inside(ctx, shape, (c) => { if (pane) pane(c, [x, y - 366]); else c.drawImage(bowedInside(when), x - 250, y - 366 - 150, 500, 281); });
+  inside(ctx, shape, (c) => { if (pane) pane(c, [x, y - 366]); else c.drawImage(bowedInside(when), x - 250, y - 366 - 140.6, 500, 281.2); });
   form(ctx, shape, null, sh(x - w * 0.6, y - 440, x - w * 0.2, y - 350, '#ffe2b4', 0.45 * whole));
   if (on) for (const s of [-1, 1]) halo(ctx, x + s * 254, y - 226, 190, AMBER.light, 0.7);
   ctx.restore();
@@ -88,16 +88,23 @@ const bowedInside = (when) => memo('1b bowed inside', () => { const [p, c] = can
 /** 1.57 ⇒ 1.58: without a cut we glide out backwards through the rear window */
 export const outOfTheBack = way(0.6, 1.15, (ctx, u, { t, s, next }) => {
   const when = hornTimes(next);
-  const v = q4(u);
-  const k = 500 / W; // the inside is this much smaller in the window of the car
-  const size = grow(1 / k, 1, v);
-  const spot = [CAR.x, CAR.y - 366];
+  // the middle of the window on the finished picture: the field itself is a little larger and drifts
+  const run = lin(when.start, when.end, t);
+  const wide = 1.04 - 0.03 * run;
+  const spot = [960 + wide * (CAR.x + 366 * Math.sin(CAR.turn) - 960 + 14 * run), 560 + wide * (CAR.y - 366 * Math.cos(CAR.turn) - 560)];
+  // first only the frame of the window comes in from outside, the inside stays as it is; then both get smaller together
+  const full = W / 500 / wide; // so large the inside fills the picture
+  const size = grow(9.4, 1, 1 - (1 - u) ** 2.4); // starts at once, nobody sees it: the frame is still outside
+  const share = (1 + (full / size) ** 6) ** (-1 / 6); // 1 = as wide as the picture
+  const w = 500 * share * (full / size);
+  const v = s2(lin(0, 1, (1 - share) / (1 - 1 / full)));
   const live = still(1, (c) => drivingHome(c, t, driveTimes(s), { bowed: s2(lin(0.2, 0.75, u)) }));
   const calm = lin(0.7, 1, u);
   const at = [mix(W / 2, spot[0], v), mix(H / 2, spot[1], v)];
   placed(ctx, (c) => atTheField(c, t, when, { whole: v, pane: (q, [px, py]) => {
-    q.drawImage(live, px - 250, py - 140.6, 500, 281.2);
-    if (calm > 0) { q.save(); q.globalAlpha *= calm; q.drawImage(bowedInside(when), px - 250, py - 150, 500, 281); q.restore(); }
+    form(q, box(px - 300, py - 200, 600, 400), '#2c1838');
+    q.drawImage(live, px - w / 2, py - w * 0.28125, w, w * 0.5625);
+    if (calm > 0) { q.save(); q.globalAlpha *= calm; q.drawImage(bowedInside(when), px - 250, py - 140.6, 500, 281.2); q.restore(); }
   } }), size, spot, at, -CAR.turn * (1 - v));
 });
 
