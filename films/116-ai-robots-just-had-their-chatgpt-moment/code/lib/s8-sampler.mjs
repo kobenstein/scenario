@@ -1,20 +1,20 @@
 // 8.12 to 8.18: LEARN A TRADE grows stitch by stitch, hangs over the sofa and in the workshop, you sew its last stitch, the thread carries a toolbox, and the magician's hat is empty.
-import { art, clamp, even, form, H, halo, kf, limb, lin, mix, orb, osc, P, personF, personS, prng, q4, rgba, s2, scaled, sh, spline, W } from '../../../../bausatz/index.mjs';
+import { art, even, form, H, halo, kf, limb, lin, mix, orb, osc, P, personF, personS, prng, q4, rgba, s2, scaled, sh, spline, W } from '../../../../bausatz/index.mjs';
 import { blend, blendTop, BOX, capsule, CAST, handS, handT, lampFor, matter, other, oval, part, plank, put, YOURS } from './signs.mjs';
 import { armTo, around, STEEL } from './s6.mjs';
 import { nested } from './hook-parts.mjs';
 import { APRICOT, backWall, inside, lies, LINEN8, PLUM, SOOT, sunPatch, through8, TIMBER, TIMBER_DARK, TIN } from './s8.mjs';
-import { CELL, CLOTH, clothSpot, HANDS, LAST, LETTERS, needle, onCloth, robotSquares, sampler, sewnAt, slack, SMALL, strand, woodenFrame, YARN } from './s8-stitch.mjs';
+import { CELL, CLOTH, clothNear, clothSpot, crossNear, HANDS, LAST, LETTERS, needle, onCloth, robotSquares, sampler, sewnAt, slack, SMALL, strand, woodenFrame, YARN } from './s8-stitch.mjs';
 
 // ── where the cloth hangs. Close, a little lower, over the sofa, on your easel ──
 const HUNG = { x: 960, y: 318, w: 760 };
 const LAP = { x: 1130, y: 470, w: 820 };
 const placeAt = (t, s) => {
   const [r13, r14, r16, r17] = ['8.13', '8.14', '8.16', '8.17'].map((id) => s.r(id));
-  const w = Math.exp(kf(t, [[s.a, Math.log(2050)], [r13 - 0.45, Math.log(2020), s2], [r13 + 0.35, Math.log(1980), s2], [r14 - 0.5, Math.log(1930), s2], [r14 + 0.42, Math.log(HUNG.w), q4], [r16 - 0.4, Math.log(HUNG.w + 16)], [r16 + 0.35, Math.log(LAP.w), s2]]));
+  const w = Math.exp(kf(t, [[s.a, Math.log(2050)], [r13 - 0.45, Math.log(2020), s2], [r13 + 0.5, Math.log(1800), s2], [r14 - 0.5, Math.log(1775)], [r14 + 0.42, Math.log(HUNG.w), q4], [r16 - 0.4, Math.log(HUNG.w + 16)], [r16 + 0.35, Math.log(LAP.w), s2]]));
   return {
     x: kf(t, [[s.a, 980], [r13 - 0.45, 966, s2], [r14 - 0.5, 960], [r14 + 0.42, HUNG.x, q4], [r16 - 0.4, HUNG.x], [r16 + 0.35, LAP.x, s2]]),
-    y: kf(t, [[s.a, 672], [r13 - 0.45, 660, s2], [r13 + 0.35, 604, s2], [r14 - 0.5, 584], [r14 + 0.42, HUNG.y, q4], [r16 - 0.4, HUNG.y], [r16 + 0.35, LAP.y, s2], [r17 - 0.42, LAP.y]]),
+    y: kf(t, [[s.a, 672], [r13 - 0.45, 660, s2], [r13 + 0.5, 590, s2], [r14 - 0.5, 582], [r14 + 0.42, HUNG.y, q4], [r16 - 0.4, HUNG.y], [r16 + 0.35, LAP.y, s2], [r17 - 0.42, LAP.y]]),
     w,
   };
 };
@@ -112,7 +112,8 @@ function cat(ctx, x, y, t, wakes) {
     else form(ctx, limb(spline([[hx + side * 12, hy], [hx + side * 22, hy + 6], [hx + side * 32, hy]], 10), [1.8, 2.4, 1.8], 20), '#1a1240');
   }
 }
-const parents = (ctx, t) => [[470, 6, 0.55, 0.1], [1446, 7, -0.55, 1.4]].forEach(([x, i, turn, late]) => personF(ctx, x, 1330, 960 - 40 * (i - 6), { ...other(i), t: t + late, back: 1, turn, arms: 'down', nod: 0.12 * Math.max(0, osc(t, 1, late, 3)), l: 1, r: 0.15, shade: 0.75 }));
+/** apart = how far they still are to both sides of their places */
+const parents = (ctx, t, apart = 0) => [[470, 6, 0.55, 0.1], [1446, 7, -0.55, 1.4]].forEach(([x, i, turn, late]) => personF(ctx, x + Math.sign(x - W / 2) * apart, 1330, 960 - 40 * (i - 6), { ...other(i), t: t + late, back: 1, turn, arms: 'down', nod: 0.12 * Math.max(0, osc(t, 1, late, 3)), l: 1, r: 0.15, shade: 0.75 }));
 function roomWork(ctx, t) {
   ctx.drawImage(workshop(), -100, -100);
   // the turned piece of wood, and the chips that fly off it
@@ -200,6 +201,8 @@ function theRoomBelow(ctx, t, s, loaded) {
 }
 
 const TEXT_SPEED = [0.12, 0.05]; // seconds before the first and after the last word
+const ROOM = W + 72; // from one room to the next, with the post between them
+const DOWN = 0.66; // how long before 8.18 the toolbox starts on its way into the hat
 /** A post of the house, where one room ends and the next begins */
 const post = (ctx, x) => part(ctx, plank(x - 38, -40, 76, H + 80), TIMBER_DARK, [x - 700, 100], { edge: 0.06 });
 function theSampler(ctx, t, s) {
@@ -213,7 +216,7 @@ function theSampler(ctx, t, s) {
   if (down > 0) {
     ctx.save();
     ctx.translate(0, H * (1 - down));
-    inside(ctx, (c) => c.rect(-10, -20, W + 20, H + 40), (c) => theRoomBelow(c, t, s, t < s.b - 0.5)); // on the way into the hat the way draws the box
+    inside(ctx, (c) => c.rect(-10, -20, W + 20, H + 40), (c) => theRoomBelow(c, t, s, t < s.b - DOWN)); // on the way into the hat the way draws the box
     ctx.restore();
   }
 }
@@ -221,7 +224,7 @@ function theHouse(ctx, t, s) {
   const place = placeAt(t, s);
   const [r13, r14, r16, r17] = ['8.13', '8.14', '8.16', '8.17'].map((id) => s.r(id));
   const roll = kf(t, [[s.r('8.15') - 0.32, 0], [s.r('8.15') + 0.2, 1, s2], [r16 - 0.36, 1], [r16 + 0.22, 2, s2]]);
-  const framed = t > r14 - 0.52;
+  const framed = t > r13 - 0.4;
   if (framed) { // the room goes with the frame when the look draws back or comes near
     const zoom = t < r14 + 0.42 ? place.w / HUNG.w : 1;
     ctx.save();
@@ -232,11 +235,11 @@ function theHouse(ctx, t, s) {
     [(c) => c.drawImage(living(), -100, -100), roomWork, (c) => c.drawImage(windowSeat(), -100, -100)].forEach((room, i) => {
       if (Math.abs(i - roll) >= 1.05) return;
       ctx.save();
-      ctx.translate((i - roll) * W, 0);
+      ctx.translate((i - roll) * ROOM, 0);
       inside(ctx, (c) => c.rect(i ? 0 : -100, -100, W + (i ? 0 : 100) + (i > 1 ? 100 : 0), H + 200), (c) => room(c, t));
       ctx.restore();
     });
-    for (const i of [1, 2]) if (Math.abs(i - 0.5 - roll) < 0.55) post(ctx, (i - roll) * W);
+    for (const i of [1, 2]) post(ctx, (i - roll) * ROOM - 36);
     ctx.restore();
     if (roll > 1 && t > r16 + 0.1) easel(ctx, place);
     const h = (place.w * CLOTH.h) / CLOTH.w;
@@ -263,21 +266,21 @@ function theHouse(ctx, t, s) {
   if (roll < 1) {
     ctx.save();
     const zoom = t < r14 + 0.42 ? place.w / HUNG.w : 1;
-    ctx.translate(place.x - HUNG.x * zoom - roll * W, place.y - HUNG.y * zoom);
+    ctx.translate(place.x - HUNG.x * zoom - roll * ROOM, place.y - HUNG.y * zoom);
     ctx.scale(zoom, zoom);
-    if (framed) parents(ctx, t);
+    if (t > r14 - 0.52) parents(ctx, t, 260 * (1 - s2(lin(r14 - 0.5, r14 + 0.3, t))));
     ctx.restore();
   }
   if (roll > 0 && roll < 2) {
     ctx.save();
-    ctx.translate((1 - roll) * W, 0);
+    ctx.translate((1 - roll) * ROOM, 0);
     teacher(ctx, t, s);
     ctx.restore();
   }
   if (roll > 1) {
     const spot = clothSpot(LAP, LAST);
     ctx.save();
-    ctx.translate((2 - roll) * W, 0);
+    ctx.translate((2 - roll) * ROOM, 0);
     you(ctx, t, spot, s2(lin(last, last + 0.4, t)) * (1 - s2(lin(r17 - 0.55, r17 - 0.2, t))));
     if (t > r17 - 0.5) { // the one thread goes on, through the floor
       const end = [spot[0], mix(spot[1] + 20, H + 30, lin(r17 - 0.5, r17 - 0.25, t))];
@@ -329,7 +332,7 @@ function magic(ctx, t, s) {
 /** Your hand goes in, feels about, and comes out with nothing. A moth is all that lives there */
 function reach(ctx, t, s, lamp) {
   const [rx, ry] = RIM;
-  const [into, out] = [s.a + 0.82, s.w('magic') + 0.18];
+  const [into, out] = [s.a + 0.7, s.w('magic') + 0.14];
   const deep = kf(t, [[into - 0.42, -2.2], [into, 1, s2], [out, 1], [out + 0.26, 0, s2]]);
   const show = s2(lin(out + 0.1, out + 0.4, t)); // the open palm: nothing in it
   const wrist = [rx + 50 + 60 * (1 - deep) + 130 * show, mix(ry - 260, ry - 20 + 9 * Math.sin(t * 26) * (deep > 0.95 ? 1 : 0), deep) + 40 * show];
@@ -347,22 +350,48 @@ function reach(ctx, t, s, lamp) {
 
 // ── the ways between them ──
 const FIRST = LETTERS[250]; // in the stem of the E
-/** The whole house is one square of the cloth, one stitch in the second letter */
+const SEWN = LETTERS.slice(0, 324); // the first two letters
+/** The whole house is one stitch in the second letter: what one sees of it shrinks to two crossed strands, and they are yarn like all the others */
 export const houseToStitch = (next) => ({
   k: 'fn', lead: 0.55, dur: 1.18,
   fn(ctx, u, before, after, t) {
     const place = placeAt(t, next.s);
     const w = (CELL * place.w) / CLOTH.w;
     const [x, y] = clothSpot(place, [FIRST.c * CELL + CELL / 2, FIRST.r * CELL + CELL / 2]);
-    nested(ctx, s2(u), {
-      cell: { x, y, w: (w * 16) / 9 }, outer: after, inner: before, show: 1 - lin(0.8, 0.97, u),
-      window: (c, v) => { const wide = mix((w * 16) / 9, w, clamp(v * 1.4)); c.rect(x - wide / 2, y - w / 2, wide, w); },
+    const v = s2(u);
+    const near = 1 - lin(0.62, 0.74, v); // the last bit of the way the cloth itself is sharp enough
+    const thick = 1250 * (221 / 1250) ** s2(lin(0.01, 0.3, v));
+    nested(ctx, v, {
+      cell: { x, y, w: (w * 16) / 9 }, show: v < 0.76 ? 1 : 0,
+      outer: (c) => {
+        after(c);
+        if (near <= 0) return;
+        c.save();
+        c.globalAlpha *= near;
+        onCloth(c, place, (q) => {
+          clothNear(q, SEWN);
+          form(q, plank(0, 0, CLOTH.w, CLOTH.h), rgba('#a3627a', 0.2));
+        });
+        c.restore();
+      },
+      inner: (c) => {
+        const yarn = s2(lin(0.28, 0.46, v));
+        c.globalAlpha *= 1 - lin(0.66, 0.76, v);
+        inside(c, (q) => [1, -1].forEach((side) => capsule([W / 2 - 468, H / 2 - side * 468], [W / 2 + 468, H / 2 + side * 468], thick).forEach(([px, py], i) => (i ? q.lineTo(px, py) : q.moveTo(px, py)))), before);
+        c.globalAlpha *= yarn;
+        crossNear(c, W / 2, H / 2, H, '#6d3972'); // as the others look in the light of the cloth
+      },
+      window: (c) => c.rect(x - w * 1.2, y - w * 1.2, w * 2.4, w * 2.4),
     });
+    ctx.save(); // the low sun comes over the yarn from the left
+    ctx.globalAlpha *= near * lin(0, 0.2, v);
+    form(ctx, plank(0, 0, W, H), null, sh(W, H, 500, 260, '#2d1c46', 0.5), sh(0, 0, 1100, 640, '#ffd694', 0.34));
+    ctx.restore();
   },
 });
 /** The thread lets the toolbox down into the hat */
 const boxToHat = (next) => ({
-  k: 'fn', lead: 0.5, dur: 1.2,
+  k: 'fn', lead: DOWN, dur: 1.12,
   fn(ctx, u, before, after, t, s) {
     const go = s2(u);
     ctx.save();
@@ -384,13 +413,13 @@ const boxToHat = (next) => ({
     const at = [mix(eye[0], RIM[0], s2(lin(0, 0.7, u))), kf(down, [[0, eye[1]], [0.62, RIM[1] - 280 + seam * 0.5], [1, RIM[1] + 60]])];
     inside(ctx, (c) => c.rect(-100, -100, W + 200, 100 + (u > 0.5 ? RIM[1] + seam + 30 : 2000)), (c) => {
       c.globalAlpha *= 1 - lin(0.84, 0.98, u); // the thread is in the hat too
-      strand(c, [[spot[0], spot[1] - H * go], midway([spot[0], spot[1] - H * go], at, 0.5), at], mix(8, 5, go), YARN.plum, { shadow: 0 });
+      strand(c, [[spot[0], spot[1] - H * go], midway([spot[0], spot[1] - H * go], at, 0.5), at], mix(8, 5, go), YARN.plum, { shadow: 0.8 * (1 - lin(0, 0.3, u)) });
       toolbox(c, ...at, small, { angle: -sway, more });
     });
   },
 });
 /** Headlong into the black hat. Its dark is the dark cloth */
-export const hatToCloth = through8((t, s) => { const k = 1 + 0.03 * lin(s.a - 0.7, s.b + 0.6, t); return [HAT.x, 480 + (RIM[1] + 5 - 480) * k, RIM[2] * 0.64 * k]; }, () => [960, 540, 1500], { m: [960, 520, 700], lead: 0.45, dur: 1.1, edge: (r) => oval([0, 0], r, r * 0.2, 0, 90) });
+export const hatToCloth = through8((t, s) => { const k = 1 + 0.03 * lin(s.a - 0.7, s.b + 0.6, t); return [HAT.x, 480 + (RIM[1] + 5 - 480) * k, RIM[2] * 0.64 * k]; }, () => [960, 540, 1500], { m: [960, 520, 700], lead: 0.3, dur: 1.05, edge: (r) => oval([0, 0], r, r * 0.2, 0, 90) });
 
 export default (T, onwards) => [
   { id: '8.12', draw: theSampler, out: boxToHat },

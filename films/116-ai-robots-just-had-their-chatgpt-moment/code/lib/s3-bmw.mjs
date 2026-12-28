@@ -1,12 +1,13 @@
 // 3.21 to 3.29: a paddling pool that begins to tremble. The gate in the blue morning, half a year of shifts, 90,000 parts, and the one job, every day the same.
 import { art, at, clamp, even, form, H, halo, lin, mix, orb, P, personS, q4, ring, s2, sh, STRIDE, type, W } from '../../../../bausatz/index.mjs';
 import { glideTo, through } from './hook-parts.mjs';
+import { calm } from './s1.mjs';
 import { flight } from './s6-fly.mjs';
 import { armTo } from './s6.mjs';
 import { pool as shadowPool, source } from './s4.mjs';
 import { backdrop, drum, FRAME, outside, pool, PRESSED, pressed, sparks, stamped, STEEL, TAR, veil, weldArm } from './s3.mjs';
 import { pastTheEdge } from './s3-brooks.mjs';
-import { BOX, CAST, giant, handT, label, lunchbox, matter, other, oval, part, plank, put, robotS, ROBOT_STRIDE, SHELL } from './signs.mjs';
+import { BOX, capsule, CAST, giant, handT, label, lunchbox, matter, other, oval, part, plank, put, robotS, ROBOT_STRIDE, SHELL } from './signs.mjs';
 
 // ── 3.21: the pool ──
 const NOON = [[0, '#3a7fc0'], [0.4, '#79b9e0'], [0.75, '#cfe6ee'], [1, '#fff0c8']];
@@ -90,10 +91,12 @@ const MORNING = [[0, '#0f1c56'], [0.35, '#2a4a94'], [0.65, '#6f93cc'], [0.88, '#
 const BRICK = matter('#223a7c', '#7f9fd8', '#0c1644', '#dbe6ff');
 const SIGN22 = [1364, 262, 312];
 const SHADES = [BOX.plum, BOX.petrol, BOX.apricot, BOX.lilac, BOX.slate, BOX.cream];
-export function clockIn(ctx, t, s, { sign = true } = {}) {
+const CLOCK = [1802, 620, 38];
+const gateView = (t, s) => 1 + 0.045 * lin(s.a - 0.5, s.b + 0.5, t);
+export function clockIn(ctx, t, s) {
   const lamp = [1370, 300];
   const ding = s.w('clocked') + 0.02;
-  through(ctx, { s: 1 + 0.045 * lin(s.a - 0.5, s.b + 0.5, t), x: 960, y: 540 }, (c) => {
+  through(ctx, { s: gateView(t, s), x: 960, y: 540 }, (c) => {
     backdrop(c, 'morning', (x, y) => 0.1 + 0.6 * clamp((y - 60) / 640) + 0.26 * pool(300, 620, 700, 0.6)(x, y), MORNING);
     // the works, far behind
     for (let i = 0; i < 6; i++) form(c, [[i * 330 - 160, 700], [i * 330 - 160, 430], [i * 330 + 60, 520], [i * 330 + 170, 430], [i * 330 + 170, 700]], '#4a69ac', sh(i * 330 - 160, 700, i * 330 - 160, 460, '#9db6de', 0.7));
@@ -103,19 +106,16 @@ export function clockIn(ctx, t, s, { sign = true } = {}) {
     form(c, plank(1010, 420, 720, 500), '#0a1240', orb(1370, 560, 420, '#ffd79a', 0.9), orb(1370, 430, 300, '#fff0c8', 0.8));
     for (let x = 1030; x < 1730; x += 44) form(c, plank(x, 420, 9, 78), '#0c1644'); // it has been drawn up, its points still show
     form(c, plank(1010, 412, 720, 16), '#0c1644');
-    if (sign) board(c, SIGN22, t, ding);
+    board(c, SIGN22, t, ding);
     // the ground
     form(c, plank(-100, 884, 2200, 300), '#1b2c6c', orb(1370, 900, 620, '#ffd79a', 0.75, 0.24), sh(0, 1090, 0, 930, '#080e36', 0.8));
     // the queue
     const walk = 118 * (t - s.a) + 26 * Math.sin((t - s.a) * 2);
     [['p', 0], ['p', 3], ['r', 0], ['p', 5], ['p', 2], ['r', 1], ['p', 4], ['p', 1], ['r', 2], ['p', 6], ['p', 7]].forEach(([kind, i], k) => {
-      const x = 1530 - k * 178 + walk;
+      const x = 1610 - k * 178 + walk;
       const h = kind === 'r' ? 520 : 470 + ((i * 37) % 60);
       const y = 916 + (k % 2) * 16;
-      const inside = s2(lin(1290, 1560, x));
-      if (inside >= 1 || x < -200) return;
-      c.save();
-      c.globalAlpha *= 1 - s2(lin(0.75, 1, inside));
+      if (x > 1860 || x < -200 || outside(c, x, y - h / 2, 0.62 * h)) return; // they walk in behind the pillar of the gate
       form(c, [[x - 30, y - 2], [x + 30, y - 2], [x - 160, y + 60], [x - 260, y + 60]], null, sh(x, y, x - 220, y + 60, '#080e36', 0.7));
       if (kind === 'r') robotS(c, x, y, h, { who: SHELL.moon, lamp, ph: (walk + k * 60) / (ROBOT_STRIDE * h), amp: 0.7, mind: 1 });
       else {
@@ -124,93 +124,125 @@ export function clockIn(ctx, t, s, { sign = true } = {}) {
         personS(c, x, y, h, { ...other(i), t, ph, amp: 0.7, l: 0.15, r: 0.9, front: 1, shade: 0.9 });
         lunchbox(c, x + 6 - swing, y - 0.24 * h, 0.21 * h, { light: SHADES[i % 6], lamp, shadow: 0 });
       }
-      c.restore();
     });
     // the frame of the gate stands in front of them
     part(c, plank(1700, 110, 480, 830), BRICK, [300, 200], { edge: 0.02, wrap: 0.35 });
     part(c, plank(1742, 560, 120, 170, 10), STEEL, lamp, { edge: 0.05 });
-    form(c, oval([1802, 620], 38), '#f2f0e6');
-    form(c, [[1799, 620], [1799, 592], [1805, 592], [1805, 620]], '#0c1644');
-    form(c, [[1800, 617], [1826, 632], [1823, 637], [1799, 623]], '#0c1644');
+    form(c, oval([CLOCK[0], CLOCK[1]], CLOCK[2], CLOCK[2], 0, 90), '#f2f0e6');
+    const race = 2 * Math.PI * 7 * lin(ding, s.b + 0.6, t) ** 2; // once they are in, the hours fly
+    form(c, put(capsule([0, 4], [0, -28], 3), CLOCK, race), '#0c1644');
+    form(c, put(capsule([-2, 0], [21, 0], 3.4), CLOCK, 0.5 + race / 12), '#0c1644');
     form(c, plank(1762, 680, 80, 9, 3), '#0c1644');
     halo(c, 1802, 684, 90, P.g2, 0.9 * lin(ding - 0.06, ding, t) * (1 - lin(ding + 0.4, ding + 0.9, t)));
   });
 }
-/** The sign over the gate: slats that turn over and say CLOCKED IN */
+/** The sign over the gate: letters cut out of steel, and behind them the lamp goes on */
 function board(c, [x, y, r], t, ding) {
-  part(c, plank(x - r, y - 96, 2 * r, 192, 10), TAR, [x, y - 600], { edge: 0.03 });
-  const text = 'CLOCKED IN';
-  for (let i = 0; i < 10; i++) {
-    const wide = (2 * r - 44) / 10;
-    const px = x - r + 22 + (i + 0.5) * wide;
-    const u = lin(ding - 0.3 + i * 0.03, ding - 0.08 + i * 0.03, t);
-    c.save();
-    c.translate(px, y);
-    c.scale(1, Math.max(0.04, Math.abs(Math.cos(Math.PI * u))));
-    form(c, plank(-wide / 2 + 3, -74, wide - 6, 148, 5), u > 0.5 ? '#0d1a52' : '#1f3274', sh(0, -74, 0, 74, '#4a64b4', u > 0.5 ? 0.25 : 0.6));
-    if (u > 0.5) type(c, text[i], 0, 36, { size: 108, align: 'center', color: '#fff0c8' });
-    c.restore();
-    form(c, plank(px - wide / 2 + 3, y - 1.5, wide - 6, 3), '#070c30');
-  }
+  const on = lin(ding - 0.04, ding + 0.05, t) * (1 - 0.7 * lin(ding + 0.09, ding + 0.12, t) * (1 - lin(ding + 0.17, ding + 0.2, t))); // it flickers once
+  if (on > 0) halo(c, x, y, 420, '#ffd08a', 0.7 * on, { flat: 0.45 });
+  part(c, plank(x - r, y - 84, 2 * r, 168, 8), TAR, [x - 900, y - 700], { edge: 0.03, wrap: 0.5 });
+  for (const [px, py] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) part(c, oval([x + px * (r - 18), y + py * 64], 7), STEEL, [x - 900, y - 700], { edge: 0.2 });
+  type(c, 'CLOCKED IN', x, y + 40, { size: 112, align: 'center', color: '#090d33' });
+  if (on > 0) type(c, 'CLOCKED IN', x, y + 40, { size: 112, align: 'center', color: '#fff0c8', a: on });
 }
 
 // ── 3.23: half a year of shifts ──
-const MONTHS = [4, 5, 4, 4, 5, 4];
+const MONTHS = [4, 5, 4, 4, 5, 4]; // weeks: 26 in all, five panes in each
 const [CW, CH, GAP] = [57, 66, 26];
-const COLUMNS = MONTHS.flatMap((weeks, m) => Array.from({ length: weeks }, () => m)).map((m, week) => 118 + week * CW + m * GAP + 38);
-const WALL23 = [960, 385, 860];
-const shiftView = (t, s) => glideTo({ s: 1, x: 960, y: 540 }, { s: 1.05, x: 960, y: 520 }, lin(s.a, s.b, t));
-const workers = [[330, 1.15, 0], [930, 1.0, 0.9], [1560, 1.12, 1.7]];
+const LEFT = 118;
+const COLUMNS = MONTHS.flatMap((weeks, m) => Array.from({ length: weeks }, () => m)).map((m, week) => LEFT + week * CW + m * GAP + 38);
+const HIGH = 196; // upper edge of the windows
+const PLANT = [[0, '#141d5c'], [0.35, '#34479a'], [0.65, '#8f8fc8'], [0.88, '#e8c8b4'], [1, '#ffe9c4']];
+const shiftView = (t, s) => glideTo({ s: 1, x: 960, y: 540 }, { s: 1.06, x: 990, y: 548 }, lin(s.a, s.b, t));
+const pane = (day) => art(`pane ${day}`, 2 * (CW - 6), 2 * (CH - 6), (c) => form(c, plank(0, 0, 2 * CW, 2 * CH), day ? '#ffe0a6' : '#22367e', sh(0, day ? 0 : 130, 30, day ? 130 : 0, day ? '#fff8e2' : '#3f59ae', 0.75)));
+const ironwork = () => art('shift ironwork', W + 200, H, (c) => {
+  c.translate(100, 0);
+  const lamp = [960, -500];
+  const iron = matter('#26357e', '#93a4e2', '#0e174c', '#ffe9c4');
+  part(c, plank(LEFT - 34, HIGH - 26, 1728, 5 * CH + 46, 6), iron, lamp, { edge: 0.02, wrap: 0.3 });
+  part(c, plank(-100, HIGH + 5 * CH + 60, W + 200, 30), iron, lamp, { edge: 0.12 }); // the gallery
+  let weeks = 0;
+  for (const count of [0, ...MONTHS]) { // a column stands between two months
+    weeks += count;
+    const x = weeks ? COLUMNS[weeks - 1] + CW / 2 + 2 : LEFT - 18;
+    part(c, plank(x, HIGH - 60, 21, 760), iron, lamp, { edge: 0.12 });
+  }
+});
+/** A welding fixture: a heavy foot, a bed with clamps. x, y = middle of the bed, w = its width in px */
+function fixture(c, x, y, w, floor, lamp) {
+  part(c, [[x - 0.3 * w, y + 0.1 * w], [x + 0.3 * w, y + 0.1 * w], [x + 0.4 * w, floor], [x - 0.4 * w, floor]], TAR, lamp, { edge: 0.04 });
+  part(c, plank(x - 0.58 * w, y, 1.16 * w, 0.12 * w, 5), STEEL, lamp, { edge: 0.12 });
+  for (const side of [-1, 1]) part(c, plank(x + side * 0.54 * w - 0.03 * w, y - 0.13 * w, 0.06 * w, 0.15 * w, 3), TAR, lamp, { edge: 0.16 });
+}
+const TURN = 1.9; // one sheet
+const CREW = [ // x and floor of a robot, its height, the way it looks, how far it is ahead. The last one stands close to us
+  { x: 236, y: 852, h: 372, way: 1, ahead: 0.05 }, { x: 806, y: 856, h: 384, way: 1, ahead: 0.7 }, { x: 1690, y: 1262, h: 830, way: -1, ahead: 0.5 },
+];
+const bedOf = ({ x, y, h, way }) => [x + way * 0.46 * h, y - 0.44 * h, 0.44 * h];
+const shiftBeat = (t, s, { ahead }) => (((t - s.b) / TURN + ahead) % 1 + 1) % 1;
+const layDown = (p) => s2(lin(0.02, 0.24, p)) * (1 - s2(lin(0.66, 0.9, p)));
 export function shifts(ctx, t, s) {
-  const lamp = [960, -300];
+  const lamp = [960, 260];
+  const done = lin(s.a - 0.4, s.w('year') + 0.1, t) * 134; // the last one is up when the year is half over
+  const day = done / 134;
   through(ctx, shiftView(t, s), (c) => {
-    backdrop(c, 'shift hall', (x, y) => 0.1 + 0.42 * pool(960, 300, 1100, 0.6)(x, y), MORNING);
-    part(c, plank(70, 172, 1780, 420, 12), BRICK, lamp, { edge: 0.01, wrap: 0.3 });
-    const done = lin(s.w('worked') - 0.35, s.w('year') + 0.25, t) * 130;
+    backdrop(c, 'shift hall', (x, y) => 0.2 + 0.3 * pool(960, 340, 1200, 0.6)(x, y), PLANT);
+    form(c, plank(-100, 690, 2200, 500), '#33438f', sh(0, 1100, 0, 820, '#101a56', 0.85), sh(0, 690, 0, 800, '#8f8fc8', 0.5));
+    c.drawImage(ironwork(), -100, 0);
+    // the sun rises 130 times, and what comes through lies on the floor
     COLUMNS.forEach((x, week) => {
-      for (let day = 0; day < 5; day++) {
-        const u = clamp((done - (week * 5 + day)) / 3.2);
-        const y = 214 + day * CH;
-        if (outside(c, x, y + CH / 2, CH)) continue;
-        c.save();
-        c.translate(x, y + CH / 2);
-        const stir = lin(0, 0.5, t - s.a - 0.25 - week * 0.045 - day * 0.03); // a wave runs through the empty plates first
-        c.scale(1, Math.max(0.06, Math.abs(Math.cos(Math.PI * (u > 0 ? u : stir)))));
-        const on = u > 0.5;
-        form(c, plank(-CW / 2 + 4, -CH / 2 + 4, CW - 8, CH - 8, 5), on ? '#cfe2f4' : '#1a2c6c', sh(-CW / 2, -CH / 2, CW / 2, CH / 2, on ? '#ffffff' : '#3a55a4', on ? 0.8 : 0.5));
-        if (on) { // one sheet per shift
-          form(c, [[-15, -11], [9, -11], [17, -4], [17, 11], [-15, 11]], '#3f62b4');
-          form(c, oval([-9, 0], 2.4), '#cfe2f4');
-        }
-        c.restore();
-        form(c, plank(x - CW / 2 + 4, y + CH / 2 - 1, CW - 8, 2), '#0c1644');
+      const [px, w, h] = [x - CW / 2 + 3, CW - 6, CH - 6];
+      const full = clamp((done - week * 5) / 5);
+      if (full > 0) {
+        const near = (v) => 960 + (x - 960) * mix(1.02, 1.5, v) + mix(-20, -160, v);
+        const far = mix(0, 1, s2(full));
+        form(c, [[near(0) - 24, 704], [near(0) + 24, 704], [near(far) + mix(24, 36, far), 704 + 330 * far], [near(far) - mix(24, 36, far), 704 + 330 * far]], null, sh(0, 690, 0, 1080, '#ffd99c', 0.62));
+      }
+      for (let k = 0; k < 5; k++) {
+        const y = HIGH + k * CH + 3;
+        c.drawImage(pane(false), px, y, w, h);
+        const up = s2(clamp((done - (week * 5 + k)) / 2.4));
+        if (up > 0) c.drawImage(pane(true), 0, 2 * h * (1 - up), 2 * w, 2 * h * up, px, y + h * (1 - up), w, h * up);
       }
     });
-    // underneath they work
-    form(c, plank(-100, 900, 2200, 300), '#16255f', orb(960, 900, 1000, '#7f9fd8', 0.7, 0.2), sh(0, 1090, 0, 940, '#080e36', 0.8));
-    workers.forEach(([x, size, late], i) => {
-      if (outside(c, x, 700, 330)) return;
-      const beat = ((t - s.a + late) % 1.9) / 1.9;
-      const down = s2(lin(0.05, 0.3, beat)) * (1 - s2(lin(0.62, 0.9, beat)));
-      const h = 430 * size;
-      const flip = i === 2;
-      const side = flip ? -1 : 1;
-      shadowPool(c, x + side * 60, 912, 190, 16, 0.6);
-      part(c, plank(x + side * 0.38 * h - 90, 912 - 0.36 * h, 180, 20, 4), STEEL, lamp, { edge: 0.12 });
-      for (const leg of [-70, 56]) part(c, plank(x + side * 0.38 * h + leg, 912 - 0.33 * h, 14, 0.33 * h), TAR, lamp, { edge: 0.1 });
-      const spots = robotS(c, x, 912, h, { who: SHELL.moon, lamp, flip, mind: 1, bow: 0.16 * down, nod: 0.14, near: { to: [mix(230, 330, down), mix(-640, -500, down)], bend: 1, pose: 'cup' }, far: { to: [mix(250, 350, down), mix(-650, -505, down)], bend: 1, pose: 'cup' } });
-      pressed(c, spots.hand[0] + side * 34, spots.hand[1] + 6, 150, { flat: 0.28, angle: side * mix(-0.3, 0, down), lamp }); // down on the bench, up again, down again
+    halo(c, 960 - 700 * (1 - day), HIGH + 170, 760, '#ffdca0', 0.5 * day, { flat: 0.5 });
+    // underneath they lay sheet after sheet into the fixtures
+    CREW.forEach((one, i) => {
+      const { x, y, h, way } = one;
+      const p = shiftBeat(t, s, one);
+      const down = layDown(p);
+      const [bx, by, bw] = bedOf(one);
+      if (outside(c, x + way * 0.2 * h, y - 0.5 * h, 0.7 * h)) return;
+      shadowPool(c, x + way * 0.2 * h, y, 0.5 * h, 0.04 * h, 0.5);
+      const start = t - (p - 0.28) * TURN;
+      const hot = lin(0.28, 0.31, p) * (1 - lin(0.5, 0.58, p));
+      const k = h / 830;
+      const drawn = 1 - s2(lin(0.16, 0.27, p)) * (1 - s2(lin(0.52, 0.64, p)));
+      weldArm(c, [bx + way * (i === 2 ? 0.52 : 0.62) * h, y - 0.02 * h], [bx + way * (0.12 + 0.12 * drawn) * h, by - (0.05 + 0.1 * drawn) * h], i === 2 ? 0.7 : k, { way: way > 0 ? Math.PI - 0.7 : 0.7, bend: -way, lamp, tall: 300, hot });
+      fixture(c, bx, by, bw, y, lamp);
+      const hold = (lift) => [mix(330, 372, down) - lift, mix(-640, -470, down) - lift];
+      const spots = robotS(c, x, y, h, { who: SHELL.moon, lamp, flip: way < 0, mind: 1, bow: 0.12 * down, nod: 0.16, near: { to: hold(0), bend: 1, pose: 'cup' }, far: { to: hold(-16), bend: 1, pose: 'cup' } });
+      const at0 = sheet23(one, down, spots.hand);
+      pressed(c, at0[0], at0[1], bw, { flat: 0.3, angle: at0[2], lamp });
+      sparks(c, bx + way * 0.12 * h, by - 0.04 * h, t, start, { long: 0.42, power: 330 * k, floor: y, seed: 40 + i, count: 46 });
     });
   });
+  veil(ctx, plank(0, 0, W, 172), '#141d5c', 0.55);
   const shown = s2(lin(s.w('worked') - 0.3, s.w('worked') + 0.05, t));
   type(ctx, '6 MONTHS · MON–FRI · 10-HOUR SHIFTS', 960, 104, { size: 76, align: 'center', color: '#fff0d2', a: shown });
   source(ctx, ['FIGURE AI (COMPANY FIGURES) · BMW PLANT SPARTANBURG · 2025'], 960, 148, { a: s2(lin(s.w('plant') - 0.1, s.w('plant') + 0.2, t)), color: '#e6ecff', align: 'center' });
 }
-const signToWall = (next) => ({
+/** Where the sheet of one of them is: in the hand, or on the bed. [x, y, angle] */
+const sheet23 = (one, down, hand) => {
+  const [bx, by, bw] = bedOf(one);
+  return [mix(hand[0] + one.way * 0.3 * bw, bx, down), mix(hand[1], by - 0.1 * bw, down), one.way * mix(-0.24, 0, down)];
+};
+/** 3.22 to 3.23: into the clock on which they have clocked in. Its hands race, and behind it lie the shifts */
+const intoTheClock = () => ({
   k: 'fn', lead: 0.45, dur: 1.15,
-  fn(ctx, u, before, after) {
-    flight(ctx, u, before, after, { a: SIGN22, b: WALL23, m: [1040, 420, 900], edge: (r) => plank(-r, -0.25 * r, 2 * r, 0.5 * r) });
-    void next;
+  fn(ctx, u, before, after, t, s) {
+    const size = gateView(t, s);
+    flight(ctx, u, before, after, { a: [960 + (CLOCK[0] - 960) * size, 540 + (CLOCK[1] - 540) * size, CLOCK[2] * size], b: [960, 540, 420], m: [960, 540, 420] });
   },
 });
 
@@ -287,14 +319,27 @@ export function field(ctx, t, s) {
   const shown = at(t, s.w('ninety') - 0.12, 0.35, s2);
   type(ctx, '90,000+ PARTS', 960, 252 + 16 * (1 - shown), { size: 214, align: 'center', color: '#fff6e0', a: shown });
 }
-/** 3.23 to 3.24: from the plate of one shift to the parts themselves */
-const plateToField = (next) => ({
+/** 3.23 to 3.24: the sheet that lies in the fixture is one of very many */
+const oneOfMany = (next) => ({
   k: 'fn', lead: 0.45, dur: 1.1,
   fn(ctx, u, before, after, t, s) {
     const [x, y, wide] = onField(fieldView(t, next.s), 0.5, 0.45);
     const view = shiftView(t, s);
-    const plate = [W / 2 + (COLUMNS[13] - view.x) * view.s, H / 2 + (214 + 2.5 * CH - view.y) * view.s, 27];
-    flight(ctx, u, before, after, { a: plate, b: [x, y - 0.1 * wide, wide * 0.5], m: [960, 600, 420], edge: (r) => plank(-r, -0.7 * r, 2 * r, 1.4 * r, 0.1 * r) });
+    const [bx, by, bw] = bedOf(CREW[2]);
+    const from = [W / 2 + (bx - view.x) * view.s, H / 2 + (by - 0.1 * bw - view.y) * view.s, 0.5 * bw * view.s];
+    const flat = 0.43; // how flat a sheet of the first row looks
+    flight(ctx, u, before, after, {
+      a: from, b: [x, y, wide * 0.46], m: [960, 600, 420],
+      edge: (r) => put(PRESSED.map(([px, py]) => [px, flat * py]), [0, 0], 0, r / 50),
+      carrier(c, [px, py, r], v) { // the sheet itself, until it is one of the others
+        const on = lin(0, 0.06, v) * (1 - s2(lin(0.52, 0.68, v)));
+        if (on <= 0) return;
+        c.save();
+        c.globalAlpha *= on;
+        pressed(c, px, py, 2 * r, { flat: mix(0.3, flat, s2(2 * v)), lamp: [px, py - 900] });
+        c.restore();
+      },
+    });
   },
 });
 
@@ -324,7 +369,7 @@ export function justTheJob(ctx, t, s, { upTo = 3, landed = false, lift = null } 
       const gone = i === 2 && lift !== null;
       const w = sheet.w * mix(1.12, 1, drop);
       const [x, y] = [sheet.x, sheet.y - 1080 * (1 - drop)];
-      veil(c, plank(x - 0.47 * w + 90 * (1 - drop), y - 0.3 * w + 60 + 120 * (1 - drop), 0.96 * w, 0.62 * w, 20), '#070c30', 0.5 * drop * (gone ? 1 - lift : 1));
+      veil(c, put(PRESSED, [x + 20 + 90 * (1 - drop), y + 34 + 120 * (1 - drop)], sheet.angle * drop, w / 100), '#070c30', 0.5 * drop * (gone ? 1 - lift : 1));
       if (!gone) pressed(c, x, y, w, { angle: sheet.angle * drop, lamp, words: (q) => stamped(q, sheet.text, 0, sheet.size * 0.34, sheet.size, { dark: i === 2 ? '#1a2060' : '#2b397e' }) });
       // the hands of two of them, one at each side
       const let_go = s2(lin(land + 0.12, land + 0.4, t));
@@ -369,21 +414,50 @@ const holding = (t, s) => { // 1 = the sheet lies in the fixture
   return p < 0.45 ? 1 : 1 - s2(lin(0.45, 0.62, p)) * (1 - s2(lin(0.8, 1, p)));
 };
 const sheetOf = (t, s) => { const down = holding(t, s); return [TABLE[0] + 30 - 30 * (1 - down), mix(600, TABLE[1] - 62, down), mix(-0.2, 0, down)]; };
+/** The hall of the leading picture, 200 px larger than the frame on every side: high windows, a crane beam on which the days are written, pillars */
+const lineHall = () => art('line hall', W + 400, H + 400, (c) => {
+  c.translate(200, 200);
+  const lamp = [1500, -500];
+  const iron = matter('#17226c', '#7f92e6', '#090e3a', '#ffe9c8');
+  backdrop(c, 'line hall', (x, y) => 0.16 + 0.34 * pool(1500, 300, 900, 0.8)(x, y), HALL);
+  for (let x = -120; x < 2200; x += 330) {
+    form(c, plank(x - 10, -160, 260, 660, 4), iron.dark);
+    form(c, plank(x, -150, 240, 640), '#5a70cc', sh(0, 520, 0, 60, '#ffdcb0', 0.85), sh(0, -150, 0, 160, '#2c3f9a', 0.7));
+    for (const bar of [[x + 76, -150, 8, 640], [x + 156, -150, 8, 640], [x, 300, 240, 8], [x, 396, 240, 8]]) form(c, plank(...bar), iron.dark);
+    part(c, plank(x + 262, -200, 36, 1080), iron, lamp, { edge: 0.12 });
+  }
+  part(c, plank(-200, 78, W + 400, 22), iron, lamp, { edge: 0.3 });
+  part(c, plank(-200, 98, W + 400, 112), TAR, lamp, { edge: 0.03, wrap: 0.3 });
+  part(c, plank(-200, 208, W + 400, 22), iron, lamp, { edge: 0.3 });
+});
 export function theLine(ctx, t, s, { sheet = true } = {}) {
   const weld = beats(s);
   const glow = weld.reduce((most, when) => Math.max(most, lin(when, when + 0.06, t) * (1 - lin(when + 0.3, when + 0.6, t))), 0);
   const lit = s2(lin(s.r('3.29') - 0.1, s.w('only') + 0.1, t));
   const flame = [1080, 700];
-  backdrop(ctx, 'line hall', (x, y) => 0.1 + 0.34 * pool(1500, 300, 700, 0.8)(x, y), HALL);
+  ctx.drawImage(lineHall(), -200, -200);
   // the drum behind him, dark at first
-  drum(ctx, { a: [760, 560, 150], b: [1500, 520, 262], open: 0.3, turn: 1.15 * (t - 272), lamp: [1300, -500], bands: 7 });
-  veil(ctx, FRAME, '#080d3a', 0.52 * (1 - lit) + 0.12);
+  const lamp = [1300, -500];
+  part(ctx, [[720, 560], [790, 560], [830, 858], [680, 858]], TAR, lamp, { edge: 0.06 });
+  drum(ctx, { a: [760, 560, 150], b: [1500, 520, 262], open: 0.3, turn: 1.15 * (t - 272), lamp, bands: 7 });
+  part(ctx, [[1462, 520], [1540, 520], [1640, 884], [1576, 884], [1500, 650], [1420, 884], [1356, 884]], TAR, lamp, { edge: 0.05 });
+  part(ctx, oval([1500, 520], 34, 56), STEEL, lamp, { edge: 0.08 });
+  veil(ctx, FRAME, '#080d3a', 0.4 * (1 - lit) + 0.04);
   if (lit > 0) halo(ctx, 1180, 420, 620, '#ffca80', 0.24 * lit);
-  form(ctx, plank(-60, 880, W + 120, 300), '#111b5e', orb(flame[0], 900, 700, '#ffca80', 0.35 + 0.35 * glow, 0.24), sh(0, 1090, 0, 930, '#060922', 0.8));
-  // the gate far to the right, and you in it
-  form(ctx, [[1716, 560], [1930, 520], [1930, 900], [1716, 882]], '#ffe2b4', sh(1716, 0, 1800, 0, '#c98f8a', 0.6));
-  form(ctx, [[1716, 882], [1930, 900], [1700, 1010], [1430, 960]], null, sh(1780, 880, 1520, 1000, '#ffe2b4', 0.7));
-  personS(ctx, 1770, 902, 150, { ...CAST.you, t, flip: true, nod: 0.8, l: 1, r: 0.6 });
+  form(ctx, plank(-60, 860, W + 120, 320), '#1c2a78', orb(flame[0], 900, 700, '#ffca80', 0.35 + 0.35 * glow, 0.24), sh(0, 1090, 0, 930, '#060922', 0.8));
+  // the gate far to the right: the others come in with the next sheets, and you stand by
+  form(ctx, [[1716, 560], [1930, 520], [1930, 900], [1716, 870]], '#ffe2b4', sh(1716, 0, 1800, 0, '#c98f8a', 0.6));
+  form(ctx, [[1716, 870], [1930, 890], [1700, 1010], [1430, 960]], null, sh(1780, 880, 1520, 1000, '#ffe2b4', 0.7));
+  const gone = 74 * (t - s.a);
+  for (let i = -1; i < 7; i++) {
+    const px = 1960 - (((i * 236 + gone) % 1652) + 1652) % 1652;
+    if (px < 560) continue; // behind him
+    const tall = 176;
+    form(ctx, [[px - 16, 880], [px + 16, 880], [px - 60, 906], [px - 100, 906]], null, sh(px, 880, px - 80, 906, '#060922', 0.6));
+    const spots = robotS(ctx, px, 882, tall, { who: SHELL.moon, lamp: [1900, 500], flip: true, mind: 1, ph: (gone + i * 90) / (ROBOT_STRIDE * tall), amp: 0.7, near: { to: [250, -560], bend: 1, pose: 'cup' }, far: { to: [262, -575], bend: 1, pose: 'cup' } });
+    pressed(ctx, spots.hand[0] - 16, spots.hand[1] - 4, 86, { flat: 0.3, lamp: [1900, 300] });
+  }
+  personS(ctx, 1806, 922, 158, { ...CAST.you, t, flip: true, nod: 0.8, l: 1, r: 0.6 });
   const [x, y, angle] = sheetOf(t, s);
   const grip = [x - 150, y + 6];
   const at0 = ([px, py]) => [(px - GIANT[0]) / (GIANT[2] / 1000), (py - GIANT[1]) / (GIANT[2] / 1000)];
@@ -400,7 +474,7 @@ export function theLine(ctx, t, s, { sheet = true } = {}) {
   const days = [['MON', s.w('every') - 0.08, 975], ['=', s.w('day') - 0.1, 1142], ['TUE', s.w('day') - 0.04, 1292], ['=', s.w('looks') - 0.02, 1444], ['WED', s.w('looks') + 0.1, 1622]];
   for (const [text, when, px] of days) {
     const a = at(t, when, 0.2, s2);
-    if (a > 0) label(ctx, text, px, 180 - 14 * (1 - a), { size: 122, align: 'center', color: text === '=' ? P.g1 : '#fff0d2', a });
+    if (a > 0) label(ctx, text, px, 176 - 14 * (1 - a), { size: 116, align: 'center', color: text === '=' ? P.g1 : '#fff0d2', a });
   }
 }
 /** 3.27 to 3.28: the last sheet is lifted off the pile, tips over until it lies flat, and lies in his hand */
@@ -430,9 +504,9 @@ const sheetToHim = (next) => ({
 
 export const lineShots = (onwards) => [
   { id: '3.21', draw: paddling, out: pastTheEdge({ colour: '#16255f' }) },
-  { id: '3.22', draw: clockIn, out: signToWall },
-  { id: '3.23', draw: shifts, out: plateToField },
-  { id: '3.24', draw: field, out: partToSheet },
-  { id: '3.25', draw: justTheJob, out: sheetToHim, fast: (s) => SHEETS.map((_, i) => [lands(s, i) - 0.42, lands(s, i) + 0.4]) },
+  { id: '3.22', draw: clockIn, out: calm(intoTheClock, 1) },
+  { id: '3.23', draw: shifts, out: calm(oneOfMany, 1) },
+  { id: '3.24', draw: field, out: calm(partToSheet, 1) },
+  { id: '3.25', draw: justTheJob, out: calm(sheetToHim, 1), fast: (s) => SHEETS.map((_, i) => [lands(s, i) - 0.42, lands(s, i) + 0.4]) },
   { id: '3.28', draw: theLine, out: onwards },
 ];

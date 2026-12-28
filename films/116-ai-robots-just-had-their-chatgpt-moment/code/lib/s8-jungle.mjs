@@ -1,5 +1,5 @@
 // 8.19 to 8.23: the stitches are pixels and one piece of the robot is missing, cyan ones fill it, a golden thread goes on after TRADE, and on the back of the cloth is a jungle that is pulled smooth from its edges.
-import { art, clamp, even, form, freeze, H, halo, kf, lin, memo, mix, orb, osc, P, personS, prng, q4, rgba, s2, scaled, sh, soft, spline, STRIDE, type, W } from '../../../../bausatz/index.mjs';
+import { art, clamp, even, form, freeze, H, halo, kf, lin, memo, mix, mixHex, orb, osc, P, personS, prng, q4, rgba, s2, scaled, sh, soft, spline, STRIDE, type, W } from '../../../../bausatz/index.mjs';
 import { CAST, oval, part, plank } from './signs.mjs';
 import { armTo, around, pageOf } from './s6.mjs';
 import { nested, settled } from './hook-parts.mjs';
@@ -50,7 +50,8 @@ function pixels(ctx, t, s) {
   const edge = 1180;
   for (let i = 0; i < 40; i++) if (first * 40 > i) form(ctx, plank(x + 146 + i * ((edge - x - 170) / 40), y - 5, 10, 10, 1.5), done > i / 40 ? '#7fe3f2' : '#2f3274');
   type(ctx, 'MISSING', edge, y - 26 + 14 * (1 - first), { size: 168, color: '#f3ecf2', a: first * (1 - 0.62 * done) * words });
-  type(ctx, 'SOFTWARE', edge, y + 146 + 14 * (1 - second), { size: 168, color: filled > 0 ? '#9cecf7' : '#f3ecf2', a: second * words });
+  const tint = Math.round(12 * lin(fill0, fill0 + 0.35, t)) / 12;
+  type(ctx, 'SOFTWARE', edge, y + 146 + 14 * (1 - second), { size: 168, color: mixHex('#f3ecf2', '#9cecf7', tint), a: second * words });
 }
 const isInner = (c, r) => [[-1, 0], [1, 0], [0, -1], [0, 1]].every(([dx, dy]) => inHole((((c + dx + 0.5) * CELL - BIG.x) * 1000) / BIG.h, (((r + dy + 0.5) * CELL - BIG.y) * 1000) / BIG.h + 690));
 
@@ -252,11 +253,14 @@ const pixelsToCloth = (next) => ({
     const chest = clothSpot(place, [SMALL.x, SMALL.y - 0.69 * SMALL.h]);
     const cell = { x: chest[0] + (W / 2 - view.x) * ratio, y: chest[1] + (H / 2 - view.y) * ratio, w: W * ratio };
     nested(ctx, s2(u), {
-      cell, outer: after, inner: before, show: 1 - s2(lin(0.5, 0.86, u)),
-      window: (c, v) => { // the edges close in on the robot
-        const go = s2(clamp(v * 1.6));
-        const [left, right] = [mix(cell.x - cell.w / 2, chest[0] - cell.w * 0.29, go), mix(cell.x + cell.w / 2, chest[0] + cell.w * 0.29, go)];
-        c.roundRect(left, cell.y - cell.w * 0.28125, right - left, cell.w * 0.5625, cell.w * 0.05 * go);
+      cell, outer: after, inner: before, show: u < 0.94 ? 1 : 0,
+      window: (c, v) => { // the edges close in on the robot and then on its new piece: the robot of stitches stands in the same place
+        const go = s2(clamp(v * 1.7));
+        const shut = 1 - s2(lin(0.42, 0.93, v));
+        const wide = 0.29 * cell.w;
+        const [left, right] = [mix(cell.x - cell.w / 2, chest[0] - wide * shut, go), mix(cell.x + cell.w / 2, chest[0] + wide * shut, go)];
+        const [top, bottom] = [-0.28125, 0.28125].map((edge) => mix(chest[1], cell.y + edge * cell.w, shut));
+        c.roundRect(left, top, right - left, bottom - top, Math.min((right - left) / 2, (bottom - top) / 2, cell.w * mix(0.3, 0.05, shut) * go));
       },
     });
   },
@@ -289,7 +293,7 @@ const turnRound = {
 };
 
 export default (T, onwards) => [
-  { id: '8.19', draw: pixels, out: (next) => settled(pixelsToCloth(next)) },
+  { id: '8.19', draw: pixels, out: (next) => settled(pixelsToCloth(next), { first: 0.1 }) },
   { id: '8.21', draw: newEnding, out: settled(turnRound) },
   { id: '8.22', draw: theBack, out: onwards },
 ];

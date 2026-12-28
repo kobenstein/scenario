@@ -13,7 +13,11 @@ const LAMP = [340, 60];
 const DOWN = { from: 760, to: 400 }; // where the floor is on the screen before and after the look goes down
 const floorAt = (t, s) => kf(t, [[s.w('hides') - 0.3, DOWN.from], [s.w('hides') + 0.45, DOWN.to, q4]]);
 const plainSky = () => art('station 8 plain sky', W + 200, 2000, (c) => {
-  form(c, plank(0, 0, W + 200, 2000), '#e29a6b', sh(0, 300, 0, 1150, '#8e5170', 0.9), sh(W + 200, 900, 900, 900, '#a8607a', 0.6), orb(700, 1180, 900, '#ffe9b8', 0.95));
+  form(c, plank(0, 0, W + 200, 2000), '#8e5170');
+  c.save();
+  c.translate(0, 330); // the part of it that one ever sees
+  backWall(c, 'station 8 plain evening', (x, y) => 0.2 + 0.86 * around(600, 700, 880, 0.75, 1.3)(x, y), APRICOT);
+  c.restore();
   form(c, oval([700, 1120], 96, 96, 0, 60), '#fff4d0');
   form(c, [[0, 1230], [420, 1140], [820, 1210], [1300, 1120], [1800, 1200], [2120, 1150], [2120, 2000], [0, 2000]], '#c37a6b', sh(2120, 1200, 700, 1300, '#93566f', 0.8));
   form(c, [[0, 1290], [520, 1250], [1060, 1284], [1620, 1230], [2120, 1270], [2120, 2000], [0, 2000]], '#93566f', sh(300, 1240, 1300, 1400, '#e2a070', 0.6));
@@ -58,7 +62,7 @@ function slowStart(ctx, t, s) {
 }
 /** The window of the clip closes down to the wooden table in it, and that is the floor */
 const clipToFloor = {
-  k: 'fn', lead: 0.3, dur: 1.1,
+  k: 'fn', lead: 0.3, dur: 1,
   fn(ctx, u, clip, after) {
     after(ctx);
     const flat = s2(lin(0, 0.7, u));
@@ -78,9 +82,9 @@ const FLOOR = 770;
 const EDGE = 2 * W + 1180; // where the stage ends
 const lookAt = (t, s) => kf(t, [[s.a - 0.8, 0], [s.w('missed') - 0.42, 60], [s.w('missed') + 0.12, W, s2], [s.w('robots') - 0.35, W + 330, (u) => u], [s.w('robots') + 0.2, 2 * W, s2], [s.b + 0.8, 2 * W + 40]]);
 const curtain = () => art('station 8 far curtain', W + 1200, H + 700, (c) => {
-  form(c, plank(0, 0, W + 1200, H + 700), '#7a3f66', orb(1300, 1250, 1500, '#e29a6b', 0.85), sh(0, 420, 0, 1000, '#2d1c46', 0.85));
+  form(c, plank(0, 0, W + 1200, H + 700), '#7a3f66', sh(0, 1420, 0, 620, '#e29a6b', 0.8), sh(0, 420, 0, 1050, '#2d1c46', 0.85), sh(W + 1200, 900, 1700, 900, '#432a5e', 0.6));
   for (let i = 0; i < 40; i++) form(c, [[i * 82, 0], [i * 82 + 50, 0], [i * 82 + 56, H + 700], [i * 82 - 8, H + 700]], rgba('#432a5e', 0.28));
-}, 0.7);
+}, 1);
 const SPOT = [2 * W + 830, 440, 330]; // the round light behind the last robot
 function glassPane(ctx, t, hit) {
   const [x, foot] = [1190, FLOOR + 6];
@@ -183,7 +187,7 @@ function mishaps(ctx, t, s) {
     const ph = (line / (STRIDE * h)) * 1.0;
     const chaser = W + mix(170, 1120, run);
     robotS(ctx, chaser, FLOOR + 4, 600, { who: SHELL.day, lamp: low, ph: chaser / (ROBOT_STRIDE * 600), amp: 1, bow: 0.24, near: { to: [270, -720 + 24 * Math.sin(t * 14)], bend: -1, pose: 'reach' }, far: { to: [250, -650 - 24 * Math.sin(t * 14)], bend: -1, pose: 'reach' } });
-    const [near, far] = [[line + 40, FLOOR + 66], [line + 260, FLOOR + 6]];
+    const [near, far] = [[line + 40, FLOOR + 10], [line + 260, FLOOR + 2]];
     personS(ctx, far[0], far[1], h * 0.94, { ...other(4), t, ph: ph + 0.3, amp: 1, bow: 0.1, arms: 'none', l: 1, r: 0.3 });
     armTo(ctx, [far[0], far[1], h * 0.94], other(4), [far[0] - 70, far[1] - 0.62 * h], { from: [-10, -752], bend: 1, pose: 'closed', lamp: low });
     const wave = (u) => 13 * Math.sin(t * 9 - u * 7) * (0.3 + u);
@@ -223,7 +227,7 @@ function rotated(ctx, [x, y], angle, [dx, dy]) {
 }
 /** The look goes on along the same floor */
 const alongTheFloor = {
-  k: 'fn', lead: 0.45, dur: 1.1,
+  k: 'fn', lead: 0.3, dur: 0.95,
   fn: (ctx, u, before, after) => wander(ctx, s2(u), before, after, [W + 130, DOWN.to - FLOOR]),
 };
 
@@ -239,8 +243,9 @@ const stoveTop = () => art('station 8 stove from above', W + 200, H + 200, (c) =
   part(c, put(capsule([0, -160], [0, 330], 15, 11), [206, 560], -0.24), TIMBER, LAMP, { edge: 0.12 });
   part(c, put(oval([0, -210], 56, 82), [206, 560], -0.24), TIMBER, LAMP, { edge: 0.1 });
   for (let i = 0; i < 8; i++) part(c, put(plank(470, -15, 110, 30, 8), [LID[0], LID[1]], (i * Math.PI) / 4 + 0.2), SOOT, LAMP, { edge: 0.1 });
-  part(c, put(even([[430, -44, 1], [560, -34], [1040, -46], [1060, 0], [1040, 46], [560, 34], [430, 44, 1]], 90, 0.4), [LID[0], LID[1]], 0.42), SOOT, LAMP, { edge: 0.06 });
 }, 1);
+const HANDLE = 0.42; // which way the handle points from above
+const handleOf = (ctx, r, turn, lamp) => part(ctx, put(even([[0.96, -0.1, 1], [1.26, -0.076], [2.33, -0.103], [2.38, 0], [2.33, 0.103], [1.26, 0.076], [0.96, 0.1, 1]].map(([x, y]) => [x * r, y * r]), 90, 0.4), [0, 0], turn), SOOT, lamp, { edge: 0.06 });
 /** A cobweb between the edge of the pan and its handle, with the spider asleep in it */
 const cobweb = () => art('station 8 cobweb', 700, 560, (c) => {
   const middle = [350, 240];
@@ -286,19 +291,23 @@ const dusty = () => art('station 8 dust', 900, 900, (c) => {
   for (let i = 0; i < 900; i++) { const [a, far] = [random() * 6.28, 424 * Math.sqrt(random())]; form(c, oval([450 + Math.cos(a) * far, 450 + Math.sin(a) * far], 0.8 + 1.8 * random(), 0.8 + 1.2 * random(), 0, 8), random() < 0.5 ? '#fff6e6' : '#8f7898'); }
 }, 1);
 const WORD = { text: 'NOTHING', x: 640, y: 748, size: 176 };
-function inTheDust(ctx, t, s) {
+/** pan false = only the stove round it, while the way draws the pan */
+function inTheDust(ctx, t, s, pan = true) {
   ctx.drawImage(stoveTop(), -100, -100);
   const from = s.w('nothing') - 0.3;
   const wide = widthOf(ctx, WORD.text, { size: WORD.size });
   const left = LID[0] - wide / 2;
   const share = lin(from, from + 1.15, t);
-  panTop(ctx, LID, t);
+  if (pan) {
+    scaled(ctx, LID[0], LID[1], 1, (c) => handleOf(c, LID[2], HANDLE, [LAMP[0] - LID[0], LAMP[1] - LID[1]]));
+    panTop(ctx, LID, t);
+  }
   const at = left + wide * share;
-  if (share > 0) inside(ctx, (c) => c.rect(left - 20, WORD.y - 160, at - left + 20, 220), (c) => { // where the finger has been, one looks into the pan again
+  if (pan && share > 0) inside(ctx, (c) => c.rect(left - 20, WORD.y - 160, at - left + 20, 220), (c) => { // where the finger has been, one looks into the pan again
     type(c, WORD.text, LID[0] - 3, WORD.y - 3, { size: WORD.size, color: '#fffaf0', align: 'center' });
     type(c, WORD.text, LID[0], WORD.y, { size: WORD.size, color: '#33204e', align: 'center' });
   });
-  knob(ctx, LID);
+  if (pan) knob(ctx, LID);
   sunPatch(ctx, [[260, 0], [760, 0], [1250, H], [720, H]], 0.24);
   const breath = 1 + 0.012 * Math.sin(t * 1.9);
   scaled(ctx, 1290, 330, breath, (c) => c.drawImage(cobweb(), 0, 0, 700, 560), 0.42);
@@ -327,7 +336,8 @@ const evening = () => art('station 8 last kitchen', W + 200, H + 200, (c) => {
   form(c, plank(900, 906, 1100, 240, 10), '#3a2456');
   form(c, plank(-120, 940, 960, 400), '#51305a', sh(0, 940, 800, 1180, '#c37a62', 0.7));
 }, 1);
-function behindYou(ctx, t, s) {
+/** pan 0..1 = how much of the pan is there, while its lid is still on the way */
+function behindYou(ctx, t, s, pan8 = 1) {
   const [r32, r33] = [s.r('8.32'), s.r('8.33')];
   const off = r33 + 0.78; // the lid flies on "take off"
   const near = s2(lin(r33 - 0.35, r33 + 0.62, t));
@@ -353,7 +363,9 @@ function behindYou(ctx, t, s) {
   const size = HOB.w / 100;
   const gone = t - off;
   const lid = gone > 0 ? [60 * gone, -430 * gone + 90 * gone * gone, 3.4 * gone] : [0, -1.6 * heat * Math.abs(Math.sin(t * 31)), 0.02 * heat * Math.sin(t * 43)];
-  skillet(ctx, HOB.x + quake, HOB.y, HOB.w, { flip: true, lamp: [500, 100], hot: 0.4 + 0.6 * heat, lid, over: (c) => {
+  ctx.save();
+  ctx.globalAlpha *= pan8;
+  if (pan8 > 0) skillet(ctx, HOB.x + quake, HOB.y, HOB.w, { flip: true, lamp: [500, 100], hot: 0.4 + 0.6 * heat, lid, over: (c) => {
     for (let i = 0; i < 26; i++) {
       const one = i === 9;
       const jump = one ? 8 * Math.abs(Math.sin(t * 15)) * s2(lin(r32 + 0.5, r32 + 1.2, t)) + 5 * heat * Math.abs(Math.sin(t * 21)) : 5 * lin(0.45, 1, heat) * Math.abs(Math.sin(t * (13 + (i % 5)) + i));
@@ -362,6 +374,7 @@ function behindYou(ctx, t, s) {
       kernel(c, x, y, one ? 8.6 : 6.6, { angle: i * 1.3 + (one ? 0.6 * Math.sin(t * 19) : 0), lamp: [-300, -300], heat: 0.4 * heat });
     }
   } });
+  ctx.restore();
   // you, with your back to it
   const [px, foot, h] = [610, 1180, 940];
   const up = s2(lin(r32 + 0.3, r32 + 0.95, t)) * (1 - s2(lin(r32 + 2.3, r32 + 2.9, t)));
@@ -395,27 +408,36 @@ const lightToLid = through8((t, s) => [SPOT[0] - lookAt(t, s), SPOT[1], SPOT[2]]
   },
 });
 /** The look goes down from above the lid to its side */
-const lidToSide = settled({
-  k: 'fn', lead: 0.45, dur: 1.15,
+const lidToSide = (next) => settled({
+  k: 'fn', lead: 0.45, dur: 1.2,
   fn(ctx, u, before, after, t, s) {
-    const tilt = s2(lin(0.04, 0.74, u));
-    const side = [HOB.x, HOB.y - 0.2 * HOB.w];
-    const at = [mix(LID[0], side[0], tilt), mix(LID[1], side[1], tilt)];
-    const r = mix(creptTo(0.03, LID, LID)(t, s)[2], HOB.w * 0.5, tilt);
-    const flat = mix(1, 0.1, tilt);
-    const plane = lin(0, 0.16, u) * (1 - lin(0.78, 0.86, u)); // the top of the stove, seen flatter and flatter until only its edge is left
-    const horizon = mix(-40, 752, s2(lin(0.1, 0.74, u)));
-    const edge = s2(lin(0.24, 0.78, u));
-    if (u < 0.16) before(ctx); else after(ctx);
-    const [left, front] = [mix(-60, 820, s2(lin(0.2, 0.62, u))), mix(H + 60, 792, edge)];
-    if (plane > 0) form(ctx, [[left + 0.5 * (front - horizon) * tilt, horizon], [W + 60, horizon], [W + 60, front], [left, front]], rgba('#a8605f', plane), sh(0, 300, 1500, 700, '#e2a070', 0.8), sh(W, H, 700, 500, '#6a3a66', 0.7));
-    const a = 1 - lin(0.66, 0.9, u);
+    const share = s2(lin(0, 0.8, u));
+    const angle = (Math.PI / 2) * share;
+    const flat = Math.max(0.012, Math.cos(angle));
+    const [x, base] = [mix(LID[0], HOB.x, share), mix(LID[1], HOB.y + 14, share)];
+    const rise = 0.2 * HOB.w * Math.sin(angle); // the lid lies higher than the stove, and from the side one sees by how much
+    const r = mix(creptTo(0.03, LID, LID)(t, s)[2], HOB.w * 0.5, share);
+    const k = mix(1, (HOB.w * 0.5) / LID[2], share);
+    behindYou(ctx, t, next.s, lin(0.66, 0.8, u));
+    const plane = 1 - lin(0.78, 0.86, u);
+    if (plane > 0) { // the whole top of the stove with all that lies on it, flatter and flatter until it is only the edge of the counter
+      ctx.save();
+      ctx.globalAlpha *= plane;
+      ctx.translate(x, base);
+      ctx.scale(k, k * flat);
+      ctx.translate(-LID[0], -LID[1]);
+      const cut = mix(-10, 90, s2(lin(0, 0.6, u))); // where the counter begins
+      inside(ctx, (c) => c.rect(cut, 0, W + 200, H), (c) => creep(0.03, (q) => inTheDust(q, t, s, false), LID)(c, t, s));
+      ctx.restore();
+    }
+    const a = 1 - lin(0.7, 0.84, u);
     if (a <= 0 || u <= 0) return;
     ctx.save();
     ctx.globalAlpha *= a;
-    ctx.translate(...at);
-    ctx.scale(1, flat);
-    part(ctx, put(even([[0.96, -0.1, 1], [1.26, -0.076], [2.33, -0.103], [2.38, 0], [2.33, 0.103], [1.26, 0.076], [0.96, 0.1, 1]].map(([x, y]) => [x * r, y * r]), 90, 0.4), [0, 0], mix(0.42, 0, tilt)), SOOT, [-800, -800], { edge: 0.06 });
+    ctx.translate(x, base - rise);
+    if (rise > 2) part(ctx, [[-1.06 * r, 0], ...Array.from({ length: 21 }, (_, i) => { const a = Math.PI * (1 - i / 20); return [0.74 * r * Math.cos(a), 0.94 * rise + 0.74 * r * flat * Math.sin(a)]; }), [1.06 * r, 0]], SOOT, [-800, -800], { edge: 0.04 });
+    ctx.scale(1, Math.max(0.1, flat));
+    handleOf(ctx, r, mix(HANDLE, 0, share), [-800, -800]);
     panTop(ctx, [0, 0, r], 0, 1, 0);
     type(ctx, WORD.text, 0, ((WORD.y - LID[1]) * r) / LID[2], { size: (WORD.size * r) / LID[2], color: '#33204e', align: 'center' });
     knob(ctx, [0, 0, r]);

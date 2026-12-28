@@ -1,12 +1,13 @@
 // 8.24 to 8.27: the plan falls into strips and you are the one behind it, you lead the robot's needle through the knot, the rattle under the car, the cookie without a year, and Levine's hand over the lid.
 import { art, clamp, even, form, H, halo, kf, limb, lin, mix, orb, osc, P, personF, personS, prng, q4, rgba, s2, scaled, sh, soft, spline, STRIDE, type, W } from '../../../../bausatz/index.mjs';
-import { blendTop, BOX, capsule, CAST, handS, handT, kernel, matter, other, oval, part, plank, put, robotF, SHELL, skillet, steam, YOURS } from './signs.mjs';
+import { between } from './matter.mjs';
+import { blend, blendTop, BOX, capsule, CAST, handS, handT, kernel, matter, other, oval, part, plank, put, robotF, robotS, SHELL, skillet, steam, YOURS } from './signs.mjs';
 import { armTo, around, nameTag, puffs } from './s6.mjs';
 import { screw } from './s7.mjs';
 import { flight } from './s6-fly.mjs';
 import { APRICOT, backWall, creep, creptTo, inside, lies, LINEN8, SOOT, sunPatch, through8, TIMBER_DARK, TIN } from './s8.mjs';
 import { needle, strand, YARN } from './s8-stitch.mjs';
-import { ROW, smooth, smoothColour, wildAt } from './s8-jungle.mjs';
+import { ROW, smoothColour } from './s8-jungle.mjs';
 
 const LAMP = [340, 120];
 
@@ -61,7 +62,21 @@ function strips(ctx, t, s) {
   }
 }
 const CREW = [[330, 0, 940, 0.5], [690, 8, 900, 0.3], [1250, 1, 880, -0.3], [1600, 'robot', 960, -0.5]];
-function thePlan(ctx, t, s) {
+/** The crew has looked at the plan. Then it falls, and they make room. below = how far they still are from their places, 1 = out of the picture */
+function theCrew(ctx, t, s, below = 0) {
+  const falls = s.w('falls');
+  CREW.forEach(([x, who, h2, turn], i) => {
+    const away = s2(lin(falls + 0.55 + 0.08 * i, falls + 1.35 + 0.08 * i, t));
+    const start = 0.5 + 0.5 * Math.sin(Math.PI * lin(falls, falls + 0.4, t));
+    const come = clamp(below * 1.3 - 0.1 * i);
+    const px = x + Math.sign(x - 960) * ((i === 1 || i === 2 ? 250 : 190) * away + 160 * come);
+    const y = 1290 - 14 * (start - 0.5) + 960 * come;
+    const walking = { ph: away * 0.8, amp: Math.sin(Math.PI * away) * 0.6 };
+    if (who === 'robot') robotF(ctx, px, y, h2, { back: true, who: SHELL.hall, lamp: [960, 300], turn: mix(-0.1, turn, away), ...walking });
+    else personF(ctx, px, y, h2, { ...other(who), t: t + i, back: 1, turn: mix(0.1 * Math.sin(i), turn, away), arms: 'down', l: x < 960 ? 0.3 : 1, r: x < 960 ? 1 : 0.3, shade: 0.8, ...walking });
+  });
+}
+function thePlan(ctx, t, s, crew = true) {
   ctx.drawImage(officeHall(), -100, -100);
   const falls = s.w('falls');
   const walk = lin(falls + 0.55, s.w('show the') + 0.35, t);
@@ -77,16 +92,7 @@ function thePlan(ctx, t, s) {
   }
   part(ctx, capsule([PLAN.x - 60, PLAN.y - 20], [PLAN.x + PLAN.w + 60, PLAN.y - 20], 13), TIMBER_DARK, LAMP, { edge: 0.1 });
   strips(ctx, t, s);
-  // the crew has looked at the plan. Now they make room
-  CREW.forEach(([x, who, h2, turn], i) => {
-    const away = s2(lin(falls + 0.55 + 0.08 * i, falls + 1.35 + 0.08 * i, t));
-    const start = 0.5 + 0.5 * Math.sin(Math.PI * lin(falls, falls + 0.4, t));
-    const px = x + Math.sign(x - 960) * (i === 1 || i === 2 ? 250 : 190) * away;
-    const y = 1290 - 14 * (start - 0.5);
-    const walking = { ph: away * 0.8, amp: Math.sin(Math.PI * away) * 0.6 };
-    if (who === 'robot') robotF(ctx, px, y, h2, { back: true, who: SHELL.hall, lamp: [960, 300], turn: mix(-0.1, turn, away), ...walking });
-    else personF(ctx, px, y, h2, { ...other(who), t: t + i, back: 1, turn: mix(0.1 * Math.sin(i), turn, away), arms: 'down', l: x < 960 ? 0.3 : 1, r: x < 960 ? 1 : 0.3, shade: 0.8, ...walking });
-  });
+  if (crew) theCrew(ctx, t, s);
 }
 /** The knot you carry: [x, y, radius] */
 function ballAt(t, s) {
@@ -116,7 +122,7 @@ const bench = () => art('station 8 bench top', W + 200, H + 200, (c) => {
 }, 1);
 const KNOT = [800, 560, 250];
 /** Where the point of the golden needle is, and its length */
-const needleAt = (t, s) => [kf(t, [[s.w('show the') - 0.2, 1130], [s.w('machine what') + 0.1, 1050, s2], [s.w('next time') - 0.35, 960, s2], [s.w('next time') + 0.3, 440, s2], [s.b + 0.6, 410]]), 566, 760];
+const needleAt = (t, s) => [kf(t, [[s.w('show the') - 0.2, 1090], [s.w('machine what') + 0.1, 1000, s2], [s.w('next time') - 0.35, 920, s2], [s.w('next time') + 0.3, 440, s2], [s.b + 0.6, 410]]), 566, 650];
 function lesson(ctx, t, s) {
   ctx.drawImage(bench(), -100, -100);
   const lamp = [360, -200];
@@ -136,8 +142,8 @@ function lesson(ctx, t, s) {
   // the hand of the machine holds it, yours lies on top and leads
   const wrist = [tip + long * 0.88 + 158, line - 40];
   handS(ctx, ...wrist, 1.7, { who: SHELL.day, pose: 'pinch', angle: -0.16, flip: true, lamp, arm: 900, armR: [40, 68] });
-  const lead = [wrist[0] + 96, wrist[1] - 92 + 4 * osc(t, 1, 0, 3)];
-  handS(ctx, ...lead, 1.5, { who: YOURS, pose: 'hover', angle: -0.62, flip: true, lamp, arm: 900, armR: [42, 70] });
+  const lead = [wrist[0] + 206, wrist[1] - 124 + 4 * osc(t, 1, 0, 3)]; // on its wrist, so that one sees its fingers work
+  handS(ctx, ...lead, 1.5, { who: YOURS, pose: 'cup', angle: -0.5, flip: true, lamp, arm: 900, armR: [42, 70] });
 }
 function planAndLesson(ctx, t, s) {
   const cut = s.w('show the') + 0.42;
@@ -153,7 +159,7 @@ function planAndLesson(ctx, t, s) {
 }
 
 // ── 8.25: the rattle ──
-const CAR = { x: 1080, belly: 470 };
+const CAR = { x: 960, belly: 500 };
 const BODY = matter('#2f6d7c', '#f6d8a8', '#143350', '#fff6dc');
 const AXLES = [CAR.x - 330, CAR.x + 330];
 const garage = () => art('station 8 garage', W + 200, H + 200, (c) => {
@@ -164,22 +170,29 @@ const garage = () => art('station 8 garage', W + 200, H + 200, (c) => {
   for (const line of [plank(220, 152, 10, 256), plank(82, 274, 286, 10)]) form(c, line, '#6d4052');
   form(c, plank(-120, 900, W + 240, 400), '#51305a', sh(100, 900, 1200, 1180, '#c37a62', 0.75));
   for (const [x, y] of [[1790, 300], [1790, 420], [1700, 420]]) { part(c, oval([x, y], 56), SOOT, LAMP, { edge: 0.06 }); part(c, oval([x, y], 28), TIN, LAMP, { edge: 0.1 }); } // tyres on the wall
-  part(c, plank(150, 680, 250, 224, 8), BOX.plum, LAMP, { edge: 0.04 });
-  for (let i = 0; i < 3; i++) { form(c, plank(160, 744 + i * 52, 230, 5), '#352252'); part(c, plank(248, 716 + i * 52, 54, 10, 4), TIN, LAMP); }
+  part(c, plank(40, 680, 250, 224, 8), BOX.plum, LAMP, { edge: 0.04 });
+  for (let i = 0; i < 3; i++) { form(c, plank(50, 744 + i * 52, 230, 5), '#352252'); part(c, plank(138, 716 + i * 52, 54, 10, 4), TIN, LAMP); }
 }, 1);
-function wheel(ctx, x, y, r, turn = 0, lamp = LAMP) {
-  part(ctx, oval([x, y], r, r, 0, 60), SOOT, lamp, { edge: 0.06 });
-  part(ctx, oval([x, y], r * 0.64), TIN, lamp, { edge: 0.07 });
-  for (let i = 0; i < 5; i++) part(ctx, put(even([[r * 0.1, -r * 0.1], [r * 0.52, -r * 0.15, 1], [r * 0.52, r * 0.15, 1], [r * 0.1, r * 0.1]], 30), [x, y], turn + i * 1.2566), { ...TIN, ground: '#6b5c8c', lit: '#c9b6cc' }, lamp);
-  form(ctx, oval([x, y], r * 0.12), '#3a2c62');
+/** china 0..1 = how far it has become a plate */
+function wheel(ctx, x, y, r, turn = 0, lamp = LAMP, china = 0) {
+  part(ctx, oval([x, y], r, r, 0, 60), between(SOOT, LINEN8, china), lamp, { edge: mix(0.06, 0.025, china) });
+  part(ctx, oval([x, y], r * mix(0.64, 0.72, china)), between(TIN, { ...LINEN8, ground: '#e4d0c4' }, china), lamp, { edge: mix(0.07, 0.02, china) });
+  const inner = 0.695 * r * lin(0.5, 1, china); // the ivory of the plate grows out of the hub
+  if (inner > 1) form(ctx, oval([x, y], inner, inner, 0, 90), '#eee0d0', sh(x + r, y + r, x - r * 0.3, y - r * 0.2, '#a98bb0', 0.45));
+  const left = 1 - 2 * china; // the spokes draw back into it
+  if (left <= 0.03) return;
+  for (let i = 0; i < 5; i++) part(ctx, put(even([[r * 0.1, -r * 0.1], [r * 0.52, -r * 0.15, 1], [r * 0.52, r * 0.15, 1], [r * 0.1, r * 0.1]], 30), [x, y], turn + i * 1.2566, left), { ...TIN, ground: '#6b5c8c', lit: '#c9b6cc' }, lamp);
+  form(ctx, oval([x, y], r * 0.12 * left), '#3a2c62');
 }
 /** The car without wheels on the arms of the lift, seen from its left side */
 function liftedCar(ctx, shake) {
   const { x, belly } = CAR;
   const y = belly + shake;
-  for (const px of [x - 600, x + 600]) part(ctx, plank(px - 26, 90, 52, 820, 6), BOX.apricot, LAMP, { edge: 0.07 });
-  for (const px of [x - 640, x + 560]) part(ctx, plank(px, 886, 80, 26, 4), SOOT, LAMP);
-  for (const side of [-1, 1]) part(ctx, plank(side < 0 ? x - 600 : x + 170, belly + 6, 430, 24, 4), BOX.apricot, LAMP, { edge: 0.12 });
+  for (const px of [x - 190, x + 190]) { // the lift behind it
+    part(ctx, plank(px - 26, 60, 52, 850, 6), BOX.apricot, LAMP, { edge: 0.07 });
+    part(ctx, plank(px - 48, 888, 96, 26, 4), SOOT, LAMP);
+  }
+  part(ctx, plank(x - 420, belly + 8, 840, 22, 4), BOX.apricot, LAMP, { edge: 0.12 });
   const glass = even([[x - 210, y - 156, 1], [x - 116, y - 246], [x - 70, y - 262], [x + 150, y - 262], [x + 196, y - 246], [x + 292, y - 156, 1]], 120, 0.3);
   const body = even([[x - 500, y - 26], [x - 508, y - 96], [x - 470, y - 134], [x - 250, y - 162], [x - 136, y - 266], [x - 70, y - 288], [x + 160, y - 288], [x + 226, y - 266], [x + 330, y - 164], [x + 470, y - 140], [x + 506, y - 100], [x + 500, y - 20], [x + 440, y, 1], [x - 440, y, 1]], 220, 0.45);
   part(ctx, body, BODY, LAMP, { edge: 0.03, wrap: 0.4 });
@@ -194,41 +207,69 @@ function liftedCar(ctx, shake) {
   part(ctx, oval([x - 494, y - 104], 17, 24), YARN.gold, LAMP);
   part(ctx, plank(x - 450, y - 8, 900, 18, 5), matter('#4a3a6c', '#c78a78', '#1d1540', '#ffd9a0'), LAMP, { edge: 0.1 }); // the floor pan
 }
-const RATTLE = [CAR.x - 130, CAR.belly + 28];
-const HELPER = CAR.x + 170; // where the robot stands
-const ROLL = [[AXLES[0], CAR.belly - 8], [HELPER - 236, 122], [HELPER + 236, 122], [AXLES[1], CAR.belly - 8]];
-/** The four wheels go round: from axle to hand, from hand to hand, from hand to axle, and the last one under the car back to the first */
-function wheelAt(i, turn) {
-  const u = (((i + turn) % 4) + 4) % 4;
-  const [k, share] = [Math.floor(u), s2(u % 1)];
-  const [a, b] = [ROLL[k], ROLL[(k + 1) % 4]];
-  const lift = [[-60, 0], [0, -190], [60, 0], [0, 130]][k];
-  const bump = Math.sin(Math.PI * share);
-  return [mix(a[0], b[0], share) + lift[0] * bump, mix(a[1], b[1], share) + lift[1] * bump, u];
+const RATTLE = [CAR.x + 80, CAR.belly + 28];
+const TIRE = 92;
+const SWAP = { h: 480, foot: 930, stand: 560, low: [424, 616], apex: [112, 304] }; // the two robots: how tall, where they stand, where they hold a wheel, how high the two wheels fly
+/** Off, over the roof, on. The same turn again and again, and one of them starts on "rotates" and on "tires". n = which turn, u = how far in it, it = its length */
+function swapAt(t, s) {
+  const [first, second] = [s.w('whoever rotates'), s.w('the tires')];
+  const it = second - first;
+  const at = (t - first) / it + 0.3;
+  return at >= 2 ? { n: 2, u: 0, it, since: (at - 2) * it } : { n: Math.floor(at), u: at - Math.floor(at), it, since: (at - Math.floor(at)) * it };
+}
+/** The wheel that starts on side −1 or 1 of the car, u 0..1: [x, y, turned] */
+function wheelAt(side, u) {
+  const [near, far] = [side, -side].map((k) => ({ axle: [CAR.x + k * 330, CAR.belly - 8], low: [CAR.x + k * SWAP.low[0], SWAP.low[1]] }));
+  if (u < 0.3) { const off = s2(lin(0.05, 0.26, u)); return [mix(near.axle[0], near.low[0], off), mix(near.axle[1], near.low[1], off) + 14 * Math.sin(Math.PI * lin(0.22, 0.32, u)), 0]; }
+  if (u < 0.71) {
+    const fly = lin(0.3, 0.71, u);
+    const top = SWAP.apex[side < 0 ? 0 : 1];
+    return [mix(near.low[0], far.low[0], fly), SWAP.low[1] - 4 * (SWAP.low[1] - top) * fly * (1 - fly), -side * 3 * 1.2566 * fly];
+  }
+  const on = s2(lin(0.77, 1, u));
+  return [mix(far.low[0], far.axle[0], on), mix(far.low[1], far.axle[1], on) + 22 * Math.sin(Math.PI * lin(0.71, 0.81, u)), 0];
+}
+/** One of the two robots at the car. Both do exactly the same, the other way round. done 0..1 = they have finished and let go */
+function swapper(ctx, side, u, wheels, done) {
+  const { h, foot, stand } = SWAP;
+  const [x, face] = [CAR.x + side * stand, -side];
+  const holds = (1 - s2(lin(0.31, 0.4, u)) + s2(lin(0.58, 0.7, u))) * (1 - done);
+  const [wx, wy] = u < 0.52 ? wheels[side] : wheels[-side]; // the one that leaves, then the one that comes
+  const crouch = 0.2 * Math.sin(Math.PI * lin(0.12, 0.36, u)) + 0.2 * Math.sin(Math.PI * lin(0.66, 0.92, u));
+  const grip = ([dx, dy], free) => {
+    const at = [(face * (wx - dx * face * (TIRE + 24) - x) * 1000) / h, ((wy + dy * (TIRE + 24) - foot) * 1000) / h];
+    const to = [mix(free[0], at[0], holds), mix(free[1], at[1], holds)];
+    const [sx, sy] = [to[0] + 10, to[1] + 738];
+    const k = Math.min(1, 345 / Math.hypot(sx, sy)); // no longer than his arm
+    return { to: [sx * k - 10 + 30 * crouch, sy * k - 738 - 128 * crouch], pose: blend('reach', 'cup', holds) };
+  };
+  const follow = -0.42 * Math.sin(Math.PI * lin(0.2, 0.86, u));
+  lies(ctx, oval([x, foot + 6], 100, 11), 0.5);
+  robotS(ctx, x, foot, h, {
+    who: SHELL.day, lamp: LAMP, flip: face < 0, crouch, nod: follow, mind: 0.7,
+    far: { ...grip([0.5, -0.86], [mix(170, 90, done), mix(-960, -480, done)]), bend: -1, angle: mix(mix(-1.1, 1.2, done), 0.5, holds) },
+    near: { ...grip([0.62, 0.78], [mix(210, 60, done), mix(-900, -440, done)]), bend: 1, angle: mix(mix(-0.9, 1.4, done), -0.3, holds) },
+  });
 }
 function carShop(ctx, t, s) {
   ctx.drawImage(garage(), -100, -100);
   const lamp = LAMP;
   const found = s.w('rattle');
   const noise = 0.35 + 0.65 * lin(found - 0.3, found, t);
-  const shake = 1.4 * Math.sin(t * 61) * noise;
-  const turn = s2(lin(s.r('8.25') + 0.5, s.r('8.25') + 1.35, t)) + s2(lin(s.w('whoever rotates') - 0.2, s.w('whoever rotates') + 0.6, t)) + s2(lin(s.w('the tires') - 0.12, s.w('the tires') + 0.62, t));
-  const wheels = [0, 1, 2, 3].map((i) => wheelAt(i, turn));
-  // the robot stands behind the car and works over its roof
-  const high = wheels.filter(([, y]) => y < CAR.belly - 90).sort((a, b) => a[0] - b[0]);
-  const [rx, foot, h] = [HELPER, 1010, 980];
-  const unit = ([x, y], side) => [((x - side * 30 - rx) * 1000) / h, ((y + 20 - foot) * 1000) / h];
-  const hands = [high[0] ?? ROLL[1], high.at(-1) ?? ROLL[2]];
-  robotF(ctx, rx, foot, h, { who: SHELL.day, lamp, turn: 0.5 * osc(t, 1, 0, 0.8), nod: 8, left: { to: unit(hands[0], -1), bend: 1, pose: 'flat' }, right: { to: unit(hands[1], 1), bend: -1, pose: 'flat' } });
-  for (const [x, y, u] of wheels) if (y <= CAR.belly - 90) wheel(ctx, x, y, 92, u * 2.4);
+  const { n, u, since } = swapAt(t, s);
+  const landed = 6 * Math.sin(since * 42) * Math.exp(-9 * since); // both wheels are on again, and the car jumps
+  const shake = 1.4 * Math.sin(t * 61) * noise + landed;
+  const wheels = { [-1]: wheelAt(-1, u), 1: wheelAt(1, u) };
   liftedCar(ctx, shake);
-  for (const [i, [x, y, u]] of wheels.entries()) if (y > CAR.belly - 90 && !(t > s.b - 0.5 &&i === lastWheel(t, s, turn))) wheel(ctx, x, y + shake, 92, u * 2.4);
+  for (const side of [1, -1]) if (!(side > 0 && t > s.b - 0.5)) wheel(ctx, wheels[side][0], wheels[side][1] + (u < 0.06 ? shake : 0), TIRE, wheels[side][2]); // the last one rolls off as the plate
+  for (const side of [-1, 1]) swapper(ctx, side, u, wheels, n < 2 ? 0 : s2(lin(0, 0.3, since)));
   // you go after the noise with your ear on the pan
   const walk = kf(t, [[s.r('8.25') - 0.7, 0], [s.w('whoever chases') - 0.1, 0.2, s2], [s.w('chases down') + 0.2, 0.62, s2], [found, 1, s2]]);
-  const [px, yh] = [mix(600, RATTLE[0] - 74, walk), 446];
+  const [from, yh] = [CAR.x - 190, 416];
+  const px = mix(from, RATTLE[0] - 74, walk);
   const speed = Math.sin(Math.PI * clamp(walk)) * (t < found ? 1 : 0);
   lies(ctx, oval([px + 40, 926], 130, 14), 0.5);
-  personS(ctx, px, 922, yh, { ...CAST.you, t, ph: (px - 600) / (STRIDE * yh), amp: 0.7 * speed, lean: -0.1, bow: 0.05, nod: 0.3, arms: 'none', l: 1, r: 0.3, shade: 0.55 });
+  personS(ctx, px, 922, yh, { ...CAST.you, t, ph: (px - from) / (STRIDE * yh), amp: 0.7 * speed, lean: -0.1, bow: 0.05, nod: 0.3, arms: 'none', l: 1, r: 0.3, shade: 0.55 });
   armTo(ctx, [px, 922, yh], CAST.you, [px + 104, CAR.belly + 92 + 4 * Math.sin(t * 7)], { from: [6, -750], bend: -1, pose: 'reach', lamp, thick: 1.05 });
   // the golden screw that has come loose
   const loud = noise * (0.7 + 0.3 * Math.sin(t * 9));
@@ -244,8 +285,6 @@ function carShop(ctx, t, s) {
     ctx.restore();
   }
 }
-/** The wheel that rolls off to be the plate: the one at the rear axle in the end */
-const lastWheel = (t, s, turn) => [0, 1, 2, 3].findIndex((i) => Math.round(((i + turn) % 4 + 4) % 4) === 3);
 
 // ── 8.26: a cookie without a year ──
 const DISH = [960, 560, 420];
@@ -273,6 +312,8 @@ function dish(ctx, x, y, r, a = 1) {
 }
 const CRUST = matter('#d99a52', '#ffe6a4', '#8a4f3c', '#fffbe0');
 const HALF = even([[0, -92, 1], [-60, -98], [-150, -58], [-196, 12], [-176, 76], [-120, 84], [-84, 40], [-44, 26], [-8, 40, 1], [6, 10], [-10, -20], [8, -52]], 130, 0.45);
+const FOLD = even([[-20, -74], [-92, -62], [-140, -14], [-150, 34], [-112, 20], [-70, -16], [-26, -26]], 80, 0.5);
+const WHOLE = even([[0, -90], [-60, -98], [-150, -58], [-196, 12], [-176, 76], [-120, 84], [-84, 40], [-44, 26], [0, 24], [44, 26], [84, 40], [120, 84], [176, 76], [196, 12], [150, -58], [60, -98]], 200, 0.45);
 /** The slip of paper round the origin with the date as far as it is written; rules = how far each of its two empty places is drawn */
 function slip(ctx, wide, wrote, rules, shadow = 0.3) {
   const paper = [...Array.from({ length: 21 }, (_, i) => [(i / 20 - 0.5) * wide, -66 + 7 * Math.sin(i * 0.5 + 0.6)]), ...Array.from({ length: 21 }, (_, i) => [(0.5 - i / 20) * wide, 66 + 7 * Math.sin((20 - i) * 0.5 + 0.6)])];
@@ -306,14 +347,16 @@ function teaTable(ctx, t) {
 function cookie(ctx, t, s) {
   teaTable(ctx, t);
   dish(ctx, ...DISH);
-  halves(ctx, t, s);
+  const come = 1 - q4(lin(s.a - 0.06, s.a + 0.6, t)); // you bring the cookie with you
+  scaled(ctx, 0, 860 * come, 1, (c) => halves(c, t, s));
 }
 /** What lies on the plate: the crumbs, the slip, and the two halves in your hands. leave 0..1 = the hands go and let the slip fly */
 function halves(ctx, t, s, leave = 0) {
-  const crack = s.w('nobody') + 0.1;
-  const open = kf(t, [[crack - 0.1, 0], [crack + 0.08, 0.16], [s.w('honest') + 0.5, 1, s2]]);
+  const crack = s.w('honest') + 0.04;
+  const open = kf(t, [[crack, 0], [crack + 0.09, 0.2], [crack + 0.6, 1, s2]]);
   const [x, y] = SLIP;
-  const tremble = 4 * Math.sin(t * 40) * lin(crack - 0.7, crack, t) * (t < crack ? 1 : 0);
+  const strain = lin(s.w('nobody') - 0.3, crack, t) * (t < crack ? 1 : 0); // the thumbs press, and it bends before it breaks
+  const tremble = 3 * Math.sin(t * 40) * strain;
   const lamp = [300, -300];
   const apart = 300 * open + 1300 * leave;
   const random = prng(33);
@@ -323,7 +366,7 @@ function halves(ctx, t, s, leave = 0) {
     if (go > 0) part(ctx, put(even([[-1, 0, 1], [0, -0.8], [1, 0.1, 1], [0.1, 0.8]], 12), [x + Math.cos(a) * far * go, y + 40 + Math.sin(a) * far * 0.8 * go + 1400 * leave ** 2], a * 3 * go, w), CRUST, lamp);
   }
   // the slip unrolls between the halves
-  const wide = 600 * s2(lin(crack + 0.2, s.w('honest') + 0.5, t));
+  const wide = 600 * s2(lin(crack + 0.1, crack + 0.66, t));
   if (wide > 14) {
     const year = s.w('a year');
     const [fx, fy] = [x + 620 * leave, y - 900 * leave + 60 * Math.sin(leave * 9)]; // it flies off and tumbles
@@ -334,16 +377,31 @@ function halves(ctx, t, s, leave = 0) {
     slip(ctx, wide, s2(lin(year - 0.12, year + 0.2, t)), [0, 1].map((i) => s2(lin(year + 0.1 * i, year + 0.24 + 0.1 * i, t))), 0.3 * (1 - lin(0, 0.3, leave)));
     ctx.restore();
   }
-  for (const side of [-1, 1]) {
-    const at = [x + side * (apart + 2) + tremble, y + 20 * open];
-    const turn = side * (0.34 * open);
-    const half = (points) => points.map(([px, py]) => [side < 0 ? px : -px, py]);
-    lies(ctx, put(half(HALF), [at[0] + 16, at[1] + 22], turn), 0.4);
-    // your fingers hold it from outside
-    const wrist = [at[0] + side * 390, at[1] + 150];
-    handT(ctx, ...wrist, 1.5, { who: YOURS, pose: blendTop('rest', 'pinch', 0.8), mirror: side < 0 ? false : true, angle: side < 0 ? -0.42 : Math.PI + 0.42, lamp, arm: 700, armR: [42, 66] });
-    part(ctx, put(half(HALF), at, turn), CRUST, lamp, { edge: 0.05, wrap: 0.46 });
-    part(ctx, put(half(even([[-20, -74], [-92, -62], [-140, -14], [-150, 34], [-112, 20], [-70, -16], [-26, -26]], 80, 0.5)), at, turn), { ...CRUST, ground: '#e8b26a' }, lamp, { edge: 0.05 });
+  const whole = t < crack;
+  const sides = [-1, 1].map((side) => ({ side, at: [x + side * (apart + 2) + tremble, y + 20 * open - 10 * strain], turn: side * (0.34 * open - 0.05 * strain), half: (points) => points.map(([px, py]) => [side < 0 ? px : -px, py]) }));
+  if (whole) lies(ctx, put(WHOLE, [x + 16, y + 22]), 0.4);
+  for (const { side, at, turn, half } of sides) {
+    if (!whole) lies(ctx, put(half(HALF), [at[0] + 16, at[1] + 22], turn), 0.4);
+    // your fingers hold it from below
+    const wrist = [at[0] + side * 372, at[1] + 142];
+    handT(ctx, ...wrist, 1.5, { who: YOURS, pose: { ...blendTop('rest', 'pinch', 0.5), th: [0.25, 0.2] }, mirror: side > 0, angle: side < 0 ? -0.42 : Math.PI + 0.42, lamp, arm: 700, armR: [42, 66] });
+  }
+  if (whole) part(ctx, WHOLE.map(([px, py]) => [x + tremble + px, y - 10 * strain + py + 0.0006 * strain * px * px]), CRUST, lamp, { edge: 0.05, wrap: 0.46 });
+  for (const { side, at, turn, half } of sides) {
+    if (!whole) part(ctx, put(half(HALF), at, turn), CRUST, lamp, { edge: 0.05, wrap: 0.46 });
+    part(ctx, put(half(FOLD), at, turn), { ...CRUST, ground: '#e8b26a' }, lamp, { edge: 0.05 });
+    // and your thumb lies on top
+    const end = put([[side * (164 - 10 * strain), 4]], at, turn)[0];
+    const root = [at[0] + side * 296, at[1] + 98]; // it grows out of the hand, which does not turn with the cookie
+    const thumb = [root, [mix(root[0], end[0], 0.52) + side * 4, mix(root[1], end[1], 0.52) - 14], end];
+    lies(ctx, limb(spline(thumb.map(([px, py]) => [px + 6, py + 12]), 20), [30, 24, 19], 40), 0.35);
+    part(ctx, limb(spline(thumb, 20), [32, 25, 19], 50), YOURS.skin, lamp, { edge: 0.08 });
+    const [tip, knuckle] = [thumb[2], thumb[1]];
+    form(ctx, oval([mix(knuckle[0], tip[0], 1.03), mix(knuckle[1], tip[1], 1.03)], 15, 11, Math.atan2(tip[1] - knuckle[1], tip[0] - knuckle[0])), YOURS.skin.lit, sh(tip[0], tip[1], knuckle[0], knuckle[1], '#fff0d8', 0.5));
+  }
+  if (whole && strain > 0.35) { // the first crack runs down from its rim
+    const run = lin(0.35, 1, strain);
+    form(ctx, limb([[2, -90], [-7, -62], [9, -38], [-6, -12], [5, 12]].slice(0, 2 + Math.floor(run * 3.01)).map(([px, py]) => [x + tremble + px, y - 10 * strain + py]), [4, 3, 0.8], 30), '#6d3a34');
   }
 }
 
@@ -358,6 +416,14 @@ const hisKitchen = () => art('station 8 his kitchen', W + 200, H + 200, (c) => {
   form(c, plank(1180, -120, 560, 250, 8), '#6d4052', sh(1180, 0, 1500, 0, '#e29a6b', 0.5));
   form(c, [[1180, 130], [1740, 130], [1810, 214], [1110, 214]], '#5a3a58', sh(1110, 0, 1500, 0, '#d98f62', 0.5));
 }, 1);
+/** The same wall in the light of a stove that has become hot */
+const warmWall = () => art('station 8 his warm kitchen', W + 200, H + 200, (c) => {
+  backWall(c, 'station 8 his warm wall', (x, y) => 0.12 + 0.94 * around(1180, 640, 900, 0.9, 1.3)(x, y), [[0, '#6a2f58'], [0.36, '#b8605c'], [0.7, '#f3a660'], [1, '#ffe9a6']]);
+  c.translate(100, 100);
+  for (let i = 0; i < 9; i++) for (let k = 0; k < 4; k++) form(c, plank(900 + i * 130, 470 + k * 86, 122, 78, 5), rgba('#8a3a5c', 0.18));
+  form(c, plank(1180, -120, 560, 250, 8), '#8a4a55', sh(1400, 260, 1400, -60, '#ffb970', 0.7));
+  form(c, [[1180, 130], [1740, 130], [1810, 214], [1110, 214]], '#7a4458', sh(1400, 260, 1400, 100, '#ffc27a', 0.8));
+}, 1);
 const hisStove = () => art('station 8 his stove', W + 200, 420, (c) => {
   c.translate(100, 40);
   part(c, plank(-120, 0, W + 240, 40, 6), matter('#a8647a', '#ffd9a8', '#432a5e', '#fff0c8'), [400, -500], { edge: 0.06 });
@@ -367,59 +433,72 @@ const hisStove = () => art('station 8 his stove', W + 200, 420, (c) => {
 function hisHand(ctx, t, s) {
   ctx.drawImage(hisKitchen(), -100, -100);
   const lamp = [360, 160];
-  const [px, foot, h] = [1570, 1330, 1130];
-  const senses = s2(lin(s.w('has a sense') - 0.4, s.w('has a sense') + 0.2, t));
-  personF(ctx, px, foot, h, { ...CAST.levine, t, arms: 'none', turn: -0.55, nod: -0.16 - 0.14 * senses, l: 1, r: 0.2, shade: 0.6 });
+  const heat = lin(s.a + 0.2, s.w('has a sense') + 0.5, t); // the stove is getting hot all the time
+  const jumps = [[s.w('built'), 11, 0.45], [s.w('pi one'), 16, 0.62], [s.w('has a sense') + 0.12, 13, 1], [s.w('feel') - 0.1, 7, 0.7], [s.w('feel') + 0.35, 19, 0.85]]; // single grains that hit the glass: when, which, how hard
+  const hit = jumps.reduce((sum, [at, , hard]) => sum + (t > at + 0.1 ? hard * Math.exp(-7 * (t - at - 0.1)) : 0), 0);
+  const start = jumps.slice(1).reduce((sum, [at, , hard]) => { const d = t - at - 0.12; return sum + (d > 0 ? hard * (1 - Math.exp(-26 * d)) * Math.exp(-4.2 * d) : 0); }, 0); // and his hand springs up
+  ctx.save();
+  ctx.globalAlpha *= 0.92 * s2(heat) * (0.95 + 0.05 * Math.sin(t * 11));
+  ctx.drawImage(warmWall(), -100, -100);
+  ctx.restore();
+  const [px, foot, h] = [1570, 1330 - 8 * start, 1130];
+  personF(ctx, px, foot, h, { ...CAST.levine, t, arms: 'none', turn: -0.55 + 0.12 * start, nod: -0.1 - 0.2 * s2(heat) + 0.14 * start, l: 1, r: 0.2, shade: 0.6 - 0.15 * heat });
   armTo(ctx, [px, foot, h], CAST.levine, [1830, 850], { from: [104, -752], bend: -1, pose: 'rest', lamp, thick: 1.05 });
   ctx.drawImage(hisStove(), -100, HOB.y - 34);
-  for (let i = -3; i < 4; i++) part(ctx, even([[-13, 0, 1], [-10, -22], [0, -44 - 8 * Math.sin(t * 13 + i * 2)], [10, -22], [13, 0, 1]], 40).map(([x, y]) => [HOB.x + i * 46 + x, HOB.y + 6 + y]), matter(P.c3, P.c1, P.c5, '#ffffff'), [HOB.x, HOB.y + 60]);
-  halo(ctx, HOB.x, HOB.y - 80, 520, P.amber, 0.35 + 0.35 * senses, { flat: 0.6 });
+  const tall = mix(0.7, 1.35, heat);
+  for (let i = -5; i < 6; i++) part(ctx, even([[-13, 0, 1], [-10, -22 * tall], [0, (-44 - 9 * Math.sin(t * 13 + i * 2)) * tall], [10, -22 * tall], [13, 0, 1]], 40).map(([x, y]) => [HOB.x + i * 46 + x * (1 + 0.3 * heat), HOB.y + 6 + y]), matter(P.c3, P.c1, P.c5, '#ffffff'), [HOB.x, HOB.y + 60]);
+  halo(ctx, HOB.x, HOB.y - 80, 520, P.amber, 0.25 + 0.5 * heat, { flat: 0.6 });
   const random = prng(27);
-  const rocking = 0.006 * Math.sin(t * 17) * senses;
-  skillet(ctx, HOB.x, HOB.y - 20, HOB.w, { flip: true, lamp: [HOB.x - 900, 100], hot: 0.8, lid: [0, 0, rocking], over: (c) => { for (let i = 0; i < 26; i++) kernel(c, -42 + i * 3.4, -21.4 - 2 * random() - 1.2 * Math.abs(Math.sin(t * (9 + (i % 5)) + i)) * senses * ((i % 3) / 2), 6.4, { angle: i * 1.3, lamp: [-300, -300], heat: 0.4 }); } });
-  // the flat hand over the glass, and the warmth between them
-  const hover = [HOB.x - 46, LIDTOP[1] - mix(262, 178, senses) + 5 * osc(t, 1, 0, 2.4)];
-  for (let i = 0; i < 5; i++) {
-    const rise = (t * 0.5 + i * 0.37) % 1;
-    const x = HOB.x - 150 + i * 66;
+  const lid = [0, -1.5 * hit, 0.006 * Math.sin(t * 17) * heat + 0.022 * hit * Math.sin(t * 46)];
+  skillet(ctx, HOB.x, HOB.y - 20, HOB.w, { flip: true, lamp: [HOB.x - 900, 100], hot: 0.4 + 0.6 * heat, lid, over: (c) => {
+    for (let i = 0; i < 26; i++) {
+      const x = -42 + i * 3.4;
+      const leap = jumps.reduce((most, [at, which, hard]) => (i === which && t > at && t < at + 0.36 ? Math.max(most, hard * (t < at + 0.1 ? 1 - (1 - (t - at) / 0.1) ** 2 : 1 - ((t - at - 0.1) / 0.26) ** 2)) : most), 0);
+      const restless = 2.4 * heat * heat * Math.abs(Math.sin(t * (9 + (i % 5)) + i)) * ((i % 3) / 2);
+      kernel(c, x, -21.4 - 2 * random() - restless - (13.4 - 0.005 * x * x) * leap, 6.4, { angle: i * 1.3 + 5 * leap, lamp: [-300, -300], heat: 0.2 + 0.5 * heat });
+    }
+  } });
+  if (hit > 0.05) halo(ctx, HOB.x, LIDTOP[1] + 30, 210, P.g1, 0.5 * hit, { flat: 0.5 });
+  // the flat hand over the glass, and the warmth that rises to it and round it
+  const hover = [HOB.x - 46 + 16 * start, LIDTOP[1] - mix(290, 158, s2(lin(0.05, 0.95, heat))) - 105 * start + 5 * osc(t, 1, 0, 2.4)];
+  for (let i = 0; i < 11; i++) {
+    const rise = (t * (0.42 + 0.03 * (i % 4)) + i * 0.37) % 1;
+    const far = (i - 5) / 5;
+    const x = HOB.x + 240 * far + 70 * far * rise;
+    const y = LIDTOP[1] + 40 * far * far + 6 - 210 * rise;
+    const bend = 13 * Math.sin(t * 3 + i);
     ctx.save();
-    ctx.globalAlpha *= 0.6 * senses * Math.sin(Math.PI * rise);
-    form(ctx, limb(spline([[x, LIDTOP[1] + 10 - 60 * rise], [x + 12, LIDTOP[1] - 14 - 60 * rise], [x - 8, LIDTOP[1] - 38 - 60 * rise], [x + 6, LIDTOP[1] - 62 - 60 * rise]], 20), [2, 6, 2], 40), '#ffcf80');
+    ctx.globalAlpha *= 0.75 * s2(heat) * Math.sin(Math.PI * rise);
+    form(ctx, limb(spline([[x, y], [x + bend, y - 26], [x - bend, y - 56], [x + 0.6 * bend, y - 88]], 20), [2, 7, 2], 40), '#ffdf9c');
     ctx.restore();
   }
   armTo(ctx, [px, foot, h], CAST.levine, hover, { from: [-104, -752], bend: -1, long: [160, 150], hand: (c, x, y) => handS(c, x, y, 0.92, { who: { skin: matter('#e8b48c', '#ffe2be', '#a0645c', '#fff2dc'), sleeve: YARN.plum }, pose: 'hover', angle: 0.02, flip: true, lamp, arm: 0 }), lamp, thick: 1.05 });
-  steam(ctx, HOB.x + 250, LIDTOP[1] + 30, 260, t, { strength: 0.6 * senses, colour: '#ffe6cc' });
+  steam(ctx, HOB.x + 250, LIDTOP[1] + 30, 260, t, { strength: 0.8 * heat, colour: '#ffe6cc' });
   const shown = s2(lin(s.w('Sergey') - 0.1, s.w('Sergey') + 0.25, t)) * (1 - lin(s.b - 0.5, s.b - 0.3, t));
   nameTag(ctx, 130, 300, 'SERGEY LEVINE', ['CO-FOUNDER, PHYSICAL INTELLIGENCE · 2026'], shown, { size: 104, color: '#2d1c46', bar: '#6a3578' });
 }
 
 // ── the ways between them ──
-/** Four smooth threads each are woven into one strip of the plan */
+/** Four smooth threads each are woven into one strip of the plan. The plan slides in front of the wild rest and of you; both are still there behind it, as one sees when it falls */
 export const threadsToPlan = (next) => ({
   k: 'fn', lead: 0.55, dur: 1.25,
-  fn(ctx, u, before, after, t, s) {
-    const [cx, cy, r] = wildAt(t, s);
-    const reach = (i) => mix(-150, W, q4(lin(0.3 + 0.035 * Math.abs(i - 4), 0.72 + 0.035 * Math.abs(i - 4), u))); // how far strip i has come across
-    if (u < 0.3) before(ctx);
-    if (u >= 0.12) {
-      ctx.save();
-      ctx.globalAlpha *= lin(0.12, 0.3, u);
-      smooth(ctx, t, [cx, cy, r * (1 - q4(lin(0.12, 0.5, u))) + 1]);
-      ctx.restore();
-    }
+  fn(ctx, u, before, after, t) {
+    const reach = (i) => { const late = 0.02 + 0.075 * (5.5 - Math.abs(i - 4.5)); return mix(-150, W, s2(lin(late, late + 0.46, u))); }; // how far strip i has come across, the ones over you last
+    if (u < 0.9) before(ctx);
     inside(ctx, (c) => {
       for (let i = -1; i < 11; i++) {
         const y = PLAN.y + i * PLAN.strip;
         const long = reach(i);
         if (long > 0) c.rect(i % 2 ? 0 : W - long, y, long, PLAN.strip + 1);
       }
-    }, (c) => after(c));
+    }, (c) => thePlan(c, t, next.s, false));
     for (let i = -1; i < 11; i++) { // the loose ends run ahead of the paper
       const long = reach(i);
       if (long <= -150 || long >= W) continue;
       const x = i % 2 ? long : W - long;
       for (let k = 0; k < 4; k++) { const y = PLAN.y + i * PLAN.strip + (k + 0.5) * ROW; strand(ctx, spline([[x, y], [x + (i % 2 ? 60 : -60), y], [x + (i % 2 ? 130 : -130), y + 12 * Math.sin(t * 20 + k)]], 12), 23, YARN[smoothColour(i * 4 + k + 2)]); }
     }
+    theCrew(ctx, t, next.s, 1 - s2(lin(0.36, 1, u)));
   },
 });
 const ROD = (w) => even([[-0.5 * w, 0, 1], [-0.2 * w, -0.034 * w], [0.44 * w, -0.04 * w], [0.5 * w, 0], [0.44 * w, 0.04 * w], [-0.2 * w, 0.034 * w]], 80, 0.3);
@@ -427,16 +506,20 @@ const ROD = (w) => even([[-0.5 * w, 0, 1], [-0.2 * w, -0.034 * w], [0.44 * w, -0
 const needleToScrew = through8((t, s) => { const [tip, y, long] = needleAt(t, s); return [tip + long / 2, y + 12, long / 2]; }, creptTo(0.05, [RATTLE[0], RATTLE[1] + 34, 52]), {
   m: [960, 540, 270], lead: 0.5, dur: 1.15,
   draw: (c, [x, y, r], v) => {
-    const a = lin(0.02, 0.1, v) * (1 - lin(0.56, 0.7, v));
+    const a = lin(0.02, 0.1, v) * (1 - lin(0.6, 0.68, v));
     if (a <= 0) return;
     c.save();
     c.globalAlpha *= a;
-    const share = s2(lin(0.06, 0.36, v));
-    halo(c, x, y, r * 1.5, P.g1, 0.5);
+    const share = s2(lin(0.06, 0.4, v));
+    halo(c, x, y, r * 1.5, P.g1, 0.45 * lin(0.4, 1, share));
     const turn = mix(-0.05, Math.PI / 2, share);
-    if (share < 1) part(c, put(ROD(2 * r), [x, y], turn), YARN.gold, [x - 600, y - 800], { edge: 0.1 });
-    c.globalAlpha *= lin(0.25, 0.8, share);
-    screw(c, x, y, 2 * r, { angle: turn - Math.PI, turn: 5 * share, lamp: [x - 600, y - 800] });
+    const thick = mix(0.16, 1, s2(lin(0.12, 0.8, share))); // the thin needle swells into the screw
+    if (share < 0.24) part(c, put(ROD(2 * r), [x, y], turn), YARN.gold, [x - 600, y - 800], { edge: 0.1 });
+    c.globalAlpha *= lin(0.04, 0.2, share);
+    c.translate(x, y);
+    c.rotate(turn - Math.PI);
+    c.scale(1, thick);
+    screw(c, 0, 0, 2 * r, { turn: 2 * Math.PI * share, lamp: [600, 800] });
     c.restore();
   },
 });
@@ -445,17 +528,15 @@ const roundOf = (r) => oval([0, 0], r, r, 0, 90);
 const wheelToDish = through8(creptTo(0.05, [AXLES[1], CAR.belly - 8, 92]), creptTo(0.05, DISH, DISH), {
   m: [1000, 550, 460], lead: 0.5, dur: 1.15, beyond: true, edge: roundOf,
   draw: (c, [x, y, r], v) => {
-    const a = 1 - lin(0.62, 0.84, v); // then your hands and the cookie lie on it
-    if (a <= 0) return;
+    if (v > 0.6) return; // from here on it is the plate of the new picture
     c.save();
-    c.globalAlpha *= a;
-    const flat = 1 - 0.55 * Math.sin(Math.PI * lin(0.04, 0.48, v)); // it wobbles once while it lies down
+    const wobble = Math.sin(Math.PI * lin(0.03, 0.36, v)); // once, while it lies down
     c.translate(x, y);
-    c.rotate(0.5 * Math.sin(Math.PI * lin(0.04, 0.48, v)));
-    c.scale(1, flat);
-    const china = s2(lin(0.28, 0.54, v));
-    if (china < 1) wheel(c, 0, 0, r, 7.2 + 6 * v, [LAMP[0] - AXLES[1], LAMP[1] - CAR.belly]);
-    if (china > 0) { c.globalAlpha *= china; dish(c, 0, 0, r, 0); }
+    c.rotate(0.4 * wobble);
+    c.scale(1, 1 - 0.4 * wobble);
+    const china = s2(lin(0.24, 0.5, v));
+    if (china < 1) wheel(c, 0, 0, r, 6 * v, [LAMP[0] - AXLES[1], LAMP[1] - CAR.belly], china);
+    else dish(c, 0, 0, r, 0);
     c.restore();
   },
 });

@@ -126,6 +126,42 @@ export function sew(ctx, squares, count = squares.length, { as = null, seen = nu
   ctx.globalAlpha = whole;
 }
 
+// ── so close that one stitch fills the picture ──
+const NEAR = 60; // px of the kept pictures for one px of the cloth
+/** One square of the bare cloth as one sees it from very near: three ropes over darker ones, a hole at each corner. fine = how sharp */
+const nearSquare = (fine) => art(`station 8 near weave ${fine}`, CELL, CELL, (c) => {
+  const { ground, dark, lit, hole } = CLOTHS.day;
+  const rope = matter(ground, lit, mixHex(dark, '#6d4052', 0.25), '#ffffff');
+  form(c, plank(-1, -1, CELL + 2, CELL + 2), mixHex(dark, '#4b2c5e', 0.45));
+  for (const x of [3.3, 6, 8.7]) strand(c, [[x, -1], [x, CELL + 1]], 2.5, { ...rope, ground: mixHex(ground, dark, 0.45), lit: ground }, { shadow: 0.2 });
+  for (const y of [3.1, 6, 8.9]) strand(c, [[-1, y], [0, y + 0.1], [CELL / 2, y - 0.25], [CELL, y + 0.1], [CELL + 1, y]], 2.5, rope, { shadow: 0.35 });
+  for (const [x, y] of [[0, 0], [CELL, 0], [0, CELL], [CELL, CELL]]) form(c, oval([x, y], 1.7, 1.7, 0, 40), mixHex(hole, '#1d1540', 0.4), sh(x - 1, y - 1.7, x, y + 0.4, '#1a1240', 0.8));
+}, fine);
+/** The upper and the lower strand of one stitch from very near, round the middle of its square, PAD px larger than the square on every side */
+const nearCross = (colour, fine) => art(`station 8 near cross ${colour} ${fine}`, CELL + 2 * PAD, CELL + 2 * PAD, (c) => {
+  c.translate(PAD, PAD);
+  const yarn = matter(colour, mixHex(colour, '#fff4dc', 0.5), mixHex(colour, '#1a1240', 0.5));
+  strand(c, [[0.8, 0.8], [6, 6.2], [11.2, 11.2]], 4.6, { ...yarn, ground: mixHex(colour, '#1a1240', 0.16) }, { shadow: 0.3 });
+  strand(c, [[0.8, 11.2], [6, 5.7], [11.2, 0.8]], 4.9, yarn, { shadow: 0.34 });
+}, fine);
+/** One such stitch whose square is `wide` px wide, round x, y */
+export function crossNear(ctx, x, y, wide, colour) {
+  const k = wide / CELL;
+  ctx.drawImage(nearCross(colour, NEAR * 0.75), x - (CELL / 2 + PAD) * k, y - (CELL / 2 + PAD) * k, (CELL + 2 * PAD) * k, (CELL + 2 * PAD) * k);
+}
+/** The cloth with some squares sewn, drawn sharp for a look from very near. In units of the cloth, only what is in the picture */
+export function clothNear(ctx, squares) {
+  const { a, b, c, d, e, f } = ctx.getTransform();
+  const [scale, shift] = [Math.hypot(a, b), a * d - b * c];
+  const spots = [[0, 0], [ctx.canvas.width, 0], [0, ctx.canvas.height], [ctx.canvas.width, ctx.canvas.height]].map(([x, y]) => [(d * (x - e) - c * (y - f)) / shift, (a * (y - f) - b * (x - e)) / shift]);
+  const [left, right] = [Math.min, Math.max].map((most) => Math.floor(most(...spots.map(([x]) => x)) / CELL));
+  const [top, bottom] = [Math.min, Math.max].map((most) => Math.floor(most(...spots.map(([, y]) => y)) / CELL));
+  const fine = scale > 16 ? NEAR : 15;
+  const seam = 0.6 / scale;
+  for (let r = top; r <= bottom; r++) for (let q = left; q <= right; q++) ctx.drawImage(nearSquare(fine), q * CELL, r * CELL, CELL + seam, CELL + seam);
+  for (const square of squares) if (square.c >= left - 1 && square.c <= right + 1 && square.r >= top - 1 && square.r <= bottom + 1) ctx.drawImage(nearCross(square.colour, fine === NEAR ? NEAR * 0.75 : fine), square.c * CELL - PAD, square.r * CELL - PAD, CELL + 2 * PAD, CELL + 2 * PAD);
+}
+
 // ── the sampler ──
 const GLYPHS = {
   L: ['####.....', '.##......', '.##......', '.##......', '.##......', '.##......', '.##......', '.##......', '.##.....#', '.##....##', '#########'],

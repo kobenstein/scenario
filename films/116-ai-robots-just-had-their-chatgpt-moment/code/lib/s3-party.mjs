@@ -1,16 +1,16 @@
 // 3.05 to 3.13: the same little robot dances on every phone, the feed rolls through, a bow in front of a curtain, two shoes under its hem. Then the party, and who kneels under its bar.
-import { art, at, clamp, even, form, H, halo, kf, lin, mix, orb, osc, P, personF, ring, s2, scaled, sh, type, W } from '../../../../bausatz/index.mjs';
+import { art, at, clamp, even, form, H, halo, kf, lin, mix, orb, osc, P, personF, ring, s2, scaled, sh, type, W, zoomTo } from '../../../../bausatz/index.mjs';
 import { glideTo, through } from './hook-parts.mjs';
 import { flight } from './s6-fly.mjs';
 import { personS } from '../../../../bausatz/index.mjs';
 import { armTo } from './s6.mjs';
-import { flight as seenFlight, pool as shadowPool, source } from './s4.mjs';
+import { calm } from './s1.mjs';
+import { flight as seenFlight, looking, lookOn, pool as shadowPool, source } from './s4.mjs';
 import { backdrop, FRAME, once, outside, pool, STEEL, TAR, veil } from './s3.mjs';
 import { capsule, CAST, head, label, matter, other, oval, part, plank, put, robotF, robotS, SHELL, spotOf } from './signs.mjs';
 
 const VIOLET = [[0, '#0d0a2e'], [0.3, '#2c1f66'], [0.6, '#5a3fa0'], [0.84, '#b07bc0'], [1, '#ffd9b0']];
 const CURTAIN = matter('#5d3f9e', '#d9a6d8', '#1d1550', '#ffe0c0');
-const GLASS = matter('#a9a4e0', '#ffffff', '#5a50a0', '#ffffff');
 export const HUMAN = matter(P.g2, P.g0, '#8a5528', '#ffffff'); // the light of a person's mind, where otherwise the cyan one burns
 const LANTERN = '#ffc56e';
 
@@ -55,7 +55,9 @@ const CROWD = [ // who stands in the lift: person, x, feet, height, how far the 
 const PHONE = [0, -520]; // on a person: the middle of the phone
 const stageOf = ([, x, y, h]) => [x, y + (PHONE[1] * h) / 1000, h];
 function holder(ctx, [who, x, y, h], t, i, hidden, video) {
-  personF(ctx, x, y, h, { ...who, t: t + i, arms: 'carry', loadW: 210, nod: -1, turn: 0.12 * Math.sin(i * 2.3), l: 0.5, r: 0.5, shade: 0.75, load: () => {} });
+  const [wide, tall] = [Math.ceil(0.8 * h), Math.ceil(1.06 * h)];
+  const rider = art(`rider ${i}`, wide, tall, (c) => personF(c, wide / 2, tall, h, { ...who, t: i, arms: 'carry', loadW: 210, nod: -1, turn: 0.12 * Math.sin(i * 2.3), l: 0.5, r: 0.5, shade: 0.75, load: () => {} }));
+  ctx.drawImage(rider, x - wide / 2, y - tall);
   const [px, py] = stageOf([who, x, y, h]);
   scaled(ctx, px, py, h / 1000, (c) => { // the phone lies flat on both hands, its screen is a small dance floor
     halo(c, 0, -110, 330, '#8fe9ff', 0.55, { grain: 0.35 });
@@ -120,30 +122,33 @@ const VIDEOS = [
     const land = lands(s)[1];
     const turn = (t - land + 0.35) / 1.25;
     const spot = (v) => [270 - 186 * Math.cos(Math.PI * v), 708 - 430 * Math.sin(Math.PI * v), -2 * Math.PI * v]; // the way of his hips, and how far he has turned
-    const body = (v, a) => {
+    const body = (q, v, who) => {
       const [x, y, angle] = spot(v);
       const tuck = Math.sin(Math.PI * clamp(v));
-      c.save();
-      c.globalAlpha *= a;
-      c.translate(x, y);
-      c.rotate(angle);
-      robotS(c, 0, 112, 236, { who: a < 1 ? SHELL.moon : SHELL.day, lamp: [-200, -700], crouch: 0.9 * tuck, bow: 0.5 * tuck, near: { to: [mix(210, 250, tuck), mix(-1000, -420, tuck)], bend: 1 }, far: { to: [mix(180, 230, tuck), mix(-1010, -430, tuck)], bend: 1 } });
-      c.restore();
+      q.save();
+      q.translate(x, y);
+      q.rotate(angle);
+      robotS(q, 0, 112, 236, { who, lamp: [-200, -700], crouch: 0.9 * tuck, bow: 0.5 * tuck, near: { to: [mix(210, 250, tuck), mix(-1000, -420, tuck)], bend: 1 }, far: { to: [mix(180, 230, tuck), mix(-1010, -430, tuck)], bend: 1 } });
+      q.restore();
     };
     const leg = Math.floor(turn / 1.3);
     const way = s2(clamp((turn - leg * 1.3) / 1.12)) * 0.4 + 0.6 * clamp((turn - leg * 1.3) / 1.12);
     const now = leg % 2 ? 1 - way : way; // over, and backwards over again
     for (let i = 0; i < 6; i++) {
       const v = i / 5;
-      if (leg > 0 || v < now - 0.05) body(v, 0.8);
+      if (leg <= 0 && v >= now - 0.05) continue;
+      c.save();
+      c.globalAlpha *= 0.8;
+      c.drawImage(bit(`flip pose ${i}`, (q) => body(q, v, SHELL.moon)), 0, 0);
+      c.restore();
     }
     shadowPool(c, spot(clamp(now))[0], 812, 90, 14, 0.5);
-    body(clamp(now), 1);
+    body(c, clamp(now), SHELL.day);
   },
   (c, t) => {
     floorOf(c, 'serve', '#5a2f7e', '#e09ac0', 830);
     for (const [x, r] of [[70, 34], [190, 22], [420, 40], [500, 24]]) form(c, oval([x + osc(t, 6, x), 240 + r * 3], r), '#ffd9b0', orb(x, 240 + r * 3, r, '#fff6e0', 0.8));
-    for (const [i, x] of [[0, 60], [1, 470]]) personF(c, x, 850, 470, { ...other(i + 6), t, l: 0.2, r: 0.2, shade: 0.9 });
+    for (const [i, x] of [[0, 60], [1, 470]]) c.drawImage(bit(`guest ${i}`, (q) => personF(q, x, 850, 470, { ...other(i + 6), t: 0, l: 0.2, r: 0.2, shade: 0.9 })), osc(t, 5, i * 2), 0);
     shadowPool(c, 210, 878, 170, 22, 0.6);
   },
 ];
@@ -196,16 +201,11 @@ export function feed(ctx, t, s, { hide = -1 } = {}) {
   });
 }
 const PH = (t) => (t * 0.9) % 1;
-/** The robot with the tray, tray 1..0 = he still has it */
+/** The robot with the tray, has 1..0 = he holds it … it stands next to him on the floor */
 function serving(ctx, x, y, h, t, has, pose = {}) {
   const own = server(PH(t));
   const spots = robotS(ctx, x, y, h, { who: SHELL.day, lamp: [x - 200, y - 1200], mind: 0.7, ...own, amp: 0.5 * has, near: { ...own.near, to: [mix(170, 250, has), mix(-420, -690, has)] }, ...pose });
-  if (has > 0) {
-    ctx.save();
-    ctx.globalAlpha *= has;
-    tray(ctx, spots.hand[0] + 0.02 * h, spots.hand[1] - 0.024 * h, 0.38 * h, t);
-    ctx.restore();
-  }
+  tray(ctx, mix(x + 0.47 * h, spots.hand[0] + 0.02 * h, has), mix(y - 0.006 * h, spots.hand[1] - 0.024 * h, has), 0.38 * h, t);
 }
 /** 3.05 to 3.06: into one of the phones */
 export const intoTheFeed = (next) => ({
@@ -323,7 +323,7 @@ const PARTY = [820, -400];
 const barView = (t, s) => {
   const down = s2(lin(s.r('3.10') - 0.45, s.w('scenes') - 0.05, t));
   const out = s2(lin(s.r('3.11') - 0.3, s.w('trick') + 0.05, t));
-  const near = { s: 1.72, x: 960, y: 786 };
+  const near = { s: 1.42, x: 960, y: 706 }; // their hands on the levers, and above them his hands
   const first = { s: 1 + 0.05 * lin(s.a - 0.5, s.r('3.10'), t), x: 960, y: 540 };
   return out > 0 ? glideTo(near, { s: 1.0, x: 960, y: 540 }, out) : glideTo(first, near, down);
 };
@@ -351,22 +351,43 @@ function barRobot(ctx, x, t, s, i) {
   const pouring = { to: [flip * mix(250, 196, pour), mix(-560, -735, pour)], bend: flip, pose: 'cup', angle: flip > 0 ? mix(-0.7, 0.75, pour) : Math.PI - mix(-0.7, 0.75, pour), inside: (c) => scaled(c, 66, 16, 1.7, (q) => bottle(q)) };
   const free = { to: [-flip * mix(210, 330, talk), mix(-520, -800, talk)], bend: -flip, pose: talk > 0.3 ? 'reach' : 'rest' };
   glass();
-  robotF(ctx, x, 940, TALLEST, { who: SHELL.hall, lamp: PARTY, lean, tilt: 0.1 * talk * -flip, turn: flip * mix(0.7, i === 1 ? 1 : 0.4, talk), nod: 10 * pour, mind: 0, ...(flip > 0 ? { right: pouring, left: free } : { left: pouring, right: free }) });
+  robotF(ctx, x, 940, TALLEST, { who: SHELL.hall, lamp: PARTY, lean, tilt: 0.1 * talk * -flip, turn: flip * mix(0.7, i === 1 ? 1 : 0.4, talk), nod: 10 * pour, mind: rolled(t, s), mindLight: HUMAN, ...(flip > 0 ? { right: pouring, left: free } : { left: pouring, right: free }) });
 }
 const UNDER = [[other(1), TWO[0]], [CAST.nightWoman, TWO[1]]];
-/** Sits on a crate under the bar, both arms up in a robot */
+const CRATE = matter('#8a5a4e', '#ffc98a', '#33204a', '#fff0c8');
+const DESK = matter('#3a4186', '#c3b8ee', '#12164a', '#ffe0a8');
+/**
+ * Sits on a crate with a hand on each of two levers, and somewhere above them a robot does the same. x, y = where the feet stand, h = height of the person, way 1 | -1 = looks to the right or to the left
+ * near, far 0..1 = how far the two levers are pushed · lamp in the picture
+ */
+function steerer(ctx, who, [x, y, h], way, { near, far, t, lamp }) {
+  const size = h / 1000;
+  const on = (px, py) => [x + way * px * size, y + py * size];
+  const box = (px, py, w, tall, r) => plank(x + way * px * size - (way < 0 ? w * size : 0), y + py * size, w * size, tall * size, r * size);
+  part(ctx, box(-150, -252, 220, 254, 8), CRATE, lamp, { edge: 0.05 });
+  for (const py of [-172, -92]) form(ctx, box(-150, py, 220, 7, 0), CRATE.dark);
+  const lever = (foot, push) => [on(foot, -408), on(foot + mix(-58, 74, push), -556 + 14 * push)];
+  const stick = ([a, b]) => part(ctx, capsule(a, b, 10 * size, 8 * size), STEEL, lamp, { edge: 0.2 });
+  const grip = ([, [px, py]], from, dim) => armTo(ctx, [x, y, h], who, [px - way * 34 * size, py + 12 * size], { from, flipped: way < 0, flip: way < 0, bend: -way, pose: 'closed', thick: 1.1, lamp, dim });
+  const [front, back] = [lever(214, near), lever(268, far)];
+  stick(back);
+  grip(back, [-20, -546], 0.6);
+  part(ctx, oval(back[1], 25 * size), GOLDEN, lamp, { edge: 0.12 });
+  personS(ctx, x, y, h, { ...who, t, sit: 1, arms: 'none', nod: 0.45, flip: way < 0, l: 1, r: 0.55, shade: 0.35 });
+  // the desk stands over the knees
+  part(ctx, box(262, -380, 34, 382, 4), DESK, lamp, { edge: 0.1 });
+  part(ctx, box(214, -14, 130, 16, 6), DESK, lamp, { edge: 0.2 });
+  part(ctx, box(130, -418, 226, 54, 16), DESK, lamp, { edge: 0.1 });
+  form(ctx, oval(on(322, -391), 9 * size), P.g1);
+  stick(front);
+  part(ctx, oval(front[1], 27 * size), GOLDEN, lamp, { edge: 0.12 });
+  grip(front, [-34, -546], 0);
+}
+const GOLDEN = matter(P.g3, '#ffe9a8', '#7a4a3c', '#ffffff');
 function puppeteer(ctx, [who, x], t, s, i) {
   const { pour, talk } = acting(t, s, i);
-  const flip = i === 1 ? -1 : 1;
-  const h = 440;
-  const lamp = [x - flip * 220, 700];
-  const place = [x + flip * 14, FLOOR + 4, h];
-  part(ctx, plank(x - flip * 20 - 44, FLOOR - 0.245 * h, 88, 0.245 * h + 2, 4), matter('#8a5a4e', '#ffc98a', '#33204a', '#fff0c8'), lamp, { edge: 0.05 });
-  for (const y of [0.17, 0.09]) form(ctx, plank(x - flip * 20 - 44, FLOOR - y * h, 88, 3), '#33204a');
-  const reachUp = (up, dx, dim) => armTo(ctx, place, who, [x + flip * (dx + 14 * up), TOP + 40 - 34 * up], { from: [-34, -546], flipped: flip < 0, bend: flip, pose: 'reach', thick: 1.1, long: [96, 94], lamp, dim });
-  reachUp(talk, 74, 0.7);
-  personS(ctx, ...place, { ...who, t, sit: 1, arms: 'none', nod: 0.9, flip: flip < 0, l: 1, r: 0.3, shade: 0.45 });
-  reachUp(pour, 30, 0);
+  const way = i === 1 ? -1 : 1;
+  steerer(ctx, who, [x - way * 46, FLOOR + 4, 412], way, { near: pour, far: talk, t, lamp: [x - way * 220, 700] });
 }
 /** Little lamps on a cord from post to post */
 function garland(c, t) {
@@ -443,20 +464,39 @@ export function party(ctx, t, s) {
   }
   source(ctx, ['TESLA “WE, ROBOT” EVENT · OCT 2024', 'ROBOTS STEERED REMOTELY'], 74, 96, { a: s2(lin(s.w('Tesla') - 0.35, s.w('Tesla') - 0.05, t)) * (1 - s2(lin(s.r('3.10') - 0.5, s.r('3.10') - 0.2, t))), color: '#fff0d2' });
 }
-/** 3.08 to 3.09: the same two shoes, but the curtain is the cloth of a bar */
-export const sameShoes = (next) => ({
-  k: 'fn', lead: 0.45, dur: 1.2,
+const COAT = matter('#2a1c5c', '#b98ad0', '#0d0a2e', '#ffd9b0');
+/** 3.08 to 3.09: a guest walks by close to us. Behind the coat the same two shoes, but the curtain is the cloth of a bar, and we step back from it */
+export const sameShoes = () => ({
+  k: 'fn', lead: 0.45, dur: 1.3,
   fn(ctx, u, before, after, t, s) {
     const view = curtainView(t, s);
-    const [x, y] = [W / 2 + (SHOES[0] - view.x) * view.s, H / 2 + (SHOES[1] - 20 - view.y) * view.s];
-    flight(ctx, u, before, after, { a: [x, y, 64 * view.s], b: [TWO[0] + 10, FLOOR - 22, 48], m: [x, y, 250], edge: (r) => plank(-16 * r, -0.1 * r, 32 * r, 0.2 * r) }); // it opens as the slit under the hem
+    const seat = [W / 2 + (SHOES[0] - view.x) * view.s, H / 2 + (SHOES[1] - 20 - view.y) * view.s, 64 * view.s];
+    const wide = 520;
+    const x = mix(W + wide + 60, -wide - 60, lin(0, 0.62, u));
+    const side = (from, to, draw) => {
+      if (to <= from) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(from, 0, to - from, H);
+      ctx.clip();
+      draw();
+      ctx.restore();
+    };
+    side(0, Math.min(W, x), () => before(ctx));
+    side(Math.max(0, x), W, () => looking(ctx, zoomTo(lookOn([TWO[0] + 10, FLOOR - 22, 48], seat), { s: 1, x: 0, y: 0 }, s2(lin(0.3, 1, u))), after));
+    if (u >= 0.62) return;
+    const sway = 26 * Math.sin(u * 14);
+    const coat = even([[x - 330, -60, 1], [x - 400, 300], [x - 470 + sway, 820], [x - 500 + 1.6 * sway, 1140, 1], [x + 480 + 1.6 * sway, 1140, 1], [x + 430 + sway, 760], [x + 340, 260], [x + 300, -60, 1]], 120, 0.4);
+    part(ctx, coat, COAT, [x + 900, -500], { edge: 0.02, wrap: 0.3 });
+    form(ctx, [[x + 20, -60], [x + 34, -60], [x + 66 + 1.6 * sway, 1140], [x + 40 + 1.6 * sway, 1140]], '#0d0a2e');
   },
 });
 
 // ── 3.12, 3.13: the body can do it, the mind is lent ──
 const BIG = 2600;
 const [FEET, SOLES] = [1880, 1596];
-const LOW = { s: 1, x: 960, y: 540 };
+const LOW = { s: 0.74, x: 960, y: 770 }; // the bar cut open: above it he pours, below it somebody steers
+const ROOM = [886, 1500]; // from the ceiling to the floor under the bar
 const HIGH = { s: 2.5, x: 1800, y: -680 };
 const bodyView = (t, s) => {
   const v = s2(lin(s.r('3.13') - 0.35, s.w('mind') + 0.28, t));
@@ -488,9 +528,9 @@ export function bodyCan(ctx, t, s) {
     for (const [x, y, r, colour] of [[210, 200, 90, '#ff9fd0'], [470, 90, 60, '#ffd9a8'], [1090, 230, 74, '#b69cff'], [1210, -190, 110, '#ffd9a8'], [900, -260, 70, '#ff9fd0'], [1420, -420, 80, '#b69cff']]) form(c, oval([x + osc(t, 8, x), y], r), null, orb(x, y, r, colour, 0.5, 1));
   });
   through(ctx, view, (c) => {
-    // the bar and the glass
-    part(c, plank(-500, BARTOP, 3200, 500), matter('#6b4590', '#ffd0b0', '#1d1550', '#fff0d2'), [640, -300], { edge: 0.03, wrap: 0.25 });
-    shadowPool(c, GLASSX + 60, BARTOP + 26, 190, 22, 0.55);
+    // the glass
+    const barTop = () => part(c, plank(-500, BARTOP, 3200, ROOM[0] - BARTOP), matter('#8d5a9a', '#ffd9b8', '#2c1f66', '#fff0d2'), [640, -300], { edge: 0.06 });
+    barTop();
     const [gw, gh] = [104, 330];
     const foot = BARTOP + 20;
     form(c, [[GLASSX - gw * 0.8, foot], [GLASSX + gw * 0.8, foot], [GLASSX + gw, foot - gh], [GLASSX - gw, foot - gh]], '#8f84d0', sh(GLASSX - gw, 0, GLASSX + gw, 0, '#ffffff', 0.35));
@@ -515,7 +555,21 @@ export function bodyCan(ctx, t, s) {
       const [px, py] = [m.a * 80 + m.e - here.e, m.b * 80 + m.f - here.f];
       mouth = [px / here.a, py / here.d];
     });
-    robotS(c, FEET, SOLES, BIG, { who: SHELL.hall, lamp: [300, -900], flip: true, bow: 0.05, near: { ...held, inside: holding }, disc: true, mind: 0 });
+    robotS(c, FEET, SOLES, BIG, { who: SHELL.hall, lamp: [300, -900], flip: true, bow: 0.05, near: { ...held, inside: holding }, disc: true, mind: 1, mindLight: HUMAN });
+    // under the bar, in front of his legs: her hand pushes the lever, his hand tips the bottle
+    if (view.s < 1.6) {
+      form(c, plank(-500, ROOM[0], 3200, 1000), '#4a2a4e', orb(1560, 1130, 760, '#c9764a', 0.85), sh(0, ROOM[0], 0, ROOM[0] + 150, '#1d1550', 0.65));
+      form(c, plank(-500, ROOM[1] - 14, 3200, 500), '#7a4550', orb(1400, ROOM[1] + 60, 900, '#e0976a', 0.7, 0.2));
+      halo(c, 1640, 1080, 420, LANTERN, 0.75 + 0.05 * Math.sin(t * 5), { grain: 0.4 });
+      form(c, plank(1638, ROOM[0], 4, 130), '#1d1550');
+      part(c, plank(1610, 1012, 60, 18, 6), TAR, [1640, 1080], { edge: 0.2 });
+      form(c, plank(1614, 1030, 52, 76, 10), '#fff0c0', sh(1614, 1070, 1666, 1070, LANTERN, 0.7));
+      part(c, plank(1608, 1104, 64, 16, 6), TAR, [1640, 1080], { edge: 0.2 });
+      shadowPool(c, 1200, ROOM[1] - 4, 360, 22, 0.6);
+      steerer(c, CAST.nightWoman, [1230, ROOM[1], 700], -1, { near: tip, far: 0.35 + 0.1 * Math.sin(t * 1.7), t, lamp: [1640, 1080] });
+      barTop();
+      form(c, plank(-500, ROOM[0] - 4, 3200, 9), P.g1);
+    }
     const [begun, ended] = [lin(s.w('controls') - 0.16, s.w('controls') - 0.02, t), lin(s.w('job') - 0.12, s.w('job') + 0.02, t)]; // it runs down first, and its end runs down last
     if (begun > 0 && ended < 1 && mouth) {
       const pourX = Math.min(GLASSX + 60, mouth[0] - 14);
@@ -560,7 +614,7 @@ function headClose(c, t, s) {
 const toHisHand = () => ({
   k: 'fn', lead: 0.45, dur: 1.15,
   fn(ctx, u, before, after) {
-    seenFlight(ctx, u, before, after, { a: [TWO[1] - 178, TOP - 40, 44], b: [GLASSX, 690, 170], m: [900, 640, 150], ease: s2, swap: 0.15, edge: (r) => plank(-0.9 * r, -1.4 * r, 1.8 * r, 2.4 * r, 0.2 * r) });
+    seenFlight(ctx, u, before, after, { a: [TWO[1] - 178, TOP - 40, 44], b: [W / 2 + (GLASSX - LOW.x) * LOW.s, H / 2 + (BARTOP - 145 - LOW.y) * LOW.s, 170 * LOW.s], m: [900, 540, 150], ease: s2, swap: 0.15, edge: (r) => plank(-0.9 * r, -20 * r, 1.8 * r, 40 * r) }); // both pictures have the same bar, so it opens along it
   },
 });
 /** Where the warm disc is at the end of 3.13 */
@@ -570,9 +624,9 @@ export const warmDisc = (t, s) => {
 };
 
 export const partyShots = (onwards) => [
-  { id: '3.05', draw: lift, out: intoTheFeed },
-  { id: '3.06', draw: feed, out: outOfTheFeed, fast: (s) => [[s.a - 0.5, lands(s)[2] + 0.3]] },
-  { id: '3.07', draw: bowed, out: sameShoes },
-  { id: '3.09', draw: party, out: toHisHand },
-  { id: '3.12', draw: bodyCan, out: onwards },
+  { id: '3.05', draw: lift, out: calm(intoTheFeed, 1) },
+  { id: '3.06', draw: feed, out: calm(outOfTheFeed, 1), fast: (s) => [[s.a - 0.5, lands(s)[2] + 0.3]] },
+  { id: '3.07', draw: bowed, out: calm(sameShoes) },
+  { id: '3.09', draw: party, out: calm(toHisHand, 1) },
+  { id: '3.12', draw: bodyCan, out: calm(onwards, 1) },
 ];

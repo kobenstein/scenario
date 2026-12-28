@@ -1,9 +1,9 @@
 // 3.14 to 3.20: Rodney Brooks and what he has built, in the light of a low sun. The remote control that has not gone away, his bet with the eggs, and the toy that is sold without batteries.
-import { art, at, clamp, even, form, H, halo, kf, lin, mix, openInto, orb, osc, P, personF, personS, prng, q4, ring, s2, scaled, sh, STRIDE, type, W, flatLook } from '../../../../bausatz/index.mjs';
+import { art, at, clamp, even, form, H, halo, kf, lin, mix, openInto, orb, osc, P, personF, personS, prng, q4, ring, s2, scaled, sh, STRIDE, trace, type, W, flatLook } from '../../../../bausatz/index.mjs';
 import { handShade, through } from './hook-parts.mjs';
 import { flight } from './s6-fly.mjs';
 import { armTo, dateEgg, nameTag, puffs } from './s6.mjs';
-import { pool as shadowPool, source } from './s4.mjs';
+import { looking, lookOn, pool as shadowPool, source } from './s4.mjs';
 import { backdrop, pool, STEEL, veil } from './s3.mjs';
 import { creeping } from './s2.mjs';
 import { warmDisc } from './s3-party.mjs';
@@ -156,7 +156,11 @@ function ground(ctx, moved, sun = SUN) {
 const longShadow = (ctx, x, y, w, long, a = 0.55) => form(ctx, [[x - w / 2, y - 4], [x + w / 2, y - 4], [x + w / 2 - long * 0.75, y + 0.18 * long], [x - w / 2 - long, y + 0.18 * long]], null, sh(x, y, x - long, y + 0.2 * long, '#24194f', a));
 const ROBOTS = { insect, crawler, vacuum, gripper, cart };
 const fits = (s) => [s.w('nothing') + 0.02, s.w('like') + 0.1, s.w('people') + 0.02]; // three times it tries
-export function march(ctx, t, s) {
+function brooksWalks(ctx, t, x) {
+  longShadow(ctx, x, GROUND, 120, 560);
+  personS(ctx, x, GROUND, 560, { ...CAST.brooks, t, ph: (t * SPEED) / (STRIDE * 560), amp: 1, l: 0.3, r: 1, front: 1, shade: 0.45 });
+}
+export function march(ctx, t, s, { walker: there = true } = {}) {
   const moved = camera(t, s);
   evening(ctx, moved, { t });
   const shown = s2(lin(s.r('3.14') + 0.12, s.r('3.14') + 0.5, t)) * (1 - s2(lin(s.w('company') - 0.2, s.w('company') + 0.15, t)));
@@ -198,10 +202,7 @@ export function march(ctx, t, s) {
     const step = (t * SPEED) / (size * 0.44);
     ROBOTS[name](ctx, x, y - (name === 'insect' ? 0 : 3 * Math.abs(Math.sin(t * 6 + behind))), size, { t, ph: name === 'insect' ? step : x / size, turn, lamp, angle: angle + (name === 'cart' ? 0 : 0.025 * Math.sin(t * 6 + behind)), to: [30 + 6 * Math.sin(t * 2.2), -140 + 8 * Math.sin(t * 3.1)], grip: 0.5 + 0.5 * Math.sin(t * 4), up: 0.8 + 0.2 * Math.sin(t * 2) });
   }
-  if (walker < W + 260) {
-    longShadow(ctx, walker, GROUND, 120, 560);
-    personS(ctx, walker, GROUND, 560, { ...CAST.brooks, t, ph: (t * SPEED) / (STRIDE * 560), amp: 1, l: 0.3, r: 1, front: 1, shade: 0.45 });
-  }
+  if (there && walker < W + 260) brooksWalks(ctx, t, walker);
   const out = s2(lin(s.w('Roomba') - 0.55, s.w('Roomba') + 0.1, t));
   if (out > 0) {
     const own = lead(s.w('Roomba') - 0.55, s) - 790 - camera(s.w('Roomba') - 0.55, s);
@@ -213,20 +214,36 @@ export function march(ctx, t, s) {
   type(ctx, 'ROBUST.AI', BOARD, 160 + 14 * (1 - at(t, s.w('one') - 0.1, 0.3)), { size: 116, align: 'center', color: '#fff0d2', a: at(t, s.w('one') - 0.1, 0.3, s2) });
 }
 /** 3.13 to 3.14: the warm light in his head is the sun of the next picture */
-export const discToSun = () => ({
-  k: 'fn', lead: 0.3, dur: 1.1,
+export const discToSun = (next) => ({
+  k: 'fn', lead: 0.35, dur: 1.2,
   fn(ctx, u, before, after, t, s) {
-    flight(ctx, u, before, after, {
-      a: warmDisc(t, s), b: SUN, m: [1000, 500, 420],
-      carrier(c, [x, y, r], v) {
-        const on = s2(lin(0.1, 0.36, v)) * (1 - s2(lin(0.46, 0.62, v)));
-        if (on <= 0) return;
-        c.save();
-        c.globalAlpha *= on;
-        part(c, oval([x, y], r, r, 0, 90), matter('#ffcf82', '#fff4cf', '#f08e62', '#ffffff'), [x, -400], { edge: 0, wrap: 0.6, dark: 0.5 });
-        c.restore();
-      },
-    });
+    const [x, y, r] = warmDisc(t, s);
+    const glowing = (c) => { // the disc in his head turns into the sun. In it the land comes up, and Brooks walks in front of it
+      before(c);
+      const on = s2(lin(0.04, 0.2, u));
+      if (on <= 0) return;
+      c.save();
+      c.globalAlpha *= on;
+      part(c, oval([x, y], r, r, 0, 90), matter('#ffcf82', '#fff4cf', '#f08e62', '#ffffff'), [x, -400], { edge: 0, wrap: 0.6, dark: 0.5 });
+      c.restore();
+      const come = s2(lin(0.14, 0.34, u));
+      if (come <= 0) return;
+      c.save();
+      c.beginPath();
+      trace(c, oval([x, y], r, r, 0, 90));
+      c.clip();
+      looking(c, lookOn(SUN, [x, y, r]), (d) => {
+        d.save();
+        d.beginPath();
+        d.rect(-400, mix(840, 540, come), W + 800, H);
+        d.clip();
+        march(d, t, next.s, { walker: false });
+        d.restore();
+        brooksWalks(d, t, lead(t, next.s) - camera(t, next.s) - 620 * (1 - come));
+      });
+      c.restore();
+    };
+    flight(ctx, u, glowing, after, { a: [x, y, r], b: SUN, m: [1000, 500, 420] });
   },
 });
 

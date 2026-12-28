@@ -153,8 +153,9 @@ const yard = () => art('station 8 yard', W + 200, H + 200, (c) => {
 const SURPRISES = [
   (c, up, t, lamp) => {
     if (up <= 0) return;
-    coil(c, [-16, 2], [-24 - 5 * up, -58 * up], 10, { turns: 5, wire: 3.4, light: COIL.gold, lamp });
-    part(c, plank(-38 - 5 * up, -66 * up - 5, 28, 6, 3), TIN, lamp);
+    const top = [-24 - 5 * up, -58 * up];
+    coil(c, [-16, 2], top, 10, { turns: 5, wire: 3.4, light: COIL.gold, lamp });
+    part(c, put(plank(-13, -5.4, 26, 6, 3), top, Math.atan2(top[1] - 2, top[0] + 16) + Math.PI / 2), TIN, lamp); // the plate it carries
   },
   (c, up, t, lamp) => { if (up > 0) hen(c, 8, 30 - 38 * up, 62, { light: HENS[0], lamp, flip: true, flap: 0.5 * Math.sin(t * 24) }); },
   (c, up, t, lamp) => {

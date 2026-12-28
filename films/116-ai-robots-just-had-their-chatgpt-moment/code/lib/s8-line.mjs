@@ -1,5 +1,5 @@
 // 8.04 to 8.08: the humanoids at BMW again, the drum that turns under them, the hand that takes the quiet lunch box, and the cook after his shift with five boxes that never held a surprise.
-import { art, bk, clamp, even, form, H, halo, kf, limb, lin, mix, orb, osc, P, personS, q4, rgba, ring, s2, scaled, sh, spline, type, W, xi } from '../../../../bausatz/index.mjs';
+import { art, clamp, even, form, H, halo, kf, limb, lin, mix, orb, osc, P, personS, q4, rgba, ring, s2, scaled, sh, spline, type, W, xi } from '../../../../bausatz/index.mjs';
 import { blend, BOX, capsule, handS, lunchbox, matter, oval, part, plank, put, robotF, SHELL } from './signs.mjs';
 import { drum } from './s3.mjs';
 import { armsOf, around, becoming, BRASS, puffs, wall } from './s6.mjs';
@@ -218,13 +218,13 @@ function afterTheShift(ctx, t, s) {
   const cloud = kf(t, [[from - 0.75, 0], [from - 0.15, 1, s2], [from + 0.02, 1], [from + 0.6, 0, s2]]);
   for (let i = 0; i < 5; i++) {
     const down = from - 0.42 + i * 0.07;
-    const come = bk(lin(down, down + 0.34, t), 1);
+    const come = lin(down - 0.08, down + 0.26, t) ** 1.7; // each falls into its place and jumps once
     if (come <= 0) continue;
     const at = s.w('hardly') + i * ((s.w('surprises') - s.w('hardly')) / 4);
     const since = t - at;
     const px = 960 + (i - 2) * 342;
     lies(ctx, oval([px + 40, 880], 170, 13), 0.5 * come);
-    lunchbox(ctx, px, 876 + 520 * (1 - come), 300, {
+    lunchbox(ctx, px, 876 - 960 * (1 - come) - (come === 1 ? 22 * Math.abs(ring(t - down - 0.26, 2.6, 9)) : 0), 300, {
       light: BOX.apricot, lamp: [520, -100], tag: ['MON', 'TUE', 'WED', 'THU', 'FRI'][i], shadow: 0, open: since > 0 ? 0.7 * (1 - Math.exp(-12 * since)) + 0.05 * ring(since, 3, 4) : 0, lift: since > 0 ? 12 * Math.max(0, ring(since, 2.4, 7)) : 0,
     });
     puffs(ctx, px, 676, 46, since - 0.04, { colour: '#ffe3bf', a: 0.5, seed: 60 + i, long: 0.7, count: 4 });
