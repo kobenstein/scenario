@@ -371,7 +371,7 @@ def vowel(rng, note='E3', mouth='a', dur=1.0, peak=.35, pan=0):
     """A whale says a vowel: slow, round pushes through an opening that is wide (a) or narrow (i). No word, no human throat: every tone is broad and sinks a little."""
     n = samples(dur)
     v, u = bell(n, peak, .7), np.arange(n) / n
-    run = TAU * hz(note) * np.cumsum((1.03 - .06 * u) * wander(rng, n, 6, .12)) / SR
+    run = TAU * hz(note) * np.cumsum((1.03 - .06 * u) * wander(rng, n, 6, .16)) / SR
     holes = {'a': ((620, 1.0, .55), (1080, .7, .45)), 'i': ((290, 1.0, .5), (1950, .42, .35), (2600, .22, .3))}[mouth]
     tone = 0
     for k in range(1, 30):
@@ -379,7 +379,8 @@ def vowel(rng, note='E3', mouth='a', dur=1.0, peak=.35, pan=0):
         if f < 4200:
             tone = tone + sum(a * np.exp(-.5 * (np.log2(f / c) / w) ** 2) for c, a, w in holes) * np.sin(k * run + rng.uniform(0, 6)) / k ** .3
     breath_ = sum(a * band(rng, n, c, .3, 2048) for c, a, _ in holes)
-    return place(stack((0, 0, tone * v * wander(rng, n, 9, 1.5)), (-13, 0, breath_ * v), (-9, 0, band(rng, n, hz(note) / 2, .3, 4096) * v)), pan, v)
+    rough = 1 - .38 * (.5 + .5 * np.sin(TAU * np.cumsum(11.5 * wander(rng, n, 5, .8)) / SR)) * (1 - .6 * u)      # the pushes behind it, close to clicks
+    return place(stack((0, 0, tone * v * rough * wander(rng, n, 9, 1.5)), (-13, 0, breath_ * v), (-9, 0, band(rng, n, hz(note) / 2, .3, 4096) * v)), pan, v)
 
 
 def squawk(rng, size=1.0, pan=0):
