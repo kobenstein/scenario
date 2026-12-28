@@ -25,12 +25,14 @@ const STOP = 1.34; // up to this height
 
 const VIEWS = {
   room: { eye: [-1.15, 1.42, 5.3], at: [0.02, 1.27, 0], f: 1500, cy: 520 },
-  window: { eye: [SIDE - 0.3, 1.54, 1.45], at: [SIDE + 1.6, 1.56, 1.42], f: 1330 },
+  window: { eye: [SIDE - 0.26, 1.875, 1.09], at: [SIDE, 1.875, 1.088], f: 1330 }, // right in front of one pane: its bars leave the picture on all sides
 };
 export const roomViewAt = (u) => { // turns to the window and goes up to it
   const v = q4(u);
-  const mid = { eye: [0.2, 1.5, 3.1], at: [1.9, 1.45, 0.6], f: 1400 };
-  return v < 0.5 ? between(VIEWS.room, mid, v * 2) : between(mid, VIEWS.window, v * 2 - 1);
+  const mid = { eye: [0.2, 1.5, 3.1], at: [1.95, 1.5, 0.75], f: 1400 };
+  const front = { eye: [1.5, 1.76, 1.42], at: [SIDE, 1.85, 1.09], f: 1350 };
+  if (v < 0.4) return between(VIEWS.room, mid, v / 0.4);
+  return v < 0.75 ? between(mid, front, (v - 0.4) / 0.35) : between(front, VIEWS.window, (v - 0.75) / 0.25);
 };
 
 export const painting = (s) => {
@@ -43,11 +45,13 @@ const doneAt = (t, when) => {
   const goal = LAST + STOP / HIGH;
   return kf(t, [[when.from, when.first, (x) => x], [when.stop, goal, (x) => x]]);
 };
-/** Height of the roller in its stripe, share 0..1: quick up, a moment on top */
+/** One stripe is rolled up, the next one down: the roller never leaves the wall. The last one goes up */
+const upwards = (n) => n % 2 === LAST % 2;
+/** How far the roller is in its stripe, share 0..1: quick, a moment of rest at each end */
 const climb = (share) => s2(lin(0.06, 0.86, share));
 
 /** Everything of the room without people. done = painted stripes, evening 0 | 1, sun = strength of the light on the wall, wet 0..1 = how fresh the last stripe looks */
-function shell(ctx, cam, { done, evening = 1, sun = 1, wet = 1, outside = null }) {
+function shell(ctx, cam, { done, evening = 1, sun = 1, wet = 1, patch = 1, outside = null }) {
   const wall = (x0, x1, y0, y1, colour, ...steps) => cam.face(ctx, [[x0, y0, 0], [x1, y0, 0], [x1, y1, 0], [x0, y1, 0]], colour, ...steps);
   const glow = evening ? '#ffb070' : '#fff0cc';
   form(ctx, ALL, evening ? '#4c4570' : '#b9a7b4');
@@ -62,12 +66,18 @@ function shell(ctx, cam, { done, evening = 1, sun = 1, wet = 1, outside = null }
   for (let n = 1; n <= whole; n++) wall(leftOf(n) - 0.012, leftOf(n) + 0.012, 0.12, HIGH, n % 2 ? 'rgba(176,98,76,0.42)' : 'rgba(255,222,180,0.4)');
   const rest = climb(done - whole);
   if (rest > 0) {
-    const top = mix(0.12, HIGH, rest);
     const [x0, x1] = [leftOf(whole), leftOf(whole + 1)];
+    const top = upwards(whole) ? mix(0.12, HIGH, rest) : mix(HIGH, 0.12, rest); // the edge of the paint, up there or on its way down
+    if (!upwards(whole)) cam.face(ctx, [[x0, top, 0], [x1, top, 0], [x1, HIGH, 0], [x0, HIGH, 0]], mixHex(APRICOT.base, APRICOT.wet, 0.6), dark, lit);
+    else {
     const edge = Array.from({ length: 9 }, (_, i) => [mix(x1, x0, i / 8), top + 0.018 * Math.sin(i * 2.7 + whole), 0]);
     cam.face(ctx, [[x0, 0.12, 0], [x1, 0.12, 0], ...edge], mixHex(APRICOT.base, APRICOT.wet, 0.6 * Math.round(wet * 8) / 8), dark, lit);
     for (const [dx, long] of [[0.05, 0.1], [0.14, 0.05], [0.24, 0.13]]) cam.face(ctx, [[x0 + dx, top - 0.02, 0], [x0 + dx + 0.012, top - 0.02, 0], [x0 + dx + 0.009, top - 0.02 - long, 0], [x0 + dx + 0.003, top - 0.02 - long, 0]], 'rgba(255,236,204,0.7)');
+    }
   }
+  // the corner that the second one paints with a brush
+  const from = leftOf(LAST) + 1.74;
+  for (let i = 0; i < 9; i++) { const grown = lin(i / 9, (i + 1) / 9, patch); if (grown > 0) cam.face(ctx, [[from + i * 0.045, 1.4 - 0.05 * Math.sin(i * 2), 0.002], [from + 0.06 + i * 0.045, 1.4 + 0.02 * Math.sin(i * 3), 0.002], [from + 0.06 + i * 0.045, 1.4 + 0.46 * grown, 0.002], [from + i * 0.045, 1.4 + 0.42 * grown, 0.002]], APRICOT.base, cam.sh([SIDE, 1.5, 0], [0.2, 1.4, 0], APRICOT.lit, 0.8)); }
   // the sun comes through the window and lies on the wall, the bars stand in it
   if (sun > 0) {
     ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha *= sun;
@@ -148,14 +158,14 @@ const LADDER = (ctx, cam) => {
   post(a, a + 0.14, b, b); post(a + 0.52, a + 0.42, b, b);
 };
 
-export function thePainters(ctx, t, when, { view = null, outside = null, people = 1, shadows = 1 } = {}) {
+export function thePainters(ctx, t, when, { view = null, outside = null, people = 1, shadows = 1, shade = 1 } = {}) {
   const drift = lin(when.start, when.end, t);
   const cam = camera(view ?? between(VIEWS.room, { ...VIEWS.room, eye: [-0.95, 1.42, 5.1] }, drift));
   const done = doneAt(t, when);
   const n = Math.floor(done);
   const dusk = s2(lin(when.stop, when.end + 0.5, t));
-  shell(ctx, cam, { done, evening: 1, sun: mix(0.95, 0.5, dusk), wet: 1 - s2(lin(when.tray, when.end, t)), outside });
-  const share = climb(done - n);
+  shell(ctx, cam, { done, evening: 1, sun: mix(0.95, 0.5, dusk), wet: 1 - s2(lin(when.tray, when.end, t)), patch: lin(when.from, when.stop, t), outside });
+  const share = upwards(n) ? climb(done - n) : 1 - climb(done - n);
   const rests = s2(lin(when.down, when.tray, t));
   const X = leftOf(n) + STRIPE / 2 - (1 - s2(lin(0, 0.12, done - n))) * STRIPE * (n > when.first ? 1 : 0);
   const Y = mix(0.2, HIGH - 0.06, share);
@@ -179,24 +189,24 @@ export function thePainters(ctx, t, when, { view = null, outside = null, people 
       // the second one paints the corner with a brush and turns the head to the first
       const stroke = Math.sin(t * 5.2) * (1 - tired);
       const bp = cam.put([B.X + 0.36, 1.62 + 0.17 * stroke * (1 - tired) - 0.6 * tired, 0.05]);
-      const patch = lin(when.from, when.stop, t);
-      for (let i = 0; i < 9; i++) { const grown = lin(i / 9, (i + 1) / 9, patch); if (grown > 0) cam.face(ctx, [[B.X + 0.42 + i * 0.045, 1.4 - 0.05 * Math.sin(i * 2), 0.002], [B.X + 0.48 + i * 0.045, 1.4 + 0.02 * Math.sin(i * 3), 0.002], [B.X + 0.48 + i * 0.045, 1.4 + 0.46 * grown, 0.002], [B.X + 0.42 + i * 0.045, 1.4 + 0.42 * grown, 0.002]], APRICOT.base, cam.sh([SIDE, 1.5, 0], [0.2, 1.4, 0], APRICOT.lit, 0.8)); }
+      const hang = s2(lin(when.down - 0.1, when.leave, t)); // both let their arms sink before they go
+      const sunk = (hand, down) => hand.map((v, i) => mix(v, down[i], hang));
       const local = (P, [sx, sy]) => { const [px, py, pk] = cam.put([P.X, 0, 0.62]); const s = (P.high * pk) / 1000; return [(sx - px) / s, (sy - py) / s]; };
       const right = local(B, [bp[0] - 6, bp[1] + 26]);
-      if (tired < 1 || t < when.leave) form(ctx, limb([[bp[0] - 4, bp[1] + 24], [bp[0] + 10, bp[1] - 14]], [6, 5], 6), '#8d6a5c', sh(bp[0] + 12, 0, bp[0], 0, '#ffd2a0', 0.7));
-      painter(ctx, cam, B.X, 0.62, B.high, B.who, { t, lean: -0.055 * a + 0.03 * b, turn: -0.7 * Math.max(a, b, 0.8 * tired), nod: -0.7 * tired, hands: [[-150 + 16 * hum, -404], right], bob: 3 * hum * (1 - tired) });
+      if (hang <= 0) form(ctx, limb([[bp[0] - 4, bp[1] + 24], [bp[0] + 10, bp[1] - 14]], [6, 5], 6), '#8d6a5c', sh(bp[0] + 12, 0, bp[0], 0, '#ffd2a0', 0.7)); // afterwards it is hidden in front of the coat
+      painter(ctx, cam, B.X, 0.62, B.high, B.who, { t, lean: -0.055 * a + 0.03 * b, turn: -0.7 * Math.max(a, b, 0.8 * tired), nod: -0.7 * tired, hands: [[-150 + 16 * hum * (1 - hang), -404], sunk(right, [150, -404])], bob: 3 * hum * (1 - tired) });
       const left = local(A, grip);
       if (rests < 1) roller(ctx, cam, drum[0], drum[1], drum[2]);
-      painter(ctx, cam, A.X, 0.45, A.high, A.who, { t, lean: 0.05 * b - 0.028 * a, turn: 0.7 * Math.max(a, b), nod: mix(0.5 * share, -0.9, tired), hands: [rests > 0.92 ? [-140, -420] : left, [150 - 12 * hum, -410]], bob: -3 * hum * (1 - tired) });
+      painter(ctx, cam, A.X, 0.62, A.high, A.who, { t, lean: 0.05 * b - 0.028 * a, turn: 0.7 * Math.max(a, b), nod: mix(0.5 * share, -0.9, tired), hands: [left.map((v, i) => mix(v, [-150, -410][i], s2(lin(0.35, 1, rests)))), [150 - 12 * hum * (1 - hang), -410]], bob: -3 * hum * (1 - tired) });
     } else {
       // they turn and go, out to the left
       for (const [P, late, speed] of [[B, 0.16, 2.9], [A, 0, 3.0]]) {
         const w = Math.max(0, t - when.leave - late);
         const turned = s2(lin(0, 0.34, w));
         const walked = Math.max(0, w - 0.2) ** 1.25 * speed;
-        const [x, y, k] = cam.put([P.X - walked, 0, 0.62 + 0.7 * lin(0, 1.4, w)]);
+        const [x, y, k, depth] = cam.put([P.X - walked, 0, 0.62 + 0.7 * lin(0, 1.4, w)]);
         const h = P.high * k;
-        if (x < -300) continue;
+        if (depth < 0.6 || x < -300 || x > W + 300) continue; // the camera may already have turned to the window
         contact(ctx, x, y + 2, 0.42 * k, '#2e1c36', 0.6);
         if (turned < 1) personT(ctx, x, y, h, { ...P.who, u: 1 - turned, side: -1, back: 1, t, l: 0.2, r: 0.9, nod: -0.7 });
         else personS(ctx, x, y, h, { ...P.who, flip: true, ph: walked / (0.6 * P.high), amp: Math.min(1, w * 2.4 - 0.6), t, l: 0.9, r: 0.1, nod: -0.7, arms: 'down', shade: 0.7 });
@@ -214,7 +224,7 @@ export function thePainters(ctx, t, when, { view = null, outside = null, people 
     form(ctx, (c) => c.ellipse(bx, by - 0.34 * k, 0.17 * k, 0.045 * k, 0, 0, 6.29), '#e8dfea'); form(ctx, (c) => c.ellipse(bx, by - 0.335 * k, 0.15 * k, 0.036 * k, 0, 0, 6.29), APRICOT.base, sh(bx + 0.16 * k, 0, bx - 0.05 * k, 0, '#ffe9c4', 0.8));
     for (const [dx, long] of [[-0.09, 0.14], [0.02, 0.22], [0.08, 0.1]]) form(ctx, limb([[bx + dx * k, by - 0.31 * k], [bx + dx * k, by - (0.31 - long) * k]], [0.018 * k, 0.012 * k], 8), APRICOT.wet);
   }
-  lamp(ctx, 1500, 420, { a: mix(0.3, 0.62, dusk), tone: '#4a3a78', near: 300, far: 1700 });
+  lamp(ctx, 1500, 420, { a: shade * mix(0.3, 0.62, dusk),tone: '#4a3a78', near: 300, far: 1700 });
 }
 /** 1.46 ⇒ 1.47: the jet of water becomes wet paint, and stripe by stripe it paints the other room over the picture */
 export const jetToPaint = way(0.6, 1.25, (ctx, u, { t, s, next }) => {

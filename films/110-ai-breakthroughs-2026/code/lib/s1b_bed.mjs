@@ -72,10 +72,13 @@ function panes(ctx, cam, at, lift, colour, a) {
 function floor(ctx, cam, lab, at) {
   const [near, far] = [cam.eye[2] + 1, -1.75];
   form(ctx, ALL, tone('gap', lab));
+  // one shading for the whole floor, the boards only change its tone: twenty shaded boards took the library 100 ms
+  cam.face(ctx, [[-2.8, 0, far], [3.4, 0, far], [3.4, 0, near], [-2.8, 0, near]], mixHex(tone('board', lab), tone('gap', lab), 0.2), cam.sh([-1.7, 0, -0.6], [1.2, 0, 0.3], tone('glow', lab), 0.4));
   for (let i = -9; i < 11; i++) {
     const x = i * 0.31;
     const shade = 0.5 + 0.5 * Math.sin(i * 7.3);
-    cam.face(ctx, [[x, 0, far], [x + 0.3, 0, far], [x + 0.3, 0, near], [x, 0, near]], mixHex(tone('board', lab), tone('gap', lab), 0.45 * shade), cam.sh([-1.7, 0, -0.6], [1.2, 0, 0.3], tone('glow', lab), 0.4));
+    cam.face(ctx, [[x, 0, far], [x + 0.3, 0, far], [x + 0.3, 0, near], [x, 0, near]], rgba(tone('gap', lab), 0.4 * shade));
+    cam.face(ctx, [[x + 0.3, 0, far], [x + 0.31, 0, far], [x + 0.31, 0, near], [x + 0.3, 0, near]], tone('gap', lab));
   }
   panes(ctx, cam, at, () => 0, mixHex('#c9ccff', '#bff0ea', lab), 0.42);
   // the bed throws its shadow to the right
@@ -310,7 +313,8 @@ function goldThread(ctx, points, to, t) {
   const cut = points.slice(0, Math.max(2, Math.ceil(points.length * to)));
   if (to <= 0.01) return;
   const at = (n) => cut[Math.min(cut.length - 1, Math.round((n / 5) * (cut.length - 1)))][2];
-  const radii = Array.from({ length: 6 }, (_, n) => Math.max(1.6, at(n)));
+  const born = s2(lin(0.01, 0.07, to)); // it comes out of the cloth, it is not there at once
+  const radii = Array.from({ length: 6 }, (_, n) => Math.max(1.6, at(n)) * mix(0.15, 1, born));
   form(ctx, limb(cut.map(([x, y, r]) => [x + 1.4 * r, y + 1.6 * r]), radii, 60), 'rgba(12,6,30,0.55)');
   form(ctx, limb(cut.map(([x, y]) => [x, y]), radii, 60), GOLD.base, sh(cut[0][0] - 60, 0, cut[0][0] + 60, 0, GOLD.light, 0.5));
   // twisted: short slanting shadows along it
@@ -328,7 +332,7 @@ function goldThread(ctx, points, to, t) {
     walked += long;
   }
   const [hx, hy] = cut.at(-1);
-  if (to < 0.98) halo(ctx, hx, hy, 60 + 8 * Math.sin(t * 9), GOLD.base, 0.8);
+  if (to < 0.98) halo(ctx, hx, hy, 60 + 8 * Math.sin(t * 9), GOLD.base, 0.8 * born);
 }
 const ahead = () => stitched('years ahead', 1240, 210, (c, colour) => type(c, 'YEARS AHEAD', 620, 168, { size: 196, sp: 6, align: 'center', color: colour }), 11);
 function closeUp(ctx, cam, t, when, close, threads) {

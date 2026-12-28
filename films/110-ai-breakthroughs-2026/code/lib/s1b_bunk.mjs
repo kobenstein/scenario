@@ -7,7 +7,7 @@ import { AMBER, GOLD } from './look.mjs';
 import { threadOnScreen, yourBed } from './s1b_bed.mjs';
 import { ALL, block, box, camera, contact, inside, lamp, motes, shaft, still, way } from './s1b_kit.mjs';
 
-const VIEW = { eye: [-1.35, 1.0, 4.5], at: [0.12, 1.32, 0.4], f: 1660, cy: 452 };
+const VIEW = { eye: [-1.35, 1.0, 4.5], at: [0.12, 1.32, 0.4], f: 1590, cy: 438 };
 const RAIL = [0.62, 1.0]; // the two sides of the ladder, X
 const FRONT = 1.0; // Z of the open side of the bed
 const TORCH = [0.125, 0.8, 0.45];
@@ -270,6 +270,9 @@ export const upTheThreads = (sleep) => way(0.62, 1.2, (ctx, u, { before, t, next
     const path = spline([[last[0], last[1]], [mix(last[0], goal[0], 0.3), mix(last[1], goal[1], 0.34)], [mix(last[0], goal[0], 0.88), mix(last[1], goal[1], 0.7)], [goal[0], goal[1]]], 18);
     const free = s2(lin(0, 0.3, u));
     const old = (n) => { const p = thread[Math.min(thread.length - 1, bend + n)]; return [p[0], p[1] + seam, p[2]]; };
-    cord(ctx, [...kept, ...path.slice(1).map(([px, py], n) => { const from = old(n); return [mix(from[0], px, free), mix(from[1], py, free), mix(from[2], mix(last[2], goal[2], n / 17), free)]; })]);
+    let whole = [...kept, ...path.slice(1).map(([px, py], n) => { const from = old(n); return [mix(from[0], px, free), mix(from[1], py, free), mix(from[2], mix(last[2], goal[2], n / 17), free)]; })];
+    // where old and new way meet, the cord bends softly
+    for (let round = 0; round < 10; round++) whole = whole.map((p, n) => { const near = free * lin(9, 5, Math.abs(n - bend + 1)); if (!near || !n || n === whole.length - 1) return p; return [0, 1].map((k0) => mix(p[k0], (whole[n - 1][k0] + p[k0] + whole[n + 1][k0]) / 3, near)).concat(p[2]); });
+    cord(ctx, whole);
   });
 });

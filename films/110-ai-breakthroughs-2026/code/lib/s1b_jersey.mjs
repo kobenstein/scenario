@@ -115,12 +115,14 @@ export const throughTheWindow = way(0.7, 1.5, (ctx, u, { t, s, next }) => {
   const out = still(1, (c) => overTheHouses(c, t, when));
   if (u > 0.9) { ctx.drawImage(out, 0, 0); return; }
   thePainters(ctx, t, painting(s), {
-    view: roomViewAt(lin(0, 0.92, u)), people: 0,
+    view: roomViewAt(lin(0, 0.9, u)), shade: 1 - s2(lin(0.5, 0.88, u)), // the two walk out while we turn to the window
     outside: (c, hole) => {
       const [xs, ys] = [hole.map(([x]) => x), hole.map(([, y]) => y)];
       const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
       const k = Math.min(1, Math.max((x1 - x0) / W, (y1 - y0) / H, 0.3) * 1.15); // far away it moves little, near the window it fills the frame
-      const [cx, cy] = [mix((x0 + x1) / 2, W / 2, s2(lin(0.5, 0.9, u))), mix((y0 + y1) / 2, H / 2, s2(lin(0.5, 0.9, u)))];
+      // it stands in the middle of the window, but always covers the part of it that we see
+      const covering = (middle, from, to, size) => Math.max(Math.min(to, size) - (size * k) / 2, Math.min(Math.max(from, 0) + (size * k) / 2, middle));
+      const [cx, cy] = [covering((x0 + x1) / 2, x0, x1, W), covering((y0 + y1) / 2, y0, y1, H)];
       c.drawImage(out, cx - (W * k) / 2, cy - (H * k) / 2, W * k, H * k);
       const warm = 1 - s2(lin(0.05, 0.55, u));
       if (warm > 0) { c.save(); c.globalAlpha *= warm; form(c, ALL, '#ffc27e', sh(0, y1, 0, y0, '#ff9a5c', 0.7)); c.restore(); }

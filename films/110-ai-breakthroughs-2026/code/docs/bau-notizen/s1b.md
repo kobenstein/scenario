@@ -38,4 +38,11 @@ Quer gelesen: Der Blickwinkel wechselt bei jedem Bild. Blau steht nie zweimal ne
 1.34 ⇒ 1.35 der Boden wird als gepunktete Decke hochgezogen · 1.35 bis 1.37 eine einzige Kamerafahrt · 1.37 ⇒ 1.38 mit den Fäden nach rechts, sie werden die Leiter · 1.38 ⇒ 1.39 das Zimmer schrumpft in das Dachfenster, der Strahl wächst · 1.39 ⇒ 1.40 ein Dia fällt auf uns zu, sein Bild ist die Leinwand · 1.40 ⇒ 1.41 die Leinwand zerfällt in Scheiben · 1.41 ⇒ 1.42 Ringgalaxie wird Wirbel · 1.43 ⇒ 1.44 Glasrand wird Beckenrand · 1.45 ⇒ 1.46 Glasrand wird Loch · 1.46 ⇒ 1.47 Strahl wird Farbbahn, Bahn um Bahn · 1.47 ⇒ 1.48 durchs Fenster · 1.48 ⇒ 1.49 am Haus hinunter, das Verandadach zieht vorbei · 1.49 ⇒ 1.50 Blüten decken das Bild zu · 1.50 ⇒ 1.51 Band wird Glasplatte · 1.52 ⇒ 1.53 Linsenrand wird Ampel · 1.53 ⇒ 1.54 Tropfenbahnen werden Kanäle · 1.56 ⇒ 1.57 Punkt wird Sonne · 1.57 ⇒ 1.58 rückwärts durch die Heckscheibe · 1.58 ⇒ 1.59 die Straße entlang · 1.59 ⇒ 1.60 Fähnchen wird Farbbahn · 1.60 ⇒ 1.61 Bahn wird Korn · 1.61 ⇒ 1.62 Oval wird Ring
 
 ## Stand
-Plan steht, noch kein Bild gebaut.
+Alle 29 Zeilen stehen, dazu `numbers` 24 bis 21, `keepsakes.slide` und die Geräuschliste (`docs/geraeusche/s1b.md`).
+
+- `scenes/s1b.mjs` fügt nur zusammen. Je Ort eine Datei: `s1b_bed` (1.35 bis 1.37), `s1b_bunk` (1.38), `s1b_hubble` (1.39), `s1b_slides` (1.40, 1.41), `s1b_kitchen` (1.42 bis 1.45), `s1b_fridge` (1.46), `s1b_room` (1.47, 1.60), `s1b_jersey` (1.48, 1.49), `s1b_sample` (1.50 bis 1.52), `s1b_car` (1.53, 1.57), `s1b_chip` (1.54 bis 1.56, 1.61), `s1b_road` (1.58, 1.59), `s1b_mobile` (1.62, 1.63).
+- Werkzeuge des Teils: `s1b_kit`. Andere Teile nehmen `s1b_parts`, das reicht auch `numbers` und `keepsakes` weiter. Beides in einer Datei geht nicht: Die Zahlen sind aus den Bildern gemacht, das wäre ein Kreis.
+- 1.60 anders als im Plan: nicht nur Hand und Rolle, sondern beide von hinten. Sonst hinge der Eimer ohne Hand in der Luft. Die Wanne füllt sich, die Rolle setzt genau an der alten Kante an (`STOP`).
+- 1.55: Die acht Punkte stehen in `s1b_chip`, der achte geht bei 309,2 s an.
+- Ende: Ring des Mobiles bei 960/400, Radius 210. `mobileTimes(s).end` ist der harte Schnitt, auch wenn der Teil allein gebaut wird (dann reicht `s.b` bis ans Filmende).
+- Die Drehung des Mobiles ist eineinhalb Fünftel, damit es so stehen bleibt, dass unten eine Lücke für den leeren Faden ist.

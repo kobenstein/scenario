@@ -1,7 +1,7 @@
 // The place numbers of part 1b in the stuff of their place, and its keepsake. Used again in 2.45 and S.02.
 //   numbers[24](ctx, x, y, h)            x, y = the middle of the foot, h = height in px, 60 to 700
 //   keepsakes.slide(ctx, x, y, h)        the same: the slide with the lens of the telescope's picture stands on (x, y)
-// 24 folds in a pillow · 23 on the frame of a slide · 22 air bubbles in a glass · 21 brass digits from the porch
+// 24 folds in a pillow · 23 light on a slide · 22 air bubbles in a glass · 21 brass digits from the porch
 import { art, blob, circlePts, form, limb, prng, sh, type } from '../../../../bausatz/index.mjs';
 import { foldedNumber } from './s1b_bed.mjs';
 import { slide } from './s1b_hubble.mjs';
@@ -23,9 +23,9 @@ const pillow = (c) => {
   c.save(); c.translate(26, 34); form(c, shape, 'rgba(24,20,70,0.4)'); c.restore();
   form(c, shape, '#b9b4ec', sh(-740, -1000, 200, -300, '#ffffff', 0.8), sh(760, 60, 200, -420, '#5a52a4', 0.65));
   for (const [a, b] of [[[-700, -950], [-540, -800]], [[700, -950], [560, -790]], [[-690, -30], [-560, -170]], [[690, -30], [560, -180]]]) form(c, limb([a, b], [10, 2], 8), '#7f78c4');
-  c.save(); c.translate(0, -500); c.scale(3.5, 3.5); foldedNumber(c, 1); c.restore();
+  c.save(); c.beginPath(); shape(c); c.clip(); c.translate(26, -500); c.scale(2.62, 2.62); foldedNumber(c, 1); c.restore();
 };
-const framed = (c) => slide(c, 0, -500, 1000, 'whirl', { number: '23', big: true });
+const framed = (c) => { slide(c, 0, -500, 1000, 7, { big: true }); type(c, '23', 0, -262, { size: 690, align: 'center', color: '#fff6dc' }); };
 const bubbles = (c) => {
   type(c, '22', 0, -10, { size: 1390, align: 'center', color: '#7fc4d8', a: 0.55 }); // foam between them, so that it can be read when it is small
   const probe = art('1b probe 22', 240, 200, (q) => type(q, '22', 120, 190, { size: 264, align: 'center', color: '#ffffff' }), 1);
@@ -55,5 +55,5 @@ export const numbers = {
 };
 export const keepsakes = {
   /** One of the slides, on its edge */
-  slide: copied('slide', 1020, (c) => slide(c, 0, -500, 1000, 'whirl', { big: true })),
+  slide: copied('slide', 1020, (c) => slide(c, 0, -500, 1000, 2, { big: true })),
 };

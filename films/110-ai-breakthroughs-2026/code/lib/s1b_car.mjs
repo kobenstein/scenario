@@ -169,11 +169,12 @@ function eveningRoad(c, run, off, t) {
   for (let i = -16; i <= 16; i++) if (Math.abs(i) > 1) form(c, [[960 + i * 16, hy], [960 + i * 16 + 2, hy], [960 + i * 190 + 26, 720], [960 + i * 190, 720]], i % 2 ? 'rgba(92,44,74,0.5)' : 'rgba(255,196,122,0.35)');
   form(c, [[944, hy], [976, hy], [1330, 720], [590, 720]], '#6a4358', sh(960, hy, 960, 640, '#ffcf8e', 0.85));
   for (let i = 0; i < 7; i++) { const z = 3 + (((i * 5 - run) % 35) + 35) % 35; const [a, b] = [hy + 900 / z, hy + 900 / (z + 1.6)]; const w = 26 / z; form(c, [[960 - w * 0.6, b], [960 + w * 0.6, b], [960 + w, a], [960 - w, a]], '#fff0cc'); }
-  // poles go by on the left, trees on the right
-  for (let i = 0; i < 6; i++) { const z = 2.4 + (((i * 9 - run) % 54) + 54) % 54; const k = 900 / z; const x = 960 - 1.6 * k; form(c, limb([[x, hy + k], [x, hy - 2.1 * k]], [0.045 * k, 0.035 * k], 4), '#3c2140', sh(x + 0.05 * k, 0, x - 0.01 * k, 0, '#ffc080', 0.8)); form(c, box(x - 0.36 * k, hy - 1.95 * k, 0.72 * k, 0.05 * k), '#3c2140'); }
-  for (let i = 0; i < 5; i++) { const z = 3 + (((i * 11 + 4 - run) % 55) + 55) % 55; const k = 900 / z; const x = 960 + 2.3 * k; form(c, limb([[x, hy + k], [x, hy - 0.4 * k]], [0.08 * k, 0.05 * k], 4), '#4a2844'); form(c, circlePts(x, hy - 0.9 * k, 0.72 * k, 36), '#7a4058', sh(x - 0.8 * k, hy - k, x + 0.1 * k, hy - 0.8 * k, '#ffb46c', 0.85)); }
+  // poles go by on the left, trees on the right. They run on until they have left the windscreen
+  for (let i = 0; i < 6; i++) { const z = 0.95 + (((i * 9 - run) % 54) + 54) % 54; const k = 900 / z; const x = 960 - 1.6 * k; form(c, limb([[x, hy + k], [x, hy - 2.1 * k]], [0.045 * k, 0.035 * k], 4), '#3c2140', sh(x + 0.05 * k, 0, x - 0.01 * k, 0, '#ffc080', 0.8)); form(c, box(x - 0.36 * k, hy - 1.95 * k, 0.72 * k, 0.05 * k), '#3c2140'); }
+  for (let i = 0; i < 5; i++) { const z = 1.05 + (((i * 11 + 4 - run) % 55) + 55) % 55; const k = 900 / z; const x = 960 + 2.3 * k; form(c, limb([[x, hy + k], [x, hy - 0.4 * k]], [0.08 * k, 0.05 * k], 4), '#4a2844'); form(c, circlePts(x, hy - 0.9 * k, 0.72 * k, 36), '#7a4058', sh(x - 0.8 * k, hy - k, x + 0.1 * k, hy - 0.8 * k, '#ffb46c', 0.85)); }
   // the edge of the field comes up on the right as she turns in
-  if (off > 0) form(c, (q) => blob(q, [[900, 760, 1], [1120, 560], [1500, 470], [2700, 440, 1], [2700, 760, 1]]), '#b77a4c', sh(sx, 420, 1500, 640, '#ffd08a', 0.8));
+  const field = 1150 * (1 - s2(lin(0, 0.8, off)));
+  if (off > 0) form(c, (q) => blob(q, [[900 + field, 760, 1], [1120 + field, 560], [1500 + field, 470], [2700 + field, 440, 1], [2700 + field, 760, 1]]), '#b77a4c', sh(sx + field, 420, 1500 + field, 640, '#ffd08a', 0.8));
   c.restore();
   void t;
 }

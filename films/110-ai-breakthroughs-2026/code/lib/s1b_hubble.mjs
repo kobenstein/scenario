@@ -48,8 +48,8 @@ export function slide(ctx, x, y, size, kind, { turn = 0, flip = 1, number = null
     c.drawImage(skyPiece(kind, big), -62, -62, 124, 124);
     c.restore();
     form(c, limb([[-66, -65], [66, -65]], [1.6, 1.6], 4), CARD.deep);
-    if (number) type(c, number, 0, 93, { size: 34, align: 'center', color: '#2a2148' });
-    else { form(c, limb([[-58, 84], [-8, 84]], [1.6, 1.6], 4), CARD.deep); form(c, limb([[14, 84], [40, 84]], [1.6, 1.6], 4), CARD.deep); }
+    if (number) type(c, number, 0, 48, { size: 140, align: 'center', color: '#fff6dc' });
+    { form(c, limb([[-58, 84], [-8, 84]], [1.6, 1.6], 4), CARD.deep); form(c, limb([[14, 84], [40, 84]], [1.6, 1.6], 4), CARD.deep); }
   });
   ctx.restore();
 }
@@ -210,11 +210,11 @@ export function hubble(ctx, t, when, { window: pane = null, last = true } = {}) 
     pile(c, have, settle);
     const top = PILE.foot - have * PILE.step;
     for (let i = 0; i < CLICKS; i++) if (last || i < CLICKS - 1) falling(c, t, when, i, top - 6);
-    // the slide in front, leaning on the pile, with the number on its frame
+    // the slide in front, leaning on the pile, the number shines in it
     const come = xo(lin(when.number - 0.35, when.number + 0.25, t));
     const lean = -0.09 + 0.5 * (1 - come);
     form(c, [[1240, 1046], [1560, 1052], [1420, 1080], [1180, 1066]], 'rgba(5,7,30,0.6)');
-    slide(c, 1420 + 240 * (1 - come), 860 + 20 * (1 - come), 380, 2, { turn: lean, number: '23' });
+    slide(c, 1420 + 240 * (1 - come), 764 + 20 * (1 - come), 460, 7, { turn: lean, number: '23' });
   });
   // slides fall past the lens, large and dark
   for (const [i, at] of [[0, when.clicks[1]], [1, when.clicks[4] + 0.3], [2, when.clicks[7]]]) {

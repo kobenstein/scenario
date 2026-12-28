@@ -203,7 +203,7 @@ export function fromTheCot(ctx, t, when) {
   trying(ctx, t, when, m);
   cot(ctx, [-1.6 * sway[0], -1.6 * sway[1]]);
   motes(ctx, t, { seed: 62, count: 40, from: [200, 60, 1400, 800], fly: [60, -26], life: 7, colour: '#fffbe8', a: 0.85 });
-  lamp(ctx, 860, 430, { a: mix(0.2, 0.62, s2(lin(when.line - 0.3, when.line + 0.7, t))), tone: '#5d4a86', near: 330, far: 1300 });
+  lamp(ctx, 860, 430, { a: mix(0.2, 0.62, s2(lin(when.line - 0.3, when.line + 0.7, t))), tone: '#7a5a8a', near: 330, far: 1300 });
 }
 /** 1.61 ⇒ 1.62: the oval of the scan is the ring. Around it, from the rim outwards, the morning comes into the dark room */
 export const ovalToRing = way(0.45, 1.3, (ctx, u, { t, s, next }) => {

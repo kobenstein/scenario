@@ -118,6 +118,9 @@ export function nightCity(ctx, t, when) {
     const come = s2(lin(when.start + 0.15, when.start + 0.6, t));
     line(ctx, [a.slice(0, 2), b.slice(0, 2)], { t, w: 6, a: come * (1 - gone) });
   }
+  ctx.restore();
+  lamp(ctx, 960, 470, { a: mix(0.3, 0.6, one.u), tone: '#123a52', near: 420, far: 1250 }); // before the gold: that shines by itself
+  ctx.save(); ctx.translate(960, 470); ctx.scale(z, z); ctx.rotate(mix(-0.012, 0.016, u)); ctx.translate(-960 - 16 * u, -470);
   // eight, one per block, in time
   EIGHT.forEach(([i, Z], n) => {
     const since = t - when.lights[n];
@@ -140,7 +143,6 @@ export function nightCity(ctx, t, when) {
     halo(ctx, 250, 260, 380, '#03202b', 0.85 * out, { op: 'source-over' });
     ctx.save(); ctx.globalAlpha *= out * Math.min(1, (t - when.lights[0]) * 12); ctx.translate(250, 260); ctx.scale(s, s); type(ctx, String(n), 0, 130, { size: 400, align: 'center', color: GOLD.light }); ctx.restore();
   }
-  lamp(ctx, 960, 470, { a: mix(0.3, 0.6, one.u), tone: '#123a52', near: 420, far: 1250 });
   if (one.u > 0) { ctx.save(); ctx.translate(960, 470); ctx.scale(mix(z, 1, one.u), mix(z, 1, one.u)); ctx.translate(-960, -470); goldCell(ctx, one.x, one.y, one.r * (1 + 0.012 * Math.sin(t * 2.4)), t); ctx.restore(); }
 }
 /** 1.53 ⇒ 1.54: the tracks of the rain on the glass get wider and are the channels of the chip */
