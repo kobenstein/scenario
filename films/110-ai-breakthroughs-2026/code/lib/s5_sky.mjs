@@ -7,7 +7,7 @@ import { hand, handAt, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { balloon, crew } from './balloon.mjs';
 import { field, folderAt, placeOf, TOP } from './files.mjs';
 import { AMBER, GOLD, WHO } from './look.mjs';
-import { dawnSky, HORIZON } from './s5_balloon.mjs';
+import { dawnSky, DEEP, HORIZON } from './s5_balloon.mjs';
 import { gloom, heard, inside, still, way } from './s5_parts.mjs';
 
 const times = (s) => {
@@ -19,7 +19,7 @@ const times = (s) => {
 const SHEET = { x0: -60, x1: 1980, y0: -600, y1: 1140 };
 
 // ── what is painted on the sheet: the end picture and the sky above it ──
-const K = 42;
+const K = 38;
 const S = stage({ x: 0.3, h: 3.4, d: 4.6, yh: HORIZON, f: 1150 });
 /** The thirty folders with a light in them: [column, row], picked so that they are spread over the whole field */
 const LAMPS = () => memo('5 thirty lamps', () => {
@@ -67,12 +67,12 @@ const riders = [[-1.55, WHO.withStick, { tall: 1.6 }], [-0.86, WHO.you], [-0.1, 
 export function flight(t, go) {
   const free = Math.max(0, t - go);
   const up = 26 * s2(lin(0, 1.4, free)) + 9.4 * Math.max(0, free - 0.5) - 0.12 * Math.max(0, free - 4) ** 1.6;
-  return [960 + 9 * osc(t, 9) * s2(lin(0, 3, free)), 806 - up + 1.5 * osc(t, 3.4)];
+  return [960 + osc(t, 6, 0, 1.4) * s2(lin(0, 3, free)), 806 - up + osc(t, 3, 1, 3)];
 }
 /** The finished painting without what moves in it, as large as the sheet */
 const painting = () => art('5 painting', SHEET.x1 - SHEET.x0, SHEET.y1 - SHEET.y0, (c) => {
   c.translate(-SHEET.x0, -SHEET.y0);
-  c.fillStyle = '#35559e';
+  c.fillStyle = DEEP;
   c.fillRect(SHEET.x0, SHEET.y0, SHEET.x1 - SHEET.x0, 540);
   c.drawImage(dawnSky(), -100, -100);
   c.drawImage(clouds(), -100, SHEET.y0 - 20);
@@ -81,7 +81,7 @@ const painting = () => art('5 painting', SHEET.x1 - SHEET.x0, SHEET.y1 - SHEET.y
 }, 1);
 /** What lives on it: thirty lights, the rope, the balloon */
 function alive(ctx, t, m) {
-  for (const { px, py, k } of LAMPS()) halo(ctx, px, py, Math.max(30, k * 1.4), AMBER.base, 0.2 + 0.14 * osc(t, 2.7, px, 1.5), { grain: 0.1 }); // they only breathe
+  for (const { px, py, k } of LAMPS()) halo(ctx, px, py, Math.max(30, k * 1.4), AMBER.base, 0.22 + osc(t, 0.12, px, 3), { grain: 0.1 }); // they only breathe
   const [x, y] = flight(t, m.go);
   const free = t - m.go;
   // the rope: tight, then its end jumps off the ground and hangs down
@@ -97,8 +97,8 @@ function alive(ctx, t, m) {
     form(ctx, limb(line, line.map(() => 2.2)), '#7a5560', sh(0, from[1], 0, end[1], '#e8b984', 0.7));
   }
   form(ctx, limb([[foot[0], foot[1] - 14], [foot[0] + 3, foot[1] + 22]], [6, 7]), '#3a2650', sh(foot[0] - 8, 0, foot[0] + 4, 0, '#ffcf94', 0.7));
-  const flame = 0.5 + 0.35 * s2(lin(-0.4, 0.4, free)) * (1 - s2(lin(1.8, 3.4, free))) + 0.06 * osc(t, 0.8);
-  balloon(ctx, x, y, K, { t, sway: 0.01 * osc(t, 7), l: 0.75, r: 0.5, sun: '#ffe3a0', deep: '#8a4a58', flame, glow: 0.35, full: 1, people: (c) => crew(c, t, riders, { l: 0.8, r: 0.5 }) });
+  const flame = 0.5 + 0.35 * s2(lin(-0.4, 0.4, free)) * (1 - s2(lin(1.8, 3.4, free))) + osc(t, 0.05, 0, 14);
+  balloon(ctx, x, y, K, { t, sway: osc(t, 0.018, 2, 1.8), l: 0.75, r: 0.5, sun: '#ffe3a0', deep: '#8a4a58', flame, glow: 0.35, full: 1, people: (c) => crew(c, t, riders, { l: 0.8, r: 0.5 }) });
 }
 
 // ── the sheet, and how much of it is painted ──
@@ -321,7 +321,7 @@ function pinning(ctx, t, m) {
 }
 
 // ── the camera ──
-const VIEWS = { inside: [960, 456, 5.2, 0], table: [990, 226, 0.53, -0.03], edge: [1500, -120, 0.86, 0.02], note: [960, -232, 1.12, -0.012], end: [960, 540, 1, 0] };
+const VIEWS = { inside: [960, 489, 5.75, 0], table: [990, 226, 0.53, -0.03], edge: [1500, -120, 0.86, 0.02], note: [960, -232, 1.12, -0.012], end: [960, 540, 1, 0] };
 const between = (a, b, u) => [mix(a[0], b[0], u), mix(a[1], b[1], u), Math.exp(mix(Math.log(a[2]), Math.log(b[2]), u)), mix(a[3], b[3], u)];
 function view(t, m) {
   if (t < m.a + 1.3) return VIEWS.table;
@@ -392,7 +392,7 @@ export const outOfIt = way(0.12, 1.3, (ctx, u, { before, t, next }) => {
   if (left <= 0) return;
   const [x, y, zoom] = VIEWS.inside;
   const close = s2(lin(0, 0.3, u));
-  const r = mix(250, 128, close); // px on the sheet, at last only the gold itself is left of it
+  const r = mix(226, 115, close); // px on the sheet, at last only the gold itself is left of it
   const gold = still(1, (page) => under(page, cam, (c) => inside(c, (q) => q.ellipse(x, y - (218 / zoom) * close, r, r * 0.93, 0, 0, 7), (q) => { // drawn, not a page: the gold goes on above its upper edge
     q.translate(x, y);
     q.scale(1 / zoom, 1 / zoom);

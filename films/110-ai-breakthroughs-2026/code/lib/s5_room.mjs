@@ -71,9 +71,9 @@ export function roomScene(ctx, t, s) {
   const swing = s2(lin(m.turns, m.you, t));
   const near = s2(lin(m.close, m.settled - 0.35, t)); // the camera goes up to her page
   const { x, y, h, w, page: at } = herPlace();
-  const k = Math.exp(Math.log(5.6) * near) * (1 + 0.02 * s2(lin(m.a - 0.5, m.close, t)));
+  const k = Math.exp(Math.log(5.6) * near) * (1 + 0.07 * lin(m.a - 0.5, m.close, t) ** 1.2);
   const to = [mix(at[0], 960, near), mix(at[1], 452, near)];
-  const rustle = s2(lin(m.crinkle - 0.1, m.crinkle + 0.06, t)) * (1 - s2(lin(m.crinkle + 0.75, m.crinkle + 1.15, t)));
+  const rustle = 0.45 * s2(lin(m.crinkle - 0.1, m.crinkle + 0.06, t)) * (1 - s2(lin(m.crinkle + 0.75, m.crinkle + 1.15, t)));
   const zoomed = (draw) => {
     ctx.save();
     ctx.translate(...to);
@@ -118,6 +118,8 @@ export function roomScene(ctx, t, s) {
 }
 
 // ── S.10 ⇒ S.11: your breath spreads and is the crumpled paper under your hands ──
+/** The outline of the little cloud: [x, y, radius] of each puff */
+const PUFFS = [[0, 0, 1], [-0.85, -0.3, 0.62], [0.8, 0.28, 0.6], [-0.42, 0.62, 0.6], [0.5, -0.62, 0.56], [-1.28, 0.2, 0.42], [1.3, -0.05, 0.38], [0.3, 0.8, 0.42], [-0.35, -0.8, 0.44]];
 export const breathToPaper = way(0.45, 1.2, (ctx, u, { after, t, s }) => {
   const grow = s2(lin(0.06, 0.8, u));
   yoursScene(ctx, t, s, { breath: 1 - s2(lin(0.42, 0.7, u)) });
@@ -125,21 +127,29 @@ export const breathToPaper = way(0.45, 1.2, (ctx, u, { after, t, s }) => {
   const zoom = mix(2.7, 1, s2(lin(0.3, 1, u)));
   const page = still(1, (c) => {
     c.save();
-    c.translate(mix(MOUTH[0] - 330, 960, s2(lin(0.3, 1, u))), mix(300, 890, s2(lin(0.3, 1, u))));
+    c.translate(mix(MOUTH[0] - 210, 960, s2(lin(0.3, 1, u))), mix(300, 890, s2(lin(0.3, 1, u))));
     c.scale(zoom, zoom);
     c.translate(-960, -890);
     after(c);
     c.restore();
-    const mask = c.createRadialGradient(0, 0, 0, 0, 0, 1);
-    for (let i = 0; i <= 8; i++) mask.addColorStop(i / 8, `rgba(0,0,0,${(1 - s2(lin(0.45, 1, i / 8))).toFixed(3)})`);
     c.globalCompositeOperation = 'destination-in';
-    c.translate(mix(MOUTH[0] - 330, 960, grow), mix(300, 560, grow));
-    c.scale(mix(150, 2600, grow ** 1.3), mix(110, 2100, grow ** 1.3));
-    c.fillStyle = mask;
-    c.fillRect(-60, -60, 120, 120);
+    c.drawImage(still(2, (q) => {
+      const puff = q.createRadialGradient(0, 0, 0, 0, 0, 1);
+      for (let i = 0; i <= 8; i++) puff.addColorStop(i / 8, `rgba(0,0,0,${(1 - s2(lin(0.72, 1, i / 8))).toFixed(3)})`);
+      q.fillStyle = puff;
+      q.translate(mix(MOUTH[0] - 210, 960, grow), mix(300, 560, grow));
+      q.scale(mix(105, 1650, grow ** 1.3), mix(95, 1500, grow ** 1.3));
+      for (const [x, y, r] of PUFFS) {
+        q.save();
+        q.translate(x, y);
+        q.scale(r, r);
+        q.fillRect(-1, -1, 2, 2);
+        q.restore();
+      }
+    }), 0, 0);
   });
   ctx.save();
-  ctx.globalAlpha *= clamp(s2(lin(0.16, 0.4, u)));
+  ctx.globalAlpha *= clamp(s2(lin(0.16, 0.32, u)));
   ctx.drawImage(page, 0, 0);
   ctx.restore();
 });

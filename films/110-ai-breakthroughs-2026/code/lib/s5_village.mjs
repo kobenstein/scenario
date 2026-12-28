@@ -141,7 +141,7 @@ function dog(ctx, x, y, h, t, up, glow) {
     form(c, [[-260, 10], [360, -20], [80, 120], [-1050, 320], [-1180, 270]], rgba('#0c0d2e', 0.6)); // shadow
     const [fur, lit, dark] = ['#5b4a63', '#d6d3f0', '#1b1638'];
     const breath = 8 * osc(t, 3.4);
-    form(c, limb([[300, -70], [470, -40], [620, -60], [700, -120 - 40 * up * osc(t, 0.7)]], [44, 40, 32, 12], 30), fur, sh(500, -160, 480, 0, lit, 0.7));
+    form(c, limb([[300, -70], [470, -40], [620, -60], [700, -120 - up * osc(t, 34, 0, 9)]], [44, 40, 32, 12], 30), fur, sh(500, -160, 480, 0, lit, 0.7));
     form(c, (q) => blob(q, [[-140, -640], [40, -700], [190 + breath, -520], [330, -260], [360, -60], [250, 0], [40, -10], [-90, -120], [-190 - breath, -380]]), fur, sh(420, -560, 60, -300, lit, 0.85), sh(-260, -200, 40, -260, dark, 0.7));
     form(c, (q) => blob(q, [[120, -290], [280, -300], [370, -160], [340, -10], [110, 6], [60, -120]]), mixHex(fur, dark, 0.15), sh(420, -330, 160, -100, lit, 0.7));
     for (const [dx, tone] of [[56, mixHex(fur, dark, 0.45)], [-60, fur]]) form(c, limb([[-70 + dx, -420], [-90 + dx, -200], [-86 + dx, -40], [-150 + dx, -14]], [66, 40, 34, 30], 30), tone, sh(40 + dx, 0, -110 + dx, 0, lit, 0.5), sh(-190 + dx, 0, -70 + dx, 0, dark, 0.5));
@@ -168,8 +168,8 @@ function water(ctx, t, m, power) {
   inside(ctx, (c) => c.ellipse(WELL.x, WELL.y, WELL.rx, WELL.ry, 0, 0, 7), (c) => inside(c, (q) => q.ellipse(x, y, rx, ry, 0, 0, 7), (q) => {
     form(q, oval(x, y, rx, ry), '#0d1246', sh(x + 200, y - ry, x - 100, y + 40, '#5b62b4', 0.7), sh(0, y - ry, 0, y - ry * 0.55, '#05071f', 0.8));
     halo(q, x + 20, y + 40, 560, GOLD.deep, 0.9 * power, { flat: 0.45, grain: 0.35, op: 'source-over' });
-    halo(q, x + 10 + 5 * osc(t, 0.19), y + 46, 380 * (1 + 0.05 * osc(t, 0.16)), GOLD.base, power, { flat: 0.4, grain: 0.3, op: 'source-over' });
-    halo(q, x + 10, y + 46, 150 * (1 + 0.08 * osc(t, 0.21, 1)), GOLD.core, power, { flat: 0.36, grain: 0.15 });
+    halo(q, x + 10 + osc(t, 5, 0, 26), y + 46, 380 * (1 + osc(t, 0.05, 2, 26)), GOLD.base, power, { flat: 0.4, grain: 0.3, op: 'source-over' });
+    halo(q, x + 10, y + 46, 150 * (1 + osc(t, 0.08, 1, 22)), GOLD.core, power, { flat: 0.36, grain: 0.15 });
     // fine rings run outwards, close together and trembling
     const since = t - m.drop;
     for (let i = 0; i < 15; i++) {
@@ -195,10 +195,10 @@ function water(ctx, t, m, power) {
 export function villageScene(ctx, t, s, { lit = null } = {}) {
   const m = times(s);
   const u = s2(lin(m.a - 0.3, m.e + 0.5, t));
-  const power = lit ?? xo(lin(0, 0.7, t - m.drop)) * (0.86 + 0.14 * osc(t, 0.23));
+  const power = lit ?? xo(lin(0, 0.7, t - m.drop)) * (0.92 + osc(t, 0.08, 0, 20));
   const shake = lin(m.shook - 0.04, m.shook + 0.05, t) * (1 - s2(lin(m.shook + 0.2, m.shook + 0.75, t)));
   ctx.save();
-  ctx.translate(WELL.x + 4 * shake * osc(t, 0.075), 760 + 6 * shake * osc(t, 0.09, 1));
+  ctx.translate(WELL.x + shake * osc(t, 5, 0, 60), 760 + shake * osc(t, 8, 1, 52));
   ctx.scale(1 + 0.05 * u, 1 + 0.05 * u); // slowly over the rim
   ctx.translate(-WELL.x, -760);
   ctx.drawImage(sky(), -80, 0);
@@ -207,7 +207,7 @@ export function villageScene(ctx, t, s, { lit = null } = {}) {
   form(ctx, circlePts(...MOON, 36, 60), '#f6f4ff', orb(MOON[0] - 14, MOON[1] + 14, 30, '#a5a8dc', 0.55));
   ctx.drawImage(village(), -80, 0);
   form(ctx, [[-80, HORIZON + 6], [W + 80, HORIZON - 4], [W + 80, H + 80], [-80, H + 80]], '#191a4a');
-  for (const [reach, a] of [[1500, 0.9], [1150, 1]]) halo(ctx, WELL.x, WELL.y, reach, GOLD.base, a * power * (0.85 + 0.15 * osc(t, 0.17)), { flat: 0.44, grain: 0.2 }); // gold in the joints
+  for (const [reach, a] of [[1500, 0.9], [1150, 1]]) halo(ctx, WELL.x, WELL.y, reach, GOLD.base, a * power * (0.92 + osc(t, 0.08, 3, 24)), { flat: 0.44, grain: 0.2 }); // gold in the joints
   ctx.drawImage(cobbles(), -80, HORIZON);
   gloom(ctx, 1240, 520, { a: 0.5, near: 380, far: 1400, tone: '#2a2c70' });
   ctx.drawImage(shaft(), -80, 0);

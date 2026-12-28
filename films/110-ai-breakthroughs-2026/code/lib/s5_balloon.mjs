@@ -22,11 +22,13 @@ const times = (s) => {
 
 // ── the morning sky ──
 const WISPS = [[300, 420, 330, 13], [1500, 330, 420, 15], [860, 560, 520, 11], [1700, 610, 380, 9], [120, 640, 300, 8], [1130, 180, 260, 10]];
+/** The blue in which the sky ends at the top */
+export const DEEP = '#27437f';
 /** The sky over the horizon at y = HORIZON + 100 of this picture. It begins 100 px above and left of the screen */
 export const dawnSky = () => art('5 dawn sky', W + 200, HORIZON + 100, (c) => {
   const low = HORIZON + 100;
-  form(c, [[0, 0], [W + 200, 0], [W + 200, low], [0, low]], '#a77fae', sh(0, 90, 0, 620, '#35559e', 1), sh(0, low - 90, 0, 330, '#f0a59a', 1), sh(0, low - 8, 0, low - 230, '#ffcf86', 1));
-  halo(c, 900, low, 900, '#ffe6a8', 0.75, { flat: 0.42, grain: 0.3 });
+  form(c, [[0, 0], [W + 200, 0], [W + 200, low], [0, low]], '#8c6a9e', sh(0, 90, 0, 640, DEEP, 1), sh(0, low - 60, 0, 380, '#df9294', 1), sh(0, low - 8, 0, low - 200, '#f9bf7c', 1));
+  halo(c, 900, low, 820, '#ffe0a0', 0.7, { flat: 0.42, grain: 0.3 });
   for (const [x, y, wide, thick] of WISPS) {
     const line = Array.from({ length: 12 }, (_, i) => [x + 100 + (i / 11 - 0.5) * 2 * wide, y + 100 + 9 * Math.sin(i * 0.9 + x)]);
     form(c, limb(line, line.map((_, i) => 0.6 + thick * Math.sin((Math.PI * i) / 11) ** 1.4)), mixHex('#8d83bb', '#f7b795', lin(150, 600, y)), sh(0, y + 100 + thick, 0, y + 100 - thick, '#7d68a4', 0.5), sh(0, y + 92, 0, y + 104 + thick, '#ffe2b0', 0.6));
@@ -56,7 +58,7 @@ const NEAR_AT = [1190, 926];
 const FIX = [0, 1].map((i) => (FAR_AT[i] * K1 - NEAR_AT[i] * K0) / (K1 - K0));
 function lens(t, m) {
   const fly = s2(lin(m.fly, m.fly + 1.15, t));
-  const push = 0.05 * s2(lin(m.a - 0.4, m.fly + 0.4, t)) + 0.04 * s2(lin(m.b + 0.4, m.c + 0.6, t));
+  const push = mix(0.12, 0.05, fly) * s2(lin(m.a - 0.4, m.fly + 0.4, t)) + 0.04 * s2(lin(m.b + 0.4, m.c + 0.6, t));
   const k = Math.exp(mix(Math.log(K0), Math.log(K1), fly)) * (1 + push);
   const share = (k - K0) / (K1 - K0);
   return { k, z: k / K0, on: ([x, y]) => [FIX[0] + (x - FIX[0]) * (k / K0), FIX[1] + (y - FIX[1]) * (k / K0)], at: [mix(FAR_AT[0], NEAR_AT[0], share), mix(FAR_AT[1], NEAR_AT[1], share)], fly, back: 1 + 0.42 * fly + 0.3 * push };
@@ -183,7 +185,7 @@ export function balloonScene(ctx, t, s) {
     ctx.restore();
   };
   layer(0.8, () => {
-    ctx.fillStyle = '#35559e';
+    ctx.fillStyle = DEEP;
     ctx.fillRect(-400, -500, W + 800, 402);
     ctx.drawImage(dawnSky(), -100, -100);
     const on = (i) => 1 - s2(lin(m.a + 0.35 + 0.085 * ((i * 11) % 29), m.a + 1.15 + 0.085 * ((i * 11) % 29), t)); // one after the other goes out in the light
@@ -366,36 +368,41 @@ const GRIPS = [
   { who: WHO.you, x: -486, side: 'left', from: [250, 1560], size: 318, turn: -4 },
   { who: WHO.you, x: 486, side: 'right', from: [1670, 1560], size: 318, turn: 4 },
 ];
-export function pullScene(ctx, t, s) {
+/** The sky round the ring. tug 0..1 = how far the balloon pulls away */
+function morning(ctx, tug) {
+  ctx.fillStyle = DEEP;
+  ctx.fillRect(-100, -900, W + 200, 1192); // it goes on above the picture, for the way out
+  ctx.drawImage(dawnSky(), -100, 290 - 40 * tug);
+  form(ctx, [[-90, -900], [W + 90, -900], [W + 90, H + 90], [-90, H + 90]], null, sh(960, -100, 960, 420, '#2f4186', 0.6));
+}
+/** lines 0..1 = how far its own sky and lines are there: below 1 the sky is painted by the way into it. grip 0..1 = how far your hands have come to the handle */
+export function pullScene(ctx, t, s, { lines = 1, grip = 1 } = {}) {
   const m = times(s);
   const power = s2(lin(m.pull, m.pull + 0.4, t)) * (0.86 + 0.14 * s2(lin(m.until - 0.1, m.until + 0.5, t)));
   const tight = s2(lin(m.pull + 0.1, m.pull + 1.5, t));
-  const pull = 92 * bk(lin(m.pull - 0.05, m.pull + 0.45, t), 1.1) + 8 * osc(t, 1.7) * tight;
+  const pull = 92 * bk(lin(m.pull - 0.05, m.pull + 0.45, t), 1.1) + osc(t, 9, 0, 5) * tight;
   const tug = s2(lin(m.until, m.until + 0.7, t)); // it wants to go
   ctx.save();
   ctx.translate(960, 420);
   ctx.scale(1 + 0.05 * tug, 1 + 0.05 * tug);
-  ctx.translate(-960 + 3 * osc(t, 0.31) * tug, -420 + 12 * tug + 3 * osc(t, 0.23, 1) * tug);
-  ctx.save(); // the morning between the lines
-  ctx.translate(0, 390);
-  ctx.fillStyle = '#35559e';
-  ctx.fillRect(-100, -500, W + 200, 402);
-  ctx.drawImage(dawnSky(), -100, -100 - 40 * tug);
-  ctx.restore();
-  form(ctx, [[-90, -90], [W + 90, -90], [W + 90, H + 90], [-90, H + 90]], null, sh(960, -100, 960, 420, '#2f4186', 0.6));
+  ctx.translate(-960 + osc(t, 3, 0, 30) * tug, -420 + 12 * tug + osc(t, 3, 1, 36) * tug);
+  if (lines >= 1) morning(ctx, tug);
+  ctx.save();
+  ctx.globalAlpha *= lines;
   for (const side of [-1, 1]) for (const [a, x, y] of [[0.36, 1120, 1240], [-0.3, 1120, -260]]) { // the lines run from the ring down to us
     const from = [EYE.x + side * EYE.r * Math.cos(a), EYE.y + EYE.r * EYE.flat * Math.sin(a)];
     form(ctx, limb([from, [EYE.x + side * x, y]], [7, 21]), '#7a4a34', sh(EYE.x + side * 1120, y, ...from, '#2a1a3c', 0.75), sh(...from, EYE.x + side * 1000, from[1], '#ffcf8a', 0.6));
   }
+  ctx.restore();
   gold(ctx, t, tight, power);
   burner(ctx, t, power);
   const y = BAR.y + pull;
   halo(ctx, 960, y + 60, 900, '#1f1230', 0.45, { flat: 0.22, op: 'source-over', grain: 0.2 });
   handle(ctx, y, power);
   GRIPS.forEach(({ who, x, side, from, when, size, turn }, i) => {
-    const come = when === undefined ? 1 : xo(lin(m.stay + when - 0.15, m.stay + when + 0.45, t));
+    const come = when === undefined ? grip : xo(lin(m.stay + when - 0.15, m.stay + when + 0.45, t));
     if (come <= 0) return;
-    const hold = when === undefined ? 1 : s2(lin(0.55, 1, come));
+    const hold = s2(lin(0.55, 1, come));
     const at = [EYE.x + x + (1 - come) * (from[0] - EYE.x - x) * 0.4, y + 34 + (1 - come) * 560];
     hand(ctx, ...at, size, { look: who.look, side, pose: mixPose(POSE.reach, POSE.fist, hold), yaw: 180, pitch: 12, roll: turn, elbow: [from[0], from[1] + pull * 0.5], t: t + i, l: side === 'left' ? 0.2 : 0.7, r: side === 'left' ? 0.7 : 0.2, top: mix(0.55, 1, power), shade: 0.85 });
   });
@@ -404,7 +411,7 @@ export function pullScene(ctx, t, s) {
 }
 
 // ── E.02 ⇒ E.03: up through the mouth of the balloon ──
-export const upIntoIt = way(0.6, 1.05, (ctx, u, { before, after, t, s }) => {
+export const upIntoIt = way(0.6, 1.05, (ctx, u, { before, t, s, next }) => {
   const cam = lens(t, times(s));
   const go = s2(u);
   const mouth = [cam.at[0], cam.at[1] + B.mouth * cam.k];
@@ -420,11 +427,17 @@ export const upIntoIt = way(0.6, 1.05, (ctx, u, { before, after, t, s }) => {
   ctx.translate(-mouth[0], -mouth[1]);
   before(ctx);
   ctx.restore();
-  const wide = 1 + 1.6 * s2(lin(0.62, 1, u)); // at last we see past the ring
-  inside(ctx, (q) => q.ellipse(x, y, (rx + 20) * wide, (ry + 20) * wide, 0, 0, 7), (c) => {
-    c.translate(x, y);
-    c.scale(rx / EYE.r, ry / (EYE.r * EYE.flat));
-    c.translate(-EYE.x, -EYE.y);
-    c.drawImage(still(1, after), 0, 0);
-  });
+  const lines = 0.999 * s2(lin(0.56, 0.84, u));
+  if (lines > 0) {
+    ctx.save();
+    ctx.globalAlpha *= lines;
+    morning(ctx, 0);
+    ctx.restore();
+  }
+  ctx.save(); // the ring with the handle, and round it the sky we already had
+  ctx.translate(x, y);
+  ctx.scale(rx / EYE.r, ry / (EYE.r * EYE.flat));
+  ctx.translate(-EYE.x, -EYE.y);
+  pullScene(ctx, t, next, { lines, grip: xo(lin(0.62, 0.98, u)) });
+  ctx.restore();
 });

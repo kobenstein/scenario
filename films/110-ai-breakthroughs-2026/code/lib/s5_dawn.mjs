@@ -5,6 +5,7 @@ import {
 import { couchPaper, doctor, onPage, page, PAGE_RATIO, room } from './clinic.mjs';
 import { GOLD, WHO } from './look.mjs';
 import { onWallQuad } from './s4b_parts.mjs';
+import { paperScene } from './s5_paper.mjs';
 import { gloom, heard, inside, still, way } from './s5_parts.mjs';
 
 const EYE = { x: 0, h: 1.44, d: 1.35, yh: 408, f: 1060 };
@@ -84,7 +85,7 @@ function brightening(ctx, S, dawn) {
 
 const lens = (t, m) => {
   const u = s2(lin(m.a - 0.1, m.b + 0.4, t));
-  return stage({ ...EYE, d: EYE.d + 0.34 * (1 - s2(lin(m.a - 0.1, m.a + 1.6, t))) - 0.3 * u });
+  return stage({ ...EYE, d: EYE.d + 0.34 * (1 - s2(lin(m.a - 0.1, m.a + 1.6, t))) - 0.62 * u });
 };
 function base(ctx, S, dawn) { // the body of the couch, its side towards us, lit only from behind
   const { x0, x1, z0, y } = COUCH;
@@ -93,7 +94,8 @@ function base(ctx, S, dawn) { // the body of the couch, its side towards us, lit
   form(ctx, [at(x0 - 0.03, y + 0.01), at(x1 + 0.03, y + 0.01), at(x1 + 0.03, y - 0.17), at(x0 - 0.03, y - 0.17)], '#17474f', ...[['#2b7078', 0.8], ['#d9a07c', 0.8 * dawn]].map(([colour, a]) => sh(0, at(0, y - 0.17)[1], 0, at(0, y - 0.04)[1], colour, a)));
 }
 
-export function dawnScene(ctx, t, s) {
+/** flood 0..1 = the window is nothing but light, the two of you still in front of it */
+export function dawnScene(ctx, t, s, { flood = 0 } = {}) {
   const m = times(s);
   const S = lens(t, m);
   const dawn = 0.06 + 0.94 * s2(lin(m.a + 0.2, m.b + 0.2, t));
@@ -105,6 +107,11 @@ export function dawnScene(ctx, t, s) {
   ctx.translate(-960, -408);
   ctx.drawImage(room('5 dawn', wide, { left: -2.7, right: 2.7, back: 3.42, lamps: [{ at: [0, 1.6, 2.7], power: 0.42, reach: 1.1 }], dim: 0.15 }), 0, 0);
   brightening(ctx, wide, dawn);
+  if (flood > 0) {
+    const { left, right, top, bottom } = paneOf(wide);
+    halo(ctx, (left + right) / 2, (top + bottom) / 2, 900, '#fff0d0', 0.8 * flood, { grain: 0.2 });
+    form(ctx, [[left, top], [right, top], [right, bottom], [left, bottom]], rgba('#f6eedb', flood));
+  }
   ctx.restore();
   // the light of the window on the floor
   form(ctx, [S.pt(-1.2, 0, 3.0), S.pt(1.3, 0, 3.0), S.pt(2.0, 0, 0.2), S.pt(-1.9, 0, 0.2)], rgba('#ffd9a4', 0.32 * dawn), sh(960, S.Y(0, 0.3), 960, S.Y(0, 2.6), '#3a5a66', 0.6));
@@ -134,8 +141,15 @@ export function dawnScene(ctx, t, s) {
       c.scale(0.16, 1);
       page(c, 0, 0, 0.2 * h, { t, lines: 0 });
       c.restore();
-    } else if (turned < 1) personT(c, hx, herY, h, { ...herOptions, u: turned, back: 1, side: -1, sit: down, l: rim, r: rim, shade: 0.85 });
-    else personF(c, hx, herY, h, { ...herOptions, back: 1, sit: down, lean: -4 * s2(lin(m.sat, m.sat + 0.6, t)), arms: 'down', l: rim, r: rim, shade: 0.9 });
+      return;
+    }
+    const seated = s2(lin(m.sit + 0.3, m.sit + 0.52, t));
+    if (seated < 1) personT(c, hx, herY, h, { ...herOptions, u: turned, back: 1, side: -1, sit: down, l: rim, r: rim, shade: 0.85 });
+    if (seated <= 0) return;
+    c.save(); // from the turning figure softly into the sitting one
+    c.globalAlpha *= seated;
+    personF(c, hx, herY, h, { ...herOptions, back: 1, sit: down, lean: -4 * s2(lin(m.sat, m.sat + 0.6, t)), arms: 'down', l: rim, r: rim, shade: 0.9 });
+    c.restore();
   };
   const yours = 1.72;
   const drawYou = (c) => personF(c, S.X(you, z), S.Y(COUCH.y - 0.265 * yours + 0.03, z), yours * k, { ...WHO.you, t, back: 1, sit: 1, arms: 'down', lean: 3 * s2(lin(m.sat, m.sat + 0.8, t)), turn: 0.5 * s2(lin(m.a + 0.3, m.a + 0.9, t)) * (1 - s2(lin(m.sat, m.sat + 0.8, t))), l: rim, r: rim, shade: 0.9 });
@@ -214,7 +228,7 @@ export function earlyScene(ctx, t, s, { word = 1 } = {}) {
   const gold = s2(lin(m.early - 0.05, m.stands - 0.05, t));
   const pass = lin(m.stands - 0.1, m.stands + 1.15, t); // the light goes once through the room
   const u = s2(lin(m.b - 0.5, m.e, t));
-  ctx.drawImage(behind(), -20, -14 - 6 * u, W + 40, H + 28);
+  ctx.drawImage(behind(), -10 - 50 * u, -14 - 6 * u, W + 80, H + 45);
   const high = 2350;
   const place = [PAGE.x, PAGE.y, PAGE.w * (1 + 0.03 * u)];
   const feet = PAGE.y - (PAGE.w * PAGE_RATIO) / 2 + 0.955 * high;
@@ -242,7 +256,7 @@ export function earlyScene(ctx, t, s, { word = 1 } = {}) {
 }
 
 // ── S.13 ⇒ S.14: the smooth paper tips back and is the couch you sit on ──
-export const paperToCouch = way(0, 1.05, (ctx, u, { before, after, t, next }) => {
+export const paperToCouch = way(0, 1.05, (ctx, u, { after, t, s, next }) => {
   const S = lens(t, times(next));
   const go = s2(lin(0, 0.86, u));
   const { x0, x1, z0, z1, y } = COUCH;
@@ -259,13 +273,13 @@ export const paperToCouch = way(0, 1.05, (ctx, u, { before, after, t, next }) =>
   const sheet = [[-10, -10], [W + 10, -10], [W + 10, H + 10], [-10, H + 10]].map(([x, py], i) => { const [ex, ey] = zoom(lies[i]); return [mix(x, ex, go), mix(py, ey, tip[i < 2 ? 0 : 1])]; });
   ctx.save();
   ctx.globalAlpha *= 1 - s2(lin(0.66, 0.94, u));
-  onWallQuad(ctx, still(0, before), sheet);
+  onWallQuad(ctx, still(0, (c) => paperScene(c, t, s, { off: 640 * s2(lin(0, 0.4, u)) })), sheet); // you take your hands back first
   ctx.restore();
 });
 
 const glare = () => soft('5 glare', 700, 700, (c) => form(c, [[92, 92], [608, 92], [608, 608], [92, 608]], '#f6eedb'), 26, 2);
 // ── S.14 ⇒ S.15: the bright window is the blank page ──
-export const windowToPage = way(0.45, 1.15, (ctx, u, { before, after, t, s }) => {
+export const windowToPage = way(0.45, 1.15, (ctx, u, { after, t, s }) => {
   const S = lens(t, times(s));
   const { x0, x1, y0, y1, z } = WINDOW;
   const [left, top] = S.pt(x0, y1, z);
@@ -276,14 +290,14 @@ export const windowToPage = way(0.45, 1.15, (ctx, u, { before, after, t, s }) =>
   const box = [mix(left, PAGE.x - tw / 2, go), mix(top, PAGE.y - th / 2, go), mix(right, PAGE.x + tw / 2, go), mix(bottom, PAGE.y + th / 2, go)];
   const [kx, ky] = [(box[2] - box[0]) / (right - left), (box[3] - box[1]) / (bottom - top)];
   const melt = s2(lin(0.46, 0.7, u));
-  if (melt < 1) ctx.drawImage(still(0, before), box[0] - left * kx, box[1] - top * ky, W * kx, H * ky);
+  if (melt < 1) ctx.drawImage(still(0, (c) => dawnScene(c, t, s, { flood: s2(lin(0.04, 0.3, u)) })),box[0] - left * kx, box[1] - top * ky, W * kx, H * ky);
   if (melt > 0) {
     ctx.save();
     ctx.globalAlpha *= melt;
     ctx.drawImage(still(1, after), 0, 0);
     ctx.restore();
   }
-  const white = s2(lin(0.04, 0.42, u)) * (1 - s2(lin(0.7, 0.96, u))); // in between it is only light, it eats the edges
+  const white = s2(lin(0.28, 0.46, u)) *(1 - s2(lin(0.7, 0.96, u))); // in between it is only light, it eats the edges
   const [w, h] = [box[2] - box[0], box[3] - box[1]];
   halo(ctx, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, 0.95 * Math.max(w, h), '#fff0d0', 0.9 * white, { grain: 0.2 });
   ctx.save();

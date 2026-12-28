@@ -81,6 +81,7 @@ export const wayIn = {
       });
     }
     desk(ctx, u, left, right, mix(EYE.yh - 6, H + 200, s2(lin(0.1, 0.86, come)) ** 1.8));
+    halo(ctx, HAND.x + 190, 1010, 330, '#4a2430', 0.5 * (1 - s2(lin(0, 0.18, u))), { flat: 0.16, grain: 0.2, op: 'source-over' }); // its shadow on the desk
     if (up < 1) yourHand(ctx, t, 1000 * s2(lin(0, 0.5, u)));
     return null;
   },
@@ -200,11 +201,12 @@ const ground = () => art('5 numbers ground', W, H, (c) => {
   });
 }, 1);
 
+const CLOSER = 1.09; // how much the camera comes up to them
 /** left = 1 … 0 how much of its light the thirty still has, before it falls into the ground */
 export function numbersScene(ctx, t, s, { left = 1 } = {}) {
   const m = listed(s);
   const u = s2(lin(m.a - 0.4, m.e + 0.4, t));
-  const zoom = 1 + 0.045 * u;
+  const zoom = mix(1, CLOSER, u);
   ctx.save();
   ctx.translate(400, 620); // slowly towards you and the first of them
   ctx.scale(zoom, zoom);
@@ -228,7 +230,7 @@ export function numbersScene(ctx, t, s, { left = 1 } = {}) {
 export function thirtyLight() {
   const { n, x, y, h } = PLACES()[0];
   const { foot, heart, h: own } = numberSprite(n, 660);
-  return [400 + 1.045 * (x + ((heart[0] - foot[0]) * h) / own - 414), 620 + 1.045 * (y + ((heart[1] - foot[1]) * h) / own - 620)];
+  return [400 + CLOSER * (x + ((heart[0] - foot[0]) * h) / own - 414), 620 + CLOSER * (y + ((heart[1] - foot[1]) * h) / own - 620)];
 }
 /** You with your ear at the thirty: the whole body leans over to it, one hand lies flat on the stone */
 function listener(ctx, t, m) {

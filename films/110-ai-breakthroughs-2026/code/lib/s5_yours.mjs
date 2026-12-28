@@ -1,11 +1,12 @@
 // S.10: your own folder, YOU on its yellow tab. The line runs over it and nothing lights up. You breathe out, and your breath stands in the night air.
 import {
-  clamp, H, halo, lin, mix, osc, personS, s2, scaled, stage, W,
+  H, halo, lin, mix, osc, personS, s2, scaled, stage, W,
 } from '../../../../bausatz/index.mjs';
 import { field, folder, GRID, heaven, TOP } from './files.mjs';
 import { dressed } from './hook_archive.mjs';
 import { line, lit } from './line.mjs';
-import { arm, gloom, heard, still, way } from './s5_parts.mjs';
+import { cursorScene } from './s5_cursor.mjs';
+import { arm, gloom, heard, way } from './s5_parts.mjs';
 
 const EYE = { x: 0.3, h: 1.34, d: 2.3, yh: 372, f: 1350 };
 const FOLDER = { x: 700, y: 1290, w: 1010 };
@@ -29,14 +30,18 @@ export function cloud(ctx, u, a = 1) {
   }
 }
 
-export function yoursScene(ctx, t, s, { breath = 1 } = {}) {
+/** sky 0..1 = how far its own sky is there, and the dark away from the lamp with it */
+export function yoursScene(ctx, t, s, { breath = 1, sky = 1 } = {}) {
   const m = times(s);
   const push = s2(lin(m.a - 0.5, m.e + 0.5, t));
   const S = stage({ ...EYE, d: EYE.d - 0.12 * push });
   const run = s2(lin(m.scan - 0.35, m.nothing + 0.1, t)); // the line comes from the horizon to us
   const z = mix(16, -0.6, run ** 0.6);
+  ctx.save();
+  ctx.globalAlpha *= sky;
   heaven(ctx, S.yh, 'late', 360);
-  halo(ctx, 250, S.yh + 6, 900, '#8b93c9', 0.55, { flat: 0.3, grain: 0.35 }); // the first grey
+  ctx.restore();
+  halo(ctx, 250, S.yh + 6, 900, '#8b93c9', 0.55 * sky, { flat: 0.3, grain: 0.35 }); // the first grey
   const on = s2(lin(0, 0.08, run)) * (1 - lin(0.5, 0.62, run));
   field(ctx, S, t, { mood: 'late', lamp: 360, shade: 0.55, lines: on > 0 ? [{ z, on, w: 4, alive: 1 }] : [], each: (_, row) => (S.Y(TOP, row * GRID.away) > 830 ? { text: '' } : null) }); // no word down where the subtitles are
 
@@ -52,7 +57,7 @@ export function yoursScene(ctx, t, s, { breath = 1 } = {}) {
   }
   you(ctx, t, m);
   if (breath > 0) cloud(ctx, 0.55 * s2(lin(m.nothing + 0.12, m.e + 0.4, t)) + 0.25 * lin(m.nothing + 0.12, m.e + 0.8, t), breath);
-  gloom(ctx, 640, 420, { a: 0.42, near: 480, far: 1500, tone: '#2b2a5c' });
+  gloom(ctx, 640, 420, { a: 0.42 * sky,near: 480, far: 1500, tone: '#2b2a5c' });
 }
 /** You beside it, one hand on the edge of the folder. You hold your breath until the line has gone */
 function you(ctx, t, m) {
@@ -72,18 +77,14 @@ function you(ctx, t, m) {
 }
 
 // ── S.09 ⇒ S.10: the camera sinks out of the star into the field ──
-const DROP = 760; // px between the two horizons
-export const downToTheField = way(0.45, 1.15, (ctx, u, { before, after }) => {
-  const shift = DROP * s2(u);
-  ctx.drawImage(still(0, before), 0, -shift);
-  const page = still(1, (c) => {
-    after(c);
-    c.globalCompositeOperation = 'destination-in'; // its sky begins without an edge
-    const soft = c.createLinearGradient(0, 0, 0, 330);
-    const open = clamp(1 - u * 1.15);
-    for (let i = 0; i <= 6; i++) soft.addColorStop(i / 6, `rgba(0,0,0,${mix(1, s2(i / 6), open).toFixed(3)})`);
-    c.fillStyle = soft;
-    c.fillRect(0, 0, W, H);
-  });
-  ctx.drawImage(page, 0, DROP - shift);
+export const downToTheField = way(0.45, 1.15, (ctx, u, { t, s, next }) => {
+  const sunk = s2(u);
+  ctx.save();
+  ctx.translate(0, -760 * sunk);
+  cursorScene(ctx, t, s, { sink: 560 * sunk }); // the hill with the town is far away, it goes down behind the rows
+  ctx.restore();
+  ctx.save();
+  ctx.translate(0, 950 * (1 - sunk)); // so far down that not even your head is in the picture at first
+  yoursScene(ctx, t, next, { sky: s2(lin(0.58, 0.94, u)) });
+  ctx.restore();
 });

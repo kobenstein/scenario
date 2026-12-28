@@ -188,7 +188,7 @@ export function hornScene(ctx, t, s, { wave = 1 } = {}) {
   // the meadow comes up behind the stalks, and you in it with yours
   const horizon = 1190 - 330 * rise;
   form(ctx, [...Array.from({ length: 60 }, (_, i) => [i * 34 - 90, horizon + 14 * Math.sin(i * 0.31) - 10 * Math.sin(i * 0.13)]), [W + 90, H + 90], [-90, H + 90]], mixHex('#5c4a5e', '#2b2c62', night), sh(960, horizon - 20, 960, horizon + 150, '#8d83c0', 0.65 * night), sh(960, horizon - 20, 960, horizon + 150, '#f0b088', 0.65 * (1 - night)));
-  if (rise > 0) you(ctx, 1395, horizon + 26, 330, t, m, night, calm);
+  if (rise > 0) you(ctx, 1395, horizon + 26 + 240 * (1 - s2(lin(0, 0.7, rise))), 330, t, m, night, calm);
   const random = prng(63);
   heaps(ctx, Array.from({ length: 130 }, () => ({ x: random() * (W + 160) - 80, long: mix(30, 76, random()), p: random() * 6 })), mixHex('#4a3a52', '#1f2152', night), (q, { x, long, p }) => blade(q, x, horizon + 40, long, 10 * calm * osc(t, 3, p) + 14 * Math.sin(p), 4));
 
@@ -232,7 +232,7 @@ function you(ctx, x, y, h, t, m, night, calm) {
 // ── S.06 ⇒ S.07: we sink into the grass, and the megaphones shoot up past the lens ──
 const RUSH = [[-40, 0.1, 'violet'], [230, 0.02, 'rose'], [470, 0.14, 'petrol'], [700, 0, 'plum'], [960, 0.1, 'rust'], [1190, 0.03, 'violet'], [1430, 0.15, 'rose'], [1680, 0.01, 'petrol'], [1930, 0.09, 'plum']];
 export const outOfTheGrass = way(0.45, 1.15, (ctx, u, { before, after }) => {
-  const head = (late) => mix(H + 420, -900, lin(0.04 + late, 0.8 + late, u) ** 1.25);
+  const head = (late) => mix(H + 420, -1700, lin(0.04 + late, 0.77 + late, u) ** 1.6);
   const edge = (x) => { // the lower picture begins under the mouths
     const i = clamp((x + 40) / 246, 0, RUSH.length - 1.001);
     const k = Math.floor(i);

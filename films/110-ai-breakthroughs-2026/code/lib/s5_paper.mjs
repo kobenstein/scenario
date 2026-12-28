@@ -49,11 +49,11 @@ const options = (side, x, press) => ({
   look: WHO.you.look, pose: mixPose(POSE.flat, POSE.hover, press), side: side < 0 ? 'left' : 'right', yaw: 180, pitch: 4, roll: -side * 12, elbow: [x + side * 230, 1620], l: side < 0 ? 1 : 0.8, r: 0.12, shade: 0.7,
 });
 const shadowOf = (side) => art(`5 paper hand shadow ${side}`, 900, 1000, (c) => hand(c, 450, 420, 430, { ...options(side, 450, 0.12), elbow: [450 + side * 230, 1190], look: flatLook('#8983a6') }));
-/** Your hands feel the paper, then they lie still */
-function hands(ctx, t, m) {
+/** Your hands feel the paper, then they lie still. off = px they have been drawn back towards you */
+function hands(ctx, t, m, off) {
   const calm = 1 - s2(lin(m.room, m.quiet + 0.1, t));
   for (const side of [-1, 1]) {
-    const [x, y] = [960 + side * 474, 806];
+    const [x, y] = [960 + side * 474, 806 + off];
     const press = clamp(0.12 + 0.34 * calm * (0.5 + 0.5 * osc(t, 0.62, side * 1.1)));
     const dx = side * 5 * calm * osc(t, 1.24, side);
     ctx.save();
@@ -64,10 +64,10 @@ function hands(ctx, t, m) {
   }
 }
 
-export function paperScene(ctx, t, s) {
+export function paperScene(ctx, t, s, { off = 0 } = {}) {
   const m = times(s);
   const quiet = lin(m.room - 0.1, m.still, t);
-  const rustle = 0.9 * (1 - s2(lin(m.room - 0.2, m.quiet - 0.1, t)));
+  const rustle = 0.34 * (1 - s2(lin(m.room - 0.2, m.quiet - 0.1, t)));
   couchPaper(ctx, ABOVE, { key: '5 above', x0: -0.98, x1: 0.98, z0: -0.06, z1: 1.08, y: HIGH, press: HANDS, folds: 24, reach: 0.62, cell: 0.052, crinkle: 1.25, calm: quiet, rustle, t, lamp: LAMP, bright: 1, overhang: 0.001 });
   ctx.save();
   ctx.globalCompositeOperation = 'multiply'; // the light rakes over it from the upper left
@@ -75,8 +75,8 @@ export function paperScene(ctx, t, s) {
   ctx.restore();
   halo(ctx, 260, 60, 1100, '#fff6df', 0.4, { grain: 0.3 });
   letters(ctx, t, m);
-  hands(ctx, t, m);
-  gloom(ctx, 620, 380, { a: 0.3, near: 520, far: 1500, tone: '#5a5690' });
+  if (off < 640) hands(ctx, t, m, off);
+  gloom(ctx, 560, 340, { a: 0.62, near: 420, far: 1500, tone: '#4a4684' });
 }
 
 // ── S.12 ⇒ S.13: we look down after the letters ──

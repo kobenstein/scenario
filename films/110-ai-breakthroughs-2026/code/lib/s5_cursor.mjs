@@ -21,9 +21,10 @@ const times = (s) => {
   return { a: s.r('S.09'), stop: w('stopped', 'S.09'), talk: w('talking', 'S.09'), tip, sweep: tip + 0.36, end: tip + 1.32, middle: tip + 1.62, e: s.r('S.10') };
 };
 
-const night = () => memo('5 cursor night', () => plate(W + 160, H + 80, (x, y) => {
+/** Deeper than the picture, because the camera sinks out of it */
+const night = () => memo('5 cursor night', () => plate(W + 160, H + 480, (x, y) => {
   const band = Math.exp(-(((y - 620 + 0.34 * x) / 190) ** 2)); // the milky way
-  return clamp(0.1 + 0.3 * (y / H) ** 2 + 0.2 * band + 0.1 * band * Math.sin(x * 0.011) * Math.sin(y * 0.017));
+  return clamp(0.1 + 0.3 * Math.min(1, y / H) ** 2 +0.2 * band + 0.1 * band * Math.sin(x * 0.011) * Math.sin(y * 0.017));
 }, [[0, '#040720'], [0.35, '#0c1244'], [0.7, '#24307c'], [1, '#4552a6']], { grain: 0.34, seed: 93 }));
 const hillAt = (x) => 988 - 34 * Math.exp(-(((x - 800) / 420) ** 2)) + 10 * Math.sin(x * 0.007 + 1);
 const back = (x) => 936 + 26 * Math.sin(x * 0.0034 + 0.5) - 20 * Math.exp(-(((x - 1500) / 260) ** 2));
@@ -64,7 +65,7 @@ const wordsAt = (ctx, first, second, u1, u2, colour) => {
 };
 
 /** cursor = false while the way into this picture still draws it */
-export function cursorScene(ctx, t, s, { cursor = true } = {}) {
+export function cursorScene(ctx, t, s, { cursor = true, sink = 0 } = {}) {
   const m = times(s);
   const push = lin(m.a, m.e + 0.5, t);
   const sweepY = mix(CURSOR.top, FIELD.y + FIELD.h - 30, s2(lin(m.sweep, m.end, t)) * 0.7 + 0.3 * lin(m.sweep, m.end, t)); // how far down the line has come
@@ -91,6 +92,8 @@ export function cursorScene(ctx, t, s, { cursor = true } = {}) {
   // what it lights
   const on = cursor ? blink(t, m) : 1;
   const cool = (0.25 + 0.75 * on) * (1 - 0.85 * gold);
+  ctx.save();
+  ctx.translate(0, sink);
   ctx.drawImage(land('dark', '#1a2468', 960), -80, 870);
   for (const [picture, a] of [[land('cyan', LINE.base, CURSOR.x + 60), cool], [land('gold', GOLD.base, STAR.x), gold]]) {
     if (a <= 0) continue;
@@ -102,6 +105,7 @@ export function cursorScene(ctx, t, s, { cursor = true } = {}) {
   const { x, y, h } = YOU;
   form(ctx, [[x - 9, y], [x + 9, y], [x + mix(64, -44, gold), y + 74], [x + mix(30, -78, gold), y + 78]], rgba('#03051c', 0.8));
   personF(ctx, x, y + 2, h, { ...WHO.you, t, back: 1, away: 1, hair: WHO.you.hair, l: mix(1, 0.15, gold), r: mix(0.1, 1, gold), shade: 0.8 });
+  ctx.restore();
 
   // the words: the old ones stand until the line comes over them, the new ones stand behind it
   const old = [xo(lin(0, 0.22, t - m.stop)), xo(lin(0, 0.22, t - m.talk))];
