@@ -227,7 +227,7 @@ export const wallToCard = way(0.55, 0.95, (ctx, u, { before, after, t, s }) => {
 
 // ── 4.45: very close along the wall. Nobody is there, only the line, where the two ears were ──
 const EARS = [{ z: YOU.z + 0.05, y: 1.62 }, { z: HIM.z + 0.02, y: 1.55 }];
-const nearCam = (t, m) => { const v = VIEWS.near; const u = lin(m.end - 0.4, m.e + 0.8, t); return camera({ ...v, eye: [v.eye[0] - 0.1 * u, v.eye[1], v.eye[2] - 0.22 * u] }); };
+const nearCam = (t, m) => { const v = VIEWS.near; const u = lin(m.end - 0.4, m.e + 0.8, t); return camera({ ...v, eye: [v.eye[0] - 0.14 * u, v.eye[1], v.eye[2] - 0.46 * u] }); };
 /** The line on the screen, from the deep end of the wall to past the lens */
 export function stringAt(t, m, cam = nearCam(t, m)) {
   const pluck = 0.55 + 0.45 * Math.exp(-2.2 * Math.max(0, t - m.whisper)) + 0.5 * s2(lin(m.whisper - 0.1, m.whisper + 0.12, t)) * Math.exp(-1.6 * Math.max(0, t - m.whisper - 0.1));
@@ -242,17 +242,18 @@ export function stringScene(ctx, t, s, { bare = 0 } = {}) {
   const m = when(s);
   const cam = nearCam(t, m);
   room(ctx, cam, t);
+  const [mx, my] = onWall(cam, mix(EARS[0].z, EARS[1].z, 0.5), 1.58);
+  gloom(ctx, mx, my, { a: 0.86, near: 90, far: 1150, tone: '#1a2760' }); // the lamp of the clip is off, now the line is the light
   for (const { z, y } of EARS) { // it is still warm where they leaned
     const [x, sy, k] = onWall(cam, z, y);
-    halo(ctx, x, sy, k * 0.34, LINE.base, 0.34 + 0.08 * Math.sin(t * 6 + z), { grain: 0.25 });
+    halo(ctx, x, sy, k * 0.34, LINE.base, 0.4 + 0.08 * Math.sin(t * 6 + z), { grain: 0.25 });
     halo(ctx, x, sy, k * 0.16, '#f4e2cf', 0.3, { grain: 0.2 });
   }
   if (!bare) {
     const grow = s2(lin(m.end + 0.75, m.b + 0.5, t));
     const points = stringAt(t, m, cam);
-    line(ctx, points, { t, w: 8, a: s2(lin(m.end + 0.7, m.end + 0.85, t)), glow: 1, from: 0.42 * (1 - grow), to: 0.42 + 0.58 * grow, alive: 1 });
+    line(ctx, points, { t, w: 10, a: s2(lin(m.end + 0.7, m.end + 0.85, t)), glow: 1.2, from: 0.42 * (1 - grow), to: 0.42 + 0.58 * grow, alive: 1 });
   }
-  gloom(ctx, 760, 520, { a: 0.4, near: 520, far: 1450, tone: '#1c2a66' });
   labelled(ctx);
 }
 /** Out of the clip: the frame is the lit wall again, and we stand close to it. The kit takes `fromClip` as it is and does not call it with the next shot, so it is an object; every shot knows all rows, so the times of the clip's own shot will do */

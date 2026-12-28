@@ -25,7 +25,7 @@ export function wire(k, u, t = 0) {
   return [x, y];
 }
 const EVENING = [[0, '#3c1c56'], [0.3, '#8b3474'], [0.58, '#d8627f'], [0.8, '#f8a588'], [1, '#ffe0a8']];
-const MORNING = [[0, '#7f8fd0'], [0.3, '#c9a5d8'], [0.58, '#f6bccb'], [0.8, '#ffdcb0'], [1, '#fff7d2']];
+const MORNING = [[0, '#4a5cae'], [0.3, '#8a74bf'], [0.58, '#dc95b2'], [0.8, '#fbc596'], [1, '#ffefc2']];
 const LOW = [1500, 880]; // where the sun is, behind the hills
 const sky = (which) => memo(`4b birds sky ${which}`, () => plate(W + 160, H + 160, (x, y) => (
   0.04 + 0.5 * (y / (H + 160)) ** 1.3 + 0.52 * Math.exp(-((Math.hypot((x - 80 - LOW[0]) / 1.5, y - 80 - LOW[1]) / 560) ** 2))
