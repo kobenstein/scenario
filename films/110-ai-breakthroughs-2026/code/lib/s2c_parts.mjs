@@ -126,16 +126,32 @@ export const carried = (lead, dur, { from, to, ring, glare = null, fly = 0.62, o
   }), lin(0, 0.06, u));
 });
 
-/** We go down: the new picture lies below the old one, and the dark at the foot of the one goes over into the dark at the head of the other. wide = px over which that happens */
-export const sinking = (lead, dur, wide = 300) => way(lead, dur, (ctx, u, { before, after }) => {
+/**
+ * We go down, or up with rise: the new picture lies below (above) the old one, and the dark at the edge of the one goes over into the dark at the edge of the other. wide = px over which that happens
+ */
+export const sinking = (lead, dur, { wide = 300, rise = false } = {}) => way(lead, dur, (ctx, u, { before, after }) => {
   const e = q4(u);
   const [old, fresh] = [sheet(0, before), sheet(1, after)];
+  const flip = (c, draw) => { // everything as if we went down, the pictures themselves stay upright
+    c.save();
+    if (rise) { c.translate(0, H); c.scale(1, -1); }
+    draw((picture, y) => {
+      c.save();
+      c.translate(0, y);
+      if (rise) { c.translate(0, H); c.scale(1, -1); }
+      c.drawImage(picture, 0, 0);
+      c.restore();
+    }, (picture, last, y, high) => c.drawImage(picture, 0, last === rise ? 0 : H - 2, W, 2, 0, y, W, high)); // its outermost row, stretched
+    c.restore();
+  };
   const [up, low] = [-0.8 * H * e, H * (1 - e)]; // what we leave is further away and moves less
-  ctx.drawImage(old, 0, up);
-  ctx.drawImage(old, 0, H - 2, W, 2, 0, up + H - 1, W, 1 - up);
-  ctx.drawImage(sheet(2, (c) => {
-    c.drawImage(fresh, 0, 0, W, 2, 0, low - wide, W, wide + 1);
-    c.drawImage(fresh, 0, low);
+  flip(ctx, (paint, stretch) => {
+    paint(old, up);
+    stretch(old, true, up + H - 1, 1 - up);
+  });
+  ctx.drawImage(sheet(2, (c) => flip(c, (paint, stretch) => {
+    stretch(fresh, false, low - wide, wide + 1);
+    paint(fresh, low);
     const from = mix(H, -wide, e);
     const edge = c.createLinearGradient(0, from, 0, from + wide);
     edge.addColorStop(0, 'rgba(0,0,0,0)');
@@ -143,7 +159,7 @@ export const sinking = (lead, dur, wide = 300) => way(lead, dur, (ctx, u, { befo
     c.globalCompositeOperation = 'destination-in';
     c.fillStyle = edge;
     c.fillRect(0, 0, W, H);
-  }), 0, 0);
+  })), 0, 0);
 });
 
 /** A straight tube between two places on the screen, w px thick: one light along its upper left side */

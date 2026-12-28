@@ -1,5 +1,5 @@
 // A.03 and A.04: your phone, as high as the picture, rings while your other hand still holds the balloon on its rope. The golden button grows until it can carry its word, and the thumb takes the call.
-import { art, circlePts, form, halo, lin, limb, mix, orb, q4, rgba, rrPts, s2, sh, soft } from '../../../../bausatz/index.mjs';
+import { art, circlePts, form, halo, lin, limb, mix, orb, q4, rgba, s2, sh, soft } from '../../../../bausatz/index.mjs';
 import { hand, POSE } from '../../../../bausatz/hands.mjs';
 import { balloon } from './balloon.mjs';
 import { GOLD, WHO } from './look.mjs';
@@ -12,7 +12,7 @@ const AT = [1010, 486];
 /** The balloon out there: foot of the basket on the screen */
 const balloonAt = (t, up = 0) => [452 + 10 * Math.sin(t * 0.9), 628 - 12 * Math.sin(t * 1.25) - 60 * up];
 const FACE = [30, -212, 172]; // the round picture of the caller on the screen: x, y, width
-const BUTTON = [0, 296, 326];
+const NEAR = [972, 806]; // what the camera goes up to when the word is said: the golden button
 
 /** It rings: two short shakes, a pause, and again. 0..1 */
 const ringing = (t, s) => {
@@ -88,12 +88,18 @@ function itRings(ctx, t, s) {
   const wide = q4(lin(word - 0.42, word + 0.12, t));
   const press = pressed(t, s);
   const taken = lin(word + PRESS, word + PRESS + 0.8, t);
+  const close = q4(lin(word - 0.5, word + 0.4, t));
+  ctx.save();
+  ctx.translate(mix(NEAR[0], 940, close), mix(NEAR[1], 650, close));
+  ctx.scale(1 + 0.62 * close, 1 + 0.62 * close);
+  ctx.translate(-NEAR[0], -NEAR[1]);
   meadowBehind(ctx, lin(s.a - 0.6, s.b + 0.4, t));
   ropeHand(ctx, t, s2(lin(word + PRESS, word + PRESS + 0.5, t)));
   const [x, y, roll] = phoneAt(t, s);
   // light of the screen in the air round it
   halo(ctx, x, y - 40, 760, '#8ea2f2', 0.3 + 0.12 * ringing(t, s));
   const [bx, by] = onPhone([mix(84, 0, wide), 296], t, s);
+  halo(ctx, bx, by + 30, mix(150, 560, wide), GOLD.base, 0.2 + 0.3 * wide + 0.4 * Math.max(0, press), { grain: 0.4 }); // the button shines past the edges of the phone
   const hover = mix(mix(74, 34, s2(lin(word - 0.9, word - 0.1, t))) + 8 * Math.sin(t * 3.1), 0, Math.max(0, press));
   inHand(ctx, x, y, SIZE, {
     look: WHO.you.look, t, roll, l: 0.35, r: 1, top: 0.6, under: 0.25, shade: 0.85, elbow: [1900, 1560],
@@ -112,7 +118,7 @@ function itRings(ctx, t, s) {
       }
     },
   });
-  halo(ctx, bx, by, mix(150, 420, wide), GOLD.base, 0.18 + 0.3 * wide + 0.35 * Math.max(0, press), { grain: 0.4 });
+  ctx.restore();
 }
 
 /** A.02 → A.03: the balloon shrinks and is the round picture of the caller */
@@ -126,6 +132,3 @@ export const balloonToCaller = way(0.6, 1.2, (ctx, u, { after, t, s, next }) => 
   const wide = q4(lin(0.6, 1, u));
   through(ctx, spreading(circlePts(fx, fy, (FACE[2] / 2) * (SIZE / 1000) * mix(1.9, 1, round), 80), wide), sheet(0, after), lin(0.42, 0.56, u));
 });
-/** Where the golden button is: for the light of the lamp in A.05 */
-export const buttonOf = (t, s) => [...onPhone(BUTTON, t, s), (BUTTON[2] * SIZE) / 1000];
-export const pillPts = (x, y, w, round) => { const h = w * mix(104 / 326, 1, round); return rrPts(x - w / 2, y - h / 2, w, h, h / 2 - 0.5, 120); };

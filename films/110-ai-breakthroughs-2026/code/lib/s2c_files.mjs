@@ -1,13 +1,12 @@
 // A.08 to A.10: your own file. The doctor's hand lifts it out of the row, it goes back among all the others, we walk down the field of files at night, and at its end the last three stand like houses.
 // The very last picture is the pale oval in the gap of the third one, its middle at (1240, 380), 260 wide: 3.01 begins with the track in the snow at the same place.
-import { art, clamp, form, H, halo, kf, lin, mix, personF, plate, q4, rgba, rrPts, s2, soft, stage, type, W } from '../../../../bausatz/index.mjs';
+import { art, clamp, form, H, halo, kf, lin, mix, personF, plate, q4, rgba, s2, sh, soft, stage, type, W } from '../../../../bausatz/index.mjs';
 import { aim, hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { lump } from './coal.mjs';
-import { field, folder, GRID, heaven, placeOf, TOP } from './files.mjs';
+import { field, folder, GRID, heaven, placeOf } from './files.mjs';
 import { GOLD, WHO } from './look.mjs';
 import { scan } from './scan.mjs';
-import { drawingTable, notePts, noteOnScreen } from './s2c_desk.mjs';
-import { carried, graded } from './s2c_parts.mjs';
+import { box, graded, sheet, sinking, way } from './s2c_parts.mjs';
 
 const YELLOW = '#f0b02c';
 const LAMP = 1240; // the light on the horizon, behind the last file
@@ -28,8 +27,7 @@ const room = () => soft('2c file room', W + 160, H + 80, (c) => { // rows of fil
 }, 13, 2);
 
 export const yourFile = graded(liftedOut, { x: 1100, y: 420, r: 1250, near: '#fff8ee', far: '#8a78a4' });
-/** bare = your file without its tab: that is on its way into the field */
-function liftedOut(ctx, t, s, bare = false) {
+function liftedOut(ctx, t, s) {
   const drift = lin(s.a - 0.6, s.b + 0.4, t);
   ctx.drawImage(room(), -60 - 40 * drift, -20 - 14 * drift, W + 160, H + 80);
   halo(ctx, 1640, 60, 1100, '#ffcf86', 0.55); // the lamp on the doctor's desk
@@ -51,7 +49,7 @@ function liftedOut(ctx, t, s, bare = false) {
   halo(ctx, tx, ty + 60, 760, GOLD.base, 0.36 * lin(20, 220, up));
   const lit = lin(s.w('you') - 0.06, s.w('you') + 0.12, t); // the word shines from behind, so it stays dark on its yellow
   if (lit > 0) halo(ctx, tx, ty, 520, GOLD.core, 0.75 * lit * (0.85 + 0.15 * Math.sin(t * 3)));
-  one(MINE.x - 30 + slide, MINE.y - up, MINE.w, -0.003, { text: 'YOU', tab: YELLOW, side: bare ? 9 : 0.02 });
+  one(MINE.x - 30 + slide, MINE.y - up, MINE.w, -0.003, { text: 'YOU', tab: YELLOW, side: 0.02 });
   // the hand from above: thumb before the tab, fingers behind it
   const grab = q4(lin(s.a - 0.35, s.w('doctor') - 0.25, t));
   const gone = s2(lin(s.b - 0.1, s.b + 0.5, t));
@@ -73,10 +71,21 @@ const shade = (ctx) => {
   return g;
 };
 
-/** The note is the tab of the file */
-export const noteToTab = carried(0.55, 1.1, {
-  from: () => noteOnScreen(), to: (t, next) => tabOf(t, next), ring: (x, y, w, e) => notePts(x, y, w, e), glare: '#ffd35e', fly: 0.6, open: [0.42, 1],
-  old: (ctx, t, s) => drawingTable(ctx, t, s, t > s.b - 0.55 + 0.07 * 1.1), // the note has left the table as soon as its flying copy covers it
+/** A.07 → A.08: we look over the edge of the table into the drawer below it, and there stand the files */
+const BOARD = 96; // px, how thick the table is
+export const intoTheDrawer = way(0.5, 1.1, (ctx, u, { before, after }) => {
+  const e = q4(u);
+  const [top, files] = [sheet(0, before), sheet(1, after)];
+  const y = mix(H, -BOARD - 60, e); // the edge of the table on the screen
+  ctx.drawImage(files, 0, clamp(260 * (1 - e), 0, Math.max(0, y + BOARD)));
+  const under = ctx.createLinearGradient(0, y + BOARD, 0, y + BOARD + 420); // the table throws its shadow into the drawer
+  under.addColorStop(0, 'rgba(6,6,28,.85)');
+  under.addColorStop(1, 'rgba(6,6,28,0)');
+  ctx.fillStyle = under;
+  ctx.fillRect(0, y + BOARD, W, 420);
+  ctx.drawImage(top, 0, y - H);
+  form(ctx, box(-10, y - 1, W + 20, BOARD), '#4a2530', sh(0, y + BOARD + 20, 0, y + 20, '#1c0f20', 0.8), sh(900, y - 40, 900, y + 40, '#a86a50', 0.6));
+  form(ctx, box(-10, y - 3, W + 20, 7), '#d79a6c');
 });
 
 // ═══ A.09, A.10 · the field at night ═══
@@ -251,14 +260,5 @@ export function amongTheFiles(ctx, t, s) {
     ctx.restore();
   }
 }
-/** Your file goes back into its row: from the big tab to the small one in the field */
-export const backIntoTheRow = carried(0.35, 1.15, {
-  from: tabOf,
-  to: (t, next) => {
-    const S = cameraOf(t, next);
-    const { x, y, z } = placeOf(YOURS.column, YOURS.row, 0);
-    return [S.X(x + 0.02, z), S.Y(y + TOP - 0.07, z), 0.4 * S.k(z)];
-  },
-  old: (ctx, t, s) => yourFile(ctx, t, s, t > s.b - 0.35 + 0.07 * 1.15),
-  ring: (x, y, w) => rrPts(x - w / 2, y - 0.2 * w, w, 0.4 * w, 0.08 * w, 120), glare: YELLOW, fly: 0.62, open: [0.44, 1],
-});
+/** A.08 → A.09: your file goes back into its row, and we look up: the row goes on to the horizon */
+export const upFromTheRow = sinking(0.45, 1.15, { rise: true });

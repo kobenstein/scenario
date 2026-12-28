@@ -1,12 +1,11 @@
 // A.05 to A.07: the drawing table from above. A hand draws you, colours you in, and then the lamp comes over: SKETCH, SHAPE, LIGHT. Now you are real enough to step out of the sheet,
 // and the next sheet beside you says where the list is.
 import {
-  art, blob, canvas, circlePts, clamp, flatLook, form, H, halo, kf, lin, limb, memo, mix, mixHex, osc, personF, plate, prng, q4, rgba, rrPts, s2, sh, soft, type, W,
+  art, blob, canvas, circlePts, clamp, flatLook, form, H, halo, kf, lin, limb, memo, mix, mixHex, osc, personF, plate, prng, q4, rgba, s2, sh, soft, type, W,
 } from '../../../../bausatz/index.mjs';
 import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
 import { GOLD, WHO } from './look.mjs';
-import { box, carried, graded, inside, sheet, tube } from './s2c_parts.mjs';
-import { buttonOf, pillPts } from './s2c_phone.mjs';
+import { box, dusk, graded, inside, sheet, tube, way } from './s2c_parts.mjs';
 
 // ── the table, in px of the picture. The camera moves over it ──
 const PAPER = { x: 180, y: 70, w: 880, h: 940 };
@@ -88,7 +87,7 @@ const things = () => art('2c desk things', 3200, 1300, (c) => {
     form(c, [[-long / 2 - 26, -4], [-long / 2 - 44, 0], [-long / 2 - 26, 4]], tip);
     c.restore();
   };
-  lie(1170, 1070, -0.12, 340, ['#c9433f', '#ffb9a0', '#6d1f33'], '#c9433f');
+  lie(1170, 1070, -0.12, 340, ['#7a5cb4', '#d9c8ff', '#35245c'], '#7a5cb4');
   lie(1140, 1130, -0.05, 380, ['#2f7f86', '#a9e4d8', '#123f4c'], '#2f7f86');
   lie(120, 1100, 0.4, 320, ['#3f5fc0', '#b9ccff', '#1b2c6c'], '#3f5fc0');
   // a pot of golden paint seen from above, and shavings
@@ -106,7 +105,7 @@ const lampAt = (t, s) => {
   const to = s2(lin(STEP(s), s.w('waitlist') + 0.35, t));
   return [mix(mix(760, 690, over), 2060, to), mix(mix(470, 430, over), 500, to), mix(mix(560, 700, over), 1050, to)];
 };
-function evening(ctx, x, y, r, z) {
+function evening(ctx, x, y, r, z, a) {
   const dark = sheet(3, (c) => {
     c.fillStyle = '#ffffff';
     c.fillRect(0, 0, W, H);
@@ -116,6 +115,7 @@ function evening(ctx, x, y, r, z) {
     c.fillRect(0, 0, W, H);
   });
   ctx.save();
+  ctx.globalAlpha *= a;
   ctx.globalCompositeOperation = 'multiply';
   ctx.drawImage(dark, 0, 0);
   ctx.restore();
@@ -196,7 +196,7 @@ function note(c, t, s) {
   const small2 = { size: 92, font: 'sans', weight: 700, sp: 2, color: '#6b3d1c' };
   type(c, 'PINNED', 318, 660, { ...small2, a: lin(first - 0.05, first + 0.1, t) });
   type(c, 'COMMENT', 742, 660, { ...small2, a: lin(second - 0.05, second + 0.1, t) });
-  if (t > first) form(c, box(318, 700, 906 * q4(lin(first, second + 0.4, t)), 9), '#c05a35');
+  if (t > first) form(c, box(318, 700, 906 * q4(lin(first, second + 0.4, t)), 9), '#33245a');
   c.restore();
 }
 /** The pin: it drops, bites and trembles */
@@ -212,18 +212,21 @@ function pin(c, t, s) {
   c.translate(x, y - high * 0.8);
   c.rotate(0.3 + shake);
   form(c, limb([[0, 0], [0, -64]], [2.5, 4]), '#c9d2ee');
-  form(c, circlePts(0, -92, 40, 40), '#d8433c', sh(-34, -130, 6, -84, '#ffd0b4', 0.95), sh(40, -50, 0, -96, '#7a1a34', 0.8));
+  form(c, circlePts(0, -92, 40, 40), '#3f5fc0', sh(-34, -130, 6, -84, '#cfdcff', 0.95), sh(40, -50, 0, -96, '#16235c', 0.8));
   form(c, circlePts(-13, -108, 9, 16), '#fff3e4');
   c.restore();
 }
 
-/** bare = without the note, once it has left for A.08 */
-export const drawingTable = graded(table, { x: 960, y: 500, r: 1250, near: '#f0e4d6', far: '#5c3c60' });
-function table(ctx, t, s, bare = false) {
+/** Where the camera looks on the table and how close it is */
+const lens = (t, s) => kf(t, [
+  [s.a - 0.7, [712, 540, 1.16]], [DRAWN(s), [730, 540, 1.1]], [LIGHT(s) + 0.3, [760, 540, 1.06]], [STEP(s), [790, 540, 1.05]], [s.w('waitlist') + 0.2, [1905, 560, 0.985]], [s.b + 0.6, [1935, 556, 1.02]],
+]);
+const LATE = { x: 960, y: 500, r: 1250, near: '#f0e4d6', far: '#5c3c60' };
+export const drawingTable = graded(table, LATE);
+/** painted(c) lies on the sheet, over the lines and under the hand, dark 0..1 = how far the evening round the lamp is there */
+function table(ctx, t, s, { painted = null, dark = 1 } = {}) {
   const [drawn, shape, light, step, wait] = [DRAWN(s), SHAPE(s), LIGHT(s), STEP(s), s.w('waitlist')];
-  const [cx, cy, z] = kf(t, [
-    [s.a - 0.7, [712, 540, 1.16]], [drawn, [730, 540, 1.1]], [light + 0.3, [760, 540, 1.06]], [step, [790, 540, 1.05]], [wait + 0.2, [1905, 560, 0.985]], [s.b + 0.6, [1935, 556, 1.02]],
-  ]);
+  const [cx, cy, z] = lens(t, s);
   const out = lin(step, step + 1.0, t); // you step out of the sheet and over to the note
   ctx.save();
   ctx.translate(960, 540);
@@ -233,7 +236,7 @@ function table(ctx, t, s, bare = false) {
   ctx.drawImage(things(), 0, 0, 3200, 1300);
   form(ctx, box(PAPER.x + 16, PAPER.y + 20, PAPER.w, PAPER.h), 'rgba(40,16,30,.42)');
   ctx.drawImage(paper(), PAPER.x - 40, PAPER.y - 40);
-  if (!bare) note(ctx, t, s);
+  note(ctx, t, s);
 
   strip(ctx, ...STRIPS[0], t, drawn - 0.1, 1 - lin(shape - 0.2, shape, t));
   strip(ctx, ...STRIPS[1], t, shape + 0.05, lin(shape, shape + 0.2, t) * (1 - lin(light - 0.1, light + 0.1, t)));
@@ -277,7 +280,12 @@ function table(ctx, t, s, bare = false) {
     inside(ctx, mask, (c) => figure(c, t, { stage: 2, ...walk }));
   }
   ctx.restore();
-  if (!bare) pin(ctx, t, s);
+  pin(ctx, t, s);
+  if (painted) {
+    ctx.save();
+    painted(ctx);
+    ctx.restore();
+  }
 
   // the hand
   const away = (from, to) => s2(lin(from, to, t));
@@ -294,16 +302,31 @@ function table(ctx, t, s, bare = false) {
 
   const [lx, ly, lr] = lampAt(t, s);
   const [px, py] = [960 + (lx - cx) * z, 540 + (ly - cy) * z];
-  evening(ctx, px, py, lr, z);
+  evening(ctx, px, py, lr, z, dark);
   halo(ctx, px, py, lr * z * 1.1, '#ffdf9a', 0.16);
   const swing = s2(lin(light - 0.35, light + 0.45, t));
   ctx.drawImage(hood(), 1330 - 90 * swing + 5 * osc(t, 0.7) + 500 * s2(lin(step, wait, t)), -330 + 60 * swing - 260 * s2(lin(step, wait, t)), 900, 760);
 }
 
-/** A.04 → A.05: the golden button is the round light of the lamp */
-export const buttonToLamp = carried(0.62, 1.15, {
-  from: buttonOf, to: () => [960 + (760 - 712) * 1.16, 540 - 70 * 1.16, 1240], ring: pillPts, glare: '#ffe08c', fly: 0.6, open: [0.42, 1], shine: 0.5,
+/** A.04 → A.05: we go back, and the film we were in is painted on a sheet on the drawing table. Then the sheet is empty again, and a hand begins */
+export const filmToPaper = way(0.62, 1.25, (ctx, u, { before, t, next }) => {
+  const film = sheet(0, before);
+  const e = q4(lin(0, 0.86, u));
+  const wide = 1000; // of the painting on the table
+  const [px, py] = [PAPER.x + PAPER.w / 2, PAPER.y + PAPER.h / 2];
+  const [cx, cy, z] = lens(t, next);
+  const [x, y] = [960 + (px - cx) * z, 540 + (py - cy) * z]; // the middle of the sheet in the finished picture
+  const k = Math.exp(mix(Math.log(W / (wide * z)), 0, e));
+  const dark = s2(lin(0.1, 0.8, u));
+  ctx.save();
+  ctx.translate(mix(960, x, e), mix(540, y, e));
+  ctx.scale(k, k);
+  ctx.translate(-x, -y);
+  table(ctx, t, next, { dark, painted: (c) => {
+    const half = mix(wide / 2, PAPER.w / 2 - 34, s2(lin(0.1, 0.6, e)));
+    c.globalAlpha *= 1 - s2(lin(0.66, 0.98, u));
+    inside(c, box(px - half, py - (wide * H) / W / 2, 2 * half, (wide * H) / W), (q) => q.drawImage(film, px - wide / 2, py - (wide * H) / W / 2, wide, (wide * H) / W));
+  } });
+  ctx.restore();
+  dusk(ctx, { ...LATE, near: mixHex('#ffffff', LATE.near, dark), far: mixHex('#ffffff', LATE.far, dark) });
 });
-/** The sheet on the screen, for the tab of the folder in A.08 */
-export const noteOnScreen = () => [960 + (NOTE.x + NOTE.w / 2 - 1935) * 1.02, 540 + (NOTE.y + NOTE.h / 2 - 556) * 1.02, NOTE.w * 1.02];
-export const notePts = (x, y, w, e) => { const h = w * mix(NOTE.h / NOTE.w, 0.4, e); return rrPts(x - w / 2, y - h / 2, w, h, mix(4, h * 0.2, e), 120); };
