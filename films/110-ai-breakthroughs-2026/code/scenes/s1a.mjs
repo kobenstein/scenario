@@ -98,7 +98,7 @@ export default (T) => [
   {
     id: '1.12',
     draw: (ctx, t, s) => familyPhoto(ctx, t, torn(s)),
-    out: () => way(0.35, 1.1, (ctx, u, how) => halvesToHeads(ctx, u, how, torn(how.s))),
+    out: () => way(0.35, 1.1, (ctx, u, how) => halvesToHeads(ctx, u, how, torn(how.s)), 0.05),
   },
   {
     id: '1.13',
@@ -113,7 +113,7 @@ export default (T) => [
   {
     id: '1.15', // and 1.16
     draw: (ctx, t, s) => parrots(ctx, t, copying(s)),
-    out: (next) => way(0.3, 1.1, (ctx, u, how) => parrotsToPapers(ctx, u, how, copying(how.s), reading(next.s))),
+    out: (next) => way(0.3, 1.1, (ctx, u, how) => parrotsToPapers(ctx, u, how, copying(how.s), reading(next.s)), 0.04),
   },
   {
     id: '1.17',

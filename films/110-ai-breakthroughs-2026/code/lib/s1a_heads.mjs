@@ -138,10 +138,12 @@ export function twoHeads(ctx, t, when, { cup = true } = {}) {
   Array.from(text).forEach((letter, i) => {
     const w = widthOf(ctx, letter, style) * scale;
     const born = i < 4 ? when.good - 0.04 + i * 0.03 : when.morning - 0.06 + (i - 5) * 0.045;
-    const u = xo(lin(born, born + 0.45, t));
+    const u = s2(xo(lin(born, born + 0.62, t)));
     if (u > 0 && letter !== ' ') {
       const tall = 1 + 0.16 * Math.sin(t * 5.2 - i * 0.8) * (letter === 'O' ? 1.4 : 0.6);
-      const [px, py] = [mix(620, x + w / 2, u), mix(664, 178 + 8 * Math.sin(t * 5.2 - i * 0.6), u)];
+      // out of the mouth to the front, up past the nose, and back over the hood: never across the face
+      const curve = (a, b, c, d) => (1 - u) ** 3 * a + 3 * (1 - u) ** 2 * u * b + 3 * (1 - u) * u * u * c + u ** 3 * d;
+      const [px, py] = [curve(655, 860, Math.max(x + w / 2, 660), x + w / 2), curve(664, 560, 120, 178 + 8 * Math.sin(t * 5.2 - i * 0.6))];
       ctx.save();
       ctx.translate(px, py);
       ctx.scale(scale * mix(0.1, 1, u) * (letter === 'O' ? 1.06 : 1), scale * mix(0.1, 1, u) * tall);
@@ -173,11 +175,23 @@ export function halvesToHeads(ctx, u, { before, after, t }, when) {
     trace(ctx, outline);
     ctx.clip();
     ctx.drawImage(last, 0, 0);
-    ctx.globalAlpha *= s2(lin(0.04, 0.42, u));
-    const grown = mix(0.62, 1, v);
-    ctx.translate(side < 0 ? mix(560, 500, v) : mix(1400, 1480, v), 520);
-    ctx.scale(grown, grown);
-    ctx.drawImage(next, side < 0 ? -500 : -1480, -520);
+    // from the tear outwards the old paper runs over into the room, behind one bright edge
+    const xs = outline.map(([x]) => x);
+    const [inner, outer] = side < 0 ? [Math.max(...xs) + 50, Math.min(...xs) - 60] : [Math.min(...xs) - 50, Math.max(...xs) + 60];
+    const sweep = s2(lin(0.03, 0.56, u));
+    const front = Array.from({ length: 41 }, (_, i) => { const y = -60 + i * 30; return [mix(inner, outer, sweep) + 26 * Math.sin(y * 0.011 + t * 5) + 12 * Math.sin(y * 0.029 - t * 7), y]; });
+    if (sweep > 0) {
+      ctx.save();
+      ctx.beginPath();
+      trace(ctx, [...front, [inner - side * 400, H + 60], [inner - side * 400, -60]]);
+      ctx.clip();
+      const grown = mix(0.97, 1, v);
+      ctx.translate(mix(side < 0 ? 872 : 1028, 1012, v), 520); // the wall of water lies along the tear, a little beyond it
+      ctx.scale(grown, grown);
+      ctx.drawImage(next, -mix(side < 0 ? 940 : 1090, 1012, v), -520);
+      ctx.restore();
+      if (sweep < 1) form(ctx, limb(front, [6, 13, 6], 60), side < 0 ? '#fff0c8' : '#eafcf6');
+    }
     ctx.restore();
     const [top, low] = [Math.min(...outline.map(([, y]) => y)) + 40, Math.max(...outline.map(([, y]) => y)) - 40];
     form(ctx, limb(outline.filter(([x, y], i) => i % 2 === 0 && y > top && y < low && (side < 0 ? x > 700 : x < 1240)), [3, 5, 3], 70), rgba('#fbf3df', 0.9 * (1 - lin(0.8, 1, u))));

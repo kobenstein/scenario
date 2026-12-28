@@ -2,10 +2,10 @@
 import {
   art, blob, circlePts, clamp, form, H, halo, lin, limb, memo, mix, osc, personF, plate, prng, q4, rgba, ring, s2, scaled, sh, soft, trace, type, W,
 } from '../../../../bausatz/index.mjs';
-import { box, contact, shaft, still } from './s1a_parts.mjs';
+import { box, contact, dust, shaft } from './s1a_parts.mjs';
 import { dress, handShape } from '../../../../bausatz/person-parts.mjs';
 import { crowd } from './look.mjs';
-import { cableAt, CABLE_LINE, evening, row, wire } from './s1a_parrots.mjs';
+import { cableAt, CABLE_LINE, evening, ownWord, row, wire } from './s1a_parrots.mjs';
 
 const INK = '#2c3334';
 /** A printed lung as rows of dots, windpipe up. Middle of the drawing at 0, 0, about 300 × 300. Returns its outlines for the tree that grows out of it */
@@ -86,25 +86,36 @@ const cup = (ctx, x, y, r) => {
 export const sunk = (t, when) => q4(lin(when.news - 0.08, when.news + 0.3, t)) - 0.12 * ring(t - when.news - 0.22, 2.6, 6);
 /** Where the first page stands: middle of the lower edge, height, sinking */
 export const firstPage = (t, when) => { const [x, y, h] = SEATS[0]; return { x: x + osc(t, 2), y: y + 0.44 * h * sunk(t, when), k: h / PAGE.h }; };
-export function papers(ctx, t, when, { wall = true, people = true, rise = () => 1, first = true } = {}) {
-  if (wall) {
-    ctx.drawImage(room(), -60, -60);
-    shaft(ctx, [[1560, 96], [1880, 62], [1200, 1180], [100, 1180]], [1700, 160], [760, 900], '#fff3bd', 0.42);
-  }
+const walls = (ctx, t) => {
+  ctx.drawImage(room(), -60, -60);
+  shaft(ctx, [[1560, 96], [1880, 62], [1200, 1180], [100, 1180]], [1700, 160], [760, 900], '#fff3bd', 0.42);
+  dust(ctx, t, { seed: 17, count: 50, from: [500, 150, 1200, 620], fly: [-70, 40], life: 5, sway: 26, size: [1.5, 5], colour: '#fff6cf', a: 0.6 });
+};
+/** The five behind the table. Once the papers are down they look to the neighbour on one side, then to the one on the other */
+const doctors = (ctx, t, when) => {
   const low = sunk(t, when);
-  if (people) SEATS.toReversed().forEach(([x, y, h, who], k) => {
+  SEATS.toReversed().forEach(([x, y, h, who], k) => {
     const { look, hair } = doctor(who);
     const high = h * 1.72;
-    personF(ctx, x + 4, y + high * 0.36, high, { look, hair, t: t + k, sit: 1, arms: 'none', l: 0.15, r: 1, shade: 0.5, turn: 0.1 * Math.sin(t * 0.9 + k) + 0.25 * low * (k % 2 ? 1 : -1), nod: -0.35 + 0.65 * low });
+    const side = k % 2 ? 1 : -1;
+    const glance = side * (s2(lin(when.news + 0.4 + 0.07 * k, when.news + 0.65 + 0.07 * k, t)) - 1.9 * s2(lin(when.news + 1.1 + 0.06 * k, when.news + 1.4 + 0.06 * k, t)));
+    personF(ctx, x + 4 + 0.012 * h * glance, y + high * 0.36, high, { look, hair, t: t + k, sit: 1, arms: 'none', l: 0.15, r: 1, shade: 0.5, turn: 0.1 * Math.sin(t * 0.9 + k) + 0.6 * low * glance, nod: -0.35 + 0.65 * low });
   });
-  tableTop(ctx);
+};
+const CUPS = [[640, 990, 48], [1022, 884, 35], [1334, 796, 27]];
+/** rise(i) 0..1 = paper i opens upwards · set = the table is laid: 0 nothing on it yet, 1 all of it · table false: it is painted by somebody else */
+export function papers(ctx, t, when, { wall = true, people = true, rise = () => 1, first = true, table = true, set = 1 } = {}) {
+  if (wall) walls(ctx, t);
+  const low = sunk(t, when);
+  if (people) doctors(ctx, t, when);
+  if (table) tableTop(ctx);
   SEATS.toReversed().forEach(([x, y, h, who], k) => {
     const i = 4 - k;
     const u = rise(i);
     if (u <= 0.01) return;
     const paper = h / PAGE.h;
     const sink = 0.44 * h * low;
-    const tilt = -0.02 + 0.012 * Math.sin(t * 1.3 + i * 2);
+    const tilt = -0.02 + 0.014 * Math.sin(t * 2.1 + i * 2);
     const px = x + osc(t, 2, i);
     form(ctx, [[px - h * 0.4, y + 4], [px + h * 0.4, y - 8], [px - h * 0.16, y + h * 0.2 * (1 - 0.4 * low)], [px - h * 0.98, y + h * 0.24 * (1 - 0.4 * low)]], 'rgba(24,36,34,0.42)');
     ctx.save();
@@ -124,7 +135,18 @@ export function papers(ctx, t, when, { wall = true, people = true, rise = () => 
     }
     ctx.restore();
   });
-  for (const [x, y, r] of [[520, 1046, 50], [952, 900, 36], [1276, 806, 28]]) cup(ctx, x, y, r * (people ? 1 : rise(1)));
+  CUPS.toReversed().forEach(([x, y, r], k) => { // they come sliding along the table from its far end
+    const way = 1300 * (1 - q4(lin(0.12 * (2 - k), 0.76 + 0.12 * (2 - k), set)));
+    if (set <= 0) return;
+    const [px, py] = [x + way, y - 0.29 * way];
+    const size = r * (1 - way / 2600);
+    cup(ctx, px, py, size);
+    for (const i of [0, 1]) { // steam
+      const age = (((t * 0.42 + i * 0.5 + k * 0.3) % 1) + 1) % 1;
+      const reed = Array.from({ length: 9 }, (_, m) => [px + size * (i - 0.5) * 0.8 + size * 0.3 * Math.sin(m * 0.9 + t * 2.4 + i * 2 + k), py - size * (1.3 + 0.32 * m + 1.1 * age)]);
+      form(ctx, limb(reed, [0.02 * size, 0.13 * size, 0.02 * size], 24), rgba('#f6fbe8', 0.42 * Math.sin(Math.PI * age)));
+    }
+  });
 }
 const nearCup = () => soft('1a near pot', 460, 420, (c) => {
   form(c, (q) => blob(q, [[60, 120, 1], [290, 120, 1], [330, 300], [280, 430], [70, 430], [20, 300]], { k: 0.4 }), '#7fa396', sh(420, 160, 120, 260, '#f8f6d8', 0.75), sh(0, 440, 160, 260, '#2c4a46', 0.7));
@@ -133,60 +155,50 @@ const nearCup = () => soft('1a near pot', 460, 420, (c) => {
 }, 7);
 export function breakfast(ctx, t, when, options) {
   papers(ctx, t, when, options);
-  contact(ctx, 1500, 1120, 420, '#14201e', 0.5, 0.4);
-  ctx.drawImage(nearCup(), 1420 + osc(t, 4), 720, 460, 420);
+  pot(ctx, t);
 }
+const pot = (ctx, t, away = 0) => {
+  if (away > 620) return;
+  contact(ctx, 1500 + away, 1120, 420, '#14201e', 0.5, 0.4);
+  ctx.drawImage(nearCup(), 1420 + away + osc(t, 4), 720, 460, 420);
+};
 
 /** 1.16 ⇒ 1.17: the cable swells into a table, the wall comes down like a blind, and in front of every other parrot a newspaper opens */
 export function parrotsToPapers(ctx, u, { before, after, t }, was, when) {
   if (u <= 0) { before(ctx); return; }
   if (u >= 1) { after(ctx); return; }
   evening(ctx, t, was);
-  const v = s2(lin(0, 0.62, u));
-  // the room, from above
+  ownWord(ctx, t, was, 330 * s2(lin(0, 0.4, u)));
+  // the room comes down like a blind, with the light in it and the legs of those who sit at the table
+  const edge = mix(-80, H + 80, s2(lin(0, 0.62, u)));
+  const covered = u > 0.74; // every paper stands: now the doctors sit behind them, and nobody saw them come
   ctx.save();
   ctx.beginPath();
-  const edge = mix(-80, H + 80, v);
   trace(ctx, [[-60, -60], [W + 60, -60], [W + 60, edge - 60], [-60, edge + 60]]);
   ctx.clip();
-  ctx.drawImage(room(), -60, -60);
+  walls(ctx, t);
+  if (!covered) {
+    ctx.beginPath();
+    trace(ctx, [TABLE[3], TABLE[2], [W + 60, H + 60], [-160, H + 200]]);
+    ctx.clip();
+  }
+  doctors(ctx, t, when);
   ctx.restore();
   form(ctx, limb([[-60, edge + 60], [W + 60, edge - 60]], [9, 7], 10), '#c9d8bd');
-  const people = s2(lin(0.5, 0.7, u));
-  if (people > 0.02) { // the five sit down at it
-    const seated = still(1, (c) => papers(c, t, when, { wall: false, people: true, rise: () => 0 }));
-    ctx.save();
-    ctx.globalAlpha *= people;
-    ctx.drawImage(seated, 0, 0);
-    ctx.restore();
-  }
   // cable ⇒ table
-  const w = q4(lin(0.05, 0.85, u));
-  const edgeOf = (sign, from) => CABLE_LINE.filter((_, i) => i % 5 === 0).map(([x, y]) => { const r = cableAt(x).r; const goal = sign < 0 ? mix(880, 560, (x + 160) / 2120) : mix(1260, 640, (x + 160) / 2120); return [x, mix(y + sign * r, goal, from)]; });
-  if (u < 0.3) { ctx.save(); wire(ctx, t); ctx.restore(); }
-  ctx.save();
-  ctx.globalAlpha *= s2(lin(0.04, 0.3, u));
-  form(ctx, [...edgeOf(-1, w), ...edgeOf(1, w).toReversed()], '#6f5a48', sh(1900, 480, 500, 1000, '#ecd9a4', 0.75), sh(-100, 1100, 700, 850, '#2b332f', 0.6));
-  ctx.restore();
-  if (people < 1) {
+  const w = q4(lin(0.05, 0.72, u));
+  if (w < 1) {
+    const edgeOf = (sign) => CABLE_LINE.filter((_, i) => i % 5 === 0).map(([x, y]) => { const r = cableAt(x).r; const goal = sign < 0 ? mix(880, 560, (x + 160) / 2120) : mix(1260, 640, (x + 160) / 2120); return [x, mix(y + sign * r, goal, w)]; });
+    if (u < 0.3) wire(ctx, t);
+    const low = edgeOf(1);
     ctx.save();
-    ctx.globalAlpha *= 1 - people;
-    row(ctx, t, was, { bubbles: false });
+    ctx.globalAlpha *= s2(lin(0.04, 0.3, u));
+    form(ctx, [...low, ...low.toReversed().map(([x, y]) => [x, y + mix(70, 26, (x + 160) / 2120) * w])], '#4a3d33', sh(1960, 600, 900, 900, '#d8b988', 0.5));
+    form(ctx, [...edgeOf(-1), ...low.toReversed()], '#6f5a48', sh(1900, 480, 500, 1000, '#ecd9a4', 0.75), sh(-100, 1100, 700, 850, '#2b332f', 0.6));
     ctx.restore();
-  }
-  papersOnly(ctx, t, when, (i) => q4(lin(0.16 + 0.06 * i, 0.62 + 0.06 * i, u)));
-  if (u > 0.8) { ctx.save(); ctx.globalAlpha *= s2(lin(0.8, 1, u)); after(ctx); ctx.restore(); }
-}
-function papersOnly(ctx, t, when, rise) {
-  SEATS.toReversed().forEach(([x, y, h], k) => {
-    const u = rise(4 - k);
-    if (u <= 0.02) return;
-    ctx.save();
-    ctx.translate(x + osc(t, 2, 4 - k), y);
-    ctx.rotate(-0.02);
-    ctx.transform(mix(0.3, 1, u), -0.07, 0, u, 0, 0);
-    scaled(ctx, 0, 0, h / PAGE.h, (c) => c.drawImage(frontPage(), -PAGE.w / 2 - 10, -PAGE.h - 10, PAGE.w + 20, PAGE.h + 20));
-    ctx.restore();
-  });
-  halo(ctx, 1720, 230, 500, '#fff3bd', 0.12);
+  } else tableTop(ctx);
+  // a paper opens in front of the parrots, and they slip away behind it
+  if (!covered) row(ctx, t, was, { bubbles: false, duck: (i) => s2(lin(0.34 + 0.03 * i, 0.5 + 0.03 * i, u)) });
+  papers(ctx, t, when, { wall: false, people: false, table: false, rise: (i) => q4(lin(0.1 + 0.06 * i, 0.48 + 0.06 * i, u)), set: lin(0.4, 0.97, u) });
+  pot(ctx, t, 640 * (1 - q4(lin(0.35, 0.97, u))));
 }

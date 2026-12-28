@@ -111,8 +111,8 @@ export function wire(ctx, t = 0) {
   halo(ctx, 100 + ((t * 700) % 2200), 860 - ((t * 700) % 2200) * 0.2, 150, '#8fe4ff', 0.22);
   ctx.restore();
 }
-/** when = { start, first: the first one speaks, step, rise: the whale, vowel, shut } · here(i) 0..1 = how far bird i has come down to its place, it flies in from above on the right */
-export function row(ctx, t, when, { bubbles = true, here = () => 1 } = {}) {
+/** when = { start, first: the first one speaks, step, rise: the whale, vowel, shut } · here(i) 0..1 = how far bird i has come down to its place, it flies in from above on the right · duck(i) 0..1 = it slips away behind what stands in front of it */
+export function row(ctx, t, when, { bubbles = true, here = () => 1, duck = () => 0 } = {}) {
   const up = s2(lin(when.shut + 0.05, when.shut + 0.5, t));
   BIRDS.toReversed().forEach(([x, h, colour], k) => {
     const i = 8 - k;
@@ -128,6 +128,8 @@ export function row(ctx, t, when, { bubbles = true, here = () => 1 } = {}) {
       ctx.restore();
       return;
     }
+    const low = duck(i);
+    if (low >= 1) return;
     const { y, slope, r } = cableAt(x);
     const born = when.first + when.step * i;
     const talk = t > born && t < when.shut ? (0.45 + 0.55 * Math.abs(Math.sin((t - born) * 13 + i))) * (t < born + 0.62 || i % 3 === Math.floor(t * 5) % 3 ? 1 : 0.35) : 0;
@@ -135,9 +137,9 @@ export function row(ctx, t, when, { bubbles = true, here = () => 1 } = {}) {
     const jolt = ring(t - when.shut - 0.05 - 0.012 * i, 5, 8);
     const hop = 0.06 * Math.sin(Math.PI * lin(born - 0.04, born + 0.2, t));
     const foot = y - r * 0.94;
-    form(ctx, (c) => blob(c, [[x + 14, foot + 5], [x - h * 0.2, foot + 2 + h * 0.06], [x - h * 0.62, foot + h * 0.17], [x - h * 0.56, foot + h * 0.26], [x - h * 0.06, foot + h * 0.12]]), 'rgba(28,10,46,0.5)'); // its shadow on the cable
+    form(ctx, (c) => blob(c, [[x + 14, foot + 5], [x - h * 0.2, foot + 2 + h * 0.06], [x - h * 0.62, foot + h * 0.17], [x - h * 0.56, foot + h * 0.26], [x - h * 0.06, foot + h * 0.12]]), `rgba(28,10,46,${0.5 * (1 - low)})`); // its shadow on the cable
     ctx.save();
-    ctx.translate(x, foot - h * hop - 5 * Math.abs(jolt));
+    ctx.translate(x - 0.5 * h * low, foot - h * hop - 5 * Math.abs(jolt) + 0.32 * h * low);
     ctx.rotate(slope * 0.35 + 0.025 * Math.sin(t * 2.2 + i));
     scaled(ctx, 0, 0, h / 1060, (c) => parrot(c, colour, { jaw: Math.max(talk * (t < when.shut ? 1 : 0), 0.9 * snap * (t > when.shut ? 1 : 0)), look: 0.9 * up + 0.18 * hop * 8, t }));
     ctx.restore();
@@ -167,6 +169,10 @@ export function parrots(ctx, t, when) {
   evening(ctx, t, when);
   wire(ctx, t);
   row(ctx, t, when);
+  ownWord(ctx, t, when);
+}
+/** What the whale says, and the feather close to us. low = px both have sunk */
+export function ownWord(ctx, t, when, low = 0) {
   const u = spring(t - when.vowel + 0.04, 1.9, 6);
   if (u > 0.01) {
     const [x, y] = [1742, 214];
@@ -177,7 +183,7 @@ export function parrots(ctx, t, when) {
       type(c, 'a', 0, 70, { size: 270, align: 'center', color: '#3a1a58' });
     });
   }
-  ctx.drawImage(twig(), 1590 + osc(t, 7), 820, 420, 420);
+  if (low < 300) ctx.drawImage(twig(), 1590 + osc(t, 7), 820 + low, 420, 420);
 }
 
 /** 1.14 ⇒ 1.15: the surface of the sea pulls itself tight, slice by slice, until it is a cable */
