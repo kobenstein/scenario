@@ -128,19 +128,20 @@ const REAR = ['#8f9fd0', '#7a8bc2', '#a5b3dd'];
 /** Scraps of newspaper that fly through the room as long as it is loud, and sink down after */
 function scraps(ctx, t, m) {
   const random = prng(2510);
-  const storm = stormAt(t, m);
   const quiet = Math.max(0, t - m.missing - 0.1);
   for (let i = 0; i < 16; i++) {
     const [p, q, r, v] = [random(), random(), random(), random()];
     const clock = Math.min(t, m.missing + 0.2) - m.start;
-    const x = 1130 - (((clock * (0.55 + 0.4 * v) + p) % 1) * 1290);
-    const y = 170 + 560 * q + 70 * Math.sin(clock * (5 + 3 * r) + i) + (storm < 1 ? 780 * Math.min(1, quiet * (0.4 + 0.3 * r)) * (1 - q * 0.6) : 0);
-    if (y > 1000) continue;
-    put(ctx, x, Math.min(y, 965), 22 + 26 * r, (c) => {
-      const flat = 0.35 + 0.65 * Math.abs(Math.sin(t * (4 + 5 * v) * (0.2 + 0.8 * storm) + i));
+    const sinks = 780 * quiet * (0.4 + 0.3 * r) * (1 - q * 0.6);
+    const rest = 850 + 115 * v; // there it stays on the boards
+    const air = 170 + 560 * q + 70 * Math.sin(clock * (5 + 3 * r) + i);
+    const y = Math.min(air + sinks, Math.max(air, rest));
+    const x = 1130 - (((clock * (0.55 + 0.4 * v) + p) % 1) * 1290) + 30 * Math.sin(quiet * 5 + i) * Math.min(1, quiet * 4) * Math.exp(-quiet * 1.6);
+    put(ctx, x, y, 22 + 26 * r, (c) => {
+      const flat = 0.35 + 0.65 * Math.abs(Math.sin(clock * (4 + 5 * v) + i));
       form(c, [[-1, -0.7 * flat], [0.9, -0.8 * flat], [1.1, 0.6 * flat], [-0.8, 0.8 * flat]], i % 3 ? '#f3f0e8' : '#aab6da');
       if (r > 0.4) form(c, [[-0.6, -0.2 * flat], [0.6, -0.26 * flat], [0.6, 0.02 * flat], [-0.6, 0.06 * flat]], '#4a4c66');
-    }, i + t * (3 * v - 1) * (0.15 + storm));
+    }, i + clock * (3 * v - 1) * 1.15);
   }
 }
 function you(ctx, cam, t, m) {

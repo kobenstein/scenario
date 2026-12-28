@@ -6,14 +6,14 @@ import {
 import { mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { line } from './line.mjs';
 import { WHO } from './look.mjs';
-import { hollowNow, lookInto } from './s2b_chip.mjs';
+import { HOLLOW, hollowNow, lookInto } from './s2b_chip.mjs';
 import { box, gloom, handArm, heard, inside, mid, page, placed, spreading, through, way } from './s2b_parts.mjs';
 
 export const WINDOW = [960, 330, 190];
 const times = (s) => { const a = heard(s, '2.56'); return { start: s.r('2.56') - 0.5, machine: a('machine'), room: a('operating room'), e: s.T.MR(4) }; };
 const steel = () => memo('2b door steel', () => plate(W / 2, H / 2, (x, y) => 0.24 + 0.72 * Math.exp(-(((x - 520) / 420) ** 2 + ((y - 20) / 330) ** 2)), [[0, '#4d6f70'], [0.4, '#86aca4'], [0.75, '#c5ddd0'], [1, '#f6fff4']], { grain: 0.28, seed: 256 }));
 /** The camera draws back a hair, and in the last frame the window is exactly 190 px */
-const PUSH = (t, m) => mix(1.09, 1, s2(lin(m.start, m.e, t)));
+const PUSH = (t, m) => mix(1.13, 1, lin(m.start, m.e, t));
 const HANDLE = { x: 1296, top: 470, low: 838 };
 
 function behindTheGlass(ctx, t, m) {
@@ -35,7 +35,7 @@ function behindTheGlass(ctx, t, m) {
 export function theatreDoor(ctx, t, s) {
   const [x, y] = WINDOW;
   placed(ctx, (c) => door(c, t, s), PUSH(t, times(s)), [x, y], [x, y]);
-  gloom(ctx, 1040, 330, { near: 560, far: 1450, a: 0.5, tone: '#3b5a64' });
+  gloom(ctx, 1040, 330, { near: 560, far: 1400, a: 0.62, tone: '#30505c' });
 }
 function door(ctx, t, s) {
   const m = times(s);
@@ -79,12 +79,12 @@ export const hollowToWindow = way(0.5, 1.15, (ctx, u, { t, s, next }) => {
   const e = q4(lin(0, 0.92, u));
   const [x, y, r] = WINDOW;
   const old = hollowNow();
-  const at = [mix(960, x, e), mix(610, y, e)];
-  placed(ctx, (c) => lookInto(c, t, s), 1 + 0.25 * e, [960, 610], at);
+  const at = mid(HOLLOW, [x, y], e);
+  placed(ctx, (c) => lookInto(c, t, s), 1 + 0.25 * e, HOLLOW, at);
   // each point of the outline goes to the circle at its own angle
   const wide = r * PUSH(t, times(next));
-  const round = old.map(([px, py]) => { const a = Math.atan2((py - 610) / 0.72, px - 960); return [at[0] + wide * Math.cos(a), at[1] + wide * Math.sin(a)]; });
-  const shape = old.map(([px, py], i) => mid([px, py - 610 + at[1]], round[i], s2(lin(0, 0.4, u))));
+  const round = old.map(([px, py]) => { const a = Math.atan2((py - HOLLOW[1]) / 0.72, px - 960); return [at[0] + wide * Math.cos(a), at[1] + wide * Math.sin(a)]; });
+  const shape = old.map(([px, py], i) => mid([px, py - HOLLOW[1] + at[1]], round[i], s2(lin(0, 0.4, u))));
   const opens = q4(lin(0.38, 0.97, u));
   const picture = page(1, (c) => placed(c, (q) => theatreDoor(q, t, next), 1, [x, y], at));
   // first it is only dark, then the line begins to glow in there, then the door grows round it

@@ -12,7 +12,7 @@ const times = (s) => { const w = heard(s, '2.39'); return { start: s.r('2.39') -
 const SIDE = { eye: [-2.35, 0.62, 5.2], at: [0.05, 1.12, 0], f: 1420, cx: 1120, cy: 590 };
 const viewAt = (t, m, round = 0) => {
   const u = lin(m.start, m.e, t);
-  const from = [SIDE.eye[0] + 0.5 * u, SIDE.eye[1], SIDE.eye[2] - 0.35 * u];
+  const from = [SIDE.eye[0] - 0.2 + 1.1 * u, SIDE.eye[1], SIDE.eye[2] + 0.2 - 0.8 * u];
   if (round <= 0) return camera({ ...SIDE, eye: from });
   // round the front wing: the angle runs evenly, so the car seems to turn before us
   const angle = mix(Math.atan2(from[2], from[0]), 0, round);
@@ -55,7 +55,7 @@ export function phoenix(ctx, t, s, { round = 0, withWord = true } = {}) {
   const { horizon, xOf } = evening(ctx, cam, t);
   if (withWord && round < 0.5) type(ctx, 'PHOENIX', xOf(0.26), horizon - 400, { size: 190, sp: 26, align: 'center', color: '#fff0d2', a: xo(lin(m.phoenix - 0.15, m.phoenix + 0.35, t)) * (1 - lin(0.1, 0.4, round)) });
   // road and kerb
-  cam.face(ctx, [[-40, 0, 2.4], [40, 0, 2.4], [40, 0, -3], [-40, 0, -3]], '#1d1a48', cam.sh([1.5, 0, -3], [0, 0, 1.4], '#c4707e', 0.55));
+  cam.face(ctx, [[-40, 0, 2.4], [40, 0, 2.4], [40, 0, -3], [-40, 0, -3]], '#1d1a48', sh(0, horizon, 0, horizon + 420, '#c4707e', 0.6)); // on the screen: in the room its direction would tip over while we go round
   cam.face(ctx, [[-40, 0.01, 1.7], [40, 0.01, 1.7], [40, 0.01, 1.52], [-40, 0.01, 1.52]], '#8f78a8', cam.sh([2, 0, 1.5], [-2, 0, 1.6], '#ffcfa0', 0.6));
   for (let x = -20; x < 20; x += 2.4) cam.face(ctx, [[x, 0.01, -2.2], [x + 1.3, 0.01, -2.2], [x + 1.3, 0.01, -2.32], [x, 0.01, -2.32]], '#c9a0a0');
   for (const [X, Z, h] of [[4.6, -9, 3.6], [8.5, -7, 3.1], [-7, -12, 4.2], [12, -16, 4.8], [0.8, -20, 4.4], [-13, 5, 3.6]]) { const [x, y, k, depth] = cam.put([X, 0, Z]); if (depth > 2) cactus(ctx, x, y, h * k, '#a05a80'); }
@@ -68,7 +68,8 @@ export function phoenix(ctx, t, s, { round = 0, withWord = true } = {}) {
   if (round < 0.75) { // the nearest cactus and dry grass at the edge of the road
     const [x, y, k, depth] = cam.put([-3.0, -0.3, 2.35]);
     if (depth > 0.5) cactus(ctx, x, y, 2.5 * k, '#a8577c');
-    if (round <= 0.02) for (let i = 0; i < 26; i++) { const gx = 20 + i * 24 + 9 * Math.sin(i * 5); form(ctx, (q) => blob(q, [[gx - 6, H + 20, 1], [gx + 14 * Math.sin(i * 3 + t * 1.3), H - 60 - 60 * ((i * 7) % 5) / 5, 1], [gx + 8, H + 20, 1]]), '#0f0f2e'); }
+    const sinks = 1600 * round; // the grass leaves downwards as we set off
+    if (sinks < 140) for (let i = 0; i < 26; i++) { const gx = 20 + i * 24 + 9 * Math.sin(i * 5); form(ctx, (q) => blob(q, [[gx - 6, H + 20 + sinks, 1], [gx + 14 * Math.sin(i * 3 + t * 1.3), H + sinks - 60 - 60 * ((i * 7) % 5) / 5, 1], [gx + 8, H + 20 + sinks, 1]]), '#0f0f2e'); }
   }
   const [lx, ly] = cam.put([-0.3, 1.2, 0.5]);
   gloom(ctx, lx, ly - 60, { near: 520, far: 1650, a: 0.42, tone: '#2a2460' });

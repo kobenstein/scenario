@@ -7,7 +7,7 @@ import {
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { GOLD, WHO } from './look.mjs';
 import { box, camera, contact, gloom, grow, heard, inside, page, placed, put, ramp, swelling, through, way } from './s2b_parts.mjs';
-import { JAR_LIDS, recipe } from './s2b_recipe.mjs';
+import { jarLids, recipe } from './s2b_recipe.mjs';
 
 const times = (s) => {
   const [a, b, c] = [heard(s, '2.48'), heard(s, '2.49'), heard(s, '2.50')];
@@ -115,11 +115,11 @@ function stove(ctx, cam, t, m, { slide = 0, tip = 0 } = {}) {
 function machine(ctx, cam, t, m, away = 0) {
   const lifts = LIFTS(m);
   const over = (l) => { const [x, y, k] = cam.put(potSpot(l.i, l.j)); const size = (POT * k) / 200; return [x, y - 184 * size, size]; };
-  let at = [1500, 250, 1.4];
+  let at = [1500, 250, over(lifts[0])[2]];
   let holds = 0;
-  lifts.forEach((l, n) => {
+  lifts.forEach((l) => {
     const goal = over(l);
-    const from = n ? over(lifts[n - 1]) : [1500, 250, goal[2]];
+    const from = at; // where it is right now, perhaps still putting the last lid down
     const start = l.t - 0.45;
     if (t < start) return;
     const go = q4(lin(start, l.t - 0.12, t));
@@ -256,7 +256,7 @@ const GREY = 4;
 /** Where the grey smoke stands on the screen, for the way to the curtain */
 export const sevenSmoke = (t, s) => { const [x, y, k] = sevenView(t, times(s)).put(SEVEN[GREY]); return [x, y - 1.35 * k]; };
 const lidTimes = (m) => SEVEN.map((_, i) => m.worked - 0.05 + i * 0.27);
-const sevenView = (t, m) => { const u = lin(m.weeks - 0.4, m.e, t); return camera({ eye: [mix(-1.5, -1.2, u), 0.82, mix(3.35, 3.2, u)], at: [0.62, 0.42, -0.6], f: 1360, cx: 960, cy: 600 }); };
+const sevenView = (t, m) => { const u = lin(m.weeks - 0.4, m.e, t); return camera({ eye: [mix(-1.62, -1.08, u), 0.82, mix(3.42, 3.08, u)], at: [0.62, 0.42, -0.6], f: 1360, cx: 960, cy: 600 }); };
 export function sevenPots(ctx, t, s) {
   const m = times(s);
   const cam = sevenView(t, m);
@@ -291,7 +291,7 @@ export function sevenPots(ctx, t, s) {
         form(ctx, [[x - 84 * size, y - 122 * size], [x + 84 * size, y - 122 * size], [x + 190 * size, y - 640 * size], [x - 190 * size, y - 640 * size]], null, sh(x, y - 122 * size, x, y - 600 * size, GOLD.light, 0.6 * lin(0, 0.3, since)));
         ctx.restore();
       } else smoke(ctx, x, y - 130 * size, 250 * size, (since % 2.6) + 0.12, { seed: 5, a: Math.min(1, since * 3) });
-      const fly = xo(lin(0, 0.42, since));
+      const fly = q4(lin(-0.03, 0.55, since)); // it lets go softly, or it would be up there from one frame to the next
       const [lx, ly] = [x + 150 * size * fly, y - 126 * size - 205 * size * fly + 6 * size * osc(t, 1, i, 1.6)];
       put(ctx, lx, ly, size, (c) => c.drawImage(lidArt(TEAL, 'teal'), -130, -84, 260, 130), 0.5 * fly);
     }
@@ -310,7 +310,7 @@ export const jarsToPots = way(0.42, 1.15, (ctx, u, { t, s, next }) => {
   const cam = stoveView(t, m);
   const picture = page(1, (c) => stoveScene(c, t, next));
   const k = 1 + 0.5 * e;
-  const discs = JAR_LIDS.map(([x, y], i) => {
+  const discs = jarLids(t, s).map(([x, y], i) => {
     const from = [960 + (x - 960) * k, 380 + 120 * e + (y - 380) * k];
     const to = cam.put(potSpot(5 + i * 4, 2));
     return [mix(from[0], to[0], e), mix(from[1], to[1], e), grow(100, 1250, lin(0.12, 1, e) ** 1.5) * lin(0, 0.08, u)];

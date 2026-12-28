@@ -4,7 +4,7 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { line } from './line.mjs';
 import { GOLD } from './look.mjs';
-import { box, contact, gloom, heard, onQuad, page, put, sides, through, way } from './s2b_parts.mjs';
+import { box, contact, gloom, heard, onQuad, page, placed, put, sides, through, way } from './s2b_parts.mjs';
 import { flaskMouth } from './s2b_sill.mjs';
 
 const times = (s) => {
@@ -41,7 +41,7 @@ const CARD = { x: 190, y: 74, w: 1440, h: 880 };
 const paper = () => art('2b recipe card', CARD.w + 80, CARD.h + 80, (c) => {
   c.translate(40, 40);
   form(c, box(16, 24, CARD.w, CARD.h), 'rgba(9,34,44,0.5)');
-  form(c, (q) => blob(q, [[0, 0, 1], [CARD.w, 6, 1], [CARD.w - 8, CARD.h * 0.5], [CARD.w - 2, CARD.h, 1], [6, CARD.h - 4, 1], [4, CARD.h * 0.5]]), '#f0e3c6', sh(0, 0, 900, 500, '#fffbee', 0.9), sh(CARD.w, CARD.h, 760, 420, '#c49f86', 0.55));
+  form(c, (q) => blob(q, [[0, 0, 1], [CARD.w, 6, 1], [CARD.w - 8, CARD.h * 0.5], [CARD.w - 2, CARD.h, 1], [6, CARD.h - 4, 1], [4, CARD.h * 0.5]]), '#dcc8a6', sh(0, 0, 900, 500, '#f7ebcd', 0.9), sh(CARD.w, CARD.h, 700, 360, '#a87f70', 0.65));
   form(c, box(60, 128, CARD.w - 120, 3), 'rgba(176,88,108,0.6)');
   for (let y = 236; y < CARD.h - 20; y += 84) form(c, box(60, y, CARD.w - 120, 2), 'rgba(47,102,117,0.22)');
   for (const [x, turn] of [[250, -0.05], [CARD.w - 260, 0.06]]) put(c, x, 2, 1, (q) => form(q, box(-86, -30, 172, 58), 'rgba(214,236,226,0.72)', sh(-86, -30, 40, 20, '#ffffff', 0.6)), turn);
@@ -107,7 +107,6 @@ function door(ctx, t, s, m) {
 // ── inside the cabinet ──
 const JARS = [{ x: 470, h: 520, tone: ['#3f7f86', '#d8fff0', '#123844'] }, { x: 800, h: 610, tone: ['#7a4f86', '#ffd8ea', '#2a1640'] }, { x: 1140, h: 540, tone: ['#a5583f', '#ffdfb6', '#42182a'] }, { x: 1470, h: 590, tone: ['#48609c', '#dbe8ff', '#16204a'] }];
 const SHELF = 842;
-export const JAR_LIDS = JARS.map(({ x, h }) => [x, SHELF - h + 40]);
 function jar(c, { x, h, tone }, glow, yours, lift) {
   const w = 268;
   put(c, x, SHELF - lift, 1, (q) => {
@@ -139,7 +138,18 @@ function cabinet(ctx, t, s, m) {
   form(ctx, (q) => q.roundRect(1672, 520, 62, 118, 16), '#dfe9e2', sh(1672, 0, 1716, 0, '#ffffff', 0.7));
   form(ctx, [[1650, 1100], [1640, 742], [1880, 742], [1870, 1100]], 'rgba(176,226,222,0.34)', sh(1640, 0, 1700, 0, '#ffffff', 0.7));
 }
+/** We come slowly nearer. The fixed point lies high, so the heading stays in the picture */
+const FIXED = [960, 250];
+const nearer = (t, m) => 1 + 0.13 * lin(m.start, m.e, t);
+/** The lids of the jars as they lie on the screen now, for the way to the stove */
+export const jarLids = (t, s) => { const k = nearer(t, times(s)); return JARS.map(({ x, h }) => [FIXED[0] + (x - FIXED[0]) * k, FIXED[1] + (SHELF - h + 40 - FIXED[1]) * k]); };
 export function recipe(ctx, t, s) {
+  const m = times(s);
+  const open = q4(lin(beats(m).opens - 0.1, beats(m).opens + 0.95, t));
+  placed(ctx, (c) => cabinetDoor(c, t, s), nearer(t, m), FIXED, FIXED);
+  gloom(ctx, mix(760, 960, open), mix(380, 420, open), { near: 560, far: 1450, a: 0.62, tone: '#123643' });
+}
+function cabinetDoor(ctx, t, s) {
   const m = times(s);
   const b = beats(m);
   const open = q4(lin(b.opens - 0.1, b.opens + 0.95, t));
@@ -155,7 +165,6 @@ export function recipe(ctx, t, s) {
     if (x1 > 6) onQuad(ctx, page(2, (c) => door(c, t, s, m)), quad, { nu: 14, nv: 8, over: 1 });
     form(ctx, [[Math.max(0, x1), 0], [Math.max(0, x1) + 260 * Math.sin(a), 0], [Math.max(0, x1) + 260 * Math.sin(a), H], [Math.max(0, x1), H]], null, sh(Math.max(0, x1), 0, Math.max(0, x1) + 240, 0, '#04141a', 0.6 * (1 - open)));
   }
-  gloom(ctx, open > 0.5 ? 960 : 760, open > 0.5 ? 420 : 380, { near: 620, far: 1600, a: 0.48, tone: '#17404e' });
 }
 /** Steam comes out of the flask, puff after puff, and where it stands the card is already there */
 export const steamToCard = way(0.45, 1.25, (ctx, u, { t, s, next, before }) => {

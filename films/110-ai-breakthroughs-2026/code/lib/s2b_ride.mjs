@@ -1,7 +1,7 @@
 // Rows 2.40 to 2.42: inside the car, seen from its nose towards the back. First the two front seats, the wheel that turns by itself, the buckled belt round nobody, and your head between the seats.
 // Then between the seats to the back bench: you, and Tekedra Mawakana, who looks out of the window and counts down on her fingers until you say it.
 import {
-  art, blob, circlePts, form, halo, limb, lin, memo, mix, orb, osc, personF, plate, prng, q4, rrPts, sh, spoken, type, words, xo,
+  art, blob, circlePts, form, halo, limb, lin, memo, mix, orb, osc, personF, plate, prng, q4, rrPts, s2, sh, spoken, type, words, xo,
 } from '../../../../bausatz/index.mjs';
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { WHO } from './look.mjs';
@@ -13,7 +13,9 @@ const times = (s) => {
 };
 /** The side window: exactly 16:9, the interview opens out of it */
 export const PANE = { x: 1226, y: 150, w: 640, h: 360 };
-export const SCREEN = [PANE.x, PANE.y, PANE.w];
+const PANE_MIDDLE = [PANE.x + PANE.w / 2, PANE.y + PANE.h / 2];
+const NEARER = 1.09; // so much larger is the bench when the interview opens
+export const SCREEN = [PANE_MIDDLE[0] - (PANE.w / 2) * NEARER, PANE_MIDDLE[1] - (PANE.h / 2) * NEARER, PANE.w * NEARER];
 
 // ── outside: desert at night rushes past. x0 = the left edge of a pane, speed in px per second ──
 const dusk = (key, w, h) => memo(`2b dusk ${key}`, () => plate(w, h, (x, y) => 0.12 + 0.8 * Math.exp(-(((y - h * 0.74) / (h * 0.3)) ** 2)) * (y < h * 0.78 ? 1 : 0.35), [[0, '#141a48'], [0.35, '#3a3478'], [0.65, '#a8567a'], [1, '#ffae68']], { grain: 0.25, seed: 41 }));
@@ -61,7 +63,7 @@ const counted = (t, m) => {
   const steps = [m.knows + 0.0, m.knows + 0.62, m.knows + 1.18, m.say + 0.02]; // three, two, one, and now
   const moves = [[0, 3], [3, 2], [2, 1], [1, 0]];
   let pose = COUNT[0];
-  steps.forEach((start, i) => { if (t >= start - 0.12) pose = mixPose(COUNT[moves[i][0]], COUNT[moves[i][1]], xo(lin(start - 0.12, start + 0.14, t))); });
+  steps.forEach((start, i) => { if (t >= start - 0.12) pose = mixPose(COUNT[moves[i][0]], COUNT[moves[i][1]], s2(lin(start - 0.12, start + 0.14, t))); });
   return { pose, up: q4(lin(m.knows - 0.45, m.knows - 0.02, t)), beat: steps.reduce((sum, start) => sum + (t > start ? Math.exp(-(t - start) * 9) : 0), 0) };
 };
 /** Everything behind the front seats. only the drawing, no darkness in front: the picture of 2.40 looks at it through the gap between the seats */
@@ -116,8 +118,7 @@ function arm3(ctx, look, { x, y, h }, side) {
 }
 export function ride(ctx, t, s) {
   const m = times(s);
-  const drift = lin(m.back - 0.4, m.say + 1, t);
-  placed(ctx, (c) => backBench(c, t, s), 1 + 0.03 * drift, [1546, 330], [1546, 330]);
+  placed(ctx, (c) => backBench(c, t, s), 1 + (NEARER - 1) * lin(m.back + 0.85, s.r('2.42') - 0.35, t), PANE_MIDDLE, PANE_MIDDLE);
   // the shoulders of the front seats stay at the edges, dark
   form(ctx, (q) => blob(q, [[-60, 1160, 1], [-60, 760], [40, 700], [118, 800], [132, 1160, 1]]), '#120b22', sh(130, 800, 60, 860, '#c98a78', 0.6));
   gloom(ctx, 1240, 420, { near: 420, far: 1500, a: 0.58, tone: '#2c1a48' });
@@ -150,7 +151,8 @@ const GAP = { k: 0.73, from: [YOURS.x, 420], to: [946, 420] }; // the back bench
 /** pull 0..1 = the camera has glided between the seats: they and the wheel leave the picture */
 export function noDriver(ctx, t, s, { pull = 0 } = {}) {
   const m = times(s);
-  const k = Math.exp(mix(Math.log(GAP.k * (1 + 0.05 * lin(m.start, m.back, t))), Math.log(1.0), pull));
+  const nearer = 0.09 * lin(m.start, m.back + 0.85, t);
+  const k = Math.exp(mix(Math.log(GAP.k * (1 + 0.6 * nearer)), Math.log(1.0), pull));
   const lands = [mix(GAP.to[0], YOURS.x, pull), mix(GAP.to[1] + 5 * osc(t, 1, 0, 3), 420, pull)];
   placed(ctx, (c) => backBench(c, t, s, { names: pull > 0.6 }), k, GAP.from, lands);
   if (pull < 0.98) {
@@ -160,7 +162,7 @@ export function noDriver(ctx, t, s, { pull = 0 } = {}) {
     form(ctx, (q) => q.roundRect(888, 18, 120, 24, 12), '#fff1cf');
     ctx.restore();
   }
-  const out = 1 + 1.5 * pull;
+  const out = 1 + nearer + 1.5 * pull;
   const seat = (x, key, extra) => put(ctx, 960 + (x - 960) * out * (1 + pull * 0.7), 300 - 220 * pull, out, (c) => { c.drawImage(frontSeat(key), -380, 0, 760, 980); extra?.(c); });
   seat(456, 'left');
   seat(1440, 'right', (c) => { // the belt is closed over nobody

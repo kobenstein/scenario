@@ -7,7 +7,7 @@ import { hand, POSE } from '../../../../bausatz/hands.mjs';
 import { crowd } from './look.mjs';
 import { carpetNow, carpetPage, premiere } from './s2b_carpet.mjs';
 import { columns, PAPER } from './s2b_horns.mjs';
-import { box, contact, gloom, heard, inside, mid, onQuad, put, way } from './s2b_parts.mjs';
+import { box, contact, gloom, heard, inside, mid, onQuad, placed, put, way } from './s2b_parts.mjs';
 
 const FLOOR = 900;
 const UNIT = 7.5; // px for one per cent
@@ -109,7 +109,15 @@ function figure(c, t, m, flat = null) {
   headline(c, t, { squash, arms, flat, droop: ring(t - m.percent - 0.05, 2.4, 5) * lin(m.percent, m.percent + 0.2, t), lean: 0.05 * osc(t, 1, 0, 1.3) * (falls >= 1 ? 0.5 : 0.25) + 0.05 * shy });
   c.restore();
 }
+/** We come slowly nearer, the fixed point lies between the headline and the big number. Starts only when the rod stands */
+const FIXED = [1330, 560];
+const nearer = (t, s) => { const m = times(s); return 1 + 0.085 * lin(m.start + 0.9, m.e, t); };
 export function stilts(ctx, t, s, { rods = 1 } = {}) {
+  placed(ctx, (c) => scene(c, t, s, rods), nearer(t, s), FIXED, FIXED);
+}
+/** Where the rod stands on the screen: [x of its middle, y of a point, scale], for the way into the street */
+export const rodNow = (t, s, y) => { const k = nearer(t, s); return [FIXED[0] + (ROD.x + ROD.w / 2 - FIXED[0]) * k, FIXED[1] + (y - FIXED[1]) * k, k]; };
+function scene(ctx, t, s, rods) {
   const m = times(s);
   const { up, falls } = stands(t, m);
   ctx.drawImage(wall(), -20, -20, W + 40, H + 40);

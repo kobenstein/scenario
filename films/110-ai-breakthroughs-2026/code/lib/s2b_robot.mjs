@@ -14,17 +14,19 @@ const PINE = { base: '#1f5148', light: '#cdeec9', dark: '#0b2230' };
 const CARD = { base: '#b98550', light: '#ffe6b4', dark: '#4f3034' };
 const [HALF, TALL] = [0.4, 0.62];
 const HIGH = 0.95; // of the robot
+const mid3 = (a, b, u) => a.map((v, i) => mix(v, b[i], u));
 
 const times = (s) => {
   const [a, b, c] = [heard(s, '2.35'), heard(s, '2.36'), heard(s, '2.37')];
   return { start: s.r('2.35') - 0.3, fifteen: a('fifteen'), move: a('move in'), with: a('with you'), robot: s.r('2.36'), small: b('small'), dances: b('dances'), love: c('love'), until: c('until'), dark: c('in the dark'), bathroom: c('bathroom') };
 };
 const ABOVE = { eye: [-1.12, 2.5, 2.35], at: [0.02, 0.36, 0], f: 1330, cx: 1060, cy: 560 };
+const ABOVE_LATE = [-0.94, 2.26, 2.1];
 const LOW = { eye: [0.3, 0.66, 2.95], at: [0.1, 0.72, 0], f: 1330, cy: 560 };
 const viewAt = (t, m) => {
   const down = q4(lin(m.robot - 0.3, m.robot + 0.85, t));
   const slow = s2(lin(m.start, m.robot, t));
-  const a = { ...ABOVE, eye: mid(ABOVE.eye, [-1.0, 2.34, 2.2], slow) };
+  const a = { ...ABOVE, eye: mid(ABOVE.eye, ABOVE_LATE, slow) };
   const b = { ...LOW, eye: mid(LOW.eye, [0.2, 0.62, 2.7], s2(lin(m.robot + 0.6, m.love + 1.4, t))) };
   return camera(between(a, b, down));
 };
@@ -81,13 +83,15 @@ function fridge(ctx, cam, on) {
 
 // ── the cardboard box ──
 /** Its four walls hang on their feet: down 0 = upright, 1 = lying on the floor. lid 0..1 = its flaps have lifted */
-function cardboard(ctx, cam, { lid, down, back, front, open }) {
+function cardboard(ctx, cam, { lid, down, back, front }) {
   const walls = [ // foot line from, to, and the way it falls
     { a: [-HALF, -HALF], b: [HALF, -HALF], out: [0, -1], behind: 1 }, { a: [-HALF, HALF], b: [-HALF, -HALF], out: [-1, 0], behind: 1 },
     { a: [HALF, -HALF], b: [HALF, HALF], out: [1, 0], behind: cam.eye[0] < HALF ? 1 : 0 }, { a: [-HALF, HALF], b: [HALF, HALF], out: [0, 1], behind: 0 },
   ];
-  walls.forEach(({ a, b, out, behind }, i) => {
-    if ((behind && !back) || (!behind && !front)) return;
+  // closed, the two side flaps lie under the other two
+  for (const i of lid < 0.7 ? [1, 2, 0, 3] : [0, 1, 2, 3]) {
+    const { a, b, out, behind } = walls[i];
+    if ((behind && !back) || (!behind && !front)) continue;
     const fall = (Math.PI / 2) * down;
     const top = (p, h) => [p[0] + out[0] * Math.sin(fall) * h, Math.max(0.004, Math.cos(fall) * h), p[1] + out[1] * Math.sin(fall) * h];
     const [A, B, C, D] = [top(a, 0), top(b, 0), top(b, TALL), top(a, TALL)];
@@ -101,8 +105,8 @@ function cardboard(ctx, cam, { lid, down, back, front, open }) {
     const swing = mix(-Math.PI / 2, 0.62 + 0.1 * i, lid) + fall;
     const long = 0.38;
     const hinge = (p) => [p[0] + out[0] * Math.sin(fall) * TALL + out[0] * Math.sin(swing) * long, Math.max(0.006, Math.cos(fall) * TALL + Math.cos(swing) * long), p[1] + out[1] * Math.sin(fall) * TALL + out[1] * Math.sin(swing) * long];
-    if (open || lid > 0 || i % 3 === 0) cam.face(ctx, [D, C, hinge(b), hinge(a)], '#c8955c', cam.sh(D, hinge(b), CARD.light, 0.75), cam.sh(hinge(a), C, CARD.dark, 0.3 + 0.3 * lid));
-  });
+    cam.face(ctx, [D, C, hinge(b), hinge(a)], '#c8955c', cam.sh(D, hinge(b), CARD.light, 0.75), cam.sh(hinge(a), C, CARD.dark, 0.3 + 0.3 * lid));
+  }
 }
 export const lidOnScreen = (cam) => [[-HALF, TALL, -HALF], [HALF, TALL, -HALF], [HALF, TALL, HALF], [-HALF, TALL, HALF]].map((p) => cam.put(p).slice(0, 2));
 
@@ -121,10 +125,9 @@ function you(ctx, cam, t, m) {
   if (cam.eye[1] < 2.1) shadowOn(ctx, cam, at, 1.72, [1.1, -0.35], (c) => personF(c, 0, 0, 1000, { look: flatLook('#0c2a30'), back: 1, lean: sway }), 0.4 * side);
   put(ctx, x, y, (k * 1.72) / 1000, (c) => {
     const hop = -14 * dancing * Math.abs(Math.sin(Math.PI * beat));
-    personF(c, 0, hop, 1000, { ...WHO.you, t, back: 1, away: 1, arms: dancing > 0.02 ? 'none' : 'down', lean: sway, ph: beat / 2, amp: 0.3 * dancing, nod: -0.2, l: 1, r: 0.25, shade: 1, turn: mix(0.5, 0.2, side) });
-    if (dancing > 0.02) {
-      for (const s of [-1, 1]) arm(c, WHO.you.look, [s * 98 + sway, -768 + hop], [s * mix(150, 250, dancing) + sway, mix(-500, mix(-560, -900, up(s)), dancing) + hop], { bend: s * mix(-1, 1, up(s)), rim: -1, lit: s < 0 ? 1 : 0.4 });
-    }
+    personF(c, 0, hop, 1000, { ...WHO.you, t, back: 1, away: 1, arms: 'none', lean: sway, ph: beat / 2, amp: 0.3 * dancing, nod: -0.2, l: 1, r: 0.25, shade: 1, turn: mix(0.5, 0.2, side) });
+    // they hang down, until he begins to dance too
+    for (const s of [-1, 1]) arm(c, WHO.you.look, [s * 98 + sway, -768 + hop], [s * mix(132, 250, dancing) + sway, mix(-448, mix(-560, -900, up(s)), dancing) + hop], { bend: s * mix(-0.8, mix(-1, 1, up(s)), dancing), rim: -1, lit: s < 0 ? 1 : 0.4 });
   });
 }
 /** 2.35 and 2.36 in one go. on 0..1 = the lamp of the fridge */
@@ -143,7 +146,8 @@ export function kitchenDance(ctx, t, s, { on = 1, lid = null } = {}) {
   // the box lies in the light of the fridge and throws its shadow to the right
   const shade = (h) => [[-HALF, 0.003, HALF], [HALF, 0.003, HALF], [HALF, 0.003, -HALF], [HALF + 1.1 * h, 0.003, -HALF - 0.25 * h], [HALF + 1.1 * h, 0.003, HALF - 0.25 * h]];
   if (down < 1) cam.face(ctx, shade(1 - down), 'rgba(8,30,36,0.62)');
-  const opts = { down, lid: Math.max(lifts, knock), open: lifts > 0.02 };
+  const opts = { down, lid: Math.max(lifts, knock) };
+  if (down < 0.4 && opts.lid > 0) cam.face(ctx, [[-HALF, 0.004, -HALF], [HALF, 0.004, -HALF], [HALF, 0.004, HALF], [-HALF, 0.004, HALF]], '#1f1020'); // the bottom of the box
   cardboard(ctx, cam, { ...opts, back: true, front: false });
   // his shadow and yours dance on the wall, twice as big
   const wide = s2(lin(m.robot + 0.45, m.robot + 0.95, t)) * on;
@@ -160,10 +164,14 @@ export function kitchenDance(ctx, t, s, { on = 1, lid = null } = {}) {
     form(ctx, (q) => q.ellipse(x + 0.18 * k, y, 0.42 * k, 0.07 * k, 0, 0, 6.29), 'rgba(8,30,36,0.6)');
     const showing = () => dancer(ctx, x, y, HIGH * k, { pose, l: 1, r: 0.12, strip: 1 });
     if (!inBox) showing();
-    else if (t > m.move + 0.1) { // his head is in there, only the strip shines out of the dark
+    else { // it is dark in there. His head comes up, only the strip shines
       const hole = cam.outline([[-HALF, TALL, -HALF], [HALF, TALL, -HALF], [HALF, TALL, HALF], [-HALF, TALL, HALF]]);
+      ctx.save();
+      ctx.globalAlpha *= s2(lin(0.5, 0.95, lifts));
       form(ctx, hole, '#3a2030', sh(...cam.put([-HALF, TALL, -HALF]).slice(0, 2), ...cam.put([HALF, TALL, HALF]).slice(0, 2), '#150a1c', 0.7));
-      const eyes = cam.put([0.02, TALL - 0.08, 0.02]);
+      ctx.restore();
+      const comes = q4(lin(m.move - 0.1, m.move + 0.26, t));
+      const eyes = cam.put([0.02, TALL - 0.08 - 0.6 * (1 - comes), 0.02 + 0.3 * (1 - comes)]);
       inside(ctx, hole, (q) => { form(q, circlePts(eyes[0], eyes[1] + 0.02 * k, 0.13 * eyes[2], 40), '#c9d2d8', sh(eyes[0] - 0.13 * k, 0, eyes[0] + 0.05 * k, 0, '#ffffff', 0.8)); stripAlone(q, [eyes[0], eyes[1] + 0.05 * k, 0.17 * eyes[2], 0], lin(m.move + 0.1, m.move + 0.3, t)); });
     }
   }
@@ -171,11 +179,14 @@ export function kitchenDance(ctx, t, s, { on = 1, lid = null } = {}) {
   // two small arms over the front rim, one after the other
   if (inBox) {
     [-1, 1].forEach((side, i) => {
-      const u = bk(lin(m.move + 0.06 + 0.24 * i, m.move + 0.34 + 0.24 * i, t), 1.5);
-      if (u <= 0) return;
+      const out = s2(lin(m.move + 0.02 + 0.24 * i, m.move + 0.24 + 0.24 * i, t)); // up out of the dark to the rim first, then over it
+      const u = bk(lin(m.move + 0.16 + 0.24 * i, m.move + 0.44 + 0.24 * i, t), 1.5);
+      if (out < 0.1) return;
       const P = (X, Y, Z) => cam.put([X, Y, Z]);
-      const [rim, tip, from] = [P(side * 0.17, TALL + 0.05 * u, HALF), P(side * 0.17, TALL - 0.2 * u, HALF + 0.05), P(side * 0.13, TALL + 0.02, 0.12)];
-      const r = 0.05 * rim[2];
+      const from = P(side * 0.13, TALL + 0.02, 0.12);
+      const rim = mid3(from, P(side * 0.17, TALL + 0.05 * u, HALF), out);
+      const tip = mid3(rim, P(side * 0.17, TALL - 0.2 * u, HALF + 0.05), Math.min(1, u * 3) * out);
+      const r = 0.05 * rim[2] * out;
       ctx.save();
       form(ctx, limb([from.slice(0, 2), rim.slice(0, 2)], [r * 0.9, r * 1.1], 20), '#cfd6dc', sh(rim[0] - r * 2, 0, rim[0] + r, 0, '#ffffff', 0.9), sh(from[0], from[1], rim[0], rim[1], '#56607e', 0.6));
       form(ctx, limb([[tip[0] + r * 0.7, tip[1] + r * 0.6], [rim[0] + r * 0.7, rim[1] + r * 0.6]], [r, r * 1.05], 16), 'rgba(60,34,36,0.5)');
@@ -193,7 +204,7 @@ export function kitchenDance(ctx, t, s, { on = 1, lid = null } = {}) {
 /** The white frame of the goal folds up and becomes the rim of the box: the gym inside it turns into the lid */
 export const goalToBox = way(0.3, 1.15, (ctx, u, { t, s, next }) => {
   const m = times(next);
-  const cam = camera({ ...ABOVE, eye: mid(ABOVE.eye, [-1.0, 2.34, 2.2], s2(lin(m.start, m.robot, t))) });
+  const cam = camera({ ...ABOVE, eye: mid(ABOVE.eye, ABOVE_LATE, s2(lin(m.start, m.robot, t))) });
   kitchenDance(ctx, t, next, { lid: 0 });
   const [x0, y0, x1, y1] = goalOnScreen(t, s);
   const close = s2(lin(0, 0.3, u)); // what lies outside the posts is folded away first

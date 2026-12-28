@@ -58,11 +58,15 @@ const roofs = () => art('2b sill roofs', 3200, 420, (c) => {
     }
   }
 });
-const sillBoard = () => art('2b sill board', 2400, 420, (c) => {
-  form(c, box(0, 0, 2400, 420), '#7a4a5e', sh(0, 0, 0, 170, '#ffc99a', 0.65), sh(2400, 0, 900, 0, '#2c1638', 0.75));
+/** The board repeats every 480 px, so that it can run on without an end. Its light and its dark end stand still, see sill() */
+const sillBoard = () => art('2b sill board', 2880, 420, (c) => {
+  form(c, box(0, 0, 2880, 420), '#7a4a5e', sh(0, 0, 0, 170, '#ffc99a', 0.65));
   const random = prng(46);
-  for (let i = 0; i < 34; i++) { const [x, y, w] = [random() * 2400, 14 + random() * 205, 160 + 420 * random()]; form(c, limb([[x, y], [x + w / 2, y + 4 * random()], [x + w, y]], [0.8, 1.8, 0.8], 12), 'rgba(50,22,52,0.4)'); }
-  form(c, box(0, 226, 2400, 200), '#432440', sh(0, 226, 0, 262, '#e8a083', 0.8), sh(0, 420, 0, 280, '#180c22', 0.8));
+  for (let i = 0; i < 9; i++) {
+    const [x, y, w, bend] = [random() * 480, 14 + random() * 205, 160 + 300 * random(), 4 * random()];
+    for (let n = -1; n < 6; n++) form(c, limb([[x + n * 480, y], [x + n * 480 + w / 2, y + bend], [x + n * 480 + w, y]], [0.8, 1.8, 0.8], 12), 'rgba(50,22,52,0.4)');
+  }
+  form(c, box(0, 226, 2880, 200), '#432440', sh(0, 226, 0, 262, '#e8a083', 0.8), sh(0, 420, 0, 280, '#180c22', 0.8));
 });
 
 /** The line as one long run: evenly over the things, a little slower over the flask, and out on the right */
@@ -103,7 +107,8 @@ export function sill(ctx, t, s, { tap = true } = {}) {
     form(c, box(-400, 188, 5200, 34), '#4c2a4e', sh(0, 222, 0, 200, '#ffb98a', 0.5));
     form(c, box(-400, 704, 5200, 60), '#5a3352', sh(0, 704, 0, 730, '#ffcf9f', 0.75), sh(0, 764, 0, 736, '#1a0e28', 0.6));
     c.restore();
-    c.drawImage(sillBoard(), -((cx * 1) % 480) - 40, 744);
+    c.drawImage(sillBoard(), -(cx % 480) - 40, 744);
+    form(c, box(-40, 744, W + 80, 420), null, sh(W + 420, 0, 860, 0, '#2c1638', 0.75));
     c.save();
     c.translate(-cx, 0);
     // long shadows, away from the lamp and towards us

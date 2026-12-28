@@ -15,7 +15,7 @@ const TEAL = { base: '#27686a', light: '#d9f0c4', dark: '#0f2c38' };
 
 // ── the camera: along the benches, then backwards through the goal ──
 const BENCH = { eye: [-1.35, 1.5, 6.3], at: [-2.62, 1.45, 0], f: 1080, cy: 560 };
-const BENCH_LATE = { eye: [-1.15, 1.46, 6.5], at: [-2.5, 1.45, 0], f: 1080, cy: 560 };
+const BENCH_LATE = { eye: [-0.95, 1.42, 6.75], at: [-2.45, 1.45, 0], f: 1080, cy: 560 };
 const GOAL = { eye: [0.5, 0.72, 12.3], at: [0.12, 1.28, 0], f: 1330, cy: 520 };
 const GOAL_LATE = { eye: [0.34, 0.7, 11.9], at: [0.12, 1.28, 0], f: 1330, cy: 520 };
 const PLANE = 7.9; // where the goal stands
@@ -167,11 +167,13 @@ function shooter(ctx, cam, t, m) {
 }
 const YOU = { x: -0.72, z: PLANE - 0.55, h: 1.78 };
 function keeper(ctx, cam, t, m) {
-  const shift = 0.07 * Math.sin(t * 2.3) * ramp(m.protects, m.you, t);
+  // we back away right past you: you step in from the left, or you would fill the picture from one frame to the next
+  const steps = -2.3 * (1 - s2(lin(0.4, 3.4, cam.depth([YOU.x, 0, YOU.z]))));
+  const shift = steps + 0.07 * Math.sin(t * 2.3) * ramp(m.protects, m.you, t);
   const [x, y, k, depth] = cam.put([YOU.x + shift, 0, YOU.z]);
-  if (depth < 0.6) return;
+  if (depth < 0.4) return;
   const crouch = ramp(m.protects, m.you + 0.2, t);
-  shadowOn(ctx, cam, [YOU.x + shift, 0.005, YOU.z], YOU.h, [-0.05, 2.4], (c) => form(c, (q) => blob(q, [[-130, 0, 1], [-160, -500], [-110, -800], [0, -1000], [110, -800], [160, -500], [130, 0, 1]]), '#24121f'), 0.6);
+  shadowOn(ctx, cam, [YOU.x + shift, 0.005, YOU.z], YOU.h, [-0.05, Math.min(2, Math.max(0.1, (depth - 0.5) / YOU.h))], (c) => form(c, (q) => blob(q, [[-130, 0, 1], [-160, -500], [-110, -800], [0, -1000], [110, -800], [160, -500], [130, 0, 1]]), '#24121f'), 0.6);
   scaled(ctx, x, y, (k * YOU.h) / 1000, (c) => {
     const dip = 34 * crouch + 5 * osc(t, 1, 0, 2.6);
     const [sway, wide] = [10 * Math.sin(t * 2.3), mix(170, 268, crouch)];
@@ -244,11 +246,9 @@ export function gym(ctx, t, s, { on = () => 1 } = {}) {
   hall(ctx, cam);
   board(ctx, cam, t, m);
   benches(ctx, cam, t, on);
-  const there = t > m.whether - 0.4;
-  if (there) {
-    shooter(ctx, cam, t, m);
-    const behind = cam.eye[2] > PLANE + 0.4;
-    if (behind) posts(ctx, cam);
+  shooter(ctx, cam, t, m); // he stands there from the beginning, far away
+  if (t > m.whether - 0.4) {
+    if (cam.eye[2] > PLANE + 0.4) posts(ctx, cam);
     keeper(ctx, cam, t, m);
     goal(ctx, cam, t);
   }

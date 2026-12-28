@@ -7,7 +7,7 @@ import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { WHO } from './look.mjs';
 import { columns, PAPER } from './s2b_horns.mjs';
 import { arm, box, camera, contact, gloom, grow, heard, inside, mid, onWallQuad, page, placed, put, ramp, spreading, through, way } from './s2b_parts.mjs';
-import { ROD, rodArt, stilts } from './s2b_stilts.mjs';
+import { ROD, rodArt, rodNow, stilts } from './s2b_stilts.mjs';
 
 const times = (s) => {
   const [a, b] = [heard(s, '2.54'), heard(s, '2.55')];
@@ -17,7 +17,7 @@ const times = (s) => {
 // ── the street with the page ──
 const [A, B] = [[-4.5, 1.7], [0.95, -2.5]]; // where the page stands on the pavement: [X, Z] of its near and its far edge
 const [LOW, HIGH] = [0.14, 4.35];
-const view = (t, m) => { const u = lin(m.start, m.e, t); return camera({ eye: [mix(0.05, 0.4, u), 1.5, mix(6.35, 6.05, u)], at: [0.25, 1.78, 0], f: 1500, cx: 960, cy: 500 }); };
+const view = (t, m) => { const u = lin(m.start, m.e, t); return camera({ eye: [mix(-0.5, 0.72, u), 1.5, mix(6.95, 5.95, u)], at: [0.25, 1.78, 0], f: 1500, cx: 960, cy: 500 }); };
 const pageQuad = (cam) => [[A, HIGH], [B, HIGH], [B, LOW], [A, LOW]].map(([[x, z], y]) => cam.put([x, y, z]).slice(0, 2));
 /** 1500 × 930. shows = how much of each line is printed, 0..1 */
 const front = (ctx, shows) => {
@@ -129,7 +129,8 @@ export const rodToPage = way(0.35, 1.25, (ctx, u, { t, s, next }) => {
   const quad = pageQuad(view(t, m));
   stilts(ctx, t, s, { rods: 0 });
   // first the foot goes to the left edge, then below the picture, then up again under the page
-  const foot = [mix(ROD.x + ROD.w / 2, -260, q4(Math.min(1, u / 0.5))), mix(1140, 1190, falls)];
+  const [stood, low, large] = rodNow(t, s, 1140);
+  const foot = [mix(stood, -260, q4(Math.min(1, u / 0.5))), mix(low, 1190, falls)];
   const angle = mix(-Math.PI / 2, 0.015, falls);
   const dir = [Math.cos(angle), Math.sin(angle)];
   const reach = 2900;
@@ -143,8 +144,7 @@ export const rodToPage = way(0.35, 1.25, (ctx, u, { t, s, next }) => {
     ctx.save();
     ctx.translate(foot[0], foot[1]);
     ctx.rotate(angle + Math.PI / 2);
-    const slim = mix(1, 0.42, falls);
-    ctx.scale(slim, 1);
+    ctx.scale(mix(large, 0.42, falls), large);
     ctx.drawImage(rodArt(), -ROD.w / 2, -1240, ROD.w, 1240);
     ctx.drawImage(rodArt(), -ROD.w / 2, -2470, ROD.w, 1240);
     ctx.restore();
@@ -152,6 +152,7 @@ export const rodToPage = way(0.35, 1.25, (ctx, u, { t, s, next }) => {
 });
 
 // ── the present, looked into from above ──
+const [CLOSE, HEIGHT] = [1.09, 300]; // so much nearer we are at the end, and the height on the screen that stays where it is
 const TRAY = [[356, 300], [1564, 300], [1830, 1130], [90, 1130]];
 const HOLE = { x: 960, y: 610, w: 470, h: 330 };
 const holePts = (more = 0) => rrPts(HOLE.x - HOLE.w / 2 - more, HOLE.y - HOLE.h / 2 - more, HOLE.w + 2 * more, HOLE.h + 2 * more, 44 + more, 96);
@@ -169,9 +170,9 @@ const velvet = () => art('2b velvet', W, H, (c) => {
 export function lookInto(ctx, t, s, { finger = 1 } = {}) {
   const m = times(s);
   const lift = q4(lin(m.nobody - 0.5, m.nobody + 0.12, t));
-  const drift = lin(m.far, m.e, t);
+  const nearer = mix(1, CLOSE, lin(m.far, m.e, t));
   ctx.save();
-  ctx.translate(960, 600); ctx.scale(1 + 0.035 * drift, 1 + 0.035 * drift); ctx.translate(-960, -600);
+  ctx.translate(960, HEIGHT); ctx.scale(nearer, nearer); ctx.translate(-960, -HEIGHT);
   form(ctx, box(-80, -80, W + 160, H + 160), '#2c2740', sh(1900, 100, 1000, 700, '#7d6a80', 0.6));
   // the walls of the box, then the velvet
   form(ctx, [[300, 268], [1620, 268], [1960, 1200], [-40, 1200]], '#80589a', sh(1900, 400, 900, 500, '#ffe2c4', 0.75), sh(0, 1000, 500, 700, '#2a1a44', 0.7));
@@ -229,4 +230,6 @@ export const intoTheBox = way(0.3, 1.0, (ctx, u, { t, s, next }) => {
   through(ctx, spreading(gift, opens), page(1, (c) => placed(c, (q) => lookInto(q, t, next), share * size, [960, 610], to)), lin(0.3, 0.4, u));
 });
 /** The outline of the hollow as it lies on the screen in the last moments, for the way to the door */
-export const hollowNow = () => holePts().map(([x, y]) => [960 + (x - 960) * 1.035, 600 + (y - 600) * 1.035]);
+export const hollowNow = () => holePts().map(([x, y]) => [960 + (x - 960) * CLOSE, HEIGHT + (y - HEIGHT) * CLOSE]);
+/** and its middle */
+export const HOLLOW = [960, HEIGHT + (HOLE.y - HEIGHT) * CLOSE];

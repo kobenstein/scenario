@@ -232,10 +232,10 @@ export const viewAt = (t, s) => {
   const m = times(s);
   const u = q4(lin(m.a + 0.16, m.sars + 0.1, t));
   const k = mix(150 / BIG.sars.r, 1, u);
-  const push = 0.034 * s2(lin(m.sars, m.e + 0.4, t));
+  const push = 0.14 * lin(m.sars, m.e + 0.4, t);
   const [x, y] = [mix(1120, BIG.sars.x, u), mix(470, BIG.sars.y, u)];
   const z = k * (1 + push);
-  return { k: z, x: x - BIG.sars.x * k - 960 * k * push, y: y - BIG.sars.y * k - 470 * k * push };
+  return { k: z, x: x - BIG.sars.x * k - 960 * k * push, y: y - BIG.sars.y * k - 740 * k * push }; // the fixed point lies low, so the line on the frame stays above the player's bar
 };
 const sweepAt = (t, m) => mix(IN.x - 60, IN.x + IN.w + 70, s2(lin(m.so - 0.1, m.drew + 0.35, t)));
 
@@ -251,7 +251,7 @@ export function portrait(ctx, t, s, { bare = false, gone = 0 } = {}) {
       q.drawImage(paper(), IN.x, IN.y);
       q.drawImage(boards(), IN.x, IN.y + IN.h - 132, IN.w, 150);
       const shine = 1 + 0.05 * Math.sin(t * 7) + 0.03 * Math.sin(t * 13);
-      halo(q, LAMP[0] - 200 * swing, LAMP[1], 560 * shine, '#ff9f4a', 0.34, { grain: 0.2 });
+      halo(q, LAMP[0] - 200 * swing, LAMP[1], 560 * shine, '#ff9f4a', 0.34 * (1 + 0.16 * Math.sin(t * 5.3) + 0.1 * Math.sin(t * 8.7 + 1)), { grain: 0.2 });
       const lampX = LAMP[0] - Math.sin(swing) * 200;
       const shadow = (who, deep) => { // thrown down and away from the candles onto the wallpaper
         if (who.hidden) return;

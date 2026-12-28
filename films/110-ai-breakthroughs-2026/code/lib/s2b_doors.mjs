@@ -20,7 +20,7 @@ const GAP = 3.05; // metres from one car to the next
 const COUNT = 9;
 /** Second at which door i falls shut: the far ones first, then nearer and nearer. i = 0 is the car right in front of us */
 const shutsAt = (i, m) => m.first + (COUNT - 1 - i - 2) * EVERY;
-const viewAt = (t, m) => camera({ eye: [1.75 - 0.4 * lin(m.start, m.me, t), 2.75, 6.6], at: [-2.9, 0.2, -4.6], f: 1330, cx: 930, cy: 600 });
+const viewAt = (t, m) => camera({ eye: [2.0 - 0.95 * lin(m.start, m.me, t), 2.75, 6.7 - 0.3 * lin(m.start, m.me, t)], at: [-2.9, 0.2, -4.6], f: 1330, cx: 930, cy: 600 });
 /** They stand side by side and look to the right, the row runs away from us to the left, so every door can be seen */
 const spot = (i) => ({ x: 0.5 - i * 2.5, z: 0.6 - i * GAP });
 function yard(ctx, cam, t, m) {
@@ -140,7 +140,7 @@ export function backSeat(ctx, t, s, { opens = 1 } = {}) {
     c.save();
     c.globalAlpha *= 0.2;
     c.globalCompositeOperation = 'screen';
-    outside(c, t, { x: 100, y: 60, w: 1760, h: 1000 }, 520, 6);
+    outside(c, t, { x: 100, y: 60, w: 1760, h: 1000 }, 680, 6);
     c.restore();
     const pass = ((t - 521.6) * 0.55) % 1;
     halo(c, mix(-300, 2300, pass < 0 ? pass + 1 : pass), 260, 520, '#ffc78f', 0.38, { flat: 1.6, grain: 0.3 });

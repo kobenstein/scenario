@@ -9,7 +9,7 @@ import { danceAt, dancer } from './s2b_dancer.mjs';
 import { doorInTheHall, hallway } from './s2b_robot.mjs';
 
 const times = (s) => { const w = heard(s, '2.38'); return { start: s.r('2.38') - 0.4, sale: w('sale'), china: w('China'), under: w('under'), dollars: w('dollars'), e: s.r('2.39') }; };
-const viewAt = (t, m) => { const u = lin(m.start, m.e + 0.6, t); return camera({ eye: [mix(3.1, 2.75, u), 1.34, mix(3.35, 3.15, u)], at: [-1.02, 1.86, -0.4], f: 1240, cx: 930, cy: 590 }); };
+const viewAt = (t, m) => { const u = lin(m.start, m.e + 0.6, t); return camera({ eye: [mix(3.3, 2.6, u), 1.34, mix(3.55, 3.0, u)], at: [-1.02, 1.86, -0.4], f: 1240, cx: 930, cy: 590 }); };
 const GLASS = { x0: -6.2, x1: 1.5, y0: 0.42, y1: 2.55 };
 const SIGN = { x0: -5.5, x1: 0.35, y0: 2.74, y1: 3.78 };
 const PINK = '#ff8fd0';
@@ -39,12 +39,15 @@ function sign(ctx, quad, t, m, on) {
 }
 /** The narrow sign that stands out from the wall far down the street: C H I N A, one letter under the other */
 function china(ctx, cam, t, m) {
-  const on = t < m.china - 0.1 ? 0 : Math.min(1, 0.25 + 0.75 * lin(m.china - 0.1, m.china + 0.12, t));
+  const on = lin(m.china - 0.1, m.china + 0.1, t);
   const [x, z0, z1, y0, y1] = [-6.7, 0.15, 1.28, 0.95, 5.2];
   cam.face(ctx, [[x, y0, z0], [x, y0, z1], [x, y1, z1], [x, y1, z0]], '#1a1140', cam.sh([x, y1, z0], [x, y0, z1], '#5a3a8c', 0.5));
   const [cx, , k] = cam.put([x, 3, (z0 + z1) / 2]);
   if (on > 0.02) halo(ctx, cx, cam.put([x, 3, 0.6])[1], 2.6 * k, '#ffb35c', 0.5 * on, { grain: 0.25 });
-  ['C', 'H', 'I', 'N', 'A'].forEach((letter, i) => { const [, y] = cam.put([x, y1 - 0.72 - i * 0.79, 0.6]); type(ctx, letter, cx, y, { size: 0.86 * k, align: 'center', color: on > 0.02 ? '#ffe9c4' : '#4a3a70', a: Math.max(0.5, on) }); });
+  ['C', 'H', 'I', 'N', 'A'].forEach((letter, i) => { // dark letters first, their light comes over them
+    const [, y] = cam.put([x, y1 - 0.72 - i * 0.79, 0.6]);
+    for (const [color, a] of [['#4a3a70', 0.5], ['#ffe9c4', on]]) if (a > 0) type(ctx, letter, cx, y, { size: 0.86 * k, align: 'center', color, a });
+  });
 }
 const lantern = (ctx, x, y, r, t, i) => put(ctx, x, y, 1, (c) => {
   halo(c, 0, r, r * 3.4, '#ff9f4a', 0.4, { grain: 0.2 });
