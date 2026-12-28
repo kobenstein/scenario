@@ -97,7 +97,7 @@ function base(ctx, S, dawn) { // the body of the couch, its side towards us, lit
 /** The morning over all of it, and the dark away from the window */
 function air(ctx, S, dawn) {
   halo(ctx, 960, S.Y(1.2, 3), 900, '#ffd29a', 0.3 * dawn, { grain: 0.35 });
-  gloom(ctx, 960, 360, { a: mix(0.6, 0.35, dawn), near: 480, far: 1350, tone: '#1c3a52' });
+  gloom(ctx, 960, 360, { a: mix(0.6, 0.72, dawn), near: 400, far: 1250, tone: '#1c3a52' });
 }
 export function dawnScene(ctx, t, s) {
   const m = times(s);
@@ -192,6 +192,9 @@ function dawnPeople(ctx, t, m, S, dawn) {
 export const PAGE = { x: 800, y: 486, w: 716 };
 const WORD = 'EARLY';
 const BIG = 346;
+const CLOSER = 1.05; // how far the camera has leant in at the end
+/** How large the word is on the screen when S.15 ends, for a word drawn in 1000 units */
+export const WORD_SCALE = (PAGE.w * 1.03 * CLOSER) / 1000;
 /** The room behind her, out of focus, with the morning in it */
 const behind = () => soft('5 early room', W, H, (c) => {
   const S = stage({ x: 0.6, h: 1.5, d: 0.2, yh: 420, f: 1250 });
@@ -248,6 +251,10 @@ export function earlyScene(ctx, t, s, { word = 1 } = {}) {
   const drawn = 0.5 * s2(lin(m.its - 0.5, m.its + 0.5, t)) + 0.5 * gold; // the light goes out of the page and into the letters
   const u = s2(lin(m.b - 0.5, m.e, t));
   ctx.drawImage(behind(), -10 - 50 * u, -14 - 6 * u, W + 80, H + 45);
+  ctx.save(); // we lean in to the word, the room behind her stays where it is
+  ctx.translate(PAGE.x, PAGE.y);
+  ctx.scale(1 + (CLOSER - 1) * u, 1 + (CLOSER - 1) * u);
+  ctx.translate(-PAGE.x, -PAGE.y);
   const high = 2350;
   const place = [PAGE.x, PAGE.y, PAGE.w * (1 + 0.03 * u)];
   const feet = PAGE.y - (PAGE.w * PAGE_RATIO) / 2 + 0.955 * high;
@@ -273,6 +280,18 @@ export function earlyScene(ctx, t, s, { word = 1 } = {}) {
   const breath = gold * (1 + 0.05 * osc(t, 1, 1.4, 1.1));
   halo(ctx, PAGE.x, PAGE.y + 10, 900, '#ffb648', 0.6 * breath, { flat: 0.62, grain: 0.3 });
   halo(ctx, 1520, 580, 380, '#ffb84e', 0.4 * breath, { grain: 0.4 });
+  if (gold > 0) { // dust rises in its light
+    ctx.fillStyle = '#ffe3a0';
+    for (let i = 0; i < 54; i++) {
+      const life = ((t - m.early) * (0.2 + 0.013 * (i % 9)) + i * 0.618) % 1;
+      const x = PAGE.x + 560 * Math.sin(i * 12.9) + 26 * Math.sin(t * 0.9 + i);
+      ctx.globalAlpha = 0.75 * gold * Math.sin(Math.PI * life);
+      ctx.beginPath();
+      ctx.arc(x, PAGE.y + 210 - 460 * life - 40 * Math.sin(i * 7.7), 1.8 + (i % 4), 0, 7);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
   if (word > 0) {
     onPage(ctx, ...place, t, (c) => {
       c.globalAlpha *= word;
@@ -280,6 +299,7 @@ export function earlyScene(ctx, t, s, { word = 1 } = {}) {
       early(c, t, m, gold);
     });
   }
+  ctx.restore();
 }
 
 // ── S.13 ⇒ S.14: the smooth paper tips back and is the couch you sit on ──

@@ -6,7 +6,7 @@ import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { B, balloon, crew, onRung } from './balloon.mjs';
 import { AMBER, GOLD, WHO } from './look.mjs';
 import { arm, blade, contact, gloom, heaps, heard, inside, still, way } from './s5_parts.mjs';
-import { earlyScene, PAGE, wordInGold } from './s5_dawn.mjs';
+import { earlyScene, PAGE, WORD_SCALE, wordInGold } from './s5_dawn.mjs';
 import { star } from './star.mjs';
 
 export const HORIZON = 742;
@@ -263,7 +263,7 @@ export const wordToHorizon = way(0.2, 1.2, (ctx, u, { after, t, s }) => {
   ctx.save();
   ctx.globalAlpha *= 1 - s2(lin(0.62, 0.9, u));
   ctx.translate(x, y);
-  const k = (PAGE.w * 1.03) / 1000;
+  const k = WORD_SCALE;
   ctx.scale(k * mix(1, 7.5, thin ** 1.6), k * mix(1, 0.05, thin));
   wordInGold(ctx, s);
   ctx.restore();

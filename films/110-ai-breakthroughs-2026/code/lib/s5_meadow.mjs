@@ -138,5 +138,5 @@ export function meadowScene(ctx, t, s) {
     heaps(ctx, list, [GREEN.deep, '#24503a', mixHex(GREEN.dark, GREEN.mid, 0.5)][k], (q, { x, long, p }) => blade(q, x, H + 40, long + 40, 26 * osc(t, 2.7, p) + 20, 9));
   }
   ctx.restore();
-  gloom(ctx, 860, 500, { a: 0.72, near: 360, far: 1300, tone: '#35607a' }); // late afternoon: the light stays with you and the numbers
+  gloom(ctx, 860, 500, { a: 0.85, near: 340, far: 1250, tone: '#2f5873' }); // late afternoon: the light stays with you and the numbers
 }

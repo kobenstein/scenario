@@ -132,7 +132,7 @@ export function roomScene(ctx, t, s) {
   }
   if (near > 0) {
     halo(ctx, 40, 420, 1100, '#d7ecff', 0.32 * near, { grain: 0.35 }); // the screen shines on her from the left
-    gloom(ctx, 820, 440, { a: 0.6 * near, near: 380, far: 1300, tone: '#3a4470' });
+    gloom(ctx, 900, 440, { a: 0.92 * near, near: 330, far: 1150, tone: '#2c3862' });
   }
 }
 
