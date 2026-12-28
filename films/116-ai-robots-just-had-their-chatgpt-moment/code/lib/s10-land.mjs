@@ -231,7 +231,7 @@ function measuring(ctx, t, land) {
   const back = s2(lin(land + 0.3, land + 0.9, t));
   const [px, feet, h] = [1356 + 1200 * step, 1500, 1240];
   const lamp = [1500, -200];
-  personS(ctx, px, feet, h, { ...CAST.you, t, flip: true, arms: 'none', bow: 0.17 * down * (1 - 0.7 * back), nod: mix(0, -0.35, down) + 0.4 * back, ph: 1.4 * step, amp: 0.7 * clamp(4 * step), l: 1, r: 0.2, front: 0.2 });
+  personS(ctx, px, feet, h, { ...CAST.you, t, flip: true, arms: 'none', bow: 0.02 + 0.15 * down * (1 - 0.7 * back), nod: mix(0, -0.35, down) + 0.4 * back, ph: 1.4 * step, amp: 0.7 * clamp(4 * step), l: 1, r: 0.2, front: 0.2 });
   const [bx, by, w] = [mix(px - 400, BOXED[0], down), mix(960, BOXED[1], down ** 2) - 60 * Math.sin(Math.PI * down), BOXED[2]];
   form(ctx, oval([mix(bx, BOXED[0] + 14, down), BOXED[1] + 3], w * 0.6, w * 0.09), rgba('#1c0f4c', 0.6 * down));
   lunchbox(ctx, bx, by, w, { lamp, shadow: 0, squash: 0.4 * ring(t - land, 4, 8) });

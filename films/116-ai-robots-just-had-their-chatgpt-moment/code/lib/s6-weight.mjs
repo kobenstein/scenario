@@ -510,7 +510,7 @@ function checkout(ctx, t, s) {
   const held = [she[0] - 286 + 5 * osc(t, 0.45, 0), mix(440, 376, lift) + 6 * osc(t, 0.7, 1)];
   const bar = [mix(held[0], BAR, drop), mix(held[1], (BACK + BENCH) / 2 - 30, drop)];
   const showBar = come > 0;
-  if (showBar) personS(ctx, ...she, { ...CAST.parada, t, flip: true, arms: 'none', ph: -(she[0] - 1400) / (STRIDE * 900), amp: walking, l: 0.3, r: 1, bow: 0.06 * drop });
+  if (showBar) personS(ctx, ...she, { ...CAST.parada, t, flip: true, arms: 'none', ph: -(she[0] - 1400) / (STRIDE * 900), amp: walking, l: 0.3, r: 1, bow: 0.02 + 0.05 * drop });
   register(ctx, t, s);
   belt(ctx, moved);
   // the things on the belt

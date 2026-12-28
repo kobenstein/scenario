@@ -315,7 +315,7 @@ function axis(ctx, t, s) {
   const amp = clamp(Math.abs(speed) / 500);
   const people = [[CAST.brooks, x - 310 - 10 * free, false], [other(4), x + 310 + 10 * free, true]];
   for (const [who, px, flip] of people) {
-    personS(ctx, px, 900, 800, { ...who, t, flip, arms: 'none', ph: (flip ? -px : px) / (STRIDE * 800), amp, bow: 0.14 * (1 - free), nod: free * (0.06 + 0.12 * Math.sin((t - s.w('never')) * 5.5 + (flip ? 1.1 : 0))), l: flip ? 0.2 : 1, r: flip ? 1 : 0.3 });
+    personS(ctx, px, 900, 800, { ...who, t, flip, arms: 'none', ph: (flip ? -px : px) / (STRIDE * 800), amp, bow: 0.02 + 0.12 * (1 - free), nod: free * (0.06 + 0.12 * Math.sin((t - s.w('never')) * 5.5 + (flip ? 1.1 : 0))), l: flip ? 0.2 : 1, r: flip ? 1 : 0.3 });
   }
   if (cam < CLOTH_END) cloth29(ctx, cam);
   // the end of the table, and what lies on it

@@ -229,7 +229,7 @@ function car(ctx, t, s, next, apart, { room = true, place = null } = {}) {
     const y = mix(origin[1] - 92 * SIZE, YOU11[1], up) - 110 * Math.sin(Math.PI * up);
     const h = mix(640, YOU11[2], up);
     const sit = 1 - up;
-    personS(ctx, x, y, h, { ...CAST.you, t, sit, arms: 'none', bow: 0.06 * sit, l: 0.8, r: 0.3, wind: up, nod: 0.04 * Math.sin(t * 31) * fast });
+    personS(ctx, x, y, h, { ...CAST.you, t, sit, arms: 'none', bow: 0.02 + 0.05 * sit, l: 0.8, r: 0.3, wind: up, nod: 0.04 * Math.sin(t * 31) * fast });
     armTo(ctx, [x - 20, y + 0.21 * h * sit, h], CAST.you, [mix(origin[0] + 246 * SIZE, x + 0.26 * h, up), mix(origin[1] - 376 * SIZE, y - 0.62 * h, up)], { lamp: LAMP, bend: 1, pose: 'closed' });
   } else if (room) searcher(ctx, t, next);
   for (const [piece, i] of order.slice(6)) put1(piece, i);

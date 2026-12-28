@@ -208,7 +208,7 @@ function finger(ctx, t, s) {
     const [px, py] = S.to(pu, 0, 0.78);
     const h = 1.66 * S.size(pu, 0.78);
     const still = lin(0.9, 1, go);
-    personS(ctx, px, py, h, { ...CAST.you, t, arms: 'none', bow: 0.24 * (1 - still), nod: 0.1, ph: pu / (STRIDE * 1.66), amp: 0.85 * (1 - still), l: 0.4, r: 1 });
+    personS(ctx, px, py, h, { ...CAST.you, t, arms: 'none', bow: 0.02 + 0.22 * (1 - still), nod: 0.1, ph: pu / (STRIDE * 1.66), amp: 0.85 * (1 - still), l: 0.4, r: 1 });
     const box = T.spot(boxU - 0.24, 0.1, 0.34);
     const holds = come(t, s.w('longer') - 0.22, 0.26); // first you are there, then your hand lies on it
     const [hx, hy] = [mix(px + 0.13 * h, box[0], holds), mix(py - 0.47 * h, box[1], holds)];
