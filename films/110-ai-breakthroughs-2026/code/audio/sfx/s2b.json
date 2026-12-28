@@ -38,7 +38,7 @@
   {"id": "35-arm", "at": 483.6, "play": "servo", "with": {"dur": 0.3, "peak": 0.12, "low": 260, "high": 430, "stop": 0.3}, "hits": [0, 0.26], "pan": [0.25, 0.45], "room": "desk", "db": -11, "see": "two white arms come out"},
   {"id": "35-rand", "at": 483.84, "play": "knock", "with": {"material": "board", "pitch": 520, "hard": 0.3}, "hits": [0, 0.24], "pan": [0.25, 0.45], "room": "desk", "db": -11, "see": "and lie down on the rim, one, two"},
 
-  {"id": "36-karton", "at": 485.05, "play": "thud", "with": {"pitch": 110, "weight": 0.25, "hard": 0.3, "dust": 0.6, "material": "board"}, "room": "desk", "db": -11, "see": "the box falls flat, he stands up"},
+  {"id": "36-karton", "at": 485.38, "play": "thud", "with": {"pitch": 110, "weight": 0.25, "hard": 0.3, "dust": 0.6, "material": "board"}, "room": "desk", "db": -11, "see": "the box falls flat, he stands up"},
   {"id": "36-motoren", "at": 485.5, "play": "servo", "with": {"dur": 0.26, "peak": 0.07, "low": 220, "high": 400, "stop": 0.2}, "hits": [0, 0.5, 1.0, 1.5, 2.0, 2.5], "vary": 0.12, "room": "desk", "db": -11, "see": "the robot dances, a new pose every half second"},
   {"id": "36-fuesse", "at": 485.72, "play": "rubbersole", "with": {"squeak": 0.45, "pitch": 1.15}, "hits": [0, 0.5, 1.0, 1.5, 2.0, 2.5], "gain": [0, -2, 0, -4, 0, 1], "vary": 0.08, "room": "desk", "db": -9, "see": "small rubber feet on tiles"},
   {"id": "36-du", "at": 485.98, "play": "rubbersole", "with": {"squeak": 0, "pitch": 0.6}, "hits": [0.5, 1.0, 1.5, 2.0], "pan": -0.5, "vary": 0.08, "room": "desk", "db": -13, "see": "you dance half a beat behind him"},
