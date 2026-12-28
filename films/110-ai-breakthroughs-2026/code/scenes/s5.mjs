@@ -8,6 +8,7 @@ import { meadowScene } from '../lib/s5_meadow.mjs';
 import { afterTheLetters, paperScene } from '../lib/s5_paper.mjs';
 import { breathToPaper, roomScene } from '../lib/s5_room.mjs';
 import { seaScene, waterLevel } from '../lib/s5_sea.mjs';
+import { outOfIt, skyScene } from '../lib/s5_sky.mjs';
 import { intoTheWell, villageScene } from '../lib/s5_village.mjs';
 import { gateOfStone, throughLetter, wallScene } from '../lib/s5_wall.mjs';
 import { downToTheField, yoursScene } from '../lib/s5_yours.mjs';
@@ -27,5 +28,6 @@ export default () => [
   { id: 'S.14', draw: dawnScene, out: windowToPage },
   { id: 'S.15', draw: earlyScene, out: wordToHorizon },
   { id: 'E.01', draw: balloonScene, out: upIntoIt }, // and E.02
-  { id: 'E.03', draw: pullScene },
+  { id: 'E.03', draw: pullScene, out: outOfIt },
+  { id: 'E.04', draw: skyScene }, // to the end picture
 ];
