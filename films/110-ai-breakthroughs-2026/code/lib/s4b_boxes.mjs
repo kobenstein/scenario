@@ -286,7 +286,7 @@ export const birdsToBall = way(0.4, 1.3, (ctx, u, { before, after, t, s, next })
   return null;
 });
 // ── 4.41 ⇒ 4.42: the camera swings back to the left, to you ──
-export const backToYou = way(0.3, 1.0, (ctx, u, { before, after }) => {
+export const backToYou = way(0.5, 1.0, (ctx, u, { before, after }) => {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const e = q4(u);

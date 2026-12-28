@@ -255,17 +255,17 @@ function first(ctx, cam, t, m) {
   const thinks = s2(lin(m.over - 0.2, m.who + 0.2, t));
   const sigh = Math.sin(Math.PI * lin(m.who + 0.35, m.who + 0.95, t));
   const lean = -4 + 8 * back;
-  personF(ctx, px, py, 1000 * scale, { ...elder(0), t, turn: -0.42, nod: 0.12 - 0.42 * thinks - 0.12 * back + 0.1 * sigh, lean, arms: 'none', l: 0.1, r: 1, shade: 0.8 });
   const { face, sh: light } = cam;
   const { x0, x1, y0, y1, z0, z1 } = BOX;
   const shut = lidAt(t, m);
   const local = (point) => { const [sx, sy] = cam.put(point); return [(sx - px) / scale, (sy - py) / scale]; };
+  // the arm on the side of the wall holds the box from below, his body covers its shoulder
+  scaled(ctx, px, py, scale, (c) => { c.translate(lean, 0); arm(c, elder(0).look, [-98, -768], local([x1 - 0.04, y0 + 0.02, z0 + 0.04]), { bend: 1, rim: 1, turn: 1.9, lit: 0.15 }); });
+  personF(ctx, px, py, 1000 * scale, { ...elder(0), t, turn: -0.42, nod: 0.12 - 0.42 * thinks - 0.12 * back + 0.1 * sigh, lean, arms: 'none', l: 0.1, r: 1, shade: 0.8 });
   const slot = cam.put([1.83, y0 + 0.05, 1.2]);
   const flat = 0.5;
   const lid = lidQuad(shut);
   const inside = [[2.0, 0.96], [2.0, 1.2], [1.83, 0.96]];
-  // one arm holds the box from below
-  scaled(ctx, px, py, scale, (c) => { c.translate(lean, 0); arm(c, elder(0).look, [-98, -768], local([x1 - 0.04, y0 + 0.02, z0 + 0.04]), { bend: 1, rim: 1, turn: 1.9, lit: 0.15 }); });
   if (shut < 0.5) face(ctx, lid, '#e9dcd2', light([x0, y1 + 0.3, z0], [x1, y1, z0], '#ffffff', 0.7));
   face(ctx, [[x0, y0 + 0.012, z0], [x1, y0 + 0.012, z0], [x1, y0 + 0.012, z1], [x0, y0 + 0.012, z1]], '#b8a0a8');
   face(ctx, [[x1, y1, z0], [x1, y1, z1], [x1, y0, z1], [x1, y0, z0]], '#cfbcbc');
@@ -393,7 +393,7 @@ function reading(ctx, cam, t, m) {
   line(ctx, points, { t, w: 8, glow: 1, alive: 0.6 });
 }
 function steam(ctx, cam, t, m) {
-  const hot = s2(lin(m.machine + 0.1, m.reads, t)) * (1 - s2(lin(m.c - 0.45, m.c - 0.1, t)));
+  const hot = s2(lin(m.machine + 0.1, m.reads, t)) * (1 - s2(lin(m.c - 0.64, m.c - 0.3, t)));
   if (hot <= 0) return;
   for (let i = 0; i < 7; i++) {
     const [x, y, k] = cam.put([-0.36 + i * 0.12, TRAY + 0.03, 0.14 + 0.5 * ((i * 0.37) % 1)]);
@@ -463,7 +463,7 @@ export const fileToList = ({ quad, page, scene }) => way(0.42, 1.2, (ctx, u, { b
   return null;
 });
 /** 4.51 ⇒ 4.52: the fresh sheet flies up to the list */
-export const freshToList = way(0.5, 0.95, (ctx, u, { before, after, t, s, next }) => {
+export const freshToList = way(0.66, 0.92, (ctx, u, { before, after, t, s, next }) => {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const m = when(next);

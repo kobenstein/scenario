@@ -153,7 +153,7 @@ export const rimsAt = (t, m) => { const cam = view(t, m); return SPOOLS.map((one
 export const whenReels = when;
 
 // ── 4.45 ⇒ 4.46: the line stretches to both sides and lays itself round the spools. The new place opens along the line ──
-export const stringToTape = way(0.32, 1.2, (ctx, u, { before, after, t, s, next }) => {
+export const stringToTape = way(0.5, 1.15, (ctx, u, { before, after, t, s, next }) => {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const ear = whenEar(s);

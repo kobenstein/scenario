@@ -1,15 +1,33 @@
 // What the pictures of part 4b (4.25 to 4.55) share: the fine line of gold, pictures bent onto any four corners, the gloom away from the lamp. The things live in one file per place, lib/s4b_*.mjs.
 // The camera that may stand anywhere, sheets, arms and shadows come from part 4a: metres, X right, Y up, Z towards us.
 import {
-  clamp, form, H, halo, lin, mix, trace, W,
+  clamp, form, H, halo, lin, mix, s2, trace, W,
 } from '../../../../bausatz/index.mjs';
+import { sheet, way as plainWay } from './s4a_parts.mjs';
 import { GOLD } from './look.mjs';
 import { stone } from './path.mjs';
 import { spotAt, spotPts } from './scan.mjs';
 
 export {
-  ALL, arm, between, block, box, camera, contact, dim, hull, laid, mid, shadowOn, sheet, turnBy, way,
+  ALL, arm, between, block, box, camera, contact, dim, hull, laid, mid, shadowOn, sheet, turnBy,
 } from './s4a_parts.mjs';
+const SEAM = 0.07; // share of a way at its beginning and its end
+/** way() of part 4a with soft seams: the first frames grow out of exactly the old picture, the last ones settle into exactly the new one, so nothing jumps where a thing changes hands */
+export function way(lead, dur, draw) { // a function, because s4b_ear.mjs calls it while this file is still being read
+  return plainWay(lead, dur, (ctx, u, parts) => {
+    if (u <= 0) return parts.before(ctx);
+    if (u >= 1) return parts.after(ctx);
+    draw(ctx, u, parts);
+    const [old, fresh] = [1 - s2(lin(0, SEAM, u)), s2(lin(1 - SEAM, 1, u))];
+    if (old > 0 || fresh > 0) {
+      ctx.save();
+      ctx.globalAlpha *= Math.max(old, fresh);
+      ctx.drawImage(sheet(2, old > 0 ? parts.before : parts.after), 0, 0);
+      ctx.restore();
+    }
+    return null;
+  });
+}
 /** The stage for the clip in row 4.44: audio/clip_stage.mjs looks for it here */
 export { stageC8 } from './s4b_ear.mjs';
 /** Place one, cut in stone like its slab */

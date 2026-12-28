@@ -229,7 +229,7 @@ export function lastTent(t, m) {
 export const whenTents = when;
 
 // ── 4.46 ⇒ 4.47: the spools tip forward and are the round entrances of the first two tents ──
-export const reelsToTents = way(0.3, 1.2, (ctx, u, { before, after, t, s, next }) => {
+export const reelsToTents = way(0.14, 1.15, (ctx, u, { before, after, t, s, next }) => {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const m = when(next);

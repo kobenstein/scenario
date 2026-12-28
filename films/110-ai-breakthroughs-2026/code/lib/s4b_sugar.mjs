@@ -44,7 +44,7 @@ const headAt = (t, m) => 0.1 + 0.9 * s2(lin(m.a - 0.2, m.first + 0.75, t)); // h
 const floorCam = (t, m) => {
   const u = s2(lin(m.a - 0.1, m.gives + 0.15, t));
   const slow = lin(m.a, m.b, t);
-  return camera({ eye: [mix(0.42, 0.12, u), mix(0.62, 0.52, u), mix(2.1, -0.32, u) - 0.16 * slow], at: [mix(0.0, -0.92, u), mix(0.12, 0.34, u), mix(-1.4, BACK, u)], f: 1120, cx: 960, cy: 540 });
+  return camera({ eye: [mix(0.42, 0.12, u), mix(0.62, 0.52, u), mix(2.1, -0.32, u) - 0.16 * slow], at: [mix(0.0, -0.92, u), mix(0.12, 0.34, u), mix(-1.4, BACK, u)], f: 1120, cx: mix(960, 1090, u), cy: 540 });
 };
 const liftAt = (t, m) => q4(lin(m.gives - 0.18, m.gives + 0.5, t));
 function place(ctx, cam, t, m) {
@@ -155,7 +155,7 @@ export function trailScene(ctx, t, s) {
 }
 
 // ── 4.52 ⇒ 4.53: grains of sugar from the donut trickle down the wall, the camera follows them to the floor ──
-export const grainsToTrail = way(0.36, 1.2, (ctx, u, { before, after, t, s, next }) => {
+export const grainsToTrail = way(0.16, 1.1, (ctx, u, { before, after, t, s, next }) => {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const e = q4(lin(0.06, 0.96, u));

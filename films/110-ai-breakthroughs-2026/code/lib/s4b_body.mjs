@@ -132,7 +132,7 @@ function sorted(quad) {
   const first = round.reduce((best, p, i) => (p[0] + p[1] < round[best][0] + round[best][1] ? i : best), 0);
   return [...round.slice(first), ...round.slice(0, first)];
 }
-export const cardToLeaf = way(0.12, 1.2, (ctx, u, { before, after, t, s, next }) => {
+export const cardToLeaf = way(0.2, 1.1, (ctx, u, { before, after, t, s, next }) => {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const rise = q4(lin(0, 0.92, u)) * H;
@@ -174,7 +174,7 @@ export function firstPicture(ctx, t, s, fly) {
   const [sx, sy] = [near.x + 0.14 * w, near.y - 0.08 * w * (190 / 260)];
   halo(ctx, sx, sy, 26 + 14 * Math.exp(-3 * Math.max(0, t - a - 0.6)), '#ffe79a', 0.5 + 0.35 * Math.sin(lin(a + 0.5, a + 1.4, t) * Math.PI), { grain: 0 });
 }
-export const backToRoof = way(0.72, 1.4, (ctx, u, { before, after, t, next }) => {
+export const backToRoof = way(0.5, 1.2, (ctx, u, { before, after, t, next }) => {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const spot = spotOn();
