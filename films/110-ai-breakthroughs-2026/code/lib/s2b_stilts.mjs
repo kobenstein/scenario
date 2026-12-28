@@ -103,7 +103,7 @@ function figure(c, t, m, flat = null) {
   c.translate(0, -up);
   const flail = falls > 0 && t < m.lands + 0.35 ? 1 : 0;
   const proud = [[-108 - 18, -128], [108 + 18, -128]];
-  const wild = [[-250, -300 + 90 * Math.sin(t * 40)], [250, -300 + 90 * Math.cos(t * 37)]];
+  const wild = [[-222, -300 + 90 * Math.sin(t * 40)], [222, -300 + 90 * Math.cos(t * 37)]]; // short enough that it never touches its own shadow
   const calm = [[-206, -96 + 6 * osc(t, 1, 0, 2)], [mix(206, 120, shy), mix(-96, -250, shy) + 6 * osc(t, 1, 1, 2)]];
   const arms = [0, 1].map((i) => [0, 1].map((v) => { const held = falls > 0 ? wild[i][v] : proud[i][v]; return flail ? held : mix(held, calm[i][v], settled || (falls >= 1 ? lin(m.lands + 0.35, m.lands + 0.7, t) : 0)); }));
   headline(c, t, { squash, arms, flat, droop: ring(t - m.percent - 0.05, 2.4, 5) * lin(m.percent, m.percent + 0.2, t), lean: 0.05 * osc(t, 1, 0, 1.3) * (falls >= 1 ? 0.5 : 0.25) + 0.05 * shy });
@@ -126,7 +126,7 @@ function scene(ctx, t, s, rods) {
   form(ctx, box(-80, FLOOR - 92, W + 160, 32), '#17404c', sh(0, 0, 1300, 0, '#8fb3a0', 0.6));
   for (let i = -8; i < 16; i++) form(ctx, [[700 + (i - 3) * 150, FLOOR - 60], [704 + (i - 3) * 150, FLOOR - 60], [700 + (i - 3) * 420 + 8, H + 60], [700 + (i - 3) * 420, H + 60]], 'rgba(40,34,32,0.45)');
   // its shadow stands huge on the wall to the right
-  put(ctx, X + 640, FLOOR - 40, 1.42, (c) => { c.transform(1, -0.03, 0.05, 1, 0, 0); figure(c, t, m, '#0d2f3b'); });
+  put(ctx, X + 648, FLOOR - 40, 1.42, (c) => { c.transform(1, -0.03, 0.05, 1, 0, 0); figure(c, t, m, '#0d2f3b'); });
   // the beam from the lower left
   ctx.save();
   ctx.globalCompositeOperation = 'screen';

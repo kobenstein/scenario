@@ -98,7 +98,7 @@ const KIDS = [
   { x: 1604, y: 436, r: 38, tone: 'rose', from: [190, 0], at: 0.9, layer: 0 },
 ];
 /** Before the family is let in, some of them already peek round the curtains, the chairs and the lower edge: [number in KIDS, seconds after COVID is named, how far] */
-const PEEKS = [[4, 0.12, 0.66], [5, 0.42, 0.62], [0, 0.72, 0.62], [3, 1.02, 0.68], [2, 1.3, 0.55]];
+const PEEKS = [[4, 0.12, 0.66], [5, 0.42, 0.62], [0, 0.72, 0.62], [3, 1.02, 0.68], [2, 1.3, 0.82]];
 const HANGS = { r: 40, tone: 'moss', drop: 126 }; // this one swings from the chandelier
 
 const times = (s) => {
