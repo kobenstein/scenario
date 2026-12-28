@@ -51,24 +51,24 @@ const lights = (T) => ({
   1.08: () => [0.6, 1300, 560],
   1.09: (t, s) => [0.75 * (1 - lin(leaning(s).fall - 0.5, leaning(s).fall, t)), 960, 480],
   1.12: () => [0.55, 720, 480],
-  1.13: () => [0.75, 900, 480],
-  1.14: () => [0.5, 1060, 300],
-  1.15: () => [0.4, 1250, 620],
-  1.17: () => [0.75, 900, 560],
-  1.18: () => [0.85, 900, 420],
+  1.13: () => [0.95, 900, 480],
+  1.14: () => [0.7, 1060, 300],
+  1.15: () => [0.6, 1250, 620],
+  1.17: () => [0.95, 900, 560],
+  1.18: () => [1, 900, 420],
   1.19: (t, s) => { // the light goes with the line over the dark wall, until it has found the place
     const when = knocking(s);
     return [mix(0.95, 0.5, s2(lin(when.spot, when.spot + 0.9, t))), lineOnWall(t, when).x, 540];
   },
   '1.20': () => [0.7, 860, 520],
   1.23: () => [0.35, 700, 500],
-  1.24: () => [0.85, 900, 640],
-  1.25: () => [0.5, 760, 660],
-  1.26: () => [0.55, 960, 480],
+  1.24: () => [1, 900, 640],
+  1.25: () => [0.75, 760, 660],
+  1.26: () => [0.75, 960, 480],
   1.27: () => [0.75, 1000, 480],
-  1.28: () => [0.7, 960, 540],
-  1.29: () => [0.75, 900, 520],
-  1.32: (t) => [0.8 * (1 - s2(lin(peppered(T).spilled, peppered(T).wins, t))), 960, 480],
+  1.28: () => [0.95, 960, 540],
+  1.29: () => [1, 900, 520],
+  1.32: (t) => [1 * (1 - s2(lin(peppered(T).spilled, peppered(T).wins, t))), 960, 480],
 });
 /** A tree in the wind outside the picture throws its shadow into it, from one second to another */
 const treeShade = (ctx, t, [from, to], options) => foliage(ctx, t, { count: 34, size: [90, 210], flat: 0.6, sway: 2.2, ...options, a: (options.a ?? 0.22) * s2(lin(from, from + 0.5, t)) * (1 - s2(lin(to - 0.4, to, t))) });
@@ -221,7 +221,7 @@ export default (T) => lit(T, [
     draw: (ctx, t, s) => museum(ctx, t, hung(s)),
     out: () => way(0.35, 1.05, (ctx, u, how) => hallToStone(ctx, u, how, hung(how.s))),
   },
-  { id: '1.26', draw: (ctx, t, s) => scratching(ctx, t, cut(s)) }, // the ad break follows, so nothing leads out of it
+  { id: '1.26', draw: (ctx, t, s) => { const when = cut(s); scratching(ctx, t, when); daysPass(ctx, 0.05 + 0.55 * (t - when.times), 0.4 * s2(lin(when.times - 0.1, when.times + 0.4, t)), { lean: 0.6 }); } }, // centuries go by. The ad break follows, so nothing leads out of it
   {
     id: '1.27',
     pre: T.G('So two', 0, T.MR(1)) - T.MR(1),

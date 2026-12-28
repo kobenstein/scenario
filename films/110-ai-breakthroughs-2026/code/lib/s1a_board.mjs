@@ -148,6 +148,7 @@ export function playing(ctx, t, when) {
   const flash = ring(t - when.fit - 0.2, 2.2, 5);
   table(ctx, { worn: 0.85, gold: gold * (1 + 0.1 * Math.max(0, flash)) });
   if (gold > 0) for (const i of WORN) { const [a, b] = LINES[i].map((name) => put(NODES[name])); halo(ctx, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 260, GOLD.base, 0.3 * gold); }
+  if (gold > 0) halo(ctx, 960, 500, 1100, GOLD.base, 0.17 * gold * (1 - Math.cos((t - when.fit) * 5)), { grain: 0 }); // the whole stone answers, in slow beats
   // the tracks of the games: rubbed in, wiped away again when the rules change
   games(when).forEach(([from], g) => {
     if (g > game) return;
