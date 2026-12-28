@@ -1,6 +1,6 @@
 # Film 110 · Stand des Baus
 
-Stand 28.12.2026, 08:00. **Termin: Di 29.12., 17:00 (Lino). Lino soll den fertigen Film am 28.12. abends sehen.** **Konto B baut** (Branch `claude/project-thread-dz7r3k`). Text, Stimme, Clips, Musik, Untertitel und Bildliste sind fertig, der Film ist 21:15,8 lang. Gebaut sind 261 von 287 Zeilen: alles außer 2b. 2a hat die Schlussnote 8 und ist frei. Der Hook (7,5) ist umgebaut und braucht noch die Schlussnote. Noten stehen in `motion-kritik.md`. Hook, 2a, 3 und 4a sind frei (Note 8). Offen: drei Reparaturen in 1a, Schlussnoten für 1b und 4b, Kritik an 2c und 5, Bau und Kritik von 2b. Geräusche: `bau-notizen/ton.md`, fertig für Hook, 1a, 2a, 3 und 4a. Nichts ist hochgeladen, kein Termin ist belegt.
+Stand 28.12.2026, 10:40. **Termin: Di 29.12., 17:00 (Lino). Lino soll den fertigen Film am 28.12. abends sehen.** **Konto B baut** (Branch `claude/project-thread-dz7r3k`). Text, Stimme, Clips, Musik, Untertitel und Bildliste sind fertig, der Film ist 21:15,8 lang. Gebaut sind alle 287 Zeilen. 2a hat die Schlussnote 8 und ist frei. Der Hook (7,5) ist umgebaut und braucht noch die Schlussnote. Noten stehen in `motion-kritik.md`. Frei mit Note 8: Hook, 1a, 1b, 2a, 3, 4a, 4b. Offen: Schlussnoten für 2c und 5, Kritik an 2b, dann Geräusche für 2b, Mischung, Modell-Sperre, Endrender, Untertitel, Endkontrolle, Fakten und Verpackung. Geräusche: `bau-notizen/ton.md`, fertig für Hook, 1a, 2a, 3 und 4a. Nichts ist hochgeladen, kein Termin ist belegt.
 
 **Weitermachen nach einem Abbruch:** Die Tabelle unten sagt, was steht. Die Notizen der Agenten liegen in `bau-notizen/`, die Berichte der Kritiker in `kritik/`, die Aufträge in `auftraege/`. Ein neuer Agent macht mit denselben Aufträgen dort weiter. Verbrauch: `../../verbrauch.md`.
 
@@ -12,7 +12,7 @@ Stand 28.12.2026, 08:00. **Termin: Di 29.12., 17:00 (Lino). Lino soll den fertig
 | 1a | 1.01 bis 1.34 | 1:06 bis 3:31 | `scenes/s1a.mjs` | ja, 27.12. auf high |
 | 1b | 1.35 bis 1.63 | 3:31 bis 5:36 | `scenes/s1b.mjs` | ja, 28.12. auf high |
 | 2a | 2.01 bis 2.30 | 5:38 bis 7:45 | `scenes/s2a.mjs` | ja, 27.12. auf high, Schlussnote 8 |
-| 2b | 2.31 bis 2.56 | 7:46 bis 9:43 | `scenes/s2b.mjs` | nein |
+| 2b | 2.31 bis 2.56 | 7:46 bis 9:43 | `scenes/s2b.mjs` | ja, 28.12. auf high |
 | 2c | 2.57 bis 2.79, A.01 bis A.10 | 9:44 bis 11:56 | `scenes/s2c.mjs` | ja, 28.12. auf high |
 | 3 | 3.01 bis 3.46 | 11:58 bis 15:24 | `scenes/s3.mjs` | ja, 27.12., dazu die Bühne für Clip C5 |
 | 4a | 4.01 bis 4.24 | 15:26 bis 17:25 | `scenes/s4a.mjs` | ja, 28.12. auf high |
