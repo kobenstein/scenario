@@ -94,14 +94,15 @@ export function atTheField(ctx, t, when, { pane = null, whole = 1 } = {}) {
   form(ctx, (c) => blob(c, [[x - 372, y + 8, 1], [x + 384, y - 10, 1], [x + 720, y + 190], [x + 640, y + 380, 1], [x + 30, y + 390, 1]]), 'rgba(56,26,62,0.62)');
   const shake = 1.6 * Math.sin(t * 70) * loud;
   ctx.save(); ctx.translate(x + shake, y); ctx.rotate(turn); ctx.scale(k, k);
-  const on = Math.sin((t - when.start) * 2 * Math.PI * 1.7) > -0.1 ? 1 : 0;
-  ctx.drawImage(rear(on), -380, -500, 760, 520);
+  const on = s2(lin(-0.75, 0.55, Math.sin((t - when.start) * 2 * Math.PI * 1.7))); // a bulb needs a moment to glow and to go out
+  ctx.drawImage(rear(0), -380, -500, 760, 520);
+  if (on > 0) { ctx.save(); ctx.globalAlpha *= on; ctx.drawImage(rear(1), -380, -500, 760, 520); ctx.restore(); }
   // through the rear window: her back over the wheel
   const { w, h, y: mid } = REAR;
   const shape = (c) => blob(c, [[-w * 0.4, mid - h / 2], [w * 0.4, mid - h / 2], [w / 2, mid + h / 2, 1], [-w / 2, mid + h / 2, 1]], { k: 0.2 });
   inside(ctx, shape, (c) => { c.save(); c.translate(0, mid); if (pane) pane(c); else herBack(c, t, when); c.restore(); });
   form(ctx, [[-w * 0.3, mid - h / 2], [-w * 0.17, mid - h / 2], [-w * 0.29, mid + h / 2], [-w * 0.42, mid + h / 2]], `rgba(255,240,210,${(0.13 * whole).toFixed(3)})`);
-  if (on) for (const s of [-1, 1]) { halo(ctx, s * 254, -226, 130, '#ff8a24', 0.75); halo(ctx, s * 254, -226, 50, '#ffb648', 0.6); }
+  if (on > 0) for (const s of [-1, 1]) { halo(ctx, s * 254, -226, 130, '#ff8a24', 0.75 * on); halo(ctx, s * 254, -226, 50, '#ffb648', 0.6 * on); }
   ctx.restore();
   // the horn: arcs of dust and light that run over the field
   if (loud > 0) for (let i = 0; i < 5; i++) { const q = ((t - when.horn) * 1.25 + i / 5) % 1; if ((t - when.horn) * 1.25 < 1 - (i + 1) / 5 + 0.2 && q > (t - when.horn) * 1.25) continue; ctx.save(); ctx.globalAlpha *= 0.55 * loud * (1 - q) * Math.min(1, q * 8); ctx.lineWidth = 9 * (1 - q) + 2; ctx.strokeStyle = '#fff2c8'; ctx.beginPath(); ctx.ellipse(x, y - 190, 330 + 760 * q, 210 + 420 * q, 0, -0.42, 0.42); ctx.stroke(); ctx.beginPath(); ctx.ellipse(x, y - 190, 330 + 760 * q, 210 + 420 * q, 0, Math.PI - 0.42, Math.PI + 0.42); ctx.stroke(); ctx.restore(); }

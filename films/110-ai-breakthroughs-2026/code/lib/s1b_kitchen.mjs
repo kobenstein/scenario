@@ -220,7 +220,7 @@ export function atTheTap(ctx, t, when, { whirl = 1 } = {}) {
   form(ctx, (c) => c.roundRect(g.x - 54, 88, 108, 26, 9), '#8b9c97', sh(g.x + 60, 0, g.x + 10, 0, '#ffffff', 0.8), sh(g.x - 50, 0, g.x, 0, '#33504f', 0.7));
   motes(ctx, t, { seed: 9, count: 22, from: [380, 160, 900, 420], fly: [26, -30], life: 6, colour: '#fffbe2', a: 0.8 });
   ctx.restore();
-  lamp(ctx, 940, 400, { a: 0.9, tone: '#1a3a50', near: 290, far: 1100, over: H });
+  lamp(ctx, 940, 400, { a: 0.94, tone: '#18364c', near: 280, far: 1020, over: H });
 }
 /** 1.41 ⇒ 1.42: the ring galaxy turns, comes to us, and through its ring we see the whirl in the glass */
 export const intoTheRing = way(0.55, 1.4, (ctx, u, { t, s, next }) => {

@@ -83,7 +83,7 @@ export function nightCity(ctx, t, when) {
   const u = lin(when.start, when.end, t);
   const cam = camera(VIEW);
   const one = theOne(t, when);
-  const z = mix(1.0, 1.1, u);
+  const z = mix(0.93, 1.1, u); // we sink towards the streets
   ctx.save(); ctx.translate(960, 470); ctx.scale(z, z); ctx.rotate(mix(-0.012, 0.016, u)); ctx.translate(-960 - 16 * u, -470);
   ctx.drawImage(city(), -120, -100, W + 240, H + 200);
   // light shines through the liquid in long waves
@@ -140,9 +140,14 @@ export function nightCity(ctx, t, when) {
   if (n) {
     const out = 1 - s2(lin(when.takes + 0.05, when.takes + 0.45, t));
     const since = t - when.lights[n - 1];
-    const s = 1 + 0.12 * Math.exp(-14 * since);
-    halo(ctx, 250, 260, 380, '#03202b', 0.85 * out, { op: 'source-over' });
-    ctx.save(); ctx.globalAlpha *= out * Math.min(1, (t - when.lights[0]) * 12); ctx.translate(250, 260); ctx.scale(s, s); type(ctx, String(n), 0, 130, { size: 400, align: 'center', color: GOLD.light }); ctx.restore();
+    const turn = s2(lin(0, 0.1, since)); // the old figure goes up, the new one follows it, like a counter
+    halo(ctx, 250, 260, 380, '#03202b', 0.85 * out * Math.min(1, (t - when.lights[0]) * 6), { op: 'source-over' });
+    ctx.save(); ctx.globalAlpha *= out; ctx.translate(250, 260);
+    for (const [figure, y, a] of [[n - 1, 130 - 150 * turn, 1 - turn], [n, 130 + 150 * (1 - turn), turn]]) {
+      if (figure < 1 || a <= 0) continue;
+      ctx.save(); ctx.globalAlpha *= a; type(ctx, String(figure), 0, y, { size: 400, align: 'center', color: GOLD.light }); ctx.restore();
+    }
+    ctx.restore();
   }
   // it leaves exactly where it lay, with the turn and the drift of the city
   if (one.u > 0) { const still = 1 - one.u; ctx.save(); ctx.translate(960, 470); ctx.scale(mix(z, 1, one.u), mix(z, 1, one.u)); ctx.rotate(mix(-0.012, 0.016, u) * still); ctx.translate(-960 - 16 * u * still, -470); goldCell(ctx, one.x + 3 * Math.sin(t * 1.4 + 3) * still, one.y + 2 * Math.cos(t * 1.2 + 3) * still,one.r * (1 + 0.012 * Math.sin(t * 2.4)), t); ctx.restore(); }

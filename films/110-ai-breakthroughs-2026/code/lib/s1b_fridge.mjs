@@ -115,7 +115,7 @@ export function onTheFridge(ctx, t, when, { jet = null } = {}) {
   form(ctx, (c) => c.ellipse(bx, by - 0.1 * bk2, 0.17 * bk2, 0.035 * bk2, 0, 0, 6.29), '#24466a');
   const [lx] = cam.put([-0.36, 0.4, 2.5]);
   form(ctx, [[lx + 60, -60], [lx + 250, -60], [lx + 204, H + 60], [lx + 84, H + 60]], '#5b3530', sh(lx + 40, 0, lx + 120, 0, '#f2b277', 0.85), sh(lx + 260, 0, lx + 150, 0, '#2c1822', 0.85));
-  lamp(ctx, 860, 480, { a: 0.86, tone: '#3f2246', near: 300, far: 1100 });
+  lamp(ctx, 860, 480, { a: 0.94, tone: '#3a1f42', near: 290, far: 1020 });
 }
 /** 1.45 ⇒ 1.46: the round rim of your glass is the hole in the sheet */
 export const rimToHole = way(0.38, 1.1, (ctx, u, { t, s, next }) => {
