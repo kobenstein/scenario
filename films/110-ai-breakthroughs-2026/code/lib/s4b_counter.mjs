@@ -256,7 +256,7 @@ export function counterScene(ctx, t, s) {
   onCounter(ctx, cam, t);
   file(ctx, cam, t, m);
   pens(ctx, cam);
-  gloom(ctx, 700, 470, { a: 0.78, near: 330, far: 1180, tone: '#164354' });
+  gloom(ctx, 760, 520, { a: 0.92, near: 230, far: 1080, tone: '#164354' });
 }
 
 // ── 4.31 ⇒ 4.32: the upright of the L folds up from the asphalt and is the top of the counter ──

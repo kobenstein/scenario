@@ -435,7 +435,7 @@ function steam(ctx, cam, t, m) {
 }
 
 // ── 4.52: close to the list. One column is empty, the pencil swings on its string ──
-const nearCam = (t, m) => { const u = s2(lin(m.c - 0.6, m.e + 0.4, t)); return camera({ eye: [mix(0.4, 0.5, u), mix(1.58, 1.62, u), mix(1.12, 0.96, u)], at: [mix(0.53, 0.56, u), mix(1.6, 1.63, u), 0], f: 1300, cx: 960, cy: 540 }); };
+const nearCam = (t, m) => { const u = s2(lin(m.c - 0.6, m.e + 0.4, t)); return camera({ eye: [mix(0.4, 0.5, u), mix(1.58, 1.62, u), mix(1.18, 0.9, u)], at: [mix(0.53, 0.56, u), mix(1.6, 1.63, u), 0], f: 1300, cx: 960, cy: 540 }); };
 const written = (t, m) => Math.round(7 * lin(m.results - 0.14, m.results + 0.2, t)); // RESULTS, letter by letter
 export function resultsScene(ctx, t, s, { board = true } = {}) {
   const m = when(s);
@@ -464,7 +464,7 @@ export function resultsScene(ctx, t, s, { board = true } = {}) {
       pencil(ctx, at(0.51), at(0.285), 0.02 * k);
     }
   }
-  gloom(ctx, 1240, 470, { a: 0.95, near: 170, far: 1150, tone: '#54407a' });
+  gloom(ctx, 1240, 470, { a: 0.95, near: 150, far: 1050, tone: '#46346e' });
 }
 
 // ── two ways on which a sheet of paper flies from one place to the next and the new place opens round it ──

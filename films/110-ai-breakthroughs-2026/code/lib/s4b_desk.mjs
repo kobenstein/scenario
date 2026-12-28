@@ -66,7 +66,7 @@ function windowOf(c, cam) {
 const TOP = 0.76;
 const DESK = { x0: -1.35, x1: 1.75, z0: -0.92, z1: 0.62 };
 const LAMP = [1.12, TOP, -0.56];
-const deskCam = (t, m) => { const u = lin(m.a - 0.6, m.e + 0.6, t); return camera({ eye: [mix(-0.82, -0.16, u), mix(1.94, 1.72, u), mix(1.82, 1.32, u)], at: [mix(0.22, 0.2, u), 0.86, -0.5], f: 1240, cx: 960, cy: 560 }); };
+const deskCam = (t, m) => { const u = lin(m.a - 0.6, m.e + 0.6, t); return camera({ eye: [mix(-1, -0.12, u), mix(2, 1.72, u), mix(2, 1.33, u)], at: [mix(0.22, 0.2, u), 0.86, -0.5], f: 1240, cx: 960, cy: 560 }); };
 const roomBehind = (cam) => art('4b desk room', W + 160, H + 160, (c) => {
   c.translate(80, 80);
   shell(c, cam, [2.6, 2.2, BACK]);
@@ -112,9 +112,10 @@ const page = () => art('4b desk file', 900, 760, (c) => {
   form(c, (q) => q.roundRect(232, 134, 220, 20, 10), '#b7a78e');
   NOTES.forEach((_, i) => { const y = 300 + i * 150; form(c, (q) => q.roundRect(76, y + 34, 748, 5, 2), '#cbbca2'); form(c, circlePts(98, y - 12, 13, 18), '#2c7a7d'); });
 }, 1.3);
+const IN_FRONT = [-0.36, -0.35]; // where the file ends up on the desk, high enough that its last line is free
 function file(ctx, cam, t, m) {
   const come = q4(lin(m.doctor - 0.45, m.knows + 0.1, t));
-  const [X, Z] = [mix(0.36, -0.36, come), mix(-0.72, -0.18, come)];
+  const [X, Z] = [mix(0.36, IN_FRONT[0], come), mix(-0.72, IN_FRONT[1], come)];
   const [w, d, turn] = [0.72, 0.61, mix(-0.5, 0.07, come)];
   const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
   const p = (a, b, up = 0.012) => [X + a * cos - b * sin, TOP + up, Z + a * sin + b * cos];
@@ -194,7 +195,7 @@ export function fileQuad(t, s) {
   const cam = deskCam(t, m);
   const [w, d, turn] = [0.72, 0.61, 0.07];
   const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
-  return [[0, 0], [w, 0], [w, d], [0, d]].map(([a, b]) => cam.put([-0.36 + a * cos - b * sin, TOP + 0.012, -0.18 + a * sin + b * cos]).slice(0, 2));
+  return [[0, 0], [w, 0], [w, d], [0, d]].map(([a, b]) => cam.put([IN_FRONT[0] + a * cos - b * sin, TOP + 0.012, IN_FRONT[1] + a * sin + b * cos]).slice(0, 2));
 }
 
 // ── 4.48 ⇒ 4.49: one of the lit tents grows and is the light of the desk lamp. The morning spreads out of it ──

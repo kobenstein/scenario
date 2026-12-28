@@ -145,7 +145,7 @@ export function cards(ctx, t, s, { without = -1 } = {}) {
   for (const i of order) if (i !== without) drawCard(ctx, i, places[i]);
   ctx.restore();
   nearFan(ctx, t, m);
-  gloom(ctx, 860, 430, { a: 0.55, near: 380, far: 1280, tone: '#4a2c4c' });
+  gloom(ctx, 860, 430, { a: 0.8, near: 320, far: 1200, tone: '#4a2c4c' });
 }
 /** Corners on the screen of the card that lies on the left at the end, for the way into the body */
 export function lastCard(t, s) {

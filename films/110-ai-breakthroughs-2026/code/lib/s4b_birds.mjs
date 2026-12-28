@@ -160,7 +160,11 @@ export function birdScene(ctx, t, s, { bare = 0, upTo = 100 } = {}) {
     if (a <= 0 || (which === 0 && dawn >= 1)) continue;
     ctx.save();
     ctx.globalAlpha *= a;
-    ctx.drawImage(sky(which), -80, -80 - 40 * (1 - dawn) * which);
+    const nearer = 1 + 0.4 * (swayAt(t, m)[2] - 1); // sky and hills come closer too, slower than the wires
+    ctx.translate(EYE[0], EYE[1]);
+    ctx.scale(nearer, nearer);
+    ctx.translate(-EYE[0], -EYE[1]);
+    ctx.drawImage(sky(which),-80, -80 - 40 * (1 - dawn) * which);
     ctx.drawImage(clouds(which), -200 - 18 * (t - m.a), 60, W + 400, 700);
     halo(ctx, LOW[0], LOW[1] + mix(30, -60, dawn), 620, which ? '#fff2c0' : '#ffc08a', 0.5, { grain: 0.2 });
     ctx.drawImage(hills(which), -80, 830 - 0.4 * drift, W + 160, 330);
@@ -172,11 +176,11 @@ export function birdScene(ctx, t, s, { bare = 0, upTo = 100 } = {}) {
   mast(ctx, mixHex('#ff9f86', '#ffe2b4', dawn));
   if (upTo) birds(ctx, t, m, mixHex('#ffb48c', '#fff0c8', dawn));
   ctx.restore();
-  gloom(ctx, 1250, 700, { a: mix(0.4, 0.8, dawn), near: 420, far: 1450, tone: mixHex('#6a3a78', '#4a3f86', dawn) });
+  gloom(ctx, 1250, 700, { a: mix(0.4, 0.95, dawn), near: mix(420, 330, dawn), far: 1450, tone: mixHex('#6a3a78', '#4a3f86', dawn) });
   if (!bare) captions(ctx, t, m, dawn);
 }
-/** The slow way of the camera towards the wires: [right, down, larger], about the point EYE */
-const EYE = [420, 470];
+/** The slow way of the camera towards the wires: [right, down, larger], about the point EYE. From there all forty-four stay in the picture to the end */
+const EYE = [620, 470];
 const swayAt = (t, m) => { const v = lin(m.a - 1, m.e + 1, t); return [-34 * v + 2 * osc(t, 1, 3), -30 * v, 1 + 0.15 * v]; };
 const swayed = ([x, y], t, m) => { const [dx, dy, k] = swayAt(t, m); return [EYE[0] + dx + (x - EYE[0]) * k, EYE[1] + dy + (y - EYE[1]) * k]; };
 function sway(ctx, t, m) {

@@ -147,7 +147,7 @@ export function earScene(ctx, t, s, { alone = 0 } = {}) {
   room(ctx, cam, t, { z0: cutAt(cam) });
   joints(ctx, cam);
   if (!alone) people(ctx, cam, t, m);
-  gloom(ctx, 700, 460, { a: 0.6, near: 460, far: 1300, tone: '#1c2a66' });
+  gloom(ctx, 640, 420, { a: 0.8, near: 360, far: 1200, tone: '#1c2a66' });
   labelled(ctx, 84); // high up: you walk through the lower part of the picture
   words(ctx, t, [{ w: 'AJIT GOENKA', t: m.name, e: m.name + 0.7 }], 1256, 226, { size: 112, dur: 0.35 });
   words(ctx, t, [{ w: 'RADIOLOGIST,', t: m.role, e: m.role + 0.5 }, { w: 'MAYO CLINIC', t: m.mayo, e: m.mayo + 0.6 }], 1260, 296, { size: 42, font: 'sans', weight: 600, color: '#cbd9f4', dur: 0.3 });

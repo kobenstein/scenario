@@ -255,7 +255,7 @@ export function lapScene(ctx, t, s, { away = 0 } = {}) {
   const m = when(s);
   const smooth = smoothAt(t, m);
   ctx.save();
-  const push = 1 + 0.03 * lin(m.c - 0.5, m.e + 0.5, t);
+  const push = 1 + 0.07 * lin(m.c - 0.5, m.e + 0.5, t);
   ctx.translate(W / 2, H / 2);
   ctx.scale(push, push);
   ctx.translate(-W / 2, -H / 2);
