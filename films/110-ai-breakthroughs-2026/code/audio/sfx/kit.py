@@ -356,3 +356,124 @@ def ember(rng, dur=.5, spits=5, pan=0):
     for t in np.sort(rng.uniform(0, .8 * dur, spits)) * np.r_[0, np.ones(spits - 1)]:
         y += [(rng.normal(-3, 3), t, burst(rng, samples(.04), rng.uniform(1300, 3600), .8, .0016)), (rng.normal(-7, 3), t, struck(rng, 'board', rng.uniform(420, 900), .5, .4))]
     return place(stack(*y)[:n], pan)
+
+
+# ── voices without a throat of ours: whale, parrot, pigeon ───────────────────────────────────────────────────────────────
+def coda(rng, strong=1.0, pan=0):
+    """One click of a sperm whale: a dry crack that comes back three times inside the huge head, every 6 ms, weaker each time."""
+    y = [(-5, 0, burst(rng, samples(.05), 480, .7, .007))]
+    for i in range(4):
+        y += [(-6.5 * i, .0062 * i, burst(rng, samples(.02), 3600 - 500 * i, 1.0, .0009)), (-4 - 6.5 * i, .0062 * i, burst(rng, samples(.03), 1250, .8, .0022))]
+    return place(soft(stack(*y), 5200 + 3200 * strong), pan)
+
+
+def vowel(rng, note='E3', mouth='a', dur=1.0, peak=.35, pan=0):
+    """A whale says a vowel: slow, round pushes through an opening that is wide (a) or narrow (i). No word, no human throat: every tone is broad and sinks a little."""
+    n = samples(dur)
+    v, u = bell(n, peak, .7), np.arange(n) / n
+    run = TAU * hz(note) * np.cumsum((1.03 - .06 * u) * wander(rng, n, 6, .12)) / SR
+    holes = {'a': ((620, 1.0, .55), (1080, .7, .45)), 'i': ((290, 1.0, .5), (1950, .42, .35), (2600, .22, .3))}[mouth]
+    tone = 0
+    for k in range(1, 30):
+        f = k * hz(note)
+        if f < 4200:
+            tone = tone + sum(a * np.exp(-.5 * (np.log2(f / c) / w) ** 2) for c, a, w in holes) * np.sin(k * run + rng.uniform(0, 6)) / k ** .3
+    breath_ = sum(a * band(rng, n, c, .3, 2048) for c, a, _ in holes)
+    return place(stack((0, 0, tone * v * wander(rng, n, 9, 1.5)), (-13, 0, breath_ * v), (-9, 0, band(rng, n, hz(note) / 2, .3, 4096) * v)), pan, v)
+
+
+def squawk(rng, size=1.0, pan=0):
+    """A parrot says its line: three rough syllables, always the same tune. Small parrots sit far away and are higher."""
+    y = []
+    for t, dur, f, c in ((0, .075, 720, 1700), (.085, .06, 880, 2500), (.155, .13, 640, 1500)):
+        n = samples(dur)
+        u = np.arange(n) / n
+        push = pulses(rng, n, f / size ** .4 * (1 + .14 * np.sin(np.pi * u)) * wander(rng, n, 90, .5), 9) * np.sin(np.pi * u) ** .5 * wander(rng, n, 160, 3)
+        y += [(0, t, rung(push, burst(rng, samples(.012), c / size ** .4, .45, .0028))), (-10, t, band(rng, n, 1.7 * c / size ** .4, .5, 256) * np.sin(np.pi * u))]
+    return place(stack(*y), pan)
+
+
+def coo(rng, note='A3', pan=0):
+    """A pigeon: one short, one long, one falling, rolled deep in the chest."""
+    y = []
+    for t, dur, up in ((0, .16, 1.0), (.24, .46, 1.12), (.78, .3, .97)):
+        n = samples(dur)
+        u = np.arange(n) / n
+        run = TAU * np.cumsum(hz(note) * up * (1 + .05 * np.sin(np.pi * u))) / SR
+        roll_ = .55 + .45 * np.sin(TAU * 23 * np.arange(n) / SR)
+        y += [(0, t, (np.sin(run) + .16 * np.sin(2 * run)) * roll_ * np.sin(np.pi * u) ** .7), (-20, t, band(rng, n, 2 * hz(note), .5) * np.sin(np.pi * u))]
+    return place(stack(*y), pan)
+
+
+# ── tubes, strings, grooves ──────────────────────────────────────────────────────────────────────────────────────────────
+def chime(rng, note='E5', ring=1.0, pan=0):
+    """One tube of a wind chime, touched by its wooden clapper: thin metal, partials far apart, the high ones gone first."""
+    f, n = hz(note), samples(1.5 * ring + .1)
+    tone = modes(rng, n, f * np.array([1, 2.756, 5.404, 8.933]) * (1 + rng.normal(0, .0015, 4)), 1.5 * ring * np.array([1, .5, .24, .1]), np.array([1, .5, .2, .08]), .0012)
+    return place(stack((0, 0, tone * np.minimum(1, (n - np.arange(n)) / samples(.15))), (-15, 0, struck(rng, 'wood', 900, .4, .5))), pan)
+
+
+def vinyl(rng, dur=1.5, dust=.5, pan=0):
+    """The needle runs in the groove: rumble of the plate, a little hiss, dust that ticks, once a turn the same scratch."""
+    n, t = samples(dur), rng.uniform(.05, .3)
+    y = [(0, 0, band(rng, n, 95, .7, 4096) * wander(rng, n, 3, 2)), (-8, 0, band(rng, n, 3400, 1.0) * wander(rng, n, 5, 1.5)), (-3 + 6 * dust, 0, grains(rng, n, 34 * (.4 + dust), 1200, 5200, .0008, 1.0))]
+    while t < dur - .05:
+        y += [(1, t, burst(rng, samples(.03), 1700, .9, .0016))]
+        t += .6
+    return place(stack(*y)[:n], pan)
+
+
+def piano(rng, note='A3', hard=.4, glass=0.0, dur=.9, pan=0):
+    """One key of an old upright: felt on three strings, wood behind it. glass 0 = under a hand, 1 = nobody sits there, thin and bright."""
+    f, n = hz(note), samples(dur)
+    k = np.arange(1, 11)
+    k = k[k * f < 9000]
+    part = k * np.sqrt(1 + .0004 * k ** 2)
+    amps = (.42 + .32 * hard) ** (k - 1) * (1 - .5 * (k == 7))
+    long = np.clip(2.6 * (220 / f) ** .55, .5, 3.2) / k ** .75
+    tone = sum(modes(rng, n, f * part * (1 + d), long, amps, .0022 - .0012 * hard) for d in (-.0006, 0, .0007))
+    y = [(0, 0, tone * np.minimum(1, (n - np.arange(n)) / samples(.12))), (-15 + 5 * hard, 0, burst(rng, n, 420, .9, .012)), (-21, 0, struck(rng, 'wood', 180, .3))]
+    if glass:
+        y.append((-20 + 14 * glass, 0, struck(rng, 'glass', 2 * f, .3, .4)))
+    return place(stack(*y), pan)
+
+
+# ── chalk, pencils, bristles ─────────────────────────────────────────────────────────────────────────────────────────────
+def chalk(rng, dur=.6, thick=.6, tap=.6, pan=0):
+    """A piece of chalk on asphalt: it touches down, sticks and slips over the grain, crumbs break off."""
+    n = samples(dur)
+    v = curve(n, (0, .5), (.12 * dur, 1), (.75 * dur, .8), (dur, 0)) * wander(rng, n, 9, 1.5)
+    grit = wander(rng, n, 95, 5)
+    return carry(stack((0, 0, band(rng, n, (2300 - 900 * thick) * (.8 + .35 * v), .9, 512) * v * grit), (-4, 0, grains(rng, n, 1900 * v, 1500, 6200, .0007, .9) * v), (-9 + 6 * thick, 0, band(rng, n, 430, .8) * v * grit),
+                       (-14 + 12 * tap, 0, struck(rng, 'stone', 900, .45, .8))), pan, v)
+
+
+def pencils(rng, dur=4, many=7, busy=.6):
+    """A room full of people who write: every pencil in its own place and pace, a word, a pause, a word. It ends as if they all stopped."""
+    n = samples(dur)
+    ears = np.zeros((n, 2))
+    for _ in range(many):
+        t, side, far = rng.uniform(0, .4), rng.uniform(-.85, .85), rng.uniform(-7, 0)
+        while t < dur - .12:
+            for _ in range(rng.integers(3, 9)):
+                x = pen_stroke(rng, rng.uniform(.06, .17))
+                i = int(t * SR)
+                if i + len(x) >= n:
+                    break
+                ears[i:i + len(x)] += 10 ** (far / 20) * place(x, side)
+                t += len(x) / SR * rng.uniform(.9, 1.3)
+            t += rng.exponential(.7 * (1.2 - busy))
+    return ears + 1e-5 * rng.standard_normal((n, 2))
+
+
+def pen_stroke(rng, dur):
+    n = samples(dur)
+    v = bell(n, .4 * dur, .6)
+    return stack((0, 0, band(rng, n, rng.uniform(2300, 3600), .8, 512) * v * wander(rng, n, 120, 5)), (-7, 0, band(rng, n, 520, .7, 1024) * v))
+
+
+def broom(rng, dur=.55, peak=.25, pan=0):
+    """One stroke with a birch broom on stone: hundreds of twigs scrape, what lies there rolls along."""
+    n = samples(dur)
+    v = bell(n, peak, .7)
+    return carry(stack((0, 0, band(rng, n, 1700 * (.7 + .5 * v), 1.0) * v * wander(rng, n, 55, 4)), (-3, 0, grains(rng, n, 1300 * v, 1300, 5200, .0011, .9) * v), (-10, 0, band(rng, n, 380, .8) * v), (-12, .3 * dur, grains(rng, samples(.6 * dur), 120, 2400, 5200, .0016, .8))), pan, v)

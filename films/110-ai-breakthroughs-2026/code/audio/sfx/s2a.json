@@ -55,7 +55,7 @@
   {"id": "10-kugeln-r", "at": 382.8, "play": "knock", "with": {"material": "wood", "pitch": 590, "hard": 0.25, "ring": 0.45}, "hits": [0, 0.05, 0.12], "pan": 0.45, "db": -12, "room": "desk", "see": "the same balls, the other way round"},
   {"id": "10-glas", "at": 383.5, "play": "palm", "with": {"on": "glass", "soft_": 0.2}, "hits": [0, 0.025], "pan": [-0.12, 0.12], "db": -10, "room": "desk", "see": "both hands touch the mirror"},
 
-  {"id": "11-pillen", "at": 384.2, "play": "pop", "with": {"pitch": 900, "hollow": 0.15}, "hits": [0, 0.09], "pan": [-0.45, 0.45], "db": -12, "room": "desk", "see": "a pill falls into each hand"},
+  {"id": "11-pillen", "at": 384.2, "play": "pop", "with": {"pitch": 900, "hollow": 0.15}, "hits": [0, 0.09], "pan": [-0.45, 0.45], "db": -9, "room": "desk", "see": "a pill falls into each hand"},
   {"id": "11-blueht", "at": "heal@385.09-0.47", "play": "sprout", "with": {"dur": 0.95, "peak": 0.5, "up": true}, "pan": -0.45, "db": -12, "room": "desk", "see": "a flower opens"},
   {"id": "11-blueht-ton", "at": "heal@385.09-0.2", "play": "warm", "with": {"note": "G#4", "dur": 1.1}, "pan": -0.4, "db": -14, "room": "desk", "see": "it is good for you"},
   {"id": "11-welkt", "at": "hurt@386.74", "play": "sprout", "with": {"dur": 0.9, "peak": 0.3, "up": false}, "pan": 0.45, "db": -12, "room": "desk", "see": "a flower withers"},
@@ -132,7 +132,7 @@
   {"id": "23-projektor", "at": 434.95, "play": "projector", "with": {"dur": 2.1, "rate": 16}, "pan": [0.3, -0.3], "db": -14, "fade": [0.08, 0.3], "room": "desk", "see": "three old pictures go by"},
   {"id": "23-wellen", "at": 435.0, "play": "wave", "with": {"dur": 0.8, "peak": 0.35, "size": 0.7}, "pan": [0.5, -0.1], "soft": 3000, "db": -15, "see": "a beach"},
   {"id": "23-schaukel", "at": 435.75, "play": "creak", "with": {"dur": 0.5, "pitch": 760, "tight": 0.3}, "hits": [0, 0.62], "pan": [0.3, -0.4], "soft": 3000, "db": -16, "see": "a swing"},
-  {"id": "23-handschuh", "at": 437.4, "play": "plastic", "with": {"dur": 0.4, "peak": 0.15}, "pan": [0.5, -0.1], "soft": 3200, "db": -14, "see": "the other hand brings the glove"},
+  {"id": "23-handschuh", "at": 437.4, "play": "plastic", "with": {"dur": 0.4, "peak": 0.15}, "pan": [0.5, -0.1], "soft": 3200, "db": -11, "see": "the other hand brings the glove"},
   {"id": "23-zieht", "at": 438.22, "play": "stretch", "with": {"dur": 0.82, "low": 150, "high": 330, "dry": 0.8, "hold": 0.95}, "pan": -0.35, "db": -11, "room": "desk", "see": "it is pulled over the hand"},
   {"id": "23-schnalzt", "at": 439.05, "play": "snap", "with": {"size": 0.8, "sting": 0.8}, "pan": -0.35, "db": -7, "room": "desk", "see": "and let go"},
 

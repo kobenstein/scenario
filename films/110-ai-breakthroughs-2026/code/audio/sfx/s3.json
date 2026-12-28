@@ -91,7 +91,7 @@
   {"id": "21-flut", "at": 810.95, "play": "flood", "with": {"dur": 2.3, "peak": 0.95, "size": 1.0}, "pan": [-0.7, 0.6], "db": -5, "room": "hall", "see": "a flood of wooden blocks fills the shelves"},
   {"id": "21-elf", "at": "eleven@812.04", "play": "knock", "with": {"material": "wood", "pitch": 480, "hard": 0.65, "ring": 0.9, "loose": 0.2}, "hits": [0, 0.05, 0.09, 0.15], "gain": [-4, -4, -3, -3, -2, -2, 0], "pan": -0.35, "db": -7, "room": "desk", "see": "11 DAYS stands up out of them"},
   {"id": "21-tage", "at": "days@812.65-0.03", "play": "knock", "with": {"material": "wood", "pitch": 480, "hard": 0.65, "ring": 0.9, "loose": 0.2}, "hits": [0, 0.06, 0.1, 0.17, 0.24], "gain": [-2, -3, -3, -2, 0], "pan": 0.35, "db": -7, "room": "desk", "see": "DAYS"},
-  {"id": "22-tasse", "at": 814.1, "play": "knock", "with": {"material": "ceramic", "pitch": 1350, "hard": 0.25, "ring": 0.5}, "hits": [0, 0.07], "gain": [0, -7], "pan": 0.35, "db": -14, "room": "desk", "see": "he drinks his tea"},
+  {"id": "22-tasse", "at": 814.1, "play": "knock", "with": {"material": "ceramic", "pitch": 1350, "hard": 0.25, "ring": 0.5}, "hits": [0, 0.07], "gain": [0, -7], "pan": 0.35, "db": -10, "room": "desk", "see": "he drinks his tea"},
   {"id": "22-rollt", "at": 814.9, "play": "roll", "with": {"dur": 0.6, "peak": 0.15, "of": "wood", "pitch": 420, "turns": 2.5, "rough": 0.2}, "pan": [0.2, 0.55], "db": -13, "room": "desk", "see": "one block rolls after the others"},
   {"id": "23-fenster", "at": 816.05, "play": "shove", "with": {"dur": 0.42, "peak": 0.18, "pitch": 110, "of": "wood", "stop": 0.8}, "db": -8, "room": "desk", "see": "the sash window goes up, behind it the clip"},
 
@@ -179,7 +179,7 @@
   {"id": "44-riegel", "at": 912.66, "play": "latch", "with": {"size": 0.9}, "pan": 0.55, "db": -8, "room": "desk", "see": "the window opens"},
   {"id": "44-wind", "at": 912.72, "play": "gust", "with": {"dur": 1.4, "peak": 0.35, "low": 150, "high": 560, "howl": 0.15}, "pan": [0.6, -0.2], "db": -8, "room": "desk", "see": "autumn comes in"},
   {"id": "44-laub", "at": 913.1, "play": "leaves", "with": {"dur": 0.95, "peak": 0.35, "size": 0.9, "dry": 0.9}, "pan": [0.3, -0.4], "db": -12, "room": "desk", "see": "lanterns become leaves"},
-  {"id": "44-hand", "at": 914.05, "play": "paper", "with": {"dur": 0.16, "peak": 0.03, "size": 0.7, "stiff": 0.3}, "pan": -0.4, "soft": 3600, "db": -16, "see": "one lands in her hand"},
+  {"id": "44-hand", "at": 914.05, "play": "paper", "with": {"dur": 0.16, "peak": 0.03, "size": 0.7, "stiff": 0.3}, "pan": -0.4, "soft": 3600, "db": -13, "see": "one lands in her hand"},
   {"id": "45-steigt", "at": 914.35, "play": "leaves", "with": {"dur": 0.65, "peak": 0.4, "size": 0.6, "dry": 1.0}, "pan": [-0.4, 0], "db": -9, "see": "the leaf rises until it fills the picture"},
   {"id": "45-steigt-luft", "at": 914.3, "play": "air", "with": {"dur": 0.8, "peak": 0.42, "low": 150, "high": 560, "edge": 0.5}, "pan": [-0.4, 0], "db": -11, "see": "a breath of wind"},
   {"id": "45-garten", "at": 914.9, "play": "birds", "with": {"dur": 6.6, "busy": 0.35, "far": 0.95}, "db": -21, "fade": [0.5, 1.0], "bed": true, "see": "evening in the garden"},

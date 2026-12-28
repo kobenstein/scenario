@@ -9,7 +9,7 @@ A cue:  {"id": "H.05-deckel", "at": 30.2, "play": "thud", "with": {"pitch": 52},
   db       loudest 100 ms against the speaking voice (loudness as the ear hears it). mix.py lowers it further while somebody speaks.
            about -14 soft, -10 middle, -6 strong, -2 very strong
   pan      -1 left .. 1 right, or a path [from, to]
-  hits     several contacts in one cue: seconds after "at", or {"n", "dur", "ease", "jitter"} (ease < 1 slows down, > 1 speeds up)
+  hits     several contacts in one cue: seconds after "at", or {"n", "dur", "ease", "jitter"} (ease < 1 = quicker and quicker, > 1 = it slows down)
            "notes" = a pitch for each of them, "gain" = dB for each, "last" = parameters of the last one (the others go there step by step),
            "scatter" = random place around "pan", "vary" = how far no two hits are alike, in octaves (.05; 0 with notes)
   soft     Hz: distance, or something in between, takes the highs above it
