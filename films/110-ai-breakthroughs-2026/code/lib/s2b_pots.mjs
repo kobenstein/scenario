@@ -253,6 +253,8 @@ export function insidePot(ctx, t, s, { opens = 1 } = {}) {
 const TEAL = { base: '#2f6f78', light: '#e6fff2', dark: '#0d2c38' };
 const SEVEN = Array.from({ length: 7 }, (_, i) => [-1.62 + i * 0.92, 0, 0.55 - i * 0.5]);
 const GREY = 4;
+/** Where the grey smoke stands on the screen, for the way to the curtain */
+export const sevenSmoke = (t, s) => { const [x, y, k] = sevenView(t, times(s)).put(SEVEN[GREY]); return [x, y - 1.35 * k]; };
 const lidTimes = (m) => SEVEN.map((_, i) => m.worked - 0.05 + i * 0.27);
 const sevenView = (t, m) => { const u = lin(m.weeks - 0.4, m.e, t); return camera({ eye: [mix(-1.5, -1.2, u), 0.82, mix(3.35, 3.2, u)], at: [0.62, 0.42, -0.6], f: 1360, cx: 960, cy: 600 }); };
 export function sevenPots(ctx, t, s) {

@@ -1,15 +1,20 @@
 // Part 2b, rows 2.31 to 2.56: places fifteen to thirteen and the two headlines that are not on the list. Every place lives in its own file, lib/s2b_*.mjs; here is only the order.
 import { openInto } from '../../../../bausatz/index.mjs';
+import { breastToCarpet, premiere } from '../lib/s2b_carpet.mjs';
 import { backSeat, clipToWindow, windowToUs, yardOfDoors } from '../lib/s2b_doors.mjs';
 import { portrait } from '../lib/s2b_family.mjs';
 import { ballsToPlasters, gym } from '../lib/s2b_gym.mjs';
 import { phoenix, roundTheNose, signToDome } from '../lib/s2b_phoenix.mjs';
 import { betweenTheSeats, emptySeat, ride, SCREEN } from '../lib/s2b_ride.mjs';
 import { insidePot, intoThePot, jarsToPots, sevenPots, stoveScene, twoToSeven } from '../lib/s2b_pots.mjs';
+import { smokeToCurtain, windowRoom } from '../lib/s2b_horns.mjs';
 import { recipe, steamToCard } from '../lib/s2b_recipe.mjs';
 import { goalToBox, hallway, kitchenDance, lightsOut } from '../lib/s2b_robot.mjs';
 import { doorToSign, shop } from '../lib/s2b_shop.mjs';
+import { carpetToRod, stilts } from '../lib/s2b_stilts.mjs';
 import { paneToWindow, sill } from '../lib/s2b_sill.mjs';
+import { intoTheBox, lookInto, rodToPage, street } from '../lib/s2b_chip.mjs';
+import { hollowToWindow, theatreDoor } from '../lib/s2b_theatre.mjs';
 
 export default (T) => [
   { id: '2.31', pre: T.G('SARS and COVID', 0, T.MR(3)) - T.MR(3), draw: (ctx, t, s) => portrait(ctx, t, s), out: ballsToPlasters }, // and 2.32
@@ -26,5 +31,11 @@ export default (T) => [
   { id: '2.47', draw: (ctx, t, s) => recipe(ctx, t, s), out: jarsToPots },
   { id: '2.48', draw: (ctx, t, s) => stoveScene(ctx, t, s), out: intoThePot }, // and the first half of 2.49
   { id: '2.49', pre: T.G('It could have', 0, T.MR(3) + 75) - T.G('human chemists', 0, T.MR(3) + 75) - 0.35, draw: (ctx, t, s) => insidePot(ctx, t, s), out: twoToSeven },
-  { id: '2.50', draw: (ctx, t, s) => sevenPots(ctx, t, s) },
+  { id: '2.50', draw: (ctx, t, s) => sevenPots(ctx, t, s), out: smokeToCurtain },
+  { id: '2.51', draw: (ctx, t, s) => windowRoom(ctx, t, s), out: breastToCarpet },
+  { id: '2.52', draw: (ctx, t, s) => premiere(ctx, t, s), out: carpetToRod },
+  { id: '2.53', draw: (ctx, t, s) => stilts(ctx, t, s), out: rodToPage },
+  { id: '2.54', draw: (ctx, t, s) => street(ctx, t, s), out: intoTheBox },
+  { id: '2.55', draw: (ctx, t, s) => lookInto(ctx, t, s), out: hollowToWindow },
+  { id: '2.56', draw: (ctx, t, s) => theatreDoor(ctx, t, s) }, // ad break 4, hard cut from the round window to the round lamp
 ];
