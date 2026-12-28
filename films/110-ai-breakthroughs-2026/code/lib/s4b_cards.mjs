@@ -1,7 +1,7 @@
 // Row 4.28: the fine line punches a card out of the scan. On a workbench lie two cards with samples of paint, THE SPOT and RIGHT NEXT TO IT, almost the same grey.
 // They change places, turn their backs on us, change places again, and nobody can say which was which.
 import {
-  art, form, H, lin, memo, mix, mixHex, plate, prng, q4, resample, rrPts, s2, sh, soft, trace, type, W, widthOf,
+  art, form, H, lin, memo, mix, mixHex, plate, prng, resample, rrPts, s2, sh, soft, trace, type, W, widthOf,
 } from '../../../../bausatz/index.mjs';
 import { gateScene, lens, when as whenGate } from './s4b_gate.mjs';
 import { camera, gloom, hair, onQuad, ROUND, scanAt, sheet, way } from './s4b_parts.mjs';
@@ -165,10 +165,10 @@ export const punchOut = way(0, 1.5, (ctx, u, { before, after, t, s, next }) => {
   const ring = resample(spotPts(...scanAt(spot, w), w, ROUND, 96), 160);
   const [wide, high] = [330, 452];
   const rect = rrPts(spot[0] - wide / 2, spot[1] - high * 0.46, wide, high, 14, 160);
-  const e = s2(lin(HOLD, 0.52, u));
+  const e = s2(lin(HOLD, 0.42, u));
   const turned = alignStart(ring, rect);
   const outline = turned.map(([x, y], i) => [mix(x, rect[i][0], e), mix(y, rect[i][1], e)]);
-  const fall = q4(lin(0.5, 0.97, u));
+  const fall = s2(lin(0.42, 0.99, u)); // slow enough that the hole grows by an eighth from picture to picture
   if (fall <= 0) {
     gateScene(ctx, t, s, {
       instead: (c) => {
@@ -186,7 +186,7 @@ export const punchOut = way(0, 1.5, (ctx, u, { before, after, t, s, next }) => {
   form(ctx, goal.map(([x, y]) => [x + 10 + 150 * (1 - fall), y + 9 + 110 * (1 - fall)]), `rgba(22,8,16,${0.75 * s2(lin(0.3, 1, fall))})`);
   onQuad(ctx, card(0, WORDS[0]), quad, { nu: 6, nv: 6 });
   // the scan flies past us with a hole in it
-  const size = Math.exp(Math.log(9) * fall ** 1.15);
+  const size = Math.exp(Math.log(8.4) * fall);
   const picture = sheet(2, (c) => {
     c.save();
     c.translate(spot[0], spot[1]);

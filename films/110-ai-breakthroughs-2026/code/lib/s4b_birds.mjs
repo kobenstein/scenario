@@ -190,7 +190,7 @@ function captions(ctx, t, m, dawn = 0) {
     if (t < from - 0.2 || t > to) return;
     ctx.save();
     ctx.globalAlpha *= 1 - s2(lin(to - 0.3, to, t));
-    words(ctx, t, list, 1110, 868, { size: 112, align: 'center', color: dawn > 0.5 ? '#4a2f6e' : '#3a0f3e', dur: 0.35 });
+    words(ctx, t, list, 1110, 868, { size: 126, align: 'center', color: dawn > 0.5 ? '#33205c' : '#28062e', dur: 0.35 });
     ctx.restore();
   };
   line(m.hundred, m.b + 0.05, [{ w: '100 PEOPLE', t: m.hundred, e: m.hundred + 0.5 }, { w: '· FOUND LATE', t: m.found, e: m.found + 0.5 }]);

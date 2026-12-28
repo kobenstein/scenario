@@ -1,7 +1,7 @@
 // Rows 4.53 and 4.54: sugar gives it away. A trail of sugar runs over a dark floor, round a corner and under a curtain; the curtain lifts, and there it sits, small and grey, and is found.
 // Then the trail pushes itself together into a hundred cubes, ten by ten. Ninety-nine are white, one is grey.
 import {
-  art, blob, circlePts, clamp, form, H, halo, lin, limb, memo, mix, osc, prng, q4, rgba, s2, scaled, sh, soft, W, words,
+  art, blob, circlePts, clamp, form, H, halo, lin, limb, memo, mix, osc, prng, q4, rgba, s2, scaled, sh, soft, type, W, words,
 } from '../../../../bausatz/index.mjs';
 import { hand } from '../../../../bausatz/hands.mjs';
 import { ALL, block, camera, gloom, inside, onWallQuad, sheet, way } from './s4b_parts.mjs';
@@ -138,9 +138,15 @@ function trickle(ctx, cam, t, m) {
 const bag = () => soft('4b sugar bag', 760, 620, (c) => {
   form(c, (q) => blob(q, [[60, 420, 1], [40, 250], [120, 90], [330, 30], [620, 50], [760, 120, 1], [760, 620, 1], [140, 620, 1]]), '#d8c7b8', sh(80, 60, 360, 380, '#fff7e8', 0.8), sh(760, 620, 400, 300, '#7c5468', 0.75));
   for (const [x0, y0, x1, y1] of [[150, 160, 300, 330], [330, 90, 420, 300], [220, 420, 420, 480], [520, 130, 600, 380]]) form(c, limb([[x0, y0], [mix(x0, x1, 0.4) + 20, mix(y0, y1, 0.5)], [x1, y1]], [2, 9, 1], 14), '#a98d92');
+  form(c, [[238, 52], [760, 78], [760, 330], [214, 372]], '#2f7f96', sh(230, 60, 460, 260, '#a9e0de', 0.6), sh(760, 330, 460, 200, '#1a3f5c', 0.6)); // its blue label
+  c.save();
+  c.translate(262, 262);
+  c.rotate(-0.03);
+  type(c, 'SUGAR', 0, 0, { size: 150, font: 'sans', weight: 800, color: '#fff7ea' });
+  c.restore();
   form(c, (q) => q.ellipse(92, 470, 46, 34, 0.4, 0, 7), '#4a2842');
   form(c, limb([[84, 480], [40, 540], [-10, 600]], [22, 30, 44], 14), '#fffdf8');
-}, 6, 2);
+}, 3, 2);
 export function trailScene(ctx, t, s) {
   const m = when(s);
   const cam = floorCam(t, m);
@@ -149,8 +155,8 @@ export function trailScene(ctx, t, s) {
   trickle(ctx, cam, t, m);
   const lit = cam.put([-1.05, 0.2, BACK + 0.3]);
   halo(ctx, lit[0], lit[1], lit[2] * mix(0.55, 1.5, liftAt(t, m)), '#ffcf8c', mix(0.32, 0.5, liftAt(t, m)), { grain: 0.25 });
-  const off = 560 * s2(lin(m.a + 0.2, m.gives, t));
-  if (off < 559) ctx.drawImage(bag(), 1330 + off * 1.1, 640 + off * 0.8, 760, 620);
+  const off = 560 * s2(lin(m.first - 0.15, m.gives + 0.25, t));
+  if (off < 559) ctx.drawImage(bag(), 1200 + off * 1.4, 610 + off, 760, 620);
   gloom(ctx, mix(900, lit[0], 0.6), 560, { a: 0.3, near: 560, far: 1500, tone: '#5a2f58' });
 }
 

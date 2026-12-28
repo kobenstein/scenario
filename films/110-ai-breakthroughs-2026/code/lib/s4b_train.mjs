@@ -84,7 +84,8 @@ const GRASS = memo('4b train grass', () => {
   return Array.from({ length: 150 }, (_, i) => ({ x: mix(-60, W + 60, random()), long: mix(120, 330, random() ** 2), lean: mix(-60, 70, random()), wide: mix(5, 11, random()), p: random() * 7, tone: i % 3 }));
 });
 
-export function trainScene(ctx, t, s, { without = null } = {}) {
+/** without = the window that is still on its way, landed 0 … 1 = how much of its shine already lies on the wall */
+export function trainScene(ctx, t, s, { without = null, landed = 0 } = {}) {
   const m = when(s);
   const rattle = 1.6 * Math.sin(t * 23) * (1 - lin(m.e, m.e + 0.5, t));
   ctx.drawImage(sky(), -80, -80);
@@ -97,14 +98,14 @@ export function trainScene(ctx, t, s, { without = null } = {}) {
   side(ctx, t, m);
   for (let k = -11; k < 2; k++) {
     const x = windowX(k, t, m);
-    if (k === without) continue;
+    const shine = k === without ? landed : 1;
     if (cam.depth([x + OVAL.w * 0.6, OVAL.y, SIDE]) < 0.5) continue;
     const quad = windowQuad(k, t, m);
     const left = Math.min(...quad.map((p) => p[0]));
     if (left > W + 60) continue;
     const [cx, cy, scale] = cam.put([x, OVAL.y, SIDE]);
-    halo(ctx, cx, cy, scale * 2.3, '#cfdcf2', 0.42 * s2(lin(W + 60, W - 520, left)), { grain: 0.2 }); // its shine leaves the picture before the window is gone, or the wall jumps
-    onQuad(ctx, pane(), quad, { nu: 6, nv: 4 });
+    halo(ctx, cx, cy, scale * 2.3, '#cfdcf2', 0.42 * shine * s2(lin(W + 60, W - 520, left)), { grain: 0.2 }); // its shine leaves the picture before the window is gone, or the wall jumps
+    if (k !== without) onQuad(ctx, pane(), quad, { nu: 6, nv: 4 });
   }
   ctx.restore();
   const wind = 0.5 + 0.5 * osc(t, 1, 6, 1);
@@ -129,11 +130,11 @@ export const ovalToWindow = way(0.45, 1.2, (ctx, u, { before, after, t, s, next 
   const quad = from.map((p, i) => [mix(p[0], goal[i][0], go), mix(p[1], goal[i][1], go)]);
   const [cx, cy] = [0, 1].map((i) => quad.reduce((sum, p) => sum + p[i], 0) / 4);
   const wide = s2(lin(0.14, 0.74, u));
-  if (wide > 0) through(ctx, swelling(ovalPts(cx, cy, (quad[1][0] - quad[0][0]) * 0.98, 96), wide), sheet(3, (q) => trainScene(q, t, next, { without: go < 1 ? 0 : null })));
-  if (u < 0.8) {
+  if (wide > 0) through(ctx, swelling(ovalPts(cx, cy, (quad[1][0] - quad[0][0]) * 0.98, 96), wide), sheet(3, (q) => trainScene(q, t, next, { without: go < 1 ? 0 : null, landed: go ** 4 })));
+  if (go < 1) {
     ctx.save();
-    ctx.globalAlpha *= s2(lin(0, 0.08, u)) * (1 - s2(lin(0.7, 0.8, u)));
-    halo(ctx, cx, cy, 0.9 * (quad[1][0] - quad[0][0]), '#cfdcf2', 0.42, { grain: 0.2 });
+    ctx.globalAlpha *= s2(lin(0, 0.08, u));
+    halo(ctx, cx, cy, 0.9 * (quad[1][0] - quad[0][0]), '#cfdcf2', 0.42 * (1 - go ** 4), { grain: 0.2 });
     onQuad(ctx, pane(), quad, { nu: 5, nv: 4 });
     ctx.restore();
   }
