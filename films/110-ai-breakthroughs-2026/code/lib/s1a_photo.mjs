@@ -122,7 +122,7 @@ export function familyPhoto(ctx, t, when, { bg = true, a = 1 } = {}) {
     // written by hand along the edge
     const style = { size: 82, font: 'italic', color: '#4a2f22' };
     const ink = (text, from, px, align) => {
-      const u = s2(lin(from - 0.06, from + 0.34, t));
+      const u = s2(lin(from - 0.06, from + 0.2, t));
       if (u <= 0) return;
       const wide = 460;
       ctx.save();

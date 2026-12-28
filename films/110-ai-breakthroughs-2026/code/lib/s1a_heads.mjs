@@ -178,7 +178,7 @@ export function halvesToHeads(ctx, u, { before, after, t }, when) {
     // from the tear outwards the old paper runs over into the room, behind one bright edge
     const xs = outline.map(([x]) => x);
     const [inner, outer] = side < 0 ? [Math.max(...xs) + 50, Math.min(...xs) - 60] : [Math.min(...xs) - 50, Math.max(...xs) + 60];
-    const sweep = s2(lin(0.03, 0.56, u));
+    const sweep = s2(lin(0.03, 0.6, u) ** 2); // it starts slowly, so that 90 MILLION YEARS AGO can be read to the end
     const front = Array.from({ length: 41 }, (_, i) => { const y = -60 + i * 30; return [mix(inner, outer, sweep) + 26 * Math.sin(y * 0.011 + t * 5) + 12 * Math.sin(y * 0.029 - t * 7), y]; });
     if (sweep > 0) {
       ctx.save();
