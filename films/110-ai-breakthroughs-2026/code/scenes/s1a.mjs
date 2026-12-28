@@ -67,7 +67,7 @@ const lights = (T) => ({
   1.26: () => [0.75, 960, 480],
   1.27: () => [0.75, 1000, 480],
   1.28: () => [0.95, 960, 540],
-  1.29: (t) => [1, mix(900, 1420, s2(lin(onSheet(T).inch, onSheet(T).neat, t))), 480], // and moves over to the number that counts
+  1.29: (t) => [1, mix(900, 1420, s2(lin(onSheet(T).many, onSheet(T).pairs, t))), 480], // and moves over to the number that counts
   1.32: (t) => [1 * (1 - s2(lin(peppered(T).spilled, peppered(T).wins, t))), 960, 480],
 });
 /** A tree in the wind outside the picture throws its shadow into it, from one second to another */

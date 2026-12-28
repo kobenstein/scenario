@@ -24,15 +24,6 @@ function morning(ctx, t, y) {
   halo(ctx, DAWN.sun, y - 4, 520, '#ffcf94', 0.55, { flat: 0.6 });
   for (const [i, x, dy, long] of [[0, 120, -150, 560], [1, 760, -214, 700], [2, 1330, -120, 480], [3, 500, -74, 420]]) form(ctx, limb([[x + 5 * t, y + dy], [x + long * 0.5 + 5 * t, y + dy - 9], [x + long + 5 * t, y + dy + 4]], [2, 10 + 2 * i, 2], 24), i % 2 ? '#f0a78e' : '#8a628c', sh(0, y + dy + 14, 0, y + dy - 4, '#ffd3a4', 0.6));
   ctx.drawImage(seaTop(), -60 + osc(t, 5), y, W + 120, 760);
-  for (let i = 0; i < 6; i++) { // the swell rolls towards the shore: each wave has the morning on its back and the night in front of it
-    const u = (i / 6 + t * 0.085) % 1;
-    const [low, thick, seen] = [y + 14 + 640 * u ** 1.9, 3 + 58 * u ** 1.5, clamp(u * 6) * clamp((1 - u) * 5)];
-    if (low - thick > H + 40) continue;
-    const crest = Array.from({ length: 13 }, (_, k) => [-80 + k * 130 * (0.75 + 0.25 * u), low + thick * 0.7 * Math.sin(k * 1.1 + i * 2.4 + t * 0.8)]);
-    const radii = crest.map((_, k) => thick * (0.35 + 0.65 * Math.sin((Math.PI * (k + 0.5)) / 13)));
-    form(ctx, limb(crest.map(([a, b]) => [a, b + thick * 0.9]), radii, 40), rgba('#101f48', 0.4 * seen));
-    form(ctx, limb(crest, radii.map((r) => r * 0.5), 40), rgba('#ffc9a0', 0.42 * seen));
-  }
   const random = prng(18);
   for (let i = 0; i < 70; i++) { // glitter below the sun
     const [u, side, wave] = [random(), random() - 0.5, random() * 7];

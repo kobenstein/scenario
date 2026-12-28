@@ -13,6 +13,7 @@ Zeiten in Filmsekunden. Seite = wo es im Bild ist.
 | 1.02 | 72.1, 73.1, 74.1 | die Nadel springt über die Platten | drei kurze Nadelsprünge, Knistern dazwischen | leise | links nach rechts |
 | 1.03 | „three“ 75.3 bis 78.5 | in drei Rillen leuchtet Gold auf | sehr tiefes Summen auf Vinyl, dreistimmig, wächst | mittel | breit |
 | 1.04 | 79.4 bis 80.4 | wir fallen in die goldene Rille, sie schließt sich zur Naht | Rauschen, dann Stein auf Stein, dumpf | kräftig | Mitte |
+| 1.04 | 80.3 bis 81.0 | der Boden zittert, das Windspiel schwingt an, bevor die Naht aufgeht | tiefes Summen, erste einzelne Metallrohre | leise | Mitte |
 | 1.04 | „announce“ 81.6 | die Naht geht auf, Gold steigt, das Windspiel schlägt an | leises Knacken im Fels, darüber Windspiel aus Metallrohren | mittel | Mitte |
 | 1.05 | 82.7 bis 83.7 | der Spalt reißt auf und wird zur Straße | Fels reißt, dann offene Küste, Brandung fern | kräftig | Mitte nach breit |
 | 1.05 | „listen“ 86.6 | du liegst mit dem Ohr auf der Straße | Jacke auf Asphalt, dann tiefes Brummen von unten | leise | links |

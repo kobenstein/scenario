@@ -31,7 +31,7 @@ Licht und wohin sein Schatten fällt · vorn angeschnitten · wohin der Boden l�
 | 1.25 | hohes Fenster links, Lichtbahn auf dem Stein, Sockel und Leute werfen Schatten nach rechts | der Stein selbst riesig vorn | Steinplatten laufen zu den Waden | auf Höhe des Sockels | Sandstein |
 | 1.26, 1.27 | dieselbe Sonne von links, Rillen haben Schatten, Köpfe werfen Schatten von links oben | die Ränder des Steins, Karten rechts | der Stein ist der Boden | senkrecht von oben | heller Kalk auf dunklem Oliv |
 | 1.28 | das Tablet, Schatten von euch groß an der Decke | eure Schultern von hinten | Zimmer hinter dem Tablet | über die Schulter | Nachtblau |
-| 1.29 | Morgensonne links, Stift und du werfen lange Schatten nach rechts | das Ende des Stifts | das Blatt läuft zum Horizont | schräg von oben | Papier mit Lavendelschatten |
+| 1.29 | Morgensonne durch zwei Sprossenfenster, das Blatt liegt sonst im Lavendelschatten, Laub bewegt sich darin | das Ende des Stifts | das Blatt läuft zum Horizont | schräg von oben | Lavendel mit warmen Lichtfeldern |
 | 1.30, 1.31 | dieselbe Sonne, alles wirft Schatten nach rechts unten | Blattkante, Radiergummi | das Blatt | senkrecht von oben | Papier und Gold |
 | 1.32 bis 1.34 | Sonne von links zwischen den Säulen, Säulenschatten als Streifen auf dem Boden | Säule links, Schulter des ersten Mathematikers | Fliesen laufen in den Gang | Augenhöhe, Fluchtpunkt | Rosé-Terrakotta, Säulen in Tiefgrün |
 
@@ -53,14 +53,16 @@ Quer gelesen: Blickwinkel wechselt bei jedem Bild, Blau steht nur in 1.06 bis 1.
 | `s1a_numbers` | Zahlen 29 bis 25 und Andenken (Platte, Papagei, Stein) für andere Teile |
 
 ## Stand
-Alle 34 Zeilen stehen, die Geräuschliste ist geschrieben. Es fehlt nur die Note.
+Alle 34 Zeilen stehen. Runde 1 der Kritik ist gebaut, alle 18 Muss-Punkte, siehe Ende von `docs/kritik/s1a-1.md`. Es fehlt die zweite Note.
 
-**Zeiten:** Jeder Shot holt seine Sekunden aus den Wörtern, die Funktionen dafür stehen oben und unten in `scenes/s1a.mjs`. Übergänge laufen über `way` aus `s1a_parts`: Die ersten und letzten 0,13 s mischen sich mit dem Bild davor und danach, damit nichts Kleines aufspringt.
+**Zeiten:** Jeder Shot holt seine Sekunden aus den Wörtern, die Funktionen dafür stehen oben und unten in `scenes/s1a.mjs`. Übergänge laufen über `way` aus `s1a_parts`: Die ersten und letzten 0,13 s mischen sich mit dem Bild davor und danach. Wo Menschen im Bild sind, ist dieser Wert kleiner (letztes Argument von `way`), sonst entstehen Geister.
 
-**Offen:**
-- Helligkeit 105 statt 79 bis 90. Am hellsten ist das Blatt Papier (189 bis 200 s, etwa 160 bis 175). Regler: `sheetLight` und `SHADE` in `s1a_paper`.
-- Bewegung im Median 0,51 statt 0,8 bis 1,8, Stillstand 3,7 statt höchstens 2,7 %.
-- Rechenzeit: 44 von 96 gemessenen Stellen über 250 ms je Bild. Am teuersten sind das Aktenfeld (1.24, Zeit steckt in `lib/files.mjs`) und die Übergänge 1.12 ⇒ 1.13, 1.17 ⇒ 1.18, 1.31 ⇒ 1.32.
-- 21 Meldungen SPRUNG in `pruefen.py`, einzeln angesehen: rollende Ziffern, platzende Blasen, reißendes Foto, Schnitt nach der Werbung (176.84) und Zähler.
+**Licht:** `lights(T)` in `scenes/s1a.mjs` sagt für jedes Bild, wie stark der Rand abdunkelt und wo es hell bleibt. `lit` legt das über Bilder und Übergänge. Nicht für 1.01 bis 1.07 und den Clip. In 1.32 bis 1.34 läuft es bis „wins“ auf null, damit das letzte Bild gleich bleibt.
 
-**Hier gemerkt:** Hunderte kleine Formen nie in einem einzigen Pfad füllen, in Häufchen zu 24 geht es dreimal so schnell (`inHeaps` in `s1a_hall`). Schlüssel von `art`, `soft`, `memo` gelten für den ganzen Film, darum beginnen meine alle mit `1a`.
+**Helfer in `s1a_parts`:** `oneSheet` (Schatten aus mehreren Teilen als ein Blatt, höchstens 8 je Bild) · `foliage` (Baumschatten im Wind) · `daysPass` (Tag und Nacht ziehen durch das Bild: 1.12 Jahrmillionen, 1.26 Jahrhunderte, 1.27 endlose Partien, 1.32 achtzig Jahre) · `dusk` (Lichtführung).
+
+**Clip C1:** Die Bühne von 1.10 (`stageC1`, `clipWater`) ist vorgerendert. Nach einer Änderung daran oder an `whale`: `node audio/clip_stage.mjs C1`.
+
+**Offen:** Messwerte und Rest stehen am Ende von `docs/kritik/s1a-1.md`.
+
+**Hier gemerkt:** Hunderte kleine Formen nie in einem einzigen Pfad füllen, in Häufchen zu 24 geht es dreimal so schnell (`inHeaps` in `s1a_hall`). Schlüssel von `art`, `soft`, `memo` gelten für den ganzen Film, darum beginnen meine alle mit `1a`. Eine Hilfsfläche im selben Bild nie zweimal bemalen: `drawImage` liest sie erst später, dann steht überall der letzte Inhalt.
