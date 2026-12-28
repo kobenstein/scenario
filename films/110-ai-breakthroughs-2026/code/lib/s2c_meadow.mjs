@@ -6,6 +6,7 @@ import {
 import { hand, POSE } from '../../../../bausatz/hands.mjs';
 import { B, balloon, crew, tether } from './balloon.mjs';
 import { crowd, WHO } from './look.mjs';
+import { houseAlone } from './s2c_garden.mjs';
 import { arm, blade, box, dusk, graded, sheet, way } from './s2c_parts.mjs';
 
 const HORIZON = 716;
@@ -196,25 +197,34 @@ export const farFromTheHouse = way(0.55, 1.2, (ctx, u, { before, t, s, next }) =
   const full = W / HOUSE_W;
   const zoom = full ** (1 - e);
   const [x, y] = [HOUSE_X * (full / (full - 1)), HOUSE_Y * (full / (full - 1))]; // the point round which the one becomes the other
-  const old = sheet(0, before);
-  const cut = sheet(1, (c) => {
-    c.drawImage(old, 0, 0);
+  const oldSky = 1 - s2(lin(0.02, 0.2, u)); // the old sky is gone before the left end of the house comes into the picture: from then on there is one sky only
+  const old = oldSky > 0 ? sheet(0, before) : null;
+  const house = houseAlone(t, s);
+  const cut = sheet(3, (c) => {
+    c.drawImage(house, 0, 0);
     c.globalCompositeOperation = 'destination-out';
-    for (const [y0, y1, deep] of [[205, 110, lin(0.01, 0.16, e)], [mix(1040, 880, lin(0.3, 0.75, e)), 1080, lin(0.02, 0.3, e)]]) { // sky and path go over into the new ones, the wall ends where the house ends
-      const edge = c.createLinearGradient(0, y0, 0, y1);
-      edge.addColorStop(0, 'rgba(0,0,0,0)');
-      edge.addColorStop(1, `rgba(0,0,0,${deep})`);
-      c.fillStyle = edge;
-      c.fillRect(0, y1 > y0 ? y0 : 0, W, y1 > y0 ? H - y0 : y0);
-    }
+    const fade = (gradient, deep, full, ...area) => {
+      gradient.addColorStop(0, 'rgba(0,0,0,0)');
+      gradient.addColorStop(full, `rgba(0,0,0,${deep})`);
+      c.fillStyle = gradient;
+      c.fillRect(...area);
+    };
+    const path = mix(1040, 880, lin(0.3, 0.75, e)); // the path goes over into the meadow
+    fade(c.createLinearGradient(0, path, 0, H), lin(0.02, 0.3, e), 1, 0, path, W, H - path);
+    fade(c.createRadialGradient(0, H, 190, 0, H, 0), lin(0.14, 0.26, u), 0.6, 0, H - 190, 190, 190); // garden wall and path end softly in the grass, only the house has a corner
   });
   meadowOf(ctx, t, next, null, {
     back: [zoom, x, y], front: [16 ** (1 - e), 960, 540],
     old: () => {
       const k = zoom / full;
       ctx.save();
+      const place = [x + (HOUSE_X - x) * zoom, y + (HOUSE_Y - y) * zoom, W * k, H * k];
+      ctx.save();
+      ctx.globalAlpha *= oldSky;
+      if (old) ctx.drawImage(old, ...place);
+      ctx.restore();
       ctx.globalAlpha *= 1 - s2(lin(0.86, 0.995, e));
-      ctx.drawImage(cut, x + (HOUSE_X - x) * zoom, y + (HOUSE_Y - y) * zoom, W * k, H * k);
+      ctx.drawImage(cut, ...place);
       ctx.restore();
     },
   });

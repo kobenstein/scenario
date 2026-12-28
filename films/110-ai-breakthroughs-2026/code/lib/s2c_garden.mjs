@@ -8,7 +8,7 @@ import {
 import { kyraS, LAP, WHEEL } from './kyra.mjs';
 import { reading, sitting } from './s2c_letters.mjs';
 import { crowd, GOLD, WHO } from './look.mjs';
-import { blade, box, graded, inside, sheet, way } from './s2c_parts.mjs';
+import { blade, box, dusk, graded, inside, sheet, way } from './s2c_parts.mjs';
 
 const TALL = 860; // Kyra, standing height in px
 const THINGS = [-470, -1080, -1690]; // skates, jacket, glass
@@ -211,9 +211,15 @@ function night(ctx, front, x, y) {
   ctx.restore();
 }
 
-export const garden = graded(longWay, { x: 860, y: 420, r: 1300, near: '#f8f4f2', far: '#8a80a4' });
+const HOUR = { x: 860, y: 420, r: 1300, near: '#f8f4f2', far: '#8a80a4' };
+export const garden = graded(longWay, HOUR);
+/** The house, the garden and Kyra in the same light, cut out: no sky and no twig. Uses the sheets 1 and 2 */
+export function houseAlone(t, s) {
+  const bare = sheet(1, (c) => longWay(c, t, s, { sky: false }));
+  return sheet(2, (c) => { c.drawImage(bare, 0, 0); dusk(c, { ...HOUR, cut: bare }); });
+}
 /** her = { x, y, h, pose } on the screen while she is still on her way in, right = px the camera then still looks further to the right */
-function longWay(ctx, t, s, { her = null, right = 0 } = {}) {
+function longWay(ctx, t, s, { her = null, right = 0, sky = true } = {}) {
   const [x0, cy, z] = eyeAt(t, s);
   const cx = x0 + right / z;
   const seen = { x0: cx - 960 / z, x1: cx + 960 / z, y0: cy - 540 / z, y1: cy + 540 / z };
@@ -222,12 +228,12 @@ function longWay(ctx, t, s, { her = null, right = 0 } = {}) {
   const toScreen = (x) => 960 + (x - cx) * z;
   const front = mix(W + 500, -420, s2(dawn));
   const wide = lin(0.72, 0.3, z);
-  if (seen.y0 < ROOF) {
+  if (sky && seen.y0 < ROOF) {
     const y = 540 + (ROOF - cy) * z;
     ctx.drawImage(dawnSky(), 0, y - 560, W, 700);
     halo(ctx, toScreen(SUN[0]), y + 6, 760, '#fff0c0', 0.9);
     form(ctx, circlePts(toScreen(SUN[0]), y + 26, 92, 48), '#fff6d2');
-  } else form(ctx, box(0, 0, W, H), '#6f7a9e');
+  } else if (sky) form(ctx, box(0, 0, W, H), '#6f7a9e');
   ctx.save();
   ctx.translate(960, 540);
   ctx.scale(z, z);
@@ -275,7 +281,7 @@ function longWay(ctx, t, s, { her = null, right = 0 } = {}) {
     const shift = (((-cx * z * 1.35) % 1500) + 1500) % 1500;
     ctx.drawImage(reeds(), i * 1500 + shift - 1500 + 4 * osc(t, 1), 740 + low, 1500, 520);
   }
-  if (wide > 0) branch(ctx, t, wide);
+  if (sky && wide > 0) branch(ctx, t, wide);
 }
 /** A twig comes into the picture while we go back */
 const twig = () => soft('2c garden twig', 900, 620, (c) => {
