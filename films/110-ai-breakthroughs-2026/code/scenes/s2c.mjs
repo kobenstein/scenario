@@ -9,6 +9,9 @@ import { fileToTrack, garden } from '../lib/s2c_garden.mjs';
 import { lampToJar, twoJars } from '../lib/s2c_jars.mjs';
 import { fileToLap, reading, sentence, wordsToLetters } from '../lib/s2c_letters.mjs';
 import { meadowOf, sunToBalloon } from '../lib/s2c_meadow.mjs';
+import { balloonToCaller, yourPhone } from '../lib/s2c_phone.mjs';
+import { buttonToLamp, drawingTable } from '../lib/s2c_desk.mjs';
+import { amongTheFiles, backIntoTheRow, noteToTab, yourFile } from '../lib/s2c_files.mjs';
 import { barsToNerves, behindTheEyes } from '../lib/s2c_nerves.mjs';
 import { awake, lampToMilk } from '../lib/s2c_room.mjs';
 import { byTheWindow, notes, noteToPhone, rings, tabToPhone } from '../lib/s2c_sill.mjs';
@@ -32,5 +35,9 @@ export default (T) => [
   { id: '2.75', draw: sentence, out: fileToLap }, // and 2.76
   { id: '2.77', draw: reading, out: fileToTrack },
   { id: '2.78', draw: garden, out: sunToBalloon }, // and 2.79 and A.01
-  { id: 'A.02', draw: meadowOf },
+  { id: 'A.02', draw: meadowOf, out: balloonToCaller },
+  { id: 'A.03', draw: yourPhone, out: buttonToLamp }, // and A.04
+  { id: 'A.05', draw: drawingTable, out: noteToTab }, // and A.06 and A.07
+  { id: 'A.08', draw: yourFile, out: backIntoTheRow },
+  { id: 'A.09', draw: amongTheFiles }, // and A.10. No way out: part 3 cuts in on the pale oval
 ];

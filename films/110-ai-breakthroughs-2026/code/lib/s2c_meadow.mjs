@@ -118,7 +118,8 @@ function holder(ctx, t, grip, pull) {
   hand(ctx, b[0], b[1] + 6, 252, { ...grab, side: 'left', yaw: 188, elbow: elbowOf([sx, sy], b) });
 }
 
-export function meadowOf(ctx, t, s) {
+/** away = [x, y of the foot, px per metre, share 0..1 of the way there]: the balloon is on its way into the phone (A.02 → A.03) */
+export function meadowOf(ctx, t, s, away = null) {
   const drift = lin(s.a - 0.6, s.b + 0.4, t);
   const lift = tug(t);
   const last = s.w('everybody') + 0.05;
@@ -128,8 +129,10 @@ export function meadowOf(ctx, t, s) {
   ctx.scale(1.045 - 0.045 * drift, 1.045 - 0.045 * drift);
   ctx.translate(-960, -HORIZON);
   ctx.drawImage(sky(), -40 - 8 * drift, -10);
-  const { x, y, k } = AT;
-  const base = y - 26 - 0.5 * lift - 22 * strain;
+  const share = away ? away[3] : 0;
+  const k = share ? Math.exp(mix(Math.log(AT.k), Math.log(away[2]), share)) : AT.k;
+  const x = mix(AT.x, away ? away[0] : AT.x, share);
+  const base = mix(AT.y - 26 - 0.5 * lift - 22 * strain, away ? away[1] : 0, share);
   const sway = 0.016 * Math.sin(t * 0.9) - 0.012;
   halo(ctx, x, base - 7.6 * k, 900, '#fff0b4', 0.85);
   ctx.drawImage(far(), -40, HORIZON - 300);
@@ -155,7 +158,17 @@ export function meadowOf(ctx, t, s) {
   ctx.drawImage(near(), -100 - 26 * drift + 3 * osc(t, 1), 760, W + 200, 420);
 }
 
+/** The round of the balloon on the screen: middle and width */
+export const roundOf = (t) => [AT.x, AT.y - 26 - 0.5 * tug(t) - 8.4 * AT.k, 9.2 * AT.k];
+/** The same meadow for A.03, when we look at something close to us: out of focus, without anybody. u 0..1 = how far the picture has drifted */
+export function meadowBehind(ctx, u) {
+  ctx.drawImage(sky(), -40 - 14 * u, -10);
+  ctx.drawImage(soft('2c meadow soft', W + 80, 800, (c) => {
+    c.drawImage(far(), 0, 0);
+    c.drawImage(meadow(), 0, 296);
+  }, 14, 2), -40 - 26 * u, HORIZON - 300, W + 80, 800);
+}
 /** A.01 → A.02: the sun behind the roof swells and is the balloon */
 export const sunToBalloon = carried(0.55, 1.2, {
-  from: sunOnScreen, to: (t) => [AT.x, AT.y - 26 - 0.5 * tug(t) - 8.4 * AT.k, 9.2 * AT.k], ring: (x, y, w) => circlePts(x, y, w / 2, 80), glare: '#fff2c0', fly: 0.72, open: [0.36, 1], shine: 0.8,
+  from: sunOnScreen, to: roundOf, ring: (x, y, w) => circlePts(x, y, w / 2, 80), glare: '#fff2c0', fly: 0.72, open: [0.36, 1], shine: 0.8,
 });
