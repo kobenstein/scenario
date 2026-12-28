@@ -65,7 +65,7 @@ export function pumpNight(ctx, t, when, { sign = true, film = true } = {}) {
   const { x, half, top, low } = GLASS;
   const y = low - (low - top) * level;
   ctx.drawImage(place(), -60, -60);
-  const bright = 0.42 + 0.58 * level ** 0.42;
+  const bright = (0.42 + 0.58 * level ** 0.42) * (1 + 0.09 * (1 - level) * Math.sin(t * 5.2)); // the less is left, the more restless it burns
   halo(ctx, x, (y + low) / 2, 880, '#9ff5ec', 0.62 * bright, { flat: 1 });
   // the floor gets its light from the cylinder
   ctx.save();

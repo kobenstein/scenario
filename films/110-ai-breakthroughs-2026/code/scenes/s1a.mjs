@@ -5,7 +5,7 @@ import { clicksWall, lineToGround, patchToCard } from '../lib/s1a_clicks.mjs';
 import { coastRoad, roadSwells, sinksDown, tearsOpen, whaleRide } from '../lib/s1a_coast.mjs';
 import { cardToClick, clipWater, fromBelow, sleepers, vowels } from '../lib/s1a_deep.mjs';
 import { halvesToHeads, steamToBubbles, twoHeads } from '../lib/s1a_heads.mjs';
-import { barkWall, pageToTree, toTheWall, treeThenStairs } from '../lib/s1a_lungs.mjs';
+import { barkWall, lineOnWall, pageToTree, toTheWall, treeThenStairs } from '../lib/s1a_lungs.mjs';
 import { breakfast, parrotsToPapers } from '../lib/s1a_papers.mjs';
 import { parrots,surfaceToCable } from '../lib/s1a_parrots.mjs';
 import { familyPhoto, openingsToHalves } from '../lib/s1a_photo.mjs';
@@ -18,11 +18,11 @@ import { onPaper, tabletToPaper } from '../lib/s1a_paper.mjs';
 import { onTheSofa, SCREEN, stoneToTablet } from '../lib/s1a_sofa.mjs';
 import { crackToGleam, driveway } from '../lib/s1a_street.mjs';
 import { closedLips, closesIn, openAt, openLips, outOfTheSeam } from '../lib/s1a_quake.mjs';
-import { dusk, way } from '../lib/s1a_parts.mjs';
+import { daysPass, dusk, foliage, way } from '../lib/s1a_parts.mjs';
 import { fiveRecords, goldenFoot, rollsUp } from '../lib/s1a_records.mjs';
 
 // ── the seconds of each place, from the words ──
-const silent = (s) => ({ start: s.a + 0.5, rise: s.w('that an earthquake'), crumble: s.w('without') });
+const silent = (s) => ({ start: s.a + 0.02, rise: s.w('that an earthquake'), crumble: s.w('without') });
 const played = (s) => ({ start: s.r('1.02'), computer: s.w('computer') + 0.1, records: s.w('records'), five: s.w('five') + 0.35, weeks: s.w('weeks'), three: s.w('three'), quiet: s.w('quietly'), strange: s.w('strangely'), end: s.b + 0.6 });
 const opens = (s) => ({ open: s.w('announce') - 0.62 });
 const listening = (s) => ({ start: s.a - 0.5, california: s.w('california'), back: s.w('now there') - 0.2, listen: s.w('listen'), end: s.b - 0.42 });
@@ -56,7 +56,10 @@ const lights = (T) => ({
   1.15: () => [0.4, 1250, 620],
   1.17: () => [0.75, 900, 560],
   1.18: () => [0.85, 900, 420],
-  1.19: () => [0.4, 1106, 540],
+  1.19: (t, s) => { // the light goes with the line over the dark wall, until it has found the place
+    const when = knocking(s);
+    return [mix(0.95, 0.5, s2(lin(when.spot, when.spot + 0.9, t))), lineOnWall(t, when).x, 540];
+  },
   '1.20': () => [0.7, 860, 520],
   1.23: () => [0.35, 700, 500],
   1.24: () => [0.85, 900, 640],
@@ -67,6 +70,8 @@ const lights = (T) => ({
   1.29: () => [0.75, 900, 520],
   1.32: (t) => [0.8 * (1 - s2(lin(peppered(T).spilled, peppered(T).wins, t))), 960, 480],
 });
+/** A tree in the wind outside the picture throws its shadow into it, from one second to another */
+const treeShade = (ctx, t, [from, to], options) => foliage(ctx, t, { count: 34, size: [90, 210], flat: 0.6, sway: 2.2, ...options, a: (options.a ?? 0.22) * s2(lin(from, from + 0.5, t)) * (1 - s2(lin(to - 0.4, to, t))) });
 /** Lays that light over every picture, and over the ways between them the one on its way to the next */
 function lit(T, shots) {
   const table = lights(T);
@@ -137,7 +142,11 @@ export default (T) => lit(T, [
   },
   {
     id: '1.09',
-    draw: (ctx, t, s) => clicksWall(ctx, t, leaning(s)),
+    draw: (ctx, t, s) => {
+      const when = leaning(s);
+      clicksWall(ctx, t, when);
+      treeShade(ctx, t, [when.start + 0.5, when.fall], { area: [-120, 60, 1500, 640], colour: '#4a1f40', a: 0.26, seed: 9 });
+    },
     out: () => way(0.5, 0.5, (ctx, u, how) => patchToCard(ctx, u, how, clipWater, leaning(how.s)), 0.05),
   },
   {
@@ -150,7 +159,12 @@ export default (T) => lit(T, [
   },
   {
     id: '1.12',
-    draw: (ctx, t, s) => familyPhoto(ctx, t, torn(s)),
+    draw: (ctx, t, s) => {
+      const when = torn(s);
+      familyPhoto(ctx, t, when);
+      treeShade(ctx, t, [when.split - 0.7, when.ago + 0.3], { area: [700, -80, 1300, 900], colour: '#0c211c', a: 0.2, seed: 12 });
+      daysPass(ctx, 0.05 + 0.62 * (t - when.ninety), 0.5 * s2(lin(when.ninety - 0.2, when.ninety + 0.3, t)) * (1 - s2(lin(when.ago - 0.05, when.ago + 0.35, t)))); // ninety million years
+    },
     out: () => way(0.35, 1.1, (ctx, u, how) => halvesToHeads(ctx, u, how, torn(how.s)), 0.05),
   },
   {
@@ -185,7 +199,11 @@ export default (T) => lit(T, [
   },
   {
     id: '1.20', // to 1.22
-    draw: (ctx, t, s) => driveway(ctx, t, polished(s)),
+    draw: (ctx, t, s) => {
+      const when = polished(s);
+      driveway(ctx, t, when);
+      treeShade(ctx, t, [when.start + 0.9, when.sixty], { area: [-120, 560, 1500, 600], colour: '#2c204c', a: 0.26, seed: 20 });
+    },
     out: (next) => way(0.2, 1.1, (ctx, u, how) => plateToSign(ctx, u, how, polished(how.s), emptied(next.s))),
   },
   {
@@ -207,7 +225,12 @@ export default (T) => lit(T, [
   {
     id: '1.27',
     pre: T.G('So two', 0, T.MR(1)) - T.MR(1),
-    draw: (ctx, t, s) => playing(ctx, t, played2(s, T.MR(1))),
+    draw: (ctx, t, s) => {
+      const when = played2(s, T.MR(1));
+      playing(ctx, t, when);
+      const age = t - when.start;
+      daysPass(ctx, 0.12 + 0.2 * age + 0.022 * age * age, 0.55 * (1 - s2(lin(when.until + 0.1, when.fit + 0.1, t))), { lean: 0.6 }); // they play on day and night, faster and faster
+    },
     out: (next) => way(0.1, 1.0, (ctx, u, how) => stoneToTablet(ctx, u, how, lost(next.s))),
   },
   {
@@ -222,7 +245,11 @@ export default (T) => lit(T, [
   },
   {
     id: '1.32', // to 1.34
-    draw: (ctx, t) => inTheHall(ctx, t, peppered(T)),
+    draw: (ctx, t) => {
+      const when = peppered(T);
+      inTheHall(ctx, t, when);
+      daysPass(ctx, 0.05 + 0.5 * (t - when.eighty), 0.5 * s2(lin(when.eighty - 0.4, when.eighty + 0.1, t)) * (1 - s2(lin(when.computer - 0.3, when.computer + 0.3, t))), { lean: 0.2 }); // eighty years
+    },
     out: (next) => next.wayIn,
   },
 ]);

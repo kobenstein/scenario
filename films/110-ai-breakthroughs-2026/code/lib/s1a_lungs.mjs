@@ -179,6 +179,7 @@ export function stairs(ctx, t, when, { person = true } = {}) {
   if (!person) return;
   const { look, hair } = crowd(SITS);
   const heave = Math.sin((t - when.flight) * 6.2);
+  halo(ctx, stepAt(STEPS).x, stepAt(STEPS).y - 60, 1150, '#ffdf9e', 0.13 + 0.11 * heave, { grain: 0 }); // the door up there swims before the eyes, in the beat of the breath
   const third = stepAt(2);
   const h = 560;
   form(ctx, (c) => blob(c, [[third.x - 116, third.y - 20], [third.x + 124, third.y - 20], [third.x + 190, 940], [third.x + 220, H + 60], [third.x - 200, H + 60], [third.x - 170, 930]]), 'rgba(24,20,34,0.5)');
@@ -241,13 +242,18 @@ const capsuleHand = () => art('1a capsule hand', 1100, 1000, (c) => {
   c.restore();
   hand(c, 640, 560, 760, { look: GLOVE, plain: true, sleeve: false, girth: 1.05, pose: POSE.fine, yaw: 100, pitch: 0.6, roll: -62, elbow: [1640, 1260], l: 0.9, r: 0.15, top: 0.7, shade: 0.8 });
 }, 1);
+/** The line on the wall: the seconds at which it knocks, the places, and where it is now */
+export function lineOnWall(t, when) {
+  const knocks = [when.found - 0.28, when.found + 0.06, when.weak - 0.04];
+  const spots = [420, 760, 1106];
+  const x = t < knocks[1] - 0.16 ? spots[0] : t < knocks[2] - 0.2 ? mix(spots[0], spots[1], q4(lin(knocks[1] - 0.16, knocks[1] - 0.02, t))) : mix(spots[1], spots[2], q4(lin(knocks[2] - 0.2, knocks[2] - 0.02, t)));
+  return { knocks, spots, x };
+}
 /** when = { found, weak, spot, drug, aimed, there, phases: [3], testing } */
 export function barkWall(ctx, t, when) {
   ctx.drawImage(wall(), -60, -60);
   // the line knocks: dull, dull, hollow
-  const knocks = [when.found - 0.28, when.found + 0.06, when.weak - 0.04];
-  const spots = [420, 760, 1106];
-  const x = t < knocks[1] - 0.16 ? spots[0] : t < knocks[2] - 0.2 ? mix(spots[0], spots[1], q4(lin(knocks[1] - 0.16, knocks[1] - 0.02, t))) : mix(spots[1], spots[2], q4(lin(knocks[2] - 0.2, knocks[2] - 0.02, t)));
+  const { knocks, spots, x } = lineOnWall(t, when);
   const last = knocks.reduce((best, k) => (t >= k ? k : best), knocks[0] - 1);
   const hit = Math.max(0, 1 - (t - last) / 0.18);
   const glow = s2(lin(when.weak, when.weak + 0.7, t));
@@ -270,7 +276,8 @@ export function barkWall(ctx, t, when) {
     }
   });
   if (glow > 0) {
-    const alive = 0.88 + 0.12 * Math.sin(t * 3.2);
+    const alive = 0.78 + 0.22 * Math.sin((t - when.weak) * 5.4); // it beats like something alive behind the wall
+    halo(ctx, 1106, 540, 1000, GOLD.base, 0.2 * glow * (1 - 0.6 * Math.cos((t - when.weak) * 5.4)), { grain: 0 });
     halo(ctx, 1106, 540, 520, GOLD.base, 0.5 * glow * alive, { flat: 1.25 });
     halo(ctx, 1106, 540, 230, GOLD.light, 0.5 * glow * alive, { flat: 1.6 });
     const open = CRACK.map(([px, py], i) => [mix(1106, px, 1), mix(540, py, glow), 1.5 + 6 * glow * Math.sin((Math.PI * (i + 0.4)) / 8)]);

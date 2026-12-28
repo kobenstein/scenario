@@ -191,7 +191,7 @@ export function closedLips(ctx, t, { start, rise, crumble }) {
 /** H.13 ⇒ 1.01: the camera draws back from the seam. What filled the picture is a small piece of a joint that is as broad as a country. closer = how close the hook was */
 export function outOfTheSeam(ctx, u, { before, after }) {
   const CLOSER = 2.4;
-  const move = q4(u) * 0.6 + s2(u) * 0.4;
+  const move = s2(u) * 0.45 + (1 - (1 - u) ** 2.2) * 0.55; // it sets off with the first word, the hook has stood long enough
   const k = Math.exp(Math.log(CLOSER) * (1 - move));
   ctx.save();
   ctx.translate(960, JOINT);
@@ -305,7 +305,8 @@ export function openLips(ctx, t, { open: from }) {
   const open = at(t, from, 1.15, (u) => s2(u) * 0.6 + xo(u) * 0.4);
   const breathing = open * (1 + 0.05 * Math.sin(t * 2.4));
   const gold = Math.round(open * 12) / 12;
-  const tremble = 3.2 * ring(t - from, 9, 2.6);
+  const before = s2(lin(from - 0.7, from, t)) * (1 - lin(from, from + 0.15, t)); // it announces itself: the ground hums, the chime hears it first
+  const tremble = 3.2 * ring(t - from, 9, 2.6) + 1.5 * before * Math.sin(t * 47);
   ctx.save();
   ctx.translate(tremble, tremble * 0.7);
   ctx.drawImage(firSky(), -40, -30);
@@ -320,7 +321,7 @@ export function openLips(ctx, t, { open: from }) {
   ctx.translate(-tremble * 0.6, -tremble * 0.4);
   ctx.drawImage(veranda(gold), 960, -40);
   ctx.restore();
-  const shake = at(t, from + 0.12, 0.35) * mix(1, 0.4, lin(from + 0.7, from + 2.2, t));
+  const shake = Math.max(0.45 * s2(lin(from - 0.6, from, t)), at(t, from + 0.12, 0.35) * mix(1, 0.4, lin(from + 0.7, from + 2.2, t)));
   chime(ctx, 1148, 86, 330, t, shake, gold);
 
   // the upper plate, the opening, the lower plate

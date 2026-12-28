@@ -167,8 +167,12 @@ export function evening(ctx, t, when) {
 }
 export function parrots(ctx, t, when) {
   evening(ctx, t, when);
+  const bounce = BIRDS.reduce((sum, [, h], i) => { const age = t - when.first - when.step * i; return age > 0 ? sum + (h / 356) * ring(age, 1.5, 1.7) : sum; }, 0); // whoever says it hops, and the whole cable swings with it
+  ctx.save();
+  ctx.translate(0, 9 * bounce);
   wire(ctx, t);
   row(ctx, t, when);
+  ctx.restore();
   ownWord(ctx, t, when);
 }
 /** What the whale says, and the feather close to us. low = px both have sunk */

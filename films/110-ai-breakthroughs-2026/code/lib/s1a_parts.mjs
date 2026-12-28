@@ -1,7 +1,7 @@
 // What the pictures of part 1a (1.01 to 1.34) share: stills, floors seen at an angle, dust, light that falls through openings. The things themselves live in one file per place, lib/s1a_*.mjs.
 // numbers and keepsakes for the other parts stand in lib/s1a_numbers.mjs, the stage of clip C1 in lib/s1a_deep.mjs. Both are passed on here.
 import {
-  canvas, clamp, form, freeze, H, halo, lin, memo, mix, plate, prng, rgba, scaled, sh, W,
+  canvas, clamp, form, freeze, H, halo, lin, memo, mix, mixHex, plate, prng, rgba, scaled, sh, W,
 } from '../../../../bausatz/index.mjs';
 import { way as bareWay } from './s2a_parts.mjs';
 
@@ -132,6 +132,21 @@ export function dusk(ctx, [a, x = 960, y = 520]) {
   ctx.globalAlpha *= a;
   ctx.globalCompositeOperation = 'multiply';
   ctx.drawImage(DUSK(), clamp(x, 420, 1500) - W * 0.8, clamp(y, 260, 820) - H * 0.8, W * 1.6, H * 1.6);
+  ctx.restore();
+}
+/** Time goes by: day and night run across the picture, one after the other. phase = how many of them have passed, a = how dark a night is, wide = px from one day to the next */
+export function daysPass(ctx, phase, a, { lean = 0.42, wide = 2300, dark = '#3a3168' } = {}) {
+  if (a <= 0.01) return;
+  const [dx, dy] = [Math.cos(lean), Math.sin(lean)];
+  const from = ((phase % 1) - 1) * wide;
+  const rounds = 3;
+  const light = ctx.createLinearGradient(from * dx, from * dy, (from + rounds * wide) * dx, (from + rounds * wide) * dy);
+  for (let i = 0; i < rounds; i++) for (const [at, night] of [[0, 0], [0.3, 0], [0.4, 0.5], [0.52, 1], [0.76, 1], [0.88, 0.5], [1, 0]]) light.addColorStop((i + at) / rounds, mixHex('#ffffff', dark, night));
+  ctx.save();
+  ctx.globalAlpha *= a;
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.fillStyle = light;
+  ctx.fillRect(-60, -60, W + 120, H + 120);
   ctx.restore();
 }
 /** Light that falls through an opening: a polygon, brightest at its source and gone in grain at its end. from, to = points on the axis of the light */
