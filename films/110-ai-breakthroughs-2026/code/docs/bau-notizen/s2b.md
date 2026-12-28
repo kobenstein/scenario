@@ -47,9 +47,10 @@ Quer gelesen: Blickwinkel frontal, Sitzhöhe, durchs Netz, von oben, tief, über
 - `page(0 bis 4)`: dieselbe Nummer nie zweimal in einem Bild.
 
 ## Stand
-Alle Zeilen stehen. Gemessen über die ganze Vorschau: Bewegung 0,80, p90 4,10, Stillstand 0,82 %, Helligkeit 89,9, kein Blitzen.
-Noch gemeldet und angesehen, kein Fehler: sechs „harte Schnitte“ sind schnelle Verwandlungen des ganzen Bildes (8:12 Licht aus im Flur, 8:41 in das Wagenfenster, 9:20, 9:24, 9:25). Sprünge 8:28 bis 8:29 Finger klappen, 9:21 bis 9:23 fünf Blitzlichter in 2.52, 9:41 die Tür kommt aus der Mulde. KANTE 8:30,35 ist ihre Hand im Interview, 9:00,61 der laufende Zähler TRIES.
+Alle Zeilen stehen, Kritik Runde 1 ist eingebaut (`docs/kritik/s2b-1.md`). Gemessen über die ganze Vorschau: harte Schnitte 0, Bewegung 0,81, p90 4,16, Stillstand 0,62 %, Helligkeit 89,3, kein Blitzen.
+Noch gemeldet und angesehen, kein Fehler: Sprünge 9:10 Topfwand, 9:15 bis 9:16 das Tuch fliegt vorbei, 9:21 bis 9:23 fünf Blitzlichter in 2.52, 9:36 SEE wird gedruckt, 9:41 die Tür kommt aus der Mulde. KANTE 8:30,35 ist ihre Hand im Interview, 9:00,61 der laufende Zähler TRIES.
 
 ## Offen
-- Zeit je Bild bei 1080p über der Vorgabe von 250 ms: im Mittel um 290 ms, in den Übergängen meist 550 bis 1200 ms, einzelne erste Bilder 2 bis 6 s. Teuer sind Übergänge, in denen zwei ganze Orte zugleich gemalt werden. Wer spart, fängt bei 2.33 auf 2.35, 2.43 auf 2.44 und 2.48 auf 2.49 an.
-- Ruhigste Bilder: 2.31, 2.32 (um 0,4) und 2.54 (0,5).
+- Zeit je Bild bei 1080p über der Vorgabe von 250 ms, gemessen vor der Kritik: im Mittel um 290 ms, in den Übergängen meist 550 bis 1200 ms, einzelne erste Bilder 2 bis 6 s. Seit der Kritik nicht neu gemessen, auch der Speicher nicht: Die Modell-Sperre lässt große Läufe erst mit vollständigem Protokoll zu. Teuer sind Übergänge, in denen zwei ganze Orte zugleich gemalt werden. Wer spart, fängt bei 2.33 auf 2.35, 2.43 auf 2.44 und 2.48 auf 2.49 an.
+- Ruhigste Bilder: 2.31 (0,48), 2.32 (0,39) und 2.54 (0,63).
+- Die Tonspur `audio/sfx/s2b.json` ist am Bild von 10:17 Uhr geprüft. Danach kamen nur noch Wagentür 2.39, dein Arm 2.41 und Dampf 2.46 dazu.

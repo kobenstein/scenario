@@ -182,9 +182,10 @@ export const steamToCard = way(0.45, 1.25, (ctx, u, { t, s, next, before }) => {
   const path = (grow) => (c) => puffs.forEach(([x, y, r]) => { c.moveTo(x + r * grow, y); c.arc(x, y, r * grow, 0, 6.2832); });
   // every puff is round for itself, lit from the lamp on the left, so it stays steam and does not become a flat bubble
   [...puffs].sort((a, b) => b[2] - a[2]).forEach(([x, y, r]) => {
-    halo(ctx, x, y, r * 1.45, '#e4e6e0', 0.5 * (1 - lin(0.8, 1, u)), { grain: 0.3 });
+    halo(ctx, x, y, r * 1.6, '#e4e6e0', 0.75 * (1 - lin(0.8, 1, u)), { grain: 0.3 });
     form(ctx, circlePts(x, y, r, 60), '#c9c4d2', sh(x - r, y - r * 0.8, x + r * 0.35, y + r * 0.3, '#f7f4e6', 0.95), sh(x + r * 0.9, y + r, x + r * 0.1, y + r * 0.2, '#8f82ae', 0.55));
   });
   const clear = lin(0.2, 0.52, u);
-  if (clear > 0) through(ctx, path(0.985), page(1, (c) => recipe(c, t, next)), clear);
+  // up to the very edge of the steam: a rim would make a speech bubble of it, only a soft mist stays outside
+  if (clear > 0) through(ctx, path(1.004), page(1, (c) => recipe(c, t, next)), clear);
 });
