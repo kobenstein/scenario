@@ -7,7 +7,7 @@ import {
 import { hand, POSE } from '../../../../bausatz/hands.mjs';
 import { kyraS } from './kyra.mjs';
 import { GOLD, WHO } from './look.mjs';
-import { block, box, camera, graded, laid, onQuad, sheet, way } from './s2c_parts.mjs';
+import { block, box, camera, graded, laid, onQuad, sheet, sinking, way } from './s2c_parts.mjs';
 
 const LETTERS = [...'THEDOGSAWTHECAT'];
 const NEW = 4; // the second D stands here
@@ -145,25 +145,7 @@ function oneTypo(ctx, t, s) {
 }
 
 /** 2.74 → 2.75: we sink past the sill into the dark below it, and there the sentence stands */
-export const downToLetters = way(0.42, 0.98, (ctx, u, { before, after }) => {
-  const e = q4(u);
-  const wide = 300; // px over which one dark goes over into the other
-  const [old, fresh] = [sheet(0, before), sheet(1, after)];
-  const [up, low] = [-0.8 * H * e, H * (1 - e)];
-  ctx.drawImage(old, 0, up);
-  ctx.drawImage(old, 0, H - 2, W, 2, 0, up + H - 1, W, 1 - up);
-  ctx.drawImage(sheet(2, (c) => {
-    c.drawImage(fresh, 0, 0, W, 2, 0, low - wide, W, wide + 1);
-    c.drawImage(fresh, 0, low);
-    const from = mix(H, -wide, e);
-    const edge = c.createLinearGradient(0, from, 0, from + wide);
-    edge.addColorStop(0, 'rgba(0,0,0,0)');
-    edge.addColorStop(1, '#000000');
-    c.globalCompositeOperation = 'destination-in';
-    c.fillStyle = edge;
-    c.fillRect(0, 0, W, H);
-  }), 0, 0);
-});
+export const downToLetters = sinking(0.42, 0.98);
 
 // ── 2.77 ──
 const HER = { x: 830, y: 948, h: 930 };

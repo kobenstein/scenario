@@ -1,11 +1,11 @@
 // 2.68 and 2.69: over Catherine Brownstein's shoulder. She holds the cards with the answers close to her chest. Opposite, the cyan line turns up one card after another, and she lays hers beside it: the same, the same, the same.
 // The last pair does not match. She leans in, and the odd card rises, turns its back to us and is the screen for clip C2.
-import { art, at, bk, form, H, halo, limb, lin, mix, orb, osc, personF, plate, q4, rrPts, s2, sh, type, W } from '../../../../bausatz/index.mjs';
-import { hand, POSE } from '../../../../bausatz/hands.mjs';
+import { art, at, bk, form, H, halo, limb, lin, mix, orb, osc, personF, plate, q4, s2, sh, type, W } from '../../../../bausatz/index.mjs';
+import { aim, hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { line } from './line.mjs';
 import { GOLD, WHO } from './look.mjs';
-import { box, camera, graded, laid, onQuad, through, sheet, way } from './s2c_parts.mjs';
-import { arm } from './s4b_parts.mjs';
+import { box, camera, graded, laid, onQuad, sinking } from './s2c_parts.mjs';
+import { handArm } from './s4b_parts.mjs';
 
 const CARD = [0.5, 0.281]; // metres, 16:9 like the clip that comes out of it
 const cam = camera({ eye: [0.16, 1.34, 1.72], at: [0.1, 0, -0.12], f: 1560, cy: 560 });
@@ -131,22 +131,28 @@ function fan(ctx, t, s, given) {
     ctx.restore();
   });
 }
-/** Brownstein from behind, close to us, and her right arm that lays the cards */
-function brownstein(ctx, t, s, lean, reach) {
+/**
+ * Brownstein from behind, close to us, and her right arm that lays the cards. reach = where her fingertips are, near 0..1 = how far they are from the cards in her other hand.
+ * The upper arm hangs beside her, the elbow follows the hand, and the forearm comes up from behind the fan
+ */
+function brownstein(ctx, t, s, lean, reach, near) {
   const look = WHO.brownstein.look;
-  const [x, y, h] = [300 + 150 * lean, 2230 - 40 * lean + 3 * Math.sin(t * 1.6), 2150];
-  personF(ctx, x, y, h, { ...WHO.brownstein, t, back: 1, turn: mix(0.5, 0.62, lean), nod: mix(-0.15, -0.5, lean), lean: 26 * lean, arms: 'none', l: 0.15, r: 1, shade: 0.85 });
-  const k = h / 1000;
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(k, k);
-  if (reach) arm(ctx, look, [96, -760], [(reach[0] - x) / k, (reach[1] - y) / k], { bend: 1, rim: 1, lit: 0.9, shade: 0.8 });
-  ctx.restore();
+  const [x, y, h] = [300 + 110 * lean, 2230 - 40 * lean + 3 * Math.sin(t * 1.6), 2150];
+  personF(ctx, x, y, h, { ...WHO.brownstein, t, back: 1, turn: mix(0.5, 0.62, lean) + 0.2 * near, nod: mix(-0.15, -0.5, lean), lean: 26 * lean + 14 * near, arms: 'none', l: 0.15, r: 1, shade: 0.85 });
+  const shoulder = [x + 0.088 * h, y - 0.742 * h];
+  const [far, high] = [reach[0] - shoulder[0], reach[1] - shoulder[1]];
+  const long = Math.hypot(far, high);
+  const deep = Math.sqrt(Math.max(90 ** 2, 480 ** 2 - (long / 2) ** 2)); // both halves of the arm are 480 px
+  const elbow = [shoulder[0] + far / 2 - (high / long) * deep, shoulder[1] + high / 2 + (far / long) * deep];
+  const points = (Math.atan2(reach[1] - elbow[1], reach[0] - elbow[0]) * 180) / Math.PI + 90;
+  const options = { look, side: 'right', pose: mixPose(POSE.pinch3, POSE.pat, near * 0.6), yaw: 176, pitch: -24, roll: points, l: 0.1, r: 0.9, top: 0.3, shade: 0.8, sleeve: 46, t };
+  const palm = aim(reach, 'middle', 300, options);
+  handArm(ctx, look, shoulder, elbow, palm, 104, 300, options);
 }
 const beside = (t, begin) => { // 0 → 1 a card on its way from her hand to its place, and 1 → 0 the hand on its way back
   const go = q4(lin(begin - 0.5, begin, t));
   const home = q4(lin(begin + 0.06, begin + 0.55, t));
-  return { go, home, near: go * (1 - home), out: lin(begin - 0.5, begin - 0.26, t) };
+  return { go, home, near: s2(lin(0, 0.34, go)) * (1 - home), out: lin(begin - 0.5, begin - 0.26, t) };
 };
 
 /** Where the odd card is while it rises: the four corners on the screen, 0..1 */
@@ -165,11 +171,11 @@ function theSame(ctx, t, s) {
   ctx.translate(-1060, -640);
   ctx.drawImage(table(), -40, -40);
   nameplate(ctx, at(t, s.w('Catherine') - 0.35, 0.5, bk));
-  const told = q4(lin(s.w('cases') - 0.15, s.w('cases') + 0.35, t)) * (1 - q4(lin(one - 0.1, one + 0.35, t)));
+  const told = q4(lin(s.w('cases') - 0.15, s.w('cases') + 0.35, t)) * (1 - q4(lin(one - 1.05, one - 0.65, t))); // gone before the last pair comes to lie there
   if (told > 0) {
     ctx.save();
     ctx.globalAlpha *= told;
-    laid(ctx, cam, caption(), [0.2, 0.001, 0.1 + 0.12 * (1 - told)], [1.3, 0, 0], [0, 0, 0.27], { nu: 8, nv: 4 });
+    laid(ctx, cam, caption(), [0.52, 0.001, 0.19 + 0.12 * (1 - told)], [1.2, 0, 0], [0, 0, 0.25], { nu: 8, nv: 4 });
     ctx.restore();
   }
   let given = 0;
@@ -189,7 +195,7 @@ function theSame(ctx, t, s) {
       ctx.globalAlpha *= mine.out;
       card(ctx, i, [x, z], 1, { lift: 0.26 * Math.sin(Math.PI * mine.go) + 0.1 * (1 - mine.go), tilt: 0.5 * (1 - mine.go) - 0.015 * i, glow: same });
       ctx.restore();
-      if (mine.near > 0.02) near = [cam.put([x - 0.02, 0.03, z + 0.16]), mine.near];
+      if (mine.near > 0.02) near = [cam.put([x + 0.02, 0.03, z + 0.1]), mine.near];
     }
   });
   // the last pair
@@ -208,14 +214,15 @@ function theSame(ctx, t, s) {
       if (rise <= 0) card(ctx, 4, [x, z], 1, { lift: 0.2 * Math.sin(Math.PI * mine.go), tilt: ODD[2] });
       else shadowUnder(ctx, ODD, 0.4 * rise, 1, 0.62 * (1 - lin(0, 0.6, rise))); // it leaves the table, and its shadow with it
       ctx.restore();
-      if (mine.near > 0.02) near = [cam.put([x - 0.02, 0.03, z + 0.16]), mine.near];
+      if (mine.near > 0.02) near = [cam.put([x + 0.02, 0.03, z + 0.1]), mine.near];
     }
   }
   ctx.drawImage(lamp(), 1378, -110 + osc(t, 3), 760, 460);
+  const rest = [900 - 22 * given + osc(t, 6, 2), 742 + 58 * given + osc(t, 5)]; // at the outermost card of the fan, ready to draw it
+  const there = near ? near[1] : 0;
+  const tips = near ? [mix(rest[0], near[0][0], there), mix(rest[1], near[0][1], there) - 60 * Math.sin(Math.PI * there)] : rest;
+  brownstein(ctx, t, s, lean, tips, there);
   fan(ctx, t, s, Math.min(4, given));
-  const rest = [560, 1240];
-  const palm = near ? [mix(rest[0], near[0][0], near[1]), mix(rest[1], near[0][1], near[1])] : rest;
-  brownstein(ctx, t, s, lean, palm);
   hand(ctx, 760, 1040, 340, { look: WHO.brownstein.look, side: 'left', pose: POSE.fold, yaw: 160, pitch: 10, roll: 24, elbow: [420, 1500], l: 0.1, r: 0.9, shade: 0.8, t });
   ctx.restore();
   // the odd card comes up to us and turns its back
@@ -240,21 +247,5 @@ function lineAt(ctx, t, x, z) {
   line(ctx, [a.slice(0, 2), b.slice(0, 2)], { t, w: 6 });
 }
 
-/** 2.67 → 2.68: the files tip over and are cards. The table spreads out of the lit row */
-export const filesToCards = way(0.5, 1.1, (ctx, u, { before, after }) => {
-  before(ctx);
-  const open = q4(lin(0.05, 0.85, u));
-  const outline = rrPts(mix(470, -60, open), mix(590, -60, open), mix(980, W + 120, open), mix(60, H + 120, open), 26);
-  through(ctx, outline, sheet(0, after), lin(0, 0.12, u));
-  // folders on their way: they lie down one after the other
-  for (let i = 0; i < 5; i++) {
-    const v = q4(lin(0.06 + 0.05 * i, 0.6 + 0.05 * i, u));
-    if (v <= 0 || v >= 1) continue;
-    const [x, y] = [mix(560 + 200 * i, 420 + 320 * i, v), mix(620, 300 + 40 * (i % 2), v) - 120 * Math.sin(Math.PI * v)];
-    const [w, h] = [mix(190, 330, v), mix(140, 120, v) * Math.max(0.1, Math.abs(Math.cos(Math.PI * v)))];
-    ctx.save();
-    ctx.globalAlpha *= Math.min(1, 30 * v, 14 * (1 - v));
-    onQuad(ctx, back(), [[x - w / 2, y - h], [x + w / 2, y - h], [x + w * 0.56, y + h], [x - w * 0.56, y + h]], { nu: 3, nv: 3 });
-    ctx.restore();
-  }
-});
+/** 2.67 → 2.68: from the window with the files we go down to her table */
+export const windowToTable = sinking(0.5, 1.1);

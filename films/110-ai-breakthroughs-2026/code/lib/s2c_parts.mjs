@@ -113,6 +113,26 @@ export const carried = (lead, dur, { from, to, ring, glare = null, fly = 0.62, o
   }), lin(0, 0.06, u));
 });
 
+/** We go down: the new picture lies below the old one, and the dark at the foot of the one goes over into the dark at the head of the other. wide = px over which that happens */
+export const sinking = (lead, dur, wide = 300) => way(lead, dur, (ctx, u, { before, after }) => {
+  const e = q4(u);
+  const [old, fresh] = [sheet(0, before), sheet(1, after)];
+  const [up, low] = [-0.8 * H * e, H * (1 - e)]; // what we leave is further away and moves less
+  ctx.drawImage(old, 0, up);
+  ctx.drawImage(old, 0, H - 2, W, 2, 0, up + H - 1, W, 1 - up);
+  ctx.drawImage(sheet(2, (c) => {
+    c.drawImage(fresh, 0, 0, W, 2, 0, low - wide, W, wide + 1);
+    c.drawImage(fresh, 0, low);
+    const from = mix(H, -wide, e);
+    const edge = c.createLinearGradient(0, from, 0, from + wide);
+    edge.addColorStop(0, 'rgba(0,0,0,0)');
+    edge.addColorStop(1, '#000000');
+    c.globalCompositeOperation = 'destination-in';
+    c.fillStyle = edge;
+    c.fillRect(0, 0, W, H);
+  }), 0, 0);
+});
+
 /** A straight tube between two places on the screen, w px thick: one light along its upper left side */
 export function tube(ctx, [ax, ay], [bx, by], w, [base, lit, dark], ...steps) {
   const long = Math.hypot(bx - ax, by - ay) || 1;

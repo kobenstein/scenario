@@ -161,26 +161,29 @@ function brownstein(ctx, t, s, x0) {
   const gone = pushed(t, s);
   const effort = q4(lin(s.a + 0.1, s.a + 0.7, t)) * (1 - q4(lin(s.w('beaten') + 0.3, s.w('beaten') + 0.95, t)));
   const up = 1 - effort;
-  const X = x0 - mix(0.52, 0.6, up) - 0.5 * q4(lin(s.w('Eighteen') - 0.5, s.w('Eighteen') + 0.6, t));
+  const heave = 0.5 - 0.5 * Math.cos(lin(s.r('2.71') - 0.1, s.w('beaten') + 0.35, t) * 6 * Math.PI); // 0 → 1 → 0 with every heave: she drops towards the pile, and then her arms push it on
+  const X = x0 - mix(0.94 - 0.13 * heave, 0.9, up) - 0.3 * q4(lin(s.w('Eighteen') - 0.5, s.w('Eighteen') + 0.6, t));
   const tall = 1.74;
   const [x, y, k] = cam.put([X, 0, 0.35]);
   const ph = 0.12 + gone / (0.36 * tall);
-  const pose = { ...WHO.brownstein, t, ph, amp: 0.85 * effort + 0.05, lean: -0.62 * effort, bow: 0.42 * effort, nod: mix(-0.5, 0.75, up), arms: 'none', l: 1, r: 0.25, shade: 0.75 };
+  const bent = effort * (0.52 + 0.1 * heave);
+  const pose = { ...WHO.brownstein, t, ph, amp: 0.95 * effort + 0.05, lean: -0.8 * effort, bow: bent, dip: 26 * effort, nod: mix(-0.35, 0.75, up), arms: 'none', l: 1, r: 0.25, shade: 0.75 };
   shadowOn(ctx, cam, [X, 0, 0.35], tall, [0.72, 0.4], (c) => form(c, limb([[0, 0], [0, -500], [20, -950]], [70, 150, 70]), '#171b2a'), 0.6);
   const scale = (tall * k) / 1000;
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(scale, scale);
   const wallAt = ((x0 - X) * 1000) / tall;
-  const [sx, sy] = [mix(-6, 190, effort), mix(-762, -672, effort)];
-  const palm = (far) => [mix(26 + (far ? 30 : 0), wallAt - 10, effort), mix(-430, far ? -826 : -700, effort)];
-  arm(ctx, WHO.brownstein.look, [sx + 22, sy], palm(true), { far: true, bend: 1, rim: -1, turn: effort > 0.4 ? -1.35 : null });
+  const [sx, sy] = [mix(-6, 178, effort) + 30 * heave * effort, mix(-762, -668, effort) + 14 * heave * effort];
+  const palm = (far) => [mix(26 + (far ? 30 : 0), wallAt - 16, effort), mix(-430, far ? -770 : -690, effort)];
+  const flat = effort > 0.02 ? mix(1.2, -1.35, effort) : null; // the hands stand flat against the edges
+  arm(ctx, WHO.brownstein.look, [sx + 22, sy], palm(true), { far: true, bend: 1, rim: -1, turn: flat });
   ctx.restore();
   personS(ctx, x, y, tall * k, pose);
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(scale, scale);
-  arm(ctx, WHO.brownstein.look, [sx, sy + 4], palm(false), { bend: 1, rim: -1, turn: effort > 0.4 ? -1.35 : null });
+  arm(ctx, WHO.brownstein.look, [sx, sy + 4], palm(false), { bend: 1, rim: -1, turn: flat });
   ctx.restore();
 }
 
