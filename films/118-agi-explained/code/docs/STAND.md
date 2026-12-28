@@ -4,9 +4,9 @@
 
 **Offen:**
 1. ~~Studio-Schritte am MacBook~~ **erledigt 26.12., 20:01 Wien**, nach dem Neuladen abgelesen: Werbung an („Für Anzeigen geeignet“, Eignung „Nichts davon“), vier feste Pausen 3:14:18 · 5:40:00 · 8:45:22 · 13:52:22 ohne Warnsymbol, Thumbnail-Test A/B/C angelegt (startet mit der Veröffentlichung), Endscreen ab 16:42:24, englische Untertitel veröffentlicht, bezahlte Werbung „Nein“, KI-Kennzeichnung Ja, kein Urheberrechtsanspruch. Bis der Test endet, Titel und Thumbnail nicht ändern.
-2. Master nach Drive „1 Film“ und auf die Platte 6A sichern (Weg: Notiz `master-sicherung-macbook`). Er liegt nur im Container unter `/tmp/f118/final/master.mp4`.
+2. Master nach Drive „1 Film“ sichern, geplant 30.12. ab 09:30 Wien nach dem Guthaben-Reset (Weg: Upload-Skill §„Sicherung sofort“). Er liegt nur im Container unter `/tmp/f118/final/master.mp4`.
 3. ~~Ranglisten am Erscheinungstag ansehen~~ erledigt 27.12., 13:35: alle Zahlen unverändert (`../../verpackung/faktenstand.md`).
-4. Kurs-Kommentar: fehlte um 17:20 noch, weil MacBook und iMac aus waren. Der Thread „Angepinnte Kurs-Kommentare bei allen Filmen prüfen“ holt ihn nach (`python3 tools/check_pins.py`). Am 28.12. gegen 17:15 die Klickrate nur ablesen, der Thumbnail-Test läuft.
+4. ~~Kurs-Kommentar~~ angepinnt, geprüft 28.12. 17:31 (`python3 tools/check_pins.py`: 69 von 69). 24-Stunden-Werte in `../../verpackung/youtube.md`: 5.607 Aufrufe, nichts zu tun. Klickrate, Impressionen und Testanteile fehlen noch, weil MacBook und iMac nicht erreichbar waren. Am 30.12. mit der Master-Sicherung ablesen, nur lesen, der Thumbnail-Test läuft.
 
 Auftrag: Jakob am 24.12. um 22:26 und 22:27 Wien: „die ersten 5 filme komplett machen wenn das script überall top is“, „für die brauchst meine freigabe nicht also bau sie durch“, „top quality“.
 

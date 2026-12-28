@@ -93,3 +93,13 @@ Disclosure: This film was researched and written with the help of Claude, an AI 
 ## Tags
 
 agi, agi and jobs, agi explained, agi meaning, ai explained, artificial general intelligence, artificial general intelligence explained, future of ai, is agi here, riemann hypothesis ai, superintelligence, the good takeoff, what is agi, when will agi arrive
+
+## 24 Stunden nach dem Start, 28.12.2026 (17:33 Wien, öffentliche Zahlen per API)
+- **5.607 Aufrufe**, 73 Likes, 6 fremde Kommentare. Studio nannte am 26.12. als üblichen Bereich nach einem Tag 2.800 bis 4.300, der Film liegt darüber. Am selben Punkt stand #123 bei 4.583 und #113 bei 9.648
+- Klickrate, Impressionen, Wiedergabedauer und Testanteile fehlen noch: MacBook und iMac waren nicht erreichbar, und die Analytics-API liefert Impressionen nicht. Sie werden am 30.12. mit der Master-Sicherung im Studio abgelesen, zusammen mit #123, nur gelesen
+- Kommentare: Keiner meldet einen Fehler im Film. Zwei loben Machart und Kanal, einer fragt nach der Animation, einer nach dem Preis des Kurses, zwei sprechen über das Thema (die Definition von AGI verschiebt sich seit 40 Jahren; Fehler machen gehört zum Menschen). Vier sind schon beantwortet
+- Kurs-Kommentar angepinnt, `tools/check_pins.py`: 69 von 69
+
+### Einordnung
+- §15.3, 24 Stunden: nichts zu tun. Getauscht wird nur unter 2.000 Aufrufen und unter 6 % Klickrate zugleich
+- §8.10: Der Thumbnail-Test läuft bis etwa 10.1.2027. Bis dahin Titel und Thumbnail nicht anfassen
