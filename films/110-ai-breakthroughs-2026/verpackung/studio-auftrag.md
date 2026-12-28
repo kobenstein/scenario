@@ -1,18 +1,20 @@
 # Upload und Studio, Film 110: erledigt am 28.12.2026
 
-**Video `7GOc4KleYNQ`**, privat, Termin **Di 29.12.2026, 17:00 Wien**. Lino hat am 28.12. freigegeben. Konto B hat alles zwischen 16:33 und 16:46 Uhr gesetzt, danach neu geladen und abgelesen. **Bitte nichts davon noch einmal setzen.** Offen sind nur Abschnitt 4 und 5.
+**Video `C2HUlOHkq6o`** (zweite Fassung), privat, Termin **Di 29.12.2026, 17:00 Wien**. Lino hat am 28.12. um 18:08 freigegeben: „ok passt so, kannst hochladen“. Konto B hat danach alles gesetzt, neu geladen und abgelesen. **Bitte nichts davon noch einmal setzen.** Offen sind nur Abschnitt 4 und 5.
+
+Die erste Fassung `7GOc4KleYNQ` geht nicht online: kein Termin mehr, nicht in der Playlist, privat, im Titel „(OLD VERSION)“. Gemacht mit `upload110.py retire`.
 
 | Schritt | So steht es im Studio |
 |---|---|
-| Upload | 4.370.308.348 Bytes, Zahl gleich wie beim Original, HD fertig verarbeitet, 21:16 |
+| Upload | 3.439.101.402 Bytes, Zahl gleich wie beim Original, HD fertig verarbeitet, 21:16 |
 | Beschreibung | gleich wie `beschreibung.txt` |
 | Playlist | AI Singularity Explained (`PLKfmvJ6WBdJE`) |
-| Untertitel | Englisch, Datei mit Zeitangaben, veröffentlicht |
+| Untertitel | Englisch, `code/audio/subtitles.vtt`, veröffentlicht. Die Datei trägt die Stelle im Bild mit, damit die YouTube-Untertitel über den eingebrannten liegen und nicht auf der Leiste |
 | Monetarisierung | an, Eignung „Nichts davon“, YouTube prüft noch |
 | Werbepausen | automatisch aus, 2:56:26 · 5:36:11 · 7:45:01 · 9:43:07 · 11:56:18 · 15:24:12, am Master Bild für Bild nachgesehen, Prüfung durch YouTube läuft noch |
 | Thumbnail-Test | A/B-Test mit A, B und C gespeichert, „Nicht berechtigt“ bis zum Start (normal) |
-| Endscreen | **21:02:00** bis 21:15:23, links `X4yjVDYR8LU`, rechts die Playlist, Abo-Kreis auf dem Ballon. Geplant war 21:00:23, da hängt aber noch die Tafel „WAITLIST, PINNED COMMENT“ im Bild und wäre verdeckt gewesen |
-| Angaben | KI-Kennzeichnung Ja, nicht für Kinder, bezahlte Werbung Nein |
+| Endscreen | Über „Aus Video importieren“ von der ersten Fassung übernommen. **21:02:00** bis 21:15:23, links `X4yjVDYR8LU`, rechts die Playlist, Abo-Kreis auf dem Ballon. Geplant war 21:00:23, da hängt aber noch die Tafel „WAITLIST, PINNED COMMENT“ im Bild und wäre verdeckt gewesen |
+| Angaben | „Bezahlte Werbung“ ist nach dem Upload leer und muss von Hand auf Nein. KI-Kennzeichnung Ja, nicht für Kinder, bezahlte Werbung Nein |
 | Urheberrecht | kein Anspruch |
 | Filmtabelle | Zeile 90, „geplant“ |
 
@@ -68,12 +70,13 @@ Niemals Schlüsselbund, Browser-Cookies oder Passwörter lesen. Ist Chrome nicht
    links Video X4yjVDYR8LU, im Feld x 90 bis 700, y 250 bis 600
    rechts Playlist PLKfmvJ6WBdJE, im Feld x 1220 bis 1830, y 250 bis 600
    Abonnieren, Mitte x 955, y 360 (auf dem Ballon, FOR EVERYBODY bleibt frei)
-5) Untertitel Englisch, Datei code/audio/subtitles.srt „Mit Zeitangaben“, 704 Einträge, veröffentlichen.
+5) Untertitel Englisch, Datei code/audio/subtitles.vtt „Mit Zeitangaben“, 704 Einträge, veröffentlichen.
 6) Nachsehen: KI-Kennzeichnung Ja, nicht für Kinder, bezahlte Werbung Nein.
 Danach die Seite neu laden, jeden Punkt ablesen, dazu Urheberrecht, Eignung und Termin melden.
 ```
 
-- Untertitel: sha256 beginnt am 28.12. mit `33771abd3906dc2b`. Nach einer Änderung am Ton neu rechnen.
+- Untertitel: sha256 der VTT beginnt am 28.12. mit `269f25fec6ee8463`. Nach einer Änderung am Ton neu rechnen.
+- Wird ein Film ersetzt: Untertitel, Eignung, Werbestellen, Thumbnail-Test, Endscreen und „Bezahlte Werbung“ kommen nicht mit, alles neu setzen.
 - Der Thumbnail-Test zeigt „Nicht berechtigt“, solange der Film privat ist. Er startet mit der Veröffentlichung.
 - Urheberrecht: auf 13:36, 17:00 und 18:42 achten. Bei einem Anspruch, der den Film sperrt oder die Werbung nimmt, erst Lino fragen.
 - Speichern in Studio schreibt die Beschreibung zurück, die beim Laden der Seite galt. Darum vorher neu laden und danach `python3 tools/check_descriptions.py`.
@@ -81,7 +84,7 @@ Danach die Seite neu laden, jeden Punkt ablesen, dazu Urheberrecht, Eignung und 
 ## 4. Pin-Kommentar (Pflicht)
 Kurz nach 17:00 als @thegoodtakeoff posten und oben anpinnen, genau so:
 
-> Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course
+> Want to learn how to make films like this? It's actually easy when you know how 😊 Join the waitlist: https://aistronauts.at/film-course
 
 Der Film sagt zweimal „The waitlist is in the pinned comment“ (11:32 und 20:53). Konto B setzt und pinnt ihn um 17:01 Uhr selbst (Lino 27.12.: „du pinnst alle kommentare“), Wortlaut wie bei #111. Vorher nachsehen, ob die Aufgabe von Konto A schneller war, nie einen zweiten schreiben.
 

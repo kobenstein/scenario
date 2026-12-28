@@ -157,7 +157,7 @@ def main():
 
     (HERE / 'subtitles.srt').write_text(''.join(f"{n}\n{stamp(a, 3, ',')} --> {stamp(b, 3, ',')}\n{text}\n\n" for n, (a, b, text) in enumerate(cues, 1)), encoding='utf-8')
     # for YouTube: its captions lie exactly on the burned-in line, so nobody reads the text twice, and the bar at the foot stays free
-    (HERE / 'subtitles.vtt').write_text('WEBVTT\n\n' + ''.join(f"{stamp(a, 3, '.')} --> {stamp(b, 3, '.')} line:84% position:50% align:center\n{text}\n\n" for a, b, text in cues), encoding='utf-8')
+    (HERE / 'subtitles.vtt').write_text('WEBVTT\n\n' + ''.join(f"{stamp(a, 3, '.')} --> {stamp(b, 3, '.')} line:82% position:50% align:center\n{text}\n\n" for a, b, text in cues), encoding='utf-8')
     head = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 384

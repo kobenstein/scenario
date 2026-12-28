@@ -1,6 +1,6 @@
 # Film 110 · Stand des Baus
 
-Stand 28.12.2026, 16:50. **Hochgeladen und eingeplant: `7GOc4KleYNQ`, privat, Termin Di 29.12.2026, 17:00 Wien.** Lino hat am 28.12. auf der Karte freigegeben: „Ja, freigeben“. Thumbnail A, Playlist, Untertitel, Werbung mit sechs Pausen, Endscreen und Thumbnail-Test sind gesetzt und nach dem Neuladen abgelesen (`../../verpackung/studio-auftrag.md`). Zeile 90 in der Filmtabelle steht. Alle zehn Teile haben Note 8, die Modell-Sperre ist frei. Lehren: `LEHREN.md`. **Bitte nichts davon noch einmal setzen.**
+Stand 28.12.2026, 19:20. **Neue Fassung hochgeladen und eingeplant: `C2HUlOHkq6o`, privat, Termin Di 29.12.2026, 17:00 Wien.** Lino wollte vor dem Termin ein besseres Startbild, hängende Füße bei 0:14 und eine Leiste mit Platz und Titel. Alles ist gebaut, Lino um 18:08: „ok passt so, kannst hochladen“. Alle Studio-Schritte sind auf der neuen Fassung gesetzt und nach dem Neuladen abgelesen (`../../verpackung/studio-auftrag.md`). Die erste Fassung `7GOc4KleYNQ` ist aus dem Plan und aus der Playlist, privat, im Titel steht „(OLD VERSION)“. Zeile 90 in der Filmtabelle steht. Alle zehn Teile haben Note 8, die Modell-Sperre ist frei. Lehren: `LEHREN.md`. **Bitte nichts davon noch einmal setzen.**
 
 **Was noch kommt:** am 29.12. früh drei Faktenpunkte (`faktenstand.md`) · 17:01 Kurs-Kommentar setzen und anpinnen (Konto B) · Kontrolle, Filmtabelle auf „online“ · Original nach Drive „1 Film“ (liegt in Stücken im Projektordner von Konto B, `film-110/master/`) und auf „Jakob - 6A“ · Belegung löschen, Archivzeile.
 
