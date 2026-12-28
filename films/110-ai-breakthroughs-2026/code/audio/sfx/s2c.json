@@ -1,0 +1,148 @@
+{
+ "part": "s2c", "from": 583.23, "to": 716.58, "seed": 1122,
+ "about": "From docs/geraeusche/s2c.md, the part was still being rebuilt: 2.64, 2.65, 2.77, 2.78, A.04 to A.08 have to be compared with the picture once more. The music has C D E G A until 677 s, then E G A B D. The phone in 2.74 stands alone.",
+ "cues": [
+  {"id": "57-rollen", "at": 583.25, "play": "tyre", "with": {"dur": 4.5, "peak": 1.2, "on": "lino", "free": 0}, "fade": [0.05, 0.9], "db": -13, "see": "you lie on a bed that rolls down a corridor"},
+  {"id": "57-lampen", "at": 583.35, "play": "glow", "with": {"dur": 0.75, "peak": 0.35, "notes": ["C3", "G3"], "breath": 0.4}, "hits": [0, 0.72, 1.44, 2.16, 2.88], "vary": 0, "soft": 1600, "db": -15, "see": "lamp after lamp passes above"},
+  {"id": "57-zwoelf", "at": "twelve@584.97-0.04", "play": "bronze", "with": {"note": "G3", "ring": 0.5, "hard": 0.1, "far": 0.7}, "room": "hall", "db": -12, "see": "12 in the light"},
+  {"id": "57-klemme", "at": "Hibbert@586.26+0.04", "play": "latch", "with": {"size": 0.45}, "room": "desk", "db": -13, "see": "a clipboard on your knees"},
+
+  {"id": "58-milch", "at": 587.3, "play": "air", "with": {"dur": 0.85, "peak": 0.35, "low": 110, "high": 420, "edge": 0}, "soft": 1300, "db": -11, "see": "the lamp fills the picture, all is milk"},
+  {"id": "58-dumpf", "at": 587.5, "play": "deep", "with": {"dur": 7.6, "busy": 0.1}, "fade": [0.4, 1.0], "bed": true, "db": -20, "see": "dull"},
+  {"id": "58-vorhang", "at": 588.3, "play": "cloth", "with": {"dur": 0.5, "peak": 0.2, "size": 1.3, "stiff": 0.2}, "pan": -0.5, "db": -14, "see": "the curtain gets sharp"},
+  {"id": "58-kuli", "at": 588.95, "play": "tick", "with": {"pitch": 1900, "body": 700}, "hits": [0, 0.11], "gain": [0, -3], "pan": 0.45, "room": "desk", "db": -15, "see": "a pen on a white coat"},
+  {"id": "58-tablett", "at": 589.55, "play": "knock", "with": {"material": "ceramic", "pitch": 1300, "hard": 0.25, "ring": 0.7}, "hits": [0, 0.07], "gain": [0, -5], "pan": -0.4, "room": "desk", "db": -14, "see": "a tray"},
+  {"id": "59-versinkt-1", "at": 592.45, "play": "cloth", "with": {"dur": 0.5, "peak": 0.3, "size": 1.3, "stiff": 0.1}, "pan": -0.5, "soft": 900, "db": -16, "see": "one thing after the other sinks into the milk"},
+  {"id": "59-versinkt-2", "at": 593.0, "play": "knock", "with": {"material": "ceramic", "pitch": 1100, "hard": 0.1, "ring": 0.4}, "pan": -0.3, "soft": 900, "db": -17, "see": "the tray"},
+  {"id": "59-griff", "at": "afraid@593.90-0.04", "play": "palm", "with": {"on": "metal", "soft_": 0.3}, "room": "desk", "db": -10, "see": "a hand closes round the rail"},
+  {"id": "59-knarzt", "at": "afraid@593.90+0.1", "play": "creak", "with": {"dur": 0.32, "pitch": 560, "tight": 0.8}, "db": -14, "see": "tight"},
+
+  {"id": "60-kabel", "at": 595.4, "play": "string", "with": {"note": "C3", "dur": 1.1, "pull": 0.25, "hard": 0.4}, "room": "hall", "db": -11, "see": "the crossed bars become cables of light"},
+  {"id": "60-strom", "at": 595.7, "play": "glow", "with": {"dur": 2.45, "peak": 0.7, "notes": ["C3", "G3", "C4"], "breath": 0.25}, "fade": [0.2, 0.3], "db": -13, "see": "warm current"},
+  {"id": "60-erbse", "at": "pea@597.09-0.09", "play": "ball", "with": {"size": 2.6, "hard": 0.1}, "hits": [0, 0.33, 0.52], "gain": [0, -7, -13], "room": "hall", "db": -5, "see": "a pea as big as a ball drops on the crossing"},
+  {"id": "60-seile", "at": 597.1, "play": "creak", "with": {"dur": 0.6, "pitch": 170, "tight": 0.7}, "hits": [0, 0.35], "pan": [-0.3, 0.3], "db": -12, "see": "the cables give"},
+  {"id": "60-verloescht", "at": "pressing@598.01", "play": "glow", "with": {"dur": 1.2, "peak": 0.15, "notes": ["G2", "D3", "G3"], "breath": 0.2}, "fade": [0.15, 0.6], "db": -13, "see": "behind it they go out, a fifth lower"},
+  {"id": "60-tock", "at": 599.0, "play": "knock", "with": {"material": "wood", "pitch": 980, "hard": 0.2, "ring": 0.4}, "pan": 0.35, "db": -14, "see": "the little pea on the tip of a finger"},
+
+  {"id": "61-rohr", "at": 600.75, "play": "slide", "with": {"dur": 0.5, "peak": 0.25, "size": 0.7}, "room": "deep", "wet": -5, "db": -12, "see": "we look through a round tube"},
+  {"id": "61-pinzette", "at": 602.45, "play": "tick", "with": {"pitch": 2400, "body": 1100}, "db": -13, "see": "tweezers"},
+  {"id": "61-loest", "at": "tracked@602.69+0.1", "play": "squelch", "with": {"size": 0.55}, "soft": 2800, "db": -13, "see": "the pea comes off"},
+  {"id": "61-linien", "at": "tracked@602.69+0.05", "play": "scan", "with": {"dur": 1.2, "peak": 0.6, "note": "E5", "to": "A5"}, "db": -12, "see": "blue lines grow along the nerves"},
+  {"id": "61-live", "at": "live@603.83", "play": "tick", "with": {"pitch": 1250, "body": 520}, "hits": [0, 0.5], "pan": -0.4, "db": -14, "see": "LIVE blinks"},
+
+  {"id": "62-arm", "at": 604.6, "play": "servo", "with": {"dur": 0.65, "peak": 0.25, "low": 110, "high": 190, "stop": 0.8}, "pan": [0.5, -0.3], "soft": 3000, "room": "hall", "db": -11, "see": "the tube is a lamp on its arm"},
+  {"id": "62-schalter", "at": "second@606.79", "play": "latch", "with": {"size": 1.2}, "pan": 0.45, "room": "hall", "db": -7, "see": "the second pair of lamps goes on"},
+  {"id": "62-summt", "at": "second@606.79+0.03", "play": "glow", "with": {"dur": 2.6, "peak": 0.3, "notes": ["C3", "G3", "E4"], "breath": 0.2}, "fade": [0.05, 0.5], "pan": 0.35, "db": -15, "see": "it hums"},
+  {"id": "62-blinzelt", "at": "blink@608.84", "play": "knock", "with": {"material": "metal", "pitch": 520, "hard": 0.35, "ring": 0.08}, "hits": [0, 0.035, 0.2], "gain": [0, -2, -5], "pan": -0.45, "vary": 0.1, "room": "hall", "db": -10, "see": "the human lamps blink, the others never"},
+
+  {"id": "63-glas", "at": 610.0, "play": "air", "with": {"dur": 0.6, "peak": 0.35, "low": 140, "high": 480}, "db": -13, "see": "the lamp comes down and is a glass"},
+  {"id": "63-hand", "at": 610.52, "play": "palm", "with": {"on": "glass", "soft_": 0.4}, "db": -11, "see": "in a hand"},
+  {"id": "63-schwappt", "at": 610.55, "play": "slosh", "with": {"dur": 0.8, "rate": 3.2, "of": "glass", "pitch": 900}, "db": -14, "see": "the liquid swings"},
+  {"id": "63-feder", "at": 611.45, "play": "pen", "with": {"dur": 0.09, "press": 0.3}, "hits": {"n": 9, "dur": 0.75, "jitter": 0.015}, "pan": [-0.2, 0.2], "db": -15, "see": "PITUITARY TUMOR on the label"},
+
+  {"id": "64-schild", "at": 612.85, "play": "paper", "with": {"dur": 0.55, "peak": 0.25, "size": 1.2, "stiff": 0.6}, "db": -11, "see": "we tip into the empty label"},
+  {"id": "64-raeder", "at": "eleven@613.66-0.1", "play": "tyre", "with": {"dur": 3.3, "peak": 0.7, "on": "wet", "free": 0.35}, "fade": [0.05, 0.8], "db": -11, "see": "she rolls out of the 11, two wet tracks"},
+  {"id": "64-gang", "at": 613.4, "play": "room", "with": {"dur": 7.9, "kind": "office"}, "fade": [0.5, 0.5], "bed": true, "room": "hall", "db": -20, "see": "a long corridor"},
+  {"id": "64-schultern", "at": "no@619.22-0.05", "play": "cloth", "with": {"dur": 0.35, "peak": 0.12, "stiff": 0.8}, "hits": [0, 0.24, 0.47, 0.7, 0.92, 1.15], "gain": [0, -2, -4, -6, -8, -10], "pan": [-0.5, 0.4], "vary": 0.12, "room": "hall", "db": -11, "see": "one doctor after the other shrugs"},
+
+  {"id": "65-himmel", "at": 621.35, "play": "wind", "with": {"dur": 4.3, "strength": 0.3, "colour": 380}, "fade": [0.5, 0.5], "bed": true, "db": -18, "see": "the window becomes the sky"},
+  {"id": "65-mappe", "at": 621.45, "play": "shove", "with": {"dur": 0.65, "peak": 0.35, "pitch": 88, "stop": 0.6}, "pan": -0.3, "room": "open", "db": -10, "see": "her file stands up"},
+  {"id": "65-unknown", "at": "unknown@623.30", "play": "flap", "with": {"size": 1.7}, "pan": -0.3, "room": "open", "db": -7, "see": "UNKNOWN"},
+  {"id": "65-hunderte", "at": "hundreds@624.35-0.05", "play": "flap", "with": {"size": 1.4}, "last": {"size": 0.55}, "hits": {"n": 60, "dur": 1.25, "ease": 0.6, "jitter": 0.012}, "gain": [0, -2, -1, -3], "scatter": 0.85, "vary": 0.15, "soft": 5000, "room": "open", "db": -13, "see": "hundreds, to the horizon"},
+
+  {"id": "66-telefon", "at": 625.95, "play": "knock", "with": {"material": "board", "pitch": 520, "hard": 0.35, "ring": 0.5}, "pan": 0.35, "room": "book", "db": -10, "see": "she lays the phone on the window sill"},
+  {"id": "66-hand", "at": 626.45, "play": "cloth", "with": {"dur": 0.45, "peak": 0.2, "stiff": 0.2}, "pan": 0.3, "db": -16, "see": "and takes her hand away"},
+
+  {"id": "67-fenster", "at": 628.1, "play": "shove", "with": {"dur": 0.65, "peak": 0.3, "pitch": 150, "stop": 0.6, "of": "wood"}, "room": "book", "db": -9, "see": "a window goes up"},
+  {"id": "67-boston", "at": 628.4, "play": "wind", "with": {"dur": 4.4, "strength": 0.15, "colour": 240}, "fade": [0.5, 0.5], "bed": true, "soft": 1800, "db": -19, "see": "Boston in the evening"},
+  {"id": "67-zeile", "at": "program@630.29", "play": "scan", "with": {"dur": 2.2, "peak": 0.6, "note": "E5", "to": "A5"}, "pan": [-0.7, 0.4], "db": -11, "see": "the line comes in and reads all rows"},
+  {"id": "67-seiten", "at": "read@630.88", "play": "flap", "with": {"size": 0.8}, "last": {"size": 0.45}, "hits": {"n": 44, "dur": 1.45, "ease": 0.8, "jitter": 0.01}, "gain": [0, -2, -1], "scatter": 0.6, "vary": 0.12, "soft": 4000, "db": -11, "see": "pages, very fast"},
+
+  {"id": "68-karten", "at": 632.65, "play": "paper", "with": {"dur": 0.22, "peak": 0.05, "size": 0.7, "stiff": 1.0}, "hits": [0, 0.17, 0.34], "pan": [-0.5, 0.5], "vary": 0.08, "db": -10, "see": "the files are cards on felt"},
+  {"id": "68-messing", "at": "Catherine@634.61", "play": "knock", "with": {"material": "metal", "pitch": 620, "hard": 0.25, "ring": 0.15}, "room": "desk", "db": -13, "see": "a name plate of brass"},
+  {"id": "68-dreht", "at": 635.0, "play": "snap", "with": {"size": 0.35, "sting": 0.4}, "hits": [0, 1.25, 2.5], "pan": [-0.5, 0.5], "vary": 0.06, "room": "desk", "db": -9, "see": "a card is turned over, three pairs"},
+  {"id": "68-legt", "at": 635.45, "play": "knock", "with": {"material": "board", "pitch": 380, "hard": 0.35, "ring": 0.35}, "hits": [0, 1.25, 2.5], "pan": [-0.45, 0.55], "vary": 0.06, "room": "desk", "db": -9, "see": "she lays hers beside it"},
+  {"id": "69-letzte", "at": "One@639.61", "play": "snap", "with": {"size": 0.55, "sting": 0.3}, "pan": 0.4, "room": "desk", "db": -10, "see": "the last card"},
+  {"id": "69-passt-nicht", "at": "match@640.66-0.05", "play": "air", "with": {"dur": 0.75, "peak": 0.3, "low": 160, "high": 620}, "pan": [0.4, 0], "db": -10, "see": "hers does not match, it rises"},
+
+  {"id": "71-klappt", "at": 650.1, "play": "paper", "with": {"dur": 0.4, "peak": 0.12, "size": 1.6, "stiff": 1.0}, "db": -11, "see": "the clip is a file"},
+  {"id": "71-stapel", "at": 650.65, "play": "knock", "with": {"material": "board", "pitch": 190, "hard": 0.45, "ring": 0.9}, "room": "hall", "wet": 4, "db": -9, "see": "it lands on the stack, high up"},
+  {"id": "71-schiebt", "at": 650.95, "play": "shove", "with": {"dur": 0.52, "peak": 0.18, "pitch": 66, "stop": 0.3, "of": "stone"}, "hits": [0, 0.68, 1.35], "pan": [-0.6, 0], "vary": 0.07, "room": "hall", "db": -7, "see": "she pushes it, three times"},
+  {"id": "71-band", "at": "cases@651.70+0.3", "play": "tape", "with": {}, "pan": [-0.3, 0.3], "db": -13, "see": "a paper band goes round: 376 CASES"},
+
+  {"id": "72-zeile", "at": 653.95, "play": "scan", "with": {"dur": 1.5, "peak": 0.7, "note": "A5", "to": "C5"}, "db": -10, "see": "the line comes down"},
+  {"id": "72-achtzehn", "at": "eighteen@654.24-0.05", "play": "chime", "with": {"ring": 0.4}, "hits": {"n": 18, "dur": 1.05, "jitter": 0.02}, "notes": ["E6", "A5", "G6", "D6", "C6", "A6", "E5", "G5", "D6"], "scatter": 0.8, "room": "hall", "db": -9, "see": "eighteen edges light up"},
+
+  {"id": "73-zettel", "at": 655.85, "play": "leaves", "with": {"dur": 0.75, "peak": 0.3, "size": 1.6, "dry": 0.6}, "db": -10, "see": "the edges are notes in the wind"},
+  {"id": "73-nagel", "at": "fifteen@657.57+0.02", "play": "pin", "with": {"size": 1.6}, "pan": -0.2, "room": "book", "db": -7, "see": "15 YEARS is nailed to the wall"},
+  {"id": "73-zittert", "at": "fifteen@657.57+0.06", "play": "paper", "with": {"dur": 0.4, "peak": 0.04, "size": 0.6, "stiff": 0.9}, "pan": -0.2, "db": -14, "see": "it trembles"},
+
+  {"id": "74-faellt", "at": 658.65, "play": "paper", "with": {"dur": 0.6, "peak": 0.3, "size": 0.6, "stiff": 0.5}, "db": -14, "see": "one note comes off and falls"},
+  {"id": "74-liegt", "at": 659.26, "play": "knock", "with": {"material": "board", "pitch": 500, "hard": 0.3, "ring": 0.5}, "room": "book", "db": -12, "see": "it is the phone on the sill"},
+  {"id": "74-nacht", "at": 659.2, "play": "crickets", "with": {"dur": 2.9, "many": 2}, "fade": [0.4, 0.8], "bed": true, "soft": 2200, "db": -24, "see": "night, very far away"},
+  {"id": "74-brummt", "at": 660.04, "play": "vibrate", "with": {"dur": 0.46, "note": "D3"}, "pan": [-0.35, 0], "db": -4, "see": "it calls, it walks over the wood, the whole sill hums"},
+  {"id": "74-kante", "at": 660.86, "play": "vibrate", "with": {"dur": 0.42, "note": "D3", "hollow": 1.0}, "pan": [0, 0.4], "db": -4, "see": "once more, over the edge, hollow"},
+  {"id": "74-faengt", "at": 661.28, "play": "palm", "with": {"on": "glass", "soft_": 0.3}, "pan": 0.45, "db": -7, "see": "her hand catches it, the humming stops at once"},
+
+  {"id": "75-lettern", "at": 663.4, "play": "knock", "with": {"material": "wood", "pitch": 520, "hard": 0.4, "ring": 0.6}, "hits": {"n": 11, "dur": 0.45, "jitter": 0.012}, "pan": [-0.6, 0.6], "vary": 0.1, "room": "desk", "db": -10, "see": "the words are letters of wood"},
+  {"id": "75-d", "at": "typo@664.29-0.02", "play": "thud", "with": {"pitch": 128, "weight": 0.4, "hard": 0.5, "dust": 0.1, "material": "wood"}, "room": "desk", "db": -6, "see": "a golden D falls between them"},
+  {"id": "75-rueckt", "at": "typo@664.29+0.08", "play": "knock", "with": {"material": "wood", "pitch": 600, "hard": 0.3, "ring": 0.4}, "hits": [0, 0.05, 0.1, 0.15, 0.2, 0.26], "gain": [0, -1.5, -3, -4.5, -6, -7.5], "pan": [0.1, 0.7], "vary": 0.08, "room": "desk", "db": -10, "see": "everything moves to the right"},
+  {"id": "75-gold", "at": "typo@664.29+0.04", "play": "warm", "with": {"note": "D4", "dur": 1.2}, "room": "book", "db": -14, "see": "gold"},
+  {"id": "76-druck", "at": 666.2, "play": "wool", "with": {"dur": 0.8, "peak": 0.35}, "db": -13, "see": "the letters sink into the paper"},
+  {"id": "76-reiter", "at": "file@667.26", "play": "flap", "with": {"size": 0.7}, "room": "book", "db": -8, "see": "HSPB8"},
+
+  {"id": "77-blaettert", "at": 668.1, "play": "paper", "with": {"dur": 0.6, "peak": 0.25, "size": 0.8, "stiff": 0.35}, "room": "book", "db": -14, "see": "she sits at the window and turns a page"},
+  {"id": "77-rollt", "at": 669.1, "play": "tyre", "with": {"dur": 1.1, "peak": 0.6, "on": "boards", "free": 0.3}, "fade": [0.1, 0.3], "db": -14, "see": "she rolls out of the room into the garden"},
+  {"id": "78-kies", "at": 670.0, "play": "tyre", "with": {"dur": 3.9, "peak": 1.6, "on": "gravel", "free": 0.45}, "fade": [0.2, 0.7], "pan": [0.2, -0.1], "db": -12, "see": "along the fence, backwards"},
+  {"id": "78-garten", "at": 669.8, "play": "wind", "with": {"dur": 7.6, "strength": 0.15, "colour": 440}, "fade": [0.6, 0.7], "bed": true, "db": -20, "see": "a garden"},
+  {"id": "78-rollschuh", "at": "one@670.31", "play": "coin", "with": {"dur": 0.7, "peak": 0.1, "rate": 13, "size": 0.6}, "pan": [0.5, 0.2], "db": -14, "see": "a roller skate turns round, its wheels spin"},
+  {"id": "78-wolle", "at": "why@671.01", "play": "wool", "with": {"dur": 0.5, "peak": 0.15}, "pan": [0.4, 0.1], "db": -13, "see": "wool"},
+  {"id": "78-eis", "at": "did@672.93", "play": "ice", "with": {}, "pan": 0.15, "db": -13, "see": "a glass with ice"},
+  {"id": "79-voegel", "at": 673.9, "play": "birds", "with": {"dur": 3.8, "busy": 0.5, "far": 0.6}, "fade": [0.8, 0.8], "bed": true, "db": -16, "see": "the light of the morning runs along the path"},
+  {"id": "79-licht", "at": 674.0, "play": "glow", "with": {"dur": 2.4, "peak": 1.4, "notes": ["C3", "G3", "E4", "G4"], "breath": 0.5}, "pan": [0.5, -0.4], "db": -12, "see": "warm"},
+
+  {"id": "a01-fenster", "at": 677.0, "play": "crowd", "with": {"dur": 2.6, "heads": 8, "far": 0.9}, "fade": [0.5, 0.9], "bed": true, "soft": 2200, "room": "street", "db": -17, "see": "behind every window sits somebody"},
+  {"id": "a01-hinaus", "at": 677.0, "play": "air", "with": {"dur": 1.9, "peak": 0.8, "low": 80, "high": 320, "edge": 0.1}, "db": -12, "see": "we go out, far"},
+
+  {"id": "a02-brenner", "at": 679.25, "play": "burner", "with": {"dur": 0.75, "far": 0.3}, "pan": -0.25, "db": -7, "see": "the sun is a balloon"},
+  {"id": "a02-seide", "at": 679.4, "play": "sail", "with": {"dur": 0.9, "fill": 0.35, "size": 1.3}, "pan": -0.25, "db": -10, "see": "silk fills"},
+  {"id": "a02-wiese", "at": 679.8, "play": "wind", "with": {"dur": 8.2, "strength": 0.15, "colour": 480}, "fade": [0.5, 0.5], "bed": true, "db": -20, "see": "a meadow in the morning"},
+  {"id": "a02-schritte", "at": 680.4, "play": "step", "with": {"ground": "path", "weight": 0.7}, "hits": [0, 0.5, 0.95, 1.7, 2.15, 2.9, 3.4, 4.1, 4.55], "pan": [-0.7, -0.35], "vary": 0.14, "soft": 3200, "db": -14, "see": "people come and get in"},
+  {"id": "a02-korb", "at": 681.6, "play": "creak", "with": {"dur": 0.4, "pitch": 420, "tight": 0.2}, "hits": [0, 1.4, 2.7], "pan": -0.3, "vary": 0.12, "db": -14, "see": "the basket"},
+  {"id": "a02-seil", "at": "everybody@686.73", "play": "stretch", "with": {"dur": 0.8, "low": 70, "high": 120, "dry": 0.9, "hold": 0.6}, "db": -11, "see": "the balloon pulls, the rope goes tight"},
+  {"id": "a02-brenner-kurz", "at": 687.1, "play": "burner", "with": {"dur": 0.35, "far": 0.6}, "pan": -0.1, "db": -11, "see": "a short flame"},
+
+  {"id": "a03-brummt", "at": 688.15, "play": "vibrate", "with": {"dur": 0.42, "note": "D3", "hand": 0.8}, "hits": [0, 0.82, 1.64], "vary": 0.01, "db": -10, "see": "now it calls in your hand"},
+  {"id": "a03-klingelt", "at": 688.15, "play": "musicbox", "with": {"ring": 0.4}, "hits": [0, 0.12, 0.24, 0.82, 0.94, 1.06, 1.64, 1.76, 1.88], "notes": ["E5", "G5", "B5"], "vary": 0, "db": -14, "see": "a friendly tone"},
+  {"id": "a04-gleitet", "at": "Subscribe@690.41-0.1", "play": "slide", "with": {"dur": 0.25, "peak": 0.1, "size": 0.4}, "db": -15, "see": "the button gets wide"},
+  {"id": "a04-drueckt", "at": 690.83, "play": "latch", "with": {"size": 1.0}, "room": "desk", "db": -6, "see": "the thumb presses"},
+  {"id": "a04-ton", "at": 690.87, "play": "warm", "with": {"dur": 1.4}, "hits": [0, 0.05], "notes": ["E5", "B5"], "room": "hall", "db": -9, "see": "rings run over the glass"},
+
+  {"id": "a05-bleistift", "at": 692.2, "play": "pencil", "with": {"dur": 0.24, "press": 0.6}, "hits": [0, 0.21, 0.4, 0.62, 0.78, 0.98, 1.2, 1.36, 1.55, 1.75], "pan": [-0.25, 0.2], "vary": 0.16, "room": "desk", "db": -10, "see": "a pencil draws you"},
+  {"id": "a06-pinsel", "at": 694.95, "play": "brush", "with": {"dur": 0.36, "peak": 0.12, "wet": 0.7, "size": 0.7}, "hits": [0, 0.34], "pan": [-0.3, 0.2], "vary": 0.08, "db": -10, "see": "a brush fills in the colour"},
+  {"id": "a06-lampe", "at": "knowledge@695.73-0.03", "play": "creak", "with": {"dur": 0.35, "pitch": 700, "tight": 0.5}, "pan": [0.6, 0.1], "room": "desk", "db": -13, "see": "the lamp comes over, its spring"},
+  {"id": "a06-rastet", "at": 696.1, "play": "latch", "with": {"size": 0.6}, "pan": 0.1, "room": "desk", "db": -12, "see": "its joint"},
+  {"id": "a06-blatt", "at": 696.15, "play": "paper", "with": {"dur": 0.4, "peak": 0.12, "size": 1.2, "stiff": 0.7}, "pan": [-0.2, 0], "db": -11, "see": "you step out of the sheet"},
+  {"id": "a06-schritte", "at": 696.5, "play": "step", "with": {"ground": "wood", "weight": 0.6}, "hits": [0, 0.27, 0.53], "pan": [-0.2, 0.2], "db": -12, "see": "over the table"},
+  {"id": "a07-gelb", "at": "waitlist@697.39-0.1", "play": "paper", "with": {"dur": 0.45, "peak": 0.18, "size": 1.5, "stiff": 0.5}, "pan": 0.35, "db": -12, "see": "WAITLIST"},
+  {"id": "a07-nadel", "at": "pinned@698.24-0.02", "play": "pin", "with": {"size": 1.4}, "room": "desk", "db": -7, "see": "the pin goes in"},
+  {"id": "a07-zittert", "at": "pinned@698.24+0.02", "play": "string", "with": {"note": "E4", "dur": 0.4, "pull": 0, "hard": 0.5}, "db": -15, "see": "and trembles"},
+
+  {"id": "a08-zieht", "at": 700.0, "play": "drag", "with": {"dur": 1.15, "peak": 0.5, "pitch": 290, "grit": 0.2}, "room": "desk", "db": -10, "see": "the doctor pulls out your file"},
+  {"id": "a08-zurueck", "at": 701.65, "play": "drag", "with": {"dur": 0.65, "peak": 0.3, "pitch": 260, "grit": 0.2}, "db": -11, "see": "it goes back into the row"},
+  {"id": "a08-tock", "at": 702.3, "play": "knock", "with": {"material": "board", "pitch": 230, "hard": 0.4, "ring": 0.7}, "room": "open", "db": -10, "see": "it stands"},
+
+  {"id": "a09-nacht", "at": 702.2, "play": "wind", "with": {"dur": 14.2, "strength": 0.1, "colour": 260}, "fade": [0.6, 0.2], "bed": true, "db": -20, "see": "the field of files at night"},
+  {"id": "a09-schritte", "at": 702.75, "play": "step", "with": {"ground": "path", "weight": 0.7}, "hits": [0, 0.6, 1.2, 1.8, 2.4, 3.0, 3.6, 4.2, 4.8], "vary": 0.12, "scatter": 0.08, "soft": 2600, "room": "open", "db": -15, "see": "you walk through it"},
+  {"id": "a09-links", "at": "unknown@706.22", "play": "warm", "with": {"dur": 1.5}, "hits": [0, 0.04, 0.09], "notes": ["E4", "G4", "B4"], "pan": -0.65, "room": "open", "db": -10, "see": "UNKNOWN glows"},
+  {"id": "a09-rechts", "at": "normal@707.39", "play": "warm", "with": {"dur": 1.5}, "hits": [0, 0.04, 0.09], "notes": ["E4", "G4", "B4"], "pan": 0.65, "room": "open", "db": -10, "see": "NORMAL glows"},
+
+  {"id": "a10-lichter", "at": 708.5, "play": "bronze", "with": {"ring": 0.3, "hard": 0.1, "far": 0.6}, "hits": {"n": 20, "dur": 1.3, "ease": 0.9, "jitter": 0.012}, "notes": ["E4", "G4", "B4", "D5", "A4", "E5", "G4", "B4"], "gain": [0, -0.6, -1.2, -1.8, -2.4, -3, -3.6, -4.2, -4.8, -5.4, -6, -6.6, -7.2, -7.8, -8.4, -9, -9.6, -10, -10.5, -11], "scatter": 0.75, "room": "hall", "db": -10, "see": "twenty pillars of light, from near to far"},
+  {"id": "a10-tor-1", "at": 709.68, "play": "shove", "with": {"dur": 0.6, "peak": 0.3, "pitch": 70, "stop": 0.7}, "pan": -0.5, "room": "hall", "db": -6, "see": "the first big file opens"},
+  {"id": "a10-kohle", "at": 710.15, "play": "ember", "with": {"dur": 1.0, "spits": 12}, "pan": -0.45, "db": -12, "see": "the charred scroll"},
+  {"id": "a10-tor-2", "at": 711.6, "play": "shove", "with": {"dur": 0.6, "peak": 0.3, "pitch": 76, "stop": 0.6}, "pan": 0, "room": "hall", "db": -8, "see": "the second"},
+  {"id": "a10-primzahlen", "at": 712.05, "play": "bronze", "with": {"ring": 0.3, "hard": 0.25, "far": 0.4}, "hits": [0, 0.2, 0.4, 0.6, 0.8], "notes": ["E4", "G4", "A4", "B4", "E5"], "room": "hall", "db": -12, "see": "2 3 5 7 11"},
+  {"id": "a10-tor-3", "at": 713.7, "play": "shove", "with": {"dur": 0.6, "peak": 0.3, "pitch": 82, "stop": 0.6}, "pan": 0.5, "room": "hall", "db": -8, "see": "the third"},
+  {"id": "a10-surrt", "at": 714.1, "play": "lamp", "with": {"dur": 2.48, "note": "E2", "on": 1, "flicker": 0.3}, "pan": 0.35, "fade": [0.02, 0.02], "db": -14, "see": "the pale oval, only the light box hums, until the cut"}
+ ]
+}

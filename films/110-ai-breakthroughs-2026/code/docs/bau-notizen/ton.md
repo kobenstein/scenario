@@ -5,8 +5,8 @@
 |---|---|
 | `audio/sfx/synth.py` | Bausteine (Rauschband, Körner, Tropfen, angeschlagene Körper, Räume) und die Grundklänge, aus #113 |
 | `audio/sfx/foley.py` | 60 Klänge aus den Teilen von #113, jeder nur einmal |
-| `audio/sfx/kit.py` | 46 neue Klänge für #110 |
-| `audio/sfx/hook.json`, `s1a.json`, `s2a.json`, `s3.json`, `s4a.json` | Listen: Zeit, Klang, Stärke, Seite, was man sieht |
+| `audio/sfx/kit.py` | 70 neue Klänge für #110 |
+| `audio/sfx/hook.json`, `s1a.json`, `s1b.json`, `s2a.json`, `s2c.json`, `s3.json`, `s4a.json`, `s4b.json`, `s5.json` | Listen: Zeit, Klang, Stärke, Seite, was man sieht |
 | `audio/sfx/accents.json` | Klang am Anfang nach jedem Werbeschnitt und sechs einzelne Momente. Jeder schweigt von selbst, sobald der Teil eine eigene Liste hat |
 | `audio/sfx/render.py` | Liste → Spur. Oben im Text steht jedes Feld einer Zeile |
 | `audio/sfx/bus.py` | legt die Spur unter die Stimme |
@@ -23,12 +23,27 @@
 `db` = lauteste 100 ms gegen die Stimme: leise −14, mittel −10, kräftig −6, sehr kräftig −2, Raumton −18 bis −22 mit `"bed": true`. Unter Worten geht jeder Klang von selbst um 4 dB zurück, zwischen 1 und 5 kHz um weitere 3 dB. Nie näher als 12 dB an ein Wort (Hook 10), in Pausen nie lauter als 1 dB unter der Stimme. Unter den Interviews ist Stille, vor einem Werbeschnitt ist alles aus.
 
 ## Offen
-- Es fehlen Listen für 1b, 2b, das Zwischenstück ab 11:17, 4b und den Schluss. Bis dahin klingen dort nur die Akzente.
-- 1a und 4a sind nach den Vorschauen vom 27.12. (23:21 und 23:30) gesetzt. Beide Teile wurden danach weiter umgebaut (4a: 4.02, 4.05 bis 4.08, 4.12, 4.14, 4.20, 4.22, 4.23; 1a: Museum, Stein, Sofa). An der neuen Vorschau noch einmal vergleichen.
-- Kinderlachen auf dem Schulhof (4.07) und im Garten (3.16) fehlt mit Absicht: gerechnete Stimmen klingen schnell unheimlich.
+- Es fehlt nur noch die Liste für **2b** (465,02 bis 583,23 s). Bis dahin klingen dort nur die Akzente.
+- **2c und 5 noch einmal am Bild abgleichen.** Beide Listen folgen den Bildlisten vom 28.12., 07:40 Uhr, die Teile waren da noch im Umbau. Unsicher sind:
+  - 2c: 2.62 (Blinzeln 608,84), 2.64 (Räder 613,56), 2.65 (Mappe steht auf 621,45), 2.68 (Karten 635,0 / 636,25 / 637,5 und Ablegen je 0,45 s später, aus der Liste geschätzt), 2.71 (drei Stöße 650,95 / 651,63 / 652,3), 2.77 (Rollen aus dem Zimmer 669,1), 2.78 (drei Dinge an „one“, „why“, „did“), A.02 (Schritte und Korb), A.04 bis A.08 (Knopf, Blatt, Nadel, Mappe raus und zurück).
+  - 5: S.05 (Reifen 1193,15), S.06 (Finger auf Rinde, vier Tipps ab 1196,95), S.08 (sechs Blüten schließen ab 1203,2), S.12 (Lettern setzen ab 1226,35, fallen ab 1228,15), S.14 (Schritte ab 1234,45, sie sitzt 1235,55), S.15 (fünf Lettern ab 1240,85), E.02 (Sprossen ab 1246,95, Hand 1248,1), E.04 (Striche 1253,95 und 1254,9: am Bild gesetzt, die Bildliste sagt 1253,3 und 1254,4), die zwei Flammen im Schlussbild (1264,2 und 1269,8, frei gesetzt).
+- **Zwei Stillen in Teil 5** (1206,913 bis 1209,313 und 1232,393 bis 1233,893): Dort klingt nichts hinein, gemessen unter −140 dBFS. Wer davor etwas ändert: kein `room` am letzten Klang, kurze Klänge, Raumton vorher ausblenden. Danach neu messen.
+- 1a und 4a hatten am 28.12. morgens noch Reparaturen an Papier (1a), Klavier und Zitat (4a). Verschieben sich dabei Zeiten, 4.15, 4.16 und 4.20 noch einmal ansehen.
+- Kinderlachen auf dem Schulhof (4.07) und im Garten (3.16) sowie das Lachen beim Streichen (1.47) fehlen mit Absicht: gerechnete Stimmen klingen schnell unheimlich. In 1.47 ist es nur ein Schnaufen durch die Nase.
 
-## Gemessen (28.12., fünf Teile und Akzente)
-Ganze Mischung −14,1 LUFS, True Peak −1,2 dBTP (m4a). Abstand der Stimme zu den Geräuschen je gesprochenem Satzstück, kleinster Wert: Hook 15,5, 1a 16,5, 2a 17,1, 3 16,4, 4a 17,4 dB. Lautester einzelner Klang unter Worten: Hook 9,8, sonst 11,1 bis 11,4 dB. Die Musik allein ist an ihren lautesten Stellen schon näher (Hook 12,5, 4a 11,5 dB), die Geräusche nehmen dort höchstens 1,6 dB weg.
+## Gemessen (28.12., je Teil einzeln wie in `mix.py`, die ganze Mischung steht noch aus)
+| Teil | Klänge | Stimme über allen Geräuschen, kleinster Satz | über dem lautesten einzelnen Klang | nicht zu hören |
+|---|---|---|---|---|
+| Hook | 86 | 15,5 dB | 9,8 dB | 0 |
+| 1a | 149 | 16,5 | 11,1 | 0 |
+| 1b | 111 | 16,7 | 11,6 | 0 |
+| 2c | 119 | 16,5 | 11,6 | 0 |
+| 3 | 175 | 16,4 | 11,2 | 0 |
+| 4a | 129 | 17,3 | 11,4 | 0 |
+| 4b | 119 | 16,4 | 11,0 | 0 |
+| 5 | 99 | 16,6 | 11,3 | 0 |
+
+2a ist unverändert (17,1 und mindestens 11,1 dB). Letzte ganze Mischung davor (fünf Teile): −14,1 LUFS, True Peak −1,2 dBTP (m4a).
 
 Meldet `mix.py` „not to be heard“, ist ein Klang der Liste in der Mischung stumm. `mix.py` nicht neben einem großen Bildrender starten: Der Speicher (16 GB) reicht sonst nicht.
 
@@ -55,5 +70,7 @@ Mit diesen Klängen und `knock`/`glow` mit Noten immer in der Tonart der Musik b
 
 ## Neue Klänge in `kit.py`
 `scan warm rim` · viele kleine Dinge: `shower` (Perlen, Würfel, Kapseln, je nach Material), `flood` (Flut aus Holzsteinen), `flap` (Fallblatt), `tick` · Faden: `unravel needles zipper tape peel chain` · Gummi und Körper: `stretch snap ball chew crunch gulp squelch pop palm` · Wasser: `slosh bubbles` · Maschinen: `printer ringback projector servo` · Schnee, Stein, Stoff: `ski sink knuckle shove grow sprout wool ember` · Tiere: `coda` (Klick des Pottwals), `vowel` (der Wal sagt a oder i), `squawk` (Papagei), `coo` (Taube) · Saite und Rille: `chime` (Windspiel), `vinyl`, `piano` · Schreiben, Fegen: `chalk pencils broom`
+
+Dazu seit 1b und 4b: Schlaf und Stimmen `snore heart whisper mumble` (Stimme im Telefon) `blare` (Trichterblüte ruft) `owl bird` · Faden, Farbe, Band: `thread roller brush pencil reel` · Räder, Motoren, Feuer: `tyre` (auf lino, wet, gravel, stone, boards) `train carhorn wiper burner` (Ballon) `vibrate` (Telefon auf Holz, hohl über der Kante, in der Hand) · `fill` (Glas läuft voll) `musicbox`
 
 In `foley.py`: `room gem bronze frost globe drip breath snow roll rug dime bite slide snip buzz rings van flutter pulses ice fizz campfire crowd birds crickets stir pump pawl belt boulder tube lift rain gust leaves crack rockfall shatter loaf key string drag coin rush lamp copier idle rub drawer pin clasp flame sail receiver egg`. In `synth.py`: `air wind cloth paper tear plastic pen knock latch thud step creak lapping oar splash gurgle deep pour wave quench sand rumble engine horn press clockwork shutter coins glow`.
