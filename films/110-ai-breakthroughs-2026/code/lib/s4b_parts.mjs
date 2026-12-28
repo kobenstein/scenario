@@ -87,6 +87,35 @@ export function onQuad(ctx, picture, corners, { nu = 12, nv = 8, over = 0.7, cro
   }
 }
 
+/** onQuad() for an upright surface that runs steeply into the depth, a wall or the side of a train: upright strips, all `step` px wide on the screen, so neither seams nor teeth show */
+export function onWallQuad(ctx, picture, corners, { step = 7, nv = 3, over = 1.6, crop = [0, 0, picture.width, picture.height] } = {}) {
+  const place = quadMap(corners);
+  const [left, top, wide, high] = crop;
+  const [p, r, q] = [0, 0.5, 1].map((u) => place(u, 0.5)[0]);
+  const g = Math.abs(r - q) < 1e-6 ? 0 : (p + q - 2 * r) / (r - q);
+  const share = (x) => clamp((p - x) / (x * g - (q * (1 + g) - p) || 1e-9)); // which part of the wall lies at x
+  const [from, to] = [clamp(Math.min(p, q), -80, W + 80), clamp(Math.max(p, q), -80, W + 80)];
+  const count = Math.max(1, Math.ceil((to - from) / step));
+  for (let i = 0; i < count; i++) {
+    const [ua, ub] = [share(mix(from, to, i / count)), share(mix(from, to, (i + 1) / count))].sort((a, b) => a - b);
+    if (ub - ua < 1e-7) continue;
+    for (let j = 0; j < nv; j++) {
+      const [va, vb] = [j / nv, (j + 1) / nv];
+      const [a, b, c, d] = [place(ua, va), place(ub, va), place(ub, vb), place(ua, vb)];
+      const [sw, shigh] = [(ub - ua) * wide, (vb - va) * high];
+      const ax = [(b[0] - a[0] + c[0] - d[0]) / 2, (b[1] - a[1] + c[1] - d[1]) / 2];
+      const ay = [(d[0] - a[0] + c[0] - b[0]) / 2, (d[1] - a[1] + c[1] - b[1]) / 2];
+      const [mx, my] = [(a[0] + b[0] + c[0] + d[0]) / 4, (a[1] + b[1] + c[1] + d[1]) / 4];
+      const [px, py] = [over * (sw / (Math.hypot(...ax) || 1)), over * (shigh / (Math.hypot(...ay) || 1))];
+      const [x0, y0, x1, y1] = [Math.max(0, ua * wide - px), Math.max(0, va * high - py), Math.min(wide, ub * wide + px), Math.min(high, vb * high + py)];
+      ctx.save();
+      ctx.transform(ax[0] / sw, ax[1] / sw, ay[0] / shigh, ay[1] / shigh, mx - (ax[0] + ay[0]) / 2, my - (ax[1] + ay[1]) / 2);
+      ctx.drawImage(picture, left + x0, top + y0, x1 - x0, y1 - y0, x0 - ua * wide, y0 - va * high, x1 - x0, y1 - y0);
+      ctx.restore();
+    }
+  }
+}
+
 /** Runs draw inside an outline: list of points or a function that draws the path */
 export function inside(ctx, path, draw) {
   ctx.save();

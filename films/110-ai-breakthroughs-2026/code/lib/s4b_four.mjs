@@ -5,7 +5,7 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { line } from './line.mjs';
 import { FOUR, GOLD, GOWN, LINE } from './look.mjs';
-import { arm, camera, gloom, inside, onQuad, shadowOn, sheet, way } from './s4b_parts.mjs';
+import { arm, camera, gloom, inside, onWallQuad, shadowOn, sheet, way } from './s4b_parts.mjs';
 import { sideQuad, whenTrain, windowX } from './s4b_train.mjs';
 
 const when = (s) => {
@@ -291,7 +291,7 @@ export const trainToCorridor = way(0.2, 1.15, (ctx, u, { before, after, t, s, ne
   const go = q4(lin(0.04, 0.96, u));
   const full = [[0, 0], [W, 0], [W, H], [0, H]];
   const quad = from.map((p, i) => [mix(p[0], full[i][0], go), mix(p[1], full[i][1], go)]);
-  const bent = sheet(2, (c) => onQuad(c, sheet(3, after), quad, { nu: 34, nv: 22, over: 2.6 })); // fine cells: the wall runs steeply into the depth at first
+  const bent = sheet(2, (c) => onWallQuad(c, sheet(3, after), quad));
   ctx.save();
   ctx.globalAlpha *= s2(lin(0.02, 0.34, u));
   ctx.drawImage(bent, 0, 0);
