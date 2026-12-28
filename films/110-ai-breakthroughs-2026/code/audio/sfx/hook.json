@@ -2,8 +2,11 @@
  "part": "hook", "from": 0.0, "to": 66.1, "seed": 110,
  "about": "From docs/geraeusche/hook.md. The music is in D minor (D F G A C), pitched sounds use its notes.",
  "cues": [
-  {"id": "01-luft", "at": 0.0, "play": "wind", "with": {"dur": 8.2, "strength": 0.15, "colour": 300}, "db": -20, "fade": [0.05, 0.9], "bed": true, "see": "night air over the lake"},
-  {"id": "01-wasser", "at": 0.0, "play": "lapping", "with": {"dur": 8.2, "size": 0.9, "busy": 0.5}, "db": -15, "fade": [0.05, 0.9], "bed": true, "room": "sea", "see": "small water against the stones"},
+  {"id": "01-luft", "at": 0.0, "play": "wind", "with": {"dur": 8.6, "strength": 0.15, "colour": 300}, "db": -20, "fade": [0.05, 0.6], "bed": true, "see": "night air over the lake"},
+  {"id": "01-wasser", "at": 0.0, "play": "lapping", "with": {"dur": 8.6, "size": 0.9, "busy": 0.5}, "db": -15, "fade": [0.05, 0.6], "bed": true, "room": "sea", "see": "small water against the stones"},
+  {"id": "01-gluehdraht", "at": 0.6, "play": "lamp", "with": {"dur": 0.82, "note": "D3", "on": 1, "flicker": 1.0}, "db": -12, "fade": [0.02, 0.04], "room": "sea", "see": "a thirtieth light comes on in the empty middle"},
+  {"id": "01-britzelt", "at": 0.64, "play": "quench", "with": {"dur": 0.07}, "hits": [0, 0.27, 0.64], "vary": 0.2, "db": -13, "see": "it flickers, crackles three times"},
+  {"id": "01-erlischt", "at": 1.4, "play": "thud", "with": {"pitch": 150, "weight": 0.15, "hard": 0.1, "dust": 0}, "db": -11, "see": "and is out, the star goes dark"},
   {"id": "01-lichter", "at": 2.0, "play": "knock", "with": {"material": "glass", "hard": 0.25, "ring": 0.7, "loose": 0}, "hits": {"n": 15, "dur": 1.5, "ease": 0.9, "jitter": 0.012}, "notes": ["D5", "F5", "G5", "A5", "C6", "D6", "F6", "G6", "A6", "C7", "A6", "C7", "D7", "F7", "G7"], "scatter": 0.55, "db": -13, "room": "sea", "see": "the lights of the star flare up one after the other"},
   {"id": "01-gold-zieht", "at": 3.55, "play": "rim", "with": {"dur": 0.72, "peak": 0.6, "note": "A5"}, "db": -12, "fade": [0.05, 0.05], "room": "open", "see": "gold runs inwards from every light"},
   {"id": "01-gold-luft", "at": 3.6, "play": "air", "with": {"dur": 0.68, "peak": 0.58, "low": 260, "high": 1300, "edge": 0.7}, "db": -11, "see": "it gathers speed"},
@@ -13,10 +16,11 @@
   {"id": "01-worte-l", "at": 5.8, "play": "knock", "with": {"material": "glass", "hard": 0.3, "ring": 0.6, "loose": 0}, "hits": [0, 0.19, 0.38], "notes": ["D6", "F6", "A6"], "pan": -0.55, "db": -13, "room": "open", "see": "YOU CAN'T SEE"},
   {"id": "01-worte-r", "at": 6.36, "play": "knock", "with": {"material": "glass", "hard": 0.3, "ring": 0.6, "loose": 0}, "hits": [0, 0.17, 0.34], "notes": ["G6", "A6", "D7"], "pan": 0.55, "db": -13, "room": "open", "see": "THIS ONE YET"},
 
-  {"id": "02-wand-l", "at": 7.52, "play": "shove", "with": {"dur": 0.70, "peak": 0.45, "pitch": 58}, "pan": [-0.95, -0.15], "db": -7, "room": "hall", "see": "a wall closes behind the scan, from the left"},
-  {"id": "02-wand-r", "at": 7.55, "play": "shove", "with": {"dur": 0.67, "peak": 0.42, "pitch": 65}, "pan": [0.95, 0.15], "db": -7, "room": "hall", "see": "and from the right"},
+  {"id": "02-wand-l", "at": 7.95, "play": "shove", "with": {"dur": 0.52, "peak": 0.3, "pitch": 58}, "pan": [-0.95, -0.15], "db": -7, "room": "hall", "see": "a wall closes behind the scan, from the left"},
+  {"id": "02-wand-r", "at": 7.97, "play": "shove", "with": {"dur": 0.50, "peak": 0.28, "pitch": 65}, "pan": [0.95, 0.15], "db": -7, "room": "hall", "see": "and from the right"},
+  {"id": "02-heran", "at": 7.6, "play": "air", "with": {"dur": 0.95, "peak": 0.45, "low": 110, "high": 460, "edge": 0.1}, "db": -11, "see": "the camera dives at the scan"},
   {"id": "02-scheibe", "at": "yours@9.86-0.08", "play": "drag", "with": {"dur": 0.46, "peak": 0.2, "pitch": 240, "grit": 0.05}, "pan": [0.05, 0.5], "soft": 3200, "db": -13, "see": "the slice slides out of your belly, glass on felt"},
-  {"id": "02-schwingt", "at": 10.0, "play": "rim", "with": {"dur": 1.0, "peak": 0.6, "note": "F5", "turn": 0.8}, "pan": [0.35, 0.6], "db": -13, "fade": [0.03, 0.2], "room": "open", "see": "it rises and grows"},
+  {"id": "02-schwingt", "at": 10.08, "play": "rim", "with": {"dur": 0.9, "peak": 0.45, "note": "F5", "turn": 0.8}, "pan": [0.35, 0.6], "db": -13, "fade": [0.03, 0.2], "room": "open", "see": "it rises and grows"},
   {"id": "02-gleich", "at": 10.7, "play": "knock", "with": {"material": "glass", "hard": 0.4, "ring": 0.3, "loose": 0}, "hits": [0, 0.19], "notes": ["A5", "A5"], "vary": 0.012, "pan": [-0.5, 0.5], "db": -11, "room": "desk", "see": "two scans that look the same"},
 
   {"id": "03-roehre", "at": 11.7, "play": "tube", "with": {"dur": 2.4, "tries": 3}, "pan": 0.5, "db": -14, "fade": [0.001, 0.6], "room": "desk", "see": "the light box in the clinic jumps on"},
@@ -50,9 +54,11 @@
   {"id": "06-gold", "at": "saw@34.42", "play": "warm", "with": {"note": "D5", "dur": 1.8}, "db": -11, "room": "hall", "see": "gold on the sheet"},
   {"id": "06-dreht", "at": 36.55, "play": "paper", "with": {"dur": 0.95, "peak": 0.45, "size": 2.0, "stiff": 0.8}, "pan": [0.15, -0.15], "db": -12, "room": "desk", "see": "the sheet turns round"},
 
-  {"id": "07-kittel", "at": 38.1, "play": "cloth", "with": {"dur": 0.6, "peak": 0.22, "size": 0.8, "stiff": 0.5}, "pan": -0.45, "db": -11, "room": "desk", "see": "the doctor raises a hand to the brow"},
-  {"id": "07-jacke", "at": 39.47, "play": "cloth", "with": {"dur": 0.52, "peak": 0.2, "size": 0.95, "stiff": 0.75}, "pan": 0.45, "db": -11, "room": "desk", "see": "you do the same"},
-  {"id": "08-arme", "at": 41.3, "play": "cloth", "with": {"dur": 0.45, "peak": 0.14, "size": 0.9, "stiff": 0.5}, "hits": [0, 0.07], "pan": [-0.4, 0.4], "db": -12, "room": "desk", "see": "both arms fall"},
+  {"id": "07-kittel", "at": 38.05, "play": "cloth", "with": {"dur": 0.75, "peak": 0.4, "size": 0.8, "stiff": 0.5}, "pan": -0.45, "db": -11, "room": "desk", "see": "the doctor leans forward until the face is close to the oval"},
+  {"id": "07-schlauch", "at": 38.52, "play": "knock", "with": {"material": "board", "pitch": 520, "hard": 0.15, "ring": 0.3}, "pan": -0.35, "db": -17, "room": "desk", "see": "a tube swings against the coat"},
+  {"id": "07-atem", "at": 38.6, "play": "breath", "with": {"dur": 0.75, "peak": 0.25}, "pan": -0.35, "db": -16, "room": "desk", "see": "breath on glass"},
+  {"id": "07-jacke", "at": 39.42, "play": "cloth", "with": {"dur": 0.75, "peak": 0.38, "size": 0.95, "stiff": 0.75}, "pan": 0.45, "db": -11, "room": "desk", "see": "you lean forward just like that"},
+  {"id": "08-arme", "at": 41.3, "play": "cloth", "with": {"dur": 0.45, "peak": 0.14, "size": 0.9, "stiff": 0.5}, "hits": [0, 0.07], "pan": [-0.4, 0.4], "db": -12, "room": "desk", "see": "both straighten up again"},
   {"id": "08-dreissig", "at": "else@41.64-0.04", "play": "warm", "with": {"dur": 0.7, "soft_": 0.15}, "hits": {"n": 30, "dur": 1.37, "ease": 0.62}, "notes": ["D5", "A5", "F5", "C6", "G5", "D6", "A5", "F6", "C6", "G6", "D6", "A6", "F6", "C6", "D7"], "gain": [-9, -8.5, -8, -7.5, -7, -7, -6.5, -6.5, -6, -6, -5.5, -5.5, -5, -5, -4.5, -4.5, -4, -4, -3.5, -3.5, -3, -3, -2.5, -2.5, -2, -2, -1.5, -1, -0.5, 0], "scatter": 0.85, "db": -9, "room": "hall", "see": "thirty folders light up, first one by one, then dense"},
   {"id": "08-alle", "at": 42.97, "play": "warm", "with": {"dur": 2.6, "soft_": 0.4}, "hits": [0, 0.01, 0.025, 0.04], "notes": ["D4", "A4", "D5", "F5"], "pan": [-0.6, 0.6], "db": -7, "room": "hall", "wet": 3, "see": "all thirty stand there"},
 

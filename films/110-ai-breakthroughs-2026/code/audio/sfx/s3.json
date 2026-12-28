@@ -38,6 +38,8 @@
   {"id": "09-hand", "at": 754.3, "play": "glow", "with": {"dur": 2.2, "peak": 0.9, "notes": ["F3", "A#3"], "breath": 0.2}, "db": -13, "fade": [0.1, 0.4], "room": "desk", "see": "the hand rises, inside it the same bands"},
   {"id": "09-aermel", "at": "lift@754.42", "play": "wool", "with": {"dur": 0.6, "peak": 0.2}, "db": -15, "see": "the sleeve"},
   {"id": "09-buerste", "at": 756.86, "play": "knock", "with": {"material": "board", "pitch": 780, "hard": 0.6, "ring": 1.1, "loose": 0.04}, "hits": [0, 0.13, 0.2], "gain": [0, -6, -11], "db": -12, "room": "desk", "see": "the toothbrush falls over"},
+  {"id": "10-papier", "at": 757.4, "play": "paper", "with": {"dur": 0.75, "peak": 0.35, "size": 1.0, "stiff": 0.8}, "db": -13, "room": "desk", "see": "the fingers sink, turn to paper and grow again as columns"},
+  {"id": "10-saeulen", "at": 757.74, "play": "knock", "with": {"material": "board", "pitch": 260, "hard": 0.15, "ring": 0.5}, "hits": [0, 0.08, 0.17, 0.26], "pan": [-0.15, 0.2], "vary": 0.1, "db": -14, "room": "desk", "see": "four soft pushes"},
 
   {"id": "10-stockwerke", "at": 758.4, "play": "paper", "with": {"dur": 0.1, "peak": 0.03, "size": 0.7, "stiff": 0.9}, "hits": {"n": 34, "dur": 3.4, "ease": 0.8, "jitter": 0.012}, "gain": [0, -3, -1.5, -4], "scatter": 0.4, "vary": 0.1, "db": -11, "room": "desk", "see": "the paper house grows, floor after floor"},
   {"id": "10-stoesse", "at": 758.75, "play": "knock", "with": {"material": "wood", "pitch": 240, "hard": 0.45, "ring": 0.9, "loose": 0}, "hits": [0, 0.72, 1.42, 2.1, 2.78], "notes": ["A#3", "C4", "D4", "F4", "G4"], "db": -8, "room": "desk", "see": "five floors settle"},
@@ -58,7 +60,7 @@
 
   {"id": "13-wolken", "at": 775.0, "play": "gust", "with": {"dur": 1.6, "peak": 0.45, "low": 140, "high": 620, "howl": 0.1}, "db": -10, "room": "open", "see": "through the clouds down to the sea"},
   {"id": "13-meer", "at": 775.6, "play": "lapping", "with": {"dur": 6.6, "size": 2.0, "busy": 0.15}, "db": -18, "fade": [0.8, 0.6], "bed": true, "see": "wide water"},
-  {"id": "13-acht", "at": "eight@775.94+0.12", "play": "drip", "with": {"size": 0.8}, "hits": {"n": 12, "dur": 0.85, "jitter": 0.008}, "notes": ["F5", "G5", "A#5", "C6", "A#5", "G5"], "scatter": 0.25, "db": -13, "room": "sea", "see": "the 8 is drawn on the water in drops"},
+  {"id": "13-acht", "at": "eight@775.94+0.12", "play": "drip", "with": {"size": 0.8}, "hits": {"n": 12, "dur": 0.5, "jitter": 0.008}, "notes": ["F5", "G5", "A#5", "C6", "A#5", "G5"], "scatter": 0.25, "db": -13, "room": "sea", "see": "the 8 is drawn on the water in drops"},
   {"id": "13-tage", "at": 779.75, "play": "flap", "with": {"size": 0.9}, "hits": [0, 0.3, 0.58, 0.84, 1.08, 1.31, 1.53], "pan": 0.4, "db": -12, "room": "desk", "see": "7 DAYS BEFORE, the number runs down"},
   {"id": "14-sturm", "at": 781.5, "play": "gust", "with": {"dur": 2.2, "peak": 1.5, "low": 90, "high": 560, "howl": 0.5}, "db": -6, "room": "sea", "see": "dashes become the storm"},
   {"id": "14-dreht", "at": 781.6, "play": "wave", "with": {"dur": 2.1, "peak": 1.55, "size": 1.7, "foam": 0.2}, "pan": [-0.5, 0.4], "db": -8, "see": "it turns"},
@@ -141,7 +143,8 @@
   {"id": "33-schlaegt-papier", "at": "one@869.59", "play": "paper", "with": {"dur": 0.09, "peak": 0.02, "size": 0.8, "stiff": 1.0}, "hits": [0, 0.17, 0.32, 0.45, 0.56, 0.66, 0.75, 0.83, 0.9, 0.96, 1.02], "db": -8, "see": "sharp edges"},
   {"id": "33-tief", "at": "one@869.59+1.02", "play": "warm", "with": {"note": "E2", "dur": 1.6, "soft_": 0.6}, "db": -10, "room": "hall", "see": "they stop"},
   {"id": "34-zieht", "at": "your@872.95", "play": "paper", "with": {"dur": 0.75, "peak": 0.35, "size": 1.8, "stiff": 0.5}, "db": -10, "room": "desk", "see": "she pulls one sheet out of the stack"},
-  {"id": "34-legt", "at": "careful@874.13+0.1", "play": "paper", "with": {"dur": 0.3, "peak": 0.05, "size": 1.5, "stiff": 0.4}, "pan": 0.35, "db": -13, "room": "desk", "see": "and lays it down"},
+  {"id": "34-legt", "at": 873.72, "play": "paper", "with": {"dur": 0.3, "peak": 0.05, "size": 1.5, "stiff": 0.4}, "pan": 0.35, "db": -13, "room": "desk", "see": "and lays it down"},
+  {"id": "34-beisst", "at": 874.02, "play": "crunch", "with": {"size": 0.6, "wet": 0.4}, "db": -15, "soft": 4500, "room": "desk", "see": "she bites into the sandwich, a leaf of salad"},
 
   {"id": "35-stoss", "at": 874.85, "play": "gust", "with": {"dur": 1.4, "peak": 0.5, "low": 170, "high": 720, "howl": 0.2}, "pan": [-0.7, 0.7], "db": -7, "room": "street", "see": "a gust takes the stack into the street"},
   {"id": "35-blaetter", "at": 874.95, "play": "paper", "with": {"dur": 0.3, "peak": 0.1, "size": 1.0, "stiff": 0.8}, "hits": {"n": 16, "dur": 1.1, "jitter": 0.04}, "pan": [-0.7, 0.7], "vary": 0.12, "db": -8, "room": "street", "see": "hundreds of sheets"},
