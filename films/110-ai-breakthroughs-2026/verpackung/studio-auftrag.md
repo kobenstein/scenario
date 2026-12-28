@@ -1,6 +1,22 @@
-# Upload und Studio, Film 110: Auftrag für den Hochladetag
+# Upload und Studio, Film 110: erledigt am 28.12.2026
 
-**Stand 28.12.2026: Nichts ist hochgeladen, nichts ist eingeplant. Die Freigabe von Lino fehlt noch.** Ohne sie beginnt Teil 2 nicht.
+**Video `7GOc4KleYNQ`**, privat, Termin **Di 29.12.2026, 17:00 Wien**. Lino hat am 28.12. freigegeben. Konto B hat alles zwischen 16:33 und 16:46 Uhr gesetzt, danach neu geladen und abgelesen. **Bitte nichts davon noch einmal setzen.** Offen sind nur Abschnitt 4 und 5.
+
+| Schritt | So steht es im Studio |
+|---|---|
+| Upload | 4.370.308.348 Bytes, Zahl gleich wie beim Original, HD fertig verarbeitet, 21:16 |
+| Beschreibung | gleich wie `beschreibung.txt` |
+| Playlist | AI Singularity Explained (`PLKfmvJ6WBdJE`) |
+| Untertitel | Englisch, Datei mit Zeitangaben, veröffentlicht |
+| Monetarisierung | an, Eignung „Nichts davon“, YouTube prüft noch |
+| Werbepausen | automatisch aus, 2:56:26 · 5:36:11 · 7:45:01 · 9:43:07 · 11:56:18 · 15:24:12, am Master Bild für Bild nachgesehen, Prüfung durch YouTube läuft noch |
+| Thumbnail-Test | A/B-Test mit A, B und C gespeichert, „Nicht berechtigt“ bis zum Start (normal) |
+| Endscreen | **21:02:00** bis 21:15:23, links `X4yjVDYR8LU`, rechts die Playlist, Abo-Kreis auf dem Ballon. Geplant war 21:00:23, da hängt aber noch die Tafel „WAITLIST, PINNED COMMENT“ im Bild und wäre verdeckt gewesen |
+| Angaben | KI-Kennzeichnung Ja, nicht für Kinder, bezahlte Werbung Nein |
+| Urheberrecht | kein Anspruch |
+| Filmtabelle | Zeile 90, „geplant“ |
+
+Der Auftrag, wie er geplant war:
 
 „The 30 Biggest AI Breakthroughs of 2026“, Kanal The Good Takeoff, 21:15,8 lang. Geplant: **Di 29.12.2026, 17:00 Wien** (`publishAt` `2026-12-29T16:00:00Z`).
 
@@ -48,7 +64,7 @@ Niemals Schlüsselbund, Browser-Cookies oder Passwörter lesen. Ist Chrome nicht
    2:56:26 · 5:36:11 · 7:45:01 · 9:43:07 · 11:56:18 · 15:24:12
    Warnsymbol melden, nichts verschieben.
 3) Test & Compare, A/B-Test, nur Thumbnails: A Sternbild, B Schriftrolle, C Planet.
-4) Endscreen von 21:00:23 bis zum Schluss (letzte 15 Sekunden), bei 1920 × 1080:
+4) Endscreen von 21:02:00 bis zum Schluss (vorher ist die Tafel „WAITLIST“ im Bild), bei 1920 × 1080:
    links Video X4yjVDYR8LU, im Feld x 90 bis 700, y 250 bis 600
    rechts Playlist PLKfmvJ6WBdJE, im Feld x 1220 bis 1830, y 250 bis 600
    Abonnieren, Mitte x 955, y 360 (auf dem Ballon, FOR EVERYBODY bleibt frei)
@@ -67,7 +83,7 @@ Kurz nach 17:00 als @thegoodtakeoff posten und oben anpinnen, genau so:
 
 > Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course
 
-Der Film sagt zweimal „The waitlist is in the pinned comment“ (11:32 und 20:53). Die tägliche Aufgabe von Konto A setzt ihn um 17:02 Uhr. **Um 17:10 selbst nachsehen** und sich nicht darauf verlassen. Fehlt er, über dasselbe Chrome setzen.
+Der Film sagt zweimal „The waitlist is in the pinned comment“ (11:32 und 20:53). Konto B setzt und pinnt ihn um 17:01 Uhr selbst (Lino 27.12.: „du pinnst alle kommentare“), Wortlaut wie bei #111. Vorher nachsehen, ob die Aufgabe von Konto A schneller war, nie einen zweiten schreiben.
 
 ## 5. Nach dem Release
 1. 17:20: öffentlich, Beschreibung mit Kapiteln (32), Untertitel, Werbung an, Thumbnail-Test läuft, Pin sitzt.
