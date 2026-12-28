@@ -5,7 +5,7 @@
 |---|---|
 | `audio/sfx/synth.py` | Bausteine (Rauschband, Körner, Tropfen, angeschlagene Körper, Räume) und die Grundklänge, aus #113 |
 | `audio/sfx/foley.py` | 60 Klänge aus den Teilen von #113, jeder nur einmal |
-| `audio/sfx/kit.py` | 70 neue Klänge für #110 |
+| `audio/sfx/kit.py` | 66 neue Klänge für #110 |
 | `audio/sfx/hook.json`, `s1a.json`, `s1b.json`, `s2a.json`, `s2c.json`, `s3.json`, `s4a.json`, `s4b.json`, `s5.json` | Listen: Zeit, Klang, Stärke, Seite, was man sieht |
 | `audio/sfx/accents.json` | Klang am Anfang nach jedem Werbeschnitt und sechs einzelne Momente. Jeder schweigt von selbst, sobald der Teil eine eigene Liste hat |
 | `audio/sfx/render.py` | Liste → Spur. Oben im Text steht jedes Feld einer Zeile |
@@ -24,11 +24,12 @@
 
 ## Offen
 - Es fehlt nur noch die Liste für **2b** (465,02 bis 583,23 s). Bis dahin klingen dort nur die Akzente.
-- **2c und 5 noch einmal am Bild abgleichen.** Beide Listen folgen den Bildlisten vom 28.12., 07:40 Uhr, die Teile waren da noch im Umbau. Unsicher sind:
-  - 2c: 2.62 (Blinzeln 608,84), 2.64 (Räder 613,56), 2.65 (Mappe steht auf 621,45), 2.68 (Karten 635,0 / 636,25 / 637,5 und Ablegen je 0,45 s später, aus der Liste geschätzt), 2.71 (drei Stöße 650,95 / 651,63 / 652,3), 2.77 (Rollen aus dem Zimmer 669,1), 2.78 (drei Dinge an „one“, „why“, „did“), A.02 (Schritte und Korb), A.04 bis A.08 (Knopf, Blatt, Nadel, Mappe raus und zurück).
+- **2c und 5 noch einmal am Bild abgleichen.** Beide Listen folgen den Bildlisten vom 28.12., 07:38 Uhr, die Teile waren da noch im Umbau und die neue Vorschau fehlte. Unsicher sind:
+  - 2c: 2.62 (Blinzeln 608,84), 2.64 (Räder 613,56, Akten ab 616,0), 2.65 (Mappe steht auf 621,45), 2.66 (Telefon liegt 626,75), 2.68 (Karten umdrehen 635,0 / 636,25 / 637,5, ablegen je 0,45 s später, aus der Liste geschätzt), 2.71 (drei Stöße 650,95 / 651,63 / 652,3), **2.74 (Brummen 659,86 und 660,48, Wippen 660,98, Fall 661,36, Hand 661,60)**, 2.75 (Lettern 663,55), 2.77 bis 2.78 (Rollen 669,8, Kies 670,35 / 671,1 / 672,25, Dinge 670,9 / 671,7 / 673,2), A.02 (Brenner 679,3, Seil 679,75, Schritte und Korb), A.04 bis A.08 (Knopf 690,83, Bleistift ab 693,1, Nadel 698,22, Schublade 699,3, Mappe 700,4 und zurück 701,5).
   - 5: S.05 (Reifen 1193,15), S.06 (Finger auf Rinde, vier Tipps ab 1196,95), S.08 (sechs Blüten schließen ab 1203,2), S.12 (Lettern setzen ab 1226,35, fallen ab 1228,15), S.14 (Schritte ab 1234,45, sie sitzt 1235,55), S.15 (fünf Lettern ab 1240,85), E.02 (Sprossen ab 1246,95, Hand 1248,1), E.04 (Striche 1253,95 und 1254,9: am Bild gesetzt, die Bildliste sagt 1253,3 und 1254,4), die zwei Flammen im Schlussbild (1264,2 und 1269,8, frei gesetzt).
 - **Zwei Stillen in Teil 5** (1206,913 bis 1209,313 und 1232,393 bis 1233,893): Dort klingt nichts hinein, gemessen unter −140 dBFS. Wer davor etwas ändert: kein `room` am letzten Klang, kurze Klänge, Raumton vorher ausblenden. Danach neu messen.
-- 1a und 4a hatten am 28.12. morgens noch Reparaturen an Papier (1a), Klavier und Zitat (4a). Verschieben sich dabei Zeiten, 4.15, 4.16 und 4.20 noch einmal ansehen.
+- 1.27: Die Klicks der Spielsteine sind aus `MOVES` und `pace` in `lib/s1a_board.mjs` gerechnet. Ändert sich dort etwas, neu rechnen.
+- 4a hatte am 28.12. morgens noch Reparaturen an Klavier und Zitat. Verschieben sich dabei Zeiten, 4.15, 4.16 und 4.20 noch einmal ansehen.
 - Kinderlachen auf dem Schulhof (4.07) und im Garten (3.16) sowie das Lachen beim Streichen (1.47) fehlen mit Absicht: gerechnete Stimmen klingen schnell unheimlich. In 1.47 ist es nur ein Schnaufen durch die Nase.
 
 ## Gemessen (28.12., je Teil einzeln wie in `mix.py`, die ganze Mischung steht noch aus)
@@ -37,7 +38,7 @@
 | Hook | 86 | 15,5 dB | 9,8 dB | 0 |
 | 1a | 149 | 16,5 | 11,1 | 0 |
 | 1b | 111 | 16,7 | 11,6 | 0 |
-| 2c | 119 | 16,5 | 11,6 | 0 |
+| 2c | 135 | 16,6 | 11,6 | 0 |
 | 3 | 175 | 16,4 | 11,2 | 0 |
 | 4a | 129 | 17,3 | 11,4 | 0 |
 | 4b | 119 | 16,4 | 11,0 | 0 |
