@@ -1,36 +1,25 @@
 {
-  "hinweis": "Einzige Stelle für das geforderte Modell. Bei einem Modellwechsel nur diese Datei ändern; tools/modell_sperre.py liest sie vor jeder Vertonung und jedem Endrender. auch_erlaubt: frühere Modelle, deren fertige Teile nach einem Wechsel bleiben dürfen, nur wenn Jakob das sagt. film_ausnahmen: einzelne Filme (nach Nummer), die auch mit einer anderen Denkstufe entstehen dürfen; zum Zurücknehmen den Eintrag löschen.",
+  "hinweis": "Einzige Stelle für das geforderte Modell. Bei einem Modellwechsel nur diese Datei ändern; tools/modell_sperre.py liest sie vor jeder Vertonung und jedem Endrender. auch_erlaubt: frühere Modelle, deren fertige Teile nach einem Wechsel bleiben dürfen, nur wenn Jakob das sagt. auch_denkstufen: andere Denkstufen, deren Teile in allen Filmen und im Bausatz gültig bleiben; neu gearbeitet wird nur auf denkstufe. film_ausnahmen: einzelne Filme (nach Nummer), die auch mit einer anderen Denkstufe entstehen dürfen; zum Zurücknehmen den Eintrag löschen.",
   "modell": "claude-opus-5-6",
   "name": "Opus 5.6",
   "agent_model": "opus",
-  "denkstufe": "max",
+  "denkstufe": "high",
+  "auch_denkstufen": [
+    "max"
+  ],
   "auch_erlaubt": [],
-  "seit": "2026-12-24",
+  "seit": "2026-12-28",
   "auftrag_umstellen": {
     "von": "Jakob",
     "datum": "2026-12-24",
     "nachricht": "cmsg_019cyeQ9qTJHa2ogj9Xf24zoP25sY4sNWgXoZ5CoiwYFRo",
     "inhalt": "Löst die Sperre aus, stellt der Thread sich selbst auf das geforderte Modell und die geforderte Denkstufe um."
   },
-  "film_ausnahmen": {
-    "110": {
-      "auch_denkstufen": [
-        "high"
-      ],
-      "seit": "2026-12-27",
-      "von": "Lino (Konto B)",
-      "nachricht": "cmsg_0117RkczswsR1aT8xH6dCtHaXYozS2nAzitPvb1ynfkLMi",
-      "inhalt": "„ja darfst anpassen“ (27.12., 12:33) auf die Frage nach High und drei Sparpunkten für #110. Test: Verbrauch und Noten gegen #111 (max). Alle anderen Filme und der Bausatz bleiben auf max.",
-      "offen": "Jakob hatte zu einem ähnlichen Sparplan am 26.12. „noch nicht das machma dann“ geschrieben. Ob das geklärt ist, ist nicht bekannt."
-    },
-    "116": {
-      "auch_denkstufen": [
-        "high"
-      ],
-      "seit": "2026-12-27",
-      "von": "Jakob (Konto B)",
-      "nachricht": "cmsg_0117RkczswsR1aT8xH6dCtHaAePjmeDpksGsZwY4BrCVkp",
-      "inhalt": "„ich sage ja“ (27.12., 22:59) auf die Frage, ob Konto B #116 übernimmt und wie #110 mit High statt Max baut. Alle anderen Filme und der Bausatz bleiben auf max."
-    }
+  "film_ausnahmen": {},
+  "auftrag_denkstufe": {
+    "von": "Lino (Konto B)",
+    "datum": "2026-12-28",
+    "nachricht": "cmsg_0117RkczswsR1aT8xH6dCtHa8LuKp41Yid498x7SGbgU6M",
+    "inhalt": "„nein wir wollen alles auf high umstelle“. Vorher max (seit 24.12.)."
   }
 }

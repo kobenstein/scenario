@@ -1,6 +1,6 @@
 # Film NN · Brief für jeden Bau-Agenten
 
-<!-- Vorlage nach dem Brief von Film #123. {…} ausfüllen, der Rest gilt für jeden Film. Aufruf jedes Agenten mit den Parametern model "opus" und effort "max". -->
+<!-- Vorlage nach dem Brief von Film #123. {…} ausfüllen, der Rest gilt für jeden Film. Aufruf jedes Agenten mit den Parametern model "opus" und effort "high". -->
 
 ## Zuerst laden und lesen
 1. Skills, volle Texte aus dem Repo (`regeln/skills/<Name>/SKILL.md`, die installierte Kopie kann älter sein): `scenario-motion` (Kanalstil, gilt bei Widerspruch), `motion-director-gates`, `fluid-motion-design`, `world-class-motion-design`. Für Zahlen-Grafiken dazu der Skill `dataviz`.
