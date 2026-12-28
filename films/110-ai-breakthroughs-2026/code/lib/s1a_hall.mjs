@@ -330,7 +330,7 @@ export function inTheHall(ctx, t, when, { people = true } = {}) {
   // the line
   if (t > when.computer - 0.15 && t < when.wins + 0.15) {
     const { a, b } = shaker(t, when);
-    halo(ctx, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 420, '#35c3ea', 0.4);
+    halo(ctx, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 900, '#35c3ea', 0.32 + 0.1 * Math.sin(t * 5)); // its light goes with it through the whole hall
     line(ctx, [a, b], { t, w: 8 });
   }
   const won = q4(lin(when.wins - 0.3, when.wins + 0.02, t));

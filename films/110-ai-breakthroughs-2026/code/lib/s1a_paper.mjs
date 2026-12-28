@@ -399,9 +399,9 @@ export function onPaper(ctx, t, when) {
   if (shown > 0) {
     ctx.save();
     ctx.globalAlpha *= shown;
-    type(ctx, 'PAIRS', 1846, 118, { size: 46, font: 'sans', weight: 700, sp: 4, align: 'right', color: '#e6dcff' });
+    type(ctx, 'PAIRS', 1846, 118, { size: 46, font: 'sans', weight: 700, sp: 4, align: 'right', color: '#ffffff' });
     const [was, all] = [found(when).length, PAIRS.filter(([a, b]) => oneInch(GRID[a], GRID[b])).length];
-    type(ctx, String(loosened >= 1 ? count : Math.round(mix(was, all, lin(when.neat - 0.1, when.neat + 0.45, t)))), 1850, 262, { size: 150, align: 'right', color: '#fff3dc' });
+    type(ctx, String(loosened >= 1 ? count : Math.round(mix(was, all, lin(when.neat - 0.1, when.neat + 0.45, t)))), 1850, 262, { size: 150, align: 'right', color: '#ffffff' });
     ctx.restore();
   }
 }

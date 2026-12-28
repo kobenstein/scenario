@@ -180,6 +180,10 @@ export function ownWord(ctx, t, when, low = 0) {
   const u = spring(t - when.vowel + 0.04, 1.9, 6);
   if (u > 0.01) {
     const [x, y] = [1742, 214];
+    for (const late of [0, 0.25, 0.5]) { // one vowel, and the whole evening rings with it
+      const far = (t - when.vowel - late) / 0.7;
+      if (far > 0 && far < 1 && low === 0) halo(ctx, x - 200, y + 60, 300 + 1500 * far ** 0.8, '#ffdca0', 0.36 * (1 - far) * clamp(far * 6), { grain: 0 });
+    }
     halo(ctx, x, y, 300, '#fff0c0', 0.5 * clamp(u));
     scaled(ctx, x, y, Math.max(0.02, u), (c) => {
       form(c, (q) => { q.arc(0, 0, 138, 0, 6.29); }, '#fff6d8', sh(-150, 150, 40, -40, '#f7c948', 0.6));

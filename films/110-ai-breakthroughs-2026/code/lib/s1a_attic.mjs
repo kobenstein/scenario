@@ -162,11 +162,10 @@ export function attic(ctx, t, when, { withCable = true } = {}) {
   // the laptop: its lid towards us, the light falls on him
   form(ctx, [[1012, 648], [1150, 648], [1160, 656], [1004, 656]], '#2a3040', sh(1300, 640, 1000, 650, '#ffd796', 0.6));
   form(ctx, [[1004, 648], [972, 540], [980, 538], [1014, 648]], '#39415a', sh(1200, 560, 960, 560, '#ffd796', 0.8));
-  if (heard > 0) {
-    const beat = Math.max(0, Math.sin(t * 5.8 - 0.6)) ** 2; // every click he hears flashes on the screen and lights the room
-    halo(ctx, 1040, 590, 190, LINE.base, (0.45 + 0.3 * beat) * heard);
-    halo(ctx, 1080, 560, 900, LINE.base, 0.3 * beat * heard, { grain: 0 });
-  }
+  const beat = Math.max(0, Math.sin(t * 5.8 - 0.6)) ** 2; // every click he hears flashes on the screen and lights the room, faintly until the software understands it
+  const on = mix(0.4, 1, heard) * lin(when.start, when.start + 0.5, t);
+  halo(ctx, 1040, 590, 190, LINE.base, (0.45 + 0.3 * beat) * on);
+  halo(ctx, 1080, 560, 900, LINE.base, 0.3 * beat * on, { grain: 0 });
   // the line comes up out of the sea along the cable and goes on over the wall, as a wave
   const run = 1 - q4(lin(when.software - 0.15, when.software + 0.62, t));
   if (t > when.software - 0.15) {

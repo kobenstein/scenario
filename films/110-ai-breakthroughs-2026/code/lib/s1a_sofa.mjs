@@ -183,7 +183,7 @@ const sofa = () => art('1a sofa back', W + 80, 260, (c) => {
 }, 1);
 
 /** How bright the tablet makes the room: with every move of the game its light jumps, and when you have lost it blinks at you */
-const glow = (t, when) => 1 + 0.05 * Math.sin(t * 3.1) + 0.22 * s2(lin(when.lose + 0.3, when.lose + 0.9, t)) * (1 - Math.cos((t - when.lose) * 6.5)) + MOVES(when).filter(([, , at]) => at > when.start).reduce((sum, [, , at]) => sum + 0.3 * s2(lin(at - 0.32, at - 0.1, t)) * Math.exp(-2.4 * Math.max(0, t - at)), 0);
+const glow = (t, when) => 1 + 0.13 * Math.sin(t * 3.4) + 0.06 * Math.sin(t * 7.9) + 0.22 * s2(lin(when.lose + 0.3, when.lose + 0.9, t)) * (1 - Math.cos((t - when.lose) * 6.5)) + MOVES(when).filter(([, , at]) => at > when.start).reduce((sum, [, , at]) => sum + 0.3 * s2(lin(at - 0.32, at - 0.1, t)) * Math.exp(-2.4 * Math.max(0, t - at)), 0);
 /** when: see above. screen false: without what is on the tablet · people false: nobody there */
 export function onTheSofa(ctx, t, when, { screen = true, people = true } = {}) {
   const pull = s2(lin(when.lose + 0.2, when.online + 0.1, t));

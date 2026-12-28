@@ -67,7 +67,7 @@ const lights = (T) => ({
   1.26: () => [0.75, 960, 480],
   1.27: () => [0.75, 1000, 480],
   1.28: () => [0.95, 960, 540],
-  1.29: () => [1, 900, 520],
+  1.29: (t) => [1, mix(900, 1420, s2(lin(onSheet(T).inch, onSheet(T).neat, t))), 480], // and moves over to the number that counts
   1.32: (t) => [1 * (1 - s2(lin(peppered(T).spilled, peppered(T).wins, t))), 960, 480],
 });
 /** A tree in the wind outside the picture throws its shadow into it, from one second to another */
@@ -202,7 +202,7 @@ export default (T) => lit(T, [
     draw: (ctx, t, s) => {
       const when = polished(s);
       driveway(ctx, t, when);
-      treeShade(ctx, t, [when.start + 0.9, when.sixty], { area: [-120, 560, 1500, 600], colour: '#2c204c', a: 0.26, seed: 20 });
+      treeShade(ctx, t, [when.start + 0.9, when.sixty], { area: [-120, 560, 1500, 600], colour: '#2c204c', a: 0.32, seed: 20, sway: 3.2 });
     },
     out: (next) => way(0.2, 1.1, (ctx, u, how) => plateToSign(ctx, u, how, polished(how.s), emptied(next.s))),
   },

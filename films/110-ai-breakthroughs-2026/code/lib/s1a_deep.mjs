@@ -100,7 +100,7 @@ export function sleepers(ctx, t, { start, words }, { bg = true, dy = 0, clicks =
     for (const { born, strong } of clicksSince(start, t)) {
       const age = t - born;
       const far = age / (strong ? 1.5 : 1.1); // its sound runs through the whole sea and lights the sleepers up for a moment
-      if (far < 1) halo(ctx, SPEAKER[0] + 60, 240, 260 + 1250 * far ** 0.7, '#4fb4e6', (strong ? 0.34 : 0.22) * clamp(age * 8) * (1 - far) ** 1.3, { grain: 0 });
+      if (far < 1) halo(ctx, SPEAKER[0] + 60, 240, 260 + 1250 * far ** 0.7, '#4fb4e6', (strong ? 0.5 : 0.34) * clamp(age * 8) * (1 - far) ** 1.3, { grain: 0 });
       const x = CLICKS.x + CLICKS.pace * age;
       click(ctx, x, CLICKS.y + 3 * Math.sin(age * 3), mix(30, strong ? 104 : 74, xo(age * 2.4)), clamp(age * 9) * (1 - lin(1300, 1900, x)));
       if (age < 0.3) halo(ctx, SPEAKER[0] + 10, 176, 150, '#c8f4ff', 0.5 * clamp(age / 0.1) * (1 - age / 0.3));
