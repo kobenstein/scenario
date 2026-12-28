@@ -31,7 +31,7 @@ const NEAR = { eye: [0.3, 0.9, 0.29], at: [0.68, 0.6, 0.312], f: 1700, cy: 650 }
 const NEAR_END = { eye: [0.32, 0.89, 0.3], at: [0.7, 0.6, 0.322], f: 1700, cy: 650 };
 function viewAt(t, when) {
   const drift = lin(when.start, when.lab, t);
-  const above = { ...ABOVE, f: ABOVE.f * mix(1.05, 0.98, drift), roll: ABOVE.roll + 0.03 * drift };
+  const above = { ...ABOVE, f: ABOVE.f * mix(1.05, 0.93, drift), roll: ABOVE.roll + 0.065 * drift };
   const lab = { ...LAB, eye: [mix(-1.05, -0.6, lin(when.lab, when.near, t)), LAB.eye[1], LAB.eye[2] - 0.12 * lin(when.lab, when.near, t)] };
   const near = between(NEAR, NEAR_END, s2(lin(when.near, when.end + 0.6, t)));
   if (t < when.near) return between(above, lab, q4(lin(when.lab - 0.15, when.lab + 1.2, t)));

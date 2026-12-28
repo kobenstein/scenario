@@ -113,7 +113,7 @@ const cover = (c, x0, x1, high, colour, lit, deep, up = 0) => {
   for (let i = 1; i < 6; i++) { const x = mix(x0, x1, i / 6); form(c, limb([[x + 10, -high * 0.8], [x - 8, -high * 0.3], [x + 6, 26]], [3, 9, 5], 20), rgba(deep, 0.6)); }
 };
 
-const seen = (t, when) => camera({ ...VIEW, eye: [VIEW.eye[0] + 0.16 * lin(when.start, when.end, t), VIEW.eye[1], VIEW.eye[2] - 0.2 * lin(when.start, when.end, t)] });
+const seen = (t, when) => camera({ ...VIEW, eye: [VIEW.eye[0] + 0.42 * lin(when.start, when.end, t), VIEW.eye[1], VIEW.eye[2] - 0.2 * lin(when.start, when.end, t)] });
 
 /** gold 0..1 = the ladder is still made of the golden threads · torch 0..1 */
 export function bunkBed(ctx, t, when, { gold = 0, bed = 1 } = {}) {
@@ -121,7 +121,7 @@ export function bunkBed(ctx, t, when, { gold = 0, bed = 1 } = {}) {
   const on = 0.55 + 0.45 * s2(lin(when.heart - 0.12, when.heart + 0.12, t)); // it shines from the start, but under the blanket until the heart is named
   const push = beatAt(t, when.heart) * mix(0.55, 1, s2(lin(when.heart - 0.3, when.heart + 0.3, t)));
   const shake = 0.02 * push * Math.sin(t * 41);
-  ctx.drawImage(wall(camera(VIEW), 'still'), -80 + 26 * lin(when.start, when.end, t), -80, W + 160, H + 160);
+  ctx.drawImage(wall(camera(VIEW), 'still'), -80 + 66 * lin(when.start, when.end, t), -80, W + 160, H + 160);
 
   // the light: a cone out of the torch to the upper right, on wall and ceiling the ladder stands in it as a shadow
   const [tx, ty] = cam.put(TORCH);

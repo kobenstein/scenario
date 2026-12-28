@@ -163,7 +163,10 @@ function falling(ctx, t, when, i, top) {
   const sway = Math.sin(u * 7 + i) * (1 - u);
   const x = mix(mouth[0], PILE.x + 9 * Math.sin((40 + i) * 2.31), s2(u)) + 130 * sway;
   const y = mix(mouth[1], top, u ** 1.5);
-  slide(ctx, x, y, mix(60, PILE.w * 0.8, Math.min(1, u * 1.5)) * mix(1, 0.98, u), i % SKIES, { turn: 0.5 * sway + 0.3 * (1 - u), flip: mix(Math.cos(u * 9 + i), 1, lin(0.7, 1, u)) });
+  // at the end it tips over and lies down on the pile, edge towards us
+  ctx.save(); ctx.translate(x, y); ctx.scale(1, mix(1, 0.05, s2(lin(0.8, 1, u))));
+  slide(ctx, 0, 0, mix(60, PILE.w * 0.8, Math.min(1, u * 1.5)) * mix(1, 0.98, u), i % SKIES, { turn: 0.5 * sway + 0.3 * (1 - u), flip: mix(Math.cos(u * 9 + i), 1, lin(0.7, 1, u)) });
+  ctx.restore();
 }
 
 /** window: what is to be seen in the dormer, drawn by the way in */
