@@ -9,7 +9,7 @@ Die erste Fassung `7GOc4KleYNQ` geht nicht online: kein Termin mehr, nicht in de
 | Upload | 3.439.101.402 Bytes, Zahl gleich wie beim Original, HD fertig verarbeitet, 21:16 |
 | Beschreibung | gleich wie `beschreibung.txt` |
 | Playlist | AI Singularity Explained (`PLKfmvJ6WBdJE`) |
-| Untertitel | Englisch, `code/audio/subtitles.vtt`, veröffentlicht. Die Datei trägt die Stelle im Bild mit, damit die YouTube-Untertitel über den eingebrannten liegen und nicht auf der Leiste |
+| Untertitel | Englisch, `code/audio/subtitles.vtt`, veröffentlicht. YouTube setzt sie nur in Zeilen von rund 7 % der Bildhöhe: 84 % deckt die eingebrannten zum größten Teil zu, 82 % steht schon doppelt darüber (ausprobiert). Die Datei trägt die Stelle im Bild mit, damit die YouTube-Untertitel über den eingebrannten liegen und nicht auf der Leiste |
 | Monetarisierung | an, Eignung „Nichts davon“, YouTube prüft noch |
 | Werbepausen | automatisch aus, 2:56:26 · 5:36:11 · 7:45:01 · 9:43:07 · 11:56:18 · 15:24:12, am Master Bild für Bild nachgesehen, Prüfung durch YouTube läuft noch |
 | Thumbnail-Test | A/B-Test mit A, B und C gespeichert, „Nicht berechtigt“ bis zum Start (normal) |
@@ -75,7 +75,7 @@ Niemals Schlüsselbund, Browser-Cookies oder Passwörter lesen. Ist Chrome nicht
 Danach die Seite neu laden, jeden Punkt ablesen, dazu Urheberrecht, Eignung und Termin melden.
 ```
 
-- Untertitel: sha256 der VTT beginnt am 28.12. mit `269f25fec6ee8463`. Nach einer Änderung am Ton neu rechnen.
+- Untertitel: sha256 der VTT beginnt am 28.12. mit `a900cc3f3657fb55`. Nach einer Änderung am Ton neu rechnen.
 - Wird ein Film ersetzt: Untertitel, Eignung, Werbestellen, Thumbnail-Test, Endscreen und „Bezahlte Werbung“ kommen nicht mit, alles neu setzen.
 - Der Thumbnail-Test zeigt „Nicht berechtigt“, solange der Film privat ist. Er startet mit der Veröffentlichung.
 - Urheberrecht: auf 13:36, 17:00 und 18:42 achten. Bei einem Anspruch, der den Film sperrt oder die Werbung nimmt, erst Lino fragen.
