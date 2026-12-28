@@ -2,14 +2,14 @@
 // Later, in the morning, fresh paint runs into the dry tray, and the roller starts again exactly at the old edge.
 // Metres: the wall at Z 0, X right, the window in the right wall at X = SIDE. The camera may stand anywhere, so everything is painted live.
 import {
-  blob, circlePts, dress, flatLook, form, halo, kf, limb, lin, mix, mixHex, orb, personF, personS, personT, prng, q4, s2, scaled, sh, H, W, bk,
+  flatLook, form, kf, limb, lin, mix, mixHex, personF, q4, s2, scaled, sh, H, W,
 } from '../../../../bausatz/index.mjs';
-import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
+import { hand } from '../../../../bausatz/hands.mjs';
 import { WHO } from './look.mjs';
 import { fridgeTimes, holeAt, onTheFridge } from './s1b_fridge.mjs';
 import { greyAgain, greyTimes } from './s1b_chip.mjs';
 import { flagAt, springRoad, springTimes } from './s1b_road.mjs';
-import { ALL, arm, between, block, box, camera, contact, grow, inside, laidOver, lamp, motes, placed, still, way } from './s1b_kit.mjs';
+import { ALL, arm, between, block, box, camera, contact, grow, inside, lamp, motes, placed, still, way } from './s1b_kit.mjs';
 
 export const SIDE = 2.7; // X of the right wall
 const HIGH = 2.62;

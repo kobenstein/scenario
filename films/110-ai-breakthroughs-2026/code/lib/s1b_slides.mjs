@@ -225,13 +225,15 @@ const goldArt = () => art('1b window gold', NX * GLASS, NY * GLASS, (c) => {
 const smaller = (key, picture) => memo(`1b small ${key}`, () => { const [p, c] = canvas(NX * 8, NY * 8); c.imageSmoothingQuality = 'high'; c.drawImage(picture(), 0, 0, NX * 8, NY * 8); return freeze(p); });
 
 const FAR = { eye: [-0.9, 1.25, 13.4], at: [0.35, 6.0, 0], f: 930, cy: 455 };
+const NEAR = { ...FAR, eye: [-0.9, 1.4, 12.4] };
+const ABOVE = { ...FAR, eye: [-0.8, 3.9, 10.95], at: [0.35, 7.2, 0] };
 const UPON = { eye: [WIN.x0 + 26 * PANE, WIN.y0 + TALL - 42 * PANE, 1.1], at: [WIN.x0 + 26 * PANE, WIN.y0 + TALL - 42 * PANE, 0], f: 1080 };
 const [START_I, START_J] = [26 - COLS / 2, 42 - COLS / 2];
 export const windowTimes = (s) => ({ start: s.a, end: s.b, found: s.w('the software found'), many: s.w('eight hundred'), described: s.w('ever described'), dozens: s.w('few dozen') - 0.25, fit: s.w('fit nothing'), name: s.w('name for') });
 const lineAt = (t, when) => lin(when.found - 0.1, when.many + 0.5, t);
 
-const stoneWall = (cam, key) => art(`1b church ${key}`, W + 100, H + 100, (c) => {
-  c.translate(50, 50);
+/** The church with its joints, painted live: the camera goes over your head towards the window */
+function stoneWall(c, cam) {
   const wall = [[-16, 0, 0], [16, 0, 0], [16, 20, 0], [-16, 20, 0]];
   form(c, ALL, '#0d1338');
   cam.face(c, wall, '#1a2560', cam.sh([WIN.x0 + WIDE / 2, 9, 0], [WIN.x0 + WIDE / 2 + 9, 8, 0], '#4d66c0', 0.6), cam.sh([-9, 9, 0], [-1, 8, 0], '#0a0e2e', 0.8));
@@ -245,7 +247,7 @@ const stoneWall = (cam, key) => art(`1b church ${key}`, W + 100, H + 100, (c) =>
   cam.face(c, [[-16, 0, 0], [16, 0, 0], [16, 0, 13], [-16, 0, 13]], '#1d2a68', cam.sh([1, 0, 1], [1, 0, 12], '#5f78cc', 0.5), cam.sh([-9, 0, 6], [-1, 0, 5], '#0a0e2e', 0.8));
   for (let i = -14; i < 15; i++) cam.face(c, [[i * 1.1, 0, 0], [i * 1.1 + 0.035, 0, 0], [i * 1.1 + 0.035, 0, 13], [i * 1.1, 0, 13]], '#0f1646');
   for (let i = 0; i < 12; i++) cam.face(c, [[-16, 0, i * 1.1], [16, 0, i * 1.1], [16, 0, i * 1.1 + 0.04], [-16, 0, i * 1.1 + 0.04]], '#0f1646');
-}, 1);
+}
 function pillar(ctx, cam, X, Z, r, side) {
   const shape = [[X - r, 0], [X - r, 18], [X + r, 18], [X + r, 0]].map(([x, y]) => [x, y, Z]);
   const lit = side > 0 ? [X - r * 1.1, X + r * 0.2] : [X + r * 1.1, X - r * 0.2];
@@ -292,16 +294,11 @@ function nameless(ctx, x, y, size, kind, turn, picture = strange) {
 const FLOAT = Array.from({ length: 33 }, (_, i) => ({ pane: FOUND[i * 5], x: 150 + 1660 * ((i * 0.618) % 1), y: 84 + 560 * ((i * 0.7549 + 0.13) % 1), size: 46 + 54 * ((i * 0.377) % 1), at: 0.5 * ((i * 0.291) % 1), turn: 0.6 * (((i * 0.531) % 1) - 0.5), kind: i % SKIES, wave: 6 * ((i * 0.217) % 1) }));
 
 export function greatWindow(ctx, t, when, { pose = null, crisp = 0, person = 1 } = {}) {
-  const drift = lin(when.start, when.end, t);
-  const view = pose ?? between(FAR, { ...FAR, eye: [-0.9, 1.35, 12.7] }, drift);
+  // the camera steps up behind you, then rises over your head: from there on the hand with the pen is your own
+  const nearer = between(FAR, NEAR, lin(0, 1, s2(lin(when.start + 0.97, when.dozens + 0.5, t))));
+  const view = pose ?? between(nearer, ABOVE, s2(lin(when.dozens - 0.25, when.fit + 0.35, t)));
   const cam = camera(view);
-  if (pose) { form(ctx, ALL, '#0a0f30'); stoneLive(ctx, cam); } else {
-    const [ax, ay] = cam.put([1, 6, 0]);
-    const rest = camera(FAR);
-    const [bx, by] = rest.put([1, 6, 0]);
-    const k = cam.put([1, 6, 0])[2] / rest.put([1, 6, 0])[2];
-    ctx.save(); ctx.translate(ax, ay); ctx.scale(k, k); ctx.translate(-bx, -by); ctx.drawImage(stoneWall(rest, 'far'), -50, -50, W + 100, H + 100); ctx.restore();
-  }
+  stoneWall(ctx, cam);
   const [from, across, down] = [[WIN.x0, WIN.y0 + TALL, 0.03], [WIDE, 0, 0], [0, -TALL, 0]];
   const up = lineAt(t, when);
   const [mx, my] = cam.put([WIN.x0 + WIDE / 2, 7.5, 0]);
@@ -392,17 +389,6 @@ function pencilHand(ctx, x, y, t) {
   form(ctx, [[-96, -9], [-138, 0], [-96, 9]], '#f0e4c6', sh(0, 10, 0, 0, '#8d7452', 0.7)); form(ctx, [[-126, -3], [-140, 0], [-126, 3]], '#141a40');
   ctx.restore();
   hand(ctx, x, y, 430, { ...options, only: 'before' });
-}
-/** The church while the camera flies: the same stones, painted live and without joints */
-function stoneLive(ctx, cam) {
-  cam.face(ctx, [[-16, 0, 0], [16, 0, 0], [16, 20, 0], [-16, 20, 0]], '#1a2560');
-  cam.face(ctx, [[-16, 0, 0], [16, 0, 0], [16, 0, 13], [-16, 0, 13]], '#1d2a68', cam.sh([1, 0, 1], [1, 0, 12], '#5f78cc', 0.5));
-  for (let i = -14; i < 15; i++) cam.face(ctx, [[i * 1.1, 0, 0], [i * 1.1 + 0.035, 0, 0], [i * 1.1 + 0.035, 0, 13], [i * 1.1, 0, 13]], '#0f1646');
-  for (let i = 0; i < 12; i++) cam.face(ctx, [[-16, 0, i * 1.1], [16, 0, i * 1.1], [16, 0, i * 1.1 + 0.04], [-16, 0, i * 1.1 + 0.04]], '#0f1646');
-  const mx = WIN.x0 + WIDE / 2;
-  const [w, h, base] = [WIDE / 2 + 0.5, TALL * 0.36 + 0.5, WIN.y0 + TALL * 0.64];
-  const side = Array.from({ length: 21 }, (_, i) => { const y = i / 20; return [mx + (2 * Math.sqrt(1 - 0.75 * y * y) - 1) * w, base + y * h, 0.02]; });
-  cam.face(ctx, [[mx + w, WIN.y0 - 0.5, 0.02], ...side, ...side.map(([x, y, z]) => [2 * mx - x, y, z]).reverse(), [mx - w, WIN.y0 - 0.5, 0.02]], '#0c1136');
 }
 /** 1.40 ⇒ 1.41: the picture on the screen falls into panes, we go through it and stand in front of a window of thousands */
 export const intoThePanes = way(0.5, 1.45, (ctx, u, { t, s, next }) => {

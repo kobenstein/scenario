@@ -216,8 +216,12 @@ export function greyAgain(ctx, t, when, { you = 1 } = {}) {
   if (real > 0) scan(ctx, x, y, w, { lit: 1, glow: 0 });
   if (real < 1) inside(ctx, shape, (c) => {
     c.save(); c.globalAlpha *= 1 - real;
-    const k = mix(1.06, 1.14, drift) * mix(1, 0.62, u);
-    c.translate(x + 14 * Math.sin(t * 0.5), y + 10 * Math.cos(t * 0.43)); c.scale(k, k);
+    const k = mix(1.14, 1.2, drift) * mix(1, 0.62, u);
+    // somebody turns the stage and looks: to the right, back, down. They pass all eight
+    const [a0, a1] = [when.start + 0.8, when.missed - 0.5];
+    const step = (u0, u1) => s2(lin(mix(a0, a1, u0), mix(a0, a1, u1), t));
+    const [seekX, seekY] = [-140 * step(0, 0.3) + 270 * step(0.36, 0.72) - 130 * step(0.78, 1.1), 60 * step(0.04, 0.32) - 40 * step(0.4, 0.7) - 90 * step(0.76, 1.05)];
+    c.translate(x + seekX * (1 - u), y + seekY * (1 - u)); c.scale(k, k);
     c.drawImage(greyField(), -1010, -720, 2020, 1440);
     EIGHT_THERE.forEach(([a, b], i) => {
       const from = mix(when.eight + 0.6, when.whole + 0.75, i / 7);

@@ -179,7 +179,7 @@ function eveningRoad(c, run, off, t) {
   c.restore();
   void t;
 }
-export function drivingHome(ctx, t, when, { onlyGlass = false, bowed = 0 } = {}) {
+export function drivingHome(ctx, t, when, { onlyGlass = false } = {}) {
   const brake = lin(when.called - 0.15, when.end + 0.1, t);
   const run = 11 * (t - when.start) - 11 * Math.max(0, t - when.called + 0.15) * 0.5 * brake;
   const off = s2(lin(when.called - 0.1, when.end + 0.15, t));
@@ -202,7 +202,7 @@ export function drivingHome(ctx, t, when, { onlyGlass = false, bowed = 0 } = {})
     phone(ctx, 1010 + buzz, 560, s2(lin(when.doctor - 0.12, when.doctor + 0.12, t)), t);
     // her hands on the wheel
     for (const [side, a] of [['left', Math.PI + 0.5], ['right', -0.5]]) { const b = a + steer; hand(ctx, 520 + 200 * Math.cos(b), 700 + 144 * Math.sin(b), 128, { look: WHO.penelope.look, side, pose: POSE.fist, yaw: side === 'left' ? 200 : 160, pitch: 0.6, roll: side === 'left' ? 24 : -24, elbow: [520 + (side === 'left' ? -190 : 190), 960], l: 0.5, r: 0.9, top: 0.9, shade: 0.7 }); }
-    seat(ctx, 'sun', 500, 1, WHO.penelope, t, { nod: mix(-0.05, -0.7, bowed) - 0.35 * off, turn: 0.5 * s2(lin(when.doctor, when.doctor + 0.3, t)) * (1 - off), dip: 60 * bowed, seed: 2 });
+    seat(ctx, 'sun', 500, 1, WHO.penelope, t, { nod: -0.05 - 0.35 * off, turn: 0.5 * s2(lin(when.doctor, when.doctor + 0.3, t)) * (1 - off), seed: 2 });
     seat(ctx, 'sun', 1420, -1, null, t);
     motes(ctx, t, { seed: 57, count: 26, from: [300, 200, 1300, 560], fly: [-20, -24], life: 6, colour: '#ffe2ac', a: 0.7 });
   }
