@@ -222,18 +222,8 @@ function surprise(ctx, t, s) {
       part(c, oval([(tip[0] - x) / k, (top - RIM) / k - 1], 17, 5), dyed('#e0a63c'), [-60, -140], { edge: 0.1 });
     },
   });
-  if (open > 0 && open < 0.62) lidGrip(ctx, x, y, w, open);
   if (open > 0) flag(ctx, tip, t, s, wave);
   hand4(ctx, t, s, open);
-}
-/** The grip of the box goes up and over with the lid, which the lunch box itself leaves out */
-function lidGrip(ctx, x, y, w, open) {
-  const flat = 1 - s2(lin(0.1, 0.62, open));
-  const top = -63 - 34 * Math.sin(open * 1.9) - 17 * Math.cos(open * 1.9);
-  scaled(ctx, x, y, w / 100, (c) => {
-    const bow = [[-15, 0], [-13, -12], [0, -15], [13, -12], [15, 0]].map(([gx, gy]) => [gx, top - 6 * flat + gy * flat]);
-    part(c, limb(spline(bow, 20), [2.4, 3.4, 4, 3.4, 2.4].map((wide) => wide * mix(0.5, 1, flat)), 40), INKED, [-60, -140], { edge: 0.16 });
-  });
 }
 function flag(ctx, [x, y], t, s, wave) {
   const out = s2(lin(s.w('surprise') - 0.08, s.w('surprise') + 0.3, t));

@@ -1,6 +1,6 @@
 // Things that carry a meaning through the whole film: your lunch box (your job), the golden spring (the surprise), the remote control (somebody steers), the golden trail (what only bodies know).
 // x, y = where they stand (middle of the foot), w = width in px, lamp = [x, y] in the picture.
-import { clamp, even, form, halo, limb, mix, mixHex, P, scaled, sh, spline, trace } from '../../../../bausatz/index.mjs';
+import { clamp, even, form, halo, limb, mix, mixHex, P, s2, scaled, sh, spline, trace } from '../../../../bausatz/index.mjs';
 import { label } from './lettering.mjs';
 import { along, capsule, lampFor, matter, oval, part, plank, put } from './matter.mjs';
 import { GOLD, IRON } from './kitchen.mjs';
@@ -39,7 +39,13 @@ export function lunchbox(ctx, x, y, w, { open = 0, light = BOX.yours, lamp, insi
     c.scale(1 + 0.12 * squash, 1 - 0.16 * squash);
     const swing = open * 1.9; // radians, 0 = shut
     const hinge = -63;
-    if (open > 0) {
+    if (open > 0.001) {
+      if (open < 0.62) { // the grip goes up and over with the lid until the lid hides it
+        const flat = 1 - s2(clamp((open - 0.1) / 0.52));
+        const top = -63 - 34 * Math.sin(swing) - 17 * Math.cos(swing);
+        const bow = [[-15, 4], [-13, -12], [0, -15], [13, -12], [15, 4]].map(([gx, gy]) => [gx, top + gy * flat]);
+        part(c, limb(spline(bow, 20), [2.4, 3.4, 4, 3.4, 2.4].map((wide) => wide * mix(0.5, 1, flat)), 40), IRON, at, { edge: 0.16 });
+      }
       // the lid from inside, standing up behind the box
       const rise = Math.sin(Math.min(swing, Math.PI / 2)) * 34 - Math.max(0, swing - Math.PI / 2) * 6;
       const thick = Math.cos(swing) * 28;

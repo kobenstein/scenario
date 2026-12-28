@@ -54,7 +54,10 @@ export function head(ctx, x, y, size, { turn = 1, back = false, who = SHELL.flam
     const ear = (ax, squeeze) => (disc ? mindDisc(c, ax, -2 * share, 40, { ...parts, squeeze }) : emptyMount(c, who, near, [ax, -2 * share], 45, squeeze));
     const hidden = 1 - share; // the ear on the far side goes behind the head
     if (hidden > 0.04) ear(82 - 10 * share, 0.24 * hidden);
-    if (share < 0.3) ear(-82, 0.24 + 0.76 * share);
+    // the ear on the near side travels from the rim of the head to its middle and comes in front of it on the way
+    const nearEar = () => ear(mix(-82, -20, share), 0.24 + 0.76 * share);
+    const inFront = back ? 0 : clamp((share - 0.04) / 0.24);
+    if (inFront < 1) nearEar();
     part(c, morph(front.head, side.head, share), who.shell, near, { edge: 0.05, wrap: 0.34, ...light });
     if (back) {
       form(c, even([[-34, 62], [0, 56], [34, 62], [26, 100], [0, 106], [-26, 100]], 50), who.joint.ground);
@@ -65,7 +68,12 @@ export function head(ctx, x, y, size, { turn = 1, back = false, who = SHELL.flam
     const eyeAt = front.lens.map((value, i) => mix(value, side.lens[i], share));
     if (detail) details(c, who, share, eyeAt, eye, near, light);
     lens(c, eyeAt, eye);
-    if (share >= 0.3) ear(mix(-82, -20, share), 0.24 + 0.76 * share);
+    if (inFront > 0) {
+      c.save();
+      c.globalAlpha *= inFront;
+      nearEar();
+      c.restore();
+    }
   }, angle, flip);
 }
 const brighter = (shell) => between(shell, matter(shell.lit, shell.hot, shell.ground, shell.hot), 0.3);
@@ -276,7 +284,7 @@ export function robotF(ctx, x, y, h, { who = SHELL.day, lamp = [960, -600], back
     [-1, 1].forEach((side, i) => {
       const { lift, x: forward } = footAt(ph + i * 0.5, amp);
       const ankle = [side * 54, -44 - lift * 1.3 + forward * (back ? -0.1 : 0.1)];
-      leg(c, [side * 46, hipY], ankle, put(FOOT_F, ankle), -side * (crouch > 0.02 ? 1 : 0.0001), here);
+      leg(c, [side * 46, hipY], ankle, put(FOOT_F, ankle), side * (crouch > 0.02 ? 1 : 0.0001), here);
     });
     part(c, upper(PELVIS_F), who.shell, near, { edge: 0.06, ...light });
     part(c, upper(plank(-66, -566, 132, 46, 14)), who.joint, near, { edge: 0.06 });
