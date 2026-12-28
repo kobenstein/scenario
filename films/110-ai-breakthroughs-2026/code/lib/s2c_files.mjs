@@ -41,7 +41,8 @@ function liftedOut(ctx, t, s, bare = false) {
     ctx.save();
     ctx.translate(x - slide, y);
     ctx.rotate(turn);
-    folder(ctx, 0, 0, w, { mood: 'night', eye: 1.05, ...options });
+    const [wide, high] = [1.2 * w, 1.1 * w]; // so large that it would be painted anew for every picture
+    ctx.drawImage(art(`2c file ${w} ${options.text} ${options.side}`, wide, high, (c) => { c.translate(wide / 2, high - 20); folder(c, 0, 0, w, { mood: 'night', eye: 1.05, ...options }); }), -wide / 2, 20 - high, wide, high);
     ctx.restore();
   };
   one(560, 1150, 1130, -0.012, { text: 'NORMAL', side: -0.24 });

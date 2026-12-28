@@ -20,7 +20,7 @@ const reed = () => art('2c field reed', 620, 560, (c) => {
 });
 
 /** bare = without what stands in front · gone = her folder without its tab */
-const HOUR = { x: 1240, y: 330, r: 1350, near: '#e2dfdc', far: '#5a5a78' }; // the light of a day that does not get bright
+const HOUR = { x: 1240, y: 330, r: 1350, near: '#dad7d4', far: '#525270' }; // the light of a day that does not get bright
 export const greyField = graded(manyNames, HOUR);
 function manyNames(ctx, t, s, { bare = false, gone = false } = {}) {
   const S = view(t, s);

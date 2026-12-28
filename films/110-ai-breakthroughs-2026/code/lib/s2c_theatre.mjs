@@ -67,20 +67,21 @@ const blinks = (t, s) => Math.max(...[s.w('hands') + 0.62, s.w('eyes') - 0.12, s
 const FORCEPS = (c) => {
   for (const side of [-1, 1]) form(c, limb([[-250, side * 5], [-60, side * 26], [120, side * 24], [330, side * 5]], [8, 11, 9, 4]), '#9fb0c4', sh(0, -30, 0, 10, '#ffffff', 0.9));
 };
-const pushAt = (t, s) => 1 + 0.085 * lin(s.a, s.b + 0.5, t);
+/** We come nearer and go a little aside: from the human pair to the other. How large, how far */
+const eyeAt = (t, s) => { const u = lin(s.a - 0.5, s.b + 0.6, t); return [1.02 + 0.1 * u, mix(-52, 52, u)]; };
 /** A lamp on the screen while we come nearer: x, y, radius */
-export const lampOn = ([x, y, r], t, s) => { const k = pushAt(t, s); return [960 + (x - 960) * k, 420 + (y - 420) * k, r * k]; };
-export const theatre = graded(twoPairs, { x: 960, y: 480, r: 1150, near: '#f0f2f0', far: '#5e7080' });
+export const lampOn = ([x, y, r], t, s) => { const [k, aside] = eyeAt(t, s); return [960 + (x - 960 - aside) * k, 420 + (y - 420) * k, r * k]; };
+export const theatre = graded(twoPairs, { x: 960, y: 480, r: 1150, near: '#eceeec', far: '#5e7080' });
 function twoPairs(ctx, t, s) {
   const { human, software } = LAMPS;
   const closed = blinks(t, s);
   const wake = at(t, s.w('second') - 0.15, 0.5, s2);
   const [warm, cool] = ['#fff0cc', '#d9fbff'];
-  const push = pushAt(t, s);
+  const [push, aside] = eyeAt(t, s);
   ctx.save();
   ctx.translate(960, 420);
   ctx.scale(push, push);
-  ctx.translate(-960, -420);
+  ctx.translate(-960 - aside, -420);
   ctx.drawImage(hall(), -80, -80);
   ctx.drawImage(gown(), 0, 3 * Math.sin(t * 1.6));
   ctx.drawImage(cloth(), -80, 560);
@@ -105,7 +106,7 @@ function twoPairs(ctx, t, s) {
   for (const place of human) lamp(ctx, place, { closed, light: warm, cable: -40 });
   for (const place of software) lamp(ctx, place, { closed: 1 - wake, on: wake, light: cool, cable: 40 });
   ctx.restore();
-  const name = (text, x, when, colour) => type(ctx, text, x, 424, { size: 46, font: 'sans', weight: 700, sp: 11, align: 'center', color: colour, a: at(t, when, 0.35) });
+  const name = (text, x, when, colour) => type(ctx, text, lampOn([x, 0, 0], t, s)[0], 424, { size: 46, font: 'sans', weight: 700, sp: 11, align: 'center', color: colour, a: at(t, when, 0.35) });
   name('HUMAN', 492, s.w('human') - 0.1, '#fff0cc');
   name('SOFTWARE', 1428, s.w('second') + 0.1, LINE.light);
 }

@@ -66,7 +66,7 @@ function herSill(ctx, t, s, { empty = false } = {}) {
   const lay = s.w('stopped');
   const drift = lin(s.a - 0.6, s.b, t);
   ctx.save();
-  ctx.translate(1060 - 14 * drift, 500);
+  ctx.translate(1084 - 52 * drift, 500);
   ctx.scale(1.02 + 0.045 * drift, 1.02 + 0.045 * drift);
   ctx.translate(-1060, -500);
   const [vx, vy, vw, vh] = [GLASS[0] - 18 + 10 * drift, GLASS[1] - 2, GLASS[2] + 36, GLASS[3] + 4];
@@ -101,7 +101,7 @@ function herSill(ctx, t, s, { empty = false } = {}) {
   ctx.restore();
 }
 /** Where the phone lies on the screen in 2.66 */
-const phone66 = (t, s) => { const d = lin(s.a - 0.6, s.b, t); const z = 1.02 + 0.045 * d; return [1060 - 14 * d + (PHONE[0] - 1060) * z, 500 + (PHONE[1] - 26 - 500) * z, PHONE[2] * z]; };
+const phone66 = (t, s) => { const d = lin(s.a - 0.6, s.b, t); const z = 1.02 + 0.045 * d; return [1084 - 52 * d + (PHONE[0] - 1060) * z, 500 + (PHONE[1] - 26 - 500) * z, PHONE[2] * z]; };
 /** 2.65 → 2.66: the tab with UNKNOWN on it is the phone in her hand */
 export const tabToPhone = carried(0.55, 1.05, {
   from: () => kyrasTab(), to: phone66, old: (ctx, t, s) => greyField(ctx, t, s, { gone: true }), ring: (x, y, w, e) => rrPts(x - w / 2, y - w * mix(0.2, 0.17, e), w, w * mix(0.4, 0.3, e), w * 0.06, 60), glare: '#f6f1e4', arc: 40, open: [0.42, 1],

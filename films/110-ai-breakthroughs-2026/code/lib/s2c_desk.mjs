@@ -218,7 +218,7 @@ function pin(c, t, s) {
 }
 
 /** bare = without the note, once it has left for A.08 */
-export const drawingTable = graded(table, { x: 960, y: 500, r: 1250, near: '#f8ecde', far: '#644268' });
+export const drawingTable = graded(table, { x: 960, y: 500, r: 1250, near: '#f0e4d6', far: '#5c3c60' });
 function table(ctx, t, s, bare = false) {
   const [drawn, shape, light, step, wait] = [DRAWN(s), SHAPE(s), LIGHT(s), STEP(s), s.w('waitlist')];
   const [cx, cy, z] = kf(t, [

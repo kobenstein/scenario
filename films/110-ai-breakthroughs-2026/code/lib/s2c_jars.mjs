@@ -75,16 +75,17 @@ const boards = () => art('2c jars boards', W + 160, H + 160, (c) => {
 });
 
 /** Where a place of this picture is on the screen while we come nearer */
-export const eyeOf = (t, s) => ([x, y]) => { const drift = lin(s.a - 0.6, s.b + 0.5, t); const k = 1 + 0.08 * drift; return [960 + (x - 960 - 30 * drift) * k, 540 + (y - 540) * k]; };
+export const eyeOf = (t, s) => { const [k, aside] = eyeAt(t, s); return ([x, y]) => [960 + (x - 960 - aside) * k, 540 + (y - 540) * k]; };
+const eyeAt = (t, s) => { const drift = lin(s.a - 0.6, s.b + 0.5, t); return [1 + 0.08 * drift, mix(-44, 70, drift)]; };
 export const twoJars = graded(jars, { x: 1100, y: 420, r: 1200, near: '#fff4ea', far: '#6c5278' });
 function jars(ctx, t, s) {
-  const drift = lin(s.a - 0.6, s.b + 0.5, t);
+  const [k, aside] = eyeAt(t, s);
   const know = at(t, s.w('knew') - 0.1, 0.4);
   const wrong = s.w('wrong');
   ctx.save();
   ctx.translate(960, 540);
-  ctx.scale(1 + 0.08 * drift, 1 + 0.08 * drift);
-  ctx.translate(-960 - 30 * drift, -540);
+  ctx.scale(k, k);
+  ctx.translate(-960 - aside, -540);
   ctx.drawImage(evening(), -80, -80);
   halo(ctx, 250, 520, 560, '#ffd98a', 0.7);
   form(ctx, circlePts(250, 520, 84, 48), '#fff0c0', orb(250, 520, 88, '#fffdf0', 1));

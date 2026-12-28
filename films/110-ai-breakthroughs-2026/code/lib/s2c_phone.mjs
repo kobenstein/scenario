@@ -79,7 +79,7 @@ function ropeHand(ctx, t, pull) {
   const rope = limb([[x + 14, y + 10], [mix(x, bx, 0.5) - 6, mix(y, by, 0.5) + 16], [bx, by]], [8, 4.4, 2.4], 26);
   form(ctx, rope, '#b98848', sh(x - 30, y, x + 20, y, '#ffe9ae', 0.8));
   form(ctx, limb([[x + 10, y + 10], [x + 60, y + 170], [x + 40, y + 300]], [8, 9, 9]), '#8d6236');
-  hand(ctx, x, y, 420, { look: WHO.you.look, side: 'left', pose: POSE.fist, yaw: 20, roll: 14, elbow: [x - 170, y + 700], l: 0.2, r: 1, top: 0.7, shade: 0.8, t, sleeve: 40 });
+  ctx.drawImage(art('2c rope hand', 760, 1000, (c) => hand(c, 400, 400, 420, { look: WHO.you.look, side: 'left', pose: POSE.fist, yaw: 20, roll: 14, elbow: [230, 1100], l: 0.2, r: 1, top: 0.7, shade: 0.8, t: 0, sleeve: 40 })), x - 400, y - 400, 760, 1000);
 }
 
 export const yourPhone = graded(itRings, { x: 900, y: 480, r: 1200, near: '#fffaf4', far: '#66508a' });

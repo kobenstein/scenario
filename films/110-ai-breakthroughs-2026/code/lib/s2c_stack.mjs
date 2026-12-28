@@ -3,7 +3,7 @@
 import { art, at, bk, form, H, halo, limb, lin, mix, mixHex, osc, personS, plate, prng, q4, rgba, s2, sh, soft, type, W } from '../../../../bausatz/index.mjs';
 import { line, lit } from './line.mjs';
 import { GOLD, WHO } from './look.mjs';
-import { arm, box, camera, inside, onQuad, onWallQuad, shadowOn, sheet, way } from './s2c_parts.mjs';
+import { arm, box, camera, graded, inside, onQuad, onWallQuad, shadowOn, sheet, way } from './s2c_parts.mjs';
 
 const [COLS, ROWS] = [4, 25];
 const [WIDE, HIGH, DEEP] = [0.98, 0.19, 1.25]; // one folder lying down, metres
@@ -77,16 +77,21 @@ const lineY = (t, s) => mix(3.9, 0.05, q4(lin(s.w('Eighteen') - 0.75, s.w('Eight
 const quadOf = (x0, x1, y0, y1, z = 0) => [cam.put([x0, y1, z]), cam.put([x1, y1, z]), cam.put([x1, y0, z]), cam.put([x0, y0, z])].map((p) => p.slice(0, 2));
 const edgesAt = (t, s) => FOUND.map(([i, row]) => { const x = LEFT + pushed(t, s) + i * WIDE; const y = TOP - row * HIGH; return { quad: quadOf(x + 0.01, x + WIDE - 0.01, y - HIGH + 0.03, y - 0.01), y }; });
 
-export function pile(ctx, t, s) {
+/** The whole picture grows a little while she pushes and while the edges light up */
+function comeNearer(ctx, t, s) {
+  const drift = lin(s.a - 0.6, s.b + 0.5, t);
+  ctx.translate(960, 700);
+  ctx.scale(1 + 0.09 * drift, 1 + 0.09 * drift);
+  ctx.translate(-960, -700 + 10 * drift);
+}
+export const pile = graded(cases, { x: 720, y: 330, r: 1400, near: '#f2f2f2', far: '#5e6078' });
+function cases(ctx, t, s) {
   const x0 = LEFT + pushed(t, s);
   const x1 = x0 + COLS * WIDE;
   const scan = lin(s.w('Eighteen') - 0.75, s.w('Eighteen') + 0.45, t);
   const there = lin(0, 0.1, scan) * lin(1, 0.86, scan); // how much of the line is there while it goes down
-  const drift = lin(s.a - 0.6, s.b + 0.4, t);
   ctx.save();
-  ctx.translate(960, 700);
-  ctx.scale(1 + 0.035 * drift, 1 + 0.035 * drift);
-  ctx.translate(-960, -700 + 8 * drift);
+  comeNearer(ctx, t, s);
   ctx.drawImage(hall(), -40, -40);
   // the shadow of the pile falls to the right and towards us
   cam.face(ctx, [[x0 + 0.2, 0, 0], [x1, 0, 0], [x1, 0, -DEEP], [x1 + 3.4, 0, 0.6], [x1 + 2.2, 0, 2.6], [x0 + 1.5, 0, 1.3]], '#171b2a', cam.sh([x1 + 3, 0, 1.6], [x1, 0, 0.4], '#343b4e', 0.7));
@@ -207,6 +212,8 @@ export const edgesToNotes = way(0.55, 1.15, (ctx, u, { before, after, t, s }) =>
   before(ctx);
   const picture = sheet(0, after);
   ctx.save();
+  const plain = ctx.getTransform();
+  comeNearer(ctx, t, s);
   ctx.beginPath();
   edgesAt(t, s).forEach(({ quad }, i) => {
     const e = q4(lin(0.02 + 0.018 * (i % 7), 0.66 + 0.04 * (i % 7), u));
@@ -216,6 +223,7 @@ export const edgesToNotes = way(0.55, 1.15, (ctx, u, { before, after, t, s }) =>
     ctx.rect(x - w / 2, y - h / 2, w, h);
   });
   ctx.clip();
+  ctx.setTransform(plain);
   ctx.drawImage(picture, 0, 0);
   ctx.restore();
 });

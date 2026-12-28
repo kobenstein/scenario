@@ -119,9 +119,9 @@ function holder(ctx, t, grip, pull) {
 }
 
 /** We step back slowly, so that the whole balloon comes into the picture. How much larger everything still is */
-const backAt = (t, s) => 1.16 - 0.16 * lin(s.a - 0.6, s.b + 0.1, t);
+const backAt = (t, s) => 1.22 - 0.22 * lin(s.a - 0.6, s.b + 0.1, t);
 /** away = [x, y of the foot, px per metre, share 0..1 of the way there]: the balloon is on its way into the phone (A.02 → A.03) */
-export const meadowOf = graded(forEverybody, { x: 1180, y: 380, r: 1250, near: '#f6ece0', far: '#624a7e' });
+export const meadowOf = graded(forEverybody, { x: 1180, y: 380, r: 1250, near: '#ece0d2', far: '#5e4678' });
 function forEverybody(ctx, t, s, away = null) {
   const drift = lin(s.a - 0.6, s.b + 0.4, t);
   const lift = tug(t);
