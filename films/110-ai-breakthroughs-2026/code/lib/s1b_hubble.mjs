@@ -214,7 +214,7 @@ export function hubble(ctx, t, when, { window: pane = null, last = true } = {}) 
     const come = xo(lin(when.number - 0.35, when.number + 0.25, t));
     const lean = -0.09 + 0.5 * (1 - come);
     form(c, [[1240, 1046], [1560, 1052], [1420, 1080], [1180, 1066]], 'rgba(5,7,30,0.6)');
-    slide(c, 1420 + 240 * (1 - come), 764 + 20 * (1 - come), 460, 7, { turn: lean, number: '23' });
+    slide(c, 1420 + 240 * (1 - come), 742 + 20 * (1 - come), 450, 7, { turn: lean, number: '23' });
   });
   // slides fall past the lens, large and dark
   for (const [i, at] of [[0, when.clicks[1]], [1, when.clicks[4] + 0.3], [2, when.clicks[7]]]) {

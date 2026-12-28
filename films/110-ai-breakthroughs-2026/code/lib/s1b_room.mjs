@@ -9,7 +9,7 @@ import { WHO } from './look.mjs';
 import { fridgeTimes, holeAt, onTheFridge } from './s1b_fridge.mjs';
 import { greyAgain, greyTimes } from './s1b_chip.mjs';
 import { flagAt, springRoad, springTimes } from './s1b_road.mjs';
-import { ALL, arm, between, block, box, camera, contact, grow, inside, lamp, motes, placed, still, way } from './s1b_kit.mjs';
+import { ALL, arm, between, block, box, camera, contact, grow, inside, laidOver, lamp, motes, placed, still, way } from './s1b_kit.mjs';
 
 export const SIDE = 2.7; // X of the right wall
 const HIGH = 2.62;
@@ -211,6 +211,10 @@ export function thePainters(ctx, t, when, { view = null, outside = null, people 
         if (turned < 1) personT(ctx, x, y, h, { ...P.who, u: 1 - turned, head: 1 - 0.3 * turned, side: -1, back: 1, t, l: 0.2, r: 0.9, nod: -0.7 }); // the faces stay turned away from us
         else personS(ctx, x, y, h, { ...P.who, turn: 0.3, away: 1, flip: true, ph: walked / (0.6 * P.high), amp: Math.min(1, w * 2.4 - 0.6), t, l: 0.9, r: 0.1, nod: -0.7, arms: 'down', shade: 0.7 });
       }
+      // the light on their sleeves changes over a few pictures, not at once
+      laidOver(ctx, 1 - s2(lin(when.leave, when.leave + 0.2, t)), (c) => {
+        for (const [P, low] of [[B, -404], [A, -410]]) painter(c, cam, P.X, 0.62, P.high, P.who, { t, turn: P === B ? -0.56 : 0, nod: P === B ? -0.7 : -0.9, hands: [[-150, low], [150, low]] });
+      });
     }
   }
   if (rests >= 1 || !people || go >= 1) { const [x, y, k] = cam.put([trayAt[0], 0.12, trayAt[1]]); roller(ctx, cam, trayAt[0], 0.13, trayAt[1], APRICOT.base); void [x, y, k]; } else if (rests > 0) roller(ctx, cam, mix(drum[0], trayAt[0], rests), mix(drum[1], 0.13, rests), mix(drum[2], trayAt[1], rests));

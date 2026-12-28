@@ -86,7 +86,7 @@ export function atTheField(ctx, t, when, { pane = null, whole = 1 } = {}) {
 }
 const bowedInside = (when) => memo('1b bowed inside', () => { const [p, c] = canvas(960, 540); c.scale(0.5, 0.5); drivingHome(c, 315.6, { start: when.start - 3.4, end: when.start, driving: 0, home: 0, doctor: when.start - 1.3, called: when.start - 0.9 }, { bowed: 1 }); return freeze(p); });
 /** 1.57 ⇒ 1.58: without a cut we glide out backwards through the rear window */
-export const outOfTheBack = way(0.42, 1.2, (ctx, u, { t, s, next }) => {
+export const outOfTheBack = way(0.6, 1.15, (ctx, u, { t, s, next }) => {
   const when = hornTimes(next);
   const v = q4(u);
   const k = 500 / W; // the inside is this much smaller in the window of the car
@@ -180,7 +180,7 @@ export function springRoad(ctx, t, when) {
 }
 const [ahead, aheadCtx] = canvas();
 /** 1.58 ⇒ 1.59: we run after the sound of the horn, along the road, and while we run the evening becomes a morning in spring */
-export const afterTheHorn = way(0.4, 1.35, (ctx, u, { t, s, next }) => {
+export const afterTheHorn = way(0.3, 1.25, (ctx, u, { t, s, next }) => {
   const v = q4(u);
   const far = W * 0.76; // the new land begins here and grows out of the old one over the first third of its width
   const x = -far * v;

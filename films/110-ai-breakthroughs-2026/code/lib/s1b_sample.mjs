@@ -116,9 +116,10 @@ export const petalsToLinen = way(0.62, 1.35, (ctx, u, { t, s, next }) => {
     const r = mix(8, 150 + 110 * size, come ** 1.5) * mix(1, 0.72, go);
     const white = Math.round(6 * s2(lin(0.3, 0.6, u))) / 6;
     ctx.save(); ctx.globalAlpha *= 1 - go; ctx.translate(x, y); ctx.rotate(6 * spin + 2.4 * u * (spin - 0.5) * 3);
-    form(ctx, (c) => blob(c, [[-r, 0, 1], [-r * 0.3, -r * 0.62], [r * 0.7, -r * 0.55], [r * 0.84, -r * 0.08, 1], [r, r * 0.06], [r * 0.7, r * 0.5], [-r * 0.2, r * 0.56]]), mixHex(['#ffc4cf', '#f7b0c1', '#ffd9d6'][i % 3], '#f1ecf8', white), sh(-r, -r, r * 0.2, r * 0.2, '#fffaf4', 0.85), sh(r, r, 0, 0, mixHex('#d77d9c', '#a49ccf', white), 0.55));
+    form(ctx, (c) => blob(c, [[-r, 0, 1], [-r * 0.3, -r * 0.62], [r * 0.7, -r * 0.55], [r * 0.84, -r * 0.08, 1], [r, r * 0.06], [r * 0.7, r * 0.5], [-r * 0.2, r * 0.56]]), mixHex(['#ffc4cf', '#f7b0c1', '#ffd9d6'][i % 3], '#f1ecf8', white), sh(-r, -r, r * 0.2, r * 0.2, '#fffaf4', 0.85), sh(r, r, 0, 0, mixHex('#d77d9c', '#7f74bb', white), 0.75));
     ctx.restore();
   }
+  lamp(ctx, 820, 460, { a: 0.75 * s2(lin(0.22, 0.45, u)) * (1 - s2(lin(0.66, 0.95, u))), tone: '#6a5aa4', near: 260, far: 1150 }); // so that the white has a depth
 });
 
 // ── 1.51 and 1.52, from under the glass ──
