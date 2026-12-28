@@ -248,9 +248,9 @@ const leaping = () => art('1b hare leaping', 2100, 1000, (c) => {
 /** 1.58 ⇒ 1.59: one of the hares leaps past the lens, away after the sound. Behind it is another road, on a morning in spring */
 export const afterTheHorn = way(0.3, 1.25, (ctx, u, { t, s, next }) => {
   const p = 2 * u - 1;
-  const far = Math.sign(p) * Math.abs(p) ** 1.25; // out of the corn, over the lens, down again
+  const far = Math.sign(p) * Math.abs(p) ** 1.03; // out of the corn, over the lens, down again
   if (u < 0.5) placed(ctx, (c) => atTheField(c, t, hornTimes(s)), 1 + 0.16 * s2(lin(0, 0.5, u)), [700, 620], [700 - 70 * s2(lin(0, 0.5, u)), 620]);
   else placed(ctx, (c) => springRoad(c, t, springTimes(next)), 1 + 0.16 * (1 - s2(lin(0.5, 1, u))), [1100, 560], [1100 + 70 * (1 - s2(lin(0.5, 1, u))), 560]);
-  const [z, x, y] = [3.5, 960 + 4500 * far, 730 + 1250 * p ** 2];
+  const [z, x, y] = [2.95, 1090 + 5000 * far, 780 + 1150 * p ** 2]; // just large enough to hide everything for three frames
   ctx.save(); ctx.translate(x, y); ctx.rotate(0.3 * p); ctx.scale(z, z); ctx.drawImage(leaping(), -1050, -560, 2100, 1000); ctx.restore();
 });
