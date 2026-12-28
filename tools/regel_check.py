@@ -5,7 +5,7 @@ Aufruf: python3 tools/regel_check.py <vo.txt> [weitere vo.txt ...]
 
 Meldet: Bann-Liste, Fahrplan-Sätze, Jahreszahlen der Vergangenheit und Zahlen
 in Minute 1, Fragen in Minute 1, Ich-Sätze des Erzählers, Clip-Anzahl, Wortzahl
-(15–25 Min, Jakob 17.12.), Abo-Aufrufe, Kurs-Hinweise (2×, je nach einem Abo-Aufruf)
+(Ziel 15–17 Min, Jakob 28.12.), Abo-Aufrufe, Kurs-Hinweise (2×, je nach einem Abo-Aufruf)
 und [MID-ROLL]-Marken (Anzahl nach Länge, REGELN §3.9), Lage der Marke [LÖSUNG]
 (spätestens 65 %, REGELN §3.4a).
 Treffer sind Hinweise für den Kritiker, kein automatisches Urteil
@@ -38,7 +38,8 @@ ZAHLWORT = (r"\b\d[\d,.]*\b|\b(one|two|three|four|five|six|seven|eight|nine|ten|
 
 
 FENSTER = (int(WPM * 0.5), WPM)  # Wörter ≈ 0:30 bis 1:00
-WORT_MIN, WORT_MAX = 15 * WPM, 25 * WPM  # 15–25 Min (Jakob 17.12.)
+TEMPO = 160  # Wörter pro fertiger Filmminute mit Clips und Pausen (gemessen 28.12.)
+WORT_MIN, WORT_MAX = 15 * TEMPO, 17 * TEMPO  # Ziel 15–17 Min (Jakob 28.12.)
 KURS = "I will share my knowledge soon."
 
 
@@ -87,9 +88,9 @@ def pruefe_marken(roh, text, n_woerter):
             print(f"  LÖSUNG  Lösungsteil beginnt bei {lage:.0%} (Regel: spätestens 65 %, REGELN §3.4a)")
             funde += 1
     mr = len(re.findall(r"\[MID-ROLL\]", roh, re.I))
-    soll = midroll_soll(n_woerter / WPM)
+    soll = midroll_soll(n_woerter / TEMPO)
     if mr != soll:
-        print(f"  MID-ROLL  {mr} Marken (Regel bei {n_woerter / WPM:.0f} Min: {soll}, REGELN §3.9)")
+        print(f"  MID-ROLL  {mr} Marken (Regel bei {n_woerter / TEMPO:.0f} Min: {soll}, REGELN §3.9)")
         funde += 1
     return funde
 HART = [
@@ -129,7 +130,7 @@ def pruefe(pfad):
     text = re.sub(r"\[[^\]]*\]", " ", roh).replace("A.I.", "AI")
     woerter = text.split()
     minute1 = " ".join(woerter[:WPM])
-    print(f"===== {pfad}  ({len(woerter)} Wörter ≈ {len(woerter)/WPM:.1f} Min)")
+    print(f"===== {pfad}  ({len(woerter)} Wörter ≈ {len(woerter)/TEMPO:.1f} Min)")
     funde = 0
     for muster in BANN + FAHRPLAN:
         for m in re.finditer(muster, text, re.I):
@@ -162,8 +163,8 @@ def pruefe(pfad):
         print(f"  CLIPS  {len(clips)} (Regel: 5–10, REGELN §7)")
         funde += 1
     if not WORT_MIN <= len(woerter) <= WORT_MAX:
-        print(f"  LÄNGE  {len(woerter)} Wörter ≈ {len(woerter)/WPM:.1f} Min "
-              f"(Regel: 15–25 Min = {WORT_MIN}–{WORT_MAX} Wörter, Ziel 2.600–3.200; REGELN §5.5)")
+        print(f"  LÄNGE  {len(woerter)} Wörter ≈ {len(woerter)/TEMPO:.1f} Min "
+              f"(Ziel: 15–17 Min = {WORT_MIN}–{WORT_MAX} Wörter; länger nur mit Grund im Gerüst, REGELN §5.5)")
         funde += 1
     funde += pruefe_marken(roh, text, len(woerter))
     # §5.4 (Jakob 16.12.): das erste „AI“ im Film wird als „Artificial intelligence“ gesprochen, nie „A.I.“/„AI“
