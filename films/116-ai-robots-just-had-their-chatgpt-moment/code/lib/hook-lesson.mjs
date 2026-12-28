@@ -3,12 +3,12 @@ import { art, clamp, even, form, H, halo, limb, lin, memo, mix, orb, P, pixels, 
 import { flame } from './hook-stove.mjs';
 import { palmOf, handS, SHELL } from './hands.mjs';
 import { CHINA, cup, GOLD, IRON, steam, tv, TV_SCREEN } from './kitchen.mjs';
-import { capsule, matter, oval, part, plank, put } from './matter.mjs';
-import { robotS } from './robot.mjs';
+import { capsule, elbow, matter, oval, part, plank, put } from './matter.mjs';
+import { FOREARM, robotS, UPPER_ARM } from './robot.mjs';
 import { trail } from './things.mjs';
 
 /** Places in the room: the television, the middle of its screen and how wide a 16:9 picture is on it, the cup, the table, the robot */
-export const LESSON = { tv: [560, 806, 820], screen: { x: 478, y: 400, w: 700 }, cup: [1062, 748], table: [930, 1262, 748], robot: [1338, 962, 700], floor: 930 };
+export const LESSON = { tv: [560, 806, 820], screen: { x: 478, y: 400, w: 700 }, cup: [1062, 748], table: [846, 1262, 748], robot: [1338, 962, 700], floor: 930 };
 const UNIT = LESSON.tv[2] / 100;
 /** A place on the screen (62 × 47) in the picture */
 export const onScreen = ([x, y]) => [LESSON.tv[0] + (TV_SCREEN.x + x) * UNIT, LESSON.tv[1] + (TV_SCREEN.y + y) * UNIT];
@@ -180,15 +180,15 @@ export function lesson(ctx, t, { programme = null, bow = null, snow = 0, on = 1,
   // the hand goes along the same bow as the hand on the screen, four times as large
   const [bx, by] = alongBow(reach);
   const aim = reach * (1 - miss / 96); // done right, the spout stands over the middle of the cup
-  const hand = [cx + 130 + (bx - 41) * 4.8 - miss + 74 * aim, 604 + (by - 11) * 4.6 - 46 * aim];
+  const hand = [cx + 130 + (bx - 41) * 4.8 - miss + 74 * aim, 604 + (by - 11) * 4.6 - 46 * aim - 0.42 * miss];
   const back = tip * -0.5;
   // the light of the coffee and the pot behind his fingers
   part(ctx, plank(left, top, right - left, 18, 5), WOOD, GLOW, { edge: 0.24 });
   if (spilt > 0) {
-    const x = cx - 92;
-    form(ctx, oval([x, top + 3], 66 * spilt ** 0.5, 9), COFFEE, sh(x - 60, 0, x + 60, 0, '#c98a58', 0.6));
+    const x = cx - 158; // where the stream lands, well beside the cup
+    form(ctx, oval([x, top + 3], 57 * spilt ** 0.5, 9), COFFEE, sh(x - 55, 0, x + 55, 0, '#c98a58', 0.6));
     const runs = lin(0.3, 0.46, spilt); // over the edge of the table, drop by drop longer
-    for (const [dx, long, w] of [[-30, 120, 7], [-44, 70, 5]]) if (runs > 0) form(ctx, limb([[x + dx, top + 4], [x + dx - 2, top + 5 + 15 * runs + long * (spilt - 0.3)], [x + dx, top + 6 + 28 * runs + long * 1.3 * (spilt - 0.3)]], [w * 0.8, w * 0.6, w * (0.6 + 0.4 * runs)], 20), COFFEE);
+    for (const [dx, long, w] of [[-28, 120, 7], [-42, 70, 5]]) if (runs > 0) form(ctx, limb([[x + dx, top + 4], [x + dx - 2, top + 5 + 15 * runs + long * (spilt - 0.3)], [x + dx, top + 6 + 28 * runs + long * 1.3 * (spilt - 0.3)]], [w * 0.8, w * 0.6, w * (0.6 + 0.4 * runs)], 20), COFFEE);
   }
   cup(ctx, cx, cy + 1, 86, { lamp: GLOW, coffee: full, eye: 0.24 });
   steam(ctx, cx, cy - 74, 120, t, { strength: 0.8 * clamp(full * 3 - 1.4), colour: '#ffe9c8' });
@@ -205,7 +205,7 @@ export function lesson(ctx, t, { programme = null, bow = null, snow = 0, on = 1,
   chairFront(ctx);
   if (line) {
     const [sx, sy] = onScreen(alongBow(1));
-    const path = [...BOW.filter((_, i) => i % 5 === 0).map(onScreen), [sx, sy], [sx + 160, sy - 150], [900, 260], [1120, 330], [spots.shoulder[0] - 10, spots.shoulder[1] - 70], [spots.shoulder[0] + 12, spots.shoulder[1] + 40], [(spots.shoulder[0] + hand[0]) / 2 + 24, (spots.shoulder[1] + hand[1]) / 2 + 70], [hand[0] + 40, hand[1] + 6]];
+    const path = [...BOW.filter((_, i) => i % 5 === 0).map(onScreen), [sx, sy], [sx + 160, sy - 130], [900, 290], [1090, 400], [spots.shoulder[0] - 40, spots.shoulder[1] - 24], spots.shoulder, elbow(spots.shoulder, [hand[0] + 26, hand[1] - 2], UPPER_ARM * size, FOREARM * size), spots.hand]; // under his chin into the shoulder and down the arm
     trail(ctx, path, { from: line[0], to: line[1], w: 15 });
   }
   return { ...spots, hand, spout };

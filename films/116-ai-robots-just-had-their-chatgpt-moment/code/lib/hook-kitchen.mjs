@@ -12,10 +12,11 @@ const NIGHT = { shell: matter('#1f2862', '#6f87dc', '#0d133f', '#cfdcff'), joint
 const GO = [4.95, 6.8]; // from the giant to your worktop
 const SINK = [7.62, 8.3]; // under its edge to the drawer
 function homeCamera(t) {
-  const K = Math.exp(glide(t, [[0, Math.log(88)], [GO[0], Math.log(94)], [GO[1], Math.log(640)], [SINK[0], Math.log(690)], [SINK[1], Math.log(1660)], [10.6, Math.log(1740)]]));
+  const far = (1 - lin(0, 3, t)) ** 2; // the film begins in motion: we are already coming nearer in the very first frame
+  const K = Math.exp(glide(t, [[0, Math.log(88)], [GO[0], Math.log(94)], [GO[1], Math.log(640)], [SINK[0], Math.log(690)], [SINK[1], Math.log(1660)], [10.6, Math.log(1740)]]) - 0.1 * far);
   const go = s2(lin(...GO, t));
   const sink = s2(lin(...SINK, t));
-  const x = mix(mix(0, -0.16, go) + 0.09 * s2(lin(GO[1] - 0.4, SINK[0] + 0.2, t)), HOME.sticky, sink);
+  const x = mix(mix(-0.25 * far, -0.16, go) + 0.09 * s2(lin(GO[1] - 0.4, SINK[0] + 0.2, t)), HOME.sticky, sink);
   const h = mix(mix(1.35, 1.5, go), 1.02, sink);
   const jolt = 9 * ring(t - 6.93, 7, 8);
   return stage({ x, h, d: 1700 / K - HOME.front, yh: mix(mix(711, 312, go), -20, sink) + jolt, f: 1700 });
@@ -32,8 +33,10 @@ function atTheStove(ctx, S, t, s) {
   const size = gh / 840;
   // he shakes the pan once, slowly: a heavy push and the way back
   const push = kf(t, [[just - 0.25, 0], [just + 0.25, -16, s2], [just + 0.62, 30, s2], [just + 1.25, 0, s2]]);
-  const [hx, hy] = [292 + push, -474 - 0.5 * Math.max(0, push)];
-  const [px, py] = [gx + (429 + 0.84 * push) * size, gy - (348 + 0.42 * Math.max(0, push)) * size];
+  // in the first second he lowers the pan over the burner
+  const rise = 62 * (1 - lin(-0.5, 1.2, t) ** 2) + 3 * ring(t - 1.2, 6, 8);
+  const [hx, hy] = [292 + push, -474 - 0.5 * Math.max(0, push) - rise];
+  const [px, py] = [gx + (429 + 0.84 * push) * size, gy - (348 + 0.42 * Math.max(0, push) + 0.84 * rise) * size];
   const hop = lin(just + 0.45, just + 1.15, t);
   const flameAt = [px, py + 60 * size];
 
@@ -111,20 +114,22 @@ function theDrawer(ctx, S, t, s) {
   const px = w / 100;
   const lamp = [2300, 100];
   dust(ctx, dx, dy + 120, w * 0.6, t - open, lamp);
-  // one finger comes over the edge, hooks the bar, pulls, lets go; at “sticks” it taps the hanging corner
+  // two fingers come over the edge, hook the bar, pull, let go; at “sticks” one taps the hanging corner
   const bar = [dx, dy + (26 * out - 1.6 * (1 + 0.32 * out)) * px];
   const grown = 1 + 0.2 * out;
   const inReach = s2(lin(SINK[0] + 0.1, yanks - 0.08, t)) - s2(lin(open + 0.3, open + 0.85, t));
   if (inReach > 0) {
     const away = 1 - inReach;
-    const tip = [bar[0] + 30 + 380 * away, bar[1] + 34 - 1500 * away]; // all the way out of the picture
-    finger(ctx, [[tip[0] + 250, tip[1] - 900], [tip[0] + 74 + 40 * away, tip[1] - 330 * grown], [tip[0], tip[1] - 36]], 104 * grown, lamp);
+    for (const [side, low, thick] of [[104, 27, 76], [-74, 36, 82]]) { // the farther one first, a little shorter
+      const tip = [bar[0] + side * grown + 380 * away, bar[1] + low - 1500 * away]; // all the way out of the picture
+      finger(ctx, [[tip[0] + 250, tip[1] - 900], [tip[0] + 74 + 40 * away, tip[1] - 330 * grown], [tip[0], tip[1] - 36]], thick * grown, lamp);
+    }
     drawerBar(ctx, dx, dy, w, { out, skew, lamp });
   }
   const tap = s2(lin(sticks - 0.42, sticks + 0.02, t)) - s2(lin(sticks + 0.14, sticks + 0.62, t));
   if (tap > 0) {
     const tip = [dx + 470 + 200 * (1 - tap), dy + 26 * out * px - 200 - 1300 * (1 - tap)];
-    finger(ctx, [[tip[0] + 330, tip[1] - 800], [tip[0] + 90, tip[1] - 300], [tip[0], tip[1] - 34]], 112, lamp);
+    finger(ctx, [[tip[0] + 330, tip[1] - 800], [tip[0] + 90, tip[1] - 300], [tip[0], tip[1] - 34]], 98, lamp);
   }
   return finds;
 }

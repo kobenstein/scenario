@@ -46,7 +46,7 @@ function leaf(c, open) {
   const [sx, sy] = at(0.5, 0.475);
   if (open < 0.5) part(c, plank(sx - 56 * Math.cos(angle), sy - 9, 112 * Math.cos(angle), 18, 4), GOLD, SUN, { edge: 0.12 });
 }
-const HELD = [1246, 446, 214]; // the card in your hand: middle, width
+const HELD = [1178, 540, 272]; // the card on your breakfast table: middle, width
 /** You at the table behind the window, with coffee and the card. card = false: it is still on its way */
 function atHome(c, t, s, shown) {
   c.save();
@@ -57,20 +57,15 @@ function atHome(c, t, s, shown) {
   form(c, plank(PANE.x + 30, PANE.y + 90, 130, 170), '#3c2766');
   part(c, even([[1420, 262, 1], [1500, 262, 1], [1540, 318, 1], [1380, 318, 1]], 40), matter('#ffcf8c', '#fff4d2', '#c9793f', '#ffffff'), [1460, 300], { wrap: 0.7 });
   const lamp = [1460, 200];
-  personS(c, 1480, 832, 610, { ...CAST.you, t, flip: true, sit: 1, arms: 'none', nod: -0.12 + 0.3 * come(t, s.w('headlines'), 0.3), l: 0.6, r: 0.9 });
+  personS(c, 1510, 832, 610, { ...CAST.you, t, flip: true, sit: 1, arms: 'desk', nod: -0.12 + 0.3 * come(t, s.w('headlines'), 0.3), l: 0.6, r: 0.9 });
   part(c, plank(PANE.x - 20, 606, PANE.w + 40, 90), LINEN.dusk, lamp, { edge: 0.05 });
-  cup(c, 1120, 616, 92, { lamp, coffee: 0.9, eye: 0.3 });
-  steam(c, 1120, 540, 130, t, { strength: 0.8, colour: '#fff3da' });
+  cup(c, 1392, 622, 84, { lamp, coffee: 0.9, eye: 0.3 });
+  steam(c, 1392, 552, 120, t, { strength: 0.8, colour: '#fff3da' });
   const [x, y, w] = HELD;
-  const nudge = 5 * Math.sin(1.7 * t);
-  if (shown) card(c, x, y + 0.28 * w + nudge, w, { text: 'HOURS', lamp });
-  const reach = come(t, s.a + 0.2, 0.45); // the card comes to you, your hand comes to it
-  if (reach > 0) {
-    sleeve(c, [1452, 470], [mix(1420, x + 0.5 * w - 6, reach), mix(640, y + 40 + nudge, reach)], { who: YOURS, wide: [44, 27], long: [120, 110], size: 0.5, bend: -1, pose: 'pinch', flip: true, lamp });
-  }
+  if (shown) card(c, x, y + 0.28 * w, w, { text: 'HOURS', lamp });
   c.restore();
   form(c, plank(PANE.x + PANE.w / 2 - 7, PANE.y, 14, PANE.h), TRIM.ground);
-  form(c, plank(PANE.x, PANE.y + PANE.h * 0.3, PANE.w, 12), TRIM.ground);
+  form(c, plank(PANE.x, PANE.y + PANE.h * 0.2, PANE.w, 12), TRIM.ground);
   c.save(); // the morning on the glass
   c.globalAlpha *= 0.2;
   for (const dx of [40, 130, 400]) form(c, [[PANE.x + dx + 120, PANE.y], [PANE.x + dx + 180, PANE.y], [PANE.x + dx + 20, PANE.y + PANE.h], [PANE.x + dx - 40, PANE.y + PANE.h]].map(([px, py]) => [clamp(px, PANE.x, PANE.x + PANE.w), py]), '#ffffff');
@@ -91,7 +86,7 @@ function newspaper(c, t, s, tipped = 0) {
   const angle = mix(-9.2, 0, fly) + 0.07 * (1 - Math.exp(-9 * slide)) + 0.03 * ring(t - hit, 6, 8);
   const [w, h] = [mix(150, 316, flat), mix(330, 392, flat)];
   const near = put([[SUN[0] - x, SUN[1] - y]], [0, 0], -angle)[0];
-  if (fly > 0.86 && tipped < 0.02) form(c, put(plank(-w / 2 + 18, -h / 2 + 22, w, h), [x, y], angle), rgba('#0c2440', 0.45 * lin(0.86, 1, fly)));
+  if (fly > 0.86 && tipped < 0.25) form(c, put(plank(-w / 2 + 18, -h / 2 + 22, w, h), [x, y], angle), rgba('#0c2440', 0.45 * lin(0.86, 1, fly) * (1 - lin(0, 0.25, tipped))));
   c.save();
   c.translate(x, y + (h / 2) * tipped); // when the door goes away behind it, it falls in over its lower edge
   c.scale(1 + 0.1 * tipped, 1 - 0.92 * tipped);
@@ -99,7 +94,7 @@ function newspaper(c, t, s, tipped = 0) {
   part(c, flat < 1 ? plank(-w / 2, -h / 2, w, h, 40 * (1 - flat)) : even([[-w / 2, -h / 2, 1], [w / 2, -h / 2 + 4, 1], [w / 2 - 6, h / 2 - 8, 1], [-w / 2 + 4, h / 2, 1]], 60, 0.4), PAPER, near, { edge: 0.03, wrap: 0.4 });
   if (flat < 1) for (let i = 0; i < 4; i++) form(c, plank(-w / 2 + 14 + i * 30, -h / 2 + 10, 4, h - 20), '#8f7fb4');
   else {
-    label(c, 'HEADLINES', 0, -h / 2 + 66, { size: 58, align: 'center', color: P.ink });
+    label(c, 'HOURS', 0, -h / 2 + 72, { size: 84, align: 'center', color: P.ink });
     form(c, plank(-w / 2 + 18, -h / 2 + 82, w - 38, 5), P.ink);
     form(c, plank(-w / 2 + 18, -h / 2 + 100, 168, 150), '#5a63b0', sh(-160, 80, 60, -60, '#ffd2a0', 0.7));
     part(c, oval([-w / 2 + 100, -h / 2 + 176], 36, 42), SHELL.day.shell, near);
@@ -129,11 +124,11 @@ export const intoTheMorning = (next) => ({
     const view = yard(t, next.s);
     const still = u > 0.96;
     flight(ctx, u, before, still ? after : (c) => morning(c, t, next.s, { shown: false }), {
-      a: [x, y, r], b: [960 + (HELD[0] - view.x) * view.s, 540 + (HELD[1] + 5 * Math.sin(1.7 * t) - view.y) * view.s, 0.5 * HELD[2] * view.s], m: [960, 500, 520], edge: (size) => plank(-size, -0.56 * size, 2 * size, 1.12 * size),
+      a: [x, y, r], b: [960 + (HELD[0] - view.x) * view.s, 540 + (HELD[1] - view.y) * view.s, 0.5 * HELD[2] * view.s], m: [960, 500, 520], edge: (size) => plank(-size, -0.56 * size, 2 * size, 1.12 * size),
       carrier: (c, [cx, cy, size], v) => {
         if (still) return;
         const turn = Math.PI * s2(lin(0.28, 0.72, v));
-        card(c, cx, cy + 0.56 * size, 2 * size, { turn: turn > Math.PI / 2 ? Math.PI - turn : turn, text: turn > Math.PI / 2 ? 'HOURS' : 'LATER', a: lin(0, 0.05, v) });
+        card(c, cx, cy + 0.56 * size, 2 * size, { turn: turn > Math.PI / 2 ? Math.PI - turn : turn, text: turn > Math.PI / 2 ? 'HOURS' : 'LATER', a: lin(0, 0.012, v) });
       },
     });
   },
@@ -303,8 +298,8 @@ function never(ctx, t, s) {
   const say = s.w('never');
   const zoom = 1.012 + 0.03 * lin(s.a, s.b, t);
   const jump = lin(s.w('wrong') + 0.12, say - 0.06, t); // the cup leaves its place, turns over and lands before the N
-  const drop = lin(say + 0.02, say + 0.44, t);
-  const splash = t - say - 0.4;
+  const drop = lin(say - 0.02, say + 0.3, t);
+  const splash = t - say - 0.27;
   through(ctx, { x: 960, y: 540 - 8 * ring(t - say + 0.06, 8, 9) / zoom, s: zoom }, (c) => neverTable(c, {
     without: 1, stop: jump > 0 ? null : { up: 0, angle: Math.PI },
     over: (q, line) => { // the N is loose from the beginning, nobody sees it yet

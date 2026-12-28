@@ -5,6 +5,7 @@ Zeiten in Sekunden des Films. Wo ein Wort steht, liegt der Moment auf diesem Wor
 | Zeile | Wort oder Zeit | Was man sieht | Material | Stärke | Seite |
 |---|---|---|---|---|---|
 | H.01 | 0,0 bis 1,8 | dunkle Küche, nur Mond | Raumton, Kühlschrank fern | leise | Mitte |
+| H.01 | 0,0 bis 1,2 | er senkt die dunkle Pfanne über den Brenner | schwere Gelenke, Eisen, ganz tief | leise | rechts |
 | H.01 | „robots“ 2,0 | die Flamme springt an, der Roboter wird warm | Gas, dumpfes Zünden | kräftig | rechts |
 | H.01 | 2,4 bis 5,2 | Flamme und Pfanne, Stücke hüpfen | Brutzeln, Eisen | leise | rechts |
 | H.01 | „moment“ 4,3 | das Auge geht auf | Glas, warmer kurzer Ton | leise | rechts |
@@ -75,7 +76,7 @@ Zeiten in Sekunden des Films. Wo ein Wort steht, liegt der Moment auf diesem Wor
 | H.28 | 96,7 bis 97,6 | die Blase wird sein Kopf, sein Gesicht breitet sich vom Ring her aus | tiefes Metall, wächst | kräftig | rechts |
 | H.28 | 97,4 | der Strahl aus dem Auge fällt auf dich | Scheinwerfer-Schalter | kräftig | rechts nach links |
 | H.29 | 99,7 bis 100,3 | der Kopf steigt weg, der Strahl wird zur Lampe | Luft nach oben | leise | Mitte |
-| H.29 | „shows“ 100,5 | die Karte „? MIN“ setzt auf | Papier auf Tuch | leise | rechts |
+| H.29 | „shows“ 100,6 | die Karte „? MIN“ kommt von oben ins Licht und setzt auf | Papier auf Tuch | leise | rechts |
 | H.30 | 102,2 bis 103,5 | der Blick schwenkt an das andere Ende der langen Tafel | Luft, langsam | leise | links nach Mitte |
 | H.30 | 103,0 bis 104,3 | du kommst mit der Brotdose von rechts | vier Schritte, Blech schwingt am Henkel | leise | rechts |
 | H.30 | 104,1 bis 105,4 | ein Licht läuft vom Teller am Maß entlang bis zu dir | Ticken wie ein Maßband | leise | Mitte nach links vorn |

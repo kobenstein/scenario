@@ -2,19 +2,20 @@
 import { clamp, form, halo, limb, lin, mix, orb, osc, P, personF, personS, prng, rgba, s2, sh, spline, type, W } from '../../../../bausatz/index.mjs';
 import { came, crate, EMBER, graded, kept, KRAFT, lay, motes, STEELS, within } from './s9.mjs';
 import { flight } from './s6-fly.mjs';
-import { armTo } from './s6.mjs';
+import { armsOf, armTo } from './s6.mjs';
 import { CAST, handS, matter, mindDisc, other, oval, palmOf, part, plank, put, robotF, robotS, ROBOT_STRIDE, SHELL, towards } from './signs.mjs';
 
 // ── 9.04 ──
 const LAMP = [240, -260];
 const LEATHER = matter('#8c5b50', '#eeb988', '#36244e', '#ffe2b4');
+const WEB = matter('#3c3f8a', '#96a4ea', '#161a4e', '#e0e6ff'); // woven bands
 const DUST = '#b9b6dc';
 const NAIL = [1270, 236];
 const TRUCK = [640, 930];
 /** The old carton on the truck: [x, y, half width] */
 export const OLD_BOX = [640, 742, 172];
-const LOOP = [[-20, 4], [-128, 96], [-196, 236], [-150, 380], [0, 442], [150, 380], [196, 236], [128, 96], [20, 4]];
-const RING = [0, 246, 196]; // the loop of the belt as a circle under the nail
+const PAD = [[-206, 214], [-192, 306], [-122, 400], [0, 438], [122, 400], [192, 306], [206, 214]]; // the wide band that held his back
+const RING = [0, 246, 196]; // its curve as a circle under the nail
 const swingOf = (t, s) => { // the wind of the one who passes by
   const from = s.w('boxes');
   const u = t - from;
@@ -71,13 +72,17 @@ const corner = () => kept('corner', (c) => {
     c.stroke();
   }
 });
+/** The back belt: a wide ribbed band with a buckle, it hangs on its nail by its two braces */
 function belt(ctx, angle) {
   const at = (points, dx = 0, dy = 0) => put(points.map(([x, y]) => [x + dx, y + dy]), NAIL, angle);
-  const radii = [13, 26, 46, 62, 68, 62, 46, 26, 13];
-  form(ctx, limb(at(LOOP, 34, 30), radii, 80), rgba('#070b2c', 0.42));
-  const outline = limb(at(LOOP), radii, 80);
+  const radii = [52, 60, 66, 70, 66, 60, 52];
+  const braces = [-1, 1].map((side) => [[-14 * side, -4], [side * 92, 66], [side * 172, 150], [side * 206, 236]]);
+  const thin = [12, 13, 13, 13];
+  for (const one of braces) form(ctx, limb(at(one, 34, 30), thin), rgba('#070b2c', 0.42));
+  form(ctx, limb(at(PAD, 34, 30), radii, 80), rgba('#070b2c', 0.42));
+  for (const one of braces) part(ctx, limb(at(one), thin), WEB, LAMP, { edge: 0.14 });
+  const outline = limb(at(PAD), radii, 80);
   part(ctx, outline, LEATHER, LAMP, { edge: 0.05, wrap: 0.4 });
-  const middle = at(LOOP);
   form(ctx, outline, null, (c) => { // ribs of the pad, a seam along both edges
     c.strokeStyle = rgba('#2a1c40', 0.55);
     c.lineWidth = 7;
@@ -90,7 +95,16 @@ function belt(ctx, angle) {
       c.stroke();
     }
   });
-  for (const [spot, turn] of [[middle[1], -0.7], [middle[7], 0.7]]) part(ctx, put(plank(-36, -19, 72, 38, 8), spot, angle + turn), STEELS, LAMP, { edge: 0.14 });
+  // the second, narrow strap that is pulled tight over it, with its buckle in the middle
+  part(ctx, limb(at(PAD.slice(1, -1), 0, 12), [22, 24, 24, 24, 22], 60), WEB, LAMP, { edge: 0.1 });
+  const buckle = (x, y, w, h, turn) => {
+    const [spot] = at([[x, y]]);
+    part(ctx, put(plank(-w / 2, -h / 2, w, h, 9), spot, angle + turn), STEELS, LAMP, { edge: 0.14 });
+    form(ctx, put(plank(-w / 2 + 14, -h / 2 + 12, w - 28, h - 24, 4), spot, angle + turn), '#232252');
+    part(ctx, put(plank(-w / 2 + 6, -5, w - 12, 10, 4), spot, angle + turn), STEELS, LAMP, { edge: 0.2 });
+  };
+  buckle(0, 450, 104, 84, 0);
+  for (const side of [-1, 1]) buckle(side * 122, 94, 46, 50, side * 0.78);
   // dust on the pad, it swings along
   const bed = (i) => [-150 + i * 7.5, 393 - 0.0042 * (-150 + i * 7.5) ** 2];
   form(ctx, at([...Array.from({ length: 41 }, (_, i) => [bed(i)[0], bed(i)[1] - 17 * Math.sin((Math.PI * i) / 40) * (0.85 + 0.15 * Math.sin(i * 0.8))]), ...Array.from({ length: 41 }, (_, i) => [bed(40 - i)[0], bed(40 - i)[1] + 5])]), rgba(DUST, 0.9));
@@ -178,7 +192,7 @@ function tired(ctx, t, s) {
   const lift = (1 - Math.cos(2 * Math.PI * phase)) / 2;
   const angle = mix(mix(LOW, UP, lift), 1.42, s2(lin(gives, gives + 0.55, t)));
   const reach = mix(545, 600, sink);
-  const from = [104 - 6 * sink, -752 + 34 * sink];
+  const from = [104 - 10 * sink, -752 + 38 * sink];
   const shoulder = [BODY[0] + from[0] * 1.65 + 26 * sink, BODY[1] + from[1] * 1.65];
   const wrist = towards(shoulder, angle, reach);
   // cartons come along on the belt until they do not matter any more
@@ -217,6 +231,7 @@ function tired(ctx, t, s) {
   }
   const look = { ...WORKER, t, back: 1, arms: 'none', turn: 0.34 - 0.2 * sink, nod: -0.55 * sink, lean: 16 * sink, l: 0.25, r: 1, shade: 0.75 };
   armTo(ctx, [BODY[0], BODY[1], BODY[2]], WORKER, [BODY[0] - 262, BODY[1] - 500 + 40 * sink], { from: [-104, -752], bend: 1, pose: 'rest', turn: 1.4, lamp: [1400, 500], dim: 0.45 });
+  part(ctx, limb([[BODY[0] + 40 + 26 * sink, BODY[1] - 1330 + 20 * sink], [shoulder[0] - 34, shoulder[1] - 24]], [60, 70]), armsOf(WORKER).sleeve, [1300, 380]); // the slope from the neck to the shoulder
   personF(ctx, ...BODY, look);
   armTo(ctx, BODY, WORKER, wrist, { from: [from[0] + (26 * sink) / 1.65, from[1]], bend: -1, pose: way && t < gives ? 'cup' : 'rest', lamp: [1300, 380], thick: 1.12 });
 }

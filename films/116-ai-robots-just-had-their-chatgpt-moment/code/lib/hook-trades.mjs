@@ -47,8 +47,11 @@ function worldSite(ctx, t, s, x) {
   part(ctx, plank(x + 120, 930, 760, 44, 2), steel, sun, { edge: 0.2 });
   for (let i = 0; i < 9; i++) form(ctx, oval([x + 160 + 86 * i, 953], 6), '#1b1748');
   const who = other(3);
-  personS(ctx, x + 560, 932, 300, { ...who, t, flip: false, nod: 1, arms: 'down', lean: 0.3 * Math.sin(t * 1.3), l: 1, r: 0.2 });
-  part(ctx, even([[x + 541, 668, 1], [x + 545, 650], [x + 565, 638], [x + 587, 650], [x + 600, 668, 1]], 30), CHINA, sun);
+  personS(ctx, x + 560, 932, 300, { ...who, t, flip: false, nod: 1, arms: 'down', lean: 0.12 * Math.sin(t * 1.3), l: 1, r: 0.2 });
+  // his hard hat: the dome sits deep on the head, the brim looks out in front
+  const hat = (points) => put(points, [x + 560, 660], -0.12);
+  part(ctx, hat(even([[-24, 0, 1], [-23, -18], [-12, -33], [2, -37], [15, -32], [25, -16], [26, 0, 1]], 40)), CHINA, sun, { wrap: 0.45 });
+  part(ctx, hat(even([[-27, -3, 1], [26, -3], [44, 2], [42, 6], [24, 5], [-27, 4, 1]], 40)), CHINA, sun, { s: 0.5 });
   // the beam hangs on two ropes
   const hang = 3 * Math.sin(t * 1.1);
   for (const side of [-1, 1]) form(ctx, [[x + 960 + hang, -120], [x + 966 + hang, -120], [x + 963 + side * 610, BEAM[0]], [x + 957 + side * 610, BEAM[0]]], '#120f3c');

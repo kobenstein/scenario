@@ -200,7 +200,16 @@ export function motes(ctx, t, [x, y, w, h], { count = 40, colour = '#dfe6ff', a 
   }
   ctx.restore();
 }
-/** A lamp as a cone of light over something: from [x, y] down to a pool [cx, cy, rx] */
+/** A thermos mug with a lid beside it. x, y = middle of its foot, w = its width in px */
+export function mug(ctx, x, y, w, light, lamp) {
+  form(ctx, oval([x + w * 0.25, y], w * 0.8, w * 0.16), rgba('#5a2f50', 0.45));
+  part(ctx, [[x - w * 0.42, y - w * 1.55], [x + w * 0.42, y - w * 1.55], [x + w * 0.36, y - w * 0.03], [x + w * 0.2, y + w * 0.06], [x - w * 0.2, y + w * 0.06], [x - w * 0.36, y - w * 0.03]], light, lamp, { edge: 0.12 });
+  part(ctx, plank(x - w * 0.42, y - w * 1.12, w * 0.84, w * 0.2), matter('#efe2cc', '#fffaf0', '#a98bb0', '#ffffff'), lamp);
+  part(ctx, oval([x, y - w * 1.55], w * 0.46, w * 0.13), light, lamp, { edge: 0.1 });
+  form(ctx, oval([x, y - w * 1.55], w * 0.36, w * 0.09), '#3a1f34');
+}
+export const LILAC = matter('#8f7fd0', '#efe2ff', '#3a2f7c', '#ffffff'); // her mug
+/** A lamp as a cone of light over something:from [x, y] down to a pool [cx, cy, rx] */
 export function cone(ctx, [x, y, r], [cx, cy, rx], { colour = '#ffdf9c', a = 0.5, soft = 1.1 } = {}) {
   form(ctx, [[x - r, y], [x + r, y], [cx + rx, cy], [cx - rx, cy]], null, sh(x, y - 40, mix(x, cx, 1.02), cy + 60, colour, a, soft));
   halo(ctx, x, y, r * 3.2, colour, 0.8 * a);

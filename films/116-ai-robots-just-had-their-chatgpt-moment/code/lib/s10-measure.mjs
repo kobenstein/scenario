@@ -4,7 +4,7 @@ import { above, capsule, card, CAST, cloth, cutlery, dish, handS, label, LINEN, 
 import { eye, eyeBetween, roundJoin } from './s1.mjs';
 import { sleeve } from './hook-parts.mjs';
 import { flight } from './s6-fly.mjs';
-import { come, EVENING, falling, field, FULL, NIGHT, VELVET } from './s10.mjs';
+import { cardFalls, come, EVENING, field, FULL, NIGHT, VELVET } from './s10.mjs';
 import { line } from './s10-rope.mjs';
 import { fixedCard } from './s10-land.mjs';
 
@@ -65,27 +65,28 @@ function beforeLunch(ctx, t, s, { sign = true } = {}) {
   if (sign) lunchCard(ctx, t, s);
 }
 const lunchSpot = (t, s) => { const T = noonTable(t, s); const [x, y] = T.spot(NOTE.u + 0.2, NOTE.v); return [x, y, NOTE.size * T.k(NOTE.u, NOTE.v) * 1.1]; };
+/** It says FIXED until the word “before”, then it turns round */
 function lunchCard(ctx, t, s) {
   const [x, y, w] = lunchSpot(t, s);
-  card(ctx, x, y, w, { text: (c) => { label(c, 'BEFORE', 0, -6, { size: 21, align: 'center', color: P.ink, a: come(t, s.w('before') - 0.08, 0.2) }); label(c, 'LUNCH', 0, 17, { size: 23, align: 'center', color: '#8a3f2a', a: come(t, s.w('lunch') - 0.08, 0.2) }); }, flap: 0.1 * ring(t - s.w('lunch'), 3, 7) });
+  const turn = Math.PI * s2(lin(s.w('before') - 0.24, s.w('before') + 0.12, t));
+  if (turn < Math.PI / 2) { card(ctx, x, y, w, { turn, text: '“FIXED”' }); return; }
+  card(ctx, x, y, w, { turn: Math.PI - turn, text: (c) => { label(c, 'BEFORE', 0, -6, { size: 21, align: 'center', color: P.ink }); label(c, 'LUNCH', 0, 17, { size: 23, align: 'center', color: '#8a3f2a', a: come(t, s.w('lunch') - 0.12, 0.16) }); }, flap: 0.1 * ring(t - s.w('lunch'), 3, 7) });
 }
-/** 10.16 to 10.17: the card at the end is turned over */
+/** 10.16 to 10.17: the card comes along */
 export const ontoTheSoup = (next) => ({
   k: 'fn', lead: 0.4, dur: 0.95,
   fn(ctx, u, before, after, t, s) {
     const [x, y, w] = lunchSpot(t, next.s);
     const [fx, fy, fr] = fixedCard(t, s);
     flight(ctx, u, before, u < 0.95 ? (c) => beforeLunch(c, t, next.s, { sign: false }) : after, { a: [fx, fy, fr], b: [x, y - 0.28 * w, w / 2], m: [960, 500, 520], edge: (r) => plank(-r, -0.56 * r, 2 * r, 1.12 * r), carrier: (c, [cx, cy, r], v) => {
-      if (u > 0.95) return;
-      const turn = Math.PI * s2(lin(0.25, 0.75, v));
-      card(c, cx, cy + 0.56 * r, 2 * r, { turn: turn > Math.PI / 2 ? Math.PI - turn : turn, text: turn > Math.PI / 2 ? null : '“FIXED”', a: lin(0, 0.06, v) });
+      if (u <= 0.95) card(c, cx, cy + 0.56 * r, 2 * r, { text: '“FIXED”', a: lin(0, 0.012, v) });
     } });
   },
 });
 
 // ── 10.18: a whole week ──
 const DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI'];
-const WEEK = { at: [2.5, 0.02], px: [960, 500], k: 318, rot: -0.09 };
+const WEEK = { at: [2.5, 0.02], px: [960, 462], k: 318, rot: -0.09 };
 const dayU = (i) => 0.5 + i * 1.0;
 const weekTable = (t, s) => { const go = lin(s.a - 0.5, s.b + 0.5, t); return tableOn(above({ ...WEEK, k: WEEK.k * (1 + 0.035 * go), rot: WEEK.rot + 0.02 * go }), { at: [-6, 0], length: 18, width: 2.2, lamp: [1, 3, 2.4] }); };
 function week(ctx, t, s) {
@@ -238,14 +239,12 @@ function finger(ctx, t, s) {
   for (const sx of shade) form(ctx, oval([sx - 20 * size, spot[1] + 6], 44 * size, 7 * size), rgba('#060a2c', 0.5 * (1 - reach)));
   handS(ctx, ...wrist, size, { who: SHELL.moon, pose, angle, arm: 900, armR: [36, 74], lamp: [MOON[0] + 200, -300] });
   // the card that says it
-  const land = s.w('later') + 0.1;
-  const up = falling(t, land, 0.3);
-  if (up < 1) laterCard(ctx, T, t, s, up, land);
+  laterCard(ctx, T, t, s.w('later') + 0.1);
 }
 const laterAt = (T) => { const u = BOX_U + 1.9; const [x, y] = T.spot(u, -0.36); return [x, y, 0.9 * T.k(u, -0.36)]; };
-function laterCard(ctx, T, t, s, up, land) {
-  const [x, y, w] = laterAt(T);
-  card(ctx, x, y - 240 * up, w, { text: 'LATER', a: 1 - 0.7 * up, flap: 0.12 * ring(t - land, 3, 7), lamp: [x + 500, y - 800] });
+function laterCard(ctx, T, t, land) {
+  const [x, y] = laterAt(T);
+  cardFalls(ctx, T, BOX_U + 1.9, -0.36, t, land, { size: 0.9, text: 'LATER', lamp: [x + 500, y - 800] });
 }
 /** The card near your box, for the way into the morning: [x, y of its middle, half width] */
 export const laterSpot = (t, s) => { const [x, y, w] = laterAt(nightTable(eye(handEye(t, s)))); return [x, y - 0.28 * w, w / 2]; };

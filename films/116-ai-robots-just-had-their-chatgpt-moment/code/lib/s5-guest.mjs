@@ -1,7 +1,7 @@
 // 5.01 to 5.10: your first chat sits on a kitchen chair like a guest, makes things up, loses its thread, gets a cup all the same, and behind you the lid begins to rattle.
 import { at, bk, even, form, halo, limb, lin, memo, mix, P, personS, plate, prng, q4, ring, s2, scaled, sh, spline, type, W, xo } from '../../../../bausatz/index.mjs';
-import { along, capsule, CAST, cup, elbow, GOLD, kernel, matter, mindDisc, oval, part, plank, popped, put, skillet, steam } from './signs.mjs';
-import { flight, moon, pool, stars, WOOD } from './s4.mjs';
+import { along, blend, capsule, CAST, cup, elbow, GOLD, handS, kernel, matter, mindDisc, oval, palmOf, part, plank, popped, put, skillet, steam } from './signs.mjs';
+import { flight, ghostDisc, moon, pool, stars, WOOD } from './s4.mjs';
 import { PIN } from './s4-people.mjs';
 
 // ── the guest ──
@@ -158,12 +158,7 @@ const pinToRing = (next) => ({
   fn(ctx, u, before, after, t) {
     flight(ctx, u, before, after, {
       a: PIN, b: ringAt(t, next.s), m: [1010, 500, 330],
-      carrier: (c, [x, y, r], v) => {
-        c.save();
-        c.globalAlpha *= lin(0, 0.12, v) * (1 - lin(0.9, 1, v));
-        mindDisc(c, x, y, r, { on: 1, turn: t * 0.4, lamp: [x - 500, y - 900] });
-        c.restore();
-      },
+      carrier: (c, [x, y, r], v) => ghostDisc(c, lin(0, 0.12, v) * (1 - lin(0.9, 1, v)), [x, y, r], { turn: t * 0.4, lamp: [x - 500, y - 900] }),
     });
   },
 });
@@ -309,16 +304,32 @@ function front(c, t, s, lamp) {
   const pleased = at(t, s.w('computer') - 0.05, 0.4, s2);
   const knit = 1 - pleased;
   guest(c, SEAT[0], SEAT[1] - 6, 1.62, { lean: -0.1 - 0.12 * pleased + 0.03 * Math.sin(t * 7) * knit, t, turn: t * 0.5, squash: 0.25 * ring(t - s.w('computer'), 2.4, 4) });
-  // you sit behind the table
-  const reach = Math.max(push * (1 - lin(s.w('changed') + 0.5, s.w('changed') + 0.9, t)), serve);
+  // you sit behind the table: your hand goes to the top of the computer, wipes it away and comes back with the cup
+  const old = 872 - 590 * push + 10 * ring(t - hit, 3, 6);
+  const grips = s2(lin(s.w('changed') - 0.8, s.w('changed') - 0.38, t));
+  const later = s2(lin(s.w('changed') + 0.14, s.w('from') - 0.4, t));
+  const off = s2(lin(s.w('computer') + 0.15, s.w('computer') + 0.7, t));
+  const reach = Math.max(grips * (1 - s2(lin(s.w('changed') + 0.45, s.w('changed') + 0.95, t))), serve);
+  const gives = [mix(800, 930, serve), BENCH - 58 - 80 * Math.sin(Math.PI * serve)];
+  const way = [[774, BENCH - 24], [Math.max(old + 6, 790), BENCH - 318], [gives[0] - 46, gives[1] - 4], [840, BENCH - 24]];
+  const wrist = [grips, later, off].reduce((from, share, i) => along(from, way[i + 1], share), way[0]);
+  wrist[1] -= 130 * Math.sin(Math.PI * grips); // up behind the computer, then down on its top
+  const hand = {
+    who: YOUR_HAND, lamp, arm: 0,
+    pose: blend(blend(blend('rest', 'hover', grips), 'cup', later), 'rest', off),
+    angle: [[0.42, grips], [0, later], [0.12, off]].reduce((from, [to, share]) => mix(from, to, share), 0.12),
+  };
+  const shoulder = [664 + 62 * reach, 574 + 12 * reach];
   chair(c, 648, FLOOR + 14, 848, -1, lamp);
   personS(c, 640, FLOOR + 8, 830, { ...CAST.you, t, sit: 1, bow: 0.1 + 0.16 * reach, arms: 'none', turn: 1, nod: 0.1, l: 0.05, r: 1, front: 0.5 });
   part(c, plank(516, 822, 276, 46, 8), CHAIR, lamp, { edge: 0.1 });
+  const onTop = grips > 0.8;
+  if (later <= 0) sleeve(c, shoulder, wrist, lamp); // the computer stands before it
+  if (!onTop) handS(c, ...wrist, 0.5, hand);
   // the table, long enough for everybody
   part(c, plank(120, BENCH, 1230, 34, 8), TABLE, lamp, { edge: 0.05 });
   part(c, plank(150, BENCH + 34, 1160, 74), matter('#5f3d48', '#7fcfe2', '#1f1546', '#d8fbff'), lamp, { edge: 0.02 });
   for (const x of [190, 1270]) part(c, capsule([x, BENCH + 60], [x, FLOOR + 40], 20, 14), TABLE, lamp);
-  const old = 872 - 590 * push + 10 * ring(t - hit, 3, 6);
   pool(c, old, BENCH + 4, 190, 10, 0.5);
   oldComputer(c, old, BENCH + 2, 330, lamp, 0.5 + 0.4 * lin(-0.35, 0.35, Math.sin(t * 5)));
   // the wool runs off along the table until the computer stops it
@@ -336,31 +347,24 @@ function front(c, t, s, lamp) {
     part(c, capsule([tip[0] - side * 60, tip[1] + 24], end, 6, 7), GOLD, lamp);
     part(c, oval(end, 14), GOLD, lamp);
   }
-  // your arm: first against the computer, then with the cup
-  const shoulder = [664 + 62 * reach, 574 + 12 * reach];
-  const idle = [800, BENCH - 16];
-  const onIt = [Math.max(old + 150, 800), BENCH - 150];
-  const gives = [mix(800, 930, serve), BENCH - 58 - 80 * Math.sin(Math.PI * serve)];
-  const toIt = s2(lin(s.w('changed') - 0.75, s.w('changed') - 0.4, t));
-  const later = s2(lin(s.w('changed') + 0.55, s.w('from') - 0.35, t));
-  const off = s2(lin(s.w('computer') + 0.15, s.w('computer') + 0.7, t));
-  let hand = [mix(idle[0], onIt[0], toIt), mix(idle[1], onIt[1], toIt)];
-  hand = [mix(hand[0], gives[0], later), mix(hand[1], gives[1], later)];
-  hand = [mix(hand[0], idle[0] + 60, off), mix(hand[1], idle[1], off)];
-  if (later > 0) { // the cup was waiting behind the table, you lift it up
-    c.save();
-    c.beginPath();
-    c.rect(-200, -400, 2400, 400 + BENCH + 4);
-    c.clip();
+  // the hand and the cup, which was waiting behind the table: both end at its edge
+  c.save();
+  c.beginPath();
+  c.rect(-200, -400, 2400, 400 + BENCH + 4);
+  c.clip();
+  if (later > 0) {
     cup(c, gives[0] + 52, gives[1] + 61 + 130 * (1 - xo(lin(0, 0.75, later))), 104, { lamp, coffee: 0.86 });
-    c.restore();
+    sleeve(c, shoulder, wrist, lamp);
   }
+  if (onTop) handS(c, ...wrist, 0.5, hand);
+  c.restore();
   if (off > 0) steam(c, 982, BENCH - 86, 130, t, { strength: 0.6 * off, colour: '#d8fbff' });
-  const far = Math.hypot(hand[0] - shoulder[0], hand[1] - shoulder[1]);
-  const [upper, fore] = [Math.max(150, far * 0.52), Math.max(146, far * 0.52)];
-  const bow = elbow(shoulder, hand, upper, fore, -1);
-  part(c, oval(hand, 25, 20, 0.2), matter('#b67d57', '#d8f0ea', '#4a2c40', '#ffffff'), lamp, { edge: 0.12 });
-  part(c, limb([shoulder, bow, along(bow, hand, 0.92)], [42, 38, 27], 50), matter('#e0a02c', '#fff6c8', '#6e3a30', '#ffffff'), lamp, { edge: 0.07 });
+}
+/** Your hand and your sleeve in the light of the guest */
+const YOUR_HAND = palmOf('#b67d57', '#d8f0ea', '#4a2c40', matter('#e0a02c', '#fff6c8', '#6e3a30', '#ffffff'));
+function sleeve(ctx, shoulder, wrist, lamp) {
+  const bow = elbow(shoulder, wrist, 140, 122, -1);
+  part(ctx, limb([shoulder, bow, along(bow, wrist, 0.97)], [40, 33, 21], 50), YOUR_HAND.sleeve, lamp, { edge: 0.07 });
 }
 const PAPERY = matter('#efe6da', '#ffffff', '#a08cc0', '#ffffff');
 const THINGS = [

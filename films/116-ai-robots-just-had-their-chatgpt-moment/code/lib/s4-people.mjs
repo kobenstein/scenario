@@ -1,9 +1,9 @@
 // 4.23 to 4.29: one step up a cupboard as high as a tower, a round table that has a plate for every pair of hands, the pepper mill that gives a flat form its light, and a note with a pin.
-import { at, even, form, halo, limb, lin, memo, mix, osc, P, personS, plate, prng, q4, s2, scaled, sh, type, W, xo } from '../../../../bausatz/index.mjs';
+import { at, even, form, halo, limb, lin, memo, mix, osc, P, personS, plate, prng, q4, ring, s2, scaled, sh, type, W, xo } from '../../../../bausatz/index.mjs';
 import {
   along, blendTop, capsule, CAST, elbow, flatMatter, GOLD, handS, handT, LINEN, matter, oval, palmOf, part, plank, put, robotF, SHELL, towards, YOURS,
 } from './signs.mjs';
-import { falling, flight, groundLight, pepperMill, platter, pool, wander, WOOD } from './s4.mjs';
+import { falling, flight, ghost, groundLight, pepperMill, platter, pool, wander, WOOD } from './s4.mjs';
 import { beyond, flatCard } from './s4-tables.mjs';
 
 // ── 4.23: a cupboard as high as a tower, seen from its foot ──
@@ -40,11 +40,15 @@ function tower(ctx, t, s) {
   for (const side of [-1, 1]) part(ctx, [[x + side * 64 - 8, foot - 236], [x + side * 64 + 8, foot - 236], [x + side * 120 + 9, foot + 2], [x + side * 120 - 9, foot + 2]], wood, lamp, { edge: 0.12 });
   [[78, 118], [154, 100], [230, 82]].forEach(([up, wide], i) => {
     part(ctx, plank(x - wide, foot - up, wide * 2, i ? 17 : 14, 3), wood, lamp, { edge: 0.1 });
-    if (i === 0) {
-      part(ctx, plank(x - 104, foot - up + 14, 208, 46, 4), matter('#d9a24a', '#fff0b8', '#6e4630', '#fff8dc'), lamp, { edge: 0.05 });
-      type(ctx, 'ROBOTS', x, foot - up + 50, { size: 38, font: 'sans', weight: 700, sp: 4, align: 'center', color: '#1b1a3a', a: at(t, s.w('robots') - 0.1, 0.3, s2) });
-    }
   });
+  // the board under the first step is plain wood until the word is said, then it turns its golden side to us
+  const turned = lin(s.w('robots') - 0.34, s.w('robots') + 0.02, t);
+  const face = Math.cos(Math.PI * s2(turned));
+  scaled(ctx, x, foot - 78 + 37, 1, (c) => {
+    c.scale(1, Math.max(0.05, Math.abs(face)));
+    part(c, plank(-104, -23, 208, 46, 4), face > 0 ? WOOD.warm : matter('#d9a24a', '#fff0b8', '#6e4630', '#fff8dc'), [lamp[0] - x, lamp[1] - foot], { edge: 0.05 });
+    if (face < 0) type(c, 'ROBOTS', 0, 13, { size: 38, font: 'sans', weight: 700, sp: 4, align: 'center', color: '#1b1a3a' });
+  }, 0.03 * ring(t - s.w('robots') - 0.02, 1.6, 4));
   const hop = lin(s.w('one step') - 0.24, s.w('one step') + 0.22, t);
   const py = mix(foot + 14, foot - 78, s2(hop)) - 46 * Math.sin(Math.PI * hop);
   personS(ctx, mix(x - 190, x - 22, s2(hop)), py, 236, { ...CAST.you, t, ph: hop * 0.5, amp: Math.sin(Math.PI * hop), nod: mix(0.1, 0.9, s2(lin(s.w('toward'), s.w('much'), t))), turn: 0.7, l: 0.2, r: 1 });
@@ -179,21 +183,21 @@ function everyHand(ctx, t, s, { card: shown = true } = {}) {
       });
       halo(c, fx, fy, 250, P.g1, 0.55 * spot, { grain: 0.3 });
     }
-    const [bring, turn] = [s.w('subscribe') - 0.75, s.w('subscribe') - 0.12];
-    const come = s2(lin(bring, bring + 0.55, t));
+    const [bring, turn] = [s.w('subscribe') - 1.25, s.w('subscribe') - 0.12];
+    const come = s2(lin(bring, bring + 0.7, t));
     if (come <= 0) return;
     const away = s2(lin(turn + 0.35, turn + 0.95, t));
-    const card = [mix(fx + 330, fx, come), mix(fy + 330, fy, come)];
+    const card = [mix(fx + 560, fx, come), mix(fy + 440, fy, come)]; // from outside the picture
     const over = lin(turn, turn + 0.34, t);
     if (shown) {
       const face = Math.cos(Math.PI * s2(over));
       c.save();
       c.translate(...card);
       c.scale(1, Math.max(0.04, Math.abs(face)));
-      flatCard(c, 0, -20 * Math.sin(Math.PI * over), 292, 116, '', face < 0 ? 'SUBSCRIBE' : '', { size: 62 });
+      flatCard(c, 0, -20 * Math.sin(Math.PI * over), 292, 116, '', face < 0 ? 'SUBSCRIBE' : 'YOU, TOO?', { size: 62 });
       c.restore();
     }
-    if (away < 1) handT(c, card[0] + 206 + 440 * away, card[1] + 118 + 440 * away, 0.86, { who: YOURS, pose: blendTop('pinch', 'open', s2(lin(0.05, 0.6, over))), angle: -2.45, lamp: LIGHT, arm: 420, armR: [38, 70] });
+    if (away < 1) handT(c, card[0] + 206 + 440 * away, card[1] + 118 + 440 * away, 0.86, { who: YOURS, pose: blendTop('pinch', 'open', s2(lin(0.05, 0.6, over))), angle: -2.45, lamp: LIGHT, arm: 820, armR: [38, 100] });
   });
 }
 /** The ring behind the last door comes down and is the table everybody sits at */
@@ -204,18 +208,11 @@ const ringToTable = () => ({
       a: RING, b: [ROUND.x, ROUND.y, ROUND.r], m: [960, 510, 440],
       carrier(c, [x, y, r], v) {
         const share = s2(lin(0.4, 0.66, v));
-        if (share < 1) {
-          c.save();
-          c.globalAlpha *= lin(0.02, 0.2, v);
-          platter(c, x, y, r, { rings: 4, turn: t * 0.25, on: 1 - 0.4 * share });
-          c.restore();
-        }
-        if (share > 0 && share < 1) {
-          c.save();
-          c.globalAlpha *= share;
-          part(c, oval([x, y], r * 1.13, undefined, 0, 110), LINEN.dusk, [960, -300], { edge: 0.02, wrap: 0.6, dark: 0.5 });
-          c.restore();
-        }
+        if (share >= 1) return;
+        const [there, on] = [lin(0.02, 0.2, v), 1 - 0.4 * share];
+        halo(c, x, y, r * 2.5, P.c2, 0.55 * on * there, { grain: 0.25 });
+        ghost(c, there, (q) => platter(q, x, y, r, { rings: 4, turn: t * 0.25, on, glow: 0 }));
+        ghost(c, share, (q) => part(q, oval([x, y], r * 1.13, undefined, 0, 110), LINEN.dusk, [960, -300], { edge: 0.02, wrap: 0.6, dark: 0.5 }));
       },
     });
   },
@@ -276,7 +273,7 @@ function soon(ctx, t, s, { grown = 1 } = {}) {
 /** The finished picture hangs on the wall. x, y = its upper left corner, size against the full picture */
 function poster(ctx, x, y, size, grown) {
   scaled(ctx, x, y, size, (c) => {
-    form(c, plank(34, 44, W, 1500), 'rgba(6,6,34,.5)');
+    form(c, plank(6, 16, W + 56, 1136, 10), 'rgba(6,6,34,.5)');
     c.save();
     c.beginPath();
     c.rect(0, 0, W, 1080);

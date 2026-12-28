@@ -3,7 +3,7 @@ import { art, circlePts, clamp, even, form, H, halo, limb, lin, mix, mixHex, mor
 import { joins } from './joins.mjs';
 import { strange } from './hook-mind.mjs';
 import { settled, sleeve, through } from './hook-parts.mjs';
-import { cardAt, CAST, CHINA, cloth, head, lunchbox, matter, mindDisc, oval, part, place, plank, PITCH, SHELL, tableOn, YOURS } from './signs.mjs';
+import { cardAt, CAST, CHINA, cloth, head, lunchbox, matter, mindDisc, oval, part, place, plank, PITCH, put, SHELL, tableOn, YOURS } from './signs.mjs';
 
 // ── H.27: the bubble ──
 const RING = [1190, 412];
@@ -131,10 +131,20 @@ strange.out = (next) => settled({ k: 'fn', lead: 0.28, dur: 1.15, fn(ctx, u, bef
 const EYE = [HEAD.x - 66 * HEAD.size, HEAD.y + 22 * HEAD.size];
 const YOU = [214, 872, 168]; // where you stand, how tall
 const beamTo = [[YOU[0] - 150, YOU[1] + 6], [YOU[0] + 190, YOU[1] + 14]];
-const innerBeam = (c, a) => form(c, [[EYE[0] - 18, EYE[1] + 26], [EYE[0] + 6, EYE[1] + 50], [YOU[0] + 96, YOU[1] + 10], [YOU[0] - 70, YOU[1] + 8]], null, sh(EYE[0], EYE[1], YOU[0], YOU[1] + 60, '#fff0c0', 0.5 * a, 0.9));
+/** The side of his round lens that looks at you, from the upper to the lower edge of the beam: there the light begins, so the beam leaves the glass without a corner */
+const RIM = (() => {
+  const on = (angle) => put([[13 * HEAD.size * Math.cos(angle), 18 * HEAD.size * Math.sin(angle)]], EYE, -0.24)[0];
+  const round = Array.from({ length: 180 }, (_, i) => (i / 90) * Math.PI);
+  const steep = ([x, y], angle) => { const [px, py] = on(angle); return Math.atan2(py - y, px - x); };
+  const upper = round.reduce((best, angle) => (steep(beamTo[0], angle) < steep(beamTo[0], best) ? angle : best));
+  const lower = round.reduce((best, angle) => (steep(beamTo[1], angle) > steep(beamTo[1], best) ? angle : best));
+  return Array.from({ length: 25 }, (_, i) => on(mix(upper, lower, i / 24)));
+})();
+/** The bright middle of the beam. lift = how far the eye has gone up */
+const innerBeam = (c, a, lift = 0) => form(c, [...RIM.slice(7, 18).map(([x, y]) => [x, y - lift]), [YOU[0] + 96, YOU[1] + 10], [YOU[0] - 70, YOU[1] + 8]], null, sh(EYE[0], EYE[1] - lift, YOU[0], YOU[1] + 60, '#fff0c0', 0.5 * a, 0.9));
 const beam = (c, a) => {
   if (a <= 0) return;
-  form(c, [[EYE[0] - 34, EYE[1] + 14], [EYE[0] + 20, EYE[1] + 66], beamTo[1], beamTo[0]], null, sh(EYE[0], EYE[1], YOU[0], YOU[1] + 120, '#ffd98a', 0.78 * a, 0.9));
+  form(c, [...RIM, beamTo[1], beamTo[0]], null, sh(EYE[0], EYE[1], YOU[0], YOU[1] + 120, '#ffd98a', 0.78 * a, 0.9));
   innerBeam(c, a);
 };
 /** All of H.28 but his head: ground, you, the beam */
@@ -330,9 +340,14 @@ theirs.out = (next) => settled({ k: 'fn', lead: 0.35, dur: 1.3, fn(ctx, u, befor
   ctx.beginPath();
   ctx.rect(-90, 0, 2100, 1300);
   ctx.clip();
-  question(ctx, longTable(ctx, t, look29(t, next.s), { cone: 0, light: s2(lin(0.35, 0.9, u)) }), lin(0.5, 0.54, u), 0.4 * (1 - s2(lin(0.55, 0.95, u))));
+  const laid = longTable(ctx, t, look29(t, next.s), { cone: 0, light: s2(lin(0.35, 0.9, u)) });
   ctx.restore();
   form(ctx, plank(-90, far * (1 - go) - 262, 2100, 264), '#04061c', sh(0, far * (1 - go) - 200, 0, far * (1 - go) - 264, '#0a0f3a', 0.8));
+  // the card comes down from above the picture into the light and stands on “shows”
+  ctx.save();
+  ctx.translate(0, far * (1 - go));
+  question(ctx, laid, lin(0.45, 0.6, u), 1.8 * (1 - lin(0.45, 0.94, u)) ** 1.5);
+  ctx.restore();
   const S = orbitStage(look29(t, next.s));
   const T = tableOn(S, { at: [0, 0], length: LONG, height: 0 });
   const [x, y0] = T.spot(PLATE_U, -0.04);
@@ -340,13 +355,12 @@ theirs.out = (next) => settled({ k: 'fn', lead: 0.35, dur: 1.3, fn(ctx, u, befor
   const wide = 0.74 * T.k(PLATE_U);
   const zoom = view28(t, s).s;
   const placed = ([px, py]) => [W / 2 + (px - W / 2) * zoom, H / 2 + (py - H / 2) * zoom];
-  const from = [[EYE[0] - 34, EYE[1] + 14], [EYE[0] + 20, EYE[1] + 66]].map(placed).map(([px, py]) => [px, py - far * go]);
   const gone = (placed(EYE)[1] + 140) / far; // share at which the eye has left the picture: until then the light comes out of it
   const lamp = s2(lin(gone, 1, go));
-  const top = [[x + 40, -140], [x + 110, -140]].map(([px, py], i) => [mix(from[i][0], px, lamp), Math.max(from[i][1], py)]);
+  const top = RIM.map(placed).map(([px, py], i) => [mix(px, x + 40 + (70 * i) / (RIM.length - 1), lamp), Math.max(py - far * go, -140)]);
   const foot = [[x + wide, y], [x - wide, y]].map(([px, py], i) => { const [bx, by] = placed(beamTo[1 - i]); return [mix(bx, px, go), mix(by, py, go)]; });
   form(ctx, [...top, ...foot], null, sh(top[0][0], top[0][1], mix(YOU[0], x, go), mix(YOU[1] + 120, y + 120, go), mixHex('#ffd98a', '#ffe0a0', go), mix(0.78, 0.62, go), mix(0.9, 1, go)));
-  if (u < 0.3) through(ctx, view28(t, s), (c) => innerBeam(c, 1 - lin(0, 0.3, u)));
+  if (u < 0.3) through(ctx, view28(t, s), (c) => innerBeam(c, 1 - lin(0, 0.3, u), (far * go) / zoom));
 } });
 
 // ── H.30: your own job ──

@@ -1,7 +1,7 @@
 // 4.14 to 4.22, the second clue: the popcorn opens like a flower and shows the table of the chatbots, a page of paper for every eight seconds. The table of the robots comes next to it, and on one common scale the two ends lie side by side.
 import { at, bk, clamp, even, form, halo, limb, lin, memo, mix, osc, P, personS, plate, q4, ring, s2, scaled, sh, spline, stage, type, W, xo, zoomTo } from '../../../../bausatz/index.mjs';
 import { above, capsule, cloth, cutlery, dish, GOLD, label, LINEN, matter, mindDisc, other, oval, page, part, PITCH, places, plank, SHELL, tableOn, tomato } from './signs.mjs';
-import { dim, flight, moon, pool, puff, sourceWithSign, stars, WOOD } from './s4.mjs';
+import { dim, flight, ghost, moon, pool, puff, sourceWithSign, stars, WOOD } from './s4.mjs';
 import { fromAbove, PIT } from './s4-brain.mjs';
 
 // ── the two tables run out into the night ──
@@ -94,10 +94,7 @@ const ringsToBloom = () => ({
     if (u >= 1) return after(ctx);
     fromAbove(ctx, t, s);
     const w = Math.exp(mix(Math.log(44), Math.log(2500), s2(u)));
-    ctx.save();
-    ctx.globalAlpha *= lin(0, 0.08, u);
-    bloom(ctx, 0, w, [mix(PIT[0], 960, u), mix(PIT[1], 560, u)]);
-    ctx.restore();
+    ghost(ctx, lin(0, 0.08, u), (c) => bloom(c, 0, w, [mix(PIT[0], 960, u), mix(PIT[1], 560, u)]));
     return undefined;
   },
 });
@@ -199,15 +196,14 @@ const pageJoin = (a, b, last = 1) => (next) => ({
     flight(ctx, u, before, after, {
       a: from, b: to, m: [960, 500, 300], edge: (r) => plank(-r * 0.75, -r, r * 1.5, r * 2, 4),
       carrier(c, [x, y, r], v) {
-        const a0 = lin(0.02, 0.16, v) * (1 - lin(0.86, 0.98, v));
-        if (a0 <= 0) return;
         const flat = v < 0.5 ? mix(from[3], 1, s2(lin(0.04, 0.44, v))) : mix(1, to[3], s2(lin(0.56, 0.96, v)));
-        c.save();
-        c.globalAlpha *= a0;
-        c.translate(x, y);
-        c.scale(1, flat);
-        sheet(c, 0, -r, { size: (2 * r) / SHEET.h, lamp: [-500, -700], written: mix(1, last, s2(lin(0.3, 0.8, v))) });
-        c.restore();
+        ghost(c, lin(0.02, 0.16, v) * (1 - lin(0.86, 0.98, v)), (q) => {
+          q.save();
+          q.translate(x, y);
+          q.scale(1, flat);
+          sheet(q, 0, -r, { size: (2 * r) / SHEET.h, lamp: [-500, -700], written: mix(1, last, s2(lin(0.12, 0.52, v))) });
+          q.restore();
+        });
       },
     });
   },
@@ -523,7 +519,7 @@ function beyond(ctx, t, s) {
     const jump = 0.16 * Math.sin(Math.PI * lin(i - 1, i + 4, wave));
     dish(ctx, robots, u, 0, { r: 0.15, light: lit ? 'hall' : 'moon', lift: i < 5 ? 0 : jump });
   }, { first: START });
-  if (wave > 4 && wave < 51.5) halo(ctx, ...robots.spot(START + wave * PITCH, 0), 40 + 0.5 * robots.k(START + wave * PITCH), '#eaf6ff', 0.9, { grain: 0.2 });
+  halo(ctx, ...robots.spot(START + wave * PITCH, 0), 40 + 0.5 * robots.k(START + wave * PITCH), '#eaf6ff', 0.9 * at(t, s.w('already') - 0.35, 0.3, s2) * lin(52, 49, wave), { grain: 0.2 });
   for (const [name, T, text, side] of ends) {
     const [x, y] = T.spot(endOf(name), -side * 0.48);
     label(ctx, text, x + side * 98, y + 28, { size: 92, align: side < 0 ? 'right' : 'left', color: P.cream });
@@ -551,12 +547,13 @@ const plateToHorizon = (next) => ({
     flight(ctx, u, before, after, {
       a: [x, y, 0.15 * view.s], b: [...robots.spot(place, 0), across], m: [960, 500, 330],
       carrier(c, [px, py, r], v) {
-        c.save();
-        c.globalAlpha *= lin(0.03, 0.14, v) * (1 - lin(0.88, 1, v));
-        c.translate(px, py);
-        c.scale(1, mix(1, flat, s2(lin(0.56, 0.96, v))));
-        silverPlate(c, 0, 0, r);
-        c.restore();
+        ghost(c, lin(0.03, 0.14, v) * (1 - lin(0.88, 1, v)), (q) => {
+          q.save();
+          q.translate(px, py);
+          q.scale(1, mix(1, flat, s2(lin(0.56, 0.96, v))));
+          silverPlate(q, 0, 0, r);
+          q.restore();
+        });
       },
     });
   },
@@ -577,13 +574,11 @@ const moonToPlate = () => ({
       carrier(c, [x, y, r], v) {
         const share = s2(lin(0.3, 0.6, v));
         if (share < 1) moon(c, x, y, r, { glow: (1 - share) * lin(0.2, 0.42, v) }); // the night around it has its own glow until then
-        if (share <= 0) return;
-        c.save();
-        c.globalAlpha *= share * (1 - lin(0.86, 1, v));
         const china = matter('#5f6db4', '#a9b6ee', '#232c72', '#dfe6ff');
-        part(c, oval([x, y], r, r, 0, 90), china, [x + 300, y - 800], { edge: 0.04 });
-        part(c, oval([x, y], r * 0.56, r * 0.56, 0, 80), china, [x - 300, y + 800], { edge: 0.06 });
-        c.restore();
+        ghost(c, share * (1 - lin(0.86, 1, v)), (q) => {
+          part(q, oval([x, y], r, r, 0, 90), china, [x + 300, y - 800], { edge: 0.04 });
+          part(q, oval([x, y], r * 0.56, r * 0.56, 0, 80), china, [x - 300, y + 800], { edge: 0.06 });
+        });
       },
     });
   },

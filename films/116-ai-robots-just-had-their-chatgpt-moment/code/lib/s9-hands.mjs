@@ -1,18 +1,18 @@
-// The work that is left: 9.09 the surprises on her screen, 9.10 and 9.11 the man who frees a gripper on what was his forklift, 9.12 the torn box, 9.13 two pairs of hands and one golden line.
-import { clamp, form, H, halo, kf, limb, lin, mix, orb, osc, P, personF, personS, prng, q4, rgba, s2, scaled, sh, soft, spline, W } from '../../../../bausatz/index.mjs';
-import { came, cone, crate, EMBER, glowLines, graded, kept, KRAFT, lay, shining, STEELS, TAR, within } from './s9.mjs';
-import { footLights, hallOf, thin } from './s9-hall.mjs';
-import { eye } from './s1.mjs';
+// The work that is left: 9.09 the surprises on her screen, 9.13 two pairs of hands and one golden line. Between them stand the bench (s9-bench.mjs) and the torn box (s9-torn.mjs); the ways from one to the next are here.
+import { clamp, form, H, halo, kf, limb, lin, mix, orb, osc, P, prng, q4, rgba, s2, sh, soft, spline, W } from '../../../../bausatz/index.mjs';
+import { came, crate, EMBER, glowLines, graded, kept, KRAFT, lay, LILAC, mug, shining, STEELS, within } from './s9.mjs';
+import { ball, HOLE, puzzled, RIP, TORN, tornBox } from './s9-torn.mjs';
+import { bench, BENCH_SPRING } from './s9-bench.mjs';
 import { flight } from './s6-fly.mjs';
-import { armsOf, armTo } from './s6.mjs';
-import { along, blend, CAST, coil, coilOut, handS, handT, matter, oval, part, plank, put, robotS, ROBOT_STRIDE, SHELL, trail } from './signs.mjs';
+import { armsOf } from './s6.mjs';
+import { along, blend, CAST, coil, coilOut, handS, handT, matter, oval, part, plank, put, SHELL, steam, trail } from './signs.mjs';
 
 const HERS = armsOf(CAST.nightWoman);
 
 // ── 9.09 ──
 const PLAN = { x: 96, y: 62, w: 1728, h: 860 };
 /** Her screen in the frame, for the way that leads to it */
-export const HER_SCREEN = [W / 2, 500, 700];
+const HER_SCREEN = [W / 2, 500, 700];
 const COLS = Array.from({ length: 9 }, (_, i) => 246 + i * 178);
 const LEVELS = [[150, 214], [420, 214], [690, 160]];
 const plan = () => kept('plan', (c) => {
@@ -39,6 +39,8 @@ const presses = (s) => [s.w('job') + 0.28, s.w('surprises') + 0.3];
 /** The spring that is still standing at the end, as a circle */
 const leftOver = [SURPRISE[2][0], SURPRISE[2][1] - 74, 86];
 const tipOf = ([x, y], angle, size) => put([[-206, 42]], [x, y], angle, size)[0]; // wrist → finger tip, seen from the tip
+const nearMug = () => soft('s9 near mug', 420, 560, (c) => mug(c, 190, 500, 270, LILAC, [900, -300]), 7, 2);
+/** We look with her eyes: her screen, her hand, and out of focus in front of it her mug */
 function herScreen(ctx, t, s) {
   lay(ctx, plan());
   const [up, down] = [jumps(s), presses(s)];
@@ -71,12 +73,9 @@ function herScreen(ctx, t, s) {
   const wrist = tipOf(tip, angle, size);
   form(ctx, limb([[tip[0] + 26, tip[1] + 40], [wrist[0] + 60, wrist[1] + 90], [wrist[0] + 420, wrist[1] + 800]], [26, 90, 130]), rgba('#04142e', 0.42));
   handT(ctx, ...wrist, size, { who: HERS, pose: 'point', angle, lamp: [500, -200], arm: 700, armR: [38, 74] });
-  // her head from behind, close to us
-  ctx.drawImage(herHead(), -190 + 4 * osc(t, 1), 560 + 5 * osc(t, 1, 1, 1.3), 900, 900);
+  steam(ctx, 226, 690, 420, t, { strength: 0.8, strands: 1 });
+  ctx.drawImage(nearMug(), 40, 610, 420, 560);
 }
-const herHead = () => soft('s9 her head', 900, 900, (c) => {
-  personF(c, 330, 1880, 1800, { ...CAST.nightWoman, back: 1, turn: 0.4, l: 0, r: 1, shade: 1 });
-}, 9, 3);
 function glowRing(ctx, x, y, r, a, colour) {
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
@@ -90,227 +89,6 @@ function glowRing(ctx, x, y, r, a, colour) {
   }
   ctx.restore();
 }
-
-// ── 9.10 and 9.11: one place, first from close by ──
-const BENCH = 668; // height of the board
-const GRIP = [1150, BENCH - 128]; // where the gripper's wrist is held
-const LIGHT = [1130, 220];
-const PAINT = matter('#96604c', '#ffcf8c', '#3a2450', '#fff0c8');
-const RUBBER = matter('#1b1d48', '#6a6396', '#090a28', '#ffd9a8');
-const corner = () => kept('workshop', (c) => {
-  graded(c, (x, y) => 0.12 + 0.66 * Math.exp(-((Math.hypot((x - 1130) / 1.25, y - 440) / 520) ** 1.7)), [[0, '#0b1038'], [0.35, '#2a2560'], [0.65, '#7a4a66'], [0.88, '#d8946a'], [1, '#ffd79a']]);
-  graded(c, (x, y) => 0.1 + 0.55 * Math.exp(-(((x - 1080) / 620) ** 2) - ((y - 980) / 90) ** 2), [[0, '#080c30'], [0.5, '#4a3260'], [1, '#d8946a']], { from: 936 });
-  form(c, plank(-100, 926, W + 200, 14), '#1a1a4a');
-  // what the walls keep: the roof cage, the steering wheel
-  for (const [a, b] of [[[60, 936], [128, 250]], [[330, 936], [364, 250]], [[128, 250], [364, 250]], [[110, 420], [356, 420]]]) part(c, limb([a, b], [13, 13]), PAINT, LIGHT, { edge: 0.12 });
-  for (let i = 1; i < 6; i++) part(c, limb([[128 + i * 40, 250], [122 + i * 40, 420]], [6, 6]), PAINT, LIGHT);
-  form(c, plank(545, 214, 20, 46, 6), '#1a1a4a');
-  c.lineCap = 'round';
-  for (const [w, tint] of [[24, '#141440'], [15, '#6a5a94']]) {
-    c.lineWidth = w;
-    c.strokeStyle = tint;
-    c.beginPath();
-    c.arc(555, 330, 84, 0, 7);
-    for (const a of [-0.5, 1.6, 3.65]) { c.moveTo(555, 330); c.lineTo(555 + 80 * Math.cos(a), 330 + 80 * Math.sin(a)); }
-    c.stroke();
-  }
-  part(c, oval([555, 330], 24), PAINT, LIGHT);
-  part(c, oval([600, 262], 12), matter('#c98a5a', '#ffe0a0', '#5c3450'), LIGHT, { edge: 0.2 });
-  // the mast with its chains, it still stands and still carries
-  for (const x of [1560, 1690]) part(c, plank(x, -110, 46, 1060, 4), PAINT, LIGHT, { edge: 0.12 });
-  for (const x of [1606, 1668]) for (let y = -100; y < 610; y += 26) form(c, plank(x, y, 12, 17, 4), '#8a7ab0', sh(x, y, x + 14, y, '#ffe0b0', 0.6));
-  for (const y of [30, 300]) part(c, plank(1550, y, 196, 34, 6), PAINT, LIGHT);
-  part(c, plank(1540, BENCH - 90, 216, 40, 6), STEELS, LIGHT, { edge: 0.1 });
-  part(c, plank(1540, BENCH + 50, 216, 40, 6), STEELS, LIGHT, { edge: 0.1 });
-  part(c, plank(1520, BENCH - 100, 38, 210, 6), STEELS, LIGHT, { edge: 0.2 });
-  // its body on the right, half dismantled
-  part(c, [[1760, 946], [1760, 600], [1830, 520], [2030, 520], [2030, 946]], PAINT, LIGHT, { edge: 0.05 });
-  form(c, plank(1800, 640, 200, 130, 14), '#191846');
-  part(c, oval([1846, 906], 84), RUBBER, LIGHT, { edge: 0.08 });
-  part(c, oval([1846, 906], 38), PAINT, LIGHT, { edge: 0.1 });
-  // the forks and on them the board
-  part(c, [[1530, BENCH + 22], [1530, BENCH + 52], [900, BENCH + 44], [900, BENCH + 32]], STEELS, LIGHT, { edge: 0.18 });
-  form(c, plank(880, BENCH + 24, 660, 14), rgba('#0b0d30', 0.6));
-  part(c, plank(872, BENCH, 676, 27, 4), matter('#9a6248', '#ffd293', '#44264c', '#fff0c4'), LIGHT, { edge: 0.12 });
-  for (const [x, w, h, tint] of [[1330, 66, 84, '#5a78b4'], [1406, 46, 62, '#8a5a86'], [1466, 54, 96, '#4a4a8c']]) part(c, plank(x, BENCH - h, w, h, 5), matter(tint, '#ffe0a8', '#241c52', '#fff4d0'), LIGHT);
-  part(c, plank(GRIP[0] - 62, BENCH - 74, 124, 74, 8), STEELS, LIGHT, { edge: 0.12 });
-  part(c, plank(GRIP[0] - 78, BENCH - 46, 156, 22, 8), STEELS, LIGHT, { edge: 0.12 });
-  // the lamp, clamped to the mast
-  part(c, limb([[1560, 130], [1400, 96], [1230, 40], [1140, 96]], [9, 9]), STEELS, [1130, 700]);
-  part(c, [[1096, 92], [1184, 92], [1236, 178], [1044, 178]], matter('#3a4a94', '#8fa0f0', '#131a4c', '#ffe9b8'), [900, -200], { edge: 0.1 });
-  form(c, oval([1140, 178], 95, 13), '#fff6d8');
-  cone(c, [1140, 182, 92], [1130, BENCH, 270], { colour: '#ffdf9c', a: 0.42 });
-});
-/** The driver's seat of the forklift, bolted to the floor on its spring. Its middle is x */
-function driverSeat(ctx, x) {
-  form(ctx, oval([x, 940], 170, 15), rgba('#080c30', 0.6));
-  part(ctx, plank(x - 96, 912, 200, 24, 6), STEELS, LIGHT, { edge: 0.12 });
-  coil(ctx, [x + 4, 910], [x + 4, 806], 46, { turns: 4, wire: 13, light: STEELS, lamp: LIGHT });
-  part(ctx, plank(x - 90, 790, 190, 22, 6), PAINT, LIGHT);
-  part(ctx, put(plank(-118, -30, 236, 60, 26), [x + 4, 768], -0.03), RUBBER, LIGHT, { edge: 0.12 });
-  part(ctx, limb([[x - 104, 760], [x - 142, 640], [x - 156, 500]], [30, 38, 30]), RUBBER, LIGHT, { edge: 0.12 });
-  for (let i = 0; i < 3; i++) form(ctx, limb([[x - 100 - i * 13 + 8, 716 - i * 74], [x - 150 - i * 11, 724 - i * 74]], [2.5, 2.5]), '#6a6396');
-  part(ctx, limb([[x - 96, 668], [x - 20, 656], [x + 16, 664]], [12, 12]), PAINT, LIGHT); // arm rest with the hydraulic levers
-  for (let i = 0; i < 3; i++) {
-    part(ctx, limb([[x - 26 + i * 18, 656], [x - 20 + i * 18, 612]], [3.5, 3.5]), STEELS, LIGHT);
-    part(ctx, oval([x - 20 + i * 18, 606], 9), matter('#c98a5a', '#ffe0a0', '#5c3450'), LIGHT, { edge: 0.2 });
-  }
-}
-const MAN = [798, 948, 800];
-const freedAt = (s) => s.w('jammed') + 0.06;
-/** The gripper in its vice. open 0..1, taped 0..1 = how much of the tape still holds it */
-function gripper(ctx, t, open, jolt = 0) {
-  handS(ctx, GRIP[0] + 3 * jolt, GRIP[1], 1.06, { who: SHELL.hall, pose: blend('closed', 'reach', open), angle: -Math.PI / 2 + 0.05 * jolt, lamp: LIGHT, arm: 70, armR: [34, 36], light: { shade: 0.8 } });
-}
-const TAPE = matter('#b98a5c', '#ffe2ae', '#6a4256', '#fff6da');
-function tapeRound(ctx, held) { // three turns of parcel tape round the fingers
-  [[-122, 0.1], [-96, -0.08], [-146, 0.02]].forEach(([dy, lean], i) => {
-    const share = clamp(held * 3 - i);
-    if (share <= 0) return;
-    const w = 128 * share;
-    part(ctx, put(plank(-62, -14, w, 28, 3), [GRIP[0] + 6, GRIP[1] + dy], lean), TAPE, LIGHT, { edge: 0.12 });
-  });
-}
-function workshop(ctx, t, s) {
-  const free = freedAt(s);
-  const drive = s.w('drive');
-  const back = q4(lin(drive - 0.55, drive + 1.0, t));
-  const zoom = mix(1.92, 1.0, back) * (1 + 0.025 * lin(s.a - 0.6, drive - 0.4, t) * (1 - back));
-  const focus = [mix(1085, 960, back), mix(520, 540, back)];
-  ctx.save();
-  ctx.translate(960, 540);
-  ctx.scale(zoom, zoom);
-  ctx.translate(-focus[0], -focus[1]);
-  lay(ctx, corner());
-  halo(ctx, 1140, 190, 210 + 5 * osc(t, 2), '#ffe2a4', 0.5);
-  // he pulls three times, then it comes off
-  const start = s.w('fixes') - 0.35;
-  const pull = lin(start, free, t);
-  const tug = pull < 1 ? 0.5 - 0.5 * Math.cos(2 * Math.PI * pull * 3) : 0;
-  const held = pull < 1 ? 1 - Math.floor(pull * 3) / 3 - (1 / 3) * s2(lin(0.5, 1, (pull * 3) % 1)) : 0;
-  const off = came(t, free, 0.35);
-  const open = clamp(0.06 * tug + (t > free ? coilOut(t, free, { freq: 2.4, damp: 5 }) : 0));
-  const grip = [mix(GRIP[0] - 74 - 60 * tug - 40 * pull, GRIP[0] - 176, off), mix(GRIP[1] - 104 - 26 * tug, GRIP[1] + 22, off) + 4 * osc(t, 1)];
-  const lean = 0.05 + 0.05 * tug - 0.09 * off;
-  const man = { ...CAST.benchMan, t, sit: 1, arms: 'none', bow: 0.16 - lean, nod: mix(-0.35, -0.12, off), turn: 1, l: 0.2, r: 1, shade: 0.7, front: 0.6 };
-  driverSeat(ctx, MAN[0] - 24);
-  armTo(ctx, MAN, CAST.benchMan, [GRIP[0] - 70, GRIP[1] + 34], { from: [16, -524], bend: -1, pose: 'cup', lamp: LIGHT, dim: 0.35 });
-  personS(ctx, ...MAN, man);
-  gripper(ctx, t, open, t > free ? Math.exp(-5 * (t - free)) * Math.sin(22 * (t - free)) : 0.7 * tug);
-  tapeRound(ctx, held);
-  if (t > free) { // the spring that belongs into it can move again
-    coil(ctx, [GRIP[0] + 2, GRIP[1] - 58], [GRIP[0] + 4, GRIP[1] - 58 - 52 * open], 23, { turns: 4, wire: 8, lamp: LIGHT });
-  } else coil(ctx, [GRIP[0] + 2, GRIP[1] - 58], [GRIP[0] + 2, GRIP[1] - 80], 23, { turns: 4, wire: 6, lamp: LIGHT });
-  // the tape between the gripper and his hand, and then it hangs from his hand
-  const root = [GRIP[0] - 52, GRIP[1] - 96 - 26 * held];
-  const loose = [grip[0] - 30 + 22 * osc(t, 1, 0, 3), grip[1] + 190];
-  const end = [mix(root[0], loose[0], off), mix(root[1], loose[1], off)];
-  const bow = mix(18 * (1 - tug), 60, off);
-  const strip = spline([[grip[0] + 6, grip[1] + 6], [mix(grip[0], end[0], 0.5) + bow * 0.4, mix(grip[1], end[1], 0.5) + bow * (1 - off)], end], 24);
-  part(ctx, limb(strip, [11, 12, 11], 40), TAPE, LIGHT, { edge: 0.16 });
-  armTo(ctx, MAN, CAST.benchMan, grip, { from: [-12, -524], bend: -1, pose: 'pinch', lamp: LIGHT });
-  ctx.restore();
-}
-/** The open gripper at the end of 9.11, as a circle in the frame */
-const OPENED = [GRIP[0], GRIP[1] - 92, 120];
-
-// ── 9.12 ──
-const A = eye({ at: [0, -4.4], h: 1.2, yh: 452, f: 1650 });
-const AISLE = [[33, 57], [0.4, 28]];
-const aisle = () => kept('aisle', (c) => {
-  hallOf(c, A, 'dark', { blocks: AISLE });
-  graded2(c);
-});
-const graded2 = (c) => form(c, plank(-100, 560, W + 200, 640), null, orb(760, 960, 760, '#2f63a8', 0.34, 1.1));
-const TORN = [702, 958, 470]; // foot and width of the box
-/** The torn side as a ragged hole, in units of its width */
-const RIP = [[-0.36, -0.7], [-0.2, -0.78], [-0.12, -0.66], [0.04, -0.72], [0.12, -0.56], [0.22, -0.5], [0.16, -0.36], [0.26, -0.2], [0.12, -0.12], [0.02, -0.02], [-0.14, -0.05], [-0.26, 0], [-0.3, -0.18], [-0.42, -0.3], [-0.34, -0.46]];
-export function tornBox(ctx, x, y, w, { light = KRAFT.night, lamp = [x + 500, y - 900], balls = true, angle = 0 } = {}) {
-  const h = w * 0.8;
-  const spot = (px, py) => put([[px * w, py * w]], [x, y], angle)[0];
-  crate(ctx, x, y, w, h, { light, lamp, angle, label: false });
-  const hole = RIP.map(([px, py]) => spot(px, py));
-  form(ctx, hole, '#0a0d30', sh(...spot(-0.3, -0.7), ...spot(0.1, -0.2), '#2a2358', 0.6));
-  if (balls) {
-    within(ctx, (c) => hole.forEach(([hx, hy], i) => c[i ? 'lineTo' : 'moveTo'](hx, hy)), () => {
-      const random = prng(9120);
-      for (let i = 0; i < 26; i++) ball(ctx, ...spot(-0.4 + 0.64 * random(), -0.02 - 0.36 * random()), w * 0.052, lamp);
-    });
-  }
-  // flaps of cardboard that hang out of the tear
-  const flap = (points, tint) => form(ctx, points.map(([px, py]) => spot(px, py)), tint, sh(...spot(points[0][0], points[0][1]), ...spot(points[2][0], points[2][1]), light.hot, 0.5));
-  flap([[-0.36, -0.7], [-0.2, -0.78], [-0.3, -0.92], [-0.45, -0.82]], light.lit);
-  flap([[0.12, -0.56], [0.22, -0.5], [0.36, -0.62], [0.24, -0.7]], light.ground);
-  flap([[-0.3, -0.18], [-0.26, 0], [-0.46, 0.05], [-0.45, -0.1]], light.lit);
-  flap([[0.12, -0.12], [0.02, -0.02], [0.18, 0.05], [0.28, -0.04]], light.ground);
-}
-const CELLULOID = matter('#d8dcf6', '#ffffff', '#6f78bc', '#ffffff');
-export function ball(ctx, x, y, r, lamp = [960, -400]) {
-  part(ctx, oval([x, y], r, r, 0, r > 40 ? 80 : 40), CELLULOID, lamp, { edge: 0.1, wrap: 0.5, dark: 0.55 });
-}
-// Most of them roll down the aisle into the dark, a few hop towards us
-const BALLS = (() => {
-  const random = prng(9121);
-  return Array.from({ length: 62 }, (_, i) => {
-    const away = i % 7 !== 3;
-    return { away, late: 0.075 * i + 0.2 * random(), x0: -0.6 + 0.34 * random(), x1: -0.25 + 0.75 * random(), v: away ? 1.7 + 2.4 * random() : 0.6 + 0.4 * random(), hop: 0.2 + 0.34 * random() };
-  });
-})();
-function rolling(ctx, t, from, near) {
-  const all = BALLS.flatMap((one) => {
-    const age = t - from - one.late;
-    if (age <= 0) return [];
-    const turned = s2(lin(0.15, 0.9, age));
-    const z = one.away ? -0.32 + one.v * Math.max(0, age - 0.3) ** 1.25 : -0.3 - one.v * age;
-    if (z < -3.6) return [];
-    const bounce = one.hop * Math.exp(-(one.away ? 1.1 : 0.35) * age) * Math.abs(Math.cos(5.2 * age)) + 0.055;
-    return [{ x: mix(one.x0, one.away ? one.x1 : one.x0 + 1.1 * (one.x1 - 0.1), turned), z, y: bounce }];
-  }).sort((a, b) => b.z - a.z);
-  for (const { x, y, z } of all) {
-    if (near !== (z < 0.1)) continue;
-    const k = A.size(x, z);
-    const [px, floor] = A.to(x, 0, z);
-    const r = 0.055 * k;
-    if (px < -200 || px > W + 200) continue;
-    form(ctx, oval([px + r * 0.3, floor], r * 1.1, r * 0.24), rgba('#04061c', 0.5));
-    ball(ctx, px, A.to(x, y, z)[1], r, [1200, 200]);
-  }
-}
-/** The clock under the roof: a dark board, its figures light up on their word */
-function clock(ctx, t, on) {
-  const x = 720;
-  for (const dx of [-160, 150]) form(ctx, plank(x + dx, -110, 8, 190), '#0a1040');
-  part(ctx, plank(x - 270, 78, 540, 176, 16), TAR, [x, 900], { edge: 0.05 });
-  form(ctx, plank(x - 248, 100, 496, 132, 8), '#060a26');
-  if (on > 0) halo(ctx, x, 166, 460, P.amber, 0.3 * on, { flat: 0.6 });
-  shining(ctx, '2:00 AM', x, 212, { size: 134, a: on });
-}
-function puzzled(ctx, t, s) {
-  const slow = 1 + 0.045 * s2(lin(s.a - 0.5, s.b + 0.3, t));
-  scaled(ctx, 900 * (1 - slow), 700 * (1 - slow), slow, (c) => {
-    lay(c, aisle());
-    glowLines(c, footLights(A, AISLE), { w: thin });
-    clock(c, t, came(t, s.w('two') - 0.04, 0.22));
-    const meets = s.w('meets');
-    const walk = lin(s.a - 0.9, meets - 0.1, t);
-    const x = mix(1980, 1246, 1 - (1 - walk) ** 1.5);
-    const stop = came(t, meets - 0.45, 0.5);
-    const cannot = s.w("can't");
-    const wonder = s2(lin(cannot - 0.35, cannot + 0.1, t)) - s2(lin(cannot + 0.75, cannot + 1.1, t));
-    const ask = came(t, meets + 0.1, 0.5);
-    rolling(c, t, s.a - 0.55, false);
-    tornBox(c, ...TORN, { light: KRAFT.night, lamp: [1500, 100] });
-    halo(c, x, 960, 420, P.c2, 0.45, { flat: 0.3 });
-    form(c, oval([x, 962], 200, 20), rgba('#04061c', 0.5));
-    const hold = 14 * osc(t, 1, 0, 1.4);
-    robotS(c, x, 962, 780, { who: SHELL.moon, lamp: [900, 0], flip: true, ph: -x / (ROBOT_STRIDE * 780), amp: 1 - stop, mind: 0.75 + 0.25 * osc(t, 1, 0, 3) * ask, bow: 0.2 * ask, nod: 0.34 * ask + 0.2 * wonder, look: mix(1, 0.62, wonder),
-      near: { to: [mix(230, 330, ask) + 26 * wonder, mix(-560, -500, ask) + hold - 40 * wonder], bend: 1, pose: blend('rest', 'reach', ask), angle: 0.5 - 0.3 * wonder },
-      far: { to: [mix(210, 320, ask) - 40 * wonder, mix(-540, -620, ask) - hold], bend: 1, pose: blend('rest', 'reach', ask), angle: 0.3 } });
-    rolling(c, t, s.a - 0.55, true);
-  });
-}
-/** His open gripper when 9.12 begins to be seen: there he is still on his way, so the way in looks at the hole in the box */
-const HOLE = [TORN[0] - 0.08 * TORN[2], TORN[1] - 0.38 * TORN[2], 150];
 
 // ── 9.13 ──
 const SLAB = [486, 104]; // the floor between them: upper edge, thickness
@@ -369,7 +147,7 @@ function together(ctx, t, s) {
   const breathing = 3 * osc(t, 1);
   // what is touched: above only light, below the thing itself
   lightBox(ctx, box[0], box[1] + up, box[2], 0.55 + 0.45 * takes);
-  tornBox(ctx, box[0], box[1] + LOWER + up, box[2], { light: KRAFT.warm, lamp: [960, 300], angle: 0 });
+  tornBox(ctx, box[0], box[1] + LOWER + up, box[2], { light: KRAFT.warm, lamp: [960, 300], sunk: 0.13 });
   // balls that still fell until the hand was there
   const caught = s.w('through');
   const random = prng(9131);
@@ -380,7 +158,7 @@ function together(ctx, t, s) {
     if (age < 0 || born > caught) continue;
     const y = Math.min(964, 884 + 700 * age * age);
     const x = 806 - 60 * age - v * Math.max(0, age - 0.2);
-    if (x > -40) ball(ctx, x, y - (y >= 963 ? 60 * Math.abs(Math.sin(7 * (age - 0.34))) * Math.exp(-2.6 * (age - 0.34)) : 0), 20, [960, 300]);
+    if (x > -40) ball(ctx, x, y - (y >= 963 ? 60 * Math.abs(Math.sin(7 * (age - 0.34))) * Math.exp(-2.6 * (age - 0.34)) : 0), 20);
   }
   const hands = (dy, who, warm) => {
     const lamp = [960, dy ? 340 : -200];
@@ -409,8 +187,7 @@ export const bookToScreen = (DISC) => () => ({ k: 'fn', lead: 0.5, dur: 1.2, fn(
     } });
 } });
 const springToSpring = () => ({ k: 'fn', lead: 0.42, dur: 1.1, fn(ctx, u, before, after) {
-  const b = [960 + (GRIP[0] + 2 - 1085) * 1.92, 540 + (GRIP[1] - 90 - 520) * 1.92, 120];
-  flight(ctx, u, before, after, { a: leftOver, b, m: [960, 540, 400],
+  flight(ctx, u, before, after, { a: leftOver, b: BENCH_SPRING, m: [960, 540, 400],
     carrier: (c, [x, y, r], v) => {
       const a = lin(0.02, 0.12, v) * (1 - lin(0.72, 0.95, v));
       if (a <= 0) return;
@@ -422,12 +199,21 @@ const springToSpring = () => ({ k: 'fn', lead: 0.42, dur: 1.1, fn(ctx, u, before
       c.restore();
     } });
 } });
-const gripToBox = () => ({ k: 'fn', lead: 0.42, dur: 1.15, fn(ctx, u, before, after) {
-  flight(ctx, u, before, after, { a: OPENED, b: HOLE, m: [940, 560, 520] });
+const gripToBox = (OPENED) => () => ({ k: 'fn', lead: 0.42, dur: 1.15, fn(ctx, u, before, after) {
+  flight(ctx, u, before, after, { a: OPENED, b: HOLE, m: [940, 560, 520],
+    carrier: (c, [x, y, r], v) => { // the first ball drops into the open hand, and behind it lie all the others
+      const down = lin(0.02, 0.22, v);
+      const a = lin(0.02, 0.05, v) * (1 - s2(lin(0.37, 0.46, v)));
+      if (a <= 0) return;
+      c.save();
+      c.globalAlpha *= a;
+      ball(c, x, y - 4.2 * r * (1 - down ** 2), r * mix(0.42, 1.02, s2(lin(0.12, 0.35, v))));
+      c.restore();
+    } });
 } });
 /** We sink with the box: his storey becomes the lower half of the picture, hers comes in above it */
 const storeyDown = () => ({ k: 'fn', lead: 0.45, dur: 1.2, fn(ctx, u, before, after) {
-  const from = [TORN[0], TORN[1] - 188, 235];
+  const from = [TORN[0], TORN[1] - 0.4 * TORN[2], TORN[2] / 2];
   flight(ctx, u, before, after, { a: from, b: [960, 420 + LOWER - 160, 200], m: [900, 640, 420], beyond: true, edge: (r) => plank(-r, -r * 0.8, 2 * r, 1.6 * r) });
 } });
 /** The golden line runs on to both sides, and where it lies the morning opens */
@@ -445,7 +231,7 @@ const lineToMorning = () => ({ k: 'fn', lead: 0.32, dur: 1.2, fn(ctx, u, before,
 
 export const partHands = [
   { id: '9.09', draw: herScreen, out: springToSpring },
-  { id: '9.10', draw: workshop, out: gripToBox },
+  bench(gripToBox),
   { id: '9.12', draw: puzzled, out: storeyDown },
   { id: '9.13', draw: together, out: lineToMorning },
 ];

@@ -1,7 +1,7 @@
 // 5.11 to 5.17: a black ball that answered silly questions becomes a colleague, the robot at your stove turns its head, three grains have popped in the lab, and a curve of bare metal does not hold a single plate.
 import { at, bk, clamp, even, form, halo, limb, lin, memo, mix, morph, P, personS, plate, prng, q4, resample, ring, s2, scaled, sh, spline, trace, type, W, widthOf } from '../../../../bausatz/index.mjs';
 import { AT_THE_STOVE, capsule, CAST, cup, giant, GOLD, handS, kernel, matter, mindDisc, other, oval, part, plank, popped, put, SHELL, skillet } from './signs.mjs';
-import { flight, pool, wander, WOOD } from './s4.mjs';
+import { flight, ghost, ghostDisc, leanIn, pool, wander, WOOD } from './s4.mjs';
 import { GRAIN } from './s5-guest.mjs';
 
 // ── 5.11: the toy ──
@@ -99,11 +99,7 @@ const cornToBall = (next) => ({
       carrier(c, [x, y, r], v) {
         const dark = s2(lin(0.3, 0.55, v));
         if (dark < 1) popped(c, x, y, r * 2, { seed: 21, angle: v * 5, lamp: [960, 1500] });
-        if (dark <= 0) return;
-        c.save();
-        c.globalAlpha *= dark;
-        oracle(c, x, y, r, roll + (v - 1) * 7);
-        c.restore();
+        ghost(c, dark, (q) => oracle(q, x, y, r, roll + (v - 1) * 7));
       },
     });
   },
@@ -112,6 +108,7 @@ const cornToBall = (next) => ({
 // ── 5.12: the robot at your stove ──
 const GIANT = { x: 800, y: 1070, h: 900 };
 const FLAME = [1376, 756];
+const HOT_PAN = [1392, 716, 150];
 const hearth = () => memo('hearth', () => plate(W + 200, 1280, (x, y) => 0.98 * Math.exp(-((Math.hypot((x - 1480) / 900, (y - 730) / 620)) ** 1.35)), [[0, '#070923'], [0.3, '#1a1a4c'], [0.6, '#4b3060'], [0.85, '#a4604c'], [1, '#e8a45c']], { grain: 0.3 }));
 /** The speech bubble round his head, its tail points to your table. Origin = his head */
 const OUTLINE = even([[-250, 30], [-252, -90], [-110, -140], [130, -140], [262, -90], [264, 60], [180, 190], [-30, 206], [-130, 204, 1], [-330, 330, 1], [-216, 150, 1]], 200, 0.5);
@@ -134,7 +131,9 @@ function earAt(ctx, t, s) {
   return ear;
 }
 
-function firstChat(ctx, t, s) {
+/** Once he looks at your table, the camera leans in on the pan, through which it leaves */
+const firstChat = (ctx, t, s) => leanIn(ctx, HOT_PAN, t, s.w('kitchen') + 0.2, 0.025, (c) => stove(c, t, s));
+function stove(ctx, t, s) {
   ctx.drawImage(hearth(), -100, -100);
   const wood = matter('#2a2458', '#e0915a', '#0c0c34', '#ffd8a0');
   for (const x of [-20, 180, 1240, 1450, 1660]) {
@@ -186,12 +185,7 @@ const discToEar = (next) => ({
   fn(ctx, u, before, after, t) {
     flight(ctx, u, before, after, {
       a: BALL, b: [...earAt(ctx, t, next.s), 34], m: [900, 480, 330],
-      carrier(c, [x, y, r], v) {
-        c.save();
-        c.globalAlpha *= lin(0, 0.12, v) * (1 - lin(0.88, 1, v));
-        mindDisc(c, x, y, r, { on: 1, turn: t * 0.7, lamp: [x + 500, y + 300] });
-        c.restore();
-      },
+      carrier: (c, [x, y, r], v) => ghostDisc(c, lin(0, 0.12, v) * (1 - lin(0.88, 1, v)), [x, y, r], { turn: t * 0.7, lamp: [x + 500, y + 300] }),
     });
   },
 });
@@ -267,7 +261,7 @@ function inTheLabs(ctx, t, s, { rim = true } = {}) {
 const panToDome = () => ({
   k: 'fn', lead: 0.45, dur: 1.15,
   fn(ctx, u, before, after) {
-    flight(ctx, u, before, after, { a: [1392, 716, 150], b: [LAB_PAN.x, DOME.foot - 90, 180], m: [960, 560, 420], swap: 0.16 });
+    flight(ctx, u, before, after, { a: HOT_PAN, b: [LAB_PAN.x, DOME.foot - 90, 180], m: [960, 560, 420], swap: 0.16 });
   },
 });
 
@@ -294,8 +288,18 @@ function sidePlate(ctx, x, y, w, angle) {
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(angle);
-  part(ctx, even([[-w / 2, -w * 0.13], [-w * 0.3, -w * 0.02], [-w * 0.2, 0, 1], [w * 0.2, 0, 1], [w * 0.3, -w * 0.02], [w / 2, -w * 0.13], [w * 0.3, -w * 0.07], [0, -w * 0.05], [-w * 0.3, -w * 0.07]], 80), CHINA, [-300, -700], { edge: 0.14 });
-  form(ctx, oval([0, -w * 0.128], w / 2, w * 0.035, 0, 50), '#ffffff', sh(-w / 2, 0, w / 2, 0, '#a9b6d8', 0.6));
+  const lamp = [-300, -700];
+  const high = w * 0.17;
+  part(ctx, plank(-w * 0.19, -w * 0.045, w * 0.38, w * 0.045, w * 0.012), CHINA, lamp, { edge: 0.2 });
+  part(ctx, even([[-w / 2, -high, 1], [-w * 0.44, -high * 0.62], [-w * 0.27, -high * 0.24], [0, -high * 0.17], [w * 0.27, -high * 0.24], [w * 0.44, -high * 0.62], [w / 2, -high, 1]], 80), CHINA, lamp, { edge: 0.1 });
+  // we look a little into it: rim, blue line, hollow
+  part(ctx, oval([0, -high], w / 2, w * 0.078, 0, 70), CHINA, lamp, { edge: 0.08 });
+  ctx.lineWidth = w * 0.014;
+  ctx.strokeStyle = '#4f74c4';
+  ctx.beginPath();
+  ctx.ellipse(0, -high, w * 0.43, w * 0.064, 0, 0, 7);
+  ctx.stroke();
+  part(ctx, oval([0, -high + w * 0.004], w * 0.32, w * 0.046, 0, 60), CHINA, [300, 700], { edge: 0.05, wrap: 0.3 });
   ctx.restore();
 }
 
@@ -481,11 +485,12 @@ const letterToPlate = () => ({
     flight(ctx, u, before, after, {
       a: letterAt(ctx), b: [PLATE_START[0], PLATE_START[1], 150], m: [960, 500, 390],
       carrier(c, [x, y, r], v) {
-        c.save();
-        c.globalAlpha *= s2(lin(0.25, 0.5, v)) * (1 - lin(0.92, 1, v));
-        c.translate(x, y);
-        plateFace(c, r);
-        c.restore();
+        ghost(c, s2(lin(0.25, 0.5, v)) * (1 - lin(0.92, 1, v)), (q) => {
+          q.save();
+          q.translate(x, y);
+          plateFace(q, r);
+          q.restore();
+        });
         const ink = 1 - s2(lin(0.3, 0.55, v));
         if (ink <= 0) return;
         c.save();
@@ -768,7 +773,9 @@ function smallHome(ctx, hx, hy, lit) {
   form(ctx, plank(hx - 16, hy - 40, 30, 42), '#5a3350', sh(hx + 14, 0, hx - 10, 0, P.g2, 0.6));
 }
 
-function inBetween(ctx, t, s, { metal = true } = {}) {
+/** When all three stand, the camera leans in on them until the hard cut */
+const inBetween = (ctx, t, s, options) => leanIn(ctx, [1100, LINE], t, s.w('stands') + 0.2, 0.025, (c) => threeGuards(c, t, s, options));
+function threeGuards(ctx, t, s, { metal = true } = {}) {
   ctx.drawImage(night(), -100, -100);
   form(ctx, plank(-140, LINE - 26, W + 280, 600), '#0b1240', sh(300, LINE, 700, 1100, '#2c4688', 0.55), sh(1760, LINE - 20, 1300, 960, '#8a5a50', 0.5));
   smallHome(ctx, 1724, LINE - 18, 0.55 + 0.45 * at(t, s.w('home') - 0.15, 0.4, s2));

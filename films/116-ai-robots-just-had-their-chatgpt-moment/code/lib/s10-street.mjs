@@ -1,46 +1,60 @@
 // 10.32 to the last frame: dawn in your street. The long table runs to the sun, everybody sits down, the robots serve. One place is free, its card says YOU and then SUBSCRIBE. The pepper mill gives a corner its light, stays with SOON, a note is pinned to the cloth, and the picture rests for fifteen seconds.
-import { art, circlePts, clamp, dress, even, flatLook, form, H, halo, kf, lin, mix, orb, osc, P, personS, plate, prng, rgba, ring, s2, scaled, sh, stage, STRIDE, type, W, xo } from '../../../../bausatz/index.mjs';
+import { art, circlePts, clamp, dress, even, flatLook, form, H, halo, kf, lin, mix, mixHex, orb, osc, P, personS, plate, prng, rgba, ring, s2, scaled, sh, stage, STRIDE, type, W, xo } from '../../../../bausatz/index.mjs';
 import { capsule, card, CAST, cloth, cup, cutlery, dish, flatMatter, glass, GOLD, handS, LINEN, matter, other, oval, part, plank, robotF, ROBOT_STRIDE, SHELL, steam, tableOn, YOURS } from './signs.mjs';
 import { falling, pepperMill } from './s4.mjs';
 import { needle } from './s4-people.mjs';
 import { flight } from './s6-fly.mjs';
 import { chefHat } from './s8.mjs';
 import { come, DAWN } from './s10.mjs';
+import { openHands, palmSpot } from './s10-giant.mjs';
 
 // ── the street in metres: the table begins at Z = 0 and runs away from us ──
 const WIDE = 1.3;
 const CURB = 4.7; // the walls of the houses stand this far left and right
 const LONG = 90;
 const HOUSES = [
-  { from: -4, to: 3.4, high: 7.4, colour: '#a07a9c', panes: 2 }, { from: 3.4, to: 9.4, high: 6.3, colour: '#bd8897', panes: 2 },
-  { from: 9.4, to: 17, high: 7.9, colour: '#a87c9c', panes: 3 }, { from: 17, to: 30, high: 6.6, colour: '#c9959a', panes: 4 },
+  { from: -4, to: 3.4, high: 7.4, colour: '#5b4088', panes: 2 }, { from: 3.4, to: 9.4, high: 6.3, colour: '#764a80', panes: 2 },
+  { from: 9.4, to: 17, high: 7.9, colour: '#654282', panes: 3 }, { from: 17, to: 30, high: 6.6, colour: '#8a5a80', panes: 4 },
 ];
+const START = { h: 1.42, d: -6.4, yh: 486 }; // the first look, over the far half of the table
+const WHOLE = { h: 2.62, d: 3.9, yh: 392 }; // everybody is in the picture
 /** When things happen, in seconds of the film */
 const beats = (s) => {
   const said = (id, word) => s.T.G(word, 0, s.r(id) - 0.25);
   return {
-    dawn: s.r('10.32'), goal: said('10.32', 'goal'), will: s.r('10.33'), subscribe: said('10.34', 'subscribe'), learn: said('10.35', 'learn'), made: said('10.35', 'made'),
+    dawn: s.r('10.32'), kitchen: said('10.32', 'kitchen'), job: said('10.32', 'job'), will: s.r('10.33'), subscribe: said('10.34', 'subscribe'), learn: said('10.35', 'learn'), made: said('10.35', 'made'),
     share: said('10.36', 'share'), soon: said('10.36', 'soon'), list: said('10.37', 'waitlist'), pinned: said('10.37', 'pinned'), comment: said('10.37', 'comment'),
   };
 };
-const LAST = { h: 2.02, d: 3.62, yh: 400 }; // the camera of the last picture
+const LAST = { h: 2.02, d: 3.62, yh: 340 }; // the camera of the last picture
 const F = 1100;
-/** Where the camera is: it rises, goes down to the free place, steps back, comes to the mill, looks at the note, and rests */
+/** 0..1 of the long way back along the table: it begins when the picture has arrived, and at “kitchen” all of the table is there */
+const back = (t, b) => { const u = lin(b.dawn + 1.1, b.kitchen + 0.2, t); return 0.4 * u + 0.6 * s2(u); };
+/** Where the camera is: back over the table past everybody, down to the free place, a step back, to the mill, to the note, and it rests */
 function cameraAt(t, b) {
+  if (t < b.will - 0.62) {
+    const [u, rise] = [back(t, b), lin(b.kitchen, b.will - 0.62, t)];
+    return { ...stage({ h: mix(START.h, WHOLE.h, u ** 1.6) + 0.12 * rise, d: mix(START.d, WHOLE.d, u) + 0.2 * rise, yh: mix(START.yh, WHOLE.yh, s2(u)), f: F }), rest: 0 };
+  }
   const path = [
-    [b.dawn - 0.8, { h: 1.42, d: 3.5, yh: 476 }], [b.goal, { h: 2.1, d: 4.0, yh: 452 }], [b.will - 0.62, { h: 2.72, d: 4.5, yh: 430 }],
-    [b.will + 0.42, { h: 1.07, d: 0.42, yh: 438 }], [b.learn - 0.55, { h: 1.06, d: 0.4, yh: 438 }],
-    [b.learn + 0.25, LAST], [b.made + 0.55, LAST], [b.share + 0.3, { h: 1.24, d: 0.74, yh: 452 }], [b.list - 0.55, { h: 1.23, d: 0.72, yh: 452 }],
-    [b.list + 0.05, { h: 1.0, d: 0.83, yh: -20 }], [b.comment + 0.95, { h: 1.0, d: 0.81, yh: -20 }], [b.comment + 2.5, LAST],
+    [b.will - 0.62, { h: WHOLE.h + 0.12, d: WHOLE.d + 0.2, yh: WHOLE.yh }], [b.will + 0.42, { h: 1.34, d: 0.8, yh: 372 }], [b.learn - 0.55, { h: 1.32, d: 0.76, yh: 372 }],
+    [b.learn + 0.25, LAST], [b.made + 0.55, LAST], [b.share + 0.3, { h: 1.3, d: 0.86, yh: 392 }], [b.list - 0.55, { h: 1.29, d: 0.83, yh: 392 }],
+    [b.list + 0.05, { h: 1.0, d: 1.05, yh: -20 }], [b.comment + 0.95, { h: 1.0, d: 1.02, yh: -20 }], [b.comment + 2.5, LAST],
   ];
   const track = (of) => kf(t, path.map(([at, camera]) => [at, of(camera), s2]));
   // where the camera stands still the picture only comes nearer, so the houses can be kept as one picture. rest = that zoom, 0 = it moves
   const [made, last] = [t >= b.learn + 0.25 && t <= b.made + 0.55, t >= b.comment + 2.5];
-  const rest = last ? 1 + 0.075 * lin(b.comment + 2.5, b.comment + 18, t) : made ? 1 : 0;
+  const rest = last ? 1 + 0.04 * lin(b.comment + 2.5, b.comment + 18, t) : made ? 1 : 0;
   return { ...stage({ h: track((c) => c.h), d: Math.exp(track((c) => Math.log(c.d))), yh: track((c) => c.yh), f: F * (rest || 1) }), rest };
 }
+/** When the camera on its way back is `near` metres in front of the place z */
+function passes(z, near, b) {
+  let [low, high] = [b.dawn + 1.1, b.kitchen + 0.2];
+  for (let i = 0; i < 24; i++) { const t = (low + high) / 2; if (mix(START.d, WHOLE.d, back(t, b)) + z < near) low = t; else high = t; }
+  return low;
+}
 /** The sun comes up behind the end of the table */
-const sunAt = (t, b, S) => [960, S.yh + (26 - 166 * s2(lin(b.dawn - 0.5, b.will, t))) * (S.rest || 1), 78 * (S.rest || 1)];
+const sunAt = (t, b, S) => [960, S.yh + (6 - 146 * s2(lin(b.dawn - 0.5, b.will, t))) * (S.rest || 1), 78 * (S.rest || 1)];
 
 // ── sky, houses, ground ──
 const HORIZON = 900;
@@ -49,15 +63,22 @@ const sky = () => art('s10 street sky', W + 200, 1300, (c) => {
   for (const [x, y, w, h] of [[700, 640, 380, 15], [980, 560, 460, 12], [1130, 716, 320, 13], [820, 772, 260, 9], [430, 480, 420, 16], [1380, 420, 520, 17]]) form(c, oval([x + w / 2, y], w / 2, h), rgba('#fff0cc', 0.4), sh(x, y + h, x + w * 0.4, y - h, '#f0a08a', 0.7));
 }, 1);
 const pavement = () => art('s10 pavement', W + 200, 1240, (c) => {
-  form(c, plank(0, 0, W + 200, 1240), '#7a5f94', sh(0, 760, 0, 0, '#ffcf9c', 0.95, 1.5), sh(0, 500, 860, 500, '#4a3c7c', 0.7), sh(W + 200, 500, 1260, 500, '#4a3c7c', 0.7));
+  form(c, plank(0, 0, W + 200, 1240), '#5b4484', sh(0, 700, 0, 0, '#ffbf86', 0.95, 1.5), sh(0, 500, 860, 500, '#2c2462', 0.8), sh(W + 200, 500, 1260, 500, '#2c2462', 0.8));
 }, 1);
 const ridge = (S, base, high, seed) => {
   const random = prng(seed);
   const points = Array.from({ length: 13 }, (_, i) => [600 + i * 60, S.yh - base - high * random()]);
   return even([[560, S.yh + 40, 1], [560, S.yh - base, 1], ...points, [1360, S.yh - base, 1], [1360, S.yh + 40, 1]], 90, 0.5);
 };
+/** A plain gradient as a colour: for the many windows, whose grain nobody would see */
+function fade(ctx, [x0, y0], [x1, y1], from, to) {
+  const colour = ctx.createLinearGradient(x0, y0, x1, y1);
+  colour.addColorStop(0, from);
+  colour.addColorStop(1, to);
+  return colour;
+}
 /** One wall of houses. side −1 left, 1 right. Quiet on purpose: in the last picture other films lie on it */
-function walls(ctx, S, side, sun, flat) {
+function walls(ctx, S, side, sun, flat, kitchens) {
   const nearest = 3.7 - S.d; // nearer than that a wall lies outside of the picture
   for (const [i, { from, to, high, colour, panes }] of [...HOUSES.entries()].reverse()) {
     const [a, b] = [Math.max(from, nearest), to];
@@ -69,21 +90,44 @@ function walls(ctx, S, side, sun, flat) {
     const [far, near] = [S.X(X, b), S.X(X, a)];
     if (flat) form(ctx, face, ['#77758e', '#8a889e', '#7f7d96', '#92909f'][i]);
     else {
-      form(ctx, face, colour, sh(near, 0, far, 0, '#ffd2a0', 0.9, 1.2), sh(0, S.Y(0, a), 0, S.Y(tall * 0.6, a), '#4f3d80', 0.5), sh(far, 0, near, 0, '#5a4688', 0.34));
-      form(ctx, quad(a, b, tall - 0.28, tall, 0.1), '#c99aa4', sh(near, 0, far, 0, '#fff0cc', 0.8));
-      form(ctx, quad(a, b, 0, 0.55, 0.02), rgba('#4a3a7c', 0.45));
+      form(ctx, face, fade(ctx, [0, S.Y(0, a)], [0, S.Y(tall * 0.8, a)], mixHex(colour, '#2a2160', 0.62), colour), sh(near, 0, far, 0, '#ffb27c', 0.8, 1.5));
+      form(ctx, quad(a, b, tall - 0.28, tall, 0.1), fade(ctx, [near, 0], [far, 0], '#a06c8c', '#f3cda6'));
+      form(ctx, quad(a, b, 0, 0.55, 0.02), rgba('#2c2462', 0.5));
     }
     const pitch = (to - from) / panes;
     for (let n = 0; n < panes; n++) for (const [low, up] of [[1.05, 2.5], [3.7, 5.2]]) {
       const [z0, z1] = [from + (n + 0.28) * pitch, from + (n + 0.72) * pitch];
       if (z0 < a + 0.1 || up > tall - 0.6) continue;
       if (flat) { form(ctx, quad(z0, z1, low, up, 0.05), '#5f5d78'); continue; }
-      const lit = (n * 7 + i * 5 + (low > 2 ? 3 : 0) + (side > 0 ? 2 : 0)) % 9 === 0;
-      form(ctx, quad(z0 - 0.07, z1 + 0.07, low - 0.08, up + 0.07, 0.05), '#b98fa4', sh(near, 0, far, 0, '#ffe2bc', 0.7));
-      form(ctx, quad(z0, z1, low, up, 0.05), lit ? '#f5bd84' : '#7a6298', sh(S.X(X, z0), S.Y(low, z0), S.X(X, z1), S.Y(up, z1), lit ? '#ffe9b8' : '#d3a0a6', 0.7));
+      const early = (n * 7 + i * 5 + (low > 2 ? 3 : 0) + (side > 0 ? 2 : 0)) % 9 === 0;
+      const lit = early ? 1 : low > 2 ? 0 : s2(clamp(kitchens * 5 - 0.32 * z0 - (side > 0 ? 0.2 : 0))); // at “kitchen” they go on, one after the other down the street
+      form(ctx, quad(z0 - 0.07, z1 + 0.07, low - 0.08, up + 0.07, 0.05), '#8f6590');
+      form(ctx, quad(z0, z1, low, up, 0.05), fade(ctx, [S.X(X, z0), 0], [S.X(X, z1), 0], '#94649a', '#3f3176'));
+      if (lit <= 0) continue;
+      ctx.save();
+      ctx.globalAlpha *= lit;
+      const [mid, k] = [(z0 + z1) / 2, S.k((z0 + z1) / 2)];
+      form(ctx, quad(z0, z1, low, up, 0.05), '#ffb765', orb(S.X(X, mid), S.Y(up - 0.3, mid), 0.9 * k, '#fff1bd', 0.9));
+      if (low < 2) kitchen(ctx, S, (u, y) => S.pt(X - side * 0.05, y, mix(z0, z1, u)), (i * 2 + n + (side > 0 ? 1 : 0)) % 4, quad(z0, z1, low, up, 0.05));
+      ctx.restore();
     }
   }
-  if (!flat) halo(ctx, sun[0] + side * 230, S.yh - 40, 420, '#ffe0a8', 0.42, { grain: 0.4 });
+  if (!flat) halo(ctx, sun[0] + side * 230, S.yh - 40, 420, '#ffd08c', 0.42, { grain: 0.4 });
+}
+/** What one sees through a window: at(u, y) = a spot of it, u 0..1 across, y in metres. A lamp, the counter with a pot, and in every second one somebody bent over it */
+function kitchen(ctx, S, at, kind, frame) {
+  const DARK = '#6d3a5c';
+  ctx.save();
+  ctx.beginPath();
+  frame.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+  ctx.clip();
+  const shape = (points) => form(ctx, points.map(([u, y, corner]) => [...at(u, y), corner]), DARK);
+  const mirror = kind % 2 ? (u) => 1 - u : (u) => u;
+  if (kind < 3) shape(even([[0.02, 1.28], [0.06, 1.62], [0.16, 1.8], [0.2, 1.88], [0.17, 2.02], [0.24, 2.17], [0.36, 2.18], [0.44, 2.06], [0.43, 1.92], [0.38, 1.86], [0.42, 1.74], [0.54, 1.56], [0.72, 1.45], [0.71, 1.38], [0.5, 1.4], [0.46, 1.28]], 60, 0.5).map(([u, y]) => [mirror(u), y])); // head, back, and an arm that stirs
+  shape([[mirror(0.6), 1.26], [mirror(0.6), 1.42], [mirror(0.94), 1.42], [mirror(0.94), 1.26]]); // the pot
+  shape([[0, 1], [0, 1.28], [1, 1.28], [1, 1]]); // the counter
+  shape([[mirror(0.7), 2.5], [mirror(0.72), 2.5], [mirror(0.72), 2.3], [mirror(0.86), 2.18], [mirror(0.56), 2.18], [mirror(0.7), 2.3]]); // the lamp over it
+  ctx.restore();
 }
 /** Little flags on lines from house to house, they stir in the morning air */
 function flags(ctx, S, z, high, t, seed) {
@@ -112,40 +156,44 @@ const COATS = {
   smock: dress(['#dfe4f2', '#ffffff', '#8a8cc4'], 'light', { hair: '#6d4a3c', jaw: 0.9 }), garden: dress(['#4f8a72', '#e2f0b0', '#234a62'], 'deep', { hair: '#0d0f2a' }),
 };
 const GREYS = ['#6b6a84', '#7c7a92', '#5f5d78', '#89879c'];
-/** z = metres along the table, side −1 left, 1 right, late = seconds after the start of 10.32 when they reach their place (negative: they sit there already) */
+/** z = metres along the table, side −1 left, 1 right. They sit down when the camera has come past them; the two with last = true come at “every job” */
 const GUESTS = [
-  { z: 1.12, side: -1, late: 8.9, who: { look: COATS.chef, hair: 'short' }, wear: 'chef' }, { z: 1.2, side: 1, late: 10.3, who: { look: COATS.helmet, hair: 'short' }, wear: 'helmet' },
-  { z: 2.05, side: -1, late: 7.0, who: { look: COATS.garden, hair: 'curl' }, gloves: true }, { z: 2.15, side: 1, late: 6.2, who: { look: COATS.smock, hair: 'bun' } },
-  { z: 3.0, side: -1, late: 5.2, who: other(1) }, { z: 3.1, side: 1, late: 4.4, who: other(4), wear: 'chef' },
-  { z: 4.0, side: -1, late: 3.6, who: CAST.benchMan, wear: 'helmet' }, { z: 4.1, side: 1, late: 3.0, who: CAST.nightWoman },
-  { z: 5.1, side: -1, late: 2.3, who: other(2) }, { z: 5.2, side: 1, late: 1.9, who: other(6) },
-  ...[6.3, 7.6, 9.1, 10.8, 12.8, 15.2, 18, 21.5, 26].flatMap((z, i) => [{ z, side: -1, late: 1.2 - i, who: other(i + 3) }, { z: z + 0.15, side: 1, late: 0.9 - i, who: other(2 * i + 5) }]),
+  { z: 1.9, side: -1, last: 0, who: { look: COATS.chef, hair: 'short' }, wear: 'chef' }, { z: 2.0, side: 1, last: 0.35, who: { look: COATS.helmet, hair: 'short' }, wear: 'helmet' },
+  { z: 2.75, side: -1, who: { look: COATS.garden, hair: 'curl' }, gloves: true }, { z: 2.85, side: 1, who: { look: COATS.smock, hair: 'bun' } },
+  { z: 3.6, side: -1, who: other(1) }, { z: 3.7, side: 1, who: other(4), wear: 'chef' },
+  { z: 4.45, side: -1, who: CAST.benchMan, wear: 'helmet' }, { z: 4.55, side: 1, who: CAST.nightWoman },
+  { z: 5.3, side: -1, who: other(2) }, { z: 5.4, side: 1, who: other(6) },
+  ...[6.4, 7.7, 9.1, 10.8, 12.8, 15.2, 18, 21.5, 26].flatMap((z, i) => [{ z, side: -1, who: other(i + 3) }, { z: z + 0.15, side: 1, who: other(2 * i + 5) }]),
 ];
+/** When guest i reaches the place */
+const seatedAt = ({ z, last }, i, b) => (last !== undefined ? b.job - 0.55 + last : z > 7 ? b.dawn - 5 : passes(z, 2.15 + 0.35 * Math.sin(i * 2.1), b));
 const TALL = 1.7;
 const STOOL = matter('#8a5a62', '#ffd0a0', '#3f2a5a', '#fff0c8');
 const HELMET = matter('#f0b43c', '#fff0a8', '#a05a3a', '#fffbe0');
-/** Guest i on his stool as a kept picture: 600 px square, he is 400 px tall when he stands, his feet are at 300, 560 */
-const seated = (i) => art(`s10 seated ${i}`, 600, 600, (c) => figure(c, 300, 560, 400, i, { sit: 1, sunny: [300 - GUESTS[i].side * 700, 60] }));
+const KEPT = 4.5; // whoever sits farther along the table is a kept picture as soon as he sits
+/** Guest i on his stool as a kept picture: 600 px square, he is 400 px tall when he stands, his feet are at 300, 560. Large enough for the moment in which we pass him */
+const seated = (i) => art(`s10 seated ${i}`, 600, 600, (c) => figure(c, 300, 560, 400, i, { sit: 1, sunny: [300 - GUESTS[i].side * 700, 60] }), GUESTS[i].z < 11 ? 2.2 : 1.2);
 /** A guest: waits on the pavement, comes to the table, sits down */
-function guest(ctx, S, t, b, { z, side, late }, i, flat) {
+function guest(ctx, S, t, b, one, i, flat) {
+  const { z, side } = one;
+  if (z + S.d < 0.7) return;
   const k = S.k(z);
-  const here = b.dawn + late;
-  if (z + S.d < 0.5) return;
-  const far = z < 2.5 ? 4.2 : 1.25 + 0.4 * Math.sin(i * 2.4); // the nearest four come from outside of the picture
-  const go = lin(here - (z < 2.5 ? 2.7 : 1.35), here, t);
+  const here = seatedAt(one, i, b);
+  const far = one.last !== undefined ? 4.2 : 1.25 + 0.4 * Math.sin(i * 2.4); // the last two come from outside of the picture
+  const go = lin(here - (one.last !== undefined ? 2.3 : 1.35), here, t);
   const way = far * (1 - s2(go));
   const [x, y] = S.pt(side * (0.9 + way), 0, z);
   const h = TALL * k * (1 + 0.05 * Math.sin(i * 2.7));
   const sit = s2(lin(here + 0.05, here + 0.6, t));
   if (x < -h || x > W + h) return;
-  if (!flat && z > 4.4 && sit >= 1) { // far away and seated: it only breathes
+  if (!flat && z > KEPT && sit >= 1) { // seated: it only breathes
     const breath = 1 + 0.006 * Math.sin(t * 1.6 + i * 1.9);
     const size = h / 400;
     ctx.drawImage(seated(i), x - 300 * size, y - 560 * size * breath, 600 * size, 600 * size * breath);
     return;
   }
   const sunny = [960, S.yh - 100];
-  if (!flat && z < 8) form(ctx, [S.pt(side * 0.75, 0, z), S.pt(side * 1.2, 0, z), S.pt(side * 1.75, 0, z - 1.3), S.pt(side * 1.1, 0, z - 1.3)], null, sh(x, y, x + side * 0.5 * k, y + 0.7 * k, '#3a2f6e', 0.6 * (1 - lin(0, 0.7, way)))); // the long shadow comes towards us
+  if (!flat && z < 8) form(ctx, [S.pt(side * 0.75, 0, z), S.pt(side * 1.2, 0, z), S.pt(side * 1.75, 0, z - 1.3), S.pt(side * 1.1, 0, z - 1.3)], fade(ctx, [x, y], [x + side * 0.5 * k, y + 0.7 * k], rgba('#1d174c', 0.6 * (1 - lin(0, 0.7, way))), rgba('#1d174c', 0))); // the long shadow comes towards us
   figure(ctx, x, y, h, i, { sit, t, away: (way * h) / TALL, walked: far - way, amp: Math.min(1, 5 * go * (1 - go)), sunny, flat });
 }
 /** The figure itself with its stool and hat. x, y = its feet, h = its height standing, away = px between it and its stool */
@@ -157,10 +205,11 @@ function figure(ctx, x, y, h, i, { sit, t = 0, away = 0, walked = 0, amp = 0, su
     for (const leg of [-0.13, 0.13]) part(ctx, capsule([sx + leg * k, sy], [sx + leg * 1.25 * k, y], 0.018 * k), STOOL, sunny);
     part(ctx, plank(sx - 0.19 * k, sy - 0.03 * k, 0.38 * k, 0.06 * k, 0.02 * k), STOOL, sunny, { edge: 0.12 });
   }
-  const nod = 0.12 * Math.sin(t * 0.8 + i * 1.7) + 0.12;
-  const chat = 0.5 + 0.5 * Math.sin(t * 0.37 + i * 2.1); // now and then they look at us instead of over the table
+  const live = GUESTS[i].z > KEPT ? 0 : t; // so that nothing jumps when he becomes a kept picture
+  const nod = 0.12 * Math.sin(live * 0.8 + i * 1.7) + 0.12;
+  const chat = 0.5 + 0.5 * Math.sin(live * 0.37 + i * 2.1); // now and then they look at us instead of over the table
   personS(ctx, x, y, h, {
-    ...who, ...(flat ? { look: flatLook(GREYS[i % 4]) } : {}), t: t + i, flip: side > 0, sit, ph: walked / (STRIDE * TALL), amp, nod, turn: mix(1, 0.62, chat * sit), arms: sit > 0.5 ? 'desk' : 'down', l: 0.12, r: 1, front: 0.4,
+    ...who, ...(flat ? { look: flatLook(GREYS[i % 4]) } : {}), t: live + i, flip: side > 0, sit, ph: walked / (STRIDE * TALL), amp, nod, turn: mix(1, 0.62, chat * sit), arms: 'carry', hold: sit, l: 0.12, r: 1, front: 0.4,
   });
   if (!wear) return;
   const top = [x + side * 0.004 * h, y - (0.95 - 0.21 * sit) * h];
@@ -201,9 +250,10 @@ const GLOVE = matter('#3f8f86', '#d9f4c8', '#234a62', '#ffffff');
 const NEAR = { yours: 0.3, card: 0.66 };
 /** Everything that stands on the cloth, from far to near */
 function setTable(ctx, S, T, t, b) {
-  for (const { z, side, late, gloves } of GUESTS) {
+  for (const [n, one] of GUESTS.entries()) {
+    const { z, side, gloves } = one;
     if (!T.seen(z) || T.k(z) < 26) continue;
-    if (gloves && t > b.dawn + late + 0.7) for (const i of [0, 1]) { // the gloves lie beside the plate now
+    if (gloves && t > seatedAt(one, n, b) + 0.7) for (const i of [0, 1]) { // the gloves lie beside the plate now
       const [x, y] = T.spot(z - 0.36 - 0.09 * i, -side * (0.42 - 0.07 * i));
       const g = T.k(z) * 0.0016;
       part(ctx, even([[-60, 6], [-52, -14], [-10, -20], [16, -30], [30, -20], [20, -14], [54, -12], [60, 2], [40, 10], [-20, 12]], 50, 0.5).map(([u, w]) => [x + (u - 30 * i) * g, y + w * g]), GLOVE, T.lamp, { edge: 0.08 });
@@ -230,8 +280,8 @@ function setTable(ctx, S, T, t, b) {
     }
   }
   // your own place at the near end, still free
-  const own = come(t, b.dawn + 2.2, 0.4);
-  if (own > 0) {
+  const own = 1;
+  if (S.d + NEAR.yours > 0.5) {
     const [x, y] = T.spot(NEAR.yours, 0);
     form(ctx, oval([x, y + 0.035 * T.k(NEAR.yours)], 0.155 * T.k(NEAR.yours), 0.05 * T.k(NEAR.yours) * clamp((S.h - 0.7) * 1.6)), rgba('#7a5480', 0.5 * own));
     dish(ctx, T, NEAR.yours, 0, { light: 'dawn', r: 0.145, lift: 0.3 * (1 - own) ** 2, shadow: false });
@@ -254,7 +304,7 @@ function backdrop(ctx, S, t, b, flat) {
   if (flat) form(ctx, plank(-100, S.yh, W + 200, H), '#84829a');
   else ctx.drawImage(pavement(), -100, S.yh, W + 200, 1240);
   if (!flat) for (let z = 26; z > -3; z -= z > 8 ? 2.4 : 1.2) if (z + S.d > 0.5) form(ctx, [S.pt(-CURB, 0, z), S.pt(CURB, 0, z), S.pt(CURB, 0, z - 0.03), S.pt(-CURB, 0, z - 0.03)], rgba('#5a4684', 0.35));
-  for (const side of [-1, 1]) walls(ctx, S, side, sun, flat);
+  for (const side of [-1, 1]) walls(ctx, S, side, sun, flat, lin(b.kitchen - 0.35, b.kitchen + 1.3, t));
 }
 /** The same as one kept picture on the camera of the last picture */
 const keptBackdrop = (b) => art('s10 backdrop', W, H, (c) => backdrop(c, stage({ ...LAST, f: F }), b.comment, b, false), 1.1);
@@ -280,13 +330,15 @@ function street(ctx, S, t, b, flat = false) {
   } else backdrop(ctx, S, t, b, flat);
   if (!flat) for (const [i, z] of [15, 9.4, 5.2].entries()) flags(ctx, S, z, 6.2 - 0.2 * i, t, i);
   const T = tableOn(S, { at: [0, 0], angle: Math.PI / 2, length: LONG, width: WIDE, lamp: [0.4, 5, 24] });
+  // while the note hides him he goes far back, so that in the last picture he comes along beside the table and not where the next film stands
+  const round = t < b.comment + 0.5 ? { from: 10.6, to: 3.9, start: b.dawn + 1.1, end: b.dawn + 8.6 } : { from: 13, to: 10.2, start: b.comment + 0.5, end: b.comment + 17 };
   const crowd = [
     ...GUESTS.map((one, i) => [one.z, () => guest(ctx, S, t, b, one, i, flat)]),
-    [mix(9, 3.55, lin(b.dawn + 1.5, b.dawn + 8.6, t)) + 0.05, () => waiter(ctx, S, t, { side: 1, from: 9, to: 3.55, start: b.dawn + 1.5, end: b.dawn + 8.6 }, flat)],
-    [mix(4.4, 22, lin(b.dawn + 7, b.comment + 17, t)) + 0.05, () => waiter(ctx, S, t, { side: -1, x: 1.95, from: 4.4, to: 22, start: b.dawn + 7, end: b.comment + 17, back: true, load: false }, flat)],
+    [mix(round.from, round.to, lin(round.start, round.end, t)) + 0.05, () => waiter(ctx, S, t, { side: 1, ...round }, flat)],
+    [mix(4.7, 22, lin(b.kitchen - 0.5, b.comment + 17, t)) + 0.05, () => waiter(ctx, S, t, { side: -1, x: 1.95, from: 4.7, to: 22, start: b.kitchen - 0.5, end: b.comment + 17, back: true, load: false }, flat)],
   ].sort((one, two) => two[0] - one[0]);
   for (const [, draw] of crowd) draw();
-  cloth(ctx, T, { light: flat ? flatMatter('#c4c2cc') : LINEN.dawn, hem: 0.36, sway: t, legs: flat ? null : '#4a3a74', shade: flat ? 0 : 0.5, floor: '#3a2f6e' });
+  cloth(ctx, T, { light: flat ? flatMatter('#c4c2cc') : LINEN.dawn, hem: 0.5, sway: t, legs: flat ? null : '#33295f', shade: flat ? 0 : 0.5, floor: '#221b54' });
   if (!flat) { // the road of light on the cloth
     const strip = [T.spot(T.from, 0.2), T.spot(60, 0.1), T.spot(60, -0.1), T.spot(T.from, -0.2)];
     form(ctx, strip, null, sh(0, T.spot(T.from, 0)[1], 0, S.yh, '#fff3c4', 0.8, 1.2));
@@ -310,7 +362,7 @@ function yourCard(ctx, T, t, b) {
   const hop = 0.09 * Math.sin(Math.PI * flip);
   const wobble = 0.05 * ring(t - land, 5, 6) + 0.12 * ring(t - b.subscribe - 0.2, 4, 6);
   form(ctx, oval([x, y + 0.02 * k], 0.29 * k, 0.03 * k), rgba('#6a4a80', 0.5 * (1 - fall)));
-  card(ctx, x, y - (0.9 * fall + hop) * k, 0.52 * k, { text: flip < 0.5 ? (c) => { type(c, 'YOU', 0, 15, { size: 42, align: 'center', color: '#23205c' }); } : 'SUBSCRIBE', turn: turn + wobble, lamp: [x - 0.4 * k, y - 1.2 * k] });
+  card(ctx, x, y - (0.9 * fall + hop) * k, 0.6 * k, { text: flip < 0.5 ? (c) => { type(c, 'YOU', 0, 15, { size: 42, align: 'center', color: '#23205c' }); } : 'SUBSCRIBE', turn: turn + wobble, lamp: [x - 0.4 * k, y - 1.2 * k] });
 }
 const MILL = { x: 0.375, z: 0.56, high: 0.46 };
 const CORNER = [1010, 408, 910, 672]; // the piece of the picture without light
@@ -389,24 +441,67 @@ function pinnedNote(ctx, S, t, b) {
   if (t < b.list - 0.42) return;
   const arrive = xo(lin(b.list - 0.42, b.list + 0.04, t));
   const fixed = b.pinned + 0.06;
-  const [px, py] = S.pt(0, 0.7, -0.07);
-  const size = (0.66 * S.k(-0.07)) / 1132;
+  const [px, foot] = S.pt(0, 0.7, -0.07);
+  const size = (1.2 * S.k(-0.07)) / 1132;
+  const py = foot - 14 * size;
   const swing = (t < fixed ? 0.03 * Math.sin(t * 5) : 0.028 * Math.exp(-1.2 * (t - fixed)) * Math.sin(7 * (t - fixed)) + 0.007 * Math.sin(t * 1.3)) - 0.025;
   scaled(ctx, px + 1500 * (1 - arrive), py - 200 * (1 - arrive), size, (c) => {
-    const paper = even([[-560, -62, 1], [560, -62, 1], [566, 240], [548, 412, 1], [380, 424], [-300, 416], [-552, 422, 1], [-562, 200]], 140, 0.4);
-    form(c, paper.map(([x, y]) => [x + 22, y + 30]), rgba('#3a2f6e', 0.45));
+    const paper = even([[-560, -58, 1], [560, -58, 1], [566, 160], [550, 334, 1], [380, 344], [-300, 338], [-552, 342, 1], [-562, 150]], 140, 0.4);
+    form(c, paper.map(([x, y]) => [x + 20, y + 24]), rgba('#1d174c', 0.5));
     part(c, paper, SHEET, [-700, -500], { edge: 0.02, wrap: 0.6, dark: 0.35 });
-    const lift = 20 * Math.sin(t * 1.7) + 7 * Math.sin(t * 3.9);
-    part(c, even([[566, 290 - lift * 0.6, 1], [548 - lift * 0.5, 412 - lift * 0.4, 1], [420 - lift, 422, 1], [486 - lift, 344 - lift]], 40, 0.4), matter('#c9a884', '#fff0cc', '#7a5a86', '#ffffff'), [900, 900], { edge: 0.1 });
-    type(c, 'WAITLIST', 0, 236, { size: 246, align: 'center', color: '#1b1a4a', a: come(t, b.list - 0.04, 0.26) });
-    type(c, 'PINNED COMMENT', 0, 348, { size: 78, font: 'sans', weight: 700, sp: 6, align: 'center', color: '#8a4b2a', a: come(t, b.pinned - 0.06, 0.26) });
+    const lift = 16 * Math.sin(t * 1.7) + 6 * Math.sin(t * 3.9);
+    part(c, even([[566, 236 - lift * 0.6, 1], [550 - lift * 0.5, 334 - lift * 0.4, 1], [448 - lift, 342, 1], [500 - lift, 280 - lift]], 40, 0.4), matter('#c9a884', '#fff0cc', '#7a5a86', '#ffffff'), [900, 900], { edge: 0.1 });
+    type(c, 'WAITLIST', 0, 196, { size: 206, align: 'center', color: '#1b1a4a' }); // it is written on it from the beginning
+    type(c, 'PINNED COMMENT', 0, 300, { size: 100, font: 'sans', weight: 700, sp: 2, align: 'center', color: '#8a4b2a', a: come(t, b.pinned - 0.06, 0.26) });
   }, swing + 0.4 * (1 - arrive));
   const push = s2(lin(fixed - 0.5, fixed, t));
   const leaves = s2(lin(fixed + 0.25, fixed + 0.9, t));
   if (push <= 0) return;
   const deep = 46 * (1 - s2(lin(fixed - 0.16, fixed, t))) * size;
-  needle(ctx, px + deep + 700 * (1 - push), py - deep * 0.9 - 300 * (1 - push), 34 * size); // your finger brings it along
-  if (leaves < 1) handS(ctx, px + 156 * size + deep + 700 * (1 - push) + 760 * leaves, py - 62 * size - deep - 300 * (1 - push) - 420 * leaves, 1.3, { who: YOURS, pose: 'point', angle: 0.42, flip: true, lamp: [500, 0], arm: 700, armR: [34, 62] });
+  const pin = py - 16 * size;
+  needle(ctx, px + deep + 700 * (1 - push), pin - deep * 0.9 - 300 * (1 - push), 30 * size); // your finger brings it along
+  if (leaves < 1) handS(ctx, px + 156 * size + deep + 700 * (1 - push) + 760 * leaves, pin - 62 * size - deep - 300 * (1 - push) - 420 * leaves, 1.3, { who: YOURS, pose: 'point', angle: 0.42, flip: true, lamp: [500, 0], arm: 700, armR: [34, 62] });
+}
+
+const FEATHERS = matter('#7a4f5e', '#ffcf9a', '#3a2458', '#fff0cc');
+const BELLY = matter('#e6c9b8', '#fff6e2', '#9a7a9c', '#ffffff');
+/** A sparrow on the table. x, y = its feet, w = its length in px, peck 0..1 = its beak is on the cloth, look −1 | 1 = where it looks */
+function sparrow(ctx, x, y, w, { peck = 0, look = 1, up = 0, lamp, shade = true }) {
+  if (shade) form(ctx, oval([x, y], 0.34 * w, 0.06 * w), rgba('#6a4a80', 0.5 * (1 - up)));
+  scaled(ctx, x, y - 0.35 * w * up, w / 100, (c) => {
+    const at = [((lamp[0] - x) * 100) / w * look, ((lamp[1] - y) * 100) / w];
+    for (const fx of [-4, 7]) form(c, capsule([fx, 0], [fx - 1, -16], 1.3), '#a8653a');
+    c.translate(0, -18);
+    c.rotate(0.62 * peck);
+    part(c, even([[-62, -22, 1], [-30, -24], [-24, -8], [-56, -10, 1]], 30, 0.4), FEATHERS, at, { edge: 0.06 });
+    part(c, even([[-34, -14], [-20, -34], [6, -40], [30, -30], [32, -8], [12, 6], [-16, 4]], 50), BELLY, at, { edge: 0.05 });
+    part(c, even([[-38, -16], [-20, -36], [6, -40], [12, -22], [-6, -8]], 40), FEATHERS, at, { edge: 0.08 });
+    form(c, [[44, -52], [59, -46], [44, -41]], '#e39a35');
+    part(c, oval([30, -46], 18, 17), FEATHERS, at, { edge: 0.08 });
+    form(c, oval([36, -50], 2.8), '#1b1a4a');
+  }, 0, look < 0);
+}
+/** While the last picture rests, two sparrows come down: one hops beside your plate and pecks crumbs, one sits on the card and looks about */
+function sparrows(ctx, T, t, b) {
+  const start = b.comment + 3.6;
+  const down = (late) => { const u = lin(start + late - 1, start + late, t); return 1 - (1 - u) ** 2; };
+  const [one, two] = [down(0), down(2.4)];
+  if (one > 0) {
+    const beat = Math.max(0, t - start) / 1.2;
+    const [n, share] = [Math.floor(beat), beat % 1];
+    const place = (k) => [0.42 + 0.13 * Math.sin(k * 2.3), 0.46 + 0.07 * Math.sin(k * 1.7)]; // where it sits between two hops
+    const [a, c] = [place(n), place(n + 1)];
+    const hop = one < 1 ? 0 : lin(0.78, 1, share);
+    const [x, y] = T.spot(mix(a[0], c[0], hop), mix(a[1], c[1], hop));
+    const peck = one < 1 || share > 0.74 ? 0 : Math.max(0, Math.sin(share * 4.05 * Math.PI));
+    sparrow(ctx, x - 300 * (1 - one), y - 260 * (1 - one), 0.21 * T.k(0.42), { peck, look: c[1] > a[1] ? -1 : 1, up: 0.8 * Math.sin(Math.PI * hop), lamp: T.lamp });
+  }
+  if (two > 0) {
+    const [x, y] = T.spot(NEAR.card, 0.16);
+    const k = T.k(NEAR.card);
+    const turns = Math.floor((t - start) / 1.7) % 3 === 1 ? -1 : 1;
+    sparrow(ctx, x + 340 * (1 - two), y - 0.335 * k - 300 * (1 - two), 0.21 * k, { peck: 0.16 * Math.max(0, Math.sin(t * 2.6)), look: two < 1 ? -1 : turns, lamp: T.lamp, shade: false });
+  }
 }
 
 /** The one picture of this group */
@@ -415,27 +510,35 @@ function morning(ctx, t, s) {
   const S = cameraAt(t, b);
   const T = street(ctx, S, t, b);
   yourCard(ctx, T, t, b);
+  sparrows(ctx, T, t, b);
   corner(ctx, T, t, b);
   mill(ctx, T, t, b);
   pinnedNote(ctx, S, t, b);
 }
 
+const ONTO = 1.1; // seconds
 /** 10.31 to 10.32: the light of his open hands runs together, that is the sun at the end of the street */
 export const ontoTheStreet = (next) => ({
-  k: 'fn', lead: 0.62, dur: 1.25,
-  fn(ctx, u, before, after, t) {
+  k: 'fn', lead: 0, dur: ONTO,
+  fn(ctx, u, before, after, t, s) {
+    if (u <= 0 || u >= 1) { (u <= 0 ? before : after)(ctx); return; }
+    // both pictures rest while we fly: the giant as he stands, the street as it is when we arrive
+    const there = next.a + ONTO;
+    const street = art('s10 street first', W, H, (c) => morning(c, there, next.s), 1.15);
+    const hands = openHands(s);
     const b = beats(next.s);
-    const sun = sunAt(t, b, cameraAt(t, b));
+    const sun = sunAt(there, b, cameraAt(there, b));
     const gather = s2(lin(0, 0.4, u));
     flight(ctx, u, (c) => {
-      before(c);
+      c.drawImage(hands, 0, 0, W, H);
       if (gather > 0) for (const side of [-1, 1]) {
-        const [x, y] = [960 + side * mix(528, 0, gather), mix(550, 520, gather)];
+        const [from, y0] = palmSpot(side);
+        const [x, y] = [mix(from, 960, gather), mix(y0, 520, gather)];
         const bright = lin(0, 0.12, u);
         halo(c, x, y, 420, P.c1, bright, { grain: 0.4 });
         halo(c, x, y, 190, '#fffdf0', bright, { grain: 0.3 });
       }
-    }, after, {
+    }, (c) => c.drawImage(street, 0, 0, W, H), {
       a: [960, 520, 74], b: sun, m: [960, 500, 210],
       carrier: (c, [x, y, r], v) => {
         const on = lin(0.12, 0.42, v) * (1 - lin(0.8, 1, v));

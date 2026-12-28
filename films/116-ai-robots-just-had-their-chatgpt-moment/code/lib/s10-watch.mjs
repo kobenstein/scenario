@@ -2,10 +2,11 @@
 import { art, clamp, even, form, halo, H, lin, mix, morph, orb, osc, P, personT, prng, resample, ring, rgba, s2, sh, stage, type, W } from '../../../../bausatz/index.mjs';
 import { capsule, CAST, cloth, label, matter, oval, part, PITCH, place, places, plank, put, ROBOT_STRIDE, robotF, robotS, SHELL, tableOn, YOURS } from './signs.mjs';
 import { eye } from './s1.mjs';
+import { phoneScreen } from './s10-checks.mjs';
 import { sleeve, through } from './hook-parts.mjs';
 import { flight } from './s6-fly.mjs';
 import { curtain, dance, shoes } from './s3-party.mjs';
-import { come, EVENING, field, FULL, lying, pendant, socked, thumb, VELVET } from './s10.mjs';
+import { come, EVENING, falling, field, FULL, lying, pendant, socked, thumb, VELVET } from './s10.mjs';
 
 // ── 10.01: the show and the table ──
 const PLANKS = matter('#4a2f78', '#e09ab0', '#1a1046', '#ffd9a8');
@@ -202,37 +203,34 @@ const rooms = () => art('s10 rooms', 6900, 700, (c) => {
 const ROWS = ['LONGEST CHORE', 'BY ITSELF', 'SOMEWHERE NEW'];
 const flips = (s) => [s.w('longest'), s.w('by'), s.w('somewhere')];
 const BOARD = matter('#f0e4cf', '#fffaf0', '#a99cc6', '#ffffff');
-/** The card with three leaves on one ring each. shown = [0..1 …] how far every leaf has turned */
-export function flipCard(ctx, x, y, w, shown, { lamp = [x + 500, y - 900], a = 1 } = {}) {
+/** The card that says ? MIN like in the hook, with three leaves on one ring each that turn over it. turned = [0..1 …] how far every leaf has come, up 1..0 = it falls from above the picture */
+export function flipCard(ctx, x, y, w, turned, { lamp = [x + 500, y - 900], up = 0 } = {}) {
   const h = w * 0.6;
   const tall = h / 3;
-  form(ctx, [[x - w * 0.5, y], [x + w * 0.52, y], [x + w * 0.72, y + w * 0.1], [x - w * 0.36, y + w * 0.1]], rgba('#150c3e', 0.55 * a));
+  form(ctx, [[x - w * 0.5, y], [x + w * 0.52, y], [x + w * 0.72, y + w * 0.1], [x - w * 0.36, y + w * 0.1]], rgba('#150c3e', 0.55 * (1 - up)));
+  ctx.save();
+  ctx.translate(0, -up * (y + 0.12 * w));
   form(ctx, [[x - w * 0.49, y - h], [x + w * 0.49, y - h], [x + w * 0.545, y - w * 0.06], [x - w * 0.46, y - w * 0.06]], BOARD.dark);
   part(ctx, [[x - w / 2, y], [x + w / 2, y], [x + w * 0.492, y - h], [x - w * 0.492, y - h]], BOARD, lamp, { edge: 0.015, wrap: 0.3, dark: 0.3 });
+  if (turned.some((u) => u < 1)) label(ctx, '? MIN', x, y - 0.17 * w, { size: 0.36 * w, align: 'center', color: P.ink });
   ROWS.forEach((text, i) => {
-    const [top, u] = [y - h + i * tall, shown[i]];
-    const size = Math.min(tall * 0.72, 260);
-    const base = top + tall * 0.75;
-    const color = i ? P.ink : '#8a3f2a';
-    if (i) form(ctx, plank(x - w * 0.47, top - 1.5, w * 0.94, 3), '#b7a6c8');
+    const [top, u] = [y - h + i * tall, turned[i]];
     if (u <= 0) return;
-    if (u < 1) { // the first leaf rises behind the card and comes over, the others open downwards from their ring. The text is on the way down
-      const over = i ? 0 : 0.5;
-      const up = u < over;
-      const high = tall * (up ? Math.sin((Math.PI * u) / over) : Math.sin((Math.PI / 2) * lin(over, 1, u)));
-      const leaf = plank(x - w * 0.47, up ? top - high : top, w * 0.94, Math.max(3, high));
-      form(ctx, plank(x - w * 0.47, top, w * 0.94, tall), rgba('#3a2a6a', 0.26 * Math.sin(Math.PI * u)));
-      part(ctx, leaf, BOARD, lamp, { edge: 0.02 });
-      if (up) return;
-      ctx.save();
-      ctx.translate(0, top);
-      ctx.scale(1, high / tall);
-      label(ctx, text, x, base - top, { size: fitted(ctx, text, size, w), align: 'center', color });
-      ctx.restore();
-      return;
-    }
-    label(ctx, text, x, base, { size: fitted(ctx, text, size, w), align: 'center', color });
+    // the first one rises behind the card, comes over its ring and lies down on it, the others only open downwards
+    const over = i ? Math.PI / 2 : 0;
+    const angle = i ? mix(over, Math.PI, u) : Math.PI * s2(lin(0.3, 1, u));
+    const up = angle < Math.PI / 2;
+    const high = tall * Math.abs(Math.cos(angle)) * (i ? 1 : s2(lin(0, 0.36, u)));
+    if (!up && u < 1) form(ctx, plank(x - w * 0.47, top, w * 0.94, tall), rgba('#3a2a6a', 0.26 * Math.sin(angle) * (i ? lin(0, 0.5, u) : 1))); // its shadow grows with it
+    part(ctx, plank(x - w * 0.485, up ? top - high : top, w * 0.97, Math.max(3, high + (i < 2 ? 3 : 0))), BOARD, lamp, { edge: 0.02, wrap: 0.3, dark: 0.3 });
+    if (up) return;
+    ctx.save();
+    ctx.translate(0, top);
+    ctx.scale(1, high / tall);
+    label(ctx, text, x, tall * 0.75, { size: fitted(ctx, text, Math.min(tall * 0.72, 260), w), align: 'center', color: i ? P.ink : '#8a3f2a' });
+    ctx.restore();
   });
+  ctx.restore();
 }
 const fitted = (ctx, text, size, w) => size * Math.min(1, (w * 0.86) / (text.length * size * 0.56));
 const CARD = [610, 800, 860];
@@ -267,11 +265,17 @@ function longest(ctx, t, s) {
   ctx.restore();
   places(T, Math.ceil(LONG / PITCH) - 1, (i, u) => {
     const drop = i < 1 ? 0 : lin(u - 0.35, u, far); // where the card stands, there is no plate
-    if (drop > 0) place(ctx, T, u, { drop: mix(0.55, 1, drop), v: 0.08, full: T.k(u) > 90 });
+    if (drop <= 0) return;
+    ctx.save();
+    ctx.globalAlpha *= lin(0, 0.35, drop); // out of the robot's hand, not out of nothing
+    place(ctx, T, u, { drop: mix(0.55, 1, drop), v: 0.08, full: T.k(u) > 90 });
+    ctx.restore();
   });
-  const lines = flips(s).map((start, i) => lin(start - (i ? 0.16 : 0.36), start + 0.12, t));
-  const settle = lines.reduce((sum, u) => sum + ring(u >= 1 ? 1 : 0, 3, 5), 0);
-  flipCard(ctx, CARD[0], CARD[1] + settle, CARD[2], lines);
+  const lines = flips(s).map((start, i) => lin(start - (i ? 0.16 : 0.46), start + (i ? 0.12 : 0.16), t));
+  // the card falls in when the cloth lies
+  const land = s.w('number') + 0.12;
+  const up = falling(t, land, 0.3);
+  if (up < 1) flipCard(ctx, CARD[0], CARD[1] + 5 * ring(t - land, 5, 8), CARD[2], lines, { up });
 }
 /** 10.03 to 10.04: the curtain comes down from its rail and is the cloth */
 const curtainToCloth = (next) => ({
@@ -336,16 +340,18 @@ const NAPE = [452, 598]; // your shoulders on the cushion
 const TELEPHONE = [668, 424, 0.2];
 const bodyLight = matter('#0f1444', '#8fa0f0', '#070a26', '#ffffff');
 /** The phone over your chest, its screen towards us and you. on = brightness */
-function telephone(c, t) {
+function telephone(c) {
   const [x, y, turn] = TELEPHONE;
   halo(c, x - 40, y + 30, 200, '#8fb8ff', 0.5, { grain: 0.3 });
   part(c, put(plank(-43, -86, 86, 172, 13), [x, y], turn), bodyLight, [x - 200, y - 200], { edge: 0.06 });
-  form(c, put(plank(-36, -78, 72, 156, 8), [x, y], turn), '#6f94e8', sh(x, y + 90, x, y - 90, '#e4efff', 0.8));
   c.save();
   c.translate(x, y);
   c.rotate(turn);
-  form(c, plank(-32, -40, 64, 74, 4), '#f0b070', sh(0, 40, 0, -40, '#7a4a86', 0.7)); // the next robot video
-  robotF(c, 0, 30, 58, { who: SHELL.hall, lamp: [0, -100], ...dance(t), eye: 1 });
+  c.beginPath();
+  c.roundRect(-36, -78, 72, 156, 8);
+  c.clip();
+  c.drawImage(phoneScreen(), -36, -78, 72, 156); // the feed into which we fly next, the robot video in its middle
+  form(c, plank(-36, -78, 72, 156), null, sh(-36, 90, 40, -90, '#ffffff', 0.22));
   c.restore();
 }
 function reports(c, down) {
@@ -370,10 +376,12 @@ const couchView = (t, s) => {
   const scale = Math.exp(mix(Math.log(2.7), Math.log(1.02), back)) * (1 + 0.015 * creep);
   return { x: mix(1390, 960, back), y: mix(FLOOR - 292, 540, back), s: scale };
 };
+const landing = (s) => s.w('research') + 0.02;
+const stepsOf = (t, s) => [landing(s), landing(s) + 0.42].map((time) => lin(time - 0.5, time, t));
+/** 0..1 how far the feet press the stack together */
+const pressed = (t, s) => clamp(stepsOf(t, s)[0] * 0.6 + 0.8 * (ring(t - landing(s), 5, 9) + ring(t - landing(s) - 0.42, 5, 9)));
 function onTheCouch(ctx, t, s, { feet = true } = {}) {
-  const land = s.w('research') + 0.02;
-  const steps = [land, land + 0.42].map((time) => lin(time - 0.5, time, t));
-  const knock = ring(t - land, 5, 9) + ring(t - land - 0.42, 5, 9);
+  const steps = stepsOf(t, s);
   through(ctx, couchView(t, s), (c) => {
     c.drawImage(couchRoom(), -140, -110);
     couch(c);
@@ -381,13 +389,13 @@ function onTheCouch(ctx, t, s, { feet = true } = {}) {
     form(c, plank(LAMP[0] - 212, 300, 9, FLOOR - 300), '#0b0d38');
     part(c, [[70, 330], [174, 330], [206, 440], [38, 440]].map(([x, y]) => [x + 1, y - 130]), matter('#ffcf8c', '#fff4d2', '#c9793f', '#ffffff'), [122, 300], { wrap: 0.7 });
     halo(c, 122, 270, 330, P.g1, 0.55, { grain: 0.35 });
-    reports(c, clamp(steps[0] * 0.6 + knock * 0.8));
+    reports(c, pressed(t, s));
     if (!feet) return;
     const heels = HEELS.map(([x, y], i) => { const up = 1 - s2(steps[i]); return [x - 60 * up, y - 170 * Math.sin(Math.PI * 0.5 * up) + 5 * clamp(steps[0])]; });
     part(c, plank(196, 560, 190, 108, 40), matter('#c9803f', '#ffe0a0', '#5a2a52', '#fff3c8'), LAMP, { edge: 0.05 }); // the cushion
     lying(c, ...NAPE, 900, { t, feet: heels, lamp: LAMP });
     heels.forEach(([x, y], i) => socked(c, x, y, 118, 0.1 + 0.1 * Math.sin(3 * t + 2 * i) * come(t, s.r('10.06'), 0.5), LAMP));
-    telephone(c, t);
+    telephone(c);
     sleeve(c, [NAPE[0] + 34, NAPE[1] + 26], [TELEPHONE[0] - 26, TELEPHONE[1] + 104], { who: YOURS, wide: [40, 26], long: [150, 150], size: 0.42, bend: -1, pose: 'cup', lamp: LAMP });
   });
 }
@@ -396,10 +404,10 @@ const cardToReport = (next) => ({
   k: 'fn', lead: 0.45, dur: 1.05,
   fn(ctx, u, before, after, t) {
     const view = couchView(t, next.s);
-    const goal = [W / 2 + (COVER[0] - view.x) * view.s, H / 2 + (COVER[1] - view.y) * view.s, (COVER[2] / 2) * view.s];
-    const flat = (v) => mix(0.6, 70 / COVER[2], s2(lin(0.1, 0.9, v)));
+    const goal = [W / 2 + (COVER[0] - view.x) * view.s, H / 2 + (COVER[1] + 5 * pressed(t, next.s) - view.y) * view.s, (COVER[2] / 2) * view.s];
+    const flat = (v) => mix(0.6, 70 / COVER[2], s2(lin(0.52, 0.94, v))); // it gets flat when the old picture is gone
     flight(ctx, u, before, after, {
-      a: [CARD[0], CARD[1] - CARD[2] * 0.3, CARD[2] / 2], b: goal, m: [900, 560, 700], edge: (r) => plank(-r, -r * 0.4, 2 * r, r * 0.8),
+      a: [CARD[0], CARD[1] - CARD[2] * 0.3, CARD[2] / 2], b: goal, m: [900, 560, 700], edge: (r) => plank(-r, -r * 0.6, 2 * r, r * 1.2),
       carrier(c, [x, y, r], v) {
         const a = lin(0, 0.08, v) * (1 - lin(0.9, 1, v));
         if (a <= 0) return;
@@ -417,7 +425,7 @@ const cardToReport = (next) => ({
 /** Where the video on your phone is, for the way into it: [x, y, half height, turn] */
 export function phoneAt(t, s) {
   const view = couchView(t, s);
-  return [W / 2 + (TELEPHONE[0] - view.x) * view.s, H / 2 + (TELEPHONE[1] - 3 - view.y) * view.s, 37 * view.s, TELEPHONE[2]];
+  return [W / 2 + (TELEPHONE[0] - view.x) * view.s, H / 2 + (TELEPHONE[1] - view.y) * view.s, 165 * (72 / 500) * view.s, TELEPHONE[2]];
 }
 
 export default (T, intoThePhone) => [

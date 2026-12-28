@@ -1,6 +1,6 @@
 // What the pictures of station 10 share: grounds in evening, night and dawn, the violet cloth, and you lying down.
-import { even, form, halo, lin, P, personS, s2, scaled, sh, W } from '../../../../bausatz/index.mjs';
-import { capsule, CAST, handS, matter, oval, part, plank, YOURS } from './signs.mjs';
+import { even, form, halo, lin, P, personS, ring, s2, scaled, sh, W } from '../../../../bausatz/index.mjs';
+import { capsule, card, CAST, handS, matter, oval, part, plank, shadowOn, YOURS } from './signs.mjs';
 import { lay, spots, ground } from './s1.mjs';
 
 /** The curtain of 3.07, which becomes the cloth on the table */
@@ -15,6 +15,16 @@ export const field = (ctx, key, stops, base, ...list) => lay(ctx, ground(`s10 ${
 export const come = (t, start, long = 0.4) => s2(lin(start, start + long, t));
 /** Something falls and lies: 1 = up, 0 = it touches down on `land` */
 export const falling = (t, land, long = 0.4) => 1 - lin(land - long, land, t) ** 2;
+
+/** A card that falls onto the table from above the picture: it is whole all the time, and its shadow comes with it. land = when it touches down, size = its width in metres */
+export function cardFalls(ctx, T, u, v, t, land, { size, long = 0.3, ...options }) {
+  if (t < land - long) return;
+  const up = falling(t, land, long);
+  const [x, y] = T.spot(u, v);
+  const w = size * T.k(u, v);
+  shadowOn(ctx, T, [[u - size / 2, v], [u + size / 2, v], [u + size / 2, v + 0.03], [u - size / 2, v + 0.03]], 0.13, '#1c1a48', 0.42 * (1 - up));
+  card(ctx, x, y - up * (y + 0.1 * w), w, { lamp: T.lamp, flap: 0.12 * ring(t - land, 3, 8), ...options });
+}
 
 /** A hanging lamp with its cone. x, y = the middle of its opening, w = its width, reach = where the light ends, on 0..1 */
 export function pendant(ctx, x, y, w, reach, on, { cone = 0.5, spread = 1.5 } = {}) {

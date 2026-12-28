@@ -1,7 +1,8 @@
 // 4.08 to 4.13: the disc lies down and is a roundabout, it fits into four different bodies, what one of them learns the others can do, a flip book with one head, and the roundabout that nobody catches any more.
 import { art, at, bk, clamp, even, form, halo, limb, lin, memo, mix, osc, P, personF, personS, plate, prng, q4, s2, scaled, sh, spline, type, W } from '../../../../bausatz/index.mjs';
 import { capsule, casing, CAST, elbow, handS, joint, matter, mindDisc, oval, part, plank, put, robotF, robotS, robotT, SHELL, skillet, towards } from './signs.mjs';
-import { carton, flight, platter, pool, stars, WOOD } from './s4.mjs';
+import { calm } from './s1.mjs';
+import { carton, flight, ghostDisc, leanIn, platter, pool, stars, WOOD } from './s4.mjs';
 import { MIND, post, soffit, world } from './s4-factory.mjs';
 
 /** What stands on the floor is drawn in its own units: the origin is its foot, `size` px per unit */
@@ -69,26 +70,50 @@ function hoop(ctx, { x, y, r, flat }, angle, grown) {
   const spot = (share, up) => [x + Math.cos(angle) * r * share, y + Math.sin(angle) * r * share * flat - up * grown * Math.sqrt(1 - flat * flat) * 1.1];
   part(ctx, limb(spline([spot(0.6, 0), spot(0.62, 90), spot(0.7, 126), spot(0.84, 126), spot(0.93, 88), spot(0.94, 0)], 24), [9, 9], 40), STEEL, MOONLAMP, { edge: 0.2 });
 }
+const STAMP = { h: 400, w: 440, box: 530, foot: 480, sides: 16 };
+/** What facing() needs for the two kinds of robots on the fast roundabout. steps = pictures of one movement, share = how far out he stands */
+const MOVES = {
+  push: { steps: 3, share: 1.24, turned: Math.PI / 2, look: (step) => ({ bow: 0.48, ph: step / 3, amp: 1 }) },
+  ride: { steps: 3, share: 0.46, turned: 0, look: (step) => ({ joy: step / 2 || 0.01 }) },
+};
+/**
+ * A robot on the fast roundabout as a kept picture: nine of them at once are too much for one frame, and they are too quick for anybody to see the steps.
+ * around = his angle on the disc · u 0..1 = where he is in his movement · squash = how flat he is because we look at him from higher up
+ */
+function stamp(ctx, move, x, y, h, around, u, squash) {
+  const { steps, share, turned, look } = MOVES[move];
+  const side = ((Math.round((around / TURN) * STAMP.sides) % STAMP.sides) + STAMP.sides) % STAMP.sides;
+  const step = Math.min(steps - 1, Math.floor(u * steps));
+  const picture = art(`fast roundabout ${move} ${side} ${step}`, STAMP.w, STAMP.box, (c) => {
+    const angle = (side / STAMP.sides) * TURN;
+    const [fx, fy] = [FAST.x + Math.cos(angle) * FAST.r * share, FAST.y + Math.sin(angle) * FAST.r * share * FAST.flat];
+    c.translate(STAMP.w / 2, STAMP.foot);
+    facing(c, 0, 0, STAMP.h, angle + turned, { ...look(step), lamp: [MOONLAMP[0] - fx, MOONLAMP[1] - fy] });
+  });
+  const size = h / STAMP.h;
+  ctx.drawImage(picture, x - (STAMP.w / 2) * size, y - STAMP.foot * size * squash, STAMP.w * size, STAMP.box * size * squash);
+}
 /**
  * The roundabout with everything on it. angle = how far it has turned · pushers = [{ slot: angle on the ring, far: 1 = at the ring … 3 = still far away }] · riders = [{ slot, from: [x, y] of the carton, u: 0..1 of the jump }]
- * plate = where the disc itself is while it comes or goes: { x, y, r, flat, thick, turn, glow }
+ * plate = where the disc itself is while it comes or goes: { x, y, r, flat, thick, turn, glow } · quick = everybody on it is a kept picture
  */
-function roundabout(ctx, t, { hub = HUB, angle, pushers, riders, plate: aloft = null, track = 1, grown = 1, h = 390, speed = 0.3, rings = 4 }) {
+function roundabout(ctx, t, { hub = HUB, angle, pushers, riders, plate: aloft = null, track = 1, grown = 1, h = 390, speed = 0.3, rings = 4, quick = false }) {
   const { x, y, r, flat, thick } = hub;
   const tall = Math.sqrt(1 - flat * flat) / Math.sqrt(1 - HUB.flat ** 2);
   // the track they have trodden into the sand, and the shadow under the disc
   for (const [share, colour, a] of [[1.42, '#e6cfe0', 0.3], [1.35, '#2a2058', 0.5], [1.12, '#0d0a38', 0.75]]) form(ctx, oval([x, y + thick], r * share, r * share * flat, 0, 90), null, (c) => { c.globalAlpha *= a * track; c.fillStyle = colour; c.fill(); });
   const things = [];
-
-pushers.forEach(({ slot, far = 1 }) => {
+  pushers.forEach(({ slot, far = 1 }) => {
     const around = slot + angle;
     const reach = r * 1.24 * far;
     const [px, py] = [x + Math.cos(around) * reach, y + thick * 0.8 + Math.sin(around) * reach * flat];
     if (px < -260 || px > W + 260 || py > 1500) return;
     const size = h * mix(0.8, 1.06, (Math.sin(around) + 1) / 2);
+    const ph = angle * 1.24 * r / (0.56 * h) + slot;
     things.push({ y: py, draw() {
       pool(ctx, px + size * 0.12, py + 4, size * 0.2, size * 0.06, 0.6);
-      facing(ctx, px, py, size, around + Math.PI / 2, { bow: 0.2 + 0.28 * lin(1.6, 1, far), push: lin(1.5, 1, far), ph: angle * 1.24 * r / (0.56 * h) + slot, amp: 1, squash: tall });
+      if (quick && far < 1.3) stamp(ctx, 'push', px, py, size, around, ph % 1, tall);
+      else facing(ctx, px, py, size, around + Math.PI / 2, { bow: 0.2 + 0.28 * lin(1.6, 1, far), push: lin(1.5, 1, far), ph, amp: 1, squash: tall });
     } });
   });
   for (let i = 0; i < 6 && grown > 0.02; i++) {
@@ -99,9 +124,11 @@ pushers.forEach(({ slot, far = 1 }) => {
     if (u <= 0) return;
     const around = slot + angle;
     const goal = [x + Math.cos(around) * r * 0.46, y + Math.sin(around) * r * 0.46 * flat];
+    const joy = 0.5 + 0.5 * Math.sin(t * 9 + slot * 3);
     const [px, py] = [mix(from[0], goal[0], u), mix(from[1], goal[1], u) - 4 * mix(90, 230, lin(300, 800, from[1])) * u * (1 - u)];
     const flying = u < 0.85; // then he already looks where he will stand
-    things.push({ y: flying ? Math.max(goal[1], from[1] * (1 - u)) + 30 : goal[1], draw: () => facing(ctx, px, py, own, flying ? (goal[0] > from[0] ? 0 : Math.PI) : around, { joy: 0.5 + 0.5 * Math.sin(t * 9 + slot * 3), squash: tall }) });
+    const way = flying ? (goal[0] > from[0] ? 0 : Math.PI) : around;
+    things.push({ y: flying ? Math.max(goal[1], from[1] * (1 - u)) + 30 : goal[1], draw: () => (quick ? stamp(ctx, 'ride', px, py, own, way, joy, tall) : facing(ctx, px, py, own, way, { joy, squash: tall })) });
   });
   things.sort((a, b) => a.y - b.y);
   const middle = y - r * flat * 0.62; // what lies behind the disc comes first
@@ -418,10 +445,7 @@ const discToHand = (next) => ({
     ctx.translate(0, 1180 * v); // the riders jump back to their cartons, the pushers let go and step away
     playground(ctx, t, s, { plate: { ...aloft, y: aloft.y - 1180 * v }, grown: 1 - s2(lin(0, 0.2, u)), loose: s2(lin(0, 0.45, u)) });
     ctx.restore();
-    ctx.save();
-    ctx.globalAlpha *= lin(0.75, 1, u);
-    mindDisc(ctx, aloft.x, aloft.y, aloft.r, { on: 1, turn: t * 0.5, lamp: LAB });
-    ctx.restore();
+    ghostDisc(ctx, lin(0.75, 1, u), [aloft.x, aloft.y, aloft.r], { turn: t * 0.5, lamp: LAB });
     return undefined;
   },
 });
@@ -503,7 +527,9 @@ const faint = (key, draw) => art(`through the paper ${key}`, 740, 290, (c) => {
   c.translate(370, 0);
   draw(c);
 });
-function book(ctx, t, s, { mind = true } = {}) {
+/** As soon as the last page lies, the camera leans in on the one brain */
+const book = (ctx, t, s, options) => leanIn(ctx, EAR, t, s.w('task') + 0.1, 0.015, (c) => pages(c, t, s, options));
+function pages(ctx, t, s, { mind = true } = {}) {
   ctx.drawImage(bookWall(), -100, -100);
   const { left, mid, right, rows } = BOOK;
   const { body, task } = flips(s);
@@ -583,27 +609,23 @@ function book(ctx, t, s, { mind = true } = {}) {
   for (let y = rows[0] + 26; y < rows[3] - 20; y += 44) part(ctx, limb(spline([[mid - 24, y + 5], [mid - 14, y - 9], [mid + 14, y - 9], [mid + 24, y + 5]], 12), [5, 5], 24), STEEL, DESK, { edge: 0.2 });
   // the man who turns the pages
   const turning = [...body, ...task].reduce((most, start) => Math.max(most, Math.sin(Math.PI * lin(start - 0.1, start + FLIP + 0.1, t))), 0);
-  pool(ctx, 190, 902, 150, 18, 0.6);
-  personS(ctx, 142, 900, 520, { ...CAST.pathak, t, arms: 'open', act: 0.35 + 0.55 * turning, turn: 0.6, nod: 0.3, l: 0.5, r: 1 });
-  part(ctx, plank(48, 832, 290, 52, 6), matter('#c99a46', '#ffe9a0', '#6e4630', '#fff8dc'), DESK, { edge: 0.04 });
-  type(ctx, 'DEEPAK PATHAK', 193, 868, { size: 28, font: 'sans', weight: 700, sp: 1.6, align: 'center', color: '#1b1a3a' });
+  pool(ctx, 204, 902, 150, 18, 0.6);
+  personS(ctx, 156, 900, 520, { ...CAST.pathak, t, arms: 'open', act: 0.35 + 0.55 * turning, turn: 0.6, nod: 0.3, l: 0.5, r: 1 });
+  part(ctx, plank(78, 832, 290, 52, 6), matter('#c99a46', '#ffe9a0', '#6e4630', '#fff8dc'), DESK, { edge: 0.04 });
+  type(ctx, 'DEEPAK PATHAK', 223, 868, { size: 28, font: 'sans', weight: 700, sp: 1.6, align: 'center', color: '#1b1a3a' });
 }
-/** The disc of the humanoid stays, the book closes round it */
-const discToBook = () => ({
+/** The disc of the humanoid stays, the book closes round it. It is so quick that the grain may grow with the flight: new grain for every size took four seconds a frame */
+const discToBook = () => calm({
   k: 'fn', lead: 0.5, dur: 1.25,
   fn(ctx, u, before, after, t) {
     flight(ctx, u, before, after, {
       a: MOUNTS[3], b: EAR, m: [1080, 420, 250],
       edge: (r) => plank(-r * 1.02, -r * 1.02, r * 2.04, r * 2.04, r * 0.4),
-      carrier(c, [x, y, r], v) { // both pictures have a disc of their own, this one leads from one to the other
-        c.save();
-        c.globalAlpha *= lin(0, 0.12, v) * (1 - lin(0.88, 1, v));
-        mindDisc(c, x, y, r, { on: 1, turn: t * 0.5, lamp: [x - 700, y - 700] });
-        c.restore();
-      },
+      // both pictures have a disc of their own, this one leads from one to the other
+      carrier: (c, [x, y, r], v) => ghostDisc(c, lin(0, 0.12, v) * (1 - lin(0.88, 1, v)), [x, y, r], { turn: t * 0.5, lamp: [x - 700, y - 700] }),
     });
   },
-});
+}, 1);
 
 // ── 4.12, 4.13: too fast to catch, and everybody tries ──
 const FAST = { x: 800, y: 500, r: 560, flat: 0.44, thick: 54 };
@@ -639,10 +661,17 @@ function latecomer(ctx, t, s) {
 }
 /** plate, track, grown, between as in playground(). loose 1 → 0 = the pushers run up and the riders jump on · off 0..1 = the riders jump off to all sides */
 function race(ctx, t, s, { hub = FAST, late = true, plate: aloft = null, track = 1, grown = 1, loose = 0, off = 0, between = null } = {}) {
-  ground(ctx, { above: hub.flat > 0.75 });
-  if (hub.flat < 0.6) {
+  const [risen, gone] = [lin(0.62, 0.92, hub.flat), lin(FAST.flat, 0.62, hub.flat)]; // on the way up the dents turn round and the skyline leaves over the upper edge
+  if (risen < 1) ground(ctx);
+  if (risen > 0) {
     ctx.save();
-    ctx.translate(-120 + osc(t, 6, 2), -40);
+    ctx.globalAlpha *= risen;
+    ground(ctx, { above: true });
+    ctx.restore();
+  }
+  if (gone < 1) {
+    ctx.save();
+    ctx.translate(-120 + osc(t, 6, 2), -40 - 300 * gone);
     ctx.scale(1.12, 1.12);
     skyline(ctx, t);
     ctx.restore();
@@ -650,7 +679,7 @@ function race(ctx, t, s, { hub = FAST, late = true, plate: aloft = null, track =
   halo(ctx, hub.x, hub.y, 1200, P.c2, 0.4, { flat: 0.6, grain: 0.6 });
   between?.();
   roundabout(ctx, t, {
-    hub, plate: aloft, track, grown, angle: WHIRL(t), speed: 1 - loose, h: 400,
+    hub, plate: aloft, track, grown, angle: WHIRL(t), speed: 1 - loose, h: 400, quick: true,
     pushers: loose < 0.95 ? CROWD.push.map((slot) => ({ slot, far: 1 + 2.4 * loose })) : [],
     riders: CROWD.ride.map((slot, i) => ({ slot, u: 1 - clamp(1.25 * Math.max(loose, off) - 0.05 * i), from: [hub.x + 1500 * Math.cos(slot + WHIRL(t)), 200] })),
   });
@@ -680,18 +709,20 @@ const PIT = [960, 480, 250];
 /** The other roundabouts: x, y, r, direction, colour of the disc */
 const RIVALS = [[236, 170, 200, -1], [1690, 150, 210, 1], [210, 800, 200, 1], [1730, 800, 214, -1], [960, 1130, 190, -1], [960, -150, 170, -1]];
 const RIVAL_LOOK = ['#d99b3a', '#8f7fe0', '#3fa08c', '#c9c4e6', '#e08a4c', '#6f9ae6', '#b06ab0'].map((colour) => matter(colour, '#fff3d6', '#232058', '#ffffff'));
-function fromAbove(ctx, t, s, { mind = true } = {}) {
+/** seen = how far round the middle we can look while the picture opens: what lies beyond is left out */
+function fromAbove(ctx, t, s, { seen = Infinity } = {}) {
   ground(ctx, { above: true });
   halo(ctx, PIT[0], PIT[1], 900, P.c2, 0.35, { grain: 0.6 });
   const start = s.w('nobody');
   RIVALS.forEach(([x, y, r, dir], i) => {
+    if (Math.hypot(x - PIT[0], y - PIT[1]) - 1.8 * r > seen) return;
     const began = start - 0.35 + 0.16 * i;
     const angle = dir * (1.1 * Math.max(0, t - began) ** 1.7 + i);
     sprayRings(ctx, t, [x, y, r], dir, 0.75 * lin(began, began + 0.8, t), i);
     turntable(ctx, [x, y, r], angle, dir, RIVAL_LOOK[i], 4, 350 + 14 * (i % 3), t, began);
   });
   sprayRings(ctx, t, PIT, 1, 1, 9);
-  if (mind) platter(ctx, ...PIT, { on: 1, turn: WHIRL(t), rings: 4, lamp: MOONLAMP });
+  platter(ctx, ...PIT, { on: 1, turn: WHIRL(t), rings: 4, lamp: MOONLAMP });
   for (let i = 0; i < 6; i++) spoke(ctx, PIT, WHIRL(t) + (i / 6) * TURN, STEEL);
   crowdT(ctx, PIT, WHIRL(t), 1, 6, 420, 1);
 }
@@ -704,10 +735,15 @@ function sprayRings(ctx, t, [x, y, r], dir, a, seed) {
     const u = (t * 0.9 + phase) % 1;
     const start = around + dir * (1.1 * u + t * 0.5);
     const long = r * (1.36 + 0.62 * u);
-    const arc = (off) => Array.from({ length: 22 }, (_, i) => [x + off + Math.cos(start + dir * wide * (i / 21)) * (long + (30 * i) / 21), y + off + Math.sin(start + dir * wide * (i / 21)) * (long + (30 * i) / 21)]);
     const thick = r * 0.055 * Math.sin(Math.PI * u) * a;
-    form(ctx, limb(arc(7), [thick * 0.2, thick, thick * 0.2], 30), 'rgba(24,18,66,.42)');
-    form(ctx, limb(arc(0), [thick * 0.2, thick, thick * 0.2], 30), k % 2 ? '#c9aebd' : '#e6d3d6');
+    /** Its outer or its inner edge: thick in the middle, thin at both ends */
+    const edge = (side) => Array.from({ length: 23 }, (_, i) => {
+      const [turn, far] = [start + (dir * wide * i) / 22, long + (30 * i) / 22 + side * thick * (0.12 + 0.88 * Math.sin((Math.PI * i) / 22))];
+      return [x + Math.cos(turn) * far, y + Math.sin(turn) * far];
+    });
+    const sickle = [...edge(1), ...edge(-1).reverse()];
+    form(ctx, sickle.map(([px, py]) => [px + 7, py + 7]), 'rgba(24,18,66,.42)');
+    form(ctx, sickle, k % 2 ? '#c9aebd' : '#e6d3d6');
   }
   for (let i = 0; i < 46; i++) {
     const [phase, around, far, size] = [random(), random() * TURN, 0.4 + 0.6 * random(), 3 + 6 * random()];
@@ -719,16 +755,21 @@ function sprayRings(ctx, t, [x, y, r], dir, a, seed) {
 function spoke(ctx, [x, y, r], angle, light) {
   part(ctx, capsule(towards([x, y], angle, r * 0.6), towards([x, y], angle, r * 0.95), r * 0.034), light, MOONLAMP, { edge: 0.2 });
 }
+/** What does not turn with the disc: its shadow, its rim and its light */
+const rivalDisc = ([x, y, r], light) => art(`rival disc ${x} ${y}`, r * 2.8, r * 2.8, (c) => {
+  c.translate(r * 1.4 - x, r * 1.4 - y);
+  pool(c, x + 14, y + 20, r * 1.14, r * 1.14, 0.6);
+  part(c, oval([x, y], r * 1.06), SHELL.moon.joint, MOONLAMP, { edge: 0.05 });
+  part(c, oval([x, y], r), light, MOONLAMP, { edge: 0.04, wrap: 0.5 });
+  part(c, oval([x, y], r * 0.5), SHELL.moon.joint, MOONLAMP, { edge: 0.05 });
+});
 function turntable(ctx, [x, y, r], angle, dir, light, crew, h, t, began) {
-  pool(ctx, x + 14, y + 20, r * 1.14, r * 1.14, 0.6);
-  part(ctx, oval([x, y], r * 1.06), SHELL.moon.joint, MOONLAMP, { edge: 0.05 });
-  part(ctx, oval([x, y], r), light, MOONLAMP, { edge: 0.04, wrap: 0.5 });
-  part(ctx, oval([x, y], r * 0.5), SHELL.moon.joint, MOONLAMP, { edge: 0.05 });
+  ctx.drawImage(rivalDisc([x, y, r], light), x - r * 1.4, y - r * 1.4, r * 2.8, r * 2.8);
   for (let i = 0; i < 3; i++) form(ctx, put(plank(-8, -r * 0.98, 16, r * 0.42, 6), [x, y], angle + (i / 3) * TURN), light.dark);
   for (let i = 0; i < 6; i++) spoke(ctx, [x, y, r], angle + (i / 6) * TURN, STEEL);
   crowdT(ctx, [x, y, r], angle, dir, crew, h, lin(began - 0.5, began + 0.3, t));
 }
-const TOP = { h: 420, box: 480, steps: 8, lamps: 14 };
+const TOP = { h: 420, box: 480, steps: 4, lamps: 8 };
 /** Somebody who pushes, seen from above: kept as a picture for every step of his walk and every side the moon can come from, because thirty of them turn at once. He looks to the right */
 const pusherT = (dir, step, side) => art(`pusher from above ${dir} ${step} ${side}`, TOP.box / 2, TOP.box / 2, (c) => {
   const from = (side / TOP.lamps) * TURN;
@@ -775,7 +816,7 @@ const upAbove = (next) => ({
       ctx.beginPath();
       ctx.arc(hub.x, hub.y, 60 + 1300 * open, 0, 7);
       ctx.clip();
-      scaled(ctx, hub.x - (PIT[0] * hub.r) / PIT[2], hub.y - (PIT[1] * hub.r) / PIT[2], hub.r / PIT[2], (c) => fromAbove(c, t, next.s));
+      scaled(ctx, hub.x - (PIT[0] * hub.r) / PIT[2], hub.y - (PIT[1] * hub.r) / PIT[2], hub.r / PIT[2], (c) => fromAbove(c, t, next.s, { seen: ((60 + 1300 * open) * PIT[2]) / hub.r }));
       ctx.restore();
     }
     return undefined;

@@ -1,20 +1,50 @@
 // H.23 to H.26: a chart that hangs upside down, the body that was never the problem, the mind, and a kitchen where nothing lies where it should.
-import { art, clamp, circlePts, form, H, kf, lin, mix, orb, plate, ring, rgba, s2, scaled, sh, type, W, xo } from '../../../../bausatz/index.mjs';
+import { art, clamp, circlePts, even, form, H, kf, limb, lin, mix, orb, plate, ring, rgba, s2, scaled, sh, type, W, xo } from '../../../../bausatz/index.mjs';
 import { drawersAbove, drawerSpot } from './hook.mjs';
 import { glideTo, handShade, through } from './hook-parts.mjs';
 import { watching } from './hook-coffee.mjs';
 import { LESSON } from './hook-lesson.mjs';
-import { blendTop, GOLD, handT, matter, oval, part, plank, robotF, SHELL, trail } from './signs.mjs';
+import { blendTop, CHINA, GOLD, handT, head, matter, oval, part, plank, robotF, SHELL, trail } from './signs.mjs';
 
 // ── H.23 to H.25: the chart ──
 const CHART = { x: 1130, y: 500, r: 436 };
 const TALL = 640; // px of the robot on it
 const LAMP = [430, -160];
 const PAPER = matter('#efe2c8', '#fffaf0', '#a392c4', '#ffffff');
+const BOARD = matter('#4a3168', '#e0a184', '#1b1748', '#ffd9b0');
+const TINBOX = matter('#33306e', '#b98ba0', '#121442', '#f0c8b8');
+/** The workshop where he is built: board wall, lamp, workbench, on the right a shelf with a spare head. All of it rests, only the chart on it moves */
 const wall = () => art('chart wall', W + 700, H + 500, (c) => {
   c.translate(350, 250);
   c.drawImage(plate(W + 700, H + 500, (x, y) => clamp(1.04 - Math.hypot((x - 350 - 500) / 1700, (y - 250 - 120) / 1150)), [[0, '#0b0f3a'], [0.35, '#2a1f62'], [0.7, '#6f4482'], [1, '#c98a7e']], { grain: 0.26 }), -350, -250);
+  for (let x = -300; x < 2300; x += 164) form(c, plank(x, -250, 4, 1240), rgba('#0a0b30', 0.26));
+  // the lamp, its light is the one on the wall
+  const [lx] = LAMP;
+  form(c, plank(lx - 3, -250, 6, 270), '#14123c');
+  part(c, even([[lx - 24, -20, 1], [lx + 24, -20, 1], [lx + 60, 18], [lx + 132, 62, 1], [lx - 132, 62, 1], [lx - 60, 18]], 60), TINBOX, [lx, 400], { edge: 0.05 });
+  form(c, oval([lx, 62], 128, 11), '#ffe9b8', orb(lx, 62, 120, '#fffbe6', 0.8));
+  // the shelf, the spare head looks at the chart
+  for (const y of [330, 640]) {
+    form(c, plank(1636, y + 22, 700, 30), rgba('#0a0b30', 0.45));
+    part(c, plank(1622, y, 700, 22, 3), BOARD, LAMP, { edge: 0.16 });
+  }
+  form(c, oval([1800, 636], 92, 9), rgba('#0a0b30', 0.6));
+  head(c, 1784, 528, 0.98, { turn: -1, who: SHELL.moon, lamp: LAMP, eye: 0 });
+  for (const [i, r] of [58, 44, 26].entries()) part(c, oval([1890, 272], r), i % 2 ? TINBOX : GOLD, LAMP, { edge: 0.07 }); // a roll of wire
+  part(c, plank(1650, 226, 160, 104, 6), TINBOX, LAMP, { edge: 0.06 });
+  form(c, plank(1650, 256, 160, 5), '#121442');
+  // the workbench under the chart
   const { x, y, r } = CHART;
+  part(c, plank(-350, 1000, 2620, 30, 3), BOARD, [LAMP[0], 300], { edge: 0.24 });
+  form(c, plank(-350, 1030, 2620, 300), '#171542', sh(600, 1030, 600, 1160, '#3a2a62', 0.7));
+  part(c, plank(150, 892, 214, 108, 6), TINBOX, LAMP, { edge: 0.06 }); // tool box
+  part(c, plank(212, 868, 90, 14, 7), GOLD, LAMP, { edge: 0.2 });
+  for (const px of [220, 286]) form(c, plank(px, 876, 8, 18), '#121442');
+  part(c, even([[440, 916, 1], [516, 916, 1], [508, 1000, 1], [448, 1000, 1]], 40), CHINA, LAMP, { edge: 0.06 }); // a cup full of screwdrivers
+  for (const [px, lean, high] of [[458, -0.14, 74], [480, 0.03, 96], [498, 0.16, 66]]) {
+    form(c, limb([[px, 918], [px + lean * high, 918 - high * 0.5]], [3, 3], 8), '#c8c4e4');
+    part(c, limb([[px + lean * high * 0.5, 918 - high * 0.45], [px + lean * high, 918 - high]], [8, 10], 12), GOLD, LAMP);
+  }
   form(c, oval([x + 70, y + 86], r + 44), null, orb(x + 60, y + 80, r + 90, '#0a0b30', 0.85, 0.7));
 });
 /** The round sheet with its golden edge */

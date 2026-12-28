@@ -1,9 +1,9 @@
 // 9.19 the break room of the night shift with its endless table, 9.20 everything runs backwards: the snow rises, is popcorn, falls back into the pan. 9.21 you at the kitchen window, and behind you the lid trembles.
 import { form, H, halo, limb, lin, mix, mixHex, orb, osc, P, personF, prng, q4, rgba, s2, scaled, sh, spline, trace, type, W, withUnit } from '../../../../bausatz/index.mjs';
-import { cone, graded, kept, lay, popToSnow, snowfall, STILL, within } from './s9.mjs';
+import { cone, graded, kept, lay, LILAC, mug, popToSnow, snowfall, STILL, within } from './s9.mjs';
 import { snowPlace } from './s9-snow.mjs';
 import { APRICOT, popFill, SOOT, TIMBER } from './s8.mjs';
-import { CAST, kernel, matter, oval, part, plank, popped, steam } from './signs.mjs';
+import { between, CAST, kernel, matter, oval, part, plank, popped, steam } from './signs.mjs';
 import { flight } from './s6-fly.mjs';
 
 // ── the night outside, for the window of 9.19 and for 9.20 ──
@@ -32,6 +32,7 @@ const [SIDE, ROOF] = [4.3, 4.2];
 const PANE = { z: 58, w: 6.4, h: 3.6, y: 0.35 };
 const LAMPS = [1, 6, 11, 16, 22, 28, 35, 43, 52];
 const LAMP_Y = 3.02;
+const COLD_LAMP = matter('#2c3a86', '#5b70cc', '#121b54', '#93a6f0');
 const seat = (t, s) => ({ x: 0.1 - 0.1 * s2(lin(s.a, s.b, t)), h: 2.36, z: -3.5 + 0.4 * lin(s.a - 0.6, s.b, t), yh: 336 });
 const look = (C) => (x, y, z) => { const k = LENS / Math.max(0.25, z - C.z); return [960 + (x - C.x) * k, C.yh + (C.h - y) * k]; };
 /** How much of the one burning lamp still reaches z */
@@ -82,8 +83,7 @@ function breakRoom(ctx, t, C, pane, tables) {
     const [x, y] = at(0, LAMP_Y, z);
     const k = size(z);
     form(ctx, plank(x - 0.012 * k, at(0, ROOF, z)[1], 0.024 * k, y - at(0, ROOF, z)[1]), '#0a1040');
-    if (z === LAMPS[0]) continue;
-    part(ctx, oval([x, y], 0.33 * k), matter('#2c3a86', '#5b70cc', '#121b54', '#93a6f0'), [x, H], { edge: 0.08 });
+    part(ctx, oval([x, y], 0.33 * k), COLD_LAMP, [x, H], { edge: 0.08 });
   }
   // the table
   const from = Math.max(0.2, near);
@@ -97,7 +97,7 @@ function breakRoom(ctx, t, C, pane, tables) {
     part(ctx, plank(a[0], a[1], b[0] - a[0], b[1] - a[1], 3), TIMBER, [960, -200], { edge: 0.2 });
     for (const x of [-HALF + 0.12, HALF - 0.12]) quad([[x - 0.05, 0, 0.3], [x + 0.05, 0, 0.3], [x + 0.05, TOP - 0.09, 0.3], [x - 0.05, TOP - 0.09, 0.3]], '#4a3064');
   }
-  for (let z = LONG - 0.6; z > 2.1; z -= 0.78) {
+  for (let z = LONG - 0.95; z > 2.1; z -= 1.25) {
     if (z < near + 0.3) break;
     for (const side of [-1, 1]) upturned(ctx, at, size, side, z);
   }
@@ -105,7 +105,7 @@ function breakRoom(ctx, t, C, pane, tables) {
 }
 /** A chair put upside down on the edge of the table: its seat lies on the board, the legs stand up, the back hangs down outside */
 function upturned(ctx, at, size, side, z) {
-  const [cold, warm] = [tone('#5d70c4', '#d99a72', z), tone('#a3b4f2', '#ffe0ac', z)];
+  const [cold, warm] = [tone('#5d70c4', '#b87450', z), tone('#a3b4f2', '#ffc98e', z)];
   const dark = tone('#1c2868', '#5c3a60', z);
   const k = size(z);
   const line = (points, w, colour) => {
@@ -115,16 +115,27 @@ function upturned(ctx, at, size, side, z) {
     trace(ctx, points.map((p) => at(...p)), false);
     ctx.stroke();
   };
+  const flat = (points, colour) => form(ctx, points.map((p) => at(...p)), colour);
+  const [inner, outer] = [side * 0.8, side * 1.3];
+  const [n, f] = [z - 0.24, z + 0.24]; // its near and its far edge
+  const seatTop = TOP + 0.07;
   ctx.save();
   ctx.lineCap = 'round';
-  const [inner, outer] = [side * 0.66, side * 1.06];
-  for (const zz of [z + 0.19, z - 0.19]) {
-    line([[outer + side * 0.05, TOP + 0.03, zz], [outer + side * 0.1, 0.3, zz]], 0.036, dark);
-    for (const x of [inner, outer]) line([[x, TOP + 0.05, zz], [x + (x === inner ? -side : side) * 0.05, TOP + 0.5, zz]], 0.034, x === inner ? cold : warm);
-  }
-  for (const y of [0.34, 0.45]) line([[outer + side * 0.09, y, z - 0.19], [outer + side * 0.09, y, z + 0.19]], 0.05, cold);
-  form(ctx, [[inner, TOP, z - 0.21], [outer + side * 0.03, TOP, z - 0.21], [outer + side * 0.03, TOP + 0.05, z - 0.21], [inner, TOP + 0.05, z - 0.21]].map((p) => at(...p)), cold);
-  form(ctx, [[inner, TOP + 0.05, z - 0.21], [outer + side * 0.03, TOP + 0.05, z - 0.21], [outer + side * 0.03, TOP + 0.05, z + 0.21], [inner, TOP + 0.05, z + 0.21]].map((p) => at(...p)), warm);
+  // the back hangs down outside the table, its lower end is hidden by the board
+  const hang = (y) => outer + side * (0.03 + (TOP - y) * 0.14);
+  for (const zz of [f - 0.03, n + 0.03]) line([[hang(TOP), TOP, zz], [hang(0.4), 0.4, zz]], 0.05, dark);
+  for (const y of [0.67, 0.52]) flat([[hang(y), y, n], [hang(y), y, f], [hang(y - 0.1), y - 0.1, f], [hang(y - 0.1), y - 0.1, n]], cold);
+  // the seat lies on the board
+  form(ctx, oval(at((inner + outer) / 2 - side * 0.12, TOP, z), 0.34 * k, 0.09 * k), rgba('#0e1648', 0.4));
+  flat([[inner, TOP + 0.01, n], [outer, TOP + 0.01, n], [outer, seatTop, n], [inner, seatTop, n]], dark);
+  flat([[inner, seatTop, n], [outer, seatTop, n], [outer, seatTop, f], [inner, seatTop, f]], cold);
+  // four legs stand up into the air and lean apart, with a rung between every two of them
+  const foot = (x, zz, up) => [x + (x === inner ? -side : side) * 0.11 * up, seatTop + 0.46 * up, zz + (zz === n ? -0.05 : 0.05) * up];
+  line([foot(inner, f, 0.62), foot(outer, f, 0.62)], 0.026, dark);
+  for (const x of [inner, outer]) line([foot(x, f, 0), foot(x, f, 1)], 0.05, cold);
+  for (const x of [inner, outer]) line([foot(x, n, 0.4), foot(x, f, 0.4)], 0.026, cold);
+  line([foot(inner, n, 0.62), foot(outer, n, 0.62)], 0.03, warm);
+  for (const x of [inner, outer]) line([foot(x, n, 0), foot(x, n, 1)], 0.056, warm);
   ctx.restore();
 }
 const WOOD = matter('#b26c50', '#ffd293', '#4c2a54', '#fff0c4');
@@ -141,15 +152,7 @@ function chair(ctx, at, size, side, x, z) {
   form(ctx, [[x - 0.23, 0.46, z - 0.22], [x + 0.23, 0.46, z - 0.22], [x + 0.23, 0.42, z - 0.22], [x - 0.23, 0.42, z - 0.22]].map((p) => at(...p)), '#8a4f56');
   for (const dx of [0.2, -0.2]) bar([x + dx, 0.43, z - 0.2], [x + dx * 1.2, 0.02, z - 0.2], 0.019);
 }
-/** A thermos mug with a lid beside it. x, y = middle of its foot, w = its width in px */
-function mug(ctx, x, y, w, light, lamp) {
-  form(ctx, oval([x + w * 0.25, y], w * 0.8, w * 0.16), rgba('#5a2f50', 0.45));
-  part(ctx, [[x - w * 0.42, y - w * 1.55], [x + w * 0.42, y - w * 1.55], [x + w * 0.36, y - w * 0.03], [x + w * 0.2, y + w * 0.06], [x - w * 0.2, y + w * 0.06], [x - w * 0.36, y - w * 0.03]], light, lamp, { edge: 0.12 });
-  part(ctx, plank(x - w * 0.42, y - w * 1.12, w * 0.84, w * 0.2), matter('#efe2cc', '#fffaf0', '#a98bb0', '#ffffff'), lamp);
-  part(ctx, oval([x, y - w * 1.55], w * 0.46, w * 0.13), light, lamp, { edge: 0.1 });
-  form(ctx, oval([x, y - w * 1.55], w * 0.36, w * 0.09), '#3a1f34');
-}
-const MUGS = [[-0.46, 0.75, matter('#8f7fd0', '#efe2ff', '#3a2f7c', '#ffffff')], [0.48, 0.62, matter('#2f7f86', '#b9ece2', '#143a5c', '#f0fff8')]]; // in the colours of the two
+const MUGS = [[-0.46, 0.75, LILAC],[0.48, 0.62, matter('#2f7f86', '#b9ece2', '#143a5c', '#f0fff8')]]; // in the colours of the two
 function twoLeft(ctx, t, s) {
   const C = seat(t, s);
   breakRoom(ctx, t, C, (c) => nightOutside(c, t, s), (at, size) => nearEnd(ctx, t, at, size, 1));
@@ -158,11 +161,10 @@ function twoLeft(ctx, t, s) {
 function nearEnd(ctx, t, at, size, on) {
   const [lx, ly] = at(0, LAMP_Y, LAMPS[0]);
   const k = size(LAMPS[0]);
-  on *= 1 - lin(330, 1000, k); // it goes out above us as we pass below it
-  if (on > 0) {
+  if (on > 0 && k < 2000) {
     cone(ctx, [lx, ly + 0.2 * k, 0.3 * k], [lx, at(0, TOP, 1)[1], 1.1 * k], { colour: '#ffd79a', a: 0.32 * on });
     halo(ctx, lx, ly, 1.7 * k, '#ffcf8a', 0.75 * on);
-    part(ctx, oval([lx, ly], 0.36 * k, 0.36 * k, 0, 90), matter('#ffd99a', '#fff8e0', '#e09a5c', '#ffffff'), [lx - 0.3 * k, ly - 0.3 * k], { wrap: 0.6 }, orb(lx, ly, 0.36 * k, '#fffbe8', 0.8, 0.9));
+    part(ctx, oval([lx, ly], 0.36 * k, 0.36 * k, 0, 90), between(COLD_LAMP, matter('#ffd99a', '#fff8e0', '#e09a5c', '#ffffff'), Math.round(8 * on) / 8), [lx - 0.3 * k, ly - 0.3 * k], { wrap: 0.6 }, orb(lx, ly, 0.36 * k, '#fffbe8', 0.8 * on, 0.9));
   }
   if (size(0.8) > 2000 || size(0.8) < 0) return;
   for (const side of [-1, 1]) chair(ctx, at, size, side, side * 1.62, 0.95);
@@ -183,7 +185,7 @@ const alongTheTable = () => ({ k: 'fn', lead: 0.42, dur: 1.15, fn(ctx, u, before
   const to = { x: 0, h: PANE.y + PANE.h / 2, z: PANE.z - LENS / k, yh: H / 2 };
   // first up over the legs of the chairs, then straight on
   const C = { x: mix(from.x, 0, go), h: mix(from.h, to.h, s2(lin(0, 0.6, u))), z: mix(from.z, to.z, go), yh: mix(from.yh, to.yh, go) };
-  breakRoom(ctx, t, C, after, (at, size) => nearEnd(ctx, t, at, size, 1));
+  breakRoom(ctx, t, C, after, (at, size) => nearEnd(ctx, t, at, size, 1 - s2(lin(0, 0.23, u)))); // the lamp goes out before we have passed below it
   return null;
 } });
 

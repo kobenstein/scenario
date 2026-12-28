@@ -64,7 +64,7 @@ const trayWindow = (cell, open, k = 1) => (c) => {
   c.restore();
 };
 /** H.03 to H.04: the pan on the stove becomes the round lid in a drawer, everything else moves in round it */
-export const panToLid = { k: 'fn', lead: 0.5, dur: 1.2, fn(ctx, u, before, after) {
+export const panToLid = { k: 'fn', lead: 0.62, dur: 1.15, fn(ctx, u, before, after) {
   const v = s2(u);
   const cell = cellOn([1130, 520, 318], 0.06);
   nested(ctx, v, { cell, outer: (c) => {
@@ -157,7 +157,7 @@ const evenings = {
 };
 const wedgeOf = (r) => [[0, 0], ...Array.from({ length: 21 }, (_, i) => [r * Math.cos(Math.PI + (i / 20) * 1.309), r * Math.sin(Math.PI + (i / 20) * 1.309)])];
 /** H.04 to H.05: the bright lid is the plate of your day */
-const lidToDay = (next) => settled({ k: 'fn', lead: 0.72, dur: 1.15, fn(ctx, u, before, after, t, s) {
+const lidToDay = (next) => settled({ k: 'fn', lead: 0.54, dur: 1.04, fn(ctx, u, before, after, t, s) {
   const v = 1 - s2(u);
   const k = 1 + 0.012 * (t - s.r('H.04'));
   const cell = cellOn(DAY, -0.31, k, 0);
@@ -258,7 +258,7 @@ function drawRoom(ctx, t, s, on) {
         const reach = [((boxAt[0] - rx) / tall) * 1000, ((boxAt[1] - grip - ry) / tall) * 1000];
         const back = s2(lin(take, take + 0.45, t));
         const goal = t < take ? reach : [mix(reach[0], carry[0], back), mix(reach[1], carry[1], back)];
-        return { to: [mix(40, goal[0], grab), mix(-430, goal[1], grab)], pose: t < take - 0.05 ? 'hover' : 'closed', bend: -1, angle: 1.3 };
+        return { to: [mix(40, goal[0], grab), mix(-430, goal[1], grab) - 150 * Math.sin(Math.PI * grab)], pose: t < take - 0.05 ? 'hover' : 'closed', bend: -1, angle: 1.3 };
       })();
       const spots = robotS(c, rx, ry, tall, { who, lamp: on > 0.5 ? lamp : [1560, 300], ph, amp: 1, eye: 1, near, look: 1, light: { edge: 0.05 } });
       const held = t >= take;

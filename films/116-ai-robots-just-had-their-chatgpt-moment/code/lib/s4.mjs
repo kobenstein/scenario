@@ -1,8 +1,9 @@
 // What stations 4 and 5 share: ways to carry one thing from picture to picture, big popcorn with real folds, cartons, night skies, and the pepper mill that comes back in station 10.
-import { art, at, clamp, even, form, H, halo, lin, memo, mix, mixHex, orb, osc, P, plate, prng, q4, s2, scaled, sh, trace, type, unit, W, widthOf, zoomTo } from '../../../../bausatz/index.mjs';
+import { art, at, canvas, clamp, even, form, H, halo, lin, memo, mix, mixHex, orb, osc, P, plate, prng, q4, s2, scaled, sh, trace, type, unit, W, widthOf, zoomTo } from '../../../../bausatz/index.mjs';
 import { GOLD, kernel } from './kitchen.mjs';
 import { label } from './lettering.mjs';
 import { capsule, flatMatter, lampFor, matter, oval, part, plank, put } from './matter.mjs';
+import { mindDisc } from './robot.mjs';
 
 // ── ways into the next picture ──
 const STILL = { s: 1, x: 0, y: 0 };
@@ -45,6 +46,48 @@ export function wander(ctx, share, before, after, [dx, dy]) {
     draw(ctx);
     ctx.restore();
   }
+}
+/**
+ * The camera leans in on a point that stays where it is, for pictures in which nothing else moves any more. It starts softly at the time `from` and grows by `speed` per second.
+ * Only for a few percent: the grain grows with it, so nothing has to be painted anew
+ */
+export function leanIn(ctx, [x, y], t, from, speed, draw) {
+  const since = Math.max(0, t - from);
+  const zoom = 1 + (speed * since ** 2) / (since + 0.4);
+  ctx.save();
+  ctx.translate(x - x * zoom, y - y * zoom);
+  ctx.scale(zoom, zoom);
+  draw(ctx);
+  ctx.restore();
+}
+const [veil, veilCtx] = canvas();
+/**
+ * draw(ctx) as one piece that is only partly there, a 0..1. With globalAlpha alone every layer of a body would shimmer through, and the strips of part() would show a seam.
+ * Glow goes beside it, not into it, because light adds to what is behind. No ghost inside a ghost
+ */
+export function ghost(ctx, a, draw) {
+  if (a <= 0) return;
+  const { width, height } = ctx.canvas;
+  if (a >= 1 || width !== veil.width || height !== veil.height) {
+    ctx.save();
+    ctx.globalAlpha *= Math.min(1, a);
+    draw(ctx);
+    ctx.restore();
+    return;
+  }
+  veilCtx.reset();
+  veilCtx.setTransform(ctx.getTransform());
+  draw(veilCtx);
+  ctx.save();
+  ctx.resetTransform();
+  ctx.globalAlpha *= a;
+  ctx.drawImage(veil, 0, 0);
+  ctx.restore();
+}
+/** The disc of the mind on its way from one picture into the next, a 0..1 of it is there */
+export function ghostDisc(ctx, a, [x, y, r], look) {
+  halo(ctx, x, y, r * 3.1, P.c2, 0.62 * clamp(a), { grain: 0.2 });
+  ghost(ctx, a, (c) => mindDisc(c, x, y, r, { ...look, glow: false }));
 }
 export const frame = (ctx, colour, ...steps) => form(ctx, plank(-120, -120, W + 240, H + 240), colour, ...steps);
 

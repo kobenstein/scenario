@@ -1,29 +1,57 @@
 // 10.07 to 10.12: two fingers pull the small robot video open. Then the three checks, each with its picture from the hook, larger and quicker, and the clock that rolls along the table and runs out of table.
-import { art, bk, clamp, form, halo, lin, mix, orb, P, plate, prng, rgba, ring, s2, sh, type, W } from '../../../../bausatz/index.mjs';
+import { art, bk, clamp, form, H, halo, lin, mix, mixHex, orb, P, plate, prng, rgba, ring, s2, sh, W } from '../../../../bausatz/index.mjs';
 import { applePeel, drawersAbove, drawerSpot } from './hook.mjs';
 import { handShade, through } from './hook-parts.mjs';
 import { backdrop } from './hook-rooms.mjs';
 import { flight } from './s6-fly.mjs';
 import { eye, eyeBetween, solid } from './s1.mjs';
-import { battery, blendTop, capsule, card, cloth, GOLD, handT, label, LINEN, matter, oval, part, PITCH, place, places, plank, put, remote, robotF, SHELL, tableOn, tomato, trail } from './signs.mjs';
-import { come, FULL, thumb } from './s10.mjs';
+import { battery, blendTop, capsule, card, cloth, GOLD, handT, label, labelWidth, LINEN, matter, oval, part, PITCH, place, places, plank, put, remote, robotF, SHELL, tableOn, tomato, trail } from './signs.mjs';
+import { cardFalls, come, FULL, thumb } from './s10.mjs';
 import { phoneAt } from './s10-watch.mjs';
 
-// ── the three checks: always the same number and words on the left ──
+// ── the three checks: a list that grows. The new one stands large on the left, the earlier ones stay above it, and in the end all three fly onto the card ──
 const CHECKS = [['ONE', 'TAKE?'], ['NEW', 'PLACE?'], ['NOBODY', 'STEERING?']];
-/** Number i + 1 is stamped on with the first word, its two lines with the second */
-function check(ctx, t, i, start, word) {
-  const knock = bk(lin(start - 0.1, start + 0.2, t));
-  if (knock <= 0) return;
-  form(ctx, FULL, null, sh(-60, 0, 1020, 0, '#080928', 0.85 * lin(start - 0.1, start + 0.15, t), 1.1));
+const CREAM = '#fff0d2';
+const STAMPS = [(s) => [s.w('one') - 0.05, s.w('take') - 0.04], (s) => [s.w('place') - 0.06, s.w('place') + 0.06], (s) => [s.w('anyone') + 0.02, s.w('steering') - 0.1]]; // when the number comes, when its words
+const LARGE = [[70, 512, 340], [92, 688, 172], [92, 852, 172]]; // number and two lines: x, baseline, size
+/** The same three in one row */
+const inRow = (ctx, i, [x, y, size]) => [[x, y, size], [x + 0.66 * size, y, size], [x + 0.9 * size + labelWidth(ctx, CHECKS[i][0], { size }), y, size]];
+const ROW = (i) => [70, 128 + 96 * i, 88];
+/** Every line on its way up, lift = how high its bow is. The last one goes to the right first, so it never runs through the one above it */
+const onTheWay = (from, to, go, lift, apart) => from.map((a, n) => {
+  const [u, side] = [s2(go), s2(n === 2 && apart ? lin(0, lift ? 0.88 : 0.6, go) : go)];
+  const rise = n === 2 && apart ? s2(lin(lift ? 0.12 : 0.25, 1, go)) : u;
+  return [mix(a[0], to[n][0], side), mix(a[1], to[n][1], rise) - lift * Math.sin(Math.PI * u), Math.exp(mix(Math.log(a[2]), Math.log(to[n][2]), n === 0 && apart ? s2(lin(0, 0.6, go)) : u))];
+});
+function lines(ctx, i, at, { gold = P.g1, color = CREAM, a = 1, knock = 1 } = {}) {
+  const [x, y, size] = at[0];
   ctx.save();
-  ctx.translate(178, 470);
-  ctx.scale(mix(1.5, 1, knock), mix(1.5, 1, knock));
-  type(ctx, String(i + 1), 0, 0, { size: 430, align: 'center', color: P.g1, a: lin(start - 0.1, start + 0.04, t) });
+  ctx.translate(x + 0.22 * size, y - 0.33 * size);
+  ctx.scale(mix(1.24, 1, knock), mix(1.24, 1, knock));
+  label(ctx, String(i + 1), -0.22 * size, 0.33 * size, { size, color: gold, a: clamp(4 * knock) });
   ctx.restore();
-  const a = come(t, word - 0.08, 0.2);
-  CHECKS[i].forEach((line, k) => type(ctx, line, 92 - 40 * (1 - a), 654 + k * 164, { size: 176, color: '#fff0d2', a }));
+  CHECKS[i].forEach((text, k) => label(ctx, text, at[k + 1][0] - 40 * (1 - a), at[k + 1][1], { size: at[k + 1][2], color, a }));
 }
+let quiet = false; // while a transition moves the pictures, it draws the list itself, above both of them
+const quietly = (draw) => (c) => { quiet = true; try { draw(c); } finally { quiet = false; } };
+/** The list in the picture of check i. go 0..1 = this check goes up into its row, and onto the card if there is a goal(k) = its row there */
+function list(ctx, t, i, s, { go = 0, goal = null, only = false } = {}) {
+  if (quiet) return;
+  for (let k = only ? i : 0; k <= i; k++) {
+    const row = inRow(ctx, k, ROW(k));
+    if (k < i && !goal) { lines(ctx, k, row); continue; }
+    const from = k < i ? row : LARGE;
+    const to = goal ? inRow(ctx, k, goal(k)) : row;
+    const ink = goal ? s2(lin(0.5, 0.74, go)) : 0; // on the card it is ink
+    const [start, word] = k < i ? [] : STAMPS[k](s);
+    lines(ctx, k, onTheWay(from, to, go, goal ? 190 : 0, k === i), {
+      color: ink ? mixHex(CREAM, P.ink, ink) : CREAM, gold: ink ? mixHex(P.g1, '#8a3f2a', ink) : P.g1,
+      ...(k === i && { knock: bk(lin(start - 0.1, start + 0.2, t)), a: come(t, word - 0.06, 0.2) }),
+    });
+  }
+}
+/** The dark on the left on which the list stands */
+const shade = (ctx, a = 1) => form(ctx, FULL, null, sh(-60, 0, 1020, 0, '#080928', 0.85 * a, 1.1));
 
 // ── 10.07: the video ──
 const PEEL_WALL = (c) => backdrop(c, 's10 video', (x, y) => clamp(1 - Math.hypot((x - 640) / 1500, (y - 260) / 1100)), [[0, '#0e1140'], [0.35, '#3b2768'], [0.7, '#a0626a'], [1, '#f2b06c']], {});
@@ -68,10 +96,11 @@ const feed = () => art('s10 feed', 1700, 1500, (c) => {
 });
 /** 0..1 how far the two fingers have pulled the video open */
 const opened = (t, s) => 0.1 * come(t, s.w('look') - 0.62, 0.3) + 0.9 * come(t, s.w('look') - 0.12, 0.95);
+const rollOf = (t, s) => -70 * lin(s.a, s.w('video'), t);
 function pinching(ctx, t, s) {
   const open = opened(t, s);
   const grown = Math.exp(mix(0, Math.log(W / SMALL.w), open));
-  const roll = -70 * lin(s.a, s.w('video'), t) * (1 - open);
+  const roll = rollOf(t, s) * (1 - open);
   if (open < 1) {
     // the phone, so near that its edges are cut off, and the dark room behind it
     form(ctx, FULL, '#120f3c', orb(-60, 200, 700, '#b0705e', 0.6));
@@ -107,20 +136,36 @@ function pinching(ctx, t, s) {
   thumb(ctx, x - 330 * spread + 500 * away, y + 250 * spread + 900 * away, 118, 0.12, [400, -300], open);
   thumb(ctx, x + 420 * spread + 800 * away, y - 250 * spread + 900 * away, 92, -0.3, [400, -300], open);
 }
+/** The middle of the feed as it stands on the phone in your hand, 500 × 1083 of it */
+export const phoneScreen = () => art('s10 phone screen', 500, 1083, (c) => {
+  c.translate(-710, 21.5);
+  c.drawImage(feed(), 110, -200, 1700, 1500);
+  c.beginPath();
+  c.roundRect(SMALL.x - SMALL.w / 2, SMALL.y - SMALL.h / 2, SMALL.w, SMALL.h, 22);
+  c.clip();
+  const inside = Math.max(SMALL.w / 1920, SMALL.h / 1080);
+  c.translate(SMALL.x, SMALL.y);
+  c.scale(inside, inside);
+  c.translate(-960, -540);
+  video(c, 0);
+}, 2);
 /** 10.06 to 10.07: into the phone in your hand. The small video on it is the one in the middle of the feed */
-export const intoThePhone = () => ({
+export const intoThePhone = (next) => ({
   k: 'fn', lead: 0.45, dur: 1.05,
   fn(ctx, u, before, after, t, s) {
+    if (u >= 1) return after(ctx);
     const [x, y, r, turn] = phoneAt(t, s);
     const level = turn * (1 - s2(lin(0.36, 0.62, u))); // the phone is held at an angle, the feed comes upright
+    const there = art('s10 feed rests', W, H, (c) => pinching(c, next.a + 0.6, next.s), 2);
+    const roll = rollOf(next.a + 0.6, next.s);
     flight(ctx, u, before, (c) => {
       c.save();
-      c.translate(SMALL.x, SMALL.y);
+      c.translate(SMALL.x, SMALL.y + roll);
       c.rotate(level);
-      c.translate(-SMALL.x, -SMALL.y);
-      after(c);
+      c.translate(-SMALL.x, -SMALL.y - roll);
+      c.drawImage(there, 0, 0, W, H);
       c.restore();
-    }, { a: [x, y, r], b: [SMALL.x, SMALL.y, SMALL.h / 2], m: [960, 540, 430], edge: (size) => put(plank(-size * 0.86, -size, size * 1.72, 2 * size, size * 0.1), [0, 0], level) });
+    }, { a: [x, y, r], b: [SMALL.x, SMALL.y + roll, SMALL.h / 2], m: [960, 540, 430], edge: (size) => put(plank(-size * 1.424, -size, size * 2.848, 2 * size, size * 0.13), [0, 0], level) });
   },
 });
 
@@ -131,10 +176,11 @@ function oneTake(ctx, t, s) {
   backdrop(ctx, 's10 take', (x, y) => clamp(1 - Math.hypot((x - 900) / 1750, (y - 120) / 1250)) ** 0.9, [[0, '#090d34'], [0.3, '#1c1a56'], [0.6, '#5a3670'], [0.84, '#b56c5c'], [1, '#f2b06c']], {});
   const go = lin(s.a - 0.4, s.b + 0.2, t);
   through(ctx, { x: 960, y: 540, s: 1 + 0.03 * go }, (c) => applePeel(c, ...APPLE, { share: mix(0.26, 0.8, go), turns: 1 + 6 * s2(lin(0, 0.5, go)), code: 41 + 2.6 * (t - s.a + 0.4), lamp: LAMP, sway: 0.09 * Math.sin(5 * t) }));
-  check(ctx, t, 0, s.w('one') - 0.05, s.w('take'));
+  shade(ctx, lin(s.w('one') - 0.25, s.w('one') + 0.1, t));
+  list(ctx, t, 0, s);
 }
 /** 10.07 to 10.08: his apple comes up to us */
-const intoTheApple = { k: 'fn', lead: 0.5, dur: 0.78, fn: (ctx, u, before, after) => flight(ctx, u, before, after, { a: CORE, b: APPLE, m: [1100, 520, 430] }) };
+const intoTheApple = (next) => ({ k: 'fn', lead: 0.5, dur: 0.78, fn: (ctx, u, before, after, t) => { flight(ctx, u, before, quietly(after), { a: CORE, b: APPLE, m: [1100, 520, 430] }); list(ctx, t, 0, next.s); } });
 
 // ── 10.09: a new place ──
 const ROOM = { row: 2, i: 1 }; // the keys of H.26
@@ -155,33 +201,39 @@ function newPlace(ctx, t, s) {
     handShade(c, hx + 24, hy + 40, 0.86, { pose: 'open', angle: -2.72, arm: 900, alpha: 0.5 });
     handT(c, hx, hy, 0.86, { who: SHELL.flame, pose, angle: -2.72, lamp: [500, -900], arm: 1200, armR: [33, 74], glow: 0.55 + 0.4 * Math.sin(9 * lost) });
   } });
-  check(ctx, t, 1, s.w('place') - 0.3, s.w('place'));
+  shade(ctx);
+  list(ctx, t, 1, s);
 }
 /** The next picture is pulled in like a drawer, its front first. from 1 = from the right, −1 = from the left */
-const pulledIn = (from, colour) => ({
+const pulledIn = (from, colour, i) => (next) => ({
   k: 'fn', lead: 0.34, dur: 0.66,
-  fn(ctx, u, before, after) {
-    const go = u < 1 ? s2(u) * 1.03 - 0.03 * s2(lin(0.8, 1, u)) : 1;
-    const way = 2140 * (1 - go);
-    ctx.save();
-    ctx.translate(-from * 420 * go, 0);
-    before(ctx);
-    ctx.restore();
-    const left = from * way;
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(left - (from < 0 ? 100 : 0), -120, 2100, 1320);
-    ctx.translate(left, 0);
-    ctx.clip();
-    after(ctx);
-    ctx.restore();
-    if (go >= 1) return;
-    const edge = from > 0 ? left - 100 : left + 1940;
-    form(ctx, plank(from > 0 ? edge - 130 : edge + 80, -120, 140, 1320), null, sh(from > 0 ? edge + 10 : edge + 70, 0, from > 0 ? edge - 130 : edge + 210, 0, '#04061c', 0.8));
-    part(ctx, plank(edge, -140, 110, 1360), colour, [edge - 400, -300], { edge: 0.12 });
-    part(ctx, capsule([edge + 55, 430], [edge + 55, 650], 20), GOLD, [edge - 400, -300], { edge: 0.2 });
+  fn(ctx, u, before, after, t, s) {
+    slide(ctx, u, quietly(before), quietly(after), from, colour);
+    list(ctx, t, i, s, { go: lin(0, 0.62, u) });
+    if (u > 0.4) list(ctx, t, i + 1, next.s, { only: true });
   },
 });
+function slide(ctx, u, before, after, from, colour) {
+  const go = u < 1 ? s2(u) * 1.03 - 0.03 * s2(lin(0.8, 1, u)) : 1;
+  const way = 2140 * (1 - go);
+  ctx.save();
+  ctx.translate(-from * 420 * go, 0);
+  before(ctx);
+  ctx.restore();
+  const left = from * way;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(left - (from < 0 ? 100 : 0), -120, 2100, 1320);
+  ctx.translate(left, 0);
+  ctx.clip();
+  after(ctx);
+  ctx.restore();
+  if (go >= 1) return;
+  const edge = from > 0 ? left - 100 : left + 1940;
+  form(ctx, plank(from > 0 ? edge - 130 : edge + 80, -120, 140, 1320), null, sh(from > 0 ? edge + 10 : edge + 70, 0, from > 0 ? edge - 130 : edge + 210, 0, '#04061c', 0.8));
+  part(ctx, plank(edge, -140, 110, 1360), colour, [edge - 400, -300], { edge: 0.12 });
+  part(ctx, capsule([edge + 55, 430], [edge + 55, 650], 20), GOLD, [edge - 400, -300], { edge: 0.2 });
+}
 const FRONT = matter('#3d49a0', '#e0b0a0', '#141a56', '#ffe0b8');
 
 // ── 10.10: nobody steers ──
@@ -206,7 +258,7 @@ function unsteered(ctx, t, s) {
   ctx.drawImage(board(), -120, -110);
   const all = batteries(t, s);
   remote(ctx, REMOTE.x, REMOTE.y + 6 * ring(t - s.w('anyone') + 0.12, 5, 8), REMOTE.w, { back: true, angle: REMOTE.angle, batteries: all[0].out ? 0 : 2, lamp: [700, -500] });
-  check(ctx, t, 2, s.w('anyone') - 0.2, s.w('steering') - 0.12);
+  shade(ctx);
   for (const { x, y, w, turn, angle, out } of all) {
     if (!out) continue;
     ctx.save();
@@ -216,6 +268,7 @@ function unsteered(ctx, t, s) {
     ctx.restore();
     battery(ctx, x, y, w, { angle, turn, lamp: [700, -500] });
   }
+  list(ctx, t, 2, s);
 }
 
 // ── 10.11 and 10.12: how long it keeps going ──
@@ -224,16 +277,17 @@ const LAST = DINING - PITCH / 2;
 const RUNG = LAST - 9.2; // here the clock starts
 const RIM = -0.33; // it rolls along the edge of the cloth
 const BIG = 0.3; // its width in metres
+const NOTE = { u: RUNG + 0.86, v: 0.4, size: 1 }; // the card with the three checks
 const ending = (s) => s.w('minutes') - 0.02;
 /** How far the clock is, in metres along the table: it starts quickly, gets slower and stays lying where the places end */
-const along = (t, s) => { const u = lin(s.w('see') - 0.1, ending(s), t); return mix(RUNG, LAST + 0.02, 0.35 * s2(u) + 0.65 * (1 - (1 - u) ** 2.4) * lin(0, 0.12, u)); };
+const along = (t, s) => { const u = lin(s.w('see') + 0.34, ending(s), t); return mix(RUNG, LAST + 0.02, 0.35 * s2(u) + 0.65 * (1 - (1 - u) ** 2.4) * lin(0, 0.12, u)); };
 const ride = { h: 1.5, yh: 300, f: 1300 };
 function rideEye(t, s) {
   const at = along(t, s);
   const start = { ...ride, at: [RUNG - 0.02, -1.95], yaw: 0.06 };
   const beside = { ...ride, at: [at - 0.05, -2.2], yaw: 0.34 };
   const halt = { ...ride, h: 1.46, yh: 270, at: [LAST - 0.5, -1.62], yaw: 0.74 };
-  const off = come(t, s.w('see') - 0.1, 0.9);
+  const off = come(t, s.w('see') + 0.34, 0.9);
   const rest = s2(lin(s.w('today') - 0.3, ending(s) + 0.45, t));
   const view = eyeBetween(eyeBetween(start, beside, off), halt, rest);
   return { ...view, at: [view.at[0] + 0.12 * lin(ending(s), s.b, t), view.at[1]] };
@@ -254,6 +308,8 @@ function dining(ctx, S, from, to) {
 export const tick = (ctx, x, y, size, colour) => form(ctx, [[-0.5, 0.02], [-0.34, -0.14], [-0.12, 0.1], [0.4, -0.5], [0.56, -0.36], [-0.1, 0.42]].map(([px, py]) => [x + px * size, y + py * size]), colour);
 const clockAt = (T, t, s) => { const u = along(t, s); return [...T.spot(u, RIM), BIG * T.k(u, RIM)]; };
 const rideTable = (S) => tableOn(S, { at: [0, 0], length: DINING + 26, width: 0.96, lamp: [LAST - 1, 3.2, -1.2] });
+const noteAt = (T) => [...T.spot(NOTE.u, NOTE.v), NOTE.size * T.k(NOTE.u, NOTE.v)];
+const NOTED = (i) => [-46, -12 + i * 16.4, 10]; // a row on the card, in its own hundredths
 function keepsGoing(ctx, t, s, { clock = true } = {}) {
   const view = rideEye(t, s);
   const S = eye(view);
@@ -272,21 +328,19 @@ function keepsGoing(ctx, t, s, { clock = true } = {}) {
   form(ctx, oval([0, 0], 1.5 * T.k(now)), null, orb(0, 0, 1.5 * T.k(now), '#ffbf78', 0.95, 0.9));
   ctx.restore();
   places(T, Math.round(LAST / PITCH + 0.5), (i, u) => {
+    if (Math.abs(u - NOTE.u) < 0.68) return; // the card stands here
     const passed = clamp((now - u) * 3 + 0.5); // where it has been, the plates are lit
     place(ctx, T, u, { light: passed > 0.5 ? 'dusk' : 'hall', v: 0.1, roll: 0.05 * Math.sin(24 * (now - u)) * Math.exp(-3 * Math.abs(now - u)) * (now > u ? 1 : 0), full: T.k(u) > 170 });
   });
   // the three checks, all passed
-  const T0 = T.spot(RUNG - 0.62, -0.02);
-  const size = 0.94 * T.k(RUNG - 0.62);
-  if (T0[0] > -size) card(ctx, T0[0], T0[1], size, { lamp: [900, -200], text: (c) => CHECKS.forEach((lines, i) => {
-    label(c, `${i + 1} ${lines.join(' ').replace('?', '')}`, -44, -12 + i * 16.4, { size: 10.4, color: P.ink });
-    const shown = bk(lin(s.w('passes') - 0.24 + 0.12 * i, s.w('passes') - 0.04 + 0.12 * i, t));
-    if (shown > 0) tick(c, 40, -15 + i * 16.4, 11 * shown, '#1f8a72');
+  const [nx, ny, size] = noteAt(T);
+  if (nx > -size) card(ctx, nx, ny, size, { lamp: [900, -200], text: quiet ? null : (c) => CHECKS.forEach((_, i) => {
+    lines(c, i, inRow(c, i, NOTED(i)), { gold: '#8a3f2a', color: P.ink });
+    const shown = bk(lin(s.w('passes') + 0.12 + 0.13 * i, s.w('passes') + 0.32 + 0.13 * i, t));
+    if (shown > 0) tick(c, 42, -15 + i * 16.4, 10 * shown, '#1f8a72');
   }) });
   // the card where it ends
-  const [ax, ay] = T.spot(LAST + 0.78, 0.0);
-  const up = lin(ending(s) - 0.28, ending(s) + 0.02, t);
-  if (up > 0) card(ctx, ax, ay - 260 * (1 - up) ** 2, 0.82 * T.k(LAST + 0.78, 0), { a: lin(0, 0.3, up), flap: 0.12 * ring(t - ending(s) - 0.02, 3, 7), lamp: [900, -300], text: (c) => { label(c, 'TODAY', 0, -9, { size: 15, align: 'center', color: '#8a3f2a' }); label(c, 'MINUTES', 0, 18, { size: 26, align: 'center', color: P.ink }); } });
+  cardFalls(ctx, T, LAST + 0.78, 0, t, ending(s) + 0.02, { size: 0.82, lamp: [900, -300], text: (c) => { label(c, 'TODAY', 0, -9, { size: 15, align: 'center', color: '#8a3f2a' }); label(c, 'MINUTES', 0, 18, { size: 26, align: 'center', color: P.ink }); } });
   if (!clock) return;
   const [x, y, w] = clockAt(T, t, s);
   const wobble = 0.16 * ring(t - ending(s), 1.6, 2.6);
@@ -296,13 +350,15 @@ function keepsGoing(ctx, t, s, { clock = true } = {}) {
 }
 /** Where the clock lies at the end, for the rise over it: [x, y, r] */
 export const clockSpot = (t, s) => { const [x, y, w] = clockAt(rideTable(eye(rideEye(t, s))), t, s); return [x, y - 0.42 * w, 0.5 * w]; };
-/** 10.10 to 10.11: a battery rolls on and is the clock */
+/** 10.10 to 10.11: a battery rolls on and is the clock, the list flies onto its card */
 const batteryToClock = (next) => ({
-  k: 'fn', lead: 0.45, dur: 0.95,
+  k: 'fn', lead: 0.52, dur: 0.92,
   fn(ctx, u, before, after, t, s) {
     const { x, y, w, angle } = batteries(t, s)[0]; // its golden end
     const goal = clockSpot(t, next.s);
-    flight(ctx, u, before, after, { a: [x + 0.3 * w * Math.cos(angle), y + 0.3 * w * Math.sin(angle), 52], b: goal, m: [860, 600, 300], carrier: (c, [cx, cy, r], v) => {
+    let seen = [...goal, 1]; // where the clock is seen, and how large
+    flight(ctx, u, quietly(before), quietly(after), { a: [x + 0.3 * w * Math.cos(angle), y + 0.3 * w * Math.sin(angle), 52], b: goal, m: [860, 600, 300], carrier: (c, [cx, cy, r], v) => {
+      if (v >= 0.5) seen = [cx, cy, r, r / goal[2]];
       const a = lin(0.05, 0.22, v) * (1 - lin(0.82, 0.96, v));
       if (a <= 0) return;
       c.save();
@@ -313,13 +369,17 @@ const batteryToClock = (next) => ({
       part(c, oval([0, 0], r * 0.72), matter('#e79a34', '#ffe08a', '#8a4330', '#fff6d0'), [-600, -700], { edge: 0.05 });
       c.restore();
     } });
+    // the card moves with the new picture, and the rows fly after it
+    const [nx, ny, size] = noteAt(rideTable(eye(rideEye(t, next.s))));
+    const [cx, cy, , k] = seen;
+    list(ctx, t, 2, s, { go: lin(0.3, 0.8, u), goal: (i) => { const [gx, gy, own] = NOTED(i); return [cx + k * (nx + (gx * size) / 100 - goal[0]), cy + k * (ny - 0.28 * size + (gy * size) / 100 - goal[1]), (k * own * size) / 100]; } });
   },
 });
 
 export default (T, ontoTheLand) => [
   { id: '10.07', draw: pinching, out: intoTheApple },
-  { id: '10.08', draw: oneTake, out: pulledIn(1, FRONT) },
-  { id: '10.09', draw: newPlace, out: pulledIn(-1, matter('#7a4a58', '#ffb878', '#33204f', '#ffe6b8')) },
+  { id: '10.08', draw: oneTake, out: pulledIn(1, FRONT, 0) },
+  { id: '10.09', draw: newPlace, out: pulledIn(-1, matter('#7a4a58', '#ffb878', '#33204f', '#ffe6b8'), 1) },
   { id: '10.10', draw: unsteered, out: batteryToClock },
   { id: '10.11', draw: keepsGoing, out: ontoTheLand },
 ];

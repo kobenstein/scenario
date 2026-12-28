@@ -1,11 +1,11 @@
 // 10.13 to 10.16: the table shoots out of the house, over hills and a bridge to the horizon, and no place is laid like another. You put your lunch box at its start. Then the lid flies up: the mess of last week, and you pull it straight.
-import { at, bk, clamp, even, form, H, lin, memo, mix, orb, osc, personS, rgba, ring, s2, sh, STRIDE, type, W } from '../../../../bausatz/index.mjs';
-import { capsule, cardAt, CAST, cloth, GOLD, lunchbox, matter, oval, part, plank, put, robotF, SHELL, tableOn, tomato, YOURS } from './signs.mjs';
+import { art, at, bk, clamp, even, form, H, lin, memo, mix, orb, osc, personS, rgba, ring, s2, sh, STRIDE, type, W } from '../../../../bausatz/index.mjs';
+import { capsule, CAST, cloth, GOLD, lunchbox, matter, oval, part, plank, put, robotF, SHELL, tableOn, tomato, YOURS } from './signs.mjs';
 import { eye } from './s1.mjs';
 import { sleeve, through } from './hook-parts.mjs';
 import { flight } from './s6-fly.mjs';
 import { clockSpot } from './s10-checks.mjs';
-import { come, EVENING, falling, field, VELVET } from './s10.mjs';
+import { cardFalls, come, EVENING, field, VELVET } from './s10.mjs';
 import { knot, line } from './s10-rope.mjs';
 
 // ── 10.13: the way of the table ──
@@ -234,7 +234,7 @@ const CHEST = [1130, 918, 470];
 const HEAP = [1090, 404];
 function messy(ctx, t, s, { heap = true } = {}) {
   const go = lin(s.a, s.b, t);
-  const swell = s.w('messiest') - 0.28;
+  const swell = Math.max(s.w('messiest') - 0.28, s.r('10.15') - UP.lead + UP.dur); // not before we are there
   const big = clamp(at(t, swell, 0.75, (x) => bk(x, 1.2)) * 0.82 + 0.18 * s2(lin(s.w('problem'), s.w('last'), t)), 0, 1.1);
   through(ctx, { x: 960, y: 540, s: 1.015 + 0.02 * go }, (c) => {
     field(c, 'mess', EVENING, 0.1, [1000, 380, 900, 620, 0.85]);
@@ -270,16 +270,21 @@ function messy(ctx, t, s, { heap = true } = {}) {
     } });
   });
 }
-/** 10.14 to 10.15: up to the box, then its lid flies open */
-const upToTheBox = {
-  k: 'fn', lead: 0.55, dur: 1.05,
+const UP = { lead: 0.66, dur: 1 };
+/** 10.14 to 10.15: up to the box, then its lid flies open. Both pictures rest while we fly */
+const upToTheBox = (next) => ({
+  k: 'fn', ...UP,
   fn(ctx, u, before, after, t, s) {
-    const view = throughLand(t, s);
+    if (u <= 0 || u >= 1) { (u <= 0 ? before : after)(ctx); return; }
+    const [leave, arrive] = [next.a - UP.lead, next.a - UP.lead + UP.dur];
+    const land = art('s10 land rests', W, H, (c) => hours(c, leave, s), 1.2);
+    const box = art('s10 box rests', W, H, (c) => messy(c, arrive, next.s), 1.2);
+    const view = throughLand(leave, s);
     const a = [W / 2 + (BOXED[0] - view.x) * view.s, H / 2 + (BOXED[1] - 0.45 * BOXED[2] - view.y) * view.s, 0.5 * BOXED[2] * view.s];
     const b = [960 + (CHEST[0] - 960) * 1.015, 540 + (CHEST[1] - 0.45 * CHEST[2] - 540) * 1.015, 0.5 * CHEST[2] * 1.015];
-    flight(ctx, u, before, after, { a, b, m: [960, 600, 420], edge: (r) => plank(-r, -0.9 * r, 2 * r, 1.8 * r, 0.2 * r) });
+    flight(ctx, u, (c) => c.drawImage(land, 0, 0, W, H), (c) => c.drawImage(box, 0, 0, W, H), { a, b, m: [960, 600, 420], edge: (r) => plank(-r, -0.9 * r, 2 * r, 1.8 * r, 0.2 * r) });
   },
-};
+});
 
 // ── 10.16: pulled straight ──
 const BENCH = { at: [4.7, -2.05], h: 1.62, yaw: -0.68, yh: 290, f: 1200 };
@@ -317,7 +322,8 @@ function straight(ctx, t, s, { ball = true } = {}) {
   form(ctx, oval([0, 0], 1300), null, orb(0, 0, 1300, '#ffc48a', 0.9, 0.9));
   ctx.restore();
   const wave = 0.06 * walking;
-  const hand = [px + 0.02 * h, py - 0.47 * h];
+  const hand = [px - 0.21 * h, py - 0.544 * h]; // his arm is stretched out behind him, he pulls with all of his weight
+  const hangs = mix(Math.atan2(0.19, 0.2), 0.05, done); // and at the end it just hangs
   const out = end - LONG.from;
   line(ctx, (m) => {
     const u = 3 + end - m;
@@ -325,14 +331,11 @@ function straight(ctx, t, s, { ball = true } = {}) {
     const up = s2(lin(0.5, 0, m)) * (1 - done); // its last bit hangs from your hand
     return [mix(x, hand[0], up), mix(y, hand[1], up), T.k(u, -0.1)];
   }, out, lamp, { thick: 0.03, each: 0.86 });
-  sleeve(ctx, [px - 0.01 * h, py - 0.745 * h], [mix(hand[0], px + 0.13 * h, done), mix(hand[1], py - 0.5 * h, done)], { who: YOURS, wide: [0.056 * h, 0.036 * h], long: [0.17 * h, 0.17 * h], size: 0.00074 * h, bend: 1, pose: 'closed', lamp });
+  sleeve(ctx, [px - 0.01 * h, py - 0.745 * h], [px - 0.01 * h - Math.sin(hangs) * 0.29 * h, py - 0.745 * h + Math.cos(hangs) * 0.29 * h], { who: YOURS, wide: [0.056 * h, 0.036 * h], long: [0.15 * h, 0.15 * h], size: 0.00074 * h, bend: 1, pose: 'closed', lamp });
   if (ball) { const [kx, ky, kr] = knotAt(t, s); knot(ctx, kx, ky, kr, 0.024 * T.k(3.6), lamp, { stir: 3 * t }); }
   // the two cards: how it began, how it ended
-  const drop = (time) => falling(t, time, 0.26);
-  const odd = drop(s.w('that') + 0.06);
-  if (odd < 1) cardAt(ctx, T, 3 + 0.62, -0.42, { size: 0.86, up: 0.5 * odd, a: lin(1, 0.7, odd), text: '“THAT’S ODD”', flap: 0.12 * ring(t - s.w('that') - 0.06, 3, 8) });
-  const fixed = drop(s.w('fixed') + 0.06);
-  if (fixed < 1) cardAt(ctx, T, 3 + FIXED_AT, -0.42, { size: 0.62, up: 0.5 * fixed, a: lin(1, 0.7, fixed), text: '“FIXED”', flap: 0.12 * ring(t - s.w('fixed') - 0.06, 3, 8) });
+  cardFalls(ctx, T, 3 + 0.62, -0.42, t, s.w('that') + 0.06, { size: 0.86, text: '“THAT’S ODD”' });
+  cardFalls(ctx, T, 3 + FIXED_AT, -0.42, t, s.w('fixed') + 0.04, { size: 0.62, text: '“FIXED”' });
 }
 /** 10.15 to 10.16: the heap falls onto the table */
 const heapFalls = (next) => ({

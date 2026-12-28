@@ -1,151 +1,15 @@
-// How one correction travels: 9.14 gate behind gate behind gate in the first light, 9.15 and 9.16 what nobody needs for it, 9.17 and 9.18 the roofs of all halls and the disc that stands over them as a moon.
-import { art, clamp, form, H, halo, kf, limb, lin, mix, mixHex, orb, osc, P, plate, prng, q4, rgba, s2, sh, spline, trace, type, W, widthOf, withUnit } from '../../../../bausatz/index.mjs';
-import { came, glowLines, graded, kept, KRAFT, lay, NIGHT, snowfall, within } from './s9.mjs';
-import { tornBox } from './s9-hands.mjs';
-import { between, matter, mindDisc, oval, part, plank, robotS, SHELL, tv } from './signs.mjs';
+// How one correction travels: 9.15 and 9.16 what nobody needs for it, 9.17 and 9.18 the roofs of all halls and the disc that stands over them as a moon. 9.14 before that, hall behind hall in the first light, is in s9-gates.mjs.
+import { art, clamp, form, H, halo, kf, lin, mix, mixHex, orb, osc, P, plate, prng, rgba, s2, sh, spline, trace, type, W, widthOf } from '../../../../bausatz/index.mjs';
+import { came, graded, kept, lay, NIGHT, snowfall, within } from './s9.mjs';
+import { morning, throughGates } from './s9-gates.mjs';
+import { matter, mindDisc, oval, part, plank, tv } from './signs.mjs';
 import { flight } from './s6-fly.mjs';
-
-// ── 9.14 ──
-const [DEEP, OPEN_W, OPEN_H, SIDE, ROOF] = [9, 7.2, 4.05, 5.6, 5.4]; // one hall: its depth, its gate, half its width, its height, in metres
-const LENS = 2400;
-const HALLS = 14;
-const LAST = 8; // the gate through which we leave
-const gateAt = (n) => 12.5 + DEEP * n;
-const COLOURS = {
-  night: { floor: '#101b50', near: '#0a1138', wall: '#1a2560', dim: '#0a1138', roof: '#0a1138', frame: '#2c3a86', gate: '#111a4e', beam: '#141d54' },
-  dawn: { floor: '#e6a98c', near: '#a87496', wall: '#b88aa6', dim: '#6f5a98', roof: '#7c6aa4', frame: '#ffd9a4', gate: '#a5789c', beam: '#8d76a8' },
-};
-/** One hall seen through its own gate, from the back to the front. day 0..1 = how much morning is in it */
-function hallBehind(ctx, C, n, day, robot) {
-  const tone = (name) => mixHex(COLOURS.night[name], COLOURS.dawn[name], day);
-  const shade = (x0, y0, x1, y1, name, a) => [sh(x0, y0, x1, y1, COLOURS.night[name], a * (1 - day)), sh(x0, y0, x1, y1, COLOURS.dawn[name], a * day)]; // two fixed colours instead of one that changes: their grain is made only once
-  const [z0, z1] = [gateAt(n - 1), gateAt(n)];
-  const at = (x, y, z) => { const k = LENS / Math.max(0.8, z - C.z); return [960 + (x - C.x) * k, C.yh + (C.h - y) * k]; };
-  const quad = (points, colour, ...steps) => form(ctx, points.map((p) => at(...p)), colour, ...(n < LAST ? steps : [])); // nobody sees the grain at the far end
-  const near = Math.max(z0, C.z + 1.6);
-  if (z1 < C.z + 1.7) return;
-  // the wall at the back with its gate
-  const [a, b] = [at(-SIDE, ROOF, z1), at(SIDE, 0, z1)];
-  const [g, f] = [at(-OPEN_W / 2, OPEN_H, z1), at(OPEN_W / 2, 0, z1)];
-  const k = LENS / (z1 - C.z);
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(a[0], a[1], b[0] - a[0], b[1] - a[1]);
-  ctx.rect(g[0], g[1], f[0] - g[0], f[1] - g[1]);
-  ctx.clip('evenodd');
-  form(ctx, plank(a[0], a[1], b[0] - a[0], b[1] - a[1]), tone('gate'), ...shade(a[0], a[1], a[0], a[1] + 1.3 * k, 'dim', 0.6));
-  ctx.restore();
-  for (const [x, y, w, h] of [[g[0] - 0.24 * k, g[1] - 0.24 * k, 0.24 * k, f[1] - g[1] + 0.24 * k], [f[0], g[1] - 0.24 * k, 0.24 * k, f[1] - g[1] + 0.24 * k], [g[0] - 0.24 * k, g[1] - 0.24 * k, f[0] - g[0] + 0.48 * k, 0.24 * k]]) form(ctx, plank(x, y, w, h), tone('frame'));
-  // floor, side walls, roof
-  const [m0, m1] = [at(0, 0, near), at(0, 0, z1)];
-  quad([[-SIDE, 0, near], [SIDE, 0, near], [SIDE, 0, z1], [-SIDE, 0, z1]], tone('floor'), ...shade(960, m0[1], 960, mix(m0[1], m1[1], 0.9), 'near', 0.75));
-  for (const side of [-1, 1]) {
-    const edge = [at(side * SIDE, 2, near)[0], at(side * SIDE, 2, z1)[0]];
-    quad([[side * SIDE, 0, near], [side * SIDE, 0, z1], [side * SIDE, ROOF, z1], [side * SIDE, ROOF, near]], tone('wall'), ...shade(edge[0], 0, mix(edge[0], edge[1], 0.9), 0, 'dim', 0.8));
-    // shelves along the walls
-    quad([[side * (SIDE - 1.1), 0, near], [side * (SIDE - 1.1), 0, z1 - 1.2], [side * (SIDE - 1.1), 3, z1 - 1.2], [side * (SIDE - 1.1), 3, near]], tone('dim'), ...shade(edge[0], 0, mix(edge[0], edge[1], 0.7), 0, 'beam', 0.5));
-    for (const y of [0.15, 1.1, 2.05, 3]) quad([[side * (SIDE - 1.1), y, near], [side * (SIDE - 1.1), y, z1 - 1.2], [side * (SIDE - 1.1), y + 0.09, z1 - 1.2], [side * (SIDE - 1.1), y + 0.09, near]], tone('frame'));
-    if (n < 6) {
-      const random = prng(9140 + n * 2 + side);
-      for (let z = z1 - 1.5; z > near + 0.7; z -= 0.95) for (const y of [0.24, 1.19, 2.14]) if (random() > 0.25) quad([[side * (SIDE - 1.1), y, z], [side * (SIDE - 1.1), y, z - 0.75], [side * (SIDE - 1.1), y + 0.4 + 0.3 * random(), z - 0.75], [side * (SIDE - 1.1), y + 0.5, z]], mixHex(['#4a4680', '#5a4a80', '#3a4486'][Math.floor(random() * 3)], ['#d9a27c', '#e8bd90', '#c08a8a'][Math.floor(random() * 3)], day));
-    }
-  }
-  quad([[-SIDE, ROOF, near], [SIDE, ROOF, near], [SIDE, ROOF, z1], [-SIDE, ROOF, z1]], tone('roof'));
-  // the low sun lies on the floor: it comes through high windows on the left
-  if (day > 0) {
-    for (const [from, to] of [[0.18, 0.42], [0.56, 0.8]]) {
-      const [p, q] = [mix(z0, z1, from), mix(z0, z1, to)];
-      if (p < C.z + 1.2) continue;
-      quad([[-2.6, 0.01, p], [2.9, 0.01, p + 0.9], [2.9, 0.01, q + 0.9], [-2.6, 0.01, q]], rgba('#ffe9b4', 0.62 * day));
-    }
-  }
-  // the light at the foot of the shelves goes out in the morning
-  if (day < 1) glowLines(ctx, [-1, 1].map((side) => [at(side * (SIDE - 1.12), 0.05, near), at(side * (SIDE - 1.12), 0.05, z1 - 1.2)]), { on: 1 - day, w: Math.min(9, 0.03 * k), wide: 4 });
-  // who works here
-  const spot = robot && z0 + robot.back;
-  if (!robot || spot < C.z + 2.2) return;
-  const size = LENS / (spot - C.z);
-  const [x, y] = at(robot.x, 0, spot);
-  const h = 1.78 * size;
-  if (x < -h || x > W + h || h < 4) return;
-  form(ctx, oval([x, y], 0.3 * h, 0.032 * h), rgba('#0a0f36', 0.42));
-  const way = robot.x > 0 ? -1 : 1;
-  if (h > 190) return worker(ctx, x, y, h, way, robot.lift, robot.on, day);
-  // the small ones far away stand still between two steps of their movement and are painted only once
-  const [lift, on, light] = [Math.round(robot.lift * 24), Math.round(robot.on * 6), Math.round(day * 8)];
-  const picture = art(`s9 worker ${way} ${lift} ${on} ${light}`, 320, 250, (c) => worker(c, 160, 235, 200, way, lift / 24, on / 6, light / 8));
-  const m = h / 200;
-  ctx.drawImage(picture, x - 160 * m, y - 235 * m, 320 * m, 250 * m);
-}
-/** A robot with a torn carton in his arms. x, y = the middle between his feet, h = his height, way 1 = he looks right, lift 0..1 = he straightens up with it */
-function worker(ctx, x, y, h, way, lift, on, day) {
-  const step = Math.round(day * 12) / 12;
-  const who = { shell: between(SHELL.moon.shell, SHELL.day.shell, step), joint: between(SHELL.moon.joint, SHELL.day.joint, step) };
-  const lamp = [x - 700, y - 1100];
-  const hands = -300 - 270 * lift;
-  const down = 1 - lift;
-  const reach = { to: [262, hands], bend: 1, pose: 'flat', angle: 0.05 };
-  const carton = [x + way * (0.262 + 0.075) * h, y + (hands + 12 + 26 * down) * h * 0.001];
-  robotS(ctx, x, y, h, { who, lamp, flip: way < 0, mind: on, eye: 1, crouch: 0.62 * down, bow: 0.42 * down, nod: 0.3 * down + 0.1, near: { ...reach, to: [reach.to[0] - 20, reach.to[1] + 22] }, far: reach });
-  const paper = Object.fromEntries(Object.keys(KRAFT.night).map((name) => [name, mixHex(KRAFT.night[name], KRAFT.dawn[name], Math.round(day * 16) / 16)]));
-  tornBox(ctx, ...carton, 0.3 * h, { light: paper, lamp });
-  robotArm(ctx, x, y, h, way, reach, { who, lamp, crouch: 0.62 * down, bow: 0.42 * down });
-}
-/** Only his near arm, in front of the carton: the rest of him has been drawn already */
-function robotArm(ctx, x, y, h, way, reach, look) {
-  within(ctx, (c) => c.rect(way > 0 ? x + 0.06 * h : x - 0.6 * h, y - 0.86 * h, 0.54 * h, 0.8 * h), (c) => {
-    robotS(c, x, y, h, { ...look, flip: way < 0, look: 1, mind: 0, eye: 0, near: { ...reach, to: [reach.to[0] - 20, reach.to[1] + 22] }, far: null, light: look.light });
-  });
-}
-const ROBOTS = [{ x: 1.95, back: 4.9 }, { x: -1.75, back: 4.4 }, { x: 1.6, back: 5 }, { x: -1.5, back: 4.4 }, { x: 1.5, back: 4.8 }, { x: -1.45, back: 4.4 }, { x: 1.4, back: 4.8 }];
-const cameraAt = (t, s) => ({ x: -0.32 + 0.3 * s2(lin(s.a, s.b, t)), h: 1.75, z: -0.4 + 2.5 * lin(s.a - 0.4, s.b + 0.6, t), yh: 480 });
-function gates(ctx, t, s, C, beyond = null) {
-  const first = s.w('morning');
-  const [robot, brain, knows] = [s.w('robot'), s.w('brain'), s.w('knows')];
-  form(ctx, plank(-120, -120, W + 240, H + 240), mixHex('#31408f', '#ffd9a0', Math.round(16 * lin(first + 3.6, first + 5, t)) / 16));
-  for (let n = HALLS; n >= 0; n--) {
-    const day = s2(lin(first + 0.1 + 0.36 * n, first + 1.5 + 0.36 * n, t));
-    if (n === LAST - 1) beyond?.(); // what we see through the gate by which we leave
-    const mine = n === LAST - 1 ? { x: 3.3, back: 4.9 } : ROBOTS[n % ROBOTS.length]; // nobody stands in that gate
-    const start = mix(robot - 0.4, brain, clamp(n / 5));
-    const lift = s2(lin(start, start + 0.75, t)) * 0.62 + 0.38 * s2(lin(knows - 0.1, knows + 0.3, t));
-    hallBehind(ctx, C, n, day, { ...mine, lift, on: came(t, start - 0.35, 0.35) });
-  }
-}
-/** We fly on through all gates; the last one is the frame of the next picture */
-const throughGates = () => ({ k: 'fn', lead: 0.84, dur: 1.1, fn(ctx, u, before, after, t, s) {
-  if (u >= 1) return after(ctx);
-  if (u <= 0) return before(ctx);
-  const go = q4(u) * 0.75 + s2(u) * 0.25;
-  const from = cameraAt(t, s);
-  const k = W / OPEN_W; // in the end its opening is as large as the frame
-  const to = { x: 0, h: 1.75, z: gateAt(LAST - 1) - LENS / k, yh: H - 1.75 * k };
-  const C = { x: mix(from.x, to.x, go), h: 1.75, yh: mix(from.yh, to.yh, go), z: mix(from.z, to.z, go) };
-  gates(ctx, t, s, C, () => {
-    const scale = LENS / (gateAt(LAST - 1) - C.z);
-    const wide = OPEN_W * scale;
-    const [x, y] = [960 - (OPEN_W / 2 + C.x) * scale, C.yh + (C.h - OPEN_H) * scale];
-    const open = s2(lin(0, 0.2, u)); // it opens while it is still as small as a stamp
-    if (open <= 0) return;
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(x, y + OPEN_H * scale * (1 - open), wide, OPEN_H * scale * open);
-    ctx.clip();
-    ctx.translate(x, y);
-    withUnit(wide / W, () => {
-      ctx.scale(wide / W, wide / W);
-      after(ctx);
-    });
-    ctx.restore();
-  });
-  return null;
-} });
 
 // ── 9.15 and 9.16: one wall ──
 const SUN = [300, -500];
 const BRASS = matter('#c88a4c', '#ffe6a4', '#5a3458', '#fffbe2');
-const MOUTH = [452, 392]; // the mouth of the tube
-const TRAY = 742;
+const NAIL = [470, 170];
+const BOARD = { w: 452, h: 610 }; // it hangs 34 px below its nail
 const SHELF = 640;
 const wallOf = () => kept('last wall', (c) => {
   graded(c, (x, y) => {
@@ -153,38 +17,56 @@ const wallOf = () => kept('last wall', (c) => {
     return 0.26 + 0.34 * Math.exp(-(((x - 520) / 900) ** 2) - ((y - 380) / 620) ** 2) + 0.24 * (lin(560, 600, slant) - lin(860, 900, slant)) + 0.18 * (lin(980, 1020, slant) - lin(1420, 1460, slant));
   }, [[0, '#2a2560'], [0.35, '#6a5494'], [0.65, '#c08a9c'], [1, '#ffd9a8']]);
   for (let i = 0; i < 12; i++) form(c, plank(-80 + i * 188, -100, 4, H + 200), rgba('#241c58', 0.22));
-  // the tube that used to bring the news
-  form(c, limb([[MOUTH[0] + 40, -110], [MOUTH[0] + 40, 420]], [66, 66]), rgba('#241c58', 0.3));
-  part(c, plank(MOUTH[0] - 62, -120, 124, 470, 4), BRASS, SUN, { edge: 0.12, wrap: 0.4 });
-  for (const y of [60, 236]) part(c, plank(MOUTH[0] - 82, y, 164, 34, 8), BRASS, SUN, { edge: 0.12 });
-  part(c, [[MOUTH[0] - 74, 330], [MOUTH[0] + 74, 330], [MOUTH[0] + 142, 402], [MOUTH[0] - 142, 402]], BRASS, SUN, { edge: 0.12 });
-  form(c, oval([MOUTH[0], 402], 141, 19), '#2a1c48');
-  form(c, plank(70, TRAY + 22, 790, 30), rgba('#241c58', 0.4));
-  part(c, plank(78, TRAY, 750, 26, 6), matter('#8a5a78', '#ffd2a0', '#3a2460', '#fff2cc'), SUN, { edge: 0.14 });
   // the shelf with the sets
   form(c, plank(960, SHELF + 126, 1100, 40), rgba('#241c58', 0.4));
   part(c, plank(944, SHELF, 1120, 132, 6), matter('#6a4a80', '#f0b094', '#2c1f58', '#ffe6bc'), SUN, { edge: 0.05 });
   form(c, plank(944, SHELF, 1120, 9, 3), '#ffd9a8');
 });
 const SETS = [[1086, 258], [1352, 246], [1614, 262], [1880, 250]];
-const cap = (c, x, w, h) => part(c, plank(x, -h / 2, w, h, 14), BRASS, [-300, -700], { edge: 0.12 });
-/** The capsule of the tube post: glass with a brass cap on both ends. Its middle is the origin. open 0..1 = the right cap swings away */
-function capsuleOf(ctx, x, y, angle, open, text) {
+const TOP = 34; // from the nail down to the upper edge of the board
+/** The board with its words, painted once. The nail is at [326, 40] */
+const boardOf = () => art('s9 clipboard', 652, 760, (c) => {
+  c.translate(326, 40);
+  const lamp = [SUN[0] - NAIL[0], SUN[1] - NAIL[1]];
+  form(c, plank(-BOARD.w / 2 + 22, TOP + 26, BOARD.w, BOARD.h, 26), rgba('#241c58', 0.4));
+  part(c, plank(-BOARD.w / 2, TOP, BOARD.w, BOARD.h, 26), matter('#8a4f5e', '#f0a884', '#3a2058', '#ffe2b4'), lamp, { edge: 0.05, wrap: 0.3 });
+  form(c, plank(-BOARD.w / 2 + 36, TOP + 74, BOARD.w - 72, BOARD.h - 112, 6), '#7a4458', sh(-190, TOP + 80, 60, TOP + 420, '#a8606a', 0.7)); // where paper always lay it never faded
+  type(c, 'NO', 0, TOP + 308, { size: 214, align: 'center', color: '#fff0d0' });
+  type(c, 'MEMO', 0, TOP + 496, { size: 170, align: 'center', color: '#fff0d0' });
+});
+/** The last sheet: a few lines that nobody needs any more */
+const sheetOf = () => art('s9 last memo', 420, 560, (c) => {
+  part(c, plank(12, 8, 388, 536, 4), matter('#f1e6dc', '#fffaf0', '#b79ac0', '#ffffff'), [-300, -500], { edge: 0.02, wrap: 0.2 });
+  form(c, plank(56, 92, 150, 20, 3), '#7a5a94');
+  for (let i = 0; i < 9; i++) form(c, plank(56, 150 + i * 38, [300, 284, 306, 220, 0, 296, 310, 270, 160][i], 9, 3), rgba('#7a5a94', 0.55));
+});
+/** The clipboard on its nail. open 0..1 = its spring clip, fallen = seconds since the sheet has been let go (or less than 0) */
+function clipboard(ctx, angle, open, fallen) {
   ctx.save();
-  ctx.translate(x, y);
+  ctx.translate(...NAIL);
+  ctx.save();
   ctx.rotate(angle);
-  const [w, h] = [470, 168];
-  form(ctx, plank(-w / 2 + 40, -h / 2 + 10, w - 60, h - 20, 16), rgba('#3a2a68', 0.5), sh(0, -h / 2, 0, h / 3, '#f4e4ff', 0.35));
-  form(ctx, plank(-w / 2 + 40, -h / 2 + 18, w - 60, 20, 10), rgba('#ffffff', 0.5));
-  if (open > 0) form(ctx, oval([w / 2 - 20, 0], 17, h / 2 - 10), '#1c1444');
-  cap(ctx, -w / 2 - 8, 66, h);
-  ctx.save();
-  ctx.translate(w / 2 - 6, h / 2 - 6);
-  ctx.rotate(1.75 * open);
-  ctx.translate(0, -h / 2 + 6);
-  cap(ctx, -22, 66, h);
+  ctx.drawImage(boardOf(), -326, -40, 652, 760);
   ctx.restore();
-  if (text > 0) type(ctx, 'NO MEMO', 6, 29, { size: 90, a: text, align: 'center', color: '#fff6dc' });
+  const drop = fallen > 0 ? 2300 * fallen ** 2 : 0;
+  if (drop < 1300) {
+    ctx.save();
+    ctx.rotate(angle * (fallen > 0 ? 0 : 1) - 0.32 * lin(0.02, 0.6, fallen));
+    ctx.translate(-46 * lin(0, 0.6, fallen), TOP + 44 + drop);
+    form(ctx, plank(-188, 14, 388, 536, 4), rgba('#241c58', 0.28));
+    ctx.drawImage(sheetOf(), -210, -8, 420, 560);
+    ctx.restore();
+  }
+  ctx.rotate(angle);
+  const lamp = [SUN[0] - NAIL[0], SUN[1] - NAIL[1]];
+  // the clip: a base with a hole for the nail, and the wide lever that lifts off the paper
+  part(ctx, [[-62, TOP + 6], [-34, -26], [34, -26], [62, TOP + 6]], BRASS, lamp, { edge: 0.12 });
+  form(ctx, oval([0, 0], 13), '#2a1c48');
+  part(ctx, oval([0, -3], 9), matter('#c9c2e4', '#ffffff', '#4a3a78', '#ffffff'), lamp);
+  const lift = 1 - 0.72 * open; // it turns towards us: we see less of its face and more of its lower edge
+  const high = 74 * lift;
+  if (open > 0) form(ctx, plank(-112, TOP + 2 + high, 224, 26 * open, 6), '#3a2050');
+  part(ctx, [[-96, TOP], [96, TOP], [118, TOP + high], [118, TOP + high + 14], [-118, TOP + high + 14], [-118, TOP + high]], BRASS, lamp, { edge: 0.1 });
   ctx.restore();
 }
 function lastWall(ctx, t, s) {
@@ -197,23 +79,12 @@ function lastWall(ctx, t, s) {
   ctx.scale(zoom, zoom);
   ctx.translate(-look[0], -look[1]);
   lay(ctx, wallOf());
-  // it plops out, turns over once and lies there
-  const fall = memo - 0.42;
-  const u = lin(fall, fall + 0.3, t);
-  const since = t - fall - 0.3;
-  const hop = since > 0 ? 26 * Math.exp(-7 * since) * Math.abs(Math.sin(13 * since)) : 0;
-  const y = mix(330, TRAY - 84, u * u) - hop;
-  const angle = mix(-1.5, 0, s2(lin(0.25, 1, u)));
-  const open = s2(lin(memo - 0.1, memo + 0.18, t));
-  if (u < 1) within(ctx, (c) => c.rect(-200, 400, 2400, 900), () => capsuleOf(ctx, MOUTH[0], y, angle, 0, 0));
-  else {
-    form(ctx, oval([MOUTH[0], TRAY + 4], 250, 9), rgba('#241c58', 0.5));
-    capsuleOf(ctx, MOUTH[0], y, 0, open, came(t, memo - 0.02, 0.16));
-  }
-  for (let i = 0; i < 3; i++) { // a puff of air is all that comes out
-    const age = t - memo - 0.05 - i * 0.07;
-    if (age > 0 && age < 1) orb(MOUTH[0] + 270 + 150 * age, TRAY - 96 - 50 * age - i * 12, 26 + 50 * age, '#fff0e0', 0.45 * (1 - age), 1)(ctx);
-  }
+  // the clip opens, the last sheet drops, the clip snaps shut on nothing and the board swings on its nail
+  const [letGo, snap] = [memo - 0.1, memo + 0.2];
+  const open = s2(lin(letGo - 0.12, letGo + 0.02, t)) * (1 - lin(snap - 0.05, snap, t));
+  const since = t - snap;
+  const swing = since > 0 ? 0.045 * Math.exp(-2.4 * since) * Math.sin(8.5 * since) : 0;
+  clipboard(ctx, swing, open, t - letGo);
   // the old sets, all of them dark; the last picture shrinks to a dot
   SETS.forEach(([x, w], i) => {
     const dead = lin(retraining - 0.34 + i * 0.09, retraining + 0.02 + i * 0.09, t);
@@ -282,7 +153,7 @@ function roofOf(ctx, C, roof, light, gold) {
   const [p, q] = [C.to(x0, TALL, z0), C.to(x1, TALL, z1)];
   if (Math.max(p[0], q[0]) < -160 || Math.min(p[0], q[0]) > W + 160 || q[1] > H + 160) return;
   const k = C.size(TALL, z);
-  const fine = k > 4.6; // the far ones are too small for grain
+  const fine = k > mix(4.6, 8, C.tip); // the far ones are too small for grain
   const flat = (points, colour, ...steps) => form(ctx, points.map((p) => C.to(...p)), colour, ...(fine ? steps : []));
   if (C.tilt > 1.2) form(ctx, [[x0 + 4, 0, z0 - 3], [x1 + 5, 0, z0 - 3], [x1 + 5, 0, z1 - 2], [x0 + 4, 0, z1 - 2]].map((one) => C.to(...one)), rgba('#2a3a8c', 0.5));
   if (C.tilt < 1.5) {
@@ -301,7 +172,7 @@ function roofOf(ctx, C, roof, light, gold) {
     const at = mix(x0 + 3, x1 - 5, i / (strips - 1));
     flat([[at, TALL, z0 + 2.4], [at + 2.4, TALL, z0 + 2.4], [at + 2.4, TALL, z1 - 3], [at, TALL, z1 - 3]], tint);
   }
-  if (light > 0) halo(ctx, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, w * k * 0.86, gold > 0.5 ? P.g2 : P.c2, 0.5 * light * mix(1, 0.7, C.tip), { flat: mix(0.36, 0.75, C.tilt / 1.57) });
+  if (light > 0) halo(ctx, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, w * k * 0.86, gold > 0.5 ? P.g2 : P.c2, 0.5 * light * mix(1, 0.7, C.tip), { flat: mix(0.36, 0.75, C.tilt / 1.57), grain: 0.35 * (1 - lin(0.15, 0.5, C.tip)) }); // from the side the light of a hundred halls lies so flat that nobody sees its grain
 }
 function overAll(ctx, t, s) {
   const C = cameraOver(t, s);
@@ -453,7 +324,7 @@ const setToRoof = () => ({ k: 'fn', lead: 0.42, dur: 1.2, fn(ctx, u, before, aft
 } });
 
 export const partDawn = (moonToLamp) => [
-  { id: '9.14', draw: (ctx, t, s) => gates(ctx, t, s, cameraAt(t, s)), out: throughGates },
+  { id: '9.14', draw: morning, out: throughGates },
   { id: '9.15', draw: lastWall, out: setToRoof },
   { id: '9.17', draw: overAll, out: moonToLamp },
 ];

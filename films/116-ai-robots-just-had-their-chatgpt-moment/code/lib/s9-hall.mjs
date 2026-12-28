@@ -94,11 +94,12 @@ function lowering(ctx, t, s) {
   const low = clamp((t - w + 0.25) / 1.35); // from the first lamp to the last
   lay(ctx, hall('bright'));
   const front = mix(END, 4, low ** 0.8);
-  for (let i = 0; i < 3; i++) { // three steps, so that a row goes down softly
-    const z = front + 3 * i;
-    if (low <= 0 || z >= END) continue;
-    const box = low >= 1 ? [-120, -120, W + 240, H + 240] : crossing(z);
-    within(ctx, (c) => c.rect(...box), () => lay(ctx, hall('dark'), i === 2 ? 1 : 0.55));
+  const steps = 16; // the dark comes in so many small steps, wider the farther away they are, that nobody sees an edge
+  const share = (i) => s2(i / steps);
+  if (low >= 1) lay(ctx, hall('dark'));
+  else if (low > 0) for (let i = 0; i < steps; i++) {
+    const z = front * 1.05 ** i;
+    if (z < END) within(ctx, (c) => c.rect(...crossing(z)), () => lay(ctx, hall('dark'), (share(i + 1) - share(i)) / (1 - share(i))));
   }
   const glow = came(t, w + 0.35, 1.1);
   glowLines(ctx, footLights(S, BLOCKS), { on: glow, w: thin });
