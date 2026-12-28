@@ -23,11 +23,11 @@ const times = (s) => {
 // ── the morning sky ──
 const WISPS = [[300, 420, 330, 13], [1500, 330, 420, 15], [860, 560, 520, 11], [1700, 610, 380, 9], [120, 640, 300, 8], [1130, 180, 260, 10]];
 /** The blue in which the sky ends at the top */
-export const DEEP = '#27437f';
+export const DEEP = '#1a2b66';
 /** The sky over the horizon at y = HORIZON + 100 of this picture. It begins 100 px above and left of the screen */
 export const dawnSky = () => art('5 dawn sky', W + 200, HORIZON + 100, (c) => {
   const low = HORIZON + 100;
-  form(c, [[0, 0], [W + 200, 0], [W + 200, low], [0, low]], '#8c6a9e', sh(0, 90, 0, 640, DEEP, 1), sh(0, low - 60, 0, 380, '#df9294', 1), sh(0, low - 8, 0, low - 200, '#f9bf7c', 1));
+  form(c, [[0, 0], [W + 200, 0], [W + 200, low], [0, low]], '#725490', sh(0, 90, 0, 660, DEEP, 1), sh(0, low - 60, 0, 420, '#d58590', 1), sh(0, low - 8, 0, low - 200, '#f9bf7c', 1));
   halo(c, 900, low, 820, '#ffe0a0', 0.7, { flat: 0.42, grain: 0.3 });
   for (const [x, y, wide, thick] of WISPS) {
     const line = Array.from({ length: 12 }, (_, i) => [x + 100 + (i / 11 - 0.5) * 2 * wide, y + 100 + 9 * Math.sin(i * 0.9 + x)]);
@@ -373,7 +373,7 @@ function morning(ctx, tug) {
   ctx.fillStyle = DEEP;
   ctx.fillRect(-100, -900, W + 200, 1192); // it goes on above the picture, for the way out
   ctx.drawImage(dawnSky(), -100, 290 - 40 * tug);
-  form(ctx, [[-90, -900], [W + 90, -900], [W + 90, H + 90], [-90, H + 90]], null, sh(960, -100, 960, 420, '#2f4186', 0.6));
+  form(ctx, [[-90, -900], [W + 90, -900], [W + 90, H + 90], [-90, H + 90]], null, sh(960, -100, 960, 420, '#223074', 0.6));
 }
 /** lines 0..1 = how far its own sky and lines are there: below 1 the sky is painted by the way into it. grip 0..1 = how far your hands have come to the handle */
 export function pullScene(ctx, t, s, { lines = 1, grip = 1 } = {}) {

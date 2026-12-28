@@ -77,8 +77,11 @@ export function cursorScene(ctx, t, s, { cursor = true, sink = 0 } = {}) {
   ctx.translate(960, 1000);
   ctx.scale(1 + 0.025 * push, 1 + 0.025 * push);
   ctx.translate(-960, -1000);
+  ctx.save(); // the sky turns slowly over you
+  ctx.translate(36 - 72 * push, 0);
   ctx.drawImage(night(), -80, -60);
   stars(ctx, 301, 230, 900, 0.75, t);
+  ctx.restore();
 
   // the empty field: a thin frame, a breath of light inside
   ctx.beginPath();

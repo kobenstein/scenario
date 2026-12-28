@@ -6,7 +6,7 @@ import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { doctor, FROM, fromCouch, onPage, page, PAGE_RATIO } from './clinic.mjs';
 import { WHO } from './look.mjs';
 import { scan } from './scan.mjs';
-import { arm, heard, still, way } from './s5_parts.mjs';
+import { arm, gloom, heard, still, way } from './s5_parts.mjs';
 import { MOUTH, yoursScene } from './s5_yours.mjs';
 
 const HER = { x: 2.02, z: 2.34, tall: 1.68, wide: 0.225 };
@@ -68,7 +68,8 @@ function looseLetters(ctx, x, y, w, t, m) {
 
 export function roomScene(ctx, t, s) {
   const m = times(s);
-  const swing = s2(lin(m.turns, m.you, t));
+  const turns = lin(m.turns, m.you, t); // fromCouch eases it
+  const swing = s2(turns);
   const near = s2(lin(m.close, m.settled - 0.35, t)); // the camera goes up to her page
   const { x, y, h, w, page: at } = herPlace();
   const k = Math.exp(Math.log(5.6) * near) * (1 + 0.07 * lin(m.a - 0.5, m.close, t) ** 1.2);
@@ -84,7 +85,7 @@ export function roomScene(ctx, t, s) {
   };
   const blurred = s2(lin(0.04, 0.5, near));
   zoomed((c) => {
-    if (blurred < 1) fromCouch(c, t, { swing, on: 1, picture, rustle, press: PRESS });
+    if (blurred < 1) fromCouch(c, t, { swing: turns, on: 1, picture, rustle, press: PRESS });
     c.globalAlpha *= blurred;
     if (blurred > 0) c.drawImage(soft('5 room far', W, H, (q) => fromCouch(q, 0, { swing: 1, on: 1, picture, press: PRESS }), 5, 2), 0, 0, W, H);
   });
@@ -114,7 +115,10 @@ export function roomScene(ctx, t, s) {
       halo(c, 960, 960, 900, '#d7ecff', 0.34 * swing, { flat: 0.45, grain: 0.3 }); // its light lies on you now
     });
   }
-  if (near > 0) halo(ctx, 40, 420, 1100, '#d7ecff', 0.32 * near, { grain: 0.35 }); // the screen shines on her from the left
+  if (near > 0) {
+    halo(ctx, 40, 420, 1100, '#d7ecff', 0.32 * near, { grain: 0.35 }); // the screen shines on her from the left
+    gloom(ctx, 820, 440, { a: 0.6 * near, near: 380, far: 1300, tone: '#3a4470' });
+  }
 }
 
 // ── S.10 ⇒ S.11: your breath spreads and is the crumpled paper under your hands ──

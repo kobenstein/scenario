@@ -146,9 +146,11 @@ export function dawnScene(ctx, t, s, { flood = 0 } = {}) {
     const seated = s2(lin(m.sit + 0.3, m.sit + 0.52, t));
     if (seated < 1) personT(c, hx, herY, h, { ...herOptions, u: turned, back: 1, side: -1, sit: down, l: rim, r: rim, shade: 0.85 });
     if (seated <= 0) return;
-    c.save(); // from the turning figure softly into the sitting one
+    const sitting = (q) => personF(q, hx, herY, h, { ...herOptions, back: 1, sit: down, lean: -4 * s2(lin(m.sat, m.sat + 0.6, t)), arms: 'down', l: rim, r: rim, shade: 0.9 });
+    if (seated >= 1) { sitting(c); return; }
+    c.save(); // from the turning figure softly into the sitting one, as one picture, so that nothing shines through her
     c.globalAlpha *= seated;
-    personF(c, hx, herY, h, { ...herOptions, back: 1, sit: down, lean: -4 * s2(lin(m.sat, m.sat + 0.6, t)), arms: 'down', l: rim, r: rim, shade: 0.9 });
+    c.drawImage(still(2, sitting), 0, 0);
     c.restore();
   };
   const yours = 1.72;
@@ -237,6 +239,8 @@ export function earlyScene(ctx, t, s, { word = 1 } = {}) {
   page(ctx, ...place, { t, lines: 0, light: [-0.8, -0.5] });
   halo(ctx, PAGE.x, PAGE.y, 760, GOLD.light, 0.5 * gold, { flat: 0.7, grain: 0.25 });
   if (word > 0) onPage(ctx, ...place, t, (c) => { c.globalAlpha *= word; early(c, t, m, gold); });
+
+  gloom(ctx, PAGE.x, PAGE.y - 40, { a: 0.72, near: 300, far: 1250, tone: '#413a6c' }); // the light stays on the word
 
   // your shoulder, right in front of the lens
   const you = [1836, 2470];

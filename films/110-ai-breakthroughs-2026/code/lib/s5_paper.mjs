@@ -76,7 +76,7 @@ export function paperScene(ctx, t, s, { off = 0 } = {}) {
   halo(ctx, 260, 60, 1100, '#fff6df', 0.4, { grain: 0.3 });
   letters(ctx, t, m);
   if (off < 640) hands(ctx, t, m, off);
-  gloom(ctx, 560, 340, { a: 0.62, near: 420, far: 1500, tone: '#4a4684' });
+  gloom(ctx, 560, 340, { a: 0.78, near: 380, far: 1450, tone: '#433f80' });
 }
 
 // ── S.12 ⇒ S.13: we look down after the letters ──
