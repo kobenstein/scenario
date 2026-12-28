@@ -26,10 +26,16 @@ Konto B hat die Schritte am 27.12. zwischen 12:18 und 12:36 Uhr über Chrome am 
 | Thumbnail C | `films/111-2027/verpackung/thumbs/f111-v2-c-crazy-1280.jpg` | `c2a8faaaee4a6a38` |
 | Untertitel | `films/111-2027/code/audio/subtitles.srt` | `5601e45a6b02b4fa` |
 
-## Offen am Release-Tag (Mo 28.12.)
-1. **Kurz nach 17:00 der Kurs-Kommentar** als @thegoodtakeoff, oben angepinnt: „Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course“. Der Film sagt zweimal „The waitlist is in the pinned comment“, darum darf er hier auf keinen Fall fehlen. Den setzt und pinnt **Konto B selbst** um 17:03 Uhr über Chrome am MacBook (Lino 27.12.: „du pinnst alle kommentare“). Vorher nachsehen, ob die tägliche Aufgabe von Konto A (17:02 Uhr) schneller war, und nie einen zweiten schreiben.
-2. **17:20 Uhr:** öffentlich, Beschreibung, Untertitel, Werbung an, Thumbnail-Test läuft.
-3. In der Filmtabelle den Status auf „online“ stellen, `films/belegung/111.json` löschen, Archivzeile melden. Nach 24 Stunden die Klickrate lesen.
+## Release-Tag (Mo 28.12.): erledigt
+| Schritt | Ergebnis |
+|---|---|
+| Öffentlich | seit 17:00:14 Uhr Wien, Beschreibung und Untertitel stimmen (per API verglichen) |
+| Kurs-Kommentar | um 17:04 Uhr über Chrome am MacBook als @thegoodtakeoff gesetzt und angepinnt, danach ohne Anmeldung nachgelesen: genau einer, „Von @thegoodtakeoff angepinnt“. Text: „Want to learn how to make films like this? It's actually easy when you know how 😊 Join the waitlist: https://aistronauts.at/film-course“ |
+| Werbung | „Aktiviert“, Mid-Rolls an. Auf der Filmseite lief schon eine Anzeige |
+| Thumbnail-Test | „Wird ausgeführt“ mit A, B und C |
+| Filmtabelle | Zeile 89 auf „online“, Notiz „online seit 28.12.2026 17:00 Wien“ |
+
+**Noch zu tun:** Klickrate nach 24 Stunden nur ablesen (REGELN §8.10, der Test läuft), Aufrufe nach 7 Tagen, danach das Ergebnis des Thumbnail-Tests. Bis der Test endet, Titel und Thumbnail nicht ändern.
 
 ## Kopie des Films: in Drive erledigt, auf „Jakob - 6A“ offen
 **Google Drive ✓ (27.12.2026, 13:48 Uhr nachgesehen):** In „#111 …/1 Film“ liegt `f111-ai-insiders-2027-master-2026-12-27.mp4`, 3.681.700.959 Bytes, sha256 `574fc74023dc6b16b4fa6289c9a6b862d3dc42060372a7699f2f61f7ab6d692b`. Die Prüfsumme der Kopie im Drive-Ordner am MacBook ist gleich wie beim Original, Drive zeigt 3,43 GB. Thumbnails, Clips und Hörfassungen lagen schon in den anderen drei Ordnern.
