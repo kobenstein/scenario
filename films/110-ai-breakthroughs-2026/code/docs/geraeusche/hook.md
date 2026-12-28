@@ -4,12 +4,13 @@ Zeiten in Filmsekunden. Seite = wo es im Bild ist.
 
 | Zeile | Wort / Zeit | Was man sieht | Material | Stärke | Seite |
 |---|---|---|---|---|---|
-| H.01 | 0.0 bis 7.2 | Dach am See in der Nacht, Stern aus Lichtern, Wasser glitzert, die Kamera geht langsam näher | Nachtluft, kleines Wasser an Stein | leise | breit |
-| H.01 | „thirty“ ab 2.0 | die Lichter des Sterns flammen der Reihe nach groß auf | kleine Glastöne in schneller Folge, steigend | leise | Mitte, im Kreis |
+| H.01 | 0.0 bis 7.5 | Dach am See in der Nacht, Stern aus Lichtern, Wasser glitzert, die Kamera geht langsam näher | Nachtluft, kleines Wasser an Stein | leise | breit |
+| H.01 | 0.56 bis 1.42 | in der leeren Mitte geht ein dreißigstes Licht an, flackert und erlischt, der Stern wird dabei dunkel | Glühdraht zündet, britzelt dreimal, ein kurzes stumpfes Plopp | mittel | Mitte |
+| H.01 | „thirty“ ab 2.0 | die Lichter des Sterns kommen der Reihe nach zurück, groß | kleine Glastöne in schneller Folge, steigend | leise | Mitte, im Kreis |
 | H.01 | 3.7 bis 4.4 | von jedem Licht läuft Gold nach innen und prallt bei etwa 4.2 am Rand der Aufnahme ab | Glas unter Spannung, dann ein stumpfer Ton ohne Nachklang | kräftig | Mitte |
 | H.01 | 4.8 bis 5.7 | dreißig Funken rieseln hinter dir ins Wasser | Funken zischen im Wasser, viele kleine | leise | breit |
-| H.01 | „can't see it“ 5.80 bis 6.9 | die Worte YOU CAN'T SEE THIS ONE YET setzen sich einzeln neben den Stern | kleine Glastöne, einer je Wort | leise | links, dann rechts |
-| H.01 → H.02 | 7.55 bis 8.25 | zwei Wände schließen sich hinter der Aufnahme | schwere Schiebetüren, weicher Anschlag bei 8.2 | kräftig | beide Seiten nach Mitte |
+| H.01 | „can't see it“ 5.75 bis 6.7 | die Worte YOU CAN'T SEE THIS ONE YET setzen sich einzeln neben den Stern | kleine Glastöne, einer je Wort | leise | links, dann rechts |
+| H.01 → H.02 | 7.8 bis 8.5 | zwei Wände schließen sich hinter der Aufnahme | schwere Schiebetüren, weicher Anschlag bei 8.45 | kräftig | beide Seiten nach Mitte |
 | H.02 | „yours“ 9.76 bis 10.2 | die Scheibe gleitet rechts aus deinem Bauch | Glas auf Filz | leise | Mitte nach rechts |
 | H.02 | 10.0 bis 10.7 | sie steigt, wächst und kippt auf | Glas schwingt, ansteigend | leise | rechts |
 | H.02 | „just the same“ 10.7 | sie steht, zwei gleiche Aufnahmen nebeneinander | derselbe Glasklick zweimal | leise | links, rechts |
@@ -27,9 +28,9 @@ Zeiten in Filmsekunden. Seite = wo es im Bild ist.
 | H.06 | „this one“ 33.40 | die Linie steht, das Blatt schießt aus der Mappe | Klick, dann Papier | kräftig | links |
 | H.06 | „saw“ 34.42 | Gold leuchtet auf dem Blatt auf | warmer Glockenton | leise | Mitte |
 | H.06 → H.07 | 36.55 bis 37.6 | das Blatt dreht sich um | großes steifes Blatt | leise | Mitte |
-| H.07 | „straight at it“ 38.1 bis 38.7 | er hebt die Hand über die Brauen und späht | Stoff eines Kittels | leise | links |
-| H.07 | „just like you“ 39.47 bis 39.95 | du machst dieselbe Bewegung | Stoff einer Jacke, sonst gleich | leise | rechts |
-| H.08 | 41.3 bis 41.9 | beide lassen den Arm fallen | zweimal Stoff, fast zugleich | leise | Mitte |
+| H.07 | „straight at it“ 38.05 bis 38.9 | er beugt sich vor, bis sein Gesicht nah am Oval ist | Stoff eines Kittels, ein Schlauch stößt leise an, Atem an Glas | leise | links |
+| H.07 | „just like you“ 39.4 bis 40.2 | du beugst dich genauso vor | Stoff einer Jacke, sonst gleich | leise | rechts |
+| H.08 | 41.3 bis 41.9 | beide richten sich wieder auf | zweimal Stoff, fast zugleich | leise | Mitte |
 | H.08 | „what else“ 41.28 bis 42.97 | dreißig Mappen gehen im Feld nacheinander an, zuerst einzeln, dann dicht | dreißig kleine Glockentöne, werden schneller | leise, wächst | breit |
 | H.08 | „missed“ 42.97 | die letzte leuchtet, alle stehen | voller Ausklang | kräftig | breit |
 | H.09 | 43.2 bis 44.67 | Flug über eure Köpfe, bei 44.67 fällt die vorderste Mappe auf | Wind, Pappe klappt | kräftig | rechts nach Mitte |

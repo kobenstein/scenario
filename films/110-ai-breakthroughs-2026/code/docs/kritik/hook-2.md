@@ -57,3 +57,22 @@ H.02, H.03, H.04, H.06, H.09, H.10, H.11, H.13 und alle Übergänge außer dem K
 | 9 goldene Zahlen | erledigt, Rest nur im Übergang bei 57,0 s |
 | 10 Stillstand | erledigt, 1,21 % |
 | 11 Rechenzeit | hier nicht gemessen, laut Runde 1 nur zum Teil erledigt |
+
+---
+
+## Danach repariert (28.12.2026)
+
+Vom Bauer geschrieben, nicht vom Kritiker. Die Noten oben gelten für den Stand davor.
+
+| Punkt | Jetzt zu sehen |
+|---|---|
+| Muss 1, H.07 | Niemand hebt mehr die Hand. Er beugt sich ab 38,05 s aus der Hüfte vor, bis sein Gesicht groß vor dem Oval steht, den Kopf schräg. Du siehst erst zu ihm und beugst dich ab 39,4 s auf „just like you“ genauso vor. In H.08 richten sich beide wieder auf (`bowed` in `lib/hook_archive.mjs`, `theTwo` in `lib/hook_behind.mjs`). |
+| Muss 2, H.07 | Entfällt: Die Arme hängen durchgehend. 38,0 bis 41,7 s Bild für Bild angesehen, nichts klappt um, die Naht zu H.08 bei 40,55 s springt nicht. |
+| Muss 3, H.01 | YOU CAN'T SEE THIS ONE YET steht ab 6,7 s ganz da, der Flug beginnt bei 7,5 s (vorher 7,17). |
+| Schwächste Szene 2, H.01 | Ab 0,56 s geht in der leeren Mitte ein dreißigstes Licht an, flackert und erlischt bei 1,42 s, der Stern wird dabei dunkel. Auf „thirty“ kommen die anderen Lichter der Reihe nach zurück, die Mitte bleibt leer. |
+
+`roof()` zeichnet auch 4.30: drei Standbilder (17:42,1, 17:43,2, 17:44,0) sind vor und nach der Änderung bitgleich.
+
+**Geprüft:** `pruefen.mjs` 0 bis 9 s und 36,5 bis 47,4 s ohne Fund. `pruefen.py` über den ganzen Hook: kein `BLITZ`, keine `SPRUNG`-Meldung in den geänderten Sekunden, 0 harte Schnitte, Bewegung 0,67, p90 5,69, Stillstand 1,11 %, Helligkeit 79,18.
+
+**Offen:** H.05 (schwächste Szene 3) und die Kann-Punkte. Die Bewegung liegt weiter unter 0,8.
