@@ -182,7 +182,8 @@ function openFile(c, turn) {
   form(c, limb([[128, -452], [128 - 50 * Math.cos(Math.PI * turn), -452 - 62 * Math.sin(Math.PI * turn) + 22 * Math.cos(Math.PI * turn) * 0.4]], [3, 2]), '#fffdf2'); // a page she turns
 }
 export const reading = graded(inTheMorning, { x: 1150, y: 460, r: 1250, near: '#fff6ea', far: '#7c6890' });
-function inTheMorning(ctx, t, s) {
+/** bare = the file has already left her knees */
+function inTheMorning(ctx, t, s, bare = false) {
   const drift = lin(s.a - 0.5, s.b + 0.5, t);
   ctx.save();
   ctx.translate(960, 620);
@@ -198,7 +199,7 @@ function inTheMorning(ctx, t, s) {
   ctx.transform(1, 0, 0.98, -0.2, x, y);
   kyraS(ctx, 0, 0, h, { ...pose, flat: '#141c36' });
   ctx.restore();
-  kyraS(ctx, x, y, h, { ...pose, rim: '#ffe0a8', lap: (c) => openFile(c, turn) });
+  kyraS(ctx, x, y, h, { ...pose, rim: '#ffe0a8', lap: bare ? null : (c) => openFile(c, turn) });
   ctx.drawImage(drape(), -90 + 5 * Math.sin(t * 0.8), -60, 460, 1240);
   ctx.restore();
 }

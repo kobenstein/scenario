@@ -179,7 +179,7 @@ function forceps(ctx, [x, y], from, gap) {
 export function behindTheEyes(ctx, t, s, { metal = 0, only = null } = {}) {
   const work = s.r('2.61');
   const near = q4(lin(work - 0.7, work + 0.75, t));
-  const breath = 1 + 0.05 * lin(s.a, work, t) + 0.05 * lin(work, s.b, t);
+  const breath = 1 + 0.085 * lin(s.a, work, t) + 0.06 * lin(work, s.b + 0.5, t);
   const zoom = breath * mix(1, 1.24, near);
   const ball = boulder(t, s);
   const light = 1 - 0.86 * press(t, s);

@@ -61,7 +61,8 @@ const curtain66 = () => soft('2c sill curtain', 420, 1200, (c) => {
 }, 7);
 
 export const byTheWindow = graded(herSill, { x: 1180, y: 420, r: 1200, near: '#fbf4ee', far: '#7a6284' });
-function herSill(ctx, t, s) {
+/** empty = only the room and its window, without her and her phone */
+function herSill(ctx, t, s, { empty = false } = {}) {
   const lay = s.w('stopped');
   const drift = lin(s.a - 0.6, s.b, t);
   ctx.save();
@@ -69,18 +70,22 @@ function herSill(ctx, t, s) {
   ctx.scale(1.02 + 0.045 * drift, 1.02 + 0.045 * drift);
   ctx.translate(-1060, -500);
   const [vx, vy, vw, vh] = [GLASS[0] - 18 + 10 * drift, GLASS[1] - 2, GLASS[2] + 36, GLASS[3] + 4];
-  ctx.drawImage(outside(), vx, vy, vw, vh);
-  ctx.save(); // above it the same sky once more, mirrored
+  ctx.save(); // above it the same sky once more, mirrored, a little under the first so that no seam is left
   ctx.beginPath();
-  ctx.rect(vx, vy - 132, vw, 133);
+  ctx.rect(vx, vy - 132, vw, 138);
   ctx.clip();
-  ctx.translate(0, 2 * vy);
+  ctx.translate(0, 2 * vy + 6);
   ctx.scale(1, -1);
   ctx.drawImage(outside(), vx, vy, vw, vh);
   ctx.restore();
+  ctx.drawImage(outside(), vx, vy, vw, vh);
   halo(ctx, 1300, 300, 620, '#fff0dc', 0.42);
   ctx.drawImage(wall66(), -40, -40);
   ctx.drawImage(sill(), -40, -40);
+  if (empty) {
+    ctx.restore();
+    return;
+  }
   const down = q4(lin(lay - 0.75, lay - 0.05, t));
   const away = q4(lin(lay + 0.42, lay + 1.5, t));
   const [px, py, long] = [PHONE[0], PHONE[1] - 26 * (1 - down), PHONE[2]];
@@ -131,7 +136,7 @@ const shingles = () => art('2c notes wall', 3000, 1500, (c) => {
 }, 0.62);
 /** Corners of the wall on the screen while we glide along it: near left huge, far right by the window */
 const along = (u) => { const go = 1 - (1 - u) ** 1.7; const x = -760 * go; return [[-560 + x, -760 - 60 * go], [1580 + 0.36 * x, 176], [1580 + 0.36 * x, 800], [-560 + x, 1900 + 60 * go]]; };
-export const notes = graded(wall, { x: 1120, y: 420, r: 1250, near: '#f2e6e0', far: '#6e4c74' });
+export const notes = graded(wall, { x: 1120, y: 420, r: 1250, near: '#ecdcd4', far: '#64446c' });
 function wall(ctx, t, s) {
   const u = lin(s.a - 0.7, s.b + 0.35, t);
   const quad = along(u);

@@ -118,8 +118,10 @@ function holder(ctx, t, grip, pull) {
   hand(ctx, b[0], b[1] + 6, 252, { ...grab, side: 'left', yaw: 188, elbow: elbowOf([sx, sy], b) });
 }
 
+/** We step back slowly, so that the whole balloon comes into the picture. How much larger everything still is */
+const backAt = (t, s) => 1.16 - 0.16 * lin(s.a - 0.6, s.b + 0.1, t);
 /** away = [x, y of the foot, px per metre, share 0..1 of the way there]: the balloon is on its way into the phone (A.02 → A.03) */
-export const meadowOf = graded(forEverybody, { x: 1180, y: 380, r: 1250, near: '#fff6ea', far: '#6c5286' });
+export const meadowOf = graded(forEverybody, { x: 1180, y: 380, r: 1250, near: '#f6ece0', far: '#624a7e' });
 function forEverybody(ctx, t, s, away = null) {
   const drift = lin(s.a - 0.6, s.b + 0.4, t);
   const lift = tug(t);
@@ -127,7 +129,7 @@ function forEverybody(ctx, t, s, away = null) {
   const strain = q4(lin(last - 0.1, last + 0.7, t));
   ctx.save();
   ctx.translate(960, HORIZON);
-  ctx.scale(1.045 - 0.045 * drift, 1.045 - 0.045 * drift);
+  ctx.scale(backAt(t, s), backAt(t, s));
   ctx.translate(-960, -HORIZON);
   ctx.drawImage(sky(), -40 - 8 * drift, -10);
   const share = away ? away[3] : 0;
@@ -160,7 +162,7 @@ function forEverybody(ctx, t, s, away = null) {
 }
 
 /** The round of the balloon on the screen: middle and width */
-export const roundOf = (t) => [AT.x, AT.y - 26 - 0.5 * tug(t) - 8.4 * AT.k, 9.2 * AT.k];
+export const roundOf = (t, s) => { const k = backAt(t, s); return [960 + (AT.x - 960) * k, HORIZON + (AT.y - 26 - 0.5 * tug(t) - 8.4 * AT.k - HORIZON) * k, 9.2 * AT.k * k]; };
 /** The same meadow for A.03, when we look at something close to us: out of focus, without anybody. u 0..1 = how far the picture has drifted */
 export function meadowBehind(ctx, u) {
   ctx.drawImage(sky(), -40 - 14 * u, -10);

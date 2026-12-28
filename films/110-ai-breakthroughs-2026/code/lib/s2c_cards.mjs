@@ -4,7 +4,7 @@ import { art, at, bk, form, H, halo, limb, lin, mix, orb, osc, personF, plate, q
 import { hand, POSE } from '../../../../bausatz/hands.mjs';
 import { line } from './line.mjs';
 import { GOLD, WHO } from './look.mjs';
-import { box, camera, laid, onQuad, through, sheet, way } from './s2c_parts.mjs';
+import { box, camera, graded, laid, onQuad, through, sheet, way } from './s2c_parts.mjs';
 import { arm } from './s4b_parts.mjs';
 
 const CARD = [0.5, 0.281]; // metres, 16:9 like the clip that comes out of it
@@ -49,18 +49,22 @@ function cornersOf([x, z], turned, { lift = 0, tilt = 0 } = {}) {
   const flip = turned > 0.5 ? -1 : 1;
   return [put(-1, -flip), put(1, -flip), put(1, flip), put(-1, flip)].map((p) => p.slice(0, 2));
 }
+/** Its shadow on the table falls to the left, away from the lamp. up = metres above the table, flat = share of its depth that throws it */
+function shadowUnder(ctx, [x, z], up, flat, a) {
+  if (a <= 0) return;
+  const low = (u, v) => cam.put([x + (u * CARD[0]) / 2 - 0.05 - 0.55 * up, 0.001, z + (v * CARD[1] * flat) / 2 + 0.03]).slice(0, 2);
+  ctx.save();
+  ctx.globalAlpha *= a;
+  form(ctx, [low(-1, -1), low(1, -1), low(1, 1), low(-1, 1)], '#04140f');
+  ctx.restore();
+}
 /** A card on or over the table: middle [x, z], turned 0 = its back is up … 1 = its face is up, lift in metres, tilt in radians on the table */
 function card(ctx, kind, [x, z], turned, { lift = 0, tilt = 0, glow = 0 } = {}) {
   const angle = Math.PI * turned;
   const [half, deep] = [CARD[0] / 2, CARD[1] / 2];
   const up = lift + deep * Math.abs(Math.sin(angle));
   const shown = turned > 0.5;
-  // shadow to the left, away from the lamp
-  const low = (u, v) => cam.put([x + u * half - 0.05 - 0.55 * up, 0.001, z + v * deep * Math.max(0.12, Math.abs(Math.cos(angle))) + 0.03]).slice(0, 2);
-  ctx.save();
-  ctx.globalAlpha *= 0.62;
-  form(ctx, [low(-1, -1), low(1, -1), low(1, 1), low(-1, 1)], '#04140f');
-  ctx.restore();
+  shadowUnder(ctx, [x, z], up, Math.max(0.12, Math.abs(Math.cos(angle))), 0.62);
   if (glow > 0) { const [a, b, k] = cam.put([x, 0, z]); halo(ctx, a, b, 0.42 * k, GOLD.base, 0.8 * glow, { flat: 0.62 }); }
   onQuad(ctx, shown ? face(kind) : back(), cornersOf([x, z], turned, { lift, tilt }), { nu: 5, nv: 4 });
 }
@@ -148,13 +152,14 @@ const beside = (t, begin) => { // 0 → 1 a card on its way from her hand to its
 /** Where the odd card is while it rises: the four corners on the screen, 0..1 */
 const SCREEN = [604, 262, 712];
 export { SCREEN as C2_SCREEN };
-export function cards(ctx, t, s) {
+export const cards = graded(theSame, { x: 1240, y: 420, r: 1250, near: '#f2eee6', far: '#6a6480' });
+function theSame(ctx, t, s) {
   const one = s.r('2.69');
   const odd = s.w('match') - 0.28;
   const lean = q4(lin(odd - 0.35, odd + 0.8, t));
   const rise = q4(lin(odd + 0.36, odd + 0.98, t));
   ctx.save();
-  const push = 1 + 0.03 * lin(s.a, one, t) + 0.07 * lean;
+  const push = 1 + 0.07 * lin(s.a - 0.5, one + 0.4, t) + 0.06 * lean;
   ctx.translate(1060, 640);
   ctx.scale(push, push);
   ctx.translate(-1060, -640);
@@ -201,6 +206,7 @@ export function cards(ctx, t, s) {
       ctx.save();
       ctx.globalAlpha *= mine.out;
       if (rise <= 0) card(ctx, 4, [x, z], 1, { lift: 0.2 * Math.sin(Math.PI * mine.go), tilt: ODD[2] });
+      else shadowUnder(ctx, ODD, 0.4 * rise, 1, 0.62 * (1 - lin(0, 0.6, rise))); // it leaves the table, and its shadow with it
       ctx.restore();
       if (mine.near > 0.02) near = [cam.put([x - 0.02, 0.03, z + 0.16]), mine.near];
     }

@@ -3,7 +3,7 @@
 import { art, at, blob, circlePts, dress, form, H, halo, limb, lin, memo, mix, orb, plate, q4, s2, sh, type, W } from '../../../../bausatz/index.mjs';
 import { POSE } from '../../../../bausatz/hands.mjs';
 import { LINE } from './look.mjs';
-import { inside, tube, way } from './s2c_parts.mjs';
+import { graded, inside, tube, way } from './s2c_parts.mjs';
 import { handArm } from './s4b_parts.mjs';
 
 /** The four lamps: [x, y, radius] */
@@ -67,12 +67,16 @@ const blinks = (t, s) => Math.max(...[s.w('hands') + 0.62, s.w('eyes') - 0.12, s
 const FORCEPS = (c) => {
   for (const side of [-1, 1]) form(c, limb([[-250, side * 5], [-60, side * 26], [120, side * 24], [330, side * 5]], [8, 11, 9, 4]), '#9fb0c4', sh(0, -30, 0, 10, '#ffffff', 0.9));
 };
-export function theatre(ctx, t, s) {
+const pushAt = (t, s) => 1 + 0.085 * lin(s.a, s.b + 0.5, t);
+/** A lamp on the screen while we come nearer: x, y, radius */
+export const lampOn = ([x, y, r], t, s) => { const k = pushAt(t, s); return [960 + (x - 960) * k, 420 + (y - 420) * k, r * k]; };
+export const theatre = graded(twoPairs, { x: 960, y: 480, r: 1150, near: '#f0f2f0', far: '#5e7080' });
+function twoPairs(ctx, t, s) {
   const { human, software } = LAMPS;
   const closed = blinks(t, s);
   const wake = at(t, s.w('second') - 0.15, 0.5, s2);
   const [warm, cool] = ['#fff0cc', '#d9fbff'];
-  const push = 1 + 0.035 * lin(s.a, s.b, t);
+  const push = pushAt(t, s);
   ctx.save();
   ctx.translate(960, 420);
   ctx.scale(push, push);
@@ -116,9 +120,9 @@ function forcepsIn(c, from, to) {
 }
 
 /** 2.61 → 2.62: we draw back. The round picture shrinks and is the glass of one of the lamps, the wall of the tube becomes its housing */
-export const tubeToLamp = way(0.6, 1.1, (ctx, u, { before, after }) => {
+export const tubeToLamp = way(0.6, 1.1, (ctx, u, { before, after, t, next }) => {
   const e = q4(lin(0, 0.86, u));
-  const [x, y, r] = LAMPS.human[1];
+  const [x, y, r] = lampOn(LAMPS.human[1], t, next);
   const k = Math.exp(mix(0, Math.log(r / 478), e));
   const [cx, cy] = [mix(960, x, e), mix(540, y, e)];
   after(ctx);

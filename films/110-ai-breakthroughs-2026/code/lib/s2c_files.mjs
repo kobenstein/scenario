@@ -28,7 +28,8 @@ const room = () => soft('2c file room', W + 160, H + 80, (c) => { // rows of fil
 }, 13, 2);
 
 export const yourFile = graded(liftedOut, { x: 1100, y: 420, r: 1250, near: '#fff8ee', far: '#8a78a4' });
-function liftedOut(ctx, t, s) {
+/** bare = your file without its tab: that is on its way into the field */
+function liftedOut(ctx, t, s, bare = false) {
   const drift = lin(s.a - 0.6, s.b + 0.4, t);
   ctx.drawImage(room(), -60 - 40 * drift, -20 - 14 * drift, W + 160, H + 80);
   halo(ctx, 1640, 60, 1100, '#ffcf86', 0.55); // the lamp on the doctor's desk
@@ -49,7 +50,7 @@ function liftedOut(ctx, t, s) {
   halo(ctx, tx, ty + 60, 760, GOLD.base, 0.36 * lin(20, 220, up));
   const lit = lin(s.w('you') - 0.06, s.w('you') + 0.12, t); // the word shines from behind, so it stays dark on its yellow
   if (lit > 0) halo(ctx, tx, ty, 520, GOLD.core, 0.75 * lit * (0.85 + 0.15 * Math.sin(t * 3)));
-  one(MINE.x - 30 + slide, MINE.y - up, MINE.w, -0.003, { text: 'YOU', tab: YELLOW, side: 0.02 });
+  one(MINE.x - 30 + slide, MINE.y - up, MINE.w, -0.003, { text: 'YOU', tab: YELLOW, side: bare ? 9 : 0.02 });
   // the hand from above: thumb before the tab, fingers behind it
   const grab = q4(lin(s.a - 0.35, s.w('doctor') - 0.25, t));
   const gone = s2(lin(s.b - 0.1, s.b + 0.5, t));
@@ -257,5 +258,6 @@ export const backIntoTheRow = carried(0.55, 1.15, {
     const { x, y, z } = placeOf(YOURS.column, YOURS.row, 0);
     return [S.X(x + 0.02, z), S.Y(y + TOP - 0.07, z), 0.4 * S.k(z)];
   },
+  old: (ctx, t, s) => yourFile(ctx, t, s, t > s.b - 0.55 + 0.07 * 1.15),
   ring: (x, y, w) => rrPts(x - w / 2, y - 0.2 * w, w, 0.4 * w, 0.08 * w, 120), glare: YELLOW, fly: 0.62, open: [0.44, 1],
 });

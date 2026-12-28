@@ -212,7 +212,7 @@ export const edgesToNotes = way(0.55, 1.15, (ctx, u, { before, after, t, s }) =>
     const e = q4(lin(0.02 + 0.018 * (i % 7), 0.66 + 0.04 * (i % 7), u));
     if (e <= 0) return;
     const [x, y] = [(quad[0][0] + quad[2][0]) / 2, (quad[0][1] + quad[2][1]) / 2];
-    const [w, h] = [mix(quad[1][0] - quad[0][0], 1500, e), mix(quad[3][1] - quad[0][1], 1500, e ** 1.25)];
+    const [w, h] = [mix(quad[1][0] - quad[0][0], 2900, e), mix(quad[3][1] - quad[0][1], 2000, e ** 1.25)];
     ctx.rect(x - w / 2, y - h / 2, w, h);
   });
   ctx.clip();

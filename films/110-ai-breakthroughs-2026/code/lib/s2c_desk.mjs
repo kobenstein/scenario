@@ -218,7 +218,7 @@ function pin(c, t, s) {
 }
 
 /** bare = without the note, once it has left for A.08 */
-export const drawingTable = graded(table, { x: 960, y: 500, r: 1250, near: '#fff4e6', far: '#6a4670' });
+export const drawingTable = graded(table, { x: 960, y: 500, r: 1250, near: '#f8ecde', far: '#644268' });
 function table(ctx, t, s, bare = false) {
   const [drawn, shape, light, step, wait] = [DRAWN(s), SHAPE(s), LIGHT(s), STEP(s), s.w('waitlist')];
   const [cx, cy, z] = kf(t, [
@@ -243,7 +243,7 @@ function table(ctx, t, s, bare = false) {
   const waving = 1 - s2(lin(step - 0.25, step + 0.1, t));
   const walk = { ph: out * 1.6, amp: Math.sin(Math.PI * clamp(out)) ** 0.5, wave: Math.max(waving, s2(lin(step + 1.0, step + 1.35, t)) * 0.92) };
   const [mx, my] = [mix(0, 720, s2(out)), -46 * Math.sin(Math.PI * out) + 30 * s2(out)];
-  const lined = q4(lin(s.a - 0.25, drawn, t)); // 0..1 from hair to shoes
+  const lined = s2(lin(s.a - 0.1, drawn + 0.1, t)); // 0..1 from hair to shoes
   const edge = mix(CUT.y + 30, CUT.y + CUT.h, lined);
   const reveal = [[CUT.x - 40, CUT.y - 40], [CUT.x + CUT.w + 40, CUT.y - 40], [CUT.x + CUT.w + 40, edge - 24 * Math.sin(t * 9)], [CUT.x - 40, edge + 24 * Math.sin(t * 9)]];
   const filled = s2(lin(shape - 0.22, shape + 0.5, t));

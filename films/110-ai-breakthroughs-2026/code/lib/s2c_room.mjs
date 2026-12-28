@@ -89,7 +89,7 @@ function rail(ctx, warm) {
   tube(ctx, [CROSS[0] - 480, RAIL], [W + 200, RAIL], 46, metal, sh(780, 0, 1200, 0, '#ffe2ac', 0.7 * warm), sh(1980, 0, 1600, 0, DARK, 0.7));
 }
 
-export const awake = graded(ward, { x: 1000, y: 380, r: 1250, near: '#eae2e6', far: '#6d5f92' });
+export const awake = graded(ward, { x: 1000, y: 380, r: 1250, near: '#dcd2d8', far: '#5f5286' });
 function ward(ctx, t, s) {
   const [again, wakes] = [s.r('2.59'), s.a];
   // when each thing is found, and when it is lost again
@@ -100,8 +100,8 @@ function ward(ctx, t, s) {
   const night = at(t, lose.curtain, 1.1, s2);
   const go = q4(lin(s.w('you\'ve') - 0.35, s.w('of') + 0.35, t));
   const drift = lin(wakes, again + 2, t);
-  const zoom = mix(1 + 0.035 * drift, CLOSE, go);
-  const look = [mix(960 + 26 * drift, CROSS[0], go), mix(540 - 10 * drift, CROSS[1] - 98, go)];
+  const zoom = mix(1 + 0.085 * drift, CLOSE, go);
+  const look = [mix(960 + 54 * drift, CROSS[0], go), mix(540 - 34 * drift, CROSS[1] - 98, go)];
   scaled(ctx, 960 - look[0] * zoom, 540 - look[1] * zoom, zoom, (c) => {
     c.drawImage(wall(), -120, -120);
     if (night < 1) {

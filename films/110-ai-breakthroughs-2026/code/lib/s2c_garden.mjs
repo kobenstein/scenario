@@ -6,9 +6,9 @@ import {
   art, blob, circlePts, form, glide, H, halo, kf, limb, lin, mix, mixHex, orb, osc, personF, plate, prng, q4, rgba, rrPts, s2, sh, soft, W,
 } from '../../../../bausatz/index.mjs';
 import { kyraS } from './kyra.mjs';
-import { lapOnScreen } from './s2c_letters.mjs';
+import { lapOnScreen, reading } from './s2c_letters.mjs';
 import { crowd, GOLD, WHO } from './look.mjs';
-import { blade, box, carried, sheet } from './s2c_parts.mjs';
+import { blade, box, carried, graded, sheet } from './s2c_parts.mjs';
 
 const TALL = 860; // Kyra, standing height in px
 const THINGS = [-470, -1080, -1690]; // skates, jacket, glass
@@ -189,7 +189,8 @@ function night(ctx, front, x, y) {
   ctx.restore();
 }
 
-export function garden(ctx, t, s) {
+export const garden = graded(longWay, { x: 860, y: 420, r: 1300, near: '#f8f4f2', far: '#8a80a4' });
+function longWay(ctx, t, s) {
   const [cx, cy, z] = eyeAt(t, s);
   const seen = { x0: cx - 960 / z, x1: cx + 960 / z, y0: cy - 540 / z, y1: cy + 540 / z };
   const way = wayOf(t, s);
@@ -268,6 +269,6 @@ export const sunOnScreen = (t, s) => { const [cx, cy, z] = eyeAt(t, s); return [
 const wheel = (t, s) => { const [cx, cy, z] = eyeAt(t, s); return [960 + (wayOf(t, s).x + 40 - cx) * z, 540 + (150 - cy) * z, 520]; };
 /** 2.77 → 2.78: the edge of the file on her knees becomes the track under her wheels, and the garden opens out of it */
 export const fileToTrack = carried(0.4, 1.05, {
-  from: (t, s) => { const [a, b] = lapOnScreen(t, s); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 20, 190]; }, to: wheel,
+  from: (t, s) => { const [a, b] = lapOnScreen(t, s); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 4, 210]; }, to: wheel, old: (ctx, t, s) => reading(ctx, t, s, t > s.b - 0.4 + 0.07 * 1.05),
   ring: (x, y, w, e) => rrPts(x - w / 2, y - w * mix(0.16, 0.02, e), w, w * mix(0.32, 0.05, e), 6, 60), glare: '#f6ead2', fly: 0.55, open: [0.34, 1],
 });

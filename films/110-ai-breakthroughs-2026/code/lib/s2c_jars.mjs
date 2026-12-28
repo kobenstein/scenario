@@ -3,7 +3,7 @@ import { art, at, blob, circlePts, form, H, halo, lin, limb, memo, mix, orb, osc
 import { mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { WHO } from './look.mjs';
 import { graded, sheet, spreading, through, way } from './s2c_parts.mjs';
-import { LAMPS } from './s2c_theatre.mjs';
+import { LAMPS, lampOn } from './s2c_theatre.mjs';
 import { handArm } from './s4b_parts.mjs';
 
 /** The jar in his hand: middle of its bottom */
@@ -74,15 +74,17 @@ const boards = () => art('2c jars boards', W + 160, H + 160, (c) => {
   form(c, [[1886, -90], [2010, -90], [2010, 1170], [1912, 1170]], '#1a0f1a', sh(1870, 500, 1940, 500, '#8a5030', 0.8));
 });
 
-export const twoJars = graded(jars, { x: 1100, y: 420, r: 1200, near: '#fff8f0', far: '#74587e' });
+/** Where a place of this picture is on the screen while we come nearer */
+export const eyeOf = (t, s) => ([x, y]) => { const drift = lin(s.a - 0.6, s.b + 0.5, t); const k = 1 + 0.08 * drift; return [960 + (x - 960 - 30 * drift) * k, 540 + (y - 540) * k]; };
+export const twoJars = graded(jars, { x: 1100, y: 420, r: 1200, near: '#fff4ea', far: '#6c5278' });
 function jars(ctx, t, s) {
-  const drift = lin(s.a - 0.6, s.b, t);
+  const drift = lin(s.a - 0.6, s.b + 0.5, t);
   const know = at(t, s.w('knew') - 0.1, 0.4);
   const wrong = s.w('wrong');
   ctx.save();
   ctx.translate(960, 540);
-  ctx.scale(1 + 0.03 * drift, 1 + 0.03 * drift);
-  ctx.translate(-960 - 10 * drift, -540);
+  ctx.scale(1 + 0.08 * drift, 1 + 0.08 * drift);
+  ctx.translate(-960 - 30 * drift, -540);
   ctx.drawImage(evening(), -80, -80);
   halo(ctx, 250, 520, 560, '#ffd98a', 0.7);
   form(ctx, circlePts(250, 520, 84, 48), '#fff0c0', orb(250, 520, 88, '#fffdf0', 1));
@@ -118,11 +120,11 @@ function jars(ctx, t, s) {
 }
 
 /** 2.62 → 2.63: a lamp comes down to us and is the bright bottom of the jar he holds */
-export const lampToJar = way(0.45, 1.05, (ctx, u, { before, after }) => {
+export const lampToJar = way(0.45, 1.05, (ctx, u, { before, after, t, s, next }) => {
   before(ctx);
-  const [x, y, r] = LAMPS.software[0];
+  const [x, y, r] = lampOn(LAMPS.software[0], t, s);
   const fly = q4(lin(0, 0.62, u));
-  const goal = [HELD[0] - 6, HELD[1] - 190];
+  const goal = eyeOf(t, next)([HELD[0] - 6, HELD[1] - 190]);
   const [cx, cy] = [mix(x, goal[0], fly), mix(y, goal[1], fly) - 40 * Math.sin(Math.PI * fly)];
   const size = mix(r, 210, fly);
   const open = q4(lin(0.4, 1, u));

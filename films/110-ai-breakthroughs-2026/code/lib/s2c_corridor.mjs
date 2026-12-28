@@ -3,7 +3,7 @@
 import { art, at, flatLook, form, glide, H, halo, lin, mix, mixHex, osc, q4, s2, scaled, sh, type } from '../../../../bausatz/index.mjs';
 import { kyraF, pace, TRACK } from './kyra.mjs';
 import { crowd, WHO } from './look.mjs';
-import { LABEL, RULED } from './s2c_jars.mjs';
+import { eyeOf, LABEL, RULED } from './s2c_jars.mjs';
 import { camera, gloom, graded, inside, laid, sheet, shadowOn, shrug, way } from './s2c_parts.mjs';
 
 const TALL = 1.7;
@@ -108,7 +108,7 @@ const pushing = (roll) => {
 };
 
 /** alone = only she, for the way into the field */
-export const corridorOf = graded(withHer, { x: 960, y: 420, r: 1150, near: '#f6f2ee', far: '#6a7290', unless: (t, s, { alone = false } = {}) => alone });
+export const corridorOf = graded(withHer, { x: 960, y: 420, r: 1150, near: '#eeeae6', far: '#6a7290', unless: (t, s, { alone = false } = {}) => alone });
 function withHer(ctx, t, s, { alone = false } = {}) {
   const cam = eyeAt(t, s);
   const z = hers(t, s);
@@ -140,8 +140,8 @@ function withHer(ctx, t, s, { alone = false } = {}) {
 export const windowAt = (t, s) => { const cam = eyeAt(t, s); return WINDOW.map((point) => cam.put(point).slice(0, 2)); };
 
 /** 2.63 → 2.64: we fall into the empty label. It turns, its two ruled lines become the tracks, and dark floor spreads from them over the paper */
-export const labelToFloor = way(0.62, 1.12, (ctx, u, { before, after, t, next }) => {
-  const [lx, ly] = [LABEL[0] + LABEL[2] / 2, LABEL[1] + (LABEL[3] * (RULED[0] + RULED[1])) / 2 + 24];
+export const labelToFloor = way(0.62, 1.12, (ctx, u, { before, after, t, s, next }) => {
+  const [lx, ly] = eyeOf(t, s)([LABEL[0] + LABEL[2] / 2, LABEL[1] + (LABEL[3] * (RULED[0] + RULED[1])) / 2 + 24]);
   const dive = q4(lin(0, 0.66, u));
   const cam = eyeAt(t, next);
   const gap = cam.put([TRACKS, 0, 0.8])[0] - cam.put([-TRACKS, 0, 0.8])[0];

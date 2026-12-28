@@ -3,7 +3,7 @@
 import { art, blob, form, H, halo, limb, lin, mix, mixHex, orb, osc, prng, q4, rrPts, sh, soft, type, W } from '../../../../bausatz/index.mjs';
 import { folder } from './files.mjs';
 import { bow, line } from './line.mjs';
-import { GLASS } from './s2c_sill.mjs';
+import { byTheWindow, GLASS } from './s2c_sill.mjs';
 import { box, camera, graded, inside, sheet, spreading, through, way } from './s2c_parts.mjs';
 
 /** The opening of the window on the screen: x, y, w, h */
@@ -78,7 +78,7 @@ function room(ctx, t, s, u) {
     }
     if (t > s.w('program') && Math.abs(z - front) < 0.24) {
       const [a, b] = [cam.put([-half, 0.62, front]), cam.put([half, 0.62, front])];
-      line(ctx, [[a[0], a[1]], [b[0], b[1]]], { t, w: 5, alive: 1 });
+      line(ctx, [[a[0], a[1]], [b[0], b[1]]], { t, w: 5, alive: 1, a: lin(s.w('program'), s.w('program') + 0.25, t) * lin(0.92, 0.76, read) });
     }
   }
   // the lamp over the files
@@ -117,13 +117,13 @@ function house(ctx, t, s, { only = null } = {}) {
 }
 
 /** 2.66 → 2.67: her window becomes the window in Boston. The frame stays, the sash goes up, and brick grows round it */
-export const windowToWindow = way(0.55, 1.15, (ctx, u, { before, after }) => {
+export const windowToWindow = way(0.55, 1.15, (ctx, u, { before, after, t, s }) => {
   before(ctx);
   const [a, b] = [GLASS.map((v, i) => (i > 1 ? v * 1.06 : v)), OPEN];
   const e = q4(lin(0, 0.72, u));
   const [x, y, w, h] = a.map((v, i) => mix(v, b[i], e));
   const [kx, ky] = [w / b[2], h / b[3]];
-  const old = sheet(1, before);
+  const old = sheet(1, (c) => byTheWindow(c, t, s, { empty: true })); // only the window: she stays on her side of it
   const fresh = sheet(0, after);
   const grow = q4(lin(0.12, 0.94, u));
   const placed = (c) => { c.translate(x - b[0] * kx, y - b[1] * ky); c.scale(kx, ky); c.drawImage(fresh, 0, 0); };
