@@ -2,11 +2,11 @@
 // and there you stand between the posts, your gloves up to the elbows, and wait for the ball with the spikes.
 // Metres. The hall runs away from us along −Z, the high windows are its far wall, so every shadow comes towards us. The people sit along its left wall.
 import {
-  art, bk, blob, circlePts, flatLook, form, H, halo, limb, lin, mix, osc, personF, personS, q4, s2, scaled, sh, type, W, xi,
+  art, bk, blob, circlePts, flatLook, form, H, halo, limb, lin, mix, osc, personF, personS, q4, s2, scaled, sh, type, W,
 } from '../../../../bausatz/index.mjs';
 import { crowd, WHO } from './look.mjs';
 import { arm, between, box, camera, flatOn, gloom, grow, heard, page, put, ramp, shadowOn, way } from './s2b_parts.mjs';
-import { onScreen, portrait, virus } from './s2b_family.mjs';
+import { leaves, onScreen, portrait, virus } from './s2b_family.mjs';
 
 const FAR = -9.4;
 const [LEFT, RIGHT, TOP] = [-5.7, 5.2, 6.6];
@@ -262,31 +262,35 @@ export function goalOnScreen(t, s) {
   const [a, b] = [cam.put([-POST, BAR_Y, PLANE]), cam.put([POST, 0, PLANE])];
   return [a[0], a[1], b[0], b[1]];
 }
-/** The balls of the family shrink and land as plasters on the arms, while their painting is pulled up out of the picture */
+/** The painting is pulled up out of the picture. The balls of the family slip out of it under its lower edge, each from its own place behind chair, curtain and frame, shrink and land as plasters on the arms */
 export const ballsToPlasters = way(0.32, 1.12, (ctx, u, { t, s, next, start }) => {
   const m = times(next);
   const cam = viewAt(t, m);
   const now = t - start;
   const seats = SEATS.filter((seat) => { const [x, y, r] = plasterAt(cam, seat); return x > -40 && x < W + 40 && y > 0 && r > 5; }).sort((a, b) => plasterAt(cam, b)[2] - plasterAt(cam, a)[2]);
-  const balls = onScreen(Math.min(t, start + 0.1), s).sort((a, b) => b.r - a.r).slice(0, seats.length);
+  const balls = onScreen(t, s).sort((a, b) => b.r - a.r).slice(0, seats.length);
   const goal2 = new Map(balls.map((ball, i) => [seats[i].i, i]));
   const lands = (i) => 0.62 + 0.018 * i;
   gym(ctx, t, next, { on: (seat) => (goal2.has(seat.i) ? (now > lands(goal2.get(seat.i)) ? 1 : 0) : lin(0.62 + 0.006 * seat.i, 0.8 + 0.006 * seat.i, now)) });
-  // the painting goes up like a shutter, its lower edge throws a shadow into the hall
-  const up = 1260 * xi(lin(0.02, 0.62, now), 2.2);
-  if (up < H + 60) {
-    form(ctx, box(-20, H - up, W + 40, 130), null, sh(0, H - up, 0, H - up + 130, '#120a1c', 0.8));
-    const picture = page(0, (c) => portrait(c, t, s, { bare: true, gone: 0 }));
-    ctx.drawImage(picture, 0, -up);
-  }
-  balls.forEach((ball, i) => {
+  // where everybody is right now, on the screen
+  const places = new Map(balls.map((ball, i) => {
     const [x, y, r] = plasterAt(cam, seats[i]);
-    const go = q4(lin(0.1 + 0.014 * i, lands(i), now));
-    if (now > lands(i)) return;
-    const size = grow(ball.r * ball.k, r, go);
-    const [px, py] = [mix(ball.x, x, go), mix(ball.y, y, go) - 130 * Math.sin(Math.PI * go) * (i % 2 ? 1 : 0.4)];
-    put(ctx, px, py, size / ball.r, (c) => virus(c, 0, 0, ball.r, { ...ball, gold: 1, turn: ball.turn + 2 * go * (i % 2 ? 1 : -1) }));
+    const go = q4(lin(0.04 + 0.01 * i, lands(i), now));
+    return [ball.seed, { ball, go, there: now > lands(i), size: grow(ball.r * ball.k, r, go), x: mix(ball.x, x, go), y: mix(ball.y, y, go) + 90 * Math.sin(Math.PI * go) * (i % 2 ? 1 : 0.4), turn: 2 * go * (i % 2 ? 1 : -1) }];
+  }));
+  const fly = (c, { ball, go, size, x, y, turn }, k = 1) => {
+    leaves(c, ball, { x, y, k: (size * k) / ball.r, turn, go });
     const cover = s2(lin(0.45, 0.95, go));
-    if (cover > 0) plaster(ctx, px, py, size * 1.02 * cover);
-  });
+    if (cover > 0) plaster(c, x, y, size * k * 1.02 * cover);
+  };
+  for (const place of places.values()) if (place.go > 0 && !place.there) fly(ctx, place);
+  // the painting hangs in front of them and goes up like a shutter, its lower edge throws a shadow into the hall
+  const up = 1260 * lin(0.03, 0.64, now) ** 2.2;
+  if (up >= H + 60) return;
+  form(ctx, box(-20, H - up, W + 40, 130), null, sh(0, H - up, 0, H - up + 130, '#120a1c', 0.8 * lin(0, 60, up)));
+  const flight = {
+    go: (who) => places.get(who.seed)?.go ?? 0,
+    draw: (c, who, v) => { const place = places.get(who.seed); fly(c, { ...place, x: (place.x - v.x) / v.k, y: (place.y + up - v.y) / v.k }, 1 / v.k); },
+  };
+  ctx.drawImage(page(0, (c) => portrait(c, t, s, { flight })), 0, -up);
 });

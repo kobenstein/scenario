@@ -244,8 +244,16 @@ export const viewAt = (t, s) => {
 };
 const sweepAt = (t, m) => mix(IN.x - 60, IN.x + IN.w + 70, s2(lin(m.so - 0.1, m.drew + 0.35, t)));
 
-/** without = numbers of the ones that have already left (for the way into the gym), bare: true = only the painting, nobody in it */
-export function portrait(ctx, t, s, { bare = false, gone = 0 } = {}) {
+/** One of them on its way out of the painting: at (x, y), k times its size, turned, its empty card shrinks away. go 0 = exactly as it sits in the picture */
+export function leaves(ctx, who, { x, y, k, turn, go }) {
+  put(ctx, x, y, k, (c) => {
+    virus(c, 0, 0, who.r, { ...who, turn: who.turn + turn, gold: 1 });
+    const card = 1 - s2(lin(0, 0.12, go));
+    if (who.tag && card > 0.02) put(c, 0, 0, card, (q) => tag(q, 0, 0, who.r, who.turn));
+  });
+}
+/** flight = for the way into the gym: go(who) 0..1 = how far it is on its way, draw(ctx, who, view) paints it there. Everybody keeps the layer of the seat: behind the chair, behind the curtain, behind the ampoule */
+export function portrait(ctx, t, s, { flight = null, gone = 0 } = {}) {
   const { big, small, hung, m, swing } = family(t, s);
   const v = viewAt(t, s);
   form(ctx, box(0, 0, W, H), '#0a0c1e');
@@ -263,30 +271,37 @@ export function portrait(ctx, t, s, { bare = false, gone = 0 } = {}) {
         const [dx, dy] = [who.x - lampX, who.y - LAMP[1]];
         const far = who.r * 1.5 * 1.12;
         q.save();
-        q.globalAlpha *= deep;
+        q.globalAlpha *= deep * (1 - lin(0, 0.15, away(who)));
         q.drawImage(shade(who.r), who.x + dx * 0.16 - far, who.y + Math.max(20, dy * 0.18) - far, far * 2, far * 2);
         q.restore();
       };
-      if (!bare) [...big, ...small.filter((k) => k.layer === 0), hung].forEach((who) => shadow(who, 0.5));
-      const one = (who) => { if (!who.hidden) { virus(q, who.x, who.y, who.r, { ...who, gold: golden(who) }); if (who.tag) tag(q, who.x, who.y, who.r, who.turn); } };
-      if (!bare) small.filter((k) => k.layer === 0).forEach(one);
+      const away = (who) => (flight ? flight.go(who) : 0);
+      [...big, ...small.filter((k) => k.layer === 0), hung].forEach((who) => shadow(who, 0.5));
+      const one = (who) => {
+        if (who.hidden) return;
+        if (away(who) > 0) { flight.draw(q, who, v); return; }
+        virus(q, who.x, who.y, who.r, { ...who, gold: golden(who) });
+        if (who.tag) tag(q, who.x, who.y, who.r, who.turn);
+      };
+      small.filter((k) => k.layer === 0).forEach(one);
       for (const [who, side] of [[BIG.sars, 'left'], [BIG.covid, 'right']]) {
         contact(q, who.x, 754, 300, '#0c0514', 0.75, 0.13);
         q.drawImage(chair(side), who.x - 240, who.y - 330 + 74, 480, 560);
       }
-      if (!bare) big.forEach(one);
+      big.forEach(one);
       // their names on the front of the seats
       for (const [name, who, when] of [['SARS', BIG.sars, m.sars], ['COVID', BIG.covid, m.covid]]) {
         const u = xo(lin(when - 0.12, when + 0.3, t));
         form(q, (z) => z.roundRect(who.x - 118, 640, 236, 72, 6), '#8a5c30', sh(0, 636, 0, 700, '#ffd890', 0.8), sh(0, 716, 0, 676, '#3a1e1a', 0.7));
         if (u > 0) inside(q, box(who.x - 118, 640, 236, 72), (z) => type(z, name, who.x, 698 + 60 * (1 - u), { size: 64, align: 'center', color: '#24101e', sp: 2 }));
       }
-      if (!bare) small.filter((k) => k.layer === 1).forEach(one);
+      small.filter((k) => k.layer === 1).forEach(one);
       q.drawImage(curtain(-1), IN.x - 40 + 5 * osc(t, 1, 1), IN.y - 10);
       q.drawImage(curtain(1), IN.x + IN.w - 210 + 5 * osc(t, 1, 3), IN.y - 10);
-      if (!bare && !hung.hidden) form(q, limb([[LAMP[0] + 118 * Math.cos(swing) - Math.sin(swing) * 160, 60 + 160 * Math.cos(swing) + 118 * Math.sin(swing)], [hung.x, hung.y - HANGS.r * 0.8]], [5, 6], 10), TONES.moss[2]);
+      const lets = 1 - s2(lin(0, 0.1, away(hung))); // it lets go, and its arm slips up to the chandelier
+      if (!hung.hidden && lets > 0.02) { const top = [LAMP[0] + 118 * Math.cos(swing) - Math.sin(swing) * 160, 60 + 160 * Math.cos(swing) + 118 * Math.sin(swing)]; form(q, limb([top, [mix(top[0], hung.x, lets), mix(top[1], hung.y - HANGS.r * 0.8, lets)]], [5, 6], 10), TONES.moss[2]); }
       chandelier(q, t, swing);
-      if (!bare) one(hung);
+      one(hung);
       gloom(q, lampX, LAMP[1] + 110, { near: 240, far: 900, a: 0.62, tone: '#38244a' });
       // the line goes past every head
       if (t < m.one + 0.7 && sweep > IN.x - 50 && sweep < IN.x + IN.w + 60) lit(q, [sweep, IN.y], [sweep, IN.y + IN.h], { reach: 190, behind: 1, strength: 0.8 });

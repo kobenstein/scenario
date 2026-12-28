@@ -101,6 +101,18 @@ export const clipToWindow = { k: 'fn', lead: 0.12, dur: 0.85, fn(ctx, u, clip, a
 // ── you in the back, seen from outside through the window of the last car ──
 const GLASS = [[210, 1010, 1], [330, 190], [520, 120, 1], [1560, 120, 1], [1700, 200], [1760, 1010, 1]];
 const paneDark = () => memo('2b cabin', () => plate(480, 270, (x, y) => 0.08 + 0.5 * Math.exp(-(((x - 350) / 130) ** 2 + ((y - 215) / 90) ** 2)), [[0, '#0a1a2e'], [0.4, '#143a4e'], [1, '#6fb4b4']], { grain: 0.25, seed: 244 }));
+/** The seat at the wheel, plainly a thing: a flat angular headrest on two steel rods, daylight between it and the broad stitched back, and the belt hangs down empty */
+function emptySeat(c) {
+  for (const x of [1282, 1366]) form(c, box(x - 8, 440, 16, 130), '#7fa3a6', sh(x + 9, 0, x - 5, 0, '#f2fff6', 0.8));
+  form(c, rrPts(1222, 356, 204, 112, 22, 60), '#1f4d59', sh(1430, 0, 1330, 0, '#d8f4e0', 0.6), sh(1215, 0, 1300, 0, '#081a26', 0.7), sh(0, 350, 0, 392, '#bfe6dc', 0.3));
+  form(c, limb([[1244, 446], [1404, 446]], [2.5, 2.5], 6), 'rgba(8,24,34,0.6)');
+  form(c, (q) => blob(q, [[1166, 1200, 1], [1172, 640], [1190, 566, 1], [1450, 558, 1], [1482, 640], [1510, 1200, 1]], { k: 0.3 }), '#1b4450', sh(1500, 0, 1350, 0, '#d8f4e0', 0.55), sh(1160, 0, 1270, 0, '#081a26', 0.7), sh(0, 556, 0, 610, '#bfe6dc', 0.35));
+  for (const points of [[[1228, 584], [1222, 1200]], [[1424, 578], [1446, 1200]], [[1226, 700], [1428, 694]], [[1226, 820], [1434, 814]], [[1224, 940], [1440, 934]]]) form(c, limb(points, [3, 3], 10), 'rgba(8,24,34,0.6)');
+  form(c, limb([[1258, 594], [1262, 660], [1256, 760], [1266, 846]], [13, 13, 13, 12], 24), '#a9c9c2', sh(1276, 0, 1250, 0, '#ffffff', 0.6), sh(0, 860, 0, 700, '#3d6068', 0.6));
+  form(c, rrPts(1234, 572, 50, 28, 9, 30), '#0d2430', sh(0, 568, 0, 590, '#bfe6dc', 0.6)); // the guide it runs through
+  form(c, rrPts(1248, 838, 36, 56, 8, 30), '#d5e4df', sh(1288, 836, 1256, 870, '#ffffff', 0.8), sh(1244, 900, 1268, 860, '#46626a', 0.7));
+  form(c, box(1258, 866, 16, 12), '#1b3a46');
+}
 /** lean 0..1..2: 0 = bent forward to the wheel, 1 = sunk back, 2 = the hood leans on the glass */
 export function backSeat(ctx, t, s, { opens = 1 } = {}) {
   const m = times(s);
@@ -124,8 +136,7 @@ export function backSeat(ctx, t, s, { opens = 1 } = {}) {
     c.transform(0.42, 0.1, 0, 1, 0, 0);
     wheel(c, 0, 0, 210, 1.1 * Math.sin((t - 521) * 1.3) + 0.4 * Math.sin((t - 521) * 3.1));
     c.restore();
-    form(c, (q) => blob(q, [[1230, 1200, 1], [1220, 760], [1250, 520], [1330, 470], [1400, 520], [1450, 800], [1480, 1200, 1]], { k: 0.42 }), '#1b4450', sh(1460, 0, 1330, 0, '#d8f4e0', 0.55), sh(1210, 0, 1300, 0, '#081a26', 0.7));
-    form(c, (q) => blob(q, [[1262, 470, 1], [1250, 380], [1290, 330], [1360, 336], [1390, 400], [1380, 480, 1]], { k: 0.42 }), '#1b4450', sh(1400, 0, 1320, 0, '#d8f4e0', 0.6));
+    emptySeat(c);
     // you: bent forward, then back, then with the hood against our glass
     const bow = mix(0.62, -0.06, back) - 0.05 * tilt;
     const near = mix(1, 1.24, tilt);

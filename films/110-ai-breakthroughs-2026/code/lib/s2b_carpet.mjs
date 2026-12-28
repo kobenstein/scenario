@@ -19,9 +19,9 @@ const view = (t, m) => { const u = lin(m.start, m.e + 0.8, t); return camera({ e
 export const carpetPage = () => art('2b carpet page', 900, 2700, (c) => {
   form(c, box(0, 0, 900, 2700), PAPER.base);
   columns(c, 40, 40, 820, 210, { seed: 21, count: 4, step: 34, thick: 12 });
-  ['HUMAN-', 'LEVEL AI', 'IS HERE'].forEach((word, i) => { c.save(); c.translate(450, 800 + i * 640); c.scale(1, 2.35); type(c, word, 0, 0, { size: [222, 206, 232][i], align: 'center', color: PAPER.ink }); c.restore(); });
-  columns(c, 40, 2190, 820, 460, { seed: 22, count: 4, step: 34, thick: 12 });
-  for (const y of [900, 1800]) form(c, box(0, y, 900, 5), 'rgba(80,96,150,0.35)');
+  ['HUMAN-', 'LEVEL AI', 'IS HERE'].forEach((word, i) => { c.save(); c.translate(450, 680 + i * 590); c.scale(1, 2.35); type(c, word, 0, 0, { size: [222, 206, 232][i], align: 'center', color: PAPER.ink }); c.restore(); }); // the last line ends above the subtitles
+  columns(c, 40, 1970, 820, 680, { seed: 22, count: 4, step: 34, thick: 12 });
+  for (const y of [800, 1375]) form(c, box(0, y, 900, 5), 'rgba(80,96,150,0.35)');
 }, 1);
 const carpetQuad = (cam, from = NEAR) => [[-HALF, FAR], [HALF, FAR], [HALF, from], [-HALF, from]].map(([x, z]) => cam.put([x, 0.01, z]).slice(0, 2));
 

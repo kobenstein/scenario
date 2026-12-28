@@ -17,7 +17,8 @@ export const POSES = {
   kick: { hip: [-26, 10], tilt: 0.16, head: 0.1, feet: [[-54, 0], [228, -170]], hands: [[-318, -780], [250, -930]], bends: [-1, 1] },
   kickBack: { hip: [26, 10], tilt: -0.16, head: -0.1, feet: [[-228, -170], [54, 0]], hands: [[-250, -930], [318, -780]], bends: [-1, 1] },
   squat: { hip: [0, 116], tilt: 0, head: 0, feet: [[-150, 0], [150, 0]], hands: [[-318, -700], [318, -700]], bends: [1, -1] },
-  crouch: { hip: [0, 250], tilt: 0, head: 0, feet: [[-100, 0], [100, 0]], hands: [[-120, -470], [120, -470]], bends: [1, -1] },
+  // folded up in the box: only the head is as high as the rim
+  crouch: { hip: [0, 380], tilt: 0, head: 0, feet: [[-100, 0], [100, 0]], hands: [[-120, -470], [120, -470]], bends: [1, -1] },
 };
 export const mixDance = (a, b, u) => {
   const pair = (p, q) => p.map((v, i) => mix(v, q[i], u));
@@ -43,8 +44,8 @@ function knee([ax, ay], [bx, by], one, two, bend) {
 }
 const turned = ([x, y], a, [cx, cy]) => [cx + (x - cx) * Math.cos(a) - (y - cy) * Math.sin(a), cy + (x - cx) * Math.sin(a) + (y - cy) * Math.cos(a)];
 
-/** l, r 0..1 = light from the left and from the right, strip 0..1 = how bright its strip is, flat = one colour, for shadows · tone = its shells in another light */
-export function dancer(ctx, x, y, h, { pose = BASE, l = 1, r = 0.2, strip = 1, flat = null, tone = SHELL } = {}) {
+/** l, r 0..1 = light from the left and from the right, strip 0..1 = how bright its strip is, flat = one colour, for shadows · tone = its shells in another light · arms: false = somebody else draws them */
+export function dancer(ctx, x, y, h, { pose = BASE, l = 1, r = 0.2, strip = 1, flat = null, tone = SHELL, arms = true } = {}) {
   put(ctx, x, y, h / 1000, (c) => {
     const [hx, hy] = [pose.hip[0], -452 + pose.hip[1]];
     const shell = (path, x0, x1, more = []) => (flat ? form(c, path, flat) : form(c, path, tone.base, sh(x1, 0, mix(x1, x0, 0.62), 0, tone.dark, 0.9 * (1 - 0.6 * r)), sh(x0, 0, mix(x0, x1, 0.6), 0, tone.light, 0.95 * l), ...(r > 0.3 ? [sh(x1, 0, mix(x1, x0, 0.4), 0, tone.light, r)] : []), ...more));
@@ -86,7 +87,7 @@ export function dancer(ctx, x, y, h, { pose = BASE, l = 1, r = 0.2, strip = 1, f
     }
     c.restore();
     c.restore();
-    [-1, 1].forEach((side, i) => {
+    if (arms) [-1, 1].forEach((side, i) => {
       const shoulder = at([side * 128, -752 + sink]);
       const hand = [pose.hands[i][0] + hx, pose.hands[i][1] + sink];
       const elbow = knee(shoulder, hand, 158, 158, pose.bends[i]);

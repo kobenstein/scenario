@@ -168,13 +168,13 @@ function scene(ctx, t, s, rods) {
     ctx.save();
     ctx.translate(1130, 250 + 2600 * drop * drop);
     ctx.rotate(0.5 * drop);
-    type(ctx, 'NEARLY 100 %', 0, 0, { size: 138, color: '#fff3cf', a });
+    type(ctx, 'NEARLY 100%', 0, 0, { size: 138, color: '#fff3cf', a });
     type(ctx, 'MAKER’S OWN SETUP', 6, 76, { size: 42, font: 'sans', weight: 700, sp: 6, color: '#ffe0a0', a: b });
     ctx.restore();
   }
   const [c, d] = [xo(lin(m.standard + 0.12, m.standard + 0.45, t)), xo(lin(m.sixty - 0.08, m.sixty + 0.28, t))];
   type(ctx, 'STANDARD RULES', 1136, 236, { size: 42, font: 'sans', weight: 700, sp: 6, color: '#ffe0a0', a: c });
-  type(ctx, '63 %', 1120, 486 - 26 * (1 - d), { size: 290, color: '#fff3cf', a: d });
+  type(ctx, '63%', 1120, 486 - 26 * (1 - d), { size: 290, color: '#fff3cf', a: d });
 }
 
 /** The carpet gets up in the middle of the crowd and stands there like a post. It turns its narrow side to us, that is the rod, and from behind it the wall opens to both sides */

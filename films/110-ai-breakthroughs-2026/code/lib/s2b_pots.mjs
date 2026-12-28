@@ -220,7 +220,7 @@ function ingredient(ctx, x, y, h, kind, side, t, { cross = 1, huff = 0, wave = 0
     }
   });
 }
-export function insidePot(ctx, t, s, { opens = 1 } = {}) {
+export function insidePot(ctx, t, s) {
   const m = times(s);
   const parts = q4(lin(m.stand + 0.62, m.other + 0.22, t)); // a wall grows between them: a pot of its own for each
   ctx.drawImage(lab(), -20, -20, W + 40, H + 40);
@@ -235,12 +235,11 @@ export function insidePot(ctx, t, s, { opens = 1 } = {}) {
   form(ctx, (q) => q.ellipse(960, 1070, 1180, 300, 0, 0, 6.29), '#a35c3c', sh(960, 770, 960, 1040, '#ffe2ae', 0.85));
   const gap = mix(176, 420, parts); // back to back, they lean on each other and do not look at each other
   const huff = ramp(m.stand - 0.05, m.stand + 0.15, t) * (1 - parts);
-  const enters = (from) => xo(lin(m.two - from, m.two - from + 0.42, t));
-  for (const [kind, side, from] of [['cube', -1, 0.55], ['drop', 1, 0.3]]) {
-    const u = opens < 1 ? 1 : Math.max(enters(from), 0.0);
-    const x = 960 + side * gap + side * 700 * (1 - u);
+  for (const [kind, side, from] of [['cube', -1, 0.36], ['drop', 1, 0.14]]) { // they stand there from the first look into the pot. When they are named, each gives a small hop
+    const hop = 34 * Math.sin(Math.PI * lin(m.two - from, m.two - from + 0.26, t));
+    const x = 960 + side * gap;
     form(ctx, (q) => blob(q, [[x - 70, 880], [x + 70, 880], [x + 110 + side * 40, 990], [x - 110 + side * 40, 990]]), 'rgba(60,22,34,0.55)');
-    ingredient(ctx, x, 892, 470, kind, side, t, { cross: 1 - 0.9 * ramp(m.other, m.other + 0.3, t), huff, wave: ramp(m.other + 0.05, m.other + 0.35, t) * 0.5 });
+    ingredient(ctx, x, 892 - hop, 470, kind, side, t, { cross: 1 - 0.9 * ramp(m.other, m.other + 0.3, t), huff, wave: ramp(m.other + 0.05, m.other + 0.35, t) * 0.5 });
   }
   if (parts > 0) { // the wall between the two new pots rises out of the floor
     const top = mix(1140, 430, parts);
@@ -325,11 +324,27 @@ export const intoThePot = way(0.0, 1.25, (ctx, u, { t, s, next }) => {
   const e = q4(lin(0, 0.95, u));
   const at = [980, 610];
   placed(ctx, (c) => stoveScene(c, t, s), grow(1, 5, e), at, [mix(at[0], 960, e), mix(at[1], 540, e)]);
-  const born = [-0.05, 0, 0.05, 0.1, 0.02, 0.07].map((d) => lin(0.02 + d, 0.5 + d, u));
-  born.forEach((b, i) => { if (b <= 0) return; const a = i * 1.05; const r = grow(60, 1150, b); const [x, y] = [960 + 380 * b * Math.cos(a), 560 + 260 * b * Math.sin(a)]; ctx.save(); ctx.globalAlpha *= (1 - lin(0.62, 0.9, u)) * Math.min(1, b * 5); form(ctx, circlePts(x, y, r * 0.62, 60), '#8d8492', sh(x - r * 0.5, y - r * 0.6, x + r * 0.2, y, '#ded5d6', 0.75)); ctx.restore(); });
+  // the smoke stays a wreath round the mouth of the pot: it opens with it and leaves over the edges of the picture
+  const opens = grow(1, 9, q4(lin(0.24, 0.94, u)));
+  const wreath = 0.9 * Math.min(1, u * 9) * (1 - lin(0.62, 0.9, u));
+  if (wreath > 0) {
+    ctx.save();
+    ctx.globalAlpha *= wreath;
+    ctx.drawImage(page(2, (c) => { // painted as one cloud, so the puffs do not show through each other
+      for (let i = 0; i < 11; i++) {
+        const b = lin(0.02 + 0.012 * ((i * 5) % 11), 0.4 + 0.012 * ((i * 5) % 11), u);
+        if (b <= 0) continue;
+        const a = i * 0.5712 + 0.5 * u;
+        const r = (66 + 18 * ((i * 7) % 4)) * Math.sqrt(b) * opens ** 0.55;
+        const [x, y] = [960 + (150 * opens + 40 * b) * Math.cos(a), 530 + (112 * opens + 34 * b) * Math.sin(a)];
+        form(c, circlePts(x, y, r, 50), '#8d8492', sh(x - r * 0.8, y - r, x + r * 0.3, y, '#ded5d6', 0.7));
+      }
+    }), 0, 0);
+    ctx.restore();
+  }
   const hole = swelling(Array.from({ length: 60 }, (_, i) => [960 + 130 * Math.cos((i / 60) * 6.283), 520 + 96 * Math.sin((i / 60) * 6.283)]), q4(lin(0.3, 0.96, u)));
   const shown = lin(0.3, 0.42, u);
-  if (shown > 0) { const k = mix(0.55, 1, q4(lin(0.3, 1, u))); through(ctx, hole, page(1, (c) => placed(c, (q) => insidePot(q, t, next, { opens: 0 }), k, [960, 520], [960, 520])), shown); }
+  if (shown > 0) { const k = mix(0.55, 1, q4(lin(0.3, 1, u))); through(ctx, hole, page(1, (c) => placed(c, (q) => insidePot(q, t, next), k, [960, 520], [960, 520])), shown); }
 });
 /** The two pots stand side by side, the camera draws back, and there are seven */
 export const twoToSeven = way(0.5, 1.2, (ctx, u, { t, s, next }) => {

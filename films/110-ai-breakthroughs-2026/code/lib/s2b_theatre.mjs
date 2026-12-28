@@ -64,14 +64,17 @@ function door(ctx, t, s) {
   const breath = 3 * osc(t, 1, 0, 1.7);
   const tight = s2(lin(m.room - 0.1, m.room + 0.4, t));
   const comes = q4(lin(m.start + 0.1, m.start + 1.0, t));
-  const palm = [mix(2100, hx + 6, comes), mix(900, 640, comes) + breath];
+  const palm = [mix(2100, hx + 72, comes), mix(900, 650, comes) + breath];
   const shoulder = [mix(3300, 2600, comes), 1560 + breath];
   const elbow = [mix(2900, 2130, comes), 1230 + breath];
-  const options = { pose: mixPose(POSE.hook, POSE.grip, 0.35 + 0.65 * Math.min(comes, 0.6 + 0.4 * tight)), side: 'right', yaw: 168, pitch: 0, roll: -64, l: 1, r: 0.1, top: 0.9, shade: 0.9, sleeve: 60 };
+  // open while it comes, then the fingers close round the tube and disappear behind it
+  const closes = s2(lin(m.start + 0.55, m.start + 1.0, t));
+  const options = { pose: mixPose(POSE.reach, POSE.grip, closes * (0.86 + 0.14 * tight)), side: 'right', yaw: 168, pitch: 0, roll: -84, l: 1, r: 0.1, top: 0.9, shade: 0.9, sleeve: 60 };
   if (comes > 0) { ctx.save(); ctx.globalAlpha *= 0.36; handArm(ctx, flatLook('#183036'), [shoulder[0] - 60, shoulder[1] + 130], [elbow[0] - 60, elbow[1] + 130], [palm[0] - 44, palm[1] + 104], 230, 550, options); ctx.restore(); }
   for (const py of [top + 34, low - 34]) form(ctx, rrPts(hx - 40, py - 26, 80, 52, 22, 40), '#8ba5a2', sh(hx, py - 30, hx, py + 20, '#ffffff', 0.8));
-  form(ctx, limb([[hx, top], [hx, low]], [25, 25], 34), '#b9cdca', sh(hx - 27, 0, hx - 4, 0, '#ffffff', 0.9), sh(hx + 27, 0, hx + 2, 0, '#48625f', 0.85));
-  if (comes > 0) handArm(ctx, WHO.you.look, shoulder, elbow, palm, 230, 550, { ...options, t });
+  const tube = (c) => form(c, limb([[hx, top], [hx, low]], [25, 25], 34), '#b9cdca', sh(hx - 27, 0, hx - 4, 0, '#ffffff', 0.9), sh(hx + 27, 0, hx + 2, 0, '#48625f', 0.85));
+  if (comes > 0) handArm(ctx, WHO.you.look, shoulder, elbow, palm, 230, 550, { ...options, t, holding: tube }); // fingertips behind the tube, knuckles before it
+  else tube(ctx);
   halo(ctx, 1000, -160, 900, '#f4fff0', 0.35, { flat: 0.6, grain: 0.2 });
 }
 /** The hollow in the velvet is as dark as the window. It becomes round and moves up, and out of its rim the door spreads over the velvet */

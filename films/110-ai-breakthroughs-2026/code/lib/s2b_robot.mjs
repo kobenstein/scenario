@@ -97,11 +97,12 @@ function cardboard(ctx, cam, { lid, down, back, front }) {
     const fall = (Math.PI / 2) * down;
     const top = (p, h) => [p[0] + out[0] * Math.sin(fall) * h, Math.max(0.004, Math.cos(fall) * h), p[1] + out[1] * Math.sin(fall) * h];
     const [A, B, C, D] = [top(a, 0), top(b, 0), top(b, TALL), top(a, TALL)];
-    const seenInside = behind ? down < 0.98 : down > 0.5;
     const front3 = i === 3;
+    const outside = Math.cos(fall) * (cam.eye[2] - HALF) - Math.sin(fall) * cam.eye[1] > 0; // which side of the falling front do we see
+    const seenInside = behind ? down < 0.98 : front3 ? !outside : down > 0.5;
     cam.face(ctx, [A, B, C, D], seenInside ? '#a87446' : CARD.base, ...(front3 && !seenInside ? [cam.sh([-HALF, 0.4, HALF], [HALF * 0.6, 0.3, HALF], CARD.light, 0.8), cam.sh([HALF, 0, HALF], [-0.1, 0.3, HALF], CARD.dark, 0.7)] : [cam.sh(D, B, CARD.light, 0.5), cam.sh(B, C, CARD.dark, seenInside ? 0.75 : 0.5)]));
-    if (front3 && down < 0.5) {
-      flatOn(ctx, cam, [-HALF, TALL, HALF + 0.002], [1, 0, 0], [0, -1, 0], (c) => boxPrint(c, 400, 420, 300, '#3a1f2c'));
+    if (front3 && outside) { // the number is printed on the cardboard and falls with it
+      flatOn(ctx, cam, [D[0], D[1], D[2] + 0.002], [1, 0, 0], [0, -Math.cos(fall), -Math.sin(fall)], (c) => boxPrint(c, 400, 420, 300, '#3a1f2c'));
     }
     // the flap on its upper edge: closed it lies flat to the middle, then it stands up and falls outwards
     const swing = mix(-Math.PI / 2, 0.62 + 0.1 * i, lid) + fall;
@@ -150,14 +151,25 @@ export function kitchenDance(ctx, t, s, { on = 1, lid = null } = {}) {
   const down = falls <= 0 ? 0 : falls < 1 ? falls ** 2 : 1;
   const lifts = lid ?? bk(lin(m.move - 0.38, m.move + 0.12, t), 1.6);
   const knock = t < m.move - 0.38 && t > m.fifteen + 0.35 ? 0.09 * Math.max(0, Math.sin((t - m.fifteen - 0.35) * 14)) : 0; // somebody inside tries the lid
-  const rises = q4(lin(m.robot - 0.02, m.robot + 0.5, t));
+  const [x, y, k] = cam.put([0, 0, 0]);
+  // he lets go of the rim, comes up out of his crouch while the walls fall, and stands when the dance begins
+  const loose = s2(lin(m.robot - 0.1, m.robot + 0.07, t));
+  const rises = s2(lin(m.robot + 0.03, m.robot + 0.47, t));
   const since = m.robot + 0.5;
-  const pose = t < since ? mixDance(POSES.crouch, POSES.still, rises) : danceAt(t, since);
+  const high = mix(y - cam.put([0, HIGH, 0])[1], HIGH * k, rises); // from above he looks shorter than he is
+  const [himX, himY] = cam.put([0.13 * (1 - rises), 0, -0.16 * (1 - rises)]); // he crouches further back in the box, so his arms do not cross his face
+  const onRim = [-1, 1].map((side) => { const [hx, hy] = cam.put([side * 0.17, TALL + 0.04, HALF]); return [((hx - himX) * 1000) / high, ((hy - himY) * 1000) / high - POSES.crouch.hip[1]]; });
+  const pose = t < since ? mixDance({ ...POSES.crouch, hands: onRim }, POSES.still, rises) : danceAt(t, since);
   // the box lies in the light of the fridge and throws its shadow to the right
   const shade = (h) => [[-HALF, 0.003, HALF], [HALF, 0.003, HALF], [HALF, 0.003, -HALF], [HALF + 1.1 * h, 0.003, -HALF - 0.25 * h], [HALF + 1.1 * h, 0.003, HALF - 0.25 * h]];
   if (down < 1) cam.face(ctx, shade(1 - down), 'rgba(8,30,36,0.62)');
   const opts = { down, lid: Math.max(lifts, knock) };
-  if (down < 0.4 && opts.lid > 0) cam.face(ctx, [[-HALF, 0.004, -HALF], [HALF, 0.004, -HALF], [HALF, 0.004, HALF], [-HALF, 0.004, HALF]], '#1f1020'); // the bottom of the box
+  if (down < 1 && opts.lid > 0) { // the bottom of the box, light falls in as soon as the walls go down
+    ctx.save();
+    ctx.globalAlpha *= 1 - down;
+    cam.face(ctx, [[-HALF, 0.004, -HALF], [HALF, 0.004, -HALF], [HALF, 0.004, HALF], [-HALF, 0.004, HALF]], '#1f1020');
+    ctx.restore();
+  }
   cardboard(ctx, cam, { ...opts, back: true, front: false });
   // his shadow and yours dance on the wall, twice as big
   const wide = s2(lin(m.robot + 0.45, m.robot + 0.95, t)) * on;
@@ -168,39 +180,39 @@ export function kitchenDance(ctx, t, s, { on = 1, lid = null } = {}) {
     dancer(ctx, wx, wy, 1.62 * wk, { pose, flat: '#0a2a30' });
     ctx.restore();
   }
-  const [x, y, k] = cam.put([0, 0, 0]);
-  const inBox = down < 0.4;
+  const inBox = t < m.robot; // his head stays under the rim, so it is the same picture with and without the edge of the hole
   if (rises > 0 || lifts > 0.5) {
     form(ctx, (q) => q.ellipse(x + 0.18 * k, y, 0.42 * k, 0.07 * k, 0, 0, 6.29), 'rgba(8,30,36,0.6)');
-    const showing = () => dancer(ctx, x, y, HIGH * k, { pose, l: 1, r: 0.12, strip: 1 });
-    if (!inBox) showing();
-    else { // it is dark in there. His head comes up, only the strip shines
-      const hole = cam.outline([[-HALF, TALL, -HALF], [HALF, TALL, -HALF], [HALF, TALL, HALF], [-HALF, TALL, HALF]]);
+    // it is dark in there. His head comes up, the strip begins to shine
+    const hole = cam.outline([[-HALF, TALL, -HALF], [HALF, TALL, -HALF], [HALF, TALL, HALF], [-HALF, TALL, HALF]]);
+    const dark = s2(lin(0.5, 0.95, lifts)) * (1 - s2(lin(m.robot - 0.02, m.robot + 0.14, t)));
+    if (dark > 0) {
       ctx.save();
-      ctx.globalAlpha *= s2(lin(0.5, 0.95, lifts));
+      ctx.globalAlpha *= dark;
       form(ctx, hole, '#3a2030', sh(...cam.put([-HALF, TALL, -HALF]).slice(0, 2), ...cam.put([HALF, TALL, HALF]).slice(0, 2), '#150a1c', 0.7));
       ctx.restore();
-      const comes = q4(lin(m.move - 0.1, m.move + 0.26, t));
-      const eyes = cam.put([0.02, TALL - 0.08 - 0.6 * (1 - comes), 0.02 + 0.3 * (1 - comes)]);
-      inside(ctx, hole, (q) => { form(q, circlePts(eyes[0], eyes[1] + 0.02 * k, 0.13 * eyes[2], 40), '#c9d2d8', sh(eyes[0] - 0.13 * k, 0, eyes[0] + 0.05 * k, 0, '#ffffff', 0.8)); stripAlone(q, [eyes[0], eyes[1] + 0.05 * k, 0.17 * eyes[2], 0], lin(m.move + 0.1, m.move + 0.3, t)); });
     }
+    const comes = q4(lin(m.move - 0.1, m.move + 0.26, t));
+    const him = (q) => dancer(q, himX, himY + 0.6 * k * (1 - comes), high, { pose, l: 1, r: 0.12, strip: lin(m.move + 0.1, m.move + 0.3, t), arms: loose >= 1 });
+    if (inBox) inside(ctx, hole, him); else him(ctx);
+    if (dark > 0) form(ctx, hole, null, sh(0, himY - 0.12 * high, 0, himY - 0.52 * high, '#1c0f22', 0.95 * dark)); // his legs are lost in the dark
   }
   cardboard(ctx, cam, { ...opts, back: false, front: true });
-  // two small arms over the front rim, one after the other
-  if (inBox) {
+  // two small arms over the front rim, one after the other. When he lets go, the fingers fold in and the hands become as small as they are on the dancer
+  if (loose < 1) {
     [-1, 1].forEach((side, i) => {
       const out = s2(lin(m.move + 0.02 + 0.24 * i, m.move + 0.24 + 0.24 * i, t)); // up out of the dark to the rim first, then over it
       const u = bk(lin(m.move + 0.16 + 0.24 * i, m.move + 0.44 + 0.24 * i, t), 1.5);
       if (out < 0.1) return;
       const P = (X, Y, Z) => cam.put([X, Y, Z]);
-      const from = P(side * 0.13, TALL + 0.02, 0.12);
+      const from = [himX + side * 0.128 * high, himY + ((POSES.crouch.hip[1] - 752) * high) / 1000, k]; // his shoulder
       const rim = mid3(from, P(side * 0.17, TALL + 0.05 * u, HALF), out);
-      const r = 0.05 * rim[2] * out;
+      const r = 0.05 * rim[2] * out * mix(1, 0.6, loose);
       const shell = (path, x, wide, a = 1) => form(ctx, path, '#dbe1e4', sh(x - wide * 1.3, 0, x + wide * 0.4, 0, '#ffffff', a), sh(x + wide * 1.4, 0, x, 0, '#56607e', 0.8));
       form(ctx, limb([from.slice(0, 2), rim.slice(0, 2)], [r * 0.9, r * 1.05], 20), '#cfd6dc', sh(rim[0] - r * 2, 0, rim[0] + r, 0, '#ffffff', 0.9), sh(from[0], from[1], rim[0], rim[1], '#56607e', 0.6));
       form(ctx, circlePts(rim[0], rim[1] + r * 0.3, r * 0.8, 24), '#28304c'); // the wrist
       // his hand lies over the edge: the back of it, three fingers down the cardboard, a thumb towards the other hand
-      const holds = clamp(u) * out;
+      const holds = clamp(u) * out * (1 - loose);
       const down = (X, deep) => P(X, TALL - deep * holds, HALF + 0.03).slice(0, 2);
       const back = down(side * 0.17, 0.055);
       const fingers = [-0.045, 0, 0.045].map((x, n) => [down(side * 0.17 + x, 0.07), down(side * 0.17 + x * 1.35, (n === 1 ? 0.185 : 0.165) * (1 + 0.05 * Math.max(0, Math.sin((t - m.move) * 9 - n))))]);
