@@ -10,7 +10,8 @@ import { atTheTap, intoTheRing, overTheRim, sinkTimes, tapTimes, theSink } from 
 import { fromTheCot, mobileTimes, ovalToRing } from '../lib/s1b_mobile.mjs';
 import { afterTheHorn, atTheField, hornTimes, outOfTheBack, springRoad, springTimes } from '../lib/s1b_road.mjs';
 import { againTimes, flagToStripe, jetToPaint, paintAgain, painting, stripeToGrain, thePainters } from '../lib/s1b_room.mjs';
-import { bandTimes, bandToGlass, newborn, petalsToLinen, scopeTimes, underTheLens } from '../lib/s1b_sample.mjs';
+import { bandTimes, bandToGlass, ownBand, petalsToTin } from '../lib/s1b_keepsake.mjs';
+import { scopeTimes, underTheLens } from '../lib/s1b_sample.mjs';
 import { greatWindow, intoThePanes, intoTheSlide, livingRoom, roomTimes, windowTimes } from '../lib/s1b_slides.mjs';
 
 export default (T) => {
@@ -26,8 +27,8 @@ export default (T) => {
     { id: '1.46', draw: (ctx, t, s) => onTheFridge(ctx, t, fridgeTimes(s)), out: jetToPaint },
     { id: '1.47', draw: (ctx, t, s) => thePainters(ctx, t, painting(s)), out: throughTheWindow },
     { id: '1.48', draw: (ctx, t, s) => overTheHouses(ctx, t, jerseyTimes(s)), out: downThePorch },
-    { id: '1.49', draw: (ctx, t, s) => porchStep(ctx, t, porchTimes(s)), out: petalsToLinen },
-    { id: '1.50', draw: (ctx, t, s) => newborn(ctx, t, bandTimes(s)), out: bandToGlass },
+    { id: '1.49', draw: (ctx, t, s) => porchStep(ctx, t, porchTimes(s)), out: petalsToTin },
+    { id: '1.50', draw: (ctx, t, s) => ownBand(ctx, t, bandTimes(s)), out: bandToGlass },
     { id: '1.51', draw: (ctx, t, s) => underTheLens(ctx, t, scopeTimes(s)), out: rimToLight }, // to 1.52
     { id: '1.53', draw: (ctx, t, s) => inTheRain(ctx, t, rainTimes(s)), out: tracksToStreets(chip) },
     { id: '1.54', draw: (ctx, t) => nightCity(ctx, t, chip), out: pointToSun(chip) }, // to 1.56
