@@ -4,7 +4,7 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { flatLook } from '../../../../bausatz/person-parts.mjs';
 import { CLICKS, clicksSince } from './s1a_deep.mjs';
-import { ALL, box, contact } from './s1a_parts.mjs';
+import { ALL, box, contact, oneSheet } from './s1a_parts.mjs';
 import { line, lit } from './line.mjs';
 import { LINE, WHO } from './look.mjs';
 
@@ -124,9 +124,8 @@ export function attic(ctx, t, when, { withCable = true } = {}) {
   trace(ctx, SLOPE_L);
   trace(ctx, KNEE_L);
   ctx.clip();
-  ctx.globalAlpha *= 0.46;
   const flat = flatLook('#1a2412');
-  scaled(ctx, 470 + osc(t, 4), 1500, 1.72, (c) => { seated(c, flat, WHO.begus.hair, t, {}); phones(c, '#1a2412'); }, 0, true);
+  oneSheet(ctx, 0.46, (page) => scaled(page, 470 + osc(t, 4), 1500, 1.72, (c) => { seated(c, flat, WHO.begus.hair, t, {}); phones(c, '#1a2412'); }, 0, true));
   ctx.restore();
   // chalk on the boards, in the direction in which the room runs
   const style = { size: 104, sp: 3 };

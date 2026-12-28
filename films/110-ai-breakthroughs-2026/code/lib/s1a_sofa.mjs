@@ -4,7 +4,7 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { hand, POSE } from '../../../../bausatz/hands.mjs';
 import { headF } from '../../../../bausatz/person-parts.mjs';
-import { box, still } from './s1a_parts.mjs';
+import { box, oneSheet, still } from './s1a_parts.mjs';
 import { GOLD, WHO } from './look.mjs';
 import { ABOVE } from './s1a_museum.mjs';
 import { NODES, onStone, stone, stoneShadow } from './stone.mjs';
@@ -40,7 +40,7 @@ const room = () => art('1a living room', W + 80, H + 80, (c) => {
 /** What the two throw on walls and ceiling. hood 0..1 */
 function shadows(ctx, t, hood) {
   const breath = 5 * Math.sin(t * 1.6);
-  const on = (x, y, k, lean, draw) => { ctx.save(); ctx.globalAlpha *= 0.42; ctx.translate(x, y + breath); ctx.transform(k, lean * k, 0, k, 0, 0); draw(ctx); ctx.restore(); };
+  const on = (x, y, k, lean, draw) => oneSheet(ctx, 0.42, (c) => { c.save(); c.translate(x, y + breath); c.transform(k, lean * k, 0, k, 0, 0); draw(c); c.restore(); });
   const colour = '#121a4c';
   const body = (c) => form(c, (q) => { q.ellipse(0, 0, 100, 126, 0, 0, 6.29); blob(q, [[-52, 90], [52, 90], [210, 170], [270, 330], [280, 900, 1], [-280, 900, 1], [-270, 330], [-210, 170]]); }, colour);
   on(196, 236, 1.32, 0.34, (c) => { body(c); if (hood > 0) form(c, (q) => blob(q, [[-60 - 52 * hood, 130], [-98 - 30 * hood, 0], [-62 - 8 * hood, -94 - 66 * hood], [6, -122 - 78 * hood], [66 + 14 * hood, -90 - 50 * hood], [98 + 28 * hood, 10], [60 + 52 * hood, 130]]), colour); });
@@ -182,13 +182,13 @@ const sofa = () => art('1a sofa back', W + 80, 260, (c) => {
   form(c, limb([[1000, 50], [1004, 150], [1000, 262]], [3, 6, 5], 20), '#221a52');
 }, 1);
 
-/** when: see above. all = false: only room, tablet and people, without what is on the screen */
-export function onTheSofa(ctx, t, when, { screen = true } = {}) {
+const glow = (t, when) => 1 + 0.04 * Math.sin(t * 3.1) + 0.12 * Math.max(0, ring(t - when.lose, 3, 5));
+/** when: see above. screen false: without what is on the tablet · people false: nobody there */
+export function onTheSofa(ctx, t, when, { screen = true, people = true } = {}) {
   const pull = s2(lin(when.lose + 0.2, when.online + 0.1, t));
-  const down = s2(lin(when.online + 0.05, when.online + 0.55, t));
   ctx.drawImage(room(), -40, -40, W + 80, H + 80);
   shadows(ctx, t, pull);
-  const flicker = 1 + 0.04 * Math.sin(t * 3.1) + 0.12 * Math.max(0, ring(t - when.lose, 3, 5));
+  const flicker = glow(t, when);
   halo(ctx, 960, 540, 1050, '#9fe6f2', 0.42 * flicker);
   frame(ctx, SCREEN);
   if (screen) {
@@ -199,7 +199,25 @@ export function onTheSofa(ctx, t, when, { screen = true } = {}) {
     game(ctx, t, when);
     ctx.restore();
   }
-  const people = still(0, (c) => {
+  if (people) theTwo(ctx, t, when);
+}
+/** The two and the back of the sofa. apart = px they still have to come in from their sides */
+function theTwo(ctx, t, when, apart = 0) {
+  const pull = s2(lin(when.lose + 0.2, when.online + 0.1, t));
+  const down = s2(lin(when.online + 0.05, when.online + 0.55, t));
+  const him = still(0, (c) => {
+    // his finger: comes, touches, rests
+    const to = put(NODES.c);
+    const tap = q4(lin(when.lose - 0.95, when.lose - 0.36, t)) - s2(lin(when.lose + 0.35, when.lose + 1.1, t));
+    const from = put(NODES.d);
+    const slide = s2(lin(when.lose - 0.3, when.lose + 0.02, t));
+    const press = 9 * Math.sin(Math.PI * lin(when.lose - 0.4, when.lose + 0.1, t));
+    const tip = [mix(1420, mix(from[0] + 40, to[0], slide), tap), mix(1010, to[1] + press, tap)];
+    hand(c, tip[0] + 114, tip[1] + 236, 420, { look: ROMAN, sleeve: false, side: 'left', pose: POSE.point, yaw: 200, pitch: 0.6, roll: -38, elbow: [tip[0] + 430, tip[1] + 640], l: 0.9, r: 0.1, top: 0.7, shade: 0.8, t });
+    roman(c, t, s2(lin(when.lose + 0.45, when.lose + 0.95, t)));
+  });
+  ctx.drawImage(him, apart, 0.3 * apart);
+  const yours = still(1, (c) => {
     // your thumb on the edge of the tablet, until the hood is more important
     const away = 420 * s2(lin(when.lose + 0.05, when.lose + 0.35, t));
     if (away < 400) {
@@ -212,27 +230,19 @@ export function onTheSofa(ctx, t, when, { screen = true } = {}) {
       holding(c, x, y, 0.7);
       c.restore();
     }
-    // his finger: comes, touches, rests
-    const to = put(NODES.c);
-    const tap = q4(lin(when.lose - 0.95, when.lose - 0.36, t)) - s2(lin(when.lose + 0.35, when.lose + 1.1, t));
-    const from = put(NODES.d);
-    const slide = s2(lin(when.lose - 0.3, when.lose + 0.02, t));
-    const press = 9 * Math.sin(Math.PI * lin(when.lose - 0.4, when.lose + 0.1, t));
-    const tip = [mix(1420, mix(from[0] + 40, to[0], slide), tap), mix(1010, to[1] + press, tap)];
-    hand(c, tip[0] + 114, tip[1] + 236, 420, { look: ROMAN, sleeve: false, side: 'left', pose: POSE.point, yaw: 200, pitch: 0.6, roll: -38, elbow: [tip[0] + 430, tip[1] + 640], l: 0.9, r: 0.1, top: 0.7, shade: 0.8, t });
-    roman(c, t, s2(lin(when.lose + 0.45, when.lose + 0.95, t)));
+    you(c, t, pull, down);
   });
-  ctx.drawImage(people, 0, 0);
-  const yours = still(1, (c) => you(c, t, pull, down));
-  ctx.drawImage(yours, 0, 0);
+  ctx.drawImage(yours, -apart, 0.3 * apart);
   // the room swallows their outer sides
-  ctx.save();
-  ctx.globalCompositeOperation = 'multiply';
-  form(ctx, box(-40, 300, 420, H), null, sh(-60, 0, 330, 0, '#4a55a8', 0.75, 0.6));
-  form(ctx, box(1560, 300, 420, H), null, sh(W + 60, 0, 1590, 0, '#4a55a8', 0.75, 0.6));
-  ctx.restore();
-  ctx.drawImage(sofa(), -40, 926 + 0.4 * 46 * down, W + 80, 260);
-  halo(ctx, 960, 900, 420, '#9fe6f2', 0.2 * flicker);
+  if (apart < 1) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'multiply';
+    form(ctx, box(-40, 300, 420, H), null, sh(-60, 0, 330, 0, '#4a55a8', 0.75, 0.6));
+    form(ctx, box(1560, 300, 420, H), null, sh(W + 60, 0, 1590, 0, '#4a55a8', 0.75, 0.6));
+    ctx.restore();
+  }
+  ctx.drawImage(sofa(), -40, 926 + 0.4 * 46 * down + 0.6 * apart, W + 80, 260);
+  halo(ctx, 960, 900, 420, '#9fe6f2', 0.2 * glow(t, when));
 }
 
 /** 1.27 ⇒ 1.28: the picture of the stone shrinks onto the tablet that you both look at */
@@ -241,12 +251,8 @@ export function stoneToTablet(ctx, u, { before, after, t }, when) {
   if (u >= 1) { after(ctx); return; }
   const v = s2(lin(0, 0.86, u));
   const zoom = mix(1.62, 1, v);
-  ctx.save(); // the room comes nearer to its place while the picture gets small
-  ctx.translate(960, 546);
-  ctx.scale(zoom, zoom);
-  ctx.translate(-960, -546);
-  onTheSofa(ctx, t, when, { screen: false });
-  ctx.restore();
+  const zoomed = (draw) => { ctx.save(); ctx.translate(960, 546); ctx.scale(zoom, zoom); ctx.translate(-960, -546); draw(); ctx.restore(); };
+  zoomed(() => onTheSofa(ctx, t, when, { screen: false, people: false })); // the room comes nearer to its place while the picture gets small
   const rect = { x: mix(-40, SCREEN.x, v), y: mix(-40, SCREEN.y, v), w: mix(W + 80, SCREEN.w, v), h: mix(H + 80, SCREEN.h, v), r: mix(10, SCREEN.r, v) };
   frame(ctx, rect);
   ctx.save();
@@ -261,20 +267,14 @@ export function stoneToTablet(ctx, u, { before, after, t }, when) {
   before(ctx);
   ctx.restore();
   const swap = s2(lin(0.5, 0.86, u));
-  if (swap > 0) {
-    ctx.save();
-    ctx.globalAlpha *= swap;
-    ctx.translate(rect.x, rect.y);
-    ctx.scale(rect.w / SCREEN.w, rect.h / SCREEN.h);
-    ctx.translate(-SCREEN.x, -SCREEN.y);
-    game(ctx, t, when);
-    ctx.restore();
-  }
+  if (swap > 0) oneSheet(ctx, swap, (c) => { // the drawn board lies exactly on the stone while both get smaller
+    const same = (k * ABOVE.wide) / BOARD[2];
+    form(c, box(rect.x, rect.y, rect.w, rect.h), '#dcefe9', sh(0, rect.y, 0, rect.y + 0.4 * rect.h, '#ffffff', 0.8), sh(rect.x + rect.w, rect.y + 1.1 * rect.h, rect.x + 0.6 * rect.w, rect.y + 0.55 * rect.h, '#a9d3d8', 0.7));
+    c.translate(mix(ABOVE.x, BOARD[0], v), mix(ABOVE.y, BOARD[1], v));
+    c.scale(same, same);
+    c.translate(-BOARD[0], -BOARD[1]);
+    game(c, t, when);
+  });
   ctx.restore();
-  if (u > 0.8) { // the two lean in front of it
-    ctx.save();
-    ctx.globalAlpha *= s2(lin(0.8, 1, u));
-    after(ctx);
-    ctx.restore();
-  }
+  zoomed(() => theTwo(ctx, t, when, 760 * (1 - s2(lin(0.12, 0.92, u))))); // the two lean in from both sides
 }

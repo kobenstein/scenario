@@ -3,10 +3,10 @@ import {
   art, blob, circlePts, clamp, form, H, halo, limb, lin, memo, mix, mixHex, plate, q4, rgba, ring, s2, sh, spring, type, W,
 } from '../../../../bausatz/index.mjs';
 import { hand, POSE } from '../../../../bausatz/hands.mjs';
-import { box, dust } from './s1a_parts.mjs';
+import { box, dust, oneSheet } from './s1a_parts.mjs';
 import { line } from './line.mjs';
 import { GOLD, LINE, WHO } from './look.mjs';
-import { ABOVE, museum, REST } from './s1a_museum.mjs';
+import { ABOVE, museum, REST, rim } from './s1a_museum.mjs';
 import { linePart, LINES, NODES, onStone, stone, stoneShadow, WORN } from './stone.mjs';
 
 const { x: SX, y: SY, wide: WIDE } = ABOVE;
@@ -82,21 +82,19 @@ export function scratching(ctx, t, when) {
     ctx.drawImage(nailHand(), hx - 330, hy - 330, 1200, 1200);
   }
   // heads, one after the other: it bends in, shakes, goes
-  when.heads.forEach((start, k) => {
-    const age = t - start;
-    if (age < 0 || age > 1.35) return;
-    const [enter, go] = [q4(lin(0, 0.42, age)), s2(lin(0.82, 1.35, age))];
-    const x = mix(mix(-420, 700 + 160 * k, enter), 2300, go);
-    const y = mix(1500, 640, enter) + 500 * go;
-    ctx.save();
-    ctx.globalCompositeOperation = 'multiply';
-    ctx.globalAlpha *= 0.48;
-    ctx.translate(x, y);
-    ctx.rotate(0.24 + 0.1 * Math.sin(age * 11) * s2(lin(0.36, 0.5, age)) * (1 - go) - 0.3 * (1 - enter));
-    ctx.scale(1.45, 1.45);
-    ctx.drawImage(shadowOf(k), -450, -400, 900, 1100);
-    ctx.restore();
-  });
+  const near = when.heads.map((start, k) => ({ age: t - start, k })).filter(({ age, k }) => age > 0 && (k === when.heads.length - 1 || age < 0.72));
+  if (near.length) oneSheet(ctx, 0.48, (c) => near.forEach(({ age, k }) => { // each pushes the one before it out of the light, and where two meet it is no darker
+    const last = k === when.heads.length - 1;
+    const [enter, go] = [q4(lin(0, 0.36, age)), last ? 0 : s2(lin(0.36, 0.72, age))];
+    const x = mix(mix(-520, 760 + 90 * k, enter), 2500, go);
+    const y = mix(1300, 640, enter) + 260 * go;
+    c.save();
+    c.translate(x, y);
+    c.rotate(0.24 + 0.1 * Math.sin(age * 11) * s2(lin(0.3, 0.44, age)) * (1 - go) - 0.3 * (1 - enter) + 0.2 * go);
+    c.scale(1.45, 1.45);
+    c.drawImage(shadowOf(k), -450, -400, 900, 1100);
+    c.restore();
+  }), 'multiply');
 }
 /** 1.25 ⇒ 1.26: the camera rises over the stone and looks straight down on it. The hall leaves the picture over the upper edge */
 export function hallToStone(ctx, u, { before, after, t }, was) {
@@ -126,6 +124,7 @@ export function hallToStone(ctx, u, { before, after, t }, was) {
   const options = { up: now.up, turn: now.turn };
   stoneShadow(ctx, now.x, now.y, now.wide, { ...options, long: mix(150, 74, v), sun: [-1, mix(-0.45, -0.8, v)], colour: '#0f120c' });
   stone(ctx, now.x, now.y, now.wide, { ...options, lines: 0 });
+  if (v < 1) rim(ctx, now.x, now.y, now.wide, options, 1 - v);
   if (u > 0.9) { ctx.save(); ctx.globalAlpha *= s2(lin(0.9, 1, u)); after(ctx); ctx.restore(); }
 }
 
@@ -161,17 +160,26 @@ export function playing(ctx, t, when) {
       if (u <= 0) return;
       const off = g === 2 ? 0 : 13;
       const pts = linePart(i, u).map((p) => put([p[0] + off, p[1] - off]));
-      for (const [r, a] of [[17, 0.24], [10, 0.4]]) form(ctx, limb(pts, [r * 0.8, r, r * 0.8], 36), rgba(g === 2 ? mixTone(gold) : '#4ccbe6', a * fade * (1 - gold)));
+      for (const [r, a] of [[24, 0.3], [14, 0.55], [6, 0.8]]) form(ctx, limb(pts, [r * 0.8, r, r * 0.8], 36), rgba(g === 2 ? mixTone(gold) : ['#1d8fb0', '#8a4fb0'][g], a * fade * (1 - gold)));
     });
+  });
+  // it fits: a glint runs through the gold, again and again
+  if (gold > 0.2) WORN.forEach((i, k) => {
+    const run = (((t - when.fit) * 1.25 - k * 0.2) % 1.6 + 1.6) % 1.6;
+    if (run >= 1) return;
+    const pts = linePart(i, 1).slice(Math.floor(33 * run), Math.floor(33 * run) + 8).map(put);
+    const [x, y] = pts[4];
+    halo(ctx, x, y, 130, '#fff6cf', 0.75 * gold * Math.sin(Math.PI * run));
+    form(ctx, limb(pts, [2, 13, 2], 20), rgba('#fffdf0', gold * Math.sin(Math.PI * run) ** 0.5));
   });
   // the pieces and the two that move them
   const pace = (time) => { const a = time - when.start + 0.4; return a <= 0 ? 0 : 2.1 * a + 0.32 * a * a; }; // moves until this second, faster and faster
-  const done = Math.min(pace(t), pace(when.fit + 0.1));
+  const done = Math.min(pace(t), Math.floor(pace(when.fit + 0.1)) + 0.999); // the move that has begun is finished
   const turnOf = Math.floor(done) % PIECES.length;
   const step = q4(lin(0.05, 0.8, done % 1));
   PIECES.forEach(({ colour, way }, i) => {
     const count = Math.max(0, Math.floor((done - i - 1) / PIECES.length) + 1); // how many of its moves are finished
-    const moving = turnOf === i && done < pace(when.fit + 0.1);
+    const moving = turnOf === i;
     const [a, b] = [NODES[way[count % way.length]], NODES[way[(count + 1) % way.length]]];
     const u = moving ? step : 0;
     const p = [mix(a[0], b[0], u), mix(a[1], b[1], u)];

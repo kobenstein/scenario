@@ -18,16 +18,21 @@ export function still(i, draw) {
   draw(ctx);
   return freeze(picture);
 }
-const EDGE = canvas();
-const laidOver = (ctx, a, draw) => { // the picture as one sheet, so that its layers do not shine through one another
-  const [picture, page] = EDGE;
+const EDGE = [canvas()];
+const SHADES = Array.from({ length: 8 }, () => canvas()); // a page must not be painted again before the picture is finished, so they take turns
+const sheet = (pages, turn = 0) => (ctx, a, draw, op = 'source-over') => { // the picture as one sheet, so that its layers do not shine through one another
+  const [picture, page] = pages[turn++ % pages.length];
   page.reset();
   draw(page);
   ctx.save();
   ctx.globalAlpha *= a;
+  ctx.globalCompositeOperation = op;
   ctx.drawImage(freeze(picture), 0, 0);
   ctx.restore();
 };
+const laidOver = sheet(EDGE);
+/** Shadows made of several forms, or anything else that is to be seen through as one: draw(c) paints them opaque, a is how much of them arrives. At most eight in one picture */
+export const oneSheet = sheet(SHADES);
 /**
  * A way into the next shot: draw(ctx, u, { before, after, t, s, start, end }), start and end are the seconds at which it leaves and lands.
  * Its first and its last `soft` seconds blend out of the old picture and into the new one: small things that only one of the two has do not pop

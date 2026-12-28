@@ -289,7 +289,8 @@ export function inTheHall(ctx, t, when, { people = true } = {}) {
   ctx.save();
   pushed(ctx, t, when);
   ctx.drawImage(hall(), -60, -60, W + 120, H + 120);
-  dust(ctx, t, { seed: 32, count: 60, from: [60, 160, 1500, 640], fly: [90, 60], life: 5, sway: 30, size: [2, 6], colour: '#fff3cf', a: 0.75, on: () => 1 - s2(lin(when.wins - 0.7, when.wins - 0.1, t)) });
+  const air = 1 - s2(lin(when.wins - 0.7, when.wins - 0.1, t));
+  if (air > 0) dust(ctx, t, { seed: 32, count: 60, from: [60, 160, 1500, 640], fly: [90, 60], life: 5, sway: 30, size: [2, 6], colour: '#fff3cf', a: 0.75 * air });
   strokes(ctx, t, when);
   pepper(ctx, t, when);
 

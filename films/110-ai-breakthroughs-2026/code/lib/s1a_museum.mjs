@@ -1,11 +1,11 @@
 // Row 1.25: a hall in a museum. Everybody crowds round a marble giant of whom we only see the calves. Right in front of us lies a flat stone, and nobody looks at it.
 import {
-  art, blob, clamp, form, H, halo, limb, lin, memo, mix, osc, personF, plate, prng, q4, rgba, s2, sh, soft, trace, type, W,
+  art, blob, clamp, form, H, halo, limb, lin, memo, mix, personF, personS, plate, q4, rgba, s2, sh, soft, type, W,
 } from '../../../../bausatz/index.mjs';
 import { box, dust, shaft, still } from './s1a_parts.mjs';
 import { crowd } from './look.mjs';
 import { stonesAt } from './s1a_field.mjs';
-import { onStone, stone, stoneShadow } from './stone.mjs';
+import { onStone, outlineOfStone, stone, stoneShadow } from './stone.mjs';
 
 export const REST = { x: 740, y: 792, wide: 1010, up: 24, turn: -0.05 }; // how the stone lies in the hall
 export const ABOVE = { x: 960, y: 480, wide: 1200, up: 90, turn: 0 }; // and how it lies from straight above
@@ -40,8 +40,44 @@ const giant = () => art('1a giant', 760, 640, (c) => {
     for (let i = 0; i < 4; i++) form(c, limb(at([[206 + i * 14, 430 + i * 4], [216 + i * 14, 454]]), [2, 3], 8), 'rgba(120,100,126,0.6)');
   }
 }, 1);
-/** Visitors, all with their backs to us: [x, y of the feet, height, person, bag] */
-const VISITORS = [[1000, 716, 300, 2], [1096, 744, 330, 11], [1212, 730, 312, 7], [1322, 764, 350, 18], [1446, 742, 322, 4], [1560, 770, 352, 13], [1672, 744, 318, 9], [900, 738, 326, 15]];
+/** Those who have arrived, with their backs to us: [x, y of the feet, person, holds up a phone]. Their size follows from where they stand */
+const VISITORS = [[1030, 652, 2, 0], [1108, 668, 11, 1], [1236, 648, 7, 0], [1392, 660, 18, 0], [1476, 650, 4, 1], [1180, 716, 15, 0], [1330, 742, 13, 1], [1560, 700, 9, 0], [1650, 762, 5, 1]];
+/** Those who are still coming, past the stone, without a glance at it: [x at the start, px per second, y, person, size] */
+const COMING = [[330, 142, 684, 16, 1], [402, 142, 690, 19, 0.6], [36, 158, 706, 6, 1], [-330, 170, 676, 21, 1]];
+const tallAt = (y) => 1.09 * (y - 440);
+const thrown = (ctx, x, y, h) => form(ctx, [[x - 0.1 * h, y - 4], [x + 0.11 * h, y - 2], [x + h * 1.02, y + h * 0.3], [x + h * 0.8, y + h * 0.32]], 'rgba(48,26,40,0.45)');
+/** All of them, from far to near */
+function people(ctx, t, start) {
+  const standing = VISITORS.map(([x, y, who, phone], i) => ({ y, draw: () => {
+    const h = tallAt(y);
+    const shuffle = s2(lin(0.3, 0.7, Math.sin(t * 0.9 + i * 2.4))) - s2(lin(0.3, 0.7, Math.sin(t * 0.9 + i * 2.4 - 2))); // from one foot to the other
+    const up = phone ? s2(lin(-0.2, 0.5, Math.sin(t * 1.1 + i * 1.9))) : 0;
+    thrown(ctx, x + 7 * shuffle, y, h);
+    personF(ctx, x + 7 * shuffle, y, h, { ...crowd(who), t: t + i, back: 1, arms: phone ? 'reach' : 'down', raise: 0.35 + 0.6 * up, lean: 9 * shuffle, nod: 0.75, turn: 0.5 * Math.sin(t * 1.1 + i * 1.7), l: 1, r: 0.1, shade: 0.7 });
+  } }));
+  const walking = COMING.map(([from, pace, y, who, size], i) => ({ y, draw: () => {
+    const h = tallAt(y) * size;
+    const gone = pace * (t - start + 0.5);
+    const x = from + gone;
+    thrown(ctx, x, y, h);
+    personS(ctx, x, y, h, { ...crowd(who), t: t + i, ph: gone / (0.77 * h) + i * 0.3, amp: 1, nod: 0.6, l: 1, r: 0.25, shade: 0.6 });
+  } }));
+  [...standing, ...walking].sort((a, b) => a.y - b.y).forEach(({ draw }) => draw());
+}
+/** One right in front of us takes a picture of the giant, then goes on */
+function closest(ctx, t, start) {
+  const leaves = Math.max(0, t - start - 3.2);
+  const x = 1742 + 6 * Math.sin(t * 1.3) + 330 * leaves ** 1.5;
+  if (x > 2250) return;
+  personF(ctx, x, 1395, 960, { ...crowd(14), t, back: 1, arms: 'reach', raise: 0.42 + 0.4 * s2(lin(start + 0.7, start + 1.3, t)) * (1 - s2(lin(start + 2.7, start + 3.3, t))) + 0.02 * Math.sin(t * 3), lean: -12 * s2(lin(start + 0.7, start + 1.3, t)), nod: 0.6, turn: -0.3, ph: leaves * 1.1, amp: clamp(leaves * 3), l: 0.9, r: 0.05, shade: 0.9 });
+}
+/** The sun of the window catches the edge of the stone that nobody sees */
+export function rim(ctx, x, y, wide, options, a = 1) {
+  const edge = outlineOfStone(x, y, wide, options);
+  const lit = [...edge.slice(-56), ...edge.slice(0, 26)]; // they begin at the top and go round clockwise
+  halo(ctx, x - 0.2 * wide, y - 40, 0.5 * wide, '#ffe9b4', 0.34 * a, { flat: 0.4 });
+  form(ctx, limb(lit, [1, 6, 7, 5, 1], 80), rgba('#fffbe8', 0.95 * a));
+}
 const rope = () => soft('1a near rope', 900, 420, (c) => {
   form(c, limb([[760, 30], [760, 440]], [22, 24], 8), '#8a5d3c', sh(690, 0, 780, 0, '#ffdf9f', 0.8));
   form(c, limb([[740, 60], [520, 210], [230, 240], [90, 150]], [24, 25, 25, 24], 60), '#6a2f4a', sh(300, 120, 300, 270, '#e7a3a8', 0.6));
@@ -55,7 +91,7 @@ const plinth = (ctx, lift = 0) => {
 /** The slip of cardboard on a thread */
 function tag(ctx, t, put, a = 1) {
   const [x, y] = put([452, -190]); // the number stays above the subtitles
-  const swing = 0.05 * Math.sin(t * 1.6);
+  const swing = 0.1 * Math.sin(t * 2.3) + 0.03 * Math.sin(t * 3.7); // the draught of everybody who hurries past
   ctx.save();
   ctx.globalAlpha *= a;
   form(ctx, limb([put([350, -160]),[x + 30, y + 36], [x + 96, y + 74]], [2.4, 2, 2.4], 24), '#6b2f42');
@@ -78,11 +114,8 @@ export function museum(ctx, t, when, { item = true, lift = 0 } = {}) {
   ctx.drawImage(giant(), 868, -52, 872, 734); // reaches past the upper edge
   // the light of the window as a lane through the room
   shaft(ctx, [[150, -80], [430, -80], [1540, 1150], [420, 1180]], [260, 60], [960, 980], '#ffe2a6', 0.5);
-  VISITORS.toSorted((a, b) => a[1] - b[1]).forEach(([x, y, h, who], i) => {
-    form(ctx, [[x - 30, y - 4], [x + 34, y - 2], [x + h * 1.02, y + h * 0.3], [x + h * 0.8, y + h * 0.32]], 'rgba(58,34,44,0.42)');
-    const phone = i % 3 === 0;
-    personF(ctx, x + osc(t, 2, i), y, h, { ...crowd(who), t: t + i, back: 1, arms: phone ? 'reach' : 'down', nod: 0.7, turn: 0.25 * Math.sin(t * 0.8 + i * 1.7), l: 1, r: 0.1, shade: 0.7 });
-  });
+  form(ctx, box(-60, -60, W + 140, H + 120), null, sh(W + 60, 240, 760, 420, '#2b1a34', 0.62), sh(-60, H + 60, 260, 640, '#2b1a34', 0.5)); // the hall lies in the shade, only the lane of light does not
+  people(ctx, t, when.start);
   ctx.restore();
   dust(ctx, t, { seed: 25, count: 46, from: [260, 60, 900, 820], fly: [40, 60], life: 5, sway: 26, size: [1.4, 4], colour: '#fff1c8', a: 0.75 });
   plinth(ctx);
@@ -92,6 +125,8 @@ export function museum(ctx, t, when, { item = true, lift = 0 } = {}) {
   const at = [x - drift * 1.2, y + lift];
   stoneShadow(ctx, ...at, wide, { up, turn, long: 150, colour: '#191a14' });
   stone(ctx, ...at, wide, { up, turn, lines: 0 });
+  rim(ctx, ...at, wide, { up, turn });
+  closest(ctx, t, when.start);
   tag(ctx, t, onStone(...at, wide, { up, turn }));
   ctx.drawImage(rope(), 1590 - drift * 2, 700 + lift, 900, 420);
 }
