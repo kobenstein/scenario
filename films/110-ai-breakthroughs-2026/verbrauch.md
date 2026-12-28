@@ -116,6 +116,18 @@ Vergleich: #111 brauchte in Konto B 47 bis 49 Prozentpunkte auf max, ab einem zu
 | Fünf Reparaturen an 1a und 4a | Animation #110 Teil 1a und 4a, fünf Reparaturen | claude-opus-5-6 | high | 8 Min | 377.715 |
 | Geräusche für 1b, 2c, 4b, 5 | Geräusche #110 aus Code, zweiter Teil | claude-opus-5-6 | high | 15 Min | 380.472 |
 | Protokollseiten, Lücken geschlossen | ein Agent, der nur Seiten holt | claude-opus-5-6 | low | 11 Min | 209.557 |
+| Teil 2b benotet und umgebaut | Motion-Kritik #110 Teil 2b Runde 1 | claude-opus-5-6 | high | 1 Std. 16 | 129.437 |
+| Teil 2c, Schlussnote | Motion-Kritik #110 Teil 2c Schlussnote | claude-opus-5-6 | high | 3 Min | 233.379 |
+| Teil 5, Schlussnote | Motion-Kritik #110 Teil 5 Schlussnote | claude-opus-5-6 | high | 4 Min | 236.816 |
+| Geräusche für 2b, Abgleich, Mischung | Geräusche #110 aus Code, dritter Teil | claude-opus-5-6 | high | 57 Min | 216.494 |
+| Fakten vor dem Upload | Faktenprüfung #110 vor dem Upload | claude-opus-5-6 | high | 5 Min | 187.367 |
+| Teil 2b, Schlussnote | Motion-Kritik #110 Teil 2b Schlussnote | claude-opus-5-6 | high | 4 Min | 278.573 |
+| Sechs Reparaturen an 2c und 5 | Reparatur #110 Teil 2c und Schluss | claude-opus-5-6 | high | 36 Min | 377.640 |
+| Verpackung | Verpackung #110 vorbereiten | claude-opus-5-6 | high | 6 Min | 330.683 |
+| Ganzer Film am Stück | Durchgang ganzer Film #110, Kritik der Nähte | claude-opus-5-6 | high | 26 Min | 139.169 |
+| Sechs Reparaturen an 2b | Reparatur #110 Teil 2b | claude-opus-5-6 | high | 31 Min | 308.096 |
+| Sieben Einzelstellen in 1a, 1b, 2a, 2c, 3 | Reparatur #110 letzte Einzelstellen | claude-opus-5-6 | high | 25 Min | 281.130 |
+| Protokollseiten, zwei Läufe | Agenten, die nur Seiten holen | claude-opus-5-6 | low | 26 Min | 291.500 |
 
 | Zeitpunkt (Wien) | Wochenguthaben verbraucht | was dazwischen lief |
 |---|---|---|

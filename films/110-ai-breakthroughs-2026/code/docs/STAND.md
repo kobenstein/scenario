@@ -1,6 +1,8 @@
 # Film 110 · Stand des Baus
 
-Stand 28.12.2026, 10:40. **Termin: Di 29.12., 17:00 (Lino). Lino soll den fertigen Film am 28.12. abends sehen.** **Konto B baut** (Branch `claude/project-thread-dz7r3k`). Text, Stimme, Clips, Musik, Untertitel und Bildliste sind fertig, der Film ist 21:15,8 lang. Gebaut sind alle 287 Zeilen. 2a hat die Schlussnote 8 und ist frei. Der Hook (7,5) ist umgebaut und braucht noch die Schlussnote. Noten stehen in `motion-kritik.md`. Frei mit Note 8: Hook, 1a, 1b, 2a, 3, 4a, 4b. Offen: Schlussnoten für 2c und 5, Kritik an 2b, dann Geräusche für 2b, Mischung, Modell-Sperre, Endrender, Untertitel, Endkontrolle, Fakten und Verpackung. Geräusche: `bau-notizen/ton.md`, fertig für Hook, 1a, 2a, 3 und 4a. Nichts ist hochgeladen, kein Termin ist belegt.
+Stand 28.12.2026, 14:15. **Termin: Di 29.12., 17:00 (Lino). Der Endrender ist fertig, es fehlt die Freigabe von Lino zum Veröffentlichen.** **Konto B baut** (Branch `claude/project-thread-dz7r3k`). Alle zehn Teile haben Note 8 (`motion-kritik.md`), der Durchgang durch den ganzen Film ist repariert, Geräusche und Mischung stehen (−14,0 LUFS, −1,0 dBTP), die Modell-Sperre ist frei, 107 Nahtstellen sind geprüft. Verpackung in `../../verpackung/`, Fakten am 28.12. geprüft (`faktenstand.md`, am 29.12. drei Seiten noch einmal ansehen). Lehren: `LEHREN.md`. **Nichts ist hochgeladen.**
+
+**Was noch kommt:** Lino schaut den Film an und gibt frei · drei Thumbnails von Lino (Drive, „#110 / 2 Thumbnails“) · Upload mit `tools/upload110.py` · Studio-Schritte nach `../../verpackung/studio-auftrag.md` · Pin-Kommentar um 17:02 nachsehen · Archiv, Filmtabelle, Belegung.
 
 **Weitermachen nach einem Abbruch:** Die Tabelle unten sagt, was steht. Die Notizen der Agenten liegen in `bau-notizen/`, die Berichte der Kritiker in `kritik/`, die Aufträge in `auftraege/`. Ein neuer Agent macht mit denselben Aufträgen dort weiter. Verbrauch: `../../verbrauch.md`.
 
