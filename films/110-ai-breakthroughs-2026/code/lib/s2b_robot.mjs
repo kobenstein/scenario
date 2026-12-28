@@ -2,10 +2,12 @@
 // Then the kitchen goes dark. Only his strip of light stays, and at three in the morning it hangs in your hallway.
 // Metres. The box stands at the origin, the back wall is at Z = −1.9, the open fridge on the left is the lamp.
 import {
-  bk, blob, circlePts, flatLook, form, H, halo, limb, lin, mix, osc, personF, q4, s2, sh, W,
+  bk, blob, circlePts, clamp, flatLook, form, H, halo, limb, lin, mix, osc, personF, q4, s2, sh, W,
 } from '../../../../bausatz/index.mjs';
+import { mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { WHO } from './look.mjs';
-import { arm, between, block, box, camera, flatOn, gloom, heard, inside, mid, onQuad, page, put, ramp, shadowOn, veil, way } from './s2b_parts.mjs';
+import { jointedArm } from './s2b_arms.mjs';
+import { between, block, box, camera, flatOn, gloom, heard, inside, mid, onQuad, page, put, ramp, shadowOn, veil, way } from './s2b_parts.mjs';
 import { boxPrint } from './s2b_numbers.mjs';
 import { BEAT, danceAt, dancer, mixDance, POSES, stripAlone, stripAt } from './s2b_dancer.mjs';
 import { goalOnScreen, gym } from './s2b_gym.mjs';
@@ -122,12 +124,20 @@ function you(ctx, cam, t, m) {
   const dir = (n) => (n % 2 ? 1 : -1);
   const sway = mix(dir(i - 1), dir(i), f) * 34 * dancing;
   const up = (s) => mix(dir(i - 1) === s ? 1 : 0, dir(i) === s ? 1 : 0, f);
+  const hangs = { elbow: [138, -606], palm: [146, -448] };
+  const [lifted, lowered] = [{ elbow: [236, -816], palm: [268, -984] }, { elbow: [222, -652], palm: [286, -512] }];
+  const armAt = (s, part, hop) => { const [x0, y0] = hangs[part]; const [x1, y1] = [0, 1].map((n) => mix(lowered[part][n], lifted[part][n], up(s))); return [s * mix(x0, x1, dancing) + sway * (part === 'palm' ? 1.3 : 1.1), mix(y0, y1, dancing) + hop]; };
   if (cam.eye[1] < 2.1) shadowOn(ctx, cam, at, 1.72, [1.1, -0.35], (c) => personF(c, 0, 0, 1000, { look: flatLook('#0c2a30'), back: 1, lean: sway }), 0.4 * side);
   put(ctx, x, y, (k * 1.72) / 1000, (c) => {
     const hop = -14 * dancing * Math.abs(Math.sin(Math.PI * beat));
     personF(c, 0, hop, 1000, { ...WHO.you, t, back: 1, away: 1, arms: 'none', lean: sway, ph: beat / 2, amp: 0.3 * dancing, nod: -0.2, l: 1, r: 0.25, shade: 1, turn: mix(0.5, 0.2, side) });
     // they hang down, until he begins to dance too
-    for (const s of [-1, 1]) arm(c, WHO.you.look, [s * 98 + sway, -768 + hop], [s * mix(132, 250, dancing) + sway, mix(-448, mix(-560, -900, up(s)), dancing) + hop], { bend: s * mix(-0.8, mix(-1, 1, up(s)), dancing), rim: -1, lit: s < 0 ? 1 : 0.4 });
+    for (const s of [-1, 1]) {
+      jointedArm(c, WHO.you.look, {
+        shoulder: [s * 94 + sway, -764 + hop], elbow: armAt(s, 'elbow', hop), palm: armAt(s, 'palm', hop), wide: 43, size: mix(124, 136, dancing), sun: [-1, -0.35], lit: s < 0 ? 0.85 : 0.4, twist: s * 12 * (1 - dancing),
+        side: s < 0 ? 'left' : 'right', pose: mixPose(POSE.relaxed, POSE.spread, 0.6 * dancing), yaw: mix(98, 172, dancing), t,
+      });
+    }
   });
 }
 /** 2.35 and 2.36 in one go. on 0..1 = the lamp of the fridge */
@@ -185,14 +195,20 @@ export function kitchenDance(ctx, t, s, { on = 1, lid = null } = {}) {
       const P = (X, Y, Z) => cam.put([X, Y, Z]);
       const from = P(side * 0.13, TALL + 0.02, 0.12);
       const rim = mid3(from, P(side * 0.17, TALL + 0.05 * u, HALF), out);
-      const tip = mid3(rim, P(side * 0.17, TALL - 0.2 * u, HALF + 0.05), Math.min(1, u * 3) * out);
       const r = 0.05 * rim[2] * out;
-      ctx.save();
-      form(ctx, limb([from.slice(0, 2), rim.slice(0, 2)], [r * 0.9, r * 1.1], 20), '#cfd6dc', sh(rim[0] - r * 2, 0, rim[0] + r, 0, '#ffffff', 0.9), sh(from[0], from[1], rim[0], rim[1], '#56607e', 0.6));
-      form(ctx, limb([[tip[0] + r * 0.7, tip[1] + r * 0.6], [rim[0] + r * 0.7, rim[1] + r * 0.6]], [r, r * 1.05], 16), 'rgba(60,34,36,0.5)');
-      form(ctx, limb([rim.slice(0, 2), tip.slice(0, 2)], [r * 1.12, r], 20), '#dbe1e4', sh(rim[0] - r * 1.4, 0, rim[0] + r * 0.4, 0, '#ffffff', 1), sh(rim[0] + r * 1.4, 0, rim[0], 0, '#56607e', 0.8));
-      form(ctx, circlePts(tip[0], tip[1], r * 1.3, 30), '#cfd6dc', sh(tip[0] - r * 1.4, 0, tip[0] + r * 0.4, 0, '#ffffff', 1), sh(tip[0] + r * 1.4, 0, tip[0], 0, '#56607e', 0.8));
-      ctx.restore();
+      const shell = (path, x, wide, a = 1) => form(ctx, path, '#dbe1e4', sh(x - wide * 1.3, 0, x + wide * 0.4, 0, '#ffffff', a), sh(x + wide * 1.4, 0, x, 0, '#56607e', 0.8));
+      form(ctx, limb([from.slice(0, 2), rim.slice(0, 2)], [r * 0.9, r * 1.05], 20), '#cfd6dc', sh(rim[0] - r * 2, 0, rim[0] + r, 0, '#ffffff', 0.9), sh(from[0], from[1], rim[0], rim[1], '#56607e', 0.6));
+      form(ctx, circlePts(rim[0], rim[1] + r * 0.3, r * 0.8, 24), '#28304c'); // the wrist
+      // his hand lies over the edge: the back of it, three fingers down the cardboard, a thumb towards the other hand
+      const holds = clamp(u) * out;
+      const down = (X, deep) => P(X, TALL - deep * holds, HALF + 0.03).slice(0, 2);
+      const back = down(side * 0.17, 0.055);
+      const fingers = [-0.045, 0, 0.045].map((x, n) => [down(side * 0.17 + x, 0.07), down(side * 0.17 + x * 1.35, (n === 1 ? 0.185 : 0.165) * (1 + 0.05 * Math.max(0, Math.sin((t - m.move) * 9 - n))))]);
+      const thumb = [down(side * 0.13, 0.05), down(side * 0.085, 0.085)];
+      for (const [a, b] of [...fingers, thumb]) form(ctx, limb([[a[0] + r * 0.4, a[1] + r * 0.35], [b[0] + r * 0.4, b[1] + r * 0.35]], [r * 0.4, r * 0.34], 14), 'rgba(60,34,36,0.45)');
+      shell(limb(thumb, [r * 0.42, r * 0.34], 14), thumb[1][0], r * 0.5);
+      for (const [a, b] of fingers) { shell(limb([a, b], [r * 0.44, r * 0.36], 14), b[0], r * 0.5); form(ctx, circlePts(...mid(a, b, 0.42), r * 0.2, 14), '#28304c'); }
+      shell((q) => q.ellipse(back[0], back[1] - r * 0.25, r * 1.35, r * 0.95, 0, 0, 6.29), back[0], r * 1.35);
     });
   }
   you(ctx, cam, t, m);
@@ -230,13 +246,26 @@ const HALL = { x0: -0.95, x1: 1.0, far: -5.6, top: 2.65 };
 const PYJAMAS = { ...WHO.you.look, legs: WHO.you.look.coat };
 const LURKS = { pose: POSES.kick, at: [0.3, 0, -1.75] };
 const hallView = (t, m) => camera({ eye: [mix(0.42, 0.34, s2(lin(m.love, m.bathroom, t))), 1.42 + 0.012 * Math.sin(t * 5), mix(3.0, 2.3, s2(lin(m.love - 0.4, m.bathroom + 0.3, t)))], at: [0.12, 1.02, -2.2], f: 1250, cy: 520 });
-export const lampOn = (t, m) => { const u = t - m.bathroom - 0.06; return u <= 0 ? 0 : Math.min(1, u / 0.07); };
-/** lights 0..1 overrules the switch. ghost = without the strip (for the way in) */
+/** The bathroom door swings open, that takes a quarter of a second */
+const lampOn = (t, m) => s2(lin(m.bathroom, m.bathroom + 0.27, t));
+/** strip 0..1 = his light, opens 0..1 = the hallway comes out of the dark */
 export function hallway(ctx, t, s, { strip = 1, opens = 1 } = {}) {
+  const on = lampOn(t, times(s));
+  if (on < 1) hallIn(ctx, t, s, 0, strip);
+  if (on >= 1) hallIn(ctx, t, s, 1, strip);
+  else if (on > 0) {
+    ctx.save();
+    ctx.globalAlpha *= on;
+    ctx.drawImage(page(3, (c) => hallIn(c, t, s, 1, strip)), 0, 0);
+    ctx.restore();
+  }
+  if (opens < 1) veil(ctx, 1 - opens, '#050a18');
+}
+/** The hallway in one light, everybody in the same place: on = 0 moon, 1 = the lamp of the bathroom */
+function hallIn(ctx, t, s, on, strip) {
   const m = times(s);
   const cam = hallView(t, m);
   const { face } = cam;
-  const on = lampOn(t, m);
   const door = [-2.6, -1.35]; // the bathroom, on the right
   form(ctx, box(-80, -80, W + 160, H + 160), '#1a1630');
   if (on > 0) {
@@ -284,24 +313,30 @@ export function hallway(ctx, t, s, { strip = 1, opens = 1 } = {}) {
     halo(ctx, fx, fy, 0.75 * fk, '#58cfe8', 0.26 * strip, { flat: 0.24, grain: 0.3 });
   }
   // you, one hand on the wall
-  const jump = on ? Math.max(0, Math.sin(Math.PI * lin(m.bathroom + 0.1, m.bathroom + 0.42, t))) : 0;
-  const back = on ? s2(lin(m.bathroom + 0.1, m.bathroom + 0.45, t)) : 0;
+  const jump = Math.max(0, Math.sin(Math.PI * lin(m.bathroom + 0.12, m.bathroom + 0.46, t)));
+  const back = s2(lin(m.bathroom + 0.1, m.bathroom + 0.42, t));
   const at = [-0.34, 0, mix(1.0, 0.42, lin(m.love - 0.4, m.bathroom + 0.05, t)) + 0.16 * back];
   const [px, py, pk] = cam.put(at);
   const look = on ? PYJAMAS : { ...PYJAMAS, coat: ['#6d5626', '#8fa0d0', '#1c1a34'], legs: ['#5c4a26', '#7f90c4', '#161630'], skin: ['#4a3a4a', '#8fa0d0', '#1a1830'], hair: '#0a0d20' };
   if (on) shadowOn(ctx, cam, at, 1.72, [-0.9, 0.5], (c) => personF(c, 0, 0, 1000, { look: flatLook('#2a1230'), back: 1 }), 0.5);
   put(ctx, px, py, (pk * 1.72) / 1000, (c) => {
-    const walk = on ? 0 : 0.3;
+    const walk = 0.3 * (1 - back);
     const y0 = -46 * jump;
     personF(c, 0, y0, 1000, { t, look, hair: WHO.you.hair, back: 1, away: 1, short: 1, arms: 'none', ph: (t - m.love) * 0.62, amp: walk, lean: mix(-14, 10, back), l: on ? 0.15 : 0.9, r: on ? 1 : 0.35, shade: 1 });
-    const feel = 26 * osc(t, 1, 0, 2.6);
-    const left = [mix(-330, -296, back), mix(-800 + feel, -935, back) + y0];
-    arm(c, look, [-98, -768 + y0], left, { bend: -1, rim: on ? 1 : -1, lit: 0.7 });
-    arm(c, look, [98, -768 + y0], [mix(150, 300, back), mix(-496, -920, back) + y0], { bend: back > 0.4 ? 1 : -1, rim: 1, lit: on ? 1 : 0.4 });
+    // the left hand feels its way along the wall, the right one hangs. Then both fly up, fingers spread
+    const feel = 22 * osc(t, 1, 0, 2.6);
+    const trembles = 5 * back * osc(t, 1, 0, 31) * (1 - lin(m.bathroom + 0.5, m.bathroom + 1.1, t));
+    const limbs = { '-1': [[-226, -676 + feel * 0.4], [-316, -836 + feel], POSE.flat, 178], 1: [[146, -604], [168, -448], POSE.relaxed, 130] };
+    for (const side of [-1, 1]) {
+      const [elbow, palm, pose, yaw] = limbs[side];
+      jointedArm(c, look, {
+        shoulder: [side * 94, -764 + y0], elbow: mid(elbow, [side * 234, -742], back).map((v, i) => v + i * y0), palm: mid(palm, [side * 262 + trembles, -922], back).map((v, i) => v + i * y0),
+        wide: 43, size: 146, sun: on ? [1, -0.2] : [0.1, -1], lit: on ? (side > 0 ? 0.9 : 0.55) : 0.6, shade: 0.85, side: side < 0 ? 'left' : 'right', pose: mixPose(pose, POSE.spread, back), yaw: mix(yaw, 176, back), t,
+      });
+    }
   });
   const [gx, gy] = on ? cam.put([0.9, 1.1, -1.9]) : [x, y - 0.8 * h];
   gloom(ctx, gx, gy, { near: 260, far: on ? 1500 : 1300, a: on ? 0.66 : 0.72, tone: on ? '#38234e' : '#101432' });
-  if (opens < 1) veil(ctx, 1 - opens, '#050a18');
 }
 const eyesInTheHall = (t, m) => { const [x, y, k] = hallView(t, m).put(LURKS.at); return stripAt(x, y, HIGH * k, LURKS.pose); };
 /** The lit door of the bathroom on the screen, for the way to the shop: upper far, upper near, lower near, lower far corner */
@@ -310,15 +345,14 @@ export function doorInTheHall(t, s) {
   return [[2.15, -2.6], [2.15, -1.35], [0, -1.35], [0, -2.6]].map(([y, z]) => cam.put([HALL.x1, y, z]).slice(0, 2));
 }
 /** The lamp of the kitchen goes out, only his strip stays. It glides a little and is already hanging in the hallway */
-export const lightsOut = way(0.35, 1.3, (ctx, u, { t, s, next, start }) => {
+export const lightsOut = way(0.35, 1.15, (ctx, u, { t, s, next, start }) => {
   const now = t - start;
-  const off = s2(lin(0.05, 0.4, now));
-  const half = 0.62;
-  if (now < half) kitchenDance(ctx, t, s, { on: 1 - off });
-  else hallway(ctx, t, next, { strip: 0, opens: s2(lin(half, 1.2, now)) });
+  const half = 0.42;
+  if (now < half) kitchenDance(ctx, t, s, { on: 1 - 0.95 * s2(lin(0.05, half, now)) });
+  else hallway(ctx, t, next, { strip: 0, opens: mix(0.06, 1, s2(lin(half, 0.95, now))) }); // never quite black: there is always an edge to hold on to
   const m = times(next);
   const [x, y, k] = viewAt(t, m).put([0, 0, 0]);
   const [from, to] = [stripAt(x, y, HIGH * k, danceAt(t, m.robot + 0.5)), eyesInTheHall(t, m)];
-  const go = q4(lin(0.3, 1.1, now));
+  const go = q4(lin(0.12, 0.92, now));
   stripAlone(ctx, from.map((v, i) => mix(v, to[i], go)), s2(lin(0.02, 0.2, now)));
 });

@@ -162,24 +162,39 @@ export function backSeat(ctx, t, s, { opens = 1 } = {}) {
   gloom(ctx, 1000, 520, { near: 520, far: 1500, a: 0.5, tone: '#1a3354' });
   if (opens < 1) veil(ctx, 1 - opens, '#060d1a');
 }
-/** The last door falls shut, and its window comes to us until it is the picture */
-export const windowToUs = way(0.42, 1.2, (ctx, u, { t, s, next }) => {
-  const e = q4(lin(0.02, 0.96, u));
+/** The box round GLASS: at first exactly this lies in the window of the car */
+const PANE_BOX = [210, 120, 1760, 1010];
+/** The last door falls shut, and its window comes to us until it is the picture. Only the glass with you behind it grows, the door round it takes on its new colour later */
+export const windowToUs = way(0.5, 1.45, (ctx, u, { t, s, next }) => {
+  const e = s2(lin(0.02, 0.97, u));
   const quad = nearWindow(t, s);
   const middle = quad.reduce((p, q) => [p[0] + q[0] / 4, p[1] + q[1] / 4], [0, 0]);
   const k = grow(1, 6.4, e);
   const lands = [mix(middle[0], 985, e), mix(middle[1], 565, e)];
-  placed(ctx, (c) => yardOfDoors(c, t, s), k, middle, lands);
+  const settle = s2(lin(0.45, 0.97, u));
+  const tint = s2(lin(0.52, 0.8, u)); // the paint of 2.43 turns into the paint of 2.44, then its door is there
+  const door = s2(lin(0.8, 0.95, u));
+  if (tint < 1) placed(ctx, (c) => yardOfDoors(c, t, s), k, middle, lands);
+  if (tint >= 1) form(ctx, box(-80, -80, W + 160, H + 160), '#102b3f'); else veil(ctx, tint, '#102b3f');
   const on = lin(0.12, 0.34, u);
   if (on <= 0) return;
   const now = quad.map(([x, y]) => [lands[0] + (x - middle[0]) * k, lands[1] + (y - middle[1]) * k]);
-  const full = [[0, 0], [W, 0], [W, H], [0, H]];
-  const settle = s2(lin(0.4, 0.96, u));
-  const target = now.map(([x, y], i) => [mix(x, full[i][0], settle), mix(y, full[i][1], settle)]);
-  ctx.save();
-  ctx.globalAlpha *= on;
-  onQuad(ctx, page(1, (c) => backSeat(c, t, next)), target, { nu: 8, nv: 6, over: 1 });
-  ctx.restore();
+  const [x0, y0, x1, y1] = PANE_BOX;
+  const beyond = (x, y) => { // the corner of the whole picture, seen from the window
+    const [a, b] = [(x - x0) / (x1 - x0), (y - y0) / (y1 - y0)];
+    return [0, 1].map((i) => mix(mix(now[0][i], now[1][i], a), mix(now[3][i], now[2][i], a), b));
+  };
+  const target = [[0, 0], [W, 0], [W, H], [0, H]].map(([x, y]) => { const [bx, by] = beyond(x, y); return [mix(bx, x, settle), mix(by, y, settle)]; });
+  const cabin = page(1, (c) => backSeat(c, t, next));
+  const laid = (picture, a) => {
+    if (a <= 0) return;
+    ctx.save();
+    ctx.globalAlpha *= a;
+    onQuad(ctx, picture, target, { nu: 8, nv: 6, over: 1 });
+    ctx.restore();
+  };
+  laid(cabin, door);
+  if (door < 1) laid(page(2, (c) => inside(c, (q) => blob(q, GLASS, { k: 0.3 }), (q) => q.drawImage(cabin, 0, 0))), on);
 });
 /** The far window of the car on the screen, for the way to your window sill */
 export const FAR_PANE = [[560, 210], [1420, 210], [1420, 510], [560, 510]];

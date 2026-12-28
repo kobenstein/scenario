@@ -1,10 +1,11 @@
 // Rows 2.40 to 2.42: inside the car, seen from its nose towards the back. First the two front seats, the wheel that turns by itself, the buckled belt round nobody, and your head between the seats.
 // Then between the seats to the back bench: you, and Tekedra Mawakana, who looks out of the window and counts down on her fingers until you say it.
 import {
-  art, blob, circlePts, form, halo, limb, lin, memo, mix, orb, osc, personF, plate, prng, q4, rrPts, s2, sh, spoken, type, words, xo,
+  art, bk, blob, circlePts, clamp, form, halo, limb, lin, memo, mix, orb, osc, personF, plate, prng, q4, rrPts, s2, sh, spoken, type, words, xo,
 } from '../../../../bausatz/index.mjs';
-import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
+import { mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { WHO } from './look.mjs';
+import { jointedArm } from './s2b_arms.mjs';
 import { box, contact, gloom, heard, inside, placed, put, ramp, way } from './s2b_parts.mjs';
 
 const times = (s) => {
@@ -83,38 +84,37 @@ export function backBench(ctx, t, s, { names = true } = {}) {
   form(ctx, (q) => q.roundRect(1240, 600, 640, 190, 30), '#38224a', sh(0, 596, 0, 700, '#a5687c', 0.4));
   inside(ctx, (q) => q.roundRect(-1700, 400, 2866, 1500, 46), (c) => c.drawImage(benchArt(), 960 - 1700, 440, 3400, 900));
   form(ctx, box(1160, 470, 60, 1500), null, sh(1160, 0, 1220, 0, '#140a22', 0.75));
-  // Tekedra, her head towards the window
+  // Tekedra, her head towards the window. Her right hand leaves her lap and counts, she does not even look
   contact(ctx, HERS.x - 60, 760, 330, '#1c0d22', 0.6, 0.9);
   const inhale = ramp(m.knows, m.say - 0.05, t) * (1 - ramp(m.say, m.say + 0.4, t));
   personF(ctx, HERS.x, HERS.y, HERS.h, { ...WHO.mawakana, t, sit: 1, turn: 0.92, nod: 0.12 + 0.04 * osc(t, 1, 1, 1), arms: 'none', l: 0.1, r: 1, shade: 0.8 });
-  arm3(ctx, WHO.mawakana.look, HERS, 1);
+  const count = counted(t, m);
+  lapArm(ctx, WHO.mawakana.look, HERS, 1, LAP, LAP, 0, t);
+  lapArm(ctx, WHO.mawakana.look, HERS, -1, LAP, COUNTING(count.beat), count.up, t, count.pose);
   // you hold your breath, then you say it
   contact(ctx, YOURS.x - 60, 800, 360, '#1c0d22', 0.6, 0.9);
   put(ctx, YOURS.x, YOURS.y, 1, (c) => { c.scale(1 + 0.012 * inhale, 1 + 0.022 * inhale); personF(c, 0, 0, YOURS.h, { ...WHO.you, t, sit: 1, turn: mix(0.35, 0.78, ramp(m.name, m.company, t)), nod: 0.05 + 0.2 * inhale, arms: 'none', l: 0.1, r: 1, shade: 0.9 }); });
-  arm3(ctx, WHO.you.look, YOURS, -1);
-  const count = counted(t, m);
-  const lifted = [mix(830, 720, count.up), mix(1400, 640 + 14 * Math.min(1, count.beat), count.up)];
-  raised(ctx, WHO.mawakana.look, [HERS.x - 122, 612], [HERS.x - 176, 960], lifted, 62, 310, { pose: count.pose, side: 'right', yaw: 178, pitch: 0.6, roll: -5, l: 0.12, r: 1, t });
-  const says = xo(lin(m.say - 0.16, m.say + 0.12, t));
-  const yours = [mix(560, 486, says), mix(1400, 700, says)];
-  raised(ctx, WHO.you.look, [YOURS.x + 134, 640], [YOURS.x + 226, 1010], yours, 70, 330, { pose: mixPose(POSE.relaxed, POSE.point, says), side: 'left', yaw: 164, pitch: 0.6, roll: -4, l: 0.12, r: 1, t });
+  const says = bk(lin(m.say - 0.24, m.say + 0.2, t), 1.3);
+  lapArm(ctx, WHO.you.look, YOURS, -1, LAP, LAP, 0, t);
+  lapArm(ctx, WHO.you.look, YOURS, 1, LAP, SAYING, says, t, POSE.point);
   if (names) {
     words(ctx, t, spoken(s.T, 'Tekedra', 'Mawakana', s.r('2.41') - 0.05, { 0: 'TEKEDRA', 1: 'MAWAKANA' }), 1560, 700, { size: 66, align: 'center', color: '#ffe9c8' });
     type(ctx, 'CO-CEO, WAYMO', 1560, 752, { size: 30, font: 'sans', weight: 600, sp: 3, align: 'center', color: '#e9c7c0', a: xo(lin(m.company - 0.1, m.company + 0.35, t)) });
   }
 }
-/** An arm that is held up in front of the body: the upper arm hangs down first, the forearm with its hand comes up over it */
-function raised(ctx, look, [sx, sy], elbow, palm, wide, size, options) {
-  const [coat, light, dark] = look.coat;
-  form(ctx, limb([[sx, sy], [mix(sx, elbow[0], 0.45), mix(sy, elbow[1], 0.55)], elbow], [wide, wide * 0.96, wide * 0.84]), coat, sh(sx - wide * 1.6, 0, sx + wide * 0.3, 0, dark, 0.85), sh(elbow[0] + wide, 0, sx, 0, light, 0.4));
-  hand(ctx, ...palm, size, { look, elbow, sleeve: 40, shade: 0.8, ...options });
-}
-/** The arm that only rests in the lap: s = side of the body */
-function arm3(ctx, look, { x, y, h }, side) {
+/** Where elbow and palm of somebody who sits are: units of the body away from the middle line and above the feet. yaw as in hand() */
+const LAP = { elbow: [144, 388], palm: [50, 264], yaw: 165 };
+const COUNTING = (beat) => ({ elbow: [158, 400], palm: [212, 562 - 12 * Math.min(1, beat)], yaw: 178 });
+const SAYING = { elbow: [160, 404], palm: [168, 566], yaw: 164 };
+/** One arm of somebody who sits, side = −1 | 1 of the body: it goes in an arc from one place to the other, u 0..1, and its hand takes on the pose */
+function lapArm(ctx, look, { x, y, h }, side, from, to, u, t, pose = POSE.rest) {
   const k = h / 1000;
-  const [coat, light, dark] = look.coat;
-  const from = [x + side * 104 * k, y - 545 * k];
-  form(ctx, limb([from, [x + side * 150 * k, y - 380 * k], [x + side * 120 * k, y - 220 * k]], [48 * k, 46 * k, 42 * k], 30), coat, sh(from[0] + 60 * k, 0, from[0] - 20 * k, 0, side > 0 ? light : coat, side > 0 ? 0.8 : 0), sh(from[0] - 60 * k, 0, from[0] + 10 * k, 0, dark, side > 0 ? 0.3 : 0.9));
+  const at = (a, b, bow = 0) => [x + side * (mix(a[0], b[0], u) + bow * Math.sin(Math.PI * clamp(u))) * k, y - mix(a[1], b[1], u) * k];
+  jointedArm(ctx, look, {
+    shoulder: [x + side * 96 * k, y - 548 * k], elbow: at(from.elbow, to.elbow), palm: at(from.palm, to.palm, 46), wide: 44 * k, size: 146 * k,
+    sun: [1, -0.45], lit: side > 0 ? 0.8 : 0.5, shade: 0.8, over: true,
+    side: side < 0 ? 'right' : 'left', pose: mixPose(POSE.rest, pose, s2(clamp(u * 1.3 - 0.2))), yaw: mix(from.yaw, to.yaw, u), t,
+  });
 }
 export function ride(ctx, t, s) {
   const m = times(s);

@@ -3,8 +3,10 @@
 import {
   blob, flatLook, form, H, halo, limb, lin, mix, osc, personS, q4, s2, sh, type, W, xo,
 } from '../../../../bausatz/index.mjs';
+import { mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { WHO } from './look.mjs';
-import { arm, box, camera, gloom, heard, inside, onWallQuad, page, put, shadowOn, veil, way } from './s2b_parts.mjs';
+import { jointedArm } from './s2b_arms.mjs';
+import { box, camera, gloom, heard, inside, onWallQuad, page, put, shadowOn, veil, way } from './s2b_parts.mjs';
 import { danceAt, dancer } from './s2b_dancer.mjs';
 import { doorInTheHall, hallway } from './s2b_robot.mjs';
 
@@ -118,9 +120,11 @@ export function shop(ctx, t, s, { on = 1, opens = 1, board = true } = {}) {
     const press = xo(lin(m.start + 0.7, m.start + 1.3, t));
     const lean = mix(0.02, 0.1, press) + 0.012 * osc(t, 1, 0, 2.1);
     const pat = 10 * Math.max(0, osc(t, 1, 0, 6.28));
-    arm(c, WHO.you.look, [-14 - 70 * lean, -764], [-218, -872 + pat], { far: true, bend: -1, rim: -1, lit: 1 });
+    // two flat hands on the glass, one higher than the other
+    const onGlass = (shoulder, elbow, palm, side, more) => jointedArm(c, WHO.you.look, { shoulder: [shoulder[0] - 70 * lean, shoulder[1]], elbow, palm, wide: 40, size: 132, sun: [-1, -0.2], lit: 0.9, side, pose: mixPose(POSE.open, POSE.spread, 0.5), yaw: side === 'left' ? 214 : 146, t, ...more });
+    onGlass([-22, -758], [-138, -742], [-236, -894 + pat], 'left', { under: true, twist: 22 });
     personS(c, 0, 0, 1000, { ...WHO.you, t, flip: true, bow: lean, nod: 0.1, arms: 'none', r: 1, l: 0.1, shade: 1, front: 1 });
-    arm(c, WHO.you.look, [10 - 70 * lean, -762], [-236, -742 - pat], { bend: -1, rim: -1, lit: 1 });
+    onGlass([10, -752], [-66, -610], [-212, -712 - pat], 'right', { over: true, twist: 38 });
     const breath = Math.max(0, Math.sin(t * 2.1)) * press;
     halo(c, -196, -880, 92, '#ffffff', 0.5 * breath, { flat: 1.2, grain: 0.35 });
   });
@@ -128,14 +132,22 @@ export function shop(ctx, t, s, { on = 1, opens = 1, board = true } = {}) {
   gloom(ctx, gx, gy, { near: 520, far: 1650, a: 0.5, tone: '#2a1c58' });
   if (opens < 1) veil(ctx, 1 - opens, '#0b0820');
 }
-/** The light of the bathroom door stays when the hallway sinks, tips over and is the sign above the shop */
+/** The lit door of the bathroom opens wider and wider and the street at night lies behind it. Its light tips over on the way and is the sign above the shop */
 export const doorToSign = way(0.42, 1.15, (ctx, u, { t, s, next, start }) => {
   const now = t - start;
-  const half = 0.5;
   const m = times(next);
-  if (now < half) { hallway(ctx, t, s); veil(ctx, s2(lin(0.04, 0.42, now)), '#0b0820'); } else shop(ctx, t, next, { on: s2(lin(0.85, 1.1, now)), opens: s2(lin(half, 1.0, now)) });
-  const go = q4(lin(0.12, 0.98, now));
   const [a, b, c, d] = doorInTheHall(t, s);
+  const wide = s2(lin(0.1, 0.92, now));
+  const all = [[-90, -90], [W + 90, -90], [W + 90, H + 90], [-90, H + 90]];
+  const gap = [a, b, c, d].map(([x, y], i) => [mix(x, all[i][0], wide), mix(y, all[i][1], wide)]);
+  if (wide < 1) { hallway(ctx, t, s); veil(ctx, 0.6 * s2(lin(0.04, 0.5, now)), '#0b0820'); }
+  if (wide >= 1) shop(ctx, t, next, { on: s2(lin(0.85, 1.1, now)) });
+  else if (wide > 0) {
+    const street = page(4, (q) => shop(q, t, next, { on: 0 }));
+    for (let i = 0; i < 4; i++) form(ctx, limb([gap[i], gap[(i + 1) % 4]], [15, 15], 6), '#ffe0a0');
+    inside(ctx, gap, (q) => { q.drawImage(street, 0, 0); veil(q, 1 - s2(lin(0.1, 0.42, now)), '#fff0c4'); });
+  }
+  const go = q4(lin(0.12, 0.98, now));
   const from = [d, a, b, c]; // the door lies down on its side
   const to = quadOf(viewAt(t, m), SIGN);
   const quad = from.map(([x, y], i) => [mix(x, to[i][0], go) + 90 * Math.sin(Math.PI * go) * (i < 2 ? 1 : -1), mix(y, to[i][1], go)]);
