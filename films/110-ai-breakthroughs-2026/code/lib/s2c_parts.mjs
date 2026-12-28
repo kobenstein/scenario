@@ -1,0 +1,105 @@
+// What the pictures of part 2c (2.57 to 2.79, A.01 to A.10) share. The things live in one file per place, lib/s2c_*.mjs.
+// The camera that may stand anywhere, bent pictures, arms, gloom and ways come from the parts before: metres, X right, Y up, Z towards us.
+import { art, canvas, clamp, form, freeze, H, halo, lin, memo, mix, osc, personF, q4, rgba, s2, soft, W } from '../../../../bausatz/index.mjs';
+import { arm, spreading, through, way } from './s4b_parts.mjs';
+
+export {
+  ALL, arm, between, blade, block, box, camera, contact, dim, during, gloom, hull, inside, laid, mid, onQuad, onWallQuad, quadMap, shadowOn, spreading, swelling, through, turnBy, way,
+} from './s4b_parts.mjs';
+export { numbers } from './s2c_numbers.mjs';
+
+// ── sheets: a picture that is cut or moved as a whole is painted on one of these first ──
+const SHEETS = Array.from({ length: 4 }, () => canvas());
+/** Paints draw(ctx) on sheet number i and returns it, ready for drawImage. Valid until the same number is used again */
+export function sheet(i, draw) {
+  const [picture, ctx] = SHEETS[i];
+  ctx.reset();
+  draw(ctx);
+  return picture;
+}
+
+/** The same picture in one flat colour */
+const tinted = (key, picture, colour) => memo(`2c tinted ${key} ${colour}`, () => {
+  const [flat, c] = canvas(picture.width, picture.height);
+  c.drawImage(picture, 0, 0);
+  c.globalCompositeOperation = 'source-in';
+  c.fillStyle = colour;
+  c.fillRect(0, 0, flat.width, flat.height);
+  return freeze(flat);
+});
+/**
+ * A still thing that comes into focus: focus 0 = a soft blur, 1 = sharp. Painted once each, w × h px at (x, y). dark 0..1 = how far it sinks into the shade, tone = the colour of that shade
+ * While the thing is half in focus both pictures lie over each other, that is how an eye finds an edge
+ */
+export function focused(ctx, key, x, y, w, h, focus, draw, { blur = 26, density = 1, dark = 0, tone = '#15143c' } = {}) {
+  const share = clamp(focus);
+  const layers = [];
+  if (share < 1) layers.push([`${key} soft`, soft(`2c ${key}`, w, h, draw, blur, 3), 1]);
+  if (share > 0) layers.push([key, art(`2c ${key}`, w, h, draw, density), share]);
+  for (const [name, picture, a] of layers) {
+    ctx.save();
+    ctx.globalAlpha *= a;
+    ctx.drawImage(picture, x, y, w, h);
+    if (dark > 0) {
+      ctx.globalAlpha *= dark;
+      ctx.drawImage(tinted(name, picture, tone), x, y, w, h);
+    }
+    ctx.restore();
+  }
+}
+
+/** Somebody who does not know: both shoulders, both open hands and the head. u 0..1 = how far they are up. Everything else as in personF */
+export function shrug(ctx, x, y, h, { u = 0, look, lean = 0, t = 0, l = 1, r = 1, ...rest }) {
+  const up = s2(u);
+  const k = h / 1000;
+  ctx.save();
+  personF(ctx, x, y, h, { ...rest, look, t, lean, l, r, arms: 'none', nod: mix(0, -0.35, up) });
+  ctx.translate(x, y);
+  ctx.scale(k, k);
+  for (const side of [-1, 1]) {
+    const palm = [side * mix(134, 268, up), mix(-444, -728, up) + 5 * osc(t, 1, side)];
+    arm(ctx, look, [side * 98, -768 - 34 * up], palm, {
+      bend: side, rim: side, lit: side < 0 ? l : r, shade: 0.7, turn: side > 0 ? mix(Math.PI / 2, -0.35, up) : mix(Math.PI / 2, Math.PI + 0.35, up), thumb: side,
+    });
+  }
+  ctx.restore();
+}
+
+/**
+ * A thing changes hands: from = (t, s) => [x, y, w] where it is in the old picture, to = (t, next) => [x, y, w] where it is in the new one. It flies there, and the new world opens out of it.
+ * ring(x, y, w, e) = its outline, e 0..1 = how far it has flown · glare = the colour it glows in while it changes · fly, open = shares of the way in which it flies and in which the world opens · arc = px it rises on its way
+ */
+export const carried = (lead, dur, { from, to, ring, glare = null, fly = 0.62, open = [0.4, 1], arc = 0, shine = 0, old = null }) => way(lead, dur, (ctx, u, { before, after, t, s, next }) => {
+  if (old) old(ctx, t, s); // the old picture without the thing that has left it
+  else before(ctx);
+  const [a, b] = [from(t, s), to(t, next)];
+  const e = q4(lin(0, fly, u));
+  const [x, y, w] = [mix(a[0], b[0], e), mix(a[1], b[1], e) - arc * Math.sin(Math.PI * e), Math.exp(mix(Math.log(a[2]), Math.log(b[2]), e))];
+  const k = w / b[2];
+  const wide = q4(lin(open[0], open[1], u));
+  if (shine > 0) halo(ctx, x, y, w * 1.4, glare ?? '#ffffff', shine * lin(0, 0.2, u) * (1 - wide));
+  through(ctx, spreading(ring(x, y, w, e), wide), sheet(0, (c) => {
+    c.save();
+    c.translate(x - b[0] * k, y - b[1] * k);
+    c.scale(k, k);
+    after(c);
+    c.restore();
+    const veil = glare ? 1 - s2(lin(0.15, 0.75, u)) : 0;
+    if (veil > 0) form(c, [[0, 0], [W, 0], [W, H], [0, H]], rgba(glare, Math.round(100 * veil) / 100));
+  }), lin(0, 0.06, u));
+});
+
+/** A straight tube between two places on the screen, w px thick: one light along its upper left side */
+export function tube(ctx, [ax, ay], [bx, by], w, [base, lit, dark], ...steps) {
+  const long = Math.hypot(bx - ax, by - ay) || 1;
+  const [nx, ny] = [(-(by - ay) / long) * (w / 2), ((bx - ax) / long) * (w / 2)];
+  form(ctx, [[ax + nx, ay + ny], [bx + nx, by + ny], [bx - nx, by - ny], [ax - nx, ay - ny]], base, ...steps);
+  const strip = (from, to, colour, a) => {
+    ctx.save();
+    ctx.globalAlpha *= a;
+    form(ctx, [[ax + nx * from, ay + ny * from], [bx + nx * from, by + ny * from], [bx + nx * to, by + ny * to], [ax + nx * to, ay + ny * to]], colour);
+    ctx.restore();
+  };
+  strip(1, 0.35, dark, 0.8);
+  strip(-0.35, -0.75, lit, 0.95);
+}
