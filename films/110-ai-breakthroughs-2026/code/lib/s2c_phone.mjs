@@ -1,11 +1,11 @@
 // A.03 and A.04: your phone, as high as the picture, rings while your other hand still holds the balloon on its rope. The golden button grows until it can carry its word, and the thumb takes the call.
-import { art, circlePts, form, halo, lin, limb, mix, orb, q4, rgba, s2, sh, soft } from '../../../../bausatz/index.mjs';
+import { art, circlePts, form, H, halo, lin, limb, mix, orb, q4, rgba, s2, sh, soft, W, xo } from '../../../../bausatz/index.mjs';
 import { hand, POSE } from '../../../../bausatz/hands.mjs';
 import { balloon } from './balloon.mjs';
 import { GOLD, WHO } from './look.mjs';
 import { call, inHand, TAKE } from './phone.mjs';
 import { meadowBehind, meadowOf } from './s2c_meadow.mjs';
-import { graded, sheet, spreading, through, way } from './s2c_parts.mjs';
+import { graded, sheet, through, way } from './s2c_parts.mjs';
 
 const SIZE = 1180; // the length of the hand: the phone is .8 of it
 const AT = [1010, 486];
@@ -122,14 +122,26 @@ function itRings(ctx, t, s) {
   ctx.restore();
 }
 
-/** A.02 → A.03: the balloon shrinks and is the round picture of the caller */
+/** A.02 → A.03: the balloon shrinks, the ring of the caller closes about it, and then that ring opens once, outwards, over the whole picture: in it is the phone */
 export const balloonToCaller = way(0.6, 1.2, (ctx, u, { after, t, s, next }) => {
   const e = q4(lin(0, 0.62, u));
   const [fx, fy] = onPhone(FACE, t, next);
   const [bx, by] = onPhone([FACE[0], FACE[1] + 74], t, next);
   meadowOf(ctx, t, s, [bx, by, (26 * 152 * SIZE) / 360 / 1000, e]);
-  const round = q4(lin(0.42, 0.66, u)); // its round frame closes about it, then the new picture grows out of that
-  if (round <= 0) return;
-  const wide = q4(lin(0.6, 1, u));
-  through(ctx, spreading(circlePts(fx, fy, (FACE[2] / 2) * (SIZE / 1000) * mix(1.9, 1, round), 80), wide), sheet(0, after), lin(0.42, 0.56, u));
+  const come = lin(0.36, 0.6, u);
+  if (come <= 0) return;
+  const own = (FACE[2] / 2) * (SIZE / 1000); // px, the ring where it sits on the phone
+  const open = lin(0.62, 0.97, u) ** 1.7;
+  const far = Math.max(...[[0, 0], [W, 0], [0, H], [W, H]].map(([x, y]) => Math.hypot(x - fx, y - fy))) + 40;
+  const r = open > 0 ? Math.exp(mix(Math.log(own), Math.log(far), open)) : own * mix(3, 1, xo(come));
+  // never larger than the round picture before it opens: nothing of the phone may be seen yet
+  through(ctx, circlePts(fx, fy, Math.max(own, open > 0 ? r : 0), 120), sheet(0, after), s2(lin(0.46, 0.6, u)));
+  ctx.save();
+  ctx.globalAlpha *= s2(lin(0, 0.35, come)) * (1 - s2(lin(0.45, 1, open)));
+  ctx.lineWidth = 5 * (SIZE / 1000) * mix(1, 3, open);
+  ctx.strokeStyle = GOLD.core;
+  ctx.beginPath();
+  ctx.arc(fx, fy, r, 0, 7);
+  ctx.stroke();
+  ctx.restore();
 });

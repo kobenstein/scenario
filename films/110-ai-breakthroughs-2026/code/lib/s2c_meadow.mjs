@@ -39,8 +39,8 @@ const near = () => soft('2c meadow near', W + 200, 420, (c) => {
   for (const [x, y] of [[300, 150], [980, 210], [1240, 130]]) form(c, circlePts(x, y, 20, 16), '#a5793a', sh(x, y - 26, x, y + 10, '#ffe39a', 0.8));
 }, 5);
 
-/** They come over the meadow to the ladder: when each arrives there, how fast, who. The last one is the slowest */
-const FOLK = Array.from({ length: 13 }, (_, i) => ({ who: crowd(i * 3 + 1), at: 0.5 + 0.44 * i, speed: 1.15 + 0.14 * ((i * 5) % 4), lane: 0.35 * (((i * 7) % 5) - 2), tall: 1.62 + 0.05 * ((i * 3) % 5) }));
+/** They come over the meadow to the ladder: when each arrives there, how fast, who. The last one is the slowest, and nobody stands before her any more when she gets there */
+const FOLK = Array.from({ length: 10 }, (_, i) => ({ who: crowd(i * 3 + 1), at: 0.5 + 0.44 * i, speed: 1.15 + 0.14 * ((i * 5) % 4), lane: 0.35 * (((i * 7) % 5) - 2), tall: 1.62 + 0.05 * ((i * 3) % 5) }));
 const LADDER = [AT.x + B.ladder * AT.k, 822]; // foot of the ladder on the screen
 const UP = 0.95; // seconds on the ladder, times speed
 const DOOR = [1500, HORIZON + 4]; // where they come out of the house
@@ -63,10 +63,11 @@ function walkers(ctx, t, s, behind) {
     const u = lin(0, stick ? 4.6 : 9, left);
     const climbing = lin(0, -UP, left);
     if (u >= 1 || (climbing > 0.72) !== behind) continue;
-    const [x, y, k] = pathAt(Math.min(1, u), lane * lin(0, 0.12, u));
+    const beside = lane * lin(0, 0.12, u);
+    const [x, y, k] = pathAt(Math.min(1, u), beside);
     const h = tall * mix(k, AT.k, climbing);
     const walked = left * 1.5;
-    const flip = pathAt(Math.min(1, u + 0.02), lane)[0] < x;
+    const flip = climbing > 0 || pathAt(Math.min(1, u + 0.02), beside)[0] < x; // on the ladder everybody looks at the basket
     const shade = [x - (AT.x - x) * 0.34, y];
     form(ctx, [[x - 0.13 * h, y], [x + 0.13 * h, y], [shade[0] + 0.24 * h, y + 0.34 * h], [shade[0] - 0.1 * h, y + 0.34 * h]], rgba('#22321f', 0.42 * (1 - climbing)));
     ctx.save();
@@ -119,6 +120,9 @@ function holder(ctx, t, grip, pull) {
 
 /** We step back slowly, so that the whole balloon comes into the picture. How much larger everything still is */
 const backAt = (t, s) => 1.22 - 0.22 * lin(s.a - 0.6, s.b + 0.1, t);
+/** From the middle of the row on we go to the ladder, 0..1: there one after the other climbs in, and the last one comes with her stick. When everybody is in and the balloon pulls, we begin to go back again */
+const closeTo = (t, s) => s2(lin(s.a + 1.3, s.w('everybody') - 0.7, t)) * (1 - s2(lin(s.w('everybody') + 0.2, s.b + 0.3, t)));
+const CLOSE = [1.52, 560, 742]; // how much larger everything is there, and the point that stays where it is
 const HOUR = { x: 1180, y: 380, r: 1250, near: '#ece0d2', far: '#5e4678' };
 /**
  * away = [x, y of the foot, px per metre, share 0..1 of the way there]: the balloon is on its way into the phone (A.02 → A.03)
@@ -131,11 +135,14 @@ function forEverybody(ctx, t, s, away = null, steps = null) {
   const last = s.w('everybody') + 0.05;
   const strain = q4(lin(last - 0.1, last + 0.7, t));
   const round = (z, x, y) => { ctx.translate(x, y); ctx.scale(z, z); ctx.translate(-x, -y); };
+  const share = away ? away[3] : 0;
+  const close = closeTo(t, s) * (1 - share); // on the way into the phone we are far away again
+  const goClose = (much = 1) => round(CLOSE[0] ** (close * much), CLOSE[1], CLOSE[2]);
   ctx.save();
   if (steps) round(...steps.back);
+  goClose();
   round(backAt(t, s), 960, HORIZON);
   ctx.drawImage(sky(), -40 - 8 * drift, -10);
-  const share = away ? away[3] : 0;
   const k = share ? Math.exp(mix(Math.log(AT.k), Math.log(away[2]), share)) : AT.k;
   const x = mix(AT.x, away ? away[0] : AT.x, share);
   const base = mix(AT.y - 26 - 0.5 * lift - 22 * strain, away ? away[1] : 0, share);
@@ -148,12 +155,13 @@ function forEverybody(ctx, t, s, away = null, steps = null) {
   ctx.save();
   if (steps) round(...steps.front);
   ctx.save();
+  goClose();
   round(backAt(t, s), 960, HORIZON);
   // the long shadow of basket and balloon falls towards us
   form(ctx, (q) => q.ellipse(x, 868, 420, 90, 0, 0, 7), null, (c) => halo(c, x, 868, 330, '#1c2c22', 0.85, { op: 'source-over', flat: 0.2 }));
   const boarded = FOLK.filter((one) => (s.a + 0.2 + one.at - t) * one.speed <= -UP).length;
   const seats = [[1.5, WHO.kyra], [-1.55, crowd(4)], [-0.9, crowd(1)], [0.86, crowd(7)], [0.2, crowd(10)], [-0.3, crowd(13)], [1.2, crowd(16)], [-1.25, crowd(19)]];
-  const inside = seats.slice(0, Math.min(seats.length, 1 + Math.floor(boarded * 0.62)));
+  const inside = seats.slice(0, Math.min(seats.length, 1 + Math.floor(boarded * 0.7)));
   walkers(ctx, t, s, true);
   balloon(ctx, x, base, k, {
     t, sway, l: 0.35, r: 0.9, sun: '#fff4c4', flame: 0.35 + 0.2 * Math.sin(t * 3.1) ** 2 + 0.4 * strain, glow: 0.42, ladder: 3,
@@ -167,6 +175,7 @@ function forEverybody(ctx, t, s, away = null, steps = null) {
   form(ctx, limb([grip[1], [1500, 930], [1490, 1130]], [4, 5, 5]), '#a87b45');
   holder(ctx, t, grip, strain * 1.4 + 0.2 * Math.sin(t * 1.25));
   ctx.restore();
+  goClose(1.5); // it is nearer to us, so it goes by faster
   ctx.drawImage(near(), -100 - 26 * drift + 3 * osc(t, 1), 760, W + 200, 420);
   ctx.restore();
 }

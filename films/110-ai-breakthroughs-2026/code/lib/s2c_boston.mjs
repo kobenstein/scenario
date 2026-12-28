@@ -3,7 +3,7 @@
 import { art, blob, form, H, halo, limb, lin, mix, mixHex, orb, osc, prng, q4, rrPts, sh, soft, type, W } from '../../../../bausatz/index.mjs';
 import { folder } from './files.mjs';
 import { bow, line } from './line.mjs';
-import { byTheWindow, GLASS } from './s2c_sill.mjs';
+import { beforeTheWindow, byTheWindow, GLASS, glassAt } from './s2c_sill.mjs';
 import { box, camera, graded, inside, sheet, spreading, through, way } from './s2c_parts.mjs';
 
 /** The opening of the window on the screen: x, y, w, h */
@@ -116,14 +116,42 @@ function house(ctx, t, s, { only = null } = {}) {
   ctx.restore();
 }
 
-/** 2.66 → 2.67: her window becomes the window in Boston. The frame stays, the sash goes up, and brick grows round it */
-export const windowToWindow = way(0.4, 1.1, (ctx, u, { before, after, t, s }) => {
-  before(ctx);
-  const [a, b] = [GLASS.map((v, i) => (i > 1 ? v * 1.06 : v)), OPEN];
+/** What stands before her window, in the light of the finished picture, moved past us: zoom about the middle of the window, then dx, dy px */
+function goingPast(ctx, t, s, what, zoom, dx, dy) {
+  const shape = sheet(2, (c) => beforeTheWindow(c, t, s, what));
+  const cut = sheet(3, (c) => {
+    byTheWindow(c, t, s, { alone: what !== 'her' });
+    c.globalCompositeOperation = 'destination-in';
+    c.drawImage(shape, 0, 0);
+  });
+  const [x, y] = [GLASS[0] + GLASS[2] / 2, GLASS[1] + GLASS[3] / 2];
+  ctx.drawImage(cut, x - x * zoom + dx, y - y * zoom + dy, W * zoom, H * zoom);
+}
+/** 2.66 → 2.67: we go past her and past the curtain up to her window, and it becomes the window in Boston. The frame stays, the sash goes up, and brick grows round it. All of that is behind her until she has left the picture */
+export const windowToWindow = way(0.4, 1.1, (ctx, u, { after, t, s }) => {
+  herWindowOpens(ctx, u, after, t, s);
+  const past = lin(0, 0.62, u) ** 1.9;
+  if (past >= 1) return;
+  goingPast(ctx, t, s, 'board', 1 + 0.6 * past, -290 * past, 640 * past);
+  goingPast(ctx, t, s, 'curtain', 1 + 0.7 * past, 620 * past, 0);
+  goingPast(ctx, t, s, 'her', 1 + 1.15 * past, -1000 * past, 460 * past);
+});
+function herWindowOpens(ctx, u, after, t, s) {
+  const [a, b] = [glassAt(t, s), OPEN];
   const e = q4(lin(0, 0.72, u));
   const [x, y, w, h] = a.map((v, i) => mix(v, b[i], e));
   const [kx, ky] = [w / b[2], h / b[3]];
-  const old = sheet(1, (c) => byTheWindow(c, t, s, { empty: true })); // only the window: she stays on her side of it
+  const old = sheet(1, (c) => byTheWindow(c, t, s, { empty: true, board: false })); // only the window: she stays on her side of it
+  // the whole wall moves with its window. Above and to the right it goes on as its own mirror image
+  const k = w / a[2];
+  const [left, top] = [x - a[0] * k, y - a[1] * k];
+  for (const [fx, fy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+    ctx.save();
+    ctx.translate(left + (fx < 0 ? 2 * W * k - 2 : 0), top + (fy < 0 ? 2 : 0));
+    ctx.scale(fx * k, fy * k);
+    ctx.drawImage(old, 0, 0);
+    ctx.restore();
+  }
   const fresh = sheet(0, after);
   const grow = q4(lin(0.12, 0.94, u));
   const placed = (c) => { c.translate(x - b[0] * kx, y - b[1] * ky); c.scale(kx, ky); c.drawImage(fresh, 0, 0); };
@@ -132,7 +160,6 @@ export const windowToWindow = way(0.4, 1.1, (ctx, u, { before, after, t, s }) =>
   const shut = h * (1 - up);
   if (shut < 2) return;
   ctx.save();
-  ctx.globalAlpha *= lin(0, 0.1, u); // at first it is still the window she sits at
   inside(ctx, box(x, y, w, shut), (c) => { // the lower edge of the old pane is on its way up
     c.translate(x - a[0] * (w / a[2]), y - a[1] * (h / a[3]) - h * up * 0.5);
     c.scale(w / a[2], h / a[3]);
@@ -140,4 +167,4 @@ export const windowToWindow = way(0.4, 1.1, (ctx, u, { before, after, t, s }) =>
   });
   form(ctx, box(x, y + shut - 26, w, 30), '#d9c6b8', sh(x + w / 2, y + shut + 8, x + w / 2, y + shut - 30, '#fff3d6', 0.8));
   ctx.restore();
-});
+}

@@ -8,7 +8,7 @@ import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { kyraF } from './kyra.mjs';
 import { WHO } from './look.mjs';
 import { lying } from './phone.mjs';
-import { dusk, gloom, graded, inside, onWallQuad, sheet, way } from './s2c_parts.mjs';
+import { box, dusk, gloom, graded, inside, onWallQuad, sheet, way } from './s2c_parts.mjs';
 
 // ── 2.66 ──
 /** Her window on the screen, x, y, w, h of the glass, and the phone where it comes to lie: middle of its underside and length */
@@ -61,14 +61,37 @@ const curtain66 = () => soft('2c sill curtain', 420, 1200, (c) => {
 
 const ROSE = { x: 1180, y: 420, r: 1200, near: '#fbf4ee', far: '#7a6284' };
 export const byTheWindow = graded(herSill, ROSE);
-/** empty = only the room and its window, without her and her phone · beyond(c) paints over what lies behind the glass, bars 0..1 = how far the bars and the board of the window are there, low = px she and her phone still are below their place */
-function herSill(ctx, t, s, { empty = false, beyond = null, bars = 1, low = 0 } = {}) {
-  const lay = s.w('stopped');
+/** Where her window stands on the screen, the slow drift of the camera included: x, y, w, h */
+export function glassAt(t, s) {
+  const drift = lin(s.a - 0.6, s.b, t);
+  const own = 1.02 + 0.045 * drift;
+  return [1084 - 52 * drift + (GLASS[0] - 1060) * own, 500 + (GLASS[1] - 500) * own, GLASS[2] * own, GLASS[3] * own];
+}
+/** Only what stands between us and the window, on an empty sheet and without the light of the hour: what = 'her', 'board' with her phone on it, or 'curtain' */
+export const beforeTheWindow = (ctx, t, s, what) => herSill(ctx, t, s, { only: what });
+/** empty = only the room and its window, without her and her phone · alone = everything but her · board: false = without the board too · only = see beforeTheWindow · beyond(c) paints over what lies behind the glass, bars 0..1 = how far the bars and the board of the window are there, low = px she and her phone still are below their place */
+function herSill(ctx, t, s, { empty = false, alone = false, board = true, only = null, beyond = null, bars = 1, low = 0 } = {}) {
   const drift = lin(s.a - 0.6, s.b, t);
   ctx.save();
   ctx.translate(1084 - 52 * drift, 500);
   ctx.scale(1.02 + 0.045 * drift, 1.02 + 0.045 * drift);
   ctx.translate(-1060, -500);
+  const wanted = (what) => (only ? only === what : !empty);
+  if (!only) theWindow(ctx, drift, beyond, bars, board);
+  if (only === 'board') inside(ctx, BOARD, (c) => c.drawImage(sill(), -40, -40));
+  ctx.save();
+  ctx.translate(-0.5 * low, low);
+  if (!only && !empty) halo(ctx, 640, 1060, 760, '#1d1520', 0.75, { op: 'source-over', flat: 0.34 });
+  if (wanted('board')) lying(ctx, ...phoneAt(t, s), { above: 24, l: 0.3, r: 0.7, top: 0.9 });
+  if (wanted('her') && !alone) herself(ctx, t, s);
+  ctx.restore();
+  if (wanted('curtain')) ctx.drawImage(curtain66(), 1610 + 0.5 * low + 6 * Math.sin(t * 0.9), -40, 420, 1200);
+  ctx.restore();
+}
+/** The two parts of sill(): the bars before the glass, and below them the board */
+const [BARS, BOARD] = [box(-40, -60, W + 80, GLASS[1] + GLASS[3] + 60), box(-40, GLASS[1] + GLASS[3], W + 80, 400)];
+/** The garden behind the glass, the wall, the bars and, unless board is false, the board */
+function theWindow(ctx, drift, beyond, bars, board) {
   const [vx, vy, vw, vh] = [GLASS[0] - 18 + 10 * drift, GLASS[1] - 2, GLASS[2] + 36, GLASS[3] + 4];
   ctx.save(); // above it the same sky once more, mirrored, a little under the first so that no seam is left
   ctx.beginPath();
@@ -88,28 +111,22 @@ function herSill(ctx, t, s, { empty = false, beyond = null, bars = 1, low = 0 } 
   ctx.drawImage(wall66(), -40, -40);
   ctx.save();
   ctx.globalAlpha *= bars;
-  ctx.drawImage(sill(), -40, -40);
+  if (board) ctx.drawImage(sill(), -40, -40);
+  else inside(ctx, BARS, (c) => c.drawImage(sill(), -40, -40));
   ctx.restore();
-  if (empty) {
-    ctx.restore();
-    return;
-  }
-  const down = q4(lin(lay - 0.75, lay - 0.05, t));
+}
+/** Her phone while she lays it down: x, y, length */
+const phoneAt = (t, s) => [PHONE[0], PHONE[1] - 26 * (1 - q4(lin(s.w('stopped') - 0.75, s.w('stopped') - 0.05, t))), PHONE[2]];
+/** Kyra in her chair, from behind: she fills the left side */
+function herself(ctx, t, s) {
+  const lay = s.w('stopped');
   const away = q4(lin(lay + 0.42, lay + 1.5, t));
-  const [px, py, long] = [PHONE[0], PHONE[1] - 26 * (1 - down), PHONE[2]];
-  // Kyra in her chair, from behind: she fills the left side
+  const [px, py] = phoneAt(t, s);
   const k = 1.5;
   const [kx, ky] = [570, 1490];
   const unit = ([x, y]) => [(x - kx) / k, (y - ky) / k];
-  ctx.save();
-  ctx.translate(-0.5 * low, low);
-  halo(ctx, 640, 1060, 760, '#1d1520', 0.75, { op: 'source-over', flat: 0.34 });
-  lying(ctx, px, py, long, { above: 24, l: 0.3, r: 0.7, top: 0.9 });
   const palm = [mix(px - 76, kx + 214 * k, away), mix(py - 26, ky - 382 * k, away)];
   kyraF(ctx, kx, ky, 1000 * k, { t, back: 1, turn: mix(0.7, 0.42, away), away: 1, nod: mix(-0.35, 0.16, away), hands: [[-216, -378], unit(palm)], l: 0.35, r: 1, shade: 0.75, rim: '#ffe6d2' });
-  ctx.restore();
-  ctx.drawImage(curtain66(), 1610 + 0.5 * low + 6 * Math.sin(t * 0.9), -40, 420, 1200);
-  ctx.restore();
 }
 /** 2.65 → 2.66: we go backwards, and the field lies outside her window: she sits before it. Then only the garden is left of it */
 export const backToHer = way(0.55, 1.15, (ctx, u, { before, t, next }) => {
