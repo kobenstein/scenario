@@ -1,6 +1,6 @@
 // S.11 and S.12: the room of the beginning, this time out of your own eyes. The doctor turns the screen towards you. On the page where her face would be NORMAL gathers, then its letters let go of each other and fall.
 import {
-  art, clamp, flatLook, H, halo, lin, mix, osc, s2, scaled, soft, type, W, widthOf,
+  art, clamp, flatLook, form, H, halo, lin, mix, osc, rgba, s2, scaled, soft, type, W, widthOf,
 } from '../../../../bausatz/index.mjs';
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { doctor, FROM, fromCouch, onPage, page, PAGE_RATIO } from './clinic.mjs';
@@ -66,14 +66,28 @@ function looseLetters(ctx, x, y, w, t, m) {
   });
 }
 
+/** As long as the screen is turned away it is the only lamp in the room: it shines on her, on the wall and on the desk, and jumps a little with every slice she looks at. Coordinates of FROM */
+function readingLight(c, t, m, off) {
+  if (off <= 0) return;
+  const [mx, my] = FROM.pt(1.5, 1.5, 2.5);
+  const beat = Math.max(0, t - m.a) / 0.42;
+  const level = (n) => 0.74 + 0.26 * Math.abs(Math.sin(n * 2.4 + 0.6));
+  const slice = mix(level(Math.floor(beat)), level(Math.floor(beat) + 1), s2(lin(0.8, 1, beat % 1)));
+  gloom(c, mx + 210, my + 60, { a: 0.85 * off, near: 170, far: 980, tone: '#152a44' });
+  halo(c, mx + 330, my - 30, 600, '#bfe4ff', 0.95 * off * slice, { grain: 0.3 }); // on the wall behind her
+  halo(c, mx + 60, my + 175, 330, '#bfe4ff', 0.8 * off * slice, { flat: 0.16, grain: 0.25 }); // on the desk
+  const tip = (up) => FROM.pt(1.5 - 0.39 * Math.cos(2.62), 1.5 + up * 0.25, 2.5 - 0.39 * Math.sin(2.62));
+  form(c, [tip(1), [tip(1)[0] + 7, tip(1)[1] - 2], [tip(-1)[0] + 7, tip(-1)[1] + 2], tip(-1)], rgba('#e4f5ff', off * lin(0.9, 1, off))); // the edge of the glass
+}
 export function roomScene(ctx, t, s) {
   const m = times(s);
   const turns = lin(m.turns, m.you, t); // fromCouch eases it
   const swing = s2(turns);
   const near = s2(lin(m.close, m.settled - 0.35, t)); // the camera goes up to her page
   const { x, y, h, w, page: at } = herPlace();
-  const k = Math.exp(Math.log(5.6) * near) * (1 + 0.07 * lin(m.a - 0.5, m.close, t) ** 1.2);
-  const to = [mix(at[0], 960, near), mix(at[1], 452, near)];
+  const k = Math.exp(mix(Math.log(1.28), Math.log(5.6), near)) * (1 + 0.07 * lin(m.a - 0.5, m.close, t) ** 1.2);
+  const to = [mix(1400, 960, near), mix(300, 452, near)];
+  const off = (1 - s2(lin(0, 0.6, swing))) * (1 - near);
   const rustle = 0.45 * s2(lin(m.crinkle - 0.1, m.crinkle + 0.06, t)) * (1 - s2(lin(m.crinkle + 0.75, m.crinkle + 1.15, t)));
   const zoomed = (draw) => {
     ctx.save();
@@ -86,13 +100,14 @@ export function roomScene(ctx, t, s) {
   const blurred = s2(lin(0.04, 0.5, near));
   zoomed((c) => {
     if (blurred < 1) fromCouch(c, t, { swing: turns, on: 1, picture, rustle, press: PRESS });
+    readingLight(c, t, m, off);
     c.globalAlpha *= blurred;
     if (blurred > 0) c.drawImage(soft('5 room far', W, H, (q) => fromCouch(q, 0, { swing: 1, on: 1, picture, press: PRESS }), 5, 2), 0, 0, W, H);
   });
 
   // she stands beside the desk and pulls the screen round by its edge
   const [fx, fy, high, paper] = [to[0] + (x - at[0]) * k, to[1] + (y - at[1]) * k, h * k, w * k];
-  const pulls = s2(lin(m.turns - 0.4, m.turns - 0.05, t)) * (1 - s2(lin(m.you - 0.05, m.you + 0.45, t)));
+  const pulls = s2(lin(m.turns - 0.7, m.turns - 0.05, t)) * (1 - s2(lin(m.you - 0.05, m.you + 0.45, t)));
   const lines = lin(m.write, m.write + 0.35, t);
   const settle = lin(m.write + 0.25, m.settled, t);
   const written = t < m.loose - 0.2;

@@ -2,6 +2,7 @@
 import {
   H, halo, lin, mix, osc, personS, s2, scaled, stage, W,
 } from '../../../../bausatz/index.mjs';
+import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { field, folder, GRID, heaven, TOP } from './files.mjs';
 import { dressed } from './hook_archive.mjs';
 import { line, lit } from './line.mjs';
@@ -64,10 +65,12 @@ function you(ctx, t, m) {
   const { look, hair } = dressed('you', 0.25, '');
   const inhale = s2(lin(m.own - 0.2, m.scan + 0.2, t)) * (1 - s2(lin(m.nothing + 0.05, m.nothing + 1.1, t)));
   const shift = 10 * inhale;
+  // the arm comes from behind your body, bent at the elbow, and the hand lies over the upper edge of the folder
+  const at = [1122, 574 - 0.5 * shift];
+  halo(ctx, at[0] + 10, at[1] + 60, 170, '#1a1d55', 0.6, { op: 'source-over', grain: 0.2, flat: 0.6 });
+  hand(ctx, ...at, 270, { look, side: 'left', pose: mixPose(POSE.rest, POSE.fold, 0.35 + 0.25 * inhale), yaw: 180, pitch: -18, roll: -72, elbow: [1610, 860], l: 0.75, r: 0.15, top: 0.7, shade: 0.85 });
   scaled(ctx, YOU.x, YOU.y, YOU.h / 1000, (c) => {
     c.scale(-1, 1);
-    const hand = [330, -742 - 0.3 * shift];
-    arm(c, look, [18, -764 - 0.6 * shift], hand, { far: true, bend: 1, rim: 1, lit: 0.55, turn: 0.25 });
     c.save();
     c.translate(0, -0.9 * shift);
     personS(c, 0, 0, 1000, { look, hair, t, arms: 'none', nod: 0.16 + 0.05 * (1 - inhale), l: 0.12, r: 0.8, shade: 0.9 });
