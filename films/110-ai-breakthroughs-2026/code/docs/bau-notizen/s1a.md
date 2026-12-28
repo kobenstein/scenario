@@ -31,7 +31,7 @@ Licht und wohin sein Schatten fällt · vorn angeschnitten · wohin der Boden l�
 | 1.25 | hohes Fenster links, Lichtbahn auf dem Stein, Sockel und Leute werfen Schatten nach rechts | der Stein selbst riesig vorn | Steinplatten laufen zu den Waden | auf Höhe des Sockels | Sandstein |
 | 1.26, 1.27 | dieselbe Sonne von links, Rillen haben Schatten, Köpfe werfen Schatten von links oben | die Ränder des Steins, Karten rechts | der Stein ist der Boden | senkrecht von oben | heller Kalk auf dunklem Oliv |
 | 1.28 | das Tablet, Schatten von euch groß an der Decke | eure Schultern von hinten | Zimmer hinter dem Tablet | über die Schulter | Nachtblau |
-| 1.29 | Morgensonne durch zwei Sprossenfenster, das Blatt liegt sonst im Lavendelschatten, Laub bewegt sich darin | das Ende des Stifts | das Blatt läuft zum Horizont | schräg von oben | Lavendel mit warmen Lichtfeldern |
+| 1.29 | Morgensonne von links mit einer einzigen schrägen Kante, das Blatt hat Ränder und hochgebogene Ecken | das Ende des Stifts, die Blattecke | dunkler Tisch läuft zum Horizont | schräg von oben | warmes Papier auf Pflaume |
 | 1.30, 1.31 | dieselbe Sonne, alles wirft Schatten nach rechts unten | Blattkante, Radiergummi | das Blatt | senkrecht von oben | Papier und Gold |
 | 1.32 bis 1.34 | Sonne von links zwischen den Säulen, Säulenschatten als Streifen auf dem Boden | Säule links, Schulter des ersten Mathematikers | Fliesen laufen in den Gang | Augenhöhe, Fluchtpunkt | Rosé-Terrakotta, Säulen in Tiefgrün |
 

@@ -136,7 +136,7 @@ const desk = () => soft('1a desk', W + 160, 560, (c) => {
 }, 16, 3);
 const DIM = '#7f79a0'; // white paper where the sun does not reach it
 const inShade = () => art('1a sheet in the shade', W, H, (c) => form(c, box(0, 0, W, H), DIM, sh(-260, -100, 900, 560, '#b0a9c9', 0.85), sh(W + 160, H + 100, 700, 340, '#5f588c', 0.5)), 1);
-const inSun = () => art('1a sheet in the sun', W, H, (c) => form(c, box(0, 0, W, H), '#ffdfb0', sh(-200, -60, 1000, 560, '#fff4da', 0.9), sh(W + 200, H + 100, 900, 480, '#eeab8c', 0.75)), 1);
+const inSun = () => art('1a sheet in the sun', W, H, (c) => form(c, box(0, 0, W, H), '#e6c69e', sh(-200, -60, 1000, 560, '#f6e2c2', 0.9), sh(W + 200, H + 100, 900, 480, '#c98d80', 0.75)), 1);
 /** The sheet lies on a dark table, its two corners towards us are bent up */
 const SHEET = { x0: -4.3, x1: 8.95, z0: -2.42, z1: 2.72, bent: 0.62 };
 const CORNERS = [[SHEET.x1, -1], [SHEET.x0, 1]]; // [X, which way the sheet lies from there]

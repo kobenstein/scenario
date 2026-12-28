@@ -69,7 +69,7 @@ Zeiten in Filmsekunden. Seite = wo es im Bild ist.
 | 1.26 | „scratched“ 172.6 bis 174.1 | eine Hand ritzt die Linien | Eisen auf Kalkstein, je Strich ein Kratzer | kräftig | Mitte |
 | 1.26 | 174.4 bis 176.8, alle 0.43 | vier Kopfschatten ziehen einzeln darüber, der letzte bleibt | Schritte aus vier Zeiten, Murmeln, kein Wort | leise | links nach rechts |
 | 1.26 | 176.84 | Schnitt für die Werbung | Ton endet sauber, nichts klingt darüber | leise | Mitte |
-| 1.27 | 176.9 bis 183.4 | zwei Linien ziehen Spielsteine gegeneinander | Kiesel auf Stein, schnelle Züge, zwei Tonhöhen | mittel | links und rechts |
+| 1.27 | 176.9 bis 182.9 | zwei Linien ziehen Spielsteine gegeneinander, 27 Züge streng im Wechsel, der letzte sperrt einen weißen Stein ein (182.9) | Kiesel auf Stein, schnelle Züge, zwei Tonhöhen | mittel | links und rechts |
 | 1.27 | „changing“ 180.9 bis 181.8 | die Regelkarten blättern bis 100+ | dicke Karten, Daumen über den Stapel | mittel | rechts |
 | 1.27 | „spots“ 183.5 | die Züge liegen auf den abgewetzten Stellen, Gold | Kiesel rastet ein, warmer Ton | kräftig | rechts |
 | 1.28 | 184.6 bis 185.5 | der Stein ist ein Tablet, ihr zwei rutscht von links und rechts vor das Sofa | Schall wird klein wie aus einem Lautsprecher, zweimal Polster | leise | links und rechts |
