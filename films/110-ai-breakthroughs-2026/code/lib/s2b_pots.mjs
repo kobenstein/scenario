@@ -235,7 +235,7 @@ export function insidePot(ctx, t, s) {
   form(ctx, (q) => q.ellipse(960, 1070, 1180, 300, 0, 0, 6.29), '#a35c3c', sh(960, 770, 960, 1040, '#ffe2ae', 0.85));
   const gap = mix(176, 420, parts); // back to back, they lean on each other and do not look at each other
   const huff = ramp(m.stand - 0.05, m.stand + 0.15, t) * (1 - parts);
-  for (const [kind, side, from] of [['cube', -1, 0.36], ['drop', 1, 0.14]]) { // they stand there from the first look into the pot. When they are named, each gives a small hop
+  for (const [kind, side, from] of [['cube', -1, 0.52], ['drop', 1, 0.35]]) { // they stand there from the first look into the pot. Just before they are named each gives a small hop, it lands on its sound
     const hop = 34 * Math.sin(Math.PI * lin(m.two - from, m.two - from + 0.26, t));
     const x = 960 + side * gap;
     form(ctx, (q) => blob(q, [[x - 70, 880], [x + 70, 880], [x + 110 + side * 40, 990], [x - 110 + side * 40, 990]]), 'rgba(60,22,34,0.55)');

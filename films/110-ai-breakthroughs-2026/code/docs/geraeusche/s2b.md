@@ -11,7 +11,7 @@ Zeiten in Filmsekunden. Seite = wo es im Bild ist. Der wichtigste Takt ist 2.43:
 | 2.32 | 472.0 bis 473.1 | die Cyan-Zeile fährt über alle | feines Summen, zieht von links nach rechts | mittel | links nach rechts |
 | 2.32 | 472.3 bis 473.0 | jede Nase wird golden | kleine Glockentöne in schneller Folge | leise | links nach rechts |
 | 2.32 | 473.4 bis 474.1 | die Zeile zeichnet die Ampulle, sie füllt sich | Glas singt, Flüssigkeit steigt | mittel | Mitte |
-| 2.33 | 475.4 bis 476.0 | die Kugeln springen aus dem Bild und werden Pflaster auf Oberarmen | Bälle, dann viele weiche Klapse | mittel | Mitte nach links |
+| 2.33 | 475.4 bis 476.0 | die Kugeln rutschen unten aus dem hochgezogenen Bild und werden Pflaster auf Oberarmen | Bälle, dann viele weiche Klapse | mittel | Mitte nach links |
 | 2.33 | „fine“ 477.0 | Leute auf der Bank stricken, trinken Kaffee, spielen Karten | Turnhallen-Hall, Nadeln, Karten | leise | links |
 | 2.34 | „whether“ 477.9 | wir fahren hinter das Tor, du stehst drin | Schritte und Quietschen auf Hallenboden, Netz raschelt | mittel | breit |
 | 2.34 | 479.2 | du hebst die Torwarthandschuhe | Klettband, Leder | leise | links |
