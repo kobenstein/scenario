@@ -6,6 +6,7 @@ Zeiten in Filmsekunden. Seite = wo es im Bild ist. Von 1.47 bis 1.62 bleibt alle
 |---|---|---|---|---|---|
 | 1.35 | 210.2 bis 211.5 | der gepunktete Boden wird als Bettdecke hochgezogen | große Stoffbahn, ein langer weicher Zug | kräftig | unten nach oben |
 | 1.35 | „twenty-four“ 211.1 | die 24 drückt sich als Falten ins Kissen | Daunen, dumpf | leise | Mitte |
+| 1.35 | 211.5 bis 214.5 | die Augen gehen zu, das Zimmer wird mit ihnen dunkler | ruhiger Atem, der tiefer wird | leise | Mitte |
 | 1.36 | 214.9 bis 216.4 | die Kamera schwingt hinunter, das Zimmer wird Schlaflabor | tiefer Luftzug, Neonröhre geht an | mittel | links nach Mitte |
 | 1.36 | 216.6 bis 219.4 | die Zeile wandert über die Decke, Flicken um Flicken wird golden | gleichmäßiger heller Ton, viele kleine Stoffklicks, schneller werdend | mittel | unten nach oben |
 | 1.36 | „diseases“ 219.5 | die Zeile hält an | der Ton bricht ab, kurze Stille | mittel | Mitte |
@@ -42,7 +43,7 @@ Zeiten in Filmsekunden. Seite = wo es im Bild ist. Von 1.47 bis 1.62 bleibt alle
 | 1.50 | 286.9 bis 288.0 | Blüten decken das Bild zu, darunter Samuels offene Hand über einer Blechdose mit Briefen | Blätterrauschen, dann Papier auf Blech | leise | Mitte |
 | 1.50 | „left him“ 289.4 bis 290.2 | ein Finger der anderen Hand dreht das Klinikband, SAMUEL wird SPERM CELLS: 0 | steifes Papierband reibt über Haut, sehr nah, ein Atemzug | leise | Mitte |
 | 1.51 | 290.8 bis 292.0 | das Band wird die Glasplatte | dünnes Glas auf Metall | mittel | Mitte |
-| 1.51 | 292.4, 293.7, 295.5 und davor „microscope“ | der Tisch fährt viermal ein Feld weiter, die drei Köpfe beugen sich vor | Feintrieb des Mikroskops, viermal, Raum mit Lüftung | leise | Mitte |
+| 1.51 | 292.4, 293.7, 294.5, 295.6 | der Tisch fährt viermal ein Feld weiter, die drei Köpfe beugen sich vor | Feintrieb des Mikroskops, viermal, Raum mit Lüftung | leise | Mitte |
 | 1.51 | „hoping“ 295.7, 296.3 | etwas Rundes kommt ins Feld und hält an: nur eine Luftblase | Lüftung wird leiser, ein winziger heller Ton | leise | links |
 | 1.51 | „single cell“ 298.2 | die Blase treibt weg | der helle Ton sinkt weg | leise | links |
 | 1.52 | „nothing“ 299.1 | die Lampe geht aus | Drehschalter, das Summen fällt weg | mittel | oben |
