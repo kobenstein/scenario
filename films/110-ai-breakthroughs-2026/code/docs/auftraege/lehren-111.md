@@ -96,3 +96,10 @@
 - Zu hell waren bisher fast alle Teile (Ziel 79 bis 90). Warme und helle Orte (Hängematte, Frühling, Papier) von Anfang an mit tiefer Sonne und dunkler Seite bauen, statt sie am Ende abzudunkeln.
 - **Speicher:** Ein Blatt aus `sheet()`, das in vielen Stücken gemalt wird, braucht `freeze(sheet(…))`, sonst kostet ein einziges Bild bis 8 GB. Eine Hilfsfläche nie zweimal im selben Bild bemalen. `render.mjs --snap` nie ohne `--dir`.
 - `fromClip` muss ein Objekt `{ k, lead, dur, fn }` sein, eine Funktion wird still übergangen und gibt einen harten Schnitt.
+- **Aus den Kritiken an 1b (7) und 4b (7), Schlussnoten 1a und 4a (8):** Nennt der Satz eine Berührung, ist sie das größte Ding im Bild. Cyan wirkt nur auf dunklem Grund.
+- Tageslicht wie Nacht behandeln: eine Sonne, dunkler Rand. Helle Schrift erst nach dem Licht (`lamp`) zeichnen.
+- Darf ein bestimmtes Kind nicht gezeigt werden, dann gar keinen Säugling zeigen. Der Zuschauer unterscheidet nicht.
+- Laubschatten nur dort, wo Licht hinfällt, und nicht in jeder Szene als Füllung. Ein Blatt Papier braucht sichtbare Ränder. Eine rufende Hand gehört vor den Mund.
+- Denselben Übergangstrick sparsam setzen, nicht fünfmal in einer Minute. Bei Fahrten durch volle Szenen prüfen, wer hinter der Hauptfigur sitzt.
+- Fährt die Kamera, benutzen die Übergänge dieselbe Kamera. Danach nachzählen, ob alles Gezählte noch im Bild ist.
+- `still(n)` nie zweimal mit derselben Nummer in einem Bild. Farben, die in `sh()` oder `halo()` mit der Zeit laufen, bauen jedes Mal eine neue Textur: feste Farbe, laufende Deckkraft. `osc(t, ausschlag, phase, tempo)`: das zweite Argument ist der Ausschlag.

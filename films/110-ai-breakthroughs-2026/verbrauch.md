@@ -100,6 +100,14 @@ Vergleich: #111 brauchte in Konto B 47 bis 49 Prozentpunkte auf max, ab einem zu
 | Teil 1b gebaut (29 Bilder) | Animation #110 Teil 1b (Plätze 24 bis 21) | claude-opus-5-6 | high | 1 Std. 40 | 367.351 |
 | Teil 4b gebaut (31 Bilder) | Animation #110 Teil 4b (Platz 1) | claude-opus-5-6 | high | 2 Std. 9 | 240.139 |
 | Geräusche für fünf Teile | Geräusche #110 aus Code, erster Teil | claude-opus-5-6 | high | 1 Std. 1 | 310.918 |
+| Sechs Reparaturen an Hook und Teil 3 | Animation #110 Hook und Teil 3, sechs Reparaturen | claude-opus-5-6 | high | 58 Min | 156.386 |
+| Teil 1a, Schlussnote | Motion-Kritik #110 Teil 1a Schlussnote | claude-opus-5-6 | high | 4 Min | 274.903 |
+| Teil 4a, Schlussnote | Motion-Kritik #110 Teil 4a Schlussnote | claude-opus-5-6 | high | 7 Min | 231.349 |
+| Teil 1b benotet und umgebaut | Motion-Kritik #110 Teil 1b Runde 1 | claude-opus-5-6 | high | 1 Std. 6 | 317.480 |
+| Teil 4b benotet und umgebaut | Motion-Kritik #110 Teil 4b Runde 1 | claude-opus-5-6 | high | 1 Std. 14 | 177.920 |
+| Teil 2c gebaut (33 Bilder) | Animation #110 Teil 2c (Plätze 12 und 11) | claude-opus-5-6 | high | 2 Std. 18 | 172.619 |
+| Teil 5 gebaut (21 Bilder und Schlussbild) | Animation #110 Teil 5 (Schluss) | claude-opus-5-6 | high | 1 Std. 29 | 298.914 |
+| Protokollseiten für die Modell-Sperre | ein Agent, der nur Seiten holt | claude-opus-5-6 | low | 11 Min | 198.584 |
 
 | Zeitpunkt (Wien) | Wochenguthaben verbraucht | was dazwischen lief |
 |---|---|---|
