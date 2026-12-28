@@ -231,7 +231,7 @@ export function bar(ctx, t, s, { vases = true } = {}) {
         words(q, t, [{ w: '30', t: w.alone - 0.05 }, { w: 'DAYS', t: w.alone + 0.1 }], mx + 320, my + 380 - 400 * out, { size: 76, align: 'center', color: '#bfe8d4' });
       });
     }
-    words(c, t, [{ w: '4', t: w.found - 0.04 }, { w: 'NEW', t: w.found + 0.3 }, { w: 'REACTIONS', t: w.found + 0.46 }], 838, 496, { size: 62, color: '#fff3cf' });
+    words(c, t, [{ w: '4', t: w.found - 0.04 }, { w: 'NEW', t: w.found + 0.3 }, { w: 'REACTIONS', t: w.found + 0.46 }], 838, 610, { size: 62, color: '#fff3cf' }); // on the wall between the mirror and the glasses
 
     c.drawImage(counterTop(), -60, TOP - 4);
     if (vases) {

@@ -395,16 +395,17 @@ export function overTheSheet(ctx, u, { t, s }, next) {
 
 // ── 2.28 · at the bed, the tape on the floor ──
 const GROUND = 900;
-const inside = () => memo('2a at the bed', () => art('2a at the bed', W + 120, H + 120, (c) => {
+const LIFT = 110; // the whole room stands this much higher on the screen, so that the tape lies above the subtitles
+const inside = () => memo('2a at the bed', () => art('2a at the bed', W + 120, H + 120 + LIFT, (c) => {
   c.drawImage(litPlate('bedside wall', W + 120, GROUND + 60, [1560, 330], 720, [[0, '#14183e'], [0.35, '#3d3d6c'], [0.7, '#a87a78'], [1, '#ffd49a']], { low: 0.06, high: 0.95, power: 1.25, seed: 147 }), 0, 0);
-  c.drawImage(litPlate('bedside floor', W + 120, 260, [1500, 20], 740, [[0, '#121638'], [0.45, '#3f4470'], [0.8, '#a07a80'], [1, '#e8b48a']], { flat: 0.36, low: 0.08, high: 0.95, seed: 148 }), 0, GROUND - 30);
+  c.drawImage(litPlate('bedside floor', W + 120, 260 + LIFT,[1500, 20], 740, [[0, '#121638'], [0.45, '#3f4470'], [0.8, '#a07a80'], [1, '#e8b48a']], { flat: 0.36, low: 0.08, high: 0.95, seed: 148 }), 0, GROUND - 30);
   c.translate(60, 60);
   form(c, box(-60, GROUND - 100, W + 120, 16), '#1c2050', sh(0, GROUND - 102, 0, GROUND - 84, '#d8a490', 0.5));
 }));
 const FOOT = [452, 948];
 const REEL = 1130;
 /** Where the roll stands on the screen when nobody has moved yet: [x, y, r] */
-export const reelAt = (t, s) => { const near = 1 + 0.05 * lin(s.a, s.b, t); return [960 + (REEL + 6 - 960) * near, 640 + (FOOT[1] + 30 - 48 - 640) * near, 48 * near]; };
+export const reelAt = (t, s) => { const near = 1 + 0.05 * lin(s.a, s.b, t); return [960 + (REEL + 6 - 960) * near, 640 + (FOOT[1] - LIFT + 30 - 48 - 640) * near, 48 * near]; };
 export function footUp(ctx, t, s, { tape = true } = {}) {
   const [ask, close, come] = [s.w('ask how') - 0.1, s.w('close'), s.w('may come')];
   const up = s2(lin(close - 0.22, close + 0.06, t)) * (1 - 0.8 * s2(lin(close + 0.5, close + 0.9, t)));
@@ -412,7 +413,7 @@ export function footUp(ctx, t, s, { tape = true } = {}) {
   const comes = s2(lin(close + 0.42, come + 0.2, t));
   const near = 1 + 0.05 * lin(s.a, s.b, t);
   form(ctx, ALL, '#14183e');
-  scaled(ctx, 960 * (1 - near), 640 * (1 - near), near, (c) => {
+  scaled(ctx, 960 * (1 - near), 640 * (1 - near) - LIFT * near, near, (c) => {
     c.drawImage(inside(), -60, -60);
     contact(c, 1800, GROUND + 6, 90, '#0c1030', 0.6, 0.16);
     lampStand(c, 1800, 330, GROUND + 4);
@@ -424,19 +425,22 @@ export function footUp(ctx, t, s, { tape = true } = {}) {
     const { look, hair } = WHO.you;
     const [x, y, h] = [380, 962, 800];
     const unit = h / 1000;
-    contact(c, x, y + 4, 190, '#0a0e2a', 0.8, 0.14);
+    const size = 0.925; // a little smaller, so that there is air over your head
+    const you = (draw) => scaled(c, x * (1 - size), y * (1 - size), size, draw);
     const nerve = up;
-    scaled(c, x, y, unit, (q) => arm(q, look, [14, -764], [mix(120, 176, nerve), mix(-520, -560, nerve)], { far: true, bend: 1, handLook: GLOVE }));
-    personS(c, x, y, h, { t, look, hair, arms: 'none', lean: 0.1 - 0.25 * nerve, bow: 0.06, nod: -0.3 + 0.35 * s2(lin(ask, close, t)), ph: 0.02, amp: 0, l: 0.2, r: 1, shade: 0.6, front: 0.4 });
-    scaled(c, x, y, unit, (q) => arm(q, look, [-10, -762], [mix(86, 132, nerve), mix(-486, -520, nerve)], { bend: 1, rim: 1, handLook: GLOVE, thumb: -1, turn: 0.5 }));
-    // the foot in front is drawn on its own: it holds the tape and lets go
-    const toe = [x + 78, y - 6 - 92 * up];
-    form(c, box(x - 160, y - 226, 420, 240), null, (q) => form(q, limb([[x + 14, y - 250], [x + 40 + 22 * up, y - 176 - 40 * up], [x + 30, y - 42 - 84 * up]], [36, 33, 27]), '#1c2562', sh(x + 90, 0, x + 30, 0, '#8d8fd0', 0.6)));
+    you((p) => {
+      contact(p, x, y + 4, 190, '#0a0e2a', 0.8, 0.14);
+      scaled(p, x, y, unit, (q) => arm(q, look, [14, -764], [mix(120, 176, nerve), mix(-520, -560, nerve)], { far: true, bend: 1, handLook: GLOVE }));
+      personS(p, x, y, h, { t, look, hair, arms: 'none', lean: 0.1 - 0.25 * nerve, bow: 0.06, nod: -0.3 + 0.35 * s2(lin(ask, close, t)), ph: 0.02, amp: 0, l: 0.2, r: 1, shade: 0.6, front: 0.4 });
+      scaled(p, x, y, unit, (q) => arm(q, look, [-10, -762], [mix(86, 132, nerve), mix(-486, -520, nerve)], { bend: 1, rim: 1, handLook: GLOVE, thumb: -1, turn: 0.5 }));
+      form(p, box(x - 160, y - 226, 420, 240), null, (q) => form(q, limb([[x + 14, y - 250], [x + 40 + 22 * up, y - 176 - 40 * up], [x + 30, y - 42 - 84 * up]], [36, 33, 27]), '#1c2562', sh(x + 90, 0, x + 30, 0, '#8d8fd0', 0.6)));
+    });
     const tapeEnd = mix(FOOT[0], REEL, back);
     if (tape && back < 1) lying(c, tapeEnd, REEL, FOOT[1] - 6, 34, 42);
-    scaled(c, ...toe, 1, (q) => {
-      form(q, (p) => blob(p, [[-74, -46], [-24, -50], [18, -22], [62, -10], [74, 4], [70, 13], [-72, 13]]), '#0f1436', sh(80, -40, 0, 0, '#6f74b8', 0.7), sh(0, 16, 0, 2, '#565a94', 0.9));
-    }, -0.42 * up);
+    // the foot in front is drawn on its own: it holds the tape and lets go
+    you((p) => scaled(p, x + 78, y - 6 - 92 * up, 1, (q) => {
+      form(q, (shoe) => blob(shoe, [[-74, -46], [-24, -50], [18, -22], [62, -10], [74, 4], [70, 13], [-72, 13]]), '#0f1436', sh(80, -40, 0, 0, '#6f74b8', 0.7), sh(0, 16, 0, 2, '#565a94', 0.9));
+    }, -0.42 * up));
 
     if (tape && back > 0 && back < 1) for (let i = 0; i < 2; i++) form(c, limb([[tapeEnd - 30 * i, FOOT[1] + 6], [tapeEnd - 160 * Math.sin(Math.PI * back) - 30 * i,FOOT[1] - 6 - 46 * Math.sin(Math.PI * back)]], [2, 1]), '#e9dcc0');
     const reel = mix(48, 66, back);
