@@ -117,7 +117,7 @@ function house(ctx, t, s, { only = null } = {}) {
 }
 
 /** 2.66 → 2.67: her window becomes the window in Boston. The frame stays, the sash goes up, and brick grows round it */
-export const windowToWindow = way(0.55, 1.15, (ctx, u, { before, after, t, s }) => {
+export const windowToWindow = way(0.4, 1.1, (ctx, u, { before, after, t, s }) => {
   before(ctx);
   const [a, b] = [GLASS.map((v, i) => (i > 1 ? v * 1.06 : v)), OPEN];
   const e = q4(lin(0, 0.72, u));

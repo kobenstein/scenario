@@ -17,7 +17,7 @@ const luckOf = (column, row) => { const v = Math.sin(column * 127.1 + row * 311.
 // ═══ A.08 · the hand in the cream sleeve ═══
 const MINE = { x: 940, y: 1770, w: 1330 }; // your file, its foot far below the picture
 const HIGH = MINE.w / GRID.wide; // px per metre
-const risen = (t, s) => 150 + 200 * q4(lin(s.w('doctor') - 0.25, s.w('you') + 0.05, t)) + 6 * Math.sin(t * 2.1) - 330 * s2(lin(s.b - 0.42, s.b + 0.3, t));
+const risen = (t, s) => 150 + 200 * q4(lin(s.w('doctor') - 0.25, s.w('you') + 0.05, t)) + 6 * Math.sin(t * 2.1) - 330 * s2(lin(s.b - 0.24, s.b + 0.46, t));
 /** The middle of its tab on the screen, and its width */
 const tabOf = (t, s) => [MINE.x - 30 + 0.02 * HIGH, MINE.y - risen(t, s) - (GRID.back + 0.07) * HIGH, 0.4 * HIGH];
 
@@ -251,13 +251,13 @@ export function amongTheFiles(ctx, t, s) {
   }
 }
 /** Your file goes back into its row: from the big tab to the small one in the field */
-export const backIntoTheRow = carried(0.55, 1.15, {
+export const backIntoTheRow = carried(0.35, 1.15, {
   from: tabOf,
   to: (t, next) => {
     const S = cameraOf(t, next);
     const { x, y, z } = placeOf(YOURS.column, YOURS.row, 0);
     return [S.X(x + 0.02, z), S.Y(y + TOP - 0.07, z), 0.4 * S.k(z)];
   },
-  old: (ctx, t, s) => yourFile(ctx, t, s, t > s.b - 0.55 + 0.07 * 1.15),
+  old: (ctx, t, s) => yourFile(ctx, t, s, t > s.b - 0.35 + 0.07 * 1.15),
   ring: (x, y, w) => rrPts(x - w / 2, y - 0.2 * w, w, 0.4 * w, 0.08 * w, 120), glare: YELLOW, fly: 0.62, open: [0.44, 1],
 });

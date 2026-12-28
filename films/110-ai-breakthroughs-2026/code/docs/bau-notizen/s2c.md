@@ -36,5 +36,15 @@ Licht und wohin der Schatten fällt · vorn angeschnitten · wohin der Boden lä
 Quer: von unten 2.57, 2.62, 2.71, A.02 · von oben 2.60, 2.64, 2.76, A.05, A.10 · über die Schulter 2.66, 2.68 · von der Seite 2.77 bis 2.79 · an der Wand entlang 2.73. Farben: Violettgrau, Creme, Pflaume, Violett, Petrolgrün, Bernstein, Petrolgrau, Grau, Rosenholz, Ziegel, Flaschengrün, Schiefer, Honig, Nachtblau, Holz, Himmelblau, Nachtgrün, Apricot, Taubenblau, Gold, Dämmerblau, Nussbraun, Petrol, Nachtblau.
 
 ## Stand
-- `lib/kyra.mjs` und `lib/balloon.mjs` stehen, Aufrufe stehen im Kopf der Dateien.
-- Szenen: im Bau, Reihenfolge wie im Film.
+- Alle 33 Zeilen stehen, zwei Durchsichten sind eingebaut, Geräusche in `docs/geraeusche/s2c.md`. Offen: Note des Kritikers.
+- `lib/kyra.mjs` und `lib/balloon.mjs`: Aufrufe stehen im Kopf der Dateien.
+- Vorschau in fünf Stücken: a 583.23–605, b 605–640, c 640–678, d 678–700, e 700–716.58, danach mit `ffmpeg -f concat` zusammensetzen.
+
+## Aufbau
+- Je Ort eine Datei `lib/s2c_<ort>.mjs`, `scenes/s2c.mjs` fügt nur zusammen. Gemeinsames in `lib/s2c_parts.mjs`.
+- **Helligkeit und Farbstimmung** eines Bildes: `graded(malen, { x, y, r, near, far })` über der Zeichenfunktion. `near` = Licht um (x, y), `far` = am Rand. Es liegt um die ganze Funktion, darum stimmen auch die Übergänge.
+- **Übergabe eines Dings:** `carried(lead, dur, { from, to, ring, … old })`. `old` malt das alte Bild ohne das Ding, sobald die fliegende Kopie es verdeckt. Wer `lead` ändert, ändert den Zeitpunkt in `old` mit.
+- **Fahrt:** 2.58 `zoom` in `ward`, 2.62 `pushAt`, 2.63 `eyeOf`, 2.68 `push`, A.02 `backAt`. `lampOn`, `eyeOf` und `roundOf` rechnen die Fahrt für die Übergänge mit.
+- 2.74: `RING` sind die beiden Brummer in Filmsekunden, `EDGE_AT` der Moment auf der Kante. Verschiebt sich die Stimme, beides nachziehen.
+- Ende: `cutAt(s)` in `s2c_files.mjs` = „checked“ + 0,71 s. Beim Schnitt liegt das Oval auf (1240, 380), 260 breit, wie `LOOP` in `s3_snow.mjs`; dazu kommt die Atmung der Filmkamera, die über den Schnitt weiterläuft.
+- Die letzten drei Mappen werden immer in einer Größe gemalt (`DRAWN_AT`) und skaliert, weil `folder()` bei 420 px je Meter die Zeichenart wechselt und springt.
