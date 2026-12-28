@@ -105,7 +105,7 @@ function twoGuests(ctx, t, s) {
 export const footToTable = {
   k: 'fn', lead: 0.45, dur: 1.15,
   fn(ctx, u, before, after) {
-    flight(ctx, u, before, after, { swap: 0.16, a: FOOT_SPOT, b: [ROBOT.x - 0.206 * ROBOT.h, DINER.floor - 0.04 * ROBOT.h, 0.069 * ROBOT.h], m: [960, 640, 330], edge: (r) => oval([0, 0], r * 1.1, r, 0, 90) });
+    flight(ctx, u, before, after, { swap: 0.16, a: FOOT_SPOT, b: [ROBOT.x - 0.206 * ROBOT.h, DINER.floor - 0.04 * ROBOT.h, 0.069 * ROBOT.h], m: [1160, 668, 376], edge: (r) => oval([0, 0], r * 1.1, r, 0, 90) });
   },
 };
 
@@ -289,7 +289,7 @@ function sea(ctx, t, s) {
       const x = [560, 672, 772, 0, 912, 992, 1074, 1190, 1306, 1420, 1530][i] + 12;
       const up = bk(lin(word + i * 0.04, word + i * 0.04 + 0.4, t));
       if (sign === ' ' || up <= 0) return;
-      const y = 1128 - 520 * swellUp + 150 * (1 - up) + 560 * sinks + 11 * Math.sin(t * 1.9 + i * 0.8);
+      const y = 1082 - 520 * swellUp + 150 * (1 - up) + 560 * sinks + 11 * Math.sin(t * 1.9 + i * 0.8);
       letter(ctx, sign, x + 6, y + 9, 196, 0.07 * Math.sin(t * 1.5 + i), '#101d5c');
       letter(ctx, sign, x, y, 196, 0.07 * Math.sin(t * 1.5 + i), '#fff4dc');
     });
@@ -396,7 +396,8 @@ function eons(ctx, t, s, lamp) {
   const turning = (t - s.a) * 1.0;
   // the sun goes over again and again, in the beat of the ages, never blinking
   const sun = (0.18 + turning * 0.42) % 1;
-  const [sx, sy] = [mix(-80, 2000, sun), 420 - 330 * Math.sin(Math.PI * sun)];
+  const low = s2(lin(s.w('hundred') - 0.6, s.w('hundred') + 0.2, t)); // once the number stands in the sky, it goes along behind the trees
+  const [sx, sy] = [mix(-80, 2000, sun), 420 - mix(330, 20, low) * Math.sin(Math.PI * sun)];
   part(ctx, oval([sx, sy], 58, undefined, 0, 60), matter('#ffe9b8', '#ffffff', '#ffb890', '#ffffff'), [sx, sy - 300], { edge: 0 });
   halo(ctx, sx, sy, 260, '#fff0c4', 0.7, { grain: 0.3 });
   // the wall of ice comes, stands over you, and goes

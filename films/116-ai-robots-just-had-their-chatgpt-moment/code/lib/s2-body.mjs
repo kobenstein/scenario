@@ -105,10 +105,10 @@ function inTheTram(ctx, t, s) {
   const loop = strap(ctx, HAND[0] - 14, 0.9 * lean, 340);
   const [shoulder, farShoulder] = [turned([-10, -762]), turned([22, -760])];
   const dusk = between(YOURS.sleeve, matter('#5a3a62', '#c98a5a', '#2a1c4e', '#ffd890'), inside);
-  const phone = turned([236, -700]);
+  const phone = turned([240, -738]);
   const lit = [phone[0] - 30, phone[1] - 40];
   const mine = { ...YOURS, sleeve: dusk };
-  sleeve(ctx, farShoulder, [phone[0] - 66, phone[1] + 66], { who: { ...mine, sleeve: between(YOURS.sleeve, matter('#46305a', '#a8744e', '#21164a', '#ffd890'), Math.max(0.5, inside)) }, wide: [52, 34], size: 0.95, bend: 1, long: [250, 230], pose: 'cup', lamp: SUN });
+  sleeve(ctx, farShoulder, [phone[0] - 62, phone[1] + 92], { who: { ...mine, sleeve: between(YOURS.sleeve, matter('#46305a', '#a8744e', '#21164a', '#ffd890'), Math.max(0.5, inside)) }, wide: [52, 34], size: 0.95, bend: -1, long: [230, 215], pose: 'cup', turn: 0.15, lamp: SUN });
   scaled(ctx, YOU.x, YOU.y, 1, (c) => {
     personS(c, 0, 0, YOU.h, { ...CAST.you, t, arms: 'none', nod: -0.85, l: 1, r: 0.25 });
     if (inside > 0) { // everything under the head turns into dusk, so that the gold shows
@@ -127,10 +127,10 @@ function inTheTram(ctx, t, s) {
     form(c, plank(-38, -74, 6, 156, 3), '#e8f6ff');
   }, 0.36 + lean);
   halo(ctx, ...lit, 210, '#dff2ff', 0.5, { grain: 0.3 });
-  const wrist = [loop[0] - 28, loop[1] + 84];
+  const wrist = [loop[0] - 76, loop[1] + 88]; // so that the fist closes round the lower bar of the loop
   const total = Math.hypot(wrist[0] - shoulder[0], wrist[1] - shoulder[1]);
-  const long = [Math.max(292, total * 0.51), Math.max(276, total * 0.5)];
-  sleeve(ctx, shoulder, wrist, { who: mine, wide: [66, 42], size: 1.12, bend: 1, long, pose: 'closed', turn: -0.28, lamp: SUN });
+  const long = [Math.max(292, total * 0.52), Math.max(276, total * 0.51)];
+  sleeve(ctx, shoulder, wrist, { who: mine, wide: [66, 42], size: 1.12, bend: 1, long, pose: 'closed', turn: -0.42, lamp: SUN });
   // golden threads work inside the outline, all by themselves
   if (inside > 0) {
     const joint = elbow(shoulder, wrist, ...long, 1);
@@ -239,7 +239,8 @@ function wetGlass(ctx, t, s) {
   part(ctx, even([[1770, 130, 1], [2100, 60, 1], [2100, 1120, 1], [1750, 1060, 1], [1712, 600]], 80, 0.4), YOURS.sleeve, SUN, { edge: 0.05, wrap: 0.4 });
 }
 /** The strap in your hand is the wet rim */
-const loopToRim = roundJoin(loopSeen, () => [TUMBLER.x, TUMBLER.top + 6, TUMBLER.r, TUMBLER.flat], { m: [960, 500, 460], lead: 0.4, dur: 0.86, draw(ctx, [x, y, r], flat) {
+const loopToRim = roundJoin(loopSeen, () => [TUMBLER.x, TUMBLER.top + 6, TUMBLER.r, TUMBLER.flat], { m: [960, 236, 460], lead: 0.4, dur: 0.86, swap: 0.11, draw(ctx, [x, y, r], flat, v) {
+  ctx.globalAlpha *= lin(0.36, 0.45, v); // before that his fist holds the real one
   form(ctx, (c) => { trace(c, oval([x, y], r, r * flat, 0, 90)); trace(c, oval([x, y], r * 0.86, r * flat * 0.84, 0, 90).reverse()); }, '#f4f0f4', sh(x + r, y, x, y, '#8f84c4', 0.7));
 } });
 
@@ -471,7 +472,7 @@ function babySpoon(ctx, x, y, size, angle, material = LIGHT.steel, lift = 0) {
   part(ctx, put(oval([0, 72], 13, 23, 0, 26), [x, y], angle, size / 100), material, [2 * x - lamp[0], 2 * y - lamp[1]], { edge: 0.12 });
 }
 const RAYS = Array.from({ length: 15 }, (_, i) => ({ angle: -0.42 + (i + 1) * ((2 * Math.PI) / 16), far: 372 + 46 * Math.sin(i * 2.4) }));
-const THROW = { from: [CHAIR.x + 150, CHAIR.y - 40], to: [1392, 590] };
+const THROW = { from: [CHAIR.x + 150, CHAIR.y - 40], to: [1500, 655] };
 const flying = (s) => [s.w('threw') - 0.05, s.w('experiment') + 0.02];
 function test212(ctx, t, s) {
   lay(ctx, LINO());
@@ -579,6 +580,14 @@ function hall(ctx, t, s) {
   const lamp = [1750, 200];
   shade(ctx, oval([FOOT.x + 210, FOOT.y + 26], 760, 70), [FOOT.x, FOOT.y - 20], [FOOT.x, FOOT.y + 100], '#3c3680', 0.75);
   robotS(ctx, FOOT.x, FOOT.y, FOOT.h, { who: SHELL.day, lamp, mind: 1 });
+  // factory new: a sole, the joint over the toes, seams and screws, and nothing that ever scraped along a floor
+  const groove = (points, w = 5) => { form(ctx, limb(spline(points.map(([x, y]) => [x + 5, y + 3]), 24), [w * 0.6, w * 0.6, w * 0.6], 40), '#fffaf0'); form(ctx, limb(spline(points, 24), [w, w, w], 40), '#8078a0'); };
+  part(ctx, plank(326, 850, 694, 30, 12), SHELL.day.joint, lamp, { edge: 0.16 });
+  for (let i = 0; i < 16; i++) form(ctx, plank(348 + i * 41, 864, 20, 16, 3), '#171842');
+  groove([[870, 676], [828, 752], [806, 848]], 9);
+  groove([[908, 696], [864, 768], [842, 848]]);
+  groove([[356, 790], [520, 776], [806, 800]]);
+  for (const [x, y] of [[392, 820], [560, 812], [730, 824]]) { part(ctx, oval([x, y], 15), SHELL.day.joint, lamp, { edge: 0.14 }); form(ctx, put(plank(-10, -2, 20, 4), [x, y], x), '#c9c6ee'); }
   const glint = lin(s.w('never') - 0.45, s.w('never') + 0.35, t); // a glint runs over the shell
   if (glint > 0 && glint < 1) {
     const gx = mix(300, 1180, glint);
@@ -592,12 +601,18 @@ const spoonToShoes = {
   k: 'fn', lead: 0.42, dur: 1.0,
   fn(ctx, u, before, after) {
     flight(ctx, u, before, after, {
-      swap: 0.16, a: [1400.6, 598.9, 136.9], b: [W - 1150, 990, 74 / 1.12], m: [960, 540, 420], edge: (r) => oval([0, 0], r * 1.1, r * 0.62, 0, 70),
+      swap: 0.16, a: [1509.9, 667.5, 136.9], b: [W - 1150, 990, 74 / 1.12], m: [960, 540, 420], edge: (r) => oval([0, 0], r * 1.1, r * 0.62, 0, 70),
       carrier(c, [x, y, r], v) {
         const angle = mix(-Math.PI / 2 + 0.2576, -1.3 + 2 * Math.PI, s2(v));
         const lift = 0.5 * Math.sin(Math.PI * v);
         if (v < 0.5) babySpoon(c, x, y, r * 1.12, angle, GOLD, lift);
-        else scaled(c, x, y, 1, (q) => babySpoon(q, 0, 0, r * 1.12, -angle, GOLD, lift), 0, true); // 2.07 has its light from the other side
+        else { // 2.07 has its light from the other side
+          c.save();
+          c.translate(W, 0);
+          c.scale(-1, 1);
+          babySpoon(c, W - x, y, r * 1.12, -angle, GOLD, lift);
+          c.restore();
+        }
       },
     });
   },

@@ -1,15 +1,17 @@
 // 6.24 to 6.30: the meal with its tag, the tower of plates, the procession on the hill, your evening in the fridge, the egg of the bet, and the cloth as an axis of time that ends before “Never.”
-import { art, clamp, even, form, H, halo, kf, limb, lin, mix, morph, orb, osc, personF, personS, q4, resample, rgba, ring, s2, scaled, sh, spline, STRIDE, type, W } from '../../../../bausatz/index.mjs';
-import { between, capsule, card, CAST, CHINA, eveningSlice, GOLD, matter, other, oval, part, plank, put, robotS, ROBOT_STRIDE, SHELL, steam } from './signs.mjs';
+import { clamp, even, form, H, halo, kf, limb, lin, mix, morph, orb, osc, personF, personS, q4, resample, rgba, s2, scaled, sh, spline, STRIDE, type, W } from '../../../../bausatz/index.mjs';
+import { between, capsule, card, CAST, CHINA, eveningSlice, GOLD, matter, other, oval, part, plank, put, robotS, ROBOT_STRIDE, SHELL } from './signs.mjs';
 import { food } from './hook-food.mjs';
 import { NEVER, neverTable } from './hook-never.mjs';
-import { armTo, around, dateEgg, INKED, shade, SKY, STEEL, wall, WOODS } from './s6.mjs';
-import { carton, fit, wander } from './s4.mjs';
+import { armTo, around, dateEgg, ledge, shade, SKY, STEEL, wall, WOODS } from './s6.mjs';
+import { carton, wander } from './s4.mjs';
 import { flight } from './s6-fly.mjs';
-import { paper } from './s7.mjs';
+import { PLATE24, TAG, testTable } from './s6-tag.mjs';
+import tower, { moonAt, MOON_R, PLATE_HALF, topPlate } from './s6-tower.mjs';
+import { land } from './s7-land.mjs';
+import { roadAhead } from './s7-road.mjs';
 
 // ── the plate ──
-const LAMP24 = [420, -360];
 const WHITE = matter('#f6ecd2', '#ffffff', '#c4aecb', '#ffffff');
 const YOLK = matter('#efb93a', '#fff0a0', '#a86428', '#fffbe0');
 const blot = (x, y, size, angle) => even(put([[-34, 0], [-26, -22], [-4, -26], [18, -30], [32, -12], [30, 10], [14, 24], [-10, 22], [-26, 20]], [x, y], angle, size), 70);
@@ -39,147 +41,13 @@ function served(ctx, x, y, r, flat, lamp) {
 }
 
 // ── 6.24: a test, not a product ──
-const PLATE24 = [960, 356, 520];
-const TAG = [660, 590, 600]; // where the clip closes: x, y, width, 16 : 9
-const LEDGE = 520;
-function tagged(ctx, t, s) {
-  wall(ctx, 'behind the served meal', (x, y) => 0.26 + 0.7 * around(420, 80, 1100, 0.8)(x, y));
-  part(ctx, plank(-140, 150, W + 280, LEDGE - 150), WOODS.pale, [500, -300], { edge: 0, wrap: 0.7, dark: 0.35 });
-  for (const y of [206, 288, 396]) form(ctx, plank(-140, y, W + 280, 3), rgba('#a5785e', 0.4));
-  part(ctx, plank(-140, LEDGE, W + 280, 46, 4), WOODS.pale, [500, -400], { edge: 0.08, s: 900 });
-  form(ctx, plank(-140, LEDGE + 46, W + 280, 700), '#9a92d0', sh(400, 560, 1700, 1080, '#e9dbe8', 0.7), sh(0, LEDGE + 46, 0, LEDGE + 110, '#5a5296', 0.45));
-  served(ctx, ...PLATE24, 0.3, LAMP24);
-  steam(ctx, 900, 250, 210, t, { strength: 0.8, colour: '#ffffff', strands: 3 });
-  // the tag hangs on a string from its rim
-  const swing = 0.012 * osc(t, 0.5, 0) + 0.03 * ring(t - s.w('test'), 1.4, 2.5) + 0.05 * ring(t - s.w('not') - 0.1, 1.8, 3);
-  const top = [960, PLATE24[1] + 150];
-  ctx.save();
-  ctx.translate(...top);
-  ctx.rotate(swing);
-  ctx.translate(-top[0], -top[1]);
-  const [x, y, w] = TAG;
-  const h = (w * 9) / 16;
-  form(ctx, limb(spline([top, [944, y - 30], [960, y + 22]], 14), [4, 4]), INKED.ground);
-  form(ctx, limb(spline([top, [980, y - 30], [962, y + 22]], 14), [4, 4]), INKED.dark);
-  form(ctx, plank(x + 16, y + 20, w, h, 14), rgba('#4b4590', 0.4));
-  part(ctx, plank(x, y, w, h, 14), matter('#f3e7d8', '#fffdf4', '#b9a6cf', '#ffffff'), [600, -300], { edge: 0.02, wrap: 0.5 });
-  part(ctx, oval([960, y + 26], 20), GOLD, [600, -300], { edge: 0.1 });
-  form(ctx, oval([960, y + 26], 10), '#7d74b8');
-  const test = lin(s.w('test') - 0.05, s.w('test') + 0.28, t);
-  const size = fit(ctx, 'PRODUCT', 420);
-  type(ctx, 'PRODUCT', 960, y + h - 44, { size, align: 'center', color: mixInk(lin(s.w('not'), s.w('product'), t)) });
-  const strike = s2(lin(s.w('not') - 0.02, s.w('product') + 0.02, t));
-  if (strike > 0) form(ctx, limb(spline([[720, y + h - 74], [900, y + h - 88], [1080, y + h - 72], [mix(724, 1204, strike), y + h - 92]].map(([px, py]) => [mix(720, px, strike), py]), 18), [6, 9, 8, 5]), '#a34a1c');
-  if (test > 0) {
-    const big = fit(ctx, 'TEST', 330);
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(x, y, 130 + 400 * test, h);
-    ctx.clip();
-    type(ctx, 'TEST', 960, y + 178, { size: big, align: 'center', color: '#2b2a68', font: 'italic' });
-    ctx.restore();
-  }
-  ctx.restore();
-}
-const mixInk = (out) => (out > 0.5 ? '#9a92c0' : '#5a5296');
-
+const tagged = testTable(served);
 // ── 6.25: every night, without fail ──
-const TOWER = { x: 1190, floor: 1000, w: 330, step: 27 };
-const LAMP25 = [420, -300];
-const tallOf = (n) => n * TOWER.step;
-const NIGHTS = 24; // plates that stand there already
-const landings = (s) => [0, 1, 2, 3, 4, 5].map((i) => s.a + 0.55 + i * 0.74);
-/** How far the tower leans at height `up`: the higher, the further, and more with every plate */
-const leanAt = (up, t, s) => {
-  const worry = 0.25 + 0.75 * lin(s.a, s.w('hardest'), t);
-  const tip = 1.25 * c2(lin(s.b - 0.62, s.b + 0.35, t));
-  return { dx: worry * (up / 700) ** 2 * (64 * Math.sin(t * 2.1) + 16 * Math.sin(t * 5.3)), tip };
-};
-const c2 = (u) => u * u;
-const platePicture = (seed) => art(`plate from the side ${seed}`, 400, 60, (c) => {
-  c.translate(200, 30);
-  const light = [CHINA, matter('#cdd6f4', '#ffffff', '#7f8cc8', '#ffffff'), matter('#e6cfd8', '#fff8f0', '#a48abf', '#ffffff')][seed];
-  part(c, even([[-165, -12, 1], [165, -12, 1], [120, 6], [60, 13, 1], [-60, 13, 1], [-120, 6]], 80, 0.5), light, [-300, -260], { edge: 0.05 });
-  form(c, oval([0, -12], 165, 6, 0, 50), light.lit);
-}, 1.4);
-function onePlate(ctx, x, y, turn, seed) {
-  scaled(ctx, x, y, 1, (c) => c.drawImage(platePicture(seed), -200, -43, 400, 60), turn);
-}
-/** Where the plate number n lies, seen in the picture */
-function plateAt(n, t, s) {
-  const { dx, tip } = leanAt(tallOf(n), t, s);
-  const [px, up] = [dx + 5 * Math.sin(n * 2.7), tallOf(n)];
-  return [TOWER.x + 165 + (px - 165) * Math.cos(tip) + up * Math.sin(tip), TOWER.floor - up * Math.cos(tip) + (px - 165) * Math.sin(tip), 0.0012 * dx + 0.02 * Math.sin(n * 1.9) + tip];
-}
-const MOON = matter('#f6e7bd', '#fffbe6', '#c9a8a8', '#ffffff');
-/** Once across the window with every plate, and in the last night it stays */
-function moonAt(t, s) {
-  const nights = Math.min((t - s.a) / 0.74, 7.5 + 0.1 * lin(s.a + 5.55, s.b, t));
-  const turn = ((nights % 1) + 1) % 1;
-  return [1490 + 360 * turn, 330 - 130 * Math.sin(Math.PI * turn)];
-}
-const placedAt = (t, s) => NIGHTS + landings(s).filter((start) => t >= start).length;
-function tower(ctx, t, s) {
-  wall(ctx, 'the wall behind the tower', (x, y) => 0.2 + 0.72 * around(520, 220, 1050, 0.85)(x, y));
-  // the nights pass in the window
-  part(ctx, plank(1500, 96, 330, 420, 10), WOODS.white, LAMP25, { edge: 0.03 });
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(1526, 122, 278, 368);
-  ctx.clip();
-  form(ctx, plank(1500, 100, 340, 420), '#4d57ac', sh(0, 500, 0, 160, '#a9a2e0', 0.9));
-  part(ctx, oval(moonAt(t, s), 40), MOON, [1400, 0], { edge: 0.06 });
-  for (const [x, y] of [[1560, 170], [1640, 230], [1748, 160], [1600, 310], [1770, 290]]) form(ctx, oval([x, y], 3.4), '#fff6e2');
-  form(ctx, spline([[1500, 450], [1610, 410], [1720, 446], [1840, 400]], 16).concat([[1840, 520], [1500, 520]]), '#37418f');
-  ctx.restore();
-  form(ctx, plank(1658, 122, 12, 368), '#e6def0');
-  form(ctx, plank(-140, 960, W + 280, 260), '#b09bc6', sh(400, 950, 1400, 1100, '#ffe9d0', 0.75));
-  // written on the wall
-  const every = s2(lin(s.w('every') - 0.12, s.w('every') + 0.16, t));
-  const night = s2(lin(s.w('night') - 0.12, s.w('night') + 0.16, t));
-  for (const [word, y, on] of [['EVERY', 330, every], ['NIGHT', 540, night]]) if (on > 0) type(ctx, word, 96, y + 24 * (1 - on), { size: fit(ctx, 'EVERY', 520), color: '#2b2a68', a: on });
-  // the tower
-  shade(ctx, oval([TOWER.x + 60, TOWER.floor + 6], 260, 16), 0.45);
-  part(ctx, plank(TOWER.x - 210, TOWER.floor - 4, 420, 20, 6), WOODS.pale, LAMP25, { edge: 0.1 });
-  const count = placedAt(t, s);
-  const kind = (n) => ((n * 7) % 5 === 0 ? 1 : n % 4 === 1 ? 2 : 0);
-  for (let n = 0; n < count; n++) onePlate(ctx, ...plateAt(n, t, s), kind(n));
-  // he reaches up on tiptoe with the next one, and the one after that already comes flying
-  const list = landings(s);
-  const next = list.findIndex((start) => t < start);
-  const last = next === 0 ? -1e9 : list.at(next < 0 ? -1 : next - 1); // when the plate before this one landed
-  const back = s2(lin(0, 0.2, t - last)); // his hands come down again
-  const lift = next < 0 ? 0 : s2(lin(list[next] - 0.52, list[next], t));
-  const tall = 706;
-  const [rx, ry] = [868, TOWER.floor + 6 - 20 * Math.max(lift, 1 - back)];
-  const away = tipAway(t, s);
-  shade(ctx, oval([rx + 30, TOWER.floor + 10], 130, 12), 0.45);
-  const rest = [rx + 170, TOWER.floor - 414];
-  const between2 = (from, to, share) => from.map((n, i) => mix(n, to[i], share));
-  const goal = plateAt(count, t, s);
-  const held = between2(between2(plateAt(count - 1, t, s).slice(0, 2), rest, back), goal, lift);
-  const unit = tall / 1000;
-  const seen = ([x, y]) => [(x - 118 - rx) / unit, (y + 12 - ry) / unit];
-  const hand = seen(held);
-  const free = next < 0 ? back : 0; // all are up there, and now he only holds his hands out
-  const flying = list.findIndex((_, i) => i > 0 && t >= list[i - 1] - 0.16 && t < list[i - 1] + 0.2);
-  const come = flying < 0 ? 0 : lin(list[flying - 1] - 0.16, list[flying - 1] + 0.2, t);
-  const inAir = [mix(-260, rest[0], come), rest[1] + 40 * (1 - come) - 110 * Math.sin(Math.PI * come), -0.35 * (1 - come)];
-  if (flying > 0 && come < 0.72) onePlate(ctx, ...inAir, kind(NIGHTS + flying));
-  robotS(ctx, rx - 60 * away, ry, tall, {
-    who: SHELL.day, lamp: LAMP25, look: 1, nod: -0.25 - 0.2 * Math.max(lift, 1 - back), mind: 0.8, bow: -0.1 * away,
-    near: { to: between2(hand, [300, -760 - 40 * Math.sin(t * 17)], free), pose: free > 0.5 ? 'reach' : 'cup' },
-    far: { to: between2([hand[0] + 40, hand[1]], [280, -640 + 40 * Math.sin(t * 17)], free), pose: free > 0.5 ? 'reach' : 'cup' },
-  });
-  if (flying > 0 && come >= 0.72) onePlate(ctx, ...inAir, kind(NIGHTS + flying));
-  if (next >= 0 && !(flying === next)) onePlate(ctx, ...held, goal[2] * lift, kind(count));
-}
-const tipAway = (t, s) => lin(s.b - 0.6, s.b - 0.1, t);
 const plateToTower = (next) => ({
   k: 'fn', lead: 0.42, dur: 1.0,
   fn(ctx, u, before, after, t) {
-    const [x, y] = plateAt(NIGHTS - 1, t, next.s);
-    flight(ctx, u, before, after, { a: PLATE24, b: [x, y - 10, 165], m: [960, 420, 640], edge: (r) => oval([0, 0], r, r * 0.3, 0, 90) });
+    const [x, y] = topPlate(t, next.s);
+    flight(ctx, u, before, after, { a: PLATE24, b: [x, y - 10, PLATE_HALF], m: [960, 500, 520], edge: (r) => oval([0, 0], r, r * 0.28, 0, 90) });
   },
 });
 
@@ -232,13 +100,13 @@ const towerToHill = {
   k: 'fn', lead: 0.36, dur: 1.0,
   fn(ctx, u, before, after, t, s) {
     flight(ctx, u, before, after, {
-      a: [...moonAt(t, s), 40], b: [...SUN26, 92], m: [860, 470, 330],
+      a: [...moonAt(t, s), MOON_R], b: [...SUN26, 92], m: [900, 430, 176],
       carrier(c, [x, y, r], v) {
-        const there = clamp((v - 0.2) / 0.12) * (1 - lin(0.66, 0.9, v));
+        const there = clamp((v - 0.06) / 0.1) * (1 - lin(0.72, 0.94, v));
         if (there <= 0) return;
         c.save();
         c.globalAlpha *= there;
-        part(c, oval([x, y], r * 1.01), between(MOON, matter('#fffdf0', '#ffffff', '#ffe9c4', '#ffffff'), lin(0.3, 0.7, v)), [x - r, y - 2 * r], { edge: 0.05 });
+        part(c, oval([x, y], r * 1.01), between(matter('#f6e0a4', '#fff6cf', '#c9a08c', '#ffffff'), matter('#ffe08a', '#fff4c4', '#f3a86c', '#ffffff'), lin(0.3, 0.7, v)), [x - r, y - 2 * r], { edge: 0.05 });
         c.restore();
       },
     });
@@ -266,6 +134,7 @@ function fridge(ctx, t, s) {
   const leave = s2(lin(laid + 0.05, laid + 0.5, t));
   const y0 = 1430;
   const you = [980 + 40 * leave, y0, 1250];
+  halo(ctx, 960, 40, 620, '#ffffff', 0.6 * (1 - dark)); // the lamp shines past you, it does not lie on your hair
   personF(ctx, ...you, { ...CAST.you, t, arms: 'none', nod: -0.5 + 0.3 * leave, l: 0.3, r: 1 });
   const at0 = [mix(HELD27[0], SLICE.x, put0), mix(HELD27[1], SLICE.y, put0)];
   const size = mix(0.8, 1, put0);
@@ -275,7 +144,7 @@ function fridge(ctx, t, s) {
   wallOf([[W + 20, -20], [1590, 70], [1590, 940], [W + 20, H + 20]], '#c9d6f6');
   wallOf([[-20, -20], [W + 20, -20], [1590, 70], [330, 70]], '#e4ecff');
   form(ctx, plank(700, 14, 520, 34, 14), '#ffffff', orb(960, 30, 300, '#ffffff', 1));
-  halo(ctx, 960, 40, 620, '#ffffff', 0.75 * (1 - dark));
+  halo(ctx, 960, 30, 210, '#ffffff', 0.5 * (1 - dark));
   // the glass shelf we stand on
   form(ctx, [[330, SHELF], [1590, SHELF], [W + 20, H + 20], [-20, H + 20]], rgba('#dfe9ff', 0.94), sh(960, 1080, 960, SHELF, '#ffffff', 0.7));
   part(ctx, plank(330, SHELF - 10, 1260, 18, 4), STEEL, lamp, { edge: 0.12 });
@@ -388,8 +257,8 @@ function win(ctx, t, s) {
     part(c, plank(1700, 380, 40, 760, 14), WOODS.oak, LAMP28, { edge: 0.06 });
     personS(c, ...he, { ...CAST.brooks, t, flip: true, arms: 'none', nod: mix(-0.1, 0.16, lay), l: 0.2, r: 1, front: 0.4, bow: 0.05 });
     // the table
-    part(c, plank(-140, TABLE28, W + 280, 44, 5), WOODS.pale, [300, -400], { edge: 0.07, s: 900 });
     form(c, plank(-140, TABLE28 + 44, W + 280, 400), '#8f86c4', sh(300, 900, 1500, 1100, '#efdbe2', 0.7));
+    ledge(c, -140, TABLE28, W + 280, 44);
     // the egg stands there whole
     shade(c, oval([EGG28[0] + 120, TABLE28 + 3], 260, 16), 0.42);
     dateEgg(c, ...EGG28, { lamp: LAMP28 });
@@ -420,11 +289,12 @@ const NEVER_SIZE = 0.56;
 const TABLE_END = 3395;
 const LAMP29 = [500, -300];
 const AXIS = 628;
-const EGG29 = [250, 464, 146];
+const EGG29 = [1752, 464, 146]; // his egg says AFTER 2036, so it stands at the later end
 const cardAt29 = (t, s) => kf(t, [
   [s.a - 0.4, 900], [s.w('notice') + 0.1, 900, s2], [s.w('disagreement') - 0.1, 1210, s2], [s.w('about') - 0.1, 760, s2], [s.r('6.30') + 0.1, 1060, s2], [s.w('isn\'t') + 0.25, 2085, s2], [s.b, 2085],
 ]);
-const lookAt29 = (t, s) => 1600 * s2(lin(s.r('6.30') - 0.1, s.w('saying') + 0.35, t));
+/** It ends at 1600: there the land of 7.01 fits on without a seam */
+const lookAt29 = (t, s) => 1540 * s2(lin(s.r('6.30') - 0.1, s.w('saying') + 0.35, t)) + 60 * lin(s.w('saying'), s.b - 0.72, t);
 const letGo = (t, s) => s2(lin(s.w('saying') - 0.05, s.w('never') + 0.12, t));
 function axis(ctx, t, s) {
   const cam = lookAt29(t, s);
@@ -444,7 +314,7 @@ function axis(ctx, t, s) {
   const amp = clamp(Math.abs(speed) / 500);
   const people = [[CAST.brooks, x - 310 - 10 * free, false], [other(4), x + 310 + 10 * free, true]];
   for (const [who, px, flip] of people) {
-    personS(ctx, px, 900, 800, { ...who, t, flip, arms: 'none', ph: (flip ? -px : px) / (STRIDE * 800), amp, bow: 0.14 * (1 - free), nod: 0.1 * free, l: flip ? 0.2 : 1, r: flip ? 1 : 0.3 });
+    personS(ctx, px, 900, 800, { ...who, t, flip, arms: 'none', ph: (flip ? -px : px) / (STRIDE * 800), amp, bow: 0.14 * (1 - free), nod: free * (0.06 + 0.12 * Math.sin((t - s.w('never')) * 5.5 + (flip ? 1.1 : 0))), l: flip ? 0.2 : 1, r: flip ? 1 : 0.3 });
   }
   if (cam < CLOTH_END) cloth29(ctx, cam);
   // the end of the table, and what lies on it
@@ -464,13 +334,14 @@ function axis(ctx, t, s) {
     ctx.beginPath();
     ctx.rect(0, -10, W, H + 20);
     ctx.clip();
-    paper(ctx);
-    form(ctx, plank(0, -10, 70, H + 20), null, sh(0, 0, 70, 0, '#8f86c4', 0.5));
+    ctx.translate(1600 + W - TABLE_END, 0); // where the next picture begins
+    land(ctx, t);
+    roadAhead(ctx);
     ctx.restore();
     part(ctx, plank(TABLE_END - 12, FAR - 4, 16, H, 2), WOODS.pale, LAMP29, { edge: 0.1 });
   }
   // the egg waits on the cloth
-  if (cam < 500) {
+  if (cam < EGG29[0] + 100) {
     const [ex, ey, ew] = EGG29;
     shade(ctx, oval([ex + 26, ey + ew * 1.16], 60, 8), 0.4);
     dateEgg(ctx, ex, ey, ew, { lamp: LAMP29 });
@@ -513,7 +384,7 @@ const eggToCloth = {
 };
 /** Behind the edge is no void but paper: the look simply goes on to the right */
 const intoPaper = {
-  k: 'fn', lead: 0.5, dur: 1.1,
+  k: 'fn', lead: 0.75, dur: 1.35,
   fn(ctx, u, before, after) {
     const v = q4(u);
     wander(ctx, v, before, (c) => { // its paper overhangs, and must not lie on the old picture

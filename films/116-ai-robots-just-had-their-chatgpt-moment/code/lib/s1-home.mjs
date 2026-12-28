@@ -32,7 +32,7 @@ function groceries(ctx, t, s, x0) {
   ctx.translate(x0, 0);
   form(ctx, plank(-200, -100, 2400, 1300), '#0c0a2c');
   ctx.save();
-  ctx.globalAlpha *= 0.12 + 0.88 * open;
+  ctx.globalAlpha *= 0.4 + 0.6 * open;
   lay(ctx, nightKitchen());
   ctx.restore();
   // their things: a window with a plant, hooks with somebody's bag
@@ -98,7 +98,8 @@ function groceries(ctx, t, s, x0) {
   const swing = mix(0.05, 1.96, open);
   const free = [x + w - w * Math.cos(swing), 46 * Math.sin(swing)];
   const doorFace = [[x + w + 20, y - 24], [free[0], y - 24 - free[1]], [free[0], y + h + 4 + free[1] * 0.9], [x + w + 20, y + h + 4]];
-  part(ctx, doorFace, open > 0.5 ? matter('#a89ac8', '#fff6e2', '#4c4080', '#ffffff') : GREY, open > 0.5 ? [x + 100, 400] : [x - 900, 300], { edge: 0.03, deep: 260 });
+  const inner = swing > Math.PI / 2; // its inner side shows from the moment it stands edge on
+  part(ctx, doorFace, inner ? matter('#a89ac8', '#fff6e2', '#4c4080', '#ffffff') : GREY, inner ? [x + 100, 400] : [x - 900, 300], { edge: 0.03, deep: 260 });
   if (open > 0.85) for (const by of [y + 190, y + 420, y + 650]) part(ctx, [[x + w + 40, by], [free[0] - 26, by - 10], [free[0] - 26, by + 66], [x + w + 40, by + 58]], matter('#c9bce0', '#ffffff', '#6a5a9c', '#ffffff'), GLOW, { edge: 0.06 });
   if (open < 0.12) form(ctx, plank(x - 5, y - 10, 8, h), '#fff3d8');
   ctx.restore();
@@ -173,14 +174,14 @@ export const hemToFridge = {
   fn(ctx, u, before, after) {
     if (u <= 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    const dark = s2(lin(0, 0.34, u));
-    if (u < 0.72) { before(ctx); everything(ctx, rgba('#0c0a2c', Math.min(0.999, dark))); }
-    const come = s2(lin(0.62, 0.86, u));
+    // the evening goes out only while the other kitchen already stands behind it, so that it is never just dark
+    const come = s2(lin(0.24, 0.56, u));
+    if (come < 1) { before(ctx); everything(ctx, rgba('#0c0a2c', 0.8 * s2(lin(0, 0.4, u)))); }
     if (come > 0) { ctx.save(); ctx.globalAlpha *= come; after(ctx); ctx.restore(); }
-    const turn = s2(lin(0.2, 0.7, u));
+    const turn = s2(lin(0.06, 0.54, u));
     const [x, y] = [mix(900, FRIDGE.x - 1, turn), mix(763, FRIDGE.y - 10 + FRIDGE.h / 2, turn)];
     const long = mix(2300, FRIDGE.h, turn);
-    const a = lin(0, 0.14, u) * (1 - lin(0.88, 1, u));
+    const a = lin(0, 0.14, u) * (1 - lin(0.66, 0.84, u));
     halo(ctx, x, y, 0.5 * long, '#ffe9c4', 0.3 * a, { flat: 0.35, rot: (turn * Math.PI) / 2 });
     ctx.save();
     ctx.globalAlpha *= a;
@@ -256,7 +257,7 @@ const towelToBoard = {
   fn(ctx, u, before, after) {
     const from = [CHEST.x + 262, 440, 105];
     flight(ctx, u, before, after, {
-      a: from, b: [960, 540, 1080], m: [960, 540, 640], edge: (r) => plank(-r, -r * 0.6, 2 * r, r * 1.2, 4),
+      a: from, b: [960, 540, 1080], m: [960, 540, 1280], edge: (r) => plank(-r, -r * 0.6, 2 * r, r * 1.2, 4),
       carrier(c, [x, y, r], v) {
         const a = lin(0.02, 0.14, v) * (1 - lin(0.5, 0.72, v));
         if (a <= 0) return;

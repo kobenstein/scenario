@@ -5,20 +5,20 @@ import { sleeve } from './hook-parts.mjs';
 import { armTo, INKED, puffs, shade, STEEL, withLegs, WOODS } from './s6.mjs';
 import { flight } from './s6-fly.mjs';
 import { dyed, paper, TRADES } from './s7.mjs';
+import { land, roadY, shelfWall, THICK } from './s7-land.mjs';
 
 const LAMP = [420, -420];
 
 // ── the road ──
 const ROAD = matter('#5b57a6', '#a9a2dc', '#36327c', '#ffffff');
-const THICK = 146;
-/** The road as a curve: level at first, then steeper and steeper */
-const roadY = (x) => 740 - 560 * Math.max(0, (x - 880) / 1040) ** 2.1;
 const BOARD = { y: 690, thick: 44 };
 /** The outline of the road, on its way into the shelf board with v 0..1 */
 function band(v) {
   const xs = Array.from({ length: 70 }, (_, i) => -140 + i * 32);
   return xs.map((x) => [x, mix(roadY(x), BOARD.y, v)]).concat(xs.reverse().map((x) => [x, mix(roadY(x) + THICK, BOARD.y + BOARD.thick, v)]));
 }
+/** The empty road, as 6.30 sees it over the edge of its table */
+export const roadAhead = (ctx) => { form(ctx, put(band(0), [0, 26]), 'rgba(90,82,150,.16)'); part(ctx, band(0), ROAD, [300, -900], { edge: 0.02, wrap: 0.3 }); };
 /** A word set into the side of the road, letter by letter. shown = [0..1 for every letter] */
 function onRoad(ctx, word, from, size, shown) {
   let x = from;
@@ -43,7 +43,8 @@ const CRANKS = [[176, -112], [456, -112]];
 const BARS = [[318, -440], [584, -446]];
 const FRAME = dyed('#4aa3b8');
 const RIDER = 600;
-const riding = (t, s) => kf(t, [[s.a - 0.8, -60], [s.w('timing') - 0.05, 330], [s.w('timing') + 0.75, 420, (u) => 1 - (1 - u) ** 2.4], [s.b, 640, (u) => u * u * (1.6 - 0.6 * u)], [s.b + 0.7, 1160]]);
+/** They come into the picture only when the table of 6.30, at which both still stand, has left it */
+const riding = (t, s) => kf(t, [[s.w('trust') + 0.02, -800], [s.w('timing') - 0.05, 330], [s.w('timing') + 0.75, 420, (u) => 1 - (1 - u) ** 2.4], [s.b, 640, (u) => u * u * (1.6 - 0.6 * u)], [s.b + 0.7, 1160]]);
 function spokes(c, x, turn) {
   c.save();
   c.translate(x, -WHEEL);
@@ -127,7 +128,7 @@ function ring2(c, x, lamp) {
 }
 /** v 0..1 = the road stretches out and becomes the board of the shelf */
 function road(ctx, t, s, v = 0) {
-  paper(ctx);
+  land(ctx, t, { drift: Math.max(0, riding(t, s)), fall: v });
   const words = 1 - lin(0, 0.22, v);
   if (v < 1) tandem(ctx, t, s, riding(t, s) + 1500 * lin(0, 0.8, v) ** 2);
   const lights = v ? between(ROAD, WOODS.pale, s2(lin(0.15, 0.85, v))) : ROAD;
@@ -172,7 +173,7 @@ function boxes(ctx, t, s, arrive = 1) {
   return x;
 }
 function shelf(ctx, t, s) {
-  paper(ctx);
+  shelfWall(ctx);
   form(ctx, put(band(1), [0, 26]), 'rgba(90,82,150,.16)');
   part(ctx, band(1), WOODS.pale, [300, -900], { edge: 0.02, wrap: 0.3 });
   boxes(ctx, t, s);

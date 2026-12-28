@@ -22,10 +22,10 @@ export function kitchen(ctx, S) {
   const { left, right, back, front, high, door } = ROOM;
   const [sx, sy] = S.to(right - 0.4, 1.2, back);
   const k = S.size(1, back);
-  solid(ctx, S, [[left, 0, front], [right, 0, front], [right, 0, back], [left, 0, back]], '#2c2058', orb(...S.to(right, 0, -0.4), 5.4 * S.size(2.5, 0.5), '#e08a62', 0.85, 1.3));
+  solid(ctx, S, [[left, 0, front], [right, 0, front], [right, 0, back], [left, 0, back]], '#2c2058', sh(...S.to(right, 0, -0.6), ...S.to(-0.6, 0, 1), '#c87862', 0.8));
   // the sun lies on the floor as a long tongue
   solid(ctx, S, [[right, 0.002, door[1] - 0.3], [right, 0.002, door[0] + 0.2], [-0.9, 0.002, 0.5], [-0.9, 0.002, 1.9]], null, sh(...S.to(right, 0, 0), ...S.to(-1.2, 0, 1.2), '#ffc37e', 0.8));
-  solid(ctx, S, [[left, 0, back], [right, 0, back], [right, high, back], [left, high, back]], '#3a2a6c', orb(sx, sy, 5.6 * k, '#e2936e', 0.9, 1.25), sh(...S.to(0, high, back), ...S.to(0, high - 1.6, back), '#1a1244', 0.8));
+  solid(ctx, S, [[left, 0, back], [right, 0, back], [right, high, back], [left, high, back]], '#3a2a6c', sh(sx, sy, sx - 5 * k, sy - 1.3 * k, '#d98a6e', 0.9), sh(...S.to(0, high, back), ...S.to(0, high - 1.6, back), '#1a1244', 0.8));
   solid(ctx, S, [[left, 0, front], [left, 0, back], [left, high, back], [left, high, front]], '#241a52', sh(...S.to(left, 0, back), ...S.to(left, 0, -0.4), '#7a4a74', 0.6));
   const sun = S.to(right + 1, 1.7, back - 1);
   const box = (x0, y0, x1, y1, material, z = back - 0.02, light = { edge: 0.04, deep: 260 }) => solidIn(ctx, S, [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], material, sun, light);

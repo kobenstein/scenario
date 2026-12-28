@@ -1,32 +1,35 @@
 // 1.16 to 1.20, the dark hall: what goes wrong on the long table, how small it is, how far a dishwasher runs past it, the table of the chatbots beside it, and in the end one cup that stays out of reach.
-import { at, bk, clamp, even, form, halo, lin, mix, orb, P, personF, rgba, s2, scaled, sh, stage, trace, W, xi } from '../../../../bausatz/index.mjs';
-import { capsule, CAST, cloth, cup, cutlery, dish, glass, GOLD, label, LINEN, matter, mindDisc, oval, page, part, PITCH, place, places, plank, robotF, robotS, SHELL, steam, tableOn } from './signs.mjs';
+import { at, clamp, even, form, halo, limb, lin, mix, orb, P, personF, rgba, s2, scaled, sh, spline, stage, trace, W, xi } from '../../../../bausatz/index.mjs';
+import { capsule, CAST, cloth, cup, cutlery, dish, glass, label, LINEN, matter, mindDisc, oval, page, part, PITCH, place, places, plank, robotF, robotS, SHELL, steam, tableOn } from './signs.mjs';
 import { fit, flight, moon } from './s4.mjs';
 import { DUSK, eye, eyeBetween, ground, lay, roundJoin, shade, solid, spots } from './s1.mjs';
 import { firstRing } from './s1-home.mjs';
+import { BOX, longerThanThat } from './s1-washer.mjs';
 
 // ── 1.16, 1.17: one lamp in a hall that has no end ──
 const PLACES = 51;
 const LONG = PLACES * PITCH;
 const BACK = 15; // metres to the rear wall
 const PANEL = { half: 6.4, high: 12.4 }; // the middle field of that wall
-const VIEW = { near: { at: [0, -1.95], h: 1.5, yaw: 0, yh: 252, f: 1300 }, far: { at: [0, -29.5], h: 3.1, yaw: 0, yh: 486, f: 1300 } };
-const LAMP_AT = [0, 1.77, 0.02];
+const VIEW = { near: { at: [0, -1.44], h: 1.42, yaw: 0, yh: 216, f: 1300 }, far: { at: [0, -29.5], h: 3.1, yaw: 0, yh: 486, f: 1300 } }; // so near that three places fill the picture
+const LAMP_AT = [0, 1.38, 0.02]; // deep over the table, so that all of it is in the picture
+const LAMP_SIZE = 0.72;
 const dark = () => ground('hall', spots(0.05, [960, 560, 760, 420, 0.4, 1.5]), [[0, '#080722'], [0.4, '#16123f'], [0.75, '#33265e'], [1, '#5c4276']], { grain: 0.3 });
 /** How far we have gone away from the table, 0..1 */
 const away = (t, s) => s2(lin(s.r('1.17') - 0.55, s.w('modest') + 0.05, t));
 const viewAt = (t, s) => {
   const u = away(t, s);
   const base = eyeBetween(VIEW.near, VIEW.far, u);
-  const z = -Math.exp(mix(Math.log(1.95), Math.log(29.5), u)); // every second the same share further
-  return { ...base, at: [0.1 * (1 - u) * Math.sin(0.5 * (t - s.a)), z - 0.07 * (t - s.a) * (1 - u) + 0.6 * lin(s.w('modest'), s.b + 0.4, t) * u], h: mix(1.5, 3.1, lin(1.95, 29.5, -z)) };
+  const [from, to] = [-VIEW.near.at[1], -VIEW.far.at[1]];
+  const z = -Math.exp(mix(Math.log(from), Math.log(to), u)); // every second the same share further
+  return { ...base, at: [0.05 * (1 - u) * Math.sin(0.5 * (t - s.a)), z - 0.05 * (t - s.a) * (1 - u) + 0.6 * lin(s.w('modest'), s.b + 0.4, t) * u], h: mix(VIEW.near.h, VIEW.far.h, lin(from, to, -z)) };
 };
 function hall(ctx, S, light) {
   lay(ctx, dark(), 0, S.yh - 486);
   const lamp = S.to(...LAMP_AT);
   // the rear wall with its arches: fields between pillars, the one in the middle is the largest
   const panel = [[-PANEL.half, 0, BACK], [PANEL.half, 0, BACK], [PANEL.half, PANEL.high, BACK], [-PANEL.half, PANEL.high, BACK]];
-  solid(ctx, S, panel, '#241a50', orb(...S.to(0, 1.8, BACK), 11 * S.size(0, BACK), '#a8627a', 0.75 * light, 1.2));
+  solid(ctx, S, panel, '#241a50', orb(...S.to(0, 1.8, BACK), Math.min(760, 11 * S.size(0, BACK)), '#a8627a', 0.75 * light, 1.2));
   for (const side of [-1, 1]) {
     for (let i = 0; i < 4; i++) {
       const [x0, x1] = [side * (PANEL.half + 1.2 + i * 6), side * (PANEL.half + 5.6 + i * 6)];
@@ -40,14 +43,17 @@ function hall(ctx, S, light) {
       solid(ctx, S, [[x - 0.75, 0, z], [x + 0.75, 0, z], [x + 0.75, 16, z], [x - 0.75, 16, z]], '#0c0a2c', sh(...S.to(x - side * 0.75, 0, z), ...S.to(x + side * 0.4, 0, z), '#6b4a78', 0.7 * light * (z < -8 ? 0.4 : 1)));
     }
   }
-  form(ctx, [S.to(-60, 0, BACK), S.to(60, 0, BACK), [W + 300, 1500], [-300, 1500]], '#0d0a30', orb(...S.to(0, 0, 0), Math.min(1500, 7.5 * S.size(0, 0)), '#b86e74', 0.7 * light, 1.1));
+  // the pool of light on the floor keeps a size at which its grain stays fine, up close a straight step takes over
+  const [, back] = S.to(0, 0, BACK);
+  const close = lin(110, 420, S.size(0, 0));
+  form(ctx, [S.to(-60, 0, BACK), S.to(60, 0, BACK), [W + 300, 1500], [-300, 1500]], '#0d0a30', orb(...S.to(0, 0, 0), Math.min(820, 7.5 * S.size(0, 0)), '#b86e74', 0.7 * light * (1 - close), 1.1), sh(960, back + 420, 960, back - 40, '#7a4a6c', 0.7 * light * close));
   for (let i = -30; i <= 30; i += 2) form(ctx, [S.to(i, 0, BACK), S.to(i + 0.04, 0, BACK), S.to(i + 0.04, 0, -29), S.to(i, 0, -29)], rgba('#05041c', 0.6));
   return lamp;
 }
 /** The lamp over the table with its cone of light. x, y = middle of its lower rim, k = px per metre */
 function hangingLamp(ctx, x, y, k, light) {
   form(ctx, [[x - 0.34 * k, y], [x + 0.34 * k, y], [x + 1.9 * k, y + 2.1 * k], [x - 1.9 * k, y + 2.1 * k]], null, sh(x, y, x, y + 1.5 * k, '#ffd9a0', 0.34 * light));
-  halo(ctx, x, y + 0.2 * k, 2.2 * k + 60, '#ffc878', 0.7 * light, { grain: 0.4 });
+  halo(ctx, x, y + 0.2 * k, 2.2 * k + 60, '#ffc878', 0.7 * light, { grain: 0.4 * (1 - lin(200, 380, k)) });
   part(ctx, capsule([x, y - 0.4 * k], [x, y - 14 * k], Math.max(1.2, 0.012 * k)), DUSK.dark, [x, y]);
   part(ctx, even([[x - 0.46 * k, y, 1], [x - 0.4 * k, y - 0.2 * k], [x - 0.16 * k, y - 0.38 * k], [x - 0.06 * k, y - 0.46 * k, 1], [x + 0.06 * k, y - 0.46 * k, 1], [x + 0.16 * k, y - 0.38 * k], [x + 0.4 * k, y - 0.2 * k], [x + 0.46 * k, y, 1]], 70, 0.5), matter('#5b4a94', '#f0b48c', '#201850', '#ffe6b8'), [x, y + k], { edge: 0.06, wrap: 0.5 });
   part(ctx, oval([x, y], 0.46 * k, 0.07 * k, 0, 60), matter('#ffe2a8', '#fffaf0', '#f0b060', '#ffffff'), [x, y - k], { edge: 0.1 });
@@ -59,43 +65,75 @@ function napkinOnLamp(ctx, x, y, k, t) {
 }
 const hallTable = (S) => tableOn(S, { at: [-LONG / 2, 0], length: LONG, width: 0.96, lamp: LAMP_AT });
 const MIDDLE = 25;
+const WRONG = { v: -0.12, r: 0.175 }; // the plate on its face lies a little nearer to us than the others
+const HIS_SPOT = [1.14, 0.92];
+/** What was on the plate looks out from under it on all sides */
+function squeezedOut(ctx, T, u) {
+  const { v, r } = WRONG;
+  const k = T.k(u, v);
+  for (let i = 0; i < 13; i++) {
+    const a = i * 2.4 + 0.6 * Math.sin(i * 5);
+    const wide = 0.16 + 0.62 * ((i * 0.618) % 1);
+    const out = r * (1.06 + 0.46 * ((i * 0.37) % 1) ** 1.6);
+    const under = (angle, far) => T.spot(u + far * Math.cos(angle), v + far * Math.sin(angle), 0.004);
+    part(ctx, limb(spline([under(a - 0.1, r * 0.8), under(a, out), under(a + 0.6 * wide, out * (1.02 - 0.12 * (i % 3))), under(a + wide, i % 4 ? r * 0.8 : out * 1.12)], 12), [0.0075 * k, 0.0075 * k, 0.0075 * k], 22), i % 3 ? matter('#e8bd6c', '#fff0bc', '#8f5a58', '#fffbe6') : matter('#d9a04a', '#ffe6a6', '#7f4a56', '#fff6d8'), T.lamp, { edge: 0.2 });
+  }
+  for (const [a, far] of [[0.5, 1.5], [2.7, 1.42], [3.3, 1.75], [4.5, 1.36], [5.1, 1.62]]) { const [x, y] = T.spot(u + r * far * Math.cos(a), v + r * far * Math.sin(a), 0.012); part(ctx, oval([x, y], 0.012 * k), matter('#5f9a72', '#e6f0b8', '#2a3f6a', '#fbffe0'), T.lamp, { edge: 0.16 }); }
+}
+/** Forks and a spoon stand in the glass like flowers. x, y = bottom of the glass, k = px per metre, swing = how they still move against the rim */
+function bouquet(ctx, x, y, k, swing) {
+  const steel = matter('#a59cc6', '#fff3d6', '#4a3f80', '#ffffff');
+  const fork = [[-5, 0], [5, 0], [6, -150], [17, -168], [17, -232], [10, -232], [10, -182], [4, -182], [4, -232], [-4, -232], [-4, -182], [-10, -182], [-10, -232], [-17, -232], [-17, -168], [-6, -150]];
+  const spoon = [...oval([0, -206], 20, 32, 0, 30), [6, -170], [5, 0], [-5, 0], [-6, -170]];
+  [[-0.42, spoon], [0.04, fork], [-0.17, fork], [0.36, fork]].forEach(([lean, outline], i) => scaled(ctx, x + 14 * lean * (k / 1000), y - 0.014 * k, 1.3 * (k / 1000), (c) => {
+    if (outline === fork) { part(c, fork, steel, [600, -700], { edge: 0.12 }); return; }
+    part(c, capsule([0, 0], [0, -176], 5, 5), steel, [600, -700], { edge: 0.12 });
+    part(c, spoon.slice(0, 30), steel, [600, -700], { edge: 0.12 });
+  }, lean + swing * Math.sin(i * 2 + 1)));
+}
 function mishaps(ctx, t, s) {
   const S = eye(viewAt(t, s));
   const near = 1 - away(t, s);
   const lamp = hall(ctx, S, 1);
   const k = S.size(0, 0);
+  const since = Math.max(0, t - s.a - 0.3); // everything still moves a little from the moment it went wrong
+  const calmer = Math.exp(-1.7 * since);
   // the number on the rear wall is as small as it sounds
   const small = at(t, s.w('minutes') - 0.1, 0.4, s2);
   const [wx, wy] = S.to(0, 4.4, BACK);
   if (small > 0) label(ctx, '≈ 7 MIN', wx, wy, { size: 3.2 * S.size(0, BACK), align: 'center', color: '#ffe6c0', a: small });
   // he stands behind the table and does not get it
-  const [rx, ry] = S.to(0.98, 0, 0.92);
+  const [rx, ry] = S.to(HIS_SPOT[0], 0, HIS_SPOT[1]);
   const puzzled = s2(lin(s.w('right') - 0.35, s.w('right') + 0.1, t));
-  if (k > 60) robotF(ctx, rx, ry, 1.62 * S.size(0.98, 0.92), { who: SHELL.hall, lamp, turn: mix(-0.35, -0.75, puzzled), tilt: -0.16 * puzzled, nod: -8 * puzzled, mind: 1, eye: 1, left: { to: [-150, -520], pose: 'rest' }, right: { to: [mix(170, 128, puzzled), mix(-520, -868, puzzled) + 8 * Math.sin(t * 9) * puzzled], pose: 'rest' } });
+  const scratch = 11 * Math.sin(t * 17);
+  robotF(ctx, rx, ry, 1.62 * S.size(...HIS_SPOT), { who: SHELL.hall, lamp, turn: mix(-0.35, -0.6, puzzled), tilt: -0.14 * puzzled, nod: 8 * puzzled, mind: 1, eye: 1, left: { to: [-150, -520], pose: 'rest' }, right: { to: [102 + scratch, -968 + 8 * puzzled], pose: 'rest', bend: -1 } });
   const T = hallTable(S);
   cloth(ctx, T, { light: LINEN.dusk, sway: t, legs: '#0a0826' });
   const close = T.k(LONG / 2) > 110;
   places(T, PLACES, (i, u) => {
     if (i === MIDDLE && close) { // the plate lies on its face
-      cutlery(ctx, T, 'fork', u - 0.19, -0.08, { angle: 0.7 });
-      cutlery(ctx, T, 'knife', u + 0.19, -0.08);
-      dish(ctx, T, u, -0.08, { turn: Math.PI, r: 0.15 });
+      cutlery(ctx, T, 'knife', u + 0.25, -0.1, { angle: 0.5 });
+      squeezedOut(ctx, T, u);
+      const on = dish(ctx, T, u, WRONG.v, { turn: Math.PI, r: WRONG.r, roll: 0.08 * calmer * Math.sin(9 * since + 7 * since * since) });
+      const ring = (size, up) => Array.from({ length: 48 }, (_, n) => on(size * Math.cos((n / 48) * 2 * Math.PI), size * Math.sin((n / 48) * 2 * Math.PI), -up));
+      const china = matter('#ecd9cc', '#fff6e2', '#8a6f9f', '#ffffff');
+      part(ctx, ring(0.78, 0.14), china, T.lamp, { edge: 0.05, dark: 0.45 }); // its underside rises to the foot it should stand on
+      part(ctx, ring(0.56, 0.2), { ...china, ground: china.dark }, T.lamp, { edge: 0, wrap: 0.2 });
+      part(ctx, ring(0.56, 0.34), china, T.lamp, { edge: 0.12, dark: 0.3 });
+      part(ctx, ring(0.46, 0.3), { ...china, ground: '#b79db4' }, [2 * on(0, 0)[0] - T.lamp[0], 2 * on(0, 0)[1] - T.lamp[1]], { edge: 0.06, dark: 0.6 });
       return;
     }
-    if (i === MIDDLE - 1 && close) { // the fork stands in the glass
+    if (i === MIDDLE - 1 && close) { // all the cutlery stands in the glass
       dish(ctx, T, u, -0.08);
-      cutlery(ctx, T, 'knife', u - 0.19, -0.08);
-      const [gx, gy] = T.spot(u + 0.19, 0.02);
-      const g = T.k(u) / 1000;
-      const lean = 0.32 + 0.03 * Math.sin(t * 2.4);
-      scaled(ctx, gx, gy - 16 * g, g, (c) => part(c, [[-5, 0], [5, 0], [6, -150], [17, -168], [17, -232], [10, -232], [10, -182], [4, -182], [4, -232], [-4, -232], [-4, -182], [-10, -182], [-10, -232], [-17, -232], [-17, -168], [-6, -150]], matter('#a59cc6', '#fff3d6', '#4a3f80', '#ffffff'), [600, -700], { edge: 0.12 }), lean);
-      glass(ctx, T, u + 0.19, 0.02, { tall: 0.16, r: 0.05 });
+      const [gx, gy] = T.spot(u + 0.2, 0);
+      bouquet(ctx, gx, gy, T.k(u + 0.2, 0), 0.02 * Math.sin(t * 2.4) + 0.12 * calmer * Math.sin(20 * since));
+      glass(ctx, T, u + 0.2, 0, { tall: 0.17, r: 0.058 });
       return;
     }
     place(ctx, T, u, { full: T.k(u) > 110 });
   });
-  hangingLamp(ctx, ...lamp, k, 1);
-  if (k > 60) napkinOnLamp(ctx, ...lamp, k, t);
+  hangingLamp(ctx, ...lamp, LAMP_SIZE * k, 1);
+  napkinOnLamp(ctx, ...lamp, LAMP_SIZE * k, t);
   // you, with your hands in your pockets
   const shown = 1 - near;
   if (shown > 0.6) {
@@ -112,7 +150,7 @@ const chinaDisc = (ctx, [x, y, r], flat) => {
   part(ctx, oval([x, y], r * 0.56, r * 0.56 * flat, 0, 90), china, [x - 500, y + 900], { edge: 0.05, wrap: 0.3, dark: 0.34 });
 };
 /** The first ring in the new place fills up and is the plate that lies wrong */
-export const ringToPlate = roundJoin(firstRing, (t, s) => { const T = hallTable(eye(viewAt(t, s))); const [x, y] = T.spot((MIDDLE + 0.5) * PITCH, -0.08, 0.02); return [x, y, 0.15 * T.k((MIDDLE + 0.5) * PITCH), 0.3]; }, {
+export const ringToPlate = roundJoin(firstRing, (t, s) => { const T = hallTable(eye(viewAt(t, s))); const [x, y] = T.spot((MIDDLE + 0.5) * PITCH, WRONG.v, 0.02); return [x, y, WRONG.r * T.k((MIDDLE + 0.5) * PITCH, WRONG.v), 0.46]; }, {
   m: [960, 540, 440], lead: 0.4, dur: 0.95,
   draw(ctx, spot, flat, v) {
     const full = s2(lin(0.12, 0.45, v));
@@ -124,84 +162,6 @@ export const ringToPlate = roundJoin(firstRing, (t, s) => { const T = hallTable(
   },
 });
 
-// ── 1.18: the dishwasher runs longer ──
-const BOX = { x: 70, y: 96, w: 600, h: 610 };
-const FLOOR = 716;
-const INSIDE = [700, 380];
-const DOOR = 556;
-const TINY = stage({ x: 0, h: 2.4, d: 36, yh: 770, f: 1300 });
-const tinyTable = () => tableOn(TINY, { at: [(96 - 960) / TINY.k(0), 0], length: LONG, width: 0.96, lamp: [0, 9, -12] });
-const kitchenHall = () => ground('behind the dishwasher', spots(0.06, [780, 420, 1050, 520, 0.55, 1.4]), [[0, '#0b0928'], [0.4, '#241a52'], [0.75, '#5a3f78'], [1, '#c07a80']], { grain: 0.3 });
-const rackReach = (t, s) => { const u = lin(s.w('dishwasher') + 0.28, s.b + 0.25, t); return 1900 * u ** 1.35; };
-const RACK_STEP = 62;
-function longerThanThat(ctx, t, s) {
-  lay(ctx, kitchenHall());
-  form(ctx, plank(-120, FLOOR, W + 240, 500), '#120e38', sh(800, FLOOR, 900, 1040, '#8a5674', 0.62));
-  const swing = bk(lin(s.a + 0.02, s.w('dishwasher') + 0.32, t));
-  const open = clamp(swing);
-  const reach = rackReach(t, s);
-  const [hx, hy] = [BOX.x + BOX.w - 6, FLOOR - 40];
-  halo(ctx, ...INSIDE, 900, '#ffd9a0', 0.75 * open, { grain: 0.4 });
-  form(ctx, [[hx, BOX.y + 30], [hx + 1200, 60], [hx + 1300, FLOOR], [hx, FLOOR - 30]], null, sh(hx, 400, hx + 900, 420, '#ffe2b4', 0.42 * open));
-  for (const [dx, high] of [[70, 420], [210, 330], [420, 260]]) steam(ctx, hx + dx, BOX.y + 260, high, t + dx, { strength: 0.8 * open, colour: '#ffe9d6', spread: 0.3 });
-  // the door goes down to the floor
-  const angle = -Math.PI / 2 + (Math.PI / 2) * swing;
-  shade(ctx, oval([hx + DOOR / 2, FLOOR + 16], DOOR * 0.6 * open + 10, 24), [hx + 200, FLOOR - 6], [hx + 200, FLOOR + 40], '#05041c', 0.8 * open);
-  scaled(ctx, hx, hy, 1, (c) => {
-    part(c, plank(0, -2, DOOR, 34, 8), matter('#7f78b4', '#fff0d2', '#2a2460', '#ffffff'), [100, -500], { edge: 0.14 });
-    part(c, plank(DOOR - 96, 32, 60, 14, 5), GOLD, [100, -500]);
-  }, angle);
-  // the rack: plate after plate after plate
-  if (reach > 6) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(hx, -100, 2000, 1400);
-    ctx.clip();
-    const base = hy - 34;
-    const end = hx + reach;
-    const lamp = [hx, 200];
-    const steel = matter('#8f96c8', '#fff3d6', '#3a4080', '#ffffff');
-    for (let x = end - 40, i = 0; x > hx - 80; x -= RACK_STEP * 5, i++) if (x > hx + DOOR - 20) { part(ctx, capsule([x, base], [x, FLOOR - 16], 4), steel, lamp); part(ctx, oval([x, FLOOR - 13], 15, undefined, 0, 26), DUSK.dark, lamp, { edge: 0.2 }); }
-    for (let i = 0; end - 60 - i * RACK_STEP > hx - 90; i++) {
-      const x = end - 60 - i * RACK_STEP;
-      if (x > W + 120) continue;
-      const rattle = 0.02 * Math.sin(t * 34 + i * 1.7) * (reach < 1890 ? 1 : 0);
-      scaled(ctx, x, base - 104, 1, (c) => {
-        c.scale(0.42, 1);
-        const china = matter('#e6d3d0', '#fff8e8', '#7a639c', '#ffffff');
-        const near = [(lamp[0] - x) / 0.42, lamp[1] - base];
-        part(c, oval([12, 0], 106, undefined, 0, 60), { ...china, ground: china.dark }, near);
-        part(c, oval([0, 0], 106, undefined, 0, 60), china, near, { edge: 0.05, wrap: 0.4, dark: 0.4 });
-        part(c, oval([0, 0], 70, undefined, 0, 50), china, [-near[0], -near[1]], { edge: 0.05, dark: 0.4 });
-      }, rattle);
-      part(ctx, capsule([x + 24, base], [x + 32, base - 92], 3), steel, lamp);
-    }
-    for (const y of [base, base - 62]) part(ctx, plank(hx - 40, y - 4, reach + 40, 8, 3), steel, lamp, { edge: 0.3 });
-    part(ctx, capsule([end, base], [end, base - 76], 5), steel, lamp);
-    ctx.restore();
-  }
-  machineSide(ctx, open);
-  // the long table, seen from here
-  const T = tinyTable();
-  cloth(ctx, T, { light: LINEN.dusk, legs: '#0a0826' });
-  places(T, PLACES, (i, u) => dish(ctx, T, u, -0.08, { shadow: false }));
-  const [ex, ey] = T.spot(LONG, 0);
-  const passed = at(t, s.w('longer') - 0.06, 0.2, s2);
-  form(ctx, plank(ex + 4, mix(ey, 190, passed), 5, ey + 34 - mix(ey, 190, passed)), P.g1);
-  label(ctx, '≈ 7 MIN', ex + 34, ey + 32, { size: 92, color: '#ffe9c4', a: at(t, s.a - 0.1, 0.3, s2) });
-}
-function machineSide(ctx, open) {
-  const { x, y, w, h } = BOX;
-  const body = matter('#6a62a2', '#f6d6c0', '#1f1a50', '#fff6e0');
-  shade(ctx, oval([x + w / 2, FLOOR + 14], w * 0.62, 30), [x + 300, FLOOR - 8], [x + 300, FLOOR + 48], '#05041c', 0.85);
-  part(ctx, plank(x, y, w, h + 10, 16), body, [2000, -300], { edge: 0.012, wrap: 0.5, dark: 0.5 });
-  part(ctx, plank(x - 16, y - 20, w + 30, 34, 8), DUSK.wood, [1600, -600], { edge: 0.12 });
-  form(ctx, plank(x + w - 14, y + 20, 8, h - 40, 3), rgba('#fff0c8', open));
-  for (const fx of [x + 40, x + w - 92]) part(ctx, plank(fx, FLOOR - 8, 52, 20, 4), DUSK.dark, [2000, 0]);
-  const size = fit(ctx, 'DISHWASHER', w - 96);
-  label(ctx, 'YOUR', x + 48, y + 250, { size, color: '#fff0d8' });
-  label(ctx, 'DISHWASHER', x + 48, y + 250 + size * 1.02, { size, color: '#fff0d8' });
-}
 /** The middle field of the rear wall comes forward and is the side of the machine */
 const wallToMachine = {
   k: 'fn', lead: 0.45, dur: 0.95,
@@ -210,14 +170,15 @@ const wallToMachine = {
     const [left, top] = S.to(-PANEL.half, PANEL.high, BACK);
     const [right, low] = S.to(PANEL.half, 0, BACK);
     flight(ctx, u, before, after, {
-      a: [(left + right) / 2, (top + low) / 2, (right - left) / 2], b: [BOX.x + BOX.w / 2, BOX.y + BOX.h / 2, BOX.w / 2], m: [900, 520, 620], edge: (r) => plank(-r, -r * 1.02, 2 * r, 2.04 * r, 0.05 * r),
+      a: [(left + right) / 2, (top + low) / 2, (right - left) / 2], b: [BOX.x + BOX.w / 2, BOX.y + BOX.h / 2, BOX.w / 2], m: [900, 520, 620], edge: (r) => plank(-r, -r * 0.92, 2 * r, 1.84 * r, 0.03 * r),
       carrier(c, [x, y, r], v) {
         const a = lin(0.02, 0.16, v) * (1 - lin(0.52, 0.66, v));
         if (a <= 0) return;
         c.save();
         c.globalAlpha *= a;
         const lean = Math.sin(Math.PI * lin(0.05, 0.6, v)) * 0.13 * r; // it folds towards us from its lower edge
-        part(c, [[x - r - lean, y - 1.02 * r], [x + r + lean, y - 1.02 * r], [x + r, y + 1.02 * r], [x - r, y + 1.02 * r]], matter(v < 0.3 ? '#4a3a74' : '#6a62a2', '#f6c6b0', '#1f1a50', '#fff6e0'), [x + 1200, y - 900], { edge: 0.012, wrap: 0.5, dark: 0.5 });
+        const half = mix(1, 0.9, v) * r; // its height, from the shape of the wall to the shape of the machine
+        part(c, [[x - r - lean, y - half], [x + r + lean, y - half], [x + r, y + half], [x - r, y + half]], matter(v < 0.3 ? '#4a3a74' : '#6a62a2', '#f6c6b0', '#1f1a50', '#fff6e0'), [x + 1200, y - 900], { edge: 0.012, wrap: 0.5, dark: 0.5 });
         c.restore();
       },
     });
@@ -355,7 +316,7 @@ function decadeCloth(ctx, { name, linen, ink, pattern }, off, t, i) {
   ctx.translate(left, y + 8);
   pattern(ctx);
   for (let k = 0; k < 7; k++) form(ctx, [[60 + k * 150, 70 + 40 * (k % 2)], [92 + k * 150 + 10 * Math.sin(k), 520], [40 + k * 150, 520]], null, sh(60 + k * 150, 90, 60 + k * 150, 520, linen.dark, 0.4));
-  label(ctx, name, 400, 352, { size: 300, align: 'center', color: ink });
+  label(ctx, name, 366, 336, { size: 252, align: 'center', color: ink });
   ctx.restore();
 }
 function outOfReach(ctx, t, s) {

@@ -1,7 +1,7 @@
 // 6.05 to 6.09: a field of toast in which a large part burns, two measuring boards at a fairground, your shrug over a black slice, and the counter where robots are brought back.
 import { art, clamp, form, H, halo, lin, memo, mix, orb, osc, personF, personS, prng, q4, rgba, s2, scaled, sh, spline, stage, STRIDE, type, W } from '../../../../bausatz/index.mjs';
 import { CAST, card, CHINA, cup, label, matter, other, oval, part, plank, put, robotF, robotS, SHELL, steam } from './signs.mjs';
-import { armTo, around, BRASS, inBetween, INKED, layFlat, pageOf, puffs, shade, SKY, toast, toastPicture, wall, WOODS } from './s6.mjs';
+import { armTo, around, BRASS, inBetween, INKED, layFlat, ledge, pageOf, puffs, shade, SKY, toast, toastPicture, wall, WOODS } from './s6.mjs';
 import { fit, wander } from './s4.mjs';
 import { flight } from './s6-fly.mjs';
 
@@ -203,7 +203,7 @@ function measured(ctx, t, s) {
     const tip = s2(lin(s.w('higher') + 0.05, s.w('machine'), t));
     const [rx, ry] = [1040, FAIR + 10];
     shade(c, [[rx - 90, ry], [rx + 90, ry], [rx + 440, ry + 90], [rx + 220, ry + 90]], 0.42);
-    robotF(c, rx, ry - 16 * tip, 600 * (1 + 0.03 * tip), { who: SHELL.day, lamp: SUN07, turn: mix(0.7, 0.85, tip), tilt: -0.2 * tip, lean: 0.06 * tip + 0.012 * osc(t, 1.6, 0), nod: -14 * tip, right: { to: [mix(180, 250, tip), mix(-420, -1130 - 14 * osc(t, 2.2, 1), tip)], pose: tip > 0.4 ? 'reach' : 'rest' }, left: { to: [-190, -430], pose: 'rest' }, mind: 0.8 });
+    robotF(c, rx, ry - 16 * tip, 600 * (1 + 0.03 * tip), { who: SHELL.day, lamp: SUN07, turn: mix(0.7, 0.85, tip), tilt: -0.2 * tip, lean: 0.06 * tip + 0.012 * osc(t, 1.6, 0), nod: -14 * tip, right: { to: [mix(180, 250, tip) + 250 * Math.sin(Math.PI * tip), mix(-420, -1130 - 14 * osc(t, 2.2, 1), tip)] /* round the outside, not across the face */, pose: tip > 0.4 ? 'reach' : 'rest' }, left: { to: [-190, -430], pose: 'rest' }, mind: 0.8 });
   });
 }
 /** The field sinks out of the picture, the fair stands behind it. Two columns of the field stand up as the poles of the two boards */
@@ -238,7 +238,7 @@ const EDGE = 806; // the edge of the breakfast table, and of the counter after i
 const SUN08 = [1900, -160];
 const breakfastLight = around(1560, 330, 980, 0.8, 1.5);
 function frontEdge(ctx, wood, y = EDGE) {
-  part(ctx, plank(-140, y, W + 280, 46, 6), wood, [1500, -400], { edge: 0.05, s: 900 });
+  ledge(ctx, -140, y, W + 280, 46, wood);
   form(ctx, plank(-140, y + 46, W + 280, 340), '#6d66ae', sh(1800, 840, 700, 1100, '#b7aee0', 0.7));
 }
 function shrug(ctx, t, s) {

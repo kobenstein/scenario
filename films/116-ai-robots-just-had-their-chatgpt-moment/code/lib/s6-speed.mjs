@@ -244,42 +244,97 @@ const tableToArena = {
 };
 
 // ── 6.13: four, then ten of yours ──
-const HALF = { x: 960 };
-const ONE = [470, 392];
+const ONE = [470, 402];
 const LAMP13 = [960, -700];
-const PLACES = [[1140, 270], [1416, 250], [1150, 462], [1434, 450], [1700, 262], [1166, 664], [1446, 656], [1712, 460], [1220, 872], [1724, 668]];
+const PLACES = [[1192, 292], [1452, 276], [1200, 474], [1466, 462], [1716, 290], [1212, 660], [1478, 650], [1730, 474], [1246, 850], [1740, 660]];
+/** A cloth on the table for one of the two, with a sewn rim */
+function mat(c, x, y, w, h, light) {
+  shade(c, plank(x + 8, y + 16, w, h, 26), 0.42);
+  part(c, plank(x, y, w, h, 24), light, LAMP13, { edge: 0.006, wrap: 0.75, dark: 0.35 });
+  c.save();
+  c.strokeStyle = light.lit;
+  c.lineWidth = 5;
+  c.setLineDash([20, 13]);
+  c.beginPath();
+  c.roundRect(x + 20, y + 20, w - 40, h - 40, 14);
+  c.stroke();
+  c.restore();
+}
+/** A laundry basket from above, with what still lies in it. x, y = its middle, r = its radius */
+function basket(c, x, y, r, many) {
+  shade(c, oval([x + 10, y + 22], r * 1.08), 0.45);
+  part(c, oval([x, y], r), WOODS.oak, LAMP13, { edge: 0.05 });
+  form(c, oval([x, y], r * 0.84), '#5b3a52', sh(x, y - r, x, y + r, '#2a1c3c', 0.7));
+  for (let i = 0; i < 36; i++) form(c, put(plank(r * 0.86, -4, r * 0.12, 8, 3), [x, y], (i / 36) * 2 * Math.PI), i % 2 ? '#e8b98c' : '#7c4a50');
+  c.save();
+  c.beginPath();
+  c.arc(x, y, r * 0.84, 0, 2 * Math.PI);
+  c.clip();
+  for (let i = 0; i < many; i++) sock(c, x + r * 0.34 * Math.cos(i * 2.4 + 0.6), y + r * 0.36 * Math.sin(i * 2.4 + 0.6), r * 1.15, { inside: 0, angle: i * 1.9 + 0.3, lamp: LAMP13 });
+  c.restore();
+}
+const layTable = () => art('table with two places', W, H, (c) => {
+  part(c, plank(-20, -20, W + 40, H + 40), WOODS.oak, [960, -900], { edge: 0, wrap: 0.8, dark: 0.4 });
+  const random = prng(613);
+  for (let i = 0; i < 8; i++) {
+    form(c, plank(i * 262 - 90, -20, 4, H + 40), rgba('#4a2c52', 0.5));
+    for (let k = 0; k < 4; k++) { const x = i * 262 - 60 + 200 * random(); form(c, limb(spline([[x, -20], [x + 16 * random(), 400], [x - 12 * random(), 760], [x + 8, H + 20]], 24), [1, 2.4, 1.6, 1]), rgba('#7a4652', 0.34)); }
+  }
+  mat(c, 44, 40, 850, 1000, matter('#a79fd6', '#ded8f4', '#7a70b8', '#ffffff'));
+  mat(c, 1026, 40, 850, 1000, matter('#efdcd2', '#fffaf0', '#c0a2b4', '#ffffff'));
+});
+/** The clock between the two places: the same time for both */
+function clock13(c, t, s) {
+  const [x, y, r] = [960, 560, 104];
+  shade(c, oval([x + 8, y + 16], r), 0.45);
+  part(c, oval([x, y], r), INKED, LAMP13, { edge: 0.06 });
+  part(c, oval([x, y], r * 0.82), matter('#f6eee8', '#ffffff', '#c9bbdf', '#ffffff'), LAMP13, { edge: 0.03 });
+  for (let i = 0; i < 12; i++) form(c, put(plank(r * 0.62, -3, r * 0.13, 6), [x, y], (i / 12) * 2 * Math.PI), '#5a5296');
+  const turn = lin(s.w('four') - 0.3, s.w('slower') + 0.1, t) * 2 * Math.PI;
+  c.beginPath();
+  c.moveTo(x, y);
+  c.arc(x, y, r * 0.56, -Math.PI / 2, -Math.PI / 2 + Math.min(turn, 6.28));
+  c.closePath();
+  c.fillStyle = rgba('#e0a63c', 0.55);
+  c.fill();
+  part(c, put(capsule([0, 14], [0, -r * 0.66], 6, 3), [x, y], turn), INKED, LAMP13, { edge: 0.1 });
+  form(c, oval([x, y], 10), '#2f3274');
+}
 function tenToOne(ctx, t, s) {
   const share = lin(s.a, s.b, t);
-  form(ctx, plank(-100, -100, 1060, H + 200), '#a79fd6', orb(480, 420, 900, '#d9d2f0', 0.9));
-  form(ctx, plank(960, -100, 1060, H + 200), '#f1e3dc', orb(1440, 420, 960, '#fffaf0', 0.95));
-  form(ctx, plank(HALF.x - 5, -100, 10, H + 200), '#5a5296');
-  type(ctx, 'ROBOT', 96, 158, { size: 92, color: '#2b2a68' });
-  type(ctx, 'YOU', 1824, 158, { size: 92, color: '#8a4a10', align: 'right' });
+  ctx.drawImage(layTable(), 0, 0, W, H);
+  type(ctx, 'ROBOT', 104, 176, { size: 92, color: '#2b2a68' });
+  type(ctx, 'YOU', 1816, 176, { size: 92, color: '#8a4a10', align: 'right' });
+  basket(ctx, 146, 1004, 150, 5);
+  basket(ctx, 1540, 1004, 150, 3);
+  clock13(ctx, t, s);
   // his: one, and he still smooths it
   const rub = Math.sin(t * 2.6);
   sock(ctx, ...ONE, 470, { inside: 1, angle: -0.08, lamp: LAMP13 });
   part(ctx, capsule([-120, 700], [140 + 26 * rub, 520 + 12 * rub], 40, 30), STEEL, LAMP13, { edge: 0.06 });
   gripper(ctx, [252 + 26 * rub, 424 + 12 * rub], -0.72, 1.05, 18 + 8 * rub, LAMP13);
-  // yours fly in from the right, four and then up to ten
+  // yours come out of the basket and out of your hand, four and then up to ten
   const [first, rest] = [s.w('four') - 0.2, s.w('ten') - 0.22];
+  const starts = PLACES.map((_, i) => (i < 4 ? first + i * 0.1 : rest + (i - 4) * 0.13));
+  const throwing = starts.reduce((sum, start) => sum + ring(t - start + 0.06, 1.6, 9), 0);
+  const hand = [1772 + 16 * Math.sin(t * 13) - 46 * throwing, 966 + 12 * Math.cos(t * 13) - 54 * throwing];
   PLACES.forEach(([x, y], i) => {
-    const start = i < 4 ? first + i * 0.1 : rest + (i - 4) * 0.12;
-    const come = at(t, start, 0.26, s2);
+    const come = at(t, starts[i], 0.28, s2);
     if (come <= 0) return;
-    const land = ring(t - start - 0.24, 3, 7);
-    sock(ctx, mix(2200, x, come), mix(y + 190, y, come), 246, { inside: 1, angle: -0.5 * (1 - come) + 0.16 * Math.sin(i * 2.3) + 0.05 * land, lamp: LAMP13, squash: 0.35 * land });
+    const land = ring(t - starts[i] - 0.26, 3, 7);
+    const air = Math.sin(Math.PI * come);
+    sock(ctx, mix(1660, x, come), mix(890, y, come), 246 * (mix(0.72, 1, come) + 0.22 * air), { inside: lin(0, 0.6, come), angle: -1.5 * (1 - come) + 0.16 * Math.sin(i * 2.3) + 0.05 * land, lamp: LAMP13, squash: 0.35 * land });
   });
-  // the sock you are turning right now
   const busy = (t * 4.2) % 1;
-  handT(ctx, 1800 + 14 * Math.sin(t * 13), 964 + 12 * Math.cos(t * 13), 1.05, { who: YOURS, pose: busy > 0.5 ? 'pinch' : 'grab', angle: -2.5, lamp: LAMP13, arm: 520, armR: [36, 74] });
+  handT(ctx, ...hand, 1.05, { who: YOURS, pose: busy > 0.5 ? 'pinch' : 'grab', angle: -2.5, lamp: LAMP13, arm: 520, armR: [36, 74] });
   const slower = s2(lin(s.w('times') - 0.25, s.w('slower') - 0.05, t));
   if (slower > 0) {
     const words = '4–10× SLOWER';
     ctx.save();
     ctx.beginPath();
-    ctx.rect(0, 0, 955, H);
+    ctx.rect(44, 0, 850, H);
     ctx.clip();
-    type(ctx, words, mix(-840, 90, slower), 800 - 6 * share, { size: fit(ctx, words, 780), color: '#2b2a68' });
+    type(ctx, words, mix(-840, 104, slower), 780 - 6 * share, { size: fit(ctx, words, 730), color: '#2b2a68' });
     ctx.restore();
   }
 }

@@ -1,7 +1,7 @@
 // 7.12 to 7.14, one long picture: your last week as seven lunch boxes, the week before under it, and what was different jumps out.
 import { bk, clamp, even, form, H, limb, lin, mix, osc, prng, q4, ring, s2, scaled, sh, spline, type, W, widthOf } from '../../../../bausatz/index.mjs';
 import { BOX, capsule, cup, drawer, FRONT, lunchbox, matter, oval, part, plank, put } from './signs.mjs';
-import { INKED, puffs, shade, WOODS } from './s6.mjs';
+import { INKED, ledge, puffs, shade, WOODS } from './s6.mjs';
 import { wander } from './s4.mjs';
 import { dyed, paper } from './s7.mjs';
 import { emptyRoom, looseParts } from './s7-car.mjs';
@@ -154,7 +154,7 @@ function week(ctx, t, s) {
       DAYS.forEach((_, i) => earlier(c, i, t, s, front));
       c.restore();
     }
-    part(c, plank(-300, front, W + 900, 26, 4), WOODS.pale, LAMP, { edge: 0.08, s: 900 });
+    ledge(c, -300, front, W + 900, 26);
     form(c, plank(-300, front + 26, W + 900, 700), '#8f86c4', sh(300, front, 1500, front + 460, '#e6d6e4', 0.8), sh(0, front + 26, 0, front + 80, '#5a5296', 0.45));
     if (slide < 1) {
       const text = 'YOUR LAST WEEK';
@@ -168,7 +168,7 @@ function week(ctx, t, s) {
     }
     // your week, on its board
     shade(c, plank(FIRST - 130, SHELF - 6, 6 * PITCH + 300, 12), 0.12);
-    part(c, plank(-300, SHELF, W + 900, 30, 4), WOODS.pale, LAMP, { edge: 0.08, s: 900 });
+    ledge(c, -300, SHELF, W + 900, 30);
     for (let i = 0; i < 7; i++) yours(c, i, spotX(i, share), t, s);
     const flagged = [[0, 'LEAK', -84, { way: 1, pole: 260 }], [1, 'JAM', -70, { way: 1, pole: 260 }], [3, 'CRACK', 74, { way: -1, pole: 206 }], [4, 'DIFFERENT', 84, { way: -1, pole: 336 }]];
     for (const [i, text, off, how] of flagged) word(c, i, text, spotX(i, share) + off, SHELF - 150, t - burstAt(i, s), t, how);

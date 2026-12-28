@@ -179,7 +179,7 @@ function crackedGlass(ctx, T, u, v) {
 const firstPlate = (t, s) => { const T = rideTable(rideCamera(t, s)); const [x, y] = T.spot(CLOTH_U + spotOfPlace(0), -0.08); return [x, y, 0.145 * RIDE.k, 1]; };
 /** The round opening of the pot, full of light, turns into the first plate */
 const potToPlate = roundJoin(potOpening, firstPlate, {
-  m: [960, 540, 480], lead: 0.45, dur: 1.1,
+  m: [760, 616, 580], lead: 0.45, dur: 1.1, // where the pot stands and a little larger: the kitchen covers the frame to the end
   draw(ctx, [x, y, r], flat, v) {
     const glow = 1 - s2(lin(0.35, 0.7, v));
     const china = matter('#ecd9cc', '#fff6e2', '#8a6f9f', '#ffffff');

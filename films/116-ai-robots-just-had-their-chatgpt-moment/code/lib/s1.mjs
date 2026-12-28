@@ -1,5 +1,5 @@
 // What stations 1 and 2 share: a camera that can stand and look anywhere, flat walls and floors in its world, evening light, and a hand that carries one round thing into the next picture.
-import { clamp, form, H, lin, memo, mix, P, plate, s2, scaled, sh, stage, trace, type, W } from '../../../../bausatz/index.mjs';
+import { clamp, form, H, lin, memo, mix, P, plate, s2, scaled, sh, stage, trace, type, unit, W } from '../../../../bausatz/index.mjs';
 import { flight } from './s4.mjs';
 import { matter, oval, part, plank } from './matter.mjs';
 
@@ -97,6 +97,26 @@ export const roundJoin = (a, b, { m = [960, 520, 420], lead = 0.5, dur = 1.15, d
     });
   },
 });
+/**
+ * A way that flies far into a picture, with the grain of no more than `most` times its size. Such a close-up is gone after three frames, and new grain for every size of it takes half a second a frame.
+ * way = a finished way or, like roundJoin, a function (next, s) that makes one
+ */
+export function calm(way, most = 2) {
+  if (typeof way === 'function') return (...of) => calm(way(...of), most);
+  if (!way?.fn) return way;
+  return { ...way, fn(ctx, u, before, after, ...rest) {
+    const root = unit();
+    const held = (draw) => (c) => {
+      const near = unit() / root;
+      if (near <= 1.05) { draw(c); return; }
+      const back = near / most;
+      scaled(c, 0, 0, 1 / back, (d) => { d.scale(back, back); draw(d); });
+    };
+    way.fn(ctx, u, held(before), held(after), ...rest);
+  } };
+}
+/** A shot with its way out calmed */
+export const calmed = (shot) => (shot.out ? { ...shot, out: calm(shot.out) } : shot);
 /** Draws a thing of radius 100 at a spot of the picture, squashed to `flat` */
 export const squashed = (ctx, [x, y, r], flat, draw) => scaled(ctx, x, y, r / 100, (c) => { c.scale(1, Math.max(0.03, flat)); draw(c); });
 /** A soft dark edge under or beside something: form with one shading step */

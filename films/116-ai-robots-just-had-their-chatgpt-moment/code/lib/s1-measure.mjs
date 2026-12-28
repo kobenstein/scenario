@@ -1,6 +1,6 @@
 // 1.01 to 1.04, how the number is measured: a kitchen made of light inside his head, a person who steers, the robot alone, and three tables of different length.
-import { at, bk, circlePts, clamp, even, form, H, halo, limb, lin, mix, orb, osc, P, personS, rgba, s2, scaled, sh, spline, stage, trace, type, W, xo } from '../../../../bausatz/index.mjs';
-import { above, capsule, card, CAST, cloth, cutlery, dish, glass, GOLD, label, LINEN, matter, mindDisc, other, oval, palmOf, part, PITCH, plank, robotS, robotT, SHELL, shadowOn, tableOn, tomato, towards } from './signs.mjs';
+import { at, bk, circlePts, clamp, even, form, H, halo, lin, mix, orb, P, personS, rgba, s2, scaled, sh, stage, trace, type, W, xo } from '../../../../bausatz/index.mjs';
+import { above, capsule, card, cloth, cutlery, dish, glass, GOLD, label, LINEN, matter, mindDisc, other, oval, palmOf, part, PITCH, plank, robotS, robotT, SHELL, tableOn, tomato, towards } from './signs.mjs';
 import { sleeve } from './hook-parts.mjs';
 import { DUSK, everything, ground, lay, roundJoin, shade, spots } from './s1.mjs';
 
@@ -285,24 +285,33 @@ function practiceRoom(ctx, t, s) {
   shade(ctx, oval([DESK.x - 60, FLOOR + 10], 330, 34), [DESK.x - 60, FLOOR - 20], [DESK.x - 60, FLOOR + 44], '#0b0930', 0.7);
   const walk = 420 * gone;
   const [px, tall] = [440 - walk, 1.76 * K];
-  personS(ctx, px, FLOOR + 6, tall, { ...PERSON, t, arms: gone > 0 ? 'down' : 'none', turn: mix(1, -0.9, s2(lin(go + 0.05, go + 0.5, t))), ph: -walk / (0.6 * tall), amp: Math.sin(Math.PI * clamp(gone)) * 0.9, nod: -0.05, l: 0.15, r: 1, front: 0.6 });
+  const facing = mix(1, -0.9, s2(lin(go + 0.05, go + 0.5, t)));
+  const stride = Math.sin(Math.PI * clamp(gone)) * 0.9;
+  // both arms from the lever to the side of the coat in one move, so that they never change hands with the drawing
+  const arm = (side) => {
+    const [kx, ky] = knob(side);
+    const off = s2(lin(go - 0.35, go + 0.1, t));
+    const hang = s2(lin(go - 0.12, go + 0.34, t));
+    const across = -side * 0.07 * tall * Math.sqrt(1 - facing * facing); // from the front the shoulders stand apart
+    const shoulder = [px + mix(side < 0 ? 26 : -4, side < 0 ? 4 : -20, (1 - facing) / 1.9) + across, FLOOR - 0.757 * tall];
+    const swing = side * 0.34 * stride * Math.sin((2 * Math.PI * walk) / (0.6 * tall));
+    const held = [mix(kx - 40, px + 90, off), mix(ky - 16, FLOOR - 0.52 * tall, off)];
+    const low = [shoulder[0] + 0.302 * tall * Math.sin(swing) + 8 * facing, shoulder[1] + 0.302 * tall * Math.cos(swing)];
+    sleeve(ctx, shoulder, [mix(held[0], low[0], hang), mix(held[1], low[1], hang)], { who: helper, wide: [29, 19], size: 0.42, long: [0.16 * tall, 0.155 * tall], bend: facing < 0 ? 1 : -1, pose: off > 0.3 ? 'rest' : 'cup', lamp: SUN });
+  };
+  if (facing < 0) arm(1);
+  personS(ctx, px, FLOOR + 6, tall, { ...PERSON, t, arms: 'none', turn: facing, ph: -walk / (0.6 * tall), amp: stride, nod: -0.05, l: 0.15, r: 1, front: 0.6 });
   const lever = (side) => {
     const [kx, ky] = knob(side);
     part(ctx, capsule([DESK.x + 26 + side * 34, DESK.top + 6], [kx, ky], 8, 6), DUSK.metal, SUN, { edge: 0.2 });
     part(ctx, oval([kx, ky], 19), side < 0 ? matter('#8a5a4a', '#ffc98a', '#3c2450') : GOLD, SUN, { edge: 0.12 });
-  };
-  const arm = (side) => {
-    if (gone > 0.02) return;
-    const [kx, ky] = knob(side);
-    const off = s2(lin(go - 0.35, go, t));
-    sleeve(ctx, [px + (side < 0 ? 26 : -4), FLOOR - 0.757 * tall], [mix(kx - 40, px + 90, off), mix(ky - 16, FLOOR - 0.52 * tall, off)], { who: helper, wide: [29, 19], size: 0.42, long: [0.16 * tall, 0.155 * tall], bend: -1, pose: off > 0.3 ? 'rest' : 'cup', lamp: SUN });
   };
   arm(-1);
   lever(-1);
   part(ctx, even([[DESK.x - 60, DESK.top, 1], [DESK.x + 120, DESK.top, 1], [DESK.x + 96, DESK.top + 40, 1], [DESK.x + 60, FLOOR + 8, 1], [DESK.x - 4, FLOOR + 8, 1], [DESK.x - 34, DESK.top + 40, 1]], 80), DUSK.metal, SUN, { edge: 0.05 });
   part(ctx, plank(DESK.x - 72, DESK.top - 12, 204, 22, 6), DUSK.dark, SUN, { edge: 0.12 });
   lever(1);
-  if (gone <= 0.02) { arm(1); }
+  if (facing >= 0) arm(1);
   // when nobody is there, their side of the room lies in the dark
   if (gone > 0) form(ctx, plank(-120, -120, 1000, 1400), null, sh(-60, 500, 860, 520, '#0c0930', 0.88 * gone, 1.2));
   // the clock in front of us
@@ -391,6 +400,8 @@ const TOP = { k: 226, rot: -0.035 };
 const CHORES = [{ count: 3, done: 3, z: 1.2 }, { count: 7, done: 4, z: 0 }, { count: 12, done: 3, z: -1.2 }];
 const topCamera = (t, s) => above({ at: [0, 0], px: [960, 520],k: TOP.k * (1 + 0.012 * Math.max(0, t - s.a)), rot: TOP.rot, rise: 0.05 });
 const topTable = (S, { count, z }) => tableOn(S, { at: [(-count * PITCH) / 2, z], length: count * PITCH, width: 0.84, lamp: [2.5, 3, 3] });
+/** Where the card with the word for the number comes to lie: under the edge of the job it belongs to, so that it covers none of its plates */
+const cardSpot = (S) => topTable(S, CHORES[1]).spot(5.5 * PITCH, -0.86);
 const longDark = () => ground('floor of the measure', spots(0.06, [1400, 160, 1300, 800, 0.85, 1.4]), [[0, '#130f38'], [0.4, '#2c2058'], [0.75, '#5c3a70'], [1, '#a8627a']], { grain: 0.3 });
 /** When a plate comes down: all three robots lay one after the other, but two of them stop */
 const dealAt = (s, i) => mix(s.a + 0.35, s.w('least') + 0.2, i / 3);
@@ -443,6 +454,15 @@ function threeChores(ctx, t, s) {
     const at0 = (Math.min(steps, done - 1) + 0.5) * PITCH;
     const [rx, ry] = S.pt(T.at[0] + at0, 0, z - 0.6);
     const busy = Math.sin(Math.PI * clamp((t - s.a) * 1.1 % 1)) * (t < dealAt(s, done - 1) ? 1 : 0);
+    // the golden measure of the next picture lies on the longest job that counts, from its first plate to its last
+    const measured = row === 1 ? s2(lin(half + 0.42, half + 1.02, t)) : 0;
+    if (measured > 0) {
+      const to = mix(0.12, count * PITCH - 0.02, measured);
+      const bar = (u0, u1, v0, v1) => [T.spot(u0, v1), T.spot(u1, v1), T.spot(u1, v0), T.spot(u0, v0)];
+      const pieces = [bar(0.02, to, -0.375, -0.335), bar(0.02, 0.06, -0.375, -0.2), bar(to - 0.04, to, -0.375, -0.2)];
+      for (const piece of pieces) form(ctx, piece.map(([x, y]) => [x + 4, y + 7]), rgba('#2a1650', 0.45));
+      for (const piece of pieces) form(ctx, piece, P.g1);
+    }
     robotT(ctx, rx, ry + 6, 372, { who: SHELL.hall, angle: -Math.PI / 2 - TOP.rot, lamp: [1500, -300], mind: row === 1 ? 1 : 1 - judged, eye: row === 1 ? 1 : 1 - 0.8 * judged, left: { to: [150 + 70 * busy, -96], pose: 'rest' }, right: { to: [170 + 60 * (1 - busy), 88], pose: 'rest' }, turn: row === 0 ? 0 : 0.12 * Math.sin(t * 1.3 + row) });
   });
   // half of every job lies on one line
@@ -462,8 +482,7 @@ function threeChores(ctx, t, s) {
   if (come > 0) {
     const land = s2(lin(there - 0.75, there, t));
     const drift = s2(lin(s.w('longest') - 0.1, half - 0.1, t));
-    const T = topTable(S, CHORES[1]);
-    const [gx, gy] = T.spot(CHORES[1].done * PITCH + 0.95, 0.1);
+    const [gx, gy] = cardSpot(S);
     const high = [mix(1500, 1590, drift), mix(130, 700, drift) - 200 * (1 - xo(come))];
     const [cx, cy] = [mix(high[0], gx, land), mix(high[1], gy, land) - 60 * Math.sin(Math.PI * land)];
     const w = 400 * (1 + 0.2 * (1 - land));
@@ -489,7 +508,7 @@ const plateUp = roundJoin(laidPlate, middlePlate, {
   },
 });
 
-export { CHORES, threeChores, topCamera, topTable };
+export { cardSpot, topCamera };
 export default (onwards) => [
   { ...brain, out: linesToRoom() },
   { id: '1.02', draw: practiceRoom, out: plateUp },

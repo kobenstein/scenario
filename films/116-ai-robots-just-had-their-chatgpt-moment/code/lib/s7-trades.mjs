@@ -1,7 +1,7 @@
 // 7.08 and 7.09: the customer who changes their mind mid-order, and the wall that is not where the plan says.
 import { clamp, even, form, H, kf, limb, lin, mix, mixHex, osc, personS, q4, resample, rgba, ring, s2, scaled, sh, spline, stage, STRIDE, type, W, widthOf } from '../../../../bausatz/index.mjs';
 import { capsule, CAST, CHINA, cup, matter, other, oval, part, plank, put, steam } from './signs.mjs';
-import { armTo, INKED, puffs, shade, STEEL, WOODS } from './s6.mjs';
+import { armTo, INKED, ledge, puffs, shade, STEEL, WOODS } from './s6.mjs';
 import { flight } from './s6-fly.mjs';
 import { dyed, INK7, paper, sheet } from './s7.mjs';
 
@@ -101,7 +101,7 @@ function coffee(ctx, t, s) {
   // the machine
   machine(ctx, t, s);
   // the counter, and on it everything that was wrong
-  part(ctx, plank(-140, COUNTER, W + 280, 46, 5), WOODS.pale, LAMP, { edge: 0.07, s: 900 });
+  ledge(ctx, -140, COUNTER, W + 280, 46);
   form(ctx, plank(-140, COUNTER + 46, W + 280, 300), '#8f86c4', sh(300, 900, 1500, 1100, '#efdbe2', 0.7), sh(0, COUNTER + 46, 0, COUNTER + 86, '#5a5296', 0.4));
   const moved = starts.reduce((sum, start, i) => sum + (i ? q4(lin(start - 0.12, start + 0.16, t)) : 0), 0);
   ORDER.forEach((_, i) => {

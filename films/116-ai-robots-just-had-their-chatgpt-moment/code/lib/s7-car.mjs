@@ -128,7 +128,8 @@ function fastWords(ctx, t, s, a) {
       const at = x + 1500 * (1 - come) + 4 * osc(t, 7, x);
       ctx.save();
       ctx.globalAlpha *= a;
-      for (let i = 0; i < 5; i++) form(ctx, limb([[at - 60 - 150 * ((i * 0.618) % 1) - 500 * (1 - come), 80 + i * 24], [at + wide * 0.3, 80 + i * 24]], [0.4, 3.4]), rgba('#8d86c6', 0.75));
+      const trail = 500 * Math.sin(Math.PI * clamp(come * 1.1)) ** 0.7; // the threads get long while the word flies, they are not there before it
+      for (let i = 0; i < 5; i++) form(ctx, limb([[at - 60 - 150 * ((i * 0.618) % 1) - trail, 80 + i * 24], [at + wide * 0.3, 80 + i * 24]], [0.4, 3.4]), rgba('#8d86c6', 0.75 * lin(0, 0.5, come)));
       ctx.translate(at, 192);
       ctx.transform(1, 0, -0.2, 1, 0, 0);
       type(ctx, word, 5, 6, { size, color: '#cfc4e6' });

@@ -4,7 +4,7 @@ import { cardAt, CAST, cloth, dish, label, labelWidth, LINEN, matter, oval, part
 import { flight, source } from './s4.mjs';
 import { eye, eyeBetween, ground, lay, spots } from './s1.mjs';
 import { appleTree, house, kitchen, leaf, longWall, outside, ROOM, treeShade, yardWall } from './s1-yard.mjs';
-import { CHORES, topCamera, topTable } from './s1-measure.mjs';
+import { cardSpot, topCamera } from './s1-measure.mjs';
 
 const SUN = [70, 16, -26]; // metres, low over the yard
 const PLACES = 51;
@@ -19,7 +19,7 @@ const VIEWS = {
 const beats = (s) => [s.w('past'), s.w('april'), s.w('about', 1), s.w('forty')].map((time) => time + 0.04);
 /** How far the table reaches, in metres: a leaf for every plate, then the shot out of the door */
 function reach(t, s) {
-  const five = 1 + beats(s).reduce((sum, time) => sum + bk(lin(time - 0.3, time - 0.02, t)), 0);
+  const five = 1 + beats(s).reduce((sum, time) => sum + s2(lin(time - 0.52, time, t)), 0);
   const go = lin(s.w('pi one') + 0.1, s.w('seven') + 0.1, t);
   return go > 0 ? mix(5 * PITCH, END + 3, go < 1 ? go ** 2.1 * (1 - go) + go * (1 - (1 - go) ** 1.7) : 1) : five * PITCH;
 }
@@ -99,8 +99,8 @@ function growing(ctx, t, s) {
     comesDown(ctx, T, u, drop, roll);
   });
   // its measure hangs under the edge of the cloth
-  const first = 1 - lin(steps[0] - 0.3, steps[0], t);
-  const [short, five] = [at(t, s.a + 0.35, 0.4, s2), at(t, s.w('forty') - 0.02, 0.24, s2)];
+  const first = 1 - lin(steps[0] - 0.52, steps[0] - 0.22, t);
+  const [short, five] = [at(t, s.a + 0.15, 0.3, s2),at(t, s.w('forty') - 0.02, 0.24, s2)];
   bracket(ctx, T, Math.min(length, 5 * PITCH), clamp(short) * (1 - lin(s.w('pi one') + 0.05, s.w('pi one') + 0.25, t)));
   if (first > 0) onHem(ctx, T, '≈ 8 SEC', 0.31, 0.235, 0.185, { a: at(t, s.w('eight') - 0.12, 0.25, s2) * first });
   if (first > 0) onHem(ctx, T, '2025', 0.31, 0.325, 0.062, { a: short * first, sans: true });
@@ -117,8 +117,9 @@ function growing(ctx, t, s) {
   }
   const shown = s2(lin(s.w('forty') + 0.1, s.w('forty') + 0.4, t));
   if (shown > 0) {
-    form(ctx, plank(-120, -120, 1500, 420), null, sh(300, -40, 380, 250, '#150e3c', 0.85 * shown));
-    serifSource(ctx, 'PHYSICAL INTELLIGENCE · π1 BLOG, “PHYSICAL TASK HORIZON” · 2026', 64, 100, shown);
+    // on the right, where the wall is dark and later only sky lies behind it, not the tree
+    form(ctx, plank(760, -120, 1300, 420), null, sh(1500, -10, 1420, 240, '#150e3c', 0.92 * shown));
+    label(ctx, 'PHYSICAL INTELLIGENCE · π1 BLOG, “PHYSICAL TASK HORIZON” · 2026', 1856, 94, { size: 34, sp: 0.8, align: 'right', color: '#f0e6f6', a: shown }); // in the serif, because the small face has no π
   }
 }
 /** A place comes down on the cloth. drop 0..1: it and its shadow appear softly in the air, not from one frame to the next */
@@ -129,15 +130,12 @@ function comesDown(ctx, T, u, drop, roll = 0) {
   place(ctx, T, u, { drop, roll, full: T.k(u) > 110 });
   ctx.restore();
 }
-/** A source that holds a π stands in the serif, because the small face has none */
-const serifSource = (ctx, text, x, y, a) => label(ctx, text, x, y, { size: 34, sp: 0.8, color: '#d9d2ee', a });
 
-/** Its number: the white card flies over and is the cloth that hangs from the first table */
+/** Its number: the white card flies over and is the cloth that hangs from the first table, still without a number, but with the measure under it */
 export const cardToTable = (next) => ({
   k: 'fn', lead: 0.5, dur: 1.15,
   fn(ctx, u, before, after, t, s) {
-    const S = topCamera(t, s);
-    const [cx, cy] = topTable(S, CHORES[1]).spot(CHORES[1].done * PITCH + 0.95, 0.1);
+    const [cx, cy] = cardSpot(topCamera(t, s));
     const T = tableOn(eye(viewAt(t, next.s)), { at: [0, 0], length: PITCH, width: 0.96, lamp: SUN });
     const [left, top] = T.spot(0, -0.5, 0);
     const [right, low] = T.spot(PITCH, -0.52, -0.34);
@@ -152,9 +150,11 @@ export const cardToTable = (next) => ({
         c.globalAlpha *= a;
         const tall = 2 * r * flat(v);
         part(c, plank(x - r, y - tall / 2, 2 * r, tall, 2), matter('#e0cbd0', '#fff6e2', '#8a6f9f', '#ffffff'), [x + 900, y - 900], { edge: 0.02, dark: 0.3 });
-        const words = 1 - lin(0.3, 0.46, v);
-        label(c, 'ITS NUMBER', x, y + 0.12 * r, { size: 0.37 * r, align: 'center', color: P.ink, a: words });
-        label(c, '≈ 8 SEC', x, y + 0.14 * r, { size: 0.55 * r, align: 'center', color: '#5a3a6a', a: lin(0.5, 0.62, v) * (1 - lin(0.8, 0.9, v)) });
+        label(c, 'ITS NUMBER', x, y + 0.12 * r, { size: 0.37 * r, align: 'center', color: P.ink, a: 1 - lin(0.4, 0.62, v) });
+        c.globalAlpha *= lin(0.2, 0.4, v);
+        const [under, thick] = [y + tall / 2 + 0.16 * r, 0.034 * r];
+        form(c, plank(x - 0.95 * r, under, 1.9 * r, thick), P.g1);
+        for (const hook of [x - 0.95 * r, x + 0.95 * r - thick]) form(c, plank(hook, under - 0.17 * r, thick, 0.17 * r), P.g1);
         c.restore();
       },
     });
@@ -213,8 +213,8 @@ function tenTimes(ctx, t, s) {
   // the eight months stand on the wall beside the tree
   if (walk > 0) {
     const month = clamp(Math.floor(8.99 * lin(months + 0.05, s.w('months') + 0.42, t)), 0, 8);
-    onWall(26.1, 3.42, ['APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'][month], 0.62, '#ffe2b8', s2(lin(0.4, 0.8, walk)));
-    onWall(26.1, 2.42, '8 MONTHS', 1.2, '#fff4dc', at(t, s.w('eight') - 0.1, 0.25, s2));
+    onWall(25.25, 3.42, ['APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'][month], 0.62, '#ffe2b8', s2(lin(0.4, 0.8, walk)));
+    onWall(25.25, 2.42, '8 MONTHS', 1.08,'#fff4dc', at(t, s.w('eight') - 0.1, 0.25, s2));
   }
   treeShade(ctx, tx - 0.16 * th, foot, 0.94 * th, { year, a: 0.3 });
   appleTree(ctx, tx, ty, th, { year, t, lamp: [tx + 1500, ty - 1500] });
@@ -288,8 +288,9 @@ function expected(ctx, t, s) {
     comesDown(ctx, T, u, clamp((gap - 0.5) / 0.7));
   });
   const named = at(t, s.w('levine') - 0.1, 0.35, s2);
-  form(ctx, plank(-120, 720, 2200, 500), null, sh(-60, 1010, -60, 770, '#120c38', 0.95 * named));
-  source(ctx, ['SERGEY LEVINE · CO-FOUNDER, PHYSICAL INTELLIGENCE ·', 'PROFESSOR, UC BERKELEY · 2026'], 64, 842, { a: named, color: '#f0e6f6' });
+  // in the free sky beside his head: under the picture the table would run through it
+  form(ctx, plank(1300, -120, 800, 620), null, sh(1980, 40, 1420, 330, '#2a1d5e', 0.8 * named));
+  source(ctx, ['SERGEY LEVINE ·', 'CO-FOUNDER, PHYSICAL', 'INTELLIGENCE · PROFESSOR,', 'UC BERKELEY · 2026'], 1412, 104, { a: named, color: '#f4ecf8' });
 }
 /** A card that is only an outline, w px wide, its foot in the origin */
 export function dashedCard(ctx, w, text, { a = 1, fill = 0.34 } = {}) {

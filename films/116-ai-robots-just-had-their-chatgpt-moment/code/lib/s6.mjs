@@ -1,5 +1,5 @@
 // What station 6 and 7 share: daylight walls, arms that really hold something, toast in every shade, the toaster, the sock, the iron foot, the egg of the bet, and ways from one picture into the next.
-import { art, canvas, clamp, even, form, H, halo, limb, memo, mix, morph, orb, P, personS, plate, prng, rgba, s2, scaled, sh, spline, type, W, widthOf } from '../../../../bausatz/index.mjs';
+import { art, canvas, clamp, even, form, H, halo, limb, memo, mix, mixHex, morph, orb, P, personS, plate, prng, rgba, s2, scaled, sh, spline, type, W, widthOf } from '../../../../bausatz/index.mjs';
 import { CHINA } from './kitchen.mjs';
 import { sleeve } from './hook-parts.mjs';
 import { along, between, capsule, elbow, lampFor, matter, oval, part, plank, put } from './matter.mjs';
@@ -28,6 +28,15 @@ export const WOODS = {
   dark: matter('#5b4a86', '#c9a9d8', '#2a2358', '#ffe9c8'),
   white: matter('#e9e2ee', '#ffffff', '#a79ccf', '#ffffff'),
 };
+/** The front edge of a table or a shelf: a lit rim, the wood, a calm shadow under it. No grain, so that the thin line does not flicker when the picture moves */
+export function ledge(ctx, x, y, w, h, light = WOODS.pale) {
+  form(ctx, plank(x, y, w, h, Math.min(6, h / 6)), mixHex(light.ground, light.lit, 0.25), (c) => {
+    c.fillStyle = mixHex(light.ground, light.dark, 0.4);
+    c.fillRect(x, y + h * 0.72, w, h);
+    c.fillStyle = light.lit;
+    c.fillRect(x, y, w, Math.max(4, h * 0.16));
+  });
+}
 export const STEEL = matter('#b9bde0', '#ffffff', '#666aa8', '#ffffff');
 export const INKED = matter('#2f3274', '#8f97dc', '#171a4c', '#e6ecff');
 export const BRASS = matter('#e0a63c', '#ffe9a0', '#8a5528', '#fffbe2');
@@ -159,7 +168,7 @@ export function sock(ctx, x, y, w, { inside = 0, angle = 0, flip = false, lamp =
   const edge = mix(46, -53, inside);
   scaled(ctx, x, y, size, (c) => {
     c.scale(1 - 0.16 * squash, 1 + 0.22 * squash);
-    if (shadow) shade(c, put(SOCK, [-Math.sign(at[0] || 1) * 5, 7]), shadow, '#1c1a48');
+    if (shadow) shade(c, put(SOCK, [-5 * clamp((at[0] || 1) / 60, -1, 1), 7]), shadow, '#1c1a48');
     if (inside < 0.995) {
       part(c, SOCK, WOOL, at, { edge: 0.04, wrap: 0.4 });
       form(c, SOCK, null, (q) => {

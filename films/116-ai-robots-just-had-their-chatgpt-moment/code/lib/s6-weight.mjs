@@ -1,7 +1,7 @@
 // 6.16 to 6.22: the iron foot, the fall through a quarter of a circle, the pole of three metres outside and in a small flat, three things on a workbench, and the checkout where the robot is not sold yet.
-import { c3i, clamp, even, form, halo, kf, limb, lin, mix, openInto, orb, osc, personF, personS, q4, rgba, ring, s2, scaled, sh, spline, STRIDE, type, W } from '../../../../bausatz/index.mjs';
-import { capsule, CAST, CHINA, cup, label, matter, other, oval, part, plank, put, robotS, ROBOT_STRIDE, SHELL } from './signs.mjs';
-import { armTo, around, BARE, becoming, CASTING, embossed, ENAMEL, FOOT, inBetween, INKED, ironFoot, nameTag, puffs, shade, SKY, sock, toaster, wall, WOODS } from './s6.mjs';
+import { c3i, clamp, even, form, halo, kf, limb, lin, mix, openInto, orb, osc, personF, personS, q4, resample, rgba, ring, s2, scaled, sh, spline, STRIDE, type, W } from '../../../../bausatz/index.mjs';
+import { between, capsule, CAST, CHINA, cup, label, matter, other, oval, part, plank, put, robotS, ROBOT_STRIDE, SHELL } from './signs.mjs';
+import { armTo, around, BARE, becoming, CASTING, embossed, ENAMEL, FOOT, inBetween, INKED, ironFoot, ledge, nameTag, puffs, shade, SKY, sock, toaster, wall, WOODS } from './s6.mjs';
 import { fit, wander } from './s4.mjs';
 import { flight } from './s6-fly.mjs';
 import { bareFoot } from './s6-speed.mjs';
@@ -38,8 +38,8 @@ function weight(ctx, t, s) {
     });
   }
   // the floor from the side
-  part(ctx, plank(-140, GROUND16, W + 280, 46, 3), WOODS.pale, [500, -500], { edge: 0.05, s: 900 });
   part(ctx, plank(-140, GROUND16 + 46, W + 280, 300), WOODS.oak, [500, -500], { edge: 0, wrap: 0.5 });
+  ledge(ctx, -140, GROUND16, W + 280, 46);
   for (let x = -40; x < 2000; x += 236) form(ctx, plank(x, GROUND16 + 2, 4, 44), '#7a4f5c');
   shade(ctx, oval([IRON_FOOT.x + 60, GROUND16 + 5], 560 - 0.7 * up, 16), 0.55 - up * 0.001, '#1c1a48');
   puffs(ctx, 380, GROUND16 + 6, 150, since, { colour: '#fff6e6', a: 0.9, up: 0.5, wide: 1.7, seed: 3 });
@@ -53,7 +53,7 @@ export const footToIron = (next) => ({
   fn(ctx, u, before, after, t, s) {
     const goal = ironSpot(t, next.s);
     const { spot, turn } = bareFoot(t, s);
-    const from = put(BARE, [-30 / 74, 17 / 74], 0, 1 / 74);
+    const from = resample(put(BARE, [-30 / 74, 17 / 74], 0, 1 / 74), FOOT.length);
     const to = put(FOOT, [-4 / 58, 33 / 58], 0, 1 / 58);
     flight(ctx, u, before, after, {
       a: spot, b: goal, m: [880, 600, 530],
@@ -64,7 +64,14 @@ export const footToIron = (next) => ({
         c.globalAlpha *= there;
         const share = s2(lin(0.12, 0.5, v));
         scaled(c, x, y, r, (q) => {
-          part(q, capsule([-0.19, -0.68], [-0.3, -3], mix(0.32, 0.36, share), 0.42), share < 0.5 ? matter(...CAST.you.look.skin) : CASTING.day, [-3, -5], { edge: 0.05 });
+          // the iron shin only comes with the iron, until then your own leg stands on the foot
+          const shin = lin(0.55, 0.9, share);
+          if (shin > 0) {
+            q.save();
+            q.globalAlpha *= shin;
+            part(q, capsule([-0.41, -0.5], [-0.31, -2.05], 0.29, 0.41), CASTING.day, [-3, -5], { edge: 0.06 });
+            q.restore();
+          }
           becoming(q, from, to, share, [matter(...CAST.you.look.skin), CASTING.day], [-3, -5], { edge: 0.05 });
         }, turn * (1 - share));
         c.restore();
@@ -181,19 +188,36 @@ function section(ctx, t, s) {
   });
 }
 const P_LIGHT = '#ffe2a0';
+/** The foot of the robot as robotS() draws it, round its ankle in units of the body */
+const ROBOT_FOOT = even([[-40, 30], [-34, 0], [2, -18], [34, -8], [84, 14], [90, 30, 1], [90, 44, 1], [-44, 44, 1]], 60);
 /** The camera steps back: the foot belongs to a robot, and he stands on boards */
 const footToBoards = (next) => ({
   k: 'fn', lead: 0.36, dur: 1.0,
   fn(ctx, u, before, after, t, s) {
-    const x = walkOf(t, next.s);
+    // the near foot of the robot stands still on the boards all the while, half a stance in front of where it started
+    const planted = 400 + (0.5 * 0.6 * ROBOT_STRIDE + 0.023) * TALL;
+    const r2 = 38;
+    const goal = [planted, BOARDS + sag(planted, walkOf(t, next.s), 36) - 0.57 * r2 + 4, r2];
+    const from = put(FOOT, [-4 / 58, 33 / 58], 0, 1 / 58);
+    const to = resample(ROBOT_FOOT.map(([px, py]) => [((px - 23) * TALL) / 1000 / r2, ((py - 44) * TALL) / 1000 / r2 + 0.57]), FOOT.length);
     flight(ctx, u, before, after, {
-      a: ironSpot(t, s), b: [x + 10, BOARDS + 22, 40], m: [820, 560, 540], edge: (r) => put(FOOT, [0, r * 0.4], 0, r / 50),
+      a: ironSpot(t, s), b: goal, m: [820, 600, 470], edge: (r) => oval([0, 0], r * 1.1, r, 0, 90),
       carrier(c, [cx, cy, r], v) {
-        const there = inBetween(v, 0.02) * (1 - lin(0.51, 0.59, v));
+        const there = clamp(v / 0.16) * clamp((1 - v) / 0.03); // the words in the iron go slowly
         if (there <= 0) return;
         c.save();
         c.globalAlpha *= there;
-        ironFoot(c, cx - (4 * r) / 58, cy + (33 * r) / 58, (106 * r) / 58, { lamp: LAMP16, leg: 90 });
+        const share = s2(lin(0.3, 0.75, v));
+        const leg = 1 - lin(0.36, 0.5, v);
+        scaled(c, cx, cy, r, (q) => {
+          if (leg > 0) {
+            q.save();
+            q.globalAlpha *= leg;
+            part(q, capsule([-0.41, -0.5], [-0.31, -2.05], 0.29, 0.41), CASTING.day, [-3, -5], { edge: 0.06 });
+            q.restore();
+          }
+          becoming(q, from, to, share, [CASTING.day, IRONMAN.shell], [-3, -5], { edge: 0.05 });
+        });
         c.restore();
       },
     });
@@ -207,7 +231,8 @@ const LAMP18 = [300, -300];
 /** The pole with its marks. shown 0..3 = metres that are counted already */
 function pole(ctx, { shown = 3, dx = 0 } = {}) {
   const { x, y, long } = POLE;
-  part(ctx, plank(x + dx - 26, y - 15, long + 40, 30, 12), WOODS.white, [600, -600], { edge: 0.14, deep: 160 });
+  part(ctx, plank(x + dx - 104, y - 12, 110, 24, 12), INKED, [600, -600], { edge: 0.14 }); // the grip in front of the first mark
+  part(ctx, plank(x + dx - 8, y - 15, long + 22, 30, 8), WOODS.white, [600, -600], { edge: 0.14, deep: 160 });
   for (let i = 0; i < 6; i++) if (i % 2 === 0) form(ctx, plank(x + dx + (i * METRE) / 2, y - 15, METRE / 2, 30), rgba('#3d4390', 0.85), sh(0, y - 15, 0, y + 8, '#8f97dc', 0.7));
   for (let i = 0; i <= 3; i++) {
     const on = s2(clamp((shown - i + 0.5) * 1.1));
@@ -235,12 +260,12 @@ function apart(ctx, t, s) {
   const shown = kf(t, [[s.w('three') - 0.55, -0.4], [s.w('three') + 0.1, 3.2]]);
   pole(ctx, { shown, dx: -push });
   // Brooks holds it without any effort
-  const brooks = [330 - push * 0.7, 950, 690];
+  const brooks = [236 - push * 0.7, 950, 690];
   shade(ctx, oval([brooks[0] + 50, 954], 140, 12), 0.42);
-  const hold = { lamp: LAMP18, bend: 1, pose: 'closed' };
-  armTo(ctx, brooks, CAST.brooks, [POLE.x + 96 - push, POLE.y + 6], { ...hold, dim: 0.5 });
+  const hold = { lamp: LAMP18, bend: -1, pose: 'closed', turn: 0 };
+  armTo(ctx, brooks, CAST.brooks, [POLE.x + 20 - push, POLE.y - 8], { ...hold, dim: 0.5 });
   personS(ctx, ...brooks, { ...CAST.brooks, t, arms: 'none', l: 1, r: 0.35, lean: -0.3, ph: 0.06, amp: 0.4, nod: 0.05 });
-  armTo(ctx, brooks, CAST.brooks, [POLE.x + 6 - push, POLE.y + 10], hold);
+  armTo(ctx, brooks, CAST.brooks, [POLE.x - 74 - push, POLE.y - 8], hold);
   // how much that is
   const gone = 1 - s2(lin(s.b - 0.62, s.b - 0.36, t));
   const three = s2(lin(s.w('three') - 0.05, s.w('meters') + 0.02, t)) * gone;
@@ -260,11 +285,6 @@ function flat(ctx, t, s) {
   }
   // the room is built round the pole
   const room = { x: 690, y: 176, w: 904, h: 756 };
-  ctx.save();
-  ctx.beginPath();
-  const half = [(POLE.y - room.y + 70) * grow + 20, (room.y + room.h - POLE.y + 220) * grow + 20];
-  ctx.rect(-10, POLE.y - half[0], W + 20, half[0] + half[1]);
-  ctx.clip();
   part(ctx, plank(room.x - 46, room.y - 46, room.w + 92, room.h + 300), matter('#6f68b0', '#e2cfe0', '#443e8c', '#fff0d8'), LAMP18, { edge: 0.01, wrap: 0.3 });
   form(ctx, plank(room.x, room.y, room.w, room.h), '#d9cbe6', orb(room.x + 160, 480, 760, '#fff6ea', 0.95), sh(room.x + room.w, 0, room.x + 500, 0, '#8f86c4', 0.6));
   form(ctx, plank(room.x, room.y + room.h - 60, room.w, 60), '#c79f84', sh(room.x, 0, room.x + room.w, 0, '#8f6f9a', 0.5));
@@ -274,7 +294,7 @@ function flat(ctx, t, s) {
   part(ctx, plank(1196, 380, 18, 492), WOODS.pale, [700, 200], { edge: 0.1 });
   for (let y = 440; y < 860; y += 76) form(ctx, plank(1214, y, 60, 10), '#a5785e');
   part(ctx, plank(1190, 306, 400, 50, 20), matter('#8fa3dc', '#eef4ff', '#4a5aa4', '#ffffff'), [700, 200], { edge: 0.05 });
-  part(ctx, plank(1500, 268, 88, 48, 20), CHINA, [700, 200], { edge: 0.08 });
+  part(ctx, plank(1204, 284, 120, 34, 16), CHINA, [700, 200], { edge: 0.08 });
   part(ctx, plank(890, 680, 250, 192, 6), matter('#a79fd6', '#f0e6f6', '#6257a6', '#ffffff'), [700, 200], { edge: 0.03 });
   part(ctx, plank(880, 664, 270, 20, 4), WOODS.white, [700, 200], { edge: 0.1 });
   form(ctx, plank(916, 730, 90, 110, 6), '#6f68b0', sh(916, 0, 1000, 0, '#c9bbea', 0.5));
@@ -284,23 +304,16 @@ function flat(ctx, t, s) {
   // the window it has to leave through
   form(ctx, plank(room.x - 46, 486, 48, 168), '#c3d2f6');
   part(ctx, plank(room.x - 60, 646, 74, 16, 4), WOODS.white, LAMP18, { edge: 0.1 });
-  ctx.restore();
   // he fits exactly
-  const seenBy = lin(0.55, 0.85, grow);
   const rx = POLE.x + POLE.long + 116;
-  ctx.save();
-  robotS(ctx, rx - 24, 946 - 74 * s2(grow), 640 - 60 * s2(grow), { who: SHELL.day, lamp: [700, 200], flip: true, ph: -(t - s.a) * 0.95, amp: 0.6 * (1 - grow), mind: 0.8, near: { to: [150, -480], pose: 'rest' }, far: { to: [190, -500], pose: 'rest' } });
+  robotS(ctx, rx - 24, 946 - 74 * s2(grow), 640 - 60 * s2(grow), { who: SHELL.day, lamp: [700, 200], flip: true, ph: -(t - s.a) * 0.95, amp: mix(0.6, 0.24, grow), bow: 0.03 * osc(t, 0.9, 0), mind: 0.8, near: { to: [150 + 14 * Math.sin(t * 6), -480], pose: 'rest' }, far: { to: [190 - 14 * Math.sin(t * 6), -500], pose: 'rest' } });
   // you make yourself thin
   const breath = 2 * osc(t, 0.8, 0);
-  if (seenBy > 0) {
-    ctx.globalAlpha *= seenBy;
-    const you = [room.x + 88, 872, 560];
-    shade(ctx, oval([you[0] + 20, 876], 90, 8), 0.4);
-    personF(ctx, ...you, { ...CAST.you, t, arms: 'none', l: 0.4, r: 0.9, turn: 0.4 });
-    armTo(ctx, you, CAST.you, [room.x + 26, 640 + breath], { from: [-92, -752], lamp: [1200, 100], bend: 1, pose: 'flat', turn: 0.2 });
-    armTo(ctx, you, CAST.you, [room.x + 168, 640 - breath], { from: [92, -752], lamp: [1200, 100], bend: -1, pose: 'flat', turn: -0.2 });
-  }
-  ctx.restore();
+  const you = [room.x + 88, 872, 560];
+  shade(ctx, oval([you[0] + 20, 876], 90, 8), 0.4);
+  personF(ctx, ...you, { ...CAST.you, t, arms: 'none', l: 0.4, r: 0.9, turn: 0.4 });
+  armTo(ctx, you, CAST.you, [room.x + 26, 640 + breath], { from: [-92, -752], lamp: [1200, 100], bend: 1, pose: 'flat', turn: 0.2 });
+  armTo(ctx, you, CAST.you, [room.x + 168, 640 - breath], { from: [92, -752], lamp: [1200, 100], bend: -1, pose: 'flat', turn: -0.2 });
   pole(ctx, {});
   // outside a bird has already sat down on it
   const lands = s2(lin(s.w('small') - 0.45, s.w('small') + 0.05, t));
@@ -320,11 +333,13 @@ function bird(ctx, x, y, w, t, flying) {
 const arcToPole = {
   k: 'fn', lead: 0.5, dur: 1.0,
   fn(ctx, u, before, after) {
-    const base = [PIVOT, BOARDS + 26];
+    const zoom = 1.04; // so far the section has come near by then
+    const [base, tall] = [[960 + (PIVOT - 960) * zoom, BOARDS + 17 * zoom], TALL * zoom];
     const arc = Array.from({ length: 41 }, (_, i) => { const a = -Math.PI / 2 + (i / 40) * Math.PI / 2; return [Math.cos(a) * TALL - TALL / 2, Math.sin(a) * TALL + TALL / 2].map((n) => n / (TALL / 2)); });
     const line = Array.from({ length: 41 }, (_, i) => [-1 + i / 20, 0]);
     flight(ctx, u, before, after, {
-      a: [base[0] + TALL / 2, base[1] - TALL / 2, TALL / 2], b: [POLE.x + POLE.long / 2, POLE.y, POLE.long / 2], m: [960, 560, 460], edge: (r) => plank(-r * 1.04, -r * 0.03, r * 2.08, r * 0.06),
+      a: [base[0] + tall / 2, base[1] - tall / 2, tall / 2], b: [POLE.x + POLE.long / 2, POLE.y, POLE.long / 2], m: [960, 560, 460],
+      edge: (r) => [[-r, r], ...arc.map(([ax, ay]) => [ax * r, ay * r])], // the quarter that the fall needed opens like a door
       carrier(c, [x, y, r], v) {
         const there = inBetween(v, 0.08);
         if (there <= 0) return;
@@ -338,17 +353,20 @@ const arcToPole = {
     });
   },
 };
-/** The pole stays where it is, only the place round it changes */
+/** The pole stays where it is, only the place round it changes: the small room comes up out of the floor like a lift, and the sky behind it wipes the hall away */
 const roomRoundPole = {
-  k: 'fn', lead: 0.42, dur: 0.84,
+  k: 'fn', lead: 0.42, dur: 0.9,
   fn(ctx, u, before, after) {
-    const v = q4(u);
+    if (u >= 1) return void after(ctx);
     before(ctx);
+    if (u <= 0) return;
+    const v = s2(u);
+    const [middle, half] = [1142, mix(498, 1240, s2(lin(0.45, 1, u)))];
     ctx.save();
     ctx.beginPath();
-    ctx.rect(-10, POLE.y - 600 * v, W + 20, 1170 * v);
+    ctx.rect(middle - half, 1080 - mix(0, 1100, v), 2 * half, 1200);
     ctx.clip();
-    if (v > 0) after(ctx);
+    after(ctx);
     ctx.restore();
   },
 };
@@ -399,7 +417,7 @@ function bench(ctx, t, s) {
     const grip = [at0[0] + 78, at0[1] - 6];
     const calm = [1330, BENCH - 14];
     const right = leave > 0 ? grip.map((n, i) => mix(n, calm[i], leave)) : [mix(1330, grip[0], reach), mix(BENCH - 14, grip[1], reach)];
-    armTo(c, she, other(4), [790, BENCH - 12], { from: [-104, -752], lamp: LAMP20, bend: 1, pose: 'flat', turn: 0.3, flip: true });
+    armTo(c, she, other(4), [716, BENCH - 14], { from: [-104, -752], lamp: LAMP20, bend: -1, pose: 'flat', turn: 0, flip: true });
     armTo(c, she, other(4), right, { from: [104, -752], lamp: LAMP20, bend: -1, pose: reach > 0.5 ? 'pinch' : 'flat', turn: -0.3 });
     helmet(c, ...at0, 190, angle, LAMP20);
     benchTop(c, WOODS.pale);
@@ -412,7 +430,7 @@ function bench(ctx, t, s) {
   });
 }
 function benchTop(c, wood) {
-  part(c, plank(-160, BENCH, W + 320, 56, 6), wood, [1300, 200], { edge: 0.06, s: 1000 });
+  ledge(c, -160, BENCH, W + 320, 56, wood);
   form(c, plank(-160, BENCH + 56, W + 320, 400), '#7d74b8', sh(1500, 760, 500, 1080, '#d9c6e0', 0.7));
   for (let x = 60; x < 2000; x += 470) form(c, plank(x, BENCH + 74, 420, 260, 8), rgba('#5a5296', 0.35), sh(x + 420, 0, x, 0, '#e9dff2', 0.4));
 }
@@ -420,14 +438,14 @@ const poleToBench = {
   k: 'fn', lead: 0.4, dur: 0.9,
   fn(ctx, u, before, after) {
     flight(ctx, u, before, after, {
-      a: [POLE.x + POLE.long / 2, POLE.y, POLE.long / 2], b: [960, BENCH + 28, 1100], m: [960, 660, 1110], edge: (r) => plank(-r, -r * 0.1, 2 * r, r * 0.2),
+      a: [POLE.x + POLE.long / 2, POLE.y, POLE.long / 2], b: [960, BENCH + 28, 1100], m: [960, 660, 1110], edge: (r) => oval([0, -0.06 * r], r * 0.3, r * 0.24, 0, 90),
       carrier(c, [x, y, r], v) {
-        const there = clamp(v / 0.08) * (1 - lin(0.8, 0.95, v));
+        const there = s2(lin(0, 0.3, v)) * (1 - lin(0.8, 0.95, v));
         if (there <= 0) return;
         c.save();
         c.globalAlpha *= there;
         const tall = mix(0.03, 0.0255, v) * r;
-        part(c, plank(x - r, y - tall, 2 * r, 2 * tall, tall * 0.2), v < 0.4 ? WOODS.white : WOODS.pale, [x + 300, y - 700], { edge: 0.06, s: 1000 });
+        ledge(c, x - r, y - tall, 2 * r, 2 * tall, between(WOODS.white, WOODS.pale, s2(lin(0.25, 0.55, v))));
         c.restore();
       },
     });
@@ -459,8 +477,11 @@ function checkout(ctx, t, s) {
   const place = (x) => x - 760 * 1.06 + moved - 9 * jolt;
   const clack = s.w('blunt') + 0.02;
   const thud = ring(t - clack, 8, 7);
+  // the look comes a little nearer while he rolls up, and is back before the clip opens in the screen
+  const near = 1 + 0.045 * s2(lin(s.a + 0.5, s.w('buy') + 0.3, t)) * (1 - s2(lin(s.w('Carolina') - 0.2, s.w('at'), t)));
   ctx.save();
-  ctx.translate(-pan, 5 * thud);
+  ctx.translate(960 * (1 - near) - pan, BENCH * (1 - near) + 5 * thud);
+  ctx.scale(near, near);
   scaled(ctx, pan, 0, 1, (c) => wall(c, 'the shop with the belt', (x, y) => 0.2 + 0.74 * around(760, 160, 1150, 0.8)(x, y)));
   // shelves far behind move less
   ctx.save();
@@ -485,7 +506,7 @@ function checkout(ctx, t, s) {
   const she = [mix(2300, 1400, come), 1110, 900];
   const walking = 1 - lin(0.8, 1, come);
   // the bar in her hands: its middle, then where it lies
-  const held = [she[0] - 330, mix(520, 430, lift)];
+  const held = [she[0] - 286 + 5 * osc(t, 0.45, 0), mix(440, 376, lift) + 6 * osc(t, 0.7, 1)];
   const bar = [mix(held[0], BAR, drop), mix(held[1], (BACK + BENCH) / 2 - 30, drop)];
   const showBar = come > 0;
   if (showBar) personS(ctx, ...she, { ...CAST.parada, t, flip: true, arms: 'none', ph: -(she[0] - 1400) / (STRIDE * 900), amp: walking, l: 0.3, r: 1, bow: 0.06 * drop });
@@ -495,7 +516,7 @@ function checkout(ctx, t, s) {
   milk(ctx, place(LIES - 480), BENCH - 26);
   shade(ctx, oval([place(LIES - 10), BENCH - 26], 400, 16), 0.5, '#1b1e55');
   scaled(ctx, place(LIES), BENCH - 88, 1, (c) => robotS(c, 0, 390, 770, { who: SHELL.day, lamp: [-900, -300], look: 1, mind: 0.7, eye: 1, near: { to: [70, -400], pose: 'flat' }, far: null }), Math.PI / 2);
-  bread(ctx, place(BAR + 180), BENCH - 24);
+  bread(ctx, place(BAR + 340), BENCH - 24);
   // his tag
   const hang = 0.1 * jolt + 0.03 * osc(t, 0.6, 1);
   // the bar comes down between him and the till
@@ -552,6 +573,8 @@ function register(ctx, t, s) {
   part(ctx, plank(x - 22, y - 22, w + 44, h + 44, 18), BLACK, LAMP21, { edge: 0.04 });
   form(ctx, plank(x, y, w, h, 4), '#151a55', sh(0, y, 0, y + h, '#2f3a90', 0.8));
   const on = lin(s.w('ready') - 0.05, s.w('ready') + 0.07, t);
+  const scan = y + 14 + (h - 28) * (0.5 + 0.5 * Math.sin(t * 2.6)); // the till looks and looks
+  form(ctx, plank(x + 12, scan - 3, w - 24, 6, 3), rgba('#8fe6ff', 0.5), sh(x + 12, 0, x + w / 2, 0, '#2f3a90', 0.6));
   type(ctx, 'READY?', x + w / 2, y + h / 2 + 38, { size: fit(ctx, 'READY?', 310), align: 'center', color: '#8fe6ff', a: 0.25 + 0.75 * on });
 }
 /** Both edges are one line, so the camera simply travels along it */
