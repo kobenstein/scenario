@@ -8,8 +8,8 @@ Three of them belong to the story and come back through the whole film, always t
 """
 import numpy as np
 
-from foley import carry, on_path, pulses, rung, soft
-from synth import SR, TAU, band, bell, burst, curve, drops, fall, grains, hz, modes, place, samples, stack, struck, wander
+from foley import carry, crowd, on_path, pulses, rung, soft
+from synth import SR, TAU, band, bell, burst, curve, drops, fall, grains, hz, loud, modes, place, samples, stack, struck, wander
 
 
 # ── the three that come back ─────────────────────────────────────────────────────────────────────────────────────────────
@@ -478,3 +478,217 @@ def broom(rng, dur=.55, peak=.25, pan=0):
     n = samples(dur)
     v = bell(n, peak, .7)
     return carry(stack((0, 0, band(rng, n, 1700 * (.7 + .5 * v), 1.0) * v * wander(rng, n, 55, 4)), (-3, 0, grains(rng, n, 1300 * v, 1300, 5200, .0011, .9) * v), (-10, 0, band(rng, n, 380, .8) * v), (-12, .3 * dur, grains(rng, samples(.6 * dur), 120, 2400, 5200, .0016, .8))), pan, v)
+
+
+# ── sleep, breath, small voices ──────────────────────────────────────────────────────────────────────────────────────────
+def snore(rng, note='A1', dur=1.6, whistle=.4, pan=0):
+    """Somebody sleeps: the palate flutters on the way in, the air goes out with a tiny whistle. note = how fast it flutters."""
+    n = samples(dur)
+    t = np.arange(n) / SR
+    drawn, let = np.where(t < .5 * dur, np.sin(np.pi * np.clip(t / (.5 * dur), 0, 1)), 0) ** 1.4, np.where(t > .56 * dur, np.sin(np.pi * np.clip((t - .56 * dur) / (.44 * dur), 0, 1)), 0) ** 1.6
+    beat = pulses(rng, n, hz(note) * (1 + .12 * drawn) * wander(rng, n, 7, .5), 7) * drawn * wander(rng, n, 26, 2)
+    throat = rung(beat, burst(rng, samples(.03), 430, .4, .006)) + .5 * rung(beat, burst(rng, samples(.03), 980, .4, .004))
+    return place(stack((0, 0, throat), (-9, 0, band(rng, n, 800, .7) * drawn * wander(rng, n, 30, 4)), (-9, 0, band(rng, n, 620, .5) * let), (-14, 0, band(rng, n, 2300, .6) * let ** 1.5),
+                       (-30 + 20 * whistle, 0, band(rng, n, 1750 - 320 * t / dur, .025, 4096) * let ** 2)), pan)
+
+
+def heart(rng, strong=.6, pan=0):
+    """One beat of a heart at rest, heard through cloth: two soft pushes, the second shorter."""
+    y = []
+    for t, f, d, k in ((0, 92, .034, 0), (.29, 118, .022, -4)):
+        y += [(k, t, burst(rng, samples(.22), f, .6, d)), (k - 8 + 5 * strong, t, burst(rng, samples(.1), 2.7 * f, .6, .5 * d))]
+    return place(soft(stack(*y), 900), pan)
+
+
+def whisper(rng, dur=.8, peak=.3, pan=0):
+    """A whisper without a word, more silk than mouth: air through a narrow slit that opens and closes a few times."""
+    n = samples(dur)
+    v = bell(n, peak, .7) * np.clip(wander(rng, n, 7, 5), 0, 1.6)
+    f = 1900 * wander(rng, n, 6, 1.6)
+    return place(stack((0, 0, band(rng, n, f, .30, 1024) * v), (-5, 0, band(rng, n, 1.9 * f, .25, 1024) * v ** 1.2), (-9, 0, band(rng, n, 6200, .5) * v ** 1.5), (-14, 0, band(rng, n, 700, .5) * v)), pan, v)
+
+
+def mumble(rng, dur=1.2, pan=0):
+    """Somebody talks inside a telephone at an ear: the tune of speech, no words, no lows, no highs."""
+    x = crowd(rng, dur + .3, 1, 0, 0).mean(axis=1)[samples(.15):][:samples(dur)]
+    x = soft(x - soft(x, 1000), 2600)
+    return place(x * np.minimum(1, (len(x) - np.arange(len(x))) / samples(.1)), pan)
+
+
+def blare(rng, note='F#3', dur=.4, up=.2, harsh=.6, pan=0):
+    """A trumpet flower shouts: a pushed, narrow, shouting tone out of a horn. Never a word, only the push."""
+    n = samples(dur)
+    t = np.arange(n) / SR
+    v = np.minimum(1, t / .025) * np.minimum(1, (dur - t) / .07) * (.8 + .2 * np.cos(TAU * 2 * t / dur))
+    x = pulses(rng, n, hz(note) * 2 ** (up * np.sin(np.pi * np.clip(1.2 * t / dur, 0, 1))) * wander(rng, n, 24, .25), 26) * v
+    x = rung(x, burst(rng, samples(.02), 820, .35, .0030)) / loud(x) + .8 * rung(x, burst(rng, samples(.02), 1700, .35, .0022)) / loud(x)
+    x = np.tanh((1 + 4 * harsh) * x / (3 * loud(x)))
+    x = soft(x - soft(x, 420), 3400)
+    return place(stack((0, 0, x), (-18, 0, band(rng, n, 1500, .7) * v)), pan)
+
+
+def owl(rng, note='G4', pan=0):
+    """An owl far off in the wood: one, a pause, one that shivers and falls."""
+    y = []
+    for t, dur, shake in ((0, .34, 0), (.95, .16, 0), (1.2, .85, 1)):
+        n = samples(dur)
+        u = np.arange(n) / n
+        run = TAU * np.cumsum(hz(note) * (1 + .03 * np.sin(np.pi * u) - .05 * shake * u)) / SR
+        v = np.sin(np.pi * u) ** .8 * (1 - shake * (.25 + .25 * np.sin(TAU * 13 * u * dur)) * np.minimum(1, 3 * u))
+        y += [(0, t, (np.sin(run) + .07 * np.sin(2 * run)) * v), (-24, t, band(rng, n, hz(note), .3) * v)]
+    return place(stack(*y), pan)
+
+
+def bird(rng, pitch=3000, calls=3, slide=.2, pan=0):
+    """One bird, alone: a short phrase of whistled notes, each with its own bend."""
+    y, t = [], 0.0
+    for _ in range(calls):
+        n = samples(rng.uniform(.06, .15))
+        u = np.arange(n) / n
+        run = TAU * np.cumsum(pitch * 2 ** (rng.uniform(-.25, .25) + rng.choice([-1, 1]) * slide * (u - .4 * np.sin(np.pi * u)))) / SR
+        y.append((rng.normal(0, 1.5), t, (np.sin(run) + .08 * np.sin(2 * run)) * np.sin(np.pi * u) ** .8))
+        t += n / SR + rng.uniform(.03, .09)
+    return place(soft(stack(*y), 6500), pan)
+
+
+# ── thread, paint, bristles, tape ────────────────────────────────────────────────────────────────────────────────────────
+def thread(rng, dur=.8, peak=.25, pitch=520, pan=0):
+    """A thick thread is pulled through linen: the needle pops through, the twist rubs over the edge of the hole, higher where it runs faster."""
+    n = samples(dur)
+    v = bell(n, peak, .6)
+    twist = .55 + .45 * np.sin(TAU * np.cumsum(20 + 42 * v) / SR)
+    return carry(stack((0, 0, band(rng, n, pitch * (.75 + .55 * v), .28, 2048) * v * twist), (-3, 0, band(rng, n, 3.4 * pitch * (.8 + .4 * v), .55) * v ** 1.3 * twist * wander(rng, n, 33, 3)),
+                       (-12, 0, grains(rng, n, 700 * v, 1800, 6500, .0005, .8)), (-6, 0, burst(rng, n, 620, .8, .006))), pan, v)
+
+
+def roller(rng, dur=.7, peak=.3, wet=.6, pan=0):
+    """A paint roller on plaster: the nap sticks and lets go a thousand times, the core turns, the frame ticks a little."""
+    n = samples(dur)
+    v = bell(n, peak, .55)
+    turn = .75 + .25 * np.sin(TAU * np.cumsum(5.5 * v) / SR)
+    y = [(0, 0, band(rng, n, 1250 * (.75 + .4 * v), .8, 512) * v * turn * wander(rng, n, 55, 4)), (-4, 0, grains(rng, n, 2300 * v * turn, 700, 3600, .0013, .8) * v), (-6, 0, band(rng, n, 210, .7, 2048) * v * turn),
+         (-24 + 18 * wet, 0, drops(rng, n, 330 * v, 1400, 4200, .0035, .3))]
+    for t in on_path(v, max(2, int(5 * dur))):
+        y.append((rng.normal(-17, 2), t, struck(rng, 'metal', rng.uniform(900, 1300), .3, .03)))
+    return carry(stack(*y)[:n], pan, v)
+
+
+def brush(rng, dur=.6, peak=.22, wet=.6, size=1.0, pan=0):
+    """A stroke with a brush full of paint on thick paper: bristles spread, drag, dry out towards the end."""
+    n = samples(dur)
+    v, u = bell(n, peak, .6), np.arange(n) / n
+    return carry(stack((0, 0, band(rng, n, (1500 + 1300 * u) / size ** .4 * (.8 + .4 * v), .75, 512) * v * wander(rng, n, 70, 3)), (-6, 0, grains(rng, n, 1500 * v * (.4 + u), 1700, 6500, .0006, .7) * v),
+                       (-22 + 18 * wet, 0, drops(rng, n, 260 * v * (1.1 - u), 900, 3300, .005, .3)), (-9, 0, band(rng, n, 260 / size ** .4, .7) * v * wander(rng, n, 15, 3))), pan, v)
+
+
+def pencil(rng, dur=.25, press=.5, pan=0):
+    """One line with a pencil on rough paper, the table hums under it."""
+    n = samples(dur)
+    v = bell(n, .35 * dur, .5)
+    return carry(stack((0, 0, band(rng, n, 2500 * (.8 + .4 * v), .7, 512) * v * wander(rng, n, 130, 5)), (-5, 0, grains(rng, n, 2100 * v, 1700, 6000, .0005, .7) * v), (-11 + 5 * press, 0, band(rng, n, 430, .6, 1024) * v),
+                       (-13 + 6 * press, 0, struck(rng, 'wood', 760, .35, .4))), pan, v)
+
+
+def reel(rng, dur=2.4, turn=1.1, squeak=.5, pan=0):
+    """Tape runs from one big wooden reel to the other: it whispers over its rollers, the spokes pass, the hub squeaks once a turn."""
+    n = samples(dur)
+    v = np.minimum(1, np.arange(n) / samples(.25)) * np.minimum(1, (n - np.arange(n)) / samples(.2))
+    y = [(0, 0, band(rng, n, 1900, .8) * v * wander(rng, n, 9, 2)), (-3, 0, band(rng, n, 170, .7, 2048) * v * wander(rng, n, 6, 3)), (-9, 0, grains(rng, n, 260 * v, 1500, 5200, .0007, .7))]
+    for t in np.arange(.12, dur - .06, turn / 6):
+        y.append((rng.normal(-9, 1.5), t, struck(rng, 'wood', rng.uniform(300, 360), .3, .5)))
+    for t in np.arange(.4 * turn, dur - .2, turn):
+        m = samples(.15)
+        u = np.arange(m) / m
+        y.append((-22 + 18 * squeak, t, soft(pulses(rng, m, 610 * (1 + .22 * np.sin(np.pi * u)) * wander(rng, m, 60, .3), 5), 2600) * np.sin(np.pi * u)))
+    return place(stack(*y)[:n], pan)
+
+
+# ── wheels, motors, flames ───────────────────────────────────────────────────────────────────────────────────────────────
+def tyre(rng, dur=1.5, peak=.6, on='lino', free=.4, pan=0):
+    """Rubber wheels roll: on lino (dull, a little sticky), wet, gravel, stone or boards. free = the freewheel ticks along."""
+    n = samples(dur)
+    v = bell(n, peak, .35)
+    ground = {'lino': [(-2, 0, band(rng, n, 640, .5) * v * wander(rng, n, 19, 2))],
+              'wet': [(0, 0, band(rng, n, 2700, .9) * v * wander(rng, n, 24, 3)), (-7, 0, drops(rng, n, 150 * v, 900, 3600, .005, .2))],
+              'gravel': [(2, 0, grains(rng, n, 420 * v * wander(rng, n, 11, 3), 480, 2700, .0026, .9)), (-4, 0, grains(rng, n, 900 * v, 2200, 6500, .0007, .8))],
+              'stone': [(-3, 0, band(rng, n, 1100, .8) * v * wander(rng, n, 30, 4)), (-8, 0, grains(rng, n, 180 * v, 700, 2600, .0018, .8))],
+              'boards': [(-1, 0, band(rng, n, 330, .5) * v * wander(rng, n, 16, 4)), (-7, 0, rung(grains(rng, n, 9 * v, 500, 1500, .002, .5), struck(rng, 'wood', 260, .4, .7)))]}[on]
+    y = [(0, 0, band(rng, n, 210 * (.7 + .4 * v), .6, 2048) * v * wander(rng, n, 8, 2)), *ground]
+    for t in on_path(v, int(12 * dur)) if free else ():
+        y.append((-26 + 15 * free + rng.normal(0, 1.5), t, struck(rng, 'metal', rng.uniform(2300, 2700), .4, .02)))
+    return carry(stack(*y)[:n], pan, v)
+
+
+def train(rng, dur=3.0, peak=1.4, rate=1.0, pan=0):
+    """A train passes close by: iron on iron, a car a second, over the joint of the rails go four wheels, two and two."""
+    n = samples(dur)
+    v = bell(n, peak, .5)
+    y = [(0, 0, band(rng, n, 82, .7, 4096) * v * wander(rng, n, 9, 2)), (-3, 0, band(rng, n, 330, .9) * v * wander(rng, n, 15, 2.5)), (-9, 0, band(rng, n, 1500, .9) * v ** 1.5 * wander(rng, n, 21, 3)),
+         (-19, 0, band(rng, n, 2350 * wander(rng, n, 3, .3), .03, 4096) * v ** 2 * wander(rng, n, 5, 5))]
+    for t in np.arange(.12, dur - .5, 1 / rate):
+        for late, k in ((0, 0), (.095, -2), (.30, -1), (.395, -3)):
+            here = v[min(n - 1, int((t + late) * SR))]
+            y += [(k - 10 + 12 * here, t + late, burst(rng, samples(.16), 170, .7, .022)), (k - 13 + 12 * here, t + late, struck(rng, 'metal', rng.uniform(390, 430), .5, .09)),
+                  (k - 14 + 12 * here, t + late, burst(rng, samples(.05), 1500, .8, .005))]
+    return carry(stack(*y)[:n], pan, v)
+
+
+def carhorn(rng, dur=1.0, notes=('A#4', 'D5'), pan=0):
+    """The horn of a small old car, pressed long and happily: two thin plates in a third, a hair out of tune."""
+    n = samples(dur + .06)
+    t = np.arange(n) / SR
+    v = np.minimum(1, t / .022) * np.clip((dur + .05 - t) / .05, 0, 1)
+    x = 0
+    for note, d in zip(notes, (1.0, 1.004)):
+        run = TAU * np.cumsum(hz(note) * d * (1 - .035 * np.exp(-t / .03))) / SR
+        x = x + sum(np.sin(k * run + rng.uniform(0, 6)) * np.exp(-.5 * (np.log2(k * hz(note) / 1500) / 1.1) ** 2) for k in range(1, 13) if k * hz(note) < 9000)
+    return place(stack((0, 0, soft(x, 4200) * v * wander(rng, n, 30, .5)), (-24, 0, band(rng, n, 2600, .8) * v), (-15, 0, struck(rng, 'metal', 780, .4, .05))), pan)
+
+
+def wiper(rng, dur=.62, pan=0):
+    """One sweep of a windscreen wiper: a small motor, rubber on wet glass, a soft knock where it turns."""
+    n = samples(dur)
+    v = bell(n, .45 * dur, .5)
+    return carry(stack((0, 0, band(rng, n, 1050 * (.8 + .3 * v), .6) * v * wander(rng, n, 38, 3)), (-5, 0, band(rng, n, 180, .5, 2048) * v), (-12, 0, drops(rng, n, 160 * v, 900, 3000, .006)),
+                       (-7, dur - .03, burst(rng, samples(.08), 240, .7, .014))), pan, v)
+
+
+def burner(rng, dur=1.6, far=0.0, pan=0):
+    """The burner of a balloon: the valve snaps open, a wide blue roar stands for `dur` seconds and shuts with a puff. far 1 = high above us."""
+    n = samples(dur + .3)
+    t = np.arange(n) / SR
+    v = np.minimum(1, t / .07) * np.where(t < dur, 1, np.exp(-(t - dur) / .07)) * (1 + .35 * np.exp(-t / .16)) * np.minimum(1, (n - np.arange(n)) / samples(.08))
+    x = stack((0, 0, band(rng, n, 165, 1.0, 2048) * v * wander(rng, n, 13, 2)), (-2, 0, band(rng, n, 620, 1.1) * v * wander(rng, n, 27, 2.5)), (-8, 0, band(rng, n, 2300, 1.0) * v * wander(rng, n, 36, 2.5)),
+              (-13 - 12 * far, 0, struck(rng, 'metal', 980, .6, .05)))
+    return place(soft(x, 9000 - 7600 * far), pan)
+
+
+def vibrate(rng, dur=.45, note='D#3', hollow=0.0, hand=0.0, pan=0):
+    """A phone calls at night on a wooden sill: the motor turns, the whole board hums with it. hollow 1 = it hangs over the edge, higher and emptier; hand 1 = somebody holds it."""
+    n = samples(dur)
+    t = np.arange(n) / SR
+    v = np.minimum(1, t / .045) * np.minimum(1, (dur - t) / .02)
+    turn = np.cumsum(hz(note) * (1 + .12 * hollow) * (.8 + .2 * np.minimum(1, t / .07)) * wander(rng, n, 9, .06)) / SR
+    push = np.exp(16 * (np.cos(TAU * turn) - 1)) * v * wander(rng, n, 45, 1.5)
+    board = rung(push - push.mean(), struck(rng, 'wood', 175 * (1 + 1.1 * hollow), .75, 1.2 - .5 * hollow))
+    x = stack((0, 0, board), (-6 - 6 * hollow, 0, sum(a * np.sin(TAU * k * turn) for k, a in ((1, 1), (2, .8), (3, .6), (4, .5), (6, .3))) * v), (-7 + 3 * hollow, 0, grains(rng, n, 5200 * push, 900, 4300, .0011, .9)),
+              (-12, 0, band(rng, n, 1050, .7) * push))
+    return place(soft(x, 9000 - 8000 * hand), pan)
+
+
+# ── water in a glass, a comb of steel ────────────────────────────────────────────────────────────────────────────────────
+def fill(rng, dur=2.2, low=330, high=1150, pan=0):
+    """A glass is filled at the tap: the jet strikes, the air that is left above the water sings higher and higher."""
+    n = samples(dur)
+    t = np.arange(n) / SR
+    v = np.minimum(1, t / .05) * np.minimum(1, (dur - t) / .12)
+    f = low * (high / low) ** ((t / dur) ** 1.3)
+    return place(stack((0, 0, band(rng, n, f, .10, 2048) * v * wander(rng, n, 14, 2)), (-6, 0, band(rng, n, 2.9 * f, .16, 1024) * v * wander(rng, n, 19, 2)), (-5, 0, band(rng, n, 2500, .9) * v * wander(rng, n, 25, 2) * (1.1 - .6 * t / dur)),
+                       (-4, 0, drops(rng, n, 85 * v, 520, 2300, .012, .35))), pan)
+
+
+def musicbox(rng, note='D6', ring=1.0, pan=0):
+    """One tooth of a small music box: the pin lifts it, it snaps off and sings, thin and clear, the little wooden box under it."""
+    f, n = hz(note), samples(1.5 * ring)
+    tone = modes(rng, n, f * np.array([1, 2.0, 6.27, 9.1]), 1.5 * ring * np.array([1, .45, .12, .07]), np.array([1, .12, .2, .07]), .0009)
+    return place(stack((0, 0, tone * np.minimum(1, (n - np.arange(n)) / samples(.2))), (-19, 0, struck(rng, 'wood', 640, .35, .5)), (-23, 0, burst(rng, samples(.02), 4200, .7, .001))), pan)
