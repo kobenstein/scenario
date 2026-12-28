@@ -1,19 +1,25 @@
 # Film 110 · Stand des Baus
 
-Stand 26.12.2026. Text, Stimme, Clips, Musik, Untertitel und Bildliste sind fertig, der Film ist 21:15,8 lang. Vom Bild sind 41 von 287 Zeilen gebaut: 0:00 bis 0:57 und 11:58 bis 14:17. Kein Kritiker hat davon etwas gesehen. Es läuft kein Agent, nichts ist hochgeladen, kein Termin ist belegt.
+Stand 28.12.2026, 14:15. **Termin: Di 29.12., 17:00 (Lino). Der Endrender ist fertig, es fehlt die Freigabe von Lino zum Veröffentlichen.** **Konto B baut** (Branch `claude/project-thread-dz7r3k`). Alle zehn Teile haben Note 8 (`motion-kritik.md`), der Durchgang durch den ganzen Film ist repariert, Geräusche und Mischung stehen (−14,0 LUFS, −1,0 dBTP), die Modell-Sperre ist frei, 107 Nahtstellen sind geprüft. Verpackung in `../../verpackung/`, Fakten am 28.12. geprüft (`faktenstand.md`, am 29.12. drei Seiten noch einmal ansehen). Lehren: `LEHREN.md`. **Nichts ist hochgeladen.**
+
+**Was noch kommt:** Lino schaut den Film an und gibt frei · drei Thumbnails von Lino (Drive, „#110 / 2 Thumbnails“) · Upload mit `tools/upload110.py` · Studio-Schritte nach `../../verpackung/studio-auftrag.md` · Pin-Kommentar um 17:02 nachsehen · Archiv, Filmtabelle, Belegung.
+
+**Weitermachen nach einem Abbruch:** Die Tabelle unten sagt, was steht. Die Notizen der Agenten liegen in `bau-notizen/`, die Berichte der Kritiker in `kritik/`, die Aufträge in `auftraege/`. Ein neuer Agent macht mit denselben Aufträgen dort weiter. Verbrauch: `../../verbrauch.md`.
+
+**Freigaben von Lino (27.12.):** Denkstufe high nur für diesen Film (REGELN §10). Skript und Hörfassung: „ok kannst den film bauen“ (13:22), der Text bleibt, wie er ist. **Die Veröffentlichung ist noch nicht freigegeben,** davor Lino fragen.
 
 | Teil | Zeilen | Zeit | Datei | Gebaut |
 |---|---|---|---|---|
-| Hook | H.01 bis H.13 | 0:00 bis 1:06 | `scenes/hook.mjs` | bis H.11, dazu fast alle gemeinsamen Dinge in `lib/` |
-| 1a | 1.01 bis 1.34 | 1:06 bis 3:31 | `scenes/s1a.mjs` | nein |
-| 1b | 1.35 bis 1.63 | 3:31 bis 5:36 | `scenes/s1b.mjs` | nein |
-| 2a | 2.01 bis 2.30 | 5:38 bis 7:45 | `scenes/s2a.mjs` | nein |
-| 2b | 2.31 bis 2.56 | 7:46 bis 9:43 | `scenes/s2b.mjs` | nein |
-| 2c | 2.57 bis 2.79, A.01 bis A.10 | 9:44 bis 11:56 | `scenes/s2c.mjs` | nein |
-| 3 | 3.01 bis 3.46 | 11:58 bis 15:24 | `scenes/s3.mjs` | bis 3.30, dazu die Bühne für Clip C5 |
-| 4a | 4.01 bis 4.24 | 15:26 bis 17:25 | `scenes/s4a.mjs` | nein |
-| 4b | 4.25 bis 4.55 | 17:25 bis 19:40 | `scenes/s4b.mjs` | nein |
-| 5 | S.01 bis S.15, E.01 bis E.06, Schlussbild | 19:40 bis 21:16 | `scenes/s5.mjs` | nein |
+| Hook | H.01 bis H.13 | 0:00 bis 1:06 | `scenes/hook.mjs` | ja, dazu alle gemeinsamen Dinge (`docs/dinge.jpg`) |
+| 1a | 1.01 bis 1.34 | 1:06 bis 3:31 | `scenes/s1a.mjs` | ja, 27.12. auf high |
+| 1b | 1.35 bis 1.63 | 3:31 bis 5:36 | `scenes/s1b.mjs` | ja, 28.12. auf high |
+| 2a | 2.01 bis 2.30 | 5:38 bis 7:45 | `scenes/s2a.mjs` | ja, 27.12. auf high, Schlussnote 8 |
+| 2b | 2.31 bis 2.56 | 7:46 bis 9:43 | `scenes/s2b.mjs` | ja, 28.12. auf high |
+| 2c | 2.57 bis 2.79, A.01 bis A.10 | 9:44 bis 11:56 | `scenes/s2c.mjs` | ja, 28.12. auf high |
+| 3 | 3.01 bis 3.46 | 11:58 bis 15:24 | `scenes/s3.mjs` | ja, 27.12., dazu die Bühne für Clip C5 |
+| 4a | 4.01 bis 4.24 | 15:26 bis 17:25 | `scenes/s4a.mjs` | ja, 28.12. auf high |
+| 4b | 4.25 bis 4.55 | 17:25 bis 19:40 | `scenes/s4b.mjs` | ja, 28.12. auf high |
+| 5 | S.01 bis S.15, E.01 bis E.06, Schlussbild | 19:40 bis 21:16 | `scenes/s5.mjs` | ja, 28.12. auf high |
 
 **Modell-Sperre, Schritt render: FREI** am 26.12. für alles Gebaute und den Bausatz (`../../modell-nachweis.json`). Alles stammt nachweislich von Opus 5.6 mit Denkstufe max.
 
@@ -37,7 +43,7 @@ Im Paket liegen alle 60 Sprachaufnahmen mit Wortzeiten, elf Musikstücke, alle I
 
 ## Reihenfolge ab hier
 
-1. **Zuerst das „š“ reparieren, sonst läuft `pruefen.mjs` bei keinem Teil.** Der Name Gašper Beguš (Clip C1, 1:46) enthält ein Zeichen, das den Schriftdateien im Bausatz fehlt, und der Bausatz bricht dann ab. Den Namen nicht falsch schreiben. Google Fonts hat für Instrument Serif und Inter auch die Dateien „latin-ext“ mit diesem Zeichen: in `bausatz/fonts/` dazulegen und anmelden. Danach `npm test` und den Modell-Nachweis des Bausatzes neu (`bausatz/README.md`, letzter Abschnitt). Weil das alle Filme betrifft, vorher auf main nachsehen, ob es schon jemand gemacht hat.
+1. **„š“ ist repariert (27.12.):** `bausatz/fonts/InstrumentSerif.woff2` kennt jetzt š Š č Č ž Ž, aus derselben Ausgabe der Schrift. Alle alten Zeichen zeichnen Punkt für Punkt gleich, der Code des Bausatzes und sein Nachweis sind unverändert. Inter hat die Zeichen weiterhin nicht.
 2. **Hook und Teil 3 fertig bauen,** zwei Agenten nach `BAUBRIEF.md`. Beide lesen zuerst `bau-notizen/hook.md` und `bau-notizen/s3.md` und schreiben am vorhandenen Code weiter.
    - Hook: die Fundstellen unten reparieren, dann H.12, H.13 und der Übergang aus H.11 heraus (geplant in `lib/hook_path.mjs`). Der Riss in `lib/path.mjs` soll feiner werden, der Rand der Ringe in `lib/hook_volcano.mjs` glatter. Zuletzt `sheets/dinge.mjs`, der daraus `docs/dinge.jpg` zeichnet: Diesen Bogen brauchen alle anderen Agenten.
    - Teil 3: die Fundstellen unten reparieren, dann 3.31 bis 3.46. Zuletzt in Arbeit war 3.30 (`lib/s3_studies.mjs`), dort als Erstes nachsehen. Die Platzzahlen fehlen noch, `numbers` in `lib/s3_parts.mjs` ist leer. Kleine Korrekturen in `lib/s3_snow.mjs`.
@@ -77,7 +83,7 @@ Pausen durch Nutzungslimits und das Einrichten kommen dazu.
 
 ## Bekannte Schwächen
 
-### Hook, gemessen am 26.12.
+### Hook, gemessen am 26.12. (seit 27.12. behoben: alle Übergänge der Tabelle; Stillstand 3,0 %, Helligkeit 78,8)
 Ein harter Schnitt kommt nicht vor. Die Bewegung ist an den schnellen Stellen richtig (90-%-Wert 5,2), im Mittel etwas zu still: 7,1 % Stillstand, bei #123 sind es höchstens 2,7 %. Mit Helligkeit 77 ist er eine Spur zu dunkel, #123 liegt zwischen 79 und 90. Ein Bild steht im Mittel lange genug.
 
 Übergänge, die am Anfang oder Ende nicht im richtigen Bild landen (`pruefen.mjs`). Je mehr Felder und je höher der Wert, desto sichtbarer. Fett ist sicher zu sehen:
@@ -94,7 +100,7 @@ Ein harter Schnitt kommt nicht vor. Die Bewegung ist an den schnellen Stellen ri
 
 `pruefen.py` meldet dazu 22 Sprünge innerhalb der Bilder. Die größten: 0:10,8 (393 Felder um 1321, 328) · 0:33,4 und 0:33,5 (um 1100, 470) · 0:28,8 (um 819, 1012) · 0:42,2 (um 1359, 472) · 0:43,7 (um 1042, 488) · eine Reihe zwischen 0:13,1 und 0:16,2 unten in der Mitte (um 1180, 845). Manches davon kann gewollt sein, etwa ein Licht, das angeht. Niemand hat sie bisher einzeln angesehen: `--ausschnitte <ordner>` legt jedes Bild davor und danach nebeneinander.
 
-### Teil 3, gemessen am 26.12.
+### Teil 3, gemessen am 26.12. (seit 27.12. repariert, letzter Stand in `bau-notizen/s3.md`)
 Die Bewegung passt (Mittel 0,86, 90-%-Wert 7,1, Stillstand 0,6 %), aber der Teil ist mit Helligkeit 113 deutlich heller als #123 (79 bis 90). Am hellsten sind 3.03, 3.04, 3.06, 3.09, 3.16, 3.17 und 3.28 mit 139 bis 154.
 
 **Muss vor allem anderen weg:**

@@ -2,7 +2,7 @@
 //   eye(VIEW.tabs), ride(t, [[second, VIEW.x], …])     the camera and its one unbroken way
 //   person(ctx, S, 'you', { x, z, dark, tint, … })     somebody between the rows, in clothes for the night
 //   turned(ctx, filmBack(), x, y, [w, h], angle)       the sheet turned about its upright middle · cornersOf(x, y, w, angle) its corners
-import { art, canvas, clamp, glide, memo, mixHex, personF, stage } from '../../../../bausatz/index.mjs';
+import { art, canvas, clamp, glide, lin, memo, mixHex, personF, s2, stage, withUnit } from '../../../../bausatz/index.mjs';
 import { WHO } from './look.mjs';
 import { SHEET, sheet } from './scan.mjs';
 
@@ -38,29 +38,79 @@ export const dressed = (who, dark, tint = '') => {
   });
 };
 const LARGE = 1560;
+/** The page a large person is painted on. Their feet are at FEET, the head has room above it */
+const PAGE = [0.7 * LARGE, 1.06 * LARGE];
+const FEET = 1.04 * LARGE;
+const DENSE = 1.6; // the page has more pixels than the screen, so that the grain stays fine when the face comes close
+const loosePage = memo('archive person, loose page', () => canvas(...PAGE.map((side) => Math.ceil(side * DENSE))));
+
+/** Heights in the units of the body: up to the hip nothing moves, from the neck on everything is the head */
+const [HIP, NECK] = [-440, -845];
+const NEARER = 0.9; // how much larger the face gets
+/**
+ * Somebody bows towards us from the hip: the nearer to the head, the nearer to us, so the back gets short and the head large and low.
+ * picture = the upright person on a page · k = its size on screen · bow 0..1, a little more is allowed · aside = px the head moves to the side. Origin: the hip point of person()
+ */
+function bowed(ctx, picture, k, bow, aside) {
+  const unit = LARGE / 1000;
+  const top = (y) => FEET + y * unit; // on the page
+  const onScreen = (y) => (y * unit + 0.46 * LARGE) * k;
+  const [wide] = PAGE;
+  const legs = PAGE[1] - top(HIP);
+  const cut = (from, high, ...to) => ctx.drawImage(picture, 0, from * DENSE, wide * DENSE, high * DENSE, ...to);
+  cut(top(HIP), legs, (-wide / 2) * k, onScreen(HIP), wide * k, legs * k);
+  const STEP = 2;
+  let y = onScreen(HIP);
+  const strip = (from, high, size, flat, shift) => {
+    const tall = high * unit * k * size * flat;
+    y -= tall;
+    cut(top(from - high), high * unit, shift - (wide / 2) * k * size, y, wide * k * size, tall + 0.7);
+  };
+  for (let from = HIP; from > NECK; from -= STEP) {
+    const way = (HIP - from) / (HIP - NECK);
+    const share = Math.min(STEP, from - NECK);
+    const size = 0.42 * s2(lin(0, 0.9, way)) + 0.58 * s2(lin(0.87, 1, way)); // the head is far ahead of the shoulders
+    const short = 0.66 * s2(lin(0, 0.36, way)) * (1 - 0.72 * s2(lin(0.42, 0.8, way))) + 0.6 * s2(lin(0.9, 0.98, way)); // the back gets short, the shoulders stay round, the chin sinks between the collars
+    strip(from, share, 1 + NEARER * bow * size, 1 - bow * short, aside * s2(way));
+  }
+  strip(NECK, NECK + top(0) / unit, 1 + NEARER * bow, 1, aside);
+}
+
 /**
  * Somebody in the archive, seen from the front. tilt = radians the whole person leans to the side, from the hip · worn(ctx, foot y, tall) = what else hangs on them
  * still = a name for this pose: as long as they are large, they are a picture that only moves and leans. All other options as for personF()
+ * bow 0..1 = they bow towards us until the face is close to what they look at · aside = metres the head moves to the side on the way
  */
-export function person(ctx, S, who, { x, z, h = YOU.h, dark = 0.4, tint, tilt = 0, worn, still, t = 0, ...pose }) {
+export function person(ctx, S, who, { x, z, h = YOU.h, dark = 0.4, tint, tilt = 0, worn, still, bow = 0, aside = 0, t = 0, ...pose }) {
   const [px, py] = S.pt(x, 0, z);
   const tall = h * S.k(z);
   const figure = (c, y, size, moment) => {
     personF(c, 0, y, size, { ...dressed(who, dark, tint), ...pose, t: moment });
     worn?.(c, y, size);
   };
+  const onPage = (moment) => (c) => withUnit(DENSE, () => {
+    c.translate(PAGE[0] / 2, 0);
+    figure(c, FEET, LARGE, moment);
+  });
   ctx.save();
   ctx.translate(px, py - 0.46 * tall);
   ctx.rotate(tilt);
-  if (still && tall > 0.45 * LARGE) {
-    const [wide, high] = [0.7 * LARGE, 1.06 * LARGE];
-    const picture = art(`archive ${who} ${still}`, wide, high, (c) => {
-      c.translate(wide / 2, 0);
-      figure(c, 1.04 * LARGE, LARGE, 0);
-    });
+  const large = tall > 0.45 * LARGE;
+  if (bow <= 0 && !(still && large)) figure(ctx, 0.46 * tall, tall, t);
+  else {
+    let picture;
+    if (still && large) picture = art(`archive ${who} ${still}`, ...PAGE, onPage(0), DENSE);
+    else {
+      const [page, c] = loosePage;
+      c.reset();
+      c.scale(DENSE, DENSE);
+      onPage(t)(c);
+      picture = page;
+    }
     const k = tall / LARGE;
-    ctx.drawImage(picture, (-wide / 2) * k, -0.58 * tall, wide * k, high * k);
-  } else figure(ctx, 0.46 * tall, tall, t);
+    if (bow > 0) bowed(ctx, picture, k, bow, aside * S.k(z));
+    else ctx.drawImage(picture, (-PAGE[0] / 2) * k, -0.58 * tall, PAGE[0] * k, PAGE[1] * k);
+  }
   ctx.restore();
 }
 

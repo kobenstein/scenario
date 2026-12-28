@@ -21,12 +21,12 @@ const shadowEdge = () => memo('shadow edge', () => my.treetops(-140, 2080, (x) =
 export const sunnySnow = () => memo('sunny snow', () => plate(2120, 900, (x, y) => {
   const fold = 0.5 * Math.sin(x * 0.0046 + y * 0.0026 + 0.6) + 0.32 * Math.sin(x * 0.0098 - y * 0.0061 + 2.1) + 0.18 * Math.sin(x * 0.021 + y * 0.013);
   return clamp(0.7 + 0.24 * fold - 0.14 * (x / 2120) + 0.08 * (y / 900));
-}, [[0, '#6d86c9'], [0.36, '#a3b4e2'], [0.58, '#e5cfd0'], [0.78, '#ffe9c2'], [1, '#fff8ea']], { grain: 0.5, seed: 3 }));
+}, [[0, '#33478f'], [0.36, '#626eac'], [0.58, '#a67d9c'], [0.78, '#dfa27b'], [1, '#ffdba2']], { grain: 0.5, seed: 3 }));
 export const shadySnow = () => memo('shady snow', () => plate(2120, SLOPE_H - 400, (x, y) => {
   const fold = 0.5 * Math.sin(x * 0.0036 + y * 0.0031 + 1.9) + 0.34 * Math.sin(x * 0.0082 - y * 0.0052 + 0.7) + 0.16 * Math.sin(x * 0.017 + y * 0.012);
   return clamp(0.5 + 0.24 * fold + 0.1 * Math.cos((y / 1600) * 5));
-}, [[0, '#1b2e6c'], [0.4, '#31509f'], [0.7, '#5674c0'], [1, '#86a0dc']], { grain: 0.5, seed: 9 }));
-const morningSky = () => memo('morning sky', () => plate(2120, 420, (x, y) => clamp(1.02 - Math.hypot((x - 330) / 1500, (y - 260) / 520)), [[0, '#6f86c8'], [0.35, '#a7a9d8'], [0.62, '#f1c7b4'], [0.85, '#ffdf9f'], [1, '#fff4d2']], { grain: 0.3 }));
+}, [[0, '#13225a'], [0.4, '#233d86'], [0.7, '#3f59a2'], [1, '#6d88c9']], { grain: 0.5, seed: 9 }));
+const morningSky = () => memo('morning sky', () => plate(2120, 420, (x, y) => clamp(1.02 - Math.hypot((x - 330) / 1500, (y - 260) / 520)), [[0, '#4a62ad'], [0.35, '#7f83c0'], [0.62, '#d9a19c'], [0.85, '#fbc98a'], [1, '#ffe9b8']], { grain: 0.3 }));
 
 /** Trees that stand on the slope: [x, y of the foot, height, kind] */
 const TREES = [
@@ -177,12 +177,12 @@ const SIX_Z = SQUARE.z + 2 * SQUARE.deep;
 /** Where the light ends on the square. sun = metres it still has to come, back 0..1 = how far it has gone back from the six */
 const lightEnds = (x, sun, back) => SQUARE.z + 1.5 * SQUARE.deep + 0.03 * (x - SQUARE.x) + sun + back * SQUARE.deep * s2(lin(SQUARE.x - 2.0, SQUARE.x - 1.5, x));
 
-const valleySky = () => memo('valley sky', () => plate(2400, 900, (x, y) => clamp(1.04 - Math.hypot((x - 640) / 1500, (y - 850) / 800)), [[0, '#2b4a9e'], [0.3, '#6d83cb'], [0.55, '#c3a9cd'], [0.74, '#ffcf9f'], [0.9, '#ffe9b0'], [1, '#fffbe6']], { grain: 0.34 }));
+const valleySky = () => memo('valley sky', () => plate(2400, 900, (x, y) => clamp(1.04 - Math.hypot((x - 640) / 1500, (y - 850) / 800)), [[0, '#1b337c'], [0.3, '#4c60a9'], [0.55, '#a888b4'], [0.74, '#f5ba8a'], [0.9, '#ffe2a4'], [1, '#fffbe6']], { grain: 0.34 }));
 const valleyGround = () => memo('valley ground', () => plate(2120, 1760, (x, y) => {
   const fold = 0.5 * Math.sin(x * 0.004 + y * 0.0061 + 1.2) + 0.3 * Math.sin(x * 0.0091 - y * 0.008 + 0.3) + 0.2 * Math.sin(x * 0.019 + y * 0.016);
   const glow = clamp(1.05 - Math.hypot((x - 640) / 1500, y / 210)); // the sun behind the trees grazes the far snow
-  return clamp(Math.max(0.42 + 0.17 * fold, 0.5 + 0.5 * glow));
-}, [[0, '#1b2e6c'], [0.32, '#31509f'], [0.5, '#5c79c4'], [0.68, '#a9b0dd'], [0.84, '#f7d3b0'], [1, '#fff0c6']], { grain: 0.45, seed: 21 }));
+  return clamp(Math.max(0.34 + 0.16 * fold, 0.4 + 0.6 * glow));
+}, [[0, '#13225a'], [0.32, '#233d86'], [0.5, '#425ba4'], [0.68, '#8a8cc2'], [0.84, '#efc099'], [1, '#ffecbe']], { grain: 0.45, seed: 21 }));
 const SKYLINE_K = 17.8; // px per metre at which the forest is painted
 const forest = (key, tall, colour, glow, seed) => art(`forest ${key}`, 5200, 420, (c) => {
   form(c, my.treetops(-60, 5260, () => 402, tall, seed, 10).concat([[5260, 420], [-60, 420]]), colour, sh(0, 0, 0, 300, glow, 0.45), sh(0, 420, 0, 330, glow, 0.35));
@@ -201,9 +201,10 @@ function openCountry(ctx, S) {
   }
   const horizon = S.Y(0, 90);
   const top = Math.max(-600, horizon);
+  const low = Math.max(H, ctx.canvas.height); // on the way into 3.06 the page is taller than the picture
   ctx.save();
   ctx.beginPath();
-  ctx.rect(0, top - 1, W, H - top + 2);
+  ctx.rect(0, top - 1, W, low - top + 2);
   ctx.clip();
   ctx.drawImage(valleyGround(), -100, Math.max(horizon, -640));
   ctx.restore();
@@ -302,7 +303,8 @@ function skiPeople(ctx, S, t, s, { pair = true } = {}) {
   }
   const back = s2(lin(name - 0.1, name + 0.35, t)) * (1 - s2(lin(clack + 0.15, clack + 0.55, t)));
   const knees = 0.5 - 0.5 * Math.cos(Math.max(0, t - along - 0.2) * 5.4);
-  const hold = s2(lin(few, few + 0.55, t));
+  const lifts = Math.max(few, s.a + 0.62); // not before the way into this picture is over
+  const hold = s2(lin(lifts, lifts + 0.55, t));
   const kristina = (q, more) => personS(q, 0, 0, 1000, {
     ...WHO.lang, t, turn: mix(1, -0.75, back), nod: -0.35 * (1 - back), sit: 0.16 * knees, arms: 'carry', loadH: 190, hold, ...SUN,
     load: more ? () => {} : (c, lx, ly) => filmInHand(c, hold, [lx + 46, ly - 40]), ...more,
@@ -337,18 +339,29 @@ function snowWall(ctx, S, t, s) {
   const [name, second] = [s.w('Kristina'), s.w('Lång')];
   const near = -1.3;
   if (near + S.d < 0.9) return;
-  const k = S.k(near);
-  const [left, top] = [S.X(ride(s.w('Kristina'), s) - 7, near), S.Y(0.16, near)];
+  const place = (V) => [V.X(ride(name, s) - 7, near), V.Y(0.16, near), V.k(near)];
+  const [left, top, k] = place(S);
   scaled(ctx, left, top, k / 460, (c) => {
     const crest = Array.from({ length: 40 }, (_, i) => [i * 170, 16 * Math.sin(i * 0.8) + 11 * Math.sin(i * 1.9 + 1)]);
     form(c, (q) => {
       blob(q, [...crest.map(([x, y]) => [x, y]), [39 * 170, 700, 1], [0, 700, 1]], { k: 0.5 });
     }, '#27418f', sh(0, -30, 0, 60, '#ffe0b6', 0.95), sh(0, 40, 0, 190, '#5b78c6', 0.7), sh(0, 460, 0, 200, '#142361', 0.8));
   });
+  const up = s.w('With it') - 0.36;
+  const gone = s2(lin(up - 0.1, up + 0.3, t));
+  if (t < name - 0.06 || gone >= 1) return;
+  // the words belong to the wall: as soon as the skis or the camera move on they go with it
+  const [left0, top0, k0] = place(valleyCamera(s.we('along') - 0.25, s));
   const x = 880;
+  ctx.save();
+  ctx.translate(left, top);
+  ctx.scale(k / k0, k / k0);
+  ctx.translate(-left0, -top0);
+  ctx.globalAlpha *= 1 - gone;
   type(ctx, 'RADIOLOGIST, MALMÖ', x + 4, 800, { size: 27, font: 'sans', weight: 600, sp: 5, color: '#c9d7f7', a: s2(lin(second + 0.35, second + 0.8, t)) });
   pressWord(ctx, t, 'KRISTINA', 88, x, 878, name - 0.06, SHADED, { deep: 3 });
   pressWord(ctx, t, 'LÅNG', 88, x + 356, 878, second - 0.06, SHADED, { deep: 3 });
+  ctx.restore();
 }
 
 /** The hundred women, far ones first. The six come closer together when we come down to them */
@@ -374,13 +387,21 @@ function hundredWomen(ctx, S, t, s, sun, back, near) {
     const up = waves ? s2(lin(know - 0.45, know + 0.05, t)) : 0;
     const swing = Math.sin((t - know) * 11) * lin(know - 0.05, know + 0.2, t);
     const pose = woman(i);
-    const raise = up * (0.93 + 0.07 * swing);
-    const lean = 7 * swing * up;
-    personF(ctx, px + nudge, py, size, {
-      ...pose, look: my.inShade(pose.look), t: t + pose.t, turn: waves ? mix(-0.3, 0.5, up) : pose.turn, nod: waves ? mix(-0.9, 0.3, up) : -0.45 + 0.35 * Math.sin(i * 2.1),
-      ...(up > 0 ? { arms: 'reach', raise, lean } : {}), l: 1, r: 0.1, shade: 0.7,
+    const figure = (more) => personF(ctx, px + nudge, py, size, {
+      ...pose, look: my.inShade(pose.look), t: t + pose.t, turn: waves ? mix(-0.3, 0.5, up) : pose.turn, nod: waves ? mix(-0.9, 0.3, up) : -0.45 + 0.35 * Math.sin(i * 2.1), l: 1, r: 0.1, shade: 0.7, ...more,
     });
-    if (waves) my.friendWool(ctx, px + nudge, py, size, { t: t + pose.t, raise: up > 0 ? raise : null, lean });
+    if (waves) { // one hand stays in its pocket, the other one comes out: each half of her is drawn with its own arm
+      for (const [from, wide, arms] of [[-2, 2, 'pocket'], [0, 2, 'none']]) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(px + nudge + from * size, py - 2 * size, wide * size, 3 * size);
+        ctx.clip();
+        figure({ arms });
+        ctx.restore();
+      }
+      my.friendWool(ctx, px + nudge, py, size, { t: t + pose.t });
+      scaled(ctx, px + nudge, py, size / 1000, (c) => my.friendArm(c, my.inShade(pose.look), up, swing));
+    } else figure();
     const pace = 2.6 + 0.4 * Math.sin(i * 3);
     const side = pose.turn < 0 ? -1 : 1;
     my.breathCloud(ctx, px + size * 0.045 * side, py - size * 0.885, size * 0.2, (((t + i * 0.83) % pace) / pace) * 1.7, side);
@@ -403,12 +424,13 @@ function snowWords(ctx, S, t, s) {
     draw(ctx);
     ctx.restore();
   };
-  const label = (text, colour, when) => (c) => type(c, text, 0, 0, { size: 42, font: 'sans', weight: 700, sp: 7, color: colour, a: s2(lin(when, when + 0.4, t)) });
-  onSnow([84, 292], label('WITH SOFTWARE', '#3f5cae', s.w('eighty') - 0.35));
-  onSnow([74, 500], (c) => pressWord(c, t, '80', 372, 0, 0, s.w('eighty') - 0.08, SUNLIT, { deep: 11, sp: 6 }));
-  onSnow([80, 604], (c) => pressWord(c, t, 'OF 100', 148, 0, 0, s.w('out of'), SUNLIT, { lag: 0.13, deep: 6 }));
-  onSnow([74, 838], label('WITHOUT', '#e6edff', s.w('Without') - 0.06));
-  onSnow([352, 846], (c) => pressWord(c, t, '74', 250, 0, 0, s.w('seventy-four') - 0.08, SHADED, { deep: 6, sp: 4 }));
+  const label = (text, colour, when, size = 46) => (c) => type(c, text, 0, 0, { size, font: 'sans', weight: 700, sp: 7, color: colour, a: s2(lin(when, when + 0.4, t)) });
+  onSnow([134, 222], label('WITH', '#1b2c70', s.w('eighty') - 0.1, 62));
+  onSnow([134, 282], label('SOFTWARE', '#1b2c70', s.w('eighty') - 0.02, 62));
+  onSnow([124, 500], (c) => pressWord(c, t, '80', 372, 0, 0, s.w('eighty') - 0.08, SUNLIT, { deep: 11, sp: 6 }));
+  onSnow([130, 604], (c) => pressWord(c, t, 'OF 100', 148, 0, 0, s.w('out of'), SUNLIT, { lag: 0.13, deep: 6 }));
+  onSnow([114, 838], label('WITHOUT', '#e6edff', s.w('Without') - 0.06));
+  onSnow([380, 846], (c) => pressWord(c, t, '74', 250, 0, 0, s.w('seventy-four') - 0.08, SHADED, { deep: 6, sp: 4 }));
 }
 
 /** Your own arm comes up at the edge of the picture and waves back */
@@ -435,7 +457,7 @@ function sceneValley(ctx, t, s, parts = {}) {
       const x = SQUARE.x - 30 + i;
       return S.fl(x, lightEnds(x, sun, back));
     });
-    form(ctx, [...rim, S.fl(SQUARE.x + 60, 160), S.fl(SQUARE.x - 60, 160)], '#ffe9c6', (c) => c.drawImage(sunnySnow(), -100, Math.min(0, S.yh + 200), 2120, 1240));
+    form(ctx, [...rim, S.fl(SQUARE.x + 60, 160), S.fl(SQUARE.x - 60, 160)], '#d9a48c', (c) => c.drawImage(lateSnow(), -100, Math.min(0, S.yh + 200), 2120, 1240), (c) => treeShadows(c, S));
   }
   if (t > eighty - 1) snowWords(ctx, S, t, s);
   hundredWomen(ctx, S, t, s, sun, back, near);
@@ -449,6 +471,22 @@ function sceneValley(ctx, t, s, parts = {}) {
     line(ctx, reach, { t, w: 6, alive: sun > 0.1 ? 1 : 0.15 });
   }
   yourWave(ctx, t, s);
+}
+/** The square in the low sun: warm only where the light grazes it, blue in every fold and towards the right */
+const lateSnow = () => memo('late snow', () => plate(2120, 1240, (x, y) => {
+  const fold = 0.5 * Math.sin(x * 0.0046 + y * 0.0056 + 0.6) + 0.32 * Math.sin(x * 0.0098 - y * 0.0101 + 2.1) + 0.18 * Math.sin(x * 0.021 + y * 0.019);
+  return clamp(0.86 + 0.22 * fold - 0.42 * (x / 2120) - 0.1 * (y / 1240));
+}, [[0, '#26377a'], [0.3, '#4a5799'], [0.5, '#886d99'], [0.68, '#c58a79'], [0.85, '#eeb67d'], [1, '#ffdca2']], { grain: 0.5, seed: 3 }));
+/** Shadows of the forest on the left. They lie across the lit snow: [x, z] of their foot and how far they reach, in metres */
+const FOREST_SHADOWS = [[8.6, 60, 22, 2.4], [12.4, 48, 12, 2.1], [15, 64, 24, 2.8], [23, 62, 17, 2.2], [31, 66, 26, 3], [38, 58, 22, 2.6]];
+function treeShadows(ctx, S) {
+  for (const [x, z, long, wide] of FOREST_SHADOWS) {
+    const [dx, dz] = [0.52 * long, -0.85 * long]; // the sun stands on the left behind them
+    const teeth = Array.from({ length: 13 }, (_, i) => [i / 12, wide * (1 - i / 12) * (i % 2 ? 0.62 : 1) + 0.05]);
+    const at2 = (u, side) => S.fl(x + dx * u + side * 0.85, z + dz * u + side * 0.52);
+    if (z + dz + S.d < 1.5) continue;
+    form(ctx, [...teeth.map(([u, w]) => at2(u, w)), ...teeth.toReversed().map(([u, w]) => at2(u, -w))], 'rgba(52,72,146,.72)');
+  }
 }
 
 /** From the slope into the valley: the skis swing round from towards us to the right, a big spruce passes behind them, and behind it lies the flat country */
@@ -465,11 +503,13 @@ const intoTheValley = (next) => ({
     ctx.drawImage(left, -shift, 0);
     ctx.drawImage(right, W - shift, 0);
     const passing = (x, y, h, kind, speed, flip = false) => my.spruce(ctx, (1 + x) * W - speed * shift, y, h, { kind, shade: 1, flip });
-    passing(0.24, 1190, 900, 3, 1.25);
-    passing(-0.2, 1250, 1050, 4, 0.84, true);
-    passing(0, 1380, 1900, 1, 1);
+    passing(0.24, 1190, 900, 3, 1.42);
+    passing(0.19, 1250, 1050, 4, 1.38, true);
+    // the big one hides the seam between the two pictures. It comes from outside of the picture and leaves it again
+    const beside = 800 * (1 - s2(lin(0, 0.24, e)) - s2(lin(0.76, 1, e)));
+    my.spruce(ctx, W - shift + beside, 1900, 3000, { kind: 1, shade: 1 });
     const S = valleyCamera(t, next);
-    swingRound(ctx, e, t, now, frontSkis(S, t, next));
+    swingRound(ctx, e, t, now, frontSkis(S, t, next), S);
     ctx.save();
     ctx.translate(0, 420 * (1 - e) ** 1.4); // the camera levels out, so the snow in front of us comes up
     snowWall(ctx, S, t, next);
@@ -477,16 +517,31 @@ const intoTheValley = (next) => ({
   },
 });
 /** The pair of skis with both doctors on the way from the front view (e 0) to the side view (1) */
-function swingRound(ctx, e, t, now, there) {
+function swingRound(ctx, e, t, now, there, S) {
   const [x, y, h] = [mix(now.x, there.bx, e), mix(now.y, there.by + 6, e), mix(now.h, there.h, e)];
   const phi = e * (Math.PI / 2);
   const tilt = mix(0.6, 0.14, e);
   const spot = my.onSkis(x, y, h, phi, tilt);
   my.skis(ctx, x, y, h, { phi, tilt });
+  const low = s2(lin(0.62, 1, e)); // down in the valley the sun is low, and their shadows grow towards us
+  if (low > 0) {
+    for (const [at2, who, a] of [[there.x0 - there.step, { ...WHO.colleagueB }, 0.55], [there.x0, { ...WHO.lang, arms: 'carry', loadH: 190, hold: 0, load: () => {} }, 0.6]]) shadowTowardsUs(ctx, S, at2, 0, h, (q, more) => personS(q, 0, 0, 1000, { ...who, t, ...SUN, ...more }), a * low);
+  }
   const light = { l: mix(0.35, SUN.l, e), r: mix(0.4, SUN.r, e), shade: mix(0.75, 0.5, e) };
   const sit = (0.12 + 0.34 * now.knees) * (1 - lin(0, 0.7, e));
   const [bx, by, near] = spot(-my.BEHIND);
-  const turn = (px, py, size, who, later) => personT(ctx, px, py, size, { ...who, t: t + later, u: 1 - e, side: 1, sit, nod: -0.55 * (1 - e), ...light });
+  const stands = s2(lin(0.8, 0.96, e)); // at the end they stand as they do in the next picture, one foot a little in front
+  const turn = (px, py, size, who, later, then = {}) => {
+    ctx.save();
+    ctx.globalAlpha *= 1 - s2(lin(0.96, 1, e));
+    personT(ctx, px, py, size, { ...who, t: t + later, u: 1 - e, side: 1, sit, nod: -0.55 * (1 - e), ...light });
+    ctx.restore();
+    if (stands <= 0) return;
+    ctx.save();
+    ctx.globalAlpha *= stands;
+    scaled(ctx, px, py, size / 1000, (q) => personS(q, 0, 0, 1000, { ...who, t, ...light, ...then }));
+    ctx.restore();
+  };
   turn(bx, by - 6 * e, h * near, WHO.colleagueB, 0.4 * (1 - e));
   const lower = s2(lin(0, 0.3, e));
   if (e < 0.3) {
@@ -495,9 +550,9 @@ function swingRound(ctx, e, t, now, there) {
       load: (c, lx, ly) => my.xray(c, mix(lx, -134, lower), mix(ly - 26, -440, lower), mix(300, 215, lower), { glow: 0.95 }),
     });
   } else {
-    turn(x, y - 6 * e, h, WHO.lang, 0);
+    turn(x, y - 6 * e, h, WHO.lang, 0, { nod: -0.35, arms: 'carry', loadH: 190, hold: 0, load: () => {} });
     const wide = mix(0.75, 0.5, e);
-    scaled(ctx, x + (mix(-134, 14, e) * h) / 1000, y - 0.446 * h, h / 1000, (c) => my.xray(c, 0, 0, 205, { turn: wide, glow: mix(0.95, 0.22, e) }));
+    scaled(ctx, x + (mix(-134, 14, e) * h) / 1000, y - 0.447 * h, h / 1000, (c) => my.xray(c, 0, 0, 205, { turn: wide, glow: mix(0.95, 0.22, e) }), 0.12 * s2(lin(0.6, 1, e)));
   }
 }
 

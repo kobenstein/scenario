@@ -36,7 +36,7 @@ const quad = (ctx, a, corners, colour, ...steps) => form(ctx, corners.map(seen(a
 const when = (s) => memo('moments of the throne', () => {
   const check = s.w('check himself');
   return {
-    start: s.r('3.24'), taps: Array.from({ length: 7 }, (_, i) => check + 0.5 * i), round: [s.r('3.24') + 0.62, s.w('machine hands') + 0.5], turn: s.w('hands you') - 0.02, grab: s.w('hands you') + 0.5, land: s.w('holds') + 0.02,
+    start: s.r('3.24'), taps: Array.from({ length: 7 }, (_, i) => check + 0.5 * i), round: [s.r('3.24') + 0.86, s.w('machine hands') + 0.5], turn: s.w('hands you') - 0.02, grab: s.w('hands you') + 0.62, land: s.w('holds') + 0.02,
   };
 });
 
@@ -86,7 +86,7 @@ const sideOf = (name, facing) => {
       form(c, (q) => q.roundRect(x + 1, y + 1, 86, 47.5, 4), '#fff0d2', sh(x + 100, y + 60, x + 30, y + 16, '#d9a878', 0.8));
     }
     c.globalCompositeOperation = 'multiply';
-    c.fillStyle = { back: '#8d7cb6', side: '#ab98c4', front: '#a893bd' }[facing];
+    c.fillStyle = { back: '#74649f', side: '#8c79ab', front: '#8873a4' }[facing];
     c.fillRect(0, 0, w, h);
     c.globalCompositeOperation = 'source-over';
     if (facing === 'back') form(c, rect, null, sh(-14, 0, 40, 0, '#ffd8a0', 0.8), sh(w + 14, 0, w - 40, 0, '#ffd8a0', 0.8), sh(0, -16, 0, 40, '#ffe2b0', name === 'low' ? 0.2 : 0.9), sh(0, h + below + 90, 0, h + below - 520, '#1f1747', 0.85));
@@ -207,7 +207,7 @@ function plain(c, base, stripe) {
 }
 /** The wall with the windows: the rain is over, the sun is low above the wet roofs */
 const windowWall = () => art('throne room, window wall', 2240, ROOM.tall, (c) => {
-  plain(c, '#5a6bb2', 'rgba(190,206,255,.1)');
+  plain(c, '#434f94', 'rgba(190,206,255,.08)');
   form(c, [[0, 44], [2240, 44], [2240, 752], [0, 752]], null, orb(480, 420, 520, '#f3bf95', 0.75), orb(1760, 420, 520, '#f3bf95', 0.75));
   [480, 1760].forEach((x, i) => {
     const [left, top, w, h] = [x - 200, 104, 400, 640];
@@ -237,8 +237,8 @@ const windowWall = () => art('throne room, window wall', 2240, ROOM.tall, (c) =>
 }, 1);
 /** The wall at the side: the five boards are empty now, everything went into the chair */
 const shelfWall = () => art('throne room, shelf wall', 2240, ROOM.tall, (c) => {
-  plain(c, '#7788cc', 'rgba(210,222,255,.13)');
-  form(c, [[0, 44], [2240, 44], [2240, 752], [0, 752]], null, sh(2300, 0, 900, 0, '#ffd3a0', 0.85), sh(-60, 0, 700, 0, '#4a59a4', 0.8));
+  plain(c, '#5160a6', 'rgba(210,222,255,.1)');
+  form(c, [[0, 44], [2240, 44], [2240, 752], [0, 752]], null, sh(2300, 0, 1200, 0, '#f6bd8c', 0.75), sh(-60, 0, 900, 0, '#323e84', 0.85));
   [190, 300, 410, 520, 630].forEach((y, i) => {
     form(c, [[1250, y + 26], [1960, y + 26], [1920, y + 62], [1210, y + 62]], null, sh(0, y + 22, 0, y + 64, '#3d4a94', 0.7));
     form(c, [[1240, y], [1960, y], [1960, y + 28], [1240, y + 28]], '#8d5f66', sh(1990, 0, 1300, 0, '#e9ab86', 0.9));
@@ -250,15 +250,15 @@ const shelfWall = () => art('throne room, shelf wall', 2240, ROOM.tall, (c) => {
 }, 1);
 /** The last wall: the sun reaches it, and the chair throws its shadow on it */
 const sunnyWall = () => art('throne room, sunny wall', 2240, ROOM.tall, (c) => {
-  plain(c, '#93a2dc', 'rgba(228,234,255,.16)');
-  form(c, [[0, 44], [2240, 44], [2240, 752], [0, 752]], null, sh(-80, 0, 900, 0, '#6474bd', 0.8), orb(1560, 420, 760, '#ffdcb0', 0.55));
+  plain(c, '#5a67ac', 'rgba(228,234,255,.11)');
+  form(c, [[0, 44], [2240, 44], [2240, 752], [0, 752]], null, sh(-80, 0, 1000, 0, '#38458c', 0.85), orb(1560, 420, 700, '#f0b893', 0.5));
   const light = (dx, k) => {
     for (const pane of PANES) form(c, pane.map(([x, y]) => [1120 + dx + k * x, ROOM.tall - 40 - 0.98 * y]), '#ffe2ac', sh(1120 + dx + 480 * k, 0, 1120 + dx - 120 * k, 0, '#fff6dc', 0.9));
   };
   light(-790, 1.1);
   light(520, 1.15);
   const chairShade = [[-330, 0], [-330, 594], [-242, 594], [-242, 742], [-154, 742], [-154, 841], [154, 841], [154, 742], [242, 742], [242, 594], [330, 594], [330, 0]].map(([x, y]) => [1120 + x - 260 - 0.12 * y, ROOM.tall - 0.9 * y]);
-  form(c, chairShade, '#6e7bc4', sh(420, 0, 900, 0, '#5a66b2', 0.7));
+  form(c, chairShade, '#38427f', sh(420, 0, 900, 0, '#2a3370', 0.7));
 }, 1.4);
 /** The floor from above: a round rug, the light from the windows, the shadow of the chair. 3000 × 3000, the chair in the middle */
 const floorPlan = () => art('throne room, floor', 3000, 3000, (c) => {
@@ -274,8 +274,8 @@ const floorPlan = () => art('throne room, floor', 3000, 3000, (c) => {
 function room(ctx, a) {
   const { half, tall } = ROOM;
   const wall = (picture, corner, facing) => on(ctx, a, corner, FACING[facing], DOWNWARDS, (c) => c.drawImage(picture, 0, 0, 2 * half + 1, tall));
-  form(ctx, [[-200, -500], [W + 200, -500], [W + 200, 700], [-200, 700]], '#8d9cd8'); // the ceiling
-  form(ctx, [[-200, 700], [W + 200, 700], [W + 200, H + 500], [-200, H + 500]], '#6a5a9c', sh(0, H + 160, 0, 900, '#3a2f70', 0.9));
+  form(ctx, [[-200, -500], [W + 200, -500], [W + 200, 700], [-200, 700]], '#5663a8'); // the ceiling
+  form(ctx, [[-200, 700], [W + 200, 700], [W + 200, H + 500], [-200, H + 500]], '#4f427f', sh(0, H + 160, 0, 860, '#2a2158', 0.9));
   on(ctx, a, [-1500, 0, -1500], [1, 0, 0], [0, 0, 1], (c) => c.drawImage(floorPlan(), 0, 0, 3000, 3000));
   if (Math.cos(a) < -1e-3) wall(windowWall(), [half, tall, half], 'back');
   if (Math.sin(a) < -1e-3) wall(shelfWall(), [half, tall, -half], 'side');
@@ -379,7 +379,8 @@ function sitter(ctx, t, m) {
     draw(c);
   });
   const { grab, land } = m;
-  const tea = kf(t, [[grab - 0.22, [-134, -440]], [grab, [-226, -596], s2], [grab + 0.05, [-226, -598]], [grab + 0.28, [-186, -700], s2], [land - 0.2, [-190, -716]], [land - 0.04, [-212, -846], s2], [land + 0.12, [-196, -640], s2], [land + 0.34, [-190, -676], s2], [land + 0.55, [-190, -676]], [land + 0.95, [-206, -772], s2]]);
+  const tea = kf(t, [[m.turn + 0.34, [-134, -440]], [grab, [-226, -596], s2], [grab + 0.03, [-226, -598]], [grab + 0.24, [-186, -700], s2], [land - 0.18, [-190, -716]], [land - 0.04, [-212, -836], s2], [land + 0.12, [-196, -640], s2], [land + 0.34, [-190, -676], s2], [land + 0.5, [-190, -676]], [land + 0.95, [-122, -874], s2]]);
+  const drinks = s2(lin(land + 0.5, land + 0.95, t)); // and only now, when it has held, he drinks
   const free = kf(t, [[grab, [134, -440]], [land - 0.28, [140, -450]], [land - 0.06, [286, -720], s2], [land + 0.14, [120, -486], s2], [land + 0.3, [112, -500], s2]]);
   if (sit > 0) { // his shadow on the back of the chair
     const shadow = my.sheet(2, (c) => {
@@ -396,7 +397,7 @@ function sitter(ctx, t, m) {
     ctx.drawImage(shadow, 0, 0);
     ctx.restore();
   }
-  personF(ctx, x, y + give * 0.4, MAN, { ...LOOK, t, sit, arms: 'none', nod: 0.4 * falls * (1 - lin(land, land + 0.3, t)) - 0.12, turn: -0.3 * lin(land + 0.4, land + 0.8, t), l: 0.3, r: 1, shade: 0.5 });
+  personF(ctx, x, y + give * 0.4, MAN, { ...LOOK, t, sit, arms: 'none', nod: 0.4 * falls * (1 - lin(land, land + 0.3, t)) - 0.12 - 0.2 * drinks, turn: -0.92 * s2(lin(m.turn + 0.34, grab, t)), l: 0.3, r: 1, shade: 0.5 }); // he only has eyes for his tea
   let palm = null;
   const arm = (c, hand) => my.armTo(c, LOOK.look, [-98, -768], tea, { bend: -1, rim: 1, lit: 0.4, hand, turn: mix(Math.PI / 2, Math.PI - 0.2, s2(lin(grab - 0.2, grab, t))) });
   inUnits((c) => {
@@ -405,8 +406,8 @@ function sitter(ctx, t, m) {
   });
   if (t < grab) return null;
   const lifted = sit * 214 + give - 1.6 * Math.sin(t * 1.85);
-  const place = [x + palm[0] * 0.4 - 19, y + (palm[1] + lifted) * 0.4 + 15];
-  cup(ctx, ...place, { t });
+  const place = [x + palm[0] * 0.4 + mix(-19, 15, drinks), y + (palm[1] + lifted) * 0.4 + mix(15, 9, drinks)];
+  cup(ctx, ...place, { t, lean: 0.4 * drinks });
   inUnits((c) => handShape(c, LOOK.look, ...palm, Math.PI - 0.2, 1, 1, -1));
   return place;
 }
@@ -440,19 +441,46 @@ const STONE_PLACE = (() => {
   return [x, y, 2 * STONE.w * NEAR];
 })();
 const angleAt = (t, m) => mix(Math.PI, 2 * Math.PI, s2(lin(...m.round, t)));
+/** How far the interview has shrunk, 0..1: it gets smaller by the same factor in every moment, so the eye can follow */
+const CLOSING = [0.12, 1.16]; // seconds before the row, how long
+const shrunk = (u) => {
+  const small = STONE_PLACE[2] / W;
+  return (1 - Math.exp(Math.log(small) * s2(u))) / (1 - small);
+};
+/** The way out of the interview, in step with the lens */
+const intoTheBrick = {
+  k: 'fn',
+  lead: CLOSING[0],
+  dur: CLOSING[1],
+  fn(ctx, u, clip, after) {
+    after(ctx);
+    const [x, y, w] = STONE_PLACE;
+    const share = shrunk(u);
+    const size = mix(1, w / W, share);
+    ctx.save();
+    ctx.globalAlpha *= 1 - s2(lin(0.8, 1, u));
+    ctx.beginPath();
+    ctx.roundRect(x * share, y * share, W * size, H * size, 12 * share);
+    ctx.clip();
+    ctx.translate(x * share, y * share);
+    ctx.scale(size, size);
+    clip(ctx);
+    ctx.restore();
+  },
+};
 /** Middle of the picture and zoom. While the interview shrinks to its brick, the camera flies back from this very brick */
 function lens(t, m) {
-  const closing = lin(m.start - 0.12, m.start + 0.58, t);
+  const closing = lin(m.start - CLOSING[0], m.start - CLOSING[0] + CLOSING[1], t);
   if (closing < 1) {
     const [x, y, w] = STONE_PLACE;
-    const share = q4(closing);
+    const share = shrunk(closing);
     const size = mix(1, w / W, share);
     const k = (W * size) / w; // how much nearer than at the end
     const [mx, my] = [(W / 2 - x * share) / k + x, (H / 2 - y * share) / k + y];
     return [OPENING[0] + (mx - W / 2) / NEAR, OPENING[1] + (my - H / 2) / NEAR, NEAR * k];
   }
   const near = q4(lin(m.turn + 0.35, m.land + 0.1, t));
-  const zoom = Math.exp(mix(Math.log(mix(NEAR, 0.97, lin(m.round[0], m.round[1], t))), Math.log(1.56), near)) * (1 + 0.03 * lin(m.land, m.land + 1.6, t));
+  const zoom = Math.exp(mix(Math.log(mix(NEAR, 0.97, lin(m.round[0], m.round[1], t))), Math.log(1.42), near)) * (1 + 0.03 * lin(m.land, m.land + 1.6, t));
   return [mix(960, 982, near), mix(556, 668, near), zoom];
 }
 /** The same for the way out, which starts from here: [x, y, zoom] */
@@ -493,4 +521,4 @@ export function throneRoom(ctx, t, s, view = null) {
     }
   });
 }
-export const throneShots = (out) => [{ id: '3.24', draw: throneRoom, out, screen: STONE_PLACE }];
+export const throneShots = (out) => [{ id: '3.24', draw: throneRoom, out, screen: STONE_PLACE, fromClip: intoTheBrick }];

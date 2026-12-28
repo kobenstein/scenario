@@ -35,10 +35,10 @@ const RAYS = memo('star rays', () => Array.from({ length: 16 }, (_, i) => {
  * t       time, for the twinkling
  * on      0..1 for all, or (i) => 0..1 for every light, up to 2.5 while it flares up. A light that is off stays as a small blue point
  * middle  0..1 the thirtieth light · gap = [half width, half height] of what stands in its place, px
- * lines   0..1 how strong the fine lines are · run = 0..1 a glint on its way inwards
+ * lines   0..1 how strong the fine lines are · run = 0..1 a glint on its way inwards, at .64 its head is at the gap · bold = how thick the glint is
  * power   0..1 the shine round the lights · size = size of the lights in relation to the star
  */
-export function star(ctx, x, y, r, { t = 0, on = 1, middle = 0, gap = null, lines = 1, run = 0, power = 1, size = 1 } = {}) {
+export function star(ctx, x, y, r, { t = 0, on = 1, middle = 0, gap = null, lines = 1, run = 0, bold = 1, power = 1, size = 1 } = {}) {
   const bright = typeof on === 'function' ? on : () => on;
   const places = starPts(x, y, r);
   const every = places.map((_, i) => Math.max(0, bright(i)));
@@ -73,8 +73,8 @@ export function star(ctx, x, y, r, { t = 0, on = 1, middle = 0, gap = null, line
       const point = (u) => [mix(from[0], to[0], u), mix(from[1], to[1], u)];
       const fade = s2(lin(0, 0.12, run)) * (1 - s2(lin(0.86, 1, run)));
       if (b > a) {
-        stroke([point(a), point(b)], w * 4, rgba(GOLD.base, 0.28 * fade * lit));
-        stroke([point(mix(a, b, 0.4)), point(b)], w * 1.7, rgba(GOLD.core, 0.9 * fade * lit));
+        stroke([point(a), point(b)], w * 4 * bold, rgba(GOLD.base, 0.28 * fade * lit));
+        stroke([point(mix(a, b, 0.4)), point(b)], w * 1.7 * bold, rgba(GOLD.core, 0.9 * fade * lit));
       }
     }
   }

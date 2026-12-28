@@ -1,6 +1,6 @@
 // Place nine, rows 3.06 to 3.09: the bathroom scale at our feet, the coat with nobody in it, the core of an atom, the hand full of light.
 import {
-  art, bk, blob, c3i, circlePts, clamp, form, H, halo, kf, lin, limb, memo, mix, mixHex, orb, orbIn, orbitStage, osc, plate, prng, q4, ring, rgba, rrPts, s2, scaled, sh, soft, spline, trace, type, W, zoomTo,
+  art, bk, blob, c3i, canvas, circlePts, clamp, form, H, halo, kf, lin, limb, memo, mix, mixHex, orb, orbIn, orbitStage, osc, plate, prng, q4, ring, rgba, rrPts, s2, scaled, sh, soft, spline, trace, type, W, zoomTo,
 } from '../../../../bausatz/index.mjs';
 import { drop, hand, handAt, handPath, makeThing, mixPose, POSE, space, turnedBody } from '../../../../bausatz/hands.mjs';
 import { GOLD, WHO } from './look.mjs';
@@ -33,11 +33,11 @@ const slab = (x, z, half, deep, radius, count = 72) => rrPts(x - half, z - deep,
 function bathFloor(ctx, S, dark) {
   const d = step16(dark);
   const back = S.Y(0, WALL);
-  form(ctx, [[-60, back], [W + 60, back], [W + 60, H + 60], [-60, H + 60]], mixHex('#a5b9e8', '#17345f', d),
-    sh(-200, 0, 1300, 700, mixHex('#d5dff5', '#2a5a86', d), mix(0.85, 0.3, d)), sh(1980, 1100, 700, 300, mixHex('#6582c9', '#0a1a3c', d), 0.9));
+  form(ctx, [[-60, back], [W + 60, back], [W + 60, H + 60], [-60, H + 60]], mixHex('#254c55', '#17345f', d),
+    sh(-200, 0, 1300, 700, mixHex('#4c8079', '#2a5a86', d), mix(0.6, 0.3, d)), sh(1980, 1100, 500, 200, mixHex('#0d2431', '#0a1a3c', d), 0.95));
   ctx.save();
   ctx.lineWidth = mix(4, 2.4, dark);
-  ctx.strokeStyle = mixHex('#7c95d4', '#0d2145', dark);
+  ctx.strokeStyle = mixHex('#234e55', '#0d2145', dark);
   ctx.beginPath();
   for (let i = -21; i <= 14; i++) {
     ctx.moveTo(...S.pt(i * 0.15, 0, -0.9));
@@ -48,7 +48,7 @@ function bathFloor(ctx, S, dark) {
     ctx.lineTo(...S.pt(2.2, 0, j * 0.15));
   }
   ctx.stroke();
-  ctx.fillStyle = mixHex('#3c59ad', '#0a1836', dark);
+  ctx.fillStyle = mixHex('#17383f', '#0a1836', dark);
   ctx.beginPath();
   for (let i = -10; i <= 7; i++) {
     for (let j = -3; j <= 5; j++) {
@@ -75,11 +75,11 @@ function mat(ctx, S, spread, dark) {
     const out = 0.004 + 0.0085 * Math.abs(Math.sin(i * 0.95)) + 0.004 * random();
     return [x + (out * x) / half, z + (out * (z - 0.13)) / deep];
   });
-  form(ctx, flat(S, wool.map(([x, z]) => [x + 0.03, z - 0.035])), rgba(mixHex('#6f8acb', '#081430', d), 0.55));
-  form(ctx, flat(S, wool), mixHex('#e9e4e2', '#34507d', d), sh(300, 0, 1300, 900, mixHex('#fff7e6', '#54749f', d), 0.9), sh(1800, 1100, 900, 400, mixHex('#b3c0e6', '#152c57', d), 0.8), (c) => {
+  form(ctx, flat(S, wool.map(([x, z]) => [x + 0.03, z - 0.035])), rgba(mixHex('#0f2a33', '#081430', d), 0.6));
+  form(ctx, flat(S, wool), mixHex('#77728a', '#34507d', d), sh(100, -200, 1100, 800, mixHex('#dcb994', '#54749f', d), 0.75), sh(1800, 1100, 600, 200, mixHex('#2b3a58', '#152c57', d), 0.95), (c) => {
     if (spread > 0.98) return;
     c.globalAlpha *= 0.5 * (1 - spread);
-    c.strokeStyle = mixHex('#aab8de', '#1c386a', d);
+    c.strokeStyle = mixHex('#474a66', '#1c386a', d);
     c.lineWidth = mix(5, 2.5, dark);
     for (let j = 0; j < 27; j++) {
       const z = -0.55 + j * 0.05;
@@ -98,7 +98,7 @@ const dial = () => art('dial', 720, 720, (c) => {
   c.translate(360, 360);
   form(c, (q) => q.arc(0, 0, 344, 0, 7), '#8d9bc0', sh(-260, -260, 60, 60, '#ffffff', 1), sh(280, 270, 0, 0, '#26356b', 1));
   form(c, (q) => q.arc(0, 0, 318, 0, 7), '#4a5b91', sh(260, 260, -80, -80, '#e9eefb', 1), sh(-250, -250, 0, 0, '#1c2a5c', 0.9));
-  form(c, (q) => q.arc(0, 0, 303, 0, 7), '#f7efdb', orbIn(0, 0, 304, '#c9b8a6', 0.8), sh(230, 280, -60, -40, '#d9c7b8', 0.7), orb(-90, -120, 300, '#fffdf4', 0.9));
+  form(c, (q) => q.arc(0, 0, 303, 0, 7), '#dccdb8', orbIn(0, 0, 304, '#8f7f98', 0.85), sh(230, 280, -60, -40, '#9588a8', 0.8), orb(-90, -120, 260, '#fff6e2', 0.9));
   c.strokeStyle = '#41579b';
   for (let i = 0; i < 100; i++) {
     const angle = (i / 100) * 2 * Math.PI;
@@ -112,7 +112,7 @@ const dial = () => art('dial', 720, 720, (c) => {
   for (let i = -4; i <= 5; i++) {
     if (i === 0) continue;
     const angle = (i * Math.PI) / 5;
-    type(c, String(9 + i), Math.sin(angle) * 226, -Math.cos(angle) * 226 + 35, { size: 106, color: '#7f8fc4', align: 'center' });
+    type(c, String(9 + i), Math.sin(angle) * 226, -Math.cos(angle) * 226 + 35, { size: 106, color: '#4b5b9c', align: 'center' });
   }
 }, 1);
 /** Angle of the needle in radians, 0 = at the nine */
@@ -125,9 +125,9 @@ function needleAngle(t, s) {
 function scale(ctx, S, t, s, dark) {
   const d = step16(dark);
   const body = slab(0, 0.14, 0.46, 0.48, 0.13);
-  form(ctx, flat(S, body.map(([x, z]) => [x * 1.02 + 0.045, z - 0.05])), rgba(mixHex('#5b74b8', '#060f28', d), 0.6));
-  for (let i = 0; i <= 7; i++) form(ctx, flat(S, body, (TOP * i) / 7), mixHex(mixHex('#8fa3d6', '#0b1a3f', d), mixHex('#dfe6f6', '#3a5c93', d), i / 7));
-  form(ctx, flat(S, body, TOP), mixHex('#eef1f8', '#3b5f96', d), sh(300, 60, 1000, 700, mixHex('#ffffff', '#7a97be', d), 0.9), sh(1600, 1000, 1000, 500, mixHex('#a4b4de', '#142c5a', d), 0.9));
+  form(ctx, flat(S, body.map(([x, z]) => [x * 1.02 + 0.045, z - 0.05])), rgba(mixHex('#0f2230', '#060f28', d), 0.65));
+  for (let i = 0; i <= 7; i++) form(ctx, flat(S, body, (TOP * i) / 7), mixHex(mixHex('#4a5f74', '#0b1a3f', d), mixHex('#a9b4bd', '#3a5c93', d), i / 7));
+  form(ctx, flat(S, body, TOP), mixHex('#bfc4c6', '#3b5f96', d), sh(300, 60, 1000, 700, mixHex('#fff3d6', '#7a97be', d), 0.9), sh(1600, 1000, 900, 400, mixHex('#53708a', '#142c5a', d), 0.95));
   form(ctx, flat(S, slab(0, 0.14, 0.425, 0.445, 0.1), TOP), mixHex('#24387f', '#0f2150', d), sh(340, 100, 1100, 800, mixHex('#4766b4', '#24457c', d), 0.8), sh(1500, 1000, 1000, 500, '#0d1a4c', 0.9), (c) => {
     c.strokeStyle = mixHex('#132566', '#0a1739', d);
     c.lineWidth = mix(9, 4, dark);
@@ -350,7 +350,7 @@ function sceneScale(ctx, t, s, { spread = 0, coat = 1 } = {}) {
   const S = bathCamera(t, s);
   const e = steppedBack(t, s);
   const dark = s2(lin(0.15, 0.85, e));
-  if (dark > 0) bathWall(ctx, S);
+  if (e > 0) bathWall(ctx, S);
   bathFloor(ctx, S, dark);
   mat(ctx, S, spread, dark);
   if (dark < 1) {
@@ -358,9 +358,9 @@ function sceneScale(ctx, t, s, { spread = 0, coat = 1 } = {}) {
     ctx.globalAlpha *= 0.78 * (1 - dark) * (1 - spread);
     for (const pane of panes(S)) form(ctx, pane, '#fff1c9', sh(1700, 900, 900, 300, '#ffd996', 0.6));
     ctx.restore();
-  } else {
-    halo(ctx, S.X(0, 0.3), S.Y(0, 0.3), 1000, '#c98f2a', 0.42, { flat: 0.4, grain: 0.7 });
   }
+  // the light of the coat on the floor comes with the coat
+  if (dark > 0.3) halo(ctx, S.X(0, 0.3), S.Y(0, 0.3), 1000, '#c98f2a', 0.42 * lin(0.3, 1, dark), { flat: 0.4, grain: 0.7 });
   scale(ctx, S, t, s, dark);
   if (e > 0 && coat) {
     const [cx, cy] = S.pt(0, TOP, COAT_Z);
@@ -378,9 +378,10 @@ function sceneScale(ctx, t, s, { spread = 0, coat = 1 } = {}) {
       ctx.lineTo(mix(from, to, tag), y);
       ctx.stroke();
       type(ctx, 'STUFF', to + 0.04 * k, y - 0.012 * k, { size: 34, font: 'sans', weight: 600, sp: 9, color: '#dfe4f2', a: s2(lin(stuff, stuff + 0.25, t)) });
-      type(ctx, '1 %', to + 0.036 * k, y + 0.17 * k, { size: 118, color: '#eef1fa', a: s2(lin(stuff + 0.06, stuff + 0.32, t)) });
+      type(ctx, '1%',to + 0.036 * k, y + 0.17 * k, { size: 118, color: '#eef1fa', a: s2(lin(stuff + 0.06, stuff + 0.32, t)) });
     }
-    emptyCoat(ctx, cx, cy, S.k(COAT_Z) / 1000, t, mix(0.7, 1, dark) * (1 + 0.05 * osc(t, 1, 0, 1.7)), thimble(lin(stuff - 0.05, stuff + 0.9, t)));
+    const lands = s2(lin(0, 0.3, t - (s.w('ninety-nine') - 1.0))); // it comes down onto the scale from above, its light with it
+    emptyCoat(ctx, cx, cy - 420 * (1 - lands), S.k(COAT_Z) / 1000, t, lands * mix(0.7, 1, dark) * (1 + 0.05 * osc(t, 1, 0, 1.7)), thimble(lin(stuff - 0.05, stuff + 0.9, t)));
     const [nine, percent] = [s.w('ninety-nine'), s.w('percent')];
     const wall = S.k(WALL) / 380;
     const write = (text, x, y, when, options) => {
@@ -393,7 +394,7 @@ function sceneScale(ctx, t, s, { spread = 0, coat = 1 } = {}) {
     };
     if (t > nine - 0.1) halo(ctx, S.X(-1.8, WALL), S.Y(0.5, WALL), 520, '#c98f2a', 0.5 * s2(lin(nine - 0.1, nine + 0.5, t)), { flat: 0.5, grain: 0.6 });
     write('99', -2.4, 0.15, nine - 0.06, { size: 372 * wall, color: '#ffdf86' });
-    write('%', -1.47, 0.15, percent - 0.1, { size: 232 * wall, color: '#ffdf86' });
+    write('%', -1.6,0.15, percent - 0.1, { size: 232 * wall, color: '#ffdf86' });
     write('ENERGY', -2.36, 0.92, percent + 0.28, { size: 58 * wall, font: 'sans', weight: 600, sp: 21, color: '#ffeab4' });
   }
   const step = s2(lin(0.02, 0.5, e));
@@ -408,23 +409,34 @@ function sceneScale(ctx, t, s, { spread = 0, coat = 1 } = {}) {
 }
 
 /** 3.05 → 3.06: we look down. The snow at our feet draws together until it is a bath mat */
+const MORE_SNOW = 150; // px of the winter picture below its lower edge, so that its snow and its legs reach under the rim of the mat
+const tallPage = memo('winter page, taller', () => canvas(W, H + MORE_SNOW));
 export const snowToMat = (next) => ({
   k: 'fn',
   lead: 0.42,
   dur: 1.15,
   fn(ctx, u, before, after, t) {
     const tilt = s2(lin(0, 0.66, u));
-    const down = (H + 90) * tilt;
-    ctx.drawImage(my.sheet(0, before), 0, -down);
-    const edge = H + 90 - down;
+    const down = (H + 275) * tilt; // the mat has to start below the picture
+    const edge = H + 275 - down;
+    const rim = Array.from({ length: 67 }, (_, i) => [i * 30 - 30, edge - 210 - 34 * Math.sin((i * 30 - 30) * 0.0052 + 0.8) - 12 * Math.sin((i * 30 - 30) * 0.017)]);
+    const [winter, c] = tallPage;
+    c.reset();
+    before(c);
+    ctx.drawImage(winter, 0, -down);
     ctx.save();
-    ctx.translate(0, edge);
+    ctx.lineJoin = 'round';
+    for (const [wide, a] of [[74, 0.1], [48, 0.13], [24, 0.18]]) { // the thick wool throws its shade on the snow
+      ctx.strokeStyle = rgba('#0a1440', a);
+      ctx.lineWidth = wide;
+      ctx.beginPath();
+      trace(ctx, rim, false);
+      ctx.stroke();
+    }
     ctx.beginPath();
-    ctx.moveTo(-10, H + 200);
-    for (let x = -10; x <= W + 20; x += 30) ctx.lineTo(x, -210 - 34 * Math.sin(x * 0.0052 + 0.8) - 12 * Math.sin(x * 0.017));
-    ctx.lineTo(W + 10, H + 200);
-    ctx.closePath();
+    trace(ctx, [...rim, [W + 60, 2 * H + 500], [-60, 2 * H + 500]]);
     ctx.clip();
+    ctx.translate(0, edge);
     sceneScale(ctx, t, next, { spread: 1 - s2(lin(0.38, 1, u)) });
     ctx.restore();
   },
@@ -451,7 +463,7 @@ const pull = (t, s) => {
 };
 function atomCore(ctx, t, s, gather = 0) {
   const back = s.w('together') + 0.19;
-  const flash = t > back ? Math.exp(-2.1 * (t - back)) : 0;
+  const flash = t > back ? s2(lin(0, 0.17, t - back)) * Math.exp(-2.1 * (t - back)) : 0; // it swells over five pictures, so nothing flashes
   const power = 1 + 1.3 * flash;
   const away = pull(t, s);
   const yaw = 0.5 + 0.34 * (t - s.w('force'));
@@ -475,7 +487,8 @@ function atomCore(ctx, t, s, gather = 0) {
     ...balls.map((ball) => ({ z: ball.z, draw: () => ballOf(ctx, ball, power) })),
     ...BANDS.map(([i, j]) => {
       const [a, b] = [balls[i], balls[j]];
-      return { z: (a.z + b.z) / 2 - (i === RUNAWAY || j === RUNAWAY ? 0.02 : 0.05), draw: () => band(ctx, a, b, t, power, i === RUNAWAY || j === RUNAWAY ? away : 0) };
+      return { z: Math.min(a.z, b.z) - 0.01, draw: // always behind both of its balls: sorted by its middle it jumped in front of one of them while they turn
+ () => band(ctx, a, b, t, power, i === RUNAWAY || j === RUNAWAY ? away : 0) };
     }),
     { z: 0, draw: () => halo(ctx, CORE.x, CORE.y, 300, GOLD.light, 0.75 + 0.25 * flash, { grain: 0.4 }) },
   ].sort((a, b) => a.z - b.z);
@@ -562,9 +575,9 @@ function inTheLight(ctx, t, s, wide = false) {
   if (wave > 0) { // the flash runs through all of them
     ctx.save();
     ctx.beginPath();
-    ctx.arc(CORE.x, CORE.y, 60 + 1800 * wave * (1 + 3 * wave), 0, 7);
+    ctx.arc(CORE.x, CORE.y, 60 + 1800 * wave * (0.45 + 3.5 * wave), 0, 7);
     ctx.clip();
-    ctx.globalAlpha *= mix(1, 0.62, lin(back + 0.4, back + 1.2, t));
+    ctx.globalAlpha *= s2(lin(0, 0.34, wave)) * mix(1, 0.62, lin(back + 0.4, back + 1.2, t));
     cores(true);
     ctx.restore();
   }
@@ -650,7 +663,7 @@ const intoTheSleeve = (next) => ({
       before(c);
     });
     const ringAt = (c) => {
-      c.translate(...at);
+      c.translate(at[0], at[1] + 6 * osc(t, 1, 0, 1.2) * e);
       c.rotate(lean);
       c.scale(wide, tall);
     };
@@ -662,11 +675,12 @@ const intoTheSleeve = (next) => ({
     ctx.restore();
     ctx.clip();
     const inside = my.sheet(0, (c) => sceneCore(c, t, next, { cloth: 0 }));
+    ctx.globalAlpha *= lin(0, 0.14, u);
     ctx.translate(...at);
     ctx.scale(mix(1.6 * wide, 1, e), mix(1.6 * wide, 1, e));
     ctx.drawImage(inside, -W / 2, -H / 2);
     ctx.restore();
-    halo(ctx, at[0], at[1], 1200 * wide + 60, GOLD.light, 0.9 * (1 - e) ** 1.4, { flat: tall / wide, grain: 0.3 });
+    halo(ctx, at[0], at[1], 1200 * wide + 60, GOLD.light, 0.9 * (1 - e) ** 1.4 * lin(0, 0.14, u), { flat: tall / wide, grain: 0.3 });
     ctx.save();
     ctx.globalAlpha *= s2(lin(0.1, 0.34, u));
     ringAt(ctx);
@@ -744,17 +758,32 @@ function bandsInside(ctx, t, x, y, size, options, power) {
   ctx.restore();
 }
 
-const outside = () => soft('morning outside', 1240, 860, (c) => {
-  form(c, [[0, 0], [1240, 0], [1240, 860], [0, 860]], '#d6e3f6', sh(200, 900, 700, 100, '#ffeec4', 1), sh(1240, 0, 700, 400, '#a9c4ee', 0.9));
-  halo(c, 330, 560, 520, '#fff6d6', 1, { grain: 0 });
-  form(c, [[0, 700], [130, 620], [250, 700], [330, 700], [330, 640], [470, 560], [620, 660], [700, 660], [860, 540], [1040, 660], [1240, 600], [1240, 860], [0, 860]], '#8ea5d2', sh(0, 600, 700, 700, '#d9cfd6', 0.8));
-  form(c, limb([[1060, 860], [1050, 620], [1090, 380], [1070, 200]], [26, 18, 10, 4]), '#6f86bd');
-  for (const [x, y] of [[1180, 300], [960, 330], [1190, 460], [940, 480], [1010, 210], [1140, 190]]) form(c, limb([[1066, y + 180], [mix(1066, x, 0.6), y + 70], [x, y]], [9, 6, 2]), '#6f86bd');
+/** Dusk behind the panes: the evening in which the house of the next row stands */
+const outside = () => soft('dusk outside', 1240, 860, (c) => {
+  form(c, [[0, 0], [1240, 0], [1240, 860], [0, 860]], '#4a3f82', sh(0, 860, 0, 260, '#f0a184', 1), sh(1240, 0, 600, 420, '#1d2358', 0.95), sh(0, 0, 0, 380, '#252a66', 0.8));
+  halo(c, 330, 640, 460, '#ffcf96', 0.95, { grain: 0 });
+  form(c, [[0, 700], [130, 620], [250, 700], [330, 700], [330, 640], [470, 560], [620, 660], [700, 660], [860, 540], [1040, 660], [1240, 600], [1240, 860], [0, 860]], '#2c2a62', sh(250, 560, 420, 760, '#a9637a', 0.6));
+  for (const [x, y] of [[92, 700], [430, 660], [510, 690], [820, 640], [904, 660], [1130, 690]]) form(c, my.box(x, y, 24, 32), '#ffc27a');
+  form(c, limb([[1060, 860], [1050, 620], [1090, 380], [1070, 200]], [26, 18, 10, 4]), '#1b1d4a');
+  for (const [x, y] of [[1180, 300], [960, 330], [1190, 460], [940, 480], [1010, 210], [1140, 190]]) form(c, limb([[1066, y + 180], [mix(1066, x, 0.6), y + 70], [x, y]], [9, 6, 2]), '#1b1d4a');
 }, 9, 2);
+/** The low sun comes in through the left panes and lies on the tiles beside the window */
+export const windowGlow = (ctx) => halo(ctx, 640, 640, 760, '#ffb27a', 0.3, { grain: 0.5 });
+/** What stands on the sill, dark against the evening: a glass, a plant, a bottle */
+function onTheSill(c) {
+  for (let i = 0; i < 9; i++) {
+    const angle = -Math.PI / 2 + (i - 4) * 0.3;
+    const long = 230 + 60 * Math.sin(i * 2.4);
+    form(c, limb([[1500, 860], [1500 + 0.5 * long * Math.cos(angle), 850 + 0.62 * long * Math.sin(angle)], [1500 + long * Math.cos(angle), 850 + long * Math.sin(angle) + 34]], [7, 19, 3], 20), '#123238', sh(1500 - long, 700, 1500, 760, '#e08c70', 0.6));
+  }
+  form(c, [[1432, 850], [1568, 850], [1548, 966], [1452, 966]], '#5a3a52', sh(1420, 0, 1500, 0, '#ffb98a', 0.9), sh(1580, 0, 1500, 0, '#1c1c40', 0.8));
+  form(c, [[300, 826], [398, 826], [388, 962], [310, 962]], 'rgba(120,170,176,.4)', sh(296, 0, 350, 0, '#ffc59a', 0.8));
+  form(c, limb([[352, 950], [372, 800], [410, 690]], [8, 8, 9], 16), '#d9a08c', sh(360, 0, 392, 0, '#ffe0b8', 0.8));
+}
 export const bathroomWindow = () => art('bathroom window', W + 120, H + 120, (c) => {
   c.translate(60, 60);
-  form(c, [[-60, -60], [W + 60, -60], [W + 60, H + 60], [-60, H + 60]], '#7088c2', sh(-60, 0, 420, 200, '#3c5296', 0.9), sh(W + 60, 900, 1300, 500, '#33498e', 0.95), orb(960, 430, 1000, '#c2d2f0', 0.7));
-  c.strokeStyle = 'rgba(48,68,128,.35)';
+  form(c, [[-60, -60], [W + 60, -60], [W + 60, H + 60], [-60, H + 60]], '#23525a', sh(-60, 0, 380, 260, '#0d2432', 0.95), sh(W + 60, 900, 1400, 460, '#0d2432', 0.95), orb(1500, 960, 620, '#8f6a5e', 0.55));
+  c.strokeStyle = 'rgba(8,26,38,.55)';
   c.lineWidth = 4;
   c.beginPath();
   for (let i = 0; i < 16; i++) {
@@ -767,9 +796,9 @@ export const bathroomWindow = () => art('bathroom window', W + 120, H + 120, (c)
   }
   c.stroke();
   const frame = [330, 6, 1260, 880];
-  c.fillStyle = '#55699f';
+  c.fillStyle = '#0d2836';
   c.fillRect(frame[0] - 14, frame[1] - 14, frame[2] + 40, frame[3] + 40);
-  form(c, rrPts(...frame, 14), '#eaf0fa', sh(330, 0, 700, 300, '#ffffff', 0.9), sh(1600, 890, 1200, 600, '#8fa5d6', 0.9));
+  form(c, rrPts(...frame, 14), '#5a6f80', sh(330, 890, 760, 560, '#e9b49a', 0.8), sh(1600, 0, 1100, 460, '#1c3347', 0.95));
   c.save();
   c.beginPath();
   for (const x of [374, 976]) for (const [y, h] of [[50, 368], [462, 380]]) c.rect(x, y, 568, h);
@@ -777,18 +806,20 @@ export const bathroomWindow = () => art('bathroom window', W + 120, H + 120, (c)
   c.drawImage(outside(), 340, 20, 1240, 860);
   c.restore();
   for (const x of [374, 976]) for (const [y, h] of [[50, 368], [462, 380]]) {
-    c.fillStyle = 'rgba(86,112,170,.5)';
+    c.fillStyle = 'rgba(12,30,48,.55)';
     c.fillRect(x, y, 568, 9);
     c.fillRect(x, y, 9, h);
   }
-  form(c, [[250, 880], [1670, 880], [1710, 960], [210, 960]], '#dfe7f6', sh(300, 870, 700, 990, '#ffffff', 0.9), sh(1720, 960, 1200, 900, '#7c93ca', 0.9));
-  form(c, [[210, 960], [1710, 960], [1700, 990], [220, 990]], '#4d63a4');
+  form(c, [[250, 880], [1670, 880], [1710, 960], [210, 960]], '#6f7f8a', sh(300, 870, 800, 990, '#ffc8a0', 0.9), sh(1720, 960, 1000, 900, '#22405a', 0.9));
+  for (const x of [330, 930, 1560]) form(c, [[x, 882], [x + 44, 882], [x + 150, 959], [x + 96, 959]], 'rgba(14,36,52,.6)'); // the bars of the window throw their shadows on the sill
+  form(c, [[210, 960], [1710, 960], [1700, 990], [220, 990]], '#123040');
+  onTheSill(c);
 }, 1);
 /** low = px the hand has sunk, bare = without the window behind it */
 export function sceneHand(ctx, t, s, { low = 0, bare = false } = {}) {
   if (!bare) {
     ctx.drawImage(bathroomWindow(), -60, -60);
-    halo(ctx, 830, 420, 900, '#fff3d2', 0.42, { grain: 0.5 });
+    windowGlow(ctx);
   }
   const now = handNow(t, s);
   glassHand(ctx, t, s, 1, { ...now, y: now.y + low });
@@ -798,9 +829,10 @@ function glassHand(ctx, t, s, power, now = handNow(t, s)) {
   const falling = drop(t, { from: s.w('lifting') - 0.36 });
   if (opened > 0.02 && falling < 900) { // it falls while we marvel at the hand
     const { grip } = handAt(x, y, size, { ...options, pose: POSE.grip });
-    const roll = grip.angle + 0.05 * falling;
+    const roll = (grip.angle * 180) / Math.PI + 0.05 * falling; // handAt counts in radians, a thing in degrees
+    const out = 0.25 * size * Math.cos((grip.tilt * Math.PI) / 180); // from the hand to the middle of the brush, as we see it
     const along = [Math.cos((roll * Math.PI) / 180), Math.sin((roll * Math.PI) / 180)];
-    brush(ctx, grip.x + 0.25 * size * along[0], grip.y + falling + 0.25 * size * along[1], size, { roll, tilt: grip.tilt, turn: grip.turn, l: 0.9, r: 0.9, top: 1 });
+    brush(ctx, grip.x + out * along[0], grip.y + falling + out * along[1], size, { roll, tilt: grip.tilt, turn: grip.turn, l: 0.9, r: 0.9, top: 1 });
   }
   hand(ctx, x, y, size, { ...options, look: CLEAR, holds: opened > 0.02 ? null : brush.held({ at: [-250, 0] }) });
   bandsInside(ctx, t, x, y, size, options, power);
@@ -822,7 +854,7 @@ const outOfTheHand = (next) => ({
         c.translate(-W / 2, -H / 2);
         c.drawImage(bathroomWindow(), -60, -60);
       });
-      halo(ctx, 830, 420, 900, '#fff3d2', 0.42, { grain: 0.5 });
+      windowGlow(ctx);
       if (size < 3400) glassHand(ctx, t, next, 1, now);
     }
     const inside = 1 - s2(lin(0.5, 0.97, u));

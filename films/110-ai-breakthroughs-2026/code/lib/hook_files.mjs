@@ -3,10 +3,11 @@
 //   archive(ctx, t, when)                   H.05: the scan sinks into a folder, the lid falls shut, a field of folders grows · H.06: the line finds it again and sees something
 //   found(ctx, S, t, when, { as, gold })    the last picture of that, also while the sheet turns on its way into H.07
 import {
-  art, bk, c3i, canvas, castShadow, flatLook, form, freeze, H, halo, kf, lin, memo, mix, mixHex, morph, orb, osc, personF, plate, rgba, ring, rrPts, s2, sh, soft, stage, trace, type, W,
+  art, bk, c3i, canvas, castShadow, circlePts, clamp, flatLook, form, freeze, H, halo, kf, lin, memo, mix, mixHex, morph, orb, osc, personF, plate, prng, rgba, ring, rrPts, s2, sh, soft, stage, trace, type, W,
 } from '../../../../bausatz/index.mjs';
-import { field, folderAt, heaven, nightfall, TOP } from './files.mjs';
+import { field, folderAt, GRID, heaven, nightfall, TOP } from './files.mjs';
 import { cornersOf, dressed, eye, F, FILM, filmBack, filmFront, INSIDE, OUT, over, person, reached, ride, TILT, turned, VIEW, YOU } from './hook_archive.mjs';
+import { mist } from './hook_mist.mjs';
 import { line } from './line.mjs';
 import { GOLD, LINE } from './look.mjs';
 import { cheer, crowns, joy, letterO, lot, walker } from './parking.mjs';
@@ -15,6 +16,47 @@ import { FILM_LIGHT, ovalPts, RATIO, scan, SHEET } from './scan.mjs';
 const MOONLIGHT = '#8fa2ea';
 /** Where the oval hovers when the night has come, on the screen of VIEW.folder */
 const HOVER = { x: 799, y: 296, w: 560 };
+
+// ── the archive at night: long before we notice them, the rows are out there ──
+const FAR_ROW = 19; // from here on they stand in the dark from the first moment, the nearer ones come up later
+const FAR_Z = FAR_ROW * GRID.away;
+const DIM = 0.5; // how dark the field gets towards us as long as there is only one folder
+/** Night over the far rows, only on them. gone 0..1 = it draws back from us to the horizon */
+function veil(c, S, gone) {
+  const [near, far] = [S.Y(0, FAR_Z) + 10, S.yh - 190];
+  const front = mix(near + 120, far, gone);
+  c.globalCompositeOperation = 'source-atop';
+  sh(0, front - 120, 0, front, '#070c34', 0.62)(c);
+  c.globalCompositeOperation = 'source-over';
+}
+const farRows = (c, S, t) => field(c, S, t, { from: FAR_ROW, shade: 0, bare: true });
+const farStill = () => art('archive far rows', W, H, (c) => {
+  farRows(c, eye(VIEW.folder), 0);
+  veil(c, eye(VIEW.folder), 0);
+});
+/** The light of the horizon on the bare floor, strongest below it, and a pale spot where you stand */
+const moonFloor = () => art('archive moon on the floor', W, H, (c) => {
+  const top = VIEW.folder.yh + 60;
+  c.drawImage(plate(W, H - top, (x, y) => {
+    const lane = 0.95 *Math.exp(-(((x - 1190) / mix(560, 1000, y / (H - top))) ** 2)) * (1 - y / (H - top)) ** 0.9;
+    const spot = 0.34 * Math.exp(-(((x - 1267) / 430) ** 2) - (((y + top - 822) / 120) ** 2));
+    return Math.min(1, lane + spot) * s2(lin(0, 90, y));
+  }, [[0, '#2a3a92', 0], [0.5, '#3d50ae', 0.42], [1, '#7f92e2', 0.7]], { grain: 0.34, seed: 7 }), 0, top);
+});
+/** Everything behind you before the field comes up. gone 0..1 the night over the rows draws back · bare 0..1 how much of the floor is still empty */
+function outThere(c, S, t, { gone = 0, bare = 1 } = {}) {
+  const dy = S.yh - VIEW.folder.yh;
+  over(c, bare, (q) => q.drawImage(moonFloor(), 0, dy));
+  if (bare === 1 && gone === 0) {
+    c.drawImage(farStill(), 0, dy);
+    return;
+  }
+  const [layer, q] = memo('archive far layer', () => canvas(W, H));
+  q.reset();
+  farRows(q, S, t);
+  veil(q, S, gone);
+  c.drawImage(layer, 0, 0);
+}
 
 // ── H.04 ⇒ H.05 · the O stands up ──
 /** The ground as a picture, laid out in front of a camera that lifts its eyes. foot = spot of the picture that stays at the screen point `to`, pitch π/2 = straight down, zoom = px on screen per px there */
@@ -53,8 +95,9 @@ export function standUp(ctx, u, t, { walk, when }) {
   const move = s2(lin(0.05, 0.84, u));
   heaven(ctx, S.yh);
   field(ctx, S, t, {
-    reach: -1, from: 0, shade: s2(lin(0.1, 0.95, u)),
+    reach: -1, from: 0, shade: DIM * s2(lin(0.1, 0.95, u)),
     things: [
+      { z: 901, draw: (c, eyeNow) => outThere(c, eyeNow, t) },
       { z: 900, draw: (c) => evening(c, u, t, lens, walk, move) },
       { z: YOU.z, draw: (c) => fromAboveToFront(c, u, t, lens, walk, when) },
       { z: 0.05, draw: (c) => becomesOval(c, u, t, move, when) },
@@ -140,7 +183,7 @@ function becomesOval(ctx, u, t, move, when) {
   };
   const lamp = flicker(u);
   const [xs, ys] = [0, 1].map((axis) => hole.map((point) => point[axis]));
-  const [x, y, w] = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2, (Math.max(...xs) - Math.min(...xs)) / 0.985];
+  const [x, y, w] = move < 1 ? [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2, (Math.max(...xs) - Math.min(...xs)) / 0.985] : [HOVER.x, HOVER.y + hop, HOVER.w];
   lightOnFloor(ctx, eye(VIEW.folder), lamp * s2(lin(0.6, 0.95, u)));
   halo(ctx, x, y, w * 0.95, FILM_LIGHT, 0.4 * lamp, { flat: 0.82, grain: 0.3 });
   for (let i = 5; i > 0 && thick > 0.3; i--) form(ctx, ringOf(i * thick * 0.42, -i * thick * 0.5), mixHex('#a06a78', '#3c2c62', i / 5));
@@ -149,9 +192,11 @@ function becomesOval(ctx, u, t, move, when) {
   if (u > 0.5) {
     ctx.save();
     ctx.globalAlpha *= s2(lin(0.5, 0.62, u));
-    ctx.beginPath();
-    trace(ctx, hole);
-    ctx.clip();
+    if (move < 1) {
+      ctx.beginPath();
+      trace(ctx, hole);
+      ctx.clip();
+    }
     scan(ctx, x, y, w, { lit: lamp });
     ctx.restore();
   }
@@ -182,6 +227,8 @@ const flicker = (u) => (u > 0.86 ? 0.55 + 0.45 * s2(lin(0.86, 0.94, u)) : u > 0.
 // ── H.05 and H.06 ──
 /** px the oval bobs while it hovers */
 const hover = (t, when) => osc(t - when.on, 9, 1, 2.6);
+/** The old lamp behind it never burns quite evenly */
+const hum = (t) => osc(t, 0.12, 3, 8);
 /** Has to stand by the scan whenever it is large */
 const illustration = (ctx, dy, a) => type(ctx, 'ILLUSTRATION', HOVER.x + HOVER.w / 2 + 28, HOVER.y + (HOVER.w * RATIO) / 2 + 27 + dy, { size: 27, font: 'sans', weight: 600, sp: 4.6, align: 'right', color: '#93a0c4', a });
 /** Your head: it follows the scan into the folder, looks for what grows around you, and comes back to the sheet */
@@ -217,6 +264,14 @@ function longShadow(ctx, S, t, when, a) {
   castShadow(ctx, S, YOU.x, YOU.z, { tip: [x + 400, y - 165], light: [-1.2, 1.4, -0.6], a: 0.9 * a, fig: (c) => personF(c, 0, 0, 1000, { ...watching(t, when), look: flatLook('#030517') }) });
 }
 
+/** When the lamp is shut away, the pale sky behind you throws a short one towards us: you still stand on something */
+function moonShadow(ctx, S, t, when, a) {
+  if (a <= 0) return;
+  const [x, y] = S.pt(YOU.x, 0, YOU.z);
+  halo(ctx, x + 4, y, 110, '#02040f', 0.7 * a, { flat: 0.16, grain: 0 });
+  castShadow(ctx, S, YOU.x, YOU.z, { tip: [x + 150, y + 235], light: [0.9, 1.4, 3], a: 0.8 * a, col: '#030517', fig: (c) => personF(c, 0, 0, 1000, { ...watching(t, when), look: flatLook('#030517') }) });
+}
+
 /** Metres in front of row 0 where the line runs. It comes from the horizon, at a pace that looks even, and stops dead over the folder */
 const lineAt = (t, { leave, stop }) => 65 * (3 / 65) ** (1 - (1 - lin(leave, stop, t)) ** 1.25) - 3;
 
@@ -232,7 +287,7 @@ export function archive(ctx, t, when) {
     return;
   }
   const up = bk(lin(called - 0.72, called - 0.2, t), 1.3);
-  const sink = lin(away + 0.02, shut - 0.55, t) ** 1.8; // it falls, it does not glide
+  const sink = lin(away + 0.02, shut - 0.42, t) ** 1.8; // it falls, it does not glide
   const breath = -24 * s2(lin(away - 0.2, away + 0.02, t)); // and lifts a little before
   const lamp = t < shut ? 1 : 0;
   const swing = 0.52 * (1 - c3i(lin(shut - 0.38, shut, t))) + 0.02 * Math.max(0, ring(t - shut, 7, 9));
@@ -242,33 +297,39 @@ export function archive(ctx, t, when) {
   const oval = (c, place) => {
     const low = place && place(0, INSIDE.up);
     const [x, y, w] = place ? [mix(HOVER.x, low[0], s2(sink)), mix(HOVER.y + bob, low[1], sink), mix(HOVER.w, INSIDE.wide * place.k, s2(sink))] : [HOVER.x, HOVER.y + bob, HOVER.w];
-    halo(c, x, y, w * 0.95, FILM_LIGHT, 0.4 * lamp * (1 - 0.6 * sink), { flat: 0.82, grain: 0.3 });
+    halo(c, x, y, w * 0.95, FILM_LIGHT, 0.4 * shine, { flat: 0.82, grain: 0.3 });
     if (turn <= 0) film(c, x, y, w, share);
     else turned(c, turn < Math.PI / 2 ? filmFront() : filmBack(), x, y, [FILM[0] * w, FILM[1] * w], turn < Math.PI / 2 ? turn : turn - Math.PI);
   };
   const own = { side: 0, open: swing, flip: 0.5 * (1 - bk(lin(called - 0.1, called + 0.16, t), 2.2)), inside: t > away - 0.3 ? oval : null };
   const grown = (column, row) => {
     if (column === 0 && row === 0) return up;
+    if (row >= FAR_ROW) return 1;
     const wait = 0.95 * (Math.hypot(column * 1.7, row * 0.42) / 70) ** 0.6;
     return bk(lin(grow + wait, grow + wait + 0.4, t), 1.6);
   };
   const z = lineAt(t, when);
-  const near = Math.exp(-(((z - YOU.z) / 0.9) ** 2)) * lin(leave, leave + 0.2, t);
-  const shine = lamp * (1 - 0.6 * sink);
+  const near = Math.exp(-((Math.max(0, z - YOU.z) / 0.9) ** 2)) * lin(leave, leave + 0.2, t); // past you it shines on your front
+  const shine = lamp * (1 - 0.6 * sink) * (1 + hum(t) * s2(lin(when.on + 0.45, when.on + 0.95, t)));
+  const gone = lin(grow + 0.25, grow + 1, t);
+  const afterDark = lin(shut, shut + 0.1, t) * (1 - s2(lin(grow, grow + 0.5, t)));
   heaven(ctx, S.yh);
   field(ctx, S, t, {
-    from: 0, reach: t < grow ? 0 : 74, rise: t < grow + 1.6 ? grown : null,
+    from: 0, reach: t < grow ? 0 : gone < 1 ? FAR_Z - 0.1 : 74, rise: t < grow + 1.6 ? grown : null, shade: mix(DIM, 1, s2(lin(grow, grow + 1, t))),
     each: (column, row) => (column === 0 && row === 0 ? own : null),
     lines: t > leave ? [{ z, on: s2(lin(leave, leave + 0.25, t)) }] : [],
     things: [
+      ...(gone < 1 ? [{ z: FAR_Z, draw: (c, eyeNow) => outThere(c, eyeNow, t, { gone, bare: 1 - s2(lin(grow, grow + 0.7, t)) }) }] : []),
+      { z: FAR_Z - 0.05, draw: (c, eyeNow) => mist(c, W / 2, eyeNow.yh + 20, t - 28, { k: 1.25, a: s2(lin(when.on + 0.42, when.on + 0.8, t)) * (1 - s2(lin(shut, grow + 0.3, t))), layers: [[0, 0.7, 34], [70, 0.6, -27]] }) },
       { z: YOU.z, draw: (c, eyeNow) => {
         if (shine > 0.1) longShadow(c, eyeNow, t, when, shine);
-        person(c, eyeNow, 'you', { ...YOU, ...watching(t, when), dark: mix(mix(0.68, 0.34, shine), 0.3, near), tint: near > 0.15 ? LINE.light : shine > 0.1 ? FILM_LIGHT : MOONLIGHT, l: Math.max(shine, near, 0.3), r: Math.max(0.3 * shine, near, 0.55 * (1 - shine)) });
+        moonShadow(c, eyeNow, t, when, afterDark);
+        person(c, eyeNow, 'you', { ...YOU, ...watching(t, when), dark: mix(mix(0.52, 0.34, shine), 0.3, near), tint: near > 0.15 ? LINE.light : shine > 0.1 ? FILM_LIGHT : MOONLIGHT, l: Math.max(shine, near, 0.3), r: Math.max(0.3 * shine, near, 0.55 * (1 - shine)) });
       } },
-      ...(own.inside ? [] : [{ z: 0.05, draw: (c, eyeNow) => {
-        lightOnFloor(c, eyeNow, 1);
-        oval(c, null);
-      } }]),
+      ...(t < shut ? [{ z: 0.05, draw: (c, eyeNow) => {
+        lightOnFloor(c, eyeNow, (shine / lamp) * (1 - s2(lin(away - 0.3, away + 0.3, t)))); // the folder takes the light from the floor
+        if (!own.inside) oval(c, null);
+      } }] : []),
     ],
   });
   if (t < shut) {
@@ -316,7 +377,7 @@ export function pulledOut(S, t, { stop }) {
   return { x, y, w: INSIDE.wide * S.k(0.05), angle: TILT * s2(lin(stop + 0.34, stop + 0.8, t)) };
 }
 /** 0..1 the light of what the line has seen */
-export const goldAt = (t, { saw }) => s2(lin(saw, saw + 0.2, t)) * (1 + osc(t, 0.05, 2, 7));
+export const goldAt = (t, { saw }) => s2(lin(saw, saw + 0.2, t)) * (1 + osc(t, 0.13, 2, 8));
 
 /**
  * The line has stopped: it pulls the sheet out, reads its front, and there is something. We only see the back
@@ -332,8 +393,11 @@ export function found(ctx, S, t, when, { as = null, on = 1, gold = goldAt(t, whe
   ctx.drawImage(behindYou('night'), 0, 0);
   over(ctx, late, (c) => c.drawImage(behindYou('late'), 0, 0));
   if (gold > 0) pourOut(ctx, as ?? here, gold);
-  person(ctx, S, 'you', { ...YOU, ...watching(t, when), dark: mix(mix(0.6, 0.78, late), 0.3, calm), tint: calm > 0.3 ? LINE.light : MOONLIGHT, l: mix(0.3, 1, calm), r: 0.5 });
-  if (gold > 0) lightOnYou(ctx, S, t, when, gold);
+  person(ctx, S, 'you', { ...YOU, ...watching(t, when), dark: mix(mix(0.6, 0.78, late), 0.3, calm), tint: calm > 0.3 ? LINE.light : MOONLIGHT, l: mix(0.3, 1, calm), r: mix(0.5, 1, calm) });
+  if (gold > 0) {
+    lightOnYou(ctx, S, t, when, gold);
+    motes(ctx, t, gold);
+  }
   ctx.drawImage(beforeYou('night'), 0, 0);
   over(ctx, late, (c) => c.drawImage(beforeYou('late'), 0, 0));
   over(ctx, calm, (c) => c.drawImage(beforeYou('night', true), 0, 0));
@@ -399,6 +463,19 @@ function pourOut(ctx, { x, y, w, angle }, gold) {
   const tall = y1 - y0;
   orb(right, y, tall * 1.05, GOLD.deep, 0.5 * gold)(ctx);
   over(ctx, gold, (c) => c.drawImage(pour(), right - 12, y - tall, 1100 * (Math.sin(angle) / Math.sin(TILT)), 2 * tall));
+}
+/** Dust of the files floats through that light */
+function motes(ctx, t, gold) {
+  const list = memo('archive motes', () => {
+    const random = prng(61);
+    return Array.from({ length: 70 }, () => ({ x: mix(1000, W + 40, random() ** 0.8), y: mix(20, 560, random()), r: mix(1.4, 4.6, random() ** 2), pace: mix(14, 46, random()), phase: random() * 7 }));
+  });
+  for (const { x, y, r, pace, phase } of list) {
+    const px = 1000 + ((x - 1000 + pace * t) % (W - 960));
+    const shown = s2(lin(1000, 1090, px)) * s2(lin(W + 40, W - 60, px));
+    const py = y + 16 * Math.sin(t * 0.9 + phase);
+    form(ctx, circlePts(px, py, r, 10), rgba(GOLD.core, clamp(gold) * shown * (0.35 + 0.3 * Math.sin(t * 2.2 + phase))));
+  }
 }
 /** The gold falls on your coat from the side of the sheet */
 function lightOnYou(ctx, S, t, when, gold) {

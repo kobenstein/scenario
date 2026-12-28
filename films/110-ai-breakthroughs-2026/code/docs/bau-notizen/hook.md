@@ -54,3 +54,20 @@ H.11 –57.17 (hiding 53.63, counted past 54.85, all your life 55.68) · H.12 �
   H.12: Kamera etwa {h:2.2,d:7.5,yh:520,f:1500}, Oval (960,300,w1000). H.13: Kamera {h:.45,d:.6,yh:330,f:1300}, Stiefel von hinten im Gegenlicht des Planeten, Riss, dann Schicht um Schicht.
 - 14:20 H.10 + T9=>10 fertig (lib/hook_volcano.mjs), angesehen: spektakulaer. Rest: Ringkante glatter (Ecken).
 - PLAN H.11-H.13 = EINE 3-D-Welt, eine Kamerafahrt A -> B -> C12 -> C13 (lib/hook_meadow.mjs, lib/hook_path.mjs). Bett steht genau dort, wo Platte 30 liegt (x -1.1..1.05, z .35..1.3, Kopf links), Zaun = 29 Latten auf der z-Achse dahinter, laeuft auf den Mond zu (Mond = Fluchtpunkt der z-Achse). Kamera A: stage({x:.45,h:1.5,d:4.2,yh:470,f:1500,rot:-.38,pivot:[0,.9]}), B: {x:-2,h:2.6,d:12.5,yh:560,rot:-.38}, C12 {x:0,h:2.2,d:7.5,yh:520,rot:0}. Schafe springen entlang -x bei z=2.9 (rechts vorn -> links hinten). Kleine Wolken am Himmel sind von Anfang an dunkle Schafe mit Primzahlen (Ulam-Spirale), werden auf "all your life" golden. T10: jede Ascheflocke wird so ein Woelkchen. T11: Latten kippen + Bett wird Platte 30, du stehst auf, drehst dich weg, Muetze faellt ins Gras. Mond (Azimut z-Achse) wird Oval.
+
+## Endstand H.01 bis H.13 (zweiter Agent)
+- H.12, H.11 => H.12: lib/hook_path.mjs, Kamera {x:0,h:1.9,d:8.5,yh:590,f:1500}. H.13, H.12 => H.13: lib/hook_ground.mjs, Kamera am Fuß {x:0,h:.75,d:.9,yh:-30,f:1900}. Nebel: lib/hook_mist.mjs, `mist(ctx, x, y, t, { k, a, layers })`, in H.01, H.05, H.12.
+- Letztes Bild H.13: flacher Schnitt durch die Erde, SEAM = { y: 560, half: 13, x: 960 }, daraus macht 1.01 seine Fuge.
+- Riss in path.mjs feiner. Ringrand in hook_volcano.mjs: `rounded()` und Punkte im Abstand FINE = 4.
+- files.mjs: die einfache ferne Reihe blendet über die fertige (k 112 bis 128), sonst springt sie im Flug. Klappe und Vorderseite blenden bei `open` .004 bis .06.
+- Lehre: Ein Übergang beginnt mit genau dem letzten Bild (gleiche Funktion, gleicher Umriss, gleiche Zeichenreihenfolge der Wolken) und endet mit genau dem ersten. Jeder echte Sprung kam aus einer zweiten, vereinfachten Fassung desselben Dings.
+- Lehre: Stillstand kommt nicht von fehlenden Bewegungen, sondern von zu leisen. Unter .15 Unterschied zählt ein Bild als still; Glitzern, Nebel, Staub im Lampenlicht und atmende Lichthöfe reichen, wenn sie groß genug sind.
+- Speicher: Spitze 1,94 GB je Prozess. Der Zwischenspeicher des Bausatzes wirft die ältesten Blätter selbst weg, von Hand muss nichts frei werden.
+- Helfer in /tmp/f110/bau/hook: snap.sh (Bilder), test/seam.mjs (Naht), test/calm.py (Stillstand), test/ms.mjs (Zeit), test/peak.py (Speicher).
+
+## Umbau nach Kritik 1
+- Neu: `closer`, `sparks` (hook_parts), `clipboard` (clinic), `farRows`, `moonFloor`, `moonShadow` (hook_files), `person({ bow, aside })` mit `bowed` (hook_archive: vorbeugen, bis das Gesicht nah ist), `walkingUp` (hook_path), `bold` (star).
+- Lehre: Der Name eines gemerkten Bilds muss alles nennen, was sich ändern kann. „looks too“ ohne Arm und Licht brachte bei 44,0 s den gehobenen Arm zurück, und je nach Renderstück sah es anders aus.
+- Lehre: Statt leerem Schwarz den Ort als dunkle Umrisse stehen lassen und nur das Licht wandern lassen.
+- Lehre: Ein gehobener Arm deckt den Kragen zu. Kragen und Stethoskop danach noch einmal zeichnen, die Manschette weich einblenden.
+- Lehre: Ein großer Zoom auf eine teure Zeichnung (H.13) fährt auf ein einmal gemaltes Bild in doppelter Dichte.

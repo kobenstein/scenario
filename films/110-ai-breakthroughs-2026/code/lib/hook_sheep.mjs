@@ -106,8 +106,8 @@ function sheep(ctx, x, y, k, number, { gold = 0, tilt = 0, head = 0, feet, wool 
 }
 
 // ── the count ──
-/** Where the ones that nobody notices stay. On the screen of VIEW.bed: [number, px, py, metres from the lens] */
-const PLACES = memo('places in the air', () => new Map([[2, 152, 440, 8], [3, 330, 290, 8.6], [5, 112, 208, 9.4], [7, 462, 150, 10], [11, 272, 78, 11], [13, 660, 90, 11.6]].map(([number, ...where]) => [number, seenAt(...where)])));
+/** Where the ones that nobody notices stay. On the screen of VIEW.bed: [number, px, py, metres from the lens]. They come from the right, so 2, 3 and 5 stop one before the other and none flies over a gold number */
+const PLACES = memo('places in the air', () => new Map([[2, 152, 440, 8], [3, 146, 212, 9], [5, 352, 296, 8.6], [7, 462, 150, 10], [11, 272, 78, 11], [13, 660, 90, 11.6]].map(([number, ...where]) => [number, seenAt(...where)])));
 export const STAY = [...PLACES.keys()];
 const TRACK = { z: 2.9, start: 2.15, end: -2.75, up: 0.72, high: 1.75, air: 0.92, pace: 4.7 }; // metres and seconds, `air` = how long a jump takes
 const LEAVE = 0.56; // share of the jump after which the ones that stay leave its path
@@ -184,7 +184,7 @@ export function counted(ctx, S, t, number, apex, { turned = Infinity, ...made } 
 }
 
 const glowPicture = (half) => memo(`meadow glow ${half}`, () => plate(2 * half, 2 * half, (x, y) => clamp(1 - Math.hypot(x - half, y - half) / (half - 2)) ** 1.8, [[0, GOLD.deep, 0], [0.4, '#c98f2f', 0.2], [1, GOLD.light, 0.75]], { grain: 0.16, step: 4, seed: 5 }));
-const glow = (ctx, x, y, r, a) => {
+export const glow = (ctx, x, y, r, a) => {
   ctx.save();
   ctx.globalAlpha *= a;
   ctx.drawImage(glowPicture(r > 110 ? 320 : 100), x - r, y - r, 2 * r, 2 * r);

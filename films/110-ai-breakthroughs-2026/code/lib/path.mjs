@@ -107,10 +107,11 @@ export function lay(ctx, S, image, x, z, wide, deep, { height = () => 0 } = {}) 
 }
 
 // ── the crack ──
-/** A line through the corners as stone breaks: every stretch is halved three times and its middle pushed aside. Each point is [x, y, how far its left and its right side lie from the line] */
-const broken = (corners, rough, random) => {
+const HALVINGS = 4;
+/** A line through the corners as stone breaks: every stretch is halved again and again and its middle pushed aside. Each point is [x, y, how far its left and its right side lie from the line] */
+export const broken = (corners, rough, random) => {
   let points = corners;
-  for (let k = 0; k < 3; k++) {
+  for (let k = 0; k < HALVINGS; k++) {
     points = points.flatMap((a, i) => {
       const b = points[i + 1];
       if (!b) return [a];
@@ -118,41 +119,55 @@ const broken = (corners, rough, random) => {
       return [a, [(a[0] + b[0]) / 2 - (b[1] - a[1]) * push, (a[1] + b[1]) / 2 + (b[0] - a[0]) * push]];
     });
   }
-  return points.map(([x, y]) => [x, y, mix(0.5, 1.4, random()), mix(0.5, 1.4, random())]);
+  return points.map(([x, y], i) => { // hairline here, a gap there
+    const swell = 0.75 + 0.5 * Math.sin(i * 0.37 + 1) * Math.sin(i * 0.13);
+    return [x, y, swell * mix(0.35, 1.35, random()), swell * mix(0.35, 1.35, random())];
+  });
 };
 /** Outline of the part of a broken line that is there at grow 0..1, half = its half width, tapering to its tip */
-const gape = (points, grow, half) => {
+export const gape = (points, grow, half) => {
   const tip = grow * (points.length - 1);
   const there = points.slice(0, Math.max(2, Math.ceil(tip) + 1)).map(([x, y, left, right], i, list) => {
-    const [a, b] = [list[Math.max(0, i - 1)], list[Math.min(list.length - 1, i + 1)]];
+    const [a, b] = [list[Math.max(0, i - 2)], list[Math.min(list.length - 1, i + 2)]];
     const long = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    const wide = half * Math.min(1, (tip - i) / 7 + 0.06);
+    const wide = half * Math.max(0, Math.min(1, (tip - i) / 26 + 0.04));
     const [nx, ny] = [((b[1] - a[1]) / long) * wide, ((a[0] - b[0]) / long) * wide];
     return [[x + nx * left, y + ny * left], [x - nx * right, y - ny * right]];
   });
   return [...there.map(([left]) => left), ...there.map(([, right]) => right).toReversed()];
 };
-/** It starts under your boots and runs through the 3 of the 30 towards us, in millimetres from the middle of the slab, y towards us. Side arms leave it at point `at` */
+/** It starts between your boots and runs through the 3 of the 30 towards us, in millimetres from the middle of the slab, y towards us. Side arms leave it at point `at` */
 const CRACK = memo('path crack', () => {
   const random = prng(12);
-  const main = broken([[-70, -600], [-150, -420], [-310, -270], [-270, -90], [-430, 70], [-350, 250], [-400, 440], [-290, 640], [-370, 900]], 0.62, random);
-  const arm = (at, ...corners) => ({ at, points: broken([main[at], ...corners], 0.7, random) });
-  return { main, arms: [arm(14, [-480, -330], [-600, -300], [-690, -390]), arm(27, [-190, 20], [-60, 0], [30, 90]), arm(44, [-560, 380], [-720, 420], [-800, 540]), arm(55, [-130, 660], [-20, 760])] };
+  const main = broken([[-4, -430], [-50, -345], [-170, -270], [-300, -120], [-270, 30], [-420, 210], [-350, 400], [-440, 620], [-400, 900]], 0.42, random);
+  const arm = (at, ...corners) => ({ at, points: broken([main[at], ...corners], 0.5, random) });
+  return {
+    main,
+    arms: [
+      arm(34, [-250, -330], [-390, -350], [-470, -430]), arm(52, [-190, -60], [-90, -70], [10, 20]), arm(70, [-420, 60], [-560, 40], [-700, 130]),
+      arm(84, [-330, 260], [-170, 270], [-60, 360]), arm(100, [-520, 440], [-640, 430], [-760, 540]), arm(114, [-300, 690], [-200, 700]),
+    ],
+  };
 });
 const onSlab = (S, x, z, y) => ([px, py]) => S.pt(x + px / 1000, y, Math.max(z + SLAB.deep / 2 - py / 1000, 0.12 - S.d));
+/** The points of its main line, [x, y] in millimetres */
+export const crackLine = () => CRACK.main;
+/** Where a point of slab z lies on the screen, in the millimetres of CRACK */
+export const onStone = (S, px, py, { x = 0, z = 0, y = SLAB.thick } = {}) => onSlab(S, x, z, y)([px, py]);
+const halfAt = (open) => 2.2 + 60 * open; // millimetres
 /** Outline of its main line on the screen, open 0..1 = how wide it gapes */
-export const crackPts = (S, x, z, y, open) => gape(CRACK.main, 1, 4 + 60 * open).map(onSlab(S, x, z, y));
+export const crackPts = (S, x, z, y, open) => gape(CRACK.main, 1, halfAt(open)).map(onSlab(S, x, z, y));
 /** grow 0..1 how far it has run, open 0..1 how wide it gapes */
 function drawCrack(ctx, S, x, z, y, { grow, open }) {
   const put = onSlab(S, x, z, y);
   const count = CRACK.main.length - 1;
-  const parts = [gape(CRACK.main, grow, 4 + 60 * open)];
+  const parts = [gape(CRACK.main, grow, halfAt(open))];
   for (const { at, points } of CRACK.arms) {
-    const own = (grow * count - at) / 16;
-    if (own > 0.05) parts.push(gape(points, Math.min(1, own), 2.6 + 9 * open));
+    const own = (grow * count - at) / 30;
+    if (own > 0.05) parts.push(gape(points, Math.min(1, own), 1.3 + 5 * open));
   }
   const draw = (colour, dx, dy) => form(ctx, (c) => parts.forEach((part) => trace(c, part.map(([px, py]) => put([px + dx, py + dy])))), colour);
-  draw(rgba(ROCK.lit, 0.85), 5, 9);
+  draw(rgba(ROCK.lit, 0.8), 2.6, 5);
   draw(ROCK.deep, 0, 0);
 }
 
@@ -209,7 +224,7 @@ export function stone(ctx, text, x, y, h, { crack = 0 } = {}) {
     for (let i = 0; i < 60; i++) orb(random() * wide, 80 + 740 * random(), mix(12, 90, random() ** 2), random() < 0.5 ? ROCK.shade : ROCK.lit, 0.4, 1)(f);
     if (run) {
       const line = broken([[-330, 40], [-262, 180], [-330, 310], [-214, 400], [-262, 520], [-186, 610], [-250, 720], [-150, 860]], 0.6, prng(12)).map(([px, py, ...rest]) => [px + wide / 2, py, ...rest]);
-      for (const [move, colour] of [[6, ROCK.lit], [0, ROCK.deep]]) form(f, gape(line, run / 8, 9).map(([px, py]) => [px + move, py + 0.6 * move]), colour);
+      for (const [move, colour] of [[6, ROCK.lit], [0, ROCK.deep]]) form(f, gape(line, run / 8, 6).map(([px, py]) => [px + move, py + 0.6 * move]), colour);
     }
     c.drawImage(front, 0, 0);
   }, 0.9);

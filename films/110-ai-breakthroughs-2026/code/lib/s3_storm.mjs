@@ -1,7 +1,7 @@
 // Place eight, rows 3.13 and 3.14: the sea from very high above, a storm that is drawn on it a week early, and the storm that then fits the drawing.
 // A map in px: the origin is where the storm will form, north is up. 1° of longitude = LON px, 1° of latitude = LAT px.
 import {
-  art, bk, blob, c3i, c3o, clamp, form, H, halo, kf, lin, memo, mix, orb, orbIn, pixels, plate, prng, q4, rgba, ring, s2, scaled, sh, soft, type, W,
+  art, bk, blob, c3i, c3o, clamp, form, H, halo, kf, limb, lin, memo, mix, orb, orbIn, pixels, plate, prng, q4, rgba, ring, s2, scaled, sh, soft, type, W,
 } from '../../../../bausatz/index.mjs';
 import { line, part } from './line.mjs';
 import { GOLD, LINE } from './look.mjs';
@@ -185,11 +185,12 @@ function storm(ctx, { born, turn, over = null }) {
       c.globalCompositeOperation = 'destination-in';
       c.lineCap = 'round';
       c.beginPath();
-      const last = mix(-0.6, 1.3, grown);
+      const last = mix(-0.6, 1.65, grown);
       for (let share = -0.6; share <= last; share += 0.01) {
         const [x, y, r] = armAt(share);
-        c.moveTo(x + 0.44 * r + 26, y);
-        c.arc(x, y, 0.44 * r + 26, 0, 7);
+        const wide = (0.44 * r + 26) * s2(clamp((last - share) / 0.35)); // its front is a point, so that nothing pops up
+        c.moveTo(x + wide, y);
+        c.arc(x, y, wide, 0, 7);
       }
       c.fill();
     }
@@ -337,7 +338,10 @@ function sceneSea(ctx, t, s) {
   // a week, and it runs down while nothing happens
   const seven = lin(s.w('week') - 0.12, s.w('week') + 0.3, t);
   if (seven > 0 && t < m.born + 0.62) {
-    const left = 7 - Math.floor(5.999 * lin(m.born - 0.42, m.born + 0.24, t));
+    // the digits roll over like those of a counter, each one stays readable for a moment
+    const counted = 4 * lin(m.born - 0.62, m.born + 0.3, t);
+    const left = 7 - Math.floor(counted);
+    const over = left > 3 ? s2(lin(0.35, 1, counted % 1)) : 0;
     const gone = c3i(lin(m.born + 0.2, m.born + 0.62, t));
     const lines = lin(s.w('week') + 0.12, s.w('week') + 0.5, t);
     const later = lin(s.w('before') - 0.1, s.w('before') + 0.3, t);
@@ -346,7 +350,9 @@ function sceneSea(ctx, t, s) {
     ctx.translate(520 - 180 * gone, 40 - 260 * gone);
     ctx.rotate(-0.5 * gone);
     for (const [d, colour, a] of [[5, '#06184f', 0.5], [0, '#fff6df', 1]]) {
-      type(ctx, `${left}`, 86 + d, 128 + 60 * (1 - bk(seven, 1.6)) + d, { size: 330, align: 'center', color: colour, a: a * clamp(2.5 * seven) });
+      const digit = (value, up, shown) => type(ctx, `${value}`, 86 + d, 128 + 60 * (1 - bk(seven, 1.6)) + d + up, { size: 330, align: 'center', color: colour, a: a * shown * clamp(2.5 * seven) });
+      digit(left, -90 * over, 1 - over);
+      if (over > 0) digit(left - 1, 90 * (1 - over), over);
       type(ctx, 'DAYS', 186 + d + 40 * (1 - c3o(lines)), 6 + d, { size: 74, font: 'sans', weight: 600, sp: 9, color: colour, a: a * lines });
       type(ctx, 'BEFORE', 186 + d + 40 * (1 - c3o(later)), 104 + d, { size: 74, font: 'sans', weight: 600, sp: 9, color: colour, a: a * later });
     }
@@ -399,34 +405,57 @@ function drawShadeSoft(ctx, x, y, size) {
 
 // ── 3.12 → 3.13: the roof drops away under us, the sky goes by, and when we have turned over the sea lies there ──
 const SKY = 1150;
-const passingSky = () => memo('sky on the way', () => plate(W + 80, SKY + 700, (x, y) => clamp(1 - y / (SKY + 700) + 0.02 * Math.sin(x * 0.003 + 1)), [[0, '#3b3280'], [0.24, '#4a4397'], [0.5, '#3556ac'], [0.74, '#5f97d6'], [0.9, '#c9dff0'], [1, '#fff3d8']], { grain: 0.4 }));
+const passingSky = () => memo('sky on the way', () => plate(W + 80, SKY + 700, (x, y) => clamp(1 - y / (SKY + 700) + 0.02 * Math.sin(x * 0.003 + 1)), [[0, '#3b3280'], [0.24, '#4a4397'], [0.5, '#33509f'], [0.74, '#3f6fb4'], [0.9, '#6f9cc8'], [1, '#93b6d2']], { grain: 0.4 }));
+/** Thin streaks of cloud, quiet enough not to flash when they go by */
+const wisps = () => soft('wisps on the way', 2200, 1000, (c) => {
+  for (const [x, y, w] of [[420, 180, 620], [1650, 300, 760], [760, 520, 900], [1900, 640, 520], [300, 800, 700], [1320, 860, 820]]) form(c, limb([[x - w / 2, y + 16], [x - 0.1 * w, y - 10], [x + w / 2, y + 6]], [6, 52, 5], 30), '#6f79c0', sh(x, y - 40, x, y + 30, '#b9a6cf', 0.8));
+}, 12, 3);
 /** A bank of cloud right across the picture, 2300 × 420, lit warm (evening) or white (day) */
 const bank = (evening) => soft(`bank ${evening}`, 2300, 420, (c) => {
   const random = prng(evening ? 71 : 72);
   for (let i = 0; i < 84; i++) {
     const [x, y, r] = [((i * 37) % 84) * 27.7, 210 + 120 * (random() - 0.5), mix(46, 122, random() ** 1.6)];
-    form(c, (q) => q.arc(x, y, r, 0, 7), evening ? '#6a5aa8' : '#d3dff0', sh(x - r, y - r, x + 0.4 * r, y + 0.4 * r, evening ? '#f0b09c' : '#ffffff', 0.9), sh(x + r, y + r, x, y, evening ? '#3b3280' : '#8fb0de', 0.7));
+    form(c, (q) => q.arc(x, y, r, 0, 7), evening ? '#5f4f9c' : '#8fb0d6', sh(x - r, y - r, x + 0.4 * r, y + 0.4 * r, evening ? '#cf9596' : '#eaf2fa', 0.8), sh(x + r, y + r, x, y, evening ? '#3b3280' : '#4c78b4', 0.8));
   }
 }, 10, 3);
 export const roofToSea = {
   k: 'fn',
   lead: 0.42,
-  dur: 1.2,
+  dur: 1.45,
+  /** Only one evening bank and one day bank go by: a third one made the whole picture flash */
   fn(ctx, u, before, after) {
     const way = (SKY + H) * s2(u);
     ctx.drawImage(passingSky(), -40, way - SKY - 350);
     if (way < H) ctx.drawImage(my.sheet(0, before), 0, way);
-    if (way > SKY) {
-      ctx.drawImage(my.sheet(1, after), 0, way - SKY - H);
-      const haze = ctx.createLinearGradient(0, way - SKY, 0, way - SKY - 620); // at the edge of the world
-      haze.addColorStop(0, rgba('#d6e6f2', 1 - lin(0.88, 1, u)));
-      haze.addColorStop(1, rgba('#d6e6f2', 0));
-      ctx.fillStyle = haze;
-      ctx.fillRect(0, way - SKY - 620, W, 620);
-    }
+    const shore = way - SKY; // height at which the sea ends
     ctx.drawImage(bank(1), -190 - 90 * u, 1.16 * way - 330, 2300, 420);
-    ctx.drawImage(bank(0), -160 + 120 * u, 1.1 * (way - SKY) - 260, 2300, 420);
-    ctx.drawImage(bank(0), -520 - 160 * u, 1.45 * (way - 0.62 * SKY) - 420, 2760, 504);
+    ctx.drawImage(wisps(), -120 + 80 * u, shore + 60, 2200, 1000);
+    if (shore > -430) {
+      const left = H - shore; // px that the edge still has to sink
+      if (shore > 0) {
+        const sea = my.sheet(1, after);
+        if (left < 160 && left > 0) { // right at the end the water simply goes on below its edge
+          ctx.save();
+          ctx.globalAlpha *= 1 - s2(lin(70, 160, left));
+          ctx.translate(0, 2 * shore);
+          ctx.scale(1, -1);
+          ctx.drawImage(sea, 0, H - 170, W, 170, 0, shore - 170, W, 170);
+          ctx.restore();
+        }
+        ctx.drawImage(sea, 0, shore - H);
+      }
+      // The haze at the edge of the world lies on both sides of it, thickest on the edge itself. It sinks out of the picture together with the edge
+      const thick = s2(lin(0, 460, left));
+      const strength = s2(lin(0, 150, left));
+      for (const reach of [-620 * thick, 430]) {
+        if (Math.abs(reach) < 1) continue;
+        const haze = ctx.createLinearGradient(0, shore, 0, shore + reach);
+        for (const [at, a] of [[0, 1], [0.18, 0.9], [0.45, 0.5], [0.75, 0.13], [1, 0]]) haze.addColorStop(at, rgba('#a9c6e2', a * strength));
+        ctx.fillStyle = haze;
+        ctx.fillRect(0, Math.min(shore, shore + reach), W, Math.abs(reach));
+      }
+    }
+    ctx.drawImage(bank(0), -160 + 120 * u, shore - 250 + 330 * lin(0.62, 1, shore / H) ** 2, 2300, 420); // the day bank rides on the edge and is gone just before it
   },
 };
 

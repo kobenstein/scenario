@@ -122,10 +122,10 @@ const FISTS = [384, 1536].map((x) => tied.reduce((best, point, i) => (Math.hypot
 
 // ── four times ──
 const TIMES = [
-  { look: dress(['#4a4c9c', '#cfc3f2', '#1f2054'], 'light'), cloth: lace, lamp: candle, reach: 1010, stops: [[0, '#fff3d2'], [0.3, '#ffd796'], [0.62, '#b98a58'], [1, '#30357a']], glow: '#ffb765' },
-  { look: dress(['#2f3a6c', '#a5b5e2', '#141b40'], 'tan'), cloth: frock, lamp: gas, reach: 1200, stops: [[0, '#fbffe0'], [0.3, '#ecefb8'], [0.64, '#94a47c'], [1, '#2f3d78']], glow: '#e6f0a8' },
-  { look: dress(['#b7c5e8', '#fffaf0', '#6876b2'], 'brown'), cloth: garter, lamp: bulb, reach: 1300, stops: [[0, '#fff9ec'], [0.34, '#ffe6b4'], [0.66, '#b8946c'], [1, '#383f80']], glow: '#ffe2a0' },
-  { look: dress(['#5f8fb0', '#d9f0f2', '#2a4a72'], 'light'), cloth: knit, lamp: bulb, reach: 1560, stops: [[0, '#ffffff'], [0.4, '#fff4da'], [0.72, '#d8bb94'], [1, '#5a609e']], glow: '#fff0c8' },
+  { look: dress(['#4a4c9c', '#cfc3f2', '#1f2054'], 'light'), cloth: lace, lamp: candle, reach: 1010, stops: [[0, '#fff3d2'], [0.24, '#f8cb86'], [0.54, '#9e7049'], [1, '#232867']], glow: '#ffb765' },
+  { look: dress(['#2f3a6c', '#a5b5e2', '#141b40'], 'tan'), cloth: frock, lamp: gas, reach: 1200, stops: [[0, '#fbffe0'], [0.24, '#dde2a6'], [0.56, '#76886a'], [1, '#222e62']], glow: '#e6f0a8' },
+  { look: dress(['#b7c5e8', '#fffaf0', '#6876b2'], 'brown'), cloth: garter, lamp: bulb, reach: 1300, stops: [[0, '#fff9ec'], [0.26, '#f8d9a2'], [0.56, '#9a7859'], [1, '#2a306c']], glow: '#ffe2a0' },
+  { look: dress(['#5f8fb0', '#d9f0f2', '#2a4a72'], 'light'), cloth: knit, lamp: bulb, reach: 1560, stops: [[0, '#ffffff'], [0.28, '#fdebc6'], [0.6, '#b8987a'], [1, '#444a88']], glow: '#fff0c8' },
 ];
 /** A frill of three layers round the wrist */
 function lace(c) {
@@ -448,15 +448,15 @@ export function sceneKnot(ctx, t, s, { way = null, dim = 1, aside = 0, laidOut =
 const FURROWS = [[-0.93, -0.78], [-0.4, -0.78], [-0.4, -0.35], [-0.6, -0.22], [-0.6, 0.2], [-0.4, 0.35], [-0.2, 0.2], [-0.2, -0.22], [0, -0.35], [0, -0.78], [0.4, -0.78], [0.4, -0.35], [0.2, -0.22], [0.2, 0.2], [0.4, 0.35], [0.6, 0.2], [0.6, -0.22], [0.78, -0.35], [0.93, -0.5]];
 export const shellToKnot = (next) => ({
   k: 'fn',
-  lead: 0.5,
-  dur: 1.08,
+  lead: 0.66,
+  dur: 1.36,
   fn(ctx, u, before, after, t, s) {
     const here = s2(lin(0.44, 0.6, u)); // the desk under the rope
     const drawn = s2(lin(0.46, 1, u));
     const grown = c3o(lin(0.26, 0.5, u));
     let furrows = null;
     if (drawn < 1) {
-      const spot = intoTheShell(here < 1 ? ctx : my.IDLE, s2(lin(0, 0.5, u)) + 0.12 * lin(0.5, 1, u), t, s);
+      const spot = intoTheShell(here < 1 ? ctx : null, s2(lin(0, 0.5, u)) + 0.12 * lin(0.5, 1, u), t, s);
       furrows = evenly(FURROWS.flatMap(([a, b], i) => {
         const [na, nb] = FURROWS[Math.min(i + 1, FURROWS.length - 1)];
         return [0, 0.25, 0.5, 0.75].map((share) => spot(mix(a, na, share), mix(b, nb, share)));

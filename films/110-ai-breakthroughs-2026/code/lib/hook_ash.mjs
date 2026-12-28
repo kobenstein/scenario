@@ -83,7 +83,7 @@ export function toTheMeadow(ctx, u, t, { start, end, volcano, meadow }) {
   // the fire leaves the crater and is the moon
   const fly = s2(lin(0.02, 0.8, u));
   const [mx, my, mr] = moonAt(S);
-  const crater = [to[0] + (CRATER.x - from[0]) * s, to[1] + (CRATER.y - from[1]) * s + 90];
+  const crater = [to[0] + (CRATER.x - from[0]) * s, to[1] + (CRATER.y - from[1]) * s + 165];
   const over = [1310, -60];
   const [x, y] = between2(between2(crater, over, fly), between2(over, [mx, my], fly), fly);
   const r = mix(104, mr, s2(lin(0, 0.8, u)));
@@ -104,9 +104,10 @@ export function toTheMeadow(ctx, u, t, { start, end, volcano, meadow }) {
     const source = flake === undefined ? ash.clouds[cloud] : ash.large[flake];
     return { number, source, isCloud: flake === undefined, go, k, at: between2([source.x, source.y], [px, py], go) };
   });
-  for (const { source, isCloud, go, k, at: [px, py] } of flying) {
-    const w = isCloud ? Math.exp(mix(Math.log(source.wide), Math.log(2.3 * k), go)) : 0;
-    if (!isCloud || go >= 0.92 || py + w / 2 < 0) continue;
+  const inOrder = flying.filter(({ isCloud }) => isCloud).sort((a, b) => a.source.i - b.source.i); // the way the volcano piles them up
+  for (const { source, go, k, at: [px, py] } of inOrder) {
+    const w = Math.exp(mix(Math.log(source.wide), Math.log(2.3 * k), go));
+    if (go >= 0.92 || py + w / 2 < 0) continue;
     ctx.save();
     ctx.globalAlpha *= 1 - s2(lin(0.6, 0.92, go));
     ctx.drawImage(puff(source.i), px - w / 2, py - w / 2, w, w);
@@ -115,7 +116,7 @@ export function toTheMeadow(ctx, u, t, { start, end, volcano, meadow }) {
   const burning = 1 - s2(lin(0, 0.36, u));
   if (burning > 0) zoomed(ctx, s, from, to, (c) => blaze(c, t, { power: burning, glow: burning }));
 
-  if (amber > 0) orb(x, y, r * 3.6, AMBER.base, 0.62 * amber, 1.5)(ctx);
+  if (amber > 0) orb(x, y, r * 3.6, AMBER.base, 0.62 * amber * s2(lin(0, 0.16, u)), 1.5)(ctx);
   moon(ctx, x, y, r, { glow: 1 - amber });
   if (amber > 0) {
     ctx.save();
@@ -149,7 +150,7 @@ export function toTheMeadow(ctx, u, t, { start, end, volcano, meadow }) {
   if (grow < 1) {
     for (const { x: px, kind, big, flip, deep } of GROWING) {
       const foot = front(px) + 10 + 26 * deep;
-      const k = big * (16 + 190 * clamp((foot - 330) / 760) ** 1.25) * clamp((1 - grow) * 9);
+      const k = big * (16 + 190 * clamp((foot - 330) / 760) ** 1.25) * clamp((1 - grow) * 9) * s2(lin(0, 0.12, grow));
       if (k > 8 && foot - k < H) tuft(ctx, kind, px, foot, k, { lean: 0.12 * Math.sin(px * 0.01 + 9 * u), flip });
     }
   }

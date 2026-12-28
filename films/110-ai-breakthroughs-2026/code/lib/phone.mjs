@@ -150,7 +150,8 @@ function plate(c, x, y, w, h, colours, down, inside) {
 const wornPlate = () => art('the worn button', 316, 104, (c) => {
   c.translate(158, 52);
   form(c, (q) => q.roundRect(-158, -52, 316, 104, 40), '#8c9ad6', sh(0, -66, 0, 10, '#dbe3ff', 0.9), sh(0, 70, 0, 0, '#46549e', 0.55));
-  type(c, 'LATER', -78, 17, { size: 45, font: 'sans', weight: 700, sp: 1, color: '#2b367e' });
+  type(c, 'LATER', -104, 16, { size: 43, // far enough to the left to be read beside the waiting thumb
+ font: 'sans', weight: 700, sp: 1, color: '#2b367e' });
   form(c, (q) => q.ellipse(92, 2, 66, 49, 0, 0, 7), null, orb(94, 2, 80, '#e9eefe', 1), orb(94, 4, 64, '#e9eefe', 1), orb(88, -8, 46, '#ffffff', 1));
   c.lineWidth = 1.6; // fine round scratches, as on a coin
   for (let i = 0; i < 6; i++) {

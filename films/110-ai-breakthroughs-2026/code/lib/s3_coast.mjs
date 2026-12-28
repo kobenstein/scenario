@@ -44,6 +44,7 @@ const between = (a, b, u) => ({
 });
 
 const DOOR = [-8.9, 0, 13];
+const FAR = { at: DOOR, px: [1470, 806], k: 46, d: 150, horizon: 650 }; // the first look at the house, between the rain and the night
 const LANE = -1.5;
 const KERB = 3; // half the width of the road
 /** Moments of the coast */
@@ -65,7 +66,7 @@ const driven = (t, s) => {
 function lens(t, s) {
   const m = when(s);
   const carX = driven(t, s);
-  const far = { at: DOOR, px: [1262, 806], k: 27, d: 260, horizon: 742 };
+  const far = FAR;
   const near = { at: [0, 0, LANE], px: [1290, 838], k: 192, d: 14, horizon: 566 };
   if (t < m.inside) return between(far, seenFrom(near, DOOR), q4(lin(m.sink, m.inside, t)));
   const car = [carX, 0, LANE];
@@ -76,15 +77,15 @@ function lens(t, s) {
   const road = [driven(m.swap, s) + 0.55 * (1 - Math.exp(-2 * (t - m.swap))), 0, 0];
   const low = { at: road, px: [800, 822], k: 900, d: 1.9, horizon: 716 };
   const u = lin(m.swap, m.low, t);
-  const way = between({ ...high, at: road, px: [900, 520] }, low, s2(u));
+  const way = between({ ...high, at: road, px: [900, 540 + LANE * high.k * Math.sin(high.pitch)] }, low, s2(u)); // the middle of the road, seen from where the car was
   return { ...way, pitch: mix(1.5, eye(low).pitch, s2(lin(0.3, 1, u))) };
 }
 
 // ── sky, land, road, sand, sea: all of them run along the road, so every edge is level on screen ──
-const morning = () => memo('morning at the coast', () => plate(W + 80, 1000, (x, y) => clamp(1.02 - Math.hypot((x - 1560) / 2300, (y - 700) / 900) + 0.02 * Math.sin(x * 0.004 + 2)), [[0, '#5a83c8'], [0.3, '#7fa9dc'], [0.55, '#b9d2e8'], [0.76, '#f4e3c8'], [0.92, '#ffe3a4'], [1, '#fff6d8']], { grain: 0.3 }));
+const morning = () => memo('morning at the coast', () => plate(W + 80, 1000, (x, y) => clamp(1.02 - Math.hypot((x - 1560) / 2300, (y - 700) / 900) + 0.02 * Math.sin(x * 0.004 + 2)), [[0, '#173664'], [0.3, '#2a5a88'], [0.55, '#5f8597'], [0.76, '#cd8e69'], [0.92, '#fdb767'], [1, '#ffe2a2']], { grain: 0.3 }));
 const streaks = () => soft('morning streaks', 2200, 500, (c) => {
   for (const [x, y, w, h] of [[300, 120, 420, 26], [420, 150, 300, 20], [980, 60, 520, 30], [1240, 92, 320, 20], [1750, 200, 460, 28], [1600, 236, 340, 20], [620, 330, 380, 20], [2000, 380, 300, 18]]) {
-    for (const [dx, dy, k] of [[-0.24, 0.3, 0.7], [0.2, 0.1, 0.9], [0, -0.7, 0.5], [0.44, 0.8, 0.5]]) form(c, (q) => q.ellipse(x + dx * w, y + dy * h, (k * w) / 2, 0.52 * h, 0, 0, 7), '#dfe6f2', sh(x + w / 2, y + h, x - w / 3, y - h, '#fff0cc', 0.9));
+    for (const [dx, dy, k] of [[-0.24, 0.3, 0.7], [0.2, 0.1, 0.9], [0, -0.7, 0.5], [0.44, 0.8, 0.5]]) form(c, (q) => q.ellipse(x + dx * w, y + dy * h, (k * w) / 2, 0.52 * h, 0, 0, 7), '#7f8fae', sh(x + w / 2, y + h, x - w / 3, y - h, '#ffc998', 0.9));
   }
 }, 12, 3);
 /** A band of ground between z0 (near) and z1 (far) */
@@ -105,28 +106,28 @@ function ground(ctx, t, v) {
     ctx.globalAlpha *= 0.8;
     ctx.drawImage(streaks(), -140 + 6 * t % 40, horizon - 620, 2200, 500);
     ctx.restore();
-    form(ctx, [[-20, horizon - 1], [W + 20, horizon - 1], [W + 20, H], [-20, H]], '#86ab8f');
+    form(ctx, [[-20, horizon - 1], [W + 20, horizon - 1], [W + 20, H], [-20, H]], '#3a6a5e');
   }
-  const right = W + 260; // the sun stands there
-  band(ctx, v, 26, Infinity, '#7da491', sh(right + 300, 0, right - 1500, 0, '#e8dfa8', 0.6));
+  const right = W + 260; // the sun stands there, low: what it does not graze is deep green, violet and brown
+  band(ctx, v, 26, Infinity, '#3f6f63', sh(right + 300, 0, right - 1500, 0, '#d8b26e', 0.7));
   if (horizon > -100) { // a line of far trees
     const random = prng(17);
     for (let i = 0; i < 90; i++) {
       const [x, z] = [v.ax + 26 * (i - 45) - (v.ax % 26), 240 + 60 * random()];
       const [px, py, q] = v.put(x, 0, z);
       const r = q * mix(3, 8, random());
-      form(ctx, (c) => c.ellipse(px, py - 0.5 * r, 1.5 * r, r, 0, 0, 7), i % 2 ? '#5d8f88' : '#6d9c8e');
+      form(ctx, (c) => c.ellipse(px, py - 0.5 * r, 1.5 * r, r, 0, 0, 7), i % 2 ? '#274f59' : '#325d5c', sh(px + 1.5 * r, py - r, px - 0.6 * r, py, '#e2a46c', 0.6));
     }
   }
-  band(ctx, v, KERB - 0.1, 26, '#7fae7e', sh(right + 200, 0, right - 1500, 0, '#f1e39b', 0.75), sh(-60, 0, 700, 0, '#4a7f86', 0.5));
+  band(ctx, v, KERB - 0.1, 26, '#2a5a49', sh(right + 200, 0, right - 1100, 0, '#d0a955', 0.6), sh(-60, 0, 900, 0, '#10303e', 0.8));
   tufts(ctx, v);
-  band(ctx, v, -KERB, KERB, '#6f7da6', sh(right + 100, 0, right - 1900, 0, '#e3cfc0', 0.62), sh(-100, 0, 500, 0, '#4a5890', 0.5));
+  band(ctx, v, -KERB, KERB, '#353a68', sh(right + 100, 0, right - 1400, 0, '#c98a76', 0.55), sh(-100, 0, 800, 0, '#1c2049', 0.8));
   for (const z of [-KERB + 0.25, KERB - 0.25]) band(ctx, v, z - 0.07, z + 0.07, 'rgba(255,246,226,.75)');
   for (let i = Math.floor((v.ax - 60) / 9); i < (v.ax + 60) / 9; i++) { // the line in the middle
     const corners = [[9 * i, -0.08], [9 * i + 3.4, -0.08], [9 * i + 3.4, 0.08], [9 * i, 0.08]].map(([x, z]) => v.put(x, 0, z));
     if (corners[1][0] > -40 && corners[0][0] < W + 40) form(ctx, corners, '#f2dfaa');
   }
-  band(ctx, v, -40, -KERB, '#e9d3a6', sh(right + 100, 0, right - 1700, 0, '#fff3d0', 0.8), sh(-60, 0, 500, 0, '#b59a92', 0.5));
+  band(ctx, v, -40, -KERB, '#9c705c', sh(right + 100, 0, right - 1300, 0, '#f0c284', 0.8), sh(-60, 0, 800, 0, '#4d3d5e', 0.8));
   surf(ctx, t, v);
 }
 function tufts(ctx, v) {
@@ -138,7 +139,7 @@ function tufts(ctx, v) {
     const [px, py, q] = v.put(x, 0, z);
     const r = q * mix(0.3, 0.8, random());
     form(ctx, (c) => c.ellipse(px - 0.7 * r, py, 1.5 * r, 0.8 * r, 0, 0, 7), 'rgba(40,84,96,.4)');
-    form(ctx, (c) => blob(c, [[px - r, py], [px - 0.5 * r, py - 0.8 * r], [px + 0.4 * r, py - 0.7 * r], [px + r, py - 0.1 * r], [px + 0.5 * r, py + 0.7 * r], [px - 0.5 * r, py + 0.8 * r]]), i % 3 ? '#5d9a7c' : '#79ac70', sh(px + r, py - r, px - 0.4 * r, py + 0.3 * r, '#f6eba6', 0.8));
+    form(ctx, (c) => blob(c, [[px - r, py], [px - 0.5 * r, py - 0.8 * r], [px + 0.4 * r, py - 0.7 * r], [px + r, py - 0.1 * r], [px + 0.5 * r, py + 0.7 * r], [px - 0.5 * r, py + 0.8 * r]]), i % 3 ? '#2f6a58' : '#477c52', sh(px + r, py - r, px - 0.4 * r, py + 0.3 * r, '#edcf78', 0.8));
   }
 }
 function surf(ctx, t, v) {
@@ -150,19 +151,19 @@ function surf(ctx, t, v) {
   });
   if (shore(0)[30][1] > H + 60) return;
   const sea = (points, colour, ...light) => form(ctx, [...points, [W + 80, H + 80], [-80, H + 80]], colour, ...light);
-  sea(shore(0.9, 0.5), '#c9ad8e');
-  sea(shore(0.16), '#fffaf0');
-  sea(shore(-0.12), '#3f93b8', sh(W, H, 500, 300, '#9ad6dc', 0.7));
-  sea(shore(-1.3, 0.8), 'rgba(255,250,240,.75)');
-  sea(shore(-1.46, 0.8), '#2f7fb0', sh(W + 100, 0, 300, 0, '#8fd0dc', 0.6));
-  sea(shore(-3.2, 1.7), '#2467a6', sh(W + 100, 0, 300, 0, '#6db8d2', 0.55), sh(0, H + 40, 0, H - 260, '#12407f', 0.6));
+  sea(shore(0.9, 0.5), '#8f6b5c');
+  sea(shore(0.16), '#f6dcbc');
+  sea(shore(-0.12), '#226c88', sh(W, H, 700, 300, '#e0ab8c', 0.55));
+  sea(shore(-1.3, 0.8), 'rgba(250,226,196,.7)');
+  sea(shore(-1.46, 0.8), '#1c5a80', sh(W + 100, 0, 500, 0, '#c79a92', 0.5));
+  sea(shore(-3.2, 1.7), '#174a78', sh(W + 100, 0, 600, 0, '#8f86a0', 0.45), sh(0, H + 40, 0, H - 260, '#0c2c5c', 0.7));
 }
 
 // ── palms ──
 /** The sun stands low on the right: so far does a shadow lie on the ground per metre of height, along x and z */
 const SUN = [-1.35, 0.3];
 const PALMS = [
-  [-25, 9, 6.4], [-17.4, 23, 7.2], [-0.6, 14, 6.4], [4.2, 9, 5.8], [9.6, 4.9, 5.6], [15, 6.4, 6.6], [26.4, 4.7, 6], [-31, 5.6, 5.8], [29.5, 7, 6.4], [38, 4.8, 5.8], [12.6, -4.3, 5.2], [24.4, -4.4, 5.4], [44, 7, 6], [-19.6, 8, 5.6], [7, 52, 6.5], [31, 74, 7], [35, 66, 6.4], [13, 96, 7], [-9, 60, 6.6], [55, 80, 7],
+  [-25, 9, 6.4], [-17.4, 23, 7.2], [-0.6, 14, 6.4], [4.2, 9, 5.8], [9.6, 4.9, 5.6], [15, 6.4, 6.6], [26.4, 4.7, 6], [-31, 5.6, 5.8], [29.5, 7, 6.4], [38, 4.8, 5.8], [12.6, -5.2, 4.4], [24.4, -4.4, 5.4], [44, 7, 6], [-19.6, 8, 5.6], [7, 52, 6.5], [31, 74, 7], [35, 66, 6.4], [13, 96, 7], [-9, 60, 6.6], [55, 80, 7],
 ];
 /** Trunk and fronds of palm i as curves in the world */
 function palmBones(i, t, wind) {
@@ -196,7 +197,7 @@ function palmShadows(ctx, t, v, wind) {
       trace(c, limb(trunk.map(flat), [0.13 * q * thin, 0.11 * q * thin, 0.09 * q * thin], 10));
       for (const frond of fronds) trace(c, limb(frond.map(flat), [0.05 * q * thin, 0.24 * q * thin, 0.2 * q * thin, 0.02 * q * thin], 12));
     });
-  }, 'rgba(22,34,92,.42)');
+  }, 'rgba(14,20,66,.6)');
 }
 function palm(ctx, t, v, i, wind) {
   if (!seen(v, i)) return;
@@ -239,7 +240,7 @@ function house(ctx, t, v, { glow = 0, open = 0 }) {
   ctx.translate(left, foot);
   ctx.scale(1, Math.max(0.001, v.level));
   scaled(ctx, 0, 0, q, (c) => {
-    form(c, [[0, 0], [10, 0], [10, -wall], [0, -wall]], '#e5e0e6', sh(10.4, 0, 2, 0, '#fff3d6', 0.95), sh(-0.6, 0, 4.4, 0, '#9d9cc6', 0.75), sh(0, -wall - 0.1, 0, -wall + 0.9, '#8a8ab6', 0.7), (k) => {
+    form(c, [[0, 0], [10, 0], [10, -wall], [0, -wall]], '#8d7a99', sh(10.4, 0, 4.4, 0, '#f8cc94', 0.9), sh(-0.6, 0, 6, 0, '#3b3a70', 0.88), sh(0, -wall - 0.1, 0, -wall + 1.1, '#433f72', 0.85), (k) => {
       k.fillStyle = 'rgba(96,98,156,.25)';
       for (let y = 0.24; y < wall; y += 0.24) k.fillRect(0, -y, 10, 0.028);
     });
@@ -253,11 +254,11 @@ function house(ctx, t, v, { glow = 0, open = 0 }) {
     form(c, [[4.15, -0.14], [5.85, -0.14], [5.85, -0.28], [4.15, -0.28]], '#bdbcd6');
   });
   ctx.restore();
-  roof([[x0 - 0.55, wall - 0.25, z0 - 0.6], [x1 + 0.55, wall - 0.25, z0 - 0.6], [x1 + 0.5, ridge, middle], [x0 - 0.5, ridge, middle]], '#6576b2', (c) => {
+  roof([[x0 - 0.55, wall - 0.25, z0 - 0.6], [x1 + 0.55, wall - 0.25, z0 - 0.6], [x1 + 0.5, ridge, middle], [x0 - 0.5, ridge, middle]], '#4b5a96', (c) => {
     const [ax, ay] = v.put(x1, ridge, middle);
     const [bx, by] = v.put(x0, wall, z0);
-    sh(ax, ay, mix(ax, bx, 0.8), by, '#ffdfae', 0.85)(c);
-    sh(bx, by, mix(bx, ax, 0.4), ay, '#33427e', 0.8)(c);
+    sh(ax, ay, mix(ax, bx, 0.6), by, '#f3c894', 0.75)(c);
+    sh(bx, by, mix(bx, ax, 0.5), ay, '#263468', 0.85)(c);
     c.strokeStyle = 'rgba(38,46,98,.3)';
     c.lineWidth = Math.max(1, 0.035 * q);
     c.beginPath();
@@ -651,14 +652,14 @@ function rainWall(ctx, t, x, foot, flash = 0) {
   if (x < -260) return;
   const edge = Array.from({ length: 34 }, (_, i) => [rainEdge(x, i * 34 - 20, t), i * 34 - 20]);
   const body = [[-60, -40], ...edge, [-60, H + 40]];
-  form(ctx, body, '#0d1540', sh(x + 260, 0, x - 420, 0, '#3f4f94', 0.75), sh(0, -80, 0, 460, '#070b2a', 0.85), flash > 0 ? orb(x - 330, 420, 620, '#aebcf4', 0.7 * flash) : null, (c) => {
+  form(ctx, body, '#1a2560', sh(x + 200, 0, x - 380, 0, '#6f87d2', 0.8), sh(x - 1000, 0, x - 200, 0, '#141d56', 0.8), sh(0, -80, 0, 420, '#121b52', 0.8), flash > 0 ? orb(x - 330, 420, 620, '#aebcf4', 0.7 * flash) : null, (c) => {
     c.globalAlpha *= 0.8;
-    for (const k of [0, 1]) for (const dy of [-1300, 0]) c.drawImage(drops(), x - 860 - 40 * k - (((t * 1500 + 500 * k) % 1300) * 0.2), ((t * 1500 + 500 * k) % 1300) + dy, 900, 1300);
+    for (let left = x - 860; left > -960; left -= 880) for (const k of [0, 1]) for (const dy of [-1300, 0]) c.drawImage(drops(), left - 40 * k - (((t * 1500 + 500 * k) % 1300) * 0.2), ((t * 1500 + 500 * k) % 1300) + dy, 900, 1300);
   });
   // the shelf of cloud above it: the outer billows are small and lie behind, the inner ones are large and lie in front
   for (const { y, r, inside, shade, late } of BILLOWS) {
     const cx = rainEdge(x, y, t) - inside + 6 * Math.sin(t * 0.7 + late);
-    form(ctx, (c) => c.ellipse(cx, y, 1.16 * r, 0.86 * r, 0, 0, 7), mixHex('#141c50', '#232f70', shade), sh(cx + 1.1 * r, y - 0.7 * r, cx - 0.3 * r, y + 0.2 * r, '#8c9edc', 0.55), sh(cx - 0.6 * r, y + 1.1 * r, cx + 0.1 * r, y, '#0f1644', 0.9));
+    form(ctx, (c) => c.ellipse(cx, y, 1.16 * r, 0.86 * r, 0, 0, 7), mixHex('#222d72', '#36459a', shade), sh(cx + 1.1 * r, y - 0.7 * r, cx - 0.3 * r, y + 0.2 * r, '#c3cff4', 0.7), sh(cx - 0.6 * r, y + 1.1 * r, cx + 0.1 * r, y, '#141c58', 0.9));
   }
   for (let i = 0; i < 9; i++) { // spray where it hits the ground
     const u = (t * 1.3 + i * 0.37) % 1;
@@ -668,8 +669,8 @@ function rainWall(ctx, t, x, foot, flash = 0) {
 
 // ── the picture ──
 const lin1 = (u) => u;
-/** v = the camera, seven 0..1 = the number on the shell */
-function sceneCoast(ctx, t, s, v = eye(lens(t, s)), seven = 1) {
+/** v = the camera, seven 0..1 = the number on the shell, rain = x of the foot of the rain while it still comes in */
+function sceneCoast(ctx, t, s, v = eye(lens(t, s)), seven = 1, rain = null) {
   const m = when(s);
   const sunk = q4(lin(m.sink, m.inside, t));
   const night = 1 - sunk; // outside of the strip it is still dark
@@ -703,8 +704,8 @@ function sceneCoast(ctx, t, s, v = eye(lens(t, s)), seven = 1) {
   order.sort((a, b) => b.z - a.z).forEach(({ draw }) => draw());
   if (swapped >= 1) turtle(ctx, t, v, standing(t, s), gait(t, s, v, seven));
   if (night > 0) stripOfDay(ctx, t, s, v, sunk);
-  const wall = wallFoot(t, s, sunk);
-  if (t < m.above && wall > -300) rainWall(ctx, t, wall - 700 * s2(lin(m.rise, m.above, t)), v.put(0, 0, 8)[1], Math.max(0, ring(t - s.w('gain') + 0.1, 1.2, 5)));
+  const wall = rain ?? wallFoot(t, s, sunk);
+  if (t < m.above && wall > -300) rainWall(ctx, t, wall - 700 * s2(lin(m.rise, m.above, t)), v.put(0, 0, 8)[1], s2(lin(-0.1, 0.12, t - s.w('gain'))) * Math.max(0, ring(t - s.w('gain') + 0.1, 1.2, 5)));
 }
 /** x of the foot of the rain on screen: it creeps up to the house, the day pushes it back */
 function wallFoot(t, s, sunk) {
@@ -719,12 +720,12 @@ function stripOfDay(ctx, t, s, v, sunk) {
   const reach = down < 1 ? mix(-40, foot + 30, c3i(down)) : H + 40;
   const [left, right] = [mix(612, -300, sunk), mix(1118, W + 400, sunk)];
   const dark = my.sheet(2, (c) => {
-    c.fillStyle = '#34427f';
+    c.fillStyle = '#4d60ae';
     c.fillRect(0, 0, W, H);
     const sky = c.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, 'rgba(6,10,44,.55)');
-    sky.addColorStop(0.72, 'rgba(38,50,112,.2)');
-    sky.addColorStop(1, 'rgba(6,10,44,.5)');
+    sky.addColorStop(0, 'rgba(8,13,54,.55)');
+    sky.addColorStop(0.6, 'rgba(70,88,168,.1)');
+    sky.addColorStop(1, 'rgba(8,13,54,.5)');
     c.fillStyle = sky;
     c.fillRect(0, 0, W, H);
     c.globalCompositeOperation = 'destination-out';
@@ -736,30 +737,31 @@ function stripOfDay(ctx, t, s, v, sunk) {
   ctx.drawImage(dark, 0, 0);
   ctx.restore();
   ctx.save();
-  ctx.globalAlpha *= 0.24 * (1 - sunk);
+  ctx.globalAlpha *= 0.16 * (1 - sunk);
   ctx.drawImage(dark, 0, 0);
   ctx.restore();
   const lamp = 1 - lin(0, 0.5, sunk);
   if (lamp > 0) lampLight(ctx, v, down > 0 ? right : 0, lamp);
   if (down <= 0) return;
-  for (const x of [left, right]) { // its edges shine into the dark
-    halo(ctx, x, reach / 2, 330, '#ffe9b4', 0.5 * (1 - sunk), { flat: 2.6, grain: 0.7 });
-    form(ctx, [[x - 3, -40], [x + 3, -40], [x + 3, reach], [x - 3, reach]], rgba('#fff8e0', 0.95));
-  }
-  if (down < 1) form(ctx, [[left, reach - 7], [right, reach - 7], [right, reach + 3], [left, reach + 3]], '#fff8e0');
-  // the words stand in the sky of that day
-  const zoom = v.k / 27;
-  const [mx, my0] = [(612 + 1118) / 2, 430];
+  // the words stand in the sky of that day, dark on the bright morning
+  const zoom = v.k / FAR.k;
+  const [mx, my0] = [(612 + 1118) / 2, 400];
   const [dx, dy] = v.put(...DOOR);
-  scaled(ctx, dx + (mx - 1262) * zoom, dy + (my0 - 806) * zoom, zoom, (c) => {
+  scaled(ctx, dx + (mx - FAR.px[0]) * zoom, dy + (my0 - FAR.px[1]) * zoom, zoom, (c) => {
     c.beginPath();
     c.rect(612 - mx, -900, 1118 - 612, 900 + (reach - my0));
     if (sunk <= 0) c.clip();
+    if (sunk < 1) halo(c, 0, -40, 520, '#ffe7b0', 0.9 * (1 - sunk), { grain: 0.3, op: 'source-over' });
     const drop = -(1 - c3i(down)) * 500;
-    type(c, '+1', -6, 40 + drop, { size: 330, align: 'center', color: '#17348a' });
+    type(c, '+1', -6, 40 + drop, { size: 350, align: 'center', color: '#1b2c74' });
     const day = lin(s.w('day') - 0.1, s.w('day') + 0.24, t);
-    if (day > 0) type(c, 'DAY', 8, 178 + 30 * (1 - bk(day, 1.5)), { size: 118, font: 'sans', weight: 600, sp: 16, align: 'center', color: '#17348a', a: clamp(2 * day) });
+    if (day > 0) type(c, 'DAY', 8, 178 + 30 * (1 - bk(day, 1.5)), { size: 122, font: 'sans', weight: 700, sp: 16, align: 'center', color: '#1b2c74', a: clamp(2 * day) });
   });
+  for (const x of [left, right]) { // its edges shine into the dark
+    halo(ctx, x, reach / 2, 250, '#ffe9b4', 0.42 * s2(lin(0.05, 0.75, down)) * (1 - sunk), { flat: 3.2, grain: 0.35 });
+    form(ctx, [[x - 4, -40], [x + 4, -40], [x + 4, reach], [x - 4, reach]], rgba('#fff8e0', 0.95));
+  }
+  if (down < 1) form(ctx, [[left, reach - 8], [right, reach - 8], [right, reach + 3], [left, reach + 3]], '#fff8e0');
 }
 /** Metres the turtle has walked, and where she stands once the car is gone */
 const strolled = (t, s) => 0.16 * Math.min(t - when(s).swap, when(s).stop - when(s).swap);
@@ -785,7 +787,7 @@ function turning(ctx, t, s, v, u, carPicture) {
   ctx.restore();
   if (u < 0.8) {
     ctx.save();
-    ctx.globalAlpha *= 1 - lin(0.45, 0.8, u);
+    ctx.globalAlpha *= s2(lin(0, 0.3, u)) * (1 - lin(0.45, 0.8, u)); // it grows out of the car, not over it
     form(ctx, shape, mixHex(PAINT.base, '#4f8a72', u), sh(cx + 2.2 * q, cy - q, cx - 0.6 * q, cy + 0.3 * q, PAINT.lit, 0.8), sh(cx - 2.4 * q, cy + q, cx, cy, PAINT.dark, 0.6));
     ctx.restore();
   }
@@ -798,47 +800,34 @@ function turning(ctx, t, s, v, u, carPicture) {
   }
 }
 
-/** 3.14 → 3.15: the rim of the storm comes at us and stands there as a wall of rain, the land folds down until we see a small house from the side */
+/** 3.14 → 3.15: we dive at the rim of the storm, its rain rolls over the whole picture and draws back to the left. Where the map was stands a small house now */
 export const rimToWall = (next) => ({
   k: 'fn',
-  lead: 0.42,
-  dur: 1.15,
+  lead: 0.5,
+  dur: 1.3,
   fn(ctx, u, before, after, t, s) {
-    const dive = lin(0, 0.72, u);
-    const fold = s2(lin(0.3, 1, u));
-    if (fold < 1) {
-      intoTheRim(ctx, dive ** 1.3, t, s, [820, 620]);
-      ctx.save();
-      ctx.globalAlpha *= 0.76 * s2(lin(0.1, 0.62, u));
-      ctx.fillStyle = '#121b4c';
-      ctx.fillRect(0, 0, W, H);
-      ctx.restore();
+    const all = W + 520; // so far to the right the rain covers everything, with every wave of its edge
+    if (u < 0.46) {
+      intoTheRim(ctx, lin(0, 0.62, u) ** 1.3, t, s, [820, 620]);
+      rainWall(ctx, t, mix(-300, all, lin(0.04, 0.46, u) ** 1.25), 820);
+      return;
     }
-    if (fold <= 0) return;
-    const lift = -(H + 260) * (1 - fold);
-    ctx.drawImage(my.sheet(0, (c) => sceneCoast(c, t, next)), 0, lift);
-    if (fold >= 1) return;
-    const seam = ctx.createLinearGradient(0, lift + H - 300, 0, lift + H + 320); // the two worlds meet in the dark
-    seam.addColorStop(0, 'rgba(12,20,60,0)');
-    seam.addColorStop(0.45, 'rgba(12,20,60,1)');
-    seam.addColorStop(0.55, 'rgba(12,20,60,1)');
-    seam.addColorStop(1, 'rgba(12,20,60,0)');
-    ctx.globalAlpha *= 1 - lin(0.9, 1, fold);
-    ctx.fillStyle = seam;
-    ctx.fillRect(0, lift + H - 300, W, 620);
+    const v = eye(lens(t, next));
+    sceneCoast(ctx, t, next, v, 1, mix(all, wallFoot(t, next, 0), s2(lin(0.46, 1, u))));
   },
 });
 
 /**
  * Dives into the pattern of her shell, u 0..1. Returns where a spot of it lies on screen: (along −1 tail … 1 head, across −1 our rim … 0 the spine … 1) => [x, y].
- * Around the middle of the picture the furrows between the plates are 60 px wide at the end
+ * Around the middle of the picture the furrows between the plates are 60 px wide at the end.
+ * ctx = null only tells where the spots lie. Never pass a spare canvas instead: nobody shows it, so it keeps every stroke of every frame, gigabytes of them
  */
 export function intoTheShell(ctx, u, t, s) {
   const x = standing(t, s);
   const [px, py, pz] = onShell(-0.2, -0.3);
   const spot = [x + px, py - 0.075, pz];
   const v = eye(between(seenFrom(lens(t, s), spot), { at: spot, px: [900, 520], k: 3400, d: 1, pitch: 0.95 }, u));
-  sceneCoast(ctx, t, s, v, 1 - lin(0.1, 0.6, u));
+  if (ctx) sceneCoast(ctx, t, s, v, 1 - lin(0.1, 0.6, u));
   const put = turtlePut(v, x, 1, 0, 0.075);
   return (along, across) => put(...onShell(along, across)).slice(0, 2);
 }
