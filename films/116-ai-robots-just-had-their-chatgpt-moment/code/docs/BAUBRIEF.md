@@ -129,3 +129,13 @@ Die Bildliste sagt, **was** zu sehen ist. Aufteilung, Blickwinkel, Tiefe und Vor
 - Zum Wiederbenutzen: `lib/hook.mjs` (“Never.”, Apfelschale, Schublade von oben, fremde Wohnung, Fernsehzimmer), `lib/s4.mjs` (`pepperMill`, `flight`, `wander`, `platter`, `falling`, `boulder`), `lib/hook-parts.mjs` (`settled` für Übergänge ohne Sprung an den Rändern).
 - **Nach einem harten Schnitt an einer Werbepause** bekommt der erste Shot ein `pre` bis zur Marke `T.MR(n)`, sonst läuft das alte Bild weiter. 6.01: `pre` ab `T.MR(3)`.
 - Jeder Zeile mit einem Bild über 250 ms (1080p) früh nachgehen: ruhende Ebenen einmal malen und einfrieren.
+- Fertig gebaut ist jetzt auch: Station 1, 2, 6, 7. Weitere Helfer: `eye`/`eyeBetween` (Kamera mit Blickwechsel) und `roundJoin` (rundes Ding wird rundes Ding) aus `lib/s1.mjs` · `creeping`/`crept` (langsame Fahrt) aus `lib/s2.mjs` · `flight` aus `lib/s6-fly.mjs` (sauberer als das in `lib/s4.mjs`) · `withLegs`, `armTo`, `layFlat`, `nameTag`, `puffs`, `dateEgg` aus `lib/s6.mjs` · `GOLD`, `screw`, `springOf` aus `lib/s7.mjs`.
+
+## Lehren aus den ersten Kritiken (28.12.)
+- Jede Szene braucht einen Ort, eine Handlung und ein Ding mit Gewicht. Ein Ding auf einem Verlauf fällt neben den gebauten Räumen sofort ab.
+- Kein Standbild: Eine sehr langsame Fahrt oder wanderndes Licht löst Stillstand, ohne dass etwas zappelt. Stillstand laut `pruefen.py` höchstens 2,7 %.
+- Ein Schild kommt mit seinem Wort und hängt nie vorher leer. Arme immer bis über den Bildrand zeichnen. Was zerbricht, bricht aus seinem eigenen Umriss. Dinge landen auf etwas, statt zu schweben.
+- Zusammengesetzte Figuren nicht über `globalAlpha` einblenden (Nähte), sondern mit einer wachsenden Maske. `globalAlpha` innerhalb von `form(..., fn)` wirkt nicht auf die Farbe, vorher setzen.
+- Ein Ellbogen wechselt die Knickrichtung nur am gestreckten Arm. Abdunkeln und Aufhellen überlappen, sonst entsteht ein schwarzes Bild.
+- Farben, die sich in jedem Bild ändern, bauen jedes Mal neues Korn: in wenigen Stufen wechseln, ruhende Flächen mit `art` einfrieren. Nichts nach Bildposition weglassen, solange die Kamera fährt.
+- Bekannt an den übernommenen Dateien: `robotF` mit `crouch` drückt die Knie nach innen (besser die ganze Figur stauchen) · das Ohr springt, wenn der Kopf durch die Mitte dreht (Kopf nicht durch 0 drehen oder den Moment verdecken) · `robotT` kennt 'hover' nicht, `robotS` kennt 'grab' nicht · `nod` ist bei Personen positiv = hoch, beim Roboter positiv = runter · der Schatten von `dish`, `cutlery`, `place` ist schon hoch in der Luft voll da · `lunchbox` verliert beim Öffnen den Griff (`lidGrip` in Station 7).
