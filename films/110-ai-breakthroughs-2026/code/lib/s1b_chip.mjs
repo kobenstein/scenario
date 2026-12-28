@@ -128,10 +128,11 @@ export function nightCity(ctx, t, when) {
     const [x, y, k] = cam.put([AVES[i], 0.05, Z]);
     const pop = 1 + 0.8 * Math.exp(-7 * since) * Math.sin(Math.min(1, since * 7) * 3.14);
     const r = 0.23 * k * pop * Math.min(1, since * 12) * (1 + 0.05 * Math.sin(t * 2.2 + n));
-    if (n === 3 && one.u > 0) return;
-    goldCell(ctx, x + 3 * Math.sin(t * 1.4 + n), y + 2 * Math.cos(t * 1.2 + n), r, t + n, 1);
+    const away = n === 3 && one.u > 0; // this one comes to us, only its light is left for a moment
+    const left = away ? 1 - s2(lin(0, 0.3, one.u)) : 1;
+    if (!away) goldCell(ctx, x + 3 * Math.sin(t * 1.4 + n), y + 2 * Math.cos(t * 1.2 + n), r, t + n, 1);
     // its light lies in the channel
-    halo(ctx, x, y, 1.6 * k, GOLD.base, 0.45, { flat: 0.6 });
+    if (left > 0) halo(ctx, x, y, 1.6 * k, GOLD.base, 0.45 * left, { flat: 0.6 });
   });
   ctx.restore();
   // the count
@@ -143,7 +144,8 @@ export function nightCity(ctx, t, when) {
     halo(ctx, 250, 260, 380, '#03202b', 0.85 * out, { op: 'source-over' });
     ctx.save(); ctx.globalAlpha *= out * Math.min(1, (t - when.lights[0]) * 12); ctx.translate(250, 260); ctx.scale(s, s); type(ctx, String(n), 0, 130, { size: 400, align: 'center', color: GOLD.light }); ctx.restore();
   }
-  if (one.u > 0) { ctx.save(); ctx.translate(960, 470); ctx.scale(mix(z, 1, one.u), mix(z, 1, one.u)); ctx.translate(-960, -470); goldCell(ctx, one.x, one.y, one.r * (1 + 0.012 * Math.sin(t * 2.4)), t); ctx.restore(); }
+  // it leaves exactly where it lay, with the turn and the drift of the city
+  if (one.u > 0) { const still = 1 - one.u; ctx.save(); ctx.translate(960, 470); ctx.scale(mix(z, 1, one.u), mix(z, 1, one.u)); ctx.rotate(mix(-0.012, 0.016, u) * still); ctx.translate(-960 - 16 * u * still, -470); goldCell(ctx, one.x + 3 * Math.sin(t * 1.4 + 3) * still, one.y + 2 * Math.cos(t * 1.2 + 3) * still,one.r * (1 + 0.012 * Math.sin(t * 2.4)), t); ctx.restore(); }
 }
 /** 1.53 ⇒ 1.54: the tracks of the rain on the glass get wider and are the channels of the chip */
 export const tracksToStreets = (clock) => way(0.55, 1.35, (ctx, u, { t, s }) => {

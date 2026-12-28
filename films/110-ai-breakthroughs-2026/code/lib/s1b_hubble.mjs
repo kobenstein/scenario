@@ -169,10 +169,10 @@ function falling(ctx, t, when, i, top) {
   ctx.restore();
 }
 
-/** window: what is to be seen in the dormer, drawn by the way in */
-export function hubble(ctx, t, when, { window: pane = null, last = true } = {}) {
-  const share = lin(when.start, when.end, t);
-  const cam = { x: mix(-26, 26, share), y: mix(26, -10, share), z: mix(1, 1.035, share) };
+const drifting = (t, when) => { const share = lin(when.start, when.end, t); return { x: mix(-26, 26, share), y: mix(26, -10, share), z: mix(1, 1.035, share) }; };
+/** window: what is to be seen in the dormer, drawn by the way in. bars 0..1 = how much of the cross of the window and of the glow round it is there */
+export function hubble(ctx, t, when, { window: pane = null, last = true, bars = 1 } = {}) {
+  const cam = drifting(t, when);
   layer(ctx, cam, 0.25, (c) => { c.drawImage(night(), -120, -100); c.drawImage(stars(), -100, 0); });
   const [tx, ty, turn, size] = orbit(t, when);
   layer(ctx, cam, 0.45, (c) => {
@@ -205,10 +205,9 @@ export function hubble(ctx, t, when, { window: pane = null, last = true } = {}) 
   layer(ctx, cam, 1, (c) => {
     c.drawImage(house(), 60, 500, 1100, 700);
     inside(c, box(x, y, w, h), (q) => { if (pane) pane(q); else form(q, box(x - 4, y - 4, w + 8, h + 8), '#ffd28c', sh(x, y + h, x + w, y, '#c97b36', 0.7), orb(...lamp2, 54, '#fff4cf', 0.9)); });
-    form(c, box(x + w / 2 - 2.5, y, 5, h), '#1d2766');
-    form(c, box(x, y + h * 0.42, w, 5), '#1d2766');
+    if (bars > 0) { form(c, box(x + w / 2 - 2.5 * bars, y, 5 * bars, h), '#1d2766'); form(c, box(x, y + h * 0.42 + 2.5 * (1 - bars), w, 5 * bars), '#1d2766'); }
     form(c, box(x - 12, y + h, w + 24, 9), '#5166c0', sh(0, y + h, 0, y + h + 9, AMBER.light, 0.7));
-    halo(c, ...lamp2, 210, AMBER.base, 0.5 + 0.06 * Math.sin(t * 7.3));
+    halo(c, ...lamp2, 210, AMBER.base, (0.5 + 0.06 * Math.sin(t * 7.3)) * bars);
     c.drawImage(garden(), -100, 900);
     pile(c, have, settle);
     const top = PILE.foot - have * PILE.step;
@@ -229,20 +228,27 @@ export function hubble(ctx, t, when, { window: pane = null, last = true } = {}) 
 
 /** 1.38 ⇒ 1.39: the room with the bunk bed shrinks into the dormer window of your house, its torch shines out of it into the sky */
 export const outOfTheDormer = way(0.5, 1.35, (ctx, u, { before, t, next }) => {
-  const v = q4(u);
   const { x, y, w, h } = WINDOW;
   const when = hubbleTimes(next);
   const pane = still(2, before);
-  // the picture covers the window: its middle on the middle of the pane
-  const k = Math.max(w / W, h / H) * 1.0;
-  const size = grow(1 / k, 1, v);
   const [cx, cy] = [x + w / 2, y + h / 2];
-  const at = [mix(W / 2, cx, s2(lin(0.0, 1, v))), mix(H / 2, cy, s2(lin(0.0, 1, v)))];
+  const cam = drifting(t, when);
+  const spot = [W / 2 + cam.z * (cx - W / 2 - cam.x), H / 2 + cam.z * (cy - H / 2 - cam.y)]; // where the middle of the pane is on the picture
+  // first the frame of the window comes in from outside while the room stays as it is, then both get smaller together
+  const k = Math.max(w / W, h / H); // the room in the window
+  const full = 1 / k / cam.z; // so large the room fills the picture
+  const size = grow((W / w) * 1.03, 1, 1 - (1 - u) ** 2.4);
+  const share = (1 + (full / size) ** 6) ** (-1 / 6);
+  const own = k * share * (full / size);
+  const v = s2(lin(0, 1, (1 - share) / (1 - 1 / full)));
+  const at = [mix(W / 2, spot[0], v), mix(H / 2, spot[1], v)];
   const show = lin(0.75, 1, u);
   placed(ctx, (c) => hubble(c, t, when, {
+    bars: s2(lin(0, 0.22, u)),
     window: (q) => {
-      q.drawImage(pane, cx - (W * k) / 2, cy - (H * k) / 2, W * k, H * k);
+      form(q, box(x - 4, y - 4, w + 8, h + 8), '#2b2416');
+      q.drawImage(pane, cx - (W * own) / 2, cy - (H * own) / 2, W * own, H * own);
       if (show > 0) { q.save(); q.globalAlpha *= show; form(q, box(x - 4, y - 4, w + 8, h + 8), '#ffd28c', sh(x, y + h, x + w, y, '#c97b36', 0.7), orb(cx + 6, y + 40, 54, '#fff4cf', 0.9)); q.restore(); }
     },
-  }), size, [cx, cy], at);
+  }), size, spot, at);
 });
