@@ -201,9 +201,10 @@ function openCountry(ctx, S) {
   }
   const horizon = S.Y(0, 90);
   const top = Math.max(-600, horizon);
+  const low = Math.max(H, ctx.canvas.height); // on the way into 3.06 the page is taller than the picture
   ctx.save();
   ctx.beginPath();
-  ctx.rect(0, top - 1, W, H - top + 2);
+  ctx.rect(0, top - 1, W, low - top + 2);
   ctx.clip();
   ctx.drawImage(valleyGround(), -100, Math.max(horizon, -640));
   ctx.restore();

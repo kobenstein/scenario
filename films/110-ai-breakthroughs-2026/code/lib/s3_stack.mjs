@@ -267,20 +267,26 @@ function doctor(ctx, cam, t, m) {
   const nod = kf(t, [[m.pull - 0.4, 0.1], [m.pull, -0.5, s2], [m.pull + 1.5, -0.62], [m.careful - 0.3, -0.05, s2]]);
   const look = kf(t, [[m.pull - 0.4, 0.1], [m.pull, -0.62, s2], [m.pull + 1.2, -0.3, s2], [m.careful - 0.2, 0.3, s2]]);
   personF(ctx, x, y, h, { ...WHO.doctor, t, sit: 1, arms: 'none', turn: look, nod, l: 1, r: 0.25, shade: 0.8, lean: -12 * u.out });
-  // her left hand with the sandwich, on our right
+  // Her left arm, on our right: the elbow rests beside her on the desk, the forearm lies across to the sandwich in front of her, and for the bite only the forearm comes up
   scaled(ctx, x, y, h / 1000, (c) => {
-    const rest = [226, -590];
-    const at = [mix(rest[0], 104, bite), mix(rest[1], -636, bite)];
+    const waiting = 7 * Math.sin(t * 1.3) + 10 * u.out;
+    const at = [mix(112, 92, bite), mix(-476 + waiting, -628, bite)];
+    const elbow = [mix(224, 212, bite), mix(-392, -404, bite)];
+    const away = Math.atan2(at[1] - elbow[1], at[0] - elbow[0]); // along the forearm
+    const wrist = [at[0] - 26 * Math.cos(away), at[1] - 26 * Math.sin(away)];
+    const [coat, lit, deep] = COAT.coat;
+    form(c, limb([[98, -552], [mix(98, elbow[0], 0.55) + 22, mix(-552, elbow[1], 0.5)], elbow], [48, 47, 44], 34), coat, sh(262, -470, 176, -455, lit, 0.7), sh(70, -430, 176, -500, deep, 0.85), sh(200, -360, 190, -450, deep, 0.6));
     c.save();
-    c.translate(at[0] - 34, at[1] - 26);
-    c.rotate(mix(0.05, -0.12, bite));
+    c.translate(at[0] - 32, at[1] - 28);
+    c.rotate(mix(0.03, -0.12, bite));
     c.scale(-0.44, 0.44);
     c.drawImage(sandwich(t > m.careful + 0.02 ? 2 : 1), -185, -105, 370, 210);
     c.restore();
-    const elbow = [mix(250, 214, bite), mix(-398, -404, bite)];
-    const wrist = [at[0] + 6, at[1] + 24];
-    form(c, limb([[98, -552], elbow, wrist], [48, 45, 29], 40), COAT.coat[0], sh(300, 0, 190, 0, COAT.coat[1], 0.8), sh(60, -380, 170, -500, COAT.coat[2], 0.7));
-    handShape(c, COAT, at[0], at[1], mix(-1.75, -2.0, bite), 1, 1, -1);
+    const [nx, ny] = [Math.sin(away), -Math.cos(away)]; // across the forearm, towards the lower side
+    form(c, limb([[elbow[0] + 8 * nx, elbow[1] + 8 * ny], [wrist[0] + 10 * nx, wrist[1] + 10 * ny]], [46, 31], 30), 'rgba(16,34,40,.35)');
+    form(c, limb([elbow, wrist], [45, 29], 34), coat, sh(elbow[0] - 50 * nx, elbow[1] - 50 * ny, elbow[0] + 6 * nx, elbow[1] + 6 * ny, lit, 0.85), sh(elbow[0] + 48 * nx, elbow[1] + 48 * ny, elbow[0] - 6 * nx, elbow[1] - 6 * ny, deep, 0.75));
+    form(c, limb([[wrist[0] - 7 * Math.cos(away), wrist[1] - 7 * Math.sin(away)], [wrist[0] + 5 * Math.cos(away), wrist[1] + 5 * Math.sin(away)]], [30, 29], 14), coat, sh(wrist[0] - 34 * nx, wrist[1] - 34 * ny, wrist[0] + 20 * nx, wrist[1] + 20 * ny, lit, 0.9)); // the cuff
+    handShape(c, COAT, at[0], at[1], away, 1, 1, -1);
   });
   return { x, y, h, u, aside };
 }

@@ -1,6 +1,6 @@
 // Place nine, rows 3.06 to 3.09: the bathroom scale at our feet, the coat with nobody in it, the core of an atom, the hand full of light.
 import {
-  art, bk, blob, c3i, circlePts, clamp, form, H, halo, kf, lin, limb, memo, mix, mixHex, orb, orbIn, orbitStage, osc, plate, prng, q4, ring, rgba, rrPts, s2, scaled, sh, soft, spline, trace, type, W, zoomTo,
+  art, bk, blob, c3i, canvas, circlePts, clamp, form, H, halo, kf, lin, limb, memo, mix, mixHex, orb, orbIn, orbitStage, osc, plate, prng, q4, ring, rgba, rrPts, s2, scaled, sh, soft, spline, trace, type, W, zoomTo,
 } from '../../../../bausatz/index.mjs';
 import { drop, hand, handAt, handPath, makeThing, mixPose, POSE, space, turnedBody } from '../../../../bausatz/hands.mjs';
 import { GOLD, WHO } from './look.mjs';
@@ -409,23 +409,34 @@ function sceneScale(ctx, t, s, { spread = 0, coat = 1 } = {}) {
 }
 
 /** 3.05 → 3.06: we look down. The snow at our feet draws together until it is a bath mat */
+const MORE_SNOW = 150; // px of the winter picture below its lower edge, so that its snow and its legs reach under the rim of the mat
+const tallPage = memo('winter page, taller', () => canvas(W, H + MORE_SNOW));
 export const snowToMat = (next) => ({
   k: 'fn',
   lead: 0.42,
   dur: 1.15,
   fn(ctx, u, before, after, t) {
     const tilt = s2(lin(0, 0.66, u));
-    const down = (H + 275) * tilt; // the snow has to start below the picture
-    ctx.drawImage(my.sheet(0, before), 0, -down);
+    const down = (H + 275) * tilt; // the mat has to start below the picture
     const edge = H + 275 - down;
+    const rim = Array.from({ length: 67 }, (_, i) => [i * 30 - 30, edge - 210 - 34 * Math.sin((i * 30 - 30) * 0.0052 + 0.8) - 12 * Math.sin((i * 30 - 30) * 0.017)]);
+    const [winter, c] = tallPage;
+    c.reset();
+    before(c);
+    ctx.drawImage(winter, 0, -down);
     ctx.save();
-    ctx.translate(0, edge);
+    ctx.lineJoin = 'round';
+    for (const [wide, a] of [[74, 0.1], [48, 0.13], [24, 0.18]]) { // the thick wool throws its shade on the snow
+      ctx.strokeStyle = rgba('#0a1440', a);
+      ctx.lineWidth = wide;
+      ctx.beginPath();
+      trace(ctx, rim, false);
+      ctx.stroke();
+    }
     ctx.beginPath();
-    ctx.moveTo(-10, H + 200);
-    for (let x = -10; x <= W + 20; x += 30) ctx.lineTo(x, -210 - 34 * Math.sin(x * 0.0052 + 0.8) - 12 * Math.sin(x * 0.017));
-    ctx.lineTo(W + 10, H + 200);
-    ctx.closePath();
+    trace(ctx, [...rim, [W + 60, 2 * H + 500], [-60, 2 * H + 500]]);
     ctx.clip();
+    ctx.translate(0, edge);
     sceneScale(ctx, t, next, { spread: 1 - s2(lin(0.38, 1, u)) });
     ctx.restore();
   },

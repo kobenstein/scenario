@@ -427,17 +427,35 @@ export const roofToSea = {
     const way = (SKY + H) * s2(u);
     ctx.drawImage(passingSky(), -40, way - SKY - 350);
     if (way < H) ctx.drawImage(my.sheet(0, before), 0, way);
-    if (way > SKY) {
-      ctx.drawImage(my.sheet(1, after), 0, way - SKY - H);
-      const haze = ctx.createLinearGradient(0, way - SKY, 0, way - SKY - 620); // at the edge of the world
-      haze.addColorStop(0, rgba('#d6e6f2', 1 - lin(0.88, 1, u)));
-      haze.addColorStop(1, rgba('#d6e6f2', 0));
-      ctx.fillStyle = haze;
-      ctx.fillRect(0, way - SKY - 620, W, 620);
-    }
+    const shore = way - SKY; // height at which the sea ends
     ctx.drawImage(bank(1), -190 - 90 * u, 1.16 * way - 330, 2300, 420);
-    ctx.drawImage(wisps(), -120 + 80 * u, way - SKY + 60, 2200, 1000);
-    ctx.drawImage(bank(0), -160 + 120 * u, 1.33 * (way - SKY) - 330, 2300, 420);
+    ctx.drawImage(wisps(), -120 + 80 * u, shore + 60, 2200, 1000);
+    if (shore > -430) {
+      const left = H - shore; // px that the edge still has to sink
+      if (shore > 0) {
+        const sea = my.sheet(1, after);
+        if (left < 160 && left > 0) { // right at the end the water simply goes on below its edge
+          ctx.save();
+          ctx.globalAlpha *= 1 - s2(lin(70, 160, left));
+          ctx.translate(0, 2 * shore);
+          ctx.scale(1, -1);
+          ctx.drawImage(sea, 0, H - 170, W, 170, 0, shore - 170, W, 170);
+          ctx.restore();
+        }
+        ctx.drawImage(sea, 0, shore - H);
+      }
+      // The haze at the edge of the world lies on both sides of it, thickest on the edge itself. It sinks out of the picture together with the edge
+      const thick = s2(lin(0, 460, left));
+      const strength = s2(lin(0, 150, left));
+      for (const reach of [-620 * thick, 430]) {
+        if (Math.abs(reach) < 1) continue;
+        const haze = ctx.createLinearGradient(0, shore, 0, shore + reach);
+        for (const [at, a] of [[0, 1], [0.18, 0.9], [0.45, 0.5], [0.75, 0.13], [1, 0]]) haze.addColorStop(at, rgba('#a9c6e2', a * strength));
+        ctx.fillStyle = haze;
+        ctx.fillRect(0, Math.min(shore, shore + reach), W, Math.abs(reach));
+      }
+    }
+    ctx.drawImage(bank(0), -160 + 120 * u, shore - 250 + 330 * lin(0.62, 1, shore / H) ** 2, 2300, 420); // the day bank rides on the edge and is gone just before it
   },
 };
 
