@@ -106,15 +106,59 @@ const small = (tone, lit) => art(`4b small tent ${tone} ${lit}`, 300, 230, (c) =
   if (lit) halo(c, 0, -20, 150, '#ffb75e', 0.7, { flat: 0.7, grain: 0.3 });
   c.scale(100, 100);
   tent(c, tone, { lit, awake: lit, t: 0 });
+  if (lit) return;
+  c.globalCompositeOperation = 'source-atop'; // the sleeping ones lie in the dark
+  form(c, [[-2, -3], [2, -3], [2, 1], [-2, 1]], rgba('#06182a', 0.46));
 }, 1);
+/** What a lit tent throws onto the grass and its neighbours */
+const glow = () => art('4b camp glow', 640, 440, (c) => { halo(c, 320, 250, 300, '#ffb052', 0.72, { flat: 0.62, grain: 0.3 }); }, 0.5);
+const smallFir = () => art('4b camp fir', 200, 340, (c) => {
+  form(c, (q) => q.ellipse(76, 324, 90, 12, 0, 0, 7), rgba('#040b14', 0.5));
+  const side = (k) => Array.from({ length: 10 }, (_, j) => { const u = Math.floor(j / 2 + 0.5) / 5; return [100 + k * 78 * (0.12 + u * (j % 2 ? 1 : 0.6)), 20 + 290 * Math.min(1, u + (j % 2 ? 0.03 : 0))]; });
+  form(c, [[100, 6], ...side(1), [114, 326], [86, 326], ...side(-1).reverse()], '#0c2833', sh(190, 60, 80, 120, '#5f9c9c', 0.6));
+}, 1);
+const BROOK = { wide: 1.5, x: (z) => 6 + 15 * Math.sin(z * 0.052 + 0.4) + 5 * Math.sin(z * 0.13) };
+const GROVES = [[-19, -31, 6], [31, -23, 5.5], [-6, -62, 8], [46, -58, 9], [-52, -70, 10], [22, -96, 11], [-34, -118, 13], [78, -112, 13]]; // x, z, radius
+/** The first row: the fifth tent, and every fifth one from there */
+const isLit = (k) => ((((k - 4) % 5) + 5) % 5) === 0;
+/** Where the tents and the firs stand. The brook and the groves keep free; exactly every fifth tent of a row is lit */
 const CAMP = memo('4b camp', () => {
   const random = prng(4801);
   const list = [];
-  for (let row = 0; row < 46; row++) for (let k = -58; k < 64; k++) list.push({ row, k, x: k * GAP + (row ? 0.7 * (random() - 0.5) + (row % 2) * 1.4 : 0), z: -row * 3.4 + (row ? 0.8 * (random() - 0.5) : 0), tone: Math.floor(random() * 5), p: random() });
+  for (let row = 0; row < 46; row++) {
+    let standing = 0;
+    for (let k = -58; k < 64; k++) {
+      const wander = Math.min(1, row / 3);
+      const x = k * GAP + wander * (1.7 * (random() - 0.5) + (row % 2) * 1.4);
+      const z = -row * 3.4 + wander * 1.9 * (random() - 0.5) + (row ? 1.5 * Math.sin(k * 0.31 + row * 0.2) : 0);
+      const [tone, p] = [Math.floor(random() * 5), random()];
+      const free = row > 0 && (Math.abs(x - BROOK.x(z)) < BROOK.wide + 1.7 || GROVES.some(([gx, gz, r]) => Math.hypot(x - gx, z - gz) < r));
+      if (!free) list.push({ row, k, x, z, tone, p, lit: row ? (standing + row * 2) % 5 === 0 : isLit(k) });
+      standing += free ? 0 : 1;
+    }
+  }
+  for (const [gx, gz, r] of GROVES) for (let i = 0; i < r * 2.2; i++) { const [a, far] = [random() * 6.283, (r - 1.6) * Math.sqrt(random())]; list.push({ fir: true, x: gx + far * Math.cos(a), z: gz + far * Math.sin(a), high: mix(3, 5.2, random()) }); }
   return list.sort((a, b) => a.z - b.z);
 });
-/** Exactly every fifth one, in each row and over the whole camp */
-const isLit = (row, k) => ((((k - 4 + row * 2) % 5) + 5) % 5) === 0;
+/** The meadow rolls towards the horizon. metres above the first row */
+const hill = (x, z) => lin(9, 34, -z) * (2.1 * Math.sin(z * 0.115 + x * 0.035) + 1.6 * Math.sin(x * 0.075 - z * 0.04 + 1));
+const BANDS = Array.from({ length: 18 }, (_, i) => -160 + i * 9.4);
+const NEAREST = -1.5; // here the meadow ends in front of the first row
+/** One band of the meadow from z0 to the nearer z1, with its piece of the brook. grown 0..1 = how high the hills are */
+function meadow(c, cam, z0, z1, grown) {
+  const at = (x, z, up = 0) => cam.put([x, grown * hill(x, z) + up, z]).slice(0, 2);
+  const wide = 34 - 1.15 * z0;
+  const across = (z) => Array.from({ length: 41 }, (_, i) => at(8.4 + wide * (i / 20 - 1), z));
+  const [back, front] = [across(z0), across(Math.min(z1 + 2, NEAREST))];
+  const [top, low] = [Math.min(...back.map((p) => p[1])), Math.max(...front.map((p) => p[1]))];
+  c.save();
+  c.globalAlpha *= s2(lin(0, 0.3, grown));
+  form(c, [...back, ...front.reverse()], '#143642', sh(1300, top - 6, 1180, mix(top, low, 0.75), '#6fb3a8', 0.32), sh(300, low + 6, 380, mix(top, low, 0.4), '#07182a', 0.6));
+  const run = Array.from({ length: 9 }, (_, i) => mix(z0, Math.min(z1 + 0.4, NEAREST), i / 8));
+  const bank = (side) => run.map((z) => at(BROOK.x(z) + side * BROOK.wide * (0.8 + 0.25 * Math.sin(z * 0.7)), z, 0.02));
+  form(c, [...bank(-1), ...bank(1).reverse()], '#2f7482', sh(1100, 60, 700, 1100, '#c9f2e6', 0.7)); // one light over all pieces, so no seam shows
+  c.restore();
+}
 
 function groundOf(c, cam, rise) {
   const far = cam.put([0, 0, -220])[1];
@@ -141,27 +185,35 @@ export function campScene(ctx, t, s, { landed = 1 } = {}) {
   const alarm = s2(lin(m.wasnt - 0.05, m.wasnt + 0.18, t));
   // the many: they are pitched one after the other while we rise
   if (rise > 0.02) {
-    ctx.save();
-    for (const { row, k, x, z, tone, p } of CAMP) {
-      const pitched = s2(lin(0, 0.12, rise - 0.03 - 0.16 * p));
-      if (!row || pitched <= 0) continue;
-      const [sx, sy, scale, depth] = cam.put([x, 0, z]);
+    const grown = s2(lin(0.14, 0.62, rise));
+    let band = 0;
+    for (const { row, x, z, tone, p, lit, fir, high } of CAMP) {
+      while (band < BANDS.length - 1 && z > BANDS[band]) { if (grown > 0) meadow(ctx, cam, BANDS[band], BANDS[band + 1], grown); band++; }
+      const pitched = fir ? grown : s2(lin(0, 0.12, rise - 0.03 - 0.16 * p));
+      if (row === 0 || pitched <= 0) continue;
+      const [sx, sy, scale, depth] = cam.put([x, grown * hill(x, z), z]);
       if (depth < 1 || sx < -160 || sx > W + 160 || sy > H + 160) continue;
-      const lit = isLit(row, k);
       const size = scale / 100;
       if (size < 0.02) continue;
+      if (fir) { const tall = high * scale * pitched; ctx.drawImage(smallFir(), sx - 0.29 * tall, sy - 0.96 * tall, 0.59 * tall, tall); continue; }
       const on = lit ? s2(lin(0, 0.3, t - (m.b + 0.1 + 0.075 * row * 0.55 + 0.25 * p))) : 0; // one after the other, row by row
       const flat = mix(1, 0.82, rise) * pitched;
       if (on < 1) ctx.drawImage(small(tone, 0), sx - 150 * size, sy - 200 * size * flat, 300 * size, 230 * size * flat);
-      if (on > 0) { ctx.save(); ctx.globalAlpha *= on * (0.94 + 0.06 * Math.sin(t * 2 + p * 9)); ctx.drawImage(small(tone, 1), sx - 150 * size, sy - 200 * size * flat, 300 * size, 230 * size * flat); ctx.restore(); }
+      if (on <= 0) continue;
+      ctx.save();
+      ctx.globalAlpha *= on * (0.94 + 0.06 * Math.sin(t * 2 + p * 9));
+      ctx.drawImage(small(tone, 1), sx - 150 * size, sy - 200 * size * flat, 300 * size, 230 * size * flat);
+      ctx.globalCompositeOperation = 'screen'; // its light lies on the grass and on the neighbours behind it
+      ctx.globalAlpha *= mix(0.35, 0.8, lin(0.06, 0.3, size));
+      ctx.drawImage(glow(), sx - 340 * size, sy - 290 * size, 680 * size, 470 * size);
+      ctx.restore();
     }
-    ctx.restore();
   }
   // the first row, close
   for (let i = -3; i < 9; i++) {
     const [sx, sy, k, depth] = cam.put([tentX(i), 0, 0]);
     if (depth < 0.8 || sx < -k * 1.6 || sx > W + k * 1.6) continue;
-    const fifth = i >= 0 ? i % 5 === 4 : isLit(0, i);
+    const fifth = isLit(i);
     const lit = i === 4 ? alarm : fifth ? s2(lin(m.b + 0.3, m.b + 0.6, t)) : 0;
     const snore = Math.sin(t * 2.1 + i * 1.7);
     scaled(ctx, sx, sy, k, (c) => {
@@ -220,7 +272,7 @@ function nearGrass(ctx, t, rise, along) {
 /** Where a lit tent stands on the screen when the row ends: it becomes the lamp on the desk. [x, y, px per metre] */
 export function lastTent(t, m) {
   const cam = camera(pose(t, m));
-  const lit = CAMP.filter(({ row, k }) => row > 1 && row < 7 && isLit(row, k)).map(({ x, z }) => cam.put([x, 0, z]));
+  const lit = CAMP.filter((one) => one.lit && one.row > 1 && one.row < 7).map(({ x, z }) => cam.put([x, hill(x, z), z]));
   return lit.reduce((best, p) => (Math.hypot(p[0] - 1330, p[1] - 560) < Math.hypot(best[0] - 1330, best[1] - 560) ? p : best));
 }
 export const whenTents = when;

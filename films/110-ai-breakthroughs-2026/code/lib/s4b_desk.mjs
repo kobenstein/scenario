@@ -6,7 +6,7 @@ import {
 import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
 import { line } from './line.mjs';
 import { WHO } from './look.mjs';
-import { ALL, arm, block, camera, gloom, laid, onWallQuad, shadowOn, sheet, swelling, through, way } from './s4b_parts.mjs';
+import { ALL, arm, block, calm, camera, gloom, laid, onWallQuad, shadowOn, sheet, swelling, through, way } from './s4b_parts.mjs';
 import { lastTent, whenTents } from './s4b_tents.mjs';
 
 const when = (s) => {
@@ -73,13 +73,15 @@ const roomBehind = (cam) => art('4b desk room', W + 160, H + 160, (c) => {
   // eye chart and a coat on a hook
   cam.face(c, [[-0.62, 2.0, BACK + 0.02], [0.02, 2.0, BACK + 0.02], [0.02, 1.12, BACK + 0.02], [-0.62, 1.12, BACK + 0.02]], '#fffdf4', cam.sh([0, 1.2, BACK], [-0.5, 1.8, BACK], '#cbb895', 0.5));
   for (let i = 0; i < 4; i++) for (let k = 0; k <= i; k++) { const size = 0.13 - 0.026 * i; const x = -0.3 + (k - i / 2) * size * 1.5; cam.face(c, [[x - size / 2, 1.9 - i * 0.2, BACK + 0.03], [x + size / 2, 1.9 - i * 0.2, BACK + 0.03], [x + size / 2, 1.9 - i * 0.2 - size * 0.24, BACK + 0.03], [x - size / 2, 1.9 - i * 0.2 - size * 0.24, BACK + 0.03]], '#2a3a48'); cam.face(c, [[x - size / 2, 1.9 - i * 0.2, BACK + 0.03], [x - size / 4, 1.9 - i * 0.2, BACK + 0.03], [x - size / 4, 1.9 - i * 0.2 - size, BACK + 0.03], [x - size / 2, 1.9 - i * 0.2 - size, BACK + 0.03]], '#2a3a48'); }
+  const [lx, ly] = cam.put([LAMP[0] + 0.4, 1.3, BACK]); // early in the morning, only the lamp is on
+  gloom(c, lx, ly, { a: 0.9, near: 60, far: 1500, tone: '#2c4470' });
 }, 1);
 function desk(c, cam) {
   const { face, sh: light } = cam;
   const { x0, x1, z0, z1 } = DESK;
-  face(c, [[x0, TOP, z0], [x1, TOP, z0], [x1, TOP, z1], [x0, TOP, z1]], '#b98354', light([LAMP[0], TOP, LAMP[2]], [LAMP[0] - 1.9, TOP, 0.4], '#ffe6ae', 0.95), light([x0, TOP, z1], [-0.4, TOP, -0.2], '#5b3634', 0.75));
-  for (let i = 1; i < 6; i++) face(c, [[x0, TOP + 0.001, mix(z0, z1, i / 6)], [x1, TOP + 0.001, mix(z0, z1, i / 6)], [x1, TOP + 0.001, mix(z0, z1, i / 6) + 0.006], [x0, TOP + 0.001, mix(z0, z1, i / 6) + 0.006]], '#8a5a3c');
-  face(c, [[x0, TOP, z1], [x1, TOP, z1], [x1, TOP - 0.05, z1], [x0, TOP - 0.05, z1]], '#d9a672');
+  face(c, [[x0, TOP, z0], [x1, TOP, z0], [x1, TOP, z1], [x0, TOP, z1]], '#8d5d45', light([LAMP[0], TOP, LAMP[2]], [LAMP[0] - 1.5, TOP, 0.3], '#f0c48a', 0.8), light([x0, TOP, z1], [-0.2, TOP, -0.3], '#432b3a', 0.85));
+  for (let i = 1; i < 6; i++) face(c, [[x0, TOP + 0.001, mix(z0, z1, i / 6)], [x1, TOP + 0.001, mix(z0, z1, i / 6)], [x1, TOP + 0.001, mix(z0, z1, i / 6) + 0.006], [x0, TOP + 0.001, mix(z0, z1, i / 6) + 0.006]], '#6d4436');
+  face(c, [[x0, TOP, z1], [x1, TOP, z1], [x1, TOP - 0.05, z1], [x0, TOP - 0.05, z1]], '#b98760');
 }
 function deskLamp(c, cam, on = 1) {
   const [x, y, z] = LAMP;
@@ -138,10 +140,15 @@ function doctorAtDesk(ctx, cam, t, m) {
 function doctorsArms(ctx, cam, t, m) {
   const [x, y, k] = cam.put([0.52, 0, -1.42]);
   const give = q4(lin(m.doctor - 0.45, m.knows + 0.1, t));
-  scaled(ctx, x + 0.06 * k * give, y, (1.68 * k) / 1000, (c) => {
-    c.translate(mix(6, -12, give), 160);
-    arm(c, WHO.doctor.look, [-98, -768], [mix(-96, -190, give), mix(-452, -430, give) + 3 * Math.sin(t * 1.9)], { bend: 1, rim: 1, turn: 1.9 });
-    arm(c, WHO.doctor.look, [98, -768], [mix(120, 128, give), -452 + 3 * Math.sin(t * 1.9)], { bend: -1, rim: 1, turn: 1.7 });
+  const scale = (1.68 * k) / 1000;
+  const [left, right] = [cam.put([mix(0.36, 0.3, give), TOP + 0.03, -0.78]), cam.put([0.66, TOP + 0.03, -0.74])]; // both hands lie on the desk
+  for (const [px, py] of [left, right]) form(ctx, (c) => c.ellipse(px - 0.03 * k, py + 0.03 * k, 0.11 * k, 0.03 * k, 0, 0, 7), 'rgba(50,26,44,0.45)');
+  scaled(ctx, x + 0.06 * k * give, y, scale, (c) => {
+    const [dx, dy] = [mix(6, -12, give), 160];
+    c.translate(dx, dy);
+    const local = ([px, py], i) => [(px - x - 0.06 * k * give) / scale - dx, (py - y) / scale - dy + 2 * Math.sin(t * 1.9 + i)];
+    arm(c, calm(WHO.doctor.look, 0.5), [-98, -768], local(left, 0), { bend: 1, rim: 1, turn: 1.9 });
+    arm(c, calm(WHO.doctor.look, 0.5), [98, -768], local(right, 1), { bend: -1, rim: 1, turn: 1.7 });
   });
 }
 /** The line lies along the desk and puts one end up */
@@ -156,7 +163,7 @@ function finger(ctx, cam, t, m) {
   const base = cam.put([X - 0.5 * up, TOP + 0.002, Z + 0.14 * up]);
   form(ctx, limb([[gx, gy], [base[0], base[1]]], [3.4, 1.4], 6), rgba('#3a1e2a', 0.42 * up)); // even its shadow falls to the left
   halo(ctx, gx, gy, k * 0.34, '#35c3ea', 0.4, { flat: 0.4, grain: 0.2 });
-  line(ctx, [...run, ...rise].map((p) => cam.put(p).slice(0, 2)), { t, w: 8, glow: 1, alive: 0.8, a: 1 });
+  line(ctx, [...run, ...rise].map((p) => cam.put(p).slice(0, 2)), { t, w: 11, glow: 1.2, alive: 0.8, a: 1 });
 }
 const shoulder = (ctx, t) => personF(ctx, 150, 2290 + 5 * Math.sin(t * 1.85), 2150, { ...WHO.you, t, back: 1, away: 1, arms: 'down', turn: 0.4, nod: -0.1, l: 0.1, r: 1, shade: 0.9 });
 
@@ -174,7 +181,7 @@ export function deskScene(ctx, t, s, { page: withPage = 1 } = {}) {
   doctorsArms(ctx, cam, t, m);
   finger(ctx, cam, t, m);
   shoulder(ctx, t);
-  gloom(ctx, 1080, 560, { a: 0.52, near: 480, far: 1400, tone: '#6a4a5c' });
+  gloom(ctx, 1200, 560, { a: 0.7, near: 330, far: 1350, tone: '#4a4470' });
 }
 /** The file with everything written on it, as one picture */
 export const fullPage = () => art('4b desk file full', 900, 760, (c) => {
@@ -214,7 +221,7 @@ export const tentToLamp = way(0.32, 1.25, (ctx, u, { before, after, t, s, next }
 });
 
 // ── 4.55: past your raised hand to the doctor and the window ──
-const ROLL = { x0: 1.5, x1: 0.64, z0: -2.0, z1: -1.0 };
+const ROLL = { x0: 1.72, x1: 0.64, z0: -0.72, z1: -1.0 }; // in an arc along the desk, which always hides her stool
 const askCam = (t, m) => { const u = s2(lin(m.a - 0.5, m.e + 0.2, t)); return camera({ eye: [mix(0.56, 0.24, u), 1.04, mix(1.84, 1.46, u)], at: [mix(0.04, -0.02, u), 1.22, -1.6], f: 1270, cx: 960, cy: 560 }); };
 export const HAND = { x: 590, y: 610, size: 720 };
 export const holding = (t) => ({ look: WHO.you.look, pose: POSE.pinch3, grip: { middle: 1 }, yaw: -18, roll: 10, pitch: 4, elbow: [330, 1420], l: 0.15, r: 1, shade: 0.75, sleeve: 34, t });
@@ -294,6 +301,7 @@ export function askScene(ctx, t, s, { raised = 1, grey = 1 } = {}) {
   form(ctx, [[-80, 968], [W + 80, 912], [W + 80, 924], [-80, 982]], '#ffeac0');
   if (raised) yourHand(ctx, t, s, grey);
   gloom(ctx, 860, 480, { a: 0.42, near: 560, far: 1450, tone: '#7a5560' });
+  gloom(ctx, 640, 400, { a: 0.8 * (1 - s2(lin(m.a + 0.1, m.doctor + 0.8, t))), near: 120, far: 1150, tone: '#34456f' }); // the morning comes up while she comes over
 }
 function yourHand(ctx, t, s, grey) {
   const m = whenAsk(s);

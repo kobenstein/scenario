@@ -3,10 +3,10 @@
 import {
   art, blob, circlePts, clamp, dress, flatLook, form, H, halo, lin, limb, memo, mix, osc, personF, prng, q4, rgba, s2, scaled, sh, soft, type, W, words,
 } from '../../../../bausatz/index.mjs';
-import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
+import { hand, handAt, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { line } from './line.mjs';
 import { scan } from './scan.mjs';
-import { ALL, arm, between, block, camera, gloom, laid, onQuad, onWallQuad, shadowOn, sheet, swelling, through, way } from './s4b_parts.mjs';
+import { ALL, arm, between, block, camera, gloom, handArm, laid, onQuad, onWallQuad, shadowOn, sheet, swelling, through, way } from './s4b_parts.mjs';
 
 const when = (s) => {
   const w = (phrase, row) => s.T.G(phrase, 0, s.r(row) - 0.05);
@@ -18,7 +18,7 @@ const when = (s) => {
 };
 
 // ── the wall ── metres: the wall is z = 0 and runs along x, the pavement lies in front of it. The sun stands behind our left shoulder: shadows fall to the right and against the wall
-const PINK = { base: '#b27f82', lit: '#ffd9c4', deep: '#6b4a62', gap: '#d8b0a6' };
+const PINK = { base: '#b27f82', lit: '#ffd9c4', deep: '#5c3f5a', gap: '#bd9692' };
 const FALL = [0.62, -0.7];
 const bricks = () => art('4b study bricks', 1800, 1080, (c) => {
   form(c, ALL, PINK.gap);
@@ -27,10 +27,10 @@ const bricks = () => art('4b study bricks', 1800, 1080, (c) => {
   const [w, h] = [90, 36];
   for (let row = 0; row < 30; row++) {
     for (let k = -1; k < 21; k++) {
-      const tone = ['#b27f82', '#a87379', '#bd8c89', '#9f6d78', '#c49a91'][Math.floor(random() * 5)];
+      const tone = ['#9c6a75', '#90606d', '#a8767f', '#86586a', '#b0837f'][Math.floor(random() * 5)];
       const [x, y] = [k * w + (row % 2) * 45 + 3, row * h + 3];
       const lit = random() > 0.55;
-      form(c, (q) => q.roundRect(x + 1.4 * random(), y + 1.4 * random(), w - 6, h - 6, 3), tone, ...(lit ? [sh(x - 10, y - 14, x + 60, y + 30, PINK.lit, 0.55)] : random() > 0.6 ? [sh(x + w, y + h, x + 10, y, PINK.deep, 0.4)] : []));
+      form(c, (q) => q.roundRect(x + 1.4 * random(), y + 1.4 * random(), w - 6, h - 6, 3), tone, ...(lit ? [sh(x - 10, y - 14, x + 60, y + 30, PINK.lit, 0.45)] : random() > 0.6 ? [sh(x + w, y + h, x + 10, y, PINK.deep, 0.4)] : []));
     }
   }
 }, 1);
@@ -64,19 +64,19 @@ function studyCam(t, m) {
 function street(ctx, cam) {
   const { face, sh: light } = cam;
   const [, hy] = cam.put([200, cam.eye[1], 0]);
-  form(ctx, ALL, '#a9d2dc', sh(960, -40, 960, hy, '#7fb4d2', 0.7), sh(1500, hy, 1500, 100, '#fff0cf', 0.95));
+  form(ctx, ALL, '#3d6f97', sh(1100, hy + 30, 1160, hy - 260, '#ffe3b4', 0.95)); // deep above, so the type stands on calm ground
   const random = prng(77);
   for (let i = 13; i >= 0; i--) { // the houses on the other side
-    const [x0, z, high] = [2 + i * 5, 11, 4 + 3 * random()];
-    face(ctx, [[x0, high, z], [x0 + 5, high, z], [x0 + 5, 0, z], [x0, 0, z]], ['#d7b9b4', '#c9c3c6', '#e3cdb6', '#b7bccb'][i % 4], light([x0, high, z], [x0 + 5, 0, z], '#fff3da', 0.5));
-    for (let k = 0; k < 6; k++) face(ctx, [[x0 + 0.6 + (k % 3) * 1.5, high - 0.6 - 1.7 * Math.floor(k / 3), z - 0.02], [x0 + 1.4 + (k % 3) * 1.5, high - 0.6 - 1.7 * Math.floor(k / 3), z - 0.02], [x0 + 1.4 + (k % 3) * 1.5, high - 1.6 - 1.7 * Math.floor(k / 3), z - 0.02], [x0 + 0.6 + (k % 3) * 1.5, high - 1.6 - 1.7 * Math.floor(k / 3), z - 0.02]], '#8a94ad');
+    const [x0, z, high] = [2 + i * 5, 11, 3 + 1.8 * random()];
+    face(ctx, [[x0, high, z], [x0 + 5, high, z], [x0 + 5, 0, z], [x0, 0, z]], ['#a58a94', '#8f8ea2', '#b59c94', '#8089a3'][i % 4], light([x0, high, z], [x0 + 5, 0, z], '#ffe3c0', 0.5));
+    for (let k = 0; k < 6; k++) face(ctx, [[x0 + 0.6 + (k % 3) * 1.5, high - 0.6 - 1.7 * Math.floor(k / 3), z - 0.02], [x0 + 1.4 + (k % 3) * 1.5, high - 0.6 - 1.7 * Math.floor(k / 3), z - 0.02], [x0 + 1.4 + (k % 3) * 1.5, high - 1.6 - 1.7 * Math.floor(k / 3), z - 0.02], [x0 + 0.6 + (k % 3) * 1.5, high - 1.6 - 1.7 * Math.floor(k / 3), z - 0.02]], '#5b6684');
   }
-  face(ctx, [[-6, 0, 0], [60, 0, 0], [60, 0, 14], [-6, 0, 14]], '#8f8a9c', light([6, 0, 8], [2, 0, 3], '#d9cfd2', 0.6));
-  face(ctx, [[-6, 0, 0], [60, 0, 0], [60, 0, 3.0], [-6, 0, 3.0]], '#d3b7a8', light([1, 0, 2.6], [9, 0, 0.6], '#fff0d2', 0.85));
-  for (let i = -6; i < 42; i++) face(ctx, [[i, 0.002, 0], [i + 0.03, 0.002, 0], [i + 0.03, 0.002, 3], [i, 0.002, 3]], '#a98d88');
-  face(ctx, [[-6, 0.002, 1.5], [60, 0.002, 1.5], [60, 0.002, 1.525], [-6, 0.002, 1.525]], '#a98d88');
-  face(ctx, [[-6, 0.003, 2.86], [60, 0.003, 2.86], [60, 0.003, 3.0], [-6, 0.003, 3.0]], '#f0ddcb');
-  for (const [i, x] of [30, 23, 17, 12, 8.2].entries()) cam.on(ctx, [x, 0, 3.6], (c) => c.drawImage(art(`4b study tree ${i}`, 640, 860, (q) => tree(q, i), 1), -320 / 190, -840 / 190, 640 / 190, 860 / 190)); // trees in blossom
+  face(ctx, [[-6, 0, 0], [60, 0, 0], [60, 0, 14], [-6, 0, 14]], '#635f7a', light([6, 0, 8], [2, 0, 3], '#b3a5b4', 0.6));
+  face(ctx, [[-6, 0, 0], [60, 0, 0], [60, 0, 3.0], [-6, 0, 3.0]], '#a88a8a', light([1, 0, 2.6], [9, 0, 0.6], '#ffe2bd', 0.75));
+  for (let i = -6; i < 42; i++) face(ctx, [[i, 0.002, 0], [i + 0.03, 0.002, 0], [i + 0.03, 0.002, 3], [i, 0.002, 3]], '#7f6673');
+  face(ctx, [[-6, 0.002, 1.5], [60, 0.002, 1.5], [60, 0.002, 1.525], [-6, 0.002, 1.525]], '#7f6673');
+  face(ctx, [[-6, 0.003, 2.86], [60, 0.003, 2.86], [60, 0.003, 3.0], [-6, 0.003, 3.0]], '#cdb3a8');
+  for (const [i, x] of [30, 23, 17, 12, 8.2].entries()) cam.on(ctx, [x, 0, 3.6], (c) => c.drawImage(art(`4b study tree ${i}`, 640, 860, (q) => tree(q, i), 1), -320 / 370, -840 / 370, 640 / 370, 860 / 370)); // young trees in blossom, below the type
 }
 function tree(c, seed) {
   form(c, limb([[320, 840], [330, 593], [310, 422]], [19, 13, 9], 10), '#6a4a4e', sh(293, 650, 328, 650, '#d9b3a0', 0.6));
@@ -295,17 +295,23 @@ function first(ctx, cam, t, m) {
   face(ctx, [[x1, y1, z0], [x1, y1, z1], [x1, y0, z1], [x1, y0, z0]], '#cfbcbc');
   face(ctx, [[x0, y1, z0], [x1, y1, z0], [x1, y0, z0], [x0, y0, z0]], '#dccac6');
   for (const [bx, bz] of inside) cam.on(ctx, [bx, y0 + 0.055, bz], (c) => donut(c, 0.068, flat));
-  const [hx, hy] = [mix(px + 10 * scale, slot[0], back), mix(py - (690 + 14 * thinks) * scale, slot[1] - 0.02 * k, back) - 46 * scale * Math.sin(Math.PI * back)];
+  const [hx, hy] = [mix(px - (34 - 10 * thinks) * scale, slot[0], back), mix(py - (806 - 26 * thinks) * scale, slot[1] - 0.02 * k, back) - 30 * scale * Math.sin(Math.PI * back)]; // right in front of his mouth, then in the box
   const kd = mix(k * 1.12, slot[2], back);
   const held = (c) => scaled(c, hx, hy, kd, (q) => donut(q, 0.074, mix(0.93, flat, back)));
-  if (back >= 1) held(ctx);
   const leave = s2(lin(m.diabetes + 0.02, m.diabetes + 0.32, t));
-  if (back < 1) held(ctx);
+  if (leave > 0) held(ctx);
   scaled(ctx, px, py, scale, (c) => {
-    c.translate(lean, 0);
-    const [lx, ly] = [(hx - px) / scale, (hy - py) / scale];
-    const side = local([x1 - 0.06, y0 + 0.04, z1]);
-    arm(c, elder(0).look, [98, -768], [mix(lx + 54, side[0], leave), mix(ly + 30, side[1], leave)], { bend: -1, rim: 1, turn: mix(-2.6, 2.6, leave), lit: 0.25 });
+    const at = ([x0, y0]) => [(x0 - px) / scale, (y0 - py) / scale];
+    const [dx, dy] = at([hx, hy]);
+    const [sx, sy] = local([x1 + 0.01, y0 + 0.03, z1]);
+    const palm = [mix(dx + mix(66, 58, back), sx, leave), mix(dy + mix(52, -62, back), sy, leave)];
+    const elbow = [mix(190, 214, back) + lean, mix(-648, -590, back)];
+    const shoulder = [94 + lean, -752];
+    form(c, limb([[shoulder[0] - 16, shoulder[1] + 22], [elbow[0] - 18, elbow[1] + 24], [palm[0] + 14, palm[1] + 34]], [50, 48, 30]), 'rgba(16,20,48,0.45)'); // the arm throws its shadow onto the coat
+    handArm(c, elder(0).look, shoulder, elbow, palm, 50, 128, {
+      side: 'left', pose: mixPose(POSE.pinch3, POSE.relaxed, leave), yaw: mix(128, 160, back), roll: mix(-46, -128, back), l: 0.15, r: 1, sleeve: 26, t,
+      holding: leave > 0 ? null : (q) => scaled(q, dx, dy, 1 / scale, (p) => { p.translate(-hx, -hy); held(p); }),
+    });
   });
   // sugar falls from it, all the time
   const random = prng(33);
@@ -349,14 +355,14 @@ function wallScene(ctx, t, m, board, withHand) {
   if (withHand && t < m.b + 0.15) signing(ctx, cam, t, m);
   twig(ctx, t, m);
   petals(ctx, t, s2(lin(m.a + 0.2, m.spring, t)));
-  gloom(ctx, 800, 420, { a: 0.46, near: 520, far: 1450, tone: '#7a4a68' });
+  gloom(ctx, 760, 480, { a: 0.62, near: 380, far: 1400, tone: '#5f4270' });
   ctx.save();
   ctx.globalAlpha *= 1 - s2(lin(m.b - 0.45, m.b - 0.1, t));
   words(ctx, t, [{ w: 'SINCE', t: m.spring - 0.32, e: m.spring }, { w: 'SPRING', t: m.spring, e: m.spring + 0.5 }], 1160, 330, { size: 116, dur: 0.32, color: '#fffaf0' });
   ctx.restore();
-  words(ctx, t, [{ w: '100 PEOPLE', t: m.hundred, e: m.hundred + 0.6 }], 1180, 176, { size: 124, dur: 0.32, color: '#26305c' });
-  words(ctx, t, [{ w: 'OVER 50', t: m.over, e: m.over + 0.5 }], 1186, 246, { size: 52, font: 'sans', weight: 700, dur: 0.28, color: '#26305c' });
-  words(ctx, t, [{ w: 'NEW DIABETES', t: m.diabetes - 0.12, e: m.diabetes + 0.4 }], 1186, 310, { size: 52, font: 'sans', weight: 700, dur: 0.26, color: '#26305c' });
+  words(ctx, t, [{ w: '100 PEOPLE', t: m.hundred, e: m.hundred + 0.6 }], 1180, 176, { size: 124, dur: 0.32, color: '#fffaf0' });
+  words(ctx, t, [{ w: 'OVER 50', t: m.over, e: m.over + 0.5 }], 1186, 246, { size: 52, font: 'sans', weight: 700, dur: 0.28, color: '#ffe9c9' });
+  words(ctx, t, [{ w: 'NEW DIABETES', t: m.diabetes - 0.12, e: m.diabetes + 0.4 }], 1186, 310, { size: 52, font: 'sans', weight: 700, dur: 0.26, color: '#ffe9c9' });
 }
 
 // ── 4.51, second half: the device hands out a sheet so fresh that it steams. The line is already there ──
@@ -401,7 +407,7 @@ export function deviceScene(ctx, t, s, { paper = true } = {}) {
   // the donut box, shut, right in front of us
   const near = soft('4b study shut box', 760, 420, (c) => { form(c, [[40, 130], [560, 60], [720, 190], [150, 290]], '#fff8ec', sh(720, 60, 250, 260, '#ffffff', 0.6)); form(c, [[40, 130], [150, 290], [150, 420], [40, 420]], '#a7a79c'); form(c, [[150, 290], [720, 190], [720, 420], [150, 420]], '#dcd6c4', sh(150, 420, 420, 260, '#8fa39c', 0.6)); }, 5, 2);
   ctx.drawImage(near, -260, 760 - 14 * lin(m.time, m.c, t), 760, 420);
-  gloom(ctx, 1010, 560, { a: 0.34, near: 520, far: 1450, tone: '#1c5a68' });
+  gloom(ctx, 860, 700, { a: 0.7, near: 330, far: 1300, tone: '#1c5a68' });
 }
 /** The line waits at the end of the tray like somebody who came too early, then it runs over the fresh sheet */
 function reading(ctx, cam, t, m) {
@@ -458,7 +464,7 @@ export function resultsScene(ctx, t, s, { board = true } = {}) {
       pencil(ctx, at(0.51), at(0.285), 0.02 * k);
     }
   }
-  gloom(ctx, 1080, 500, { a: 0.46, near: 500, far: 1400, tone: '#7a4a68' });
+  gloom(ctx, 1080, 500, { a: 0.72, near: 300, far: 1250, tone: '#5f4270' });
 }
 
 // ── two ways on which a sheet of paper flies from one place to the next and the new place opens round it ──

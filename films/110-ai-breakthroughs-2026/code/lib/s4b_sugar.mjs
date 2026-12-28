@@ -255,23 +255,29 @@ export const trailToCubes = way(0.42, 1.1, (ctx, u, { before, after, t, s }) => 
   if (u >= 1) return after(ctx);
   before(ctx);
   const cam = floorCam(t, when(s));
-  const seen = TRAIL.map(([x, z]) => cam.put([x, 0.004, z])).filter(([, , , depth]) => depth > 0.3);
-  const e = s2(lin(0, 0.86, u));
-  const path = seen.map(([x, y]) => [x, y]);
-  const outline = limb(path, seen.map(([, , k], i) => 0.036 * k + 1700 * e ** 2.1 * (1 + 0.05 * Math.sin(i * 0.9))), 160);
-  const rim = limb(path, seen.map(([, , k], i) => 0.036 * k + 1700 * e ** 2.1 * (1 + 0.05 * Math.sin(i * 0.9)) + 60 * Math.sin(Math.PI * Math.min(1, e * 1.4))), 160);
-  form(ctx, rim, '#f1e6f4');
-  const shown = s2(lin(0.1, 0.34, u));
-  inside(ctx, outline, (c) => { c.globalAlpha *= shown; c.drawImage(sheet(3, after), 0, 0); });
-  // grains jump off its edge
+  const path = TRAIL.map(([x, z]) => cam.put([x, 0.004, z])).filter(([, , , depth]) => depth > 0.3).filter((_, i) => i % 3 === 0);
+  const wide = 1560 * s2(lin(0, 0.92, u)) ** 1.9;
+  const band = 150 * s2(lin(0, 0.3, u));
   const random = prng(5310);
-  for (let i = 0; i < 130; i++) {
-    const [at, far, w0, turn] = [Math.floor(random() * rim.length), random(), random(), random()];
-    const [x, y] = rim[at];
-    const w = mix(2, 7, w0) * (1 - e * 0.6);
-    const [px, py] = [x + (far - 0.5) * 90, y + (turn - 0.5) * 90];
-    form(ctx, [[px - w, py], [px, py - w], [px + w, py], [px, py + w]], '#ffffff');
-  }
+  const grains = Array.from({ length: 2600 }, () => { // they jump off the edge of the trail, the large ones close to it, the small ones far out
+    const [j, turn, off, size, white] = [Math.floor(random() * path.length), random() * 6.283, random() ** 1.7, random(), random() > 0.72];
+    const r = wide + off * band;
+    return { x: path[j][0] + r * Math.cos(turn), y: path[j][1] + r * Math.sin(turn), w: mix(15, 3, off) * mix(0.6, 1.1, size), white };
+  }).filter(({ x, y }) => x > -20 && x < W + 20 && y > -20 && y < H + 20 && path.every(([px, py]) => Math.hypot(x - px, y - py) > wide - 14));
+  const grain = (c, { x, y, w }, colour) => form(c, [[x - w, y], [x, y - w], [x + w, y], [x, y + w]], colour);
+  // the new place shows through the trail and through every single grain
+  ctx.drawImage(sheet(1, (c) => {
+    c.lineWidth = 2 * wide;
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.beginPath();
+    path.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+    c.stroke();
+    for (const one of grains) if (!one.white) grain(c, one, '#000000');
+    c.globalCompositeOperation = 'source-in';
+    c.drawImage(sheet(3, after), 0, 0);
+  }), 0, 0);
+  for (const one of grains) if (one.white) grain(ctx, { ...one, w: one.w * 0.62 }, '#fffaf4');
   return null;
 });
 // ── 4.54 ⇒ 4.55: the camera tilts up from the table to the doctor, the grey cube flies into your hand ──
