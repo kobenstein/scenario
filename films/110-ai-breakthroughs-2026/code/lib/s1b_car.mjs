@@ -115,15 +115,16 @@ export function inTheRain(ctx, t, when, { onlyGlass = false } = {}) {
     mirror(ctx, 'rain', (c) => { form(c, ALL, '#2b3f7a'); bokeh(c, 900, 136, 12, '#ffc07a', 0.9); bokeh(c, 1020, 128, 9, '#9fc0ff', 0.9); });
     wheel(ctx, 'rain', 520, 700, 0.03 * Math.sin(t * 0.7));
     const touch = s2(lin(when.say - 0.35, when.say + 0.3, t));
-    // his hand lies on the console, hers comes and lies down on it
-    const his = { look: WHO.samuel.look, side: 'right', pose: POSE.rest, yaw: 174, pitch: 24, roll: 16, l: 0.3, r: 0.75, top: 0.9, shade: 0.8, t };
-    const press = 0.5 * bk(lin(when.say + 0.24, when.say + 0.5, t)) ;
-    contact(ctx, 930, 826, 150, '#070a1c', 0.7);
-    hand(ctx, 922, 800 + 6 * press, 262, { ...his, elbow: [500, 1150] });
+    // his hand rests on the lever between the seats, hers comes and lies down on it. On "day like that" her thumb strokes it once
+    const his = { look: WHO.samuel.look, side: 'right', pose: POSE.rest, yaw: 176, pitch: -52, roll: 6, l: 0.3, r: 0.75, top: 0.9, shade: 0.8, t };
+    const press = 0.5 * bk(lin(when.say + 0.24, when.say + 0.5, t));
+    contact(ctx, 950, 868, 150, '#070a1c', 0.7);
+    hand(ctx, 944, 796 + 8 * press, 330, { ...his, elbow: [560, 1220] });
     if (touch > 0) {
-      const [px, py] = [mix(1330, 990, touch), mix(890, 792, touch) - 90 * Math.sin(Math.PI * touch)];
-      ctx.save(); ctx.globalAlpha *= 0.55 * touch; form(ctx, (c) => c.ellipse(px - 14, py + 44, 104, 40, -0.4, 0, 6.29), '#0b0f24'); ctx.restore();
-      hand(ctx, px, py + 4 * press, 244, { look: WHO.penelope.look, side: 'left', pose: { ...POSE.pat, thumb: POSE.rest.thumb }, yaw: 178, pitch: mix(10, 26, touch), roll: mix(-60, -76, touch), elbow: [1560, 1010], l: 0.75, r: 0.35, top: 0.9, shade: 0.8, t });
+      const [px, py] = [mix(1330, 986, touch), mix(900, 768, touch) - 80 * Math.sin(Math.PI * touch)];
+      const stroke = 7 * Math.sin(Math.PI * 2 * lin(when.day, when.day + 1.1, t));
+      ctx.save(); ctx.globalAlpha *= 0.5 * touch; form(ctx, (c) => c.ellipse(px - 26, py + 40, 92, 34, -0.3, 0, 6.29), '#0b0f24'); ctx.restore();
+      hand(ctx, px + stroke, py + 6 * press, 300, { look: WHO.penelope.look, side: 'left', pose: POSE.bowl, yaw: 176, pitch: mix(-10, -34, touch), roll: mix(-50, -62, touch) + 0.4 * stroke, elbow: [1530, 1030], l: 0.75, r: 0.35, top: 0.9, shade: 0.8, t });
     }
     seat(ctx, 'rain', 500, 1, WHO.samuel, t, { nod: -0.85, turn: 0.1 + 0.3 * s2(lin(when.say + 0.35, when.say + 0.9, t)), seed: 1 });
     seat(ctx, 'rain', 1420, -1, WHO.penelope, t, { nod: -0.5 - 0.2 * touch, turn: mix(0.55, -0.6, s2(lin(when.say - 0.7, when.say, t))), lean: -34 * touch, seed: 3 });
