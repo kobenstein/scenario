@@ -1,7 +1,7 @@
 // The pictures of the hook, rows H.01 to H.13. scenes/hook.mjs says when what happens, here is what it looks like.
 //   roof(ctx, t, { gold })      row H.01, and once more in 4.30 with nothing new but the fine line in the oval. t = seconds since the picture began
 import {
-  art, canvas, castShadow, clamp, flatLook, form, H, halo, layer, lin, memo, mix, mixHex, orbitStage, osc, P, personF, personS, plate, prng, q4, rgba, s2, sh, soft, type, W, widthOf, withUnit, words, zoomTo,
+  art, canvas, castShadow, clamp, flatLook, form, H, halo, kf, layer, lin, memo, mix, mixHex, orbitStage, osc, P, personF, personS, plate, prng, q4, rgba, s2, sh, soft, type, W, widthOf, withUnit, words, zoomTo,
 } from '../../../../bausatz/index.mjs';
 import { BEHIND, behindCouch, BOX, boxOnScreen, clipboard, doctor, page, PAGE_RATIO, SEAT } from './clinic.mjs';
 import { mist } from './hook_mist.mjs';
@@ -9,7 +9,7 @@ import { AMBER, GOLD, WHO } from './look.mjs';
 import { BASE, LETTERS } from './parking.mjs';
 import { stone } from './path.mjs';
 import { FILM_LIGHT, ovalPts, RATIO, scan, SHEET } from './scan.mjs';
-import { star, starPts } from './star.mjs';
+import { light, star, starPts } from './star.mjs';
 
 /** The place number of the hook, in the stone of the path: x, y = the middle of its foot */
 export const numbers = { 30: (ctx, x, y, h) => stone(ctx, '30', x, y, h, { crack: 1 }) };
@@ -123,6 +123,10 @@ export const closer = (push) => {
   return { s, x: STAR.x, y: STAR.y - STAR.r + STAR.r * s ** 1.35 };
 };
 
+/** The thirtieth light catches like an old tube: [seconds, how bright], and at DIES it is over */
+const DIES = 0.86;
+const FLICKER = [[0, 0], [0.12, 1, s2], [0.32, 0.92, s2], [0.4, 0.22, s2], [0.5, 1, s2], [0.68, 0.8, s2], [DIES, 0, s2]];
+
 /** Half width and half height of the empty place in the star, a little larger than the oval */
 const EDGE = [STAR.w / 2 + 9, (STAR.w * RATIO) / 2 + 9];
 /** Thirty sparks, three from every line of the star: they bounce off the edge of the oval and fall into the water behind you. since = seconds since they got there */
@@ -179,9 +183,14 @@ function sparks(ctx, since) {
  * cam    camera like layer() · title 0..1
  * push   0..1 the camera walks up to you and the star, below the title, which stays where it is
  * miss   second at which the glints reach the oval, find nothing there to light, and fall into the water as sparks. null = they only go out
+ * tries  second at which the thirtieth light in the middle catches for once: it flares up, flickers and goes out, and the others stay dim until count. null = it does not try
  * fly    { s, x, y } the camera on its way into the oval, which has grown s times and has its middle at x, y. Near things grow faster than far ones
  */
-export function roof(ctx, t, { gold = 0, count = 2.1, list = null, cam = { x: 0, y: 0, z: 1 }, title = 1, push = 0, miss = null, fly = closer(push) } = {}) {
+export function roof(ctx, t, { gold = 0, count = 2.1, list = null, cam = { x: 0, y: 0, z: 1 }, title = 1, push = 0, miss = null, tries = null, fly = closer(push) } = {}) {
+  const flicker = tries === null ? 0 : kf(t - tries, FLICKER);
+  const dim = tries === null ? 0 : s2(lin(DIES - 0.06, DIES + 0.16, t - tries)); // the whole star sinks with it …
+  const back = (i) => s2(lin(0, 0.14, t - count - i * 0.046)); // … until every light is counted
+  const sunk = dim * (1 - (back(0) + back(14) + back(28)) / 3);
   const at = (depth, power, draw) => layer(ctx, cam, depth, (c) => zoomed(c, fly.s ** power, [STAR.x, STAR.y], [fly.x, fly.y], draw));
   at(0.35, 0.25, (c) => {
     c.drawImage(nightSky(), -PAD, -PAD);
@@ -191,22 +200,23 @@ export function roof(ctx, t, { gold = 0, count = 2.1, list = null, cam = { x: 0,
     c.drawImage(town(false), -PAD, SHORE - 340);
     c.drawImage(town(true), -PAD, SHORE - 336);
     form(c, [[-PAD, SHORE], [W + PAD, SHORE], [W + PAD, H + PAD], [-PAD, H + PAD]], '#0c1450', sh(0, SHORE - 2, 0, SHORE + 40, '#2c3f9e', 0.8), sh(0, H, 0, ROOF - 20, '#060a28', 0.95));
-    halo(c, STAR.x, SHORE + 20, 640, GOLD.base, 0.34, { flat: 0.09, grain: 0 });
+    halo(c, STAR.x, SHORE + 20, 640, GOLD.base, 0.34 * (1 - 0.5 * sunk + 0.5 * flicker), { flat: 0.09, grain: 0 });
     glitter(c, t);
-    reflection(c, t, 0.9);
+    reflection(c, t, 0.9 * (1 - 0.5 * sunk));
     mist(c, W / 2, SHORE - 34, t - 3.5, { layers: [[0, 0.8, 34], [26, 0.7, -27]] });
   });
 
   // ── the star, and the pale oval where its biggest light belongs ──
   at(0.8, 1.35, (c) => {
     const failed = miss === null || t < miss ? 0 : s2((t - miss) / 0.16) * Math.exp(-(t - miss) * 0.95); // the whole star sinks when the middle stays dark
-    halo(c, STAR.x, STAR.y, 560, GOLD.base, (0.26 + osc(t, 0.12, 0, 3.4)) * (1 - 0.7 * failed), { grain: 0 });
+    halo(c, STAR.x, STAR.y, 560, GOLD.base, (0.26 + osc(t, 0.12, 0, 3.4)) * (1 - 0.7 * failed) * (1 - 0.7 * sunk) + 0.16 * flicker, { grain: 0 });
     const wave = (i) => {
       const since = t - count - i * 0.046;
       return since <= 0 ? 0 : Math.exp(-since * 3.4) * s2(since / 0.09);
     };
-    const run = miss === null ? lin(count + 1.4, count + 2.4, t) || lin(count + 3.9, count + 4.9, t) : lin(miss - 0.74, miss + 0.41, t);
-    star(c, STAR.x, STAR.y, STAR.r, { t, on: (i) => (0.9 + 1.9 * wave(i)) * (1 - 0.5 * failed), gap: EDGE, run, bold: miss === null ? 1 : 2.4, size: 1.08 });
+    const first = tries !== null && t < count; // the glints of the first try reach the oval just when the light catches
+    const run = first ? lin(tries - 0.6, tries + 0.34, t) : miss === null ? lin(count + 1.4, count + 2.4, t) || lin(count + 3.9, count + 4.9, t) : lin(miss - 0.74, miss + 0.41, t);
+    star(c, STAR.x, STAR.y, STAR.r, { t, on: (i) => (0.9 + 1.9 * wave(i)) * (1 - 0.5 * failed) * (1 - 0.62 * dim * (1 - back(i))), gap: EDGE, run, bold: miss === null ? 1 : 2.4, size: 1.08 });
     if (miss !== null) sparks(c, t - miss);
     if (list) sayings(c, t, list);
   });
@@ -214,7 +224,10 @@ export function roof(ctx, t, { gold = 0, count = 2.1, list = null, cam = { x: 0,
     const near = closer(push);
     layer(ctx, cam, 0.8, (c) => zoomed(c, (fly.s / near.s) ** 1.35, [near.x, near.y], [fly.x, fly.y], (q) => headline(q, t, title, count)));
   }
-  at(0.8, 1, (c) => scan(c, STAR.x, STAR.y, STAR.w, { gold, lit: 0.94, glow: 0.32 }));
+  at(0.8, 1, (c) => {
+    scan(c, STAR.x, STAR.y, STAR.w, { gold, lit: 0.94, glow: 0.32 });
+    if (flicker > 0) light(c, STAR.x, STAR.y, 112 * mix(0.75, 1, flicker), flicker, 0.9, 0.05 * Math.sin(t * 5)); // the thirtieth, larger than all the others
+  });
 
   // ── you, the roof, and the dark things close to the lens ──
   if (fly.s > 2.4) return;

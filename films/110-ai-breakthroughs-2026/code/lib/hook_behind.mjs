@@ -83,28 +83,31 @@ function stethoscope(ctx, y, tall) {
   ctx.restore();
 }
 
-const LEAN = -0.075;
+const LEAN = -0.12;
+const BOW = 0.85; // seconds
 /**
- * The doctor and you, shoulder to shoulder. He leans his head to one side, puts a hand over his brow and looks straight at the scan, and then you do just the same: his mirror image
- * gold 0..1 light in their backs · down 0..1 the scan has sunk, they let the arm fall and look down at it
+ * The doctor and you, shoulder to shoulder. He bows down to the scan until his face is close to it, his head to one side, and then you do just the same
+ * gold 0..1 light in their backs · down 0..1 the scan has sunk, they come up again and look down at it
  */
-function theTwo(ctx, S, t, { straight, like }, { gold = 0, down = 0 } = {}) {
-  const same = bk(lin(like - 0.06, like + 0.42, t), 1.3);
-  const closer = s2(lin(straight - 0.15, straight + 0.55, t));
+function theTwo(ctx, S, t, { straight, like, lift }, { gold = 0, down = 0 } = {}) {
   const glass = s2(lin(420, 702, YOU.h * S.k(1))); // 1 = they stand right before us, in the light of the film
-  const light = { dark: mix(0.42, 0.06, glass), tint: gold > 0.4 ? GOLD.light : FILM_LIGHT, l: mix(0.5, 0.8, Math.max(glass, gold)), r: mix(0.5, 0.8, Math.max(glass, gold)), shade: mix(0.6, 0.35, glass), arms: 'pocket', t };
-  const his = lin(straight - 0.2, straight + 0.4, t) * (1 - down);
-  const yours = lin(like - 0.06, like + 0.42, t) * (1 - down);
-  /** The name says everything that can be different, else an older picture of them comes back later: arm, head and light */
-  const still = (up, where = '') => (glass === 1 && up % 1 === 0 && down % 1 === 0 ? `looks ${where} ${up} ${down} ${light.tint}` : '');
+  const light = { dark: mix(0.42, 0.06, glass), tint: gold > 0.4 ? GOLD.light : FILM_LIGHT, l: mix(0.5, 0.8, Math.max(glass, gold)), r: mix(0.5, 0.8, Math.max(glass, gold)), shade: mix(0.6, 0.35, glass), arms: 'down', t };
+  /** Down to the glass, then nearer still, until the camera leaves: from then on it is the same in both shots */
+  const bow = (from) => {
+    const near = s2(lin(from, from + BOW, t));
+    return { near, bow: (near + 0.14 * s2(lin(from + 0.5, lift, t))) * (1 - 0.85 * down) };
+  };
+  const [his, yours] = [bow(straight - 0.3), bow(like - 0.16)];
+  const turnsTo = s2(lin(like - 0.3, like + 0.3, t)); // before that you still look at him
+  /** The name says everything that can be different, else an older picture of them comes back later: head and light */
+  const still = (where, settled) => (glass === 1 && settled && down % 1 === 0 ? `bows ${where} ${down} ${light.tint}` : '');
   person(ctx, S, 'colleague', {
-    ...light, x: 0.7, z: 1.06 - 0.09 * closer, h: 1.76, tilt: LEAN * mix(0.4, 1, closer) + osc(t, 0.014, 2, 1.9), turn: 0.1, nod: mix(0.1, -0.5, down), worn: stethoscope, peer: [-1, his],
-    still: still(his),
+    ...light, ...his, x: 0.66, z: 1.06 - 0.06 * his.near, h: 1.76, tilt: LEAN * mix(0.3, 1, his.near) + osc(t, 0.012, 2, 1.9), aside: 0.05 * his.near + osc(t, 0.02 * his.near, 1, 2.6), turn: 0.1, nod: mix(0.1, -0.5, down), worn: stethoscope,
+    still: still('', true),
   });
   person(ctx, S, 'you', {
-    peer: [1, yours],
-    ...light, x: 1.21, z: 1 - 0.03 * clamp(same), tilt: LEAN * same + osc(t, 0.01, 5, 1.3), turn: mix(-0.6, 0.1, clamp(same)), nod: mix(mix(0.2, 0.1, clamp(same)), -0.5, down),
-    still: same === 0 ? still(yours, 'at him') : t > like + 0.42 ? still(yours) : '',
+    ...light, ...yours, x: 1.25, z: 1 - 0.03 * yours.near, tilt: LEAN * yours.near + osc(t, 0.01, 5, 1.3), aside: 0.03 * yours.near + osc(t, 0.02 * yours.near, 3, 2.6), turn: mix(-0.6, 0.1, turnsTo), nod: mix(mix(0.2, 0.1, turnsTo), -0.5, down),
+    still: still(turnsTo ? '' : 'at him', turnsTo % 1 === 0),
   });
 }
 

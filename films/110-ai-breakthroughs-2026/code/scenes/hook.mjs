@@ -15,17 +15,20 @@ const way = (lead, dur, draw) => ({
   k: 'fn', lead, dur, fn: (ctx, u, before, after, t, s) => draw(ctx, u, { t, s, start: s.b - lead, end: s.b - lead + dur }),
 });
 
-/** H.01: YOU CAN'T SEE THIS ONE YET, every word when it is said */
+/** H.01: YOU CAN'T SEE THIS ONE YET, every word when it is said. Then it has to stand for 0.8 seconds before we take off */
 const cannotSee = (s) => {
   const [cannot, see, it, yet] = [s.w("can't see"), s.w('see it'), s.w('it yet'), s.w('yet')];
-  return [['YOU', cannot - 0.2], ['CAN’T', cannot], ['SEE', see], ['THIS', it], ['ONE', it + 0.07], ['YET', yet]].map(([w, t]) => ({ w, t, e: t + 0.3 }));
+  return [['YOU', cannot - 0.2], ['CAN’T', cannot], ['SEE', see], ['THIS', it - 0.05], ['ONE', it + 0.02], ['YET', yet - 0.04]].map(([w, t]) => ({ w, t, e: t + 0.24 }));
 };
 
-/** H.01: we walk towards the star from the first picture on. The lights are counted on "thirty", and then the glints find nothing in the middle */
+/**
+ * H.01: we walk towards the star from the first picture on, and at once its lights try to light the one in the middle: it flickers, goes out, and the star sinks with it.
+ * On "thirty" the lights come back one by one, and the second time the glints find nothing in the middle
+ */
 const WALK = 7.2; // seconds
 const starry = (t, s) => {
   const count = s.w('thirty') - 0.1;
-  return { list: cannotSee(s), push: t / WALK, count, miss: count + 2.15 };
+  return { list: cannotSee(s), push: t / WALK, count, miss: count + 2.15, tries: count - 1.5 };
 };
 
 /** H.02: the slice slides out on "yours" and stands before "just the same", so that YOURS can be read */
@@ -78,7 +81,7 @@ export default () => [
   {
     id: 'H.01',
     draw: (ctx, t, s) => roof(ctx, t, starry(t, s)),
-    out: way(0.45, 1.2, (ctx, u, { t, s, end }) => intoTheOval(ctx, u, t, { from: starry(t, s), end })),
+    out: way(0.12, 1.08, (ctx, u, { t, s, end }) => intoTheOval(ctx, u, t, { from: starry(t, s), end })),
   },
   {
     id: 'H.02',
