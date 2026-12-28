@@ -1,0 +1,161 @@
+// A.02: the meadow in front of the house. The golden balloon stands on its rope and wants to go up, FOR EVERYBODY. You hold it with both hands.
+// They come from the house, one after the other, Kyra already sits in the basket. The last one walks with a stick, and only when she has a hand on the ladder may it pull.
+import {
+  art, blob, circlePts, form, H, halo, lin, limb, mix, mixHex, osc, personS, plate, prng, q4, rgba, s2, sh, soft, STRIDE, W,
+} from '../../../../bausatz/index.mjs';
+import { hand, POSE } from '../../../../bausatz/hands.mjs';
+import { B, balloon, crew, tether } from './balloon.mjs';
+import { crowd, WHO } from './look.mjs';
+import { sunOnScreen } from './s2c_garden.mjs';
+import { arm, blade, box, carried } from './s2c_parts.mjs';
+
+const HORIZON = 716;
+/** The balloon: middle of the underside of the basket, px per metre */
+const AT = { x: 700, y: 742, k: 55 };
+const tug = (t) => 7 * Math.sin(t * 1.25) + 4 * Math.sin(t * 2.3 + 1);
+
+const sky = () => art('2c meadow sky', W + 80, HORIZON + 60, (c) => c.drawImage(plate(W + 80, HORIZON + 60, (x, y) => 0.12 + 0.62 * (y / HORIZON) ** 1.5 + 0.5 * Math.exp(-((Math.hypot(x - 800, (y - 330) * 1.05) / 520) ** 2)), [[0, '#5d6fae'], [0.35, '#a596bd'], [0.65, '#f0b48c'], [1, '#ffe7ad']], { grain: 0.22, seed: 802 }), 0, 0));
+/** The house with the hundred windows, far away now, and hills round it */
+const far = () => art('2c meadow far', W + 80, 420, (c) => { // 0 = 300 px above the horizon
+  c.translate(40, 300);
+  form(c, (q) => blob(q, [[-40, -60, 1], [240, -110], [620, -50], [1100, -96], [1560, -40], [1960, -90, 1], [1960, 60, 1], [-40, 60, 1]]), '#b98f8f', sh(800, -120, 760, 20, '#ffd9a0', 0.75));
+  form(c, box(1230, -168, 520, 176), '#8a86a8', sh(1200, -170, 1420, -60, '#ffd6a0', 0.75), sh(1780, 20, 1560, -80, '#5b5f8c', 0.6));
+  form(c, box(1222, -178, 536, 14), '#ffdca0');
+  for (let row = 0; row < 5; row++) for (let i = 0; i < 17; i++) form(c, box(1244 + i * 29.6, -154 + row * 31, 15, 18), (i * 5 + row * 3) % 7 ? '#4a5078' : '#ffe2a2');
+  form(c, (q) => blob(q, [[-40, -10, 1], [300, -34], [760, -8], [1260, -26], [1960, -6, 1], [1960, 60, 1], [-40, 60, 1]]), '#7f8c5c', sh(760, -40, 760, 30, '#ffe39a', 0.7));
+  for (const [x, r] of [[60, 34], [118, 46], [1120, 30], [1176, 40], [1810, 44], [1880, 32]]) form(c, circlePts(x, -30 - r * 0.6, r, 24), '#5f7452', sh(x < 700 ? x + r : x - r, -80, x, -20, '#ffdf98', 0.8));
+});
+const meadow = () => art('2c meadow ground', W + 80, H - HORIZON + 60, (c) => {
+  c.drawImage(plate(W + 80, H - HORIZON + 60, (x, y) => 0.95 - 0.8 * (y / 420) ** 0.8 - 0.25 * Math.abs(x - 800) / 1200, [[0, '#263a34'], [0.4, '#56703f'], [0.75, '#b1a853'], [1, '#f6d67a']], { grain: 0.35, seed: 803 }), 0, 0);
+  const random = prng(804);
+  for (let i = 0; i < 380; i++) {
+    const v = random() ** 1.6;
+    const [x, y] = [random() * (W + 80), 16 + v * 380];
+    blade(c, x, y, 7 + 46 * v, 16 * (random() - 0.5) * (0.4 + v), 1 + 2.4 * v, mixHex('#3d5638', '#e8cf74', random() * (1 - 0.6 * v)));
+  }
+});
+const near = () => soft('2c meadow near', W + 200, 420, (c) => {
+  const random = prng(805);
+  for (let i = 0; i < 70; i++) blade(c, random() * (W + 200), 420, 120 + 230 * random() ** 1.7, 130 * (random() - 0.5), 8 + 7 * random(), i % 2 ? '#15231f' : '#22342a');
+  for (const [x, y] of [[300, 150], [980, 210], [1240, 130]]) form(c, circlePts(x, y, 20, 16), '#a5793a', sh(x, y - 26, x, y + 10, '#ffe39a', 0.8));
+}, 5);
+
+/** They come over the meadow to the ladder: when each arrives there, how fast, who. The last one is the slowest */
+const FOLK = Array.from({ length: 13 }, (_, i) => ({ who: crowd(i * 3 + 1), at: 0.5 + 0.44 * i, speed: 1.15 + 0.14 * ((i * 5) % 4), lane: 0.35 * (((i * 7) % 5) - 2), tall: 1.62 + 0.05 * ((i * 3) % 5) }));
+const LADDER = [AT.x + B.ladder * AT.k, 822]; // foot of the ladder on the screen
+const UP = 0.95; // seconds on the ladder, times speed
+const DOOR = [1500, HORIZON + 4]; // where they come out of the house
+/** A place on the way from the ladder (u 0) to the house (u 1), and how large people are there */
+const pathAt = (u, lane) => {
+  const v = u ** 0.62;
+  const [x, y] = [mix(LADDER[0] - 36, DOOR[0], v ** 1.5) - 420 * Math.sin(Math.PI * v) * 0.72, mix(LADDER[1] + 6, DOOR[1], v ** 0.8)];
+  const k = (y - HORIZON) / 1.35;
+  return [x + lane * k * 1.4, y + lane * k * 0.35, Math.max(9, k * mix(1, 1.1, u))];
+};
+/** behind = those who are already over the rim of the basket: they are painted before it */
+function walkers(ctx, t, s, behind) {
+  const start = s.a - 0.6;
+  const last = s.w('everybody') + 0.05;
+  const all = FOLK.map((one, i) => ({ ...one, left: (start + 0.8 + one.at - t) * one.speed, i }));
+  all.push({ who: WHO.withStick, left: Math.max(0, (last - t) * 0.62), tall: 1.62, lane: 0.1, i: 20, stick: true });
+  all.sort((a, b) => b.left - a.left);
+  for (const { who, left, tall, lane, i, stick } of all) {
+    if (left <= -UP) continue; // up and in the basket
+    const u = lin(0, stick ? 4.6 : 9, left);
+    const climbing = stick ? 0 : lin(0, -UP, left);
+    if (u >= 1 || (climbing > 0.72) !== behind) continue;
+    const [x, y, k] = pathAt(Math.min(1, u), lane * lin(0, 0.12, u));
+    const h = tall * mix(k, AT.k, climbing);
+    const walked = left * 1.5;
+    const flip = pathAt(Math.min(1, u + 0.02), lane)[0] < x;
+    const shade = [x - (AT.x - x) * 0.34, y];
+    form(ctx, [[x - 0.13 * h, y], [x + 0.13 * h, y], [shade[0] + 0.24 * h, y + 0.34 * h], [shade[0] - 0.1 * h, y + 0.34 * h]], rgba('#22321f', 0.42 * (1 - climbing)));
+    ctx.save();
+    const cane = stick ? (c) => {
+      const swing = Math.sin((walked / (STRIDE * tall)) * Math.PI);
+      const [px, py] = [96 + 26 * swing, -430];
+      form(c, limb([[px, py], [px + 14 + 24 * swing, -220], [px + 20 + 46 * swing, -8]], [9, 8, 7]), '#6b3f2c');
+      arm(c, who.look, [-10, -762], [px, py], { bend: 1, rim: 1, lit: 0.8, shade: 0.7 });
+    } : null;
+    const over = s2(lin(0.62, 1, climbing)); // over the rim and down behind it
+    const top = AT.y - 26 - 0.5 * tug(t);
+    const place = [mix(x, LADDER[0] - 8, lin(0, 0.15, climbing)) + 46 * over, mix(y, top - 0.62 * AT.k, lin(0, 0.7, climbing)) + 0.62 * AT.k * over];
+    personS(ctx, place[0], place[1], h, { ...who, t: t + i, ph: climbing > 0 ? climbing * 2.4 : -walked / (STRIDE * tall), amp: climbing > 0 ? 0.6 : u > 0.002 ? 1 : 0, flip: !flip, arms: climbing > 0 ? 'pull' : stick ? 'none' : 'down', l: 1, r: 0.3, shade: 0.6, nod: 0.2 });
+    if (cane) {
+      ctx.translate(place[0], place[1]);
+      ctx.scale((flip ? 1 : -1) * (h / 1000), h / 1000);
+      cane(ctx);
+    }
+    ctx.restore();
+  }
+}
+
+/** Your two hands on the rope and your shoulder, close to us: you lean back against the pull */
+function holder(ctx, t, grip, pull) {
+  const look = WHO.you.look;
+  const [x, y, h] = [1470, 1330, 1080];
+  const back = 0.15 + 0.05 * pull; // the whole body leans into it
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(back);
+  ctx.translate(-x, -y);
+  personS(ctx, x, y, h, { ...WHO.you, t, flip: true, arms: 'none', lean: 0.5 + 0.1 * pull, nod: 0.62, l: 1, r: 0.1, shade: 0.75, ph: 0.12, amp: 0.55 });
+  ctx.restore();
+  const k = h / 1000;
+  const [ox, oy] = [36 * k, -748 * k];
+  const [sx, sy] = [x + ox * Math.cos(back) - oy * Math.sin(back), y + ox * Math.sin(back) + oy * Math.cos(back)];
+  const [a, b] = grip;
+  const elbowOf = (from, to) => [mix(from[0], to[0], 0.36), Math.max(from[1], to[1]) + 66];
+  const sleeve = (from, to, wide, dark) => {
+    const elbow = elbowOf(from, to);
+    form(ctx, limb([from, elbow, to], [wide, wide * 0.94, wide * 0.66]), dark ? look.coat[2] : look.coat[0], sh(to[0], elbow[1] + 80, mix(from[0], to[0], 0.4), elbow[1] - 40, look.coat[2], 0.75), sh(to[0], Math.min(from[1], to[1]) - 60, mix(from[0], to[0], 0.4), elbow[1] - 10, look.coat[1], dark ? 0.35 : 0.8));
+  };
+  const grab = { look, t, pose: POSE.fist, l: 1, r: 0.1, top: 0.5, shade: 0.75, sleeve: 30, roll: -68 };
+  const far = [sx - 40, sy + 16];
+  sleeve(far, [a[0] + 104, a[1] + 34], 50, true);
+  hand(ctx, a[0], a[1] + 6, 236, { ...grab, side: 'right', yaw: 24, elbow: elbowOf(far, a) });
+  sleeve([sx + 6, sy + 14], [b[0] + 112, b[1] + 38], 58, false);
+  hand(ctx, b[0], b[1] + 6, 252, { ...grab, side: 'left', yaw: 188, elbow: elbowOf([sx, sy], b) });
+}
+
+export function meadowOf(ctx, t, s) {
+  const drift = lin(s.a - 0.6, s.b + 0.4, t);
+  const lift = tug(t);
+  const last = s.w('everybody') + 0.05;
+  const strain = q4(lin(last - 0.1, last + 0.7, t));
+  ctx.save();
+  ctx.translate(960, HORIZON);
+  ctx.scale(1.045 - 0.045 * drift, 1.045 - 0.045 * drift);
+  ctx.translate(-960, -HORIZON);
+  ctx.drawImage(sky(), -40 - 8 * drift, -10);
+  const { x, y, k } = AT;
+  const base = y - 26 - 0.5 * lift - 22 * strain;
+  const sway = 0.016 * Math.sin(t * 0.9) - 0.012;
+  halo(ctx, x, base - 7.6 * k, 900, '#fff0b4', 0.85);
+  ctx.drawImage(far(), -40, HORIZON - 300);
+  ctx.drawImage(meadow(), -40, HORIZON - 4);
+  // the long shadow of basket and balloon falls towards us
+  form(ctx, (q) => q.ellipse(x, 868, 420, 90, 0, 0, 7), null, (c) => halo(c, x, 868, 330, '#1c2c22', 0.85, { op: 'source-over', flat: 0.2 }));
+  const boarded = FOLK.filter((one) => (s.a + 0.2 + one.at - t) * one.speed <= -UP).length;
+  const seats = [[1.5, WHO.kyra], [-1.55, crowd(4)], [-0.9, crowd(1)], [0.86, crowd(7)], [0.2, crowd(10)], [-0.3, crowd(13)], [1.2, crowd(16)], [-1.25, crowd(19)]];
+  const inside = seats.slice(0, Math.min(seats.length, 1 + Math.floor(boarded * 0.62)));
+  walkers(ctx, t, s, true);
+  balloon(ctx, x, base, k, {
+    t, sway, l: 0.35, r: 0.9, sun: '#fff4c4', flame: 0.35 + 0.2 * Math.sin(t * 3.1) ** 2 + 0.4 * strain, glow: 0.42, ladder: 3,
+    people: (c) => crew(c, t, inside.map(([px, who], i) => [px, who, { tall: i ? 1.7 : 1.62, turn: i ? -0.4 + 0.2 * (i % 4) : 0.6 }]), { l: 0.6, r: 0.8 }),
+  });
+  walkers(ctx, t, s, false);
+  const grip = [[1262 - 5 * strain + lift * 0.4, 812 - lift * 0.5 - 8 * strain], [1412 - 3 * strain + lift * 0.3, 858 - lift * 0.35 - 5 * strain]];
+  tether(ctx, x, base, k, grip[0], { t, sway, sag: 10 * (1 - strain), width: 0.13 });
+  // from hand to hand and down past you into the grass
+  form(ctx, limb([grip[0], [mix(grip[0][0], grip[1][0], 0.5), mix(grip[0][1], grip[1][1], 0.5)], grip[1]], [4, 4, 4]), '#c79c5c', sh(grip[0][0], grip[0][1] - 10, grip[0][0] + 10, grip[0][1] + 14, '#fff0b8', 0.7));
+  form(ctx, limb([grip[1], [1500, 930], [1490, 1130]], [4, 5, 5]), '#a87b45');
+  holder(ctx, t, grip, strain * 1.4 + 0.2 * Math.sin(t * 1.25));
+  ctx.restore();
+  ctx.drawImage(near(), -100 - 26 * drift + 3 * osc(t, 1), 760, W + 200, 420);
+}
+
+/** A.01 → A.02: the sun behind the roof swells and is the balloon */
+export const sunToBalloon = carried(0.55, 1.2, {
+  from: sunOnScreen, to: (t) => [AT.x, AT.y - 26 - 0.5 * tug(t) - 8.4 * AT.k, 9.2 * AT.k], ring: (x, y, w) => circlePts(x, y, w / 2, 80), glare: '#fff2c0', fly: 0.72, open: [0.36, 1], shine: 0.8,
+});
