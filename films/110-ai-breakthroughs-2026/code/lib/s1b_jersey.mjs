@@ -5,7 +5,7 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { AMBER, WHO } from './look.mjs';
 import { painting, roomViewAt, thePainters } from './s1b_room.mjs';
-import { ALL, block, box, camera, contact, inside, lamp, still, way } from './s1b_parts.mjs';
+import { ALL, block, box, camera, contact, inside, lamp, still, way } from './s1b_kit.mjs';
 
 // ── 1.48, metres: the street runs away from us along Z, to the water tower ──
 const dusk = () => memo('1b jersey sky', () => plate(W + 200, 1500, (x, y) => {
@@ -39,7 +39,7 @@ function home(ctx, cam, [x0, x1, z0, z1], h, tone, lights, near = false) {
   }
 }
 function waterTower(ctx, cam, named) {
-  const [X, Z, r, y0] = [-11.5, -29, 6.0, 7.2];
+  const [X, Z, r, y0] = [-11.5, -29, 6.0, 10.2];
   const [x, y, k] = cam.put([X, y0, Z]);
   const foot = cam.put([X, 0, Z])[1];
   for (const s of [-0.72, -0.26, 0.26, 0.72]) form(ctx, limb([[x + s * r * k, y + 1.4 * k], [x + s * r * 1.2 * k, foot]], [0.2 * k, 0.2 * k], 4), '#2b3a7c', sh(x - r * k, 0, x, 0, '#ffc9a0', 0.45));

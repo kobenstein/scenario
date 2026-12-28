@@ -5,7 +5,7 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { line } from './line.mjs';
 import { GOLD } from './look.mjs';
-import { ALL, between, block, box, camera, contact, flatOn, inHeaps, inside, laid, lamp, motes, placed, way } from './s1b_parts.mjs';
+import { ALL, between, block, box, camera, contact, flatOn, inHeaps, inside, laid, lamp, motes, placed, way } from './s1b_kit.mjs';
 
 const LIE = 0.26;
 const TOP = 0.55;

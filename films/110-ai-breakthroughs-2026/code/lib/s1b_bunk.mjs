@@ -5,7 +5,7 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { AMBER, GOLD } from './look.mjs';
 import { threadOnScreen, yourBed } from './s1b_bed.mjs';
-import { ALL, block, box, camera, contact, inside, lamp, motes, shaft, still, way } from './s1b_parts.mjs';
+import { ALL, block, box, camera, contact, inside, lamp, motes, shaft, still, way } from './s1b_kit.mjs';
 
 const VIEW = { eye: [-1.35, 1.0, 4.5], at: [0.12, 1.32, 0.4], f: 1660, cy: 452 };
 const RAIL = [0.62, 1.0]; // the two sides of the ladder, X

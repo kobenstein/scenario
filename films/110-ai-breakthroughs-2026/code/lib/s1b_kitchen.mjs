@@ -6,7 +6,7 @@ import {
 import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
 import { LINE, WHO } from './look.mjs';
 import { greatWindow, windowTimes } from './s1b_slides.mjs';
-import { ALL, box, contact, grow, inside, motes, placed, way } from './s1b_parts.mjs';
+import { ALL, box, contact, grow, inside, motes, placed, way } from './s1b_kit.mjs';
 
 const INK = '#123f44';
 // ── the formula, built from its signs because the fonts have no nabla ──

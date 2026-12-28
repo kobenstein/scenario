@@ -7,7 +7,7 @@ import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
 import { line } from './line.mjs';
 import { AMBER, GOLD, WHO } from './look.mjs';
 import { CARD, hubble, hubbleTimes, skyPiece, SKIES, slide } from './s1b_hubble.mjs';
-import { ALL, between, box, camera, contact, grow, inside, laid, lamp, motes, placed, shaft, shadowOn, still, way } from './s1b_parts.mjs';
+import { ALL, between, box, camera, contact, grow, inside, laid, lamp, motes, placed, shaft, shadowOn, still, way } from './s1b_kit.mjs';
 
 const RUST = { base: '#7c4a34', lit: '#e8a765', deep: '#33192a' };
 

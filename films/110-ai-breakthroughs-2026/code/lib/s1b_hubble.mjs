@@ -4,7 +4,7 @@ import {
   art, blob, canvas, circlePts, form, freeze, halo, kf, layer, limb, lin, memo, mix, mixHex, orb, plate, prng, q4, rgba, s2, scaled, sh, type, H, W, xo,
 } from '../../../../bausatz/index.mjs';
 import { AMBER } from './look.mjs';
-import { ALL, box, grow, inside, lamp, placed, shaft, still, way } from './s1b_parts.mjs';
+import { ALL, box, grow, inside, lamp, placed, shaft, still, way } from './s1b_kit.mjs';
 
 export const WINDOW = { x: 566, y: 742, w: 74, h: 92 }; // the dormer window: 1.38 shrinks into it
 

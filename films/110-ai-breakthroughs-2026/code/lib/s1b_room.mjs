@@ -7,7 +7,9 @@ import {
 import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
 import { WHO } from './look.mjs';
 import { fridgeTimes, holeAt, onTheFridge } from './s1b_fridge.mjs';
-import { ALL, arm, between, block, box, camera, contact, grow, inside, lamp, motes, placed, still, way } from './s1b_parts.mjs';
+import { greyAgain, greyTimes } from './s1b_chip.mjs';
+import { flagAt, springRoad, springTimes } from './s1b_road.mjs';
+import { ALL, arm, between, block, box, camera, contact, grow, inside, lamp, motes, placed, still, way } from './s1b_kit.mjs';
 
 export const SIDE = 2.7; // X of the right wall
 const HIGH = 2.62;
@@ -185,7 +187,7 @@ export function thePainters(ctx, t, when, { view = null, outside = null, people 
       painter(ctx, cam, B.X, 0.62, B.high, B.who, { t, lean: -0.055 * a + 0.03 * b, turn: -0.7 * Math.max(a, b, 0.8 * tired), nod: -0.7 * tired, hands: [[-150 + 16 * hum, -404], right], bob: 3 * hum * (1 - tired) });
       const left = local(A, grip);
       if (rests < 1) roller(ctx, cam, drum[0], drum[1], drum[2]);
-      painter(ctx, cam, A.X, 0.62, A.high, A.who, { t, lean: 0.05 * b - 0.028 * a, turn: 0.7 * Math.max(a, b), nod: mix(0.5 * share, -0.9, tired), hands: [rests > 0.92 ? [-140, -420] : left, [150 - 12 * hum, -410]], bob: -3 * hum * (1 - tired) });
+      painter(ctx, cam, A.X, 0.45, A.high, A.who, { t, lean: 0.05 * b - 0.028 * a, turn: 0.7 * Math.max(a, b), nod: mix(0.5 * share, -0.9, tired), hands: [rests > 0.92 ? [-140, -420] : left, [150 - 12 * hum, -410]], bob: -3 * hum * (1 - tired) });
     } else {
       // they turn and go, out to the left
       for (const [P, late, speed] of [[B, 0.16, 2.9], [A, 0, 3.0]]) {
@@ -247,72 +249,125 @@ export const jetToPaint = way(0.6, 1.25, (ctx, u, { t, s, next }) => {
 
 // ── 1.60, the morning: close to the old edge ──
 export const againTimes = (s) => ({ start: s.a, end: s.b, pour: s.a - 0.1, load: s.w('can talk') - 0.2, set: s.w('about it') - 0.05, again: s.w('again') });
-const CLOSE = { eye: [0.55, 0.86, 2.75], at: [0.22, 1.02, 0], f: 1240, cy: 480 };
-export function paintAgain(ctx, t, when, { up = null } = {}) {
-  const u = lin(when.start, when.end, t);
-  const cam = camera({ ...CLOSE, eye: [CLOSE.eye[0] - 0.08 * u, CLOSE.eye[1] + 0.03 * u, CLOSE.eye[2] - 0.12 * u] });
-  const share = up ?? s2(lin(when.set, when.end + 0.7, t));
-  shell(ctx, cam, { done: LAST, evening: 0, sun: 0.9 });
+const CLOSE = { eye: [0.8, 1.2, 3.35], at: [0.5, 1.02, 0], f: 1200, cy: 452 };
+/** The four corners of the wet stripe on the screen, up to `top` metres */
+export const stripeAt = (t, when, top = 2.4) => { const cam = closeView(t, when); return [[leftOf(LAST), top], [leftOf(LAST + 1), top], [leftOf(LAST + 1), 0.12], [leftOf(LAST), 0.12]].map(([X, Y]) => cam.put([X, Y, 0]).slice(0, 2)); };
+const closeView = (t, when) => { const u = lin(when.start - 0.6, when.end + 0.6, t); return camera({ ...CLOSE, eye: [CLOSE.eye[0] - 0.16 * u, CLOSE.eye[1] + 0.05 * u, CLOSE.eye[2] - 0.34 * u] }); };
+const [TX, TZ] = [0.84, 0.9]; // the tray on the boards
+export function paintAgain(ctx, t, when) {
+  const cam = closeView(t, when);
+  const share = s2(lin(when.set, when.end + 0.5, t));
+  shell(ctx, cam, { done: LAST, evening: 0, sun: 0.95 });
   const [x0, x1] = [leftOf(LAST), leftOf(LAST + 1)];
   const lit = cam.sh([SIDE, 1.4, 0], [-1.6, 1.3, 0], '#ffe6c2', 0.6);
   // the old half stripe, dry and a little darker, with its hard edge
   const edge = Array.from({ length: 11 }, (_, i) => [mix(x1, x0, i / 10), STOP + 0.02 * Math.sin(i * 2.7 + 9), 0.001]);
   cam.face(ctx, [[x0, 0.12, 0.001], [x1, 0.12, 0.001], ...edge], '#dc9872', lit);
   for (let i = 0; i < 10; i++) cam.face(ctx, [edge[i], edge[i + 1], [edge[i + 1][0], edge[i + 1][1] - 0.014, 0.002], [edge[i][0], edge[i][1] - 0.014, 0.002]], '#a8624f');
-  const load = lin(when.load, when.set, t);
-  const top = STOP + (HIGH - STOP) * share * 0.86;
+  const load = s2(lin(when.load, when.set, t));
+  const top = STOP + (HIGH - 0.12 - STOP) * share;
   if (share > 0) {
     cam.face(ctx, [[x0 - 0.01, STOP - 0.05, 0.003], [x1 + 0.01, STOP - 0.05, 0.003], [x1 + 0.01, top, 0.003], [x0 - 0.01, top, 0.003]], '#ffbd8a', cam.sh([x1 + 0.3, top, 0], [x0, top - 0.5, 0], '#fff0d2', 0.85));
     for (const dx of [0.03, 0.12, 0.2, 0.28]) cam.face(ctx, [[x0 + dx, STOP - 0.03, 0.004], [x0 + dx + 0.008, STOP - 0.03, 0.004], [x0 + dx + 0.008, top, 0.004], [x0 + dx, top, 0.004]], 'rgba(255,248,228,0.6)');
   }
-  // the tray with its dry crust fills up from the bucket
-  const [TX, TZ] = [0.98, 0.95];
-  const pour = s2(lin(when.pour, when.load + 0.1, t));
   const big = (pts, colour, ...steps) => cam.face(ctx, pts, colour, ...steps);
-  big([[TX - 0.42, 0.002, TZ - 0.2], [TX + 0.36, 0.002, TZ - 0.2], [TX + 0.5, 0.002, TZ + 0.34], [TX - 0.3, 0.002, TZ + 0.34]], 'rgba(70,44,60,0.45)');
-  block(cam, [TX - 0.36, TX + 0.36, 0.01, 0.13, TZ - 0.24, TZ + 0.3], (n, p) => big(p, n === 'top' ? '#f1ebe6' : '#b9adb8', cam.sh([TX + 0.4, 0.06, TZ], [TX - 0.1, 0.05, TZ], '#ffffff', 0.7)));
-  big([[TX - 0.32, 0.131, TZ - 0.2], [TX + 0.32, 0.131, TZ - 0.2], [TX + 0.32, 0.131, TZ + 0.26], [TX - 0.32, 0.131, TZ + 0.26]], '#c08a72', cam.sh([TX + 0.34, 0.13, TZ], [TX - 0.1, 0.13, TZ], '#e6b494', 0.6));
-  for (const [a, b, c0, d] of [[-0.2, -0.1, 0.02, 0], [0.04, -0.14, -0.08, 0.06], [0.1, 0.1, 0.2, 0.02]]) big([[TX + a, 0.132, TZ + b], [TX + a + 0.012, 0.132, TZ + b], [TX + c0, 0.132, TZ + d + 0.1], [TX + c0 - 0.012, 0.132, TZ + d + 0.1]], '#7f5148');
+  const pour = s2(lin(when.pour, when.load + 0.1, t));
+  const thin = 1 - s2(lin(when.load - 0.25, when.load + 0.15, t));
+  const calm = s2(lin(when.load, when.load + 0.7, t)); // the bucket sinks again
+  const both = s2(lin(when.load + 0.1, when.set + 0.3, t)); // they look at the wall together
+  const A = { X: 0.42, high: 1.76, who: WHO.painter };
+  const B = { X: 1.62, high: 1.64, who: WHO.painterB };
+  const drum = [mix(-0.05, (x0 + x1) / 2, load), share > 0 ? top - 0.01 : mix(0.9, STOP - 0.03, load), mix(0.3, 0.05, load)];
+  // shadows of the two on the wall, long and low
+  onWall(ctx, cam, A.X - 0.95, A.high * 0.98, 0.55, (c) => personF(c, 0, 0, 1000, { ...A.who, look: BLACK, back: 1, arms: 'down', l: 0, r: 0, shade: 0 }));
+  const [sx, sy, sk] = cam.put([drum[0] - 0.05, drum[1] - 0.05, 0.002]);
+  form(ctx, (c) => c.roundRect(sx - STRIPE * 0.47 * sk, sy - 0.035 * sk, STRIPE * 0.94 * sk, 0.07 * sk, 0.03 * sk), 'rgba(96,56,62,0.42)');
+  const local = (P, Z, [qx, qy]) => { const [px, py, pk] = cam.put([P.X, 0, Z]); const s = (P.high * pk) / 1000; return [(qx - px) / s, (qy - py) / s]; };
+  const grip = roller(ctx, cam, ...drum, '#ffbd8a');
+  painter(ctx, cam, A.X, 0.45, A.high, A.who, { t, lean: -0.05 * (1 - share) + 0.02 * share, turn: 0.75 * (1 - both), nod: mix(-0.6, 0.7 * share, both), hands: [local(A, 0.45, grip), [146, -414]], bob: 3 * Math.sin(t * 2.4) });
+  // the tray with its dry crust, it fills up from the bucket
+  big([[TX - 0.46, 0.002, TZ - 0.16], [TX + 0.3, 0.002, TZ - 0.16], [TX + 0.26, 0.002, TZ + 0.34], [TX - 0.62, 0.002, TZ + 0.34]], 'rgba(70,44,60,0.45)');
+  block(cam, [TX - 0.32, TX + 0.32, 0.01, 0.1, TZ - 0.2, TZ + 0.28], (n, p) => big(p, n === 'top' ? '#f1ebe6' : '#b9adb8', cam.sh([TX + 0.4, 0.06, TZ], [TX - 0.1, 0.05, TZ], '#ffffff', 0.7)));
+  big([[TX - 0.28, 0.101, TZ - 0.16], [TX + 0.28, 0.101, TZ - 0.16], [TX + 0.28, 0.101, TZ + 0.24], [TX - 0.28, 0.101, TZ + 0.24]], '#b47a66', cam.sh([TX + 0.34, 0.1, TZ], [TX - 0.1, 0.1, TZ], '#e6b494', 0.6));
   if (pour > 0) {
-    const pool = Array.from({ length: 30 }, (_, i) => { const a = (i / 30) * 6.283; const r = pour * (1 + 0.1 * Math.sin(a * 3 + t * 2)); return [TX + Math.max(-0.315, Math.min(0.315, 0.1 + 0.5 * r * Math.cos(a))), 0.134, TZ + Math.max(-0.195, Math.min(0.255, 0.03 + 0.34 * r * Math.sin(a)))]; });
-    big(pool, APRICOT.wet, cam.sh([TX + 0.36, 0.13, TZ - 0.1], [TX - 0.12, 0.13, TZ + 0.1], '#fff3d8', 0.9));
-    const thin = 1 - s2(lin(when.load - 0.3, when.load + 0.15, t));
-    if (thin > 0) {
-      const [px, py, k] = cam.put([TX + 0.1, 0.14, TZ + 0.03]);
-      const [bx, by] = [px + 0.32 * k, py - 0.72 * k];
-      form(ctx, limb([[bx - 0.12 * k, by + 0.05 * k], [px + 0.04 * k, by + 0.26 * k], [px, py]], [0.05 * k * thin, 0.036 * k * thin, 0.042 * k * thin], 40), APRICOT.wet, sh(px + 0.12 * k, 0, px, 0, '#fff3d8', 0.9), sh(px - 0.06 * k, 0, px, 0, '#d08a62', 0.6));
-      form(ctx, (c) => c.ellipse(px, py, 0.09 * k * thin, 0.03 * k * thin, 0, 0, 6.29), '#ffe2bc');
-      ctx.save(); ctx.translate(bx, by); ctx.rotate(-1.02 + 0.5 * (1 - thin));
-      form(ctx, [[-0.2 * k, -0.02 * k], [0.16 * k, -0.02 * k], [0.13 * k, 0.42 * k], [-0.16 * k, 0.42 * k]], '#c9c0cc', sh(0.2 * k, 0, 0, 0, '#ffffff', 0.8), sh(-0.2 * k, 0, -0.02 * k, 0, '#7a6c86', 0.7));
-      form(ctx, (c) => c.ellipse(-0.02 * k, -0.02 * k, 0.18 * k, 0.05 * k, 0, 0, 6.29), APRICOT.base, sh(0.1 * k, 0, -0.1 * k, 0, '#ffe2bc', 0.8));
-      ctx.restore();
-    }
+    const pool = Array.from({ length: 30 }, (_, i) => { const a = (i / 30) * 6.283; const r = pour * (1 + 0.1 * Math.sin(a * 3 + t * 2)); return [TX + Math.max(-0.275, Math.min(0.275, 0.08 + 0.46 * r * Math.cos(a))), 0.103, TZ + Math.max(-0.155, Math.min(0.235, 0.03 + 0.34 * r * Math.sin(a)))]; });
+    big(pool, APRICOT.wet, cam.sh([TX + 0.36, 0.1, TZ - 0.1], [TX - 0.12, 0.1, TZ + 0.1], '#fff3d8', 0.9));
   }
-  // roller and hand: out of the tray to the wall, exactly on the old edge, then up
-  if (load > 0) {
-    const go2 = s2(load);
-    const from = cam.put([TX + 0.1, 0.2, TZ]);
-    const to = cam.put([(x0 + x1) / 2, STOP - 0.03, 0.05]);
-    const [x, y, k] = share > 0 ? cam.put([(x0 + x1) / 2, top - 0.01, 0.05]) : [mix(from[0], to[0], go2), mix(from[1], to[1], go2) - 60 * Math.sin(Math.PI * go2), mix(from[2] * 0.8, to[2], go2)];
-    const w = STRIPE * 0.53 * k;
-    const r = 0.062 * k;
-    // shadow on the wall to the left and below
-    form(ctx, (c) => c.roundRect(x - w - 0.05 * k, y - r + 0.05 * k, 2 * w, 2 * r, r * 0.7), 'rgba(96,56,62,0.42)');
-    const grip = [x + 0.12 * k, y + 0.42 * k];
-    const wire = limb([[x + w + 6, y], [x + w + 0.07 * k, y + 0.04 * k], [x + w + 0.03 * k, y + 0.16 * k], [x + 0.12 * k, y + 0.2 * k], [x + 0.12 * k, y + 0.34 * k]], [0.011 * k, 0.012 * k, 0.012 * k, 0.012 * k, 0.012 * k], 50);
-    form(ctx, wire, '#d9d6de', sh(x + w + 40, 0, x, 0, '#ffffff', 0.7));
-    form(ctx, (c) => c.roundRect(x - w, y - r, 2 * w, 2 * r, r * 0.7), '#ffbd8a', sh(0, y - r * 1.1, 0, y + r * 0.2, '#fff3dc', 0.9), sh(0, y + r * 1.3, 0, y + r * 0.1, APRICOT.deep, 0.75));
-    const spin = (top * 9) % 1;
-    for (let i = 0; i < 3; i++) { const v = (i / 3 + spin / 3) * 2 - 1; form(ctx, limb([[x - w + 14, y + v * r * 0.9], [x + w - 14, y + v * r * 0.9]], [1.6, 1.6], 4), 'rgba(196,112,82,0.55)'); }
-    const size = 0.52 * k;
-    const options = { side: 'right', pose: POSE.grip, yaw: 172, pitch: 0.6, roll: -84, look: WHO.painter.look, t, l: 0.9, r: 0.2, top: 0.6, shade: 0.75 };
-    const h0 = handAt(0, 0, size, options);
-    const [hx, hy] = [grip[0] - h0.grip.x, grip[1] - h0.grip.y];
-    const o2 = { ...options, elbow: [hx + 1.5 * k, hy + 0.9 * k] };
-    hand(ctx, hx, hy, size, { ...o2, only: 'behind' });
-    form(ctx, limb([[grip[0], grip[1] - 0.12 * k], [grip[0], grip[1] + 0.2 * k]], [0.034 * k, 0.04 * k], 10), '#6a4a78', sh(grip[0] - 40, 0, grip[0], 0, '#dcb8ea', 0.8));
-    hand(ctx, hx, hy, size, { ...o2, only: 'before' });
+  const [px, py, k] = cam.put([TX + 0.08, 0.105, TZ + 0.03]);
+  const [ux, uy] = cam.put([1.26, 0.86, 0.84]);
+  const [dx, dy] = cam.put([1.24, 0.6, 0.84]);
+  const [bx, by, tilt] = [mix(ux, dx, calm), mix(uy, dy, calm), mix(-1.12, -0.04, s2(lin(when.load - 0.3, when.load + 0.45, t)))];
+  if (thin > 0) {
+    const from = [bx - 0.2 * k * Math.cos(tilt + 0.25) * 0.9, by + 0.12 * k];
+    form(ctx, limb([from, [px + 0.03 * k, mix(from[1], py, 0.35)], [px, py]], [0.05 * k * thin, 0.034 * k * thin, 0.04 * k * thin], 40), APRICOT.wet, sh(px + 0.12 * k, 0, px, 0, '#fff3d8', 0.9), sh(px - 0.06 * k, 0, px, 0, '#d08a62', 0.6));
+    form(ctx, (c) => c.ellipse(px, py, 0.09 * k * thin, 0.03 * k * thin, 0, 0, 6.29), '#ffe2bc');
   }
+  const bucket = () => {
+    ctx.save(); ctx.translate(bx, by); ctx.rotate(tilt);
+    form(ctx, [[-0.17 * k, -0.02 * k], [0.15 * k, -0.02 * k], [0.12 * k, 0.32 * k], [-0.14 * k, 0.32 * k]], '#c9c0cc', sh(0.2 * k, 0, 0, 0, '#ffffff', 0.8), sh(-0.2 * k, 0, -0.02 * k, 0, '#7a6c86', 0.7));
+    form(ctx, (c) => c.ellipse(-0.01 * k, -0.02 * k, 0.16 * k, 0.045 * k, 0, 0, 6.29), APRICOT.base, sh(0.1 * k, 0, -0.1 * k, 0, '#ffe2bc', 0.8));
+    ctx.restore();
+  };
+  const at = (qx, qy) => [bx + qx * k * Math.cos(tilt) - qy * k * Math.sin(tilt), by + qx * k * Math.sin(tilt) + qy * k * Math.cos(tilt)];
+  // one hand at the rim, the other under the bottom
+  painter(ctx, cam, B.X, 0.6, B.high, B.who, { t, lean: -0.07 * (1 - calm) - 0.03 * both, turn: -0.75, nod: mix(-0.8, 0.3, both), hands: [local(B, 0.6, at(0.13, 0.03)), local(B, 0.6, at(0.13, mix(0.3, 0.12, calm)))], bob: -3 * Math.sin(t * 2.4) });
+  bucket();
+  // close to the lens: a tin with brushes, cut off by the frame
+  const [nx, ny, nk] = cam.put([0.02, 0.5, 2.1]);
+  form(ctx, [[nx - 0.13 * nk, ny - 0.26 * nk], [nx + 0.13 * nk, ny - 0.26 * nk], [nx + 0.12 * nk, ny + 0.2 * nk], [nx - 0.12 * nk, ny + 0.2 * nk]], '#7d8fb8', sh(nx + 0.15 * nk, 0, nx - 0.02 * nk, 0, '#f4efff', 0.8), sh(nx - 0.15 * nk, 0, nx, 0, '#4a4a7c', 0.7));
+  form(ctx, (c) => c.ellipse(nx, ny - 0.26 * nk, 0.13 * nk, 0.034 * nk, 0, 0, 6.29), '#3d3f68');
+  for (const [a, long, tone] of [[-0.06, 0.24, '#b98a5c'], [0.03, 0.32, '#8d6a5c'], [0.09, 0.2, '#c79a6c']]) { form(ctx, limb([[nx + a * 0.5 * nk, ny - 0.25 * nk], [nx + a * 1.4 * nk, ny - (0.25 + long) * nk]], [0.016 * nk, 0.02 * nk], 8), tone, sh(nx + a * nk + 20, 0, nx + a * nk - 6, 0, '#fff0d2', 0.7)); }
   motes(ctx, t, { seed: 60, count: 26, from: [100, 60, 1500, 700], fly: [30, 20], life: 7, colour: '#fff6dc', a: 0.8 });
-  lamp(ctx, 760, 380, { a: 0.24, tone: '#8a6a94', near: 500, far: 1500 });
+  lamp(ctx, 900, 400, { a: 0.24, tone: '#8a6a94', near: 500, far: 1500 });
 }
+/** 1.60 ⇒ 1.61: the wet stripe widens, and its paint turns out to be grain */
+export const stripeToGrain = way(0.35, 1.15, (ctx, u, { t, s, next }) => {
+  const old = againTimes(s);
+  const quad = stripeAt(t, old);
+  const v = q4(u);
+  const mid = quad.reduce(([a, b], [x, y]) => [a + x / 4, b + y / 4], [0, 0]);
+  const z = grow(1, 2.4, v);
+  placed(ctx, (c) => paintAgain(c, t, old), z, mid, [mix(mid[0], 960, v), mix(mid[1], 520, v)]);
+  const far = [[-60, -60], [W + 60, -60], [W + 60, H + 60], [-60, H + 60]];
+  const wide = quad.map(([x, y], i) => [mix(mix(mid[0], 960, v) + (x - mid[0]) * z, far[i][0], s2(lin(0.1, 0.8, u))), mix(mix(mid[1], 520, v) + (y - mid[1]) * z, far[i][1], s2(lin(0, 0.6, u)))]);
+  const wet = Array.from({ length: 30 }, (_, i) => mix(wide[1][1], wide[2][1], i / 29));
+  const wave = (i, side) => 9 * Math.sin(i * 1.7 + side * 2 + t * 2) * (1 - lin(0.6, 0.9, u));
+  const shape = [...wet.map((y, i) => [wide[1][0] + wave(i, 1), y]), ...wet.toReversed().map((y, i) => [wide[0][0] + wave(29 - i, 0), y])];
+  const there = s2(lin(0, 0.25, u));
+  ctx.save(); ctx.globalAlpha *= there;
+  inside(ctx, shape, (c) => {
+    placed(c, (q) => greyAgain(q, t, greyTimes(next)), grow(1.7, 1, v), [960, 500], [960, 500]);
+    c.save(); c.globalCompositeOperation = 'color'; c.globalAlpha *= 1 - s2(lin(0.35, 0.95, u)); c.fillStyle = '#ffb27a'; c.fillRect(-90, -90, W + 180, H + 180); c.restore();
+    c.save(); c.globalAlpha *= 0.82 * (1 - s2(lin(0.2, 0.75, u))); c.fillStyle = '#ffc089'; c.fillRect(-90, -90, W + 180, H + 180); c.restore();
+  });
+  if (u < 0.8) form(ctx, limb(shape.slice(0, 30).map(([x, y]) => [x - 5, y]), [5, 5], 30), 'rgba(255,244,220,0.8)');
+  ctx.restore();
+});
+/** 1.59 ⇒ 1.60: the golden flag comes towards us, turns apricot and is the painted stripe */
+export const flagToStripe = way(0.3, 1.25, (ctx, u, { t, s, next }) => {
+  const old = springTimes(s);
+  const when = againTimes(next);
+  const flag = flagAt(t, old);
+  const mid = flag.reduce(([a, b], [x, y]) => [a + x / 4, b + y / 4], [0, 0]);
+  const v = q4(lin(0, 0.72, u));
+  const z = grow(1, 5, v);
+  const go = [mix(mid[0], 960, v), mix(mid[1], 480, v)];
+  placed(ctx, (c) => springRoad(c, t, old), z, mid, go);
+  // the cloth of the flag grows faster than the land behind it
+  const far = [[-60, -60], [W + 60, -60], [W + 60, H + 60], [-60, H + 60]];
+  const open = s2(lin(0.12, 0.62, u));
+  const shape = flag.map(([x, y], i) => [mix(go[0] + (x - mid[0]) * z, far[i][0], open), mix(go[1] + (y - mid[1]) * z, far[i][1], open)]);
+  const flap = 34 * Math.sin(Math.PI * open);
+  const cloth = (c) => { c.moveTo(...shape[0]); c.quadraticCurveTo((shape[0][0] + shape[1][0]) / 2, shape[0][1] - flap, ...shape[1]); c.lineTo(...shape[2]); c.quadraticCurveTo((shape[2][0] + shape[3][0]) / 2, shape[2][1] - flap, ...shape[3]); c.closePath(); };
+  ctx.save(); ctx.globalAlpha *= lin(0, 0.12, u);
+  inside(ctx, cloth, (c) => {
+    // the new room, begun right at the stripe
+    const quad = stripeAt(t, when, STOP);
+    const at = [(quad[0][0] + quad[1][0]) / 2, (quad[0][1] + quad[2][1]) / 2];
+    const back = q4(lin(0.28, 1, u));
+    placed(c, (q) => paintAgain(q, t, when), grow(3.6, 1, back), at, [mix(960, at[0], back), mix(520, at[1], back)]);
+    const cover = 1 - s2(lin(0.34, 0.7, u));
+    if (cover > 0) { c.save(); c.globalAlpha *= cover; form(c, far, mixHex('#f7c948', '#eba679', Math.round(12 * s2(lin(0.05, 0.4, u))) / 12), sh(0, 0, W * 0.8, H * 0.6, '#fff0c0', 0.75), sh(W, H, W * 0.5, H * 0.5, '#d58a52', 0.45)); c.restore(); }
+  });
+  ctx.restore();
+});

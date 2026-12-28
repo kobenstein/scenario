@@ -3,7 +3,7 @@ import {
   art, blob, circlePts, form, halo, limb, lin, mix, orb, prng, q4, s2, sh, type, H, W,
 } from '../../../../bausatz/index.mjs';
 import { formula, RIM, sinkTimes, theSink } from './s1b_kitchen.mjs';
-import { ALL, block, camera, contact, grow, inside, laid, lamp, motes, placed, way } from './s1b_parts.mjs';
+import { ALL, block, camera, contact, grow, inside, laid, lamp, motes, placed, way } from './s1b_kit.mjs';
 
 const VIEW = { eye: [-0.92, 0.3, 3.5], at: [0.06, 0.98, 0.5], f: 1420, cy: 520 };
 const Z = 0.72; // the front of the door
