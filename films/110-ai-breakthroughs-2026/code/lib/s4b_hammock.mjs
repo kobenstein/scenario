@@ -1,9 +1,9 @@
 // Row 4.36: the word NORMAL hangs between two trees as a hammock. One of the four lies in it with a baby on his belly. Leaves fall, snow, green again. In the second summer he still lies there, and the child can walk and gives him a push.
 import {
-  art, blob, circlePts, dress, form, H, halo, lin, limb, memo, mix, mixHex, personS, plate, prng, rgba, ring, s2, scaled, sh, STRIDE, trace, type, W, widthOf,
+  art, blob, circlePts, dress, form, H, halo, lin, limb, memo, mix, mixHex, personS, plate, prng, rgba, ring, s2, scaled, sh, spline, STRIDE, trace, type, W, widthOf,
 } from '../../../../bausatz/index.mjs';
 import { FOUR } from './look.mjs';
-import { arm, blade, gloom, sheet, through, way } from './s4b_parts.mjs';
+import { arm, blade, calm, gloom, sheet, through, way } from './s4b_parts.mjs';
 import { LAST_MOON } from './s4b_four.mjs';
 
 const when = (s) => {
@@ -18,9 +18,9 @@ const SUN = [LAST_MOON[0], LAST_MOON[1]];
 const LEFT = { x: 210, y: 372 }; // where the cords are tied
 const RIGHT = { x: 1618, y: 352 };
 const TONES = [
-  { sky: ['#8fcfc0', '#cdebc4', '#fbfbd6'], hills: ['#5fa582', '#d8efa2'], land: ['#2f6f52', '#5fae5c', '#cfe58a'], leaf: ['#1f6048', '#3f9152', '#8fc95c', '#dff09a'], bark: ['#3d3a35', '#d3c084'] },
-  { sky: ['#d9a98a', '#f3cfa0', '#fff0c8'], hills: ['#a0764f', '#f5d28c'], land: ['#6e4a35', '#b5803f', '#f0c873'], leaf: ['#7c3329', '#b9502f', '#dd8a3c', '#ffd27c'], bark: ['#3b2a2c', '#f0b97a'] },
-  { sky: ['#8ea9cc', '#c3d6ea', '#f6f8fb'], hills: ['#8ba5c8', '#eef4fb'], land: ['#8098bd', '#c8d7ea', '#ffffff'], leaf: null, bark: ['#39405a', '#dfe9f6'] },
+  { sky: ['#17414f', '#4f9a8b', '#f4eeaa'], hills: ['#2a6558', '#b9d882'], land: ['#123a35', '#2f7046', '#b4cf6c'], leaf: ['#0d3431', '#1a553f', '#347d47', '#cbe384'], bark: ['#1f1d27', '#d6b476'] },
+  { sky: ['#4b2b49', '#b96f57', '#ffdc96'], hills: ['#684544', '#e6b068'], land: ['#3b2435', '#7c4e35', '#dda152'], leaf: ['#451d2c', '#7a352b', '#b06030', '#ffca70'], bark: ['#231923', '#e3a466'] },
+  { sky: ['#2c3f66', '#7f9bc1', '#ebf0f6'], hills: ['#4c6188', '#cddbec'], land: ['#3f5277', '#879dbf', '#edf3fa'], leaf: null, bark: ['#1d2339', '#c8d7eb'] },
 ];
 const CLUMPS = memo('4b hammock clumps', () => {
   const random = prng(3601);
@@ -33,12 +33,25 @@ const CLUMPS = memo('4b hammock clumps', () => {
   }
   return list.filter(({ x, y, r }) => Math.hypot(x - SUN[0], y - SUN[1]) > r + 46).sort((a, b) => a.tone - b.tone); // a gap in the leaves for the sun
 });
-/** A clump of leaves: a round body with soft bumps along its edge */
-const clump = (x, y, r, turn) => Array.from({ length: 22 }, (_, i) => { const a = turn + (i / 22) * 2 * Math.PI; const k = i % 2 ? 0.93 : 1.06; return [x + Math.cos(a) * r * k, y + Math.sin(a) * r * k * 0.86]; });
+/** A bunch of leaves: a dark round body, and pointed leaves that stick out of it. Those towards the sun catch its light */
+function clump(c, { x, y, r, tone, turn }, leaf) {
+  const base = leaf[Math.floor(tone * 2.99)];
+  form(c, (q) => q.ellipse(x, y, r, r * 0.84, 0, 0, 7), base, sh(x + (SUN[0] - x > 0 ? r : -r), y + r * 0.5, x, y - r * 0.2, leaf[3], 0.3 * tone));
+  const [sx, sy] = [SUN[0] - x, SUN[1] - y];
+  const far = Math.hypot(sx, sy) || 1;
+  for (let i = 0; i < 26; i++) {
+    const a = turn + i * 2.399;
+    const out = r * (0.35 + 0.72 * Math.sqrt((i + 0.5) / 26));
+    const [px, py] = [x + Math.cos(a) * out, y + Math.sin(a) * out * 0.86];
+    const long = r * (0.3 + 0.1 * Math.sin(i * 1.7));
+    const lit = (Math.cos(a) * sx + Math.sin(a) * sy) / far;
+    form(c, (q) => blob(q, leafPts(px, py, long, a + 0.5 * Math.sin(i * 2.3))), lit > 0.25 ? mixHex(base, leaf[3], 0.2 + 0.45 * lit * tone) : mixHex(base, leaf[0], 0.35), lit > 0.1 && sh(px + (sx / far) * long, py + (sy / far) * long, px, py, leaf[3], 0.6 * lit));
+  }
+}
 const place = (season) => art(`4b hammock season ${season}`, W + 160, H + 160, (c) => {
   const { sky, hills, land, leaf, bark } = TONES[season];
   c.translate(80, 80);
-  c.drawImage(plate(W + 160, H + 160, (x, y) => 0.12 + 0.88 * Math.exp(-((Math.hypot(x - 80 - SUN[0], (y - 80 - SUN[1]) * 1.1) / 1150) ** 2)), [[0, sky[0]], [0.5, sky[1]], [1, sky[2]]], { grain: 0.24, seed: 361 + season }), -80, -80);
+  c.drawImage(plate(W + 160, H + 160, (x, y) => 0.05 + 0.9 * Math.exp(-((Math.hypot(x - 80 - SUN[0], (y - 80 - SUN[1]) * 1.2) / 720) ** 2)) + 0.16 * (y / H), [[0, sky[0]], [0.5, sky[1]], [1, sky[2]]], { grain: 0.24, seed: 361 + season }), -80, -80);
   form(c, (q) => { q.moveTo(-80, 720); q.quadraticCurveTo(420, 520, 960, 640); q.quadraticCurveTo(1500, 740, W + 80, 560); q.lineTo(W + 80, 1000); q.lineTo(-80, 1000); q.closePath(); }, hills[0], sh(1700, 520, 1000, 820, hills[1], 0.75));
   form(c, (q) => { q.moveTo(-80, 800); q.quadraticCurveTo(700, 690, W + 80, 830); q.lineTo(W + 80, H + 80); q.lineTo(-80, H + 80); q.closePath(); }, land[1], sh(1500, 740, 700, 1010, land[2], 0.85), sh(-80, H, 600, 800, land[0], 0.8));
   // what the trees and the hammock keep from the sun
@@ -46,20 +59,30 @@ const place = (season) => art(`4b hammock season ${season}`, W + 160, H + 160, (
   form(c, (q) => q.ellipse(760, 962, 520, 46, 0.02, 0, 7), rgba(land[0], 0.62), sh(1290, 940, 900, 980, land[1], 0.5));
   // the slim tree on the right, then the huge one in front on the left
   const trunk = (points, x0, x1) => form(c, points, bark[0], sh(x1, 500, x0, 520, bark[1], 0.85));
+  const BRANCHES = [[[1660, 330], [1500, 120], [1330, 40], [1150, 20]], [[130, 350], [360, 130], [600, 60], [880, 34]]];
+  form(c, limb(BRANCHES[0], [30, 22, 14, 5]), bark[0], sh(1500, 200, 1420, 20, bark[1], 0.4));
   trunk([[1610, -80], [1700, -80], [1690, 500], [1712, 905], [1580, 905], [1612, 480]], 1610, 1706);
-  form(c, limb([[1650, 300], [1500, 120], [1330, 30], [1180, -20]], [30, 22, 14, 8]), bark[0], sh(1500, 200, 1420, 20, bark[1], 0.4));
+  form(c, limb(BRANCHES[1], [44, 32, 20, 6]), bark[0], sh(520, 240, 420, 60, bark[1], 0.4));
   trunk([[-80, -80], [196, -80], [206, 420], [226, 820], [300, H + 80], [-80, H + 80]], -10, 214);
-  form(c, limb([[150, 320], [360, 130], [600, 40], [860, -30]], [44, 32, 20, 10]), bark[0], sh(520, 240, 420, 60, bark[1], 0.4));
   for (let i = 0; i < 9; i++) form(c, limb([[30 + i * 17, -40 + i * 90], [44 + i * 15, 60 + i * 96], [34 + i * 19, 190 + i * 96]], [2, 5, 2], 10), rgba('#17131f', 0.4));
-  if (leaf) for (const { x, y, r, tone, turn } of CLUMPS) form(c, (q) => blob(q, clump(x, y, r, turn)), leaf[Math.floor(tone * 2.99)], sh(x + r * 1.1, y - r * 0.4, x - r * 0.4, y + r * 0.2, leaf[3], mix(0.35, 0.8, tone)));
+  if (leaf) for (const one of CLUMPS) clump(c, one, leaf);
   else { // twigs with snow on them
     const random = prng(3602);
-    for (let i = 0; i < 26; i++) {
-      const left = i % 2;
-      const [x, y] = left ? [mix(120, 860, random()), mix(-40, 260, random())] : [mix(1180, 1900, random()), mix(-40, 230, random())];
-      const [dx, dy] = [mix(70, 190, random()) * (random() < 0.5 ? -1 : 1), mix(-110, -20, random())];
-      form(c, limb([[x, y], [x + dx * 0.5, y + dy * 0.3], [x + dx, y + dy]], [9, 6, 2], 12), bark[0]);
-      form(c, limb([[x, y - 9], [x + dx * 0.5, y + dy * 0.3 - 8], [x + dx, y + dy - 4]], [4, 5, 2], 12), '#ffffff');
+    for (const [b, branch] of BRANCHES.entries()) {
+      const bough = spline(branch, 40);
+      const outwards = b ? 1 : -1;
+      form(c, limb(bough.slice(8).map(([x, y], i) => [x, y - mix(24, 5, i / 32)]), [4, 9, 8, 6, 2], 40), '#ffffff');
+      for (let i = 0; i < 13; i++) { // each grows out of the bough, one upwards, one downwards, and forks once
+        const [x, y] = bough[9 + Math.round(i * 2.4)];
+        const [long, up] = [mix(90, 210, random()), i % 2 ? 1 : -1];
+        const tip = [x + outwards * long, y + up * long * mix(0.25, 0.75, random())];
+        const knee = [mix(x, tip[0], 0.5), mix(y, tip[1], 0.35)];
+        const fork = [knee[0] + outwards * long * 0.45, knee[1] - up * long * 0.2];
+        for (const [way1, thick] of [[[[x, y], knee, tip], [8, 5, 2]], [[knee, [mix(knee[0], fork[0], 0.5), mix(knee[1], fork[1], 0.4)], fork], [4, 3, 1.5]]]) {
+          form(c, limb(way1, thick, 12), bark[0]);
+          form(c, limb(way1.map(([px, py], n) => [px, py - thick[n]]), thick.map((r) => r * 0.55), 12), '#ffffff');
+        }
+      }
     }
   }
 }, 1);
@@ -108,47 +131,63 @@ function cords(ctx, swing, which) {
   ctx.restore();
 }
 
+/** The cloth the word is printed on. Its far edge stands up behind him, its near edge covers his back: he lies in it and not on it */
+const [CLOTH_FROM, CLOTH_TO] = [0.1, 0.9];
+const along = (k, swing, bulge = 0) => Array.from({ length: 41 }, (_, i) => { const v = i / 40; const [x, y] = cord(k, mix(CLOTH_FROM, CLOTH_TO, v), swing); return [x, y - bulge * Math.sin(Math.PI * v) ** 0.7]; });
+function cloth(ctx, swing, front) {
+  const upper = along(0, swing, front ? -6 : 62);
+  const lower = along(4, swing, front ? -14 : 0);
+  const shape = [...upper, ...lower.toReversed()];
+  if (!front) return form(ctx, shape, '#2f2140', sh(1500, 420, 760, 700, '#a56c78', 0.7));
+  form(ctx, shape, '#54406c', sh(1520, 420, 900, 720, '#c98f8a', 0.62), sh(240, 900, 760, 660, '#271b3a', 0.75));
+  form(ctx, limb(upper, upper.map(() => 5), 60), '#8a6a86', sh(1500, 400, 700, 600, '#ffe0b4', 0.8)); // the hem
+  for (const u of [CLOTH_FROM, CLOTH_TO]) { // the wooden bars that keep it open
+    const [a, b] = [cord(-0.35, u, swing), cord(4.35, u, swing)];
+    form(ctx, limb([a, b], [9, 9], 8), '#6d4a3c', sh(a[0] + 14, a[1], a[0] - 8, a[1] + 10, '#ffd9a0', 0.8));
+  }
+  return null;
+}
+
 // ── who lies in it ──
 const LILAC = ['#9668bf', '#f3e0ff', '#573784'];
 const CHILD = { look: { ...dress(LILAC,'brown', { hair: '#1a1218', jaw: 0.86 }), legs: ['#5f8fb0', '#e3f3ff', '#34587c'] }, hair: 'curl' };
-/** The baby lies on its belly on his: units of the big body */
+/** The baby sleeps on his chest, on its belly, the cheek towards us: small, in a romper with bare feet and a knitted hat. Its middle at 0, its head towards his chin (−y), its back away from him (+x) */
 function baby(c, t) {
-  const up = 5 * Math.sin(t * 2.2);
+  const up = 3 * Math.sin(t * 2.2);
   const [skin, lit, dark] = CHILD.look.skin;
-  form(c, (q) => blob(q, [[74, -520], [118 + up, -540], [142 + up, -600], [130 + up, -672], [84, -690]]), LILAC[0], sh(170, -560, 90, -600, LILAC[1], 0.85), sh(60, -500, 100, -560, LILAC[2], 0.6));
-  for (const y of [-512, -540]) form(c, limb([[108, y], [128, y + 26], [116, y + 44]], [15, 14, 12], 10), LILAC[0], sh(150, y, 110, y + 20, LILAC[1], 0.7));
-  form(c, limb([[112, -650], [98, -700], [72, -716]], [13, 12, 10], 10), LILAC[0], sh(140, -660, 90, -690, LILAC[1], 0.7));
-  form(c, circlePts(140, -716, 42, 30), skin, sh(196, -720, 130, -706, lit, 0.8), sh(110, -680, 134, -716, dark, 0.6));
-  form(c, (q) => blob(q, [[152, -752], [178, -738], [186, -712], [160, -734], [132, -742], [112, -736], [124, -754]]), CHILD.look.hair);
+  form(c, limb([[8, 66], [26, 104], [2, 122]], [19, 16, 10], 12), LILAC[0], sh(60, 90, 0, 100, LILAC[1], 0.6)); // a leg, drawn up like a frog's
+  form(c, (q) => q.ellipse(-6, 126, 15, 9, 0.5, 0, 7), skin);
+  form(c, (q) => blob(q, [[-16, -52], [22 + up, -50], [52 + up, -8], [50 + up, 48], [24, 88], [-14, 84]]), LILAC[0], sh(84, -10, 6, 20, LILAC[1], 0.75), sh(-30, 60, 14, 20, LILAC[2], 0.7));
+  form(c, limb([[14, -34], [2, -66], [-22, -74]], [15, 13, 9], 12), LILAC[0], sh(40, -50, -4, -50, LILAC[1], 0.6));
+  form(c, circlePts(-26, -76, 9, 14), skin);
+  form(c, (q) => q.ellipse(20, -98, 40, 37, 0, 0, 7), skin, sh(70, -110, 6, -90, lit, 0.6), sh(-20, -70, 14, -90, dark, 0.5));
+  form(c, (q) => blob(q, [[-20, -114, 1], [2, -100], [34, -96], [61, -84, 1], [66, -112], [44, -142], [6, -146]]), '#efe6d2', sh(86, -130, 10, -110, '#ffffff', 0.7), sh(-20, -130, 10, -120, '#9a86a0', 0.6)); // the hat
+  form(c, limb([[-20, -114], [20, -98], [62, -84]], [7, 7, 7], 16), '#d8c8b4');
+  form(c, circlePts(52, -152, 14, 16), '#efe6d2', sh(76, -160, 44, -146, '#ffffff', 0.8));
 }
-function sleeper(ctx, t, swing, withBaby, snow) {
+function sleeper(ctx, t, swing, withBaby) {
   const [x, y] = cord(0, 0.755, swing);
   const [ax, ay] = cord(0, 0.3, swing);
-  const { look } = FOUR[1];
+  const look = calm(FOUR[1].look);
   ctx.save();
-  ctx.translate(x, y + 22); // he lies deep in the net, the word covers his back
+  ctx.translate(x, y + 84); // deep in the cloth: only what is above its hem shows
   ctx.rotate(-Math.PI / 2 + Math.atan2(ay - y, ax - x) - Math.PI); // on his back, his head to the left
-  scaled(ctx, 0, 0, 0.7, (c) => {
-    arm(c, look, [14, -764], [-54, -900], { far: true, bend: -1, rim: 1 }); // one hand under his head
-    personS(c, 0, 0, 1000, { ...FOUR[1], t, arms: 'none', bow: 0.42, nod: 0.3, turn: 0.9, l: 0.1, r: 1, sit: 0.3, shade: 0.7 });
-    arm(c, look, [128, -736], [mix(214, 196, withBaby), mix(-470, -452, withBaby)], { bend: 1, rim: 1, turn: 1.4 });
-    if (withBaby > 0) {
-      c.save();
-      c.globalAlpha *= withBaby;
-      scaled(c, 222, -590, 1.4, (q) => { q.rotate(0.42); q.translate(-106, 604); baby(q, t); });
-      c.restore();
-    }
-    if (snow > 0) for (const [sx, sy, r] of [[262, -470, 34], [180, -330, 30], [250, -90, 22]]) form(c, circlePts(sx, sy, r * snow, 18), '#ffffff', sh(sx - r, sy, sx + r * 0.3, sy, '#aebfdd', 0.6));
+  scaled(ctx, 0, 0, 0.72, (c) => {
+    personS(c, 0, 0, 1000, { ...FOUR[1], t, arms: 'none', bow: 0.42, nod: 0.3, turn: 0.9, l: 0.1, r: 1, sit: 0.3, shade: 0.8 });
+    if (withBaby > 0) scaled(c, 246, -574, 1.06 * withBaby, (q) => { q.rotate(0.44); baby(q, t); });
+    arm(c, look, [128, -736], [mix(214, 296, withBaby), mix(-470, -520, withBaby)], { bend: 1, rim: 1, turn: mix(1.4, 0.7, withBaby) }); // his hand lies on its back
   });
   ctx.restore();
 }
 
 // ── what falls ──
 const FALLING = memo('4b hammock falling', () => { const random = prng(3603); return Array.from({ length: 70 }, () => ({ x: random() * W, p: random(), v: mix(0.34, 0.6, random()), r: random() * 7, size: mix(0.6, 1.25, random()), tone: random() })); });
-function falling(ctx, t, season) {
+/** front = those that fall between him and us. They fall far from his face, all others behind him */
+function falling(ctx, t, season, front) {
   const autumn = Math.max(0, 1 - Math.abs(season - 1) * 1.15);
   const winter = Math.max(0, 1 - Math.abs(season - 2) * 1.15);
   for (const [i, { x, p, v, r, size, tone }] of FALLING.entries()) {
+    if (front !== x > 1180) continue;
     const u = (p + t * v) % 1;
     const [px, py] = [x + 60 * Math.sin(u * 7 + r) - 90 * u, mix(-60, H + 60, u)];
     if (i < 44 && autumn > 0) {
@@ -161,7 +200,7 @@ function falling(ctx, t, season) {
   }
 }
 const GRASS = memo('4b hammock grass', () => { const random = prng(3604); return Array.from({ length: 120 }, (_, i) => ({ x: mix(-40, W + 40, random()), long: mix(80, 235, random() ** 1.8), lean: mix(-50, 40, random()), wide: mix(5, 10, random()), p: random() * 7, tone: i % 2 })); });
-const GREEN = [['#1f5a48', '#2f7a50'], ['#7c4a30', '#a8703a'], ['#a9bddb', '#e4edf8']];
+const GREEN = [['#0c2f2c', '#164738'], ['#341d27', '#553528'], ['#52678b', '#879dc0']];
 
 export function hammockScene(ctx, t, s, { bare = 0 } = {}) {
   const m = when(s);
@@ -182,10 +221,12 @@ export function hammockScene(ctx, t, s, { bare = 0 } = {}) {
   }
   const snow = Math.max(0, 1 - Math.abs(season - 2) * 1.6);
   halo(ctx, ...SUN, 430, '#fff0b0', mix(0.55, 0.3, snow), { grain: 0.18 });
-  form(ctx, circlePts(...SUN, 52, 40), '#fffdf0', sh(SUN[0] - 60, SUN[1] + 60, SUN[0], SUN[1], '#ffe27a', 0.8));
-  if (!bare) cords(ctx, swing, [1, 2, 3]);
-  sleeper(ctx, t, swing, 1 - s2(lin(2.2, 2.7, season)), snow);
-  if (!bare) cords(ctx, swing, [0, 4]);
+  form(ctx, circlePts(...SUN, 52, 40), '#fffdf0', sh(SUN[0] - 60, SUN[1] + 60, SUN[0], SUN[1], '#ffe27a', 0.8 * (1 - snow)));
+  falling(ctx, t, season, false);
+  if (!bare) cords(ctx, swing, [0, 1, 2, 3, 4]);
+  cloth(ctx, swing, false);
+  sleeper(ctx, t, swing, 1 - s2(lin(2.2, 2.7, season)));
+  cloth(ctx, swing, true);
   letters(ctx, swing, snow);
   // the second summer: the child comes on its own feet and leans into the word
   const come = lin(m.believing + 0.45, m.normal - 0.02, t);
@@ -202,11 +243,11 @@ export function hammockScene(ctx, t, s, { bare = 0 } = {}) {
       arm(c, CHILD.look, [-10, -762], [mix(80, 278, shove), mix(-480, -676, shove)], { rim: -1 });
     }, 0, true);
   }
-  falling(ctx, t, season);
+  falling(ctx, t, season, true);
   ctx.restore();
   const tone = [0, 1].map((k) => mixHex(GREEN[from % 3][k], GREEN[(from + 1) % 3][k], Math.round(share * 10) / 10));
   for (const { x, long, lean, wide, p, tone: k } of GRASS) blade(ctx, x, H + 24, long, lean + 12 * Math.sin(t * 1.7 + p), wide, tone[k]);
-  gloom(ctx, 1080, 480, { a: 0.42, near: 560, far: 1450, tone: '#35616a' });
+  gloom(ctx, 1080, 480, { a: 0.5, near: 560, far: 1450, tone: '#2a4a5c' });
 }
 
 // ── 4.35 ⇒ 4.36: the last moon gets warm and is the sun, and out of its light the leaves grow over the whole picture ──

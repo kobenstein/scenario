@@ -5,7 +5,7 @@ import {
 import { WHO } from './look.mjs';
 import { BAR } from './parking.mjs';
 import { lotCamera } from './s4b_lot.mjs';
-import { arm, camera, gloom, inside, laid, onQuad, shadowOn, sheet, through, way } from './s4b_parts.mjs';
+import { arm, calm, camera, gloom, inside, laid, onQuad, shadowOn, sheet, through, way } from './s4b_parts.mjs';
 import { sheet as film } from './scan.mjs';
 
 const when = (s) => {
@@ -57,19 +57,43 @@ function tubes(c, cam) {
     halo(c, x, y, k * 1.5, '#e9fff2', 0.42, { flat: 0.6, grain: 0.15 });
   }
 }
-/** What stands behind the counter: shelves of files */
-function shelves(c, cam) {
-  const random = prng(4322);
-  cam.face(c, [[1.9, 2.6, BACK], [1.9, 2.6, 1.6], [1.9, 0, 1.6], [1.9, 0, BACK]], '#123d48');
-  for (let row = 0; row < 4; row++) {
-    const y = 0.7 + row * 0.44;
-    for (let z = BACK + 0.1; z < 1.2; z += 0.075) {
-      const [tone, high] = [random(), 0.3 + 0.07 * random()];
-      const colour = ['#d8d2bb', '#8fc7b6', '#c98f7c', '#5f9fa3', '#e7e3d0', '#3a7680'][Math.floor(tone * 6)];
-      cam.face(c, [[1.88, y + high, z], [1.88, y + high, z + 0.066], [1.88, y, z + 0.066], [1.88, y, z]], colour, cam.sh([1.88, y - 0.05, z], [1.88, y + high * 0.8, z], '#0b2a36', 0.75));
-    }
-    cam.face(c, [[1.86, y, BACK], [1.86, y, 1.6], [1.86, y - 0.035, 1.6], [1.86, y - 0.035, BACK]], '#2e6f75');
+/** Behind the counter lies the bay where the hurt are seen to: a curtain on a rail, in front of it a bed on wheels and a drip */
+function bay(c, cam) {
+  const { face, sh: light } = cam;
+  face(c, [[1.9, 3, BACK], [1.9, 3, 1.6], [1.9, 0, 1.6], [1.9, 0, BACK]], '#123d48', light([1.9, 2.8, -3], [1.9, 1.6, -3], '#3f958f', 0.5));
+  for (let i = 0; i < 46; i++) { // its folds
+    const [z0, z1] = [BACK + 0.06 + i * 0.15, BACK + 0.06 + (i + 1) * 0.15];
+    const x = 1.8 + 0.05 * Math.sin(i * 1.9);
+    const hem = 0.34 + 0.025 * Math.sin(i * 2.3);
+    face(c, [[x, 2.46, z0], [x, 2.46, z1], [x, hem, z1], [x, hem, z0]], i % 2 ? '#2f7d80' : '#3f9592', light([x, 2.5, z0], [x, 1.3, z0], '#c4f1de', i % 2 ? 0.25 : 0.55), light([x, 0.3, z0], [x, 1.1, z0], '#0e3a45', 0.7));
   }
+  face(c, [[1.78, 2.52, BACK], [1.78, 2.52, 1.6], [1.78, 2.47, 1.6], [1.78, 2.47, BACK]], '#dff0e2');
+  // the bed, its foot towards us
+  const [x0, x1, z0, z1] = [1.14, 1.66, -4.3, -2.5];
+  for (const [x, z] of [[x0 + 0.05, z1], [x1 - 0.05, z1], [x0 + 0.05, z0]]) { face(c, [[x - 0.02, 0.62, z], [x + 0.02, 0.62, z], [x + 0.02, 0.1, z], [x - 0.02, 0.1, z]], '#9fc4c0'); cam.on(c, [x, 0.07, z], (q) => form(q, circlePts(0, 0, 0.07, 16), '#0b2a36')); }
+  face(c, [[x0, 0.86, z0], [x1, 0.86, z0], [x1, 0.86, z1], [x0, 0.86, z1]], '#eef7ec', light([x1, 0.86, z0], [x0, 0.86, z1], '#a8d6c8', 0.5));
+  face(c, [[x0, 0.86, z0], [x0, 0.86, z1], [x0, 0.62, z1], [x0, 0.62, z0]], '#7fb9ae', light([x0, 0.86, z0], [x0, 0.6, z0], '#dff5e8', 0.6));
+  face(c, [[x0, 0.86, z1], [x1, 0.86, z1], [x1, 0.62, z1], [x0, 0.62, z1]], '#c4e4d6');
+  // the drip
+  cam.on(c, [1.42, 0, -1.9], (q) => {
+    form(q, limb([[0, 0], [0, -2.02]], [0.014, 0.014], 4), '#cfe4de');
+    form(q, limb([[-0.15, -2.0], [0.15, -2.0]], [0.012, 0.012], 4), '#cfe4de');
+    form(q, (p) => blob(p, [[-0.2, -1.95, 1], [-0.06, -1.95, 1], [-0.05, -1.62], [-0.13, -1.55], [-0.21, -1.62]]), '#d6f2ea', sh(-0.24, -1.8, -0.08, -1.7, '#ffffff', 0.7));
+    form(q, limb([[-0.13, -1.55], [-0.12, -1.2], [-0.3, -0.95]], [0.007, 0.007, 0.007], 16), '#d6f2ea');
+  });
+}
+/** Over the door, lit from inside, and the cross beside it */
+function sign(c, cam) {
+  const { face } = cam;
+  const z = BACK + 0.06;
+  face(c, [[-3.06, 2.83, z], [-1.09, 2.83, z], [-1.09, 2.45, z], [-3.06, 2.45, z]], '#fbfff2');
+  face(c, [[-3.02, 2.79, z], [-1.13, 2.79, z], [-1.13, 2.49, z], [-3.02, 2.49, z]], '#12505c');
+  cam.on(c, [-2.075, 2.64, z], (q) => scaled(q, 0, 0, 0.01, (p) => type(p, 'EMERGENCY', 0, 9.2, { size: 26, font: 'sans', weight: 800, align: 'center', color: '#fbfff2' })));
+  const [x, y, k] = cam.put([-2.07, 2.64, z]);
+  halo(c, x, y, k * 1.3, '#e9fff2', 0.3, { flat: 0.4, grain: 0.15 });
+  const [cx, cy, arm1, thick] = [-0.42, 1.92, 0.27, 0.095];
+  face(c, [[cx - 0.4, cy + 0.4, z], [cx + 0.4, cy + 0.4, z], [cx + 0.4, cy - 0.4, z], [cx - 0.4, cy - 0.4, z]], '#fbfff2');
+  for (const [w, h] of [[arm1, thick], [thick, arm1]]) face(c, [[cx - w, cy + h, z], [cx + w, cy + h, z], [cx + w, cy - h, z], [cx - w, cy - h, z]], '#1f8a72');
 }
 function counter(c, cam) {
   const { face, sh: light } = cam;
@@ -86,17 +110,18 @@ const backdrop = (cam) => art('4b counter room', W + 160, H + 160, (c) => {
   walls(c, cam);
   tubes(c, cam);
   floor(c, cam);
-  shelves(c, cam);
+  sign(c, cam);
+  bay(c, cam);
 }, 1);
 
 // ── the bicycle, metres, its rear hub at the origin, the front to the right ──
-const TUBE = '#c8563f';
+const TUBE = '#3a6fb0';
 function wheel(c, x, y, bent) {
   const R = 0.32;
   const ring = Array.from({ length: 40 }, (_, i) => {
     const a = (i / 40) * 2 * Math.PI;
-    const r = bent ? R * (0.98 - 0.42 * Math.sin(a + 0.7) ** 2 + 0.17 * Math.sin(3 * a + 0.4)) : R;
-    return [x + Math.cos(a) * r * (bent ? 0.92 : 1), y + Math.sin(a) * r];
+    const r = bent ? R * (1.12 - 0.62 * Math.sin(a - 0.5) ** 2 + 0.13 * Math.sin(3 * a + 0.4)) : R; // folded like a crisp
+    return [x + Math.cos(a) * r, y + Math.sin(a) * r];
   });
   c.lineJoin = 'round';
   for (let i = 0; i < 40; i += bent ? 3 : 4) { // spokes, some of the bent one are loose
@@ -118,7 +143,7 @@ function wheel(c, x, y, bent) {
   form(c, circlePts(x, y, 0.035, 14), '#dfe9e4');
 }
 function bicycle(c, flat = null) {
-  const bar = (points, r) => form(c, limb(points, points.map(() => r), 8), flat ?? TUBE, ...(flat ? [] : [sh(0, -0.7, 0, -0.35, '#ffc7a4', 0.6)]));
+  const bar = (points, r) => form(c, limb(points, points.map(() => r), 8), flat ?? TUBE, ...(flat ? [] : [sh(0, -0.7, 0, -0.35, '#d6ecff', 0.6)]));
   wheel(c, 0, 0, 0);
   wheel(c, 1.04, -0.06, 1);
   bar([[0, 0], [0.34, -0.5]], 0.016);
@@ -133,7 +158,8 @@ function bicycle(c, flat = null) {
 
 // ── you ──
 const HERE = [-0.3, 0, -0.72];
-const LEAVES = [[-52, -930, 0.5, '#7fae4e'], [8, -984, -0.7, '#b7c95a'], [-74, -842, 1.9, '#5c8f45'], [-96, -690, 2.6, '#9fbb52'], [40, -958, 0.9, '#6b9c48']];
+/** On the back of the hood and on the shoulder, never before the face: [x, y, rotation, colour] */
+const LEAVES = [[34, -936, 0.9, '#5c8f45'], [62, -1002, 0.2, '#7fae4e'], [26, -862, 1.9, '#4a7d3e'], [-14, -716, 2.5, '#6b9c48'], [8, -560, 0.6, '#5c8f45']];
 const leaf = (c, [x, y, turn, colour], shake) => scaled(c, x, y, 1, (q) => {
   q.rotate(turn + shake);
   form(q, (p) => blob(p, [[-30, 0, 1], [-8, -14], [16, -11], [34, 0, 1], [14, 12], [-10, 12]]), colour, sh(0, -22, 0, 4, '#f3f7c0', 0.7));
@@ -149,9 +175,9 @@ function you(ctx, cam, t, m) {
   halo(ctx, sx, sy, sk * 0.75, '#08262f', 0.72, { flat: 0.36, grain: 0.2, op: 'source-over' });
   scaled(ctx, x, y, (k * TALL) / 1000, (c) => {
     personS(c, 0, 0, 1000, { ...WHO.you, t, arms: 'none', hood: 1, bow: 0.13, lean: 0.1, turn: 0.85, nod: mix(-0.1, -0.45, s2(lin(m.file - 0.2, m.file + 0.5, t))), l: 1, r: 0.35 });
-    for (const [i, one] of LEAVES.entries()) leaf(c, [one[0] + 96, one[1] + 12, one[2], one[3]], 0.05 * Math.sin(t * 2 + i));
-    scaled(c, -392, -452 + sigh(t), 1000 / TALL, (q) => { q.rotate(-0.29); bicycle(q); });
-    arm(c, WHO.you.look, [-10, -762], [52, -560 + sigh(t)], { bend: 1, rim: -1, turn: 0.35 });
+    for (const [i, one] of LEAVES.entries()) leaf(c, one, 0.05 * Math.sin(t * 2 + i));
+    scaled(c, 88, -470 + sigh(t), 1000 / TALL, (q) => { q.rotate(0.2); q.scale(-1, 1); bicycle(q); }); // the bent wheel hangs out behind you, for everybody to see
+    arm(c, calm(WHO.you.look), [-10, -762], [52, -560 + sigh(t)], { bend: 1, rim: -1, turn: 0.35 });
   });
 }
 /** The other arm rests on the counter, and your shadow lies across it */
@@ -162,7 +188,7 @@ function onCounter(ctx, cam, t) {
       scaled(c, 0, 0, 2.45, (q) => { personS(q, 0, 602, 1000, { look: flatLook('#1c5a66'), hood: 1, bow: 0.13, arms: 'none', t }); });
     }, 0.62);
   });
-  scaled(ctx, x, y, (k * TALL) / 1000, (c) => arm(c, WHO.you.look, [40, -770], [268, -628 + 0.3 * sigh(t)], { bend: 1, rim: -1, turn: 0.1 }));
+  scaled(ctx, x, y, (k * TALL) / 1000, (c) => arm(c, calm(WHO.you.look), [40, -770], [268, -628 + 0.3 * sigh(t)], { bend: 1, rim: -1, turn: 0.1 }));
 }
 /** A mug full of pens, close to the lens */
 function pens(ctx, cam) {
@@ -230,7 +256,7 @@ export function counterScene(ctx, t, s) {
   onCounter(ctx, cam, t);
   file(ctx, cam, t, m);
   pens(ctx, cam);
-  gloom(ctx, 760, 430, { a: 0.5, near: 460, far: 1350, tone: '#1c4a5c' });
+  gloom(ctx, 700, 470, { a: 0.78, near: 330, far: 1180, tone: '#164354' });
 }
 
 // ── 4.31 ⇒ 4.32: the upright of the L folds up from the asphalt and is the top of the counter ──

@@ -5,7 +5,7 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { line } from './line.mjs';
 import { FOUR, GOLD, GOWN, LINE } from './look.mjs';
-import { arm, camera, gloom, inside, onWallQuad, shadowOn, sheet, way } from './s4b_parts.mjs';
+import { arm, calm, camera, gloom, inside, onWallQuad, shadowOn, sheet, way } from './s4b_parts.mjs';
 import { sideQuad, whenTrain, windowX } from './s4b_train.mjs';
 
 const when = (s) => {
@@ -111,12 +111,14 @@ function tree(c, cam) {
     for (const [px, py, r] of [[-0.9, 0.1, 0.9], [0.8, 0.2, 0.85], [0, -0.7, 1.15], [0.1, 0.35, 0.8]]) form(q, circlePts(px, py, r, 30), '#4a2f63', sh(px + r * 1.05, py + r * 0.6, px - r * 0.2, py - r * 0.1, '#e58f7a', 0.7));
   });
 }
+const TYPE_AREA = { x0: 620, x1: 1420, y1: 360 }; // here the words of the row stand
 function leaves(c, cam, clock) {
   for (const { x, z, v, p, r } of LEAVES) {
     const high = 3.6 - (((clock * v + p) % 3.5) + 3.5) % 3.5;
     const [sx, sy, k, depth] = cam.put([TREE[0] + 2.4 + x * 1.7 + 0.25 * Math.sin(high * 3 + r), Math.max(0.02, high), z]);
-    if (depth < 0.8) continue;
-    scaled(c, sx, sy, k * 0.075, (q) => { q.rotate(r + high * 2.4); form(q, (o) => blob(o, [[-1, 0, 1], [0, -0.55], [1, 0, 1], [0, 0.55]]), '#e58f7a', sh(0, -1, 0, 0.2, '#ffd9ac', 0.7)); });
+    const clear = Math.max(TYPE_AREA.x0 - sx, sx - TYPE_AREA.x1, sy - TYPE_AREA.y1); // px to the words: near them a leaf is gone
+    if (depth < 0.8 || clear <= 0) continue;
+    scaled(c, sx, sy, k * 0.075 * s2(lin(0, 90, clear)),(q) => { q.rotate(r + high * 2.4); form(q, (o) => blob(o, [[-1, 0, 1], [0, -0.55], [1, 0, 1], [0, 0.55]]), '#e58f7a', sh(0, -1, 0, 0.2, '#ffd9ac', 0.7)); });
   }
 }
 
@@ -138,6 +140,7 @@ function gold(i, t, m) {
 
 // ── the four ──
 function someone(ctx, cam, i, t, m) {
+  const upright = ctx.getTransform(); // the line on the sheet is drawn in places of the picture
   const { x: dx, z, h } = PLACE[i];
   const X = groupX(t, m) + dx + 0.1 * Math.sin(i * 2.1);
   const [x, y, k] = cam.put([X, 0, z]);
@@ -154,7 +157,8 @@ function someone(ctx, cam, i, t, m) {
   const figure = (c, who, lit) => scaled(c, x, y, height / 1000, (q) => {
     const swing = walk.amp * 60 * Math.cos(2 * Math.PI * walk.ph);
     const shine = gold(i, t, m);
-    arm(q, who.look, [14, -764], [24 + swing, -430], { far: true, rim: lit });
+    const sleeve = calm(who.look, who === coat ? 0.2 : 0.6);
+    arm(q, sleeve, [14, -764], [24 + swing, -430], { far: true, rim: lit });
     personS(q, 0, 0, 1000, { ...who, t, ...walk, arms: 'none', turn: 0.9, nod: -0.45 * has * (1 - away) + 0.05, l: lit < 0 ? 1 : 0.35, r: lit < 0 ? 0.35 : 1 });
     if (has > 0.02 && who === coat && away < 1) {
       q.save();
@@ -166,7 +170,12 @@ function someone(ctx, cam, i, t, m) {
         p.rotate(mix(0.06, 0.3, away));
         if (shine > 0) halo(p, 0, 0, 330, GOLD.base, 0.55 * shine, { grain: 0.2 });
         p.drawImage(paper(0), -110, -143, 220, 286);
-        if (shine > 0) { p.globalAlpha *= shine; p.drawImage(paper(1), -110, -143, 220, 286); }
+        if (shine > 0) { p.save(); p.globalAlpha *= shine; p.drawImage(paper(1), -110, -143, 220, 286); p.restore(); }
+        p.beginPath(); // the machine reads this sheet: its line lies on it, and nowhere on the person
+        p.rect(-110, -143, 220, 286);
+        p.clip();
+        p.setTransform(upright);
+        reading(p, cam, t, m);
       });
       q.restore();
     }
@@ -176,7 +185,7 @@ function someone(ctx, cam, i, t, m) {
       halo(q, 18, -400, 250, GOLD.base, 0.6 * a, { grain: 0.25 });
       form(q, (p) => blob(p, [[-30, -449, 1], [16, -441], [62, -451, 1], [16, -434]]), rgba(GOLD.core, a)); // the slit of the pocket
     }
-    arm(q, who.look, [-10, -762], [palm[0] - (away > 0.5 ? 0 : swing * (1 - has)), palm[1]], { rim: lit, lit: 0.9 });
+    arm(q, sleeve, [-10, -762], [palm[0] - (away > 0.5 ? 0 : swing * (1 - has)), palm[1]], { rim: lit, lit: 0.9 });
   });
   const lampFall = [(X - LAMP[0]) / LAMP[1], (z - LAMP[2]) / LAMP[1]].map((v) => v * 0.8);
   const shadow = (c, fall, tone, alpha) => shadowOn(c, cam, [X, 0.01, z], h, fall, (q) => personS(q, 0, 0, 1000, { look: flatLook(tone), t, ...walk }), alpha);
@@ -245,18 +254,19 @@ export function fourScene(ctx, t, s, { bare = 0 } = {}) {
   }
   if (!bare) moons(ctx, t, m);
   if (doorScreen > -300) leaves(ctx, cam, t < m.later + 0.6 ? -t : t - 2 * (m.later + 0.6));
+  reading(ctx, cam, t, m, 1); // behind the four, and once more on each sheet
   for (const i of [3, 2, 1, 0]) someone(ctx, cam, i, t, m);
   if (doorScreen < W + 900 && doorScreen > -900) doorway(ctx, cam, 1);
-  reading(ctx, cam, t, m);
-  gloom(ctx, 1000, 520, { a: mix(0.34, 0.5, night), near: 560, far: 1450, tone: '#3a3580' });
+  const indoors = s2(lin(-300, W + 100, W - doorScreen));
+  gloom(ctx, 1000, 520, { a: mix(0.34 + 0.4 * indoors, 0.5, night), near: mix(560, 420, indoors), far: mix(1450, 1200, indoors), tone: '#3a3580' });
   ctx.save();
   ctx.globalAlpha *= 1 - s2(lin(m.sixteen - 0.62, m.sixteen - 0.3, t));
   words(ctx, t, [{ w: 'NEARLY 3 OF 4', t: m.b + 0.05, e: m.four }], 700, 190, { size: 124, dur: 0.35 });
   ctx.restore();
   words(ctx, t, [{ w: '16', t: m.sixteen, e: m.sixteen + 0.3 }, { w: 'MONTHS', t: m.months, e: m.months + 0.3 }], 804, 312, { size: 122, align: 'center', dur: 0.35 });
 }
-/** The line of the machine goes over the sheets, from the back to the front */
-function reading(ctx, cam, t, m) {
+/** The line of the machine goes over the sheets, from the back to the front. shine = also its light in the air round the sheets */
+function reading(ctx, cam, t, m, shine = 0) {
   const u = lin(m.cancer - 0.25, m.signs + 0.7, t);
   const a = s2(lin(m.cancer - 0.25, m.cancer + 0.2, t)) * (1 - s2(lin(m.signs + 0.7, m.signs + 1.05, t)));
   if (a <= 0) return;
@@ -272,7 +282,7 @@ function reading(ctx, cam, t, m) {
     return [x, y + 34 * Math.sin(along * 2 * Math.PI + x / 520)];
   });
   line(ctx, points, { t, w: 7, a, glow: 0.9, to: s2(lin(m.cancer - 0.25, m.cancer + 0.65, t)), alive: 1 });
-  for (const [x, y, k] of spots) halo(ctx, x, y, k * 0.42, LINE.base, 0.26 * a, { grain: 0.2 });
+  if (shine) for (const [x, y, k] of spots) halo(ctx, x, y, k * 0.42, LINE.base, 0.26 * a, { grain: 0.2 });
 }
 
 // ── 4.33 ⇒ 4.34: the train brakes, its long side is the wall of the corridor and its windows stay where they are ──
