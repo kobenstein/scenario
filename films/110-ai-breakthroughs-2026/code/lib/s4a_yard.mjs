@@ -360,14 +360,16 @@ export function below(ctx, cam, t, { mood = 'noon', open = 1, up = null, beam = 
   // the underside of the yard: folds of heavy cloth that run away from the opening
   const folds = memo('4a folds', () => { const random = prng(41); return Array.from({ length: 38 }, (_, i) => ({ a: (i / 38) * 6.283 + 0.1 * random(), near: 0.1 + 0.3 * random(), far: 3 + 8 * random(), wide: 0.25 + 0.5 * random() })); });
   const [cx, cz] = [0, mix(HOLE.z0, HOLE.z1, open / 2)];
-  halo(ctx, mx, my, wide * 2.6, cloth, 0.95 * Math.min(1, open * 1.5), { grain: 0.8 });
+  halo(ctx, mx, my, wide * 2.6, cloth, 0.95 * Math.min(1, open * 1.5), { grain: 0.45 });
   for (const { a, near, far, wide: w } of folds) {
     const [dx, dz] = [Math.cos(a), Math.sin(a)];
     const reach = 1 / Math.max(Math.abs(dx) / HOLE.x, Math.abs(dz) / (6 * open + 0.01));
     const p = (r, side) => [cx + dx * r - dz * side, 0, cz + dz * r + dx * side];
     const bow = Array.from({ length: 9 }, (_, i) => { const v = i / 8; return p(reach + near + far * v, 0.5 * Math.sin(v * 2.4 + a * 3)); });
     const fat = (i) => w * Math.sin(Math.PI * clamp(0.12 + 0.88 * (i / 8))) * 0.55;
-    cam.face(ctx, [...bow.map(([x, y, z], i) => [x - dz * fat(i), y, z + dx * fat(i)]), ...bow.map(([x, y, z], i) => [x + dz * fat(i), y, z - dx * fat(i)]).toReversed()], null, cam.sh(p(reach, 0), p(reach + far * 0.75, 0), mixHex(cloth, MOODS[mood].sky[2], 0.34), 0.34 * open));
+    const strip = (from, to) => [...bow.map(([x, y, z], i) => [x - dz * fat(i) * from, y, z + dx * fat(i) * from]), ...bow.map(([x, y, z], i) => [x - dz * fat(i) * to, y, z + dx * fat(i) * to]).toReversed()];
+    cam.face(ctx, strip(1, -0.1), null, cam.sh(p(reach, 0), p(reach + far * 0.9, 0), mixHex(cloth, MOODS[mood].sky[2], 0.42), 0.55 * open)); // the side of the fold that sees the sky
+    cam.face(ctx, strip(-0.1, -1.1), null, cam.sh(p(reach + 0.2, 0), p(reach + far * 1.1, 0), mixHex(cloth, tone, 0.8), 0.6 * open)); // and the one in its own shade
   }
   if (outline.length < 3) return;
   const sky = MOODS[mood].sky;

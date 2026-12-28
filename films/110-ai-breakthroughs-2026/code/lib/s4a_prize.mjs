@@ -164,9 +164,9 @@ export function prizeRide(ctx, t, s, { still = false } = {}) {
     fromFoot(ctx, t, m, { cam: lowCam(t, m, -99, UNDER), animal: !still });
     const a = [s2(lin(m.lean - 0.02, m.lean + 0.25, t)), s2(lin(m.checked - 0.02, m.checked + 0.25, t))].map((v) => v * (1 - s2(lin(m.prize - 0.1, m.prize + 0.15, t))));
     if (!still && a[0] > 0) { // on the dark cloth next to the stairs, so no edge of a step runs through it
-      type(ctx, 'LEAN', 1836, 560, { size: 168, align: 'right', color: '#f7eedb', a: a[0] });
-      type(ctx, 'EVERY STEP', 1836, 654, { size: 78, align: 'right', color: '#ffe79a', a: a[1] });
-      type(ctx, 'CHECKED', 1836, 736, { size: 78, align: 'right', color: '#ffe79a', a: a[1] });
+      type(ctx, 'LEAN', 1836, 478, { size: 168, align: 'right', color: '#f7eedb', a: a[0] });
+      type(ctx, 'EVERY STEP', 1836, 572, { size: 78, align: 'right', color: '#ffe79a', a: a[1] });
+      type(ctx, 'CHECKED', 1836, 654, { size: 78, align: 'right', color: '#ffe79a', a: a[1] });
     }
   } else inTheSun(ctx, lowCam(t, m, 0.2), t, m);
   passHem(ctx, t, lin(through - 0.32, through + 0.32, t), { mood: 'noon', up: 1 }); // the hem of the yard runs over the lens, behind it one room is exchanged for the other

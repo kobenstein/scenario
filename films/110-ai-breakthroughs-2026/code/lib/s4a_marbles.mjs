@@ -155,8 +155,8 @@ function riemann(ctx, cam, t, m, hem, up) {
   const reach = s2(lin(m.man - 0.35, m.man + 0.1, t));
   const rest = [[150, -240], [190, -210]];
   const hands = grip.map((p, i) => p.map((v, j) => mix(rest[i][j], v, reach)));
-  if (back > 0) hands.forEach((p) => { p[1] -= 120 * Math.sin(Math.PI * clamp(back)); });
-  kneel(ctx, x, y, h, { ...WHO.riemann, flip: true, bow: 0.3 + pull - 0.1 * s2(back), t, nod: -0.55 + 0.3 * up, hands, rim: -1, lit: 1, shade: 0.5 });
+  if (back > 0) hands.forEach((p) => { p[1] -= 230 * s2(back * 1.6); p[0] -= 40 * s2(back); }); // it slips away, his hands fly up empty
+  kneel(ctx, x, y, h, { ...WHO.riemann, flip: true, bow: 0.3 + pull - 0.34 * s2(back), t, nod: -0.55 + 0.3 * up, hands, rim: -1, lit: 1, shade: 0.5 });
 }
 /** Row 4.08 and 4.09 */
 export function marbles(ctx, t, s, { cam = viewAt(t, when(s)), ground = null, here = 1, slide = here } = {}) {

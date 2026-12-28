@@ -127,7 +127,7 @@ export function yardFromAbove(ctx, t, s) {
     }
     const [rx, ry, a] = ring(SEVEN, 2.15, 7, (i * 3) % 7, t);
     const w = s2(joined);
-    people.push({ i, x: mix(x, rx, w), y: mix(y, ry, w), dir: w > 0.5 ? a - 1.5708 : dir, go: joined > 0 && joined < 1 ? 1 : go, w: lin(0.85, 1, joined), ring: [SEVEN, 2.15, 7, (i * 3) % 7], waves: i < 6 && divided > 0.9 && joined === 0 ? 0.5 + 0.5 * Math.sin(t * 9 + i * 2) : 0 });
+    people.push({ i, x: mix(x, rx, w), y: mix(y, ry, w), dir: w > 0.5 ? a - 1.5708 : dir, go: joined > 0 && joined < 1 ? 1 : go, w: lin(0.85, 1, joined), ring: [SEVEN, 2.15, 7, (i * 3) % 7], waves: i < 6 && divided > 0.9 && joined === 0 ? (0.5 + 0.5 * Math.sin(t * 9 + i * 2)) * s2(lin(m.prime + 0.76, m.prime + 1.05, t)) : 0 });
   }
   // eleven more do the same
   for (let i = 0; i < 11; i++) {
@@ -156,7 +156,7 @@ export function yardFromAbove(ctx, t, s) {
       const [c, r, n, i] = p.ring;
       const hold = [1, -1].map((side) => { const [nx, ny] = ring(c, r, n, (i + side + n) % n, t); return [((nx - p.x) / 2) * s2(p.w), ((ny - p.y) / 2) * s2(p.w)]; });
       if (p.w > 0.4) hands = [hold[1], hold[0]];
-    } else if (p.waves > 0) hands = [null, [0.32, (p.i < 3 ? 1 : -1) * (0.3 + 0.22 * p.waves)]]; // they wave the one in the middle away
+    } else if (p.waves > 0) { const out = Math.min(1, p.waves * 3); hands = [null, [mix(0.33 * Math.cos(p.dir), 0.32, out), (p.i < 3 ? 1 : -1) * (0.3 + 0.22 * p.waves) * out]]; } // they wave the one in the middle away
     scaled(ctx, ...at(p.x, p.y), k, (c) => {
       kid(c, p.i, { dir: p.dir, go: p.go, t, hands, low: p.low ?? 0 });
       if (p.chalk) form(c, limb([[-0.38, 0.34], [-0.5, 0.5]], [0.05, 0.05], 8), '#f7f0e0', sh(-0.6, 0.6, -0.4, 0.4, '#b9a9c9', 0.6));

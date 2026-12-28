@@ -54,7 +54,7 @@ function quiet(ctx, t, s) {
   for (let i = 0; i < 6; i++) {
     const [x, y] = [1180 - i * 262 - 14 * Math.sin(t * 0.25), 560 - i * 118];
     form(ctx, box(x, y, 560, 58), '#15142f', sh(0, y + 66, 0, y + 14, GOLD.base, (0.34 - 0.055 * i) * (0.7 + 0.5 * heard)), sh(x + 560, 0, x + 200, 0, '#0d0c22', 0.6));
-    form(ctx, box(x, y + 55, 560, 4), rgba(GOLD.light, 0.26 - 0.045 * i));
+    form(ctx, box(x, y + 55, 560, 4), rgba(GOLD.light, 0.1 - 0.015 * i)); // so faint that it does not strike through his words
   }
   // below: the face of the golden step and its light, until it goes dark
   form(ctx, box(-80, LEVEL, W + 160, H), '#2b1d14', sh(0, LEVEL - 10, 0, LEVEL + 250, GOLD.deep, 0.95 * (1 - gone)), orb(W / 2, LEVEL, 900, GOLD.base, (0.4 + 0.25 * heard) * (1 - gone)));

@@ -106,7 +106,7 @@ function firstOnes(ctx, cam, t, m, step) {
     const tall = 1.78 * k;
     const { look, hair } = against(who);
     if (cap === 'wool') scaled(ctx, x, y, tall / 1000, (c) => pack(c));
-    personF(ctx, x, y, tall, { look, hair, t: t + i, ph: w.q * 0.5, amp: w.going, arms: 'down', l: 0.9, r: 0.9, shade: 0.8, turn: 0.35 * osc(t, 1, i, 0.8), nod: -0.35 });
+    personF(ctx, x, y, tall, { look, hair, t: t + i, ph: w.q * 0.5, amp: w.going, arms: i % 3 === 1 ? 'pocket' : i % 3 === 0 ? 'hold' : 'down', raise: 0.05 + 0.1 * i, thing: i % 2 ? (c) => { c.translate(0, 30); c.rotate(0.1); form(c, [[-34, -46], [34, -46], [34, 40], [-34, 40]], '#c9bda8', sh(40, -50, -30, 30, '#eef4ff', 0.7)); } : flaskInHand(0.5), l: 0.9, r: 0.9, shade: 0.8, turn: 0.35 * osc(t, 1, i, 0.8), nod: -0.35 });
     scaled(ctx, x, y - 1.6 * Math.sin(t * 1.85) * (tall / 1000), tall / 1000, (c) => hat(c, cap));
   });
 }
