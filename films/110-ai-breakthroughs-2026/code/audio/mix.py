@@ -6,7 +6,8 @@ of silence that the text asks for (timing.json, hush). A track that is up to 15 
 The sounds are computed (sfx/): one list per part of the film, sfx/<part>.json, and sfx/accents.json for the parts that have none yet. A list is rendered once and kept in
 WORK_DIR/sfx/ until it, an instrument or the timing changes. sfx/bus.py fits every part under the voice.
 
-usage: mix.py WORK_DIR [--only-sounds]        reads WORK_DIR/vo_only.wav, vo_master.wav, music/<track>.mp3 · writes WORK_DIR/mix.wav, mix.m4a and sfx/report.json
+usage: mix.py WORK_DIR [--only-sounds | --encode]        reads WORK_DIR/vo_only.wav, vo_master.wav, music/<track>.mp3 · writes WORK_DIR/mix.wav, mix.m4a and sfx/report.json
+--encode: only turns the finished mix.wav into mix.m4a
 --only-sounds: takes voice and music as the last full run left them (WORK_DIR/sfx/music.npy) and works on the sounds alone, for quick tries"""
 import hashlib
 import json
@@ -29,7 +30,7 @@ RATE = 48000
 STEP = RATE // 100  # the envelopes run at 100 values a second
 MUSIC, UNDER_VOICE, UNDER_CLIP, HUSH = -12, -7, -8, -15
 CROSSFADE = 3.0
-TARGET, CEILING = -14.0, 0.84
+TARGET, PEAK, CEILING = -14.0, -1.0, 0.84
 
 timing = json.loads((HERE / 'timing.json').read_text(encoding='utf-8'))
 plan = json.loads((HERE / 'sound_plan.json').read_text(encoding='utf-8'))
@@ -146,7 +147,35 @@ def sounds(voice, music):
     return out
 
 
+def too_loud(path, rate=192000):
+    """[(second, dB over the limit)] for every tenth of a second in which the encoded sound goes over PEAK."""
+    sound = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', str(path), '-af', f'aresample={rate}', '-ac', '2', '-f', 'f32le', '-'], stdout=subprocess.PIPE).stdout
+    levels = [20 * np.log10(np.abs(np.frombuffer(tenth, np.float32)).max() + 1e-9) for tenth in iter(lambda: sound.read(rate // 10 * 8), b'')]
+    return [(i / 10 + 0.05, level - PEAK) for i, level in enumerate(levels) if level > PEAK]
+
+
+def encode():
+    """mix.wav becomes mix.m4a. AAC lifts a single hard sound now and then: such a spot is turned down for a fifth of a second and encoded again."""
+    wav, m4a = WORK / 'mix.wav', WORK / 'mix.m4a'
+    for _ in range(5):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(wav), '-af', f'alimiter=limit={CEILING}:level=false:attack=1:release=50', '-c:a', 'aac', '-b:a', '256k', str(m4a)], check=True)
+        spots = too_loud(m4a)
+        if not spots:
+            break
+        finished = load(wav)
+        for second, over in spots:
+            print(f'{second:.1f} s is {over:.2f} dB too loud after encoding, turned down')
+            i, j = max(0, int((second - 0.3) * RATE)), min(len(finished), int((second + 0.3) * RATE))
+            finished[i:j] *= 10 ** (-(over + 0.3) * np.exp(-((np.arange(i, j) / RATE - second) / 0.1) ** 2) / 20).astype(np.float32)[:, None]
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '2', '-i', '-', '-c:a', 'pcm_s24le', str(wav)], input=finished.tobytes(), check=True)
+    for name in ('mix.wav', 'mix.m4a'):
+        now, peak, span = loudness(WORK / name)
+        print(f'{name}: {now} LUFS, true peak {peak} dBTP, range {span} LU')
+
+
 def main():
+    if '--encode' in sys.argv:
+        return encode()
     everything = load(WORK / 'vo_master.wav')[:size]
     if '--only-sounds' in sys.argv:
         level.save(WORK / 'sfx' / 'sounds.wav', sounds(everything, np.load(WORK / 'sfx' / 'music.npy', mmap_mode='r')))
@@ -203,10 +232,7 @@ def main():
         if abs(now - TARGET) < 0.05:
             break
         lift += TARGET - now
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(WORK / 'mix.wav'), '-af', f'alimiter=limit={CEILING}:level=false:attack=1:release=50', '-c:a', 'aac', '-b:a', '256k', str(WORK / 'mix.m4a')], check=True)
-    for name in ('mix.wav', 'mix.m4a'):
-        now, peak, span = loudness(WORK / name)
-        print(f'{name}: {now} LUFS, true peak {peak} dBTP, range {span} LU')
+    encode()
 
 
 if __name__ == '__main__':
