@@ -378,7 +378,7 @@ function sceneScale(ctx, t, s, { spread = 0, coat = 1 } = {}) {
       ctx.lineTo(mix(from, to, tag), y);
       ctx.stroke();
       type(ctx, 'STUFF', to + 0.04 * k, y - 0.012 * k, { size: 34, font: 'sans', weight: 600, sp: 9, color: '#dfe4f2', a: s2(lin(stuff, stuff + 0.25, t)) });
-      type(ctx, '1 %', to + 0.036 * k, y + 0.17 * k, { size: 118, color: '#eef1fa', a: s2(lin(stuff + 0.06, stuff + 0.32, t)) });
+      type(ctx, '1%',to + 0.036 * k, y + 0.17 * k, { size: 118, color: '#eef1fa', a: s2(lin(stuff + 0.06, stuff + 0.32, t)) });
     }
     const lands = s2(lin(0, 0.3, t - (s.w('ninety-nine') - 1.0))); // it comes down onto the scale from above, its light with it
     emptyCoat(ctx, cx, cy - 420 * (1 - lands), S.k(COAT_Z) / 1000, t, lands * mix(0.7, 1, dark) * (1 + 0.05 * osc(t, 1, 0, 1.7)), thimble(lin(stuff - 0.05, stuff + 0.9, t)));
@@ -394,7 +394,7 @@ function sceneScale(ctx, t, s, { spread = 0, coat = 1 } = {}) {
     };
     if (t > nine - 0.1) halo(ctx, S.X(-1.8, WALL), S.Y(0.5, WALL), 520, '#c98f2a', 0.5 * s2(lin(nine - 0.1, nine + 0.5, t)), { flat: 0.5, grain: 0.6 });
     write('99', -2.4, 0.15, nine - 0.06, { size: 372 * wall, color: '#ffdf86' });
-    write('%', -1.47, 0.15, percent - 0.1, { size: 232 * wall, color: '#ffdf86' });
+    write('%', -1.6,0.15, percent - 0.1, { size: 232 * wall, color: '#ffdf86' });
     write('ENERGY', -2.36, 0.92, percent + 0.28, { size: 58 * wall, font: 'sans', weight: 600, sp: 21, color: '#ffeab4' });
   }
   const step = s2(lin(0.02, 0.5, e));
