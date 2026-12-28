@@ -98,7 +98,7 @@ export function newborn(ctx, t, when, { band = true } = {}) {
   ctx.restore();
   // a fold close to the lens
   form(ctx, (c) => blob(c, [[-80, 1160, 1], [-80, 900, 1], [170, 936], [420, 1012], [640, 1160, 1]]), '#d9d3ec', sh(-80, 880, 240, 1080, '#fffdf7', 0.95), sh(620, 1130, 380, 1060, '#8d86bd', 0.7));
-  lamp(ctx, 820, 460, { a: 0.3, tone: '#8a82c4', near: 480, far: 1400 });
+  lamp(ctx, 820, 460, { a: 0.62, tone: '#6a62a8', near: 340, far: 1250 });
 }
 /** 1.49 ⇒ 1.50: the wind throws the petals at us, they cover everything and are the white sheet */
 export const petalsToLinen = way(0.62, 1.35, (ctx, u, { t, s, next }) => {

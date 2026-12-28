@@ -179,13 +179,13 @@ export function thePainters(ctx, t, when, { view = null, outside = null, people 
     const nudge = (at) => { const u = lin(at, at + 0.5, t); return Math.sin(Math.PI * s2(u)) * (u > 0 && u < 1 ? 1 : 0); };
     const [a, b] = when.nudge.map(nudge);
     const hum = Math.sin(t * 2.6);
-    const ax = X + 0.34;
+    const ax = X + 0.54; // far enough from the roller that his arm is nearly straight
     const A = { X: ax + 0.05 * b, high: 1.76, who: WHO.painter };
     const B = { X: leftOf(LAST) + 1.32 - 0.1 * a, high: 1.64, who: WHO.painterB };
     const [wx, wy, wk] = cam.put([drum[0], drum[1], drum[2]]);
     const grip = [wx + 0.03 * wk, wy + 0.27 * wk];
     if (go <= 0) {
-      onWall(ctx, cam, A.X - 0.75, A.high * 1.02, shadows * (1 - rests), (c) => { arm(c, BLACK, [-98, -768], [-230, -900 - 200 * share * (1 - tired)], {}); personF(c, 0, 0, 1000, { ...A.who, look: BLACK, back: 1, arms: 'none', l: 0, r: 0, shade: 0 }); });
+      onWall(ctx, cam, A.X - 0.95,A.high * 1.02, shadows * (1 - rests), (c) => { arm(c, BLACK, [-98, -768], [-230, -900 - 200 * share * (1 - tired)], {}); personF(c, 0, 0, 1000, { ...A.who, look: BLACK, back: 1, arms: 'none', l: 0, r: 0, shade: 0 }); });
       // the second one paints the corner with a brush and turns the head to the first
       const stroke = Math.sin(t * 5.2) * (1 - tired);
       const bp = cam.put([B.X + 0.36, 1.62 + 0.17 * stroke * (1 - tired) - 0.6 * tired, 0.05]);
@@ -208,8 +208,8 @@ export function thePainters(ctx, t, when, { view = null, outside = null, people 
         const h = P.high * k;
         if (depth < 0.6 || x < -300 || x > W + 300) continue; // the camera may already have turned to the window
         contact(ctx, x, y + 2, 0.42 * k, '#2e1c36', 0.6);
-        if (turned < 1) personT(ctx, x, y, h, { ...P.who, u: 1 - turned, side: -1, back: 1, t, l: 0.2, r: 0.9, nod: -0.7 });
-        else personS(ctx, x, y, h, { ...P.who, flip: true, ph: walked / (0.6 * P.high), amp: Math.min(1, w * 2.4 - 0.6), t, l: 0.9, r: 0.1, nod: -0.7, arms: 'down', shade: 0.7 });
+        if (turned < 1) personT(ctx, x, y, h, { ...P.who, u: 1 - turned, head: 1 - 0.3 * turned, side: -1, back: 1, t, l: 0.2, r: 0.9, nod: -0.7 }); // the faces stay turned away from us
+        else personS(ctx, x, y, h, { ...P.who, turn: 0.3, away: 1, flip: true, ph: walked / (0.6 * P.high), amp: Math.min(1, w * 2.4 - 0.6), t, l: 0.9, r: 0.1, nod: -0.7, arms: 'down', shade: 0.7 });
       }
     }
   }
@@ -227,7 +227,7 @@ export function thePainters(ctx, t, when, { view = null, outside = null, people 
   lamp(ctx, 1500, 420, { a: shade * mix(0.3, 0.62, dusk),tone: '#4a3a78', near: 300, far: 1700 });
 }
 /** 1.46 ⇒ 1.47: the jet of water becomes wet paint, and stripe by stripe it paints the other room over the picture */
-export const jetToPaint = way(0.6, 1.25, (ctx, u, { t, s, next }) => {
+export const jetToPaint = way(0.5, 1.15, (ctx, u, { t, s, next }) => {
   const old = fridgeTimes(s);
   const when = painting(next);
   const [hx, hy, hr] = holeAt(t, old);
@@ -285,11 +285,11 @@ export function paintAgain(ctx, t, when) {
   const thin = 1 - s2(lin(when.load - 0.25, when.load + 0.15, t));
   const calm = s2(lin(when.load, when.load + 0.7, t)); // the bucket sinks again
   const both = s2(lin(when.load + 0.1, when.set + 0.3, t)); // they look at the wall together
-  const A = { X: 0.42, high: 1.76, who: WHO.painter };
+  const A = { X: 0.74, high: 1.76, who: WHO.painter }; // beside the stripe, his arm nearly straight: so the elbow never swings over
   const B = { X: 1.62, high: 1.64, who: WHO.painterB };
-  const drum = [mix(-0.05, (x0 + x1) / 2, load), share > 0 ? top - 0.01 : mix(0.9, STOP - 0.03, load), mix(0.3, 0.05, load)];
+  const drum = [mix(0.16, (x0 + x1) / 2, load), share > 0 ? top - 0.01 : mix(0.9, STOP - 0.03, load), mix(0.3, 0.05, load)];
   // shadows of the two on the wall, long and low
-  onWall(ctx, cam, A.X - 0.95, A.high * 0.98, 0.55, (c) => personF(c, 0, 0, 1000, { ...A.who, look: BLACK, back: 1, arms: 'down', l: 0, r: 0, shade: 0 }));
+  onWall(ctx, cam, A.X - 1.27,A.high * 0.98, 0.55, (c) => personF(c, 0, 0, 1000, { ...A.who, look: BLACK, back: 1, arms: 'down', l: 0, r: 0, shade: 0 }));
   const [sx, sy, sk] = cam.put([drum[0] - 0.05, drum[1] - 0.05, 0.002]);
   form(ctx, (c) => c.roundRect(sx - STRIPE * 0.47 * sk, sy - 0.035 * sk, STRIPE * 0.94 * sk, 0.07 * sk, 0.03 * sk), 'rgba(96,56,62,0.42)');
   const local = (P, Z, [qx, qy]) => { const [px, py, pk] = cam.put([P.X, 0, Z]); const s = (P.high * pk) / 1000; return [(qx - px) / s, (qy - py) / s]; };
@@ -314,13 +314,14 @@ export function paintAgain(ctx, t, when) {
   }
   const bucket = () => {
     ctx.save(); ctx.translate(bx, by); ctx.rotate(tilt);
+    form(ctx, limb([[-0.155 * k, -0.015 * k], [-0.09 * k, (-0.02 - 0.13 * calm) * k], [0.005 * k, (-0.02 - 0.17 * calm) * k], [0.09 * k, (-0.02 - 0.13 * calm) * k], [0.135 * k, -0.015 * k]], Array(5).fill(0.008 * k), 24), '#6f6a86', sh(0.16 * k, 0, 0, 0, '#ffffff', 0.7)); // the handle, she carries it by that
     form(ctx, [[-0.17 * k, -0.02 * k], [0.15 * k, -0.02 * k], [0.12 * k, 0.32 * k], [-0.14 * k, 0.32 * k]], '#c9c0cc', sh(0.2 * k, 0, 0, 0, '#ffffff', 0.8), sh(-0.2 * k, 0, -0.02 * k, 0, '#7a6c86', 0.7));
     form(ctx, (c) => c.ellipse(-0.01 * k, -0.02 * k, 0.16 * k, 0.045 * k, 0, 0, 6.29), APRICOT.base, sh(0.1 * k, 0, -0.1 * k, 0, '#ffe2bc', 0.8));
     ctx.restore();
   };
   const at = (qx, qy) => [bx + qx * k * Math.cos(tilt) - qy * k * Math.sin(tilt), by + qx * k * Math.sin(tilt) + qy * k * Math.cos(tilt)];
   // one hand at the rim, the other under the bottom
-  painter(ctx, cam, B.X, 0.6, B.high, B.who, { t, lean: -0.07 * (1 - calm) - 0.03 * both, turn: -0.75, nod: mix(-0.8, 0.3, both), hands: [local(B, 0.6, at(0.13, 0.03)), local(B, 0.6, at(0.13, mix(0.3, 0.12, calm)))], bob: -3 * Math.sin(t * 2.4) });
+  painter(ctx, cam, B.X, 0.6, B.high, B.who, { t, lean: -0.07 * (1 - calm) - 0.03 * both, turn: -0.75, nod: mix(-0.8, 0.3, both), hands: [local(B, 0.6, at(mix(0.13, 0.01, calm), mix(0.03, -0.19, calm))), local(B, 0.6, at(0.13, mix(0.3, 0.12, calm)))], bob: -3 * Math.sin(t * 2.4) });
   bucket();
   // close to the lens: a tin with brushes, cut off by the frame
   const [nx, ny, nk] = cam.put([0.02, 0.5, 2.1]);
@@ -328,7 +329,7 @@ export function paintAgain(ctx, t, when) {
   form(ctx, (c) => c.ellipse(nx, ny - 0.26 * nk, 0.13 * nk, 0.034 * nk, 0, 0, 6.29), '#3d3f68');
   for (const [a, long, tone] of [[-0.06, 0.24, '#b98a5c'], [0.03, 0.32, '#8d6a5c'], [0.09, 0.2, '#c79a6c']]) { form(ctx, limb([[nx + a * 0.5 * nk, ny - 0.25 * nk], [nx + a * 1.4 * nk, ny - (0.25 + long) * nk]], [0.016 * nk, 0.02 * nk], 8), tone, sh(nx + a * nk + 20, 0, nx + a * nk - 6, 0, '#fff0d2', 0.7)); }
   motes(ctx, t, { seed: 60, count: 26, from: [100, 60, 1500, 700], fly: [30, 20], life: 7, colour: '#fff6dc', a: 0.8 });
-  lamp(ctx, 900, 400, { a: 0.24, tone: '#8a6a94', near: 500, far: 1500 });
+  lamp(ctx, 900, 400, { a: 0.5, tone: '#6d5488', near: 380, far: 1400 });
 }
 /** 1.60 ⇒ 1.61: the wet stripe widens, and its paint turns out to be grain */
 export const stripeToGrain = way(0.35, 1.15, (ctx, u, { t, s, next }) => {
@@ -344,12 +345,15 @@ export const stripeToGrain = way(0.35, 1.15, (ctx, u, { t, s, next }) => {
   const wave = (i, side) => 9 * Math.sin(i * 1.7 + side * 2 + t * 2) * (1 - lin(0.6, 0.9, u));
   const shape = [...wet.map((y, i) => [wide[1][0] + wave(i, 1), y]), ...wet.toReversed().map((y, i) => [wide[0][0] + wave(29 - i, 0), y])];
   const there = s2(lin(0, 0.25, u));
-  ctx.save(); ctx.globalAlpha *= there;
-  inside(ctx, shape, (c) => {
+  const wetGrain = (c) => {
     placed(c, (q) => greyAgain(q, t, greyTimes(next)), grow(1.7, 1, v), [960, 500], [960, 500]);
     c.save(); c.globalCompositeOperation = 'color'; c.globalAlpha *= 1 - s2(lin(0.35, 0.95, u)); c.fillStyle = '#ffb27a'; c.fillRect(-90, -90, W + 180, H + 180); c.restore();
     c.save(); c.globalAlpha *= 0.82 * (1 - s2(lin(0.2, 0.75, u))); c.fillStyle = '#ffc089'; c.fillRect(-90, -90, W + 180, H + 180); c.restore();
-  });
+  };
+  // while it is still coming, it is mixed first and then laid over as one, or the grey shines through
+  const whole = there < 1 ? still(1, wetGrain) : null;
+  ctx.save(); ctx.globalAlpha *= there;
+  inside(ctx, shape, (c) => { if (whole) c.drawImage(whole, 0, 0, W, H); else wetGrain(c); });
   if (u < 0.8) form(ctx, limb(shape.slice(0, 30).map(([x, y]) => [x - 5, y]), [5, 5], 30), 'rgba(255,244,220,0.8)');
   ctx.restore();
 });

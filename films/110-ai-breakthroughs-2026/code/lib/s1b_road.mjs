@@ -176,7 +176,7 @@ export function springRoad(ctx, t, when) {
   if (n > 0) { ctx.save(); ctx.globalAlpha *= Math.min(1, n * 1.5); type(ctx, 'ABOUT 1 IN 4', 90, 200 + 26 * (1 - n), { size: 168, color: '#143a5c' }); ctx.restore(); }
   const m = s2(lin(when.men, when.men + 0.25, t));
   if (m > 0) { ctx.save(); ctx.globalAlpha *= m; type(ctx, '175 MEN TESTED', 98, 268, { size: 44, font: 'sans', weight: 700, color: '#143a5c', sp: 1 }); ctx.restore(); }
-  lamp(ctx, 700, 420, { a: 0.16, tone: '#4a7a9a', near: 620, far: 1600 });
+  lamp(ctx, 760, 440, { a: 0.4, tone: '#3f6a96', near: 520, far: 1500 });
 }
 const [ahead, aheadCtx] = canvas();
 /** 1.58 ⇒ 1.59: we run after the sound of the horn, along the road, and while we run the evening becomes a morning in spring */
@@ -188,7 +188,7 @@ export const afterTheHorn = way(0.4, 1.35, (ctx, u, { t, s, next }) => {
   aheadCtx.reset();
   springRoad(aheadCtx, t, springTimes(next));
   aheadCtx.globalCompositeOperation = 'destination-in';
-  const soft = mix(760, 460, s2(lin(0.45, 1, u)));
+  const soft = 450; // not wider than W - far, or the end of the old land shows through as an edge
   const start = -(soft + 10) * s2(lin(46, 0, far + x)); // its left edge stays clear until it stands at the left of the picture
   const veil = aheadCtx.createLinearGradient(start, 0, start + soft, 0);
   for (const [at, a] of [[0, 0], [0.25, 0.16], [0.5, 0.5], [0.75, 0.84], [1, 1]]) veil.addColorStop(at, `rgba(0,0,0,${a})`);

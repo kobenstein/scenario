@@ -6,7 +6,7 @@ import {
 import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
 import { LINE, WHO } from './look.mjs';
 import { greatWindow, windowTimes } from './s1b_slides.mjs';
-import { ALL, box, contact, grow, inside, motes, placed, way } from './s1b_kit.mjs';
+import { ALL, box, contact, grow, inside, lamp, motes, placed, way } from './s1b_kit.mjs';
 
 const INK = '#123f44';
 // ── the formula, built from its signs because the fonts have no nabla ──
@@ -201,6 +201,7 @@ export function atTheTap(ctx, t, when, { whirl = 1 } = {}) {
   form(ctx, (c) => c.roundRect(g.x - 54, 88, 108, 26, 9), '#8b9c97', sh(g.x + 60, 0, g.x + 10, 0, '#ffffff', 0.8), sh(g.x - 50, 0, g.x, 0, '#33504f', 0.7));
   motes(ctx, t, { seed: 9, count: 22, from: [380, 160, 900, 420], fly: [26, -30], life: 6, colour: '#fffbe2', a: 0.8 });
   ctx.restore();
+  lamp(ctx, 900, 400, { a: 0.55, tone: '#34605c', near: 330, far: 1200 });
 }
 /** 1.41 ⇒ 1.42: the ring galaxy turns, comes to us, and through its ring we see the whirl in the glass */
 export const intoTheRing = way(0.55, 1.4, (ctx, u, { t, s, next }) => {
@@ -353,7 +354,8 @@ export function theSink(ctx, t, when, { lift = 1, glassOnly = false } = {}) {
     if (inf > 0) { ctx.save(); ctx.globalAlpha *= Math.min(1, inf * 1.6) * (1 - calm); type(ctx, 'INFINITELY', W / 2, 262 - 20 * (1 - inf), { size: 148, align: 'center', color: '#fffdf0' }); type(ctx, 'FAST', W / 2, 838 + 20 * (1 - inf), { size: 148, align: 'center', color: '#fffdf0' }); ctx.restore(); }
   }
   // your glass: it dips into the whirl and comes up to us
-  const dip = s2(lin(when.fine - 0.45, when.fine - 0.02, t));
+  const dip = s2(lin(when.fine - 0.62, when.fine - 0.02, t));
+  lamp(ctx, 900, 440, { a: 0.55, tone: '#2f5560', near: 380, far: 1250 });
   if (dip > 0) glassFromAbove(ctx, t, when, dip);
 }
 const lifted = (t, when) => { const up = q4(lin(when.fine - 0.02, when.is + 0.12, t)); return { r: grow(104, 268, up), up }; };
@@ -362,7 +364,7 @@ export const RIM = (t, when) => { const { r, up } = lifted(t, when); return [mix
 function glassFromAbove(ctx, t, when, dip) {
   const { r, up } = lifted(t, when);
   const come = 1 - dip;
-  const [gx, gy] = [mix(SINK.x, 960, up) + 640 * come, mix(SINK.y, 470, up) + 420 * come];
+  const [gx, gy] = [mix(SINK.x, 960, up) + 1120 * come, mix(SINK.y, 470, up) + 760 * come]; // from outside the picture
   const size = r * 3.25;
   const options = { look: WHO.you.look, side: 'right', pose: { ...POSE.mug, thumb: [44, 52, -34, 18, 24] }, yaw: 92, pitch: 0.6, roll: -52, elbow: [gx + 1500, gy + 900], t, l: 0.9, r: 0.2, top: 0.9, shade: 0.75 };
   const { grip } = handAt(0, 0, size, options);

@@ -182,7 +182,11 @@ export const intoTheSlide = way(0.62, 1.3, (ctx, u, { t, s, next }) => {
     slide(ctx, at[0], at[1], wide, FIRST, { turn: 0.7 * (1 - s2(v)), big: true });
   } else {
     const v = q4((u - 0.52) / 0.48);
-    placed(ctx, (c) => livingRoom(c, t, roomTimes(next)), grow(full, 1, v), [cx, cy], [mix(W / 2, cx, v), mix(H / 2, cy, v)]);
+    const [z, mx, my] = [grow(full, 1, v), mix(W / 2, cx, v), mix(H / 2, cy, v)];
+    placed(ctx, (c) => livingRoom(c, t, roomTimes(next)), z, [cx, cy], [mx, my]);
+    // the deep blue of the slide gives way to the paler light of the projection
+    const deep = 1 - s2(lin(0.52, 0.72, u));
+    if (deep > 0) { ctx.save(); ctx.globalAlpha *= deep; inside(ctx, box(mx - (size * z) / 2, my - (size * z) / 2, size * z, size * z), (c) => slide(c, mx, my, (size * z * 200) / 124, FIRST, { big: true })); ctx.restore(); }
   }
 });
 
