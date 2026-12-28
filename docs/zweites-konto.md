@@ -29,19 +29,9 @@ Pfade unter `/mnt/project-files/` gibt es nur in Konto A. Kleine Textdateien von
 
 Die geplanten Aufgaben laufen nur in Konto A. In Konto B nicht noch einmal anlegen, sonst gehen Mails und Kommentare doppelt raus. Einzige Ausnahme ist der Kurs-Kommentar: Bei eigenen Filmen setzt und pinnt ihn Konto B selbst, mit einem einmaligen Termin kurz nach der Sendezeit (Skill `good-takeoff-upload` §4, Lino 27.12.).
 
-## Übergabe Film #111 „AI Insiders: 2027 Will Feel Like 10 Years“
+## Übergabe Film #111 „AI Insiders: 2027 Will Feel Like 10 Years“: erledigt
 
-**Stand:** Text, Stimme, Clips, Musik, Untertitel fertig (17:36). Vom Bild stehen Hook und Station 1 bis 4 (12:50). Es fehlen Kritik an Station 2 und 4, Station 5, der Schluss, die zweite Benotung, Geräusche, Render und Upload.
-
-**Modell-Nachweis:** Seit 26.12. deckt er auf dem Branch den ganzen Bildcode ab (207 Dateien) und den Bausatz (21 Dateien). Unveränderter Code gilt damit auch in Konto B als frei. Was Konto B neu schreibt oder ändert, belegt dessen eigene Sitzung. `films/belegung/111.json` steht auf `frei`.
-
-**In Konto B:**
-1. In `films/belegung/111.json` Konto B eintragen und mergen.
-2. `git fetch origin claude/project-thread-nqphuj && git merge FETCH_HEAD` in den eigenen Branch.
-3. Ton, Musik, Clips und Hilfswerkzeuge auspacken, Befehle in `good-takeoff-intern/uebergabe/111/README.md`.
-4. `films/111-2027/code/docs/STAND.md` lesen. Dort stehen die Reihenfolge, die bekannten Schwächen, das Einrichten (Bilder der Clips schneiden, Vorschauen rendern) und die Angaben für den Upload. Danach `BAUBRIEF.md` und `MOTION.md` im selben Ordner, die fertigen Aufträge für Agenten liegen in `auftraege/`.
-   Der Bausatz ist auf diesem Branch erweitert. Der Film braucht diese Fassung. Auf main kommt sie als eigener Pull Request.
-5. Für Upload und Studio-Schritte gilt der Skill `good-takeoff-upload`. Vor dem Einplanen den freien Termin frisch über die YouTube-API prüfen, weil auch Konto A einplant.
+Konto B hat den Film fertig gebaut. Er ist seit 28.12.2026, 17:00 Uhr online (`peieDTZ0MlU`). Alles Weitere steht in `films/111-2027/code/docs/STAND.md`, zu übernehmen ist nichts mehr.
 
 ## Übergabe Film #110 „The 30 Biggest AI Breakthroughs of 2026“
 
@@ -54,4 +44,4 @@ Die geplanten Aufgaben laufen nur in Konto A. In Konto B nicht noch einmal anleg
 2. `films/110-ai-breakthroughs-2026/code/docs/STAND.md` lesen. Dort stehen die Befehle zum Einrichten, die Reihenfolge, der Zeitplan und die bekannten Schwächen. Danach `BAUBRIEF.md` und `MOTION.md` im selben Ordner.
 3. Material nach `/tmp/f110/v4` auspacken, wie es `STAND.md` zeigt. Die README im privaten Repo nennt noch einen anderen Ordner, den die Skripte nicht kennen.
 4. Die Modell-Sperre beim ersten Lauf mit `--anfang` aufrufen, weil die Sitzung in Konto B jünger ist als der Nachweis.
-5. Upload und Termin wie bei #111, Schritt 5. Nicht am Tag direkt neben #118 einplanen, beide Filme erzählen von Riemann und der Lång-Studie.
+5. Für Upload und Studio-Schritte gilt der Skill `good-takeoff-upload`. Vor dem Einplanen den freien Termin frisch über die YouTube-API prüfen, weil auch Konto A einplant. Nicht am Tag direkt neben #118 einplanen, beide Filme erzählen von Riemann und der Lång-Studie.
