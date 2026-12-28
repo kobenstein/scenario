@@ -15,7 +15,8 @@ const SIGN = { x0: -5.5, x1: 0.35, y0: 2.74, y1: 3.78 };
 const PINK = '#ff8fd0';
 
 const quadOf = (cam, { x0, x1, y0, y1 }, z = 0.12) => [[x0, y1, z], [x1, y1, z], [x1, y0, z], [x0, y0, z]].map((p) => cam.put(p).slice(0, 2));
-function sign(ctx, cam, t, m, on) {
+/** quad = the four corners it hangs on, on its way to Phoenix they move */
+function sign(ctx, quad, t, m, on) {
   const flip = s2(lin(m.under - 0.2, m.under + 0.26, t));
   const [wide, high] = [1500, 300];
   const face = page(1, (c) => {
@@ -34,7 +35,7 @@ function sign(ctx, cam, t, m, on) {
     }
     c.restore();
   });
-  onWallQuad(ctx, face, quadOf(cam, SIGN), { crop: [0, 0, wide, high], step: 6, nv: 2 });
+  onWallQuad(ctx, face, quad, { crop: [0, 0, wide, high], step: 6, nv: 2 });
 }
 /** The narrow sign that stands out from the wall far down the street: C H I N A, one letter under the other */
 function china(ctx, cam, t, m) {
@@ -55,7 +56,7 @@ const lantern = (ctx, x, y, r, t, i) => put(ctx, x, y, 1, (c) => {
 }, 0.05 * osc(t, 1, i * 1.3, 1.4));
 
 /** on 0..1 = the lights of the sign, opens 0..1 = the whole street has come out of the dark */
-export function shop(ctx, t, s, { on = 1, opens = 1 } = {}) {
+export function shop(ctx, t, s, { on = 1, opens = 1, board = true } = {}) {
   const m = times(s);
   const cam = viewAt(t, m);
   const { face } = cam;
@@ -97,7 +98,7 @@ export function shop(ctx, t, s, { on = 1, opens = 1 } = {}) {
   bar(GLASS.x0 - 0.1, GLASS.x1 + 0.09, GLASS.y1, GLASS.y1 + 0.12);
   bar(GLASS.x0 - 0.1, GLASS.x1 + 0.09, 0, GLASS.y0);
   china(ctx, cam, t, m);
-  sign(ctx, cam, t, m, on);
+  if (board) sign(ctx, quadOf(cam, SIGN), t, m, on);
   // the price lies on the wet stones once more, upside down and torn by the water
   const under = lin(m.under - 0.05, m.under + 0.2, t);
   const [rx, ry, rk] = cam.put([-1.7, 0, 1.9]);
@@ -146,3 +147,4 @@ export const doorToSign = way(0.42, 1.15, (ctx, u, { t, s, next, start }) => {
 });
 /** The board of the sign on the screen, for the way to Phoenix */
 export const signOnScreen = (t, s) => quadOf(viewAt(t, times(s)), SIGN);
+export const signOn = (ctx, quad, t, s) => sign(ctx, quad, t, times(s), 1);
