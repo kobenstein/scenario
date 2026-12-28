@@ -90,7 +90,7 @@ export function spoken(ctx, t, s) {
 
 // ── row 4.22: they draw the steps ──
 export const viewAt = (t, m) => { const [ex, ey, ez, ax, ay, az, f] = glide(t, [[m.b - 0.6, [-6.9, -4.55, 12.4, 0.6, -4.05, 10.2, 1240]], [m.b + 0.35, [-6.9, -4.5, 12.2, 0.6, -4.0, 9.8, 1220]], [m.slow - 0.6, [-7.0, -3.7, 10.6, 0.6, -3.05, 7.2, 1200]], [m.e + 0.6, [-6.9, -3.1, 9.2, 0.6, -2.5, 5.6, 1200]]]); return camera({ eye: [ex, ey, ez], at: [ax, ay, az], f }); };
-const SEATS = [[0, 1.0, 31], [1, -1.5, 12], [2, 0.7, 23], [3, -1.7, 5], [4, 0.6, 16], [5, -1.6, 41], [6, 0.8, 8], [7, -1.5, 27], [8, -0.2, 36]]; // step, x, person
+const SEATS = [[0, 1.0, 31], [1, -1.5, 12], [2, 0.7, 23], [3, -1.7, 5], [5, -1.6, 41], [6, 0.8, 8], [7, -1.5, 27], [8, -0.2, 36]]; // step, x, person. Nobody on step 4: whoever sits there sticks to the beard of the man on step 5
 /** Somebody on a folding stool, bent over a board on the knees, drawing. Units of a body, feet at 0. write = phase of the pencil */
 function drawer(c, who, t, { beard = 0, warm = 1, stop = 0, bend = 0.4 } = {}) {
   const { look, hair } = crowd(who);

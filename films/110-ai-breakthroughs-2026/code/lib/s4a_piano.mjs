@@ -162,6 +162,19 @@ function reach(t, m, which) {
   });
   return weight > 0.01 ? sum / weight : keyOf[which ? 25 : 14].x;
 }
+/** His left hand plays with curled fingers: the one over the key goes down, the others lift a little */
+function leftPose(deep) {
+  const down = { little: 0, ring: 0, middle: 0, index: 0 };
+  for (let n = 9; n < 19; n++) {
+    const [d, byLine] = deep[n];
+    const finger = n < 11 ? 'little' : n < 13 ? 'ring' : n < 16 ? 'middle' : 'index';
+    if (byLine <= 0.5) down[finger] = Math.max(down[finger], d);
+  }
+  const most = Math.max(...Object.values(down));
+  const curled = { ...POSE.hover, index: [4, 23, 36, 20] };
+  const bent = Object.entries(down).map(([finger, d]) => { const [side, knuckle, ...joints] = curled[finger]; return [finger, [side, knuckle + 24 * d - 6 * (most - d), ...joints]]; });
+  return { ...curled, ...Object.fromEntries(bent) };
+}
 function hands(ctx, cam, t, m, deep) {
   const { look } = WHO.alpoge;
   const off = s2(lin(m.out - 0.12, m.out + 0.45, t));
@@ -179,8 +192,8 @@ function hands(ctx, cam, t, m, deep) {
       halo(ctx, sx, sy, 1.05 * sk, '#2a1638', 0.75 * (1 - off), { flat: 0.5, grain: 0.4, op: 'source-over', rot: -0.35 });
     }
     hand(ctx, px, py, 1.95 * k, {
-      look, side: which ? 'right' : 'left', yaw: which ? 188 : 172, pitch: mix(-34, 6, off), roll: (Math.atan2(tx - px, py - ty) * 180) / Math.PI + (which ? -6 : 8) + 5 * jolt,
-      pose: mixPose(mixPose(POSE.hover, POSE.press, 0.75 * push), POSE.spread, 0.8 * off), elbow: [arm[0] - 60, arm[1] + 260], t, l: 1, r: 0.12, top: 0.35, shade: 0.75,
+      look, side: which ? 'right' : 'left', yaw: which ? 188 : mix(196, 172, off), pitch: mix(which ? -34 : -42, 6, off), roll: (Math.atan2(tx - px, py - ty) * 180) / Math.PI + (which ? -6 : 8) + 5 * jolt,
+      pose: mixPose(which ? mixPose(POSE.hover, POSE.press, 0.75 * push) : leftPose(deep), POSE.spread, 0.8 * off), elbow: [arm[0] - 60, arm[1] + 260], t, l: 1, r: 0.12, top: 0.35, shade: 0.75,
     });
   }
 }
