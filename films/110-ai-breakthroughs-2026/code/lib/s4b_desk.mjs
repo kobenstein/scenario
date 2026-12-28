@@ -308,4 +308,3 @@ function yourHand(ctx, t, s, grey) {
   if (grey) cube(ctx, cx, cy, 124, 0.06 * osc(t, 1, 5));
   hand(ctx, x, y, HAND.size, { ...options, only: 'before' });
 }
-export { whenAsk, when as whenDesk };

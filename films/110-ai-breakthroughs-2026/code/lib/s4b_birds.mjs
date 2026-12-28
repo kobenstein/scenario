@@ -175,10 +175,15 @@ export function birdScene(ctx, t, s, { bare = 0, upTo = 100 } = {}) {
   gloom(ctx, 1150, 560, { a: 0.34, near: 620, far: 1500, tone: '#6a3a78' });
   if (!bare) captions(ctx, t, m, dawn);
 }
-/** The slow way of the camera along the wires */
+/** The slow way of the camera towards the wires: [right, down, larger], about the point EYE */
+const EYE = [420, 470];
+const swayAt = (t, m) => { const v = lin(m.a - 1, m.e + 1, t); return [-13 * v + 2 * osc(t, 1, 3), 8 * v, 1 + 0.09 * v]; };
+const swayed = ([x, y], t, m) => { const [dx, dy, k] = swayAt(t, m); return [EYE[0] + dx + (x - EYE[0]) * k, EYE[1] + dy + (y - EYE[1]) * k]; };
 function sway(ctx, t, m) {
-  const drift = 26 * lin(m.a - 1, m.e + 1, t);
-  ctx.translate(-0.5 * drift + 2 * osc(t, 1, 3), 0.3 * drift);
+  const [dx, dy, k] = swayAt(t, m);
+  ctx.translate(EYE[0] + dx, EYE[1] + dy);
+  ctx.scale(k, k);
+  ctx.translate(-EYE[0], -EYE[1]);
 }
 function captions(ctx, t, m, dawn = 0) {
   const line = (from, to, list) => {
@@ -193,13 +198,18 @@ function captions(ctx, t, m, dawn = 0) {
   line(m.early, m.e + 9, [{ w: 'FOUND EARLY:', t: m.early, e: m.early + 0.5 }, { w: '44', t: m.many, e: m.many + 0.4 }]);
 }
 /** All birds that sit on the wires at the end, for the way into the ball of paper: [x, y, size] */
-export const lastBirds = (t = 0) => [...STAY, ...RETURN].map((i) => { const b = BIRDS[i]; return [...wire(b.k, b.u, t),sizeAt(b.u) * 0.62 * b.plump]; });
+export const lastBirds = (t, s) => {
+  const m = when(s);
+  const larger = swayAt(t, m)[2];
+  return [...STAY, ...RETURN].map((i) => { const b = BIRDS[i]; return [...swayed(wire(b.k, b.u, t), t, m), sizeAt(b.u) * 0.62 * b.plump * larger]; });
+};
 export const drawBird = (c, beat, light = '#fff0c8') => flying(c, beat, light);
 
 // ── 4.36 ⇒ 4.37: the camera looks up, the cords of the hammock are pulled straight and are the five wires ──
 export const cordsToWires = way(0.35, 1.25, (ctx, u, { before, after, t, s, next }) => {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
+  const m = when(next);
   const rise = q4(lin(0.02, 0.86, u));
   ctx.drawImage(sheet(2, (c) => hammockScene(c, t, s, { bare: u > 0.1 ? 1 : 0 })), 0, rise * H);
   const above = sheet(3, (c) => birdScene(c, t, next, { bare: 1, upTo: 0 }));
@@ -208,10 +218,9 @@ export const cordsToWires = way(0.35, 1.25, (ctx, u, { before, after, t, s, next
   const tight = q4(lin(0.06, 0.8, u));
   const twang = 26 * Math.sin(u * 40) * Math.sin(Math.PI * lin(0.7, 1, u)) * (1 - u);
   wires(ctx, t, '#4c2c3f', (k) => Array.from({ length: 49 }, (_, i) => {
-    const [a, b] = [cord(k, i / 48, 0.16 * Math.sin(t * 1.5)), wire(k, i / 48, t)];
+    const [a, b] = [cord(k, i / 48, 0.16 * Math.sin(t * 1.5)), swayed(wire(k, i / 48, t), t, m)];
     return [mix(a[0], b[0], tight), mix(a[1], b[1], tight) + twang * Math.sin((Math.PI * i) / 48)];
   }));
-  const m = when(next);
   ctx.save(); // they come down on the wires one after the other, on both sides at once
   sway(ctx, t, m);
   birds(ctx, t, m, '#ffb48c', (i) => { const from = 0.36 + 0.34 * BIRDS[i].leaves; return lin(from, from + 0.25, u); });
@@ -220,4 +229,3 @@ export const cordsToWires = way(0.35, 1.25, (ctx, u, { before, after, t, s, next
   ctx.restore();
   return null;
 });
-export const whenBirds = when;

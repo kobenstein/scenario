@@ -39,3 +39,25 @@ Quergelesen: von oben 4.28, 4.31, 4.42, 4.48, 4.49. Von unten 4.29, 4.33, 4.36, 
 ## Abweichungen von der Bildliste
 - 4.34 Schiebetür statt Drehtür: Drehtüren gehören #123.
 - 4.41 kein beschlagenes Glas: gehört #118. Die Ärzte beugen sich so nah heran, dass ihr Schatten auf dem Scan liegt.
+- 4.36 die Sonne steht rechts statt links: Sie übernimmt genau die Stelle des letzten der sechzehn Monde aus 4.35.
+- 4.51 das Gerät geht aus dem Deckel der Donutschachtel auf, der Übergang ist Teil der Zeile.
+
+## Übergänge, die sich im Bau geändert haben
+- 4.32 auf 4.33: der Scan hebt von der Mappe ab, auf der Mappe bleibt nur dunkler Film, im Zug fehlt das Fenster, bis er gelandet ist. So ist er nie doppelt.
+- 4.33 auf 4.34: die Wand des Zugs geht auf wie eine Zugtür, dahinter liegt der Flur. Keine Überblendung.
+- 4.36 auf 4.37: die Kamera fährt hoch in den Himmel, die Schrift kommt mit dem Himmel, die 100 Vögel landen einer nach dem anderen.
+- 4.43 auf 4.44: die Wand wird so hell, dass die beiden davor im Licht verschwinden, dann ist sie der Rahmen des Clips.
+- 4.46 auf 4.47: die beiden Spulen selbst rollen hinüber, das Dunkel öffnet sich von der Nabe her, der Rand nimmt die Farbe des Zelts an, dann kommen die Socken heraus.
+- 4.47 auf 4.48: beim Aufstieg klappen die Zelte einzeln auf, die Tannen werden von oben gesehen kürzer.
+- `way` in `s4b_parts.mjs` ist eine eigene Fassung: die ersten und letzten 7 % gehen weich in genau das alte und das neue Bild.
+
+## Letztes Bild von 4.55 (1180,3 s, 1920 × 1080), für S.01
+Der Auftrag für S.01: der Boden des Sprechzimmers furcht sich zu Reihen, die Wände fallen weg.
+- Rückwand von x 120 bis zum rechten Rand. Deckenkante y 135 links, 55 rechts, Decke graubraun. Seitenwand links als schmaler Streifen, graubraun.
+- Wand creme (#e3d3b2, Licht #fff7e2), weiße Leiste y 640 bis 655, darunter Petrol (#2c7a7d) bis y 910 links, 940 rechts.
+- Fenster x 460 bis 930, y 235 bis 680, Himmel hellblau nach gelb, grüne Bäume, Topfpflanze bei 845/640, Fensterbank bis y 695.
+- Zwei Regale mit bunten Ordnern x 1160 bis 1750, Bretter bei y 325 und 470.
+- Ärztin sitzend, Kittel creme, dunkler Dutt (oben y 420), Kopfmitte 1295/540, Körper x 1140 bis 1450, unten von der Tischkante bei y 940 geschnitten.
+- Holzboden sichtbar zwischen Wand und Tisch, y 915 bis 970, die Fugen laufen nach hinten zusammen. Aus ihnen können die Reihen werden.
+- Tisch (#b98354) ab y 975 links, 930 rechts, mit heller Kante, bis unten.
+- Deine rechte Hand, braun, x 435 bis 790, y 340 bis 880, gelber Ärmel bis zum unteren Rand (x 300 bis 650). Zwischen den Fingern der graublaue Würfel, rund 130 px, Mitte 790/480. Schatten der Hand auf dem Tisch bei 780/1025.

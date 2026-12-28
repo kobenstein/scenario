@@ -7,7 +7,7 @@ import { hand, handPath, POSE, mixPose } from '../../../../bausatz/hands.mjs';
 import { birdScene, drawBird, lastBirds } from './s4b_birds.mjs';
 import { GOLD, WHO } from './look.mjs';
 import { between, camera, gloom, hair, onWallQuad, quadMap, ROUND, shadowOn, sheet, turnBy, way } from './s4b_parts.mjs';
-import { RATIO, scan, spotPts } from './scan.mjs';
+import { scan, spotPts } from './scan.mjs';
 
 const when = (s) => {
   const w = (phrase, row) => s.T.G(phrase, 0, s.r(row) - 0.05);
@@ -253,7 +253,7 @@ export function lapScene(ctx, t, s, { sheetOn = 1 } = {}) {
 export const birdsToBall = way(0.4, 1.3, (ctx, u, { before, after, t, s, next }) => {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
-  const wide = s2(lin(0.4, 0.92, u));
+  const wide = s2(lin(0.3, 0.94, u));
   const m = when(next);
   birdScene(ctx, t, s, { upTo: 0 });
   if (wide > 0) { // the dark room comes up behind them, from the ball outwards, along the edge of its crumpled outline
@@ -272,7 +272,7 @@ export const birdsToBall = way(0.4, 1.3, (ctx, u, { before, after, t, s, next })
     ctx.restore();
   }
   const [bx, by] = [BALL.x - 12, BALL.y - 4];
-  const sorted = lastBirds(t);
+  const sorted = lastBirds(t, s);
   let arrived = 0;
   for (const [i, [x, y, size]] of sorted.entries()) {
     const v = lin(0.02 + 0.004 * i, 0.44 + 0.0045 * i, u);
@@ -298,5 +298,3 @@ export const backToYou = way(0.5, 1.0, (ctx, u, { before, after }) => {
   form(ctx, [[x - 130, -90], [x + 130, -90], [x + 130, H + 90], [x - 130, H + 90]], '#0b2624', sh(x - 140, 500, x + 40, 500, '#4f9488', 0.7));
   return null;
 });
-export const whenBoxes = when;
-export const SCAN_SHARE = RATIO;

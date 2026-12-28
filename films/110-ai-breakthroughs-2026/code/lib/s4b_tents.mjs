@@ -1,7 +1,7 @@
 // Rows 4.47 and 4.48, one shot. Five tents at the edge of a wood, somebody healthy sleeps in each. The line sneaks past and listens. At the fifth it trembles and the light goes on, but outside sits only a hedgehog that smacks its lips.
 // Then the camera rises: tents to the horizon, every fifth one lit, and in each of those a shadow sits bolt upright.
 import {
-  art, blob, circlePts, clamp, flatLook, form, H, halo, lin, limb, memo, mix, osc, personF, plate, prng, q4, rgba, s2, scaled, sh, W, words,
+  art, blob, circlePts, clamp, flatLook, form, H, halo, lin, limb, memo, mix, personF, plate, prng, q4, rgba, s2, scaled, sh, W, words,
 } from '../../../../bausatz/index.mjs';
 import { line } from './line.mjs';
 import { blade, camera, gloom, sheet, way } from './s4b_parts.mjs';

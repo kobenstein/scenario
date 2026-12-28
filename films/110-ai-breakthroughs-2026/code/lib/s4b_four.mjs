@@ -80,7 +80,8 @@ function street(c, cam, t, night) {
     face(c, wall, tone > 0.5 ? '#2a2a63' : '#34306d', light([x, h + 1, -9], [x, 0.4, -9], '#6c5a9e', 0.45));
     if (tone > 0.35) face(c, [[x + 0.5, 1.5, -8.99], [x + 0.85, 1.5, -8.99], [x + 0.85, 1.05, -8.99], [x + 0.5, 1.05, -8.99]], '#ffc98c');
   }
-  face(c, [[near, 0, -9], [DOOR, 0, -9], [DOOR, 0, 5], [near, 0, 5]], '#2f3278', light([LAMP[0], 0, LAMP[2] + 0.4], [LAMP[0] + 3.6, 0, LAMP[2] + 2.8], '#d79a86', 0.85));
+  const [fx, fy, fk] = cam.put([LAMP[0], 0, LAMP[2] + 0.4]); // the light runs to the right on the screen, also while the lamp is still far outside of the picture
+  face(c, [[near, 0, -9], [DOOR, 0, -9], [DOOR, 0, 5], [near, 0, 5]], '#2f3278', sh(fx, fy, fx + 4.2 * fk, fy + 0.9 * fk, '#d79a86', 0.85));
   face(c, [[near, 0.005, -3.4], [DOOR, 0.005, -3.4], [DOOR, 0.005, -3.15], [near, 0.005, -3.15]], '#6d63a4');
   for (let i = 0; i < 22; i++) face(c, [[-i * 1.4, 0.004, -3.1], [-i * 1.4 + 0.03, 0.004, -3.1], [-i * 1.4 + 0.03, 0.004, 5], [-i * 1.4, 0.004, 5]], '#262760');
   // the wall of the clinic from outside, seen edge on, and its light on the pavement
@@ -310,4 +311,3 @@ export const trainToCorridor = way(0.2, 1.15, (ctx, u, { before, after, t, s, ne
   ctx.restore();
   return null;
 });
-export const whenFour = when;
