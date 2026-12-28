@@ -1,9 +1,9 @@
 // S.14 and S.15: she comes round and sits down beside you on the couch, and in the window it gets light. Then the loose letters come back to her page, but only A, R and L. An E and a Y join them: EARLY.
 import {
-  art, clamp, form, H, halo, lin, mix, mixHex, personF, personS, personT, rgba, s2, sh, soft, stage, STRIDE, type, W, widthOf, xo,
+  art, form, H, halo, lin, mix, mixHex, osc, personF, personS, personT, rgba, s2, sh, soft, stage, STRIDE, type, W, widthOf, xo,
 } from '../../../../bausatz/index.mjs';
 import { couchPaper, doctor, onPage, page, PAGE_RATIO, room } from './clinic.mjs';
-import { GOLD, WHO } from './look.mjs';
+import { WHO } from './look.mjs';
 import { onWallQuad } from './s4b_parts.mjs';
 import { paperScene } from './s5_paper.mjs';
 import { gloom, heard, inside, still, way } from './s5_parts.mjs';
@@ -94,11 +94,21 @@ function base(ctx, S, dawn) { // the body of the couch, its side towards us, lit
   form(ctx, [at(x0 - 0.03, y + 0.01), at(x1 + 0.03, y + 0.01), at(x1 + 0.03, y - 0.17), at(x0 - 0.03, y - 0.17)], '#17474f', ...[['#2b7078', 0.8], ['#d9a07c', 0.8 * dawn]].map(([colour, a]) => sh(0, at(0, y - 0.17)[1], 0, at(0, y - 0.04)[1], colour, a)));
 }
 
-/** flood 0..1 = the window is nothing but light, the two of you still in front of it */
-export function dawnScene(ctx, t, s, { flood = 0 } = {}) {
+/** The morning over all of it, and the dark away from the window */
+function air(ctx, S, dawn) {
+  halo(ctx, 960, S.Y(1.2, 3), 900, '#ffd29a', 0.3 * dawn, { grain: 0.35 });
+  gloom(ctx, 960, 360, { a: mix(0.6, 0.35, dawn), near: 480, far: 1350, tone: '#1c3a52' });
+}
+export function dawnScene(ctx, t, s) {
   const m = times(s);
   const S = lens(t, m);
   const dawn = 0.06 + 0.94 * s2(lin(m.a + 0.2, m.b + 0.2, t));
+  dawnRoom(ctx, t, m, S, dawn);
+  dawnPeople(ctx, t, m, S, dawn);
+  air(ctx, S, dawn);
+}
+/** The room with its window */
+function dawnRoom(ctx, t, m, S, dawn) {
   ctx.save();
   ctx.translate(960, 408);
   const wide = stage({ ...EYE, d: EYE.d + 0.36 });
@@ -107,15 +117,12 @@ export function dawnScene(ctx, t, s, { flood = 0 } = {}) {
   ctx.translate(-960, -408);
   ctx.drawImage(room('5 dawn', wide, { left: -2.7, right: 2.7, back: 3.42, lamps: [{ at: [0, 1.6, 2.7], power: 0.42, reach: 1.1 }], dim: 0.15 }), 0, 0);
   brightening(ctx, wide, dawn);
-  if (flood > 0) {
-    const { left, right, top, bottom } = paneOf(wide);
-    halo(ctx, (left + right) / 2, (top + bottom) / 2, 900, '#fff0d0', 0.8 * flood, { grain: 0.2 });
-    form(ctx, [[left, top], [right, top], [right, bottom], [left, bottom]], rgba('#f6eedb', flood));
-  }
   ctx.restore();
   // the light of the window on the floor
   form(ctx, [S.pt(-1.2, 0, 3.0), S.pt(1.3, 0, 3.0), S.pt(2.0, 0, 0.2), S.pt(-1.9, 0, 0.2)], rgba('#ffd9a4', 0.32 * dawn), sh(960, S.Y(0, 0.3), 960, S.Y(0, 2.6), '#3a5a66', 0.6));
-
+}
+/** The couch and the two of you */
+function dawnPeople(ctx, t, m, S, dawn) {
   // she walks in from the right, on the other side of the couch, lets her page sink, turns and sits down
   const { you, she, z } = SEATS;
   const from = m.a + 0.1;
@@ -179,14 +186,12 @@ export function dawnScene(ctx, t, s, { flood = 0 } = {}) {
     const [px, py] = S.pt(x, COUCH.y, z - 0.03);
     form(ctx, [[px - 0.33 * k, py + 10], [px - 0.2 * k, py + 2], [px, py + 7], [px + 0.2 * k, py + 1], [px + 0.33 * k, py + 10], [px + 0.2 * k, py + 26], [px - 0.2 * k, py + 26]], '#cfc6cb', sh(0, py, 0, py + 26, '#fff4de', 0.6 * dawn), sh(0, py + 28, 0, py + 8, '#8f89a8', 0.6));
   }
-  halo(ctx, 960, S.Y(1.2, 3), 900, '#ffd29a', 0.3 * dawn, { grain: 0.35 });
-  gloom(ctx, 960, 360, { a: mix(0.6, 0.35, dawn), near: 480, far: 1350, tone: '#1c3a52' });
 }
 
 // ── S.15 ──
 export const PAGE = { x: 800, y: 486, w: 716 };
 const WORD = 'EARLY';
-const BIG = 318;
+const BIG = 346;
 /** The room behind her, out of focus, with the morning in it */
 const behind = () => soft('5 early room', W, H, (c) => {
   const S = stage({ x: 0.6, h: 1.5, d: 0.2, yh: 420, f: 1250 });
@@ -214,21 +219,33 @@ function early(c, t, m, gold) {
       c.rotate(turn * (1 - u));
       const old = i > 0 && i < 4; // these three are still ink
       const lit = old ? gold : 1;
-      type(c, letter, 5, BIG * 0.35 + 7, { size: BIG, align: 'center', color: mixHex('#c9bfc0', '#b98a35', lit) });
-      type(c, letter, 0, BIG * 0.35, { size: BIG, align: 'center', color: mixHex('#26253a', '#a8690f', lit) });
-      type(c, letter, -3, BIG * 0.35 - 4, { size: BIG, align: 'center', color: '#e9a71c', a: lit });
+      type(c, letter, 0, BIG * 0.35, { size: BIG, align: 'center', color: mixHex('#1c1b30', '#b8700f', lit) });
+      type(c, letter, -3, BIG * 0.35 - 4, { size: BIG, align: 'center', color: '#ffd873', a: lit });
       c.restore();
     }
     from += own;
   });
 }
+/** The light that comes out of the word, as if it were cut into the page and the morning stood behind it */
+const shine = () => soft('5 early shine', 1240, 620, (c) => { c.translate(620, 310); type(c, WORD, 0, BIG * 0.35, { size: BIG, align: 'center', color: '#ffb93c' }); }, 34, 2);
+function shines(c, gold) {
+  if (gold <= 0) return;
+  c.save();
+  c.globalCompositeOperation = 'screen';
+  c.globalAlpha *= gold;
+  c.drawImage(shine(), -620, -310, 1240, 620);
+  c.restore();
+}
 /** The finished word in gold round the origin, 1000 units = the width of the page */
-export const wordInGold = (c, s) => early(c, s.r('E.01') + 9, times(s), 1);
+export const wordInGold = (c, s) => {
+  shines(c, 1);
+  early(c, s.r('E.01') + 9, times(s), 1);
+};
 /** word = 0 when the way into the next picture draws it */
 export function earlyScene(ctx, t, s, { word = 1 } = {}) {
   const m = times(s);
   const gold = s2(lin(m.early - 0.05, m.stands - 0.05, t));
-  const pass = lin(m.stands - 0.1, m.stands + 1.15, t); // the light goes once through the room
+  const drawn = 0.5 * s2(lin(m.its - 0.5, m.its + 0.5, t)) + 0.5 * gold; // the light goes out of the page and into the letters
   const u = s2(lin(m.b - 0.5, m.e, t));
   ctx.drawImage(behind(), -10 - 50 * u, -14 - 6 * u, W + 80, H + 45);
   const high = 2350;
@@ -237,25 +254,31 @@ export function earlyScene(ctx, t, s, { word = 1 } = {}) {
   doctor(ctx, PAGE.x - 8, feet, high, { t, arms: 'down', sheet: null, l: 1, r: 0.35 + 0.5 * gold });
   halo(ctx, PAGE.x + 40, PAGE.y + 60, 640, '#6c6684', 0.45, { op: 'source-over', grain: 0.4 });
   page(ctx, ...place, { t, lines: 0, light: [-0.8, -0.5] });
-  halo(ctx, PAGE.x, PAGE.y, 760, GOLD.light, 0.5 * gold, { flat: 0.7, grain: 0.25 });
-  if (word > 0) onPage(ctx, ...place, t, (c) => { c.globalAlpha *= word; early(c, t, m, gold); });
-
-  gloom(ctx, PAGE.x, PAGE.y - 40, { a: 0.72, near: 300, far: 1250, tone: '#413a6c' }); // the light stays on the word
+  gloom(ctx, PAGE.x, PAGE.y - 40, { a: 0.72, near: 300, far: 1250, tone: '#413a6c' });
 
   // your shoulder, right in front of the lens
   const you = [1836, 2470];
   personF(ctx, ...you, 2560, { ...WHO.you, t, back: 1, away: 1, arms: 'down', turn: -0.35, l: mix(0.75, 1, gold), r: 0.1, shade: 0.9 });
-  halo(ctx, 1560, 620, 420, GOLD.light, 0.35 * gold, { grain: 0.4 });
 
-  if (pass > 0 && pass < 1) {
-    const x = mix(-700, W + 700, s2(pass));
-    ctx.save();
-    ctx.globalCompositeOperation = 'screen';
-    const beam = ctx.createLinearGradient(x - 520, 0, x + 520, 180);
-    [[0, 0], [0.3, 0.12], [0.5, 0.5], [0.7, 0.12], [1, 0]].forEach(([at, a]) => beam.addColorStop(at, rgba('#ffdf94', a * Math.sin(Math.PI * clamp(pass * 1.02)))));
-    ctx.fillStyle = beam;
-    ctx.fillRect(-80, -80, W + 160, H + 160);
-    ctx.restore();
+  ctx.save(); // blue morning shadow over her page, while the window stays morning and your coat stays warm
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.globalAlpha *= drawn;
+  const shadow = ctx.createLinearGradient(0, 0, W, 0);
+  for (const [at, tone] of [[0, '#ffe6cc'], [0.17, '#d9b9b8'], [0.27, '#5b679f'], [0.62, '#525d98'], [0.76, '#a8828c'], [1, '#a37a80']]) shadow.addColorStop(at, tone);
+  ctx.fillStyle = shadow;
+  ctx.fillRect(-80, -80, W + 160, H + 160);
+  ctx.restore();
+
+  // and the word is the lamp in it: its gold lies on the page, on her coat, on the wall and on your shoulder
+  const breath = gold * (1 + 0.05 * osc(t, 1, 1.4, 1.1));
+  halo(ctx, PAGE.x, PAGE.y + 10, 900, '#ffb648', 0.6 * breath, { flat: 0.62, grain: 0.3 });
+  halo(ctx, 1520, 580, 380, '#ffb84e', 0.4 * breath, { grain: 0.4 });
+  if (word > 0) {
+    onPage(ctx, ...place, t, (c) => {
+      c.globalAlpha *= word;
+      shines(c, gold);
+      early(c, t, m, gold);
+    });
   }
 }
 
@@ -281,31 +304,41 @@ export const paperToCouch = way(0, 1.05, (ctx, u, { after, t, s, next }) => {
   ctx.restore();
 });
 
-const glare = () => soft('5 glare', 700, 700, (c) => form(c, [[92, 92], [608, 92], [608, 608], [92, 608]], '#f6eedb'), 26, 2);
-// ── S.14 ⇒ S.15: the bright window is the blank page ──
+// ── S.14 ⇒ S.15: the camera rises over your heads into the right half of the window, and that pane full of morning is her blank page ──
 export const windowToPage = way(0.45, 1.15, (ctx, u, { after, t, s }) => {
-  const S = lens(t, times(s));
+  const m = times(s);
+  const S = lens(t, m);
+  const dawn = 0.06 + 0.94 * s2(lin(m.a + 0.2, m.b + 0.2, t));
   const { x0, x1, y0, y1, z } = WINDOW;
-  const [left, top] = S.pt(x0, y1, z);
-  const [right, bottom] = S.pt(x1, y0, z);
-  const go = s2(lin(0, 0.76, u));
+  const [left, top] = S.pt((x0 + x1) / 2 + 0.032, y1 - 0.032, z);
+  const [right, bottom] = S.pt(x1 - 0.032, y0 + 0.032, z);
+  const [px, py] = [(left + right) / 2, (top + bottom) / 2]; // the middle of the pane
+  const go = s2(lin(0, 0.7, u));
   const [tw, th] = [PAGE.w, PAGE.w * PAGE_RATIO];
-  // the window grows to exactly the size and the place of the page
-  const box = [mix(left, PAGE.x - tw / 2, go), mix(top, PAGE.y - th / 2, go), mix(right, PAGE.x + tw / 2, go), mix(bottom, PAGE.y + th / 2, go)];
-  const [kx, ky] = [(box[2] - box[0]) / (right - left), (box[3] - box[1]) / (bottom - top)];
-  const melt = s2(lin(0.46, 0.7, u));
-  if (melt < 1) ctx.drawImage(still(0, (c) => dawnScene(c, t, s, { flood: s2(lin(0.04, 0.3, u)) })),box[0] - left * kx, box[1] - top * ky, W * kx, H * ky);
+  const [cx, cy] = [mix(px, PAGE.x, go), mix(py, PAGE.y, go)];
+  const melt = s2(lin(0.52, 0.86, u));
+  const nearer = (k, sink, draw) => { // whatever stands closer to us grows faster and leaves the picture at the bottom
+    ctx.save();
+    ctx.translate(cx, cy + sink);
+    ctx.scale(k, k);
+    ctx.translate(-px, -py);
+    draw();
+    ctx.restore();
+  };
+  const grown = th / (bottom - top);
+  if (melt < 1) {
+    nearer(mix(1, grown, go), 0, () => dawnRoom(ctx, t, m, S, dawn));
+    const fill = s2(lin(0.06, 0.42, u)); // the pane fills with light
+    const [w, h] = [mix(right - left, tw, go), mix(bottom - top, th, go)];
+    halo(ctx, cx, cy, 0.8 * h, '#ffe2ae', 0.6 * fill, { grain: 0.25 });
+    form(ctx, [[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2]], rgba('#f4ead6', fill));
+    if (go < 0.94) nearer(mix(1, grown * 1.3, go), 1150 * go ** 1.25, () => dawnPeople(ctx, t, m, S, dawn));
+    air(ctx, S, dawn);
+  }
   if (melt > 0) {
     ctx.save();
     ctx.globalAlpha *= melt;
     ctx.drawImage(still(1, after), 0, 0);
     ctx.restore();
   }
-  const white = s2(lin(0.28, 0.46, u)) *(1 - s2(lin(0.7, 0.96, u))); // in between it is only light, it eats the edges
-  const [w, h] = [box[2] - box[0], box[3] - box[1]];
-  halo(ctx, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, 0.95 * Math.max(w, h), '#fff0d0', 0.9 * white, { grain: 0.2 });
-  ctx.save();
-  ctx.globalAlpha *= white;
-  ctx.drawImage(glare(), box[0] - 0.2 * w, box[1] - 0.2 * h, 1.4 * w, 1.4 * h);
-  ctx.restore();
 });
