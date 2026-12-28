@@ -1,7 +1,7 @@
 // 2.57: we lie on a trolley and look up. Ceiling plates and lamps go by, one plate is number twelve. Our own feet at the lower edge, his bottle green coat over our legs.
 // It begins with the round lamp at (960, 330), radius 190, where the round window of 2.56 stood before the ad break. It ends under the big lamp of the operating room.
 import {
-  blob, form, H, halo, lin, limb, mixHex, orb, osc, sh, soft, spoken, type, W, widthOf, words,
+  blob, form, H, halo, limb, mixHex, orb, osc, sh, soft, spoken, type, W, widthOf, words,
 } from '../../../../bausatz/index.mjs';
 import { WHO } from './look.mjs';
 import { camera, gloom } from './s2c_parts.mjs';

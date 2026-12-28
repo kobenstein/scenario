@@ -8,7 +8,7 @@ import { greyField, windowToField } from '../lib/s2c_field.mjs';
 import { garden, outOfTheRoom } from '../lib/s2c_garden.mjs';
 import { lampToJar, twoJars } from '../lib/s2c_jars.mjs';
 import { downToLetters, fileToLap, reading, sentence } from '../lib/s2c_letters.mjs';
-import { meadowOf, sunToBalloon } from '../lib/s2c_meadow.mjs';
+import { farFromTheHouse, meadowOf } from '../lib/s2c_meadow.mjs';
 import { balloonToCaller, yourPhone } from '../lib/s2c_phone.mjs';
 import { drawingTable, filmToPaper } from '../lib/s2c_desk.mjs';
 import { amongTheFiles, intoTheDrawer, upFromTheRow, yourFile } from '../lib/s2c_files.mjs';
@@ -34,7 +34,7 @@ export default (T) => [
   { id: '2.74', draw: rings, out: downToLetters },
   { id: '2.75', draw: sentence, out: fileToLap }, // and 2.76
   { id: '2.77', draw: reading, out: outOfTheRoom },
-  { id: '2.78', draw: garden, out: sunToBalloon }, // and 2.79 and A.01
+  { id: '2.78', draw: garden, out: farFromTheHouse }, // and 2.79 and A.01
   { id: 'A.02', draw: meadowOf, out: balloonToCaller },
   { id: 'A.03', draw: yourPhone, out: filmToPaper }, // and A.04
   { id: 'A.05', draw: drawingTable, out: intoTheDrawer }, // and A.06 and A.07

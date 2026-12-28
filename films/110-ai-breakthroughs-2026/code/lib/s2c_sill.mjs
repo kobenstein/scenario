@@ -2,7 +2,7 @@
 // 2.73: the wall beside it, notes of appointments nailed over each other like shingles, FIFTEEN YEARS of them in the evening light.
 // 2.74: the phone in the dark, close. Everything rests, only the phone hums and wanders towards the edge, and her hand catches it.
 import {
-  art, at, bk, blob, circlePts, form, H, halo, limb, lin, mix, mixHex, orb, osc, plate, prng, q4, rgba, ring, s2, sh, soft, spoken, type, W, words,
+  art, at, bk, blob, circlePts, form, H, halo, limb, lin, mix, mixHex, orb, plate, prng, q4, rgba, ring, s2, sh, soft, spoken, type, W, words,
 } from '../../../../bausatz/index.mjs';
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { kyraF } from './kyra.mjs';
@@ -13,7 +13,7 @@ import { dusk, gloom, graded, inside, onWallQuad, sheet, way } from './s2c_parts
 // ── 2.66 ──
 /** Her window on the screen, x, y, w, h of the glass, and the phone where it comes to lie: middle of its underside and length */
 export const GLASS = [716, 84, 980, 556];
-export const PHONE = [1330, 716, 330];
+const PHONE = [1330, 716, 330];
 
 const outside = () => art('2c sill outside', GLASS[2], GLASS[3], (c) => {
   const [, , w, h] = GLASS;

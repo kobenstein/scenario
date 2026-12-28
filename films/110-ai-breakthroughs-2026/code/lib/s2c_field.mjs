@@ -6,8 +6,6 @@ import { blade, dusk, graded, sheet, swelling, through, way } from './s2c_parts.
 
 const NAMES = ['LEO', 'MAYA', 'JONAS', 'AMIRA', 'TOM', 'NOOR', 'IVY', 'OMAR', 'RUTH', 'ELI'];
 const OURS = { x: 660, y: 1236, w: 1010 };
-/** Her tab on the screen: middle and width */
-export const kyrasTab = () => { const k = OURS.w / GRID.wide; return [OURS.x + 0.02 * k, OURS.y - (GRID.back + GRID.tab[1] / 2) * k, GRID.tab[0] * k]; };
 
 const view = (t, s) => { const u = q4(lin(s.a - 0.6, s.b + 0.4, t)); return stage({ x: mix(0.5, 0.86, u), h: mix(1.75, 2.7, u), d: 3.1, yh: mix(300, 236, u) }); };
 /** When the wind reaches a folder */
@@ -19,10 +17,10 @@ const reed = () => art('2c field reed', 620, 560, (c) => {
   for (const [x, y, r] of [[36, 146, 0.3], [102, 46, 0.1], [370, 68, 0.28], [566, 30, 0.35]]) form(c, (q) => q.ellipse(x, y, 13, 46, r, 0, 7), '#3b3340', sh(x + 14, y - 40, x - 6, y, '#d8c6b8', 0.7));
 });
 
-/** bare = without what stands in front · gone = her folder without its tab */
+/** bare = without what stands in front */
 const HOUR = { x: 1240, y: 330, r: 1350, near: '#dad7d4', far: '#525270' }; // the light of a day that does not get bright
 export const greyField = graded(manyNames, HOUR);
-function manyNames(ctx, t, s, { bare = false, gone = false } = {}) {
+function manyNames(ctx, t, s, { bare = false } = {}) {
   const S = view(t, s);
   heaven(ctx, S.yh, 'day', 1290);
   halo(ctx, 1290, S.yh - 30, 640, '#fff6e2', 0.6);
@@ -35,7 +33,7 @@ function manyNames(ctx, t, s, { bare = false, gone = false } = {}) {
   if (bare) return;
   halo(ctx, OURS.x, 1010, 820, '#2f2c3a', 0.55, { op: 'source-over', flat: 0.4 });
   const flip = at(t, s.w('unknown') - 0.32, 0.42, s2);
-  folder(ctx, OURS.x, OURS.y + 5 * osc(t, 1), OURS.w, { mood: 'day', text: 'KYRA', after: 'UNKNOWN', flip: gone ? 0.5 : flip, eye: 0.98 });
+  folder(ctx, OURS.x, OURS.y + 5 * osc(t, 1), OURS.w, { mood: 'day', text: 'KYRA', after: 'UNKNOWN', flip, eye: 0.98 });
   ctx.save();
   ctx.transform(1, 0, 0.05 * Math.sin(t * 1.4) + 0.1 * Math.sin(Math.PI * lin(s.w('hundreds') - 0.6, s.w('hundreds') + 0.7, t)), 1, 0, 0);
   ctx.drawImage(reed(), 1330, 590);

@@ -1,7 +1,7 @@
 // What the pictures of part 2c (2.57 to 2.79, A.01 to A.10) share. The things live in one file per place, lib/s2c_*.mjs.
 // The camera that may stand anywhere, bent pictures, arms, gloom and ways come from the parts before: metres, X right, Y up, Z towards us.
-import { art, canvas, clamp, form, freeze, H, halo, lin, memo, mix, mixHex, osc, personF, q4, rgba, s2, sh, soft, W } from '../../../../bausatz/index.mjs';
-import { arm, spreading, through, way } from './s4b_parts.mjs';
+import { art, canvas, clamp, form, freeze, H, lin, memo, mix, mixHex, osc, personF, q4, rgba, s2, sh, soft, W } from '../../../../bausatz/index.mjs';
+import { arm, way } from './s4b_parts.mjs';
 
 export {
   ALL, arm, between, blade, block, box, camera, contact, dim, during, gloom, hull, inside, laid, mid, onQuad, onWallQuad, quadMap, shadowOn, spreading, swelling, through, turnBy, way,
@@ -101,30 +101,6 @@ export function shrug(ctx, x, y, h, { u = 0, look, lean = 0, t = 0, l = 1, r = 1
   }
   ctx.restore();
 }
-
-/**
- * A thing changes hands: from = (t, s) => [x, y, w] where it is in the old picture, to = (t, next) => [x, y, w] where it is in the new one. It flies there, and the new world opens out of it.
- * ring(x, y, w, e) = its outline, e 0..1 = how far it has flown · glare = the colour it glows in while it changes · fly, open = shares of the way in which it flies and in which the world opens · arc = px it rises on its way
- */
-export const carried = (lead, dur, { from, to, ring, glare = null, fly = 0.62, open = [0.4, 1], arc = 0, shine = 0, old = null }) => way(lead, dur, (ctx, u, { before, after, t, s, next }) => {
-  if (old) old(ctx, t, s); // the old picture without the thing that has left it
-  else before(ctx);
-  const [a, b] = [from(t, s), to(t, next)];
-  const e = q4(lin(0, fly, u));
-  const [x, y, w] = [mix(a[0], b[0], e), mix(a[1], b[1], e) - arc * Math.sin(Math.PI * e), Math.exp(mix(Math.log(a[2]), Math.log(b[2]), e))];
-  const k = w / b[2];
-  const wide = q4(lin(open[0], open[1], u));
-  if (shine > 0) halo(ctx, x, y, w * 1.4, glare ?? '#ffffff', shine * lin(0, 0.2, u) * (1 - wide));
-  through(ctx, spreading(ring(x, y, w, e), wide), sheet(0, (c) => {
-    c.save();
-    c.translate(x - b[0] * k, y - b[1] * k);
-    c.scale(k, k);
-    after(c);
-    c.restore();
-    const veil = glare ? 1 - s2(lin(0.15, 0.75, u)) : 0;
-    if (veil > 0) form(c, [[0, 0], [W, 0], [W, H], [0, H]], rgba(glare, Math.round(100 * veil) / 100));
-  }), lin(0, 0.06, u));
-});
 
 /**
  * We go down, or up with rise: the new picture lies below (above) the old one, and the dark at the edge of the one goes over into the dark at the edge of the other. wide = px over which that happens

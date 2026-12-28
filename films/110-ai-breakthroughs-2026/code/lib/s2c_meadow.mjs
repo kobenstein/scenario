@@ -6,13 +6,12 @@ import {
 import { hand, POSE } from '../../../../bausatz/hands.mjs';
 import { B, balloon, crew, tether } from './balloon.mjs';
 import { crowd, WHO } from './look.mjs';
-import { sunOnScreen } from './s2c_garden.mjs';
-import { arm, blade, box, carried, graded } from './s2c_parts.mjs';
+import { arm, blade, box, dusk, graded, sheet, way } from './s2c_parts.mjs';
 
 const HORIZON = 716;
 /** The balloon: middle of the underside of the basket, px per metre */
 const AT = { x: 700, y: 742, k: 55 };
-const tug = (t) => 7 * Math.sin(t * 1.25) + 4 * Math.sin(t * 2.3 + 1);
+const tug = (t) => 13 * Math.sin(t * 1.25) + 7 * Math.sin(t * 2.3 + 1);
 
 const sky = () => art('2c meadow sky', W + 80, HORIZON + 60, (c) => c.drawImage(plate(W + 80, HORIZON + 60, (x, y) => 0.12 + 0.62 * (y / HORIZON) ** 1.5 + 0.5 * Math.exp(-((Math.hypot(x - 800, (y - 330) * 1.05) / 520) ** 2)), [[0, '#5d6fae'], [0.35, '#a596bd'], [0.65, '#f0b48c'], [1, '#ffe7ad']], { grain: 0.22, seed: 802 }), 0, 0));
 /** The house with the hundred windows, far away now, and hills round it */
@@ -120,17 +119,21 @@ function holder(ctx, t, grip, pull) {
 
 /** We step back slowly, so that the whole balloon comes into the picture. How much larger everything still is */
 const backAt = (t, s) => 1.22 - 0.22 * lin(s.a - 0.6, s.b + 0.1, t);
-/** away = [x, y of the foot, px per metre, share 0..1 of the way there]: the balloon is on its way into the phone (A.02 → A.03) */
-export const meadowOf = graded(forEverybody, { x: 1180, y: 380, r: 1250, near: '#ece0d2', far: '#5e4678' });
-function forEverybody(ctx, t, s, away = null) {
+const HOUR = { x: 1180, y: 380, r: 1250, near: '#ece0d2', far: '#5e4678' };
+/**
+ * away = [x, y of the foot, px per metre, share 0..1 of the way there]: the balloon is on its way into the phone (A.02 → A.03)
+ * steps = { back, front, old }: we are still walking backwards (A.01 → A.02). back, front = [zoom, x, y it goes round] of the land and of what stands close to us, old() = paints the house as we leave it, over the land
+ */
+export const meadowOf = graded(forEverybody, { ...HOUR, unless: (t, s, away, steps) => steps });
+function forEverybody(ctx, t, s, away = null, steps = null) {
   const drift = lin(s.a - 0.6, s.b + 0.4, t);
   const lift = tug(t);
   const last = s.w('everybody') + 0.05;
   const strain = q4(lin(last - 0.1, last + 0.7, t));
+  const round = (z, x, y) => { ctx.translate(x, y); ctx.scale(z, z); ctx.translate(-x, -y); };
   ctx.save();
-  ctx.translate(960, HORIZON);
-  ctx.scale(backAt(t, s), backAt(t, s));
-  ctx.translate(-960, -HORIZON);
+  if (steps) round(...steps.back);
+  round(backAt(t, s), 960, HORIZON);
   ctx.drawImage(sky(), -40 - 8 * drift, -10);
   const share = away ? away[3] : 0;
   const k = share ? Math.exp(mix(Math.log(AT.k), Math.log(away[2]), share)) : AT.k;
@@ -140,6 +143,12 @@ function forEverybody(ctx, t, s, away = null) {
   halo(ctx, x, base - 7.6 * k, 900, '#fff0b4', 0.85);
   ctx.drawImage(far(), -40, HORIZON - 300);
   ctx.drawImage(meadow(), -40, HORIZON - 4);
+  ctx.restore();
+  steps?.old();
+  ctx.save();
+  if (steps) round(...steps.front);
+  ctx.save();
+  round(backAt(t, s), 960, HORIZON);
   // the long shadow of basket and balloon falls towards us
   form(ctx, (q) => q.ellipse(x, 868, 420, 90, 0, 0, 7), null, (c) => halo(c, x, 868, 330, '#1c2c22', 0.85, { op: 'source-over', flat: 0.2 }));
   const boarded = FOLK.filter((one) => (s.a + 0.2 + one.at - t) * one.speed <= -UP).length;
@@ -159,10 +168,9 @@ function forEverybody(ctx, t, s, away = null) {
   holder(ctx, t, grip, strain * 1.4 + 0.2 * Math.sin(t * 1.25));
   ctx.restore();
   ctx.drawImage(near(), -100 - 26 * drift + 3 * osc(t, 1), 760, W + 200, 420);
+  ctx.restore();
 }
 
-/** The round of the balloon on the screen: middle and width */
-export const roundOf = (t, s) => { const k = backAt(t, s); return [960 + (AT.x - 960) * k, HORIZON + (AT.y - 26 - 0.5 * tug(t) - 8.4 * AT.k - HORIZON) * k, 9.2 * AT.k * k]; };
 /** The same meadow for A.03, when we look at something close to us: out of focus, without anybody. u 0..1 = how far the picture has drifted */
 export function meadowBehind(ctx, u) {
   ctx.drawImage(sky(), -40 - 14 * u, -10);
@@ -171,7 +179,35 @@ export function meadowBehind(ctx, u) {
     c.drawImage(meadow(), 0, 296);
   }, 14, 2), -40 - 26 * u, HORIZON - 300, W + 80, 800);
 }
-/** A.01 → A.02: the sun behind the roof swells and is the balloon */
-export const sunToBalloon = carried(0.55, 1.2, {
-  from: sunOnScreen, to: roundOf, ring: (x, y, w) => circlePts(x, y, w / 2, 80), glare: '#fff2c0', fly: 0.72, open: [0.36, 1], shine: 0.8,
+/** The house with the hundred windows fills the picture in A.01 and stands small behind the meadow in A.02: left edge, upper edge and width of the whole old picture in the new one */
+const [HOUSE_X, HOUSE_Y, HOUSE_W] = [1289, 431, 640];
+/** A.01 → A.02: we go on walking backwards. The house stays where it is and becomes small, the meadow opens round it, and past us come the balloon, the rope and you */
+export const farFromTheHouse = way(0.55, 1.2, (ctx, u, { before, t, s, next }) => {
+  const e = q4(u);
+  const full = W / HOUSE_W;
+  const zoom = full ** (1 - e);
+  const [x, y] = [HOUSE_X * (full / (full - 1)), HOUSE_Y * (full / (full - 1))]; // the point round which the one becomes the other
+  const old = sheet(0, before);
+  const cut = sheet(1, (c) => {
+    c.drawImage(old, 0, 0);
+    c.globalCompositeOperation = 'destination-out';
+    for (const [y0, y1, deep] of [[205, 110, lin(0.01, 0.16, e)], [mix(1040, 880, lin(0.3, 0.75, e)), 1080, lin(0.02, 0.3, e)]]) { // sky and path go over into the new ones, the wall ends where the house ends
+      const edge = c.createLinearGradient(0, y0, 0, y1);
+      edge.addColorStop(0, 'rgba(0,0,0,0)');
+      edge.addColorStop(1, `rgba(0,0,0,${deep})`);
+      c.fillStyle = edge;
+      c.fillRect(0, y1 > y0 ? y0 : 0, W, y1 > y0 ? H - y0 : y0);
+    }
+  });
+  meadowOf(ctx, t, next, null, {
+    back: [zoom, x, y], front: [16 ** (1 - e), 960, 540],
+    old: () => {
+      const k = zoom / full;
+      ctx.save();
+      ctx.globalAlpha *= 1 - s2(lin(0.86, 0.995, e));
+      ctx.drawImage(cut, x + (HOUSE_X - x) * zoom, y + (HOUSE_Y - y) * zoom, W * k, H * k);
+      ctx.restore();
+    },
+  });
+  dusk(ctx, { ...HOUR, near: mixHex('#ffffff', HOUR.near, e), far: mixHex('#ffffff', HOUR.far, e) });
 });

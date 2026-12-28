@@ -149,7 +149,7 @@ export const downToLetters = sinking(0.42, 0.98);
 
 // ── 2.77 ──
 const HER = { x: 830, y: 948, h: 930 };
-export const MORNING = [1212, 96, 560, 566]; // the window
+const MORNING = [1212, 96, 560, 566]; // the window
 const chamber = () => art('2c morning room', W + 80, H + 80, (c) => {
   c.translate(40, 40);
   const [x, y, w, h] = MORNING;

@@ -284,8 +284,6 @@ const twig = () => soft('2c garden twig', 900, 620, (c) => {
 }, 7);
 const branch = (ctx, t, a) => ctx.drawImage(twig(), mix(-900, -110, q4(a)) + 5 * osc(t, 1, 2), -90 + 4 * osc(t, 1, 5), 900, 620);
 
-/** Where the sun stands on the screen in A.01, for the way to the balloon: x, y, width */
-export const sunOnScreen = (t, s) => { const [cx, cy, z] = eyeAt(t, s); return [960 + (SUN[0] - cx) * z, 540 + (ROOF - cy) * z + 26, 184]; };
 /** 2.77 → 2.78: she takes the rims and rolls backwards out of her room, past the curtain, into the garden. She stays in the picture, the places change behind her */
 export const outOfTheRoom = way(0.04, 1.08, (ctx, u, { t, s, next }) => {
   const e = q4(lin(0.06, 1, u));

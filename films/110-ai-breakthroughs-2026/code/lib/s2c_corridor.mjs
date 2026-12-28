@@ -1,6 +1,6 @@
 // 2.64: from above, two wet tracks on a dark floor stand side by side like an 11. The camera sinks, and at their end Kyra rolls away from us, upright, through a lane of white coats.
 // One after the other the doctors lift their shoulders. The only light is the window at the end of the corridor, everything throws its shadow towards us.
-import { art, at, flatLook, form, glide, H, halo, lin, mix, mixHex, osc, q4, s2, sh, type } from '../../../../bausatz/index.mjs';
+import { art, at, flatLook, form, glide, H, halo, lin, mix, mixHex, osc, q4, s2, type } from '../../../../bausatz/index.mjs';
 import { kyraF, pace, TRACK } from './kyra.mjs';
 import { crowd, WHO } from './look.mjs';
 import { eyeOf, LABEL, RULED } from './s2c_jars.mjs';
