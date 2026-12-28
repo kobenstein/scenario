@@ -256,7 +256,7 @@ export const wordToHorizon = way(0.2, 1.2, (ctx, u, { after, t, s }) => {
     const [up, down] = [open * (HORIZON + 40), open * (H - HORIZON + 40)];
     ctx.drawImage(old, 0, 0, W, HORIZON, 0, -up, W, HORIZON);
     ctx.drawImage(old, 0, HORIZON, W, H - HORIZON, 0, HORIZON + down, W, H - HORIZON);
-    const edge = 1 - s2(lin(0.7, 1, u));
+    const edge = s2(lin(0.46, 0.6, u)) * (1 - s2(lin(0.7, 1, u)));
     for (const [at, side] of [[HORIZON - up, -1], [HORIZON + down, 1]]) form(ctx, [[-80, at], [W + 80, at], [W + 80, at + side * 90], [-80, at + side * 90]], null, sh(0, at, 0, at + side * 90, '#ffd98a', 0.9 * edge));
   }
   halo(ctx, x, y, mix(420, 1300, thin), GOLD.light, 0.75 * Math.sin(Math.PI * lin(0, 0.95, u)), { flat: mix(0.6, 0.12, thin), grain: 0.25 });
