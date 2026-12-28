@@ -225,7 +225,8 @@ const view6 = (t, s) => {
 function drawRoom(ctx, t, s, on) {
     const [take, that] = [s.w('take'), s.w('that')];
     const lamp = [LAMP6[0], LAMP6[1] + 30];
-    const who = shellBetween(SHELL.moon, SHELL.flame, on);
+    const tone = Math.round(on * 4) / 4; // four steps: every new colour needs its own grain
+    const who = shellBetween(SHELL.moon, SHELL.flame, tone);
     ctx.drawImage(room(false), -90, -90);
     if (on > 0) { ctx.save(); ctx.globalAlpha *= on; ctx.drawImage(room(true), -90, -90); ctx.restore(); }
     // he walks through without stopping, one speed from the left edge to the night outside
@@ -243,27 +244,29 @@ function drawRoom(ctx, t, s, on) {
     personF(ctx, 470, 846, 560, { ...CAST.you, t, arms: 'down', turn: watch * 0.8, lean: 3 * watch, front: on, l: 0.2 * on, r: 0.5 + 0.5 * on });
     // cone of light, table, lamp
     if (on > 0) form(ctx, coneOf(860), null, sh(LAMP6[0], LAMP6[1] - 40, LAMP6[0], 900, '#ffc46a', 0.62 * on, 1.3));
-    const wood = on > 0.5 ? TABLEWOOD : NIGHTLY;
+    const wood = between(NIGHTLY, TABLEWOOD, tone);
     for (const lx of [TABLE6[0] + 44, TABLE6[2] - 66]) part(ctx, plank(lx, TABLE6[1] + 10, 22, 214, 2), wood, on > 0.5 ? lamp : [1560, 500], { s: 0.6 });
     part(ctx, plank(TABLE6[0], TABLE6[1], TABLE6[2] - TABLE6[0], 26, 4), wood, on > 0.5 ? lamp : [1560, 500], { edge: 0.3 });
     if (on > 0) halo(ctx, 690, TABLE6[1] + 4, 330, P.g1, 0.8 * on, { flat: 0.09, grain: 0.4 });
     // the robot takes the box in passing
     const body = (c) => {
       const swing = 0.05 * Math.sin(t * 9) * lin(take, take + 0.3, t);
-      const carry = [56, -520];
+      const wide = 172;
+      const grip = 0.95 * wide; // the handle over the foot of the box
+      const carry = [74, -436]; // it hangs from his long arm, well over the floor
       const near = grab <= 0 ? null : (() => {
-        const reach = [((boxAt[0] - rx) / tall) * 1000, ((boxAt[1] - 236 - ry) / tall) * 1000];
+        const reach = [((boxAt[0] - rx) / tall) * 1000, ((boxAt[1] - grip - ry) / tall) * 1000];
         const back = s2(lin(take, take + 0.45, t));
         const goal = t < take ? reach : [mix(reach[0], carry[0], back), mix(reach[1], carry[1], back)];
         return { to: [mix(40, goal[0], grab), mix(-430, goal[1], grab)], pose: t < take - 0.05 ? 'hover' : 'closed', bend: -1, angle: 1.3 };
       })();
       const spots = robotS(c, rx, ry, tall, { who, lamp: on > 0.5 ? lamp : [1560, 300], ph, amp: 1, eye: 1, near, look: 1, light: { edge: 0.05 } });
       const held = t >= take;
-      const at6 = held ? [spots.hand[0] + 4, spots.hand[1] + 226] : boxAt;
+      const at6 = held ? [spots.hand[0] - grip * Math.sin(swing), spots.hand[1] + grip * Math.cos(swing)] : boxAt;
       const u = lin(take, take + 0.12, t);
       const [bx, by] = held ? [mix(boxAt[0], at6[0], u), mix(boxAt[1], at6[1], u)] : boxAt;
-      lunchbox(c, bx, by, 228, { lamp: on > 0.5 ? [LAMP6[0], LAMP6[1]] : [1560, 300], angle: swing, shadow: held ? 0 : 0.5, light: on > 0.5 ? BOX.yours : between(BOX.yours, matter('#7a6a4a', '#cfd8ff', '#1a2050', '#ffffff'), 0.6) });
-      scaled(c, bx, by, 2.28, (q) => slip(q, on > 0.5 ? [0, -300] : [300, -200]), swing + 0.03 * Math.sin(t * 7));
+      lunchbox(c, bx, by, wide, { lamp: on > 0.5 ? [LAMP6[0], LAMP6[1]] : [1560, 300], angle: swing, shadow: held ? 0 : 0.5, light: on > 0.5 ? BOX.yours : between(BOX.yours, matter('#7a6a4a', '#cfd8ff', '#1a2050', '#ffffff'), 0.6) });
+      scaled(c, bx, by, 2, (q) => slip(q, on > 0.5 ? [0, -300] : [300, -200]), swing + 0.03 * Math.sin(t * 7));
     };
     if (outside >= 1) { // outside he is behind the wall
       ctx.save();
@@ -310,19 +313,30 @@ evenings.out = (next) => ({ k: 'fn', lead: 0.6, dur: 1.15, fn(ctx, u, before, af
 
 /** H.06 to H.07: in the dark only the lintel of the door is left. It grows longer and is the beam on the crane, and his hand comes down on it */
 paycheck.out = (next) => settled({ k: 'fn', lead: 0.5, dur: 1.2, fn(ctx, u, before, after, t, s) {
-  const dark = (share) => form(ctx, plank(-90, -90, 2100, 1260), rgba('#060a2b', share));
   const view = view6(t, s);
   const go = s2(lin(0.08, 0.66, u));
-  const from = [LINTEL[0], LINTEL[1], LINTEL[0] + LINTEL[2], LINTEL[1] + LINTEL[3]].map((v, i) => (i % 2 ? H / 2 + (v - view.y) * view.s : W / 2 + (v - view.x) * view.s));
-  if (u < 0.5) {
-    before(ctx);
-    form(ctx, plank(from[0], from[1], from[2] - from[0], from[3] - from[1]), '#070b2b'); // where it was
-    dark(s2(lin(0, 0.46, u)));
-  } else {
-    worlds(ctx, t, next.s);
-    dark(1 - s2(lin(0.5, 0.94, u)));
-  }
+  const placed = (box) => box.map((v, i) => (i % 2 ? H / 2 + (v - view.y) * view.s : W / 2 + (v - view.x) * view.s));
+  const from = placed([LINTEL[0], LINTEL[1], LINTEL[0] + LINTEL[2], LINTEL[1] + LINTEL[3]]);
   const [x0, y0, x1, y1] = [-110, BEAM[0], W + 110, BEAM[0] + 20].map((v, i) => mix(from[i], v, go));
+  // the building site stands behind the open door, its beam in line with the lintel, and the opening grows until it is the whole picture
+  const door = placed(DOOR);
+  if (go < 1) {
+    before(ctx);
+    form(ctx, plank(from[0], from[1], from[2] - from[0], from[3] - from[1]), '#070b2b'); // where the lintel was
+  }
+  const wide = s2(lin(0.14, 0.66, u));
+  ctx.save();
+  if (wide < 1) {
+    const [left, top, right, foot] = [-100, -100, W + 100, H + 100].map((v, i) => mix(door[i], v, wide));
+    ctx.beginPath();
+    ctx.rect(left, top, right - left, foot - top);
+    ctx.clip();
+    form(ctx, plank(left, foot - 500, right - left, 520), rgba('#0b0f38', s2(lin(0, 0.2, u)))); // below the site, while it still hangs higher
+  }
+  ctx.globalAlpha *= s2(lin(0, 0.2, u));
+  ctx.translate(0, y0 - BEAM[0]);
+  worlds(ctx, t, next.s);
+  ctx.restore();
   part(ctx, plank(x0, y0, x1 - x0, y1 - y0, 3), between(JAMB, steel, go), [mix(1300, 330, go), mix(560, 300, go)], { edge: 0.19 });
   const [hx, hy, lamp] = handNow(t, next.s);
   const land = lin(0.4, 0.86, u);

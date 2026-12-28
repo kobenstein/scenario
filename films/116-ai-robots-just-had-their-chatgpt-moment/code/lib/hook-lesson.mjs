@@ -1,5 +1,5 @@
 // The robot in front of the old television: he watches people make coffee. The golden bow of a hand runs out of the screen into his arm.
-import { art, clamp, even, form, H, halo, limb, memo, mix, orb, P, pixels, plate, prng, rgba, sh, spline, W } from '../../../../bausatz/index.mjs';
+import { art, clamp, even, form, H, halo, limb, lin, memo, mix, orb, P, pixels, plate, prng, rgba, sh, spline, W } from '../../../../bausatz/index.mjs';
 import { flame } from './hook-stove.mjs';
 import { palmOf, handS, SHELL } from './hands.mjs';
 import { CHINA, cup, GOLD, IRON, steam, tv, TV_SCREEN } from './kitchen.mjs';
@@ -187,7 +187,8 @@ export function lesson(ctx, t, { programme = null, bow = null, snow = 0, on = 1,
   if (spilt > 0) {
     const x = cx - 92;
     form(ctx, oval([x, top + 3], 66 * spilt ** 0.5, 9), COFFEE, sh(x - 60, 0, x + 60, 0, '#c98a58', 0.6));
-    for (const [dx, long, w] of [[-30, 120, 7], [-44, 70, 5]]) if (spilt > 0.3) form(ctx, limb([[x + dx, top + 4], [x + dx - 2, top + 20 + long * (spilt - 0.3)], [x + dx, top + 34 + long * 1.3 * (spilt - 0.3)]], [w * 0.8, w * 0.6, w], 20), COFFEE);
+    const runs = lin(0.3, 0.46, spilt); // over the edge of the table, drop by drop longer
+    for (const [dx, long, w] of [[-30, 120, 7], [-44, 70, 5]]) if (runs > 0) form(ctx, limb([[x + dx, top + 4], [x + dx - 2, top + 5 + 15 * runs + long * (spilt - 0.3)], [x + dx, top + 6 + 28 * runs + long * 1.3 * (spilt - 0.3)]], [w * 0.8, w * 0.6, w * (0.6 + 0.4 * runs)], 20), COFFEE);
   }
   cup(ctx, cx, cy + 1, 86, { lamp: GLOW, coffee: full, eye: 0.24 });
   steam(ctx, cx, cy - 74, 120, t, { strength: 0.8 * clamp(full * 3 - 1.4), colour: '#ffe9c8' });

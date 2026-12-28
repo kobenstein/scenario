@@ -99,7 +99,7 @@ const lump = (x, y, r, i) => Array.from({ length: 48 }, (_, k) => {
   const long = r * (1 + 0.075 * Math.sin(3 * around + i * 2.1) + 0.045 * Math.sin(5 * around + i * 1.3));
   return [x + long * Math.cos(around), y + long * 0.95 * Math.sin(around)];
 });
-export const puffsOf = (x, y, w, seed = 0) => PUFFS[seed].map(([px, py, r], i) => lump(x + (px * w) / 100, y + (py * w) / 100, (r * w) / 100, i + 9 * seed));
+export const puffsOf = (x, y, w, seed = 0) => PUFFS[seed].map(([px, py, r], i) => even(lump(x + (px * w) / 100, y + (py * w) / 100, (r * w) / 100, i + 9 * seed), 110));
 /** One popcorn close by. x, y = its middle, w = its width in px. seed 0 | 1 = its shape */
 export function boulder(ctx, x, y, w, { seed = 0, lamp = [x - 700, y - 900], light = FLUFF.night } = {}) {
   const outlines = puffsOf(x, y, w, seed);
@@ -110,7 +110,7 @@ export function boulder(ctx, x, y, w, { seed = 0, lamp = [x - 700, y - 900], lig
 export function puff(ctx, outline, light, lamp) {
   part(ctx, outline, light, lamp, { edge: 0.05, wrap: 0.5, dark: 0.5 });
   const [x, y] = outline.reduce(([a, b], [px, py]) => [a + px / outline.length, b + py / outline.length], [0, 0]);
-  const r = Math.abs(outline[0][0] - x);
+  const r = (Math.max(...outline.map(([px]) => px)) - Math.min(...outline.map(([px]) => px))) / 2;
   form(ctx, outline, null, orb(x + r * 0.15, y + r * 1.05, r * 0.95, light.dark, 0.62, 1.1)); // it lies on the ones below
 }
 export function husk(ctx, x, y, w, seed, lamp, grown = 1) {

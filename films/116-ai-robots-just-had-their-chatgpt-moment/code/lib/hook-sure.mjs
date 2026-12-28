@@ -139,6 +139,12 @@ const loose = (() => { // the pieces he pushes along: how far out they lie, how 
   const random = prng(1010);
   return Array.from({ length: 46 }, (_, i) => ({ out: 150 + 36 * i + 30 * random(), ahead: 20 + 90 * random() ** 1.4, w: 74 + 66 * random(), seed: i % 12, roll: random() * 6 }));
 })();
+const crumb = (seed) => art(`sure crumb ${seed}`, 180, 180, (c) => popped(c, 90, 90, 150, { seed, lamp: [90, -600] }));
+/** All of the popcorn at rest, kept as one picture */
+const lies = (t, s) => art('sure popcorn', W + 180, H + 180, (c) => {
+  c.translate(90, 90);
+  popcorn.draw(c, t, s, { word: 0 });
+});
 /** H.09 to H.10: the popcorn lies down flat on his table, and he sweeps it off with his forearm */
 const swept = (next) => settled({ k: 'fn', lead: 0.42, dur: 1.42, fn(ctx, u, before, after, t, s) {
   const down = s2(lin(0, 0.44, u));
@@ -161,14 +167,21 @@ const swept = (next) => settled({ k: 'fn', lead: 0.42, dur: 1.42, fn(ctx, u, bef
     c.clip();
     c.translate(0, H * (1 - flat));
     c.scale(1, flat);
-    popcorn.draw(c, t, s, { word: 1 - lin(0.26, 0.44, u) });
+    if (u < 0.44 || t < s.w('everywhere') + 0.95) popcorn.draw(c, t, s, { word: 1 - lin(0.26, 0.44, u) });
+    else c.drawImage(lies(t, s), -90, -90);
     c.restore();
     const come = lin(0, 0.5, turn);
     if (come <= 0) return;
     for (const { out, ahead, w, seed, roll } of loose) {
       const angle = turn + (ahead / (out + 60)) * come;
       const spot = [SHOULDER[0] + Math.cos(angle) * out, SHOULDER[1] + 40 + Math.sin(angle) * out * 0.62];
-      if (spot[1] > EDGE - 14) popped(c, spot[0] - 1500 * flung, spot[1], w * (0.6 + spot[1] / 2200), { seed, angle: roll + turn * 5, lamp: lampAt(t) });
+      if (spot[1] <= EDGE - 14) continue;
+      const size = 1.2 * w * (0.6 + spot[1] / 2200);
+      c.save();
+      c.translate(spot[0] - 1500 * flung, spot[1]);
+      c.rotate(roll + turn * 5);
+      c.drawImage(crumb(seed), -size / 2, -size / 2, size, size);
+      c.restore();
     }
   };
   sure.draw(ctx, t, next.s, { popcorn: heap });

@@ -4,7 +4,7 @@ import {
   along, blendTop, capsule, CAST, elbow, flatMatter, GOLD, handS, handT, LINEN, matter, oval, palmOf, part, plank, put, robotF, SHELL, towards, YOURS,
 } from './signs.mjs';
 import { falling, flight, groundLight, pepperMill, platter, pool, wander, WOOD } from './s4.mjs';
-import { flatCard, twoTables } from './s4-tables.mjs';
+import { beyond, flatCard } from './s4-tables.mjs';
 
 // ── 4.23: a cupboard as high as a tower, seen from its foot ──
 const TOWER = { x: 1270, top: 96, foot: 902, half: 520, steep: 0.42, rows: 15 };
@@ -52,9 +52,10 @@ function tower(ctx, t, s) {
 }
 function oneStep(ctx, t, s) {
   const out = q4(lin(s.w('toward') - 0.1, s.w('bigger') + 0.35, t));
-  const zoom = Math.exp(mix(Math.log(2.15), 0, out));
+  const near = 2.15 * (1 + 0.035 * (t - s.a)); // it never stands quite still
+  const zoom = Math.exp(mix(Math.log(near), 0, out));
   // from the foot of the steps up to the ring
-  scaled(ctx, mix(860 - 540 * 2.15, 0, out), mix(640 - 830 * 2.15, 0, out), zoom, (c) => tower(c, t, s));
+  scaled(ctx, mix(860 - 540 * near, 0, out), mix(640 - 830 * near, 0, out), zoom, (c) => tower(c, t, s));
 }
 const pastToTower = (next) => ({
   k: 'fn', lead: 0.5, dur: 1.3,
@@ -62,7 +63,7 @@ const pastToTower = (next) => ({
     if (u <= 0) return before(ctx);
     if (u >= 1) return after(ctx);
     const v = q4(u);
-    wander(ctx, v, (c) => twoTables(c, t, s), (c) => {
+    wander(ctx, v, (c) => beyond(c, t, s), (c) => {
       c.beginPath();
       c.rect(-20, -200, W + 200, 1500);
       c.clip();
@@ -86,10 +87,10 @@ const sleeveOf = (a, b, c, d) => matter(a, b, c, d);
 const GUESTS = [
   { hand: palmOf('#c99474', '#ffe0bc', '#744a4a', sleeveOf('#e6ddd2', '#ffffff', '#8f8abf', '#ffffff')), flour: true, tool: 'pin' },
   { hand: palmOf('#7a4a34', '#e8ac74', '#3a2030', sleeveOf('#2f4a8c', '#a9c8f0', '#111d52', '#e6f2ff')), ink: true, tool: 'pen' },
-  { hand: palmOf('#c98a3a', '#ffe19a', '#5e3346', sleeveOf('#c4604a', '#ffc090', '#5a2446', '#ffe4c4')), tool: 'hammer' }, // working gloves
+  { hand: palmOf('#c98a3a', '#ffe19a', '#5e3346', sleeveOf('#94466e', '#f2b4cc', '#40184a', '#ffe0ec')), tool: 'hammer' }, // working gloves
   { hand: palmOf('#a06a4a', '#f3c08c', '#4e2c32', sleeveOf('#3f7a74', '#bfeedc', '#143a4e', '#ecfff6')), oil: true, tool: 'wrench' },
   { hand: palmOf('#e0b090', '#fff0d8', '#8a5f66', sleeveOf('#8a5fa6', '#e8c8f0', '#38246a', '#ffe9ff')), tool: 'scissors' },
-  { hand: palmOf('#5e3a2c', '#cf9566', '#2a1826', sleeveOf('#d98a4a', '#ffdca0', '#6e3446', '#fff0d0')), tool: 'brush' },
+  { hand: palmOf('#5e3a2c', '#cf9566', '#2a1826', sleeveOf('#6d8a58', '#dcf0b4', '#24405a', '#f6ffe0')), tool: 'brush' },
 ];
 const IRONY = matter('#8f96c8', '#ffffff', '#3a4080', '#ffffff');
 const TOOLS = {
@@ -138,11 +139,11 @@ function roundTable(ctx, t, s, { hands = true } = {}) {
     }
     if (!hands || come <= 0) return;
     const back = mix(0, r * 0.2, s2(lin(0.3, 1, served)));
-    const reach = mix(mix(r * 3, r * 0.96, come), r * 0.6, Math.sin(Math.PI * Math.min(1, down * 0.999))) + back * 0.4;
+    const reach = mix(mix(r * 3, r * 0.96, come), r * 0.6, Math.sin(Math.PI * Math.min(1, down * 0.999))) + back * 0.4 + 7 * Math.sin(t * 2.1 + i * 1.7); // nobody holds quite still
     for (const side of [-1, 1]) {
       const apart = side * mix(62, 100, served);
       const wrist = [x + Math.cos(angle) * (reach + 30) + aside[0] * apart, y + Math.sin(angle) * (reach + 30) + aside[1] * apart];
-      handT(ctx, ...wrist, 0.86, { who: guest.hand, pose: side > 0 ? blendTop('grab', 'rest', s2(lin(0.8, 1, down))) : 'rest', angle: angle + Math.PI - side * 0.16, mirror: side > 0, lamp: LIGHT, arm: 640, armR: [36, 84] });
+      handT(ctx, ...wrist, 0.86, { who: guest.hand, pose: side > 0 ? blendTop('grab', 'rest', s2(lin(0.8, 1, down))) : 'rest', angle: angle + Math.PI - side * 0.16, mirror: side > 0, lamp: LIGHT, arm: 1080, armR: [36, 104] }); // long enough to leave the picture at its corners
       stain(ctx, guest, wrist, angle + Math.PI, i * 2 + side);
     }
   });
@@ -296,7 +297,7 @@ const makingToSoon = (next) => ({
     const k = Math.exp(mix(Math.log(1 / POSTER[2]), 0, v));
     const at0 = [mix(-POSTER[0] / POSTER[2], 0, v), mix(-POSTER[1] / POSTER[2], 0, v)];
     scaled(ctx, at0[0], at0[1], k, () => soon(ctx, t, next.s, { grown: mix(grownAt(t, s), 1, s2(lin(0, 0.6, u))) }));
-    if (u < 0.6) scaled(ctx, 0, -1000 * s2(lin(0, 0.6, u)), 1, (c) => shaker(c, t, s)); // the shaking mill leaves upwards
+    if (u < 0.6) scaled(ctx, 0, -1000 * lin(0, 0.6, u) ** 3, 1, (c) => shaker(c, t, s)); // the shaking mill leaves upwards
     return undefined;
   },
 });
@@ -324,7 +325,8 @@ function note(ctx, t, s) {
   const paper = even([[-560, -66, 1], [560, -66, 1], [566, 420], [548, 592, 1], [380, 606], [-300, 596], [-552, 604, 1], [-562, 300]], 140, 0.4);
   form(ctx, paper.map(([x, y]) => [x + 26, y + 34]), 'rgba(8,6,36,.5)');
   part(ctx, paper, NOTE, [-700, -500], { edge: 0.02, wrap: 0.6, dark: 0.35 });
-  part(ctx, even([[566, 440, 1], [548, 592, 1], [400, 604, 1], [470, 520]], 40, 0.4), matter('#c9a884', '#fff0cc', '#7a5a86', '#ffffff'), [900, 900], { edge: 0.1 }); // its corner curls up
+  const lift = 26 * Math.sin(t * 1.9) + 9 * Math.sin(t * 4.3); // its corner curls up and stirs in the draught
+  part(ctx, even([[566, 440 - lift * 0.6, 1], [548 - lift * 0.5, 592 - lift * 0.4, 1], [400 - lift, 604, 1], [470 - lift, 520 - lift]], 40, 0.4), matter('#c9a884', '#fff0cc', '#7a5a86', '#ffffff'), [900, 900], { edge: 0.1 });
   for (let y = 420; y < 580; y += 62) form(ctx, plank(-470, y, 940, 3), 'rgba(122,90,134,.35)');
   type(ctx, 'WAITLIST', 0, 268, { size: 250, align: 'center', color: '#1b1a4a', a: at(t, start - 0.02, 0.3, s2) });
   type(ctx, 'PINNED COMMENT', 0, 372, { size: 62, font: 'sans', weight: 700, sp: 7, align: 'center', color: '#8a4b2a', a: at(t, s.w('pinned') - 0.06, 0.3, s2) });
@@ -352,7 +354,7 @@ const cardToSheet = (next) => ({
     if (u <= 0) return before(ctx);
     if (u >= 1) return after(ctx);
     everyHand(ctx, t, s, { card: false });
-    const v = s2(u);
+    const v = q4(u);
     const face = Math.cos(Math.PI * s2(lin(0, 0.72, u)));
     const [w, h] = [mix(292 * 1.62, W + 60, v), mix(116 * 1.62, 1140, v)];
     ctx.save();

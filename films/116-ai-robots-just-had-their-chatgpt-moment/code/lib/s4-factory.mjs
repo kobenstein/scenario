@@ -49,14 +49,24 @@ function stove(ctx, t, s, { first = true } = {}) {
   const yx = 936 + 14 * step;
   form(ctx, [[yx - 8, 724], [yx + 10, 722], [yx + 150, 746], [yx + 110, 750]], null, sh(yx, 720, yx + 160, 748, '#050820', 0.85));
   personS(ctx, yx, 726, 146, { ...CAST.you, t, nod: 0.7, turn: 0.4 + 0.5 * s2(lin(two, closer, t)), ph: step * 0.35, amp: Math.sin(Math.PI * step), l: 1, r: 0.2 });
+  const glow = (y, h) => { // of the two knobs: behind the popcorns, and further down on the front
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(-200, y, W + 400, h);
+    ctx.clip();
+    halo(ctx, CLUES.one[0], 836, 220, P.amber, 0.5 * one, { grain: 0.3 });
+    halo(ctx, CLUES.two[0], 836, 220, P.amber, 0.5 * other, { grain: 0.3 });
+    ctx.restore();
+  };
+  glow(500, 246);
   boulder(ctx, ...CLUES.two, CLUES.w, { seed: 1, lamp: MOONLIGHT });
   if (first) boulder(ctx, ...CLUES.one, CLUES.w, { lamp: MOONLIGHT });
   // the front of the stove with two knobs: each clue has its number
   form(ctx, plank(-120, 748, W + 240, 420), '#111a58', sh(0, 1100, 0, 760, '#060924', 0.9), sh(200, 748, 1500, 830, '#2a429c', 0.6));
   form(ctx, plank(-120, 746, W + 240, 9), '#7f97ea', sh(1900, 750, 700, 750, '#1c2b74', 0.95));
+  glow(746, 500);
   [[CLUES.one[0], '1', one, two], [CLUES.two[0], '2', other, s.w('clues')]].forEach(([x, number, on, start]) => {
     const turn = -0.5 * (1 - bk(lin(start - 0.12, start + 0.26, t), 2.4));
-    halo(ctx, x, 836, 220, P.amber, 0.5 * on, { grain: 0.3 });
     pool(ctx, x + 12, 846, 88, 86, 0.7);
     part(ctx, oval([x, 836], 84), matter('#2a3278', '#8f9ff0', '#0c1140', '#e6ecff'), MOONLIGHT, { edge: 0.05 });
     part(ctx, oval([x, 836], 66), matter('#1d2564', '#5a6cc8', '#0a0f38', '#b9c6ff'), MOONLIGHT, { edge: 0.04 });
@@ -142,7 +152,7 @@ function fittings(ctx, t, calls, grown, lamp) {
     form(ctx, plank(px - 33, py + 46 - high, 66, high), P.g3, sh(px, py + 50, px, py - 50, P.g1, 0.9));
     form(ctx, plank(px - 2.5, py + 46 - high, 5, high), '#1a1f5c');
     form(ctx, plank(px - 33, py - 3 + (92 - high) / 2, 66, 5), '#1a1f5c');
-    if (grown > 0.9) halo(ctx, px, py, 90, P.amber, 0.2, { grain: 0.2 });
+    if (grown > 0.7) halo(ctx, px, py, 90, P.amber, 0.2 * lin(0.7, 1, grown), { grain: 0.2 });
   }
   dial(ctx, HOUSE.dial, turned, g(0.15), lamp);
   // the little door: two wings and warm light behind them
@@ -249,13 +259,16 @@ function board(ctx, t, s, lamp) {
   ctx.rotate(sway);
   ctx.translate(-x, -60);
   for (const side of [-1, 1]) part(ctx, capsule([x + side * 280, -60], [x + side * 280, y - (h / 2) * high + 10], 4), GOLD, lamp);
-  const outline = plank(x - w / 2, y - (h / 2) * high, w, h * high, 16);
+  // like a blind: at first only the line with the months, it unrolls when the number comes
+  const unrolled = mix(112, h, spring(t - s.w('roughly') + 0.34, 1.6, 7));
+  const outline = plank(x - w / 2, y - (h / 2) * high, w, unrolled * high, 16);
   form(ctx, outline.map(([px, py]) => [px + 26, py + 30]), 'rgba(5,8,32,.5)');
   part(ctx, outline, matter('#ddd0c4', '#fff6e2', '#7d72b2', '#ffffff'), lamp, { edge: 0.02, wrap: 0.5, dark: 0.5, deep: 420 });
+  part(ctx, plank(x - w / 2 - 14, y + (unrolled - h / 2) * high - 9, w + 28, 18, 9), WOOD.warm, lamp, { edge: 0.12 });
   ctx.translate(x, y);
   ctx.scale(1, high);
   ctx.beginPath();
-  ctx.rect(-w / 2, -h / 2, w, h);
+  ctx.rect(-w / 2, -h / 2, w, unrolled - 9);
   ctx.clip();
   const ink = '#1b1f55';
   const rise = (word, dy = 0) => ({ a: at(t, word - 0.08, 0.25, s2), dy: 24 * (1 - at(t, word - 0.08, 0.45)) + dy });
@@ -387,6 +400,7 @@ const hero = (ctx, t, spec, more = {}) => robotF(ctx, spec.x, spec.y, spec.h, { 
 /** share 0..1 = the disc is on its way from the test stand into his ear */
 function bodies(ctx, t, s, { front = true } = {}) {
   const S = stage({ ...HALL, x: HALL.x + 0.12 * (t - s.a) });
+  const still = stage({ ...HALL, x: HALL.x + 0.2 });
   ctx.drawImage(hallWall(), -100, -100);
   const wake = 0.42 + 0.12 * Math.sin(t * 5.1) * Math.sin(t * 2.3) + 0.5 * at(t, s.w('minds'), 0.5, s2);
   type(ctx, 'BODIES', 98, 262, { size: 250, color: '#8c9df0', a: at(t, s.w('bodies') - 0.1, 0.5, s2) });
@@ -400,7 +414,7 @@ function bodies(ctx, t, s, { front = true } = {}) {
     for (let i = -14; i < 15; i++) {
       const [x, y] = S.pt(i * 1.18 + (row % 2) * 0.35, 0, Z);
       if (x < -h || x > W + h) continue;
-      if (row < 3 && Math.abs(x - STAND[0]) < 0.42 * k) continue; // the test stand has its aisle
+      if (row < 3 && Math.abs(still.pt(i * 1.18 + (row % 2) * 0.35, 0, Z)[0] - STAND[0]) < 0.5 * k) continue; // the test stand has its aisle, the same bodies are missing all the time
       ctx.drawImage(bodyAt(row < 4), x - (h * 420) / 1800, y - h * 0.97, (h * 420) / 900, h);
     }
     if (row) form(ctx, plank(-120, floor - 0.62 * h - 60, W + 240, 1300), 'rgba(9,15,60,.13)');
@@ -486,7 +500,7 @@ const PLACES = [
     },
   },
   { // a wall that gets a new colour
-    arms: (beat) => ({ left: { to: [-190, -520], pose: 'closed' }, right: { to: [196, -900 + 90 * beat], pose: 'closed' } }),
+    arms: (beat) => ({ left: { to: [-190, -520], pose: 'closed' }, right: { to: [210, -850 + 55 * beat], pose: 'closed' } }),
     behind(c, x, lamp, t, beat) {
       form(c, [[x + 236, SOFFIT], [x + 480, SOFFIT], [x + 480, 1100], [x + 330, 1100], [x + 320, 560 + 40 * beat], [x + 236, 540 + 40 * beat]], '#e5955a', sh(x + 480, 1100, x + 260, 400, '#a34f5e', 0.7));
       for (const side of [0, 1]) part(c, capsule([x + 74 + side * 76, 330], [x + 30 + side * 164, 1100], 8), WOOD.warm, lamp);
@@ -495,6 +509,15 @@ const PLACES = [
     before(c, x, lamp) {
       part(c, [[x + 30, 850], [x + 150, 850], [x + 136, 980], [x + 44, 980]], matter('#8f96c8', '#ffffff', '#3a4080', '#ffffff'), lamp);
       part(c, oval([x + 90, 850], 60, 15), matter('#e5955a', '#ffd9a0', '#a34f3e'), lamp);
+    },
+    tool(c, [x, y], lamp, beat) { // the roller: a grip in his fist, a bent wire, a wet sleeve
+      const grip = y - 26;
+      part(c, capsule([x - 4, y + 34], [x - 6, y + 74], 9), WOOD.warm, lamp, { edge: 0.12 });
+      part(c, limb([[x, grip], [x + 2, grip - 16], [x + 30, grip - 22], [x + 32, grip - 52]], [5, 5, 5, 5], 40), IRON, lamp);
+      form(c, plank(x - 116, grip - 66, 136, 48, 20), 'rgba(96,36,58,.4)');
+      part(c, plank(x - 116, grip - 78, 136, 48, 8), matter('#f1e4d8', '#ffffff', '#a78fc2', '#ffffff'), lamp, { edge: 0.06 });
+      form(c, plank(x - 104, grip - 78, 112, 48), '#c9623c', sh(x - 104, grip - 30, x - 104, grip - 84, '#ffb06c', 0.8));
+      for (let k = 0; k < 4; k++) form(c, plank(x - 92 + k * 26 + 6 * beat, grip - 74, 5, 40, 2), 'rgba(120,40,52,.5)');
     },
   },
   { // workshop: a wheel on the hoist
@@ -545,7 +568,8 @@ function world(ctx, i, t, s, { body = true } = {}) {
   const shown = 5 * lin(s.r('4.06') + 1.7 + i * 0.16, s.r('4.06') + 3 + i * 0.16, t);
   const left = 1 - s2(lin(s.r('4.07') - 0.1 + i * 0.14, s.r('4.07') + 0.75 + i * 0.14, t));
   const wears = { apron: LINEN_APRON, dressed: stains(i, shown, left), mind: 1, lamp, light: { wrap: 0.4 } };
-  if (body) hero(ctx, t, { x: x + 240, y: ROBOT.y, h: ROBOT.h, turn: 0.25 * Math.sin(t * 0.8 + i * 2) }, { ...wears, ...PLACES[i].arms(beat), nod: 8 });
+  const hands = body && hero(ctx, t, { x: x + 240, y: ROBOT.y, h: ROBOT.h, turn: 0.25 * Math.sin(t * 0.8 + i * 2) }, { ...wears, ...PLACES[i].arms(beat), nod: 8 });
+  if (hands) PLACES[i].tool?.(ctx, hands.right, lamp, beat);
   ctx.save();
   ctx.beginPath();
   ctx.rect(x, -120, STRIP, 1400);

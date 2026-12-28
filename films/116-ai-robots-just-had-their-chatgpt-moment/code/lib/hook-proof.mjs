@@ -43,7 +43,7 @@ const worktop = () => art('hook worktop', W + 1400, H + 1000, (c) => {
   form(c, circlePts(x + BOARD.w - 74, y + 74, 27, 40), '#0c1040', orb(x + BOARD.w - 84, y + 92, 34, '#4a3470', 0.8)); // the hole to hang it up
 }, 1);
 
-const newMix = (c, a = 1) => type(c, 'NEW MIX', 222, 838, { size: 150, color: '#6b3b46', a });
+const newMix = (c, a = 1) => type(c, 'NEW MIX', 222, 838, { size: 150, color: '#fff3dc', a });
 
 /** The worktop tilts: k = 0 straight from above, 1 = from a low seat at its edge. at(x, y) = where a spot of the board is now, flat(ctx, x, y, draw) = draws something that lies on it with its middle there, far = its far edge */
 function plane(k) {
@@ -368,7 +368,7 @@ const served = {
     ctx.beginPath();
     ctx.arc(960, y, r, 0, 7);
     ctx.clip();
-    const size = mix(0.62, 1, go);
+    const size = Math.max(0.62, Math.min(r + 6, 540) / 540) + Math.abs(y - 540) / 540; // always larger than the opening: no edge of the clip shows in the plate
     ctx.translate(960, y);
     ctx.scale(size, size);
     ctx.translate(-960, -540);

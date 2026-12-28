@@ -65,7 +65,12 @@ function words(c, t, s) {
 }
 const listening = {
   id: 'H.19',
-  screen: SCREEN,
+  // out of the clip: it was the picture on your wall, and we step back from it
+  fromClip: { k: 'fn', lead: 0.4, dur: 1.15, fn(ctx, u, clip, after) {
+    const [x, y, w] = SCREEN;
+    const k = 1.012; // the look of H.19 at that moment
+    nested(ctx, s2(u), { cell: { x: 960 + (x + w / 2 - 960) * k, y: 540 + (y + w * 0.28125 - 540) * k, w: w * k }, outer: after, inner: clip, window: (c) => c.rect(960 + (x - 960) * k, 540 + (y - 540) * k, w * k, w * 0.5625 * k), show: 1 - lin(0.86, 1, u) });
+  } },
   draw(ctx, t, s) {
     const from = s.r('H.19');
     through(ctx, { x: 960, y: 540, s: 1.01 + 0.008 * Math.min(4, t - from) }, (c) => {

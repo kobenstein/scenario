@@ -183,9 +183,10 @@ const doorway = () => art('house doorway', W + 240, H + 240, (c) => {
   // the wall over the door, cut
   part(c, plank(WALL13[0], -120, WALL13[1] - WALL13[0], 250), HOUSE, LAMP13, { edge: 0.1 });
   part(c, plank(WALL13[0] - 16, 116, WALL13[1] - WALL13[0] + 32, 22, 3), WOOD13, LAMP13, { edge: 0.2 });
-  // the writing on the wall
-  type(c, 'A HOME IT HAD', 1254, 150, { size: 84, color: '#2b1648' });
-  type(c, 'NEVER SEEN', 1254, 230, { size: 84, color: '#2b1648' });
+  // the writing on the wall, under the shadow of the ceiling
+  form(c, plank(1206, -120, 900, 420), null, sh(1500, -40, 1500, 290, '#2a1a52', 0.85));
+  type(c, 'A HOME IT HAD', 1254, 150, { size: 84, color: '#fff3dc' });
+  type(c, 'NEVER SEEN', 1254, 230, { size: 84, color: '#fff3dc' });
 }, 1);
 const WHEEL = 96;
 /** How far the truck is and how it stands: wheel [x, y], lean = tilted back in radians, turned = the wheel */
@@ -207,6 +208,7 @@ function wheelAt(ctx, [x, y], r, turned, lamp, light = IRON) {
 }
 const HELPER = palmOf('#865843', '#ffd598', '#402829', matter('#1c2662', '#ffd67a', '#0c1138', '#ffe9bd'));
 const HOST = palmOf('#d9a67e', '#ffe6c4', '#7a4a48', matter('#4d3550', '#ffcf94', '#251a38', '#ffe6bd'));
+const HOSTESS = { ...other(4), look: { ...other(4).look, hair: '#2c1b3c' } }; // dark hair: fair hair would melt into the lamp
 const view13 = (t, s) => ({ x: 966 + 26 * lin(s.a, s.b, t), y: 482, s: 1.15 + 0.03 * lin(s.a, s.b, t) });
 const wheeled = {
   id: 'H.13',
@@ -260,7 +262,7 @@ function scene13(c, t, s, { wheel, things }) {
   sleeve(c, shoulder, [grip[0] - 34, grip[1] + 14], { who: HELPER, wide: [40, 24], long: [122, 112], size: 0.56, bend: 1, pose: 'closed', lamp: LAMP13 });
   // whoever lives here stands inside and holds out the recipe
   const card = cardAt13(t, s);
-  personS(c, 1540, INSIDE + 6, 540, { ...other(4), t: t + 2, flip: true, arms: 'none', nod: 0.15, l: 0.5, r: 0.4, bow: 0.05 * card.come });
+  personS(c, 1540, INSIDE + 6, 540, { ...HOSTESS, t: t + 2, flip: true, arms: 'none', nod: 0.15, l: 0.5, r: 0.4, bow: 0.05 * card.come });
   const hold = [card.x + 0.5 * card.w * Math.cos(card.angle) + 24, card.y + 0.5 * card.w * Math.sin(card.angle) + 24];
   recipeCard(c, card.x, card.y, card.w, { angle: card.angle, lamp: LAMP13, things });
   sleeve(c, [1520, INSIDE - 0.79 * 540], hold, { who: HOST, wide: [35, 21], long: [104, 96], size: 0.5, bend: -1, pose: 'pinch', flip: true, lamp: LAMP13 });

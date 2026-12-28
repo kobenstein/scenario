@@ -1,5 +1,5 @@
 // 4.14 to 4.22, the second clue: the popcorn opens like a flower and shows the table of the chatbots, a page of paper for every eight seconds. The table of the robots comes next to it, and on one common scale the two ends lie side by side.
-import { at, bk, clamp, even, form, halo, limb, lin, memo, mix, osc, P, personS, plate, s2, scaled, sh, spline, stage, type, W, xo, zoomTo } from '../../../../bausatz/index.mjs';
+import { at, bk, clamp, even, form, halo, limb, lin, memo, mix, osc, P, personS, plate, q4, ring, s2, scaled, sh, spline, stage, type, W, xo, zoomTo } from '../../../../bausatz/index.mjs';
 import { above, capsule, cloth, cutlery, dish, GOLD, label, LINEN, matter, mindDisc, other, oval, page, part, PITCH, places, plank, SHELL, tableOn, tomato } from './signs.mjs';
 import { dim, flight, moon, pool, puff, sourceWithSign, stars, WOOD } from './s4.mjs';
 import { fromAbove, PIT } from './s4-brain.mjs';
@@ -106,39 +106,53 @@ const ringsToBloom = () => ({
 const DESK_Y = 792;
 const SCREEN_LAMP = [1010, 470];
 const study = () => memo('study wall', () => plate(W + 200, 1280, (x, y) => 0.12 + 0.8 * Math.exp(-((Math.hypot((x - 1000) / 760, (y - 540) / 470)) ** 1.7)), [[0, '#080a2a'], [0.4, '#141f5e'], [0.75, '#2a4a8e'], [1, '#5a93b8']], { grain: 0.26 }));
-const PINNED = [[1290, 96], [1590, 96]];
+const PINNED = [[1318, 92], [1650, 92]];
+const HUNG = 1.16; // size of the pages on the line
 const SHEET = { w: 236, h: 316 };
+const LINES = [[0, 0.74], [22, 0.5], [40, 0.6], [40, 0.42], [22, 0.66], [40, 0.36], [22, 0.56], [0, 0.3]]; // indent in units, length as a share of the page
 /** A finished page from the front. x, y = middle of its upper edge */
 function sheet(ctx, x, y, { written = 1, size = 1, angle = 0, lamp = SCREEN_LAMP } = {}) {
   scaled(ctx, x, y, size, (c) => {
     const { w, h } = SHEET;
     form(c, plank(-w / 2 + 14, 18, w, h, 4), 'rgba(4,6,30,.45)');
     part(c, plank(-w / 2, 0, w, h, 4), matter('#e6dfe0', '#ffffff', '#9a93c4', '#ffffff'), [lamp[0] - x, lamp[1] - y], { edge: 0.02, wrap: 0.6, dark: 0.3 });
-    [0.74, 0.5, 0.6, 0.42, 0.66, 0.36, 0.56, 0.3].forEach((long, i) => {
+    LINES.forEach(([indent, long], i) => {
       const share = clamp(written * 8 - i);
-      if (share > 0) form(c, plank(-w * 0.38 + [0, 22, 40, 40, 22, 40, 22, 0][i], 42 + i * 32, w * long * share, 11, 5), i % 3 ? '#33408c' : '#1d8fae');
+      if (share > 0) form(c, plank(-w * 0.38 + indent, 42 + i * 32, w * long * share, 11, 5), i % 3 ? '#33408c' : '#1d8fae');
     });
   }, angle);
 }
+/** The look moves slowly towards the pages: size, and the point that stays where it is */
+const nearing = (t, s) => 1 + 0.085 * lin(s.a - 0.6, s.b + 0.6, t);
+const STAYS = [1330, 400];
 function sameTask(ctx, t, s) {
+  const k = nearing(t, s);
+  scaled(ctx, STAYS[0] * (1 - k), STAYS[1] * (1 - k), k, (c) => atTheDesk(c, t, s));
+}
+function atTheDesk(ctx, t, s) {
   ctx.drawImage(study(), -100, -100);
   const [done, swap, alone] = [s.w('person'), s.w('whether') - 0.1, s.w('alone')];
   const leave = s2(lin(swap, swap + 0.8, t));
-  const work = t < swap ? lin(s.a + 0.6, done - 0.1, t) : lin(swap + 0.75, alone - 0.1, t);
+  const solved = [lin(s.a + 0.55, done + 0.15, t), lin(swap + 0.75, alone + 0.05, t)]; // the same task twice, line by line
+  const work = solved[t < swap ? 0 : 1];
   halo(ctx, 900, 480, 620, P.c1, 0.42, { grain: 0.4 });
-  // the line the pages hang on
-  form(ctx, limb(spline([[1080, 70], [1420, 92], [2040, 60]], 20), [3, 3], 30), '#8fa0e6');
-  const hang = (i, start, name) => {
-    if (t < start - 0.42) return;
-    const fly = s2(lin(start - 0.42, start + 0.02, t));
-    const [x, y] = PINNED[i];
-    const swing = 0.05 * Math.exp(-2.4 * Math.max(0, t - start)) * Math.sin(8 * (t - start));
-    sheet(ctx, mix(1010, x, fly), mix(420, y, fly) - 90 * Math.sin(Math.PI * fly), { size: mix(0.35, 1, fly), angle: fly < 1 ? 0.5 * (1 - fly) : swing });
-    if (fly >= 1) for (const side of [-1, 1]) part(ctx, plank(x + side * 78 - 7, y - 20, 14, 42, 4), WOOD.warm, SCREEN_LAMP);
-    type(ctx, name, x, y + SHEET.h + 78, { size: 70, align: 'center', color: i ? P.c0 : P.cream, a: at(t, start + 0.02, 0.3, s2) });
-  };
-  hang(0, done, 'A PERSON');
-  hang(1, alone + 0.1, 'ALONE');
+  // the line the pages hang on, both are there from the beginning
+  form(ctx, limb(spline([[1080, 66], [1480, 90], [2040, 56]], 20), [3, 3], 30), '#8fa0e6');
+  PINNED.forEach(([x, y], i) => {
+    const end = [done, alone][i];
+    const angle = 0.007 * Math.sin(t * 1.7 + i * 2) + 0.035 * ring(t - end, 1.3, 2.4);
+    if (solved[i] > 0) halo(ctx, x, y + 190, 330, i ? P.c1 : P.g1, 0.32 * lin(0, 0.05, solved[i]), { grain: 0.4 });
+    sheet(ctx, x, y, { written: solved[i], size: HUNG, angle, });
+    for (const side of [-1, 1]) part(ctx, plank(x + side * 88 - 7, y - 20, 14, 42, 4), WOOD.warm, SCREEN_LAMP);
+    type(ctx, ['A PERSON', 'ALONE'][i], x, y + SHEET.h * HUNG + 80, { size: 74, align: 'center', color: i ? P.c0 : P.cream, a: at(t, end - 0.05, 0.3, s2) });
+    LINES.forEach(([indent, long], k) => { // every line runs over from the screen
+      const u = lin(k - 0.85, k + 0.05, solved[i] * 8);
+      if (solved[i] <= 0 || u <= 0 || u >= 1) return;
+      const goal = [x + (indent - SHEET.w * 0.38 + 24) * HUNG, y + (48 + k * 32) * HUNG];
+      const wide = mix(26, 60, u) * lin(0, 0.15, u) * (1 - lin(0.85, 1, u));
+      form(ctx, plank(mix(1040, goal[0], s2(u)) - wide / 2, mix(520, goal[1], s2(u)) - 70 * Math.sin(Math.PI * u) - 5, wide, 11, 5), k % 3 ? '#cdd6ff' : P.c0);
+    });
+  });
   // the desk
   pool(ctx, 900, 1010, 1300, 60, 0.5);
   part(ctx, plank(300, DESK_Y, 1700, 34, 5), WOOD.warm, SCREEN_LAMP, { edge: 0.05, deep: 300 });
@@ -177,8 +191,8 @@ function sameTask(ctx, t, s) {
     }
   }
 }
-/** A page on the table comes close and hangs on the line, and the other way round. a(t, s), b(t, s) = where it is in the old and in the new picture: [x, y, r, flat], flat = its height there against that of a page we look at from the front */
-const pageJoin = (a, b) => (next) => ({
+/** A page on the table comes close and hangs on the line, and the other way round. a(t, s), b(t, s) = where it is in the old and in the new picture: [x, y, r, flat], flat = its height there against that of a page we look at from the front · last = how much is written on it in the end */
+const pageJoin = (a, b, last = 1) => (next) => ({
   k: 'fn', lead: 0.5, dur: 1.15,
   fn(ctx, u, before, after, t, s) {
     const [from, to] = [a(t, s), b(t, next.s)];
@@ -192,7 +206,7 @@ const pageJoin = (a, b) => (next) => ({
         c.globalAlpha *= a0;
         c.translate(x, y);
         c.scale(1, flat);
-        sheet(c, 0, -r, { size: (2 * r) / SHEET.h, lamp: [-500, -700] });
+        sheet(c, 0, -r, { size: (2 * r) / SHEET.h, lamp: [-500, -700], written: mix(1, last, s2(lin(0.3, 0.8, v))) });
         c.restore();
       },
     });
@@ -208,9 +222,11 @@ function lyingPage(t, { lift = 0.12, together = 0 } = {}) {
   const r = across / 2 / (SHEET.w / SHEET.h);
   return [x, y, r, high / (2 * r)];
 }
-/** The person's first task comes out of the computer */
-const FIRST_PAGE = [1010, 420 + (0.35 * SHEET.h) / 2, (0.35 * SHEET.h) / 2, 1];
-const HUNG_PAGE = [PINNED[1][0], PINNED[1][1] + SHEET.h / 2, SHEET.h / 2, 1];
+/** A page on the line in 4.15, for the ways in and out */
+const onTheLine = (i) => (t, s) => {
+  const [k, half] = [nearing(t, s), (HUNG * SHEET.h) / 2];
+  return [STAYS[0] + (PINNED[i][0] - STAYS[0]) * k, STAYS[1] + (PINNED[i][1] + half - STAYS[1]) * k, half * k, 1];
+};
 
 // ── 4.16: side by side ──
 const joined = (t, s) => lin(s.w('robot') - 0.1, s.w('theirs') + 0.25, t);
@@ -224,7 +240,6 @@ const VIEW = {
   both: { s: 360, x: 356, y: 456, rot: 0 },
   all: { s: 54, x: 960 - 15.8 * 54 * Math.cos(0.33), y: 486 + 15.8 * 54 * Math.sin(0.33), rot: -0.33 },
   gap: { s: 640, x: 960 - 1.52 * 640, y: 456, rot: 0 },
-  past: { s: 360, x: 960 - 9.2 * 360, y: 456, rot: 0 },
 };
 const LENGTH = 51 * PITCH + 0.5;
 const WIDTH = 0.9;
@@ -234,7 +249,7 @@ const SECONDS = { chatbots: 36 / 8, robots: 40 / 8 }; // in places
 const floorOf = () => memo('floor of the tables', () => plate(W + 200, 1280, (x, y) => 0.1 + 0.55 * Math.exp(-((Math.hypot((x - 1240) / 1000, (y - 420) / 560)) ** 1.8)), [[0, '#04061c'], [0.5, '#0d1548'], [1, '#22347e']], { grain: 0.3 }));
 const PAPER_CARD = matter('#e6ddd2', '#fffaf0', '#8f8abf', '#ffffff');
 /** A card that lies flat: a small line and a number. x, y = its middle */
-function flatCard(ctx, x, y, w, h, small, big, { land = 1, number = 1, size = 78 } = {}) {
+function flatCard(ctx, x, y, w, h, small, big, { land = 1, size = 78 } = {}) {
   if (land <= 0) return;
   const high = 1 - s2(land);
   scaled(ctx, x, y - 60 * high, 1 + 0.35 * high, (c) => {
@@ -242,10 +257,10 @@ function flatCard(ctx, x, y, w, h, small, big, { land = 1, number = 1, size = 78
     form(c, plank(-w / 2 + 8 + 40 * high, -h / 2 + 10 + 60 * high, w, h, 8), 'rgba(4,6,30,.5)');
     part(c, plank(-w / 2, -h / 2, w, h, 8), PAPER_CARD, [600, -900], { edge: 0.02, wrap: 0.5, dark: 0.3 });
     if (small) type(c, small, 0, -h / 2 + 38, { size: 27, font: 'sans', weight: 700, sp: 1.8, align: 'center', color: '#8a4b2a' });
-    label(c, big, 0, small ? h / 2 - 20 : size * 0.34, { size, align: 'center', color: '#1b1f55', a: number });
+    label(c, big, 0, small ? h / 2 - 20 : size * 0.34, { size, align: 'center', color: '#1b1f55' });
   });
 }
-const SHIRTS = [matter('#c98a5c', '#ffe0b0', '#5a3350', '#fff0d0'), matter('#7f93d8', '#e6ecff', '#2c3a86', '#ffffff'), matter('#e6ddd2', '#ffffff', '#8f8abf', '#ffffff'), matter('#8a5fa6', '#e8c8f0', '#38246a', '#ffe9ff'), matter('#4f9a94', '#c8f2e2', '#1c4660', '#ffffff')];
+const SHIRTS = [matter('#b8708e', '#ffd8e2', '#4e2a5e', '#fff0f4'), matter('#7f93d8', '#e6ecff', '#2c3a86', '#ffffff'), matter('#e6ddd2', '#ffffff', '#8f8abf', '#ffffff'), matter('#8a5fa6', '#e8c8f0', '#38246a', '#ffe9ff'), matter('#4f9a94', '#c8f2e2', '#1c4660', '#ffffff')];
 /** A folded shirt from above, size = px per unit of 100 = its width */
 function shirt(ctx, x, y, size, i, a) {
   scaled(ctx, x, y, size * mix(1.2, 1, a), (c) => {
@@ -262,23 +277,23 @@ function shirt(ctx, x, y, size, i, a) {
 }
 /** What the seconds are at every moment */
 const beats = (s) => ({
-  pages: Array.from({ length: 5 }, (_, i) => mix(s.w('could') - 0.1, s.w('thirty') + 0.2, i / 4)),
+  measured: { chatbots: (t) => SECONDS.chatbots * lin(s.w('chatgpt'), s.w('thirty') + 0.1, t), robots: (t) => SECONDS.robots * lin(s.w("april's") - 0.05, s.w("april's") + 1.4, t) }, // how far the time has run, in places
   flips: Array.from({ length: 5 }, (_, i) => s.w("april's") + 0.08 + i * 0.27),
   more: (i) => s.r('4.19') + 0.02 + ((i - 5) / 46) * 1.62,
 });
 function viewAt(t, s) {
   const steps = [
     [VIEW.both, VIEW.all, s.r('4.19') + 0.08, 1.35], [VIEW.all, VIEW.gap, s.r('4.20') - 0.62, 1.15],
-    [VIEW.gap, VIEW.both, s.r('4.21') - 0.35, 1.0], [VIEW.both, VIEW.past, s.r('4.22') + 0.1, 2.1],
+    [VIEW.gap, VIEW.both, s.r('4.21') - 0.35, 1.0],
   ];
   const [from, to, start, long] = [...steps].reverse().find(([, , begin]) => t >= begin) ?? steps[0];
   const u = s2(lin(start, start + long, t));
   // while a picture stands, the look goes on creeping, and it lets go again during the next move
   const creep = (begin, end, more) => more * lin(begin, end, t) * (1 - s2(lin(end, end + 0.9, t)));
   // closer where there is room round the edges
-  const near = 1 + creep(s.r('4.19') + 1.43, s.r('4.20') - 0.62, 0.02) + creep(s.r('4.20') + 0.53, s.r('4.21') - 0.35, 0.05) + creep(s.r('4.22') + 2.2, s.b + 2, 0.09);
+  const near = 1 + creep(s.r('4.19') + 1.43, s.r('4.20') - 0.62, 0.02) + creep(s.r('4.20') + 0.53, s.r('4.21') - 0.35, 0.05);
   // and along the tables where both fill the picture from top to bottom
-  const slide = creep(s.a + 0.66, s.r('4.19') + 0.08, 76) + creep(s.r('4.21') + 0.65, s.r('4.22') + 0.1, 60);
+  const slide = creep(s.a + 0.66, s.r('4.19') + 0.08, 76) + creep(s.r('4.21') + 0.65, s.r('4.22') + 1, 70);
   const view = zoomTo(from, to, u);
   return { s: view.s * near, x: 960 + (view.x - 960) * near + slide, y: 520 + (view.y - 520) * near, rot: mix(from.rot, to.rot, u) };
 }
@@ -288,7 +303,7 @@ function onOneScale(ctx, t, s, view) {
   const { s: k, x, y, rot } = view;
   const S = above({ at: [0, 0], px: [x, y], k, rot, rise: 0.06 });
   const tables = { robots: tableOn(S, { at: [0, MIDDLE], length: LENGTH, width: WIDTH, lamp: TABLE_LAMP }), chatbots: tableOn(S, { at: [0, -MIDDLE], length: LENGTH, width: WIDTH, lamp: TABLE_LAMP }) };
-  const { pages, flips, more } = beats(s);
+  const { measured, flips, more } = beats(s);
   const close = lin(150, 300, k); // the small things show only when we are near
   const names = close * (1 - lin(380, 470, k)) * lin(-200, 200, x);
   const dealt = (i) => (i < 5 ? 1 : lin(more(i), more(i) + 0.34, t));
@@ -328,13 +343,23 @@ function onOneScale(ctx, t, s, view) {
   const code = at(t, s.w('code') - 0.12, 0.4, s2) * (1 - s2(lin(s.r('4.21') - 0.3, s.r('4.21') + 0.1, t)));
   const wash = (i) => at(t, s.w('laundry') - 0.1 + 0.09 * i, 0.32, s2) * (1 - s2(lin(s.r('4.21') - 0.3, s.r('4.21') + 0.1, t)));
   // the pages: thirty-six seconds are four and a half
-  const written = (i) => lin(pages[i], pages[i] + 0.36, t) * clamp(1 - code * 8);
+  const spent = measured.chatbots(t);
+  const written = (i) => clamp((spent - i) * (i === 4 ? 2 : 1)) * clamp(1 - code * 8);
   places(chatbots, 4, (i, u) => page(ctx, chatbots, u, NEAR_GAP, { ...PAGE, light: 'hall', written: written(i), ink: '#27337c' }));
   if (chatbots.seen(4.5 * PITCH)) halfPage(ctx, { ...chatbots, spot: (u, v, up) => chatbots.spot(u, v + NEAR_GAP, up) }, 4.5 * PITCH, { written: written(4) });
   if (code > 0) places(chatbots, 4, (i, u) => {
     const [px, py] = chatbots.spot(u, NEAR_GAP);
     type(ctx, '{ }', px, py + 0.055 * k, { size: 0.21 * k, align: 'center', color: '#1b3a8c', a: code });
   });
+  if (code > 0) { // half a page holds half of it
+    const [px, py] = chatbots.spot(4.5 * PITCH, NEAR_GAP);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(px - 0.4 * k, py - 0.4 * k, 0.4 * k, 0.8 * k);
+    ctx.clip();
+    type(ctx, '{ }', px, py + 0.055 * k, { size: 0.21 * k, align: 'center', color: '#1b3a8c', a: code });
+    ctx.restore();
+  }
   // the plates: forty seconds are five of them, face down until it is their turn
   places(robots, last, (i, u) => {
     const drop = dealt(i);
@@ -355,7 +380,19 @@ function onOneScale(ctx, t, s, view) {
   const scale = names * (1 - s2(lin(s.r('4.21') - 0.2, s.r('4.21') + 0.4, t)));
   if (scale > 0) for (let i = 1; i <= 5; i++) {
     const [px, py] = [robots.spot(i * PITCH, -WIDTH / 2)[0], S.pt(0, 0, 0)[1]];
-    type(ctx, i === 5 ? '40 SEC' : String(i * 8), px - (i === 5 ? 18 : 0), py + 13, { size: 36, font: 'sans', weight: 700, sp: 1, align: i === 5 ? 'left' : 'center', color: '#c3cdfb', a: scale * at(t, pages[Math.min(i, 5) - 1], 0.3, s2) });
+    type(ctx, i === 5 ? '40 SEC' : String(i * 8), px - (i === 5 ? 18 : 0), py + 13, { size: 36, font: 'sans', weight: 700, sp: 1, align: i === 5 ? 'left' : 'center', color: '#c3cdfb', a: scale * lin(i - 0.4, i - 0.08, i === 5 ? measured.robots(t) : spent) });
+  }
+  // the time itself runs along each table and stays where it ends
+  for (const [name, side] of [['chatbots', 1], ['robots', -1]]) {
+    const [T, run] = [tables[name], measured[name](t)];
+    const a = names * lin(0, 0.15, run);
+    if (a <= 0) continue;
+    const [u, busy] = [run * PITCH, lin(0, 0.12, SECONDS[name] - run)];
+    ctx.save();
+    ctx.globalAlpha *= a;
+    halo(ctx, ...T.spot(u, side * NEAR_GAP), 0.42 * k, P.c1, 0.25 + 0.5 * busy, { grain: 0.3 });
+    form(ctx, [[u - 0.007, -WIDTH / 2], [u + 0.007, -WIDTH / 2], [u + 0.007, WIDTH / 2], [u - 0.007, WIDTH / 2]].map(([a_, v]) => T.spot(a_, v)), '#e8fbff');
+    ctx.restore();
   }
   if (names > 0) for (const [T, name, unitLine] of [[robots, 'ROBOTS', '1 PLATE = 8 SEC'], [chatbots, 'CHATBOTS', '1 PAGE = 8 SEC']]) {
     const [px, py] = T.spot(0, 0);
@@ -366,15 +403,15 @@ function onOneScale(ctx, t, s, view) {
   const cardSize = k / 360;
   const cards = close * (1 - lin(400, 520, k));
   if (cards > 0) {
-    const card = (T, end, side, small, big, start, number) => {
+    const card = (T, end, side, small, big, start) => {
       const [px, py] = T.spot(end * PITCH - 0.44, side * 0.27);
       scaled(ctx, px, py, cardSize, (c) => {
         c.globalAlpha *= cards;
-        flatCard(c, 0, 0, 372, 144, small, big, { land: lin(start, start + 0.4, t), number, size: 90 });
+        flatCard(c, 0, 0, 372, 144, small, big, { land: lin(start, start + 0.4, t), size: 90 });
       });
     };
-    card(chatbots, SECONDS.chatbots, -1, 'CHATGPT · NOV 2022', '≈ 36 SEC', s.w('chatgpt') - 0.05, at(t, s.w('thirty') - 0.05, 0.25, s2));
-    card(robots, SECONDS.robots, 1, 'APRIL 2026', '≈ 40 SEC', s.w('brain', 0) - 0.05, at(t, s.w('forty') - 0.08, 0.25, s2));
+    card(chatbots, SECONDS.chatbots, -1, 'CHATGPT · NOV 2022', '≈ 36 SEC', s.w('thirty') - 0.3);
+    card(robots, SECONDS.robots, 1, 'APRIL 2026', '≈ 40 SEC', s.w('forty') - 0.3);
   }
   // the source stands on the floor below
   const cited = at(t, s.w('chatgpt') + 0.1, 0.4, s2) * (1 - s2(lin(s.r('4.19') - 0.1, s.r('4.19') + 0.2, t)));
@@ -411,37 +448,124 @@ function twoTables(ctx, t, s) {
   if (t > s.w('different') - 0.5 && t < s.r('4.21')) {
     words('DIFFERENT WORK', s.w('different') + 0.05, 500);
     words('DIFFERENT TESTS', s.w('different', 1) + 0.02, 1420);
-    form(ctx, oval([958, 458], 8), P.cream, (c) => { c.globalAlpha *= at(t, s.w('different', 1) - 0.1, 0.35, s2); });
+    ctx.save(); // the dot comes with the second half
+    ctx.globalAlpha *= at(t, s.w('different', 1) - 0.1, 0.35, s2) * (1 - s2(lin(s.r('4.21') - 0.35, s.r('4.21') - 0.05, t)));
+    form(ctx, oval([958, 458], 8), P.cream);
+    ctx.restore();
   }
   // the clock of the moon
   const night = at(t, s.r('4.21') - 0.15, 0.7, s2);
   if (night <= 0) return;
-  const follow = s2(lin(s.r('4.22') + 0.1, s.r('4.22') + 1.6, t));
-  dim(ctx, night * mix(0.74, 0.42, follow), '#04061f');
+  dim(ctx, night * 0.74, '#04061f');
   const shine = s2(lin(s.w('clock') - 0.1, s.w('stand') + 0.1, t));
-  if (shine > 0 && follow < 0.99) {
-    const slide = 1.5 * (1 - shine); // it wanders in from the left and stops where both numbers are
+  if (shine > 0) {
+    // it wanders in from the left, slows down where both numbers are and creeps on like the hand of a clock
+    const slide = 4.2 * (1 - shine) + 0.12 - 0.05 * Math.max(0, t - s.w('stand'));
     ctx.save();
     ctx.beginPath();
     STRIPE.forEach(([u, v], i) => ctx[i ? 'lineTo' : 'moveTo'](...S.pt(u - slide, 0, v * 1.1)));
     ctx.clip();
-    ctx.globalAlpha *= lin(0, 0.25, shine);
     onOneScale(ctx, t, s, view);
     const [mx, my] = S.pt(2.7 - slide, 0, 0);
     halo(ctx, mx, my, 760, '#cfe0ff', 0.5, { grain: 0.3 });
     ctx.restore();
   }
-  const day = at(t, s.w('the day') - 0.08, 0.4, s2) * (1 - s2(lin(s.r('4.22') + 0.7, s.r('4.22') + 1.4, t)));
-  if (day > 0) {
+  const day = at(t, s.w('stood') - 0.08, 0.4, s2);
+  if (day > 0) { // written on the dark floor between the two tables, the moon does not reach down there
     const [px, py] = S.pt(2.68, 0, 0);
-    type(ctx, 'THE DAY CHATGPT ARRIVED', px, py + 25, { size: 74, align: 'center', color: '#ffffff', a: day });
+    ctx.save();
+    ctx.globalAlpha *= day;
+    form(ctx, plank(-120, py - 0.155 * view.s, W + 240, 0.31 * view.s), '#070b2e');
+    ctx.restore();
+    type(ctx, 'THE DAY CHATGPT ARRIVED', px, py + 27, { size: 80, align: 'center', color: '#ffffff', a: day });
   }
-  if (follow > 0) {
-    const [px, py] = chatbots.spot(9.2, 0);
-    const word = (text, dx, start) => type(ctx, text, px + dx, py + 58, { size: 176, align: 'center', color: '#f3f6ff', a: at(t, start - 0.08, 0.35, s2) });
-    word('WELL PAST IT', 0, s.w('well'));
-    halo(ctx, 960, robots.spot(0, -NEAR_GAP)[1], 900, '#a9bdf5', 0.42 * follow, { flat: 0.36, grain: 0.5 });
+}
+
+// ── 4.22: the same two tables in the night, one of them goes on and on ──
+const START = 1.3; // metres to the first plate
+const endOf = (name) => START + (SECONDS[name] - 0.5) * PITCH;
+/** The camera rises until we see how far it goes. up 0..1 */
+function horizonTables(up) {
+  const S = stage({ x: 0, h: mix(1.62, 3.2, up), d: mix(1.6, 3.5, up), yh: mix(372, 236, up), f: 1240 });
+  const table = (x) => tableOn(S, { at: [x, -1.2], angle: Math.PI / 2, length: START + 51 * PITCH, width: 0.96, lamp: FAR_LAMP });
+  return { S, chatbots: table(-APART), robots: table(APART) };
+}
+const risen = (t, s) => 0.9 * q4(lin(s.r('4.22') + 0.35, s.w('past') + 0.7, t)) + 0.1 * lin(s.w('past'), s.w('past') + 2.4, t); // and then on, slowly
+function beyond(ctx, t, s) {
+  const up = risen(t, s);
+  const { S, chatbots, robots } = horizonTables(up);
+  const ground = S.yh - 372;
+  ctx.drawImage(sky(), -100, -160 + ground);
+  stars(ctx, t, { below: 400 + ground });
+  const [mx, my, mr] = [430, 212 + 0.6 * ground, 118];
+  moon(ctx, mx, my, mr, { glow: 1 });
+  ctx.save();
+  ctx.translate(0, ground);
+  hills().forEach((hill, i) => form(ctx, hill, ['#101a58', '#0b1346'][i], sh(960, 330, 960, 470, '#4a62c4', 0.7)));
+  form(ctx, plank(-120, 384, W + 240, 900), '#0a1040', sh(960, 380, 960, 800, '#27398c', 0.85));
+  ctx.restore();
+  cloth(ctx, chatbots, { light: LINEN.moon, legs: '#0a1040' });
+  cloth(ctx, robots, { light: LINEN.moon, legs: '#0a1040' });
+  const ends = [['chatbots', chatbots, '≈ 36 SEC', -1], ['robots', robots, '≈ 40 SEC', 1]];
+  for (const [name, T, , side] of ends) { // the moon still lies across both ends
+    const u = endOf(name);
+    form(ctx, [[u - 0.62, -0.48], [u, -0.48], [u, 0.48], [u - 0.62, 0.48]].map(([a, b]) => T.spot(a, b)), 'rgba(214,228,255,.42)');
+    form(ctx, [[u, -0.48], [u + 0.03, -0.48], [u + 0.03, 0.48], [u, 0.48]].map(([a, b]) => T.spot(a, b)), '#f2fbff');
+    const [x, y] = T.spot(u, -side * 0.48);
+    form(ctx, plank(Math.min(x, x + side * 74), y - 2, 74, 4), '#f2fbff');
   }
+  places(chatbots, 4, (i, u) => page(ctx, chatbots, u, 0, { ...PAGE, angle: -Math.PI / 2, light: 'hall', ink: '#27337c' }), { first: START });
+  halfPage(ctx, chatbots, START + 4 * PITCH);
+  // a wave of light runs over all the plates that the other table does not have
+  const wave = mix(4, 52, lin(s.w('already') - 0.25, s.w('past') + 0.15, t) ** 1.5);
+  places(robots, 51, (i, u) => {
+    const lit = i < 5 || i < wave;
+    const jump = 0.16 * Math.sin(Math.PI * lin(i - 1, i + 4, wave));
+    dish(ctx, robots, u, 0, { r: 0.15, light: lit ? 'hall' : 'moon', lift: i < 5 ? 0 : jump });
+  }, { first: START });
+  if (wave > 4 && wave < 51.5) halo(ctx, ...robots.spot(START + wave * PITCH, 0), 40 + 0.5 * robots.k(START + wave * PITCH), '#eaf6ff', 0.9, { grain: 0.2 });
+  for (const [name, T, text, side] of ends) {
+    const [x, y] = T.spot(endOf(name), -side * 0.48);
+    label(ctx, text, x + side * 98, y + 28, { size: 92, align: side < 0 ? 'right' : 'left', color: P.cream });
+  }
+  // the sign at the far end
+  const [fx, fy] = robots.spot(robots.length - 0.3, 0);
+  const foot = [fx, Math.min(fy, S.yh + 90)];
+  const board = [fx, S.yh - 74];
+  halo(ctx, ...board, 420, P.c1, 0.35 + 0.35 * lin(48, 52, wave), { grain: 0.4 });
+  form(ctx, capsule(foot, board, 3, 4), '#e8fbff');
+  flatCard(ctx, ...board, 470, 118, '', 'π1 · ≈ 7 MIN', { size: 92 });
+  const well = at(t, s.w('well') - 0.08, 0.35, s2);
+  if (well > 0) type(ctx, 'WELL PAST IT', 1490, S.yh + 262, { size: 128, align: 'center', color: '#f3f6ff', a: well });
+}
+/** The last of the five plates comes close, and we look along the table instead of down on it */
+const plateToHorizon = (next) => ({
+  k: 'fn', lead: 0.3, dur: 1.15,
+  fn(ctx, u, before, after, t, s) {
+    const view = viewAt(t, s);
+    const [x, y] = tableOn(above({ at: [0, 0], px: [view.x, view.y], k: view.s, rise: 0.06 }), { at: [0, MIDDLE], length: LENGTH, width: WIDTH }).spot(4.5 * PITCH, -NEAR_GAP);
+    const { robots } = horizonTables(risen(t, next.s));
+    const place = START + 4 * PITCH;
+    const across = 0.15 * robots.k(place);
+    const flat = Math.abs(robots.spot(place + 0.15, 0)[1] - robots.spot(place - 0.15, 0)[1]) / (2 * across);
+    flight(ctx, u, before, after, {
+      a: [x, y, 0.15 * view.s], b: [...robots.spot(place, 0), across], m: [960, 500, 330],
+      carrier(c, [px, py, r], v) {
+        c.save();
+        c.globalAlpha *= lin(0.03, 0.14, v) * (1 - lin(0.88, 1, v));
+        c.translate(px, py);
+        c.scale(1, mix(1, flat, s2(lin(0.56, 0.96, v))));
+        silverPlate(c, 0, 0, r);
+        c.restore();
+      },
+    });
+  },
+});
+/** A plate from above in the light of the moon */
+function silverPlate(ctx, x, y, r) {
+  const china = matter('#8d96cc', '#dfe4fb', '#3a4488', '#ffffff');
+  part(ctx, oval([x, y], r, r, 0, 90), china, [x + 300, y - 800], { edge: 0.04 });
+  part(ctx, oval([x, y], r * 0.68, r * 0.68, 0, 80), china, [x - 300, y + 800], { edge: 0.06 });
 }
 const firstPlate = () => tableOn(above({ at: [0, 0], px: [VIEW.both.x, VIEW.both.y], k: 360, rise: 0.06 }), { at: [0, MIDDLE], length: LENGTH, width: WIDTH }).spot(PITCH / 2, -NEAR_GAP);
 /** The moon comes close and is the first plate */
@@ -464,10 +588,11 @@ const moonToPlate = () => ({
     });
   },
 });
-export { flatCard, ringsToBloom, twoTables };
+export { beyond, flatCard, ringsToBloom };
 export default (T, onwards) => [
-  { id: '4.14', draw: secondClue, out: pageJoin((t, s) => lyingPage(t, { lift: clueLift(t, s) }), () => FIRST_PAGE) },
-  { id: '4.15', draw: sameTask, out: pageJoin(() => HUNG_PAGE, (t, s) => lyingPage(t, { together: joined(t, s) })) },
+  { id: '4.14', draw: secondClue, out: pageJoin((t, s) => lyingPage(t, { lift: clueLift(t, s) }), onTheLine(0), 0) },
+  { id: '4.15', draw: sameTask, out: pageJoin(onTheLine(1), (t, s) => lyingPage(t, { together: joined(t, s) })) },
   { id: '4.16', draw: nextToTheirs, out: moonToPlate },
-  { id: '4.17', draw: twoTables, out: onwards },
+  { id: '4.17', draw: twoTables, out: plateToHorizon },
+  { id: '4.22', draw: beyond, out: onwards },
 ];

@@ -117,13 +117,13 @@ function theDrawer(ctx, S, t, s) {
   const inReach = s2(lin(SINK[0] + 0.1, yanks - 0.08, t)) - s2(lin(open + 0.3, open + 0.85, t));
   if (inReach > 0) {
     const away = 1 - inReach;
-    const tip = [bar[0] + 30 + 260 * away, bar[1] + 34 - 760 * away];
+    const tip = [bar[0] + 30 + 380 * away, bar[1] + 34 - 1500 * away]; // all the way out of the picture
     finger(ctx, [[tip[0] + 250, tip[1] - 900], [tip[0] + 74 + 40 * away, tip[1] - 330 * grown], [tip[0], tip[1] - 36]], 104 * grown, lamp);
     drawerBar(ctx, dx, dy, w, { out, skew, lamp });
   }
   const tap = s2(lin(sticks - 0.42, sticks + 0.02, t)) - s2(lin(sticks + 0.14, sticks + 0.62, t));
   if (tap > 0) {
-    const tip = [dx + 470 + 200 * (1 - tap), dy + 26 * out * px - 200 - 620 * (1 - tap)];
+    const tip = [dx + 470 + 200 * (1 - tap), dy + 26 * out * px - 200 - 1300 * (1 - tap)];
     finger(ctx, [[tip[0] + 330, tip[1] - 800], [tip[0] + 90, tip[1] - 300], [tip[0], tip[1] - 34]], 112, lamp);
   }
   return finds;

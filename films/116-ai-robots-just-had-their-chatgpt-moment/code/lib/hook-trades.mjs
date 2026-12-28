@@ -98,6 +98,8 @@ function espresso(ctx, x, y, lamp, t) {
     part(ctx, plank(x + dx - 26, y - 142, 52, 18, 5), GOLD, lamp);
   }
 }
+const SHOVE = 178; // px his hand goes to the left at the counter
+const shove = (t, s) => s2(lin(s.w('coffee') + 0.22, s.w('coffee') + 0.6, t));
 function worldCafe(ctx, t, s, x) {
   ctx.drawImage(cafe(), x, -80);
   for (const lx of LAMPS7) {
@@ -108,8 +110,10 @@ function worldCafe(ctx, t, s, x) {
   }
   const lamp = [x + 820, 60];
   espresso(ctx, x + 420, BEAM[0] + 2, lamp, t);
-  cup(ctx, x + 742, BEAM[0] + 4, 92, { lamp });
-  curl(ctx, x + 742, BEAM[0] - 84, 250, t, { strength: 0.8, colour: '#ffe6c4', wide: 0.13 });
+  // his fingertips push the cup over to the guest
+  const pushed = x + 742 - Math.max(0, SHOVE * shove(t, s) - 88);
+  cup(ctx, pushed, BEAM[0] + 4, 92, { lamp });
+  curl(ctx, pushed, BEAM[0] - 84, 250, t, { strength: 0.8, colour: '#ffe6c4', wide: 0.13 });
   // front of the counter, its thick top
   form(ctx, plank(x, BEAM[1] - 10, STEP, 700), '#2a1a4c', sh(0, BEAM[1] - 20, 0, BEAM[1] + 190, '#0c0930', 0.9));
   for (let i = 0; i < 24; i++) part(ctx, plank(x + 14 + i * 88, BEAM[1] + 18, 74, 700, 3), matter('#4a2b5a', '#c9745e', '#1a1240', '#ffb978'), [x + 820, 200], { s: 0.55, edge: 0.03 });
@@ -223,7 +227,8 @@ export function handNow(t, s) {
   const lamp = where < 1 ? [mix(300, 760, where), mix(1000, -100, where)] : [mix(760, 640, Math.min(1, where - 1)), mix(-100, 900, Math.min(1, where - 1))];
   const tap = 16 * (ring(t - site7, 4, 7) + ring(t - coffee - 0.22, 4, 7) + ring(t - auto - 0.24, 4, 7));
   const lift = 60 * (s2(lin(behind - 0.3, behind - 0.1, t)) - s2(lin(coffee + 0.02, coffee + 0.22, t)) + s2(lin(auto - 0.56, auto - 0.36, t)) - s2(lin(auto + 0.04, auto + 0.24, t)));
-  return [1420, BEAM[0] - 98 - lift + tap, lamp];
+  const back = 1 - s2(lin(auto - 0.6, auto + 0.05, t));
+  return [1420 - SHOVE * shove(t, s) * back, BEAM[0] - 98 - lift + tap, lamp];
 }
 export const beyond = (t, s) => 3 * STEP - drive(t, s); // px from the frame to the place where the next world begins
 export { BEAM, STEP, steel, trades };

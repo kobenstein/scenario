@@ -1,7 +1,8 @@
 // 5.11 to 5.17: a black ball that answered silly questions becomes a colleague, the robot at your stove turns its head, three grains have popped in the lab, and a curve of bare metal does not hold a single plate.
-import { at, bk, clamp, even, form, halo, limb, lin, memo, mix, morph, P, personS, plate, prng, q4, resample, ring, s2, scaled, sh, spline, type, W, widthOf } from '../../../../bausatz/index.mjs';
+import { at, bk, clamp, even, form, halo, limb, lin, memo, mix, morph, P, personS, plate, prng, q4, resample, ring, s2, scaled, sh, spline, trace, type, W, widthOf } from '../../../../bausatz/index.mjs';
 import { AT_THE_STOVE, capsule, CAST, cup, giant, GOLD, handS, kernel, matter, mindDisc, other, oval, part, plank, popped, put, SHELL, skillet } from './signs.mjs';
 import { flight, pool, wander, WOOD } from './s4.mjs';
+import { GRAIN } from './s5-guest.mjs';
 
 // ── 5.11: the toy ──
 const TOP = 700;
@@ -94,10 +95,10 @@ const cornToBall = (next) => ({
   fn(ctx, u, before, after, t) {
     const { zoom, left, top, x: toyX, roll } = toyAt(t, next.s);
     flight(ctx, u, before, (c) => colleagues(c, t, next.s, { toy: false }), {
-      a: [960, 640, 22], b: [left + toyX * zoom, top + BALL[1] * zoom, BALL[2] * zoom], m: [900, 540, 340],
+      a: [GRAIN[0], GRAIN[1], GRAIN[2] / 2], b: [left + toyX * zoom, top + BALL[1] * zoom, BALL[2] * zoom], m: [900, 540, 340],
       carrier(c, [x, y, r], v) {
         const dark = s2(lin(0.3, 0.55, v));
-        if (dark < 1) popped(c, x, y, r * mix(0.1, 2.2, s2(lin(0, 0.12, v))), { seed: 4, angle: v * 5, lamp: [x - 600, y - 800] });
+        if (dark < 1) popped(c, x, y, r * 2, { seed: 21, angle: v * 5, lamp: [960, 1500] });
         if (dark <= 0) return;
         c.save();
         c.globalAlpha *= dark;
@@ -196,7 +197,8 @@ const discToEar = (next) => ({
 });
 
 // ── 5.13: in the labs ──
-const DOME = { x: 960, foot: 742, w: 640, h: 600 };
+const DOME = { x: 1190, foot: 782, w: 1080, h: 860 };
+const LAB_PAN = { x: 1230, w: 430 };
 const COLD = [960, -500];
 const METAL = matter('#93a6c8', '#ffffff', '#2a3a72', '#ffffff');
 const labCold = () => memo('cold lab', () => plate(W + 200, 1280, (x, y) => 0.1 + 0.9 * Math.exp(-((Math.hypot((x - 1060) / 780, (y - 470) / 560)) ** 1.7)), [[0, '#0a1434'], [0.4, '#23467a'], [0.75, '#6f9fc4'], [1, '#dcecf4']], { grain: 0.24 }));
@@ -217,41 +219,55 @@ function inTheLabs(ctx, t, s, { rim = true } = {}) {
       form(ctx, plank(gx - 22, y - high + 10, 6, high - 24, 3), 'rgba(255,255,255,.75)');
     }
   }
-  form(ctx, [[720, -100], [1200, -100], [1500, 760], [420, 760]], null, sh(960, -100, 960, 900, '#ffffff', 0.5)); // the lamp above the bench
-  part(ctx, plank(-140, 770, W + 280, 40, 3), METAL, COLD, { edge: 0.06 });
-  part(ctx, plank(-140, 810, W + 280, 400), matter('#3a5688', '#a9c8e6', '#101c4a', '#ffffff'), COLD, { edge: 0, wrap: 0.3, deep: 200 });
   const { x, foot, w, h } = DOME;
-  pool(ctx, x + 20, 782, w * 0.62, 18, 0.45, '#0a1434');
-  part(ctx, plank(x - w * 0.58, foot, w * 1.16, 34, 12), WOOD.dark, COLD, { edge: 0.08 });
-  // a small pan, and in it, one after the other, three grains that have popped
+  form(ctx, [[x - 300, -100], [x + 300, -100], [x + 620, 860], [x - 620, 860]], null, sh(x, -100, x, 900, '#ffffff', 0.5)); // the lamp above the bench
+  // three grains that pop one after the other: start, how long each way takes, where it hits the glass, where it comes to rest
+  const pops = [s.w('nothing', 0), s.w('nothing', 1), s.w('over')].map((start, i) => ({
+    since: t - start, start, up: 0.24, down: 0.4, hits: [[752, 330], [1130, 34], [1634, 300]][i], rest: [LAB_PAN.x + [-116, 4, 122][i], foot - [128, 158, 126][i]],
+  }));
+  // somebody who works here and did not expect it
+  const fright = pops.reduce((sum, { since, up }) => sum + s2(lin(0, 0.16, since - up * 0.6)) * (1 - s2(lin(0.3, 0.75, since))), 0);
+  personS(ctx, 352 - 70 * fright, 1190, 1010, { ...other(3), t, arms: 'open', act: 0.1 + 0.9 * fright, lean: 0.9 * fright, nod: 0.12 + 0.3 * fright, turn: 1, l: 0.1, r: 1, front: 0.7 });
+  part(ctx, plank(-140, 834, W + 280, 40, 3), METAL, COLD, { edge: 0.06 });
+  part(ctx, plank(-140, 874, W + 280, 400), matter('#3a5688', '#a9c8e6', '#101c4a', '#ffffff'), COLD, { edge: 0, wrap: 0.3, deep: 200 });
+  pool(ctx, x + 20, 852, w * 0.6, 18, 0.45, '#0a1434');
+  part(ctx, plank(x - w * 0.56, foot, w * 1.12, 68, 12), WOOD.dark, COLD, { edge: 0.08 });
   const lamp = [x - 200, 100];
-  skillet(ctx, x + 40, foot - 4, 250, { lamp });
-  [s.w('nothing', 0), s.w('nothing', 1), s.w('over')].forEach((start, i) => {
-    const [gx, gy] = [x + 40 + (i - 1) * 64, foot - 64];
-    const since = t - start;
-    const heat = lin(start - 0.6, start, t);
+  skillet(ctx, LAB_PAN.x, foot - 2, LAB_PAN.w, { lamp });
+  for (const { since, start, up, down, hits, rest } of pops) {
+    const i = hits[0];
+    const from = [rest[0], foot - 98];
     if (since < 0) {
-      kernel(ctx, gx, gy - 3 * Math.abs(Math.sin(t * 17 + i)) * heat, 28, { lamp, heat });
-      return;
+      const heat = lin(start - 0.7, start, t);
+      kernel(ctx, from[0] + 2 * Math.sin(t * 31 + i) * heat, from[1] - 9 * Math.abs(Math.sin(t * 17 + i)) * heat, 50, { lamp, heat });
+      continue;
     }
-    const fly = lin(0, 0.62, since);
-    halo(ctx, gx, gy - 60, 160, '#ffffff', 0.5 * (1 - lin(0, 0.4, since)));
-    popped(ctx, gx + (i - 1) * 16 * fly, gy - 44 - 4 * 170 * fly * (1 - fly), 118 * bk(lin(0, 0.2, since), 2) + 2, { seed: 11 + i, angle: 2.4 * fly + i, lamp });
-  });
-  // the bell of glass over it
-  form(ctx, [...domeLine], 'rgba(214,236,248,.16)');
-  form(ctx, limb(spline([[x - w * 0.42, foot - 90], [x - w * 0.42, foot - 330], [x - w * 0.3, foot - 480]], 20), [5, 13, 4], 40), 'rgba(255,255,255,.7)');
-  part(ctx, capsule([x, foot - h - 6], [x, foot - h - 26], 11), METAL, COLD);
-  part(ctx, oval([x, foot - h - 44], 26), METAL, COLD, { edge: 0.1 });
-  if (rim) form(ctx, limb(domeLine, [6, 6], 140), 'rgba(246,252,255,.9)');
-  part(ctx, plank(x - 214, 800, 428, 78, 6), matter('#e6edf4', '#ffffff', '#7f9cc4', '#ffffff'), COLD, { edge: 0.03 });
-  type(ctx, 'IN THE LABS', x, 860, { size: 66, align: 'center', color: '#1b2a68', sp: 3, a: at(t, s.w('labs') - 0.1, 0.3, s2) });
+    const [rise, sink] = [lin(0, up, since), lin(up, up + down, since)];
+    const y = sink > 0 ? mix(hits[1], rest[1], sink ** 2) : mix(from[1], hits[1], 1 - (1 - rise) ** 2);
+    const bounce = -34 * Math.abs(ring(since - up - down, 2.2, 7));
+    halo(ctx, from[0], from[1], 260, '#ffffff', 0.5 * (1 - lin(0, 0.4, since)));
+    popped(ctx, sink > 0 ? mix(hits[0], rest[0], sink) : mix(from[0], hits[0], rise), y + bounce, 196 * bk(lin(0, 0.2, since), 2) + 2, { seed: 11 + (i % 7), angle: 2.6 * (rise + sink) + i, lamp });
+    const knock = lin(up - 0.05, up + 0.35, since); // the glass rings where it hits
+    if (knock <= 0 || knock >= 1) continue;
+    const out = Math.atan2(hits[1] - 420, hits[0] - x);
+    for (const turn of [-0.7, -0.25, 0.25, 0.7]) {
+      const ray = (far) => [hits[0] + 92 * Math.cos(out) + Math.cos(out + turn * 1.6) * far, hits[1] + 92 * Math.sin(out) + Math.sin(out + turn * 1.6) * far];
+      form(ctx, capsule(ray(26 + 60 * knock), ray(40 + 60 * knock + 70 * knock * (1 - knock) * 2), 5 * (1 - knock) + 0.5), 'rgba(255,255,255,.95)');
+    }
+  }
+  // the bell of glass over it, so large that it does not fit into the picture
+  form(ctx, [...domeLine], 'rgba(214,236,248,.14)');
+  form(ctx, limb(spline([[x - w * 0.44, foot - 110], [x - w * 0.445, foot - 400], [x - w * 0.36, foot - 640]], 20), [6, 18, 4], 40), 'rgba(255,255,255,.6)');
+  form(ctx, limb(spline([[x + w * 0.45, foot - 90], [x + w * 0.455, foot - 260], [x + w * 0.44, foot - 400]], 20), [3, 7, 2], 40), 'rgba(255,255,255,.4)');
+  if (rim) form(ctx, limb(evenly(domeLine), [8, 8], 140), 'rgba(246,252,255,.9)');
+  part(ctx, plank(x - 208, foot + 5, 416, 58, 5), GOLD, COLD, { edge: 0.05 });
+  type(ctx, 'IN THE LABS', x, foot + 55, { size: 64, align: 'center', color: '#1b1f55', sp: 3, a: at(t, s.w('labs') - 0.1, 0.3, s2) });
 }
 
 const panToDome = () => ({
   k: 'fn', lead: 0.45, dur: 1.15,
   fn(ctx, u, before, after) {
-    flight(ctx, u, before, after, { a: [1392, 716, 150], b: [1000, 690, 104], m: [960, 560, 420], swap: 0.16 });
+    flight(ctx, u, before, after, { a: [1392, 716, 150], b: [LAB_PAN.x, DOME.foot - 90, 180], m: [960, 560, 420], swap: 0.16 });
   },
 });
 
@@ -347,7 +363,7 @@ const rimToRail = (next) => ({
     const line = bend(domeLine, RAIL, v);
     const metal = lin(0.3, 0.7, v);
     if (metal > 0) rail(ctx, line, mix(8, 17, v));
-    if (metal < 1) form(ctx, limb(line, [mix(6, 15, v), mix(6, 15, v)], 140), `rgba(246,252,255,${0.9 * (1 - metal)})`);
+    if (metal < 1) form(ctx, limb(line, [mix(8, 15, v), mix(8, 15, v)], 140), `rgba(246,252,255,${0.9 * (1 - metal)})`);
     ctx.save(); // you stand in front of the rail, but behind the lab that is still sinking
     ctx.beginPath();
     ctx.rect(-120, -200, W + 240, 100 + drop);
@@ -414,7 +430,8 @@ function sentence(ctx, t, s, { rule = 1 } = {}) {
     // this one slips out of the line and stays where it falls
     ctx.save();
     ctx.translate(x + w / 2 + 26 * slip, LINE_Y - 50 + 214 * slip);
-    ctx.rotate(-0.15 * slip);
+    const loose = lin(0.6, 1.4, t - s.w('slips')) * (1 - s2(lin(s.b - 1.2, s.b - 0.5, t))); // it hangs on nothing and rocks, until it is needed
+    ctx.rotate(-0.15 * slip + 0.035 * loose * Math.sin(3.1 * (t - s.w('slips'))));
     if (slip > 0) type(ctx, word, -w / 2 + 9, 61, { ...TYPE, color: 'rgba(60,40,100,.28)', a: a * Math.min(1, slip) });
     type(ctx, word, -w / 2, 50, { ...TYPE, color: INK, a });
     ctx.restore();
@@ -466,8 +483,8 @@ const letterToPlate = () => ({
       carrier(c, [x, y, r], v) {
         c.save();
         c.globalAlpha *= s2(lin(0.25, 0.5, v)) * (1 - lin(0.92, 1, v));
-        part(c, oval([x, y], r, undefined, 0, 90), CHINA, [x - 400, y - 900], { edge: 0.04 });
-        part(c, oval([x, y], r * 0.64, undefined, 0, 80), CHINA, [x + 400, y + 900], { edge: 0.05, wrap: 0.3 });
+        c.translate(x, y);
+        plateFace(c, r);
         c.restore();
         const ink = 1 - s2(lin(0.3, 0.55, v));
         if (ink <= 0) return;
@@ -489,27 +506,57 @@ const IMPACT = [1050, 838];
 const PLATE_START = [1062, 330];
 const TOES = [430, 872];
 const kitchenFloor = () => memo('floor where it breaks', () => plate(W + 200, 1280, (x, y) => 0.1 + 0.85 * Math.exp(-((Math.hypot((x - 1080) / 820, (y - 760) / 520)) ** 1.6)), [[0, '#070a28'], [0.4, '#1d2a68'], [0.75, '#4f6fa8'], [1, '#a9c4dc']], { grain: 0.28 }));
-/** The crack from the place of impact to your toes */
+/** The crack from the place of impact to your toes. It lies in the floor, so it is flat and sharp */
 const CRACK = (() => {
   const random = prng(77);
-  return Array.from({ length: 17 }, (_, i) => {
-    const u = i / 16;
-    const free = i % 16 ? 1 : 0; // both ends stay where they are
-    return [mix(IMPACT[0], TOES[0], u) + free * 18 * (random() - 0.5), mix(IMPACT[1], TOES[1], u) + free * (i % 2 ? 17 : -17) * (0.5 + random())];
+  return Array.from({ length: 15 }, (_, i) => {
+    const u = i / 14;
+    const free = i % 14 ? 1 : 0; // both ends stay where they are
+    return [mix(IMPACT[0], TOES[0], u) + free * 30 * (random() - 0.5), mix(IMPACT[1], TOES[1], u) + free * (i % 2 ? 15 : -15) * (0.35 + random())];
   });
 })();
+/** Small cracks round the place of impact: [across, towards us] at their tips */
+const STAR = [[152, -22], [96, 30], [-30, 46], [-126, -30], [28, -34], [190, 12]];
+
+// ── the plate: how it lies in the air when it touches the floor, and the pieces it breaks into there ──
+const PLATE_R = 150;
+const TOUCH = { at: [PLATE_START[0] - 20, IMPACT[1] - 30], angle: 0.534, flat: 0.42 };
+const PULL = 1100; // px per unit of slow time squared
+/** The plate cut along lines that run out from where it hits. Every piece keeps its bit of the rim */
 const SHARDS = (() => {
-  const random = prng(5161);
-  return Array.from({ length: 15 }, (_, i) => {
-    const size = 38 + 52 * random();
-    return {
-      size,
-      aim: -0.35 - 2.45 * ((i + 0.5) / 15),
-      power: 420 + 460 * random(),
-      spin: (random() - 0.5) * 8,
-      points: Array.from({ length: 4 }, (__, k) => { const a = (k / 4) * 2 * Math.PI + 0.7 * random(); return [Math.cos(a) * size, Math.sin(a) * size * (0.35 + 0.4 * random())]; }),
-    };
+  const random = prng(5162);
+  const hit = [62, 46];
+  const rays = Array.from({ length: 8 }, (_, i) => {
+    const a = ((i + 0.55 * random()) / 8) * 2 * Math.PI;
+    const [dx, dy] = [Math.cos(a), Math.sin(a)];
+    const along = hit[0] * dx + hit[1] * dy;
+    const far = Math.sqrt(along ** 2 + PLATE_R ** 2 - hit[0] ** 2 - hit[1] ** 2) - along;
+    const rim = [hit[0] + dx * far, hit[1] + dy * far];
+    const break_ = far * (0.36 + 0.26 * random());
+    return { rim, middle: [hit[0] + dx * break_ - dy * 9, hit[1] + dy * break_ + dx * 9], angle: Math.atan2(rim[1], rim[0]) };
   });
+  const pieces = rays.map((ray, i) => {
+    const next = rays[(i + 1) % 8];
+    const sweep = (next.angle - ray.angle + 4 * Math.PI) % (2 * Math.PI);
+    const arc = Array.from({ length: 12 }, (_, k) => { const a = ray.angle + (sweep * k) / 11; return [PLATE_R * Math.cos(a), PLATE_R * Math.sin(a)]; });
+    return [ray.middle, ...arc, next.middle];
+  });
+  for (let i = 0; i < 8; i += 2) pieces.push([hit, rays[i].middle, rays[i + 1].middle, rays[(i + 2) % 8].middle]);
+  return pieces.map((points, i) => {
+    const middle = [0, 1].map((axis) => points.reduce((sum, p) => sum + p[axis], 0) / points.length);
+    const [away] = put([[middle[0] - hit[0], (middle[1] - hit[1]) * TOUCH.flat]], [0, 0], TOUCH.angle);
+    const from = put([[middle[0], middle[1] * TOUCH.flat]], TOUCH.at, TOUCH.angle)[0];
+    const ground = IMPACT[1] + 12 + 16 * (random() - 0.4);
+    const [up, high] = [430 + 480 * random() + (i > 7 ? 160 : 0), ground - from[1]];
+    return {
+      points, middle, from, ground, up, high,
+      side: 5.4 * away[0] + 160 * (random() - 0.5),
+      near: 190 * (random() - 0.35),
+      spin: 5 * (random() - 0.5),
+      over: Math.floor(random() * 3) * Math.PI,
+      lands: (up + Math.sqrt(up ** 2 + 4 * PULL * Math.max(1, high))) / (2 * PULL),
+    };
+  }).sort((a, b) => a.ground + a.near * a.lands - b.ground - b.near * b.lands);
 })();
 
 /** Tiles that run away from us */
@@ -535,25 +582,49 @@ function split(ctx, line, u) {
   const points = line.slice(0, Math.floor(end) + 1);
   if (end < line.length - 1) { const [a, b] = line.slice(Math.floor(end)); points.push([mix(a[0], b[0], end % 1), mix(a[1], b[1], end % 1)]); }
   if (points.length < 2) return;
-  const wide = points.map((_, i) => 26 * (1 - 0.66 * (i / (line.length - 1))) + (i % 2 ? 7 : 0));
-  form(ctx, limb(points.map(([x, y]) => [x + 3, y + 5]), wide.map((w) => w + 5), 80), '#a9c4e6');
-  form(ctx, limb(points, wide, 80), '#050824');
-  points.forEach(([x, y], i) => { // small branches
-    if (i % 3 !== 1 || i > points.length - 2) return;
-    const side = i % 2 ? 1 : -1;
-    form(ctx, limb([[x, y], [x - 52, y + side * 38], [x - 74, y + side * 84]], [11, 6, 1], 20), '#050824');
+  const half = (i) => (13 - 8 * (i / (line.length - 1)) + (i % 2 ? 3 : 0)) * lin(0, 1.5, points.length - 1 - i);
+  const edge = (lower) => [...points.map(([x, y], i) => [x, y - half(i)]), ...points.map(([x, y], i) => [x + 3, y + half(i) + lower]).reverse()];
+  const branches = points.flatMap(([x, y], i) => { // they run on, away from the plate
+    if (i % 3 !== 1 || i > points.length - 3) return [];
+    const [side, long] = [i % 2 ? 1 : -1, lin(1, 4, points.length - 1 - i)];
+    return [[[x + 14, y], [x - 46 * long, y + side * 22 * long], [x - 122 * long, y + side * 34 * long], [x - 40 * long, y + side * 13 * long], [x - 12, y]]];
   });
+  for (const branch of branches) form(ctx, branch.map(([x, y]) => [x + 2, y + 5]), '#a9c4e6');
+  form(ctx, edge(6), '#a9c4e6');
+  for (const branch of branches) form(ctx, branch, '#050824');
+  form(ctx, edge(0), '#050824');
+}
+/** The tiles burst where the plate comes down, u 0..1 */
+function burst(ctx, u) {
+  const [x, y] = IMPACT;
+  for (const [lift, colour] of [[4, '#a9c4e6'], [0, '#050824']]) {
+    for (const [dx, dy] of STAR) {
+      const bent = [x + dx * 0.5 * u, y + (dy * 0.5 + (dx > 0 ? 7 : -7)) * u + lift];
+      form(ctx, [[x - 10, y - 3 + lift], bent, [x + dx * u, y + dy * u + lift], [bent[0], bent[1] + 7], [x + 10, y + 5 + lift]], colour);
+    }
+  }
 }
 
+/** The upper side of the plate: rim, blue line, the hollow. Origin in its middle */
+function plateFace(ctx, r = PLATE_R) {
+  part(ctx, oval([0, 0], r, undefined, 0, 90), CHINA, [-400, -900], { edge: 0.04 });
+  ctx.save();
+  ctx.lineWidth = r * 0.05;
+  ctx.strokeStyle = '#4f74c4';
+  ctx.beginPath();
+  ctx.arc(0, 0, r * 0.86, 0, 7);
+  ctx.stroke();
+  ctx.restore();
+  part(ctx, oval([0, 0], r * 0.64, undefined, 0, 80), CHINA, [400, 900], { edge: 0.05, wrap: 0.3 });
+}
 /** The plate in the air. fall = 0 in the hand, 1 on the floor */
 function fallingPlate(ctx, fall, tilt) {
   ctx.save();
-  ctx.translate(PLATE_START[0] - 20 * fall, mix(PLATE_START[1], IMPACT[1] - 30, fall ** 2.1));
-  ctx.rotate(0.55 * mix(0.12, 0.97, tilt));
-  ctx.scale(1, mix(1, 0.42, s2(fall)));
-  part(ctx, oval([0, 10], 150, undefined, 0, 90), { ...CHINA, ground: CHINA.dark }, [-400, -900], { edge: 0 });
-  part(ctx, oval([0, 0], 150, undefined, 0, 90), CHINA, [-400, -900], { edge: 0.04 });
-  part(ctx, oval([0, 0], 96, undefined, 0, 80), CHINA, [400, 900], { edge: 0.05, wrap: 0.3 });
+  ctx.translate(PLATE_START[0] - 20 * fall, mix(PLATE_START[1], TOUCH.at[1], fall ** 2.1));
+  ctx.rotate(TOUCH.angle * mix(0.12, 1, tilt));
+  ctx.scale(1, mix(1, TOUCH.flat, s2(fall)));
+  part(ctx, oval([0, 10], PLATE_R, undefined, 0, 90), { ...CHINA, ground: CHINA.dark }, [-400, -900], { edge: 0 });
+  plateFace(ctx);
   ctx.restore();
 }
 
@@ -572,6 +643,7 @@ function breaking(ctx, t, s, { crack = 1 } = {}) {
     ctx.save();
     ctx.globalAlpha *= crack;
     split(ctx, CRACK, run);
+    burst(ctx, at(t, hit, 0.14));
     ctx.restore();
   }
   // you, very close, and it comes for your toes
@@ -585,20 +657,42 @@ function breaking(ctx, t, s, { crack = 1 } = {}) {
   if (t < hit) fallingPlate(ctx, fall, s2(lin(slips - 0.1, hit, t)));
   const pose = { f: [mix(0.72, 0.02, open), mix(0.8, 0.2, open), mix(0.5, 0.16, open)], fan: 0.05, th: [mix(0.5, 1.05, open), -0.2] };
   handS(ctx, 1396 + 26 * open, 236 - 26 * open, 2.05, { who: SHELL.day, pose, angle: 0.3, flip: true, lamp, arm: 420, armR: [36, 58] });
-  if (t >= hit) shards(ctx, t - hit, lamp);
+  if (t >= hit) shards(ctx, t - hit);
   ctx.restore();
 }
 
-/** Slow motion: the pieces hang in the air for a second, then they drop */
-function shards(ctx, since, lamp) {
-  const u = since < 1.1 ? 0.34 * since : 0.374 + 0.9 * (since - 1.1);
-  halo(ctx, ...IMPACT, 420, '#ffffff', 0.8 * (1 - lin(0, 0.3, since)), { flat: 0.5 });
-  for (const { aim, power, spin, points, size } of SHARDS) {
-    const px = IMPACT[0] + Math.cos(aim) * power * u;
-    const free = IMPACT[1] + Math.sin(aim) * power * 1.5 * u + 1500 * u * u;
-    const ground = IMPACT[1] + 14 + size * 0.5 * Math.sin(aim * 5);
-    pool(ctx, px, ground + 8, size * 0.8, size * 0.18, 0.35);
-    part(ctx, put(points, [px, Math.min(free, ground)], spin * Math.min(u, 0.62)), CHINA, lamp, { edge: 0.12 });
+/** It breaks along its own lines, the pieces hang in the air for a second, then they drop */
+function shards(ctx, since) {
+  const late = Math.max(0, since - 1);
+  const u = 0.11 * (1 - Math.exp(-11 * since)) + 0.2 * since + (late < 0.25 ? 1.6 * late ** 2 : 0.1 + 0.8 * (late - 0.25)); // slow time
+  halo(ctx, ...IMPACT, 420, '#ffffff', 0.55 * (1 - lin(0, 0.3, since)), { flat: 0.5 });
+  for (const { points, middle, from, ground, up, high, side, near, spin, over, lands } of SHARDS) {
+    const go = Math.min(u, lands);
+    const share = go / lands;
+    const [x, floor] = [from[0] + side * go, ground + near * go];
+    const above = high + up * go - PULL * go ** 2;
+    pool(ctx, x, floor + 4, 54, 9, 0.4 * lin(260, 0, above) + 0.06);
+    const turned = Math.cos(mix(Math.acos(TOUCH.flat), Math.acos(0.34) + over, share));
+    const flat = Math.sign(turned || 1) * Math.max(0.1, Math.abs(turned));
+    const place = (c, down) => {
+      c.translate(x, floor - above + down);
+      c.rotate(TOUCH.angle * (1 - share));
+      c.scale(1, flat);
+      c.rotate(spin * share);
+      c.translate(-middle[0], -middle[1]);
+    };
+    ctx.save(); // the broken edge below it
+    place(ctx, 9);
+    form(ctx, points, '#7f8fc0');
+    ctx.restore();
+    ctx.save();
+    place(ctx, 0);
+    ctx.beginPath();
+    trace(ctx, points);
+    ctx.clip();
+    if (flat > 0) plateFace(ctx);
+    else part(ctx, points, { ...CHINA, ground: '#c4cbe4' }, [-400, 900], { edge: 0.06 });
+    ctx.restore();
   }
 }
 
@@ -636,12 +730,26 @@ const GUARDS = [
     onDuty(c, 0, -240, 210, lamp);
   },
   function ironFoot(c, lamp) {
-    part(c, capsule([-40, -250], [-40, -400], 52), DARK, lamp, { edge: 0.06 });
-    part(c, plank(-104, -330, 128, 26, 8), TRIM, lamp);
-    part(c, even([[-128, 0, 1], [-140, -90], [-112, -210], [-40, -262], [36, -214], [80, -140], [166, -96], [186, -50], [182, 0, 1]], 120, 0.5), DARK, lamp, { edge: 0.05, wrap: 0.4 });
-    part(c, oval([-40, -208], 48), TRIM, lamp, { edge: 0.08 });
-    part(c, plank(-140, -20, 328, 20, 4), matter('#05071e', '#4a5ea6', '#030416', '#a9bdf5'), lamp, { edge: 0.1 });
-    onDuty(c, 6, -96, 220, lamp);
+    // a shin that is cut off, open at the top, between two pistons
+    for (const x of [-122, 34]) {
+      part(c, capsule([x, -196], [x, -356], 11), TRIM, lamp, { edge: 0.2 });
+      part(c, plank(x - 17, -300, 34, 78, 6), DARK, lamp, { edge: 0.12 });
+    }
+    part(c, [[-112, -372], [24, -372], [6, -214], [-94, -214]], DARK, lamp, { edge: 0.06, wrap: 0.4 });
+    part(c, even([[-124, -392, 1], [36, -392, 1], [36, -360, 1], [-124, -360, 1]], 40, 0.2), TRIM, lamp, { edge: 0.08 });
+    form(c, oval([-44, -392], 80, 15), '#8fa8e6');
+    form(c, oval([-44, -390], 68, 10), '#04061a');
+    // the ankle
+    part(c, plank(-104, -232, 120, 44, 10), TRIM, lamp, { edge: 0.08 });
+    // heel, instep and a cap over the toes, on a heavy sole
+    part(c, even([[-138, -30, 1], [-142, -120], [-120, -196, 1], [32, -196, 1], [74, -150, 1], [92, -30, 1]], 90, 0.3), DARK, lamp, { edge: 0.05, wrap: 0.4 });
+    part(c, even([[62, -30, 1], [64, -160, 1], [124, -150], [178, -112], [198, -60], [198, -30, 1]], 70, 0.45), TRIM, lamp, { edge: 0.06, wrap: 0.4 });
+    for (const [x, y] of [[82, -138], [80, -100], [79, -62]]) part(c, oval([x, y], 7), DARK, [lamp[0], lamp[1] - 900], { edge: 0.3 });
+    part(c, plank(-152, -34, 360, 22, 5), matter('#05071e', '#4a5ea6', '#030416', '#a9bdf5'), lamp, { edge: 0.12 });
+    for (let x = -146; x < 190; x += 58) part(c, plank(x, -13, 44, 13, 2), DARK, lamp, { edge: 0.12 });
+    part(c, oval([-44, -210], 34), TRIM, lamp, { edge: 0.1 });
+    form(c, oval([-44, -210], 13, undefined, 0, 6), '#04061a');
+    onDuty(c, -30, -92, 190, lamp);
   },
 ];
 
@@ -710,8 +818,8 @@ const crackToRail = (next) => ({
     if (metal < 1) { // the crack lifts itself off the floor
       ctx.save();
       ctx.globalAlpha *= lin(0, 0.2, u);
-      form(ctx, limb(line.map(([x, y]) => [x + 3, y + 5]), [16, 31], 120), '#a9c4e6');
-      form(ctx, limb(line, [11, 26], 120), '#050824');
+      form(ctx, limb(line.map(([x, y]) => [x + 2, y + 5]), [7, 21], 120), '#a9c4e6');
+      form(ctx, limb(line, [5, 18], 120), '#050824');
       ctx.restore();
     }
     if (metal > 0) {

@@ -153,6 +153,54 @@ const TRAYS = {
       form(c, plank((x - a * 0.22) * w, (y - b * 0.03) * h, a * 0.44 * w, 5, 2), light.dark);
     });
   },
+  // things that nobody looks for in a kitchen
+  socks(c, w, h, at) {
+    const shape = even([[-26, -118, 1], [26, -118, 1], [27, -20], [34, 26], [78, 58], [88, 92], [62, 112], [16, 102], [-20, 66], [-29, 10]], 60);
+    const many = w > 500 ? 5 : 2;
+    for (let i = 0; i < many; i++) {
+      const [x, a, light, band] = [(i - (many - 1) / 2) * (w * 0.92 / many) - 22, 0.1 * Math.sin(i * 2.3), [LILAC, CREAM, COPPER, SAGE, CREAM][i], [CREAM, COPPER, CREAM, CREAM, LILAC][i]];
+      for (const [dx, dy, turn] of [[16, -8, 0.13], [-6, 6, 0]]) { // always a pair
+        const outline = put(shape, [x + dx, dy], a + turn, h / 262);
+        slab(c, outline, light, at, { edge: 0.02, wrap: 0.34 });
+        form(c, outline, null, (q) => {
+          for (const y of [-112, -86, -60]) form(q, put(plank(-40, y, 80, 13), [x + dx, dy], a + turn, h / 262), rgba(band.ground, 0.95));
+          form(q, put(oval([80, 88], 26, 34, 0.5), [x + dx, dy], a + turn, h / 262), rgba(band.ground, 0.95));
+        });
+      }
+    }
+  },
+  bulbs(c, w, h, at) {
+    for (let i = 0; i < 6; i++) {
+      const [x, y, a] = [((i % 3) - 1) * w * 0.31, (i < 3 ? -1 : 1) * h * 0.24, [1.2, 1.9, 1.5, -1.7, -1.3, -1.9][i]];
+      const [from, to] = [put([[10, 0]], [x, y], a, h / 262)[0], put([[58, 0]], [x, y], a, h / 262)[0]];
+      rod(c, from, to, 0.074 * h, 0.05 * h, STEEL, at);
+      for (const d of [30, 41, 52]) form(c, put(plank(d, -17, 4, 34, 1), [x, y], a, h / 262), STEEL.dark);
+      disc(c, x, y, h * 0.165, [CREAM, GOLD, CREAM, CREAM, CREAM, GOLD][i], at, { edge: 0.03 });
+      form(c, oval([x + h * 0.05, y - h * 0.06], h * 0.034, h * 0.054, 0.8), rgba('#ffffff', 0.85));
+    }
+  },
+  yarn(c, w, h, at) {
+    [[-0.24, -0.16, 0.27, COPPER], [0.23, -0.2, 0.23, LILAC], [0.02, 0.23, 0.25, SAGE]].forEach(([px, py, size, light], n) => {
+      const [x, y, r] = [px * w, py * h, size * h];
+      disc(c, x, y, r, light, at, { edge: 0.02 });
+      form(c, oval([x, y], r), null, (q) => {
+        for (let k = 0; k < 3; k++) for (let i = -4; i <= 4; i++) {
+          const middle = put([[i * r * 0.17, 0]], [x, y], n + k * 1.1)[0];
+          form(q, (p) => { p.ellipse(...middle, r * 0.2, r * 1.02, n + k * 1.1, -0.5, 0.55); p.ellipse(...middle, r * 0.2 - 3, r * 1.02, n + k * 1.1, 0.55, -0.5, true); }, rgba(k === 1 ? light.lit : light.dark, 0.6));
+        }
+      });
+    });
+    for (const [x, y, a] of [[0.34, 0.2, -0.9], [0.3, 0.24, -1.25]]) rod(c, put([[-h * 0.24, 0]], [x * w, y * h], a)[0], put([[h * 0.24, 0]], [x * w, y * h], a)[0], 5, 4, CREAM, at);
+  },
+  keys(c, w, h, at) {
+    [[-0.32, -0.16, 1.5, GOLD], [-0.1, -0.12, 1.75, STEEL], [0.13, -0.18, 1.4, COPPER], [0.35, -0.13, 1.65, GOLD]].forEach(([px, py, a, light], i) => {
+      const [x, y, s] = [px * w, py * h, h / 262];
+      rod(c, [x, y], put([[128, 0]], [x, y], a, s)[0], 9, 8, light, at);
+      for (const d of [92, 112]) slab(c, put(plank(d, 0, 12, 30 - 8 * (i % 2), 1), [x, y], a, s), light, at);
+      disc(c, x, y, 34 * s, light, at);
+      form(c, oval([x, y], 18 * s), '#212c6e');
+    });
+  },
   jars(c, w, h, at) {
     for (let i = 0; i < 6; i++) {
       const [x, y, r] = [((i % 3) - 1) * w * 0.31, (i < 3 ? -1 : 1) * h * 0.235, h * 0.2];
@@ -172,8 +220,8 @@ export const DRAWERS = {
   ],
   strange: [
     [['odds', 1], ['cups', 1], ['spoons', 2], ['jars', 1], ['towels', 1]],
-    [['cutters', 1], ['boxes', 1], ['cutlery', 2], ['odds', 1], ['bowls', 1]],
-    [['rolls', 2], ['towels', 1], ['knives', 1], ['cups', 1], ['sieve', 1]],
+    [['cutters', 1], ['yarn', 1], ['socks', 2], ['bulbs', 1], ['bowls', 1]],
+    [['rolls', 2], ['keys', 1], ['odds', 1], ['cups', 1], ['sieve', 1]],
     [['spices', 1], ['bowls', 1], ['lids', 2], ['boxes', 1], ['cutters', 1]],
   ],
 };

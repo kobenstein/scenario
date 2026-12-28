@@ -74,12 +74,13 @@ function kneading(c, t, s, lamp, { robot = 1 } = {}) {
 const FAR = { shell: matter('#a5774f', '#e9b878', '#352a55', '#ffd9a0'), joint: SHELL.flame.joint };
 const inClose = (c, draw) => scaled(c, CLOSE.x, CLOSE.y, 1 / CLOSE.s, (q) => { q.translate(-W / 2, -H / 2); draw(q); });
 /** The pan that lies in his palm, in units of the hand, and where it is on the screen */
-const PALM = { size: 1.78, pan: [4, 62], w: 236 };
-const palmPan = (c, slide, tick, raise = 0) => skillet(c, mix(560, PALM.pan[0], slide), mix(-420, PALM.pan[1], slide), PALM.w, { lamp: [-500, 420], angle: -0.55 * (1 - slide) ** 0.7, lid: [0.4 * tick, -0.9 * Math.abs(tick) - raise, 0.02 * tick] });
+const PALM = { size: 1.78, pan: [-22, 136], w: 236 }; // it stands on the roots of his fingers, the thumb lies over its rim
+/** fall 0..1 = the pan drops out of the dark above into the hand */
+const palmPan = (c, fall, tick, raise = 0) => skillet(c, PALM.pan[0] + 60 * (1 - fall), PALM.pan[1] - 620 * (1 - fall), PALM.w, { lamp: [-500, 420], angle: 0.16 * (1 - fall), lid: [0.4 * tick, -0.9 * Math.abs(tick) - raise, 0.02 * tick] });
 const palmAt = (t, s) => {
   const come = lin(s.w('see') - 0.05, s.w('or') + 0.25, t);
   const eased = 1 - (1 - come) ** 2.6;
-  return [mix(2350, 1492, eased), mix(-560, 318, eased) + 10 * ring(t - s.w('or') - 0.1, 0.9, 2.2) + 7 * Math.sin(t * 0.9)];
+  return [mix(2350, 1492, eased), mix(-560, 318, eased) + 10 * ring(t - s.w('or') - 0.1, 0.9, 2.2) + 7 * Math.sin(t * 0.9) + 58 * ring(t - s.w('chatgpt'), 1.5, 4.2)]; // the hand gives way under the pan
 };
 const hands = {
   id: 'H.08',
@@ -111,12 +112,12 @@ const hands = {
     });
     // and then the hand that all of this belongs to
     const chat = s.w('chatgpt');
-    const slide = lin(chat - 0.5, chat + 0.02, t) ** 1.7; // an iron pan slides down his arm into the palm
-    const curl8 = s2(lin(s.w('or') - 0.1, chat - 0.4, t)) - s2(lin(chat - 0.05, chat + 0.4, t));
+    const slide = lin(chat - 0.36, chat, t) ** 2; // an iron pan drops into the palm
+    const curl8 = s2(lin(chat - 0.06, chat + 0.2, t)); // the fingers close round it a little
     if (t > s.w('see') - 0.05) {
       const [x, y] = palmAt(t, s);
       const tick = ring(t - s.w('did') - 0.05, 9, 8) + 0.7 * ring(t - s.w('did') - 0.42, 9, 8); // the first grains knock against the lid
-      openHand(ctx, x, y, PALM.size, { who: SHELL.flame, open: 1 - 0.3 * curl8, reach: 760, lamp: [120, 1180], holds: slide > 0 ? (c) => palmPan(c, slide, tick + 1.3 * ring(t - chat, 7, 7)) : null });
+      openHand(ctx, x, y, PALM.size, { who: SHELL.flame, open: 1 - 0.1 * curl8, reach: 760, lamp: [120, 1180], holds: slide > 0 ? (c) => palmPan(c, slide, tick + 1.3 * ring(t - chat, 7, 7)) : null });
     }
   },
 };
@@ -206,13 +207,11 @@ hands.out = { k: 'fn', lead: 0.6, dur: 1.2, fn(ctx, u, before, after, t, s) {
     after(ctx);
     veil(1 - s2(lin(0.56, 0.9, u)));
   }
-  if (u < 0.3) return;
-  // its front wall sinks out of the way
-  const line = mix(POT[1] - 0.72 * POT[2], POT[1] + 60, s2(lin(0.56, 0.96, u)));
+  // it comes out of his fingers, and at the end its front wall gets clear like glass
+  const there = s2(lin(0.24, 0.42, u)) * (1 - s2(lin(0.6, 0.86, u)));
+  if (there <= 0) return;
   ctx.save();
-  ctx.beginPath();
-  ctx.rect(-90, line, 2100, 1400);
-  ctx.clip();
+  ctx.globalAlpha *= there;
   scaled(ctx, at9[0], at9[1], PALM.size * zoom, (c) => { c.translate(-PALM.pan[0], -PALM.pan[1]); palmPan(c, 1, 0, 8.84 * s2(lin(0.4, 0.62, u))); });
   ctx.restore();
 } };

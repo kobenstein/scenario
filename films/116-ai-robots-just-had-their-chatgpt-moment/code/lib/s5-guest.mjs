@@ -1,7 +1,7 @@
 // 5.01 to 5.10: your first chat sits on a kitchen chair like a guest, makes things up, loses its thread, gets a cup all the same, and behind you the lid begins to rattle.
-import { at, bk, even, form, halo, limb, lin, memo, mix, osc, P, personS, plate, prng, q4, ring, s2, scaled, sh, spline, type, W, xo } from '../../../../bausatz/index.mjs';
+import { at, bk, even, form, halo, limb, lin, memo, mix, P, personS, plate, prng, q4, ring, s2, scaled, sh, spline, type, W, xo } from '../../../../bausatz/index.mjs';
 import { along, capsule, CAST, cup, elbow, GOLD, kernel, matter, mindDisc, oval, part, plank, popped, put, skillet, steam } from './signs.mjs';
-import { flight, moon, pool, stars } from './s4.mjs';
+import { flight, moon, pool, stars, WOOD } from './s4.mjs';
 import { PIN } from './s4-people.mjs';
 
 // ── the guest ──
@@ -30,6 +30,27 @@ export function guest(ctx, x, y, size, { lean = 0, squash = 0, on = 1, turn = 0,
 // ── the kitchen at night ──
 const nightKitchen = () => memo('kitchen of the first chat', () => plate(W + 200, 1280, (x, y) => 0.06 + 0.86 * Math.exp(-((Math.hypot((x - 1420) / 900, (y - 620) / 600)) ** 1.5)), [[0, '#060821'], [0.35, '#0b1a4c'], [0.7, '#135a86'], [1, '#2a9ab8']], { grain: 0.28 }));
 const PAN = { x: 960, y: 588, w: 190 };
+const SHELF = 455; // height of the board over the stove
+/** The wall behind the stove: tiles, and a board with a few jars at its ends */
+function tiled(ctx, lamp, hot) {
+  const random = prng(507);
+  for (let row = 0; row < 9; row++) {
+    for (let i = 0; i < 8; i++) {
+      const shine = random();
+      form(ctx, plank(690 + i * 68 + (row % 2) * 34, 244 + row * 40, 65, 37, 3), `rgba(${shine > 0.8 ? '126,214,236' : '70,150,196'},${0.1 + 0.16 * shine})`);
+    }
+  }
+  if (hot > 0) halo(ctx, PAN.x, PAN.y - 60, 330, P.amber, 0.42 * hot, { grain: 0.4 });
+  const under = [mix(lamp[0], PAN.x, hot), mix(lamp[1], PAN.y + 300, hot)];
+  form(ctx, plank(700, SHELF + 11, 520, 16), null, sh(960, SHELF + 11, 960, SHELF + 30, '#060821', 0.6));
+  for (const x of [738, 1182]) part(ctx, [[x - 4, SHELF + 8], [x + 4, SHELF + 8], [x + 4, SHELF + 44], [x - 4, SHELF + 44]], GOLD, under);
+  part(ctx, plank(700, SHELF, 520, 11, 2), WOOD.warm, under, { edge: 0.12 });
+  for (const [x, w, h, colour] of [[714, 22, 44, '#c8674f'], [739, 18, 32, '#4d8f7a'], [1180, 20, 36, '#c9a24a'], [1204, 22, 50, '#8a5fa6']]) {
+    form(ctx, plank(x - w / 2, SHELF - h * 0.72, w, h * 0.72, 2), colour, sh(x - w / 2, 0, x + w / 2, 0, '#1b1a50', 0.6));
+    part(ctx, plank(x - w / 2, SHELF - h, w, h, 4), matter('#3f86a8', '#c8f4fc', '#14386a', '#ffffff'), under, { s: 0.7 });
+    part(ctx, plank(x - w / 2 - 1, SHELF - h - 5, w + 2, 7, 2), GOLD, under);
+  }
+}
 /** Wall, cupboards, window and the stove with the pan. rattle 0..1 = the lid cannot lie still · hot 0..1 */
 function kitchen(ctx, t, { rattle = 0, hot = 0, kick = 0 } = {}) {
   ctx.drawImage(nightKitchen(), -100, -100);
@@ -53,6 +74,7 @@ function kitchen(ctx, t, { rattle = 0, hot = 0, kick = 0 } = {}) {
     part(ctx, oval([x + (x < 960 ? 138 : 24), 196], 7), GOLD, lamp);
   }
   part(ctx, [[830, 240], [1110, 240], [1080, 120], [1000, 60], [1000, -80], [930, -80], [930, 60], [860, 120]], wood, lamp, { edge: 0.03 });
+  tiled(ctx, lamp, hot);
   // the counter with the stove
   part(ctx, plank(-100, 600, W + 200, 26), matter('#1c2f70', '#58c1de', '#0a1038', '#d2f7ff'), lamp, { edge: 0.05 });
   part(ctx, plank(-100, 626, W + 200, 500), wood, lamp, { edge: 0, wrap: 0.4, deep: 400 });
@@ -252,8 +274,11 @@ function oldComputer(ctx, x, y, w, lamp, on = 0.4) {
     for (let i = 0; i < 3; i++) form(c, plank(38, -52 + i * 6, 3, 3), '#4a4570');
   });
 }
-/** Everything that jumps out of the pan: start of each sentence and where it ends up */
-const PLOPS = [['5.08', 470, 352], ['5.09', 952, 300], ['5.10', 1440, 352]];
+/** Everything that jumps out of the pan: start of each sentence and where it stands on the board in the end */
+const PLOPS = [['5.08', 420, 0], ['5.09', 960, 0.4], ['5.10', 1456, 0.2]];
+const BOARD = 660 + (SHELF - PAN.y + 78) * 3.7; // the board as the camera sees it, close to the pan
+/** The popcorn between the braces, [x, y, width]: the next scene grows out of it */
+export const GRAIN = [960, BOARD - 84, 217];
 const camera = (t, s) => {
   // [middle of the look, size]: the guest and its scarf, then everybody, then the pan behind you
   const [wide, pan] = [q4(lin(s.r('5.06') - 0.75, s.r('5.06') + 0.35, t)), q4(lin(s.r('5.07') - 0.65, s.r('5.07') + 0.55, t))];
@@ -286,14 +311,16 @@ function front(c, t, s, lamp) {
   guest(c, SEAT[0], SEAT[1] - 6, 1.62, { lean: -0.1 - 0.12 * pleased + 0.03 * Math.sin(t * 7) * knit, t, turn: t * 0.5, squash: 0.25 * ring(t - s.w('computer'), 2.4, 4) });
   // you sit behind the table
   const reach = Math.max(push * (1 - lin(s.w('changed') + 0.5, s.w('changed') + 0.9, t)), serve);
+  chair(c, 648, FLOOR + 14, 848, -1, lamp);
   personS(c, 640, FLOOR + 8, 830, { ...CAST.you, t, sit: 1, bow: 0.1 + 0.16 * reach, arms: 'none', turn: 1, nod: 0.1, l: 0.05, r: 1, front: 0.5 });
+  part(c, plank(516, 822, 276, 46, 8), CHAIR, lamp, { edge: 0.1 });
   // the table, long enough for everybody
   part(c, plank(120, BENCH, 1230, 34, 8), TABLE, lamp, { edge: 0.05 });
   part(c, plank(150, BENCH + 34, 1160, 74), matter('#5f3d48', '#7fcfe2', '#1f1546', '#d8fbff'), lamp, { edge: 0.02 });
   for (const x of [190, 1270]) part(c, capsule([x, BENCH + 60], [x, FLOOR + 40], 20, 14), TABLE, lamp);
   const old = 872 - 590 * push + 10 * ring(t - hit, 3, 6);
   pool(c, old, BENCH + 4, 190, 10, 0.5);
-  oldComputer(c, old, BENCH + 2, 330, lamp, 0.5 + 0.4 * (Math.sin(t * 5) > 0 ? 1 : 0));
+  oldComputer(c, old, BENCH + 2, 330, lamp, 0.5 + 0.4 * lin(-0.35, 0.35, Math.sin(t * 5)));
   // the wool runs off along the table until the computer stops it
   const roll = s2(lin(s.w('thread') - 0.15, hit, t));
   const ball = [mix(1300, 1078, roll) + 34 * at(t, hit, 0.7, xo), BENCH + 2];
@@ -365,28 +392,45 @@ const THINGS = [
     c.restore();
   },
 ];
-/** Plop, plop, plop: a grain shoots up, bursts, and is something you use every day */
+/** How far each thing reaches below its middle, in its own units */
+const DEPTH = [68, 98, 76];
+/** Plop, plop, plop: a grain shoots up, bursts high over the board, and what comes out of it drops onto the board and stays there */
 function plops(ctx, t, s) {
-  PLOPS.forEach(([row, x, y], i) => {
+  PLOPS.forEach(([row, x, turn], i) => {
     const start = s.r(row) - 0.02 + (i === 0 ? 0.05 : 0);
     const u = lin(start - 0.3, start, t);
     if (u <= 0) return;
     const lamp = [960, 1500];
-    const from = [960 + (i - 1) * 60, 640];
+    const [from, top] = [[960 + (i - 1) * 60, 640], 176];
     if (u < 1) {
-      kernel(ctx, mix(from[0], x, u), mix(from[1], y, u) - 130 * Math.sin(Math.PI * u), 62, { angle: u * 9, lamp, heat: 0.8 });
+      kernel(ctx, mix(from[0], x, u), mix(from[1], top, 1 - (1 - u) ** 1.8), 62, { angle: u * 9, lamp, heat: 0.8 });
       return;
     }
     const since = t - start;
-    const grown = bk(lin(0, 0.24, since), 2.2);
-    const size = 1.72 * grown;
-    halo(ctx, x, y, 330, P.g1, 0.5 * (1 - lin(0, 0.6, since)) + 0.18, { grain: 0.3 });
-    for (let k = 0; k < 5; k++) { // the popcorn it comes out of
-      const a = -2.7 + k * 1.33 + i;
-      popped(ctx, x + Math.cos(a) * 142 * grown, y + Math.sin(a) * 96 * grown, 150 * grown + 2, { seed: k + i * 5, angle: a, lamp });
-    }
-    if (i === 1) popped(ctx, x, y, 300 * grown + 2, { seed: 21, lamp });
-    scaled(ctx, x, y + osc(t, 5, i), Math.max(0.03, size * (i === 1 ? 0.8 : 1)), (c) => THINGS[i](c, [0, 700], t, since), 0.05 * Math.sin(t * 1.6 + i) + 0.3 * ring(since, 2.4, 6));
+    const grown = bk(lin(0, 0.18, since), 2.2);
+    const size = [1.72, 1.55, 1.72][i];
+    const landed = 0.36;
+    const fall = lin(0.12, landed, since) ** 2;
+    const thud = ring(since - landed, 3, 7);
+    const rest = BOARD - DEPTH[i] * size;
+    halo(ctx, x, top + 60, 330, P.g1, 0.6 * (1 - lin(0, 0.5, since)), { grain: 0.3 });
+    halo(ctx, x, rest, 300, P.g1, 0.2 * grown, { grain: 0.3 });
+    pool(ctx, x, BOARD + 4, 190 * fall, 9 * fall, 0.5);
+    const y = mix(top, rest, fall);
+    if (i === 1) popped(ctx, x, y + DEPTH[1] * size - BOARD + GRAIN[1], (GRAIN[2] - 2) * grown + 2, { seed: 21, lamp, angle: 0.1 * thud });
+    ctx.save();
+    ctx.translate(x, y + DEPTH[i] * size);
+    ctx.scale(1 + 0.14 * thud, 1 - 0.16 * thud);
+    ctx.translate(0, -DEPTH[i] * size);
+    scaled(ctx, 0, 0, Math.max(0.03, size * grown), (c) => THINGS[i](c, [0, 700], t, since), 0.16 * (1 - fall) * (i - 1 || 0.6) + 0.12 * thud);
+    ctx.restore();
+    if (i === 1) return;
+    // the popcorn it came out of falls beside it
+    const side = i ? -1 : 1;
+    const drop = lin(0.04, 0.48, since);
+    const px = x + side * 232 * Math.sqrt(drop);
+    const py = mix(top + 30, BOARD - 38, drop ** 2) - 120 * Math.sin(Math.PI * drop) - 12 * Math.abs(ring(since - 0.48, 2.6, 8));
+    popped(ctx, px, py, 104 * grown + 2, { seed: i * 5, angle: turn + side * 3 * drop, lamp });
   });
 }
 const outOfGuest = () => ({

@@ -1,5 +1,5 @@
 // 4.08 to 4.13: the disc lies down and is a roundabout, it fits into four different bodies, what one of them learns the others can do, a flip book with one head, and the roundabout that nobody catches any more.
-import { at, bk, clamp, even, form, halo, limb, lin, memo, mix, osc, P, personF, personS, plate, prng, q4, s2, scaled, sh, spline, type, W } from '../../../../bausatz/index.mjs';
+import { art, at, bk, clamp, even, form, halo, limb, lin, memo, mix, osc, P, personF, personS, plate, prng, q4, s2, scaled, sh, spline, type, W } from '../../../../bausatz/index.mjs';
 import { capsule, casing, CAST, elbow, handS, joint, matter, mindDisc, oval, part, plank, put, robotF, robotS, robotT, SHELL, skillet, towards } from './signs.mjs';
 import { carton, flight, platter, pool, stars, WOOD } from './s4.mjs';
 import { MIND, post, soffit, world } from './s4-factory.mjs';
@@ -18,7 +18,12 @@ const dents = () => memo('sand dents', () => {
   const random = prng(818);
   return Array.from({ length: 170 }, () => [random() * 2200 - 140, 250 + 950 * random() ** 0.8, 9 + 15 * random(), random()]);
 });
-function ground(ctx, { above = false } = {}) {
+const ground = (ctx, { above = false } = {}) => ctx.drawImage(yard(above), -200, -200);
+const yard = (above) => art(`playground floor ${above ? 'from above' : 'at a slant'}`, W + 400, 1500, (c) => {
+  c.translate(200, 200);
+  dented(c, above);
+});
+function dented(ctx, above) {
   ctx.drawImage(sand(), -200, above ? -160 : 0);
   for (const [x, y, r, tone] of dents()) {
     const [size, high] = [r * (above ? 1 : mix(0.5, 1.2, lin(250, 1000, y))), above ? 0.8 : 0.36];
@@ -316,8 +321,8 @@ function lab(ctx, t, s, { travelling = true } = {}) {
     const wall = (text, x, y, start, px) => type(c, text, x, y, { size: px, color: '#efe4da', a: at(t, start - 0.08, 0.35, s2) * (1 - s2(lin(0, 0.4, close))) });
     wall('ONE', 664, 226, s.w('one'), 178);
     wall('BRAIN', 664, 380, s.w('brain'), 178);
-    wall('MANY', 1500, 160, s.w('many'), 130);
-    wall('BODIES', 1500, 272, s.w('bodies'), 130);
+    wall('MANY', 1524, 142, s.w('many'), 118);
+    wall('BODIES', 1524, 240, s.w('bodies'), 118);
     // the platform
     form(c, plank(-120, FLOOR - 34, W + 240, 60), '#2a2f7c', sh(200, FLOOR, 1500, FLOOR + 20, '#8d92e0', 0.7), sh(0, FLOOR + 34, 0, FLOOR + 6, '#141850', 0.6));
     part(c, plank(-120, FLOOR + 26, W + 240, 330), WOOD.dark, LAB, { edge: 0.02, wrap: 0.3, deep: 160 });
@@ -361,7 +366,7 @@ function lab(ctx, t, s, { travelling = true } = {}) {
     robotF(c, BODIES.man, MAN.y, MAN.h, {
       who: BODY, lamp: LAB, turn: -1, eye: 1, disc: state(3) > 0, mind: state(3), nod: 0, light: { edge: 0.07 },
       left: { to: [mix(-150, -62, holds), mix(-400, -512, holds)], pose: holds > 0.5 ? 'cup' : 'rest', angle: holds > 0.5 ? 0.2 : Math.PI / 2 },
-      right: { to: [mix(150, 40 + wring, holds) + 90 * knows(2), mix(-400, -640, holds) - 60 * knows(2)], pose: holds > 0.5 ? 'closed' : 'rest' },
+      right: { to: [mix(150, 40 + wring, holds) + 60 * knows(2), mix(-400, -640, holds) - 14 * knows(2)], pose: holds > 0.5 ? 'closed' : 'rest' },
       dressed(q) { if (holds > 0.05) jar(q, 8, mix(-430, -500, holds), 108, { jam: 2, off: 0.9 * knows(2), turn: wring, lamp: [-900, -1200] }); },
     });
     // the trolley: a clamp
@@ -448,10 +453,12 @@ const TORSOS = [
   },
   function arm(c) {
     part(c, plank(-62, -6, 124, 78, 14), SHELL.day.joint, [-600, -900]);
-    part(c, capsule([0, 70], [-190, 130], 44, 36), SHELL.day.shell, [-600, -900], { edge: 0.08 });
-    part(c, capsule([-190, 130], [-150, 276], 34, 28), SHELL.day.shell, [-600, -900], { edge: 0.08 });
-    part(c, oval([-190, 130], 46), SHELL.day.joint, [-600, -900]);
-    part(c, oval([-190, 130], 30), SHELL.day.shell, [-600, -900]);
+    for (const side of [-1, 1]) {
+      part(c, capsule([0, 70], [side * 214, 118], 44, 36), SHELL.day.shell, [-600, -900], { edge: 0.08 });
+      part(c, capsule([side * 214, 118], [side * 150, 276], 34, 28), SHELL.day.shell, [-600, -900], { edge: 0.08 });
+      part(c, oval([side * 214, 118], 46), SHELL.day.joint, [-600, -900]);
+      part(c, oval([side * 214, 118], 30), SHELL.day.shell, [-600, -900]);
+    }
     part(c, oval([0, 74], 58), SHELL.day.joint, [-600, -900]);
     part(c, oval([0, 74], 40), SHELL.day.shell, [-600, -900]);
   },
@@ -491,6 +498,11 @@ const flips = (s) => ({
   task: [s.w('chasing') + 0.25, s.w('same') + 0.35, s.w('prize') + 0.5, s.w('robot') + 0.3, s.w('task') - 0.12],
 });
 const FLIP = 0.34;
+/** A picture of the flip book as it shows through the paper, 740 × 290 with its origin in the middle of the upper edge */
+const faint = (key, draw) => art(`through the paper ${key}`, 740, 290, (c) => {
+  c.translate(370, 0);
+  draw(c);
+});
 function book(ctx, t, s, { mind = true } = {}) {
   ctx.drawImage(bookWall(), -100, -100);
   const { left, mid, right, rows } = BOOK;
@@ -511,9 +523,21 @@ function book(ctx, t, s, { mind = true } = {}) {
     draw?.(ctx);
     ctx.restore();
   };
-  const backOf = (row, text, a = 1) => {
+  /** through = the picture on its front, it shows through the paper mirrored and pale until words are printed there */
+  const backOf = (row, text, a = 1, through = null) => {
     const [top, bottom] = [rows[row], rows[row + 1] - 6];
     part(ctx, plank(left, top, mid - left, bottom - top, 5), PAPER, DESK, { edge: 0, wrap: 0.7, dark: 0.3 });
+    if (through) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(left, top, mid - left, bottom - top);
+      ctx.clip();
+      ctx.globalAlpha *= 0.3 * (text ? 1 - a : 1);
+      ctx.translate((left + mid) / 2, top);
+      ctx.scale(-1, 1);
+      ctx.drawImage(through, -370, 0, 740, 290);
+      ctx.restore();
+    }
     if (text) type(ctx, text, (left + mid) / 2 + 20, (top + bottom) / 2 + 50, { size: 146, align: 'center', color: '#1b1f55', a });
   };
   // head
@@ -521,14 +545,18 @@ function book(ctx, t, s, { mind = true } = {}) {
     part(c, capsule([0, 210], [0, 290], 46), SHELL.day.joint, [-600, -900]);
     if (mind) mindDisc(c, EAR[0] - middle, EAR[1] - rows[0], EAR[2], { on: 1, turn: t * 0.5, lamp: [-600, -900] });
   });
-  backOf(0, 'ONE BRAIN', at(t, s.w('one brain') - 0.1, 0.35, s2));
+  backOf(0, 'ONE BRAIN', at(t, s.w('one brain') - 0.1, 0.35, s2), faint('disc', (c) => {
+    mindDisc(c, 0, 130, EAR[2], { on: 0.4, lamp: [-600, -900] });
+    part(c, capsule([0, 226], [0, 290], 46), SHELL.day.joint, [-600, -900]);
+  }));
   // body and task: they turn as wild as they like, the head stays
   [[1, body, TORSOS, 'ANY ROBOT', 3], [2, task, TASKS, 'ANY TASK', 4]].forEach(([row, starts, pictures, words, wordsFrom]) => {
     const done = starts.filter((start) => t >= start + FLIP).length;
     const running = starts.findIndex((start) => t >= start && t < start + FLIP);
     const shown = running >= 0 ? running + 1 : done;
     strip(row, pictures[shown % 3]);
-    backOf(row, done > wordsFrom ? words : '');
+    const shine = (i) => faint(`${words} ${(i + 3) % 3}`, pictures[(i + 3) % 3]);
+    backOf(row, done > wordsFrom ? words : '', 1, shine(done - 1));
     if (running < 0) return;
     const angle = Math.PI * s2(lin(starts[running], starts[running] + FLIP, t));
     const wide = Math.cos(angle);
@@ -542,7 +570,7 @@ function book(ctx, t, s, { mind = true } = {}) {
     } else {
       ctx.scale(-1, 1);
       ctx.translate(-mid, 0);
-      backOf(row, running >= wordsFrom ? words : '');
+      backOf(row, running >= wordsFrom ? words : '', 1, shine(running));
     }
     ctx.restore();
     ctx.save();
@@ -580,7 +608,7 @@ const discToBook = () => ({
 // ── 4.12, 4.13: too fast to catch, and everybody tries ──
 const FAST = { x: 800, y: 500, r: 560, flat: 0.44, thick: 54 };
 const WHIRL = (t) => t * 3.3; // radians
-const CROWD = { push: [0.3, 1.45, 2.6, 3.75, 4.9], ride: [0.9, 2.1, 3.3, 4.5, 5.6] };
+const CROWD = { push: [0.3, 1.45, 2.6, 3.75, 4.9], ride: [0.9, 2.4, 3.9, 5.4] };
 /** The one who comes too late: he runs, reaches out, touches nothing and dives into the sand */
 function latecomer(ctx, t, s) {
   const [reach, miss] = [s.w('may') - 0.1, s.w('hard') + 0.02];
@@ -589,7 +617,7 @@ function latecomer(ctx, t, s) {
   const land = miss + 0.5;
   const x = mix(2160, 1500, run) - 210 * flying - 70 * c3(lin(land, land + 0.7, t));
   const y = 868 - 120 * 4 * flying * (1 - flying) * 0.7;
-  const fall = s2(flying);
+  const [fall, grab] = [s2(flying), s2(lin(reach, miss, t))];
   if (t > land) for (let i = 0; i < 46; i++) { // the sand he throws up
     const random = prng(700 + i);
     const [aim, power, size] = [-0.25 - 2.6 * random(), 300 + 620 * random(), 3 + 9 * random()];
@@ -604,13 +632,13 @@ function latecomer(ctx, t, s) {
   ctx.translate(0, 70 * fall);
   robotS(ctx, 0, 0, 620, {
     who: SHELL.moon, lamp: MOONLAMP, flip: true, bow: 0.24, eye: mix(1, 0.3 + 0.7 * Math.abs(Math.sin(t * 6)), fall), mind: 0.4, ph: run * 3.1, amp: 1 - fall, nod: -0.3 * fall, light: { edge: 0.06 },
-    near: { to: [mix(200, 330, s2(lin(reach, miss, t))), mix(-560, -820, s2(lin(reach, miss, t)))], pose: 'reach' }, far: { to: [mix(120, 300, s2(lin(reach, miss, t))), mix(-600, -760, s2(lin(reach, miss, t)))], pose: 'reach' },
+    // in the end the hands lie in the sand ahead of the head
+    near: { to: [mix(mix(200, 330, grab), 150, fall), mix(mix(-560, -820, grab), -1130, fall)], pose: 'reach' }, far: { to: [mix(mix(120, 300, grab), 60, fall), mix(mix(-600, -760, grab), -1150, fall)], pose: 'reach' },
   });
   ctx.restore();
-  if (t > land) part(ctx, even([[x - 420, 900, 1], [x - 360, 866], [x - 200, 850], [x - 20, 868], [x + 60, 900, 1]], 60), matter('#8f7aa6', '#ecd6da', '#2f2560', '#fff4ea'), MOONLAMP, { edge: 0.05 });
 }
-/** plate, track, grown, between as in playground(). loose 1 → 0 = the pushers run up and the riders jump on */
-function race(ctx, t, s, { hub = FAST, late = true, plate: aloft = null, track = 1, grown = 1, loose = 0, between = null } = {}) {
+/** plate, track, grown, between as in playground(). loose 1 → 0 = the pushers run up and the riders jump on · off 0..1 = the riders jump off to all sides */
+function race(ctx, t, s, { hub = FAST, late = true, plate: aloft = null, track = 1, grown = 1, loose = 0, off = 0, between = null } = {}) {
   ground(ctx, { above: hub.flat > 0.75 });
   if (hub.flat < 0.6) {
     ctx.save();
@@ -624,7 +652,7 @@ function race(ctx, t, s, { hub = FAST, late = true, plate: aloft = null, track =
   roundabout(ctx, t, {
     hub, plate: aloft, track, grown, angle: WHIRL(t), speed: 1 - loose, h: 400,
     pushers: loose < 0.95 ? CROWD.push.map((slot) => ({ slot, far: 1 + 2.4 * loose })) : [],
-    riders: CROWD.ride.map((slot, i) => ({ slot, u: 1 - clamp(1.25 * loose - 0.05 * i), from: [hub.x + 1500 * Math.cos(slot + WHIRL(t)), 200] })),
+    riders: CROWD.ride.map((slot, i) => ({ slot, u: 1 - clamp(1.25 * Math.max(loose, off) - 0.05 * i), from: [hub.x + 1500 * Math.cos(slot + WHIRL(t)), 200] })),
   });
   if (late) latecomer(ctx, t, s);
 }
@@ -700,14 +728,30 @@ function turntable(ctx, [x, y, r], angle, dir, light, crew, h, t, began) {
   for (let i = 0; i < 6; i++) spoke(ctx, [x, y, r], angle + (i / 6) * TURN, STEEL);
   crowdT(ctx, [x, y, r], angle, dir, crew, h, lin(began - 0.5, began + 0.3, t));
 }
+const TOP = { h: 420, box: 480, steps: 8, lamps: 14 };
+/** Somebody who pushes, seen from above: kept as a picture for every step of his walk and every side the moon can come from, because thirty of them turn at once. He looks to the right */
+const pusherT = (dir, step, side) => art(`pusher from above ${dir} ${step} ${side}`, TOP.box / 2, TOP.box / 2, (c) => {
+  const from = (side / TOP.lamps) * TURN;
+  c.scale(0.5, 0.5);
+  robotT(c, TOP.box / 2, TOP.box / 2, TOP.h, { who: SHELL.hall, lamp: [TOP.box / 2 + 1500 * Math.cos(from), TOP.box / 2 + 1500 * Math.sin(from)], ph: step / TOP.steps, amp: 1, mind: 1, left: { to: [196, dir > 0 ? -70 : -96], pose: 'grab' }, right: { to: [196, dir > 0 ? 96 : 70], pose: 'grab' } });
+}, 2);
 /** Robots from above who push in the direction dir. come 0..1 = they run to their places */
 function crowdT(ctx, [x, y, r], angle, dir, count, h, come) {
   if (come <= 0) return;
   for (let i = 0; i < count; i++) {
     const around = angle + (i / count) * TURN;
     const spot = towards([x, y], around, r * mix(2.4, 1.2, s2(come)));
+    if (spot[0] < -130 || spot[0] > W + 130 || spot[1] < -130 || spot[1] > 1210) continue;
     pool(ctx, spot[0] + 16, spot[1] + 22, h * 0.16, h * 0.14, 0.55);
-    robotT(ctx, ...spot, h, { who: SHELL.hall, lamp: MOONLAMP, angle: around + (dir * Math.PI) / 2, ph: (Math.abs(angle) * r * 1.2) / (0.56 * h) + i * 0.3, amp: 1, mind: 1, left: { to: [196, dir > 0 ? -70 : -96], pose: 'grab' }, right: { to: [196, dir > 0 ? 96 : 70], pose: 'grab' } });
+    const way = around + (dir * Math.PI) / 2;
+    const step = Math.floor((((Math.abs(angle) * r * 1.2) / (0.56 * h) + i * 0.3) % 1) * TOP.steps);
+    const side = Math.round(((Math.atan2(MOONLAMP[1] - spot[1], MOONLAMP[0] - spot[0]) - way) / TURN) * TOP.lamps);
+    ctx.save();
+    ctx.translate(...spot);
+    ctx.rotate(way);
+    ctx.scale(h / TOP.h, h / TOP.h);
+    ctx.drawImage(pusherT(dir, step, ((side % TOP.lamps) + TOP.lamps) % TOP.lamps), -TOP.box / 2, -TOP.box / 2, TOP.box, TOP.box);
+    ctx.restore();
   }
 }
 /** The camera climbs until it looks straight down on the disc */
@@ -719,7 +763,7 @@ const upAbove = (next) => ({
     const v = s2(u);
     const hub = { x: mix(FAST.x, PIT[0], v), y: mix(FAST.y, PIT[1], v), r: mix(FAST.r, PIT[2], v), flat: mix(FAST.flat, 1, s2(lin(0, 0.8, u))), thick: FAST.thick * (1 - v) };
     const open = s2(lin(0.42, 0.74, u));
-    if (open < 1) race(ctx, t, s, { hub: { ...hub, flat: Math.min(hub.flat, 0.97) }, late: u < 0.2 });
+    if (open < 1) race(ctx, t, s, { hub: { ...hub, flat: Math.min(hub.flat, 0.97) }, late: u < 0.2, off: lin(0.02, 0.46, u) }); // nobody may stand in the middle when it opens there
     if (u < 0.55) { // the late one stays behind in the sand
       ctx.save();
       ctx.translate(500 * v, 700 * v);
