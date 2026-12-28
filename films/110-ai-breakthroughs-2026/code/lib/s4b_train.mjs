@@ -124,13 +124,14 @@ export const ovalToWindow = way(0.45, 1.2, (ctx, u, { before, after, t, s, next 
   const [x, y, k] = ovalInFile(counterView(t, c), t, c);
   const w = 0.31 * k;
   const from = [[x - w / 2, y - w * 0.27], [x + w / 2, y - w * 0.2], [x + w / 2, y + w * 0.27], [x - w / 2, y + w * 0.2]];
-  form(ctx, ovalPts(x, y, w * 1.02, 60), rgba('#1c3346', s2(lin(0, 0.1, u)))); // where it lay, only the dark film is left
+  const onQuad4 = (q) => ovalPts(0.5, 0.5, 1, 96).map(([a, b]) => { const v = 0.5 + (b - 0.5) / RATIO; return [0, 1].map((i) => mix(mix(q[0][i], q[1][i], a), mix(q[3][i], q[2][i], a), v)); }); // the oval as flat as the quad on which it lies
+  form(ctx, onQuad4(from), rgba('#1c3346', s2(lin(0, 0.1, u)))); // where it lay, only the dark film is left
   const goal = windowQuad(0, t, when(next));
   const go = q4(lin(0, 0.72, u));
   const quad = from.map((p, i) => [mix(p[0], goal[i][0], go), mix(p[1], goal[i][1], go)]);
   const [cx, cy] = [0, 1].map((i) => quad.reduce((sum, p) => sum + p[i], 0) / 4);
   const wide = s2(lin(0.14, 0.74, u));
-  if (wide > 0) through(ctx, swelling(ovalPts(cx, cy, (quad[1][0] - quad[0][0]) * 0.98, 96), wide), sheet(3, (q) => trainScene(q, t, next, { without: go < 1 ? 0 : null, landed: go ** 4 })));
+  if (wide > 0) through(ctx, swelling(onQuad4(quad), wide), sheet(3, (q) => trainScene(q, t, next, { without: go < 1 ? 0 : null, landed: go ** 4 })));
   if (go < 1) {
     ctx.save();
     ctx.globalAlpha *= s2(lin(0, 0.08, u));

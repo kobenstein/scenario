@@ -26,7 +26,7 @@ const LAST = { eye: [-1.75, 1.62, 1.95], at: [2.9, 1.3, -0.1], f: 1080, cx: 900,
 /** The camera waits behind your shoulder, then it walks past the first back to the right */
 function view(t, m) {
   const u = q4(lin(m.b - 0.35, m.same + 0.35, t));
-  const drift = 0.42 * lin(m.same, m.c + 0.8, t) + 0.16 * lin(m.a - 0.4, m.b, t);
+  const drift = 0.56 * lin(m.same, m.c + 0.8, t) + 0.36 * lin(m.a - 0.4, m.b, t);
   const here = between(FIRST, LAST, u);
   return { u, cam: camera({ ...here, eye: [here.eye[0] + drift, here.eye[1], here.eye[2]] }) };
 }

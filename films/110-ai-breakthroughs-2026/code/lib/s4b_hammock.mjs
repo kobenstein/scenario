@@ -113,7 +113,7 @@ function letters(ctx, swing, snow) {
     type(ctx, NAME[i], -w / 2, SIZE * 0.35, { size: SIZE, color: '#fdf3e2' });
     ctx.restore();
   }
-  if (snow > 0) form(ctx, limb(Array.from({ length: 21 }, (_, i) => { const [x, y] = cord(0, mix(0.12, 0.88, i / 20), swing); return [x, y - 5]; }), [4, 13 * snow, 9 * snow, 15 * snow, 4], 60), '#ffffff', sh(700, 560, 740, 700, '#aebfdd', 0.6));
+  if (snow > 0) form(ctx, limb(Array.from({ length: 21 }, (_, i) => { const [x, y] = cord(0, mix(0.12, 0.88, i / 20), swing); return [x, y - 5]; }), [4, 13, 9, 15, 4].map((w) => w * snow), 60), '#ffffff', sh(700, 560, 740, 700, '#aebfdd', 0.6));
 }
 function cords(ctx, swing, which) {
   ctx.save();
@@ -174,7 +174,8 @@ function sleeper(ctx, t, swing, withBaby) {
   ctx.rotate(-Math.PI / 2 + Math.atan2(ay - y, ax - x) - Math.PI); // on his back, his head to the left
   scaled(ctx, 0, 0, 0.72, (c) => {
     personS(c, 0, 0, 1000, { ...FOUR[1], t, arms: 'none', bow: 0.42, nod: 0.3, turn: 0.9, l: 0.1, r: 1, sit: 0.3, shade: 0.8 });
-    if (withBaby > 0) scaled(c, 246, -574, 1.06 * withBaby, (q) => { q.rotate(0.44); baby(q, t); });
+    const slid = 1 - withBaby; // it slides over his legs into the cloth
+    if (slid < 1) scaled(c, 246 - 330 * slid ** 1.6, -574 + 330 * slid, 1.06, (q) => { q.rotate(0.44 + 0.5 * slid); baby(q, t); });
     arm(c, look, [128, -736], [mix(214, 296, withBaby), mix(-470, -520, withBaby)], { bend: 1, rim: 1, turn: mix(1.4, 0.7, withBaby) }); // his hand lies on its back
   });
   ctx.restore();
@@ -225,7 +226,7 @@ export function hammockScene(ctx, t, s, { bare = 0 } = {}) {
   falling(ctx, t, season, false);
   if (!bare) cords(ctx, swing, [0, 1, 2, 3, 4]);
   cloth(ctx, swing, false);
-  sleeper(ctx, t, swing, 1 - s2(lin(2.2, 2.7, season)));
+  sleeper(ctx, t, swing, 1 - lin(2.05, 2.8, season));
   cloth(ctx, swing, true);
   letters(ctx, swing, snow);
   // the second summer: the child comes on its own feet and leans into the word

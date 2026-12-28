@@ -130,7 +130,7 @@ function benchOnly(ctx, t) {
 const nearFan = (ctx, t, m) => ctx.drawImage(fan(), -190 + 10 * Math.sin(t * 0.5), 560 + 22 * s2(lin(m.a, m.e, t)), 760, 600);
 
 /** The camera comes closer all the time: how much larger the bench gets, and how far it glides */
-const PUSH = { zoom: 0.15, x: 40, y: 14 };
+const PUSH = { zoom: 0.24, x: 40, y: 14 };
 /** without = the card that is on its way and drawn by a transition */
 export function cards(ctx, t, s, { without = -1 } = {}) {
   const m = when(s);

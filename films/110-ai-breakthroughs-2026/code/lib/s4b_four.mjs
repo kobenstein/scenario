@@ -32,8 +32,9 @@ const eyeX = (t, m) => {
 };
 function view(t, m) {
   const low = s2(lin(m.sixteen - 0.6, m.sixteen + 1.3, t));
+  const closer = s2(lin(m.later - 0.2, m.sixteen + 0.4, t));
   const x = eyeX(t, m);
-  return camera({ eye: [x, mix(1.42, 0.95, low), DEEP], at: [x, mix(1.3, 1.72, low), 0], f: 1500, cx: 960, cy: 530 });
+  return camera({ eye: [x, mix(1.42, 0.95, low), DEEP - 0.62 * closer], at: [x, mix(1.3, 1.72, low), 0], f: 1500, cx: 960, cy: 530 });
 }
 /** Offset from the middle of the group, depth, height: the first one walks close to us */
 const PLACE = [{ x: 1.02, z: 2.35, h: 1.7 }, { x: 0.05, z: 0.75, h: 1.78 }, { x: -1.32, z: -0.2, h: 1.74 }, { x: -2.95, z: -1.2, h: 1.68 }];

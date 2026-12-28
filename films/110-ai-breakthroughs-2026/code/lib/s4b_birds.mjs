@@ -161,7 +161,7 @@ export function birdScene(ctx, t, s, { bare = 0, upTo = 100 } = {}) {
     ctx.save();
     ctx.globalAlpha *= a;
     ctx.drawImage(sky(which), -80, -80 - 40 * (1 - dawn) * which);
-    ctx.drawImage(clouds(which), -200 + drift * 3 + 12 * (t - m.a), 60, W + 400, 700);
+    ctx.drawImage(clouds(which), -200 - 18 * (t - m.a), 60, W + 400, 700);
     halo(ctx, LOW[0], LOW[1] + mix(30, -60, dawn), 620, which ? '#fff2c0' : '#ffc08a', 0.5, { grain: 0.2 });
     ctx.drawImage(hills(which), -80, 830 - 0.4 * drift, W + 160, 330);
     ctx.restore();
@@ -177,7 +177,7 @@ export function birdScene(ctx, t, s, { bare = 0, upTo = 100 } = {}) {
 }
 /** The slow way of the camera towards the wires: [right, down, larger], about the point EYE */
 const EYE = [420, 470];
-const swayAt = (t, m) => { const v = lin(m.a - 1, m.e + 1, t); return [-13 * v + 2 * osc(t, 1, 3), 8 * v, 1 + 0.09 * v]; };
+const swayAt = (t, m) => { const v = lin(m.a - 1, m.e + 1, t); return [-34 * v + 2 * osc(t, 1, 3), -30 * v, 1 + 0.15 * v]; };
 const swayed = ([x, y], t, m) => { const [dx, dy, k] = swayAt(t, m); return [EYE[0] + dx + (x - EYE[0]) * k, EYE[1] + dy + (y - EYE[1]) * k]; };
 function sway(ctx, t, m) {
   const [dx, dy, k] = swayAt(t, m);

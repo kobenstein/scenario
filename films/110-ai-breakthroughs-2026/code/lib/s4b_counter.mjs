@@ -18,7 +18,7 @@ const TOP = 1.06;
 const EDGE = [0.12, 1.02]; // left and right edge of the counter
 const BACK = -5.2;
 const LEFT = -3.6;
-const view = (push) => camera({ eye: [mix(1.04, 0.84, push), mix(2.02, 1.86, push), mix(2.12, 1.76, push)], at: [mix(-0.32, -0.2, push), 1.16, -1.2], f: 1180, cx: 900, cy: 470 });
+const view = (push) => camera({ eye: [mix(1.1, 0.78, push), mix(2.04, 1.88, push), mix(2.32, 1.76, push)], at: [mix(-0.32, -0.2, push), 1.16, -1.2], f: 1180, cx: 900, cy: 470 });
 
 /** One wall of tiles with a dark band: colour of the light on it runs along the wall */
 function walls(c, cam) {

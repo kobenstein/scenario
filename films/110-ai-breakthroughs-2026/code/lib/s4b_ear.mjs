@@ -138,7 +138,7 @@ function people(ctx, cam, t, m, leave = 0) {
   passing(1500, () => youListen(ctx, cam, t, m));
   passing(1750, () => him(ctx, cam, t, settle * (1 - 0.12 * wave), wave));
 }
-const push = (t, m) => { const v = VIEWS.listen; const u = lin(m.a - 0.6, m.clip + 0.8, t); return camera({ ...v, eye: [v.eye[0] - 0.05 * u, v.eye[1], v.eye[2] - 0.17 * u], at: [v.at[0] - 0.05 * u, v.at[1], v.at[2]] }); };
+const push = (t, m) => { const v = VIEWS.listen; const u = lin(m.a - 0.6, m.clip + 0.8, t); return camera({ ...v, eye: [v.eye[0] - 0.15 * u, v.eye[1], v.eye[2] + 0.06 - 0.3 * u], at: [v.at[0] - 0.15 * u, v.at[1], v.at[2]] }); };
 /** The scan is large here, so it says what it is */
 const labelled = (ctx, y = 866) => type(ctx, 'ILLUSTRATION', 1850, y, { size: 27, font: 'sans', weight: 500, sp: 3, align: 'right', color: '#dfe7f8', a: 0.85 });
 export function earScene(ctx, t, s, { alone = 0 } = {}) {
