@@ -6,7 +6,7 @@ import {
 import { hand, handAt, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { B, balloon, crew } from './balloon.mjs';
 import { field, folderAt, placeOf, TOP } from './files.mjs';
-import { AMBER, GOLD, WHO } from './look.mjs';
+import { GOLD, WHO } from './look.mjs';
 import { dawnSky, DEEP, HORIZON } from './s5_balloon.mjs';
 import { gloom, heard, inside, still, way } from './s5_parts.mjs';
 
@@ -44,10 +44,11 @@ const land = () => art('5 end field', W + 160, H + 120 - HORIZON, (c) => {
   c.restore();
   for (const { column, row, px, py, k } of LAMPS().toSorted((a, b) => b.row - a.row)) {
     const r = Math.max(17, k * 0.75);
-    halo(c, px, py + 0.1 * k, r * 3, AMBER.base, 0.42, { flat: 0.42, grain: 0.3 });
-    folderAt(c, S, column, row, { mood: 'dawn', gold: 0.22, open: 0.3 });
-    halo(c, px, py, r * 1.35, '#ffb14e', 0.7, { grain: 0.2 });
-    halo(c, px, py, r * 0.42, GOLD.light, 0.9, { grain: 0.05 });
+    // the same gold as in the open folders of S.01. It covers the violet of the dusk first: light that is only added to violet turns pink
+    halo(c, px, py + 0.16 * k, r * 2.7, '#a8641c', 0.72, { flat: 0.42, grain: 0.3, op: 'source-over' });
+    folderAt(c, S, column, row, { mood: 'late', gold: 1, open: 0.55 });
+    halo(c, px, py + 0.22 * k, r * 1.35, '#cc8420', 0.5, { grain: 0.2, op: 'source-over' }); // the light papers in it as well
+    halo(c, px, py, r * 0.32, GOLD.light, 0.9, { grain: 0 });
   }
 }, 1);
 /** Long clouds of gold, high above the end picture */
@@ -97,7 +98,7 @@ const painting = () => art('5 painting', SHEET.x1 - SHEET.x0, SHEET.y1 - SHEET.y
 }, 1);
 /** What lives on it: thirty lights, the rope, the balloon */
 function alive(ctx, t, m) {
-  for (const { px, py, k } of LAMPS()) halo(ctx, px, py, Math.max(30, k * 1.4), AMBER.base, 0.22 + osc(t, 0.12, px, 3), { grain: 0.1 }); // they only breathe
+  for (const { px, py, k } of LAMPS()) halo(ctx, px, py, Math.max(32, k * 1.3), '#b56a14', 0.24 + osc(t, 0.14, px, 3), { grain: 0.1 }); // they only breathe
   const [x, y] = flight(t, m.go);
   const free = t - m.go;
   // the rope: tight, then its end jumps off the ground and hangs down

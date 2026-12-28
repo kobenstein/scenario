@@ -79,6 +79,28 @@ function readingLight(c, t, m, off) {
   const tip = (up) => FROM.pt(1.5 - 0.39 * Math.cos(2.62), 1.5 + up * 0.25, 2.5 - 0.39 * Math.sin(2.62));
   form(c, [tip(1), [tip(1)[0] + 7, tip(1)[1] - 2], [tip(-1)[0] + 7, tip(-1)[1] + 2], tip(-1)], rgba('#e4f5ff', off * lin(0.9, 1, off))); // the edge of the glass
 }
+const SLICES = 0.84; // seconds for one stroke of her finger along the edge: two slices, one audible click
+/**
+ * What the doctor does in S.11, each 0..1: holds = her hand is at the edge of the screen, stroke = how far it has gone down along it, reads = she is turned to it
+ * aside = metres she stands further away from it, steps = ph and amp of the two steps with which she comes along
+ */
+function reading(t, m) {
+  const found = s2(lin(m.turns - 0.72, m.turns - 0.24, t));
+  const first = m.crinkle - 0.82; // the first click
+  const p = Math.max(0, t - first) / SLICES;
+  const down = p % 1;
+  const comes = lin(m.turns, m.turns + 1, t);
+  return {
+    holds: s2(lin(first - 0.55, first - 0.02, t)) * (1 - s2(lin(m.you - 0.05, m.you + 0.45, t))),
+    stroke: (s2(lin(0, 0.5, down)) - s2(lin(0.56, 1, down))) * (1 - found),
+    reads: s2(lin(first - 0.6, first, t)) * (1 - found),
+    aside: 0.33 * (1 - s2(comes)),
+    steps: { ph: comes, amp: 0.7 * Math.sin(Math.PI * comes) },
+  };
+}
+/** Her palm on its way from hanging to the edge, u 0..1, on a bow round her shoulder */
+const handWay = ([ax, ay], [bx, by], u) => [mix(ax, bx, u) - 46 * Math.sin(Math.PI * u), mix(ay, by, u) + 40 * Math.sin(Math.PI * u)];
+
 export function roomScene(ctx, t, s) {
   const m = times(s);
   const turns = lin(m.turns, m.you, t); // fromCouch eases it
@@ -105,28 +127,37 @@ export function roomScene(ctx, t, s) {
     if (blurred > 0) c.drawImage(soft('5 room far', W, H, (q) => fromCouch(q, 0, { swing: 1, on: 1, picture, press: PRESS }), 5, 2), 0, 0, W, H);
   });
 
-  // she stands beside the desk and pulls the screen round by its edge
-  const [fx, fy, high, paper] = [to[0] + (x - at[0]) * k, to[1] + (y - at[1]) * k, h * k, w * k];
-  const pulls = s2(lin(m.turns - 0.7, m.turns - 0.05, t)) * (1 - s2(lin(m.you - 0.05, m.you + 0.45, t)));
+  // she stands beside the desk with her hand at the edge of the screen and goes through the slices. Then she has seen something: she looks up at you, and pulls the screen round by its edge, two steps with it
+  const { holds, stroke, reads, aside, steps } = reading(t, m);
+  const lean = -26 * reads; // thousandths of her height
+  const [fx, fy, high, paper] = [to[0] + (x - at[0] + aside * FROM.k(HER.z)) * k, to[1] + (y - at[1]) * k, h * k, w * k];
+  const face = [to[0] + fx - (to[0] + (x - at[0]) * k) + (1.5 * lean * high) / 1000, to[1]];
   const lines = lin(m.write, m.write + 0.35, t);
   const settle = lin(m.write + 0.25, m.settled, t);
   const written = t < m.loose - 0.2;
   halo(ctx, fx, fy - 0.02 * high, 0.34 * high, '#081a20', 0.7, { flat: 0.25, op: 'source-over', grain: 0.2 });
-  const edge = FROM.pt(mix(1.86, 0.98, swing), mix(1.4, 1.44, swing), mix(2.62, 1.38, swing));
-  const [ex, ey] = [((edge[0] - x) / h) * 1000, ((edge[1] - y) / h) * 1000];
-  const reach = Math.min(1, 330 / Math.hypot(ex + 98, ey + 768));
-  const goal = [-98 + (ex + 98) * reach, -768 + (ey + 768) * reach];
-  doctor(ctx, fx, fy, high, { t, arms: 'none', sheet: null, l: mix(0.75, 1, swing), r: 0.15 });
+  const edge = FROM.pt(mix(1.845, 0.98, swing), mix(1.6, 1.44, swing) - 0.2 * stroke, mix(2.31, 1.38, swing));
+  const shoulder = [-98 + lean, -768];
+  const [ex, ey] = [((edge[0] - x - aside * FROM.k(HER.z)) / h) * 1000, ((edge[1] - y) / h) * 1000];
+  const reach = Math.min(1, 314 / Math.hypot(ex - shoulder[0], ey - shoulder[1]));
+  const goal = [shoulder[0] + (ex - shoulder[0]) * reach, shoulder[1] + (ey - shoulder[1]) * reach];
+  doctor(ctx, fx, fy, high, { t, arms: 'none', sheet: null, lean, turn: -0.7 * reads, l: mix(0.75, 1, swing), r: 0.15, ...steps });
   scaled(ctx, fx, fy, high / 1000, (c) => {
-    arm(c, WHO.doctor.look, [-98, -768], [mix(-122, goal[0], pulls), mix(-440, goal[1], pulls)], { bend: 1, rim: -1, lit: 0.8, turn: mix(1.5, -1.2, pulls) });
-    arm(c, WHO.doctor.look, [98, -768], [124, -440], { bend: -1, rim: 1, lit: 0.2, turn: 1.6 });
+    // hanging it is stretched, so its elbow may change sides there: lifted it points down
+    const palm = handWay([shoulder[0] - 24, -440], goal, holds);
+    arm(c, WHO.doctor.look, shoulder, palm, { bend: holds > 0 ? -1 : 1, rim: -1, lit: 0.8, turn: mix(1.5, 3.3, holds) });
+    arm(c, WHO.doctor.look, [98 + lean, -768], [124 + lean, -440], { bend: -1, rim: 1, lit: 0.2, turn: 1.6 });
   });
-  halo(ctx, to[0] + 0.1 * paper, to[1] + 0.12 * paper, 0.95 * paper, '#51536e', 0.5, { op: 'source-over', grain: 0.4 }); // the page throws its shadow on her coat
-  page(ctx, ...to, paper, { t, settle, word: 'NORMAL', size: SIZE, lines: written ? lines : 0, twitch: 0.8, light: [-0.85, -0.4] });
-  if (!written) looseLetters(ctx, ...to, paper, t, m);
+  ctx.save(); // while she looks at the screen the page is turned to it, and we see less of its width
+  ctx.translate(face[0], 0);
+  ctx.scale(1 - 0.26 * reads, 1);
+  halo(ctx, 0.1 * paper, face[1] + 0.12 * paper, 0.95 * paper, '#51536e', 0.5, { op: 'source-over', grain: 0.4 }); // the page throws its shadow on her coat
+  page(ctx, 0, face[1], paper, { t, settle, word: 'NORMAL', size: SIZE, lines: written ? lines : 0, twitch: 0.8, light: [-0.85, -0.4] });
+  if (!written) looseLetters(ctx, 0, face[1], paper, t, m);
+  ctx.restore();
   if (near < 0.7) {
     zoomed((c) => {
-      hands(c, t, rustle, swing);
+      hands(c, t, Math.min(1, 2.1 * rustle), swing);
       halo(c, 960, 960, 900, '#d7ecff', 0.34 * swing, { flat: 0.45, grain: 0.3 }); // its light lies on you now
     });
   }

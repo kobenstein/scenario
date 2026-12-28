@@ -1,6 +1,6 @@
 // S.01 and S.02: the files at night once more. This time you turn round, and the gold falls on you from the front. Then the thirty place numbers stand there in a row, and in one after the other a small light goes on.
 import {
-  art, clamp, form, H, halo, lin, memo, mix, mixHex, osc, personF, personT, prng, q4, rgba, s2, scaled, sh, stage, W, xo,
+  art, canvas, clamp, form, freeze, H, halo, lin, memo, mix, mixHex, osc, personF, personT, prng, q4, rgba, s2, scaled, sh, stage, W, xo,
 } from '../../../../bausatz/index.mjs';
 import { hand, handAt } from '../../../../bausatz/hands.mjs';
 import { field, GRID, heaven, MOOD } from './files.mjs';
@@ -118,35 +118,63 @@ function yourHand(ctx, t, down) {
 }
 
 // ── S.02 ── the row winds from the thirty in front of us up the slope to the one, in four bends that keep clear of each other
-/** One bend: the numbers from … to, between which two edges they share the room, y of their feet and their height at both ends */
+/**
+ * One bend: the numbers from … to, between which two edges they share the room, y of their feet and their height at both ends.
+ * step = px by which every second one stands further back or further in front, like stones across a brook: two numbers of the same stuff at the same height are read as one, 20 and 21 as a year
+ * wide = { n: how many times the usual gap is left between n and n − 1 }
+ */
 const BENDS = [
   { from: 30, to: 30, edges: [62, 738], y: [948, 948], h: [640, 640] },
   { from: 29, to: 27, edges: [816, 1784], y: [852, 768], h: [276, 206] },
-  { from: 26, to: 20, edges: [1784, 822], y: [588, 494], h: [118, 90] },
-  { from: 19, to: 12, edges: [816, 1784], y: [368, 376], h: [92, 82] },
-  { from: 11, to: 1, edges: [1776, 850], y: [246, 214], h: [70, 58] },
+  { from: 26, to: 20, edges: [1788, 796], y: [554, 500], h: [108, 92], step: 23, wide: { 21: 2.6, 22: 1.7 } },
+  { from: 19, to: 12, edges: [816, 1784], y: [364, 372], h: [88, 80], step: -13, wide: { 19: 2.4 } },
+  { from: 11, to: 1, edges: [1776, 850], y: [242, 214], h: [68, 58], step: 7 },
 ];
-const NARROW = { 27: 0.5, 16: 0.86, 9: 0.9, 6: 0.86 }; // the number plate is three times as wide as the others, so it stands lower
-/** Where all thirty stand: { n, x, y, h }. In one bend the gaps between their real widths are all the same */
-const PLACES = () => memo('5 row of numbers', () => BENDS.flatMap(({ from, to, edges: [a, b], y, h }) => {
+const NARROW = { 27: 0.5, 24: 0.86, 21: 0.84, 16: 0.86, 9: 0.9, 6: 0.86 }; // the number plate is three times as wide as the others, so it stands lower
+/** Where all thirty stand: { n, x, y, h }. The gaps are measured between their real widths */
+const PLACES = () => memo('5 row of numbers', () => BENDS.flatMap(({ from, to, edges: [a, b], y, h, step = 0, wide = {} }) => {
   const list = Array.from({ length: from - to + 1 }, (_, i) => {
     const n = from - i;
     const share = from === to ? 0 : i / (from - to);
     const high = mix(h[0], h[1], share);
     const one = numberSprite(n, 160);
     const k = (high * (NARROW[n] ?? 1)) / one.h;
-    return { n, h: high, y: mix(y[0], y[1], share), left: (one.foot[0] - one.left) * k, right: (one.right - one.foot[0]) * k };
+    return { n, h: high, y: mix(y[0], y[1], share) + step * (i % 2 ? -1 : 1), left: (one.foot[0] - one.left) * k, right: (one.right - one.foot[0]) * k };
   });
   if (from === to) return [{ ...list[0], x: 400 }];
   const side = Math.sign(b - a);
-  const gap = (Math.abs(b - a) - list.reduce((sum, { left, right }) => sum + left + right, 0)) / (list.length - 1);
+  const after = ({ n }) => (n === to ? 0 : wide[n] ?? 1);
+  const gap = (Math.abs(b - a) - list.reduce((sum, { left, right }) => sum + left + right, 0)) / list.reduce((sum, one) => sum + after(one), 0);
   let edge = a;
   return list.map((one) => {
     const x = edge + side * (side > 0 ? one.left : one.right);
-    edge += side * (one.left + one.right + gap);
+    edge += side * (one.left + one.right + gap * after(one));
     return { ...one, x };
   });
 }));
+/** The number as a dark shape without light, for its shadow */
+const darkNumber = (n) => memo(`5 dark number ${n}`, () => {
+  const { picture } = numberSprite(n, 160);
+  const [flat, c] = canvas(picture.width, picture.height);
+  c.drawImage(picture, 0, 0);
+  c.globalCompositeOperation = 'source-in';
+  c.fillStyle = '#02030f';
+  c.fillRect(0, 0, flat.width, flat.height);
+  return freeze(flat);
+});
+/** The shadows of all of them on the files: the light stands far behind them on the right, so they fall towards us and to the left */
+const shadows = () => art('5 number shadows', W, H + 200, (c) => {
+  for (const { n, x, y, h } of [...PLACES()].reverse()) {
+    const { foot, h: own } = numberSprite(n, 160);
+    const k = (h * (NARROW[n] ?? 1)) / own;
+    c.save();
+    c.translate(x, y - 0.015 * h);
+    c.transform(1, 0, 0.55, -0.5, 0, 0); // laid down before its feet
+    c.globalAlpha = 0.62;
+    c.drawImage(darkNumber(n), -foot[0] * k, -foot[1] * k, 576 * k, 224 * k);
+    c.restore();
+  }
+}, 1);
 
 const listed = (s) => {
   const w = heard(s);
@@ -207,6 +235,7 @@ export function numbersScene(ctx, t, s, { left = 1 } = {}) {
   ctx.scale(zoom, zoom);
   ctx.translate(-400 - 14 * u, -620);
   ctx.drawImage(ground(), 0, 0);
+  ctx.drawImage(shadows(), 0, 0);
   const all = PLACES();
   for (let i = 29; i >= 0; i--) {
     const { n, x, y, h } = all[i];
