@@ -4,7 +4,7 @@ import {
   art, blob, flatLook, form, H, halo, lin, limb, memo, mix, osc, personF, prng, q4, rgba, s2, scaled, sh, trace, type, W, words,
 } from '../../../../bausatz/index.mjs';
 import { hand, handPath, POSE, mixPose } from '../../../../bausatz/hands.mjs';
-import { birdScene, drawBird, lastBirds } from './s4b_birds.mjs';
+import { birdScene, drawBird, lastBirds, sittingBirds } from './s4b_birds.mjs';
 import { GOLD, WHO } from './look.mjs';
 import { between, camera, gloom, hair, onWallQuad, quadMap, ROUND, shadowOn, sheet, turnBy, way } from './s4b_parts.mjs';
 import { scan, spotPts } from './scan.mjs';
@@ -274,11 +274,14 @@ export const birdsToBall = way(0.4, 1.3, (ctx, u, { before, after, t, s, next })
   const [bx, by] = [BALL.x - 12, BALL.y - 4];
   const sorted = lastBirds(t, s);
   let arrived = 0;
+  const leaves = (i) => 0.07 + 0.0042 * ((i * 17) % 44); // each sits until its own moment, never two of the same bird
+  sittingBirds(ctx, t, s, (i) => u <= leaves(i));
   for (const [i, [x, y, size]] of sorted.entries()) {
-    const v = lin(0.02 + 0.004 * i, 0.44 + 0.0045 * i, u);
+    if (u <= leaves(i)) continue;
+    const v = lin(leaves(i), 0.44 + 0.0045 * i, u);
     if (v >= 1) { arrived++; continue; }
     const e = v * v * (3 - 2 * v);
-    const [px, py] = [mix(x, bx, e) + 120 * Math.sin(Math.PI * e) * Math.sin(i * 2.4), mix(y, by, e) - 130 * Math.sin(Math.PI * e)];
+    const [px, py] = [mix(x, bx, e) + 120 * Math.sin(Math.PI * e) * Math.sin(i * 2.4), mix(y - 40 * size, by, e) - 130 * Math.sin(Math.PI * e)];
     scaled(ctx, px, py, size * (1 - 0.25 * e), (c) => drawBird(c, Math.sin(v * 26 + i)), -0.3, bx < x);
   }
   if (arrived && u < 0.97) ball(ctx, bx, by, BALL.r * (0.25 + 0.75 * s2(arrived / sorted.length)), 3 * (1 - lin(0.4, 0.9, u)));

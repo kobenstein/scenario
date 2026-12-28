@@ -19,13 +19,14 @@ Zeiten in Filmsekunden. Seite = wo es im Bild ist. Dieser Teil handelt von Krebs
 | 4.32 | 1069.9 | sie klappt auf | Pappe, Papier | mittel | vorn |
 | 4.32 | 1071.5 | der Mensch mit dem Rad | Fahrradfreilauf, Röhren summen | leise | links |
 | 4.33 | 1073.3 bis 1076.0 | der Zug fährt vorbei, in jedem Fenster ein Scan | Räder über Schienenstöße, ein Fenster je Sekunde | kräftig | links hinten nach rechts vorn |
+| 4.34 | 1075.9 bis 1076.8 | die Wand des Zugs geht wie eine Zugtür auf, dahinter liegt der Flur | Zugtür gleitet, der Fahrlärm bleibt draußen | kräftig | rechts nach breit |
 | 4.34 | 1076.4 bis 1080.5 | die vier gehen den Flur entlang | vier Paar Schuhe auf Linoleum, versetzt | mittel | rechts nach links |
 | 4.34 | „later turned“ 1078.6 | Schiebetür, hinaus auf die Straße | Schiebetür, dann Abendluft | mittel | links |
 | 4.35 | „four“ 1082.2 | in drei von vier Manteltaschen glimmt es | drei kleine Streichhölzer, ohne Zischen | leise | links nach rechts |
 | 4.35 | „about sixteen“ 1084.2 bis 1086.6 | sechzehn Monde ziehen über den Himmel | sechzehn weiche Tropfen auf Glas, gleichmäßig | leise | links nach rechts |
 | 4.36 | 1087.9 bis 1090.2 | Sommer, Herbst, Winter, Sommer über der Hängematte | Laub grün, Laub trocken, Schnee dämpft alles, Laub grün | mittel | breit |
 | 4.36 | durchgehend | die Hängematte schaukelt | Seil knarrt an Rinde | leise | Mitte |
-| 4.37 | 1091.2 bis 1092.4 | die Seile werden Drähte, hundert Vögel sitzen darauf | Draht summt, viele kleine Krallen | mittel | breit |
+| 4.37 | 1091.2 bis 1092.4 | die Seile werden Drähte, ab 1091.7 landen hundert Vögel einzeln darauf | Draht summt, viele Flügel, dann kleine Krallen | mittel | breit |
 | 4.38 | 1096.0 bis 1098.0 | es wird Nacht und wieder Morgen, drei sind da | Wind im Draht, dann drei einzelne Vogelstimmen | leise | Mitte |
 | 4.39 | „early“ 1100.2 bis 1103.2 | es kommen immer mehr, bis es 44 sind | Flügel aus allen Richtungen, Morgenchor wächst | kräftig | breit |
 | 4.40 | 1104.2 bis 1105.5 | die Vögel drängen sich zu einer Papierkugel | Flügel werden Papierknistern | mittel | breit nach rechts oben |
@@ -35,13 +36,14 @@ Zeiten in Filmsekunden. Seite = wo es im Bild ist. Dieser Teil handelt von Krebs
 | 4.42 | 1113.3 bis 1115.0 | du streichst das Blatt auf dem Knie glatt | Papier, Handfläche, zweimal | mittel | vorn |
 | 4.43 | 1115.6 bis 1122.0 | der Radiologe hält sein Ohr an die Scan-Wand | großer Raum, Glas brummt sehr leise | leise | links |
 | 4.44 | 1122.5 bis 1133.0 | Interview C8 | nichts, nur seine Stimme | keine | Mitte |
+| 4.45 | 1133.1 bis 1134.0 | der Rahmen des Interviews wird hell und ist wieder die Scan-Wand | weicher Luftzug, Glas brummt wieder | leise | rechts nach links |
 | 4.45 | „whisper“ 1135.3 | die Zeile zittert an der Wand | ein Flüstern ohne Wörter, wie Seide | leise | rechts nach links |
 | 4.46 | 1136.0 bis 1138.6 | die Zeile ist das Band zwischen zwei Spulen | Tonband läuft, Spule quietscht einmal je Umdrehung | mittel | links und rechts |
-| 4.47 | 1138.8 bis 1139.8 | die Spulen kippen nach vorn und sind Zelteingänge | Reißverschluss, Zeltstoff bläht sich | mittel | links und Mitte |
+| 4.47 | 1138.8 bis 1139.6 | die Spulen rollen hinüber und sind Zelteingänge | Rad rollt über Holz, dann über Gras, Zeltstoff bläht sich | mittel | links und Mitte |
 | 4.47 | 1139.5 bis 1142.0 | fünf Zelte, die Zeile lauscht an jedem | Schnarchen in vier Tonlagen, Grillen, Käuzchen | mittel, lustig | links nach rechts |
 | 4.47 | „wasn't there“ 1142.3 | das fünfte Zelt leuchtet auf, jemand sitzt aufrecht | Schnarchen reißt ab, Schalterklick | mittel | Mitte |
 | 4.47 | 1142.5 bis 1143.8 | ein Igel frisst einen Wurm und schaut nicht auf | Schmatzen | leise, lustig | rechts |
-| 4.48 | 1144.0 bis 1146.6 | Kamera steigt, Lampen gehen an bis zum Horizont | viele kleine Klicks, werden zu Regen auf Zeltstoff | mittel | Mitte nach breit |
+| 4.48 | 1144.6 bis 1146.6 | Kamera steigt, ein Zelt nach dem anderen klappt auf, bis zum Horizont | viele kleine Klicks, werden zu Regen auf Zeltstoff | mittel | Mitte nach breit |
 | 4.49 | 1148.5 bis 1149.6 | ein Zelt wird der Lichtkegel der Schreibtischlampe | Lampe klickt an, Raum wird klein und trocken | mittel | rechts |
 | 4.49 | „raise“ 1149.7 | die Zeile stellt sich auf und meldet sich | dieselbe Glasseite, ein kurzer Ton nach oben | leise | rechts |
 | 4.49 | 1151.0 bis 1152.0 | die Mappe gleitet zu dir | Karton auf Holz | mittel | hinten nach vorn |

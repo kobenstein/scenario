@@ -49,7 +49,15 @@ Quergelesen: von oben 4.28, 4.31, 4.42, 4.48, 4.49. Von unten 4.29, 4.33, 4.36, 
 - 4.43 auf 4.44: die Wand wird so hell, dass die beiden davor im Licht verschwinden, dann ist sie der Rahmen des Clips.
 - 4.46 auf 4.47: die beiden Spulen selbst rollen hinüber, das Dunkel öffnet sich von der Nabe her, der Rand nimmt die Farbe des Zelts an, dann kommen die Socken heraus.
 - 4.47 auf 4.48: beim Aufstieg klappen die Zelte einzeln auf, die Tannen werden von oben gesehen kürzer.
+- 4.39 auf 4.40: jeder der 44 Vögel sitzt, bis er selbst abfliegt. Vorher standen sie kurz doppelt da.
+- 4.42 auf 4.43: der Radiologe kommt mit der Drehung von rechts ins Bild, er blendet nicht mehr ein.
+- 4.44 auf 4.45: der Rahmen des Clips wird hell und ist wieder die Wand. `fromClip` muss im Bausatz ein fertiges Objekt sein ({ k, lead, dur, fn }), eine Funktion wird dort still übergangen und es gibt einen harten Schnitt.
+- 4.52: RESULTS schreibt sich Buchstabe für Buchstabe.
 - `way` in `s4b_parts.mjs` ist eine eigene Fassung: die ersten und letzten 7 % gehen weich in genau das alte und das neue Bild.
+
+## Stand
+Alle 31 Zeilen gebaut, beide Prüfungen über den ganzen Teil gelaufen, Bögen und Übergänge angesehen. Bereit für Runde 1 der Kritik.
+Offen: Helligkeit im Mittel 104 (Ziel 79 bis 90), Bewegung im Median 0,76 (Ziel ab 0,8), 4.30 steht nur 1,5 s frei. Zeit je Bild nur auf dem geteilten Rechner gemessen. `cards`, `gate` und das Ende von `parts` habe ich am Anfang teils per Skript geändert.
 
 ## Letztes Bild von 4.55 (1180,3 s, 1920 × 1080), für S.01
 Der Auftrag für S.01: der Boden des Sprechzimmers furcht sich zu Reihen, die Wände fallen weg.

@@ -204,6 +204,15 @@ export const lastBirds = (t, s) => {
   return [...STAY, ...RETURN].map((i) => { const b = BIRDS[i]; return [...swayed(wire(b.k, b.u, t), t, m), sizeAt(b.u) * 0.62 * b.plump * larger]; });
 };
 export const drawBird = (c, beat, light = '#fff0c8') => flying(c, beat, light);
+/** Those of the forty-four that still sit. waits(place) says it for each place in lastBirds() */
+export function sittingBirds(ctx, t, s, waits) {
+  const m = when(s);
+  const order = [...STAY, ...RETURN];
+  ctx.save();
+  sway(ctx, t, m);
+  birds(ctx, t, m, '#fff0c8', (i) => { const place = order.indexOf(i); return place >= 0 && waits(place) ? 1 : 0; });
+  ctx.restore();
+}
 
 // ── 4.36 ⇒ 4.37: the camera looks up, the cords of the hammock are pulled straight and are the five wires ──
 export const cordsToWires = way(0.35, 1.25, (ctx, u, { before, after, t, s, next }) => {

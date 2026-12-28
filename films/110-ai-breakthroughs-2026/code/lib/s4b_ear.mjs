@@ -246,7 +246,13 @@ export const paperToWall = way(0.35, 1.2, (ctx, u, { before, after, t, s, next }
     ctx.drawImage(sheet(1, (c) => onWallQuad(c, wallPicture(), quad)), 0, 0);
     ctx.restore();
   }
-  if (u > 0.76) { ctx.save(); ctx.globalAlpha *= s2(lin(0.76, 1, u)); ctx.drawImage(sheet(3, after), 0, 0); ctx.restore(); }
+  if (u >= HALF) { // he already stands there and comes into the picture from the right while we turn
+    ctx.save();
+    ctx.translate(1300 * (1 - s2(lin(HALF, 0.82, u))), 0);
+    people(ctx, cam, t, m);
+    ctx.restore();
+  }
+  if (u > 0.82) { ctx.save(); ctx.globalAlpha *= s2(lin(0.82, 1, u)); ctx.drawImage(sheet(3, after), 0, 0); ctx.restore(); }
   return null;
 });
 export const whenEar = when;

@@ -98,12 +98,13 @@ function scrawl(c, x, y, w, seed, to = 1) {
   if (to > 0) form(c, limb(shown, shown.map(() => 2.3), shown.length * 4), '#2f3a6e');
   return shown.at(-1);
 }
-const list = (names, title) => art(`4b study list ${names} ${title}`, PW, PH, (c) => {
+/** names = how many have signed · letters = how much of RESULTS is written */
+const list = (names, letters) => art(`4b study list ${names} ${letters}`, PW, PH, (c) => {
   form(c, [[0, 0], [PW, 0], [PW, PH], [0, PH]], '#fffaf0', sh(PW, PH * 0.5, PW * 0.3, PH * 0.2, '#e3cfc6', 0.45));
   form(c, [[24, 118], [PW - 24, 118], [PW - 24, 124], [24, 124]], '#2c5f68');
   form(c, [[PW * COLUMN, 40], [PW * COLUMN + 4, 40], [PW * COLUMN + 4, PH], [PW * COLUMN, PH]], '#a9bcc0');
   type(c, 'NAME', 74, 100, { size: 44, font: 'sans', weight: 700, color: '#2c5f68' });
-  if (title) type(c, 'RESULTS', PW * COLUMN + 16, 100, { size: 43, font: 'sans', weight: 800, color: '#2c5f68' });
+  if (letters) type(c, 'RESULTS'.slice(0, letters), PW * COLUMN + 16, 100, { size: 43, font: 'sans', weight: 800, color: '#2c5f68' });
   for (let i = 0; i < 31; i++) {
     const y = 124 + (i + 1) * ROW * PAPER.perM;
     form(c, [[24, y], [PW - 24, y], [PW - 24, y + 2.5], [24, y + 2.5]], '#b9c6c8');
@@ -112,7 +113,7 @@ const list = (names, title) => art(`4b study list ${names} ${title}`, PW, PH, (c
   }
 }, 1);
 const [lineX, lineY] = [PAPER.x0 + 78 / PAPER.perM, PAPER.y1 - (124 + ROW * PAPER.perM - 14) / PAPER.perM];
-function clipboard(ctx, cam, t, { names = 0, title = false, signed = 0, blank = false, tail = 1 } = {}) {
+function clipboard(ctx, cam, t, { names = 0, letters = 0, signed = 0, blank = false, tail = 1 } = {}) {
   const { face, sh: light } = cam;
   const { x0, x1, y0, y1 } = BOARD;
   face(ctx, [[x0 + 0.07, y1 - 0.05, 0.004], [x1 + 0.1, y1 - 0.05, 0.004], [x1 + 0.1, y0 - 0.08, 0.004], [x0 + 0.07, y0 - 0.08, 0.004]], 'rgba(74,40,66,0.5)');
@@ -124,7 +125,7 @@ function clipboard(ctx, cam, t, { names = 0, title = false, signed = 0, blank = 
   });
   block(cam, [x0, x1, y0, y1, 0, 0.03], (name, points) => face(ctx, points, name === 'front' ? '#a8714a' : '#6d4336', ...(name === 'front' ? [light([x0, y1, 0], [x1, y0 + 0.3, 0], '#ffdcae', 0.65)] : [])));
   const cut = (PAPER.y1 - 1.1) / PAPER.y1; // what the flying sheet does not cover: the tail that unrolls down to the ground
-  if (!blank || tail > 0) laid(ctx, cam, list(names, title), [PAPER.x0, PAPER.y1, 0.036], [PAPER.x1 - PAPER.x0, 0, 0], [0, -PAPER.y1, 0], { nu: 8, nv: 20, from: [0, blank ? cut : 0], to: [1, mix(cut, 1, tail)] });
+  if (!blank || tail > 0) laid(ctx, cam, list(names, letters), [PAPER.x0, PAPER.y1, 0.036], [PAPER.x1 - PAPER.x0, 0, 0], [0, -PAPER.y1, 0], { nu: 8, nv: 20, from: [0, blank ? cut : 0], to: [1, mix(cut, 1, tail)] });
   if (tail > 0 && tail < 1) { // its roll on the way down
     const y = PAPER.y1 * (1 - mix(cut, 1, tail));
     face(ctx, [[PAPER.x0, y + 0.03, 0.06], [PAPER.x1, y + 0.03, 0.06], [PAPER.x1, y - 0.03, 0.06], [PAPER.x0, y - 0.03, 0.06]], '#f3e6da', light([PAPER.x0, y + 0.04, 0.06], [PAPER.x0, y - 0.02, 0.06], '#ffffff', 0.7), light([PAPER.x0, y - 0.04, 0.06], [PAPER.x0, y + 0.01, 0.06], '#b893a0', 0.6));
@@ -429,11 +430,12 @@ function steam(ctx, cam, t, m) {
 
 // ── 4.52: close to the list. One column is empty, the pencil swings on its string ──
 const nearCam = (t, m) => { const u = s2(lin(m.c - 0.6, m.e + 0.4, t)); return camera({ eye: [mix(0.4, 0.5, u), mix(1.58, 1.62, u), mix(1.12, 0.96, u)], at: [mix(0.53, 0.56, u), mix(1.6, 1.63, u), 0], f: 1300, cx: 960, cy: 540 }); };
+const written = (t, m) => Math.round(7 * lin(m.results - 0.14, m.results + 0.2, t)); // RESULTS, letter by letter
 export function resultsScene(ctx, t, s, { board = true } = {}) {
   const m = when(s);
   const cam = nearCam(t, m);
   wall(ctx, cam);
-  clipboard(ctx, cam, t, { names: 9, title: t > m.results - 0.12, blank: !board });
+  clipboard(ctx, cam, t, { names: 9, letters: written(t, m), blank: !board });
   if (board) {
     ctx.save();
     const [sx, sy, sk] = cam.put([-0.2, 2.06, 0.04]);
@@ -482,7 +484,7 @@ export const fileToList = ({ quad, page, scene }) => way(0.42, 1.2, (ctx, u, { b
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const m = when(next);
-  const picture = list(0, false);
+  const picture = list(0, 0);
   fly(ctx, u, { from: quad(t, s), to: boardQuad(studyCam(t, m)), a: page(), b: picture, cropB: listCrop(picture), before: sheet(2, (c) => scene(c, t, s, { page: 0 })), after: sheet(3, (c) => studyScene(c, t, next, { board: false })) });
   return null;
 });
@@ -493,7 +495,7 @@ export const freshToList = way(0.82, 0.92, (ctx, u, { before, after, t, s, next 
   const m = when(next);
   const z0 = -SHEET.d + outAt(t, when(s)) * (SHEET.d + 0.09);
   const from = quadOf(deviceCam(t, when(s)), [[-SHEET.w / 2, TRAY + 0.014, z0], [SHEET.w / 2, TRAY + 0.014, z0], [SHEET.w / 2, TRAY + 0.014, z0 + SHEET.d], [-SHEET.w / 2, TRAY + 0.014, z0 + SHEET.d]]);
-  const picture = list(9, t > m.results - 0.12);
+  const picture = list(9, written(t, m));
   fly(ctx, u, { from, to: boardQuad(nearCam(t, m)), a: freshPicture(), b: picture, cropB: listCrop(picture), before: sheet(2, (c) => deviceScene(c, t, s, { paper: false })), after: sheet(3, (c) => resultsScene(c, t, next, { board: false })) });
   return null;
 });
