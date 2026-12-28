@@ -194,16 +194,26 @@ class Sperre(unittest.TestCase):
         self.p.agent('Szene neu bauen', code(2), effort=STUFE); self.datei('code/scenes/a.mjs', code(2)); self.assertIn('nicht geprüft: code/lib/alt.mjs', self.lauf('--anfang', sagt='FREI: 3 Datei(en)'))
 
     def test_film_ausnahme_gilt_nur_fuer_diesen_film_und_nie_fuer_den_bausatz(self):
-        self.p.agent('Szene bauen', code(1), effort=STUFE); self.p.agent('Szene 2 bauen', code(2), effort='high'); self.p.agent('Szene 3 bauen', code(3), effort='medium')
-        self.datei('code/scenes/a.mjs', code(1)); self.datei('code/scenes/b.mjs', code(2)); self.lauf('--anfang', endet=2, sagt='Denkstufe high')
-        ziel = self.repo / 'regeln/modell.json'; mit = lambda nr: ziel.write_text(json.dumps({**CFG, 'film_ausnahmen': {nr: {'auch_denkstufen': ['high']}}}), encoding='utf-8')
-        mit('2'); self.lauf('--anfang', endet=2, sagt='Denkstufe high')
-        mit('1'); self.datei('code/scenes/c.mjs', code(3)); self.lauf('--anfang', endet=2, sagt='Denkstufe medium'); (self.film / 'code/scenes/c.mjs').unlink()
-        self.lauf('--anfang', sagt=f'Denkstufe {STUFE} oder high entstanden'); self.lauf(stufe='high', sagt='unverändert seit dem Nachweis')
+        self.p.agent('Szene bauen', code(1), effort=STUFE); self.p.agent('Szene 2 bauen', code(2), effort='medium'); self.p.agent('Szene 3 bauen', code(3), effort='low')
+        self.datei('code/scenes/a.mjs', code(1)); self.datei('code/scenes/b.mjs', code(2)); self.lauf('--anfang', endet=2, sagt='Denkstufe medium')
+        ziel = self.repo / 'regeln/modell.json'; mit = lambda nr: ziel.write_text(json.dumps({**CFG, 'film_ausnahmen': {nr: {'auch_denkstufen': ['medium']}}}), encoding='utf-8')
+        mit('2'); self.lauf('--anfang', endet=2, sagt='Denkstufe medium')
+        mit('1'); self.datei('code/scenes/c.mjs', code(3)); self.lauf('--anfang', endet=2, sagt='Denkstufe low'); (self.film / 'code/scenes/c.mjs').unlink()
+        self.lauf('--anfang', sagt=f'Denkstufe {' oder '.join([STUFE, *CFG.get('auch_denkstufen', [])])} oder medium entstanden'); self.lauf(stufe='medium', sagt='unverändert seit dem Nachweis')
         self.datei('code/film.mjs', "import '../../../bausatz/figur.mjs';\nexport const build = () => import('./scenes/a.mjs');\n"); self.datei('../../bausatz/figur.mjs', code(5, 'figur'))
-        self.p.agent('Bausatz schreiben', code(5, 'figur'), effort='high'); self.lauf('--anfang', endet=2, sagt='bausatz/figur.mjs')
+        self.p.agent('Bausatz schreiben', code(5, 'figur'), effort='medium'); self.lauf('--anfang', endet=2, sagt='bausatz/figur.mjs')
         (self.repo / 'bausatz/figur.mjs').unlink(); self.datei('code/film.mjs', "export const build = () => import('./scenes/a.mjs');\n")
-        mit('2'); self.lauf('--anfang', endet=2, sagt='Denkstufe high')
+        mit('2'); self.lauf('--anfang', endet=2, sagt='Denkstufe medium')
+
+    def test_fruehere_denkstufe_bleibt_ueberall_gueltig(self):
+        ziel = self.repo / 'regeln/modell.json'; mit = lambda **neu: ziel.write_text(json.dumps({**CFG, 'film_ausnahmen': {}, **neu}), encoding='utf-8')
+        mit(denkstufe='max', auch_denkstufen=[]); self.p.agent('Szene bauen', code(1), effort='max'); self.p.agent('Bausatz schreiben', code(5, 'figur'), effort='max'); self.p.misst('max')
+        self.datei('code/film.mjs', "import '../../../bausatz/figur.mjs';\nexport const build = () => import('./scenes/a.mjs');\n"); self.datei('../../bausatz/figur.mjs', code(5, 'figur')); self.datei('code/scenes/a.mjs', code(1))
+        self.lauf('--anfang', stufe='max', sagt='Denkstufe max entstanden')
+        mit(denkstufe='high', auch_denkstufen=[]); self.lauf('--anfang', stufe='high', endet=2, sagt='Denkstufe max')
+        mit(denkstufe='high', auch_denkstufen=['max']); self.lauf(stufe='high', sagt='unverändert seit dem Nachweis')
+        (self.film / 'modell-nachweis.json').unlink(); self.p.agent('Szene 2 bauen', code(2), effort='high'); self.datei('code/scenes/b.mjs', code(2)); self.p.misst('high')
+        self.lauf('--anfang', stufe='high', sagt='Denkstufe high oder max entstanden')
 
     def test_ohne_sitzung_und_ohne_nachweis(self): self.datei('code/scenes/a.mjs', code(1)); self.lauf(sitzung=None, endet=3, sagt='keine Claude-Sitzung')
 
