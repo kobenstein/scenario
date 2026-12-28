@@ -270,7 +270,7 @@ export const againTimes = (s) => ({ start: s.a, end: s.b, pour: s.a - 0.1, meet:
 const CLOSE = { eye: [0.8, 1.2, 3.35], at: [0.5, 1.02, 0], f: 1200, cy: 452 };
 /** The four corners of the wet stripe on the screen, up to `top` metres */
 export const stripeAt = (t, when, top = 2.4) => { const cam = closeView(t, when); return [[leftOf(LAST), top], [leftOf(LAST + 1), top], [leftOf(LAST + 1), 0.12], [leftOf(LAST), 0.12]].map(([X, Y]) => cam.put([X, Y, 0]).slice(0, 2)); };
-const closeView = (t, when) => { const u = lin(when.start - 0.6, when.end + 0.6, t); return camera({ ...CLOSE, eye: [CLOSE.eye[0] - 0.16 * u, CLOSE.eye[1] + 0.05 * u, CLOSE.eye[2] - 0.34 * u] }); };
+const closeView = (t, when) => { const u = lin(when.start - 0.6, when.end + 0.6, t); return camera({ ...CLOSE, eye: [CLOSE.eye[0] - 0.16 * u, CLOSE.eye[1] + 0.05 * u, CLOSE.eye[2] - 0.45 * u] }); };
 const [TX, TZ] = [0.84, 0.9]; // the tray on the boards
 export function paintAgain(ctx, t, when) {
   const cam = closeView(t, when);
@@ -338,7 +338,7 @@ export function paintAgain(ctx, t, when) {
   form(ctx, (c) => c.ellipse(nx, ny - 0.26 * nk, 0.13 * nk, 0.034 * nk, 0, 0, 6.29), '#3d3f68');
   for (const [a, long, tone] of [[-0.06, 0.24, '#b98a5c'], [0.03, 0.32, '#8d6a5c'], [0.09, 0.2, '#c79a6c']]) { form(ctx, limb([[nx + a * 0.5 * nk, ny - 0.25 * nk], [nx + a * 1.4 * nk, ny - (0.25 + long) * nk]], [0.016 * nk, 0.02 * nk], 8), tone, sh(nx + a * nk + 20, 0, nx + a * nk - 6, 0, '#fff0d2', 0.7)); }
   motes(ctx, t, { seed: 60, count: 26, from: [100, 60, 1500, 700], fly: [30, 20], life: 7, colour: '#fff6dc', a: 0.8 });
-  lamp(ctx, 1080, 430, { a: 0.96, tone: '#3b2e66', near: 230, far: 1100 });
+  lamp(ctx, 1080, 430, { a: 0.96, tone: '#352960', near: 210, far: 1020 });
 }
 /** 1.60 ⇒ 1.61: the wet stripe widens, and its paint turns out to be grain */
 export const stripeToGrain = way(0.35, 1.15, (ctx, u, { t, s, next }) => {

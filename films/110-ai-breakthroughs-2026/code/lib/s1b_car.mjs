@@ -207,7 +207,7 @@ export function drivingHome(ctx, t, when, { onlyGlass = false } = {}) {
     motes(ctx, t, { seed: 57, count: 26, from: [300, 200, 1300, 560], fly: [-20, -24], life: 6, colour: '#ffe2ac', a: 0.7 });
   }
   ctx.restore();
-  if (!onlyGlass) lamp(ctx, 960, 400, { a: 0.3, tone: '#6a3a62', near: 460, far: 1350 });
+  if (!onlyGlass) lamp(ctx, 960, 400, { a: 0.55, tone: '#56305c', near: 420, far: 1250 });
 }
 const shine = (ctx, off) => { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha *= 0.55; form(ctx, [[1230 - 80 * off, 600], [1640 - 80 * off, 610], [1730, H + 60], [1180, H + 60]], null, sh(1400, 600, 1440, 1000, '#ff9f5a', 0.6)); ctx.restore(); };
 function phone(ctx, x, y, on, t) {

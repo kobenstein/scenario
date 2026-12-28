@@ -240,5 +240,5 @@ export function greyAgain(ctx, t, when, { you = 1 } = {}) {
     form(ctx, (c) => blob(c, [[px - 160, 1180, 1], [px - 190, 900], [px - 130, 790], [px - 90, 840], [px - 70, 1180, 1]]), '#7a5a1c', sh(px - 220, 900, px - 120, 960, '#2c2140', 0.9));
     ctx.restore();
   }
-  lamp(ctx, mix(960, OVAL.x, u), 430, { a: mix(0.62, 0.5, u), tone: '#242a48', near: 400, far: 1250 });
+  lamp(ctx, mix(960, OVAL.x, u), 430, { a: mix(0.76, 0.5, u), tone: '#20264a', near: 380, far: 1180 });
 }

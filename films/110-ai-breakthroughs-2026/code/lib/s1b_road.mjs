@@ -224,7 +224,7 @@ export function springRoad(ctx, t, when) {
   if (n > 0) { ctx.save(); ctx.globalAlpha *= Math.min(1, n * 1.5); type(ctx, 'ABOUT 1 IN 4', 330, 176 + 26 * (1 - n), { size: 168, color: '#fff1cf' }); ctx.restore(); }
   const m = s2(lin(when.men, when.men + 0.25, t));
   if (m > 0) { ctx.save(); ctx.globalAlpha *= m; type(ctx, '175 MEN TESTED', 338, 236, { size: 44, font: 'sans', weight: 700, color: '#ffe3b4', sp: 1 }); ctx.restore(); }
-  lamp(ctx, 520, 430, { a: 0.7, tone: '#223a70', near: 360, far: 1500 });
+  lamp(ctx, 560, 430, { a: 0.8, tone: '#20346a', near: 340, far: 1360 });
 }
 /** The hare close to the lens, stretched out in its leap to the right: 0, 0 = the middle of its body, which is 1000 units long */
 const leaping = () => art('1b hare leaping', 2100, 1000, (c) => {

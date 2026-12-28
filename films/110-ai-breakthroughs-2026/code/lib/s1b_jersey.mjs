@@ -254,7 +254,7 @@ export function porchStep(ctx, t, when, { roof = 1 } = {}) {
   form(ctx, box(-80, -90, W + 160, 136), '#5a3858', sh(0, 60, 0, 10, '#ffc4a0', 0.65));
   form(ctx, box(-80, 40, W + 160, 12), '#a8707e');
   ctx.restore();
-  lamp(ctx, 1000, 540, { a: 0.94 * roof, tone: '#40306e', near: 330, far: 1160 });
+  lamp(ctx, 1000, 540, { a: 0.94 * roof, tone: '#38296a', near: 300, far: 1080 });
 }
 /** 1.48 ⇒ 1.49: the camera sinks down the house, the porch roof goes past, and under it they sit */
 export const downThePorch = way(0.62, 1.4, (ctx, u, { t, s, next }) => {

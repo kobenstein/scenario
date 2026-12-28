@@ -28,11 +28,11 @@ const slope = (x, z) => clamp((bump(x + 0.05, z) - bump(x - 0.05, z)) * 7 + (bum
 const ABOVE = { eye: [-0.1, 3.2, -0.62], at: [-0.1, 0, -0.621], f: 1960, cy: 500, roll: -0.09 };
 const LAB = { eye: [-0.95, 2.0, 2.95], at: [0.16, 1.0, -0.6], f: 1610, cy: 500 };
 const NEAR = { eye: [0.3, 0.9, 0.29], at: [0.68, 0.6, 0.312], f: 1700, cy: 650 };
-const NEAR_END = { eye: [0.32, 0.89, 0.3], at: [0.7, 0.6, 0.322], f: 1700, cy: 650 };
+const NEAR_END = { eye: [0.36, 0.875, 0.3], at: [0.74, 0.6, 0.322], f: 1700, cy: 650 }; // a little after the threads
 function viewAt(t, when) {
   const drift = lin(when.start, when.lab, t);
-  const above = { ...ABOVE, f: ABOVE.f * mix(1.05, 0.93, drift), roll: ABOVE.roll + 0.065 * drift };
-  const lab = { ...LAB, eye: [mix(-1.05, -0.6, lin(when.lab, when.near, t)), LAB.eye[1], LAB.eye[2] - 0.12 * lin(when.lab, when.near, t)] };
+  const above = { ...ABOVE, f: ABOVE.f * mix(1.05, 0.86, drift), roll: ABOVE.roll + 0.15 * drift }; // you drift off
+  const lab = { ...LAB, eye: [mix(-1.05, -0.6, lin(when.lab, when.near, t)), LAB.eye[1], LAB.eye[2] - 0.4 * lin(when.lab, when.near, t)] };
   const near = between(NEAR, NEAR_END, s2(lin(when.near, when.end + 0.6, t)));
   if (t < when.near) return between(above, lab, q4(lin(when.lab - 0.15, when.lab + 1.2, t)));
   return between(lab, near, q4(lin(when.near, when.near + 1.25, t)));
@@ -458,7 +458,8 @@ export function yourBed(ctx, t, when, { threads = true } = {}) {
   }
   if (close < 1) motes(ctx, t, { seed: 5, count: 26, from: [200, 100, 1300, 800], fly: [40, 50], colour: '#e6e4ff', a: 0.5 });
   const [lx, ly] = [mix(mix(620, 480, lab), 960, close), mix(mix(330, 300, lab), 300, close)];
-  lamp(ctx, lx, ly, { a: mix(mix(0.5, 0.62, lab), 0.35, close), tone: '#3b3576', near: 300, far: 1500 });
+  const asleep = s2(lin(when.start + 0.5, when.start + 2.6, t)) * (1 - lab); // your eyes close, the room goes darker with them
+  lamp(ctx, lx, ly, { a: mix(mix(mix(0.5, 0.95, asleep), 0.62, lab), 0.35, close), tone: mixHex('#3b3576', '#2a2460', Math.round(asleep * 24) / 24), near: mix(300, 230, asleep), far: mix(1500, 1120, asleep) });
 }
 
 /** The seconds of the three rows. T = the timing of the film */
