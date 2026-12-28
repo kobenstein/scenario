@@ -247,7 +247,7 @@ export function campScene(ctx, t, s, { landed = 1 } = {}) {
   ctx.save();
   ctx.globalAlpha *= 1 - s2(lin(m.b - 0.15, m.b + 0.25, t));
   words(ctx, t, [{ w: '1 IN 5', t: m.one, e: m.five + 0.2 }], 104, 196, { size: 128, dur: 0.35 });
-  words(ctx, t, [{ w: 'HEALTHY', t: m.healthy, e: m.healthy + 0.5 }], 108, 266, { size: 46, font: 'sans', weight: 600, color: '#c4eadb', dur: 0.3 });
+  words(ctx, t, [{ w: 'HEALTHY PEOPLE', t: m.healthy, e: m.healthy + 0.5 }], 108, 266, { size: 46, font: 'sans', weight: 600, color: '#c4eadb', dur: 0.3 });
   ctx.restore();
 }
 const GRASS = memo('4b tents grass', () => { const random = prng(4730); return Array.from({ length: 130 }, (_, i) => ({ x: random() * 3000, long: mix(70, 260, random() ** 1.9), lean: mix(-50, 50, random()), wide: mix(4, 10, random()), p: random() * 7, tone: i % 2 })); });
