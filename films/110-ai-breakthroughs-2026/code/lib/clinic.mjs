@@ -436,9 +436,9 @@ function screenOnArm(ctx, S, { middle: [x, y, z], yaw, foot, on, picture }) {
   }
   ctx.restore();
   const [a, b, c, d] = quad(0);
-  const front = Math.cos(yaw) > 0;
-  form(ctx, quad(0.022), '#1a252c', front ? null : sh(...a, ...b, '#5d747a', 0.7));
-  if (!front || Math.cos(yaw) < 0.08) return;
+  const shown = ((c[0] - a[0]) * (d[1] - b[1]) - (c[1] - a[1]) * (d[0] - b[0])) / (2 * wide * high * S.k(z) ** 2); // share of the glass we see, below 0 = we look at its back. The corners know it, yaw alone does not: S may stand beside the screen
+  form(ctx, quad(0.022), '#1a252c', shown > 0 ? null : sh(...a, ...b, '#5d747a', 0.7));
+  if (shown < 0.05) return;
   form(ctx, [a, b, c, d], mixHex('#1d2a38', '#eaf4ff', Math.round(on * 15) / 16), (q) => {
     if (!picture) return;
     q.transform((b[0] - a[0]) / 1000, (b[1] - a[1]) / 1000, 0, (d[1] - a[1] + c[1] - b[1]) / 2 / (1000 * (high / wide)), (a[0] + c[0]) / 2, (a[1] + c[1] + b[1] + d[1]) / 4);
