@@ -29,10 +29,10 @@ function letters(ctx, t, m) {
     const down = Math.min(1, age / 0.42) ** 1.6; // it falls away from us
     const sink = s2(lin(m.found - 0.25 + late, m.found + 0.6 + late * 1.4, t));
     if (sink >= 1) return;
-    const size = mix(620, 176, down);
+    const size = mix(400, 176, down);
     const slot = size * 0.42; // the fold it slips into lies under its feet
     ctx.save();
-    ctx.translate(x + (1 - down) * 80 * Math.sin(i * 2), y - (1 - down) * 520);
+    ctx.translate(mix(960 + (i - 2.5) * 330, x, down), y - (1 - down) * 520); // they come one beside the other, as they stood in the word
     ctx.rotate(turn + (1 - down) * 1.4 * (i % 2 ? 1 : -1));
     if (sink > 0) form(ctx, [[-size * 0.44, slot], [0, slot - 5], [size * 0.44, slot + 2], [0, slot + 11]], rgba('#4e4a72', 0.85 * Math.min(1, sink * 5) * (1 - lin(0.85, 1, sink))));
     inside(ctx, [[-size, -size * 2], [size, -size * 2], [size, slot + 3], [-size, slot + 3]], (c) => {
@@ -71,12 +71,12 @@ export function paperScene(ctx, t, s, { off = 0 } = {}) {
   couchPaper(ctx, ABOVE, { key: '5 above', x0: -0.98, x1: 0.98, z0: -0.06, z1: 1.08, y: HIGH, press: HANDS, folds: 24, reach: 0.62, cell: 0.052, crinkle: 1.25, calm: quiet, rustle, t, lamp: LAMP, bright: 1, overhang: 0.001 });
   ctx.save();
   ctx.globalCompositeOperation = 'multiply'; // the light rakes over it from the upper left
-  form(ctx, [[-80, -80], [2000, -80], [2000, 1160], [-80, 1160]], '#ffffff', sh(2000, 1160, 420, 160, '#aaa5cc', 0.85));
+  form(ctx, [[-80, -80], [2000, -80], [2000, 1160], [-80, 1160]], '#d9d3e4', sh(2000, 1160, 420, 160, '#8984b8', 0.9));
   ctx.restore();
   halo(ctx, 260, 60, 1100, '#fff6df', 0.4, { grain: 0.3 });
   letters(ctx, t, m);
   if (off < 640) hands(ctx, t, m, off);
-  gloom(ctx, 560, 340, { a: 0.78, near: 380, far: 1450, tone: '#433f80' });
+  gloom(ctx, 560, 340, { a: 0.9, near: 300, far: 1350, tone: '#332f72' });
 }
 
 // ── S.12 ⇒ S.13: we look down after the letters ──

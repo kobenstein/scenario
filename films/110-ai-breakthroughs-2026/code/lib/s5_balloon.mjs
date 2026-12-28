@@ -5,7 +5,7 @@ import {
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { B, balloon, crew, onRung } from './balloon.mjs';
 import { AMBER, GOLD, WHO } from './look.mjs';
-import { arm, blade, contact, heaps, heard, inside, still, way } from './s5_parts.mjs';
+import { arm, blade, contact, gloom, heaps, heard, inside, still, way } from './s5_parts.mjs';
 import { earlyScene, PAGE, wordInGold } from './s5_dawn.mjs';
 import { star } from './star.mjs';
 
@@ -228,6 +228,7 @@ export function balloonScene(ctx, t, s) {
     contact(ctx, px + 4, py + 190 * cam.z, 210 * cam.z, '#0e1a34', 0.8);
     ctx.drawImage(peg(), px - 197 * cam.z, py - 90 * cam.z, 420 * cam.z, 420 * cam.z);
   }
+  gloom(ctx, 1080, 520, { a: 0.62, near: 420, far: 1350, tone: '#363a7c' }); // it is still early
   // grass right in front of the lens, with dew on it
   const gone = 700 * s2(lin(0, 0.6, fly));
   if (gone >= 690) return;
@@ -325,10 +326,14 @@ function burner(ctx, t, power) {
     });
   }
   halo(ctx, x, y, 130 + 90 * power, '#fffbe6', 0.5 + 0.5 * power, { grain: 0.1 });
-  // its nozzle: a dark ring with a glowing one in it
-  form(ctx, (q) => q.ellipse(x, y, 66, 60, 0, 0, 7), '#33284e', sh(x, y - 70, x, y - 10, '#ffb768', 0.5));
-  form(ctx, (q) => q.ellipse(x, y + 2, 42, 38, 0, 0, 7), mixHex('#a8562c', '#ffe2a0', power));
-  form(ctx, (q) => q.ellipse(x, y + 2, 25, 22, 0, 0, 7), '#33284e');
+  // the burner itself: two pipes in a cross, on every end a nozzle that glows
+  const ends = [[-74, -30], [74, -30], [-74, 34], [74, 34]];
+  for (const [i, j] of [[0, 3], [1, 2]]) form(ctx, limb([[x + ends[i][0], y + ends[i][1]], [x + ends[j][0], y + ends[j][1]]], [13, 13]), '#33284e', sh(x, y - 50, x, y + 6, '#ffb768', 0.6));
+  for (const [dx, dy] of ends) {
+    form(ctx, (q) => q.ellipse(x + dx, y + dy, 27, 24, 0, 0, 7), '#33284e', sh(x + dx, y + dy - 28, x + dx, y + dy - 4, '#ffb768', 0.6));
+    form(ctx, (q) => q.ellipse(x + dx, y + dy, 15, 13, 0, 0, 7), mixHex('#a8562c', '#fff0c0', power));
+  }
+  form(ctx, rrPts(x - 24, y - 19, 48, 42, 10), '#4a3b68', sh(x, y - 24, x, y + 8, '#ffcf8c', 0.6));
 }
 /** The beam that you pull, with its word, hung on two chains */
 function handle(ctx, y, power) {
@@ -407,6 +412,7 @@ export function pullScene(ctx, t, s, { lines = 1, grip = 1 } = {}) {
     hand(ctx, ...at, size, { look: who.look, side, pose: mixPose(POSE.reach, POSE.fist, hold), yaw: 180, pitch: 12, roll: turn, elbow: [from[0], from[1] + pull * 0.5], t: t + i, l: side === 'left' ? 0.2 : 0.7, r: side === 'left' ? 0.7 : 0.2, top: mix(0.55, 1, power), shade: 0.85 });
   });
   halo(ctx, 960, 300, 1200, AMBER.light, 0.16 * power, { grain: 0.4 });
+  gloom(ctx, 960, 400, { a: 0.85 * s2(lin(0.6, 1, lines)), near: 330, far: 1150, tone: '#4a2f62' }); // the fire is the lamp in here
   ctx.restore();
 }
 

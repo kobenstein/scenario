@@ -4,7 +4,7 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { lump, lumpFoot } from './coal.mjs';
 import { WHO } from './look.mjs';
-import { arm, blade, contact, heaps, heard, inside, placeNumber } from './s5_parts.mjs';
+import { arm, blade, contact, gloom, heaps, heard, inside, placeNumber } from './s5_parts.mjs';
 import { stone, stoneShadow } from './stone.mjs';
 import { whale } from './whale.mjs';
 
@@ -138,4 +138,5 @@ export function meadowScene(ctx, t, s) {
     heaps(ctx, list, [GREEN.deep, '#24503a', mixHex(GREEN.dark, GREEN.mid, 0.5)][k], (q, { x, long, p }) => blade(q, x, H + 40, long + 40, 26 * osc(t, 2.7, p) + 20, 9));
   }
   ctx.restore();
+  gloom(ctx, 860, 500, { a: 0.72, near: 360, far: 1300, tone: '#35607a' }); // late afternoon: the light stays with you and the numbers
 }
