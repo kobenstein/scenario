@@ -456,7 +456,7 @@ export const shellToKnot = (next) => ({
     const grown = c3o(lin(0.26, 0.5, u));
     let furrows = null;
     if (drawn < 1) {
-      const spot = intoTheShell(here < 1 ? ctx : my.IDLE, s2(lin(0, 0.5, u)) + 0.12 * lin(0.5, 1, u), t, s);
+      const spot = intoTheShell(here < 1 ? ctx : null, s2(lin(0, 0.5, u)) + 0.12 * lin(0.5, 1, u), t, s);
       furrows = evenly(FURROWS.flatMap(([a, b], i) => {
         const [na, nb] = FURROWS[Math.min(i + 1, FURROWS.length - 1)];
         return [0, 0.25, 0.5, 0.75].map((share) => spot(mix(a, na, share), mix(b, nb, share)));

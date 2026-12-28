@@ -819,14 +819,15 @@ export const rimToWall = (next) => ({
 
 /**
  * Dives into the pattern of her shell, u 0..1. Returns where a spot of it lies on screen: (along −1 tail … 1 head, across −1 our rim … 0 the spine … 1) => [x, y].
- * Around the middle of the picture the furrows between the plates are 60 px wide at the end
+ * Around the middle of the picture the furrows between the plates are 60 px wide at the end.
+ * ctx = null only tells where the spots lie. Never pass a spare canvas instead: nobody shows it, so it keeps every stroke of every frame, gigabytes of them
  */
 export function intoTheShell(ctx, u, t, s) {
   const x = standing(t, s);
   const [px, py, pz] = onShell(-0.2, -0.3);
   const spot = [x + px, py - 0.075, pz];
   const v = eye(between(seenFrom(lens(t, s), spot), { at: spot, px: [900, 520], k: 3400, d: 1, pitch: 0.95 }, u));
-  sceneCoast(ctx, t, s, v, 1 - lin(0.1, 0.6, u));
+  if (ctx) sceneCoast(ctx, t, s, v, 1 - lin(0.1, 0.6, u));
   const put = turtlePut(v, x, 1, 0, 0.075);
   return (along, across) => put(...onShell(along, across)).slice(0, 2);
 }
