@@ -1,43 +1,61 @@
-// Part 2c, rows 2.57 to 2.79 and A.01 to A.10: places twelve and eleven, then you. Every place has a file of its own, lib/s2c_*.mjs, here they only come together.
+// Part 2c, 9:44 to 11:56: numbers twelve and eleven, then the pages about you.
+// The pictures live in lib/s2c_*.mjs, one file per place. This file is the running order: which picture stands on which row and how it leaves.
 import { openInto } from '../../../../bausatz/index.mjs';
-import { brickHouse, windowToWindow } from '../lib/s2c_boston.mjs';
-import { C2_SCREEN, cards, windowToTable } from '../lib/s2c_cards.mjs';
-import { onTheTrolley } from '../lib/s2c_ceiling.mjs';
-import { corridorOf, labelToFloor } from '../lib/s2c_corridor.mjs';
-import { greyField, windowToField } from '../lib/s2c_field.mjs';
-import { garden, outOfTheRoom } from '../lib/s2c_garden.mjs';
-import { lampToJar, twoJars } from '../lib/s2c_jars.mjs';
-import { downToLetters, fileToLap, reading, sentence } from '../lib/s2c_letters.mjs';
-import { farFromTheHouse, meadowOf } from '../lib/s2c_meadow.mjs';
-import { balloonToCaller, yourPhone } from '../lib/s2c_phone.mjs';
-import { drawingTable, filmToPaper } from '../lib/s2c_desk.mjs';
-import { amongTheFiles, intoTheDrawer, upFromTheRow, yourFile } from '../lib/s2c_files.mjs';
-import { barsToNerves, behindTheEyes } from '../lib/s2c_nerves.mjs';
-import { awake, lampToMilk } from '../lib/s2c_room.mjs';
-import { backToHer, byTheWindow, notes, rings, wallToSill } from '../lib/s2c_sill.mjs';
-import { edgesToNotes, FOLDER, pile } from '../lib/s2c_stack.mjs';
-import { theatre, tubeToLamp } from '../lib/s2c_theatre.mjs';
+import * as boston from '../lib/s2c_boston.mjs';
+import * as table from '../lib/s2c_cards.mjs';
+import * as trolley from '../lib/s2c_ceiling.mjs';
+import * as corridor from '../lib/s2c_corridor.mjs';
+import * as desk from '../lib/s2c_desk.mjs';
+import * as field from '../lib/s2c_field.mjs';
+import * as drawer from '../lib/s2c_files.mjs';
+import * as outside from '../lib/s2c_garden.mjs';
+import * as jars from '../lib/s2c_jars.mjs';
+import * as letters from '../lib/s2c_letters.mjs';
+import * as meadow from '../lib/s2c_meadow.mjs';
+import * as nerves from '../lib/s2c_nerves.mjs';
+import * as phone from '../lib/s2c_phone.mjs';
+import * as waking from '../lib/s2c_room.mjs';
+import * as sill from '../lib/s2c_sill.mjs';
+import * as stack from '../lib/s2c_stack.mjs';
+import * as operation from '../lib/s2c_theatre.mjs';
 
-export default (T) => [
-  { id: '2.57', pre: T.G('For number twelve', 0, T.MR(4)) - T.MR(4), draw: onTheTrolley, out: lampToMilk },
-  { id: '2.58', draw: awake, out: barsToNerves }, // and 2.59
-  { id: '2.60', draw: behindTheEyes, out: tubeToLamp }, // and 2.61
-  { id: '2.62', draw: theatre, out: lampToJar },
-  { id: '2.63', draw: twoJars, out: labelToFloor },
-  { id: '2.64', draw: (ctx, t, s) => corridorOf(ctx, t, s), out: windowToField },
-  { id: '2.65', draw: (ctx, t, s) => greyField(ctx, t, s), out: backToHer },
-  { id: '2.66', draw: byTheWindow, out: windowToWindow },
-  { id: '2.67', draw: (ctx, t, s) => brickHouse(ctx, t, s), out: windowToTable },
-  { id: '2.68', draw: (ctx, t, s) => cards(ctx, t, s), out: openInto(C2_SCREEN) }, // and 2.69
-  { id: '2.71', pre: 0.76, screen: FOLDER, draw: pile, out: edgesToNotes }, // and 2.72
-  { id: '2.73', draw: notes, out: wallToSill },
-  { id: '2.74', draw: rings, out: downToLetters },
-  { id: '2.75', draw: sentence, out: fileToLap }, // and 2.76
-  { id: '2.77', draw: reading, out: outOfTheRoom },
-  { id: '2.78', draw: garden, out: farFromTheHouse }, // and 2.79 and A.01
-  { id: 'A.02', draw: meadowOf, out: balloonToCaller },
-  { id: 'A.03', draw: yourPhone, out: filmToPaper }, // and A.04
-  { id: 'A.05', draw: drawingTable, out: intoTheDrawer }, // and A.06 and A.07
-  { id: 'A.08', draw: yourFile, out: upFromTheRow },
-  { id: 'A.09', draw: amongTheFiles }, // and A.10. No way out: part 3 cuts in on the pale oval
+// One row: the picture and the movement that carries it into the next one. `extra` holds what only a few rows need.
+const row = (id, draw, out, extra = {}) => ({ id, draw, ...(out && { out }), ...extra });
+
+// Twelve: the brain operation, 2.57 to 2.63
+const twelve = (T) => {
+  const firstWord = T.G('For number twelve', 0, T.MR(4)), rowStart = T.MR(4);
+  return [
+    row('2.57', trolley.onTheTrolley, waking.lampToMilk, { pre: firstWord - rowStart }),
+    row('2.58', waking.awake, nerves.barsToNerves),            // stays for 2.59
+    row('2.60', nerves.behindTheEyes, operation.tubeToLamp),   // stays for 2.61
+    row('2.62', operation.theatre, jars.lampToJar),
+    row('2.63', jars.twoJars, corridor.labelToFloor),
+  ];
+};
+
+// Eleven: the child without a diagnosis, 2.64 to 2.79. The clip C2 plays on the screen of 2.68 and 2.69.
+const eleven = () => [
+  row('2.64', corridor.corridorOf, field.windowToField),
+  row('2.65', field.greyField, sill.backToHer),
+  row('2.66', sill.byTheWindow, boston.windowToWindow),
+  row('2.67', boston.brickHouse, table.windowToTable),
+  row('2.68', table.cards, openInto(table.C2_SCREEN)),
+  row('2.71', stack.pile, stack.edgesToNotes, { pre: 0.76, screen: stack.FOLDER }), // stays for 2.72
+  row('2.73', sill.notes, sill.wallToSill),
+  row('2.74', sill.rings, letters.downToLetters),
+  row('2.75', letters.sentence, letters.fileToLap),            // stays for 2.76
+  row('2.77', letters.reading, outside.outOfTheRoom),
+  row('2.78', outside.garden, meadow.farFromTheHouse),         // stays for 2.79 and A.01
 ];
+
+// You: A.02 to A.10. The last picture has no way out, part 3 cuts in on the pale oval.
+const you = () => [
+  row('A.02', meadow.meadowOf, phone.balloonToCaller),
+  row('A.03', phone.yourPhone, desk.filmToPaper),              // stays for A.04
+  row('A.05', desk.drawingTable, drawer.intoTheDrawer),        // stays for A.06 and A.07
+  row('A.08', drawer.yourFile, drawer.upFromTheRow),
+  row('A.09', drawer.amongTheFiles),                           // stays for A.10
+];
+
+export default (T) => [...twelve(T), ...eleven(), ...you()];
