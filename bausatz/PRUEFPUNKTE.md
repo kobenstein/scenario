@@ -18,7 +18,8 @@ Gleiche Motive sind darum nie ein Plus und andere Motive nie ein Minus.
 7. **Die fünf schwächsten Szenen:** was stört (mit Zeit), was stattdessen zu sehen sein soll (ein anderes Bild, kein „schöner machen“), Stelle im Code. Der Vorschlag kommt aus der Welt dieses Films, nie aus einem Referenzbild und nie aus einem anderen Film.
 8. Muss-Liste, Kann-Liste und „Bleibt so“, damit Gutes nicht mit umgebaut wird. Alles in `docs/motion-kritik.md`.
 9. **Ausbessern darf er selbst, sobald alle Noten stehen:** kleine Muss-Punkte in einer Kopie des Filmordners beheben, rendern und als Diff mitliefern. Das spart eine ganze Runde. Der Film-Thread baut den Diff mit Edit ein und sieht jede geänderte Stelle danach Bild für Bild an (bei #113 erschien so ein Buch in einem einzigen Bild). Die nächste Runde benotet ein neuer Kritiker.
-10. Frei ist eine Station ab Gesamtnote 8 ohne offenen Muss-Punkt, nach höchstens drei Runden.
+10. **Die zweite Runde ist kleiner** (REGELN §10 „Sparsam arbeiten“, gilt nicht für #110 und #116): Der neue Kritiker sieht den Bogen der ganzen Station einmal, dann nur die geänderten Stellen, die fünf schwächsten Szenen und die Funde der Werkzeuge. Punkt 6 gilt auch hier: Welche Stellen das sind, sagt ihm der Auftrag, die alten Noten nicht.
+11. Frei ist eine Station ab Gesamtnote 8 ohne offenen Muss-Punkt, nach höchstens drei Runden.
 
 ## Bild
 
