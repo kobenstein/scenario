@@ -68,7 +68,7 @@ const FORCEPS = (c) => {
   for (const side of [-1, 1]) form(c, limb([[-250, side * 5], [-60, side * 26], [120, side * 24], [330, side * 5]], [8, 11, 9, 4]), '#9fb0c4', sh(0, -30, 0, 10, '#ffffff', 0.9));
 };
 /** We come nearer and go a little aside: from the human pair to the other. How large, how far */
-const eyeAt = (t, s) => { const u = lin(s.a - 0.5, s.b + 0.6, t); return [1.02 + 0.1 * u, mix(-52, 52, u)]; };
+const eyeAt = (t, s) => { const u = lin(s.a - 0.5, s.b + 0.6, t); return [1.02 + 0.16 * u, mix(-76, 92, u)]; };
 /** A lamp on the screen while we come nearer: x, y, radius */
 export const lampOn = ([x, y, r], t, s) => { const [k, aside] = eyeAt(t, s); return [960 + (x - 960 - aside) * k, 420 + (y - 420) * k, r * k]; };
 export const theatre = graded(twoPairs, { x: 960, y: 480, r: 1150, near: '#eceeec', far: '#5e7080' });

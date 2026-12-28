@@ -17,9 +17,9 @@ const reed = () => art('2c field reed', 620, 560, (c) => {
   for (const [x, y, r] of [[36, 146, 0.3], [102, 46, 0.1], [370, 68, 0.28], [566, 30, 0.35]]) form(c, (q) => q.ellipse(x, y, 13, 46, r, 0, 7), '#3b3340', sh(x + 14, y - 40, x - 6, y, '#d8c6b8', 0.7));
 });
 
-/** bare = without what stands in front */
-const HOUR = { x: 1240, y: 330, r: 1350, near: '#dad7d4', far: '#525270' }; // the light of a day that does not get bright
+const HOUR = { x: 1240, y: 330, r: 1350, near: '#d2cfce', far: '#4e4e6c' }; // the light of a day that does not get bright
 export const greyField = graded(manyNames, HOUR);
+/** bare = without what stands in front */
 function manyNames(ctx, t, s, { bare = false } = {}) {
   const S = view(t, s);
   heaven(ctx, S.yh, 'day', 1290);

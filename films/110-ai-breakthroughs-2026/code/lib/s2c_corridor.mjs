@@ -1,6 +1,6 @@
 // 2.64: from above, two wet tracks on a dark floor stand side by side like an 11. The camera sinks, and at their end Kyra rolls away from us, upright, through a lane of white coats.
 // One after the other the doctors lift their shoulders. The only light is the window at the end of the corridor, everything throws its shadow towards us.
-import { art, at, flatLook, form, glide, H, halo, lin, mix, mixHex, osc, q4, s2, type } from '../../../../bausatz/index.mjs';
+import { art, at, flatLook, form, glide, H, halo, lin, mix, mixHex, osc, q4, s2, scaled, type } from '../../../../bausatz/index.mjs';
 import { kyraF, pace, TRACK } from './kyra.mjs';
 import { crowd, WHO } from './look.mjs';
 import { eyeOf, LABEL, RULED } from './s2c_jars.mjs';
@@ -123,12 +123,20 @@ function withHer(ctx, t, s, { alone = false } = {}) {
     const u = at(t, asked, 0.42, s2);
     const x = one.side * 1.52;
     // they read in her file. When she comes by, each looks up and after her, and when they are asked they look at us
-    const passing = s2(lin(1.5, 0.1, z - one.z)) * (1 - 0.55 * u);
-    const pose = { hair: one.who.hair, u, t: t + 1.7 * i, nod: mix(-0.85, -0.12, passing) + 0.08 * osc(t, 1, i) };
+    const past = s2(lin(1.5, 0.1, z - one.z));
+    const passing = past * (1 - 0.55 * u);
+    const pose = { hair: one.who.hair, u, t: 1.7 * i, nod: mix(-0.85, -0.12, passing) };
     const [, , , depth] = cam.put([x, 1, one.z]);
     if (depth < 0.5) return;
-    shadowOn(ctx, cam, [x, 0, one.z], one.tall, [x * 0.1, 0.62], (c) => shrug(c, 0, 0, 1000, { ...pose, look: flatLook('#0a1c26'), file: '#0a1c26' }), 0.72);
-    cam.on(ctx, [x, 0, one.z], (c) => shrug(c, 0, 0, one.tall, { ...pose, look: one.who.look, turn: -one.side * mix(0.3, 0.95, passing), l: one.side > 0 ? 1 : 0.35, r: one.side > 0 ? 0.35 : 1, shade: 0.85 }));
+    const still = (u === 0 || u === 1) && (past === 0 || past === 1); // while they only stand there, a still picture is enough
+    const place = (c, name, figure) => {
+      if (still) c.drawImage(art(`2c doctor ${i} ${name} ${u} ${past}`, 920, 1160, (p) => { p.translate(460, 1100); figure(p); }, 0.9), -460, -1100, 920, 1160);
+      else figure(c);
+    };
+    shadowOn(ctx, cam, [x, 0, one.z], one.tall, [x * 0.1, 0.62], (c) => place(c, 'shade', (q) => shrug(q, 0, 0, 1000, { ...pose, look: flatLook('#0a1c26'), file: '#0a1c26' })), 0.72);
+    cam.on(ctx, [x, 0, one.z], (c) => scaled(c, 0, 0, one.tall / 1000, (q) => place(q, 'body', (p) => shrug(p, 0, 0, 1000, {
+      ...pose, look: one.who.look, turn: -one.side * mix(0.3, 0.95, passing), l: one.side > 0 ? 1 : 0.35, r: one.side > 0 ? 0.35 : 1, shade: 0.85,
+    }))));
   } }));
   const kyra = { z, draw: () => {
     shadowOn(ctx, cam, [0, 0, z], TALL, [0, 1.15], (c) => kyraF(c, 0, 0, 1000, { back: 1, flat: '#0a1c26', drive: 1, hands: pushing(roll) }), 0.8);

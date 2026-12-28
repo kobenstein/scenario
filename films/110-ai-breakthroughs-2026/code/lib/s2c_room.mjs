@@ -100,8 +100,8 @@ function ward(ctx, t, s) {
   const night = at(t, lose.curtain, 1.1, s2);
   const go = q4(lin(s.w('you\'ve') - 0.35, s.w('of') + 0.35, t));
   const drift = lin(wakes, again + 2, t);
-  const zoom = mix(1.02 + 0.1 * drift, CLOSE, go);
-  const look = [mix(934 + 100 * drift, CROSS[0], go), mix(540 - 34 * drift, CROSS[1] - 98, go)];
+  const zoom = mix(1.02 + 0.15 * drift, CLOSE, go);
+  const look = [mix(906 + 150 * drift, CROSS[0], go), mix(540 - 34 * drift, CROSS[1] - 98, go)];
   scaled(ctx, 960 - look[0] * zoom, 540 - look[1] * zoom, zoom, (c) => {
     c.drawImage(wall(), -120, -120);
     if (night < 1) {

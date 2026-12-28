@@ -89,7 +89,7 @@ function room(ctx, t, s, u) {
   form(ctx, (q) => q.ellipse(lx, ly + 0.2 * lk, 0.42 * lk, 0.09 * lk, 0, 0, 7), '#fff1c8', orb(lx, ly + 0.2 * lk, 0.4 * lk, '#fffdf0', 1));
 }
 
-export const brickHouse = graded(house, { x: 960, y: 260, r: 1300, near: '#fff8f0', far: '#7a5672', unless: (t, s, { only = null } = {}) => only });
+export const brickHouse = graded(house, { x: 960, y: 260, r: 1300, near: '#f4ebe2', far: '#72506c', unless: (t, s, { only = null } = {}) => only });
 function house(ctx, t, s, { only = null } = {}) {
   const u = lin(s.a - 0.6, s.b + 0.5, t);
   const zoom = 1 + 0.07 * u;

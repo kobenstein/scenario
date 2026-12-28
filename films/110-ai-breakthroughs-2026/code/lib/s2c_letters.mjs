@@ -77,7 +77,7 @@ function file(ctx, cam, t, s) {
   laid(ctx, cam, page(), [PAGE.x, 0.006, PAGE.z], [PAGE.w, 0, 0], [0, 0, PAGE.h], cam.eye[1] < 1.6 ? { nu: 14, nv: 52 } : { nu: 10, nv: 14 });
 }
 
-export const sentence = graded(oneTypo, { x: 1000, y: 460, r: 1200, near: '#fff6ec', far: '#7a5a78' });
+export const sentence = graded(oneTypo, { x: 1000, y: 460, r: 1200, near: '#f0e4d8', far: '#6e5070' });
 function oneTypo(ctx, t, s) {
   const cam = eyeAt(t, s);
   const typo = s.w('typo');

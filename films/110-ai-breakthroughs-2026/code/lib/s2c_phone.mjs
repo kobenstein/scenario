@@ -105,7 +105,8 @@ function itRings(ctx, t, s) {
     look: WHO.you.look, t, roll, l: 0.35, r: 1, top: 0.6, under: 0.25, shade: 0.85, elbow: [1900, 1560],
     thumb: [TAKE[0] + 2 * Math.sin(t * 1.7), TAKE[1], Math.max(0, t > word + PRESS + 0.2 ? Math.max(hover, 46 * s2(lin(word + PRESS + 0.2, word + PRESS + 0.6, t))) : hover)],
     show: (c) => {
-      call(c, { face: (q) => { waves(q, t, 1 - taken); caller(q); }, ring: 0, wide, press: Math.max(0, press) });
+      const title = close < 1 ? 'INCOMING CALL' : ''; // close to the button it is out of the picture
+      call(c, { title, face: (q) => { waves(q, t, 1 - taken); caller(q); }, ring: 0, wide, press: Math.max(0, press) });
       if (taken > 0 && taken < 1) { // the yes runs over the glass
         c.lineWidth = 26 * (1 - taken);
         c.strokeStyle = rgba(GOLD.base, 1 - taken ** 2);

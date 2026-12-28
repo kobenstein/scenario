@@ -1,5 +1,5 @@
 // A.02: the meadow in front of the house. The golden balloon stands on its rope and wants to go up, FOR EVERYBODY. You hold it with both hands.
-// They come from the house, one after the other, Kyra already sits in the basket. The last one walks with a stick, and only when she has a hand on the ladder may it pull.
+// They come from the house, one after the other, Kyra already sits in the basket. The last one walks with a stick, and only when she is in may it pull.
 import {
   art, blob, circlePts, form, H, halo, lin, limb, mix, mixHex, osc, personS, plate, prng, q4, rgba, s2, sh, soft, STRIDE, W,
 } from '../../../../bausatz/index.mjs';
@@ -54,14 +54,14 @@ const pathAt = (u, lane) => {
 /** behind = those who are already over the rim of the basket: they are painted before it */
 function walkers(ctx, t, s, behind) {
   const start = s.a - 0.6;
-  const last = s.w('everybody') + 0.05;
+  const last = s.w('everybody') - 1.15; // then she is at the ladder, and on the word she is in
   const all = FOLK.map((one, i) => ({ ...one, left: (start + 0.8 + one.at - t) * one.speed, i }));
-  all.push({ who: WHO.withStick, left: Math.max(0, (last - t) * 0.62), tall: 1.62, lane: 0.1, i: 20, stick: true });
+  all.push({ who: WHO.withStick, left: (last - t) * (t < last ? 0.62 : 0.8), tall: 1.62, lane: 0.1, i: 20, stick: true });
   all.sort((a, b) => b.left - a.left);
   for (const { who, left, tall, lane, i, stick } of all) {
     if (left <= -UP) continue; // up and in the basket
     const u = lin(0, stick ? 4.6 : 9, left);
-    const climbing = stick ? 0 : lin(0, -UP, left);
+    const climbing = lin(0, -UP, left);
     if (u >= 1 || (climbing > 0.72) !== behind) continue;
     const [x, y, k] = pathAt(Math.min(1, u), lane * lin(0, 0.12, u));
     const h = tall * mix(k, AT.k, climbing);
@@ -71,10 +71,10 @@ function walkers(ctx, t, s, behind) {
     form(ctx, [[x - 0.13 * h, y], [x + 0.13 * h, y], [shade[0] + 0.24 * h, y + 0.34 * h], [shade[0] - 0.1 * h, y + 0.34 * h]], rgba('#22321f', 0.42 * (1 - climbing)));
     ctx.save();
     const cane = stick ? (c) => {
-      const swing = Math.sin((walked / (STRIDE * tall)) * Math.PI);
-      const [px, py] = [96 + 26 * swing, -430];
-      form(c, limb([[px, py], [px + 14 + 24 * swing, -220], [px + 20 + 46 * swing, -8]], [9, 8, 7]), '#6b3f2c');
-      arm(c, who.look, [-10, -762], [px, py], { bend: 1, rim: 1, lit: 0.8, shade: 0.7 });
+      const swing = climbing > 0 ? 0 : Math.sin((walked / (STRIDE * tall)) * Math.PI);
+      const [px, py] = [96 + 26 * swing, -430 - 200 * lin(0, 0.15, climbing)]; // on the ladder it hangs over her arm
+      form(c, limb([[px, py], [px + 14 + 24 * swing, py + 210], [px + 20 + 46 * swing, py + 422]], [9, 8, 7]), '#6b3f2c');
+      if (climbing === 0) arm(c, who.look, [-10, -762], [px, py], { bend: 1, rim: 1, lit: 0.8, shade: 0.7 });
     } : null;
     const over = s2(lin(0.62, 1, climbing)); // over the rim and down behind it
     const top = AT.y - 26 - 0.5 * tug(t);

@@ -77,7 +77,7 @@ const boards = () => art('2c jars boards', W + 160, H + 160, (c) => {
 /** Where a place of this picture is on the screen while we come nearer */
 export const eyeOf = (t, s) => { const [k, aside] = eyeAt(t, s); return ([x, y]) => [960 + (x - 960 - aside) * k, 540 + (y - 540) * k]; };
 const eyeAt = (t, s) => { const drift = lin(s.a - 0.6, s.b + 0.5, t); return [1 + 0.08 * drift, mix(-44, 70, drift)]; };
-export const twoJars = graded(jars, { x: 1100, y: 420, r: 1200, near: '#fff4ea', far: '#6c5278' });
+export const twoJars = graded(jars, { x: 1100, y: 420, r: 1200, near: '#f2e4d8', far: '#644a72' });
 function jars(ctx, t, s) {
   const [k, aside] = eyeAt(t, s);
   const know = at(t, s.w('knew') - 0.1, 0.4);
