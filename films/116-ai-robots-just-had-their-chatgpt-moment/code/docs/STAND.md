@@ -1,13 +1,16 @@
 # Film 116 · Stand
 
-**28. Dezember 2026, 12:15 Wien (Konto B).** Alle 287 Bilder, Geräusche und Mischung sind fertig, der Film ist am Stück geprüft (Note 8, `kritik/film-1.md`). Die Modell-Sperre meldet FREI. Der Endrender 1 läuft. Geplant: 31.12.2026, 17:00 Wien. Die Veröffentlichung braucht noch die Freigabe von Jakob oder Lino.
+**28. Dezember 2026, 13:00 Wien (Konto B): FERTIG, wartet auf Freigabe.** Endrender 1 und Master sind fertig und geprüft: 17:31, 1080p30, −14,1 LUFS, Untertitel eingebrannt, Bild gleich der geprüften Vorschau (Note 8, `kritik/film-1.md`). Die Modell-Sperre meldet FREI. Geplant: 31.12.2026, 17:00 Wien.
+
+Master: 3.657.637.836 Bytes, sha256 `caf02beed70e20170cd0b2961bb3b815e5b1ecfedf6f812e392472b60ffa55d5`.
 
 ## Offen, in dieser Reihenfolge
-1. Endrender holen: `CLIP_FRAMES=<Clip-Bilder> node tools/cloud_render.mjs fetch films/116-ai-robots-just-had-their-chatgpt-moment/code film.mp4`
-2. `python3 bausatz/pruefen.py film.mp4 --vergleich vorschau.mp4`
-3. `python3 bausatz/master.py film.mp4 mix.m4a code/audio/subtitles.ass master.mp4 --worte code/audio/timing.json`, die drei Standbilder ansehen
-4. Film zeigen, Freigabe holen, dann Skill `good-takeoff-upload`
-5. Master nach Drive („#116 … / 1 Film“)
+1. Freigabe von Jakob oder Lino für die Veröffentlichung
+2. Sicherung der Originaldatei nach Drive („#116 … / 1 Film“)
+3. Upload mit dem Skill `good-takeoff-upload`: Beschreibung und Suchbegriffe in `verpackung/`, Thumbnail A, Titel A
+4. Studio-Schritte, Release-Check, angepinnter Kommentar
+
+Neu rendern, falls nötig: `render-job.json` ändern und hochladen, dann `node tools/cloud_render.mjs fetch …`, `bausatz/pruefen.py`, `bausatz/master.py` (Befehle in `bausatz/README.md`).
 
 ## Ton neu bauen
 `python3 -B code/audio/mix.py <Arbeitsordner> --material <Ton-Material>`. Das Material liegt nicht hier, der Weg steht im privaten Repo. Einzelne Geräusche: `code/audio/sfx/<Teil>.json`.
