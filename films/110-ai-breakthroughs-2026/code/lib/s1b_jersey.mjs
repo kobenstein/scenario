@@ -70,7 +70,7 @@ export function overTheHouses(ctx, t, when) {
   cam.face(ctx, [[-70, 0, -70], [70, 0, -70], [70, 0, 16], [-70, 0, 16]], '#25346e', cam.sh([-24, 0, -34], [4, 0, -6], '#7f6f9c', 0.4));
   cam.face(ctx, [[-2.9, 0.01, -70], [2.2, 0.01, -70], [2.2, 0.01, 16], [-2.9, 0.01, 16]], '#3a4a8c', cam.sh([-0.4, 0, -44], [0, 0, 4], '#f0b094', 0.6));
   for (let z = -40; z < 12; z += 3.2) cam.face(ctx, [[-0.42, 0.02, z], [-0.24, 0.02, z], [-0.24, 0.02, z + 1.4], [-0.42, 0.02, z + 1.4]], '#aab4e4');
-  waterTower(ctx, cam, s2(lin(when.jersey - 0.35, when.jersey + 0.05, t)));
+  waterTower(ctx, cam, s2(lin(when.jersey - 0.72, when.jersey - 0.38, t)));
   const L = (i) => [[0.3, 1.2, (i * 5) % 3 === 0], [0.7, 1.2, i % 2 === 0], [0.3, 4.1, i % 3 === 1], [0.7, 4.1, (i * 7) % 4 === 0]];
   for (let row = 5; row >= 0; row--) { // from the far end to us
     const z = -11 - row * 7.6;
@@ -171,6 +171,12 @@ const branches = (snow) => art(`1b porch tree ${snow}`, W, 760, (c) => {
     if (!snow) form(c, limb(points, radii, 20), '#5b3350', sh(points[0][0] + 26, 0, points[0][0] - 6, 0, '#ffb48c', 0.55));
     else form(c, limb(points.map(([x, y]) => [x - 1, y - radii[0] * 0.55]), radii.map((r) => r * 0.62 + 1), 20), '#fbfbff');
   }
+  // the foot of the trunk spreads into roots and stands in the grass, or in a heap of snow
+  if (!snow) {
+    form(c, (q) => blob(q, [[1262, 640, 1], [1262, 690], [1240, 716], [1196, 730, 1], [1262, 728], [1290, 734], [1326, 728], [1390, 732, 1], [1340, 714], [1318, 688], [1317, 640, 1]]), '#5b3350', sh(1330, 0, 1284, 0, '#ffb48c', 0.55));
+    const random = prng(1490);
+    for (let i = 0; i < 46; i++) { const x = 1186 + 214 * random(); const y = 728 + 10 * random(); form(c, limb([[x, y + 4], [x + 4 * (random() - 0.5), y - 9], [x + 10 * (random() - 0.5), y - 16 - 10 * random()]], [2.4, 1.8, 0.5], 5), random() > 0.5 ? '#8f9660' : '#5f6a50'); }
+  } else form(c, (q) => blob(q, [[1176, 740, 1], [1220, 716], [1268, 702], [1312, 700], [1364, 716], [1410, 740, 1]]), '#fbfbff', sh(1180, 760, 1270, 720, '#b9c4e4', 0.7));
 }, 1);
 const cluster = (i) => art(`1b blossom ${i}`, 130, 130, (c) => {
   const random = prng(800 + i);
@@ -234,7 +240,7 @@ export function porchStep(ctx, t, when, { roof = 1 } = {}) {
     form(ctx, (c) => blob(c, [[x - 132, 862, 1], [x + 132, 862, 1], [x + 40 + side * 20, 990], [x - 60 + side * 20, 1090, 1], [x - 270 + side * 20, 1090, 1]]), 'rgba(44,26,54,0.55)');
     inside(ctx, box(-80, -80, W + 160, 80 + 888), (c) => {
       scaled(c, x, 888 + h * 0.43 + breath * 0.6, h / 1000, (q) => {
-        q.rotate(lean * mix(0.6, 1.25, sink));
+        q.rotate(lean * (side > 0 ? mix(0.6, 1.1, sink) + 2.3 * s2(lin(when.turns[2] - 0.1, when.turns[3] + 0.6, t)) : mix(0.6, 1.25, sink))); // in the last half year she leans on him
         personF(q, 0, 0, 1000, { ...who, back: 1, arms: 'none', t: t + side, l: 0.2, r: 0.95, nod: nod * mix(0.05, 1, sink), turn: -side * 0.35 * sink, shade: 0.75 });
         // arms round the knees: the sleeves run down in front of the body, only their outer side is seen
         for (const s of [-1, 1]) form(q, limb([[s * 104, -756], [s * 134, -610], [s * 92, -470], [s * 40, -430]], [47, 48, 44, 36], 40), who.look.coat[0], sh(s * 104 + 84, -700, s * 104 + 8, -640, who.look.coat[1], s > 0 ? 0.85 : 0.35), sh(s * 104 - 80, -480, s * 104 - 6, -560, who.look.coat[2], 0.8));
@@ -248,7 +254,7 @@ export function porchStep(ctx, t, when, { roof = 1 } = {}) {
   form(ctx, box(-80, -90, W + 160, 136), '#5a3858', sh(0, 60, 0, 10, '#ffc4a0', 0.65));
   form(ctx, box(-80, 40, W + 160, 12), '#a8707e');
   ctx.restore();
-  lamp(ctx, 1200, 560, { a: 0.4 * roof, tone: '#6a4a86', near: 460, far: 1500 });
+  lamp(ctx, 1240, 560, { a: 0.8 * roof, tone: '#48357c', near: 330, far: 1300 });
 }
 /** 1.48 ⇒ 1.49: the camera sinks down the house, the porch roof goes past, and under it they sit */
 export const downThePorch = way(0.62, 1.4, (ctx, u, { t, s, next }) => {

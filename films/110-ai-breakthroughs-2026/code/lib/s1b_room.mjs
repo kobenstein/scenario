@@ -134,7 +134,7 @@ function tray(ctx, cam, X, Z, full = 1, dry = 0) {
 const BLACK = flatLook('#3d2f5c');
 
 /** One of the two, from behind, with arms that do something. hands = [[x, y] left, [x, y] right] in units of the body. over: a raised arm stays in front of the coat too */
-function painter(ctx, cam, X, Z, high, who, { t, lean = 0, hands, nod = 0, turn = 0, before = null, bob = 0, over = false }) {
+function painter(ctx, cam, X, Z, high, who, { t, lean = 0, hands, nod = 0, turn = 0, before = null, bob = 0, over = false, away = 1 }) { // away: 1 = we see only the back of the head, 0.4 = it has turned so far that we see its profile
   const bendAt = (i, py) => (i ? 1 : -1) * mix(-1, 1, s2(lin(-560, -860, py))); // the elbow swings from below to above while the hand passes the shoulder
   const behind = (py) => !over && py < -700;
   const [x, y, k] = cam.put([X, 0, Z]);
@@ -145,7 +145,7 @@ function painter(ctx, cam, X, Z, high, who, { t, lean = 0, hands, nod = 0, turn 
     c.translate(0, bob);
     before?.(c);
     for (const [i, [px, py]] of hands.entries()) if (px !== null && behind(py)) arm(c, who.look, [i ? 98 : -98, -768], [px, py], { bend: bendAt(i, py), rim: 1, lit: 0.8 });
-    personF(c, 0, 0, 1000, { ...who, back: 1, arms: 'none', t, l: 0.15, r: 1, shade: 0.7, nod, turn });
+    personF(c, 0, 0, 1000, { ...who, back: 1, arms: 'none', t, l: 0.15, r: 1, shade: 0.7, nod, turn, away });
     for (const [i, [px, py]] of hands.entries()) if (px !== null && !behind(py)) arm(c, who.look, [i ? 98 : -98, -768], [px, py], { bend: bendAt(i, py), rim: 1, lit: 0.8 });
   });
   return { x, y, k, h };
@@ -200,7 +200,7 @@ export function thePainters(ctx, t, when, { view = null, outside = null, shadows
     const [qx, qy, way2] = [px + s * right[0], py + s * right[1], mix(-1.25, 1.4, hang)];
     form(ctx, limb([[qx, qy], [qx + 40 * Math.cos(way2), qy + 40 * Math.sin(way2)]], [6, 5], 6), '#8d6a5c', sh(qx + 14, 0, qx, 0, '#ffd2a0', 0.7));
     form(ctx, limb([[qx + 36 * Math.cos(way2), qy + 36 * Math.sin(way2)], [qx + 62 * Math.cos(way2), qy + 62 * Math.sin(way2)]], [9, 7], 6), APRICOT.wet);
-    painter(ctx, cam, B.X, 0.62, B.high, B.who, { t, lean: -0.055 * a + 0.03 * b - 0.05 * rests, turn: -0.75 * Math.max(a, b, tired), nod: -0.75 * tired, hands: [[-150 + 16 * hum * (1 - tired), -404], right], bob: 3 * hum * (1 - tired) + breath });
+    painter(ctx, cam, B.X, 0.62, B.high, B.who, { t, lean: -0.055 * a + 0.03 * b - 0.05 * rests, turn: -Math.max(0.8 * a, 0.8 * b, tired), away: 1 - 0.55 * Math.max(a, b, tired), nod: -0.45 * tired, hands: [[-150 + 16 * hum * (1 - tired), -404], right], bob: 3 * hum * (1 - tired) + breath });
   }
   if (near(A)) {
     const bobs = -3 * hum * (1 - tired) + 5 * Math.sin(t * 1.9 - 0.9) * tired;
@@ -213,7 +213,7 @@ export function thePainters(ctx, t, when, { view = null, outside = null, shadows
     const far = Math.max(1, Math.hypot(palm[0] - ux, palm[1] - uy));
     const past = palm.map((v, i) => v + 0.09 * ak * ((v - [ux, uy][i]) / far));
     roller(ctx, cam, ...drum, mixHex(APRICOT.wet, APRICOT.base, Math.round(6 * rests) / 6), past);
-    painter(ctx, cam, A.X, 0.62, A.high, A.who, { t, over: true, lean: tilt, turn: 0.7 * Math.max(a, b), nod: mix(0.5 * share, -0.95, tired), hands: [left, [150 - 12 * hum * (1 - tired), -410]], bob: bobs });
+    painter(ctx, cam, A.X, 0.62, A.high, A.who, { t, over: true, lean: tilt, turn: 0.8 * Math.max(a, b), away: 1 - 0.55 * Math.max(a, b), nod: mix(0.5 * share, -1, tired), hands: [left, [150 - 12 * hum * (1 - tired), -410]], bob: bobs });
   }
   if (!view) {
     motes(ctx, t, { seed: 47, count: 34, from: [500, 120, 1300, 700], fly: [-36, 22], life: 7, colour: '#ffdcae', a: 0.75 });
@@ -259,7 +259,7 @@ export const jetToPaint = way(0.5, 1.15, (ctx, u, { t, s, next }) => {
 });
 
 // ── 1.60, the morning: close to the old edge ──
-export const againTimes = (s) => ({ start: s.a, end: s.b, pour: s.a - 0.1, load: s.w('can talk') - 0.2, set: s.w('about it') - 0.05, again: s.w('again') });
+export const againTimes = (s) => ({ start: s.a, end: s.b, pour: s.a - 0.1, meet: s.w('can talk') - 0.35, load: s.w('about it') - 0.12, set: s.w('again') - 0.06 }); // first they look at each other, then the paint goes to the wall, on "again" it runs
 const CLOSE = { eye: [0.8, 1.2, 3.35], at: [0.5, 1.02, 0], f: 1200, cy: 452 };
 /** The four corners of the wet stripe on the screen, up to `top` metres */
 export const stripeAt = (t, when, top = 2.4) => { const cam = closeView(t, when); return [[leftOf(LAST), top], [leftOf(LAST + 1), top], [leftOf(LAST + 1), 0.12], [leftOf(LAST), 0.12]].map(([X, Y]) => cam.put([X, Y, 0]).slice(0, 2)); };
@@ -285,7 +285,8 @@ export function paintAgain(ctx, t, when) {
   const pour = s2(lin(when.pour, when.load + 0.1, t));
   const thin = 1 - s2(lin(when.load - 0.25, when.load + 0.15, t));
   const calm = s2(lin(when.load, when.load + 0.7, t)); // the bucket sinks again
-  const both = s2(lin(when.load + 0.1, when.set + 0.3, t)); // they look at the wall together
+  const both = s2(lin(when.set - 0.12, when.set + 0.36, t)); // they look at the wall together
+  const meet = s2(lin(when.meet, when.meet + 0.4, t)) * (1 - both); // before that they lift their heads and look at each other
   const A = { X: 0.74, high: 1.76, who: WHO.painter }; // beside the stripe, his arm nearly straight: so the elbow never swings over
   const B = { X: 1.62, high: 1.64, who: WHO.painterB };
   const drum = [mix(0.16, (x0 + x1) / 2, load), share > 0 ? top - 0.01 : mix(0.9, STOP - 0.03, load), mix(0.3, 0.05, load)];
@@ -295,7 +296,7 @@ export function paintAgain(ctx, t, when) {
   form(ctx, (c) => c.roundRect(sx - STRIPE * 0.47 * sk, sy - 0.035 * sk, STRIPE * 0.94 * sk, 0.07 * sk, 0.03 * sk), 'rgba(96,56,62,0.42)');
   const local = (P, Z, [qx, qy]) => { const [px, py, pk] = cam.put([P.X, 0, Z]); const s = (P.high * pk) / 1000; return [(qx - px) / s, (qy - py) / s]; };
   const grip = roller(ctx, cam, ...drum, '#ffbd8a');
-  painter(ctx, cam, A.X, 0.45, A.high, A.who, { t, over: true, lean: -0.05 * (1 - share) + 0.02 * share, turn: 0.75 * (1 - both), nod: mix(-0.6, 0.7 * share, both), hands: [local(A, 0.45, grip), [146, -414]], bob: 3 * Math.sin(t * 2.4) });
+  painter(ctx, cam, A.X, 0.45, A.high, A.who, { t, over: true, lean: -0.05 * (1 - share) + 0.02 * share + 0.045 * meet, turn: 0.7 * (1 - both) + 0.3 * meet, away: 1 - 0.62 * meet, nod: mix(-0.6, 0.7 * share, both) + meet * (0.75 + 0.12 * Math.sin(t * 9)), hands: [local(A, 0.45, grip), [146, -414]], bob: 3 * Math.sin(t * 2.4) });
   // the tray with its dry crust, it fills up from the bucket
   big([[TX - 0.46, 0.002, TZ - 0.16], [TX + 0.3, 0.002, TZ - 0.16], [TX + 0.26, 0.002, TZ + 0.34], [TX - 0.62, 0.002, TZ + 0.34]], 'rgba(70,44,60,0.45)');
   block(cam, [TX - 0.32, TX + 0.32, 0.01, 0.1, TZ - 0.2, TZ + 0.28], (n, p) => big(p, n === 'top' ? '#f1ebe6' : '#b9adb8', cam.sh([TX + 0.4, 0.06, TZ], [TX - 0.1, 0.05, TZ], '#ffffff', 0.7)));
@@ -322,7 +323,7 @@ export function paintAgain(ctx, t, when) {
   };
   const at = (qx, qy) => [bx + qx * k * Math.cos(tilt) - qy * k * Math.sin(tilt), by + qx * k * Math.sin(tilt) + qy * k * Math.cos(tilt)];
   // one hand at the rim, the other under the bottom
-  painter(ctx, cam, B.X, 0.6, B.high, B.who, { t, lean: -0.07 * (1 - calm) - 0.03 * both, turn: -0.75, nod: mix(-0.8, 0.3, both), hands: [local(B, 0.6, at(mix(0.13, 0.01, calm), mix(0.03, -0.19, calm))), local(B, 0.6, at(0.13, mix(0.3, 0.12, calm)))], bob: -3 * Math.sin(t * 2.4) });
+  painter(ctx, cam, B.X, 0.6, B.high, B.who, { t, lean: -0.07 * (1 - calm) - 0.03 * both - 0.03 * meet, turn: -0.7 - 0.3 * meet, away: 1 - 0.62 * meet, nod: mix(-0.8, 0.3, both) + meet * (1.0 + 0.12 * Math.sin(t * 8 + 1)), hands: [local(B, 0.6, at(mix(0.13, 0.01, calm), mix(0.03, -0.19, calm))), local(B, 0.6, at(0.13, mix(0.3, 0.12, calm)))], bob: -3 * Math.sin(t * 2.4) });
   bucket();
   // close to the lens: a tin with brushes, cut off by the frame
   const [nx, ny, nk] = cam.put([0.02, 0.5, 2.1]);
@@ -330,7 +331,7 @@ export function paintAgain(ctx, t, when) {
   form(ctx, (c) => c.ellipse(nx, ny - 0.26 * nk, 0.13 * nk, 0.034 * nk, 0, 0, 6.29), '#3d3f68');
   for (const [a, long, tone] of [[-0.06, 0.24, '#b98a5c'], [0.03, 0.32, '#8d6a5c'], [0.09, 0.2, '#c79a6c']]) { form(ctx, limb([[nx + a * 0.5 * nk, ny - 0.25 * nk], [nx + a * 1.4 * nk, ny - (0.25 + long) * nk]], [0.016 * nk, 0.02 * nk], 8), tone, sh(nx + a * nk + 20, 0, nx + a * nk - 6, 0, '#fff0d2', 0.7)); }
   motes(ctx, t, { seed: 60, count: 26, from: [100, 60, 1500, 700], fly: [30, 20], life: 7, colour: '#fff6dc', a: 0.8 });
-  lamp(ctx, 900, 400, { a: 0.5, tone: '#6d5488', near: 380, far: 1400 });
+  lamp(ctx, 1080, 430, { a: 0.8, tone: '#43356e', near: 280, far: 1200 });
 }
 /** 1.60 ⇒ 1.61: the wet stripe widens, and its paint turns out to be grain */
 export const stripeToGrain = way(0.35, 1.15, (ctx, u, { t, s, next }) => {
