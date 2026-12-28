@@ -270,7 +270,12 @@ export const trailToCubes = way(0.42, 1.1, (ctx, u, { before, after, t, s }) => 
     const r = wide + off * band;
     return { x: path[j][0] + r * Math.cos(turn), y: path[j][1] + r * Math.sin(turn), w: mix(15, 3, off) * mix(0.6, 1.1, size), white };
   }).filter(({ x, y }) => x > -20 && x < W + 20 && y > -20 && y < H + 20 && path.every(([px, py]) => Math.hypot(x - px, y - py) > wide - 14));
-  const grain = (c, { x, y, w }, colour) => form(c, [[x - w, y], [x, y - w], [x + w, y], [x, y + w]], colour);
+  const fillGrains = (c, some, share, colour) => { // all in one go, two thousand single shapes would take far too long
+    c.fillStyle = colour;
+    c.beginPath();
+    for (const { x, y, w } of some) { const r = w * share; c.moveTo(x - r, y); c.lineTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.closePath(); }
+    c.fill();
+  };
   // the new place shows through the trail and through every single grain
   ctx.drawImage(sheet(1, (c) => {
     c.lineWidth = 2 * wide;
@@ -279,11 +284,11 @@ export const trailToCubes = way(0.42, 1.1, (ctx, u, { before, after, t, s }) => 
     c.beginPath();
     path.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
     c.stroke();
-    for (const one of grains) if (!one.white) grain(c, one, '#000000');
+    fillGrains(c, grains.filter(({ white }) => !white), 1, '#000000');
     c.globalCompositeOperation = 'source-in';
     c.drawImage(sheet(3, after), 0, 0);
   }), 0, 0);
-  for (const one of grains) if (one.white) grain(ctx, { ...one, w: one.w * 0.62 }, '#fffaf4');
+  fillGrains(ctx, grains.filter(({ white }) => white), 0.62, '#fffaf4');
   return null;
 });
 // ── 4.54 ⇒ 4.55: the camera tilts up from the table to the doctor, the grey cube flies into your hand ──
