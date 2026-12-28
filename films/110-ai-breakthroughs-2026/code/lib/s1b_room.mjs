@@ -111,11 +111,13 @@ function shell(ctx, cam, { done, evening = 1, sun = 1, wet = 1, patch = 1, outsi
   }
 }
 /** The roller on the wall: middle of its drum at [X, Y], Z how far away from the wall. angle = where its handle points */
-function roller(ctx, cam, X, Y, z, colour = APRICOT.wet) {
+function roller(ctx, cam, X, Y, z, colour = APRICOT.wet, end = null) { // end = [x, y] on the screen: there the long pole ends, the frame points towards it
   const [x, y, k] = cam.put([X, Y, z]);
   const r = 0.035 * k;
   const w = STRIPE * 0.47 * k;
-  form(ctx, limb([[x + w + 4, y], [x + w + 0.03 * k, y + 0.05 * k], [x + 0.05 * k, y + 0.13 * k], [x + 0.03 * k, y + 0.3 * k]], [0.006 * k, 0.007 * k, 0.007 * k, 0.01 * k], 30), '#c9c2cc', sh(x + w + 20, 0, x, 0, '#ffe9cc', 0.6));
+  const tip = end ? Math.max(-1, Math.min(1, (end[1] - y) / (0.45 * k))) : 1; // the frame seen from the end when the pole points at us
+  if (end) form(ctx, limb([[x + 0.03 * k, y + 0.24 * k * tip], end], [0.011 * k, 0.014 * k], 8), '#b98a5c', sh(x + 0.05 * k, 0, x + 0.02 * k, 0, '#ffd9a6', 0.8));
+  form(ctx, limb([[x + w + 4, y], [x + w + 0.03 * k, y + 0.05 * k * tip], [x + 0.05 * k, y + 0.13 * k * tip], [x + 0.03 * k, y + 0.3 * k * tip]], [0.006 * k, 0.007 * k, 0.007 * k, 0.01 * k], 30), '#c9c2cc', sh(x + w + 20, 0, x, 0, '#ffe9cc', 0.6));
   form(ctx, (c) => c.roundRect(x - w, y - r, 2 * w, 2 * r, r * 0.7), colour, sh(0, y - r * 1.2, 0, y + r * 0.3, '#ffe9c8', 0.8), sh(0, y + r * 1.4, 0, y + r * 0.2, APRICOT.deep, 0.7));
   return [x + 0.03 * k, y + 0.3 * k];
 }
@@ -128,8 +130,10 @@ function tray(ctx, cam, X, Z, full = 1, dry = 0) {
 }
 const BLACK = flatLook('#3d2f5c');
 
-/** One of the two, from behind, with arms that do something. hands = [[x, y] left, [x, y] right] in units of the body */
-function painter(ctx, cam, X, Z, high, who, { t, lean = 0, hands, nod = 0, turn = 0, before = null, bob = 0 }) {
+/** One of the two, from behind, with arms that do something. hands = [[x, y] left, [x, y] right] in units of the body. over: a raised arm stays in front of the coat too */
+function painter(ctx, cam, X, Z, high, who, { t, lean = 0, hands, nod = 0, turn = 0, before = null, bob = 0, over = false }) {
+  const bendAt = (i, py) => (i ? 1 : -1) * mix(-1, 1, s2(lin(-560, -860, py))); // the elbow swings from below to above while the hand passes the shoulder
+  const behind = (py) => !over && py < -700;
   const [x, y, k] = cam.put([X, 0, Z]);
   const h = high * k;
   contact(ctx, x, y + 2, 0.42 * k, '#2e1c36', 0.6);
@@ -137,9 +141,9 @@ function painter(ctx, cam, X, Z, high, who, { t, lean = 0, hands, nod = 0, turn 
     c.rotate(lean);
     c.translate(0, bob);
     before?.(c);
-    for (const [i, [px, py]] of hands.entries()) if (px !== null && py < -700) arm(c, who.look, [i ? 98 : -98, -768], [px, py], { bend: i ? 1 : -1, rim: 1, lit: 0.8 });
+    for (const [i, [px, py]] of hands.entries()) if (px !== null && behind(py)) arm(c, who.look, [i ? 98 : -98, -768], [px, py], { bend: bendAt(i, py), rim: 1, lit: 0.8 });
     personF(c, 0, 0, 1000, { ...who, back: 1, arms: 'none', t, l: 0.15, r: 1, shade: 0.7, nod, turn });
-    for (const [i, [px, py]] of hands.entries()) if (py >= -700) arm(c, who.look, [i ? 98 : -98, -768], [px, py], { bend: i ? -1 : 1, rim: 1, lit: 0.8 });
+    for (const [i, [px, py]] of hands.entries()) if (px !== null && !behind(py)) arm(c, who.look, [i ? 98 : -98, -768], [px, py], { bend: bendAt(i, py), rim: 1, lit: 0.8 });
   });
   return { x, y, k, h };
 }
@@ -169,12 +173,15 @@ export function thePainters(ctx, t, when, { view = null, outside = null, people 
   const rests = s2(lin(when.down, when.tray, t));
   const X = leftOf(n) + STRIPE / 2 - (1 - s2(lin(0, 0.12, done - n))) * STRIPE * (n > when.first ? 1 : 0);
   const Y = mix(0.2, HIGH - 0.06, share);
-  // the drum waits on the wall, then the hand takes it down
-  const drum = [mix(X, X + 0.42, rests), mix(Y, 0.16, rests), mix(0.05, 0.92, rests)];
   const tired = s2(lin(when.stop, when.down + 0.2, t));
   const go = lin(when.leave, when.leave + 1.7, t);
   const trayAt = [leftOf(LAST) + 0.62, 1.0];
+  // the drum waits on the wall, then the hand takes it down into the tray and lets the end of the pole sink to the boards
+  const drum = [mix(X, trayAt[0], rests), mix(Y, 0.13, rests), mix(0.05, trayAt[1], rests)];
+  const lying = cam.put([trayAt[0] + 0.34, 0.02, trayAt[1] + 0.95]);
+  const onFloor = lying[3] > 0.4 ? lying.slice(0, 2) : null;
   tray(ctx, cam, trayAt[0], trayAt[1], 1);
+  let poleEnd = onFloor;
   if (people && go < 1) {
     const nudge = (at) => { const u = lin(at, at + 0.5, t); return Math.sin(Math.PI * s2(u)) * (u > 0 && u < 1 ? 1 : 0); };
     const [a, b] = when.nudge.map(nudge);
@@ -182,10 +189,10 @@ export function thePainters(ctx, t, when, { view = null, outside = null, people 
     const ax = X + 0.54; // far enough from the roller that his arm is nearly straight
     const A = { X: ax + 0.05 * b, high: 1.76, who: WHO.painter };
     const B = { X: leftOf(LAST) + 1.32 - 0.1 * a, high: 1.64, who: WHO.painterB };
-    const [wx, wy, wk] = cam.put([drum[0], drum[1], drum[2]]);
-    const grip = [wx + 0.03 * wk, wy + 0.27 * wk];
     if (go <= 0) {
-      onWall(ctx, cam, A.X - 0.95,A.high * 1.02, shadows * (1 - rests), (c) => { arm(c, BLACK, [-98, -768], [-230, -900 - 200 * share * (1 - tired)], {}); personF(c, 0, 0, 1000, { ...A.who, look: BLACK, back: 1, arms: 'none', l: 0, r: 0, shade: 0 }); });
+      const held = [-268, mix(-560, -850, share)]; // his hand on the pole: it goes up and down much less than the roller
+      const sinks = s2(lin(0.3, 1, rests));
+      onWall(ctx, cam, A.X - 0.95, A.high * 1.02, shadows * (1 - lin(when.leave - 0.3, when.leave, t)), (c) => { arm(c, BLACK, [-98, -768], [mix(held[0], -150, sinks), mix(held[1], -410, sinks)], { bend: -mix(-1, 1, s2(lin(-560, -860, held[1]))) }); personF(c, 0, 0, 1000, { ...A.who, look: BLACK, back: 1, arms: 'none', l: 0, r: 0, shade: 0 }); });
       // the second one paints the corner with a brush and turns the head to the first
       const stroke = Math.sin(t * 5.2) * (1 - tired);
       const bp = cam.put([B.X + 0.36, 1.62 + 0.17 * stroke * (1 - tired) - 0.6 * tired, 0.05]);
@@ -195,9 +202,16 @@ export function thePainters(ctx, t, when, { view = null, outside = null, people 
       const right = local(B, [bp[0] - 6, bp[1] + 26]);
       if (hang <= 0) form(ctx, limb([[bp[0] - 4, bp[1] + 24], [bp[0] + 10, bp[1] - 14]], [6, 5], 6), '#8d6a5c', sh(bp[0] + 12, 0, bp[0], 0, '#ffd2a0', 0.7)); // afterwards it is hidden in front of the coat
       painter(ctx, cam, B.X, 0.62, B.high, B.who, { t, lean: -0.055 * a + 0.03 * b, turn: -0.7 * Math.max(a, b, 0.8 * tired), nod: -0.7 * tired, hands: [[-150 + 16 * hum * (1 - hang), -404], sunk(right, [150, -404])], bob: 3 * hum * (1 - tired) });
-      const left = local(A, grip);
-      if (rests < 1) roller(ctx, cam, drum[0], drum[1], drum[2]);
-      painter(ctx, cam, A.X, 0.62, A.high, A.who, { t, lean: 0.05 * b - 0.028 * a, turn: 0.7 * Math.max(a, b), nod: mix(0.5 * share, -0.9, tired), hands: [left.map((v, i) => mix(v, [-150, -410][i], s2(lin(0.35, 1, rests)))), [150 - 12 * hum * (1 - hang), -410]], bob: -3 * hum * (1 - tired) });
+      const left = held.map((v, i) => mix(v, [-150, -410][i], sinks));
+      const bobs = -3 * hum * (1 - tired);
+      const [ax0, ay0, ak] = cam.put([A.X, 0, 0.62]);
+      const size = (A.high * ak) / 1000;
+      const tilt = 0.05 * b - 0.028 * a; // his lean moves the hand as well
+      const palm = [ax0 + size * (held[0] * Math.cos(tilt) - (held[1] + bobs) * Math.sin(tilt)), ay0 + size * (held[0] * Math.sin(tilt) + (held[1] + bobs) * Math.cos(tilt))];
+      const past = [palm[0] + 0.02 * ak, palm[1] + 0.07 * ak]; // the pole goes on a little below the hand
+      poleEnd = onFloor ? past.map((v, i) => mix(v, onFloor[i], sinks)) : past;
+      if (rests <= 0) roller(ctx, cam, ...drum, APRICOT.wet, poleEnd);
+      painter(ctx, cam, A.X, 0.62, A.high, A.who, { t, over: true, lean: tilt, turn: 0.7 * Math.max(a, b), nod: mix(0.5 * share, -0.9, tired), hands: [left, [150 - 12 * hum * (1 - hang), -410]], bob: -3 * hum * (1 - tired) });
     } else {
       // they turn and go, out to the left
       for (const [P, late, speed] of [[B, 0.16, 2.9], [A, 0, 3.0]]) {
@@ -217,7 +231,7 @@ export function thePainters(ctx, t, when, { view = null, outside = null, people 
       });
     }
   }
-  if (rests >= 1 || !people || go >= 1) { const [x, y, k] = cam.put([trayAt[0], 0.12, trayAt[1]]); roller(ctx, cam, trayAt[0], 0.13, trayAt[1], APRICOT.base); void [x, y, k]; } else if (rests > 0) roller(ctx, cam, mix(drum[0], trayAt[0], rests), mix(drum[1], 0.13, rests), mix(drum[2], trayAt[1], rests));
+  if (rests > 0 || !people) roller(ctx, cam, ...(people ? drum : [trayAt[0], 0.13, trayAt[1]]), mixHex(APRICOT.wet, APRICOT.base, Math.round(6 * rests) / 6), people ? poleEnd : onFloor);
   if (!view) {
     motes(ctx, t, { seed: 47, count: 34, from: [500, 120, 1300, 700], fly: [-36, 22], life: 7, colour: '#ffdcae', a: 0.75 });
     LADDER(ctx, cam);
@@ -298,7 +312,7 @@ export function paintAgain(ctx, t, when) {
   form(ctx, (c) => c.roundRect(sx - STRIPE * 0.47 * sk, sy - 0.035 * sk, STRIPE * 0.94 * sk, 0.07 * sk, 0.03 * sk), 'rgba(96,56,62,0.42)');
   const local = (P, Z, [qx, qy]) => { const [px, py, pk] = cam.put([P.X, 0, Z]); const s = (P.high * pk) / 1000; return [(qx - px) / s, (qy - py) / s]; };
   const grip = roller(ctx, cam, ...drum, '#ffbd8a');
-  painter(ctx, cam, A.X, 0.45, A.high, A.who, { t, lean: -0.05 * (1 - share) + 0.02 * share, turn: 0.75 * (1 - both), nod: mix(-0.6, 0.7 * share, both), hands: [local(A, 0.45, grip), [146, -414]], bob: 3 * Math.sin(t * 2.4) });
+  painter(ctx, cam, A.X, 0.45, A.high, A.who, { t, over: true, lean: -0.05 * (1 - share) + 0.02 * share, turn: 0.75 * (1 - both), nod: mix(-0.6, 0.7 * share, both), hands: [local(A, 0.45, grip), [146, -414]], bob: 3 * Math.sin(t * 2.4) });
   // the tray with its dry crust, it fills up from the bucket
   big([[TX - 0.46, 0.002, TZ - 0.16], [TX + 0.3, 0.002, TZ - 0.16], [TX + 0.26, 0.002, TZ + 0.34], [TX - 0.62, 0.002, TZ + 0.34]], 'rgba(70,44,60,0.45)');
   block(cam, [TX - 0.32, TX + 0.32, 0.01, 0.1, TZ - 0.2, TZ + 0.28], (n, p) => big(p, n === 'top' ? '#f1ebe6' : '#b9adb8', cam.sh([TX + 0.4, 0.06, TZ], [TX - 0.1, 0.05, TZ], '#ffffff', 0.7)));

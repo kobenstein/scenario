@@ -43,6 +43,8 @@ Alle 29 Zeilen stehen, dazu `numbers` 24 bis 21, `keepsakes.slide` und die Gerä
 - `scenes/s1b.mjs` fügt nur zusammen. Je Ort eine Datei: `s1b_bed` (1.35 bis 1.37), `s1b_bunk` (1.38), `s1b_hubble` (1.39), `s1b_slides` (1.40, 1.41), `s1b_kitchen` (1.42 bis 1.45), `s1b_fridge` (1.46), `s1b_room` (1.47, 1.60), `s1b_jersey` (1.48, 1.49), `s1b_sample` (1.50 bis 1.52), `s1b_car` (1.53, 1.57), `s1b_chip` (1.54 bis 1.56, 1.61), `s1b_road` (1.58, 1.59), `s1b_mobile` (1.62, 1.63).
 - Werkzeuge des Teils: `s1b_kit`. Andere Teile nehmen `s1b_parts`, das reicht auch `numbers` und `keepsakes` weiter. Beides in einer Datei geht nicht: Die Zahlen sind aus den Bildern gemacht, das wäre ein Kreis.
 - 1.60 anders als im Plan: nicht nur Hand und Rolle, sondern beide von hinten. Sonst hinge der Eimer ohne Hand in der Luft. Die Wanne füllt sich, die Rolle setzt genau an der alten Kante an (`STOP`).
+- 1.47: Die Rolle hat eine lange Stange, deren Ende immer in seiner Hand liegt (`roller(…, end)`). Ohne sie rollte sie am Boden allein. Ellbogen schwingen mit `bendAt`, nie `bend` hart umschalten.
+- Fahrten aus einem Fenster heraus (`outOfTheDormer`, `outOfTheBack`): Erst kommt der Rahmen von außen herein, das Bild darin bleibt stehen, dann werden beide kleiner. Sonst gibt es am Anfang ein Doppelbild.
 - 1.55: Die acht Punkte stehen in `s1b_chip`, der achte geht bei 309,2 s an.
 - Ende: Ring des Mobiles bei 960/400, Radius 210. `mobileTimes(s).end` ist der harte Schnitt, auch wenn der Teil allein gebaut wird (dann reicht `s.b` bis ans Filmende).
 - Die Drehung des Mobiles ist eineinhalb Fünftel, damit es so stehen bleibt, dass unten eine Lücke für den leeren Faden ist.
