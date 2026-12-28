@@ -5,7 +5,7 @@ import { eye } from './s1.mjs';
 import { sleeve, through } from './hook-parts.mjs';
 import { flight } from './s6-fly.mjs';
 import { clockSpot } from './s10-checks.mjs';
-import { cardFalls, come, EVENING, field, VELVET } from './s10.mjs';
+import { cardFalls, come, EVENING, field, FULL, VELVET } from './s10.mjs';
 import { knot, line } from './s10-rope.mjs';
 
 // ── 10.13: the way of the table ──
@@ -82,8 +82,8 @@ const PLACES = (() => {
   STEPS.forEach((points) => points.forEach(([x, y, w, s]) => { if (s >= next) { list.push({ x, y, size: w * 0.42, i: list.length, s }); next = s + GAP; } }));
   return list.reverse();
 })();
-/** wave = how far (in widths of the table) a hop has run along it, or null */
-function laid(ctx, reach, lamp, wave) {
+/** All places as far as the table has got. sun = where the light is, wave = how far (in widths of the table) a hop has run along it, or null */
+function laid(ctx, reach, sun, wave) {
   for (const { x, y, size, i, s } of PLACES) {
     if (s > reach) continue;
     const pop = bk(lin(s, s + 1.6 + 0.4 * s / FAR, reach));
@@ -92,33 +92,56 @@ function laid(ctx, reach, lamp, wave) {
     ctx.save();
     ctx.translate(x, y);
     const k = (size / 100) * Math.max(0.05, pop);
-    if (size > 14) form(ctx, oval([size * 0.1, 0], size * 0.62, size * 0.15), rgba('#1c0f4c', 0.5));
+    const aside = clamp((x - sun[0]) / 900, -1, 1); // the shadow turns away from the sun
+    if (size > 14) form(ctx, oval([0.5 * size * aside, 0], size * (0.6 + 0.4 * Math.abs(aside)), size * 0.15), rgba('#1c0f4c', 0.5));
     ctx.translate(0, -0.42 * size * hop);
     ctx.rotate(0.24 * hop * (i % 2 ? 1 : -1));
     ctx.scale(k, k);
-    THINGS[(i * 5 + 2) % THINGS.length](ctx, [(lamp[0] - x) / k, (lamp[1] - y) / k]);
+    THINGS[(i * 5 + 2) % THINGS.length](ctx, [(sun[0] - x) / k, -y / k]);
     ctx.restore();
   }
 }
-/** The robots of the shift: where they stand behind the table and how tall they are; the first one stands beside it */
-const SHIFT = [[806, 752, 216], [968, 566, 140], [764, 552, 126], [760, 464, 66], [1086, 440, 54]];
-function shift(ctx, t, come0, layer) {
-  SHIFT.forEach(([x, y, h], i) => {
-    if ([0, 1, 1, 2, 2][i] !== layer) return;
-    const here = s2(lin(come0 + 0.16 * i, come0 + 0.16 * i + 0.4, t));
+/** The robots of the shift: x, y of their feet, height, on which piece of the table they work. The first one walks beside it, the others stand behind it */
+const SHIFT = [[806, 752, 216, 0], [968, 566, 140, 1], [764, 552, 126, 1], [760, 464, 66, 2], [1086, 440, 54, 2]];
+/** Those of one piece of the table. start = when the first one comes, sun = where the light is */
+function shift(ctx, t, start, piece, sun) {
+  SHIFT.forEach(([x, y, h, place], i) => {
+    if (place !== piece) return;
+    const here = i ? s2(lin(start + 0.16 * i, start + 0.16 * i + 0.4, t)) : lin(start, start + 1.7, t);
     if (here <= 0) return;
-    const work = Math.sin(2.6 * t + 1.7 * i);
+    const work = Math.sin(3.4 * t + 1.7 * i) * (i ? 1 : lin(0.85, 1, here));
+    const arm = (side) => ({ to: [side * 155, mix(-500, -760, 0.5 - 0.5 * side * work)], pose: 'rest', bend: -side });
+    const options = { who: SHELL.hall, lamp: [sun[0], 0], eye: 1, mind: 0.8, turn: 0.6 * work, lean: 0.08 * work, left: arm(-1), right: arm(1) };
     ctx.save();
     if (i) { // it comes up behind the edge of the table
       ctx.beginPath();
       ctx.rect(x - h, y - 1.4 * h, 2 * h, 1.36 * h);
       ctx.clip();
-    } else form(ctx, oval([x, y], 0.26 * h, 0.05 * h), rgba('#0e0b34', 0.6 * here));
-    robotF(ctx, i ? x : x - 1000 * (1 - here), y + (i ? 0.46 * h + 0.7 * h * (1 - here) : 0), h, { who: SHELL.hall, ph: i ? 0 : 2 * here, amp: i ? 0 : 1 - here, lamp: [SUN[0], 0], eye: 1, mind: 0.8, turn: 0.5 * work, lean: 0.05 * work, left: { to: [-150, mix(-520, -690, 0.5 + 0.5 * work)], pose: 'rest', bend: 1 }, right: { to: [160, mix(-520, -690, 0.5 - 0.5 * work)], pose: 'rest', bend: -1 } });
+      robotF(ctx, x, y + 0.46 * h + 0.7 * h * (1 - here), h, options);
+    } else {
+      const walks = x - 900 * (1 - here);
+      form(ctx, oval([walks, y], 0.26 * h, 0.05 * h), rgba('#0e0b34', 0.6));
+      robotF(ctx, walks, y, h, { ...options, ph: 5 * here, amp: 1 - lin(0.9, 1, here) });
+    }
     ctx.restore();
   });
 }
-const SUN = [1560, 330];
+const SUN = [1560, 338]; // where it stands in the evening, when you measure your own job
+/** The sun on its way over the land, day 0..1 = from the left edge over the top down to its place in the evening */
+const sunAt = (day) => { const a = Math.PI * s2(day); return [730 - 830 * Math.cos(a), SUN[1] - 288 * Math.sin(a) ** 0.7]; };
+const TREES = [[1676, 588, 200], [1752, 584, 262], [1846, 578, 216]]; // three poplars on the hill in front: x, y of the foot, height
+const [POPLAR, TRUNK] = [matter('#3f3a86', '#ffc08a', '#1b1450', '#ffe6bc'), '#1b1450'];
+/** Their shadows turn round them and get longer, that is how one sees the hours */
+function poplars(ctx, t, sun) {
+  const low = lin(60, SUN[1], sun[1]);
+  for (const [x, y, h] of TREES) {
+    const [aside, down] = [(x - sun[0]) * mix(0.16, 0.5, low), h * mix(0.35, 0.8, low)];
+    form(ctx, even([[x - 6, y, 1], [x - 0.13 * h + 0.4 * aside, y + 0.4 * down], [x + aside, y + down], [x + 0.13 * h + 0.4 * aside, y + 0.4 * down], [x + 6, y, 1]], 40, 0.5), rgba('#120b3c', 0.62));
+    form(ctx, plank(x - 4, y - 0.2 * h, 8, 0.2 * h + 2), TRUNK);
+    const sway = osc(t, 0.02 * h, x, 2);
+    part(ctx, even([[x, y - 0.12 * h, 1], [x - 0.13 * h, y - 0.36 * h], [x + sway, y - h, 1], [x + 0.13 * h, y - 0.36 * h]], 50, 0.5), POPLAR, sun, { edge: 0.06 });
+  }
+}
 const LAND = [ // crest points, colour, light
   { crest: [[-160, 392], [180, 352], [460, 386], [800, 360], [1130, 392], [1420, 362], [1560, 372], [1800, 350], [2080, 384]], colour: '#a2648f', glow: '#ffc48e' },
   { crest: [[-160, 440], [240, 424], [620, 470], [960, 452], [1290, 404], [1560, 430], [2080, 418]], colour: '#74468c', glow: '#f3a084' },
@@ -142,26 +165,50 @@ function bridge(ctx, reach) {
     form(ctx, [...Array.from({ length: 13 }, (_, i) => [x - 48 + 40 * Math.cos((i / 12) * Math.PI), top + 44 - 34 * Math.sin((i / 12) * Math.PI)]), [x - 88, top - 4], [x - 8, top - 4]], STONE.ground, sh(x, 0, x - 90, 0, STONE.dark, 0.5));
   }
 }
-/** The land with the table, reach = how far it has got, in widths of itself */
-function landscape(ctx, t, reach, { ticks = 0, glow = 0, wave = null, crew = 1e6 } = {}) {
-  field(ctx, 'land sky', [[0, '#2a1f63'], [0.3, '#5a3d8e'], [0.6, '#b56f92'], [0.82, '#ffb27c'], [1, '#fff0c0']], 0.12, [SUN[0], SUN[1] + 20, 1100, 420, 0.9, 1.3]);
-  part(ctx, oval([SUN[0], SUN[1] + 8], 62), matter('#ffe2a0', '#fffbe6', '#ffb066', '#ffffff'), [SUN[0], 0], { edge: 0 });
-  for (const [x, y, w] of [[300, 150, 380], [1180, 90, 460], [820, 236, 300]]) form(ctx, capsule([x + osc(t, 14, x, 0.3) - w / 2, y], [x + w / 2 + osc(t, 14, x, 0.3), y - 8], 9, 5), rgba('#ffc4a0', 0.35));
+const SKY = [[0, '#2a1f63'], [0.3, '#5a3d8e'], [0.6, '#b56f92'], [0.82, '#ffb27c'], [1, '#fff0c0']];
+const DISC = matter('#ffe2a0', '#fffbe6', '#ffb066', '#ffffff');
+const CLOUDS = [[1330, 86, 440], [1710, 176, 300], [1130, 214, 260]]; // right of the words: x, y, length
+/** Sky, clouds and the sun with its light */
+function heaven(ctx, day, sun) {
+  field(ctx, 'land day', SKY, 0.1, [960, SUN[1] + 40, 1700, 300, 0.56, 1.3]);
+  form(ctx, FULL, null, orb(...sun, 1000, '#ffcf96', 0.82, 0.9));
+  form(ctx, oval(sun, 62), DISC.ground, orb(sun[0], sun[1] - 40, 90, DISC.lit, 0.9));
+  for (const [x, y, w] of CLOUDS) {
+    const at = x + 150 * (day - 1);
+    form(ctx, capsule([at - w / 2, y], [at + w / 2, y - 8], 9, 5), rgba('#ffc4a0', 0.4));
+  }
+}
+const MARKS = edgeOf(STEPS[0], -1).map(([x, y], k) => [x, y, ...STEPS[0][k].slice(2)]).filter((_, k) => k % 3 === 0);
+/** The measure on the edge of the table in front of us, ticks 0..1 = how far it has run */
+function measure(ctx, ticks) {
+  for (const [x, y, w, s] of MARKS) {
+    const lit = clamp(ticks * 8 - s);
+    if (lit <= 0) continue;
+    const long = 0.1 * w * (Math.round(s * 10) % 2 ? 1 : 0.6);
+    form(ctx, plank(x, y - 0.006 * w, long, 0.012 * w), rgba('#ffdf96', lit));
+  }
+}
+const RIVER = even([[700, 700], [900, 672], [1200, 690], [1500, 668], [2080, 700], [2080, 760, 1], [600, 760, 1]], 60, 0.5);
+/** The land with the table, reach = how far it has got, in widths of itself. day = where the sun is, crew = when the robots come, wave = the hop that runs along the places, ticks, glow = the measure and the light on the edge */
+function landscape(ctx, t, reach, { day, ticks, glow, wave, crew }) {
+  const sun = sunAt(day);
+  heaven(ctx, day, sun);
   const pieces = near(reach);
   LAND.forEach((layer, i) => {
-    form(ctx, ground[i], layer.colour, orb(SUN[0], 400, 900, layer.glow, 0.7, 0.7), sh(0, 1000, 0, layer.crest[3][1], '#1a114a', i === 3 ? 0.8 : 0.45));
-    if (i === 2) { form(ctx, even([[700, 700], [900, 672], [1200, 690], [1500, 668], [2080, 700], [2080, 760, 1], [600, 760, 1]], 60, 0.5), '#6f82d6', sh(1700, 0, 900, 0, '#ffcf9a', 0.7)); bridge(ctx, reach); }
-    shift(ctx, t, crew, 3 - i);
-    ribbon(ctx, pieces[3 - i], [SUN[0], -200], i < 2 ? EVE : CLOTH);
-    if (i === 3 && ticks > 0) for (const [, , w, s] of STEPS[0].filter((_, k) => k % 3 === 0)) { // the measure on its edge
-      const [ex, ey] = edgeOf(STEPS[0], -1)[STEPS[0].findIndex((step) => step[3] === s)];
-      const lit = clamp(ticks * 8 - s);
-      const long = 0.1 * w * (Math.round(s * 10) % 2 ? 1 : 0.6);
-      if (lit > 0) form(ctx, [[ex, ey - 0.006 * w], [ex + long, ey - 0.006 * w], [ex + long, ey + 0.006 * w], [ex, ey + 0.006 * w]], rgba('#ffdf96', lit));
-    }
+    const piece = 3 - i;
+    form(ctx, ground[i], layer.colour, orb(sun[0], 400, 900, layer.glow, 0.7, 0.7), sh(0, 1000, 0, layer.crest[3][1], '#1a114a', piece ? 0.45 : 0.8));
+    if (piece === 1) { form(ctx, RIVER, '#6f82d6', orb(sun[0], 690, 700, '#ffcf9a', 0.8, 0.7)); bridge(ctx, reach); }
+    if (piece === 0) poplars(ctx, t, sun);
+    shift(ctx, t, crew, piece, sun);
+    ribbon(ctx, pieces[piece], [sun[0], -200], piece > 1 ? EVE : CLOTH);
+    if (piece === 0) measure(ctx, ticks);
   });
-  laid(ctx, reach, [SUN[0], 0], wave);
-  if (glow > 0) for (const points of pieces) if (points.length > 3) { ctx.save(); ctx.globalAlpha *= glow; form(ctx, [...edgeOf(points, 0.94), ...edgeOf(points, 1).reverse()], '#ffe09a'); ctx.restore(); }
+  laid(ctx, reach, sun, wave);
+  if (glow <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= glow;
+  for (const points of pieces) if (points.length > 3) form(ctx, [...edgeOf(points, 0.94), ...edgeOf(points, 1).reverse()], '#ffe09a');
+  ctx.restore();
 }
 const DARK = matter('#2a1f5e', '#d98a78', '#0e0b34', '#ffc99a');
 /** The end of the house: the wide door through which the table leaves it */
@@ -175,45 +222,47 @@ function doorway(ctx, out) {
     form(c, plank(262, 56, 1408, 26), '#c88a86', sh(262, 0, 1500, 0, '#4a2c70', 0.6));
   });
 }
-const START = [548, 926, 170]; // the tomato clock stays where it lay: x, y, width
+const START = [540, 930, 190]; // the tomato clock stays where it lay: x, y, width
 const BOXED = [884, 1006, 316]; // your lunch box
-/** You at the right end of the picture, with the box in your hand. down 0..1 = it stands on the table, back 0..1 = you let go and straighten up */
-function measuring(ctx, t, land, away, { box = true } = {}) {
+/** You step in from the right with the box in your hand. land = when it stands on the table, down 0..1 = it goes there, back 0..1 = you let go and straighten up */
+function measuring(ctx, t, land) {
   const step = 1 - s2(lin(land - 1.0, land - 0.3, t));
   const down = s2(lin(land - 0.55, land, t));
   const back = s2(lin(land + 0.3, land + 0.9, t));
-  const [px, h] = [1356 + 1200 * step + 1100 * away, 1240];
-  const feet = 1500;
+  const [px, feet, h] = [1356 + 1200 * step, 1500, 1240];
   const lamp = [1500, -200];
   personS(ctx, px, feet, h, { ...CAST.you, t, flip: true, arms: 'none', bow: 0.17 * down * (1 - 0.7 * back), nod: mix(0, -0.35, down) + 0.4 * back, ph: 1.4 * step, amp: 0.7 * clamp(4 * step), l: 1, r: 0.2, front: 0.2 });
   const [bx, by, w] = [mix(px - 400, BOXED[0], down), mix(960, BOXED[1], down ** 2) - 60 * Math.sin(Math.PI * down), BOXED[2]];
-  const knock = ring(t - land, 4, 8);
-  if (box) {
-    form(ctx, oval([mix(bx, BOXED[0] + 14, down), BOXED[1] + 3], w * 0.6, w * 0.09), rgba('#1c0f4c', 0.6 * down));
-    lunchbox(ctx, bx, by, w, { lamp, shadow: 0, squash: 0.4 * knock });
-  }
+  form(ctx, oval([mix(bx, BOXED[0] + 14, down), BOXED[1] + 3], w * 0.6, w * 0.09), rgba('#1c0f4c', 0.6 * down));
+  lunchbox(ctx, bx, by, w, { lamp, shadow: 0, squash: 0.4 * ring(t - land, 4, 8) });
   const hand = [mix(bx + 34, px - 210, back), mix(by - w * 1.04, 960, back)];
   sleeve(ctx, [px - 6 - 60 * down * (1 - back), feet - 0.745 * h + 20 * down], hand, { who: YOURS, wide: [74, 46], long: [260, 250], size: 0.98, bend: -1, pose: back > 0.4 ? 'rest' : 'closed', flip: true, lamp });
 }
-const throughLand = (t, s) => { const go = s2(lin(s.a, s.r('10.14') + 0.2, t)); return { x: mix(972, 960, go), y: mix(556, 540, go), s: 1.1 - 0.075 * go + 0.03 * lin(s.r('10.14'), s.b, t) }; };
-const boxLands = (s) => s.w('own') - 0.12;
-function hours(ctx, t, s, { extra = true } = {}) {
+/** We go back while the day passes, and a little nearer again when you measure */
+const throughLand = (t, s) => { const go = s2(lin(s.a, s.r('10.14') + 0.2, t)); return { x: mix(972, 960, go), y: mix(556, 540, go), s: 1.13 - 0.105 * go + 0.03 * lin(s.r('10.14'), s.b, t) }; };
+function hours(ctx, t, s) {
   const shoot = lin(s.w('hours') - 0.35, s.w('shifts') + 0.1, t);
   const reach = 0.9 + (FAR + 3) * mix(s2(shoot), 1 - (1 - shoot) ** 2, 0.5);
   const out = s2(lin(s.a + 0.3, s.w('hours') + 0.9, t));
-  const land = boxLands(s);
+  const day = lin(s.w('hours') - 0.1, s.w('twice') + 0.9, t); // the sun goes over the whole sky while it works
   const twice = lin(s.w('never') - 0.1, s.w('twice') + 0.75, t);
   through(ctx, throughLand(t, s), (c) => {
-    landscape(c, t, reach, { crew: s.w('whole') - 0.3, wave: twice > 0 && twice < 1 ? twice * (FAR + 6) : null, ticks: lin(s.w('measure') - 0.2, s.w('number'), t), glow: 0.9 * come(t, s.w('number') - 0.25, 0.4) });
-    if (extra) { form(c, oval([START[0], START[1] + 2], 100, 20), rgba('#1c0f4c', 0.55)); tomato(c, ...START, { turn: 7 + 8 * lin(s.w('hours'), s.r('10.14'), t), lamp: [1500, -200] }); }
+    landscape(c, t, reach, { day, crew: s.w('robots'), wave: twice > 0 && twice < 1 ? twice * (FAR + 6) : null, ticks: lin(s.w('measure') - 0.2, s.w('number'), t), glow: 0.9 * come(t, s.w('number') - 0.25, 0.4) });
+    form(c, oval([START[0] + 0.05 * (START[0] - sunAt(day)[0]), START[1] + 2], 112, 21), rgba('#1c0f4c', 0.55));
+    tomato(c, ...START, { turn: 7 + 188 * s2(day), lamp: [mix(sunAt(day)[0], 1500, 0.4), -200] }); // more than three times round
     if (out < 1) doorway(c, out);
-    if (t > s.r('10.14') - 0.4) measuring(c, t, land, 0);
+    if (t > s.r('10.14') - 0.4) measuring(c, t, s.w('own') - 0.12);
   });
-  const a = come(t, s.w('hours') - 0.06, 0.22) * (1 - come(t, s.w('measure') - 0.2, 0.3));
-  type(ctx, 'HOURS', 96, 330, { size: 300 + 6 * lin(s.a, s.b, t), color: '#fff3d8', a });
-  const b = come(t, s.w('own') - 0.06, 0.22);
-  type(ctx, 'YOUR', 96, 270, { size: 236, color: '#fff3d8', a: b });
-  type(ctx, 'JOB', 96, 474, { size: 236, color: '#fff3d8', a: b });
+  inTheSky(ctx, 'HOURS', 330, 300 + 6 * lin(s.a, s.b, t), come(t, s.w('hours') - 0.06, 0.22) * (1 - come(t, s.w('measure') - 0.2, 0.3)));
+  const own = come(t, s.w('own') - 0.06, 0.22);
+  inTheSky(ctx, 'YOUR', 270, 236, own);
+  inTheSky(ctx, 'JOB', 474, 236, own);
+}
+/** A word on the left of the sky. Its shade keeps it readable while the sun goes by behind it */
+function inTheSky(ctx, text, y, size, a) {
+  if (a <= 0) return;
+  type(ctx, text, 96 + 0.022 * size, y + 0.026 * size, { size, color: '#3a1f66', a: 0.85 * a });
+  type(ctx, text, 96, y, { size, color: '#fff3d8', a });
 }
 /** 10.12 to 10.13: the clock stays, we rise over it and the table runs out of the house */
 export const ontoTheLand = (next) => ({
@@ -255,17 +304,14 @@ function messy(ctx, t, s, { heap = true } = {}) {
     const look = come(t, s.w('sorted') - 0.1, 0.5);
     form(c, oval([392 - 70 * shy, 902], 120, 15), rgba('#0b0a2c', 0.6));
     personS(c, 400 - 70 * shy, 900, 590, { ...CAST.you, t, arms: 'carry', hold: 0.85 * look, lean: 0.55 * shy * (1 - 0.6 * look), nod: 0.35 * shy, l: 0.15, r: 1, front: 0.5 });
-    const jolt = ring(t - swell, 5, 5);
-    const radius = 372 * big;
-    lunchbox(c, CHEST[0], CHEST[1], CHEST[2], { open: clamp(1.25 * lin(swell - 0.16, swell + 0.16, t)), lamp, squash: 0.35 * jolt, inside: (q) => {
+    lunchbox(c, CHEST[0], CHEST[1], CHEST[2], { open: clamp(1.25 * lin(swell - 0.16, swell + 0.16, t)), lamp, squash: 0.35 * ring(t - swell, 5, 5), inside: (q) => {
       if (big <= 0 || !heap) return;
       q.save(); // the neck of the heap comes out between the back and the front of the box
       q.scale(100 / CHEST[2], 100 / CHEST[2]);
-      const mouth = [0, 0];
-      const foot = CHEST[1] - 0.6 * CHEST[2];
-      const nearLamp = [lamp[0] - CHEST[0], lamp[1] - foot];
-      knot(q, mouth[0], mouth[1] - 30 * big, 160 * big, 17, nearLamp, { stir: t + 3, squeeze: 1.05 });
-      knot(q, HEAP[0] - CHEST[0], mix(0, HEAP[1] - foot, big), radius, 24, nearLamp, { stir: t });
+      const mouth = CHEST[1] - 0.6 * CHEST[2]; // y = 0 in here
+      const nearLamp = [lamp[0] - CHEST[0], lamp[1] - mouth];
+      knot(q, 0, -30 * big, 160 * big, 17, nearLamp, { stir: t + 3, squeeze: 1.05 });
+      knot(q, HEAP[0] - CHEST[0], mix(0, HEAP[1] - mouth, big), 372 * big, 24, nearLamp, { stir: t });
       q.restore();
     } });
   });
@@ -289,14 +335,28 @@ const upToTheBox = (next) => ({
 // ── 10.16: pulled straight ──
 const BENCH = { at: [4.7, -2.05], h: 1.62, yaw: -0.68, yh: 290, f: 1200 };
 const LONG = { from: 0.62, to: 4.1 }; // where the knot lies and where the end is pulled to
-const FIXED_AT = LONG.to - 0.3;
-/** The card at its end, for the way on: [x, y of its middle, half width] */
-export const fixedCard = (t, s) => { const T = straightTable(straightEye(t, s)); const [x, y] = T.spot(3 + FIXED_AT, -0.42); const w = 0.62 * T.k(3 + FIXED_AT, -0.42); return [x, y - 0.28 * w, w / 2]; };
+const [ODD_AT, FIXED_AT] = [1.62, LONG.to - 0.3]; // where the two cards stand: the first one behind the rope, so that the knot stays in sight
+const [ODD, FIXED] = [1.02, 0.66]; // width of the two cards in metres
 const straightEye = (t, s) => eye({ ...BENCH, at: [BENCH.at[0] + 0.1 * lin(s.a, s.b, t), BENCH.at[1]] });
 const straightTable = (S) => tableOn(S, { at: [-3, 0], length: 12, width: 1.0, lamp: [1.2, 3.4, -0.8] });
+/** The card at its end, for the way on: [x, y of its middle, half width] */
+export function fixedCard(t, s) {
+  const T = straightTable(straightEye(t, s));
+  const [x, y] = T.spot(3 + FIXED_AT, -0.42);
+  const w = FIXED * T.k(3 + FIXED_AT, -0.42);
+  return [x, y - 0.28 * w, w / 2];
+}
+/** How far the end is pulled, in metres */
 const pullTo = (t, s) => mix(LONG.from + 0.5, LONG.to, s2(lin(s.w('long') - 0.45, s.w('fixed') - 0.06, t)));
-/** Where the knot lies on the table: [x, y, r] */
-const knotAt = (t, s) => { const S = straightEye(t, s); const T = straightTable(S); const u = 3 + LONG.from; const left = 1 - 0.9 * lin(LONG.from + 0.5, LONG.to, pullTo(t, s)); const r = 0.33 * T.k(u) * left ** 0.6; const [x, y] = T.spot(u, -0.1); return [x, y - 0.8 * r, r]; };
+/** Where the knot lies on the table: [x, y, r]. It gets smaller while its rope is pulled out */
+function knotAt(t, s) {
+  const T = straightTable(straightEye(t, s));
+  const u = 3 + LONG.from;
+  const left = 1 - 0.9 * lin(LONG.from + 0.5, LONG.to, pullTo(t, s));
+  const r = 0.33 * T.k(u) * left ** 0.6;
+  const [x, y] = T.spot(u, -0.1);
+  return [x, y - 0.8 * r, r];
+}
 function straight(ctx, t, s, { ball = true } = {}) {
   const S = straightEye(t, s);
   const T = straightTable(S);
@@ -334,8 +394,8 @@ function straight(ctx, t, s, { ball = true } = {}) {
   sleeve(ctx, [px - 0.01 * h, py - 0.745 * h], [px - 0.01 * h - Math.sin(hangs) * 0.29 * h, py - 0.745 * h + Math.cos(hangs) * 0.29 * h], { who: YOURS, wide: [0.056 * h, 0.036 * h], long: [0.15 * h, 0.15 * h], size: 0.00074 * h, bend: 1, pose: 'closed', lamp });
   if (ball) { const [kx, ky, kr] = knotAt(t, s); knot(ctx, kx, ky, kr, 0.024 * T.k(3.6), lamp, { stir: 3 * t }); }
   // the two cards: how it began, how it ended
-  cardFalls(ctx, T, 3 + 0.62, -0.42, t, s.w('that') + 0.06, { size: 0.86, text: '“THAT’S ODD”' });
-  cardFalls(ctx, T, 3 + FIXED_AT, -0.42, t, s.w('fixed') + 0.04, { size: 0.62, text: '“FIXED”' });
+  cardFalls(ctx, T, 3 + ODD_AT, 0.38, t, s.w('that') + 0.06, { size: ODD, text: '“THAT’S ODD”' });
+  cardFalls(ctx, T, 3 + FIXED_AT, -0.42, t, s.w('fixed') + 0.04, { size: FIXED, text: '“FIXED”' });
 }
 /** 10.15 to 10.16: the heap falls onto the table */
 const heapFalls = (next) => ({

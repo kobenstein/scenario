@@ -417,7 +417,6 @@ function bench(ctx, t, s) {
     const grip = [at0[0] + 78, at0[1] - 6];
     const calm = [1330, BENCH - 14];
     const right = leave > 0 ? grip.map((n, i) => mix(n, calm[i], leave)) : [mix(1330, grip[0], reach), mix(BENCH - 14, grip[1], reach)];
-    armTo(c, she, other(4), [716, BENCH - 14], { from: [-104, -752], lamp: LAMP20, bend: -1, pose: 'flat', turn: 0, flip: true });
     armTo(c, she, other(4), right, { from: [104, -752], lamp: LAMP20, bend: -1, pose: reach > 0.5 ? 'pinch' : 'flat', turn: -0.3 });
     helmet(c, ...at0, 190, angle, LAMP20);
     benchTop(c, WOODS.pale);
@@ -425,6 +424,8 @@ function bench(ctx, t, s) {
     shade(c, plank(110, BENCH - 8, 420, 16, 8), 0.4);
     toaster(c, 250, BENCH + 2, 350, { lamp: LAMP20, light: ENAMEL.cream, lever: 0 });
     sock(c, 610, BENCH - 48, 236, { inside: 1, lamp: LAMP20, shadow: 0.25 });
+    // her other hand rests on the sock
+    armTo(c, she, other(4), [594, BENCH - 112], { from: [-104, -752], lamp: LAMP20, bend: 1, pose: 'flat', turn: -0.75, flip: true });
     shade(c, plank(1440, BENCH - 8, 380, 16, 8), 0.4);
     ironFoot(c, 1630, BENCH + 2, 350, { lamp: LAMP20, leg: 0, flip: true });
   });

@@ -33,10 +33,25 @@ function snail(ctx, x, y, w, t) {
 }
 const TABLE_TOP = 400;
 const creep = (t, s) => kf(t, [[s.a - 0.5, 700], [s.w('speed') + 0.05, 1385], [s.b, 1452]]);
+/** Behind the table: the shelf of the shop we come from, where the returned robots lie, and the window through which the light falls */
+const shopBehind = () => art('the shop behind the snail', W + 40, TABLE_TOP + 20, (c) => {
+  for (let row = 0; row < 2; row++) {
+    const y = -30 + row * 206;
+    part(c, plank(-20, y, 1270, 196, 4), matter('#9a90cc', '#cbbfe4', '#7a70b8', '#efe5f4'), LAMP10, { edge: 0.01, wrap: 0.4 });
+    form(c, plank(-20, y, 1270, 60), null, sh(0, y, 0, y + 60, '#6f66ae', 0.5));
+    for (let i = 0; i < 3; i++) if (row !== 1 || i !== 1) scaled(c, 210 + i * 430 + row * 40, y + 142, 1, (q) => robotS(q, 0, 190, 372, { who: SHELL.hall, lamp: [900, -300], eye: 0, mind: 0 }), Math.PI / 2);
+    part(c, plank(-20, y + 186, 1290, 20, 3), WOODS.white, LAMP10, { edge: 0.08 });
+  }
+  part(c, plank(1254, -20, 26, TABLE_TOP + 40), WOODS.white, LAMP10, { edge: 0.08 });
+  part(c, plank(1356, -40, 460, 380, 8), WOODS.white, LAMP10, { edge: 0.03 });
+  form(c, plank(1382, -40, 408, 354), '#b4c8f6', sh(0, 320, 0, 60, '#fff3da', 0.95));
+  for (const [x, w, h] of [[1382, 120, 92], [1500, 150, 58], [1660, 130, 112]]) { form(c, plank(x, 314 - h, w, h), '#c3b6de'); form(c, [[x - 8, 314 - h], [x + w / 2, 270 - h], [x + w + 8, 314 - h]], '#a79fd6'); }
+  for (const line of [plank(1580, -40, 12, 354), plank(1382, 132, 408, 12)]) form(c, line, '#efe6f0');
+  form(c, plank(0, 0, W + 40, TABLE_TOP + 20), rgba('#d9cdea', 0.34)); // far away, so there is air in front of it
+});
 function slow(ctx, t, s) {
   wall(ctx, 'over the table of the snail', (x, y) => 0.24 + 0.72 * around(1600, 120, 1000, 0.7)(x, y));
-  // far away and soft: the shop we come from
-  for (const [x, w, h] of [[180, 260, 210], [520, 170, 130], [900, 320, 250], [1330, 200, 150]]) form(ctx, plank(x, TABLE_TOP - h, w, h + 20, 6), rgba('#8f86c4', 0.4), sh(x + w, 0, x, 0, '#fff3df', 0.4));
+  ctx.drawImage(shopBehind(), -20, 0);
   part(ctx, plank(-140, TABLE_TOP, W + 280, H - TABLE_TOP + 160), WOODS.pale, [1700, -500], { edge: 0.006, wrap: 0.75, dark: 0.4 });
   const random = prng(610);
   for (let i = 0; i < 9; i++) {

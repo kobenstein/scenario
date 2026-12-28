@@ -58,7 +58,7 @@ Zeiten in Sekunden des Films. Wo ein Wort steht, liegt der Moment auf diesem Wor
 | H.21 | „no“ 74,3 | der Fernseher zeigt Schnee | Rauschen | leise | links |
 | H.21 | „could“ 75,8 bis 77,6 | der Kaffee läuft neben die Tasse, tropft vom Tisch | Flüssigkeit auf Holz, Tropfen | kräftig | Mitte |
 | H.22 | 78,0 | das Bild ist wieder klar | Rauschen bricht ab | leise | links |
-| H.22 | 78,7 bis 79,8 | die goldene Linie läuft in seinen Arm | heller Ton, steigt | leise | links nach rechts |
+| H.22 | 78,7 bis 79,7 | die goldene Linie läuft vom Schirm in seinen Arm, ab 79,3 zieht ihr Ende nach | heller Ton, steigt | leise | links nach rechts |
 | H.22 | „learn“ 80,2 | jetzt trifft der Kaffee die Tasse | Flüssigkeit in Porzellan | kräftig | Mitte |
 | H.23 | „backwards“ 83,6 bis 84,4 | die Tafel dreht sich richtig herum | großes Holzrad, rastet ein | kräftig | rechts |
 | H.24 | „body“ 84,8 | er fängt das Schild THE PROBLEM mit beiden Händen | schweres Holz auf Metall | kräftig | Mitte |

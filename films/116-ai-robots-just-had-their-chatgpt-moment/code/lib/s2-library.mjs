@@ -1,9 +1,9 @@
 // 2.08 to 2.13, the library: a plate full of letters and an empty one, a soup of letters as large as a sea, a hundred thousand years of reading, and the pot for movement, in which there is nothing.
-import { art, bk, clamp, even, form, halo, limb, lin, mix, P, personF, personS, prng, rgba, s2, scaled, sh, spline, trace, W, xi } from '../../../../bausatz/index.mjs';
+import { art, bk, canvas, clamp, even, form, freeze, halo, limb, lin, memo, mix, P, personF, personS, prng, rgba, s2, scaled, sh, spline, trace, W, xi, zoomTo } from '../../../../bausatz/index.mjs';
 import { capsule, CAST, GOLD, label, matter, oval, part, plank, robotS, SHELL, YOURS } from './signs.mjs';
 import { put } from './matter.mjs';
 import { sleeve } from './hook-parts.mjs';
-import { flight, source } from './s4.mjs';
+import { flight, looking, lookOn, seenIn, source } from './s4.mjs';
 import { guest } from './s5-guest.mjs';
 import { ground, lay, roundJoin, shade, spots } from './s1.mjs';
 import { FOOT_SPOT } from './s2-body.mjs';
@@ -101,11 +101,32 @@ function twoGuests(ctx, t, s) {
     letter(ctx, ABC[(i * 7) % ABC.length], x, y, 62 + 26 * ((i * 0.27) % 1), i + 3 * v, HEAP_COLOURS[i % 5]);
   }
 }
-/** Up along the leg: the foot that filled the picture is under the table */
+/** Outline of the foot and the shin that fill 2.07, round FOOT_SPOT, 1 = its radius */
+const FOOT_OUTLINE = even([[-0.72, 0.61, 1], [-0.7, 0.2], [-0.1, -0.25], [0.19, -0.37, 1], [-0.17, -2.1, 1], [0.87, -2.1, 1], [0.94, -0.4, 1], [1.2, 0], [1.26, 0.61, 1]], 260, 0.3);
+/** While it grows, the foot becomes a round opening. r in px */
+const footEdge = (r) => {
+  const round = s2(lin(1.15, 3, r / FOOT_SPOT[2]));
+  return FOOT_OUTLINE.map(([x, y]) => { const a = Math.atan2(y, x); return [r * mix(x, 1.25 * Math.cos(a), round), r * mix(y, 1.25 * Math.sin(a), round)]; });
+};
+/** Up along the leg: the foot that filled the picture is under the table. The new evening comes out of the foot itself */
 export const footToTable = {
-  k: 'fn', lead: 0.45, dur: 1.15,
+  k: 'fn', lead: 0.45, dur: 1.2,
   fn(ctx, u, before, after) {
-    flight(ctx, u, before, after, { swap: 0.16, a: FOOT_SPOT, b: [ROBOT.x - 0.206 * ROBOT.h, DINER.floor - 0.04 * ROBOT.h, 0.069 * ROBOT.h], m: [1160, 668, 376], edge: (r) => oval([0, 0], r * 1.1, r, 0, 90) });
+    const same = [ROBOT.x - 0.2135 * ROBOT.h, DINER.floor - 0.04 * ROBOT.h, 0.0676 * ROBOT.h]; // his foot under the table lies exactly on the outline
+    const open = lin(0, 0.56, u);
+    if (open < 1) before(ctx);
+    if (open <= 0) return;
+    const look = zoomTo(lookOn(same, FOOT_SPOT), { s: 1, x: 0, y: 0 }, s2(lin(0.16, 1, u)));
+    const [x, y, r] = seenIn(look, same);
+    ctx.save();
+    if (open < 1) {
+      ctx.beginPath();
+      trace(ctx, put(footEdge(r * (1 + 7 * open ** 2.6)), [x, y]));
+      ctx.clip();
+      ctx.globalAlpha *= lin(0, 0.12, u);
+    }
+    looking(ctx, look, after);
+    ctx.restore();
   },
 };
 
@@ -540,11 +561,26 @@ function potOfMovement(ctx, t, s) {
     const [hx, hy] = hold(-112);
     sleeve(ctx, [lifted[0] - 58, lifted[1] - 0.745 * you.h], [hx, hy + 56], { who: YOURS, wide: [36, 25], size: 0.66, bend: -1, long: [88, 82], pose: 'rest', lamp: torch });
   }
+  const [lx, ly, lr] = lightAt(t, s);
+  // the torch in your other hand: it comes up behind the rim with you, only then it reaches over it
+  const over = s2(lin(0.75, 1, up));
+  const down = 210 * (1 - up) - 110 * (1 - over);
+  const light = () => {
+    sleeve(ctx, [you.x + 58, you.foot + 210 * (1 - up) - 0.745 * you.h], [torch[0] + 26, torch[1] - 8 + down], { who: YOURS, wide: [35, 25], size: 0.66, bend: 1, long: [96, 88], pose: 'closed', lamp: [x, 700] });
+    scaled(ctx, torch[0] + 4, torch[1] + 14 + down, 1, (c) => { part(c, plank(-15, -44, 30, 60, 6), matter('#4a4486', '#e8b49a', '#1b1846'), [-300, -300], { edge: 0.12 }); part(c, [[-15, 12], [15, 12], [24, 36], [-24, 36]], GOLD, [-300, -300], { edge: 0.14 }); }, clamp((torch[0] - lx) / 700, -0.6, 0.6));
+  };
+  if (up > 0.02 && over <= 0) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(-120, lidY + 8, W + 240, 1400);
+    ctx.clip();
+    light();
+    ctx.restore();
+  }
   // the pot: inside, bottom, and your light on it
   const inside = oval([x, y], rx, ry, 0, 140);
   part(ctx, inside, IRONS.inside, [x, y + 900], { edge: 0.02, wrap: 0.5 });
-  const [lx, ly, lr] = lightAt(t, s);
-  const on = came(t, s.w('looking') - 0.35, 0.3);
+  const on = came(t, s.w('looking') + 0.02, 0.2);
   ctx.save();
   ctx.beginPath();
   trace(ctx, inside);
@@ -563,13 +599,12 @@ function potOfMovement(ctx, t, s) {
     for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.ellipse(x + 90 * Math.sin(i * 2.3), y + 60 + 14 * Math.sin(i * 4), 150 + i * 62, 26 + i * 8, 0, 0.6 + i * 1.9, 1.3 + i * 1.9); ctx.stroke(); }
   }
   ctx.restore();
-  if (up > 0.1) { // the torch in your other hand and its cone
+  if (over > 0) {
     ctx.save();
     ctx.globalAlpha *= on;
-    form(ctx, [[torch[0] - 6, torch[1] + 40], [torch[0] + 20, torch[1] + 36], [lx + lr * 1.22, ly], [lx - lr * 1.22, ly]], null, sh(torch[0], torch[1], lx, ly + 60, '#ffe6a8', 0.55));
+    form(ctx, [[torch[0] - 6, torch[1] + 40 + down], [torch[0] + 20, torch[1] + 36 + down], [lx + lr * 1.22, ly], [lx - lr * 1.22, ly]], null, sh(torch[0], torch[1] + down, lx, ly + 60, '#ffe6a8', 0.55));
     ctx.restore();
-    sleeve(ctx, [you.x + 58, you.foot + 210 * (1 - up) - 0.745 * you.h], [torch[0] + 26, torch[1] - 8 + 210 * (1 - up)], { who: YOURS, wide: [35, 25], size: 0.66, bend: 1, long: [96, 88], pose: 'closed', lamp: [x, 700] });
-    scaled(ctx, torch[0] + 4, torch[1] + 14 + 210 * (1 - up), 1, (c) => { part(c, plank(-15, -44, 30, 60, 6), matter('#4a4486', '#e8b49a', '#1b1846'), [-300, -300], { edge: 0.12 }); part(c, [[-15, 12], [15, 12], [24, 36], [-24, 36]], GOLD, [-300, -300], { edge: 0.14 }); }, clamp((torch[0] - lx) / 700, -0.6, 0.6));
+    light();
   }
   // its front, large as a house, with the sign
   const front = [...Array.from({ length: 41 }, (_, i) => { const a = Math.PI - (i / 40) * Math.PI; return [x + rx * Math.cos(a), y + ry * Math.sin(a)]; }), [x + rx * 0.97, 1240], [x - rx * 0.97, 1240]];
@@ -580,11 +615,43 @@ function potOfMovement(ctx, t, s) {
   scaled(ctx, x, 834, 1 + 0.03 * Math.sin(Math.PI * named), (c) => {
     part(c, plank(-372, -88, 744, 150, 10), matter('#e9dccb', '#fffaf0', '#8f7fb4', '#ffffff'), [-300, -700], { edge: 0.02, dark: 0.4 });
     for (const dx of [-348, 348]) part(c, oval([dx, -12], 9), GOLD, [-300, -700]);
-    label(c, 'MOVEMENT', 0, 36, { size: 142, align: 'center', color: '#2a2468', a: mix(0.35, 1, named) });
+    label(c, 'MOVEMENT', 0, 36, { size: 142, align: 'center', color: '#2a2468', a: named });
   }, -0.012);
 }
-/** You, tiny at the end of the line, are the one with the lid */
-const youToPot = roundJoin(() => [FIELD - 86, LINE.y - 120, 60, 1], () => [POT.x - 20, POT.y - 40, 330, 1], { m: [960, 540, 430], lead: 0.4, dur: 0.95 });
+const STRIPE = 8; // px of the frame, how finely the old picture is cut while it bends
+/** The line of all those years is the slit between a pot and its lid: it opens like a mouth, the sky goes up, the ground goes down, and the pot stands behind it */
+const lineToPot = {
+  k: 'fn', lead: 0.42, dur: 1.05,
+  fn(ctx, u, before, after) {
+    if (u >= 1) { after(ctx); return; }
+    if (u <= 0) { before(ctx); return; }
+    after(ctx);
+    const { width, height } = ctx.canvas;
+    const [old, c] = memo(`old land ${width}`, () => canvas(width, height));
+    c.reset();
+    c.setTransform(ctx.getTransform());
+    before(c);
+    freeze(old); // it is drawn in several hundred slices
+    const { a: k, e, f } = ctx.getTransform();
+    const [gap, wide] = [860 * lin(0, 0.94, u) ** 2.4, mix(1010, 2600, lin(0.1, 0.9, u) ** 2)];
+    const opened = (x) => gap * Math.sqrt(Math.max(0, 1 - ((x - 960) / wide) ** 2)); // how far it stands open to each side, x in the picture
+    const slit = Math.round(LINE.y * k + f);
+    ctx.save();
+    ctx.resetTransform();
+    const step = Math.max(2, Math.round(STRIPE * k));
+    for (let x = 0; x < width; x += step) {
+      const far = opened((x + step / 2 - e) / k) * k;
+      const w = Math.min(step, width - x);
+      if (far < slit) ctx.drawImage(old, x, 0, w, slit, x, -far, w, slit);
+      if (slit + far < height) ctx.drawImage(old, x, slit, w, height - slit, x, slit + far, w, height - slit);
+    }
+    ctx.restore();
+    // both lips are iron, like the pot
+    const thick = 12 * s2(lin(0, 0.25, u));
+    if (thick <= 0) return;
+    for (const side of [-1, 1]) part(ctx, limb(Array.from({ length: 61 }, (_, i) => { const x = -80 + i * 34.7; return [x, LINE.y + side * opened(x)]; }), [thick, thick], 90), IRONS.rim, [960, side < 0 ? 1200 : -200], { edge: 0.2 });
+  },
+};
 
 /** The spot of light in the empty pot, for the way into the dark */
 export const LAST_LIGHT = (t, s) => { const [x, y, r] = lightAt(t, s); return [x, y, r * 1.1, 0.26]; };
@@ -592,6 +659,6 @@ export const LAST_LIGHT = (t, s) => { const [x, y, r] = lightAt(t, s); return [x
 export const library = (onwards) => [
   { id: '2.08', draw: twoGuests, out: heapToSea },
   { id: '2.09', draw: sea, out: pageToBook },
-  { id: '2.11', draw: readingForAges, out: youToPot },
+  { id: '2.11', draw: readingForAges, out: lineToPot },
   { id: '2.13', draw: potOfMovement, out: onwards },
 ];

@@ -99,6 +99,7 @@ export const roundJoin = (a, b, { m = [960, 520, 420], lead = 0.5, dur = 1.15, d
 });
 /**
  * A way that flies far into a picture, with the grain of no more than `most` times its size. Such a close-up is gone after three frames, and new grain for every size of it takes half a second a frame.
+ * Up to `most` the grain simply grows with the picture, only from there on it is made once more, finer.
  * way = a finished way or, like roundJoin, a function (next, s) that makes one
  */
 export function calm(way, most = 2) {
@@ -108,14 +109,14 @@ export function calm(way, most = 2) {
     const root = unit();
     const held = (draw) => (c) => {
       const near = unit() / root;
-      if (near <= 1.05) { draw(c); return; }
-      const back = near / most;
+      if (near <= 1) { draw(c); return; }
+      const back = near / (near < most ? 1 : most);
       scaled(c, 0, 0, 1 / back, (d) => { d.scale(back, back); draw(d); });
     };
     way.fn(ctx, u, held(before), held(after), ...rest);
   } };
 }
-/** A shot with its way out calmed */
+/** A shot with its way out calmed. A way that is already calm(…, 1) stays like that */
 export const calmed = (shot) => (shot.out ? { ...shot, out: calm(shot.out) } : shot);
 /** Draws a thing of radius 100 at a spot of the picture, squashed to `flat` */
 export const squashed = (ctx, [x, y, r], flat, draw) => scaled(ctx, x, y, r / 100, (c) => { c.scale(1, Math.max(0.03, flat)); draw(c); });

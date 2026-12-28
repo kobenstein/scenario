@@ -9,7 +9,7 @@ import { between, capsule, CHINA, cup, GOLD, IRON, label, lampFor, matter, other
 // ── H.11: a stranger's flat ──
 const STONE = matter('#6a68a4', '#ffd9a0', '#232860', '#fff0cf');
 const PAPER = matter('#efe4cf', '#fffaf0', '#a99cc6', '#ffffff');
-const view11 = (t, s) => ({ x: 960 + 12 * lin(s.a, s.b, t), y: 540, s: 1 + 0.03 * s2(lin(s.w('walk'), s.w('cup'), t)) });
+const view11 = (t, s) => ({ x: 960 + 12 * lin(s.a, s.b, t), y: 540, s: 1 + 0.045 * lin(s.a, s.b, t) }); // creeps nearer all the time, so that he may stand still
 /** The robot in front of the step: he leans in, looks down at it, looks ahead again. The foot stays where it is */
 function hesitant(c, t, s) {
   const [walk, house] = [s.w('walk'), s.w('house')];
@@ -111,17 +111,18 @@ flat.out = (next) => ({ k: 'fn', lead: 0.98, dur: 0.98, fn(ctx, share, before, a
   const near = { x: FLAT.cup[0], y: FLAT.cup[1] - 30, s: 5.2 };
   const drive = glideTo(from, near, go);
   const line = mix(H / 2 + (FLAT.cup[1] - drive.y) * drive.s, NEVER.edge, s2(lin(0.5, 1, u)));
-  const open = s2(lin(0.42, 1, u)); // how much of the table top we see
+  const TOP = 0.4; // from here on we see the top of the counter
+  const open = mix(0.02, 1, s2(lin(TOP, 0.86, u))); // it unfolds out of its edge, 1 = as in H.12
   const jump = lin(0.58, 0.9, u);
   const shift = line - (H / 2 + (FLAT.cup[1] - drive.y) * drive.s);
   ctx.save();
   ctx.translate(0, shift);
   through(ctx, drive, (c) => {
-    strangeFlat(c, { t, cupUp: u > 0.5 ? null : 0, guest: (q) => hesitant(q, t, s) });
+    strangeFlat(c, { t, cupUp: u > TOP ? null : 0, haze: 1 - lin(0.16, TOP, u), guest: (q) => hesitant(q, t, s) });
   });
   ctx.restore();
   if (go < 0.4) { ctx.drawImage(bush(), -120 - 1500 * go, 760 + 200 * go, 520, 420); }
-  if (open > 0) {
+  if (u > TOP) {
     form(ctx, plank(-90, -400, 2100, line + 402), rgba('#0a0e33', s2(lin(0.45, 0.8, u)))); // the kitchen goes dark behind the table
     if (u > 0.8) {
       ctx.save();
@@ -135,17 +136,17 @@ flat.out = (next) => ({ k: 'fn', lead: 0.98, dur: 0.98, fn(ctx, share, before, a
     }
     ctx.save();
     ctx.beginPath();
-    ctx.rect(-90, line - 4, 2100, (H - line) * mix(open, 1, lin(0.3, 0.6, u)) + 6);
+    ctx.rect(-90, line - 4, 2100, (H + 60 - line) * open + 6);
     ctx.clip();
     ctx.translate(0, line);
-    ctx.scale(1, mix(open, 1, lin(0.3, 0.6, u)));
+    ctx.scale(1, open);
     ctx.translate(0, -NEVER.edge);
     after(ctx);
     ctx.restore();
   }
-  if (u > 0.5) { // the cup, on its way up
+  if (u > TOP) { // the cup, first on the edge, then on its way up
     const x = W / 2 + (FLAT.cup[0] - drive.x) * drive.s;
-    cupFlying(ctx, x, line + 6, 50 * drive.s, xi(jump) * 1300 + 240 * jump, jump * 2.4);
+    cupFlying(ctx, x, line + mix(1, 6, lin(TOP, 0.58, u)), 50 * drive.s, xi(jump) * 1300 + 240 * jump, jump * 2.4);
   }
 } });
 const cupFlying = (ctx, x, y, w, up, angle) => cup(ctx, x, y, w, { lift: up, angle, lamp: [x, y - 900] });
@@ -262,7 +263,7 @@ function scene13(c, t, s, { wheel, things }) {
   sleeve(c, shoulder, [grip[0] - 34, grip[1] + 14], { who: HELPER, wide: [40, 24], long: [122, 112], size: 0.56, bend: 1, pose: 'closed', lamp: LAMP13 });
   // whoever lives here stands inside and holds out the recipe
   const card = cardAt13(t, s);
-  personS(c, 1540, INSIDE + 6, 540, { ...HOSTESS, t: t + 2, flip: true, arms: 'none', nod: 0.15, l: 0.5, r: 0.4, bow: 0.05 * card.come });
+  personS(c, 1540, INSIDE + 6, 540, { ...HOSTESS, t: t + 2, flip: true, arms: 'none', nod: 0.15, l: 0.5, r: 0.4, lean: -0.15 * card.come }); // leans as a whole: a bow that begins at 0 would switch the cut of her coat in one frame
   const hold = [card.x + 0.5 * card.w * Math.cos(card.angle) + 24, card.y + 0.5 * card.w * Math.sin(card.angle) + 24];
   recipeCard(c, card.x, card.y, card.w, { angle: card.angle, lamp: LAMP13, things });
   sleeve(c, [1520, INSIDE - 0.79 * 540], hold, { who: HOST, wide: [35, 21], long: [104, 96], size: 0.5, bend: -1, pose: 'pinch', flip: true, lamp: LAMP13 });

@@ -194,9 +194,9 @@ function measured(ctx, t, s) {
     // you simply step over yours
     const you = [290 + 34 * share, FAIR + 18, 680];
     shade(c, [[you[0] - 60, FAIR + 18], [you[0] + 60, FAIR + 18], [you[0] + 420, FAIR + 100], [you[0] + 260, FAIR + 100]], 0.4);
-    armTo(c, you, CAST.you, [you[0] + 30, you[1] - 272], { lamp: SUN07, pose: 'rest', bend: 1, dim: 0.5 });
+    armTo(c, you, CAST.you, [you[0] + 30, you[1] - 272], { lamp: SUN07, pose: 'rest', bend: -1, dim: 0.5 }); // the elbows point backwards
     personS(c, ...you, { ...CAST.you, t, arms: 'none', nod: 0.06 * jump, l: 1, r: 0.25, ph: 0.02 });
-    armTo(c, you, CAST.you, [you[0] + 10 + 3 * osc(t, 0.5, 1), you[1] - 264], { lamp: SUN07, pose: 'rest', bend: 1 });
+    armTo(c, you, CAST.you, [you[0] + 10 + 3 * osc(t, 0.5, 1), you[1] - 264], { lamp: SUN07, pose: 'rest', bend: -1 });
     arrow(c, POSTS[0].x, FAIR - KNEE, 1);
     if (high < 1150) arrow(c, POSTS[1].x, FAIR - high, -1);
     // he stretches after his

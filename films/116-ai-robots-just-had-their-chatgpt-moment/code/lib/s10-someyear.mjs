@@ -1,9 +1,9 @@
 // 10.21 to 10.25: the newspaper hits your door, but you already hold the card. The door opens on the stranger's flat of the hook, and this time he walks right through and pours. Cup after cup, the lesson from the television, and “Never.” loses its N.
 import { art, clamp, even, form, halo, limb, lin, mix, orb, P, personS, prng, rgba, ring, s2, sh, spline, type, W, widthOf } from '../../../../bausatz/index.mjs';
 import { FLAT, lesson, LESSON, NEVER, neverTable, pot, strangeFlat, TOPS_OF } from './hook.mjs';
-import { glideTo, sleeve, through } from './hook-parts.mjs';
+import { glideTo, through } from './hook-parts.mjs';
 import { flight } from './s6-fly.mjs';
-import { battery, card, CAST, cup, GOLD, handS, label, LINEN, matter, oval, part, plank, put, ROBOT_STRIDE, robotS, SHELL, steam, YOURS } from './signs.mjs';
+import { battery, card, CAST, cup, GOLD, handS, label, LINEN, matter, oval, part, plank, put, ROBOT_STRIDE, robotS, SHELL, steam } from './signs.mjs';
 import { tick } from './s10-checks.mjs';
 import { laterSpot } from './s10-measure.mjs';
 import { come, EVENING, field } from './s10.mjs';
@@ -47,7 +47,7 @@ function leaf(c, open) {
   if (open < 0.5) part(c, plank(sx - 56 * Math.cos(angle), sy - 9, 112 * Math.cos(angle), 18, 4), GOLD, SUN, { edge: 0.12 });
 }
 const HELD = [1178, 540, 272]; // the card on your breakfast table: middle, width
-/** You at the table behind the window, with coffee and the card. card = false: it is still on its way */
+/** You at the table behind the window, with coffee and the card. shown = false: the card is still on its way */
 function atHome(c, t, s, shown) {
   c.save();
   c.beginPath();
@@ -120,15 +120,16 @@ function morning(ctx, t, s, { shown = true, open = 0 } = {}) {
 export const intoTheMorning = (next) => ({
   k: 'fn', lead: 0.45, dur: 1.05,
   fn(ctx, u, before, after, t, s) {
-    const [x, y, r] = laterSpot(t, s);
     const view = yard(t, next.s);
-    const still = u > 0.96;
-    flight(ctx, u, before, still ? after : (c) => morning(c, t, next.s, { shown: false }), {
-      a: [x, y, r], b: [960 + (HELD[0] - view.x) * view.s, 540 + (HELD[1] - view.y) * view.s, 0.5 * HELD[2] * view.s], m: [960, 500, 520], edge: (size) => plank(-size, -0.56 * size, 2 * size, 1.12 * size),
-      carrier: (c, [cx, cy, size], v) => {
-        if (still) return;
+    const held = [960 + (HELD[0] - view.x) * view.s, 540 + (HELD[1] - view.y) * view.s, 0.5 * HELD[2] * view.s];
+    const there = u > 0.96;
+    flight(ctx, u, before, there ? after : (c) => morning(c, t, next.s, { shown: false }), {
+      a: laterSpot(t, s), b: held, m: [960, 500, 520], edge: (r) => plank(-r, -0.56 * r, 2 * r, 1.12 * r),
+      carrier(c, [x, y, r], v) {
+        if (there) return;
         const turn = Math.PI * s2(lin(0.28, 0.72, v));
-        card(c, cx, cy + 0.56 * size, 2 * size, { turn: turn > Math.PI / 2 ? Math.PI - turn : turn, text: turn > Math.PI / 2 ? 'HOURS' : 'LATER', a: lin(0, 0.012, v) });
+        const behind = turn > Math.PI / 2;
+        card(c, x, y + 0.56 * r, 2 * r, { turn: behind ? Math.PI - turn : turn, text: behind ? 'HOURS' : 'LATER', a: lin(0, 0.012, v) });
       },
     });
   },
@@ -178,7 +179,7 @@ function pour(c, [x, y], [tx, ty], w, run) {
 }
 function thisTime(ctx, t, s) {
   through(ctx, view22(t, s), (c) => strangeFlat(c, { t, cupUp: 0, guest: (q) => comesIn(q, t, s) }));
-  const a = come(t, s.w('some') - 0.02, 0.25) * (1 - come(t, s.w('home') - 0.1, 0.35));
+  const a = come(t, s.w('some') - 0.02, 0.25) * (1 - come(t, s.w('walk') + 0.05, 0.35)); // gone before we come nearer, or it would lie on his legs
   type(ctx, 'SOME YEAR', 1060, 874, { size: 128, align: 'center', color: '#fff0d2', a });
 }
 /** 10.21 to 10.22: the front door opens, and behind it lies the strange flat */

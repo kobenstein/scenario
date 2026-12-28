@@ -8,8 +8,26 @@ import { FOREARM, robotS, UPPER_ARM } from './robot.mjs';
 import { trail } from './things.mjs';
 
 /** Places in the room: the television, the middle of its screen and how wide a 16:9 picture is on it, the cup, the table, the robot */
-export const LESSON = { tv: [560, 806, 820], screen: { x: 478, y: 400, w: 700 }, cup: [1062, 748], table: [846, 1262, 748], robot: [1338, 962, 700], floor: 930 };
+export const LESSON = { tv: [560, 806, 820], screen: { x: 478, y: 400, w: 744 }, cup: [1062, 748], table: [846, 1262, 748], robot: [1338, 962, 700], floor: 930 };
 const UNIT = LESSON.tv[2] / 100;
+/**
+ * The golden line that runs into his arm. tail 0..1 = how far its end has come on the way to the shoulder, to 0..1 = how far its tip has come to the hand, both at an even pace.
+ * We look at it from very near, where the many strokes of trail() show as rings, so its glow is made of grainy lights
+ */
+function armLight(ctx, points, tail, to) {
+  const line = spline(points, 160);
+  const far = [0];
+  for (let i = 1; i < line.length; i++) far.push(far[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
+  const shoulder = points.at(-3);
+  const near = line.map(([x, y]) => Math.hypot(x - shoulder[0], y - shoulder[1]));
+  const from = (tail * far[near.indexOf(Math.min(...near))]) / far.at(-1);
+  if (to <= from) return;
+  const at = (share) => { const way = clamp(share) * far.at(-1); const i = Math.max(1, far.findIndex((f) => f >= way)); const rest = (way - far[i - 1]) / (far[i] - far[i - 1] || 1); return [mix(line[i - 1][0], line[i][0], rest), mix(line[i - 1][1], line[i][1], rest)]; };
+  const piece = Array.from({ length: 49 }, (_, i) => at(mix(from, to, i / 48)));
+  const lights = Math.max(2, Math.round(40 * (to - from)));
+  for (let i = 0; i <= lights; i++) halo(ctx, ...at(mix(from, to, i / lights)), 62, P.g3, 0.3, { grain: 0.5 });
+  form(ctx, limb(piece, [2, 6, 7.5, 7.5, 6.3], 90), P.g1);
+}
 /** A place on the screen (62 × 47) in the picture */
 export const onScreen = ([x, y]) => [LESSON.tv[0] + (TV_SCREEN.x + x) * UNIT, LESSON.tv[1] + (TV_SCREEN.y + y) * UNIT];
 const GLOW = [820, 420];
@@ -150,7 +168,7 @@ function flurry(c, t, strong) {
 }
 /**
  * The whole room. programme = [a, b, share]: b rolls in over a (names: filter | moka | spoon, or a function(ctx in units of the screen)) · bow null | [share 0..1 of its bow, how golden] = the last programme instead: the hand pours
- * snow 0..1 · on 0..1 = the screen is lit · line [from, to] = the piece of the golden line that glows between the screen and his arm, 0..1 · reach 0..1 = his hand on the bow with the pot, tip 0..1 = he tilts it, flow 0..1 = coffee falls
+ * snow 0..1 · on 0..1 = the screen is lit · line [tail, to] = the golden line between the screen and his arm: tail 0..1 = its end, 1 = at the shoulder, to 0..1 = its tip, 1 = at the hand · reach 0..1 = his hand on the bow with the pot, tip 0..1 = he tilts it, flow 0..1 = coffee falls
  * miss = px he is off to the left of the cup · spilt 0..1 = the puddle · full 0..1 = coffee in the cup · nod = his head · who
  */
 export function lesson(ctx, t, { programme = null, bow = null, snow = 0, on = 1, line = null, reach = 0, tip = 0, flow = 0, miss = 0, spilt = 0, full = 0, nod = 0, eye = 1, who = SHELL.flame } = {}) {
@@ -206,7 +224,7 @@ export function lesson(ctx, t, { programme = null, bow = null, snow = 0, on = 1,
   if (line) {
     const [sx, sy] = onScreen(alongBow(1));
     const path = [...BOW.filter((_, i) => i % 5 === 0).map(onScreen), [sx, sy], [sx + 160, sy - 130], [900, 290], [1090, 400], [spots.shoulder[0] - 40, spots.shoulder[1] - 24], spots.shoulder, elbow(spots.shoulder, [hand[0] + 26, hand[1] - 2], UPPER_ARM * size, FOREARM * size), spots.hand]; // under his chin into the shoulder and down the arm
-    trail(ctx, path, { from: line[0], to: line[1], w: 15 });
+    armLight(ctx, path, ...line);
   }
   return { ...spots, hand, spout };
 }

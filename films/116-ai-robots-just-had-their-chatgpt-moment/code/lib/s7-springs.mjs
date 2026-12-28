@@ -245,11 +245,11 @@ export const boxToSprings = {
   fn(ctx, u, before, after) {
     const goal = [START.x, START.line - 24, 57];
     flight(ctx, u, before, after, {
-      a: [800, 420, 100], b: goal, m: [760, 560, 220], edge: (r) => oval([0, 0], r * 1.1, r * 0.9, 0, 90),
+      a: [800, 460, 100], b: goal, m: [760, 560, 220], edge: (r) => oval([0, 0], r * 1.1, r * 0.9, 0, 90),
       carrier(c, [x, y, r], v) {
         const there = clamp((v - 0.12) / 0.14) * (1 - lin(0.72, 0.92, v));
         if (there <= 0) return;
-        const tall = r * mix(3.3, 0.5, s2(lin(0.2, 0.7, v)));
+        const tall = r * mix(2.9, 0.5, s2(lin(0.2, 0.7, v)));
         c.save();
         c.globalAlpha *= there;
         coil(c, [x, y + tall / 2], [x, y - tall / 2], r, { turns: 6, wire: r * 0.24, lamp: [x - 400, y - 600] });

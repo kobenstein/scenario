@@ -163,15 +163,42 @@ const chalkOn = (ctx, points, wide = 0.05, a = 1) => {
 };
 const DOOR = [-0.62, 0.62];
 const walk9 = (t, s) => kf(t, [[s.a - 0.6, -3.5], [s.w('wall') - 0.02, REAL - 0.2, (u) => u * (1.25 - 0.25 * u)], [s.w('isn\'t') - 0.1, REAL - 0.34, s2], [s.w('isn\'t') + 0.55, -0.06, s2]]);
+/** From the bump on the look comes slowly nearer, round the chalk line that will be the road: so it stays where the way into 7.10 needs it */
 function site(ctx, t, s) {
+  const [x, y] = chalkSpot();
+  const zoom = mix(1, 1.07, s2(lin(s.w('wall'), s.b + 0.4, t)));
+  scaled(ctx, x * (1 - zoom), y * (1 - zoom), zoom, (c) => onSite(c, t, s));
+}
+const FRAME9 = '#c3b6de';
+/** A house that is still being built: posts and floors, and its cranes. y = the ground */
+function shell9(ctx, x, y, w, floors, posts) {
+  const high = 62;
+  form(ctx, plank(x, y - floors * high, w, floors * high + 20), '#e6def0', sh(x + w, 0, x, 0, '#fffaf0', 0.7));
+  for (let i = 0; i <= floors; i++) form(ctx, plank(x - 8, y - i * high - 5, w + 16, 10), FRAME9);
+  for (let i = 0; i <= posts; i++) form(ctx, plank(x + (i * (w - 9)) / posts, y - floors * high - (i % 2 ? 26 : 0), 9, floors * high + 40), FRAME9);
+}
+function crane9(ctx, x, y, w, t) {
+  form(ctx, plank(x, y, 12, 330), '#b9abd8');
+  form(ctx, [[x - w * 0.24, y + 6], [x + w * 0.76, y - 4], [x + w * 0.76, y + 8], [x - w * 0.24, y + 20]], '#b9abd8');
+  form(ctx, plank(x - w * 0.22, y + 12, w * 0.1, 30), '#a99bce');
+  // a slab hangs on its hook, is let down and swings
+  const hook = x + w * (0.5 + 0.12 * osc(t, 0.16, x));
+  const long = 86 + 34 * osc(t, 0.12, x + 1);
+  scaled(ctx, hook, y + 4, 1, (c) => {
+    form(c, plank(-1.5, 0, 3, long), '#b9abd8');
+    form(c, [[0, long - 26], [44, long], [-44, long]], rgba('#b9abd8', 0.55));
+    form(c, plank(-52, long, 104, 16, 2), '#a99bce');
+  }, 0.09 * osc(t, 0.42, x));
+}
+function onSite(ctx, t, s) {
   paper(ctx, { key: 'sky over the site', light: (x, y) => 1.05 - 0.3 * Math.hypot((x - 560) / 1300, (y - 180) / 900) ** 1.4 });
-  // cranes and scaffolds, far away
-  for (const [x, y, w] of [[180, 96, 520], [1010, 150, 330]]) {
-    form(ctx, plank(x, y, 12, 330), '#cfc4e6');
-    form(ctx, [[x - w * 0.24, y + 6], [x + w * 0.76, y - 4], [x + w * 0.76, y + 8], [x - w * 0.24, y + 20]], '#cfc4e6');
-    form(ctx, plank(x + w * (0.4 + 0.06 * osc(t, 0.2, x)), y, 3, 120), '#cfc4e6');
-  }
-  for (const [x, w, h] of [[-60, 330, 130], [330, 200, 92], [620, 260, 150], [960, 260, 84]]) form(ctx, plank(x, VIEW.Y(0, 40) - h, w, h + 20), '#dcd2ea');
+  // cranes and houses in the making, far away
+  const ground = VIEW.Y(0, 40);
+  shell9(ctx, -70, ground, 300, 3, 4);
+  shell9(ctx, 420, ground, 330, 2, 5);
+  shell9(ctx, 900, ground, 300, 3, 4);
+  crane9(ctx, 262, 60, 520, t);
+  crane9(ctx, 1010, 40, 330, t);
   const floor = VIEW.Y(0, 24);
   form(ctx, plank(-140, floor, W + 280, H), '#a89fd2', sh(300, 1080, 900, floor, '#f0e2ea', 0.85), sh(1700, 1100, 900, 700, '#7d74b8', 0.6));
   for (let i = 0; i < 26; i++) form(ctx, oval([(i * 397) % 1900, floor + 40 + ((i * 211) % 640)], 5 + (i % 4) * 2, 2 + (i % 3)), rgba('#8f84c0', 0.5));
@@ -223,7 +250,9 @@ function site(ctx, t, s) {
   const look = s2(lin(s.w('plans') - 0.25, s.w('plans') + 0.15, t));
   shade(ctx, oval([px + 40, py + 4], 120, 14), 0.45);
   const you = [px, py, tall];
-  personS(ctx, ...you, { ...CAST.you, t, ph: (x * VIEW.k(0)) / (STRIDE * tall), amp: moving, arms: hit > -0.35 ? 'none' : 'down', bow: hit > 0 ? -0.14 * bump : 0.03, nod: hit > 0 ? 0.35 * bump - 0.42 * look : 0, l: 1, r: 0.2, wind: 0.3 * moving });
+  // the coat is one piece at bow 0 and two pieces otherwise, so she leans back once, in the bump, and not with every small swing after it
+  const bow = hit > 0 && hit < 0.5 / 2.2 ? -0.14 * bump : 0;
+  personS(ctx, ...you, { ...CAST.you, t, ph: (x * VIEW.k(0)) / (STRIDE * tall), amp: moving, arms: hit > -0.35 ? 'none' : 'down', bow, nod: hit > 0 ? 0.35 * bump - 0.42 * look : 0, l: 1, r: 0.2, wind: 0.3 * moving });
   helmet9(ctx, you, t, s, bump, look);
   if (hit > -0.35) {
     const palm = VIEW.pt(REAL, 0, 0)[0];

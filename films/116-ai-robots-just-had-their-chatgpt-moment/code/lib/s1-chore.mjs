@@ -115,8 +115,12 @@ function decisions(ctx, t, s) {
   crackedGlass(ctx, T, ...bad);
   glass(ctx, T, ...good, { r: 0.05, lift: 0.05 * Math.sin(Math.PI * bring) });
   hands.right.push([at(1, 0.2) + 0.02, -0.12, 'pinch', go(own[1], [0, 0.3], [0.78, 1])]);
-  const rub = 2 * Math.PI * 2 * lin(0.26, 0.76, own[2]);
-  const cloth2 = [at(2, 0.33) + 0.05 * Math.cos(rub), 0.02 + 0.05 * Math.sin(rub), 'flat', go(own[2], [0, 0.26], [0.8, 1])];
+  // the rag for it hangs at his belt: he brings it along and takes it back there
+  const wipe = (t - when[2]) / 0.92;
+  const rub = 2 * Math.PI * 2 * lin(0.26, 0.76, wipe);
+  const out = s2(lin(-0.02, 0.26, wipe)) * (1 - s2(lin(0.74, 1, wipe)));
+  const belt = [CLOTH_U + middle + 0.08, -0.5];
+  const cloth2 = [mix(belt[0], at(2, 0.33) + 0.05 * Math.cos(rub), out), mix(belt[1], 0.02 + 0.05 * Math.sin(rub), out), 'flat', s2(lin(-0.24, -0.02, wipe)) * (1 - s2(lin(1, 1.2, wipe)))];
   hands.right.push(cloth2);
   // 3: the wind takes a napkin, he has it before it is over the edge
   const blow = lin(0, 0.42, own[3]);
@@ -140,7 +144,7 @@ function decisions(ctx, t, s) {
     return { to: [dx * cos + dy * sin, -dx * sin + dy * cos], pose: busiest[3] > 0.5 ? busiest[2] : 'rest' };
   };
   const walking = Math.abs(rideTo(t + 0.05, s) - rideTo(t - 0.05, s)) * 6;
-  if (own[2] > 0.1 && own[2] < 0.95) ragUnder(ctx, T, cloth2[0], cloth2[1], cloth2[3]);
+  if (out > 0) ragUnder(ctx, T, cloth2[0], cloth2[1]);
   robotT(ctx, bx + 5 * Math.sin(t * 5) * clamp(walking), by, size, { who: SHELL.hall, angle: -Math.PI / 2 + RIDE.rot, lamp, mind: 1, eye: 1, left: target('left'), right: target('right'), turn: 0.3 * Math.sin(t * 1.9) });
 }
 const NAPKIN = matter('#e0a045', '#ffe0a0', '#8a4a5e', '#fff3cc');
@@ -156,9 +160,10 @@ function napkinAt(ctx, T, u, v, angle, size) {
     for (const y0 of [-78, 74]) form(c, plank(-52, y0, 104, 5), rgba('#fff3cc', 0.7));
   }, angle);
 }
-function ragUnder(ctx, T, u, v, a) {
+/** The rag under his flat hand */
+function ragUnder(ctx, T, u, v) {
   const [x, y] = T.spot(u, v, 0.02);
-  scaled(ctx, x, y, T.k(u) / 1000, (c) => { c.globalAlpha *= clamp(a * 2); part(c, oval([0, 0], 105, 84, 0.3, 40), matter('#b9a6d8', '#fff0dc', '#5a4384', '#ffffff'), [900, -900], { edge: 0.06 }); });
+  scaled(ctx, x, y, T.k(u) / 1000, (c) => part(c, oval([0, 0], 105, 84, 0.3, 40), matter('#b9a6d8', '#fff0dc', '#5a4384', '#ffffff'), [900, -900], { edge: 0.06 }));
 }
 function crackedGlass(ctx, T, u, v) {
   glass(ctx, T, u, v, { r: 0.05 });

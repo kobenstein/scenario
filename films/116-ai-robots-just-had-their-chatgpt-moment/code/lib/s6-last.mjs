@@ -1,8 +1,8 @@
 // 6.24 to 6.30: the meal with its tag, the tower of plates, the procession on the hill, your evening in the fridge, the egg of the bet, and the cloth as an axis of time that ends before “Never.”
-import { clamp, even, form, H, halo, kf, limb, lin, mix, morph, orb, osc, personF, personS, q4, resample, rgba, s2, scaled, sh, spline, STRIDE, type, W } from '../../../../bausatz/index.mjs';
+import { clamp, even, form, H, halo, kf, limb, lin, mix, morph, orb, osc, personF, personS, q4, resample, rgba, ring, s2, scaled, sh, spline, STRIDE, type, W } from '../../../../bausatz/index.mjs';
 import { between, capsule, card, CAST, CHINA, eveningSlice, GOLD, matter, other, oval, part, plank, put, robotS, ROBOT_STRIDE, SHELL } from './signs.mjs';
 import { food } from './hook-food.mjs';
-import { NEVER, neverTable } from './hook-never.mjs';
+import { NEVER, neverLine, neverTable, TOPS_OF } from './hook-never.mjs';
 import { armTo, around, dateEgg, ledge, shade, SKY, STEEL, wall, WOODS } from './s6.mjs';
 import { carton, wander } from './s4.mjs';
 import { flight } from './s6-fly.mjs';
@@ -298,9 +298,10 @@ const lookAt29 = (t, s) => 1540 * s2(lin(s.r('6.30') - 0.1, s.w('saying') + 0.35
 const letGo = (t, s) => s2(lin(s.w('saying') - 0.05, s.w('never') + 0.12, t));
 function axis(ctx, t, s) {
   const cam = lookAt29(t, s);
+  const since = t - landed29(s); // seconds since “Never” hit the table
   wall(ctx, 'behind the axis', (x, y) => 0.26 + 0.7 * around(560, 90, 1200, 0.7)(x, y));
   ctx.save();
-  ctx.translate(-cam, 0);
+  ctx.translate(-cam, since > 0 ? 9 * ring(since, 6, 8) : 0);
   // pictures on the wall pass more slowly
   for (const [x, w, h] of [[300, 210, 160], [980, 170, 220], [1640, 260, 170], [2250, 180, 210], [2860, 240, 160]]) {
     const px = x + cam * 0.3;
@@ -323,7 +324,7 @@ function axis(ctx, t, s) {
     ctx.beginPath();
     ctx.rect(CLOTH_END, FAR - 4, TABLE_END - CLOTH_END, H);
     ctx.clip();
-    scaled(ctx, CLOTH_END, FAR - NEVER.edge * NEVER_SIZE, NEVER_SIZE, (c) => neverTable(c, { light: 'day', lamp: [500, -300] }));
+    scaled(ctx, CLOTH_END, FAR - NEVER.edge * NEVER_SIZE, NEVER_SIZE, (c) => neverTable(c, { light: 'day', lamp: [500, -300], word: since >= 0 ? 1 : 0, hit: since }));
     const board = FAR + (H + 116 - NEVER.edge) * NEVER_SIZE; // one more board towards us
     form(ctx, plank(CLOTH_END, board, 1200, 400), '#b2a8da', sh(CLOTH_END + 700, 0, TABLE_END, 0, '#9d93cf', 0.9), sh(CLOTH_END + 300, 0, CLOTH_END, 0, '#9d93cf', 0.7));
     form(ctx, plank(CLOTH_END, board, 1200, 4), rgba('#8f84c0', 0.6));
@@ -350,12 +351,34 @@ function axis(ctx, t, s) {
   // the card and the four hands on it
   const y = AXIS + 34;
   shade(ctx, [[x - 180, y], [x + 180, y], [x + 250, y + 40], [x - 90, y + 40]], 0.4);
-  card(ctx, x + push * (1 - free), y, 372, { lamp: LAMP29, turn: 0, tall: 0.5, text: (c) => type(c, 'HOME ROBOT', 0, 7, { size: 17.2, align: 'center', color: '#2b2a68' }) });
+  card(ctx, x + push * (1 - free), y - 20 * Math.abs(ring(since, 2.6, 5)), 372, { lamp: LAMP29, turn: 0, tall: 0.5, text: (c) => type(c, 'HOME ROBOT', 0, 7, { size: 17.2, align: 'center', color: '#2b2a68' }) });
   for (const [who, px, flip] of people) {
     const side = flip ? 1 : -1;
     armTo(ctx, [px, 900, 800], who, [x + side * mix(206, 190, free) + push * (1 - free), mix(y - 74, y - 290, free)], { flipped: flip, flip, lamp: LAMP29, bend: flip ? -1 : 1, pose: free > 0.5 ? 'reach' : 'flat', turn: side * 0.9 * free });
   }
+  if (since < 0) droppingNever(ctx, 1 + since / FALL29);
   ctx.restore();
+}
+const FALL29 = 0.34; // seconds from the upper edge of the picture down to the table
+const landed29 = (s) => s.w('never') + 0.02;
+/** “Never” on its way down, v 0..1. When it has landed, neverTable() draws it at the same spot */
+function droppingNever(ctx, v) {
+  if (v <= 0) return;
+  const { ink, side, shade: under } = TOPS_OF.day;
+  const { foot, size, flat } = NEVER;
+  const lift = 1900 * (1 - v * v); // it gets faster and faster
+  scaled(ctx, CLOTH_END, FAR - NEVER.edge * NEVER_SIZE, NEVER_SIZE, (c) => {
+    const line = neverLine(c);
+    for (const [text, x] of [['“Never', line.left], ['”', line.end]]) {
+      c.save();
+      c.translate(x, foot);
+      c.scale(1, flat);
+      type(c, text, 60 * (1 - v) + 14, 60 * (1 - v) + 30, { size, color: under, a: 0.55 * v * v });
+      for (let i = 18; i > 0; i -= 3) type(c, text, 0, i - lift, { size, color: side });
+      type(c, text, 0, -lift, { size, color: ink });
+      c.restore();
+    }
+  });
 }
 const CLOTH29 = matter('#efe5ea', '#fffdf4', '#b9aedd', '#ffffff');
 function cloth29(ctx, cam) {

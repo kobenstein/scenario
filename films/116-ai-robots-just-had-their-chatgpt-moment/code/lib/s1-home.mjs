@@ -1,7 +1,8 @@
 // 1.13 to 1.15, the stranger's flat and the practice before it: he unpacks the groceries in the light of the fridge, puts the laundry away, and next to a board full of cup rings lies a table without a single one.
-import { art, clamp, even, form, H, halo, limb, lin, mix, orb, rgba, s2, scaled, sh, spline, type, W } from '../../../../bausatz/index.mjs';
+import { art, clamp, even, form, H, halo, limb, lin, mix, orb, rgba, s2, scaled, sh, spline, trace, type, W } from '../../../../bausatz/index.mjs';
 import { capsule, cupRing, cupTop, GOLD, handT, matter, oval, part, plank, robotS, SHELL } from './signs.mjs';
 import { food } from './hook-food.mjs';
+import { put } from './matter.mjs';
 import { flight } from './s4.mjs';
 import { DUSK, everything, ground, lay, spots } from './s1.mjs';
 
@@ -52,17 +53,17 @@ function groceries(ctx, t, s, x0) {
   const boards = [y + 214, y + 430, y + 640];
   for (const by of boards) part(ctx, plank(x + 8, by, w - 16, 14, 3), matter('#b8c2e4', '#ffffff', '#6a70a8', '#ffffff'), [x + w / 2, 0]);
   const top = [x + w / 2, -100];
-  part(ctx, plank(x + 60, boards[0] - 130, 74, 130, 12), matter('#7a86c8', '#e6ecff', '#3a3a86', '#ffffff'), top, { edge: 0.06 });
-  part(ctx, plank(x + 160, boards[0] - 96, 96, 96, 10), matter('#d9983c', '#ffe9a8', '#8a4a3a', '#fffbe2'), top, { edge: 0.06 });
-  part(ctx, oval([x + 420, boards[0] - 44], 82, 44, 0, 50), matter('#c9b6e0', '#fffaf0', '#6a5494', '#ffffff'), top, { edge: 0.04 });
+  part(ctx, plank(x + 246, boards[0] - 130, 74, 130, 12), matter('#7a86c8', '#e6ecff', '#3a3a86', '#ffffff'), top, { edge: 0.06 });
+  part(ctx, plank(x + 334, boards[0] - 96, 84, 96, 10), matter('#d9983c', '#ffe9a8', '#8a4a3a', '#fffbe2'), top, { edge: 0.06 });
+  part(ctx, oval([x + 488, boards[0] - 40], 62, 40, 0, 50), matter('#c9b6e0', '#fffaf0', '#6a5494', '#ffffff'), top, { edge: 0.04 });
   part(ctx, plank(x + 340, boards[2] - 150, 66, 150, 14), matter('#efe6da', '#ffffff', '#a493c0', '#ffffff'), top, { edge: 0.06 });
   food(ctx, 'tomato', x + 452, boards[2] - 40, 84, { lamp: top, shadow: 0 });
   food(ctx, 'lemon', x + 510, boards[2] - 32, 66, { lamp: top, shadow: 0 });
   part(ctx, plank(x + 18, boards[2] + 40, w - 36, 214, 12), matter('#c9b6d0', '#fff4e6', '#7a6aa8', '#ffffff'), top, { edge: 0.02 });
   // he takes one thing after the other out of the bag
-  const [rx, ry, size] = [600, 966, 930];
-  const goalLeek = [x + 150, boards[1] - 26];
-  const goalEggs = [x + 150, boards[2] - 40];
+  const [rx, ry, size] = [790, 966, 930]; // so near that his arm reaches the boards
+  const goalLeek = [x + 84, boards[1] - 10];
+  const goalEggs = [x + 60, boards[0] - 32];
   const bag = [rx + 178, ry - 470];
   const trip = (start) => ({ go: s2(lin(start + 0.24, start + 0.72, t)), back: s2(lin(start + 0.8, start + 1.1, t)), from: start });
   const [one, two] = [trip(leek), trip(eggs)];
@@ -82,7 +83,7 @@ function groceries(ctx, t, s, x0) {
   };
   if (one.back > 0) things('leek', one, goalLeek);
   if (two.back > 0) things('eggs', two, goalEggs);
-  robotS(ctx, rx, ry, size, { who: SHELL.hall, lamp: GLOW, bow: 0.07 + 0.09 * share, nod: 0.06 + 0.1 * (1 - share), mind: 1, eye: 1, near: { to: body(hand), pose: share > 0.1 && !now.back ? 'cup' : 'reach', angle: 0.1 }, far: { to: body([bag[0] + 10, bag[1] + 60]), pose: 'cup' } });
+  robotS(ctx, rx, ry, size, { who: SHELL.hall, lamp: GLOW, bow: 0.07 + 0.09 * share, nod: 0.06 + 0.1 * (1 - share), mind: 1, eye: 1, near: { to: body(hand), pose: share > 0.1 && !now.back ? 'cup' : 'reach', angle: mix(1.35, 0.1, clamp(share * 2.5)) }, far: { to: body([bag[0] - 50, bag[1] + 10]), pose: 'cup' } });
   // the bag he holds before him: what is still in it looks out
   const inBag = 0.3; // up to here a thing is still behind the paper
   if (one.back <= 0 && one.go < inBag) things('leek', one, goalLeek);
@@ -168,25 +169,40 @@ function strangersFlat(ctx, t, s) {
     form(ctx, plank(x, -100, WALL[1], 1300), '#0d0930', sh(x, 0, x + 60, 0, '#8a6a94', 0.6), sh(x + WALL[1], 0, x + WALL[1] - 70, 0, '#d98a62', 0.7));
   }
 }
-/** The bright hem of the long table goes on alone in the dark, stands up and is the light in the gap of a fridge door */
+/** The bright hem of the long table stands up, and it is the gap of light in a door: it opens to both sides, and the stranger's kitchen lies behind it */
 export const hemToFridge = {
   k: 'fn', lead: 0.5, dur: 1.0,
   fn(ctx, u, before, after) {
-    if (u <= 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    // the evening goes out only while the other kitchen already stands behind it, so that it is never just dark
-    const come = s2(lin(0.24, 0.56, u));
-    if (come < 1) { before(ctx); everything(ctx, rgba('#0c0a2c', 0.8 * s2(lin(0, 0.4, u)))); }
-    if (come > 0) { ctx.save(); ctx.globalAlpha *= come; after(ctx); ctx.restore(); }
-    const turn = s2(lin(0.06, 0.54, u));
-    const [x, y] = [mix(900, FRIDGE.x - 1, turn), mix(763, FRIDGE.y - 10 + FRIDGE.h / 2, turn)];
-    const long = mix(2300, FRIDGE.h, turn);
-    const a = lin(0, 0.14, u) * (1 - lin(0.66, 0.84, u));
-    halo(ctx, x, y, 0.5 * long, '#ffe9c4', 0.3 * a, { flat: 0.35, rot: (turn * Math.PI) / 2 });
-    ctx.save();
-    ctx.globalAlpha *= a;
-    scaled(ctx, x, y, 1, (c) => form(c, plank(-long / 2, -4, long, 8, 4), '#fff3d8'), (turn * Math.PI) / 2);
-    ctx.restore();
+    const turn = s2(lin(0.04, 0.56, u));
+    const [x, y] = [mix(900, FRIDGE.x - 1, turn), mix(763, FRIDGE.y + FRIDGE.h / 2, turn)];
+    const rot = (turn * Math.PI) / 2;
+    const gap = 1330 * lin(0.26, 0.9, u) ** 2.1; // half as wide as the gap, at the end past the corners
+    const only = (draw, ...bands) => { // draws just the parts of a picture that lie in these bands along the light, [from, to] beside it
+      ctx.save();
+      ctx.beginPath();
+      for (const [low, high] of bands) trace(ctx, put(plank(-2600, low, 5200, high - low), [x, y], rot));
+      ctx.clip();
+      draw(ctx);
+      ctx.restore();
+    };
+    const old = (c) => { before(c); everything(c, rgba('#0c0a2c', 0.45 * s2(lin(0.04, 0.4, u)))); };
+    if (gap <= 4) old(ctx);
+    else {
+      if (gap < 1300) only(old, [-2600, 1 - gap], [gap - 1, 2600]);
+      only(after, [-gap, gap]);
+    }
+    if (u <= 0) return undefined;
+    // the light itself: first the whole gap, then its two edges
+    const bright = lin(0, 0.12, u);
+    const full = 1 - lin(8, 150, gap);
+    scaled(ctx, x, y, 1, (c) => {
+      if (full > 0) form(c, plank(-2600, -gap - 4, 5200, 2 * gap + 8), rgba('#fff3d8', bright * full));
+      for (const side of [-1, 1]) {
+        form(c, plank(-2600, side * gap - 4, 5200, 8), rgba('#fff3d8', bright));
+        form(c, plank(-2600, side > 0 ? gap : -gap - 150, 5200, 150), null, sh(0, side * gap, 0, side * (gap + 150), '#ffe0a8', 0.6 * bright));
+      }
+    }, rot);
     return undefined;
   },
 };

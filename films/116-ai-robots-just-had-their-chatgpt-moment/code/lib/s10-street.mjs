@@ -152,7 +152,7 @@ const PLUM = matter('#93567f', '#f0b0a8', '#4a2f6c', '#ffe0c8');
 
 // ── the guests ──
 const COATS = {
-  chef: dress(['#efe2dc', '#fffdf4', '#9a86b8'], 'brown', { hair: '#120d28' }), helmet: dress(['#d9773a', '#ffd99a', '#6b2f52'], 'tan', { hair: '#241430' }),
+  chef: dress(['#efe2dc', '#fffdf4', '#9a86b8'], 'brown', { hair: '#120d28' }), helmet: dress(['#35719a', '#c9efe6', '#17305f'], 'tan', { hair: '#241430' }),
   smock: dress(['#dfe4f2', '#ffffff', '#8a8cc4'], 'light', { hair: '#6d4a3c', jaw: 0.9 }), garden: dress(['#4f8a72', '#e2f0b0', '#234a62'], 'deep', { hair: '#0d0f2a' }),
 };
 const GREYS = ['#6b6a84', '#7c7a92', '#5f5d78', '#89879c'];
@@ -160,7 +160,7 @@ const GREYS = ['#6b6a84', '#7c7a92', '#5f5d78', '#89879c'];
 const GUESTS = [
   { z: 1.9, side: -1, last: 0, who: { look: COATS.chef, hair: 'short' }, wear: 'chef' }, { z: 2.0, side: 1, last: 0.35, who: { look: COATS.helmet, hair: 'short' }, wear: 'helmet' },
   { z: 2.75, side: -1, who: { look: COATS.garden, hair: 'curl' }, gloves: true }, { z: 2.85, side: 1, who: { look: COATS.smock, hair: 'bun' } },
-  { z: 3.6, side: -1, who: other(1) }, { z: 3.7, side: 1, who: other(4), wear: 'chef' },
+  { z: 3.6, side: -1, who: other(1) }, { z: 3.7, side: 1, who: other(4) },
   { z: 4.45, side: -1, who: CAST.benchMan, wear: 'helmet' }, { z: 4.55, side: 1, who: CAST.nightWoman },
   { z: 5.3, side: -1, who: other(2) }, { z: 5.4, side: 1, who: other(6) },
   ...[6.4, 7.7, 9.1, 10.8, 12.8, 15.2, 18, 21.5, 26].flatMap((z, i) => [{ z, side: -1, who: other(i + 3) }, { z: z + 0.15, side: 1, who: other(2 * i + 5) }]),
@@ -169,10 +169,11 @@ const GUESTS = [
 const seatedAt = ({ z, last }, i, b) => (last !== undefined ? b.job - 0.55 + last : z > 7 ? b.dawn - 5 : passes(z, 2.15 + 0.35 * Math.sin(i * 2.1), b));
 const TALL = 1.7;
 const STOOL = matter('#8a5a62', '#ffd0a0', '#3f2a5a', '#fff0c8');
-const HELMET = matter('#f0b43c', '#fff0a8', '#a05a3a', '#fffbe0');
+const HELMET = matter('#7fc3d0', '#e6fff8', '#3a6aa4', '#ffffff'); // the one of station 6
 const KEPT = 4.5; // whoever sits farther along the table is a kept picture as soon as he sits
-/** Guest i on his stool as a kept picture: 600 px square, he is 400 px tall when he stands, his feet are at 300, 560. Large enough for the moment in which we pass him */
-const seated = (i) => art(`s10 seated ${i}`, 600, 600, (c) => figure(c, 300, 560, 400, i, { sit: 1, sunny: [300 - GUESTS[i].side * 700, 60] }), GUESTS[i].z < 11 ? 2.2 : 1.2);
+/** Guest i on his stool as a kept picture: a square of 1.5 KEEP, he is KEEP px tall when he stands, his feet are at 0.75, 1.4. As large as in the moment in which we pass him, or the grain gets coarse and lies on the faces like freckles */
+const KEEP = 800;
+const seated = (i) => art(`s10 seated ${i}`, 1.5 * KEEP, 1.5 * KEEP, (c) => figure(c, 0.75 * KEEP, 1.4 * KEEP, KEEP, i, { sit: 1, sunny: [(0.75 - 1.75 * GUESTS[i].side) * KEEP, 0.15 * KEEP] }), GUESTS[i].z < 11 ? 1.1 : 0.6);
 /** A guest: waits on the pavement, comes to the table, sits down */
 function guest(ctx, S, t, b, one, i, flat) {
   const { z, side } = one;
@@ -188,8 +189,7 @@ function guest(ctx, S, t, b, one, i, flat) {
   if (x < -h || x > W + h) return;
   if (!flat && z > KEPT && sit >= 1) { // seated: it only breathes
     const breath = 1 + 0.006 * Math.sin(t * 1.6 + i * 1.9);
-    const size = h / 400;
-    ctx.drawImage(seated(i), x - 300 * size, y - 560 * size * breath, 600 * size, 600 * size * breath);
+    ctx.drawImage(seated(i), x - 0.75 * h, y - 1.4 * h * breath, 1.5 * h, 1.5 * h * breath);
     return;
   }
   const sunny = [960, S.yh - 100];
@@ -218,7 +218,7 @@ function figure(ctx, x, y, h, i, { sit, t = 0, away = 0, walked = 0, amp = 0, su
     const at = [(sunny[0] - top[0]) / ((0.17 * h) / 100), -200];
     part(c, even([[-52, 6, 1], [-50, -22], [-30, -52], [0, -62], [30, -52], [50, -22], [52, 6, 1]], 50), flat ? flatMatter('#a5a3b4') : HELMET, at, { edge: 0.06 });
     part(c, plank(side < 0 ? -54 : -78, 0, 132, 11, 5), flat ? flatMatter('#a5a3b4') : HELMET, at, { edge: 0.12 });
-    form(c, even([[-7, -60], [7, -60], [6, 0], [-6, 0]], 20), null, sh(-8, 0, 8, 0, '#a05a3a', 0.6));
+    form(c, even([[-7, -60], [7, -60], [6, 0], [-6, 0]], 20), null, sh(-8, 0, 8, 0, HELMET.dark, 0.6));
   });
 }
 /** A robot on its round behind the guests: side, from and to in metres along the table, start and end in seconds. It carries a dish that steams */
@@ -280,14 +280,13 @@ function setTable(ctx, S, T, t, b) {
     }
   }
   // your own place at the near end, still free
-  const own = 1;
-  if (S.d + NEAR.yours > 0.5) {
-    const [x, y] = T.spot(NEAR.yours, 0);
-    form(ctx, oval([x, y + 0.035 * T.k(NEAR.yours)], 0.155 * T.k(NEAR.yours), 0.05 * T.k(NEAR.yours) * clamp((S.h - 0.7) * 1.6)), rgba('#7a5480', 0.5 * own));
-    dish(ctx, T, NEAR.yours, 0, { light: 'dawn', r: 0.145, lift: 0.3 * (1 - own) ** 2, shadow: false });
-    cutlery(ctx, T, 'fork', NEAR.yours, 0.23, { angle: -Math.PI / 2, light: 'dawn', lift: 0.2 * (1 - own) ** 2 });
-    cutlery(ctx, T, 'knife', NEAR.yours, -0.23, { angle: -Math.PI / 2, light: 'dawn', lift: 0.2 * (1 - own) ** 2 });
-  }
+  if (S.d + NEAR.yours <= 0.5) return;
+  const [x, y] = T.spot(NEAR.yours, 0);
+  const k = T.k(NEAR.yours);
+  form(ctx, oval([x, y + 0.035 * k], 0.155 * k, 0.05 * k * clamp((S.h - 0.7) * 1.6)), rgba('#7a5480', 0.5));
+  dish(ctx, T, NEAR.yours, 0, { light: 'dawn', r: 0.145, shadow: false });
+  cutlery(ctx, T, 'fork', NEAR.yours, 0.23, { angle: -Math.PI / 2, light: 'dawn' });
+  cutlery(ctx, T, 'knife', NEAR.yours, -0.23, { angle: -Math.PI / 2, light: 'dawn' });
 }
 /** Sky, sun, ground and houses */
 function backdrop(ctx, S, t, b, flat) {
@@ -331,7 +330,7 @@ function street(ctx, S, t, b, flat = false) {
   if (!flat) for (const [i, z] of [15, 9.4, 5.2].entries()) flags(ctx, S, z, 6.2 - 0.2 * i, t, i);
   const T = tableOn(S, { at: [0, 0], angle: Math.PI / 2, length: LONG, width: WIDE, lamp: [0.4, 5, 24] });
   // while the note hides him he goes far back, so that in the last picture he comes along beside the table and not where the next film stands
-  const round = t < b.comment + 0.5 ? { from: 10.6, to: 3.9, start: b.dawn + 1.1, end: b.dawn + 8.6 } : { from: 13, to: 10.2, start: b.comment + 0.5, end: b.comment + 17 };
+  const round = t < b.comment + 0.5 ? { from: 10.6, to: 3.9, start: b.dawn + 1.1, end: b.dawn + 8.6 } : { x: 1.95, from: 13, to: 10.2, start: b.comment + 0.5, end: b.comment + 17 };
   const crowd = [
     ...GUESTS.map((one, i) => [one.z, () => guest(ctx, S, t, b, one, i, flat)]),
     [mix(round.from, round.to, lin(round.start, round.end, t)) + 0.05, () => waiter(ctx, S, t, { side: 1, ...round }, flat)],
@@ -403,7 +402,7 @@ function corner(ctx, T, t, b) {
   ctx.drawImage(flatCorner(b, Math.round(grown * 24)), CORNER[0], CORNER[1], CORNER[2], CORNER[3]);
   ctx.restore();
 }
-/** The mill: it grinds over the corner, turns over and stays at your place with a tag */
+/** The mill: it grinds over the corner, comes down and stays at your place with a tag */
 function mill(ctx, T, t, b) {
   const enter = xo(lin(b.learn - 0.25, b.learn + 0.25, t));
   if (enter <= 0) return;
@@ -411,12 +410,12 @@ function mill(ctx, T, t, b) {
   const [tx, ty] = T.spot(MILL.z, -MILL.x);
   const k = T.k(MILL.z);
   const shaking = 1 - s2(lin(b.made + 0.3, b.made + 0.5, t));
-  const air = [1500 + 210 * Math.sin((t - b.learn) * 3.2) * shaking, mix(-420, 262, enter) + osc(t, 4, 3) * shaking];
-  const [x, y] = [mix(air[0], tx, settle), mix(air[1], ty, settle) - 200 * Math.sin(Math.PI * settle)];
+  const air = [1500 + 210 * Math.sin((t - b.learn) * 3.2) * shaking, mix(-60, 384, enter) + osc(t, 4, 3) * shaking];
+  const [x, y] = [mix(air[0], tx, settle), mix(air[1], ty, settle) - 90 * Math.sin(Math.PI * settle)];
   const h = mix(330, MILL.high * k, settle);
   if (settle > 0.6) form(ctx, oval([tx + 0.04 * k, ty + 0.01 * k], 0.13 * k, 0.022 * k), rgba('#6a4a80', 0.55 * lin(0.6, 1, settle)));
   const land = t - b.share - 0.3;
-  const { mouth } = pepperMill(ctx, x, y, h, { angle: Math.PI * (1 + settle) + 0.12 * shaking * Math.cos((t - b.learn) * 3.2) + 0.02 * ring(land, 4, 6), turn: settle < 1 ? t * 11 : 0.5 + 0.1 * Math.sin(t * 0.7), lamp: settle > 0.5 ? [x - 0.4 * h, y - 1.6 * h] : [900, 700] });
+  const { mouth } = pepperMill(ctx, x, y, h, { angle: 0.12 * shaking * Math.cos((t - b.learn) * 3.2) + 0.02 * ring(land, 4, 6), turn: settle < 1 ? t * 11 : 0.5 + 0.1 * Math.sin(t * 0.7), lamp: settle > 0.5 ? [x - 0.4 * h, y - 1.6 * h] : [900, 700] });
   falling(ctx, mouth, 860, (px) => (px > 1040 ? 500 + 400 * ((px * 7.3) % 1) : null), t, { on: lin(b.learn + 0.25, b.learn + 0.5, t) * (1 - lin(b.made + 0.2, b.made + 0.42, t)), count: 420, size: 4.6, colours: ['#4a3a7c', '#fff3c8', '#e8a06a'] });
   if (settle < 1) return;
   // the tag hangs from its neck, blank until the word

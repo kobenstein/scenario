@@ -1,11 +1,10 @@
 // 10.30 to 10.31, the sentence of the film: we are close to his shining head, two fists lie in the dark below it. Then we go back, the light runs down his arms, and both hands rise beside the head and open, larger than the head itself. You stand between them.
-import { art, bk, form, H, halo, lin, mix, orb, P, personF, rgba, s2, sh, W } from '../../../../bausatz/index.mjs';
+import { art, clamp, form, H, halo, lin, mix, P, personF, s2, sh, W } from '../../../../bausatz/index.mjs';
 import { CAST, matter, openHand, part, plank, robotF, SHELL, shellBetween, trail } from './signs.mjs';
-import { through } from './hook-parts.mjs';
+import { glideTo, through } from './hook-parts.mjs';
 import { moonPatch } from './hook-home.mjs';
 import { flame } from './hook-stove.mjs';
-import { glideTo } from './hook-parts.mjs';
-import { come, field, NIGHT } from './s10.mjs';
+import { field, NIGHT } from './s10.mjs';
 
 const HE = { x: 960, y: 2010, h: 1880 };
 const HOB = [1128, 934]; // the flame that is still on, beside you
@@ -35,7 +34,7 @@ function handAt(t, b, side) {
   const late = side > 0 ? 0.12 : 0; // the second one comes a moment later
   const raise = s2(lin(b.hands - 0.12 + late, b.next + 0.12 + late, t));
   const open = lin(b.hands + 0.3 + late, b.next + 0.5 + late, t);
-  const breath = Math.sin(t * 1.1 + side) * (1 - lin(b.still + 0.4, b.still + 1, t)); // it holds its breath before the way to the street
+  const breath = Math.sin(t * 1.1 + side) * (1 - lin(b.still + 0.1, b.still + 0.7, t)); // it holds its breath before the way to the street
   return {
     at: [960 + side * mix(372, 560, raise), mix(850, 652, raise) - 34 * Math.sin(Math.PI * raise) + 5 * breath * raise],
     size: mix(1.12, 1.34, raise), angle: -side * (FOREARM + 0.807 + 0.16 * (1 - raise)), open: mix(0.06, 1, s2(open)) - 0.05 * Math.sin(Math.PI * open),
@@ -44,6 +43,7 @@ function handAt(t, b, side) {
 }
 const DIM = { shell: matter('#1d2258', '#5a62b4', '#0b0f36', '#8f9ae0'), joint: matter('#0a0d2c', '#1c2458', '#060820', '#27306c') };
 const onHim = ([x, y]) => [HE.x + (x * HE.h) / 1000, HE.y + (y * HE.h) / 1000];
+const ARM = [[34, -826], [84, -790], [118, -738], [150, -600], [168, -520]]; // the way of the light from his head down his right arm, in his own units
 /** The hob, its flame, and you, from behind: that small you are beside him */
 function you(ctx, t, lit) {
   part(ctx, plank(1040, 936, 178, 500, 6), matter('#141d5a', '#8a6a86', '#070b2c', '#ffd28a'), HOB, { edge: 0.03, wrap: 0.4 });
@@ -68,15 +68,16 @@ export function giantFront(ctx, t, s) {
     halo(c, ...FACE, 170, P.g2, 0.5, { grain: 0.3 });
     // what the light has not reached lies in the dark, and that edge sinks
     form(c, plank(-200, -200, W + 400, H + 400), null, sh(0, mix(830, 1500, run), 0, mix(520, 960, run), '#04061c', 0.96));
-    if (run > 0) for (const side of [-1, 1]) trail(c, [[side * 34, -826], [side * 84, -790], [side * 118, -738], [side * 150, -600], [side * 168, -520]].map(onHim), { from: 0, to: clamp01(run * 1.8), w: 19 * lin(0, 0.14, run), alpha: 0.8 * lin(0, 0.14, run), colour: P.c0, glow: P.c2, smooth: false });
+    const starts = lin(0, 0.14, run); // the light swells out of the head
+    if (run > 0) for (const side of [-1, 1]) trail(c, ARM.map(([x, y]) => onHim([side * x, y])), { from: 0, to: clamp(run * 1.8), w: 19 * starts, alpha: 0.8 * starts, colour: P.c0, glow: P.c2, smooth: false });
     both.forEach(({ at: [x, y], size, angle, open, lit }, i) => {
       const side = i ? 1 : -1;
       if (lit > 0) halo(c, x, y - 80, 640, P.c2, 0.7 * lit, { grain: 0.4 });
       const lamp = [mix(960, x - side * 500, lit), mix(300, y - 600, lit)];
       openHand(c, x, y, size, { who: shellBetween(DIM, SHELL.flame, Math.round(lit * 14) / 14), lamp, angle, flip: side > 0, open, reach: 760, flow: lit > 0 ? 1 : 0, glow: 0.8 * lit, light: { edge: 0.06 } });
       if (run > 0.5) { // up the forearm into the palm
-        const way = Array.from({ length: 6 }, (_, k) => { const far = 700 - k * 118; return [x + -side * Math.cos(FOREARM) * far * size * 0.9 + -side * -40 * size, y + Math.sin(FOREARM) * far * size * 0.9]; });
-        trail(c, way, { from: 0, to: clamp01(run * 2 - 1), w: 19, alpha: 0.8 * (1 - 0.35 * lit), colour: P.c0, glow: P.c2 });
+        const way = [700, 582, 464, 346, 228, 110].map((far) => [x + side * size * (40 - 0.9 * far * Math.cos(FOREARM)), y + 0.9 * far * size * Math.sin(FOREARM)]);
+        trail(c, way, { from: 0, to: clamp(run * 2 - 1), w: 19, alpha: 0.8 * (1 - 0.35 * lit), colour: P.c0, glow: P.c2 });
       }
       if (lit <= 0) return;
       halo(c, x, y - 6, 330, P.c1, 0.6 * lit, { grain: 0.3 });
@@ -85,7 +86,6 @@ export function giantFront(ctx, t, s) {
     you(c, t, shine);
   });
 }
-const clamp01 = (x) => Math.max(0, Math.min(1, x));
 /** Both hands open, as a kept picture for the way out. The spot of light in his hands: side −1 | 1 → [x, y] */
-export const openHands = (s) => art('s10 open hands', W, H, (c) => giantFront(c, beats(s).still + 1.2, s), 1.15);
+export const openHands = (s) => art('s10 open hands', W, H, (c) => giantFront(c, s.b, s), 1.15);
 export const palmSpot = (side) => [960 + side * 560, 646];

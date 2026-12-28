@@ -2,7 +2,7 @@
 import { at, clamp, even, form, halo, limb, lin, mix, orb, P, personF, rgba, s2, scaled, sh, spline, stage, trace, W, xi } from '../../../../bausatz/index.mjs';
 import { capsule, CAST, cloth, cup, cutlery, dish, glass, label, LINEN, matter, mindDisc, oval, page, part, PITCH, place, places, plank, robotF, robotS, SHELL, steam, tableOn } from './signs.mjs';
 import { fit, flight, moon } from './s4.mjs';
-import { DUSK, eye, eyeBetween, ground, lay, roundJoin, shade, solid, spots } from './s1.mjs';
+import { calm, DUSK, eye, eyeBetween, ground, lay, roundJoin, shade, solid, spots } from './s1.mjs';
 import { firstRing } from './s1-home.mjs';
 import { BOX, longerThanThat } from './s1-washer.mjs';
 
@@ -350,6 +350,6 @@ const plateToCup = roundJoin(seenPlate,() => [CUP.x, EDGE.y - 4 - 0.86 * CUP.w, 
 export const inTheHall = [
   { id: '1.16', draw: mishaps, out: wallToMachine },
   { id: '1.18', draw: longerThanThat, out: rackToTable },
-  { id: '1.19', draw: oneOtherClock, out: plateToCup },
+  { id: '1.19', draw: oneOtherClock, out: calm(plateToCup, 1) },
   { id: '1.20', draw: outOfReach },
 ];

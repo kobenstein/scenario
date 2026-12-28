@@ -201,7 +201,8 @@ const roadToShelf = (next) => ({
 const BOX4 = [800, 992, 640];
 const RIM = BOX4[1] - 0.6 * BOX4[2];
 const FLAG = { w: 740 };
-const springTop = (t, s) => RIM - mix(40, 372, coilOut(t, s.w('surprise') - 0.03, { freq: 1.9, damp: 3.6 }));
+/** Low enough that the flag stays in the picture even when the spring shoots past its rest */
+const springTop = (t, s) => RIM - mix(40, 296,coilOut(t, s.w('surprise') - 0.03, { freq: 1.9, damp: 3.6 }));
 const shut4 = (t, s) => t < s.w('surprise') - 0.14;
 function surprise(ctx, t, s) {
   paper(ctx, { key: 'close to your box', light: (x, y) => 1.08 - 0.34 * Math.hypot((x - 1050) / 1300, (y - 260) / 900) ** 1.4 });

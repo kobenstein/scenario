@@ -1,5 +1,5 @@
 // H.19 to H.22: why he was so sure. Listening at the wall, then the robot that watches how people make coffee.
-import { art, clamp, even, form, H, halo, lin, mix, orb, P, personF, personS, plate, prng, rgba, s2, W, xi, xo } from '../../../../bausatz/index.mjs';
+import { art, clamp, even, form, H, halo, lin, mix, orb, P, personF, personS, plate, prng, rgba, s2, W, xo } from '../../../../bausatz/index.mjs';
 import { lesson, LESSON } from './hook-lesson.mjs';
 import { glideTo, inHand, nested, settled, sleeve, through } from './hook-parts.mjs';
 import { CAST, cup, handS, matter, oval, part, plank, YOURS } from './signs.mjs';
@@ -99,12 +99,20 @@ const listening = {
     through(ctx, { x: 960, y: 540, s: mix(1, zoom20(t, next.s), v) }, (view) => nested(view, v, { cell: LESSON.screen, inner: (c) => listening.draw(c, t, s), outer: (c) => room(c, t, next.s, u < 0.8 ? 'covered' : 'plain'), window: glassWindow, show: 1 - lin(0.82, 1, u) }));
   } }),
 };
-/** The glass of the television as a window, opened wide while the picture still fills the frame */
+/** The glass of the television as a window. At first it is exactly the picture, 16:9 and with sharp corners, then its sides come in and bulge until it is the old tube: the case pushes in from the edges and is never suddenly there */
 function glassWindow(c, v) {
-  const { x, y } = LESSON.screen;
-  const more = 1 + 2 * (1 - clamp(v * 6)) ** 2;
-  const [w, h] = [254 * more, 193 * more];
-  c.roundRect(x - w, y - h, 2 * w, 2 * h, 46);
+  const { x, y, w: wide } = LESSON.screen;
+  const tube = s2(clamp(v / 0.7));
+  const [w, h, r, b] = [mix(wide / 2, 254, tube), mix((wide * H) / W / 2, 193, tube), 46 * tube, 26 * tube]; // b = how far the middle of a side is pulled out, the curve goes half that way
+  c.moveTo(x - w + r, y - h);
+  c.quadraticCurveTo(x, y - h - b, x + w - r, y - h);
+  c.quadraticCurveTo(x + w, y - h, x + w, y - h + r);
+  c.quadraticCurveTo(x + w + b, y, x + w, y + h - r);
+  c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  c.quadraticCurveTo(x, y + h + b, x - w + r, y + h);
+  c.quadraticCurveTo(x - w, y + h, x - w, y + h - r);
+  c.quadraticCurveTo(x - w - b, y, x - w, y - h + r);
+  c.quadraticCurveTo(x - w, y - h, x - w + r, y - h);
 }
 
 // ── H.20 to H.22: the lesson ──
@@ -138,7 +146,7 @@ function room(c, t, s, still = null) {
     programme: still ? [still === 'plain' ? woz : () => {}, 'filter', 0] : programme,
     bow: t > r22 - 0.4 ? [shown, 1 - lin(0.75, 1, run)] : null,
     snow: lost,
-    line: run > 0 ? [Math.max(0, xi(run) * 1.1 - 0.12) * 0.86, xo(run)] : null,
+    line: run > 0 ? [s2(lin(0.3, 1, run)), xo(run)] : null, // its end runs into his arm slowly enough to be followed
     reach: second ? learned : try1,
     tip: second ? lin(0.72, 1, learned) : lin(0.75, 1, try1) * (t < learn + 1 ? 1 : 1 - lin(learn + 0.8, learn + 1.1, t)),
     flow: second ? right : wrong,
@@ -148,18 +156,20 @@ function room(c, t, s, still = null) {
     nod: 0.22 * s2(lin(ever - 0.3, ever + 0.1, t)) * (1 - s2(lin(r22 - 0.3, r22, t))) + 0.2 * learned,
   });
 }
-const zoom20 = (t, s) => 1 + 0.03 * lin(s.a, s.r('H.21'), t);
+const zoom20 = (t, s) => 1 + 0.055 * lin(s.a, s.r('H.21'), t);
 const watching = {
   id: 'H.20',
   draw(ctx, t, s) {
-    const [r21, r22] = [s.r('H.21'), s.r('H.22')];
-    const near = { x: 1085, y: 560, s: 1.62 };
+    const [r21, r22, robots] = [s.r('H.21'), s.r('H.22'), s.w('robots')];
     const wide = { x: 960, y: 540, s: zoom20(t, s) };
+    // every look creeps on while it holds
+    const near = { x: 1085, y: 560, s: 1.62 + 0.02 * Math.max(0, t - r21 - 1) };
+    const both = { x: 900, y: 540, s: 1.08 + 0.02 * Math.max(0, t - r22) };
+    const arm = { x: 1110, y: 590, s: 1.72 + 0.03 * Math.max(0, t - robots - 0.8) };
     let view = wide;
     if (t > r21 - 0.2) view = glideTo(wide, near, s2(lin(r21 + 0.15, r21 + 1.35, t)));
-    if (t > r22 - 0.6) view = glideTo(near, { x: 900, y: 540, s: 1.08 }, s2(lin(r22 - 0.55, r22 + 0.5, t)));
-    const robots = s.w('robots');
-    if (t > robots) view = glideTo({ x: 900, y: 540, s: 1.08 }, { x: 1110, y: 590, s: 1.72 }, s2(lin(robots + 0.05, robots + 1.15, t)));
+    if (t > r22 - 0.6) view = glideTo(near, both, s2(lin(r22 - 0.55, r22 + 0.5, t)));
+    if (t > robots) view = glideTo(both, arm, s2(lin(robots + 0.05, robots + 1.15, t)));
     through(ctx, view, (c) => room(c, t, s));
   },
 };

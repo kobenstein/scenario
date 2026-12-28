@@ -3,7 +3,7 @@ import { art, bk, clamp, even, flatLook, form, halo, limb, lin, mix, orb, P, per
 import { capsule, CAST, GOLD, handS, label, matter, other, oval, part, plank, robotS, SHELL, trail, YOURS } from './signs.mjs';
 import { between, elbow, put } from './matter.mjs';
 import { food } from './hook-food.mjs';
-import { sleeve } from './hook-parts.mjs';
+import { inHand, sleeve } from './hook-parts.mjs';
 import { creeping, crept } from './s2.mjs';
 import { flight } from './s4.mjs';
 import { ground, lay, roundJoin, shade, spots } from './s1.mjs';
@@ -80,6 +80,7 @@ const THREADS = [
   [[0, -480], [26, -400], [34, -262], [30, -150], [30, -40]], [[-8, -480], [-34, -390], [-22, -250], [-40, -140], [-40, -40]], // both legs
   [[30, -560], [52, -640], [44, -720], [10, -780]], [[-34, -520], [-48, -630], [-36, -720], [-4, -780]], // round the ribs
 ];
+const SHADED = matter('#c4821f', '#f0b94c', '#6e3a1c', '#ffe0a0'); // your sleeve on the far side
 function inTheTram(ctx, t, s) {
   const back = s2(lin(s.r('2.02') - 0.42, s.r('2.02') + 0.4, t));
   const z = mix(1 + 0.03 * lin(s.a, s.r('2.02'), t), 0.54, back);
@@ -108,7 +109,18 @@ function inTheTram(ctx, t, s) {
   const phone = turned([240, -738]);
   const lit = [phone[0] - 30, phone[1] - 40];
   const mine = { ...YOURS, sleeve: dusk };
-  sleeve(ctx, farShoulder, [phone[0] - 62, phone[1] + 92], { who: { ...mine, sleeve: between(YOURS.sleeve, matter('#46305a', '#a8744e', '#21164a', '#ffd890'), Math.max(0.5, inside)) }, wide: [52, 34], size: 0.95, bend: -1, long: [230, 215], pose: 'cup', turn: 0.15, lamp: SUN });
+  // the phone lies in your far hand: fingers behind it, the thumb on this side
+  const tilt = 0.36 + lean;
+  const phoneWrist = put([[18, 116]], phone, tilt)[0];
+  const upwards = tilt + Math.PI / 2; // where the hand points, turned over
+  const device = (c) => scaled(c, ...phone, 1, (d) => {
+    part(d, plank(-34, -84, 26, 176, 8), LIGHT.dark, [-600, -600], { edge: 0.14 });
+    form(d, plank(-38, -74, 6, 156, 3), '#e8f6ff');
+  }, tilt);
+  sleeve(ctx, farShoulder, phoneWrist, {
+    who: { ...mine, sleeve: between(SHADED, matter('#46305a', '#a8744e', '#21164a', '#ffd890'), inside) }, wide: [52, 34], size: 0.95, bend: -1, long: [230, 215], lamp: SUN,
+    hand: (c, x, y) => handS(c, x, y, 0.95, { who: mine, pose: { f: [0.04, 0.16, 0.34], fan: 0.05, th: [0.42, -0.5] }, angle: upwards, flip: true, lamp: SUN, arm: 0, inside: inHand(x, y, 0.95, upwards, true, device) }),
+  });
   scaled(ctx, YOU.x, YOU.y, 1, (c) => {
     personS(c, 0, 0, YOU.h, { ...CAST.you, t, arms: 'none', nod: -0.85, l: 1, r: 0.25 });
     if (inside > 0) { // everything under the head turns into dusk, so that the gold shows
@@ -121,11 +133,6 @@ function inTheTram(ctx, t, s) {
       c.restore();
     }
   }, lean);
-  // the phone: the head knows nothing else
-  scaled(ctx, ...phone, 1, (c) => {
-    part(c, plank(-34, -84, 26, 176, 8), LIGHT.dark, [-600, -600], { edge: 0.14 });
-    form(c, plank(-38, -74, 6, 156, 3), '#e8f6ff');
-  }, 0.36 + lean);
   halo(ctx, ...lit, 210, '#dff2ff', 0.5, { grain: 0.3 });
   const wrist = [loop[0] - 76, loop[1] + 88]; // so that the fist closes round the lower bar of the loop
   const total = Math.hypot(wrist[0] - shoulder[0], wrist[1] - shoulder[1]);

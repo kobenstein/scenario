@@ -34,7 +34,7 @@ const soup = (cold) => (ctx, on) => {
 const NOON = { at: [1.32, -1.98], h: 1.62, yaw: 0.14, yh: 170, f: 1330 };
 const SOUP_U = 2.36;
 const noonTable = (t, s) => tableOn(eye({ ...NOON, at: [NOON.at[0] + 0.08 * lin(s.a, s.b, t), NOON.at[1]] }), { at: [-1.2, 0], length: 9, width: 1.06, lamp: [0.2, 3, 0.9] });
-const NOTE = { u: 1.2 + 1.2, v: 0.36, size: 0.66 };
+const NOTE = { u: 1.2 + 1.4, v: 0.36, size: 0.73 }; // the card on this table
 function beforeLunch(ctx, t, s, { sign = true } = {}) {
   field(ctx, 'noon', EVENING, 0.62, [640, 120, 900, 420, 0.4], [1800, 900, 700, 500, -0.3]);
   // the light of noon through a window lies on the wall
@@ -64,23 +64,34 @@ function beforeLunch(ctx, t, s, { sign = true } = {}) {
   }
   if (sign) lunchCard(ctx, t, s);
 }
-const lunchSpot = (t, s) => { const T = noonTable(t, s); const [x, y] = T.spot(NOTE.u + 0.2, NOTE.v); return [x, y, NOTE.size * T.k(NOTE.u, NOTE.v) * 1.1]; };
+/** Where the card stands: middle of its foot, width */
+function lunchSpot(t, s) {
+  const T = noonTable(t, s);
+  return [...T.spot(NOTE.u, NOTE.v), NOTE.size * T.k(NOTE.u, NOTE.v)];
+}
 /** It says FIXED until the word “before”, then it turns round */
 function lunchCard(ctx, t, s) {
   const [x, y, w] = lunchSpot(t, s);
   const turn = Math.PI * s2(lin(s.w('before') - 0.24, s.w('before') + 0.12, t));
   if (turn < Math.PI / 2) { card(ctx, x, y, w, { turn, text: '“FIXED”' }); return; }
-  card(ctx, x, y, w, { turn: Math.PI - turn, text: (c) => { label(c, 'BEFORE', 0, -6, { size: 21, align: 'center', color: P.ink }); label(c, 'LUNCH', 0, 17, { size: 23, align: 'center', color: '#8a3f2a', a: come(t, s.w('lunch') - 0.12, 0.16) }); }, flap: 0.1 * ring(t - s.w('lunch'), 3, 7) });
+  const text = (c) => {
+    label(c, 'BEFORE', 0, -6, { size: 21, align: 'center', color: P.ink });
+    label(c, 'LUNCH', 0, 17, { size: 23, align: 'center', color: '#8a3f2a', a: come(t, s.w('lunch') - 0.12, 0.16) });
+  };
+  card(ctx, x, y, w, { turn: Math.PI - turn, text, flap: 0.1 * ring(t - s.w('lunch'), 3, 7) });
 }
 /** 10.16 to 10.17: the card comes along */
 export const ontoTheSoup = (next) => ({
   k: 'fn', lead: 0.4, dur: 0.95,
   fn(ctx, u, before, after, t, s) {
     const [x, y, w] = lunchSpot(t, next.s);
-    const [fx, fy, fr] = fixedCard(t, s);
-    flight(ctx, u, before, u < 0.95 ? (c) => beforeLunch(c, t, next.s, { sign: false }) : after, { a: [fx, fy, fr], b: [x, y - 0.28 * w, w / 2], m: [960, 500, 520], edge: (r) => plank(-r, -0.56 * r, 2 * r, 1.12 * r), carrier: (c, [cx, cy, r], v) => {
-      if (u <= 0.95) card(c, cx, cy + 0.56 * r, 2 * r, { text: '“FIXED”', a: lin(0, 0.012, v) });
-    } });
+    const there = u > 0.95;
+    flight(ctx, u, before, there ? after : (c) => beforeLunch(c, t, next.s, { sign: false }), {
+      a: fixedCard(t, s), b: [x, y - 0.28 * w, w / 2], m: [960, 500, 520], edge: (r) => plank(-r, -0.56 * r, 2 * r, 1.12 * r),
+      carrier(c, [cx, cy, r], v) {
+        if (!there) card(c, cx, cy + 0.56 * r, 2 * r, { text: '“FIXED”', a: lin(0, 0.012, v) });
+      },
+    });
   },
 });
 

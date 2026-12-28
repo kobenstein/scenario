@@ -153,7 +153,7 @@ export const throughTheDisc = {
     if (u >= 1) { after(ctx); return; }
     const turned = s2(lin(0, 0.34, u));
     const go = s2(lin(0.3, 1, u));
-    const r = Math.exp(mix(Math.log(EDGE.r), Math.log(1900), go));
+    const r = Math.exp(mix(Math.log(EDGE.r), Math.log(2060), go)); // at the end the hole reaches past the corners of the frame
     const [x, y] = [mix(EDGE.x, 960, go), mix(EDGE.y, 540, go)];
     before(ctx);
     if (u <= 0) return;

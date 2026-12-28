@@ -128,9 +128,10 @@ export function cat(ctx, x, y, h, t, { lamp = LAMP, light = matter('#241f58', '#
 }
 /**
  * The whole flat, wrap it in through() for a camera · t = the cat, the steam and the lamp live · guest(ctx) = who comes in, drawn between the wall and the things that stand in front, cupUp = the cup is lifted by so many px (null = it is gone)
+ * haze 0..1 = steam and shadow of the cup, so that they can go before the cup does
  * The guest stands outside at x ≈ 170, y = FLAT.outside; inside his feet are at FLAT.floor − 14.
  */
-export function strangeFlat(ctx, { t = 0, guest = null, cupUp = 0, warm = 1 } = {}) {
+export function strangeFlat(ctx, { t = 0, guest = null, cupUp = 0, haze = 1, warm = 1 } = {}) {
   ctx.drawImage(still(), -200, -200);
   const [x, y] = FLAT.lamp;
   const glow = warm * (1 + 0.03 * Math.sin(t * 3.1));
@@ -141,8 +142,8 @@ export function strangeFlat(ctx, { t = 0, guest = null, cupUp = 0, warm = 1 } = 
   form(ctx, oval([x, y + 20], 74, 9), '#fff3c4');
   halo(ctx, x, y + 26, 130, P.g1, 0.8 * glow, { flat: 0.7, grain: 0.3 });
   if (cupUp !== null) {
-    form(ctx, oval([x - 8, y + 283], 42, 5), rgba('#3a1f4c', 0.6));
-    steam(ctx, x, y + 238 - cupUp, 84, t, { strength: 0.9 * (1 - clamp(cupUp / 40)), colour: '#fff0cf' });
+    form(ctx, oval([x - 8, y + 283], 42, 5), rgba('#3a1f4c', 0.6 * haze));
+    steam(ctx, x, y + 238 - cupUp, 84, t, { strength: 0.9 * haze * (1 - clamp(cupUp / 40)), colour: '#fff0cf' });
     cup(ctx, FLAT.cup[0], FLAT.cup[1] + 1 - cupUp, 50, { lamp: [x, y + 60] });
   }
   guest?.(ctx);

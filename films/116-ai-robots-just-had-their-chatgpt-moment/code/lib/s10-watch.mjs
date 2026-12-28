@@ -25,18 +25,18 @@ const show = () => art('s10 show', 1500, 960, (c) => { // drawn at -160, -100
 });
 const curtainStill = (c, left, right, top, hem) => curtain(c, left, right, top, () => hem, 0, { lamp: [520, 300], live: 0, fold: 62 });
 const random = prng(9107);
-const CONFETTI = Array.from({ length: 70 }, (_, i) => { return { x: 40 + 1090 * random(), late: random() * 2.4, fall: 1.5 + random(), size: 7 + 9 * random(), spin: 3 + 4 * random(), colour: [P.g1, '#ff9e80', '#8fe0c8', '#f6ecff', '#b18cf0'][i % 5], rest: STAGE.top + 4 + 38 * random() }; });
+const CONFETTI = Array.from({ length: 70 }, (_, i) => ({ x: 40 + 1090 * random(), late: random() * 2.4, fall: 1.5 + random(), size: 7 + 9 * random(), spin: 3 + 4 * random(), colour: [P.g1, '#ff9e80', '#8fe0c8', '#f6ecff', '#b18cf0'][i % 5], rest: STAGE.top + 4 + 38 * random() }));
 /** Strips of paper that sail down and stay on the boards */
 function glitter(ctx, t) {
   for (const { x, late, fall, size, spin, colour, rest } of CONFETTI) {
     const turn = ((t + late) % (fall + 1.2)) / fall;
     const y = Math.min(rest, mix(-60, rest, turn));
     const lies = y >= rest;
-    const px = x + (lies ? 0 : 26 * Math.sin(3 * turn * fall + late * 9)) ;
+    const px = x + (lies ? 0 : 26 * Math.sin(3 * turn * fall + late * 9));
     form(ctx, put(plank(-size, -size * 0.36, 2 * size, size * 0.72), [px, y], lies ? 0.3 : spin * turn), colour);
   }
 }
-/** The stage with three dancers. extra(c) = whoever stands in front of it */
+/** The stage with three dancers */
 function stageShow(ctx, t) {
   ctx.drawImage(show(), -160, -100);
   const beams = [[180, 0.16, 0], [540, 0.2, 2], [900, 0.16, 4]];
@@ -112,7 +112,6 @@ const heads = () => art('s10 crowd', 2200, 520, (c) => {
 function launch(ctx, t) {
   field(ctx, 'launch', EVENING, 0.05, [960, 420, 620, 520, 0.72], [960, 800, 900, 260, 0.2]);
   for (const x of [-520, -260, 0, 260, 520]) form(ctx, [[960 + x * 1.5 - 20, -140], [960 + x * 1.5 + 20, -140], [960 + x * 0.35 + 170 + osc(t, 30, x), 760], [960 + x * 0.35 - 170 + osc(t, 30, x), 760]], null, sh(0, -140, 0, 800, '#ffe3b0', 0.3, 1));
-  part(ctx, oval([960, 742], 430, 58), PODIUM, [960, -400], { edge: 0.03 });
   form(ctx, [[530, 742], [1390, 742], [1370, 900], [550, 900]], '#241a5c', sh(960, 760, 960, 900, '#0b0a2c', 0.7));
   part(ctx, oval([960, 742], 430, 58), PODIUM, [960, -400], { edge: 0.03 });
   form(ctx, oval([960, 748], 150, 20), rgba('#140e3e', 0.6));
@@ -135,17 +134,13 @@ function backstage(ctx, t, s) {
     type(ctx, 'STAGED', 960, 470, { size: 380, align: 'center', color: '#fff0d8', a });
   }
 }
-/** How many pages have gone up, 0 | 1 | 2 with the swipes between them, and how the thumb lies: [pages, press, y shift] */
-function swipes(t, s) {
-  const starts = [s.w('dancing') + 0.02, s.w('events') - 0.1];
-  const gone = starts.map((a) => lin(a, a + 0.42, t));
-  return { pages: gone.reduce((sum, u) => sum + 1 - (1 - u) ** 3, 0), starts };
-}
-const GAP = 1130;
+const GAP = 1130; // from one page to the next
+/** Show, launch and curtain are three pages under each other, your thumb swipes them up */
 function swiping(ctx, t, s) {
-  const { pages, starts } = swipes(t, s);
-  const draw = [hall, launch, backstage];
-  draw.forEach((page, i) => {
+  const [one, two] = [s.w('dancing') + 0.02, s.w('events') - 0.1];
+  const swiped = (start) => 1 - (1 - lin(start, start + 0.42, t)) ** 3;
+  const pages = swiped(one) + swiped(two); // how many have gone up
+  [hall, launch, backstage].forEach((page, i) => {
     const y = (i - pages) * GAP;
     if (Math.abs(y) >= GAP - 1) return;
     ctx.save();
@@ -158,14 +153,12 @@ function swiping(ctx, t, s) {
     if (y > -GAP && y < 0) form(ctx, plank(-120, y + 1088, W + 240, 34), '#04051c');
   });
   // the thumb comes up from below, pushes, lets go and gets hold again
-  const [one, two] = starts;
-  const show = come(t, one - 0.42, 0.34) * (1 - come(t, two + 0.36, 0.4));
-  if (show <= 0) return;
-  const push = (a) => mix(0, -470, 1 - (1 - lin(a, a + 0.42, t)) ** 3);
+  const here = come(t, one - 0.42, 0.34) * (1 - come(t, two + 0.36, 0.4));
+  if (here <= 0) return;
   const back = come(t, one + 0.5, two - one - 0.55);
-  const y = 700 + push(one) * (1 - back) + (t > two ? push(two) : 0);
+  const y = 700 - 470 * (swiped(one) * (1 - back) + swiped(two));
   const lifted = Math.sin(Math.PI * back);
-  thumb(ctx, 1330 + 60 * lifted + 700 * (1 - show), y + 700 * (1 - show) - 30 * lifted, 138 + 14 * lifted, -0.42, [500, -300], 1 - lifted);
+  thumb(ctx, 1330 + 60 * lifted + 700 * (1 - here), y + 700 * (1 - here) - 30 * lifted, 138 + 14 * lifted, -0.42, [500, -300], 1 - lifted);
 }
 
 // ── 10.04: the long table ──
@@ -203,36 +196,38 @@ const rooms = () => art('s10 rooms', 6900, 700, (c) => {
 const ROWS = ['LONGEST CHORE', 'BY ITSELF', 'SOMEWHERE NEW'];
 const flips = (s) => [s.w('longest'), s.w('by'), s.w('somewhere')];
 const BOARD = matter('#f0e4cf', '#fffaf0', '#a99cc6', '#ffffff');
-/** The card that says ? MIN like in the hook, with three leaves on one ring each that turn over it. turned = [0..1 …] how far every leaf has come, up 1..0 = it falls from above the picture */
-export function flipCard(ctx, x, y, w, turned, { lamp = [x + 500, y - 900], up = 0 } = {}) {
+/** So large that the words fit on a card of width w, at most `size` */
+const fitted = (text, size, w) => Math.min(size, (w * 0.86) / (text.length * 0.56));
+/** Leaf i of the card, turned u = 0..1 over its ring at the height `top`. The first one rises behind the card, comes over the ring and lies down in front, the others only open downwards */
+function leafOver(ctx, i, x, top, w, u, lamp) {
+  if (u <= 0) return;
+  const tall = w * 0.2;
+  const angle = i ? mix(Math.PI / 2, Math.PI, u) : Math.PI * s2(lin(0.3, 1, u));
+  const behind = angle < Math.PI / 2;
+  const high = tall * Math.abs(Math.cos(angle)) * (i ? 1 : s2(lin(0, 0.36, u)));
+  if (!behind && u < 1) form(ctx, plank(x - w * 0.47, top, w * 0.94, tall), rgba('#3a2a6a', 0.26 * Math.sin(angle) * (i ? lin(0, 0.5, u) : 1))); // its shadow
+  const covers = i < 2 ? 3 : 0; // it lies a little over the next leaf, so that no gap shows ? MIN
+  part(ctx, plank(x - w * 0.485, behind ? top - high : top, w * 0.97, Math.max(3, high + covers)), BOARD, lamp, { edge: 0.02, wrap: 0.3, dark: 0.3 });
+  if (behind) return;
+  ctx.save();
+  ctx.translate(0, top);
+  ctx.scale(1, high / tall);
+  label(ctx, ROWS[i], x, tall * 0.75, { size: fitted(ROWS[i], tall * 0.72, w), align: 'center', color: i ? P.ink : '#8a3f2a' });
+  ctx.restore();
+}
+/** The card that says ? MIN like in the hook, with three leaves that turn over it. x, y = middle of its foot, w = its width, turned = [0..1 …] how far every leaf has come, up 1..0 = it falls from above the picture */
+function flipCard(ctx, x, y, w, turned, up) {
+  const lamp = [x + 500, y - 900];
   const h = w * 0.6;
-  const tall = h / 3;
   form(ctx, [[x - w * 0.5, y], [x + w * 0.52, y], [x + w * 0.72, y + w * 0.1], [x - w * 0.36, y + w * 0.1]], rgba('#150c3e', 0.55 * (1 - up)));
   ctx.save();
   ctx.translate(0, -up * (y + 0.12 * w));
   form(ctx, [[x - w * 0.49, y - h], [x + w * 0.49, y - h], [x + w * 0.545, y - w * 0.06], [x - w * 0.46, y - w * 0.06]], BOARD.dark);
   part(ctx, [[x - w / 2, y], [x + w / 2, y], [x + w * 0.492, y - h], [x - w * 0.492, y - h]], BOARD, lamp, { edge: 0.015, wrap: 0.3, dark: 0.3 });
   if (turned.some((u) => u < 1)) label(ctx, '? MIN', x, y - 0.17 * w, { size: 0.36 * w, align: 'center', color: P.ink });
-  ROWS.forEach((text, i) => {
-    const [top, u] = [y - h + i * tall, turned[i]];
-    if (u <= 0) return;
-    // the first one rises behind the card, comes over its ring and lies down on it, the others only open downwards
-    const over = i ? Math.PI / 2 : 0;
-    const angle = i ? mix(over, Math.PI, u) : Math.PI * s2(lin(0.3, 1, u));
-    const up = angle < Math.PI / 2;
-    const high = tall * Math.abs(Math.cos(angle)) * (i ? 1 : s2(lin(0, 0.36, u)));
-    if (!up && u < 1) form(ctx, plank(x - w * 0.47, top, w * 0.94, tall), rgba('#3a2a6a', 0.26 * Math.sin(angle) * (i ? lin(0, 0.5, u) : 1))); // its shadow grows with it
-    part(ctx, plank(x - w * 0.485, up ? top - high : top, w * 0.97, Math.max(3, high + (i < 2 ? 3 : 0))), BOARD, lamp, { edge: 0.02, wrap: 0.3, dark: 0.3 });
-    if (up) return;
-    ctx.save();
-    ctx.translate(0, top);
-    ctx.scale(1, high / tall);
-    label(ctx, text, x, tall * 0.75, { size: fitted(ctx, text, Math.min(tall * 0.72, 260), w), align: 'center', color: i ? P.ink : '#8a3f2a' });
-    ctx.restore();
-  });
+  turned.forEach((u, i) => leafOver(ctx, i, x, y - h + (i * h) / 3, w, u, lamp));
   ctx.restore();
 }
-const fitted = (ctx, text, size, w) => size * Math.min(1, (w * 0.86) / (text.length * size * 0.56));
 const CARD = [610, 800, 860];
 function longest(ctx, t, s) {
   const S = longEye(t, s);
@@ -271,11 +266,12 @@ function longest(ctx, t, s) {
     place(ctx, T, u, { drop: mix(0.55, 1, drop), v: 0.08, full: T.k(u) > 90 });
     ctx.restore();
   });
-  const lines = flips(s).map((start, i) => lin(start - (i ? 0.16 : 0.46), start + (i ? 0.12 : 0.16), t));
-  // the card falls in when the cloth lies
+  // the card falls in when the cloth lies, its leaves turn on the words
   const land = s.w('number') + 0.12;
   const up = falling(t, land, 0.3);
-  if (up < 1) flipCard(ctx, CARD[0], CARD[1] + 5 * ring(t - land, 5, 8), CARD[2], lines, { up });
+  if (up >= 1) return;
+  const turned = flips(s).map((start, i) => lin(start - (i ? 0.16 : 0.46), start + (i ? 0.12 : 0.16), t));
+  flipCard(ctx, CARD[0], CARD[1] + 5 * ring(t - land, 5, 8), CARD[2], turned, up);
 }
 /** 10.03 to 10.04: the curtain comes down from its rail and is the cloth */
 const curtainToCloth = (next) => ({
@@ -302,7 +298,9 @@ const curtainToCloth = (next) => ({
     ctx.translate(0, -1000);
     curtain(ctx, -130, 2050, -200, () => 992, t, { lamp: [760, 200], fold: 116 }); // what hangs above it
     ctx.restore();
-    if (lie < 1 && u > 0.02) form(ctx, now.slice(0, Math.floor(count * 0.32)).map(([x, y]) => [x, y - 7]).concat(now.slice(0, Math.floor(count * 0.32)).map(([x, y]) => [x, y + 15]).reverse()), rgba('#f2c4dc', 0.75 * (1 - lie)));
+    if (lie >= 1 || u <= 0.02) return;
+    const upper = now.slice(0, Math.floor(count * 0.32)); // light on the edge that comes down
+    form(ctx, [...upper.map(([x, y]) => [x, y - 7]), ...upper.map(([x, y]) => [x, y + 15]).reverse()], rgba('#f2c4dc', 0.75 * (1 - lie)));
   },
 });
 
@@ -328,7 +326,7 @@ const couchRoom = () => art('s10 couch', 2200, 1300, (c) => {
   form(c, oval([700, FLOOR + 62], 940, 52), '#34296e', orb(480, FLOOR + 50, 700, '#d08a80', 0.7, 0.6)); // the rug
 });
 const SEAT = matter('#6d4f9c', '#f3b48e', '#241c5e', '#ffdcb4');
-/** The couch: back, seat, two arms */
+/** The couch: back, seat, two feet */
 function couch(c) {
   form(c, oval([720, FLOOR + 14], 650, 24), rgba('#070a26', 0.6));
   part(c, plank(170, 430, 1050, 330, 60), SEAT, LAMP, { edge: 0.03, dark: 0.5 });
@@ -339,7 +337,7 @@ function couch(c) {
 const NAPE = [452, 598]; // your shoulders on the cushion
 const TELEPHONE = [668, 424, 0.2];
 const bodyLight = matter('#0f1444', '#8fa0f0', '#070a26', '#ffffff');
-/** The phone over your chest, its screen towards us and you. on = brightness */
+/** The phone over your chest, its screen towards us and you */
 function telephone(c) {
   const [x, y, turn] = TELEPHONE;
   halo(c, x - 40, y + 30, 200, '#8fb8ff', 0.5, { grain: 0.3 });
@@ -367,7 +365,7 @@ function reports(c, down) {
   });
   // the top one shows its cover
   const [cx, cy, w] = [COVER[0], COVER[1] + 5 * down, COVER[2]];
-  part(c, plank(cx - w / 2, cy - 35, w, 70, 4), matter('#efe4cf', '#fffaf0', '#a99cc6', '#ffffff'), LAMP, { edge: 0.02 });
+  part(c, plank(cx - w / 2, cy - 35, w, 70, 4), BOARD, LAMP, { edge: 0.02 });
   label(c, 'RESEARCH REPORT', cx, cy + 14, { size: 38, align: 'center', color: P.ink });
 }
 const couchView = (t, s) => {
@@ -376,22 +374,27 @@ const couchView = (t, s) => {
   const scale = Math.exp(mix(Math.log(2.7), Math.log(1.02), back)) * (1 + 0.015 * creep);
   return { x: mix(1390, 960, back), y: mix(FLOOR - 292, 540, back), s: scale };
 };
-const landing = (s) => s.w('research') + 0.02;
-const stepsOf = (t, s) => [landing(s), landing(s) + 0.42].map((time) => lin(time - 0.5, time, t));
+/** When your two feet land on the stack */
+const landings = (s) => [s.w('research') + 0.02, s.w('research') + 0.44];
 /** 0..1 how far the feet press the stack together */
-const pressed = (t, s) => clamp(stepsOf(t, s)[0] * 0.6 + 0.8 * (ring(t - landing(s), 5, 9) + ring(t - landing(s) - 0.42, 5, 9)));
-function onTheCouch(ctx, t, s, { feet = true } = {}) {
-  const steps = stepsOf(t, s);
+function pressed(t, s) {
+  const [first, second] = landings(s);
+  return clamp(0.6 * lin(first - 0.5, first, t) + 0.8 * (ring(t - first, 5, 9) + ring(t - second, 5, 9)));
+}
+function onTheCouch(ctx, t, s) {
   through(ctx, couchView(t, s), (c) => {
     c.drawImage(couchRoom(), -140, -110);
     couch(c);
-    // the standing lamp behind the couch
-    form(c, plank(LAMP[0] - 212, 300, 9, FLOOR - 300), '#0b0d38');
-    part(c, [[70, 330], [174, 330], [206, 440], [38, 440]].map(([x, y]) => [x + 1, y - 130]), matter('#ffcf8c', '#fff4d2', '#c9793f', '#ffffff'), [122, 300], { wrap: 0.7 });
+    // the standing lamp beside the couch
+    form(c, plank(118, 300, 9, FLOOR - 300), '#0b0d38');
+    part(c, [[71, 200], [175, 200], [207, 310], [39, 310]], matter('#ffcf8c', '#fff4d2', '#c9793f', '#ffffff'), [122, 300], { wrap: 0.7 });
     halo(c, 122, 270, 330, P.g1, 0.55, { grain: 0.35 });
     reports(c, pressed(t, s));
-    if (!feet) return;
-    const heels = HEELS.map(([x, y], i) => { const up = 1 - s2(steps[i]); return [x - 60 * up, y - 170 * Math.sin(Math.PI * 0.5 * up) + 5 * clamp(steps[0])]; });
+    const [first, second] = landings(s).map((time) => lin(time - 0.5, time, t));
+    const heels = HEELS.map(([x, y], i) => {
+      const up = 1 - s2(i ? second : first);
+      return [x - 60 * up, y - 170 * Math.sin(Math.PI * 0.5 * up) + 5 * first];
+    });
     part(c, plank(196, 560, 190, 108, 40), matter('#c9803f', '#ffe0a0', '#5a2a52', '#fff3c8'), LAMP, { edge: 0.05 }); // the cushion
     lying(c, ...NAPE, 900, { t, feet: heels, lamp: LAMP });
     heels.forEach(([x, y], i) => socked(c, x, y, 118, 0.1 + 0.1 * Math.sin(3 * t + 2 * i) * come(t, s.r('10.06'), 0.5), LAMP));
@@ -415,7 +418,7 @@ const cardToReport = (next) => ({
         c.globalAlpha *= a;
         const tall = 2 * r * flat(v);
         part(c, plank(x - r, y - tall / 2, 2 * r, tall, 4), BOARD, [x + 500, y - 900], { edge: 0.015, wrap: 0.3, dark: 0.3 });
-        ROWS.forEach((text, i) => label(c, text, x, y - tall / 2 + (tall / 3) * (i + 0.75), { size: fitted(c, text, tall * 0.24, 2 * r), align: 'center', color: i ? P.ink : '#8a3f2a', a: 1 - lin(0.3, 0.46, v) }));
+        ROWS.forEach((text, i) => label(c, text, x, y - tall / 2 + (tall / 3) * (i + 0.75), { size: fitted(text, tall * 0.24, 2 * r), align: 'center', color: i ? P.ink : '#8a3f2a', a: 1 - lin(0.3, 0.46, v) }));
         label(c, 'RESEARCH REPORT', x, y + 0.08 * r, { size: 0.216 * r, align: 'center', color: P.ink, a: lin(0.5, 0.66, v) });
         c.restore();
       },

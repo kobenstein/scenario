@@ -3,7 +3,7 @@ import { clamp, even, form, halo, limb, lin, mix, orb, P, personS, rgba, s2, sca
 import { capsule, CAST, GOLD, handS, label, matter, mindDisc, oval, part, plank, robotT, SHELL, trail } from './signs.mjs';
 import { put } from './matter.mjs';
 import { flight, lookOn, source } from './s4.mjs';
-import { ground, lay, roundJoin, shade, spots } from './s1.mjs';
+import { calm, ground, lay, roundJoin, shade, spots } from './s1.mjs';
 import { black, came, creeping, crept } from './s2.mjs';
 import { childsHead, insideBodies, tailorsHeart } from './s2-bodies.mjs';
 import { LAST_LIGHT } from './s2-library.mjs';
@@ -325,12 +325,12 @@ function emptyPot(ctx, t, s) {
   const lamp = [x, -120];
   // a shelf full of brains for robots, they come on at their word
   const on = s.w('brains') - 0.35;
-  part(ctx, plank(860, 300, 1180, 20, 3), matter('#4a4486', '#e0b4b0', '#1b1846'), lamp, { edge: 0.1 });
+  part(ctx, plank(1054, 300, 990, 20, 3), matter('#4a4486', '#e0b4b0', '#1b1846'), lamp, { edge: 0.1 });
   for (let i = 0; i < 6; i++) {
     const lit = came(t, on + i * 0.09, 0.2);
-    const bx = 940 + i * 166;
-    shade(ctx, oval([bx, 300], 60, 7), [bx, 296], [bx, 308], '#0a0c30', 0.8);
-    mindDisc(ctx, bx, 238, 58, { on: 0.15 + 0.85 * lit, turn: t * (0.3 + 0.9 * lit) + i, lamp, glow: lit > 0.5 });
+    const bx = 1130 + i * 138;
+    shade(ctx, oval([bx, 300], 56, 7), [bx, 296], [bx, 308], '#0a0c30', 0.8);
+    mindDisc(ctx, bx, 242, 54, { on: 0.15 + 0.85 * lit, turn: t * (0.3 + 0.9 * lit) + i, lamp, glow: lit > 0.5 });
   }
   form(ctx, plank(-120, 960, W + 240, 300), '#15164a', sh(x, 960, x, 1120, '#5d4d9c', 0.6));
   // the pot stands on a low bench
@@ -483,7 +483,7 @@ const penToBodies = roundJoin(crept(0.04, [...PEN_TO, 26, 1]), crept(0.05, tailo
 const ROOMS = [
   { at: [0, 0], floor: '#8f86c4', light: '#e4d8f0', tile: 86, sign: [270, 170] },
   { at: [972, 0], floor: '#6f9cb0', light: '#d8f0e8', tile: 60, sign: [660, 110] },
-  { at: [972, 552], floor: '#b98a86', light: '#ffe6cc', tile: 110, sign: [230, 180] },
+  { at: [972, 552], floor: '#b98a86', light: '#ffe6cc', tile: 110, sign: [230, 146] },
   { at: [0, 552], floor: '#7a82b8', light: '#f0e4d8', tile: 72, sign: [690, 180] },
 ];
 const CELL = { w: 948, h: 528 };
@@ -499,16 +499,32 @@ const table = (c, x, y, r) => { form(c, oval([x + 14, y + 18], r), rgba('#241f5c
 const chair = (c, x, y, angle) => part(c, put(plank(-26, -26, 52, 52, 12), [x, y], angle), FRONTS, TOP_LAMP, { edge: 0.08 });
 const cupOn = (c, x, y, r = 15) => { form(c, oval([x + 5, y + 7], r), rgba('#241f5c', 0.4)); part(c, capsule([x, y], [x + r * 1.5, y - r * 0.6], 5, 4), GOLD, TOP_LAMP); part(c, oval([x, y], r), GOLD, TOP_LAMP, { edge: 0.12 }); form(c, oval([x, y], r * 0.7), '#5a2f3a'); };
 const board = (c, x, y, w, h, angle) => part(c, put(plank(-w / 2, -h / 2, w, h, 8), [x, y], angle), WOODEN, TOP_LAMP, { edge: 0.05 });
+const CUPS = [[60, 180], [270, 486], [890, 470], [186, 400]]; // where the cup stands in each kitchen
 /** What stands where. Everything is somewhere else in every kitchen, only the cup is always the golden one */
 const FURNITURE = [
-  (c) => { part(c, plank(0, 0, 948, 96), STONE, TOP_LAMP, { edge: 0.01 }); part(c, plank(0, 96, 100, 432), STONE, TOP_LAMP, { edge: 0.01 }); stove(c, 560, 6, 150, 86); sink(c, 10, 290, 82, 130); fridge(c, 806, 0, 142, 118); table(c, 712, 372, 88); chair(c, 712, 486, 0); chair(c, 836, 372, 0.1); cupOn(c, 60, 180); board(c, 452, 48, 90, 56, 0.1); },
-  (c) => { part(c, plank(850, 0, 98, 528), STONE, TOP_LAMP, { edge: 0.01 }); part(c, plank(560, 196, 230, 104, 10), STONE, TOP_LAMP, { edge: 0.02 }); stove(c, 856, 190, 86, 150); sink(c, 612, 207, 130, 82); fridge(c, 0, 0, 118, 142); part(c, plank(0, 446, 330, 82), STONE, TOP_LAMP, { edge: 0.02 }); cupOn(c, 270, 486); board(c, 900, 440, 56, 90, 0.05); chair(c, 690, 350, 0); board(c, 120, 486, 90, 52, 0.06); },
-  (c) => { part(c, plank(0, 430, 948, 98), STONE, TOP_LAMP, { edge: 0.01 }); stove(c, 90, 438, 150, 86); sink(c, 640, 438, 130, 82); fridge(c, 830, 180, 118, 142); part(c, plank(0, 0, 420, 78), FRONTS, TOP_LAMP, { edge: 0.02 }); form(c, plank(494, 52, 200, 120, 12), rgba('#241f5c', 0.35)); part(c, plank(480, 34, 200, 120, 12), WOODEN, TOP_LAMP, { edge: 0.03 }); chair(c, 530, 190, 0); chair(c, 630, 192, 0.1); cupOn(c, 890, 470); board(c, 470, 478, 90, 56, -0.08); },
-  (c) => { part(c, plank(0, 0, 948, 84), FRONTS, TOP_LAMP, { edge: 0.01 }); part(c, plank(0, 0, 104, 250), STONE, TOP_LAMP, { edge: 0.01 }); part(c, plank(520, 434, 428, 94), STONE, TOP_LAMP, { edge: 0.01 }); stove(c, 9, 120, 86, 120); sink(c, 760, 440, 130, 82); fridge(c, 850, 90, 98, 130); table(c, 160, 420, 74); chair(c, 274, 440, 0.2); chair(c, 60, 470, 0.5); cupOn(c, 186, 400); board(c, 610, 480, 90, 56, 0.1); },
+  (c) => { part(c, plank(0, 0, 948, 96), STONE, TOP_LAMP, { edge: 0.01 }); part(c, plank(0, 96, 100, 432), STONE, TOP_LAMP, { edge: 0.01 }); stove(c, 560, 6, 150, 86); sink(c, 10, 290, 82, 130); fridge(c, 806, 0, 142, 118); chair(c, 612, 186, 0); chair(c, 796, 188, 0.1); table(c, 704, 184, 66); cupOn(c, ...CUPS[0]); board(c, 452, 48, 90, 56, 0.1); },
+  (c) => { part(c, plank(850, 0, 98, 528), STONE, TOP_LAMP, { edge: 0.01 }); part(c, plank(560, 196, 230, 104, 10), STONE, TOP_LAMP, { edge: 0.02 }); stove(c, 856, 190, 86, 150); sink(c, 612, 207, 130, 82); fridge(c, 0, 0, 118, 142); part(c, plank(0, 446, 330, 82), STONE, TOP_LAMP, { edge: 0.02 }); cupOn(c, ...CUPS[1]); board(c, 900, 440, 56, 90, 0.05); chair(c, 690, 350, 0); board(c, 120, 486, 90, 52, 0.06); },
+  (c) => { part(c, plank(0, 430, 948, 98), STONE, TOP_LAMP, { edge: 0.01 }); stove(c, 90, 438, 150, 86); sink(c, 640, 438, 130, 82); fridge(c, 830, 208, 118, 142); part(c, plank(0, 0, 420, 78), FRONTS, TOP_LAMP, { edge: 0.02 }); chair(c, 782, 142, 0); chair(c, 868, 144, 0.1); form(c, plank(740, 38, 180, 100, 12), rgba('#241f5c', 0.35)); part(c, plank(728, 22, 180, 100, 12), WOODEN, TOP_LAMP, { edge: 0.03 }); cupOn(c, ...CUPS[2]); board(c, 470, 478, 90, 56, -0.08); },
+  (c) => { part(c, plank(0, 0, 948, 84), FRONTS, TOP_LAMP, { edge: 0.01 }); part(c, plank(0, 0, 104, 250), STONE, TOP_LAMP, { edge: 0.01 }); part(c, plank(520, 434, 428, 94), STONE, TOP_LAMP, { edge: 0.01 }); stove(c, 9, 120, 86, 120); sink(c, 760, 440, 130, 82); fridge(c, 850, 90, 98, 130); chair(c, 160, 326, 0); chair(c, 58, 420, 0.1); table(c, 160, 420, 74); cupOn(c, ...CUPS[3]); board(c, 610, 480, 90, 56, 0.1); },
 ];
 const ENTER = (s) => [s.r('2.21') - 0.1, s.w('every') - 0.05, s.w('first day') - 0.05, s.w('job') - 0.05];
-/** He goes round, through the doors in the walls: [x, y] on the screen */
-const WAY = [[-120, 330], [560, 330], [1420, 356], [1640, 884], [360, 884]];
+/** He goes round, through the doors in the walls and past the furniture: [x, y] on the screen */
+const WAY = [[-120, 344], [560, 344], [1420, 344], [1640, 884], [360, 884]];
+/** What he still knows from the kitchen before: a cyan ring where the cup stood there. It breaks up while the number falls back to one, u 0..1 */
+function knownSpot(ctx, [x, y], u) {
+  if (u <= 0 || u >= 1) return;
+  const lost = s2(lin(0.45, 1, u));
+  const a = s2(lin(0, 0.18, u)) * (1 - lost);
+  const r = 40 + 34 * lost;
+  halo(ctx, x, y, 2.6 * r, P.c2, 0.7 * a, { grain: 0.3 });
+  ctx.save();
+  ctx.globalAlpha *= a;
+  for (let i = 0; i < 8; i++) {
+    const from = (i / 8) * 2 * Math.PI + 0.9 * u;
+    form(ctx, limb(Array.from({ length: 7 }, (_, n) => { const at = from + (n / 6) * mix(0.62, 0.2, lost); return [x + r * Math.cos(at), y + r * Math.sin(at)]; }), [4, 5, 4], 20), P.c1);
+  }
+  ctx.restore();
+}
 function dayOne(ctx, x, y, u, old) {
   if (u <= 0) return;
   const wide = 300;
@@ -544,11 +560,13 @@ function fourKitchens(ctx, t, s) {
     ctx.stroke();
     FURNITURE[i](ctx);
     form(ctx, plank(-160, -160, CELL.w + 320, CELL.h + 320), null, (c) => { c.globalAlpha *= 0.62 * (1 - lit); c.fillStyle = '#14103c'; c.fill(); });
+    knownSpot(ctx, CUPS[Math.max(0, i - 1)], lin(starts[i] - 0.2, starts[i] + 0.75, t));
     ctx.restore();
   });
   // the walls between them, with the doors he goes through
-  for (const wall of [[948, -160, 24, 400], [948, 420, 24, 370], [948, 980, 24, 400], [-160, 528, 1560, 24], [1600, 528, 480, 24]]) part(ctx, plank(...wall), matter('#2f2968', '#c9a0b8', '#120f38', '#ffe0b0'), [600, -300], { edge: 0.06 });
-  // one and the same robot
+  for (const wall of [[948, -160, 24, 394], [948, 454, 24, 336], [948, 980, 24, 400], [-160, 528, 1560, 24], [1600, 528, 480, 24]]) part(ctx, plank(...wall), matter('#2f2968', '#c9a0b8', '#120f38', '#ffe0b0'), [600, -300], { edge: 0.06 });
+  ROOMS.forEach(({ at: [rx, ry], sign }, i) => dayOne(ctx, rx + sign[0], ry + sign[1], lin(starts[i] - 0.18, starts[i] + 0.42, t), [31, 9, 14, 7][i]));
+  // one and the same robot, he goes past over the signs
   const u = starts.reduce((sum, start, i) => sum + s2(lin(start - (i ? 0.42 : 0.5), start + (i ? 0.1 : 0.3), t)), 0);
   const leg = Math.min(3, Math.floor(u));
   const v = u - leg;
@@ -560,13 +578,12 @@ function fourKitchens(ctx, t, s) {
   const h = 760;
   shade(ctx, oval([x + 22, y + 28], 0.13 * h, 0.12 * h), [x, y], [x + 70, y + 90], '#1a1448', 0.6);
   robotT(ctx, x, y, h, { who: SHELL.day, lamp: [x - 700, y - 700], angle: heading(leg) + 0.3 * seeks, turn: seeks, mind: 1, left: { to: [150 + 40 * walking * Math.sin(t * 16), -130 - 20 * seeks], pose: 'rest' }, right: { to: [150 - 40 * walking * Math.sin(t * 16), 130 - 20 * seeks], pose: 'rest' } });
-  ROOMS.forEach(({ at: [rx, ry], sign }, i) => dayOne(ctx, rx + sign[0], ry + sign[1], lin(starts[i] - 0.18, starts[i] + 0.42, t), [31, 9, 14, 7][i]));
 }
 /** The child tips over into the look from above: its head is his head */
-const headToRobot = roundJoin(crept(0.05, childsHead),() => [430, 330, 66, 1], { m: [960, 520, 330], lead: 0.45, dur: 1.0 });
+const headToRobot = roundJoin(crept(0.05, childsHead),() => [430, 344, 66, 1], { m: [960, 520, 330], lead: 0.45, dur: 1.0 });
 
 /** The spot of light in the pot shrinks to the first trail */
-export const lightToSock = roundJoin(LAST_LIGHT, () => [900, 520, 130, 1], { m: [960, 540, 380], lead: 0.45, dur: 1.0, draw(ctx, spot, flat, v) { ringOfLight(ctx, spot, flat, s2(lin(0.2, 0.5, v))); } });
+export const lightToSock = calm(roundJoin(LAST_LIGHT, () => [900, 520, 130, 1], { m: [960, 540, 380], lead: 0.45, dur: 1.0, draw(ctx, spot, flat, v) { ringOfLight(ctx, spot, flat, s2(lin(0.2, 0.5, v))); } }), 1);
 
 export const trails = (onwards) => [
   { id: '2.14', draw: sockShot, out: loopToTomato },

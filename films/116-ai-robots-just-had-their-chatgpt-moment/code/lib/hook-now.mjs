@@ -312,7 +312,7 @@ const question = (c, T, a = 1, up = 0, aside = 0) => {
   if (a <= 0) return;
   c.save();
   c.globalAlpha *= a;
-  cardAt(c, T, PLATE_U + mix(0.49, 0.02, aside), mix(-0.22, -0.35, aside), { size: mix(0.37, 0.3, aside), text: '? MIN', up });
+  cardAt(c, T, PLATE_U + mix(0.58, 0.02, aside), mix(-0.22, -0.35, aside), { size: mix(0.37, 0.3, aside), text: '? MIN', up });
   c.restore();
 };
 const look29 = (t, s) => {
@@ -326,41 +326,52 @@ const number = {
     question(ctx, T);
   },
 };
+const RISE = 1.3; // seconds his head needs to leave the picture
+/** H.28 without the beam, as it stands when his head begins to rise at second t. It is painted once: head and table together would take a third of a second per frame */
+const risingHead = (t, s) => art('his head rises', W + 240, H + 240, (c) => {
+  c.translate(120, 120);
+  theirs.draw(c, t, s, { look: false });
+});
 /** H.28 to H.29: his look is the light over the one place */
-theirs.out = (next) => settled({ k: 'fn', lead: 0.35, dur: 1.3, fn(ctx, u, before, after, t, s) {
+theirs.out = (next) => settled({ k: 'fn', lead: 0.35, dur: RISE, fn(ctx, u, before, after, t, s) {
   const go = s2(u);
+  const start = t - u * RISE;
   // the head goes up out of the picture, the beam stays and becomes the cone of the lamp
   const far = H + 260;
-  ctx.save();
-  ctx.translate(0, -far * go);
-  theirs.draw(ctx, t, s, { look: false });
-  ctx.restore();
-  ctx.save();
-  ctx.translate(0, far * (1 - go));
-  ctx.beginPath();
-  ctx.rect(-90, 0, 2100, 1300);
-  ctx.clip();
-  const laid = longTable(ctx, t, look29(t, next.s), { cone: 0, light: s2(lin(0.35, 0.9, u)) });
-  ctx.restore();
-  form(ctx, plank(-90, far * (1 - go) - 262, 2100, 264), '#04061c', sh(0, far * (1 - go) - 200, 0, far * (1 - go) - 264, '#0a0f3a', 0.8));
-  // the card comes down from above the picture into the light and stands on “shows”
-  ctx.save();
-  ctx.translate(0, far * (1 - go));
-  question(ctx, laid, lin(0.45, 0.6, u), 1.8 * (1 - lin(0.45, 0.94, u)) ** 1.5);
-  ctx.restore();
+  const below = far * (1 - go); // how far down the table still hangs
+  if (far * go < H + 120) ctx.drawImage(risingHead(start, s), -120, -120 - far * go);
+  let laid = null;
+  if (below < H + 100) { // until then the table hangs under the frame
+    ctx.save();
+    ctx.translate(0, below);
+    ctx.beginPath();
+    ctx.rect(-90, 0, 2100, 1300);
+    ctx.clip();
+    laid = longTable(ctx, t, look29(t, next.s), { cone: 0, light: s2(lin(0.35, 0.9, u)) });
+    ctx.restore();
+  }
+  if (below > 0) form(ctx, plank(-90, below - 262, 2100, 264), '#04061c', sh(0, below - 200, 0, below - 264, '#0a0f3a', 0.8));
+  if (laid) { // the card comes down from above the picture into the light and stands on “shows”
+    ctx.save();
+    ctx.translate(0, below);
+    question(ctx, laid, lin(0.45, 0.6, u), 1.8 * (1 - lin(0.45, 0.94, u)) ** 1.5);
+    ctx.restore();
+  }
   const S = orbitStage(look29(t, next.s));
   const T = tableOn(S, { at: [0, 0], length: LONG, height: 0 });
   const [x, y0] = T.spot(PLATE_U, -0.04);
   const y = y0 + far * (1 - go);
   const wide = 0.74 * T.k(PLATE_U);
-  const zoom = view28(t, s).s;
+  const zoom = view28(start, s).s;
   const placed = ([px, py]) => [W / 2 + (px - W / 2) * zoom, H / 2 + (py - H / 2) * zoom];
   const gone = (placed(EYE)[1] + 140) / far; // share at which the eye has left the picture: until then the light comes out of it
   const lamp = s2(lin(gone, 1, go));
   const top = RIM.map(placed).map(([px, py], i) => [mix(px, x + 40 + (70 * i) / (RIM.length - 1), lamp), Math.max(py - far * go, -140)]);
   const foot = [[x + wide, y], [x - wide, y]].map(([px, py], i) => { const [bx, by] = placed(beamTo[1 - i]); return [mix(bx, px, go), mix(by, py, go)]; });
-  form(ctx, [...top, ...foot], null, sh(top[0][0], top[0][1], mix(YOU[0], x, go), mix(YOU[1] + 120, y + 120, go), mixHex('#ffd98a', '#ffe0a0', go), mix(0.78, 0.62, go), mix(0.9, 1, go)));
-  if (u < 0.3) through(ctx, view28(t, s), (c) => innerBeam(c, 1 - lin(0, 0.3, u), (far * go) / zoom));
+  // every new colour or hardness of sh() paints a new sprite (100 ms), so the colour goes over in four steps too small to see
+  const step = Math.round(go * 4) / 4;
+  form(ctx, [...top, ...foot], null, sh(top[0][0], top[0][1], mix(YOU[0], x, go), mix(YOU[1] + 120, y + 120, go), mixHex('#ffd98a', '#ffe0a0', step), mix(0.78, 0.62, go), mix(0.9, 1, step)));
+  if (u < 0.3) through(ctx, view28(start, s), (c) => innerBeam(c, 1 - lin(0, 0.3, u), (far * go) / zoom));
 } });
 
 // ── H.30: your own job ──
@@ -384,7 +395,7 @@ const measured = {
       const step = 1 - s2(lin(s.w('because') - 0.15, land - 0.42, t));
       const px = x + 1.1 * k * step;
       const lamp = [bx - 300, by - 900];
-      if (layer === 'behind') { personS(c, px, y, h, { ...CAST.you, t, flip: true, arms: 'none', nod: mix(0.05, -0.3, down) + 0.4 * s2(lin(land + 0.15, land + 0.6, t)), bow: 0.16 * down * (1 - 0.6 * s2(lin(land + 0.15, land + 0.7, t))), ph: 1.3 * step, amp: clamp(4 * step) * 0.8, l: 0.1, r: 1, front: 0.6 }); return; }
+      if (layer === 'behind') { personS(c, px, y, h, { ...CAST.you, t, flip: true, arms: 'none', nod: mix(0.05, -0.3, down) + 0.4 * s2(lin(land + 0.15, land + 0.6, t)), lean: -0.4 * down * (1 - 0.6 * s2(lin(land + 0.15, land + 0.7, t))), ph: 1.3 * step, amp: clamp(4 * step) * 0.8, l: 0.1, r: 1, front: 0.6 }); return; }
       const w = 0.37 * k;
       const [cx, cy] = [mix(px - 0.52 * k, bx, down), by - 0.1 * k * Math.sin(Math.PI * clamp(1 - down, 0, 0.6)) + 6 * ring(t - land, 4, 9)];
       form(c, oval([mix(cx, bx + 20, down), by + 2], w * 0.62, w * 0.1), rgba('#050822', 0.65 * down));

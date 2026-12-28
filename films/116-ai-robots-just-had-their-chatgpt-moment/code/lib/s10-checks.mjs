@@ -14,15 +14,25 @@ const CHECKS = [['ONE', 'TAKE?'], ['NEW', 'PLACE?'], ['NOBODY', 'STEERING?']];
 const CREAM = '#fff0d2';
 const STAMPS = [(s) => [s.w('one') - 0.05, s.w('take') - 0.04], (s) => [s.w('place') - 0.06, s.w('place') + 0.06], (s) => [s.w('anyone') + 0.02, s.w('steering') - 0.1]]; // when the number comes, when its words
 const LARGE = [[70, 512, 340], [92, 688, 172], [92, 852, 172]]; // number and two lines: x, baseline, size
+const CLAY = '#8a3f2a'; // the numbers on the card
 /** The same three in one row */
 const inRow = (ctx, i, [x, y, size]) => [[x, y, size], [x + 0.66 * size, y, size], [x + 0.9 * size + labelWidth(ctx, CHECKS[i][0], { size }), y, size]];
 const ROW = (i) => [70, 128 + 96 * i, 88];
-/** Every line on its way up, lift = how high its bow is. The last one goes to the right first, so it never runs through the one above it */
-const onTheWay = (from, to, go, lift, apart) => from.map((a, n) => {
-  const [u, side] = [s2(go), s2(n === 2 && apart ? lin(0, lift ? 0.88 : 0.6, go) : go)];
-  const rise = n === 2 && apart ? s2(lin(lift ? 0.12 : 0.25, 1, go)) : u;
-  return [mix(a[0], to[n][0], side), mix(a[1], to[n][1], rise) - lift * Math.sin(Math.PI * u), Math.exp(mix(Math.log(a[2]), Math.log(to[n][2]), n === 0 && apart ? s2(lin(0, 0.6, go)) : u))];
-});
+/** Number and two lines on their way from one place to the other. bow = how high they fly, large = they come out of the large picture: then the lower line goes to the right first, so it never runs through the one above it */
+function onTheWay(from, to, go, { bow, large }) {
+  const u = s2(go);
+  const [arrives, leaves] = bow ? [0.88, 0.12] : [0.6, 0.25]; // the lower line: when it is far enough to the right, when it begins to rise
+  return from.map(([x, y, size], n) => {
+    const lower = large && n === 2;
+    const smaller = large && n === 0 ? s2(lin(0, 0.6, go)) : u;
+    return [
+      mix(x, to[n][0], lower ? s2(lin(0, arrives, go)) : u),
+      mix(y, to[n][1], lower ? s2(lin(leaves, 1, go)) : u) - bow * Math.sin(Math.PI * u),
+      Math.exp(mix(Math.log(size), Math.log(to[n][2]), smaller)),
+    ];
+  });
+}
+/** Number and two lines at their places. knock 0..1 = the number is stamped, a = how much of the words is there */
 function lines(ctx, i, at, { gold = P.g1, color = CREAM, a = 1, knock = 1 } = {}) {
   const [x, y, size] = at[0];
   ctx.save();
@@ -34,21 +44,18 @@ function lines(ctx, i, at, { gold = P.g1, color = CREAM, a = 1, knock = 1 } = {}
 }
 let quiet = false; // while a transition moves the pictures, it draws the list itself, above both of them
 const quietly = (draw) => (c) => { quiet = true; try { draw(c); } finally { quiet = false; } };
-/** The list in the picture of check i. go 0..1 = this check goes up into its row, and onto the card if there is a goal(k) = its row there */
+/** The list in the picture of check i. go 0..1 = this check goes up into its row, only = without the earlier ones, goal(k) = their rows on the card: then all of them fly there and turn from light into ink */
 function list(ctx, t, i, s, { go = 0, goal = null, only = false } = {}) {
   if (quiet) return;
-  for (let k = only ? i : 0; k <= i; k++) {
+  const ink = goal ? s2(lin(0.5, 0.74, go)) : 0;
+  const colours = { color: mixHex(CREAM, P.ink, ink), gold: mixHex(P.g1, CLAY, ink) };
+  if (!only) for (let k = 0; k < i; k++) {
     const row = inRow(ctx, k, ROW(k));
-    if (k < i && !goal) { lines(ctx, k, row); continue; }
-    const from = k < i ? row : LARGE;
-    const to = goal ? inRow(ctx, k, goal(k)) : row;
-    const ink = goal ? s2(lin(0.5, 0.74, go)) : 0; // on the card it is ink
-    const [start, word] = k < i ? [] : STAMPS[k](s);
-    lines(ctx, k, onTheWay(from, to, go, goal ? 190 : 0, k === i), {
-      color: ink ? mixHex(CREAM, P.ink, ink) : CREAM, gold: ink ? mixHex(P.g1, '#8a3f2a', ink) : P.g1,
-      ...(k === i && { knock: bk(lin(start - 0.1, start + 0.2, t)), a: come(t, word - 0.06, 0.2) }),
-    });
+    lines(ctx, k, goal ? onTheWay(row, inRow(ctx, k, goal(k)), go, { bow: 190, large: false }) : row, colours);
   }
+  const [stamped, said] = STAMPS[i](s);
+  const to = inRow(ctx, i, goal ? goal(i) : ROW(i));
+  lines(ctx, i, onTheWay(LARGE, to, go, { bow: goal ? 190 : 0, large: true }), { ...colours, knock: bk(lin(stamped - 0.1, stamped + 0.2, t)), a: come(t, said - 0.06, 0.2) });
 }
 /** The dark on the left on which the list stands */
 const shade = (ctx, a = 1) => form(ctx, FULL, null, sh(-60, 0, 1020, 0, '#080928', 0.85 * a, 1.1));
@@ -72,25 +79,30 @@ function video(ctx, t) {
 }
 const SMALL = { x: 960, y: 520, w: 470, h: 330 }; // the video in the feed
 const tile = (i, j) => [960 + (i - 1) * 520, 520 + (j - 1) * 392];
+const TILES = [['#2f6b7c', '#9fe0c4'], ['#5a3f94', '#e8a8c0'], ['#37459c', '#a9b8f0'], ['#8a4f5c', '#ffc890'], ['#2b3a86', '#f0b98a']]; // ground and light
+const [HILL, SAUCER, PUDDING, CAT, WHEEL, BODY] = [matter('#3f4fa8', '#ffd9a8', '#1b2264', '#ffffff'), matter('#e8d8cc', '#fff6e2', '#7a6a9c', '#ffffff'), matter('#e79a34', '#ffe08a', '#8a4330', '#fff6d0'), matter('#2a2658', '#c69ac0', '#0c0c30', '#ffe0c0'), matter('#232a6c', '#a9b8f0', '#0a0e36', '#ffffff'), matter('#c9803f', '#ffe0a0', '#5a2a52', '#ffffff')];
+/** What such a video shows, each round 0, 0: mountains, a pudding, a cat, a car */
+const CLIPS = [
+  (c, l) => { for (const k of [0, 1, 2]) part(c, [[k * 150 - 260, 170], [k * 150 - 120, -40 - 30 * k], [k * 150 + 40, 170]], HILL, l); },
+  (c, l) => { part(c, oval([0, 40], 130, 34), SAUCER, l); part(c, oval([0, 12], 84, 50), PUDDING, l); },
+  (c, l) => { part(c, oval([0, 110], 90, 110), CAT, l); part(c, oval([0, -20], 62), CAT, l); for (const side of [-1, 1]) part(c, [[side * 56, -40], [side * 50, -104], [side * 10, -74]], CAT, l); },
+  (c, l) => { form(c, plank(-240, 60, 480, 120), '#1a2368'); for (const x of [-90, 90]) part(c, oval([x, 80], 44), WHEEL, l); part(c, plank(-150, -20, 300, 80, 34), BODY, l); },
+];
 /** The other videos of the feed: what everybody else posts */
 const feed = () => art('s10 feed', 1700, 1500, (c) => {
   c.translate(-110, 200);
   form(c, plank(110, -200, 1700, 1500), '#141a56', sh(110, 1200, 110, 100, '#2b3488', 0.6));
-  const light = [500, -400];
   for (let j = -1; j < 3; j++) for (let i = 0; i < 3; i++) {
+    if (i === 1 && j === 1) continue; // here is the robot video
     const [x, y] = tile(i, j);
-    if (i === 1 && j === 1) continue;
-    const [back, glow] = [['#2f6b7c', '#9fe0c4'], ['#5a3f94', '#e8a8c0'], ['#37459c', '#a9b8f0'], ['#8a4f5c', '#ffc890'], ['#2b3a86', '#f0b98a']][(i + 3 * j + 8) % 5];
-    form(c, plank(x - 235, y - 165, 470, 330, 22), back, orb(x - 80, y - 80, 330, glow, 0.7));
+    const [ground, glow] = TILES[(i + 3 * j + 8) % 5];
     c.save();
+    c.translate(x, y);
+    form(c, plank(-235, -165, 470, 330, 22), ground, orb(-80, -80, 330, glow, 0.7));
     c.beginPath();
-    c.roundRect(x - 235, y - 165, 470, 330, 22);
+    c.roundRect(-235, -165, 470, 330, 22);
     c.clip();
-    const kind = (i + 2 * j + 6) % 4;
-    if (kind === 0) for (const k of [0, 1, 2]) part(c, [[x - 260 + k * 150, y + 170], [x - 120 + k * 150, y - 40 - 30 * k], [x + 40 + k * 150, y + 170]], matter('#3f4fa8', '#ffd9a8', '#1b2264', '#ffffff'), light);
-    if (kind === 1) { part(c, oval([x, y + 40], 130, 34), matter('#e8d8cc', '#fff6e2', '#7a6a9c', '#ffffff'), light); part(c, oval([x, y + 12], 84, 50), matter('#e79a34', '#ffe08a', '#8a4330', '#fff6d0'), light); }
-    if (kind === 2) { part(c, oval([x, y + 110], 90, 110), matter('#2a2658', '#c69ac0', '#0c0c30', '#ffe0c0'), light); part(c, oval([x, y - 20], 62), matter('#2a2658', '#c69ac0', '#0c0c30', '#ffe0c0'), light); for (const s of [-1, 1]) part(c, [[x + s * 56, y - 40], [x + s * 50, y - 104], [x + s * 10, y - 74]], matter('#2a2658', '#c69ac0', '#0c0c30', '#ffe0c0'), light); }
-    if (kind === 3) { form(c, plank(x - 240, y + 60, 480, 120), '#1a2368'); part(c, oval([x - 90, y + 80], 44), matter('#232a6c', '#a9b8f0', '#0a0e36', '#ffffff'), light); part(c, oval([x + 90, y + 80], 44), matter('#232a6c', '#a9b8f0', '#0a0e36', '#ffffff'), light); part(c, plank(x - 150, y - 20, 300, 80, 34), matter('#c9803f', '#ffe0a0', '#5a2a52', '#ffffff'), light); }
+    CLIPS[(i + 2 * j + 6) % 4](c, [500 - x, -400 - y]);
     c.restore();
   }
 });
@@ -118,16 +130,28 @@ function pinching(ctx, t, s) {
     if (open > 0) form(ctx, FULL, rgba('#080a2c', 0.6 * open));
   }
   const [w, h] = [SMALL.w * grown, mix(SMALL.h * grown, 1080, open)];
-  const [x, y] = [mix(960, 960, open), mix(SMALL.y + roll, 540, open)];
+  const [x, y] = [SMALL.x, mix(SMALL.y + roll, 540, open)];
   ctx.save();
   ctx.beginPath();
   if (open >= 1) ctx.rect(-120, -120, 2160, 1320);
   else ctx.roundRect(x - w / 2, y - h / 2, w, h, 22 * (1 - open));
   ctx.clip();
   const inside = Math.max(w / 1920, h / 1080);
-  through(ctx, { x: 960, y: 540, s: 1 }, (c) => { c.translate(x, y); c.scale(inside, inside); c.translate(-960, -540); video(c, t); });
+  ctx.translate(x, y);
+  ctx.scale(inside, inside);
+  ctx.translate(-960, -540);
+  video(ctx, t);
   ctx.restore();
-  if (open < 1 && open >= 0) { ctx.save(); ctx.globalAlpha *= 1 - open; ctx.strokeStyle = '#ffe2ae'; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 22); ctx.stroke(); ctx.restore(); }
+  if (open < 1) { // its bright frame
+    ctx.save();
+    ctx.globalAlpha *= 1 - open;
+    ctx.strokeStyle = '#ffe2ae';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.roundRect(x - w / 2, y - h / 2, w, h, 22);
+    ctx.stroke();
+    ctx.restore();
+  }
   // thumb and index finger of your hand
   const here = come(t, s.w('goes') - 0.3, 0.5) * (1 - come(t, s.w('closer') + 0.12, 0.45));
   if (here <= 0) return;
@@ -175,12 +199,19 @@ const LAMP = [560, -260];
 function oneTake(ctx, t, s) {
   backdrop(ctx, 's10 take', (x, y) => clamp(1 - Math.hypot((x - 900) / 1750, (y - 120) / 1250)) ** 0.9, [[0, '#090d34'], [0.3, '#1c1a56'], [0.6, '#5a3670'], [0.84, '#b56c5c'], [1, '#f2b06c']], {});
   const go = lin(s.a - 0.4, s.b + 0.2, t);
-  through(ctx, { x: 960, y: 540, s: 1 + 0.03 * go }, (c) => applePeel(c, ...APPLE, { share: mix(0.26, 0.8, go), turns: 1 + 6 * s2(lin(0, 0.5, go)), code: 41 + 2.6 * (t - s.a + 0.4), lamp: LAMP, sway: 0.09 * Math.sin(5 * t) }));
+  const band = { share: mix(0.26, 0.8, go), turns: mix(1.3, 2.15, go), code: 41 + 2.6 * (t - s.a + 0.4), sway: 0.09 * Math.sin(5 * t) }; // its end hangs above the subtitles and gets longer
+  through(ctx, { x: 960, y: 540, s: 1 + 0.03 * go }, (c) => applePeel(c, ...APPLE, { ...band, lamp: LAMP }));
   shade(ctx, lin(s.w('one') - 0.25, s.w('one') + 0.1, t));
   list(ctx, t, 0, s);
 }
 /** 10.07 to 10.08: his apple comes up to us */
-const intoTheApple = (next) => ({ k: 'fn', lead: 0.5, dur: 0.78, fn: (ctx, u, before, after, t) => { flight(ctx, u, before, quietly(after), { a: CORE, b: APPLE, m: [1100, 520, 430] }); list(ctx, t, 0, next.s); } });
+const intoTheApple = (next) => ({
+  k: 'fn', lead: 0.5, dur: 0.78,
+  fn(ctx, u, before, after, t) {
+    flight(ctx, u, before, quietly(after), { a: CORE, b: APPLE, m: [1100, 520, 430] });
+    list(ctx, t, 0, next.s);
+  },
+});
 
 // ── 10.09: a new place ──
 const ROOM = { row: 2, i: 1 }; // the keys of H.26
@@ -277,17 +308,22 @@ const LAST = DINING - PITCH / 2;
 const RUNG = LAST - 9.2; // here the clock starts
 const RIM = -0.33; // it rolls along the edge of the cloth
 const BIG = 0.3; // its width in metres
-const NOTE = { u: RUNG + 0.86, v: 0.4, size: 1 }; // the card with the three checks
+const NOTE = { u: RUNG + 0.95, v: 0.4, size: 1.22 }; // the card with the three checks
+const starting = (s) => s.w('see') + 0.34;
 const ending = (s) => s.w('minutes') - 0.02;
-/** How far the clock is, in metres along the table: it starts quickly, gets slower and stays lying where the places end */
-const along = (t, s) => { const u = lin(s.w('see') + 0.34, ending(s), t); return mix(RUNG, LAST + 0.02, 0.35 * s2(u) + 0.65 * (1 - (1 - u) ** 2.4) * lin(0, 0.12, u)); };
+/** How far the clock is, in metres along the table: it gets going, then slower and slower, and stays lying where the places end */
+function along(t, s) {
+  const u = lin(starting(s), ending(s), t);
+  return mix(RUNG, LAST + 0.02, 0.35 * s2(u) + 0.65 * (1 - (1 - u) ** 2.4) * s2(lin(0, 0.3, u)));
+}
 const ride = { h: 1.5, yh: 300, f: 1300 };
+/** We stay with the card until it is read, then we go after the clock */
 function rideEye(t, s) {
   const at = along(t, s);
   const start = { ...ride, at: [RUNG - 0.02, -1.95], yaw: 0.06 };
   const beside = { ...ride, at: [at - 0.05, -2.2], yaw: 0.34 };
   const halt = { ...ride, h: 1.46, yh: 270, at: [LAST - 0.5, -1.62], yaw: 0.74 };
-  const off = come(t, s.w('see') + 0.34, 0.9);
+  const off = come(t, starting(s) + 0.3, 0.9);
   const rest = s2(lin(s.w('today') - 0.3, ending(s) + 0.45, t));
   const view = eyeBetween(eyeBetween(start, beside, off), halt, rest);
   return { ...view, at: [view.at[0] + 0.12 * lin(ending(s), s.b, t), view.at[1]] };
@@ -310,7 +346,19 @@ const clockAt = (T, t, s) => { const u = along(t, s); return [...T.spot(u, RIM),
 const rideTable = (S) => tableOn(S, { at: [0, 0], length: DINING + 26, width: 0.96, lamp: [LAST - 1, 3.2, -1.2] });
 const noteAt = (T) => [...T.spot(NOTE.u, NOTE.v), NOTE.size * T.k(NOTE.u, NOTE.v)];
 const NOTED = (i) => [-46, -12 + i * 16.4, 10]; // a row on the card, in its own hundredths
-function keepsGoing(ctx, t, s, { clock = true } = {}) {
+/** What the card says: the three checks, and one tick after the other. While they still fly here it is empty */
+const passed = (t, s) => (c) => CHECKS.forEach((_, i) => {
+  lines(c, i, inRow(c, i, NOTED(i)), { gold: CLAY, color: P.ink });
+  const start = s.w('passes') + 0.04 + 0.1 * i;
+  const shown = bk(lin(start, start + 0.2, t));
+  if (shown > 0) tick(c, 42, -15 + i * 16.4, 10 * shown, '#1f8a72');
+});
+/** What the card at the end of the ride says */
+const today = (c) => {
+  label(c, 'TODAY', 0, -9, { size: 15, align: 'center', color: CLAY });
+  label(c, 'MINUTES', 0, 18, { size: 26, align: 'center', color: P.ink });
+};
+function keepsGoing(ctx, t, s) {
   const view = rideEye(t, s);
   const S = eye(view);
   dining(ctx, S, view.at[0] - 6, view.at[0] + 26);
@@ -328,20 +376,13 @@ function keepsGoing(ctx, t, s, { clock = true } = {}) {
   form(ctx, oval([0, 0], 1.5 * T.k(now)), null, orb(0, 0, 1.5 * T.k(now), '#ffbf78', 0.95, 0.9));
   ctx.restore();
   places(T, Math.round(LAST / PITCH + 0.5), (i, u) => {
-    if (Math.abs(u - NOTE.u) < 0.68) return; // the card stands here
-    const passed = clamp((now - u) * 3 + 0.5); // where it has been, the plates are lit
-    place(ctx, T, u, { light: passed > 0.5 ? 'dusk' : 'hall', v: 0.1, roll: 0.05 * Math.sin(24 * (now - u)) * Math.exp(-3 * Math.abs(now - u)) * (now > u ? 1 : 0), full: T.k(u) > 170 });
+    if (Math.abs(u - NOTE.u) < 0.68 * NOTE.size) return; // the card stands here
+    const gone = now - u; // the clock is past it: the plate is lit and trembles for a moment
+    place(ctx, T, u, { light: gone > 0 ? 'dusk' : 'hall', v: 0.1, roll: gone > 0 ? 0.05 * Math.sin(24 * gone) * Math.exp(-3 * gone) : 0, full: T.k(u) > 170 });
   });
-  // the three checks, all passed
   const [nx, ny, size] = noteAt(T);
-  if (nx > -size) card(ctx, nx, ny, size, { lamp: [900, -200], text: quiet ? null : (c) => CHECKS.forEach((_, i) => {
-    lines(c, i, inRow(c, i, NOTED(i)), { gold: '#8a3f2a', color: P.ink });
-    const shown = bk(lin(s.w('passes') + 0.12 + 0.13 * i, s.w('passes') + 0.32 + 0.13 * i, t));
-    if (shown > 0) tick(c, 42, -15 + i * 16.4, 10 * shown, '#1f8a72');
-  }) });
-  // the card where it ends
-  cardFalls(ctx, T, LAST + 0.78, 0, t, ending(s) + 0.02, { size: 0.82, lamp: [900, -300], text: (c) => { label(c, 'TODAY', 0, -9, { size: 15, align: 'center', color: '#8a3f2a' }); label(c, 'MINUTES', 0, 18, { size: 26, align: 'center', color: P.ink }); } });
-  if (!clock) return;
+  if (nx > -size) card(ctx, nx, ny, size, { lamp: [900, -200], text: quiet ? null : passed(t, s) });
+  cardFalls(ctx, T, LAST + 0.78, 0, t, ending(s) + 0.02, { size: 0.82, lamp: [900, -300], text: today });
   const [x, y, w] = clockAt(T, t, s);
   const wobble = 0.16 * ring(t - ending(s), 1.6, 2.6);
   form(ctx, oval([x - 0.04 * w, y + 0.02 * w], 0.6 * w, 0.13 * w), rgba('#070a26', 0.6));
@@ -350,29 +391,39 @@ function keepsGoing(ctx, t, s, { clock = true } = {}) {
 }
 /** Where the clock lies at the end, for the rise over it: [x, y, r] */
 export const clockSpot = (t, s) => { const [x, y, w] = clockAt(rideTable(eye(rideEye(t, s))), t, s); return [x, y - 0.42 * w, 0.5 * w]; };
+/** The end of a battery that turns while it comes at us: what the clock is until we see the clock */
+function rollingEnd(ctx, [x, y, r], turn, a) {
+  if (a <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= a;
+  ctx.translate(x, y);
+  ctx.rotate(turn);
+  part(ctx, oval([0, 0], r), GOLD, [-600, -700], { edge: 0.06, wrap: 0.4 });
+  part(ctx, oval([0, 0], r * 0.72), PUDDING, [-600, -700], { edge: 0.05 });
+  ctx.restore();
+}
 /** 10.10 to 10.11: a battery rolls on and is the clock, the list flies onto its card */
 const batteryToClock = (next) => ({
-  k: 'fn', lead: 0.52, dur: 0.92,
+  k: 'fn', lead: 0.52, dur: 0.82,
   fn(ctx, u, before, after, t, s) {
     const { x, y, w, angle } = batteries(t, s)[0]; // its golden end
-    const goal = clockSpot(t, next.s);
-    let seen = [...goal, 1]; // where the clock is seen, and how large
-    flight(ctx, u, quietly(before), quietly(after), { a: [x + 0.3 * w * Math.cos(angle), y + 0.3 * w * Math.sin(angle), 52], b: goal, m: [860, 600, 300], carrier: (c, [cx, cy, r], v) => {
-      if (v >= 0.5) seen = [cx, cy, r, r / goal[2]];
-      const a = lin(0.05, 0.22, v) * (1 - lin(0.82, 0.96, v));
-      if (a <= 0) return;
-      c.save();
-      c.globalAlpha *= a;
-      c.translate(cx, cy);
-      c.rotate(-6 * (1 - v));
-      part(c, oval([0, 0], r), GOLD, [-600, -700], { edge: 0.06, wrap: 0.4 });
-      part(c, oval([0, 0], r * 0.72), matter('#e79a34', '#ffe08a', '#8a4330', '#fff6d0'), [-600, -700], { edge: 0.05 });
-      c.restore();
-    } });
+    const clock = clockSpot(t, next.s);
+    let seen = clock; // where the clock is while the new picture flies
+    flight(ctx, u, quietly(before), quietly(after), {
+      a: [x + 0.3 * w * Math.cos(angle), y + 0.3 * w * Math.sin(angle), 52], b: clock, m: [860, 600, 300],
+      carrier(c, spot, v) {
+        if (v >= 0.5) seen = spot;
+        rollingEnd(c, spot, -6 * (1 - v), lin(0.05, 0.22, v) * (1 - lin(0.82, 0.96, v)));
+      },
+    });
     // the card moves with the new picture, and the rows fly after it
     const [nx, ny, size] = noteAt(rideTable(eye(rideEye(t, next.s))));
-    const [cx, cy, , k] = seen;
-    list(ctx, t, 2, s, { go: lin(0.3, 0.8, u), goal: (i) => { const [gx, gy, own] = NOTED(i); return [cx + k * (nx + (gx * size) / 100 - goal[0]), cy + k * (ny - 0.28 * size + (gy * size) / 100 - goal[1]), (k * own * size) / 100]; } });
+    const k = seen[2] / clock[2];
+    const goal = (i) => {
+      const [gx, gy, own] = NOTED(i).map((share) => (share * size) / 100);
+      return [seen[0] + k * (nx + gx - clock[0]), seen[1] + k * (ny - 0.28 * size + gy - clock[1]), k * own];
+    };
+    list(ctx, t, 2, s, { go: lin(0.3, 0.8, u), goal });
   },
 });
 
@@ -383,4 +434,3 @@ export default (T, ontoTheLand) => [
   { id: '10.10', draw: unsteered, out: batteryToClock },
   { id: '10.11', draw: keepsGoing, out: ontoTheLand },
 ];
-export { keepsGoing };
