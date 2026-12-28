@@ -27,6 +27,11 @@
 - 1a und 4a sind nach den Vorschauen vom 27.12. (23:21 und 23:30) gesetzt. Beide Teile wurden danach weiter umgebaut (4a: 4.02, 4.05 bis 4.08, 4.12, 4.14, 4.20, 4.22, 4.23; 1a: Museum, Stein, Sofa). An der neuen Vorschau noch einmal vergleichen.
 - Kinderlachen auf dem Schulhof (4.07) und im Garten (3.16) fehlt mit Absicht: gerechnete Stimmen klingen schnell unheimlich.
 
+## Gemessen (28.12., fünf Teile und Akzente)
+Ganze Mischung −14,1 LUFS, True Peak −1,2 dBTP (m4a). Abstand der Stimme zu den Geräuschen je gesprochenem Satzstück, kleinster Wert: Hook 15,5, 1a 16,5, 2a 17,1, 3 16,4, 4a 17,4 dB. Lautester einzelner Klang unter Worten: Hook 9,8, sonst 11,1 bis 11,4 dB. Die Musik allein ist an ihren lautesten Stellen schon näher (Hook 12,5, 4a 11,5 dB), die Geräusche nehmen dort höchstens 1,6 dB weg.
+
+Meldet `mix.py` „not to be heard“, ist ein Klang der Liste in der Mischung stumm. `mix.py` nicht neben einem großen Bildrender starten: Der Speicher (16 GB) reicht sonst nicht.
+
 ## Drei Klänge, die wiederkommen
 - `scan`: die Maschine liest, die türkise Zeile. Dünner heller Strich, der wandert.
 - `warm`: Gold, etwas ist gefunden oder gerettet. Runder weicher Ton.

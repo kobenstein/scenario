@@ -128,7 +128,7 @@ def sounds(voice, music):
         n = min(len(hits), size - first)
         end = sheet['from'] + n / RATE
         near_words, near_clips = ([x for x in some if x[last] > sheet['from'] - 2 and x[start] < end + 2] for some, start, last in ((words, 's', 'e'), (clips, 'start', 'end')))
-        own = bus.fit(sheet['part'], hits[:n], beds[:n], voice[first:first + n].astype(float), spoken - render.VOICE, spoken, near_words, near_clips, [c for c in cuts if c > sheet['from'] + 0.5], sheet['from'])
+        own = bus.fit(sheet['part'], hits[:n], beds[:n], voice[first:first + n].astype(float), spoken - render.VOICE, spoken, near_words, near_clips, [c for c in cuts if c > sheet['from'] + 0.5], sheet['from'], sheet['to'])
         out[first:first + n] += own
         if not sheet['part'].startswith('accent'):
             heard = bus.loudness(level.weighted(own.astype(float))) - spoken
@@ -139,6 +139,8 @@ def sounds(voice, music):
             table = np.array([p[1:] for p in report[sheet['part']]['phrases']])
             print(f"{sheet['part']:6s} {sheet['from']:7.1f} … {sheet['to']:7.1f} s  {len(cues)} sounds, lowest distance of the voice: sounds {table[:, 0].min():.1f}, loudest single sound {table[:, 3].min():.1f}, "
                   f"with music {table[:, 1].min():.1f}, 1 to 5 kHz {table[:, 2].min():.1f} dB")
+            if lost := [c['id'] for c in cues if c['in_mix'] < -35]:
+                print('       not to be heard:', ', '.join(lost))
     print('accents:', ', '.join(s['part'][7:] for s in sheets if s['part'].startswith('accent')))
     (WORK / 'sfx' / 'report.json').write_text(json.dumps(report, indent=1))
     return out

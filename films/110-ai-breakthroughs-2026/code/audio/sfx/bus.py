@@ -57,8 +57,9 @@ def loudness(x, seconds=.1):
     return np.pad(lufs(windows(x, seconds)), (int(50 * seconds), 2), 'edge')
 
 
-def fit(part, hits, beds, voice, scale, spoken, words, clips, cuts, begin):
-    """hits, beds, voice: stereo arrays of the same length that start at `begin`. scale = dB between the scale of the track and the real voice, spoken = loudness of that voice."""
+def fit(part, hits, beds, voice, scale, spoken, words, clips, cuts, begin, end):
+    """hits, beds, voice: stereo arrays of the same length that start at `begin`. scale = dB between the scale of the track and the real voice, spoken = loudness of that voice.
+    cuts = ad breaks: a part that ends there (end) stays silent, one that has the break inside goes on right after it."""
     n, m = len(voice), len(voice) // (SR // RATE) + 2
     hit, clear = HIT.get(part, HITS), CLEAR.get(part, CLEARS)
     phrases, sentences = runs(words, clips, .24), runs(words, clips, 1.1)
@@ -106,7 +107,10 @@ def fit(part, hits, beds, voice, scale, spoken, words, clips, cuts, begin):
         if 0 < k < n:
             p = max(0, k - int(.15 * SR))
             out[p:k] *= np.linspace(1, 0, k - p)[:, None]
-            out[k:] = 0
+            if c > end - .5:
+                out[k:] = 0
+            else:
+                out[k:k + SR // 100] *= np.linspace(0, 1, len(out[k:k + SR // 100]))[:, None]
     return out.astype(np.float32)
 
 
