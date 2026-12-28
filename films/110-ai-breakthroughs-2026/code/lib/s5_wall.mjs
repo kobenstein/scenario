@@ -110,11 +110,11 @@ const sky = () => art('5 wall sky', W + 160, H, (c) => {
   for (const [x, y, wide] of [[1500, 300, 380], [1200, 210, 300], [1760, 170, 340]]) form(c, (q) => q.ellipse(x, y, wide, 14, -0.03, 0, 7), rgba('#ffe0cc', 0.45), sh(x + wide, 0, x - wide, 0, '#fff0de', 0.6));
 }, 1);
 
-/** through = the camera is on its way through the letter: nothing else moves then */
-export function wallScene(ctx, t, s) {
+/** light 0..1 = how much of the light through the letter is left, on the way through it */
+export function wallScene(ctx, t, s, { light = 1 } = {}) {
   const m = times(s);
   const cam = cameraAt(t, m);
-  const on = xo(lin(m.typo - 0.12, m.typo + 0.75, t));
+  const on = light * xo(lin(m.typo - 0.12, m.typo + 0.75, t));
   ctx.drawImage(sky(), -80, 0);
   // hills and a poplar at the end of the street
   const far = cam.put([200, 0, 2]);
@@ -158,13 +158,13 @@ export const gateOfStone = way(0.3, 1.1, (ctx, u, { before, after }) => {
 });
 
 // ── S.05 ⇒ S.06: the camera flies through the letter. draw(ctx, k) paints the place behind it, k = how much smaller it still is ──
-export const throughLetter = way(0.35, 1.15, (ctx, u, { before, after, t, s }) => {
+export const throughLetter = way(0.35, 1.15, (ctx, u, { after, t, s }) => {
   const cam = cameraAt(t, times(s));
   const [sx, sy] = cam.put([HOLE[0], HOLE[1] - 0.11, 0]); // the thickest place of the T
   const k = Math.exp(Math.log(46) * lin(0, 0.94, u) ** 1.5);
   const to = [mix(sx, 960, s2(lin(0, 0.7, u))), mix(sy, 540, s2(lin(0, 0.7, u)))];
   const place = ([x, y]) => [to[0] + (x - sx) * k, to[1] + (y - sy) * k];
-  const old = still(0, before);
+  const old = still(0, (c) => wallScene(c, t, s, { light: 1 - 0.94 * s2(lin(0, 0.34, u)) })); // our eyes get used to the light, so the stone keeps its edges
   ctx.drawImage(old, to[0] - sx * k, to[1] - sy * k, W * k, H * k);
   const page = still(1, after);
   const far = mix(1.2, 1, s2(lin(0.05, 1, u)));

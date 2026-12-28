@@ -12,18 +12,18 @@ const PETAL = { plum: '#8c3f86', rose: '#c25f8c', rust: '#a4526a', violet: '#5f4
 /** Every flower: foot x, place of its throat, direction of its mouth, length, radius of the mouth, colour, its turn to close 0..1, layer 0 far … 2 near, and what it shouts */
 const FLOWERS = [
   { foot: 60, x: 150, y: 620, a: -1.9, long: 190, r: 84, tone: 'violet', late: 0.3, layer: 0 },
-  { foot: 390, x: 360, y: 690, a: -1.2, long: 170, r: 76, tone: 'rose', late: 0.08, layer: 0 },
+  { foot: 180, x: 210, y: 740, a: -1.2, long: 170, r: 76, tone: 'rose', late: 0.08, layer: 0 },
   { foot: 640, x: 690, y: 640, a: -1.85, long: 180, r: 80, tone: 'petrol', late: 0.42, layer: 0 },
   { foot: 1240, x: 1210, y: 650, a: -1.25, long: 180, r: 80, tone: 'plum', late: 0.2, layer: 0 },
   { foot: 1590, x: 1580, y: 730, a: -1.1, long: 165, r: 72, tone: 'violet', late: 0.5, layer: 0 },
   { foot: 1800, x: 1770, y: 610, a: -1.3, long: 190, r: 86, tone: 'rose', late: 0.34, layer: 0 },
-  { foot: 250, x: 300, y: 560, a: -1.32, long: 300, r: 150, tone: 'rose', late: 0.58, layer: 1, word: 'NOW!', at: [430, 178, 178], cue: 0 },
-  { foot: 1650, x: 1610, y: 560, a: -1.8, long: 300, r: 150, tone: 'plum', late: 0.7, layer: 1, word: 'LIVE!', at: [1500, 172, 178], cue: 1 },
-  { foot: 780, x: 700, y: 900, a: -0.95, long: 330, r: 172, tone: 'petrol', late: 0.82, layer: 1, word: 'BREAKING!', at: [968, 420, 196], cue: 2 },
-  { foot: 1290, x: 1330, y: 930, a: -1.95, long: 290, r: 150, tone: 'rust', late: 0.64, layer: 1 },
-  { foot: -60, x: -60, y: 1010, a: -0.72, long: 520, r: 300, tone: 'violet', late: 0.02, layer: 2 },
-  { foot: 2010, x: 2000, y: 1060, a: -2.42, long: 520, r: 290, tone: 'rust', late: 0.12, layer: 2 },
-];
+  { foot: 290, x: 340, y: 700, a: -1.4, long: 280, r: 140, tone: 'rose', late: 0.58, layer: 1, word: 'NOW!', at: [400, 176, 178], cue: 0 },
+  { foot: 1640, x: 1590, y: 700, a: -1.74, long: 280, r: 140, tone: 'plum', late: 0.7, layer: 1, word: 'LIVE!', at: [1520, 172, 178], cue: 1 },
+  { foot: 660, x: 590, y: 950, a: -1.08, long: 300, r: 165, tone: 'petrol', late: 0.82, layer: 1, word: 'BREAKING!', at: [960, 344, 188], cue: 2 },
+  { foot: 1330, x: 1370, y: 940, a: -1.95, long: 290, r: 150, tone: 'rust', late: 0.64, layer: 1 },
+  { foot: -120, x: -120, y: 1080, a: -0.76, long: 520, r: 290, tone: 'violet', late: 0.02, layer: 2 },
+  { foot: 2070, x: 2060, y: 1110, a: -2.4, long: 520, r: 285, tone: 'rust', late: 0.12, layer: 2 },
+]; // the words stand in the open sky, and round the cricket there is room
 
 const times = (s) => {
   const w = heard(s);
@@ -146,7 +146,7 @@ const heardNow = (t, m) => mix(0.45, 1, s2(lin(m.close + 0.5, m.still, t)));
 // ── the evening ──
 const evening = (key, [top, middle, low], sun) => art(`5 evening ${key}`, W + 160, H + 160, (c) => {
   form(c, [[0, 0], [W + 160, 0], [W + 160, H + 160], [0, H + 160]], middle, sh(0, -40, 0, 620, top, 0.95), sh(900, H + 100, 1000, 380, low, 0.95));
-  if (sun) form(c, circlePts(1010, 850, 118, 90), '#ffe0b0');
+  if (sun) form(c, circlePts(1010, 1010, 118, 90), '#ffd59c');
 }, 1);
 const DAY = ['#4a2566', '#a4477c', '#f0996c'];
 const DUSK = ['#191a52', '#4b4688', '#a58ab8'];
@@ -158,7 +158,7 @@ export function hornScene(ctx, t, s, { wave = 1 } = {}) {
   const rise = s2(lin(m.close + 0.1, m.still - 0.15, t)); // the camera comes up to the height of a knee
   const push = s2(lin(m.a - 0.4, m.close, t));
   ctx.drawImage(evening('day', DAY, true), -80, -80 - 40 * rise);
-  halo(ctx, 930, 770 - 40 * rise, 760, '#ffcf94', 0.75 * (1 - night), { grain: 0.3 });
+  halo(ctx, 930, 940 - 40 * rise, 760, '#ffc083', 0.6 * (1 - night), { grain: 0.3 });
   if (night > 0) {
     ctx.save();
     ctx.globalAlpha *= night;
@@ -202,6 +202,7 @@ export function hornScene(ctx, t, s, { wave = 1 } = {}) {
   const [x, y] = CRICKET;
   form(ctx, limb([[870, H + 120], [890, 960], [922, 790], [958, y + 4], [1050, y - 20], [1130, y + 24]], [15, 13, 10, 7, 4, 0.5], 70), mixHex('#3f6a50', '#26346a', night), sh(990, y - 60, 940, y + 60, GOLD.light, 0.8));
   if (wave > 0) chirp(ctx, x, y - 26, t, { high: 34 * heardNow(t, m), wide: mix(3, 5.4, heardNow(t, m)), a: wave * mix(0.6, 1, heardNow(t, m)) });
+  halo(ctx, x, y - 12, 190, '#5a2354', 0.6 * (1 - night) * wave, { grain: 0.3, op: 'source-over' }); // a little shade behind it, so that its gold is found against the evening sky
   halo(ctx, x, y - 10, 420, GOLD.base, 0.55 * night * wave, { grain: 0.35 });
   cricket(ctx, x + 6, y, 74, Math.sin(t * 38), wave);
 

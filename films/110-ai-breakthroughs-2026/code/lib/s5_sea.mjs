@@ -56,7 +56,7 @@ function rower(ctx, t, m, hit) {
     form(c, limb([[cx, cy], [cx + 1, cy - 52], [cx + 14, cy - 92], [cx + 32, cy - 101]], [9, 9, 9, 7], 40), '#8c97d8', sh(cx - 20, cy - 40, cx + 6, cy - 50, '#2a3270', 0.8));
     form(c, (q) => q.ellipse(cx, cy, 31, 38, 0.06, 0, 7), '#8c97d8', sh(cx - 34, cy + 40, cx + 8, cy - 10, '#2a3270', 0.85), sh(cx + 34, cy - 40, cx + 6, cy, '#f2f5ff', 0.7));
     form(c, (q) => q.ellipse(cx + 2, cy, 16, 21, 0.06, 0, 7), '#39428c');
-    arm(c, look, [-10, -560], [-14, -676], { bend: 1, rim: 1, lit: 0.9, turn: -1.2 });
+    arm(c, look, [-22, -566], [-46, -694], { bend: -1, rim: 1, lit: 0.9, turn: -1.35 }); // the elbow points back, the face stays free
     c.restore();
   });
   ctx.drawImage(hull(), -380, -110 + 18);
@@ -171,10 +171,21 @@ export const waterLevel = way(0.45, 1.15, (ctx, u, { after, t, s }) => {
   const flat = s2(lin(0.43, 0.92, u));
   const at = [WELL.x + 10, WELL.y + WELL.down + 16];
   const page = still(0, (c) => villageScene(c, t, s));
-  if (flat <= 0) return zoomPage(ctx, page, k, at, [mix(at[0], 960, lin(1, 4.4, k)), mix(at[1], 540, lin(1, 4.4, k))]);
+  const well = (c) => {
+    zoomPage(c, page, k, at, [mix(at[0], 960, lin(1, 4.4, k)), mix(at[1], 540, lin(1, 4.4, k))]);
+    const night = s2(lin(0.14, 0.5, u)); // the brown of the well becomes the blue of the sea while we sink
+    if (night <= 0) return;
+    c.save();
+    c.globalCompositeOperation = 'color';
+    c.globalAlpha *= night;
+    c.fillStyle = '#2443b8';
+    c.fillRect(-80, -80, W + 160, H + 160);
+    c.restore();
+  };
+  if (flat <= 0) return well(ctx);
   after(ctx);
   const [top, bottom] = [mix(-10, LEVEL - 3, flat), mix(H + 10, LEVEL + 5, flat)];
-  const near = still(1, (c) => zoomPage(c, page, k, at, [mix(at[0], 960, lin(1, 4.4, k)), mix(at[1], 540, lin(1, 4.4, k))]));
+  const near = still(1, well);
   ctx.save();
   ctx.globalAlpha *= 1 - s2(lin(0.74, 0.92, u));
   ctx.drawImage(near, 0, 0, W, H, 0, top, W, bottom - top);

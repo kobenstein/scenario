@@ -1,6 +1,6 @@
 // S.01 and S.02: the files at night once more. This time you turn round, and the gold falls on you from the front. Then the thirty place numbers stand there in a row, and in one after the other a small light goes on.
 import {
-  art, clamp, form, H, halo, lin, memo, mix, mixHex, osc, personF, personT, prng, q4, rgba, s2, scaled, sh, spline, stage, W, xo,
+  art, clamp, form, H, halo, lin, memo, mix, mixHex, osc, personF, personT, prng, q4, rgba, s2, scaled, sh, stage, W, xo,
 } from '../../../../bausatz/index.mjs';
 import { hand, handAt } from '../../../../bausatz/hands.mjs';
 import { field, GRID, heaven, MOOD } from './files.mjs';
@@ -117,41 +117,36 @@ function yourHand(ctx, t, down) {
   hand(ctx, x + drop[0], y + drop[1], HAND.size, { ...options, only: 'before' });
 }
 
-// ── S.02 ── the row winds from the thirty in front of us up the slope to the one. Every number stands on its foot at [x, y], h px high
-const PATH = [[400, 948, 640], [925, 772, 400], [1285, 672, 300], [1510, 592, 230], [1668, 528, 184], [1722, 468, 152], [1590, 416, 128], [1300, 380, 110], [1010, 350, 96], [850, 308, 84], [960, 268, 74], [1230, 246, 66], [1510, 228, 60], [1760, 206, 55], [1700, 172, 50], [1480, 158, 46], [1240, 150, 43]];
+// ── S.02 ── the row winds from the thirty in front of us up the slope to the one, in four bends that keep clear of each other
+/** One bend: the numbers from … to, between which two edges they share the room, y of their feet and their height at both ends */
+const BENDS = [
+  { from: 30, to: 30, edges: [62, 738], y: [948, 948], h: [640, 640] },
+  { from: 29, to: 27, edges: [816, 1784], y: [852, 768], h: [276, 206] },
+  { from: 26, to: 20, edges: [1784, 822], y: [588, 494], h: [118, 90] },
+  { from: 19, to: 12, edges: [816, 1784], y: [368, 376], h: [92, 82] },
+  { from: 11, to: 1, edges: [1776, 850], y: [246, 214], h: [70, 58] },
+];
 const NARROW = { 27: 0.5, 16: 0.86, 9: 0.9, 6: 0.86 }; // the number plate is three times as wide as the others, so it stands lower
-/** Where all thirty stand: { n, x, y, h, at }. They stand as close as their real widths allow, the gap is the same share of the height for all */
-const PLACES = () => memo('5 row of numbers', () => {
-  const line = spline(PATH, 900);
-  const lengths = line.slice(1).map(([x, y], i) => Math.hypot(x - line[i][0], y - line[i][1]));
-  const heights = spline(PATH.map(([, , h], i) => [i, h]), 900).map(([, h]) => h); // spline() works on x and y, the height follows with one of its own
-  const half = (n, h) => {
+/** Where all thirty stand: { n, x, y, h }. In one bend the gaps between their real widths are all the same */
+const PLACES = () => memo('5 row of numbers', () => BENDS.flatMap(({ from, to, edges: [a, b], y, h }) => {
+  const list = Array.from({ length: from - to + 1 }, (_, i) => {
+    const n = from - i;
+    const share = from === to ? 0 : i / (from - to);
+    const high = mix(h[0], h[1], share);
     const one = numberSprite(n, 160);
-    const k = (h * (NARROW[n] ?? 1)) / one.h;
-    return [(one.foot[0] - one.left) * k, (one.right - one.foot[0]) * k];
-  };
-  const lay = (gap) => {
-    const list = [];
-    let [i, room] = [0, 0];
-    for (let n = 30; n > 0; n--) {
-      if (n < 30) {
-        const last = list.at(-1);
-        const need = half(n + 1, last.h)[1] + gap * last.h;
-        while (i < 899 && room < need + half(n, heights[i])[0]) room += lengths[i++];
-      }
-      list.push({ n, x: line[i][0], y: line[i][1], h: heights[i], at: i });
-      room = 0;
-    }
-    return list;
-  };
-  let [low, high] = [-0.5, 0.6];
-  for (let k = 0; k < 24; k++) {
-    const gap = (low + high) / 2;
-    if (lay(gap).at(-1).at >= 895) high = gap;
-    else low = gap;
-  }
-  return lay(low);
-});
+    const k = (high * (NARROW[n] ?? 1)) / one.h;
+    return { n, h: high, y: mix(y[0], y[1], share), left: (one.foot[0] - one.left) * k, right: (one.right - one.foot[0]) * k };
+  });
+  if (from === to) return [{ ...list[0], x: 400 }];
+  const side = Math.sign(b - a);
+  const gap = (Math.abs(b - a) - list.reduce((sum, { left, right }) => sum + left + right, 0)) / (list.length - 1);
+  let edge = a;
+  return list.map((one) => {
+    const x = edge + side * (side > 0 ? one.left : one.right);
+    edge += side * (one.left + one.right + gap);
+    return { ...one, x };
+  });
+}));
 
 const listed = (s) => {
   const w = heard(s);
@@ -217,6 +212,7 @@ export function numbersScene(ctx, t, s, { left = 1 } = {}) {
     const { n, x, y, h } = all[i];
     const lit = lampAt(t, m, i) * (0.92 + 0.08 * osc(t, 1, i, 3)) * (i === 0 ? left : 1);
     halo(ctx, x, y + 0.01 * h, h * 0.75, '#02030f', 0.72, { flat: 0.2, op: 'source-over', grain: 0.2 });
+    if (n === 29) halo(ctx, x, y - 0.46 * h, h * 0.85, '#070b34', 0.85, { op: 'source-over', grain: 0.2 }); // it is made of bubbles, so nothing may be read through it
     halo(ctx, x, y - 0.4 * h, h * 1.05, GOLD.base, 0.42 * lit, { grain: 0.2 });
     halo(ctx, x, y + 0.03 * h, h * 0.95, GOLD.base, 0.62 * lit, { flat: 0.24, grain: 0.35 });
     const heart = placeNumber(ctx, n, x, y, h * (NARROW[n] ?? 1), lit);
