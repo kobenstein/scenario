@@ -418,10 +418,11 @@ function demo(ctx, t, s) {
   type(ctx, 'A DEMO', sign[0], sign[1] + 66, { size: fit(ctx, 'A DEMO', 560), align: 'center', color: '#2b2a68' });
   halves(ctx, mix(1960 - 60 * share, 0, closed), 1 - lin(s.b - 0.12, s.b + 0.12, t), t);
 }
+/** The same golden sock on both pictures: the stage opens in its shape, long and flat */
 const oneToStage = {
   k: 'fn', lead: 0.36, dur: 0.85,
   fn(ctx, u, before, after) {
-    flight(ctx, u, before, after, { a: [...ONE, 0.46 * 470], b: [SMALL.x, SMALL.y, 0.46 * SMALL.w], m: [900, 560, 420], edge: (r) => oval([0, 0], r, r * 0.72, 0, 90) });
+    flight(ctx, u, before, after, { a: [...ONE, 0.46 * 470], b: [SMALL.x, SMALL.y, 0.46 * SMALL.w], m: [900, 560, 420], edge: (r) => plank(-r, -0.42 * r, 2 * r, 0.84 * r, 0.2 * r) });
   },
 };
 /** Both pictures show the same closed halves here */

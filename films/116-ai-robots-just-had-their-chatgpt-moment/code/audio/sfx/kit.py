@@ -1,7 +1,18 @@
-"""Instruments that film 110 needed on top of synth.py and foley.py. Same rules: the first argument is a random generator, the result a 48 kHz stereo array, sample 0 is
+"""Instruments on top of synth.py and foley.py: first the things of film 116 that come back (shared by all parts), then the kit of film 110. Same rules: the first argument is a random generator, the result a 48 kHz stereo array, sample 0 is
 the moment of contact or the start of a movement whose fastest point lies `peak` seconds later. Everything is computed, nothing is sampled.
 
-Three of them belong to the story and come back through the whole film, always the same way:
+Film 116, always the same way, in every part (do not change them, other lists hang on them):
+  plate_down      a plate comes down on the table. on = cloth, wood, plate, steel, stone
+  pop             one corn of popcorn bursts. glass 1 = under the lid of the pan (the cork of film 110 is called cork now)
+  never_drop      the word "Never." falls on the table: heavy wood on wood, exactly the same wave each time
+  spring_out      the golden spring jumps out. note = pitch, down=True = it is pressed down and clicks
+  mind_on         the disc in the robot's ear lights up. off=True = it goes out. note = pitch, in the key of the music
+  robot_step      his heavy step. ground = wood, stone, metal, grass, sand, water
+  giant_hand      his huge hand comes to lie, the palm and then the fingers. on = wood, steel, cloth
+  lunchbox_latch  the two catches of your lunchbox. shut=False = they spring open. clicks = 1 or 2
+  lunchbox_down   the box itself lands. on = wood, cloth, metal, straw. full 0 = empty, 1 = heavy, dull
+
+Three of them belonged to the story of film 110:
   scan   the machine reads: a thin bright line that travels
   warm   gold, something is found or saved: a soft round tone
   rim    the open question, the scan: a wet finger on the rim of a glass
@@ -9,7 +20,163 @@ Three of them belong to the story and come back through the whole film, always t
 import numpy as np
 
 from foley import carry, crowd, on_path, pulses, rung, soft
-from synth import SR, TAU, band, bell, burst, curve, drops, fall, grains, hz, loud, modes, place, samples, stack, struck, wander
+from synth import SR, TAU, band, bell, burst, creak, curve, drops, fall, grains, hz, loud, modes, place, samples, stack, struck, wander
+
+
+# ── film 116: the things that come back ──────────────────────────────────────────────────────────────────────────────────
+def plate_down(rng, on='cloth', size=1.0, hard=.45, settle=.5, ring=1.0, pan=0):
+    """A dinner plate comes down: the foot of the porcelain meets the table, the far edge follows a moment later, the table answers. size 1 = dinner plate, .6 = saucer or cup, 1.5 = platter.
+    on = cloth (short, dull below), wood, plate (it rings on another plate), steel, stone. settle 0 .. 1 = how long it rattles until it lies."""
+    f = 640 / size ** .8 * rng.uniform(.97, 1.03)
+    damp = {'cloth': .45, 'wood': .8, 'plate': 1.25, 'steel': 1.1, 'stone': 1.0}[on] * ring
+    y = [(0, 0, struck(rng, 'ceramic', f, hard, damp)), (-7, .001, struck(rng, 'ceramic', 2.37 * f, .8 * hard, .8 * damp))]
+    late = rng.uniform(.034, .048) * size ** .5
+    y.append((-6, late, struck(rng, 'ceramic', 1.03 * f, .75 * hard, .8 * damp)))
+    if on == 'cloth':
+        y += [(-3, 0, burst(rng, samples(.16), 190 / size ** .4, .7, .018)), (-11, late, burst(rng, samples(.08), 520, .8, .008))]
+    elif on == 'plate':
+        y += [(-3, .0015, struck(rng, 'ceramic', 1.31 * f, hard, damp)), (-10, 0, burst(rng, samples(.1), 330, .7, .009))]
+    else:
+        under, tone, level = {'wood': ('wood', 175, -4), 'steel': ('metal', 410, -11), 'stone': ('stone', 260, -5)}[on]
+        y += [(level, 0, struck(rng, under, tone / size ** .3, .4, .8)), (level - 7, late, struck(rng, under, 1.1 * tone, .3, .7))]
+    t, gap = late, late
+    for _ in range(int(round(5 * settle))):         # the edge taps on, closer and closer, weaker and weaker
+        t, gap = t + gap * rng.uniform(.75, .95), .82 * gap
+        y.append((-9 - 90 * (t - late), t, struck(rng, 'ceramic', f * rng.uniform(1.0, 1.08), .4 * hard, .5 * damp)))
+    return place(stack(*y), pan)
+
+
+def pop(rng, size=1.0, glass=0.0, pan=0):
+    """One corn bursts: the hull cracks dry, steam pushes the flake out with a small hollow puff, a crumb of hull falls after it. glass 0 .. 1 = it happens under the lid of the pan, the flake knocks against it.
+    size 1 = one corn, 3 = the huge one."""
+    n, k = samples(.13 * size ** .5 + .05), size ** .6
+    t = np.arange(n) / SR
+    puff = np.sin(TAU * np.cumsum(330 / k * (1 + .7 * np.exp(-t / (.007 * k)))) / SR) * np.exp(-t / (.013 * k)) * np.minimum(1, t / .0008)
+    x = stack((0, 0, burst(rng, n, 1500 / k * rng.uniform(.85, 1.2), .9, .0028 * k)), (-3, .0006, puff), (-6, 0, burst(rng, n, 4300 / k ** .5, .8, .0011)), (-7, .001, burst(rng, n, 420 / k, .8, .012 * k)),
+              (-17, .03, grains(rng, samples(.09), 130, 2200, 6000, .0008, .7)))
+    if glass:
+        x = stack((0, 0, soft(x, 9000 - 6500 * glass)), (-11 + 7 * glass, rng.uniform(.008, .014), struck(rng, 'glass', rng.uniform(1250, 1500), .5, .16)))
+    return place(x, pan)
+
+
+def never_drop(rng, pan=0):
+    """The word "Never." comes down on the table. Six big wooden letters land as one: a blow of heavy timber, the whole table booms, the boards answer, what stands on it jumps. It is the same wave in the hook, in
+    station 6 and wherever it returns: the generator is fixed, the cue only sets level and place."""
+    rng = np.random.default_rng(116)
+    n = samples(1.0)
+    t = np.arange(n) / SR
+    boom = np.sin(TAU * 58 * (t + .02 * (1 - np.exp(-t / .018)))) * np.exp(-t / .13) * np.minimum(1, t / .0015)
+    y = [(0, 0, boom), (0, 0, struck(rng, 'wood', 148, .75, 1.5)), (-3, .001, struck(rng, 'board', 262, .8, 1.3)), (-2, 0, burst(rng, n, 210, .8, .035)), (-6, 0, burst(rng, n, 1300, 1.0, .007)),
+         (-9, .062, struck(rng, 'wood', 205, .5, 1.1)), (-14, .105, struck(rng, 'wood', 236, .4, .9))]
+    y += [(-21 - 14 * s, s, struck(rng, 'board', rng.uniform(420, 700), .4, .6)) for s in (.15, .19, .24)]
+    return place(stack(*y)[:n], pan)
+
+
+def spring_out(rng, note='D4', dur=1.1, snap_=.6, down=False, pan=0):
+    """The golden spring: it is let go, shoots up and swings on its own wire, a bright metal tone that wobbles wide at first and comes to rest. note = its pitch (bigger springs lower), snap_ = how hard it breaks free.
+    down=True: the other way round, it is pressed together (dur about .3) and catches with a click."""
+    f, n = hz(note), samples(dur)
+    t = np.arange(n) / SR
+    if down:
+        u = t / dur
+        run = TAU * np.cumsum(f * (1.25 - .55 * u) * (1 + .02 * np.sin(TAU * 31 * t))) / SR
+        v = np.sin(np.pi * np.clip(u, 0, 1) ** .7) ** .8
+        x = sum(a * np.sin(k * run + rng.uniform(0, 6)) for k, a in ((1, 1), (2.76, .4), (5.4, .16)))
+        return place(stack((0, 0, x * v), (-6, 0, band(rng, n, 3.2 * f * (1.2 - .4 * u), .3, 512) * v * wander(rng, n, 40, 4)), (1, .93 * dur, struck(rng, 'metal', 1500, .6, .06)), (-3, .93 * dur, struck(rng, 'wood', 330, .5))), pan)
+    swing = 8.5 + 3.5 * np.minimum(1, t / dur)                       # it swings a little quicker the smaller the way gets
+    way = np.exp(-t / (.30 * dur))
+    bend = 1 + .16 * way * np.sin(TAU * np.cumsum(swing) / SR) - .30 * np.exp(-t / .028)
+    run = TAU * np.cumsum(f * bend) / SR
+    ring_ = np.minimum(1, t / .0015) * np.minimum(1, (n - np.arange(n)) / samples(.15))
+    x = sum(a * np.sin(k * run + rng.uniform(0, 6)) * np.exp(-t / (d * dur)) for k, a, d in ((1, 1, .34), (2.0, .34, .26), (2.76, .42, .22), (5.40, .22, .13), (8.93, .10, .07)))
+    beat = .72 + .28 * np.cos(2 * TAU * np.cumsum(swing) / SR)
+    return place(stack((0, 0, x * ring_ * beat), (-13, 0, band(rng, n, 4.2 * f * bend, .25, 512) * way * ring_), (-15 + 13 * snap_, 0, struck(rng, 'metal', 1250, .7, .07)), (-12 + 9 * snap_, 0, burst(rng, n, 520, .9, .007))), pan)
+
+
+def mind_on(rng, note='D3', dur=1.8, off=False, pan=0):
+    """The disc in the robot's ear: a bowl of deep, warm glass is touched from inside, light runs round its rim, under it stands a fine electric hum. off=True: the hum sinks and the glass goes dark.
+    Always the same generator, so it is always the same disc. note: keep to the key of the music (table in audio/README.md)."""
+    rng = np.random.default_rng(1164)
+    f, n = hz(note), samples(dur)
+    t = np.arange(n) / SR
+    out = np.minimum(1, (n - np.arange(n)) / samples(.35 * dur))
+    if off:
+        u = t / dur
+        run = TAU * np.cumsum(f * 2 * 2 ** (-1.0 * u ** .7)) / SR
+        v = np.exp(-3.2 * u) * np.minimum(1, t / .004) * out
+        return place(stack((0, 0, sum(a * np.sin(k * run) for k, a in ((1, 1), (2, .35), (3, .16), (4.3, .08))) * v), (-12, 0, band(rng, n, 5 * f * 2 ** (-1.4 * u), .4, 1024) * v), (-5, 0, struck(rng, 'glass', 1150, .45, .08))), pan)
+    rise = np.minimum(1, t / .018)
+    bowl = sum(modes(rng, n, f * np.array([1, 2.0, 2.99, 4.16, 5.43]) * (1 + d), dur * np.array([1.1, .8, .5, .34, .22]), np.array([1, .6, .3, .2, .1]), .010) for d in (-.0014, .0016))
+    v = rise * np.exp(-1.6 * t / dur) * out
+    hum = sum(a * np.sin(TAU * k * f * t + rng.uniform(0, 6)) for k, a in ((2, 1), (4, .55), (6, .4), (8, .22), (12, .12))) * (1 + .22 * np.sin(TAU * 7.3 * t)) * v
+    round_ = band(rng, n, 8 * f * 2 ** (.6 * np.minimum(1, t / .35)), .10, 4096) * np.minimum(1, t / .05) * np.exp(-t / (.28 * dur)) * out
+    return place(stack((0, 0, bowl * out), (-10, 0, hum), (-12, 0, round_), (-13, 0, struck(rng, 'glass', 4 * f, .35, .3))), pan)
+
+
+def robot_step(rng, weight=1.0, ground='wood', joint=.5, pan=0):
+    """The robot sets his foot down: a broad iron sole, heel and ball almost at once, the ground gives, the ankle settles with a short soft whirr. weight .4 = a slim one far away, 1 = ours, 2 = the giant."""
+    k = weight ** .35
+    f = 66 / k * rng.uniform(.96, 1.04)
+    n = samples(.42 * k + .1)
+    t = np.arange(n) / SR
+    push = np.sin(TAU * f * (t + .012 * (1 - np.exp(-t / .015)))) * np.exp(-t / (.055 * k)) * np.minimum(1, t / .002)
+    late = .045 * k * rng.uniform(.85, 1.15)
+    own = {'wood': [(-3, .001, struck(rng, 'wood', 165 / k, .5, 1.1)), (-9, late, struck(rng, 'wood', 190 / k, .4, .9)), (-21, .05, creak(rng, .22, 300 / k, .5).sum(axis=1))],
+           'stone': [(-5, 0, struck(rng, 'stone', 330 / k, .5, 1.3)), (-12, late, burst(rng, samples(.08), 1500, .9, .007))],
+           'metal': [(-3, 0, struck(rng, 'metal', 235 / k, .5, .35)), (-9, late, struck(rng, 'metal', 310 / k, .45, .25))],
+           'grass': [(-5, 0, burst(rng, n, 420, .9, .022)), (-9, .005, grains(rng, samples(.18), 700, 1500, 5200, .0006, .8))],
+           'sand': [(-6, 0, burst(rng, n, 300, .8, .03)), (-4, .004, grains(rng, samples(.22), 3200, 2600, 8500, .0003, .7) * bell(samples(.22), .05))],
+           'water': [(-3, 0, burst(rng, n, 900, 1.1, .03)), (-6, .03, drops(rng, samples(.3), 90, 420, 2400, .014))]}[ground]
+    m = samples(.20)
+    whirr = np.sin(TAU * np.cumsum(230 + 90 * bell(m, .06)) / SR) + .4 * np.sin(TAU * 3 * np.cumsum(230 + 90 * bell(m, .06)) / SR)
+    return place(stack((0, 0, push), (-7, 0, struck(rng, 'metal', 520 / k, .35, .07)), (-13, late, struck(rng, 'metal', 690 / k, .35, .05)), (-4, 0, burst(rng, n, 150 / k, .7, .024 * k)),
+                       (-26 + 9 * joint, .05, whirr * bell(m, .06) * wander(rng, m, 45, 2)), *own), pan)
+
+
+def giant_hand(rng, on='wood', weight=1.0, fingers=4, spread_=.16, pan=0):
+    """His huge hand comes to lie on the edge of something: the palm first, heavy and slow, then finger after finger, metal tips with rubber on them, and what carries it groans. on = wood, steel, cloth."""
+    k = weight ** .35
+    n = samples(.9)
+    t = np.arange(n) / SR
+    push = np.sin(TAU * 50 / k * (t + .018 * (1 - np.exp(-t / .02)))) * np.exp(-t / (.10 * k)) * np.minimum(1, t / .003)
+    under, tone, ring_, level = {'wood': ('wood', 130, 1.4, -2), 'steel': ('metal', 152, .55, -1), 'cloth': ('board', 120, .8, -7)}[on]
+    y = [(0, 0, push), (level, .001, struck(rng, under, tone / k, .45, ring_)), (-3, 0, burst(rng, n, 175 / k, .7, .034)), (-10, 0, struck(rng, 'metal', 360 / k, .4, .12)), (-13, 0, burst(rng, n, 900, .9, .010))]
+    for i in range(fingers):
+        s = .05 + spread_ * (i / max(1, fingers - 1)) ** .85 + rng.uniform(-.006, .006)
+        y += [(-7 - 1.3 * i, s, struck(rng, under, tone * (2.1 + .22 * i), .45, .6 * ring_)), (-12 - 1.3 * i, s, struck(rng, 'metal', (760 + 85 * i) / k, .4, .06))]
+    if on != 'cloth':
+        y.append((-20, .22, creak(rng, .45, 210 if on == 'wood' else 330, .3).sum(axis=1)))
+    return place(stack(*y)[:n], pan)
+
+
+def tin(rng, pitch=420, hard=.5, ring=.35):
+    """Mono: a thin tin box is touched, its walls flap a little against each other. The body of the lunchbox."""
+    x = struck(rng, 'metal', pitch * rng.uniform(.98, 1.02), hard, ring)
+    return stack((0, 0, x), (-5, .0008, struck(rng, 'metal', 1.72 * pitch, .8 * hard, .8 * ring)), (-6, 0, struck(rng, 'board', .62 * pitch, .5, .8)), (-14, .004, grains(rng, samples(.07), 240, 1500, 4600, .0012, .8)))
+
+
+def lunchbox_latch(rng, shut=True, clicks=2, gap=.11, pan=0):
+    """The catches of your lunchbox: a wire hoop snaps over its hook, thin steel, the tin box answers. Two of them, left and right, `gap` seconds apart. shut=False: they spring open, lighter, the hoop swings after."""
+    y = []
+    for i in range(clicks):
+        s = i * gap * rng.uniform(.93, 1.07)
+        f = 1650 * (1 + .06 * i)
+        if shut:
+            y += [(-9, s, struck(rng, 'metal', .8 * f, .4, .04)), (0, s + .020, struck(rng, 'metal', f, .7, .06)), (-3, s + .020, tin(rng, 440, .5, .22)), (-6, s + .020, burst(rng, samples(.04), 3300, .8, .0018))]
+        else:
+            y += [(0, s, struck(rng, 'metal', 1.15 * f, .65, .07)), (-6, s, tin(rng, 470, .4, .25)), (-10, s + .035, struck(rng, 'metal', .74 * f, .4, .10)), (-15, s + .066, struck(rng, 'metal', .77 * f, .3, .08))]
+    return place(stack(*y), pan)
+
+
+def lunchbox_down(rng, on='wood', full=.4, handle=.6, pan=0):
+    """Your lunchbox lands: tin on the table, its handle falls over and taps. full 0 = empty, it rings hollow; 1 = heavy and dull. on = wood, cloth, metal, straw. handle 0 = it stays up."""
+    under = {'wood': [(-3, 0, struck(rng, 'wood', 170, .5))], 'cloth': [(-4, 0, burst(rng, samples(.15), 200, .7, .02))], 'metal': [(-4, 0, struck(rng, 'metal', 330, .5, .3))],
+             'straw': [(-3, 0, burst(rng, samples(.2), 260, .8, .03)), (-4, 0, grains(rng, samples(.2), 900, 1500, 5500, .0007, .8) * bell(samples(.2), .03))]}[on]
+    y = [(0, 0, tin(rng, 400 - 90 * full, .55, .5 - .32 * full)), (-12 + 10 * full, 0, burst(rng, samples(.25), 105, .7, .035)), (-9, .043, tin(rng, 430 - 90 * full, .4, .3 - .2 * full)), *under]
+    if handle:
+        y += [(-22 + 12 * handle, .12, struck(rng, 'metal', 1080, .45, .10)), (-28 + 12 * handle, .175, struck(rng, 'metal', 1120, .35, .08))]
+    x = stack(*y)
+    return place(soft(x, 2600) if on == 'straw' else x, pan)
 
 
 # ── the three that come back ─────────────────────────────────────────────────────────────────────────────────────────────
@@ -200,7 +367,7 @@ def squelch(rng, size=1.0, pan=0):
                        (-7, 0, band(rng, n, 900, .8, 512) * v * wander(rng, n, 60, 6))), pan)
 
 
-def pop(rng, pitch=700, hollow=.5, pan=0):
+def cork(rng, pitch=700, hollow=.5, pan=0):
     """A cork, a capsule, a small stopper: a dry puff out of a hollow, the pitch jumps up."""
     n = samples(.12)
     t = np.arange(n) / SR

@@ -36,7 +36,9 @@ export function pendant(ctx, x, y, w, reach, on, { cone = 0.5, spread = 1.5 } = 
   if (on > 0) halo(ctx, x, y + w * 0.06, w * 0.9, P.g1, 0.6 * on, { flat: 0.5, grain: 0.3 });
 }
 
-const NAIL = matter('#dca682', '#ffe6c8', '#9c6348', '#ffffff');
+// So near the lit side of YOURS.skin fills the whole finger and you would look like somebody else: the same skin, deeper
+const NEAR_SKIN = matter('#925e40', '#bd8659', '#553328', '#f0bd88');
+const NAIL = matter('#b57f5f', '#e6bd98', '#7d4e3a', '#ffe6c8');
 /** Your thumb, giant, from behind, pressed on something. x, y = its tip, r = its half width, angle = where it points (0 = up) */
 export function thumb(ctx, x, y, r, angle, lamp, press = 0) {
   scaled(ctx, x, y, r / 100, (c) => {
@@ -44,7 +46,7 @@ export function thumb(ctx, x, y, r, angle, lamp, press = 0) {
     form(c, even([[-70, 40], [0, -30], [120, 40], [190, 420], [260, 900], [0, 900], [-60, 420]], 80, 0.5), null, (q) => { q.globalAlpha *= 0.4; q.fillStyle = '#070a26'; q.fill(); });
     const wide = 1 + 0.06 * press;
     const outline = even([[-98 * wide, 130], [-84 * wide, 34], [-42, -8], [0, -16], [42, -8], [84 * wide, 34], [98 * wide, 130], [92, 260], [108, 420], [122, 640], [130, 1500, 1], [-150, 1500, 1], [-128, 640], [-104, 420], [-90, 260]], 160, 0.5);
-    part(c, outline, YOURS.skin, near, { edge: 0.05, wrap: 0.4 });
+    part(c, outline, NEAR_SKIN, near, { edge: 0.05, wrap: 0.4 });
     part(c, even([[-58, 128], [-60, 60], [-36, 16], [0, 6], [36, 16], [60, 60], [58, 128], [0, 150]], 80, 0.5), NAIL, near, { edge: 0.07, wrap: 0.42 });
     for (const [y0, w] of [[290, 60], [318, 74], [348, 58]]) form(c, even([[-w, y0], [0, y0 + 12], [w, y0], [0, y0 + 7]], 40, 0.5), '#8a5338');
   }, angle);

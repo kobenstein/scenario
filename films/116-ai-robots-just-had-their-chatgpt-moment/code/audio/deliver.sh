@@ -5,7 +5,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; W=${F116W:-/tmp/f116}; P=/
 mkdir -p "$P/dl" "$P/music"
 cp "$W"/dl/vo-t*.mp3 "$W"/dl/vo-t*.json "$P/dl/"
 cp "$HERE"/{segments.json,timing.json,slots.json,clips.json,clips_cfg.json,sound_plan.json,subtitles.srt,subtitles.ass} "$P/"
-cp "$HERE"/music/cues.json "$HERE"/music/prompts.json "$P/music/"; cp "$W"/music/M?.mp3 "$P/music/"
+cp "$HERE"/music/prompts.json "$P/music/"; cp "$W"/music/M?.mp3 "$P/music/"
 cp "$W/fal_urls.txt" "$P/"
 ffmpeg -v error -y -i "$W/vo_only.wav" -c:a aac -b:a 160k "$P/vo_only.m4a"
 ffmpeg -v error -y -i "$W/vo_master.wav" -c:a aac -b:a 160k "$P/vo_master.m4a"

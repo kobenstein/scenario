@@ -56,7 +56,7 @@ export const footToIron = (next) => ({
     const from = resample(put(BARE, [-30 / 74, 17 / 74], 0, 1 / 74), FOOT.length);
     const to = put(FOOT, [-4 / 58, 33 / 58], 0, 1 / 58);
     flight(ctx, u, before, after, {
-      a: spot, b: goal, m: [880, 600, 530],
+      a: spot, b: goal, m: [880, 600, 530], edge: (r) => put(to, [0, 0], 0, r), // the new picture opens in the shape of the iron foot
       carrier(c, [x, y, r], v) {
         const there = clamp(v / 0.06) * (1 - lin(0.62, 0.8, v));
         if (there <= 0) return;
@@ -201,7 +201,7 @@ const footToBoards = (next) => ({
     const from = put(FOOT, [-4 / 58, 33 / 58], 0, 1 / 58);
     const to = resample(ROBOT_FOOT.map(([px, py]) => [((px - 23) * TALL) / 1000 / r2, ((py - 44) * TALL) / 1000 / r2 + 0.57]), FOOT.length);
     flight(ctx, u, before, after, {
-      a: ironSpot(t, s), b: goal, m: [820, 600, 470], edge: (r) => oval([0, 0], r * 1.1, r, 0, 90),
+      a: ironSpot(t, s), b: goal, m: [820, 600, 470], edge: (r) => put(from, [0, 0], 0, r), // the new picture opens in the shape of the foot
       carrier(c, [cx, cy, r], v) {
         const there = clamp(v / 0.16) * clamp((1 - v) / 0.03); // the words in the iron go slowly
         if (there <= 0) return;

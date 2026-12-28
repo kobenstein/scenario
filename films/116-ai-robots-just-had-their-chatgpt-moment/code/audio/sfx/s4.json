@@ -1,0 +1,156 @@
+{
+ "part": "s4", "from": 402.67, "to": 520.8, "seed": 1164,
+ "about": "From docs/geraeusche/s4.md, times from the picture and from the formulas of the scenes. The music of this part stands in F minor (C F G# G D# A#). One object carries it: the cuckoo clock that throws out robots, later the jars, later the plates.",
+ "cues": [
+  {"id": "4.01-nacht", "at": 402.67, "play": "crickets", "with": {"dur": 4.0}, "fade": [0.5, 0.7], "bed": true, "db": -21, "see": "the kitchen at night, two grains as big as boulders"},
+  {"id": "4.01-knopf", "at": "two@404.17-0.10", "play": "click_knob", "pan": -0.25, "db": -11, "see": "the left knob of the stove turns, the 1 lights up"},
+  {"id": "4.01-knopf2", "at": "clues@404.42-0.02", "play": "click_knob", "with": {"pitch": 690}, "pan": 0.25, "db": -11, "see": "the right knob, the 2 lights up"},
+  {"id": "4.01-licht", "at": "two@404.17+0.02", "play": "rim", "with": {"dur": 0.9, "peak": 0.06}, "hits": [0, 0.25], "notes": ["G#4", "C5"], "pan": [-0.25, 0.25], "db": -15, "see": "two numbers light up, one after the other"},
+
+  {"id": "4.02-falten", "at": 406.45, "play": "creak", "with": {"dur": 0.9, "pitch": 150, "tight": 0.45}, "pan": -0.3, "fade": [0.03, 0.15], "db": -15, "see": "the folds of the popcorn open into roofs and walls"},
+  {"id": "4.02-dach", "at": 406.52, "play": "knock", "with": {"material": "wood", "pitch": 300, "hard": 0.6, "ring": 0.8}, "hits": [0, 0.16, 0.3, 0.43, 0.55, 0.8], "gain": [-7, -6, -5, -4, -4, 0], "last": {"pitch": 165, "ring": 1.4}, "pan": [-0.55, -0.15], "room": "open", "db": -7, "see": "wall after wall snaps into place, the last one closes the factory"},
+
+  {"id": "4.03-pendel", "at": 407.5, "play": "tock", "with": {"pitch": 430}, "hits": [0.0, 0.6, 1.2, 1.7999999999999998, 2.4, 3.0, 3.5999999999999996, 4.2, 4.8, 5.3999999999999995, 6.0, 6.6, 7.199999999999999, 7.8, 8.4, 9.0, 9.6, 10.2, 10.799999999999999], "gain": [0, -2.5], "vary": 0.02, "pan": [-0.5, -0.4], "db": -16, "see": "the pendulum of the factory, sun and moon take turns"},
+  {"id": "4.03-schild", "at": 408.48, "play": "chain", "with": {"dur": 0.5, "peak": 0.4, "size": 0.8, "clasp_": 0.4}, "pan": 0.5, "db": -14, "see": "the sign comes down on its chains, still rolled up"},
+  {"id": "4.03-januar", "at": "january@408.71", "play": "cuckoo", "pan": -0.35, "room": "street", "wet": -5, "db": -6, "see": "the door flies open, the clock calls, a humanoid jumps out"},
+  {"id": "4.03-karton", "at": "january@408.71+0.74", "play": "carton_shut", "pan": 0, "db": -11, "see": "he lands in his carton, the flaps fall shut"},
+  {"id": "4.03-ausgeliefert", "at": "shipped@410.30", "play": "cuckoo", "pan": -0.35, "room": "street", "wet": -5, "db": -7, "see": "the second one"},
+  {"id": "4.03-karton2", "at": "shipped@410.30+0.74", "play": "carton_shut", "pan": 0.03, "db": -12, "see": "the second carton"},
+  {"id": "4.03-humanoid", "at": "humanoid@411.09", "play": "cuckoo", "pan": -0.35, "room": "street", "wet": -5, "db": -10, "see": "the third one, from here on only on the side"},
+  {"id": "4.03-rollo", "at": 411.78, "play": "cloth", "with": {"dur": 0.42, "peak": 0.22, "size": 1.5, "stiff": 0.6}, "pan": 0.5, "db": -12, "see": "the sign unrolls downwards, the rod at its lower edge swings"},
+  {"id": "4.03-rollostab", "at": 412.1, "play": "knock", "with": {"material": "wood", "pitch": 310, "hard": 0.4, "ring": 0.7}, "pan": 0.5, "db": -13, "see": "the rod stops the cloth"},
+  {"id": "4.03-rund", "at": "roughly@412.12", "play": "cuckoo", "pan": -0.35, "room": "street", "wet": -5, "db": -12, "see": "the fourth"},
+  {"id": "4.03-minuten", "at": "minutes@413.43", "play": "cuckoo", "pan": -0.35, "room": "street", "wet": -5, "db": -12, "see": "the fifth, exactly on time"},
+  {"id": "4.03-nacht", "at": "night@414.71", "play": "cuckoo", "pan": -0.35, "room": "street", "wet": -5, "db": -10, "see": "and one at night"},
+  {"id": "4.03-kartons", "at": "humanoid@411.09+0.74", "play": "carton_shut", "hits": [0, 1.03, 2.34, 3.62], "pan": [0, 0.08], "db": -15, "see": "the stack grows on"},
+
+  {"id": "4.04-schild", "at": 415.87, "play": "chain", "with": {"dur": 0.55, "peak": 0.3, "size": 0.8, "clasp_": 0.7}, "pan": 0.5, "db": -14, "see": "the sign turns over on its chains"},
+  {"id": "4.04-fuenf", "at": "five@416.09+0.05", "play": "cuckoo", "with": {"dur": 0.22}, "hits": [0, 0.32, 0.64, 0.96, 1.28], "gain": [0, -1.5, -1.5, -1, 0], "pan": -0.35, "room": "street", "wet": -5, "db": -7, "see": "five calls in a row, one robot per call"},
+  {"id": "4.04-kartons", "at": 416.88, "play": "carton_shut", "with": {"size": 0.85}, "hits": [0, 0.32, 0.64, 0.96, 1.28], "pan": [-0.05, 0.1], "db": -14, "see": "five cartons"},
+  {"id": "4.04-klein", "at": 416.69, "play": "cuckoo", "with": {"dur": 0.3, "size": 0.6}, "notes": ["F6", "D6"], "pan": 0.6, "db": -12, "see": "the small clock of a year ago calls once"},
+
+  {"id": "4.05-loch", "at": 418.15, "play": "air", "with": {"dur": 1.25, "peak": 0.62, "low": 70, "high": 330, "edge": 0.06}, "pan": [-0.2, 0.2], "room": "deep", "db": -13, "see": "into the dark hole in his head"},
+  {"id": "4.05-halle", "at": 419.3, "play": "room", "with": {"dur": 3.0, "kind": "shop"}, "fade": [0.5, 0.5], "bed": true, "db": -20, "see": "a hall full of bodies without a mind"},
+  {"id": "4.05-flackern", "at": 419.6, "play": "tube", "with": {"dur": 1.5, "tries": 3}, "pan": -0.35, "room": "hall", "wet": -5, "db": -16, "see": "the only disc flickers"},
+  {"id": "4.05-flug", "at": 421.3, "play": "scan", "with": {"dur": 0.62, "peak": 0.52, "note": "F4", "to": "C5"}, "pan": [-0.35, 0.15], "fade": [0.08, 0.03], "db": -14, "see": "the disc flies over to him"},
+  {"id": "4.05-ohr", "at": 421.9, "play": "disc_in", "with": {"note": "F3"}, "pan": 0.15, "room": "hall", "wet": -5, "db": -4, "see": "it snaps into his ear"},
+  {"id": "4.05-an", "at": 421.93, "play": "mind_on", "with": {"note": "F3", "dur": 1.3}, "pan": 0.15, "db": -10, "see": "the eye goes on"},
+
+  {"id": "4.06-raeume", "at": 422.28, "play": "knock", "with": {"material": "wood", "pitch": 190, "hard": 0.45, "ring": 1.2}, "hits": [0.22, 0.38, 0.54, 0.7], "gain": [-2, -1.5, -1, 0], "last": {"pitch": 145}, "pan": [-0.7, 0.7], "db": -7, "see": "four rooms drive up from below, one after the other"},
+  {"id": "4.06-schub", "at": 422.2, "play": "shove", "with": {"dur": 0.85, "peak": 0.35, "pitch": 95, "stop": 0}, "pan": [-0.5, 0.5], "fade": [0.05, 0.1], "db": -14, "see": "the wooden shafts"},
+  {"id": "4.06-rolle", "at": 423.35, "play": "roller", "with": {"dur": 1.9, "peak": 0.9}, "pan": -0.7, "wet": 0.15, "fade": [0.15, 0.3], "db": -16, "see": "a rolling pin over dough"},
+  {"id": "4.06-rad", "at": 423.6, "play": "pawl", "with": {"teeth": 13, "rate": 9, "size": 0.7, "stop": 0}, "pan": 0.25, "db": -17, "see": "a wheel in the workshop"},
+  {"id": "4.06-kaffee", "at": 424.2, "play": "pour", "with": {"dur": 1.4}, "pan": 0.7, "fade": [0.2, 0.3], "db": -17, "see": "coffee"},
+  {"id": "4.06-flecken", "at": 423.95, "play": "squelch", "with": {"size": 0.7}, "hits": [0, 0.42, 0.75, 1.22, 1.6], "gain": [0, -2, -1, -3, -1], "scatter": 0.7, "db": -12, "see": "stains slap onto the aprons"},
+
+  {"id": "4.07-stroeme", "at": 426.15, "play": "slosh", "with": {"dur": 1.6, "rate": 5, "of": "glass"}, "pan": [-0.4, 0.1], "fade": [0.15, 0.2], "db": -12, "see": "four streams run up into the disc"},
+  {"id": "4.07-ringe", "at": "robots@426.29+0.50", "play": "rim", "with": {"dur": 1.0, "peak": 0.06}, "hits": [0, 0.47, 0.7, 0.85], "notes": ["F4", "G#4", "C5", "F5"], "gain": [-3, -2, -1, 0], "pan": [-0.3, 0.3], "db": -9, "see": "ring after ring closes round the disc"},
+  {"id": "4.07-klick", "at": "robots@426.29+0.50", "play": "knock", "with": {"material": "metal", "pitch": 620, "hard": 0.5, "ring": 0.12}, "hits": [0, 0.47, 0.7, 0.85], "last": {"pitch": 930}, "pan": [-0.3, 0.3], "db": -11, "see": "and clicks into place"},
+
+  {"id": "4.08-tueren", "at": 428.1, "play": "shove", "with": {"dur": 0.6, "peak": 0.3, "pitch": 80, "stop": 0.3}, "pan": [0, 0.5], "db": -11, "see": "the rooms swing open like doors"},
+  {"id": "4.08-liegt", "at": 428.85, "play": "thud", "with": {"pitch": 56, "weight": 0.9, "hard": 0.35, "dust": 0.7, "material": "metal"}, "db": -6, "see": "the disc lies down in the sand"},
+  {"id": "4.08-teller", "at": 428.75, "play": "carousel", "with": {"dur": 2.7, "turn": [0.7, 2.1]}, "pan": [0, 0.1], "fade": [0.2, 0.35], "db": -11, "see": "the roundabout turns faster"},
+  {"id": "4.08-aufsprung", "at": 428.7, "play": "robot_step", "with": {"weight": 0.9, "ground": "sand", "joint": 0.6}, "hits": [0, 0.82, 1.1, 1.36], "pan": [-0.5, 0.5], "db": -10, "see": "robots jump on"},
+
+  {"id": "4.09-hebt", "at": 431.2, "play": "air", "with": {"dur": 1.0, "peak": 0.4, "low": 140, "high": 700, "edge": 0.15}, "pan": [0, -0.3], "db": -13, "see": "the disc lifts off"},
+  {"id": "4.09-klack", "at": "one@432.82-0.02", "play": "disc_in", "hits": [0, 0.52, 1.11, 1.53], "notes": ["F3", "F3", "F3", "F3"], "gain": [0, -0.5, -0.5, 0], "pan": [-0.7, 0.7], "db": -5, "see": "arm, dog, humanoid, cart: one brain clicks into all four"},
+  {"id": "4.09-an", "at": "bodies@434.21+0.14", "play": "mind_on", "with": {"note": "C4", "dur": 1.0}, "pan": 0.4, "db": -13, "see": "all four are awake"},
+
+  {"id": "4.10-muehe", "at": 435.5, "play": "servo", "with": {"dur": 1.15, "peak": 0.35, "low": 260, "high": 420, "stop": 0}, "pan": -0.6, "db": -14, "see": "the arm struggles with the jar"},
+  {"id": "4.10-glas", "at": 435.55, "play": "jar", "with": {"twist": 1.17, "size": 1.1}, "pan": -0.6, "db": -5, "see": "tin grinds on glass, then the lid pops"},
+  {"id": "4.10-funke", "at": "running@437.97-0.35", "play": "scan", "with": {"dur": 0.5, "peak": 0.38, "note": "C5", "to": "G#5"}, "pan": [-0.5, 0], "fade": [0.08, 0.05], "db": -14, "see": "what it has learned runs over to the others"},
+  {"id": "4.10-deckel", "at": "running@437.97+0.10", "play": "jar", "with": {"size": 0.85}, "hits": [0, 0.39, 0.92], "gain": [0, -1, 0], "last": {"size": 0.55}, "pan": [-0.15, 0.75], "db": -6, "see": "one lid after the other, nobody had to practise"},
+
+  {"id": "4.11-blatt", "at": "chasing@441.25-0.28", "play": "leaf", "with": {"dur": 0.2, "size": 0.9}, "hits": [0, 0.53, 1.17, 2.23, 3.11], "pan": 0.3, "db": -8, "see": "the body half of the flip book is thrown over"},
+  {"id": "4.11-blatt2", "at": "the@441.67-0.35", "play": "leaf", "with": {"dur": 0.2, "size": 1.15}, "hits": [0, 0.58, 1.2, 2.3, 2.98], "pan": 0.45, "db": -9, "see": "the task half"},
+  {"id": "4.11-ziegel", "at": 443.05, "play": "knock", "with": {"material": "stone", "pitch": 420, "hard": 0.5, "ring": 0.3}, "hits": [0, 0.13], "pan": 0.55, "db": -16, "see": "bricks on a rope"},
+  {"id": "4.11-eisen", "at": 444.05, "play": "quench", "with": {"dur": 0.5}, "pan": 0.55, "fade": [0.02, 0.2], "db": -17, "see": "an iron"},
+  {"id": "4.11-ei", "at": 444.75, "play": "fizz", "with": {"dur": 1.2}, "pan": 0.55, "fade": [0.03, 0.4], "db": -17, "see": "an egg in the pan"},
+  {"id": "4.11-eins", "at": 445.3, "play": "rim", "with": {"dur": 1.1, "peak": 0.06, "note": "F4"}, "pan": 0.4, "db": -13, "see": "ONE BRAIN stays the same on every page"},
+
+  {"id": "4.12-buch", "at": 446.25, "play": "paper", "with": {"dur": 0.6, "peak": 0.25, "size": 1.7, "stiff": 0.6}, "pan": [0.35, 0], "db": -9, "see": "the book falls"},
+  {"id": "4.12-scheibe", "at": 447.0, "play": "thud", "with": {"pitch": 62, "weight": 0.8, "hard": 0.45, "dust": 0.6, "material": "metal"}, "pan": 0.1, "db": -7, "see": "the disc is the roundabout again"},
+  {"id": "4.12-rasend", "at": 446.95, "play": "carousel", "with": {"dur": 3.5, "turn": [2.4, 3.6], "load": 1.3, "sand_": 0.6, "squeak": 0.2}, "pan": [0.05, 0.15], "fade": [0.2, 0.4], "db": -9, "see": "it races"},
+  {"id": "4.12-rennt", "at": 447.55, "play": "robot_step", "with": {"weight": 0.6, "ground": "sand", "joint": 0.4}, "hits": {"n": 8, "dur": 1.85, "ease": 0.92}, "last": {"weight": 0.9}, "pan": [0.85, 0.45], "db": -11, "see": "somebody runs up"},
+  {"id": "4.12-hecht", "at": 450.0, "play": "scoop", "with": {"size": 1.0}, "pan": 0.25, "db": -4, "see": "he grabs nothing and lands at full length in the sand"},
+  {"id": "4.12-absprung", "at": 450.3, "play": "air", "with": {"dur": 0.9, "peak": 0.42, "low": 120, "high": 600, "edge": 0.1}, "db": -12, "see": "everybody jumps off, the view rises"},
+
+  {"id": "4.13-sieben", "at": 450.4, "play": "carousel", "with": {"dur": 2.75, "turn": [0.6, 3.1], "load": 1.8, "sand_": 0.8, "squeak": 0}, "hits": [0, 0.3], "pan": [-0.5, 0.5], "fade": [0.25, 0.35], "db": -9, "see": "from above: six more roundabouts start"},
+  {"id": "4.13-start", "at": "nobody@450.84", "play": "knock", "with": {"material": "metal", "pitch": 240, "hard": 0.5, "ring": 0.3}, "hits": [0, 0.16, 0.32, 0.48, 0.64, 0.8], "scatter": 0.7, "db": -11, "see": "one after the other lets go"},
+
+  {"id": "4.14-waechst", "at": 452.95, "play": "air", "with": {"dur": 0.72, "peak": 0.62, "low": 90, "high": 520, "edge": 0.12}, "db": -11, "see": "the second popcorn swells towards us"},
+  {"id": "4.14-platzt", "at": 453.58, "play": "pop", "with": {"size": 3.0, "glass": 0}, "db": -3, "see": "the second clue"},
+  {"id": "4.14-bluete", "at": 454.25, "play": "crackle_open", "with": {"dur": 0.85}, "db": -13, "see": "it opens like a blossom"},
+  {"id": "4.14-uhr", "at": "clock@456.11", "play": "timer", "with": {"dur": 0.32, "rate": 11}, "hits": [0, 0.55], "pan": 0.35, "db": -9, "see": "the tomato clock moves, twice"},
+
+  {"id": "4.15-flug", "at": 456.95, "play": "air", "with": {"dur": 0.65, "peak": 0.3, "low": 160, "high": 900, "edge": 0.1}, "pan": [0.3, -0.2], "db": -14, "see": "over to the desk"},
+  {"id": "4.15-tippt", "at": 457.6, "play": "typing", "with": {"dur": 4.5, "rate": 6.5}, "pan": -0.5, "fade": [0.1, 0.1], "db": -14, "see": "a person types"},
+  {"id": "4.15-zeilen", "at": 457.65, "play": "ruled", "with": {"dur": 0.3}, "hits": [0, 0.55, 1.1, 1.65, 2.2, 2.75, 3.3, 3.85], "pan": 0.25, "db": -15, "see": "line after line, the sheet fills up"},
+  {"id": "4.15-uhr", "at": 457.6, "play": "timer", "with": {"dur": 4.35, "rate": 5}, "pan": 0.65, "db": -17, "see": "the kitchen clock runs"},
+  {"id": "4.15-klingelt", "at": "person@461.95", "play": "timer_bell", "with": {"dur": 0.4, "note": "F6"}, "pan": 0.65, "db": -9, "see": "the last line stands, the clock rings"},
+  {"id": "4.15-rollt", "at": 462.92, "play": "roll", "with": {"dur": 0.85, "peak": 0.3, "of": "wood", "pitch": 190, "turns": 4, "rough": 0.6}, "pan": [-0.45, -0.95], "db": -13, "see": "the chair rolls away"},
+  {"id": "4.15-scheibe", "at": 463.2, "play": "disc_in", "with": {"note": "G#3"}, "pan": -0.4, "db": -10, "see": "the disc takes the place"},
+  {"id": "4.15-schnell", "at": 463.67, "play": "ruled", "with": {"dur": 0.1}, "hits": {"n": 9, "dur": 0.72, "ease": 0.95}, "pan": 0.25, "db": -12, "see": "the same page, in no time"},
+  {"id": "4.15-fertig", "at": "alone@464.42", "play": "timer_bell", "with": {"dur": 0.17, "note": "F6"}, "pan": 0.65, "db": -11, "see": "done"},
+
+  {"id": "4.16-tische", "at": 465.5, "play": "tables", "with": {"dur": 1.02}, "pan": [0.4, 0.05], "db": -6, "see": "two endless tables are pushed edge to edge"},
+  {"id": "4.16-mond", "at": 467.5, "play": "glow", "with": {"dur": 2.2, "peak": 1.0, "breath": 0.2}, "notes": ["F2", "C3", "G#3"], "pan": 0.25, "room": "open", "fade": [0.4, 0.6], "db": -13, "see": "the moon rises"},
+
+  {"id": "4.17-teller", "at": 469.85, "play": "rim", "with": {"dur": 1.4, "peak": 0.4, "note": "C5"}, "pan": [0.1, -0.4], "db": -12, "see": "the moon becomes a plate"},
+  {"id": "4.17-linie", "at": 470.25, "play": "scan", "with": {"dur": 5.05, "peak": 4.6, "note": "F4", "to": "C5", "grain": 0.3}, "pan": [-0.7, 0.35], "fade": [0.3, 0.06], "db": -14, "see": "a line of light walks over the table"},
+  {"id": "4.17-blaetter", "at": 470.35, "play": "ruled", "with": {"dur": 0.09}, "hits": [0, 0.12, 0.24, 0.36, 0.48, 0.6, 0.72, 0.84, 1.5, 1.62, 1.74, 1.86, 1.98, 2.6, 2.72, 2.84, 2.96, 3.08, 3.7, 3.82, 3.94, 4.06, 4.18], "pan": [-0.6, 0.3], "db": -15, "see": "under it page after page fills up"},
+  {"id": "4.17-karte", "at": "thirty-six@475.29-0.04", "play": "card_down", "with": {"size": 1.2}, "pan": 0.05, "db": -5, "see": "the card: 36 SEC"},
+
+  {"id": "4.18-linie", "at": 476.86, "play": "scan", "with": {"dur": 1.5, "peak": 1.3, "note": "F4", "to": "C5", "grain": 0.3}, "pan": [-0.7, 0.4], "fade": [0.12, 0.05], "db": -13, "see": "the same line, quicker, over the upper table"},
+  {"id": "4.18-teller", "at": "april's@476.91+0.08", "play": "plate_down", "with": {"on": "cloth", "size": 0.9, "hard": 0.5, "settle": 0.35, "ring": 0.7}, "hits": [0, 0.27, 0.54, 0.81, 1.08], "pan": [-0.6, 0.35], "db": -7, "see": "five plates turn over"},
+  {"id": "4.18-karte", "at": "forty@478.78", "play": "card_down", "with": {"size": 1.2}, "pan": 0.4, "db": -6, "see": "the card: 40 SEC"},
+
+  {"id": "4.19-teller", "at": 479.73, "play": "plate_run", "with": {"dur": 1.6, "count": 46}, "pan": [-0.6, 0.75], "db": -6, "see": "46 plates, the table runs out of the picture"},
+  {"id": "4.19-karte", "at": 480.95, "play": "card_down", "with": {"size": 1.7}, "pan": 0.6, "db": -5, "see": "the card: 7 MIN"},
+
+  {"id": "4.20-zurueck", "at": 482.3, "play": "air", "with": {"dur": 1.1, "peak": 0.5, "low": 120, "high": 520, "edge": 0.08}, "db": -14, "see": "the view steps back"},
+  {"id": "4.20-code", "at": "code@482.96", "play": "key", "with": {"size": 0.7}, "hits": [0, 0.09, 0.18, 0.27], "pan": [-0.4, 0.3], "db": -12, "see": "brackets on the pages"},
+  {"id": "4.20-waesche", "at": "laundry@483.53-0.1", "play": "cloth", "with": {"dur": 0.28, "peak": 0.1, "size": 0.8, "stiff": 0.15}, "hits": [0, 0.09, 0.18, 0.27, 0.36], "pan": [-0.5, 0.5], "db": -11, "see": "folded shirts on the plates"},
+
+  {"id": "4.21-dunkel", "at": 487.3, "play": "air", "with": {"dur": 1.0, "peak": 0.55, "low": 60, "high": 220, "edge": 0}, "db": -14, "see": "everything goes dark"},
+  {"id": "4.21-mondlicht", "at": 488.25, "play": "scan", "with": {"dur": 1.95, "peak": 1.55, "note": "F4", "to": "G#5", "grain": 0.25}, "pan": [-0.95, 0], "fade": [0.4, 0.12], "db": -9, "see": "a strip of moonlight wanders over both tables"},
+  {"id": "4.21-steht", "at": "stand@489.99+0.08", "play": "rim", "with": {"dur": 1.8, "peak": 0.06, "note": "G#5"}, "pan": 0, "room": "open", "db": -7, "see": "and stands"},
+  {"id": "4.21-tag", "at": "stood@491.31", "play": "rim", "with": {"dur": 1.8, "peak": 0.06, "note": "G#4"}, "pan": 0.25, "db": -12, "see": "THE DAY CHATGPT ARRIVED"},
+
+  {"id": "4.22-durch", "at": 494.0, "play": "rim", "with": {"dur": 1.3, "peak": 0.42, "note": "D#5"}, "room": "deep", "wet": -3, "db": -12, "see": "through a plate into the depth"},
+  {"id": "4.22-luft", "at": 493.95, "play": "air", "with": {"dur": 1.1, "peak": 0.45, "low": 80, "high": 420, "edge": 0.05}, "db": -13, "see": "down between two tables as far as the horizon"},
+  {"id": "4.22-welle", "at": 495.11, "play": "light_wave", "with": {"dur": 1.25}, "pan": [-0.1, 0.25], "room": "open", "wet": 2, "db": -6, "see": "light runs along all the other plates, faster and farther"},
+
+  {"id": "4.23-schwenk", "at": 497.6, "play": "air", "with": {"dur": 0.6, "peak": 0.3, "low": 120, "high": 600, "edge": 0.1}, "pan": [0.3, -0.4], "db": -15, "see": "over to the ladder"},
+  {"id": "4.23-brett", "at": 498.6, "play": "cloth", "with": {"dur": 0.3, "peak": 0.2, "size": 0.8, "stiff": 0.8}, "pan": -0.4, "db": -17, "see": "a board starts to turn"},
+  {"id": "4.23-klack", "at": "robots@498.94", "play": "knock", "with": {"material": "wood", "pitch": 255, "hard": 0.6, "ring": 1.1}, "pan": -0.4, "db": -6, "see": "its golden side: ROBOTS"},
+  {"id": "4.23-stufe", "at": 499.93, "play": "big_step", "pan": -0.35, "db": -6, "see": "you climb onto the first step"},
+  {"id": "4.23-leiter", "at": 499.98, "play": "creak", "with": {"dur": 0.5, "pitch": 210, "tight": 0.5}, "pan": -0.35, "db": -14, "see": "the ladder gives a little"},
+  {"id": "4.23-turm", "at": 500.35, "play": "rumble", "with": {"dur": 2.6}, "pan": 0.2, "room": "deep", "fade": [0.8, 0.7], "db": -10, "see": "the view goes back: a cupboard as high as a tower"},
+  {"id": "4.23-ring", "at": "superintelligence@502.46", "play": "rim", "with": {"dur": 1.8, "peak": 0.06, "note": "C5"}, "pan": 0.3, "room": "sea", "db": -11, "see": "the ring at the very top"},
+
+  {"id": "4.24-ring", "at": 504.0, "play": "air", "with": {"dur": 0.75, "peak": 0.4, "low": 100, "high": 480, "edge": 0.1}, "db": -13, "see": "the ring comes down and is a table"},
+  {"id": "4.24-aermel", "at": 504.35, "play": "cloth", "with": {"dur": 0.5, "peak": 0.3, "size": 0.8, "stiff": 0.2}, "hits": [0, 0.12, 0.23, 0.33, 0.45, 0.55], "scatter": 0.6, "db": -14, "see": "six pairs of hands"},
+  {"id": "4.24-rolle", "at": 506.38, "play": "knock", "with": {"material": "wood", "pitch": 390, "hard": 0.45, "ring": 0.9}, "pan": -0.35, "db": -8, "see": "the rolling pin is laid down"},
+  {"id": "4.24-stift", "at": 506.5, "play": "pencil_down", "pan": -0.6, "db": -10, "see": "the pencil"},
+  {"id": "4.24-hammer", "at": 506.62, "play": "knock", "with": {"material": "metal", "pitch": 310, "hard": 0.5, "ring": 0.12}, "pan": -0.35, "db": -7, "see": "the hammer"},
+  {"id": "4.24-schluessel", "at": 506.74, "play": "knock", "with": {"material": "metal", "pitch": 880, "hard": 0.6, "ring": 0.3}, "pan": 0.35, "db": -8, "see": "the wrench"},
+  {"id": "4.24-schere", "at": 506.86, "play": "snip", "pan": 0.6, "db": -9, "see": "the scissors"},
+  {"id": "4.24-pinsel", "at": 506.98, "play": "knock", "with": {"material": "wood", "pitch": 720, "hard": 0.35, "ring": 0.6}, "pan": 0.35, "db": -11, "see": "the brush"},
+  {"id": "4.24-teller", "at": 507.54, "play": "plate_down", "with": {"on": "cloth", "size": 1.0, "hard": 0.35, "settle": 0.4, "ring": 0.8}, "hits": [0, 0.16, 0.32, 0.48, 0.64, 0.8], "scatter": 0.6, "db": -10, "see": "a plate for everybody"},
+
+  {"id": "4.25-still", "at": 509.3, "play": "air", "with": {"dur": 1.0, "peak": 0.5, "low": 60, "high": 240, "edge": 0}, "db": -14, "see": "everything goes dark round the empty place"},
+
+  {"id": "4.26-schiebt", "at": 510.39, "play": "slide", "with": {"dur": 0.75, "peak": 0.3, "size": 0.8}, "pan": [0.6, 0.05], "db": -10, "see": "your hand pushes a card onto the empty place"},
+  {"id": "4.26-klappt", "at": "then@511.52+0.05", "play": "leaf", "with": {"dur": 0.2, "size": 1.3}, "pan": 0.05, "db": -7, "see": "the card turns over: SUBSCRIBE"},
+  {"id": "4.26-an", "at": "subscribe@511.64+0.20", "play": "rim", "with": {"dur": 1.2, "peak": 0.06, "note": "C5"}, "pan": 0.05, "db": -12, "see": "it lights up"},
+
+  {"id": "4.27-muehle", "at": 513.3, "play": "pepper_mill", "with": {"dur": 2.05, "turns": 2.0}, "pan": [-0.1, 0.35], "db": -9, "see": "the mill grinds a film grain by grain over the grey shape"},
+
+  {"id": "4.28-kurbel", "at": "knowledge@516.28+0.1", "play": "pepper_mill", "with": {"dur": 0.42, "turns": 1.5}, "hits": [0, 0.62], "pan": 0.05, "db": -12, "see": "your hand tries the crank"},
+
+  {"id": "4.29-zettel", "at": 517.45, "play": "paper", "with": {"dur": 0.6, "peak": 0.3, "size": 0.9, "stiff": 0.4}, "pan": [0.35, 0], "db": -11, "see": "over to the note on the wall"},
+  {"id": "4.29-nadel", "at": "pinned@518.44+0.05", "play": "pin", "with": {"size": 1.2}, "db": -5, "see": "the pin goes in"},
+  {"id": "4.29-pendelt", "at": 518.62, "play": "paper", "with": {"dur": 0.6, "peak": 0.12, "size": 0.5, "stiff": 0.5}, "db": -16, "see": "the note swings on its pin"}
+ ]
+}

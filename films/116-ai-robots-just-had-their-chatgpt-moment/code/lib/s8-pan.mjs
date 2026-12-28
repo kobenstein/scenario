@@ -200,7 +200,7 @@ function mishaps(ctx, t, s) {
     personS(ctx, near[0], near[1], h, { ...other(1), t, ph, amp: 1, bow: 0.1, arms: 'none', l: 1, r: 0.3 });
     armTo(ctx, [near[0], near[1], h], other(1), [near[0] - 74, near[1] - 0.62 * h], { from: [-10, -752], bend: 1, pose: 'closed', lamp: low });
   }
-  if (look > W + 200) { // and one goes over the edge of the stage
+  if (look > W - 240) { // and one goes over the edge of the stage. The first heads of the crowd reach into the picture well before the robot does
     const tip = s.w('tipping') - 0.1;
     const h = 620;
     const x = kf(t, [[s.w('robots') - 0.4, EDGE - 560], [tip, EDGE - 26, (u) => u]]);

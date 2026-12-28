@@ -26,7 +26,9 @@ const beats = (s) => {
     share: said('10.36', 'share'), soon: said('10.36', 'soon'), list: said('10.37', 'waitlist'), pinned: said('10.37', 'pinned'), comment: said('10.37', 'comment'),
   };
 };
-const LAST = { h: 2.02, d: 3.62, yh: 340 }; // the camera of the last picture
+const MADE = { h: 2.02, d: 3.62, yh: 340 }; // the camera while the mill gives the corner its light
+const LAST = { h: 2.16, d: 4.36, yh: 340 }; // the camera of the last picture. So far back that table, note and SOON stay between x 770 and 1150: left and right of it YouTube lays its films
+const RESTS = 1.85; // seconds after the word “comment” at which the last picture stands still
 const F = 1100;
 /** 0..1 of the long way back along the table: it begins when the picture has arrived, and at “kitchen” all of the table is there */
 const back = (t, b) => { const u = lin(b.dawn + 1.1, b.kitchen + 0.2, t); return 0.4 * u + 0.6 * s2(u); };
@@ -38,14 +40,14 @@ function cameraAt(t, b) {
   }
   const path = [
     [b.will - 0.62, { h: WHOLE.h + 0.12, d: WHOLE.d + 0.2, yh: WHOLE.yh }], [b.will + 0.42, { h: 1.34, d: 0.8, yh: 372 }], [b.learn - 0.55, { h: 1.32, d: 0.76, yh: 372 }],
-    [b.learn + 0.25, LAST], [b.made + 0.55, LAST], [b.share + 0.3, { h: 1.3, d: 0.86, yh: 392 }], [b.list - 0.55, { h: 1.29, d: 0.83, yh: 392 }],
-    [b.list + 0.05, { h: 1.0, d: 1.05, yh: -20 }], [b.comment + 0.95, { h: 1.0, d: 1.02, yh: -20 }], [b.comment + 2.5, LAST],
+    [b.learn + 0.25, MADE], [b.made + 0.55, MADE], [b.share + 0.3, { h: 1.3, d: 0.86, yh: 392 }], [b.list - 0.55, { h: 1.29, d: 0.83, yh: 392 }],
+    [b.list + 0.05, { h: 1.0, d: 1.05, yh: -20 }], [b.comment + 0.55, { h: 1.0, d: 1.02, yh: -20 }], [b.comment + RESTS, LAST],
   ];
   const track = (of) => kf(t, path.map(([at, camera]) => [at, of(camera), s2]));
   // where the camera stands still the picture only comes nearer, so the houses can be kept as one picture. rest = that zoom, 0 = it moves
-  const [made, last] = [t >= b.learn + 0.25 && t <= b.made + 0.55, t >= b.comment + 2.5];
-  const rest = last ? 1 + 0.04 * lin(b.comment + 2.5, b.comment + 18, t) : made ? 1 : 0;
-  return { ...stage({ h: track((c) => c.h), d: Math.exp(track((c) => Math.log(c.d))), yh: track((c) => c.yh), f: F * (rest || 1) }), rest };
+  const [made, last] = [t >= b.learn + 0.25 && t <= b.made + 0.55, t >= b.comment + RESTS];
+  const rest = last ? 1 + 0.03 * lin(b.comment + RESTS, b.comment + 18, t) : made ? 1 : 0;
+  return { ...stage({ h: track((c) => c.h), d: Math.exp(track((c) => Math.log(c.d))), yh: track((c) => c.yh), f: F * (rest || 1) }), rest, stands: last ? LAST : MADE };
 }
 /** When the camera on its way back is `near` metres in front of the place z */
 function passes(z, near, b) {
@@ -305,8 +307,8 @@ function backdrop(ctx, S, t, b, flat) {
   if (!flat) for (let z = 26; z > -3; z -= z > 8 ? 2.4 : 1.2) if (z + S.d > 0.5) form(ctx, [S.pt(-CURB, 0, z), S.pt(CURB, 0, z), S.pt(CURB, 0, z - 0.03), S.pt(-CURB, 0, z - 0.03)], rgba('#5a4684', 0.35));
   for (const side of [-1, 1]) walls(ctx, S, side, sun, flat, lin(b.kitchen - 0.35, b.kitchen + 1.3, t));
 }
-/** The same as one kept picture on the camera of the last picture */
-const keptBackdrop = (b) => art('s10 backdrop', W, H, (c) => backdrop(c, stage({ ...LAST, f: F }), b.comment, b, false), 1.1);
+/** The same as one kept picture on one of the two cameras that stand still, MADE or LAST */
+const keptBackdrop = (b, camera) => art(`s10 backdrop ${camera.d}`, W, H, (c) => backdrop(c, stage({ ...camera, f: F }), b.comment, b, false), 1.1);
 const MOTES = (() => { const random = prng(311); return Array.from({ length: 90 }, () => ({ x: random() * 2100, y: random() * 760, r: 2 + 4.5 * random(), slow: 14 + 30 * random(), phase: 7 * random() })); })();
 /** Dust in the morning light, it drifts to the right and rises. a 0..1 = how much of it one sees */
 function motes(ctx, t, a) {
@@ -321,9 +323,9 @@ function motes(ctx, t, a) {
 /** The street with table and guests on camera S. flat = the same without any light, for the corner of 10.35 */
 function street(ctx, S, t, b, flat = false) {
   if (S.rest && !flat) {
-    const { rest, yh } = S;
-    ctx.drawImage(keptBackdrop(b), 960 - 960 * rest, yh - yh * rest, W * rest, H * rest);
-    const calm = lin(b.comment + 2.5, b.comment + 4.5, t);
+    const { rest, yh, stands } = S;
+    ctx.drawImage(keptBackdrop(b, stands), 960 - 960 * rest, yh - yh * rest, W * rest, H * rest);
+    const calm = lin(b.comment + RESTS, b.comment + RESTS + 2, t);
     if (calm > 0) halo(ctx, 960, yh - 140 * rest, 620, '#fff0c0', (0.22 + 0.16 * Math.sin(t * 0.9)) * calm, { grain: 0.4 }); // the light breathes
     motes(ctx, t, calm);
   } else backdrop(ctx, S, t, b, flat);
