@@ -1,12 +1,12 @@
 # Film 110 · Stand des Baus
 
-Stand 28.12.2026, 14:15. **Termin: Di 29.12., 17:00 (Lino). Der Endrender ist fertig, es fehlt die Freigabe von Lino zum Veröffentlichen.** **Konto B baut** (Branch `claude/project-thread-dz7r3k`). Alle zehn Teile haben Note 8 (`motion-kritik.md`), der Durchgang durch den ganzen Film ist repariert, Geräusche und Mischung stehen (−14,0 LUFS, −1,0 dBTP), die Modell-Sperre ist frei, 107 Nahtstellen sind geprüft. Verpackung in `../../verpackung/`, Fakten am 28.12. geprüft (`faktenstand.md`, am 29.12. drei Seiten noch einmal ansehen). Lehren: `LEHREN.md`. **Nichts ist hochgeladen.**
+Stand 28.12.2026, 16:50. **Hochgeladen und eingeplant: `7GOc4KleYNQ`, privat, Termin Di 29.12.2026, 17:00 Wien.** Lino hat am 28.12. auf der Karte freigegeben: „Ja, freigeben“. Thumbnail A, Playlist, Untertitel, Werbung mit sechs Pausen, Endscreen und Thumbnail-Test sind gesetzt und nach dem Neuladen abgelesen (`../../verpackung/studio-auftrag.md`). Zeile 90 in der Filmtabelle steht. Alle zehn Teile haben Note 8, die Modell-Sperre ist frei. Lehren: `LEHREN.md`. **Bitte nichts davon noch einmal setzen.**
 
-**Was noch kommt:** Lino schaut den Film an und gibt frei · drei Thumbnails von Lino (Drive, „#110 / 2 Thumbnails“) · Upload mit `tools/upload110.py` · Studio-Schritte nach `../../verpackung/studio-auftrag.md` · Pin-Kommentar um 17:02 nachsehen · Archiv, Filmtabelle, Belegung.
+**Was noch kommt:** am 29.12. früh drei Faktenpunkte (`faktenstand.md`) · 17:01 Kurs-Kommentar setzen und anpinnen (Konto B) · Kontrolle, Filmtabelle auf „online“ · Original nach Drive „1 Film“ (liegt in Stücken im Projektordner von Konto B, `film-110/master/`) und auf „Jakob - 6A“ · Belegung löschen, Archivzeile.
 
 **Weitermachen nach einem Abbruch:** Die Tabelle unten sagt, was steht. Die Notizen der Agenten liegen in `bau-notizen/`, die Berichte der Kritiker in `kritik/`, die Aufträge in `auftraege/`. Ein neuer Agent macht mit denselben Aufträgen dort weiter. Verbrauch: `../../verbrauch.md`.
 
-**Freigaben von Lino (27.12.):** Denkstufe high nur für diesen Film (REGELN §10). Skript und Hörfassung: „ok kannst den film bauen“ (13:22), der Text bleibt, wie er ist. **Die Veröffentlichung ist noch nicht freigegeben,** davor Lino fragen.
+**Freigaben von Lino (27.12.):** Denkstufe high nur für diesen Film (REGELN §10). Skript und Hörfassung: „ok kannst den film bauen“ (13:22), der Text bleibt, wie er ist. **Die Veröffentlichung hat Lino am 28.12. um 16:31 Uhr freigegeben.**
 
 | Teil | Zeilen | Zeit | Datei | Gebaut |
 |---|---|---|---|---|
