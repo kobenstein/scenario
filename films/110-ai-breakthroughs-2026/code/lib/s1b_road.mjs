@@ -203,7 +203,7 @@ function mailbox(ctx, cam, X, Z, i, flag, gold, t) {
 }
 /** The cloth of a flag: from … to along its pole, how wide. In metres */
 const FLAG = { low: 0.62, high: 0.96, wide: 0.52 };
-export const springTimes = (s) => { const from = s.w('found something') - 0.1; const to = s.w('one man') + 0.25; return { start: s.a, end: s.b, from, to, about: s.w('one man') - 0.12, men: s.w('four') + 0.1 }; };
+export const springTimes = (s) => { const from = s.w('found something') - 0.1; const to = s.w('one man') + 0.25; return { start: s.a, end: s.b, from, to, about: s.w('one man') - 0.12, men: s.w('one man') + 0.3 }; }; // the small line comes with the word "man"
 /** Where the golden flag of the first row is on the screen: four corners */
 const seen = (t, when) => { const u = lin(when.start, when.end, t); return camera({ ...VIEW, eye: [mix(VIEW.eye[0], -0.35, u), VIEW.eye[1] - 0.1 * u, VIEW.eye[2] - 2.3 * u] }); }; // we go on along the road, after the flags
 export const flagAt = (t, when) => { const cam = seen(t, when); const X = COL[chosen(0)] + 0.355; const [top, low] = [1.2 + FLAG.high, 1.2 + FLAG.low]; return [cam.put([X, top, -0.1]), cam.put([X + FLAG.wide, top, -0.1]), cam.put([X + FLAG.wide, low, -0.1]), cam.put([X, low, -0.1])].map(([x, y]) => [x, y]); };
