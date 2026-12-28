@@ -1,6 +1,6 @@
 // Place two, rows 4.23 and 4.24. Evening. People of all ages stand round the opening with their hands at their mouths and call into the dark: WHY? The letters hop down the stairs, get small and are gone.
 // This time something comes back. Golden and as high as a house: YES. The pencils stop, everybody looks at somebody else, and nobody can say why.
-import { blob, clamp, dress, form, glide, halo, limb, lin, memo, mix, mixHex, osc, personF, s2, scaled, sh, type, W, widthOf } from '../../../../bausatz/index.mjs';
+import { blob, clamp, dress, form, glide, halo, handShape, limb, lin, memo, mix, mixHex, osc, personF, s2, scaled, sh, shading, type, W, widthOf } from '../../../../bausatz/index.mjs';
 import { crowd, GOLD } from './look.mjs';
 import { ALL, arm, camera, H, way } from './s4a_parts.mjs';
 import { drawerRoom, viewAt, when as whenDrawn } from './s4a_quote.mjs';
@@ -34,31 +34,45 @@ function caller(ctx, one, t, { call, gold, glance, shrug, drop = 0, shout = 0 })
       return [mix(down[0], open[0], shrug), mix(down[1], open[1], shrug)];
     };
     for (const s of [-1, 1]) {
-      if (call > 0 && s === inner) continue;
-      arm(c, look, [s * 98, -768 - up], reach(s), { bend: s, rim: s, lit: 0.9, turn: shrug > 0 ? mix(Math.PI / 2, s > 0 ? -0.35 : Math.PI + 0.35, s2(lin(0, 0.8, shrug))) : null });
+      if (call > 0 && s === inner) cupped(c, look, inner, call);
+      else arm(c, look, [s * 98, -768 - up], reach(s), { bend: s, rim: s, lit: 0.9, turn: shrug > 0 ? mix(Math.PI / 2, s > 0 ? -0.35 : Math.PI + 0.35, s2(lin(0, 0.8, shrug))) : null });
     }
     personF(c, 0, 0, 1000, { look, hair: one.hair, t: t + one.x, back: 1, away: 1 - 0.62 * Math.max(glance, call), arms: 'none', turn: one.to * glance + inner * call, nod: mix((0.3 + 0.35 * shout) * call, -0.05, glance) - 0.2 * shrug, l: 0.9, r: 0.9, shade: 0.75 });
     form(c, (q) => blob(q, [[-134, -742], [-112, -806 - up], [-40, -838 - up * 0.6], [40, -838 - up * 0.6], [112, -806 - up], [134, -742], [96, -782], [0, -812], [-96, -782]]), look.coat[0], sh(0, -850 - up, 0, -770, look.coat[1], 0.75));
     dressUp(c, one.kind, look, warm);
-    if (call > 0) cupped(c, look, inner, call, t + one.x);
   }, inner * 0.05 * shout);
 }
 /** The arm towards the opening, its hand like half a funnel beside the mouth. call 0 = it hangs */
-function cupped(c, look, side, call, t) {
+function cupped(c, look, side, call) {
   const lift = s2(call);
-  const elbow = [side * mix(138, 178, lift), mix(-612, -652, lift)];
-  const forearm = mix(1.54, -2.0, lift); // from hanging down it swings out to the side and up to the mouth, seen for a right arm
-  const reach = mix(146, 158, lift);
-  const wrist = [elbow[0] + side * reach * Math.cos(forearm), elbow[1] + reach * Math.sin(forearm)];
-  const outline = limb([[side * 98, -768], elbow, wrist], [48, 45, 29]);
-  const outer = Math.max(...outline.map(([x]) => side * x));
-  form(c, outline, look.coat[0], sh(side * 60, -600, side * 150, -640, look.coat[2], 0.7), sh(side * (outer + 10), -700, side * (outer - 46), -680, look.coat[1], 0.9));
-  // the hand: fingers up and bent round the mouth like the wall of a funnel
-  scaled(c, wrist[0] + side * 24 * Math.cos(forearm), wrist[1] + 24 * Math.sin(forearm), 1.08, (q) => {
-    q.scale(side, 1);
-    q.rotate(forearm + Math.PI / 2 + 0.42 * lift);
-    form(q, (b) => blob(b, [[-17, 14], [17, 14], [27, -10], [25, -40], [11, -66], [-9, -72], [-14, -58], [-4, -38], [-10, -18], [-22, -12]]), look.skin[0], sh(38, -20, -2, -14, look.skin[1], 0.85), sh(-30, 20, 4, -4, look.skin[2], 0.5));
-  });
+  // the hand goes up and down close in front of the body. We stand behind, so half way the forearm points away from us and is short.
+  // Hanging it is exactly where arm() leaves it with the palm at [152, -458], so nothing jumps when that one takes over
+  const chest = 90 * Math.sin(Math.PI * lift) ** 2; // on its way it passes in front of the chest, hidden by the back
+  const between = ([ax, ay], [bx, by], inward = chest) => [side * (mix(ax, bx, lift) - inward), mix(ay, by, lift)];
+  const elbow = between([96.8, -612], [178, -652], 0);
+  const wrist = between([148.2, -479.7], [118, -802]);
+  const points = clamp((elbow[1] - wrist[1]) / 140, -1, 1); // 1 = fingers up, −1 = down, in between away from us
+  const far = Math.sign(points) * Math.max(0.15, Math.abs(points));
+  const hand = () => {
+    if (points < 0) { // still the hand of a hanging arm
+      const [px, py] = between([156.2, -459.2], [118, -780]);
+      c.save();
+      c.translate(px, py);
+      c.scale(1, -far);
+      handShape(c, look, 0, 0, side > 0 ? 1.2006 : Math.PI - 1.2006, side, 1, -1);
+      c.restore();
+    } else scaled(c, wrist[0] - side * 10 * lift, wrist[1] - 22 * lift, 1.08, (q) => { // fingers up and bent round the mouth like the wall of a funnel
+      q.scale(side, far);
+      form(q, (b) => blob(b, [[-17, 14], [17, 14], [27, -10], [25, -40], [11, -66], [-9, -72], [-14, -58], [-4, -38], [-10, -18], [-22, -12]]), look.skin[0], sh(38, -20, -2, -14, look.skin[1], 0.85), sh(-30, 20, 4, -4, look.skin[2], 0.5));
+    });
+  };
+  if (points > -0.8) hand(); // it is in front of the body, the sleeve is nearer to us
+  const outline = limb([[side * 98, -768], elbow, wrist], [48, 45, 30]);
+  const outer = side * Math.max(...outline.map(([x]) => side * x));
+  form(c, outline, look.coat[0], ...shading(look,
+    sh(side * 28, elbow[1] + 30, side * 138, elbow[1] - 50, look.coat[2], 0.8),
+    sh(outer + side * 8, elbow[1] - 40, outer - side * 46, elbow[1] + 6, look.coat[1], 0.9)));
+  if (points <= -0.8) hand();
 }
 /** What says from which time somebody is */
 function dressUp(c, kind, look, warm) {

@@ -50,9 +50,13 @@ Ausgang ist `(next) => next.wayIn`. Angaben in Pixeln bei 1920 × 1080:
 
 ## Stand
 - Alle 24 Zeilen stehen, Übergänge ohne Sprung. Geräusche in `docs/geraeusche/s4a.md`.
-- Geprüft: `pruefen.mjs` über den ganzen Teil in Ordnung. `pruefen.py`: 0 harte Schnitte, 0 Blitze, Helligkeit 84, Bewegung 1,18 und 4,9, Stillstand 0,2 %. Die sechs gemeldeten Sprünge sind schnelle Bewegung (Schulhof klappt zu, Vorhang geht auf), einzeln angesehen.
-- Wo die Kamera durch den Schulhof fährt (978,3 / 982,5 / 1013,4), liegen für 0,32 s beide Räume übereinander. Vorher sprang dort das Licht.
-- Zeit je Bild bei 1080p liegt an der Treppe über der Vorgabe von 250 ms: 450 bis 900 ms, in den drei Fahrten durch den Boden und den zwei Übergängen 1003,7 und 1036,8 bis 2,4 s. Teuer sind die großen körnigen Flächen des Raums. Wer dort spart, fängt bei `below`, `curtain`, `flap` und `above` in `lib/s4a_yard.mjs` an. Stehende Leute werden schon nur einmal gemalt (`standing` in `lib/s4a_stairs.mjs`).
+- Geprüft: `pruefen.mjs` über den ganzen Teil in Ordnung. `pruefen.py`: 0 harte Schnitte, 0 Blitze, Helligkeit 84, Bewegung 1,26 und 4,8, Stillstand 0,7 %. Die acht gemeldeten Sprünge sind schnelle Bewegung (Saum läuft durchs Bild, Schulhof klappt zu, Vorhang geht auf), einzeln angesehen.
+- Speicher: Vor `laid` oder vielen `drawImage` desselben Blatts immer `freeze(sheet(…))`. Ohne das kopiert jedes Netzfeld das ganze Bild, 4.07 → 4.08 brauchte so 7,9 GB für ein Bild.
+- Wo die Kamera durch den Schulhof fährt (978,4 / 982,5 / 1013,4 / 1036,7), läuft der Saum des Schulhofs vor der Linse durchs Bild (`passHem` in `lib/s4a_yard.mjs`, u 0 bis 1, in der Mitte deckt er alles zu). Dahinter wird der eine Raum gegen den anderen getauscht. Es wird immer nur ein Raum gemalt, das spart die teuersten Bilder.
+- 4.07 → 4.08: Eine Murmel rollt riesig vor der Linse vorbei (`nearMarble` in `lib/s4a_marbles.mjs`). Rechts von ihr liegt der Hof mit den Kindern, links von ihr der leere Hof.
+- 4.23: Jeder der vier Rufer schickt ein Zeichen aus dem Mund (`saysAt`), WHY? steht von etwa 1037,9 bis 1038,75 ganz über der Treppe, dann fällt Zeichen für Zeichen (`goesAt`).
+- Nach der Kritik Runde 1 umgebaut, Punkt für Punkt in `docs/kritik/s4a-1.md`.
+- Zeit je Bild bei 1080p liegt an der Treppe über der Vorgabe von 250 ms: 450 bis 900 ms (gemessen vor der Kritik, dort auch die Fahrten mit bis zu 2,4 s). Teuer sind die großen körnigen Flächen des Raums. Wer dort spart, fängt bei `below`, `curtain`, `flap` und `above` in `lib/s4a_yard.mjs` an. Stehende Leute werden schon nur einmal gemalt (`standing` in `lib/s4a_stairs.mjs`).
 - Die Gasse in 4.04 nicht schneller machen: Mit mehr als etwa 3 m je Sekunde flackern Gold und Schwarz am Bildrand.
 - 4.24 prüfen, sobald 4.25 steht: Der Übergang gehört dem nächsten Teil.
 - 924.39 allein mit CHUNKS=s3,s4a prüfen, sonst fehlt der Nachbar davor.

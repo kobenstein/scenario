@@ -1,6 +1,6 @@
 // Place two, rows 4.08 and 4.09: a chalk line with numbers runs across the yard, marbles stay where they like: 2, 3, 5, 7, 11, 13, 17. Riemann kneels at the edge, takes the yard by its hem and lifts it like a blanket.
 // Golden waves run underneath, and every marble lies exactly over the spot where all of them dip at once. Then the hem slips out of his hands and falls shut.
-import { blob, circlePts, clamp, form, glide, halo, lin, memo, mix, mixHex, orb, osc, personS, rgba, s2, scaled, sh, type, W } from '../../../../bausatz/index.mjs';
+import { blob, circlePts, clamp, form, freeze, glide, halo, lin, memo, mix, mixHex, orb, osc, personS, rgba, s2, scaled, sh, type, W } from '../../../../bausatz/index.mjs';
 import { crowd, GOLD, WHO } from './look.mjs';
 import { arm, camera, chalked, H, kneel, laid, shadowOn, sheet, way } from './s4a_parts.mjs';
 import { chalkFigure, chalkLine, figureWide } from './s4a_numbers.mjs';
@@ -254,7 +254,7 @@ export const comeDown = way(0.35, 1.0, (ctx, u, { before, after, t, next }) => {
   const x = mix(-r - 60, W + r + 60, lin(0.2, 0.86, u));
   const part = (from, to, draw) => { if (to <= from) return; ctx.save(); ctx.beginPath(); ctx.rect(from, -90, to - from, H + 180); ctx.clip(); draw(); ctx.restore(); };
   part(Math.max(-90, x), W + 90, () => marbles(ctx, t, next, { cam, here: 0, ground: (c) => {
-    const yard = sheet(0, before);
+    const yard = freeze(sheet(0, before)); // it is drawn in 952 pieces, unfrozen each of them copies the whole picture (8 GB)
     const still = 1 - s2(lin(0, 0.3, u)); // at first it also covers what lies beside the piece we saw
     if (still > 0) { c.save(); c.globalAlpha *= still; c.drawImage(yard, 0, 0); c.restore(); }
     laid(c, cam, yard, [mx - wide / 2, 0, mz - (wide * H) / W / 2], [wide, 0, 0], [0, 0, (wide * H) / W], { nu: 34, nv: 28 });

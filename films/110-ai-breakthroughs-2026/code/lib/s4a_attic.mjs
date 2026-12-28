@@ -277,7 +277,7 @@ export const apart = way(0.5, 1.15, (ctx, u, { before, after }) => {
   if (u >= 1) return after(ctx);
   const [cols, rows] = [16, 9];
   const [w, h] = [W / cols, H / rows];
-  const [old, fresh] = [sheet(0, before), sheet(1, after)];
+  const [old, fresh] = [freeze(sheet(0, before)), freeze(sheet(1, after))]; // drawn once for every tile, see freeze
   const list = [];
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
     const wait = clamp(0.62 * Math.hypot((i - 7) / 9, (j - 5) / 6.5) + 0.12 * Math.sin(i * 5.1 + j * 3.3)) * 0.6; // it begins at the keys in the middle
@@ -328,7 +328,7 @@ export const dive = way(LEAD, 1.15, (ctx, u, { after, before, t, s }) => {
   const from = viewAt(t, m);
   const v = s2(lin(0, 0.92, u));
   const cam = camera({ eye: [mix(from.eye[0], -1.85, v), Math.exp(mix(Math.log(from.eye[1]), Math.log(1.75), v)), mix(from.eye[2], 0.35, v)], at: [mix(from.look[0], -1.8, v), 0, mix(from.look[2], -0.1, v)], f: 1250 });
-  const live = sheet(2, after);
+  const live = freeze(sheet(2, after));
   const real = s2(lin(0.18, 0.95, u)); // 0 = flat on the floor, 1 = the room itself
   room(ctx, cam, t, s, {
     near: 1 - s2(lin(0, 0.6, u)),
