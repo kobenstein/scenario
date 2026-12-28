@@ -159,13 +159,13 @@ function forEverybody(ctx, t, s, away = null, steps = null) {
   round(backAt(t, s), 960, HORIZON);
   // the long shadow of basket and balloon falls towards us
   form(ctx, (q) => q.ellipse(x, 868, 420, 90, 0, 0, 7), null, (c) => halo(c, x, 868, 330, '#1c2c22', 0.85, { op: 'source-over', flat: 0.2 }));
-  const boarded = FOLK.filter((one) => (s.a + 0.2 + one.at - t) * one.speed <= -UP).length;
   const seats = [[1.5, WHO.kyra], [-1.55, crowd(4)], [-0.9, crowd(1)], [0.86, crowd(7)], [0.2, crowd(10)], [-0.3, crowd(13)], [1.2, crowd(16)], [-1.25, crowd(19)]];
-  const inside = seats.slice(0, Math.min(seats.length, 1 + Math.floor(boarded * 0.7)));
+  const over = FOLK.map((one) => s.a + 0.2 + one.at + UP / one.speed).sort((a, b) => a - b); // when each of them is over the rim. A little later somebody stands up behind it
+  const inside = seats.map(([px, who], i) => [px, who, i ? s2(lin(0, 0.4, t - over[Math.ceil(i / 0.7) - 1])) : 1]).filter(([, , up]) => up > 0);
   walkers(ctx, t, s, true);
   balloon(ctx, x, base, k, {
     t, sway, l: 0.35, r: 0.9, sun: '#fff4c4', flame: 0.35 + 0.2 * Math.sin(t * 3.1) ** 2 + 0.4 * strain, glow: 0.42, ladder: 3,
-    people: (c) => crew(c, t, inside.map(([px, who], i) => [px, who, { tall: i ? 1.7 : 1.62, turn: i ? -0.4 + 0.2 * (i % 4) : 0.6 }]), { l: 0.6, r: 0.8 }),
+    people: (c) => crew(c, t, inside.map(([px, who, up], i) => [px, who, { tall: mix(0.95, i ? 1.7 : 1.62, up), turn: i ? -0.4 + 0.2 * (i % 4) : 0.6 }]), { l: 0.6, r: 0.8 }),
   });
   walkers(ctx, t, s, false);
   const grip = [[1262 - 5 * strain + lift * 0.4, 812 - lift * 0.5 - 8 * strain], [1412 - 3 * strain + lift * 0.3, 858 - lift * 0.35 - 5 * strain]];

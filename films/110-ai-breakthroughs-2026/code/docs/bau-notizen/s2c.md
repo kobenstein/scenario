@@ -38,14 +38,17 @@ Quer: von unten 2.57, 2.62, 2.71, A.02 · von oben 2.60, 2.64, 2.76, A.05, A.10 
 ## Stand
 - Alle 33 Zeilen stehen, Kritik Runde 1 ist eingebaut (`docs/kritik/s2c-1.md`), Geräusche in `docs/geraeusche/s2c.md`. Offen: Note der Runde 2.
 - `lib/kyra.mjs` und `lib/balloon.mjs`: Aufrufe stehen im Kopf der Dateien.
-- Vorschau in fünf Stücken: a 583.23–605, b 605–640, c 640–660, d 660–685, e 685–716.58, danach mit `ffmpeg -f concat` zusammensetzen.
+- Nach der Schlussnote (`docs/kritik/s2c-2.md`) ausgebessert: `balloonToCaller` (Ring schließt, Telefon öffnet sich einmal als Kreis), `windowToWindow` (Kamera geht an Kyra vorbei), A.02 fährt zur Leiter.
+- Vorschau in fünf Stücken: a 583.23–605, b 605–640, c 640–678, d 678–700, e 700–716.58, danach mit `ffmpeg -f concat` zusammensetzen.
 
 ## Aufbau
 - Je Ort eine Datei `lib/s2c_<ort>.mjs`, `scenes/s2c.mjs` fügt nur zusammen. Gemeinsames in `lib/s2c_parts.mjs`.
 - **Helligkeit und Farbstimmung** eines Bildes: `graded(malen, { x, y, r, near, far })` über der Zeichenfunktion. `near` = Licht um (x, y), `far` = am Rand. Es liegt um die ganze Funktion, darum stimmen auch die Übergänge.
 - **Übergänge als Fahrt:** `sinking(lead, dur, { wide, rise })` geht hinunter oder hinauf (2.67, 2.74, A.08). Eigene Fahrten: `backToHer` durch ihre Scheibe, `wallToSill` an der Wand hinauf, `outOfTheRoom` rückwärts am Vorhang vorbei, `farFromTheHouse` vom Haus weg, `filmToPaper`, `intoTheDrawer`.
 - `farFromTheHouse` (A.01 → A.02): Land und Vordergrund zoomen getrennt (`steps.back`, `steps.front` in `forEverybody`). `HOUSE_X, HOUSE_Y, HOUSE_W` sagen, wo das alte Bild im neuen liegt: Wer das ferne Haus oder `eyeAt` ändert, prüft das nach.
-- **Fahrt:** 2.58 `zoom` in `ward`, 2.62 `pushAt`, 2.63 `eyeOf`, 2.68 `push`, A.02 `backAt`. `lampOn` und `eyeOf` rechnen die Fahrt für die Übergänge mit.
+- **Fahrt:** 2.58 `zoom` in `ward`, 2.62 `pushAt`, 2.63 `eyeOf`, 2.68 `push`, A.02 `backAt` und dazu `closeTo` (zur Leiter hin, ab „everybody“ wieder zurück). `lampOn` und `eyeOf` rechnen die Fahrt für die Übergänge mit.
+- 2.66 → 2.67: `beforeTheWindow` malt Kyra, Fensterbrett mit Telefon und Vorhang einzeln, `goingPast` schiebt sie an uns vorbei. `glassAt` sagt, wo das Fenster auf dem Schirm steht.
+- A.02: zehn Leute in `FOLK`, damit vor der Letzten mit dem Stock (685,55 an der Leiter) niemand mehr steht.
 - 2.74: `HUMS` (zwei Brummer), `OVER` (kippt), `CAUGHT` (Hand fängt es) in Sekunden ab dem Wort „rang“.
 - Ende: `cutAt(s)` in `s2c_files.mjs` = „checked“ + 0,71 s. Beim Schnitt liegt das Oval auf (1240, 380), 260 breit, wie `LOOP` in `s3_snow.mjs`; dazu kommt die Atmung der Filmkamera, die über den Schnitt weiterläuft.
 - Die letzten drei Mappen werden immer in einer Größe gemalt (`DRAWN_AT`) und skaliert, weil `folder()` bei 420 px je Meter die Zeichenart wechselt und springt.
