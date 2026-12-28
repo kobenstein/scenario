@@ -74,7 +74,7 @@ export function lamp(ctx, x, y, { a = 0.6, tone = '#3a3470', near = 180, far = 1
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(tone.slice(i, i + 2), 16));
   for (const [stop, share] of [[0, 0], [0.35, 0.4], [0.7, 0.84], [1, 1]]) fall.addColorStop(stop, `rgb(${[r, g, b].map((v) => Math.round(mix(255, v, share))).join(',')})`);
   ctx.fillStyle = fall;
-  ctx.fillRect(-x - 100, (-y - 100) / flat, W + 200, (H + 200) / flat);
+  ctx.fillRect(-x - W, (-y - H) / flat, 3 * W, (3 * H) / flat); // far over the edge: in a way the picture is often moved or made smaller
   ctx.restore();
 }
 /** Light that falls through an opening: a polygon, brightest at `from`, gone in grain at `to` */

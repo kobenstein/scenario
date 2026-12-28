@@ -286,7 +286,8 @@ export const sinkTimes = (s) => ({
 });
 const DIGITS = '1486203975518240639471052863917405826391748205';
 
-export function theSink(ctx, t, when, { lift = 1, glassOnly = false } = {}) {
+const dimmed = (ctx, a) => lamp(ctx, 900, 440, { a: 0.55 * a, tone: '#2f5560', near: 380, far: 1250 });
+export function theSink(ctx, t, when, { lift = 1, glassOnly = false, shade = 1 } = {}) {
   const { x, y, r } = SINK;
   const slow = lin(when.start, when.end, t);
   const z = 1 + 0.03 * slow + 0.05 * s2(lin(when.found, when.infinite, t));
@@ -355,7 +356,7 @@ export function theSink(ctx, t, when, { lift = 1, glassOnly = false } = {}) {
   }
   // your glass: it dips into the whirl and comes up to us
   const dip = s2(lin(when.fine - 0.62, when.fine - 0.02, t));
-  lamp(ctx, 900, 440, { a: 0.55, tone: '#2f5560', near: 380, far: 1250 });
+  dimmed(ctx, shade);
   if (dip > 0) glassFromAbove(ctx, t, when, dip);
 }
 const lifted = (t, when) => { const up = q4(lin(when.fine - 0.02, when.is + 0.12, t)); return { r: grow(104, 268, up), up }; };
@@ -398,7 +399,7 @@ export const overTheRim = way(0.55, 1.3, (ctx, u, { t, s, next, before }) => {
   // the kitchen sinks away under us
   placed(ctx, (c) => atTheTap(c, t, when), R / rim.r, [rim.x, rim.y], at);
   // the worktop comes from behind the rim, seen steeper and steeper
-  const show = (c) => { c.save(); c.translate(...at); c.scale(R / (r + 58), (R / (r + 58)) * flat); c.translate(-x, -y); endless(c); theSink(c, t, sinkTimes(next)); c.restore(); };
+  const show = (c) => { c.save(); c.translate(...at); c.scale(R / (r + 58), (R / (r + 58)) * flat); c.translate(-x, -y); endless(c); theSink(c, t, sinkTimes(next), { shade: 0 }); c.restore(); dimmed(c, s2(lin(0.1, 0.9, u))); }; // the shade belongs to the picture, not to the worktop, or its edges are seen
   const wide = grow(R, 2400, s2(lin(0.06, 0.5, u)));
   inside(ctx, (c) => c.ellipse(...at, wide, wide * flat, 0, 0, 6.29), show);
   ctx.save(); ctx.globalAlpha *= 1 - s2(lin(0.5, 0.8, u)); ctx.lineWidth = 11; ctx.strokeStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(...at, R, R * flat, 0, 0, 6.29); ctx.stroke(); ctx.restore();
