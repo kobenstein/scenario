@@ -1,6 +1,6 @@
 // Place two, rows 4.08 and 4.09: a chalk line with numbers runs across the yard, marbles stay where they like: 2, 3, 5, 7, 11, 13, 17. Riemann kneels at the edge, takes the yard by its hem and lifts it like a blanket.
 // Golden waves run underneath, and every marble lies exactly over the spot where all of them dip at once. Then the hem slips out of his hands and falls shut.
-import { blob, clamp, form, glide, halo, lin, memo, mix, mixHex, osc, personS, rgba, s2, scaled, sh, type, W } from '../../../../bausatz/index.mjs';
+import { blob, circlePts, clamp, form, glide, halo, lin, memo, mix, mixHex, orb, osc, personS, rgba, s2, scaled, sh, type, W } from '../../../../bausatz/index.mjs';
 import { crowd, GOLD, WHO } from './look.mjs';
 import { arm, camera, chalked, H, kneel, laid, shadowOn, sheet, way } from './s4a_parts.mjs';
 import { chalkFigure, chalkLine, figureWide } from './s4a_numbers.mjs';
@@ -89,28 +89,28 @@ function rolling(i, t, m) {
 function numberLine(ctx, cam, t, m) {
   const { ground: [deep] } = MOODS.morning;
   chalkLine(ctx, Array.from({ length: 24 }, (_, i) => { const [x, y, k] = cam.put(P(mix(-1.4, 24, i / 23))); return [x, y, k]; }), 0.035, { a: 0.95, seed: 5 });
-  for (let n = 0; n <= 22; n++) { // a tick for every number, long ones where a marble stays
-    const long = PRIMES.includes(n) ? 0.2 : 0.1;
-    const [a, b] = [cam.put(P(n, -long)), cam.put(P(n, long * 0.6))];
+  for (let n = 0; n <= 22; n++) { // a tick for every number
+    if (PRIMES.includes(n)) continue; // a tick under a marble would look like the tip of a balloon
+    const [a, b] = [cam.put(P(n, -0.1)), cam.put(P(n, 0.06))];
     chalkLine(ctx, [a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, a[2]], b].map(([x, y, k]) => [x, y, k]), 0.03, { a: 0.85, seed: n });
   }
   for (const [i, p] of PRIMES.entries()) { // its number, behind it on the ground
     const shown = s2(lin(START(i, m) + 0.55 + 0.045 * p, START(i, m) + 1.0 + 0.045 * p, t));
     if (shown <= 0) continue;
     const text = String(p);
-    const [bx, by, k] = cam.put(P(p, -0.42));
-    const size = Math.max(66, 0.33 * k);
+    const [bx, line, k] = cam.put(P(p));
+    const by = line - 0.235 * k; // so far behind the line that the marble does not cover it
+    const size = Math.max(58, 0.29 * k);
     const wide = figureWide(text);
     chalkFigure(ctx, ([u, v]) => [bx + (u - wide / 2) * size + (1 - v) * 0.12 * size, by - (1 - v) * size * 0.86, size], text, { to: shown * 0.999, wide: 0.15, a: 1 });
   }
   const sway = [-0.95, 0.1];
   const lit = s2(lin(m.order - 0.1, m.order + 0.4, t));
-  for (const [i, p] of PRIMES.entries()) {
-    const { n, d, turn, drop } = rolling(i, t, m);
-    if (drop < 1) continue;
+  const lying = PRIMES.map((p, i) => ({ i, ...rolling(i, t, m) })).filter(({ drop }) => drop >= 1);
+  for (const { n, d } of lying) shadowOn(ctx, cam, P(n, d), 0.22, sway.map((v) => v * 2), (c) => form(c, (q) => q.ellipse(0, -500, 480, 500, 0, 0, 7), deep), 0.6); // all shadows first, none of them lies on a marble
+  for (const { i, n, d, turn } of lying) {
     const [x, y, k] = cam.put(P(n, d));
     const r = 0.115 * k;
-    shadowOn(ctx, cam, P(n, d), 0.22, sway.map((v) => v * 2), (c) => form(c, (q) => q.ellipse(0, -500, 480, 500, 0, 0, 7), deep), 0.6);
     marble(ctx, x, y + r * 0.2, r, { kind: i, roll: turn, light: 1, gold: lit });
     if (lit > 0) halo(ctx, x, y - r * 0.6, r * 2.1, GOLD.light, 0.45 * lit * (1 + 0.15 * osc(t, 1, i, 0.8)));
   }
@@ -159,7 +159,7 @@ function riemann(ctx, cam, t, m, hem, up) {
   kneel(ctx, x, y, h, { ...WHO.riemann, flip: true, bow: 0.3 + pull - 0.1 * s2(back), t, nod: -0.55 + 0.3 * up, hands, rim: -1, lit: 1, shade: 0.5 });
 }
 /** Row 4.08 and 4.09 */
-export function marbles(ctx, t, s, { cam = viewAt(t, when(s)), ground = null, here = 1 } = {}) {
+export function marbles(ctx, t, s, { cam = viewAt(t, when(s)), ground = null, here = 1, slide = here } = {}) {
   const m = when(s);
   const lifted = s2(lin(m.guessed - 0.85, m.guessed + 0.35, t));
   const falls = lin(m.slip + 0.28, m.slip + 0.72, t);
@@ -167,11 +167,8 @@ export function marbles(ctx, t, s, { cam = viewAt(t, when(s)), ground = null, he
   above(ctx, cam, t, { mood: 'morning', bare: true });
   if (ground) { // on the way down from 4.07 there is no more to be seen than the ground and what rolls on it
     ground(ctx);
-    ctx.save();
-    ctx.globalAlpha *= here;
-    numberLine(ctx, cam, t, m);
-    ctx.restore();
-    if (here > 0) for (const [side, draw] of [[1, () => riemann(ctx, cam, t, m, hemLine(cam, t, 0), 0)], [-1, () => pourer(ctx, cam, t, m)]]) { ctx.save(); ctx.translate(side * 900 * (1 - here), 0); draw(); ctx.restore(); }
+    if (here > 0) numberLine(ctx, cam, t, m);
+    if (slide > 0 && here > 0) for (const [side, draw] of [[1, () => riemann(ctx, cam, t, m, hemLine(cam, t, 0), 0)], [-1, () => pourer(ctx, cam, t, m)]]) { ctx.save(); ctx.translate(side * 900 * (1 - slide), 0); draw(); ctx.restore(); }
     return;
   }
   const hem = hemLine(cam, t, Math.max(0, up));
@@ -188,7 +185,7 @@ export function marbles(ctx, t, s, { cam = viewAt(t, when(s)), ground = null, he
     if (a <= 0) continue;
     ctx.save();
     ctx.globalAlpha *= a;
-    ctx.drawImage(chalked(`name ${text}`, 620, 130, (c) => type(c, text, 610, 104, { size: 108, align: 'right' }), { density: 1.5, worn: 0.15 }), 1258, 652 + 106 * i, 620, 130);
+    ctx.drawImage(chalked(`name ${text}`, 620, 130, (c) => type(c, text, 610, 104, { size: 108, align: 'right' }), { density: 1.5, worn: 0.15 }), 1258, 516 + 98 * i, 620, 130);
     ctx.restore();
   }
   shut(ctx, t, m);
@@ -213,6 +210,32 @@ function shut(ctx, t, m) {
   form(ctx, [...low.map(([x, y]) => [x, y - 3]), ...low.map(([x, y]) => [x, y + 7]).toReversed()], '#ffc998');
   if (after > 0) halo(ctx, 960, edge + 6, 1100, '#ffc998', 0.4 * after, { flat: 0.12 });
 }
+/** A marble that fills the picture because it rolls past in front of the lens: thick glass, two twisted bands in it, small bubbles, a window in its shine */
+function nearMarble(ctx, x, y, r, roll) {
+  const [base, lit, dark] = ['#2f6fc4', '#bfe6ff', '#12245e'];
+  const ball = circlePts(x, y, r, 120);
+  form(ctx, ball, base, sh(x + r, y + r * 0.7, x - r * 0.2, y - r * 0.2, lit, 0.5), sh(x - r, y - r * 0.3, x + r * 0.1, y, dark, 0.85));
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, 6.2832);
+  ctx.clip();
+  for (const [phase, tone, alpha] of [[0, '#e9dcff', 0.75], [2.1, '#8fd8f4', 0.9], [4.2, '#1b3f8c', 0.9]]) {
+    const front = Math.cos(roll + phase);
+    if (front < -0.35) continue;
+    const c = Math.sin(roll + phase) * r * 0.92;
+    const w = (0.1 + 0.16 * Math.max(0, front)) * r;
+    form(ctx, (q) => blob(q, [[x + c * 0.2 - w * 0.2, y - r * 1.02], [x + c * 0.8 + w, y - r * 0.4], [x + c + w * 0.7, y + r * 0.25], [x + c * 0.3 + w * 0.2, y + r * 1.02], [x + c * 0.7 - w, y + r * 0.35], [x + c * 0.75 - w * 0.8, y - r * 0.3]]), rgba(tone, alpha), sh(x + c - w * 1.6, y, x + c + w, y, base, 0.8));
+  }
+  for (let i = 0; i < 9; i++) { // bubbles
+    const a = roll + i * 1.7;
+    if (Math.cos(a) < 0.1) continue;
+    const [bx, by, br] = [x + Math.sin(a) * r * 0.75, y + r * (((i * 0.37) % 1) * 1.4 - 0.7), r * (0.012 + 0.014 * ((i * 0.61) % 1))];
+    form(ctx, circlePts(bx, by, br, 20), rgba(lit, 0.6), orb(bx - br * 0.3, by - br * 0.3, br, '#ffffff', 0.9));
+  }
+  form(ctx, ball, null, orb(x + r * 0.5, y + r * 0.62, r * 0.75, '#ffd9b0', 0.6), sh(x - r * 1.02, y, x - r * 0.62, y, '#0a1440', 0.8));
+  ctx.restore();
+  form(ctx, (q) => blob(q, [[x + r * 0.18, y - r * 0.72], [x + r * 0.44, y - r * 0.68], [x + r * 0.62, y - r * 0.46], [x + r * 0.54, y - r * 0.38], [x + r * 0.36, y - r * 0.52], [x + r * 0.16, y - r * 0.6]]), rgba('#ffffff', 0.92));
+}
 /** From 4.07: we come down from above and tilt up. The yard with its rings of children is the ground under us, it wears off, and a line with marbles is left */
 export const comeDown = way(0.35, 1.0, (ctx, u, { before, after, t, next }) => {
   if (u <= 0) return before(ctx);
@@ -226,17 +249,18 @@ export const comeDown = way(0.35, 1.0, (ctx, u, { before, after, t, next }) => {
   const z = path(mz, low.look[2]);
   const turn = v * ((low.look[0] - low.eye[0]) / (low.look[2] - low.eye[2])); // it turns aside bit by bit, straight down that would be a jerk
   const cam = camera({ eye, at: [eye[0] + turn * (z - eye[2]), path(0, low.look[1]), z], f });
-  const yard = sheet(0, before);
-  const stays = 1 - s2(lin(0.42, 0.86, u));
-  marbles(ctx, t, next, { cam, here: s2(lin(0.5, 1, u)), ground: (c) => {
-    if (stays <= 0) return;
-    c.save();
-    c.globalAlpha *= stays;
+  // a marble rolls past close to the lens. In front of it lies the yard with the children, behind it the empty yard with the line: the two never show through each other
+  const r = 800;
+  const x = mix(-r - 60, W + r + 60, lin(0.2, 0.86, u));
+  const part = (from, to, draw) => { if (to <= from) return; ctx.save(); ctx.beginPath(); ctx.rect(from, -90, to - from, H + 180); ctx.clip(); draw(); ctx.restore(); };
+  part(Math.max(-90, x), W + 90, () => marbles(ctx, t, next, { cam, here: 0, ground: (c) => {
+    const yard = sheet(0, before);
     const still = 1 - s2(lin(0, 0.3, u)); // at first it also covers what lies beside the piece we saw
     if (still > 0) { c.save(); c.globalAlpha *= still; c.drawImage(yard, 0, 0); c.restore(); }
     laid(c, cam, yard, [mx - wide / 2, 0, mz - (wide * H) / W / 2], [wide, 0, 0], [0, 0, (wide * H) / W], { nu: 34, nv: 28 });
-    c.restore();
-  } });
+  } }));
+  part(-90, Math.min(W + 90, x), () => marbles(ctx, t, next, { cam, here: 1, slide: s2(lin(0.5, 1, u)), ground: () => {} }));
+  nearMarble(ctx, x, H / 2 + 30, r, (x / r) * 0.9 + 0.8);
   return null;
 });
 /** Into 4.10: the slit opens again, and this time we look out from the very bottom */

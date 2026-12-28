@@ -1,5 +1,5 @@
 // Place two, rows 4.21 and 4.22. The golden step from exactly the side is one level line, and it moves with his voice. His words appear above it as he says them. On „human understanding" it gets dark below.
-// Then the line is the edge of the lowest step again: on every step somebody sits bent over a board and draws the step he sits on. One has been at it so long that his beard hangs down two steps.
+// Then the line is the edge of the lowest step again: on every step somebody sits bent over a board and draws the step he sits on. One has been at it so long that his beard lies in a heap round his shoes.
 import { blob, circlePts, clamp, form, glide, halo, limb, lin, mix, mixHex, orb, osc, personS, rgba, s2, scaled, sh, type, W, widthOf } from '../../../../bausatz/index.mjs';
 import { crowd, GOLD } from './look.mjs';
 import { ALL, arm, box, camera, H, shadowOn, turnBy, way } from './s4a_parts.mjs';
@@ -94,7 +94,7 @@ const SEATS = [[0, 1.0, 31], [1, -1.5, 12], [2, 0.7, 23], [3, -1.7, 5], [4, 0.6,
 /** Somebody on a folding stool, bent over a board on the knees, drawing. Units of a body, feet at 0. write = phase of the pencil */
 function drawer(c, who, t, { beard = 0, warm = 1, stop = 0, bend = 0.4 } = {}) {
   const { look, hair } = crowd(who);
-  const lamp = { ...look, coat: [mixHex(look.coat[0], '#1d3a46', 0.35), '#ffcf8a', look.coat[2]] };
+  const lamp = { ...look, ...(beard ? { hair: '#aeb7c6' } : null), coat: [mixHex(look.coat[0], '#1d3a46', 0.35), '#ffcf8a', look.coat[2]] };
   c.lineWidth = 15; // the stool
   c.lineCap = 'round';
   for (const [a, b] of [[[-130, 0], [60, -258]], [[60, 0], [-130, -258]]]) { c.strokeStyle = '#3b4a54'; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); }
@@ -103,10 +103,14 @@ function drawer(c, who, t, { beard = 0, warm = 1, stop = 0, bend = 0.4 } = {}) {
   const bent = (p) => { const [x, y] = turnBy(p, bend, [0, -474]); return [x - 30, y + 214]; }; // where a point of the standing body is now
   arm(c, lamp, bent([14, -764]), [330 + write[0], -432 + write[1]], { far: true, bend: 1, rim: 1, lit: warm });
   personS(c, 0, 0, 1000, { look: lamp, hair, t: t + who, sit: 1, bow: bend, nod: -0.75 + 0.2 * osc(t, 1, who, 1.7), arms: 'none', l: 0.12, r: warm, shade: 0.85, front: 1 });
-  if (beard) { // it hangs from the chin over the knees and down
-    const sway = 12 * Math.sin(t * 1.3);
-    form(c, (q) => blob(q, [[156, -668], [214, -650], [292, -560], [392, -350], [430, -60], [470 + sway, 420], [440 + sway, 820, 1], [404 + sway, 420], [340, -30], [270, -330], [186, -540]]), '#cfd3dc', sh(480, -500, 300, -300, '#fff2d8', 0.85), sh(200, 0, 340, 0, '#5a6c80', 0.7));
-    for (let i = 0; i < 4; i++) { c.strokeStyle = '#8a97a8'; c.lineWidth = 4; c.beginPath(); c.moveTo(222 + i * 18, -570 + i * 60); c.quadraticCurveTo(380 + i * 10, -200, 420 + i * 10 + sway, 420 + 60 * i); c.stroke(); }
+  if (beard) { // it grows from cheeks and chin, lies in his lap, falls over his knees and lies in a heap round his shoes
+    const sway = 7 * Math.sin(t * 1.3);
+    const shine = [sh(420, -560, 220, -380, '#fff2d8', 0.85), sh(60, 0, 230, 0, '#5a6c80', 0.65)];
+    form(c, (q) => blob(q, [[40, -12], [96, -78], [210, -112], [340, -104], [452, -64], [520, -14], [470, 10], [300, 16], [110, 14]]), '#bcc4d0', ...shine);
+    form(c, (q) => blob(q, [[156, -648], [186, -606], [214, -594], [252, -604], [276, -548], [266, -460], [304, -392], [360 + sway, -310], [380 + sway, -160], [406, -40], [300, -20], [200, -30], [214 + sway, -190], [204, -300], [144, -380], [140, -480], [146, -580]]), '#ccd2dc', ...shine);
+    c.strokeStyle = '#8f9caf';
+    c.lineWidth = 5;
+    for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(166 + i * 17, -576 + 5 * Math.abs(i - 3)); c.bezierCurveTo(158 + i * 19, -470, 190 + i * 24, -380, 232 + i * 24 + sway, -270); c.bezierCurveTo(250 + i * 24 + sway, -180, 220 + i * 34, -100, 170 + i * 56, -18); c.stroke(); }
   }
   form(c, [[210, -372], [452, -470], [470, -450], [228, -350]], '#e8dcc0', sh(470, -470, 260, -360, '#fff7e0', 0.8)); // the board and on it the step
   arm(c, lamp, bent([-10, -762]), [372 + write[0], -452 + write[1]], { bend: 1, rim: 1, lit: warm, held: (q, [px, py]) => form(q, limb([[px - 8, py + 14], [px + 26, py - 62]], [5, 5], 8), '#f0c89a') });

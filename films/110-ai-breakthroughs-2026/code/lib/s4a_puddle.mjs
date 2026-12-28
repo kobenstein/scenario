@@ -128,15 +128,16 @@ function student(c, t, p) {
   if (long > 1) form(c, (q) => blob(q, [[-80, -520], [70, -520], [104, -330, 1], [112 - trail * 0.4, -292 + long * 0.5], [92 - trail * 0.6, -262 + long, 1], [-20 - trail, -250 + long + flap * 0.4], [-128 - trail * 1.7, -262 + long * (1 - 0.3 * air) - 24 * air + flap, 1], [-120 - trail * 0.7, -330]]), mixHex(look.coat[0], look.coat[2], 0.32), sh(130, 0, 20, -60, look.coat[1], 0.75), sh(-160 - trail, 0, -30, -80, look.coat[2], 0.8));
   personS(c, 0, 0, 1000, { look, hair, t, ph, amp: mix(1, 0, stop), bow: Math.max(0, lean), lean: lean < 0 ? -lean * 2 : 0, nod: 0.1 + 0.15 * air, turn: mix(1, 0.35, stop), arms: 'none', wind: 0.5 * air + 0.3 * (1 - stop), l: 0.18, r: 1, shade: 0.8 });
   if (long > 1) form(c, (q) => blob(q, [[-96, -470], [20, -470], [96, -400], [88 - trail * 0.3, -300 + long * 0.4], [30 - trail * 0.5, -262 + long * 0.92, 1], [-60 - trail, -256 + long * 0.94 + flap * 0.4], [-122 - trail * 1.5, -276 + long * (0.94 - 0.3 * air) - 20 * air + flap, 1], [-116 - trail * 0.6, -350]]), look.coat[0], sh(104, 0, 40, -30, look.coat[1], 0.7), sh(-150 - trail, 0, -50, -60, look.coat[2], 0.75));
-  // the notebook, held under the near arm. In the last jump it goes round with the hand
-  const palm = round(near, 1.095 + spin, mix(227, 266, row));
+  // the notebook, held under the near arm. In the last jump it swings along below the shoulder, only the far arm goes all the way round: his face stays free
+  const sways = 0.85 * Math.sin(spin) * row;
+  const palm = round(near, 1.095 + sways, mix(227, 266, row));
   const thick = 20 + 27 * old;
   arm(c, look, near, palm, {
     bend: 1, rim: 1, lit: 1,
     held: (q, [px, py]) => {
       q.save();
       q.translate(px, py);
-      q.rotate(spin - 0.24);
+      q.rotate(sways - 0.24);
       form(q, box(-104, -thick / 2, 190, thick), '#efe3c6', sh(86, 0, -20, 0, '#fff8e6', 0.8), sh(0, thick, 0, -thick / 3, '#8f7a8c', 0.7));
       for (let y = -thick / 2 + 8; y < thick / 2 - 4; y += 9) form(q, box(-100, y, 184, 2.5), '#b5a294');
       for (const side of [-1, 1]) form(q, box(-110, side * (thick / 2) - 5, 202, 10), '#8d2f58', sh(92, 0, 0, 0, '#ffb6c0', 0.6));

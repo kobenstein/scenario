@@ -85,7 +85,7 @@ export function books(ctx, t, s) {
   }
   // you, from behind, with your head on one side
   const tilt = 0.2 + 0.05 * osc(t, 1, 2, 2.4) + 0.05 * s2(lin(m.better - 0.3, m.better + 0.3, t));
-  const [bx, by, h] = [1398, 1560, 1330];
+  const [bx, by, h] = [1168, 1560, 1330]; // so near that your hand lies on the lump
   const k = h / 1000;
   form(ctx, (c) => blob(c, [[bx - 380, 1200], [bx - 330, 760], [bx - 250, 640], [bx - 210, 470], [bx - 90, 420], [bx - 10, 520], [bx + 10, 700], [bx + 120, 1200]]), rgba('#07100f', 0.42)); // his shadow on the books
   ctx.save();
@@ -95,7 +95,7 @@ export function books(ctx, t, s) {
   personF(ctx, bx, by, h, { ...WHO.you, t, back: 1, arms: 'none', lean: -30, turn: -0.75, nod: 0.25 + 0.2 * osc(t, 1, 5, 2), l: 0.5, r: 1, shade: 0.7 });
   scaled(ctx, bx, by, k, (c) => { // one hand is on its way to the lump, the other holds on to the board
     const touch = s2(lin(m.old - 0.6, m.old + 0.3, t));
-    arm(c, WHO.you.look, [-112, -766], [mix(-250, -356, touch), mix(-600, -820, touch) + 10 * Math.sin(t * 1.9)], { bend: -1, rim: 1, lit: 0.7 });
+    arm(c, WHO.you.look, [-112, -766], [mix(-206, -372, touch), mix(-560, -836, touch) + 16 * Math.sin(t * 1.9) * touch], { bend: -1, rim: 1, lit: 0.7 });
     arm(c, WHO.you.look, [96, -766], [212, -560], { bend: 1, rim: 1, lit: 1 });
   });
   ctx.restore();
@@ -108,6 +108,7 @@ const CELL = 0.92; // half a diagonal of a lozenge
 const STOPS = [[-4.6, 0], [-3.05, 1], [-1.5, 2], [-0.05, 3]]; // where you stand when something stays behind: 1 boots, 2 hood, 3 coat
 const GOLDEN = [1.84, 1.38];
 const HOLDS = { '-4,1': 'boots', '-2,1': 'hood', '0,1': 'coat' };
+const BEHIND = ['1,2', '1,0']; // the compartments behind head and hips of the shadow
 const purple = { base: '#4d2a4c', lit: '#c98a8e', dark: '#1c0f26', hole: '#140a1c' };
 function lozenge(ctx, cam, i, j, t, m, gold) {
   const [x, y] = [i * CELL, 1.38 + (j - 1) * CELL];
@@ -117,12 +118,13 @@ function lozenge(ctx, cam, i, j, t, m, gold) {
   const warm = clamp(1.25 - Math.hypot(x - GOLDEN[0], (y - GOLDEN[1]) * 0.8) / 5.2);
   const round = (v) => Math.round(v * 12) / 12;
   cam.face(ctx, corner(0.985), mixHex(purple.base, '#d08a62', round(0.6 * warm * gold)), cam.sh([x + CELL, y, 0], [x - CELL * 0.6, y, 0], purple.lit, 0.35 + 0.5 * warm), cam.sh([x - CELL, y - 0.4, 0], [x, y, 0], purple.dark, 0.7));
-  cam.face(ctx, corner(0.86), purple.hole);
+  const empty = BEHIND.includes(`${i},${j}`); // nothing lies in there, only the golden light: against it the shadow keeps its head
+  cam.face(ctx, corner(0.86), empty ? mixHex(purple.hole, '#c47f50', round(0.9 * warm * gold)) : purple.hole, empty ? cam.sh([x - CELL * 0.8, y + 0.5, 0], [x + 0.2, y, 0], purple.hole, 0.7) : null);
   // two inner sides that we can see: the left ones and the lower ones catch the golden light
   cam.face(ctx, [[x - CELL * 0.86, y, 0], [x, y - CELL * 0.86, 0], [x, y - CELL * 0.7, -0.55], [x - CELL * 0.7, y, -0.55]], mixHex('#2c1730', '#e09a5c', round(0.72 * warm * gold)), cam.sh([x, y, -0.6], [x - 0.3, y - 0.4, 0], purple.hole, 0.8));
   cam.face(ctx, [[x - CELL * 0.86, y, 0], [x, y + CELL * 0.86, 0], [x, y + CELL * 0.7, -0.55], [x - CELL * 0.7, y, -0.55]], mixHex('#25122b', '#b36f52', round(0.5 * warm * gold)), cam.sh([x, y, -0.6], [x - 0.3, y + 0.4, 0], purple.hole, 0.8));
   const at = cam.put([x, y - 0.24, -0.06]);
-  if (i === 2 && j === 1) return;
+  if ((i === 2 && j === 1) || empty) return;
   const what = HOLDS[`${i},${j}`];
   const [taken, left] = what ? gone(what, t, m) : [0, 0];
   if (taken < 1) scaled(ctx, at[0], at[1] - 40 * taken, k, (c) => blackRoll(c, warm * gold, i * 7 + j, taken));
@@ -187,7 +189,7 @@ export function lozenges(ctx, t, s, { dust = 0 } = {}) {
   // where you are
   const T0 = moments(m);
   const stop = (n) => STOPS[n][0];
-  const walk = [[m.b - 0.5, stop(0) + 0.5], [T0[1] - 0.24, stop(1) - 0.55], [T0[1] + 0.05, stop(1) - 0.5], [T0[2] - 0.24, stop(2) - 0.5], [T0[2] + 0.05, stop(2) - 0.45], [T0[3] - 0.2, stop(3) - 0.38], [T0[3] + 0.05, stop(3) - 0.35], [m.not + 0.05, 1.22], [m.e + 1, 1.24]];
+  const walk = [[m.b - 0.5, stop(0) + 0.5], [T0[1] - 0.24, stop(1) - 0.55], [T0[1] + 0.05, stop(1) - 0.5], [T0[2] - 0.24, stop(2) - 0.5], [T0[2] + 0.05, stop(2) - 0.45], [T0[3] - 0.2, stop(3) - 0.38], [T0[3] + 0.05, stop(3) - 0.35], [m.not + 0.05, 1.5], [m.e + 1, 1.52]];
   const x = glide(t, walk);
   const speed = Math.abs(glide(t + 0.05, walk) - x) / 0.05;
   const state = t < T0[1] ? 0 : t < T0[2] ? 1 : t < T0[3] ? 2 : 3;
@@ -205,13 +207,14 @@ export function lozenges(ctx, t, s, { dust = 0 } = {}) {
   const grabs = T0.slice(1).findIndex((at) => Math.abs(t - at + 0.1) < 0.42);
   const reach = grabs >= 0 ? s2(1 - Math.abs(t - T0[grabs + 1] + 0.1) / 0.42) : 0;
   const passes = s2(lin(m.not - 0.1, m.not + 0.25, t)) * (1 - back); // the hand goes through the gold
-  const wipe = Math.sin(clamp((t - m.not - 0.1) / 1.3) * Math.PI * 3) * passes;
+  const through = (at) => (1 - Math.cos(clamp((at - m.not - 0.02) / 1.5) * Math.PI * 3)) / 2; // in on the left, out on the right, back, and through once more
   const clothes = (n) => (n === 3 ? SHADOW.look : n === 0 ? WHO.you.look : { ...BARE.look, shoe: '#c98f6e' });
   const fades = s2(lin(T0[3] - 0.04, T0[3] + 0.3, t)); // the colour goes out of it, only the shadow is left
   const alpha = mix(1, 0.88, s2(lin(T0[3] + 0.3, m.not + 0.5, t)));
-  const [gx, gy] = cam.put([GOLDEN[0], GOLDEN[1] - 0.2, 0.1]);
+  const [gx, gy, gk] = cam.put([GOLDEN[0], GOLDEN[1] - 0.2, 0.1]);
   const to = ([sx, sy]) => [(sx - px) / (h / 1000), (sy - py) / (h / 1000)];
-  const target = passes > 0 ? to([mix(px + 200, gx + 50 * wipe, passes), mix(py - 0.6 * h, gy + 30 * wipe, passes)]) : null;
+  const handAt = (at) => { const v = through(at); return [gx + mix(-0.5, 0.27, v) * gk, gy + (0.12 - 0.26 * Math.sin(Math.PI * v)) * gk]; };
+  const target = passes > 0 ? to([mix(px + 200, handAt(t)[0], passes), mix(py - 0.6 * h, handAt(t)[1], passes)]) : null;
   const holdAt = grabs >= 0 ? cam.put([[-4, -2, 0][grabs] * CELL, 1.3, 0.05]) : null;
   const drawArm = (c, look) => {
     if (target) arm(c, look, [-10, -762], target, { bend: 1, rim: 1, lit: 0.9 });
@@ -235,8 +238,17 @@ export function lozenges(ctx, t, s, { dust = 0 } = {}) {
   const [ax, ay, ak] = goldAt(t, m);
   halo(ctx, ax, ay, 2.1 * ak, GOLD.base, 0.6 * (1 - dust), { grain: 0.35 });
   scaled(ctx, ax, ay, ak, (c) => goldRoll(c, t, dust));
-  if (passes > 0.2) { ctx.save(); ctx.globalAlpha *= 0.5 * passes * alpha; scaled(ctx, px, py, h / 1000, (c) => drawArm(c, SHADOW.look)); ctx.restore(); }
+  if (passes > 0.2) { ctx.save(); ctx.globalAlpha *= 0.72 * passes * alpha; scaled(ctx, px, py, h / 1000, (c) => drawArm(c, SHADOW.look)); ctx.restore(); }
   halo(ctx, ax, ay, 0.8 * ak, GOLD.core, 0.5 * (0.9 + 0.1 * Math.sin(t * 5)) * (1 - dust), { grain: 0.2 });
+  if (t > m.not && back < 1) for (let i = 0; i < 34; i++) { // the light flows round the hand like water and closes behind it
+    const v = (t * 1.7 + i * 0.618) % 1;
+    const born = t - v * 0.55;
+    const [hx, hy] = handAt(born);
+    const inside = 1 - Math.hypot(hx - gx, hy - gy) / (0.42 * gk);
+    if (born < m.not + 0.02 || inside <= 0) continue;
+    const side = i % 2 ? 1 : -1;
+    form(ctx, circlePts(hx + 26 * Math.sin(i * 2.4) + 0.1 * gk * v, hy + side * (12 + 0.3 * gk * v ** 0.7) + 60 * v * v, (4 + 6 * ((i * 0.37) % 1)) * (1 - v), 9), rgba(i % 3 ? GOLD.light : GOLD.core, (1 - v) * (1 - back)));
+  }
   // on „who you are" what you left behind lights up once more
   const call = s2(lin(m.who - 0.15, m.who + 0.3, t)) * (1 - dust);
   if (call > 0) for (const i of [-4, -2, 0]) { const [qx, qy, qk] = cam.put([i * CELL, 1.2, 0]); halo(ctx, qx, qy, 0.95 * qk, WHO.you.look.coat[1], 0.6 * call); }

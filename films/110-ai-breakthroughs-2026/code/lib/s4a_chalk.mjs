@@ -142,7 +142,7 @@ export function yardFromAbove(ctx, t, s) {
   // the numbers in the rings
   const seven = s2(lin(m.seven + 0.02, m.seven + 0.5, t));
   if (seven > 0) chalkFigure(ctx, ([p, q]) => [...at(SEVEN[0] - 0.82 + p * 2.5, SEVEN[1] - 1.2 + q * 2.4), k], '7', { to: seven * 0.999, wide: 0.27, a: 1, rough: 0.3 });
-  const eleven = s2(lin(m.eleven + 0.05, m.eleven + 0.6, t));
+  const eleven = s2(lin(m.eleven - 0.3, m.eleven + 0.2, t)); // both strokes stand before the camera leaves
   if (eleven > 0) chalkFigure(ctx, ([p, q]) => [...at(ELEVEN[0] - 1.35 + p * 3.4, ELEVEN[1] - 1.6 + q * 3.2), k], '11', { to: eleven * 0.999, wide: 0.32, a: 1, rough: 0.3 });
   // a line between the two rows: this is meant to be a division
   const cut = s2(lin(m.divide - 1.1, m.divide - 0.5, t)) * (1 - s2(lin(m.seven - 0.4, m.seven, t)));
