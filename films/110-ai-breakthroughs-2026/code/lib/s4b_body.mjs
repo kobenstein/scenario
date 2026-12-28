@@ -64,7 +64,7 @@ const LEAF = [[-150, 806], [-122, 756], [-62, 740], [12, 732], [80, 704], [154, 
 const FROM_CARD = [3.5, 0, 0.33, 0.67, 1, 1.5, 2, 2.33, 2.67, 3, 3.2, 3.35];
 const SPOT_AT = [98, 717];
 /** The fine line is as large here as round the spot of a scan of this width */
-const ringW = 1120;
+const RING = 1120; // width of a scan whose spot is as large as the ring on the leaf
 const leaf = (c, u) => {
   halo(c, 0, 752, 330, '#e8efff', 0.62 * u, { flat: 0.55, grain: 0.2 });
   form(c, (q) => blob(q, LEAF), mixHex(SCAN[3], '#c3cbdb', u), sh(-160, 690, 30, 780, SCAN[6], 0.8 * u), sh(80, 850, 10, 740, '#6a7390', 0.75));
@@ -99,7 +99,19 @@ function person(ctx, t, m, { bare = 0 } = {}) {
   ctx.restore();
 }
 /** bare = without the leaf and its line, while the card is still on its way */
-export function body(ctx, t, s, { bare = 0 } = {}) {
+const AIM = [200, 740]; // near the word, so that it keeps its distance to the edge
+/** The camera comes closer once the leaf has arrived */
+const nearer = (t, m) => 1 + 0.09 * lin(m.a + 0.75, m.e + 0.7, t);
+export function body(ctx, t, s, options) {
+  const z = nearer(t, when(s));
+  ctx.save();
+  ctx.translate(...AIM);
+  ctx.scale(z, z);
+  ctx.translate(-AIM[0], -AIM[1]);
+  bodyAt(ctx, t, s, options);
+  ctx.restore();
+}
+function bodyAt(ctx, t, s, { bare = 0 } = {}) {
   const m = when(s);
   const push = lin(m.a - 1, m.e + 0.5, t);
   ctx.drawImage(curtain(), -100 - 26 * push, -100);
@@ -111,7 +123,7 @@ export function body(ctx, t, s, { bare = 0 } = {}) {
   if (!bare) {
     ctx.save();
     ctx.translate(0, breath(t));
-    fineLine(ctx, ...scanAt(spotOn(), ringW), ringW, 1, { wide: 4, glow: 0.9 });
+    fineLine(ctx, ...scanAt(spotOn(), RING), RING, 1, { wide: 4, glow: 0.9 });
     ctx.restore();
   }
   gloom(ctx, BX, 640, { a: 0.5, near: 380, far: 1400, tone: '#3a2350' });
@@ -174,10 +186,12 @@ export function firstPicture(ctx, t, s, fly) {
   const [sx, sy] = [near.x + 0.14 * w, near.y - 0.08 * w * (190 / 260)];
   halo(ctx, sx, sy, 26 + 14 * Math.exp(-3 * Math.max(0, t - a - 0.6)), '#ffe79a', 0.5 + 0.35 * Math.sin(lin(a + 0.5, a + 1.4, t) * Math.PI), { grain: 0 });
 }
-export const backToRoof = way(0.5, 1.2, (ctx, u, { before, after, t, next }) => {
+export const backToRoof = way(0.5, 1.2, (ctx, u, { before, after, t, s, next }) => {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
-  const spot = spotOn();
+  const z = nearer(t, when(s));
+  const ringW = RING * z;
+  const spot = spotOn().map((v, i) => AIM[i] + (v + (i ? breath(t) : 0) - AIM[i]) * z);
   const end = closer(PUSH(t, next));
   const e = q4(lin(0.02, 1, u));
   const size = Math.exp(mix(Math.log(ringW / 238), Math.log(end.s), e));

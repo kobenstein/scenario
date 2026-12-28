@@ -129,14 +129,16 @@ function benchOnly(ctx, t) {
 }
 const nearFan = (ctx, t, m) => ctx.drawImage(fan(), -190 + 10 * Math.sin(t * 0.5), 560 + 22 * s2(lin(m.a, m.e, t)), 760, 600);
 
+/** The camera comes closer all the time: how much larger the bench gets, and how far it glides */
+const PUSH = { zoom: 0.15, x: 40, y: 14 };
 /** without = the card that is on its way and drawn by a transition */
 export function cards(ctx, t, s, { without = -1 } = {}) {
   const m = when(s);
   const push = lin(m.a, m.e + 0.6, t);
   ctx.save();
   ctx.translate(W / 2, H / 2);
-  ctx.scale(1 + 0.05 * push, 1 + 0.05 * push);
-  ctx.translate(-W / 2 - 14 * push, -H / 2 + 6 * push);
+  ctx.scale(1 + PUSH.zoom * push, 1 + PUSH.zoom * push);
+  ctx.translate(-W / 2 - PUSH.x * push, -H / 2 + PUSH.y * push);
   benchOnly(ctx, t);
   const places = [placeOf(0, t, m), placeOf(1, t, m)];
   const order = places[0].y > places[1].y + 0.004 || (Math.abs(places[0].y - places[1].y) < 0.004 && places[0].z > places[1].z) ? [1, 0] : [0, 1];
@@ -149,8 +151,8 @@ export function cards(ctx, t, s, { without = -1 } = {}) {
 export function lastCard(t, s) {
   const m = when(s);
   const push = lin(m.a, m.e + 0.6, t);
-  const k = 1 + 0.05 * push;
-  return { i: placeOf(0, t, m).x < 0 ? 0 : 1, quad: (i) => cornersOf(placeOf(i, t, m)).map(([x, y]) => [W / 2 + (x - W / 2 - 14 * push) * k, H / 2 + (y - H / 2 + 6 * push) * k]) };
+  const k = 1 + PUSH.zoom * push;
+  return { i: placeOf(0, t, m).x < 0 ? 0 : 1, quad: (i) => cornersOf(placeOf(i, t, m)).map(([x, y]) => [W / 2 + (x - W / 2 - PUSH.x * push) * k, H / 2 + (y - H / 2 + PUSH.y * push) * k]) };
 }
 
 // ── 4.27 ⇒ 4.28: for a moment still nothing moves, then the line becomes the edge of a card, and the card falls through its own hole onto the bench ──

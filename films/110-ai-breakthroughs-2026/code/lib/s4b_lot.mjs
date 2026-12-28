@@ -14,7 +14,22 @@ const when = (s) => {
   return { a: s.r('4.31'), called: w('called'), good: w('the good news'), e: s.r('4.32') };
 };
 /** without = a letter that is still on its way */
-export function lotScene(ctx, t, s, { without = '' } = {}) {
+const FALL = [1000, 130];
+/** We float down towards the word, [scale, x, y] as in translate(x, y), scale. It starts when the O has landed and rests before the bar of the L gets up */
+export function lotCamera(t, s) {
+  const m = when(s);
+  const k = 1 + 0.1 * lin(m.a + 1.1, m.e - 0.35, t);
+  return [k, FALL[0] * (1 - k), FALL[1] * (1 - k)];
+}
+export function lotScene(ctx, t, s, options) {
+  const [k, x, y] = lotCamera(t, s);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(k, k);
+  lotFlat(ctx, t, s, options);
+  ctx.restore();
+}
+function lotFlat(ctx, t, s, { without = '' } = {}) {
   const m = when(s);
   const at = [846 + 104 * (t - m.a), 668];
   lot(ctx, without);

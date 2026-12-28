@@ -16,7 +16,7 @@ const when = (s) => {
 const LAMP = [-2.6, 0.25, 1.5];
 const WALL = -3.1;
 export const SPOOLS = [{ x: -1.18, y: 1.12, z: 0.35, r: 1.02 }, { x: 2.05, y: 1.12, z: -0.95, r: 1.02 }];
-const view = (t, m) => { const u = lin(m.a - 0.6, m.e + 0.7, t); return camera({ eye: [mix(-0.5, -0.28, u), 0.72, mix(3.35, 3.2, u)], at: [0.42, 1.12, -0.5], f: 1230, cx: 960, cy: 548 }); };
+const view = (t, m) => { const u = lin(m.a - 0.6, m.e + 0.7, t); return camera({ eye: [mix(-0.64, -0.14, u), mix(0.7, 0.76, u), mix(3.45, 3.12, u)], at: [0.42, 1.12, -0.5], f: 1230, cx: 960, cy: 548 }); };
 const ringOf = ({ x, y, z }, r, count = 60) => Array.from({ length: count }, (_, i) => { const a = -Math.PI / 2 + (i / count) * 2 * Math.PI; return [x + r * Math.cos(a), y - r * Math.sin(a), z]; });
 /** Radians the spools have turned: backwards, so against the clock */
 const turned = (t, m) => 2.5 * (t - m.a) + 0.05 * osc(t, 1, 2);

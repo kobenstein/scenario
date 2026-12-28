@@ -6,7 +6,7 @@ import {
 import { GOLD, WHO } from './look.mjs';
 import { slab, SLAB } from './path.mjs';
 import { FILM_LIGHT, RATIO, scan } from './scan.mjs';
-import { ALL, fineLine, gloom, inside, onQuad, scanAt, sheet, way } from './s4b_parts.mjs';
+import { ALL, fineLine, gloom, inside, onQuad, quadMap, scanAt, sheet } from './s4b_parts.mjs';
 
 export const when = (s) => {
   const w = (phrase, row) => s.T.G(phrase, 0, s.r(row) - 0.05);
@@ -82,7 +82,9 @@ export const lens = (t, m) => {
   const u = q4(lin(m.look - 0.1, m.again + 0.85, t));
   const w = Math.exp(mix(Math.log(OVAL.w), Math.log(CLOSE.w), u));
   const s = w / OVAL.w;
-  const drift = 1 + 0.018 * s2(lin(m.a - 0.6, m.look, t)) * (1 - u);
+  const near = 1 + 0.07 * lin(m.again + 0.2, m.line + 1.05, t); // on and on towards it, until the line is closed
+  const breath = 1 + 0.005 * Math.sin((t - m.line - 1.05) * 1.9) * s2(lin(m.line + 1.05, m.line + 1.6, t)); // after that nothing moves but your breath
+  const drift = (1 + 0.075 * lin(m.a - 0.6, m.look + 0.2, t) * (1 - u)) * near * breath;
   return { u, s: s * drift, w: w * drift, spot: [mix(FROM_SPOT[0], CLOSE.at[0], s2(u)), mix(FROM_SPOT[1], CLOSE.at[1], s2(u))] };
 };
 /** The line runs once round while "the thin line" is said */
@@ -139,12 +141,13 @@ export const wayIn = {
       form(ctx, quad, '#070b2c');
       ctx.restore();
       inside(ctx, quad, (c) => {
-        const bent = sheet(2, (q) => onQuad(q, now, quad, { crop: [x0 * k(now), 0, (x1 - x0) * k(now), y1 * k(now)], nu: 10, nv: 8 }));
+        const [place, top] = [quadMap(quad), -y0 / (y1 - y0)]; // the opening reaches above the picture, the picture begins a little lower
+        const bent = sheet(2, (q) => onQuad(q, now, [place(0, top), place(1, top), quad[2], quad[3]], { crop: [x0 * k(now), 0, (x1 - x0) * k(now), y1 * k(now)], nu: 10, nv: 8 }));
         c.globalAlpha *= s2(lin(0.12, 0.4, u));
         c.drawImage(bent, 0, 0);
       });
       frame(ctx, quad, out);
-      halo(ctx, (quad[0][0] + quad[1][0]) / 2, (quad[0][1] + quad[2][1]) / 2, 900, FILM_LIGHT, 0.34 * s2(lin(0.2, 0.55, u)), { grain: 0.2 });
+      halo(ctx, (quad[0][0] + quad[1][0]) / 2, (quad[0][1] + quad[2][1]) / 2, 900, FILM_LIGHT, 0.34 * s2(lin(0.2, 0.45, u)) * (1 - s2(lin(0.72, 1, up))), { grain: 0.2 });
     }
     const wide = q4(lin(0.55, 1, u)); // from the gate the night runs outwards over the yard
     if (wide > 0) {

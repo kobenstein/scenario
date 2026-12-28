@@ -4,6 +4,7 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { WHO } from './look.mjs';
 import { BAR } from './parking.mjs';
+import { lotCamera } from './s4b_lot.mjs';
 import { arm, camera, gloom, inside, laid, onQuad, shadowOn, sheet, through, way } from './s4b_parts.mjs';
 import { sheet as film } from './scan.mjs';
 
@@ -17,7 +18,7 @@ const TOP = 1.06;
 const EDGE = [0.12, 1.02]; // left and right edge of the counter
 const BACK = -5.2;
 const LEFT = -3.6;
-const view = (push) => camera({ eye: [mix(0.98, 0.9, push), mix(1.98, 1.9, push), mix(2.02, 1.86, push)], at: [mix(-0.3, -0.24, push), 1.16, -1.2], f: 1180, cx: 900, cy: 470 });
+const view = (push) => camera({ eye: [mix(1.04, 0.84, push), mix(2.02, 1.86, push), mix(2.12, 1.76, push)], at: [mix(-0.32, -0.2, push), 1.16, -1.2], f: 1180, cx: 900, cy: 470 });
 
 /** One wall of tiles with a dark band: colour of the light on it runs along the wall */
 function walls(c, cam) {
@@ -233,12 +234,13 @@ export function counterScene(ctx, t, s) {
 }
 
 // ── 4.31 ⇒ 4.32: the upright of the L folds up from the asphalt and is the top of the counter ──
-export const barToCounter = way(0.35, 1.25, (ctx, u, { before, after }) => {
+export const barToCounter = way(0.35, 1.25, (ctx, u, { before, after, t, s, next }) => {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   before(ctx);
-  const [x, y, w, h] = BAR;
-  const cam = view(0);
+  const [k, ox, oy] = lotCamera(t, s);
+  const [x, y, w, h] = [ox + BAR[0] * k, oy + BAR[1] * k, BAR[2] * k, BAR[3] * k];
+  const cam = viewAt(t, when(next));
   const top = [[EDGE[0] - 0.05, TOP, BACK + 0.5], [EDGE[1], TOP, BACK + 0.5], [EDGE[1], TOP, 1.75], [EDGE[0] - 0.05, TOP, 1.75]].map((p) => cam.put(p).slice(0, 2));
   const go = q4(lin(0.02, 0.62, u));
   const from = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];

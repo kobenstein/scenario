@@ -187,7 +187,7 @@ const CUBES = memo('4b sugar cubes', () => {
   const random = prng(5400);
   return Array.from({ length: 100 }, (_, i) => ({ col: i % 10, row: Math.floor(i / 10), dz: (random() - 0.5) * 0.034, dx: (random() - 0.5) * 0.007, tilt: (random() - 0.5) * 0.05, late: random() * 0.12, seed: Math.floor(random() * 5) }));
 });
-const wallCam = (t, m) => { const u = lin(m.b - 0.6, m.e + 0.5, t); return camera({ eye: [mix(1.12, 0.94, u), mix(0.3, 0.36, u), mix(1.42, 1.34, u)], at: [mix(0.22, 0.17, u), mix(0.44, 0.46, u), 0], f: 1270, cx: 990, cy: 505 }); };
+const wallCam = (t, m) => { const u = lin(m.b - 0.6, m.e + 0.5, t); return camera({ eye: [mix(1.26, 0.82, u), mix(0.26, 0.4, u), mix(1.46, 1.3, u)], at: [mix(0.2, 0.15, u), mix(0.44, 0.46, u), 0], f: 1270, cx: 990, cy: 505 }); };
 const landed = (one, t, m) => m.b - 0.34 + one.row * 0.105 + one.col * 0.022 + one.late;
 const speck = (seed) => art(`4b sugar speck ${seed}`, 160, 160, (c) => { const random = prng(700 + seed); for (let i = 0; i < 46; i++) { const [x, y, w] = [random() * 156 + 2, random() * 156 + 2, mix(1.2, 3.6, random())]; form(c, [[x - w, y], [x, y - w], [x + w, y], [x, y + w]], random() > 0.4 ? '#ffffff' : '#b9a9c8'); } }, 1);
 const TONE = { white: { front: '#cfc4dd', lit: '#fff8ea', side: '#fffaf0', top: '#f4ecf2', deep: '#7f73a8' }, grey: { front: '#6c7288', lit: '#aab0c0', side: '#b9bfcc', top: '#9aa1b4', deep: '#3f4560' } };

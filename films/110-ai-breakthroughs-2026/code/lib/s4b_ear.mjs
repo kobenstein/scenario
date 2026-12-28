@@ -82,7 +82,7 @@ function people(ctx, cam, t, m) {
     listener(ctx, cam, WHO.you, { ...YOU, x }, t, { lean: s2(lin(m.stays - 0.4, m.stays + 0.35, t)), walk: { ph: gone / (STRIDE * YOU.h), amp: 0.9 * moving } });
   }
 }
-const push = (t, m) => { const v = VIEWS.listen; const u = lin(m.a - 0.6, m.clip + 0.8, t); return camera({ ...v, eye: [v.eye[0] - 0.16 * u, v.eye[1], v.eye[2] - 0.3 * u] }); };
+const push = (t, m) => { const v = VIEWS.listen; const u = lin(m.a - 0.6, m.clip + 0.8, t); return camera({ ...v, eye: [v.eye[0] - 0.22 * u, v.eye[1], v.eye[2] - 0.46 * u] }); };
 /** The scan is large here, so it says what it is */
 const labelled = (ctx) => type(ctx, 'ILLUSTRATION', 1850, 866, { size: 27, font: 'sans', weight: 500, sp: 3, align: 'right', color: '#dfe7f8', a: 0.85 });
 export function earScene(ctx, t, s) {

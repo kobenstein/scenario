@@ -55,9 +55,9 @@ function studyCam(t, m) {
   const swing = q4(lin(m.b - 0.55, m.b + 0.5, t));
   const push = s2(lin(m.over - 0.15, m.who + 0.3, t));
   const drift = lin(m.a - 0.6, m.b, t);
-  const here = between({ ...SWING.from, eye: [0.02 - 0.05 * drift, 1.12 + 0.05 * drift, 1.86 - 0.12 * drift] }, SWING.along, swing);
+  const here = between({ ...SWING.from, eye: [0.12 - 0.3 * drift, 1.08 + 0.12 * drift, 1.98 - 0.26 * drift] }, { ...SWING.along, eye: [0.2 + 0.42 * lin(m.b - 0.5, m.who, t), 1.72, 2.0] }, swing);
   const near = between(here, SWING.close, push);
-  const creep = 0.07 * lin(m.who, m.time, t);
+  const creep = 0.13 * lin(m.who, m.time, t);
   return camera({ ...near, eye: [near.eye[0] + creep, near.eye[1], near.eye[2]] });
 }
 /** Sky, houses and trees across the street; only seen once the camera looks along the wall */
@@ -76,12 +76,12 @@ function street(ctx, cam) {
   for (let i = -6; i < 42; i++) face(ctx, [[i, 0.002, 0], [i + 0.03, 0.002, 0], [i + 0.03, 0.002, 3], [i, 0.002, 3]], '#a98d88');
   face(ctx, [[-6, 0.002, 1.5], [60, 0.002, 1.5], [60, 0.002, 1.525], [-6, 0.002, 1.525]], '#a98d88');
   face(ctx, [[-6, 0.003, 2.86], [60, 0.003, 2.86], [60, 0.003, 3.0], [-6, 0.003, 3.0]], '#f0ddcb');
-  for (const [i, x] of [30, 23, 17, 12, 8.2].entries()) cam.on(ctx, [x, 0, 3.6], (c) => tree(c, i)); // trees in blossom
+  for (const [i, x] of [30, 23, 17, 12, 8.2].entries()) cam.on(ctx, [x, 0, 3.6], (c) => c.drawImage(art(`4b study tree ${i}`, 640, 860, (q) => tree(q, i), 1), -320 / 190, -840 / 190, 640 / 190, 860 / 190)); // trees in blossom
 }
 function tree(c, seed) {
-  form(c, limb([[0, 0], [0.05, -1.3], [-0.05, -2.2]], [0.1, 0.07, 0.05], 10), '#6a4a4e', sh(-0.14, -1, 0.04, -1, '#d9b3a0', 0.6));
+  form(c, limb([[320, 840], [330, 593], [310, 422]], [19, 13, 9], 10), '#6a4a4e', sh(293, 650, 328, 650, '#d9b3a0', 0.6));
   const random = prng(60 + seed);
-  for (let i = 0; i < 9; i++) { const [x, y, r] = [mix(-0.95, 0.95, random()), -2.3 - 1.3 * random(), mix(0.42, 0.72, random())]; form(c, circlePts(x, y, r, 18), ['#f3cdd3', '#e9b6c3', '#fbe3e0'][i % 3], sh(x - r, y - r, x + r * 0.3, y + r * 0.3, '#fffaf2', 0.85), sh(x + r, y + r, x, y, '#b683a0', 0.45)); }
+  for (let i = 0; i < 9; i++) { const [x, y, r] = [320 + 190 * mix(-0.95, 0.95, random()), 840 - 190 * (2.3 + 1.3 * random()), 190 * mix(0.42, 0.72, random())]; form(c, circlePts(x, y, r, 18), ['#f3cdd3', '#e9b6c3', '#fbe3e0'][i % 3], sh(x - r, y - r, x + r * 0.3, y + r * 0.3, '#fffaf2', 0.85), sh(x + r, y + r, x, y, '#b683a0', 0.45)); }
 }
 
 // ── the clipboard ──
@@ -112,7 +112,7 @@ const list = (names, title) => art(`4b study list ${names} ${title}`, PW, PH, (c
   }
 }, 1);
 const [lineX, lineY] = [PAPER.x0 + 78 / PAPER.perM, PAPER.y1 - (124 + ROW * PAPER.perM - 14) / PAPER.perM];
-function clipboard(ctx, cam, t, { names = 0, title = false, signed = 0, blank = false } = {}) {
+function clipboard(ctx, cam, t, { names = 0, title = false, signed = 0, blank = false, tail = 1 } = {}) {
   const { face, sh: light } = cam;
   const { x0, x1, y0, y1 } = BOARD;
   face(ctx, [[x0 + 0.07, y1 - 0.05, 0.004], [x1 + 0.1, y1 - 0.05, 0.004], [x1 + 0.1, y0 - 0.08, 0.004], [x0 + 0.07, y0 - 0.08, 0.004]], 'rgba(74,40,66,0.5)');
@@ -123,7 +123,12 @@ function clipboard(ctx, cam, t, { names = 0, title = false, signed = 0, blank = 
     form(c, circlePts(0, 0, 0.022, 18), '#4d5568', sh(-0.03, -0.03, 0.006, 0, '#eef4f6', 0.8));
   });
   block(cam, [x0, x1, y0, y1, 0, 0.03], (name, points) => face(ctx, points, name === 'front' ? '#a8714a' : '#6d4336', ...(name === 'front' ? [light([x0, y1, 0], [x1, y0 + 0.3, 0], '#ffdcae', 0.65)] : [])));
-  if (!blank) laid(ctx, cam, list(names, title), [PAPER.x0, PAPER.y1, 0.036], [PAPER.x1 - PAPER.x0, 0, 0], [0, -PAPER.y1, 0], { nu: 8, nv: 20 });
+  const cut = (PAPER.y1 - 1.1) / PAPER.y1; // what the flying sheet does not cover: the tail that unrolls down to the ground
+  if (!blank || tail > 0) laid(ctx, cam, list(names, title), [PAPER.x0, PAPER.y1, 0.036], [PAPER.x1 - PAPER.x0, 0, 0], [0, -PAPER.y1, 0], { nu: 8, nv: 20, from: [0, blank ? cut : 0], to: [1, mix(cut, 1, tail)] });
+  if (tail > 0 && tail < 1) { // its roll on the way down
+    const y = PAPER.y1 * (1 - mix(cut, 1, tail));
+    face(ctx, [[PAPER.x0, y + 0.03, 0.06], [PAPER.x1, y + 0.03, 0.06], [PAPER.x1, y - 0.03, 0.06], [PAPER.x0, y - 0.03, 0.06]], '#f3e6da', light([PAPER.x0, y + 0.04, 0.06], [PAPER.x0, y - 0.02, 0.06], '#ffffff', 0.7), light([PAPER.x0, y - 0.04, 0.06], [PAPER.x0, y + 0.01, 0.06], '#b893a0', 0.6));
+  }
   if (signed > 0) cam.on(ctx, [lineX, lineY, 0.038], (c) => scaled(c, 0, 0, 1 / PAPER.perM, (q) => scrawl(q, 0, 0, 260, 0, signed)));
   block(cam, [0.4, 0.64, 1.82, 1.9, 0.03, 0.075], (name, points) => face(ctx, points, name === 'front' ? '#8fa0ae' : '#57677a', ...(name === 'front' ? [light([0.4, 1.9, 0.07], [0.6, 1.83, 0.07], '#f6fbff', 0.8)] : [])));
 }
@@ -188,6 +193,24 @@ function twig(ctx, t, m) {
   ctx.drawImage(soft('4b study twig', 900, 560, twigDraw(null), 5, 2), 0, 0, 900, 560);
   ctx.restore();
 }
+/** Petals blow through the picture, the near ones large and quick */
+const PETALS = memo('4b study petals', () => { const random = prng(4503); return Array.from({ length: 46 }, (_, i) => ({ x: random(), y: random(), near: 0.35 + 1.5 * random() ** 3, p: random() * 6.28, tone: i % 3 })); });
+function petals(ctx, t, a) {
+  if (a <= 0) return;
+  for (const { x, y, near, p, tone } of PETALS) {
+    const u = (x + t * 0.085 * near) % 1;
+    const v = (y + t * 0.07 * near) % 1;
+    const [px, py] = [mix(-60, W + 60, u) + 30 * near * Math.sin(t * 1.9 + p), mix(-60, H + 60, v) + 16 * near * Math.sin(t * 2.7 + p)];
+    const [size, turn, tip] = [13 * near + 4, t * (0.8 + 0.5 * Math.sin(p)) + p, Math.cos(t * 2.3 + p)];
+    ctx.save();
+    ctx.globalAlpha *= a;
+    ctx.translate(px, py);
+    ctx.rotate(turn);
+    ctx.scale(1, 0.25 + 0.75 * Math.abs(tip));
+    form(ctx, (c) => blob(c, [[-size, 0], [-size * 0.2, -size * 0.55], [size * 0.95, -size * 0.3], [size * 0.7, 0], [size * 0.95, size * 0.3], [-size * 0.2, size * 0.55]]), ['#fbe3e4', '#f4c9d2', '#fff2ee'][tone], ...(near > 0.9 ? [sh(-size, size, size * 0.2, -size * 0.2, '#d59cb4', 0.5)] : []));
+    ctx.restore();
+  }
+}
 function twigShadow(ctx, cam, t, m) {
   const come = q4(lin(m.a + 0.15, m.spring + 0.25, t));
   if (come <= 0) return;
@@ -219,9 +242,9 @@ function queue(ctx, cam, t, m) {
     const tall = tallAt(i) * k;
     // on the wall behind, to the side the sun sends it
     const [wx, wy, wk] = cam.put([x + 0.8, 0, 0.03]);
-    if (i < 16) { ctx.save(); ctx.globalAlpha *= 0.34; ctx.translate(wx, wy); ctx.scale(0.55, 0.86); personF(ctx, 0, 0, tallAt(i) * wk, { ...elder(i), look: flatLook('#4a2842'), arms: 'down' }); ctx.restore(); }
-    if (i < 12) shadowOn(ctx, cam, [x, 0.004, z], 1.1, FALL, (c) => personF(c, 0, 0, 1000, { look: flatLook('#4a2842'), arms: 'down' }), 0.4);
-    if (i > 7) { ctx.drawImage(sprite(i), px - (130 / 390) * tall, py - (410 / 390) * tall + 0.004 * tall * Math.sin(t * 1.3 + i), (260 / 390) * tall, (420 / 390) * tall); continue; }
+    if (i < 6) { ctx.save(); ctx.globalAlpha *= 0.34; ctx.translate(wx, wy); ctx.scale(0.55, 0.86); personF(ctx, 0, 0, tallAt(i) * wk, { ...elder(i), look: flatLook('#4a2842'), arms: 'down' }); ctx.restore(); }
+    if (i < 6) shadowOn(ctx, cam, [x, 0.004, z], 1.1, FALL, (c) => personF(c, 0, 0, 1000, { look: flatLook('#4a2842'), arms: 'down' }), 0.4);
+    if (i > 4) { ctx.drawImage(sprite(i), px - (130 / 390) * tall, py - (410 / 390) * tall + 0.004 * tall * Math.sin(t * 1.3 + i), (260 / 390) * tall, (420 / 390) * tall); continue; }
     if (!i) { first(ctx, cam, t, m); continue; }
     const turn = -0.42 + 0.3 * Math.sin(i * 2.1) + 0.12 * osc(t, 1, 3 + (i % 3), i);
     personF(ctx, px, py, tall, { ...elder(i), t: t + i * 1.7, turn, lean: 9 * Math.sin(t * 0.7 + i), nod: 0.05 * Math.sin(t * 0.8 + i * 2), arms: 'down', l: 0.1, r: 1, shade: 0.75 });
@@ -281,7 +304,7 @@ function first(ctx, cam, t, m) {
     c.translate(lean, 0);
     const [lx, ly] = [(hx - px) / scale, (hy - py) / scale];
     const side = local([x1 - 0.06, y0 + 0.04, z1]);
-    arm(c, elder(0).look, [98, -768], [mix(lx + 54, side[0], leave), mix(ly + 30, side[1], leave)], { bend: -1, rim: 1, turn: mix(-2.6, 2.6, leave) });
+    arm(c, elder(0).look, [98, -768], [mix(lx + 54, side[0], leave), mix(ly + 30, side[1], leave)], { bend: -1, rim: 1, turn: mix(-2.6, 2.6, leave), lit: 0.25 });
   });
   // sugar falls from it, all the time
   const random = prng(33);
@@ -320,10 +343,11 @@ function wallScene(ctx, t, m, board, withHand) {
   wall(ctx, cam);
   twigShadow(ctx, cam, t, m);
   const [bx, , , depth] = cam.put([BOARD.x1, 1.5, 0]);
-  if (depth > 0.3 && bx > -200) clipboard(ctx, cam, t, { signed: lin(m.study - 0.2, m.toward + 0.5, t), blank: !board });
+  if (depth > 0.3 && bx > -200) clipboard(ctx, cam, t, { signed: lin(m.study - 0.2, m.toward + 0.5, t), blank: !board, tail: s2(lin(m.a + 0.3, m.a + 0.76, t)) });
   if (t > m.b - 0.75) queue(ctx, cam, t, m);
   if (withHand && t < m.b + 0.15) signing(ctx, cam, t, m);
   twig(ctx, t, m);
+  petals(ctx, t, s2(lin(m.a + 0.2, m.spring, t)));
   gloom(ctx, 800, 420, { a: 0.26, near: 620, far: 1550, tone: '#7a4a68' });
   ctx.save();
   ctx.globalAlpha *= 1 - s2(lin(m.b - 0.45, m.b - 0.1, t));
@@ -335,7 +359,7 @@ function wallScene(ctx, t, m, board, withHand) {
 }
 
 // ── 4.51, second half: the device hands out a sheet so fresh that it steams. The line is already there ──
-const deviceCam = (t, m) => { const u = lin(m.time - 0.4, m.c + 0.6, t); return camera({ eye: [mix(0.98, 0.72, u), 1.62, mix(2.02, 1.86, u)], at: [mix(0.06, 0.04, u), mix(0.86, 0.84, u), 0.22], f: 1260, cx: 960, cy: 540 }); };
+const deviceCam = (t, m) => { const u = lin(m.time - 0.4, m.c + 0.6, t); return camera({ eye: [mix(1.2, 0.62, u), mix(1.56, 1.68, u), mix(2.12, 1.72, u)], at: [mix(0.1, 0.02, u), mix(0.88, 0.83, u), 0.22], f: 1260, cx: 960, cy: 540 }); };
 const TRAY = 0.8;
 const SHEET = { w: 0.86, d: 0.68 };
 const freshPicture = () => art('4b study fresh sheet', 1000, 790, (c) => {

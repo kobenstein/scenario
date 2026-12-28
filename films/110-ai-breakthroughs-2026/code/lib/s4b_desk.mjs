@@ -28,8 +28,8 @@ function shell(c, cam, sun) {
   const { face, sh: light } = cam;
   const [L, R] = [-3.4, 3.4];
   form(c, ALL, CREAM.deep);
-  face(c, [[L, 3, BACK], [R, 3, BACK], [R, 0, BACK], [L, 0, BACK]], CREAM.base, light(sun, [sun[0] + 3.2, 1.2, BACK], CREAM.lit, 0.85), light([R, 0.6, BACK], [0.6, 1.8, BACK], CREAM.deep, 0.6));
-  face(c, [[L, 1.0, BACK + 0.01], [R, 1.0, BACK + 0.01], [R, 0, BACK + 0.01], [L, 0, BACK + 0.01]], PETROL.base, light(sun, [sun[0] + 3, 0.4, BACK], PETROL.lit, 0.6), light([R, 0, BACK], [0.4, 0.6, BACK], PETROL.deep, 0.7));
+  face(c, [[L, 3, BACK], [R, 3, BACK], [R, 0, BACK], [L, 0, BACK]], CREAM.base, light(sun, [sun[0] + (sun[0] < 0 ? 5.4 : 3.2), 1.2, BACK], CREAM.lit, 0.9), light([R, 0.6, BACK], [0.6, 1.8, BACK], CREAM.deep, 0.6));
+  face(c, [[L, 1.0, BACK + 0.01], [R, 1.0, BACK + 0.01], [R, 0, BACK + 0.01], [L, 0, BACK + 0.01]], PETROL.base, light(sun, [sun[0] + (sun[0] < 0 ? 5 : 3), 0.4, BACK], PETROL.lit, 0.6), light([R, 0, BACK], [0.4, 0.6, BACK], PETROL.deep, 0.7));
   face(c, [[L, 1.04, BACK + 0.03], [R, 1.04, BACK + 0.03], [R, 0.98, BACK + 0.03], [L, 0.98, BACK + 0.03]], CREAM.lit);
   for (const [X, side] of [[L, 1], [R, -1]]) {
     face(c, [[X, 3, BACK], [X, 3, 3], [X, 0, 3], [X, 0, BACK]], '#cdb997', light([X, 1.6, BACK], [X, 1.6, 0.6], side > 0 ? CREAM.deep : CREAM.lit, 0.6));
@@ -66,7 +66,7 @@ function windowOf(c, cam) {
 const TOP = 0.76;
 const DESK = { x0: -1.35, x1: 1.75, z0: -0.92, z1: 0.62 };
 const LAMP = [1.12, TOP, -0.56];
-const deskCam = (t, m) => { const u = lin(m.a - 0.6, m.e + 0.6, t); return camera({ eye: [mix(-0.5, -0.36, u), mix(1.84, 1.76, u), mix(1.58, 1.46, u)], at: [mix(0.2, 0.22, u), 0.86, -0.5], f: 1240, cx: 960, cy: 560 }); };
+const deskCam = (t, m) => { const u = lin(m.a - 0.6, m.e + 0.6, t); return camera({ eye: [mix(-0.68, -0.26, u), mix(1.92, 1.74, u), mix(1.74, 1.38, u)], at: [mix(0.22, 0.2, u), 0.86, -0.5], f: 1240, cx: 960, cy: 560 }); };
 const roomBehind = (cam) => art('4b desk room', W + 160, H + 160, (c) => {
   c.translate(80, 80);
   shell(c, cam, [2.6, 2.2, BACK]);
@@ -215,7 +215,7 @@ export const tentToLamp = way(0.32, 1.25, (ctx, u, { before, after, t, s, next }
 
 // ── 4.55: past your raised hand to the doctor and the window ──
 const ROLL = { x0: 1.5, x1: 0.64, z0: -2.0, z1: -1.0 };
-const askCam = (t, m) => { const u = s2(lin(m.a - 0.5, m.e + 0.2, t)); return camera({ eye: [mix(0.4, 0.3, u), 1.04, mix(1.72, 1.5, u)], at: [mix(0.02, -0.02, u), 1.22, -1.6], f: 1270, cx: 960, cy: 560 }); };
+const askCam = (t, m) => { const u = s2(lin(m.a - 0.5, m.e + 0.2, t)); return camera({ eye: [mix(0.56, 0.24, u), 1.04, mix(1.84, 1.46, u)], at: [mix(0.04, -0.02, u), 1.22, -1.6], f: 1270, cx: 960, cy: 560 }); };
 export const HAND = { x: 590, y: 610, size: 720 };
 export const holding = (t) => ({ look: WHO.you.look, pose: POSE.pinch3, yaw: -18, roll: 10, pitch: 4, elbow: [330, 1420], l: 0.15, r: 1, shade: 0.75, sleeve: 34, t });
 /** The one grey cube, s = its edge in px */
@@ -273,7 +273,7 @@ export function askScene(ctx, t, s, { raised = 1, grey = 1 } = {}) {
   const mid = askCam((m.a + m.e) / 2, m);
   const back = art('4b ask room', W + 160, H + 160, (c) => {
     c.translate(80, 80);
-    shell(c, mid, [-1.1, 2.0, BACK]);
+    shell(c, mid, [-3.6, 2.0, BACK]);
     windowOf(c, mid);
     shelf(c, mid);
     mid.face(c, [[-1.95, 0.004, BACK + 0.6], [-0.35, 0.004, BACK + 0.6], [1.0, 0.004, 0.7], [-0.9, 0.004, 0.7]], null, mid.sh([-1, 0, BACK + 0.4], [0, 0, 1], '#fff3c8', 0.6)); // the morning lies on the boards
