@@ -3,12 +3,12 @@
 // And the camera goes back and back: behind the garden stands a house with a hundred windows. On every sill lies a dark phone, and behind every one somebody waits.
 // Everything is laid out in px of a world of its own: the ground is at y = 0, up is negative, x runs to the right. The camera is { x, y, z } = the point in the middle of the picture and the zoom.
 import {
-  art, blob, circlePts, form, glide, H, halo, kf, limb, lin, mix, mixHex, orb, osc, personF, plate, prng, q4, rgba, rrPts, s2, sh, soft, W,
+  art, blob, circlePts, form, glide, H, halo, kf, limb, lin, mix, mixHex, orb, osc, personF, plate, prng, q4, rgba, s2, sh, soft, W,
 } from '../../../../bausatz/index.mjs';
-import { kyraS } from './kyra.mjs';
-import { lapOnScreen, reading } from './s2c_letters.mjs';
+import { kyraS, LAP, WHEEL } from './kyra.mjs';
+import { reading, sitting } from './s2c_letters.mjs';
 import { crowd, GOLD, WHO } from './look.mjs';
-import { blade, box, carried, graded, sheet } from './s2c_parts.mjs';
+import { blade, box, graded, inside, sheet, way } from './s2c_parts.mjs';
 
 const TALL = 860; // Kyra, standing height in px
 const THINGS = [-470, -1080, -1690]; // skates, jacket, glass
@@ -18,20 +18,34 @@ const ROOF = BASE - FLOORS * CELL_H - 60;
 const SUN = [-620, ROOF + 40];
 
 const stopAt = (i) => THINGS[i] - 186;
-/** Where she is: three ways back, three stops */
+/** Where she is: three ways back, three stops. reach 0..1 = her hand is at thing number at, turned = how far each has been turned round */
 function wayOf(t, s) {
-  const [a, b, c] = [s.w('one') + 0.1, s.w('why') + 0.1, s.w('did') + 0.3];
-  const keys = [[s.a - 0.7, 60], [a - 0.05, stopAt(0)], [a + 0.5, stopAt(0) - 6, s2], [b - 0.02, stopAt(1), s2], [b + 0.46, stopAt(1) - 6, s2], [c, stopAt(2), s2]];
+  const [a, b, c] = [s.w('can') + 0.42, s.w('start') - 0.12, s.w('did') + 0.3];
+  const keys = [[s.a - 0.2, -60], [a - 0.05, stopAt(0)], [a + 0.46, stopAt(0) - 6, s2], [b - 0.02, stopAt(1), s2], [b + 0.46, stopAt(1) - 6, s2], [c, stopAt(2), s2]];
   const x = kf(t, keys.map(([time, value]) => [time, value, s2]));
-  const reach = Math.max(...[[a, a + 0.42], [b, b + 0.4], [c, c + 0.62]].map(([from, to]) => s2(lin(from - 0.26, from + 0.06, t)) * (1 - s2(lin(to, to + 0.26, t)))));
+  const reaches = [[a, a + 0.42], [b, b + 0.4], [c, c + 0.62]].map(([from, to]) => s2(lin(from - 0.26, from + 0.04, t)) * (1 - s2(lin(to, to + 0.26, t))));
+  const reach = Math.max(...reaches);
   const turned = [a, b, c].map((from, i) => s2(lin(from + 0.02, from + [0.4, 0.38, 0.56][i], t)));
-  return { x, reach, turned };
+  return { x, reach, turned, at: reaches.indexOf(reach) };
+}
+const FEET = 146; // the ground under her wheels
+/** Where her hand has to be on each thing: half the width it turns through and the height, in her own units */
+const GRIPS = [[88, -535], [92, -520], [44, -560]];
+function herHold(t, s) {
+  const { x, reach, turned, at } = wayOf(t, s);
+  const calm = q4(lin(s.r('2.79') + 0.75, s.r('2.79') + 1.6, t));
+  const moving = (1 - reach) * (1 - s2(lin(s.w('wrong') + 0.5, s.w('wrong') + 1.0, t)));
+  const [half, high] = GRIPS[at];
+  return {
+    roll: ((x - 60) / TALL) * 1000, drive: Math.min(moving, 1 - calm), nod: mix(-0.35, 0.06, calm) - 0.2 * reach, lean: mix(-0.16, 0.12, calm) - 0.12 * reach,
+    near: reach > 0.02 ? [mix(120, 206 - half * Math.cos(Math.PI * turned[at]), reach), mix(-380, high, reach)] : null, // the hand goes round with the thing
+  };
 }
 const eyeAt = (t, s) => {
   const [still, house] = [s.r('2.79'), s.r('A.01')];
   return glide(t, [
     [s.a - 0.7, [-120, -322, 1.02]],
-    [s.w('why'), [wayOf(s.w('why'), s).x + 60, -322, 0.98]],
+    [s.w('start') - 0.2, [stopAt(1) + 220, -322, 0.98]],
     [still - 0.25, [stopAt(2) + 170, -322, 0.96]],
     [still + 1.5, [stopAt(2) + 560, -400, 0.76]],
     [house + 0.1, [-1240, -640, 0.6]],
@@ -125,25 +139,25 @@ const skates = () => art('2c skates', 300, 220, (c) => {
     c.save();
     c.translate(x, 196 + y);
     form(c, (q) => blob(q, [[10, -150, 1], [84, -156, 1], [88, -104], [150, -74], [166, -44, 1], [164, -28, 1], [8, -28, 1], [6, -90]]), '#e6e4ee', sh(180, -160, 60, -60, '#fffdf4', 0.9), sh(-10, -20, 60, -80, '#8a90b8', 0.7));
-    form(c, box(4, -32, 164, 13), '#c0455a');
-    form(c, [[10, -150], [84, -156], [86, -134], [10, -128]], '#c0455a');
-    for (const k of [0, 1, 2]) form(c, limb([[84, -112 + k * 15], [102, -108 + k * 14], [116, -96 + k * 11]], [3, 3, 3]), '#c0455a');
+    form(c, box(4, -32, 164, 13), '#3f6fa8');
+    form(c, [[10, -150], [84, -156], [86, -134], [10, -128]], '#3f6fa8');
+    for (const k of [0, 1, 2]) form(c, limb([[84, -112 + k * 15], [102, -108 + k * 14], [116, -96 + k * 11]], [3, 3, 3]), '#3f6fa8');
     for (const wx of [30, 72, 136]) { form(c, circlePts(wx, -10, 15, 20), '#2c3560', orb(wx + 5, -15, 13, '#9fb0ea', 0.9)); form(c, circlePts(wx, -10, 5, 12), '#e9c987'); }
     c.restore();
   }
 }, 1.2);
-const jacket = () => art('2c jacket', 380, 330, (c) => { // hung over the wall and forgotten: both sleeves dangle
-  form(c, limb([[112, 66], [58, 150], [34, 262]], [36, 30, 25]), '#8f3350', sh(100, 60, 40, 150, '#d9798a', 0.5), sh(10, 290, 60, 180, '#4c1c3a', 0.6));
-  form(c, limb([[268, 66], [322, 150], [344, 268]], [36, 30, 25]), '#b8465a', sh(380, 120, 310, 170, '#ffd2b0', 0.95));
-  for (const x of [10, 320]) form(c, (q) => q.roundRect(x, x < 100 ? 256 : 262, 50, 26, 8), '#e6c9b8', sh(x + 56, 250, x + 10, 280, '#fff4e0', 0.8));
-  form(c, (q) => blob(q, [[104, 34, 1], [152, 18], [190, 26], [228, 18], [276, 34, 1], [286, 170], [290, 300, 1], [196, 306], [92, 300, 1], [96, 170]]), '#b8465a', sh(320, 20, 190, 170, '#ffc4a4', 0.85), sh(70, 330, 170, 200, '#5c2242', 0.7));
-  form(c, box(92, 292, 200, 24), '#e6c9b8', sh(300, 280, 180, 310, '#fff4e0', 0.7));
-  form(c, (q) => blob(q, [[144, 20, 1], [190, 34], [236, 20, 1], [226, 66], [190, 92], [154, 66]]), '#5c2242');
-  form(c, (q) => blob(q, [[138, 16, 1], [160, 12, 1], [188, 92, 1], [168, 104, 1]]), '#d05c6c');
-  form(c, (q) => blob(q, [[242, 16, 1], [220, 12, 1], [192, 92, 1], [214, 104, 1]]), '#d05c6c', sh(250, 20, 200, 80, '#ffd2b0', 0.7));
-  form(c, limb([[190, 94], [189, 200], [191, 294]], [3.4, 3.4, 3.4]), '#5c2242');
+const jacket = () => art('2c jacket', 380, 330, (c) => { // on its peg and forgotten: the shoulders slope, both sleeves hang straight down
+  form(c, limb([[118, 78], [82, 164], [78, 290]], [32, 30, 25]), '#4b3f8a', sh(100, 60, 60, 150, '#9a8bd6', 0.5), sh(50, 310, 90, 190, '#251c50', 0.6));
+  form(c, limb([[262, 78], [300, 164], [304, 294]], [32, 30, 25]), '#6a58b0', sh(344, 140, 290, 180, '#f6d8d0', 0.9));
+  for (const x of [53, 279]) form(c, (q) => q.roundRect(x, x < 100 ? 282 : 286, 50, 24, 8), '#d9cfe6', sh(x + 56, 270, x + 10, 300, '#fff4e0', 0.8));
+  form(c, (q) => blob(q, [[122, 54, 1], [160, 24], [190, 20], [220, 24], [258, 54, 1], [272, 180], [284, 300, 1], [236, 306], [190, 298], [140, 308], [98, 300, 1], [110, 180]]), '#6a58b0', sh(320, 20, 190, 170, '#f0c8d8', 0.8), sh(70, 330, 170, 200, '#2e2560', 0.7));
+  form(c, limb([[98, 300], [140, 308], [190, 298], [236, 306], [284, 300]], [9, 9, 9, 9, 9]), '#d9cfe6', sh(300, 280, 180, 310, '#fff4e0', 0.7));
+  for (const [x0, x1] of [[150, 138], [232, 244]]) form(c, limb([[x0, 120], [mix(x0, x1, 0.6), 200], [x1, 286]], [2, 7, 3]), '#40347e'); // folds
+  form(c, (q) => blob(q, [[152, 26, 1], [190, 18], [228, 26, 1], [218, 66], [190, 92], [162, 66]]), '#2e2560');
+  form(c, (q) => blob(q, [[148, 22, 1], [166, 18, 1], [188, 92, 1], [168, 100, 1]]), '#8471c6');
+  form(c, (q) => blob(q, [[232, 22, 1], [214, 18, 1], [192, 92, 1], [212, 100, 1]]), '#8471c6', sh(250, 20, 200, 80, '#f6d8d0', 0.7));
+  form(c, limb([[190, 94], [189, 200], [191, 294]], [3.4, 3.4, 3.4]), '#2e2560');
   for (const y of [130, 178, 226, 268]) form(c, circlePts(202, y, 7, 14), '#f2cf8e');
-  for (const x of [120, 222]) form(c, (q) => q.roundRect(x, 206, 46, 8, 4), '#7c2c4a');
 }, 1.1);
 const glass = () => art('2c lemonade', 200, 300, (c) => {
   form(c, limb([[128, 170], [146, 60], [160, 6]], [7, 7, 7]), '#e8e4ee', sh(170, 0, 130, 100, '#ffffff', 0.9));
@@ -154,12 +168,20 @@ const glass = () => art('2c lemonade', 200, 300, (c) => {
   for (let k = 0; k < 6; k++) form(c, limb([[48, 74], [48 + 13 * Math.cos(k * 1.05), 74 + 13 * Math.sin(k * 1.05)], [48 + 25 * Math.cos(k * 1.05), 74 + 25 * Math.sin(k * 1.05)]], [1.5, 2, 2]), '#fffbe0');
   form(c, limb([[58, 90], [66, 180], [72, 270]], [4, 5, 3]), rgba('#ffffff', 0.85));
 }, 1.2);
-const STUFF = [[skates, 300, 220, 12], [jacket, 380, 330, 128], [glass, 200, 300, 12]]; // how far each reaches below the edge of the wall
+/** A post of the wall with a peg: there the jacket hangs */
+const post = () => art('2c garden post', 160, 420, (c) => {
+  form(c, box(46, 40, 60, 372), '#6b5a62', sh(120, 100, 60, 120, '#e8c8a4', 0.75), sh(40, 380, 80, 220, '#3a3450', 0.7));
+  form(c, [[38, 42], [76, 10], [114, 42]], '#87727a', sh(120, 10, 60, 50, '#ffe0b8', 0.8));
+});
+const STUFF = [[skates, 220, 161, 8], [jacket, 316, 274, 162], [glass, 122, 183, 8]]; // width, height, how far each reaches below the edge of the wall
 function thing(ctx, i, turned) {
   const [make, w, h, low] = STUFF[i];
   const angle = Math.PI * turned;
   const narrow = Math.max(0.1, Math.abs(Math.cos(angle)));
-  form(ctx, (q) => q.ellipse(THINGS[i] - 60, WALL + 8 + low / 2, w * 0.56, 14 + low / 2, 0, 0, 7), rgba('#2a3350', 0.5));
+  if (i === 1) {
+    form(ctx, box(THINGS[1] - 62, WALL + 6, 46, 262), rgba('#2a3350', 0.4)); // the shadow of the post on the wall
+    ctx.drawImage(post(), THINGS[1] - 76, WALL - 152, 160, 420);
+  } else form(ctx, (q) => q.ellipse(THINGS[i] - 34, WALL + 8, w * 0.52, 11, 0, 0, 7), rgba('#2a3350', 0.5));
   ctx.save();
   ctx.translate(THINGS[i], WALL + low);
   ctx.scale(Math.cos(angle) < 0 ? -narrow : narrow, 1);
@@ -190,8 +212,10 @@ function night(ctx, front, x, y) {
 }
 
 export const garden = graded(longWay, { x: 860, y: 420, r: 1300, near: '#f8f4f2', far: '#8a80a4' });
-function longWay(ctx, t, s) {
-  const [cx, cy, z] = eyeAt(t, s);
+/** her = { x, y, h, pose } on the screen while she is still on her way in, right = px the camera then still looks further to the right */
+function longWay(ctx, t, s, { her = null, right = 0 } = {}) {
+  const [x0, cy, z] = eyeAt(t, s);
+  const cx = x0 + right / z;
   const seen = { x0: cx - 960 / z, x1: cx + 960 / z, y0: cy - 540 / z, y1: cy + 540 / z };
   const way = wayOf(t, s);
   const dawn = lin(s.r('2.79') - 0.12, s.r('2.79') + 1.35, t);
@@ -220,19 +244,14 @@ function longWay(ctx, t, s) {
   // her two tracks through the garden
   const glimmer = 0.55 + 0.1 * Math.sin(t * 1.6);
   for (const [y, w] of [[112, 11], [178, 15]]) form(ctx, box(seen.x0 - 20, y, seen.x1 - seen.x0 + 40, w), '#8f7d70');
-  const { x, reach } = way;
-  const calm = q4(lin(s.r('2.79') + 0.75, s.r('2.79') + 1.6, t));
-  const moving = (1 - reach) * (1 - s2(lin(s.w('wrong') + 0.5, s.w('wrong') + 1.0, t)));
-  const shape = {
-    t, roll: ((x - 60) / TALL) * 1000, drive: Math.min(moving, 1 - calm), nod: mix(-0.35, 0.06, calm) - 0.3 * reach, lean: mix(-0.16, 0.12, calm), turn: 1,
-    near: reach > 0.02 ? [mix(120, 208, reach), mix(-380, -392, reach)] : null,
-  };
+  const [x, foot, tall] = her ? [cx + (her.x - 960) / z, cy + (her.y - 540) / z, her.h / z] : [way.x, FEET, TALL];
+  const shape = { t, ...(her?.pose ?? herHold(t, s)) };
   ctx.save(); // shadow: away from the morning
   ctx.globalAlpha *= 0.5;
-  ctx.transform(1, 0, 0.9, -0.12, x, 146);
-  kyraS(ctx, 0, 0, TALL, { ...shape, flat: '#33405a' });
+  ctx.transform(1, 0, 0.9, -0.12, x, foot);
+  kyraS(ctx, 0, 0, tall, { ...shape, flat: '#33405a' });
   ctx.restore();
-  kyraS(ctx, x, 146, TALL, { ...shape, r: 1, l: 0.1, shade: 0.72, rim: '#ffe2ac' });
+  kyraS(ctx, x, foot, tall, { ...shape, r: 1, l: 0.1, shade: 0.72, rim: '#ffe2ac' });
   ctx.restore();
 
   night(ctx, front, toScreen(x) + 60, 540 + (-330 - cy) * z);
@@ -241,7 +260,8 @@ function longWay(ctx, t, s) {
     if (to <= from || a <= 0) return;
     ctx.save();
     ctx.globalAlpha *= a;
-    form(ctx, box(from, 540 + (y - cy) * z, to - from, Math.max(1.5, w * z)), colour);
+    const behind = y < foot ? [toScreen(x - 0.17 * tall), toScreen(x + 0.24 * tall)] : [0, 0]; // the far track goes on behind her wheels
+    for (const [a0, b0] of [[from, Math.min(to, behind[0])], [Math.max(from, behind[1]), to]]) if (b0 > a0) form(ctx, box(a0, 540 + (y - cy) * z, b0 - a0, Math.max(1.5, w * z)), colour);
     ctx.restore();
   };
   for (const [y, w] of [[112, 11], [178, 15]]) {
@@ -253,7 +273,7 @@ function longWay(ctx, t, s) {
   const low = mix(0, 620, q4(lin(0.72, 0.5, z)));
   if (low < 600) for (let i = -1; i < 3; i++) {
     const shift = (((-cx * z * 1.35) % 1500) + 1500) % 1500;
-    ctx.drawImage(reeds(), i * 1500 + shift - 1500 + 4 * osc(t, 1), 640 + low, 1500, 520);
+    ctx.drawImage(reeds(), i * 1500 + shift - 1500 + 4 * osc(t, 1), 740 + low, 1500, 520);
   }
   if (wide > 0) branch(ctx, t, wide);
 }
@@ -266,9 +286,23 @@ const branch = (ctx, t, a) => ctx.drawImage(twig(), mix(-900, -110, q4(a)) + 5 *
 
 /** Where the sun stands on the screen in A.01, for the way to the balloon: x, y, width */
 export const sunOnScreen = (t, s) => { const [cx, cy, z] = eyeAt(t, s); return [960 + (SUN[0] - cx) * z, 540 + (ROOF - cy) * z + 26, 184]; };
-const wheel = (t, s) => { const [cx, cy, z] = eyeAt(t, s); return [960 + (wayOf(t, s).x + 40 - cx) * z, 540 + (150 - cy) * z, 520]; };
-/** 2.77 → 2.78: the edge of the file on her knees becomes the track under her wheels, and the garden opens out of it */
-export const fileToTrack = carried(0.15, 1, {
-  from: (t, s) => { const [a, b] = lapOnScreen(t, s); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 4, 210]; }, to: wheel, old: (ctx, t, s) => reading(ctx, t, s, t > s.b - 0.15 + 0.07),
-  ring: (x, y, w, e) => rrPts(x - w / 2, y - w * mix(0.16, 0.02, e), w, w * mix(0.32, 0.05, e), 6, 60), glare: '#f6ead2', fly: 0.55, open: [0.34, 1],
+/** 2.77 → 2.78: she takes the rims and rolls backwards out of her room, past the curtain, into the garden. She stays in the picture, the places change behind her */
+export const outOfTheRoom = way(0.04, 1.08, (ctx, u, { t, s, next }) => {
+  const e = q4(lin(0.06, 1, u));
+  const [cx, cy, z] = eyeAt(t, next);
+  const [old, there] = [sitting(t, s), { x: 960 + (wayOf(t, next).x - cx) * z, y: 540 + (FEET - cy) * z, h: TALL * z, pose: herHold(t, next) }];
+  const off = s2(lin(0, 0.3, u)); // her hands leave the file
+  const down = (hand, lap) => (off < 1 ? hand.map((v, i) => mix(v, lap[i], off)) : null);
+  const turnOf = 2 * Math.PI * 1000 * WHEEL; // two whole turns of the wheels more than in the garden, so that nothing jumps at the end
+  const her = {
+    x: mix(old.x, there.x, e), y: mix(old.y, there.y, e), h: mix(old.h, there.h, e),
+    pose: {
+      ...there.pose, roll: there.pose.roll + 2 * turnOf * (1 - e), nod: mix(old.pose.nod, there.pose.nod, e), lean: mix(old.pose.lean, there.pose.lean, e) + 0.12 * Math.sin(Math.PI * e),
+      near: down(old.pose.near, LAP.side[1]), far: down(old.pose.far, LAP.side[0]), drive: there.pose.drive * s2(lin(0.3, 0.5, u)),
+    },
+  };
+  garden(ctx, t, next, { her, right: 900 * (1 - e) });
+  const gone = (W + 160) * e;
+  const room = sheet(1, (c) => reading(c, t, s, { her, gone }));
+  inside(ctx, box(gone - 84, -20, W + 200, H + 40), (c) => c.drawImage(room, 0, 0));
 });

@@ -5,7 +5,7 @@ import { C2_SCREEN, cards, windowToTable } from '../lib/s2c_cards.mjs';
 import { onTheTrolley } from '../lib/s2c_ceiling.mjs';
 import { corridorOf, labelToFloor } from '../lib/s2c_corridor.mjs';
 import { greyField, windowToField } from '../lib/s2c_field.mjs';
-import { fileToTrack, garden } from '../lib/s2c_garden.mjs';
+import { garden, outOfTheRoom } from '../lib/s2c_garden.mjs';
 import { lampToJar, twoJars } from '../lib/s2c_jars.mjs';
 import { downToLetters, fileToLap, reading, sentence } from '../lib/s2c_letters.mjs';
 import { meadowOf, sunToBalloon } from '../lib/s2c_meadow.mjs';
@@ -33,7 +33,7 @@ export default (T) => [
   { id: '2.73', draw: notes, out: wallToSill },
   { id: '2.74', draw: rings, out: downToLetters },
   { id: '2.75', draw: sentence, out: fileToLap }, // and 2.76
-  { id: '2.77', draw: reading, out: fileToTrack },
+  { id: '2.77', draw: reading, out: outOfTheRoom },
   { id: '2.78', draw: garden, out: sunToBalloon }, // and 2.79 and A.01
   { id: 'A.02', draw: meadowOf, out: balloonToCaller },
   { id: 'A.03', draw: yourPhone, out: filmToPaper }, // and A.04

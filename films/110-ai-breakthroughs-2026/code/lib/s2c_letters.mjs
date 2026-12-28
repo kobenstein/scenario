@@ -2,12 +2,12 @@
 // 2.76: we rise. The line stands on a page in Kyra's file, and the tab flips from UNKNOWN to HSPB8, the name of the gene.
 // 2.77: further back. The file lies on her knees, she sits at the window in the first light and reads. The wheelchair is still there.
 import {
-  art, at, blob, form, glide, H, halo, limb, lin, mix, osc, plate, q4, rgba, ring, rrPts, s2, sh, soft, type, W,
+  art, at, blob, form, glide, H, halo, limb, lin, mix, osc, plate, q4, rgba, ring, s2, sh, soft, type, W,
 } from '../../../../bausatz/index.mjs';
 import { hand, POSE } from '../../../../bausatz/hands.mjs';
 import { kyraS } from './kyra.mjs';
 import { GOLD, WHO } from './look.mjs';
-import { block, box, camera, graded, laid, onQuad, sheet, sinking, way } from './s2c_parts.mjs';
+import { block, box, camera, graded, inside, laid, onQuad, sheet, sinking, way } from './s2c_parts.mjs';
 
 const LETTERS = [...'THEDOGSAWTHECAT'];
 const NEW = 4; // the second D stands here
@@ -180,31 +180,41 @@ function openFile(c, turn) {
   form(c, limb([[128, -452], [128 - 50 * Math.cos(Math.PI * turn), -452 - 62 * Math.sin(Math.PI * turn) + 22 * Math.cos(Math.PI * turn) * 0.4]], [3, 2]), '#fffdf2'); // a page she turns
 }
 export const reading = graded(inTheMorning, { x: 1150, y: 460, r: 1250, near: '#fff6ea', far: '#7c6890' });
-/** bare = the file has already left her knees */
-function inTheMorning(ctx, t, s, bare = false) {
-  const drift = lin(s.a - 0.5, s.b + 0.5, t);
+const zoom77 = (t, s) => 1.05 - 0.05 * lin(s.a - 0.5, s.b + 0.5, t);
+/** Kyra as she sits there and reads: place and height on the screen, and how she holds herself */
+export const sitting = (t, s) => {
+  const z = zoom77(t, s);
+  const turn = q4(lin(s.a + 0.25, s.a + 1.05, t));
+  return {
+    x: 960 + (HER.x - 960) * z, y: 620 + (HER.y - 620) * z, h: HER.h * z,
+    pose: { nod: mix(-0.75, -0.55, lin(s.a - 0.5, s.b + 0.5, t)) + 0.03 * Math.sin(t * 1.3), lean: -0.12, near: [mix(150, 86, turn), mix(-462, -436, turn) - 40 * Math.sin(Math.PI * turn)], far: [196, -470] },
+  };
+};
+/** her = she as sitting() gives her, or on her way out · gone = px the room has moved to the right while she rolls out of it */
+function inTheMorning(ctx, t, s, { her = sitting(t, s), gone = 0 } = {}) {
+  const z = zoom77(t, s);
+  const [x, y, h] = [960 + (her.x - 960) / z, 620 + (her.y - 620) / z, her.h / z];
   ctx.save();
   ctx.translate(960, 620);
-  ctx.scale(1.05 - 0.05 * drift, 1.05 - 0.05 * drift);
+  ctx.scale(z, z);
   ctx.translate(-960, -620);
-  ctx.drawImage(chamber(), -40, -40);
-  halo(ctx, 1500, 420, 800, '#ffe3b0', 0.45 + 0.2 * drift);
-  const { x, y, h } = HER;
-  const turn = q4(lin(s.a + 0.25, s.a + 1.05, t));
-  const pose = { t, nod: mix(-0.75, -0.55, drift) + 0.03 * Math.sin(t * 1.3), lean: -0.12, near: [mix(150, 86, turn), mix(-462, -436, turn) - 40 * Math.sin(Math.PI * turn)], far: [196, -470], r: 1, l: 0.12, shade: 0.75 };
-  ctx.save(); // her shadow falls to the left, towards us
-  ctx.globalAlpha *= 0.62;
-  ctx.transform(1, 0, 0.98, -0.2, x, y);
-  kyraS(ctx, 0, 0, h, { ...pose, flat: '#141c36' });
-  ctx.restore();
-  kyraS(ctx, x, y, h, { ...pose, rim: '#ffe0a8', lap: bare ? null : (c) => openFile(c, turn) });
-  ctx.drawImage(drape(), -90 + 5 * Math.sin(t * 0.8), -60, 460, 1240);
+  inside(ctx, box(gone - 60, -80, W + 200, H + 160), (c) => {
+    c.drawImage(chamber(), gone - 40, -40);
+    halo(c, gone + 1500, 420, 800, '#ffe3b0', 0.65 - 4 * (z - 1));
+    c.save(); // her shadow falls to the left, towards us
+    c.globalAlpha *= 0.62;
+    c.transform(1, 0, 0.98, -0.2, x, y);
+    kyraS(c, 0, 0, h, { t, ...her.pose, r: 1, l: 0.12, shade: 0.75, flat: '#141c36' });
+    c.restore();
+    kyraS(c, x, y, h, { t, ...her.pose, r: 1, l: 0.12, shade: 0.75, rim: '#ffe0a8', lap: (q) => openFile(q, q4(lin(s.a + 0.25, s.a + 1.05, t))) });
+  });
+  ctx.drawImage(drape(), gone - 90 + 5 * Math.sin(t * 0.8), -60, 460, 1240);
   ctx.restore();
 }
 /** Where the open file lies on the screen in 2.77 */
-export const lapOnScreen = (t, s) => { const z = 1.05 - 0.05 * lin(s.a - 0.5, s.b + 0.5, t); return LAPFILE.map(([px, py]) => [960 + (HER.x + (px * HER.h) / 1000 - 960) * z, 620 + (HER.y + (py * HER.h) / 1000 - 620) * z]); };
+const lapOnScreen = (t, s) => { const { x, y, h } = sitting(t, s); return LAPFILE.map(([px, py]) => [x + (px * h) / 1000, y + (py * h) / 1000]); };
 /** 2.76 → 2.77: we go on backwards until the file is only a small thing on her knees */
-export const fileToLap = way(0.55, 1.0, (ctx, u, { before, after, t, next }) => {
+export const fileToLap = way(0.62, 0.9, (ctx, u, { before, after, t, next }) => {
   after(ctx);
   const e = q4(lin(0, 0.94, u));
   const picture = sheet(0, before);
