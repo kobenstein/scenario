@@ -63,7 +63,7 @@ export const grow = (a, b, u) => Math.exp(mix(Math.log(a), Math.log(b), u));
 
 // ── light over a finished picture ──
 /** Everything far from the lamp at [x, y] sinks into the dark colour `tone`: a = how deep, near = px that stay clear, far = px at which it is darkest. Laid over the whole picture, last */
-export function lamp(ctx, x, y, { a = 0.6, tone = '#3a3470', near = 180, far = 1250, flat = 1 } = {}) {
+export function lamp(ctx, x, y, { a = 0.6, tone = '#3a3470', near = 180, far = 1250, flat = 1, over = 100 } = {}) { // over = px beyond the edge: more if a way moves the picture and nothing else lies beside it
   if (a <= 0) return;
   ctx.save();
   ctx.globalAlpha *= a;
@@ -74,7 +74,7 @@ export function lamp(ctx, x, y, { a = 0.6, tone = '#3a3470', near = 180, far = 1
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(tone.slice(i, i + 2), 16));
   for (const [stop, share] of [[0, 0], [0.35, 0.4], [0.7, 0.84], [1, 1]]) fall.addColorStop(stop, `rgb(${[r, g, b].map((v) => Math.round(mix(255, v, share))).join(',')})`);
   ctx.fillStyle = fall;
-  ctx.fillRect(-x - W, (-y - H) / flat, 3 * W, (3 * H) / flat); // far over the edge: in a way the picture is often moved or made smaller
+  ctx.fillRect(-x - over, (-y - over) / flat, W + 2 * over, (H + 2 * over) / flat);
   ctx.restore();
 }
 /** Light that falls through an opening: a polygon, brightest at `from`, gone in grain at `to` */
