@@ -1,5 +1,5 @@
 // What station 3 draws for itself and lends to others: the drum of the music box (8.05 turns it again), the welding arm, its sparks, and the pressed sheet of metal that the robots at the car plant handle.
-import { canvas, clamp, form, halo, lin, memo, mix, mixHex, P, plate, prng, s2, scaled, sh, trace, type, W, H } from '../../../../bausatz/index.mjs';
+import { art, canvas, clamp, form, halo, lin, memo, mix, mixHex, P, plate, prng, s2, scaled, sh, trace, type, unit, W, H } from '../../../../bausatz/index.mjs';
 import { along, between, capsule, elbow, lampFor, matter, oval, part, plank, put, towards } from './matter.mjs';
 import { casing } from './robot.mjs';
 
@@ -29,6 +29,24 @@ export function outside(ctx, x, y, r) {
   const [px, py, pr] = [a * x + c * y + e, b * x + d * y + f, r * Math.hypot(a, b)];
   return px + pr < 0 || py + pr < 0 || px - pr > ctx.canvas.width || py - pr > ctx.canvas.height;
 }
+/** A picture for a flight that keeps the grain it has at its full size, however near or far it is right now: new grain for every size of it costs more than the picture. Call it at the start of the way */
+export function level(draw) {
+  const root = unit();
+  return (c) => {
+    const near = unit() / root;
+    scaled(c, 0, 0, 1 / near, (d) => { d.scale(near, near); draw(d); });
+  };
+}
+/**
+ * A way whose old picture stands still from the share `from` on. By then it flies past so fast that nobody sees it, and a flight no longer paints two living pictures in every frame.
+ * draw = what the old shot draws, key = a name of its own for the still. Around calm(): settled('field', field, calm(partToSheet, 1))
+ */
+export const settled = (key, draw, way, from = 0.3) => (next, s) => {
+  const own = typeof way === 'function' ? way(next, s) : way;
+  const when = next.a - (own.lead ?? 0.4) + from * (own.dur ?? 0.9); // always the same moment, whichever frame is painted first
+  const still = (c) => c.drawImage(art(`s3 settled ${key}`, W, H, (d) => draw(d, when, s)), 0, 0);
+  return { ...own, fn: (ctx, u, before, after, ...rest) => own.fn(ctx, u, u < from ? before : still, level(after), ...rest) };
+};
 const [scratch, scratchCtx] = canvas(720, 760);
 /** Draws the same moving thing once per frame, for pictures that show it many times: draw(ctx) in 720 × 760 px, then use the returned canvas with drawImage */
 export function once(draw) {

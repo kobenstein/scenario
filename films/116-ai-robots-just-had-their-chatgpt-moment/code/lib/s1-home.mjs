@@ -3,7 +3,8 @@ import { art, clamp, even, form, H, halo, limb, lin, mix, orb, rgba, s2, scaled,
 import { capsule, cupRing, cupTop, GOLD, handT, matter, oval, part, plank, robotS, SHELL } from './signs.mjs';
 import { food } from './hook-food.mjs';
 import { put } from './matter.mjs';
-import { flight } from './s4.mjs';
+import { blend } from './hands.mjs';
+import { flight, ghost } from './s4.mjs';
 import { DUSK, everything, ground, lay, spots } from './s1.mjs';
 
 // ── 1.13: somebody else's flat, two rooms with a wall between them ──
@@ -83,7 +84,7 @@ function groceries(ctx, t, s, x0) {
   };
   if (one.back > 0) things('leek', one, goalLeek);
   if (two.back > 0) things('eggs', two, goalEggs);
-  robotS(ctx, rx, ry, size, { who: SHELL.hall, lamp: GLOW, bow: 0.07 + 0.09 * share, nod: 0.06 + 0.1 * (1 - share), mind: 1, eye: 1, near: { to: body(hand), pose: share > 0.1 && !now.back ? 'cup' : 'reach', angle: mix(1.35, 0.1, clamp(share * 2.5)) }, far: { to: body([bag[0] - 50, bag[1] + 10]), pose: 'cup' } });
+  robotS(ctx, rx, ry, size, { who: SHELL.hall, lamp: GLOW, bow: 0.07 + 0.09 * share, nod: 0.06 + 0.1 * (1 - share), mind: 1, eye: 1, near: { to: body(hand), pose: blend('reach', 'cup', s2(lin(0.02, 0.22, share) * (1 - lin(0, 0.3, now.back)))), angle: mix(1.35, 0.1, clamp(share * 2.5)) }, far: { to: body([bag[0] - 50, bag[1] + 10]), pose: 'cup' } });
   // the bag he holds before him: what is still in it looks out
   const inBag = 0.3; // up to here a thing is still behind the paper
   if (one.back <= 0 && one.go < inBag) things('leek', one, goalLeek);
@@ -277,12 +278,11 @@ const towelToBoard = {
       carrier(c, [x, y, r], v) {
         const a = lin(0.02, 0.14, v) * (1 - lin(0.5, 0.72, v));
         if (a <= 0) return;
-        c.save();
-        c.globalAlpha *= a;
         const tall = r * mix(0.3, 1.2, s2(lin(0, 0.45, v)));
-        part(c, plank(x - r, y - tall / 2, 2 * r, tall, 0.05 * r), LINENS[3], [x - 600, y - 900], { edge: 0.03, dark: 0.3 });
-        for (const k of [-0.36, 0.36]) form(c, plank(x - r, y + k * tall, 2 * r, 0.018 * r), rgba('#c99a7e', 0.8));
-        c.restore();
+        ghost(c, a, (d) => {
+          part(d, plank(x - r, y - tall / 2, 2 * r, tall, 0.05 * r), LINENS[3], [x - 600, y - 900], { edge: 0.03, dark: 0.3 });
+          for (const k of [-0.36, 0.36]) form(d, plank(x - r, y + k * tall, 2 * r, 0.018 * r), rgba('#c99a7e', 0.8));
+        });
       },
     });
   },

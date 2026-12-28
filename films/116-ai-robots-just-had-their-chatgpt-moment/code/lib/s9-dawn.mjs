@@ -300,7 +300,8 @@ const setToRoof = () => ({ k: 'fn', lead: 0.42, dur: 1.2, fn(ctx, u, before, aft
   const deep = ROOF_D / ROOF_W;
   const C = cameraOver(t, { a: s.r('9.17'), r: s.r });
   const b = [...C.to(MINE[0], TALL, MINE[1]), (ROOF_W / 2) * C.size(TALL, MINE[1])];
-  flight(ctx, u, before, after, { a: [x - w * 0.1, SHELF - w * 0.495, w * 0.31], b, m: [960, 520, 700], edge: (r) => plank(-r, -r * deep, 2 * r, 2 * r * deep, r * 0.06),
+  const glass = [x - w * 0.055, SHELF - w * 0.495, w * 0.28]; // small enough that the roof stays within it until the set is gone
+  flight(ctx, u, before, after, { a: glass, b, m: [960, 520, 700], edge: (r) => plank(-r, -r * deep, 2 * r, 2 * r * deep, r * 0.06),
     carrier: (c, [cx, cy, r], v) => {
       const a = lin(0.06, 0.3, v) * (1 - lin(0.54, 0.76, v));
       if (a <= 0) return;

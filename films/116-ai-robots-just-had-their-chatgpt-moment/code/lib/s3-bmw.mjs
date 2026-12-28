@@ -5,9 +5,8 @@ import { calm } from './s1.mjs';
 import { flight } from './s6-fly.mjs';
 import { armTo } from './s6.mjs';
 import { pool as shadowPool, source } from './s4.mjs';
-import { backdrop, drum, FRAME, outside, pool, PRESSED, pressed, sparks, stamped, STEEL, TAR, veil, weldArm } from './s3.mjs';
-import { pastTheEdge } from './s3-brooks.mjs';
-import { BOX, capsule, CAST, giant, handT, label, lunchbox, matter, other, oval, part, plank, put, robotS, ROBOT_STRIDE, SHELL } from './signs.mjs';
+import { backdrop, drum, FRAME, outside, pool, PRESSED, pressed, settled, sparks, stamped, STEEL, TAR, veil, weldArm } from './s3.mjs';
+import { BOX, capsule, casing, CAST, giant, handT, label, lunchbox, matter, other, oval, part, plank, put, robotS, ROBOT_STRIDE, SHELL } from './signs.mjs';
 
 // ── 3.21: the pool ──
 const NOON = [[0, '#3a7fc0'], [0.4, '#79b9e0'], [0.75, '#cfe6ee'], [1, '#fff0c8']];
@@ -86,6 +85,48 @@ export function paddling(ctx, t, s) {
   });
 }
 
+// ── 3.21 to 3.22: whose steps they were ──
+const LEG = [900, 1560]; // the still of one lower leg: knee on top, foot at the bottom
+const legCloseBy = () => art('leg close by', ...LEG, (c) => {
+  const lamp = [-700, -500];
+  const { shell, joint } = SHELL.day;
+  part(c, casing([470, 250], [430, 1290], 0, 1, 312, 190), shell, lamp, { edge: 0.02, wrap: 0.4 });
+  form(c, casing([500, 420], [470, 1080], 0, 1, 26, 16), joint.ground); // the seam along the calf
+  for (const y of [520, 940]) part(c, oval([y > 700 ? 360 : 330, y], 15), joint, lamp, { edge: 0.2 });
+  part(c, oval([470, 150], 330), joint, lamp, { edge: 0.03 });
+  part(c, oval([470, 150], 236), shell, lamp, { edge: 0.03, wrap: 0.4 });
+  part(c, oval([470, 150], 70), joint, lamp, { edge: 0.06 });
+  part(c, oval([430, 1330], 176), joint, lamp, { edge: 0.05 });
+  part(c, even([[90, 1540, 1], [110, 1450], [250, 1390], [470, 1372], [640, 1420], [690, 1540, 1]], 90, 0.4), shell, lamp, { edge: 0.03 });
+});
+/** The one whose steps shook the water walks past, close to us and from the right. Behind its leg the summer ends, and there stands the gate */
+const theLegGoesBy = (next, s) => ({
+  k: 'fn', lead: 0.6, dur: 1.15,
+  fn(ctx, u, before, after, t) {
+    const covered = next.a - 0.6 + 0.3 * 1.15; // from here on nobody looks at the water any more
+    const water = (c) => (t < covered ? before(c) : c.drawImage(art('pool behind the leg', W, H, (d) => paddling(d, covered, s)), 0, 0));
+    const gate = (c) => clockIn(c, t, next.s, { from: x });
+    void after;
+    const x = mix(W + 560, -560, 0.35 * u + 0.65 * s2(u));
+    const side = (from, to, draw) => {
+      if (to <= from) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(from, 0, to - from, H);
+      ctx.clip();
+      draw(ctx);
+      ctx.restore();
+    };
+    side(0, Math.min(W, x), water);
+    side(Math.max(0, x), W, gate);
+    ctx.save();
+    ctx.translate(x, 1330 - 70 * Math.sin(Math.PI * u)); // it lifts a little on its way and leans into the step
+    ctx.rotate(mix(-0.1, 0.1, u));
+    ctx.drawImage(legCloseBy(), -450, -1330);
+    ctx.restore();
+  },
+});
+
 // ── 3.22: the gate ──
 const MORNING = [[0, '#0f1c56'], [0.35, '#2a4a94'], [0.65, '#6f93cc'], [0.88, '#c9d6ea'], [1, '#ffe6c4']];
 const BRICK = matter('#223a7c', '#7f9fd8', '#0c1644', '#dbe6ff');
@@ -93,29 +134,42 @@ const SIGN22 = [1364, 262, 312];
 const SHADES = [BOX.plum, BOX.petrol, BOX.apricot, BOX.lilac, BOX.slate, BOX.cream];
 const CLOCK = [1802, 620, 38];
 const gateView = (t, s) => 1 + 0.045 * lin(s.a - 0.5, s.b + 0.5, t);
-export function clockIn(ctx, t, s) {
+/** What never moves at the gate, once behind the queue and once in front of it. 100 px larger than the frame on every side */
+const gateBehind = () => art('gate behind the queue', W + 200, H + 200, (c) => {
+  c.translate(100, 100);
+  backdrop(c, 'morning', (x, y) => 0.1 + 0.6 * clamp((y - 60) / 640) + 0.26 * pool(300, 620, 700, 0.6)(x, y), MORNING);
+  // the works, far behind
+  for (let i = 0; i < 6; i++) form(c, [[i * 330 - 160, 700], [i * 330 - 160, 430], [i * 330 + 60, 520], [i * 330 + 170, 430], [i * 330 + 170, 700]], '#4a69ac', sh(i * 330 - 160, 700, i * 330 - 160, 460, '#9db6de', 0.7));
+  for (const [x, w, h] of [[160, 46, 330], [260, 40, 280]]) form(c, plank(x, 700 - h - 120, w, h + 120), '#3d5a9e');
+  // the gate
+  part(c, plank(880, 110, 1300, 800), BRICK, [300, 200], { edge: 0.01, wrap: 0.35 });
+  form(c, plank(1010, 420, 720, 500), '#0a1240', orb(1370, 560, 420, '#ffd79a', 0.9), orb(1370, 430, 300, '#fff0c8', 0.8));
+  for (let x = 1030; x < 1730; x += 44) form(c, plank(x, 420, 9, 78), '#0c1644'); // it has been drawn up, its points still show
+  form(c, plank(1010, 412, 720, 16), '#0c1644');
+  // the ground
+  form(c, plank(-100, 884, 2200, 300), '#1b2c6c', orb(1370, 900, 620, '#ffd79a', 0.75, 0.24), sh(0, 1090, 0, 930, '#080e36', 0.8));
+});
+const PILLAR = [1690, 90];
+const gatePillar = () => art('gate pillar', 500, 860, (c) => {
+  c.translate(-PILLAR[0], -PILLAR[1]);
+  part(c, plank(1700, 110, 480, 830), BRICK, [300, 200], { edge: 0.02, wrap: 0.35 });
+  part(c, plank(1742, 560, 120, 170, 10), STEEL, [1370, 300], { edge: 0.05 });
+  form(c, oval([CLOCK[0], CLOCK[1]], CLOCK[2], CLOCK[2], 0, 90), '#f2f0e6');
+});
+/** from = whoever stands further to the left than this is hidden right now and need not be drawn */
+export function clockIn(ctx, t, s, { from = -200 } = {}) {
   const lamp = [1370, 300];
   const ding = s.w('clocked') + 0.02;
   through(ctx, { s: gateView(t, s), x: 960, y: 540 }, (c) => {
-    backdrop(c, 'morning', (x, y) => 0.1 + 0.6 * clamp((y - 60) / 640) + 0.26 * pool(300, 620, 700, 0.6)(x, y), MORNING);
-    // the works, far behind
-    for (let i = 0; i < 6; i++) form(c, [[i * 330 - 160, 700], [i * 330 - 160, 430], [i * 330 + 60, 520], [i * 330 + 170, 430], [i * 330 + 170, 700]], '#4a69ac', sh(i * 330 - 160, 700, i * 330 - 160, 460, '#9db6de', 0.7));
-    for (const [x, w, h] of [[160, 46, 330], [260, 40, 280]]) form(c, plank(x, 700 - h - 120, w, h + 120), '#3d5a9e');
-    // the gate
-    part(c, plank(880, 110, 1300, 800), BRICK, [300, 200], { edge: 0.01, wrap: 0.35 });
-    form(c, plank(1010, 420, 720, 500), '#0a1240', orb(1370, 560, 420, '#ffd79a', 0.9), orb(1370, 430, 300, '#fff0c8', 0.8));
-    for (let x = 1030; x < 1730; x += 44) form(c, plank(x, 420, 9, 78), '#0c1644'); // it has been drawn up, its points still show
-    form(c, plank(1010, 412, 720, 16), '#0c1644');
+    c.drawImage(gateBehind(), -100, -100);
     board(c, SIGN22, t, ding);
-    // the ground
-    form(c, plank(-100, 884, 2200, 300), '#1b2c6c', orb(1370, 900, 620, '#ffd79a', 0.75, 0.24), sh(0, 1090, 0, 930, '#080e36', 0.8));
     // the queue
     const walk = 118 * (t - s.a) + 26 * Math.sin((t - s.a) * 2);
     [['p', 0], ['p', 3], ['r', 0], ['p', 5], ['p', 2], ['r', 1], ['p', 4], ['p', 1], ['r', 2], ['p', 6], ['p', 7]].forEach(([kind, i], k) => {
       const x = 1610 - k * 178 + walk;
       const h = kind === 'r' ? 520 : 470 + ((i * 37) % 60);
       const y = 916 + (k % 2) * 16;
-      if (x > 1860 || x < -200 || outside(c, x, y - h / 2, 0.62 * h)) return; // they walk in behind the pillar of the gate
+      if (x > 1860 || x < Math.max(-200, from - 60) || outside(c, x, y - h / 2, 0.62 * h)) return; // they walk in behind the pillar of the gate
       form(c, [[x - 30, y - 2], [x + 30, y - 2], [x - 160, y + 60], [x - 260, y + 60]], null, sh(x, y, x - 220, y + 60, '#080e36', 0.7));
       if (kind === 'r') robotS(c, x, y, h, { who: SHELL.moon, lamp, ph: (walk + k * 60) / (ROBOT_STRIDE * h), amp: 0.7, mind: 1 });
       else {
@@ -126,9 +180,7 @@ export function clockIn(ctx, t, s) {
       }
     });
     // the frame of the gate stands in front of them
-    part(c, plank(1700, 110, 480, 830), BRICK, [300, 200], { edge: 0.02, wrap: 0.35 });
-    part(c, plank(1742, 560, 120, 170, 10), STEEL, lamp, { edge: 0.05 });
-    form(c, oval([CLOCK[0], CLOCK[1]], CLOCK[2], CLOCK[2], 0, 90), '#f2f0e6');
+    c.drawImage(gatePillar(), ...PILLAR);
     const race = 2 * Math.PI * 7 * lin(ding, s.b + 0.6, t) ** 2; // once they are in, the hours fly
     form(c, put(capsule([0, 4], [0, -28], 3), CLOCK, race), '#0c1644');
     form(c, put(capsule([-2, 0], [21, 0], 3.4), CLOCK, 0.5 + race / 12), '#0c1644');
@@ -503,10 +555,10 @@ const sheetToHim = (next) => ({
 });
 
 export const lineShots = (onwards) => [
-  { id: '3.21', draw: paddling, out: pastTheEdge({ colour: '#16255f' }) },
-  { id: '3.22', draw: clockIn, out: calm(intoTheClock, 1) },
-  { id: '3.23', draw: shifts, out: calm(oneOfMany, 1) },
-  { id: '3.24', draw: field, out: calm(partToSheet, 1) },
+  { id: '3.21', draw: paddling, out: theLegGoesBy },
+  { id: '3.22', draw: clockIn, out: settled('gate', clockIn, calm(intoTheClock, 1)) },
+  { id: '3.23', draw: shifts, out: settled('shifts', shifts, calm(oneOfMany, 1)) },
+  { id: '3.24', draw: field, out: settled('field', field, calm(partToSheet, 1), 0.2) },
   { id: '3.25', draw: justTheJob, out: calm(sheetToHim, 1), fast: (s) => SHEETS.map((_, i) => [lands(s, i) - 0.42, lands(s, i) + 0.4]) },
   { id: '3.28', draw: theLine, out: onwards },
 ];

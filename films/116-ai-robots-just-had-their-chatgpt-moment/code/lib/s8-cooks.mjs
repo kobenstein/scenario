@@ -322,7 +322,7 @@ function marketDay(ctx, t, s) {
   chefHat(ctx, hx + lean * 0.9 + turn * 12, hy - 6 * nod, wide, { lamp, angle: 0.1 * turn - lean * 0.0012, squash: 0.35 * ring(t - starts[1] - 0.2, 2.5, 5) + 0.35 * ring(t - starts[2] - 0.25, 2.5, 5) });
   const lift = s2(lin(starts[2] + 0.16, starts[2] + 0.4, t));
   const reach = [
-    kf(t, [[s.a, [640, 412]], [starts[1] - 0.05, [650, 404], s2], [starts[1] + 0.35, [716, 412], s2], [starts[2] - 0.02, [700, 400], s2], [starts[2] + 0.36, [636, 588], s2]]),
+    kf(t, [[s.a, [640, 412]], [starts[1] - 0.05, [650, 404], s2], [starts[1] + 0.35, [716, 412], s2], [starts[2] - 0.02, [700, 400], s2], [starts[2] + 0.36, [742, 592], s2]]),
     kf(t, [[s.a, [1290, 408]], [starts[1] - 0.05, [1280, 398], s2], [starts[1] + 0.35, [1270, 412], s2], [starts[2] - 0.02, [1250, 400], s2], [starts[2] + 0.36, [1284, 588], s2]]),
   ];
   // the crate stands on a table with a cloth

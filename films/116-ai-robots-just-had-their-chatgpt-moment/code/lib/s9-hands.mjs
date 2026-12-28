@@ -93,6 +93,7 @@ function glowRing(ctx, x, y, r, a, colour) {
 // ── 9.13 ──
 const SLAB = [486, 104]; // the floor between them: upper edge, thickness
 const LOWER = 560; // the same place, one storey down
+const TOGETHER = 352; // width of the box that they lift: it leaves room below the floor for the lift
 const PATH = [[356, 366], [470, 404], [610, 426], [760, 420], [880, 372], [980, 292], [1090, 214], [1230, 178], [1380, 196], [1500, 240]];
 const section = () => kept('section', (c) => {
   // above: her warm cabin
@@ -132,8 +133,8 @@ function together(ctx, t, s) {
   const takes = came(t, s.w('takes') - 0.35, 0.6);
   const go = guideAt(t, s);
   const lift = came(t, s.w('once') + 0.12, 0.5);
-  const box = [960, 420, 400];
-  const up = -26 * lift;
+  const box = [960, 420, TOGETHER];
+  const up = -58 * lift; // off the rollers for all to see
   const line = (dy) => PATH.map(([x, y]) => [x, y + dy]);
   const at = (share) => { // a spot on the golden line
     const points = spline(PATH, 60);
@@ -168,12 +169,12 @@ function together(ctx, t, s) {
     trail(ctx, line(dy + up), { from: 0.98 - 0.4 * go, to: 1, w: 18 });
     if (lift > 0) trail(ctx, line(dy + up), { from: 0.43 - 0.02 * lift, to: 0.43 + 0.16 * lift, w: 18 }); // both ends meet
     handS(ctx, under[0] - 236, under[1] + dy + 62 + up + breathing, size, { who, pose: pose('rest', 'flat'), angle: mix(0.12, -0.1, go), lamp, arm: 620, armR: [36, warm ? 74 : 44] });
-    handS(ctx, over[0] + 226, over[1] + dy - 72 + up - breathing, size, { who, pose: pose('reach', 'cup'), angle: Math.PI - mix(0.1, 0.36, go), flip: false, lamp, arm: 620, armR: [36, warm ? 74 : 44] });
+    handS(ctx, over[0] + 226, over[1] + dy - 72 + up - breathing, size, { who, pose: pose('reach', 'cup'), angle: -mix(0.1, 0.36, go), flip: true, lamp, arm: 620, armR: [36, warm ? 74 : 44] });
   };
   within(ctx, (c) => c.rect(-120, -120, W + 240, SLAB[0] + 124), () => hands(0, HERS, true));
   within(ctx, (c) => c.rect(-120, SLAB[0] + SLAB[1], W + 240, 700), () => hands(LOWER, SHELL.moon, false));
   const said = came(t, s.w('once') - 0.03, 0.2);
-  shining(ctx, 'ONCE', 972, SLAB[0] + 84, { size: 104, a: said, sp: 26 });
+  shining(ctx, 'ONCE', 972, SLAB[0] + 76, { size: 94, a: said, sp: 24 });
 }
 
 // ── ways ──
@@ -214,13 +215,13 @@ const gripToBox = (OPENED) => () => ({ k: 'fn', lead: 0.42, dur: 1.15, fn(ctx, u
 /** We sink with the box: his storey becomes the lower half of the picture, hers comes in above it */
 const storeyDown = () => ({ k: 'fn', lead: 0.45, dur: 1.2, fn(ctx, u, before, after) {
   const from = [TORN[0], TORN[1] - 0.4 * TORN[2], TORN[2] / 2];
-  flight(ctx, u, before, after, { a: from, b: [960, 420 + LOWER - 160, 200], m: [900, 640, 420], beyond: true, edge: (r) => plank(-r, -r * 0.8, 2 * r, 1.6 * r) });
+  flight(ctx, u, before, after, { a: from, b: [960, 420 + LOWER - 0.4 * TOGETHER, TOGETHER / 2], m: [900, 640, 420], beyond: true, edge: (r) => plank(-r, -r * 0.8, 2 * r, 1.6 * r) });
 } });
-/** The golden line runs on to both sides, and where it lies the morning opens */
+/** The golden line runs on to both sides along the light under the word, and where it lies the morning opens */
 const lineToMorning = () => ({ k: 'fn', lead: 0.32, dur: 1.2, fn(ctx, u, before, after) {
   const long = s2(lin(0, 0.4, u));
   const open = q4(lin(0.3, 1, u));
-  const y = mix(SLAB[0] + SLAB[1] / 2 + 6, H / 2, open);
+  const y = mix(SLAB[0] + SLAB[1] - 8, H / 2, open);
   before(ctx);
   const half = open * (H / 2 + 60);
   if (half > 0.5) within(ctx, (c) => c.rect(-120, y - half, W + 240, 2 * half), () => after(ctx));

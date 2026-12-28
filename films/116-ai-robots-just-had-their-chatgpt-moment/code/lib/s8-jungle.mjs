@@ -197,6 +197,7 @@ function jungle(ctx, t, s) {
 // ── 8.23: pulled smooth from the edges ──
 export const ROW = 27; // px between two smooth threads
 export const smoothColour = (i) => COLOURS[(((i * 5) % COLOURS.length) + COLOURS.length) % COLOURS.length];
+const threadLight = () => art('station 8 light on the threads', W, H, (c) => form(c, plank(0, 0, W, H), null, sh(0, 0, 1500, 900, '#ffcf94', 0.22), sh(W, H, 600, 200, '#1d1540', 0.4)), 1);
 /** Threads that run straight across and bend round what is still wild. round = [x, y, radius] */
 export function smooth(ctx, t, [cx, cy, r]) {
   form(ctx, plank(0, 0, W, H), '#2d1c46');
@@ -211,7 +212,7 @@ export function smooth(ctx, t, [cx, cy, r]) {
     if (points.every(([, py]) => py < -14 || py > H + 14)) continue;
     strand(ctx, points, 23, YARN[smoothColour(i)], { shadow: 0 });
   }
-  form(ctx, plank(0, 0, W, H), null, sh(0, 0, 1500, 900, '#ffcf94', 0.22), sh(W, H, 600, 200, '#1d1540', 0.4));
+  ctx.drawImage(threadLight(), 0, 0, W, H);
 }
 const WHOLE = 1400; // a core this large fills the picture
 /** How large the wild core still is */

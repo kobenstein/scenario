@@ -2,6 +2,8 @@
 import { at, bk, circlePts, clamp, even, form, H, halo, lin, mix, orb, P, personS, rgba, s2, scaled, sh, stage, trace, type, W, xo } from '../../../../bausatz/index.mjs';
 import { above, capsule, card, cloth, cutlery, dish, glass, GOLD, label, LINEN, matter, mindDisc, other, oval, palmOf, part, PITCH, plank, robotS, robotT, SHELL, tableOn, tomato, towards } from './signs.mjs';
 import { sleeve } from './hook-parts.mjs';
+import { blend } from './hands.mjs';
+import { ghost } from './s4.mjs';
 import { DUSK, everything, ground, lay, roundJoin, shade, spots } from './s1.mjs';
 
 // ── 1.01: a second kitchen, all lines of light ──
@@ -158,20 +160,17 @@ export const throughTheDisc = {
     before(ctx);
     if (u <= 0) return;
     everything(ctx, rgba('#04061c', turned * 0.999));
-    ctx.save();
-    ctx.globalAlpha *= turned;
-    mindDisc(ctx, x, y, r, { on: turned, turn: 1.2 * (1 - u), lamp: [700, 100], who: SHELL.moon });
-    ctx.restore();
+    halo(ctx, x, y, 3.1 * r, P.c2, 0.62 * turned * turned, { grain: 0.2 });
+    ghost(ctx, turned, (c) => mindDisc(c, x, y, r, { on: turned, turn: 1.2 * (1 - u), lamp: [700, 100], who: SHELL.moon, glow: false }));
     const open = s2(lin(0.3, 0.56, u));
     if (open <= 0) return;
     const hole = 0.56 * r;
+    const size = Math.min(1, mix(0.32, 1, s2(lin(0.3, 1, u))));
     ctx.save();
     ctx.beginPath();
     trace(ctx, circlePts(x, y, hole, 120));
     ctx.clip();
-    ctx.globalAlpha *= open;
-    const size = Math.min(1, mix(0.32, 1, s2(lin(0.3, 1, u))));
-    scaled(ctx, x - 960 * size, y - 540 * size, size, after);
+    ghost(ctx, open, (c) => scaled(c, x - 960 * size, y - 540 * size, size, after));
     ctx.restore();
   },
 };
@@ -203,7 +202,7 @@ function chore(p) {
   const goal = GOALS[step];
   const home = WAITING[own < 0.6 ? step : Math.min(2, step + 1)]; // empty, the hand already goes to the next thing
   return {
-    step, holds: own > 0.02 && own < 0.6, share, grip: mix(home.grip, WAITING[step].grip, share),
+    step, holds: own > 0.02 && own < 0.6, closed: s2(lin(0, 0.06, own) * (1 - lin(0.57, 0.68, own))), share, grip: mix(home.grip, WAITING[step].grip, share),
     u: mix(home.u, goal.u, share), v: mix(home.v, goal.v, share),
     up: mix(ON_TRAY, 0, share) + 0.3 * Math.sin(Math.PI * share) * (own < 0.6 ? 1 : 0.7),
     there: [0, 1, 2].map((i) => i < step || (i === step && own >= 0.6)),
@@ -277,7 +276,7 @@ function practiceRoom(ctx, t, s) {
   const target = [((rx - hx) / size) * 1000, ((hy - FLOOR) / size) * 1000];
   robotS(ctx, rx, FLOOR, size, {
     who: SHELL.hall, flip: true, lamp: NEARER, bow: 0.1 + 0.1 * now.share, nod: 0.16, eye: 1, mind: Math.abs(1 - 2 * alone), mindLight: alone > 0.5 ? undefined : WARM, light: { s: 1 },
-    near: { to: target, pose: now.holds ? 'pinch' : 'hover', angle: 0.9 }, far: { to: [190, -470], pose: 'rest' },
+    near: { to: target, pose: blend('hover', 'pinch', now.closed), angle: 0.9 }, far: { to: [190, -470], pose: 'rest' },
   });
   // the desk with the two levers, and who moves them
   const swing = (side) => -0.42 + 0.72 * (t < go ? now.share : 0.35 + 0.05 * Math.sin(t)) + side * 0.06;

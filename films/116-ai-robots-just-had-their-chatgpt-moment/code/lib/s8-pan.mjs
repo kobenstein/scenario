@@ -10,7 +10,7 @@ import { APRICOT, backWall, creep, creptTo, inside, lies, popFill, SOOT, sunPatc
 const LAMP = [340, 60];
 
 // ── 8.29: the floor is a lid ──
-const DOWN = { from: 760, to: 400 }; // where the floor is on the screen before and after the look goes down
+const DOWN = { from: 760, to: 440 }; // where the floor is on the screen before and after the look goes down
 const floorAt = (t, s) => kf(t, [[s.w('hides') - 0.3, DOWN.from], [s.w('hides') + 0.45, DOWN.to, q4]]);
 const plainSky = () => art('station 8 plain sky', W + 200, 2000, (c) => {
   form(c, plank(0, 0, W + 200, 2000), '#8e5170');

@@ -4,9 +4,10 @@ import { handShade, through } from './hook-parts.mjs';
 import { flight } from './s6-fly.mjs';
 import { armTo, dateEgg, nameTag, puffs } from './s6.mjs';
 import { looking, lookOn, pool as shadowPool, source } from './s4.mjs';
-import { backdrop, pool, STEEL, veil } from './s3.mjs';
+import { backdrop, level, pool, STEEL, veil } from './s3.mjs';
+import { calm } from './s1.mjs';
 import { creeping } from './s2.mjs';
-import { warmDisc } from './s3-party.mjs';
+import { bodyCan, warmDisc } from './s3-party.mjs';
 import { battery, blend, capsule, CAST, elbow, handS, handT, matter, oval, palmOf, part, plank, put, remote, robotF, SHELL, towards, YOURS } from './signs.mjs';
 
 const EVENING = [[0, '#171346'], [0.3, '#47307f'], [0.55, '#a05b8e'], [0.8, '#f0a878'], [1, '#ffe3ae']];
@@ -217,33 +218,55 @@ export function march(ctx, t, s, { walker: there = true } = {}) {
 export const discToSun = (next) => ({
   k: 'fn', lead: 0.35, dur: 1.2,
   fn(ctx, u, before, after, t, s) {
-    const [x, y, r] = warmDisc(t, s);
+    const begun = next.a - 0.35; // his head stands still as soon as we fly into it, so it is painted only once
+    const [x, y, r] = warmDisc(begun, s);
+    // The dark rim of the disc is the frame through which we fly: it grows with the opening, until it has passed us on all sides
+    const wider = s2(lin(0.35, 0.65, u)); // as in flight(): the edge of the new picture goes from 0.75 of the disc to beyond the corners
+    const rim = (c, [cx, cy, cr]) => {
+      const edge = 0.75 * cr * ((1.05 * Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy))) / (0.75 * cr)) ** wider;
+      if (edge < 0.98 * cr || wider >= 1) return; // up to here his own rim is still round it
+      const wide = 0.15 * edge;
+      c.save();
+      c.lineWidth = wide;
+      c.strokeStyle = '#1b1f50';
+      c.beginPath();
+      c.arc(cx, cy, edge + 0.42 * wide, 0, 2 * Math.PI);
+      c.stroke();
+      c.lineWidth = 0.12 * wide;
+      c.strokeStyle = '#5b5e9c';
+      c.beginPath();
+      c.arc(cx, cy, edge + 0.86 * wide, 0, 2 * Math.PI);
+      c.stroke();
+      c.restore();
+    };
+    void before;
+    const rises = s2(lin(0.14, 0.34, u));
+    const land = level((d) => {
+      d.save();
+      d.beginPath();
+      d.rect(-400, mix(840, 540, rises), W + 800, H);
+      d.clip();
+      march(d, t, next.s, { walker: false });
+      d.restore();
+      brooksWalks(d, t, lead(t, next.s) - camera(t, next.s) - 620 * (1 - rises));
+    });
     const glowing = (c) => { // the disc in his head turns into the sun. In it the land comes up, and Brooks walks in front of it
-      before(c);
+      c.drawImage(art('his head, lent', W, H, (d) => bodyCan(d, begun, s)), 0, 0);
       const on = s2(lin(0.04, 0.2, u));
-      if (on <= 0) return;
+      if (on <= 0 || wider > 0.25) return; // by then the new picture covers the disc
       c.save();
       c.globalAlpha *= on;
       part(c, oval([x, y], r, r, 0, 90), matter('#ffcf82', '#fff4cf', '#f08e62', '#ffffff'), [x, -400], { edge: 0, wrap: 0.6, dark: 0.5 });
       c.restore();
-      const come = s2(lin(0.14, 0.34, u));
-      if (come <= 0) return;
+      if (rises <= 0) return;
       c.save();
       c.beginPath();
       trace(c, oval([x, y], r, r, 0, 90));
       c.clip();
-      looking(c, lookOn(SUN, [x, y, r]), (d) => {
-        d.save();
-        d.beginPath();
-        d.rect(-400, mix(840, 540, come), W + 800, H);
-        d.clip();
-        march(d, t, next.s, { walker: false });
-        d.restore();
-        brooksWalks(d, t, lead(t, next.s) - camera(t, next.s) - 620 * (1 - come));
-      });
+      looking(c, lookOn(SUN, [x, y, r]), land);
       c.restore();
     };
-    flight(ctx, u, glowing, after, { a: [x, y, r], b: SUN, m: [1000, 500, 420] });
+    flight(ctx, u, glowing, level(after), { a: [x, y, r], b: SUN, m: [1000, 500, 420], carrier: rim });
   },
 });
 
@@ -508,7 +531,7 @@ const intoTheEgg = (next) => ({
   k: 'fn', lead: 0.5, dur: 1.15,
   fn(ctx, u, before, after, t, s) {
     const [x, y, r] = eggAt(t, s);
-    flight(ctx, u, (c) => fondOf(c, t, s, { egg: false }), (c) => theBet(c, t, next.s, { last: false }), {
+    flight(ctx, u, level((c) => fondOf(c, t, s, { egg: false })), level((c) => theBet(c, t, next.s, { last: false })), {
       a: [x, y, r], b: LAST, m: [1240, 560, 300],
       carrier: (c, [cx, cy, cr], v) => {
         const angle = -0.25 * 0;
@@ -543,21 +566,97 @@ const packagePicture = () => art('toy package', 1300, 1250, (c) => {
   form(c, plank(-70, 34, 140, 40, 20), '#0d0a2e');
 }, 1);
 const swing = (t, s) => 0.03 * Math.sin((t - s.a) * 1.5) + 0.05 * ring(t - s.a - 0.35, 0.8, 1.2);
-export function soldSeparately(ctx, t, s) {
+/** there = false: the one in the middle is not on its hook any more */
+export function soldSeparately(ctx, t, s, { there = true } = {}) {
   backdrop(ctx, 'toy shop', (x, y) => 0.06 + 0.5 * pool(560, 120, 900, 0.8)(x, y), [[0, '#0b0a30'], [0.4, '#2a2470'], [0.75, '#7a5aac'], [1, '#ffd0b0']]);
   for (let x = 40; x < W; x += 92) for (let y = 40; y < 1000; y += 92) form(ctx, oval([x, y], 6), '#120f3e');
   const view = { s: 1 + 0.05 * lin(s.a, s.b, t), x: 960, y: 540 };
   through(ctx, view, (c) => {
     for (const [x, late] of [[-250, 0.5], [2170, 0.9]]) hung(c, x, t - late, s, 0.86, true);
-    hung(c, 960, t, s, 1, false);
+    if (there) hung(c, 960, t, s, 1, false);
   });
 }
+const SINKS = [1660, 836]; // where it goes into the pool, to the right of you and in front of your tools
+/** 3.20 to 3.21: the package comes off its hook and falls. We look after it, down past the shelf, and down there it is summer and it falls into your pool */
+const offTheHook = (next) => ({
+  k: 'fn', lead: 0.5, dur: 1.4,
+  fn(ctx, u, before, after, t, s) {
+    const begun = next.a - 0.5;
+    const board = 96; // the shelf between the two
+    const down = s2(lin(0.12, 0.68, u)) * (H + board);
+    const look = (y, from, to, draw) => {
+      if (to <= from) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, from, W, to - from);
+      ctx.clip();
+      ctx.translate(0, y);
+      draw(ctx);
+      ctx.restore();
+    };
+    const wall = (c) => c.drawImage(art('shop without the toy', W, H, (d) => soldSeparately(d, begun, s, { there: false })), 0, 0);
+    look(-down, 0, Math.min(H, H - down), wall);
+    look(H + board - down, Math.max(0, H + board - down), H, after);
+    void before;
+    if (down > 0 && down < H + board) form(ctx, plank(-20, H - down, W + 40, board), '#120f3e', sh(0, H - down, 0, H - down + 40, '#6a58b0', 0.6));
+    // the package: first one side of it gives way, then it falls away from us, and turns
+    const size = 1 + 0.05 * lin(s.a, s.b, begun); // as large as soldSeparately() shows it at that moment
+    const fall = lin(0.1, 0.72, u);
+    const away = fall ** 1.5;
+    const k = size * mix(1, 0.2, s2(fall) * 0.5 + away * 0.5);
+    const tilt = swing(begun, s) + 0.14 * s2(lin(0, 0.16, u)) + 0.62 * away;
+    const surface = SINKS[1] + (H + board - down);
+    const under = Math.max(0, u - 0.72) / 0.28; // it goes under
+    const hangs = 960 - 610 * size * Math.sin(swing(begun, s)); // its middle, while it still hangs
+    const middle = [mix(hangs, SINKS[0], away), mix(540, SINKS[1] - 90, away) + 460 * under + 26 * s2(lin(0, 0.12, u)) * (1 - away)];
+    if (under < 1) {
+      ctx.save();
+      if (fall >= 1) {
+        ctx.beginPath();
+        ctx.rect(0, 0, W, surface);
+        ctx.clip();
+      }
+      ctx.translate(...middle);
+      ctx.rotate(tilt);
+      ctx.scale(k, k);
+      veil(ctx, plank(-560 + 160 * fall, -550 + 120 * fall, 1200, 1140), '#08072a', 0.45 * (1 - lin(0, 0.16, fall))); // its shadow stays behind on the wall and is gone before the sky comes up
+      ctx.drawImage(art('toy that falls', 1300, 1250, (d) => { d.translate(650, 60 - 30); packed(d, begun, s, false); }), -650, -640);
+      ctx.restore();
+    }
+    // the water jumps up where it went in
+    const since = (u - 0.72) * 1.4;
+    if (since <= 0) return;
+    const left = 1 - lin(0.12, 0.38, since);
+    ctx.save();
+    ctx.globalAlpha *= left;
+    for (const [late, w] of [[0, 9], [0.08, 6]]) {
+      const r = 90 + 620 * Math.max(0, since - late);
+      ctx.lineWidth = w;
+      ctx.strokeStyle = '#e6fffa';
+      ctx.beginPath();
+      ctx.ellipse(SINKS[0], surface, r, 0.24 * r, 0, 0, 2 * Math.PI);
+      ctx.stroke();
+    }
+    const random = prng(321);
+    for (let i = 0; i < 22; i++) {
+      const [vx, vy, r] = [(random() - 0.5) * 760, -420 - 760 * random(), 7 + 13 * random()];
+      const y = vy * since + 2600 * since * since;
+      if (y < 20) form(ctx, oval([SINKS[0] + (random() - 0.5) * 150 + vx * since, surface + y], r * 0.8, r), i % 3 ? '#cdf3f2' : '#ffffff');
+    }
+    ctx.restore();
+  },
+});
 function hung(c, x, t, s, size, dimmed) {
   c.save();
   c.translate(x, -70);
   c.rotate(swing(t, s));
   c.scale(size, size);
   if (!dimmed) veil(c, plank(-560, 60, 1200, 1140), '#08072a', 0.45);
+  packed(c, t, s, dimmed);
+  c.restore();
+}
+/** The package itself, hung up at its upper edge */
+function packed(c, t, s, dimmed) {
   c.drawImage(packagePicture(), -650, -30);
   const inside = (draw) => { c.save(); c.translate(0, 30); draw(); c.restore(); };
   inside(() => {
@@ -605,8 +704,6 @@ function hung(c, x, t, s, size, dimmed) {
       type(q, 'NOT INCLUDED', 0, 54, { size: 58, align: 'center', color: '#2a1c55' });
     }, -0.05);
   });
-  c.restore();
-  if (dimmed) veil(c, plank(x - 700, -200, 1400, 1500), '#0b0a30', 0.0);
 }
 /** The look moves on along the wall, past the edge of a shelf */
 export const pastTheEdge = ({ lead: early = 0.45, dur = 1.1, way = 1, colour = '#120f3e' } = {}) => () => ({
@@ -628,10 +725,10 @@ export const pastTheEdge = ({ lead: early = 0.45, dur = 1.1, way = 1, colour = '
   },
 });
 
-export const brooksShots = (onwards) => [
-  { id: '3.14', draw: march, out: mastToRemote },
+export const brooksShots = [
+  { id: '3.14', draw: march, out: calm(mastToRemote, 1) },
   { id: '3.16', draw: creeping(0.05, batteriesIn, [LIT[0], LIT[1]]), out: openInto([LIT[0] - 48, LIT[1] - 27, 96]), fast: (s) => [[s.w('gone') - 0.52, s.w('gone')]] },
   { id: '3.18', draw: fondOf, fromClip: outOfThePanel, out: intoTheEgg },
   { id: '3.19', draw: theBet, out: pastTheEdge(), fast: (s) => [[s.w('pathetic'), s.w('pathetic') + 0.3]] },
-  { id: '3.20', draw: soldSeparately, out: onwards },
+  { id: '3.20', draw: soldSeparately, out: offTheHook },
 ];

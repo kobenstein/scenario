@@ -30,7 +30,8 @@ const LENS = 1100;
 const [LONG, HALF, TOP] = [54, 1.1, 0.75]; // the table: its length, half its width, its height in metres
 const [SIDE, ROOF] = [4.3, 4.2];
 const PANE = { z: 58, w: 6.4, h: 3.6, y: 0.35 };
-const LAMPS = [1, 6, 11, 16, 22, 28, 35, 43, 52];
+const LAMP_Z = 1;
+const PANELS = [52, 47, 42, 37, 32, 27, 22, 17, 12, 7]; // where the dark ceiling lights begin, the far ones first
 const LAMP_Y = 3.02;
 const COLD_LAMP = matter('#2c3a86', '#5b70cc', '#121b54', '#93a6f0');
 const seat = (t, s) => ({ x: 0.1 - 0.1 * s2(lin(s.a, s.b, t)), h: 2.36, z: -3.5 + 0.4 * lin(s.a - 0.6, s.b, t), yh: 336 });
@@ -77,12 +78,17 @@ function breakRoom(ctx, t, C, pane, tables) {
     }
   }
   quad([[-SIDE, ROOF, near], [SIDE, ROOF, near], [SIDE, ROOF, PANE.z], [-SIDE, ROOF, PANE.z]], '#121b54', sh(960, -20, 960, at(0, ROOF, PANE.z)[1], '#54396c', 0.7 * lit));
-  // lamps: a long row, one of them burns
-  for (const z of [...LAMPS].reverse()) {
-    if (z < near + 0.2) continue;
-    const [x, y] = at(0, LAMP_Y, z);
-    const k = size(z);
-    form(ctx, plank(x - 0.012 * k, at(0, ROOF, z)[1], 0.024 * k, y - at(0, ROOF, z)[1]), '#0a1040');
+  // the long row of lights in the ceiling is out: flat glass, so that nothing hangs before the window when we fly to it
+  for (const z of PANELS) {
+    const [a, b] = [Math.max(near, z), z + 2.2];
+    if (b < near + 0.1) continue;
+    quad([[-0.62, ROOF, a], [0.62, ROOF, a], [0.62, ROOF, b], [-0.62, ROOF, b]], '#080e3a');
+    quad([[-0.5, ROOF, a], [0.5, ROOF, a], [0.5, ROOF, b - 0.12], [-0.5, ROOF, b - 0.12]], tone('#33418e', '#8a5a70', z), sh(960, at(0, ROOF, b)[1], 960, at(0, ROOF, a)[1], tone('#6478cc', '#d99a80', z), 0.6));
+  }
+  if (LAMP_Z > near + 0.2) { // only the lamp over the two seats hangs down, and it burns
+    const [x, y] = at(0, LAMP_Y, LAMP_Z);
+    const k = size(LAMP_Z);
+    form(ctx, plank(x - 0.012 * k, at(0, ROOF, LAMP_Z)[1], 0.024 * k, y - at(0, ROOF, LAMP_Z)[1]), '#0a1040');
     part(ctx, oval([x, y], 0.33 * k), COLD_LAMP, [x, H], { edge: 0.08 });
   }
   // the table
@@ -142,7 +148,7 @@ const WOOD = matter('#b26c50', '#ffd293', '#4c2a54', '#fff0c4');
 /** One of the two that stand down. Its middle on the floor is x, z in metres */
 function chair(ctx, at, size, side, x, z) {
   const k = size(z);
-  const lamp = at(0, LAMP_Y, LAMPS[0]);
+  const lamp = at(0, LAMP_Y, LAMP_Z);
   const bar = (a, b, w) => part(ctx, limb([at(...a), at(...b)], [w * k, w * k]), WOOD, lamp, { edge: 0.16 });
   form(ctx, oval(at(x + side * 0.1, 0, z), 0.42 * k, 0.08 * k), rgba('#0a0f38', 0.5));
   for (const [dx, dz] of [[0.2, 0.2], [-0.2, 0.2]]) bar([x + dx, 0.45, z + dz], [x + dx * 1.15, 0.02, z + dz], 0.017);
@@ -159,8 +165,8 @@ function twoLeft(ctx, t, s) {
 }
 /** The near end with its lamp, the two chairs and the two mugs */
 function nearEnd(ctx, t, at, size, on) {
-  const [lx, ly] = at(0, LAMP_Y, LAMPS[0]);
-  const k = size(LAMPS[0]);
+  const [lx, ly] = at(0, LAMP_Y, LAMP_Z);
+  const k = size(LAMP_Z);
   if (on > 0 && k < 2000) {
     cone(ctx, [lx, ly + 0.2 * k, 0.3 * k], [lx, at(0, TOP, 1)[1], 1.1 * k], { colour: '#ffd79a', a: 0.32 * on });
     halo(ctx, lx, ly, 1.7 * k, '#ffcf8a', 0.75 * on);
@@ -338,8 +344,8 @@ function coming(ctx, t, s) {
 /** The moon over all halls is the lamp over the table of the last two */
 export const moonToLamp = (MOON) => () => ({ k: 'fn', lead: 0.5, dur: 1.2, fn(ctx, u, before, after, t, s) {
   const C = seat(t, { a: s.b, b: s.b + 3.1 });
-  const [x, y] = look(C)(0, LAMP_Y, LAMPS[0]);
-  const r = (0.36 * LENS) / (LAMPS[0] - C.z);
+  const [x, y] = look(C)(0, LAMP_Y, LAMP_Z);
+  const r = (0.36 * LENS) / (LAMP_Z - C.z);
   flight(ctx, u, before, after, { a: MOON(t, s), b: [x, y, r], m: [960, 480, 430],
     carrier: (c, [mx, my, mr], v) => { // cyan goes out, warm comes on
       const a = lin(0.3, 0.5, v) * (1 - lin(0.72, 0.95, v));

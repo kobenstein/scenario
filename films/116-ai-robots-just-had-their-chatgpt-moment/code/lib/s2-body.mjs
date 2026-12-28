@@ -5,7 +5,7 @@ import { between, elbow, put } from './matter.mjs';
 import { food } from './hook-food.mjs';
 import { inHand, sleeve } from './hook-parts.mjs';
 import { creeping, crept } from './s2.mjs';
-import { flight } from './s4.mjs';
+import { flight, ghost } from './s4.mjs';
 import { ground, lay, roundJoin, shade, spots } from './s1.mjs';
 
 /** Things in daylight */
@@ -51,7 +51,7 @@ function tram(ctx, t, s) {
     ctx.beginPath();
     trace(ctx, plank(x, y, w, h, 44));
     ctx.clip();
-    for (const shift of [0, 2400, -2400]) { const cx = -1300 + shift - drift + 1200; if (cx < x + w && cx + 2400 > x) ctx.drawImage(city(), cx, y, 2400, 860); }
+    for (const shift of [0, 2400, -2400]) { const cx = -1300 + shift - drift + 1200; if (cx < x + w && cx + 2400 > x) ctx.drawImage(city(), cx, y, 2402, 860); } // two px more, so that no line shows where it begins again
     form(ctx, [[x + 90, y], [x + 230, y], [x - 60, y + h], [x - 200, y + h]], rgba('#ffffff', 0.22));
     ctx.restore();
   }
@@ -104,7 +104,7 @@ function inTheTram(ctx, t, s) {
   shade(ctx, oval([YOU.x + 60, YOU.y + 14], 330, 40), [YOU.x, YOU.y - 20], [YOU.x, YOU.y + 60], '#2c2560', 0.6);
   const turned = (point) => put([[(point[0] / 1000) * YOU.h, (point[1] / 1000) * YOU.h]], [YOU.x, YOU.y], lean)[0];
   const loop = strap(ctx, HAND[0] - 14, 0.9 * lean, 340);
-  const [shoulder, farShoulder] = [turned([-10, -762]), turned([22, -760])];
+  const [shoulder, farShoulder] = [turned([-10, -806]), turned([22, -760])];
   const dusk = between(YOURS.sleeve, matter('#5a3a62', '#c98a5a', '#2a1c4e', '#ffd890'), inside);
   const phone = turned([240, -738]);
   const lit = [phone[0] - 30, phone[1] - 40];
@@ -126,7 +126,7 @@ function inTheTram(ctx, t, s) {
     if (inside > 0) { // everything under the head turns into dusk, so that the gold shows
       c.save();
       c.beginPath();
-      c.rect(-900, -0.826 * YOU.h, 1800, 1300);
+      c.rect(-900, -0.856 * YOU.h, 1800, 1300);
       c.clip();
       c.globalAlpha *= 0.84 * inside;
       personS(c, 0, 0, YOU.h, { ...CAST.you, look: flatLook('#3a2456'), t, arms: 'none', nod: -0.85 });
@@ -137,7 +137,7 @@ function inTheTram(ctx, t, s) {
   const wrist = [loop[0] - 76, loop[1] + 88]; // so that the fist closes round the lower bar of the loop
   const total = Math.hypot(wrist[0] - shoulder[0], wrist[1] - shoulder[1]);
   const long = [Math.max(292, total * 0.52), Math.max(276, total * 0.51)];
-  sleeve(ctx, shoulder, wrist, { who: mine, wide: [66, 42], size: 1.12, bend: 1, long, pose: 'closed', turn: -0.42, lamp: SUN });
+  sleeve(ctx, shoulder, wrist, { who: mine, wide: [60, 42], size: 1.12, bend: 1, long, pose: 'closed', turn: -0.42, lamp: SUN });
   // golden threads work inside the outline, all by themselves
   if (inside > 0) {
     const joint = elbow(shoulder, wrist, ...long, 1);
@@ -255,7 +255,8 @@ const loopToRim = roundJoin(loopSeen, () => [TUMBLER.x, TUMBLER.top + 6, TUMBLER
 const BAG = { x: 900, y: 560, half: 430 };
 const DAMP = [930, 640];
 const KRAFT = matter('#c89a72', '#ffe8bc', '#7a4f70', '#fff8e0');
-const underBag = () => ground('sky under the bag', spots(0.34, [300, 120, 1200, 900, 0.62, 1.4]), [[0, '#8a86cc'], [0.45, '#b9b8ea'], [0.75, '#ead9ea'], [1, '#fff3da']], { grain: 0.24 });
+const WET = matter('#7d5468', '#dda98c', '#3f2650', '#ffe2b8'); // the same paper, soaked
+const underBag =() => ground('sky under the bag', spots(0.34, [300, 120, 1200, 900, 0.62, 1.4]), [[0, '#8a86cc'], [0.45, '#b9b8ea'], [0.75, '#ead9ea'], [1, '#fff3da']], { grain: 0.24 });
 const giving = (s) => ({ first: s.w('noticing') + 0.35, tears: s.w('tear') - 0.42, falls: s.w('tear') + 0.14 });
 function paperBag(ctx, t, s) {
   lay(ctx, underBag());
@@ -278,46 +279,87 @@ function paperBag(ctx, t, s) {
   const wet = mix(0.55, 1.15, s2(lin(s.a - 0.2, tears + 0.1, t)));
   const [dx, dy] = [DAMP[0], DAMP[1] + sag];
   const blot = (k) => Array.from({ length: 60 }, (_, i) => { const a = (i / 60) * 2 * Math.PI; const r = 172 * wet * k * (1 + 0.1 * Math.sin(3 * a + 1) + 0.06 * Math.sin(7 * a)); return [dx + r * 1.15 * Math.cos(a), dy + r * 0.62 * Math.sin(a)]; });
+  ctx.save(); // paper can only be wet where there is paper
+  ctx.beginPath();
+  trace(ctx, [[x - half, y - 8], [x - half * 0.86, -140], [x + half * 0.9, -140], [x + half, y], ...bottom.slice(3)]);
+  ctx.clip();
   form(ctx, blot(1), rgba('#5e3a5c', 0.55));
   form(ctx, blot(0.8), rgba('#4a2c54', 0.6));
-  // the lemon presses through, fibre after fibre lets go
-  const drop = gone * 118 + (gone >= 1 ? 6 * Math.exp(-6 * (t - falls - 0.26)) * Math.sin(22 * (t - falls - 0.26)) : 0);
-  const bulge = s2(lin(first, tears, t));
+  ctx.restore();
+  // the lemon presses into the wet paper from above: a dome with folds that run away from it. Later it hangs down empty
+  const landed = Math.max(0, t - falls - 0.26);
+  const drop = gone * 118 + (gone >= 1 ? 6 * Math.exp(-6 * landed) * Math.sin(22 * landed) : 0);
+  const bulge = s2(lin(first - 0.1, tears, t));
+  const full = bulge * (1 - 0.14 * s2(gone));
   const lemonAt = [dx - 6, dy + 6 + 26 * rip + drop];
-  if (rip > 0) form(ctx, even([[dx - 150 * rip, dy - 6, 1], [dx - 70 * rip, dy - 52 * rip], [dx + 20, dy - 44 * rip], [dx + 90 * rip, dy - 54 * rip], [dx + 158 * rip, dy + 4, 1], [dx + 80 * rip, dy + 50 * rip], [dx - 20, dy + 58 * rip], [dx - 90 * rip, dy + 48 * rip]], 70, 0.3), '#2a1840');
-  // your other hand is there before it falls
-  const come = s2(lin(tears - 0.62, tears + 0.12, t));
-  const palm = [mix(-260, dx - 268, come), mix(1240, dy + 292, come) + (gone >= 1 ? 16 * Math.exp(-7 * (t - falls - 0.26)) * Math.sin(12 * (t - falls - 0.26)) : 0)];
-  trail(ctx, [[-240, 1240], [120, 1090], [420, 1010], [dx - 60, dy + 250]], { from: 0, to: come, w: 12, alpha: 0.9 * (1 - 0.6 * lin(falls + 0.3, falls + 1, t)) });
-  const lemon = () => food(ctx, 'lemon', lemonAt[0], lemonAt[1], 226, { angle: 0.5 + 0.4 * gone, lamp: SUN, shadow: 0 });
-  const hold = () => handS(ctx, ...palm, 3.1, { who: YOURS, pose: 'cup', angle: Math.PI - 0.06, flip: true, lamp: SUN, arm: 420, armR: [36, 58], inside: null });
-  hold();
-  if (gone <= 0) {
-    ctx.save();
-    ctx.beginPath();
-    trace(ctx, oval([dx, dy + 4], 170 * rip + 0.1, 66 * rip + 0.1));
-    ctx.rect(dx - 400, dy + 30, 800, 400);
-    ctx.clip();
-    if (rip > 0.2) lemon();
-    ctx.restore();
-    if (rip <= 0.2) form(ctx, oval([dx, dy + 8], 120 * bulge + 2, 58 * bulge + 1, 0, 50), rgba('#e8b85a', 0.4 * bulge), sh(dx - 120, dy - 40, dx + 60, dy + 40, '#ffe9b0', 0.5));
-  }
-  for (let i = 0; i < 9; i++) { // the fibres
-    const u = -1 + (2 * i) / 8;
-    const snaps = tears + 0.05 + 0.5 * ((i * 0.618) % 1);
-    const a = 1 - lin(snaps, snaps + 0.05, t);
-    if (t < tears) continue;
-    const [fx, top, low] = [dx + u * 128 * rip, dy - 44 * rip * Math.sqrt(1 - 0.8 * u * u), dy + 46 * rip * Math.sqrt(1 - 0.8 * u * u)];
+  ghost(ctx, lin(0, 0.6, bulge) * (1 - 0.35 * gone), (c) => {
+    const dome = Array.from({ length: 70 }, (_, i) => { const a = (i / 70) * 2 * Math.PI; const r = mix(0.5, 1, full) * (1 + 0.035 * Math.sin(3 * a + 1) + 0.02 * Math.sin(5 * a)); return [dx - 2 + 172 * r * Math.cos(a), dy - 4 + 98 * r * Math.sin(a) + 10 * full]; });
+    part(c, dome, WET, [dx - 500, dy - 700], { edge: 0.03, wrap: 0.72, dark: 0.5 });
+    for (const [a, long, bent] of [[-2.45, 0.42, 0.24], [-1.86, 0.3, -0.1], [-1.2, 0.38, 0.14], [-0.62, 0.46, -0.2], [0.72, 0.4, 0.2], [2.3, 0.44, -0.24]]) {
+      const on = (r, turn) => [dx - 2 + 172 * r * Math.cos(a + turn), dy - 4 + 10 * full + 98 * r * Math.sin(a + turn)];
+      form(c, limb(spline([on(1.06 - long * full, bent), on(1 - 0.3 * long * full, bent * 0.3), on(1 + 0.24 * full, -0.3 * bent)], 10), [0.6, 3, 0.6], 24), rgba('#3a2148', 0.34));
+    }
+  });
+  // the hole opens in the dome. Whatever is not under it stays behind the paper, until the lemon pushes the lower edge away
+  const [wide, high] = [150 * rip ** 0.7, 56 * rip];
+  const hole = (push = 0) => Array.from({ length: 80 }, (_, i) => {
+    const a = (i / 80) * 2 * Math.PI;
+    const r = 1 + 0.06 * Math.sin(5 * a + 2) + 0.045 * Math.sin(11 * a) + 0.03 * Math.sin(23 * a + 1);
+    const low = Math.max(0, Math.sin(a));
+    return [dx - 2 + (wide + 60 * push * low) * r * Math.cos(a), dy + 8 + high * r * Math.sin(a) + 260 * push * low];
+  });
+  const lemon = (c) => food(c, 'lemon', lemonAt[0], lemonAt[1], 226, { angle: 0.5 + 0.4 * gone, lamp: SUN, shadow: 0 });
+  if (rip > 0) {
+    form(ctx, hole(), '#2a1840');
+    if (gone <= 0) {
+      ctx.save();
+      ctx.beginPath();
+      trace(ctx, hole());
+      ctx.clip();
+      lemon(ctx);
+      form(ctx, plank(dx - 200, dy - 80, 400, 200), null, sh(dx, dy - 8 - high, dx, dy - 8 - high + 44, '#2a1840', 0.8)); // the paper above throws its shadow on it
+      ctx.restore();
+    }
+    // the torn edge is light, and fibre after fibre lets go
     ctx.save();
     ctx.lineCap = 'round';
-    ctx.strokeStyle = '#ffe2b4';
-    ctx.lineWidth = 5;
+    ctx.strokeStyle = '#c4957f';
+    ctx.lineWidth = 3.6 * Math.min(1, 3 * rip);
     ctx.beginPath();
-    if (a > 0) { ctx.moveTo(fx, top); ctx.lineTo(fx + 5, low); } else { ctx.moveTo(fx, top); ctx.quadraticCurveTo(fx + 12, top + 12, fx + 16 * Math.sin(t * 6 + i), top + 24); ctx.moveTo(fx + 5, low); ctx.quadraticCurveTo(fx - 6, low + 12, fx - 12, low + 22); }
+    trace(ctx, hole());
     ctx.stroke();
+    ctx.strokeStyle = '#efcfa8';
+    for (let i = 0; i < 11; i++) {
+      const u = -0.9 + 0.18 * i + 0.07 * Math.sin(i * 2.7);
+      const slant = 0.16 * Math.sin(i * 4.1);
+      const snaps = tears + 0.1 + 0.42 * ((i * 0.618) % 1);
+      const back = s2(lin(snaps, snaps + 0.12, t)); // 0 = taut, 1 = hangs loose
+      const reach = (v) => high * 0.94 * Math.sqrt(Math.max(0, 1 - v * v));
+      const [ax, ay, bx, by] = [dx - 2 + u * wide, dy + 8 - reach(u), dx - 2 + clamp(u + slant, -0.95, 0.95) * wide, dy + 8 + reach(clamp(u + slant, -0.95, 0.95))];
+      ctx.lineWidth = (1.8 + 2.6 * ((i * 0.38) % 1)) * Math.min(1, 3 * rip);
+      const free = (12 + 16 * ((i * 0.57) % 1)) * back;
+      const wave = 9 * back * Math.sin(t * 5 + i * 1.7);
+      const part1 = mix(0.5, 0.05, back);
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.quadraticCurveTo(ax + 6 * Math.sin(i), ay + free * 0.5 + 4, mix(ax, bx, part1) + wave, mix(ay, by, part1) + free);
+      ctx.moveTo(bx, by);
+      ctx.quadraticCurveTo(bx - 5 * Math.sin(i), by + free * 0.3, mix(bx, ax, part1) - 0.6 * wave, mix(by, ay, part1) + free * 0.8);
+      ctx.stroke();
+    }
     ctx.restore();
   }
-  if (gone > 0) lemon();
+  // your other hand is there before it falls, and closes round it
+  const come = s2(lin(tears - 0.62, tears + 0.12, t));
+  const palm = [mix(-260, dx - 268, come), mix(1240, dy + 292, come) + (gone >= 1 ? 16 * Math.exp(-7 * landed) * Math.sin(12 * landed) : 0)];
+  trail(ctx, [[-240, 1240], [120, 1090], [420, 1010], [dx - 60, dy + 250]], { from: 0, to: come, w: 12, alpha: 0.9 * (1 - 0.6 * lin(falls + 0.3, falls + 1, t)) });
+  const angle = Math.PI - 0.06;
+  const caught = inHand(...palm, 3.1, angle, true, (c) => {
+    const push = lin(0, 0.4, gone);
+    if (push < 1) { c.beginPath(); trace(c, hole(push)); c.clip(); }
+    lemon(c);
+  });
+  handS(ctx, ...palm, 3.1, { who: YOURS, pose: 'cup', angle, flip: true, lamp: SUN, arm: 420, armR: [36, 58], inside: gone > 0 ? caught : null });
 }
 /** A drop runs down from the glass and is the damp spot on the bag */
 const dropToSpot = {
@@ -328,13 +370,12 @@ const dropToSpot = {
       carrier(c, [x, y, r], v) {
         const a = lin(0.02, 0.14, v) * (1 - lin(0.66, 0.92, v));
         if (a <= 0) return;
-        c.save();
-        c.globalAlpha *= a;
         const wetter = s2(lin(0.4, 0.7, v));
-        if (wetter < 1) part(c, even([[x, y - 1.25 * r], [x + 0.78 * r, y - 0.05 * r], [x + 0.6 * r, y + 0.72 * r], [x, y + r], [x - 0.6 * r, y + 0.72 * r], [x - 0.78 * r, y - 0.05 * r]], 70, 0.5), matter('#cfdcff', '#ffffff', '#5a6cc0', '#ffffff'), [x - 900, y - 900], { edge: 0.08 });
-        c.globalAlpha *= wetter;
-        form(c, oval([x, y], r * 1.06, r * 0.72, 0, 70), '#6b4560', orb(x, y, r, '#472a52', 0.8));
-        c.restore();
+        ghost(c, a, (d) => {
+          if (wetter < 1) part(d, even([[x, y - 1.25 * r], [x + 0.78 * r, y - 0.05 * r], [x + 0.6 * r, y + 0.72 * r], [x, y + r], [x - 0.6 * r, y + 0.72 * r], [x - 0.78 * r, y - 0.05 * r]], 70, 0.5), matter('#cfdcff', '#ffffff', '#5a6cc0', '#ffffff'), [x - 900, y - 900], { edge: 0.08 });
+          d.globalAlpha *= wetter;
+          form(d, oval([x, y], r * 1.06, r * 0.72, 0, 70), '#6b4560', orb(x, y, r, '#472a52', 0.8));
+        });
       },
     });
   },

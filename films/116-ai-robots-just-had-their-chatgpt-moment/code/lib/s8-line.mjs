@@ -1,10 +1,12 @@
 // 8.04 to 8.08: the humanoids at BMW again, the drum that turns under them, the hand that takes the quiet lunch box, and the cook after his shift with five boxes that never held a surprise.
-import { art, clamp, even, form, H, halo, kf, limb, lin, mix, orb, osc, P, personS, q4, rgba, ring, s2, scaled, sh, spline, type, W, xi } from '../../../../bausatz/index.mjs';
+import { art, bk, clamp, even, form, H, halo, kf, limb, lin, memo, mix, orb, osc, P, personS, plate, q4, rgba, ring, s2, scaled, sh, spline, type, W, xi } from '../../../../bausatz/index.mjs';
+import { nested } from './hook-parts.mjs';
+import { calm } from './s1.mjs';
 import { blend, BOX, capsule, handS, lunchbox, matter, oval, part, plank, put, robotF, SHELL } from './signs.mjs';
 import { drum } from './s3.mjs';
-import { armsOf, around, becoming, BRASS, puffs, wall } from './s6.mjs';
+import { armsOf, around, becoming, puffs, wall } from './s6.mjs';
 import { FISH, FISHY, SCALES } from './s8-cooks.mjs';
-import { APRICOT, backWall, boxed, chefHat, COOKS, creep, creptTo, lies, PLUM, SOOT, sunPatch, through8, TIMBER, TIMBER_DARK, TIN, vapour } from './s8.mjs';
+import { APRICOT, backWall, boxed, chefHat, COOKS, creep, creptTo, inside, lies, PLUM, SOOT, sunPatch, through8, TIMBER, TIMBER_DARK, TIN, vapour } from './s8.mjs';
 
 // ── 8.04, 8.05: the line and the drum. Everything stands in one tall world, the look only draws back ──
 const FLOOR = 906;
@@ -78,6 +80,7 @@ function line(ctx, t, s) {
   const look = lookAt(t, s);
   const u = cycle(t, s);
   scaled(ctx, look.x, look.y, look.size, (c) => {
+    if (t > s.b - 0.1) return underTheFloor(c, t, s); // the way out is so near to the drum by now that the hall is above the picture
     c.drawImage(hall(), -740, -100, 3400, 1100);
     // shift after shift: the sun goes down and comes up again behind the glass
     const evening = [s.w('shift') + 0.1, s.w('after shift') + 0.42].reduce((most, dark) => Math.max(most, Math.exp(-(((t - dark) / 0.3) ** 2))), 0);
@@ -117,15 +120,47 @@ const QUIET = 2;
 const ROW = [BOX.plum, BOX.petrol, BOX.apricot, BOX.lilac, BOX.slate, BOX.plum];
 const LIVELY = [0.9, 1.15, 0, 1, 0.8, 1.1];
 const SUN_LEFT = [-260, 60];
+const beatOf = (i, t) => t * 2.1 + i * 0.37;
+/** How high box i jumps just now, 0..1. The quiet one never does */
+const jumping = (i, t) => LIVELY[(i + 6) % 6] * Math.max(0, Math.sin(beatOf(i, t) * Math.PI * 2)) ** 2;
+/** Box i of the row, w = its width in px. angle = how it hangs from the hand, on top of its own unrest */
+function rowBox(ctx, i, x, y, w, t, lamp, angle = 0) {
+  const restless = LIVELY[(i + 6) % 6];
+  lunchbox(ctx, x, y, w, {
+    light: ROW[(i + 6) % 6], lamp, lift: (20 / BOXW) * w * jumping(i, t), angle: angle + 0.035 * restless * Math.sin(beatOf(i, t) * 7), tag: i === QUIET ? 'COOK' : null, shadow: 0,
+    open: 0.14 * restless * Math.max(0, Math.sin(beatOf(i, t) * Math.PI * 2 + 0.6)) ** 3,
+  });
+}
 const GRIP = BOARD - 1.0 * BOXW; // the handle of a box
+const HATCH = { x: boxAt(QUIET), y: BOARD - 80, w: 226 }; // the opening in the wall that the quiet box hides
+const LEAVE = 0.5; // seconds before the end of the shot at which the flight through it begins
+const SHINE = (x, y) => 0.24 + 0.72 * around(60, 260, 1250, 0.7, 1.5)(x, y);
+const NEAR_HATCH = [552, 314, 1000]; // left, top and width of the wall round it
+/** The hatch in the shape of the whole picture, with the next room behind it. During the flight the way out shows that room */
+function hatch(ctx, t, room) {
+  const { x, y, w } = HATCH;
+  const high = (w * H) / W;
+  part(ctx, plank(x - w / 2 - 23, y - high / 2 - 23, w + 40, high + 40, 3), TIMBER, SUN_LEFT, { edge: 0.05 });
+  form(ctx, plank(x - w / 2 - 11, y - high / 2 - 11, w + 11, high + 11), '#1d1540', sh(x - w / 2 - 11, y - high / 2, x + w, y + high, '#6d4052', 0.8)); // how thick the wall is
+  if (room) inside(ctx, (c) => c.rect(x - w / 2, y - high / 2, w, high), (c) => scaled(c, x - w / 2, y - high / 2, w / W, (q) => restRoom(q, t, 0)));
+}
 function shelf(ctx, t, s) {
-  wall(ctx, 'station 8 shelf', (x, y) => 0.24 + 0.72 * around(60, 260, 1250, 0.7, 1.5)(x, y), APRICOT);
+  wall(ctx, 'station 8 shelf', SHINE, APRICOT);
+  const close = lin(s.b - LEAVE + 0.38, s.b - LEAVE + 0.5, t);
+  if (close > 0) { // from so near the wall has a finer grain
+    const [x, y, wide] = NEAR_HATCH;
+    ctx.save();
+    ctx.globalAlpha *= close;
+    ctx.drawImage(memo('station 8 shelf near', () => plate(W, H, (px, py) => SHINE(x + (px * wide) / W, y + (py * wide) / W), APRICOT, { grain: 0.24 })), x, y, wide, (wide * H) / W);
+    ctx.restore();
+  }
   sunPatch(ctx, [[180, -40], [620, -40], [1180, 700], [740, 700]], 0.5);
   sunPatch(ctx, [[760, -40], [1000, -40], [1560, 700], [1320, 700]], 0.4);
   const takes = s.w('takes');
   const hover = [boxAt(QUIET), GRIP - 330];
   const wrist = kf(t, [[s.a - 0.3, [1560, -330]], [s.w('kind'), [1420, 20], s2], [s.w('job') + 0.34, hover, s2], [takes - 0.22, [hover[0], hover[1] + 8]], [takes + 0.08, [boxAt(QUIET) + 34, GRIP - 128], s2], [s.w('first') + 0.02, [boxAt(QUIET) + 34, GRIP - 132]], [s.w('first') + 0.85, [boxAt(QUIET) + 150, GRIP - 1020], s2]]);
   const gone = Math.max(0, GRIP - 130 - wrist[1]) * (t > takes + 0.1 ? 1 : 0);
+  if (t > takes) hatch(ctx, t, t < s.b - LEAVE);
   // two boards, the lower one only just in the picture
   for (const y of [BOARD, BOARD + 400]) {
     form(ctx, plank(-60, y + 26, W + 120, 90), null, sh(0, y + 20, 0, y + 120, '#3a2050', 0.75));
@@ -133,16 +168,10 @@ function shelf(ctx, t, s) {
   }
   for (let i = 0; i < 6; i++) lunchbox(ctx, boxAt(i - 1) + 130, BOARD + 400, BOXW, { light: ROW[(i + 3) % 6], lamp: SUN_LEFT, shadow: 0.4 });
   for (let i = -1; i < 5; i++) {
-    const quiet = i === QUIET;
-    const restless = LIVELY[(i + 6) % 6];
-    const beat = t * 2.1 + i * 0.37;
-    const jump = quiet ? 0 : 20 * restless * Math.max(0, Math.sin(beat * Math.PI * 2)) ** 2;
-    const [x, y] = [boxAt(i) + (quiet && gone ? wrist[0] - boxAt(QUIET) - 34 : 0), BOARD];
-    lies(ctx, oval([boxAt(i) + 50, BOARD + 5], 150, 10), quiet && gone ? 0.42 * (1 - clamp(gone / 260)) : 0.42 - 0.008 * jump);
-    lunchbox(ctx, x, y - (quiet ? gone : 0), BOXW, {
-      light: quiet ? BOX.apricot : ROW[(i + 6) % 6], lamp: SUN_LEFT, lift: jump, angle: quiet ? 0.05 * ring(t - takes - 0.3, 1.4, 1.6) : 0.035 * restless * Math.sin(beat * 7), tag: quiet ? 'COOK' : null, shadow: 0,
-      open: quiet ? 0 : 0.14 * restless * Math.max(0, Math.sin(beat * Math.PI * 2 + 0.6)) ** 3,
-    });
+    const lifted = i === QUIET && gone > 0;
+    lies(ctx, oval([boxAt(i) + 50, BOARD + 5], 150, 10), lifted ? 0.42 * (1 - clamp(gone / 260)) : 0.42 - 0.16 * jumping(i, t));
+    if (lifted) rowBox(ctx, i, wrist[0] - 34, BOARD - gone, BOXW, t, SUN_LEFT, 0.05 * ring(t - takes - 0.3, 1.4, 1.6));
+    else rowBox(ctx, i, boxAt(i), BOARD, BOXW, t, SUN_LEFT);
   }
   const closing = s2(lin(takes - 0.12, takes + 0.1, t));
   const shadeAt = (GRIP - 60 - wrist[1]) / 500;
@@ -188,7 +217,8 @@ function tub(ctx, x, y, w, lamp) {
   for (const line of [-112, -34]) form(ctx, plank(x - half * (0.93 - line * 0.0004), y + line, half * 1.86, 6, 3), TIN.dark);
   part(ctx, limb(spline([[x - half - 4, y - 160], [x - half * 0.5, y - 147], [x, y - 143], [x + half * 0.5, y - 147], [x + half + 4, y - 160]], 20), [8, 8, 8], 40), TIN, lamp, { edge: 0.2 });
 }
-function afterTheShift(ctx, t, s) {
+/** The cook with his feet in hot water. up 0..1 = he lifts his head */
+function restRoom(ctx, t, up) {
   ctx.drawImage(backRoom(), -100, -100);
   halo(ctx, 380, 340, 620, P.amber, 0.35 + 0.02 * osc(t, 1, 5), { grain: 0.3 });
   ctx.drawImage(washed(), 120, -70, 760, 1000);
@@ -200,8 +230,7 @@ function afterTheShift(ctx, t, s) {
   part(ctx, plank(...box, 4), TIMBER, lamp, { edge: 0.03 });
   for (let i = 1; i < 4; i++) form(ctx, plank(box[0], box[1] + i * 74, 260, 10), rgba('#3a2050', 0.6));
   const sigh = 0.5 + 0.5 * Math.sin(t * 2.1);
-  const looksUp = s2(lin(s.w('hardly') - 0.2, s.w('hardly') + 0.4, t));
-  personS(ctx, x, y, h, { ...COOKS.same, t, sit: 1, bow: 0.44 + 0.03 * sigh, nod: mix(-0.66, -0.36, looksUp) - 0.06 * sigh, arms: 'desk', l: 1, r: 0.2, shade: 0.7, turn: 1 });
+  personS(ctx, x, y, h, { ...COOKS.same, t, sit: 1, bow: 0.44 + 0.03 * sigh, nod: mix(-0.66, -0.36, up) - 0.06 * sigh, arms: 'desk', l: 1, r: 0.2, shade: 0.7, turn: 1 });
   // his trousers are rolled up, his shoes stand beside the tub
   const skin = armsOf(COOKS.same).skin;
   for (const [dx, dim] of [[202, true], [172, false]]) {
@@ -213,6 +242,18 @@ function afterTheShift(ctx, t, s) {
   for (const dx of [0, 74]) part(ctx, put(even([[-36, -30], [-6, -44], [22, -34], [70, -12], [80, 6], [76, 16, 1], [-38, 16, 1], [-44, 0]], 60), [TUB[0] + 262 + dx, 884 - dx * 0.16], 0, 1.05), matter('#1a1c48', '#a878a0', '#0a0b26', '#ffcf94'), lamp, { edge: 0.12 });
   chefHat(ctx, box[0] - 96, 884, 126, { lamp, angle: -0.06, squash: 0.5 });
   vapour(ctx, t, TUB[0] - 10, TUB[1] - 150, 150, 520, 0.72);
+}
+export const DAYS_LEAVE = 0.55; // seconds before the end of the shot at which the five boxes leave the room
+const opens = (i, s) => s.w('hardly') + i * ((s.w('surprises') - s.w('hardly')) / 4);
+/** The box of one day, Monday = 0. It opens on its word, and nothing is in it */
+export function dayBox(ctx, i, x, y, w, t, s, lamp) {
+  const since = Math.max(0, t - opens(i, s));
+  lunchbox(ctx, x, y, w, {
+    light: BOX.apricot, lamp, tag: ['MON', 'TUE', 'WED', 'THU', 'FRI'][i], shadow: 0, open: since > 0 ? 0.7 * (1 - Math.exp(-12 * since)) + 0.05 * ring(since, 3, 4) : 0, lift: since > 0 ? 0.04 * w * Math.max(0, ring(since, 2.4, 7)) : 0,
+  });
+}
+function afterTheShift(ctx, t, s) {
+  restRoom(ctx, t, s2(lin(s.w('hardly') - 0.2, s.w('hardly') + 0.4, t)));
   // in front of us: five shifts, five boxes
   const from = s.r('8.08');
   const cloud = kf(t, [[from - 0.75, 0], [from - 0.15, 1, s2], [from + 0.02, 1], [from + 0.6, 0, s2]]);
@@ -220,14 +261,10 @@ function afterTheShift(ctx, t, s) {
     const down = from - 0.42 + i * 0.07;
     const come = lin(down - 0.08, down + 0.26, t) ** 1.7; // each falls into its place and jumps once
     if (come <= 0) continue;
-    const at = s.w('hardly') + i * ((s.w('surprises') - s.w('hardly')) / 4);
-    const since = t - at;
     const px = 960 + (i - 2) * 342;
     lies(ctx, oval([px + 40, 880], 170, 13), 0.5 * come);
-    lunchbox(ctx, px, 876 - 960 * (1 - come) - (come === 1 ? 22 * Math.abs(ring(t - down - 0.26, 2.6, 9)) : 0), 300, {
-      light: BOX.apricot, lamp: [520, -100], tag: ['MON', 'TUE', 'WED', 'THU', 'FRI'][i], shadow: 0, open: since > 0 ? 0.7 * (1 - Math.exp(-12 * since)) + 0.05 * ring(since, 3, 4) : 0, lift: since > 0 ? 12 * Math.max(0, ring(since, 2.4, 7)) : 0,
-    });
-    puffs(ctx, px, 676, 46, since - 0.04, { colour: '#ffe3bf', a: 0.5, seed: 60 + i, long: 0.7, count: 4 });
+    if (t < s.b - DAYS_LEAVE) dayBox(ctx, i, px, 876 - 960 * (1 - come) - (come === 1 ? 22 * Math.abs(ring(t - down - 0.26, 2.6, 9)) : 0), 300, t, s, [520, -100]); // then the way out carries them on
+    puffs(ctx, px, 676, 46, t - opens(i, s) - 0.04, { colour: '#ffe3bf', a: 0.5, seed: 60 + i, long: 0.7, count: 4 });
   }
   if (cloud > 0) vapour(ctx, t * 1.5, 960, 1160, 1000, 700, 1.4 * cloud);
 }
@@ -248,32 +285,31 @@ export const fishToSheet = through8(creptTo(0.03, FISHY), sheetSpot, {
     c.restore();
   },
 });
-const CASE = even([[-50, 0, 1], [-50, -56], [-39, -82], [0, -88], [39, -82], [50, -56], [50, 0, 1]], 120, 0.4);
-/** Four pins of the drum in a row are four boxes on the shelf */
+/** Out of each of four pins in a row jumps a box, and the four stand on the shelf */
 const pinsToBoxes = through8((t, s) => { const { size, x, y } = lookAt(t, s); return [x + MIDDLE * size, y + (DRUM.y - 60) * size, 270 * size]; }, creptTo(0.03, [960, BOARD - 112, 644]), {
-  m: [960, 600, 644], lead: 0.55, dur: 1.1, edge: boxed(0.4, 0.05),
-  draw: (c, [x, y, r], v) => {
-    const a = lin(0.04, 0.16, v) * (1 - lin(0.56, 0.68, v));
-    if (a <= 0) return;
-    c.save();
-    c.globalAlpha *= a;
+  m: [960, 600, 644], lead: 0.6, dur: 1.25, edge: boxed(0.4, 0.05),
+  draw: (c, [x, y, r], v, t) => {
+    if (v > 0.5) return; // from here on the shelf itself shows them
+    const k = r / 644;
     for (let i = 0; i < 4; i++) {
-      const share = s2(lin(0.12 + i * 0.02, 0.46 + i * 0.02, v));
-      const k = r / 644;
-      const px = mix(x + [-200, -70, 70, 200][i] * (r / 270), x + (i - 1.5) * STEP * k, share);
-      const pin = put(even(oval([0, -44], 34, 40, 0, 40), 120), [px, y + 112 * k], 0, 1.4 * k);
-      becoming(c, pin, put(CASE, [px, y + 112 * k], 0, (BOXW / 100) * k), share, [BRASS, i === QUIET ? BOX.apricot : ROW[i]], [x - 1200, y - 700], { edge: 0.05 });
+      const out = lin(0.02 + i * 0.015, 0.27 + i * 0.015, v);
+      if (out <= 0) continue;
+      const px = mix(x + [-200, -70, 70, 200][i] * (r / 270), x + (i - 1.5) * STEP * k, s2(out));
+      rowBox(c, i, px, y + (112 - 60 * Math.sin(Math.PI * out)) * k, BOXW * k * mix(0.12, 1, bk(out, 1.2)), t, [x + (SUN_LEFT[0] - 960) * k, y + (SUN_LEFT[1] - BOARD + 112) * k]);
     }
-    c.restore();
   },
 });
-/** Through the gap that the quiet box has left */
-const gapToRoom = through8(creptTo(0.03, [boxAt(QUIET), BOARD - 118, 150]), () => [960, 540, 975], {
-  m: [960, 540, 975], lead: 0.5, dur: 1.05, edge: boxed(0.5625, 0.03),
-});
+/** Through the hatch that the quiet box has stood in front of */
+const hatchToRoom = {
+  k: 'fn', lead: LEAVE, dur: 1.05,
+  fn(ctx, u, before, after, t, s) {
+    const [x, y, w] = creptTo(0.03, [HATCH.x, HATCH.y, HATCH.w])(t, s);
+    nested(ctx, 1 - s2(u), { cell: { x, y, w }, outer: before, inner: after, window: (c) => c.rect(x - w / 2, y - (w * H) / W / 2, w, (w * H) / W) });
+  },
+};
 
 export default (T, onwards) => [
-  { id: '8.04', draw: line, out: pinsToBoxes },
-  { id: '8.06', draw: creep(0.03, shelf), out: gapToRoom },
+  { id: '8.04', draw: line, out: calm(pinsToBoxes) },
+  { id: '8.06', draw: creep(0.03, shelf), out: calm(hatchToRoom) },
   { id: '8.07', draw: afterTheShift, out: onwards },
 ];

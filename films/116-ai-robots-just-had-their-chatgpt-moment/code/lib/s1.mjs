@@ -1,6 +1,6 @@
 // What stations 1 and 2 share: a camera that can stand and look anywhere, flat walls and floors in its world, evening light, and a hand that carries one round thing into the next picture.
 import { clamp, form, H, lin, memo, mix, P, plate, s2, scaled, sh, stage, trace, type, unit, W } from '../../../../bausatz/index.mjs';
-import { flight } from './s4.mjs';
+import { flight, ghost } from './s4.mjs';
 import { matter, oval, part, plank } from './matter.mjs';
 
 // ── a camera anywhere in the world ──
@@ -77,9 +77,10 @@ export const say = (ctx, t, text, x, y, start, { until = 1e6, size = 90, long = 
 // ── a way for round things ──
 /**
  * One round or oval thing is in both pictures. a(t, s), b(t, next.s) = [x, y, r, flat] in the old and in the new picture, flat = height against width. m = where it is largest.
- * draw(ctx, [x, y, r], flat, v) paints it on top while it changes. edge(r) = its outline if it is no ellipse
+ * draw(ctx, [x, y, r], flat, v) paints it on top while it changes. It comes and goes as one piece through ghost(), so between v = 0.2 and 0.8, where it is all there, draw may use ghost() itself.
+ * light = true: draw paints only light, which adds to what is behind it. edge(r) = its outline if it is no ellipse
  */
-export const roundJoin = (a, b, { m = [960, 520, 420], lead = 0.5, dur = 1.15, draw = null, edge = null, swap = 0.17 } = {}) => (next) => ({
+export const roundJoin = (a, b, { m = [960, 520, 420], lead = 0.5, dur = 1.15, draw = null, edge = null, swap = 0.17, light = false } = {}) => (next) => ({
   k: 'fn', lead, dur,
   fn(ctx, u, before, after, t, s) {
     const [from, to] = [a(t, s), b(t, next.s)];
@@ -89,6 +90,7 @@ export const roundJoin = (a, b, { m = [960, 520, 420], lead = 0.5, dur = 1.15, d
       carrier: draw && ((c, spot, v) => {
         const a0 = lin(0.03, 0.2, v) * (1 - lin(0.8, 0.97, v));
         if (a0 <= 0) return;
+        if (!light) { ghost(c, a0, (d) => draw(d, spot, flatAt(v), v)); return; }
         c.save();
         c.globalAlpha *= a0;
         draw(c, spot, flatAt(v), v);

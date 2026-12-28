@@ -2,7 +2,7 @@
 import { art, clamp, even, form, H, halo, kf, limb, lin, mix, orb, osc, P, personF, personS, prng, q4, rgba, s2, scaled, sh, soft, spline, STRIDE, type, W } from '../../../../bausatz/index.mjs';
 import { between } from './matter.mjs';
 import { blend, blendTop, BOX, capsule, CAST, handS, handT, kernel, matter, other, oval, part, plank, put, robotF, robotS, SHELL, skillet, steam, YOURS } from './signs.mjs';
-import { armTo, around, nameTag, puffs } from './s6.mjs';
+import { armsOf, armTo, around, nameTag, pageOf, puffs } from './s6.mjs';
 import { screw } from './s7.mjs';
 import { flight } from './s6-fly.mjs';
 import { APRICOT, backWall, creep, creptTo, inside, lies, LINEN8, SOOT, sunPatch, through8, TIMBER_DARK, TIN } from './s8.mjs';
@@ -210,12 +210,13 @@ function liftedCar(ctx, shake) {
 const RATTLE = [CAR.x + 80, CAR.belly + 28];
 const TIRE = 92;
 const SWAP = { h: 480, foot: 930, stand: 560, low: [424, 616], apex: [112, 304] }; // the two robots: how tall, where they stand, where they hold a wheel, how high the two wheels fly
-/** Off, over the roof, on. The same turn again and again, and one of them starts on "rotates" and on "tires". n = which turn, u = how far in it, it = its length */
+/** Off, over the roof, on. Three calm turns: the last throw is on "rotates", and the wheels sit again on "tires". u = how far in a turn, since = seconds since the wheels came on, over = the last turn is done */
 function swapAt(t, s) {
-  const [first, second] = [s.w('whoever rotates'), s.w('the tires')];
-  const it = second - first;
-  const at = (t - first) / it + 0.3;
-  return at >= 2 ? { n: 2, u: 0, it, since: (at - 2) * it } : { n: Math.floor(at), u: at - Math.floor(at), it, since: (at - Math.floor(at)) * it };
+  const thrown = s.w('whoever rotates');
+  const it = (s.w('the tires') + 0.05 - thrown) / 0.7; // seconds for one turn, the throw is at u = 0.3
+  const at = (t - thrown) / it + 0.3;
+  const turn = Math.min(1, Math.floor(at));
+  return { u: turn === 1 ? 0 : at - turn, since: (at - turn) * it, over: turn === 1 };
 }
 /** The wheel that starts on side −1 or 1 of the car, u 0..1: [x, y, turned] */
 function wheelAt(side, u) {
@@ -256,13 +257,13 @@ function carShop(ctx, t, s) {
   const lamp = LAMP;
   const found = s.w('rattle');
   const noise = 0.35 + 0.65 * lin(found - 0.3, found, t);
-  const { n, u, since } = swapAt(t, s);
+  const { u, since, over } = swapAt(t, s);
   const landed = 6 * Math.sin(since * 42) * Math.exp(-9 * since); // both wheels are on again, and the car jumps
   const shake = 1.4 * Math.sin(t * 61) * noise + landed;
   const wheels = { [-1]: wheelAt(-1, u), 1: wheelAt(1, u) };
   liftedCar(ctx, shake);
   for (const side of [1, -1]) if (!(side > 0 && t > s.b - 0.5)) wheel(ctx, wheels[side][0], wheels[side][1] + (u < 0.06 ? shake : 0), TIRE, wheels[side][2]); // the last one rolls off as the plate
-  for (const side of [-1, 1]) swapper(ctx, side, u, wheels, n < 2 ? 0 : s2(lin(0, 0.3, since)));
+  for (const side of [-1, 1]) swapper(ctx, side, u, wheels, over ? s2(lin(0, 0.3, since)) : 0);
   // you go after the noise with your ear on the pan
   const walk = kf(t, [[s.r('8.25') - 0.7, 0], [s.w('whoever chases') - 0.1, 0.2, s2], [s.w('chases down') + 0.2, 0.62, s2], [found, 1, s2]]);
   const [from, yh] = [CAR.x - 190, 416];
@@ -472,7 +473,7 @@ function hisHand(ctx, t, s) {
     form(ctx, limb(spline([[x, y], [x + bend, y - 26], [x - bend, y - 56], [x + 0.6 * bend, y - 88]], 20), [2, 7, 2], 40), '#ffdf9c');
     ctx.restore();
   }
-  armTo(ctx, [px, foot, h], CAST.levine, hover, { from: [-104, -752], bend: -1, long: [160, 150], hand: (c, x, y) => handS(c, x, y, 0.92, { who: { skin: matter('#e8b48c', '#ffe2be', '#a0645c', '#fff2dc'), sleeve: YARN.plum }, pose: 'hover', angle: 0.02, flip: true, lamp, arm: 0 }), lamp, thick: 1.05 });
+  armTo(ctx, [px, foot, h], CAST.levine, hover, { from: [-104, -752], bend: -1, long: [160, 150], hand: (c, x, y) => handS(c, x, y, 0.92, { who: armsOf(CAST.levine), pose: 'hover', angle: 0.02, flip: true, lamp, arm: 0 }), lamp, thick: 1.05 });
   steam(ctx, HOB.x + 250, LIDTOP[1] + 30, 260, t, { strength: 0.8 * heat, colour: '#ffe6cc' });
   const shown = s2(lin(s.w('Sergey') - 0.1, s.w('Sergey') + 0.25, t)) * (1 - lin(s.b - 0.5, s.b - 0.3, t));
   nameTag(ctx, 130, 300, 'SERGEY LEVINE', ['CO-FOUNDER, PHYSICAL INTELLIGENCE · 2026'], shown, { size: 104, color: '#2d1c46', bar: '#6a3578' });
@@ -484,14 +485,14 @@ export const threadsToPlan = (next) => ({
   k: 'fn', lead: 0.55, dur: 1.25,
   fn(ctx, u, before, after, t) {
     const reach = (i) => { const late = 0.02 + 0.075 * (5.5 - Math.abs(i - 4.5)); return mix(-150, W, s2(lin(late, late + 0.46, u))); }; // how far strip i has come across, the ones over you last
-    if (u < 0.9) before(ctx);
-    inside(ctx, (c) => {
-      for (let i = -1; i < 11; i++) {
-        const y = PLAN.y + i * PLAN.strip;
-        const long = reach(i);
-        if (long > 0) c.rect(i % 2 ? 0 : W - long, y, long, PLAN.strip + 1);
-      }
-    }, (c) => thePlan(c, t, next.s, false));
+    if (reach(4) < W) before(ctx);
+    const plan = pageOf((c) => thePlan(c, t, next.s, false)); // painted once and cut into strips, cutting while painting takes three times as long
+    for (let i = -1; i < 11; i++) {
+      const [top, long] = [Math.max(0, PLAN.y + i * PLAN.strip), reach(i)];
+      const high = Math.min(H, PLAN.y + (i + 1) * PLAN.strip + 1) - top;
+      const x = i % 2 ? 0 : W - long;
+      if (long > 0 && high > 0) ctx.drawImage(plan, x, top, long, high, x, top, long, high);
+    }
     for (let i = -1; i < 11; i++) { // the loose ends run ahead of the paper
       const long = reach(i);
       if (long <= -150 || long >= W) continue;

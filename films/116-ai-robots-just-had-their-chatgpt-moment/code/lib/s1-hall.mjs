@@ -1,7 +1,8 @@
 // 1.16 to 1.20, the dark hall: what goes wrong on the long table, how small it is, how far a dishwasher runs past it, the table of the chatbots beside it, and in the end one cup that stays out of reach.
 import { at, clamp, even, form, halo, limb, lin, mix, orb, P, personF, rgba, s2, scaled, sh, spline, stage, trace, W, xi } from '../../../../bausatz/index.mjs';
 import { capsule, CAST, cloth, cup, cutlery, dish, glass, label, LINEN, matter, mindDisc, oval, page, part, PITCH, place, places, plank, robotF, robotS, SHELL, steam, tableOn } from './signs.mjs';
-import { fit, flight, moon } from './s4.mjs';
+import { between } from './matter.mjs';
+import { fit, flight, ghost, moon } from './s4.mjs';
 import { calm, DUSK, eye, eyeBetween, ground, lay, roundJoin, shade, solid, spots } from './s1.mjs';
 import { firstRing } from './s1-home.mjs';
 import { BOX, longerThanThat } from './s1-washer.mjs';
@@ -153,11 +154,8 @@ const chinaDisc = (ctx, [x, y, r], flat) => {
 export const ringToPlate = roundJoin(firstRing, (t, s) => { const T = hallTable(eye(viewAt(t, s))); const [x, y] = T.spot((MIDDLE + 0.5) * PITCH, WRONG.v, 0.02); return [x, y, WRONG.r * T.k((MIDDLE + 0.5) * PITCH, WRONG.v), 0.46]; }, {
   m: [960, 540, 440], lead: 0.4, dur: 0.95,
   draw(ctx, spot, flat, v) {
-    const full = s2(lin(0.12, 0.45, v));
-    ctx.save();
-    ctx.globalAlpha *= full;
-    chinaDisc(ctx, spot, flat);
-    ctx.restore();
+    const full = s2(lin(0.2, 0.34, v)); // when the ring is all there, because of the ghost, and before the new picture opens behind it
+    ghost(ctx, full, (c) => chinaDisc(c, spot, flat));
     if (full < 1) { ctx.save(); ctx.globalAlpha *= 1 - full; ctx.strokeStyle = '#fff0d4'; ctx.lineWidth = 0.09 * spot[2]; ctx.beginPath(); ctx.arc(spot[0], spot[1], spot[2], 0, 2 * Math.PI); ctx.stroke(); ctx.restore(); }
   },
 });
@@ -174,12 +172,10 @@ const wallToMachine = {
       carrier(c, [x, y, r], v) {
         const a = lin(0.02, 0.16, v) * (1 - lin(0.52, 0.66, v));
         if (a <= 0) return;
-        c.save();
-        c.globalAlpha *= a;
         const lean = Math.sin(Math.PI * lin(0.05, 0.6, v)) * 0.13 * r; // it folds towards us from its lower edge
         const half = mix(1, 0.9, v) * r; // its height, from the shape of the wall to the shape of the machine
-        part(c, [[x - r - lean, y - half], [x + r + lean, y - half], [x + r, y + half], [x - r, y + half]], matter(v < 0.3 ? '#4a3a74' : '#6a62a2', '#f6c6b0', '#1f1a50', '#fff6e0'), [x + 1200, y - 900], { edge: 0.012, wrap: 0.5, dark: 0.5 });
-        c.restore();
+        const metal = between(matter('#4a3a74', '#f6c6b0', '#1f1a50', '#fff6e0'), matter('#6a62a2', '#f6c6b0', '#1f1a50', '#fff6e0'), lin(0.16, 0.5, v));
+        ghost(c, a, (d) => part(d, [[x - r - lean, y - half], [x + r + lean, y - half], [x + r, y + half], [x - r, y + half]], metal, [x + 1200, y - 900], { edge: 0.012, wrap: 0.5, dark: 0.5 }));
       },
     });
   },
@@ -225,17 +221,14 @@ function oneOtherClock(ctx, t, s) {
   const unfold = s2(lin(s.w('beside') - 0.02, unfolded, t));
   const pages = tableOn(S, { at: [-APART, -1.2], angle: Math.PI / 2, length: LONG + 1.6, width: 0.96, lamp: FAR_LAMP });
   const lies = s2(lin(unfolded - 0.16, unfolded + 0.1, t)); // the leaf becomes the table
-  if (lies > 0) { ctx.save(); ctx.globalAlpha *= lies; cloth(ctx, pages, { light: LINEN.moon, sway: t, legs: '#0a1040' }); ctx.restore(); }
+  ghost(ctx, lies, (c) => cloth(c, pages, { light: LINEN.moon, sway: t, legs: '#0a1040' }));
   cloth(ctx, plates, { light: LINEN.moon, sway: t + 2, legs: '#0a1040' });
   if (unfold > 0 && lies < 1) {
     const turn = (unfold * Math.PI) / 2;
     const hinge = mix(0.07, -0.085, s2(lin(0.45, 1, unfold)));
     const [ex, ey] = [hinge - 0.96 * Math.sin(turn), 0.76 - 0.96 * Math.cos(turn)];
     const leaf = [[hinge, 0.76, -0.8], [hinge, 0.76, 32], [ex, ey, 32], [ex, ey, -0.8]].map((p) => S.pt(...p));
-    ctx.save();
-    ctx.globalAlpha *= (1 - lies) * lin(0, 0.06, unfold);
-    part(ctx, leaf, LINEN.moon, [mx, my], { edge: 0.02, wrap: 0.6, dark: 0.5 });
-    ctx.restore();
+    ghost(ctx, (1 - lies) * lin(0, 0.06, unfold), (c) => part(c, leaf, LINEN.moon, [mx, my], { edge: 0.02, wrap: 0.6, dark: 0.5 }));
   }
   const [from, to] = [unfolded + 0.2, s.w('seven') + 0.04];
   for (let i = 4; i >= 0; i--) { // four sheets and a half for thirty-six seconds

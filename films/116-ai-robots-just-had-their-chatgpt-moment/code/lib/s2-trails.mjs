@@ -210,7 +210,7 @@ function tomatoShot(ctx, t, s) {
   const bead = came(t, beats[4] + 0.1, 0.3); // it would burst any moment
   if (bead > 0) part(ctx, oval([TOMATO.x + 96, TOMATO.y - 168 + 8 * bead], 13 * bead, 16 * bead), matter('#ffc95a', '#ffffff', '#c06a3a'), lamp, { edge: 0.2 });
 }
-const loopToTomato = roundJoin(() => [...LOOP, 1], () => [TOMATO.x, TOMATO.y, 270, 0.85], { m: [960, 520, 330], lead: 0.42, dur: 0.95, draw(ctx, spot, flat) { ringOfLight(ctx, spot, flat); } });
+const loopToTomato = roundJoin(() => [...LOOP, 1], () => [TOMATO.x, TOMATO.y, 270, 0.85], { m: [960, 520, 330], lead: 0.42, dur: 0.95, light: true, draw(ctx, spot, flat) { ringOfLight(ctx, spot, flat); } });
 
 // ── 2.16: a glass that has started to slide ──
 const SLOPE = 0.2;
@@ -313,7 +313,7 @@ function glassShot(ctx, t, s) {
   const spark = Math.sin(Math.PI * lin(meets - 0.05, meets + 0.6, t));
   if (spark > 0) halo(ctx, 1262, 720, 300 * (0.6 + 0.4 * spark), '#fff0b0', 0.9 * spark, { flat: 0.5, grain: 0.25 });
 }
-const tomatoToRim = roundJoin(crept(0.05, [TOMATO.x, TOMATO.y, 270, 0.85]), (t, s) => { const [x, y, a] = glassAt(t, s); return [x + GLASS.h * Math.sin(a), y - GLASS.h * Math.cos(a), GLASS.w / 2, 0.2]; }, { m: [960, 500, 330], lead: 0.42, dur: 0.95, draw(ctx, spot, flat) { ringOfLight(ctx, spot, flat); } });
+const tomatoToRim = roundJoin(crept(0.05, [TOMATO.x, TOMATO.y, 270, 0.85]), (t, s) => { const [x, y, a] = glassAt(t, s); return [x + GLASS.h * Math.sin(a), y - GLASS.h * Math.cos(a), GLASS.w / 2, 0.2]; }, { m: [960, 500, 330], lead: 0.42, dur: 0.95, light: true, draw(ctx, spot, flat) { ringOfLight(ctx, spot, flat); } });
 
 // ── 2.17: the empty pot, and somebody who has looked for it for years ──
 const EMPTY = { x: 1330, y: 590, r: 330, flat: 0.32 };
@@ -583,7 +583,7 @@ function fourKitchens(ctx, t, s) {
 const headToRobot = roundJoin(crept(0.05, childsHead),() => [430, 344, 66, 1], { m: [960, 520, 330], lead: 0.45, dur: 1.0 });
 
 /** The spot of light in the pot shrinks to the first trail */
-export const lightToSock = calm(roundJoin(LAST_LIGHT, () => [900, 520, 130, 1], { m: [960, 540, 380], lead: 0.45, dur: 1.0, draw(ctx, spot, flat, v) { ringOfLight(ctx, spot, flat, s2(lin(0.2, 0.5, v))); } }), 1);
+export const lightToSock = calm(roundJoin(LAST_LIGHT, () => [900, 520, 130, 1], { m: [960, 540, 380], lead: 0.45, dur: 1.0, light: true, draw(ctx, spot, flat, v) { ringOfLight(ctx, spot, flat, s2(lin(0.2, 0.5, v))); } }), 1);
 
 export const trails = (onwards) => [
   { id: '2.14', draw: sockShot, out: loopToTomato },

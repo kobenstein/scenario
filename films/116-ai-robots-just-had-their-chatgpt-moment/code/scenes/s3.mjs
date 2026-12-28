@@ -8,7 +8,7 @@ import { doorsShut, partyShots } from '../lib/s3-party.mjs';
 export default () => [
   ...factory(doorsShut),
   ...partyShots(discToSun),
-  ...brooksShots(pastTheEdge({ way: -1 })),
+  ...brooksShots,
   ...lineShots(pastTheEdge({ colour: '#33285f' })),
   ...answerShots,
 ];

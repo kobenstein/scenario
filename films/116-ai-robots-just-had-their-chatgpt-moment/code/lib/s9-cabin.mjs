@@ -151,7 +151,7 @@ function walker(c, x, z, way, t, v) {
 /** The last arcs of the arm lie down and are the rim of the cabin */
 export const arcToRim = (next) => ({ k: 'fn', lead: 0.45, dur: 1.2, fn(ctx, u, before, after) {
   const to = [CX, FLOOR, HALF + 14];
-  flight(ctx, u, before, after, { a: ARM.at, b: to, m: [1000, 540, 640],
+  flight(ctx, u, before, after, { a: ARM.at, b: to, m: [1000, 540, 640], edge: (r) => oval([0, 0], 0.2 * r, 0.06 * r, 0, 90), // from the shoulder, small, or it would stand there large in one frame
     carrier: (c, [x, y, r], v) => {
       const turn = s2(lin(0.25, 0.85, v));
       for (const [share, late] of [[1, 0], [0.93, 0.05], [1.08, 0.1]]) {

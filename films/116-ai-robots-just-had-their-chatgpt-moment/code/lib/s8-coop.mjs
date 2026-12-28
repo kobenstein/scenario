@@ -1,8 +1,9 @@
 // 8.09 to 8.11: the henhouse whose pecking order is turned upside down, the golden box that goes first, and the two workplaces: one lever for ever, and a corridor where every room is another mess.
 import { art, bk, clamp, even, form, H, halo, kf, limb, lin, mix, orb, osc, P, personS, prng, rgba, ring, s2, scaled, sh, spline, type, W, xi } from '../../../../bausatz/index.mjs';
 import { blend, BOX, capsule, coil, coilOut, COIL, handS, lampFor, lunchbox, matter, other, oval, part, plank, put, robotS, ROBOT_STRIDE, SHELL } from './signs.mjs';
-import { armsOf, armTo, around, becoming, embossed, puffs } from './s6.mjs';
+import { armsOf, armTo, around, embossed, puffs } from './s6.mjs';
 import { settled } from './hook-parts.mjs';
+import { dayBox, DAYS_LEAVE } from './s8-line.mjs';
 import { APRICOT, backWall, inside, LEAF, lies, LINEN8, PLUM, SOOT, sunPatch, through8, TIMBER, TIMBER_DARK, TIN } from './s8.mjs';
 
 const EVENING = [330, 250];
@@ -411,23 +412,26 @@ function twoPlaces(ctx, t, s) {
 }
 
 // ── the ways between them ──
-const CASE = even([[-50, 0, 1], [-50, -56], [-39, -82], [0, -88], [39, -82], [50, -56], [50, 0, 1]], 120, 0.4);
-const HOLE = even([[-50, 0, 1], [-50, -31], [-50, -62, 1], [0, -62], [50, -62, 1], [50, -31], [50, 0, 1]], 120, 0.1);
-/** The five empty boxes are five nests of the henhouse */
+/** The five empty boxes sink down into the front boards of five nests, which have stood behind them all the time */
 export const boxesToNests = through8(() => [960, 772, 834], () => [HUB[0], HUB[1] + (NEST.y - 36) * GROWN, (2 * NEST.pitch + NEST.w / 2) * GROWN], {
-  m: [960, 640, 834], lead: 0.55, dur: 1.15, beyond: true, edge: (r) => plank(-r, -r * 0.13, 2 * r, r * 0.26, 8),
-  draw: (c, [x, y, r], v) => {
-    const a = lin(0.04, 0.16, v) * (1 - lin(0.62, 0.78, v));
-    if (a <= 0) return;
-    c.save();
-    c.globalAlpha *= a;
+  m: [960, 640, 834], lead: DAYS_LEAVE, dur: 1.15, beyond: true, edge: (r) => plank(-r, -r * 0.13, 2 * r, r * 0.26, 8),
+  draw: (c, [x, y, r], v, t, s) => {
+    const there = 1 - lin(0.66, 0.76, v);
+    if (there <= 0) return;
+    const w = (300 / 834) * r;
+    const lamp = [x - (440 / 834) * r, y - (872 / 834) * r];
     for (let i = 0; i < 5; i++) {
-      const share = s2(lin(0.14 + 0.02 * i, 0.5 + 0.02 * i, v));
-      const px = x + (i - 2) * mix(342 / 834, NEST.pitch / 327, share) * r;
-      const foot = y + mix(104 / 834, 36 / 327, share) * r;
-      becoming(c, put(CASE, [px, foot], 0, (3 * r) / 834), put(HOLE, [px, foot], 0, ((NEST.w / 100) * r) / 327), share, [BOX.apricot, { ...TIMBER_DARK, ground: '#2d1c46', lit: '#5a3a58' }], [x - 600, y - 900], { edge: 0.03 });
+      const sunk = s2(lin(0.26 + 0.025 * i, 0.54 + 0.025 * i, v));
+      const [px, foot] = [x + (i - 2) * 1.14 * w, y + mix(104 / 834, 36 / 327, sunk) * r];
+      c.save();
+      c.globalAlpha *= there;
+      if (sunk > 0) nest(c, px, foot, w, lamp);
+      c.globalAlpha *= 1 - lin(0.86, 1, sunk);
+      c.translate(px, foot);
+      c.scale(1, mix(1, 0.3, sunk)); // the front of a box is then as high as the board of a nest
+      dayBox(c, i, 0, 0, w, t, s, [lamp[0] - px, lamp[1] - foot]);
+      c.restore();
     }
-    c.restore();
   },
 });
 /** Two nests drop out of the house and land on the bench as the two boxes */
@@ -447,17 +451,27 @@ const nestsToBoxes = {
       for (const [i, [x, y]] of turf.entries()) form(ctx, limb(spline([[x, y - 20], [x + 10 * Math.sin(i), y + 26], [x + 26 * Math.sin(i * 2.3), y + 44 + 34 * Math.abs(Math.sin(i * 1.3))]], 14), [6, 3, 1], 24), '#2d1c46');
       form(ctx, [[-120, edge - 30], ...spline(turf, 120), [W + 120, edge - 30]], '#2d1c46', sh(0, edge - 30, 0, edge + 60, '#6d4052', 0.6));
     }
-    const a = lin(0, 0.07, u) * (1 - lin(0.74, 0.84, u));
-    if (a <= 0) return;
+    if (u > 0.739) return; // they have landed, from here on the shot draws them
     ctx.save();
-    ctx.globalAlpha *= a;
-    [[1, SEATS.worn, BOX.slate], [3, SEATS.gold, BULLION]].forEach(([i, seat, light], k) => {
+    ctx.globalAlpha *= lin(0, 0.05, u);
+    [[1, SEATS.worn, { light: BOX.slate, dents: 1, open: 0.12 }], [3, SEATS.gold, { light: BULLION }]].forEach(([i, seat, look], k) => {
       const go = s2(lin(0.03, 0.72, u));
       const from = [HUB[0] - (i - 2) * NEST.pitch * GROWN, HUB[1] - (NEST.y - 37) * GROWN - H * share];
-      const at = [mix(from[0], seat, go), mix(from[1], SEATS.y - 124 + H * (1 - share), go)];
-      const middled = (points) => points.map(([px, py]) => [px, py + 31]);
-      const turn = Math.PI * (1 - s2(lin(0.05, 0.66, u))) * (k ? 1 : -1);
-      becoming(ctx, put(middled(HOLE), at, turn, (NEST.w * GROWN) / 100), put(middled(CASE), at, turn, SEATS.w / 100), s2(lin(0.1, 0.7, u)), [TIMBER_DARK, light], [at[0] - 700, at[1] - 700], { edge: 0.04 });
+      const w = mix(NEST.w * GROWN, SEATS.w, s2(lin(0.1, 0.7, u)));
+      const flip = Math.PI * s2(lin(0.08 + 0.05 * k, 0.6 + 0.05 * k, u)); // half a somersault: its open side goes away from us, its back is a lunch box
+      ctx.save();
+      ctx.translate(mix(from[0], seat, go), mix(from[1], SEATS.y - 124 + H * (1 - share), go));
+      ctx.rotate((k ? 0.22 : -0.22) * Math.sin(flip));
+      const front = flip < Math.PI / 2;
+      const thick = 0.5 * w * Math.sin(flip);
+      const lamp = [mix(-700, 430 - seat, go), mix(-700, 60 - SEATS.y, go)];
+      part(ctx, plank(-0.49 * w, -thick / 2, 0.98 * w, thick, 0.03 * w), front ? TIMBER_DARK : look.light, lamp, { edge: 0.05 });
+      ctx.scale(1, Math.max(0.02, Math.abs(Math.cos(flip))));
+      if (front) {
+        ctx.rotate(Math.PI); // the house stands on its head
+        nest(ctx, 0, 0.31 * w, w, [-lamp[0], -lamp[1]], 0);
+      } else lunchbox(ctx, 0, 0.31 * w, w, { ...look, lamp, shadow: 0 });
+      ctx.restore();
     });
     ctx.restore();
   },

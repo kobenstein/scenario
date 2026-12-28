@@ -5,11 +5,12 @@ import { flight } from './s6-fly.mjs';
 import { personS } from '../../../../bausatz/index.mjs';
 import { armTo } from './s6.mjs';
 import { calm } from './s1.mjs';
-import { flight as seenFlight, looking, lookOn, pool as shadowPool, source } from './s4.mjs';
-import { backdrop, FRAME, once, outside, pool, STEEL, TAR, veil } from './s3.mjs';
+import { looking, lookOn, pool as shadowPool, source } from './s4.mjs';
+import { backdrop, FRAME, once, outside, pool, settled, STEEL, TAR, veil } from './s3.mjs';
 import { capsule, CAST, head, label, matter, other, oval, part, plank, put, robotF, robotS, SHELL, spotOf } from './signs.mjs';
 
 const VIOLET = [[0, '#0d0a2e'], [0.3, '#2c1f66'], [0.6, '#5a3fa0'], [0.84, '#b07bc0'], [1, '#ffd9b0']];
+const GREEN = [[0, '#071d2c'], [0.3, '#12505a'], [0.6, '#2f8f82'], [0.84, '#a9d49a'], [1, '#ffeab0']]; // the lift and the phones. Violet begins only with the curtain
 const CURTAIN = matter('#5d3f9e', '#d9a6d8', '#1d1550', '#ffe0c0');
 export const HUMAN = matter(P.g2, P.g0, '#8a5528', '#ffffff'); // the light of a person's mind, where otherwise the cyan one burns
 const LANTERN = '#ffc56e';
@@ -69,14 +70,14 @@ function holder(ctx, [who, x, y, h], t, i, hidden, video) {
 }
 const LAMP_OF_LIFT = [960, -300];
 export function lift(ctx, t, s, { hide = -1, doors = 1 } = {}) {
-  backdrop(ctx, 'lift', (x, y) => 0.14 + 0.62 * pool(960, 40, 760, 0.75)(x, y), VIOLET);
-  for (const x of [330, 640, 960, 1280, 1590]) form(ctx, plank(x - 2, -20, 4, 960), '#1c1450');
+  backdrop(ctx, 'lift', (x, y) => 0.14 + 0.62 * pool(960, 40, 760, 0.75)(x, y), GREEN);
+  for (const x of [330, 640, 960, 1280, 1590]) form(ctx, plank(x - 2, -20, 4, 960), '#0b2b3a');
   part(ctx, plank(180, 560, 1560, 20, 8), STEEL, LAMP_OF_LIFT, { edge: 0.2 });
   form(ctx, [[560, -20], [1360, -20], [1290, 44], [630, 44]], '#fff0d0');
   halo(ctx, 960, 30, 620, '#ffd9a8', 0.5, { flat: 0.5 });
   const video = once((c) => robotF(c, 360, 700, 540, { ...dance(t), who: SHELL.day, lamp: [-240, -1124], mind: 0.7 })); // every phone shows the same
   CROWD.forEach((person, i) => {
-    if (i === 3) veil(ctx, FRAME, '#0d0a2e', 0.32);
+    if (i === 3) veil(ctx, FRAME, '#07202e', 0.32);
     if (!outside(ctx, person[1], person[2] - person[3] / 2, person[3] * 0.6)) holder(ctx, person, t, i, i === hide, video);
   });
   if (doors) liftDoors(ctx, 1);
@@ -170,7 +171,7 @@ function flute(c, x, y, tall, full, tilt = 0) {
 }
 const server = (ph) => ({ ph, amp: 0.5, near: { to: [250, -690], bend: 1, pose: 'flat', angle: 0 }, look: 1 });
 export function feed(ctx, t, s, { hide = -1 } = {}) {
-  backdrop(ctx, 'feed', (x, y) => 0.1 + 0.34 * pool(960, 560, 1100, 0.7)(x, y), VIOLET);
+  backdrop(ctx, 'feed', (x, y) => 0.1 + 0.34 * pool(960, 560, 1100, 0.7)(x, y), GREEN);
   PANES.forEach(([x, y], i) => {
     const land = lands(s)[i];
     if (outside(ctx, x + WIDE / 2, y + TALL / 2, 570)) return;
@@ -300,7 +301,9 @@ export const outOfTheFeed = (next) => ({
   k: 'fn', lead: 0.5, dur: 1.15,
   fn(ctx, u, before, after, t, s) {
     const view = curtainView(t, next.s);
-    flight(ctx, u, (c) => feed(c, t, s, { hide: 2 }), (c) => bowed(c, t, next.s, { hide: true }), {
+    const passed = next.a - 0.5 + 0.3 * 1.15; // from here on the phones stand still, they fly past anyway
+    const phones = (c) => (t < passed ? feed(c, t, s, { hide: 2 }) : c.drawImage(art('feed flies past', W, H, (d) => feed(d, passed, s, { hide: 2 })), 0, 0));
+    flight(ctx, u, phones, (c) => bowed(c, t, next.s, { hide: true }), {
       a: [PANES[2][0] + SERVER[0], PANES[2][1] + SERVER[1], 320], b: [W / 2 + (BOW[0] - view.x) * view.s, H / 2 + (BOW[1] - BOW[2] / 2 - view.y) * view.s, (BOW[2] / 2) * view.s], m: [1000, 560, 460],
       edge: (r) => plank(-0.84 * r, -1.65 * r, 1.68 * r, 2.7 * r, 0.06 * r),
       carrier: (c, [cx, cy, r], v) => {
@@ -438,7 +441,9 @@ export function party(ctx, t, s) {
       for (const x of [TWO[0] - 214, TWO[1] + 214]) lantern(c, x, 700, t);
       UNDER.forEach((person, i) => puppeteer(c, person, t, s, i));
       const [say, off] = [at(t, s.w('steering') - 0.12, 0.3, s2), s2(lin(s.r('3.11') - 0.1, s.r('3.11') + 0.4, t))];
-      if (say * (1 - off) > 0) for (const [text, y] of [['STEERED', 746], ['BY PEOPLE', 826]]) type(c, text, 960, y + 8 * (1 - say), { size: 72, align: 'center', color: '#fff0cf', a: say * (1 - off) });
+      if (say * (1 - off) > 0) for (const [text, y] of [['STEERED', 716], ['BY PEOPLE', 796]]) type(c, text, 960, y + 8 * (1 - say), { size: 72, align: 'center', color: '#fff0cf', a: say * (1 - off) });
+      const proof = s2(lin(s.w('steering') + 0.1, s.w('steering') + 0.4, t)) * (1 - off);
+      if (proof > 0) source(c, ['ROBOTS STEERED REMOTELY'], 960, 858, { a: proof, color: '#fff0d2', align: 'center' });
     } else for (const x of TWO) shoes(c, x + 10, FLOOR + 2, 96, Math.sin(t * 1.7 + x), { lamp: [x, 700] });
     // the cloth, which goes up
     if (up < 1) {
@@ -462,7 +467,8 @@ export function party(ctx, t, s) {
     const way = Math.sign(x - 960) || 1;
     personF(ctx, x + way * 1000 * off + osc(t, 10, i), y + osc(t, 6, i * 2, 1.3), h, { ...other(i), t: t + i, back, away: 0.6, turn: x < 960 ? 0.7 : -0.6, l: 0.12, r: 0.12, shade: 1, arms: 'down' });
   }
-  source(ctx, ['TESLA “WE, ROBOT” EVENT · OCT 2024', 'ROBOTS STEERED REMOTELY'], 74, 96, { a: s2(lin(s.w('Tesla') - 0.35, s.w('Tesla') - 0.05, t)) * (1 - s2(lin(s.r('3.10') - 0.5, s.r('3.10') - 0.2, t))), color: '#fff0d2' });
+  // under the string of lamps. Who steers them stands there only once we have seen it
+  source(ctx, ['TESLA “WE, ROBOT” EVENT', 'OCT 2024'], 74, 250, { a: s2(lin(s.w('Tesla') - 0.35, s.w('Tesla') - 0.05, t)) * (1 - s2(lin(s.r('3.10') - 0.5, s.r('3.10') - 0.2, t))), color: '#fff0d2' });
 }
 const COAT = matter('#2a1c5c', '#b98ad0', '#0d0a2e', '#ffd9b0');
 /** 3.08 to 3.09: a guest walks by close to us. Behind the coat the same two shoes, but the curtain is the cloth of a bar, and we step back from it */
@@ -518,6 +524,22 @@ export function lentTag(ctx, x, y, w, swing, text, { lamp = [x - 700, y - 900] }
     type(c, text, 0, 50, { size: 19.5, align: 'center', color: '#2c1f55' });
   }, swing);
 }
+/** The glass from near by: foot at x, y, 330 high. full 0..1, tip 0..1 = something is being poured into it. Returns where the surface is */
+function bigGlass(c, x, foot, { full, t, tip = 0 }) {
+  const [gw, gh] = [104, 330];
+  form(c, [[x - gw * 0.8, foot], [x + gw * 0.8, foot], [x + gw, foot - gh], [x - gw, foot - gh]], '#8f84d0', sh(x - gw, 0, x + gw, 0, '#ffffff', 0.35));
+  const surface = foot - 22 - (gh - 22) * full;
+  const wide = (y) => gw * mix(0.8, 1, (foot - y) / gh) - 9;
+  const angle = tip * 0.03 * Math.sin(t * 9);
+  form(c, [[x - wide(foot - 20), foot - 20], [x + wide(foot - 20), foot - 20], [x + wide(surface), surface + 60 * angle], [x - wide(surface), surface - 60 * angle]], P.g2, sh(x + gw, 0, x - gw, 0, '#fff0b0', 0.75), sh(x, foot, x, foot - 120, '#c9764a', 0.6));
+  form(c, oval([x, surface - 2], wide(surface), 9 + 5 * lin(0.9, 1, full)), '#ffe9a8'); // at the end it stands a little above the brim
+  for (let i = 0; i < 9; i++) {
+    const y = foot - 30 - ((t * 90 + i * 71) % 300);
+    if (y > surface + 8) form(c, oval([x - 60 + ((i * 47) % 120), y], 4 + (i % 3)), '#fff6d8');
+  }
+  form(c, [[x - gw * 0.66, foot - 30], [x - gw * 0.5, foot - 30], [x - gw * 0.66, foot - gh + 20], [x - gw * 0.86, foot - gh + 20]], '#e9e2ff');
+  return surface;
+}
 export function bodyCan(ctx, t, s) {
   const view = bodyView(t, s);
   const full = kf(t, [[s.w('controls') - 0.1, 0.12], [s.w('job') - 0.05, 1]]);
@@ -531,19 +553,7 @@ export function bodyCan(ctx, t, s) {
     // the glass
     const barTop = () => part(c, plank(-500, BARTOP, 3200, ROOM[0] - BARTOP), matter('#8d5a9a', '#ffd9b8', '#2c1f66', '#fff0d2'), [640, -300], { edge: 0.06 });
     barTop();
-    const [gw, gh] = [104, 330];
-    const foot = BARTOP + 20;
-    form(c, [[GLASSX - gw * 0.8, foot], [GLASSX + gw * 0.8, foot], [GLASSX + gw, foot - gh], [GLASSX - gw, foot - gh]], '#8f84d0', sh(GLASSX - gw, 0, GLASSX + gw, 0, '#ffffff', 0.35));
-    const surface = foot - 22 - (gh - 22) * full;
-    const wide = (y) => gw * mix(0.8, 1, (foot - y) / gh) - 9;
-    const angle = tip * 0.03 * Math.sin(t * 9);
-    form(c, [[GLASSX - wide(foot - 20), foot - 20], [GLASSX + wide(foot - 20), foot - 20], [GLASSX + wide(surface), surface + 60 * angle], [GLASSX - wide(surface), surface - 60 * angle]], P.g2, sh(GLASSX + gw, 0, GLASSX - gw, 0, '#fff0b0', 0.75), sh(GLASSX, foot, GLASSX, foot - 120, '#c9764a', 0.6));
-    form(c, oval([GLASSX, surface - 2], wide(surface), 9 + 5 * lin(0.9, 1, full)), '#ffe9a8'); // at the end it stands a little above the brim
-    for (let i = 0; i < 9; i++) {
-      const y = foot - 30 - ((t * 90 + i * 71) % 300);
-      if (y > surface + 8) form(c, oval([GLASSX - 60 + ((i * 47) % 120), y], 4 + (i % 3)), '#fff6d8');
-    }
-    form(c, [[GLASSX - gw * 0.66, foot - 30], [GLASSX - gw * 0.5, foot - 30], [GLASSX - gw * 0.66, foot - gh + 20], [GLASSX - gw * 0.86, foot - gh + 20]], '#e9e2ff');
+    const surface = bigGlass(c, GLASSX, BARTOP + 20, { full, t, tip });
     // he
     for (const [x, tall] of [[120, 190], [250, 200], [390, 186]]) flute(c, x, BARTOP + 4, tall, 0.8);
     const held = { to: [mix(318, 330, tip), mix(-470, -520, tip)], bend: 1, pose: 'cup', angle: mix(-0.45, 0.6, tip) };
@@ -610,11 +620,28 @@ function headClose(c, t, s) {
   const come = lin(s.w('borrowed') - 0.42, s.w('borrowed') - 0.16, t);
   if (come > 0) lentTag(c, EAR[0] + 4, EAR[1] + 74, 236 * mix(0.12, 1, s2(come)), 0.05 + 0.34 * ring(t - s.w('borrowed') + 0.36, 1.1, 1.9), 'BORROWED', { lamp: [EAR[0] - 200, EAR[1] - 900] });
 }
-/** 3.11 to 3.12: along the bar to his hand with the bottle */
-const toHisHand = () => ({
+/** 3.11 to 3.12: into the glass that the right one is filling. In its light stands the next picture, and it is the same glass on the same bar */
+const toHisHand = (next) => ({
   k: 'fn', lead: 0.45, dur: 1.15,
-  fn(ctx, u, before, after) {
-    seenFlight(ctx, u, before, after, { a: [TWO[1] - 178, TOP - 40, 44], b: [W / 2 + (GLASSX - LOW.x) * LOW.s, H / 2 + (BARTOP - 145 - LOW.y) * LOW.s, 170 * LOW.s], m: [900, 540, 150], ease: s2, swap: 0.15, edge: (r) => plank(-0.9 * r, -20 * r, 1.8 * r, 40 * r) }); // both pictures have the same bar, so it opens along it
+  fn(ctx, u, before, after, t, s) {
+    const [from, to] = [barView(t, s), bodyView(t, next.s)];
+    const own = 165; // half as high as the glass of 3.12
+    flight(ctx, u, before, after, {
+      a: [W / 2 + (TWO[1] - 178 - from.x) * from.s, H / 2 + (TOP - 39.3 - from.y) * from.s, 44.7 * from.s], // so that the edge of the bar runs through at the same height
+      b: [W / 2 + (GLASSX - to.x) * to.s, H / 2 + (BARTOP + 20 - own - to.y) * to.s, own * to.s], m: [940, 520, 600], // so large that the bar and the robot are out of sight while it opens
+      edge: (r) => [[-0.5 * r, r], [0.5 * r, r], [0.63 * r, -r], [-0.63 * r, -r]],
+      carrier(c, [x, y, r], v) { // the glass, half full while it is his, nearly empty where the next one begins to pour
+        const on = s2(lin(0.04, 0.2, v)) * (1 - s2(lin(0.8, 1, v)));
+        if (on <= 0) return;
+        c.save();
+        c.globalAlpha *= on;
+        const k = r / own;
+        c.translate(x, y);
+        c.scale(k, k);
+        bigGlass(c, 0, own, { full: mix(0.8, 0.12, s2(lin(0.3, 0.85, v))), t, tip: 0 });
+        c.restore();
+      },
+    });
   },
 });
 /** Where the warm disc is at the end of 3.13 */
@@ -627,6 +654,6 @@ export const partyShots = (onwards) => [
   { id: '3.05', draw: lift, out: calm(intoTheFeed, 1) },
   { id: '3.06', draw: feed, out: calm(outOfTheFeed, 1), fast: (s) => [[s.a - 0.5, lands(s)[2] + 0.3]] },
   { id: '3.07', draw: bowed, out: calm(sameShoes) },
-  { id: '3.09', draw: party, out: calm(toHisHand, 1) },
+  { id: '3.09', draw: party, out: settled('party', party, calm(toHisHand, 1)) },
   { id: '3.12', draw: bodyCan, out: calm(onwards, 1) },
 ];

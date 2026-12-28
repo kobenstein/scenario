@@ -240,11 +240,12 @@ function making(ctx, t, s) {
   groundLight(ctx, 'made of grain', [0, 0, W, 1080], grownAt(t, s), figure);
   shaker(ctx, t, s);
 }
-/** The mill upside down over the sheet, and what falls out of it */
+/** The mill upright over the sheet, crank on top, as in 10.35: it goes across the picture once and grinds down on it */
 function shaker(ctx, t, s) {
-  const x = 900 + 420 * Math.sin((t - s.a) * 3.1 - 0.7);
-  const { mouth } = pepperMill(ctx, x, 176 + osc(t, 5, 2), 400, { angle: Math.PI + 0.14 * Math.cos((t - s.a) * 3.1), turn: t * 11, lamp: [300, 900] });
-  falling(ctx, mouth, 620, (px) => 420 + 0.24 * Math.abs(px - 900) + 240 * (((px * 7.3) % 1) + 0), t, { on: lin(s.a + 0.15, s.a + 0.4, t) * (1 - lin(s.w('made') + 0.35, s.w('made') + 0.6, t)), count: 330, size: 4.4 });
+  const over = lin(s.a - 0.2, s.w('made') + 0.6, t);
+  const x = mix(330, 1590, mix(over, s2(over), 0.5)) + 40 * Math.sin((t - s.a) * 6.4);
+  const { mouth } = pepperMill(ctx, x, 318 + osc(t, 5, 2), 290, { angle: 0.12 * Math.cos((t - s.a) * 6.4), turn: t * 11, lamp: [200, 420] });
+  falling(ctx, mouth, 760, (px) => 480 + 0.24 * Math.abs(px - 900) + 300 * ((px * 7.3) % 1), t, { on: lin(s.a + 0.15, s.a + 0.4, t) * (1 - lin(s.w('made') + 0.35, s.w('made') + 0.6, t)), count: 380, size: 4.4 });
 }
 const wall = () => memo('wall with the note', () => plate(W * 2 + 200, 1280, (x, y) => 0.92 - Math.hypot((x - 900) / 2100, (y - 380) / 900) ** 1.2, [[0, '#0c0c34'], [0.4, '#2a2062'], [0.75, '#59427e'], [1, '#93687e']], { grain: 0.28 }));
 const POSTER = [104, 96, 0.36];

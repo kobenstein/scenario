@@ -78,7 +78,7 @@ export const numberToDrum = (next) => ({
     flight(ctx, u, before, after, {
       a: COUNTER(t, s).slice(0, 3), b: [600, 520, 300], m: [860, 540, 470], edge: window,
       carrier(c, [x, y, r], v) {
-        const [come, gone] = [s2(lin(0.04, 0.3, v)), s2(lin(0.5, 0.74, v))];
+        const [come, gone] = [s2(lin(0.04, 0.3, v)), s2(lin(0.45, 0.56, v))]; // gone before the pins of both drums can be seen one over the other
         if (v <= 0.01 || gone >= 1) return;
         c.save();
         c.beginPath();
@@ -89,7 +89,7 @@ export const numberToDrum = (next) => ({
         c.globalAlpha *= come; // the counter shows what it is made of: a drum with pins
         drum(c, { a: [x - 2.2 * r, y, 1.5 * r], b: [x + 2.2 * r, y, 1.5 * r], open: 0, turn: turned(t), lamp: [x - r, y - 6 * r], hub: false, bands: 5 });
         c.restore();
-        const roll = 2.1 * r * s2(lin(0.2, 0.62, v));
+        const roll = 2.1 * r * s2(lin(0.2, 0.5, v));
         label(c, '1', x + 0.7 * r * come * 0, y + 0.61 * r - roll, { size: 1.92 * r, align: 'center', color: '#8ff0ff' });
         c.restore();
       },

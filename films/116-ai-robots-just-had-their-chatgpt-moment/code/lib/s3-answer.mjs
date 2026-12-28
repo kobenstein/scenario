@@ -5,7 +5,7 @@ import { handShade, through } from './hook-parts.mjs';
 import { flame } from './hook-stove.mjs';
 import { calm } from './s1.mjs';
 import { flight } from './s6-fly.mjs';
-import { backdrop, pool, TAR, veil } from './s3.mjs';
+import { backdrop, pool, settled, TAR, veil } from './s3.mjs';
 import { cup } from './kitchen.mjs';
 import { blendTop, BOX, capsule, CAST, drawer, eveningSlice, FRONT, grainsAt, handT, kernel, lunchbox, matter, oval, panCut, part, plank, put, SHELL, skillet } from './signs.mjs';
 
@@ -214,7 +214,15 @@ const IRONED = matter('#1b2050', '#7a5a7c', '#090c2a', '#ffcf7a');
 const GRAINS = [[-40, 640, 380, -0.5], [330, 700, 400, 1.9], [735, 640, 392, 2.9], [1130, 600, 440, 0.12], [1560, 690, 400, -1.7], [1935, 640, 390, 0.8]]; // x, y, w, angle
 const BEHIND = [[140, 420, 330, 2.3], [540, 380, 320, 0.7], [930, 372, 330, -2.2], [1370, 392, 330, 1.2], [1760, 400, 330, -0.9]];
 const ONE = 3; // the grain that begins
-const wakes = (t, s) => ({ heat: s2(lin(s.w('closer') + 0.1, s.w('everywhere') + 0.35, t)), turn: 0.5 * s2(lin(s.w('everywhere') - 0.15, s.w('looks') + 0.35, t)) + 0.05 * Math.sin(t * 31) * s2(lin(s.w('looks') - 0.5, s.w('looks'), t)) });
+const TWITCH = (s) => s.r('3.34') - 0.42; // the first sign, on the second "nothing": everything lies still, and one grain does not
+const twitches = (t, s) => ring(t - TWITCH(s), 4, 6);
+function wakes(t, s) {
+  const sign = s2(lin(TWITCH(s) - 0.05, TWITCH(s) + 0.1, t)) * (1 - s2(lin(TWITCH(s) + 0.25, TWITCH(s) + 0.7, t)));
+  return {
+    heat: Math.max(0.3 * sign, s2(lin(s.w('closer') + 0.1, s.w('everywhere') + 0.35, t))),
+    turn: 0.5 * s2(lin(s.w('everywhere') - 0.15, s.w('looks') + 0.35, t)) + 0.05 * Math.sin(t * 31) * s2(lin(s.w('looks') - 0.5, s.w('looks'), t)) + 0.22 * twitches(t, s),
+  };
+}
 const grainView = (t, s) => ({ s: 1.0 + 0.14 * lin(s.a - 0.6, s.b + 0.6, t), x: mix(960, 1050, lin(s.a - 0.6, s.b + 0.6, t)), y: 540 });
 export function still(ctx, t, s, { one = true } = {}) {
   const { heat, turn } = wakes(t, s);
@@ -241,6 +249,13 @@ export function still(ctx, t, s, { one = true } = {}) {
       const by = 872 - 46 * p * near;
       form(c, oval([bx, by], size), '#ffe08a', orb(bx - size * 0.3, by - size * 0.35, size * 0.8, '#ffffff', 0.9));
     }
+    // three beads come up beside the one that twitched
+    [[964, 0, 19], [1296, 0.12, 15], [938, 0.22, 12]].forEach(([bx, late, r]) => {
+      const p = lin(0, 0.6, t - TWITCH(s) - late);
+      if (p <= 0 || p >= 1) return;
+      const [by, size] = [874 - 74 * p, r * s2(Math.min(1, 5 * p)) * (1 - lin(0.85, 1, p))];
+      form(c, oval([bx + 5 * Math.sin(p * 9), by], size), '#ffe08a', orb(bx - size * 0.3, by - size * 0.35, size * 0.8, '#ffffff', 0.9));
+    });
     part(c, plank(-300, 902, 2600, 400), IRONED, lamp, { edge: 0.02 });
   });
   if (one) theOne(ctx, grainOnScreen(t, s), GRAINS[ONE][3] + turn, 0.95 * heat, 0);
@@ -371,7 +386,7 @@ const drawerToPan = (next) => ({
 });
 
 export const answerShots = [
-  { id: '3.30', draw: strangeDrawer, out: drawerToPan, fast: (s) => [[s.w('enough') - 0.4, grabs(s) + 0.6]] },
+  { id: '3.30', draw: strangeDrawer, out: settled('drawer', strangeDrawer, calm(drawerToPan, 1)),fast: (s) => [[s.w('enough') - 0.4, grabs(s) + 0.6]] },
   { id: '3.32', draw: dial, out: calm(intoThePan) },
   { id: '3.33', draw: still, out: calm(grainToDot) },
   { id: '3.35', draw: theQuestion },

@@ -1,7 +1,7 @@
 // 8.12 to 8.18: LEARN A TRADE grows stitch by stitch, hangs over the sofa and in the workshop, you sew its last stitch, the thread carries a toolbox, and the magician's hat is empty.
 import { art, even, form, H, halo, kf, limb, lin, mix, orb, osc, P, personF, personS, prng, q4, rgba, s2, scaled, sh, spline, W } from '../../../../bausatz/index.mjs';
 import { blend, blendTop, BOX, capsule, CAST, handS, handT, lampFor, matter, other, oval, part, plank, put, YOURS } from './signs.mjs';
-import { armTo, around, STEEL } from './s6.mjs';
+import { armTo, around, pageOf, STEEL } from './s6.mjs';
 import { nested } from './hook-parts.mjs';
 import { APRICOT, backWall, inside, lies, LINEN8, PLUM, SOOT, sunPatch, through8, TIMBER, TIMBER_DARK, TIN } from './s8.mjs';
 import { CELL, CLOTH, clothNear, clothSpot, crossNear, HANDS, LAST, LETTERS, needle, onCloth, robotSquares, sampler, sewnAt, slack, SMALL, strand, woodenFrame, YARN } from './s8-stitch.mjs';
@@ -132,7 +132,7 @@ const teacher = (ctx, t, s) => {
   const wrist = [mix(1300, 1330, point), mix(860, 456 + 5 * osc(t, 1, 0, 5), point)];
   personF(ctx, x, y, h, { ...other(5), t, back: 1, turn: -0.6, arms: 'none', l: 1, r: 0.15, shade: 0.75 });
   armTo(ctx, [x, y, h], other(5), wrist, { from: [-104, -752], bend: -1, pose: 'point', lamp: LAMP, thick: 1.1 });
-  armTo(ctx, [x, y, h], other(5), [1540, 830], { from: [104, -752], bend: -1, pose: 'rest', lamp: LAMP, thick: 1.1 });
+  armTo(ctx, [x, y, h], other(5), [1552, 880], { from: [104, -752], bend: 1, pose: 'rest', lamp: LAMP, thick: 1.1 });
   for (const [px, i, top] of [[190, 3, 700], [560, 8, 760]]) personF(ctx, px, top + 760, 800, { ...other(i), t: t + i, back: 1, turn: 0.4, arms: 'down', l: 1, r: 0.1, shade: 0.8 }); // two pupils
 };
 const SEAT = { x: 560, y: 962, h: 900 };
@@ -351,10 +351,12 @@ function reach(ctx, t, s, lamp) {
 // ── the ways between them ──
 const FIRST = LETTERS[250]; // in the stem of the E
 const SEWN = LETTERS.slice(0, 324); // the first two letters
+const yarnLight = () => art('station 8 light on the yarn', W, H, (c) => form(c, plank(0, 0, W, H), null, sh(W, H, 500, 260, '#2d1c46', 0.5), sh(0, 0, 1100, 640, '#ffd694', 0.34)), 1);
 /** The whole house is one stitch in the second letter: what one sees of it shrinks to two crossed strands, and they are yarn like all the others */
 export const houseToStitch = (next) => ({
   k: 'fn', lead: 0.55, dur: 1.18,
   fn(ctx, u, before, after, t) {
+    const house = s2(u) < 0.76 && pageOf(before); // painted at its full size and then made smaller, new grain for every size takes too long
     const place = placeAt(t, next.s);
     const w = (CELL * place.w) / CLOTH.w;
     const [x, y] = clothSpot(place, [FIRST.c * CELL + CELL / 2, FIRST.r * CELL + CELL / 2]);
@@ -364,7 +366,7 @@ export const houseToStitch = (next) => ({
     nested(ctx, v, {
       cell: { x, y, w: (w * 16) / 9 }, show: v < 0.76 ? 1 : 0,
       outer: (c) => {
-        after(c);
+        if (near < 1) after(c); // until then nothing of it is to be seen
         if (near <= 0) return;
         c.save();
         c.globalAlpha *= near;
@@ -377,7 +379,7 @@ export const houseToStitch = (next) => ({
       inner: (c) => {
         const yarn = s2(lin(0.28, 0.46, v));
         c.globalAlpha *= 1 - lin(0.66, 0.76, v);
-        inside(c, (q) => [1, -1].forEach((side) => capsule([W / 2 - 468, H / 2 - side * 468], [W / 2 + 468, H / 2 + side * 468], thick).forEach(([px, py], i) => (i ? q.lineTo(px, py) : q.moveTo(px, py)))), before);
+        inside(c, (q) => [1, -1].forEach((side) => capsule([W / 2 - 468, H / 2 - side * 468], [W / 2 + 468, H / 2 + side * 468], thick).forEach(([px, py], i) => (i ? q.lineTo(px, py) : q.moveTo(px, py)))), (q) => q.drawImage(house, 0, 0, W, H));
         c.globalAlpha *= yarn;
         crossNear(c, W / 2, H / 2, H, '#6d3972'); // as the others look in the light of the cloth
       },
@@ -385,7 +387,7 @@ export const houseToStitch = (next) => ({
     });
     ctx.save(); // the low sun comes over the yarn from the left
     ctx.globalAlpha *= near * lin(0, 0.2, v);
-    form(ctx, plank(0, 0, W, H), null, sh(W, H, 500, 260, '#2d1c46', 0.5), sh(0, 0, 1100, 640, '#ffd694', 0.34));
+    ctx.drawImage(yarnLight(), 0, 0, W, H);
     ctx.restore();
   },
 });

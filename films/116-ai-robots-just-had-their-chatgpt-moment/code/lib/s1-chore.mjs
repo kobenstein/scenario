@@ -1,6 +1,9 @@
 // 1.08 and 1.09, what the seconds are: one lift of a lid is eight seconds, a whole chore is one small decision after another.
 import { bk, clamp, form, halo, kf, lin, mix, orb, P, q4, rgba, s2, scaled, sh, trace } from '../../../../bausatz/index.mjs';
 import { above, capsule, cloth, cutlery, dish, glass, handS, LINEN, matter, oval, part, PITCH, plank, robotT, SHELL, steam, tableOn } from './signs.mjs';
+import { blend } from './hands.mjs';
+import { between } from './matter.mjs';
+import { ghost } from './s4.mjs';
 import { DUSK, ground, lay, roundJoin, say, shade, spots } from './s1.mjs';
 import { lastPlate, middleOfFive } from './s1-table.mjs';
 
@@ -47,7 +50,7 @@ function oneMotion(ctx, t, s) {
   const size = 2.1;
   const angle = Math.PI * 0.68 + tilt * 0.7;
   const wrist = [knob[0] + 260 * (1 - grip) + 100 * size * Math.cos(angle + Math.PI) + 6, knob[1] - 190 * (1 - grip) + 96 * size * Math.sin(angle + Math.PI) + 14];
-  handS(ctx, ...wrist, size, { who: SHELL.hall, pose: grip > 0.9 ? 'pinch' : 'cup', angle, flip: false, lamp: LAMP, arm: 420, armR: [30, 52] });
+  handS(ctx, ...wrist, size, { who: SHELL.hall, pose: blend('cup', 'pinch', s2(lin(0.6, 1, grip))), angle, flip: false, lamp: LAMP, arm: 420, armR: [30, 52] });
   // what it was, in the enamel
   const from = s.w('single') - 0.08;
   say(ctx, t, 'ONE MOTION', x + 4, 883, from, { size: 150, align: 'center', color: '#fff8e8' });
@@ -59,9 +62,9 @@ export const plateToLid = roundJoin(lastPlate, () => [POT.x, POT.y - 90, POT.rx,
   m: [960, 540, 560], lead: 0.45, dur: 1.05,
   draw(ctx, [x, y, r], flat, v) {
     const china = matter('#ecd9cc', '#fff6e2', '#8a6f9f', '#ffffff');
-    const dome = s2(lin(0.45, 0.85, v));
-    part(ctx, oval([x, y], r, r * flat, 0, 100), dome > 0.5 ? ENAMEL : china, [x + 900, y - 800], { edge: 0.04, wrap: 0.4, dark: 0.45 });
-    if (dome < 1) { ctx.save(); ctx.globalAlpha *= 1 - dome; part(ctx, oval([x, y], r * 0.7, r * 0.7 * flat, 0, 90), china, [x - 900, y + 800], { edge: 0.05, wrap: 0.3, dark: 0.34 }); ctx.restore(); }
+    const dome = s2(lin(0.42, 0.78, v)); // while the whole thing is there, because of the ghost
+    part(ctx, oval([x, y], r, r * flat, 0, 100), between(china, ENAMEL, dome), [x + 900, y - 800], { edge: 0.04, wrap: 0.4, dark: 0.45 });
+    ghost(ctx, 1 - dome, (c) => part(c, oval([x, y], r * 0.7, r * 0.7 * flat, 0, 90), china, [x - 900, y + 800], { edge: 0.05, wrap: 0.3, dark: 0.34 }));
   },
 });
 

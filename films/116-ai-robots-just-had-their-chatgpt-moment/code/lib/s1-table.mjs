@@ -1,7 +1,7 @@
 // 1.05 to 1.07 and 1.10 to 1.12, the table that grows: one plate in the kitchen, five, then it shoots through the barn door and across the yard. Nine leaves make it ten times as long, the apple tree counts the months, and it runs past the place where its end was expected.
 import { at, bk, clamp, form, halo, lin, mix, osc, P, personF, rgba, s2, scaled, sh, trace } from '../../../../bausatz/index.mjs';
 import { cardAt, CAST, cloth, dish, label, labelWidth, LINEN, matter, oval, part, PITCH, place, places, plank, robotS, SHELL, tableOn } from './signs.mjs';
-import { flight, source } from './s4.mjs';
+import { flight, ghost, source } from './s4.mjs';
 import { eye, eyeBetween, ground, lay, spots } from './s1.mjs';
 import { appleTree, house, kitchen, leaf, longWall, outside, ROOM, treeShade, yardWall } from './s1-yard.mjs';
 import { cardSpot, topCamera } from './s1-measure.mjs';
@@ -90,10 +90,7 @@ function growing(ctx, t, s) {
     if (i > 0 && i < 5 && drop < 1) { // it sails over from his hand
       const from = 0.12;
       const lift = 0.16 + 0.42 * Math.sin(Math.PI * drop) * (1 - 0.3 * drop) - 0.16 * drop;
-      ctx.save();
-      ctx.globalAlpha *= lin(0, 0.25, drop);
-      dish(ctx, T, mix(from, u, drop), -0.06 * (1 - drop * drop), { lift, roll: 0.35 * (1 - drop) });
-      ctx.restore();
+      ghost(ctx, lin(0, 0.25, drop), (c) => dish(c, T, mix(from, u, drop), -0.06 * (1 - drop * drop), { lift, roll: 0.35 * (1 - drop) }));
       return;
     }
     comesDown(ctx, T, u, drop, roll);
@@ -125,9 +122,12 @@ function growing(ctx, t, s) {
 /** A place comes down on the cloth. drop 0..1: it and its shadow appear softly in the air, not from one frame to the next */
 function comesDown(ctx, T, u, drop, roll = 0) {
   if (drop <= 0) return;
-  ctx.save();
-  ctx.globalAlpha *= s2(lin(0, 0.55, drop));
-  place(ctx, T, u, { drop, roll, full: T.k(u) > 110 });
+  const there = s2(lin(0, 0.55, drop));
+  const near = T.k(u) > 110;
+  if (near) { ghost(ctx, there, (c) => place(c, T, u, { drop, roll, full: true })); return; }
+  ctx.save(); // far away nobody sees its layers
+  ctx.globalAlpha *= there;
+  place(ctx, T, u, { drop, roll, full: false });
   ctx.restore();
 }
 
@@ -146,16 +146,15 @@ export const cardToTable = (next) => ({
       carrier(c, [x, y, r], v) {
         const a = lin(0.02, 0.12, v) * (1 - lin(0.86, 0.98, v));
         if (a <= 0) return;
-        c.save();
-        c.globalAlpha *= a;
         const tall = 2 * r * flat(v);
-        part(c, plank(x - r, y - tall / 2, 2 * r, tall, 2), matter('#e0cbd0', '#fff6e2', '#8a6f9f', '#ffffff'), [x + 900, y - 900], { edge: 0.02, dark: 0.3 });
-        label(c, 'ITS NUMBER', x, y + 0.12 * r, { size: 0.37 * r, align: 'center', color: P.ink, a: 1 - lin(0.4, 0.62, v) });
-        c.globalAlpha *= lin(0.2, 0.4, v);
-        const [under, thick] = [y + tall / 2 + 0.16 * r, 0.034 * r];
-        form(c, plank(x - 0.95 * r, under, 1.9 * r, thick), P.g1);
-        for (const hook of [x - 0.95 * r, x + 0.95 * r - thick]) form(c, plank(hook, under - 0.17 * r, thick, 0.17 * r), P.g1);
-        c.restore();
+        ghost(c, a, (d) => {
+          part(d, plank(x - r, y - tall / 2, 2 * r, tall, 2), matter('#e0cbd0', '#fff6e2', '#8a6f9f', '#ffffff'), [x + 900, y - 900], { edge: 0.02, dark: 0.3 });
+          label(d, 'ITS NUMBER', x, y + 0.12 * r, { size: 0.37 * r, align: 'center', color: P.ink, a: 1 - lin(0.4, 0.62, v) });
+          d.globalAlpha *= lin(0.2, 0.4, v);
+          const [under, thick] = [y + tall / 2 + 0.16 * r, 0.034 * r];
+          form(d, plank(x - 0.95 * r, under, 1.9 * r, thick), P.g1);
+          for (const hook of [x - 0.95 * r, x + 0.95 * r - thick]) form(d, plank(hook, under - 0.17 * r, thick, 0.17 * r), P.g1);
+        });
       },
     });
   },
@@ -290,7 +289,7 @@ function expected(ctx, t, s) {
   const named = at(t, s.w('levine') - 0.1, 0.35, s2);
   // in the free sky beside his head: under the picture the table would run through it
   form(ctx, plank(1300, -120, 800, 620), null, sh(1980, 40, 1420, 330, '#2a1d5e', 0.8 * named));
-  source(ctx, ['SERGEY LEVINE ·', 'CO-FOUNDER, PHYSICAL', 'INTELLIGENCE · PROFESSOR,', 'UC BERKELEY · 2026'], 1412, 104, { a: named, color: '#f4ecf8' });
+  source(ctx, ['SERGEY LEVINE', 'CO-FOUNDER,', 'PHYSICAL INTELLIGENCE', 'PROFESSOR, UC BERKELEY', '2026'], 1412, 104, { a: named, color: '#f4ecf8' });
 }
 /** A card that is only an outline, w px wide, its foot in the origin */
 export function dashedCard(ctx, w, text, { a = 1, fill = 0.34 } = {}) {
@@ -319,11 +318,9 @@ const leafToCard = {
       carrier(c, [x, y, r], v) {
         const [come, pale] = [lin(0, 0.08, v), s2(lin(0.36, 0.66, v))];
         if (v > 0.97) return;
-        c.save();
-        c.globalAlpha *= come * (1 - lin(0.86, 0.97, v));
-        if (pale < 1) { c.save(); c.globalAlpha *= 1 - pale; leaf(c, x, y, 2 * r, mix(-1.4, 0, s2(lin(0, 0.5, v)))); c.restore(); }
-        if (pale > 0) scaled(c, x, y + 0.4 * r, 1, (d) => dashedCard(d, 2 * r, 'EXPECTED', { a: pale, fill: 0.86 }));
-        c.restore();
+        // never both at once: it comes before it turns pale, and it goes when only the card is left
+        ghost(c, come * (1 - pale), (d) => leaf(d, x, y, 2 * r, mix(-1.4, 0, s2(lin(0, 0.5, v)))));
+        if (pale > 0) scaled(c, x, y + 0.4 * r, 1, (d) => dashedCard(d, 2 * r, 'EXPECTED', { a: pale * (1 - lin(0.86, 0.97, v)), fill: 0.86 }));
       },
     });
   },
