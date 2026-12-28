@@ -12,7 +12,7 @@ const HOLE = { x: 0.03, y: 1.08, r: 0.155 };
 /** Points of the torn edge round the hole, in metres on the door. more = a little larger, for the white tear */
 const torn = (more = 0) => { const random = prng(46); return Array.from({ length: 44 }, (_, i) => { const a = (i / 44) * 6.283; const r = HOLE.r * (1 + 0.16 * (random() - 0.5) + (i % 5 === 0 ? 0.1 : 0)) + more * (0.6 + 0.8 * random()); return [HOLE.x + r * Math.cos(a), HOLE.y + r * Math.sin(a), Z + 0.012]; }); };
 const paper = () => art('1b fridge paper', 940, 1680, (c) => {
-  form(c, [[0, 0], [940, 0], [940, 1680], [0, 1680]], '#f3ecd6', sh(-40, 300, 520, 700, '#fffdf2', 0.9), sh(980, 1700, 500, 1200, '#a9a694', 0.7));
+  form(c, [[0, 0], [940, 0], [940, 1680], [0, 1680]], '#dccfb8', sh(-40, 300, 460, 640, '#fff4da', 0.9), sh(980, 1700, 380, 900, '#7f7480', 0.8));
   for (const y of [420, 840, 1260]) { form(c, limb([[0, y], [940, y]], [2, 2], 6), 'rgba(120,118,100,0.55)'); form(c, [[0, y], [940, y], [940, y + 40], [0, y + 40]], null, sh(0, y, 0, y + 40, '#ffffff', 0.6)); }
   formula(c, 40, 190, 78, '#17383a');
   form(c, limb([[42, 232], [480, 222], [890, 236]], [2, 5, 2], 20), '#17383a');
@@ -32,12 +32,16 @@ const room = () => art('1b fridge room', W + 160, H + 160, (c) => {
   c.translate(80, 80);
   const cam = camera(VIEW);
   form(c, ALL, '#c9a689');
-  cam.face(c, [[-6, 0, 0], [5, 0, 0], [5, 4, 0], [-6, 4, 0]], '#d9b794', cam.sh([-3.4, 1, 0], [0.4, 1.2, 0], '#ffeecb', 0.8), cam.sh([3.6, 1, 0], [0.8, 1.2, 0], '#8c5a4c', 0.8));
+  cam.face(c, [[-6, 0, 0], [5, 0, 0], [5, 4, 0], [-6, 4, 0]], '#a06a5a', cam.sh([-3.4, 1, 0], [-0.5, 1.2, 0], '#ffcf94', 0.8), cam.sh([3.2, 1, 0], [0.5, 1.2, 0], '#432038', 0.9));
+  // the low sun has drawn the bars of a window on the wall
+  c.save(); c.globalCompositeOperation = 'screen';
+  for (const [a, b] of [[-2.7, -2.12], [-2.04, -1.46]]) for (const [y0, y1] of [[1.36, 1.86], [1.94, 2.5]]) cam.face(c, [[a, y0, 0.02], [b, y0 - 0.12, 0.02], [b, y1 - 0.12, 0.02], [a, y1, 0.02]], 'rgba(255,166,92,0.42)');
+  c.restore();
   cam.face(c, [[-6, 0, 0.01], [5, 0, 0.01], [5, 0.14, 0.01], [-6, 0.14, 0.01]], '#8c5a4c', cam.sh([-3, 0.1, 0], [0, 0.1, 0], '#f0c090', 0.6));
   // chequered tiles run to the fridge
   for (let i = -14; i < 14; i++) for (let j = 0; j < 10; j++) {
     const [x, z] = [i * TILE, j * TILE];
-    cam.face(c, [[x, 0, z], [x + TILE, 0, z], [x + TILE, 0, z + TILE], [x, 0, z + TILE]], (i + j) % 2 ? '#b1603f' : '#ecd9b8', cam.sh([x + TILE, 0, z + TILE], [x + 0.1, 0, z], (i + j) % 2 ? '#7c3a30' : '#c6a585', 0.5));
+    cam.face(c, [[x, 0, z], [x + TILE, 0, z], [x + TILE, 0, z + TILE], [x, 0, z + TILE]], (i + j) % 2 ? '#8e4638' : '#c4a08a', cam.sh([x + TILE, 0, z + TILE], [x + 0.1, 0, z], (i + j) % 2 ? '#5a2632' : '#8d6468', 0.6));
   }
   // the morning comes through the door on the left and lies across the floor
   c.save(); c.globalCompositeOperation = 'screen';
@@ -47,7 +51,7 @@ const room = () => art('1b fridge room', W + 160, H + 160, (c) => {
   cam.face(c, [[0.55, 0, 0.02], [0.55, 2.02, 0.02], [1.25, 1.94, 0.02], [1.6, 0, 0.02]], 'rgba(94,48,56,0.6)');
   cam.face(c, [[0.55, 0.003, 0], [0.55, 0.003, 0.7], [2.3, 0.003, 0.5], [2.0, 0.003, 0]], 'rgba(94,48,56,0.55)');
   // cupboard to the left, with a pot
-  block(cam, [-3.2, -1.0, 0.1, 0.94, 0, 0.6], (n, p) => cam.face(c, p, n === 'front' ? '#d7c39f' : '#eadcb8', cam.sh([-2.9, 0.6, 0.6], [-1.1, 0.4, 0.6], '#fff6dc', 0.6)));
+  block(cam, [-3.2, -1.0, 0.1, 0.94, 0, 0.6], (n, p) => cam.face(c, p, n === 'front' ? '#a3836f' : '#c4a688', cam.sh([-2.9, 0.6, 0.6], [-1.4, 0.4, 0.6], '#ffdca8', 0.75)));
   for (const x of [-2.5, -1.75]) cam.face(c, [[x, 0.1, 0.605], [x + 0.02, 0.1, 0.605], [x + 0.02, 0.9, 0.605], [x, 0.9, 0.605]], '#a08a6c');
   block(cam, [-3.2, -0.96, 0.94, 0.99, 0, 0.64], (n, p) => cam.face(c, p, '#8f6a4c'));
   // a towel on the cupboard, a pan and a jug on it, each with its dark side
@@ -56,7 +60,7 @@ const room = () => art('1b fridge room', W + 160, H + 160, (c) => {
   const jug = (x, w, h, colour, lit) => { cam.face(c, [[x + w * 0.4, 0.99, 0.2], [x + w * 1.8, 0.99, 0.02], [x + w * 1.7, 0.99 + h * 0.9, 0.02], [x + w * 0.5, 0.99 + h, 0.2]], 'rgba(94,48,56,0.45)'); cam.face(c, [[x - w * 0.5, 0.99, 0.3], [x + w * 0.5, 0.99, 0.3], [x + w * 0.42, 0.99 + h, 0.3], [x - w * 0.42, 0.99 + h, 0.3]], colour, cam.sh([x - w * 0.55, 1.1, 0.3], [x, 1.1, 0.3], lit, 0.85), cam.sh([x + w * 0.6, 1.1, 0.3], [x + 0.05 * w, 1.1, 0.3], '#4c2c38', 0.7)); };
   jug(-1.95, 0.34, 0.22, '#8f6a58', '#ffd8a8'); jug(-1.36, 0.2, 0.36, '#e0d4b4', '#fffdf0'); jug(-2.4, 0.24, 0.3, '#567a8c', '#cdeaf4');
   // the fridge itself
-  const mint = { front: '#94cdb7', left: '#c9eedb', right: '#4d8a7c', top: '#c9eedb', bottom: '#3c6e64', back: '#4d8a7c' };
+  const mint = { front: '#6aab99', left: '#c9eedb', right: '#4d8a7c', top: '#c9eedb', bottom: '#3c6e64', back: '#4d8a7c' };
   block(cam, [-0.55, 0.55, 0.07, 2.06, 0, 0.7], (n, p) => cam.face(c, p, mint[n], cam.sh([-0.6, 1.4, 0.7], [0.1, 1.1, 0.7], '#e6fbeb', n === 'front' ? 0.7 : 0.3), cam.sh([0.62, 0.4, 0.7], [0.1, 0.9, 0.7], '#3f7c70', n === 'front' ? 0.8 : 0)));
   cam.face(c, [[-0.5, 0, 0.62], [0.5, 0, 0.62], [0.5, 0.07, 0.62], [-0.5, 0.07, 0.62]], '#3a2a30');
   cam.face(c, [[-0.55, 1.955, 0.705], [0.55, 1.955, 0.705], [0.55, 1.97, 0.705], [-0.55, 1.97, 0.705]], '#3f7c70');
@@ -111,7 +115,7 @@ export function onTheFridge(ctx, t, when, { jet = null } = {}) {
   form(ctx, (c) => c.ellipse(bx, by - 0.1 * bk2, 0.17 * bk2, 0.035 * bk2, 0, 0, 6.29), '#24466a');
   const [lx] = cam.put([-0.36, 0.4, 2.5]);
   form(ctx, [[lx + 60, -60], [lx + 250, -60], [lx + 204, H + 60], [lx + 84, H + 60]], '#5b3530', sh(lx + 40, 0, lx + 120, 0, '#f2b277', 0.85), sh(lx + 260, 0, lx + 150, 0, '#2c1822', 0.85));
-  lamp(ctx, 860, 480, { a: 0.58, tone: '#5a3048', near: 320, far: 1200 });
+  lamp(ctx, 860, 480, { a: 0.7, tone: '#46244a', near: 320, far: 1150 });
 }
 /** 1.45 ⇒ 1.46: the round rim of your glass is the hole in the sheet */
 export const rimToHole = way(0.38, 1.1, (ctx, u, { t, s, next }) => {

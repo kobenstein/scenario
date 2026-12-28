@@ -200,8 +200,17 @@ export function fromTheCot(ctx, t, when) {
   shadows(ctx, m);
   hanger(ctx, t, when, m);
   hung(ctx, m);
-  trying(ctx, t, when, m);
   cot(ctx, [-1.6 * sway[0], -1.6 * sway[1]]);
+  // it is still night in the room, the morning comes slowly from the window on the left and is there at the very end
+  const night = 1 - s2(lin(when.start + 1.5, when.end - 0.22, t));
+  if (night > 0) {
+    ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha *= Math.min(1, 1.25 * night);
+    const reach = mix(2300, 700, night);
+    const fall = ctx.createLinearGradient(-300, 200, -300 + 1.5 * reach, 200 + 0.5 * reach);
+    fall.addColorStop(0, '#c898a6'); fall.addColorStop(0.45, '#8a6eb0'); fall.addColorStop(1, '#54498c');
+    ctx.fillStyle = fall; ctx.fillRect(-80, -80, W + 160, H + 160); ctx.restore();
+  }
+  trying(ctx, t, when, m); // the line is light, it shines in the dark
   motes(ctx, t, { seed: 62, count: 40, from: [200, 60, 1400, 800], fly: [60, -26], life: 7, colour: '#fffbe8', a: 0.85 });
   lamp(ctx, 860, 430, { a: mix(0.2, 0.62, s2(lin(when.line - 0.3, when.line + 0.7, t))), tone: '#7a5a8a', near: 330, far: 1300 });
 }

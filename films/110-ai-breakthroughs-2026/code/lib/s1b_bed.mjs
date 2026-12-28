@@ -229,7 +229,7 @@ const weave = (key, colour) => art(`1b weave ${key} ${colour}`, PATCH, PATCH, (c
     else form(c, (q) => q.roundRect(x + 5, y + 1, 15, 26, 7), mixHex(colour, deep, 0.12), sh(x + 22, y, x + 9, y, deep, 0.7));
   }
 }, 1);
-const WORDS = [['PARKINSON’S', 100], ['HEART', 128, 'ATTACK'], ['PROSTATE', 108, 'CANCER']];
+const WORDS = [['PARKINSON’S', 84], ['HEART', 128, 'ATTACK'], ['PROSTATE', 108, 'CANCER']];
 /** Gold thread: the words filled, cut by slanting gaps into stitches, with a dark side */
 const stitched = (key, w, h, draw, gap = 9) => art(`1b stitched ${key}`, w, h, (c) => {
   draw(c, GOLD.base);

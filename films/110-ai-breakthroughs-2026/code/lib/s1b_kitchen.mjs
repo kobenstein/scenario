@@ -46,26 +46,31 @@ function flowing(ctx, colour, x0, x1, size, run, y) {
 const GLASS = { x: 880, top: 236, foot: 816, wide: 226, low: 172 };
 const morning = () => art('1b morning kitchen', W + 160, H + 120, (c) => {
   c.translate(80, 60);
-  form(c, ALL, '#6d8b73', sh(1500, 200, 1980, 300, '#33524d', 0.9), sh(200, 300, -80, 400, '#33524d', 0.8));
-  for (let y = 40; y < 700; y += 108) for (let x = -80 + ((y / 108) % 2) * 54; x < W + 100; x += 108) form(c, (q) => q.roundRect(x + 3, y + 3, 102, 102, 6), '#86a286', sh(x + (x > 860 ? -10 : 112), y, x + 54, y + 50, '#eef0c8', 0.5), sh(x + (x > 860 ? 110 : -6), y + 110, x + 50, y + 60, '#486a60', 0.5));
-  // the window with the morning behind it
-  form(c, box(330, -80, 1100, 760), '#4f7065', sh(1440, 0, 1380, 0, '#2c4844', 0.8));
-  form(c, box(360, -80, 1040, 726), '#fdf0cf', orb(900, 260, 720, '#fffdf2', 1), sh(0, 700, 0, 420, '#e8d79a', 0.7));
-  const hill = (points, colour, lit) => form(c, (q) => blob(q, points), colour, sh(700, 300, 720, 560, lit, 0.7));
+  form(c, ALL, '#1f444a', sh(1500, 200, 1980, 300, '#12303c', 0.9), sh(200, 300, -80, 400, '#12303c', 0.8));
+  for (let y = 40; y < 700; y += 108) for (let x = -80 + ((y / 108) % 2) * 54; x < W + 100; x += 108) form(c, (q) => q.roundRect(x + 3, y + 3, 102, 102, 6), '#2f5a5c', sh(x + (x > 860 ? -10 : 112), y, x + 54, y + 50, '#e8b98a', 0.42 * Math.max(0, 1 - Math.abs(x + 54 - (x > 860 ? 1430 : 330)) / 520)), sh(x + (x > 860 ? 110 : -6), y + 110, x + 50, y + 60, '#173a46', 0.6));
+  // the window: the sun has just come over the hill, low, right behind the glass
+  form(c, box(330, -80, 1100, 760), '#1d4450', sh(1440, 0, 1380, 0, '#12303c', 0.8));
+  form(c, box(360, -80, 1040, 726), '#ffd59a', orb(1010, 420, 620, '#fff1c4', 1), sh(0, -140, 0, 380, '#6f7fae', 0.95));
+  halo(c, 1010, 420, 250, '#fff4cc', 0.8); form(c, circlePts(1010, 424, 58, 60), '#fffdf0');
+  const hill = (points, colour, lit) => form(c, (q) => blob(q, points), colour, sh(980, 330, 1000, 560, lit, 0.8));
   inside(c, box(360, -80, 1040, 726), (q) => {
-    hill([[300, 560], [520, 470], [760, 500], [1000, 440], [1240, 480], [1460, 430], [1460, 720, 1], [300, 720, 1]], '#c9cf98', '#f6efbf');
-    for (const [x, y, r] of [[430, 420, 96], [560, 470, 70], [1290, 400, 120], [1160, 470, 74], [1380, 480, 90]]) { form(q, box(x - 8, y, 16, 220), '#8b9a6c'); form(q, circlePts(x, y, r, 60), '#a5b47c', sh(x + (900 - x) * 0.4, y - r, x, y + r * 0.6, '#f2ecb4', 0.8)); }
-    hill([[300, 640], [640, 580], [980, 620], [1460, 570], [1460, 760, 1], [300, 760, 1]], '#a9ba7f', '#eee9ac');
+    hill([[300, 560], [520, 470], [760, 500], [1000, 440], [1240, 480], [1460, 430], [1460, 720, 1], [300, 720, 1]], '#8a9a72', '#ffdf9c');
+    for (const [x, y, r] of [[430, 420, 96], [560, 470, 70], [1290, 400, 120], [1160, 470, 74], [1380, 480, 90]]) { form(q, box(x - 8, y, 16, 220), '#4a5c50'); form(q, circlePts(x, y, r, 60), '#567458', sh(x + (1000 - x) * 0.3, y - r * 0.8, x, y + r * 0.4, '#ffd98e', 0.9)); }
+    hill([[300, 640], [640, 580], [980, 620], [1460, 570], [1460, 760, 1], [300, 760, 1]], '#557254', '#f0d083');
   });
-  form(c, box(866, -80, 34, 730), '#7e9b84', sh(866, 0, 890, 0, '#fff6d6', 0.7)); form(c, box(360, 150, 1040, 26), '#7e9b84', sh(0, 150, 0, 176, '#fff6d6', 0.7));
+  form(c, box(866, -80, 34, 730), '#3d6464', sh(900, 0, 880, 0, '#ffe0ac', 0.8)); form(c, box(360, 150, 1040, 26), '#3d6464', sh(0, 176, 0, 158, '#ffe0ac', 0.7));
   // sill with a plant and a bottle
-  form(c, box(300, 640, 1160, 44), '#9db59a', sh(0, 636, 0, 668, '#fffbe0', 0.9), sh(0, 690, 0, 664, '#3a5a52', 0.7));
+  form(c, box(300, 640, 1160, 44), '#4f7874', sh(0, 636, 0, 660, '#ffedc0', 0.9), sh(0, 690, 0, 664, '#1a3c48', 0.8));
   form(c, [[430, 560], [540, 560], [524, 642], [446, 642]], '#a8735a', sh(545, 0, 500, 0, '#ffe0ac', 0.8), sh(420, 0, 470, 0, '#4f3540', 0.8));
   for (let i = 0; i < 9; i++) { const a = -2.9 + i * 0.32; form(c, limb([[486, 566], [486 + 60 * Math.cos(a), 540 + 70 * Math.sin(a)], [486 + 100 * Math.cos(a), 550 + 110 * Math.sin(a) + 20]], [4, 13, 2], 20), i % 2 ? '#577a4c' : '#456845', sh(560, 440, 480, 540, '#e6eb9c', 0.7)); }
   form(c, (q) => q.roundRect(1270, 500, 84, 142, 18), '#5f938c', sh(1260, 0, 1310, 0, '#f4ffe6', 0.8), sh(1360, 0, 1310, 0, '#254e4e', 0.8)); form(c, box(1296, 462, 32, 42), '#d9d2b4');
   // the worktop runs towards us, the light of the window lies on it
-  form(c, box(-80, 706, W + 160, 500), '#c3bd9c', sh(0, 700, 0, 800, '#fff8dc', 0.9), sh(0, 1140, 0, 860, '#5b7268', 0.9));
-  for (const [x, k] of [[-500, -1], [0, -0.4], [500, 0], [1000, 0.4], [1500, 0.9], [2000, 1.5]]) form(c, [[x + 400, 706], [x + 404, 706], [x + 404 + k * 420, 1140], [x + 396 + k * 420, 1140]], '#93997f');
+  form(c, box(-80, 706, W + 160, 500), '#7d8580', sh(0, 700, 0, 790, '#ffe9bc', 0.9), sh(0, 1120, 0, 800, '#21424e', 0.95));
+  // the light of the two panes lies on it and runs towards us
+  c.save(); c.globalCompositeOperation = 'screen';
+  for (const [x0, x1, a, b] of [[372, 850, -160, 640], [916, 1390, 790, 1720]]) form(c, [[x0, 706], [x1, 706], [b, 1140], [a, 1140]], 'rgba(0,0,0,0)', sh(0, 700, 0, 1080, '#e08c4c', 0.75));
+  c.restore();
+  for (const [x, k] of [[-500, -1], [0, -0.4], [500, 0], [1000, 0.4], [1500, 0.9], [2000, 1.5]]) form(c, [[x + 400, 706], [x + 404, 706], [x + 404 + k * 420, 1140], [x + 396 + k * 420, 1140]], 'rgba(20,48,58,0.5)');
 }, 1);
 const smooth = () => soft('1b morning soft', W + 160, H + 120, (c) => c.drawImage(morning(), 0, 0, W + 160, H + 120), 5, 2);
 
@@ -139,7 +144,7 @@ export function atTheTap(ctx, t, when, { whirl = 1 } = {}) {
   // the kitchen upside down in the water, brighter than behind the glass
   inside(ctx, outline(g), (c) => {
     c.save(); c.globalAlpha *= 0.55; c.drawImage(smooth(), g.x - 520, g.top - 60, 1040, 760); c.restore();
-    form(c, box(g.x - 240, g.top - 60, 480, 720), 'rgba(226,240,214,0.35)');
+    form(c, box(g.x - 240, g.top - 60, 480, 720), 'rgba(255,232,190,0.2)');
   });
   inside(ctx, outline(g, 0, level), (c) => {
     c.save(); c.translate(0, 2 * 440); c.scale(1, -1); c.drawImage(smooth(), g.x - 420, 100, 840, 640); c.restore();
@@ -172,13 +177,25 @@ export function atTheTap(ctx, t, when, { whirl = 1 } = {}) {
         if (own <= 0) continue;
         const bent = (x) => y0 + 17 * Math.sin(x * 0.012 + i * 1.1 + t * 1.5) + 9 * Math.sin(x * 0.027 - t * 2 + i * 2);
         const push = i === 2 ? 0 : 0.7 * tense * Math.sign(i - 2) * 16 * Math.exp(-0.5 * (Math.abs(i - 2) - 1)); // the others make room
-        if (i === 2) {
-          c.save(); c.globalAlpha *= own;
-          form(c, box(g.x - 240, y0 - 27, 480, 54), `rgba(255,253,226,${(0.55 * tense).toFixed(2)})`);
-          flowing(c, mixHex(INK, '#071c2a', Math.round(tense * 8) / 8), g.x - 240, g.x + 240, 55, t * 46 * (1 - tense * 0.94) - 200, (x) => mix(bent(x), y0 + 4, tense) + shaking * 7 * Math.sin(t * 47 + x * 0.05) * Math.sin(((x - g.x + 240) / 480) * Math.PI));
-          c.restore();
-        } else { c.save(); c.globalAlpha *= own * mix(0.86, 0.5, tense); flowing(c, INK, g.x - 240, g.x + 240, 48, (i % 2 ? 1 : -1) * t * mix(60, 80, (i * 0.37) % 1) * 0.8 + i * 210, (x) => bent(x) + push); c.restore(); }
+        if (i === 2) continue; // the third one comes last, over the dark of the others
+        { c.save(); c.globalAlpha *= own * mix(0.86, 0.42, tense); flowing(c, INK, g.x - 240, g.x + 240, 48, (i % 2 ? 1 : -1) * t * mix(60, 80, (i * 0.37) % 1) * 0.8 + i * 210, (x) => bent(x) + push); c.restore(); }
       }
+      // the third line is pulled tight between the two walls of the glass, the water round it gets dark. On "break" it trembles like a string that is about to give
+      const y0 = 372 + 2 * 56;
+      const own = s2(lin(0.1, 0.64, lines));
+      const bent = (x) => y0 + 17 * Math.sin(x * 0.012 + 2.2 + t * 1.5) + 9 * Math.sin(x * 0.027 - t * 2 + 4);
+      if (tense > 0) { c.save(); c.globalAlpha *= 0.62 * tense; form(c, box(g.x - 260, g.top - 60, 520, 720), '#0c3444'); c.restore(); }
+      const swing = shaking * (17 + 3 * Math.sin(t * 11));
+      const belly = (x) => Math.sin(((x - g.x + 226) / 452) * Math.PI);
+      const path = (side) => (x) => mix(bent(x), y0 + 6, tense) + swing * side * belly(x) + 0.35 * swing * side * Math.sin(((x - g.x + 226) / 452) * Math.PI * 3);
+      const run = t * 46 * (1 - tense * 0.94) - 200;
+      const tone = mixHex(INK, '#fff4cf', Math.round(tense * 12) / 12);
+      c.save(); c.globalAlpha *= own;
+      if (shaking > 0) for (const side of [-1, 1]) { c.save(); c.globalAlpha *= 0.3 * shaking; flowing(c, '#ffc98a', g.x - 240, g.x + 240, 66, run, path(side)); c.restore(); }
+      flowing(c, tone, g.x - 240, g.x + 240, mix(48, 66, tense), run, path(Math.sin(t * 41)));
+      // where it is held it glows, and small sparks jump off
+      if (tense > 0) for (const s of [-1, 1]) { const wx = g.x + s * mix(g.low, g.wide, (g.foot - y0) / (g.foot - g.top)); halo(c, wx - s * 8, y0, 40 + 46 * shaking, '#ffb35c', 0.8 * tense); if (shaking > 0) for (let n = 0; n < 6; n++) { const q = (t * 2.6 + n / 6) % 1; const a = (n * 2.4) % 2.6 - 1.3; form(c, circlePts(wx - s * (12 + 92 * q * Math.cos(a)), y0 + 78 * q * Math.sin(a) + 40 * q * q, 4.2 * (1 - q) * shaking, 10), '#fff0c4'); } }
+      c.restore();
     }
   });
   // the surface, the stream, the glass itself
@@ -201,7 +218,7 @@ export function atTheTap(ctx, t, when, { whirl = 1 } = {}) {
   form(ctx, (c) => c.roundRect(g.x - 54, 88, 108, 26, 9), '#8b9c97', sh(g.x + 60, 0, g.x + 10, 0, '#ffffff', 0.8), sh(g.x - 50, 0, g.x, 0, '#33504f', 0.7));
   motes(ctx, t, { seed: 9, count: 22, from: [380, 160, 900, 420], fly: [26, -30], life: 6, colour: '#fffbe2', a: 0.8 });
   ctx.restore();
-  lamp(ctx, 900, 400, { a: 0.55, tone: '#34605c', near: 330, far: 1200, over: H });
+  lamp(ctx, 940, 400, { a: 0.72, tone: '#1c4256', near: 300, far: 1150, over: H });
 }
 /** 1.41 ⇒ 1.42: the ring galaxy turns, comes to us, and through its ring we see the whirl in the glass */
 export const intoTheRing = way(0.55, 1.4, (ctx, u, { t, s, next }) => {
@@ -230,13 +247,15 @@ export const intoTheRing = way(0.55, 1.4, (ctx, u, { t, s, next }) => {
 
 // ── 1.44 and 1.45, the sink from above ──
 export const SINK = { x: 960, y: 500, r: 452 };
+/** The worktop round the sink: low sun from the upper left, the right side lies in the dark */
+const TOP = { base: '#a07a54', lit: '#ffd38c', deep: '#2a3550', line: 'rgba(58,34,46,0.45)', sun: [-160, -160, 900, 640], night: [1960, 1100, 980, 480] };
 const worktop = () => art('1b sink from above', W + 1200, H + 900, (c) => {
   c.translate(600, 450);
-  form(c, box(-600, -450, W + 1200, H + 900), '#b9b797', sh(-60, -60, 1300, 800, '#f4edc9', 0.7), sh(2000, 1140, 1300, 700, '#566f66', 0.85));
-  for (let i = -3; i < 12; i++) { form(c, box(-60 + i * 246, -450, 7, H + 900), '#8f9880'); form(c, box(-600, 40 + i * 246, W + 1200, 7), '#8f9880'); }
+  form(c, box(-600, -450, W + 1200, H + 900), TOP.base, sh(...TOP.sun, TOP.lit, 0.75), sh(...TOP.night, TOP.deep, 0.9));
+  for (let i = -3; i < 12; i++) { form(c, box(-60 + i * 246, -450, 7, H + 900), TOP.line); form(c, box(-600, 40 + i * 246, W + 1200, 7), TOP.line); }
   const { x, y, r } = SINK;
   form(c, circlePts(x + 40, y + 46, r + 62, 120), 'rgba(48,66,60,0.6)');
-  form(c, circlePts(x, y, r + 58, 160), '#e9e6d3', sh(x - 460, y - 460, x - 60, y - 60, '#ffffff', 0.9), sh(x + 480, y + 480, x + 120, y + 160, '#7f9088', 0.8));
+  form(c, circlePts(x, y, r + 58, 160), '#b9ad98', sh(x - 460, y - 460, x - 60, y - 60, '#fff1d2', 0.95), sh(x + 480, y + 480, x + 60, y + 100, '#3b5a62', 0.9));
   form(c, circlePts(x, y, r + 8, 160), '#5c8580', sh(x + 340, y + 340, x - 100, y - 100, '#d6e6d6', 0.8));
   // sponge, plate and cloth at the edges, each with its shadow
   form(c, (q) => q.roundRect(1622, 156, 250, 156, 26), 'rgba(48,66,60,0.55)');
@@ -286,7 +305,7 @@ export const sinkTimes = (s) => ({
 });
 const DIGITS = '1486203975518240639471052863917405826391748205';
 
-const dimmed = (ctx, a) => lamp(ctx, 900, 440, { a: 0.55 * a, tone: '#2f5560', near: 380, far: 1250 });
+const dimmed = (ctx, a) => lamp(ctx, 900, 440, { a: 0.72 * a, tone: '#1c4054', near: 340, far: 1200 });
 export function theSink(ctx, t, when, { lift = 1, glassOnly = false, shade = 1 } = {}) {
   const { x, y, r } = SINK;
   const slow = lin(when.start, when.end, t);
@@ -337,8 +356,8 @@ export function theSink(ctx, t, when, { lift = 1, glassOnly = false, shade = 1 }
   if (n && gone > 0) {
     const push = xo(lin(0, 0.3, t - day[n - 1]));
     ctx.save(); ctx.globalAlpha *= gone * (n === 1 ? s2(lin(0, 0.2, t - day[0])) : 1);
-    type(ctx, 'DAY', 92, 330, { size: 120, color: '#284a47' });
-    inside(ctx, box(80, 336, 330, 250), (c) => { type(c, String(n), 92, 560 + 220 * (1 - push), { size: 280, color: '#17383a' }); if (n > 1 && push < 1) type(c, String(n - 1), 92, 560 - 240 * push, { size: 280, color: '#17383a' }); });
+    type(ctx, 'DAY', 92, 330, { size: 120, color: '#2a1626' });
+    inside(ctx, box(80, 336, 330, 250), (c) => { type(c, String(n), 92, 560 + 220 * (1 - push), { size: 280, color: '#2a1626' }); if (n > 1 && push < 1) type(c, String(n - 1), 92, 560 - 240 * push, { size: 280, color: '#2a1626' }); });
     ctx.restore();
   }
   // its speed gets more and more digits, until they leave the picture on both sides
@@ -382,8 +401,8 @@ function glassFromAbove(ctx, t, when, dip) {
 }
 /** The worktop goes on beyond the picture, for the moment in which we see it from far */
 function endless(c) {
-  form(c, box(-2600, -2200, 7200, 5600), '#b9b797', sh(-60, -60, 1300, 800, '#f4edc9', 0.7), sh(2000, 1140, 1300, 700, '#566f66', 0.85));
-  for (let i = -11; i < 20; i++) { form(c, box(-60 + i * 246, -2200, 7, 5600), '#8f9880'); form(c, box(-2600, 40 + i * 246, 7200, 7), '#8f9880'); }
+  form(c, box(-2600, -2200, 7200, 5600), TOP.base, sh(...TOP.sun, TOP.lit, 0.75), sh(...TOP.night, TOP.deep, 0.9));
+  for (let i = -11; i < 20; i++) { form(c, box(-60 + i * 246, -2200, 7, 5600), TOP.line); form(c, box(-2600, 40 + i * 246, 7200, 7), TOP.line); }
 }
 /** 1.43 ⇒ 1.44: we rise over the glass, its rim opens and is the rim of the sink */
 export const overTheRim = way(0.55, 1.3, (ctx, u, { t, s, next, before }) => {
