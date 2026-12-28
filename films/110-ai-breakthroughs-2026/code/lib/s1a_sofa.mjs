@@ -182,7 +182,8 @@ const sofa = () => art('1a sofa back', W + 80, 260, (c) => {
   form(c, limb([[1000, 50], [1004, 150], [1000, 262]], [3, 6, 5], 20), '#221a52');
 }, 1);
 
-const glow = (t, when) => 1 + 0.04 * Math.sin(t * 3.1) + 0.12 * Math.max(0, ring(t - when.lose, 3, 5));
+/** How bright the tablet makes the room: with every move of the game its light jumps */
+const glow = (t, when) => 1 + 0.05 * Math.sin(t * 3.1) + MOVES(when).filter(([, , at]) => at > when.start).reduce((sum, [, , at]) => sum + 0.3 * s2(lin(at - 0.32, at - 0.1, t)) * Math.exp(-2.4 * Math.max(0, t - at)), 0);
 /** when: see above. screen false: without what is on the tablet · people false: nobody there */
 export function onTheSofa(ctx, t, when, { screen = true, people = true } = {}) {
   const pull = s2(lin(when.lose + 0.2, when.online + 0.1, t));

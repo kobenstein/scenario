@@ -3,7 +3,7 @@
 import {
   art, blob, circlePts, clamp, dress, form, H, halo, limb, lin, memo, mix, mixHex, personF, prng, q4, rgba, s2, scaled, sh, trace, type, W,
 } from '../../../../bausatz/index.mjs';
-import { ALL, arm, box, dust, eye } from './s1a_parts.mjs';
+import { ALL, arm, box, dust, eye, foliage } from './s1a_parts.mjs';
 import { line } from './line.mjs';
 import { crowd, GOLD } from './look.mjs';
 import { FROM_ABOVE, ground } from './s1a_paper.mjs';
@@ -290,6 +290,7 @@ export function inTheHall(ctx, t, when, { people = true } = {}) {
   pushed(ctx, t, when);
   ctx.drawImage(hall(), -60, -60, W + 120, H + 120);
   const air = 1 - s2(lin(when.wins - 0.7, when.wins - 0.1, t));
+  foliage(ctx, t, { area: [-160, 660, 2200, 470], count: 58, size: [60, 150], colour: '#54284e', a: 0.36 * air, seed: 4, flat: 0.34, sway: 1.5 }); // the cypresses of the garden move on the floor
   if (air > 0) dust(ctx, t, { seed: 32, count: 60, from: [60, 160, 1500, 640], fly: [90, 60], life: 5, sway: 30, size: [2, 6], colour: '#fff3cf', a: 0.75 * air });
   strokes(ctx, t, when);
   pepper(ctx, t, when);

@@ -1,4 +1,5 @@
 // Part 1a, rows 1.01 to 1.34: places twenty-nine to twenty-five. Every place has a file of its own with its things and its pictures, here they only come together and get their seconds.
+import { lin, mix, s2 } from '../../../../bausatz/index.mjs';
 import { attic, clicksToCable } from '../lib/s1a_attic.mjs';
 import { clicksWall, lineToGround, patchToCard } from '../lib/s1a_clicks.mjs';
 import { coastRoad, roadSwells, sinksDown, tearsOpen, whaleRide } from '../lib/s1a_coast.mjs';
@@ -17,7 +18,7 @@ import { onPaper, tabletToPaper } from '../lib/s1a_paper.mjs';
 import { onTheSofa, SCREEN, stoneToTablet } from '../lib/s1a_sofa.mjs';
 import { crackToGleam, driveway } from '../lib/s1a_street.mjs';
 import { closedLips, closesIn, openAt, openLips, outOfTheSeam } from '../lib/s1a_quake.mjs';
-import { way } from '../lib/s1a_parts.mjs';
+import { dusk, way } from '../lib/s1a_parts.mjs';
 import { fiveRecords, goldenFoot, rollsUp } from '../lib/s1a_records.mjs';
 
 // ── the seconds of each place, from the words ──
@@ -45,7 +46,59 @@ const cut = (s) => ({ start: s.a, scratch: s.a + 0.34, ready: s.w('roman') - 0.0
 const played2 = (s, start) => ({ start, played: s.w('played'), changing: s.w('changing'), until: s.w('until'), fit: s.w('fit'), spots: s.w('spots'), worn: s.w('worn') });
 const lost = (s) => ({ start: s.a, likely: s.w('likely'), board: s.w('board'), tonight: s.w('tonight'), lose: s.w('lose'), online: s.w('online') });
 
-export default (T) => [
+// ── where the light falls in each picture: [how much the rest goes dark, x, y]. The clip and the last picture of the part stay as they are ──
+const lights = (T) => ({
+  1.08: () => [0.6, 1300, 560],
+  1.09: (t, s) => [0.75 * (1 - lin(leaning(s).fall - 0.5, leaning(s).fall, t)), 960, 480],
+  1.12: () => [0.55, 720, 480],
+  1.13: () => [0.75, 900, 480],
+  1.14: () => [0.5, 1060, 300],
+  1.15: () => [0.4, 1250, 620],
+  1.17: () => [0.75, 900, 560],
+  1.18: () => [0.85, 900, 420],
+  1.19: () => [0.4, 1106, 540],
+  '1.20': () => [0.7, 860, 520],
+  1.23: () => [0.35, 700, 500],
+  1.24: () => [0.85, 900, 640],
+  1.25: () => [0.5, 760, 660],
+  1.26: () => [0.55, 960, 480],
+  1.27: () => [0.75, 1000, 480],
+  1.28: () => [0.7, 960, 540],
+  1.29: () => [0.75, 900, 520],
+  1.32: (t) => [0.8 * (1 - s2(lin(peppered(T).spilled, peppered(T).wins, t))), 960, 480],
+});
+/** Lays that light over every picture, and over the ways between them the one on its way to the next */
+function lit(T, shots) {
+  const table = lights(T);
+  const of = (shot, t, s) => (shot ? table[shot.id]?.(t, s) : null);
+  let deep = 0; // a way draws the pictures on both of its sides, they must not get it twice
+  const under = (draw, ctx, light) => {
+    deep++;
+    draw();
+    deep--;
+    const [a] = light;
+    if (!deep && a > 0) dusk(ctx, light);
+  };
+  return shots.map((shot, i) => ({
+    ...shot,
+    draw: (ctx, t, s, ...more) => under(() => shot.draw(ctx, t, s, ...more), ctx, of(shot, t, s) ?? [0]),
+    ...(shot.out && i < shots.length - 1 && {
+      out: (next, ...rest) => {
+        const how = shot.out(next, ...rest);
+        return {
+          ...how,
+          fn: (ctx, u, before, after, t, s, ...more) => {
+            const [a, b] = [of(shot, t, s), of(shots[i + 1], t, next.s)];
+            const [from, to] = [a ?? [0, ...(b ?? [0, 960, 520]).slice(1)], b ?? [0, ...(a ?? [0, 960, 520]).slice(1)]];
+            under(() => how.fn(ctx, u, before, after, t, s, ...more), ctx, from.map((v, k) => mix(v, to[k], u)));
+          },
+        };
+      },
+    }),
+  }));
+}
+
+export default (T) => lit(T, [
   {
     id: '1.01',
     wayIn: way(0.1, 1.3, (ctx, u, how) => outOfTheSeam(ctx, u, how)),
@@ -172,7 +225,7 @@ export default (T) => [
     draw: (ctx, t) => inTheHall(ctx, t, peppered(T)),
     out: (next) => next.wayIn,
   },
-];
+]);
 /** The seconds of the sheet of paper, over three rows */
 function onSheet(T) {
   const start = T.G('Grab a pencil');

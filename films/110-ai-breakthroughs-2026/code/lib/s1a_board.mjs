@@ -194,6 +194,7 @@ export function playing(ctx, t, when) {
       const angle = Math.atan2(b[1] - a[1], b[0] - a[0]);
       const [cx, cy] = [x - Math.cos(angle) * 62, y - Math.sin(angle) * 62];
       const [sx, sy] = [-Math.sin(angle) * 92, Math.cos(angle) * 92];
+      halo(ctx, cx, cy, 430, colour ? '#fff3d6' : LINE.base, 0.42); // each stroke brings its own light along
       halo(ctx, cx, cy, 170, colour ? '#ffffff' : LINE.base, 0.5);
       if (colour) { form(ctx, limb([[cx - sx, cy - sy], [cx + sx, cy + sy]], [5, 5], 8), 'rgba(255,255,255,0.5)'); form(ctx, limb([[cx - sx, cy - sy], [cx + sx, cy + sy]], [3, 3], 8), '#ffffff'); } else line(ctx, [[cx - sx, cy - sy], [cx + sx, cy + sy]], { t, w: 6 });
       ctx.restore();

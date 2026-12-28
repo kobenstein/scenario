@@ -77,8 +77,9 @@ function phones(c, flat = null) {
   }
 }
 const seated = (c, look, hair, t, options) => {
-  personS(c, 0, 0, 1000, { look, hair, t, sit: 1, arms: 'desk', nod: -0.15 + 0.12 * Math.sin(t * 2.4), ...options });
+  personS(c, 0, 0, 1000, { look, hair, t, sit: 1, arms: 'desk', nod: -0.2 + 0.34 * Math.sin(t * 5.8), dip: bob(t), ...options });
 };
+const bob = (t) => 11 * Math.sin(t * 5.8 - 0.6); // he listens with his whole body, in the beat of the clicks
 
 /** The cable from his ear over the desk, the floor and the sill, down to the water */
 export const CABLE = resample(spline([[1312, 392], [1262, 520], [1238, 690], [1196, 880], [1090, 960], [950, 930], [890, 800], [902, 640], [914, 598], [936, 560], [982, 530], [1040, 512], [1092, 500], [1118, 486]], 24), 160);
@@ -125,7 +126,7 @@ export function attic(ctx, t, when, { withCable = true } = {}) {
   trace(ctx, KNEE_L);
   ctx.clip();
   const flat = flatLook('#1a2412');
-  oneSheet(ctx, 0.46, (page) => scaled(page, 470 + osc(t, 4), 1500, 1.72, (c) => { seated(c, flat, WHO.begus.hair, t, {}); phones(c, '#1a2412'); }, 0, true));
+  oneSheet(ctx, 0.46, (page) => scaled(page, 470 + osc(t, 4), 1500, 1.72, (c) => { seated(c, flat, WHO.begus.hair, t, {}); c.translate(0, bob(t)); phones(c, '#1a2412'); }, 0, true));
   ctx.restore();
   // chalk on the boards, in the direction in which the room runs
   const style = { size: 104, sp: 3 };
@@ -156,7 +157,7 @@ export function attic(ctx, t, when, { withCable = true } = {}) {
   for (const x of [1316, 1450]) form(ctx, [[x, 784], [x + 20, 784], [x + 16, 1012], [x + 4, 1012]], '#4b331e', sh(x + 34, 0, x + 6, 0, '#e2a050', 0.7));
   const heard = lin(when.software + 0.55, when.software + 0.8, t);
   if (withCable) cable(ctx);
-  scaled(ctx, HE.x, HE.y, HE.h / 1000, (c) => { seated(c, WHO.begus.look, WHO.begus.hair, t, { l: 1, r: 0.25, shade: 0.6 }); phones(c); }, 0, true);
+  scaled(ctx, HE.x, HE.y, HE.h / 1000, (c) => { seated(c, WHO.begus.look, WHO.begus.hair, t, { l: 1, r: 0.25, shade: 0.6 }); c.translate(0, bob(t)); phones(c); }, 0, true);
   desk(ctx);
   // the laptop: its lid towards us, the light falls on him
   form(ctx, [[1012, 648], [1150, 648], [1160, 656], [1004, 656]], '#2a3040', sh(1300, 640, 1000, 650, '#ffd796', 0.6));

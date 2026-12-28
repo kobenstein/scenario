@@ -2,7 +2,7 @@
 import {
   art, blob, circlePts, clamp, form, H, halo, lin, limb, memo, mix, osc, personF, plate, prng, q4, rgba, ring, s2, scaled, sh, soft, trace, type, W,
 } from '../../../../bausatz/index.mjs';
-import { box, contact, dust, shaft } from './s1a_parts.mjs';
+import { box, contact, dust, foliage, shaft } from './s1a_parts.mjs';
 import { dress, handShape } from '../../../../bausatz/person-parts.mjs';
 import { crowd } from './look.mjs';
 import { cableAt, CABLE_LINE, evening, ownWord, row, wire } from './s1a_parrots.mjs';
@@ -89,6 +89,7 @@ export const firstPage = (t, when) => { const [x, y, h] = SEATS[0]; return { x: 
 const walls = (ctx, t) => {
   ctx.drawImage(room(), -60, -60);
   shaft(ctx, [[1560, 96], [1880, 62], [1200, 1180], [100, 1180]], [1700, 160], [760, 900], '#fff3bd', 0.42);
+  foliage(ctx, t, { area: [420, 60, 1100, 460], count: 34, size: [50, 120], colour: '#17302f', a: 0.3, seed: 9, flat: 0.7, sway: 1.3 }); // the tree in front of the window
   dust(ctx, t, { seed: 17, count: 50, from: [500, 150, 1200, 620], fly: [-70, 40], life: 5, sway: 26, size: [1.5, 5], colour: '#fff6cf', a: 0.6 });
 };
 /** The five behind the table. Once the papers are down they look to the neighbour on one side, then to the one on the other */

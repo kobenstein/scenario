@@ -1,7 +1,7 @@
 // What the pictures of part 1a (1.01 to 1.34) share: stills, floors seen at an angle, dust, light that falls through openings. The things themselves live in one file per place, lib/s1a_*.mjs.
 // numbers and keepsakes for the other parts stand in lib/s1a_numbers.mjs, the stage of clip C1 in lib/s1a_deep.mjs. Both are passed on here.
 import {
-  canvas, form, freeze, halo, lin, mix, prng, scaled, sh,
+  canvas, clamp, form, freeze, H, halo, lin, memo, mix, plate, prng, rgba, scaled, sh, W,
 } from '../../../../bausatz/index.mjs';
 import { way as bareWay } from './s2a_parts.mjs';
 
@@ -101,6 +101,39 @@ export function puffs(ctx, t, { seed = 1, count = 9, from: [x, y, w, h], fly: [d
 }
 
 // ── light ──
+/** The shadow of a tree in the wind: all its leaves are one form, so none of them is darker than the others. area = [x, y, w, h], flat = how much the ground presses them together */
+export function foliage(ctx, t, { area: [x, y, w, h], count = 40, size = [40, 90], colour = '#2a1f48', a = 0.3, seed = 1, sway = 1, flat = 0.5 }) {
+  if (a <= 0.01) return;
+  const random = prng(seed * 977 + 3);
+  form(ctx, (c) => {
+    for (let i = 0; i < count; i++) {
+      const [px, py, turn, r, phase] = Array.from({ length: 5 }, random);
+      const gust = Math.sin(t * 1.35 + px * 3) + 0.45 * Math.sin(t * 2.9 + phase * 6.3);
+      const angle = turn * 3.1 + 0.4 * sway * gust;
+      const long = mix(size[0], size[1], r);
+      const [cx, cy] = [x + px * w + 34 * sway * gust, y + py * h + 12 * sway * Math.sin(t * 1.9 + phase * 6.3)];
+      const at = (u, v) => [cx + long * (u * Math.cos(angle) - v * Math.sin(angle)), cy + long * flat * (u * Math.sin(angle) + v * Math.cos(angle))];
+      const points = [at(-1, 0), at(-0.3, -0.4), at(1, 0), at(-0.3, 0.4)];
+      c.moveTo(...points[0]);
+      c.quadraticCurveTo(...points[1], ...points[2]);
+      c.quadraticCurveTo(...points[3], ...points[0]);
+      c.closePath();
+    }
+  }, rgba(colour, a));
+}
+const DUSK = () => memo('1a dusk', () => plate(W * 1.6, H * 1.6, (x, y) => { // white in the middle, a violet evening towards the edges
+  const r = Math.hypot((x - W * 0.8) / (W * 0.62), (y - H * 0.8) / (H * 0.66));
+  return clamp(1.12 - 0.62 * r ** 1.5);
+}, [[0, '#2f2650'], [0.45, '#6f6390'], [0.8, '#c9bdd2'], [1, '#fff6ea']], { grain: 0.2, step: 8, seed: 12 }));
+/** Lets the light of a picture fall on one place and takes it from the rest. a 0..1, x, y = the place */
+export function dusk(ctx, [a, x = 960, y = 520]) {
+  if (a <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha *= a;
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.drawImage(DUSK(), clamp(x, 420, 1500) - W * 0.8, clamp(y, 260, 820) - H * 0.8, W * 1.6, H * 1.6);
+  ctx.restore();
+}
 /** Light that falls through an opening: a polygon, brightest at its source and gone in grain at its end. from, to = points on the axis of the light */
 export const shaft = (ctx, points, from, to, colour, a = 0.5) => {
   ctx.save();
