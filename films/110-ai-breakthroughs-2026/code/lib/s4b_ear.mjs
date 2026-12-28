@@ -23,7 +23,7 @@ const WALL = { z0: 1.35, z1: -4.05, y0: -0.1, y1: 3.85 };
 const VIEWS = {
   listen: { eye: [1.6, 1.5, 1.14], at: [1.6, 1.5, -10], f: 1240, cx: 1590, cy: 500 }, // along the wall, close to the two
   clip: { eye: [2.19, 1.5, 2.55], at: [0.75, 1.5, -1.4], f: 1240, cx: 960, cy: 520 }, // the pictures of the interview are rendered in it, so it stays
-  near:{ eye: [1.1, 1.62, 1.15], at: [0.12, 1.55, -1.3], f: 1240, cx: 900, cy: 540 },
+  near: { eye: [1.1, 1.62, 1.15], at: [0.12, 1.55, -1.3], f: 1240, cx: 900, cy: 540 },
 };
 const PIC = [1700, Math.round((1700 * (WALL.y1 - WALL.y0)) / (WALL.z0 - WALL.z1))];
 /** The wall as a flat picture: the scan fills it from edge to edge */

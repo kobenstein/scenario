@@ -24,9 +24,10 @@ function pose(t, m) {
   const along = s2(lin(m.a - 0.35, m.whisper - 0.1, t));
   const rise = q4(lin(m.b - 0.25, m.nothing + 0.9, t));
   const x = mix(1.55, 10.9, along);
+  const glide = s2(lin(m.b + 0.9, m.e + 2.2, t)); // up there it flies on, over the camp
   return {
     rise, along,
-    eye: [mix(x, 8.4, rise), mix(0.62, 17.5, rise ** 1.25), mix(4.9, 13.5, rise)], at: [mix(x + 0.25, 8.4, rise), mix(0.98, 0.4, rise), mix(0, -27, rise)],
+    eye: [mix(x, 8.4 + 1.6 * glide, rise), mix(0.62, 17.5, rise ** 1.25), mix(4.9, 13.5 - 9 * glide, rise)], at: [mix(x + 0.25, 8.4 + 1.2 * glide, rise), mix(0.98, 0.4, rise), mix(0, -27 - 9 * glide, rise)],
     f: mix(1180, 1250, rise), cx: 960, cy: mix(560, 520, rise),
   };
 }
@@ -204,7 +205,7 @@ export function campScene(ctx, t, s, { landed = 1 } = {}) {
       ctx.globalAlpha *= on * (0.94 + 0.06 * Math.sin(t * 2 + p * 9));
       ctx.drawImage(small(tone, 1), sx - 150 * size, sy - 200 * size * flat, 300 * size, 230 * size * flat);
       ctx.globalCompositeOperation = 'screen'; // its light lies on the grass and on the neighbours behind it
-      ctx.globalAlpha *= mix(0.35, 0.8, lin(0.06, 0.3, size));
+      ctx.globalAlpha *= pitched * mix(0.35, 0.8, lin(0.06, 0.3, size));
       ctx.drawImage(glow(), sx - 340 * size, sy - 290 * size, 680 * size, 470 * size);
       ctx.restore();
     }
@@ -271,9 +272,11 @@ function nearGrass(ctx, t, rise, along) {
 }
 /** Where a lit tent stands on the screen when the row ends: it becomes the lamp on the desk. [x, y, px per metre] */
 export function lastTent(t, m) {
-  const cam = camera(pose(t, m));
-  const lit = CAMP.filter((one) => one.lit && one.row > 1 && one.row < 7).map(({ x, z }) => cam.put([x, hill(x, z), z]));
-  return lit.reduce((best, p) => (Math.hypot(p[0] - 1330, p[1] - 560) < Math.hypot(best[0] - 1330, best[1] - 560) ? p : best));
+  const spot = ({ x, z }) => [x, hill(x, z), z];
+  const last = camera(pose(m.e, m)); // chosen once, or the light would jump from tent to tent while the camera glides
+  const off = (one) => { const [x, y] = last.put(spot(one)); return Math.hypot(x - 1330, y - 560); };
+  const chosen = CAMP.filter((one) => one.lit && one.row > 1 && one.row < 7).reduce((best, one) => (off(one) < off(best) ? one : best));
+  return camera(pose(t, m)).put(spot(chosen));
 }
 export const whenTents = when;
 
