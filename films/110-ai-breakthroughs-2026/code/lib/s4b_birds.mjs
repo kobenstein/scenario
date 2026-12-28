@@ -176,7 +176,7 @@ export function birdScene(ctx, t, s, { bare = 0, upTo = 100 } = {}) {
   mast(ctx, mixHex('#ff9f86', '#ffe2b4', dawn));
   if (upTo) birds(ctx, t, m, mixHex('#ffb48c', '#fff0c8', dawn));
   ctx.restore();
-  gloom(ctx, 1250, 700, { a: mix(0.4, 0.95, dawn), near: mix(420, 330, dawn), far: 1450, tone: mixHex('#6a3a78', '#4a3f86', dawn) });
+  gloom(ctx, 1250, 700, { a: mix(0.65, 0.95, dawn), near: mix(400, 330, dawn), far: 1450, tone: mixHex('#6a3a78', '#4a3f86', dawn) });
   if (!bare) captions(ctx, t, m, dawn);
 }
 /** The slow way of the camera towards the wires: [right, down, larger], about the point EYE. From there all forty-four stay in the picture to the end */
@@ -194,7 +194,7 @@ function captions(ctx, t, m, dawn = 0) {
     if (t < from - 0.2 || t > to) return;
     ctx.save();
     ctx.globalAlpha *= 1 - s2(lin(to - 0.3, to, t));
-    words(ctx, t, list, 1110, 868, { size: 126, align: 'center', color: dawn > 0.5 ? '#33205c' : '#28062e', dur: 0.35 });
+    words(ctx, t, list, 1110, 868, { size: 126, align: 'center', color: mixHex('#28062e', '#33205c', dawn), dur: 0.35 });
     ctx.restore();
   };
   line(m.hundred, m.b + 0.05, [{ w: '100 PEOPLE', t: m.hundred, e: m.hundred + 0.5 }, { w: '· FOUND LATE', t: m.found, e: m.found + 0.5 }]);

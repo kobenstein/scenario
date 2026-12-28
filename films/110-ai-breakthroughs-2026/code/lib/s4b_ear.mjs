@@ -290,7 +290,7 @@ export const paperToWall = way(0.35, 1.2, (ctx, u, { before, after, t, s, next }
   else room(ctx, cam, t, { picture: 0 });
   const turn = q4(lin(HALF, 0.92, u));
   const z0 = mix(WALL.z0, cutAt(cam), turn); // while it turns, the part of it beside the lens leaves the picture
-  const quad = u < HALF ? lerpQuad(paperQuad(), over, s2(lin(0.17, HALF, u)) ** 1.4) : lerpQuad(over, wallQuad(cam, cutAt(cam)), turn);
+  const quad = u < HALF ? lerpQuad(paperQuad(t, s), over, s2(lin(0.17, HALF, u)) ** 1.4) : lerpQuad(over, wallQuad(cam, cutAt(cam)), turn);
   ctx.save();
   ctx.globalAlpha *= s2(lin(0.09, 0.19, u)); // the print fades while the sheet still lies on your knee
   form(ctx, quad, '#f6efe4', sh(...quad[2], ...quad[0], '#c9b9c6', 0.5));

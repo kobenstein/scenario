@@ -220,7 +220,13 @@ const CREASES = memo('4b creases', () => {
 });
 /** The sheet on your knee: middle, how smooth it is 0..1 */
 const LAP = { x: 950, y: 470, turn: -0.07, size: 1 };
-export const paperQuad = () => [[-300, -390], [300, -390], [300, 390], [-300, 390]].map((p) => { const [x, y] = turnBy(p, LAP.turn); return [LAP.x + x * LAP.size, LAP.y + y * LAP.size]; });
+/** How much closer the camera has come, about the middle of the picture */
+const lapPush = (t, m) => 1 + 0.07 * lin(m.c - 0.5, m.e + 0.5, t);
+export const paperQuad = (t, s) => [[-300, -390], [300, -390], [300, 390], [-300, 390]].map((p) => {
+  const [x, y] = turnBy(p, LAP.turn);
+  const k = lapPush(t, when(s));
+  return [W / 2 + (LAP.x + x * LAP.size - W / 2) * k, H / 2 + (LAP.y + y * LAP.size - H / 2) * k];
+});
 const smoothAt = (t, m) => 0.1 + 0.42 * s2(lin(m.c - 0.1, m.careless + 0.1, t)) + 0.4 * s2(lin(m.careless + 0.3, m.e - 0.3, t));
 function onLap(ctx, smooth) {
   ctx.save();
@@ -255,7 +261,7 @@ export function lapScene(ctx, t, s, { away = 0 } = {}) {
   const m = when(s);
   const smooth = smoothAt(t, m);
   ctx.save();
-  const push = 1 + 0.07 * lin(m.c - 0.5, m.e + 0.5, t);
+  const push = lapPush(t, m);
   ctx.translate(W / 2, H / 2);
   ctx.scale(push, push);
   ctx.translate(-W / 2, -H / 2);
@@ -275,7 +281,7 @@ export function lapScene(ctx, t, s, { away = 0 } = {}) {
     hand(ctx, x, y, 470, all);
   }
   ctx.restore();
-  gloom(ctx, 820, 480, { a: 0.4, near: 480, far: 1350, tone: '#1b4650' });
+  gloom(ctx, 900, 480, { a: 0.75, near: 360, far: 1200, tone: '#1b4650' });
 }
 
 // ── 4.39 ⇒ 4.40: the birds leave the wires, crowd together and are the ball of paper in your hand ──

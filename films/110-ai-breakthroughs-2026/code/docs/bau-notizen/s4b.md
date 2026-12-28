@@ -58,8 +58,8 @@ Quergelesen: von oben 4.28, 4.31, 4.42, 4.48, 4.49. Von unten 4.29, 4.33, 4.36, 
 - `way` in `s4b_parts.mjs` ist eine eigene Fassung: die ersten und letzten 7 % gehen weich in genau das alte und das neue Bild.
 
 ## Stand
-Alle 31 Zeilen gebaut, beide Prüfungen über den ganzen Teil gelaufen, Bögen und Übergänge angesehen. Bereit für Runde 1 der Kritik.
-Offen: Helligkeit im Mittel 104 (Ziel 79 bis 90), Bewegung im Median 0,76 (Ziel ab 0,8), 4.30 steht nur 1,5 s frei. Zeit je Bild nur auf dem geteilten Rechner gemessen. `cards`, `gate` und das Ende von `parts` habe ich am Anfang teils per Skript geändert.
+Runde 1 der Kritik ist umgebaut (`docs/kritik/s4b-1.md`), beide Prüfungen über den ganzen Teil gelaufen, Vorschau und Bögen neu.
+Offen: Helligkeit im Mittel 90,6 (Ziel 79 bis 90), Bewegung im Median 0,73 (Ziel ab 0,8, ohne Interview und gewollte Stille 0,81), 4.30 steht nur 1,5 s frei. Zeit je Bild nur auf dem geteilten Rechner gemessen. `cards`, `gate` und das Ende von `parts` habe ich am Anfang teils per Skript geändert.
 
 ## Letztes Bild von 4.55 (1180,3 s, 1920 × 1080), für S.01
 Der Auftrag für S.01: der Boden des Sprechzimmers furcht sich zu Reihen, die Wände fallen weg.
