@@ -272,7 +272,7 @@ export const birdsToBall = way(0.4, 1.3, (ctx, u, { before, after, t, s, next })
     ctx.restore();
   }
   const [bx, by] = [BALL.x - 12, BALL.y - 4];
-  const sorted = lastBirds();
+  const sorted = lastBirds(t);
   let arrived = 0;
   for (const [i, [x, y, size]] of sorted.entries()) {
     const v = lin(0.02 + 0.004 * i, 0.44 + 0.0045 * i, u);

@@ -292,9 +292,21 @@ export const trainToCorridor = way(0.2, 1.15, (ctx, u, { before, after, t, s, ne
   const full = [[0, 0], [W, 0], [W, H], [0, H]];
   const quad = from.map((p, i) => [mix(p[0], full[i][0], go), mix(p[1], full[i][1], go)]);
   const bent = sheet(2, (c) => onWallQuad(c, sheet(3, after), quad));
+  // two leaves of the side slide apart like the doors of a train, the slit begins in the middle of the window
+  const apart = q4(lin(0, 0.8, u));
+  const slit = sideQuad(near - 3.4 * apart, near + 3.4 * apart, mix(0.75, -0.6, go), mix(3.95, 5.4, go));
+  const opening = slit.map((p, i) => [mix(p[0], full[i][0] + (i % 3 ? 40 : -40), go ** 2), mix(p[1], full[i][1] + (i < 2 ? -40 : 40), go ** 2)]);
+  inside(ctx, opening, (c) => {
+    c.drawImage(bent, 0, 0);
+    for (const [a, b, dir] of [[0, 3, 1], [1, 2, -1]]) { // the leaves are thick and cast a shadow inwards
+      const [p, q] = [opening[a], opening[b]];
+      form(c, [p, [p[0] + dir * 90, p[1]], [q[0] + dir * 90, q[1]], q], rgba('#0c1c2f', 0), sh(p[0], p[1], p[0] + dir * 80, p[1], '#0c1c2f', 0.55 * (1 - go)));
+    }
+  });
   ctx.save();
-  ctx.globalAlpha *= s2(lin(0.02, 0.34, u));
-  ctx.drawImage(bent, 0, 0);
+  ctx.lineWidth = 16 * (1 - go);
+  ctx.strokeStyle = '#0c1c2f';
+  for (const [a, b] of [[0, 3], [1, 2]]) { ctx.beginPath(); ctx.moveTo(...opening[a]); ctx.lineTo(...opening[b]); ctx.stroke(); }
   ctx.restore();
   return null;
 });

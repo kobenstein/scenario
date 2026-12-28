@@ -84,7 +84,7 @@ const GRASS = memo('4b train grass', () => {
   return Array.from({ length: 150 }, (_, i) => ({ x: mix(-60, W + 60, random()), long: mix(120, 330, random() ** 2), lean: mix(-60, 70, random()), wide: mix(5, 11, random()), p: random() * 7, tone: i % 3 }));
 });
 
-export function trainScene(ctx, t, s) {
+export function trainScene(ctx, t, s, { without = null } = {}) {
   const m = when(s);
   const rattle = 1.6 * Math.sin(t * 23) * (1 - lin(m.e, m.e + 0.5, t));
   ctx.drawImage(sky(), -80, -80);
@@ -97,6 +97,7 @@ export function trainScene(ctx, t, s) {
   side(ctx, t, m);
   for (let k = -11; k < 2; k++) {
     const x = windowX(k, t, m);
+    if (k === without) continue;
     if (cam.depth([x + OVAL.w * 0.6, OVAL.y, SIDE]) < 0.5) continue;
     const quad = windowQuad(k, t, m);
     if (Math.min(...quad.map((p) => p[0])) > W + 60) continue;
@@ -121,12 +122,13 @@ export const ovalToWindow = way(0.45, 1.2, (ctx, u, { before, after, t, s, next 
   const [x, y, k] = ovalInFile(counterView(t, c), t, c);
   const w = 0.31 * k;
   const from = [[x - w / 2, y - w * 0.27], [x + w / 2, y - w * 0.2], [x + w / 2, y + w * 0.27], [x - w / 2, y + w * 0.2]];
+  form(ctx, ovalPts(x, y, w * 1.02, 60), rgba('#1c3346', s2(lin(0, 0.1, u)))); // where it lay, only the dark film is left
   const goal = windowQuad(0, t, when(next));
   const go = q4(lin(0, 0.72, u));
   const quad = from.map((p, i) => [mix(p[0], goal[i][0], go), mix(p[1], goal[i][1], go)]);
   const [cx, cy] = [0, 1].map((i) => quad.reduce((sum, p) => sum + p[i], 0) / 4);
   const wide = s2(lin(0.14, 0.74, u));
-  if (wide > 0) through(ctx, swelling(ovalPts(cx, cy, (quad[1][0] - quad[0][0]) * 0.98, 96), wide), sheet(3, after));
+  if (wide > 0) through(ctx, swelling(ovalPts(cx, cy, (quad[1][0] - quad[0][0]) * 0.98, 96), wide), sheet(3, (q) => trainScene(q, t, next, { without: go < 1 ? 0 : null })));
   if (u < 0.8) {
     ctx.save();
     ctx.globalAlpha *= s2(lin(0, 0.08, u)) * (1 - s2(lin(0.7, 0.8, u)));
