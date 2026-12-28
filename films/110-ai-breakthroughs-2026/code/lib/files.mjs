@@ -169,8 +169,12 @@ function put(ctx, at, k, mood, { text = 'NORMAL', after = 'UNKNOWN', flip = 0, t
     inside(ctx, place);
   }
   inLight((name) => {
-    if (open < 0.004) part(ctx, `front ${name}`, at(0, 0), near, frontPart(MOOD[name]), 'front', { cut });
-    else flap(ctx, at, MOOD[name], open, gold);
+    if (open < 0.06) part(ctx, `front ${name}`, at(0, 0), near, frontPart(MOOD[name]), 'front', { cut });
+    if (open < 0.004) return;
+    ctx.save(); // the notch for the finger closes while the front begins to fall
+    ctx.globalAlpha *= s2(lin(0.004, 0.06, open));
+    flap(ctx, at, MOOD[name], open, gold);
+    ctx.restore();
   });
   if (gold > 0) glowBefore(ctx, at, near, gold, beam, open);
   if (gold > 0 && !inside) inLight(label);
@@ -292,6 +296,7 @@ export function field(ctx, S, t, { mood = 'night', lamp = 1180, shade = mood ===
       ctx.restore();
       continue;
     }
+    const near = lin(112, 128, k); // the simple row fades out over the finished one
     for (let column = first; column <= last; column++) {
       const { x, y } = placeOf(column, row, hills);
       const low = sunk(column, row);
@@ -304,9 +309,15 @@ export function field(ctx, S, t, { mood = 'night', lamp = 1180, shade = mood ===
         ctx.rect(-80, -80, W + 160, S.Y(y, z) + 80);
         ctx.clip();
       }
-      put(ctx, at, (away) => S.k(z + away), mood, { side: sideOf(column, row), light, cut, ...each(column, row) });
+      const own = each(column, row);
+      put(ctx, at, (away) => S.k(z + away), mood, { side: sideOf(column, row), light, cut, ...own, ...(own?.gold && { gold: own.gold * near }) });
       ctx.restore();
     }
+    if (near === 1) continue;
+    ctx.save();
+    ctx.globalAlpha *= 1 - near;
+    farRow(ctx, S, row, z, k, first, last, { light, hills, each, sunk, shades, mood });
+    ctx.restore();
   }
   for (const thing of waiting) thing.draw(ctx, S);
   if (bare) ctx.globalCompositeOperation = 'source-atop';

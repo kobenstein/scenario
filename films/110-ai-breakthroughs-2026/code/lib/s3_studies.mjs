@@ -6,6 +6,7 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { AMBER, WHO } from './look.mjs';
 import { screenAt } from './s3_badge.mjs';
+import { sheet as ownPage } from './s3_parts.mjs';
 
 const PAGE = { x: 1160, w: 430, h: 608, low: 640, high: 404 }; // low, high = its middle before and after she lifts it
 const LAMP = { x: 1160, y: 330, r: 116 };
@@ -63,7 +64,7 @@ function print(c) {
 /** The page, its middle in the origin. lamp [x, y] = where the light stands behind it, flood 0..1 = lit all over, ink 0..1, mark 0..1 = how much of the factory shines through, behind(c) paints what is seen through it */
 function page(c, t, { lamp: [lx, ly], flood = 0, ink = 1, mark = 0, w = PAGE.w, h = PAGE.h, corner = 2, behind = null }) {
   const shape = (q) => q.roundRect(-w / 2, -h / 2, w, h, corner);
-  form(c, shape, '#e2b179', orb(lx, ly, 620, '#ffdfa6', 1), orb(lx, ly, 300, '#ffefcc', 1));
+  form(c, shape, '#b98658', orb(lx, ly, 560, '#f4cc8c', 1), orb(lx, ly, 270, '#ffeac0', 1));
   c.save();
   c.beginPath();
   shape(c);
@@ -87,7 +88,7 @@ function page(c, t, { lamp: [lx, ly], flood = 0, ink = 1, mark = 0, w = PAGE.w, 
 
 // ── lunch ──
 /** Two slices of bread with cheese and cucumber, seen from the side, 370 × 210 with the middle in the origin. bites = how often she has bitten into its right end */
-const sandwich = (bites) => art(`sandwich ${bites}`, 370, 210, (c) => {
+export const sandwich = (bites) => art(`sandwich ${bites}`, 370, 210, (c) => {
   c.translate(185, 105);
   const crumb = ['#edcf9b', '#fff3d3', '#a87a58'];
   const leaf = Array.from({ length: 15 }, (_, i) => [-170 + 24.5 * i, (i % 2 ? 22 : 3) + 5 * Math.sin(i * 2.7)]);
@@ -166,8 +167,7 @@ const pageAt = (t, m) => [PAGE.x, mix(PAGE.low, PAGE.high, lifted(t, m)) + 3 * M
  * The whole picture. For the way into it: come 0..1 = how far she and her hands are in it already · above = px of the screen that the room still hangs too high
  * sheet = { x, y, w, h, turn, corner } of the page on the screen, if it is not in its place yet · flood, ink see page()
  */
-function lunch(ctx, t, m, { come = 1, above = 0, sheet = null, flood = 0, ink = 1 } = {}) {
-  const cam = cameraAt(t, m);
+function lunch(ctx, t, m, { come = 1, above = 0, sheet = null, flood = 0, ink = 1, cam = cameraAt(t, m) } = {}) {
   const world = (dx, dy, draw) => scaled(ctx, cam.x + dx, cam.y + dy, cam.s, draw);
   const away = 1 - come;
   world(0, -above, (c) => {
@@ -205,8 +205,9 @@ function lunch(ctx, t, m, { come = 1, above = 0, sheet = null, flood = 0, ink = 
     page(c, t, {
       lamp: [(cam.x + LAMP.x * cam.s - place.x) / cam.s, (cam.y + LAMP.y * cam.s - above - place.y) / cam.s], w: place.w / cam.s, h: place.h / cam.s, corner: place.corner,
       flood, ink, mark: s2(lin(m.shines, m.shines + 0.55, t)),
-      behind: come < 1 ? null : (q) => {
+      behind: come <= 0.6 ? null : (q) => {
         q.save();
+        q.globalAlpha *= lin(0.6, 1, come);
         q.globalCompositeOperation = 'multiply';
         form(q, fingersBehind, 'rgba(196,128,98,.6)');
         q.restore();
@@ -247,6 +248,8 @@ export const screenToPage = (next) => ({
     if (dark > 0) form(ctx, (q) => q.roundRect(screen.x - screen.w / 2, screen.y - screen.h / 2, screen.w, screen.h, screen.corner), `rgba(13,19,64,${dark})`);
     ctx.restore();
     const go = s2(lin(0, 0.86, u));
+    ctx.save();
+    ctx.globalAlpha *= lin(0, 0.16, u); // the light of the press grows into the white page
     lunch(ctx, t, m, {
       come: s2(lin(0.3, 1, u)), above: way * (1 - tilt), flood: mix(1, 0.5, s2(lin(0.45, 1, u))), ink: s2(lin(0.32, 0.8, u)),
       sheet: {
@@ -254,7 +257,38 @@ export const screenToPage = (next) => ({
         w: mix(screen.w, PAGE.w * cam.s, go), h: mix(screen.h, PAGE.h * cam.s, go), turn: mix(0, turn, go) + 0.05 * Math.sin(Math.PI * go), corner: mix(screen.corner / cam.s, 2, go),
       },
     });
+    ctx.restore();
   },
 });
 
-export const studiesShots = (out) => [{ id: '3.30', draw: sceneLunch, out }];
+/** 3.30 → 3.31: straight into the paper and through the gate of the small factory. Behind it lies the hall */
+export const throughTheGate = {
+  k: 'fn',
+  lead: 0.7,
+  dur: 1.4,
+  fn(ctx, u, before, after, t, s) {
+    const m = when(s);
+    const from = cameraAt(t, m);
+    const [px, py, turn] = pageAt(t, m);
+    // the gate lies in the turned page, so its middle has turned with it
+    const [dx, dy] = [LAMP.x - px, LAMP.y + 92 - GATE.h / 2 - py];
+    const e = s2(u);
+    const straight = turn * (1 - e);
+    const [gx, gy] = [px + dx * Math.cos(straight) - dy * Math.sin(straight), py + dx * Math.sin(straight) + dy * Math.cos(straight)];
+    const cam = zoomTo(from, onto(gx, gy, W / GATE.w), e);
+    lunch(ctx, t, m, { cam, ink: 1 - 0.8 * s2(lin(0.34, 0.72, u)), sheet: { x: cam.x + px * cam.s, y: cam.y + py * cam.s, w: PAGE.w * cam.s, h: PAGE.h * cam.s, turn: straight, corner: 2 } });
+    const size = (GATE.w * cam.s) / W;
+    ctx.save();
+    ctx.globalAlpha *= lin(0, 0.14, u);
+    ctx.translate(cam.x + gx * cam.s, cam.y + gy * cam.s);
+    ctx.rotate(straight);
+    ctx.beginPath();
+    ctx.rect((-W / 2) * size, (-H / 2) * size, W * size, H * size);
+    ctx.clip();
+    ctx.scale(size, size);
+    ctx.drawImage(ownPage(3, after), -W / 2, -H / 2);
+    ctx.restore();
+  },
+};
+
+export const studiesShots = (out = throughTheGate) => [{ id: '3.30', draw: sceneLunch, out }];

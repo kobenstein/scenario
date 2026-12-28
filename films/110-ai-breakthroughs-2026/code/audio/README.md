@@ -12,13 +12,21 @@ python3 align.py $W                    # Wortzeiten
 bash make_clipdir.sh $W/clipsrc        # Clips über die private Liste, nur nötig ohne die Sicherung
 python3 clips.py $W                    # Clip-Ton, clip_cues.json, clips_cfg.json
 python3 timeline.py $W                 # timing.json, vo_only.wav, vo_master.wav
-python3 mix.py $W                      # mix.wav, mix.m4a (dauert einige Minuten)
+python3 mix.py $W                      # Geräusche, mix.wav, mix.m4a (dauert einige Minuten)
 python3 subs.py                        # subtitles.srt, subtitles.ass
 ```
 
-`mix.py` braucht dazu `$W/music/<Track>.mp3` und `$W/sfx/<Datei>.mp3`:
-- **Musik:** elf Tracks, jeweils die Aufnahme minus Gesangsspur (`music/tracks.txt`: Track, Aufnahme, Gesangsspur). Die fertigen Dateien liegen in der Sicherung.
-- **Geräusche:** sechs Dateien aus `sfx-bibliothek/akzent/` im Projektordner von Konto A. Sie werden durch Geräusche aus Code ersetzt, dann braucht sie niemand mehr.
+`mix.py` braucht dazu nur noch `$W/music/<Track>.mp3`: elf Tracks, jeweils die Aufnahme minus Gesangsspur (`music/tracks.txt`: Track, Aufnahme, Gesangsspur). Die fertigen Dateien liegen in der Sicherung.
+
+**Geräusche:** alle aus Code, `sfx/`. Je Teil des Films eine Liste (`sfx/hook.json`, `s2a.json`, `s3.json`, …), dazu `sfx/accents.json` mit einzelnen Klängen für Teile ohne eigene Liste. `mix.py` rechnet die Spuren selbst und hebt sie in `$W/sfx/` auf, bis sich eine Liste, ein Klang oder `timing.json` ändert. Wie man einen Teil anfügt: `docs/bau-notizen/ton.md`. Der Block `hits` in `sound_plan.json` (sechs Bibliotheksgeräusche) wird nicht mehr gelesen.
+
+```
+python3 sfx/render.py sfx/s3.json /tmp/s3.wav      # ein Teil allein, ohne Stimme, mit Tabelle
+python3 sfx/check.py sfx/s3.json /tmp/bilder       # Prüfung jedes Klangs, Spektrogramme
+python3 mix.py $W --only-sounds                    # nur die Geräusche unter der Stimme, schreibt $W/sfx/sounds.wav und report.json
+```
+
+Fehlt `pocketsphinx`, schneidet `clips.py` keine Clips. `clip_cues.json` liegt schon im Repo, es fehlt dann nur der Ton in `$W/clips/`.
 
 **Sicherung:** privates Repo `good-takeoff-intern`, `uebergabe/110/material.tar.*`, dieselbe Datei im Projektordner von Konto A als `scenario/film-110-ai-breakthroughs/ton-v4/ton-v4.tar` (135 MB, sha256 `64718456e07f62ec1bc444b6e945afba8857f102e5bbe1fbff3226e7e075e4ca`) mit Aufnahmen und Wortzeiten (`dl/`), Musik, Clips und `mix.m4a`. Sie enthält Clip-Ton und bleibt deshalb privat: nichts davon ins Repo.
 

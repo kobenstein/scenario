@@ -21,13 +21,13 @@ Arbeitssprache mit Jakob ist Deutsch, das Skript ist Englisch.
 
 | Rolle | Modell | Bekommt | Bekommt nie |
 |---|---|---|---|
-| Faktenschreiber | Opus 5.6, max | Rohrecherche, Gerüst | – |
-| Texter | Opus 5.6, max | den Texter-Brief unten | REGELN.md, Rohrecherche, Skript oder Code des Vorfilms, Marktcheck, Analysen |
-| Hook-Schreiber | Opus 5.6, max | Texter-Brief + fertiges Skript | wie Texter |
-| Zuschauer-Kritiker | Opus 5.6, max | Skript, Haupttitel, Bildtext von Thumbnail A, Sprechtexte der letzten 5 Filme, die drei Maßstab-Skripte | REGELN.md, Gerüst, Faktenzettel |
-| Regel-Prüfer | Opus 5.6, max | Skript, REGELN.md, `tools/regel_check.py`, `tools/ueberschneidung.py` | – |
+| Faktenschreiber | Opus 5.6, high | Rohrecherche, Gerüst | – |
+| Texter | Opus 5.6, high | den Texter-Brief unten | REGELN.md, Rohrecherche, Skript oder Code des Vorfilms, Marktcheck, Analysen |
+| Hook-Schreiber | Opus 5.6, high | Texter-Brief + fertiges Skript | wie Texter |
+| Zuschauer-Kritiker | Opus 5.6, high | Skript, Haupttitel, Bildtext von Thumbnail A, Sprechtexte der letzten 5 Filme, die drei Maßstab-Skripte | REGELN.md, Gerüst, Faktenzettel |
+| Regel-Prüfer | Opus 5.6, high | Skript, REGELN.md, `tools/regel_check.py`, `tools/ueberschneidung.py` | – |
 
-Alle Rollen laufen auf Opus 5.6 (Agent model "opus") mit Denkstufe max, kein Fable 5.2 (Jakob 23.12.); im Agent-Aufruf immer die Parameter `model: "opus"` und `effort: "max"` setzen, Text im Brief zählt nicht (Jakob 24.12.). Jede Rolle ist ein eigener Agent mit frischem Kontext. Der Film-Thread schreibt nicht selbst und gibt keinem Agenten mehr mit als in der Tabelle steht.
+Alle Rollen laufen auf Opus 5.6 (Agent model "opus") mit Denkstufe high (Lino 28.12., vorher max), kein Fable 5.2 (Jakob 23.12.); im Agent-Aufruf immer die Parameter `model: "opus"` und `effort: "high"` setzen, Text im Brief zählt nicht (Jakob 24.12.). Jede Rolle ist ein eigener Agent mit frischem Kontext. Der Film-Thread schreibt nicht selbst und gibt keinem Agenten mehr mit als in der Tabelle steht.
 
 ## Ablauf
 
@@ -36,7 +36,7 @@ Alle Rollen laufen auf Opus 5.6 (Agent model "opus") mit Denkstufe max, kein Fab
 3. **Staunen-Faktenzettel (Faktenschreiber).** Höchstens eine Seite, ~600 Wörter: die 10–15 stärksten Fakten, je ein Satz, gerundet, mit Quellen-ID. Dazu 3–5 Menschen mit einem Satz zu ihrer Geschichte und die Clip-Kandidaten mit Wortlaut. Kein Fließtext, keine Hintergründe, keine Einschränkungen außer einer pro Fakt, wenn er sonst falsch wäre. Die volle Recherche bleibt beim Faktencheck.
 4. **Texter.** Schreibt zuerst die Geschichte in zehn Sätzen (so, wie man sie einer Freundin am Küchentisch erzählt). Erst wenn diese zehn Sätze ohne Zahlen fesseln, schreibt er den ganzen Sprechtext in einem Zug. Markiert nur `[CLIP Cn]`, keine anderen Marken.
 5. **Hook (eigener Agent).** Drei Varianten mit verschiedenen Einstiegen für den **Haupttitel**, Favorit markiert. Die beiden anderen Test-&-Compare-Titel müssen nur zum Film passen, sie kommen nicht in den Hook.
-6. **Kritik-Runden.** Jede Runde ein frischer Zuschauer-Kritiker (neuer Agent, kennt frühere Kritiken nicht), dann arbeitet der Texter die Kritik ein. Schluss, sobald ein Kritiker bei Bindung, Staunen und Neuheit jeweils über 8 gibt, spätestens nach 5 Runden (Jakob 23.12.). Liegt eine der drei Noten dann unter 7, geht das Skript nicht an Jakob, sondern zurück ans Gerüst; das wird auch unter Zeitdruck nicht übergangen.
+6. **Kritik-Runden.** Jede Runde ein frischer Zuschauer-Kritiker (neuer Agent, kennt frühere Kritiken nicht), dann arbeitet der Texter die Kritik ein. Schluss, sobald ein Kritiker bei Bindung, Staunen und Neuheit jeweils über 8 gibt, spätestens nach 5 Runden (Jakob 23.12.). Danach läuft keine weitere Runde „zum Feinschliff“: Korrekturen aus Faktencheck und Regel-Prüfung werden eingearbeitet und nur die geänderten Sätze geprüft (Lino 28.12.). Liegt eine der drei Noten dann unter 7, geht das Skript nicht an Jakob, sondern zurück ans Gerüst; das wird auch unter Zeitdruck nicht übergangen.
 7. **Regel-Prüfer.** Lässt `tools/regel_check.py` und `tools/ueberschneidung.py` laufen (gemeinsame 5-Wort-Folgen und gleiche Satzanfänge mit den drei Maßstab-Skripten und den letzten 5 Filmen; HART ab 1 % oder bei gleichem Satzanfang → zurück an den Texter), prüft gegen REGELN.md und setzt die Pflichtteile ein (Abo-Aufrufe mit Mission, Kurs-Sätze, `[MID-ROLL]`, `[LÖSUNG]`, „artificial intelligence“, „artificial general intelligence“ und „artificial superintelligence“ ausgeschrieben (nie AI, AGI, ASI), keine Wendung öfter als 2×, Suchbegriff, Bann-Liste, Abwechslung §16). Er ändert so wenig wie möglich: Ein Pflichtsatz wird an eine natürliche Stelle gesetzt, kein Absatz wird dafür umgeschrieben. Würde eine Regel die Geschichte verbiegen (z. B. der Suchbegriff passt in den ersten 30 Sekunden nicht natürlich), schreibt er eine Notiz an den Texter statt selbst umzubauen. „Bindung geht vor“ (REGELN §4) entscheidet.
 8. **Hörfassung** (Kokoro, normal und 1,5-fach) mit Thumbnails an Jakob, Stopp 3. Vorher läuft die Modell-Sperre über den Sprechtext (`tools/modell_sperre.py`, `--schritt stimme`, Befehl in REGELN §10), vor der ElevenLabs-Stimme noch einmal. Löst sie aus, stellt sich der Thread selbst um, und die genannten Rollen laufen neu. Die Nachricht trägt die Zeilen „Zuschauer-Kritik: Bindung X/10, Staunen Y/10, Neuheit Z/10“, „Regel-Check: X/Y“ und „Skill-Check: X von Y erfüllt, offen: …“.
 
@@ -48,7 +48,7 @@ Alle Rollen laufen auf Opus 5.6 (Agent model "opus") mit Denkstufe max, kein Fab
 4. Das Gerüst.
 5. Der Staunen-Faktenzettel aus Schritt 3.
 6. Haupttitel und Bildtext von Thumbnail A.
-7. Zielumfang in Wörtern (REGELN §5.5, heute ~2.600–3.200) und die Zahl der geplanten Stationen.
+7. Zielumfang in Wörtern (REGELN §5.5, heute ~2.400–2.700) und die Zahl der geplanten Stationen.
 
 ## Für den Texter
 

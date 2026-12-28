@@ -14,6 +14,8 @@ const PIVOT = [0, 0.9]; // the middle of the bed and of slab 30, the camera walk
 export const VIEW = {
   bed: { x: 0.45, h: 1.5, d: 4.2, yh: 470, rot: -0.38, f: LENS }, // H.11, close to the bed
   far: { x: -2, h: 2.6, d: 12.5, yh: 560, rot: -0.38, f: LENS }, // its end, all of the sky
+  path: { x: 0, h: 1.9, d: 8.5, yh: 590, rot: 0, f: LENS }, // H.12, behind you, the path leads straight away from us
+  feet: { x: 0, h: 0.75, d: 0.9, yh: -30, rot: 0, f: 1900 }, // H.13, close above the first slab
 };
 export const eye = (view) => stage({ ...view, pivot: PIVOT });
 export const between = (from, to, u) => ({
@@ -51,7 +53,7 @@ const skyPicture = () => art('meadow sky', SKY.w, SKY.h, (c) => {
   c.drawImage(plate(SKY.w, SKY.h, (px, py) => {
     const [q, e] = [px - SKY.left, SKY.up - py];
     const far = Math.hypot(q, (e - MOON.up) * 1.1);
-    return 0.1 + 0.27 * Math.exp(-Math.max(0, e) / 260) + 0.62 * Math.exp(-((far / 210) ** 0.92));
+    return 0.2 + 0.24 * Math.exp(-Math.max(0, e) / 260) + 0.62 * Math.exp(-((far / 210) ** 0.92));
   }, [[0, '#050827'], [0.14, '#0a1040'], [0.3, '#172463'], [0.5, '#2c3f96'], [0.74, '#6b81cd'], [1, '#c3d0f6']], { grain: 0.13, seed: 11 }), 0, 0);
   const random = prng(88);
   for (let i = 0; i < 230; i++) {
@@ -207,12 +209,12 @@ const GRASS = memo('meadow grass', () => {
 });
 /** A slow breeze runs over the meadow */
 const breeze = (t, x, z) => 0.05 * Math.sin(t * 1.5 + x * 0.7 + z * 0.4) + 0.03 * Math.sin(t * 2.7 + x * 1.9);
-/** near and far: metres from the lens, only what lies between them is drawn · grown(px, py) 0..1 = how far the tuft with its foot there has come up */
+/** near and far: metres from the lens, only what lies between them is drawn · grown(px, py, away) 0..1 = how far the tuft with its foot there has come up */
 export function tufts(ctx, S, t, { near = 0.6, far = 99, grown = () => 1 } = {}) {
   const list = GRASS.live.map((one) => ({ ...one, away: depth(S, one.x, one.z) })).filter(({ away }) => away >= near && away < far).sort((a, b) => b.away - a.away);
   for (const { x, z, kind, high, tall, flip, away } of list) {
     const [px, py] = spot(S, x, rise(z), z);
-    const k = (S.f / away) * (tall ? mix(high, 0.3, clamp((away - 2.6) / 4)) : high) * grown(px, py);
+    const k = (S.f / away) * (tall ? mix(high, 0.3, clamp((away - 2.6) / 4)) : high) * grown(px, py, away);
     if (k < 12 || px < -0.7 * k || px > W + 0.7 * k || py - k > H || py < 0) continue;
     ctx.save();
     ctx.globalAlpha *= clamp((k - 12) / 8);

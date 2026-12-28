@@ -1,14 +1,13 @@
 # Film 116 · Stand
 
-**28. Dezember 2026, 13:00 Wien (Konto B): FERTIG, wartet auf Freigabe.** Endrender 1 und Master sind fertig und geprüft: 17:31, 1080p30, −14,1 LUFS, Untertitel eingebrannt, Bild gleich der geprüften Vorschau (Note 8, `kritik/film-1.md`). Die Modell-Sperre meldet FREI. Geplant: 31.12.2026, 17:00 Wien.
+**28. Dezember 2026, 18:20 Wien (Konto B): HOCHGELADEN UND EINGEPLANT** für Mi 30.12.2026, 17:00 Wien, Video `DKGCONUByMU`. Lino hat den Film angesehen und freigegeben. Studio-Schritte sind erledigt, siehe [`../../verpackung/studio-auftrag.md`](../../verpackung/studio-auftrag.md). 17:31, 1080p30, −14,1 LUFS, Untertitel eingebrannt. Die Modell-Sperre meldet FREI.
 
 Master: 3.657.637.836 Bytes, sha256 `caf02beed70e20170cd0b2961bb3b815e5b1ecfedf6f812e392472b60ffa55d5`.
 
-## Offen, in dieser Reihenfolge
-1. Freigabe von Jakob oder Lino für die Veröffentlichung
-2. Sicherung der Originaldatei nach Drive („#116 … / 1 Film“)
-3. Upload mit dem Skill `good-takeoff-upload`: Beschreibung und Suchbegriffe in `verpackung/`, Thumbnail A, Titel A
-4. Studio-Schritte, Release-Check, angepinnter Kommentar
+## Offen
+1. 30.12., 17:03: Kurs-Kommentar anpinnen, 17:20 Release-Check (Konto B)
+2. 31.12., 17:00: Klickrate lesen
+3. Kopie der Originaldatei nach Drive („#116 … / 1 Film“)
 
 Neu rendern, falls nötig: `render-job.json` ändern und hochladen, dann `node tools/cloud_render.mjs fetch …`, `bausatz/pruefen.py`, `bausatz/master.py` (Befehle in `bausatz/README.md`).
 

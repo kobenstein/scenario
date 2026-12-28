@@ -244,10 +244,12 @@ const strokeThrough = (ctx, points, width, colour) => {
 };
 
 /** A shimmer that runs once round the edge, u = 0 to 1. It starts and ends as nothing. */
-function shimmer(ctx, x, y, w, u) {
+function shimmer(ctx, x, y, w, u, from) {
   if (u <= 0 || u >= 1) return;
   const COUNT = 220;
-  const ring = ovalPts(x, y, w, COUNT);
+  const points = ovalPts(x, y, w, COUNT);
+  const first = Math.round(from * COUNT);
+  const ring = [...points.slice(first), ...points.slice(0, first)];
   const head = mix(-0.02, 1.16, s2(u)) * COUNT;
   const tail = COUNT * 0.34;
   ctx.save();
@@ -292,10 +294,10 @@ function goldRing(ctx, x, y, w, u) {
  * glow    0..1 its light on the wall round it
  * yours   your healthy scan, without the spot
  * gold    0..1 the fine line round the spot, only from row 4.27 on
- * rim     0..1 progress of the shimmer that runs once round the edge
- * label   0..1 the word ILLUSTRATION at the lower right, labelSize in px, labelColor, labelAt = [right end, baseline] if it has to stand somewhere else (above y = 885!)
+ * rim     0..1 progress of the shimmer that runs once round the edge, rimFrom 0..1 = where it starts, clockwise from the top
+ * label  0..1 the word ILLUSTRATION at the lower right, labelSize in px, labelColor, labelAt = [right end, baseline] if it has to stand somewhere else (above y = 885!)
  */
-export function scan(ctx, x, y, w, { lit = 1, glow = 0, yours = false, gold = 0, rim = 0, label = 0, labelSize = Math.max(26, w * 0.02), labelColor = '#8f9ab4', labelAt = [x + w / 2, y + (w * RATIO) / 2 + labelSize] } = {}) {
+export function scan(ctx, x, y, w, { lit = 1, glow = 0, yours = false, gold = 0, rim = 0, rimFrom = 0, label = 0, labelSize = Math.max(26, w * 0.02), labelColor = '#8f9ab4', labelAt = [x + w / 2, y + (w * RATIO) / 2 + labelSize] } = {}) {
   if (glow > 0) halo(ctx, x, y, w * 0.95, FILM_LIGHT, 0.4 * glow * lit, { flat: 0.82, grain: w * unit() > 700 ? 0 : 0.3 });
   picture(ctx, x, y, w, yours);
   if (lit < 1) {
@@ -305,7 +307,7 @@ export function scan(ctx, x, y, w, { lit = 1, glow = 0, yours = false, gold = 0,
     ctx.restore();
   }
   goldRing(ctx, x, y, w, gold);
-  shimmer(ctx, x, y, w, rim);
+  shimmer(ctx, x, y, w, rim, rimFrom);
   if (label > 0) type(ctx, 'ILLUSTRATION', ...labelAt, { size: labelSize, font: 'sans', weight: 600, sp: labelSize * 0.16, align: 'right', color: labelColor, a: label });
 }
 

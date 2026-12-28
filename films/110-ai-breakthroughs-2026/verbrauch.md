@@ -74,3 +74,66 @@ Alle Skripte in `code/audio/` hat die Hauptsitzung geschrieben (claude-opus-5-6,
 Die Zahlen der beiden Bau-Agenten stammen aus dem Sitzungsprotokoll. Was sie geschrieben haben, zählt es nicht vollständig, darum fehlt es hier.
 
 **Modell-Sperre, Schritt render: FREI am 26.12., 09:20 UTC** (`modell-nachweis.json`), für die 41 gebauten Bilder und den Bausatz. Danach nur gemessen und die Übergabe geschrieben (`code/docs/STAND.md`), kein Bau-Agent.
+
+## Fertigbau in Konto B, Denkstufe high (ab 27.12., 12:33 Wien)
+
+Vergleich: #111 brauchte in Konto B 47 bis 49 Prozentpunkte auf max, ab einem zu rund 70 % fertigen Film.
+
+| Schritt | Agent | Modell | Denkstufe | Dauer | Tokens (Anzeige am Ende) |
+|---|---|---|---|---|---|
+| Regeln, Aufträge, Schrift mit š | Hauptsitzung | claude-opus-5-6 | high | 30 Min | |
+| Teil 2a gebaut (30 Bilder) | Animation #110 Teil 2a (Plätze 20 bis 16) | claude-opus-5-6 | high | 2 Std. 51 | 230.209 |
+| Hook fertig gebaut (H.12, H.13, alle Fundstellen, Bogen der gemeinsamen Dinge) | Animation #110 Hook fertig bauen | claude-opus-5-6 | high | 1 Std. 25 | 111.731 |
+| Teil 2a benotet und umgebaut | Motion-Kritik #110 Teil 2a | claude-opus-5-6 | high | bis 16:44 | 208.112 |
+| Hook benotet und umgebaut | Motion-Kritik #110 Hook | claude-opus-5-6 | high | bis 16:30 | 111.716 |
+| Teil 2a, Schlussnote Runde 2 | Motion-Kritik #110 Teil 2a Runde 2 | claude-opus-5-6 | high | 4 Min | 274.052 |
+| Teil 2a, vier Szenen neu | Animation #110 Teil 2a, vier Szenen neu | claude-opus-5-6 | high | 59 Min | 230.693 |
+| Teil 3 repariert und fertig gebaut (16 neue Bilder) | Animation #110 Teil 3 fertig bauen | claude-opus-5-6 | high | 3 Std. 6, am 5-Stunden-Limit abgebrochen | 355.564 |
+| Teil 2a, Schlussnote Runde 3 | Motion-Kritik #110 Teil 2a Runde 3 | claude-opus-5-6 | high | 3 Min | 226.690 |
+| Teil 3 benotet und umgebaut | Motion-Kritik #110 Teil 3 Runde 1 | claude-opus-5-6 | high | 1 Std. 28 | 126.324 |
+| Teil 1a gebaut (34 Bilder) | Animation #110 Teil 1a (Plätze 29 bis 25) | claude-opus-5-6 | high | 2 Std. 9 | 322.290 |
+| Teil 4a gebaut (24 Bilder) | Animation #110 Teil 4a (Plätze 3 und 2) | claude-opus-5-6 | high | 2 Std. 26 | 85.986 |
+| Hook, Schlussnote | Motion-Kritik #110 Hook Schlussnote | claude-opus-5-6 | high | 4 Min | 170.811 |
+| Teil 3, Schlussnote | Motion-Kritik #110 Teil 3 Schlussnote | claude-opus-5-6 | high | 9 Min | 255.241 |
+| Teil 1a benotet und umgebaut | Motion-Kritik #110 Teil 1a Runde 1 | claude-opus-5-6 | high | 1 Std. 22 | 343.708 |
+| Teil 4a benotet und umgebaut | Motion-Kritik #110 Teil 4a Runde 1 | claude-opus-5-6 | high | 38 Min | 204.910 |
+| Teil 1b gebaut (29 Bilder) | Animation #110 Teil 1b (Plätze 24 bis 21) | claude-opus-5-6 | high | 1 Std. 40 | 367.351 |
+| Teil 4b gebaut (31 Bilder) | Animation #110 Teil 4b (Platz 1) | claude-opus-5-6 | high | 2 Std. 9 | 240.139 |
+| Geräusche für fünf Teile | Geräusche #110 aus Code, erster Teil | claude-opus-5-6 | high | 1 Std. 1 | 310.918 |
+| Sechs Reparaturen an Hook und Teil 3 | Animation #110 Hook und Teil 3, sechs Reparaturen | claude-opus-5-6 | high | 58 Min | 156.386 |
+| Teil 1a, Schlussnote | Motion-Kritik #110 Teil 1a Schlussnote | claude-opus-5-6 | high | 4 Min | 274.903 |
+| Teil 4a, Schlussnote | Motion-Kritik #110 Teil 4a Schlussnote | claude-opus-5-6 | high | 7 Min | 231.349 |
+| Teil 1b benotet und umgebaut | Motion-Kritik #110 Teil 1b Runde 1 | claude-opus-5-6 | high | 1 Std. 6 | 317.480 |
+| Teil 4b benotet und umgebaut | Motion-Kritik #110 Teil 4b Runde 1 | claude-opus-5-6 | high | 1 Std. 14 | 177.920 |
+| Teil 2c gebaut (33 Bilder) | Animation #110 Teil 2c (Plätze 12 und 11) | claude-opus-5-6 | high | 2 Std. 18 | 172.619 |
+| Teil 5 gebaut (21 Bilder und Schlussbild) | Animation #110 Teil 5 (Schluss) | claude-opus-5-6 | high | 1 Std. 29 | 298.914 |
+| Protokollseiten für die Modell-Sperre | ein Agent, der nur Seiten holt | claude-opus-5-6 | low | 11 Min | 198.584 |
+| Teil 2b gebaut (26 Bilder) | Animation #110 Teil 2b (Plätze 15 bis 13) | claude-opus-5-6 | high | 2 Std. 6 | 158.155 |
+| Teil 2c benotet und umgebaut | Motion-Kritik #110 Teil 2c Runde 1 | claude-opus-5-6 | high | 1 Std. 4 | 299.910 |
+| Teil 5 benotet und umgebaut | Motion-Kritik #110 Teil 5 Runde 1 | claude-opus-5-6 | high | 42 Min | 342.368 |
+| Teil 1b, Schlussnote | Motion-Kritik #110 Teil 1b Schlussnote | claude-opus-5-6 | high | 5 Min | 253.725 |
+| Teil 4b, Schlussnote | Motion-Kritik #110 Teil 4b Schlussnote | claude-opus-5-6 | high | 4 Min | 257.087 |
+| Fünf Reparaturen an 1a und 4a | Animation #110 Teil 1a und 4a, fünf Reparaturen | claude-opus-5-6 | high | 8 Min | 377.715 |
+| Geräusche für 1b, 2c, 4b, 5 | Geräusche #110 aus Code, zweiter Teil | claude-opus-5-6 | high | 15 Min | 380.472 |
+| Protokollseiten, Lücken geschlossen | ein Agent, der nur Seiten holt | claude-opus-5-6 | low | 11 Min | 209.557 |
+| Teil 2b benotet und umgebaut | Motion-Kritik #110 Teil 2b Runde 1 | claude-opus-5-6 | high | 1 Std. 16 | 129.437 |
+| Teil 2c, Schlussnote | Motion-Kritik #110 Teil 2c Schlussnote | claude-opus-5-6 | high | 3 Min | 233.379 |
+| Teil 5, Schlussnote | Motion-Kritik #110 Teil 5 Schlussnote | claude-opus-5-6 | high | 4 Min | 236.816 |
+| Geräusche für 2b, Abgleich, Mischung | Geräusche #110 aus Code, dritter Teil | claude-opus-5-6 | high | 57 Min | 216.494 |
+| Fakten vor dem Upload | Faktenprüfung #110 vor dem Upload | claude-opus-5-6 | high | 5 Min | 187.367 |
+| Teil 2b, Schlussnote | Motion-Kritik #110 Teil 2b Schlussnote | claude-opus-5-6 | high | 4 Min | 278.573 |
+| Sechs Reparaturen an 2c und 5 | Reparatur #110 Teil 2c und Schluss | claude-opus-5-6 | high | 36 Min | 377.640 |
+| Verpackung | Verpackung #110 vorbereiten | claude-opus-5-6 | high | 6 Min | 330.683 |
+| Ganzer Film am Stück | Durchgang ganzer Film #110, Kritik der Nähte | claude-opus-5-6 | high | 26 Min | 139.169 |
+| Sechs Reparaturen an 2b | Reparatur #110 Teil 2b | claude-opus-5-6 | high | 31 Min | 308.096 |
+| Sieben Einzelstellen in 1a, 1b, 2a, 2c, 3 | Reparatur #110 letzte Einzelstellen | claude-opus-5-6 | high | 25 Min | 281.130 |
+| Protokollseiten, zwei Läufe | Agenten, die nur Seiten holen | claude-opus-5-6 | low | 26 Min | 291.500 |
+
+| Zeitpunkt (Wien) | Wochenguthaben verbraucht | was dazwischen lief |
+|---|---|---|
+| 27.12., 12:33 | 57 % (Lino) | Start |
+| 27.12., 15:33 | 61 % (Sitzungsprotokoll) | Regeln, Teil 2a, Hook. Darin steckt alles, was im Konto sonst noch lief |
+| 27.12., 16:45 | 69 % (Sitzungsprotokoll) | beide Kritiken mit Umbau, dazu alles andere im Konto |
+| 27.12., 19:44 | 86 % (Lino), 80 % (Sitzungsprotokoll) | 2a neu, Teil 3. Seit dem Nachmittag laufen auch Filme im Projekt designroom auf demselben Konto (Lino, 19:47) |
+| 27.12., 19:57 | 81 % (Sitzungsprotokoll) | 5-Stunden-Limit erreicht, Pause bis 21:11 |
+| 27.12., 21:11 | 0 % (Sitzungsprotokoll) | die Anzeige steht wieder auf null, ab hier neu zählen |

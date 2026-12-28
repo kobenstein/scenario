@@ -6,12 +6,13 @@ import {
 import { handAt } from '../../../../bausatz/hands.mjs';
 import { line, lit } from './line.mjs';
 import { crowd, GOLD, WHO } from './look.mjs';
-import { bathroomWindow, handNow, sceneHand } from './s3_force.mjs';
+import { alongTheWall, five, swing } from './s3_cellar.mjs';
+import { bathroomWindow, handNow, sceneHand, windowGlow } from './s3_force.mjs';
 import * as my from './s3_parts.mjs';
 
 const STOREY = 430;
 const SLAB = 44; // the sheets that every floor is made of
-const HALF = 640; // half the width of the house
+export const HALF = 640; // half the width of the house
 const DEEP = 380; // of a room
 const LENS = 1500;
 const PERSON = 288;
@@ -24,14 +25,18 @@ const eye = ([x, y, horizon, zoom]) => {
   return { x, y, horizon, zoom, k, put: (px, py, z = 0) => [W / 2 + (px - x) * k(z), horizon + (y - py) * k(z)] };
 };
 function houseEye(t, s) {
-  const [start, grown, down, land] = [s.a + 0.55, s.w('equations') + 0.75, s.w('without') - 0.3, s.w('foundation') - 0.12];
-  const [cellar, up, near] = [s.w('Now a machine') - 0.35, s.w('relief') - 0.86, s.w('upstairs') - 0.85];
+  const [start, grown, down, land] = [s.a + 0.55, s.w('equations') + 0.45, s.w('without') - 1.15, s.w('foundation') + 0.1];
+  const [cellar, up, near] = [s.w('Now a machine') - 0.35, s.w('relief') - 1.28, s.w('upstairs') - 0.7];
+  const top = up + 2.05;
   const roof = [0, ROOF + 1019, -372, 1.35];
   const base = kf(t, [
-    [start, [0, 304, 540, 1]], [grown, [0, ROOF - 0.55 * STOREY, 560, 0.84], (u) => u * u * (3 - 2 * u) * 0.55 + u * 0.45], [down, [0, ROOF - 0.5 * STOREY, 560, 0.84]], [land, [215, 118, 585, 1.5]],
-    [cellar, [222, 110, 585, 1.53]], [cellar + 0.95, [0, -322, 404, 1]], [up, [0, -318, 402, 1.02]], [up + 1.12, roof], [near, [0, ROOF + 1012, -368, 1.36]], [near + 1.05, [205, ROOF + 724, -532, 1.9]],
+    [start, [0, 304, 540, 1]], [grown, [0, ROOF - 0.55 * STOREY, 560, 0.84], (u) => u * u * (3 - 2 * u) * 0.55 + u * 0.45], [down, [0, ROOF - 0.5 * STOREY, 560, 0.84]], [land, [215, 118, 585, 1.5], (u) => s2(u ** 0.7)],
+    [cellar, [222, 110, 585, 1.53]], [cellar + 0.95, [0, -322, 404, 1]], [up, [0, -318, 306, 1.02]], [top, roof], [near, [0, ROOF + 1012, -368, 1.36]], [near + 1.05, [205, ROOF + 724, -532, 1.9]],
   ]);
-  return eye(base);
+  // on its two long ways the camera steps back until it sees the whole house. Close by, one lit floor after the other rushed past and flashed
+  const away = Math.sin(Math.PI * s2(lin(down, land, t))) + Math.sin(Math.PI * s2(lin(up, top, t)));
+  base[3] *= 1 - 0.56 * away;
+  return Object.assign(eye(base), { dusk: 0.62 * Math.max(0, away) });
 }
 /** How far a storey has grown, 0..1 */
 const grown = (i, t, s) => (i === 0 ? 1 : lin(0, 0.95, t - (s.a + 0.62 + (i - 1) * ((s.w('equations') - s.a - 0.35) / 5))));
@@ -57,7 +62,7 @@ function outsideTheHouse(ctx, v) {
   }, 13, 3));
   ctx.save();
   ctx.globalAlpha *= 0.5;
-  for (const k of [-1, 0]) ctx.drawImage(clouds, -190, 40 + ((0.55 * v.y * v.zoom) % 900) + 900 * k, 2300, 900);
+  for (const k of [-1, 0]) ctx.drawImage(clouds, -190, 40 + ((0.3 * v.y) % 900) + 900 * k, 2300, 900);
   ctx.restore();
   const [, street] = v.put(0, 0, 900);
   if (street > -200 && street < H + 900) {
@@ -80,7 +85,8 @@ function sheetOf(c, x, y, w, h, turn, seed, tint = '#efe6cf') {
   c.rect(0, 0, w, h);
   c.clip();
   const size = Math.min(0.3 * w, 0.62 * h, 46);
-  for (let line = 0; line * size * 1.25 < h - size * 0.5; line++) type(c, FORMULAS[(seed * 5 + line * 7) % FORMULAS.length], 0.08 * w + random() * 0.12 * w, size * (1.05 + 1.25 * line), { size: size * mix(0.7, 1, random()), font: 'italic', color: '#27367c', a: 0.85 });
+  if (size < 26) form(c, [[0.1 * w, 0.4 * h], [0.8 * w, 0.4 * h], [0.8 * w, 0.52 * h], [0.1 * w, 0.52 * h]], '#7480b0'); // too flat to read: a stroke
+  else for (let line = 0; line * size * 1.25 < h - size * 0.5; line++) type(c, FORMULAS[(seed * 5 + line * 7) % FORMULAS.length], 0.08 * w + random() * 0.12 * w, size * (1.05 + 1.25 * line), { size: size * mix(0.7, 1, random()), font: 'italic', color: '#27367c', a: 0.85 });
   c.restore();
 }
 /** The front edge of a floor: sheets on top of each other, others hanging over like shingles. 1280 px wide, SLAB + 60 high */
@@ -117,7 +123,8 @@ function yearSign(ctx, v, i, u, t) {
     c.translate(-165, 22);
     c.transform(1, 0, 0.05 * Math.sin(t * 1.5 + i) + 0.3 * (1 - bk(fall, 2)), Math.max(0.02, bk(fall, 1.4)), 0, 0);
     form(c, [[-122, 0], [122, 0], [126, 128], [-120, 132]], '#f3e9d2', sh(-126, 0, 60, 90, '#fffaf0', 0.95), sh(130, 140, -10, 50, '#a08fc0', 0.75));
-    type(c, YEARS[i], 2, 102, { size: 122, align: 'center', color: '#1b2769' });
+    const seen = 1 - lin(730, 800, py); // on their way down they fade before they reach the subtitles
+    if (seen > 0) type(c, YEARS[i], 2, 102, { size: 122, align: 'center', color: '#1b2769', a: seen });
   });
 }
 
@@ -323,9 +330,9 @@ function shell(ctx, v, i, t, s) {
 }
 
 // ── 3.11 · the foundation ──
-const COURSE = 120;
+export const COURSE = 120;
 const WORDS = ['I', 'T', '', 'H', 'O', 'L', 'D', 'S'];
-const STONES = Array.from({ length: 5 }, (_, row) => {
+export const STONES =Array.from({ length: 5 }, (_, row) => {
   const random = prng(60 + row);
   const shifted = row % 2 === 0;
   return Array.from({ length: shifted ? 9 : 8 }, (_, i) => {
@@ -335,7 +342,7 @@ const STONES = Array.from({ length: 5 }, (_, row) => {
     return { row, i, x0, x1, y: -row * COURSE, loose: [9 * (random() - 0.5), 8 * (random() - 0.5), 0.05 * (random() - 0.5)], letter: row === 1 ? WORDS[i] : '', tone: random() };
   });
 }).flat();
-const stone = (index, gold) => art(`stone ${index} ${gold}`, 184, 144, (c) => {
+export const stone = (index, gold) => art(`stone ${index} ${gold}`, 184, 144, (c) => {
   const { x0, x1, letter, tone } = STONES[index];
   const wide = x1 - x0;
   c.translate(92, 72);
@@ -411,59 +418,12 @@ function foundation(ctx, v, t, s) {
     line(ctx, [[fx, top + 6], [fx, foot - 4]], { t, w: 6, a: Math.min(1, 14 * share, 14 * (1 - share)) });
   }
 }
-const CHECKERS = [WHO.colleague, crowd(5), WHO.colleagueB, crowd(16), crowd(11)];
-const PLACES = [-470, -235, 0, 235, 470];
-/** The five with their helmets, seen from behind: they knock at the wall one after the other, the fifth one twice */
-function fiveCheck(ctx, v, t, s) {
-  const first = s.w('five') + 0.02;
-  const come = s2(lin(s.w('Now a machine') + 0.25, s.w('proof'), t));
-  if (v.put(0, 0)[1] > H) return;
-  const again = s.w('agree') + 0.34;
-  CHECKERS.forEach((who, i) => {
-    const [px, py] = v.put(mix(PLACES[i] + (i < 2.5 ? -900 : 900), PLACES[i], c3o(come)), -5 * COURSE - 8, -150);
-    const h = PERSON * 1.14 * v.k(-150);
-    const when = first + 0.3 * i;
-    const hit = (moment) => Math.max(0, 1 - Math.abs(t - moment) / 0.1);
-    const up = s2(lin(when - 0.34, when - 0.06, t)) * (1 - s2(lin((i === 4 ? again : when) + 0.2, (i === 4 ? again : when) + 0.52, t)));
-    const beat = Math.max(hit(when), i === 4 ? hit(again) : 0);
-    const nod = Math.max(0, Math.sin(Math.PI * lin(when + 0.3, when + 0.66, t))) + Math.max(0, Math.sin(Math.PI * lin(when + 0.72, when + 1.0, t))) * 0.7;
-    const walking = come > 0 && come < 1 ? 0.8 : 0;
-    ctx.save();
-    castOnFloor(ctx, px, py, h);
-    ctx.restore();
-    const reach = up > 0.02;
-    personF(ctx, px, py + 5 * nod, h, { ...who, back: 1, t: t + i, ph: come * 3 + i * 0.3, amp: walking * (1 - come), arms: reach ? 'reach' : 'down', raise: 0.36 * up + 0.05 * beat, lean: 5 * beat, nod: 0.25 - 1.1 * nod, l: 0.9, r: 0.5, shade: 0.7 });
-    helmet(ctx, px + (5 * beat * h) / 1000, py + 5 * nod - h * 0.006 * Math.sin((t + i) * 1.85) + 9 * nod, h, i);
-    if (beat > 0) {
-      const [hx, hy] = [px + 0.196 * h, py - 0.79 * h];
-      ctx.save();
-      ctx.lineWidth = 4;
-      for (const k of [0, 1]) {
-        ctx.strokeStyle = rgba('#fff3c4', 0.8 * beat);
-        ctx.beginPath();
-        ctx.arc(hx, hy, 20 + 26 * (1 - beat) + 18 * k, -2.5, -0.6);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-  });
-  const label = at(t, first - 0.05, 0.5);
-  if (t <= first - 0.05) return;
-  const [lx, ly] = v.put(0, -5 * COURSE - 74, -150);
-  ctx.save();
-  ctx.globalAlpha *= clamp(1.4 * label);
-  type(ctx, '5', lx - 190, ly + 34 + 26 * (1 - label), { size: 126, color: '#ffe7a4', align: 'center' });
-  type(ctx, 'PHYSICISTS', lx - 134, ly + 24 + 26 * (1 - label), { size: 46, font: 'sans', weight: 600, sp: 10, color: '#ffe7a4' });
-  ctx.restore();
-}
-const castOnFloor = (ctx, x, y, h) => form(ctx, (c) => c.ellipse(x, y + 4, 0.17 * h, 0.035 * h, 0, 0, 7), 'rgba(6,6,28,.6)');
-function helmet(ctx, x, y, h, i) {
-  const [base, light, dark] = [['#dfe5f2', '#fff4d0', '#6d78a8'], ['#4b78c4', '#ffe9b4', '#1f3672'], ['#e9dfc8', '#fff4d0', '#8d7d92']][i % 3];
-  scaled(ctx, x, y, h / 1000, (c) => {
-    form(c, (q) => blob(q, [[-76, -944, 1], [-74, -1000], [-40, -1040], [0, -1050], [40, -1040], [74, -1000], [76, -944, 1]], { k: 0.45 }), base, sh(-78, -980, 10, -980, light, 0.95), sh(80, -960, 0, -980, dark, 0.85));
-    form(c, (q) => blob(q, [[-92, -950], [-60, -962], [0, -966], [60, -962], [92, -950], [60, -936], [0, -932], [-60, -936]]), base, sh(-92, -950, 0, -950, light, 0.9), sh(94, -940, 0, -950, dark, 0.9));
-    form(c, [[-9, -1056], [9, -1056], [11, -964], [-11, -964]], mixHex(base, dark, 0.25), sh(-10, -1000, 6, -1000, light, 0.8));
-  });
+/** The five who check it, and the camera that swings round to them and back again: s3_cellar.mjs */
+function inTheCellar(ctx, v, t, s) {
+  if (t < s.w('Now a machine') - 0.2 || v.put(0, 0)[1] > H) return;
+  const { e } = swing(t, s);
+  if (e <= 0) five(ctx, v, t, s);
+  else alongTheWall(ctx, v, t, s, e < 1 ? my.sheet(3, (c) => theHouse(c, v, t, s)) : null);
 }
 
 // ── 3.12 · the roof ──
@@ -600,7 +560,7 @@ function roofTop(ctx, v, t, s) {
   }
   const corner = (x, z, y = ROOF) => v.put(x, y, z);
   // the shadow of the house and the wall behind the roof
-  form(ctx, [corner(-HALF, 0), corner(-HALF, FAR), corner(HALF, FAR), corner(HALF, 0)], '#d9a792', sh(-300, far, W * 0.85, near, '#ffe8b6', 1), sh(W * 1.05, near, W * 0.5, far, '#7a5f9e', 0.85), (c) => {
+  form(ctx, [corner(-HALF, 0), corner(-HALF, FAR), corner(HALF, FAR), corner(HALF, 0)], '#a97b86', sh(-300, far, W * 0.62, near, '#fbd6a0', 0.95), sh(W * 1.05, near, W * 0.4, far, '#4c3d7a', 0.9), (c) => {
     c.strokeStyle = 'rgba(92,66,128,.34)';
     c.lineWidth = 3;
     c.beginPath();
@@ -656,12 +616,12 @@ function roofTop(ctx, v, t, s) {
 }
 
 // ── the picture ──
-/** The five pillars of the ground floor. u 0 = they still are the fingers of the hand, 1 = pillars */
+/** The five pillars of the ground floor. u 0 = they still are the fingers of the hand, 1 = pillars. low = px that the floor in front of them still has to rise */
 const COLUMNS = [-430, -215, 0, 215, 430];
-function pillars(ctx, v, u, fingers, t) {
+function pillars(ctx, v, u, fingers, t, low = 0) {
   ctx.save();
   ctx.beginPath();
-  ctx.rect(-100, -200, W + 200, v.put(0, SLAB - 20, 24)[1] + 200);
+  ctx.rect(-100, -200, W + 200, v.put(0, SLAB - 20, 24)[1] + 200 + low);
   ctx.clip();
   COLUMNS.forEach((x, i) => {
     const [px, foot] = v.put(x, SLAB, 24);
@@ -672,15 +632,23 @@ function pillars(ctx, v, u, fingers, t) {
     const e = s2(lin(0.06 * i, 0.72 + 0.06 * i, u));
     const root = [mix(from.root[0], px, e), mix(from.root[1], foot, e)];
     const tip = [mix(from.tip[0], px, e), mix(from.tip[1], top - 10, e)];
-    const shape = limb([root, [mix(root[0], tip[0], 0.5), mix(root[1], tip[1], 0.5)], tip], [mix(from.r[0], r, e), mix((from.r[0] + from.r[1]) / 2, r, e), mix(from.r[1], r, e)], 40);
-    const stony = Math.round(s2(lin(0.45, 1, u)) * 16) / 16;
-    form(ctx, shape, mixHex('#c4761f', '#d6c6ba', stony), sh(root[0] - 1.3 * r, 0, root[0] + 0.6 * r, 0, mixHex('#ffd98c', '#fff3dc', stony), 0.9), sh(root[0] + 1.4 * r, 0, root[0] - 0.2 * r, 0, mixHex('#6d2f12', '#5a4d86', stony), 0.85), (c) => {
-      c.strokeStyle = `rgba(70,58,112,${0.4 * stony})`; // paper as well: a pillar is a pile of sheets
+    const paper = Math.round((fingers?.[i].paper ?? 1) * 16) / 16; // first the finger turns to paper, only then it grows
+    const long = Math.hypot(tip[0] - root[0], tip[1] - root[1]) || 1;
+    const [ax, ay] = [(tip[0] - root[0]) / long, (tip[1] - root[1]) / long];
+    const beside = (along, across) => [root[0] + ax * along - ay * across, root[1] + ay * along + ax * across];
+    const [r0, r1] = [mix(from.r[0], r, e), mix(from.r[1], r, e)];
+    const blunt = mix(1, 0.09, paper); // 1 = a round fingertip, near 0 = cut off square like a pile of sheets
+    const end = Array.from({ length: 25 }, (_, j) => {
+      const angle = (j / 24 - 0.5) * Math.PI;
+      return beside(long + r1 * Math.max(0, Math.cos(angle)) ** blunt, -r1 * Math.sign(angle) * Math.abs(Math.sin(angle)) ** blunt);
+    });
+    form(ctx, [beside(-r0, r0), ...end, beside(-r0, -r0)], mixHex('#a8571f', '#d6c6ba', paper), sh(root[0] - 1.3 * r, 0, root[0] + 0.6 * r, 0, mixHex('#e79a3c', '#fff3dc', paper), 0.9), sh(root[0] + 1.4 * r, 0, root[0] - 0.2 * r, 0, mixHex('#5a2210', '#5a4d86', paper), 0.85), (c) => {
+      c.strokeStyle = `rgba(70,58,112,${0.4 * paper})`; // paper as well: a pillar is a pile of sheets
       c.lineWidth = 1.8;
       c.beginPath();
-      for (let y = foot; y > top; y -= 11 * v.zoom) {
-        c.moveTo(px - 2 * r, y);
-        c.lineTo(px + 2 * r, y);
+      for (let along = 0; along < long + r1; along += 11 * v.zoom) {
+        c.moveTo(...beside(along, 2 * r));
+        c.lineTo(...beside(along, -2 * r));
       }
       c.stroke();
     });
@@ -711,8 +679,7 @@ function street(ctx, v) {
   if (y > H + 20 || y < -80) return;
   form(ctx, [[-40, y - 3], [W + 40, y - 3], [W + 40, y + 46 * v.zoom], [-40, y + 46 * v.zoom]], '#2a2450', sh(0, y - 6, 0, y + 30, '#8a5c74', 0.8));
 }
-function sceneHouse(ctx, t, s, { fingers = null, u = 1 } = {}) {
-  const v = houseEye(t, s);
+function theHouse(ctx, v, t, s, { fingers = null, u = 1 } = {}) {
   outsideTheHouse(ctx, v);
   foundation(ctx, v, t, s);
   street(ctx, v);
@@ -720,8 +687,20 @@ function sceneHouse(ctx, t, s, { fingers = null, u = 1 } = {}) {
   pillars(ctx, v, u, fingers, t);
   shell(ctx, v, -1, t, s);
   for (let i = 0; i < 6; i++) shell(ctx, v, i, t, s);
-  fiveCheck(ctx, v, t, s);
+}
+function sceneHouse(ctx, t, s, options) {
+  const v = houseEye(t, s);
+  theHouse(ctx, v, t, s, options);
+  inTheCellar(ctx, v, t, s);
   roofTop(ctx, v, t, s);
+  if (v.dusk > 0.01) { // while floor after floor goes by it is dimmer, light and dark lie closer together
+    ctx.save();
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.globalAlpha *= v.dusk;
+    ctx.fillStyle = '#4a4488';
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
   // dust trickles into the dark when he taps
   for (const when of [s.w('foundation') + 0.08, s.w('holds') + 0.02]) {
     const q = t - when;
@@ -739,10 +718,11 @@ export const handToHouse = (next) => ({
   lead: 0.62,
   dur: 1.15,
   fn(ctx, u, before, after, t, s) {
-    const [sink, build] = [s2(lin(0, 0.5, u)), lin(0.42, 1, u)];
+    const [sink, build] = [s2(lin(0, 0.43, u)), lin(0.42, 1, u)];
     const now = handNow(t, s);
-    const low = 392 * sink;
+    const low = 500 * sink; // the palm goes under completely, only the four fingers still stand out of the floor
     const v = houseEye(t, next);
+    const [, floor] = v.put(0, SLAB, 24);
     // evening falls outside of the window, and the window opens over the whole picture
     const wide = Math.exp(1.55 * s2(lin(0, 0.8, u)));
     const dusk = s2(lin(0.12, 0.62, u));
@@ -754,18 +734,24 @@ export const handToHouse = (next) => ({
         c.translate(-W / 2, -440);
         c.drawImage(bathroomWindow(), -60, -60);
       });
-      halo(ctx, 830, 420, 900, '#fff3d2', 0.42, { grain: 0.5 });
+      windowGlow(ctx);
       ctx.restore();
     }
+    const rise = 420 * (1 - s2(lin(0.05, 0.42, u))); // the house comes up from below, first only its floor
     const at0 = handAt(now.x, now.y + low, now.size, now.options);
     const fingers = ['little', 'ring', 'middle', 'index', 'thumb'].map((name) => {
       const [tip, knuckle] = [at0[name], at0.knuckles[name]];
-      const r = name === 'thumb' ? 34 : 29;
-      return { root: [mix(knuckle[0], tip[0], 0.12), mix(knuckle[1], tip[1], 0.12)], tip: [tip[0], tip[1]], r: [r, r * 0.9] };
+      if (name === 'thumb') return { root: [tip[0], floor + rise + 90], tip: [tip[0], floor + rise + 50], r: [32, 29], paper: 1 }; // it lies under the floor and comes up as a pillar
+      const under = (floor + rise + 34 - tip[1]) / (knuckle[1] - tip[1]); // its lower end hides in the floor, nothing ever floats
+      return { root: [mix(tip[0], knuckle[0], under), floor + rise + 34], tip: [tip[0], tip[1]], r: [30, 26], paper: s2(lin(0.26, 0.4, u)) };
     });
-    if (build <= 0) sceneHand(ctx, t, s, { low, bare: true });
-    // the house comes up from below, first only its floor
-    const rise = 420 * (1 - s2(lin(0.05, 0.5, u)));
+    if (build <= 0) {
+      sceneHand(ctx, t, s, { low, bare: true });
+      ctx.save();
+      ctx.globalAlpha *= s2(lin(0.28, 0.35, u)); // while the hand still sinks its fingers become paper, only the golden bands stay
+      pillars(ctx, v, 0, fingers, t, rise);
+      ctx.restore();
+    }
     ctx.save();
     if (build <= 0) {
       ctx.translate(0, rise);
@@ -774,6 +760,7 @@ export const handToHouse = (next) => ({
       shell(ctx, v, -1, t, next);
     } else {
       const inside = my.sheet(1, (c) => {
+        outsideTheHouse(c, v);
         foundation(c, v, t, next);
         street(c, v);
         storey(c, v, 0, t, next);
@@ -789,7 +776,13 @@ export const handToHouse = (next) => ({
       ctx.restore();
       pillars(ctx, v, build, fingers, t);
       shell(ctx, v, -1, t, next);
-      if (open === 1) shell(ctx, v, 0, t, next);
+      const covers = s2(lin(0.45, 0.92, build)); // the ceiling with its papers comes in front of the fingertips
+      if (covers > 0) {
+        ctx.save();
+        ctx.globalAlpha *= covers;
+        shell(ctx, v, 0, t, next);
+        ctx.restore();
+      }
     }
     ctx.restore();
   },

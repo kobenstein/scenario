@@ -20,11 +20,12 @@ const CROOK = [540, -196];
 const BODY = 430;
 const FAR_WALL = -4200;
 const NEAR = 70;
-const DAY = { haze: '#7f91da', light: '#dfe7ff', floor: '#8b9be0', floorLit: '#9dacec', shade: '#3c4ba6', deep: '#26337f' };
+/** Late sun through high windows in a hall of dark plum marble */
+const DAY = { haze: '#3b2348', roof: '#1e1029' };
 
 const when = (s) => memo('moments of the badge', () => ({
-  hall: s.r('3.28'), crack: s.w('risk') + 0.04, go: s.w('that proves') - 0.08, round: s.w('really') + 0.3, fly: s.we('your bank') + 0.02, close: s.w('Those cards') + 0.42,
-  more: s.w('Those cards') + 0.1, rise: s.w('are now') - 0.12, swap: s.w('swapped') - 0.02, horizon: s.we('all over the web') + 0.1,
+  hall: s.r('3.28'), crack: s.w('risk') + 0.04, go: s.w('that proves') - 0.08, round: s.w('really') + 0.3, fly: s.we('your bank') - 0.36, close: s.w('Those cards') + 0.55,
+  more: s.w('Those cards') + 0.12, rise: s.w('are now') - 0.04, swap: s.w('swapped') - 0.02, horizon: s.we('all over the web') + 0.1,
   night: s.w('so when') - 0.1, phone: s.w('when your phone') - 0.1, asks: s.w('asks to install') - 0.06, question: s.w('install an update') - 0.1, let: s.w('let it'), press: s.w('let it') + 0.22,
 }));
 
@@ -78,38 +79,38 @@ function ground(ctx, put, corners, colour, ...steps) {
 // ── the hall ──
 const COLUMNS = [-3300, -2500, -1700, -900, 0, 900, 1800].flatMap((X) => [-1050, -1900].map((Z) => [X, Z])).concat([-3300, -2500, -1700].flatMap((X) => [[X, 1150], [X, 2000]]));
 const columnArt = (far) => art(`column in the bank ${far}`, 240, 3200, (c) => {
-  const [base, lit, dark] = [['#8c9ce2', '#e6edff', '#5667bb'], ['#8999e0', '#bccaf8', '#6b7ccb']][far];
+  const [base, lit, dark] = [['#75496f', '#ffd9bd', '#2b1638'], ['#4c2d54', '#a06f86', '#28153a']][far];
   form(c, [[30, 0], [210, 0], [210, 3130], [30, 3130]], base, sh(16, 0, 130, 0, lit, 1), sh(236, 0, 120, 0, dark, 0.9));
-  for (let i = 0; i < 6; i++) form(c, [[48 + 27 * i, 0], [55 + 27 * i, 0], [55 + 27 * i, 3110], [48 + 27 * i, 3110]], i < 3 ? 'rgba(255,255,255,.2)' : 'rgba(38,51,127,.24)');
+  for (let i = 0; i < 6; i++) form(c, [[48 + 27 * i, 0], [55 + 27 * i, 0], [55 + 27 * i, 3110], [48 + 27 * i, 3110]], i < 3 ? 'rgba(255,226,196,.2)' : 'rgba(30,14,44,.3)');
   form(c, [[8, 3130], [232, 3130], [232, 3200], [8, 3200]], base, sh(0, 0, 150, 0, lit, 1), sh(240, 0, 120, 0, dark, 0.9));
 }, 0.5);
 /** High windows in the wall at the far left end: we only see them when the camera has come round */
 function windows(ctx, put, wallX) {
   const wall = (z0, z1, y0, y1) => [[wallX, y0, z0], [wallX, y0, z1], [wallX, y1, z1], [wallX, y1, z0]];
-  ground(ctx, put, wall(6000, -6000, 0, 4200), '#6a7cce');
+  ground(ctx, put, wall(6000, -6000, 0, 4200), '#3a2147');
   if (put([wallX, 0, 0])[0] < -2600) return;
   for (let i = -5; i <= 5; i++) {
     const Z = 940 * i - 60;
     const bow = Array.from({ length: 13 }, (_, k) => [wallX, 2050 + 290 * Math.sin((Math.PI * k) / 12), Z + 290 * Math.cos((Math.PI * k) / 12)]);
-    ground(ctx, put, [[wallX, 330, Z + 290], ...bow, [wallX, 330, Z - 290]], '#f4f7ff');
-    for (const z of [-100, 100]) ground(ctx, put, wall(Z + z - 9, Z + z + 9, 330, 2300), '#9fb0ee');
-    for (const y of [900, 1480, 2050]) ground(ctx, put, wall(Z - 290, Z + 290, y - 9, y + 9), '#9fb0ee');
+    ground(ctx, put, [[wallX, 330, Z + 290], ...bow, [wallX, 330, Z - 290]], '#ffe6c6');
+    for (const z of [-100, 100]) ground(ctx, put, wall(Z + z - 9, Z + z + 9, 330, 2300), '#8b5d74');
+    for (const y of [900, 1480, 2050]) ground(ctx, put, wall(Z - 290, Z + 290, y - 9, y + 9), '#8b5d74');
   }
 }
 /** Walls, floor, light and columns. wallX = where the wall with the windows stands: when the cards multiply it runs away to the horizon */
 function hall(ctx, put, wallX, columns) {
-  form(ctx, [[-50, -50], [W + 50, -50], [W + 50, H + 50], [-50, H + 50]], DAY.haze, sh(0, put.horizon + 60, 0, -120, '#6476cb', 0.75));
+  form(ctx, [[-50, -50], [W + 50, -50], [W + 50, H + 50], [-50, H + 50]], DAY.haze, sh(0, put.horizon + 60, 0, -120, DAY.roof, 0.85));
   const round = lin(0.35, 1.2, put.a);
   if (round < 1) { // the long wall behind the counters, with niches
     const wall = (x0, x1, y0, y1) => [[x0, y0, -2900], [x1, y0, -2900], [x1, y1, -2900], [x0, y1, -2900]];
-    ground(ctx, put, wall(-4200, 4200, 0, 4200), '#7587d5');
+    ground(ctx, put, wall(-4200, 4200, 0, 4200), '#472950', sh(0, 0, W, 0, '#7d5068', 0.55), sh(0, put.horizon, 0, -60, DAY.roof, 0.8));
     for (let i = -4; i <= 4; i++) {
       const X = 900 * i + 450;
-      ground(ctx, put, [[X - 270, 260, -2900], ...Array.from({ length: 13 }, (_, k) => [X - 270 * Math.cos((Math.PI * k) / 12), 1900 + 270 * Math.sin((Math.PI * k) / 12), -2900]), [X + 270, 260, -2900]], '#8797df');
+      ground(ctx, put, [[X - 270, 260, -2900], ...Array.from({ length: 13 }, (_, k) => [X - 270 * Math.cos((Math.PI * k) / 12), 1900 + 270 * Math.sin((Math.PI * k) / 12), -2900]), [X + 270, 260, -2900]], '#2e1a3c');
     }
   }
   if (put.a > 0.2) windows(ctx, put, wallX);
-  form(ctx, [[-50, put.horizon + 1], [W + 50, put.horizon + 1], [W + 50, H + 50], [-50, H + 50]], '#8494de', sh(0, H + 60, 0, put.horizon + 160, '#6273cb', 0.7));
+  form(ctx, [[-50, put.horizon + 1], [W + 50, put.horizon + 1], [W + 50, H + 50], [-50, H + 50]], '#4d2c52', sh(0, H + 60, 0, put.horizon + 160, '#2a1635', 0.8));
   const TILE = 300;
   ctx.beginPath();
   for (let i = -14; i < 10; i++) {
@@ -121,18 +122,18 @@ function hall(ctx, put, wallX, columns) {
       ctx.closePath();
     }
   }
-  ctx.fillStyle = '#95a5ea';
+  ctx.fillStyle = 'rgba(122,78,112,.42)';
   ctx.fill();
   for (let i = -4; i <= 4; i++) { // the light of the windows on the floor
     const Z = 940 * i - 60;
-    ground(ctx, put, [[wallX + 500, 0, Z + 210], [900, 0, Z + 300], [900, 0, Z - 300], [wallX + 500, 0, Z - 210]], 'rgba(232,239,255,.5)');
+    ground(ctx, put, [[wallX + 500, 0, Z + 210], [900, 0, Z + 300], [900, 0, Z - 300], [wallX + 500, 0, Z - 210]], 'rgba(255,206,164,.5)');
   }
   if (columns <= 0) return;
   const seen = COLUMNS.map(([X, Z]) => ({ X, Z, spot: put([X, 0, Z]) })).filter(({ spot: [x, , k, depth] }) => depth > 700 && x > -300 * k && x < W + 300 * k).sort((a, b) => b.spot[3] - a.spot[3]);
   for (const { Z, spot: [x, y, k] } of seen) ctx.drawImage(columnArt(Math.abs(Z) > 1500 ? 1 : 0), x - 120 * k, y - 3200 * k + 3400 * k * (1 - columns), 240 * k, 3200 * k);
 }
 /** A long shadow on the floor: the light comes from the windows, so all of them run in X */
-const shadow = (ctx, put, X, Z, half, long, a = 0.42) => ground(ctx, put, [[X, 0, Z + half], [X + long, 0, Z + half * 1.25], [X + long, 0, Z - half * 1.25], [X, 0, Z - half]], `rgba(38,51,127,${a})`);
+const shadow = (ctx, put, X, Z, half, long, a = 0.42) => ground(ctx, put, [[X, 0, Z + half], [X + long, 0, Z + half * 1.25], [X + long, 0, Z - half * 1.25], [X, 0, Z - half]], `rgba(24,10,38,${Math.min(0.8, a * 1.7)})`);
 
 // ── a counter ──
 /** The disc with holes, its middle in the origin */
@@ -314,8 +315,8 @@ function crook(ctx, put, t) {
   body((c) => my.armTo(c, look.look, [-4, -752], [282 + push * 0.3, -800 + push], { bend: 1, turn: -1.35, thumb: 1 }));
   ctx.restore();
 }
-function you(ctx, put, t) {
-  const [x, y, k, depth] = put([YOU[0], 0, YOU[1]]);
+function you(ctx, put, t, aside = 0) {
+  const [x, y, k, depth] = put([YOU[0], 0, YOU[1] + aside]);
   if (depth <= NEAR + 20) return;
   personT(ctx, x, y, BODY * k, { ...WHO.you, t, u: 1 - clamp(put.a / (Math.PI / 2)), back: 1, side: 1, nod: 0.12 * Math.sin(t * 1.7), l: 1, r: 0.35 });
 }
@@ -382,7 +383,7 @@ const cardStamp = (fresh, size) => {
   }, share === 1 ? 2 : 2.5);
 };
 const stamp = (ctx, fresh, size) => ctx.drawImage(cardStamp(fresh, size), -CARD.w / 2 - 20, -CARD.h / 2 - 20, CARD.w + 40, CARD.h + 40);
-const RIBBON = '#3f51ad';
+const RIBBON = '#6a4a86';
 /** A card on its ribbon. k = px per unit, twist = how far it is turned on the ribbon in radians, swing = radians it hangs askew */
 function hanging(ctx, x, y, k, { twist = 0, swing = 0, ribbon = 1 }, draw) {
   ctx.save();
@@ -391,7 +392,7 @@ function hanging(ctx, x, y, k, { twist = 0, swing = 0, ribbon = 1 }, draw) {
   if (ribbon > 0) {
     ctx.save();
     ctx.globalAlpha *= ribbon;
-    form(ctx, [[-5 * k, -y - 80], [5 * k, -y - 80], [6 * k, (-CARD.h / 2 + 20) * k], [-6 * k, (-CARD.h / 2 + 20) * k]], RIBBON, sh(-9 * k, 0, 3 * k, 0, '#8fa3f0', 0.7));
+    form(ctx, [[-5 * k, -y - 80], [5 * k, -y - 80], [6 * k, (-CARD.h / 2 + 20) * k], [-6 * k, (-CARD.h / 2 + 20) * k]], RIBBON, sh(-9 * k, 0, 3 * k, 0, '#e0b4c0', 0.7));
     ctx.restore();
   }
   ctx.scale(k * Math.cos(twist), k);
@@ -427,7 +428,7 @@ function field(ctx, put, t, m) {
     const since = t - wave;
     const swing = 0.018 * lean + 0.012 * Math.sin(t * 1.5 + 9 * late);
     const ribbon = i <= 7 ? [0.95, 1, 0.8, 0.6, 0.45, 0.32, 0.22, 0.14, 0.07][i + 1] * out : 0;
-    if (i < 12 && since > 0) { // the old one falls, the new one comes down the ribbon and clicks in
+    if (i < 2 && since > 0) { // in front the old one falls and the new one comes down the ribbon and clicks in. Further back they only turn over: many falling cards made the picture flash
       if (since < 0.75) {
         ctx.save();
         ctx.translate(x + 90 * lean * since * k, y + 1500 * since * since * k);
@@ -441,7 +442,7 @@ function field(ctx, put, t, m) {
       hanging(ctx, x, y - (y + 300) * (1 - come) + 7 * k * ring(since - 0.24, 5, 9), k, { swing: swing + jolt, ribbon }, (c) => {
         stamp(c, true, size);
         const flash = since > 0.22 ? Math.exp(-(since - 0.22) * 6) : 0;
-        if (flash > 0.03) form(c, (q) => q.roundRect(-CARD.w / 2, -CARD.h / 2, CARD.w, CARD.h, 24), `rgba(222,250,255,${0.85 * flash})`);
+        if (flash > 0.03) form(c, (q) => q.roundRect(-CARD.w / 2, -CARD.h / 2, CARD.w, CARD.h, 24), `rgba(222,250,255,${0.3 * flash})`);
       });
     } else {
       const flip = Math.abs(Math.cos(Math.PI * lin(0, 0.24, since)));
@@ -455,7 +456,7 @@ const PHONE = { x: 930, y: 448, size: 1050 };
 const bobbing = (t) => 5 * Math.sin(t * 1.4);
 /** Where its screen stands in the picture after the last press, x, y = the middle: there the light turns into the next picture */
 export const screenAt = (t) => ({ x: PHONE.x, y: PHONE.y + bobbing(t), w: (SCREEN.w * PHONE.size) / 1000, h: (SCREEN.h * PHONE.size) / 1000, corner: (SCREEN.r * PHONE.size) / 1000 });
-const [LATER, INSTALL] = [[94, 250], [70, 118]];
+const [LATER, INSTALL] = [[106, 256], [70, 118]];
 /** The thumb: it waits over LATER, as every evening, and then goes to INSTALL */
 function thumbAt(t, m) {
   const over = s2(lin(m.let - 0.34, m.press - 0.1, t));
@@ -493,16 +494,21 @@ function byDay(ctx, t, m) {
   const more = lin(m.more - 0.1, m.rise + 1.2, t);
   const wallX = mix(FAR_WALL, -30000, c3i(more));
   hall(ctx, put, wallX, 1 - s2(lin(m.more - 0.1, m.more + 0.55, t)));
-  if (t > m.more - 0.02) {
-    field(ctx, put, t, m);
-    return;
-  }
+  const multiplied = t > m.more - 0.02;
+  // the set is pulled out of the picture to the right while the cards spread, and you step aside for the camera
+  const gone = 2600 * c3i(lin(m.more - 0.1, m.more + 0.75, t));
   const { a } = put;
-  shadow(ctx, put, REAL[1], -COUNTER.deep / 2, COUNTER.deep / 2, 330);
-  shadow(ctx, put, REAL[0] - 70, 40, 60, 330, 0.36);
-  shadow(ctx, put, FAKE[1], -THICK / 2, THICK / 2 + 3, 420);
-  shadow(ctx, put, YOU[0], YOU[1], 38, 470);
-  if (a > 0.3) shadow(ctx, put, CROOK[0], CROOK[1] + 16, 52, 300, 0.36);
+  const pulled = Object.assign(([X, Y, Z]) => put([X, Y, Z - gone]), put);
+  if (gone < 2600) {
+    shadows(ctx, pulled, a);
+    theSet(ctx, pulled, t, m, a, multiplied, multiplied ? (X) => X < CARD.at[0] : () => true);
+  }
+  if (!multiplied) return;
+  field(ctx, put, t, m);
+  if (gone < 2600) theSet(ctx, pulled, t, m, a, true, (X) => X >= CARD.at[0]);
+}
+/** The two counters and everybody who stands around them. bare = without the card, only = which things, by their X */
+function theSet(ctx, put, t, m, a, bare, only) {
   const things = [
     [REAL[1], -200, () => realCounter(ctx, put, t)],
     [REAL[0] - 75, 40, () => {
@@ -515,8 +521,9 @@ function byDay(ctx, t, m) {
     }],
     [470, 0, () => fake(ctx, put, t)],
     [FAKE[0] - 85, 40, () => fakePlant(ctx, put)],
-    [...YOU, () => you(ctx, put, t)],
+    [...YOU, () => you(ctx, put, t, 620 * s2(lin(m.fly, m.close, t)))],
     [CARD.at[0], CARD.at[2], () => {
+      if (bare) return;
       const [x, y, k] = put(CARD.at);
       const lag = a - cameraAt(t - 0.16, m).a;
       const heat = c3o(lin(m.crack, m.crack + 0.2, t));
@@ -524,7 +531,14 @@ function byDay(ctx, t, m) {
       halo(ctx, x, y, 210 * k, GOLD.light, 0.32 * lin(m.crack + 0.1, m.crack + 0.5, t), { grain: 0.4 });
     }],
   ];
-  things.map(([X, Z, draw]) => ({ depth: put([X, 0, Z])[3], draw })).sort((one, two) => two.depth - one.depth).forEach(({ depth, draw }) => depth > NEAR && draw());
+  things.filter(([X]) => only(X)).map(([X, Z, draw]) => ({ depth: put([X, 0, Z])[3], draw })).sort((one, two) => two.depth - one.depth).forEach(({ depth, draw }) => depth > NEAR && draw());
+}
+function shadows(ctx, put, a) {
+  shadow(ctx, put, REAL[1], -COUNTER.deep / 2, COUNTER.deep / 2, 330);
+  shadow(ctx, put, REAL[0] - 70, 40, 60, 330, 0.36);
+  shadow(ctx, put, FAKE[1], -THICK / 2, THICK / 2 + 3, 420);
+  shadow(ctx, put, YOU[0], YOU[1], 38, 470);
+  if (a > 0.3) shadow(ctx, put, CROOK[0], CROOK[1] + 16, 52, 300, 0.36);
 }
 export function sceneBadge(ctx, t, s) {
   const m = when(s);
@@ -537,10 +551,11 @@ export function sceneBadge(ctx, t, s) {
     ctx.drawImage(farAway(m), 0, 0, W, H);
     ctx.restore();
   }
-  if (dark > 0) {
+  const dusk = 0.75 * s2(lin(m.fly - 0.1, m.rise + 0.3, t)); // the lights in the hall go down as the cards multiply: white cards on dark marble flashed
+  if (dark > 0 || dusk > 0) {
     ctx.save();
     ctx.globalCompositeOperation = 'multiply';
-    ctx.fillStyle = mixHex('#ffffff', '#27327e', dark);
+    ctx.fillStyle = mixHex(mixHex('#ffffff', '#7468ae', dusk), '#4d54a8', dark);
     ctx.fillRect(-50, -50, W + 100, H + 100);
     ctx.restore();
   }
@@ -554,7 +569,7 @@ export const wheelsToWindows = (next) => ({
   dur: 0.82,
   fn(ctx, u, before, after, t, s) {
     after(ctx);
-    lockWithout(ctx, t, s, 1900 * c3i(u * 1.12));
+    lockWithout(ctx, t, s, 2600 * c3i(u));
     const put = cameraAt(t, when(next));
     const six = 1 - lin(0.3, 0.75, u);
     wheelsThatStay(t, s).forEach(({ i, x, y, size, angle }, n) => {
@@ -563,9 +578,12 @@ export const wheelsToWindows = (next) => ({
       const goalSize = (DISC.r * k) / [390, 286][n];
       const now = size * (goalSize / size) ** go * (1 + 0.05 * Math.sin(Math.PI * Math.min(1, u * 3)));
       const [px, py] = [mix(x, goalX, go), mix(y, goalY, go) - 70 * Math.sin(Math.PI * go)];
+      ctx.save();
+      ctx.globalAlpha *= 1 - lin(0.88, 1, u); // its teeth stick out behind the grille until the very end
       wheel(ctx, i, px, py, now, angle + (n ? -1 : 1) * 2.4 * go);
       if (!n) scaled(ctx, px, py, now, (c) => sixOnWheel(c, t, 1, Math.round(8 * six) / 8));
-      const cover = s2(lin(0.62, 1, u));
+      ctx.restore();
+      const cover = s2(lin(0.62, 0.9, u));
       if (cover > 0) scaled(ctx, px, py, 1, (c) => grille(c, mix(0, DISC.r * k, cover)));
     });
     if (u >= 0.12) return;

@@ -53,7 +53,7 @@ export function fence(ctx, S, { up = () => 1, rails = 1 } = {}) {
 }
 
 // ── the bed ──
-const BED = { head: -1.1, foot: 1.05, near: 0.35, far: 1.3, low: 0.27, deck: 0.44, top: 0.6 }; // metres
+export const BED = { head: -1.1, foot: 1.05, near: 0.35, far: 1.3, low: 0.27, deck: 0.44, top: 0.6 }; // metres
 const PATCHES = ['#33449f', '#7286d8', '#222c76', '#b3bff3', '#44358c', '#4d62c2', '#d3dbfb', '#5d4aa3'];
 /** A point on the quilt, u 0 = at your hands … 1 = at the foot of the bed, v 0 = its hem on our side … 1 = the far side */
 const quiltAt = (u, v) => {
@@ -112,10 +112,10 @@ export function nightcap(c, swing) {
   const band = [[63, -60], [34, -46], [4, -34], [-28, -20], [-66, -6], [-62, 20], [-26, 6], [6, -8], [38, -20], [66, -34]];
   form(c, (q) => blob(q, band), '#fbd980', sh(-66, 26, -20, -6, NIGHTCAP.dark, 0.55), sh(70, -64, 32, -36, '#fff6d8', 0.9));
 }
-const LEAN = -0.74;
-const HAND = [[200, -560, 0.1], [172, -548, 0.1]]; // where personS({ arms: 'carry' }) has its hands
+export const LEAN = -0.74;
+export const HAND = [[200, -560, 0.1], [172, -548, 0.1]]; // where personS({ arms: 'carry' }) has its hands
 const MIDDLE = (BED.near + BED.far) / 2;
-const HIP = [-0.22, 0.74, MIDDLE]; // where you sit
+export const HIP = [-0.22, 0.74, MIDDLE]; // where you sit
 /** Headboard, mattress and pillow. at(x, y, z) → screen, so that the bed can also change its shape */
 export function bedBehind(ctx, S, at = (...point) => spot(S, ...point)) {
   const quad = (points, colour, ...steps) => form(ctx, points.map((point) => at(...point)), colour, ...steps);
@@ -200,6 +200,11 @@ export function counting({ first, hiding, past }) {
   const apex = steps.map((step) => first + step * pace);
   return { apex, turned: apex.map((second, i) => Math.max(hiding + (i === 2 ? 0.13 : 0), second + 0.55)) };
 }
+/** Your head follows the sheep that is above the fence, and so does the tip of the cap */
+export const following = (t, apex) => {
+  const last = apex.findLast((second) => second < t + 0.3) ?? apex[0];
+  return { nod: Math.sin(Math.PI * lin(last - 0.3, last + 0.32, t)), swing: 0.6 * Math.sin(Math.PI * 2 * lin(last - 0.2, last + 0.6, t)) };
+};
 export const NEAR = 1.7; // grass closer to the lens than the bed's place plus this stands in front of it
 /** when = { first, hiding, past, life } in seconds: the first sheep is above the fence, 2 and 3 turn to gold, the camera draws back and gold runs over the sky, all of it is gold */
 export function meadow(ctx, t, when) {
@@ -222,7 +227,6 @@ export function meadow(ctx, t, when) {
   const { apex, turned } = counting(when);
   const list = apex.map((second, i) => i).sort((a, b) => Number(STAY.includes(b + 1)) - Number(STAY.includes(a + 1))); // the ones in the air are behind the others
   for (const i of list) counted(ctx, S, t, i + 1, apex[i], { turned: turned[i] });
-  const last = apex.findLast((second) => second < t + 0.3) ?? apex[0];
-  bed(ctx, S, t, { still, nod: Math.sin(Math.PI * lin(last - 0.3, last + 0.32, t)), swing: 0.6 * Math.sin(Math.PI * 2 * lin(last - 0.2, last + 0.6, t)) });
+  bed(ctx, S, t, { still, ...following(t, apex) });
   tufts(ctx, S, t, { far: view.d + NEAR });
 }

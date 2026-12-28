@@ -49,9 +49,9 @@ function sky(ctx) {
 }
 /** The address bar. At u = 0 it is the pale round end of the arm of the chair, at u = 1 a wall of light */
 function bar(ctx, { x, y, w, h, r }, u) {
-  if (u > 0) for (const share of [0.12, 0.37, 0.63, 0.88]) halo(ctx, x + w * share, y + h / 2, h * 2.7, '#a9bdff', 0.66 * u, { flat: 0.66, grain: 0.5 });
+  if (u > 0) for (const share of [0.12, 0.37, 0.63, 0.88]) halo(ctx, x + w * share, y + h / 2, h * 2.2, '#8ea6f6', 0.44 * u, { flat: 0.6, grain: 0.5 });
   const step = Math.round(12 * u) / 12;
-  form(ctx, (c) => c.roundRect(x, y, w, h, r), mixHex('#efe6d8', '#fbfaf2', step), sh(0, y - h * 0.2, 0, y + h * 0.9, '#fffdf4', 1), sh(0, y + h * 1.12, 0, y + h * 0.7, mixHex('#dccbd9', '#b4c3f6', step), 0.8));
+  form(ctx, (c) => c.roundRect(x, y, w, h, r), mixHex('#efe6d8', '#f1efe9', step), sh(0, y - h * 0.2, 0, y + h * 0.7, '#fffdf4', 1), sh(0, y + h * 1.12, 0, y + h * 0.55, mixHex('#dccbd9', '#93a4e2', step), 0.85));
   if (u <= 0) return;
   ctx.save();
   ctx.globalAlpha *= u;
@@ -62,8 +62,8 @@ function bar(ctx, { x, y, w, h, r }, u) {
   ctx.stroke();
   ctx.restore();
 }
-/** The letters somebody types into it, with the blinking cursor */
-function address(ctx, t, m, mirrored = false) {
+/** The letters somebody types into it. No blinking cursor: that one belongs to the last picture of the film */
+function address(ctx, t, m) {
   const style = { size: TEXT.size, font: 'serif' };
   const count = Math.floor(lin(m.types, m.types + 0.95, t) * ADDRESS.length + 1e-6);
   const text = ADDRESS.slice(0, count);
@@ -73,9 +73,7 @@ function address(ctx, t, m, mirrored = false) {
     type(ctx, old, TEXT.x, TEXT.y, { ...style, color: '#131b52' });
     type(ctx, text.at(-1), TEXT.x + widthOf(ctx, old, style), TEXT.y + 10 * young, { ...style, color: '#131b52', a: 1 - 0.5 * young });
   }
-  if (!count) type(ctx, 'Search or type an address', TEXT.x + 34, TEXT.y - 30, { size: 62, font: 'sans', weight: 400, color: '#a9b2d8' });
-  const typing = count > 0 && count < ADDRESS.length;
-  if (!mirrored && (typing || (t * 1.7) % 1 < 0.55)) form(ctx, (c) => c.roundRect(TEXT.x + widthOf(ctx, text, style) + 10, TEXT.y - 118, 7, 142, 3), '#2450b8');
+  if (!count) type(ctx, 'Search or type an address', TEXT.x + 34, TEXT.y - 30, { size: 62, font: 'sans', weight: 400, color: '#a9b2d8', a: lin(m.street + 0.5, m.street + 0.9, t) * (1 - lin(m.types - 0.2, m.types + 0.02, t)) });
 }
 /** Wet paving stones, in front of them the kerb and the road */
 const paving = () => art('wet paving', 2300, 420, (c) => {
@@ -111,7 +109,7 @@ function pavement(ctx, u, mirror) {
   ctx.scale(1, -0.86);
   mirror(ctx);
   ctx.restore();
-  form(ctx, [[-300, GROUND - 2], [W + 300, GROUND - 2], [W + 300, H + 300], [-300, H + 300]], null, sh(0, H + 10, 0, GROUND + 90, '#0e1343', 0.94), sh(0, GROUND - 20, 0, GROUND + 330, '#7f97f2', 0.3 * u));
+  form(ctx, [[-300, GROUND - 2], [W + 300, GROUND - 2], [W + 300, H + 300], [-300, H + 300]], null, sh(0, H + 10, 0, GROUND + 90, '#0e1343', 0.94), sh(0, GROUND - 20, 0, GROUND + 260, '#7f97f2', 0.2 * u));
   ctx.drawImage(paving(), -190, GROUND, 2300, 420);
   ctx.restore();
 }
@@ -426,8 +424,7 @@ function street(ctx, t, m, { rise = 1, glow = 1, dark = 1, turn = 0, at = BAR } 
     c.save();
     c.translate(0, low / 0.86);
     form(c, [[-300, 0], [W + 300, 0], [W + 300, GROUND], [-300, GROUND]], '#232c78');
-    bar(c, at, glow);
-    if (glow >= 1) address(c, t, m, true);
+    bar(c, at, glow); // without its letters: they would lie right under the subtitles
     c.restore();
   });
   form(ctx, [[BAR.x + 60, BAR.y + BAR.h - 4], [BAR.x + BAR.w - 60, BAR.y + BAR.h - 4], [BAR.x + BAR.w - 40, GROUND + 6], [BAR.x + 40, GROUND + 6]], '#0f1545', sh(0, GROUND + 20, 0, BAR.y + BAR.h, '#4454a8', 0.6));
@@ -483,6 +480,9 @@ export function sceneLock(ctx, t, s) {
     street(c, t, m, { turn });
     you(c, t, m);
   });
+  chainInFront(ctx, t, m);
+}
+function chainInFront(ctx, t, m) {
   const gone = 1 - lin(m.turn, m.turn + 0.45, t);
   if (gone > 0) ctx.drawImage(chain(), -190, 868 + 330 * (1 - gone) + 260 * (1 - s2(lin(m.street + 0.1, m.street + 0.8, t))), 2300, 300);
 }
@@ -506,15 +506,17 @@ export const armToBar = (next) => ({
     if (night > 0) {
       ctx.save();
       ctx.globalCompositeOperation = 'multiply';
-      ctx.fillStyle = mixHex('#ffffff', '#1b2466', night);
+      ctx.fillStyle = mixHex('#ffffff', '#5664ba', night); // dusk, never black: the bar would flash in it
       ctx.fillRect(-50, -50, W + 100, H + 100);
       ctx.restore();
     }
     const size = { w: (x1 - x0) * zoom, h: mix((SLAB.y[1] - SLAB.y[0]) * zoom, BAR.h, go) };
     street(ctx, t, m, {
-      rise: q4(lin(0.42, 1, u)), glow: s2(lin(0.4, 0.95, u)), dark: s2(lin(0.45, 0.72, u)),
+      rise: 1 - (1 - lin(0.4, 1, u)) ** 2.6, glow: s2(lin(0.3, 0.95, u)), dark: s2(lin(0.4, 0.72, u)),
       at: { x: x - size.w / 2, y: y - size.h / 2, ...size, r: mix(12 * zoom, BAR.r, go) },
     });
+    you(ctx, t, m);
+    chainInFront(ctx, t, m);
   },
 });
 export const lockShots = (out) => [{ id: '3.26', draw: sceneLock, out }];
