@@ -70,14 +70,15 @@ function listener(ctx, cam, who, { x: X, z, h }, t, { lean = 1, wave = 0, walk =
     arm(c, who.look, [98 - 10 * lean, -768], beckon, { bend: -1, rim: -1, lit: 0.35, turn: wave > 0.1 ? -1.1 + 0.55 * Math.sin(t * 9) : 1.5 });
   });
 }
-const yourX = (t, m) => mix(2.6, 0.36, s2(lin(m.way + 0.05, m.stays - 0.05, t)));
+const FAR = 4.3; // outside of the picture on the right
+const yourX = (t, m) => { const v = lin(m.way - 0.45, m.stays - 0.05, t); return mix(FAR, 0.36, 0.45 * v + 0.55 * (1 - (1 - v) ** 2)); }; // you come in walking and slow down at the wall
 function people(ctx, cam, t, m) {
   const wave = s2(lin(m.way - 0.35, m.way, t)) * (1 - s2(lin(m.way + 0.95, m.way + 1.3, t)));
   const settle = s2(lin(m.a + 0.1, m.role - 0.1, t));
   listener(ctx, cam, WHO.goenka, { ...HIM, x: mix(0.52, 0.42, settle) }, t, { lean: 0.35 + 0.65 * settle - 0.2 * wave, wave });
-  if (t > m.way) {
+  if (t > m.way - 0.45) {
     const x = yourX(t, m);
-    const gone = 2.6 - x;
+    const gone = FAR - x;
     const moving = 1 - s2(lin(m.stays - 0.35, m.stays, t));
     listener(ctx, cam, WHO.you, { ...YOU, x }, t, { lean: s2(lin(m.stays - 0.4, m.stays + 0.35, t)), walk: { ph: gone / (STRIDE * YOU.h), amp: 0.9 * moving } });
   }
@@ -135,8 +136,8 @@ function dust(ctx, t) {
 const lerpQuad = (a, b, u) => a.map((p, i) => [mix(p[0], b[i][0], u), mix(p[1], b[i][1], u)]);
 const cropOf = (clip) => [CARD.x, CARD.y, CARD.w, CARD.h].map((v) => (v * clip.width) / W);
 /** The picture in the lit frame changes behind its own light: the first one goes into the light, the second comes out of it. Never both at once */
-function lampChange(ctx, quad, u, first, second) {
-  const light = s2(lin(0.16, 0.44, u)) * (1 - s2(lin(0.5, 0.8, u)));
+function lampChange(ctx, quad, u, first, second, up = [0.16, 0.44]) {
+  const light = s2(lin(...up, u))* (1 - s2(lin(0.5, 0.8, u)));
   (u < 0.47 ? first : second)(ctx);
   if (light <= 0) return;
   inside(ctx, quad, (c) => {
@@ -149,8 +150,8 @@ export const wallToCard = way(0.55, 0.95, (ctx, u, { before, after, t, s }) => {
   if (u >= 1) return after(ctx);
   const m = when(s);
   const cam = push(t, m);
-  const e = q4(lin(0.02, 0.94, u));
-  const empty = s2(lin(0, 0.5, u));
+  const e = q4(lin(0.26, 0.94, u));
+  const empty = s2(lin(0, 0.36, u));
   before(ctx);
   ctx.save();
   ctx.globalAlpha *= empty;
@@ -159,7 +160,14 @@ export const wallToCard = way(0.55, 0.95, (ctx, u, { before, after, t, s }) => {
   const quad = lerpQuad(wallQuad(cam), cardQuad, e);
   frame(ctx, quad, s2(lin(0.3, 0.9, u)));
   const clip = sheet(3, after);
-  lampChange(ctx, quad, u, (c) => onWallQuad(c, wallPicture(), quad), (c) => onWallQuad(c, clip, quad, { crop: cropOf(clip) }));
+  lampChange(ctx, quad, u, (c) => { // the wall gets so bright that the two in front of it are lost in the light
+    onWallQuad(c, wallPicture(), quad);
+    if (u >= 0.36) return;
+    c.save();
+    c.globalAlpha *= 1 - s2(lin(0.24, 0.36, u));
+    people(c, cam, t, m);
+    c.restore();
+  }, (c) => onWallQuad(c, clip, quad, { crop: cropOf(clip) }), [0.02, 0.3]);
   if (u > 0.86) { ctx.save(); ctx.globalAlpha *= s2(lin(0.86, 1, u)); ctx.drawImage(clip, 0, 0); ctx.restore(); }
   return null;
 });

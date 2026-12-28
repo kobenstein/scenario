@@ -4,8 +4,8 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { line } from './line.mjs';
 import { stringAt, whenEar } from './s4b_ear.mjs';
-import { camera, gloom, onQuad, sheet, through, way } from './s4b_parts.mjs';
-import { ovalPts, RATIO, scan } from './scan.mjs';
+import { camera, gloom, inside, onQuad, sheet, through, way } from './s4b_parts.mjs';
+import { scan } from './scan.mjs';
 
 const when = (s) => {
   const w = (phrase) => s.T.G(phrase, 0, s.r('4.46') - 0.05);
@@ -15,7 +15,7 @@ const when = (s) => {
 // ── the place, metres: a bench with a lamp low on the left. Both spools stand upright, their axles point at us ──
 const LAMP = [-2.6, 0.25, 1.5];
 const WALL = -3.1;
-export const SPOOLS = [{ x: -1.18, y: 1.12, z: 0.35, r: 1.02 }, { x: 2.05, y: 1.12, z: -0.95, r: 1.02 }];
+const SPOOLS = [{ x: -1.18, y: 1.12, z: 0.35, r: 1.02 }, { x: 2.05, y: 1.12, z: -0.95, r: 1.02 }];
 const view = (t, m) => { const u = lin(m.a - 0.6, m.e + 0.7, t); return camera({ eye: [mix(-0.64, -0.14, u), mix(0.7, 0.76, u), mix(3.45, 3.12, u)], at: [0.42, 1.12, -0.5], f: 1230, cx: 960, cy: 548 }); };
 const ringOf = ({ x, y, z }, r, count = 60) => Array.from({ length: count }, (_, i) => { const a = -Math.PI / 2 + (i / count) * 2 * Math.PI; return [x + r * Math.cos(a), y - r * Math.sin(a), z]; });
 /** Radians the spools have turned: backwards, so against the clock */
@@ -133,24 +133,37 @@ function lampOn(c, cam) {
 }
 const DUST = memo('4b reels dust', () => { const random = prng(4601); return Array.from({ length: 26 }, () => ({ x: random() * W, y: random() * 900, r: 1.2 + 2.6 * random(), p: random() * 7 })); });
 
-export function reelScene(ctx, t, s, { bare = 0 } = {}) {
+/** One wheel alone, without its stand, in the middle of the picture, for the way to the tents. Returns where the middle of its rim really is, and its half width and height on the screen */
+export function wheelAlone(ctx, i, t, s) {
+  const m = when(s);
+  const cam = view(t, m);
+  const rim = cam.outline(ringOf(SPOOLS[i], SPOOLS[i].r * 1.01));
+  const [xs, ys] = [0, 1].map((k) => rim.map((p) => p[k]));
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const at = { x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: (x1 - x0) / 2, h: (y1 - y0) / 2 };
+  ctx.save();
+  ctx.translate(W / 2 - at.x, H / 2 - at.y);
+  inside(ctx, rim, (c) => spool(c, cam, SPOOLS[i], FULL[i] + [-0.01, 0.01][i] * (t - m.a), t, m));
+  ctx.restore();
+  return at;
+}
+/** The glowing tape as it runs in this moment, from = how much of it has already run off */
+export const tapeLine = (ctx, t, s, from = 0) => line(ctx, tapeAt(view(t, when(s))), { t: -t, w: 7, glow: 0.9, alive: 1, shiver: 1.2, from });
+export function reelScene(ctx, t, s, { bare = 0, wheels = 1 } = {}) {
   const m = when(s);
   const cam = view(t, m);
   place(ctx, cam);
   shadows(ctx, cam, t, m);
   bench(ctx, cam);
-  spool(ctx, cam, SPOOLS[1], FULL[1] + 0.01 * (t - m.a), t, m);
+  if (wheels) spool(ctx, cam, SPOOLS[1], FULL[1] + 0.01 * (t - m.a), t, m);
   film(ctx, cam, t, m);
-  spool(ctx, cam, SPOOLS[0], FULL[0] - 0.01 * (t - m.a), t, m);
-  if (!bare) line(ctx, tapeAt(cam), { t: -t, w: 7, glow: 0.9, alive: 1, shiver: 1.2 });
+  if (wheels) spool(ctx, cam, SPOOLS[0], FULL[0] - 0.01 * (t - m.a), t, m);
+  if (!bare) tapeLine(ctx, t, s);
   lampOn(ctx, cam);
   for (const { x, y, r, p } of DUST) form(ctx, (c) => c.arc(x + 20 * Math.sin(t * 0.7 + p), y - 14 * Math.sin(t * 0.4 + p), r, 0, 7), rgba('#ffd9a0', 0.28));
   gloom(ctx, 760, 620, { a: 0.4, near: 620, far: 1500, tone: '#5a2f3a' });
   words(ctx, t, [{ w: 'OLD', t: m.listening + 0.05, e: m.listening + 0.3 }, { w: 'SCANS', t: m.past - 0.25, e: m.past + 0.1 }], 1000, 176, { size: 130, dur: 0.35, color: '#ffe9c8' });
 }
-/** Both front rims on the screen, for the way to the tents */
-export const rimsAt = (t, m) => { const cam = view(t, m); return SPOOLS.map((one) => cam.outline(ringOf(one, one.r)).slice(0, 60)); };
-export const whenReels = when;
 
 // ── 4.45 ⇒ 4.46: the line stretches to both sides and lays itself round the spools. The new place opens along the line ──
 export const stringToTape = way(0.5, 1.15, (ctx, u, { before, after, t, s, next }) => {
@@ -179,5 +192,3 @@ export const stringToTape = way(0.5, 1.15, (ctx, u, { before, after, t, s, next 
   line(ctx, now, { t, w: 7.5, glow: 1, alive: 1 });
   return null;
 });
-export const shareOfOval = RATIO;
-export { ovalPts };

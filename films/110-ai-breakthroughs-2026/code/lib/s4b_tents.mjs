@@ -4,9 +4,8 @@ import {
   art, blob, circlePts, clamp, flatLook, form, H, halo, lin, limb, memo, mix, osc, personF, plate, prng, q4, rgba, s2, scaled, sh, W, words,
 } from '../../../../bausatz/index.mjs';
 import { line } from './line.mjs';
-import { AMBER } from './look.mjs';
 import { blade, camera, gloom, sheet, way } from './s4b_parts.mjs';
-import { reelScene, rimsAt, whenReels } from './s4b_reels.mjs';
+import { reelScene, tapeLine, wheelAlone } from './s4b_reels.mjs';
 
 const when = (s) => {
   const w = (phrase, row) => s.T.G(phrase, 0, s.r(row) - 0.05);
@@ -48,13 +47,14 @@ const firs = (depth) => art(`4b firs ${depth}`, 3400, 760, (c) => {
 }, 0.7);
 
 /** One tent, metres, middle of its front edge at 0, up is −y. lit 0..1, awake 0..1 = somebody sits upright inside, snore = its sides go in and out */
-function tent(c, i, { lit = 0, awake = 0, snore = 0, feet = 0, t = 0 }) {
+function tent(c, i, { lit = 0, awake = 0, snore = 0, open = true, feet = 0, t = 0 }) {
   const [base, edge, dark] = TONES[i % 5];
   const [w, h] = [TENT.w / 2 + 0.03 * snore, TENT.h + 0.035 * snore];
   const dome = (q) => { q.moveTo(-w, 0); q.bezierCurveTo(-w * 1.04, -h * 0.75, -w * 0.5, -h, 0, -h); q.bezierCurveTo(w * 0.5, -h, w * 1.04, -h * 0.75, w, 0); q.closePath(); };
   form(c, dome, lit > 0.02 ? mixTone(base, '#ffb765', lit) : base, sh(w * 1.1, -h * 0.9, w * 0.1, -h * 0.4, edge, 0.85 * (1 - 0.6 * lit)), sh(-w * 1.05, -0.1, -w * 0.2, -h * 0.5, dark, 0.85 * (1 - lit)));
   if (lit > 0.02) { c.save(); c.beginPath(); dome(c); c.clip(); halo(c, 0, -h * 0.45, 1.15, '#fff0bd', 0.85 * lit, { grain: 0.25 }); c.restore(); }
   for (const k of [-0.62, 0.62]) form(c, limb([[k * w, 0], [k * w * 0.86, -h * 0.55], [k * 0.28 * w, -h * 0.97]], [0.012, 0.012, 0.01], 12), dark);
+  if (!open) return;
   // its round entrance
   const door = circlePts(0, -h * 0.4, 0.5, 40);
   form(c, circlePts(0, -h * 0.4, 0.555, 40), edge, sh(-0.6, -0.2, 0.2, -0.9, base, 0.9));
@@ -69,7 +69,7 @@ function tent(c, i, { lit = 0, awake = 0, snore = 0, feet = 0, t = 0 }) {
     form(c, (q) => blob(q, [[-0.4, 0.2], [-0.36, -0.12 + y * 0.6], [0, -0.2 + y * 0.6], [0.36, -0.12 + y * 0.6], [0.4, 0.2]]), '#5d3530', sh(0.4, -0.3, 0, 0, '#c9824c', 0.5));
   }
   c.restore();
-  if (feet) for (const [dx, tilt] of [[-0.13, -0.16], [0.11, 0.2]]) scaled(c, dx, -0.13, 1, (q) => { // two socks look out
+  if (feet) for (const [dx, tilt] of [[-0.13, -0.16], [0.11, 0.2]]) scaled(c, dx * mix(0.5, 1, feet), -0.13 * feet, Math.max(0.01, feet), (q) => { // two socks look out
     q.rotate(tilt + 0.09 * Math.sin(t * 1.9 + i));
     form(q, (p) => blob(p, [[-0.075, 0.06, 1], [-0.085, -0.12], [-0.03, -0.24], [0.05, -0.23], [0.08, -0.1], [0.07, 0.06, 1]]), ['#e6d9c0', '#d98f93', '#9cc6d8', '#e6d9c0', '#d9c06a'][i % 5], sh(0.1, -0.2, -0.03, -0.05, '#ffffff', 0.7));
     form(q, [[-0.08, -0.02], [0.075, -0.02], [0.074, 0.02], [-0.079, 0.02]], '#a35b6a');
@@ -120,7 +120,8 @@ function groundOf(c, cam, rise) {
   const far = cam.put([0, 0, -220])[1];
   form(c, [[-90, far], [W + 90, far], [W + 90, H + 90], [-90, H + 90]], '#143642', sh(1500, far - 40, 1100, H, '#4f8f86', 0.55 * (1 - 0.6 * rise)), sh(200, H + 60, 700, 600, '#071722', 0.7));
 }
-export function campScene(ctx, t, s, { bare = 0 } = {}) {
+/** landed = 0 while the two wheels are still on their way: the first two tents have no entrance yet; then the socks come out, 0 … 1 */
+export function campScene(ctx, t, s, { landed = 1 } = {}) {
   const m = when(s);
   const { rise, ...where } = pose(t, m);
   const cam = camera(where);
@@ -133,29 +134,24 @@ export function campScene(ctx, t, s, { bare = 0 } = {}) {
   halo(ctx, mx, my, 330, '#bfeadd', 0.5, { grain: 0.2 });
   form(ctx, circlePts(mx, my, 54, 40), '#eefff4', sh(mx - 70, my + 50, mx, my, '#9fcfc8', 0.8));
   groundOf(ctx, cam, rise);
-  const wood = 1 - s2(lin(0.12, 0.42, rise));
-  if (wood > 0) {
-    ctx.save();
-    ctx.globalAlpha *= wood;
-    for (const depth of [0, 1, 2]) ctx.drawImage(firs(depth), -260 - where.along * [260, 430, 680][depth], horizon - [470, 520, 560][depth] + drop * 0.4 + 30, 3400 * 0.9, 760 * 0.76);
-    ctx.restore();
-  }
+  const wood = 1 - s2(lin(0.05, 0.4, rise)); // seen from higher and higher up, the firs get shorter and shorter
+  const HIGH = 760 * 0.76;
+  if (wood > 0.01) for (const depth of [0, 1, 2]) ctx.drawImage(firs(depth), -260 - where.along * [260, 430, 680][depth], horizon - [470, 520, 560][depth] + drop * 0.4 * wood + 30 + HIGH * (1 - wood), 3400 * 0.9, HIGH * wood);
   const listens = lin(m.a + 0.35, m.heard - 0.1, t);
   const alarm = s2(lin(m.wasnt - 0.05, m.wasnt + 0.18, t));
-  // the many: they come out of the dark as the wood stays below
-  const many = s2(lin(0.06, 0.34, rise));
-  if (many > 0) {
+  // the many: they are pitched one after the other while we rise
+  if (rise > 0.02) {
     ctx.save();
-    ctx.globalAlpha *= many;
     for (const { row, k, x, z, tone, p } of CAMP) {
-      if (!row) continue;
+      const pitched = s2(lin(0, 0.12, rise - 0.03 - 0.16 * p));
+      if (!row || pitched <= 0) continue;
       const [sx, sy, scale, depth] = cam.put([x, 0, z]);
       if (depth < 1 || sx < -160 || sx > W + 160 || sy > H + 160) continue;
       const lit = isLit(row, k);
       const size = scale / 100;
       if (size < 0.02) continue;
       const on = lit ? s2(lin(0, 0.3, t - (m.b + 0.1 + 0.075 * row * 0.55 + 0.25 * p))) : 0; // one after the other, row by row
-      const flat = mix(1, 0.82, rise);
+      const flat = mix(1, 0.82, rise) * pitched;
       if (on < 1) ctx.drawImage(small(tone, 0), sx - 150 * size, sy - 200 * size * flat, 300 * size, 230 * size * flat);
       if (on > 0) { ctx.save(); ctx.globalAlpha *= on * (0.94 + 0.06 * Math.sin(t * 2 + p * 9)); ctx.drawImage(small(tone, 1), sx - 150 * size, sy - 200 * size * flat, 300 * size, 230 * size * flat); ctx.restore(); }
     }
@@ -171,7 +167,8 @@ export function campScene(ctx, t, s, { bare = 0 } = {}) {
     scaled(ctx, sx, sy, k, (c) => {
       form(c, (q) => q.ellipse(-0.45, 0.02, 1.5, 0.13, 0, 0, 7), rgba('#040d16', 0.6));
       if (lit > 0) halo(c, 0, 0.1, 1.9, '#ffbf6a', 0.6 * lit, { flat: 0.24, grain: 0.3 });
-      if (!(bare && (i === 0 || i === 1))) tent(c, (((i % 5) + 5) % 5), { lit, awake: lit > 0 ? s2(lin(m.wasnt + 0.12, m.wasnt + 0.4, i === 4 ? t : t - (m.b + 0.4 - m.wasnt))) : 0, snore: lit > 0.5 ? 0 : snore, feet: lit < 0.5, t });
+      const opened = i === 0 || i === 1 ? landed : 1;
+      tent(c, (((i % 5) + 5) % 5), { lit, awake: lit > 0 ? s2(lin(m.wasnt + 0.12, m.wasnt + 0.4, i === 4 ? t : t - (m.b + 0.4 - m.wasnt))) : 0, snore: lit > 0.5 ? 0 : snore, open: opened > 0, feet: lit < 0.5 ? opened : 0, t });
     });
   }
   // the line sneaks along in front of them, close to the ground, stops at every entrance and listens
@@ -234,12 +231,12 @@ export const reelsToTents = way(0.14, 1.15, (ctx, u, { before, after, t, s, next
   if (u >= 1) return after(ctx);
   const m = when(next);
   const cam = camera(pose(t, m));
-  const rims = rimsAt(t, whenReels(s));
-  const go = q4(lin(0.02, 0.8, u));
+  const LAND = 0.78;
+  const go = q4(lin(0.02, LAND, u));
   const night = s2(lin(0.12, 0.62, u));
-  ctx.drawImage(sheet(2, (c) => reelScene(c, t, s)), 0, 0);
+  reelScene(ctx, t, s, { bare: 1, wheels: 0 });
   if (night > 0) { // the night comes up from the ground like a tent that is pitched
-    const now = sheet(3, after);
+    const now = sheet(3, (c) => campScene(c, t, next, { landed: u < LAND ? 0 : 0.02 + 0.98 * s2(lin(LAND, 0.98, u)) }));
     const top = mix(H + 40, -520, night);
     ctx.save();
     ctx.beginPath();
@@ -251,24 +248,30 @@ export const reelsToTents = way(0.14, 1.15, (ctx, u, { before, after, t, s, next
     ctx.drawImage(now, 0, 0);
     ctx.restore();
   }
-  for (const i of [0, 1]) {
+  if (u < LAND) for (const i of [1, 0]) { // the wheels themselves fly over, turning on; the dark opens from the hub outwards, then the rim takes the colour of the tent
     const [x, y, k] = cam.put([tentX(i), TENT.h * 0.4, 0]);
-    const door = circlePts(x, y, 0.5 * k, 60);
-    const from = rims[i].length === 60 ? rims[i] : door;
-    const ring = from.map((p, j) => [mix(p[0], door[j][0], go), mix(p[1], door[j][1], go)]);
-    const fade = 1 - s2(lin(0.78, 1, u));
-    const inner = ring.map(([px, py]) => { const [mx, my] = [mix(from.reduce((a, p) => a + p[0], 0) / 60, x, go), mix(from.reduce((a, p) => a + p[1], 0) / 60, y, go)]; return [mix(mx, px, 0.87), mix(my, py, 0.87)]; });
+    let at;
+    const wheel = sheet(i, (c) => { at = wheelAlone(c, i, t, s); });
+    const [w, h] = [mix(at.w, 0.555 * k, go), mix(at.h, 0.555 * k, go)];
     ctx.save();
-    ctx.globalAlpha *= fade * s2(lin(0, 0.1, u));
-    form(ctx, ring, mixTone('#8f4a28', TONES[i][1], go), sh(ring[45][0], ring[45][1], ring[15][0], ring[15][1], '#ffcf8c', 0.7 * (1 - go)));
-    form(ctx, inner, mixTone('#24161d', '#0a1822', go));
-    const [mx, my] = [0, 1].map((k2) => ring.reduce((sum, p) => sum + p[k2], 0) / 60);
-    const spokes = 1 - s2(lin(0.3, 0.62, u));
-    if (spokes > 0) form(ctx, circlePts(mx, my, mix(66, 20, go) * (i ? 0.62 : 1), 24), rgba('#d18a4a', spokes));
-    if (spokes > 0) { ctx.globalAlpha *= spokes; for (let j = 0; j < 6; j++) { const p = inner[(j * 10 + Math.floor(u * 40)) % 60]; form(ctx, limb([[mx, my], p], [16 * (1 - 0.6 * go), 10 * (1 - 0.6 * go)], 6), '#8f4a28'); } }
+    ctx.translate(mix(at.x, x, go), mix(at.y, y, go));
+    ctx.save();
+    ctx.scale(w / at.w, h / at.h);
+    ctx.drawImage(wheel, -W / 2, -H / 2);
+    ctx.restore();
+    const dark = s2(lin(0.3, 0.66, u));
+    if (dark > 0) form(ctx, (c) => c.ellipse(0, 0, 0.9 * w * dark, 0.9 * h * dark, 0, 0, 7), '#0a1822');
+    const dyed = lin(0.44, 0.74, u);
+    if (dyed > 0) {
+      ctx.lineWidth = 0.12 * (w + h) / 2;
+      ctx.strokeStyle = TONES[i][1];
+      ctx.beginPath();
+      if (dyed >= 1) ctx.ellipse(0, 0, 0.95 * w, 0.95 * h, 0, 0, 7);
+      else ctx.ellipse(0, 0, 0.95 * w, 0.95 * h, 0, Math.PI / 2 - Math.PI * dyed, Math.PI / 2 + Math.PI * dyed);
+      ctx.stroke();
+    }
     ctx.restore();
   }
+  if (u < 0.4) tapeLine(ctx, t, s, s2(lin(0.02, 0.34, u))); // the tape has run off
   return null;
 });
-export const AMBERS = AMBER;
-export const breathe = (t) => osc(t, 1, 0);

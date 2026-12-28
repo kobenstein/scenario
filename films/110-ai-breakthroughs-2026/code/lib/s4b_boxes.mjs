@@ -90,7 +90,7 @@ function lamp(c, cam, i, t, m) {
 }
 function team(c, cam, i, t, m) {
   const who = TEAM[i];
-  const here = s2(lin(onAt(i, m), onAt(i, m) + 0.25, t)); // nobody is seen before his lamp is on: in 4.40 there is only the first
+  const here = lin(onAt(i, m), onAt(i, m) + 0.07, t); // nobody is seen before his lamp is on: in 4.40 there is only the first
   if (!here) return;
   const lean = s2(lin(m.b + 0.2 + 0.12 * i, m.looked + 0.4 + 0.1 * i, t));
   const X = i * GAP - mix(0.5, i < 2 ? 0.92 : 0.72, lean); // steps aside a little, so that we see what he sees

@@ -217,7 +217,7 @@ export const tentToLamp = way(0.32, 1.25, (ctx, u, { before, after, t, s, next }
 const ROLL = { x0: 1.5, x1: 0.64, z0: -2.0, z1: -1.0 };
 const askCam = (t, m) => { const u = s2(lin(m.a - 0.5, m.e + 0.2, t)); return camera({ eye: [mix(0.56, 0.24, u), 1.04, mix(1.84, 1.46, u)], at: [mix(0.04, -0.02, u), 1.22, -1.6], f: 1270, cx: 960, cy: 560 }); };
 export const HAND = { x: 590, y: 610, size: 720 };
-export const holding = (t) => ({ look: WHO.you.look, pose: POSE.pinch3, yaw: -18, roll: 10, pitch: 4, elbow: [330, 1420], l: 0.15, r: 1, shade: 0.75, sleeve: 34, t });
+export const holding = (t) => ({ look: WHO.you.look, pose: POSE.pinch3, grip: { middle: 1 }, yaw: -18, roll: 10, pitch: 4, elbow: [330, 1420], l: 0.15, r: 1, shade: 0.75, sleeve: 34, t });
 /** The one grey cube, s = its edge in px */
 export function cube(ctx, x, y, s, turn = 0) {
   scaled(ctx, x, y, s, (c) => {
