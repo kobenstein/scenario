@@ -1,19 +1,29 @@
 #!/usr/bin/env python3
-"""Film 110, voice V4 · voice, interview clips, music and single sounds to −14 LUFS.
+"""Film 110, voice V4 · voice, interview clips, music and sounds to −14 LUFS.
 
 The voice is always on top: the music sits 12 dB below it, steps back by 7 dB while somebody speaks and by another 8 dB under a clip, and nearly stops in the moments
 of silence that the text asks for (timing.json, hush). A track that is up to 15 % too short for its part is played slower at the same pitch, never looped.
+The sounds are computed (sfx/): one list per part of the film, sfx/<part>.json, and sfx/accents.json for the parts that have none yet. A list is rendered once and kept in
+WORK_DIR/sfx/ until it, an instrument or the timing changes. sfx/bus.py fits every part under the voice.
 
-usage: mix.py WORK_DIR        reads WORK_DIR/vo_only.wav, vo_master.wav, music/<track>.mp3, sfx/<file>.mp3 · writes WORK_DIR/mix.wav and mix.m4a"""
+usage: mix.py WORK_DIR [--only-sounds]        reads WORK_DIR/vo_only.wav, vo_master.wav, music/<track>.mp3 · writes WORK_DIR/mix.wav, mix.m4a and sfx/report.json
+--only-sounds: takes voice and music as the last full run left them (WORK_DIR/sfx/music.npy) and works on the sounds alone, for quick tries"""
+import hashlib
 import json
 import re
 import subprocess
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE / 'sfx'))
+import bus  # noqa: E402
+import level  # noqa: E402
+import render  # noqa: E402
+
 WORK = Path(sys.argv[1])
 RATE = 48000
 STEP = RATE // 100  # the envelopes run at 100 values a second
@@ -79,8 +89,67 @@ def marked(spans, before=0.0, after=0.0):
     return active
 
 
+def lists():
+    """Every list of sounds in film order. An accent only sounds where no part has a list of its own; each of them is a little list."""
+    parts = [json.loads(path.read_text(encoding='utf-8')) for path in (HERE / 'sfx').glob('*.json') if path.stem != 'accents']
+    text, accents = level.Text(), json.loads((HERE / 'sfx/accents.json').read_text(encoding='utf-8'))
+    for cue in accents['cues']:
+        at = text.at(cue['at'])
+        if not any(p['from'] - 0.1 <= at < p['to'] for p in parts):
+            parts.append({'part': f"accent-{cue['id']}", 'from': round(at - 1, 2), 'to': round(at + 1.5, 2), 'seed': accents['seed'], 'cues': [cue]})
+    return sorted(parts, key=lambda p: p['from'])
+
+
+def rendered(sheet):
+    """The finished track of a list, from WORK_DIR/sfx/ if nothing it depends on has changed"""
+    code = b''.join((HERE / 'sfx' / name).read_bytes() for name in ('synth.py', 'foley.py', 'kit.py', 'level.py', 'render.py'))
+    own = HERE / 'sfx' / f"kit_{sheet['part']}.py"
+    key = hashlib.sha256(code + (own.read_bytes() if own.exists() else b'') + level.TIMING.read_bytes() + json.dumps(sheet).encode()).hexdigest()
+    kept, facts = WORK / 'sfx' / f"{sheet['part']}.npy", WORK / 'sfx' / f"{sheet['part']}.json"
+    if not (kept.exists() and facts.exists() and json.loads(facts.read_text())['key'] == key):
+        hits, beds, report = render.render(sheet, level.Text())
+        np.save(kept, np.stack([hits, beds]).astype(np.float32))
+        facts.write_text(json.dumps({'key': key, 'cues': report}, indent=1))
+    return kept, json.loads(facts.read_text())['cues']
+
+
+def sounds(voice, music):
+    """All parts, each fitted under its voice, on the time axis of the film"""
+    (WORK / 'sfx').mkdir(exist_ok=True)
+    out, sheets, report = np.zeros_like(voice), lists(), {}
+    with ProcessPoolExecutor(2) as pool:
+        tracks = list(pool.map(rendered, sheets))
+    clips, cuts = timing['clips'], [m['studio_time'] for m in timing['midrolls']]
+    talk = [w for w in words if w['s'] < 180]
+    spoken = float(level.lufs(np.mean([np.sum(level.weighted(voice[int(a * RATE):int(b * RATE)]) ** 2, axis=1).mean() for a, b in bus.runs(talk, [], 0.24) if b - a > 0.5])))
+    for sheet, (kept, cues) in zip(sheets, tracks):
+        hits, beds = np.load(kept).astype(float)
+        first = int(round(sheet['from'] * RATE))
+        n = min(len(hits), size - first)
+        end = sheet['from'] + n / RATE
+        near_words, near_clips = ([x for x in some if x[last] > sheet['from'] - 2 and x[start] < end + 2] for some, start, last in ((words, 's', 'e'), (clips, 'start', 'end')))
+        own = bus.fit(sheet['part'], hits[:n], beds[:n], voice[first:first + n].astype(float), spoken - render.VOICE, spoken, near_words, near_clips, [c for c in cuts if c > sheet['from'] + 0.5], sheet['from'])
+        out[first:first + n] += own
+        if not sheet['part'].startswith('accent'):
+            heard = bus.loudness(level.weighted(own.astype(float))) - spoken
+            for cue in cues:
+                k = int((cue['time'] - sheet['from']) * 100)
+                cue['in_mix'] = round(float(heard[max(0, k):k + max(12, int(100 * cue['length']))].max()), 1)
+            report[sheet['part']] = {'cues': cues, 'phrases': bus.margins(own, music[first:first + n], voice[first:first + n], near_words, near_clips, sheet['from'], sheet['to'])}
+            table = np.array([p[1:] for p in report[sheet['part']]['phrases']])
+            print(f"{sheet['part']:6s} {sheet['from']:7.1f} … {sheet['to']:7.1f} s  {len(cues)} sounds, lowest distance of the voice: sounds {table[:, 0].min():.1f}, loudest single sound {table[:, 3].min():.1f}, "
+                  f"with music {table[:, 1].min():.1f}, 1 to 5 kHz {table[:, 2].min():.1f} dB")
+    print('accents:', ', '.join(s['part'][7:] for s in sheets if s['part'].startswith('accent')))
+    (WORK / 'sfx' / 'report.json').write_text(json.dumps(report, indent=1))
+    return out
+
+
 def main():
-    voice, everything = load(WORK / 'vo_only.wav')[:size], load(WORK / 'vo_master.wav')[:size]
+    everything = load(WORK / 'vo_master.wav')[:size]
+    if '--only-sounds' in sys.argv:
+        level.save(WORK / 'sfx' / 'sounds.wav', sounds(everything, np.load(WORK / 'sfx' / 'music.npy', mmap_mode='r')))
+        return
+    voice = load(WORK / 'vo_only.wav')[:size]
     frames = np.sqrt(np.mean(voice[:size // STEP * STEP].reshape(-1, STEP, 2) ** 2, axis=(1, 2)))
     speaking = np.append((frames > gain(-40)).astype(float), 0)
     spoken = float(np.sqrt(np.mean(frames[speaking[:-1] > 0] ** 2)))  # level of the voice while it speaks
@@ -114,23 +183,13 @@ def main():
             x *= (np.cos(away * np.pi / 2) ** 2)[:, None]
         music[first:first + len(x)] += x.astype(np.float32)
         print(f"{part['track']:4s} {starts[i]:7.1f} … {first / RATE + len(x) / RATE:7.1f} s  {part['part']}" + (f'  slowed by {(slower - 1) * 100:.0f} %' if slower > 1 else ''))
-    out = everything + music * duck
+    music *= duck
+    out = everything + music
 
-    # ── single sounds, never into the next word ──
-    for hit in plan['hits']:
-        start, end = phrase(hit['phrase'])
-        at = (end if hit['at'] == 'end' else start) + hit['delay']
-        following = min([w['s'] for w in words if w['s'] > at] + [c['start'] for c in timing['clips'] if c['start'] > at] + [timing['duration']])
-        length = min(hit['length'], following - at - 0.04)
-        x = load(WORK / 'sfx' / f"{hit['file']}.mp3")
-        onset = max(0, int(np.argmax(np.abs(x).max(axis=1) > 0.05 * np.abs(x).max())) - RATE // 200)
-        x = x[onset:onset + int(length * RATE)]
-        tail = int(min(0.6, length * 0.6) * RATE)
-        x[-tail:] *= np.linspace(1, 0, tail)[:, None]
-        x *= spoken * gain(hit['rel']) * 3 / (np.abs(x).max() + 1e-9)
-        first = int(at * RATE)
-        out[first:first + len(x)] += x[:size - first]
-        print(f"{hit['file']:14s} {at:7.1f} s  {length:.2f} s  {hit['why']}")
+    # ── sounds ──
+    (WORK / 'sfx').mkdir(exist_ok=True)
+    np.save(WORK / 'sfx' / 'music.npy', music)
+    out += sounds(everything, music)
 
     # ── loudness ──
     raw = WORK / 'premix.wav'
