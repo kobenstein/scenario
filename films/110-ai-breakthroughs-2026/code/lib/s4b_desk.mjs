@@ -174,7 +174,7 @@ export function deskScene(ctx, t, s, { page: withPage = 1 } = {}) {
   doctorsArms(ctx, cam, t, m);
   finger(ctx, cam, t, m);
   shoulder(ctx, t);
-  gloom(ctx, 1080, 560, { a: 0.34, near: 560, far: 1450, tone: '#6a4a5c' });
+  gloom(ctx, 1080, 560, { a: 0.52, near: 480, far: 1400, tone: '#6a4a5c' });
 }
 /** The file with everything written on it, as one picture */
 export const fullPage = () => art('4b desk file full', 900, 760, (c) => {
@@ -293,7 +293,7 @@ export function askScene(ctx, t, s, { raised = 1, grey = 1 } = {}) {
   form(ctx, [[-80, 968], [W + 80, 912], [W + 80, H + 80], [-80, H + 80]], '#b98354', sh(0, 900, 300, 1100, '#ffe2ac', 0.8), sh(W + 80, H, 1100, 980, '#5b3634', 0.7));
   form(ctx, [[-80, 968], [W + 80, 912], [W + 80, 924], [-80, 982]], '#ffeac0');
   if (raised) yourHand(ctx, t, s, grey);
-  gloom(ctx, 860, 480, { a: 0.3, near: 620, far: 1500, tone: '#7a5560' });
+  gloom(ctx, 860, 480, { a: 0.42, near: 560, far: 1450, tone: '#7a5560' });
 }
 function yourHand(ctx, t, s, grey) {
   const m = whenAsk(s);

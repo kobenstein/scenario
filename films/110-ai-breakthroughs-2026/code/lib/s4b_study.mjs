@@ -348,7 +348,7 @@ function wallScene(ctx, t, m, board, withHand) {
   if (withHand && t < m.b + 0.15) signing(ctx, cam, t, m);
   twig(ctx, t, m);
   petals(ctx, t, s2(lin(m.a + 0.2, m.spring, t)));
-  gloom(ctx, 800, 420, { a: 0.26, near: 620, far: 1550, tone: '#7a4a68' });
+  gloom(ctx, 800, 420, { a: 0.46, near: 520, far: 1450, tone: '#7a4a68' });
   ctx.save();
   ctx.globalAlpha *= 1 - s2(lin(m.b - 0.45, m.b - 0.1, t));
   words(ctx, t, [{ w: 'SINCE', t: m.spring - 0.32, e: m.spring }, { w: 'SPRING', t: m.spring, e: m.spring + 0.5 }], 1160, 330, { size: 116, dur: 0.32, color: '#fffaf0' });
@@ -456,7 +456,7 @@ export function resultsScene(ctx, t, s, { board = true } = {}) {
       pencil(ctx, at(0.51), at(0.285), 0.02 * k);
     }
   }
-  gloom(ctx, 1080, 500, { a: 0.28, near: 560, far: 1450, tone: '#7a4a68' });
+  gloom(ctx, 1080, 500, { a: 0.46, near: 500, far: 1400, tone: '#7a4a68' });
 }
 
 // ── two ways on which a sheet of paper flies from one place to the next and the new place opens round it ──
