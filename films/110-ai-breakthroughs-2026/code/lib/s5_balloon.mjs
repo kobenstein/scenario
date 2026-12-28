@@ -1,10 +1,10 @@
 // E.01 to E.03: the meadow before sunrise. The balloon still hangs on its rope, the last one climbs in, and you pull the handle.
 import {
-  art, bk, form, H, halo, limb, lin, mix, mixHex, osc, personF, personS, personT, prng, rgba, rrPts, s2, scaled, sh, STRIDE, type, W, widthOf, xo,
+  art, bk, form, H, halo, limb, lin, mix, mixHex, osc, personS, personT, prng, rgba, rrPts, s2, scaled, sh, type, W, widthOf, xo,
 } from '../../../../bausatz/index.mjs';
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
-import { B, balloon, crew, onRung, tether } from './balloon.mjs';
-import { AMBER, crowd, GOLD, WHO } from './look.mjs';
+import { B, balloon, crew, onRung } from './balloon.mjs';
+import { AMBER, GOLD, WHO } from './look.mjs';
 import { arm, blade, contact, heaps, heard, inside, still, way } from './s5_parts.mjs';
 import { earlyScene, PAGE, wordInGold } from './s5_dawn.mjs';
 import { star } from './star.mjs';
@@ -50,9 +50,9 @@ const meadow = () => art('5 dawn meadow', W + 200, 460, (c) => {
 }, 1);
 
 // ── the lens: from the grass up to the basket ──
-const [K0, K1] = [50, 300];
+const [K0, K1] = [50, 280];
 const FAR_AT = [1250, 758];
-const NEAR_AT = [1190, 1000];
+const NEAR_AT = [1190, 926];
 const FIX = [0, 1].map((i) => (FAR_AT[i] * K1 - NEAR_AT[i] * K0) / (K1 - K0));
 function lens(t, m) {
   const fly = s2(lin(m.fly, m.fly + 1.15, t));

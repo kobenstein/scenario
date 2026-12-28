@@ -22,7 +22,8 @@ const turned = (s) => {
 /** How far the folder of this delay has opened, 0..1 */
 const opening = (t, m, late) => xo(lin(0, 0.7, t - m.light - 0.75 * late));
 
-export function fieldScene(ctx, t, s, { rise = null, folk = 1 } = {}) {
+/** rise(column, row) = how far a file has come up out of the ground, 0..1 */
+export function fieldScene(ctx, t, s, { rise = null } = {}) {
   const m = turned(s);
   const push = s2(lin(m.a - 0.7, m.e + 0.5, t));
   const S = stage({ ...EYE, d: EYE.d - 0.2 * push, x: EYE.x + 0.05 * push });
@@ -34,7 +35,7 @@ export function fieldScene(ctx, t, s, { rise = null, folk = 1 } = {}) {
     return { gold: open * (1 + 0.05 * osc(t, 1, column + row, 3)), open: 0.72 * open, beam: 0.85 * open };
   };
   const glow = clamp(opening(t, m, 0.2));
-  field(ctx, S, t, { mood: 'late', lamp: 1500, each, rise, things: folk ? [{ z: YOU.z, draw: (c) => you(c, S, t, m, glow) }] : [] });
+  field(ctx, S, t, { mood: 'late', lamp: 1500, each, rise, things: [{ z: YOU.z, draw: (c) => you(c, S, t, m, glow) }] });
   halo(ctx, S.X(YOU.x - 0.1, 0), H - 60, 980, GOLD.deep, 0.3 * glow, { flat: 0.5, grain: 0.2 });
 }
 function you(ctx, S, t, m, glow) {
@@ -44,13 +45,9 @@ function you(ctx, S, t, m, glow) {
   halo(ctx, x, y - 0.1 * h, 0.62 * h, '#02041a', 0.5, { flat: 0.4, op: 'source-over', grain: 0.2 });
   const u = lin(m.from, m.to, t);
   const light = { l: mix(0.1, 0.9, glow), r: mix(0.1, 1, glow), shade: mix(0.95, 0.45, glow) };
-  const put = (c) => {
-    if (u < 0.5) personT(c, x, y, h, { look, hair, t, u: 1 - s2(u * 2), back: 1, side: -1, ...light });
-    else personT(c, x, y, h, { look, hair, t, u: s2(u * 2 - 1), side: -1, ...light });
-  };
-  put(ctx);
-  if (glow <= 0) return;
-  halo(ctx, x, y - 0.42 * h, 0.5 * h, GOLD.light, 0.34 * glow * s2(lin(0.45, 1, u)), { flat: 1.2, grain: 0.25 }); // the gold lies on your coat
+  if (u < 0.5) personT(ctx, x, y, h, { look, hair, t, u: 1 - s2(u * 2), back: 1, side: -1, ...light });
+  else personT(ctx, x, y, h, { look, hair, t, u: s2(u * 2 - 1), side: -1, ...light });
+  if (glow > 0) halo(ctx, x, y - 0.42 * h, 0.5 * h, GOLD.light, 0.34 * glow * s2(lin(0.45, 1, u)), { flat: 1.2, grain: 0.25 }); // the gold lies on your coat
 }
 
 // ── out of 4.55: the desk rises, its grain furrows into rows, the wall falls over backwards ──
@@ -67,8 +64,7 @@ export const wayIn = {
     // far away the files stand up first, and the wood has gone as far as they have come
     const come = lin(0.14, 0.84, u);
     const near = (row) => 1 - clamp(Math.log(1 + Math.max(0, row * GRID.away + 1.6)) / Math.log(1 + FARTHEST));
-    const page = still(1, (c) => fieldScene(c, t, { ...s, r: s.r, T: s.T }, { rise: (column, row) => s2(lin(0.72 * near(row), 0.72 * near(row) + 0.28, come)) }));
-    ctx.drawImage(page, 0, 0); // you and the night have been waiting behind the wall
+    ctx.drawImage(still(1, (c) => fieldScene(c, t, s, { rise: (column, row) => s2(lin(0.72 * near(row), 0.72 * near(row) + 0.28, come)) })), 0, 0); // you and the night have been waiting behind the wall
     const fall = s2(lin(0.12, 0.64, u));
     if (fall < 0.98) {
       const old = still(0, (c) => askScene(c, t, s, { raised: 0 }));
@@ -77,7 +73,7 @@ export const wayIn = {
       const high = Math.max(0.004, 1 - fall);
       inside(ctx, [[-80, -80], [W + 80, -80], [W + 80, right + 1], [-80, left + 1]], (c) => {
         c.save();
-        c.transform(1, 0, -0.1 * fall, high, 0.1 * fall * foot, foot - (DESK.left + DESK.right) / 2 * high); // it lies down behind the edge
+        c.transform(1, 0, -0.1 * fall, high, 0.1 * fall * foot, foot - ((DESK.left + DESK.right) / 2) * high); // it lies down behind the edge
         c.drawImage(old, 0, 0, old.width, cut, 0, 0, W, cut);
         c.fillStyle = rgba('#0a1040', 0.62 * s2(lin(0, 0.7, fall)));
         c.fillRect(-10, 0, W + 20, cut);
@@ -123,22 +119,23 @@ function yourHand(ctx, t, down) {
 // ── S.02 ── the row winds from the thirty in front of us up the slope to the one. Every number stands on its foot at [x, y], h px high
 const PATH = [[400, 948, 640], [925, 772, 400], [1285, 672, 300], [1510, 592, 230], [1668, 528, 184], [1722, 468, 152], [1590, 416, 128], [1300, 380, 110], [1010, 350, 96], [850, 308, 84], [960, 268, 74], [1230, 246, 66], [1510, 228, 60], [1760, 206, 55], [1700, 172, 50], [1480, 158, 46], [1240, 150, 43]];
 const NARROW = { 27: 0.5, 16: 0.86, 9: 0.9, 6: 0.86 }; // the number plate is three times as wide as the others, so it stands lower
-/** Where all thirty stand: { n, x, y, h, late }. They stand as close as their real widths allow, the gap is the same share of the height for all */
+/** Where all thirty stand: { n, x, y, h, at }. They stand as close as their real widths allow, the gap is the same share of the height for all */
 const PLACES = () => memo('5 row of numbers', () => {
   const line = spline(PATH, 900);
   const lengths = line.slice(1).map(([x, y], i) => Math.hypot(x - line[i][0], y - line[i][1]));
-  const heights = Array.from({ length: 3 }, (_, axis) => axis).slice(2).map(() => { // spline() works on x and y, the height follows with a spline of its own
-    const share = spline(PATH.map(([, , h], i) => [i, h]), 900);
-    return share.map(([, h]) => h);
-  })[0];
-  const half = (n, h) => { const one = numberSprite(n, 160); const k = (h * (NARROW[n] ?? 1)) / one.h; return [(one.foot[0] - one.left) * k, (one.right - one.foot[0]) * k]; };
+  const heights = spline(PATH.map(([, , h], i) => [i, h]), 900).map(([, h]) => h); // spline() works on x and y, the height follows with one of its own
+  const half = (n, h) => {
+    const one = numberSprite(n, 160);
+    const k = (h * (NARROW[n] ?? 1)) / one.h;
+    return [(one.foot[0] - one.left) * k, (one.right - one.foot[0]) * k];
+  };
   const lay = (gap) => {
     const list = [];
     let [i, room] = [0, 0];
     for (let n = 30; n > 0; n--) {
       if (n < 30) {
         const last = list.at(-1);
-        let need = half(n + 1, last.h)[1] + gap * last.h;
+        const need = half(n + 1, last.h)[1] + gap * last.h;
         while (i < 899 && room < need + half(n, heights[i])[0]) room += lengths[i++];
       }
       list.push({ n, x: line[i][0], y: line[i][1], h: heights[i], at: i });
@@ -160,7 +157,7 @@ const listed = (s) => {
   return { a: s.r('S.02'), ear: w('heard', 'S.02'), first: w('whisper', 'S.02') + 0.04, run: w('find it', 'S.02'), all: w('list', 'S.02') + 0.12, e: s.r('S.03') };
 };
 /** 0..1 how bright the light in number i = 0 … 29 is */
-export const lampAt = (t, m, i) => {
+const lampAt = (t, m, i) => {
   const start = i === 0 ? m.first : mix(m.run, m.all, ((i - 1) / 28) ** 0.72);
   return xo(lin(0, 0.55, t - start));
 };
@@ -173,12 +170,16 @@ const slope = () => art('5 slope', W + 160, 560, (c) => {
     const u = row / 25;
     const wide = mix(11, 64, u ** 1.3);
     const fall = mix(0, 330, u ** 1.25);
-    const random = prng(900 + row * 13);
-    const shift = random() * wide;
+    const shift = prng(900 + row * 13)() * wide;
     const [front, rim, tab] = [mixHex('#141c54', M.front, u), mixHex('#26327c', M.rim, 0.25 + 0.2 * u), mixHex('#232c6c', M.tab, 0.24 + 0.3 * u)];
     const list = [];
     for (let x = -wide + shift; x < W + 200; x += wide * 1.17) list.push([x, top(x) + fall + 5 * Math.sin(x * 0.006 + row)]);
-    const boxes = (colour, add) => { c.fillStyle = colour; c.beginPath(); for (const [x, y] of list) add(x, y); c.fill(); };
+    const boxes = (colour, add) => {
+      c.fillStyle = colour;
+      c.beginPath();
+      for (const [x, y] of list) add(x, y);
+      c.fill();
+    };
     boxes(tab, (x, y) => c.rect(x + wide * (0.2 + 0.34 * ((row % 3) / 2)), y - wide * 0.16, wide * 0.36, wide * 0.2));
     boxes(front, (x, y) => c.rect(x, y, wide, wide * 0.72));
     boxes(rim, (x, y) => c.rect(x, y, wide, Math.max(1, wide * 0.045)));
@@ -191,8 +192,11 @@ const ground = () => art('5 numbers ground', W, H, (c) => {
   field(c, S, 0, { mood: 'late', lamp: 1560, hills: 0, reach: 30, shade: 0.7 });
   form(c, [[-80, 380], [W + 80, 380], [W + 80, 520], [-80, 520]], null, (q) => {
     const haze = q.createLinearGradient(0, 380, 0, 520);
-    haze.addColorStop(0, rgba('#0c1745', 0)); haze.addColorStop(0.35, rgba('#13205c', 0.75)); haze.addColorStop(1, rgba('#0c1745', 0));
-    q.fillStyle = haze; q.fillRect(-80, 380, W + 160, 140);
+    haze.addColorStop(0, rgba('#0c1745', 0));
+    haze.addColorStop(0.35, rgba('#13205c', 0.75));
+    haze.addColorStop(1, rgba('#0c1745', 0));
+    q.fillStyle = haze;
+    q.fillRect(-80, 380, W + 160, 140);
   });
 }, 1);
 
@@ -258,5 +262,5 @@ export const alongTheRows = way(0.3, 1.2, (ctx, u, { before, t, next }) => {
   ctx.drawImage(old, (-0.55 * gone * gone) / (gone + 200), 0);
   inside(ctx, [[edge, -80], [W + 80, -80], [W + 80, H + 80], [edge, H + 80]], (c) => c.drawImage(fresh, (edge + 620) * 0.55, 0));
   ctx.drawImage(nearFolder(0), edge - 430, -100);
-  ctx.drawImage(nearFolder(1), edge + mix(900, 300, u), -100);
+  ctx.drawImage(nearFolder(1), edge + mix(900, -200, lin(0.3, 1, u)), -100);
 });

@@ -71,7 +71,7 @@ function counting(ctx, x, y, h, t) {
     c.scale(-1, 1); // you face the tree on the left
     c.rotate(0.12);
     arm(c, look, [22, -764], [112, -900 + breath], { far: true, bend: 1, rim: -1, lit: 0.5, turn: -1.9 });
-    personS(c, 0, 0, 1000, { look, hair, t, arms: 'none', nod: 0.12, bow: 0.05, l: 0.9, r: 0.35, shade: 0.75 });
+    personS(c, 0, 0, 1000, { look, hair, t, arms: 'none', nod: 0.12, l: 0.9, r: 0.35, shade: 0.75 });
     arm(c, look, [-6, -760], [84, -896 + breath], { bend: 1, rim: -1, lit: 0.75, turn: -1.9 });
   });
 }

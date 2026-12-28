@@ -1,7 +1,7 @@
 // E.04 to E.06 and the end picture: the morning sky is a sheet of paper on a desk. A broad brush paints its last gold, it is handed over to you, you write the note, and then the balloon leaves.
 // One place, one camera. World = px of the end picture: the sheet reaches further up than that picture, there the note hangs.
 import {
-  art, bk, form, H, halo, limb, lin, memo, mix, osc, prng, rgba, rrPts, s2, sh, stage, trace, type, W, widthOf, xo,
+  art, form, H, halo, limb, lin, memo, mix, osc, prng, rgba, s2, sh, stage, type, W, widthOf, xo,
 } from '../../../../bausatz/index.mjs';
 import { hand, handAt, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { balloon, crew } from './balloon.mjs';
@@ -69,13 +69,18 @@ export function flight(t, go) {
   const up = 26 * s2(lin(0, 1.4, free)) + 9.4 * Math.max(0, free - 0.5) - 0.12 * Math.max(0, free - 4) ** 1.6;
   return [960 + 9 * osc(t, 9) * s2(lin(0, 3, free)), 806 - up + 1.5 * osc(t, 3.4)];
 }
-function world(ctx, t, m) {
-  ctx.fillStyle = '#35559e';
-  ctx.fillRect(SHEET.x0, SHEET.y0, SHEET.x1 - SHEET.x0, 540);
-  ctx.drawImage(dawnSky(), -100, -100);
-  ctx.drawImage(clouds(), -100, SHEET.y0 - 20);
-  halo(ctx, 960, HORIZON + 10, 820, '#ffe3a0', 0.85, { flat: 0.34, grain: 0.25 });
-  ctx.drawImage(land(), -80, HORIZON - 40);
+/** The finished painting without what moves in it, as large as the sheet */
+const painting = () => art('5 painting', SHEET.x1 - SHEET.x0, SHEET.y1 - SHEET.y0, (c) => {
+  c.translate(-SHEET.x0, -SHEET.y0);
+  c.fillStyle = '#35559e';
+  c.fillRect(SHEET.x0, SHEET.y0, SHEET.x1 - SHEET.x0, 540);
+  c.drawImage(dawnSky(), -100, -100);
+  c.drawImage(clouds(), -100, SHEET.y0 - 20);
+  halo(c, 960, HORIZON + 10, 820, '#ffe3a0', 0.85, { flat: 0.34, grain: 0.25 });
+  c.drawImage(land(), -80, HORIZON - 40);
+}, 1);
+/** What lives on it: thirty lights, the rope, the balloon */
+function alive(ctx, t, m) {
   for (const { px, py, k } of LAMPS()) halo(ctx, px, py, Math.max(30, k * 1.4), AMBER.base, 0.2 + 0.14 * osc(t, 2.7, px, 1.5), { grain: 0.1 }); // they only breathe
   const [x, y] = flight(t, m.go);
   const free = t - m.go;
@@ -100,17 +105,22 @@ function world(ctx, t, m) {
 const STROKES = [{ y: -238, from: 1990, to: -70 }, { y: -452, from: -70, to: 1990 }];
 const strokeAt = (t, m) => [s2(lin(m.a + 0.12, m.a + 1.02, t)), s2(lin(m.a + 1.2, m.b - 0.36, t))];
 const RAGGED = () => memo('5 ragged', () => { const random = prng(12); return Array.from({ length: 300 }, () => random()); });
-function paintedPath(q, t, m) {
+const [L, R] = [SHEET.x0 + 22, SHEET.x1 - 22];
+const edge = (at, i, k = 9) => at + k * (RAGGED()[i % 300] - 0.5);
+/** What has been painted from the beginning: everything below the last strip */
+function oldPath(q) {
   const rough = RAGGED();
-  const { x0, x1, y1 } = SHEET;
-  const [L, R] = [x0 + 22, x1 - 22];
-  const edge = (at, i, k = 9) => at + k * (rough[i % 300] - 0.5);
+  const { y1 } = SHEET;
   q.moveTo(L, -176);
   for (let i = 0; i <= 60; i++) q.lineTo(mix(L, R, i / 60), -172 + 26 * (rough[i] - 0.5) + 10 * Math.sin(i * 0.7));
   for (let i = 0; i <= 40; i++) q.lineTo(edge(R, i + 70), mix(-118, y1 - 22, i / 40));
   for (let i = 40; i >= 0; i--) q.lineTo(edge(L, i + 120), mix(-118, y1 - 22, i / 40));
   q.closePath();
-  strokeAt(t, m).forEach((u, j) => {
+}
+/** What the two strokes u = [0..1, 0..1] have reached */
+function strokePath(q, both) {
+  const rough = RAGGED();
+  both.forEach((u, j) => {
     if (u <= 0) return;
     const { y, from, to } = STROKES[j];
     const rows = 22;
@@ -139,6 +149,20 @@ const paper = () => art('5 sky paper', 2040, 560, (c) => {
     }
   }
 }, 1);
+
+/** The sheet, white at its top. done = with both strokes */
+const sheet = (done) => art(`5 sheet ${done}`, SHEET.x1 - SHEET.x0, SHEET.y1 - SHEET.y0, (c) => {
+  form(c, [[0, 0], [2040, 0], [2040, 1740], [0, 1740]], '#ece0d3');
+  c.drawImage(paper(), 0, 0);
+  c.translate(-SHEET.x0, -SHEET.y0);
+  inside(c, (q) => { oldPath(q); if (done) strokePath(q, [1, 1]); }, (q) => q.drawImage(painting(), SHEET.x0, SHEET.y0));
+}, 1);
+function drawSheet(c, t, m) {
+  const both = strokeAt(t, m);
+  const done = both[1] >= 1;
+  c.drawImage(sheet(done), SHEET.x0, SHEET.y0);
+  if (!done && both[0] > 0) inside(c, (q) => strokePath(q, both), (q) => q.drawImage(painting(), 0, 0, 2040, 600, SHEET.x0, SHEET.y0, 2040, 600));
+}
 
 const DESK = { x: -1150, y: -1100, w: 4300, h: 2700, d: 0.5 };
 const desk = () => art('5 sky desk', DESK.w * DESK.d, DESK.h * DESK.d, (c) => {
@@ -321,16 +345,13 @@ export function skyScene(ctx, t, s, { cam = null } = {}) {
   const seen = cam ?? view(t, m);
   const atEnd = t >= m.go + 1.5;
   under(ctx, seen, (c) => {
-    if (!atEnd) c.drawImage(desk(), DESK.x, DESK.y, DESK.w, DESK.h);
-    if (!atEnd) {
-      c.drawImage(paper(), SHEET.x0, SHEET.y0);
-      form(c, [[SHEET.x0, -50], [SHEET.x1, -50], [SHEET.x1, SHEET.y1], [SHEET.x0, SHEET.y1]], '#ece0d3');
-    }
-    if (atEnd) world(c, t, m);
+    if (atEnd) c.drawImage(painting(), SHEET.x0, SHEET.y0);
     else {
-      inside(c, (q) => paintedPath(q, t, m), (q) => world(q, t, m));
+      c.drawImage(desk(), DESK.x, DESK.y, DESK.w, DESK.h);
+      drawSheet(c, t, m);
       tape(c);
     }
+    alive(c, t, m);
     if (t < m.go + 1.5) note(c, t, m);
     if (t > writing(m)[1][1] + 0.75) { pinning(c, t, m); return; }
     pinning(c, t, m);

@@ -1,6 +1,6 @@
 // S.14 and S.15: she comes round and sits down beside you on the couch, and in the window it gets light. Then the loose letters come back to her page, but only A, R and L. An E and a Y join them: EARLY.
 import {
-  clamp, form, H, halo, lin, mix, mixHex, personF, personS, personT, rgba, s2, sh, soft, stage, STRIDE, type, W, widthOf, xo,
+  art, clamp, form, H, halo, lin, mix, mixHex, personF, personS, personT, rgba, s2, sh, soft, stage, STRIDE, type, W, widthOf, xo,
 } from '../../../../bausatz/index.mjs';
 import { couchPaper, doctor, onPage, page, PAGE_RATIO, room } from './clinic.mjs';
 import { GOLD, WHO } from './look.mjs';
@@ -21,46 +21,76 @@ const times = (s) => {
 };
 
 // ── the morning in the window ──
-function morning(ctx, S, dawn, t) {
+const paneOf = (S) => {
   const { x0, x1, y0, y1, z } = WINDOW;
   const at = (x, y) => S.pt(x, y, z);
-  const quad = (a, b, low, high) => [at(a, low), at(a, high), at(b, high), at(b, low)];
   const [left, top] = at(x0, y1);
   const [right, bottom] = at(x1, y0);
-  halo(ctx, (left + right) / 2, (top + bottom) / 2 + 60, 1100, '#ffcf96', 0.7 * dawn, { grain: 0.3 });
-  form(ctx, quad(x0, x1, y0, y1), mixHex('#1a2660', '#f6b98c', dawn), sh(0, top - 20, 0, bottom - 60, mixHex('#0a1038', '#6f9ccc', dawn), 0.95), sh(0, bottom, 0, mix(bottom - 40, top + 120, dawn), mixHex('#31407e', '#ffe9b0', dawn), 0.9));
+  return { at, left, top, right, bottom, quad: (a, b, low, high) => [at(a, low), at(a, high), at(b, high), at(b, low)] };
+};
+/** The sky in the window. day = 0 night, 1 morning */
+function sky(ctx, S, day) {
+  const { x0, x1, y0, y1 } = WINDOW;
+  const { quad, left, top, right, bottom } = paneOf(S);
+  form(ctx, quad(x0, x1, y0, y1), ['#1a2660', '#f6b98c'][day], sh(0, top - 20, 0, bottom - 60, ['#0a1038', '#6f9ccc'][day], 0.95), sh(0, bottom, 0, day ? top + 120 : bottom - 40, ['#31407e', '#ffe9b0'][day], 0.9));
   inside(ctx, quad(x0, x1, y0, y1), (c) => {
-    const sun = [mix(left, right, 0.56), mix(bottom + 60, bottom - 118, dawn)];
-    halo(c, ...sun, 420, '#fff0b8', 0.9 * dawn, { grain: 0.25 });
-    halo(c, ...sun, 90, '#fffbe2', dawn, { grain: 0.1 });
     for (let i = 0; i < 3; i++) { // thin clouds, lit from below
-      const x = mix(left, right, [0.2, 0.62, 0.86][i]) + 8 * (t % 100) * 0.4;
-      const y = mix(top, bottom, [0.24, 0.36, 0.16][i]);
-      form(c, (q) => q.ellipse(x, y, [130, 170, 90][i], 7, -0.02, 0, 7), mixHex('#26327a', '#ffd9b8', dawn), sh(0, y - 9, 0, y + 6, mixHex('#1a2468', '#c98fa8', dawn), 0.7));
+      const [x, y] = [mix(left, right, [0.2, 0.62, 0.86][i]), mix(top, bottom, [0.24, 0.36, 0.16][i])];
+      form(c, (q) => q.ellipse(x, y, [130, 170, 90][i], 7, -0.02, 0, 7), ['#26327a', '#ffd9b8'][day], sh(0, y - 9, 0, y + 6, ['#1a2468', '#c98fa8'][day], 0.7));
     }
-    const roofs = [[0, 0.34, 0.26], [0.3, 0.26, 0.42], [0.52, 0.42, 0.22], [0.9, 0.24, 0.5], [1.1, 0.4, 0.3], [1.46, 0.3, 0.4], [1.72, 0.44, 0.2], [2.1, 0.3, 0.46], [2.36, 0.3, 0.26]];
-    for (const [dx, wide, high] of roofs) {
+  });
+}
+function sun(ctx, S, dawn) {
+  const { x0, x1, y0, y1 } = WINDOW;
+  const { quad, left, right, bottom } = paneOf(S);
+  inside(ctx, quad(x0, x1, y0, y1), (c) => {
+    const at = [mix(left, right, 0.56), mix(bottom + 60, bottom - 118, dawn)];
+    halo(c, ...at, 420, '#fff0b8', 0.9 * dawn, { grain: 0.25 });
+    halo(c, ...at, 90, '#fffbe2', dawn, { grain: 0.1 });
+  });
+}
+const ROOFS = [[0, 0.34, 0.26], [0.3, 0.26, 0.42], [0.52, 0.42, 0.22], [0.9, 0.24, 0.5], [1.1, 0.4, 0.3], [1.46, 0.3, 0.4], [1.72, 0.44, 0.2], [2.1, 0.3, 0.46], [2.36, 0.3, 0.26]];
+/** The roofs in front of it and the frame */
+function frame(ctx, S, day) {
+  const { x0, x1, y0, y1 } = WINDOW;
+  const { at, quad } = paneOf(S);
+  inside(ctx, quad(x0, x1, y0, y1), (c) => {
+    for (const [dx, wide, high] of ROOFS) {
       const [a, b] = [x0 + dx, x0 + dx + wide];
-      form(c, [at(a, y0), at(a, y0 + high), at((a + b) / 2, y0 + high + 0.1), at(b, y0 + high), at(b, y0)], mixHex('#090f34', '#6b4c74', dawn), sh(...at(b, y0 + high), ...at(a, y0 + high - 0.1), mixHex('#16205a', '#ffd0a0', dawn), 0.6 * dawn));
+      form(c, [at(a, y0), at(a, y0 + high), at((a + b) / 2, y0 + high + 0.1), at(b, y0 + high), at(b, y0)], ['#090f34', '#6b4c74'][day], sh(...at(b, y0 + high), ...at(a, y0 + high - 0.1), '#ffd0a0', 0.6 * day));
     }
   });
   const bar = 0.032;
-  const frame = mixHex('#7c7a80', '#d9c7a8', dawn);
-  for (const x of [x0, (x0 + x1) / 2, x1]) form(ctx, quad(x - bar, x + bar, y0 - bar, y1 + bar), frame, sh(...at(x - bar, 0), ...at(x + bar, 0), '#fff1d0', 0.2 + 0.6 * dawn));
-  form(ctx, quad(x0 - bar, x1 + bar, y1 - bar, y1 + bar), frame);
-  form(ctx, quad(x0 - bar, x1 + bar, y0 + 0.93, y0 + 0.97), frame);
-  form(ctx, [at(x0 - 0.1, y0 - 0.06), at(x0 - 0.1, y0), at(x1 + 0.1, y0), at(x1 + 0.1, y0 - 0.06)], mixHex('#8d8a8c', '#f0dfba', dawn));
+  const wood = ['#7c7a80', '#d9c7a8'][day];
+  for (const x of [x0, (x0 + x1) / 2, x1]) form(ctx, quad(x - bar, x + bar, y0 - bar, y1 + bar), wood, sh(...at(x - bar, 0), ...at(x + bar, 0), '#fff1d0', 0.2 + 0.6 * day));
+  form(ctx, quad(x0 - bar, x1 + bar, y1 - bar, y1 + bar), wood);
+  form(ctx, quad(x0 - bar, x1 + bar, y0 + 0.93, y0 + 0.97), wood);
+  form(ctx, [at(x0 - 0.1, y0 - 0.06), at(x0 - 0.1, y0), at(x1 + 0.1, y0), at(x1 + 0.1, y0 - 0.06)], ['#8d8a8c', '#f0dfba'][day]);
+}
+/** Night and morning as two still pictures, the one fades into the other */
+function brightening(ctx, S, dawn) {
+  const both = (key, draw) => [0, 1].forEach((day) => {
+    ctx.save();
+    if (day) ctx.globalAlpha *= dawn;
+    ctx.drawImage(art(`5 window ${key} ${day}`, W, H, (c) => draw(c, S, day), 1.3), 0, 0, W, H);
+    ctx.restore();
+  });
+  const { left, right, top, bottom } = paneOf(S);
+  halo(ctx, (left + right) / 2, (top + bottom) / 2 + 60, 1100, '#ffcf96', 0.7 * dawn, { grain: 0.3 });
+  both('sky', sky);
+  sun(ctx, S, dawn);
+  both('frame', frame);
 }
 
 const lens = (t, m) => {
   const u = s2(lin(m.a - 0.1, m.b + 0.4, t));
   return stage({ ...EYE, d: EYE.d + 0.34 * (1 - s2(lin(m.a - 0.1, m.a + 1.6, t))) - 0.3 * u });
 };
-function base(ctx, S, from, to) { // the body of the couch, its side towards us, lit only from behind
+function base(ctx, S, dawn) { // the body of the couch, its side towards us, lit only from behind
   const { x0, x1, z0, y } = COUCH;
   const at = (x, up, z = z0) => S.pt(x, up, z);
   for (const x of [x0 + 0.16, x1 - 0.16]) form(ctx, [at(x - 0.024, y - 0.1), at(x + 0.024, y - 0.1), at(x + 0.024, 0), at(x - 0.024, 0)], '#12282e', sh(...at(x + 0.03, 0.4), ...at(x - 0.01, 0.4), '#7fa3a0', 0.6));
-  form(ctx, [at(x0 - 0.03, y + 0.01), at(x1 + 0.03, y + 0.01), at(x1 + 0.03, y - 0.17), at(x0 - 0.03, y - 0.17)], from, sh(0, at(0, y - 0.17)[1], 0, at(0, y - 0.04)[1], to, 0.8));
+  form(ctx, [at(x0 - 0.03, y + 0.01), at(x1 + 0.03, y + 0.01), at(x1 + 0.03, y - 0.17), at(x0 - 0.03, y - 0.17)], '#17474f', ...[['#2b7078', 0.8], ['#d9a07c', 0.8 * dawn]].map(([colour, a]) => sh(0, at(0, y - 0.17)[1], 0, at(0, y - 0.04)[1], colour, a)));
 }
 
 export function dawnScene(ctx, t, s) {
@@ -74,8 +104,8 @@ export function dawnScene(ctx, t, s) {
   ctx.scale(own, own);
   ctx.translate(-960, -408);
   ctx.drawImage(room('5 dawn', wide, { left: -2.7, right: 2.7, back: 3.42, lamps: [{ at: [0, 1.6, 2.7], power: 0.42, reach: 1.1 }], dim: 0.15 }), 0, 0);
+  brightening(ctx, wide, dawn);
   ctx.restore();
-  morning(ctx, S, dawn, t);
   // the light of the window on the floor
   form(ctx, [S.pt(-1.2, 0, 3.0), S.pt(1.3, 0, 3.0), S.pt(2.0, 0, 0.2), S.pt(-1.9, 0, 0.2)], rgba('#ffd9a4', 0.32 * dawn), sh(960, S.Y(0, 0.3), 960, S.Y(0, 2.6), '#3a5a66', 0.6));
 
@@ -112,7 +142,7 @@ export function dawnScene(ctx, t, s) {
   drawHer(ctx); // the legs hang down on the far side, the couch covers them
   drawYou(ctx);
 
-  base(ctx, S, '#17474f', mixHex('#2b7078', '#d9a07c', dawn));
+  base(ctx, S, dawn);
   const dent = 0.4 + 0.6 * s2(lin(m.sit + 0.35, m.sat + 0.1, t));
   couchPaper(ctx, S, { key: '5 dawn', ...COUCH, press: [[you, z], [she, z]], folds: 16, reach: 0.4, cell: 0.05, crinkle: 0.55, calm: 1 - 0.6 * s2(lin(m.sit + 0.3, m.sat, t)) * (1 - 0.5 * s2(lin(m.sat, m.sat + 1.2, t))), lamp: [0, 0.4, 1], bright: mix(0.25, 1, dawn) });
 
@@ -145,7 +175,11 @@ const BIG = 318;
 const behind = () => soft('5 early room', W, H, (c) => {
   const S = stage({ x: 0.6, h: 1.5, d: 0.2, yh: 420, f: 1250 });
   c.drawImage(room('5 early', S, { left: -2.7, right: 3.4, back: 3.42, lamps: [{ at: [-1.4, 1.7, 2.9], power: 1.1, reach: 1.5 }], dim: 0.22 }), 0, 0);
-  morning(c, { ...S, pt: (x, y, z) => S.pt(x - 0.85, y, z) }, 1, 0);
+  const pane = { ...S, pt: (x, y, z) => S.pt(x - 0.85, y, z) };
+  halo(c, S.X(-0.85, WINDOW.z), 480, 1100, '#ffcf96', 0.7, { grain: 0.3 });
+  sky(c, pane, 1);
+  sun(c, pane, 1);
+  frame(c, pane, 1);
 }, 9, 2);
 /** Where each letter comes from: only A, R and L have been here before */
 const COMES = [{ from: [-760, 420, -1.2], late: 0.34 }, { from: [-260, 1250, 1.1], late: 0.0 }, { from: [120, 1330, -0.9], late: 0.1 }, { from: [420, 1240, 1.3], late: 0.2 }, { from: [820, 380, 1.1], late: 0.42 }];

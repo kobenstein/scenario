@@ -2,7 +2,7 @@
 import {
   clamp, H, halo, lin, mix, osc, personS, s2, scaled, stage, W,
 } from '../../../../bausatz/index.mjs';
-import { field, folder, heaven } from './files.mjs';
+import { field, folder, GRID, heaven, TOP } from './files.mjs';
 import { dressed } from './hook_archive.mjs';
 import { line, lit } from './line.mjs';
 import { arm, gloom, heard, still, way } from './s5_parts.mjs';
@@ -38,7 +38,7 @@ export function yoursScene(ctx, t, s, { breath = 1 } = {}) {
   heaven(ctx, S.yh, 'late', 360);
   halo(ctx, 250, S.yh + 6, 900, '#8b93c9', 0.55, { flat: 0.3, grain: 0.35 }); // the first grey
   const on = s2(lin(0, 0.08, run)) * (1 - lin(0.5, 0.62, run));
-  field(ctx, S, t, { mood: 'late', lamp: 360, shade: 0.55, lines: on > 0 ? [{ z, on, w: 4, alive: 1 }] : [] });
+  field(ctx, S, t, { mood: 'late', lamp: 360, shade: 0.55, lines: on > 0 ? [{ z, on, w: 4, alive: 1 }] : [], each: (_, row) => (S.Y(TOP, row * GRID.away) > 830 ? { text: '' } : null) }); // no word down where the subtitles are
 
   // yours, right in front of the lens
   const down = lin(0.5, 1, run);

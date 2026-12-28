@@ -1,6 +1,6 @@
 // S.05: Kyra's own file as a wall of carved letters, as long as a street. She rolls along it with her fingertips on the stone and stops: one letter stands on its head, and light falls through it.
 import {
-  art, circlePts, clamp, form, H, halo, lin, mix, mixHex, prng, rgba, s2, scaled, sh, type, W, xo,
+  art, form, H, halo, lin, mix, mixHex, prng, rgba, s2, scaled, sh, type, W, xo,
 } from '../../../../bausatz/index.mjs';
 import { kyraS, pace } from './kyra.mjs';
 import { onWallQuad } from './s4b_parts.mjs';

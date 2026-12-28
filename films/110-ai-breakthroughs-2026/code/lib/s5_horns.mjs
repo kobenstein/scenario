@@ -166,21 +166,36 @@ export function hornScene(ctx, t, s, { wave = 1 } = {}) {
     ctx.restore();
     stars(ctx, 88, 90, 520, 0.7 * s2(lin(0.5, 1, night)), 0);
   }
+  const lens = (c) => {
+    c.translate(960, 700);
+    c.scale(1 + 0.03 * push + 0.1 * rise, 1 + 0.03 * push + 0.1 * rise);
+    c.translate(-960, -700);
+  };
+  /** The flowers of one layer. Night falls on all of them at once, on a page of their own */
+  const flowers = (layer, dark) => ctx.drawImage(still(2, (c) => {
+    c.save();
+    lens(c);
+    for (const one of FLOWERS) if (layer.includes(one.layer)) flower(c, t, m, one, { dark, calm });
+    c.restore();
+    if (night <= 0) return;
+    c.globalCompositeOperation = 'source-atop';
+    c.fillStyle = rgba('#231b4c', 0.6 * night);
+    c.fillRect(0, 0, W, H);
+  }), 0, 0);
   ctx.save();
-  ctx.translate(960, 700);
-  ctx.scale(1 + 0.03 * push + 0.1 * rise, 1 + 0.03 * push + 0.1 * rise);
-  ctx.translate(-960, -700);
+  lens(ctx);
 
   // the meadow comes up behind the stalks, and you in it with yours
   const horizon = 1190 - 330 * rise;
-  form(ctx, [...Array.from({ length: 60 }, (_, i) => [i * 34 - 90, horizon + 14 * Math.sin(i * 0.31) - 10 * Math.sin(i * 0.13)]), [W + 90, H + 90], [-90, H + 90]], mixHex('#5c4a5e', '#2b2c62', night), sh(960, horizon - 20, 960, horizon + 150, mixHex('#f0b088', '#8d83c0', night), 0.65));
+  form(ctx, [...Array.from({ length: 60 }, (_, i) => [i * 34 - 90, horizon + 14 * Math.sin(i * 0.31) - 10 * Math.sin(i * 0.13)]), [W + 90, H + 90], [-90, H + 90]], mixHex('#5c4a5e', '#2b2c62', night), sh(960, horizon - 20, 960, horizon + 150, '#8d83c0', 0.65 * night), sh(960, horizon - 20, 960, horizon + 150, '#f0b088', 0.65 * (1 - night)));
   if (rise > 0) you(ctx, 1395, horizon + 26, 330, t, m, night, calm);
   const random = prng(63);
   heaps(ctx, Array.from({ length: 130 }, () => ({ x: random() * (W + 160) - 80, long: mix(30, 76, random()), p: random() * 6 })), mixHex('#4a3a52', '#1f2152', night), (q, { x, long, p }) => blade(q, x, horizon + 40, long, 10 * calm * osc(t, 3, p) + 14 * Math.sin(p), 4));
 
-  const dark = 0.68 * night;
-  for (const one of FLOWERS) if (one.layer === 0) flower(ctx, t, m, one, { dark: mix(0.28, 0.72, night), calm });
-  for (const one of FLOWERS) if (one.layer === 1) flower(ctx, t, m, one, { dark, calm });
+  ctx.restore();
+  flowers([0, 1], 0.08);
+  ctx.save();
+  lens(ctx);
   for (const one of FLOWERS) if (one.word) shout(ctx, t, m, one);
 
   // the blade it sits on
@@ -191,8 +206,8 @@ export function hornScene(ctx, t, s, { wave = 1 } = {}) {
   cricket(ctx, x + 6, y, 74, Math.sin(t * 38), wave);
 
   heaps(ctx, Array.from({ length: 34 }, () => ({ x: random() * (W + 200) - 100, long: mix(120, 420, random() ** 1.7), p: random() * 6 })).filter((one) => Math.abs(one.x - 960) > 190), mixHex('#30234a', '#12143c', night), (q, { x: gx, long, p }) => blade(q, gx, H + 60, long, 22 * calm * osc(t, 2.9, p) + 40 * Math.sin(p), 10));
-  for (const one of FLOWERS) if (one.layer === 2) flower(ctx, t, m, one, { dark: mix(0.35, 0.8, night), calm });
   ctx.restore();
+  flowers([2], 0.35);
   gloom(ctx, 960, 640, { a: mix(0.08, 0.62, night), near: 380, far: 1300, tone: '#2c2460' });
 }
 /** You far back in the meadow, a yellow one at your mouth. It is the last that goes silent */
@@ -208,7 +223,7 @@ function you(ctx, x, y, h, t, m, night, calm) {
     c.save();
     c.translate(hand[0] - 30, hand[1] - 20);
     c.rotate(mix(-0.15, 0.9, down) + 0.02 * calm * Math.sin(t * 40) * (1 - shut));
-    horn(c, 270, 150, 'yours', shut, { dark: 0.3 * night });
+    horn(c, 270, 150, 'yours', shut, { dark: 0.15 });
     c.restore();
     arm(c, look, [-10, -762], hand, { bend: 1, rim: 1, lit: 0.6, turn: mix(-1.1, 0.5, down) });
   });

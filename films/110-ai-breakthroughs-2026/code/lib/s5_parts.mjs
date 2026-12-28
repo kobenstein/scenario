@@ -13,11 +13,11 @@ export const ALL = [[-80, -80], [W + 80, -80], [W + 80, H + 80], [-80, H + 80]];
 // ── pages ──
 const PAGES = Array.from({ length: 4 }, () => canvas());
 /** A whole picture that is cut, moved or zoomed is painted on one of these first. Valid until the same number is used again. Page 3 belongs to way() */
-export function still(i, draw, { cut = false } = {}) {
+export function still(i, draw) {
   const [picture, ctx] = PAGES[i];
   ctx.reset();
   draw(ctx);
-  return cut ? freeze(picture) : picture;
+  return picture;
 }
 
 const SEAM = 0.06; // share of a way at both ends in which it settles into exactly the old or the new picture
@@ -79,7 +79,7 @@ export function blade(c, x, y, long, bend, wide) {
   c.quadraticCurveTo(x + wide * 0.8 + bend * 0.25, y - long * 0.5, x + wide, y);
   c.closePath();
 }
-/** Many small shapes in heaps of 24 to one path: list.forEach adds one shape each, a single huge path would take seconds */
+/** Many small shapes in heaps of 24 to one path: add(ctx, one) adds one shape. A single huge path would take seconds */
 export function heaps(ctx, list, colour, add) {
   ctx.fillStyle = colour;
   for (let i = 0; i < list.length; i += 24) {
@@ -108,7 +108,7 @@ export function stars(ctx, seed, count, low, a = 1, t = 0) {
 }
 
 // ── the thirty place numbers, each in the stuff of its place ──
-/** What a part hands on as `numbers`. Parts 2b and 2c may still be missing: then their numbers are plain ones, and the film goes on */
+/** What a part hands on as `numbers`. While part 2b is missing, its numbers are plain ones, and the film goes on */
 async function numbersOf(name) {
   if (!fs.existsSync(new URL(`./${name}.mjs`, import.meta.url))) return {};
   try {

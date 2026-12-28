@@ -1,8 +1,7 @@
 // S.04: the sea cut open. Below the whale lets golden vowels rise, a, i, a. They burst on the surface, and what reaches your headphones in the boat is CLICK CLICK CLICK.
 import {
-  art, blob, circlePts, clamp, form, H, halo, limb, lin, memo, mix, mixHex, orb, osc, plate, prng, rgba, ring, s2, scaled, sh, type, W, xo,
+  art, blob, circlePts, clamp, form, H, halo, limb, lin, memo, mix, mixHex, orb, osc, personS, plate, prng, rgba, ring, s2, scaled, sh, type, W, xo,
 } from '../../../../bausatz/index.mjs';
-import { personS } from '../../../../bausatz/index.mjs';
 import { GOLD, WHO } from './look.mjs';
 import { arm, during, heard, inside, stars, still, way, zoomPage } from './s5_parts.mjs';
 import { villageScene, WELL } from './s5_village.mjs';
@@ -53,15 +52,16 @@ function rower(ctx, t, m, hit) {
     personS(c, 0, 0, 1000, { look, hair, t, sit: 1, arms: 'none', nod, dip: 10 * hit, l: 0.25, r: 1, shade: 0.8 });
     c.save();
     c.translate(0, 10 * hit);
-    const [cx, cy] = [-16, -690];
-    form(c, limb([[cx - 14, cy + 10], [cx - 24, cy - 70], [cx - 2, cy - 126], [cx + 30, cy - 116], [cx + 38, cy - 60]], [12, 14, 16, 13, 9], 40), '#2a3270', sh(120, -800, -20, -740, '#dfe6ff', 0.8));
-    form(c, (q) => blob(q, [[cx - 54, cy - 42], [cx - 2, cy - 62], [cx + 44, cy - 36], [cx + 50, cy + 26], [cx + 2, cy + 58], [cx - 50, cy + 34]]), '#2a3270', sh(cx + 80, cy - 60, cx - 20, cy + 20, '#dfe6ff', 0.75));
-    arm(c, look, [-10, -560], [22, -640], { bend: 1, rim: 1, lit: 0.9, turn: -1.2 });
+    const [cx, cy] = [-44, -712];
+    form(c, limb([[cx, cy], [cx + 1, cy - 52], [cx + 14, cy - 92], [cx + 32, cy - 101]], [9, 9, 9, 7], 40), '#8c97d8', sh(cx - 20, cy - 40, cx + 6, cy - 50, '#2a3270', 0.8));
+    form(c, (q) => q.ellipse(cx, cy, 31, 38, 0.06, 0, 7), '#8c97d8', sh(cx - 34, cy + 40, cx + 8, cy - 10, '#2a3270', 0.85), sh(cx + 34, cy - 40, cx + 6, cy, '#f2f5ff', 0.7));
+    form(c, (q) => q.ellipse(cx + 2, cy, 16, 21, 0.06, 0, 7), '#39428c');
+    arm(c, look, [-10, -560], [-14, -676], { bend: 1, rim: 1, lit: 0.9, turn: -1.2 });
     c.restore();
   });
   ctx.drawImage(hull(), -380, -110 + 18);
   // the cable of the microphone hangs over the edge down into the water
-  form(ctx, limb([[-30, -232], [24, -150], [120, -74], [226, -78], [280, 0], [286, 230 + 6 * osc(t, 4)]], [2.6, 2.6, 2.6, 2.6, 2.6, 2.6], 80), '#0b1248', sh(400, 0, 260, 0, '#aebcff', 0.6));
+  form(ctx, limb([[-58, -246], [16, -160], [120, -74], [226, -78], [280, 0], [286, 230 + 6 * osc(t, 4)]], [2.6, 2.6, 2.6, 2.6, 2.6, 2.6], 80), '#0b1248', sh(400, 0, 260, 0, '#aebcff', 0.6));
   form(ctx, limb([[286, 226 + 6 * osc(t, 4)], [286, 262 + 6 * osc(t, 4)]], [9, 9], 10), '#e6ebff', sh(270, 0, 292, 0, '#2a3a90', 0.7));
   ctx.restore();
 }
