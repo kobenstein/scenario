@@ -2,7 +2,7 @@
 import {
   art, blob, circlePts, clamp, form, H, halo, limb, lin, memo, mix, mixHex, plate, q4, rgba, ring, s2, sh, spring, type, W,
 } from '../../../../bausatz/index.mjs';
-import { hand, POSE } from '../../../../bausatz/hands.mjs';
+import { hand, handAt, handPath, POSE } from '../../../../bausatz/hands.mjs';
 import { box, dust, oneSheet } from './s1a_parts.mjs';
 import { line } from './line.mjs';
 import { GOLD, LINE, WHO } from './look.mjs';
@@ -22,10 +22,26 @@ function table(ctx, options) {
 
 // ── 1.26 ──
 const ROMAN = { skin: ['#a8734e', '#ffe0ac', '#5f3a34'], coat: ['#d9cdb8', '#fff6dd', '#8d7a76'], legs: ['#8d7a76', '#fff6dd', '#5f3a34'], shoe: '#5f3a34', hair: '#2a1a1c', jaw: 1 };
-const nailHand = () => art('1a nail hand', 1200, 1200, (c) => { // the point of the nail lies at 330, 330
-  form(c, [[330, 330], [346, 336], [612, 554], [594, 576], [337, 347]], '#4c4a55', sh(330, 420, 440, 400, '#e6dfd0', 0.7));
-  hand(c, 660, 640, 640, { look: ROMAN, pose: POSE.knife, yaw: 150, pitch: 0.6, roll: -46, sleeve: false, elbow: [1500, 1500], l: 1, r: 0.1, top: 0.6, shade: 0.85 });
+/** An iron nail in units of the hand, its point on the right */
+const NAIL = [[-330, -40], [-296, -44], [-290, -21], [300, -12], [455, 0], [300, 12], [-290, 21], [-296, 44], [-330, 40]];
+/** The hand with the nail between thumb and forefinger: where it lies so that the point is at 330, 330 */
+const nailGrip = () => memo('1a nail grip', () => {
+  const [size, turned] = [600, { look: ROMAN, pose: POSE.pinch, yaw: 80, pitch: 0.6, roll: 4, sleeve: false, l: 1, r: 0.1, top: 0.6, shade: 0.85 }];
+  const { grip } = handAt(0, 0, size, turned);
+  const point = ([x, y]) => [grip.x + (size / 1000) * (x * Math.cos(grip.angle) - y * Math.sin(grip.angle)), grip.y + (size / 1000) * (x * Math.sin(grip.angle) + y * Math.cos(grip.angle))];
+  const [tx, ty] = point(NAIL[4]);
+  const [x, y] = [330 - tx, 330 - ty];
+  return { x, y, size, nail: NAIL.map((p) => { const [px, py] = point(p); return [x + px, y + py]; }), options: { ...turned, elbow: [x + 430, y + 900] } };
+});
+const nailHand = () => art('1a nail hand', 1300, 1300, (c) => {
+  const { x, y, size, options } = nailGrip();
+  hand(c, x, y, size, { ...options, holds: (q) => { form(q, NAIL, '#4c4a55', sh(0, -30, 0, 16, '#e6dfd0', 0.7)); return NAIL; } });
 }, 1);
+const nailShadow = () => art('1a nail hand shadow', 1300, 1300, (c) => {
+  const { x, y, size, nail, options } = nailGrip();
+  form(c, handPath(x, y, size, options), '#17150f');
+  form(c, nail, '#17150f');
+}, 0.6);
 const scratched = (t, { scratch, ready }) => LINES.length * lin(scratch, ready, t) ** 0.92;
 /** Shadows of heads: what they wear is drawn on a head of 200 px, the middle of the head at 0, 0, the neck downwards */
 const HEADS = [
@@ -75,11 +91,13 @@ export function scratching(ctx, t, when) {
       return put([mix(a[0], b[0], m - j), mix(a[1], b[1], m - j)]);
     }).reduce(([x, y], p) => [x + p[0] / 7, y + p[1] / 7], [0, 0]);
     const [hx, hy] = [mx + 900 * Math.max(leave, come), my + 620 * Math.max(leave, come)];
-    ctx.save();
+    ctx.save(); // the shadow begins at the point and is further away the higher the hand is
     ctx.globalAlpha *= 0.4;
-    form(ctx, limb([[hx + 36, hy + 26], [hx + 330, hy + 330], [hx + 700, hy + 760]], [10, 120, 150], 40), '#17150f');
+    ctx.translate(hx, hy);
+    ctx.scale(1.1, 1.1);
+    ctx.drawImage(nailShadow(), -330, -330, 1300, 1300);
     ctx.restore();
-    ctx.drawImage(nailHand(), hx - 330, hy - 330, 1200, 1200);
+    ctx.drawImage(nailHand(), hx - 330, hy - 330, 1300, 1300);
   }
   // heads, one after the other: it bends in, shakes, goes
   const near = when.heads.map((start, k) => ({ age: t - start, k })).filter(({ age, k }) => age > 0 && (k === when.heads.length - 1 || age < 0.72));
@@ -131,10 +149,17 @@ export function hallToStone(ctx, u, { before, after, t }, was) {
 // ── 1.27 ──
 /** Tracks the games leave: first here, then there, then where the stone is really worn */
 const TRACKS = [[0, 5, 9], [3, 4, 6], WORN];
-const PIECES = [ // four hounds and two hares: which points they go to, one move after the other
-  { colour: 0, way: ['a', 'p', 'l', 'd', 'c', 'q', 'r', 'c', 'q', 'b', 'r'] }, { colour: 0, way: ['d', 'c', 'q', 'p', 'a', 'b', 'q', 'r', 'c', 'r', 'q'] },
-  { colour: 0, way: ['l', 'a', 'b', 'q', 'p', 'd', 'c', 'q', 'b', 'q', 'c'] }, { colour: 1, way: ['r', 'q', 'c', 'r', 'b', 'r', 'b', 'a', 'r', 'c', 'b'] }, { colour: 1, way: ['b', 'r', 'q', 'c', 'q', 'l', 'a', 'p', 'p', 'l', 'a'] },
+/** Three teal stones against two white ones: where each lies at first */
+const COLOURS = [0, 0, 0, 1, 1];
+export const FIRST = ['b', 'd', 'r', 'l', 'p'];
+/** [which stone, where to]. The two take turns, every stone goes along one line to the next free point, and with the last move one of the whites is shut in. The first 15 belong to RULES 1, the next 5 to RULES 2 */
+export const MOVES = [
+  [0, 'a'], [4, 'q'], [0, 'p'], [3, 'a'], [1, 'c'], [4, 'b'], [0, 'l'], [3, 'p'], [1, 'q'], [4, 'a'], [2, 'c'], [3, 'd'], [1, 'b'], [4, 'p'], [0, 'a'],
+  [3, 'l'], [2, 'd'], [4, 'q'], [2, 'c'], [3, 'p'],
+  [1, 'r'], [4, 'b'], [2, 'q'], [3, 'd'], [1, 'c'], [4, 'r'], [0, 'b'],
 ];
+/** The five points on which they lie after so many moves */
+export const stonesAfter = (count) => MOVES.slice(0, count).reduce((places, [i, goal]) => places.with(i, goal), FIRST);
 const pebble = (colour) => art(`1a pebble ${colour}`, 120, 100, (c) => {
   c.translate(60, 50);
   form(c, (q) => blob(q, [[-44, -4], [-26, -30], [12, -34], [42, -14], [40, 16], [8, 30], [-32, 24]]), colour ? '#f7f3ea' : '#1f6f86', sh(-60, -44, 8, 6, colour ? '#ffffff' : '#b5f3ff', 0.8), sh(56, 44, 6, 2, colour ? '#9d93a6' : '#08263a', 0.75));
@@ -174,14 +199,14 @@ export function playing(ctx, t, when) {
     form(ctx, limb(pts, [2, 13, 2], 20), rgba('#fffdf0', gold * Math.sin(Math.PI * run) ** 0.5));
   });
   // the pieces and the two that move them
-  const pace = (time) => { const a = time - when.start + 0.4; return a <= 0 ? 0 : 2.1 * a + 0.32 * a * a; }; // moves until this second, faster and faster
-  const done = Math.min(pace(t), Math.floor(pace(when.fit + 0.1)) + 0.999); // the move that has begun is finished
-  const turnOf = Math.floor(done) % PIECES.length;
+  const pace = (time) => { const a = Math.max(0, time - when.start + 0.4); return 2.1 * a + 0.32 * a * a; }; // faster and faster
+  const done = Math.min(MOVES.length * (pace(t) / pace(when.fit + 0.1)), MOVES.length - 0.001); // moves until this second, the last one ends when it fits
+  const [turnOf, goal] = MOVES[Math.floor(done)];
   const step = q4(lin(0.05, 0.8, done % 1));
-  PIECES.forEach(({ colour, way }, i) => {
-    const count = Math.max(0, Math.floor((done - i - 1) / PIECES.length) + 1); // how many of its moves are finished
+  const now = stonesAfter(Math.floor(done));
+  COLOURS.forEach((colour, i) => {
     const moving = turnOf === i;
-    const [a, b] = [NODES[way[count % way.length]], NODES[way[(count + 1) % way.length]]];
+    const [a, b] = [NODES[now[i]], NODES[moving ? goal : now[i]]];
     const u = moving ? step : 0;
     const p = [mix(a[0], b[0], u), mix(a[1], b[1], u)];
     const lie = [(i % 3) * 9 - 9, (i % 2) * 12 - 6];

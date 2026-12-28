@@ -135,35 +135,47 @@ const desk = () => soft('1a desk', W + 160, 560, (c) => {
   form(c, limb([[590, 300], [860, 320], [1080, 350]], [40, 34, 4], 20), 'rgba(120,84,118,0.45)');
 }, 16, 3);
 const DIM = '#7f79a0'; // white paper where the sun does not reach it
-const inShade = () => art('1a sheet in the shade', W, H, (c) => form(c, box(0, 0, W, H), DIM, sh(-260, -100, 900, 560, '#b0a9c9', 0.85), sh(W + 160, H + 100, 700, 340, '#4b4574', 0.85)), 1);
+const inShade = () => art('1a sheet in the shade', W, H, (c) => form(c, box(0, 0, W, H), DIM, sh(-260, -100, 900, 560, '#b0a9c9', 0.85), sh(W + 160, H + 100, 700, 340, '#5f588c', 0.5)), 1);
 const inSun = () => art('1a sheet in the sun', W, H, (c) => form(c, box(0, 0, W, H), '#ffdfb0', sh(-200, -60, 1000, 560, '#fff4da', 0.9), sh(W + 200, H + 100, 900, 480, '#eeab8c', 0.75)), 1);
-/** The sun comes through two windows of six panes: [X, Z] of their upper left corner. It wanders over the sheet while we count */
-const WINDOWS = [[-5.5, -2.65], [2.2, -3.1]];
-const PANE = { long: 1.95, wide: 1.72, bar: 0.17 };
-const LEAVES = (() => { const random = prng(1129); return WINDOWS.flatMap(([X, Z], n) => Array.from({ length: 13 }, (_, i) => ({ X: X + 0.4 + 5.6 * random(), Z: Z + 0.2 + 4.4 * random(), turn: 0.5 + 1.5 * random(), size: mix(0.3, 0.56, random()), phase: i * 1.3 + n }))); })();
-export function ground(ctx, see, t, sun = 1) {
-  ctx.drawImage(inShade(), 0, 0);
-  if (sun <= 0.01) return;
-  const away = 0.075 * (t - 190);
-  const flat = ([X, Z]) => see([X, 0, Z]).slice(0, 2);
+/** The sheet lies on a dark table, its two corners towards us are bent up */
+const SHEET = { x0: -4.3, x1: 8.95, z0: -2.42, z1: 2.72, bent: 0.62 };
+const CORNERS = [[SHEET.x1, -1], [SHEET.x0, 1]]; // [X, which way the sheet lies from there]
+const { x0, x1, z0, z1, bent } = SHEET;
+const EDGE = [[x0, z0], [x1, z0], [x1, z1 - bent], [x1 - bent, z1], [x0 + bent, z1], [x0, z1 - bent]];
+export const SQUARED = '#c08420'; // the thin lines of the squares, dark enough for paper in the sun
+/** The outline of the sheet in the picture */
+export const sheetEdge = (see) => EDGE.map(flatTo(see));
+const table = () => art('1a paper table', W, H, (c) => form(c, box(0, 0, W, H), '#4a3150', sh(-200, -100, 900, 500, '#8a5a66', 0.8), sh(W + 100, H + 60, 800, 400, '#231a3c', 0.85)), 1);
+export function ground(ctx, see, t) {
+  const flat = flatTo(see);
+  const edge = sheetEdge(see);
+  ctx.drawImage(table(), 0, 0);
+  for (const Z of [-5, 3.5]) { // the joints between its boards
+    const [a, b] = [flat([-14, Z]), flat([16, Z])];
+    form(ctx, limb([a, b], [2.5, 2.5], 4), rgba('#170f2c', 0.6));
+  }
+  form(ctx, EDGE.map(([X, Z]) => flat([X + 0.13, Z + 0.1])), rgba('#120b26', 0.6));
   ctx.save();
   ctx.beginPath();
-  for (const [X, Z] of WINDOWS) for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) {
-    const corner = (u, v) => flat([X + away + u - 0.24 * v, Z + 0.25 * u + v]);
-    const [u, v] = [i * (PANE.long + PANE.bar), j * (PANE.wide + PANE.bar)];
-    trace(ctx, [corner(u, v), corner(u + PANE.long, v), corner(u + PANE.long, v + PANE.wide), corner(u, v + PANE.wide)]);
-  }
+  trace(ctx, edge);
   ctx.clip();
-  ctx.globalAlpha *= sun;
+  ctx.drawImage(inShade(), 0, 0);
+  // the sun falls on it past the frame of a window: one slanting edge, which wanders while we count
+  const away = 0.06 * (t - 190);
+  ctx.beginPath();
+  trace(ctx, [flat([-9, -4]), flat([9.1 + away, -4]), flat([7.6 + away, 4]), flat([-9, 4])]);
+  ctx.clip();
   ctx.drawImage(inSun(), 0, 0);
-  // the tree in front of the windows moves in the wind
-  for (const { X, Z, turn, size, phase } of LEAVES) {
-    const angle = turn + 0.34 * Math.sin(t * 1.7 + phase) + 0.12 * Math.sin(t * 4.1 + phase * 2);
-    const [cx, cz] = [X + away + 0.2 * Math.sin(t * 1.15 + phase * 0.5), Z + 0.1 * Math.sin(t * 1.5 + phase)];
-    const leaf = [[-1, 0, 1], [-0.35, -0.42], [0.35, -0.36], [1, 0, 1], [0.3, 0.36], [-0.4, 0.38]].map(([a, b, sharp]) => { const [p, q] = flat([cx + size * (a * Math.cos(angle) - b * Math.sin(angle)), cz + size * (a * Math.sin(angle) + b * Math.cos(angle))]); return sharp ? [p, q, 1] : [p, q]; });
-    form(ctx, (c) => blob(c, leaf), rgba(DIM, 0.8));
-  }
   ctx.restore();
+  form(ctx, limb([edge[0], edge[1]], [2.5, 2.5], 4), '#fff6e2');
+  for (const [X, side] of CORNERS) {
+    const [a, b] = [[X, z1 - bent], [X + side * bent, z1]];
+    const tip = [X + side * bent * 0.86, z1 - bent * 0.8];
+    const high = 0.24;
+    form(ctx, [a, [tip[0] + SUN[0] * high, tip[1] + SUN[1] * high], b].map(flat), rgba(SHADE, 0.45));
+    const [p, q, r] = [flat(a), see([tip[0], high, tip[1]]).slice(0, 2), flat(b)];
+    form(ctx, (c) => { c.moveTo(...p); c.quadraticCurveTo(mix(p[0], q[0], 0.6), mix(p[1], q[1], 0.35), ...q); c.quadraticCurveTo(mix(r[0], q[0], 0.35), mix(r[1], q[1], 0.6), ...r); c.closePath(); }, '#e9d3c4', sh(...p, ...r, '#fffaf0', 0.8), sh(...q, mix(p[0], r[0], 0.5), mix(p[1], r[1], 0.5), '#a892b4', 0.5));
+  }
 }
 function paper(ctx, see, { u = 1, t = 0 } = {}) {
   ground(ctx, see, t);
@@ -176,7 +188,7 @@ function paper(ctx, see, { u = 1, t = 0 } = {}) {
       ctx.clip();
       ctx.drawImage(desk(), -80, edge - 452, W + 160, 560);
       ctx.restore();
-      form(ctx, box(-10, edge - 5, W + 20, 9), '#efe4f0', sh(W, 0, 700, 0, '#8d7fbb', 0.7));
+      form(ctx, box(-10, edge - 5, W + 20, 9), '#b67f7c', sh(W, 0, 700, 0, '#4d3560', 0.8)); // the far edge of the table
     }
   }
 }
@@ -312,12 +324,15 @@ export function onPaper(ctx, t, when) {
   if (squares > 0) {
     const reach = 1 + 9 * squares;
     ctx.save();
+    ctx.beginPath();
+    trace(ctx, sheetEdge(see));
+    ctx.clip();
     ctx.globalAlpha *= 0.75;
     for (let i = -7; i <= 8; i++) {
       const X = 5.2 + i - 0.5;
       const Z = i - 0.5;
-      if (Math.abs(X - 5.2) < reach) form(ctx, limb([flat([X, -reach]), flat([X, reach])], [3, 3], 6), GOLD.base);
-      if (Math.abs(Z) < reach) form(ctx, limb([flat([5.2 - reach, Z]), flat([5.2 + reach, Z])], [3, 3], 6), GOLD.base);
+      if (Math.abs(X - 5.2) < reach) form(ctx, limb([flat([X, -reach]), flat([X, reach])], [3, 3], 6), SQUARED);
+      if (Math.abs(Z) < reach) form(ctx, limb([flat([5.2 - reach, Z]), flat([5.2 + reach, Z])], [3, 3], 6), SQUARED);
     }
     ctx.restore();
   }

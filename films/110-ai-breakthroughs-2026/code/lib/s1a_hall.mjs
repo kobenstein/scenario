@@ -6,7 +6,7 @@ import {
 import { ALL, arm, box, dust, eye, foliage } from './s1a_parts.mjs';
 import { line } from './line.mjs';
 import { crowd, GOLD } from './look.mjs';
-import { FROM_ABOVE, ground } from './s1a_paper.mjs';
+import { FROM_ABOVE, ground, sheetEdge, SQUARED } from './s1a_paper.mjs';
 
 // ── the hall ──
 const VIEW = { at: [0, 0, 0], y: 812, k: 172, up: 14.6, far: 9 };
@@ -354,12 +354,13 @@ export function gridToHall(ctx, u, { before, after, t }, when) {
   const stone = s2(lin(0.1, 0.6, u));
   form(ctx, ALL, '#f4cfa0', sh(960, horizon + 40, 960, -300, '#8a5570', 0.8 * stone));
   const floor = [[-60, H + 60], [-60, Math.max(-60, horizon)], [W + 60, Math.max(-60, horizon)], [W + 60, H + 60]];
-  if (stone < 1) { // the sheet with its two windows of sun, until it has become stone
+  const seeSheet = ([X, Y, Z]) => see([X - FROM_ABOVE.at[0], Y, Z]);
+  if (stone < 1) { // the sheet in the sun, until it has become stone
     ctx.save();
     ctx.beginPath();
     trace(ctx, floor);
     ctx.clip();
-    ground(ctx, ([X, Y, Z]) => see([X - FROM_ABOVE.at[0], Y, Z]), t);
+    ground(ctx, seeSheet, t);
     ctx.restore();
   }
   ctx.save();
@@ -367,10 +368,31 @@ export function gridToHall(ctx, u, { before, after, t }, when) {
   form(ctx, floor, '#bd7a7c', sh(-100, 100, 1300, 700, '#ffd9a8', 0.8), sh(W + 100, H, 900, 500, '#8a5070', 0.6));
   ctx.restore();
   const [near, away] = [4.4, mix(-7, -44, v)];
-  const colour = rgba(mixHex(GOLD.base, '#7a4468', stone), 0.85);
+  const colour = rgba(mixHex(SQUARED, '#7a4468', stone), 0.85);
   const wide = (Z) => Math.max(0.5, 0.017 * see([0, 0, Z])[2]);
-  for (let X = -14; X < 14; X++) form(ctx, limb([flat(X + 0.5, near), flat(X + 0.5, mix(near, away, 0.3)), flat(X + 0.5, away)], [wide(near), wide(mix(near, away, 0.3)), wide(away)], 20), colour);
-  for (let Z = Math.ceil(away); Z < 5; Z++) { const y = flat(0, Z - 0.5)[1]; form(ctx, box(-60, y - wide(Z), W + 120, 2 * wide(Z)), colour); }
+  const squares = () => {
+    for (let X = -14; X < 14; X++) form(ctx, limb([flat(X + 0.5, near), flat(X + 0.5, mix(near, away, 0.3)), flat(X + 0.5, away)], [wide(near), wide(mix(near, away, 0.3)), wide(away)], 20), colour);
+    for (let Z = Math.ceil(away); Z < 5; Z++) { const y = flat(0, Z - 0.5)[1]; form(ctx, box(-60, y - wide(Z), W + 120, 2 * wide(Z)), colour); }
+  };
+  if (stone < 1) { // on the sheet they are there already, over its edge they run only as it becomes the floor
+    const edge = sheetEdge(seeSheet);
+    ctx.save();
+    ctx.beginPath();
+    trace(ctx, edge);
+    ctx.clip();
+    squares();
+    ctx.restore();
+    if (stone > 0) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(-60, -60, W + 120, H + 120);
+      trace(ctx, edge);
+      ctx.clip('evenodd');
+      ctx.globalAlpha *= stone;
+      squares();
+      ctx.restore();
+    }
+  } else squares();
   // the dots of the sheet sink into the floor, the thick golden strokes between them go out
   const left = 1 - s2(lin(0.05, 0.45, u));
   if (left > 0) for (let c = 0; c < 6; c++) for (let r = 0; r < 4; r++) {
