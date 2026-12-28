@@ -102,7 +102,7 @@
   {"id": "10.37-zettel", "at": 1032.32, "play": "paper", "with": {"dur": 0.5, "peak": 0.3, "size": 0.6, "stiff": 0.5}, "pan": [0.6, 0.1], "db": -13, "see": "the note flies to the cloth"},
   {"id": "10.37-nadel", "at": 1033.65, "play": "pin", "with": {"size": 1.0}, "pan": 0.05, "db": -6, "room": "desk", "see": "your finger presses the pin in"},
   {"id": "11-stimmen", "at": 1034.0, "play": "crowd", "with": {"dur": 16.5, "heads": 10, "mood": 0.15, "far": 0.8}, "fade": [2.5, 5.0], "db": -21, "bed": true, "see": "quiet voices far down the table"},
-  {"id": "11-zurueck", "at": 1034.95, "play": "gust", "with": {"dur": 1.7, "peak": 0.7, "low": 130, "high": 380, "howl": 0}, "db": -15, "see": "the camera draws back over the table"},
+  {"id": "11-zurueck", "at": 1034.65, "play": "gust", "with": {"dur": 1.7, "peak": 0.7, "low": 130, "high": 380, "howl": 0}, "db": -15, "see": "the camera draws back over the table"},
   {"id": "11-morgen", "at": 1035.5, "play": "birds", "with": {"dur": 15.0, "busy": 0.3, "far": 0.7}, "fade": [1.5, 4.0], "db": -20, "bed": true, "see": "the long table in the morning light"},
   {"id": "11-spatz1", "at": 1036.55, "play": "flutter", "with": {"dur": 0.98, "rate": 22, "birds": 1}, "pan": [-0.7, -0.3], "db": -16, "see": "a sparrow comes and lands beside your plate"},
   {"id": "11-tschilp1", "at": 1037.75, "play": "bird", "with": {"pitch": 3300, "calls": 2}, "pan": -0.3, "db": -14, "room": "street", "see": "it chirps"},

@@ -66,7 +66,7 @@
   {"id": "8.25-wurf", "at": 809.93, "play": "air", "with": {"dur": 0.5, "peak": 0.25, "low": 130, "high": 380, "edge": 0.1}, "hits": [0, 1.35, 2.71], "scatter": 0.3, "db": -13, "see": "two robots throw each other a wheel"},
   {"id": "8.25-faengt", "at": 810.48, "play": "tyre_catch", "hits": [0, 0.012, 1.36, 1.372, 2.72, 2.732], "scatter": 0.6, "vary": 0.04, "pan": 0, "db": -6, "room": "hall", "see": "both catch the wheel of the other and go down on their knees"},
   {"id": "8.25-nabe", "at": 810.88, "play": "hub", "hits": [0, 1.35], "vary": 0.02, "db": -6, "room": "hall", "see": "both wheels sit on the hub"},
-  {"id": "8.25-schraube", "at": 811.44, "play": "knock", "with": {"material": "metal", "pitch": 1500, "hard": 0.45, "ring": 0.09, "loose": 0.3}, "hits": {"n": 34, "dur": 1.95, "ease": 1, "jitter": 0.012}, "vary": 0.09, "pan": -0.05, "db": -9, "see": "you have found the golden screw, it rattles in the tin"},
+  {"id": "8.25-schraube", "at": 811.44, "play": "screw_rattle", "with": {"dur": 1.95, "rate": 10.5, "swell": 0.3, "tail": 0.1}, "pan": -0.05, "db": -5, "see": "you have found the golden screw, it rattles in the tin"},
   {"id": "8.25-letzte", "at": 813.59, "play": "hub", "with": {"last": true}, "db": -5, "room": "hall", "see": "the third time is the last"},
   {"id": "8.26-teller", "at": 814.55, "play": "plate_down", "with": {"on": "wood", "hard": 0.3, "settle": 0.8}, "pan": 0.1, "db": -11, "see": "the wheel is a plate, it rings out"},
   {"id": "8.26-knistert", "at": 815.98, "play": "ember", "with": {"dur": 0.3, "spits": 4}, "hits": [0, 0.35, 0.58, 0.74], "gain": [-4, -2, -1, 0], "db": -15, "see": "the thumbs press, the cookie trembles, a crack runs in"},

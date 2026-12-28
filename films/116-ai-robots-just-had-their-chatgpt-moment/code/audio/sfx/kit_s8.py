@@ -4,6 +4,7 @@ import numpy as np
 
 from foley import on_path, pulses, soft
 from kit import pop, tin
+from kit_s7 import screw_rattle  # the golden screw keeps its voice
 from synth import SR, TAU, band, bell, burst, creak, curve, db, drops, fall, grains, place, samples, stack, struck, wander
 
 
