@@ -211,10 +211,11 @@ function ingredient(ctx, x, y, h, kind, side, t, { cross = 1, huff = 0, wave = 0
     // folded arms, elbows out
     const [fx, fy] = [side * 96, -500];
     for (const s of [-1, 1]) {
-      const shoulder = [s * 236, -610];
-      const elbow = [s * mix(330, 300, cross), mix(-400, -440, cross) - 420 * wave * (s === side ? 1 : 0)];
-      const palm = [mix(s * 330, fx - s * 120, cross), mix(-250, fy + (s === side ? 26 : -22), cross) - 700 * wave * (s === side ? 1 : 0)];
-      form(c, limb([shoulder, elbow, palm], [34, 32, 28], 34), dark, sh(0, -660, 0, -480, light, 0.5));
+      // folded they stay on its own belly, elbows inside the outline: nobody touches the other one
+      const shoulder = [s * mix(236, 206, cross), -600];
+      const elbow = [s * mix(330, 214, cross), mix(-400, -432, cross) - 420 * wave * (s === side ? 1 : 0)];
+      const palm = [mix(s * 330, fx * 0.5 - s * 104, cross), mix(-250, fy + (s === side ? 34 : -30), cross) - 700 * wave * (s === side ? 1 : 0)];
+      form(c, limb([shoulder, elbow, palm], [33, 31, 27], 34), dark, sh(0, -660, 0, -480, light, 0.5));
       form(c, circlePts(...palm, 40, 24), dark, sh(palm[0] - 40, palm[1] - 40, palm[0] + 10, palm[1], light, 0.55));
     }
   });
@@ -232,7 +233,7 @@ export function insidePot(ctx, t, s, { opens = 1 } = {}) {
   ctx.drawImage(potInside(), -100, -100, W + 200, H + 200);
   // the floor of the pot with their two shadows, the lamp stands above us
   form(ctx, (q) => q.ellipse(960, 1070, 1180, 300, 0, 0, 6.29), '#a35c3c', sh(960, 770, 960, 1040, '#ffe2ae', 0.85));
-  const gap = mix(146, 420, parts);
+  const gap = mix(176, 420, parts); // back to back, they lean on each other and do not look at each other
   const huff = ramp(m.stand - 0.05, m.stand + 0.15, t) * (1 - parts);
   const enters = (from) => xo(lin(m.two - from, m.two - from + 0.42, t));
   for (const [kind, side, from] of [['cube', -1, 0.55], ['drop', 1, 0.3]]) {

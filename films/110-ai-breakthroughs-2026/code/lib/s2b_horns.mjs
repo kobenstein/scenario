@@ -245,22 +245,21 @@ export function windowRoom(ctx, t, s) {
   type(ctx, 'THIS LIST', 96, 456 - 24 * (1 - v), { size: 168, color: '#f6f8ff', a: v });
 }
 
-/** The last grey smoke over the pots spreads into a cloth, the cloth flies past us, and it is the curtain at your window */
+/** The last grey smoke over the pots spreads into a cloth, it flies past us to the right, and it is the curtain at your window. Its left edge pulls the room in behind it, so there is never only cloth */
 export const smokeToCurtain = way(0.35, 1.2, (ctx, u, { t, s, next }) => {
-  const e = q4(lin(0, 0.52, u));
-  const f = q4(lin(0.4, 1, u));
-  if (f < 0.02) {
-    const at = sevenSmoke(t, s);
-    placed(ctx, (c) => sevenPots(c, t, s), grow(1, 1.35, e), at, at);
-  } else ctx.drawImage(page(1, (c) => windowRoom(c, t, next)), 0, 0);
-  // the cloth: a circle of smoke that grows until it is everywhere, then its left edge flies away to the right
+  const e = s2(lin(0, 0.66, u)) ** 0.85;
+  const f = q4(lin(0.16, 1, u));
   const [sx, sy] = sevenSmoke(t, s);
   const wave = (n, a) => a * Math.sin(n * 0.9 + t * 13);
-  const r = grow(70, 1750, e);
-  let cloth;
-  if (f <= 0) cloth = Array.from({ length: 48 }, (_, i) => { const a = (i / 48) * 6.2832; return [sx + r * Math.cos(a) * (1 + 0.05 * Math.sin(a * 5 + t * 9)), sy + r * 0.9 * Math.sin(a) * (1 + 0.05 * Math.sin(a * 4 - t * 7))]; });
-  else { const edge = mix(-460, 2300, f); cloth = [...Array.from({ length: 14 }, (_, n) => [edge + wave(n, 90) + 260 * Math.sin((n / 13) * 3.1), -80 + (n / 13) * (H + 160)]), [W + 700, H + 80], [W + 700, -80]]; }
+  const r = grow(70, 1950, e);
+  if (e < 1) placed(ctx, (c) => sevenPots(c, t, s), grow(1, 1.35, e), [sx, sy], [sx, sy]);
+  const puff = Array.from({ length: 48 }, (_, i) => { const a = (i / 48) * 6.2832; return [sx + r * Math.cos(a) * (1 + 0.05 * Math.sin(a * 5 + t * 9)), sy + r * 0.9 * Math.sin(a) * (1 + 0.05 * Math.sin(a * 4 - t * 7))]; });
+  const room = f > 0 ? page(1, (c) => windowRoom(c, t, next)) : null;
+  if (e >= 1) ctx.drawImage(room, 0, 0); else if (room) inside(ctx, puff, (c) => c.drawImage(room, 0, 0));
+  const edge = mix(sx - r * 1.05, 2300, f);
+  const cloth = [...Array.from({ length: 14 }, (_, n) => [edge + (wave(n, 90) + 260 * Math.sin((n / 13) * 3.1)) * Math.min(1, r / 700), -80 + (n / 13) * (H + 160)]), [W + 900, H + 80], [W + 900, -80]];
   ctx.save();
+  if (e < 1) { ctx.beginPath(); puff.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.clip(); }
   ctx.globalAlpha *= Math.min(1, e * 5);
   form(ctx, cloth, '#a9b7e0', sh(sx - r, 0, sx, 0, '#e7ecfa', 0.6));
   inside(ctx, cloth, (c) => { // its folds

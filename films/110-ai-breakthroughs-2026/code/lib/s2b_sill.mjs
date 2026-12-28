@@ -27,18 +27,22 @@ const THINGS = [
 ];
 const THIRTEEN = { x: 3420, y: 900, h: 790 };
 const PAD = 1.5; // the sprites are a little wider than the things
-/** One of them as a sprite: as it is, all in gold, or only its shadow */
+/** One of them as a sprite: as it is, cast in gold, the light on that gold, or only its shadow */
 const sprite = ({ key, draw, h }, kind) => art(`2b sill ${key} ${kind}`, h * PAD * 1.4, h * 1.2, (c) => {
-  const w = h * PAD * 1.4;
-  draw(c, w / 2, h * 1.12, h);
-  if (kind === 'plain') return;
-  c.globalCompositeOperation = 'source-atop';
-  if (kind === 'gold') {
-    c.globalAlpha = 0.8;
-    form(c, box(0, 0, w, h * 1.2), '#f2b93a');
-    c.globalAlpha = 1;
-    form(c, box(0, 0, w, h * 1.2), null, sh(w * 0.2, h * 0.1, w * 0.56, h * 0.6, GOLD.light, 0.8), sh(w * 0.9, h * 1.2, w * 0.45, h * 0.55, GOLD.deep, 0.85));
-  } else form(c, box(0, 0, w, h * 1.2), '#1a0c26');
+  const [w, high] = [h * PAD * 1.4, h * 1.2];
+  const all = box(-20, -20, w + 40, high + 40);
+  const thing = (x = 0, y = 0) => c.drawImage(sprite({ key, draw, h }, 'plain'), x, y, w, high);
+  if (kind === 'plain') { draw(c, w / 2, h * 1.12, h); return; }
+  if (kind === 'gold') { // metal: the drawing stays as light and dark, only its colour becomes gold. Deep at the foot and on the right, bright where the lamp is
+    form(c, all, '#eda92c');
+    c.globalCompositeOperation = 'luminosity'; c.globalAlpha = 0.58; thing(); c.globalAlpha = 1;
+    c.globalCompositeOperation = 'multiply'; form(c, all, null, sh(w * 0.84, h * 1.05, w * 0.46, h * 0.5, '#8a4516', 0.95), sh(0, h * 1.2, 0, h * 0.86, '#7a3a14', 0.55));
+    c.globalCompositeOperation = 'screen'; form(c, all, null, sh(w * 0.2, h * 0.16, w * 0.55, h * 0.6, '#a86a1c', 0.9));
+  } else if (kind === 'rim') { // the edge towards the lamp: the thing without itself, moved a little to the right
+    form(c, all, '#ffe391');
+    c.globalCompositeOperation = 'destination-out'; thing(5, 3);
+  } else form(c, all, kind === 'shine' ? '#fff0b8' : '#1a0c26');
+  c.globalCompositeOperation = 'destination-in'; thing();
   c.globalCompositeOperation = 'source-over';
 }, kind === 'shadow' ? 0.4 : 1);
 const flaskShadow = () => art('2b sill flask shadow', 900, 1060, (c) => { c.translate(450, 1040); flask(c, { number: null }); c.globalCompositeOperation = 'source-atop'; form(c, box(-500, -1060, 1000, 1100), '#1a0c26'); }, 0.4);
@@ -131,7 +135,14 @@ export function sill(ctx, t, s, { tap = true } = {}) {
       const gold = lin(left + w * 0.15, left + w * 0.9, at - 26);
       if (gold > 0) { // gold comes behind the line, never ahead of it
         halo(c, thing.x, thing.y - thing.h * 0.5, thing.h * 0.85, GOLD.base, 0.42 * gold, { grain: 0.25 });
-        inside(c, box(left, top - 10, Math.min(w, at - 26 - left), h + 20), (q) => q.drawImage(sprite(thing, 'gold'), left, top, w, h));
+        inside(c, box(left, top - 10, Math.min(w, at - 26 - left), h + 20), (q) => { q.drawImage(sprite(thing, 'gold'), left, top, w, h); q.drawImage(sprite(thing, 'rim'), left, top, w, h); });
+        const gleam = left + w * 0.1 + (at - 26 - (left + w * 0.9)) * 0.62; // a slanting light runs over the metal once, behind the line
+        if (gleam > left - 80 && gleam < left + w + 80) {
+          c.save();
+          c.globalAlpha *= 0.62 * lin(left - 80, left + w * 0.2, gleam) * (1 - lin(left + w * 0.8, left + w + 80, gleam));
+          inside(c, [[gleam - 34, top + h], [gleam + 26, top + h], [gleam + 26 + h * 0.34, top], [gleam - 34 + h * 0.34, top]], (q) => q.drawImage(sprite(thing, 'shine'), left, top, w, h));
+          c.restore();
+        }
       }
     }
     if (cx > 1000) { contact(c, THIRTEEN.x, THIRTEEN.y, 330, '#160a20', 0.65, 0.16); thirteen(c, t, m); }

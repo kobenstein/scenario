@@ -6,7 +6,7 @@ import {
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { WHO } from './look.mjs';
 import { columns, PAPER } from './s2b_horns.mjs';
-import { arm, box, camera, contact, gloom, grow, heard, inside, mid, onWallQuad, page, placed, put, ramp, spreading, through, way } from './s2b_parts.mjs';
+import { arm, box, camera, contact, gloom, grow, heard, inside, mid, onWallQuad, page, placed, put, ramp, through, veil, way } from './s2b_parts.mjs';
 import { ROD, rodArt, rodNow, stilts } from './s2b_stilts.mjs';
 
 const times = (s) => {
@@ -24,10 +24,10 @@ const front = (ctx, shows) => {
   form(ctx, box(0, 0, 1500, 930), PAPER.base);
   columns(ctx, 30, 40, 400, 850, { seed: 61, count: 2, step: 24, thick: 9 });
   const line = (text, x, y, wide, u) => { if (u <= 0) return; const size = (100 * wide) / widthOf(ctx, text, { size: 100 }); inside(ctx, box(x - 20, y - size, (wide + 40) * u, size * 1.3), (c) => type(c, text, x, y, { size, color: PAPER.ink })); };
-  line('A CHIP WILL LET', 480, 316, 960, shows[0]);
-  line('BLIND PEOPLE', 480, 528, 960, shows[1]);
-  line('SEE', 480, 866, 500, shows[2]);
-  columns(ctx, 1040, 610, 430, 280, { seed: 62, count: 2, step: 24, thick: 9 });
+  line('A CHIP WILL LET', 480, 262, 700, shows[0]);
+  line('BLIND PEOPLE', 480, 432, 700, shows[1]);
+  line('SEE', 480, 868, 640, shows[2]);
+  columns(ctx, 1210, 40, 262, 850, { seed: 62, count: 2, step: 24, thick: 9 }); // her shadow falls here, no word lies under it
 };
 const present = (c, lid = 0) => { // 100 wide, 74 high, its foot at 0
   form(c, box(-50, -58, 100, 58), '#6f4a86', sh(54, 0, -20, 0, '#ffd9b8', 0.75), sh(-50, 0, 0, -20, '#2a1a44', 0.7));
@@ -67,8 +67,10 @@ export function street(ctx, t, s, { batten = 1 } = {}) {
   const shows = [lin(m.other + 0.45, m.chip + 0.15, t), lin(m.blind - 0.35, m.blind + 0.25, t), lin(m.see - 0.18, m.see + 0.08, t)];
   onWallQuad(ctx, page(3, (c) => front(c, shows)), quad, { crop: [0, 0, 1500, 930], step: 6 });
   const on = (u, v) => cam.put([mix(A[0], B[0], u), mix(HIGH, LOW, v), mix(A[1], B[1], u)]).slice(0, 2);
-  const [px, py] = on(0.86, 1.0);
-  const cast = page(4, (c) => { c.transform(1, -0.14, 0, 1, px, py + 6); c.scale(0.62, 0.62); woman(c, t, '#2a3556'); });
+  // the wind: the lamp swings on its pole, and everything its light throws swings along, the other way
+  const swings = osc(t, 0.7, 0, 2.3) + osc(t, 0.3, 1.1, 3.7);
+  const [px, py] = on(0.89, 1.0);
+  const cast = page(4, (c) => { c.transform(1, -0.14, 0.05 * swings, 1, px - 10 * swings, py + 6); c.scale(0.6, 0.62 + 0.012 * swings); woman(c, t, '#2a3556'); });
   inside(ctx, quad, (c) => {
     for (const [u0, u1, dark] of [[0, 0.3, 0.34], [0.3, 0.64, 0.02], [0.64, 1, 0.14]]) form(c, [on(u0, -0.02), on(u1, -0.02), on(u1, 1.02), on(u0, 1.02)], `rgba(66,82,122,${dark})`);
     form(c, [on(0, 0.5), on(1, 0.5), on(1, 1.02), on(0, 1.02)], 'rgba(66,82,122,0.1)');
@@ -82,14 +84,28 @@ export function street(ctx, t, s, { batten = 1 } = {}) {
   form(ctx, limb([quad[1], quad[2]], [5, 5], 4), '#ffffff');
   if (batten) board(ctx, quad[3], quad[2]);
   // the lamp, cut off by the upper edge, and its cone
-  const [lx, ly, lk] = cam.put([3.05, 3.42, 0.5]);
+  const [lx0, ly, lk] = cam.put([3.05, 3.42, 0.5]);
+  const lx = lx0 + 9 * swings;
   const [fx, fy] = cam.put([3.35, 0, 0.5]);
   form(ctx, limb([[fx, fy], [fx, ly - 40]], [0.055 * lk, 0.04 * lk], 8), '#131b2c', sh(fx - 14, 0, fx + 6, 0, '#e8d3a0', 0.6));
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
-  form(ctx, [[lx - 30, ly], [lx + 30, ly], [lx + 330, 1120], [lx - 1080, 1120]], null, sh(lx, ly, lx - 330, 980, '#ffdf9e', 0.42));
+  form(ctx, [[lx - 30, ly], [lx + 30, ly], [lx + 330 + 70 * swings, 1120], [lx - 1080 + 110 * swings, 1120]], null, sh(lx, ly, lx - 330 + 90 * swings, 980, '#ffdf9e', 0.42));
   ctx.restore();
   halo(ctx, lx, ly, 260, '#ffdf9e', 0.85, { grain: 0.2 });
+  for (let i = 0; i < 6; i++) { // moths in the light
+    const a = t * (1.9 + 0.37 * i) * (i % 2 ? -1 : 1) + i * 1.9;
+    const far = 70 + 26 * i + 18 * Math.sin(t * 2.7 + i * 2);
+    const [mx, my] = [lx + far * Math.cos(a), ly + 46 + 13 * i + far * 0.42 * Math.sin(a * 1.3)];
+    const beats = 0.35 + 0.65 * Math.abs(Math.sin(t * 15 + i));
+    for (const d of [-1, 1]) form(ctx, [[mx, my - 2], [mx + d * 11 * beats, my - 9], [mx + d * 9 * beats, my + 5]], '#fff1cf');
+  }
+  // two loose scraps of the paper roll over the pavement
+  for (const [from, seed] of [[0, 0], [2.3, 4]]) {
+    const go = ((t - m.start + from) / 4.6) % 1;
+    const [sx, sy, sk] = cam.put([mix(-5.2, 6.4, go), 0.1 + 0.34 * Math.abs(Math.sin(go * 19 + seed)), 2.5 + 0.5 * Math.sin(go * 6 + seed)]);
+    put(ctx, sx, sy, sk * 0.2, (c) => { form(c, (q) => blob(q, [[-0.6, -0.3, 1], [0.1, -0.45], [0.7, -0.2, 1], [0.5, 0.4, 1], [-0.1, 0.2], [-0.5, 0.45, 1]]), PAPER.base, sh(0.7, 0.4, -0.2, -0.2, '#5a6a86', 0.7)); }, go * 26 + seed);
+  }
   form(ctx, [[fx + 8, ly - 44], [lx - 60, ly - 34], [lx - 74, ly - 2], [lx + 74, ly - 2], [lx + 60, ly - 34]], '#131b2c');
   form(ctx, (q) => q.ellipse(lx, ly, 62, 13, 0, 0, 6.29), '#fff8e2');
   // the pedestal with the present
@@ -153,6 +169,7 @@ export const rodToPage = way(0.35, 1.25, (ctx, u, { t, s, next }) => {
 
 // ── the present, looked into from above ──
 const [CLOSE, HEIGHT] = [1.09, 300]; // so much nearer we are at the end, and the height on the screen that stays where it is
+const LID = [[290, 262], [1630, 262], [1980, 1220], [-60, 1220]]; // the closed lid
 const TRAY = [[356, 300], [1564, 300], [1830, 1130], [90, 1130]];
 const HOLE = { x: 960, y: 610, w: 470, h: 330 };
 const holePts = (more = 0) => rrPts(HOLE.x - HOLE.w / 2 - more, HOLE.y - HOLE.h / 2 - more, HOLE.w + 2 * more, HOLE.h + 2 * more, 44 + more, 96);
@@ -180,7 +197,7 @@ export function lookInto(ctx, t, s, { finger = 1 } = {}) {
   inside(ctx, TRAY, (c) => c.drawImage(velvet(), 0, 0, W, H));
   form(ctx, [[356, 300], [1564, 300], [1572, 326], [348, 326]], 'rgba(18,8,30,0.6)'); // under the hinge it is dark
   // the lid: outside with the ribbon, then edge on, then its white inside
-  const shut = [[290, 262], [1630, 262], [1980, 1220], [-60, 1220]];
+  const shut = LID;
   const open = [[212, -190], [1708, -190], [1626, 268], [294, 268]];
   if (lift < 0.5) {
     const e = lift * 2;
@@ -225,9 +242,16 @@ export const intoTheBox = way(0.3, 1.0, (ctx, u, { t, s, next }) => {
   placed(ctx, (c) => street(c, t, s), size, from, to);
   const [w, top, low] = [54 * k * size, to[1] - 24 * k * size, to[1] + 88 * k * size];
   const gift = [[to[0] - w, top], [to[0] + w, top], [to[0] + w * 0.93, low], [to[0] - w * 0.93, low]];
-  const opens = q4(lin(0.3, 0.96, u));
+  const opens = q4(lin(0.3, 0.9, u));
   if (opens <= 0) return;
-  through(ctx, spreading(gift, opens), page(1, (c) => placed(c, (q) => lookInto(q, t, next), share * size, [960, 610], to)), lin(0.3, 0.4, u));
+  // the present itself is the opening: from its front as it stands there to its lid seen from above, always four clean corners
+  const near = share * size;
+  const lid = LID.map(([x, y]) => [to[0] + (x - 960) * near, to[1] + (y - 610) * near]);
+  veil(ctx, s2(lin(0.45, 0.85, u)), '#3a3249'); // the street gets dark behind it
+  const picture = page(1, (c) => placed(c, (q) => lookInto(q, t, next), near, [960, 610], to));
+  through(ctx, gift.map((p, i) => mid(p, lid[i], opens)), picture, lin(0.3, 0.4, u));
+  const all = lin(0.8, 1, u);
+  if (all > 0) { ctx.save(); ctx.globalAlpha *= all; ctx.drawImage(picture, 0, 0); ctx.restore(); }
 });
 /** The outline of the hollow as it lies on the screen in the last moments, for the way to the door */
 export const hollowNow = () => holePts().map(([x, y]) => [960 + (x - 960) * CLOSE, HEIGHT + (y - HEIGHT) * CLOSE]);

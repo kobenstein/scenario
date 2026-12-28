@@ -97,6 +97,8 @@ const KIDS = [
   { x: 318, y: 428, r: 40, tone: 'sand', from: [-190, 0], at: 0.84, layer: 0 },
   { x: 1604, y: 436, r: 38, tone: 'rose', from: [190, 0], at: 0.9, layer: 0 },
 ];
+/** Before the family is let in, some of them already peek round the curtains, the chairs and the lower edge: [number in KIDS, seconds after COVID is named, how far] */
+const PEEKS = [[4, 0.12, 0.66], [5, 0.42, 0.62], [0, 0.72, 0.62], [3, 1.02, 0.68], [2, 1.3, 0.55]];
 const HANGS = { r: 40, tone: 'moss', drop: 126 }; // this one swings from the chandelier
 
 const times = (s) => {
@@ -112,18 +114,21 @@ export function family(t, s) {
   const small = KIDS.map((kid, i) => {
     const start = m.more - 0.2 + kid.at * span * 0.86;
     const u = lin(start, start + 0.62, t);
-    const come = u <= 0 ? 0 : bk(u, 1.3);
+    const peeks = PEEKS.filter(([who]) => who === i).reduce((most, [, at, far]) => Math.max(most, far * Math.sin(Math.PI * lin(m.covid + at, m.covid + at + 0.72, t)) ** 0.7), 0);
+    const come = Math.max(u <= 0 ? 0 : bk(u, 1.3), peeks);
     const push = 5 * osc(t, 1, i * 1.7, 1.5) * s2(u);
-    return { ...kid, seed: i + 3, x: kid.x + kid.from[0] * (1 - come) + push, y: kid.y + kid.from[1] * (1 - come) - 4 * Math.abs(Math.sin(t * 3 + i)) * s2(u), turn: 0.16 * (1 - come) + 0.05 * osc(t, 1, i, 1.3), hidden: u <= 0 };
+    return { ...kid, seed: i + 3, x: kid.x + kid.from[0] * (1 - come) + push, y: kid.y + kid.from[1] * (1 - come) - 4 * Math.abs(Math.sin(t * 3 + i)) * s2(u), turn: 0.16 * (1 - come) + 0.05 * osc(t, 1, i, 1.3), hidden: u <= 0 && peeks <= 0 };
   });
-  const seat = (who, i, hit) => ({ ...BIG[who], tone: who, seed: i, dress: i ? 'hat' : 'bow', squash: 0.05 * Math.max(0, ring(t - hit, 2.2, 4)) + 0.008 * osc(t, 1, i, 1.2), turn: 0.03 * ring(t - hit, 1.6, 3) });
+  // the two big ones look round to where the little ones giggle
+  const looks = 0.07 * Math.sin((t - m.covid - 0.1) * 3.4) * lin(m.covid + 0.1, m.covid + 0.5, t) * (1 - lin(m.more, m.more + 0.6, t));
+  const seat = (who, i, hit) => ({ ...BIG[who], tone: who, seed: i, dress: i ? 'hat' : 'bow', squash: 0.05 * Math.max(0, ring(t - hit, 2.2, 4)) + 0.008 * osc(t, 1, i, 1.2), turn: 0.03 * ring(t - hit, 1.6, 3) + (i ? looks : -looks) });
   const big = [seat('sars', 0, m.sars), seat('covid', 1, m.covid)];
   const swing = swingOf(t, m);
   const jump = xo(lin(m.more + 0.35, m.more + 0.8, t));
   const hung = { ...HANGS, seed: 21, x: LAMP[0] + 118 * Math.cos(swing) - Math.sin(swing) * (170 + HANGS.drop), y: 60 + Math.cos(swing) * (170 + HANGS.drop) + 118 * Math.sin(swing) - 330 * (1 - jump), layer: 2, turn: swing * 2.2, hidden: jump <= 0 };
   return { big, small, hung, m, swing };
 }
-const swingOf = (t, m) => 0.012 * Math.sin(t * 1.9) + 0.13 * (t > m.more + 0.6 ? Math.exp(-(t - m.more - 0.6) * 0.42) * Math.sin((t - m.more - 0.6) * 2.7) : 0);
+const swingOf = (t, m) => 0.012 * Math.sin(t * 1.9) + 0.05 * lin(m.sars - 0.2, m.sars + 0.8, t) * (1 - lin(m.more, m.more + 0.6, t)) * Math.sin((t - m.sars) * 2.2) + 0.13 * (t > m.more + 0.6 ? Math.exp(-(t - m.more - 0.6) * 0.42) * Math.sin((t - m.more - 0.6) * 2.7) : 0);
 
 const paper = () => memo('2b portrait wall', () => plate(IN.w, IN.h, (x, y) => {
   const [dx, dy] = [x - (LAMP[0] - IN.x), (y - (LAMP[1] - IN.y)) * 1.1];
