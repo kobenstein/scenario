@@ -2,10 +2,10 @@
 // We come out into the noon sun: the pig is still whole, a pigeon sits down on it. Next to it stands Martin Bridson, and a microphone on a very long pole comes across the yard.
 import { blob, clamp, form, glide, halo, limb, lin, memo, mix, mixHex, osc, personF, prng, rgba, s2, scaled, sh, type, W } from '../../../../bausatz/index.mjs';
 import { GOLD, WHO } from './look.mjs';
-import { ALL, arm, camera, H, shadowOn, sheet, way } from './s4a_parts.mjs';
+import { ALL, arm, camera, H, shadowOn, way } from './s4a_parts.mjs';
 import { pig, pigeon, pigShade } from './s4a_pig.mjs';
 import { leftThere } from './s4a_stairs.mjs';
-import { above, below, nearRim, pit, stairs, STEP, tread } from './s4a_yard.mjs';
+import { above, below, nearRim, passHem, pit, stairs, STEP, tread } from './s4a_yard.mjs';
 
 export const when = (s) => {
   const w = (phrase, row) => s.T.G(phrase, 0, s.r(row) - 0.05);
@@ -54,7 +54,7 @@ export function elephant(c, t, { walk = 0, gold = 0 } = {}) {
 const PACE = 0.31; // seconds for each step
 const onStep = (t, m) => (t - m.a + 0.1) / PACE - 1; // which step it stands on: −1 = at the rim
 const lowCam = (t, m, lowest = -99, highest = 99) => {
-  const [ex, ey, ez, ax, ay, az, f] = glide(t, [[m.a - 1, [-1.7, -4.5, 15.6, 0.3, -2.7, 5, 1060]], [m.a + 1.2, [-1.6, -4.52, 15.4, 0.3, -2.75, 5, 1080]], [m.step + 0.4, [-1.3, -4.5, 15.1, 0.3, -2.8, 5, 1100]], [m.prize + 0.1, [0.8, -2.6, 12.6, 0.9, -0.9, 0, 1120]], [m.prize + 0.62, [1.1, 1.1, 8.6, 1.3, 1.0, -1.7, 1240]], [m.paid + 0.1, [2.1, 0.95, 2.9, 2.0, 1.76, -1.7, 1270]], [m.man - 0.1, [2.12, 1.0, 2.75, 2.02, 1.78, -1.7, 1280]], [m.man + 0.95, [-0.35, 1.42, 2.75, -0.3, 1.2, -1.7, 1310]], [m.ask, [-0.34, 1.42, 2.62, -0.3, 1.2, -1.7, 1310]], [m.e + 0.5, [-0.4, 1.44, 2.45, -0.34, 1.22, -1.7, 1310]]]);
+  const [ex, ey, ez, ax, ay, az, f] = glide(t, [[m.a - 1, [-1.7, -4.5, 15.6, 0.3, -2.7, 5, 1060]], [m.a + 1.2, [-1.6, -4.52, 15.4, 0.3, -2.75, 5, 1080]], [m.step + 0.4, [-1.3, -4.5, 15.1, 0.3, -2.8, 5, 1100]], [m.prize + 0.1, [0.8, -2.6, 12.6, 0.9, -0.9, 0, 1120]], [m.prize + 0.62, [1.1, 1.1, 8.6, 1.3, 1.0, -1.7, 1240]], [m.paid + 0.1, [2.1, 0.95, 2.9, 2.0, 1.76, -1.7, 1270]], [m.man - 0.1, [2.12, 1.0, 2.75, 2.02, 1.78, -1.7, 1280]], [m.man + 0.66, [-0.21, 1.42, 2.75, -0.16, 1.2, -1.7, 1310]], [m.ask, [-0.2, 1.42, 2.62, -0.16, 1.2, -1.7, 1310]], [m.e + 0.5, [-0.26, 1.44, 2.45, -0.2, 1.22, -1.7, 1310]]]);
   return camera({ eye: [ex, clamp(ey, lowest, highest), ez], at: [ax, ay, az], f });
 };
 /** The stairs from their foot. walks = null: without the elephant, a still for the puzzle on the attic floor */
@@ -109,28 +109,28 @@ function dove(c, t, m) {
   pigeon(c, t, { fly: 1 - s2(lin(0.8, 1, land)), beat: t * 34, turn: land < 1 ? -1 : -turn, sit, size: 0.95 });
   c.restore();
 }
-/** Bridson beside the pig, one hand on its back. lean 0..1 = he bends to the microphone */
+/** Bridson in front of the pig's tail, one hand flat on its back. lean 0..1 = he bends to the microphone */
+const MAN = [-0.2, 0, -1.4];
 function bridson(ctx, cam, t, lean) {
-  const place = [-0.6, 0, -1.55];
+  const place = MAN;
   const [x, y, k] = cam.put(place);
   if (x < -500) return;
   const h = 1.86 * k;
   shadowOn(ctx, cam, place, 1.86, [-0.62, 0.16], (c) => form(c, (q) => blob(q, [[-150, 0], [-190, -500], [-150, -800], [0, -1000], [150, -800], [190, -500], [150, 0]]), '#1b1740'), 0.55);
-  const back = cam.put([0.2, 1.7 + 0.012 * Math.sin(t * 3), -1.6]);
+  const back = cam.put([0.46, 1.8 + 0.012 * Math.sin(t * 3), -1.4]); // on the curve of its back, above the price
   scaled(ctx, x, y, h / 1000, (c) => {
-    c.rotate(0.1 * lean);
-    c.translate(20 * lean, 0);
+    c.rotate(0.035 * lean); // no more, or the tail comes out behind him
     personF(c, 0, 0, 1000, { ...WHO.bridson, t, arms: 'none', turn: 0.35 + 0.4 * lean, nod: 0.12 + 0.12 * osc(t, 1, 3, 1.6) + 0.35 * lean, l: 0.25, r: 1, shade: 0.7 });
-    const rest = [(back[0] - x) / (h / 1000) - 20 * lean, (back[1] - y) / (h / 1000)];
-    arm(c, WHO.bridson.look, [-98, -768], [-150 + 30 * lean, -500], { bend: -1, rim: 1, lit: 0.6 });
-    arm(c, WHO.bridson.look, [98, -768], rest, { bend: 1, rim: 1, lit: 1 });
+    const rest = [(back[0] - x) / (h / 1000), (back[1] - y) / (h / 1000)];
+    arm(c, WHO.bridson.look, [-98, -768], [-146 + 20 * lean, -452], { bend: 1, rim: -1, lit: 0.12, turn: Math.PI / 2 });
+    arm(c, WHO.bridson.look, [98, -768], rest, { bend: 1, rim: 1, lit: 1, turn: -0.3, thumb: -1 });
   });
 }
 /** The pole of the microphone as points on the screen, from somewhere on the right to its tip in front of his mouth */
 export function pole(t, m, cam = lowCam(t, m), n = 40) {
   const u = s2(lin(m.institute + 0.7, m.ask + 0.12, t));
-  const [hx, hy] = cam.put([-0.56, 1.5, -1.5]);
-  const tip = [mix(W + 420, hx + 236, u), hy + 26 + 14 * Math.sin(t * 2.4)];
+  const [hx, hy] = cam.put([MAN[0] + 0.04, 1.5, MAN[2]]);
+  const tip = [mix(W + 420, hx + 236, u), hy + 74 + 14 * Math.sin(t * 2.4)]; // under his arm, so the hand on the pig stays in sight
   const start = [tip[0] + 2500, tip[1] - 160];
   const bounce = 1 + 0.12 * Math.sin(t * 5.2) * (1 - 0.6 * u);
   return Array.from({ length: n + 1 }, (_, i) => { const v = i / n; return [mix(start[0], tip[0], v), mix(start[1], tip[1], v) + 560 * Math.sin(Math.PI * v) ** 0.8 * bounce]; });
@@ -159,35 +159,27 @@ function surface(m) {
 /** Rows 4.18, 4.19 and 4.20 */
 export function prizeRide(ctx, t, s, { still = false } = {}) {
   const m = when(s);
-  const cam = lowCam(t, m);
-  if (cam.eye[1] < UNDER) {
-    fromFoot(ctx, t, m, { cam, animal: !still });
+  const through = surface(m) + 0.05;
+  if (t < through) {
+    fromFoot(ctx, t, m, { cam: lowCam(t, m, -99, UNDER), animal: !still });
     const a = [s2(lin(m.lean - 0.02, m.lean + 0.25, t)), s2(lin(m.checked - 0.02, m.checked + 0.25, t))].map((v) => v * (1 - s2(lin(m.prize - 0.1, m.prize + 0.15, t))));
-    if (!still && a[0] > 0) {
-      type(ctx, 'LEAN', 1836, 640, { size: 168, align: 'right', color: '#f7eedb', a: a[0] });
-      type(ctx, 'EVERY STEP', 1836, 734, { size: 78, align: 'right', color: '#ffe79a', a: a[1] });
-      type(ctx, 'CHECKED', 1836, 816, { size: 78, align: 'right', color: '#ffe79a', a: a[1] });
+    if (!still && a[0] > 0) { // on the dark cloth next to the stairs, so no edge of a step runs through it
+      type(ctx, 'LEAN', 1836, 560, { size: 168, align: 'right', color: '#f7eedb', a: a[0] });
+      type(ctx, 'EVERY STEP', 1836, 654, { size: 78, align: 'right', color: '#ffe79a', a: a[1] });
+      type(ctx, 'CHECKED', 1836, 736, { size: 78, align: 'right', color: '#ffe79a', a: a[1] });
     }
-    return;
-  }
-  inTheSun(ctx, lowCam(t, m, 0.2), t, m);
-  const dark = 1 - s2(lin(surface(m), surface(m) + 0.32, t)); // the room under the yard lies over it and fades, so that nothing jumps
-  if (dark <= 0) return;
-  const low = sheet(3, (c) => fromFoot(c, t, m, { cam: lowCam(t, m, -99, UNDER), animal: false }));
-  ctx.save();
-  ctx.globalAlpha *= dark;
-  ctx.drawImage(low, 0, 0);
-  ctx.restore();
+  } else inTheSun(ctx, lowCam(t, m, 0.2), t, m);
+  passHem(ctx, t, lin(through - 0.32, through + 0.32, t), { mood: 'noon', up: 1 }); // the hem of the yard runs over the lens, behind it one room is exchanged for the other
 }
 function inTheSun(ctx, cam, t, m) {
   above(ctx, cam, t, { mood: 'noon' });
   pit(ctx, cam, t, { mood: 'noon' });
   if (cam.eye[2] > 6) stairs(ctx, cam, t, { stone: 'day' });
   const lean = s2(lin(m.leaves - 0.35, m.leaves + 0.25, t));
-  bridson(ctx, cam, t, lean);
   prize(ctx, cam, t, { mood: 'noon', bird: (c) => dove(c, t, m) });
+  bridson(ctx, cam, t, lean);
   nearRim(ctx, cam, t, { mood: 'noon' });
-  const name = s2(lin(m.man + 0.02, m.man + 0.35, t));
+  const name = s2(lin(m.man + 0.34, m.man + 0.6, t)); // when he stands to the right of it
   const job = s2(lin(m.institute - 0.65, m.institute - 0.3, t));
   if (name > 0) form(ctx, ALL, null, sh(0, H + 80, 0, 690, '#17153c', 0.75 * name));
   if (t > m.institute + 0.6 && t < m.e - 0.35) boom(ctx, pole(t, m, cam)); // after that the way into 4.21 draws it

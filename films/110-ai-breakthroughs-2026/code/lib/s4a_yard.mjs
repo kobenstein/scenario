@@ -504,3 +504,40 @@ export function marble(ctx, x, y, r, { kind = 0, roll = 0, light = 1, gold = 0 }
   form(ctx, circlePts(x + light * r * 0.36, cy - r * 0.42, r * 0.2, 16), '#ffffff');
 }
 export const fadeIn = (t, start, long = 0.3) => s2(lin(start, start + long, t));
+
+/**
+ * The hem of the yard, right in front of the lens, while the camera comes up through the opening or goes down through it. It covers the whole picture in the middle of its way (u from .43 to .57),
+ * there one room is exchanged for the other, so two rooms never show through each other. u 0..1 · up: 1 = we rise, the cloth passes downwards · −1 = we sink
+ */
+export function passHem(ctx, t, u, { mood = 'noon', up = 1 } = {}) {
+  if (u <= 0 || u >= 1) return;
+  const { ground: [deep, dark, base, lit] } = MOODS[mood];
+  const tall = 1640;
+  const top = up > 0 ? mix(-tall - 150, H + 150, u) : mix(H + 150, -tall - 150, u);
+  const wavy = (y, phase, deepness) => Array.from({ length: 33 }, (_, i) => { const x = -120 + (i * (W + 240)) / 32; return [x, y + deepness * Math.sin(x * 0.0052 + phase) + deepness * 0.45 * Math.sin(x * 0.0131 + phase * 2 + t)]; });
+  const [upper, lower] = [wavy(top, 0.6, 34), wavy(top + tall, 2.1, 52)];
+  const shape = [...upper, ...lower.toReversed()];
+  form(ctx, shape, dark, sh(0, top - 60, 0, top + 760, mixHex(base, lit, 0.35), 0.85), sh(0, top + tall + 60, 0, top + 700, deep, 0.95));
+  ctx.save();
+  ctx.beginPath();
+  trace(ctx, shape);
+  ctx.clip();
+  for (let i = 0; i < 9; i++) { // heavy folds, one side of each catches the light
+    const x = -60 + i * 252 + 46 * Math.sin(i * 2.3);
+    const w = 74 + 34 * Math.sin(i * 1.7 + 1);
+    const fold = (from, to) => [[x + from, top - 80], [x + from * 0.7 + 30, top + tall * 0.5], [x + from * 1.3, top + tall + 120], [x + to * 1.3, top + tall + 120], [x + to * 0.8 + 30, top + tall * 0.5], [x + to, top - 80]];
+    form(ctx, fold(-w, 0), null, sh(x + 20, 0, x - w, 0, deep, 0.6));
+    form(ctx, fold(0, w), null, sh(x - 6, 0, x + w, 0, mixHex(base, lit, 0.3), 0.36));
+  }
+  ctx.restore();
+  ctx.save();
+  ctx.lineJoin = 'round';
+  for (const [points, wide, tone] of [[upper, 26, mixHex(base, lit, 0.8)], [lower, 15, mixHex(dark, lit, 0.5)]]) { // the turned edge
+    ctx.strokeStyle = tone;
+    ctx.lineWidth = wide;
+    ctx.beginPath();
+    trace(ctx, points, false);
+    ctx.stroke();
+  }
+  ctx.restore();
+}

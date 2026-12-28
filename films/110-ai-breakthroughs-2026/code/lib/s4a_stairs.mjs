@@ -7,7 +7,7 @@ import { line, lit } from './line.mjs';
 import { crowd, GOLD } from './look.mjs';
 import { pig, pigShade } from './s4a_pig.mjs';
 import { arm, camera, chalked, H, shadowOn, sheet } from './s4a_parts.mjs';
-import { above, below, curtain, flap, nearRim, pit, slab, stairs, STEP, tread } from './s4a_yard.mjs';
+import { above, below, curtain, flap, nearRim, passHem, pit, slab, stairs, STEP, tread } from './s4a_yard.mjs';
 
 const memoWhen = new WeakMap();
 /** Every moment of the ride, from the words. s = helpers of any shot of part 4a */
@@ -287,7 +287,7 @@ const veil = (ctx, a, colour = '#c3c9d3') => { // fog in three slow banks
   halo(ctx, 960, 940, 1500, colour, 0.42 * a, { flat: 0.3, grain: 0.2, op: 'source-over' });
 };
 
-const SURFACE = 0.32; // seconds in which the light changes when the camera comes up through the ground or goes down through it
+const SURFACE = 0.32; // half the time in which the hem of the yard runs over the lens when the camera comes up through the ground or goes down through it
 const UNDER = -0.6; // so close to the ground the change begins: from nearer everything would be a flat line
 const crossings = new WeakMap();
 /** When the camera is just under the ground: [on its way up, on its way down] */
@@ -298,20 +298,13 @@ function crossing(m) {
   }
   return crossings.get(m);
 }
-/** One state of the whole room. While the camera passes the ground, the room under it lies over the yard and fades, so that nothing jumps */
+/** One state of the whole room. When the camera passes the ground, the hem of the yard runs over the lens, and behind it the room under the ground is exchanged for the one above it */
 function room(ctx, t, m, mood) {
-  const cam = rideAt(t, m);
-  if (cam.eye[1] <= UNDER) { underground(ctx, cam, t, m, mood); return; }
-  overground(ctx, rideAt(t, m, 0.2), t, m, mood);
-  const [up, down] = crossing(m);
-  const still = Math.max(1 - s2(lin(up, up + SURFACE, t)), s2(lin(down - SURFACE, down, t)));
-  if (still <= 0) return;
-  const low = rideAt(t, m, -99, UNDER);
-  const picture = sheet(2, (c) => underground(c, low, t, m, mood));
-  ctx.save();
-  ctx.globalAlpha *= still;
-  ctx.drawImage(picture, 0, 0);
-  ctx.restore();
+  const [up, down] = crossing(m).map((at, i) => at + (i ? -1 : 1) * 0.05); // the middle of both ways through the ground
+  if (t > up && t < down) overground(ctx, rideAt(t, m, 0.2), t, m, mood);
+  else underground(ctx, rideAt(t, m, -99, UNDER), t, m, mood);
+  passHem(ctx, t, lin(up - SURFACE, up + SURFACE, t), { mood, up: 1 });
+  passHem(ctx, t, lin(down - SURFACE, down + SURFACE, t), { mood, up: -1 });
 }
 const shown = (ctx, a, draw) => { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; draw(); ctx.restore(); };
 const isLoaded = (t, m) => (t > m.proof - 0.36 ? 1 : 0); // it falls out of the fog on the word

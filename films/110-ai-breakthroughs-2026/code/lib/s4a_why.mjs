@@ -1,11 +1,11 @@
 // Place two, rows 4.23 and 4.24. Evening. People of all ages stand round the opening with their hands at their mouths and call into the dark: WHY? The letters hop down the stairs, get small and are gone.
 // This time something comes back. Golden and as high as a house: YES. The pencils stop, everybody looks at somebody else, and nobody can say why.
-import { blob, clamp, dress, form, glide, halo, limb, lin, memo, mix, mixHex, osc, personF, s2, scaled, sh, type, W } from '../../../../bausatz/index.mjs';
+import { blob, clamp, dress, form, glide, halo, limb, lin, memo, mix, mixHex, osc, personF, s2, scaled, sh, type, W, widthOf } from '../../../../bausatz/index.mjs';
 import { crowd, GOLD } from './look.mjs';
-import { ALL, arm, camera, H, sheet, way } from './s4a_parts.mjs';
+import { ALL, arm, camera, H, way } from './s4a_parts.mjs';
 import { drawerRoom, viewAt, when as whenDrawn } from './s4a_quote.mjs';
 import { hat } from './s4a_stairs.mjs';
-import { above, nearRim, pit, stairs, STEP, tread } from './s4a_yard.mjs';
+import { above, nearRim, passHem, pit, stairs, STEP, tread } from './s4a_yard.mjs';
 
 export const when = (s) => {
   const w = (phrase, row) => s.T.G(phrase, 0, s.r(row) - 0.05);
@@ -21,22 +21,43 @@ const AGES = memo('4a ages', () => [
 const keysAt = (t, m) => glide(t, [[m.a - 1, [4.7, -4.9, 0, -2.5, 5, 1260]], [m.a + 0.5, [5.0, -5.2, 0, -2.6, 5, 1300]], [m.b, [5.3, -5.4, 0, -2.4, 5, 1330]], [m.there + 0.4, [5.0, -5.7, 0, -1.5, 5, 1270]], [m.e + 0.4, [4.9, -5.9, 0, -1.35, 5, 1290]]]);
 const camAt = (t, m) => { const [ey, ez, ax, ay, az, f] = keysAt(t, m); return camera({ eye: [0.2, ey, ez], at: [ax, ay, az], f }); };
 /** One of those in front, from behind. call 0..1 = hands at the mouth · gold 0..1 = light out of the depth · glance 0..1 = turns to the neighbour · shrug 0..1 */
-function caller(ctx, one, t, { call, gold, glance, shrug, drop = 0 }) {
+function caller(ctx, one, t, { call, gold, glance, shrug, drop = 0, shout = 0 }) {
   const k = one.h / 1000;
   const warm = Math.round(gold * 16) / 16;
   const [base, edge, dark] = one.look.coat;
   const look = { ...one.look, coat: [base, mixHex(edge, GOLD.light, warm), dark], skin: [one.look.skin[0], mixHex(one.look.skin[1] ?? edge, GOLD.light, warm), one.look.skin[2] ?? dark] };
   const up = 26 * shrug;
-  scaled(ctx, one.x, one.y + drop + 8 * Math.sin(t * 2.1 + one.x) * call, k, (c) => {
-    const reach = (s) => { // palm: at the mouth, hanging, or open to the side. On the way down it swings out in front of the chest
-      const [down, mouth, open] = [[s * 152, -458], [s * 78, -905 - 8 * Math.sin(t * 9 + s)], [s * 292, -676 + 6 * Math.sin(t * 6)]];
-      const p = [mix(down[0], mouth[0], call) + s * 60 * Math.sin(Math.PI * call), mix(down[1], mouth[1], call)];
-      return [mix(p[0], open[0], shrug), mix(p[1], open[1], shrug)];
+  const inner = one.x < W / 2 ? 1 : -1; // the side on which the opening lies
+  scaled(ctx, one.x + inner * 26 * shout, one.y + drop, k, (c) => {
+    const reach = (s) => { // palm: hanging, or open to the side
+      const [down, open] = [[s * 152, -458], [s * 292, -676 + 6 * Math.sin(t * 6)]];
+      return [mix(down[0], open[0], shrug), mix(down[1], open[1], shrug)];
     };
-    for (const s of [-1, 1]) arm(c, look, [s * 98, -768 - up], reach(s), { bend: s, rim: s, lit: 0.9, turn: shrug > 0 ? mix(Math.PI / 2, s > 0 ? -0.35 : Math.PI + 0.35, s2(lin(0, 0.8, shrug))) : null });
-    personF(c, 0, 0, 1000, { look, hair: one.hair, t: t + one.x, back: 1, away: 1 - 0.62 * glance, arms: 'none', turn: one.to * glance, nod: mix(0.25 * call, -0.05, glance) - 0.2 * shrug, l: 0.9, r: 0.9, shade: 0.75 });
+    for (const s of [-1, 1]) {
+      if (call > 0 && s === inner) continue;
+      arm(c, look, [s * 98, -768 - up], reach(s), { bend: s, rim: s, lit: 0.9, turn: shrug > 0 ? mix(Math.PI / 2, s > 0 ? -0.35 : Math.PI + 0.35, s2(lin(0, 0.8, shrug))) : null });
+    }
+    personF(c, 0, 0, 1000, { look, hair: one.hair, t: t + one.x, back: 1, away: 1 - 0.62 * Math.max(glance, call), arms: 'none', turn: one.to * glance + inner * call, nod: mix((0.3 + 0.35 * shout) * call, -0.05, glance) - 0.2 * shrug, l: 0.9, r: 0.9, shade: 0.75 });
     form(c, (q) => blob(q, [[-134, -742], [-112, -806 - up], [-40, -838 - up * 0.6], [40, -838 - up * 0.6], [112, -806 - up], [134, -742], [96, -782], [0, -812], [-96, -782]]), look.coat[0], sh(0, -850 - up, 0, -770, look.coat[1], 0.75));
     dressUp(c, one.kind, look, warm);
+    if (call > 0) cupped(c, look, inner, call, t + one.x);
+  }, inner * 0.05 * shout);
+}
+/** The arm towards the opening, its hand like half a funnel beside the mouth. call 0 = it hangs */
+function cupped(c, look, side, call, t) {
+  const lift = s2(call);
+  const elbow = [side * mix(138, 178, lift), mix(-612, -652, lift)];
+  const forearm = mix(1.54, -2.0, lift); // from hanging down it swings out to the side and up to the mouth, seen for a right arm
+  const reach = mix(146, 158, lift);
+  const wrist = [elbow[0] + side * reach * Math.cos(forearm), elbow[1] + reach * Math.sin(forearm)];
+  const outline = limb([[side * 98, -768], elbow, wrist], [48, 45, 29]);
+  const outer = Math.max(...outline.map(([x]) => side * x));
+  form(c, outline, look.coat[0], sh(side * 60, -600, side * 150, -640, look.coat[2], 0.7), sh(side * (outer + 10), -700, side * (outer - 46), -680, look.coat[1], 0.9));
+  // the hand: fingers up and bent round the mouth like the wall of a funnel
+  scaled(c, wrist[0] + side * 24 * Math.cos(forearm), wrist[1] + 24 * Math.sin(forearm), 1.08, (q) => {
+    q.scale(side, 1);
+    q.rotate(forearm + Math.PI / 2 + 0.42 * lift);
+    form(q, (b) => blob(b, [[-17, 14], [17, 14], [27, -10], [25, -40], [11, -66], [-9, -72], [-14, -58], [-4, -38], [-10, -18], [-22, -12]]), look.skin[0], sh(38, -20, -2, -14, look.skin[1], 0.85), sh(-30, 20, 4, -4, look.skin[2], 0.5));
   });
 }
 /** What says from which time somebody is */
@@ -54,21 +75,55 @@ function dressUp(c, kind, look, warm) {
     form(c, (q) => blob(q, [[-88, -800], [-60, -846], [60, -846], [88, -800], [60, -690], [0, -660], [-60, -690]]), mixHex(look.coat[0], look.coat[2], 0.2), sh(0, -860, 0, -740, glow, 0.7), sh(0, -650, 0, -740, look.coat[2], 0.7));
   } else hat(c, 'top', '#17102e', glow, 0.9);
 }
-const HOP = 0.235; // seconds from step to step
-/** The four signs of WHY? on their way down, each hops from step to step. We look from the school, so X runs to the left */
+const HOP = 0.2; // seconds from step to step
+const SIGNS = ['W', 'H', 'Y', '?'];
+/** Each of the four calls one sign of the question: when it leaves the mouth of number i, when it goes down */
+const saysAt = (m, i) => m.questions - 0.52 + 0.09 * i;
+const FLIES = 0.3;
+const goesAt = (m, i) => m.none - 0.16 + 0.1 * i;
+const STANDS = { size: 340, y: 372 }; // where the whole word stands, over all heads and in front of the dark
+const standsAt = (ctx, i) => {
+  const wide = SIGNS.map((sign) => widthOf(ctx, sign, { size: STANDS.size }) + 14);
+  const left = 962 - wide.reduce((a, b) => a + b, 0) / 2;
+  return left + wide.slice(0, i).reduce((a, b) => a + b, 0) + wide[i] / 2;
+};
+/** The question. It comes out of four mouths, stands there in full, and then hops down the stairs sign by sign and gets no answer. step = who paints now: −1 in the air, else the step it is on. We look from the school, so X runs to the left */
 function why(ctx, cam, t, m, step) {
-  ['W', 'H', 'Y', '?'].forEach((sign, i) => {
-    const q = (t - m.questions + 0.62 - 0.1 * i) / HOP - 1; // the step it is on, −1 = the rim
-    if (q < -1 || q > 8.9) return;
-    const at = clamp(Math.floor(q), -1, 8);
+  SIGNS.forEach((sign, i) => {
+    const born = lin(saysAt(m, i), saysAt(m, i) + FLIES, t);
+    if (born <= 0) return;
+    const q = (t - goesAt(m, i)) / HOP - 1.6; // the step it is on. Before step 1 it falls out of the air
+    if (q > 8.9) return;
+    const at = q < 1 ? -1 : clamp(Math.floor(q), 1, 8);
     if (at !== step) return;
-    const share = q - at;
-    const height = (n) => (n < 0 ? 0 : -STEP.high * (Math.min(n, 9) + 1));
-    const [x, y, k] = cam.put([1.04 - i * 0.74,mix(height(at), height(at + 1), share) + 0.62 * Math.sin(Math.PI * share), STEP.deep * (at + 0.45 + share)]);
+    const height = (n) => -STEP.high * (Math.min(n, 9) + 1);
+    const tread1 = (n, share) => {
+      const [x, y, k] = cam.put([1.04 - i * 0.74, mix(height(n), height(n + 1), share) + 0.62 * Math.sin(Math.PI * share), STEP.deep * (n + 0.45 + share)]);
+      return [x, y, Math.max(20, 1.72 * k * (1 - 0.03 * (n + share + 1)))];
+    };
+    const air = [standsAt(ctx, i), STANDS.y + 7 * Math.sin(t * 5 + i * 1.3), STANDS.size];
+    let [x, y, size] = air;
+    let tilt = 0.02 * Math.sin(t * 4 + i * 2);
+    if (born < 1) { // out of the mouth, big at once
+      const one = AGES[i];
+      const inner = one.x < W / 2 ? 1 : -1;
+      const v = 1 - (1 - born) ** 3;
+      const mouth = [one.x + inner * 96 * (one.h / 1000), one.y - 880 * (one.h / 1000)];
+      [x, y, size] = [mix(mouth[0], air[0], v), mix(mouth[1], air[1], v) - 60 * Math.sin(Math.PI * v), STANDS.size * mix(0.16, 1, v) * (1 + 0.1 * Math.sin(Math.PI * lin(0.55, 1, born)))];
+      tilt += -inner * 0.35 * (1 - v);
+    } else if (q > -1.6 && q < 1) {
+      const v = lin(-1.6, 1, q);
+      const [tx, ty, ts] = tread1(1, 0);
+      [x, y, size] = [mix(air[0], tx, s2(v)), mix(air[1], ty, v * v) - 70 * Math.sin(Math.PI * Math.min(1, v * 1.6)) * (1 - v), mix(air[2], ts, v)];
+      tilt += 0.16 * Math.sin(v * Math.PI) * (i % 2 ? 1 : -1);
+    } else if (q >= 1) {
+      [x, y, size] = tread1(at, q - at);
+      tilt = 0.16 * Math.sin(q * Math.PI + i);
+    }
     ctx.save();
     ctx.translate(x, y);
-    ctx.rotate(0.16 * Math.sin(q * Math.PI + i));
-    type(ctx, sign, 0, 0, { size: Math.max(20, 1.72 * k * (1 - 0.03 * (q + 1))), align: 'center', color: '#fff0dc', a: Math.min(1, (q + 1) * 3) * (1 - s2(lin(6.8, 8.9, q))) });
+    ctx.rotate(tilt);
+    type(ctx, sign, 0, 0, { size, align: 'center', color: '#fff0dc', a: Math.min(1, born * 5) * (1 - s2(lin(6.8, 8.9, q))) });
     ctx.restore();
   });
 }
@@ -102,7 +157,8 @@ function evening(ctx, cam, t, m, stand = 1) {
   const glance = s2(lin(m.anyone - 0.15, m.anyone + 0.45, t));
   const shrug = s2(lin(m.explain - 0.12, m.explain + 0.22, t));
   if (gold > 0) halo(ctx, 960, 560, 1300, GOLD.base, 0.28 * gold, { grain: 0.4 });
-  AGES.forEach((one, i) => caller(ctx, one, t, { call, gold, glance: glance * (0.95 + 0.05 * osc(t, 1, i, 1.5)), shrug: shrug * (1 - 0.1 * (i % 2)), drop: 1250 * (1 - s2(clamp(stand * 1.3 - 0.1 * (i % 3)))) }));
+  const shout = (i) => call * (s2(lin(saysAt(m, i) - 0.16, saysAt(m, i) + 0.04, t)) * (1 - 0.6 * s2(lin(saysAt(m, i) + 0.3, saysAt(m, i) + 0.7, t))) + 0.1 * Math.sin(t * 3 + i * 2)); // a jerk forward with the sign that everybody calls, then they lean and listen
+  AGES.forEach((one, i) => caller(ctx, one, t, { call, shout: shout(i), gold, glance: glance * (0.95 + 0.05 * osc(t, 1, i, 1.5)), shrug: shrug * (1 - 0.1 * (i % 2)), drop: 1250 * (1 - s2(clamp(stand * 1.3 - 0.1 * (i % 3)))) }));
   form(ctx, ALL, null, sh(0, H + 160, 0, 900, '#120824', 0.55 * stand));
   if (gold < 1) form(ctx, ALL, null, sh(0, -90, 0, 260, '#1a0f38', 0.25 * (1 - gold) * stand));
 }
@@ -128,11 +184,9 @@ export const upAndOver = way(0.55, 1.2, (ctx, u, { before, after, t, s, next }) 
   const [ey, ez, ax, ay, az, f] = keysAt(t, m);
   const now = glide(u, [[0, [...from.eye, ...from.look, from.f]], [0.5, [-2.3, 0.05, 6.2, 0.1, -3.9, 5.7, 1000]], [1, [0.2, ey, ez, ax, ay, az, f]]]);
   const cam = camera({ eye: now.slice(0, 3), at: now.slice(3, 6), f: now[6] });
-  const light = s2(lin(0.4, 0.62, u)); // lamp light down there, evening light up here
-  const low = (c) => drawerRoom(c, cam, t, 1 - s2(lin(0, 0.35, u)), t - whenDrawn(s).b);
-  const high = (c) => evening(c, cam, t, m, s2(lin(0.5, 1, u)));
-  if (light < 1) low(ctx);
-  if (light >= 1) high(ctx);
-  else if (light > 0) { const picture = sheet(3, high); ctx.save(); ctx.globalAlpha *= light; ctx.drawImage(picture, 0, 0); ctx.restore(); }
+  // lamp light down there, evening light up here. In between the hem of the yard runs over the lens, so the two rooms never lie on each other
+  if (u < 0.45) drawerRoom(ctx, cam, t, 1 - s2(lin(0, 0.35, u)), t - whenDrawn(s).b);
+  else evening(ctx, cam, t, m, s2(lin(0.5, 1, u)));
+  passHem(ctx, t, lin(0.17, 0.73, u), { mood: 'dusk', up: 1 });
   return null;
 });

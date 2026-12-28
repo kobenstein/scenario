@@ -83,15 +83,44 @@ export function papyrus(c, t, { dark = 0, shut = 0, wind = 0, glow = 1 } = {}) {
 }
 
 const HELD = [1010, 560]; // where the scroll is while he reads
-const viewAt = (t, m) => glide(t, [[m.a - 0.6, [HELD[0], HELD[1], 960, 556, 1.0]], [m.scroll + 0.6, [HELD[0], HELD[1], 950, 552, 1.12]], [m.volcano - 0.2, [HELD[0], HELD[1], 948, 548, 1.2]], [m.burned - 0.2, [HELD[0], HELD[1], 900, 530, 2.7]], [m.e + 0.4, [HELD[0], HELD[1], 860, 520, 2.95]]]);
+const viewAt = (t, m) => glide(t, [[m.a - 0.6, [HELD[0], HELD[1], 960, 556, 1.0]], [m.scroll + 0.6, [HELD[0], HELD[1], 950, 552, 1.12]], [m.volcano - 0.1, [HELD[0], HELD[1], 1080, 638, 1.0]], [m.buried - 0.12, [HELD[0], HELD[1], 1100, 640, 1.02]], [m.burned - 0.02, [HELD[0], HELD[1], 900, 530, 2.7]], [m.e + 0.4, [HELD[0], HELD[1], 860, 520, 2.95]]]);
 export const sunAt = (t, s) => { const [x, y, sx, sy, z] = viewAt(t, when(s)); return [sx + (SUN[0] - x) * z, sy + (SUN[1] - y) * z]; };
 /** What is left of the scroll, as it leaves the picture */
 export const REST = { x: 860, y: 520, w: 640 };
 
+/** The mountain goes up on its word: a black column shoots out of the peak, spreads under the sky, and glowing stones fly out of it in bows */
+function eruption(ctx, t, m) {
+  const q = t - (m.volcano - 0.22);
+  if (q <= 0) return;
+  const [px, py] = [545, 200];
+  const power = s2(lin(0, 0.2, q));
+  halo(ctx, px, py + 6, 210, '#ff9a4a', 0.95 * power, { grain: 0.3 });
+  const puffs = memo('4a column of ash', () => { const r = prng(17); return Array.from({ length: 44 }, (_, i) => ({ up: i / 43, side: r() - 0.5, big: r(), tone: r() })); });
+  const high = 268 * (1 - (1 - lin(0, 0.75, q)) ** 2.4);
+  for (const { up, side, big, tone } of puffs) {
+    const rises = high * up;
+    if (rises > high || q < 0.05 + 0.1 * up) continue;
+    const crown = s2(lin(0.55, 1, up)) * s2(lin(0.25, 1.1, q)); // up there it spreads like a pine
+    const churn = 7 * Math.sin(t * 4 + up * 14 + side * 9);
+    const r = (22 + 26 * up + 20 * big) * (0.55 + 0.45 * s2(lin(0.05 + 0.1 * up, 0.5 + 0.1 * up, q))) * (1 + 0.8 * crown);
+    const [x, y] = [px + side * (34 + 46 * up) + churn + crown * side * 330, py - rises - 6 * big];
+    form(ctx, circlePts(x, y, r, 24), mixHex('#2a232c', '#4a3c42', Math.round(tone * 5) / 5), orb(px, py + 26, 150 + 60 * power, '#ffa45c', 0.9 * (1 - 0.7 * up)), sh(x + r, y - r, x - r * 0.2, y + r * 0.2, '#a98a7c', 0.6), sh(x - r, y + r, x, y, '#120e16', 0.6));
+  }
+  form(ctx, (c) => c.ellipse(px, py + 2, 40, 9, 0, 0, 7), '#ffe0a0');
+  for (let i = 0; i < 14; i++) { // stones
+    const v = (q - 0.04 - 0.09 * (i % 6)) / (0.75 + 0.05 * (i % 4));
+    if (v <= 0 || v >= 1) continue;
+    const spread = (((i * 0.618) % 1) - 0.5) * 2;
+    const at = (u) => [px + spread * 330 * u, py - (190 + 24 * (i % 5)) * 4 * u * (0.78 - u) * 0.9];
+    const [a, b] = [at(Math.max(0, v - 0.09)), at(v)];
+    form(ctx, limb([a, b], [1, 4.4 - 2 * v], 6), '#ffc56e');
+  }
+}
 function world(ctx, t, m, ash, shade) {
   ctx.drawImage(place(ash), -200, -100, W + 400, H + 200);
   if (!ash) { form(ctx, circlePts(SUN[0], SUN[1], 58, 40), '#fffbe2'); halo(ctx, SUN[0], SUN[1], 420, '#ffe2a0', 0.75, { grain: 0.3 }); }
-  const cloud = lin(m.volcano - 0.35, m.volcano + 1.5, t);
+  eruption(ctx, t, m);
+  const cloud = lin(m.volcano + 0.1, m.volcano + 1.7, t);
   if (cloud > 0) { // out of the mountain and over the sun
     const random = memo('4a plume', () => { const r = prng(5); return Array.from({ length: 58 }, () => [r(), r(), r(), r()]); });
     for (const [a, b, c, d] of random) {
@@ -110,12 +139,14 @@ function world(ctx, t, m, ash, shade) {
   form(ctx, (c) => blob(c, [[1150, 876], [1250, 880], [1110, 990], [900, H + 160], [560, H + 160], [860, 980]]), rgba(grey, 0.5));
   // the reader
   const [fx, fy, h] = [1210, 884, 640];
-  const lift = s2(lin(m.burned - 0.35, m.burned + 0.25, t)); // he lets go
   const k = h / 1000;
   const to = ([x, y]) => [-(x - fx) / k, (y - fy) / k];
   const wind = s2(lin(m.volcano + 0.1, m.volcano + 0.7, t));
-  const far = to([HELD[0] - 92 - 60 * lift, HELD[1] + 14 + 70 * lift]);
-  const near = to([HELD[0] + 100 + 50 * lift, HELD[1] + 20 + 90 * lift]);
+  const shuts = s2(lin(m.black - 0.1, m.e - 0.05, t)); // his hands stay on both rolls and are drawn together with them
+  const grip = (mix(330, 34, shuts ** 1.2) + 6) * 0.31;
+  const [bob, shake] = [4 * osc(t, 1, 2, 1.4), 2.4 * Math.sin(t * 13) * wind];
+  const far = to([HELD[0] - grip - 4, HELD[1] + 22 + bob - shake]);
+  const near = to([HELD[0] + grip + 2, HELD[1] + 26 + bob + shake]);
   scaled(ctx, fx, fy, k, (c) => {
     c.scale(-1, 1);
     arm(c, READER.look, [16, -764], far, { far: true, bend: 1, rim: -1, lit: 0.8 });
@@ -133,7 +164,7 @@ function world(ctx, t, m, ash, shade) {
 export function terrace(ctx, t, s, { bare = false } = {}) {
   const m = when(s);
   const [x, y, sx, sy, z] = viewAt(t, m);
-  const shade = s2(lin(m.volcano - 0.1, m.volcano + 0.75, t));
+  const shade = s2(lin(m.volcano + 0.32, m.volcano + 1.12, t)); // first the column stands in the sun
   const look = (c, ash) => {
     c.save();
     c.translate(sx, sy);
