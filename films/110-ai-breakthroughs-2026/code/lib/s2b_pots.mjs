@@ -168,7 +168,7 @@ export function stoveScene(ctx, t, s) {
   bin(ctx, q4(lin(m.could, m.could + 0.6, t)));
   const count = Math.round(mix(1, 384, q4(lin(m.tried - 0.2, m.hundred + 0.75, t))));
   const label = 1 - s2(lin(m.could - 0.1, m.could + 0.35, t));
-  if (label > 0 && t > m.tried - 0.25) type(ctx, `${count} TRIES`, 96, 232, { size: 150, color: '#ffe9c4', a: label * lin(m.tried - 0.25, m.tried, t) });
+  if (label > 0 && t > m.tried - 0.25) type(ctx, count === 1 ? '1 TRY' : `${count} TRIES`, 96, 232, { size: 150, color: '#ffe9c4', a: label * lin(m.tried - 0.25, m.tried, t) });
   // the hand of a human at the edge of the tray
   const grabs = q4(lin(m.human - 0.36, m.human, t));
   if (grabs > 0) { // four fingers over the front rim, the arm comes from the lower right
@@ -341,11 +341,15 @@ export const twoToSeven = way(0.5, 1.2, (ctx, u, { t, s, next }) => {
   placed(ctx, (c) => sevenPots(c, t, next), grow(7.2, 1, e), target, [mix(960, target[0], e), mix(520, target[1], e)]);
   // what we saw lies in the mouth of the second pot and gets smaller with it
   const kk = grow(1, (88 * size) / 640, e);
-  const c0 = [mix(960, target[0], e), mix(520, target[1], e)];
-  const flat = mix(0.82, 0.31, e);
-  const wide = mix(1500, 88 * size, q4(lin(0, 0.94, u)));
+  const c0 = [mix(960, target[0], e), mix(540, target[1], e)];
+  // its outline begins as the picture itself and rounds off into the mouth, never larger than what is painted
+  const [wide, high] = [mix(962 * kk, 88 * size, e), mix(562 * kk, 27 * size, e)];
+  const square = mix(0.02, 1, s2(lin(0.02, 0.42, u)));
+  const bend = (v) => Math.sign(v) * Math.abs(v) ** square;
+  const mouth = (more) => Array.from({ length: 120 }, (_, i) => { const a = (i / 120) * 6.2832; return [c0[0] + (wide + more) * bend(Math.cos(a)), c0[1] + (high + more) * bend(Math.sin(a))]; });
   ctx.save();
   ctx.globalAlpha *= 1 - lin(0.7, 0.92, u);
-  inside(ctx, (c) => c.ellipse(c0[0], c0[1], wide, wide * mix(1, flat, lin(0, 0.6, u)), 0, 0, 6.2832), (c) => { form(c, box(-400, -400, W + 800, H + 800), '#5a2a22'); placed(c, (q) => insidePot(q, t, s), kk, [960, 520], c0); });
+  form(ctx, mouth(mix(26, 6, e)), '#cfe9dc');
+  inside(ctx, mouth(0), (c) => { form(c, box(-400, -400, W + 800, H + 800), '#5a2a22'); placed(c, (q) => insidePot(q, t, s), kk, [960, 540], c0); });
   ctx.restore();
 });

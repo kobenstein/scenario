@@ -1,7 +1,7 @@
 // Rows 2.40 to 2.42: inside the car, seen from its nose towards the back. First the two front seats, the wheel that turns by itself, the buckled belt round nobody, and your head between the seats.
 // Then between the seats to the back bench: you, and Tekedra Mawakana, who looks out of the window and counts down on her fingers until you say it.
 import {
-  art, blob, circlePts, form, H, halo, limb, lin, memo, mix, orb, osc, personF, plate, prng, q4, rrPts, s2, sh, spoken, type, W, words, xo,
+  art, blob, circlePts, form, halo, limb, lin, memo, mix, orb, osc, personF, plate, prng, q4, rrPts, sh, spoken, type, words, xo,
 } from '../../../../bausatz/index.mjs';
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { WHO } from './look.mjs';

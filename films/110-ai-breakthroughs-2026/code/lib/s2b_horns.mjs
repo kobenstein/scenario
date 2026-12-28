@@ -4,7 +4,7 @@ import {
   art, blob, circlePts, form, H, halo, limb, lin, memo, mix, osc, personS, plate, prng, q4, s2, sh, type, W, xo,
 } from '../../../../bausatz/index.mjs';
 import { WHO } from './look.mjs';
-import { ALL, arm, box, camera, contact, gloom, grow, heard, inside, page, placed, put, ramp, through, way } from './s2b_parts.mjs';
+import { arm, box, camera, contact, gloom, grow, heard, inside, page, placed, put, way } from './s2b_parts.mjs';
 import { sevenPots, sevenSmoke } from './s2b_pots.mjs';
 
 const times = (s) => {
@@ -60,7 +60,7 @@ const head = () => art('2b rooster head', 800, 800, (c) => {
   form(c, circlePts(-26, -94, 8, 16), '#ffffff');
 }, 1.1);
 /** A rooster with its head at (x, y), k px per unit, about 1000 units from comb to breast, looks to the left. gape 0..1 = beak open, stretch 0..1 = it reaches up to crow */
-export function rooster(ctx, x, y, k, t, { gape = 0, stretch = 0, dim = 0 } = {}) {
+export function rooster(ctx, x, y, k, t, { gape = 0, stretch = 0 } = {}) {
   const [dx, dy] = [-40 * stretch, -56 * stretch];
   put(ctx, x, y, k, (c) => {
     c.save();
@@ -76,7 +76,6 @@ export function rooster(ctx, x, y, k, t, { gape = 0, stretch = 0, dim = 0 } = {}
     c.save(); c.translate(-124, -20); c.rotate(0.2 * gape); fold(c, [[10, -86], [-120, -62], [-222, 10], [-250, 92], [-178, 46], [8, 44]], 0.75, { k: 0.4, at: [-100, -120] }); fold(c, [[8, 44], [-178, 46], [-222, 10], [6, -10]], -0.65, { k: 0.4, at: [-300, -720] }); c.restore();
     c.drawImage(head(), -400, -480, 800, 800);
   });
-  if (dim > 0) return;
 }
 /** Where the breast of the first rooster is on the screen: the headline that rolls out into the carpet */
 export const BREAST = [[1330, 660], [1640, 660], [1700, 1040], [1290, 1040]];
@@ -184,14 +183,13 @@ function street(ctx, t, m) {
   ctx.restore();
   rooster(ctx, 1408 + 186 * back - 18 * ua, 500, 0.92, t, { gape: ga, stretch: ua });
 }
-/** curtains: 0 = without the front one, a way draws it. words: 0 = without the type */
-export function windowRoom(ctx, t, s, { front = 1, crowd = 1 } = {}) {
+export function windowRoom(ctx, t, s) {
   const m = times(s);
   const cam = view(t, m);
   const { face } = cam;
   const storm = stormAt(t, m);
   const down = sashAt(t, m);
-  street(ctx, t, m, crowd);
+  street(ctx, t, m);
   // the room: back wall, ceiling, boards that run to the window
   const top = 2.95;
   face(ctx, [[-6, 0, BACK], [WALL, 0, BACK], [WALL, top, BACK], [-6, top, BACK]], '#5d6f9f', cam.sh([WALL, 1.6, BACK], [-1.4, 1.7, BACK], '#c3d0ef', 0.7), cam.sh([-3.8, 1, BACK], [-0.8, 1.2, BACK], '#27315f', 0.85));
@@ -205,9 +203,7 @@ export function windowRoom(ctx, t, s, { front = 1, crowd = 1 } = {}) {
   // sun through the window: a patch with the cross in it, their necks darken it as they move
   const fall = 0.98;
   const sun = (Y, Z) => [WALL - Y * fall, 0.004, Z + 0.1 * Y];
-  const bars = [[SILL, mix(1.62, SILL + 0.02, down * 0.97)], [1.68, LINTEL]];
   for (const [low, high] of [[SILL, 1.6], [1.68, LINTEL]]) for (const [z0, z1] of [[NEAR - 0.05, -0.8], [-0.88, FAR]]) face(ctx, [sun(low, z0), sun(high, z0), sun(high, z1), sun(low, z1)], 'rgba(240,246,255,0.62)');
-  if (bars[0][1] < 0) return;
   const dark = 0.24 + 0.12 * crow(t, 0.1)[1];
   face(ctx, [sun(1.0, -0.2), sun(1.75, -0.35 - dark), sun(1.55, -1.1), sun(0.86, -1.0)], 'rgba(50,62,120,0.5)');
   if (storm > 0.02) curtain(ctx, cam, t, m, FAR - 0.02, FAR - 0.3, 2.2, REAR, 1.6); else curtain(ctx, cam, t, m, FAR - 0.02, FAR - 0.34, 2.2, REAR, 2.1);
@@ -233,10 +229,8 @@ export function windowRoom(ctx, t, s, { front = 1, crowd = 1 } = {}) {
     const [a, b] = [cam.put([WALL, y1, NEAR]), cam.put([OUT, y0, NEAR])];
     form(ctx, box(a[0], a[1], b[0] - a[0], b[1] - a[1]), '#1b2350', sh(b[0], 0, a[0], 0, '#4c5a94', 0.55));
   }
-  const [fx, fy] = cam.put([-6, 0, 0]);
-  if (fx > 5000) form(ctx, box(0, fy, W, 4), '#fff');
   you(ctx, cam, t, m);
-  if (front) curtain(ctx, cam, t, m, NEAR + 0.32, NEAR - 0.02, 0, FRONT, storm > 0.02 ? 2.05 : 2.05);
+  curtain(ctx, cam, t, m, NEAR + 0.32, NEAR - 0.02, 0, FRONT, 2.05);
   scraps(ctx, t, m);
   // when it shuts, a short jolt of air
   const jolt = t - m.missing - 0.2;
@@ -264,7 +258,7 @@ export const smokeToCurtain = way(0.35, 1.2, (ctx, u, { t, s, next }) => {
   const r = grow(70, 1750, e);
   let cloth;
   if (f <= 0) cloth = Array.from({ length: 48 }, (_, i) => { const a = (i / 48) * 6.2832; return [sx + r * Math.cos(a) * (1 + 0.05 * Math.sin(a * 5 + t * 9)), sy + r * 0.9 * Math.sin(a) * (1 + 0.05 * Math.sin(a * 4 - t * 7))]; });
-  else { const edge = mix(-260, 2300, f); cloth = [...Array.from({ length: 14 }, (_, n) => [edge + wave(n, 90) + 260 * Math.sin((n / 13) * 3.1), -80 + (n / 13) * (H + 160)]), [W + 700, H + 80], [W + 700, -80]]; }
+  else { const edge = mix(-460, 2300, f); cloth = [...Array.from({ length: 14 }, (_, n) => [edge + wave(n, 90) + 260 * Math.sin((n / 13) * 3.1), -80 + (n / 13) * (H + 160)]), [W + 700, H + 80], [W + 700, -80]]; }
   ctx.save();
   ctx.globalAlpha *= Math.min(1, e * 5);
   form(ctx, cloth, '#a9b7e0', sh(sx - r, 0, sx, 0, '#e7ecfa', 0.6));
@@ -276,6 +270,4 @@ export const smokeToCurtain = way(0.35, 1.2, (ctx, u, { t, s, next }) => {
     }
   });
   ctx.restore();
-  if (f < 0) through(ctx, ALL, page(2, () => {}));
 });
-export { ramp };

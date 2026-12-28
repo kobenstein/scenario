@@ -46,7 +46,7 @@ const sheetArt = () => art('2b headline body', 380, 440, (c) => {
 /** legs: how far they are bent 0..1, arms: [[x, y] left palm, [x, y] right palm], flat = a silhouette of one colour, droop 0..1 = its upper corner hangs down */
 function headline(c, t, { squash = 0, arms, flat = null, droop = 0, lean = 0 }) {
   const ink = flat ?? '#1d2342';
-  const edge = flat ? [] : [sh(-90, 0, -62, 0, '#d9b777', 0.55), sh(54, 0, 78, 0, '#d9b777', 0.35)];
+  const edge = flat ? [] : [sh(-90, 0, -62, 0, '#d9b777', 0.2)];
   const base = -(TALL - SHEET[1]) * (1 - 0.6 * squash);
   for (const s of [-1, 1]) {
     form(c, limb([[s * 70, base - 8], [s * (74 + 34 * squash), base * 0.5], [s * 66, -10]], [15, 13, 11], 20), ink, ...edge);
@@ -171,8 +171,8 @@ export function stilts(ctx, t, s, { rods = 1 } = {}) {
 
 /** The carpet gets up from the street, comes towards us, turns its narrow side to us, and that is the rod */
 export const carpetToRod = way(0.35, 1.25, (ctx, u, { t, s, next }) => {
-  const rises = q4(lin(0, 0.5, u));
-  const turns = q4(lin(0.46, 1, u));
+  const rises = q4(lin(0, 0.46, u));
+  const turns = q4(lin(0.36, 1, u));
   const full = [[-160, -900], [W + 160, -900], [W + 160, H + 700], [-160, H + 700]];
   const rodQuad = [[ROD.x, -130], [ROD.x + ROD.w, -130], [ROD.x + ROD.w, H + 60], [ROD.x, H + 60]];
   if (turns <= 0.001) premiere(ctx, t, s, { carpet: 0 });

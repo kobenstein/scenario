@@ -24,10 +24,10 @@ const front = (ctx, shows) => {
   form(ctx, box(0, 0, 1500, 930), PAPER.base);
   columns(ctx, 30, 40, 400, 850, { seed: 61, count: 2, step: 24, thick: 9 });
   const line = (text, x, y, wide, u) => { if (u <= 0) return; const size = (100 * wide) / widthOf(ctx, text, { size: 100 }); inside(ctx, box(x - 20, y - size, (wide + 40) * u, size * 1.3), (c) => type(c, text, x, y, { size, color: PAPER.ink })); };
-  line('A CHIP WILL LET', 480, 232, 960, shows[0]);
-  line('BLIND PEOPLE', 480, 452, 960, shows[1]);
-  line('SEE', 480, 850, 560, shows[2]);
-  columns(ctx, 1090, 560, 380, 330, { seed: 62, count: 2, step: 24, thick: 9 });
+  line('A CHIP WILL LET', 480, 316, 960, shows[0]);
+  line('BLIND PEOPLE', 480, 528, 960, shows[1]);
+  line('SEE', 480, 866, 500, shows[2]);
+  columns(ctx, 1040, 610, 430, 280, { seed: 62, count: 2, step: 24, thick: 9 });
 };
 const present = (c, lid = 0) => { // 100 wide, 74 high, its foot at 0
   form(c, box(-50, -58, 100, 58), '#6f4a86', sh(54, 0, -20, 0, '#ffd9b8', 0.75), sh(-50, 0, 0, -20, '#2a1a44', 0.7));
@@ -64,20 +64,19 @@ export function street(ctx, t, s, { batten = 1 } = {}) {
   // the shadow of the page on the pavement, the page itself, its folds
   face(ctx, [[A[0], 0.004, A[1]], [B[0], 0.004, B[1]], [B[0] - 1.6, 0.004, B[1] - 0.3], [A[0] - 1.6, 0.004, A[1] - 0.3]], 'rgba(12,17,30,0.6)');
   const quad = pageQuad(cam);
-  const shows = [lin(m.company - 0.2, m.chip + 0.3, t), lin(m.blind - 0.35, m.blind + 0.25, t), lin(m.see - 0.18, m.see + 0.08, t)];
+  const shows = [lin(m.other + 0.45, m.chip + 0.15, t), lin(m.blind - 0.35, m.blind + 0.25, t), lin(m.see - 0.18, m.see + 0.08, t)];
   onWallQuad(ctx, page(3, (c) => front(c, shows)), quad, { crop: [0, 0, 1500, 930], step: 6 });
-  const on = (u, v) => { const [a, b] = [mid(quad[0], quad[1], 0), 0]; void a; void b; return cam.put([mix(A[0], B[0], u), mix(HIGH, LOW, v), mix(A[1], B[1], u)]).slice(0, 2); };
+  const on = (u, v) => cam.put([mix(A[0], B[0], u), mix(HIGH, LOW, v), mix(A[1], B[1], u)]).slice(0, 2);
+  const [px, py] = on(0.86, 1.0);
+  const cast = page(4, (c) => { c.transform(1, -0.14, 0, 1, px, py + 6); c.scale(0.62, 0.62); woman(c, t, '#2a3556'); });
   inside(ctx, quad, (c) => {
     for (const [u0, u1, dark] of [[0, 0.3, 0.34], [0.3, 0.64, 0.02], [0.64, 1, 0.14]]) form(c, [on(u0, -0.02), on(u1, -0.02), on(u1, 1.02), on(u0, 1.02)], `rgba(66,82,122,${dark})`);
     form(c, [on(0, 0.5), on(1, 0.5), on(1, 1.02), on(0, 1.02)], 'rgba(66,82,122,0.1)');
     for (const u of [0.3, 0.64]) form(c, limb([on(u, 0), on(u, 1)], [2.4, 2], 6), 'rgba(255,255,255,0.75)');
     // her shadow, taller than she is
-    const [px, py] = on(0.86, 1.0);
     c.save();
-    c.transform(1, -0.14, 0, 1, px, py + 6);
-    c.scale(0.62, 0.62);
     c.globalAlpha *= 0.5;
-    woman(c, t, '#2a3556');
+    c.drawImage(cast, 0, 0);
     c.restore();
   });
   form(ctx, limb([quad[1], quad[2]], [5, 5], 4), '#ffffff');
@@ -115,13 +114,11 @@ export function street(ctx, t, s, { batten = 1 } = {}) {
 /** The wooden stick that holds the page at its lower edge: the measuring rod, lying */
 function board(ctx, from, to) {
   const angle = Math.atan2(to[1] - from[1], to[0] - from[0]);
-  const long = Math.hypot(to[0] - from[0], to[1] - from[1]);
   const [w0, w1] = [44, 24];
   const n = [-Math.sin(angle), Math.cos(angle)];
   const at = (u, v) => { const w = mix(w0, w1, u); return [mix(from[0], to[0], u) + n[0] * w * v, mix(from[1], to[1], u) + n[1] * w * v]; };
   form(ctx, [at(0, -0.3), at(1, -0.3), at(1, 0.7), at(0, 0.7)], '#c9964a', sh(...at(0.5, -0.3), ...at(0.5, 0.5), '#ffeab4', 0.7));
   for (let i = 1; i < 60; i++) { const u = 1 - (1 - i / 60) ** 1.25; form(ctx, [at(u, -0.3), at(u + 0.0022, -0.3), at(u + 0.0022, i % 5 ? 0.02 : 0.3), at(u, i % 5 ? 0.02 : 0.3)], '#3b2418'); }
-  return long;
 }
 
 /** The rod tips over to the right and leaves the street behind it. It hits the ground, jumps, and lies under the page */
@@ -202,9 +199,9 @@ export function lookInto(ctx, t, s, { finger = 1 } = {}) {
     if (a > 0) { ctx.save(); ctx.translate(960, 268); ctx.scale(1, mix(0.1, 1, xo(e))); ctx.translate(-960, -268); type(ctx, 'SO FAR: 0 PEOPLE', 960, 198, { size: 138, align: 'center', color: '#3a1c4a', a }); ctx.restore(); }
   }
   // her fingers come from the right and feel along the edge of the hollow
-  const comes = q4(lin(m.nobody + 0.1, m.nobody + 0.55, t));
+  const comes = q4(lin(m.nobody - 0.05, m.nobody + 0.4, t)) * (1 - q4(lin(m.e - 0.86, m.e - 0.46, t)));
   if (finger && comes > 0) {
-    const feel = lin(m.nobody + 0.55, m.e - 0.2, t);
+    const feel = lin(m.nobody + 0.3, m.e - 0.6, t);
     const way2 = [mix(1290, 1120, s2(feel)), 600 + 60 * Math.sin(feel * 5.2)];
     const [x, y] = [mix(2300, way2[0], comes), mix(1300, way2[1], comes)];
     const options = { look: WHO.withStick.look, pose: mixPose(POSE.hover, POSE.reach, 0.5 + 0.5 * osc(t, 1, 0, 7)), side: 'right', yaw: 168, pitch: 0.5, roll: -62, elbow: [x + 900, y + 520], l: 0.2, r: 1, shade: 0.9, top: 0.5 };
@@ -219,15 +216,17 @@ export const intoTheBox = way(0.3, 1.0, (ctx, u, { t, s, next }) => {
   const cam = view(t, times(s));
   const [x, y, k] = giftAt(cam);
   const e = q4(lin(0, 0.96, u));
-  const size = grow(1, 9.5, e);
-  const from = [x, y - 40 * k];
-  const to = [mix(from[0], 960, e), mix(from[1], 600, e)];
+  // the bow is 88 wide there and 700 px in the close picture: both grow together, so there is only one bow on the way
+  const share = (88 * k) / 700;
+  const size = grow(1, 1 / share, e);
+  const from = [x, y - 88 * k];
+  const to = [mix(from[0], 960, e), mix(from[1], 610, e)];
   placed(ctx, (c) => street(c, t, s), size, from, to);
-  const w = 54 * k * size;
-  const lid = [[to[0] - w, to[1] - 34 * k * size], [to[0] + w, to[1] - 34 * k * size], [to[0] + w, to[1] + 40 * k * size], [to[0] - w, to[1] + 40 * k * size]];
-  const opens = q4(lin(0.34, 0.95, u));
+  const [w, top, low] = [54 * k * size, to[1] - 24 * k * size, to[1] + 88 * k * size];
+  const gift = [[to[0] - w, top], [to[0] + w, top], [to[0] + w * 0.93, low], [to[0] - w * 0.93, low]];
+  const opens = q4(lin(0.3, 0.96, u));
   if (opens <= 0) return;
-  through(ctx, spreading(lid, opens), page(1, (c) => placed(c, (q) => lookInto(q, t, next), mix(0.7, 1, e), [960, 600], to)));
+  through(ctx, spreading(gift, opens), page(1, (c) => placed(c, (q) => lookInto(q, t, next), share * size, [960, 610], to)), lin(0.3, 0.4, u));
 });
 /** The outline of the hollow as it lies on the screen in the last moments, for the way to the door */
 export const hollowNow = () => holePts().map(([x, y]) => [960 + (x - 960) * 1.035, 600 + (y - 600) * 1.035]);

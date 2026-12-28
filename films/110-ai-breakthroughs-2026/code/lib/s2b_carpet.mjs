@@ -149,8 +149,8 @@ export function premiere(ctx, t, s, { carpet = 1 } = {}) {
 /** The breast of the first rooster unfolds until it is all we see, then it falls away from us and lies there as a carpet */
 export const breastToCarpet = way(0.45, 1.25, (ctx, u, { t, s, next }) => {
   const m = times(next);
-  const opens = q4(lin(0, 0.46, u));
-  const falls = q4(lin(0.42, 1, u));
+  const opens = q4(lin(0, 0.43, u));
+  const falls = q4(lin(0.34, 1, u));
   const sheet = [[-240, -160], [W + 240, -160], [W + 240, 2900], [-240, 2900]];
   if (falls <= 0.001) placed(ctx, (c) => windowRoom(c, t, s), 1 + 0.35 * opens, [1500, 760], [mix(1500, 1200, opens), 760]);
   else premiere(ctx, t, next, { carpet: 0 });
