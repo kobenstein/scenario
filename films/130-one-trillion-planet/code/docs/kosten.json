@@ -1,0 +1,58 @@
+{
+ "grenze_usd": 20,
+ "reserve_stimme_usd": 5,
+ "posten": [
+  {
+   "schritt": "Zugangstest, drei Modelle",
+   "usd": 0.000864
+  },
+  {
+   "schritt": "Runde 1 GPT-6.3 Astra",
+   "usd": 2.519218
+  },
+  {
+   "schritt": "Runde 1 Gemini 4 Neon",
+   "usd": 0.7212525
+  },
+  {
+   "schritt": "Runde 1 Claude über fal: Abbruch kam zu spät, Antwort verworfen",
+   "usd": 3.762504
+  },
+  {
+   "schritt": "Runde 2 GPT-6.3 Astra",
+   "usd": 0.322936
+  },
+  {
+   "schritt": "Runde 2 Gemini 4 Neon",
+   "usd": 0.49250475
+  },
+  {
+   "schritt": "Runde 3 GPT-6.3 Astra",
+   "usd": 0.216264
+  },
+  {
+   "schritt": "Runde 3 Gemini 4 Neon, Abbruch am Längenlimit, keine Antwort",
+   "usd": 0.463677
+  },
+  {
+   "schritt": "Runde 3 Gemini 4 Neon, zweiter Versuch (Denkstufe high)",
+   "usd": 0.151872
+  },
+  {
+   "schritt": "Runde 4 Astra",
+   "usd": 0.3607384
+  },
+  {
+   "schritt": "Runde 4 Gemini",
+   "usd": 0.19534785
+  },
+  {
+   "schritt": "Runde 5 Astra",
+   "usd": 0.195294
+  },
+  {
+   "schritt": "Runde 5 Gemini",
+   "usd": 0.182052
+  }
+ ]
+}
