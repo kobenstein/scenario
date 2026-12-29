@@ -14,6 +14,6 @@
 3. Szenen bauen, je Station Kritik, Geräusche, Render. Endstand Lino zeigen, erst danach hochladen.
 
 ## Was Konto B für den Ton fehlt (29.12.)
-- fal-Konto ohne Guthaben (Stimme rund 1,30 $ für den ganzen Text, plus Wiederholungen).
-- Der Host der alten Takes und der Musik (`fal_urls.txt`, `music_urls.txt`) ist im Netz von Konto B noch gesperrt.
+- Erledigt: fal-Konto ist seit 29.12. 14:37 wieder nutzbar. Aufgenommen wird erst nach Linos Okay zum Text (rund 1,30 $, plus Wiederholungen).
+- Erledigt: alte Takes und Musik sind geladen, Sicherung im Projektordner von Konto B unter `film-117/ton-alt/`.
 - Die fünf Clip-Schnitte liegen nur im Projektordner von Konto A (`film-117-aging/clips-schnitt/`), nötig als `uebergabe/117` im privaten Repo wie bei #116.
