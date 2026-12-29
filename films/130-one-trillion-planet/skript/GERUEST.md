@@ -12,7 +12,7 @@ Stand 29.12.2026, wartet auf Linos Urteil. Noch kein Skript. Lino will: zuerst g
 ## Ablauf
 **1. Hook (0:00 bis etwa 1:20).** Fertig geschrieben: [hook-v1.txt](hook-v1.txt). Die Rechnung, die schon kommt, der Sturm, die Billionen, dann das Experiment.
 
-**2. Was auf dem Spiel steht (bis etwa 3:00).** Fünf Folgen für dich, je ein kurzes Bild: Hitze, Essen, Zuhause, Wasser, Heimat ([FOLGEN.md](FOLGEN.md)). Jede läuft als rote Linie in die Zukunft, soweit es belegte Werte gibt. Dazu die Kosten der nächsten 50 Jahre als rote Fläche ([KOSTEN.md](KOSTEN.md)). Erst dann die Regeln des Experiments und das Geld der KIs in Gelb. Erfolg heißt: Die Erde wird nicht mehr wärmer, und die Menschen sind geschützt.
+**2. Was auf dem Spiel steht (bis etwa 3:00).** Fünf Folgen für dich, je ein kurzes Bild: Hitze, Essen, Zuhause, Wasser, Heimat ([FOLGEN.md](FOLGEN.md)). Beim Zuhause kommt Hurrikan Sandy: rund 10 cm höheres Meer, 8 Milliarden Dollar extra Schaden. Nie Zentimeter ohne Rechnung. Jede Folge läuft als rote Linie in die Zukunft, soweit es belegte Werte gibt. Dazu die Kosten der nächsten 50 Jahre als rote Fläche ([KOSTEN.md](KOSTEN.md)). Erst dann die Regeln des Experiments und das Geld der KIs in Gelb. Erfolg heißt: Die Erde wird nicht mehr wärmer, und die Menschen sind geschützt.
 
 **3. Versuch 1: Es geht nicht auf.** Drei KIs, drei verschiedene Ideen, nebeneinander gezeigt (Tabelle unten). Alle drei sagen, die Billion reicht nicht. Der Zweifler fragt: „Why should this money not go to them?“ Astra: „If you're struggling to pay rent, you have a very good argument.“ Dann lesen sie die Pläne der anderen, finden Rechenfehler, und eine KI wechselt die Seite. Astra: „I'd bet on Claude's 2063 over our 2050.“
 
@@ -22,7 +22,7 @@ Stand 29.12.2026, wartet auf Linos Urteil. Noch kein Skript. Lino will: zuerst g
 
 **6. Das Ergebnis.** Einig sind sie bei rund 1,8 Grad und einem Ende der Erwärmung zwischen 2060 und 2067. Das ist später als im ersten Versuch von Astra und Gemini, dafür glaubwürdiger. Wer heute 14 ist, wäre dann 48 oder etwas älter. Claude gibt dem vollen Plan höchstens eine Chance von eins zu zehn.
 
-**7. Der Bonus: unsere Kinder (etwa 60 Sekunden).** Bis etwa 2050 liegen die Linien mit und ohne Klimaschutz nah beieinander, danach gehen sie weit auseinander. Der eigene Nutzen des Skeptikers sind Rechnungen und Schutz, der große Unterschied gehört den Kindern. Ein Kind von 2020 und das Meer im Jahr 2150.
+**7. Der Bonus: unsere Kinder (etwa 60 Sekunden).** Bis etwa 2050 liegen die Linien mit und ohne Klimaschutz nah beieinander, danach gehen sie weit auseinander. Der eigene Nutzen des Skeptikers sind Rechnungen und Schutz, der große Unterschied gehört den Kindern. Gezeigt an einem Kind, das 2020 geboren ist.
 
 **8. Schluss.** Zurück zur Versicherungsrechnung aus dem Anfang und zur roten Fläche: Auch mit dem Plan bleibt ein Teil der Schäden, aber die Kurve steigt nicht weiter. Eine Frau, die vor der Hitze nach Asheville zog, sagt: „There's no outrunning climate change.“ Der Skeptiker muss nicht ans Klima glauben, um zu entscheiden, wofür sein Geld ausgegeben wird. Dann der Kernsatz.
 

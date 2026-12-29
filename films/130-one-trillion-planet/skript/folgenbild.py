@@ -5,7 +5,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = ["Inter", "DejaVu Sans"]
 R, G, X = "#c62a2f", "#2f7d4f", "#555"
-f, A = plt.subplots(1, 3, figsize=(15, 6), dpi=150)
+f, A = plt.subplots(1, 2, figsize=(12, 6), dpi=150)
 def feld(a, titel, unter, rot, gruen, xt, yl, fmt):
     for d, c, dy in ((rot, R, 11), (gruen, G, -34)):
         a.plot(*zip(*d), color=c, lw=3, marker="o", ms=8, clip_on=False)
@@ -22,10 +22,8 @@ feld(A[0], "Hitzetote", "Millionen pro Jahr, ohne Anpassung",
 A[0].set_xticklabels(["2000er", "2030er", "2050er", "2090er"])
 feld(A[1], "Weniger Ernte", "Prozent weltweit, rot ist ein Extremszenario",
      [(2050, 8), (2100, 24)], [(2050, 8), (2100, 11)], [2050, 2100], (0, 27), lambda v: f"{v} %")
-feld(A[2], "Höheres Meer", "Zentimeter seit etwa 2005",
-     [(2050, 20), (2100, 56), (2150, 92)], [(2050, 19), (2100, 44), (2150, 68)], [2050, 2100, 2150], (0, 104), lambda v: f"{v} cm")
 f.text(.045, .93, "Rot: wenn es so weitergeht.", fontsize=17, weight="bold", color=R)
-f.text(.33, .93, "Grün: wenn die Welt entschlossen handelt.", fontsize=17, weight="bold", color=G)
-f.text(.045, .03, "Punkte sind Prognosen aus Studien, die Striche verbinden sie nur. Grün ist ein Szenario der Forschung, nicht der Plan der KIs selbst.", fontsize=11.5, color=X)
-f.subplots_adjust(left=.045, right=.98, top=.75, bottom=.14, wspace=.2)
+f.text(.40, .93, "Grün: wenn die Welt entschlossen handelt.", fontsize=17, weight="bold", color=G)
+f.text(.045, .02, "Punkte sind Prognosen aus Studien, die Striche verbinden sie nur.\nGrün ist ein Szenario der Forschung, nicht der Plan der KIs selbst.", fontsize=11.5, color=X)
+f.subplots_adjust(left=.045, right=.97, top=.75, bottom=.17, wspace=.2)
 f.savefig(sys.argv[1])
