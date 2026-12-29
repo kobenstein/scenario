@@ -1,6 +1,6 @@
 # Gerüst, Film #130 „I Gave 3 AIs $1 Trillion a Year to Fix the Planet“
 
-Stand 29.12.2026, wartet auf Linos Urteil. Noch kein Skript. Lino will: zuerst ganz klar, was auf dem Spiel steht, so dass es auch Skeptiker überzeugt. Danach ein echtes Experiment: Wie antworten die besten KIs von heute, und welche Lösung sehen sie?
+Stand 29.12.2026, von Lino freigegeben (17:07), Skript in Arbeit. Lino will: zuerst ganz klar, was auf dem Spiel steht, so dass es auch Skeptiker überzeugt. Danach ein echtes Experiment: Wie antworten die besten KIs von heute, und welche Lösung sehen sie?
 
 ## Fundament
 - **Fokussatz:** Drei KIs sollen mit einer Billion im Jahr die Erwärmung stoppen, aber ihr erster Versuch geht nicht auf.
@@ -10,11 +10,11 @@ Stand 29.12.2026, wartet auf Linos Urteil. Noch kein Skript. Lino will: zuerst g
 - **Kernsatz:** We're already paying. We just haven't chosen what for.
 
 ## Ablauf
-**Hook (erste Minute).** Fertig geschrieben: [hook-v2.txt](hook-v2.txt). Offene Frage: Warum setzt eine KI gegen ihre eigene Antwort?
+**Hook (erste Minute).** Fertig geschrieben: [hook-v2.txt](hook-v2.txt). Offene Frage: Warum setzen zwei KIs gegen ihre eigene Antwort?
 
 **Station 1: Was steht für mich auf dem Spiel?** Fünf Folgen in kurzen Bildern, erst für dich, dann für andere: Zuhause, Hitze, Essen, Wasser, Heimat ([FOLGEN.md](FOLGEN.md)). Dazu die Kosten der nächsten 50 Jahre als rote Fläche ([KOSTEN.md](KOSTEN.md)). Das Meer nie in Zentimetern allein, sondern als Rechnung (Hurrikan Sandy). Hausversicherung hier höchstens ein Satz. Neue Frage: Reicht eine Billion, um das zu stoppen?
 
-**Station 2: Drei KIs, drei Pläne, und keiner geht auf.** Die Regeln des Experiments, dann die drei Ideen nebeneinander (Tabelle unten). Alle drei sagen, die Billion reicht nicht. Der Zweifler fragt: „Why should this money not go to them?“ Astra: „If you're struggling to pay rent, you have a very good argument.“ Dann finden sie Rechenfehler beieinander, und der Köder aus dem Hook löst sich. Astra: „I'd bet on Claude's 2063 over our 2050.“ Der Grund: Astra konnte das nötige Geld für 2050 nicht nachweisen. Neue Frage: Wer macht da freiwillig mit?
+**Station 2: Drei KIs, drei Pläne, und keiner geht auf.** Die Regeln des Experiments, dann die drei Ideen nebeneinander (Tabelle unten). Alle drei sagen, die Billion reicht nicht. Der Zweifler fragt: „Why should this money not go to them?“ Astra: „If you're struggling to pay rent, you have a very good argument.“ Dann finden sie Rechenfehler beieinander, und der Köder aus dem Hook löst sich. In Runde 6 setzen Astra und Gemini beide auf Claudes Jahr. Astra: „I'd bet on Claude's 2063 over our 2050.“ Gemini: „I'd bet on Claude's early 2060s.“ Der Grund: Das Geld reicht nicht für 2050. Später rechnet Astra noch einmal und nennt rund 2067. Neue Frage: Wer macht da freiwillig mit?
 
 **Station 3: Und wenn es den Leuten egal ist?** Jede KI hat eine andere Antwort, und sie zerpflücken einander. Claude: „Ask people to pay, 4% do. Ask them to do nothing, 80% stay.“ Dazu eine Szene, Schweizer Haushalte oder Weirton in West Virginia, wo auf dem alten Stahlwerksgelände heute Batterien gebaut werden. Neue Frage: Gibt es einen Plan, den alle drei unterschreiben?
 
@@ -54,5 +54,5 @@ Geprüft an den [Gesprächen](../code/docs/gespraeche/).
 ## Quellen
 Alle Zahlen für Hook, Folgen und Kosten stehen in [KOSTEN.md](KOSTEN.md) und [FOLGEN.md](FOLGEN.md). Dazu:
 - **Helene:** Regen etwa 10 % stärker durch den Klimawandel ([World Weather Attribution](https://www.worldweatherattribution.org/climate-change-key-driver-of-catastrophic-impacts-of-hurricane-helene-that-devastated-both-coastal-and-inland-communities/)). Mary Ann Roser zog von Austin nach Asheville, ihr Haus blieb heil, das Wasser fiel aus ([NPR](https://www.npr.org/2024/10/09/nx-s1-5137024/climate-haven-hurricane-helene-asheville)).
-- **Weirton:** [WV Public Broadcasting, 13.9.2024](https://wvpublic.org/it-feels-like-home-steels-heritage-lives-at-form-energy-weirton-site), rund 250 Beschäftigte. Früher waren es Tausende, das muss der Film sagen. Heutigen Stand vor dem Skript prüfen.
+- **Weirton:** [WV Public Broadcasting, 13.9.2024](https://wvpublic.org/it-feels-like-home-steels-heritage-lives-at-form-energy-weirton-site), 2024 rund 250 Beschäftigte, heute laut Form Energy über 500. Früher waren es 12.000, das muss der Film sagen.
 - **Weglassen:** 80 % teureres Gemüse in den USA nach der Dürre 2022. Die [Studie](https://www.carbonbrief.org/mapped-16-times-extreme-weather-drove-higher-food-prices-since-2022/) misst nicht, welchen Anteil der Klimawandel hat.
