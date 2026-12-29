@@ -12,6 +12,6 @@ Stand 29.12.2026, 14:50 Wien, Konto B. **Pausiert:** Lino will zuerst alle Filme
 
 Die KIs rechnen nur für die USA. Die Übertragung auf Europa und andere Länder erklärt das Skript, nicht die KIs.
 
-**Offen:** Spielraum der KIs (Entwurf in FRAGEN.md), Zusatzfrage zum Irrtum, Gemini oder Grok als dritte KI (Vorschlag: Gemini, bisher von Lino genannt: Grok).
+**Offen:** Auswahl der Personen in Runde 4 und Spielraum der KIs (beides Entwurf in FRAGEN.md), Zusatzfrage zum Irrtum, Gemini oder Grok als dritte KI (Vorschlag: Gemini, bisher von Lino genannt: Grok).
 
 **Nächster Schritt nach dem Okay:** zuerst Astra recherchieren lassen und den Verbrauch prüfen, dann die übrigen Gespräche, alles im Wortlaut in `gespraeche/` ablegen, Aussagen prüfen, Gerüst und Skript nach `regeln/skills/good-takeoff-skript/SKILL.md`.

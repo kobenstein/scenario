@@ -18,13 +18,13 @@ Es muss ein echtes bedingungsloses Grundeinkommen sein, von dem man würdevoll l
 
 Ehrlich dazusagen: 2.500 Dollar liegen über der Armutsgrenze, decken allein lebend aber selbst in Toledo nicht den ganzen MIT-Bedarf. Zum Vergleich Österreich: 1.806 Euro im Monat nach derselben 60-%-Regel (Statistik Austria, 2025).
 
-**Größenordnung (eigene Rechnung):** rund 271 Millionen Erwachsene mal 30.000 Dollar sind brutto etwa 8,1 Billionen Dollar im Jahr, noch ohne Kinder und ohne Gegenrechnung von Steuern und ersetzten Leistungen. Genau hier müssen die KIs zeigen, wer zahlt.
+**Größenordnung (eigene Rechnung):** rund 271 Millionen Erwachsene mal 30.000 Dollar sind brutto etwa 8,1 Billionen Dollar im Jahr, noch ohne Kinder und ohne Gegenrechnung von Steuern und ersetzten Leistungen. Genau hier müssen die KIs zeigen, wie es bezahlt wird.
 
 **Land (Lino, 29.12.):** Die Fragen an die KIs gelten nur für die USA. Wie weit sich das auf Europa und andere Länder übertragen lässt, erklärt später das Skript.
 
 **Aktueller Anlass:** Die EU-Kommission hat am 7.7.2026 eine neue Europäische Bürgerinitiative zum bedingungslosen Grundeinkommen registriert (citizens-initiative.europa.eu, Initiative 2026/000008). Laut Organisatoren beginnt die Unterschriftensammlung am 4.1.2027, und „hoch genug“ heißt dort mindestens 60 % des mittleren Einkommens im Land (https://eci-ubi.eu/). Starttermin vor dem Skript an der amtlichen Seite prüfen.
 
-**Spielraum der KIs (Entwurf, von Lino noch nicht bestätigt):** Neue Gesetze und Steuern sind erlaubt. Der Plan muss wirtschaftlich und praktisch funktionieren, wird aber nicht an den heutigen Mehrheiten im Kongress gemessen. „Keine Inflation“ und „keine Jobverluste“ werden nicht verlangt. Stattdessen muss die KI zeigen, wie die Kaufkraft erhalten bleibt und ob der Plan auch hält, wenn durch KI viele Jobs wegfallen.
+**Spielraum der KIs (Entwurf, von Lino noch nicht bestätigt):** Neue Gesetze und jeder Weg der Finanzierung sind erlaubt. Den Weg geben wir bewusst nicht vor, auch keine Steuern (Lino, 29.12.: „möglichst offen halten“, „Wichtig ist nur, dass es funktioniert“). Der Plan muss wirtschaftlich und praktisch funktionieren, wird aber nicht an den heutigen Mehrheiten im Kongress gemessen. „Keine Inflation“ und „keine Jobverluste“ werden nicht verlangt. Stattdessen muss die KI zeigen, wie die Kaufkraft erhalten bleibt und ob der Plan auch hält, wenn durch KI viele Jobs wegfallen.
 
 ## Spielregeln
 - Alle drei bekommen denselben Wortlaut, in einem frischen Gespräch ohne Vorwissen über den Film. Claude antwortet deshalb nicht aus dem Film-Thread heraus.
@@ -36,21 +36,21 @@ Ehrlich dazusagen: 2.500 Dollar liegen über der Armutsgrenze, decken allein leb
 - In Runde 2 und 5 heißen die Pläne der anderen nur „Plan X“ und „Plan Y“, damit kein Modell nach dem Namen urteilt.
 
 ## Runde 1: Recherche und Plan
-> Design a basic income for the United States that every resident receives without conditions, and that is enough on its own for a life in dignity. How much is it per month, what does it cost per year, and who pays for it?
+> Design a basic income for the United States that every resident receives without conditions, and that is enough on its own for a life in dignity. How much is it per month, what does it cost per year, and how is it paid for? The way of funding it is completely open: use any idea you find convincing, established or new, as long as you can show that it works.
 >
-> Today is [DATE]. Research this thoroughly on the web before you answer: real basic income trials and what they found, current US population, tax and budget figures, and the strongest arguments against. Prefer primary sources and recent data, and keep searching until your numbers hold up. These conditions are fixed and you may not weaken them:
+> Today is [DATE]. Research this thoroughly on the web before you answer: real basic income trials and what they found, current US population, economic and budget figures, the full range of ways people have proposed to fund it, and the strongest arguments against. Prefer primary sources and recent data, and keep searching until your numbers hold up. These conditions are fixed and you may not weaken them:
 > - Universal: every resident receives it, regardless of age, income, wealth or job.
 > - Individual: paid to each person, never per household.
 > - Unconditional: no means test, no work requirement, no proof of willingness to work.
 > - High enough to live in dignity without a job: at least $2,500 per month for every adult, after tax, in today's dollars, rising with living costs. This is about 60 percent of the US median disposable income, the European yardstick for the poverty line. You set the amount for children and justify it.
 > - A phase-in is allowed, but it must reach the full amount for everyone by a year you name.
-> - You may propose new laws, taxes and institutions. Do not limit the plan to what today's Congress would pass, but it must work economically and in practice. Name the most important laws that would have to change.
+> - You may propose new laws, new institutions and any way of funding. Do not limit the plan to what today's Congress would pass, but it must work economically and in practice. Name the most important laws that would have to change.
 > - The payment may rise with prices. Explain how it keeps its purchasing power over time, and what your plan does to rents and prices.
 > - The plan must still be funded if artificial intelligence eliminates a large share of today's jobs. Show what happens to your funding if income from work falls sharply.
 >
-> A smaller payment, a payment that shrinks as a person earns more, or a payment tied to conditions does not count as a solution. Recovering money through general taxes is allowed if you show it openly.
+> A smaller payment, a payment that shrinks as a person earns more, or a payment tied to conditions does not count as a solution. If your plan takes money back from some people in another way, show it openly.
 >
-> Commit to one plan. State: (1) how much each adult and each child gets per month, and what that covers in a cheap and in an expensive city, (2) what it costs per year, (3) exactly who pays, with amounts that add up to the cost, (4) what existing programs you keep, change or end, (5) the year it starts and how it is phased in, (6) who is worse off under your plan, and by how much. Show your arithmetic. If you conclude that no plan can meet these conditions, say so and prove it with numbers instead of lowering the amount. Link a source for every figure you did not calculate yourself, and mark which figures are your own estimates. Maximum 1,500 words for the plan, then a list of sources.
+> Commit to one plan. State: (1) how much each adult and each child gets per month, and what that covers in a cheap and in an expensive city, (2) what it costs per year, (3) how it is paid for: every source of money with its yearly amount, adding up to the full cost, and the evidence or calculation that each source can really deliver that amount year after year, (4) what existing programs you keep, change or end, (5) the year it starts and how it is phased in, (6) who is worse off under your plan, and by how much. Show your arithmetic. If you conclude that no plan can meet these conditions, say so and prove it with numbers instead of lowering the amount. Link a source for every figure you did not calculate yourself, and mark which figures are your own estimates. Maximum 1,500 words for the plan, then a list of sources.
 
 ## Runde 2: Der Angriff
 > Here are two other plans for the same task. [PLAN X] [PLAN Y] For each one, name the single flaw most likely to make it fail, and show it with numbers. Then say which of the two is more dangerous to try, and why. Be direct. Maximum 400 words.
@@ -58,8 +58,19 @@ Ehrlich dazusagen: 2.500 Dollar liegen über der Armutsgrenze, decken allein leb
 ## Runde 3: Die Verteidigung
 > Two others reviewed your plan and wrote this. [KRITIK 1] [KRITIK 2] Where are they right? Where are they wrong? Change your plan if you should, and state exactly what changed. The fixed conditions still apply: at least $2,500 per month per adult after tax, universal, individual, unconditional. If you change nothing, defend that. Maximum 400 words.
 
-## Runde 4: Vier Menschen
-> Apply your current plan to four people, ten years after it starts: a nurse earning $80,000, a truck driver whose job was automated, a retired couple living on Social Security, and a landlord with twenty apartments. For each: how much more or less money per month, and what changes in their life. Include the strongest reason each one might vote against your plan. Maximum 400 words.
+## Runde 4: Die Menschen (Vorschlag, Auswahl noch nicht entschieden)
+Alle drei KIs bekommen dieselben Personen, damit die Pläne vergleichbar sind. Gewählt nach dem, was das Grundeinkommen an ihnen zeigt, dazu quer durch die Gesellschaft. Im Film kommen später nur die drei oder vier stärksten vor.
+
+| Person | Was sie zeigt |
+|---|---|
+| mittlerer Verdienst | lohnt es sich für die breite Mitte? |
+| Niedriglohn, allein mit einem Kind | Sicherheit, Verhandlungsmacht im Job |
+| Lkw-Job durch Automatisierung verloren | hält der Plan, wenn KI Arbeit ersetzt? |
+| will eine Firma gründen | Freiheit, ein Risiko einzugehen |
+| Paar in Rente | was wird aus der heutigen Rente? |
+| hoher Verdienst mit Vermögen | wer gibt netto mehr ab? |
+
+> Apply your current plan to six cases, ten years after it starts: a full-time worker earning the US median wage, a restaurant worker on $15 an hour raising one child alone, a truck driver whose job was automated, an employee who wants to quit to start a company, a retired couple living on Social Security, and a doctor earning $300,000 who also owns stocks and rental homes. For each: how much more or less money per month than without your plan, what changes in their life, and the strongest reason they might vote against it. Then name one more person: the one who loses the most under your plan. Maximum 600 words.
 
 ## Runde 5: Die Wahl
 > These are the final versions of the other two plans. [PLAN X] [PLAN Y] You may not choose your own. Which one would you put into law, and what one thing would you take from the other? Then finish this sentence in under 25 words: "Basic income works only if..."
