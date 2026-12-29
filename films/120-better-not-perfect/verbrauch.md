@@ -20,3 +20,10 @@
 | Korrekturen (vo-v9) | Texter | Opus 5.6 | high | 87.032 |
 
 Der Modell-Nachweis entfällt (Lino 29.12.).
+
+## fal-Kosten
+Grenze: nie über 20 Euro pro Film, wenn möglich weniger (Lino 29.12.). Vor jedem bezahlten Aufruf die Summe prüfen, Fehlversuche zählen mit.
+
+| Datum | Wofür | Kosten | Summe |
+|---|---|---|---|
+| 29.12. | Hörfassung v9 (Kokoro, läuft kostenlos im Container) | 0 € | 0 € |

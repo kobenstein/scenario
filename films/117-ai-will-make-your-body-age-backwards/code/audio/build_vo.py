@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Film 117 'AI Will Make Your Body Age Backwards' · lay the 46 VO takes and the five interview-clip slots on one timeline -> vo_master.wav (VO + clip audio)
+"""Film 117 'AI Will Make Your Body Age Backwards' · lay the 44 VO takes and the five interview-clip slots on one timeline -> vo_master.wav (VO + clip audio)
 + vo_only.wav (VO alone, for mix.py) + timing.json + slots.json. Template: Film 105 build_vo.py (segments.json from make_segments.py, word times from align_ps.py =
 pocketsphinx forced alignment; ElevenLabs v4 takes via fal, voice akQnlreIUIoJxrTrosJj, stability 0.3, similarity 0.75, seed 4301; retakes see make_segments.py).
-CLIP SLOTS (vo-v6.txt [CLIP Cn]): C7 Zhavoronkov (after t10) · C4 Harvard Medical School (after t14) · C3 Yamanaka (after t16) · C6 Zhavoronkov (after t31) ·
-C14 Kaeberlein (after t37). The lead take always runs: its last sentence frames the clip. Per slot, decided by what exists:
+CLIP SLOTS (vo-v13.txt [CLIP Cn]): C7 Zhavoronkov (after t05) · C4 Harvard Medical School (after t09) · C3 Yamanaka (after t11) · C6 Zhavoronkov (after t25) ·
+C14 Kaeberlein (after t30). The lead take always runs: its last sentence frames the clip. Per slot, decided by what exists:
   <clipwav_dir>/<id>.wav exists -> CLIP: slot of kind 'clip' (the clip's own sound and length), CLIP_IN s of air before, CLIP_OUT after.
   no wav                        -> PLACEHOLDER: SILENT slot of kind 'clip', placeholder true, of the estimated length (segments est_dur from clips_cfg.json:
-                                   C7 12 s · C3 15 s · C14 15 s; C4 / C6 are cut). Same air around it; clips_json.py spreads the clip subtitles over it.
+                                   the real cuts: 8.6 / 15.0 / 13.3 / 11.4 / 14.2 s). Same air around it; clips_json.py spreads the clip subtitles over it.
 Everything after a slot moves with it (mid-rolls, subscribe calls, course line, end screen, lines: all recomputed here).
 LINES: one entry per sentence, ids 'H.01' … 'S.nn' numbered per chapter (H hook, 1 reading the clock, 2 the blood map, 3 the book and the switches,
 4 the invented molecule, 5 what comes back first [LÖSUNG], 6 the critic, S close), plus the slot rows C7 / C4 / C3 / C6 / C14 and END.
 Every word carries its take ('sec' = take id) and its line ('line').
-The five mid-roll questions end their takes: the next take starts MIDROLL_GAP s later (picture cut). The hook runs into chapter 1 with the normal
+The five mid-roll lines end their takes: the next take starts MIDROLL_GAP s later (picture cut). The hook runs into chapter 1 with the normal
 paragraph gap (REGELN §4: no pause and no music break at the end of the hook).
 BREATH: extra air cut into a take at a sentence break (see BREATH below).
 End: the film ends END_TAIL s after the LAST VO word (~1 s + the 15 s end screen).
@@ -27,14 +27,14 @@ PAUSE, GAP_SUB, GAP_SECTION = 1.5, 0.75, 1.3   # [pause] = a real beat after a r
 CLIP_IN, CLIP_OUT = 0.9, 0.9   # air before / after a clip slot (real clip or silent placeholder)
 LEADS = {s['lead']: s['id'] for s in SEG0 if s.get('lead')}
 SEG = [{**s, 'clip': True, 'mode': 'clip', 'dur': float(s['est_dur'])} if s.get('slot') else s for s in SEG0]   # film 105: a missing clip = silent placeholder of est_dur
-LEVELS = {'H': 'HOOK: artificial intelligence is learning to reverse aging; the morning you turn sixty (cut, cold, suitcase); the cells still remember (skin cells ~30 years younger); what would come back first?',
-          '1': 'READING THE CLOCK: you cannot turn back a clock you cannot read; Dunedin, ~1,000 people, at 38 bodies read under 30 / over 60; a machine looks; MID-ROLL 1',
-          '2': 'THE BLOOD MAP: one tube, thousands of proteins, 11 organ ages; one in five has a racing organ; young organs halve the risk; the eye photo; C7 Zhavoronkov; aging clocks; MID-ROLL 2',
-          '3': 'THE BOOK AND THE SWITCHES: DNA as a book, marks drift, the cell lost its place; Harvard mice, C4 Harvard Medical School; Simon / Life Unlimited; C3 Yamanaka, the four switches; OpenAI redesign, ~50x; MID-ROLL 3',
-          '4': 'THE INVENTED MOLECULE: Insilico invents, rentosertib (a year and a half), the lung-scar drug that turned clocks back; the loop; subscribe 1; course; the honest limit; MID-ROLL 4',
-          '5': 'WHAT COMES BACK FIRST [LOESUNG]: the map from your blood; eye, skin, thymus / immune, muscle; C6 Zhavoronkov (no proven drug); the realistic range; the late 2030s checkup; trials begin with the sick; MID-ROLL 5',
-          '6': 'THE CRITIC: readings must be trustworthy; Matt Kaeberlein, statistically meaningless; C14 the same-day test (43 to 61); a clock can be fooled',
-          'S': 'CLOSE: the verdict (skeptics right about clocks, wrong about what it means); lift something heavy; Simon / Life Unlimited; back to the mirror; core line; subscribe 2; course'}
+LEVELS = {'H': 'HOOK: reverse aging; the morning you turn sixty (cut, cold, suitcase); the cells still remember (skin cells ~30 years younger); what would come back first?',
+          '1': 'READING THE CLOCK: Dunedin, about a thousand people, at 38 bodies read under 30 / over 60',
+          '2': 'THE BLOOD MAP: one tube, thousands of proteins, 11 organ ages; one in five has a racing organ; C7 Zhavoronkov; a clock can move; MID-ROLL 1',
+          '3': 'THE BOOK AND THE SWITCHES: DNA as a book, marks drift; Harvard mice, C4; Simon / Life Unlimited; C3 Yamanaka, the four switches; MID-ROLL 2; 200 candidates',
+          '4': 'THE INVENTED MOLECULE: Insilico, rentosertib, four of six clocks; the honest limit; the loop; subscribe 1; course; MID-ROLL 3',
+          '5': 'WHAT COMES BACK FIRST [LOESUNG]: eye, skin, thymus, muscle; C6 Zhavoronkov; the realistic range; the late 2030s checkup; MID-ROLL 4',
+          '6': 'THE CRITIC: Matt Kaeberlein, statistically meaningless; C14 the same-day test (43 to 61); seven teams with public money',
+          'S': 'CLOSE: the verdict; blood pressure (China); capsules vs food and exercise; the nursing home; muscle first; start this week; Simon; back to the mirror; core line; subscribe 2; course; the staircase'}
 SAME_BLOCK = {('H', '1')}   # no section gap between the hook and act 1
 YEAR_BREATH = 0.3
 YEARW = {'still', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seven', 'eight', 'nine', 'one', 'two', 'five', 'six', 'three', 'four'}
@@ -59,7 +59,7 @@ def word_fix(tid, W):
         W[k][1], W[k][2] = a, b
     return W
 # breaths cut into a take: (take, 'last word before|first word after', seconds of silence)
-BREATH = {'t25': [('made?|I', 0.25), ('soon.|The', 0.2)], 't45': [('made?|I', 0.25), ('soon.|The', 0.2)]}   # the course line runs at 215-224 wpm on every seed: a beat after each sentence
+BREATH = {'t19': [('made?|I', 0.25), ('soon.|The', 0.2)], 't42': [('made?|I', 0.25), ('soon.|The', 0.2)]}   # the course line runs at 215-224 wpm on every seed: a beat after each sentence
 def year_breaths(W):
     """bare year markers ('Twenty thirty.', 'Twenty twenty-seven,', 'Twenty fifty.') get YEAR_BREATH of air after them (a short breath after every year)"""
     out, st = [], 0
@@ -181,9 +181,9 @@ course = [s for s in SEG if s.get('course')]
 nreal = sum(1 for e in slots if not e['placeholder'])
 sol = [s for s in SEG if s.get('solution')]
 out = {'film': '117 AI Will Make Your Body Age Backwards', 'version': 'CLIP PLACEHOLDER (silent clip slots of the estimated length)' if nreal == 0 else ('CLIPS' if nreal == len(slots) else f'CLIPS {nreal}/{len(slots)} (rest silent placeholders)'),
-       'format': 'sections = VO takes t00…t45 (.sec = chapter H,1,2,3,4,5,6,S); words[].sec = take, words[].line = sentence row id; lines = one row per sentence (ids per chapter H.01…, 1.01…, …, S.nn) '
+       'format': 'sections = VO takes t00…t43 (.sec = chapter H,1,2,3,4,5,6,S); words[].sec = take, words[].line = sentence row id; lines = one row per sentence (ids per chapter H.01…, 1.01…, …, S.nn) '
                  '+ slot rows C7/C4/C3/C6/C14 + END; clips = the five interview slots (kind clip; placeholder true = silent, not cut yet); slots = the same with wording, lower third, source; '
-                 'midrolls = the five [MID-ROLL] questions (studio_time = question end + 0.3 s, studio_tc = m:ss:frames at 30 fps); solution = the [LÖSUNG] take; partner = the two Life Unlimited mentions.',
+                 'midrolls = the [MID-ROLL] questions (studio_time = question end + 0.3 s, studio_tc = m:ss:frames at 30 fps); solution = the [LÖSUNG] take; partner = the two Life Unlimited mentions.',
        'duration': total, 'midrolls': midrolls, 'course_line': {'take': course[0]['id'], 'start': secs[course[0]['id']]['start'], 'end': secs[course[0]['id']]['end']} if course else None,
        'course_lines': {s['id']: {'start': secs[s['id']]['start'], 'end': secs[s['id']]['end']} for s in course},   # film 117: the course line runs twice (after subscribe 1 and 2)
        'solution': {'take': sol[0]['id'], 'start': secs[sol[0]['id']]['start'], 'end': secs[sol[0]['id']]['end']} if sol else None,

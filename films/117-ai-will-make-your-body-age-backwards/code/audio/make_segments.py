@@ -4,7 +4,7 @@ vo-v6-ton.txt = one paragraph per line, made from skript/vo-v6.txt (final after 
   [CLIP Cn: speaker, youtube-id time, "wording"] -> the running take ends here and is the clip's LEAD-IN ('lead': Cn, its last sentence frames the clip);
                   then a slot entry (id Cn, 'slot': True, est_dur from clips_cfg.json). build_vo.py puts the cut clip there (<clipwav>/Cn.wav) or, while
                   there is no cut, a SILENT placeholder of est_dur (C7 12 s · C3 15 s · C14 16 s; C4 and C6 are cut).
-  [MID-ROLL]      -> inline after the five questions; the marker is removed, the paragraph ends its take ('midroll'): 1.7 s air + picture cut + music change.
+  [MID-ROLL]      -> inline after the five questions or cliffhangers; the marker is removed, the paragraph ends its take ('midroll'): 1.7 s air + picture cut + music change.
   [LÖSUNG]        -> structure mark of the solution part: that paragraph starts a take flagged 'solution' (timing.json 'solution'); the voice never sees it.
 Voice tags (STANDARD-STIMME.md: sparingly, at most one per paragraph, at its start; NEVER [softly] / [whispers] / [quietly] / [hushed], REGELN §5.4):
   vo-v6 carries none. Every take starts with TAG_DEFAULT '[calm, conversational]' (the takes are generated one by one; the same opening tag keeps the
@@ -16,23 +16,20 @@ muscle, C6 Zhavoronkov, the checkup in the late 2030s) · 6 trust (Kaeberlein, C
 subscribe 2, course 2).
 VOICE_FIX = TTS-only spellings of single words (display words stay the script's); RETAKE = per-take voice text for a retake (segments 'voice'),
 SEED = per-take seed for a retake with the same text, both filled after the Whisper / breath check (see README).
-usage: make_segments.py [vo-v6-ton.txt] [out segments.json]"""
+usage: make_segments.py [vo-v13-ton.txt] [out segments.json]"""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); FILM = os.path.normpath(os.path.join(HERE, '..', '..'))
-SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(FILM, 'skript', 'vo-v6-ton.txt')
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(FILM, 'skript', 'vo-v13-ton.txt')
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'segments.json')
 CFG = json.load(open(os.path.join(HERE, 'clips_cfg.json')))
-SECS = [('H', 'Artificial intelligence is learning to make your body age backwards.'), ('1', 'That sounds like a question for a laboratory.'),
-        ('2', 'Take a single tube of your blood.'), ('3', 'We tend to picture aging as rust.'), ('4', "That idea has already been tried"),
-        ('5', 'The map would come from your blood.'), ('6', 'The readings have to be trustworthy.'), ('S', 'So the verdict is this.')]
+SECS = [('H', 'Artificial intelligence is learning to make your body age backwards.'), ('1', 'In a small city in New Zealand'),
+        ('2', 'A machine can now find that gap'), ('3', 'We tend to picture aging as rust.'), ('4', 'Something close to that has already happened'),
+        ('5', 'Switches have to be delivered'), ('6', 'The readings have to be trustworthy.'), ('S', 'So the verdict is this.')]
 TAG_DEFAULT = 'calm, conversational'
 TAG = {}          # take id -> tag instead of TAG_DEFAULT (None = no tag)
 VOICE_FIX = {}    # e.g. {'Kaeberlein': 'Kay-ber-line'} for one word the voice gets wrong
 RETAKE = {}       # take id -> voice text sent instead of 'text' (retakes after the Whisper / breath check, see README)
-SEED = {'t14': 4302, 't17': 4303, 't25': 4302, 't42': 4303, 't45': 4304}   # retakes with the same text, another seed (all other takes 4301); see README 'Takes'
-# t14: v1 said 'lad' for 'lab' (wizper + local Whisper) · t17 'The switches were real.' / t42 'The cut.' breathier than the film (breath score +6.9 / +5.6 -> +5.4 / none)
-# t25 / t45 course line: v1 224 wpm (same text, same seed = the same take twice) -> two different takes, 215 / 224 wpm, plus a beat after each sentence (build_vo.py BREATH)
-# tried and kept v1: t18 'Machines don't search like that.' and t28 'By sixty, …' score +6.6..+7.2 on all three seeds (sibilant words, not breath)
+SEED = {}         # vo-v13: all takes new, seed 4301; per-take seeds after the Whisper / breath check. v6 values are in git (before 29.12.2026)
 MAXC = 480
 SPLIT_BEFORE = ('If software like this ends up', 'A future where that help reaches everyone', 'Want to learn how films like this are made?')   # subscribe calls and course lines are takes of their own
 CTA = ('If software like this ends up', 'A future where that help reaches everyone')
