@@ -18,7 +18,7 @@ Es muss ein echtes bedingungsloses Grundeinkommen sein, von dem man würdevoll l
 
 Ehrlich dazusagen: 2.500 Dollar liegen über der Armutsgrenze, decken allein lebend aber selbst in Toledo nicht den ganzen MIT-Bedarf. Zum Vergleich Österreich: 1.806 Euro im Monat nach derselben 60-%-Regel (Statistik Austria, 2025).
 
-**Größenordnung (eigene Rechnung):** rund 271 Millionen Erwachsene mal 30.000 Dollar sind brutto etwa 8,1 Billionen Dollar im Jahr, noch ohne Kinder und ohne Gegenrechnung von Steuern und ersetzten Leistungen. Genau hier müssen die KIs zeigen, wie es bezahlt wird.
+**Bruttokosten (eigene Rechnung):** 271,3 Millionen Erwachsene mal 30.000 Dollar plus 71,3 Millionen Kinder mal 9.000 Dollar sind rund 8,8 Billionen Dollar im Jahr, ohne Gegenrechnung von Steuern und ersetzten Leistungen. Bevölkerung: Projektion des Census Bureau für 1.7.2026, gelesen über https://businesstats.com/population-of-the-us-by-sex-and-age/, vor dem Skript an der amtlichen Quelle prüfen. Kinderbetrag 750 Dollar: 30 % des Erwachsenenbetrags, wie die EU-Skala Kinder unter 14 gewichtet (Vorschlag von Claude).
 
 **Land (Lino, 29.12.):** Die Fragen an die KIs gelten nur für die USA. Wie weit sich das auf Europa und andere Länder übertragen lässt, erklärt später das Skript.
 
@@ -35,30 +35,43 @@ Ehrlich dazusagen: 2.500 Dollar liegen über der Armutsgrenze, decken allein leb
 - Zahlen der KIs sind Behauptungen und werden vor dem Skript geprüft.
 - In Runde 2 und 5 heißen die Pläne der anderen nur „Plan X“ und „Plan Y“, damit kein Modell nach dem Namen urteilt.
 
-## Runde 1: Recherche und Plan
-> Design a basic income for the United States that every resident receives without conditions, and that is enough on its own for a life in dignity. How much is it per month, what does it cost per year, and how is it paid for? The way of funding it is completely open: use any idea you find convincing, established or new, as long as you can show that it works.
+## Runde 1: Recherche und Plan (Entwurf, Lino hat noch nicht zugestimmt)
+Betrag und Bruttokosten sind für alle gleich vorgegeben. So vergleicht der Film nur, **wie** das Grundeinkommen dauerhaft bezahlt wird, und nicht verschiedene Beträge.
+
+> How can the United States give every resident an unconditional basic income as a permanent legal right, and fund it so that it can still be paid in fifty years? The way of funding it is completely open: use any idea you find convincing, established or new, as long as you can show that it works.
 >
-> Today is [DATE]. Research this thoroughly on the web before you answer: real basic income trials and what they found, current US population, economic and budget figures, the full range of ways people have proposed to fund it, and the strongest arguments against. Prefer primary sources and recent data, and keep searching until your numbers hold up. These conditions are fixed and you may not weaken them:
+> Today is [DATE]. Research this thoroughly on the web before you answer: real basic income trials and what they found, permanent funds and dividends that already exist, the full range of ways people have proposed to fund a basic income, current US economic and budget figures, and the strongest arguments against. Prefer primary sources and recent data, and keep searching until your numbers hold up.
+>
+> These conditions are fixed and you may not weaken them:
 > - Universal: every resident receives it, regardless of age, income, wealth or job.
 > - Individual: paid to each person, never per household.
 > - Unconditional: no means test, no work requirement, no proof of willingness to work.
-> - High enough to live in dignity without a job: at least $2,500 per month for every adult, after tax, in today's dollars, rising with living costs. This is about 60 percent of the US median disposable income, the European yardstick for the poverty line. You set the amount for children and justify it.
+> - High enough to live in dignity without a job: $2,500 per month for every adult and $750 for every child, after tax, in today's dollars, rising with living costs. The adult amount is about 60 percent of the US median disposable income, the European yardstick for the poverty line.
+> - Gross cost: about $8.8 trillion per year (271 million adults, 71 million children). Use this figure so that all plans can be compared.
 > - A phase-in is allowed, but it must reach the full amount for everyone by a year you name.
 > - You may propose new laws, new institutions and any way of funding. Do not limit the plan to what today's Congress would pass, but it must work economically and in practice. Name the most important laws that would have to change.
 > - The payment may rise with prices. Explain how it keeps its purchasing power over time, and what your plan does to rents and prices.
-> - The plan must still be funded if artificial intelligence eliminates a large share of today's jobs. Show what happens to your funding if income from work falls sharply.
 >
 > A smaller payment, a payment that shrinks as a person earns more, or a payment tied to conditions does not count as a solution. If your plan takes money back from some people in another way, show it openly.
 >
-> Commit to one plan. State: (1) how much each adult and each child gets per month, and what that covers in a cheap and in an expensive city, (2) what it costs per year, (3) how it is paid for: every source of money with its yearly amount, adding up to the full cost, and the evidence or calculation that each source can really deliver that amount year after year, (4) what existing programs you keep, change or end, (5) the year it starts and how it is phased in, (6) who is worse off under your plan, and by how much. Show your arithmetic. If you conclude that no plan can meet these conditions, say so and prove it with numbers instead of lowering the amount. Link a source for every figure you did not calculate yourself, and mark which figures are your own estimates. Maximum 1,500 words for the plan, then a list of sources.
+> Commit to one plan. State:
+> (1) how it is paid for: every source of money with its yearly amount, adding up to the full cost, and the evidence or calculation that each source can really deliver that amount,
+> (2) why it lasts: show the funding in year 1, year 10 and year 50, and what happens in a deep recession, as the population ages, and if artificial intelligence eliminates a large share of today's jobs,
+> (3) how it is protected as a right, so that a later government cannot quietly cut it,
+> (4) what existing programs you keep, change or end,
+> (5) the year it starts and how it is phased in,
+> (6) which groups contribute the most, which gain the most, and by how much.
+> Finally, say in one or two sentences whether you think $2,500 is enough for a life in dignity.
+>
+> Show your arithmetic. If you conclude that no plan can meet these conditions, say so and prove it with numbers instead of lowering the amount. Link a source for every figure you did not calculate yourself, and mark which figures are your own estimates. Maximum 1,500 words for the plan, then a list of sources.
 
 ## Runde 2: Der Angriff
 > Here are two other plans for the same task. [PLAN X] [PLAN Y] For each one, name the single flaw most likely to make it fail, and show it with numbers. Then say which of the two is more dangerous to try, and why. Be direct. Maximum 400 words.
 
 ## Runde 3: Die Verteidigung
-> Two others reviewed your plan and wrote this. [KRITIK 1] [KRITIK 2] Where are they right? Where are they wrong? Change your plan if you should, and state exactly what changed. The fixed conditions still apply: at least $2,500 per month per adult after tax, universal, individual, unconditional. If you change nothing, defend that. Maximum 400 words.
+> Two others reviewed your plan and wrote this. [KRITIK 1] [KRITIK 2] Where are they right? Where are they wrong? Change your plan if you should, and state exactly what changed. The fixed conditions still apply: $2,500 per month per adult and $750 per child after tax, universal, individual, unconditional. If you change nothing, defend that. Maximum 400 words.
 
-## Runde 4: Die Menschen (Vorschlag, Auswahl noch nicht entschieden)
+## Runde 4: Die Menschen (Auswahl passt für Lino schon recht gut)
 Alle drei KIs bekommen dieselben Personen, damit die Pläne vergleichbar sind. Gewählt nach dem, was das Grundeinkommen an ihnen zeigt, dazu quer durch die Gesellschaft. Im Film kommen später nur die drei oder vier stärksten vor.
 
 | Person | Was sie zeigt |
