@@ -17,3 +17,5 @@
 - Erledigt: fal-Konto ist seit 29.12. 14:37 wieder nutzbar. Aufgenommen wird erst nach Linos Okay zum Text (rund 1,30 $, plus Wiederholungen).
 - Erledigt: alte Takes und Musik sind geladen, Sicherung im Projektordner von Konto B unter `film-117/ton-alt/`.
 - Die fünf Clip-Schnitte liegen nur im Projektordner von Konto A (`film-117-aging/clips-schnitt/`), nötig als `uebergabe/117` im privaten Repo wie bei #116.
+- Vorbereitet: `code/audio/segments-v12.json` (44 Takes, 16.064 Zeichen, rund 1,29 $). Nach Linos Okay nur noch erzeugen, dann als `segments.json` übernehmen. `make_segments.py` und `vo_from_skript.py` stehen schon auf v12, `segments.json`, `timing.json` und `fal_urls.txt` noch auf v6.
+- fal-Grenze 20 Euro pro Film (Lino 29.12.), Liste in `verbrauch.md`.
