@@ -5,7 +5,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = ["Inter", "DejaVu Sans"]
 R, G, X = "#c62a2f", "#2f7d4f", "#555"
-f, A = plt.subplots(1, 2, figsize=(12, 6), dpi=150)
+f, A = plt.subplots(figsize=(10, 6), dpi=150)
 def feld(a, titel, unter, rot, gruen, xt, yl, fmt):
     for d, c, dy in ((rot, R, 11), (gruen, G, -34)):
         a.plot(*zip(*d), color=c, lw=3, marker="o", ms=8, clip_on=False)
@@ -16,14 +16,10 @@ def feld(a, titel, unter, rot, gruen, xt, yl, fmt):
     a.set_xticks(xt); a.set_ylim(*yl); a.grid(axis="y", color="#e8e8e8"); a.set_axisbelow(True)
     a.tick_params(labelsize=12, length=0, pad=8, colors=X)
     for s in a.spines.values(): s.set_visible(False)
-z = lambda v: f"{v:.1f}".replace(".", ",") + " Mio."
-feld(A[0], "Hitzetote", "Millionen pro Jahr, ohne Anpassung",
-     [(2005, 1.0), (2035, 2.1), (2055, 4.5), (2095, 8.8)], [(2005, 1.0), (2035, 2.9), (2055, 4.2), (2095, 5.3)], [2005, 2035, 2055, 2095], (0, 10), z)
-A[0].set_xticklabels(["2000er", "2030er", "2050er", "2090er"])
-feld(A[1], "Weniger Ernte", "Prozent weltweit, rot ist ein Extremszenario",
+feld(A, "Weniger Ernte", "Prozent weltweit, rot ist ein Extremszenario",
      [(2050, 8), (2100, 24)], [(2050, 8), (2100, 11)], [2050, 2100], (0, 27), lambda v: f"{v} %")
 f.text(.045, .93, "Rot: wenn es so weitergeht.", fontsize=17, weight="bold", color=R)
-f.text(.40, .93, "Grün: wenn die Welt entschlossen handelt.", fontsize=17, weight="bold", color=G)
+f.text(.045, .87, "Grün: wenn die Welt entschlossen handelt.", fontsize=17, weight="bold", color=G)
 f.text(.045, .02, "Punkte sind Prognosen aus Studien, die Striche verbinden sie nur.\nGrün ist ein Szenario der Forschung, nicht der Plan der KIs selbst.", fontsize=11.5, color=X)
-f.subplots_adjust(left=.045, right=.97, top=.75, bottom=.17, wspace=.2)
+f.subplots_adjust(left=.06, right=.95, top=.70, bottom=.17, wspace=.2)
 f.savefig(sys.argv[1])
