@@ -1,0 +1,213 @@
+Three of today's best AIs. One job: stop climate change. Each gets an extra trillion dollars a year to do it.
+
+Don't care about the climate? Fine. Look where today's path could take you.
+
+By the middle of the century, heat could kill almost five times as many people every year. Harvests could shrink. And fifty-five million Americans could move somewhere safer in the country. Maybe your neighbors. Maybe you.
+
+In time, the damage could cost the world trillions of dollars a year.
+
+So we ran an experiment, with the money only on paper. Claude, GPT Astra and Gemini each worked alone, and came back with three different plans.
+
+Then they tore each other's plans apart. And two of them bet on the third one's answer instead of their own.
+
+Why would they do that?
+
+The reason is money. And some of it is yours.
+
+Mary Ann Roser has already made that move to somewhere safer. She left the heat of Austin, Texas, for Asheville, North Carolina. Green mountains, far from any coast. Somewhere climate friendly.
+
+About four months later, a hurricane came over the mountains.
+
+Her house was fine. But the taps ran dry. Warmer air carries more water, and that storm dropped about ten percent more rain because of it.
+
+So you can choose your house very carefully. You can't choose the weather that finds it.
+
+At least you can see a hurricane coming. Heat looks like a nice day through the window. It gets into a bedroom at night, and somebody's grandmother doesn't wake up.
+
+It already kills more than half a million people a year. About two in three of them die because of climate change.
+
+But that terrible forecast for the middle of the century has a condition attached. It's what happens if we protect people no better than we do today. So part of it can still be proven wrong.
+
+Food is stranger. By twenty fifty, the world's harvests could be about eight percent smaller because of climate change. And that holds whether emissions go up or down. This one is already on its way.
+
+You'd meet it somewhere very ordinary. At the checkout, with the same groceries and a bigger total.
+
+And water? Half of humanity already runs badly short of it for part of the year. Half. Before a single one of these forecasts comes true.
+
+Then there's the sea, which always sounds harmless when somebody measures it. When Hurricane Sandy hit New York, the water stood about ten centimeters higher than it would have otherwise. That's the width of your hand.
+
+That one hand let the flood reach tens of thousands more people. It added eight billion dollars to the damage.
+
+Now add up every storm, every lost harvest and every heat wave, everywhere. Our own estimate for today is one to four trillion dollars a year. Fifty years from now, it could be nearly three times as much.
+
+The range is that wide because nobody ever sends this bill in one piece. It comes as a repair, a tax, a price tag. Most people never find out what they were paying for.
+
+So a trillion a year to make it stop sounds like a bargain. It did to us, too, until the answers came back.
+
+The rules were simple. All three got the same task, word for word. In the first round, none of them knew what the others had said. After that we kept pushing, for nine rounds in total, with our own questions in between.
+
+And a trillion dollars is less crazy than it sounds. It's under one percent of the world economy. The world spends about three times that on its militaries.
+
+Claude went straight for coal. Buy the power plants early, while they still have years to run, and switch them off.
+
+GPT Astra started with people. It set aside more money to protect them than either of the others.
+
+Gemini wanted to build. Factories, forests, ways to pull carbon dioxide back out of the air, and a safety net for the investors who pay for it all.
+
+Then we asked where the single best dollar goes. Claude and Gemini both pointed at methane, a gas that leaks from wells and garbage dumps and heats the planet fast. Astra chose early warning. The message that reaches you before the flood does.
+
+And each of them named a year. The year the warming stops.
+
+Astra and Gemini both said around twenty fifty. Claude said around twenty sixty. A whole decade later. If this was a race, Claude had just lost it.
+
+But all three made the same confession. Even a trillion a year isn't enough.
+
+And that makes the obvious question hurt more. Plenty of people can't get through this month. Why should this money not go to them?
+
+We asked exactly that, and no lecture came back. Astra answered, "If you're struggling to pay rent, you have a very good argument."
+
+Any plan that forgets the person with the rent deserves to fail.
+
+But then the AIs got to read each other's work, and it became uncomfortable quickly. They found mistakes in each other's math.
+
+And in round six, Astra gave up on its own date. "I'd bet on Claude's 2063 over our 2050."
+
+Gemini did the same. "I'd bet on Claude's early 2060s."
+
+The slowest plan in the room had just won over both of its rivals.
+
+The trouble was twenty fifty itself. The world already puts a little over two trillion dollars a year into clean energy. Getting to zero by twenty fifty takes about twice that. One extra trillion doesn't get you there, and the AIs weren't even spending all of it on energy.
+
+So it was a lovely date that nobody had paid for. Claude's was later because it sat closer to what the money could buy.
+
+Later, Astra ran the numbers once more. Now it said around twenty sixty-seven. The more honest the math became, the longer it took.
+
+But a late date you can reach is worth more than an early one you can't.
+
+If people come along, that is. And people are where climate plans usually go to die.
+
+Would you give one percent of your income to stop climate change?
+
+In Germany and the United States, more than one in three said yes. Then came the moment to hand it over. About one in twenty-five did.
+
+It's easy to be cynical about that. But it's most of us on an ordinary Tuesday, with a good heart and a full inbox.
+
+Claude made a rule out of it. "Ask people to pay, 4% do. Ask them to do nothing, 80% stay."
+
+How do you save anything by asking people to do nothing?
+
+Two power companies in Switzerland found out. They changed one single thing. Greener electricity, slightly more expensive, became the normal kind. If you wanted the other one, you could have it. You just had to say so.
+
+Before that, hardly anyone had picked the green one. Three percent, at best. Afterwards, at least eighty-five percent of homes had it. And five years later, most of them still did.
+
+Nobody in those homes had to become a better person first.
+
+You've probably been told it works the other way around. First everyone has to believe. Then everyone has to give something up. And since that will never happen, why even start?
+
+But plenty of people who would never sign up for the future will live in it quite happily. It just has to be switched on when they get there.
+
+There's a fair objection to this. Moving people onto something pricier without asking can feel like a trick. And if you're the one with the rent, it's worse than a trick.
+
+So Gemini turned the idea around. "Guilt fails. Never tax gas pumps, skip paperwork, and make clean energy the cheaper automatic default."
+
+Cheaper. On that word all three could agree. On how to get there, they went for each other's throats.
+
+Claude wanted to give you free electricity around noon, when the sun is high. No form to fill in. And that one has already left the page. Since July of twenty twenty-six, households in parts of Australia can choose three free hours in the middle of the day. Even if they rent.
+
+Astra wasn't convinced. At noon, a lot of renters are at work. And a battery to save the power for the evening costs more than they have.
+
+Astra would rather put a hundred dollars straight onto your power bill, automatically. So Claude worked out what that feels like. A bill of a hundred and twenty dollars drops to twenty. Wonderful. Once a year.
+
+Gemini wanted you to own your power. Solar panels, a battery, a cheaper electric car. But it also wanted foreign factories to pay for their pollution two years before the ones at home. The other two saw the same trade fight coming.
+
+And Claude had found something else in Gemini's plan, in the part about closing coal. "And miners share one pot with coal-plant owners. Guess who has better lawyers."
+
+It's a good joke, unless you're the miner. Because a cheaper power bill is no comfort when the plant that pays your wages is shutting down.
+
+Astra had a sentence for that. "The planet gets fixed when we can shut down the coal plant without shutting down the town."
+
+Weirton, West Virginia, knows what a shutdown does to a town. Dot Gilliam's family made steel there for three generations. The mill once gave work to twelve thousand people.
+
+In twenty twenty-four, he was on that same land, helping to equip a new factory. It makes batteries.
+
+About five hundred people work there today. That's five hundred paychecks. It's also only a small piece of what the town once had.
+
+So when the new factory comes years after the old one, most people have already lost. What if the promise comes first?
+
+Spain tried it with coal. It agreed to close twenty-eight mines, and the money to support the people there was part of the same deal.
+
+Then those towns went to vote. You'd expect revenge. But the governing party did slightly better there than in the towns nearby.
+
+That's one country, and a small margin. Still, it suggests people can accept an ending when the next thing is already signed.
+
+So could three machines that had fought over almost everything write a deal like that for the whole world?
+
+Twenty thirty-one. Your kitchen table, a weekday evening. The power bill is here, and it's lower than last year's.
+
+You never filled in a form for that. Nobody asked what you think about the climate. And when you filled up the car today, there was no new tax waiting at the pump.
+
+This is how the plan begins that all three could live with. Before it asks anyone for anything, it makes your life a little cheaper.
+
+A few hundred miles away, a coal plant has a closing date. But the people who work there get their new contracts before it shuts. Nobody is building new coal plants anymore. And whoever builds clean power knows it will be bought for the next fifteen years. That's how a careful bank says yes.
+
+About half of the money goes there. Around a quarter goes to something less glamorous. Protection.
+
+Because some of what you saw at the start is coming either way. So a warning gets to the grandmother before the heat does. Farmers get ready for the harder years while there's still time. The water keeps running after the storm. And the next hand of sea meets a city that expected it.
+
+It won't hold everything back. But by the AIs' own final estimate, the warming would stop at about one point eight degrees. The year would be somewhere between twenty sixty and twenty sixty-seven.
+
+It would stop. That's a word you almost never hear in this story.
+
+Except there's a hole in the plan, and it's enormous. By our math, doing all of this costs two to three trillion a year. We gave them one.
+
+So where does the rest come from?
+
+For hundreds of thousands of years, humans have made energy mostly one way. Find something, and set it on fire. Wood, then coal, then oil and gas.
+
+And a fire always needs more tomorrow. So whoever controls the next load has a say in your bill.
+
+In twenty twenty-six, the Iran war showed what that means. By the middle of October, the energy shock had cost a typical American family about eleven hundred dollars. Nobody asked them first.
+
+And in that same year, governments were on track to spend over a trillion dollars making oil, gas and coal cheaper. That's more than the whole budget we had given the AIs.
+
+The fortune we made up for an experiment was real. It was just flowing the other way.
+
+That's where Claude and Gemini went for the missing money. Astra didn't follow them. In its books, the gap is still open.
+
+And there's a good reason to be careful. That money also keeps heating and driving affordable for people who have nothing left to cut. Take it away overnight, and they get hit first.
+
+That's why the order is the smartest thing in this plan. The lower bill comes first. The contract comes first. Only then does the old money start to move.
+
+But would it pay off? If you've been skeptical until now, you deserve the worst number in our own math. The plan prevents less than half of the damage. And on the cautious estimate, avoided damage alone doesn't earn the money back within fifty years.
+
+Two things are missing from that sum, though. It leaves out the next fuel shock, the one your family might not have to pay for. And it stops counting at year fifty, just when it gets interesting for somebody else.
+
+So will the world do it? Claude looked at the full plan and wrote, "I give that at most one chance in ten". Gemini doubts that countries would ever pay into one shared pot.
+
+And no AI can change those odds by thinking harder. It can do the adding up. It can't sign.
+
+The signatures belong to the governments that decide which fuel gets cheaper. And to the power companies that decide what's normal in your home.
+
+They have signed together before. To save the ozone layer, every country on Earth joined one treaty. Today, ninety-eight percent of the chemicals it went after are gone.
+
+That was a far smaller job. This one touches nearly everything we do. But every country means the rivals, too.
+
+So the full plan is a long shot. Its first step isn't. Any government can lower a bill and sign a contract without waiting for the rest of the world.
+
+And if it does, you may hardly notice the difference in the weather. Draw the future with climate action as one line, and the future without it as another. Until about twenty fifty, they run close together.
+
+For more than twenty years, it could look as if none of it mattered.
+
+Then the lines part. And they keep moving apart.
+
+A child born today will be in their twenties by then. Old enough to look for a first home of their own, and to wonder where a safe one might be.
+
+We live in the part where the lines still touch. They'll live in the part where they don't. And they'll be standing on the one we picked, long before anyone could ask them.
+
+Maybe you still don't care about the climate. That's still fine. The lower bill would come to your house anyway.
+
+But so will the next storm repair. So will the next fuel shock, and the next price that jumps and never says why.
+
+Three AIs went looking for a trillion dollars, and the trail led back to your kitchen table.
+
+We're already paying. We just haven't chosen what for.
