@@ -29,6 +29,10 @@ Pfade unter `/mnt/project-files/` gibt es nur in Konto A. Kleine Textdateien von
 
 Die geplanten Aufgaben laufen nur in Konto A. In Konto B nicht noch einmal anlegen, sonst gehen Mails und Kommentare doppelt raus. Einzige Ausnahme ist der Kurs-Kommentar: Bei eigenen Filmen setzt und pinnt ihn Konto B selbst, mit einem einmaligen Termin kurz nach der Sendezeit (Skill `good-takeoff-upload` §4, Lino 27.12.).
 
+## Als Nächstes: sechs Filme bis 5.1.2027
+
+Plan, Termine, Aufteilung und ein Brief je Film liegen im privaten Repo unter `good-takeoff-intern/uebergabe/plan-2026-12-31-bis-2027-01-05/README.md`. Für Konto A sind dort #127 (1.1.), #128 (2.1.) und #121 (4.1.) vorgesehen, für Konto B #117 (31.12.), #120 (3.1.) und #125 (5.1.). Gültig ist immer `films/belegung/`. Es gilt Denkstufe high, auch wenn die Projektanweisungen von Konto A noch max nennen.
+
 ## Übergabe Film #111 „AI Insiders: 2027 Will Feel Like 10 Years“: erledigt
 
 Konto B hat den Film fertig gebaut. Er ist seit 28.12.2026, 17:00 Uhr online (`peieDTZ0MlU`). Alles Weitere steht in `films/111-2027/code/docs/STAND.md`, zu übernehmen ist nichts mehr.
