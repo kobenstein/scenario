@@ -7,6 +7,8 @@
 **Haupt-Suchbegriff:** „future of ai“ (gesprochen: „the future of artificial intelligence“)
 **Umfang:** 2.400–2.700 Wörter, 3 Stationen und Schluss, 15–17 Minuten.
 
+> **Stand 29.12. nach den Kritik-Runden:** Ford und die Nachhilfe sind raus, dafür Voyager 2. Uhr jetzt: zwei Tage, fünf Monate, nie, siebenunddreißig Stunden. Gültig ist `vo-v9.txt`, die Entscheidungen stehen in `auftrag-v3.md` bis `auftrag-v7.md`.
+
 ## Fundament
 - (a) Fokus: This is a story about a future with machines that keep making mistakes. But what's interesting is that the mistakes don't decide how it ends. The way back does.
 - (b) Grundfrage: If the machines will never be perfect, what decides whether your life gets better anyway?
