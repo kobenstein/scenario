@@ -1,6 +1,6 @@
 # Film #130 „I Gave 3 AIs $1 Trillion a Year to Fix the Planet“
 
-Stand 29.12.2026, Konto B. **Wartet:** Lino will zuerst alle Filme festlegen. Bis zum ausdrücklichen Okay nichts kaufen und keine KI befragen. Termin laut Plan 3.1.2027, 17:00, kann sich noch ändern.
+Stand 29.12.2026, Konto B. **Wartet:** Lino will zuerst alle Filme festlegen. Bis zum ausdrücklichen Okay nichts kaufen und keine KI befragen. Kein fester Termin: Der Film kommt auf den nächsten freien Tag um 17:00, sobald er fertig ist (Lino 29.12.).
 
 **Erledigt:** Fragen ([FRAGEN.md](FRAGEN.md)), Prüfung der Zahlen und des Titels ([ZAHLEN.md](ZAHLEN.md)).
 
