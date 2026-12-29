@@ -1,6 +1,6 @@
 # Upload und Studio, Film 110: erledigt am 28.12.2026
 
-**Video `C2HUlOHkq6o`** (zweite Fassung), privat, Termin **Di 29.12.2026, 17:00 Wien**. Lino hat am 28.12. um 18:08 freigegeben: „ok passt so, kannst hochladen“. Konto B hat danach alles gesetzt, neu geladen und abgelesen. **Bitte nichts davon noch einmal setzen.** Offen sind nur Abschnitt 4 und 5.
+**Video `C2HUlOHkq6o`** (zweite Fassung), **online seit Di 29.12.2026, 17:00 Wien**. Lino hat am 28.12. um 18:08 freigegeben: „ok passt so, kannst hochladen“. Konto B hat danach alles gesetzt, neu geladen und abgelesen. **Bitte nichts davon noch einmal setzen.** Offen: Original nach Drive, Klickrate nach 24 Stunden.
 
 Die erste Fassung `7GOc4KleYNQ` geht nicht online: kein Termin mehr, nicht in der Playlist, privat, im Titel „(OLD VERSION)“. Gemacht mit `upload110.py retire`.
 
@@ -10,13 +10,14 @@ Die erste Fassung `7GOc4KleYNQ` geht nicht online: kein Termin mehr, nicht in de
 | Beschreibung | gleich wie `beschreibung.txt` |
 | Playlist | AI Singularity Explained (`PLKfmvJ6WBdJE`) |
 | Untertitel | Englisch, `code/audio/subtitles.vtt`, veröffentlicht. YouTube setzt sie nur in Zeilen von rund 7 % der Bildhöhe: 84 % deckt die eingebrannten zum größten Teil zu, 82 % steht schon doppelt darüber (ausprobiert). Die Datei trägt die Stelle im Bild mit, damit die YouTube-Untertitel über den eingebrannten liegen und nicht auf der Leiste |
-| Monetarisierung | an, Eignung „Nichts davon“, YouTube prüft noch |
-| Werbepausen | automatisch aus, 2:56:26 · 5:36:11 · 7:45:01 · 9:43:07 · 11:56:18 · 15:24:12, am Master Bild für Bild nachgesehen, Prüfung durch YouTube läuft noch |
-| Thumbnail-Test | A/B-Test mit A, B und C gespeichert, „Nicht berechtigt“ bis zum Start (normal) |
+| Monetarisierung | an, Eignung „Nichts davon“, seit dem 29.12. „Aktiviert“ |
+| Werbepausen | automatisch aus, 2:56:26 · 5:36:11 · 7:45:01 · 9:43:07 · 11:56:18 · 15:24:12, am Master Bild für Bild nachgesehen, kein Warnsymbol |
+| Thumbnail-Test | A/B-Test mit A, B und C läuft seit dem 29.12., 17:00 („Wird ausgeführt“) |
 | Endscreen | Über „Aus Video importieren“ von der ersten Fassung übernommen. **21:02:00** bis 21:15:23, links `X4yjVDYR8LU`, rechts die Playlist, Abo-Kreis auf dem Ballon. Geplant war 21:00:23, da hängt aber noch die Tafel „WAITLIST, PINNED COMMENT“ im Bild und wäre verdeckt gewesen |
 | Angaben | „Bezahlte Werbung“ ist nach dem Upload leer und muss von Hand auf Nein. KI-Kennzeichnung Ja, nicht für Kinder, bezahlte Werbung Nein |
 | Urheberrecht | kein Anspruch |
-| Filmtabelle | Zeile 90, „geplant“ |
+| Filmtabelle | Zeile 90, „online“ |
+| Kurs-Kommentar | um 17:04 Uhr als @thegoodtakeoff gesetzt und angepinnt, ohne Anmeldung nachgelesen: genau einer. Text wie in Abschnitt 4 |
 
 Der Auftrag, wie er geplant war:
 
