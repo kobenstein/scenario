@@ -59,7 +59,7 @@ const SPECKS = (() => {
  * dust    0..1 = grains that fly off behind her, drift = [x, y] they are blown to in body units · glow 0..1 = halo · flip = true looks to the left · old 0..1 = short thin hair instead of the bob
  * basis   [[ax, ay], [bx, by]] = where body units to the right and up point to on the page, for a figure that lies on the ground as a shadow. Left out: upright
  */
-export function golden(ctx, x, y, h, { t = 0, pose = 'stand', gold = 1, dark = '#0a0f33', dust = 0, drift = [-260, -40], glow = 1, flip = false, old = 0, basis = null } = {}) {
+export function golden(ctx, x, y, h, { t = 0, pose = 'stand', gold = 1, dark = '#0a0f33', dust = 0, drift = [-260, -40], glow = 1, flip = false, old = 0, basis = null, caneFoot = null } = {}) {
   const p = poseOf(pose);
   const share = clamp(gold);
   const step = Math.round(share * 12) / 12;
@@ -134,7 +134,7 @@ export function golden(ctx, x, y, h, { t = 0, pose = 'stand', gold = 1, dark = '
       c.save();
       c.globalAlpha *= p.cane;
       form(c, limb([[grip[0] - 34, grip[1] - 6], [grip[0], grip[1] - 14], [grip[0] + 26, grip[1] - 4]], [9, 10, 9], 8), colour(P.g2));
-      form(c, limb([grip, [grip[0] + 46, 0]], [9, 7]), colour(P.g2));
+      form(c, limb([grip, caneFoot ?? [grip[0] + 46, 0]], [9, 7]), colour(P.g2));
       c.restore();
     }
     arm(p.armN, false);

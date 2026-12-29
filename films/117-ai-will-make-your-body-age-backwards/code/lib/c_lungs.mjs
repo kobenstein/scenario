@@ -26,9 +26,9 @@ const FILM = [430, 58, 860, 790];
 export const LAMP = [860, 452, 372];
 /** on 0..1 = the picture lights up · fog 0..1 = the lower part clouds over */
 export function xray(c, t, { lit, fog, bow }) {
-  ground(c, 'xray room', (x, y) => 0.05 + 0.34 * near(x, y, 860, 460, 760, 0.8, 1.6), [[0, '#050a22'], [0.4, '#0f2348'], [0.8, '#23507a'], [1, '#5a93a8']]);
+  ground(c, 'xray room', (x, y) => 0.1 + 0.56 * near(x, y, 900, 460, 860, 0.8, 1.6), [[0, '#050a22'], [0.4, '#0f2348'], [0.8, '#23507a'], [1, '#5a93a8']]);
   const [x, y, w, h] = FILM;
-  halo(c, 860, 460, 900, '#bfe4e0', 0.3 * lit, { grain: 0.4 });
+  halo(c, 900, 460, 1000, '#bfe4e0', 0.46 * lit, { grain: 0.4 });
   form(c, box(x - 40, y - 34, w + 80, h + 68), '#0a1534', rim(box(x - 40, y - 34, w + 80, h + 68), '#3f6f92', 6, 0.7));
   const film = art('c xray film', w, h, (q) => {
     q.translate(-x, -y);
@@ -92,7 +92,7 @@ const MAST = 960;
 const SAIL = { y: 452, k: 4.05 };
 export const sailOutline = (side, wide = 1) => lungOutline(MAST + side * 20, SAIL.y, SAIL.k, side, wide);
 /** breath −1..1 · stiff 0..1 = how high the leather has come from below */
-export function sails(c, t, { breath, stiff, only = null }) {
+export function sails(c, t, { breath, stiff, only = null, cloth = true }) {
   if (!only) {
     ground(c, 'sail night', (x, y) => 0.08 + 0.55 * near(x, y, 620, 430, 760, 0.8, 1.5), [[0, '#04101f'], [0.35, '#0b2c44'], [0.7, '#1f6274'], [1, '#8cc4b4']]);
     c.drawImage(art('c sail sea', W + 240, 340, (q) => {
@@ -109,7 +109,7 @@ export function sails(c, t, { breath, stiff, only = null }) {
   for (const side of [-1, 1]) for (const [a, b] of [[[MAST, 40], [MAST + side * 408, 640]], [[MAST, 60], [MAST + side * 330, 868]]]) { c.globalAlpha = only ? 0 : 0.7; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); }
   c.globalAlpha = 1;
   const still = (y) => clamp((y - (900 - 760 * stiff)) / 130 + 0.35 * stiff); // 1 = this height does not move any more
-  for (const side of [-1, 1]) {
+  if (cloth) for (const side of [-1, 1]) {
     const swell = (point) => { const [px, py] = point; const move = breath * (1 - still(py)); const out = Math.abs(px - MAST) / 420; return [px + side * 26 * move * out, py - 10 * move * out]; };
     const outline = sailOutline(side).map(swell);
     sail(c, outline, side, breath, stiff);

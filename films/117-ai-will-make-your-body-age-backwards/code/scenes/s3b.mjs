@@ -97,16 +97,17 @@ const FRAMES = [330, 760, 1190].map((x) => [x, 74]);
 const SHELF = 826;
 function altar(ctx, t, s, { bare = false } = {}) {
   const [sleep, train, food, first, last] = [s.w('sleep'), s.w('training'), s.w('food'), s.w('before'), s.w('after')];
-  const lights = [sleep, train, food].map((word) => s2(lin(word - 0.12, word + 0.3, t)));
+  const lights = [sleep, train, food].map((word) => 0.5 + 0.5 * s2(lin(word - 0.12, word + 0.3, t))); // one sees all three from the start, each lights up on its word
+  const warmUp = 0.2 * (0.5 - 0.5 * Math.cos((t - s.a) * 2.6)) * (1 - s2(lin(train - 0.3, train - 0.1, t))); // she tries the weight before her word comes
   const late = s2(lin(first - 0.3, first + 0.2, t));
   const cam = on(960, 470, 1 + 0.05 * lin(s.a, s.b, t), 960, 470);
   shot(ctx, cam, (c) => {
-    ground(c, 'altar wall', (x, y) => 0.1 + 0.5 * near(x, y, 960, 420, 800, 0.62, 2), [[0, '#0b0a2a'], [0.4, '#2a1d50'], [1, '#6a3f66']]);
+    ground(c, 'altar wall', (x, y) => 0.16 + 0.62 * near(x, y, 960, 420, 860, 0.66, 2), [[0, '#0b0a2a'], [0.4, '#2a1d50'], [1, '#6a3f66']]);
     const glowing = Math.max(...lights);
     FRAMES.forEach(([x, y], i) => {
       halo(c, x + 200, y + 350, 520, ['#3e62c8', '#e08a42', '#3f9a88'][i], 0.34 * lights[i], { flat: 1.2 });
     });
-    if (!bare) FRAMES.forEach(([x, y], i) => framed(c, x, y, () => [() => sleepPanel(c, t), () => trainPanel(c, t, kf(t, [[train - 0.1, 0], [train + 0.42, 1.05, q4], [train + 0.7, 1, s2]])), () => foodPanel(c, t, Math.max(0, t - food) * 1.9)][i](), lights[i] * (1 - 0.24 * late)));
+    if (!bare) FRAMES.forEach(([x, y], i) => framed(c, x, y, () => [() => sleepPanel(c, t), () => trainPanel(c, t, warmUp + kf(t, [[train - 0.1, 0], [train + 0.42, 1.05, q4], [train + 0.7, 1, s2]])), () => foodPanel(c, t, (t - s.a) * 0.8 + Math.max(0, t - food) * 1.1)][i](), lights[i] * (1 - 0.24 * late)));
     mantel(c, glowing);
     const burn = [s2(lin(first - 0.05, first + 0.25, t)), s2(lin(last - 0.05, last + 0.25, t))];
     const foot = SHELF + 16;
@@ -179,13 +180,13 @@ const pictureToScreen = (ctx, u, before, after) => shrink(ctx, u, before, after,
   shape: screenBack.outline, a: [screenBack.x, screenBack.y, screenBack.w], b: [960, 429, PANEL.w + 60], show: [0.06, 0.3], open: [0.3, 0.92],
 });
 const simon = (ctx, t, s) => {
-  const [off, look, number, feel] = [s.w('unglamorous'), s.r('3.33'), s.w('number'), s.w('any different')];
+  const [off, look, moves, feel] = [s.w('unglamorous'), s.r('3.33'), s.w('move'), s.w('any different')];
   const dark = kf(t, [[off - 0.05, 0], [off + 0.1, 0.75, s2], [off + 0.16, 0.6], [off + 0.34, 1, s2]]);
-  const go = q4(lin(look - 0.62, look + 0.42, t));
+  const go = q4(lin(look - 0.72, look + 0.26, t));
   const cam = SHEET.camera(go, t);
   shot(ctx, cam, (c) => simonRoom(c, t, {
     dark, pull: kf(t, [[off - 0.75, 0], [off - 0.2, 0.8, s2], [off, 1, s2], [off + 0.6, 0.1, s2]]), sign: lin(s.w('Simon') + 0.05, s.w('Simon') + 0.6, t),
-    drawn: lin(look - 0.1, look + 0.9, t), up: q4(lin(number - 0.05, number + 0.55, t)), tick: xo(lin(number + 0.7, number + 1.1, t)), second: lin(number + 1.0, number + 2.0, t), ask: bk(lin(feel, feel + 0.35, t)), away: go,
+    drawn: lin(look - 0.4, look + 0.35, t), up: q4(lin(moves - 0.05, moves + 0.5, t)), tick: xo(lin(moves + 0.45, moves + 0.8, t)), second: lin(moves + 0.85, moves + 1.8, t), ask: bk(lin(feel, feel + 0.35, t)), away: go,
   }));
 };
 
@@ -252,7 +253,7 @@ function pagesToRoofs(ctx, u, before, after) {
 const clinicPicture = (ctx, t, s) => {
   const [urging, left] = [s.w("father's"), s.w('left')];
   clinic(ctx, t, {
-    laid: kf(t, [[s.a + 0.9, 0], [urging + 0.35, 1, s2]]), letGo: lin(urging + 0.6, urging + 1.25, t), go: 0.94 * lin(left - 0.25, s.b + 0.1, t), name: lin(s.a + 0.15, s.a + 0.75, t), swing: swingOf(t, left + 0.15),
+    laid: q4(lin(urging - 0.5, urging + 0.4, t)), letGo: lin(urging + 0.6, urging + 1.25, t), go: 0.94 * lin(left - 0.25, s.b + 0.1, t), name: lin(s.a + 0.15, s.a + 0.75, t), swing: swingOf(t, left + 0.15),
   });
 };
 /** The one lit window grows into the open door of the clinic */

@@ -112,11 +112,11 @@ function devices(c, t, s, gone) {
   const [kx, ky] = onBody(3, -0.105, 0.44);
   const ky2 = ky - up(k);
   const kx2 = kx - 190 * (1 - k);
-  hose(c, [[kx2 - 86, ky2], [kx2 - 170, ky2 + 40], [kx2 - 150, ky2 - 210], [kx2 - 60, ky2 - 250]], '#2a1d58');
+  hose(c, [[kx2 - 86, ky2], [kx2 - 170, ky2 + 40], [kx2 - 190, ky2 - 130], [kx2 - 186, ky2 - 250]], '#2a1d58');
   deviceArm(c, [placeOf(3) - 330, RAIL], [kx2 - 90, ky2], -1);
   probe(c, kx2, ky2, t);
-  deviceArm(c, [placeOf(3) + 60, RAIL], [kx2 - 40, ky2 - 350], 1, 7);
-  echoScreen(c, kx2 - 40, ky2 - 306, 236, t, lin(0.8, 1, k));
+  deviceArm(c, [placeOf(3) + 60, RAIL], [kx2 - 176, ky2 - 350], 1, 7);
+  echoScreen(c, kx2 - 176, ky2 - 306, 236, t, lin(0.8, 1, k));
   // little mirror at the gums
   const g = q4(lin(gums - 0.56, gums + 0.02, t));
   const [gx, gy] = onBody(4, 0.106, 0.662);
@@ -268,10 +268,10 @@ function flamesToLamps(ctx, u, before, after, t, s) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const next = { ...s, a: s.b, b: s.e('1.05') };
-  const { flames } = longBench(ctx, t, s, { board: 1 - lin(0, 0.3, u) });
+  const { flames } = longBench(ctx, t, s, { board: 1 - s2(lin(0.17, 0.42, u)) });
   const push = partyPush(t, next);
   ctx.save();
-  ctx.globalAlpha *= s2(lin(0.12, 0.6, u));
+  ctx.globalAlpha *= s2(lin(0.2, 0.5, u));
   party(ctx, t, next, { table: q4(lin(0.2, 1, u)), cakeIn: bk(lin(0.55, 0.95, u)), lamps: null, shades: s2(lin(0.6, 1, u)) });
   ctx.restore();
   ctx.save();

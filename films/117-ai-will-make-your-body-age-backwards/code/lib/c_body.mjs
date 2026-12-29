@@ -26,15 +26,17 @@ const WAYS = memo('c threads', () => GOALS.map(wayTo));
 /** cam = framing · cough 0..1 = the pane shakes a little · reach 0..1 = the threads go up · names of the organs 0..1 · bare = the threads alone are left out */
 export function giantAndDish(ctx, t, { cam, reach, organs, snow, threads = 1 }) {
   shot(ctx, cam, (c) => {
-    ground(c, 'body night', (x, y) => 0.08 + 0.5 * near(x, y, 960, 480, 700, 0.9, 1.6), [[0, '#05051c'], [0.4, '#101245'], [0.8, '#2a2a78'], [1, '#474494']]);
+    ground(c, 'body night', (x, y) => 0.08 + 0.5 * near(x, y, 960, 480, 700, 0.9, 1.6), [[0, '#0a0a2c'], [0.4, '#1a1c5e'], [0.8, '#3d3c98'], [1, '#6a62b4']]);
     const floor = art('c body floor', W + 240, 260, (q) => {
       form(q, box(0, 60, W + 240, 200), '#0c0d38', fade(1080, 60, 1080, 220, '#4c4488', 0.75), fade(200, 60, 900, 60, '#0a0a2c', 0.8), fade(2000, 60, 1260, 60, '#0a0a2c', 0.8));
     }, 1.6);
     c.drawImage(floor, -120, 920, W + 240, 260);
     form(c, (q) => q.ellipse(960, 1014, 250, 20, 0, 0, 7), 'rgba(4,4,24,.7)');
+    form(c, box(890, 972, 140, 44), '#12123f'); // the floor between the feet lies in their shadow
     giantFront(c, ...FOOT, TALL, { t, pose: 'stand', up: 0.75, key: 0, aura: 1 });
     glass(c, t, snow);
-    halo(c, FEET_DISH[0], FEET_DISH[1] - 8, 120, P.g2, 0.6, { grain: 0.3 });
+    halo(c, FEET_DISH[0], FEET_DISH[1] - 8, 190, P.g2, 0.5, { grain: 0.3 });
+    halo(c, FEET_DISH[0], FEET_DISH[1] - 8, 100, P.g1, 0.5, { grain: 0.3 });
     if (threads > 0 && reach > 0) thread(c, t, reach, threads);
     if (organs > 0) GOALS.forEach(([id, name, far, ox, oy], i) => {
       const there = far === 1 ? s2(clamp((reach - 0.8) / 0.2)) : 0;

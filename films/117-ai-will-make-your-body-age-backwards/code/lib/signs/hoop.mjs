@@ -1,5 +1,5 @@
 // The hoop: the machine as a narrow ring of cyan light. Its back and its front half are drawn apart, so that a body, a dish or a book can stand inside it.
-import { clamp, form, halo, limb, mixHex, P, scaled } from '../../../../../bausatz/index.mjs';
+import { clamp, form, halo, limb, mixHex, P, s2, scaled } from '../../../../../bausatz/index.mjs';
 import { fade, rim } from './grain.mjs';
 
 /**
@@ -26,14 +26,12 @@ export function hoop(ctx, x, y, r, { tilt = 0.2, part = null, rot = 0, lit = 1, 
       rim(arc, P.c3, line * (front ? 9 : 6), 0.75, { open: true, fall: 1 })(c);
       rim(arc, P.c2, line * (front ? 4 : 3), 0.8, { open: true, fall: 1 })(c);
       form(c, limb(arc, arc.map((_, i) => line * (front ? 0.55 + 0.6 * Math.sin((Math.PI * i) / count) : 0.55 - 0.2 * Math.sin((Math.PI * i) / count))), 96), front ? mixHex(colour, P.c0, 0.6) : mixHex(colour, P.c3, 0.45));
-      for (const [k, speed] of [[0, 0.11], [0.5, 0.11]]) { // glints run around
-        const turn = (((t * speed + k) % 1) + 1) % 1;
-        const onFront = turn < 0.5;
-        if (onFront !== front) continue;
-        const a = (turn % 0.5) * 2 * Math.PI;
-        const px = Math.cos(front ? a : Math.PI - a) * 1000;
-        const py = Math.sin(a) * 1000 * Math.abs(tilt) * (front ? near : -near);
-        halo(c, px, py, line * 11, P.c0, front ? 0.9 : 0.5, { grain: 0.25 });
+      for (const k of [0, 0.5]) { // two glints run around, brightest in front; around the two ends both halves carry a share of the glint
+        const a = (t * 0.11 + k) * 2 * Math.PI; // 0 = right end, a quarter turn later in the middle of the front half
+        const inFront = s2(clamp(0.5 + Math.sin(a) * 1.3));
+        const share = front ? inFront : 1 - inFront;
+        if (share <= 0) continue;
+        halo(c, Math.cos(a) * 1000, Math.sin(a) * 1000 * Math.abs(tilt) * near, line * 11, P.c0, (0.7 + 0.2 * Math.sin(a)) * share, { grain: 0.25 });
       }
     };
     if (part !== 'front') half(false);

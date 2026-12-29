@@ -81,7 +81,7 @@ function bay(c, t, { name = 0, glow = 1, still = 1 }) {
   }), -150, 0, W + 300, 1000);
   // fog in layers, lit by the city beneath
   [[560, 0.35, '#6d6fb0', 1], [655, 0.6, '#5a5ca4', 2], [770, 1, '#3f4390', 3]].forEach(([y, speed, colour, k]) => {
-    const drift = ((t * 16 * speed) % 1200) - 600;
+    const drift = 600 * Math.sin((t * 16 * speed) / 600); // to and fro, so it never has to start anew
     c.drawImage(soft(`c fog ${k}`, 3400, 640, (q) => {
       const random = prng(60 + k);
       const crest = Array.from({ length: 15 }, (_, i) => [-100 + i * 258, 120 + 60 * Math.sin(i * 1.7 + k) + random() * 50]);
@@ -197,7 +197,7 @@ const FEW = [[3, 2], [8, 7], [12, 3], [17, 6]];
 export const BIG = [[330, 540], [750, 540], [1170, 540], [1590, 540]].map(([x, y]) => [x, y, 360]);
 /** sweep = x of the light that passes · few 0..1 = the four move out and are large · works = [0..1 × 4] · count 0..1 the number, alone = only the last dish is left out for the way on */
 export function dishes(c, t, { sweep, few, works, count, source, without = -1 }) {
-  ground(c, 'dish table', (x, y) => 0.14 + 0.46 * near(x, y, 1050, 470, 900, 0.7, 1.7), [[0, '#0b0b30'], [0.4, '#1f1f60'], [0.8, '#4a3f84'], [1, '#6d5a92']]);
+  ground(c, 'dish table', (x, y) => 0.12 + 0.86 * near(x, y, 760, 60, 1050, 0.82, 1.7), [[0, '#0b0b30'], [0.35, '#24226a'], [0.7, '#5c4a94'], [1, '#b98aa0']]); // one lamp, from the upper left
   const back = s2(few);
   for (let row = 0; row < 10; row++) {
     for (let column = 0; column < 20; column++) {
@@ -221,8 +221,8 @@ export function dishes(c, t, { sweep, few, works, count, source, without = -1 })
     if (i === without) return;
     const e = q4(clamp(few * 1.3 - 0.1 * i));
     const [x, y, w] = [mix(GX + column * STEP, BIG[i][0], e), mix(GY + row * STEP, BIG[i][1], e), Math.exp(mix(Math.log(60), Math.log(BIG[i][2]), e))];
-    form(c, (q) => q.ellipse(x + 14 * e, y + 24 * e, w * 0.53, w * 0.53, 0, 0, 7), `rgba(5,5,26,${0.55 * e})`);
-    dish(c, x, y, w, { t, tilt: 1, cells: mix(0.55, 1, works[i]), young: works[i], lit: 0.4 + 0.5 * works[i], seed: 3 + i, spin: 0.3 * i + 0.05 * t });
+    form(c, (q) => q.ellipse(x + 34 * e, y + 52 * e, w * 0.53, w * 0.53, 0, 0, 7), `rgba(5,5,26,${0.6 * e})`);
+    dish(c, x, y, w, { t, tilt: 1, cells: mix(0.55, 1, works[i]), young: works[i], lit: 0.5 + 0.5 * works[i], seed: 3 + i, spin: 0.3 * i + 0.05 * t });
   });
   if (source > 0) small(c, 'HUMAN SKIN CELLS IN A LAB · PNAS 2026', 64, 874, { a: s2(source) });
 }

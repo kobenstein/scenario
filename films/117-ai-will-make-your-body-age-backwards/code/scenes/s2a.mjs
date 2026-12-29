@@ -312,18 +312,19 @@ function meadow(ctx, t, s, { people = true, first = 1 } = {}) {
       const long = LONG * (i ? shrink : first);
       if (long > 8) laid(c, x, STANDS - 3, [i ? 0.12 : -0.12, long / 352], (q) => pairPerson(q, i, 0, 0, t, true));
     });
+    if (people) halo(c, PAIR[1][0], STANDS - 210, 300, P.g0, 0.8 * s2(lin(brain - 0.05, immune + 0.3, t)), { grain: 0.35 }); // the light stands behind the one with the young organs
     if (people) PAIR.forEach(([x, i]) => pairPerson(c, i, x, STANDS, t));
     // brain and defences light up in the second
     const [on, on2] = [s2(lin(brain - 0.05, brain + 0.3, t)), s2(lin(immune - 0.05, immune + 0.3, t))];
     const [x] = PAIR[1];
     if (on > 0) {
-      halo(c, x, STANDS - 316, 96, P.g1, 0.9 * on, { grain: 0.35 });
-      organ(c, 'brain', x - 2, STANDS - 318, 50 * mix(0.6, 1, on), { warm: 1, own: on, fine: false });
+      halo(c, x, STANDS - 336, 40, '#ff9a3a', 0.5 * on, { grain: 0.35 });
+      organ(c, 'brain', x - 2, STANDS - 338, 44 * mix(0.6, 1, on), { warm: 1, own: on, fine: false });
     }
     if (on2 > 0) [[0, 222, 34], [-26, 180, 25], [28, 172, 27], [-8, 140, 24], [24, 118, 20], [-30, 122, 19]].forEach(([dx, up, w], k) => {
       const come = bk(lin(immune + 0.05 * k, immune + 0.3 + 0.05 * k, t));
       if (come <= 0) return;
-      halo(c, x + dx, STANDS - up, w * 1.9, P.g1, 0.75 * on2, { grain: 0.35 });
+      halo(c, x + dx, STANDS - up, w * 1.5, '#ff9a3a', 0.5 * on2, { grain: 0.35 });
       organ(c, 'immune', x + dx + 2 * Math.sin(t * 2 + k), STANDS - up, w * come, { warm: 1, own: 1, fine: false });
     });
     const shown = lin(s.a + 0.2, s.a + 0.6, t);
@@ -569,14 +570,24 @@ function slotToWindow(ctx, u, before, after, t, s) {
   const next = shotOf(s, '2.15');
   const go = q4(lin(0, 0.9, u));
   backWithSlot(ctx, t, s, { dark: s2(lin(0.02, 0.4, u)) });
-  ctx.save();
-  ctx.globalAlpha *= s2(lin(0.34, 0.76, u));
-  after(ctx);
-  ctx.restore();
   const push = roomPush(t, next);
   const goal = [1240 + (WINDOW.x - 1240) * push, 420 + (WINDOW.y - 420) * push, WINDOW.w * push, WINDOW.h * push];
+  // the room comes up around the place of its window, there the growing slot is the only one until it has arrived
+  const [gx, gy, gw, gh] = [goal[0] - 26, goal[1] - 26, goal[2] + 52, goal[3] + 60];
+  for (const [inside, shown] of [[false, s2(lin(0.34, 0.76, u))], [true, s2(lin(0.5, 0.66, u))]]) {
+    if (shown <= 0) continue;
+    ctx.save();
+    ctx.beginPath();
+    if (!inside) ctx.rect(-10, -10, W + 20, H + 20);
+    ctx.rect(gx, gy, gw, gh);
+    ctx.clip('evenodd');
+    ctx.globalAlpha *= shown;
+    after(ctx);
+    ctx.restore();
+  }
   const box = [SLOT.x - SLOT.w / 2, SLOT.y - SLOT.h / 2, SLOT.w, SLOT.h].map((v, i) => mix(v, goal[i], go));
   const frame = 1 - s2(lin(0.72, 1, u));
+  if (u < 0.12) form(ctx, (c) => c.rect(...box), P.g1, fade(box[0] + box[2], 0, box[0] + box[2] * 0.3, 0, P.g2, 0.8)); // the slot stays bright while the hill comes up in it
   ctx.save();
   ctx.globalAlpha *= lin(0, 0.08, u) * frame;
   form(ctx, (c) => { c.rect(box[0] - 20, box[1] - 20, box[2] + 40, box[3] + 40); }, mixHex('#8a5a2c', '#0c2a40', Math.round(go * 10) / 10));

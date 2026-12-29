@@ -129,7 +129,7 @@ const EIGHT = memo('c eight', () => Array.from({ length: 241 }, (_, i) => { cons
 const LOOPS = [[500, 520], [1420, 520]];
 const eightAt = (u) => EIGHT[Math.round((((u % 1) + 1) % 1) * 240)];
 /** read 0..1 = the first hoop at work · design 0..1 = how much of the molecule is drawn · back 0..1 = light on its way from the second to the first · again 0..1 = it reads once more · round 0..1 = once all around · higher 0..1 one flame */
-export function eight(c, t, { read, design, back, again, round, higher, turn = 0 }) {
+export function eight(c, t, { read, design, back, again, round, higher, turn = 0, stream = true }) {
   ground(c, 'eight ground', (x, y) => 0.1 + 0.42 * Math.max(near(x, y, ...LOOPS[0], 420, 0.8, 1.6), near(x, y, ...LOOPS[1], 420, 0.8, 1.6)), [[0, '#030a1a'], [0.35, '#0a2440'], [0.8, '#1f5870'], [1, '#4f9698']]);
   c.drawImage(art('c eight lines', W + 240, H + 240, (q) => { // the land from above, as lines of height
     q.translate(120, 120);
@@ -152,9 +152,9 @@ export function eight(c, t, { read, design, back, again, round, higher, turn = 0
     if (b - a < 1) return;
     for (const [w, colour, alpha] of layers) { c.strokeStyle = colour; c.globalAlpha = alpha; c.lineWidth = w; c.beginPath(); for (let i = a; i <= b; i++) c.lineTo(...EIGHT[((i % 240) + 240) % 240]); c.stroke(); }
   };
-  course(0, 1, [[78, '#040d20', 0.7], [58, '#7a4a24', 1], [46, '#c98a34', 1], [20, P.g2, 0.8]]);
+  if (stream) course(0, 1, [[78, '#040d20', 0.7], [58, '#7a4a24', 1], [46, '#c98a34', 1], [20, P.g2, 0.8]]);
   c.lineCap = 'butt'; // the crossing: one arm of the stream over the other
-  course(0.955, 1.045, [[84, '#040d20', 0.55], [58, '#7a4a24', 1], [46, '#c98a34', 1], [20, P.g2, 0.8]]);
+  if (stream) course(0.955, 1.045, [[84, '#040d20', 0.55], [58, '#7a4a24', 1], [46, '#c98a34', 1], [20, P.g2, 0.8]]);
   for (let i = 0; i < 34; i++) { const [x, y] = eightAt(i / 34 + t * 0.03); c.globalAlpha = 0.8; form(c, circlePts(x, y, 4 + (i % 3) * 1.6, 12), P.g0); }
   c.globalAlpha = 1;
   c.restore();
