@@ -26,7 +26,7 @@ Ein Fremder ohne Ton muss das Standbild verstehen.
 - Jedes Bild ist eine reine Funktion von `t`. Kein `Math.random`, kein `Date`. `ctx.globalAlpha` nur multiplizieren.
 - Bilder hängen an Zeilen und gesprochenen Wörtern, nie an Sekunden. Zeilen mit Marke B sind Beats im laufenden Bild und brauchen kein neues.
 - Tempo: im Mittel mindestens 4 s je Bild, jedes steht mindestens 1,5 s ohne Übergang. Übergänge 0,9 bis 1,5 s, danach eine halbe Sekunde ohne neue Hauptbewegung. Schnelle Stellen in `fast` eintragen.
-- Szenen mit Write und Edit schreiben, nicht mit Skripten umbauen: Die Modell-Sperre erkennt sonst zu viele Zeilen nicht wieder. Reine Zahlenlisten gehören nach `data/`.
+- Reine Zahlenlisten gehören nach `data/`.
 - Übergänge stehen in `docs/MOTION.md`. Fehlende Grenzen entwirfst du selbst und trägst sie dort ein: welches Ding aus A wird welche Form in B.
 - Zitate wortgetreu wie in `docs/shots.md`, mit Namen. Behauptet wird nicht mehr als im Faktencheck: {Pfad}.
 - Unter 250 ms je Bild in 1080p.

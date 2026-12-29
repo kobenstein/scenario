@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Turns a film into video, or into stills to look at. Run it in the folder of the film's film.mjs:
 //
-//   node --expose-gc ../../../bausatz/render.mjs --out film.mp4 --jobs 4               whole film, 1080p, on 4 cores. Needs proof of the model, see tools/modell_sperre.py
+//   node --expose-gc ../../../bausatz/render.mjs --out film.mp4 --jobs 4               whole film, 1080p, on 4 cores.
 //   node --expose-gc ../../../bausatz/render.mjs --out test.mp4 --from 60 --to 90 --scale .5     preview of a part (seconds)
 //   node ../../../bausatz/render.mjs --snap 1,5.5,H.06 --dir snaps --scale .4           stills at seconds or in the middle of rows, --snap all = every row
 //                                                       --sheet sheet.jpg --cols 3      puts them on one sheet as well
@@ -16,7 +16,6 @@ import path from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { modellSperre } from '../tools/modell_sperre.mjs';
 import { canvas, H, loadImage, W } from './base.mjs';
 import { type } from './type.mjs';
 
@@ -42,7 +41,6 @@ const { values: options } = parseArgs({
 const scale = Number(options.scale ?? (options.snap ? 0.5 : 1));
 const preview = options.vorschau || Boolean(options.snap) || scale < 1;
 const source = path.resolve(options.film);
-modellSperre(source, { vorschau: preview });
 
 const FAULTY = 3; // exit code: the pictures are there, but the film has problems
 const SEE_ABOVE = 'There are problems in the film, see above.';

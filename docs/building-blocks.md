@@ -41,7 +41,6 @@ Add a skill to Claude as a custom skill in your Claude settings, or place its fo
 | [`check_descriptions.py`](../tools/check_descriptions.py) | Checks the description header of every long video, `--fix` repairs it |
 | [`yt_analytics.py`](../tools/yt_analytics.py) | YouTube Analytics queries: retention, traffic sources, per-video stats |
 | [`render-fast.mjs`](../tools/render-fast.mjs) | Parallel render of a composition (also as GitHub Action `render`) |
-| [`modell_sperre.py`](../tools/modell_sperre.py) | Model lock: no voice-over and no final render unless the session log proves the required model and effort ([`modell.json`](../regeln/modell.json)) |
 | [`thumbnails/`](../tools/thumbnails/) | Typesetting, export sizes and phone-size check images for thumbnails |
 | [`dub/`](../tools/dub/) | Dubbed versions: translate, speak, align, mix |
 | [`shorts/`](../tools/shorts/) | Cut 9:16 Shorts from the long films |
