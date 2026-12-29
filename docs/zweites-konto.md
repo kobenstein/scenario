@@ -31,7 +31,7 @@ Die geplanten Aufgaben laufen nur in Konto A. In Konto B nicht noch einmal anleg
 
 ## Als Nächstes: sechs Filme bis 5.1.2027
 
-Plan im privaten Repo: `good-takeoff-intern/uebergabe/plan-2026-12-31-bis-2027-01-05/README.md`. **Konto A baut nur, was dort in der Spalte „Für Konto A“ freigegeben ist, zurzeit (29.12.) ist das keiner.** Fest sind #117 (31.12.), #129 „I Asked 3 AIs to Make Basic Income Work“ (Vorschlag 1.1.), #130 „I Gave 3 AIs $1 Trillion a Year to Fix the Planet“ (2.1.) und #120 (3.1.), alle vier in Konto B. 4.1. und 5.1. sind offen. Gültig ist immer `films/belegung/`.
+Plan im privaten Repo: `good-takeoff-intern/uebergabe/plan-2026-12-31-bis-2027-01-05/README.md`. **Konto A baut nur, was dort in der Spalte „Für Konto A“ freigegeben ist, zurzeit (29.12.) ist das keiner.** Fest sind #117 (31.12.), #129 „I Asked 3 AIs to Make Basic Income Work“ (Vorschlag 1.1.), #130 „I Gave 3 AIs $1 Trillion a Year to Fix the Planet“ (3.1.) und #120 (2.1.), alle vier in Konto B. 4.1. und 5.1. sind offen. Gültig ist immer `films/belegung/`.
 
 ## Übergabe Film #111 „AI Insiders: 2027 Will Feel Like 10 Years“: erledigt
 
