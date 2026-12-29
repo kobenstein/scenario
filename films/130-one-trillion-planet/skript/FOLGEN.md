@@ -14,8 +14,13 @@ Bild: [folgenbild.png](folgenbild.png), gezeichnet mit [folgenbild.py](folgenbil
 | | entschlossenes Handeln | heutiger Kurs oder schlimmer |
 |---|---|---|
 | 2020 Geborene mit nie dagewesen vielen Hitzewellen im Leben | 52 % (1,5 Grad) | 92 % (3,5 Grad, schlimmer als der heutige Kurs) |
-| Meer 2150 gegenüber 1995 bis 2014 | 68 cm | 92 cm |
 | Ernte 2100 | 11 % weniger | 24 % weniger (Extremszenario) |
+
+## Das Meer: Dollar statt Zentimeter
+Lino, 29.12.: „ein skeptiker denkt sich was is mein problem wenn das meer 30 cm höher ist“. Zentimeter kommen im Film deshalb nie allein vor, sondern nur mit der Rechnung dahinter.
+- **Hurrikan Sandy, 2012:** Rund 10 cm höheres Meer durch den Menschen kosteten 8,1 Milliarden Dollar extra, etwa 13 % des Schadens. 71.000 Menschen mehr standen im Wasser ([Carbon Brief](https://carbonbrief.org/hurricane-sandy-caused-an-extra-8bn-damage-due-to-human-caused-sea-level-rise)).
+- **USA bis 2050:** Mit 25 bis 30 cm mehr kommen Überflutungen, die Schaden anrichten, mehr als zehnmal so oft wie bei Erscheinen des Berichts 2022 ([NOAA](https://noaa.gov/node/8641)).
+- **Grenze:** Der Anstieg bis 2050 ist großteils schon festgelegt. Weniger CO2 hilft hier vor allem danach, bis dahin helfen Deiche und Entwässerung.
 
 ## Was der Film ehrlich sagen muss
 - **Bis etwa 2050 macht weniger CO2 kaum einen Unterschied.** Hitzetote 2050er: 4,2 statt 4,5 Millionen. Ernte 2050: in beiden Fällen 8 % weniger. In dieser Zeit hilft vor allem der Schutz. Der große Unterschied kommt danach.
@@ -31,5 +36,5 @@ Bild: [folgenbild.png](folgenbild.png), gezeichnet mit [folgenbild.py](folgenbil
 - Ernte: [Stanford zur Nature-Studie 2025](https://news.stanford.edu/stories/2025/06/climate-change-cuts-global-crop-yields-farmer-adaptation-study)
 - Wasser: [IPCC](https://ipcc.ch/report/ar6/wg2/chapter/summary-for-policymakers), [The Conversation zum IPCC-Bericht](https://theconversation.com/mass-starvation-extinctions-disasters-the-new-ipcc-reports-grim-predictions-and-why-adaptation-efforts-are-falling-behind-176693). Vor dem Skript im Bericht selbst nachlesen.
 - Zuhause: [Dallas Fed](https://www.dallasfed.org/research/economics/2026/0324) (auch wegen höherer Baukosten), [First Street bei Axios](https://www.axios.com/2025/02/03/climate-change-insurance-costs-real-estate)
-- Kinder: [Carbon Brief zur Nature-Studie](https://www.carbonbrief.org/children-born-in-2020-will-face-unprecedented-exposure-to-climate-extremes/), Meer: [Hong Kong Observatory nach IPCC](https://www.hko.gov.hk/en/climate_change/proj_global_sea_level.htm)
+- Kinder: [Carbon Brief zur Nature-Studie](https://www.carbonbrief.org/children-born-in-2020-will-face-unprecedented-exposure-to-climate-extremes/)
 - Maßnahmen: [Gespräche mit den KIs](../code/docs/gespraeche/)
