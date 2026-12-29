@@ -135,7 +135,7 @@ Tempo: Das Beispiel braucht 70 ms je Bild in 1080p. Über 250 ms fehlt meistens 
 Den Endrender machen bis zu 20 GitHub-Rechner gleichzeitig. Film #113 (18:30) war so nach 10 Minuten fertig, ein einzelner Rechner hätte über zwei Stunden gebraucht.
 
 ```bash
-# oben im Repo. Eingecheckt ist alles, was der Film liest: code/ mit data/, audio/timing.json und audio/clips_cfg.json, dazu modell-nachweis.json
+# oben im Repo. Eingecheckt ist alles, was der Film liest: code/ mit data/, audio/timing.json und audio/clips_cfg.json
 echo '{"args": ["--blur"], "note": "Endrender 1"}' > films/NN-titel/code/render-job.json       # einchecken und pushen startet den Ablauf render-film
 CLIP_FRAMES=/ordner/der/clips node tools/cloud_render.mjs fetch films/NN-titel/code film.mp4    # wartet, holt alle Teile und setzt sie zusammen
 python3 bausatz/pruefen.py film.mp4 --vergleich vorschau.mp4                                    # ANDERS: Der Endrender zeigt nicht, was die geprüfte Vorschau zeigte
@@ -152,5 +152,5 @@ python3 bausatz/master.py film.mp4 ton.m4a untertitel.ass master.mp4 --worte fil
 ## Den Bausatz ändern
 
 - Ergänzen ja, Vorhandenes umbauen nein: Andere Filme verlassen sich darauf. Was nur ein Film braucht, bleibt im Film (`code/lib/`).
-- Danach `npm test` in `bausatz/` und der Modell-Nachweis: `python3 tools/modell_sperre.py --film bausatz --schritt render --einstieg index.mjs`. `modell-nachweis.json` mit einchecken, sonst sind alle Filme gesperrt. Filme, die schon einen Nachweis haben, holen `main` und lassen ihre Sperre einmal neu laufen. Die Hände (`hands*.mjs`) stammen aus Film #126, ihr Nachweis liegt dort und gilt für alle Filme.
+- Danach `npm test` in `bausatz/`.
 - Eigener Pull Request, nicht zusammen mit einem Film.

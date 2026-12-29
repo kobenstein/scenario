@@ -12,7 +12,7 @@ Je Film im Bau eine Datei `<Nr>.json`. Gültig ist nur der Stand auf main. So ba
 
 **Film nehmen:** main holen. Fehlt die Datei oder steht sie auf `frei`, das eigene Konto eintragen, Pull Request, mergen. Danach main noch einmal holen und nachsehen, ob wirklich das eigene Konto drinsteht. Meldet der Pull Request einen Konflikt, war das andere Konto schneller: nicht auflösen, Film liegen lassen.
 
-**Film abgeben:** alles hochladen, `STAND.md` nachziehen, Modell-Sperre laufen lassen und `modell-nachweis.json` einchecken (das andere Konto kann das Sitzungsprotokoll nicht lesen, ohne Nachweis gilt der fertige Bildcode dort als gesperrt), dann `stand` auf `frei`.
+**Film abgeben:** alles hochladen, `STAND.md` nachziehen, dann `stand` auf `frei`.
 
 **Übernehmen:** Den Branch des anderen Kontos nie verändern. Eigenen Branch nehmen und den anderen hineinholen: `git fetch origin <branch> && git merge FETCH_HEAD`.
 

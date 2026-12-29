@@ -22,7 +22,7 @@ Stand 26.12.2026. Konto A ist das Projekt, in dem der Kanal bisher entstanden is
 
 1. Beide Repos holen. `good-takeoff-intern/START.md` und `gedaechtnis/MEMORY.md` lesen.
 2. `films/belegung/` ansehen. Nur Filme anfassen, bei denen das eigene Konto steht.
-3. Modell und Denkstufe prüfen ([regeln/modell.json](../regeln/modell.json), REGELN §10).
+3. Modell und Denkstufe einmal einstellen ([regeln/modell.json](../regeln/modell.json), REGELN §10).
 4. Skills immer aus `regeln/skills/` lesen, installierte Kopien können fehlen oder älter sein.
 
 Pfade unter `/mnt/project-files/` gibt es nur in Konto A. Kleine Textdateien von dort liegen unter gleichem Pfad im privaten Repo in `projektordner/`. `tools/sync_projektordner.py` in Konto B nicht benutzen.
@@ -41,11 +41,10 @@ Konto B hat den Film fertig gebaut. Er ist seit 28.12.2026, 17:00 Uhr online (`p
 
 **Stand:** Text, Stimme, Clips, Musik, Untertitel und Bildliste fertig (21:16). Vom Bild stehen 41 von 287 Bildern (0:00 bis 0:57 und 11:58 bis 14:17), noch ohne Kritik. Es fehlen der Rest der Animation, Geräusche, Render und Upload, geschätzt 35 Stunden.
 
-**In Konto A erledigt:** Die Modell-Sperre ist frei und der Nachweis eingecheckt, auch ohne das Sitzungsprotokoll von Konto A geprüft. Das Material liegt im privaten Repo, die Einrichtung ist in einer frischen Kopie ausprobiert. **Seit 27.12. baut Konto B** (von Lino gestartet), mit Denkstufe high nur für diesen Film: REGELN §10, „Ausnahme Film #110“.
+**In Konto A erledigt:** Das Material liegt im privaten Repo, die Einrichtung ist in einer frischen Kopie ausprobiert. **Seit 27.12. baut Konto B** (von Lino gestartet), mit Denkstufe high nur für diesen Film: REGELN §10, „Ausnahme Film #110“.
 
 **Dann in Konto B:**
 1. In `films/belegung/110.json` Konto B eintragen und mergen. Der ganze Film liegt auf main, ein zweiter Branch muss nicht dazugeholt werden.
 2. `films/110-ai-breakthroughs-2026/code/docs/STAND.md` lesen. Dort stehen die Befehle zum Einrichten, die Reihenfolge, der Zeitplan und die bekannten Schwächen. Danach `BAUBRIEF.md` und `MOTION.md` im selben Ordner.
 3. Material nach `/tmp/f110/v4` auspacken, wie es `STAND.md` zeigt. Die README im privaten Repo nennt noch einen anderen Ordner, den die Skripte nicht kennen.
-4. Die Modell-Sperre beim ersten Lauf mit `--anfang` aufrufen, weil die Sitzung in Konto B jünger ist als der Nachweis.
-5. Für Upload und Studio-Schritte gilt der Skill `good-takeoff-upload`. Vor dem Einplanen den freien Termin frisch über die YouTube-API prüfen, weil auch Konto A einplant. Nicht am Tag direkt neben #118 einplanen, beide Filme erzählen von Riemann und der Lång-Studie.
+4. Für Upload und Studio-Schritte gilt der Skill `good-takeoff-upload`. Vor dem Einplanen den freien Termin frisch über die YouTube-API prüfen, weil auch Konto A einplant. Nicht am Tag direkt neben #118 einplanen, beide Filme erzählen von Riemann und der Lång-Studie.

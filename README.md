@@ -48,9 +48,6 @@ The four human stops: (1) topic and title, with research and a market check, (2)
 (3) a listening version of the script together with the three thumbnails, (4) the preview of the finished film.
 Between the stops Claude works on its own; after stop 3 it builds the whole film in one go.
 
-One gate is code, not a promise: [`tools/modell_sperre.py`](tools/modell_sperre.py) runs before every voice-over and every final render. It reads the real session log
-and stops the step unless script and animation code were written with the model and effort named in [`regeln/modell.json`](regeln/modell.json).
-
 The rules file [`regeln/REGELN.md`](regeln/REGELN.md) is the heart of the system. Every lesson from a published film
 (retention dips, click rates, feedback) is written into it with a date, so the next film starts smarter.
 See [`docs/building-blocks.md`](docs/building-blocks.md) for an index of every reusable part.
