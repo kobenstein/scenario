@@ -78,14 +78,14 @@ const bench = (c, y, tone, lit) => {
   for (const x of [130, 660, 1260, 1790]) body(c, box(x - 16, y, 32, 200), mixHex(tone, '#2a1a40', 0.4));
   for (const dy of [-96, -48, 0]) body(c, (q) => q.roundRect(70, y + dy, W - 140, 38, 10), tone, fade(960, y + dy - 6, 960, y + dy + 40, lit, 0.75), rim((q) => q.roundRect(70, y + dy, W - 140, 38, 10), '#3a2450', 4, 0.5));
 };
-/** The bench with its nine chalk outlines. y = its seat */
-function emptyBench(ctx, y, drawn) {
+/** The bench with its nine chalk outlines. y = its seat, strong(i) 0..1 = how bright outline i is */
+function emptyBench(ctx, y, drawn, strong) {
   bench(ctx, y, '#8a5f78', '#e8b49a');
   for (let i = 0; i < 9; i++) {
     const u = drawn(i);
     if (u <= 0) continue;
     const line = spline(CHALK, 60).map(([x, dy]) => [SEAT(i) + x, y - 20 + dy]);
-    lineOf(ctx, line.slice(0, Math.max(2, Math.ceil(u * line.length))), [[8, '#ffffff', 0.35], [4.5, '#fffdf4', 0.95]]);
+    lineOf(ctx, line.slice(0, Math.max(2, Math.ceil(u * line.length))), [[8, '#ffffff', 0.35 * strong(i)], [4.5, '#fffdf4', 0.95 * strong(i)]]);
   }
 }
 /**
@@ -107,8 +107,8 @@ export function nineMen(ctx, t, { chalk, men, bottle, year, dark = 0, scan, gold
   faded(ctx, 1 - dark, bars);
   halo(ctx, 960, 900, 900, '#ffe0b4', 0.35 * (1 - dark), { flat: 0.3, grain: 0.4 });
   if (dark > 0) faded(ctx, 0.62 * dark, (c) => { c.beginPath(); c.rect(-120, -120, W + 240, H + 240); c.rect(PX + PW, PY, -PW, PH); c.clip('evenodd'); c.fillStyle = '#1d1a58'; c.fillRect(-120, -120, W + 240, H + 240); });
-  bottles(ctx, bottle);
-  emptyBench(ctx, BENCH, chalk);
+  if (dark < 1) faded(ctx, 1 - dark, (c) => bottles(c, bottle));
+  emptyBench(ctx, BENCH, chalk, (i) => (1 - 0.55 * s2(clamp(men(i)))) * (1 - 0.85 * dark));
   for (let i = 0; i < 9; i++) {
     const u = men(i);
     if (u <= 0) continue;
@@ -144,7 +144,7 @@ function oneScan(ctx, t, x, y, k, gold, seed = 0) {
     rim((q) => q.roundRect(0, 0, 220, 256, 8), '#a9d0f4', 5, 0.8)(c);
   });
   ctx.drawImage(sheet, x - w / 2, y - h / 2, w, h);
-  leaf(ctx, x, y - 6 * k, 118 * k * (0.94 + 0.05 * Math.sin(seed * 2)), { gold, ember: 0, glow: gold > 0 ? 0.9 : 0, beat: gold * Math.sin(t * 3 + seed) });
+  leaf(ctx, x, y - 6 * k, 118 * k * (0.94 + 0.05 * Math.sin(seed * 2)), { gold, glow: gold > 0 ? 0.9 : 0, beat: gold * Math.sin(t * 3 + seed) });
 }
 /** The one that comes up to the front, share 0..1 from its place to large in the middle, cam = the framing of the picture behind it */
 export function bigScan(ctx, t, cam, share, gold) {

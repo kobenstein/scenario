@@ -1,4 +1,5 @@
 // Station C, first part, 4:42 to 6:11, rows 3.28 to 3.46: from the mouse to the wall with the switches and the mountain of levers that did not fit.
+import { filmed } from '../lib/c_camera.mjs';
 import { cellRoom, practiceFinger, strand, strandAt, STRAND_CLIPS } from '../lib/c_cell.mjs';
 import { boxPts, carry, clipTo, dive, faded, ground, near, on, push, shot, shrink, through } from '../lib/c_kit.mjs';
 import { foodPanel, mouse, PANEL, sleepPanel, trainPanel } from '../lib/c_mouse.mjs';
@@ -202,8 +203,9 @@ function strokeToClip(ctx, u, before, after, t, s) {
   const cam = { s: Math.exp(mix(0, Math.log(5), e)), x: 0, y: 0 };
   cam.x = mix(at[0], goal.x, e) - cam.s * at[0];
   cam.y = mix(at[1], goal.y, e) - cam.s * at[1];
-  const paper = s2(lin(0.3, 0.62, u));
+  const paper = s2(lin(0.42, 0.62, u));
   if (paper < 1) shot(ctx, cam, before);
+  faded(ctx, s2(lin(0.2, 0.4, u)), (c) => form(c, rect(-200, -200, W + 400, H + 400), '#f3deab', fade(-100, -100, 700, 520, '#fff8dc', 0.95))); // for a moment there is only paper
   faded(ctx, paper, () => {
     ctx.save();
     ctx.globalAlpha *= paper;
@@ -235,17 +237,19 @@ function fingerToHand(ctx, u, before, after, t, s) {
 const kyotoPicture = (ctx, t, s) => kyoto(ctx, t, {
   go: lin(s.a - 0.6, s.b + 0.6, t), lamp: s2(lin(s.a + 0.2, s.a + 0.7, t)), names: [lin(s.w('twenty') - 0.05, s.w('twenty') + 0.45, t), lin(s.w('Kyoto') - 0.05, s.w('Kyoto') + 0.45, t)],
 });
-function pagesToRoofs(ctx, u, before, after) {
+function pagesToRoofs(ctx, u, before, after, t, s) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const e = q4(lin(0, 0.95, u));
   after(ctx);
-  faded(ctx, 1 - s2(lin(0.3, 0.72, u)), (c) => shot(c, on(830, 700, 1 + 0.12 * e, 830, 700 + 330 * e), before));
+  const cam = on(830, 700, 1 + 0.12 * e, 830, 700 + 330 * e);
+  faded(ctx, 1 - s2(lin(0.3, 0.72, u)), (c) => shot(c, cam, before));
   const night = Math.round(s2(lin(0.3, 0.8, u)) * 16) / 16;
   [cellRoom.leftPage, cellRoom.page].forEach((page, i) => {
     const outline = morph(page.outline.map(([x, y]) => [x, y + 0]), roofOutline(i), e);
-    faded(ctx, s2(lin(0, 0.14, u)) * (1 - s2(lin(0.72, 1, u))), (c) => body(c, outline, mixHex('#f3deab', '#231f56', night), fade(outline[20][0], outline[20][1], outline[110][0], outline[110][1], mixHex('#fff6d8', '#e2896a', night), 0.8), rim(outline, mixHex(P.g2, '#ffc08a', night), 9, 0.8)));
+    faded(ctx, s2(lin(0.06, 0.34, u)) * (1 - s2(lin(0.72, 1, u))), (c) => body(c, outline, mixHex('#f3deab', '#231f56', night), fade(outline[20][0], outline[20][1], outline[110][0], outline[110][1], mixHex('#fff6d8', '#e2896a', night), 0.8), rim(outline, mixHex(P.g2, '#ffc08a', night), 9, 0.8)));
   });
+  faded(ctx, s2(lin(0, 0.06, u)) * (1 - s2(lin(0.3, 0.5, u))), (c) => shot(c, cam, (q) => reach(q, t, s, { alone: true }))); // you stay in front of the pages
   return undefined;
 }
 
@@ -358,7 +362,7 @@ const leverToHand = (ctx, u, before, after, t, s) => carry(ctx, u, before, after
   draw: (c, x, y, h, share) => faded(c, s2(lin(0, 0.18, share)) * (1 - s2(lin(0.72, 0.95, share))), (q) => lever(q, x, y, h / 260, { kind: 0, lit: 1, rot: 0.5 * Math.sin(Math.PI * share), sharp: 2 })),
 });
 
-export default () => [
+export default () => filmed([
   { id: '3.28', screen: LIGHT, draw: mousePicture, out: { k: 'fn', lead: 0.5, dur: 1.0, fn: gapToPages } },
   { id: '3.29', draw: strandPicture, out: { k: 'fn', lead: 0.45, dur: 1.2, fn: clipsToFrames } },
   { id: '3.30', draw: altar, out: { k: 'fn', lead: 0.45, dur: 1.2, fn: pictureToScreen } },
@@ -373,4 +377,4 @@ export default () => [
   { id: '3.42', draw: fourPicture, out: { k: 'fn', lead: 0.15, dur: 1.2, fn: leverNear } },
   { id: '3.44', draw: pressPicture, out: { k: 'fn', lead: 0.25, dur: 1.2, fn: leverToHand } },
   { id: '3.45', draw: benchPicture },
-];
+]);

@@ -1,5 +1,5 @@
 // Station D, 4.29 to 4.32: you in front of the first grey of the morning, what burns in your chest, and the same view through the mirror from its other side.
-import { art, clamp, form, H, halo, LOOK, mix, P, s2, lin, trace, W } from '../../../../bausatz/index.mjs';
+import { art, canvas, clamp, form, H, halo, LOOK, memo, mix, P, s2, lin, trace, W } from '../../../../bausatz/index.mjs';
 import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
 import { chandelier, chandelierPlaces } from './chandelier.mjs';
 import { body, fade, mirror, note, rim, you } from './signs.mjs';
@@ -122,6 +122,9 @@ export function palmOnGlass(ctx, t, come) {
 }
 /** Rings that run out of the middle over glass and frame. Each since = seconds since it left · the page itself bends in them */
 export function waves(ctx, [x, y], ages) {
+  if (!ages.some((age) => age > 0 && age <= 2.6)) return;
+  const page = memo('d page behind the rings', () => ({ pair: canvas() })).pair; // one copy for all rings, copying is what costs time
+  page[1].drawImage(ctx.canvas, 0, 0);
   for (const age of ages) {
     if (age <= 0 || age > 2.6) continue;
     const far = 60 + 620 * age - 60 * age * age;
@@ -137,7 +140,7 @@ export function waves(ctx, [x, y], ages) {
     const m = ctx.getTransform();
     const [cx, cy, k] = [m.a * x + m.e, m.d * y + m.f, 1 + 0.045 * strength];
     ctx.setTransform(k, 0, 0, k, cx * (1 - k), cy * (1 - k));
-    ctx.drawImage(ctx.canvas, 0, 0);
+    ctx.drawImage(page[0], 0, 0);
     ctx.restore();
     const crest = (d) => oval(x, y, (far + d) * flat, far + d);
     for (const [d, colour, alpha, width] of [[wide, '#fff2cc', 0.85, 7], [wide * 0.55, '#ffcf8a', 0.4, 16], [0, '#1b1650', 0.45, 12]]) {

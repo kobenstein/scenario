@@ -1,6 +1,7 @@
 // Station D, 5.10 to 5.13: skin as hills in the morning, the dressing table that gets switched off, and the cut that closes while a child falls off a bike and rides on.
-import { art, bk, clamp, form, H, halo, mix, mixHex, P, prng, s2, scaled, W } from '../../../../bausatz/index.mjs';
-import { CUT, cutOutline, skinHand } from './hook_parts.mjs';
+import { art, bk, clamp, form, H, halo, LOOK, mix, mixHex, P, prng, s2, scaled, W } from '../../../../bausatz/index.mjs';
+import { hand, POSE } from '../../../../bausatz/hands.mjs';
+import { CUT, cutOutline } from './hook_parts.mjs';
 import { gate } from './d_body.mjs';
 import { crate, perspective, road, stopSign } from './road.mjs';
 import { body, fade, relief, rim, you } from './signs.mjs';
@@ -112,7 +113,9 @@ export function dressingTable(ctx, t, { lit, walk }) {
 }
 
 // ── the cut closes, the child rides on ──
-const HANDAT = { x: 590, y: 1052, k: 0.96, rot: 0.1 };
+/** The back of your hand in the morning sun: middle of the palm, length, options for hand() */
+const YOURHAND = [470, 700, 900, { pose: POSE.spread, look: LOOK.yellow, side: 'right', yaw: 180, roll: -4, l: 0.15, r: 1, top: 0.6, shade: 0.55 }];
+const HANDAT = { x: 494, y: 1010, k: 0.92, rot: 0.1 }; // the cut lies on it, in the units of the hand of the hook
 const onHand = ([x, y]) => { const { x: hx, y: hy, k, rot } = HANDAT; return [hx + k * (x * Math.cos(rot) - y * Math.sin(rot)), hy + k * (x * Math.sin(rot) + y * Math.cos(rot))]; };
 /** The middle of the cut on the page */
 export const CUTAT = onHand([(CUT[0][0] + CUT[1][0]) / 2, (CUT[0][1] + CUT[1][1]) / 2]);
@@ -143,36 +146,25 @@ export function cutAndKid(ctx, t, { heal, ember = 1, kid }) {
   const next = [1, 0.72, 0.42, 0.16, 0][Math.min(4, Math.floor(heal) + 1)];
   const wide = mix(gap, next, s2(clamp((heal % 1) * 1.6)));
   const { x, y, k, rot } = HANDAT;
+  ctx.drawImage(art('d your hand', 1100, 1300, (c) => hand(c, ...YOURHAND)), 0, 0);
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(rot);
   ctx.scale(k, k);
-  ctx.drawImage(calmHand(), -560, -1010, 1120, 1430);
-  if (heal < 4) skinCut(ctx, t, wide, ember * (1 - 0.7 * clamp(heal / 4)));
-  const line = cutOutline(Math.max(0.12, wide));
-  const golden = Math.sin(Math.PI * clamp(heal / 4.6)) ** 0.6;
-  faded(ctx, golden, (c) => lineOf(c, [...line, line[0]], [[20, '#ff9a34', 0.25], [6, P.g1, 1]]));
-  if (heal >= 3.4) faded(ctx, s2(clamp((heal - 3.4) / 0.6)), (c) => lineOf(c, [CUT[0], CUT[1]], [[7, '#ffdcb0', 0.75]]));
+  if (wide > 0.01) openCut(ctx, t, wide, ember * (1 - 0.7 * clamp(heal / 4)));
+  if (heal >= 2.6) faded(ctx, s2(clamp((heal - 2.6) / 0.8)) * (1 - 0.55 * s2(clamp((heal - 3.6) / 0.4))), (c) => lineOf(c, [CUT[0], CUT[1]], [[8, '#ffdcb0', 0.8]])); // what is left of it, a pale line
   ctx.restore();
 }
-/** The hand of the hook without its cut, painted once. The cut itself comes from the same place, clipped to where it is */
-const calmHand = () => art('d calm hand', 1120, 1430, (c) => { 
-  c.translate(560, 1010);
-  skinHand(c, 0, { gap: 0, ember: 0 });
-  c.globalCompositeOperation = 'destination-in'; // nothing of its rim outside the hand
-  c.drawImage(art('d hand shape', 1120, 1430, (q) => { q.translate(560, 1010); skinHand(q, 0, { skin: 0, ember: 0 }); }), -560, -1010);
-}, 1);
-const cutHand = (gap) => art(`d cut hand ${gap}`, 420, 320, (c) => { c.translate(240, 510); skinHand(c, 0, { gap, ember: 1 }); }, 1);
-function skinCut(ctx, t, gap, ember) {
-  const half = Math.round(gap * 12) / 12;
-  ctx.save();
-  ctx.beginPath();
-  const line = cutOutline(half + 0.1);
-  line.forEach((point) => ctx.lineTo(...point));
-  ctx.clip();
-  ctx.drawImage(cutHand(half), -240, -510, 420, 320);
-  ctx.restore();
-  halo(ctx, (CUT[0][0] + CUT[1][0]) / 2, (CUT[0][1] + CUT[1][1]) / 2, 230, '#ff9d3c', 0.6 * ember * (0.85 + 0.15 * Math.sin(t * 2.6)), { flat: 0.6, grain: 0.4 });
+/** The open cut: dark inside, with a glow at its bottom and two golden lips */
+function openCut(ctx, t, wide, ember) {
+  const line = smooth(cutOutline(wide));
+  const [from, to] = CUT;
+  const [cx, cy] = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
+  faded(ctx, clamp(wide * 6), (c) => {
+    halo(c, cx, cy, 210, '#ff9d3c', 0.5 * ember * (0.85 + 0.15 * Math.sin(t * 2.6)), { flat: 0.6, grain: 0.4 });
+    body(c, line, '#4d2738', fade(cx, cy + 26 * wide, cx, cy - 20 * wide, '#ffae48', 0.95 * ember));
+    lineOf(c, cutOutline(wide).concat([cutOutline(wide)[0]]), [[16, '#ff9a34', 0.22], [5, P.g1, 0.95]]);
+  });
 }
 
 // ── the child ──
@@ -193,7 +185,8 @@ function kidOnBike(ctx, t, { x, fallen = 0, go = 0, bits = -1 }) {
   form(ctx, (c) => c.ellipse(x + 10, foot + 4, KID * 0.5, 11, 0, 0, 7), 'rgba(24,36,80,.4)');
   ctx.save();
   ctx.translate(x, foot + 2);
-  ctx.transform(1, 0.2 * f, 0.7 * f, 1 - 0.6 * f, 0, 0); // it tips over away from us
+  const tip = [1, 0.16 * f, 0.6 * f, 1 - 0.42 * f]; // it tips over away from us
+  ctx.transform(...tip, 0, 0);
   const turn = go / r;
   const u = KID / 1000;
   const [back, front] = [[-0.31 * KID, -r], [0.31 * KID, -r]];
@@ -217,6 +210,13 @@ function kidOnBike(ctx, t, { x, fallen = 0, go = 0, bits = -1 }) {
   body(ctx, smooth([[hip[0] - 60 * u, hip[1] + 20 * u], [chest[0] - 100 * u, chest[1] + 20 * u], [chest[0] + 20 * u, chest[1] - 50 * u], [chest[0] + 80 * u, chest[1] + 40 * u], [hip[0] + 90 * u, hip[1] + 20 * u]]), '#e58aa0', fade(80 * u, chest[1], -60 * u, hip[1], '#ffe0d0', 0.8));
   lineOf(ctx, [[chest[0] + 20 * u, chest[1] + 30 * u], [120 * u, -660 * u], [160 * u, -590 * u]], [[56 * u, '#e58aa0'], [14 * u, '#ffe0d0', 0.6]]);
   form(ctx, (c) => c.arc(162 * u, -590 * u, 28 * u, 0, 7), '#c98a5c');
+  // the head stays round while the rest lies flat
+  const neck = [70 * u, -850 * u + hop];
+  const flat = tip[0] * tip[3] - tip[1] * tip[2];
+  ctx.translate(...neck);
+  ctx.transform(tip[3] / flat, -tip[1] / flat, -tip[2] / flat, tip[0] / flat, 0, 0);
+  ctx.rotate(0.75 * f);
+  ctx.translate(-neck[0], -neck[1]);
   form(ctx, (c) => c.ellipse(70 * u, -910 * u + hop, 82 * u, 88 * u, 0.1, 0, 7), '#c98a5c', fade(150 * u, -960 * u, 40 * u, -880 * u, '#ffd9a8', 0.8));
   body(ctx, smooth([[-40 * u, -880 * u + hop], [-34 * u, -985 * u + hop], [60 * u, -1035 * u + hop], [150 * u, -990 * u + hop], [160 * u, -930 * u + hop], [60 * u, -938 * u + hop]]), '#f7c02e', fade(150 * u, -1030 * u, 0, -930 * u, '#fff3b8', 0.8));
   ctx.restore();

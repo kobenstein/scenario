@@ -1,8 +1,8 @@
 // Station D, 5.14 to 5.19: the yellow coat opens, behind it stands a nave of ribs, and in it hangs the thymus: a small golden double leaf that shrinks, turns to tallow and crumbles into snow.
-import { art, clamp, form, H, halo, mix, mixHex, s2, scaled, W } from '../../../../bausatz/index.mjs';
+import { art, clamp, form, H, halo, mix, mixHex, s2, scaled, spline, W } from '../../../../bausatz/index.mjs';
 import { stopSign } from './road.mjs';
 import { body, fade, rim, you } from './signs.mjs';
-import { chance, faded, laySky, lineOf, sky, smooth, TAU } from './d_kit.mjs';
+import { box, chance, faded, laySky, lineOf, sky, smooth, TAU } from './d_kit.mjs';
 import { wheel } from './d_skin.mjs';
 
 // ── the coat ──
@@ -67,9 +67,9 @@ export const lobePts = (side) => lobe(-side);
 const VEINS = [[[-8, -36], [-20, -22], [-26, 6], [-24, 42]], [[-20, -22], [-36, -30]], [[-24, -8], [-42, -4]], [[-26, 8], [-41, 18]], [[-25, 24], [-34, 38]], [[-22, -12], [-10, 0]], [[-25, 14], [-13, 26]]];
 /**
  * leaf(ctx, x, y, w, options): the thymus as a double leaf, (x, y) = its middle, w = width.
- * gold 0..1 = how much of it works (the rest is pale tallow), it fills from its veins · ember 0..1 = only its thin rim still glows
+ * gold 0..1 = how much of it works (the rest is pale tallow), it fills from its veins
  */
-export function leaf(ctx, x, y, w, { gold = 1, ember = 0, glow = 1, beat = 0 } = {}) {
+export function leaf(ctx, x, y, w, { gold = 1, glow = 1, beat = 0 } = {}) {
   const step = Math.round(clamp(gold) * 20) / 20;
   if (glow > 0) halo(ctx, x, y, w * 1.15, '#ffb84a', glow * (0.2 + 0.7 * gold), { grain: 0.35 });
   const k = (w / 100) * (1 + 0.02 * beat);
@@ -84,54 +84,61 @@ export function leaf(ctx, x, y, w, { gold = 1, ember = 0, glow = 1, beat = 0 } =
       for (const line of VEINS) lineOf(c, line.map(([vx, vy]) => [side * vx, vy]), [[2.2, kind === 'gold' ? '#fffbe4' : '#a89eb0', kind === 'gold' ? 0.95 : 0.6]], { curved: line.length > 2 });
     }
   });
-  const lay = (c, kind) => c.drawImage(picture(kind), x - 60 * k, y - 70 * k, 120 * k, 140 * k);
+  const lay = (c, kind) => c.drawImage(typeof kind === 'string' ? picture(kind) : kind, x - 60 * k, y - 70 * k, 120 * k, 140 * k);
   if (step < 1) lay(ctx, 'tallow');
-  if (step > 0) {
-    ctx.save();
-    if (step < 1) { // the gold spreads from the veins
-      ctx.beginPath();
-      for (const side of [-1, 1]) for (const line of VEINS) for (let i = 0; i < line.length; i++) for (let j = 0; j <= 4; j++) {
-        const next = line[Math.min(i + 1, line.length - 1)];
-        const [px, py] = [x + side * mix(line[i][0], next[0], j / 4) * k, y + mix(line[i][1], next[1], j / 4) * k];
-        const r = 26 * gold ** 1.3 * k;
-        ctx.moveTo(px + r, py);
-        ctx.arc(px, py, r, 0, 7);
-      }
-      ctx.clip();
-    }
-    lay(ctx, 'gold');
-    ctx.restore();
-  }
-  if (ember > 0) scaled(ctx, x, y, k, (c) => { for (const side of [-1, 1]) lineOf(c, lobe(side).concat([lobe(side)[0]]), [[9, '#ff9a34', 0.45 * ember], [3.4, '#ffb93e', ember], [1.4, '#fff6cc', ember]], { curved: true }); });
+  if (step >= 1) lay(ctx, 'gold');
+  else if (gold > 0) lay(ctx, goldUpTo(Math.round(gold * SHARES), picture));
+}
+const SHARES = 48;
+/** The golden leaf as far as the gold has spread from the veins, n of SHARES */
+const goldUpTo = (n, picture) => art(`d leaf spread ${n}`, 480, 560, (c) => {
+  scaled(c, 240, 280, 4, (q) => { for (const side of [-1, 1]) for (const line of VEINS) lineOf(q, line.map(([vx, vy]) => [side * vx, vy]), [[Math.max(0.1, 52 * (n / SHARES) ** 1.3), '#000']]); });
+  c.globalCompositeOperation = 'source-in';
+  c.drawImage(picture('gold'), 0, 0);
+});
+/** The thin rim that still glows when the rest has turned to tallow */
+function glowingRim(ctx, x, y, k, ember) {
+  halo(ctx, x, y, 90 * k, '#ff9a34', 0.35 * ember, { grain: 0.35 });
+  scaled(ctx, x, y, k, (c) => { for (const side of [-1, 1]) lineOf(c, lobe(side).concat([lobe(side)[0]]), [[9, '#ff9a34', 0.45 * ember], [3.4, '#ffb93e', ember], [1.4, '#fff6cc', ember]], { curved: true }); });
 }
 
 // ── the nave ──
 const EYEAT = [960, 470];
-const FAR = 9;
-/** Pairs of ribs as pointed arches, one behind the other */
+/** Where the ribs start on the breastbone, below it on the arch: x, y, how far they sag on their way out */
+const STARTS = [[52, 6, 40], [44, 92, 64], [42, 182, 84], [42, 272, 100], [44, 362, 112], [44, 452, 120], [40, 536, 124], [128, 642, 104], [226, 762, 78], [316, 896, 40]];
+const ARCH = [[14, 560], [62, 588], [130, 646], [228, 766], [318, 900], [380, 1060], [410, 1240]];
+/** The chest from inside: in the middle the breastbone, from it the ribs run out and around us, under it the arch stands open like a gate, the evening in all the gaps */
 const ribs = () => art('d nave', W + 480, H + 270, (c) => {
   c.translate(240, 135);
-  const depth = (d) => mix(2.5, 0.2, 1 - (1 - d) ** 1.7);
-  c.drawImage(sky('nave', EYEAT[0], EYEAT[1] + 40, 760, [[0, '#120f3c'], [0.35, '#2c2260'], [0.62, '#6a3d74'], [0.85, '#c9795f'], [1, '#ffc878']], { base: 0.05, flat: 0.9 }), -240, -135, W + 480, H + 270);
-  for (let i = FAR; i >= 0; i--) {
-    const d = i / FAR;
-    const k = depth(d);
-    const p = ([x, y]) => [EYEAT[0] + x * k, EYEAT[1] + y * k];
-    const tone = mixHex('#2a1f58', '#d98a5c', d * 0.72);
-    const lit = mixHex('#c98a7c', '#fff0c0', d);
-    if (i < FAR) { // the floor between two pairs
-      const back = depth((i + 1) / FAR);
-      const q = ([x, y]) => [EYEAT[0] + x * back, EYEAT[1] + y * back];
-      form(c, [p([-330, 262]), p([330, 262]), q([330, 262]), q([-330, 262])], mixHex('#241a52', '#c9775c', d * 0.8), fade(EYEAT[0], EYEAT[1] + 100, EYEAT[0], EYEAT[1] + 262 * k, '#ffcf8a', 0.35));
-    }
-    for (const side of [-1, 1]) {
-      const wide = 34;
-      const outer = [[side * 330, 300], [side * 384, 120], [side * 366, -80], [side * 262, -236], [side * 120, -318], [0, -342]];
-      const inner = outer.map(([x, y], n) => [x - side * wide * (n < 3 ? 1 : 0.62), y + (n < 3 ? 0 : wide * 0.95)]);
-      body(c, smooth([...outer.map((point) => p(point)).map((point, n) => (n === 0 || n === 5 ? [...point, 1] : point)), ...inner.toReversed().map((point) => p(point)).map((point, n) => (n === 0 || n === 5 ? [...point, 1] : point))]), tone, fade(...p([side * 180, 40]), ...p([side * 390, 10]), lit, 0.8));
-    }
-    if (i > 0) body(c, (q) => q.roundRect(...p([-22, -352]), 44 * k, 40 * k, 12 * k), tone, fade(...p([0, -300]), ...p([0, -352]), lit, 0.7)); // the spine at the top
+  const [cx] = EYEAT;
+  c.drawImage(sky('nave', cx, 800, 1050, [[0, '#1b1650'], [0.35, '#33276c'], [0.6, '#74447e'], [0.8, '#cf7f6a'], [0.92, '#ffc07a'], [1, '#ffe9b0']], { base: 0.04, flat: 0.95 }), -240, -135, W + 480, H + 270);
+  const floor = smooth([[-260, 1230, 1], [-260, 1010], [400, 962], [cx, 948], [1520, 962], [2180, 1010], [2180, 1230, 1]]);
+  form(c, floor, '#5a3a72', fade(cx, 930, cx, 1130, '#ffcf8a', 0.75), fade(-200, 1000, 700, 1000, '#1f1850', 0.8), fade(2120, 1000, 1220, 1000, '#1f1850', 0.8));
+  const bone = (side, points, sizes) => { // a round bone along points, sizes = half its thickness at each of them
+    const at = spline(points.map(([x, y]) => [cx + side * x, y]), 80);
+    const thick = spline(sizes.map((r, n) => [n * 100, r]), 80).map(([, r]) => r);
+    const edge = (sign) => at.map(([x, y], n) => {
+      const [from, to] = [at[Math.max(0, n - 1)], at[Math.min(at.length - 1, n + 1)]];
+      const long = Math.hypot(to[0] - from[0], to[1] - from[1]) || 1;
+      return [x - (sign * thick[n] * (to[1] - from[1])) / long, y + (sign * thick[n] * (to[0] - from[0])) / long];
+    });
+    const [one, two] = [edge(1), edge(-1)];
+    return { line: [...one, ...two.toReversed()], low: side > 0 ? one : two };
+  };
+  const paint = ({ line, low }, side) => {
+    body(c, line, '#c99aa0', fade(cx + side * 60, 700, cx + side * 760, 420, '#ffe8c4', 0.85), fade(cx + side * 1150, 200, cx + side * 420, 420, '#35246a', 0.95));
+    faded(c, 0.9, (q) => body(q, line, null, rim(line, '#4a2f6c', 9, 0.45)));
+    lineOf(c, low.slice(2, 52), [[6, '#fff3d0', 0.8]]);
+  };
+  for (const side of [-1, 1]) {
+    STARTS.forEach(([x, y, sag], i) => {
+      paint(bone(side, [[x, y], [x + 120, y + sag * 0.62], [x + 280 - 12 * i, y + sag], [600 + 6 * i, y + sag * 0.55], [820, y - 110], [1010, y - 330], [1130, y - 640]], [15, 16, 19, 24, 32, 42, 54]), side);
+    });
+    paint(bone(side, ARCH, [13, 17, 20, 22, 23, 24, 25]), side);
   }
+  const plate = smooth([[cx - 96, -140, 1], [cx - 104, -40], [cx - 74, 20], [cx - 46, 60], [cx - 50, 200], [cx - 52, 380], [cx - 44, 500], [cx - 26, 566], [cx, 626], [cx + 26, 566], [cx + 44, 500], [cx + 52, 380], [cx + 50, 200], [cx + 46, 60], [cx + 74, 20], [cx + 104, -40], [cx + 96, -140, 1]]);
+  body(c, plate, '#c99aa0', fade(cx, 660, cx, 60, '#ffe8c4', 0.9), rim(plate, '#fff3d0', 7, 0.7));
+  for (const y of [46, 160, 262, 356, 446]) lineOf(c, [[cx - 40, y], [cx, y + 7], [cx + 40, y]], [[5, '#8a5a78', 0.5]], { curved: true });
 });
 const softRibs = () => art('d nave soft', W + 480, H + 270, (c) => {
   c.drawImage(ribs(), 0, 0);
@@ -139,35 +146,33 @@ const softRibs = () => art('d nave soft', W + 480, H + 270, (c) => {
   mask.addColorStop(0, '#000');
   mask.addColorStop(1, 'rgba(0,0,0,0)');
   c.globalCompositeOperation = 'destination-in';
-  c.translate(EYEAT[0] + 240, EYEAT[1] + 135);
-  c.scale(1200, 610);
+  c.translate(EYEAT[0] + 240, EYEAT[1] + 205);
+  c.scale(1200, 675);
   c.fillStyle = mask;
   c.fillRect(-2, -2, 4, 4);
 });
 /** Where the leaf hangs, its width when you are young */
 const LEAFAT = [960, 400, 250];
 /**
- * nave(ctx, t, options): size = the leaf's share of its full width · gold, ember as in leaf() · train 0..1 = how thick the stream of cells is · crumble 0..1 = it falls to pieces · snow 0..1 = the storm
+ * nave(ctx, t, options): size = the leaf's share of its full width · gold as in leaf() · ember 0..1 = only its thin rim still glows · train 0..1 = how thick the stream of cells is · crumble 0..1 = it falls to pieces · snow 0..1 = the storm
  * sign 0..1 = the stop sign has come up · lone = null or [x, y, radius, warm 0..1], the one flake that rises
  */
 export function nave(ctx, t, { size = 1, gold = 1, ember = 0, train = 0, crumble = 0, snow = 0, sign = 1, lone = null, young = 0, small = false }) {
-  if (small) scaled(ctx, ...EYEAT, 2.6, (c) => c.drawImage(ribs(), -240 - EYEAT[0], -135 - EYEAT[1])); // seen from outside it goes on around the picture
+  if (small) form(ctx, box(-2400, -1600, 6720, 4280), '#2a1f60'); // seen from outside it goes on around the picture
   ctx.drawImage(small ? softRibs() : ribs(), -240, -135);
-  halo(ctx, EYEAT[0], EYEAT[1] + 60, 520, '#ffb45a', 0.55 * mix(0.3, 1, gold) * (0.9 + 0.1 * Math.sin(t * 1.7)), { grain: 0.4 });
+  halo(ctx, EYEAT[0], EYEAT[1], 460, '#ffb45a', 0.4 * mix(0.3, 1, gold) * (0.9 + 0.1 * Math.sin(t * 1.7)), { grain: 0.4 });
   if (snow > 0) faded(ctx, 0.55 * snow, (c) => laySky(c, sky('storm', 960, 470, 900, [[0, '#1a2466'], [0.5, '#4a5fae'], [1, '#a9b9e8']], { base: 0.1 })));
   storm(ctx, t, snow, 0);
   const [x, y, w] = LEAFAT;
-  // breastbone: the flat bone it hangs behind, and its thread
-  const bone = smooth([[x - 58, -160, 1], [x - 66, 20], [x - 38, 90], [x - 30, 170], [x, 214, 1], [x + 30, 170], [x + 38, 90], [x + 66, 20], [x + 58, -160, 1]]);
-  body(ctx, bone, '#8f5a72', fade(x, 230, x, -20, '#ffd9a0', 0.8), rim(bone, '#ffe9c0', 7, 0.7));
-  lineOf(ctx, [[x, 210], [x, y - w * size * 0.5]], [[4, '#ffd98a', 0.8]]);
+  lineOf(ctx, [[x, 22], [x, y - w * size * 0.5]], [[4, '#fff0c0', 0.9]]); // the thread it hangs by
   cells(ctx, t, train, y);
   if (crumble < 1) {
     ctx.save();
     if (crumble > 0) { ctx.beginPath(); ctx.rect(x - w, y - w + 0.06 * w + 1.16 * w * Math.min(1, crumble), 2 * w, 2.4 * w); ctx.clip(); }
-    leaf(ctx, x, y + 4 * Math.sin(t * 1.3), w * size, { gold, ember, glow: 1 - snow * 0.7, beat: Math.sin(t * 3.2) });
+    leaf(ctx, x, y + 4 * Math.sin(t * 1.3), w * size, { gold, glow: 1 - snow * 0.7, beat: Math.sin(t * 3.2) });
     ctx.restore();
   }
+  if (ember > 0) glowingRim(ctx, x, y + 4 * Math.sin(t * 1.3), (w * size) / 100, ember * (1 - 0.3 * snow * (0.5 + 0.5 * Math.sin(t * 7.3) * Math.sin(t * 3.1)))); // what is left in the storm
   if (crumble > 0) crumbs(ctx, t, crumble, size);
   if (sign > 0) stopSign(ctx, 1470, 1030 + 700 * (1 - sign), 640, 2, { side: -1, rot: 0.01 * Math.sin(t * 1.3) + 0.05 * snow * Math.sin(t * 4), t });
   you(ctx, 770, 1010, 236, { t, age: mix(60, 30, young), yaw: 2, look: 0.12, nod: 0.6 * (1 - snow), stoop: mix(0.12, 0.4, snow), l: 0.35, r: 1, top: 1, dark: 0.15, wind: snow, arms: snow > 0.5 ? { l: 'down', r: ['down', 'face', s2(clamp(snow * 2 - 1))] } : 'down' });

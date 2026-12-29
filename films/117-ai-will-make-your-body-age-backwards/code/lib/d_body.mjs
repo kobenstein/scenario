@@ -1,67 +1,182 @@
-// Station D, 5.01 to 5.03: your lying body as a land in the morning, seen from right above. A lake is its eye, golden roads run through it, and one of them stays bright: the one with the four stops.
-import { art, bk, clamp, form, H, halo, lin, memo, mix, s2, soft, spline, W } from '../../../../bausatz/index.mjs';
+// Station D, 5.01 to 5.03: you, lying in the morning sun, as a land seen from right above: silver woods for hair, a coat of wheat fields, a lake for an eye. Golden roads run through it, and one of them stays bright: the one with the four stops.
+import { art, bk, circlePts, clamp, flatLook, form, H, halo, limb, lin, LOOK, memo, mix, mixHex, prng, s2, soft, spline, trace, W } from '../../../../bausatz/index.mjs';
+import { hand, POSE } from '../../../../bausatz/hands.mjs';
 import { cart, crate, perspective, road, stopSign } from './road.mjs';
 import { body, bump, fade, relief, rim } from './signs.mjs';
 import { box, chance, faded, laySky, lineOf, on, sky, smooth, TAU } from './d_kit.mjs';
 
 // ── the land ──
-/** Limbs as [from, to, radius there, radius here, height] */
-const LIMBS = [
-  [[250, 470], [330, 470], 132, 150, 92], [[400, 470], [520, 470], 62, 66, 52], [[590, 470], [830, 470], 176, 162, 92], [[830, 470], [1040, 470], 150, 160, 74],
-  [[600, 300], [830, 246], 66, 54, 62], [[830, 246], [1060, 236], 50, 34, 48], [[1070, 236], [1140, 240], 40, 44, 30], [[600, 640], [830, 696], 66, 54, 62], [[830, 696], [1060, 706], 50, 34, 48], [[1070, 706], [1140, 700], 40, 44, 30],
-  [[1080, 396], [1420, 372], 92, 64, 74], [[1420, 372], [1730, 366], 62, 40, 56], [[1740, 360], [1800, 330], 42, 34, 60], [[1080, 546], [1420, 570], 92, 64, 74], [[1420, 570], [1730, 576], 62, 40, 56], [[1740, 582], [1800, 612], 42, 34, 60],
-];
-const limbHeight = (x, y, [[ax, ay], [bx, by], ra, rb, high]) => {
-  const [dx, dy] = [bx - ax, by - ay];
-  const u = clamp(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy));
-  const d = Math.hypot(x - ax - dx * u, y - ay - dy * u) / mix(ra, rb, u);
-  return d >= 1.25 ? 0 : high * (d < 1 ? Math.sqrt(1 - (d / 1.25) ** 2) : 0.6 * ((1.25 - d) / 0.25) ** 2);
-};
-export const EYE = [330, 406]; // the lake on the wide picture
-const EYE2 = [330, 534];
-const LAKE = [33, 33 * (360 / 280)]; // its half axes there
+export const EYE = [1016, 236]; // the lake on the wide picture
+const LAKE = [24, 24 * (360 / 280)]; // its half axes there
 export const CLOSE = 280 / LAKE[0]; // how much larger the first picture is
-const heightAt = (x, y) => {
-  let high = 0;
-  for (const limb of LIMBS) { const h = limbHeight(x, y, limb); high = Math.max(high, h) + 0.25 * Math.min(high, h) * (h > 0 ? 1 : 0); }
-  if (high > 4) high += 16 * bump(x, y, 800, 470, 300, 60) + 14 * bump(x, y, 350, 470, 46, 20) - 30 * bump(x, y, ...EYE, 52, 64) - 30 * bump(x, y, ...EYE2, 52, 64); // breastbone, nose, the hollows of the eyes
-  return high + 2.2 * Math.sin(x * 0.034 + Math.sin(y * 0.021) * 2) * Math.sin(y * 0.041 + 1);
-};
-const LAMP = { x: -260, y: -900, z: 900, reach: 2600, wrap: 0.1 };
-const SKIN = [[0, '#5a3f7e', 0], [0.03, '#5a3f7e', 0], [0.05, '#5f4384', 1], [0.26, '#9a5f80', 1], [0.46, '#dc9478', 1], [0.68, '#fbc88c', 1], [0.92, '#fff3cc', 1]];
-const MIST = [[0, '#6a5aa4'], [0.35, '#9d82ba'], [0.65, '#d9a9b8'], [0.88, '#f6cfae'], [1, '#ffe9c6']];
-/** The outline of a limb, always turned the same way round, so that several make one shape */
-function capsule(c, [[ax, ay], [bx, by], ra, rb], size) {
-  const turn = Math.atan2(by - ay, bx - ax);
-  c.moveTo(ax + ra * size * Math.cos(turn + Math.PI / 2), ay + ra * size * Math.sin(turn + Math.PI / 2));
-  c.arc(ax, ay, ra * size, turn + Math.PI / 2, turn + Math.PI * 1.5);
-  c.arc(bx, by, rb * size, turn - Math.PI / 2, turn + Math.PI / 2);
-  c.closePath();
+/** Morning sun from the upper right: every shape has its bright side there, every shadow falls to the lower left */
+const FACE = [[1040, 84], [1068, 138], [1080, 186], [1077, 216], [1092, 250], [1120, 284, 1], [1110, 300], [1086, 306, 1], [1100, 322], [1101, 336], [1084, 342, 1], [1097, 352], [1094, 368], [1079, 378], [1086, 402], [1072, 430], [1034, 444], [980, 432], [900, 440], [820, 300], [880, 120]];
+const NECK = [[880, 390, 1], [1010, 420, 1], [1012, 470], [1050, 540, 1], [840, 560, 1], [882, 480]];
+const HAIR = [[1074, 150, 1], [1056, 84], [990, 38], [896, 22], [800, 58], [738, 146], [716, 268], [716, 380], [738, 462, 1], [800, 478], [880, 466], [926, 440, 1], [934, 380], [930, 316], [944, 244], [976, 188], [1026, 164]];
+const COAT = [[846, 520], [720, 536], [652, 590], [664, 700], [694, 800], [676, 940], [640, 1240, 1], [1300, 1240, 1], [1258, 940], [1232, 800], [1262, 700], [1282, 590], [1206, 534], [1070, 512]];
+const SLEEVES = [[[724, 602], [560, 686], [420, 762], [322, 822]], [[1212, 600], [1380, 648], [1548, 628], [1684, 560]]].map((points) => limb(points, [80, 74, 66, 58]));
+const COLLAR = [[[900, 470], [828, 500], [790, 560], [846, 612], [930, 606], [962, 640, 1], [958, 560], [920, 512]], [[1020, 466], [1096, 500], [1134, 560], [1082, 612], [1000, 604], [962, 640, 1], [962, 560], [994, 512]]];
+const HANDS = [{ x: 262, y: 860, size: 236, roll: -124, side: 'left', elbow: [420, 762] }, { x: 1748, y: 522, size: 236, roll: 58, side: 'right', elbow: [1548, 628] }];
+const landHand = (c, { x, y, ...more }, look) => hand(c, x, y, more.size, { pose: POSE.relaxed, look, sleeve: false, yaw: 180, lines: 0, l: 0.1, r: 1, top: 0.8, shade: 0.6, ...more });
+const SUNNY = (box4, lit, dark, amount = 0.85) => { const [x0, y0, x1, y1] = box4; return [fade(x1, y0, mix(x1, x0, 0.62), mix(y0, y1, 0.62), lit, amount), fade(x0, y1, mix(x0, x1, 0.5), mix(y1, y0, 0.5), dark, amount * 0.85)]; };
+/** A field inside whatever is clipped: outline, tone, direction of its furrows in rad, distance between them */
+function field(c, points, tone, turn, gap, { ink = '#a8601c', light = '#ffe9a0', bow = 0.12, alpha = 1 } = {}) {
+  const [xs, ys] = [points.map(([x]) => x), points.map(([, y]) => y)];
+  const [cx, cy] = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
+  const far = Math.hypot(Math.max(...xs) - cx, Math.max(...ys) - cy) + 20;
+  faded(c, alpha, (q) => {
+    q.save();
+    q.beginPath();
+    smooth(points)(q);
+    q.clip();
+    if (tone) { q.fillStyle = tone; q.fillRect(cx - far, cy - far, 2 * far, 2 * far); }
+    q.translate(cx, cy);
+    q.rotate(turn);
+    q.lineWidth = gap * 0.3;
+    for (let y = -far; y < far; y += gap) for (const [dy, colour, strength] of [[0, ink, 0.42], [gap * 0.34, light, 0.5]]) {
+      q.strokeStyle = colour;
+      q.globalAlpha = strength * alpha;
+      q.beginPath();
+      q.moveTo(-far, y + dy);
+      q.quadraticCurveTo(0, y + dy + far * bow, far, y + dy);
+      q.stroke();
+    }
+    q.restore();
+  });
 }
-/** The body out of the morning mist, with its long shadow */
-const land = (c) => {
-  laySky(c, sky('body mist', 160, 120, 1500, MIST, { base: 0.05, flat: 0.8 }));
-  c.drawImage(soft('d body shadow', W, H, (q) => {
-    q.lineCap = 'round';
-    q.strokeStyle = '#3d2c78';
-    for (const [[ax, ay], [bx, by], ra, rb] of LIMBS) { q.lineWidth = (ra + rb) * 1.05; q.beginPath(); q.moveTo(ax, ay); q.lineTo(bx, by); q.stroke(); }
-  }, 26, 4), 34, 62, W, H);
+/** A tree from above: a round crown with its long shadow */
+function tree(c, x, y, r, tone = '#54539a', lit = '#ffd9a4') {
+  form(c, (q) => q.ellipse(x - r * 0.95, y + r * 0.95, r * 1.5, r * 0.8, -0.78, 0, 7), 'rgba(48,30,100,.38)');
+  form(c, circlePts(x, y, r, 14).map(([px, py], i) => [mix(x, px, i % 2 ? 0.84 : 1.06), mix(y, py, i % 2 ? 0.84 : 1.06)]), tone);
+  form(c, (q) => q.arc(x + r * 0.26, y - r * 0.28, r * 0.5, 0, 7), lit);
+}
+/** Trees along a line, `gap` px apart */
+const hedge = (c, line, gap, r, seed, tone, lit) => { const random = prng(seed); const points = spline(line, 40); for (let i = 0; i < points.length - 1; i++) { const [[ax, ay], [bx, by]] = [points[i], points[i + 1]]; const count = Math.max(1, Math.round(Math.hypot(bx - ax, by - ay) / gap)); for (let k = 0; k < count; k++) if (random() > 0.22) tree(c, mix(ax, bx, k / count) + 4 * random(), mix(ay, by, k / count) + 4 * random(), r * (0.7 + 0.6 * random()), tone, lit); } };
+/** The lashes: firs that lean away from the lake, the same ones from close by and from far away. Units: half axes of the lake */
+function lashes(c, x, y, rx, ry) {
+  const random = prng(33);
+  for (let i = 0; i < 23; i++) {
+    const a = mix(-3.0, 0.05, i / 22) + 0.05 * (random() - 0.5);
+    const [fx, fy] = [x + rx * 1.1 * Math.cos(a), y + ry * 1.08 * Math.sin(a)];
+    const high = rx * (0.3 + 0.24 * Math.sin(Math.PI * (i / 22))) * (0.8 + 0.4 * random());
+    const lean = a * 0.8 - 0.31;
+    const at = (along, aside) => [fx + high * (along * Math.cos(lean) - aside * Math.sin(lean)), fy + high * (along * Math.sin(lean) + aside * Math.cos(lean))];
+    const half = [[0, 0.03], [0.1, 0.03], [0.1, 0.2], [0.42, 0.08], [0.38, 0.15], [0.7, 0.05], [0.67, 0.1], [1, 0]];
+    form(c, [at(0, 0.06), at(0, -0.06), [fx - high * 0.75, fy + high * 0.6]], 'rgba(60,30,96,.35)');
+    body(c, [...half.map(([u, v]) => at(u, v)), ...half.toReversed().map(([u, v]) => at(u, -v))], '#3a2f74', fade(...at(0.6, 0.3), ...at(0.2, -0.1), '#d98f86', 0.75));
+  }
+}
+/** Lowland in the morning mist: pale fields, a river, small woods */
+const lowland = () => art('d lowland', W + 240, H + 240, (c) => {
+  c.translate(120, 120);
+  laySky(c, sky('lowland', 1760, 60, 1900, [[0, '#4f4794'], [0.3, '#7668b0'], [0.55, '#a88cc4'], [0.78, '#dcaec0'], [0.93, '#f8d0b0'], [1, '#ffe9c4']], { base: 0.05, flat: 0.75 }));
+  const random = prng(71);
+  for (let i = 0; i < 26; i++) {
+    const [x, y, w, h, turn] = [-60 + 340 * (i % 7) + 90 * random(), -60 + 320 * Math.floor(i / 7) + 90 * random(), 130 + 90 * random(), 90 + 60 * random(), random() * 3];
+    field(c, [[x - w, y - h * 0.6], [x + w * 0.2, y - h], [x + w, y - h * 0.2], [x + w * 0.7, y + h], [x - w * 0.6, y + h * 0.7]], ['#c9a6d2', '#8d86c6', '#e6b8b8', '#7f9ac0'][i % 4], turn, 15, { ink: '#5a4c98', light: '#ffe8dc', alpha: 0.3 });
+  }
+  const river = [[2080, 760], [1820, 800], [1640, 900], [1480, 880], [1400, 1000], [1440, 1240]];
+  lineOf(c, river, [[54, '#ffe6d4', 0.3], [38, '#6f8fcc', 0.9], [12, '#dfeaff', 0.75]], { curved: true });
+  lineOf(c, [[-160, 640], [60, 610], [180, 690], [120, 800], [-160, 900]], [[40, '#ffe6d4', 0.3], [26, '#6f8fcc', 0.9], [8, '#dfeaff', 0.7]], { curved: true });
+  for (let i = 0; i < 190; i++) { const wood = i % 9; const [wx, wy] = [[90, 130], [420, 90], [560, 480], [120, 1000], [480, 1010], [1300, 170], [1820, 240], [1840, 960], [1560, 380]][wood]; tree(c, wx + 190 * (random() - 0.5) * (0.4 + random()), wy + 130 * (random() - 0.5) * (0.4 + random()), 7 + 7 * random(), '#5d57a4', '#f3c6b0'); }
+  for (let i = 0; i < 9; i++) { const [x, y] = [[1340, 300], [1372, 318], [1350, 340], [1700, 880], [1730, 902], [470, 190], [500, 176], [420, 600], [300, 1040]][i]; form(c, [[x - 20, y + 8], [x - 8, y - 4], [x + 4, y + 14], [x - 30, y + 30]], 'rgba(48,30,100,.4)'); form(c, box(x - 9, y - 8, 18, 16), '#f0dcd0'); form(c, box(x, y - 8, 9, 16), '#d98a6a'); }
+});
+/** You, lying in the morning, as a land: silver woods for hair, a coat of wheat fields, brown hills for skin */
+function figure(c) {
+  const skin = ['#b0714f', '#ffd3a0', '#5d3560'];
+  const gold = ['#e8a527', '#fff0ae', '#9a4f24'];
+  const look = LOOK.yellow;
+  for (const one of HANDS) landHand(c, one, look);
+  // sleeves, terrace after terrace
+  SLEEVES.forEach((sleeve, i) => {
+    const [xs, ys] = [sleeve.map(([x]) => x), sleeve.map(([, y]) => y)];
+    const at = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    body(c, sleeve, gold[0], ...SUNNY(at, gold[1], gold[2]));
+    c.save();
+    c.beginPath();
+    trace(c, sleeve);
+    c.clip();
+    const cuts = i ? [[1240, 1.2], [1390, 1.38], [1520, 1.72], [1640, 2.0]] : [[690, 2.1], [570, 2.06], [440, 2.08], [350, 2.12]];
+    cuts.slice(0, 3).forEach(([x, turn], k) => { const y = i ? [612, 648, 634][k] : [620, 682, 750][k]; field(c, [[x - 70, y - 100], [x + 80, y - 110], [x + 90, y + 100], [x - 80, y + 110]], k % 2 ? '#f6c04a' : null, turn, 13, { alpha: 0.62, bow: 0.1 }); });
+    c.restore();
+    body(c, sleeve, null, rim(sleeve, '#fff6cc', 9, 0.5), fade(at[0], at[3], mix(at[0], at[2], 0.42), mix(at[3], at[1], 0.42), gold[2], 0.6));
+  });
+  // the coat, field beside field
+  body(c, smooth(COAT), gold[0], fade(1290, 480, 1000, 760, gold[1], 0.9), fade(640, 1120, 900, 820, gold[2], 0.75));
   c.save();
   c.beginPath();
-  for (const limb of LIMBS) capsule(c, limb, 1.06);
+  smooth(COAT)(c);
   c.clip();
-  relief(c, 'd body land', [-120, -120, W + 240, H + 240], heightAt, LAMP, SKIN, { soft: 0, grain: 0.26, seed: 3, tone: (value, x, y) => { const high = heightAt(x, y); return Math.max(0.06, value * 1.42 - 0.12) * mix(0.45, 1, clamp((high - 6) / 26)); } });
+  field(c, [[640, 560], [850, 520], [930, 640], [880, 760], [660, 780]], '#f4bd46', 0.5, 15, { alpha: 0.8 });
+  field(c, [[660, 790], [880, 770], [930, 900], [860, 1000], [620, 960]], '#d98f2a', -0.35, 17, { alpha: 0.7, bow: -0.1 });
+  field(c, [[600, 980], [860, 1010], [930, 940], [930, 1240], [600, 1240]], '#eeb23c', 1.0, 16, { alpha: 0.7 });
+  field(c, [[1000, 640], [1100, 520], [1300, 560], [1270, 740], [1010, 780]], '#ffd368', -0.5, 15, { alpha: 0.75 });
+  field(c, [[1010, 800], [1250, 760], [1270, 930], [1130, 990], [1000, 930]], '#eeb23c', 0.32, 17, { alpha: 0.7, bow: -0.1 });
+  field(c, [[1000, 960], [1130, 1010], [1300, 960], [1330, 1240], [1000, 1240]], '#f7c654', -1.0, 16, { alpha: 0.7 });
   c.restore();
-  const seeds = chance(47, 900);
-  const woods = Array.from({ length: 230 }, (_, i) => (i < 110 ? [118 + 200 * seeds[i * 3], 330 + 290 * seeds[i * 3 + 1]] : [560 + 1200 * seeds[i * 3], 210 + 540 * seeds[i * 3 + 1]])).filter(([x, y], i) => heightAt(x, y) > 40 && (i < 110 ? x < 262 : Math.sin(x * 0.012) * Math.sin(y * 0.02 + 1) > 0.25)).toSorted((a, b) => a[1] - b[1]);
-  for (const [x, y] of woods) { // the woods, on the head they are its hair
-    form(c, [[x - 5, y], [x + 5, y], [x + 17, y + 13]], 'rgba(56,34,104,.6)');
-    form(c, [[x - 7, y], [x, y - 22], [x + 7, y]], '#4d4a8e', fade(x - 7, y - 16, x + 4, y, '#f0b58c', 0.7));
+  body(c, smooth(COAT), null, fade(640, 1140, 930, 780, gold[2], 0.55), fade(1300, 520, 1060, 760, '#fff3c0', 0.5), rim(smooth(COAT), '#fff6cc', 10, 0.55));
+  lineOf(c, [[962, 640], [966, 800], [958, 960], [966, 1200]], [[26, '#9a4f24', 0.35], [18, '#f9d47c', 1], [5, '#fffbe0', 0.8]], { curved: true }); // the hem down the middle, a pale lane
+  hedge(c, [[668, 786], [780, 772], [900, 764]], 17, 6.5, 4);
+  hedge(c, [[1018, 790], [1140, 768], [1250, 752]], 17, 6.5, 5);
+  hedge(c, [[640, 972], [780, 1000], [900, 990]], 17, 6.5, 6);
+  hedge(c, [[1010, 944], [1130, 1000], [1270, 950]], 17, 6.5, 7);
+  hedge(c, [[668, 610], [676, 700], [692, 780]], 16, 6, 8);
+  hedge(c, [[1266, 610], [1256, 700], [1238, 780]], 16, 6, 9);
+  for (const y of [860, 1030]) { // round fields for buttons
+    const [x, r] = [1012, 33];
+    form(c, (q) => q.arc(x - 9, y + 9, r, 0, 7), 'rgba(110,50,30,.4)');
+    body(c, (q) => q.arc(x, y, r, 0, 7), '#8a4a34', fade(x + r, y - r, x - r * 0.2, y + r * 0.2, '#ffcf96', 0.85), rim((q) => q.arc(x, y, r, 0, 7), '#ffe3b4', 4, 0.8));
+    for (const k of [0.35, 0.68]) lineOf(c, circlePts(x, y, r * k, 40).concat([[x, y - r * k]]), [[1.8, '#5a2a30', 0.55]]);
   }
-};
+  // neck, face, collar
+  const neck = smooth(NECK);
+  body(c, neck, skin[0], fade(1050, 500, 960, 540, skin[1], 0.5), fade(930, 400, 1010, 520, skin[2], 0.95));
+  const face = smooth(FACE);
+  body(c, face, skin[0], fade(1130, 150, 960, 330, skin[1], 0.95), fade(900, 450, 1030, 330, skin[2], 0.7), rim((q) => smooth(FACE.slice(0, 20), { close: false })(q), '#fff0cc', 7, 0.8, { open: true }));
+  body(c, (q) => q.ellipse(1020, 338, 50, 34, -0.2, 0, 7), null, fade(1062, 306, 990, 356, '#f08f7c', 0.6)); // the cheek, a meadow in bloom
+  lineOf(c, [[1090, 341], [1066, 344], [1050, 338]], [[4, '#7a3a52', 0.85]], { curved: true });
+  lineOf(c, [[1010, 176], [1034, 158], [1064, 164]], [[11, '#5a55a0', 0.95], [4, '#c4c8f0', 0.7]], { curved: true }); // the brow
+  for (const [i, side] of COLLAR.entries()) { const path = smooth(side); form(c, side.map(([x, y]) => [x - 12, y + 14]), 'rgba(110,50,30,.35)'); body(c, path, i ? '#f6bd44' : '#dd9826', fade(i ? 1140 : 930, 470, i ? 1000 : 850, 600, '#fff3b8', 0.85), fade(i ? 960 : 790, 640, i ? 1040 : 860, 540, gold[2], 0.7), rim(path, '#fff6cc', 7, 0.7)); }
+  // the silver woods
+  const hair = smooth(HAIR);
+  form(c, HAIR.map(([x, y]) => [x - 10, y + 16]).filter(([, y]) => y > 200), 'rgba(48,30,100,.35)');
+  body(c, hair, '#7d8cc8', fade(1070, 30, 860, 260, '#f4efff', 0.9), fade(716, 480, 850, 250, '#3f3f92', 0.85));
+  c.save();
+  c.beginPath();
+  hair(c);
+  c.clip();
+  const random = prng(19);
+  const crowns = [];
+  for (let strand = 0; strand < 40; strand++) for (let i = 0; i < 46; i++) { // rows of trees along the strands, from the parting down
+    const [v, u] = [-0.2 + strand / 26, i / 45];
+    const x = mix(1070 - 30 * u, 960 - 246 * Math.sin(Math.PI * 0.5 * u ** 0.7), v) - (1 - v) * 130 * u ** 0.8 + 7 * (random() - 0.5);
+    const y = mix(152 + 320 * u ** 1.5, 24 + 456 * u ** 1.25, v) + 7 * (random() - 0.5);
+    crowns.push([x, y, 6 + 4.6 * random()]);
+  }
+  for (const [x, y, r] of crowns.toSorted((a, b) => a[1] - b[1])) { const bright = clamp((x - 716) / 360 + (260 - y) / 700); form(c, (q) => q.arc(x - r * 0.7, y + r * 0.7, r, 0, 7), 'rgba(46,40,120,.4)'); form(c, (q) => q.arc(x, y, r, 0, 7), mixHex('#5b64b0', '#b6bfe8', Math.round(bright * 12) / 12)); form(c, (q) => q.arc(x + r * 0.3, y - r * 0.32, r * 0.5, 0, 7), mixHex('#97a0dc', '#fffaf0', Math.round(bright * 12) / 12)); }
+  c.restore();
+  lashes(c, ...EYE, ...LAKE);
+}
+/** Outline of all of it, for its shadow */
+const whole = (c) => { for (const path of [smooth(FACE), smooth(NECK), smooth(HAIR), smooth(COAT)]) { c.beginPath(); path(c); c.fill(); } for (const sleeve of SLEEVES) { c.beginPath(); trace(c, sleeve); c.fill(); } for (const one of HANDS) landHand(c, one, flatLook('#35246e')); };
+const land = () => art('d body land', W + 240, H + 240, (c) => {
+  c.drawImage(lowland(), 0, 0);
+  c.translate(120, 120);
+  faded(c, 0.62, (q) => q.drawImage(soft('d body shadow', W, H, (p) => { p.fillStyle = '#35246e'; whole(p); }, 18, 3), -34, 40, W, H));
+  figure(c);
+});
+/** The head once more, painted large, for the way out of the lake */
+const HEADBOX = [740, 40, 460, 420];
+const headLand = () => art('d head land', HEADBOX[2], HEADBOX[3], (c) => { c.translate(-HEADBOX[0], -HEADBOX[1]); c.drawImage(lowland(), -120, -120); figure(c); }, 4);
+/** Shreds of mist that drift over the land, their shadows below them */
+function mist(ctx, t, amount) {
+  if (amount <= 0) return;
+  const puff = soft('d mist', 620, 260, (c) => { c.fillStyle = '#fff3e6'; for (const [x, y, rx, ry] of [[200, 140, 130, 34], [330, 120, 150, 42], [440, 150, 110, 28], [280, 165, 170, 24]]) { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); c.fill(); } }, 34, 3);
+  [[-60, 930, 1.5, 0.5, 90], [1500, 850, 1.3, 0.5, -70], [1300, -40, 1.2, 0.5, 80], [-120, -60, 1.3, 0.34, 60]].forEach(([x, y, k, alpha, far]) => faded(ctx, amount * alpha, (c) => c.drawImage(puff, x + far * Math.sin(t * 0.22), y, 620 * k, 260 * k)));
+}
 
 // ── its roads ──
-export const GATE = [170, 850];
+export const GATE = [170, 420];
 /** `count` points at equal distances along an open line */
 const evenly = (line, count) => {
   const far = [0];
@@ -74,15 +189,18 @@ const evenly = (line, count) => {
   });
 };
 const route = (...points) => spline(points, 60);
+/** Takes the corners out of a line, its ends stay */
+const softened = (line, times) => Array.from({ length: times }).reduce((points) => points.map((point, i) => (i && i < points.length - 1 ? point.map((value, axis) => (points[i - 1][axis] + 2 * value + points[i + 1][axis]) / 4) : point)), line);
 /** The one road from the gate past the eye, the hand, the chest to the arm, 121 points */
-const ROUTE = memo('d route', () => evenly(spline([GATE, [262, 700], [224, 560], [286, 486], [420, 396], [560, 330], [760, 262], [960, 238], [1090, 262], [1040, 350], [880, 400], [730, 440], [640, 520], [660, 610], [760, 676], [930, 700]], 40), 121));
+const ROUTE = memo('d route', () => evenly(softened(spline([[176, 500], [180, 410], [250, 320], [420, 292], [600, 330], [760, 362], [880, 356], [970, 300], [1004, 330], [990, 400], [950, 474], [860, 548], [724, 600], [560, 688], [420, 764], [318, 830], [330, 900], [470, 910], [620, 830], [770, 752], [962, 716], [1120, 660], [1250, 616], [1380, 646], [1470, 640]], 400), 160), 121));
 const SIGN = 216;
-const PLACES = [[250, 520], [1090, 262], [724, 444], [930, 700]]; // foot of the four signs
+const PLACES = [[966, 306], [330, 838], [962, 716], [1470, 640]]; // foot of the four signs
 const VEINS = memo('d veins', () => [
-  route([420, 396], [430, 470], [560, 470], [730, 440]), route([730, 440], [860, 470], [1000, 450], [1110, 400], [1400, 372], [1600, 366], [1770, 350]), route([860, 470], [1000, 500], [1110, 546], [1400, 572], [1600, 576], [1770, 596]),
-  route([560, 470], [560, 560], [600, 640], [760, 676]), route([930, 700], [1040, 706], [1130, 700]), route([560, 330], [620, 400], [724, 444]), route([1180, 392], [1240, 430], [1330, 400]), route([1200, 556], [1270, 520], [1360, 556]), route([800, 460], [830, 380], [900, 400]), route([800, 462], [860, 560], [960, 560]), route([286, 486], [330, 560], [420, 520]),
+  route([960, 470], [958, 580], [962, 716]), route([962, 716], [966, 860], [950, 1000], [966, 1200]), route([1470, 640], [1580, 612], [1690, 556], [1770, 500]),
+  route([1120, 660], [1150, 780], [1120, 900], [1180, 1040], [1160, 1200]), route([770, 752], [800, 860], [770, 980], [820, 1090], [800, 1200]), route([770, 364], [778, 280], [830, 190], [930, 120]),
+  route([966, 860], [1060, 880], [1200, 850]), route([950, 1000], [880, 1030], [720, 1060]), route([860, 548], [780, 640], [790, 700]), route([1250, 616], [1200, 560], [1090, 545]),
 ]);
-const shine = (c, line, amount, wide) => faded(c, amount, (q) => lineOf(q, line, [[wide * 3.4, '#ff9a34', 0.2], [wide * 1.5, '#8a4326', 0.55], [wide, '#ffbf4a', 1], [wide * 0.36, '#fffbe0', 1]]));
+const shine = (c, line, amount, wide) => faded(c, amount, (q) => lineOf(q, line, [[wide * 3.4, '#ff9a34', 0.2], [wide * 1.5, '#8a4326', 0.55], [wide, '#ffbf4a', 1], [wide * 0.36, '#fffbe0', 1]], { curved: true }));
 
 /** The gate at the edge of the land, (x, y) = middle of its foot, h px high */
 export function gate(ctx, x, y, h, open = 1) {
@@ -98,10 +216,9 @@ export function gate(ctx, x, y, h, open = 1) {
 function lake(ctx, t, x, y, rx, ry, { fine = 0 } = {}) {
   const water = (c) => c.ellipse(x, y, rx, ry, 0, 0, 7);
   body(ctx, (c) => c.ellipse(x, y, rx * 1.075, ry * 1.06, 0, 0, 7), '#ffe9b4', rim((c) => c.ellipse(x, y, rx * 1.075, ry * 1.06, 0, 0, 7), '#c9784e', rx * 0.05, 0.7));
-  body(ctx, water, '#4f7fb4', fade(x - rx, y - ry, x + rx * 0.2, y + ry * 0.2, '#ffd9b0', 0.85), fade(x + rx, y + ry, x - rx * 0.1, y, '#2a3c84', 0.85), rim(water, '#1f2f70', rx * 0.09, 0.6));
-  const iris = [x + rx * 0.02, y + ry * 0.02, rx * 0.56];
-  body(ctx, (c) => c.arc(...iris, 0, 7), '#e0a03c', fade(iris[0] - iris[2], iris[1] - iris[2], iris[0], iris[1], '#fff0b4', 0.9), fade(iris[0] + iris[2], iris[1] + iris[2], iris[0], iris[1], '#a5522a', 0.8));
-  form(ctx, (c) => c.arc(iris[0], iris[1], iris[2] * 0.42, 0, 7), '#231a55', fade(iris[0] - iris[2] * 0.4, iris[1] - iris[2] * 0.4, iris[0], iris[1], '#7a5aa8', 0.7));
+  body(ctx, water, '#4f7fb4', fade(x + rx, y - ry, x - rx * 0.1, y + ry * 0.2, '#d8e6ff', 0.85), fade(x - rx, y + ry, x + rx * 0.1, y, '#2a3c84', 0.85), rim(water, '#1f2f70', rx * 0.09, 0.6));
+  form(ctx, (c) => c.ellipse(x + rx * 0.04, y + ry * 0.04, rx * 0.5, ry * 0.5, 0, 0, 7), null, fade(x - rx * 0.5, y + ry * 0.5, x + rx * 0.3, y - ry * 0.3, '#1d2a6c', 0.9)); // where it is deep
+  form(ctx, (c) => c.ellipse(x + rx * 0.36, y - ry * 0.42, rx * 0.2, ry * 0.13, -0.5, 0, 7), '#fffaf0'); // the sun in it
   if (fine <= 0) return;
   ctx.save();
   ctx.beginPath();
@@ -118,18 +235,13 @@ function lake(ctx, t, x, y, rx, ry, { fine = 0 } = {}) {
   }
   ctx.restore();
 }
-const SHORE = SKIN.slice(2).map(([at, colour], i) => [i ? at : 0, colour]);
-/** The shore from close by: slopes, and pines like lashes all around */
+const SHORE = [[0, '#6b3f66'], [0.26, '#8f5560'], [0.46, '#b87552'], [0.68, '#e0a272'], [0.86, '#ffd3a0'], [1, '#fff0cc']];
+/** The shore from close by: brown slopes, and firs like lashes above it */
 const shore = () => art('d shore', W + 240, H + 240, (c) => {
   c.translate(120, 120);
   const [cx, cy] = [960, 450];
-  relief(c, 'd shore land', [-120, -120, W + 240, H + 240], (x, y) => { const d = Math.hypot((x - cx) / 280, (y - cy) / 360); const a = Math.atan2(y - cy, x - cx); return 190 * Math.exp(-(((d - 1.95) / 0.78) ** 2)) + 20 * Math.sin(a * 11 + d * 1.8) * clamp(d - 1) * clamp(2.6 - d) + 60 * bump(x, y, 1720, 300, 420, 380) + 50 * bump(x, y, 200, 860, 460, 340) + 7 * Math.sin(x * 0.012 + Math.sin(y * 0.01) * 2); }, { x: 100, y: -700, z: 1050, reach: 2400, wrap: 0.1 }, SHORE, { soft: 0, grain: 0.3, seed: 9, tone: (value) => value * 1.3 });
-  const seeds = chance(61, 600);
-  const pines = Array.from({ length: 150 }, (_, i) => { const a = seeds[i * 4] * TAU; const d = 1.13 + 0.75 * seeds[i * 4 + 1] ** 2; return [cx + 280 * d * Math.cos(a), cy + 360 * d * Math.sin(a), 26 + 40 * seeds[i * 4 + 2]]; }).toSorted((a, b) => a[1] - b[1]);
-  for (const [x, y, h] of pines) { // from above, long shadows away from the sun
-    form(c, [[x - h * 0.2, y], [x + h * 0.2, y - h * 0.1], [x + h * 1.5, y + h * 1.2]], 'rgba(50,28,92,.55)');
-    body(c, Array.from({ length: 16 }, (_, k) => { const r = h * (k % 2 ? 0.26 : 0.5); return [x + r * Math.cos((k / 16) * TAU), y + r * Math.sin((k / 16) * TAU)]; }), '#4d4a86', fade(x - h * 0.5, y - h * 0.5, x + h * 0.1, y + h * 0.1, '#ffcf96', 0.9));
-  }
+  relief(c, 'd shore land', [-120, -120, W + 240, H + 240], (x, y) => { const d = Math.hypot((x - cx) / 280, (y - cy) / 360); const a = Math.atan2(y - cy, x - cx); return 150 * Math.exp(-(((d - 1.95) / 0.78) ** 2)) + 12 * Math.sin(a * 5 + d * 1.8) * clamp(d - 1) * clamp(2.6 - d) + 60 * bump(x, y, 1720, 300, 420, 380) + 50 * bump(x, y, 200, 860, 460, 340) + 6 * Math.sin(x * 0.012 + Math.sin(y * 0.01) * 2); }, { x: 1800, y: -700, z: 1050, reach: 2600, wrap: 0.14 }, SHORE, { soft: 0, grain: 0.3, seed: 9, tone: (value) => value * 1.3 });
+  lashes(c, cx, cy, 280, 360);
   const mask = c.createRadialGradient(0, 0, 0.62, 0, 0, 1.02); // its rim runs out into the wide picture
   mask.addColorStop(0, '#000');
   mask.addColorStop(1, 'rgba(0,0,0,0)');
@@ -147,7 +259,9 @@ export const landCam = (near01) => { const s = Math.exp(Math.log(CLOSE) * near01
  * signs(i) 0..1.1 · main 1 … 0 = that one road goes, somebody else draws it
  */
 export function bodyLand(ctx, t, { near01, veins, one, crates, roll, signs, main = 1 }) {
-  if (near01 < 1) land(ctx);
+  if (near01 < 1) ctx.drawImage(land(), -120, -120);
+  const sharp = s2(lin(0.12, 0.3, near01));
+  if (sharp > 0 && near01 < 1) faded(ctx, sharp, (c) => c.drawImage(headLand(), ...HEADBOX));
   const nearer = s2(lin(0.7, 0.93, near01));
   if (nearer > 0) faded(ctx, nearer, (c) => c.drawImage(shore(), EYE[0] - 1080 / CLOSE, EYE[1] - 570 / CLOSE, (W + 240) / CLOSE, (H + 240) / CLOSE));
   const grown = Math.round(veins * 100) / 100;
@@ -155,11 +269,11 @@ export function bodyLand(ctx, t, { near01, veins, one, crates, roll, signs, main
     VEINS.forEach((line, i) => shine(ctx, line.slice(0, Math.max(2, Math.ceil(line.length * clamp(grown * 2 - 0.09 * i)))), clamp(veins * 3 - 0.2 * i) * mix(0.95, 0.16, one), 6));
     if (main > 0) shine(ctx, ROUTE.slice(0, Math.max(2, Math.round(121 * s2(clamp(veins * 1.4))))), main, mix(7, 17, one));
   }
-  lake(ctx, t, ...EYE2, ...LAKE);
   lake(ctx, t, ...EYE, ...LAKE, { fine: near01 });
+  mist(ctx, t, 1 - s2(lin(0, 0.4, near01)));
   if (crates > 0) faded(ctx, clamp(crates * 3), (c) => {
     gate(c, GATE[0], GATE[1] + 30, 170, s2(crates));
-    [[-40, 40, 70], [40, 56, 70], [2, -18, 70]].forEach(([dx, dy, w], i) => crate(c, GATE[0] + dx + 210, GATE[1] + dy - 260 * (1 - bk(clamp(crates * 1.6 - i * 0.28))), w, { on: 0.6 }));
+    [[-40, 40, 70], [40, 56, 70], [2, -18, 70]].forEach(([dx, dy, w], i) => crate(c, GATE[0] + dx + 176, GATE[1] + dy - 260 * (1 - bk(clamp(crates * 1.6 - i * 0.28))), w, { on: 0.6 }));
   });
   for (let i = 0; i < 3; i++) { // the first ones roll off
     const u = roll(i);
@@ -173,14 +287,12 @@ export function bodyLand(ctx, t, { near01, veins, one, crates, roll, signs, main
 }
 
 // ── 5.03 · the same road from the ground ──
-export const SPINE = perspective({ x: 700, y: 1130, half: 560 }, { x: 1120, y: 470, half: 5 }, [[0.62, 250], [0.3, -520], [0.12, 420]], 60);
+const SPINE = perspective({ x: 700, y: 1130, half: 560 }, { x: 1120, y: 470, half: 5 }, [[0.62, 250], [0.3, -520], [0.12, 420]], 60);
 /** Foot and height of the four signs there */
 export const ROADSIDE = [[1530, 1010, 900], [660, 700, 390], [1010, 560, 150], [1312, 448, 74]];
-/** The route on the wide picture as a spine of 61 points from its end back to the gate, for the way down to the road */
-export const routeSpine = () => Array.from({ length: 61 }, (_, i) => { const [x, y] = ROUTE[120 - i * 2]; return [x, y, 9]; });
 export const signOnLand = (i) => [...PLACES[i], SIGN];
 /** Hills and mountains of the body in the morning. sink = px everything lies lower on its way in */
-export function roadLand(ctx, t, { spine = SPINE, signs = ROADSIDE, go = 0, sink = 0 } = {}) {
+export function roadLand(ctx, t, { signs = ROADSIDE, go = 0, sink = 0 } = {}) {
   laySky(ctx, sky('road morning', 1180, 430, 1100, [[0, '#6d64a8'], [0.35, '#a98ab4'], [0.62, '#f0ae98'], [0.85, '#ffdca4'], [1, '#fff6da']], { base: 0.1, flat: 0.6 }));
   halo(ctx, 1120, 430 + sink * 0.4, 620, '#fff0bc', 0.75, { grain: 0.35 });
   const range = (points, tone, lit, dark, y0) => form(ctx, smooth([[-160, 1240, 1], ...points.map(([x, y]) => [x, y + sink]), [2080, 1240, 1]]), tone, fade(1120, y0 - 160, 700, y0 + 240, lit, 0.85), fade(-100, y0 + 300, 500, y0, dark, 0.6));
@@ -190,7 +302,7 @@ export function roadLand(ctx, t, { spine = SPINE, signs = ROADSIDE, go = 0, sink
   range([[-160, 540], [160, 480], [420, 520], [700, 470], [900, 476], [1090, 500], [1300, 440], [1480, 462], [1660, 430], [1880, 500], [2080, 470]], '#b0759c', '#ffc894', '#6f56a0', 480);
   range([[-160, 640], [240, 560], [560, 620], [900, 540], [1240, 566], [1560, 520], [1800, 580], [2080, 560]], '#a3628c', '#ffba86', '#5b4290', 560);
   range([[-160, 760], [300, 700], [760, 660], [1200, 640], [1640, 640], [2080, 690]], '#8f5484', '#f8a880', '#4a3580', 680);
-  road(ctx, spine, { tone: '#c98a5a', lit: '#fff0c0', shade: '#7a4668', go, side: 1 });
+  road(ctx, SPINE, { tone: '#c98a5a', lit: '#fff0c0', shade: '#7a4668', go, side: 1 });
   for (const i of [2, 1]) stopSign(ctx, ...signs[i], i, { name: i === 1 ? 1 : 0, side: i === 1 ? 1 : -1, rot: 0.012 * Math.sin(t * 1.3 + i), t });
 }
 /** The lake at the first stop, seen flat from the road, [x, y, half width, half height] */

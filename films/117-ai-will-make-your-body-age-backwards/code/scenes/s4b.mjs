@@ -146,12 +146,12 @@ const lineToChest = between((ctx, u, _, after, t, s) => {
   const goal = [...through(to, CHEST), HALF * to.s];
   const [x, y] = [mix(middle[0], goal[0], e), mix(middle[1], goal[1], e) - 60 * Math.sin(Math.PI * e)];
   const half = Math.exp(mix(Math.log(middle[2]), Math.log(goal[2]), e));
-  const dark = s2(lin(0, 0.38, u));
+  const dark = 0.5 * s2(lin(0, 0.3, u));
   if (u < 0.62) {
     shot(ctx, on(...middle.slice(0, 2), mix(1, 1.25, e), x, y), (c) => deskShot(c, t, s, { loop: u < 0.1 ? 1 : 0 }));
     faded(ctx, dark, (c) => { c.fillStyle = '#1a174c'; c.fillRect(-10, -10, 1940, 1100); });
   }
-  faded(ctx, s2(lin(0.36, 0.62, u)), (c) => roomShot(c, t, next, { loop: 0 }));
+  faded(ctx, s2(lin(0.2, 0.6, u)), (c) => roomShot(c, t, next, { loop: 0 }));
   const gold = s2(lin(0.1, 0.5, u));
   const points = loopAt(x, y, half);
   faded(ctx, s2(lin(0, 0.1, u)) * (1 - gold), (c) => pencilLine(c, points, DRAWN, { wide: 9 * from.s }));

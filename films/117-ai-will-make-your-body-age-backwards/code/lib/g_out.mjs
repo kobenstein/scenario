@@ -132,6 +132,7 @@ export function fistShot(ctx, t, { shake, weight }) {
 // ── S.48 ──
 export const STALL = { back: 560, front: 908, paper: [956, 838, 640] }; // edges of the counter, the wrapping paper in front: middle and width
 const CRATES = [[96, 392], [470, 392], [844, 392]]; // left edge and width of each crate at its front
+export const YOURBAG = [84, 748, 226]; // your bag in front of the stall: where its handles meet, width
 const SELLER = dress(['#4f8a74', '#dcf6c8', '#23506a'], 'brown', { hair: '#1c1440' });
 const MEDICINE = [1500, 908]; // the box with the prescribed pills: middle of its lower edge
 /** Beans in their pod */
@@ -225,6 +226,8 @@ export function stall(ctx, t, { pour, tip, square, near, glow }) {
     coin(ctx, px, py, 34, i + u * 11);
   }
   medicine(ctx, t, square, near, glow);
+  blot(ctx, YOURBAG[0], 1118, 190, 22, '#2a1c58', 0.6);
+  bag(ctx, ...YOURBAG, 0, { strap: 0.5, side: 1, swing: 0.01 * Math.sin(t * 1.1) }); // your bag, set down in front of the stall
   roof(ctx, t);
 }
 /** The striped roof over the stall, it moves a little in the wind */

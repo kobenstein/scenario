@@ -139,7 +139,7 @@ export function dropRoom(ctx, t, { levers, tray, people, label }) {
   const line = dropLine(wobble);
   const { x, y, r } = DROP;
   form(ctx, (c) => c.ellipse(x + 30, 1010, 330, 34, 0, 0, 7), 'rgba(50,30,100,.4)');
-  faded(ctx, 0.94, (c) => body(c, line, '#a4503f', fade(x - r, y - r * 1.2, x - r * 0.1, y - r * 0.25, '#ffe39a', 0.95), fade(x + r * 1.1, y - r * 0.2, x + r * 0.3, y, '#5a2a5c', 0.7)));
+  faded(ctx, 0.94, (c) => body(c, line, '#d98a2b', fade(x - r, y - r * 1.2, x - r * 0.1, y - r * 0.25, '#ffe39a', 0.95), fade(x + r * 1.1, y - r * 0.2, x + r * 0.3, y, '#9a5a4a', 0.6)));
   body(ctx, line, null, rim(line, '#ffc75a', 90, 0.9), rim(line, '#fffbe4', 22, 0.95), fade(x + r * 0.3, y + r * 1.02, x + r * 0.05, y + r * 0.36, '#ffc75a', 0.9));
   const seeds = chance(207, 200);
   for (let i = 0; i < 44; i++) { // it is never still in there

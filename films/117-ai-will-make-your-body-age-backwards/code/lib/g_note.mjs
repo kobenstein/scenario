@@ -58,8 +58,8 @@ function post(c, metres, up) {
   lineOf(c, upTo([[x, LINE], [x - 2, LINE - 100], [x + 1, LINE - 214]], up * 1.4), [[9, INK]]);
   if (up < 0.5) return;
   faded(c, (up - 0.5) * 2, (q) => {
-    form(q, (p) => p.roundRect(x - 58, LINE - 276, 116, 64, 8), '#4a72c8', fade(x + 58, LINE - 276, x - 40, LINE - 220, '#dfe9ff', 0.6));
-    type(q, `${metres} m`, x, LINE - 232, { size: 36, font: 'sans', weight: 800, align: 'center', color: '#fff6e0' });
+    form(q, (p) => p.roundRect(x - 112, LINE - 276, 116, 64, 8), '#4a72c8', fade(x + 4, LINE - 276, x - 94, LINE - 220, '#dfe9ff', 0.6));
+    type(q, `${metres} m`, x - 54, LINE - 232, { size: 36, font: 'sans', weight: 800, align: 'center', color: '#fff6e0' });
   });
 }
 /**
@@ -78,7 +78,7 @@ export function notebook(ctx, t, { title, value, second, go, stand, stroke, hop,
     for (const y of [60, 330, 600, 870]) { form(c, (q) => q.arc(126 - y * 0.06, y, 17, 0, 7), '#5a3a86'); lineOf(c, [[60 - y * 0.06, y - 12], [126 - y * 0.06, y - 4]], [[13, '#c98a34'], [4, '#ffe6a0']]); }
   }, [980, 520, 1100, 0.3, 0.92]);
   const one = scrawl(ctx, 'blood pressure', 380, 330, 54, { u: Math.min(1, title), color: INK, lw: 0.17 });
-  const two = value > 0 ? figures(ctx, '124 / 78', 1150, 336, 118, value) : null;
+  const two = value > 0 ? figures(ctx, '118 / 76', 1150, 336, 118, value) : null;
   const three = second > 0 ? scrawl(ctx, 'suitcase', 380, 486, 50, { u: Math.min(1, second), color: INK, lw: 0.17 }) : null;
   // your way: the line grows under your feet
   const x = mix(GO[0], GO[1], go);

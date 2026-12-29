@@ -1,8 +1,9 @@
 // S.70 to the end: the stairs of a train station in the morning, the hand on the handle, the suitcase that goes up, and the quiet end picture.
 import { clamp, dress, form, halo, LOOK, mix, personS, s2, scaled, STRIDE } from '../../../../bausatz/index.mjs';
 import { aim, hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
-import { climber, posesAt } from './g_climb.mjs';
-import { blot, cloud, hills, lay, lineOf, motes, paged, scenery, suitcase, TAU } from './g_kit.mjs';
+import { climber } from './g_climb.mjs';
+import { giantSide, palmOf } from './g_side.mjs';
+import { blendOf, blot, cloud, hills, lay, lineOf, motes, scenery, step, suitcase, TAU } from './g_kit.mjs';
 import { body, fade, giantFront, rim, you } from './signs.mjs';
 
 export const STAIRS = { x: 800, y: 900, tread: 106, rise: 58, count: 6 }; // the first edge, the floor, the steps up to the landing
@@ -13,10 +14,6 @@ const tread = (n, dx = 0) => [STAIRS.x + STAIRS.tread * (n - 0.42) + dx, STAIRS.
 const LANDING = STAIRS.y - STAIRS.rise * STAIRS.count;
 const ARCH = { x: 1546, w: 290, top: 70 }; // the bright way out at the top
 const COMMUTER = dress('indigo', 'tan', { hair: '#2a1a3c' });
-export const stairsOutline = () => {
-  const { x, y, tread: wide, rise, count } = STAIRS;
-  return [[x, y], ...Array.from({ length: count }, (_, i) => [[x + i * wide, y - (i + 1) * rise], [x + (i + 1) * wide, y - (i + 1) * rise]]).flat(), [2060, LANDING]];
-};
 
 /** The sky and the hills behind the station, warm 0..1 = the sun gets stronger */
 function morning(ctx, t, warm) {
@@ -24,7 +21,7 @@ function morning(ctx, t, warm) {
     lay(c, 1660, 420, 1250, [[0, '#5f78c4'], [0.3, '#8f9ad8'], [0.55, '#dcb0c4'], [0.78, '#ffcf9c'], [1, '#fff4cc']], { base: 0.14, seed: 301, flat: 0.8 });
     hills(c, [[760, 772, 740, '#a892c8', '#ffe4bc'], [822, 806, 800, '#7f86b8', '#ffe0ac'], [866, 858, 850, '#5f7aa0', '#ffe6a8']], [1660, 560]);
   }, [1660, 420, 1500, 0.08, 0.62]);
-  for (const [x, y, w, speed, seed] of [[160, 300, 300, 9, 1], [620, 610, 250, 6, 3], [980, 170, 330, 11, 5], [-160, 720, 220, 7, 2]]) cloud(ctx, ((x + 260 + speed * (t - 1020)) % 2300) - 260, y, w, { base: '#dcb4cc', dark: '#9a94cc', side: 1, seed });
+  for (const [x, y, w, speed, seed] of [[60, 98, 330, 5, 1], [1010, 210, 330, 4, 5]]) cloud(ctx, ((x + 260 + speed * (t - 1020)) % 2300) - 260, y, w, { base: '#dcb4cc', dark: '#9a94cc', side: 1, seed });
   halo(ctx, 1660, 400, 760, '#fff0b8', 0.35 + 0.4 * warm, { grain: 0.35 });
 }
 /** A far train that crosses the land behind the platform, u 0..1 */
@@ -66,96 +63,124 @@ function stone(ctx) {
     }
   }, [1560, 500, 1500, 0.1, 0.55]);
 }
-// ── how you go up ── hip x, y · near foot x, y, roll · far foot x, y, roll · stoop, lean, nod · hand with the case forward, up · other hand forward, up · turn and front of the case
-const P3 = ([x, y], roll = 0) => [x, y, roll];
-/** hip above a place between the feet, low = units it sinks */
-const over = (x, y, low) => [x, y - (500 - low) * (TALL / 1000)];
+// ── how you go up ── you carry the suitcase at your side and take one step after the other, upright and at an even pace
 const START = 690;
-const state = (hip, near, far, posture, grip, other, rot) => [...hip, ...near, ...far, ...posture, ...grip, ...other, rot];
-export const GRIPPED = state(over(START, 900, 24), P3([START - 6, 900]), P3([START + 18, 900]), [0.3, 30, -0.35], [150, -112], [-50, -20], 0);
-/** The way up as a list of states, `go` = when the suitcase starts to swing, settle = when you stand at the top */
-export function climbKeys(go) {
-  const floor = STAIRS.y;
-  const [n, f] = [P3([START - 6, floor]), P3([START + 18, floor])];
-  const lunge = [tread(2, -6)[0], tread(2)[1], 0];
-  const list = [
-    [go - 0.6, GRIPPED],
-    [go - 0.12, state(over(START - 26, floor, 54), n, f, [0.34, 40, -0.2], [-40, -60], [120, 60], 0.55)], // swings back, the knees give
-    [go + 0.12, state(over(START + 22, floor, 40), P3([START + 60, floor - 70], 0.2), f, [0.2, 60, 0.2], [130, 30], [-60, 60], -0.35)],
-    [go + 0.42, state(over(tread(1)[0] - 38, tread(1)[1], 66), lunge, P3([START + 26, floor], 0.5), [0.16, 86, 0.8], [250, 418], [-190, 90], -1.12)], // the great step of the poster
-    [go + 1.0, state(over(tread(1)[0] - 26, tread(1)[1], 62), lunge, P3([START + 26, floor], 0.56), [0.14, 90, 0.8], [254, 430], [-186, 96], -1.05)],
-  ];
-  // then step after step, the far foot first
-  let at = go + 1.0;
-  let [low, high] = [P3([START + 26, floor], 0.56), lunge];
-  for (let step = 3; step <= STAIRS.count; step++) {
-    const farMoves = step % 2 === 1;
-    const goal = P3(tread(step, -4));
-    const middle = P3([mix(low[0], goal[0], 0.45), goal[1] - 34], 0.25);
-    const feet = (one) => (farMoves ? [high, one] : [one, high]);
-    list.push([at + 0.3, state(over(high[0] - 20, high[1], 30), ...feet(middle), [0.16, 50, 0.3], [190, 60], [-90, 40], -0.3)]);
-    list.push([at + 0.6, state(over(mix(high[0], goal[0], 0.5), mix(high[1], goal[1], 0.5), 40), ...feet(goal), [0.16, 60, 0.35], [214, 190], [-110, 50], -0.62)]);
-    [low, high] = [high, goal];
-    at += 0.62;
-  }
-  const top = LANDING;
-  const [x1, x2] = [tread(6)[0] + 124, tread(6)[0] + 252];
-  list.push([at + 0.3, state(over(high[0] + 24, top, 10), high, P3([high[0] + 40, top - 26], 0.2), [0.1, 20, 0.2], [110, -40], [-40, -20], -0.1)]);
-  list.push([at + 0.62, state(over(x1 - 34, top, 10), P3([high[0] + 14, top], 0.45), P3([x1, top]), [0.08, 14, 0.2], [70, -66], [-60, -20], 0)]);
-  list.push([at + 0.95, state(over(x1 + 24, top, 8), P3([x1 + 40, top - 24], 0.2), P3([x1, top]), [0.06, 10, 0.2], [60, -66], [-30, -30], 0.05)]);
-  list.push([at + 1.3, state(over(x2 - 10, top, 6), P3([x2 - 16, top]), P3([x2 + 6, top]), [0.05, 6, 0.1], [90, -76], [10, -60], 0)]);
-  list.push([at + 1.75, state(over(x2 - 10, top, 26), P3([x2 - 16, top]), P3([x2 + 6, top]), [0.2, 20, -0.2], [130, -132], [10, -60], 0)]); // sets it down
-  list.push([at + 2.3, state(over(x2 - 10, top, 2), P3([x2 - 16, top]), P3([x2 + 6, top]), [0.03, 0, 0.35], [44, 10], [0, -62], 0)]);
-  return { list, down: at + 1.75 };
+const K = TALL / 1000; // px of a body unit
+const [PACE, STRIDES] = [0.47, 10]; // seconds of a step, steps until you stand in the light
+/** Where step n puts its foot: −1 and 0 on the platform, 1 to 6 on the stairs, then on the landing */
+const footOf = (n) => (n < 1 ? [START + (n < 0 ? -6 : 18), STAIRS.y] : n <= STAIRS.count ? tread(n) : n < STRIDES ? [tread(STAIRS.count)[0] + (n - STAIRS.count) * 86, LANDING] : [footOf(STRIDES - 1)[0] - 20, LANDING]);
+const hipOver = (n) => (footOf(n)[0] + footOf(n - 1)[0]) / 2;
+/** The height you have gained when q steps are taken, soft at both ends: you rise evenly, nothing bounces */
+const gained = (q) => { const at = (v) => clamp(v - 1, 0, STAIRS.count); return STAIRS.rise * (at(q - 0.4) + 2 * at(q) + at(q + 0.4)) / 4; };
+/** You while q 0 … STRIDES steps are taken, as options for climber(). free 0..1 = the suitcase is off the ground */
+function walking(q, free) {
+  const n = Math.min(STRIDES - 1, Math.floor(q));
+  const u = q - n; // the foot of step n − 1 goes on to step n + 1, the one of step n stands
+  const [from, to] = [footOf(n - 1), footOf(n + 1)];
+  const go = clamp((u - 0.04) / 0.9);
+  const rise = to[1] < from[1] ? s2(clamp(go / 0.72)) : go;
+  const swing = [mix(from[0], to[0], s2(clamp((go - 0.06) / 0.94))), mix(from[1], to[1], rise) - 24 * Math.sin(Math.PI * go), (n > 0 ? 0.42 : 0.1) * (1 - s2(clamp(u / 0.5)))];
+  const stand = [...footOf(n), 0.42 * s2(clamp((u - 0.7) / 0.3)) * (n + 1 < STRIDES ? 1 : 0)];
+  const amp = s2(clamp(q)) * s2(clamp((STRIDES - q) / 1.4));
+  const hip = [mix(hipOver(n), hipOver(n + 1), u) + 7 * amp, STAIRS.y - gained(q) - (490 - 16 * amp + 7 * amp * Math.cos(TAU * q)) * K];
+  const sway = Math.sin(Math.PI * (q - 0.3));
+  return { hip, near: n % 2 ? stand : swing, far: n % 2 ? swing : stand, stoop: 0.05, lean: 8 * amp, nod: 0.3, hand: [34 + 10 * amp * sway, mix(-90, -4, free) + 8 * amp * Math.cos(TAU * q)], other: [18 - 78 * amp * sway, 6 + 22 * amp * Math.abs(sway)], rot: 0.05 * amp * Math.cos(Math.PI * (q - 0.2)) };
+}
+export const topAt = (go) => go + STRIDES * PACE; // when you stand in the light
+/** How many steps you have taken at t */
+export const stepsAt = (t, go) => { const q = clamp((t - go) / PACE, 0, STRIDES); return q < 1 ? q ** 1.3 : q; };
+const GRIPPED = { stoop: 0.3, lean: 30, nod: -0.35, hand: [150, -112], other: [-30, 10] };
+const between = (a, b, u) => Object.fromEntries(Object.keys(b).map((key) => [key, Array.isArray(b[key]) ? b[key].map((value, i) => mix(a[key]?.[i] ?? value, value, u)) : mix(a[key] ?? b[key], b[key], u)]));
+const END = { x: footOf(STRIDES - 1)[0] - 10, set: 0.55 }; // where you stop, seconds until the suitcase stands
+/** The giant behind the stairs: rise 0..1 = from bent to upright, burn 0..1 = its key */
+const BEHIND = { x: 1110, low: 1530, high: 1236, h: 1100 };
+export function risen(ctx, t, rise, burn) {
+  const y = mix(BEHIND.low, BEHIND.high, rise);
+  const lift = y - mix(784, 850, rise);
+  if (burn > 0) halo(ctx, BEHIND.x, lift, 720, '#ffd878', 0.62 * burn, { grain: 0.35 });
+  giantFront(ctx, BEHIND.x, y + 3 * Math.sin(t * 0.9), BEHIND.h, { t, pose: 'stand', up: rise, key: burn * (0.94 + 0.06 * Math.sin(t * 1.7)), veins: 0, aura: 0.5 });
 }
 /**
- * The station. go = when the suitcase starts to swing, bend 0..1 = you reach for the handle, waiter 0..1 = the other person has come up behind you, wait = they have followed to the foot of the stairs, warm 0..1, far = the train
+ * The station. go = when you take the first step, bend 0..1 = you reach for the handle, waiter 0..1 = the other person has come up behind you, follow 0..1 = they have moved up to the foot of the stairs, warm 0..1, far = the train,
+ * rise, burn 0..1 = the giant · bare = without the giant and without you, between = drawn behind the stairs instead of the giant
  */
-export function station(ctx, t, { go, bend, waiter, follow, warm, far, rise }) {
-  morning(ctx, t, warm);
-  train(ctx, far);
-  if (rise > 0) { // your blue shadow gets up behind the stairs in the same rhythm, the key burns in it
-    const y = mix(2150, 1236, rise);
-    halo(ctx, 1110, y - 850, 720, '#ffd878', 0.55 * clamp(rise * 1.5 - 0.5), { grain: 0.35 });
-    paged(ctx, (c) => {
-      giantFront(c, 1110, y + 3 * Math.sin(t * 0.9), 1100, { t, pose: 'stand', up: clamp(rise * 1.2 - 0.2), key: clamp(rise * 1.6 - 0.6) * (0.93 + 0.07 * Math.sin(t * 1.7)), veins: 0, aura: 1 });
-      const [kx, ky] = [1110, y - 850];
-      const blue = c.createRadialGradient(kx, ky, 130, kx, ky, 620);
-      blue.addColorStop(0, 'rgba(70,96,214,0)');
-      blue.addColorStop(1, 'rgba(70,96,214,.62)');
-      c.globalCompositeOperation = 'source-atop';
-      c.fillStyle = blue;
-      c.fillRect(-200, -200, 2400, 2800);
-    });
-  }
-  stone(ctx);
-  halo(ctx, ARCH.x + ARCH.w / 2, 330, 520, '#fff2c0', 0.5 + 0.3 * warm, { grain: 0.35 });
+export function station(ctx, t, { go, bend, waiter, follow, warm, far, rise, burn, bare = false }) {
+  behindStairs(ctx, t, { warm, far });
+  if (!bare) risen(ctx, t, rise, burn);
+  stairsIn(ctx, t, { warm });
   // the other one, with a briefcase, waits
   if (waiter > 0) {
     const h = 452;
-    const x = mix(-90, 440, 1 - (1 - waiter) ** 1.7) + 284 * s2(follow);
+    const x = mix(-90, 440, 1 - (1 - waiter) ** 1.7) + 338 * s2(follow);
     const amp = clamp(4 * (1 - waiter)) + Math.sin(Math.PI * clamp(follow)) ** 0.5;
     blot(ctx, x - 40, STAIRS.y + 4, 170, 16, '#4a3f90', 0.55);
-    personS(ctx, x, STAIRS.y + 2, h, { t, look: COMMUTER, hair: 'curl', ph: x / (STRIDE * h), amp: Math.min(1, amp), l: 0.3, r: 1, shade: 0.6, nod: 0.05 + 0.25 * follow });
+    personS(ctx, x, STAIRS.y + 2, h, { t, look: COMMUTER, hair: 'curl', ph: x / (STRIDE * h), amp: Math.min(1, amp), l: 0.3, r: 1, shade: 0.6, nod: 0.05 + 0.3 * follow });
     const swing = 18 * Math.min(1, amp) * Math.sin((TAU * x) / (STRIDE * h));
     briefcase(ctx, x + 14 + swing, STAIRS.y - 0.43 * h, 96);
   }
-  if (t < go - 0.6) { // you at the foot of the stairs
+  if (bare) return;
+  if (t < go - 0.55) { // you at the foot of the stairs
     blot(ctx, START - 30, STAIRS.y + 4, 180, 16, '#4a3f90', 0.6);
     suitcase(ctx, START + 66, STAIRS.y, CASE, { handle: 0, lit: 0.7 });
     you(ctx, START, STAIRS.y, TALL, { t, yaw: 1, age: 60, stoop: mix(0.1, 0.3, bend), lean: 30 * bend, nod: mix(0.4, -0.35, bend), arms: { r: ['down', [150, -60, 388], bend], l: 'down' }, wind: 0.05, l: 0.3, r: 1, top: 0.7, shade: 0.55 });
     return;
   }
-  const { list, down } = climbKeys(go);
-  const [hx, hy, nx, ny, nr, fx, fy, fr, stoop, lean, nod, gf, gu, of, ou, rot] = posesAt(t, list);
-  const low = Math.max(ny, fy);
-  blot(ctx, Math.min(nx, fx) + 10, low + 3, 130, 12, '#4a3f90', 0.5);
-  const put = t >= down;
-  const standing = () => { const last = list.at(-2)[1]; const k = TALL / 1000; suitcase(ctx, last[0] + last[11] * k, LANDING, CASE, { handle: 0, lit: 0.8 }); };
-  climber(ctx, t, { h: TALL, hip: [hx, hy + 1.2 * Math.sin(t * 1.8)], near: [nx, ny, nr], far: [fx, fy, fr], stoop, lean, nod, hand: [gf, gu], other: [of, ou], carry: put ? null : { rot, h: CASE }, front: 1 });
-  if (put) standing();
+  const top = topAt(go);
+  const q = stepsAt(t, go);
+  let state = walking(q, s2(clamp((t - go + 0.5) / 0.5)));
+  if (t < go) state = between({ ...state, ...GRIPPED }, state, s2(clamp((t - go + 0.55) / 0.55)));
+  const put = clamp((t - top - 0.1) / END.set);
+  const low = Math.max(state.near[1], state.far[1]);
+  blot(ctx, (state.near[0] + state.far[0]) / 2 - 8, low + 3, 130, 12, '#4a3f90', 0.5);
+  if (put >= 1) { // it stands beside you, you let go and look round
+    const rest = between(state, { ...state, ...DOWN }, 1);
+    const [x, y] = [rest.hip[0] + rest.hand[0] * K, LANDING];
+    const loose = s2(clamp((t - top - 0.1 - END.set) / 0.7));
+    const about = s2(clamp((t - top - 1.3) / 1.3));
+    you(ctx, END.x, LANDING, TALL, { t, yaw: mix(1, 0.3, about), age: 60, stoop: mix(DOWN.stoop, 0.02, loose), lean: DOWN.lean * (1 - loose), nod: mix(DOWN.nod, 0.3, loose), arms: { r: [[DOWN.hand[0], -84, 500 + DOWN.hand[1]], 'down', loose], l: 'down' }, wind: 0.05, l: 0.3, r: 1, top: 0.7, shade: 0.55 });
+    suitcase(ctx, x, y, CASE, { handle: 0, lit: 0.8 });
+  } else {
+    if (put > 0) state = between(state, { ...state, ...DOWN }, s2(put));
+    climber(ctx, t, { h: TALL, ...state, carry: { rot: state.rot, h: CASE }, front: 1 });
+  }
   motes(ctx, t, { x: 760, y: 60, w: 1100, h: 780 }, 44, '#fff6cc', 1.4);
 }
+const DOWN = { stoop: 0.2, lean: 22, nod: -0.2, hand: [120, -148], rot: 0 };
+/** Sky, hills and the train: what lies behind the giant */
+export function behindStairs(ctx, t, { warm, far }) {
+  morning(ctx, t, warm);
+  train(ctx, far);
+}
+/** The stairs and the light of the archway: what stands before the giant */
+export function stairsIn(ctx, t, { warm }) {
+  stone(ctx);
+  halo(ctx, ARCH.x + ARCH.w / 2, 330, 520, '#fff2c0', 0.5 + 0.3 * warm, { grain: 0.35 });
+}
+/**
+ * S.69 → S.70, the figures: your giant sits down behind the stairs and you step from its hand onto the platform. u 0..1,
+ * cam = the framing of the station, from = the giant in the old picture { x, y, h, tall, lift, nod } in px of the page (tall, youNod = your height and nod), front(c) = the stairs, drawn between the two
+ */
+export function stepDown(ctx, t, u, { cam, from, front }) {
+  const e = s2(clamp((u - 0.05) / 0.75));
+  const at = ([x, y]) => [cam.s * x + cam.x, cam.s * y + cam.y];
+  const goal = at([BEHIND.x + 60, 985]);
+  const [x, y, h] = [mix(from.x, goal[0], e), mix(from.y, goal[1], e), Math.exp(mix(Math.log(from.h), Math.log(cam.s * 500), e))];
+  const stance = { t, up: 1 - e, lift: from.lift * (1 - e), flip: true };
+  const palm = palmOf(x, y, h, stance);
+  // first its key goes out, then it turns into the bent giant together with the picture, before the stairs could cut its hand off
+  blendOf(ctx, s2(clamp((u - 0.18) / 0.28)), (c) => giantSide(c, x, y, h, { ...stance, pose: 'sit', key: 0.95 * (1 - s2(clamp((u - 0.01) / 0.17))), arm: 'offer', nod: mix(from.nod, 0.6, e), aura: 0.8 - 0.3 * e }), (c) => scaled(c, cam.x, cam.y, cam.s, (q) => risen(q, t, 0, 0)));
+  front(ctx);
+  // you slide from the hand: first with it, then in a small arc to the platform
+  const go = s2(clamp((u - 0.12) / 0.7));
+  const foot = at([START, STAIRS.y]);
+  const tall = mix(from.tall, cam.s * TALL, go);
+  const seat = [palm[0] - 8 * (from.tall / 330), palm[1] + 0.262 * from.tall];
+  you(ctx, mix(seat[0], foot[0], go), mix(seat[1], foot[1], go) - 70 * Math.sin(Math.PI * go), tall, {
+    t, yaw: mix(-0.92, 1, s2(clamp((go - 0.1) / 0.8))), age: 60, sit: 1 - s2(clamp(go * 1.5)), stoop: mix(0.04, 0.1, go), nod: mix(from.youNod, 0.4, go), arms: { l: ['knee', 'down', s2(clamp(go * 1.6))], r: ['knee', 'down', s2(clamp(go * 1.6))] }, wind: 0.05 * go, l: mix(0.8, 0.3, go), r: mix(0.9, 1, go), top: mix(0.6, 0.7, go), shade: 0.55,
+  });
+}
+/** Your suitcase at the foot of the stairs, as in the first picture of the station */
+export const yourCase = (ctx) => suitcase(ctx, START + 66, STAIRS.y, CASE, { handle: 0, lit: 0.7 });
 /** A briefcase, (x, y) = its grip */
 function briefcase(c, x, y, w) {
   scaled(c, x, y, w / 100, (q) => {

@@ -1,6 +1,6 @@
 // Station D, second part, 8:44 to 9:58, rows 5.01 to 5.23: the switches travel through your body, stop after stop: eyes, skin, thymus.
 import { joins } from '../lib/joins.mjs';
-import { bodyLand, landCam, ROADLAKE, ROADSIDE, roadFront, roadLand, routeSpine, signOnLand, SPINE } from '../lib/d_body.mjs';
+import { bodyLand, landCam, ROADLAKE, ROADSIDE, roadFront, roadLand, signOnLand } from '../lib/d_body.mjs';
 import { doorState, leafToWings, winterDoor } from '../lib/d_door.mjs';
 import { drive, glassDrop } from '../lib/d_drive.mjs';
 import { DROP, dropLine, dropRoom, eyeLand, PUPIL } from '../lib/d_eye.mjs';
@@ -8,8 +8,8 @@ import { CRATE, CUTAT, cutAndKid, dressingTable, JAR, lastBulb, LASTBULB, skinLa
 import { between, boxPts, clipTo, dive, faded, paged, HOME, on, shot, shotOf, through, way } from '../lib/d_kit.mjs';
 import { BUTTON_R, BUTTONS, flake, giantCoat, nave, wheelToButton } from '../lib/d_nave.mjs';
 import { BIGLEAF, bigScan, nineMen, paper, STAYPALE, TWIG } from '../lib/d_nine.mjs';
-import { crate, road, stopSign } from '../lib/road.mjs';
-import { bk, circlePts, glide, halo, kf, lin, mix, morph, q4, s2, xo, zoomTo } from '../../../../bausatz/index.mjs';
+import { crate, stopSign } from '../lib/road.mjs';
+import { bk, circlePts, even, glide, halo, kf, lin, mix, morph, q4, s2, xo, zoomTo } from '../../../../bausatz/index.mjs';
 
 // ── 5.01, 5.02 · the lake in the place of the mirror, the land around it is you ──
 const landState = (t, s) => {
@@ -28,27 +28,41 @@ const landShot = (ctx, t, s) => {
 // ── 5.03 · from the ground: the first stop is close, the last one far behind the mountains ──
 const roadSlow = (t, s) => on(1160, 520, 1 + 0.07 * lin(s.a + 0.2, s.b + 0.5, t) ** 1.2, 1160, 520);
 const roadShot = (ctx, t, s) => shot(ctx, roadSlow(t, s), (c) => { roadLand(c, t, { go: t * 0.5 }); roadFront(c, t); });
-/** The camera comes down: the map tips away and its one road runs towards the horizon */
+/** The camera comes down: the map tips away below us, its four signs stay and stand along the road that runs to the horizon */
 const downToRoad = between((ctx, u, before, after, t, s) => {
   const e = q4(lin(0, 0.95, u));
   const next = shotOf(s, '5.03', '5.04');
-  const spine = routeSpine().map((point, i) => point.map((value, k) => mix(value, SPINE[i][k], k === 2 ? e * e : e)));
-  const signs = ROADSIDE.map((goal, i) => { const from = signOnLand(i); return goal.map((value, k) => (k === 2 ? Math.exp(mix(Math.log(from[2]), Math.log(value), e)) : mix(from[k], value, e))); });
+  const [map, ground] = [landSlow(t, s), roadSlow(t, next)];
+  const tip = s2(lin(0, 0.7, u));
+  const [wide, high, low] = [1 + 0.9 * tip, 1 - 0.4 * tip, 540 + 700 * tip];
+  const signs = ROADSIDE.map((goal, i) => { // from their place on the tipping map, in px of the next picture
+    const [x, y, size] = signOnLand(i);
+    const flat = through(map, [x, y]);
+    const [px, py] = [960 + (flat[0] - 960) * wide, low + (flat[1] - 540) * high];
+    const from = [(px - ground.x) / ground.s, (py - ground.y) / ground.s, (size * map.s) / ground.s];
+    return goal.map((value, k) => (k === 2 ? Math.exp(mix(Math.log(from[2]), Math.log(value), e)) : mix(from[k], value, e)));
+  });
   const there = s2(lin(0, 0.12, u)); // the signs that go along lie over those of the map
-  if (u < 0.42) {
-    ctx.save();
-    ctx.translate(960, 560 + 420 * e);
-    ctx.scale(1 + 0.8 * e, 1 - 0.55 * e);
-    ctx.translate(-960, -560);
-    shot(ctx, landSlow(t, s), (c) => bodyLand(c, t, { ...landState(t, s), signs: u < 0.12 ? landState(t, s).signs : () => 0, main: 1 - s2(lin(0.04, 0.22, u)) }));
-    ctx.restore();
-  }
-  shot(ctx, roadSlow(t, next), (c) => {
-    faded(c, s2(lin(0.16, 0.42, u)), (q) => roadLand(q, t, { spine, signs, go: t * 0.5, sink: -560 * (1 - e) }));
-    if (u < 0.42) {
-      faded(c, s2(lin(0, 0.14, u)) * (1 - s2(lin(0.16, 0.42, u))), (q) => road(q, spine, { tone: '#ffbf4a', lit: '#fffbe0', shade: '#8a4326', dashes: 0 }));
-      for (const i of [3, 2, 1]) faded(c, there, (q) => stopSign(q, ...signs[i], i, { name: 0, side: -1, rot: 0.05 * (1 - e) * Math.sin(t * 1.4 + i), t }));
-    }
+  const gone = s2(lin(0.34, 0.54, u));
+  shot(ctx, ground, (c) => roadLand(c, t, { signs, go: t * 0.5, sink: -420 * (1 - e) }));
+  if (gone < 1) faded(ctx, 1 - gone, (page) => paged(page, (c) => {
+    c.translate(960, low);
+    c.scale(wide, high);
+    c.translate(-960, -540);
+    shot(c, map, (q) => bodyLand(q, t, { ...landState(t, s), signs: u < 0.12 ? landState(t, s).signs : () => 0 }));
+    c.resetTransform(); // the library erases only inside 0 … W × 0 … H of the current units
+    const top = low - 720 * high;
+    const haze = c.createLinearGradient(0, top, 0, top + 510 * high); // its far edge melts into the hills
+    haze.addColorStop(0, '#000');
+    haze.addColorStop(0.3, '#000');
+    haze.addColorStop(1, 'rgba(0,0,0,0)');
+    c.globalCompositeOperation = 'destination-out';
+    c.globalAlpha = s2(lin(0, 0.16, u));
+    c.fillStyle = haze;
+    c.fillRect(0, 0, 1920, top + 510 * high);
+  }));
+  shot(ctx, ground, (c) => {
+    if (gone < 1) for (const i of [3, 2, 1]) faded(c, there, (q) => stopSign(q, ...signs[i], i, { name: 0, side: -1, rot: 0.05 * (1 - e) * Math.sin(t * 1.4 + i), t }));
     faded(c, there, (q) => roadFront(q, t, { signs, come: s2(lin(0.6, 0.95, u)) }));
   });
 });
@@ -155,9 +169,9 @@ const bulbToCut = between((ctx, u, before, after, t, s) => {
   const e = q4(lin(0, 0.9, u));
   const [from, to] = [through(tableCam(t, s), lastBulb()), CUTAT];
   const [x, y] = [mix(from[0], to[0], e), mix(from[1], to[1], e) + 60 * Math.sin(Math.PI * e)];
-  if (u < 0.5) before(ctx);
-  faded(ctx, s2(lin(0, 0.34, u)), (c) => { c.fillStyle = '#1b173f'; c.fillRect(-10, -10, 1940, 1100); });
-  faded(ctx, s2(lin(0.34, 0.8, u)), after);
+  if (u < 0.62) before(ctx);
+  faded(ctx, 0.5 * s2(lin(0, 0.3, u)), (c) => { c.fillStyle = '#1b173f'; c.fillRect(-10, -10, 1940, 1100); });
+  faded(ctx, s2(lin(0.24, 0.62, u)), after);
   const there = s2(lin(0, 0.2, u)) * (1 - s2(lin(0.8, 1, u)));
   halo(ctx, x, y, mix(150, 260, e), '#ffb04a', 0.95 * there, { grain: 0.3 });
   halo(ctx, x, y, mix(44, 90, e), '#fff6d4', there, { flat: mix(1, 0.45, e), grain: 0.1 });
@@ -169,7 +183,7 @@ const naveState = (t, s) => {
   const rise = q4(lin(may - 0.1, s.r('5.20') + 0.5, t));
   return {
     size: mix(1, 0.62, s2(lin(shrink - 0.2, young + 0.4, t))), sign: xo(lin(thymus - 0.35, thymus + 0.15, t)), train: s2(lin(trains - 0.3, trains + 0.5, t)) * mix(1, 0.22, s2(lin(shrink, young + 0.6, t))) * (1 - s2(lin(sixty, turned, t))),
-    gold: 1 - s2(lin(sixty - 0.1, turned + 0.5, t)), ember: s2(lin(turned - 0.4, turned + 0.4, t)) * (1 - s2(lin(chest, chest + 0.8, t))), crumble: Math.max(0, (t - s.r('5.18') + 0.05) / (chest + 0.85 - s.r('5.18'))), snow: s2(lin(s.r('5.18') + 0.2, cold + 0.7, t)) * mix(1, 0.45, s2(lin(may, permanent + 0.3, t))),
+    gold: 1 - s2(lin(sixty - 0.1, turned + 0.5, t)), ember: s2(lin(turned - 0.4, turned + 0.4, t)) * (1 - 0.25 * s2(lin(chest, chest + 0.8, t))), crumble: Math.max(0, (t - s.r('5.18') + 0.05) / (chest + 0.85 - s.r('5.18'))), snow: s2(lin(s.r('5.18') + 0.2, cold + 0.7, t)) * mix(1, 0.45, s2(lin(may, permanent + 0.3, t))),
     young: 1 - s2(lin(young, sixty, t)), lone: t < may - 0.5 ? null : [1210 + 26 * Math.sin((t - may) * 1.7), mix(kf(t, [[may - 0.5, 160], [may, 470, (v) => v]]), 190, rise), 62, s2(lin(may, permanent, t))], 
   };
 };
@@ -223,14 +237,13 @@ const nineShot = (ctx, t, s) => {
   bigScan(ctx, t, nineCam(t, s), state.big, state.bigGold);
   paper(ctx, 'AGING CELL · 2019', s2(lin(s.r('5.21') + 0.3, s.r('5.21') + 0.7, t)));
 };
-const NAVEEND = [960, 462, 150]; // the light at the end of the nave, half as wide as high
-/** Through the light at the end of the nave: there is the window with the tree, and the flake that rose lands on it */
+const ARCHWAY = even([[960, 648], [1018, 716], [1064, 806], [1086, 930], [1050, 952], [870, 952], [834, 930], [856, 806], [902, 716]], 160); // the light in the arch under the breastbone
+/** Through the arch under the breastbone: there is the window with the tree, and the flake that rose lands on it */
 const flakeToTree = (ctx, u, before, after, t, s) => {
   const next = shotOf(s, '5.20', '5.22');
   const from = through(naveCam(t, s), naveState(t, s).lone);
   const goal = through(nineCam(t, next), TWIG);
-  const [x, y, r] = NAVEEND;
-  dive(ctx, u, u > 0 ? (c) => naveShot(c, t, s, { lone: false }) : before, after, { shape: circlePts(x, y, r), a: [x, y, 2 * r], b: [960, 330, 1500], show: [0.08, 0.34], open: [0.42, 0.9], over: () => {
+  dive(ctx, u, u > 0 ? (c) => naveShot(c, t, s, { lone: false }) : before, after, { shape: ARCHWAY, a: [960, 800, 248], b: [960, 380, 1560], show: [0.08, 0.34], open: [0.42, 0.9], over: () => {
     const e = q4(lin(0, 0.95, u));
     faded(ctx, 1 - s2(lin(0.9, 1, u)), (c) => flake(c, mix(from[0], goal[0], e), mix(from[1], goal[1], e) - 50 * Math.sin(Math.PI * e), mix(62, 16, e), 1, t));
   } });

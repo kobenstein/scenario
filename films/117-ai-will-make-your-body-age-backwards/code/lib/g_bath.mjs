@@ -1,5 +1,5 @@
 // S.53 to S.59: the bathroom of the first morning once more, now with the sun in it, the three notes on the mirror, and the one that sails away.
-import { circlePts, clamp, form, halo, limb, LOOK, mix, mixHex, s2, scaled } from '../../../../bausatz/index.mjs';
+import { art, circlePts, clamp, form, halo, limb, LOOK, mix, mixHex, s2, scaled } from '../../../../bausatz/index.mjs';
 import { cake, tap } from './hook_parts.mjs';
 import { blot, cloud, faded, frameOf, hills, holed, kneeOf, lay, lineOf, motes, scenery, smooth, step, TAU } from './g_kit.mjs';
 import { body, fade, mirror, note, you } from './signs.mjs';
@@ -31,12 +31,13 @@ export function sheetAt(ctx, i, x, y, w, { t, rot = PINNED[i][3], flutter = 0.3,
 }
 /** You in the glass, from the front. tall 0..1 = upright, sleeve 0..1 = you push up the sleeve, origin = middle of the glass */
 function reflection(c, t, w, h, { tall, sleeve, sun }) {
-  c.save();
-  c.fillStyle = '#e8a48c';
-  c.fillRect(-w, -h, 2 * w, 2 * h);
-  fade(w * 0.6, -h * 0.5, -w * 0.1, h * 0.1, '#fff3c8', 0.95)(c);
-  fade(-w * 0.6, h * 0.5, 0, 0, '#8a64b0', 0.7)(c);
-  c.restore();
+  const still = (name, draw) => art(`bath ${name}`, w + 60, h + 60, (q) => { q.translate(w / 2 + 30, h / 2 + 30); draw(q); }, 1.7); // painted once, sharp enough for the closest framing
+  c.drawImage(still('glass', (q) => {
+    q.fillStyle = '#e8a48c';
+    q.fillRect(-w, -h, 2 * w, 2 * h);
+    fade(w * 0.6, -h * 0.5, -w * 0.1, h * 0.1, '#fff3c8', 0.95)(q);
+    fade(-w * 0.6, h * 0.5, 0, 0, '#8a64b0', 0.7)(q);
+  }), -w / 2 - 30, -h / 2 - 30, w + 60, h + 60);
   halo(c, w * 0.1, -h * 0.16, h * 0.62, '#fff6d8', 0.35 + 0.65 * sun, { grain: 0.3 });
   const size = h * 1.36;
   const [x, y] = [0, h * 1.0 + size * 0.03 * (1 - tall)];
@@ -87,9 +88,23 @@ export function bathroom(ctx, t, { sun, strong, climb, gone, tall, sleeve, flood
   faded(ctx, 0.5 * sun, (c) => form(c, [[360, 150], [360, 600], [1960, 1010], [1960, 380]], null, fade(400, 380, 1700, 700, '#ffe6a4', 0.8, 1.4)));
   if (flood > 0) { // the light of the glass runs out into the room
     halo(ctx, x, y, 1100, '#fff0b8', 0.42 * flood, { grain: 0.35 });
-    faded(ctx, 0.5 * flood, (c) => { for (let i = 0; i < 9; i++) { const a = -2.9 + i * 0.36 + 0.05 * Math.sin(t * 0.7 + i); const [p, q] = [a - 0.055, a + 0.055]; form(c, [[x + 300 * Math.cos(p), y + 390 * Math.sin(p)], [x + 300 * Math.cos(q), y + 390 * Math.sin(q)], [x + 1500 * Math.cos(q), y + 1500 * Math.sin(q)], [x + 1500 * Math.cos(p), y + 1500 * Math.sin(p)]], null, fade(x + 280 * Math.cos(a), y + 360 * Math.sin(a), x + 1000 * Math.cos(a), y + 1000 * Math.sin(a), '#fff6cc', 0.9, 1.3)); } });
+    const beams = art('bath beams', 2000, 1300, (c) => { // painted once, they turn a little
+      c.translate(1000, 700);
+      for (let i = 0; i < 9; i++) { const a = -2.9 + i * 0.36; const [p, q] = [a - 0.055, a + 0.055]; form(c, [[300 * Math.cos(p), 390 * Math.sin(p)], [300 * Math.cos(q), 390 * Math.sin(q)], [1500 * Math.cos(q), 1500 * Math.sin(q)], [1500 * Math.cos(p), 1500 * Math.sin(p)]], null, fade(280 * Math.cos(a), 360 * Math.sin(a), 1000 * Math.cos(a), 1000 * Math.sin(a), '#fff6cc', 0.9, 1.3)); }
+    });
+    faded(ctx, 0.5 * flood, (c) => { c.save(); c.translate(x, y); c.rotate(0.03 * Math.sin(t * 0.7)); c.drawImage(beams, -1000, -700); c.restore(); });
   }
-  mirror(ctx, x, y, h, { t, inside: (c, w, high) => reflection(c, t, w, high, { tall, sleeve, sun }), glow: 0.35 + 0.65 * sun, shine: 0.3 });
+  mirror(ctx, x, y, h, { t, glow: 0.35 + 0.65 * sun, shine: 0, inside: (c, w, high) => {
+    reflection(c, t, w, high, { tall, sleeve, sun });
+    c.globalCompositeOperation = 'screen';
+    c.globalAlpha *= 0.3;
+    c.drawImage(art('bath shine', w, high, (q) => { // the two streaks of mirror(), painted once
+      q.translate(w / 2, high / 2);
+      q.scale(high / 840, high / 840);
+      form(q, [[-330, -180], [-120, -430], [10, -430], [-330, 10]], null, fade(-300, -300, 60, 60, '#fff3c8', 0.6));
+      form(q, [[-330, 60], [60, -430], [90, -430], [-330, 100]], null, fade(-300, -300, 60, 60, '#fff3c8', 0.5));
+    }), -w / 2, -high / 2, w, high);
+  } });
   if (!bare) PINNED.forEach(([, px, py], i) => { if (i < 2 || gone <= 0) sheetAt(ctx, i, px, py, SHEET, { t: t + i, strong: strong[i], up: i === 2 ? climb : 0, flutter: 0.2 + 0.2 * strong[i] }); });
   // washstand with tap and the cake that is left over
   scenery(ctx, 'bath stand', (c) => {

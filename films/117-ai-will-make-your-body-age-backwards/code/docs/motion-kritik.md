@@ -545,3 +545,241 @@ Urteil nach dem Ausbessern.
 | 6.13 | One body. | ein Mann vor der Wand | gut |
 | 6.14 | One day. | die Sonne zieht einmal über ihn | gut |
 | 6.15 | A spread of almost twenty years. | neun Schatten von 43 bis 61, Klammer darüber | sehr gut |
+
+## Station D, Runde 1
+
+Geprüft: 8:10 bis 9:58, Zeilen 4.22 bis 5.23. Grundlage: Vorschau der Baustufe (halbe Größe), Bögen mit einem Bild alle 0,5 s, Streifen aller 18 Übergänge, Wörter gegen Akzente im Code, `docs/shots.md`. Nach dem Ausbessern eigene Vorschau über dieselbe Strecke.
+Werkzeuge vor dem Ausbessern: `pruefen.mjs` 1 Fund (KANTE 8:09.94, siehe Muss 8), zu kurz stehen 4.24 (1,2 s), 5.03 (1,3 s), 5.14 (0,6 s) · `pruefen.py` 4 Sprünge, alle angesehen und harmlos, keine Blitze, 0,5 harte Schnitte/min (der eine bei 8:44.33 ist gewollt), Bewegung Median 0,92 und p90 3,93, Stillstand 0,8 %, Helligkeit 115.
+Die Akzente sitzen auf ihrem Wort. Einzige Lücke: 5.11 hat nichts auf „outside“.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 7 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe (neben den Referenzbildern, ohne Blick auf das Motiv) | 6,5 |
+| Eigene Motive (gegen `films/MOTIVE.md`, vor den Referenzbildern benotet) | 8,5 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 7,5 |
+| Abwechslung | 8 |
+| **Gesamt** | **6,5** |
+
+Es tragen die Einfälle: die festgefahrene Sonne, der Spiegel von hinten, das Auge als Sonnenaufgang, die Fahrt im Dunkeln, die neun Männer vor dem Fenster. Unter der 8 hielt die Station das dritte Hauptbild: Der Körper in 5.01/5.02 sah aus wie eine nackte Puppe und war klar schwächer gezeichnet als die Referenz, ebenso die dunkle Hand in 5.13.
+Die Noten gelten für den Stand **vor** dem Ausbessern. Den neuen Stand benotet Runde 2, und zwar jemand anderes: 5.01/5.02 und 5.15 bis 5.19 sind neu gezeichnet, und zwar von mir.
+
+**Zu viele Sprünge?** Nein. Von 4.22 bis 5.23 entsteht jedes Bild aus einem Ding des vorigen, ein harter Schnitt in 108 s. Die Reise Auge, Haut, Thymus ist durch die Halteschilder angekündigt. Eng ist nur 5.12 bis 5.15 (vier Orte in zwölf Sekunden). Weniger geht dort nicht, weil die Sätze selbst springen.
+
+### Motiv-Abgleich
+Alle Bilder eigen.
+
+### Die fünf schwächsten Szenen
+**1. 5.01/5.02 Der Körper als Land · 8:44 bis 8:49**
+Was stört: nackte, starre Puppe, die auch als Leiche lesbar war. Keine Einladung, kein Staunen, obwohl drittes Hauptbild.
+Stattdessen: Du liegst in der Morgensonne als Land, von oben gesehen: Haar aus silbernem Wald, Mantel aus gelben Weizenfeldern mit Hecken und runden Feldern als Knöpfen, im Gesicht ein See als Auge, die Tannen am Ufer sind die Wimpern. Erledigt.
+Code: `lib/d_body.mjs:162`, `scenes/s5a.mjs:32`
+
+**2. 5.15 bis 5.19 Der Brustkorb · 9:24 bis 9:42**
+Was stört: Die Rippen lasen sich als Tunnel. In 5.18 verschwand der Thymus ganz, obwohl der Satz nur „much of it“ sagt und 5.19 Hoffnung macht.
+Stattdessen: Blick von innen auf Brustbein und Rippen, darunter ein offener Bogen mit Abendlicht. Der dünne Goldrand bleibt im Sturm hängen. Durch den Bogen geht es zu den neun Männern. Erledigt.
+Code: `lib/d_nave.mjs:111` und `:100`, `scenes/s5a.mjs:242`
+
+**3. 5.13 Der Schnitt in der Hand · 9:18 bis 9:23**
+Was stört: Hand dunkel und verschrumpelt, dabei erzählt der Satz von Heilung wie bei einem Kind. Der Sturz drückte das Kind samt Kopf platt.
+Stattdessen: dein Handrücken im selben Hautton wie im Spiegelbild, mit gelbem Ärmel. Beim Sturz kippt das Rad, der Kopf bleibt rund. Erledigt.
+Code: `lib/d_skin.mjs:117` und `:181`
+
+**4. 5.20/5.21 Neun Männer, neun Aufnahmen · 9:42 bis 9:54**
+Was stört: Fläschchen und Kreideumrisse standen vor der unteren Reihe der Aufnahmen.
+Stattdessen: Die Fläschchen gehen mit dem Tageslicht, die Kreide wird leiser, sobald die Männer sitzen, und im Dunkeln fast unsichtbar. Erledigt. Ohne Ton verständlich: leere Plätze, neun Männer, Mittel, ein Jahr, neun Bilder, sieben werden golden.
+Code: `lib/d_nine.mjs`, `nineMen`
+
+**5. 5.05/5.06 Der Tropfen · 8:54 bis 9:01**
+Was stört: rotbraun, wirkte im Auge wie Blut.
+Stattdessen: bernsteinfarben wie im ganzen Film. Erledigt.
+Code: `lib/d_eye.mjs:142`
+
+### Muss
+Offen: keins.
+
+Erledigt: 1. 5.01/5.02 neu · 2. 5.13 Hand und Sturz · 3. 5.05/5.06 Farbe · 4. 5.18 Goldrand bleibt · 5. 5.15 Brustkorb · 6. 5.20/5.21 freie Sicht auf die Aufnahmen · 7. 4.28 → 4.29 und 5.12 → 5.13 hatten je etwa zwei fast schwarze Bilder, jetzt weich überblendet.
+8. KANTE 8:09.94 ist ein Fehlalarm und bleibt in der Ausgabe stehen: Das laufende Licht auf der Acht (4.20, Station C) rückt in Stufen. Gegenprobe an neun weiteren Zeitpunkten ringsum: dieselben Unterschiede, auch dort, wo kein Übergang beginnt.
+
+### Kann
+- 5.11, 9:11.5: Akzent auf „outside“, zum Beispiel ein Lichtsaum, der über die Hügel der Haut läuft.
+- 5.02 → 5.03, 8:49.50 bis 8:49.57: zwei bis drei Bilder lang liegen Kopf und Straße durchsichtig übereinander.
+- 5.11 → 5.12: Die Kiste wird als hartes Rechteck zum Bild im Bild.
+- 4.24 → 4.25: Die Sonne ist beim Anheben kurz unten abgeschnitten.
+- 4.22: Die drei Menschen bei „a lucky few“ sind blass.
+- 5.01: Das helle Ende des rechten Ärmels etwas dunkler, es sieht fast wie ein Verband aus.
+- Mehrere Übergänge gehen in etwas Rundes hinein (See, Tropfen, Knopf). Mit dem Bogen in 5.19 ist es einer weniger.
+
+### Bleibt so
+4.22/4.23 Menge in der Dämmerung · 4.24 Sonne schieben · 4.25 bis 4.28 Blister und Warteliste · 4.30 bis 4.32 Spiegel von hinten mit Ringen · 5.03 Straße · 5.04 Sonnenaufgang als Iris · 5.07 bis 5.09 Fahrt · 5.12 Schminktisch · 5.14 Mantel · 5.21 große Aufnahme · 5.22 Tür aus den zwei Blatthälften.
+
+### Selbst ausgebessert
+Direkt in den Dateien der Station D. Vorher-Stand in `/tmp/claude-0/f117/kritik-D/vorher/`, Änderungen in `ausgebessert.diff` daneben. In `lib/joins.mjs` habe ich nichts geändert, der Unterschied dort (S.38) stammt von Station F.
+
+| Datei | was | Bild für Bild angesehen |
+|---|---|---|
+| `lib/d_body.mjs` | Land neu, neue Route und Schildplätze. Weg sind die Exporte `EYE2`, `routeSpine`, `SPINE`, niemand benutzt sie | 8:44.3 bis 8:45.6 |
+| `scenes/s5a.mjs` | 5.02 → 5.03, 5.12 → 5.13, 5.19 → 5.20 neu, Goldrand bleibt | 8:49.0 bis 8:50.2 · 9:17.4 bis 9:18.4 · 9:41.9 bis 9:43.1 |
+| `lib/d_skin.mjs` | Hand, Schnitt, Sturz | 9:21.0 bis 9:22.0 |
+| `lib/d_eye.mjs` | Farbe des Tropfens | Standbilder 8:57, 9:00 |
+| `lib/d_nave.mjs` | Brustkorb, Goldrand, schnelleres Füllen des Blatts | 9:24.0 bis 9:25.0 · 9:37.3 bis 9:40.5 |
+| `lib/d_nine.mjs` | Fläschchen und Kreide | 9:49.0 bis 9:50.2 |
+| `lib/d_door.mjs` | Drehung ohne durchsichtige Beine, Licht in der Brust statt Flammen-Aufkleber, schmalerer Schal | Standbilder 9:55.8 bis 9:59 |
+| `lib/d_glass.mjs` | Ringe mit einer Kopie der Seite statt vier | Standbilder 8:42.6 bis 8:44.2 |
+| `scenes/s4b.mjs` | 4.28 → 4.29 | Standbilder 8:31.3 bis 8:32.2 |
+
+Danach: `pruefen.mjs` über 8:09 bis 10:00 nur der Fehlalarm. Nach den letzten Änderungen an 5.02 → 5.03 und 5.23 liefen 8:44 bis 8:54 und 9:50 bis 10:00 noch einmal, ohne Fund. `pruefen.py` 5 Sprünge (neu: 9:55.73, drei Felder an der Tür), Median 0,91, p90 3,99, Stillstand 0,8 %, Helligkeit 123. Die Helligkeit liegt über #123 (79 bis 90), weil die Station im Morgenlicht spielt.
+In `docs/shots.md` nachziehen: 5.01 (Mantel aus Weizenfeldern, See als Auge), 5.15 (Bogen unter dem Brustbein), 5.20 (Übergang durch den Bogen).
+
+**Rechenzeit** je Bild in 1080p, ein Prozess, andere Stationen rechneten zugleich (Werte eher zu hoch):
+
+| Stelle | vorher | jetzt |
+|---|---|---|
+| 5.21 große Aufnahme, 9:52 bis 9:54 | 680 bis 710 ms | 140 bis 200 ms |
+| 5.01 bis 5.20 sonst, ohne Übergänge | nicht einzeln gemessen | 70 bis 180 ms |
+| 4.30 bis 4.32 Kronleuchter und Spiegel, 8:36 bis 8:44 | 250 bis 425 ms | 250 bis 415 ms, **weiter über 250** |
+| 4.24 Sonne schieben, etwa 2 s | rund 350 ms | unverändert, **weiter über 250** |
+| 4.22 zweite Hälfte | 200 bis 280 ms | unverändert, knapp darüber |
+| Übergänge 4.22 → 4.25 und 5.21 → 5.22 | 300 bis 580 ms | unverändert |
+
+In 4.30 bis 4.32 kostet der kleine Kronleuchter allein 100 bis 200 ms und deine große Figur etwa 100 bis 140 ms. Schneller ginge es nur ohne Korn oder ohne flackernde Flammen, das sähe man. Bei 20 s Film ist der Mehraufwand im Endrender rund eine Minute, darum so gelassen.
+
+### Satz für Satz
+| Zeile | Satz | was das Bild ohne Ton sagt | Urteil |
+|---|---|---|---|
+| 4.22/4.23 | every patient, not just a lucky few | Erst drei im Licht, dann geht die Sonne für alle auf | gut |
+| 4.24 | help push for? | Viele schieben eine festsitzende Sonne den Hang hinauf | sehr gut |
+| 4.25 bis 4.28 | Subscribe, waitlist | Blister, Zeichnung, Zettel WAITLIST | gut |
+| 4.29/4.30 | closes that loop, one part at a time | Goldene Acht in deiner Brust, darin geht Kerze für Kerze an | sehr gut |
+| 4.31/4.32 | question from the mirror | Du von hinter dem Spiegel, Hand am Glas, drei Zettel | sehr gut |
+| 5.01/5.02 | delivered, place by place | vorher: Puppe mit Leitungen · jetzt: du als Land, Kisten fahren von Schild zu Schild | behoben |
+| 5.03 | easiest to reach comes first | Straße, vorn das Schild EYE | gut |
+| 5.04 bis 5.06 | eyes, one injection, three switches | Auge als Sonnenaufgang, ein Tropfen mit drei Schaltern, einer bleibt draußen | gut, Farbe behoben |
+| 5.07 bis 5.09 | drive home, curb, cyclist | Nachtfahrt, Bordstein und Radfahrer tauchen auf | sehr gut |
+| 5.10/5.11 | your skin, on the outside | Haut als Hügel, Kisten haben es nicht weit | gut, „outside“ ohne Akzent |
+| 5.12 | isn't vanity | Schminktisch geht aus, du gehst weg | sehr gut |
+| 5.13 | cut closing, fell off your bike | Schnitt schließt sich, Kind fällt und fährt weiter | behoben |
+| 5.14/5.15 | deeper, behind your breastbone | Mantel geht auf, Brustkorb mit goldenem Blatt | behoben |
+| 5.16/5.17 | trains cells, turned to fat | Zellen kommen leuchtend heraus, Blatt schrumpft und wird blass | gut |
+| 5.18/5.19 | a cold can sit, may not be permanent | Schneesturm in der Brust, Goldrand bleibt, eine Flocke steigt | behoben |
+| 5.20/5.21 | nine men, a year, scans | Kreideplätze, neun Männer, Jahreszeiten, sieben von neun werden golden | gut, Sicht jetzt frei |
+| 5.22/5.23 | winter comes, you stay well | Blatt wird Tür, du gehst warm durch den Schnee | gut |
+
+## G · Ende, Runde 1
+
+Geprüft: 15:27 bis 17:25, Zeilen S.39 bis S.73 mit dem Endbild. Grundlage der Noten: die Vorschau des Baus, Bögen alle 0,5 s, Streifen aller Übergänge, Einzelbilder aus dem Code. **Die Noten gelten dem Stand vor meinen Ausbesserungen.** Eine neue Note braucht einen frischen Blick (Runde 2).
+Werkzeuge, vorher: `pruefen.mjs` ohne Fund, Tempo je Stück 3,0 / 4,3 / 2,4 / 3,1 / 6,9 s je Bild, unter 1,5 s ohne Übergang S.40, S.46, S.55, S.56, S.57, S.66, S.72 · `pruefen.py` 2 Sprünge (15:29,65 und 17:08,48, beide angesehen: schnelle Fläche im Übergang, harmlos), keine Blitze, Bewegung 0,57 (#123: 0,8 bis 1,8), obere Bewegung 3,78 (4 bis 8), Stillstand 2,4 %, Helligkeit 112 (79 bis 90).
+Werkzeuge, nachher: `pruefen.mjs` ohne Fund, dieselben kurzen Bilder · `pruefen.py` dieselben 2 Stellen (15:29,63 und 17:08,60), keine Blitze, 1 harter Schnitt gemeldet bei 17:08,37 (schnelle Fahrt vom Griff zurück, 0,5 je Minute, erlaubt 0,9), Bewegung 0,57, obere Bewegung 3,83, Stillstand 3,15 % (Grenze 2,7, liegt am ruhigen Endbild), Helligkeit 112.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 7 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 7 |
+| Eigene Motive (gegen `films/MOTIVE.md`, vor den Referenzbildern benotet) | 9 |
+| Bewegung und Kamera | 6 |
+| Übergänge | 6,5 |
+| Abwechslung | 8 |
+| **Gesamt** | **6,5** |
+
+Es tragen die eigene Bildwelt (Notizbuch mit der Strecke, Zettel am Spiegel, Buch, Riese) und der Aufgang in S.62 bis S.64. Von der 8 hielten die Station das Schlussbild ab (Koffer über Kopf geworfen, Riese zwischen den Stufen wie ein Fehler), die Taste, die in S.67 bis S.69 vorwärts zeigte, und flache Papierformen in den Übergängen. Schwächer gezeichnet als die Referenz bleiben der Arm von Simon (16:12,8) und der Hinterkopf des Riesen in S.64.
+
+### Motiv-Abgleich
+Alle Bilder eigen.
+
+### Die fünf schwächsten Szenen
+**1. S.73 Der Koffer geht hinauf · 17:09**
+Was stört: Der Koffer flog fast über den Kopf, die Figur beugte sich, der Riese tauchte in Stücken zwischen den Stufen auf. Ohne Ton: jemand wirft Gepäck.
+Stattdessen: Du gehst aufrecht Stufe für Stufe, der Koffer hängt an deiner Seite, oben stellst du ihn ab. Der Riese liegt gebeugt hinter der Treppe und richtet sich mit jedem deiner Schritte ein Stück auf.
+Code: `lib/g_station.mjs` (`walking`, `risen`), `lib/g_climb.mjs`, `scenes/end.mjs` (`stairState`). **Gebaut.**
+
+**2. S.67 bis S.69 Ihr zwei · 16:54**
+Was stört: Von der anderen Seite zeigte die Taste ▷▷, also Vorlauf, das Gegenteil des Films. Bei 16:54,5 standen zwei Tasten nebeneinander.
+Stattdessen: Dieselbe Rückspul-Taste wie im ganzen Film, breiter, dem Betrachter zugedreht. Die fliegende Taste landet genau auf der in der Brust.
+Code: `lib/g_side.mjs` (neu), `scenes/end.mjs` (`keyToKey`). **Gebaut.**
+
+**3. S.69 → S.70 Hinunter zum Bahnhof · 17:01**
+Was stört: Der Arm wurde zu einem flachen blauen Paddel und dann zur Treppe.
+Stattdessen: Der Riese setzt sich hinter die Treppe, du steigst von seiner Hand auf den Bahnsteig.
+Code: `scenes/end.mjs` (`downToStation`), `lib/g_station.mjs` (`stepDown`). **Gebaut.**
+
+**4. S.63 Es hat nur seine Stelle verloren · 16:40**
+Was stört: Die Taste war von der Seite ein schmaler Strich, der Reif fuhr beim Aufleuchten durch den Kopf, das Leseband sah aus wie ein Gehstock.
+Stattdessen: breite Taste, die beim Aufleuchten kurz größer wird, größerer Schein, der Reif verlischt, das Band liegt weich über dem Bein.
+Code: `lib/g_giant.mjs` (`oldGiant`). **Gebaut.**
+
+**5. S.42 → S.43 und S.47 → S.48 · 15:38, 15:53**
+Was stört: ein blauer Klecks und ein grauer Block ziehen durchs Bild.
+Stattdessen: Die blaue Mappe ist der liegende Koffer und stellt sich auf. Die Tasche mit dem Lauch wird vor dem Marktstand abgestellt.
+Code: `scenes/end.mjs` (`folderToCase`, `bagToStall`). **Gebaut.**
+
+### Muss
+Offen: keine. Erledigt sind die fünf oben und dazu:
+- Endbild: der Wartende, der Zug und Wolken lagen in den freien Feldern. Jetzt ist beides von 17:10,4 bis 17:25,4 leer (75 Bilder gemessen, keine Kante, nur schwebender Staub).
+- S.50: `118 / 76` statt `124 / 78`. „58 m“ bleibt.
+- S.49, S.50: angeschnittene Wörter im Notizbuch, „40 m“ war verdeckt.
+
+### Kann
+- S.59 und S.60 rechnen weiter etwas über dem Ziel von 250 ms je Bild (Zahlen unten).
+- S.39 → S.40: Der Lichtstreifen wird als glatte beige Fläche zum Tisch (15:29,6). Nicht angefasst, weil Station F gerade in S.39 hineinbaut.
+- S.43 „Then lift“ (15:39,1) hat keinen eigenen Schlag, der Koffer steht schon.
+- S.52: Simons Arme wirken gummiartig (16:12,8).
+- S.64: Hinterkopf des Riesen mit heller V-Kante. S.63 → S.64 bei 16:43,2 kurz doppelt belichtet.
+- S.66: Der Knopf verdeckt deine Schulter.
+- S.55 bis S.57 stehen je rund 1 s. Das ist eine Aufzählung an derselben Wand und kein Sprung im Gedanken, darf so bleiben.
+- S.63: Das volle Licht steht rund 2 s, mehr gibt der Ton nicht her.
+
+### Bleibt so
+Die drei Zettel am Spiegel mit der Kerzen-60, der Zettel, der vom Spiegel fällt, das Buch mit den Zeichnungen auf den Blättern, die Menge der Riesen und die Lichtwelle, Hand am Griff in S.72, das erste Bild S.39.
+
+### Selbst ausgebessert
+Diff: `/tmp/claude-0/f117/kritik-G/aenderungen.diff`, alte Dateien in `/tmp/claude-0/f117/kritik-G/vorher/`. Vorschau in halber Größe mit allen Änderungen: `/tmp/claude-0/f117/kritik-G/vorschau-nachher.mp4` (beginnt bei 15:28).
+Neben den Punkten oben:
+- S.66: Die beiden Dreiecke wurden auf dem Weg zum Knopf für einige Bilder zu Scherben. Jetzt öffnen sie sich gleichmäßig.
+- S.60, S.61: 5 statt 7 Blätter zugleich. Mit 4 meldete `pruefen.py` Blitze, deshalb nicht weniger.
+- S.58, S.59: Glas, Lichtstreifen und Strahlen werden nur einmal gemalt, in S.63 auch die Strahlen.
+
+Rechenzeit je 1080p-Bild (Median, der Rechner war unterschiedlich belastet, Streuung rund 10 %): S.59 302 → 275 ms, S.60 309 → 264 ms, S.63 276 → 223 ms, Endbild rund 235 ms. S.59 und S.60 liegen damit noch über 250. Am teuersten ist in S.59 dein Spiegelbild (etwa 55 ms), das soll nicht schlechter werden.
+
+Nach dem Einbau Bild für Bild angesehen oder in dichten Schritten: 15:38,4 bis 15:39,6 · 15:53,2 bis 15:54,3 · 16:01,9 bis 16:03,8 · 16:29,9 bis 16:31,2 · 16:40,0 bis 16:42,0 · 16:52,1 bis 16:55,0 · 17:00,7 bis 17:02,3 · 17:08,1 bis 17:15,3 · Endbild alle 1 bis 2 s. Nicht in voller Größe bewegt angesehen, das bleibt für Runde 2.
+
+### Satz für Satz
+Urteil nach dem Ausbessern. „neu“ = von mir geändert.
+
+| Zeile | Satz | was das Bild ohne Ton sagt | Urteil |
+|---|---|---|---|
+| S.39 | So start this week. | Du ziehst an der Kordel, der Vorhang geht auf, Morgenlicht (am Anfang liegt noch die Tafel des Clips darüber, bekannt) | gut |
+| S.40 | Have your blood pressure taken. | Manschette am Arm, Zeiger steigt, Ärztin gegenüber | gut, kurz |
+| S.41 | If it's high, get it treated … | Der Zeiger steht im Roten, Wasserglas und Rezept auf dem Tisch, draußen gehen die Lichter eines Festes an | gut |
+| S.42 | Same with any health condition. | Mappen auf dem Tisch | gut |
+| S.43 | Then lift, before a suitcase reminds you. | Du stehst nachts vor einem großen Koffer | gut, „lift“ ohne eigenen Schlag; Übergang neu |
+| S.44 | Twice a week, stand up from a chair … | Aufstehen und Hinsetzen, die Hände frei | gut |
+| S.45 | Once that's easy, hold something heavy. | Dasselbe mit einer vollen Kanne | gut |
+| S.46 | Carry full shopping bags, too. | Du trägst zwei volle Taschen | gut, kurz |
+| S.47 | It should feel hard, but under control. | Faust um die Henkel | gut |
+| S.48 | Put the capsule money into real food … | Kapseln werden am Stand zu Gemüse, die Packung PRESCRIBED bleibt | gut; Übergang neu |
+| S.49 | Then write down your blood pressure … | Notizbuch, du läufst mit dem Koffer über die Zeile | gut; Ausschnitt neu |
+| S.50 | They're crude, but they're honest. | 118/76, 20 m, 40 m, 58 m | gut; Zahl neu |
+| S.51 | Those plain, honest numbers … | Simon sortiert am Tisch in zwei Kisten | gut |
+| S.52 | If you want to begin somewhere … | Simon neben der Tafel mit dem Video | gut, Arme schwach |
+| S.53 | Now go back to that morning at sixty … | Du von hinten vor dem Spiegel, Torte mit 60 | gut |
+| S.54 | You were reading a list of losses. | Drei Zettel am Spiegel | gut |
+| S.55 | The cut. | Hand mit Naht | gut, kurz |
+| S.56 | The cold. | Brust mit Eisstern | gut, kurz |
+| S.57 | The suitcase. | Koffer auf der Treppe | gut, kurz |
+| S.58 | Only this time, you've been lifting. | Ärmel hoch, kräftige Unterarme im Spiegel | gut |
+| S.59 | And the suitcase isn't on the list anymore. | Der dritte Zettel leuchtet und fällt | sehr gut |
+| S.60 | The other two may be waiting on a page … | Hand und Brust als Zeichnung, dahinter rennen Buchseiten | gut |
+| S.61 | … a machine is learning where that page is. | Ein leuchtender Reif sucht über dem Buch und hält an | gut |
+| S.62 | Your body never forgot how to be young. | Gebeugter Riese mit dunkler Taste, du an seinem Knie | gut; Band neu |
+| S.63 | It only lost its place. | Der Reif kommt herab, die Taste geht an, er richtet sich auf | sehr gut; Taste neu |
+| S.64 | A future where that help reaches everyone … | Ein Riese leuchtet, dann alle bis zum Horizont | sehr gut |
+| S.65 | Would you like to be part of that? | Du drehst dich zu uns um | gut |
+| S.66 | Subscribe. | Die Taste wird zum Knopf | gut; Falten neu |
+| S.67 | Want to learn how films like this are made? | Du sitzt auf der Hand deines Riesen | gut, Bild trägt eher Stimmung als den Satz; Taste neu |
+| S.68 | I will share my knowledge soon. | Ihr schaut hoch, die Sterne gehen an | gut |
+| S.69 | The waitlist is in the pinned comment. | Zettel WAITLIST, PINNED COMMENT mit Stecknadel | gut |
+| S.70 | A few weeks later, a staircase … | Du steigst von der Hand auf den Bahnsteig vor eine Treppe | gut, neu |
+| S.71 | Someone is waiting behind you. | Jemand mit Aktentasche stellt sich hinter dich | gut |
+| S.72 | You take hold of the handle. | Hand schließt sich um den Griff | gut, kurz |
+| S.73 | The suitcase goes up. | Du trägst den Koffer mühelos hinauf, der Riese richtet sich mit dir auf | sehr gut, neu |

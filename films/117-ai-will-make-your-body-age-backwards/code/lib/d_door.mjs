@@ -117,14 +117,14 @@ function walker(ctx, t, { out, turn, go, tied }) {
   const late = turn * out;
   if (tied === 1 && late > 0.4) scarf(ctx, scarfLine(t, me, s2(clamp((late - 0.4) / 0.6))), me.h * 0.056);
   const seen = (yaw) => (c) => you(c, me.x, me.y, me.h, { t, age: 60, yaw, stoop: 0, ph: go / (me.h * 0.6), amp: s2(clamp(out * 4)), wind: 0.55, l: 0.5, r: 1, top: 0.8, arms: 'down', nod: 0.12 });
-  blendOf(ctx, s2(lin(0, 0.3, turn)), seen(2), seen(mix(1.7, 1, s2(turn))));
+  blendOf(ctx, s2(lin(0.04, 0.14, turn)), seen(2), seen(mix(1.7, 1, s2(turn))));
   const [cx, cy] = [me.x + 0.045 * me.h * turn, me.y - 0.655 * me.h]; // the light in the chest
   const warm = s2(clamp(turn * 1.6 - 0.4));
   if (warm > 0) {
     halo(ctx, cx, cy, me.h * 0.36, '#ffb43c', 0.95 * warm, { grain: 0.3 });
     halo(ctx, cx, cy, me.h * 0.12, '#fff3cc', 0.95 * warm, { grain: 0.15 });
-    for (const [size, tone] of [[1.7, '#ff8f1f'], [0.8, '#ffd23c']]) faded(ctx, warm, (c) => form(c, smooth([[cx + 3 * Math.sin(t * 8), cy - me.h * 0.05 * size, 1], [cx + me.h * 0.02 * size, cy + me.h * 0.004], [cx, cy + me.h * 0.028], [cx - me.h * 0.02 * size, cy + me.h * 0.004]]), tone));
-    if (tied > 0) faded(ctx, warm * tied, (c) => lineOf(c, [[me.x - me.h * 0.052, me.y - me.h * 0.79], [me.x, me.y - me.h * 0.772], [me.x + me.h * 0.05, me.y - me.h * 0.782]], [[me.h * 0.062, '#8a5a34'], [me.h * 0.054, '#e9c27a'], [me.h * 0.02, '#fff3cc', 0.75]], { curved: true }));
+    for (const [size, tone] of [[1.15, '#ffd873'], [0.6, '#fffbe4']]) faded(ctx, warm, (c) => form(c, smooth([[cx + 3 * Math.sin(t * 8), cy - me.h * 0.05 * size, 1], [cx + me.h * 0.02 * size, cy + me.h * 0.004], [cx, cy + me.h * 0.028], [cx - me.h * 0.02 * size, cy + me.h * 0.004]]), tone));
+    if (tied > 0) faded(ctx, warm * tied, (c) => lineOf(c, [[me.x - me.h * 0.052, me.y - me.h * 0.79], [me.x, me.y - me.h * 0.772], [me.x + me.h * 0.05, me.y - me.h * 0.782]], [[me.h * 0.05, '#8a5a34', 0.6], [me.h * 0.044, '#e9c27a'], [me.h * 0.014, '#fff3cc', 0.6]], { curved: true }));
   }
 }
 /**

@@ -1,14 +1,14 @@
 // Station G, 15:27 to the end, rows S.39 to S.73 and the end picture: start with one visit, the suitcase, Simon, the notes on the mirror, the lost page, and up the stairs.
 import { checkup, curtainRoom, FOLDER, puller, TABLE } from '../lib/g_home.mjs';
 import { bigCase, canAt as canPlace, chairRoom, hallway, NIGHTCASE, SEAT, wateringCan } from '../lib/g_lift.mjs';
-import { bag, FIST, fistShot, handOf, stall, street } from '../lib/g_out.mjs';
+import { bag, FIST, fistShot, handOf, stall, street, YOURBAG } from '../lib/g_out.mjs';
 import { ENDSAT, LINE, notebook } from '../lib/g_note.mjs';
 import { DESK, PLANK, sorting } from '../lib/g_simon.mjs';
 import { atMirror, bathroom, GLASS, mirrorRim, PINNED, sailing, SHEET } from '../lib/g_bath.mjs';
 import { BIG, pages, PAIR } from '../lib/g_book.mjs';
-import { button, everyone, FIRSTKEY, friends, oldGiant } from '../lib/g_giant.mjs';
-import { GRIP, gripShot, stairsOutline, station } from '../lib/g_station.mjs';
-import { bk, c3i, halo, kf, lin, mix, morph, q4, resample, s2, spline, xo, zoomTo } from '../../../../bausatz/index.mjs';
+import { button, everyone, FIRSTKEY, friends, oldGiant, PAIRED, pairedAt } from '../lib/g_giant.mjs';
+import { behindStairs, GRIP, gripShot, stairsIn, station, stepDown, stepsAt, yourCase } from '../lib/g_station.mjs';
+import { bk, c3i, halo, kf, lin, mix, morph, q4, resample, s2, xo, zoomTo } from '../../../../bausatz/index.mjs';
 import { between, blendOf, boxPts, carry, change, dive, faded, HOME, inAndOut, lineOf, on, said, shot, softly, step, through, tone, way } from '../lib/g_kit.mjs';
 import { body, fade, note, rewindKey, rim } from '../lib/signs.mjs';
 
@@ -84,7 +84,7 @@ const stallShot = (ctx, t, s) => {
 const noteCam = (t, s) => {
   const [first, second] = [said(s, 'S.49'), said(s, 'S.50')];
   const [and, far, full, crude] = [first('and'), first('how far'), first('suitcase'), second('crude')];
-  return zoomTo(zoomTo(on(900, 470, 1.12, 960, 500), on(700, 660, 1.28, 760, 640), q4(lin(and - 0.2, far + 0.5, t))), on(1290, 660, 1.42, 1040, 640), q4(lin(full - 0.3, crude + 0.4, t)));
+  return zoomTo(zoomTo(on(900, 470, 1.12, 960, 500), on(700, 650, 1.2, 760, 640), q4(lin(and - 0.2, far + 0.5, t))), on(1290, 640, 1.2, 1130, 640), q4(lin(full - 0.3, crude + 0.4, t)));
 };
 const noteShot = (ctx, t, s) => {
   const [first, second] = [said(s, 'S.49'), said(s, 'S.50')];
@@ -134,7 +134,7 @@ const bathShot = bathPicture();
 
 // ── S.60, S.61 · the page your cells can't find ──
 /** How many leaves have turned: fast while nobody finds the page, slower and slower while the machine learns, and then none */
-const leavesAt = (t, from, slow, stop) => { const fast = 1.15; const u = lin(slow, stop, t); return fast * (Math.min(t, slow) - from) + fast * (stop - slow) * (u - u * u / 2); };
+const leavesAt = (t, from, slow, stop) => { const fast = 1.3; const u = lin(slow, stop, t); return fast * (Math.min(t, slow) - from) + fast * (stop - slow) * (u - u * u / 2); };
 const pageCam = (t, s) => on(960, 640, 1 + 0.07 * lin(said(s, 'S.60')("can't"), said(s, 'S.61')('is', 1) + 0.85, t));
 /** How solid the paper of the two notes still is, in steps */
 const paperAt = (t, s) => step(1 - softly(said(s, 'S.60')('page') - 0.75, said(s, 'S.60')('page') + 0.1, t), 24);
@@ -143,7 +143,7 @@ const pagePicture = (bare = false) => (ctx, t, s) => {
   const [a, cant, machine, learning, where] = [s.r('S.60'), first("can't"), second('machine'), second('learning'), second('where')];
   const stop = second('is', 1) + 0.05;
   shot(ctx, pageCam(t, s), (c) => pages(c, t, {
-    run: leavesAt(t, a - 1.4, learning, stop), last: leavesAt(stop, a - 1.4, learning, stop), solid: paperAt(t, s), away: bare ? 1 : lin(cant + 0.35, machine - 0.2, t),
+    run: leavesAt(t, a - 1.44, learning, stop), last: leavesAt(stop, a - 1.44, learning, stop), solid: paperAt(t, s), away: bare ? 1 : lin(cant + 0.35, machine - 0.2, t),
     ring: lin(machine - 0.75, machine + 0.35, t), search: softly(machine + 0.1, machine + 0.6, t) * (1 - 0.6 * softly(stop, stop + 0.6, t)), found: softly(where + 0.1, stop + 0.4, t),
   }));
 };
@@ -155,7 +155,7 @@ const placeCam = (t, s) => zoomTo(on(980, 620, 1.12, 960, 560), HOME, q4(lin(sai
 const placeShot = (ctx, t, s) => {
   const [lost, place, never, young] = [said(s, 'S.63')('lost'), said(s, 'S.63')('place'), said(s, 'S.62')('forgot'), said(s, 'S.62')('young')];
   shot(ctx, placeCam(t, s), (c) => oldGiant(c, t, {
-    ring: lin(s.r('S.63') - 0.75, lost + 0.05, t) * (1 - s2(lin(place + 0.2, place + 0.95, t))), laid: lin(lost + 0.05, place + 0.1, t), flare: softly(place + 0.02, place + 0.32, t), up: s2(lin(place + 0.1, place + 1.05, t)), dawn: softly(place + 0.12, place + 1.3, t), nod: softly(never, young, t) * 0.5 + 0.5 * softly(place, place + 0.6, t),
+    ring: lin(s.r('S.63') - 0.75, lost + 0.05, t) * (1 - 0.35 * s2(lin(place + 0.02, place + 0.6, t))), gone: step(softly(place + 0.06, place + 0.42, t), 16), laid: lin(lost + 0.05, place + 0.1, t), flare: softly(place + 0.02, place + 0.32, t), up: s2(lin(place + 0.1, place + 1.05, t)), dawn: softly(place + 0.12, place + 1.3, t), nod: softly(never, young, t) * 0.5 + 0.5 * softly(place, place + 0.6, t),
   }));
 };
 
@@ -173,22 +173,25 @@ const crowdShot = (ctx, t, s) => {
 
 // ── S.67 to S.69 · the two of you ──
 const friendsCam = (t, s) => closing(zoomTo(on(1240, 620, 1.1, 1090, 620), on(960, 540, 1.01), q4(lin(s.r('S.68') - 0.5, said(s, 'S.69')('waitlist') - 0.3, t))), t - s.r('S.67'), [1000, 460], 0.007);
-const friendsShot = (ctx, t, s) => {
+const friendsState = (t, s) => {
   const [share, wait] = [s.r('S.68'), said(s, 'S.69')('waitlist')];
-  shot(ctx, friendsCam(t, s), (c) => friends(c, t, { stars: lin(share - 0.25, share + 1.5, t), look: softly(share - 0.2, share + 0.5, t) * (1 - 0.5 * softly(wait, wait + 0.6, t)), paper: t - wait + 0.35 }));
+  return { stars: lin(share - 0.25, share + 1.5, t), look: softly(share - 0.2, share + 0.5, t) * (1 - 0.5 * softly(wait, wait + 0.6, t)), paper: t - wait + 0.35 };
 };
+const friendsPicture = (bare = false) => (ctx, t, s) => shot(ctx, friendsCam(t, s), (c) => friends(c, t, { ...friendsState(t, s), bare }));
+const friendsShot = friendsPicture();
 
 // ── S.70 to the end · up the stairs ──
-const stairCam = (t, s) => { const go = said(s, 'S.73')('goes'); return zoomTo(zoomTo(closing(on(760, 660, 1.14, 860, 640), Math.min(t, go) - s.r('S.70'), [860, 660], 0.009), on(860, 640, 1.42, 860, 600), q4(lin(go - 0.5, go + 0.4, t))), HOME, q4(lin(go + 0.85, go + 2.3, t))); };
-const stairShot = (ctx, t, s) => {
-  const [here, behind, hold, up] = [s.r('S.70'), said(s, 'S.71')('waiting'), s.r('S.72'), said(s, 'S.73')('goes')];
-  const go = up - 0.02;
-  // the shadow gets up step by step, with you
-  const rise = kf(t, [[go + 0.05, 0], [go + 0.62, 0.62, xo], [go + 1.15, 0.62], [go + 1.6, 0.76, xo], [go + 1.75, 0.76], [go + 2.2, 0.86, xo], [go + 2.35, 0.86], [go + 2.85, 0.94, xo], [go + 3.0, 0.94], [go + 3.6, 1, xo]]);
-  shot(ctx, stairCam(t, s), (c) => station(c, t, {
-    go, bend: softly(hold - 0.5, hold + 0.1, t), waiter: lin(behind - 0.95, behind + 0.55, t), follow: lin(go + 0.35, go + 1.65, t), warm: softly(go, go + 3, t), far: lin(go + 6, go + 13.5, t) + (t < here + 5 ? lin(here - 1, here + 4.5, t) : 0), rise,
-  }));
+const goAt = (s) => said(s, 'S.73')('goes') - 0.03;
+// one quiet move back, so that both free fields of the end picture are empty when it begins
+const stairCam = (t, s) => { const go = goAt(s); return zoomTo(zoomTo(closing(on(760, 660, 1.14, 860, 640), Math.min(t, go) - s.r('S.70'), [860, 660], 0.009), on(850, 690, 1.24, 850, 650), q4(lin(go - 0.7, go + 0.1, t))), HOME, q4(lin(go + 0.15, go + 1.6, t))); };
+const stairState = (t, s) => {
+  const [here, behind, hold, go] = [s.r('S.70'), said(s, 'S.71')('waiting'), s.r('S.72'), goAt(s)];
+  // the giant gets up step by step, with you: a little on each of the first seven
+  const q = stepsAt(t, go);
+  const rise = Array.from({ length: 6 }, (_, i) => s2(lin(i + 0.75, i + 1.7, q))).reduce((sum, value, i) => sum + value * [0.2, 0.2, 0.18, 0.16, 0.14, 0.12][i], 0);
+  return { go, bend: softly(hold - 0.5, hold + 0.1, t), waiter: lin(behind - 0.95, behind + 0.55, t), follow: lin(go + 0.1, go + 1.5, t), warm: softly(go, go + 3.5, t), far: t < here + 5 ? lin(here - 1, here + 4.5, t) : 0, rise, burn: softly(0.7, 2.7, q) };
 };
+const stairShot = (ctx, t, s) => shot(ctx, stairCam(t, s), (c) => station(c, t, stairState(t, s)));
 const gripPicture = (ctx, t, s) => gripShot(ctx, t, { come: lin(s.r('S.72') - 0.2, s.r('S.72') + 0.45, t), close: lin(s.r('S.72') + 0.4, said(s, 'S.72')('handle') + 0.15, t), lift: 26 * softly(said(s, 'S.72')('handle') + 0.3, s.r('S.73') + 0.3, t) });
 
 // ── the ways from picture to picture ──
@@ -207,16 +210,17 @@ const seen = (cam, [x, y, size]) => [...through(cam, [x, y]), size * cam.s];
 
 /** S.39 → S.40: the bright strip on the floor becomes the table */
 const lightToTable = turnInto((t, s) => resample(inPicture(curtainCam(t, s), [[1060, 882], [1500, 882], [1040, 1200], [20, 1200], [770, 882], [1060, 882]]), 160), (t, s) => resample(inPicture(checkCam(t, s), [[620, TABLE.back], [2060, TABLE.back], [2060, TABLE.front], [-140, TABLE.front], [-140, TABLE.back], [620, TABLE.back]]), 160), [['#ffd796', '#fff6d6'], ['#e0a08c', '#fff0cc']], { fades: [0.3, 0.54], seen: [0.1, 0.66], grow: [0.02, 0.62] });
-/** S.42 → S.43: the blue folder stands up as the suitcase */
+/** S.42 → S.43: the blue folder on top stands up and is the suitcase, which lies flat at first */
 const folderToCase = between((ctx, u, before, after, t, s) => carry(ctx, u, before, (c) => hallPicture(true)(c, t, s), {
-  from: seen(checkCam(t, s), [FOLDER[0], FOLDER[1] - 34, 190]), to: seen(hallCam(t, s), [NIGHTCASE[0], NIGHTCASE[1] - NIGHTCASE[2] * 0.5, NIGHTCASE[2]]), fade: [0.3, 0.6], bow: 60, keep: 0.6, land: [0.12, 0.999],
+  from: seen(checkCam(t, s), [FOLDER[0] + 6, FOLDER[1] - 36, 312]), to: seen(hallCam(t, s), [NIGHTCASE[0], NIGHTCASE[1] - NIGHTCASE[2] * 0.5, NIGHTCASE[2]]), fade: [0.24, 0.52], bow: 70, keep: 0.6, land: [0.14, 0.999],
   draw: (c, x, y, size, share) => {
-    const [a, b] = [size, size];
-    const lying = resample([[x, y - a * 0.17], [x + a * 0.72, y - a * 0.17], [x + a * 0.86, y + a * 0.15], [x - a * 0.86, y + a * 0.15], [x - a * 0.7, y - a * 0.17], [x, y - a * 0.17]], 160);
-    const standing = boxPts(x - b * 0.35, y - b * 0.48, b * 0.7, b * 0.94);
-    const shape = morph(lying, standing, s2(lin(0.12, 0.7, share)));
-    if (share < 0.86) body(c, shape, tone('#4a72c8', '#2a4fb0', share), fade(x + size * 0.5, y - size * 0.4, x - size * 0.2, y + size * 0.2, tone('#cfe0ff', '#e8b89c', share), 0.7));
-    faded(c, s2(lin(0.6, 0.85, share)), (q) => bigCase(q, x, y + b * 0.5, b, { lit: 0.8, side: 1, handle: 0.55 }));
+    const up = s2(lin(0.2, 0.86, share));
+    c.save();
+    c.translate(x, y);
+    c.scale(1, mix(0.2, 1, s2(lin(0.08, 0.5, share))));
+    c.rotate(mix(-Math.PI / 2, 0, up));
+    bigCase(c, 0, size * 0.5, size, { lit: 0.8, side: 1, handle: 0.55 * s2(lin(0.6, 0.95, share)) });
+    c.restore();
   },
 }));
 /** S.43 → S.44: the suitcase lies down, flat, as the seat of the chair */
@@ -246,8 +250,14 @@ const canToBag = between((ctx, u, before, after, t, s) => {
 });
 /** S.46 → S.47: down to the fist around the handles of the left bag */
 const toFist = closer((t, s) => { const { h, y } = streetState(t, s); const [x, top] = handOf(0, y, h); return [x - 14, top, 0.225 * h]; }, () => [FIST.x, FIST.y, 760]);
-/** S.47 → S.48: the bag is set down as a crate on the stall */
-const bagToCrate = turnInto(() => resample([[900, 1000], [1240, 1010], [1290, 1180], [1200, 1300], [600, 1300], [510, 1180], [560, 1010], [900, 1000]], 160), (t, s) => resample(inPicture(stallCam(t, s), [[666, 660], [838, 660], [862, 900], [470, 900], [494, 660], [666, 660]]), 160), [['#3f8f8a', '#d8f8dc'], ['#5a3058', '#c98a5c']], { fades: [0.3, 0.56], seen: [0.16, 0.8] });
+/** S.47 → S.48: away from the fist, the bag stands on the counter of the stall */
+const bagToStall = between((ctx, u, before, after, t, s) => {
+  const [bx, by, wide] = seen(stallCam(t, s), YOURBAG);
+  const e = q4(lin(0.08, 1, u));
+  const [x, y] = [mix(FIST.x, bx, e), mix(640, by, e)];
+  shot(ctx, on(bx, by, Math.max(Math.exp(mix(Math.log(760 / wide), 0, e)), x / (bx + 110), 1), x, y), after); // the picture never ends inside the page
+  faded(ctx, 1 - s2(lin(0.14, 0.44, u)), before);
+});
 /** S.48 → S.49: the white front of the box opens as the page of the notebook */
 const boxToPage = (ctx, u, before, after, t, s) => {
   const cam = stallCam(t, s);
@@ -296,10 +306,20 @@ const pageToGiant = (ctx, u, before, after, t, s) => {
 const overShoulder = closer((t, s) => seen(placeCam(t, s), [700, 330, 176]), (t, s) => seen(crowdCam(t, s), [384, 667, 420]), [0.4, 0.6]);
 /** S.66 → S.67: the key of the first giant leads down to yours */
 const keyToKey = (ctx, u, before, after, t, s) => carry(ctx, u, before, after, {
-  from: seen(crowdCam(t, s), FIRSTKEY), to: seen(friendsCam(t, s), [1220, 480, 210]), fade: [0.36, 0.64], keep: 0.35, land: [0.12, 0.88], draw: (c, x, y, size, share) => rewindKey(c, x, y, size * mix(1, 0.8, share), { t }),
+  from: seen(crowdCam(t, s), FIRSTKEY), to: seen(friendsCam(t, s), [PAIRED.x - 0.15 * PAIRED.h, PAIRED.y - 0.556 * PAIRED.h, 0.39 * PAIRED.h]), fade: [0.36, 0.64], keep: 0.35, land: [0.12, 0.76],
+  draw: (c, x, y, size, share) => { c.save(); c.translate(x, y); c.scale(mix(1, 0.5, share), 1); rewindKey(c, 0, 0, size, { t }); c.restore(); }, // as narrow as it sits in the chest seen from the side
 });
-/** S.69 → S.70: the arm of the giant lies down as the stairs */
-const armToStairs = turnInto((t, s) => resample(spline(inPicture(friendsCam(t, s), [[950, 610], [1240, 575], [1400, 430], [1520, 500], [1420, 670], [1240, 690], [950, 650], [950, 610]]), 10), 160), (t, s) => resample([...inPicture(stairCam(t, s), stairsOutline()), ...inPicture(stairCam(t, s), [[2060, 900], [800, 900]])], 160), [['#1b2468', '#3f4aa4'], ['#7d68ae', '#e8c0b8']], { fades: [0.34, 0.6], seen: [0.16, 0.86] });
+/** S.69 → S.70: your giant sits down again behind the stairs of the station, and you step from its hand onto the platform */
+const downToStation = between((ctx, u, before, after, t, s) => {
+  const [one, two, state] = [friendsCam(t, s), stairCam(t, s), stairState(t, s)];
+  const there = s2(lin(0.16, 0.5, u));
+  if (there < 1) friendsPicture(true)(ctx, t, s);
+  faded(ctx, there, (c) => shot(c, two, (q) => behindStairs(q, t, state)));
+  const [x, y] = through(one, [PAIRED.x, PAIRED.y]);
+  stepDown(ctx, t, u, { cam: two, from: { x, y, h: PAIRED.h * one.s, tall: PAIRED.tall * one.s, ...pairedAt(t, friendsState(t, s).look) }, front: (c) => faded(c, there, (q) => shot(q, two, (p) => { stairsIn(p, t, state); yourCase(p); })) });
+  if (u < 0.06) faded(ctx, 1 - s2(lin(0, 0.06, u)), before);
+  if (u > 0.92) faded(ctx, s2(lin(0.92, 1, u)), after);
+});
 /** S.71 → S.72: down to the handle */
 const handleAt = (t, s) => seen(stairCam(t, s), [756, 750, 34]);
 const toHandle = closer(handleAt, () => [GRIP.x, GRIP.y, 600], [0.42, 0.66]);
@@ -321,7 +341,7 @@ export default () => [
   { id: 'S.44', draw: chairShot },
   { id: 'S.45', draw: chairShot, out: way(canToBag, 0.35, 0.95) },
   { id: 'S.46', draw: streetShot, out: way(toFist, 0.15, 1.0) },
-  { id: 'S.47', draw: fist, out: way(bagToCrate, 0.5, 1.05) },
+  { id: 'S.47', draw: fist, out: way(bagToStall, 0.45, 1.05) },
   { id: 'S.48', draw: stallShot, out: way(boxToPage, 0.35, 1.1) },
   { id: 'S.49', draw: noteShot },
   { id: 'S.50', draw: noteShot, out: way(lineToEdge, 0.25, 1.1) },
@@ -338,7 +358,7 @@ export default () => [
   { id: 'S.66', draw: crowdShot, out: way(keyToKey, 0.05, 1.1) },
   { id: 'S.67', draw: friendsShot },
   { id: 'S.68', draw: friendsShot },
-  { id: 'S.69', draw: friendsShot, out: way(armToStairs, 0.35, 1.15) },
+  { id: 'S.69', draw: friendsShot, out: way(downToStation, 0.35, 1.45) },
   { id: 'S.70', draw: stairShot },
   { id: 'S.71', draw: stairShot, out: way(toHandle, 0.4, 0.9) },
   { id: 'S.72', draw: gripPicture, out: way(fromHandle, 0.15, 0.8) },

@@ -1,8 +1,8 @@
-// Station C: a night full of levers, the fog over the bay with the tips of the bridge, the laboratory behind the window, and two hundred dishes seen from right above.
+// Station C: a night full of levers, the fog over the bay with the tips of the bridge, the laboratory behind the window.
 import { art, blob, circlePts, clamp, form, H, halo, lin, memo, mix, P, prng, q4, s2, scaled, soft, type, W } from '../../../../bausatz/index.mjs';
 import { body, dish, fade, hoop, rim } from './signs.mjs';
 import { box, clipTo, faded, ground, near, on, shot } from './c_kit.mjs';
-import { lever, LEVERS, small } from './c_props.mjs';
+import { lever, LEVERS } from './c_props.mjs';
 
 const open = (points) => (c) => blob(c, points, { close: false });
 const smooth = (points) => (c) => blob(c, points);
@@ -20,7 +20,7 @@ const STARS = memo('c lever stars', () => {
   }
   return list.toSorted((a, b) => a.depth - b.depth);
 });
-export const nightSky = (c) => ground(c, 'lever night', (x, y) => 0.1 + 0.5 * near(x, y, 960, 460, 900, 0.8, 1.6), [[0, '#05051c'], [0.35, '#0f1140'], [0.7, '#23246a'], [1, '#3b3a8c']]);
+export const nightSky = (c) => ground(c, 'lever night', (x, y) => 0.1 + 0.5 * near(x, y, 960, 460, 1050, 0.8, 1.8), [[0, '#05051c'], [0.3, '#12144a'], [0.6, '#2c2d80'], [1, '#6660bc']]);
 /** The levers that hang in the night. r = radius of the hoop: what lies inside it is lit. sink 0..1 = they go down as lights to the height `floor` */
 export function leverStars(c, t, { r, sink = 0, grow = 0, floor = 700 }) {
   for (const one of STARS) {
@@ -34,6 +34,19 @@ export function leverStars(c, t, { r, sink = 0, grow = 0, floor = 700 }) {
     const small01 = 1 - 0.75 * fall;
     if (fall < 0.98) faded(c, (0.35 + 0.65 * Math.max(inside, one.depth)) * (1 - fall ** 3), (q) => lever(q, x, y, one.size * small01, { kind: one.kind, lit, rot: one.rot + one.turn * t * 0.25 + fall * one.turn * 3, sharp: Math.ceil(one.size * 6) / 4 }));
   }
+}
+
+/** A few levers close to the lens, out of focus, that drift past the hoop. go 0..1 */
+export function nearLevers(c, t, { go, lit }) {
+  [[1700, 900, 2.3, 0.7, 0], [240, 240, 1.9, -0.9, 1], [330, 960, 2.7, 2.4, 2], [1660, 170, 1.6, 2.0, 0]].forEach(([x, y, size, rot, kind], i) => {
+    const away = 1 + 0.75 * go;
+    const sprite = soft(`c near lever ${kind} ${lit > 0.5 ? 1 : 0}`, 420, 420, (q) => lever(q, 210, 210, 1.15, { kind, lit: lit > 0.5 ? 0.9 : 0.35, rot: 0 }), 4);
+    c.save();
+    c.translate(START[0] + (x - START[0]) * away, START[1] + (y - START[1]) * away);
+    c.rotate(rot + (i % 2 ? -0.35 : 0.3) * (go + 0.1 * t));
+    c.drawImage(sprite, -210 * size, -210 * size, 420 * size, 420 * size);
+    c.restore();
+  });
 }
 
 // ── the bay ──
@@ -189,48 +202,3 @@ function paper(c, t, read) {
   }
   if (seen > 0) hoop(c, ...place, 82, { tilt: 0.42, part: 'front', lit: seen, t, thick: 0.05 });
 }
-
-// ── two hundred dishes ──
-const STEP = 76;
-const [GX, GY] = [394, 122];
-const FEW = [[3, 2], [8, 7], [12, 3], [17, 6]];
-export const BIG = [[330, 540], [750, 540], [1170, 540], [1590, 540]].map(([x, y]) => [x, y, 360]);
-/** sweep = x of the light that passes · few 0..1 = the four move out and are large · works = [0..1 × 4] · count 0..1 the number, alone = only the last dish is left out for the way on */
-export function dishes(c, t, { sweep, few, works, count, source, without = -1 }) {
-  ground(c, 'dish table', (x, y) => 0.12 + 0.86 * near(x, y, 760, 60, 1050, 0.82, 1.7), [[0, '#0b0b30'], [0.35, '#24226a'], [0.7, '#5c4a94'], [1, '#b98aa0']]); // one lamp, from the upper left
-  const back = s2(few);
-  for (let row = 0; row < 10; row++) {
-    for (let column = 0; column < 20; column++) {
-      const which = FEW.findIndex(([a, b]) => a === column && b === row);
-      const [x, y] = [GX + column * STEP, GY + row * STEP];
-      if (which >= 0 && few > 0) { form(c, circlePts(x, y, 27, 24), `rgba(8,8,36,${0.6 * back})`); continue; }
-      const pass = Math.exp(-(((x - sweep) / 90) ** 2));
-      const kind = (row * 7 + column * 3) % 4;
-      const lit = Math.round(pass * 5);
-      faded(c, 1 - 0.7 * back, (q) => q.drawImage(miniDish(kind, lit), x - 36, y - 36, 72, 72));
-    }
-  }
-  if (count > 0) {
-    const a = s2(count * 1.4) * (1 - s2(lin(0, 0.5, few)));
-    if (a > 0) {
-      type(c, '200', 60 - 20 * (1 - q4(count)), 470, { size: 178, color: P.cream, a });
-      type(c, 'CANDIDATES', 64 - 20 * (1 - q4(count)), 520, { size: 34, font: 'sans', weight: 700, sp: 4, color: P.g1, a });
-    }
-  }
-  if (few > 0) FEW.forEach(([column, row], i) => {
-    if (i === without) return;
-    const e = q4(clamp(few * 1.3 - 0.1 * i));
-    const [x, y, w] = [mix(GX + column * STEP, BIG[i][0], e), mix(GY + row * STEP, BIG[i][1], e), Math.exp(mix(Math.log(60), Math.log(BIG[i][2]), e))];
-    form(c, (q) => q.ellipse(x + 34 * e, y + 52 * e, w * 0.53, w * 0.53, 0, 0, 7), `rgba(5,5,26,${0.6 * e})`);
-    dish(c, x, y, w, { t, tilt: 1, cells: mix(0.55, 1, works[i]), young: works[i], lit: 0.5 + 0.5 * works[i], seed: 3 + i, spin: 0.3 * i + 0.05 * t });
-  });
-  if (source > 0) small(c, 'HUMAN SKIN CELLS IN A LAB · PNAS 2026', 64, 874, { a: s2(source) });
-}
-const miniDish = (kind, lit) => art(`c mini dish ${kind} ${lit}`, 72, 72, (q) => {
-  form(q, circlePts(39, 41, 30, 40), 'rgba(4,4,24,.55)');
-  const path = circlePts(36, 36, 29, 48);
-  const tone = ['#4a4590', '#544c9a', '#5c4f92', '#423f88'][kind];
-  body(q, path, tone, lit && ((p) => faded(p, lit / 6, (r) => { r.fillStyle = '#4fb8d8'; r.fillRect(0, 0, 72, 72); })), fade(60, 60, 30, 30, '#26246a', 0.7), rim(path, '#a9b4ee', 4, 0.9));
-  const random = prng(kind + 5);
-  for (let i = 0; i < 9; i++) { const [a, r] = [i * 2.4 + kind, 5 + 15 * Math.sqrt(random())]; form(q, circlePts(36 + Math.cos(a) * r, 36 + Math.sin(a) * r, 3.4, 12), '#9184b8'); }
-}, 2);

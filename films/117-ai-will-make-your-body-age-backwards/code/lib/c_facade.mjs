@@ -87,7 +87,7 @@ function goldenLine(c, t, share) {
   c.lineJoin = 'round';
   for (const [width, colour, alpha] of [[34, '#d98f3a', 0.2], [11, P.g2, 1], [4, '#fffbe6', 0.95]]) {
     c.strokeStyle = colour;
-    c.globalAlpha = alpha;
+    c.globalAlpha = alpha * clamp(share * 20);
     c.lineWidth = width;
     c.beginPath();
     points.forEach(([x, y]) => c.lineTo(x, y));

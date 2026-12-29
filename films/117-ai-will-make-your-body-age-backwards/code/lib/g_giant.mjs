@@ -2,7 +2,8 @@
 import { art, circlePts, clamp, dress, form, halo, lin, mix, morph, personF, resample, s2, scaled, type } from '../../../../bausatz/index.mjs';
 import { channelNote } from './d_note.mjs';
 import { blot, chance, crownTree, faded, hills, lay, motes, scenery, smooth, step, TAU, tone } from './g_kit.mjs';
-import { body, fade, giantFront, giantSide, hoop, ribbon, rim, you } from './signs.mjs';
+import { giantSide } from './g_side.mjs';
+import { body, fade, giantFront, hoop, ribbon, rim, you } from './signs.mjs';
 
 const NIGHT = [[0, '#0f1450'], [0.35, '#232472'], [0.62, '#4a3a90'], [0.85, '#8a5a9c'], [1, '#c88a9c']];
 const DAWN = [[0, '#4a4498'], [0.3, '#8a64b0'], [0.56, '#e0948f'], [0.8, '#ffc483'], [1, '#fff2c0']];
@@ -15,9 +16,9 @@ const plainLand = (ctx, key, stops, [x, y], rows, base) => scenery(ctx, key, (c)
   hills(c, rows, [x, y]);
 });
 /**
- * The bent giant with the dark key in the night. ring 0..1 = the hoop comes down around its chest, laid 0..1 = the ribbon finds in, flare 0..1 = the key burns, up 0..1 = it straightens, dawn 0..1, nod 0..1 = you look up
+ * The bent giant with the dark key in the night. ring 0..1 = the hoop comes down around its chest, gone 0..1 = its light has faded, laid 0..1 = the ribbon finds in, flare 0..1 = the key burns, up 0..1 = it straightens, dawn 0..1, nod 0..1 = you look up
  */
-export function oldGiant(ctx, t, { ring, laid, flare, up, dawn, nod }) {
+export function oldGiant(ctx, t, { ring, gone = 0, laid, flare, up, dawn, nod }) {
   plainLand(ctx, 'old night', NIGHT, [1660, 700], [[700, 720, 660, '#2c2c80', '#a8709c'], [800, 770, 780, '#232470', '#7a5a9c'], [930, 920, 900, '#1a1c5c', '#5a4a94']], 0.1);
   const stars = chance(31, 180);
   ctx.save();
@@ -33,6 +34,7 @@ export function oldGiant(ctx, t, { ring, laid, flare, up, dawn, nod }) {
     faded(ctx, dawn, (c) => scenery(c, 'old dawn land', (q) => hills(q, [[700, 720, 660, '#a8709c', '#ffdc9c'], [800, 770, 780, '#7a62a8', '#ffcf90'], [930, 920, 900, '#5a4a98', '#ffc488']], [1660, 560])));
   }
   const sway = 4 * Math.sin(t * 0.9);
+  const burst = Math.sin(Math.PI * clamp(flare * 0.45 + up * 0.55)) * flare; // the key swells while it flares up and settles again
   const { x, y, h } = SITS;
   blot(ctx, x + 120, y + 6, 640, 50, '#12124a', 0.75);
   const keyAt = [x + mix(214, 168, up), y - mix(404, 486, up)]; // about where its chest is, for the back half of the hoop
@@ -41,18 +43,18 @@ export function oldGiant(ctx, t, { ring, laid, flare, up, dawn, nod }) {
     halo(ctx, x + 170, keyAt[1], 1000 + 60 * Math.sin(t * 2), '#ffcf60', 0.8 * flare, { grain: 0.35 });
     faded(ctx, 0.55 * flare, (c) => rays(c, t, x + 170, keyAt[1]));
   }
-  if (ring > 0) hoop(ctx, hx, hy, r, { part: 'back', tilt: 0.24, lit: 1, t, thick: 0.06 });
-  const places = giantSide(ctx, x, y + sway * 0.3, h, { t, pose: 'sit', up, key: flare, press: 0.2 + 0.5 * laid, arm: 'knee', nod: mix(0.75, -0.35, up), aura: 1 - 0.55 * dawn });
+  if (ring > 0 && gone < 1) hoop(ctx, hx, hy, r, { part: 'back', tilt: 0.24, lit: 1 - gone, t, thick: 0.06 });
+  const places = giantSide(ctx, x, y + sway * 0.3, h, { t, pose: 'sit', up, key: flare, press: 0.2 + 0.5 * laid, swell: 1 + 0.28 * burst, arm: 'knee', nod: mix(0.75, -0.35, up), aura: 1 - 0.55 * dawn });
   const [kx, ky] = places.key;
   // the ribbon hangs loose, then it is drawn in where it belongs
   if (laid < 1) {
     const long = 1 - s2(laid);
-    const wave = (v) => 34 * Math.sin(v * 6 + t * 1.6) * v;
-    const points = [0, 0.12, 0.28, 0.46, 0.64, 0.82, 1].map((v) => [kx + 26 + (118 * v + wave(v)) * long, ky + (440 * v ** 1.15 - 90 * Math.sin(Math.PI * v) * laid) * long + 4]);
-    if (long > 0.04) ribbon(ctx, points, 30, { lit: 0.55 + 0.45 * ring });
+    const hang = [[0, 0], [16, 70], [26, 140], [64, 200], [130, 230], [178, 286], [190, 360], [198, 430], [250, 468]]; // over belly and thigh to the ground, where it curls
+    const points = hang.map(([dx, dy], i) => { const v = i / 8; return [kx + 14 + (dx + 16 * v * Math.sin(v * 4 - t * 1.7)) * long, ky + 4 + (dy - 60 * Math.sin(Math.PI * v) * laid) * long]; });
+    if (long > 0.04) ribbon(ctx, points, 34, { lit: 0.55 + 0.45 * ring });
   }
-  if (flare > 0) halo(ctx, kx, ky, 300 + 30 * Math.sin(t * 2), '#ffd870', 0.8 * flare, { grain: 0.35 });
-  if (ring > 0) hoop(ctx, hx, hy, r, { part: 'front', tilt: 0.24, lit: 1, t, thick: 0.06, scan: 0.5 * (1 - laid) * clamp(ring * 3 - 2), scanDepth: 0.5 });
+  if (flare > 0) halo(ctx, kx, ky, 330 + 30 * Math.sin(t * 2) + 260 * burst, '#ffe08a', 0.85 * flare, { grain: 0.35 });
+  if (ring > 0 && gone < 1) hoop(ctx, hx, hy, r, { part: 'front', tilt: 0.24, lit: 1 - gone, t, thick: 0.06, scan: 0.5 * (1 - laid) * clamp(ring * 3 - 2), scanDepth: 0.5 });
   // you at its knee
   const [px, py] = [places.knee[0] + 138, y + 4];
   blot(ctx, px + 10, py + 2, 130, 16, '#12124a', 0.7);
@@ -60,13 +62,23 @@ export function oldGiant(ctx, t, { ring, laid, flare, up, dawn, nod }) {
   if (dawn > 0) motes(ctx, t, { x: 200, y: 100, w: 1600, h: 800 }, 40, '#fff0b8', 1.5 * dawn);
 }
 
-/** Rays of light around the key at (x, y) */
+/** Rays of light around the key at (x, y), painted once, they turn a little */
+const RAYS = 1180;
 function rays(c, t, x, y) {
-  for (let i = 0; i < 15; i++) {
-    const a = -2.75 + i * 0.35 + 0.04 * Math.sin(t * 0.8 + i);
-    const at = (angle, d) => [x + d * Math.cos(angle), y + d * Math.sin(angle)];
-    form(c, [at(a - 0.055, 60), at(a - 0.055, 1700), at(a + 0.055, 1700), at(a + 0.055, 60)], null, fade(...at(a, 100), ...at(a, 1150), '#fff0b0', 0.9, 1.3));
-  }
+  const star = art('g rays', 2 * RAYS, 2 * RAYS, (q) => {
+    q.translate(RAYS, RAYS);
+    for (let i = 0; i < 15; i++) {
+      const a = -2.75 + i * 0.35;
+      const [wide, r] = [0.055 + 0.018 * Math.sin(i * 2.3), RAYS * (0.86 + 0.14 * Math.sin(i * 1.7))];
+      const at = (angle, d) => [d * Math.cos(angle), d * Math.sin(angle)];
+      form(q, [at(a - wide, 60), at(a - wide, RAYS), at(a + wide, RAYS), at(a + wide, 60)], null, fade(...at(a, 100), ...at(a, r), '#fff0b0', 0.9, 1.3));
+    }
+  });
+  c.save();
+  c.translate(x, y);
+  c.rotate(0.035 * Math.sin(t * 0.8));
+  c.drawImage(star, -RAYS, -RAYS);
+  c.restore();
 }
 
 // ── S.64 to S.66 ──
@@ -90,7 +102,7 @@ const CROWD = DEPTHS.flatMap((s, row) => {
     return [x, HORIZON + 640 * s + 30 * s * Math.sin(x * 0.004 + row * 1.7), s, (i * 3 + row) % 4, far, row === 0 && i === half];
   });
 }).filter(([x]) => x > -160 && x < 2100).reverse();
-export const FIRSTKEY = [1130 + 8, HORIZON + 640 - 150, 84]; // its key: middle and width
+export const FIRSTKEY = [1130 + 14, HORIZON + 640 - 194, 150]; // its key: middle and width
 /** Over the shoulder of your giant. wave −0.1 … 1.2 = how far the light has come, first 0..1 = only the first one burns, turn 0..1 = you turn to us */
 export function everyone(ctx, t, { wave, first, turn }) {
   const day = clamp(wave);
@@ -132,8 +144,14 @@ function shoulder(ctx, t, { day, turn }) {
 const [WIDE, HIGH] = [1040, 270];
 /** One of the two triangles in units of the width of the key, 80 points from its tip */
 const wedge = (side) => { const x = side - 0.2675; return resample([[x, 0], [x + 0.535, -0.33], [x + 0.535, 0.33], [x, 0]], 80); };
-/** One half of the button in px, starting at the middle of its outer or inner edge like the triangle */
-const halfButton = (left) => { const [a, b, r] = left ? [-WIDE / 2, 2, 56] : [WIDE / 2, -2, 56]; const d = Math.sign(b - a); const pts = [[a, 0], [a, -HIGH / 2 + r], [a + d * r * 0.3, -HIGH / 2 + r * 0.3], [a + d * r, -HIGH / 2], [b, -HIGH / 2], [b, HIGH / 2], [a + d * r, HIGH / 2], [a + d * r * 0.3, HIGH / 2 - r * 0.3], [a, HIGH / 2 - r], [a, 0]]; return resample(pts, 80); };
+/** One half of the button in px, starting at the middle of its left edge like the tip of the triangle, so that both open evenly */
+const halfButton = (left) => {
+  const [w, h, r] = [WIDE / 2, HIGH / 2, 56];
+  const round = [[w, -h + r], [w - r * 0.3, -h + r * 0.3], [w - r, -h]]; // the upper right corner, from below
+  const pts = left ? [[-w, 0], ...round.map(([x, y]) => [-x, y]), [2, -h], [2, h], ...round.toReversed().map(([x, y]) => [-x, -y]), [-w, 0]]
+    : [[-2, 0], [-2, -h], ...round.toReversed(), ...round.map(([x, y]) => [x, -y]), [-2, h], [-2, 0]];
+  return resample(pts, 80);
+};
 /**
  * The two triangles come out of the chest and fold into the button. out 0..1 = from the chest [x, y, w] to the middle of the page, fold 0..1, press 0..1
  */
@@ -154,8 +172,11 @@ export function button(ctx, t, { out, fold, press, from }) {
 }
 
 // ── S.67 to S.69 ──
-/** You on the hand of your giant, from the side, in the last light. stars 0..1 = they come on, paper = seconds since the note of the channel came down */
-export function friends(ctx, t, { stars, paper, look }) {
+/** The giant that holds you and your height, how both of them breathe and look up */
+export const PAIRED = { x: 1450, y: 1000, h: 900, tall: 330 };
+export const pairedAt = (t, look) => ({ lift: 4 * Math.sin(t * 0.9), nod: mix(0.25, -0.5, look), youNod: mix(0.1, 0.8, look) });
+/** You on the hand of your giant, from the side, in the last light. bare = without the two of you, stars 0..1 = they come on, paper = seconds since the note of the channel came down */
+export function friends(ctx, t, { stars, paper, look, bare = false }) {
   scenery(ctx, 'friends', (c) => {
     lay(c, 900, 860, 900, [[0, '#1d2272'], [0.28, '#3a388c'], [0.52, '#7c5aa8'], [0.75, '#dc8f98'], [0.9, '#ffbf88'], [1, '#ffe2a4']], { base: 0.06, seed: 291, flat: 0.8 });
     hills(c, [[800, 830, 780, '#7a5ca4', '#ffc890'], [890, 860, 880, '#5a4a9c', '#f7ac8c'], [980, 960, 950, '#3a3888', '#b87aa4']], [900, 820]);
@@ -170,13 +191,13 @@ export function friends(ctx, t, { stars, paper, look }) {
     if (i % 4 === 0) halo(ctx, x, y, 46 + 50 * r, '#fff0c0', 0.6 * Math.min(1, shine), { grain: 0 });
     star(ctx, x, y, (5 + 13 * r * r + (i % 9 === 0 ? 9 : 0)) * Math.min(1.5, shine));
   }
-  const { x, y, h } = { x: 1450, y: 1000, h: 900 };
-  blot(ctx, x - 60, y, 620, 46, '#1a1c60', 0.7);
-  const breathing = 4 * Math.sin(t * 0.9);
-  const places = giantSide(ctx, x, y, h, { t, pose: 'sit', up: 1, key: 0.95 + 0.05 * Math.sin(t * 2), arm: 'offer', lift: breathing, nod: mix(0.25, -0.5, look), flip: true, aura: 0.8 });
-  const tall = 330;
-  const [px, py] = places.palm;
-  you(ctx, px - 8, py + 0.262 * tall, tall, { t, yaw: -0.92, age: 60, sit: 1, stoop: 0.04, nod: mix(0.1, 0.8, look), look: mix(0.1, 0, look), arms: { l: 'knee', r: 'knee' }, l: 0.8, r: 0.9, top: 0.6, shade: 0.55 });
+  if (!bare) {
+    const { x, y, h, tall } = PAIRED;
+    const { lift, nod, youNod } = pairedAt(t, look);
+    blot(ctx, x - 60, y, 620, 46, '#1a1c60', 0.7);
+    const [px, py] = giantSide(ctx, x, y, h, { t, pose: 'sit', up: 1, key: 0.95 + 0.05 * Math.sin(t * 2), arm: 'offer', lift, nod, flip: true, aura: 0.8 }).palm;
+    you(ctx, px - 8, py + 0.262 * tall, tall, { t, yaw: -0.92, age: 60, sit: 1, stoop: 0.04, nod: youNod, look: mix(0.1, 0, look), arms: { l: 'knee', r: 'knee' }, l: 0.8, r: 0.9, top: 0.6, shade: 0.55 });
+  }
   if (paper > 0) {
     halo(ctx, 500, 330, 640, '#ffe0a0', 0.4 * clamp(paper * 2), { grain: 0.35 });
     faded(ctx, s2(lin(0, 0.2, paper)), (c) => channelNote(c, 500, 190 + 130 * Math.exp(-9 * paper), 720, { land: paper, pin: -1, t }));

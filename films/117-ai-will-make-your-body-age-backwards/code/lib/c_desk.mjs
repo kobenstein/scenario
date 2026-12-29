@@ -156,7 +156,7 @@ export function press4(ctx, t, { down, finger, young, cells, age, slosh, flow, s
     const at = [x + 0.5 * step + 60 * off, bar - 12 - 520 * off];
     hand(ctx, ...aim(at, 'index', 560, options), 560, { ...options, elbow: [at[0] + 210, at[1] - 1300] });
   }
-  if (source > 0) small(ctx, 'HUMAN SKIN CELLS IN A DISH · eLIFE 2022', 64, 868, { a: s2(source) });
+  if (source > 0) small(ctx, 'HUMAN SKIN CELLS IN A DISH · eLIFE 2022', 124, 850, { a: s2(source) });
 }
 
 // ── the workbench ──

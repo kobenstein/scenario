@@ -6,7 +6,7 @@ import { book, fade, hoop, note } from './signs.mjs';
 export const BOOK = { x: 960, y: 742, w: 1500, tilt: 0.6 };
 export const PAIR = [['hand', 640, 150, 0.03], ['chest', 1290, 176, -0.035]]; // the two notes in front of us
 export const BIG = 560; // their width
-const LEAVES = 7; // so many turn at the same time
+const LEAVES = 5; // so many turn at the same time
 /** Cells as round lanterns in the depth of the hall. lit 0..1 */
 function cellHall(ctx, t, lit) {
   scenery(ctx, 'book hall', (c) => {
