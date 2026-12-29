@@ -31,7 +31,7 @@ Die geplanten Aufgaben laufen nur in Konto A. In Konto B nicht noch einmal anleg
 
 ## Als Nächstes: sechs Filme bis 5.1.2027
 
-Plan im privaten Repo: `good-takeoff-intern/uebergabe/plan-2026-12-31-bis-2027-01-05/README.md`. **Vier der sechs Themen sind noch offen (Stand 29.12.), Konto A baut daraus noch nichts.** Fest sind #117 (31.12.) und #120 (3.1.), beide Konto B. #121, #125 und #127 hat Lino gestrichen, #128 ist in Prüfung. Gültig ist immer `films/belegung/`.
+Plan im privaten Repo: `good-takeoff-intern/uebergabe/plan-2026-12-31-bis-2027-01-05/README.md`. **Konto A baut nur, was dort in der Spalte „Für Konto A“ freigegeben ist, zurzeit (29.12.) ist das keiner.** Fest sind #117 (31.12.), #129 „I Asked 3 AIs to Make Basic Income Work“ (Vorschlag 1.1.) und #120 (3.1.), alle drei in Arbeit in Konto B. 2.1., 4.1. und 5.1. sind offen. Gültig ist immer `films/belegung/`.
 
 ## Übergabe Film #111 „AI Insiders: 2027 Will Feel Like 10 Years“: erledigt
 
