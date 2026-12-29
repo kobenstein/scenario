@@ -16,23 +16,20 @@ muscle, C6 Zhavoronkov, the checkup in the late 2030s) · 6 trust (Kaeberlein, C
 subscribe 2, course 2).
 VOICE_FIX = TTS-only spellings of single words (display words stay the script's); RETAKE = per-take voice text for a retake (segments 'voice'),
 SEED = per-take seed for a retake with the same text, both filled after the Whisper / breath check (see README).
-usage: make_segments.py [vo-v6-ton.txt] [out segments.json]"""
+usage: make_segments.py [vo-v12-ton.txt] [out segments.json]"""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); FILM = os.path.normpath(os.path.join(HERE, '..', '..'))
-SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(FILM, 'skript', 'vo-v6-ton.txt')
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(FILM, 'skript', 'vo-v12-ton.txt')
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'segments.json')
 CFG = json.load(open(os.path.join(HERE, 'clips_cfg.json')))
-SECS = [('H', 'Artificial intelligence is learning to make your body age backwards.'), ('1', 'That sounds like a question for a laboratory.'),
-        ('2', 'Take a single tube of your blood.'), ('3', 'We tend to picture aging as rust.'), ('4', "That idea has already been tried"),
-        ('5', 'The map would come from your blood.'), ('6', 'The readings have to be trustworthy.'), ('S', 'So the verdict is this.')]
+SECS = [('H', 'Artificial intelligence is learning to make your body age backwards.'), ('1', 'In a small city in New Zealand'),
+        ('2', 'A machine can now find that gap'), ('3', 'We tend to picture aging as rust.'), ('4', 'Something close to that has already happened'),
+        ('5', 'Switches have to be delivered'), ('6', 'The readings have to be trustworthy.'), ('S', 'So the verdict is this.')]
 TAG_DEFAULT = 'calm, conversational'
 TAG = {}          # take id -> tag instead of TAG_DEFAULT (None = no tag)
 VOICE_FIX = {}    # e.g. {'Kaeberlein': 'Kay-ber-line'} for one word the voice gets wrong
 RETAKE = {}       # take id -> voice text sent instead of 'text' (retakes after the Whisper / breath check, see README)
-SEED = {'t14': 4302, 't17': 4303, 't25': 4302, 't42': 4303, 't45': 4304}   # retakes with the same text, another seed (all other takes 4301); see README 'Takes'
-# t14: v1 said 'lad' for 'lab' (wizper + local Whisper) · t17 'The switches were real.' / t42 'The cut.' breathier than the film (breath score +6.9 / +5.6 -> +5.4 / none)
-# t25 / t45 course line: v1 224 wpm (same text, same seed = the same take twice) -> two different takes, 215 / 224 wpm, plus a beat after each sentence (build_vo.py BREATH)
-# tried and kept v1: t18 'Machines don't search like that.' and t28 'By sixty, …' score +6.6..+7.2 on all three seeds (sibilant words, not breath)
+SEED = {}         # vo-v12: all takes new, seed 4301; per-take seeds after the Whisper / breath check. v6 values are in git (before 29.12.2026)
 MAXC = 480
 SPLIT_BEFORE = ('If software like this ends up', 'A future where that help reaches everyone', 'Want to learn how films like this are made?')   # subscribe calls and course lines are takes of their own
 CTA = ('If software like this ends up', 'A future where that help reaches everyone')
@@ -85,7 +82,7 @@ for s in seg:
     assert s['chars'] <= 520, (s['id'], s['chars'])
 assert sum(1 for s in seg if s.get('cta')) == 2, [s['id'] for s in seg if s.get('cta')]
 assert sum(1 for s in seg if s.get('course')) == 2
-assert sum(1 for s in seg if s.get('midroll')) == 5, [s['id'] for s in seg if s.get('midroll')]
+assert sum(1 for s in seg if s.get('midroll')) == 4, [s['id'] for s in seg if s.get('midroll')]
 assert sum(1 for s in seg if s.get('slot')) == 5 and sum(1 for s in seg if s.get('lead')) == 5
 assert sum(1 for s in seg if s.get('solution')) == 1
 assert sum(1 for s in seg if s.get('partner')) == 2
