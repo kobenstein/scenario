@@ -571,155 +571,6 @@ export function coldBreath(ctx, x, y, age, power = 1) {
   }
 }
 
-// ── H.08: out of the overhead bin ──
-/** The cabin across the aisle in warm light: closed bins, reading lights, windows at dusk, the first rows waiting. Covers 2040 × 860 from (−60, 0) */
-export function cabin(ctx) {
-  ctx.drawImage(art('hook cabin', 2040, 860, (c) => {
-    c.drawImage(memo('hook cabin wall', () => plate(2040, 860, (x, y) => clamp(0.98 - 0.42 * Math.abs(x - 1000) / 1000 - 0.62 * Math.abs(y - 455) / 460), [[0, '#6a3240'], [0.25, '#a3563f'], [0.5, '#dd9550'], [0.75, '#f8c878'], [1, '#fff0c0']], { grain: 0.26 })), 0, 0);
-    for (let i = 0; i < 4; i++) { // the bins on the other side
-      const x = -180 + i * 580;
-      const door = (q) => q.roundRect(x, 40, 556, 330, 54);
-      form(c, (q) => q.roundRect(x + 6, 58, 556, 330, 54), 'rgba(74,24,52,.55)');
-      body(c, door, '#eab469', fade(x, 380, x, 170, '#fff0c4', 0.95), fade(x, 30, x, 190, '#9a5145', 0.85), rim(door, '#7c3a40', 9, 0.8));
-      form(c, (q) => q.roundRect(x + 208, 322, 140, 24, 12), '#8a4544', fade(x + 208, 346, x + 208, 324, '#ffe3a4', 0.6));
-    }
-    form(c, (q) => q.rect(0, 402, 2040, 40), '#b7683f', fade(0, 446, 0, 404, '#ffe3a4', 0.85));
-    for (let i = 0; i < 6; i++) {
-      const x = 150 + i * 350;
-      halo(c, x, 440, 120, '#fff2c8', 0.8, { flat: 1.2, grain: 0.35 });
-      form(c, (q) => q.ellipse(x, 436, 30, 8, 0, 0, 7), P.g0);
-    }
-    for (let i = 0; i < 8; i++) { // windows
-      const x = 40 + i * 262;
-      const pane = (q) => q.roundRect(x, 492, 112, 158, 50);
-      form(c, (q) => q.roundRect(x - 15, 478, 142, 188, 62), '#e2a35c', fade(x - 20, 480, x + 90, 600, '#fff2c8', 0.8));
-      body(c, pane, '#22367f', fade(x, 660, x, 540, '#c96f58', 0.95), rim(pane, '#0d1440', 14, 0.8));
-    }
-    for (let i = 0; i < 7; i++) { // seats and those who already sit
-      const x = -20 + i * 330;
-      if (i % 3 !== 1) {
-        const hair = ['#3a1c3c', '#5a2c3a', '#241c4e'][i % 3];
-        form(c, (q) => q.ellipse(x + 118, 640, 52, 64, 0, 0, 7), '#8a4f42');
-        form(c, (q) => blob(q, [[x + 58, 660], [x + 60, 600], [x + 118, 566], [x + 176, 600], [x + 178, 660], [x + 150, 640], [x + 118, 632], [x + 86, 640]]), hair, fade(x + 118, 560, x + 118, 620, '#d98f5a', 0.6));
-      }
-      const seat = (q) => q.roundRect(x, 676, 236, 300, 56);
-      body(c, seat, '#2b2a6e', fade(x + 118, 660, x + 118, 780, '#7f5a9a', 0.9), rim(seat, '#150f3c', 14, 0.8));
-      form(c, (q) => q.roundRect(x + 38, 668, 160, 74, 16), '#f3dcb4', fade(x + 40, 750, x + 90, 690, '#b98a86', 0.8));
-    }
-  }), -60, 0);
-}
-/** The hard suitcase seen from its end, (x, y) = middle of its lower edge, w = width. lit 0..1 = warm light on its rims, swing = turn of the luggage tag */
-export function suitcase(ctx, x, y, w, { rot = 0, swing = 0, lit = 1 } = {}) {
-  scaled(ctx, x, y, w / 760, (c) => {
-    const shell = (q) => q.roundRect(-380, -372, 760, 372, 66);
-    body(c, shell, '#28398f', fade(0, 10, 0, -170, '#121950', 0.95), fade(-390, -380, -60, -170, '#5a77d8', 0.9), rim(shell, '#0a1036', 16, 0.8), rim((q) => { q.moveTo(-378, -250); q.quadraticCurveTo(-378, -371, -300, -371); q.lineTo(300, -371); q.quadraticCurveTo(378, -371, 378, -250); }, '#ffd08a', 13, 0.95 * lit, { open: true, fall: 1.2 }));
-    for (const gx of [-262, -174, 174, 262]) { // ribs
-      form(c, (q) => q.roundRect(gx - 12, -338, 24, 300, 12), '#1c2a78', fade(gx - 14, 0, gx + 2, 0, '#6f8ce6', 0.8), fade(gx + 14, 0, gx + 4, 0, '#0a1036', 0.8));
-    }
-    for (const side of [-1, 1]) body(c, (q) => { q.moveTo(side * 380, -96); q.lineTo(side * 380, -50); q.quadraticCurveTo(side * 378, 0, side * 314, 0); q.lineTo(side * 268, 0); q.quadraticCurveTo(side * 330, -26, side * 344, -96); }, '#8d9fe0', fade(side * 384, 0, side * 300, -60, '#31407e', 0.9));
-    form(c, (q) => q.roundRect(-128, -252, 256, 96, 30), '#141d5c');
-    body(c, limb([[-112, -196], [-96, -222], [0, -232], [96, -222], [112, -196]], [17, 19, 20, 19, 17], 30), '#0b1036', fade(0, -262, 0, -222, '#8fa8f0', 0.8));
-    // a tag on a strap
-    c.save();
-    c.translate(86, -212);
-    c.rotate(swing);
-    form(c, limb([[0, 0], [2, 60]], [4, 4]), '#c97a3a');
-    form(c, (q) => q.roundRect(-32, 56, 68, 104, 12), '#f0b02c', fade(-36, 50, 20, 110, '#ffe7a6', 0.9), fade(40, 170, 0, 100, '#8a4a1c', 0.8));
-    form(c, (q) => { q.roundRect(-18, 92, 40, 7, 3); q.roundRect(-18, 110, 30, 7, 3); q.roundRect(-18, 128, 36, 7, 3); }, '#6b3520');
-    c.restore();
-  }, rot);
-}
-/** An arm of yours that holds the side of something: fingers over its edge at (x, y), the arm goes down to (fx, fy). side −1 = on its left edge, 1 = on its right. Draw part 'arm' before and part 'fingers' after the thing */
-export function grip(ctx, part, x, y, side, [fx, fy], { strain = 0 } = {}) {
-  ctx.save();
-  if (part === 'arm') {
-    const wrist = [x + side * 52, y + 92];
-    const along = (share, bow = 0) => [mix(wrist[0], fx, share) + side * bow, mix(wrist[1], fy, share)];
-    const round = (points, radii) => { const outline = limb(points, radii, 12); return (c) => blob(c, outline); };
-    const palm = round([[x + side * 4, y - 62], [x + side * 26, y + 6], wrist, along(0.3)], [36, 50, 40, 42]);
-    body(ctx, palm, '#a9694a', fade(x + side * 84, y, x + side * 20, y, '#ffcf98', 0.95), fade(x - side * 20, y, x + side * 30, y, '#5a2c3a', 0.9));
-    const sleeve = round([along(0.13), along(0.5, 16), [fx, fy]], [60, 82, 100]);
-    const [cx, cy] = along(0.5);
-    body(ctx, sleeve, '#dd9a2e', fade(cx + side * 88, cy, cx + side * 8, cy, '#ffe391', 0.95), fade(cx - side * 84, cy, cx + side * 10, cy, '#8a4520', 0.95), rim(sleeve, '#6e3520', 7, 0.6));
-    const turn = Math.atan2(fy - wrist[1], fx - wrist[0]) - Math.PI / 2;
-    scaled(ctx, ...along(0.13), 1, (c) => body(c, (q) => q.roundRect(-68, -34, 136, 44, 20), '#c27a24', fade(side * 70, 0, 0, 0, '#ffe391', 0.95), fade(-side * 70, 0, 0, 0, '#6e3520', 0.95)), turn);
-  } else {
-    [[-78, 96, 21], [-34, 116, 24], [12, 112, 24], [54, 88, 21]].forEach(([dy, long, r], i) => {
-      const from = [x + side * 30, y + dy - 6];
-      const knuckle = [x + side * 4, y + dy - 10 - 3 * strain];
-      const tip = [x - side * (long - 20), y + dy + 8 + 3 * Math.sin(i * 2)];
-      const finger = limb([from, knuckle, [mix(knuckle[0], tip[0], 0.55), y + dy - 12 - 5 * strain], tip], [r, r * 1.08, r, r * 0.82], 20);
-      form(ctx, finger.map(([px, py]) => [px + 3, py + 11]), 'rgba(8,8,40,.45)');
-      body(ctx, finger, '#c08050', fade(x, y + dy + 26, x, y + dy - 2, '#5f3040', 0.95), fade(x, y + dy - 36, x, y + dy - 12, '#ffdca8', 0.95), rim(finger, '#5f3040', 5, 0.7));
-      form(ctx, (c) => c.ellipse(tip[0] + side * 7, tip[1] - 5, 13, 10, side * -0.12, 0, 7), '#efc39a', fade(tip[0], tip[1] + 6, tip[0], tip[1] - 8, '#a9694a', 0.6));
-    });
-  }
-  ctx.restore();
-}
-const BIN_EDGE = 280; // while the opening is still small, its light has to reach further
-/** The dark inside of the bin around an opening (points of its outline). reach = how far the dark goes outwards in shares of the outline, null = everywhere. warm 0..1 = light on its rim */
-export function binInside(ctx, hole, { warm = 1, colour = '#070a26' } = {}) {
-  const [left, right] = [Math.min(...hole.map(([x]) => x)), Math.max(...hole.map(([x]) => x))];
-  const [top, low] = [Math.min(...hole.map(([, y]) => y)), Math.max(...hole.map(([, y]) => y))];
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(-200, -200, W + 400, H + 400);
-  trace(ctx, hole);
-  ctx.clip('evenodd');
-  ctx.fillStyle = colour;
-  ctx.fillRect(-200, -200, W + 400, H + 400);
-  ctx.save();
-  ctx.globalAlpha *= warm;
-  ctx.translate((left + right) / 2, (top + low) / 2);
-  ctx.scale((right - left) / 1560, (low - top) / 620);
-  ctx.translate(-960, -460);
-  // light that falls on floor, ceiling and sides, ribs in the floor run towards us
-  ctx.drawImage(memo('hook bin light', () => plate(W + 2 * BIN_EDGE, H + 2 * BIN_EDGE, (px, py) => {
-    const [x, y] = [px - BIN_EDGE, py - BIN_EDGE];
-    const [dx, dy] = [Math.max(0, Math.abs(x - 960) - 700), Math.max(0, y < 460 ? 230 - y : y - 690)];
-    const far = Math.hypot(dx, dy * (y < 460 ? 1.5 : 0.8));
-    let level = 1.02 / (1 + (far / 150) ** 1.7);
-    if (y > 740) {
-      const lane = ((x - 960) / (1 + (y - 770) / 330)) / 74;
-      level *= Math.abs(lane - Math.round(lane)) < 0.075 ? 0.45 : 1;
-    }
-    return level;
-  }, [[0, '#070a26'], [0.16, '#0d1038'], [0.34, '#241a4a'], [0.55, '#6a3444'], [0.76, '#c07844'], [0.92, '#f0b868'], [1, '#ffe0a0']], { grain: 0.36 })), -BIN_EDGE, -BIN_EDGE);
-  ctx.restore();
-  rim(hole, '#04061a', 26, 0.95)(ctx);
-  ctx.restore();
-}
-/** The brass of the round window along any outline (clockwise), wide = px. dark 0..1 = it turns into the shaded edge of the bin, bolts = how many */
-export function brassAlong(ctx, hole, wide, dark = 0, bolts = 10) {
-  const count = hole.length;
-  const outward = hole.map((_, i) => {
-    const [ax, ay] = hole[(i + count - 2) % count];
-    const [bx, by] = hole[(i + 2) % count];
-    const long = Math.hypot(bx - ax, by - ay) || 1;
-    return [(by - ay) / long, (ax - bx) / long];
-  });
-  const ring = (share) => hole.map(([x, y], i) => [x + outward[i][0] * wide * share, y + outward[i][1] * wide * share]);
-  const [outer, inner] = [ring(1), ring(0.35)];
-  const [left, right] = [Math.min(...outer.map(([x]) => x)), Math.max(...outer.map(([x]) => x))];
-  const [top, low] = [Math.min(...outer.map(([, y]) => y)), Math.max(...outer.map(([, y]) => y))];
-  const step = Math.round(dark * 12) / 12;
-  const tone = (colour) => mixHex(mixHex(colour, '#6a2c1c', clamp(step * 1.7)), '#170f34', clamp(step * 2 - 1)); // over a red brown, so it never gets grey
-  ctx.save();
-  ctx.beginPath();
-  trace(ctx, outer);
-  trace(ctx, hole);
-  ctx.clip('evenodd');
-  body(ctx, outer, tone('#a96a24'), fade(left, top, mix(left, right, 0.62), mix(top, low, 0.62), tone(P.g1), 0.95), fade(right, low, mix(left, right, 0.4), mix(top, low, 0.4), tone(P.g5), 0.95), rim(outer, '#3a1f2a', wide * 0.15, 0.95));
-  body(ctx, inner, tone(P.g4), fade(right, low, mix(left, right, 0.35), mix(top, low, 0.35), tone(P.g1), 0.9), fade(left, top, mix(left, right, 0.6), mix(top, low, 0.6), tone(P.g5), 0.95));
-  ctx.restore();
-  for (let i = 0; i < bolts; i++) {
-    const at = Math.round((0.275 + i / bolts) * count) % count;
-    const [x, y] = ring(0.65)[at];
-    const r = wide * 0.21 * (1 - dark);
-    if (r > 0.5) body(ctx, (c) => c.arc(x, y, r, 0, 7), tone(P.g3), fade(x - r * 0.8, y - r * 0.8, x + r * 0.4, y + r * 0.4, tone(P.g0), 0.95), fade(x + r, y + r, x, y, tone(P.g5), 0.95));
-  }
-}
-
 // ── H.09: the reflection turns into cells ──
 /** One round cell in a colour, 128 px across, painted once per shade: soft body, bright rim, nucleus */
 const cellSprite = (key, colour) => memo(`hook cell ${key}`, () => {
@@ -1256,7 +1107,9 @@ export function cornerRoom(ctx, light = 1, shadow = null, inside = null) {
   ctx.save();
   ctx.globalAlpha *= clamp(light * 2.4);
   ctx.drawImage(picture, -EDGE, -EDGE, wide, high);
-  if (inside) {
+  ctx.restore();
+  ctx.save();
+  if (inside) { // burns on its own when the mirror goes dark
     const [glow, c] = memo('hook corner glow', () => canvas(wide, high));
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.clearRect(0, 0, wide, high);

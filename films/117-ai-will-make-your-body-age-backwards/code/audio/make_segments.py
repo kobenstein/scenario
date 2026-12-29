@@ -29,7 +29,9 @@ TAG_DEFAULT = 'calm, conversational'
 TAG = {}          # take id -> tag instead of TAG_DEFAULT (None = no tag)
 VOICE_FIX = {}    # e.g. {'Kaeberlein': 'Kay-ber-line'} for one word the voice gets wrong
 RETAKE = {}       # take id -> voice text sent instead of 'text' (retakes after the Whisper / breath check, see README)
-SEED = {}         # vo-v13: all takes new, seed 4301; per-take seeds after the Whisper / breath check. v6 values are in git (before 29.12.2026)
+SEED = {'t00': 7, 't05': 7, 't09': 23, 't01': 21, 't02': 21, 't04': 21, 't15': 21, 't25': 21, 't26': 21, 't29': 21, 't35': 21, 't38': 21,
+        't06': 25, 't08': 22, 't10': 22, 't11': 24}         # vo-v13: seed 4301, these takes again on 29.12.2026 because they came out British (tools/akzent_check.py)
+AMERICAN = set(SEED) - {'t00', 't05'}                       # takes that also carry the tag [American accent] after TAG_DEFAULT
 MAXC = 480
 SPLIT_BEFORE = ('If software like this ends up', 'A future where that help reaches everyone', 'Want to learn how films like this are made?')   # subscribe calls and course lines are takes of their own
 CTA = ('If software like this ends up', 'A future where that help reaches everyone')
@@ -45,7 +47,7 @@ def flush(**kw):
     global cur, n, sol_next
     if not cur: return
     tid = f't{n:02d}'; script = '\n\n'.join(plain(p) for p in cur); tag = TAG.get(tid, TAG_DEFAULT)
-    text = (f'[{tag}] ' if tag else '') + '\n\n'.join(cur)
+    text = (f'[{tag}] ' if tag else '') + ('[American accent] ' if tid in AMERICAN else '') + '\n\n'.join(cur)
     seg.append({'id': tid, 'sec': sec, 'text': vfix(text), 'script': script, 'chars': len(script), 'tag': tag, **({'solution': True} if sol_next else {}), **kw})
     n += 1; cur = []; sol_next = False
 for l in paras:
@@ -88,7 +90,7 @@ assert sum(1 for s in seg if s.get('solution')) == 1
 assert sum(1 for s in seg if s.get('partner')) == 2
 assert not re.search(r'\[(softly|whispers?|quietly|hushed)', json.dumps(seg), re.I), 'forbidden tag'
 assert not any('[' in s.get('script', '') for s in seg), 'marker left in a take'
-assert not any(re.search(r'\[(?!calm, conversational\]|curious\]|thoughtful\]|warm\])', s.get('voice', s.get('text', ''))) for s in seg), 'unknown bracket in a voice text'
+assert not any(re.search(r'\[(?!calm, conversational\]|curious\]|thoughtful\]|warm\]|American accent\])', s.get('voice', s.get('text', ''))) for s in seg), 'unknown bracket in a voice text'
 assert not any(re.search(r'\b(AI|A\.I\.|AGI|ASI)\b|\d', s.get('voice', s.get('text', ''))) for s in seg), 'abbreviation or digit in a voice text'
 json.dump(seg, open(OUT, 'w'), indent=1, ensure_ascii=False)
 print(len([s for s in seg if 'text' in s]), 'takes;', sum(s.get('chars', 0) for s in seg), 'chars (script);', sum(len(s.get('voice', s.get('text', ''))) for s in seg), 'chars sent incl. tags')

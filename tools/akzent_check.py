@@ -16,7 +16,8 @@ Aufruf (braucht ffmpeg und `pip install praat-parselmouth`):
   python3 tools/akzent_check.py <timing.json> <ton>      fertige Stimme, nur vo_only.wav: Musik in der Mischung verschiebt die Werte
 
 Ausgabe: eine Zeile pro Aufnahme, „mit r“, „ohne r“ oder „unklar“. Ende 0 = keine ohne r, 1 = mindestens eine.
-„Ohne r“ mit einem anderen seed neu sprechen lassen und noch einmal messen, bevor die Zeitachse gebaut wird.
+„Ohne r“ neu sprechen lassen, mit dem Tag [American accent] direkt nach [calm, conversational] und neuem seed (bei #117 trafen
+so 10 von 13 beim ersten Mal, nur mit neuem seed 3 von 16), und noch einmal messen, bevor die Zeitachse gebaut wird.
 """
 import json
 import re

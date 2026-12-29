@@ -11,6 +11,8 @@ Bis zum 24.12.2026, 11:40 lief die Bildarbeit auf Denkstufe „high“. Diese Bi
 | 29.12. | Feinschliff v11 und v12, Werkzeug-Prüfungen, Modell-Sperre | Hauptsitzung | claude-opus-5-6 | high | |
 | 29.12. | Dritter Faktencheck (v12) | Agent | claude-opus-5-6 | high | 206.454 |
 | 29.12. | v13, Ton, Bildplan, Bewegungsplan, Baubrief | Hauptsitzung | claude-opus-5-6 | high | |
+| 29.12. | Bau Station A (Hook, Uhr, Blut) | Agent | claude-opus-5-6 | high | 299.650 |
+| 29.12. | Bau Station C (Schalter, Tablette) | Agent | claude-opus-5-6 | high | 294.140 |
 
 ## fal-Kosten
 Grenze: nie über 20 Euro pro Film (Lino 29.12.), gerechnet wird mit 20 Dollar. Vor jedem bezahlten Aufruf schätzen und mit der Summe vergleichen.
@@ -23,3 +25,5 @@ Grenze: nie über 20 Euro pro Film (Lino 29.12.), gerechnet wird mit 20 Dollar. 
 | 29.12. | Konto B: Stimme v12, 35 Takes, rund 12.900 Zeichen | 1,03 $ (nachgerechnet) | 2,70 $ |
 | 29.12. | Konto B: 5 Neuaufnahmen für v13, rund 2.200 Zeichen | 0,18 $ | 2,88 $ |
 | 29.12. | Konto B: zwei Geräusche (Ticken, Seite) und 1 Lauf wizper über die ganze Stimme | rund 0,06 $ | 2,94 $ |
+| 29.12. | Konto B: Akzent, 46 Probe-Aufnahmen, rund 20.500 Zeichen, 16 davon genommen, dazu 21 Läufe wizper | rund 1,70 $ | 4,64 $ |
+| 29.12. | Konto B: zwei Thumbnail-Bilder | rund 0,20 $ | 4,84 $ |
