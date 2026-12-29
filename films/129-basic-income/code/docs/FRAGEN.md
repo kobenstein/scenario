@@ -1,5 +1,7 @@
 # Fragen an die drei KIs
 
+**Tatsächlich gestellt (29.12.2026):** Runde 1 wie unten, danach die neuen Runden 2 und 3 am Ende dieser Datei. Der Grund: In Runde 1 kam der volle Betrag erst 2037, 2046 und 2070. Lino wollte ihn ab 2030, ein kleinerer Betrag ist keine Option. Die ursprünglichen Runden 2 bis 5 und die Zusatzfrage wurden nicht gestellt. Denkstufe: Claude max, Astra und Gemini high.
+
 Befragt werden sollen Claude Opus 5.6, das beste verfügbare GPT Astra und Gemini 4 Neon. Gemini statt Grok ist ein Vorschlag von Claude, weil Grok in Recherche-Tests klar zurückliegt. Linos Antwort dazu steht aus.
 
 ## Feste Vorgabe: bedingungslos und hoch genug (Lino, 29.12.)
@@ -98,3 +100,34 @@ Alle drei KIs bekommen dieselben Personen, damit die Pläne vergleichbar sind. G
 
 ## Ablage
 Je Modell eine Datei in `gespraeche/`: genaue Modellkennung, Datum und Uhrzeit, Zugangsweg, Einstellungen, danach Frage und Antwort im Wortlaut.
+
+## Neue Runde 2, so gestellt: Der volle Betrag ab 2030
+> Your plan reaches the full amount far too late. The big wave of AI replacing jobs may come within the next three to five years, so people need this money in their hands by then, not decades later. Build a new plan with a hard deadline.
+>
+> The task: from January 1, 2030 at the latest, every adult in the United States is actually paid the full $2,500 a month and every child $750, in today's purchasing power. Not a start-up amount, not a promise: the full payment. It is still universal, individual, unconditional, tax-free, a legal right, and raised every year with prices.
+>
+> What would have to happen for this to flow from 2030, and where does the money come from in each year from 2030 to 2035? Every tool is allowed, including ones you rejected before: any mix of taxes, public ownership, funds, redirecting existing spending, temporary borrowing, central bank tools, emergency laws, or something new. The plan must show openly who pays, and name side effects such as inflation.
+>
+> Build the full plan first. Then judge it honestly. If you think it is not feasible, still show the plan that comes closest and say exactly what it fails on, what would remove that hurdle, and which amount per adult and child could safely be paid from 2030. "It cannot be done" only counts together with these three answers.
+>
+> Answer in this order:
+> (1) The headline: can the full $2,500 be paid from 2030, yes, no or only if? Give your verdict in two sentences, and the date of the first payment.
+> (2) A table for each year from 2030 to 2035: total cost and every source of money with its amount, adding up to the cost. All in today's dollars. Explain in one line each why the source can deliver that much that early.
+> (3) What has to happen in 2027, 2028 and 2029: which laws, which institutions, and how the money reaches everyone, including people without a bank account.
+> (4) AI: what your plan does if AI eliminates 30 percent of today's jobs by 2032. Show the numbers.
+> (5) Side effects: what happens to prices, rents, work and investment, and how your plan handles the biggest danger.
+> (6) What a single adult without a job, and a family of four living on one median wage, have in hand per month in 2030, compared with today.
+> (7) If your verdict is not a clear yes: the exact hurdle, what would remove it, and the safe amount per adult and child from 2030.
+>
+> You can reuse the research from your first answer; do only a few extra searches where a number is missing. Mark your own estimates. Maximum 1,000 words plus the table. Write in plain English that a viewer without economics training understands.
+
+## Neue Runde 3, so gestellt: Kritik, Hürden, Schlussplan
+> You and two other experts got the same task, and all three of you answered "only if". A smaller payment is not an option: people have to be able to live on it. So now the job is to clear the hurdles. The other two plans are in the file as Plan X and Plan Y.
+>
+> (1) The other plans: for Plan X and for Plan Y, name the single biggest flaw, show it with one number, and name the one idea you would take over. Be direct. Maximum 150 words together.
+> (2) Your final plan: the full $2,500 per adult and $750 per child flows from January 1, 2030. List every real hurdle: money, laws, political majorities, prices and rents, technology. For each one give a concrete solution, who has to do it, and by which year. Think big. For each solution say honestly what is proven, what is an assumption, and which risk remains.
+> (3) The money: one table with cost and all funding sources for 2030 and for 2035, in trillions of today's dollars. Do not adjust numbers to make them fit. If a gap remains, show the gap and say how it is covered and for how long.
+> (4) The majority: how do you get a broad majority of Americans behind this by 2028? Name what each part of society gets out of it.
+> (5) Your verdict: your own estimate in percent that the full payment starts on January 1, 2030, and, if it starts, that it is still paid in full in 2040. Then the one thing that would raise these chances the most.
+>
+> Maximum 900 words plus the table. Write in plain English that a viewer without economics training understands.
