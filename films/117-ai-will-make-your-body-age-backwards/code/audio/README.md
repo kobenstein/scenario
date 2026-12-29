@@ -1,5 +1,9 @@
 # Film 117 · Ton (audio/)
 
+> **Stand 29.12.2026, Fassung v13 (Konto B).** 44 Takes t00 bis t43, 49 Einträge mit den Clip-Slots, 17:29,7 mit Endbild, letztes Wort 17:13,7. Fünf Werbepausen (nach t06, t12, t20, t28, t32). Alles unter „v6“ weiter unten ist Geschichte.
+> Take-Adressen, Musik-Adressen und Akzente liegen im privaten Repo unter `uebergabe/117-ton/`, nie hier. Die Clip-Slots haben schon die Länge der echten Schnitte, sind aber still, bis die Schnitte da sind. Danach nur noch `bash rerun.sh <clips>`.
+> Geprüft: jedes Wort mit Whisper (fal-ai/wizper) gegen das Skript, kein Versprecher. Mix −14,0 LUFS, −1,3 dBTP.
+
 „AI Will Make Your Body Age Backwards“. Pipeline von #105 übernommen. Stimme: ElevenLabs v4 über fal (`elevenlabs/tts/eleven-v4`, Stimme akQnlreIUIoJxrTrosJj, stability 0.3, similarity 0.75, seed 4301; STANDARD-STIMME.md). Jeder Take beginnt mit `[calm, conversational]`, sonst keine Regie-Tags, kein Flüstern, kein `[softly]`/`[whispers]`.
 
 Ablauf: `vo_from_skript.py` (skript/vo-v6.txt -> skript/vo-v6-ton.txt, setzt den Clip-Wortlaut aus clips_cfg.json ein) -> `make_segments.py` (-> segments.json, 46 Takes + 5 Clip-Slots) -> Takes über fal (fal_urls.txt = gewählter Take je ID) -> `align_ps.py` (pocketsphinx, Wortzeiten) -> `check_takes.py` + Whisper (`whisper_local.py` = faster-whisper medium.en lokal über alle Takes, dazu fal-ai/wizper über t00–t15; `whisper_check.py`) -> `build_vo.py` (timing.json, slots.json, vo_master.wav, vo_only.wav) -> `clips_json.py` (clips.json) -> `mix.py` (mix.wav/.m4a) -> `subs.py` (subtitles.ass/.srt). Ein Befehl: `bash rerun.sh ../../clips` (frischer Container: `fetch_work.sh` läuft vorher von selbst). Arbeitsordner /tmp/claude-0/f117/audio, Finale in `out/`.

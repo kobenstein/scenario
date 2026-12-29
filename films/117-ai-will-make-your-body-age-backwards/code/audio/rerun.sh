@@ -16,7 +16,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLIPS="${1:-none}"
 W=${F117W:-/tmp/claude-0/f117/audio}
 PY=${PY:-python3}
-if [ ! -f "$W/dl/vo-t45.json" ] || [ ! -f "$W/music/M7.mp3" ] || [ ! -f "$W/sfx/shimmer_rings.mp3" ]; then bash "$HERE/fetch_work.sh" "$W"; fi
+if [ ! -f "$W/dl/vo-t43.json" ] || [ ! -f "$W/music/M7.mp3" ] || [ ! -f "$W/sfx/shimmer_rings.mp3" ]; then bash "$HERE/fetch_work.sh" "$W"; fi
 rm -rf "$W/clipwav"; mkdir -p "$W/clipwav" "$W/out"
 if [ "$CLIPS" != none ] && [ -d "$CLIPS" ]; then $PY "$HERE/clips_wav.py" "$W/clipwav" "$CLIPS"; else echo "no clips dir ($CLIPS): PLACEHOLDER = silent clip slots of the estimated length"; fi
 $PY "$HERE/build_vo.py" "$HERE" "$W" "$W/clipwav"

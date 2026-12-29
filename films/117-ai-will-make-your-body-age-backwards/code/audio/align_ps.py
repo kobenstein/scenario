@@ -13,6 +13,7 @@ EXTRA = {'waitlist': 'W EY T L IH S T', 'superintelligence': 'S UW P ER IH N T E
          'chatgpt': 'CH AE T JH IY P IY T IY', 'cyberattack': 'S AY B ER AH T AE K', 'cyberattacks': 'S AY B ER AH T AE K S',
          # film 117
          'breastbone': 'B R EH S T B OW N', 'chatbot': 'CH AE T B AA T', 'greyed': 'G R EY D', 'handwritings': 'HH AE N D R AY T IH NG Z',
+         'insultingly': 'IH N S AH L T IH NG L IY', "yamanaka's": 'Y AA M AH N AA K AH Z',
          'insilico': 'IH N S IH L IH K OW', 'kaeberlein': 'K EY B ER L AY N', 'misfiled': 'M IH S F AY L D', 'rentosertib': 'R EH N T OW S ER T IH B',
          'rewound': 'R IY W AW N D', 'shinya': 'SH IH N Y AH', 'thymus': 'TH AY M AH S', 'zhavoronkov': 'ZH AE V ER AA N K AO F',
          "zhavoronkov's": 'ZH AE V ER AA N K AO F S', 'yamanaka': 'Y AA M AH N AA K AH'}

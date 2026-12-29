@@ -33,7 +33,7 @@
   "lt_sub": "ORIGINAL FOOTAGE · INSILICO MEDICINE · THE BIOCENTURY SHOW, DEC 2026",
   "src_start": 2977.7,
   "src_end": 2986.255,
-  "est_dur": 12.0,
+  "est_dur": 8.555,
   "word_t": [
    0.0,
    0.11,
@@ -101,7 +101,7 @@
   "lt_sub": "ORIGINAL FOOTAGE",
   "src_start": 246.0,
   "src_end": 261.0,
-  "est_dur": 15.0,
+  "est_dur": 14.98,
   "pic_in": 0.4,
   "pic_file": "C4-bild.mp4"
  },
@@ -144,7 +144,7 @@
   "lt_sub": "ORIGINAL FOOTAGE · NOBEL LAUREATE · NOBEL PRIZE, 2017",
   "src_start": 53.05,
   "src_end": 66.31,
-  "est_dur": 15.0
+  "est_dur": 13.26
  },
  "C6": {
   "ampel": "gelb",
@@ -183,7 +183,7 @@
   "lt_sub": "ORIGINAL FOOTAGE · INSILICO MEDICINE · THE BIOCENTURY SHOW, DEC 2026",
   "src_start": 2157.2,
   "src_end": 2168.64,
-  "est_dur": 13.8,
+  "est_dur": 11.44,
   "word_t": [
    0.0,
    0.14,
@@ -252,6 +252,6 @@
   "lt_sub": "ORIGINAL FOOTAGE · OPTISPAN PODCAST · 11 MARCH 2025",
   "src_start": 450.38,
   "src_end": 464.6,
-  "est_dur": 15.0
+  "est_dur": 14.22
  }
 }
