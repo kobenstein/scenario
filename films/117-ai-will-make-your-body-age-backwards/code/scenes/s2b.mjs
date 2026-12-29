@@ -52,7 +52,7 @@ const hallPicture = (ctx, t, s, { band = 1 } = {}) => {
   const drift = 60 * lin(a + 0.7, unlike, t);
   const wick = FOOT - ageAt(43) * TALL.h;
   const nearer = 1 + 0.07 * lin(unlike + 0.6, listen - 1, t); // slowly towards the certificate and the candle
-  const wall = zoomTo({ s: 1, x: -drift, y: 0 }, on(168, 480, nearer, 960, 480), side);
+  const wall = zoomTo({ s: 1, x: -drift, y: 0 }, on(100, 480, nearer, 960, 480), side);
   const far = zoomTo(zoomTo(wall, on(1020, 592, 1.8, 1230, 600), near2), INTO_HILL, go);
   const ear = on(TALL.x, wick - 60, 3.3, 372, 520);
   const front = zoomTo(zoomTo(zoomTo({ s: 1, x: -drift * 1.4, y: 0 }, on(-40, 480, nearer, 960, 480), side), ear, near2), on(TALL.x, wick - 60, 11, -1500, 900), go);
@@ -112,8 +112,9 @@ const smokePicture = (ctx, t, s) => {
   const [older, lungs, link, proof, moving] = [s.w('read older'), s.w('the lungs'), s.w('link'), s.w('proof'), s.w('actually moving')];
   const zoom = q4(lin(moving - 1.05, moving + 0.55, t));
   const wick = lungFlame(t);
-  const size = Math.exp(Math.log(ZOOM) * zoom);
-  const at = [mix(wick[0], 960, q4(lin(0, 0.85, zoom))), mix(wick[1] - 50, 460, q4(lin(0, 0.85, zoom)))];
+  const closer = 1 + 0.04 * lin(s.a + 0.8, lungs - 0.4, t) + 0.12 * s2(lin(lungs - 0.4, lungs + 0.7, t)); // first towards the lungs, then into their flame
+  const size = Math.exp(mix(Math.log(closer), Math.log(ZOOM), zoom));
+  const at = [mix(wick[0], 960, q4(lin(0, 0.85, zoom))), mix(790 - (840 - wick[1]) * closer, 460, q4(lin(0, 0.85, zoom)))];
   const seen = s2(lin(0.42, 0.72, zoom));
   if (seen < 1) smokeRoom(ctx, t, {
     since: s.a - 0.5, sink: 0.45 * s2(lin(older - 0.1, older + 0.8, t)) + 0.55 * s2(lin(lungs - 0.1, lungs + 0.75, t)),

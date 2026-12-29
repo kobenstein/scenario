@@ -37,9 +37,9 @@ function wheel(ctx, t, { x, y, r }, sag, worn) {
   ctx.save();
   ctx.translate(x, y + 26 * sag);
   ctx.scale(1 + 0.05 * sag, 1 - 0.09 * sag);
-  const tyre = (c) => { c.arc(0, 0, r, 0, 7); c.arc(0, 0, r - 26, 0, 7, true); };
+  const tyre = (c) => { c.arc(0, 0, r, 0, 7); c.closePath(); c.moveTo(0 + r - 26, 0); c.arc(0, 0, r - 26, 2 * Math.PI, 0, true); c.closePath(); };
   form(ctx, tyre, '#3a2f52', fade(r, r, -r * 0.2, -r * 0.2, '#1f1c40', 0.8), fade(-r, -r, 0, 0, '#c98a78', 0.5));
-  form(ctx, (c) => { c.arc(0, 0, r - 26, 0, 7); c.arc(0, 0, r - 40, 0, 7, true); }, '#d8b48c', fade(r, r, -20, -20, '#7a5a6a', 0.8));
+  form(ctx, (c) => { c.arc(0, 0, r - 26, 0, 7); c.closePath(); c.moveTo(0 + r - 40, 0); c.arc(0, 0, r - 40, 2 * Math.PI, 0, true); c.closePath(); }, '#d8b48c', fade(r, r, -20, -20, '#7a5a6a', 0.8));
   const N = 22;
   for (let i = 0; i < N; i++) {
     const a = (i / N) * TAU + 0.1;
@@ -68,13 +68,23 @@ const bicycle = (ctx) => ctx.drawImage(art('b bicycle', 1500, 960, (c) => {
   const panel = (q) => blob(q, PANEL, { k: 0.34 });
   body(c, panel, TEAL[0], fade(760, 160, 980, 620, TEAL[1], 0.75), fade(1300, 820, 980, 420, TEAL[2], 0.75), rim(panel, '#d8fff0', 12, 0.7));
   form(c, (q) => blob(q, PANEL.map(([x, y]) => [mix(985, x, 0.9), mix(440, y, 0.9)]), { k: 0.34 }), null, rim((q) => blob(q, PANEL.map(([x, y]) => [mix(985, x, 0.9), mix(440, y, 0.9)]), { k: 0.34 }), '#f7e6b8', 5, 0.9, { fall: 0.5 }));
+  tube(c, [[655, 252], [1318, 176]], 15); // the frame around the plate
+  tube(c, [[1330, 214], [AXLE.x, AXLE.y]], 17);
+  // a pennant on its rod, as only a child has it, and ribbons on the grip
+  form(c, limb([[BACK.x - 4, BACK.y], [372, 420], [352, 96]], [5, 4.5, 3.5], 12), '#d8c8b0', fade(380, 0, 350, 0, '#7a5a6a', 0.7));
+  const pennant = (q) => blob(q, [[352, 92, 1], [430, 118], [536, 136, 1], [440, 168], [356, 208, 1]], { k: 0.2 });
+  body(c, pennant, '#f2cf6a', fade(536, 0, 360, 0, '#c9803c', 0.55), rim(pennant, '#fff2c0', 7, 0.7));
   // saddle, handlebar, bell
   body(c, (q) => blob(q, [[520, 130], [600, 104], [700, 122], [772, 132], [768, 150], [660, 160], [540, 176]]), '#7a3f5c', fade(0, 180, 0, 110, '#3a1f48', 0.7), fade(520, 100, 660, 130, '#e0a088', 0.6));
   tube(c, [[1282, 96], [1250, 60], [1170, 56], [1110, 96]], 11, '#d8c8b0');
   form(c, limb([[1168, 58], [1104, 100]], [18, 17]), '#7a3f5c');
+  [['#f2cf6a', 1.45], ['#e8f0e0', 1.8], ['#c98ab8', 2.15], ['#8fd0c0', 2.5]].forEach(([tone, a], i) => {
+    const [dx, dy] = [Math.cos(a), Math.sin(a)];
+    form(c, limb([[1106, 98], [1106 + 34 * dx - 14, 98 + 60 * dy], [1106 + 70 * dx - 6 * i, 98 + (118 - 9 * i) * dy]], [5, 5, 2.5], 14), tone);
+  });
   const bell = (q) => { q.arc(1262, 40, 26, Math.PI, 0); q.closePath(); };
   body(c, bell, '#f0b84c', fade(1290, 50, 1250, 20, '#8a5030', 0.8));
-  const cog = (q) => { q.arc(AXLE.x, AXLE.y, 74, 0, 7); q.arc(AXLE.x, AXLE.y, 48, 0, 7, true); };
+  const cog = (q) => { q.arc(AXLE.x, AXLE.y, 74, 0, 7); q.closePath(); q.moveTo(AXLE.x + 48, AXLE.y); q.arc(AXLE.x, AXLE.y, 48, 2 * Math.PI, 0, true); q.closePath(); };
   form(c, cog, '#d0a878', fade(900, 860, 820, 760, '#5a3f56', 0.8));
   form(c, limb([[AXLE.x, AXLE.y], [AXLE.x - 60, AXLE.y + 118]], [13, 11]), '#d8b890');
   form(c, (q) => q.roundRect(AXLE.x - 116, AXLE.y + 106, 112, 24, 8), '#4a2f52');
@@ -88,18 +98,36 @@ function rust(ctx, creep) {
   const scale = 0.24 + 0.76 * creep;
   const base = outline.map(([x, y], i) => [960 + x * scale * (1 + 0.05 * (edge[i % 110] - 0.5)), 460 + (y - 200) * scale + 200 + 9 * (edge[(i * 7) % 110] - 0.5)]);
   const path = (c) => blob(c, base, { k: 0.4 });
-  halo(ctx, 960, 480, 430, '#f08a2c', 0.5 * clamp(creep), { grain: 0.4 });
-  form(ctx, (c) => blob(c, base.map(([x, y]) => [mix(960, x, 1.07), mix(480, y, 1.045)]), { k: 0.4 }), '#c9ded0'); // the paint lifts
-  body(ctx, path, '#e5761f', fade(0, 190, 0, 470, '#b8481a', 0.75), fade(860, 760, 1000, 560, '#8a3420', 0.7), rim(path, '#ffbf62', 26, 0.85));
+  halo(ctx, 960, 480, 430, '#d9742c', 0.3 * clamp(creep), { grain: 0.4 });
+  // brown water has run down from it over the paint
+  for (const [dx, y0, long, w] of [[-96, 640, 100, 9], [-52, 676, 84, 6], [4, 690, 92, 11], [48, 676, 60, 6], [92, 640, 70, 8]]) {
+    const [x, y] = [960 + dx * scale, 460 + (y0 - 660) * scale + 200];
+    form(ctx, limb([[x, y - 60], [x - 3, y + long * 0.4 * scale], [x - 6, y + long * scale]], [w, w * 0.8, 1.2], 14), 'rgba(122,58,30,.6)');
+  }
+  // the paint lifts: its torn edge throws a small shadow
+  const lifted = (k, dy) => (c) => blob(c, base.map(([x, y], i) => [mix(960, x, k + 0.05 * edge[(i * 3) % 110]), mix(480, y, k - 0.02 + 0.03 * edge[(i * 5) % 110]) + dy]), { k: 0.3 });
+  form(ctx, lifted(1.07, 7), 'rgba(18,44,64,.5)');
+  form(ctx, lifted(1.05, 0), '#bcdccb', fade(1100, 700, 880, 300, '#5d9a98', 0.8));
+  body(ctx, path, '#8a3f1e', fade(0, 190, 0, 420, '#c8642a', 0.7), fade(860, 760, 1000, 520, '#45201c', 0.75), rim(path, '#f08a34', 40, 0.95));
   ctx.save();
   clipTo(ctx, path);
   ctx.drawImage(art('b rust', 330, 560, (c) => {
-    for (let i = 0; i < 420; i++) {
-      const [x, y, r] = [random() * 330, random() * 560, 2 + random() ** 3 * 15];
-      form(c, (q) => q.ellipse(x, y, r, r * 0.8, random() * 3, 0, 7), ['#a8481c', '#c9581c', '#f5a03c', '#f08c30', '#8a3a20'][i % 5]);
+    const patch = (x, y, r, tone, n) => form(c, (q) => blob(q, Array.from({ length: n }, (_, k) => { const a = (k / n) * TAU; const d = r * (0.6 + 0.7 * random()); return [x + d * Math.cos(a), y + 0.75 * d * Math.sin(a)]; }), { k: 0.4 }), tone);
+    for (let i = 0; i < 46; i++) patch(random() * 330, random() * 560, 16 + random() * 40, ['rgba(84,34,24,.5)', 'rgba(190,92,36,.45)', 'rgba(58,26,26,.45)', 'rgba(214,116,48,.4)'][i % 4], 9);
+    for (let i = 0; i < 70; i++) { // flakes: a lit edge above, a dark one below
+      const [x, y, r] = [random() * 330, random() * 560, 6 + random() * 15];
+      const saved = Array.from({ length: 7 }, (_, k) => { const a = (k / 7) * TAU; const d = r * (0.6 + 0.6 * random()); return [x + 1.3 * d * Math.cos(a), y + 0.7 * d * Math.sin(a)]; });
+      form(c, (q) => blob(q, saved.map(([px, py]) => [px + 2, py + 4]), { k: 0.2 }), 'rgba(40,16,20,.6)');
+      form(c, (q) => blob(q, saved, { k: 0.2 }), ['#a8521f', '#c46a2c', '#7a3820', '#d98238'][i % 4]);
     }
-  }), 795, 190, 330, 560);
+    for (let i = 0; i < 2600; i++) form(c, (q) => q.arc(random() * 330, random() * 560, 0.7 + random() * 1.7, 0, 7), ['rgba(48,20,22,.6)', 'rgba(240,150,70,.5)', 'rgba(150,70,34,.6)'][i % 3]);
+  }, 1.4), 795, 190, 330, 560);
   ctx.restore();
+  for (let i = 0; i < 26; i++) { // small places where it begins anew
+    const a = random() * TAU;
+    const [x, y, r] = [960 + 205 * Math.cos(a) * (0.75 + 0.5 * random()), 540 + 200 * Math.sin(a) * (0.75 + 0.4 * random()), 2.5 + random() * 6];
+    if (y > 250 && y < 700 && x > 740 && x < 1210) form(ctx, (c) => c.ellipse(x, y, r * 1.2 * scale, r * scale, 0, 0, 7), i % 2 ? '#8a4222' : '#b8602c');
+  }
 }
 const outline = (() => { // the flame as many small points
   const all = [];
@@ -175,7 +203,7 @@ export function gallery(ctx, t, { cam, draw, fall, light }) {
       halo(c, HOLE.x + 90, 960, 700, '#ffd9a0', 0.6 * s2(lin(0, 0.4, fall)), { flat: 0.14 });
     }
     painting(c, draw, fall);
-    if (fall > 0) form(c, (q) => q.ellipse(1520, 944, 150, 14, 0, 0, 7), 'rgba(10,8,36,.5)');
+    faded(c, 0.25 + 0.75 * s2(lin(0, 0.35, fall)), (q) => form(q, (p) => p.ellipse(1520, 944, 150, 14, 0, 0, 7), 'rgba(10,8,36,.5)'));
     you(c, 1430, 940, 430, { t, age: 60, yaw: 2, stoop: 0.2, arms: 'back', l: 1, r: 0.15, top: 0.6, nod: 0.3 });
   });
 }

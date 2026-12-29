@@ -12,7 +12,7 @@ const EMBER = [392, 792];
 
 /** fog 0..1 = the morning is still in front of it · sink 0..1 = all flames read older, the lungs most of all · tie 0..1 thread and bow · turn 0..1 the tag shows its back · cam */
 export function smokeRoom(ctx, t, { sink, tie, turn, cam = HOME, since }) {
-  const ages = (i) => mix(34 + ((i * 7) % 11), i === LUNG ? 79 : 52 + ((i * 7) % 11), s2(lin(i === LUNG ? 0 : 0.04 * ((i * 5) % 7), i === LUNG ? 1 : 0.7, sink)));
+  const ages = (i) => mix(34 + ((i * 7) % 11), i === LUNG ? 80 : 45 + ((i * 7) % 9), s2(lin(i === LUNG ? 0 : 0.04 * ((i * 5) % 7), i === LUNG ? 1 : 0.7, sink)));
   const look = { t, ages, view: -0.1, hang: 0.5, sway: 0.012 * Math.sin(t * 1.1), glow: 0.9 - 0.3 * sink, bloodLit: 0.8, blood: 0.9, lit: (i) => (i === LUNG ? 1 : 1 - 0.25 * sink), hiss: { i: LUNG, amount: sink } };
   shot(ctx, cam, (c) => {
     ground(c, 'b smoke', (x, y) => clamp(0.24 + 0.55 * near(x, y, 1200, 400, 620) + 0.3 * near(x, y, 330, 860, 380)), [[0, '#2a2350'], [0.35, '#5a4a74'], [0.7, '#a5838f'], [1, '#e6bfa0']], { grain: 0.32 });
@@ -23,8 +23,9 @@ export function smokeRoom(ctx, t, { sink, tie, turn, cam = HOME, since }) {
     if (tie > 0) thread(c, t, tie, turn, chandelierPlaces(LAMP.x, LAMP.y, LAMP.r, LUNG, look));
   });
 }
-export const lungFlame = (t) => chandelierPlaces(LAMP.x, LAMP.y, LAMP.r, LUNG, { t, ages: 79, view: -0.1, sway: 0.012 * Math.sin(t * 1.1) }).wick;
+export const lungFlame = (t) => chandelierPlaces(LAMP.x, LAMP.y, LAMP.r, LUNG, { t, ages: 80, view: -0.1, sway: 0.012 * Math.sin(t * 1.1) }).wick;
 
+const STEPS = 96; // points along a band: with few of them its tip jumps
 /** Bands of smoke, from the glowing end once around the arms. side 0 = behind them, 1 = in front */
 function veil(ctx, t, since, side) {
   const go = clamp((t - since) / 2.2);
@@ -32,7 +33,7 @@ function veil(ctx, t, since, side) {
     ? [[[0, 0], [90, -190], [330, -260], [640, -120], [980, -190], [1300, -330], [1640, -300]], [[0, 0], [60, -120], [250, -110], [560, 10], [900, -30], [1220, -120], [1640, -60]]]
     : [[[0, 0], [-40, -240], [160, -480], [560, -560], [900, -440], [1200, -520], [1640, -620]], [[0, 0], [40, -300], [420, -420], [800, -300], [1160, -420], [1640, -420]]];
   ways.forEach((way, k) => {
-    const line = spline(way, 14).map(([x, y], i, all) => {
+    const line = spline(way, STEPS).map(([x, y], i, all) => {
       const v = i / (all.length - 1);
       return [EMBER[0] + x, EMBER[1] - 6 + y + 34 * v * Math.sin(v * 9 - t * 1.7 + k * 2 + side) + 15 * v * Math.sin(v * 21 - t * 2.6 + k)];
     });
@@ -40,7 +41,7 @@ function veil(ctx, t, since, side) {
     if (n < 5) return;
     const cut = line.slice(0, n);
     for (const [wide, colour, a] of [[84, '#8d86a6', 0.3], [48, '#b9b0c2', 0.32], [17, '#e6dcdc', 0.4]]) {
-      const shape = limb(cut, cut.map((_, i) => 2 + wide * s2(clamp((i / line.length) * 2.4)) * (0.75 + 0.25 * Math.sin(i * 0.23 - t * 1.4 + k)) * clamp((n - i) / 7)), 90);
+      const shape = limb(cut, cut.map((_, i) => 2 + wide * s2(clamp((i / line.length) * 2.4)) * (0.75 + 0.25 * Math.sin((i / STEPS) * 3.2 - t * 1.4 + k)) * clamp((n - i) / (STEPS / 2))), 90);
       faded(ctx, a, (c) => form(c, shape, colour));
     }
   });
@@ -63,7 +64,7 @@ function thread(ctx, t, u, turn, { seat, wick }) {
   const a = [EMBER[0] - 96, EMBER[1] - 14];
   const b = [mix(seat[0], wick[0], 0.35), mix(seat[1], wick[1], 0.35)];
   const sway = 5 * Math.sin(t * 1.5);
-  const line = spline([a, [mix(a[0], b[0], 0.24), 792 + sway], [mix(a[0], b[0], 0.52), 716 + sway], [mix(a[0], b[0], 0.82), 640 + sway], b], 18);
+  const line = spline([a, [mix(a[0], b[0], 0.24), 792 + sway], [mix(a[0], b[0], 0.52), 716 + sway], [mix(a[0], b[0], 0.82), 640 + sway], b], 140);
   const n = Math.max(2, Math.round(line.length * q4(lin(0, 0.7, u))));
   ctx.save();
   ctx.lineWidth = 6;

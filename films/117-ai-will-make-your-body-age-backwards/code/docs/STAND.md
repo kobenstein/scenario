@@ -1,4 +1,4 @@
-# Stand Film #117 · 29.12.2026, 20:05 (Konto B)
+# Stand Film #117 · 29.12.2026, 23:00 (Konto B)
 
 **Gültiges Skript: `skript/vo-v13.txt`**, freigegeben von Lino am 29.12. (v12, v13 = v12 mit fünf Korrekturen aus dem dritten Faktencheck und fünfter Werbepause).
 
@@ -7,7 +7,7 @@
 | Stimme | fertig, 44 Takes. Am Abend 16 neu gesprochen, weil sie britisch klangen, jetzt durchgehend amerikanisch (`code/audio/README.md`, Adressen im privaten Repo `uebergabe/117-ton/`) |
 | Mix, Untertitel | fertig bis auf die fünf Interviewclips (stille Platzhalter in echter Länge). Film 17:25,4 |
 | Bildplan | `pictures.tsv`, `shots.md`, `MOTION.md`, `BAUBRIEF.md` auf v13 |
-| Bilder | A, B, C, E gebaut (0:00 bis 8:10, 9:58 bis 12:45). Kritik Runde 1: A 7, C 7, beide ausgebessert, Runde 2 offen, bei C stehen Umbauten von 3.49, 4.19 und mehr Bewegung aus. B und E noch ohne Kritik. Als Nächstes D und G, dann F |
+| Bilder | A, B, C, D, E, G gebaut (0:00 bis 12:45 und 15:27 bis Ende). F (6.16 bis S.38) im Bau. Kritik Runde 1: A 7, B 6,5, C 7, E 6, alle ausgebessert, Runde 2 offen. D und G noch ohne Kritik |
 | Thumbnails | B „AI CAN REWIND YOUR BODY“ als Hauptbild vorgeschlagen, dazu C und neu „REVERSE AGING: WHAT COMES FIRST?“ (`verpackung/thumbnails.md`) |
 | Links zu Life Unlimited | beschlossen (Lino 29.12.), Mitte und Schluss, siehe `verpackung/thumbnails.md`. Im Bild noch einzubauen: 3.31 bis 3.33, S.51, S.52 |
 

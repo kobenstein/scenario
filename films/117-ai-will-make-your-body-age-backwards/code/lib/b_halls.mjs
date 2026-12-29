@@ -1,6 +1,6 @@
 // Station B, 3.05 to 3.13: the places of the big book: the hall of the nucleus and the worlds of two cells.
 import { art, blob, clamp, form, H, halo, lin, limb, memo, mix, osc, P, prng, q4, s2, type, W } from '../../../../bausatz/index.mjs';
-import { box, clipTo, ground, HOME, near, shot, through } from './b_kit.mjs';
+import { box, clipTo, faded, ground, HOME, near, shot, through } from './b_kit.mjs';
 import { body, fade, ribbon, rim, you } from './signs.mjs';
 import { icon, MARKS, nerveTree, TOME, tome, weight } from './b_tome.mjs';
 
@@ -21,7 +21,7 @@ export function nucleus(ctx, t, cam) {
   ground(ctx, 'b nucleus', (x, y) => clamp(0.2 + 0.62 * near(x, y, 960, 420, 720) + 0.12 * Math.sin(x / 300) * Math.sin(y / 240)), [[0, '#2c1c66'], [0.35, '#54328c'], [0.65, '#8a58b0'], [1, '#d796c0']], { grain: 0.3 });
   shot(ctx, far, (c) => {
     for (const { x, y, r, seed } of PORES()) c.drawImage(art('b hall pore', 200, 200, (q) => {
-      const ringOf = (p) => { p.arc(100, 100, 82, 0, 7); p.arc(100, 100, 50, 0, 7, true); };
+      const ringOf = (p) => { p.arc(100, 100, 82, 0, 7); p.closePath(); p.moveTo(100 + 50, 100); p.arc(100, 100, 50, 2 * Math.PI, 0, true); p.closePath(); };
       form(q, ringOf, '#7a4ca4', fade(170, 180, 50, 40, '#3c2478', 0.8), fade(20, 20, 110, 110, '#e6a8d0', 0.65));
       form(q, (p) => p.arc(100, 100, 50, 0, 7), 'rgba(255,200,190,.28)');
     }), x + osc(t, 6, seed) - r, y + osc(t, 6, seed + 3) - r, 2 * r, 2 * r);
@@ -37,30 +37,30 @@ export function nucleus(ctx, t, cam) {
  * lost 0..1 = the ribbon has slipped out and falls before your feet · sign 0..1 · drop = [x, y, turn] of the weight that falls · bridge 0..1 = the leaf of the tree hangs open like a drawbridge
  * who = { x, y, on } you: on = seconds that you climb, push 0..1 = you press upwards · book, ladder = false: without them
  */
-export function hall(ctx, t, { cam, marks = [], title = 0, read = 1, tabs = 1, tabLit, light = null, lost = 0, sign = 0, dropped = null, bridge = 0, who = null, ladder = true, glow = 0.7, book = true, dusk = 0 }) {
+export function hall(ctx, t, { cam, marks = [], title = 0, titleLit = 1, read = 1, tabs = 1, tabLit, light = null, lost = 0, sign = 0, dropped = null, bridge = 0, who = null, ladder = true, glow = 0.7, book = true, dusk = 0 }) {
   nucleus(ctx, t, cam);
   shot(ctx, cam, (c) => {
-    if (book) tome(c, BIG.x, BIG.y, 1, { t, marks, title, tabs, tabLit, read: lost > 0 ? 0 : read, glow, dusk });
+    if (book) tome(c, BIG.x, BIG.y, 1, { t, marks, title, titleLit, tabs, tabLit, read: lost > 0 ? 0 : read, glow, dusk });
     if (light) for (const { x, a } of light) {
       const [left, top] = onTome(0, 0);
       c.save();
-      c.globalCompositeOperation = 'screen';
+      c.globalCompositeOperation = 'overlay'; // what is dark stays dark: with screen the iron weights looked like glass
       for (const w of [620, 460, 300]) {
         c.save();
         clipTo(c, box(left - 46, top - 24, TOME.w + 92, TOME.h + 50));
-        form(c, [[x - w / 2 + 120, top - 30], [x + w / 2 + 120, top - 30], [x + w / 2 - 120, BIG.y], [x - w / 2 - 120, BIG.y]], `rgba(230,160,84,${0.24 * a})`);
+        form(c, [[x - w / 2 + 120, top - 30], [x + w / 2 + 120, top - 30], [x + w / 2 - 120, BIG.y], [x - w / 2 - 120, BIG.y]], `rgba(255,226,186,${0.3 * a})`);
         c.restore();
-        form(c, [[x - w / 2 - 120, BIG.y], [x + w / 2 - 120, BIG.y], [x + w / 2 - 260, BIG.y + 260], [x - w / 2 - 300, BIG.y + 260]], `rgba(230,160,84,${0.14 * a})`);
+        form(c, [[x - w / 2 - 120, BIG.y], [x + w / 2 - 120, BIG.y], [x + w / 2 - 260, BIG.y + 260], [x - w / 2 - 300, BIG.y + 260]], `rgba(255,226,186,${0.22 * a})`);
       }
       c.restore();
     }
     if (bridge > 0) drawbridge(c, bridge, marks.find((m) => m.id === 'tree'));
-    if (sign > 0) chemicalSign(c, t, sign);
     if (dropped) weight(c, dropped[0], dropped[1], 1.35, 1, dropped[2]);
     if (who && ladder) ladderAt(c);
     if (lost > 0) fallingRibbon(c, t, lost);
     if (who) you(c, who.x, who.y, 104, { t, age: 60, yaw: who.yaw ?? 1.7, stoop: 0.12, nod: who.nod ?? 0.7, arms: who.push > 0 ? 'up' : who.climb ? 'reach' : 'down', raise: who.push ?? 0.5, ph: who.ph ?? 0, amp: who.amp ?? 0, l: 1, r: 0.6, top: 0.8 });
   });
+  if (sign > 0) chemicalSign(ctx, t, sign); // it hangs from the upper edge of the page, whatever the camera does
 }
 export const LADDER = { x: 742, top: 672 };
 function ladderAt(ctx) {
@@ -70,7 +70,7 @@ function ladderAt(ctx) {
   }, 3), LADDER.x - 55, LADDER.top - 8, 110, 230);
 }
 function chemicalSign(ctx, t, u) {
-  const [x, y] = [1290, 62];
+  const [x, y] = [1410, 58];
   ctx.save();
   ctx.translate(x, y - 130 * (1 - q4(u)));
   ctx.rotate(0.02 * Math.sin(t * 1.3));
@@ -118,22 +118,28 @@ function fallingRibbon(ctx, t, u) {
 }
 
 // ── 3.06, 3.07 · two cells, two worlds ──
-export const PAIR = [{ x: 478, y: 868, s: 0.545 }, { x: 1442, y: 868, s: 0.545 }];
+export const PAIR = [{ x: 492, y: 868, s: 0.53 }, { x: 1454, y: 868, s: 0.53 }];
 const NERVE_MARKS = MARKS.map((m) => (m.id === 'tree' ? { ...m, shut: false, open: 150, w: 300, light: '#f4e6ff', deep: '#9a5ce0', glow: '#a060f0' } : m.id === 'hand' ? { ...m, shut: true } : { ...m, x: 1440 - m.x, w: m.w * 0.8, open: (m.open ?? 0) * 0.8, light: '#efe0ff', deep: '#9a6ad8', glow: '#8a5ad0' }));
 const SKIN_MARKS = MARKS.map((m) => (m.id === 'hand' ? { ...m, open: 150, w: 300 } : m));
 export const skinMarks = SKIN_MARKS;
 /** edge = [left, right] of the two worlds, places as in PAIR · open = [nerve, skin] 0..1 · label, title 0..1 · apart 0..1 = the left book has its own light and shadow · cam */
-export function twoWorlds(ctx, t, { edge = [0, W], places = PAIR, open = [0, 0], label = 1, title = 0, apart = 1, cam = HOME }) {
-  shot(ctx, cam, (c) => worldsAt(c, t, edge, places, open, label, title, apart));
+export function twoWorlds(ctx, t, { edge = [0, W], places = PAIR, open = [0, 0], label = 1, title = 0, titleLit = 1, same = 0, apart = 1, cam = HOME }) {
+  shot(ctx, cam, (c) => worldsAt(c, t, edge, places, open, label, title, titleLit, apart, same));
 }
-function worldsAt(ctx, t, edge, places, open, label, title, apart) {
+function worldsAt(ctx, t, edge, places, open, label, title, titleLit, apart, same = 0) {
   for (const [side, from, to] of [[0, edge[0], W / 2], [1, W / 2, edge[1]]]) {
     if (to - from < 1) continue;
     ctx.save();
     clipTo(ctx, box(from, -60, to - from, H + 120));
     (side ? skinWorld : nerveWorld)(ctx, t, open[side]);
     if (label > 0) {
-      type(ctx, side ? 'SKIN CELL' : 'NERVE CELL', side ? 1442 : 478, 92, { size: 34, font: 'sans', weight: 700, sp: 9, align: 'center', color: side ? '#4a2458' : '#efe2ff', a: label });
+      const [x, half] = [side ? 1442 : 478, side ? 172 : 190];
+      const plate = (c) => c.roundRect(x - half, 58, 2 * half, 74, 12);
+      faded(ctx, label, (c) => {
+        for (const px of [x - half + 40, x + half - 44]) form(c, box(px, -80, 4, 142), '#e8b45c');
+        body(c, plate, side ? '#5a2454' : '#1c1a5c', rim(plate, '#f0c060', 7, 0.9));
+        type(c, side ? 'SKIN CELL' : 'NERVE CELL', x, 107, { size: 34, font: 'sans', weight: 700, sp: 7, align: 'center', color: P.cream });
+      });
     }
     ctx.restore();
   }
@@ -141,8 +147,8 @@ function worldsAt(ctx, t, edge, places, open, label, title, apart) {
     const now = open[side];
     const marks = (side ? SKIN_MARKS : NERVE_MARKS).map((m, i) => ({ ...m, now: m.shut ? 0 : s2(lin(m.id ? 0 : 0.25 + 0.05 * (i % 9), m.id ? 0.5 : 0.6 + 0.05 * (i % 9), now)) }));
     ctx.save();
-    if (title <= 0) clipTo(ctx, box(side ? W / 2 : -100, -60, W / 2 + 100, H + 120));
-    tome(ctx, x, y, s, { t, marks, title, tabs: s2(lin(0, 0.3, now)), read: side ? 0.7 * s2(lin(0.3, 0.8, now)) : 0, tabLit: side ? { hand: 1, tree: 0.15 } : { hand: 0.15, tree: 1 }, glow: side ? 0.7 : 0.7 * apart, shade: side ? 1 : apart, fine: false });
+    if (places === PAIR) clipTo(ctx, box(side ? W / 2 : -100, -60, W / 2 + 100, H + 120));
+    tome(ctx, x, y, s, { t, marks, title, titleLit, tabs: s2(lin(0, 0.3, now)), read: side ? 0.7 * s2(lin(0.3, 0.8, now)) : 0, tabLit: side ? { hand: 1, tree: 0.15 } : { hand: 0.15, tree: 1 }, glow: side ? 0.7 : 0.7 * apart, gleam: same, shade: side ? 1 : apart, fine: false });
     ctx.restore();
   });
   if (edge[1] - edge[0] > 20) form(ctx, box(W / 2 - 3, -20, 6, H + 40), '#f6d9a0');
@@ -171,7 +177,7 @@ function nerveWorld(ctx, t, on) {
     const k = u * 2;
     const [a, b] = [line[Math.floor(Math.min(k, 1.99))], line[Math.floor(Math.min(k, 1.99)) + 1]];
     const v = k % 1;
-    halo(ctx, 478 + 760 * mix(a[0], b[0], v), 440 + 760 * mix(a[1], b[1], v), 26 + 12 * on, '#e8c8ff', 0.85, { grain: 0.2 });
+    halo(ctx, 478 + 760 * mix(a[0], b[0], v), 440 + 760 * mix(a[1], b[1], v), 26 + 12 * on, '#e8c8ff', 0.85 * s2(clamp(6 * Math.min(u, 1 - u))), { grain: 0.2 });
   });
 }
 const COBBLES = () => memo('b cobbles', () => {

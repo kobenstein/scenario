@@ -55,15 +55,13 @@ export function backwards(ctx, { they, back, small, gone }) {
   if (they <= 0 || gone >= 1) return;
   faded(ctx, 1 - gone, (c) => {
     faded(c, they, () => c.drawImage(art('b words shade', 480, 200, (q) => {
-      const g = q.createRadialGradient(240, 100, 10, 240, 100, 240);
-      g.addColorStop(0, 'rgba(58,18,66,.94)');
-      g.addColorStop(0.55, 'rgba(58,18,66,.8)');
-      g.addColorStop(1, 'rgba(58,18,66,0)');
-      q.scale(1, 200 / 480);
-      q.translate(0, 140);
+      const g = q.createLinearGradient(0, 0, 0, 200); // dusk over the whole width: a dark spot behind words looks like dirt
+      g.addColorStop(0, 'rgba(58,18,66,0)');
+      g.addColorStop(0.42, 'rgba(58,18,66,.86)');
+      g.addColorStop(1, 'rgba(44,14,58,.96)');
       q.fillStyle = g;
-      q.fillRect(0, -200, 480, 900);
-    }), 960 - 1050, 790 - 270, 2100, 540));
+      q.fillRect(0, 0, 480, 200);
+    }), -100, 520, 2120, 620));
     type(c, 'They ran', 530, 815, { size: 190, align: 'center', color: P.cream, a: they });
     if (back > 0.01) type(c, 'backwards', 1230 + 190 * (1 - back), 815, { size: 190, align: 'center', color: P.g1, a: clamp(back) });
     if (small > 0) type(c, 'MOUSE CELLS · CELL 2023', 960, 880, { size: 32, font: 'sans', weight: 700, sp: 7, align: 'center', color: '#ffe2b0', a: small });

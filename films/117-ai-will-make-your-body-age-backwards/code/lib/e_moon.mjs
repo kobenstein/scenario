@@ -52,8 +52,8 @@ export function moonNight(ctx, t, { half = 1, which = 0, when = 0, cloudAt = 300
   ctx.restore();
   const [x, y, r] = MOON;
   if (moon > 0) halfMoon(ctx, MOON, half, moon);
-  if (which > 0) { const rise = 16 * (1 - which); type(ctx, 'Which', x - 26, y - 14 + rise, { size: 132, align: 'right', color: '#3a2a6e', a: which }); type(ctx, 'part', x - 26, y + 104 + rise, { size: 132, align: 'right', color: '#3a2a6e', a: which }); }
-  if (when > 0) type(ctx, 'when', x + 34, y + 44 + 14 * (1 - when), { size: 118, color: '#a99ad8', a: 0.9 * when });
+  if (which > 0) { const rise = 16 * (1 - which); type(ctx, 'Which', x - 30, y - 6 + rise, { size: 112, align: 'right', color: '#3a2a6e', a: which }); type(ctx, 'part', x - 30, y + 96 + rise, { size: 112, align: 'right', color: '#3a2a6e', a: which }); }
+  if (when > 0) type(ctx, 'when', x + 34, y + 44 + 14 * (1 - when), { size: 118, color: '#cdbff2', a: when });
   for (const [cx, cy, s, v] of [[430, 200, 0.42, 26], [1560, 610, 0.36, -24]]) faded(ctx, 0.75, (c) => bigCloud(c, cx + v * (t - 635), cy, s));
   ctx.drawImage(seaOfRoofs(), -120, 680);
   ctx.drawImage(house(), 60, 400);
@@ -116,8 +116,11 @@ export const MARK = [YEARCANDLE.x - 170, wickAt - 240, 560]; // left end and len
 const RUNNER = dress(['#2f8f9f', '#d6fff0', '#144a66'], 'tan', { hair: '#2a1a2e' });
 const brightWall = () => art('e year wall', W + 240, H + 240, (c) => {
   c.translate(120, 120);
-  c.drawImage(plate(W + 240, H + 240, (x, y) => 0.12 + 0.88 * near(x - 120, y - 120, 1500, 430, 1250, 0.8, 1.15), [[0, '#6a5aa8'], [0.35, '#b088b4'], [0.68, '#f3b896'], [1, '#ffe9bc']], { grain: 0.3, seed: 61 }), -120, -120);
-  form(c, [[-120, 1002], [W + 120, 986], [W + 120, 1200], [-120, 1200]], '#7d5a94', fade(1500, 990, 700, 1100, '#ffc890', 0.8));
+  c.drawImage(plate(W + 240, H + 240, (x, y) => 0.12 + 0.88 * near(x - 120, y - 120, 1500, 430, 1250, 0.8, 1.15), [[0, '#1f1b54'], [0.35, '#43357c'], [0.62, '#8c527e'], [0.85, '#e09a70'], [1, '#ffd999']], { grain: 0.32, seed: 61 }), -120, -120);
+  // panelling, so that the light of the flame has something to fall on
+  for (let i = 0; i < 9; i++) { const px = -100 + i * 236; form(c, [[px, 600], [px + 6, 600], [px + 6, 1000], [px, 1000]], '#2a2260', fade(px + 6, 0, px - 2, 0, '#e09a78', 0.6)); }
+  form(c, [[-120, 584], [W + 120, 584], [W + 120, 602], [-120, 602]], '#3a2e70', fade(1500, 0, 300, 0, '#ffc48c', 0.75));
+  form(c, [[-120, 1002], [W + 120, 986], [W + 120, 1200], [-120, 1200]], '#3f2f70', fade(1500, 990, 800, 1100, '#ffb878', 0.75));
 }, 1);
 /** One tablet on its way to the foot of the candle: starts a second before `at`, share 0..1.4 */
 function rollingTablet(ctx, share, i) {

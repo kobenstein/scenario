@@ -34,7 +34,7 @@ const bandToChairs = between((ctx, u, before, after) => {
 
 // ── 6.02 · twenty chairs, then two ──
 const roomShot = (ctx, t, s) => {
-  const [hold, proving, two, instead, twenty] = [s.w('hold up'), s.w('proving'), s.w('two years'), s.w('instead'), s.w('twenty')];
+  const [hold, proving, two, twenty] = [s.w('hold up'), s.w('proving'), s.w('two years'), s.w('twenty')];
   const start = proving + 0.35;
   const shut = lin(start, two + 0.1, t); // slow against the weight, then they roll, and stop dead on „two"
   const e = shut < 1 ? shut ** 1.9 : 1;
@@ -45,7 +45,7 @@ const roomShot = (ctx, t, s) => {
   const first = Math.max(0, Math.ceil((960 - half - chairX(0)) / 92 - 0.6)); // whoever the walls have passed is gone
   shot(ctx, cam, (c) => waitingRoom(c, t, { seated: (i) => (shut >= 1 && Math.abs(i - 9.5) > 1 ? 1 - lin(two + 0.1, two + 0.25, t) : bk(lin(s.a + 0.15 + 0.03 * i, s.a + 0.45 + 0.03 * i, t))), calm: s2(lin(hold - 0.2, hold + 0.3, t)) * (0.8 + 0.2 * Math.sin(t * 2)), from: first, to: CHAIRS - 1 - first }));
   walls(ctx, through(cam, [960 - half, 0])[0], through(cam, [960 + half, 0])[0]);
-  wallWords(ctx, bk(lin(two - 0.02, two + 0.3, t)), bk(lin(instead + 0.05, instead + 0.4, t)), q4(lin(twenty - 0.02, twenty + 0.35, t)));
+  wallWords(ctx, bk(lin(two - 0.02, two + 0.3, t)), bk(lin(twenty - 0.08, twenty + 0.2, t)), q4(lin(twenty + 0.18, twenty + 0.46, t)));
 };
 /** What is left of the room shuts and is a door */
 const gapToDoor = between((ctx, u, before, after) => {
@@ -119,9 +119,9 @@ const stallShot = (ctx, t, s) => {
 };
 /** The box that stayed outside, from above it is the parcel on your mat */
 const boxToKit = (ctx, u, before, after) => carry(ctx, u, before, after, {
-  from: [LEFTBOX[0], LEFTBOX[1] - 90, 250], to: [KIT.x, KIT.y + KIT.h / 2, KIT.w + 12], fade: [0.34, 0.62], keep: 0.72, land: [0.22, 0.88],
+  from: [LEFTBOX[0] + 17, LEFTBOX[1] - 82, 262], to: [KIT.x, KIT.y + KIT.h / 2, KIT.w + 12], fade: [0.62, 0.86], keep: 0, land: [0.2, 0.94], // both pictures keep the size of the parcel, so that there is only ever one
   draw: (c, x, y, w, share) => {
-    const h = w * mix(0.72, KIT.h / (KIT.w + 12), s2(share));
+    const h = w * mix(0.72, KIT.h / (KIT.w + 12), s2(lin(0.35, 0.85, share)));
     const tone = mixHex('#e9a83c', '#efe2cc', Math.round(s2(lin(0.2, 0.7, share)) * 10) / 10);
     body(c, (q) => q.rect(x - w / 2, y - h / 2, w, h), tone, fade(x + w / 2, y - h / 2, x - w / 2, y + h / 2, '#fffaf0', 0.85));
   },

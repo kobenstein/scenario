@@ -1,9 +1,9 @@
 // 6.07 to 6.12: the test kit on the doormat, the verdict in its lid, the drop he gave himself, and nine envelopes for one mailbox.
-import { art, circlePts, clamp, form, halo, H, limb, lin, mix, personS, plate, prng, q4, s2, scaled, type, W } from '../../../../bausatz/index.mjs';
+import { art, circlePts, clamp, form, halo, H, limb, lin, mix, personS, plate, prng, q4, s2, scaled, soft, type, W } from '../../../../bausatz/index.mjs';
 import { aim, hand, POSE } from '../../../../bausatz/hands.mjs';
 import { drop } from './a_blood.mjs';
 import { dog, MATT, snoutFromAbove } from './e_dog.mjs';
-import { faded, lineOf, near, smooth } from './e_kit.mjs';
+import { faded, lamplight, lineOf, near, smooth } from './e_kit.mjs';
 import { body, fade, rim } from './signs.mjs';
 
 // ── 6.07, 6.08 · from above ──
@@ -21,6 +21,7 @@ const mat = () => art('e doormat', W + 240, H + 240, (c) => {
 /** label 0..1 = what is printed on the lid · lift 0 = the lid is closed … 1 = it stands open towards the top of the page · hands 0..1 = they have come · verdict, name 0..1 · snout 0..1 */
 export function kitOnMat(ctx, t, { lift, label = 1, hands, verdict, name, snout }) {
   ctx.drawImage(mat(), -120, -120);
+  lamplight(ctx, 'mat', 1080, 480, 850, { flat: 0.8, power: 1.6, floor: 0.05 }); // the lamp over the front door
   const { x, y, w, h } = KIT;
   const [left, right] = [x - w / 2, x + w / 2];
   form(ctx, (c) => c.roundRect(left + 26, y + 30, w, h, 16), 'rgba(24,12,50,.45)');
@@ -77,9 +78,9 @@ export function kitOnMat(ctx, t, { lift, label = 1, hands, verdict, name, snout 
 // ── 6.09, 6.10 ──
 export const TIP = [1010, 330]; // the fingertip in the close picture
 const bedroom = () => art('e his room', W + 240, H + 240, (c) => {
-  c.drawImage(plate(W + 240, H + 240, (x, y) => 0.12 + 0.88 * near(x - 120, y - 120, 1420, 380, 1050, 0.8, 1.1), [[0, '#4d4788'], [0.35, '#8a72ac'], [0.7, '#e0a8a0'], [1, '#ffe2b8']], { grain: 0.3, seed: 155 }), 0, 0);
+  c.drawImage(plate(W + 240, H + 240, (x, y) => 0.12 + 0.88 * near(x - 120, y - 120, 1420, 380, 1050, 0.8, 1.1), [[0, '#231f5a'], [0.35, '#4e3d84'], [0.7, '#b0708a'], [1, '#ffc88c']], { grain: 0.3, seed: 155 }), 0, 0);
   c.translate(120, 120);
-  form(c, [[-120, 880], [W + 120, 880], [W + 120, 1200], [-120, 1200]], '#6a558e', fade(1420, 880, 800, 1140, '#f5c4a0', 0.8));
+  form(c, [[-120, 880], [W + 120, 880], [W + 120, 1200], [-120, 1200]], '#382c6a', fade(1420, 880, 800, 1140, '#d98f80', 0.8));
   // a lamp on the night table
   body(c, [[1560, 700], [1800, 700], [1800, 940], [1560, 940]], '#7a5a8c', fade(1560, 700, 1760, 900, '#ffd9ac', 0.75));
   form(c, [[1672, 560], [1688, 560], [1688, 700], [1672, 700]], '#4a3a6c');
@@ -94,8 +95,8 @@ const bedroom = () => art('e his room', W + 240, H + 240, (c) => {
 export function onTheBed(ctx, t, { roll, cover = 1 }) {
   ctx.drawImage(bedroom(), -120, -120);
   halo(ctx, 1680, 500, 620, '#ffdc94', 0.65, { grain: 0.35 });
-  body(ctx, [[90, 700], [1040, 700], [1040, 930], [90, 930]], '#d9c4d4', fade(1040, 700, 400, 900, '#fff4e4', 0.8));
-  body(ctx, smooth([[130, 700], [150, 620], [280, 596], [400, 620], [420, 700]]), '#fbead8', fade(420, 600, 180, 690, '#ffffff', 0.7));
+  body(ctx, [[90, 700], [1040, 700], [1040, 930], [90, 930]], '#8f7cb0', fade(1040, 700, 480, 900, '#ffe2c0', 0.85));
+  body(ctx, smooth([[130, 700], [150, 620], [280, 596], [400, 620], [420, 700]]), '#b9a0c4', fade(430, 600, 230, 690, '#fff0dc', 0.8));
   if (cover > 0) faded(ctx, cover, (c) => { const cloth = [[330, 690], [1056, 690], [1066, 850], [320, 850]]; body(c, cloth, '#8a5a9c', fade(1066, 690, 500, 850, '#ffcfac', 0.75), rim(cloth, '#4a2f6c', 10, 0.5)); lineOf(c, [[330, 722], [1058, 722]], [[14, '#f3dcc4', 0.85]]); });
   const [x, y, h] = [830, 990, 930];
   personS(ctx, x, y, h, { t, look: MATT, hair: 'short', sit: 1, arms: 'none', bow: 0.1, nod: -0.45, l: 0.15, r: 1, shade: 0.6 });
@@ -124,8 +125,9 @@ export const HISHAND = [1220, 535]; // where his hand is in that picture
 export const hanging = (grow) => [TIP[0] - 6, TIP[1] + 34 + 62 * grow, 58 * grow];
 /** Close: his finger from the left, the drop at its tip grows. grow 0..1 · up = px his hand has gone up · at = [x, y, r] of the drop once it has let go */
 export function hisDrop(ctx, t, { grow, up = 0, at = null }) {
-  ctx.drawImage(art('e drop ground', W + 240, H + 240, (c) => c.drawImage(plate(W + 240, H + 240, (x, y) => 0.1 + 0.9 * near(x - 120, y - 120, 1120, 460, 900, 0.9, 1.15), [[0, '#4d4788'], [0.35, '#9a78ac'], [0.7, '#f0b89c'], [1, '#fff0cc']], { grain: 0.3, seed: 157 }), 0, 0)), -120, -120);
-  for (const [x, y, r, a] of [[300, 240, 130, 0.25], [1650, 300, 180, 0.3], [1500, 800, 110, 0.25], [500, 860, 150, 0.2]]) halo(ctx, x + 14 * Math.sin(t + x), y, r, '#fff0cc', a, { grain: 0.2 });
+  ctx.drawImage(soft('e drop ground', W + 240, H + 240, (c) => { c.drawImage(bedroom(), 800, 300, 1280, 780, 0, 0, W + 240, H + 240); }, 17), -120, -120, W + 240, H + 240); // the same room, out of focus, with its lamp
+  halo(ctx, 1560, 410, 560, '#ffb865', 0.42 + 0.02 * Math.sin(t * 1.9), { grain: 0.35 });
+  lamplight(ctx, 'drop', 1240, 440, 800, { flat: 0.85, power: 1.4, floor: 0.06, dark: '#38296c', half: '#bb869c' });
   const options = { look: MATT, pose: POSE.point, yaw: 60, roll: 108, l: 0.3, r: 0.9, top: 0.9 };
   const tip = [TIP[0], TIP[1] - up];
   if (up < 900) hand(ctx, ...aim(tip, 'index', 760, options), 760, { ...options, elbow: [-900, 120 - up] });
@@ -136,15 +138,31 @@ export function hisDrop(ctx, t, { grow, up = 0, at = null }) {
 // ── 6.11 ──
 export const SCREEN = [416, 148, 1088]; // left upper corner and width of the open letter: 16:9
 const BOXAT = { x: 1660, y: 560 };
-const desk = () => art('e letters', W + 240, H + 240, (c) => {
-  c.drawImage(plate(W + 240, H + 240, (x, y) => 0.12 + 0.88 * near(x - 120, y - 120, 820, 330, 1250, 0.8, 1.1), [[0, '#544c8c'], [0.35, '#9078ae'], [0.7, '#dcaaa6'], [1, '#fde4c4']], { grain: 0.3, seed: 159 }), 0, 0);
+const RACK = [84, 1424, 846]; // his rack on the garden wall: left end, right end, where it stands
+const beam = (c, x, y, w, h, tone = '#6a4468') => body(c, (q) => q.roundRect(x, y, w, h, 8), tone, fade(x + w, y, x + w * 0.35, y + h, '#ffc08a', 0.75), rim((q) => q.roundRect(x, y, w, h, 8), '#2c1c50', 7, 0.6));
+/** Dusk behind his house: hills, the garden wall with the rack, and the ground on which the mailbox stands */
+const garden = () => art('e letters', W + 240, H + 240, (c) => {
+  c.drawImage(plate(W + 240, H + 240, (x, y) => 0.06 + 0.94 * near(x - 120, y - 120, 1500, 690, 1050, 0.72, 1.25), [[0, '#211d58'], [0.3, '#46367e'], [0.6, '#9c5f88'], [0.84, '#ef9f7c'], [1, '#ffd79c']], { grain: 0.3, seed: 159 }), 0, 0);
   c.translate(120, 120);
-  form(c, [[-120, 930], [W + 120, 930], [W + 120, 1200], [-120, 1200]], '#6a558e', fade(1000, 930, -500, 1040, '#f5c4a0', 0.8));
+  body(c, smooth([[-120, 640, 1], [240, 560], [620, 650], [1010, 600], [1400, 690], [1760, 620], [2040, 660, 1], [2040, 1200, 1], [-120, 1200, 1]]), '#5b4488', fade(1500, 600, 900, 820, '#f2a184', 0.7));
+  body(c, smooth([[-120, 760, 1], [420, 700], [960, 770], [1460, 742], [2040, 780, 1], [2040, 1200, 1], [-120, 1200, 1]]), '#3a2d6c', fade(1540, 730, 1180, 1000, '#d98474', 0.65));
+  const random = prng(33);
+  for (let i = 0; i < 90; i++) { const [x, y] = [1440 + random() * 560, 840 + random() * 230]; lineOf(c, [[x, y], [x + 8 * (random() - 0.5), y - 18 - (y - 800) * 0.09]], [[3, random() < 0.45 ? '#e59a80' : '#2a2058', 0.7]]); }
+  // the wall: a lit top and two rows of stones
+  body(c, [[-120, RACK[2] + 26], [1486, RACK[2] + 26], [1486, 1200], [-120, 1200]], '#40316f', fade(1486, 860, 900, 1050, '#c9786e', 0.6));
+  for (let row = 0; row < 3; row++) for (let i = 0; i < 9; i++) lineOf(c, [[-100 + i * 196 + (row % 2) * 98, 884 + row * 78], [-100 + i * 196 + (row % 2) * 98, 950 + row * 78]], [[5, '#2a2058', 0.7]]);
+  for (let row = 1; row < 3; row++) lineOf(c, [[-120, 876 + row * 78], [1484, 876 + row * 78]], [[5, '#2a2058', 0.7]]);
+  beam(c, -140, RACK[2] - 4, 1650, 34, '#7d5a86');
+  // the rack, all of it that is behind the tubes
+  for (const x of [RACK[0], RACK[1] - 34]) beam(c, x, 396, 34, RACK[2] - 396);
+  beam(c, RACK[0], 412, RACK[1] - RACK[0], 26, '#553560');
 }, 1);
-/** An envelope, (x, y) = its middle, w = px, open 0..1 = its flap stands up */
-export function letter(c, x, y, w, { open = 0, rot = 0 } = {}) {
+const rail = () => art('e rack rail', W, 60, (c) => beam(c, RACK[0] - 12, 6, RACK[1] - RACK[0] + 24, 40), 1);
+/** An envelope, (x, y) = its middle, w = px, open 0..1 = its flap stands up · part 'back' = only that flap, 'front' = all the rest */
+export function letter(c, x, y, w, { open = 0, rot = 0, part = null } = {}) {
   scaled(c, x, y, w / 160, (q) => {
-    if (open > 0) form(q, [[-80, -48], [0, -48 - 56 * open], [80, -48]], '#e2c6b0', fade(0, -100, 0, -48, '#fff4e0', 0.6));
+    if (open > 0 && part !== 'front') form(q, [[-80, -48], [0, -48 - 56 * open], [80, -48]], '#e2c6b0', fade(0, -100, 0, -48, '#fff4e0', 0.6));
+    if (part === 'back') return;
     const sheet = (p) => p.roundRect(-80, -50, 160, 100, 5);
     form(q, (p) => p.roundRect(-76, -43, 162, 102, 5), 'rgba(30,16,60,.3)');
     body(q, sheet, '#f7e2c6', fade(80, -50, -60, 50, '#fffaf0', 0.85), rim(sheet, '#a87a94', 4, 0.6, { fall: 1 }));
@@ -166,27 +184,37 @@ const spotOf = (i) => [170 + i * 146, 0];
  * one = [x, y, r] the falling drop or null · split 0..1 = it has become nine · fill 0..1 · into 0..1 = the tubes go into their letters · post(i) 0..1 = letter i flies into the mailbox · screen 0..1 = the last one opens into a bright 16:9 rectangle
  */
 export function nineLetters(ctx, t, { one, split, fill, into, post, screen }) {
-  ctx.drawImage(desk(), -120, -120);
+  ctx.drawImage(garden(), -120, -120);
+  halo(ctx, 1500, 640, 520, '#ffb070', 0.4, { grain: 0.35 });
   // the mailbox
   const { x: mx, y: my } = BOXAT;
+  form(ctx, (c) => c.ellipse(mx - 60, 1002, 170, 18, 0, 0, 7), 'rgba(24,14,60,.5)');
   body(ctx, [[mx - 22, my + 180], [mx + 22, my + 180], [mx + 22, 1000], [mx - 22, 1000]], '#4a3f7c', fade(mx - 24, 0, mx + 16, 0, '#d9b0b8', 0.6));
   const shell = (c) => { c.moveTo(mx - 150, my + 190); c.lineTo(mx - 150, my - 70); c.arc(mx, my - 70, 150, Math.PI, 0); c.lineTo(mx + 150, my + 190); c.closePath(); };
   body(ctx, shell, '#5a6ab8', fade(mx - 150, my - 160, mx + 60, my + 120, '#c9d4ff', 0.75), fade(mx + 150, my + 190, mx, my, '#2c2a6a', 0.6), rim(shell, '#262460', 9, 0.6, { fall: 1 }));
   form(ctx, (c) => c.roundRect(mx - 108, my - 70, 216, 34, 12), '#17143f');
   type(ctx, 'MAIL', mx, my + 74, { size: 52, font: 'sans', weight: 800, sp: 10, align: 'center', color: '#fbead0' });
-  if (one) drop(ctx, ...one, 0.95);
-  if (split > 0) for (const i of [0, 1, 2, 3, 5, 6, 7, 8, 4]) {
+  const order = split > 0 ? [0, 1, 2, 3, 5, 6, 7, 8, 4].filter((i) => i !== 4 || screen <= 0.3) : [];
+  const states = order.map((i) => {
     const e = q4(clamp(split * 1.25 - Math.abs(i - 4) * 0.05));
-    const [x] = spotOf(i);
-    const px = mix(754, x, e);
-    const down = s2(clamp(into * 1.5 - i * 0.055));
     const go = post(i);
-    const ly = 800 + 5 * Math.sin(t * 2 + i);
-    const [fx, fy] = [mix(px, mx - 20 + 14 * (i % 3), s2(go)), mix(ly, my - 54, s2(go)) - 230 * Math.sin(Math.PI * go) * (1 - 0.4 * go)];
-    if (i === 4 && screen > 0.3) continue;
-    if (into > 0 && go < 1) faded(ctx, clamp(into * 4) * (1 - s2(lin(0.9, 1, go))), (c) => letter(c, fx, fy, mix(142, 104, go), { open: 1 - s2(lin(0.75, 1, down)), rot: 0.5 * Math.sin(Math.PI * go) - 0.04 * ((i % 3) - 1) }));
-    if (down < 1) { ctx.save(); if (down > 0) { ctx.beginPath(); ctx.rect(-50, -50, W + 100, fy + 50 - 20); ctx.clip(); } tube(ctx, px, mix(500, ly + 20, down) - 26 * Math.sin(Math.PI * e), mix(4, 300, e) * mix(1, 0.56, down), fill, 0.1 * Math.sin(Math.PI * e) * (i - 4)); ctx.restore(); }
+    const px = mix(754, spotOf(i)[0], e);
+    const at = [mix(px, mx - 20 + 14 * (i % 3), s2(go)), mix(800, my - 54, s2(go)) - 230 * Math.sin(Math.PI * go) * (1 - 0.4 * go)];
+    const down = s2(clamp(into * 1.5 - i * 0.055));
+    return { i, e, go, px, at, down, seen: go < 1 ? clamp(into * 4) * (1 - s2(lin(0.9, 1, go))) : 0, fold: { open: 1 - s2(lin(0.75, 1, down)), rot: 0.5 * Math.sin(Math.PI * go) - 0.04 * ((i % 3) - 1) } };
+  });
+  // from back to front: the flaps, the tubes in their rack, its front rail, the envelopes that take them in
+  for (const { at, go, seen, fold } of states) if (seen > 0 && fold.open > 0) faded(ctx, seen, (c) => letter(c, ...at, mix(142, 104, go), { ...fold, part: 'back' }));
+  for (const { i, e, px, at, down } of states) {
+    if (down >= 1) continue;
+    ctx.save();
+    if (down > 0) { ctx.beginPath(); ctx.rect(-50, -50, W + 100, at[1] + 80); ctx.clip(); }
+    tube(ctx, px, mix(530, 820, down) - 26 * Math.sin(Math.PI * e), mix(4, 300, e) * mix(1, 0.56, down), fill, 0.1 * Math.sin(Math.PI * e) * (i - 4));
+    ctx.restore();
   }
+  ctx.drawImage(rail(), 0, 566, W, 60);
+  if (one) drop(ctx, ...one, 0.95);
+  for (const { at, go, seen, fold } of states) if (seen > 0) faded(ctx, seen, (c) => letter(c, ...at, mix(142, 104, go), { ...fold, part: 'front' }));
   if (screen > 0) faded(ctx, screen * 5, (c) => openLetter(c, screen));
 }
 /** The last letter opens into SCREEN, share 0..1 */

@@ -183,7 +183,7 @@ function tower(ctx, t, part, read) {
       if ((Math.sin(a) * tilt >= 0) !== (part === 'front')) return;
       const [px, py] = [Math.cos(a) * r, Math.sin(a) * r * tilt];
       const up = clamp(1 - Math.abs(((t * 3.4 + 20) % 15) - i) / 2);
-      halo(c, x - 1490 + px * Math.cos(rot) - py * Math.sin(rot), y - 860 + px * Math.sin(rot) + py * Math.cos(rot), 60 + 60 * up, P.c1, 0.5 + 0.5 * up, { grain: 0.2 });
+      halo(c, x - 1490 + px * Math.cos(rot) - py * Math.sin(rot), y - 860 + px * Math.sin(rot) + py * Math.cos(rot), 60 + 60 * up, P.c1, (0.5 + 0.5 * up) * s2(clamp(3 * Math.abs(Math.sin(a)))), { grain: 0.2 });
     });
   }, sway);
 }
@@ -321,8 +321,8 @@ export function fair(ctx, t, { pull, photo, just, looking, cam, strip = true }) 
   shot(ctx, cam, (c) => {
     fairGround(c, t);
     const read = s2(lin(photo + 1.6, photo + 2, t));
-    tower(c, t, 'back', read);
-    tower(c, t, 'front', read);
+    const big = 1 - 0.62 * s2(lin(pull + 0.35, pull + 1.3, t)); // the giant goes dim, the small booth is what it was all about
+    faded(c, big, (q) => { tower(q, t, 'back', read); tower(q, t, 'front', read); });
     stand(c, t);
     // the barker: behind his stand he lowers the card, later he comes over
     const leaves = photo - 0.4;

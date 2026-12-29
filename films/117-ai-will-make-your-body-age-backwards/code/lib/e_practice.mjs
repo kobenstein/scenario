@@ -10,9 +10,9 @@ const TALLCITY = 1473;
 export const SUNUP = [1210, 700]; // in the city
 const roofTree = (c, x, y, r) => { form(c, [[x - r * 0.1, y], [x + r * 0.1, y], [x + r * 0.07, y - r], [x - r * 0.07, y - r]], '#5a3a5c'); for (const [dx, dy, s] of [[-0.45, -1.1, 0.6], [0.42, -1.05, 0.62], [0, -1.55, 0.7]]) body(c, (q) => q.arc(x + dx * r, y + dy * r, s * r, 0, 7), '#4f8a86', fade(x + (dx + s) * r, y + (dy - s) * r, x + (dx - 0.3) * r, y + dy * r, '#ffe0a0', 0.85)); };
 const cityArt = () => art('e city', W, TALLCITY, (c) => {
-  c.drawImage(plate(W, TALLCITY, (x, y) => 0.1 + 0.9 * near(x, y, SUNUP[0], SUNUP[1], 980, 0.75, 1.2), [[0, '#8a78c0'], [0.3, '#c79ac4'], [0.58, '#f4b59c'], [0.82, '#fdd9a4'], [1, '#fff3d0']], { grain: 0.28, seed: 81 }), 0, 0);
+  c.drawImage(plate(W, TALLCITY, (x, y) => 0.1 + 0.9 * near(x, y, SUNUP[0], SUNUP[1], 980, 0.75, 1.2), [[0, '#3a3280'], [0.3, '#75549c'], [0.58, '#cc7c8c'], [0.82, '#f6b080'], [1, '#ffe2a8']], { grain: 0.28, seed: 81 }), 0, 0);
   const random = prng(44);
-  const rows = [[830, 92, '#c79ab8', 0.55], [950, 130, '#a87fae', 0.7], [1120, 190, '#8462a0', 0.85], [1330, 270, '#5f478c', 0.95]];
+  const rows = [[830, 92, '#9a6a9c', 0.5], [950, 130, '#74538e', 0.62], [1120, 190, '#523e80', 0.75], [1330, 270, '#322a68', 0.85]];
   rows.forEach(([base, wide, tone, strong], row) => {
     for (let x = -60 - row * 30; x < W + 60; x += wide * (1.02 + 0.25 * random())) {
       const w = wide * (0.8 + 0.3 * random());
@@ -23,7 +23,7 @@ const cityArt = () => art('e city', W, TALLCITY, (c) => {
       body(c, block, tone, right ? fade(x + w, top, x + w * 0.2, top + h * 0.5, '#ffd9a0', strong) : fade(x, top, x + w * 0.8, top + h * 0.5, '#ffd9a0', strong));
       form(c, [[x - 4, top], [x + w + 4, top], [x + w + 4, top + wide * 0.06], [x - 4, top + wide * 0.06]], '#ffe6bc');
       const cell = wide * 0.2;
-      for (let wx = x + cell * 0.6; wx < x + w - cell * 0.7; wx += cell) for (let wy = top + cell * 1.1; wy < base + 260; wy += cell * 1.35) if (random() < 0.55) form(c, [[wx, wy], [wx + cell * 0.5, wy], [wx + cell * 0.5, wy + cell * 0.75], [wx, wy + cell * 0.75]], random() < 0.35 ? '#ffe9b4' : ['#b48cb8', '#94709f', '#705494', '#4d3a80'][row]);
+      for (let wx = x + cell * 0.6; wx < x + w - cell * 0.7; wx += cell) for (let wy = top + cell * 1.1; wy < base + 260; wy += cell * 1.35) if (random() < 0.55) form(c, [[wx, wy], [wx + cell * 0.5, wy], [wx + cell * 0.5, wy + cell * 0.75], [wx, wy + cell * 0.75]], random() < 0.35 ? '#ffe9b4' : ['#84609a', '#5f4786', '#3f3276', '#251f58'][row]);
       const trees = Math.max(1, Math.floor(w / (wide * 0.42)));
       for (let k = 0; k < trees; k++) roofTree(c, x + (w * (k + 0.5)) / trees, top + 1, wide * (0.13 + 0.07 * random()));
     }
@@ -39,7 +39,7 @@ function cityMorning(c, t, label) {
   for (let i = 0; i < 3; i++) { const cx = [180, 900, 1560][i] + (t * (6 + i * 2)) % 200; faded(c, 0.7, (q) => form(q, smooth([[cx - 190, 380 + i * 70], [cx - 60, 350 + i * 70], [cx + 80, 362 + i * 70], [cx + 220, 382 + i * 70], [cx + 40, 396 + i * 70]]), '#fff0dc')); }
   if (label > 0) {
     const rise = 24 * (1 - label);
-    type(c, 'LATE 2030s', 132, 640 + rise, { size: 190, color: '#3a2470', a: label });
+    type(c, 'LATE 2030s', 132, 640 + rise, { size: 190, color: '#fff0cf', a: label });
   }
 }
 /** Scale of the page when the window fills it */
@@ -47,7 +47,7 @@ export const THROUGH = W / WINDOW.w;
 export const LEFTSIDE = { x: 620, y: 520, r: 330 };
 /** Ages of the eleven candles on the chandelier: the last one, the immune system, is nine years lower */
 export const AGES = (i) => (i === 10 ? 57 : 48);
-const couchLight = () => memo('e practice light', () => plate(W + 240, H + 240, (x, y) => near(x - 120, y - 120, 1300, 520, 1100, 0.75, 1.1), [[0, '#7a5aa8', 0.8], [0.35, '#d0909c', 0.8], [0.7, '#f7bd8c', 0.82], [1, '#ffe2a8', 0.8]], { grain: 0.3, seed: 83 }));
+const couchLight = () => memo('e practice light', () => plate(W + 240, H + 240, (x, y) => near(x - 120, y - 120, 1300, 520, 1100, 0.75, 1.1), [[0, '#2c2668', 0.82], [0.35, '#6e477e', 0.82], [0.7, '#c97a70', 0.82], [1, '#f7bd84', 0.8]], { grain: 0.3, seed: 83 }));
 /** The practice in the morning. burn(i) 0..1 = flame of arm i */
 export function practice(ctx, t, { burn, label = 1 }) {
   const { x, y, w, h } = WINDOW;

@@ -1,7 +1,8 @@
 // Station B, what several of its pictures use: a bulb, the words of a clip that is only heard, a hung sheet of light.
 import fs from 'node:fs';
-import { art, form, H, halo, mixHex, P, W } from '../../../../bausatz/index.mjs';
+import { art, form, H, halo, lin, mixHex, P, s2, W } from '../../../../bausatz/index.mjs';
 
+import { faded } from './c_kit.mjs';
 export { box, boxPts, carry, clipTo, dive, faded, ground, HOME, near, on, push, shot, shrink, through } from './c_kit.mjs';
 
 export const TAU = 2 * Math.PI;
@@ -32,10 +33,13 @@ export function evening(ctx, x, y, deep, a = 1) {
 /** A round bulb of a fair, r = px radius, on 0..1 */
 export function bulb(ctx, x, y, r, on = 1, colour = P.g1) {
   if (on > 0.02) halo(ctx, x, y, r * 5.4, P.amber, 0.62 * on, { grain: 0.2 });
-  ctx.drawImage(art(`b bulb ${colour} ${on > 0.5}`, 40, 40, (c) => {
-    form(c, (q) => q.arc(20, 20, 16, 0, 7), on > 0.5 ? colour : '#5a3a52');
-    form(c, (q) => q.arc(16, 15, 6, 0, 7), on > 0.5 ? '#ffffff' : '#9a7486');
+  const glass = (lit) => ctx.drawImage(art(`b bulb ${colour} ${lit}`, 40, 40, (c) => {
+    form(c, (q) => q.arc(20, 20, 16, 0, 7), lit ? colour : '#5a3a52');
+    form(c, (q) => q.arc(16, 15, 6, 0, 7), lit ? '#ffffff' : '#9a7486');
   }), x - r * 1.25, y - r * 1.25, r * 2.5, r * 2.5);
+  const hot = s2(lin(0.28, 0.72, on)); // it comes on softly, never in a single picture
+  if (hot < 1) glass(false);
+  if (hot > 0) faded(ctx, hot, () => glass(true));
 }
 /** A rope from one point to another that hangs through by `sag` px */
 export function rope(ctx, [x0, y0], [x1, y1], sag, colour = '#2a1a44', wide = 4) {

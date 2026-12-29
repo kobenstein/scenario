@@ -75,7 +75,7 @@ const cut = (c, text, x, y, style) => {
   type(c, text, x, y, { ...style, color: '#4b3a5c' });
 };
 function certificate(c) {
-  const [x, y, w, h] = [-880, 84, 1020, 660];
+  const [x, y, w, h] = [-792, 100, 900, 620];
   form(c, box(x + 26, y + 30, w, h), 'rgba(6,20,40,.6)');
   const slab = (q) => q.roundRect(x, y, w, h, 10);
   body(c, slab, '#b79a86', fade(x, 0, x + w * 0.8, 0, '#6a5a78', 0.85), fade(0, y + h, 0, y + h * 0.4, '#5a4a70', 0.7), rim(slab, '#ffe6b8', 14, 0.8));
@@ -87,12 +87,12 @@ function certificate(c) {
   c.strokeRect(x + 50, y + 50, w - 100, h - 100);
   c.restore();
   const style = { align: 'center', weight: 700, font: 'sans' };
-  cut(c, 'CERTIFICATE OF BIRTH', x + w / 2, y + 160, { ...style, size: 48, sp: 11 });
-  cut(c, 'BORN', x + w / 2, y + 258, { ...style, size: 32, sp: 12 });
-  cut(c, 'March 14, 1966', x + w / 2, y + 408, { size: 142, align: 'center' });
-  form(c, (q) => q.arc(x + w / 2, y + 526, 56, 0, 7), '#8a7282', fade(x + w / 2 + 50, y + 570, x + w / 2 - 40, y + 480, '#e8c8a0', 0.7));
-  form(c, (q) => q.arc(x + w / 2, y + 526, 40, 0, 7), '#6a566c');
-  form(c, Array.from({ length: 16 }, (_, i) => [x + w / 2 + Math.cos(i * 0.3927) * (i % 2 ? 14 : 32), y + 526 + Math.sin(i * 0.3927) * (i % 2 ? 14 : 32)]), '#c9ab94');
+  cut(c, 'CERTIFICATE OF BIRTH', x + w / 2, y + 160, { ...style, size: 43, sp: 9 });
+  cut(c, 'BORN', x + w / 2, y + 258, { ...style, size: 30, sp: 11 });
+  cut(c, 'March 14, 1966', x + w / 2, y + 396, { size: 128, align: 'center' });
+  form(c, (q) => q.arc(x + w / 2, y + 500, 56, 0, 7), '#8a7282', fade(x + w / 2 + 50, y + 544, x + w / 2 - 40, y + 454, '#e8c8a0', 0.7));
+  form(c, (q) => q.arc(x + w / 2, y + 500, 40, 0, 7), '#6a566c');
+  form(c, Array.from({ length: 16 }, (_, i) => [x + w / 2 + Math.cos(i * 0.3927) * (i % 2 ? 14 : 32), y + 500 + Math.sin(i * 0.3927) * (i % 2 ? 14 : 32)]), '#c9ab94');
 }
 /** The second one: its wax stands on a tube of blood */
 function tubeCandle(c, t, u) {

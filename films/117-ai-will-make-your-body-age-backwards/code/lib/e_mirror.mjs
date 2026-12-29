@@ -1,6 +1,6 @@
 // 5.29 to 5.31: four notes beside the mirror, its wooden back, and the hill from which you call your body.
 import { art, clamp, form, halo, H, lin, memo, mix, mixHex, morph, plate, prng, s2, scaled, spline, W } from '../../../../bausatz/index.mjs';
-import { faded, lineOf, near, smooth } from './e_kit.mjs';
+import { faded, lamplight, lineOf, near, smooth } from './e_kit.mjs';
 import { stopDrawing } from './road.mjs';
 import { body, fade, giantFront, mirror, note, rim, you } from './signs.mjs';
 
@@ -44,11 +44,13 @@ const morningTiles = () => memo('e morning tiles', () => plate(W + 240, H + 240,
 /** turn 0 = the glass looks at us … 1 = the wooden back does · sheets 0..1 = the notes are there · lift(i) 0..1 = note i stirs */
 export function noteWall(ctx, t, { turn, sheets = 1, lift = () => 0 }) {
   ctx.drawImage(morningTiles(), -120, -120);
+  lamplight(ctx, 'tiles', 1330, 430, 900, { flat: 0.8, power: 1.5, dark: '#38296c', half: '#bb869c' }); // the light comes from the glass, as in the bathroom of the hook
   const angle = turn < 0.5 ? turn * 2 : turn * 2 - 2; // 0 … 1, then from −1 back to 0
   form(ctx, (c) => c.ellipse(GLASS.x + 34, GLASS.y + 40, 375 * Math.max(0.12, Math.cos(angle * 1.35)), 476, 0, 0, 7), 'rgba(40,16,50,.4)');
   mirror(ctx, GLASS.x, GLASS.y, GLASS.h, { t, turn: angle, back: turn >= 0.5, inside: reflection(t), shine: 0.5, glow: 0.5 * (1 - turn) });
   if (turn >= 0.5) faded(ctx, mix(0.45, 1, s2(lin(0.5, 0.75, turn))), (c) => scaled(c, GLASS.x, GLASS.y, 1, (q) => { q.scale(Math.cos(angle * 1.35), 1); woodBack(q); }));
   faded(ctx, sheets, (c) => NOTES.forEach((_, i) => bigNote(c, i, t, NOTES[i], { lift: lift(i) })));
+  lamplight(ctx, 'tiles', 1330, 430, 900, { flat: 0.8, power: 1.5, amount: 0.3 });
   // the shelf below, cut off by the lower edge
   form(ctx, [[-100, 960], [W + 100, 940], [W + 100, 1000], [-100, 1024]], '#c98a4c', fade(1500, 940, 500, 1010, '#ffe0a0', 0.75));
   form(ctx, [[-100, 1024], [W + 100, 1000], [W + 100, 1200], [-100, 1200]], '#5a3058', fade(1500, 1000, 1300, 1200, '#b0687a', 0.6));
@@ -112,6 +114,7 @@ export function answerHill(ctx, t, { up, answer, sweep, pulse = 0, hills = 1, ve
     ctx.restore();
   }
   back(3);
+  lamplight(ctx, 'dawn', 1220, 600, 1000, { flat: 0.8, floor: 0.04 });
   you(ctx, ...YOUAT, { t, age: 60, yaw: 2.12, stoop: 0.14 * (1 - up), nod: 0.35, arms: { l: ['down', 'down', 0], r: ['down', 'up', up] }, raise: up, l: 0.15, r: 1, top: 0.9, shade: 0.6 });
   back(4);
 }

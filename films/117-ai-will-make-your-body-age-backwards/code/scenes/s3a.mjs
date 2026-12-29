@@ -2,7 +2,7 @@
 import { bk, canvas, circlePts, form, H, lin, memo, mix, morph, openInto, q4, resample, s2, spline, W, zoomTo } from '../../../../bausatz/index.mjs';
 import { archive, archiveWall, backwards, manyClocks, REEL, SCREEN } from '../lib/b_archive.mjs';
 import { FRAME, gallery, HOLE, meadow } from '../lib/b_bike.mjs';
-import { dishRing, fan, handPage, paleRoom, rightLeaf, youngDish } from '../lib/b_fan.mjs';
+import { dishRing, fan, handPage, paleRoom, rightLeaf, youngDish, youOnPage } from '../lib/b_fan.mjs';
 import { hall, LADDER, LAID, onTome, PAIR, twoWorlds } from '../lib/b_halls.mjs';
 import { box, boxPts, clipTo, dive, evening, faded, HOME, on, push, shot, shrink, through } from '../lib/b_kit.mjs';
 import { seamless } from '../lib/a_seam.mjs';
@@ -44,10 +44,10 @@ const housePicture = (ctx, t, s, book = true) => {
 };
 
 // ── 3.06, 3.07 · two cells ──
-const worldsCam = (t, s) => { const [a, b] = [s.r('3.06'), s.r('3.08')]; return on(960, 640, 1 + 0.07 * lin(a + 1.1, b - 0.35, t), 960, 640); };
+const worldsCam = (t, s) => { const [a, b] = [s.r('3.06'), s.r('3.08')]; return on(960, 640, 1 + 0.045 * lin(a + 1.1, b - 0.35, t), 960, 640); };
 const worldsPicture = (ctx, t, s) => {
-  const [which, open] = [s.w('which pages'), s.w('keep open')];
-  twoWorlds(ctx, t, { open: [lin(which - 0.1, which + 1, t), lin(open - 0.35, open + 0.75, t)], label: s2(lin(s.a + 0.75, s.a + 1.15, t)), cam: worldsCam(t, s) });
+  const [which, open, same] = [s.w('which pages'), s.w('keep open'), s.w('identical')];
+  twoWorlds(ctx, t, { open: [lin(which - 0.1, which + 1, t), lin(open - 0.35, open + 0.75, t)], label: s2(lin(s.a + 0.75, s.a + 1.15, t)), title: 1, titleLit: 1 - s2(lin(which - 0.35, which + 0.15, t)), same: lin(same - 0.1, same + 0.9, t), cam: worldsCam(t, s) });
 };
 /** The book draws apart into two, and between them the two worlds open */
 const split = (ctx, u, before, after, t, s) => {
@@ -58,7 +58,7 @@ const split = (ctx, u, before, after, t, s) => {
   const from = { x: 1085, y: 905, s: 1.15 };
   const places = PAIR.map((to) => ({ x: mix(from.x, to.x, go), y: mix(from.y, to.y, go), s: mix(from.s, to.s, go) }));
   const wide = 960 * q4(lin(0.1, 0.95, u));
-  twoWorlds(ctx, t, { edge: [960 - wide, 960 + wide], places, label: 0, title: 1 - lin(0.35, 0.85, u), apart: s2(lin(0, 0.6, go)) });
+  twoWorlds(ctx, t, { edge: [960 - wide, 960 + wide], places, label: 0, title: 1, apart: s2(lin(0, 0.6, go)) });
   ctx.save(); // she stands before the book until the new world reaches her
   clipTo(ctx, box(-200, -200, 1160 - wide, H + 400));
   small(ctx, t, on(960, 860, 1.15, 1085, 905));
@@ -71,6 +71,7 @@ const CLIFF = on(560, 720, 2.05, 860, 700);
 const [treeX, treeY] = onTome(985, 226);
 const [handX, handY] = onTome(470, 392);
 const cliffPicture = (ctx, t, s, laid = true) => {
+  const chemical = s.w('chemical marks');
   const [hold, press, shut, years, drift, falls, gets, closed, itself, lost, place] = ['hold some', 'press others', 'others shut', 'over the years', 'marks drift', 'falls open', 'gets pressed', 'pressed shut', 'the book itself', 'lost its', 'its place'].map((phrase) => s.w(phrase));
   const views = [ // [second, framing]: from one place to the next in one long way
     [s.a + 1.05, CLIFF], [press - 0.35, on(960, 520, 1.03)], [years + 0.2, on(960, 520, 1.06)], [years + 1.9, on(1010, 500, 1.2, 960, 520)],
@@ -100,7 +101,7 @@ const cliffPicture = (ctx, t, s, laid = true) => {
   const up = mix(884, 756, climb);
   const moving = (t > press - 0.4 && t < falls) || (t > closed + 1.3 && t < itself + 1.5);
   hall(ctx, t, {
-    cam, marks, light, dusk: 0.95 * s2(lin(s.a + 0.1, s.a + 1.2, t)) - 0.2 * s2(lin(hold, press, t)) - 0.25 * s2(lin(itself, itself + 1, t)), sign: lin(s.a + 0.7, s.a + 1.3, t), lost: laid ? lin(lost - 0.35, place + 0.55, t) : 0, read: laid ? 1 : 0,
+    cam, marks, light, dusk: 0.95 * s2(lin(s.a + 0.1, s.a + 1.2, t)) - 0.2 * s2(lin(hold, press, t)) - 0.25 * s2(lin(itself, itself + 1, t)), sign: Math.min(lin(chemical - 0.05, chemical + 0.4, t), 1 - lin(years - 0.35, years + 0.15, t)), lost: laid ? lin(lost - 0.35, place + 0.55, t) : 0, read: laid ? 1 : 0,
     tabLit: { hand: 1 - crush, tree: 0.15 + 0.85 * s2(lin(0.4, 0.8, slip)) },
     bridge: bounce(lin(falls - 0.22, falls + 0.55, t)),
     dropped: slip > 0 && slip < 1 ? [treeX + 60 * slip, treeY + 1100 * Math.max(0, slip - 0.15) ** 2, 1.4 * slip] : null,
@@ -162,8 +163,10 @@ const ribbonToRim = (ctx, u, before, after, t, s) => {
 // ── 3.17 · the page of the cut ──
 const cutPicture = (ctx, t, s) => {
   const [that, still] = [s.w('that cut'), s.w('may still')];
-  handPage(ctx, t, { draw: s2(lin(s.a + 0.35, that - 0.1, t)), close: s2(lin(that + 0.1, still + 0.4, t)), cam: on(740, 560, 1 + 0.13 * lin(s.a + 0.6, s.b, t), 740 - 70 * lin(s.a + 0.6, s.b, t), 560) });
-  evening(ctx, 780, 520, 0.6);
+  const cam = on(740, 560, 1 + 0.13 * lin(s.a + 0.6, s.b, t), 740 - 70 * lin(s.a + 0.6, s.b, t), 560);
+  handPage(ctx, t, { draw: s2(lin(s.a + 0.35, that - 0.1, t)), close: s2(lin(that + 0.1, still + 0.4, t)), cam });
+  evening(ctx, 700, 500, 0.95);
+  youOnPage(ctx, t, cam);
 };
 
 // ── 3.18 to 3.23 · the mouse ──
@@ -191,7 +194,7 @@ const micePicture = (ctx, t, s) => {
     running: t >= arrive ? { grey: s2(lin(greyed - 0.45, greyed + 0.75, t)), slim: s2(lin(weakened - 0.3, weakened + 0.8, t)), run: ran * 3.4, fast: pace, inner: s2(lin(tissue + 0.45, young + 0.35, t)) } : null,
     spin: -ran * 7.5, age: 28 + 37 * lin(faster - 0.5, weakened + 0.7, t) - 2 * lin(tissue, young, t), scan: t > tissue + 0.05 && t < young + 0.75 ? lin(tissue + 0.05, young + 0.75, t) : null,
   });
-  evening(ctx, 960, 500, 0.5);
+  evening(ctx, 960, 500, 0.85);
 };
 /** The page tips back and is the floor under her */
 const tipBack = (ctx, u, before, after) => {
@@ -241,7 +244,8 @@ export default () => [
     const cam = mosaicCam(t, s.r ? { ...s, a: s.r('3.04'), b: s.r('3.05') } : s);
     const cell = bookCell();
     const [x, y] = through(cam, [cell.x, cell.y]);
-    dive(ctx, u, before, after, { shape: circlePts(x, y, 17 * cam.s), a: [x, y, 34 * cam.s], b: [1085, 520, 1900], show: [0.1, 0.5], open: [0.45, 0.95] });
+    const hallWide = (c) => { form(c, box(-3000, -3000, 8000, 3860), '#4a2f82'); form(c, box(-3000, 846, 8000, 3000), '#3a2468'); after(c); }; // the page of the book is no hall yet: its walls go on
+    dive(ctx, u, before, hallWide, { shape: circlePts(x, y, 17 * cam.s), a: [x, y, 34 * cam.s], b: [1040, 530, 1250], show: [0.1, 0.5], open: [0.45, 0.95] });
   } } },
   { id: '3.05', draw: housePicture, out: { k: 'fn', lead: 0, dur: 1.1, fn: seamless(split) } },
   { id: '3.06', draw: worldsPicture, out: { k: 'fn', lead: 0.35, dur: 1.2, fn: (ctx, u, before, after, t, s) => dive(ctx, u, before, after, { ...bookAt(worldsCam(t, s)), b: [...through(CLIFF, onTome(720, 310)), TOME.w * CLIFF.s], show: [0, 0.3], open: [0.12, 0.8] }) } },
@@ -251,7 +255,7 @@ export default () => [
   { id: '3.18', draw: micePicture, out: { k: 'fn', lead: 0.45, dur: 1.1, fn: (ctx, u, before, after) => {
     const [x, y, w] = musclePlace(RUNS.x, RUNS.y, RUNS.size);
     const [px, py] = through(on(RUNS.x, 640, 2.66, 1010, 600), [x, y]);
-    dive(ctx, u, before, after, { shape: circlePts(px, py, w * 1.15), a: [px, py, w * 4.4], show: [0, 0.35], open: [0.3, 0.9] });
+    dive(ctx, u, before, after, { shape: circlePts(px, py, w * 1.15), a: [px, py, w * 4.4], show: [0, 0.35], open: [0.58, 0.92] });
   } } },
   { id: '3.24', draw: clocksPicture, out: { k: 'fn', lead: 0, dur: 1.15, fn: (ctx, u, before, after) => { archiveWall(ctx); shrink(ctx, u, before, after, { shape: circlePts(REEL.x, REEL.y, REEL.r), a: [REEL.x, REEL.y, 2 * REEL.r], b: [960, 540, 2.1 * REEL.r], show: [0.02, 0.3], open: [0.3, 0.9] }); } } },
   { id: '3.26', draw: archivePicture, out: openInto(SCREEN) },

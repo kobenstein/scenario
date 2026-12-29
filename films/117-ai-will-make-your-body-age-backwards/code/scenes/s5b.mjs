@@ -11,7 +11,7 @@ import { AGES, LEFTSIDE, practice, SUNUP, THROUGH } from '../lib/e_practice.mjs'
 import { FAR, fogPath, PATH } from '../lib/e_path.mjs';
 import { townMap, routeAt } from '../lib/e_map.mjs';
 import { clipWords } from '../lib/b_kit.mjs';
-import { between, blanket, boxPts, carry, change, faded, HOME, inAndOut, on, shot, shrink, through, way } from '../lib/e_kit.mjs';
+import { between, blanket, boxPts, carry, change, faded, HOME, inAndOut, lamplight, on, shot, shrink, through, way } from '../lib/e_kit.mjs';
 import { GIANT, longWait, ropeGiant, valley, WAIT, waitSigns } from '../lib/e_valley.mjs';
 import { plateOf, roadOutline, stopDrawing, STOPS } from '../lib/road.mjs';
 import { bodyLines, rope } from '../lib/rope.mjs';
@@ -24,7 +24,7 @@ const valleyState = (t, s) => {
   const [end, muscle, quiet, nobody, case_, wont, up] = [s.a, s.w('muscle'), s.w('quiet'), s.w('nobody'), s.w('suitcase'), s.w("won't"), s.w('up')];
   const pan = PAN * q4(lin(nobody - 0.1, case_ + 0.15, t));
   return {
-    pan, near01: xo(lin(end - 0.5, muscle - 0.35, t)), lit: s2(lin(muscle - 0.35, muscle + 0.25, t)), shine: t > muscle && t < muscle + 1.7 ? lin(muscle, muscle + 1.6, t) * 1.2 - 0.1 : null,
+    pan, near01: xo(lin(end - 0.5, muscle - 0.35, t)), lit: s2(lin(muscle - 0.3, muscle + 0.15, t)), name: s2(lin(muscle - 0.08, muscle + 0.12, t)), shine: t > muscle && t < muscle + 1.7 ? lin(muscle, muscle + 1.6, t) * 1.2 - 0.1 : null,
     broken: (i) => s2(lin(0, 0.3, t - (quiet - 0.12 + 2.7 * (((i * 7) % 22) / 22) ** 0.8))) * (i % 9 === 4 ? 0 : 1),
     lift: kf(t, [[case_ + 0.1, 0], [wont, 74, xo], [up - 0.1, 86], [up + 0.18, 64, s2], [up + 0.75, 0, s2]]), strain: s2(lin(case_ + 0.1, case_ + 0.4, t)) * (1 - s2(lin(up, up + 0.3, t))),
   };
@@ -33,7 +33,7 @@ const valleyShot = (ctx, t, s) => { const z = 1 + 0.035 * lin(s.a + 0.3, s.a + 3
 
 // ── 5.26 · hundreds of ropes ──
 const UPPERARM = [GIANT.x + 136 * GIANT.h / 1000, GIANT.y - 669 * GIANT.h / 1000];
-const CLOSE = 3.7;
+const CLOSE = 4.2;
 const slowOn = (t, s) => 1 + 0.05 * lin(s.w('hundreds'), s.b + 0.6, t);
 const giantShot = (ctx, t, s) => {
   const [every, hundreds, reach, all] = [s.w('everywhere'), s.w('hundreds'), s.w('reach'), s.w('them all')];
@@ -46,8 +46,8 @@ const giantShot = (ctx, t, s) => {
 };
 /** The rope that held the suitcase is the biceps of the body */
 const ropeToArm = (ctx, u, before, after, t, s) => carry(ctx, u, before, after, {
-  from: [2322 - PAN, 256, 140], to: [960, 500, 135 * CLOSE], fade: [0.36, 0.54], keep: 0.4,
-  draw: (c, x, y, size, share) => faded(c, Math.sin(Math.PI * share) ** 0.5, (q) => rope(q, [[x - size * 0.09 * share, y - size / 2], [x + size * 0.02, y], [x + size * 0.1 * share, y + size / 2]], mix(46, 165, s2(share)), { strands: 11, turns: mix(4, 0.6, share), gold: mix(0.2, 0.75, share), count: 60 })),
+  from: [2322 - PAN, 256, 140], to: [960, 500, 0.135 * GIANT.h * CLOSE], fade: [0.36, 0.54], keep: 0.4,
+  draw: (c, x, y, size, share) => faded(c, inAndOut(share, 0.12, 0.66), (q) => rope(q, [[x - size * 0.09 * share, y - size / 2], [x + size * 0.02, y], [x + size * 0.1 * share, y + size / 2]], mix(46, 165, s2(share)), { strands: 11, turns: mix(4, 0.6, share), gold: mix(0.2, 0.75, share), count: 60 })),
 });
 
 // ── 5.27 · the map without stairs ──
@@ -97,7 +97,7 @@ const signsToNotes = between((ctx, u, before, after, t, s) => {
   change(ctx, u, before, after, 0.3, 0.56);
   const cam = waitCam(t, s);
   const e = q4(lin(0, 0.9, u));
-  faded(ctx, inAndOut(u, 0.08, 0.88), (c) => STOPS.forEach(({ kind }, i) => {
+  faded(ctx, inAndOut(u, 0.3, 0.88), (c) => STOPS.forEach(({ kind }, i) => {
     const [px, py, pr] = plateOf(...waitSigns[i]);
     const [nx, ny] = drawingOn(i);
     const w = NOTES[i][2];
@@ -176,7 +176,7 @@ const yearShot = (ctx, t, s) => {
   shot(ctx, on(1410, 400, z, 1410, 400), (c) => oneYear(c, t, { hits: [no + 0.5, no + 1.7, no + 2.9, no + 4.0, year + 1.5, year + 3.0].map((at) => at), mark: s2(lin(year - 0.3, year + 0.4, t)), runner: s2(lin(healthy - 0.5, healthy + 0.1, t)), plate: s2(lin(there - 0.3, there + 0.2, t)) }));
   LINES.forEach(([from, to, y, size, color]) => words(ctx, t, said.slice(from, to).map((word, k) => ({ ...word, w: `${from + k === 0 ? '“' : ''}${word.w}${from + k === said.length - 1 ? '”' : ''}` })), 84, y, { size, color }));
 };
-const LINES = [[0, 5, 138, 76, '#2a1d5c'], [5, 10, 226, 76, '#2a1d5c'], [10, 13, 314, 76, '#2a1d5c'], [13, 17, 446, 150, '#7a2f5c'], [17, 24, 542, 76, '#2a1d5c']];
+const LINES = [[0, 5, 138, 76, '#fbeed6'], [5, 10, 226, 76, '#fbeed6'], [10, 13, 314, 76, '#fbeed6'], [13, 17, 446, 150, '#ffce6a'], [17, 24, 542, 76, '#fbeed6']];
 /** The round window shrinks into the flame of the candle */
 const windowToFlame = (ctx, u, before, after, t, s) => carry(ctx, u, before, after, {
   from: [...through(on(1000, 520, 1.045, 1000, 520), MOON), MOON[2] * 1.045], to: [1410, 330, 60], fade: [0.34, 0.62], keep: 0.86,
@@ -187,12 +187,13 @@ const windowToFlame = (ctx, u, before, after, t, s) => carry(ctx, u, before, aft
 const pathShot = (ctx, t, s) => {
   const [range, fifty, eye, lung, trials, take, further, older] = [s.w('range'), s.w("you're fifty"), s.w('an eye'), s.w('a lung'), s.w('if the trials'), s.w('you take'), s.w('further out'), s.w('late sixties')];
   const close = q4(lin(take - 0.4, further + 1.1, t)); // the slow way on, past the fires and into the fog
-  const cam = zoomTo(on(1000, 640, 1 + 0.05 * lin(s.a + 0.8, take, t), 1000, 640), on(FAR[0], FAR[1], 3.3 + 0.4 * lin(older, older + 3, t), 1210, 420), close);
+  const cam = zoomTo(on(1000, 640, 1 + 0.05 * lin(s.a + 0.8, take, t), 1000, 640), on(FAR[0], FAR[1], 3.3 + 0.4 * lin(older, older + 3, t), 1210, 490), close);
   shot(ctx, cam, (c) => fogPath(c, t, {
     bright: [mix(0.36, 0.16, s2(lin(range - 0.2, range + 0.7, t))), mix(0.44, 0.74, s2(lin(range - 0.2, range + 0.7, t))), s2(lin(range - 0.3, range + 0.3, t)) * mix(1, 0.55, close)],
     you50: s2(lin(fifty - 0.7, fifty + 0.7, t)), fires: [s2(lin(eye - 0.05, eye + 0.4, t)), s2(lin(lung - 0.05, lung + 0.4, t))], chalk: lin(trials - 0.35, trials + 0.95, t),
-    third: s2(lin(further - 0.4, further + 0.7, t)), older: t > take ? mix(0.34, 0.2, lin(further - 0.6, older + 3.4, t)) : null, olderSeen: s2(lin(take, take + 0.6, t)),
+    third: s2(lin(further - 0.4, further + 0.7, t)), older: t > take ? mix(0.34, 0.2, lin(further - 0.6, older + 3.4, t)) : null, olderSeen: s2(lin(take, take + 0.6, t)), passed: s2(lin(0.45, 0.95, close)),
   }));
+  if (close > 0) lamplight(ctx, 'far light', 1140, 500, 680, { flat: 0.85, power: 1.5, floor: 0.04, amount: close, dark: '#38296c', half: '#bb869c' });
 };
 /** The golden mark lies down and is the path */
 const markToPath = between((ctx, u, before, after, t, s) => {
@@ -217,7 +218,7 @@ const practiceShot = (ctx, t, s) => {
 const lightToSun = (ctx, u, before, after, t, s) => {
   const [sx, sy] = through(CITYVIEW, [1040 + SUNUP[0] / THROUGH, 130 + SUNUP[1] / THROUGH]);
   return carry(ctx, u, before, after, {
-    from: [1210, 420 - 46 * 3.7, 230], to: [sx, sy, 72], fade: [0.34, 0.64], keep: 1,
+    from: [1210, 490 - 46 * 3.7, 135], to: [sx, sy, 72], fade: [0.34, 0.64], keep: 1,
     draw: (c, x, y, r, share) => { const a = Math.sin(Math.PI * share) ** 0.6; halo(c, x, y, r * 3, '#ffd98a', 0.7 * a); faded(c, a, (q) => body(q, circlePts(x, y, r, 80), '#ffe9a8', fade(x, y + r, x, y - r, '#fffdf0', 0.9))); },
   });
 };
@@ -234,9 +235,9 @@ const reportShot = (ctx, t, s) => {
   // the words beside the flagged candle, large and unscaled
   const [x, y] = through(cam, [columnAt(10) + 66, heightOf(SHEET.rest)]);
   const said = s2(lin(nine + 0.1, nine + 0.6, t));
-  if (said > 0) { type(ctx, 'nine years', x, y + 112 + 16 * (1 - said), { size: 136, color: '#7a2f5c', a: said }); type(ctx, 'older', x, y + 236 + 16 * (1 - said), { size: 136, color: '#7a2f5c', a: said }); }
+  if (said > 0) { type(ctx, 'nine years', x, y + 112 + 16 * (1 - said), { size: 136, color: '#64194a', a: said }); type(ctx, 'older', x, y + 236 + 16 * (1 - said), { size: 136, color: '#64194a', a: said }); }
   const under = s2(lin(rest - 0.1, rest + 0.35, t));
-  if (under > 0) type(ctx, 'THE REST OF YOU', x, y - 26, { size: 40, font: 'sans', weight: 700, sp: 5, color: '#6a3f98', a: under });
+  if (under > 0) type(ctx, 'THE REST OF YOU', x, y - 26, { size: 40, font: 'sans', weight: 700, sp: 5, color: '#4a2580', a: under });
 };
 /** The eleven arms of the chandelier fold down and stand side by side on the paper */
 const armsToColumns = between((ctx, u, before, after, t, s) => {
@@ -276,7 +277,7 @@ const caseShot = (ctx, t, s) => {
 };
 /** Your folder rises out of the drawer and lies down in front of us */
 const folderToCase = between((ctx, u, before, after) => {
-  change(ctx, u, before, after, 0.26, 0.56);
+  change(ctx, u, before, after, 0.5, 0.74); // the new picture only comes when the folder already covers its own place in it
   const { x, y, w, h } = CASE;
   const standing = [[492, 610], [492, 376], [1427, 376], [1427, 610]];
   const lying = [[x - w * 0.56, y + h], [x - w / 2, y], [x + w / 2, y], [x + w * 0.56, y + h]];
@@ -292,6 +293,7 @@ const monthsShot = (ctx, t, s) => {
   shot(ctx, on(1000, 540, 1 + 0.035 * lin(s.a + 0.8, s.b + 0.5, t), 1000, 540), (c) => sixMonths(c, t, {
     label: s2(lin(six + 0.25, six + 0.7, t)), fall: lin(sample + 0.05, sample + 2.05, t), flash: s2(lin(through_ - 0.25, through_ + 0.05, t)) * (1 - s2(lin(flagged, flagged + 0.6, t))),
     moved: q4(lin(flagged + 0.1, moved + 0.35, t)), off: lin(moved - 0.1, moved + 0.75, t),
+    ring: s2(lin(s.a + 0.7, s.a + 0.84, t)) * (1 - s2(lin(s.b - 0.33, s.b - 0.23, t))), // while the hoop is on its way it is drawn by the way
   }));
 };
 /** A ring of the molecule opens into the hoop */

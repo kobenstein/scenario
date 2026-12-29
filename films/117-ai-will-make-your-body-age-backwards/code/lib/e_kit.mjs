@@ -1,6 +1,6 @@
 // Station E, what several of its pictures use: ways between pictures, lines and cloth, the suitcase, a plaque with a name.
-import { blob, canvas, circlePts, clamp, form, lin, memo, mixHex, morph, P, s2, scaled, spline, type, widthOf } from '../../../../bausatz/index.mjs';
-import { faded } from './c_kit.mjs';
+import { blob, canvas, circlePts, clamp, form, H, lin, memo, mixHex, morph, P, plate, s2, scaled, spline, type, W, widthOf } from '../../../../bausatz/index.mjs';
+import { faded, near } from './c_kit.mjs';
 import { body, fade, rim } from './signs.mjs';
 
 export { boxPts, carry, faded, ground, HOME, near, on, shot, shrink, through } from './c_kit.mjs';
@@ -43,6 +43,19 @@ export function blendOf(ctx, share, first, second) {
   ctx.resetTransform();
   ctx.drawImage(mixed[0], 0, 0);
   return ctx.restore();
+}
+
+/**
+ * The one light of a picture: everything drawn so far keeps its colour around (x, y) and sinks into indigo further out. Whatever is drawn after it stands in full light.
+ * reach = px at which about a third of the light is left · flat, power as in near() · floor 0..1 = light that is left everywhere · amount 0..1
+ */
+export function lamplight(ctx, key, x, y, reach, { flat = 1, power = 1.3, floor = 0, amount = 1, dark = '#3f367f', half = '#a88fc6' } = {}) {
+  const shade = memo(`e lamp ${key}`, () => plate(W + 240, H + 240, (px, py) => floor + (1 - floor) * near(px - 120, py - 120, x, y, reach, flat, power), [[0, dark], [0.5, half], [0.92, '#ffffff'], [1, '#ffffff']], { grain: 0.34, seed: 7 }));
+  ctx.save();
+  ctx.globalAlpha *= amount;
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.drawImage(shade, -120, -120);
+  ctx.restore();
 }
 
 /** One line through points in several strokes: layers = [[width, colour, alpha], …] */

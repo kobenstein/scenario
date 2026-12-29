@@ -136,12 +136,13 @@ export function handPage(ctx, t, { draw, close, cam }) {
         while (x < 1780 - (i % 5 === 4 ? 200 : 0)) { const w = 26 + random() * 74; form(q, (p) => p.roundRect(x, y, w, 7, 3), random() < 0.3 ? '#e0a040' : '#d8a878'); x += w + 14; }
       }
     }, 1.3), -100, -80, W + 200, 1100);
-    halo(c, 1330 + 460 * wave - 60, 460, 300, '#ffb84a', 0.75 * Math.sin(Math.PI * clamp(wave)), { op: 'multiply', flat: 1.6 }); // a shine wanders over the writing
+    halo(c, 1330 + 460 * wave - 60, 460, 300, '#ffb84a', 0.2 * Math.sin(Math.PI * clamp(wave)), { op: 'multiply', flat: 1.6 }); // a shine wanders over the writing
     // the hand as a drawing of gold
     const line = HAND_LINE.map(inHand);
-    form(c, (q) => blob(q, line, { k: 0.45 }), `rgba(246,190,90,${0.3 * s2(lin(0.5, 1, draw))})`);
-    halo(c, ...inHand([-4, -50]), 520, P.amber, 0.35 * draw, { op: 'source-over', grain: 0.5 });
     const dense = spline(line, 420);
+    const full = s2(lin(0.72, 1, draw));
+    if (full > 0) form(c, dense, `rgba(246,190,90,${0.3 * full})`, fade(1060, 0, 760, 0, '#b8562e', 0.4 * full), fade(0, 900, 0, 620, '#b8562e', 0.3 * full));
+    halo(c, ...inHand([-4, -50]), 520, P.amber, 0.35 * draw, { op: 'source-over', grain: 0.5 });
     const n = Math.round(dense.length * draw);
     c.save();
     c.lineCap = 'round';
@@ -155,10 +156,41 @@ export function handPage(ctx, t, { draw, close, cam }) {
     }
     c.restore();
     if (n > 2 && n < dense.length) halo(c, ...dense[n - 1], 90, P.g1, 1, { grain: 0.2 });
+    creases(c, lin(0.72, 1, draw));
     cut(c, lin(0.7, 1, draw), close);
-    you(c, 1530, 942, 176, { t, age: 60, yaw: -1.5, stoop: 0.12, nod: 0.75, arms: 'back', l: 0.7, r: 0.3, top: 0.6 });
   });
 }
+/** The back of a hand, as in the hook (H.06): a nail and two joints on each finger, the knuckles and faint sinews below them. go 0..1 = they are drawn */
+const FINGERS = [[[-24.8, -91], [-19, -54], [0.4, 0.72]], [[-4.4, -98.5], [-5, -57], [0.4, 0.72]], [[14.7, -93.5], [8, -55.5], [0.4, 0.72]], [[31, -78], [20, -51], [0.42, 0.74]], [[-47.4, -63], [-35, -37], [0.5]]];
+const SINEWS = [[[-15.5, -46], [-12.5, -39]], [[-4.6, -48], [-4, -41]], [[6.4, -47], [5, -40.5]], [[16.5, -43.5], [13, -37.5]]];
+function creases(ctx, go) {
+  if (go <= 0) return;
+  const seen = s2(lin(0.2, 1, go));
+  for (const [[tx, ty], [rx, ry]] of FINGERS) { // the nails
+    const turn = Math.atan2(ry - ty, rx - tx);
+    const [x, y] = inHand([tx + Math.cos(turn) * 7.2, ty + Math.sin(turn) * 7.2]);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(turn - Math.PI / 2);
+    form(ctx, (p) => p.roundRect(-17, -27, 34, 50, [15, 15, 11, 11]), `rgba(176,92,40,${0.7 * seen})`);
+    form(ctx, (p) => p.roundRect(-14, -24, 28, 44, [13, 13, 9, 9]), `rgba(255,226,170,${0.95 * seen})`);
+    ctx.restore();
+  }
+  const lines = SINEWS.map((points) => [points, 3]);
+  for (const [[tx, ty], [rx, ry], joints] of FINGERS) for (const u of joints) for (const [near, wide] of [[0, 3.1], [1.5, 2.2]]) {
+    const long = Math.hypot(rx - tx, ry - ty);
+    const [ax, ay] = [(rx - tx) / long, (ry - ty) / long];
+    const [x, y] = [mix(tx, rx, u) + ax * near, mix(ty, ry, u) + ay * near];
+    lines.push([[-1, 0, 1].map((k) => [x - ay * k * wide + ax * (k ? 0 : 0.7), y + ax * k * wide + ay * (k ? 0 : 0.7)]), 2.6]);
+  }
+  for (const [points, thick] of lines) {
+    const path = spline(points.map(inHand), 40);
+    const part = path.slice(0, Math.max(2, Math.round(40 * s2(go))));
+    form(ctx, limb(part, [thick * 0.4, thick, thick * 0.4], 30), `rgba(176,92,40,${0.75 * s2(lin(0, 0.3, go))})`);
+  }
+}
+/** You on the lower edge of that page: painted after the evening light, so that your coat stays yellow */
+export const youOnPage = (ctx, t, cam) => shot(ctx, cam, (c) => you(c, 1530, 942, 176, { t, age: 60, yaw: -1.5, stoop: 0.12, nod: 0.75, arms: 'back', l: 1, r: 0.7, top: 0.8 }));
 function cut(ctx, there, close) {
   if (there <= 0) return;
   const M = 14;

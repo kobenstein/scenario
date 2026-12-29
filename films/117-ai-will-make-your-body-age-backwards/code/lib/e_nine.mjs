@@ -12,16 +12,16 @@ const FLOOR = 862;
 export const shadowX = (i) => 430 + i * 150;
 const HE = { x: 196, y: 968, h: 780 };
 const wall = () => art('e long wall', W + 240, H + 240, (c) => {
-  c.drawImage(plate(W + 240, H + 240, (x, y) => 0.3 + 0.7 * near(x - 120, y - 120, 900, 260, 1500, 0.7, 1.1), [[0, '#a48cb8'], [0.4, '#dbb4b4'], [0.75, '#f8dcbc'], [1, '#fff4dc']], { grain: 0.26, seed: 171 }), 0, 0);
+  c.drawImage(plate(W + 240, H + 240, (x, y) => 0.12 + 0.88 * near(x - 120, y - 120, 1000, 640, 900, 0.62, 1.7), [[0, '#1c1a50'], [0.3, '#2c2664'], [0.55, '#6a4a86'], [0.8, '#d58a84'], [1, '#ffd29a']], { grain: 0.26, seed: 171 }), 0, 0);
   c.translate(120, 120);
-  for (const x of [120, 660, 1200, 1740]) form(c, [[x, -120], [x + 4, -120], [x + 4, FLOOR], [x, FLOOR]], '#c9a0ae', fade(x, 0, x + 4, 0, '#fff4dc', 0.4));
-  form(c, [[-120, FLOOR], [W + 120, FLOOR], [W + 120, 1200], [-120, 1200]], '#a88ab0', fade(900, FLOOR, 500, 1140, '#fbd9b4', 0.85));
-  form(c, [[-120, FLOOR - 26], [W + 120, FLOOR - 26], [W + 120, FLOOR + 4], [-120, FLOOR + 4]], '#8f6f9c', fade(900, 0, -100, 0, '#f3cdb8', 0.7));
+  for (const x of [120, 660, 1200, 1740]) form(c, [[x, -120], [x + 4, -120], [x + 4, FLOOR], [x, FLOOR]], '#3a2e6c', fade(x, 0, x + 4, 0, '#f0b89c', 0.4));
+  form(c, [[-120, FLOOR], [W + 120, FLOOR], [W + 120, 1200], [-120, 1200]], '#372b68', fade(1000, FLOOR, 640, 1140, '#eaa588', 0.8));
+  form(c, [[-120, FLOOR - 26], [W + 120, FLOOR - 26], [W + 120, FLOOR + 4], [-120, FLOOR + 4]], '#3f3170', fade(1000, 0, 100, 0, '#d9988c', 0.7));
 }, 1);
 /** One shadow: the older the number, the more bent and shorter it is. Its tone goes from violet to dark plum */
 function shade(c, i, age) {
   const old = clamp((age - 43) / 18);
-  const tone = ['#7a63a8', '#74599f', '#6d5096', '#5f3f86', '#5a3a80', '#563678', '#4b2c6c', '#462866', '#412460'][i];
+  const tone = ['#5b4a94', '#53428c', '#4a3a82', '#3f3076', '#392a6e', '#332566', '#2c205c', '#271b54', '#21174c'][i];
   const h = mix(560, 480, old);
   personS(c, 0, 0, h, { t: 0, look: flatLook(tone), hair: 'short', bow: 0.02 + 0.66 * old ** 1.2, nod: -0.5 * old, arms: 'down' });
   if (old > 0.6) lineOf(c, [[h * 0.13, -h * 0.6], [h * 0.215, -h * 0.4], [h * 0.23, 0]], [[13, tone]]); // the oldest ones lean on a stick
@@ -33,9 +33,11 @@ const shadowArt = (i) => art(`e shadow ${i}`, 520, 640, (c) => { c.translate(200
  */
 export function nineShadows(ctx, t, { sun, cast, count, span, said, pane = 0 }) {
   ctx.drawImage(wall(), -120, -120);
+  const comes = s2(clamp(sun * 9)) * (1 - s2(clamp(sun * 9 - 8))); // its glow reaches over the edge of the page before it does
   const [sx, sy] = [mix(-260, W + 260, sun), 330 - 250 * Math.sin(Math.PI * sun)];
   if (sun > 0 && sun < 1) {
-    halo(ctx, sx, sy, 640, '#ffe29a', 0.85, { grain: 0.35 });
+    halo(ctx, sx, sy, 600, '#f08a4a', 0.7 * comes, { grain: 0.35 });
+    halo(ctx, sx, sy, 230, '#ffd27a', 0.8 * comes, { grain: 0.3 });
     form(ctx, (c) => c.arc(sx, sy, 76, 0, 7), '#ffd873', fade(sx - 50, sy - 70, sx + 40, sy + 60, '#fffbe6', 0.8));
   }
   if (pane > 0) { const [x, y, w] = FRAME; faded(ctx, pane, (c) => { body(c, (q) => q.rect(x - 20, y - 20, w + 40, (w * 9) / 16 + 40), '#8a5f8c', fade(x, y, x + w, y + 400, '#ffd9b4', 0.7)); body(c, (q) => q.rect(x, y, w, (w * 9) / 16), '#e9d4e0', fade(x, y + 390, x + w, y, '#fff8e8', 0.85)); }); }
@@ -50,14 +52,14 @@ export function nineShadows(ctx, t, { sun, cast, count, span, said, pane = 0 }) 
     ctx.drawImage(shadowArt(i), -200, -610);
     ctx.restore();
     const n = count(i);
-    if (n > 0) type(ctx, String(NINE[i]), shadowX(i) + 4, 236 + 14 * (1 - n), { size: 104 + (i % 8 ? 0 : 22 * said), align: 'center', color: i === 0 || i === 8 ? '#8a2f6a' : '#3a2a6e', a: n });
+    if (n > 0) type(ctx, String(NINE[i]), shadowX(i) + 4, 236 + 14 * (1 - n), { size: 104 + (i % 8 ? 0 : 22 * said), align: 'center', color: i === 0 || i === 8 ? '#ffce6a' : '#fbeed6', a: n });
   }
   if (span > 0) {
     const [a, b] = [shadowX(0) - 40, mix(shadowX(0) - 40, shadowX(8) + 50, span)];
-    lineOf(ctx, [[a, 138], [a, 112], [b, 112], ...(span > 0.98 ? [[b, 138]] : [])], [[9, '#8a2f6a']]);
+    lineOf(ctx, [[a, 138], [a, 112], [b, 112], ...(span > 0.98 ? [[b, 138]] : [])], [[9, '#ffce6a']]);
     if (said > 0) {
       ctx.save();
-      type(ctx, 'almost twenty years', (shadowX(0) + shadowX(8)) / 2, 88 + 10 * (1 - said), { size: 78, align: 'center', color: '#8a2f6a', a: said });
+      type(ctx, 'almost twenty years', (shadowX(0) + shadowX(8)) / 2, 88 + 10 * (1 - said), { size: 78, align: 'center', color: '#ffce6a', a: said });
       ctx.restore();
     }
   }

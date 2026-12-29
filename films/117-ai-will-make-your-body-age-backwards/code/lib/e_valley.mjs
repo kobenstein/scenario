@@ -1,6 +1,6 @@
 // The valley at the end of the road: the last sign, the muscle as a rope across the land, the suitcase on its end (5.24, 5.25), the body of ropes (5.26) and the long wait (5.28).
 import { art, clamp, form, H, halo, memo, mix, mixHex, P, plate, prng, soft, spline, W } from '../../../../bausatz/index.mjs';
-import { faded, ground, lineOf, near, smooth, suitcase } from './e_kit.mjs';
+import { faded, ground, lamplight, lineOf, near, smooth, suitcase } from './e_kit.mjs';
 import { cart, onRoad, perspective, road, stopSign, tree } from './road.mjs';
 import { rope, ropeBody, shineAlong } from './rope.mjs';
 import { body, fade, rim, you } from './signs.mjs';
@@ -63,10 +63,10 @@ function wheelAndBeam(c, turn) {
   c.restore();
 }
 /**
- * The valley. pan = px the camera has gone to the right · near01 = how far the sign in front of the lens has passed · lit 0..1 the last sign lights up · shine = place of a light on the rope or null
+ * The valley. pan = px the camera has gone to the right · near01 = how far the sign in front of the lens has passed · lit 0..1 the last sign lights up, name 0..1 its plate is there · shine = place of a light on the rope or null
  * broken(i) as in rope() · lift = px the suitcase hangs above its step · away = without the rope (it is on its way into the next picture)
  */
-export function valley(ctx, t, { pan = 0, near01 = 1, lit = 1, shine = null, broken, lift, strain = 0, away = 0 }) {
+export function valley(ctx, t, { pan = 0, near01 = 1, lit = 1, name = 1, shine = null, broken, lift, strain = 0, away = 0 }) {
   eveningOver(ctx, pan);
   ctx.drawImage(farRange(), -160 - pan * 0.3, 300);
   ctx.save();
@@ -88,15 +88,18 @@ export function valley(ctx, t, { pan = 0, near01 = 1, lit = 1, shine = null, bro
   rope(ctx, [[2110, 206], [2168, 96], [2236, 56], [2300, 92], [HANG, 186], [HANG + strain * 3 * Math.sin(t * 38), (186 + top) / 2], [HANG, top - 4]], 46, { strands: 9, turns: 7, gold: 0.75 - 0.6 * (lost / 70), count: 130, taut: 0.9 });
   suitcase(ctx, HANG, foot, 214, { rot: 0.05 * Math.sin(t * 2.4) * clamp(lift / 20) + strain * 0.012 * Math.sin(t * 38), lit: 0.75, side: -1 });
   you(ctx, 2160, stepY(2160), 420, { t, age: 60, yaw: 1, stoop: 0.18 + 0.12 * strain, nod: 0.1, arms: { l: [250, 40, 520 + lift * 0.5], r: [262, -30, 540 + lift * 0.5] }, l: 0.9, r: 0.1, top: 0.6, shade: 0.7 });
+  ctx.translate(pan, 0);
+  lamplight(ctx, 'valley', SUN[0], SUN[1] - 20, 1080, { flat: 0.82, floor: 0.06 });
+  ctx.translate(-pan, 0);
   // the last sign
-  stopSign(ctx, 400, 936, 778, 3, { lit: mix(0.5, 1, lit), side: 1, glow: 0, t, rot: 0.004 * Math.sin(t * 1.1) });
+  stopSign(ctx, 400, 936, 778, 3, { lit: mix(0.2, 1, lit), name, side: 1, glow: 0, t, rot: 0.004 * Math.sin(t * 1.1) });
   ctx.restore();
   // the stop before it goes past, right in front of the lens
   if (near01 < 1) stopSign(ctx, mix(1720, 2500, near01), mix(1240, 1330, near01), mix(1180, 1420, near01), 2, { lit: 0.15, side: -1, name: 0, back: 0.0 });
 }
 
 // ── 5.26 ──
-export const GIANT = { x: 1150, y: 992, h: 1000 };
+export const GIANT = { x: 1150, y: 988, h: 884 }; // its head stays in the picture, also when the camera comes closer
 const cloud = (key, seed, tone) => soft(`e cloud ${key}`, 900, 260, (c) => {
   const random = prng(seed);
   for (let i = 0; i < 12; i++) form(c, (q) => q.ellipse(150 + random() * 600, 120 + random() * 50, 90 + random() * 130, 26 + random() * 34, 0, 0, 7), tone);
@@ -135,6 +138,7 @@ export function ropeGiant(ctx, t, { tight, go, lamp, hide = [], drift = 0 }) {
   ctx.drawImage(cloud('c', 21, '#ffe2bc'), 1080 - 70 * drift, 560, 900, 200);
   ctx.drawImage(cloud('d', 33, '#ffd5ac'), 640 + 60 * drift, 660, 760, 170);
   ctx.restore();
+  lamplight(ctx, 'giant', 1500, 560, 1000, { flat: 0.85, floor: 0.05 });
   birds(ctx, t, GIANT.x + 60, 330);
   const x = 560 + go;
   halo(ctx, x + 90, 950, 180, P.g2, 0.55 * lamp, { grain: 0.35 });

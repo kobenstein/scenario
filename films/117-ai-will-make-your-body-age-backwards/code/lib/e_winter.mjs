@@ -128,7 +128,7 @@ export function smallWorld(ctx, x, y, r, t, { turn = 0 } = {}) {
     snow(c, t * 0.7, { x: -330, y: -380, w: 660, h: 500 }, 80, 0.8, 0.4);
   });
 }
-const quiet = () => memo('e quiet', () => plate(W + 240, H + 240, (x, y) => 0.06 + 0.94 * near(x - 120, y - 120, 960, 420, 860, 0.9, 1.1), [[0, '#3a3480'], [0.35, '#7a62ac'], [0.7, '#dc9ca0'], [1, '#ffe0ac']], { grain: 0.3, seed: 121 }));
+const quiet = () => memo('e quiet', () => plate(W + 240, H + 240, (x, y) => 0.06 + 0.94 * near(x - 120, y - 120, 960, 420, 860, 0.9, 1.1), [[0, '#1f1d5a'], [0.35, '#4c3d88'], [0.7, '#b06c88'], [1, '#ffc88c']], { grain: 0.3, seed: 121 }));
 const SIZE = 270;
 const FOOTING = [SPIKE[0], SPIKE[1] - 44]; // where the world touches the flame
 /** The lit window of the little house when the world is turned so that it stands on top: middle and width */

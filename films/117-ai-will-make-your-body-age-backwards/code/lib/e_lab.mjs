@@ -1,7 +1,7 @@
 // 6.04 to 6.06: the endless wall of laboratory books, and a stall that sells something before it works.
 import { art, clamp, form, halo, H, limb, mix, personS, plate, prng, scaled, STRIDE, type, W } from '../../../../bausatz/index.mjs';
 import { dog, MATT } from './e_dog.mjs';
-import { blendOf, faded, near, plaque } from './e_kit.mjs';
+import { blendOf, faded, lamplight, near, plaque } from './e_kit.mjs';
 import { body, fade, rim } from './signs.mjs';
 
 const TILE = 1440; // the wall repeats after this many px
@@ -38,6 +38,7 @@ export function labWall(ctx, t, { go, walk, amp, strip = null, name = 0, right =
   // light of the lamps above, it moves with us, and the streak that came in through the door
   form(ctx, [[-120, -120], [W + 120, -120], [W + 120, 1200], [-120, 1200]], null, fade(960, -120, 960, 760, '#ffdcb8', 0.42), fade(960, 1200, 960, 820, '#1f1a4c', 0.5));
   if (strip !== null) { form(ctx, [[strip - 210, -120], [strip + 170, -120], [strip + 60, 1200], [strip - 320, 1200]], null, (c) => { c.globalCompositeOperation = 'screen'; c.globalAlpha *= 0.55; fade(strip - 260, 0, strip - 20, 0, '#fff0d0', 0.9)(c); }); halo(ctx, strip - 60, 420, 560, '#ffe6bc', 0.6, { flat: 1.4, grain: 0.3 }); }
+  lamplight(ctx, 'lab', 1180, 470, 980, { flat: 0.75, power: 1.5, floor: 0.08 });
   // the tilted book
   const bx = TILTED.x - go;
   if (bx > -200 && bx < W + 200) {
@@ -86,9 +87,9 @@ export function promiseBox(c, x, y, w, { open = 0 } = {}) {
   });
 }
 const market = () => art('e market', W + 240, H + 240, (c) => {
-  c.drawImage(plate(W + 240, H + 240, (x, y) => 0.15 + 0.85 * near(x - 120, y - 120, 1500, 260, 1250, 0.8, 1.1), [[0, '#5a4a90'], [0.35, '#a07cae'], [0.7, '#eab49c'], [1, '#ffe8c0']], { grain: 0.3, seed: 145 }), 0, 0);
+  c.drawImage(plate(W + 240, H + 240, (x, y) => 0.15 + 0.85 * near(x - 120, y - 120, 1500, 260, 1250, 0.8, 1.1), [[0, '#25205c'], [0.35, '#54418a'], [0.7, '#a86a88'], [1, '#f2b084']], { grain: 0.3, seed: 145 }), 0, 0);
   c.translate(120, 120);
-  form(c, [[-120, 900], [W + 120, 900], [W + 120, 1200], [-120, 1200]], '#6f5590', fade(1500, 900, 1000, 1140, '#f7c79c', 0.8));
+  form(c, [[-120, 900], [W + 120, 900], [W + 120, 1200], [-120, 1200]], '#3a2d6c', fade(1500, 900, 1000, 1140, '#d98f84', 0.75));
 }, 1);
 const SIGNTEXT = 'REVERSE YOUR AGE';
 /** down 0..1 = the shutter · open 0..1 = the box outside falls open · pull = he pulls at the shutter · walkIn = px he still has to go */

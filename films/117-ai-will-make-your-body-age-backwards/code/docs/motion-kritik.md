@@ -283,3 +283,265 @@ Nachgeprüft: `pruefen.mjs` über die ganze Station ohne Kante; offen gemeldet w
 | 4.19 | …carried by the blood to everything. | Gold in einem Gebirge | Körper nicht erkennbar |
 | 4.20 | One machine could read… | zwei Reifen auf einer Acht, Licht läuft zurück | gut |
 | 4.21 | A loop. | Licht läuft einmal herum | gut |
+
+## Station B, Runde 1
+
+Geprüft: 2:21 bis 4:42, Zeilen 2.16 bis 3.27. Grundlage: selbst gerenderte Vorschau (halbe Größe, 2:20.8 bis 4:24.4), Bögen mit einem Bild alle 0,5 s, Streifen der Übergänge, `audio/timing.json`, `docs/shots.md`, `docs/MOTION.md`. Der Clip C4 (3.27) fehlt noch, 4:24 bis 4:40 ist darum nicht beurteilt.
+Werkzeuge vor dem Ausbessern: `pruefen.mjs` ohne Fund außer dem fehlenden C4, zu kurz steht 2.16 (1,5 s) · `pruefen.py` 48 Sprünge, keine Blitze, 0,4 harte Schnitte/min (nur die Werbepause 3:06), Bewegung Median 0,63 und p90 5,11, Helligkeit 104.
+Danach: 8 Sprünge, Bewegung 0,74 und 5,30, Stillstand 0,2 %, Helligkeit 110. Vier der acht waren die Lichtpunkte am Reifenturm, die sind inzwischen auch weg. Der Rest ist harmlos: zweimal der Schriftwischer 3:20.7 und 3:20.9, ein kleiner Sprung 4:18.5 (höchstens 20 von 255), der Clip-Platzhalter 4:24.
+Alle Akzente sitzen auf ihrem Wort. Zwei taten es nicht und sind behoben: CHEMICAL MARKS (3.08) kam gut 2 s zu spät, „identical copies“ (3.06) hatte keinen.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 6,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe (neben den Referenzbildern, ohne Blick auf das Motiv) | 7 |
+| Eigene Motive (gegen `films/MOTIVE.md`, vor den Referenzbildern benotet) | 9 |
+| Bewegung und Kamera | 7 |
+| Übergänge | 7 |
+| Abwechslung | 8 |
+| **Gesamt** | **6,5** |
+
+Es tragen die Ideen und die Verwandlungen: Das Loch hinter dem Gemälde wird die erste Zelle, das Leseband wird der Rand der Schale, die Seite der Hand kippt und wird der Boden der Maus. Unter der 8 hielt die Station vor allem ihr wichtigstes Ding: Das Buch sah aus wie ein Rollo mit Lampen, dazu kamen angeschnittene Schilder. Schwächer gezeichnet als die Referenz waren Rad und Rost (3.01) und die Hand (3.17).
+Die Noten gelten für den Stand **vor** dem Ausbessern. Den neuen Stand benotet Runde 2.
+
+**Ohne Ton, 3.04 bis 3.17:** Vorher nein, das Buch war nicht als Buch zu erkennen. Jetzt hat es einen runden Rücken, „your DNA“ steht auf beiden Kopien, die offenen Stellen sind Spalten zwischen Seiten. „Das Buch ist heil, nur die falsche Seite ist offen“ sagen 3.10 (Baumseite klappt im Buch der Hautzelle auf), 3.11 (die Handseite geht zu) und 3.16 (Seite falsch einsortiert). Am schwersten ohne Ton bleibt 3.12.
+
+**Zu viele Sprünge?** Zwischen den Bildern nein: ein harter Schnitt, sonst entsteht jedes Bild aus einem Ding des vorigen, im Mittel rund 9 s je Bild. Bei den Gedanken ist 3.12 bis 3.17 am dichtesten: heiles Buch, Schale, Fächer und Hand in elf Sekunden. Band, Schalenrand und Seite halten sie zusammen, darum lassen.
+
+**Jahrmarkt 2.17 und 2.18:** An der Grenze, aber in Ordnung. Zu viel war der leuchtende Turm, der dem kleinen Automaten das Licht nahm. Er wird jetzt nach dem Tuchzug dunkel.
+
+**Helligkeit:** 3.17 bis 3.23 bleibt der hellste Teil (3:53 bis 4:00 im Mittel 133, #123 liegt bei 79 bis 90). Das Abendlicht ist schon dunkler gestellt. Als Morgen nach dem dunklen Buch vertretbar, dunkler sollte es niemand mehr brauchen, heller darf es nicht werden.
+
+### Motiv-Abgleich
+Alle Bilder eigen, kein Treffer.
+
+### Die fünf schwächsten Szenen
+**1. 3.05 bis 3.13 Das Buch · 3:20 bis 3:47**
+Was stört: Ohne Rücken und mit gewölbten Spalten wirkte es wie ein Rollo mit Hängelampen.
+Stattdessen: runder Buchrücken mit Kapitalband und Goldlinien, flache Spalten, schwächere Lichtkegel, Titel auf beiden Büchern. Erledigt.
+Code: `lib/b_tome.mjs`, `spine`, `LIFT` · `scenes/s3a.mjs`, `worldsPicture`
+
+**2. 3.01 bis 3.03 Das Rad im Gras · 3:06 bis 3:16**
+Was stört: Der Rost sah aus wie Lava, und nichts sagte Kinderrad.
+Stattdessen: dunkelbrauner Rost mit Schuppen, abplatzendem Lack und Laufspuren, dazu Wimpel und bunte Bänder am Griff. Die Flammenform bleibt als Reim auf 2.25. Erledigt.
+Code: `lib/b_bike.mjs`
+
+**3. 3.06 bis 3.08 Schilder · 3:22 bis 3:36**
+Was stört: NERVE CELL und SKIN CELL lagen unleserlich über Ästen und Zellen, CHEMICAL MARKS kam zu spät und wurde oben angeschnitten.
+Stattdessen: hängende Tafeln, CHEMICAL MARKS fest am Bildrand und auf dem Wort. Erledigt.
+Code: `lib/b_halls.mjs` · `scenes/s3a.mjs`, `cliffPicture`
+
+**4. 3.17 Die Hand auf der Seite · 3:53 bis 3:58**
+Was stört: ein leerer Umriss, ein oranger Fleck wanderte über die Zeilen, dein Mantel war orange statt gelb.
+Stattdessen: Handrücken mit Nägeln, Gelenken, Knöcheln und Schatten, passend zum Schnitt auf dem Handrücken in H.06. Erledigt.
+Code: `lib/b_fan.mjs`, `handPage`, `creases`
+
+**5. 2.20 und 2.23 Urkunde und Rauch · 2:42 bis 2:46 und 2:55 bis 2:59**
+Was stört: Die Urkunde war links angeschnitten. Beim Kronleuchter sah man nicht, dass die Lunge am tiefsten brennt.
+Stattdessen: Urkunde ganz im Bild. Lungenkerze deutlich kürzer, die Kamera fährt auf „the lungs“ hin. Erledigt.
+Code: `lib/b_clocks.mjs` · `lib/b_smoke.mjs` · `scenes/s2b.mjs`, `smokePicture`
+
+### Muss
+Offen: keins. Nachzuholen, sobald die Bilder von C4 da sind: 4:23.5 bis 4:42 (Fahrt in die Leinwand, Clip, Übergang zu 3.28) mit `pruefen.mjs` und Streifen prüfen.
+
+### Kann
+- 2.16 steht nur 1,5 s ohne Übergang. Mehr gibt der Satz nicht her.
+- 2.22: „40,000+ PEOPLE“ ist vor dem hellen Himmel etwas blass.
+- 3.02: Die Ölkanne schwebt ohne Hand. Eine Hand am Griff würde „the best you can do“ zeigen (`lib/b_bike.mjs`).
+- 3.05 → 3.06, 3:22.0 bis 3:22.4: Die beiden Welten gehen hinter den Büchern als gerade Streifen auf, etwas mechanisch (`split`).
+- 3.13 → 3.14, 3:47.5: Für drei Bilder ist die Form zwischen Band und Schale unruhig (`ribbonToRim`).
+- 3.16 → 3.17, 3:53.5: Die Seite kommt für zwei Bilder als Vieleck aus dem Fächer.
+- 3.17 → 3.18, 3:58.3 bis 3:58.9: Du kippst mit der Seite nach hinten und wirst kurz durchsichtig. Besser gehst du vorher aus dem Bild (`tipBack`).
+- 3.26: Die Leinwand ist 2 s leer, der Strahl trifft ihre Kanten nicht genau (`lib/b_archive.mjs`).
+
+### Bleibt so
+Kamerablende öffnet sich zum Jahrmarkt · Fotostreifen wird Zahlenband · Kerze neben steinerner Urkunde · Hang mit kleinen Leuchtern · Rauch um den Kronleuchter, Anhänger LINK und leeres PROOF · Flamme mit dunklem Kern, danach Rost in derselben Form · Gemälde fällt, Loch wird Zelle · Seite klappt wie eine Zugbrücke auf · Leseband fällt · Fächer mit falsch einsortierter Seite · Maus, Laufrad und Kerze · „They ran backwards“ · Zelle wird Filmspule
+
+### Selbst ausgebessert
+Direkt in den Dateien der Station B. Vorher-Stand in `/tmp/claude-0/f117/kritik-B/vorher/`, Änderungen in `/tmp/claude-0/f117/kritik-B/kritik-B.diff`. `lib/joins.mjs` ist nicht angefasst.
+Danach: `pruefen.mjs` über 2:19 bis 4:43 ohne Fund außer dem fehlenden C4, die Stellen der letzten drei Änderungen (Turm, Hand, Maus → Zellen) danach noch einmal: Hand und Maus mit beiden Werkzeugen, der Turm nur mit `pruefen.py`.
+
+| Datei | was | Bild für Bild ansehen |
+|---|---|---|
+| `lib/b_fair.mjs` | Turm wird nach dem Tuchzug dunkel, Lichtpunkte gehen weich an und aus | 2:24 bis 2:33 |
+| `lib/b_kit.mjs` | Glühbirnen gehen weich an und aus | 2:24 bis 2:38 |
+| `lib/b_clocks.mjs`, `scenes/s2b.mjs` | Urkunde ganz im Bild | 2:42 bis 2:46 |
+| `lib/b_smoke.mjs`, `scenes/s2b.mjs` | Rauch fließt ohne Sprünge, Lunge am tiefsten, Fahrt auf die Lunge | 2:55 bis 3:01 |
+| `lib/b_bike.mjs` | Rost, Kinderrad, Schatten von dir blendet auf | 3:06 bis 3:16.4 |
+| `lib/b_tome.mjs` | Buchrücken, Spalten, Lichtkegel, Titel | 3:19.4 bis 3:47 |
+| `lib/b_halls.mjs`, `scenes/s3a.mjs` | Schilder, Glanz auf „identical“, Titel auf beiden Büchern, Übergang 3.04 → 3.05, Tageslicht macht die Gewichte nicht mehr glasig | 3:19.4 bis 3:36 |
+| `lib/b_fan.mjs`, `scenes/s3a.mjs` | Handrücken, kein oranger Fleck, gelber Mantel, dunkleres Abendlicht | 3:53.5 bis 3:59 |
+| `lib/b_mice.mjs` | Laufrad geschlossen, Muskel und Niere erkennbar | 4:06 bis 4:16 |
+| `scenes/s3a.mjs` | in die Zellen geht es durch ein rundes Loch, vorher stand kurz ein Rechteck auf der Maus | 4:15.8 bis 4:16.5 |
+| `lib/b_archive.mjs` | Schatten hinter der Schrift als Verlauf statt dunkler Fleck | 4:18.5 bis 4:20.3 |
+
+### Satz für Satz
+| Zeile | Satz | was das Bild ohne Ton sagt | Urteil |
+|---|---|---|---|
+| 2.16 | blood isn't the only way in | neben dem Röhrchen öffnet sich eine Kamerablende | sitzt, kurz |
+| 2.17 | machines … insultingly simple | Riesenturm aus Licht, unter dem Tuch nur ein Fotoautomat | sitzt, jetzt mit Licht auf dem Automaten |
+| 2.18 | [Clip C7] | Automat und Ausrufer raten dein Alter, 60 gegen 47 | sitzt, voll |
+| 2.19 | aging clocks | Kerzen mit Zahlenband, Schrift „aging clocks“ | sitzt |
+| 2.20 | unlike your birth certificate, a clock can move | Datum in Stein, daneben sinkt und steigt die Kerze | sitzt, jetzt ganz im Bild |
+| 2.21 | listen to how you live | große Flamme neigt sich zu dir auf dem Hang | verständlich |
+| 2.22 | forty thousand … younger organs | Menschen mit Leuchtern laufen und essen, 40,000+ | sitzt |
+| 2.23 | In smokers … the lungs most of all | Rauch zieht um den Leuchter, die Lungenkerze ist am kürzesten | sitzt jetzt |
+| 2.24 | a link, not proof | Faden mit Schleife, LINK, dann leeres PROOF | sitzt |
+| 2.25 | what is actually moving | in der Flamme bewegt sich etwas Dunkles | sitzt |
+| 3.01 | aging as rust | altes Kinderrad mit Rostfleck im Gras | sitzt jetzt |
+| 3.02 | worn out … slow it down | Rad sackt ein, Öl tropft auf den Fleck | sitzt, Kanne ohne Hand |
+| 3.03 | that picture may be wrong | alles war nur ein Gemälde, es fällt, dahinter Licht | starkes Bild |
+| 3.04 | Every cell … the same book | du aus Zellen, in jeder ein Buch | starkes Bild |
+| 3.05 | The book is your DNA | Buch groß wie ein Haus, „your DNA“ | sitzt jetzt |
+| 3.06 | identical copies | Nervenzelle und Hautzelle mit demselben Buch | sitzt jetzt |
+| 3.07 | which pages they keep open | in jedem Buch leuchten andere Spalten | sitzt |
+| 3.08 | chemical marks hold … press shut | goldene Klammern halten offen, schwarze Gewichte drücken zu | sitzt jetzt |
+| 3.09 | those marks drift | Tageslicht wandert, Klammern und Gewichte rutschen | sitzt |
+| 3.10 | should stay closed falls open | Seite mit einem Baum klappt herunter | sitzt |
+| 3.11 | badly needs gets pressed shut | Gewicht drückt die Handseite zu, du stemmst dich dagegen | sitzt |
+| 3.12 | The book itself is mostly fine | das ganze Buch, unversehrt | verständlich mit Ton |
+| 3.13 | lost its place | das Leseband gleitet heraus und liegt vor dir | sitzt |
+| 3.14 | those skin cells could remember | in der Schale gehen die Zellen wieder an | sitzt mit dem Hook |
+| 3.15 | Nothing … torn out | alle Seiten stehen als Fächer | sitzt |
+| 3.16 | only been misfiled | Finger stecken eine Seite an ihren Platz | starkes Bild |
+| 3.17 | closing that cut on your hand | Handrücken mit Schnitt, der sich zusammenzieht | sitzt jetzt |
+| 3.18 | In mice | Maus auf der Buchseite | sitzt |
+| 3.19 | scrambled the marks … code itself | Finger verschieben die Klammern, die Zeilen bleiben gleich | sitzt |
+| 3.20 | aged faster | Maus im Rad, die Kerze brennt schnell herunter | sitzt |
+| 3.21 | fur greyed | das Fell wird hell | sitzt |
+| 3.22 | bodies weakened | die Maus wird schmal, das Rad steht | sitzt |
+| 3.23 | set the marks back … looked young again | Klammern springen zurück, der Reif zeigt Muskel und Niere golden | sitzt, das Fell bleibt richtig grau |
+| 3.24 | clocks didn't just stop | in jeder Zelle eine Kerze, alle still | sitzt |
+| 3.25 | They ran backwards | das Wachs steigt überall, Schrift | starkes Bild |
+| 3.26 | The Harvard lab | Projektor, HARVARD MEDICAL SCHOOL | sitzt |
+| 3.27 | [Clip C4] | Platzhalter | offen, Bilder fehlen |
+
+## Station E, Runde 1
+
+Geprüft: 9:58 bis 12:45, Zeilen 5.24 bis 6.15. Grundlage: Vorschau in halber Größe, Bogen mit einem Bild alle 0,5 s, alle 27 Übergänge als Streifen mit 12 Bildern. Nicht beurteilt: Clip C14 (6.12, Bilder fehlen noch).
+Werkzeuge (vor dem Ausbessern): `pruefen.mjs` keine Kante, Schrift lesbar, Tempo im Mittel 3,7 bis 6,6 s je Bild, zu kurz nur 5.49 (1,5 s ohne Übergang) · `pruefen.py` 4 Sprünge (alle angesehen, harmlos), 1 harter Schnitt (0,4/min, gewollt), Bewegung 0,48 im Median und 3,63 im p90, Stillstand 10,3 % (rund 15 s davon sind der fehlende Clip), Helligkeit 148,6 ohne Clip.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 7,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 6 |
+| Eigene Motive | 9 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 7,5 |
+| Abwechslung | 7 |
+| **Gesamt** | **6** |
+
+Die Noten gelten für den Stand **vor** dem Ausbessern; der neue Stand braucht eine zweite Runde durch jemanden, der ihn nicht selbst geändert hat. Es tragen die Ideen: Koffer am Muskelseil, Leuchter aus Organen, Welt auf der Kerze, Wände, die von zwanzig Stühlen zwei übrig lassen. Von der 8 hielt die Station das Licht ab: fast überall helle, leere Verläufe ohne dunkle Ränder, am deutlichsten in 6.11, das schwächer gezeichnet war als jedes Referenzbild.
+
+### Motiv-Abgleich
+Alle Bilder eigen. Stadtplan (5.27), Bücherwand (6.04) und Aktenschrank (5.46) haben entfernte Verwandte, bedeuten hier aber etwas anderes.
+
+### Die fünf schwächsten Szenen
+Alle fünf sind umgebaut oder ausgebessert, siehe unten.
+
+**1. 6.11 Neun Röhrchen, neun Umschläge · 12:18 bis 12:23**
+Was stört: Röhrchen und Briefe schweben vor einer leeren hellen Wand, kein Ort.
+Stattdessen (umgesetzt): Abend am Gartenzaun. Die Röhrchen stehen in einem Holzgestell auf der Mauer und gleiten in die Umschläge darunter.
+Code: `lib/e_test.mjs` `garden`, `nineLetters`
+
+**2. 6.10 Der Tropfen · 12:16 bis 12:18**
+Was stört: Hand vor reinem Verlauf.
+Stattdessen (umgesetzt): dasselbe Schlafzimmer unscharf, mit seiner Lampe.
+Code: `lib/e_test.mjs` `hisDrop`
+
+**3. 5.44/5.45 Der Ausdruck · 11:18 bis 11:28**
+Was stört: helles Blatt ohne Licht, rund 310 ms je Bild.
+Stattdessen (umgesetzt): nur die Kerzen beleuchten das Blatt, das Licht geht mit zu den Worten.
+Code: `lib/e_report.mjs` `report`, `waxPicture`
+
+**4. 5.38 bis 5.41 Der Weg · 10:55 bis 11:14**
+Was stört: Feuer wie Törtchen, Gedränge am Schild 50, das helle Wegstück endet mit einer harten Kante, die große Nahsicht ist blass.
+Stattdessen (umgesetzt): echte Lagerfeuer mit Auge und Lunge, weicher Weg, Feuer und Brücke bleiben im Nebel zurück.
+Code: `lib/e_path.mjs` `shapedFire`, `brightStretch`
+
+**5. 6.13 bis 6.15 Neun Schatten · 12:38 bis 12:45**
+Was stört: Schatten auf heller Wand, Zahlen kaum davon getrennt.
+Stattdessen (umgesetzt): dunkle Wand mit einem Lichtfeld hinter den Schatten, 43 und 61 golden.
+Code: `lib/e_nine.mjs` `wall`
+
+### Muss
+Offen: keines, das ich am jetzigen Stand sehe. Noch nicht prüfbar ist 6.12: Sobald die Bilder von C14 da sind, den Weg hinein (12:22,5) und heraus (12:38,2) ansehen.
+
+Gefunden und erledigt:
+- Ganze Station zu hell und ausgewaschen.
+- 5.24: Schild zeigte MUSCLE vor dem gesprochenen Wort.
+- 5.26: Gestalt ohne Kopf im Bild; das braune Seilstück am Arm verschwand fast auf einen Schlag.
+- 5.32: Decke verdeckte das Gesicht, Teekanne nicht zu erkennen.
+- 5.33: „Which“ lief über den Mondrand.
+- 5.47: „YOUR FILE“ erschien im Übergang, verschwand und erschien wieder.
+- 5.48: im Übergang zwei Reifen gleichzeitig.
+- 6.02: „20“ kam rund 0,4 s vor „twenty“.
+- 6.07: im Übergang zwei versetzte helle Rechtecke.
+
+### Kann
+- Bewegung: Median 0,49 (Vorbild #123: 0,8 bis 1,8), p90 3,37 (4 bis 8). Am ruhigsten sind 5.33 bis 5.35, 5.37 und das Ende von 6.15.
+- Kurze Bilder: 5.49 (1,5 s ohne Übergang), 6.09 (0,8 s), 6.10 (1,1 s). 6.09 und 6.10 sind eine Handlung und lesen sich auch so. Beim Klagepunkt „zu viele Sprünge“ zuerst hier ansetzen, etwa 6.10 als bloße Kamerafahrt aus 6.09.
+- 5.44/5.45 (133 und 147) und 5.48 (138) sind noch die hellsten Bilder. Dunkler wird die Schrift auf dem Papier schlecht lesbar.
+- 5.36: Das Namensschild berührt den Mantel.
+- 6.03: Die Pflanzen neben der Tür wirken wie Spieße.
+
+### Bleibt so
+5.25 Koffer am Seil · 5.28 Warten mit Baum · 5.31 Antwort des Körpers · 5.33 bis 5.35 Mond · 5.43 Leuchter · 5.49 Winterfenster · 5.50 Welt auf der Kerze · 6.02 Wände fahren zu · 6.04/6.05 Bücherwand · 6.06 Rollladen · 6.08 Zitat im Deckel
+
+### Selbst ausgebessert
+Diff: `/tmp/claude-0/f117/kritik-E/aenderungen.diff`, alte Dateien in `/tmp/claude-0/f117/kritik-E/vorher/`. Geändert: `scenes/s5b.mjs`, `scenes/s6.mjs` und in `lib/` `e_drawer`, `e_kit`, `e_lab`, `e_map`, `e_mirror`, `e_moon`, `e_nine`, `e_path`, `e_practice`, `e_report`, `e_room`, `e_test`, `e_valley`, `e_wait`, `e_winter`. `lib/road.mjs` und `lib/rope.mjs` sind unverändert.
+
+- **Licht:** neue Funktion `lamplight()` in `lib/e_kit.mjs`. Sie lässt alles bisher Gezeichnete außerhalb einer Lampe in Indigo sinken; was danach kommt, steht im vollen Licht. Bestehende Funktionen dieser Datei sind gleich geblieben, Station D und G benutzen sie mit.
+- **Umgebaut:** 6.10, 6.11, Feuer und Weg in 5.38 bis 5.41, Übergang 6.06 → 6.07, Licht in 6.13 bis 6.15.
+- **Nahsicht 5.40/5.41:** Kamera 70 px tiefer, damit der Kopf im Bild bleibt. Die wandernde Sonne nach 5.42 liegt jetzt genau auf dem Licht.
+- **Zeit:** 5.44 rund 140 ms je Bild statt 310, gemessen in voller Größe von 11:23 bis 11:27. 5.39 liegt bei rund 245 ms.
+
+Nachgeprüft: Vorschau neu gerendert (`/tmp/claude-0/f117/kritik-E/vorschau.mp4`). Helligkeit **111,6** ohne Clip (vorher 148,6), Ziel 95 bis 115. `pruefen.mjs`: keine Kante mehr, gemeldet wird nur C14. Eine Kante, die ich selbst in 6.02 → 6.03 erzeugt hatte, ist behoben. `pruefen.py`: 1 Sprung (vorher 4), 10:18,44: Die Schilder von 5.28 gehen in die Zettel über und werden dabei kurz blasser. Bild für Bild angesehen, harmlos. Bewegung und Stillstand sind praktisch unverändert (0,49 · 3,37 · 10,2 %). Alle Übergänge als Streifen angesehen. Dicht angesehen (alle 0,06 bis 0,25 s, nicht jedes einzelne Bild): 5.24, 5.40/5.41, 5.47, 6.07, 6.11, 6.13 bis 6.15. Die übrigen Bilder, in denen sich nur das Licht geändert hat, als Standbild und im Bogen mit einem Bild je Sekunde.
+
+### Satz für Satz
+Urteil nach dem Ausbessern.
+
+| Zeile | Satz | was das Bild ohne Ton sagt | Urteil |
+|---|---|---|---|
+| 5.24 | …at the very end of the list, muscle. | letztes Schild geht auf dem Wort an, Seil quer durchs Tal | gut nach Ausbessern |
+| 5.25 | …the suitcase won't go up. | Seil verliert Fasern, Koffer bleibt auf der Treppe hängen | sehr gut |
+| 5.26 | Muscles are everywhere… | Riese aus Muskelsträngen wird nach und nach golden | gut nach Ausbessern |
+| 5.27 | …stop planning trips around the stairs. | Umwege um Treppen ziehen sich zur geraden Linie | gut |
+| 5.28 | …the longest wait of all. | Tage gehen vorbei, ein Baum wächst | sehr gut |
+| 5.29 | Notice what that list leaves out. | vier Zettel neben dem Spiegel | gut |
+| 5.30 | None of it is about looking thirty. | der Spiegel wird zu Holz, kein Gesicht mehr | gut |
+| 5.31 | …a body that answers… | du winkst, der Riese winkt zurück | sehr gut |
+| 5.32 | …looked after and still looking after someone… | erst bekommst du die Decke, dann gibst du sie | gut nach Ausbessern |
+| 5.33 | Which part comes back first… | halber Mond, „Which part“ | gut, ruhig |
+| 5.34 | The other half is when. | andere Mondhälfte, „when“ | gut |
+| 5.35 | Not today. | Wolke schiebt sich davor | gut |
+| 5.36 | Even the man whose machines designed rentosertib… | Mann mit Namensschild dreht sich vom Fenster um | verständlich |
+| 5.37 | [CLIP C6] | Zitat neben Kerze und Maß, „one year of life“ golden | gut, still |
+| 5.38 | …a realistic range, not a promise. | nur ein Stück des Wegs leuchtet | gut nach Ausbessern |
+| 5.39 | If you're fifty… an eye, a lung… if the trials hold. | du am Schild 50, zwei Feuer, Brücke nur aus Kreide | gut nach Ausbessern |
+| 5.40 | …is further out. | an den Feuern vorbei zu einem fernen Licht | gut |
+| 5.41 | Think of your late sixties… | du mit weißem Haar und Stock auf dem Weg | gut |
+| 5.42 | The late twenty-thirties. | grüne Stadt, „LATE 2030s“ | gut |
+| 5.43 | A routine checkup. | Praxis, Leuchter mit elf Organen | sehr gut |
+| 5.44 | …eleven organ ages, and one line is flagged. | elf Kerzen, eine niedriger, Fähnchen | gut, eher hell |
+| 5.45 | …nine years older than the rest of you. | neun Striche bis zur Linie der anderen | sehr gut |
+| 5.46 | …doesn't just sit in your file. | Schublade will zugehen und springt wieder auf | gut |
+| 5.47 | It comes with a treatment… | Akte wird zum Koffer mit Tabletten und Molekül | gut nach Ausbessern |
+| 5.48 | Six months later… the flagged line has moved. | Tropfen durch den Reif, Flamme steigt, Fähnchen fällt | gut nach Ausbessern |
+| 5.49 | That winter, the cold doesn't stay. | Schnee draußen, Wärme unter der Decke | gut, kurz |
+| 5.50 | …that whole future rests on one thing. | kleine Welt auf einer Kerzenflamme | sehr gut |
+| 6.01 | The readings have to be trustworthy. | Wasserwaage am Maß, die Blase kommt zur Ruhe | gut |
+| 6.02 | …two years instead of twenty. | Wände lassen von zwanzig Stühlen zwei übrig | sehr gut |
+| 6.03 | …one stubborn critic comes in. | Tür geht auf, Mann mit Hund | gut |
+| 6.04 | Matt Kaeberlein has spent his career… | er geht an einer langen Bücherwand entlang | gut |
+| 6.05 | He is not against the science. | er rückt ein schiefes Buch gerade | sehr gut |
+| 6.06 | …against selling it before it works. | er zieht den Rollladen vor dem Stand herunter | sehr gut |
+| 6.07 | …the age tests you can order online… | Paket wird zum Testkasten auf der Fußmatte | gut nach Ausbessern |
+| 6.08 | …statistically meaningless. | die Worte stehen im Deckel | gut |
+| 6.09 | He didn't just say it. | er schiebt den Ärmel hoch | gut, kurz |
+| 6.10 | He tested it on himself. | Tropfen an seiner Fingerspitze | gut nach Umbau, kurz |
+| 6.11 | …his own sample to several test makers. | ein Tropfen wird neun Röhrchen, dann neun Briefe | gut nach Umbau |
+| 6.12 | [CLIP C14] | Platzhalter | nicht beurteilt |
+| 6.13 | One body. | ein Mann vor der Wand | gut |
+| 6.14 | One day. | die Sonne zieht einmal über ihn | gut |
+| 6.15 | A spread of almost twenty years. | neun Schatten von 43 bis 61, Klammer darüber | sehr gut |

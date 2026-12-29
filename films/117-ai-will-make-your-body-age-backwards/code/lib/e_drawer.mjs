@@ -1,18 +1,18 @@
 // 5.46, 5.47: the drawer that will not close, and the folder that opens like a small case with a treatment in it.
 import { art, clamp, form, halo, H, mix, mixHex, P, plate, scaled, type, W } from '../../../../bausatz/index.mjs';
 import { molecule, RENTO, tablet } from './c_props.mjs';
-import { faded, lineOf, near } from './e_kit.mjs';
+import { faded, lamplight, lineOf, near } from './e_kit.mjs';
 import { body, fade, flame, rim } from './signs.mjs';
 
 const BACK = { y: 330, x: 610, w: 700 }; // the far end of the drawer
 const FRONT = { y: 830, x: 400, w: 1120 }; // its near end when it is open
 const wall = () => art('e cabinet', W + 240, H + 240, (c) => {
-  c.drawImage(plate(W + 240, H + 240, (x, y) => 0.12 + 0.88 * near(x - 120, y - 120, 1340, 160, 1250, 0.8, 1.1), [[0, '#6a55a4'], [0.35, '#a884ba'], [0.68, '#efb69c'], [1, '#ffe6bc']], { grain: 0.3, seed: 101 }), 0, 0);
+  c.drawImage(plate(W + 240, H + 240, (x, y) => 0.12 + 0.88 * near(x - 120, y - 120, 1340, 160, 1250, 0.8, 1.1), [[0, '#2c2668'], [0.35, '#5c4590'], [0.68, '#a86e8c'], [1, '#efb088']], { grain: 0.3, seed: 101 }), 0, 0);
   c.translate(120, 120);
   // the cabinet: other drawers left, right and above, with label holders
   const drawer = (x, y, w, h, name) => {
     const face = (q) => q.roundRect(x, y, w, h, 12);
-    body(c, face, '#8f7ac0', fade(x + w, y, x + w * 0.2, y + h, '#ffd9ac', 0.75), rim(face, '#4c3b86', 9, 0.7, { fall: 1 }));
+    body(c, face, '#6a56a4', fade(x + w, y, x + w * 0.2, y + h, '#d99a94', 0.7), rim(face, '#2c2464', 9, 0.8, { fall: 1 }));
     form(c, (q) => q.roundRect(x + w / 2 - 90, y + h * 0.3, 180, 52, 7), '#fbe8c8');
     if (name) type(c, name, x + w / 2, y + h * 0.3 + 37, { size: 30, font: 'sans', weight: 700, sp: 3, align: 'center', color: '#3a2a6e' });
     body(c, (q) => q.roundRect(x + w / 2 - 70, y + h * 0.66, 140, 22, 11), P.g3, fade(0, y + h * 0.66 + 22, 0, y + h * 0.66, P.g0, 0.7));
@@ -52,12 +52,13 @@ export function drawerPicture(ctx, t, { open, slid, up = 0, jolt = 0 }) {
     const own = i === 5;
     folder(ctx, own ? OWNPLACE : v, open, i, { own, up: own ? 34 + up + jolt : 3 * Math.sin(t * 2 + i) * (1 - open), sheet: own ? 1 - 0.72 * slid : 0 });
   }
+  lamplight(ctx, 'drawer', 960, 330, 760, { flat: 0.85, power: 1.5, floor: 0.06 });
   // the front of the drawer
   const { x, y, w } = spot(1, open);
   const high = 250 * (w / BACK.w);
   form(ctx, (c) => c.roundRect(x - 16, y + 34, w + 32, high, 14), 'rgba(40,20,80,.4)');
   const face = (c) => c.roundRect(x - 24, y - 6, w + 48, high, 14);
-  body(ctx, face, '#a58fd0', fade(x + w, y, x + w * 0.2, y + high, '#ffe0b4', 0.85), rim(face, '#4c3b86', 11, 0.75, { fall: 1 }));
+  body(ctx, face, '#6f5aa8', fade(x + w, y, x + w * 0.25, y + high, '#e8a890', 0.75), rim(face, '#2c2464', 11, 0.75, { fall: 1 }));
   form(ctx, (c) => c.roundRect(x + w / 2 - 130, y + 4, 260, 64, 8), '#fbe8c8');
   type(ctx, 'YOUR FILE', x + w / 2, y + 49, { size: 38, font: 'sans', weight: 700, sp: 4, align: 'center', color: '#3a2a6e' });
   body(ctx, (c) => c.roundRect(x + w / 2 - 110, y + high * 0.52, 220, 34, 17), P.g3, fade(0, y + high * 0.52 + 34, 0, y + high * 0.52, P.g0, 0.7));
@@ -67,9 +68,9 @@ export function drawerPicture(ctx, t, { open, slid, up = 0, jolt = 0 }) {
 export const CASE = { x: 930, y: 600, w: 1180, h: 400 }; // its lower half: middle of the hinge, width, depth
 export const MOLECULE = [930, 312, 2.45];
 const desk = () => art('e case ground', W + 240, H + 240, (c) => {
-  c.drawImage(plate(W + 240, H + 240, (x, y) => 0.1 + 0.9 * near(x - 120, y - 120, 980, 380, 1080, 0.8, 1.15), [[0, '#5a489c'], [0.35, '#a57cb4'], [0.7, '#f0b098'], [1, '#ffe6b8']], { grain: 0.3, seed: 105 }), 0, 0);
+  c.drawImage(plate(W + 240, H + 240, (x, y) => 0.1 + 0.9 * near(x - 120, y - 120, 980, 380, 1080, 0.8, 1.15), [[0, '#231f5c'], [0.35, '#54408a'], [0.7, '#b06f88'], [1, '#f6b888']], { grain: 0.3, seed: 105 }), 0, 0);
   c.translate(120, 120);
-  form(c, [[-120, 900], [W + 120, 880], [W + 120, 1200], [-120, 1200]], '#6f4c8c', fade(960, 880, 700, 1140, '#f9c292', 0.8));
+  form(c, [[-120, 900], [W + 120, 880], [W + 120, 1200], [-120, 1200]], '#3a2c6c', fade(960, 880, 700, 1140, '#d98c80', 0.75));
 }, 1);
 /** open 0 = the closed folder … 1 = both halves lie open · drawn 0..1 the molecule in lines · gold 0..1 it becomes solid */
 export function caseWithTreatment(ctx, t, { open, drawn, gold }) {

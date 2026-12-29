@@ -1,6 +1,6 @@
 // The paper map of 5.27: a town whose streets were the ropes of a body, a route that avoids every flight of stairs, and the straight line over all of them.
 import { art, clamp, form, H, halo, lin, memo, mix, mixHex, morph, plate, prng, q4, s2, scaled, spline, W } from '../../../../bausatz/index.mjs';
-import { faded, lineOf, near, smooth } from './e_kit.mjs';
+import { faded, lamplight, lineOf, near, smooth } from './e_kit.mjs';
 import { body, fade, rim } from './signs.mjs';
 
 /** The town's streets as short pieces [[ax, ay], [bx, by], width], as many as ropeBody() has ropes */
@@ -69,7 +69,7 @@ export function townMap(ctx, t, { drawn = 1, tight = 0, from = null, spread = 1,
     const w = mix(13, wide, share);
     lineOf(ctx, line, [[w + extra, layer ? mixHex(i % 3 ? '#e2a848' : '#c07c2c', '#fffaf0', Math.round(share * 12) / 12) : mixHex('#6a3a34', '#d3a58f', Math.round(share * 12) / 12), 1]]);
   });
-  faded(ctx, paperIn, (c) => c.drawImage(folds(), -120, -120));
+  faded(ctx, paperIn, (c) => { c.drawImage(folds(), -120, -120); lamplight(c, 'map', 1000, 500, 760, { flat: 0.72, power: 1.7, dark: '#3d2668', half: '#c08a94' }); }); // the lamp of the evening on which the trip is planned
   if (route <= 0) return;
   const line = routeAt(tight).slice(0, 2 + Math.round(119 * drawn));
   const hope = Math.round(s2(lin(0.15, 0.85, tight)) * 12) / 12;

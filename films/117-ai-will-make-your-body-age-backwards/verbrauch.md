@@ -17,6 +17,10 @@ Bis zum 24.12.2026, 11:40 lief die Bildarbeit auf Denkstufe „high“. Diese Bi
 | 29.12. | Bau Station E (Muskel, Wann, Kritiker) | Agent | claude-opus-5-6 | high | 298.838 |
 | 29.12. | Motion-Kritik A, Runde 1, mit Ausbessern | Agent | claude-opus-5-6 | high | 325.205 |
 | 29.12. | Motion-Kritik C, Runde 1, mit Ausbessern | Agent | claude-opus-5-6 | high | 321.553 |
+| 29.12. | Bau Station D (Alle, Straße) | Agent | claude-opus-5-6 | high | 323.527 |
+| 29.12. | Bau Station G (Schluss) | Agent | claude-opus-5-6 | high | 343.060 |
+| 29.12. | Motion-Kritik B, Runde 1, mit Ausbessern | Agent | claude-opus-5-6 | high | 158.965 |
+| 29.12. | Motion-Kritik E, Runde 1, mit Ausbessern | Agent | claude-opus-5-6 | high | 265.979 |
 
 ## fal-Kosten
 Grenze: nie über 20 Euro pro Film (Lino 29.12.), gerechnet wird mit 20 Dollar. Vor jedem bezahlten Aufruf schätzen und mit der Summe vergleichen.

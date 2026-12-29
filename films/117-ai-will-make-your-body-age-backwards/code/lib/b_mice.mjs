@@ -99,22 +99,22 @@ function insides(c, inner, shape) {
   c.save();
   clipTo(c, shape);
   form(c, (q) => q.rect(-130, -120, 270, 130), `rgba(84,54,120,${0.42 * inner})`);
-  halo(c, -58, -34, 74, P.amber, 0.9 * inner, { grain: 0.2 });
-  halo(c, 4, -58, 50, P.amber, 0.9 * inner, { grain: 0.2 });
+  halo(c, -66, -54, 70, P.amber, 0.9 * inner, { grain: 0.2 });
+  halo(c, 9, -55, 50, P.amber, 0.9 * inner, { grain: 0.2 });
   c.globalAlpha *= inner;
-  const thigh = [[-100, -40], [-82, -64], [-50, -64], [-32, -42], [-38, -22], [-51, -9], [-56, 2], [-66, 2], [-68, -11], [-90, -22]];
-  body(c, smooth(thigh), '#ffb648', fade(-30, -10, -70, -46, '#d2702c', 0.55), rim(smooth(thigh), '#fff2bc', 5, 0.9));
-  for (let i = 0; i < 6; i++) { // its fibres run together at the knee
-    const px = -92 + i * 11;
-    form(c, limb([[px, -44 - 9 * Math.sin((i / 5) * Math.PI)], [mix(px, -62, 0.4), -28], [-62 + (i - 2.5) * 1.6, -3]], [0.4, 1.5, 0.7], 18), '#c9682a');
-  }
-  const kidney = [[-8, -52], [-10, -68], [4, -78], [20, -72], [22, -58], [12, -54], [8, -60], [4, -48]];
-  body(c, smooth(kidney), '#ffc45a', fade(20, -46, 0, -70, '#c0703a', 0.6), rim(smooth(kidney), '#fff6cc', 5, 0.9));
+  // the muscle of her thigh: a spindle from the hip to the knee, its fibres run lengthwise into pale sinews
+  form(c, limb([[-94, -82], [-67, -55], [-36, -24]], [2.4, 3, 2.4], 20), '#fff0d0');
+  const belly = [[-86, -74], [-78, -67], [-66, -54], [-54, -42], [-44, -32]];
+  const thigh = limb(belly, [4, 15, 20, 15, 4], 40);
+  body(c, smooth(thigh), '#ffb648', fade(-48, -36, -76, -66, '#d2702c', 0.6), rim(smooth(thigh), '#fff2bc', 5, 0.9));
+  for (let i = -2; i <= 2; i++) form(c, limb(belly.map(([px, py], k) => { const off = i * [0.8, 5, 6.6, 5, 0.8][k]; return [px + off * 0.7, py - off * 0.7]; }), [0.5, 1.2, 1.5, 1.2, 0.5], 24), '#c9682a');
+  // her kidney: a bean
+  const kidney = limb([[1, -66], [11, -63], [14, -55], [9, -47], [0, -44]], [6, 8, 8.6, 8, 6], 30);
+  body(c, smooth(kidney), '#ffc45a', fade(22, -40, 0, -64, '#c0703a', 0.6), rim(smooth(kidney), '#fff6cc', 5, 0.9));
   c.restore();
-
 }
 /** Where her golden muscle lies on the page, for the way into it */
-export const musclePlace = (x, y, size) => [x - 0.57 * size, y - 0.35 * size, 0.62 * size];
+export const musclePlace = (x, y, size) => [x - 0.67 * size, y - 0.55 * size, 0.5 * size];
 
 // ── the page she sits on ──
 const FAR = { y: 640, x: 1120, half: 470 };
@@ -235,7 +235,7 @@ function wheel(ctx, spin, back) {
   }
   if (back) for (let i = 0; i < 3; i++) { const a = (i / 3) * Math.PI + spin; form(ctx, limb([[Math.cos(a) * (r - 6), Math.sin(a) * (r - 6)], [-Math.cos(a) * (r - 6), -Math.sin(a) * (r - 6)]], [4, 4], 4), '#7a6abc'); }
   else {
-    const hoopPath = (c) => { c.arc(0, 0, r + 7, 0, 7); c.arc(0, 0, r - 9, 0, 7, true); };
+    const hoopPath = (c) => { c.arc(0, 0, r + 7, 0, 7); c.closePath(); c.moveTo(0 + r - 9, 0); c.arc(0, 0, r - 9, 2 * Math.PI, 0, true); c.closePath(); };
     form(ctx, hoopPath, '#8f7fe0', fade(r, r, -r * 0.3, -r * 0.3, '#3c2f80', 0.8), fade(-r, -r, 0, 0, '#ffe0c8', 0.7));
     form(ctx, (c) => c.arc(0, 0, 17, 0, 7), '#f0b84c', fade(14, 14, -6, -6, '#8a5030', 0.7));
   }

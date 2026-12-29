@@ -6,7 +6,7 @@ import { faded, lineOf, near, smooth } from './e_kit.mjs';
 import { theCandle } from './e_winter.mjs';
 import { body, candle, fade, rim } from './signs.mjs';
 
-const SLATESTOPS = [[0, '#3b3f6e'], [0.35, '#6a6d9c'], [0.7, '#a9a6c4'], [1, '#e6dfe6']];
+const SLATESTOPS = [[0, '#1c2048'], [0.35, '#3c4274'], [0.7, '#7a7ca6'], [1, '#d5cedb']];
 // ── 6.01 ──
 const sober = () => memo('e sober', () => plate(W + 240, H + 240, (x, y) => 0.12 + 0.8 * near(x - 120, y - 120, 640, 300, 1150, 0.9, 1.1), SLATESTOPS, { grain: 0.26, seed: 131 }));
 const BAR = 1500; // length of the level in units of the hand
@@ -14,7 +14,7 @@ const level = makeThing({ long: BAR }, (c, { tilt, turn, light, shade }) => boar
 /** come 0..1 = the level is brought to the band · off = radians it still leans · bubble −1..1 = place of the bubble in its glass */
 export function levelAtCandle(ctx, t, { come, off, bubble }) {
   ctx.drawImage(sober(), -120, -120);
-  form(ctx, [[-120, 1010], [W + 120, 1010], [W + 120, 1200], [-120, 1200]], '#4a4a7c', fade(700, 1010, 1300, 1120, '#a9a6c4', 0.6));
+  form(ctx, [[-120, 1010], [W + 120, 1010], [W + 120, 1200], [-120, 1200]], '#2a2c5c', fade(700, 1010, 1300, 1120, '#7a7ca6', 0.6));
   theCandle(ctx, t);
   if (come <= 0) return;
   const size = 470;
@@ -50,7 +50,7 @@ const LOOKS = memo('e waiting looks', () => {
 const waitWall = () => art('e waiting wall', W + 240, H + 240, (c) => {
   c.drawImage(plate(W + 240, H + 240, (x, y) => 0.18 + 0.78 * near(x - 120, y - 120, 960, 300, 1150, 0.75, 1.1), SLATESTOPS, { grain: 0.28, seed: 133 }), 0, 0);
   c.translate(120, 120);
-  form(c, [[-120, FLOOR - 40], [W + 120, FLOOR - 40], [W + 120, 1200], [-120, 1200]], '#575889', fade(960, FLOOR - 40, 700, 1160, '#c4b9cc', 0.7));
+  form(c, [[-120, FLOOR - 40], [W + 120, FLOOR - 40], [W + 120, 1200], [-120, 1200]], '#343768', fade(960, FLOOR - 40, 700, 1160, '#8f88ae', 0.7));
   form(c, [[-120, ROOM.rail], [W + 120, ROOM.rail], [W + 120, ROOM.rail + 16], [-120, ROOM.rail + 16]], '#6a5a8c', fade(960, 0, 200, 0, '#e8cdbc', 0.7));
 }, 1);
 /** One person on a chair, seen from the front. live = drawn anew for every frame, for the two the camera comes close to; the others are pictures that sway */
@@ -79,10 +79,10 @@ function wallClock(c, t, calm) {
   candle(c, 948, 498, 330, { t, age: 44, wide: 0.24, lit: 1, run: 0.3, band: 1, side: 1, gap: 0.02, flameSize: 0.2, glow: 2.2, puddle: 0.6 });
 }
 const panelArt = () => art('e sliding wall', 1300, H + 240, (c) => { // the right one, its inner edge at x = 0
-  c.drawImage(plate(1300, H + 240, (x, y) => 0.75 * Math.exp(-x / 620) + 0.2 * (1 - y / 1500) + 0.08, [[0, '#4a3f78'], [0.4, '#7d6a9e'], [0.75, '#c0a0b8'], [1, '#f0d4c8']], { grain: 0.3, seed: 137 }), 0, 0);
-  for (let i = 1; i < 6; i++) form(c, [[i * 210, 0], [i * 210 + 5, 0], [i * 210 + 5, H + 240], [i * 210, H + 240]], '#5a4a86');
+  c.drawImage(plate(1300, H + 240, (x, y) => 0.75 * Math.exp(-x / 620) + 0.2 * (1 - y / 1500) + 0.08, [[0, '#28225a'], [0.4, '#4c3d7c'], [0.75, '#8a6894'], [1, '#d9aea8']], { grain: 0.3, seed: 137 }), 0, 0);
+  for (let i = 1; i < 6; i++) form(c, [[i * 210, 0], [i * 210 + 5, 0], [i * 210 + 5, H + 240], [i * 210, H + 240]], '#2f2766');
   form(c, [[0, 0], [30, 0], [30, H + 240], [0, H + 240]], '#efd3c0', fade(0, 0, 32, 0, '#a07898', 0.7));
-  form(c, [[30, FLOOR + 96], [1300, FLOOR + 96], [1300, FLOOR + 130], [30, FLOOR + 130]], '#5a4a86', fade(30, 0, 700, 0, '#e8c4b8', 0.6));
+  form(c, [[30, FLOOR + 96], [1300, FLOOR + 96], [1300, FLOOR + 130], [30, FLOOR + 130]], '#2f2766', fade(30, 0, 700, 0, '#b98a9c', 0.6));
 }, 1);
 /** Two walls that leave the gap from left to right open, drawn over the page */
 export function walls(ctx, left, right) {
@@ -102,8 +102,8 @@ export function waitingRoom(c, t, { seated = () => 1, calm = 0, from = 0, to = C
 export function wallWords(ctx, two, twenty, struck) {
   if (two > 0) { type(ctx, '2', 318, 470 + 20 * (1 - two), { size: 420, align: 'center', color: '#fff3d8', a: two }); type(ctx, 'YEARS', 318, 580, { size: 64, font: 'sans', weight: 700, sp: 12, align: 'center', color: '#fff3d8', a: two }); }
   if (twenty > 0) {
-    type(ctx, '20', 1604, 470 + 20 * (1 - twenty), { size: 420, align: 'center', color: '#5a4684', a: twenty });
-    type(ctx, 'YEARS', 1604, 580, { size: 64, font: 'sans', weight: 700, sp: 12, align: 'center', color: '#5a4684', a: twenty });
+    type(ctx, '20', 1604, 470 + 20 * (1 - twenty), { size: 420, align: 'center', color: '#b7a0d0', a: twenty });
+    type(ctx, 'YEARS', 1604, 580, { size: 64, font: 'sans', weight: 700, sp: 12, align: 'center', color: '#b7a0d0', a: twenty });
     if (struck > 0) lineOf(ctx, [[1392, 420], [mix(1392, 1816, struck), mix(420, 268, struck)]], [[20, '#fff3d8', twenty]]);
   }
 }
@@ -112,7 +112,7 @@ export function wallWords(ctx, two, twenty, struck) {
 export const GAP = [960 - 330, 960 + 330]; // the door opening on the page
 const LEAVES = memo('e leaves', () => { const random = prng(29); return Array.from({ length: 46 }, () => [random(), random(), random(), random()]); });
 const outdoors = () => art('e outdoors', W + 240, H + 240, (c) => {
-  c.drawImage(plate(W + 240, H + 240, (x, y) => 0.25 + 0.75 * near(x - 120, y - 120, 1040, 420, 760, 0.9, 1.1), [[0, '#8a78b4'], [0.35, '#c8a4bc'], [0.7, '#f7cfa8'], [1, '#fff3d6']], { grain: 0.26, seed: 139 }), 0, 0);
+  c.drawImage(plate(W + 240, H + 240, (x, y) => 0.25 + 0.75 * near(x - 120, y - 120, 1040, 420, 760, 0.9, 1.1), [[0, '#5a4690'], [0.35, '#a87498'], [0.7, '#f0ae84'], [1, '#ffe0ac']], { grain: 0.26, seed: 139 }), 0, 0);
   c.translate(120, 120);
   form(c, smooth([[-120, 1200, 1], [-120, 800], [500, 760], [900, 800], [1500, 740], [2040, 790, 1], [2040, 1200, 1]]), '#b08aa8', fade(1100, 740, 900, 1000, '#ffe0b4', 0.7));
   form(c, [[-120, 900], [2040, 900], [2040, 1200], [-120, 1200]], '#8f7099', fade(1000, 900, 900, 1130, '#f7cfa8', 0.8));
@@ -150,7 +150,7 @@ export function doorLeaves(ctx, open) {
     const wide = 330 * (1 - open);
     const over = 60 * Math.sin((Math.PI / 2) * open);
     const leafShape = [[hinge, -20], [hinge - side * wide, -20 - over], [hinge - side * wide, H + 20 + over], [hinge, H + 20]];
-    body(ctx, leafShape, '#a88ab4', fade(hinge - side * wide, 0, hinge, 0, '#f0d4c8', 0.8), rim(leafShape, '#4a3f78', 12, 0.7, { fall: 1 }));
+    body(ctx, leafShape, '#6e5694', fade(hinge - side * wide, 0, hinge, 0, '#c795a0', 0.75), rim(leafShape, '#28225a', 12, 0.7, { fall: 1 }));
     if (wide > 60) body(ctx, circlePts(hinge - side * (wide - 40), 590, 17, 30), P.g3, fade(hinge, 570, hinge - side * wide, 610, P.g0, 0.7));
   }
 }
