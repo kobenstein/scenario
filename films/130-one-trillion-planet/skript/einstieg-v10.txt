@@ -2,7 +2,7 @@ Last summer, heat killed an estimated fifty thousand people in Europe's cities. 
 
 Heat doesn't look like a disaster. It looks like a bedroom with the curtains closed, and a night that won't cool down.
 
-Today, about sixty million people live in places with dangerous heat. On today's path, by the end of the century, it's around two billion. There, the year averages eighty-four degrees Fahrenheit or more, winter nights included.
+Today, very few people live in places with dangerous heat all year round. On today's path, by the end of the century, it could be two billion. Places where the heat hardly ever lets go.
 
 So I gave Claude, Astra and Gemini a trillion dollars a year, on paper, to keep the Earth a place we can live.
 
