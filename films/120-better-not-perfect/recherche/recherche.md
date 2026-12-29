@@ -94,3 +94,7 @@ livescience.com, decrypt.co/365897, goodmorningamerica.com (132473181), tomshard
 - **H8** SAFE, Open Secure AI Alliance, Entwurf 4.8.2026, über 120 Mitglieder, Beinahe-Vorfälle inbegriffen, laut Nvidia (Justin Boitano) nach dem Vorbild der NASA (Axios 11.8.2026; unite.ai). Kein Beleg für Mitgliedschaft von OpenAI, Anthropic, Google; vor der Vertonung prüfen.
 - **Clips C6, C7** Kelly, Big Think, bigthink.com/the-well/protopia. Wortlaut am Video prüfen.
 - Kelly, Substack 27.7.2026: „one person’s utopia will become another person’s prison“.
+- **H3b** Originalstudie (durham-repository.worktribe.com/OutputFile/1334113): Pille mit ewiger Jugend, Median 120 (Studie 1, 9 Länder); weniger als jeder Zehnte wählte volles Glück (Studie 1); Studie 2 in 27 Ländern mit ähnlichem Bild.
+- **H5b** NASA Callback 204 bestätigt: sechs Wochen vorher entging eine United-Mannschaft knapp, die eigenen Piloten wurden gewarnt, die FAA informiert, die anderen Linien nicht.
+- **H9** Basel: Heimschwimmen im Rhein mit Schwimmsack „Wickelfisch“ (basel.com, Business Insider). Singapur: Otter zurück in der Stadt, leben in Familien (National Geographic, sg101.gov.sg).
+- **H10** Schildkröte Jonathan, St. Helena, 194. Geburtstag im Dezember 2026, lebt (wtoc.com 14.12.2026).

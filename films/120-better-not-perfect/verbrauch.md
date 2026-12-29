@@ -27,3 +27,13 @@ Grenze: nie über 20 Euro pro Film, wenn möglich weniger (Lino 29.12.). Vor jed
 | Datum | Wofür | Kosten | Summe |
 |---|---|---|---|
 | 29.12. | Hörfassung v9 (Kokoro, läuft kostenlos im Container) | 0 € | 0 € |
+
+## Neustart 29.12. (Lino: „komplett neu, sodass es wirklich extrem fesselt“)
+| Schritt | Modell | Denkstufe | Tokens |
+|---|---|---|---|
+| Text v10 bis v14 (5 Texter) | Opus 5.6 | high | 540.309 |
+| Kritik Runde 1 bis 5 | Opus 5.6 | high | 620.231 |
+| Faktencheck v12 | Opus 5.6 | high | 160.423 |
+| Regel-Prüfung v15 | Opus 5.6 | high | 159.237 |
+
+fal-Kosten bleiben 0 €. Hörfassung v16 mit Kokoro im Container, kostenlos.
