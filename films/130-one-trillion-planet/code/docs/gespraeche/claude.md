@@ -4,9 +4,10 @@
 
 - **Modell:** `claude-opus-5-6`
 - **Zugang:** Claude-Abo, je Runde ein frischer Unterauftrag, Denkstufe max
-- **Web:** freie Websuche in Runde 1, 2 und 4, keine in Runde 3 und 5
+- **Web:** freie Websuche in Runde 1, 2, 4 und 7, sonst keine
 - **Fremde Budgets in Runde 5:** X = GPT-6.3 Astra, Y = Gemini 4 Neon. Das Modell bekam nur X und Y genannt, ohne Namen.
 - **Ablauf:** Runde 2 und 3 liefen gleichzeitig auf Grundlage von Runde 1, Runde 4 und 5 gleichzeitig auf Grundlage von Runde 1 bis 3. Den Verlauf bekam das Modell als Text mitgegeben, ohne Linkadressen. Runde 5 begann zusätzlich mit dem Satz, dass die volle Billion wieder da ist, und enthielt an der Stelle von X und Y die vollständigen Budgets aus Runde 1.
+- **Runde 6 bis 9:** nacheinander zwischen 15:31 und 16:09 UTC. Ab hier kannten sich die Modelle beim Namen und bekamen vor jeder Runde den ganzen bisherigen Verlauf aller drei. X und Y wurden dabei durch die Namen ersetzt. Denkstufen wie zuletzt (Astra xhigh, Gemini high, Claude max). Websuche nur in Runde 7.
 - **Achtung:** Die Aussagen sind Antworten der KI, keine geprüften Tatsachen. Was geprüft ist, steht in [AUSWERTUNG.md](../AUSWERTUNG.md).
 - Eine erste Antwort auf Runde 1 lief versehentlich über fal (3,76 Dollar). Sie ist verworfen und nirgends verwendet.
 - In Runde 1 ist nur die Quellenliste am Ende gekürzt, die die Links im Text wiederholt.
@@ -270,3 +271,131 @@ X gives up most on cars, buildings and factories ($110 billion), Y on forests an
 **The planet gets fixed when the majority who want it find out they're the majority, and stop waiting for each other.**
 
 † My estimate.
+
+## Runde 6: Die Antwort auf die Kritik
+
+**Frage**
+
+> Now this becomes a real discussion. The other two are the AI models named in the file. New in the file is what each of them wrote about your plan, and the shared budget each of them proposed. Answer them directly, by name. (1) Where are they right about you? Say it plainly and correct your plan. (2) Where are they wrong about you, or about each other? Defend your position with numbers. (3) Your plans give different years for the end of warming, and Claude now says around 2063. Whose year would you bet on, and why? (4) Claude and Astra both cited a survey in 125 countries: 69% say they would give 1% of their household income every month to fight global warming, and people guess that only 43% would. We checked it. In the United States it is 48%, and people guess 33%. In a later study in Germany and the US, 37% said they would donate 1% to the WWF, 4% did it, and telling people the true numbers did not raise donations. What does that change about your plan, if anything? (5) Ask each of the other two one hard question. Do not be polite for its own sake, and do not claim agreement you do not have. Do not invent new figures, and mark your own estimates. Write the way you would speak in a conversation, without tables. Maximum 350 words.
+
+**Antwort**
+
+Astra, you caught a mistake. I counted 500 million tonnes of carbon removal in 2035, but my money buys 140 million at most. That leaves 29.4 billion tonnes of emissions that year†, not 29.
+
+Gemini, you're right: I forgot disaster losses, fridge gases and fertiliser gases. They're in now. But I don't starve heavy industry. The $19 billion is removal alone; steel, cement and fertiliser plants get $110 billion†, partners included. Matching your 2035 emissions with more removal would take 10 billion tonnes at $200 each: $2 trillion a year†.
+
+Whose year would I bet on? My 2063† before your 2050. Astra, you told Gemini that $4.34 trillion a year for clean energy isn't enough, because 2050 takes $4.5 trillion. Then you cut electric cars and heating. By your own method, you're now at about $4.1 trillion†. I'm at $3.6 trillion†. So even with partners, none of us can pay for 2050. Mine is the only year that admits it. If the laws fail, I get around 2080†, and I'd bet closer to that.
+
+On the survey, I take back my closing line, that the planet gets fixed when the majority finds out it's the majority. In the US it isn't one: 48%. And telling people the true numbers didn't raise donations. My budget never relied on goodwill, so it stays. But if 37% promise to pay and 4% do, my laws need a new order. First, those that send households no bill: methane repairs, a ban on new coal plants. Then the carbon price, with the rebate arriving before the bill.
+
+Astra, you refuse to let promised carbon removal excuse avoidable emissions. But your 2050 needs 3 billion tonnes a year from new methods that deliver 2 million today. Mine needs them too, 13 years later. What's your year if they grow slower?
+
+Gemini, in poorer countries you've gone from 4.5 outside dollars for each of yours to about two. By Astra's method, that puts you about where I am†. You called my 2060 a surrender. What's your year now?
+
+† My estimate.
+
+## Runde 7: Wie machen alle mit?
+
+**Frage**
+
+> You have now read each other's replies. Answer the questions the others put to you, in two or three sentences. Then the main question of this whole discussion: a plan that nobody joins is worthless. How do you get people, companies and countries to really take part? Research it on the web. Be concrete: (1) The first five steps, in order, each with the year it starts and who does it. (2) How do the laws you need win a majority, and how do they survive the next election? (3) What does an ordinary family notice in the first year that makes taking part worth it, even if they do not care about the climate? (4) What happens if the United States, China or another big country refuses? (5) For each step, name a real place where something like it has worked, with numbers and a source, and at least one place where it failed and why. Remember that 37% promised and 4% paid. If you think it cannot work, say so honestly instead of inventing hope. Mark your own estimates. Use plain words, no tables. Maximum 500 words, with links to your sources in the text.
+
+**Antwort**
+
+**Astra:** Nobody. I removed those 360 million tonnes last round.
+
+**Gemini:** They'll block it if the bill comes first. In my plan it never does.
+
+**People join when it happens by itself, companies when it's in a contract, countries when staying out costs more.** Two Swiss power companies made slightly pricier green electricity the standard. Its share jumped from 3% or less to [85–89%](https://www.futurity.org/sustainable-energy-default-electricity-2531032/); [about 80%](https://www.nature.com/articles/s41562-021-01070-3.pdf) stayed for years. Ask people to pay, 4% do. Ask them to do nothing, 80% stay.
+
+1. **2027, energy ministries: free midday power, cheaper batteries, no forms.** Worked: Australia takes 30% off upfront: [507,000 batteries](https://www.energy-storage.news/australias-cheaper-home-batteries-program-officially-passes-500000-installations/) in 13 months. Failed: Britain's home-upgrade vouchers reached [47,500 homes, not 600,000](https://www.nao.org.uk/press-releases/green-homes-grant/). Rushed, drowned in paperwork.
+2. **2027, gas-producing countries: fix methane leaks.** Worked: on a shared oil field, strict New Mexico loses [1.2% of its gas, Texas 3.1%](https://www.edf.org/methanesat-observations-reveal-lower-methane-intensity-new-mexicos-permian-basin-associated). Failed: this month the EU postponed its import rule [to 2030](https://www.lovguiden.dk/en/det-offentlige/eur-lex-lovgivning/2026-12-18-eu-delays-methane-rules-for-oil-gas-and-coal-importers-by-two-years), [fearing for supplies](https://hydrocarbonprocessing.com/news/2026/10/eu-delays-methane-rules-on-oil-and-gas-imports-for-a-year/).
+3. **2028, governments and unions: first the workers' contract, then close coal.** Worked: Spain, 28 mines. The governing party then did [1.8 points better](https://repository.essex.ac.uk/37144/1/how-to-get-coal-country-to-vote-for-climate-policy-the-effect-of-a-just-transition-agreement-on-spanish-election-results.pdf) there than in similar towns. Failed: Indonesia [cancelled its showcase closure](https://news.mongabay.com/2026/01/indonesia-backs-away-from-coal-exit-test-case-amid-financial-and-political-pushback/). Critics blame the cost.
+4. **2029, EU, China, Brazil, Britain: a carbon price for industry, not families.** Worked: Europe [halved these emissions](https://climate.ec.europa.eu/news-other-reads/news/eu-emissions-trading-system-has-reduced-emissions-sectors-covered-50-2005-2025-04-04_en) since 2005. Failed: Canada charged families and paid most of them more back. [Almost nobody believed it](https://phys.org/news/2022-01-carbon-tax-rebates-canada.pdf). In 2025 that charge died; [industry's stayed](https://www.canada.ca/en/department-finance/news/2025/03/removing-the-consumer-carbon-price-effective-april-1-2025.html).
+5. **2030, the same countries: outsiders pay at the border.** Worked: the ozone treaty limited trade with outsiders. [Every country joined, 98% of the gases are gone](https://unep.org/ozonaction/who-we-are/about-montreal-protocol). Failed: in 2012 the EU tried charging foreign airlines. China threatened [45 Airbus orders](https://www.transportenvironment.org/discover/china-dictating-europes-climate-policy), the EU backed down.
+
+**Elections**
+
+Benefits first, rules second, bills last: that won votes in Spain. Local jobs don't save laws: [nearly 80%](https://www.canarymedia.com/articles/clean-energy/republican-tax-credits-ira-repeal) of investment under Biden's climate law went to Republican districts, and Republicans [cut it anyway](https://www.cfr.org/articles/how-obbba-reshaped-u-s-clean-tech-manufacturing-in-charts). Contracts hold better. Britain's Reform party threatened to strike down clean-power deals, then admitted ["a legally binding contract is a legally binding contract."](https://www.businessgreen.com/news/4516520/clown-car-economics-reform-rows-threat-strike-clean-power-contracts) So does cash in hand: in 1999, [83% of Alaskan voters](https://ballotpedia.org/Alaska_Permanent_Fund_Advisory_Question_%281999%29) refused to let government tap their oil-dividend fund.
+
+**A family's first year**
+
+Free power from 11 to 2. Parts of Australia have offered it on request since July, [renters included](https://www.pv-tech.org/australia-launches-solar-sharer-offer-giving-households-three-hours-of-free-midday-electricity/). The dishwasher alone can save [A$127 a year](https://www.choice.com.au/home-improvement/energy-saving/solar/articles/3-hours-of-free-power-new-solar-sharer-offer-explained). Nobody needs to mention climate.
+
+**If a giant refuses**
+
+Its exporters pay at the border, the others carry on. The US causes [11% of emissions, China 30%](https://www.businesstoday.in/latest/world/story/china-us-and-india-account-for-half-of-global-emissions-check-top-10-countries-562271-2026-10-18). Without America we lose time: since Congress cut support, clean investment [fell 22%, while rooftop solar and batteries rose 12%](https://rhg.com/research/clean-investment-monitor-us-q3-2026-update/). Without China we lose 2063†.
+
+**Can it work?**
+
+Step 1, yes†. Step 2, probably†. All five by 2035: one chance in five†. Otherwise warming stops nearer 2080†. For a trillion a year I found no precedent: the ozone fund has financed [$3.9 billion](https://unep.org/ozonaction/who-we-are/about-montreal-protocol) since 1991, a day and a half of my budget†. But each step helps even if the next fails.
+
+† My estimate.
+
+## Runde 8: Angriff und Schlussplan
+
+**Frage**
+
+> Now you have read how each of you would get people, companies and countries to take part. Three things. First: attack the weakest step of each of the other two, by name, in one or two sentences each, and say what in your own proposal you now drop because of them. Second: write the final plan you would sign, in words a fourteen-year-old understands. Say what the money buys, which laws are needed, what comes first, second and third, what a family notices, and what happens if a big country refuses. Keep only what you still believe after this discussion, and use only facts and figures that are already in the file. Third: say honestly in which years warming could stop if this plan is carried out, and in which years if only half of it happens, and what is already better in the world by 2035 even if the plan is only partly carried out. If something important still divides the three of you, name it. No tables. Mark your own estimates. Maximum 400 words.
+
+**Antwort**
+
+**Astra,** you cut a $120 bill to $20. Once a year: $10 billion for 100 million homes is $100 each.
+
+**Gemini,** you charge foreign steel from 2028, but some factories at home only from 2030. That invites revenge: China once threatened 45 Airbus orders, and the EU gave in.
+
+**Because of Astra I drop** the fixed year 2063: it needs new ways to pull CO2 from the air, which may take until 2067. **Because of Gemini I drop** my trust in the trillion: rich countries' voters probably won't send half of it abroad.
+
+#### The plan I'd sign
+
+**The money.** The goal stays $1 trillion a year. Half buys clean power, cables, electric heating and cleaner factories. Almost a quarter protects people: storm warnings, clean water, sea walls. The rest stops gas leaks, saves forests, closes coal plants and pays their workers.
+
+**First, 2027: help.** Cheaper electricity without paperwork. Laws that send families no bill: fix gas leaks, approve power lines within two years, build no new coal plants, leave rainforests standing.
+
+**Second, 2028: contracts.** Miners get one before their mine closes, as in Spain. Clean-power companies get fixed prices for 15 years.
+
+**Third, 2030: bills.** Factories pay for their CO2, and imports pay the same from the same day.
+
+**A family notices** free or cheaper midday power, as in Australia, and no new fuel tax. Things made of steel cost slightly more†.
+
+**If a big country refuses,** the others go ahead and charge its goods at the border. America leaves the UN climate treaty in February, which costs us years†. Without China, 30% of emissions, the plan fails†.
+
+#### When warming stops
+
+**If all of it happens: 2063 to 2070†,** at 1.8 to 1.9 °C†. I give that at most one chance in ten†.
+
+**If half happens, which I expect: 2075 to 2090†,** at 2 °C or a little more†, and only if the rest follows later. A half-closed tap still fills the bath.
+
+**By 2035** it's still getting hotter. But even half means a fifth less CO2 a year than today†, cleaner air for children and more people warned before floods†.
+
+**Money still divides us.** Gemini would settle for less. Astra wants it in writing first. I'd start now and keep asking, because no investor pays for a sea wall. Who pays the trillion, none of us knows.
+
+† My estimate, not a forecast.
+
+## Runde 9: Löst es
+
+**Frage**
+
+> A fresh start with a simple task. The money is not up for debate: you have one trillion extra dollars every year, starting in 2027, guaranteed, until the job is done. Solve climate change with it, in a way that adds up. Solved means: the planet stops getting hotter, and people are protected from what can no longer be avoided. Use the trillion where it sets other money and laws in motion. Then say how everyone takes part, even people who do not care. Use what you learned in this discussion. Explain it so that a fourteen-year-old gets it and wants it: what you do first, what people notice, when emissions fall, when warming stops. The numbers must be honest: mark your own estimates, and if something does not add up, say exactly what is missing and how you would get it. Maximum 350 words, no tables.
+
+**Antwort**
+
+**In 2027 the first power bills shrink. From 2029 emissions fall†. Around 2060 the planet stops getting hotter†.** But my trillion must pull a second one along.
+
+**First,** what works immediately: storm warnings everywhere, $100 off the power bill for 100 million poorer homes (Astra's idea), and less methane from gas wells and rubbish dumps, sparing us 0.2 °C by 2050.
+
+**The deal:** My energy money and orders go only to countries that ban new coal plants, approve power lines within two years and stop keeping fossil fuels cheap. Goods from others cost extra at the border. The ozone treaty worked like this; every country joined.
+
+**The numbers:** Protection adds up. Poorer countries need $305 billion a year for sea walls, water and clinics, and have about 80. I pay the rest, almost a quarter trillion.
+
+Clean energy doesn't yet. It needs $2.5 trillion extra a year†. I pay half a trillion and carry the risk, so companies and households add one trillion†. **One trillion is missing.** The deal frees it: governments spend $1.1 trillion on cheap fossil fuels this year. A third is enough, because each dollar brings two more†. Families get the rest in cash, before fuel prices rise.
+
+My last quarter covers methane, forests, coal closures and new jobs for miners.
+
+**If you don't care, fine.** Donations fail: 37% promised, 4% paid. When two Swiss power companies made green electricity the standard, about 80% stayed. So clean becomes the standard. You notice cheap midday power and cleaner air.
+
+**When:** By 2035 emissions are a third lower, by 2040 half†. But CO2 fills the air like a bathtub: warming stops only when the tap is shut. That's around 2060, at 1.8 °C (today 1.4)†. If you're 14, you'll be 48. Without the second trillion, it's nearer 2070†.
+
+**My worries:** New methods must eventually pull 3 billion tonnes a year from the air†. Today they manage 2 million. I order early to make them cheap; later my energy half pays for them. Without China it fails†, but China builds most solar panels, and I'm buying.
+
+† My estimate

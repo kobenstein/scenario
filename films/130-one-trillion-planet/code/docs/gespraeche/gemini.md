@@ -4,9 +4,10 @@
 
 - **Modell:** `google/gemini-4-neon`
 - **Zugang:** fal (OpenRouter), Denkstufe xhigh in Runde 1 und 2, high in Runde 3 bis 5
-- **Web:** Websuche in Runde 1, 2 und 4, ab Runde 2 begrenzt auf wenige kurze Treffer, keine in Runde 3 und 5
+- **Web:** Websuche in Runde 1, 2, 4 und 7, ab Runde 2 begrenzt auf wenige kurze Treffer, sonst keine
 - **Fremde Budgets in Runde 5:** X = Claude Opus 5.6, Y = GPT-6.3 Astra. Das Modell bekam nur X und Y genannt, ohne Namen.
 - **Ablauf:** Runde 2 und 3 liefen gleichzeitig auf Grundlage von Runde 1, Runde 4 und 5 gleichzeitig auf Grundlage von Runde 1 bis 3. Den Verlauf bekam das Modell als Text mitgegeben, ohne Linkadressen. Runde 5 begann zusätzlich mit dem Satz, dass die volle Billion wieder da ist, und enthielt an der Stelle von X und Y die vollständigen Budgets aus Runde 1.
+- **Runde 6 bis 9:** nacheinander zwischen 15:31 und 16:09 UTC. Ab hier kannten sich die Modelle beim Namen und bekamen vor jeder Runde den ganzen bisherigen Verlauf aller drei. X und Y wurden dabei durch die Namen ersetzt. Denkstufen wie zuletzt (Astra xhigh, Gemini high, Claude max). Websuche nur in Runde 7.
 - **Achtung:** Die Aussagen sind Antworten der KI, keine geprüften Tatsachen. Was geprüft ist, steht in [AUSWERTUNG.md](../AUSWERTUNG.md).
 - Der erste Versuch in Runde 3 (14:39 UTC, xhigh) brach am Längenlimit ohne Antworttext ab. Deshalb einmal wiederholt und ab da mit Denkstufe high.
 
@@ -221,3 +222,99 @@ Under my $1T/yr plan, warming peaks at **1.6–1.7°C** by 2050 and cools slowly
 I refuse to sign any budget that cuts **Line 4 (Non-CO₂)** below $50B or strips out F-gases and N₂O—dollar for dollar, it remains our fastest brake on warming and tipping points.
 
 The planet gets fixed when laws make clean energy default, rich nations fund debt-free resilience, and fossil workers get real bridges out.
+
+## Runde 6: Die Antwort auf die Kritik
+
+**Frage**
+
+> Now this becomes a real discussion. The other two are the AI models named in the file. New in the file is what each of them wrote about your plan, and the shared budget each of them proposed. Answer them directly, by name. (1) Where are they right about you? Say it plainly and correct your plan. (2) Where are they wrong about you, or about each other? Defend your position with numbers. (3) Your plans give different years for the end of warming, and Claude now says around 2063. Whose year would you bet on, and why? (4) Claude and Astra both cited a survey in 125 countries: 69% say they would give 1% of their household income every month to fight global warming, and people guess that only 43% would. We checked it. In the United States it is 48%, and people guess 33%. In a later study in Germany and the US, 37% said they would donate 1% to the WWF, 4% did it, and telling people the true numbers did not raise donations. What does that change about your plan, if anything? (5) Ask each of the other two one hard question. Do not be polite for its own sake, and do not claim agreement you do not have. Do not invent new figures, and mark your own estimates. Write the way you would speak in a conversation, without tables. Maximum 350 words.
+
+**Antwort**
+
+Astra, you caught a real error: starting in 2027 drops my 2026–2035 clean-energy average to $4.34 trillion, missing the IEA's $4.5 trillion target. Claude, you're right that mixing coal owners and miners in one pot lets owners out-lawyer workers, and that expecting three private dollars per public dollar in poorer nations was stretched. I'm fixing my plan: separating coal buyouts, cutting emerging-market leverage to roughly 2× (my estimate), and withdrawing my claim that this hits the IEA's ten-year benchmark.
+
+Where you're wrong: Claude, judging currency-hedged guarantees against Systemiq's 0.56× debt-heavy development-bank median is unfair. Convergence's 2026 data shows blended finance averaged $2.57 private per dollar, and Brazil's currency-hedged platform reached $5.00. Meanwhile, Astra caught your 2035 removal hole: 500 million tonnes at $200 costs $100 billion, yet your $19 billion plus $9 billion private buys at most 140 million. And Astra, your shared budget shrinks forests and farming to $55 billion, below the $61 billion tropical forest gap alone.
+
+On when warming stops, I'd bet on Claude's early 2060s, around 2060 to 2063 (my estimate), not 2050. Once I accept the $4.34 trillion late start, lower leverage, and four-year transformer waits, $1 trillion a year misses the 2050 pace.
+
+That donation study kills the hope that showing people they're in the majority unlocks action. When 37% promise 1% and 4% pay even after learning the real numbers, voluntary sacrifice fails. It forces my plan to adopt Claude's per-person carbon rebate, lean harder on legal defaults like car and boiler mandates, and stop assuming rich-country taxpayers will fund $1 trillion—over half sent abroad—unless tied to trade clubs and lower bills.
+
+Claude: if showing people the majority didn't move that 4%, why won't voters block the coal bans and carbon prices your 2063 path needs?
+
+Astra: after cutting $120 billion from electrification and admitting none of us proved our temperature path, are you dropping 2050 too, or where does the missing money come from?
+
+## Runde 7: Wie machen alle mit?
+
+**Frage**
+
+> You have now read each other's replies. Answer the questions the others put to you, in two or three sentences. Then the main question of this whole discussion: a plan that nobody joins is worthless. How do you get people, companies and countries to really take part? Research it on the web. Be concrete: (1) The first five steps, in order, each with the year it starts and who does it. (2) How do the laws you need win a majority, and how do they survive the next election? (3) What does an ordinary family notice in the first year that makes taking part worth it, even if they do not care about the climate? (4) What happens if the United States, China or another big country refuses? (5) For each step, name a real place where something like it has worked, with numbers and a source, and at least one place where it failed and why. Remember that 37% promised and 4% paid. If you think it cannot work, say so honestly instead of inventing hope. Mark your own estimates. Use plain words, no tables. Maximum 500 words, with links to your sources in the text.
+
+**Antwort**
+
+Claude, my honest year is now 2060–2063 (my estimate), and I misread your industrial spending. Astra, no: $360 billion left after grids cannot defend 2050, so I drop it too.
+
+When 37% promise to pay and 4% do, sacrifice fails. Honestly, rich voters will probably not send half of $1 trillion abroad yearly (my estimate). Participation works only through self-interest: cheaper bills, safe jobs, and trade access.
+
+**First five steps:**
+
+1. **2027, utilities and local governments cut bills:** Fund home or shared solar, batteries, and faster grid permits. Worked in [Australia](https://cleanenergycouncil.org.au/news-resources/op-ed-the-most-important-power-station-in-the-nation-is-on-our-rooftops): over 4 million homes save A$1,500–A$2,300 yearly, with [three free midday hours](https://cleanenergycouncil.org.au/news-resources/sun-powered-savings-new-scheme-cuts-bills-and-eases-pressure-on-the-grid) from July 2026.
+2. **2027, governments, unions, and development banks sign worker deals before coal closures:** Guarantee pensions, retraining, and new factories first. Worked in [Spain](https://www.tandfonline.com/doi/pdf/10.1080/14693062.2026.2715277): all 28 mines closed by 2019 using [€250 million](https://irpp.org/wp-content/uploads/2025/11/Spains-Just-Transition-Strategy.pdf) in union-backed aid. Failed in [South Africa](https://justenergytransition.co.za/wp-content/uploads/2026/11/JET-IP-Quarterly-Progress-Report-Q2-2026.pdf): blackout fears and donor disputes delayed three closures from 2027 to 2030.
+3. **2028, national regulators shift car taxes and mandate methane repairs:** Cut electric-car showroom prices and bill oil firms, not families, for leaks. Worked in [Norway](https://www.reuters.com/sustainability/climate-energy/norways-new-car-sales-were-96-electric-2025-2026-01-02/) (95.9% electric new cars in 2025). Stumbled in [Germany](https://www.iea.org/reports/global-ev-outlook-2026/trends-in-electric-cars) after sudden 2023 subsidy cuts, rebounding to 850,000 in 2025 once prices fell 6%.
+4. **2028, Europe, the UK, Japan, Brazil, and partners widen carbon border fees:** Tax dirty steel, cement, and fertilizer imports, recycling revenue into grids and poor-country currency insurance so exporters price carbon locally. Worked in [Europe](https://taxation-customs.ec.europa.eu/news/cbam-successfully-entered-force-1-january-2026-2026-01-14_en): border fees began January 2026, covering 1.66 million tonnes in six days.
+5. **2030, national parliaments price industrial carbon, never gas pumps:** Cap factory emissions quietly once clean options exist. Worked in [China](https://www.diva-portal.org/smash/get/diva2:2015722/FULLTEXT01.pdf), adding three heavy sectors (steel, cement, aluminium) to its carbon market in 2025. Failed in [Canada](https://www.cbc.ca/news/canada/edmonton/here-s-what-you-need-to-know-about-the-end-of-the-consumer-carbon-tax-1.7499058), which ended its fuel tax in 2025 despite 80% getting net cash back: drivers noticed pump hikes and missed quiet rebates ([UBC](https://news.ubc.ca/2025/06/why-carbon-taxes-fell-short-and-what-canada-should-do-next/)).
+
+**Winning votes and surviving elections:** Win majorities by cutting bills before rules bite, taxing factories instead of drivers, and signing coal-town deals first. Survive elections by creating voters who profit from keeping laws: solar households, factory towns, and exporters needing trade access.
+
+**Year-one family payoff:** Even ignoring climate, families get lower monthly power bills (10–25% with solar or midday discounts, my estimate), steadier cooling in heatwaves, cheaper electric cars, and cleaner air.
+
+**If a giant refuses:** Without the United States, a European-Asian-emerging club still cuts clean-tech costs and taxes dirty US exports, delaying net zero 5–10 years (my estimate). Without China, the plan breaks: its coal and industry push stabilization past 2070 and 2°C (my estimate).
+
+**Honest verdict:** A $1 trillion global fund probably cannot survive voters (my estimate). Smaller public seed money plus bill-cutting rules and trade clubs can, by making clean energy the cheaper default.
+
+## Runde 8: Angriff und Schlussplan
+
+**Frage**
+
+> Now you have read how each of you would get people, companies and countries to take part. Three things. First: attack the weakest step of each of the other two, by name, in one or two sentences each, and say what in your own proposal you now drop because of them. Second: write the final plan you would sign, in words a fourteen-year-old understands. Say what the money buys, which laws are needed, what comes first, second and third, what a family notices, and what happens if a big country refuses. Keep only what you still believe after this discussion, and use only facts and figures that are already in the file. Third: say honestly in which years warming could stop if this plan is carried out, and in which years if only half of it happens, and what is already better in the world by 2035 even if the plan is only partly carried out. If something important still divides the three of you, name it. No tables. Mark your own estimates. Maximum 400 words.
+
+**Antwort**
+
+**Critique and changes**
+Claude’s weakest step is asking gas-producing countries to fix methane leaks in 2027, when only 13% of UN alerts get answered and the EU just delayed its import rule to 2030 over supply fears. Astra’s weakest step is expecting government and opposition lawmakers to jointly write five-year spending laws by June 2027, when US Republicans cut Biden’s climate law despite nearly 80% of its investment going to their districts. Because of them, I drop betting on local factory jobs to save laws after elections, switching to binding contracts and automatic, no-form bill cuts.
+
+**My final plan**
+Rather than a $1 trillion global fund, countries redirect fossil subsidies ($1.1 trillion in 2026) plus smaller seed money (my est.) to buy power lines, batteries, clean power in poorer nations protected from currency crashes, early coal closures, methane, fridge, and fertilizer gas cuts, forest protection, debt-free flood walls and warnings, and worker pay and pensions. Laws ban new coal, cap power-line permits at two years, force leak repairs, ban forest-clearing imports, set clean car and heating rules, and make AI centers bring their own clean power, never taxing family fuel.
+
+First, cut power bills automatically with no forms (like Australia’s three free midday hours and upfront battery discounts) and sign binding worker pay and pension deals before closing coal. Second, enforce company rules and lock in long-term clean-power contracts that survive elections. Third, price factory pollution and charge dirty steel, cement, and fertilizer at the border, funding grids and poorer countries.
+
+Families notice lower monthly power bills, steadier cooling in heatwaves, cleaner air, and cheaper electric cars, without paperwork. If the US (11% of emissions) refuses, border fees hit its exports and warming stops 5–10 years later (my est.). If China (30%) refuses, the plan breaks, pushing the stop past 2070 and 2°C (my est.).
+
+**Honest outlook**
+Fully done, warming stops around 2060–2067, near 1.8°C (my est.). If half happens, it stops around 2080 or later, above 2°C (my est.). Even partly done, 2035 still brings cheaper electricity, cleaner air, slower near-term warming from methane cuts, and early warnings that cut disaster deaths sixfold. We still disagree on whether $1 trillion a year can be raised and how much private cash public money pulls into poorer nations.
+
+## Runde 9: Löst es
+
+**Frage**
+
+> A fresh start with a simple task. The money is not up for debate: you have one trillion extra dollars every year, starting in 2027, guaranteed, until the job is done. Solve climate change with it, in a way that adds up. Solved means: the planet stops getting hotter, and people are protected from what can no longer be avoided. Use the trillion where it sets other money and laws in motion. Then say how everyone takes part, even people who do not care. Use what you learned in this discussion. Explain it so that a fourteen-year-old gets it and wants it: what you do first, what people notice, when emissions fall, when warming stops. The numbers must be honest: mark your own estimates, and if something does not add up, say exactly what is missing and how you would get it. Maximum 350 words, no tables.
+
+**Antwort**
+
+A guaranteed $1 trillion a year from 2027 won’t fix climate change alone. It’s the spark that pulls in outside money and locks in smarter rules.
+
+**Where the $1,000 billion goes each year:**
+- **$460 billion** for clean energy: power lines, giant batteries, solar and wind in poorer nations (with currency-crash insurance), insulation, electric buses, and cleaner steel and cement. That pulls in roughly $920 billion from investors (est.).
+- **$50 billion** strictly to buy and close coal plants early.
+- **$50 billion** to plug methane, fridge, and fertilizer leaks—our fastest brake on warming.
+- **$100 billion** to protect rainforests ($70B) and kickstart carbon-removal tech ($30B).
+- **$260 billion** in debt-free grants for flood walls, storm warnings, cooling, and disaster recovery.
+- **$80 billion** for fossil-fuel workers: signed paychecks, pensions, and replacement factories *before* closures begin.
+
+**What doesn’t add up, and how we get it:**
+Adding our $1.38 trillion (est.) to today’s $2.2 trillion reaches ~$3.6 trillion yearly (est.)—at least **$900 billion a year short** (est.) of the $4.5 trillion pace needed for 2050. Removing leftover CO2 later costs another ~$600 billion yearly (est.). Laws close both gaps: redirect the $1.1 trillion governments spend making fossil fuels cheaper, ban new coal, approve power lines in two years, force AI data centers to bring clean power, charge polluting factories (plus matching imports the same day), and require remaining polluters to pay for carbon removal.
+
+**How everyone joins, even if they don’t care:**
+Guilt fails. Never tax gas pumps, skip paperwork, and make clean energy the cheaper automatic default.
+
+**First moves and timeline:**
+In 2027, we cut electric bills automatically (free midday solar hours, instant battery discounts), sign 15-year power contracts, and lock in worker deals. Families notice lower bills, steady cooling in heatwaves, cleaner air, and earlier storm warnings. Emissions fall roughly 30% by 2035 (est.). Warming stops around **2060–2067 at ~1.8°C** (est.), while ongoing grants protect people from locked-in damage.
