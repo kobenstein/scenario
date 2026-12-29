@@ -36,17 +36,6 @@ node ../../../bausatz/render.mjs --snap all --sheet sheet.jpg # every picture on
 Then fill in the three documents in `code/docs/`: `MOTION.md` (the plan), `BAUBRIEF.md` (the brief for every build agent) and `motion-kritik.md` (written by the
 critic, who judges by [`bausatz/PRUEFPUNKTE.md`](../../bausatz/PRUEFPUNKTE.md) and the reference pictures in [`bausatz/referenz/`](../../bausatz/referenz/)).
 
-Voice-over and final render only start once the model lock clears them. It reads the real session log and checks that script and animation code were written with
-the model and effort named in `regeln/modell.json`. The full rule is in `regeln/REGELN.md` §10.
-
-```bash
-python3 tools/modell_sperre.py --film films/NN-your-title --schritt stimme --text skript/vo-vN.txt    # before every voice-over
-python3 tools/modell_sperre.py --film films/NN-your-title --schritt render --einstieg code/film.mjs   # after every section and before the final render
-```
-
-Commit the `modell-nachweis.json` it writes into the film's folder. With that file, unchanged code is cleared at once, also on GitHub's machines.
-The renderer of the kit asks the lock by itself; previews stay free.
-
 The final render runs on up to 20 of GitHub's machines at once, then one command burns in the subtitles and checks the master. Commands and details:
 [`bausatz/README.md`, “Endrender und Master”](../../bausatz/README.md#endrender-und-master).
 
