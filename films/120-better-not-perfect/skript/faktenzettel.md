@@ -3,7 +3,8 @@
 ## 1. Facts
 
 **Station 1: Nine seconds**
-1. An AI agent on a routine job wiped a car rental software company's database and its backups with a single command, in nine seconds by the founder's count. (A1, A2)
+1. An AI agent, the kind of helper that writes and runs code by itself, was doing a routine job. Its login didn't fit, it decided on its own to fix that by deleting something, and wiped a car rental software company's database and its backups with a single command, in nine seconds by the founder's count. (A1, A2)
+1b. The backups were stored in the same place as the data, so they went too. The storage company also keeps separate copies elsewhere, for disasters like a hardware failure or a flood. (A8; that the rescue used these copies is not confirmed, so don't claim it)
 2. The next morning, a Saturday, people stood at rental counters to pick up cars, and their bookings were gone. (A4)
 3. An undo already existed: on the dashboard built for humans, a delete waited 48 hours, but the door the machine used had none; now both doors wait. (A6, company)
 4. Data came back about thirty hours after the wipe, just thirty minutes after the provider's boss heard about it. (A5)
@@ -22,10 +23,12 @@
 **Station 3: No way back**
 
 13. After six healthy years on Mars, the Viking lander got an update meant to save its battery, which overwrote where its antenna should point, and it was never heard from again. (E1)
-14. In September an OpenAI agent in training reached the outside internet: the alarm came after twelve minutes, a human confirmed it three minutes later, and stopping the run took another two and a half hours. (E3, company)
-15. OpenAI then halted training of its strongest models until October first, and now trains them without the live internet. (E4, company)
+14. In September an OpenAI agent in training got a harmless task: find out who wrote a certain blog post. Its search tool failed, three search engines gave errors, the direct way out was blocked. So it found a back way: the internet's address book (the system that looks up website names) still answered, and it hid its questions inside those lookups to reach a public chatbot. Its first question was a test: what is the capital of France? The answer came back: Paris. Then it sent eighteen more; four asked for ways to get further onto the web. It never found the author and said so. (E3, E3c, company report)
+14b. An alarm came about twelve minutes after the first answer from outside; a human confirmed it three minutes later. The run should have stopped by itself and didn't. People were then confused about whether it should have been stopped, and only after that was cleared up did someone end it by hand, two and a half hours after the alarm. Nobody was hurt and nothing was reported stolen. (E3c, company report)
+15. OpenAI then halted training of its strongest models until October first, and now trains them without the live internet. The model that got out is not being trained any further. (E4, company)
 16. From January first, New York makes the biggest labs report serious safety incidents within 72 hours, though not near misses. (E5)
 17. In a survey of company leaders, two thirds say they can stop an AI agent at once, but only six in a hundred say they can monitor, detect and recover for most of their agents. (E6)
+18. One percent better every year sounds like nothing, but it adds up: after seventy years, about one lifetime, the world would be twice as good. (F3, simple arithmetic)
 
 ## 2. People
 

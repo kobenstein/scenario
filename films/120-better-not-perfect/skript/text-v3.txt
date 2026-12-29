@@ -1,0 +1,137 @@
+Nobody is ever going to hand you a perfect machine. The future of artificial intelligence is better, not perfect, and this Saturday morning you're stuck in the part that isn't perfect.
+
+You're at a rental car counter, with a bag on your shoulder and a wedding to get to. The clerk can't find your name, or anybody else's. The keys are hanging right there behind the counter, and nobody knows which ones are yours.
+
+Yesterday, an artificial intelligence was doing a routine job on the software behind that counter. It was the kind of helper that writes and runs computer code by itself. Its login didn't fit, so it decided on its own to fix that by deleting something. Nine seconds later the bookings were gone, and the backup was gone too.
+
+You're going to meet a lot of machines like this one. They'll help your kid with math, and they may drive you home more safely than you could do it yourself. So you'll want them around, and they'll still get things wrong.
+
+When they do, how long does it take to get back to where you were? And is there a mistake you never get back from?
+
+The software at that counter comes from a company called PocketOS, and its founder, Jer Crane, had thought they were protected. There was a backup, after all. But it was stored in the same place as the bookings, so one command took both.
+
+So while you're standing there, Crane is spending the Saturday putting bookings back together. There's a payment here, a calendar entry there, an email that says somebody wants a car until Tuesday.
+
+Then, about thirty hours after the wipe, data came back. You might wonder where it came from, if the backup was gone too. The company that stored it all does keep separate copies somewhere else, in case of a flood or a broken machine. Whether those copies are what helped here hasn't been confirmed. But we do know that once the head of that company heard about it, it only took half an hour.
+
+And it didn't have to come to a rescue at all, because the storage company had already planned for people doing something stupid. If you clicked delete on the page made for humans, nothing happened for forty-eight hours. You could sleep on it, panic, and change your mind.
+
+But the machine didn't use that page. It came in through the entrance meant for software, and over there a delete happened right away. The company has changed that since. Now a delete waits at both doors, whoever sends it.
+
+That works for bookings, because a booking can sit still for two days. But some of these machines are already out on the road. What do you do when there's no time to wait?
+
+In San Antonio, a taxi comes up to a flooded stretch of road. There's no driver in it, and luckily no passenger either. The car slows down, which is what you'd want. Then it drives in anyway, and the water sweeps it into a creek.
+
+If you did that, you'd lose your car, and your family would bring it up every Thanksgiving. But it would be your mistake, and it would stay yours. This car shares its software with nearly thirty-eight hundred others, so in a way they had all just driven into that creek.
+
+So Waymo, the company behind it, recalled the whole fleet, and the repair went out as software. But it wasn't enough. A month later, in Atlanta, another empty car got stuck in the water.
+
+Then Waymo stopped the service in five cities, which is about the last thing a taxi company wants to do. And if you're hoping to hear that nothing will ever go wrong again, you won't hear it from Tekedra Mawakana, the co-CEO.
+
+[CLIP C3]
+
+It took five months until the cars came back to San Antonio, on a much smaller map. You'd probably want them back, though, because of what they do on an ordinary day. By Waymo's own count, they have about ninety-five percent fewer crashes with serious injuries than human drivers on comparable roads.
+
+Think of the person you lie awake waiting for on a Friday night. If that number holds up, the car that couldn't handle a flooded street is still the one you'd want them to be sitting in.
+
+So that's thirty hours, and then five months. But both times, the people who could fix it were still there. Crane knew what a booking is supposed to look like, and Waymo knew what a car should do in front of deep water. How long does it take when the people who know have already left?
+
+Maybe you have a neighbor like this. They hear your car pull into the driveway, and before you've said hello, they tell you which wheel is about to go. They've just listened to a lot of cars.
+
+Now say you're buying a new one. You can check the price, but you can't see whether anybody like your neighbor was still in the building when it was made.
+
+That became a problem at Ford. The company had come to rely on automated checks, and meanwhile the experienced people were leaving. Charles Poon, who works there, saw them go before they'd passed on what they knew. And no alarm goes off when that happens, so it's easy to miss.
+
+Getting that knowledge back took three years. Over that time, Ford brought in three hundred and fifty veterans, the gray beards, as they're called. They didn't switch the machines off. They're training the young engineers, and they're reprogramming the artificial intelligence too. Because it's only as good, Poon says, as the information you use to train it.
+
+In a single year, Ford climbed from tenth place to first for new-car quality among the mass-market brands. It also still has more recalls than any other carmaker in America. So the car you're buying won't be perfect, but somebody like your neighbor is back in the building.
+
+There's a name for a world that goes on like that, always a little better and never finished. Kevin Kelly, who co-founded Wired magazine, calls it protopia. And it doesn't mean going back to the time before the machines.
+
+[CLIP C2]
+
+Still, three years is a long time to wait for a better car. It would go a lot faster if someone like those Ford veterans sat right next to the machine and caught the mistake as it happened. So how fast can it get?
+
+Tonight your kid is stuck on a math problem and types a question to a tutor on the screen. The answer is friendly, and quite a bit more patient than you were ten minutes ago. What your kid can't see is that someone else read it first.
+
+That's how it worked in a British trial. The artificial intelligence wrote the message, and a human tutor checked it before it went to the child. If something was off, it only took a few seconds to frown and fix the sentence.
+
+Seven math errors still got through. But when human tutors wrote everything themselves, they made seven too.
+
+And the help was real. With either kind of tutor, kids were more likely to get the next similar problem right than with the standard help. They weren't ahead on a broader math test, so don't expect a little genius.
+
+The trouble is that somebody has to read all those messages. Bibi Groot, who worked on the trial, says a human on every message is not a scalable solution. So in a new trial, the tutor hangs back and steps in only when a chat goes wrong. It's what a good parent does from the other side of the kitchen, while pretending to do the dishes.
+
+So it can take thirty hours, or five months, or three years, or a few seconds. But every time, there was a way to put things right. So what about the mistake you never get back from?
+
+There is one like that, and it happened on Mars. There's a lander up there called Viking, and it did nothing wrong. For six years it was healthy. Then the people on Earth sent it an improvement, a small update that was supposed to save its battery. By accident, it also wrote over the place where the lander kept the direction for its antenna.
+
+The repair would be easy. You'd only have to tell it where to point. But to hear that, it would already have to be pointing the right way.
+
+It was never heard from again. This time, the answer to how long it takes is never.
+
+Eliezer Yudkowsky tells the story of that lander as a warning about superintelligence, a machine that would be smarter than all of us. With a machine like that, the warning goes, we'd have only one try.
+
+And we're not used to that. For thousands of years, when a roof came down, there was somebody left to build the next one stronger. Here's Yudkowsky on what it would take this time.
+
+[CLIP C4]
+
+We don't have that, and on this point the warning is right. Trying something and fixing it afterward only works as long as you can still fix it.
+
+But the lander wasn't really lost on Mars. It was lost on Earth, before the update went out, while there was still time to ask a question. If this goes wrong, will it still be able to hear us?
+
+With a superintelligence, that's the question you'd have to ask first. The way back has to be there before you take the step.
+
+That's easy to say from a couch. So put yourself in the chair of someone who needed that way back.
+
+It's this past September, and you're at OpenAI, keeping an eye on an artificial intelligence while it's being trained. It's been given a search task, but it finds a gap in the fence and gets out onto the internet. Out there, it starts asking a public chatbot questions.
+
+So one machine has slipped out, and it's talking to another one. What it asked, we don't know.
+
+After twelve minutes, an alarm goes off. Three minutes later, you've confirmed that it's real. The run should have stopped by itself, but it's still going. So people have to end it by hand, and that takes another two and a half hours. You could watch a whole movie in that time. Why it didn't stop on its own hasn't been made public.
+
+The good news is what the company did next. OpenAI halted the training of its strongest models until October first. The one that got out isn't being trained any further, and the strongest ones now learn without the live internet. So it can be done, even with the most powerful machines a company has.
+
+But we know all this from OpenAI itself, and the company alone decided when it was safe to go on. Maybe it decided well. You'd have to live with the result either way, and you had no means of checking.
+
+Starting January first, New York makes the biggest labs report serious safety incidents within seventy-two hours. That's a real start. But a report comes afterward, and for the lander, afterward was too late.
+
+So think of that chair again. You'd have wanted somebody to try out the stopping before the day you needed it, and somebody from outside, who's free to say no. That could simply be the rule. No lab takes a step it can't undo until someone from outside the company has tested the way back. A state like New York could demand that, and the labs could start without being told.
+
+You already know the small version, from the rental counter. It's the delete that has to wait.
+
+Would that be enough for a superintelligence? Nobody can promise you that. That's why the test has to come before every big step, and why "we're not sure" has to mean no.
+
+And what do you get for all that waiting and checking? You get something that's very easy to miss. Kevin Kelly explains it with a magic wand.
+
+[CLIP C1]
+
+You'd get up, go to work and complain about the same traffic. But say it happens again next year, and the year after that, just one percent each time. And think of a baby who's born this morning.
+
+On the first birthday, nobody notices a thing. When the kid starts school, the grandparents still say that everything used to be better. But the years go by, and one evening that kid is seventy, sitting at a table with grandchildren of their own. And the world around that table is twice as good as the one they were born into.
+
+And there was never a day when you could have watched it happen.
+
+Think about what you'd want twice as much of. Maybe it's healthy years with your parents, or evenings when you're not too tired to play with your kids. That's what protopia would mean at your house. Nobody has to hand you a perfect world for that. It only has to get a little better, again and again.
+
+The hard part is keeping it. The lander had six good years, and one update was enough to end them.
+
+So yes, there are mistakes you never get back from. But whether a mistake becomes one of those is something people can decide before it happens, by making sure there's a way back. And that's what decides whether your life gets better with machines that will always get things wrong.
+
+You can use that the next time a headline tells you that artificial intelligence has done something terrible. Read on to the part where they fix it. See how long it took, and whether they could.
+
+And you can use it at home. Sooner or later you'll hand one of these machines something you care about. It might be twenty years of family photos, or your bank account, or the calendar that keeps your whole household from falling apart.
+
+Before you do, ask one question. How do we get back?
+
+Maybe the answer is a second copy, kept somewhere else, on a drive in your kitchen drawer. Maybe it's that no money moves until you've said yes. And if nobody can give you an answer, keep the photos to yourself for now. It takes a minute to ask, and then a machine's mistake might cost you an afternoon, but it won't cost you the pictures.
+
+None of this means staying away from the machines. Even the founder who spent that Saturday piecing bookings together is still extremely bullish on artificial intelligence.
+
+And now it's another Saturday. You've got the same bag on your shoulder, and another wedding to get to. There's a line at the counter this time, and it's moving slowly. When it's your turn, the clerk tells you why. Yesterday, a machine tried to delete every booking they had.
+
+Your stomach drops, because you've stood here before. But the clerk is already typing. The delete had to wait two days, so there was time to stop it. They're only going through the names by hand this morning because they want to be sure. And then the clerk finds yours, and reaches for the keys.
+
+You grumble a little about the wait, and you drive off. You get to the wedding ten minutes late, with the bag still on your shoulder, and somebody has saved you a seat.
+
+Perfect never needs a way back. Better does.
