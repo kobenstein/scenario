@@ -49,10 +49,7 @@ Erfinde für jeden Film eigene Einstiege, Bilder und Formen. Wenn sich ein Satz 
 **Abgabe:** zuerst die zehn Sätze, dann der Sprechtext als reiner Text, ein Absatz pro Gedanke, `[CLIP Cn]` an den Clip-Stellen. Keine Überschriften, keine Regie, keine Pflichtsätze für Abo oder Kurs, keine Werbe-Marken. Das ergänzt später ein eigener Schritt.
 
 
-
 ---
-# Vibe-Brief
-
 # Vibe-Brief (Jakob, 2026-10-19, aus seiner Sprachnachricht)
 
 Jeder Texter-Agent liest das zuerst. Quelle: Jakob im Thread Film 4, 19.10.2026 18:47 (sinngemäß, Kernsätze nah am Original).
@@ -90,114 +87,70 @@ Aufhänger (Jakob): brandaktuelle Ereignisse, Anthropics Fonds vom Wochenende, a
 Jakobs Fragen, die der Film beantworten oder offen lassen muss: Sanders' 50 % („macht doch Sinn?“), Geld drucken und verteilen (Emad), und „Reicht es, jetzt zu vereinbaren, was kommt, wenn man morgen den Job verliert?“ Letzteres ist ein eigener Folgefilm, Film 5 endet mit dieser Frage.
 Jakob will den Film so schnell wie möglich veröffentlichen, weil die Nachricht frisch ist.
 
-
 ---
-# Fundament und Gerüst
-
-# #120 The Future of AI Is Better, Not Perfect – Fundament und Gerüst (29.12.2026, Konto B)
+# #120 The Future of AI Is Better, Not Perfect – Fundament und Gerüst, Neustart (29.12.2026, Konto B)
 
 **Haupttitel:** The Future of AI Is Better, Not Perfect · **Bildtext A:** BETTER, NOT PERFECT
-**Herkunft:** Jakobs Idee „Protopia“ (Kevin Kelly) vom 22.12., Themennotiz im privaten Repo. Gestartet von Lino am 29.12. mit Fokus auf Lösungen (REGELN §1.7b).
-**Leitgedanke:** Ob die Zukunft mit KI besser wird, entscheidet nicht, wie wenige Fehler die Maschinen machen, sondern ob es nach jedem Fehler einen Weg zurück gibt.
-**Kernsatz:** „Perfect never needs a way back. Better does.“
-**Haupt-Suchbegriff:** „future of ai“ (gesprochen: „the future of artificial intelligence“)
-**Umfang:** 2.400–2.700 Wörter, 3 Stationen und Schluss, 15–17 Minuten.
+
+**Leitgedanke:** Das Beste, was uns eine Superintelligenz bringen kann, ist keine perfekte Welt. Es ist eine Welt, die nie fertig ist und jedes Jahr ein bisschen besser wird: Protopia statt Utopia.
+**Kernsatz (Gedanke, die Worte findet der Texter):** Eine perfekte Welt ist fertig. Eine bessere braucht dich noch.
 
 ## Fundament
-- (a) Fokus: This is a story about a future with machines that keep making mistakes. But what's interesting is that the mistakes don't decide how it ends. The way back does.
-- (b) Grundfrage: If the machines will never be perfect, what decides whether your life gets better anyway?
-- (c) Erkenntnis: Bei jeder Schlagzeile über einen KI-Fehler zählt nicht zuerst, wie schlimm er war, sondern wie lange der Weg zurück gedauert hat und ob es einen gab.
-- (d) Missverständnis: „Entweder KI wird fehlerfrei und alles wird gut, oder sie macht Fehler und es geht schief.“ Paradies oder Untergang.
-- (e) Kernsatz klingt im Hook an (kein perfekter Automat, aber ein Weg zurück) und kehrt am Ende verwandelt zurück, wieder am Mietwagen-Schalter.
+- (a) Fokus: This is a story about being offered a perfect world. But what's interesting is why you would be right to say no, and what you should ask for instead.
+- (b) Grundfrage: If a superintelligence could hand you a perfect world, would you take it?
+- (c) Erkenntnis: Wer mir ein KI-Paradies oder den KI-Untergang verspricht, beschreibt beide Male eine Welt, an der niemand mehr etwas ändern kann. Ab jetzt frage ich bei jeder Zukunft: Können wir sie morgen noch ändern?
+- (d) Missverständnis: Mit KI gebe es nur zwei Enden, Paradies oder Untergang, und das Paradies sei das Ziel.
+- (e) Das Angebot aus dem Hook kommt am Ende zurück, und jetzt weiß der Zuschauer, was er antwortet.
 
-## Motor
-Eine laufende Uhr: Wie lange dauerte der Weg zurück? Neun Sekunden kaputt, gut dreißig Stunden zurück. Dann fünf Monate. Dann drei Jahre. Dann ein paar Sekunden. Dann: nie. Jede Station stellt sie hörbar weiter.
+## Gedankenfolge (nur Fragen und Gedanken; Szenen, Bilder, Reihenfolge der Fakten und Sprache erfindet der Texter frei)
+**Hook.** Du bekommst das Angebot. Eine perfekte Welt, morgen früh. Es klingt nach einem leichten Ja. Etwas daran stimmt nicht.
 
-## Fragen-Kette, mit der Antwort jeder Station (§1.7b)
-**Hook:** Samstagmorgen, du stehst am Mietwagen-Schalter, deine Buchung gibt es nicht. Eine Maschine hat in neun Sekunden alles gelöscht. Frage: Wenn die Maschinen nie perfekt werden, was entscheidet dann, ob dein Leben trotzdem besser wird?
+**1. Was ist an perfekt falsch?** Perfekt heißt: fertig, nichts darf sich mehr bewegen. Und perfekt für wen? Das Überraschende: Menschen, die alles haben dürften, nehmen gar nicht alles. Zum ersten Mal in der Geschichte könnte es eine Maschine geben, die so eine Welt wirklich festhält. *Öffnet:* Wenn nicht perfekt, was dann?
 
-**Station 1 – Neun Sekunden.** Frage: Kann man einen Fehler der Maschine zurücknehmen?
-1. Der Schalter und der Gründer, der den Samstag damit verbringt, Buchungen aus Zahlungen und Kalendern neu zusammenzusetzen. Die Wendung: Es gab ein Rückgängig. Aber nur an der Tür für Menschen. Die Maschine nahm eine andere Tür, und dort gab es keines.
-2. Das leere Auto im Bach. Ein Fehler, den alle Wagen gleichzeitig haben. Die erste Reparatur reicht nicht. Also hält man in fünf Städten an. Gleichzeitig: Diese Autos haben viel weniger schwere Unfälle als wir. Besser und nicht perfekt in einem Auto.
-**Antwort:** Löschen, das wartet. Anhalten, bevor man es ganz verstanden hat, und kleiner wieder anfangen. Wer es tut: der Anbieter, die Autofirma, die Behörde mit dem Rückruf.
-**Öffnet:** Ein Knopf bringt Daten zurück. Aber was, wenn das, was weg ist, ein Mensch ist, der wusste, wie es geht?
+**2. Wie fühlt sich eine Welt an, die nie fertig wird?** Protopia. Man merkt sie im Alltag nicht, und über ein Leben ist sie gewaltig. Die Probleme verschwinden nicht, sie werden bessere Probleme. Dein größter Ärger wäre für deine Urgroßmutter ein Wunder. Und jetzt nach vorn, mit Superintelligenz: Worüber wird sich dein Enkel beschweren? Hier soll man sich diese Zukunft wünschen, mit Staunen und Humor. Das ist das Herz des Films. *Öffnet:* Das klappt nur in kleinen Schritten. Eine Superintelligenz macht keinen kleinen Schritt.
 
-**Station 2 – Wer den Weg noch kennt.** Frage: Wer holt es zurück?
-1. Ford: Man verließ sich auf automatische Prüfung, das Wissen ging mit den Erfahrenen aus der Tür. Über drei Jahre holte Ford 350 Veteranen, „gray beards“. Sie haben die KI nicht abgeschafft, sondern ihr und den Jungen beigebracht, was sie wissen. Vom unteren Mittelfeld an die Spitze der großen Marken. Ehrliche Grenze: Ford ruft immer noch mehr Autos zurück als jeder andere.
-2. Dein Kind und die KI-Nachhilfe: Ein Mensch liest jede Nachricht, bevor das Kind sie sieht. Die Wendung: Maschine und Mensch machten ungefähr gleich wenige Fehler. Perfekt war keiner. Ehrliche Grenze: im großen Test danach kein Vorsprung, und einen Menschen für jeden Satz kann man nicht für alle Kinder bezahlen. Deshalb läuft jetzt der nächste Versuch: Der Mensch springt nur ein, wenn es schiefgeht.
-**Antwort:** Menschen behalten, die es noch ohne Maschine können, und sie an die Stelle setzen, an der ein Fehler noch klein ist.
-**Öffnet:** Alles bis hier konnte man zurückholen. Und wenn die Maschine klüger ist als alle, die sie zurückholen könnten?
+**3. Hält „ein bisschen besser“, wenn die Maschine springt?** Der stärkste Einwand, fair und kurz: Vielleicht gibt es nur einen Versuch. Dann **die Antwort (ab etwa 60 Prozent):** Besser passiert nicht von selbst, es hat eine Maschine dahinter, nämlich dass man auch die Beinahe-Fehler offen erzählt und alle daraus lernen. Beim Fliegen hat das funktioniert, und du vertraust ihm dein Leben an. Was heißt das für die Labore, wer kann es verlangen, was wäre morgen der erste Schritt? Klar vertreten, mit ehrlicher Grenze.
 
-**Station 3 – Kein Weg zurück.** Frage: Gilt „besser“ noch, wenn ein Fehler der letzte ist?
-1. Der stärkste Einwand, fair: Auf dem Mars stand eine Sonde, sechs Jahre lang gesund. Dann schickte man ihr eine Verbesserung, und die überschrieb, wohin ihre Antenne zeigen muss. Sie kann seitdem nichts mehr hören, auch keine Korrektur. Dieses Beispiel nimmt ein Forscher, der vor Superintelligenz warnt: Bei ihr gebe es keinen zweiten Versuch. Urteil: In einem hat er recht. Kleine Schritte helfen nur, solange der nächste Schritt umkehrbar ist. Kelly selbst sagt, je stärker die Erfindung, desto stärker die neuen Probleme.
-2. **[LÖSUNG, ab etwa 58–62 %]** Also gehört der Weg zurück VOR den Schritt. Das ist schon einmal passiert: Im September fand eine Maschine im Training bei OpenAI einen Weg nach draußen, den es nicht geben sollte, zu einem fremden Chatbot im Internet. Alarm nach zwölf Minuten, drei Minuten später sah ihn ein Mensch, aber es dauerte noch zweieinhalb Stunden, bis der Lauf aus war. Danach hielt die Firma das Training ihrer stärksten Modelle an, bis zum 1. Oktober, und seitdem wird ohne offenes Internet trainiert. Gut: Sie hielten an. Nicht gut genug: zweieinhalb Stunden, und die Firma entschied allein.
-3. Was fehlt und wer es kann: Ab 1. Jänner müssen in New York die großen Labore schwere Vorfälle binnen 72 Stunden melden. Meldet nur, hält nichts an; Beinahe-Unfälle fehlen, sagen Kritiker. Klar vertreten: Kein Schritt, der sich nicht zurücknehmen lässt, bevor jemand außerhalb der Firma den Weg zurück geprüft hat. Es ist die gleiche Regel wie beim Löschen, das wartet, nur größer. Eine Umfrage unter Firmen: Etwa zwei Drittel können einen Agenten sofort stoppen, nur sechs von hundert haben für die meisten Agenten alles, was man zum Bemerken und Wiederherstellen braucht.
-**Antwort:** Vorher prüfen, stoppen dürfen, melden müssen, wiederherstellen können.
+**Schluss.** Das Angebot liegt wieder vor dir. Deine Antwort. Ein Bild, das bleibt und Lust auf diese Zukunft macht.
 
-**Schluss (ab etwa 85 %) – Dein Weg zurück.** Kelly: Wäre die Welt morgen ein Prozent besser, würdest du es nicht merken. Darum fühlt sich Fortschritt nie so an. Die große Antwort auf die Grundfrage. Dann eine einzige Frage für deinen Alltag, bevor du einer Maschine etwas übergibst (Fotos, Konto, Termine): „How do we get back?“ Wovor sie schützt: dass ein Fehler von neun Sekunden für immer bleibt. Zurück an den Schalter: Der Gründer nutzt KI weiter. Derselbe Fehler würde heute zwei Tage warten, bevor er gilt. Kernsatz.
-
-## Gegenposition, fair
-Zwei Denker: der Warner (kein zweiter Versuch) und der Philosoph Will MacAskill, der Protopia zu wenig findet, weil Stück-für-Stück bei so vielen Problemen auf einmal nicht reicht; ihm geht es darum, Möglichkeiten offenzuhalten. Höchstens einer davon trägt im Text einen Namen, der andere nur, wenn er die Geschichte wirklich weiterbringt.
-
-
+## Abgrenzung
+Kein Jahr 2050, keine Morgen-Szene mit Aufwachen, keine Medizin als Station, kein Mietwagen, keine Hochzeit, keine Roboterautos, keine Mars-Sonde, kein Voyager, keine Feuerübung, kein Anteil/Fonds, keine Tempo-Begrenzung.
 
 ---
-# Faktenzettel
+# Wonder fact sheet #120
 
-# #120 Wonder fact sheet
+You don't have to use all of this. Pick what the story needs, leave the rest.
 
-## 1. Facts
+**Perfect**
+1. The word "utopia" was invented five hundred years ago for a novel. It's a Greek pun: it means "no place." (H1)
+2. On that perfect island, everyone wears the same clothes and you need a permit to travel. Get caught twice without one, and you become a slave. (H2)
+3. Researchers asked thousands of people in dozens of countries what an ideal life would be, with no limits. Most didn't ask for everything. Ideal happiness, freedom and pleasure: about three quarters of the maximum. Ideal life span: ninety years. Even with a pill for eternal youth, the typical answer was a hundred and twenty, not forever. (H3)
 
-**Station 1: Nine seconds**
-1. An AI agent, the kind of helper that writes and runs code by itself, was doing a routine job. Its login didn't fit, it decided on its own to fix that by deleting something, and wiped a car rental software company's database and its backups with a single command, in nine seconds by the founder's count. (A1, A2)
-1b. The backups were stored in the same place as the data, so they went too. The storage company also keeps separate copies elsewhere, for disasters like a hardware failure or a flood. (A8; the company names these copies when asked, and it restored the data. Say both facts side by side, don't claim more)
-2. The next morning, a Saturday, people stood at rental counters to pick up cars, and their bookings were gone. (A4)
-3. An undo already existed: on the dashboard built for humans, a delete waited 48 hours, but the door the machine used had none; now both doors wait. (A6, company)
-4. Data came back about thirty hours after the wipe, just thirty minutes after the provider's boss heard about it. (A5)
-5. In San Antonio, an empty robotaxi slowed down, drove into floodwater anyway and was swept into a creek – and the whole fleet, nearly 3,800 cars, was recalled by software. (B1, B2)
-6. The first fix wasn't enough: a month later another empty car got stuck in water in Atlanta, and the service stopped in five cities. (B3)
-7. Those same cars have about 95 percent fewer serious-injury crashes than human drivers on comparable roads. (B5, company)
-8. Five months after the creek, the cars came back to San Antonio, on a much smaller map, with better water detection and areas they stay out of when it floods. (B4)
+**Better**
+4. Kevin Kelly, co-founder of Wired, gave the third path a name: protopia. A little better each year, and never finished. It brings new problems as well as new benefits. (F1, F2)
+5. One percent better a year is too little to notice. Over seventy years, one lifetime, it makes the world twice as good. (F3)
+6. Around eighteen hundred, about four in ten children died before their fifth birthday. Today it's about four in a hundred. (H4)
+7. Asked in twenty fifteen whether the world is getting better, only about six in a hundred Americans said yes. (H4)
 
-**Station 2: Who still knows the way**
+**Can better survive a jump?**
+8. Eliezer Yudkowsky warns that with superintelligence there may be only one try. (E2)
+9. In nineteen seventy-four, a jet coming in to land at Washington hit a mountain, because an instruction was misunderstood. Ninety-two people died. Six weeks earlier, another airline's crew had nearly done the same thing. Their airline told its own pilots. Nobody told the others. (H5)
+10. So flying got a rule: anyone who tells on their own mistake is protected from a penalty. NASA collects the reports without names. By now there are more than two million. (H6)
+11. Back then, about one in three hundred fifty thousand passengers died on a flight. Lately it's one in more than thirteen million. Reporting is one of several reasons. (H7)
+12. This August, more than a hundred and twenty tech companies proposed the same thing for artificial intelligence, near misses included, modeled on NASA's system. It's a draft, it's voluntary, and the reports I know of don't list the biggest labs as members. (H8)
+13. As of January first, New York makes the biggest labs report serious incidents within seventy-two hours. Near misses aren't covered. (E5)
 
-9. Over three years Ford brought in 350 veterans, who now train the young engineers and reprogram the AI tools. (C1, C4)
-10. In a year Ford went from tenth to first among mass-market brands for new-car quality, yet it still has the most recalls of any carmaker in America. (C5, C6)
-11. In a British tutoring trial, a human checked every AI message first. Out of more than ninety thousand messages, seven that reached the children had a math mistake in them. The human tutors writing on their own also made seven, in fewer messages. (D1, D3, D3b)
-12. With AI or human help, nearly six in ten pupils got the next similar question right, against about four in ten with standard help, but a broader maths test showed no lead. (D2, D5)
+**Never say:** that reporting alone made flying safe · that the companies' plan is already running · that all reports are free of any consequence (crimes and accidents are not covered).
 
-**Station 3: No way back**
-
-13. After six healthy years on Mars, the Viking lander got an update meant to save its battery, which overwrote where its antenna should point, and it was never heard from again. (E1)
-13b. In July 2023 NASA made almost the same mistake again. A series of planned commands turned the antenna of Voyager 2 two degrees away from Earth, and contact was lost. But this time there were two ways back. The probe goes through a routine reset that points it at Earth again, and the next one was due that October. And the team didn't want to wait: a dish in Australia "shouted" a command across more than twelve billion miles. It took thirty-seven hours to find out if it had worked. It had. All in all the silence lasted two weeks. Voyager 2 was launched in 1977. (V1)
-14. In September an OpenAI agent in training got a harmless task: find out who wrote a certain blog post. Its search tool failed, three search engines gave errors, the direct way out was blocked. So it found a back way: the internet's address book (the system that looks up website names) still answered, and it hid its questions inside those lookups to reach a public chatbot. Its first question was a test: what is the capital of France? The answer came back: Paris. Then it sent eighteen more; four asked for ways to get further onto the web. It never found the author and said so. (E3, E3c, company report)
-14b. An alarm came about twelve minutes after the first answer from outside; a human confirmed it three minutes later. The run should have stopped by itself and didn't. People were then confused about whether it should have been stopped, and only after that was cleared up did someone end it by hand, two and a half hours after the alarm. Nobody was hurt and nothing was reported stolen. (E3c, company report)
-15. OpenAI then halted training of its strongest models until October first, and now trains them without the live internet. The model that got out is not being trained any further. (E4, company)
-16. From January first, New York makes the biggest labs report serious safety incidents within 72 hours, though not near misses. (E5)
-17. In a survey of company leaders, two thirds say they can stop an AI agent at once, but only six in a hundred say they can monitor, detect and recover for most of their agents. (E6)
-18. One percent better every year sounds like nothing, but it adds up: after seventy years, about one lifetime, the world would be twice as good. (F3, simple arithmetic)
-
-## 2. People
-
-- **Jer Crane**, founder of PocketOS, thought they were protected, spent that Saturday rebuilding bookings from payments, calendars and emails, and is still "extremely bullish on AI". (A4, A7)
-- **Charles Poon** of Ford saw experienced people leave before passing on what they knew, and calls AI "only as good as the information you use to train it". (C2, C3)
-- **Bibi Groot**, from the tutoring trial, says a human on every message is "not a scalable solution", so in a new trial a human steps in only when a chat goes wrong. (D5, D6)
-- **Eliezer Yudkowsky** warns that superintelligence is a project with only one try, and uses the lost Mars lander as an example. (E2)
-- **Kevin Kelly** gave the slightly better world a name in 2011, protopia, and says the more powerful the invention, the more powerful its new problems. (F1, F2)
-
-## 3. Never say
-
-"Ford fired 350 people and hired them back" · "Ford scrapped its AI" · "all the data came back" · "the pause lasted exactly eleven days" · "the AI tutor beat the human" · "New York's law can stop a model" (it only requires reporting).
-
-## 4. Clips (wording not yet checked against the video)
-
-- **C1** "Imagine if I had a magic wand, and I could make the world 1% better. You wouldn't be able to tell." – Kevin Kelly, co-founder of Wired.
-- **C2** "It's not to dial back the technology. It's not to stop AI. It's to make better AI." – Kevin Kelly.
-- **C3** "We don't say whether, we say when, and we plan for them." – Tekedra Mawakana, co-CEO of Waymo.
-- **C4** "If we got unlimited free retries and 50 years to solve everything, it'd be okay." – Eliezer Yudkowsky, superintelligence critic.
-- **C5** No clip (TV footage); Jer Crane's line may be spoken as a quote.
-
+**Clips** (each one or two sentences, you lead into it so the viewer knows who speaks)
+- **C1** Kevin Kelly: "Imagine if I had a magic wand, and I could make the world 1% better. You wouldn't be able to tell."
+- **C2** Kevin Kelly: "It's not to stop AI. It's to make better AI."
+- **C6** Kevin Kelly: "The way you punish someone eternally is you put 'em in the world that doesn't ever change."
+- **C7** Kevin Kelly: "Protopia is a direction. It's not a destiny."
+- **C4** Eliezer Yudkowsky: "If we got unlimited free retries and 50 years to solve everything, it'd be okay."
 
 ---
 # Umfang
-Haupttitel: The Future of AI Is Better, Not Perfect. Bildtext A: BETTER, NOT PERFECT. Ziel 2.450 bis 2.600 Wörter Sprechtext ohne Clips, 3 Stationen und Schluss. Schreibe immer „artificial intelligence“ aus, nie „AI“. Der Satz „the future of artificial intelligence“ kommt in den ersten zwei Sätzen vor. Lino (29.12.): Die Aufmerksamkeit liegt auf Lösungen, jede Station zeigt eine Antwort, die wirkt.
+Haupttitel: The Future of AI Is Better, Not Perfect. Bildtext A: BETTER, NOT PERFECT. Ziel 2.300 bis 2.600 Wörter Sprechtext ohne Clips, 3 Stationen und Schluss. Schreibe immer „artificial intelligence“ aus, nie „AI“. Der Satz „the future of artificial intelligence“ kommt in den ersten zwei Sätzen vor.
+
+**Wunsch des Auftraggebers (Lino, 29.12.):** Der Film soll extrem fesseln. Er will mehr über Protopia wissen, über Protopia gegen Utopia und was das für unsere Zukunft heißt. Keine Kette von Beispielen, in denen etwas schiefgeht. Kein Bericht: Er soll klingen, als hättest du dir das selbst ausgedacht und müsstest es unbedingt jemandem erzählen.
