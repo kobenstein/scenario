@@ -637,3 +637,645 @@ These are personal judgments, not statistical forecasts.
 If machines can produce substantially more while requiring substantially less human labor, the economic case strengthens, the necessary tax rate falls, and the political coalition becomes easier to build.
 
 My conclusion is different from my first answer: **I would retain the full payment as the legislative objective, build the machinery immediately and prepare the emergency financing.** But I would not tell Americans that the permanent financing has already been proven. That remains the decisive unresolved hurdle.
+
+## Runde 4: Antwort auf die Kritik und gemeinsamer Plan mit 2.500 $
+
+Ab 16:20 UTC, Web: höchstens 4 Suchen. Das Modell bekam die drei Schlusspläne aus Runde 3 und die Kritik der anderen.
+
+**Frage**
+
+> Last big round. The file holds your final plan, the final plans of the two other experts (Plan X and Plan Y), and what both of them criticized about your earlier plan.
+>
+> (1) Answer the criticism: for each of the two critics, say where they are right, where they are wrong, and what you change. Be direct. Maximum 150 words together.
+> (2) The joint plan: write the best single plan that all three of you could sign. Take the strongest parts of all three plans. The goal is fixed: the full $2,500 a month for every adult and $750 for every child from January 1, 2030, in today's purchasing power, universal, individual, unconditional, tax-free. A smaller payment is not an option. Try to close the money gap for good. Every tool is allowed, also ones none of you has used yet.
+> (3) The money: one table with cost and all funding sources for 2030, 2035 and 2040, in trillions of today's dollars. State how strongly you assume people and companies react to the taxes, and how much extra growth from AI you assume. Do not change an assumption just to make the numbers fit. Then show the remaining gap twice: once with no extra growth from AI, once with your AI assumption.
+> (4) The honest answer: is the gap closed, yes or no? If not, say exactly what is missing: how many trillion dollars a year, or how many extra points of growth a year, and what would have to happen to get it.
+> (5) The one sentence you want viewers to remember.
+>
+> Maximum 700 words plus the table. Write in plain English that a viewer without economics training understands. Mark your own estimates.
+
+**Antwort**
+
+## 1. Answering the critics
+
+**Plan X:** You are right that a 72% federal tax threatens work, investment and business formation. You are wrong to treat economic collapse as certain. Nobody has tested this system alongside a guaranteed $30,000 annual income. I accept your criticism and adopt your approach to taxing multinational companies.
+
+**Plan Y:** You are right that my earlier financing depended too heavily on optimistic assumptions about how much taxable income survives. You are wrong to treat my pessimistic scenario as the only credible forecast. Nevertheless, a permanent entitlement needs to survive disappointing results. I adopt your nationwide tax collection test before payments begin.
+
+**My change:** Reduce the replacement tax to 65%, broaden financing, retain the full dividend and explicitly calculate the cost of borrowing through 2040.
+
+## 2. The joint plan: The American Economic Dividend
+
+**The guarantee.** From January 1, 2030, every American resident receives:
+
+- **Adults:** $2,500 monthly.
+- **Children:** $750 monthly.
+- **Family of four:** $78,000 annually.
+
+Individual, unconditional, tax-free and automatically increased with consumer prices, including inflation between today and launch.
+
+### Clearing every hurdle
+
+**Money — my contribution.** Replace federal personal income, payroll and corporate income taxes with a single 65% tax on compensation and remaining business profits. No double taxation. Allow genuine depreciation and losses. Workers keep 35 cents of each additional dollar before state taxes.
+
+**Automation — Plan X's contribution.** Allocate multinational profits according to American customer sales. Restrict artificial interest deductions. When machines replace employees and their wages become business profits, the government retains its revenue.
+
+**Additional financing.** Tax withdrawals from previously tax-deferred private retirement savings at 20%. End overlapping refundable tax-credit payments. Avoid counting speculative wealth-fund returns, compulsory share transfers or money creation.
+
+**Social Security.** Replace the first $2,000 of monthly retirement benefits with the dividend. Every existing adult pensioner gains at least $500 monthly before other tax changes. Protect disability supplements, healthcare and essential assistance.
+
+**Law and politics — Plan Y's contribution.** Pass a preparation law in 2027. Test full payments with one million residents in 2028. Publish an independent household calculator showing winners and losers. Make November 2028 the deciding election. Secure ordinary legislation, including Social Security reform, by April 2029.
+
+**Delivery.** Treasury establishes a resident register, free postal bank accounts, child accounts and mobile enrollment. Test every account before December 2029.
+
+**Prices and housing.** Begin temporary tax collections in 2029. Target three million new homes annually through zoning reform, construction finance and infrastructure grants. Accelerate electricity and data-center construction. Preserve Federal Reserve independence.
+
+**Safety mechanism.** Build an estimated $800 billion reserve through a temporary 6% levy in 2029, after transition costs and revenue losses. Authorize Treasury borrowing for remaining shortfalls. Publish quarterly independent financial assessments.
+
+## 3. The money
+
+**All figures are my estimates, in trillions of constant 2026 dollars.** The existing-tax replacement figures are informed by [CBO's 2026 projections](https://www.cbo.gov/publication/61882). This is a scenario model, not an official forecast.
+
+My assumptions:
+
+- **Workers and companies:** Retaining 35% instead of 70% of additional income reduces taxable production by 16%, using my previous response assumption of 0.25.
+- **Ordinary growth:** Approximately 1.35% annually in taxable production before reform.
+- **AI:** An additional 0.5 percentage points of annual growth from 2031, above ordinary growth.
+- **Borrowing:** 2% annual interest after inflation. Intermediate annual operating gaps are interpolated between the displayed years.
+- **Population:** 277, 282 and 287 million adults respectively, plus 68 million children.
+
+| Annual cost and financing — $ trillions | 2030 | 2035 | 2040 |
+|---|---:|---:|---:|
+| **COSTS** | | | |
+| Adult dividends | 8.310 | 8.460 | 8.610 |
+| Child dividends | 0.612 | 0.612 | 0.612 |
+| Administration and enforcement | 0.040 | 0.040 | 0.040 |
+| Replace abolished federal taxes | 5.500 | 5.900 | 6.400 |
+| Other existing federal revenue lost | 0.100 | 0.100 | 0.100 |
+| **Total before new interest** | **14.562** | **15.112** | **15.762** |
+| **PERMANENT AND RECURRING FUNDING** | | | |
+| 65% tax on compensation | 9.226 | 9.866 | 10.550 |
+| 65% tax on business and capital income | 3.460 | 3.700 | 3.956 |
+| Redirected retirement pensions | 1.056 | 1.152 | 1.248 |
+| Previously deferred retirement withdrawals | 0.200 | 0.200 | 0.200 |
+| Overlapping refundable credit spending ended | 0.100 | 0.100 | 0.100 |
+| Wealth-fund returns | 0 | 0 | 0 |
+| Money creation | 0 | 0 | 0 |
+| **Total funding without extra AI growth** | **14.042** | **15.018** | **16.054** |
+| **SCENARIO A — NO EXTRA AI GROWTH** | | | |
+| Operating shortfall (−) or surplus (+) | −0.520 | −0.094 | +0.292 |
+| Additional debt interest | 0 | 0.020 | 0.016 |
+| **Final annual balance without AI growth** | **−0.520** | **−0.114** | **+0.276** |
+| **SCENARIO B — EXTRA 0.5 POINTS OF AI GROWTH** | | | |
+| Additional AI-generated tax revenue | 0 | 0.343 | 0.742 |
+| Total recurring funding | 14.042 | 15.361 | 16.796 |
+| Additional debt interest | 0 | 0.006 | 0 |
+| **Final annual balance with AI growth** | **−0.520** | **+0.243** | **+1.034** |
+| **BRIDGE FINANCING** | | | |
+| Reserve withdrawn, either scenario | 0.520 | 0 | 0 |
+| New borrowing, without AI growth | 0 | 0.114 | 0 |
+| New borrowing, with AI growth | 0 | 0 | 0 |
+| **UNDERLYING ASSUMPTIONS** | | | |
+| Taxable production without reform | 23.210 | 24.820 | 26.540 |
+| Taxable production after reform, excluding extra AI growth | 19.517 | 20.871 | 22.317 |
+| Replacement tax rate | 65% | 65% | 65% |
+
+*Estimates rounded. Surpluses first repay additional debt. Reserves and borrowing finance shortfalls; neither counts as permanent revenue. Existing government deficits remain separate.*
+
+## 4. The honest answer
+
+**Is the gap closed? On paper, eventually. Securely and permanently, no.**
+
+Under my central assumptions, recurring financing overtakes costs around 2037 without additional AI growth, or 2034 with it.
+
+But the decisive uncertainty remains human behavior.
+
+Suppose workers and businesses react more strongly, reducing taxable production by 24% instead of 16% — a response assumption of 0.40 rather than 0.25.
+
+The 2040 annual shortfall, before additional interest, becomes:
+
+- **Without extra AI growth: $1.14 trillion.**
+- **With my AI assumption: $470 billion.**
+
+Closing the latter requires approximately $730 billion more annual taxable income. Alternatively, AI would need to deliver around **0.84 additional percentage points of annual growth** for ten years, rather than 0.5, with those gains remaining taxable in America.
+
+That requires affordable electricity, widespread automation, productive investment and effective international tax enforcement.
+
+The retirement-withdrawal revenue also eventually declines as older savings are exhausted.
+
+I would introduce this legislation and build the payment infrastructure. I would not claim that a 65% tax is economically proven, that the political majority exists, or that borrowing can rescue a permanently unproductive economy.
+
+## 5. The one sentence I want viewers to remember
+
+**America can guarantee everyone $2,500 a month only if it can generate enough wealth, collect enough of it and keep the economy producing after it changes who receives that wealth.**
+
+# Weg B: offene Frage ohne Betrag
+
+Frisches Gespräch ohne die alten Pläne. X und Y sind dieselben Modelle wie oben, ohne Namen.
+
+## B1: Der eigene Plan
+
+Ab etwa 16:38 UTC, Web: höchstens 8 Suchen.
+
+**Vorgabe für alle**
+
+> Today is December 29, 2026. You can search the web. Show your numbers, link your sources and mark your own estimates. Write in plain English, at most 1,000 words plus tables.
+
+**Frage**
+
+> AI could take millions of American jobs in the next 3 to 5 years. Design a basic income that works. By 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last. How you do it is up to you.
+
+**Antwort**
+
+# The American Income Guarantee
+### A basic income for the age of artificial intelligence
+
+I would make a simple promise to every person in America:
+
+**Beginning January 1, 2030, losing your job will never again mean losing your home, going hungry, or being unable to afford medical care.**
+
+You won't have to prove that AI took your job. You won't have to exhaust your savings, apply for hundreds of jobs, or demonstrate that you deserve assistance.
+
+And if you work, you will always be financially better off.
+
+The goal is not merely to eliminate poverty. It is to make employment optional for survival, while keeping it rewarding.
+
+---
+
+## 1. How much everyone gets
+
+I would establish a guaranteed minimum income based on the actual cost of living, adjusted for family size and location.
+
+### Proposed guaranteed income in 2030
+
+| Household | Monthly | Annually |
+|---|---:|---:|
+| Single adult | $2,625 | $31,500 |
+| Single parent, one child | $3,958 | $47,500 |
+| Single parent, two children | $4,708 | $56,500 |
+| Two adults | $3,708 | $44,500 |
+| Two adults, one child | $4,958 | $59,500 |
+| Two adults, two children | $5,625 | $67,500 |
+| Two adults, three children | $6,250 | $75,000 |
+
+*My proposed amounts, in estimated 2030 dollars, for representative-cost communities. Actual guarantees would vary geographically. Monthly figures rounded.*
+
+These are minimum resources, not maximum incomes.
+
+The starting benchmark would be approximately **150% of the geographically adjusted Supplemental Poverty Measure (SPM)**, with additional protections wherever that falls short of a decent living budget.
+
+Unlike the traditional poverty line, the SPM accounts for housing costs, geography, taxes, medical expenses and other necessities.
+
+Sources: [Bureau of Labor Statistics](https://www.bls.gov/pir/spmhome.htm) · [Census Bureau](https://www.census.gov/library/publications/2026/demo/p60-290.html) · [MIT Living Wage Calculator](https://livingwage.mit.edu/)
+
+## 2. What a dignified life looks like
+
+Someone living entirely on the guarantee should be able to afford more than physical survival.
+
+### Example monthly budget for one adult
+
+| Expense | Monthly allowance |
+|---|---:|
+| Private studio apartment and utilities | $1,200 |
+| Groceries | $425 |
+| Transportation | $325 |
+| Internet and phone | $125 |
+| Clothing, toiletries and household goods | $175 |
+| Recreation, hobbies and social life | $150 |
+| Savings and emergencies | $225 |
+| **Total** | **$2,625** |
+| Necessary healthcare | Covered separately |
+
+*My illustrative budget, not a national cost survey.*
+
+If modest local housing costs $2,400 instead of $1,200, the guarantee increases accordingly.
+
+Nobody should have to leave their community simply because a national payment is calibrated to cheaper places.
+
+---
+
+## 3. How the payments work
+
+I would use a **universal income guarantee**, delivered through a monthly negative income tax, rather than sending identical checks to billionaires and unemployed workers.
+
+Everyone is covered. Payments decline gradually as other income increases.
+
+The government contributes the guaranteed amount minus 60% of your available income, stopping at zero.
+
+### Example: single adult
+
+| Other annual disposable income* | Government payment | Total available income |
+|---:|---:|---:|
+| $0 | $31,500 | **$31,500** |
+| $10,000 | $25,500 | **$35,500** |
+| $20,000 | $19,500 | **$39,500** |
+| $30,000 | $13,500 | **$43,500** |
+| $40,000 | $7,500 | **$47,500** |
+| $50,000 | $1,500 | **$51,500** |
+| $60,000 | $0 | **$60,000** |
+| $100,000 | $0 | **$100,000** |
+
+*After taxes, including the new financing tax, and necessary deductible expenses. Existing ordinary income benefits count toward available resources.*
+
+Every additional dollar of disposable earnings leaves you at least 40 cents better off under the guarantee. Existing benefit withdrawal rules would be coordinated to prevent additional cliffs.
+
+There would be:
+
+- No work requirement.
+- No savings or asset limit.
+- No time limit.
+- No restriction on lawful spending.
+- No marriage requirement.
+- No requirement to prove technological displacement.
+
+Payments would be tax-free, automatic and individually accessible. A verified income loss would trigger recalculation within seven days.
+
+Social Security and disability insurance remain. Disability-related extra costs receive separate protection.
+
+---
+
+## 4. What it costs
+
+This is where most basic-income proposals become unrealistic.
+
+Giving roughly 275 million adults $31,500 each would cost **$8.66 trillion annually**, before paying anything for children.
+
+Instead, the guarantee concentrates spending where income is insufficient.
+
+The Congressional Budget Office's February 2026 baseline projects approximately **$37.39 trillion in US GDP in 2030**, with an existing federal deficit of $2.20 trillion.
+
+I would not finance this program with permanent borrowing.
+
+### Estimated annual program budget, 2030
+
+| Expenditure | Annual cost |
+|---|---:|
+| Guaranteed income payments | $2.28 trillion |
+| Additional healthcare, disability and essential-care protections | $200 billion |
+| Housing construction and affordability | $100 billion |
+| Administration, income volatility and exceptional needs | $100 billion |
+| **Total** | **$2.68 trillion** |
+| **Percentage of projected GDP** | **7.2%** |
+
+*All program costs are my preliminary estimates, not official budget scores.*
+
+### How I estimated the cash payments
+
+The Census Bureau publishes the distribution of Americans' resources relative to their supplemental poverty thresholds.
+
+| Resources relative to poverty threshold | Population share, 2025 | Estimated annual payments |
+|---|---:|---:|
+| Below 50% | 4.2% | $304B |
+| 50–99% | 8.9% | $533B |
+| 100–149% | 14.7% | $695B |
+| 150–199% | 13.4% | $464B |
+| 200–399% | 35.9% | $286B |
+| 400% or more | 22.9% | $0 |
+| **Total** | **100%** | **$2.28T** |
+
+*My simplified model assumes 350 million covered residents, an average $15,000 per-person SPM threshold, bracket midpoints, uniform distribution within the 200–399% bracket, and a conservative 20% reduction in existing measured resources to approximate financing effects. Formula: population × threshold × max(0, 1.5 − 0.60 × 0.80 × resource ratio). Actual household-level modeling is essential.*
+
+Sources: [Census income distribution, Table 16](https://www2.census.gov/programs-surveys/demo/tables/p60/290/table_16_spm_opm_plus_income_pov_ratios.xlsx) · [Population projections](https://www.census.gov/data/tables/2023/demo/popproj/2023-summary-tables.html) · [CBO budget projections](https://www.cbo.gov/publication/62105)
+
+---
+
+## 5. How we pay for it
+
+I would introduce a dedicated **15% American Income Security Tax** on broad personal income, including investment income, alongside existing taxes.
+
+That is a substantial tax increase. There is no honest way to provide this much economic security cheaply.
+
+### Annual financing
+
+| Calculation | Amount |
+|---|---:|
+| Estimated 2030 broad personal income base | $21.7T |
+| Conservative reduction for exemptions, avoidance and economic responses | −$2.7T |
+| Effective taxable base | $19.0T |
+| Dedicated tax rate | 15% |
+| **Annual revenue** | **$2.85T** |
+| Annual program expenditure | −$2.68T |
+| **Annual reserve contribution** | **$170B** |
+
+*My estimates, assuming gross assessable income of roughly 58% of GDP. Historical reference: [IRS individual income statistics](https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-returns-complete-report-publication-1304).*
+
+The tax would apply to wages, business income, dividends, interest and realized capital gains. The guarantee itself would be exempt.
+
+Many lower- and middle-income households would receive more than they pay. Higher-income households would generally contribute substantially more.
+
+## 6. What happens when AI replaces workers?
+
+The funding system must follow income as it moves from workers to owners of capital.
+
+I would also establish an **automation dividend fund** that:
+
+- Receives equity warrants when companies receive major federal AI subsidies.
+- Invests reserve surpluses in diversified assets.
+- Collects additional corporate profit taxes if automation substantially shifts income away from wages.
+- Returns investment earnings to the guarantee.
+
+I would count **zero speculative AI revenue** toward the initial budget.
+
+### Stress test: permanent job displacement
+
+Assume each displaced worker previously earned $60,000 and loses $40,000 in disposable resources.
+
+| Jobs permanently lost | Additional payments | Lost dedicated taxes | Annual funding gap after $170B surplus |
+|---:|---:|---:|---:|
+| 5 million | $120B | $45B | None |
+| 10 million | $240B | $90B | $160B |
+| 20 million | $480B | $180B | $490B |
+| 30 million | $720B | $270B | $820B |
+
+*My simplified stress estimates, excluding replacement employment, offsetting profit growth and wider economic effects.*
+
+A statutory funding adjustment would raise contributions on business profits and broad income whenever independent projections identify a persistent shortfall. Reserves would cover temporary recessions.
+
+---
+
+## 7. Preventing inflation from destroying the guarantee
+
+Money alone cannot solve shortages.
+
+I would simultaneously:
+
+- Finance the construction of approximately one million additional affordable homes annually, assuming $100,000 in public support per unit.
+- Require participating cities to permit substantially more housing.
+- Guarantee essential medical coverage regardless of employment.
+- Expand electricity, transportation and childcare capacity.
+- Adjust payments annually using independently measured local living costs.
+
+The government must increase the supply of necessities, not simply give landlords more money to compete for scarce apartments.
+
+## 8. Implementation
+
+| Year | Action |
+|---|---|
+| **2027** | Pass legislation, independently score the plan, establish payment infrastructure and begin housing construction. |
+| **2028** | National rollout at 50% of calculated benefits; phase in financing. |
+| **2029** | Increase to 75%; correct regional shortfalls and benefit interactions. |
+| **2030** | Full guarantee, automatic enrollment and permanent statutory entitlement. |
+| **2031 onward** | Annual cost-of-living adjustments, independent audits and automatic funding reviews. |
+
+## 9. What could go wrong?
+
+The largest uncertainties are reduced labor participation, tax avoidance, housing shortages, healthcare costs and whether AI increases national productivity enough to offset declining employment.
+
+The estimates above are a design budget, not proof of solvency. Congress should require independent household-level simulations and ten-year stress tests before locking in the final tax rates. If costs exceed estimates, financing must increase rather than quietly eroding the guarantee.
+
+---
+
+## The society I would aim for
+
+People would still work to buy nicer homes, travel, accumulate wealth, pursue ambitions and improve their circumstances.
+
+But they could also raise children, care for elderly parents, study, create art, volunteer, start businesses or recover from illness without facing destitution.
+
+If AI allows America to produce more goods and services with less human labor, that should be a historic economic achievement—not a humanitarian crisis.
+
+**The purpose of the economy is to support human life. Human life should not have to justify itself to the economy.**
+
+## B2: Kritik und gemeinsamer Plan
+
+Ab etwa 16:50 UTC, Web: höchstens 4 Suchen.
+
+**Frage**
+
+> Two other experts got exactly the same question. The file holds your plan and theirs (Plan X and Plan Y).
+>
+> (1) Check them. For each of the two: the best idea, and the biggest flaw, shown with one number. Recalculate their most important numbers instead of trusting them. Then name the biggest flaw in your own plan. Maximum 200 words together.
+> (2) Now write one joint plan that all three of you could sign. The question stays the same: by 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last. How you do it is up to you. Say who gets how much per month (one adult alone, a couple, a lone parent with one child, a couple with two children), how it reaches people, and how it develops after 2030.
+> (3) The money: one table for 2030 with what is paid out, what comes back, the net cost and every source of money. Then one line each for what happens if 10 million jobs disappear and if AI brings no extra growth. Do not adjust numbers to make them fit. If a gap remains, show it.
+> (4) Who pays more than they get, and from what income?
+> (5) Does it work: yes, no or only if? Name the biggest risk, and your own estimate in percent that the plan could start by 2030 and that it would still pay in full in 2040 if it starts.
+> (6) One sentence viewers should remember.
+>
+> All amounts in 2026 dollars. Maximum 800 words plus tables. Write in plain English that a viewer without economics training understands. Mark your own estimates.
+
+**Antwort**
+
+# A basic income America could live on
+
+**All amounts are in 2026 dollars.** I converted the original plans using [CBO inflation projections](https://www.cbo.gov/publication/61882). All joint-plan financial projections, stress tests and probabilities are my own estimates, not official forecasts.
+
+## 1. Checking the three plans
+
+**Plan X — The American Resilience Dividend**
+
+- **Best idea:** Collect money from consumption, corporate profits and investments, so funding survives declining employment.
+- **Biggest flaw:** It spends investment returns from a public investment fund that does not yet exist. Adding up its figures independently gives $4.506 trillion in spending and $4.508 trillion in funding. Without that speculative investment income, its tiny surplus becomes a **$180 billion annual deficit**.
+
+**Plan Y — A basic income people can live on**
+
+- **Best idea:** Pay everyone automatically and collect repayments through paychecks. Lose your job and repayments immediately stop.
+- **Biggest flaw:** It explicitly excludes **12 million people**. Recalculating its payments gives $6.163 trillion gross and $1.737 trillion after repayments and Social Security. Including its other costs and its own estimate for covering excluded residents leaves a $97 billion annual deficit.
+
+**My original plan**
+
+My biggest mistake was costing different households using one average poverty threshold. For someone living alone without income, that calculation budgets $20,500 annually against my promised $28,700. It may overstate costs elsewhere, but my projected surplus is not reliable.
+
+## 2. The joint plan: The American Income Guarantee
+
+We combine X's diversified funding, Y's automatic payments and my guarantee based on actual living costs.
+
+### What everyone receives
+
+| Household | Monthly guarantee | Annual guarantee |
+|---|---:|---:|
+| One adult alone | **$2,400** | $28,800 |
+| Couple | **$3,200** | $38,400 |
+| Lone parent, one child | **$3,050** | $36,600 |
+| Couple, two children | **$4,500** | $54,000 |
+
+That's $1,600 per adult, $650 per child and $800 extra for households with only one adult.
+
+These are standard amounts before regional housing adjustments.
+
+### Can someone actually live on it?
+
+| One adult, average-cost community | Monthly budget (estimate) |
+|---|---:|
+| Private studio and utilities | $1,150 |
+| Food | $375 |
+| Transportation | $275 |
+| Phone and internet | $100 |
+| Clothing and household necessities | $150 |
+| Recreation and social life | $150 |
+| Savings and emergencies | $200 |
+| **Total** | **$2,400** |
+| Essential healthcare | Covered separately |
+
+Where modest housing costs $700 more, the guarantee rises by $700. Adjustments follow independently measured local rents, not individual landlords' demands.
+
+### How it reaches people
+
+- Every US resident qualifies, regardless of employment, savings or immigration status.
+- Treasury deposits payments monthly into personal accounts. People without bank accounts receive free payment cards.
+- No applications, work requirements or proof of AI displacement.
+- Existing Social Security counts toward the basic adult payment, but nobody loses an existing Social Security check.
+- Essential healthcare is guaranteed. Disability-related expenses receive additional protection.
+
+Everyone contributes **one-third of their ordinary earnings and investment income**, starting with the first dollar, alongside existing taxes. This contribution continues beyond repayment of the guarantee. The guarantee itself is tax-free.
+
+Employers collect contributions automatically. When earnings stop, deductions stop.
+
+### Launch and development
+
+| Year | Action |
+|---|---|
+| 2027 | Pass legislation, independently verify costs, establish accounts and begin housing construction. |
+| 2028 | Pay 50% of the guarantee; introduce financing and build reserves. |
+| 2029 | Pay 75%; correct coverage and payment problems. |
+| 2030 | Full permanent guarantee. |
+| After 2030 | Adjust annually for living costs and review affordability independently. |
+
+## 3. The money
+
+The following assumes approximately 350 million residents and a $34 trillion economy, without relying on extraordinary AI growth.
+
+### Estimated annual budget, 2030
+
+| Spending and financing | Calculation or assumption | $ billions |
+|---|---|---:|
+| **WHAT IS PAID OUT** | | |
+| Adult payments | 280M × $19,200 | 5,376 |
+| Child payments | 70M × $7,800 | 546 |
+| Single-adult supplements | 52M × $9,600 | 499 |
+| Regional housing supplements | 35M × $6,000 average | 210 |
+| **Gross cash entitlement** | | **6,631** |
+| Already covered by Social Security | 70M × $16,800 average | −1,176 |
+| **Actual new cash payments** | | **5,455** |
+| **WHAT COMES BACK** | | |
+| Income contributions, including investment income | 33⅓% × $16T taxable income | −5,333 |
+| **Net cash cost** | | **122** |
+| **ADDITIONAL COSTS** | | |
+| Healthcare for uninsured residents | 35M × $8,000 | 280 |
+| Medical and disability protections | | 100 |
+| Affordable housing construction | | 100 |
+| Administration and exceptional needs | | 50 |
+| Lost existing tax revenue from reduced work and avoidance | | 200 |
+| **Remaining annual cost** | | **852** |
+| **OTHER FUNDING** | | |
+| 10% national consumption tax (VAT) | $8T taxable spending; essentials exempt | 800 |
+| Corporate tax increase from 21% to 28% | $2T taxable profits | 140 |
+| Speculative AI investment returns | Not counted | 0 |
+| Existing welfare cuts | Not counted | 0 |
+| **Total other funding** | | **940** |
+| **Annual estimated surplus** | | **+88** |
+
+The $16 trillion income base assumes roughly $17 trillion before allowing $1 trillion for reduced work, avoidance and other economic responses.
+
+The apparent surplus is small compared with the uncertainty. It is not proof that the plan balances.
+
+**If 10 million jobs disappear:** Assuming $60,000 average lost earnings, no offsetting profit growth, lower existing tax receipts and additional healthcare costs, the annual surplus becomes an estimated **$282 billion deficit**.
+
+**If AI brings no extra growth:** With employment otherwise unchanged, the estimated **$88 billion surplus remains**. No AI windfall is included.
+
+### How it lasts
+
+Build a three-month payment reserve of approximately $1.36 trillion during implementation. If independent forecasts show a lasting deficit, automatically increase the income contribution in half-percentage-point steps rather than cutting payments.
+
+A public investment fund financed through government-backed AI projects could eventually reduce taxes. We would spend its returns only once earned.
+
+## 4. Who pays more than they receive?
+
+For households without Social Security or regional supplements:
+
+| Household | Annual income where contributions exceed payments | Including estimated VAT* |
+|---|---:|---:|
+| One adult alone | $86,400 | $77,100 |
+| Couple | $115,200 | $102,900 |
+| Lone parent, one child | $109,800 | $98,000 |
+| Couple, two children | $162,000 | $144,600 |
+
+*Assumes taxable purchases equal 40% of income before VAT. Actual results depend on spending, benefits and housing costs. Corporate tax effects are excluded.*
+
+A couple with two children earning $100,000 keeps approximately **$16,700 more annually**, after estimated new personal taxes.
+
+A single adult earning $150,000 pays approximately **$27,200 more annually**.
+
+## 5. Does it work?
+
+**Only if America accepts substantially higher taxes and successfully expands the supply of housing and healthcare.**
+
+The biggest financial risk is that people work less or move taxable income elsewhere. An additional 1% reduction in the assumed income base could erase essentially the entire surplus once existing tax losses are included.
+
+The biggest political obstacle is asking employed Americans to accept a one-third income contribution alongside existing taxes.
+
+| Outcome | My subjective probability |
+|---|---:|
+| Full guarantee starts by 2030 | **10%** |
+| Still pays in full in 2040, assuming it starts | **55%** |
+
+I would require an independent household-by-household financial simulation before committing to these rates. The arithmetic is plausible; the economics and politics remain unproven.
+
+## 6. One sentence to remember
+
+**If artificial intelligence can produce more of what Americans need with less human labor, losing a job should mean losing a paycheck—not losing the right to a decent life.**
+
+## B3: Abstimmung
+
+Ab 17:03 UTC, ohne Web.
+
+**Frage**
+
+> All three of you have now written a joint plan. They are close, but not the same. The file holds yours and the other two (Plan X and Plan Y). The question has not changed: by 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last.
+>
+> (1) The vote: you may not choose your own plan. Which of the other two would you sign, and which one change do you insist on?
+> (2) Settle the open points, one line each, with one reason: the monthly payment for one adult alone, a couple, a lone parent with one child and a couple with two children; how much of each earned dollar is given back, and whether that ever stops; the two most important taxes besides that.
+> (3) Does the plan you would sign really balance? Say yes or no, give the gap in trillions of dollars a year after your own check, and name the number you trust least.
+> (4) What would you never sign, even if the other two outvoted you?
+> (5) Say to an American who is afraid of losing their job to AI, in at most two sentences, what this plan would mean for them.
+>
+> Amounts in 2026 dollars. Maximum 350 words. Plain English. Mark your own estimates.
+
+**Antwort**
+
+## 1. My vote
+
+**Plan Y.** It offers a more generous living standard than Plan X, with a smaller projected deficit.
+
+My one condition: automatic tax adjustments must begin **before full payments start in 2030**, not afterward. Reserves are for emergencies, not permanent shortfalls.
+
+## 2. Settling the open points
+
+All amounts are in 2026 dollars, in an average-cost community. Healthcare is covered separately.
+
+| Household | Monthly payment | Why |
+|---|---:|---|
+| One adult alone | $2,300 | Enough for modest independent living. |
+| Couple | $3,400 | Sharing housing reduces costs. |
+| Lone parent, one child | $3,000 | Children need more than food and shelter. |
+| Couple, two children | $4,800 | Supports family life without employment. |
+
+Housing payments must follow local rents.
+
+- **Give-back:** 33⅓ cents per earned dollar until the payment is repaid, then it stops. Working must always leave you better off.
+- **National sales tax:** 10%. It collects revenue even when machines replace workers.
+- **Additional income tax:** 12% above the repayment threshold, including investment income. Those benefiting most should contribute more.
+
+These are starting rates, subject to the funding rule above.
+
+## 3. Does it really balance?
+
+**No.** My recalculation using Plan Y’s underlying figures:
+
+| Annual budget | $ trillions |
+|---|---:|
+| Gross payments | 6.149 |
+| Less Social Security and repayments | −4.390 |
+| Other costs | 0.640 |
+| Other funding | −2.340 |
+| **Remaining deficit** | **0.059** |
+
+That is approximately **$59 billion annually** (my calculation).
+
+I trust the $1.52 trillion Social Security offset least. If it is overstated by just 10%, the deficit reaches **$211 billion annually** (my estimate).
+
+## 4. What I would never sign
+
+A guarantee that leaves people unable to afford decent housing, healthcare or disability-related necessities, or depends on imaginary future AI profits to survive.
+
+## 5. To someone afraid of losing their job
+
+If AI takes your job, your monthly payment is already arriving, and your paycheck deductions stop immediately. You may lose your salary, but you won't have to lose your home, your healthcare or your dignity.

@@ -402,3 +402,392 @@ From early 2028, one million people in AI-hit regions, red and blue, get the ful
 **Full payment starts on January 1, 2030: 2 percent. If it starts, still paid in full in 2040: 35 percent (E).** A warning: Alaska's oil dividend has come every year since 1982, but since 2016 below the legal formula†.
 
 **What would help most:** the million-person test before the 2028 election. Then I would say 6 percent (E). In a crisis, ready plans pass fast: in 2020, the Senate approved $2 trillion in aid 96 to 0†.
+
+## Runde 4: Antwort auf die Kritik und gemeinsamer Plan mit 2.500 $
+
+Ab 16:20 UTC, Web: 3 Suchen, 1 Abruf. Das Modell bekam die drei Schlusspläne aus Runde 3 und die Kritik der anderen.
+
+**Frage**
+
+> Last big round. The file holds your final plan, the final plans of the two other experts (Plan X and Plan Y), and what both of them criticized about your earlier plan.
+>
+> (1) Answer the criticism: for each of the two critics, say where they are right, where they are wrong, and what you change. Be direct. Maximum 150 words together.
+> (2) The joint plan: write the best single plan that all three of you could sign. Take the strongest parts of all three plans. The goal is fixed: the full $2,500 a month for every adult and $750 for every child from January 1, 2030, in today's purchasing power, universal, individual, unconditional, tax-free. A smaller payment is not an option. Try to close the money gap for good. Every tool is allowed, also ones none of you has used yet.
+> (3) The money: one table with cost and all funding sources for 2030, 2035 and 2040, in trillions of today's dollars. State how strongly you assume people and companies react to the taxes, and how much extra growth from AI you assume. Do not change an assumption just to make the numbers fit. Then show the remaining gap twice: once with no extra growth from AI, once with your AI assumption.
+> (4) The honest answer: is the gap closed, yes or no? If not, say exactly what is missing: how many trillion dollars a year, or how many extra points of growth a year, and what would have to happen to get it.
+> (5) The one sentence you want viewers to remember.
+>
+> Maximum 700 words plus the table. Write in plain English that a viewer without economics training understands. Mark your own estimates.
+
+**Antwort**
+
+*(E) = my own estimate, † = published fact.*
+
+## 1. Answer to the critics
+
+**Plan X is right:** a promise without end needs money without end. Right twice: a budget law with just 51 senators may not add to deficits after ten years†. My expiring levy breaks that rule. **Wrong:** my biggest risk is not expiry but how people react to taxes. On my assumption, X's own 70 percent tax is $1.7 trillion short in 2035 (E).
+
+**Plan Y is right:** I tax work heavily. **Wrong is "crushing":** a single median earner still has $4,470 a month instead of $4,310 (E). Y's sales tax raises prices 8 to 10 percent, so the payment would need another $0.7 to 0.9 trillion a year (E). Its table leaves that out.
+
+**I change:** the share levy never ends. New money comes from land, profits and health prices, not pay. Surpluses first cut the levy on pay.
+
+## 2. The joint plan
+
+Everyone gives something up: X the 70 percent tax, Y the sales tax, I my promise to spare homes.
+
+1. **Pay and profit taxed alike (X).** 25 percent on all pay, 35 percent on profit left after investment. With today's taxes, each carries about 60 percent (E). If a machine replaces a worker, the money stays.
+2. **Taxed where the customers are (Y).** Moving profits abroad saves nothing.
+3. **A permanent share (mine).** Companies worth over $1 billion give a Citizens' Fund (Y) new shares worth 2 percent every year. The fund sells them while money is short; later it keeps them.
+4. **Land (new).** Land cannot leave or work less. Each state owes about $1,100 per resident a year (E), best raised on land values. The Constitution allows that; Congress did it in 1861†. Homeowners can wait until they sell.
+5. **One price per treatment for every insurer (new).** At Medicare's prices, privately insured care would have cost $350 billion less in 2021[†](https://www.kff.org/medicare/issue-brief/limiting-private-insurance-reimbursement-to-medicare-rates-would-reduce-health-spending-by-about-350-billion-in-2021/). That saves federal money and lifts wages.
+6. **Old checks count toward the payment (mine).** Every retiree still gets at least $300 a month extra.
+7. **Automatic rule (new): the payment stays, the taxes move.** An independent office checks the books yearly. Money short: the levies on profit and land rise, to 45 and 4 percent at most. Money left over: the levy on pay falls.
+
+**Timetable:** 2027: resident register and household calculator (X, Y). 2028: one million people test the full payment. April 2029: budget law. July 2029: collection starts. December 31, 2029: first deposit (X), into bank or post office accounts (Y).
+
+## 3. The money
+
+Assumptions, compared with no plan:
+
+- **People (unchanged):** workers keep about 38 cents of an extra dollar instead of 63. Paid work is 17 percent lower in 2035, 20 percent in 2040 (E).
+- **Companies and owners:** firms invest less, share prices fall by more than half, house prices about 15 percent. In 2035 the economy is 14 percent smaller, about today's size (E).
+- **AI (unchanged):** one extra point of growth a year from 2027. Forecasts run from under 0.1 to 1.5†.
+
+| $ trillion a year, 2026 dollars, all (E) | From | 2030 | 2035 | 2040 |
+|---|---|---:|---:|---:|
+| Payments | all | 8.90 | 9.06 | 9.20 |
+| Price buffer (4%) and running costs | mine | 0.39 | 0.39 | 0.39 |
+| Today's taxes lost: smaller economy, lower share prices | | 0.55 | 1.42 | 1.70 |
+| Interest on new debt (without AI) | | 0 | 0.03 | 0.13 |
+| **Total cost** | | **9.84** | **10.90** | **11.42** |
+| 25% levy on all pay | mine | 3.83 | 3.72 | 3.92 |
+| 35% levy on profit from U.S. sales, after investment | all | 1.73 | 1.68 | 1.77 |
+| Social Security tax (old checks count toward the payment) | mine | 1.29 | 1.44 | 1.51 |
+| Tax-free allowance and lowest tax brackets ended | mine, Y | 1.08 | 1.05 | 1.11 |
+| 2% yearly share levy, no end date | mine, Y | 0.65 | 0.63 | 0.67 |
+| Tax breaks for high earners ended | mine, Y | 0.35 | 0.45 | 0.49 |
+| Land levy, on average 2% of land value | new | 0.18 | 0.39 | 0.44 |
+| Food stamps, SSI, unemployment aid, cash tax credits ended | mine, Y | 0.30 | 0.30 | 0.30 |
+| One price per treatment in health care | new | 0.05 | 0.25 | 0.35 |
+| Less housing and insurance aid needed; inheritances above $2 million taxed like pay | new | 0.15 | 0.20 | 0.23 |
+| **Total funding** | | **9.61** | **10.11** | **10.79** |
+| **Gap without extra growth from AI** | | **0.23** | **0.79** | **0.63** |
+| Extra income with AI growth, saved interest included | | 0.52 | 1.22 | 2.13 |
+| **Gap with AI growth** | | **none (0.29 left over)** | **none (0.43 left over)** | **none (1.50 left over)** |
+| For comparison: gap without AI if the automatic rule raises the profit and land levies to their limits | | 0.23 | 0.36 | 0.18 |
+
+Money collected in 2029 covers the 2030 gap, bonds the rest: without AI $6 trillion by 2040, or $2 trillion with the rule at its limits (E).
+
+## 4. The honest answer
+
+**No.** Without extra growth from AI, $0.8 trillion a year is missing in 2035 and $0.6 trillion in 2040 (E).
+
+**What would close it:** 0.65 extra points of growth every year from 2027 to 2035 (E), just over half of what the 1996–2004 internet boom added (E). AI must spread quickly through offices, hospitals and factories, and its gains must be taxed in America. I give that one chance in three (E). With my full extra point, the gap is closed from day one.
+
+**If AI disappoints,** the rule closes the gap only around 2042 (E), at 70 percent total tax on profits. Norway takes even more, but only from oil companies†. If people cut back work a quarter more than I assume, the 2035 gap is $1.4 trillion (E).
+
+Not in this table: today's federal deficit, about [$1.9 trillion a year†](https://www.cbo.gov/publication/61882).
+
+## 5. The sentence to remember
+
+**Nine of every ten dollars are already here if America is willing to share them; the tenth has to be earned by machines.**
+
+# Weg B: offene Frage ohne Betrag
+
+Frisches Gespräch ohne die alten Pläne. X und Y sind dieselben Modelle wie oben, ohne Namen.
+
+## B1: Der eigene Plan
+
+Ab etwa 16:38 UTC, Web: 4 Suchen, 4 Abrufe.
+
+**Vorgabe für alle**
+
+> Today is December 29, 2026. You can search the web. Show your numbers, link your sources and mark your own estimates. Write in plain English, at most 1,000 words plus tables.
+
+**Frage**
+
+> AI could take millions of American jobs in the next 3 to 5 years. Design a basic income that works. By 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last. How you do it is up to you.
+
+**Antwort**
+
+# A basic income people can live on by 2030
+
+**Short answer:** Pay every adult $1,800 a month and every child $700. Add about $800 for adults who live alone or raise children alone, and give free health cover to anyone without it. Everyone is paid automatically. You give back 30 cents of each dollar you earn until the payment is repaid, and never more than you got. The net cost is about $1.9 trillion in 2030, or 5% of GDP. It takes real tax rises, and the plan below names them.
+
+Amounts are in 2030 dollars. "(est.)" marks my own estimate and "(memory)" a fact I did not re-check today.
+
+## What people get
+
+| Household with no other income | Per month | Per year | Payment fully repaid at an income of |
+|---|---|---|---|
+| Adult alone | $2,600 | $31,200 | $104,000 |
+| Couple | $3,600 | $43,200 | $144,000 |
+| Lone parent, one child | $3,300 | $39,600 | $132,000 |
+| Couple, two children | $5,000 | $60,000 | $200,000 |
+
+The floor for one person equals a full-time job at $15 an hour. It is 1.7 times the poverty line, which was [$16,330 in 2025](https://www.everycrsreport.com/reports/R49519.html) and should be near $18,500 by 2030 (est.). I aim well above that line because $18,500 does not cover an ordinary life:
+
+| One person, average-cost area, 2030 prices including the new sales tax (est.) | Per month |
+|---|---|
+| Rent and utilities, modest studio | $1,300 |
+| Food | $380 |
+| Social life, hobbies, savings | $300 |
+| Transport | $280 |
+| Household goods, clothes, personal care | $190 |
+| Phone and internet | $100 |
+| Health co-pays | $50 |
+| **Total** | **$2,600** |
+
+This is modest, and rent takes half. So the home supplement follows local rents, from about $400 in cheap counties to $1,700 in the costliest, where couples also get a smaller top-up.
+
+## How it works
+
+- **Paid first, settled later.** The money arrives monthly, per person, with no application and no work test. Employers withhold the give-back from each paycheck. If you lose your job, the give-back stops and the payment is already in your account. That matters in a layoff wave, when claims offices would be swamped.
+- **Work always pays.** Most workers keep 50 to 62 cents of each extra dollar before state tax.
+- **Social Security stays.** It counts toward the $1,800, and you keep anything above that. No check shrinks.
+- **What it replaces:** food stamps, basic SSI, cash welfare, and the child and earned income tax credits. Unemployment insurance, housing vouchers and extra disability support stay.
+
+## What it costs and who pays
+
+| 2030 | $ trillion | Basis |
+|---|---|---|
+| Payments sent out | 6.77 | 263M adults, 71M children, 51M home supplements (est.) |
+| Already covered by Social Security checks | −1.60 | est. |
+| Given back at 30 cents per dollar | −3.26 | est. |
+| **Net payments** | **1.91** | 5.1% of [CBO's $37.4T GDP](https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf?ftag=MSFd61514f) |
+| Health cover for 31M uninsured | 0.22 | $7,000 each (est.) |
+| Cushion because some people work less | 0.30 | est. |
+| High-rent top-ups, disability extras, administration | 0.11 | est. |
+| **To be funded** | **2.54** | |
+
+| Funding | $ trillion | Basis |
+|---|---|---|
+| 12% contribution on income above the repayment point, wages and capital alike | 0.83 | est. |
+| 12% value-added tax (VAT), a sales tax; groceries, rent and health care exempt | 0.67 | est., scaled from the low end of [CBO's VAT option](https://www.cbo.gov/system/files/2026-12/62259-Summary-Table.pdf), $2.75T over ten years, assuming that is a 5% tax as in 2024 (memory) |
+| End itemized deductions, untaxed gains at death, and the breaks for carried interest, foreign profits and active business owners; add carbon and stock-trade taxes | 0.46 | [Same CBO list](https://www.cbo.gov/system/files/2026-12/62259-Summary-Table.pdf): $4.57T over ten years, taking the largest version of each and simply adding them |
+| Programs replaced | 0.40 | est. |
+| Corporate tax from 21% to 28% | 0.12 | est., from CBO's $477B baseline |
+| Public equity fund (below) | 0.05 | est. |
+| **Total** | **2.53** | |
+
+New taxes equal 5.6% of GDP, on top of roughly 26% today (memory). Count the give-back as a tax too, and the rise is 14% of GDP, which would put America near Nordic levels.
+
+Just over half of households come out ahead, even after VAT (est.). A family of four earning $100,000 gains about $25,000 before VAT. A couple earning $300,000 pays about $19,000 more, plus VAT. The top federal rate on pay rises from about 39% to 51%.
+
+Stopping at the poverty line would cut net payments to about $0.8 trillion (est.). The other $1.1 trillion is the price of "decent" instead of "not poor".
+
+## Why it lasts
+
+1. **It does not depend on wages alone.** Profits, capital gains and spending are taxed too, so money that moves from paychecks to AI owners stays in the base.
+2. **It balances itself.** From 2030 a separate fund pays for everything and may not borrow. Each year an independent actuary moves the contribution and VAT by up to one point each. Congress can choose other taxes, but the floor is never the default cut.
+3. **It grows with AI.** The floor follows the cost of the budget above. When GDP per person grows faster than prices, half the gain raises payments.
+4. **The public owns a share.** Large companies issue 1% new shares a year to a national fund for ten years. That could pay about $0.4 trillion a year by 2037 (est., assuming a $70 trillion market today that grows 5% a year).
+
+[CBO expects 4.3% unemployment in 2030](https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf?ftag=MSFd61514f), so its forecast contains no AI job shock. I tested some:
+
+| Shock in 2030 (est.) | Yearly effect on all federal budgets | Points needed on both rates |
+|---|---|---|
+| 10M jobs lost, profits rise and are taxed | −$0.29T | 2.3 |
+| 10M jobs lost, profits escape abroad | −$0.55T | 4.4 |
+| 20M jobs lost, profits rise and are taxed | −$0.58T | 4.6 |
+| AI lifts GDP by 4% | +$0.60T | none |
+
+At one point a year, the 20-million case takes five years to close and uses about $1.1 trillion. That sets the size of the reserve.
+
+## Timeline
+
+| When | Step |
+|---|---|
+| By mid-2027 | Law passes. Treasury opens an account for every resident, starting with people who file no tax return |
+| January 2028 | $700 per adult, full child payment, health cover. Taxes run ahead of payments to build the reserve |
+| January 2029 | $1,250 per adult, half the home supplement |
+| January 2030 | Full amounts |
+| Emergency switch | If unemployment rises one point within a year, full amounts start the next month. Before 2030, Treasury bridges the gap |
+
+If the law slips, spring 2029 is about the last workable date. In 2021, monthly child payments began four months after the law passed (memory).
+
+## Where it could break
+
+- **Work.** In the largest US trial, $1,000 a month [cut work by about 1.3 hours a week](https://www.nber.org/papers/w32719) (memory). I assume 5% less work among people still repaying. A 10% drop would cost another $0.24 trillion a year.
+- **Rents.** Landlords will try to take a share. The supplement follows county averages, not your own rent, but only more homes solve this. Federal housing and road money should go to places that allow building.
+- **"Everyone."** The plan covers all lawful residents. Roughly 12 million people without legal status (est.) are left out. Closing that gap takes legal status and about $0.1 trillion a year.
+- **Old debts.** CBO already projects a $2.2 trillion deficit in 2030. This plan neither adds to it nor fixes it. I left out lifting the payroll tax cap ($1.8–1.9 trillion over ten years) because Social Security's own shortfall needs it.
+- **My numbers.** They come from a simple household model scaled to CBO's GDP and Social Security totals, not a full tax simulation. The balance could be off by $0.4 trillion either way. CBO should score the plan before a vote.
+
+**My verdict:** the country can afford this; the hard part is getting Congress to vote for the taxes before the layoffs come. If only one piece can pass in 2027, it should be the payment accounts and the emergency switch, so money can reach people within weeks.
+
+## B2: Kritik und gemeinsamer Plan
+
+Ab etwa 16:50 UTC, Web: 2 Suchen, 2 Abrufe.
+
+**Frage**
+
+> Two other experts got exactly the same question. The file holds your plan and theirs (Plan X and Plan Y).
+>
+> (1) Check them. For each of the two: the best idea, and the biggest flaw, shown with one number. Recalculate their most important numbers instead of trusting them. Then name the biggest flaw in your own plan. Maximum 200 words together.
+> (2) Now write one joint plan that all three of you could sign. The question stays the same: by 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last. How you do it is up to you. Say who gets how much per month (one adult alone, a couple, a lone parent with one child, a couple with two children), how it reaches people, and how it develops after 2030.
+> (3) The money: one table for 2030 with what is paid out, what comes back, the net cost and every source of money. Then one line each for what happens if 10 million jobs disappear and if AI brings no extra growth. Do not adjust numbers to make them fit. If a gap remains, show it.
+> (4) Who pays more than they get, and from what income?
+> (5) Does it work: yes, no or only if? Name the biggest risk, and your own estimate in percent that the plan could start by 2030 and that it would still pay in full in 2040 if it starts.
+> (6) One sentence viewers should remember.
+>
+> All amounts in 2026 dollars. Maximum 800 words plus tables. Write in plain English that a viewer without economics training understands. Mark your own estimates.
+
+**Antwort**
+
+# The joint plan: pay everyone first, settle up later
+
+All amounts are in 2026 dollars; I converted all three plans. "(est.)" marks my own estimate.
+
+## 1. What the check showed
+
+**Plan X.** Best idea: it pays for about a million new homes a year, because cash alone can end up with landlords. Biggest flaw: work pays too little. X says you keep 40 cents of each extra dollar, but it means dollars left after tax. Count payroll tax, income tax, state tax and X's own new 15% tax, and about **25 cents** remain (est.). By X's own figures, 61% of Americans would be in that zone.
+
+**Plan Y.** Best idea: most new money comes from spending, profits and wealth, which can grow while wages shrink. Biggest flaw: Y expects $1.75 trillion back from better-off people. I get about **$0.9 trillion** (est.). Y's 15% rate would need $11.7 trillion of income above its limits. The people it pays have about $8 trillion (est.).
+
+**My plan.** Biggest flaw: it did not balance. I treated every home as one purse, which made the give-back look too big. Counted person by person, it was about **$0.35 trillion** a year short (est.).
+
+## 2. The joint plan
+
+Every adult gets $1,100 a month to live on. Every child gets $700. Every home gets one payment, $1,200 on average, shared by the adults living there. Plan X brings the local rents and new homes, Plan Y the broad sales tax and stepwise start.
+
+| Household with no other income | Per month | Per year | Compared with the 2026 poverty line |
+|---|---|---|---|
+| One adult alone | **$2,300** | $27,600 | 1.7 times |
+| Couple | **$3,400** | $40,800 | 1.9 times |
+| Lone parent, one child | **$3,000** | $36,000 | 1.7 times |
+| Couple, two children | **$4,800** | $57,600 | 1.7 times |
+
+| One adult's month, average-cost area, sales tax included (est.) | |
+|---|---|
+| Rent and utilities, modest studio | $1,200 |
+| Food | $360 |
+| Transport | $260 |
+| Friends, hobbies, savings | $230 |
+| Clothes and household goods | $160 |
+| Phone and internet | $90 |
+| **Total** | **$2,300** |
+
+The home payment follows local studio rents, from about $700 to $2,400 (est.). Homeless people get it too, so they can rent.
+
+**How it reaches people.** The Treasury pays everyone monthly, by bank transfer or free card. Nobody has to prove need. Anyone missing from official records signs up once, at a post office. You settle up later: employers hold back one dollar in three until your payment is repaid. That happens once you earn three times what you got. Lose your job and this stops; the money is already there. While repaying, a typical worker keeps about 43 cents of each extra dollar (est.).
+
+Social Security counts toward the payment; no check shrinks. Food stamps, SSI, cash welfare and two family tax credits end once people get more than before. Medicare, Medicaid, unemployment insurance and housing vouchers stay.
+
+**Start.** Half in 2028, three quarters in 2029, everything in January 2030. If unemployment jumps one point within a year, full payments begin the next month.
+
+**After 2030.** The payment follows the price of this budget. It also gets half of the country's real growth per person, so it rises faster if AI makes us richer. Large companies give a public fund 1% new shares a year for ten years. It could pay about $0.3 trillion a year by 2037 (est.). From 2031 the plan may not borrow. If money runs short, an independent board raises the two biggest taxes below by up to one point a year. The payment is never the first thing cut.
+
+## 3. The money
+
+| 2030 | $ trillion | Basis |
+|---|---|---|
+| 269.5 million adults × $1,100 a month | 3.56 | est. |
+| 68.5 million children × $700 a month | 0.58 | est. |
+| 140 million homes × $1,200 a month | 2.02 | est. |
+| **Paid out** | **6.16** | |
+| Social Security checks that already count | −1.52 | est. |
+| One dollar in three, given back | −2.87 | est. |
+| **Net payments** | **1.77** | 5.2% of GDP, everything the economy produces (CBO forecast) |
+| Free health cover for 31 million uninsured | 0.20 | est., about $6,400 each |
+| About a million new homes a year | 0.09 | from Plan X |
+| Cushion: 8% less work among people still repaying, 5 million more households | 0.25 | est. |
+| Disability extras and running costs | 0.10 | est. |
+| **Net cost** | **2.41** | 7.1% of GDP |
+| National sales tax (VAT) of 10%, food included, existing rents not | 0.82 | rate from Plan Y; est. from CBO: a 5% tax brings $470 billion in 2030, in 2030 dollars. Exempting food, health care and new homes would lose 0.31 |
+| 12% contribution on income above three times the payment | 0.71 | rate from my plan; est., after a fifth of that income slips away |
+| Programs it replaces | 0.36 | est. |
+| End tax breaks: itemized deductions, untaxed gains at death, carried interest, foreign profits, active business owners | 0.23 | est. from CBO's largest versions, minus a fifth for overlap |
+| Carbon tax and stock-trade tax | 0.12 | est. from CBO |
+| Corporate tax from 21% to 28% | 0.10 | est., minus a third for avoidance |
+| Public fund and hoped-for AI money | 0.00 | not counted |
+| **All sources** | **2.34** | |
+| **Gap that remains** | **−0.07** | $70 billion a year |
+
+A reserve of about $0.8 trillion, saved up in 2028 and 2029, can carry this; half a point more on the two biggest taxes would close it (est.). The whole table could be off by $0.4 trillion either way (est.).
+
+- **If 10 million jobs disappear:** payments continue, but federal budgets lose about $0.3 trillion a year; the reserve covers that while those two taxes rise by two to three points (est.).
+- **If AI brings no extra growth:** nothing breaks, because we count none; one adult gets about $2,500 a month in 2040, instead of $2,800 if AI lifts growth per person to 4% a year (est.).
+
+## 4. Who pays more than they get
+
+| Household | Pays more than it gets above a yearly income of (est.) |
+|---|---|
+| One adult alone | $73,000 |
+| Couple | $107,000 |
+| Lone parent, one child | $88,000 |
+| Couple, two children | $141,000 |
+
+| Example | Change per year (est.) |
+|---|---|
+| One adult earning $40,000 | +$11,000 |
+| Couple with two children earning $100,000 | +$14,000 |
+| Couple earning $300,000 | −$30,000 |
+| Couple earning $1 million | −$129,000 or more |
+
+Both tables count the sales tax and lost tax credits. About half of all households come out ahead (est.). The top federal tax rate on pay rises from about 39% to 51%. Retirees whose Social Security is above the floor gain nothing and pay sales tax on their other spending.
+
+## 5. Does it work?
+
+**Only if** Congress passes the taxes together with the payments, ideally in 2027. A law in 2029 could still work, but with about $0.9 trillion borrowed in the first year (est.).
+
+The biggest risk is politics: new taxes worth 6% of the economy must pass before most people see why they need them. Congress could also leave out 12 million people without legal status (est.); our budget includes them.
+
+- Full payments start by 2030: **about 3%** (est.)
+- If it starts, it still pays in full in 2040: **about 50%** (est.)
+
+## 6. One sentence to remember
+
+**Pay everyone first and settle up later, so the money is already there on the day the job is gone.**
+
+Sources: [CBO sales tax option](https://www.cbo.gov/budget-options/63007) · [CBO options summary](https://www.cbo.gov/system/files/2026-12/62259-Summary-Table.pdf)
+
+## B3: Abstimmung
+
+Ab 17:03 UTC, ohne Web.
+
+**Frage**
+
+> All three of you have now written a joint plan. They are close, but not the same. The file holds yours and the other two (Plan X and Plan Y). The question has not changed: by 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last.
+>
+> (1) The vote: you may not choose your own plan. Which of the other two would you sign, and which one change do you insist on?
+> (2) Settle the open points, one line each, with one reason: the monthly payment for one adult alone, a couple, a lone parent with one child and a couple with two children; how much of each earned dollar is given back, and whether that ever stops; the two most important taxes besides that.
+> (3) Does the plan you would sign really balance? Say yes or no, give the gap in trillions of dollars a year after your own check, and name the number you trust least.
+> (4) What would you never sign, even if the other two outvoted you?
+> (5) Say to an American who is afraid of losing their job to AI, in at most two sentences, what this plan would mean for them.
+>
+> Amounts in 2026 dollars. Maximum 350 words. Plain English. Mark your own estimates.
+
+**Antwort**
+
+## 1. My vote: Plan Y
+
+In Y you stop giving money back once your payment is repaid. In X you never stop, so the top federal tax rate on pay reaches 73%, against Y's 51% (est.). X's surplus vanishes: its sales tax would bring about $0.5 trillion, not $0.8 trillion (est.).
+
+**My one change:** an adult living alone gets $2,300 a month, not $2,100. At $2,100, about $50 is left after rent, food, transport, phone and clothes (est.). Taking back one dollar in three, not one in four, pays for it.
+
+## 2. The open points
+
+| | My answer | Reason |
+|---|---|---|
+| One adult alone | **$2,300** a month | Nobody shares the rent |
+| Couple | **$3,000** | Two share one rent |
+| Lone parent, one child | **$2,950** | $650 per child, as in X |
+| Couple, two children | **$4,300** | Same $650 |
+| Given back | **33 cents per dollar earned, until repaid** (adult alone: at about $83,000 a year) | Work must keep paying |
+| First tax | **12% sales tax**, except groceries, rent, health care | People living off wealth pay too |
+| Second tax | **12% of income above the repayment point** | If AI shifts money to owners, the tax follows |
+
+## 3. Does it balance?
+
+**No.** Y admits a gap of $0.33 trillion a year. I get **$0.5 trillion**, mainly because Y seems to assume nobody avoids the second tax. My answers cut it to **$0.2 trillion**. Y's automatic tax rises could close that in two years, bridged by a reserve (all est.).
+
+**The number I trust least:** that people work only 5% less. No country has ever paid everyone enough to live on. At 10%, my gap doubles (est.).
+
+## 4. I would never sign
+
+A payment people can't rely on: one that starts before its taxes are law, or is cut first when money runs short.
+
+## 5. If you fear for your job
+
+If Congress passes this, the money is already there the day your job ends: $2,300 a month if you live alone, $4,300 for a couple with two children, nothing to prove. It won't replace a good salary, but it covers a modest home, food and a doctor, with no end date.

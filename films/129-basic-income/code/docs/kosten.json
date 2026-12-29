@@ -8,8 +8,16 @@
   "r2-astra": 0.3838932,
   "r2-gemini": 0.34780125,
   "r3-astra": 0.3888848,
-  "r3-gemini": 0.338565
+  "r3-gemini": 0.338565,
+  "r4-astra": 0.3277736,
+  "r4-gemini": 0.426786,
+  "b1-astra": 0.3249968,
+  "b1-gemini": 0.30651165,
+  "b2-astra": 0.3689032,
+  "b2-gemini": 0.66361095,
+  "b3-astra": 0.095074,
+  "b3-gemini": 0.194634
  },
- "summe": 4.5057,
+ "summe": 7.214,
  "hinweis": "Claude läuft über das Abo und kostet hier nichts extra."
 }
