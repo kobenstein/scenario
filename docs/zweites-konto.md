@@ -29,9 +29,9 @@ Pfade unter `/mnt/project-files/` gibt es nur in Konto A. Kleine Textdateien von
 
 Die geplanten Aufgaben laufen nur in Konto A. In Konto B nicht noch einmal anlegen, sonst gehen Mails und Kommentare doppelt raus. Einzige Ausnahme ist der Kurs-Kommentar: Bei eigenen Filmen setzt und pinnt ihn Konto B selbst, mit einem einmaligen Termin kurz nach der Sendezeit (Skill `good-takeoff-upload` §4, Lino 27.12.).
 
-## Als Nächstes: sechs Filme bis 5.1.2027
+## Als Nächstes: Filme auf Vorrat
 
-Plan im privaten Repo: `good-takeoff-intern/uebergabe/plan-2026-12-31-bis-2027-01-05/README.md`. **Konto A baut nur, was dort in der Spalte „Für Konto A“ freigegeben ist, zurzeit (29.12.) ist das keiner.** Fest sind #117 (31.12.), #129 „I Asked 3 AIs to Make Basic Income Work“ (Vorschlag 1.1.), #130 „I Gave 3 AIs $1 Trillion a Year to Fix the Planet“ (3.1.) und #120 (2.1.), alle vier in Konto B. 4.1. und 5.1. sind offen. Gültig ist immer `films/belegung/`.
+Reihenfolge im privaten Repo: `good-takeoff-intern/uebergabe/plan-2026-12-31-bis-2027-01-05/README.md`. **Kein Film hat mehr einen festen Termin** (Lino 29.12.): so schnell wie möglich vorproduzieren, ein fertiger Film kommt auf den nächsten freien Tag um 17:00 Wien, vorher über die YouTube-API prüfen. **Konto A baut nur, was dort in der Spalte „Für Konto A“ freigegeben ist, zurzeit (29.12.) ist das keiner.** In Arbeit in Konto B: #117, #120, #129 und #130. Gültig ist immer `films/belegung/`.
 
 ## Übergabe Film #111 „AI Insiders: 2027 Will Feel Like 10 Years“: erledigt
 
