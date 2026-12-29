@@ -1,8 +1,8 @@
 {
   "film": "AI Will Make Your Body Age Backwards",
-  "konto": "A",
-  "stand": "wartet",
-  "branch": "claude/project-thread-b289ni",
-  "seit": "2026-12-26",
-  "hinweis": "Pausiert."
+  "konto": "B",
+  "stand": "baut",
+  "branch": "claude/project-thread-386pei",
+  "seit": "2026-12-29",
+  "hinweis": "Von Konto A übernommen (dort seit 24.12. pausiert, letzter Commit auf claude/project-thread-b289ni vom 24.12.). Auftrag Lino, 29.12.: Skript gezielt überarbeiten, danach Bau. Konto A bitte nichts mehr daran ändern."
 }
