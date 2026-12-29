@@ -1,6 +1,6 @@
 # Fragen an die drei KIs
 
-Befragt werden Claude Opus 5.6, das beste verfügbare GPT Astra und Grok 4.7 (Auswahl Lino, 29.12.2026: ChatGPT Astra und Grok neben Claude).
+Befragt werden sollen Claude Opus 5.6, das beste verfügbare GPT Astra und Gemini 4 Neon. Gemini statt Grok ist ein Vorschlag von Claude, weil Grok in Recherche-Tests klar zurückliegt. Linos Antwort dazu steht aus.
 
 ## Feste Vorgabe: bedingungslos und hoch genug (Lino, 29.12.)
 Es muss ein echtes bedingungsloses Grundeinkommen sein, von dem man würdevoll leben kann, auch ohne Job. Keine KI darf auf einen kleinen Betrag, Bedingungen oder einen Haushaltsbetrag ausweichen.
@@ -24,6 +24,8 @@ Ehrlich dazusagen: 2.500 Dollar liegen über der Armutsgrenze, decken allein leb
 
 **Aktueller Anlass:** Die EU-Kommission hat am 7.7.2026 eine neue Europäische Bürgerinitiative zum bedingungslosen Grundeinkommen registriert (citizens-initiative.europa.eu, Initiative 2026/000008). Laut Organisatoren beginnt die Unterschriftensammlung am 4.1.2027, und „hoch genug“ heißt dort mindestens 60 % des mittleren Einkommens im Land (https://eci-ubi.eu/). Starttermin vor dem Skript an der amtlichen Seite prüfen.
 
+**Spielraum der KIs (Entwurf, von Lino noch nicht bestätigt):** Neue Gesetze und Steuern sind erlaubt. Der Plan muss wirtschaftlich und praktisch funktionieren, wird aber nicht an den heutigen Mehrheiten im Kongress gemessen. „Keine Inflation“ und „keine Jobverluste“ werden nicht verlangt. Stattdessen muss die KI zeigen, wie die Kaufkraft erhalten bleibt und ob der Plan auch hält, wenn durch KI viele Jobs wegfallen.
+
 ## Spielregeln
 - Alle drei bekommen denselben Wortlaut, in einem frischen Gespräch ohne Vorwissen über den Film. Claude antwortet deshalb nicht aus dem Film-Thread heraus.
 - Höchste angebotene Denkstufe. In Runde 1 recherchiert jedes Modell selbst im Web (Lino, 29.12.: keine kurze Antwort, sondern Tiefenrecherche). Danach ist die Suche bei allen an. Weicht ein Modell ab, wird das notiert.
@@ -42,6 +44,9 @@ Ehrlich dazusagen: 2.500 Dollar liegen über der Armutsgrenze, decken allein leb
 > - Unconditional: no means test, no work requirement, no proof of willingness to work.
 > - High enough to live in dignity without a job: at least $2,500 per month for every adult, after tax, in today's dollars, rising with living costs. This is about 60 percent of the US median disposable income, the European yardstick for the poverty line. You set the amount for children and justify it.
 > - A phase-in is allowed, but it must reach the full amount for everyone by a year you name.
+> - You may propose new laws, taxes and institutions. Do not limit the plan to what today's Congress would pass, but it must work economically and in practice. Name the most important laws that would have to change.
+> - The payment may rise with prices. Explain how it keeps its purchasing power over time, and what your plan does to rents and prices.
+> - The plan must still be funded if artificial intelligence eliminates a large share of today's jobs. Show what happens to your funding if income from work falls sharply.
 >
 > A smaller payment, a payment that shrinks as a person earns more, or a payment tied to conditions does not count as a solution. Recovering money through general taxes is allowed if you show it openly.
 >
