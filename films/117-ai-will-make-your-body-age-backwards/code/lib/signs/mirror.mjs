@@ -128,11 +128,15 @@ const LINES = {
     c.moveTo(18, 18); c.arc(0, 18, 18, 0, 7);
     for (let i = 0; i < 3; i++) { const a = (i * Math.PI) / 3 + 0.2; c.moveTo(Math.cos(a) * 11, 18 + Math.sin(a) * 11); c.lineTo(-Math.cos(a) * 11, 18 - Math.sin(a) * 11); }
   },
-  suitcase: (c) => {
-    c.roundRect(-34, -18, 68, 56, 8);
-    c.moveTo(-14, -18); c.lineTo(-14, -34); c.arcTo(-14, -40, -8, -40, 6); c.lineTo(8, -40); c.arcTo(14, -40, 14, -34, 6); c.lineTo(14, -18);
-    c.moveTo(-18, -18); c.lineTo(-18, 38); c.moveTo(18, -18); c.lineTo(18, 38);
-    c.moveTo(-26, 38); c.lineTo(-26, 44); c.moveTo(26, 38); c.lineTo(26, 44);
+  suitcase: (c) => { // tipped on the edges of a staircase
+    c.moveTo(-46, 46); c.lineTo(-20, 46); c.lineTo(-20, 26); c.lineTo(8, 26); c.lineTo(8, 6); c.lineTo(36, 6); c.lineTo(36, -14); c.lineTo(47, -14);
+    const [cos, sin] = [Math.cos(-0.62), Math.sin(-0.62)];
+    const at = (x, y) => [-12 + x * cos - y * sin, -6 + x * sin + y * cos];
+    const line = (...points) => points.forEach(([x, y], i) => (i ? c.lineTo(...at(x, y)) : c.moveTo(...at(x, y))));
+    blob(c, [[-32, -17], [-26, -23], [26, -23], [32, -17], [32, 17], [26, 23], [-26, 23], [-32, 17]].map(([x, y]) => at(x, y)), { k: 0.3 });
+    line([-14, -23], [-14, 23]);
+    line([14, -23], [14, 23]);
+    line([32, -10], [43, -10], [43, 10], [32, 10]);
   },
   eye: (c) => { blob(c, [[-40, 2], [-20, -20], [0, -26], [20, -20], [40, 2]], { close: false }); blob(c, [[-40, 2], [-20, 18], [0, 22], [20, 18], [40, 2]], { close: false }); c.moveTo(15, -2); c.arc(0, -2, 15, 0, 7); c.moveTo(5, -2); c.arc(0, -2, 5, 0, 7); },
   arm: (c) => { blob(c, [[-44, 30], [-20, 28], [6, 34], [30, 20], [34, -10], [40, -34]], { close: false }); blob(c, [[-42, 6], [-22, -2], [-4, -16], [10, -2], [12, -16], [18, -38]], { close: false }); },

@@ -1,8 +1,8 @@
 [
 {
 "id": "H.01",
-"start": 0.7,
-"dur": 4.28,
+"start": 0.72,
+"dur": 4.19,
 "text": "Artificial intelligence is learning to make your body age backwards.",
 "type": "W",
 "picture": "LEITBILD, Bild 0 = Thumbnail B ohne Schrift: dein Körper als riesige nachtblaue Gestalt, Kopf und Schultern bis oben, in der Brust die goldene Rückspul-Taste als einziges Licht; du winzig davor, gelber Mantel, silberner Bob, gebeugt. „Artificial intelligence\" ein schmaler Cyan-Reif senkt sich um die Gestalt und tastet sie ab · „learning\" sein Licht bleibt an der Brust hängen · „backwards\" die Taste flammt auf, Gold läuft rückwärts durch die Adern, die Gestalt und du richten sich auf, dein Bob wird dunkel",
@@ -10,8 +10,8 @@
 },
 {
 "id": "H.02",
-"start": 4.98,
-"dur": 1.49,
+"start": 4.91,
+"dur": 1.6,
 "text": "Not slower aging.",
 "type": "M",
 "picture": "Weite Ebene, tiefe Abendsonne hinter dir: du mit Stock, dein langer Schatten vor dir ist krumm und alt, er wächst weiter, nur langsamer ⇐ die goldene Taste sinkt als Abendsonne an den Horizont",
@@ -19,7 +19,7 @@
 },
 {
 "id": "H.03",
-"start": 6.47,
+"start": 6.51,
 "dur": 1.8,
 "text": "Reverse aging.",
 "type": "W",
@@ -28,8 +28,8 @@
 },
 {
 "id": "H.04",
-"start": 8.27,
-"dur": 2.16,
+"start": 8.31,
+"dur": 2.17,
 "text": "Picture the morning you turn sixty.",
 "type": "S",
 "picture": "Bad vor Tagesanbruch, der ovale Goldspiegel ist die einzige Lampe, du von hinten; am Beckenrand ein kleiner Kuchen mit den Kerzen 6 und 0 („sixty\" sie gehen an) ⇐ der Sprungbogen der goldenen Gestalt schließt sich zum leuchtenden Oval",
@@ -37,8 +37,8 @@
 },
 {
 "id": "H.05",
-"start": 10.43,
-"dur": 3.79,
+"start": 10.48,
+"dur": 3.78,
 "text": "You're at the bathroom mirror, and your body has been leaving you notes.",
 "type": "M",
 "picture": "„mirror\" im Oval steht einen Atemzug lang dein junges Ich mit dunklem Bob, dann wieder du (Thumbnail A) · „your body\" von oben greift die riesige nachtblaue Hand der Gestalt herein · „notes\" sie drückt den dritten Zettel an den Rahmen, zwei hängen schon; darauf kleine Goldzeichnungen: Hand, Brust, Koffer",
@@ -46,8 +46,8 @@
 },
 {
 "id": "H.06",
-"start": 14.22,
-"dur": 3.81,
+"start": 14.26,
+"dur": 3.67,
 "text": "A cut on the back of your hand, weeks old, still open.",
 "type": "M",
 "picture": "Dein Handrücken als Hügelland im Spiegellicht, quer darüber der Schnitt, der noch bernsteinfarben glimmt; „weeks old\" ein Pflaster löst sich und fällt zu den vielen alten daneben · „still open\" der Spalt atmet ⇐ die gezeichnete Hand auf dem Zettel bekommt Licht und Haut",
@@ -55,8 +55,8 @@
 },
 {
 "id": "H.07",
-"start": 18.03,
-"dur": 2.99,
+"start": 17.93,
+"dur": 3.0,
 "text": "A December cold you can still hear in your chest.",
 "type": "M",
 "picture": "Deine Silhouette groß im Profil, in der Brust wie hinter rundem Glas ein nächtlicher Schneesturm; „hear\" bei jedem Atemzug wirbeln die Flocken auf, das Glas zittert ⇐ der Schnitt weitet sich zum runden Fenster, dahinter schneit es",
@@ -64,17 +64,17 @@
 },
 {
 "id": "H.08",
-"start": 21.02,
-"dur": 3.05,
+"start": 20.93,
+"dur": 3.07,
 "text": "The suitcase you couldn't carry up the stairs.",
 "type": "M",
-"picture": "Von ganz oben ein Treppenhaus wie ein Schneckenhaus, ein Lichtschein von unten: auf der dritten Stufe du winzig, der Koffer neben dir riesig und schwer; „couldn't carry\" du ziehst mit beiden Händen, er kippt, rutscht eine Stufe zurück und bleibt unten stehen ⇐ das runde Fenster wird zum runden Auge des Treppenhauses",
+"picture": "Von ganz oben ein Treppenhaus wie ein Schneckenhaus, der helle Boden unten ist blankes Spiegelglas: auf der dritten Stufe du winzig, der Koffer neben dir riesig und schwer; „couldn't carry\" du ziehst mit beiden Händen, er kippt, rutscht eine Stufe zurück und bleibt unten stehen ⇐ das runde Fenster wird zum runden Auge des Treppenhauses",
 "mark": "N"
 },
 {
 "id": "H.09",
-"start": 24.07,
-"dur": 2.38,
+"start": 24.0,
+"dur": 2.21,
 "text": "Here is what the mirror doesn't show.",
 "type": "M",
 "picture": "Ganz nah am Spiegel: das Goldglas wird weich wie Wasser, dein Spiegelbild löst sich in lauter runde Zellen auf, die Kamera geht hinein ⇐ das helle Auge des Treppenhauses unten ist das Spiegeloval",
@@ -82,8 +82,8 @@
 },
 {
 "id": "H.10",
-"start": 26.45,
-"dur": 4.24,
+"start": 26.21,
+"dur": 4.17,
 "text": "Everything your cells knew when you were young is still written inside them.",
 "type": "E",
 "picture": "Im Kern einer Zelle wie in einem runden Saal aus Licht: ein riesiges aufgeschlagenes Buch, jede Zeile aus feinen Goldstrichen; „still written\" der Glanz läuft über alle Seiten; du winzig auf dem Rand ⇐ eine Zelle wächst, ihr Kern wird zum Saal",
@@ -91,8 +91,8 @@
 },
 {
 "id": "H.11",
-"start": 30.69,
-"dur": 2.36,
+"start": 30.38,
+"dur": 2.16,
 "text": "They simply stopped reading most of it.",
 "type": "E",
 "picture": "„stopped reading\" der Lichtkegel über dem Buch zieht sich zusammen, Zeile um Zeile wird dunkel, nur ein schmaler Fleck bleibt hell",
@@ -100,8 +100,8 @@
 },
 {
 "id": "H.12",
-"start": 33.05,
-"dur": 1.42,
+"start": 32.54,
+"dur": 1.47,
 "text": "That isn't a hope.",
 "type": "M",
 "picture": "Eine Hand stellt eine Glasschale hart auf den Labortisch, das Licht darin schwappt: kein Wunsch, ein Ding ⇐ der helle Fleck auf der Seite ist der Boden der Schale",
@@ -109,8 +109,8 @@
 },
 {
 "id": "H.13",
-"start": 34.47,
-"dur": 6.62,
+"start": 34.01,
+"dur": 6.43,
 "text": "Researchers took skin cells from middle-aged people, nudged them backwards for a couple of weeks, then measured again.",
 "type": "E",
 "picture": "„took skin cells\" eine Pipette setzt Zellen in die Schale, daneben brennt eine Kerzenuhr tief bei 50 · „nudged them backwards\" der Schatten der Schale dreht sich wie auf einer Sonnenuhr rückwärts, dreizehn Runden, eine je Tag · „measured again\" das Zahlenband rückt an die Flamme",
@@ -118,17 +118,17 @@
 },
 {
 "id": "H.14",
-"start": 41.09,
-"dur": 2.21,
+"start": 40.44,
+"dur": 1.94,
 "text": "About thirty years younger.",
 "type": "E",
-"picture": "Untersicht, die Kerze ragt wie ein Turm: das Wachs läuft hinauf, der Rauch kehrt in den Docht zurück, die Flamme steigt am Band von 50 auf 20, das ganze Bild wird hell; groß „About thirty years younger\". Klein: HUMAN SKIN CELLS IN A DISH · eLIFE 2022",
+"picture": "Untersicht, die Kerze ragt wie ein Turm: das Wachs läuft hinauf, der Rauch kehrt in den Docht zurück, die Flamme steigt am Band von 50 auf 20 (Zahlenband 20 bis 50), das ganze Bild wird hell; groß „About thirty years younger\". Klein: HUMAN SKIN CELLS IN A DISH · eLIFE 2022",
 "mark": "B*"
 },
 {
 "id": "H.15",
-"start": 43.3,
-"dur": 1.49,
+"start": 42.38,
+"dur": 1.47,
 "text": "And they were still skin.",
 "type": "E",
 "picture": "Hautlandschaft aus feinen Feldern, Härchen wie Bäume; ihr Licht streicht darüber, das Muster ist dasselbe wie vorher ⇐ das Wachs erstarrt zum Relief der Haut",
@@ -136,8 +136,8 @@
 },
 {
 "id": "H.16",
-"start": 44.79,
-"dur": 2.05,
+"start": 43.85,
+"dur": 2.03,
 "text": "They hadn't turned into something else.",
 "type": "E",
 "picture": "Die Schatten dessen, was sie nicht wurden, ziehen über die Haut und vergehen: eine verzweigte Nervenzelle, eine lange Muskelfaser",
@@ -145,8 +145,8 @@
 },
 {
 "id": "H.17",
-"start": 46.84,
-"dur": 2.04,
+"start": 45.88,
+"dur": 1.98,
 "text": "They had simply remembered.",
 "type": "E",
 "picture": "Das Buch: der Lichtkegel geht auf, Zeile um Zeile glüht zurück, ein goldenes Leseband legt sich an seine Stelle ⇐ die Felder der Haut klappen als Seiten auf",
@@ -154,8 +154,8 @@
 },
 {
 "id": "H.18",
-"start": 48.88,
-"dur": 4.54,
+"start": 47.86,
+"dur": 4.47,
 "text": "So if a cell can remember, what would come back first in you?",
 "type": "M",
 "picture": "Totale im Bad: du klein vor dem Spiegel, hinter dir an der Wand dein riesiger Schatten; „what would come back first\" nacheinander glimmen in ihm Hand, Brust und Arm auf, die drei Zettel flattern ⇐ das Buch klappt zu, sein Goldschnitt ist der Spiegelrahmen",
@@ -163,26 +163,26 @@
 },
 {
 "id": "H.19",
-"start": 53.42,
-"dur": 5.95,
+"start": 52.33,
+"dur": 6.0,
 "text": "There is a likely order, and one thing on that list can start coming back without any laboratory.",
 "type": "M",
-"picture": "Dein Schatten wird zur Karte: „a likely order\" ein goldener Faden verbindet Auge, Hand, Brust und Arm der Reihe nach · „one thing\" der Arm, das letzte, glimmt von allein weiter, ohne Reif und ohne Lampe, du drehst den Kopf zu ihm",
+"picture": "Dein Schatten wird zur Karte: „a likely order\" eine goldene Spirale verbindet Auge, Hand, Brust und Arm der Reihe nach, daran die Zahlen 1 bis 4 · „one thing\" der Arm, das letzte, glimmt von allein weiter, ohne Reif und ohne Lampe, du drehst den Kopf zu ihm",
 "mark": "B"
 },
 {
 "id": "H.20",
-"start": 59.37,
-"dur": 2.99,
+"start": 58.33,
+"dur": 2.86,
 "text": "But you can't turn back a clock you can't read.",
 "type": "E",
-"picture": "Eine Kerzenuhr, groß wie du, aber ihr Zahlenband ist leer: du willst die Flamme hochschieben und weißt nicht, wohin ⇐ die Kerze am Beckenrand wächst neben dir hoch",
+"picture": "Eine Kerzenuhr, groß wie du, vor einem Zifferblatt ohne Zahlen: du willst die Flamme hochschieben und weißt nicht, wohin; der Ring des Zifferblatts wird zum Reif ⇐ die Kerze am Beckenrand wächst neben dir hoch",
 "mark": "N"
 },
 {
 "id": "H.21",
-"start": 62.36,
-"dur": 4.07,
+"start": 61.19,
+"dur": 4.05,
 "text": "So first, a machine has to work out how old you really are.",
 "type": "E",
 "picture": "Der Cyan-Reif steht aufrecht wie ein Tor in der Nacht, „a machine\" er fährt über dich: davor gelber Mantel, dahinter deine Gestalt aus vielen kleinen Flammen, jede anders hoch · „work out\" das leere Band bekommt Zahlen · „really are\" die Flamme sucht zwischen 48 und 71 ⇐ das leere Band biegt sich zum Reif",
@@ -190,16 +190,16 @@
 },
 {
 "id": "H.22",
-"start": 66.43,
-"dur": 5.05,
+"start": 65.24,
+"dur": 5.28,
 "text": "It turns out the number on your birthday cake may be the least honest thing about you.",
 "type": "E",
-"picture": "Dein Geburtstagskuchen von unten, hoch wie ein Haus, die Kerzen 6 und 0; der Reif leuchtet von hinten, und „least honest\" ihr Schatten an der Wand ist keine 60, er wandert 47, 53, 66; die 6 wird weich und lehnt sich verlegen weg ⇐ der Reif legt sich als Tortenrand hin",
+"picture": "Du mit Laterne vor deinem Geburtstagskuchen, von unten, hoch wie ein Haus, die Kerzen 6 und 0; der Reif leuchtet von hinten, und „least honest\" ihr Schatten an der Wand ist keine 60, er wandert 47, 53, 66; die 6 wird weich und lehnt sich verlegen weg ⇐ der Reif legt sich als Tortenrand hin",
 "mark": "N"
 },
 {
 "id": "1.01",
-"start": 71.48,
+"start": 70.52,
 "dur": 6.48,
 "text": "In a small city in New Zealand, researchers have followed about a thousand people since the year they were born.",
 "type": "M",
@@ -208,7 +208,7 @@
 },
 {
 "id": "1.02",
-"start": 77.96,
+"start": 77.0,
 "dur": 5.36,
 "text": "At thirty-eight, nearly every one of them was measured, from their kidneys to their gums.",
 "type": "E",
@@ -217,7 +217,7 @@
 },
 {
 "id": "1.03",
-"start": 83.32,
+"start": 82.36,
 "dur": 2.34,
 "text": "Some of those bodies read under thirty.",
 "type": "E",
@@ -226,7 +226,7 @@
 },
 {
 "id": "1.04",
-"start": 85.66,
+"start": 84.7,
 "dur": 2.08,
 "text": "Some read over sixty.",
 "type": "E",
@@ -235,8 +235,8 @@
 },
 {
 "id": "1.05",
-"start": 87.74,
-"dur": 5.32,
+"start": 86.78,
+"dur": 5.24,
 "text": "People who could have shared a birthday party, living a generation apart.",
 "type": "E",
 "picture": "Zwei Achtunddreißigjährige an einer Festtafel, eine Torte mit 38, gleiche Haltung; „a generation apart\" das Kerzenlicht wirft ihre Schatten groß an die Wand: der eine springt jung, der andere geht krumm am Stock ⇐ die Flammenlinie hängt sich als Lichterkette über den Tisch",
@@ -244,8 +244,8 @@
 },
 {
 "id": "2.01",
-"start": 93.06,
-"dur": 3.84,
+"start": 92.02,
+"dur": 3.86,
 "text": "A machine can now find that gap in a single tube of your blood.",
 "type": "M",
 "picture": "Der Schein der Festtafel fällt als einziger Tropfen in ein Röhrchen, das wie ein Turm im Dunkeln steht, bernsteinfarben, selbst die Lampe des Bildes; du klein daneben, „that gap\" zwei Schatten, jung und alt, liegen nebeneinander im Bernstein ⇐ das Kerzenlicht der Tafel läuft zum fallenden Tropfen zusammen",
@@ -253,8 +253,8 @@
 },
 {
 "id": "2.02",
-"start": 96.9,
-"dur": 4.86,
+"start": 95.88,
+"dur": 4.62,
 "text": "Floating in it are thousands of proteins, tiny messages from your organs.",
 "type": "E",
 "picture": "Im Röhrchen wie in einem Bernsteinfluss: tausende kleine gefaltete Briefe treiben vorbei; „messages\" einer öffnet sich, „your organs\" unten werfen Herz, Leber und Gehirn neue hinein ⇐ die Kamera taucht durch das Glas",
@@ -262,8 +262,8 @@
 },
 {
 "id": "2.03",
-"start": 101.76,
-"dur": 6.41,
+"start": 100.5,
+"dur": 6.23,
 "text": "A learning algorithm, trained on blood from a huge number of people, judges how old each organ looks.",
 "type": "E",
 "picture": "Ein Feld aus Blutröhrchen bis zum Horizont, golden wie Weizen, „learning algorithm\" darüber geht der Reif auf wie ein Mond · „huge number of people\" sein Licht streicht übers Feld, Briefe steigen auf und ordnen sich in elf Schwärme · „how old each organ\" die Schwärme werden zu den elf Armen eines Kronleuchters, sein Stamm ist das Röhrchen mit deinem Blut, noch ohne Licht ⇐ die Schriftzeilen der Briefe werden zu Halmen",
@@ -271,8 +271,8 @@
 },
 {
 "id": "2.04",
-"start": 108.17,
-"dur": 0.96,
+"start": 106.73,
+"dur": 0.86,
 "text": "Your heart.",
 "type": "E",
 "picture": "Arm 1: ein Kerzenhalter in Herzform, die Flamme springt an, HEART",
@@ -280,8 +280,8 @@
 },
 {
 "id": "2.05",
-"start": 109.13,
-"dur": 0.85,
+"start": 107.59,
+"dur": 0.88,
 "text": "Your liver.",
 "type": "E",
 "picture": "Arm 2: Leberform, die Flamme steht tiefer, LIVER",
@@ -289,8 +289,8 @@
 },
 {
 "id": "2.06",
-"start": 109.98,
-"dur": 1.07,
+"start": 108.47,
+"dur": 1.06,
 "text": "Your brain.",
 "type": "E",
 "picture": "Arm 3: Gehirnform, die Flamme steht hoch, BRAIN",
@@ -298,8 +298,8 @@
 },
 {
 "id": "2.07",
-"start": 111.05,
-"dur": 3.06,
+"start": 109.53,
+"dur": 2.91,
 "text": "Eleven separate readings from one sample.",
 "type": "E",
 "picture": "Alle elf brennen, jede in anderer Höhe, der Saal wird golden, du winzig darunter mit langem Schatten; groß „Eleven separate readings\"",
@@ -307,8 +307,8 @@
 },
 {
 "id": "2.08",
-"start": 114.11,
-"dur": 2.65,
+"start": 112.44,
+"dur": 2.61,
 "text": "And it keeps turning up something unsettling.",
 "type": "M",
 "picture": "Der Leuchter genau von unten, elf Flammen im Kreis: eine fängt an zu zischen, alle Schatten im Saal schwanken ⇐ die Kamera fährt senkrecht unter den Leuchter",
@@ -316,8 +316,8 @@
 },
 {
 "id": "2.09",
-"start": 116.76,
-"dur": 6.04,
+"start": 115.05,
+"dur": 6.15,
 "text": "Nearly one in five people carries one organ that has quietly run far ahead of the rest.",
 "type": "E",
 "picture": "Fünf riesige Menschen von hinten, dunkel wie Fenster bei Nacht, in jedem Rücken ein kleiner Leuchter; „one organ\" beim fünften brennt eine Kerze an beiden Enden, weit voraus; groß „Nearly one in five\". Klein: NATURE 2023 ⇐ der Leuchter verfünffacht sich in fünf Rücken",
@@ -325,17 +325,17 @@
 },
 {
 "id": "2.10",
-"start": 122.8,
+"start": 121.2,
 "dur": 1.41,
 "text": "Now flip it.",
 "type": "M",
-"picture": "Das ganze Bild kippt wie eine Spielkarte um, auf der Rückseite ist Tag ⇐ das Bild selbst ist die Karte",
+"picture": "Das ganze Bild kippt wie eine Spielkarte um, auf der Rückseite ist die Tagwiese von 2.11 ⇐ das Bild selbst ist die Karte",
 "mark": "N"
 },
 {
 "id": "2.11",
-"start": 124.21,
-"dur": 6.76,
+"start": 122.61,
+"dur": 7.04,
 "text": "People whose brain and immune system both read young were less than half as likely to die in the years they were followed.",
 "type": "E",
 "picture": "Auf der Rückseite der Karte ist Tag: zwei gleich große Menschen vor einer tiefen Sonne, hinter jedem liegt ein Schatten, RISK OF DYING DURING THE STUDY; „brain and immune system\" im zweiten gehen Gehirn und Abwehr golden an · „less than half\" sein Schatten schrumpft auf 44 Prozent. Klein: NATURE MEDICINE 2025 ⇐ das gekippte Bild landet als Wiese im Tageslicht",
@@ -343,8 +343,8 @@
 },
 {
 "id": "2.12",
-"start": 130.97,
-"dur": 2.93,
+"start": 129.65,
+"dur": 2.82,
 "text": "So a racing organ isn't a sentence.",
 "type": "M",
 "picture": "Ein Richterhammer, groß wie ein Haus, fällt auf die kleine Kerze mit den zwei Flammen zu und bleibt eine Handbreit darüber stehen ⇐ der lange Schatten hebt sich und ist der Stiel",
@@ -352,8 +352,8 @@
 },
 {
 "id": "2.13",
-"start": 133.9,
-"dur": 1.3,
+"start": 132.47,
+"dur": 1.28,
 "text": "It's an address.",
 "type": "E",
 "picture": "Unter der Kerze liegt jetzt ein Briefumschlag, die Adresse schreibt sich von selbst: Your kidneys",
@@ -361,8 +361,8 @@
 },
 {
 "id": "2.14",
-"start": 135.2,
-"dur": 2.29,
+"start": 133.75,
+"dur": 2.19,
 "text": "It tells you where to look first.",
 "type": "M",
 "picture": "Der Brief gleitet in einen Schlitz im riesigen dunklen Rücken der Gestalt, genau bei den Nieren geht Licht an ⇐ der Umschlag dreht sich hochkant und passt in den Schlitz",
@@ -370,8 +370,8 @@
 },
 {
 "id": "2.15",
-"start": 137.49,
-"dur": 5.04,
+"start": 135.94,
+"dur": 5.24,
 "text": "For now, these blood readings live mostly in research labs, not in your doctor's office.",
 "type": "M",
 "picture": "Vorn die Praxis deiner Ärztin am Abend, an der Decke nur ein leerer Haken, ihr seht beide hinauf; durchs Fenster fern auf dem Hügel das Labor, in dem der Leuchter strahlt („research labs\" zuerst, „your doctor's office\" dann) ⇐ der helle Schlitz weitet sich zum Fenster",
@@ -379,8 +379,8 @@
 },
 {
 "id": "2.16",
-"start": 142.53,
-"dur": 2.43,
+"start": 141.18,
+"dur": 2.49,
 "text": "But blood isn't the only way in.",
 "type": "M",
 "picture": "Dunkle Wand, darin als schmales Fenster das Röhrchen; „the only way in\" daneben geht ein zweites Fenster auf, rund: die Blende einer Kamera öffnet ihre Lamellen ⇐ der Leuchter in der Ferne zieht sich zum Röhrchen zusammen",
@@ -388,8 +388,8 @@
 },
 {
 "id": "2.17",
-"start": 144.96,
-"dur": 5.82,
+"start": 143.67,
+"dur": 5.93,
 "text": "Alex Zhavoronkov builds machines that work from something almost insultingly simple.",
 "type": "M",
 "picture": "Jahrmarkt bei Nacht: ein Mann im Schiefermantel von hinten, ALEX ZHAVORONKOV, hinter ihm türmt sich eine Maschine aus Reifen bis in den Himmel; „insultingly simple\" er zieht das Tuch weg, und darunter steht nur ein kleiner Fotoautomat; daneben die Bude GUESS YOUR AGE, ihr Ausrufer lässt die Karte sinken ⇐ die Lamellen der Blende werden zu den Glühbirnen der Bude",
@@ -397,8 +397,8 @@
 },
 {
 "id": "2.18",
-"start": 150.78,
-"dur": 9.5,
+"start": 149.6,
+"dur": 9.59,
 "text": "[CLIP C7]",
 "type": "C",
 "picture": "Nur Ton, eigenes Bild: ein Fotoautomat auf dem Jahrmarkt, Vorhang zu, darunter deine Schuhe; „photo\" Blitz, der Streifen fällt heraus, der Reif am Automaten liest ihn; „just looking at you\" der Ausrufer hebt den Vorhang und rät daneben. Stimm-Platte: ALEX ZHAVORONKOV · INSILICO MEDICINE · ORIGINAL AUDIO · BIOCENTURY 2026, sein Satz läuft Wort für Wort mit",
@@ -406,8 +406,8 @@
 },
 {
 "id": "2.19",
-"start": 160.28,
-"dur": 3.18,
+"start": 159.19,
+"dur": 3.12,
 "text": "Scientists call these readings aging clocks.",
 "type": "E",
 "picture": "Der Fotostreifen stellt sich hochkant und ist das Zahlenband einer Kerzenuhr, daneben eine zweite mit einem Röhrchen als Sockel; „aging clocks\" steht in Wachs geschrieben darunter ⇐ der Fotostreifen richtet sich auf und wird zum Zahlenband",
@@ -415,8 +415,8 @@
 },
 {
 "id": "2.20",
-"start": 163.47,
-"dur": 3.79,
+"start": 162.31,
+"dur": 3.7,
 "text": "And unlike your birth certificate, a clock can move.",
 "type": "E",
 "picture": "„birth certificate\" links deine Geburtsurkunde, in Stein gehauen, das Datum rührt sich nicht; „can move\" rechts die Kerzenuhr: das Wachs sinkt, hält an und steigt wieder ⇐ die Wand hinter den Kerzen wird zur Steintafel",
@@ -424,8 +424,8 @@
 },
 {
 "id": "2.21",
-"start": 167.25,
-"dur": 2.54,
+"start": 166.0,
+"dur": 2.6,
 "text": "It even seems to listen to how you live.",
 "type": "M",
 "picture": "Die Flamme der Kerzenuhr ganz groß im Vordergrund, sie neigt sich wie ein Ohr zur Treppe hin; dort gehst du klein hinauf, und bei jedem Schritt zuckt sie ⇐ die steigende Flamme kommt näher",
@@ -433,8 +433,8 @@
 },
 {
 "id": "2.22",
-"start": 169.79,
-"dur": 6.71,
+"start": 168.6,
+"dur": 6.61,
 "text": "Across more than forty thousand people, those who exercised more and ate well tended to have younger organs.",
 "type": "E",
 "picture": "Ein Hang im Morgenlicht voller Menschen bis zum Horizont, jeder trägt seinen kleinen Leuchter auf dem Rücken, „forty thousand\" 40,000+ PEOPLE; „exercised more\" die einen laufen den Weg hinauf · „ate well\" die anderen sitzen an einem langen Tisch im Gras; „younger organs\" ihre Flammen stehen höher als die der anderen. Klein: AGING CELL 2025 ⇐ die Treppenstufen werden zu den Falten des Hangs",
@@ -442,8 +442,8 @@
 },
 {
 "id": "2.23",
-"start": 176.5,
-"dur": 3.47,
+"start": 175.22,
+"dur": 3.45,
 "text": "In smokers, they read older, the lungs most of all.",
 "type": "E",
 "picture": "Zigarettenrauch zieht als graues Band durchs ganze Bild und legt sich um die elf Halter; „read older\" alle Flammen sinken · „the lungs most of all\" der Halter in Lungenform brennt am tiefsten herunter ⇐ der Morgennebel am Hang wird zum Rauch",
@@ -451,8 +451,8 @@
 },
 {
 "id": "2.24",
-"start": 179.97,
-"dur": 1.93,
+"start": 178.66,
+"dur": 1.91,
 "text": "That's a link, not proof.",
 "type": "E",
 "picture": "Zwischen Zigarette und Lungenkerze hängt ein Faden, an der Kerze sitzt eine Schleife, kein Knoten: LINK auf dem Anhänger, die Rückseite PROOF bleibt leer",
@@ -460,8 +460,8 @@
 },
 {
 "id": "2.25",
-"start": 181.91,
-"dur": 5.58,
+"start": 180.57,
+"dur": 5.41,
 "text": "But what is actually moving, while one of those clocks runs ahead?",
 "type": "M",
 "picture": "Ganz nah an der rasenden Kerze: „actually moving\" die Kamera geht in die Flamme hinein, bis zum dunklen Kern; darin bewegt sich etwas, das man nicht erkennt; die Flamme steht als große orange Form in der Bildmitte ⇐ die Kamera geht am Faden entlang zur rasenden Flamme",
@@ -469,7 +469,7 @@
 },
 {
 "id": "3.01",
-"start": 187.49,
+"start": 185.99,
 "dur": 2.73,
 "text": "We tend to picture aging as rust.",
 "type": "M",
@@ -478,7 +478,7 @@
 },
 {
 "id": "3.02",
-"start": 190.22,
+"start": 188.72,
 "dur": 4.62,
 "text": "What's worn out stays worn out, and the best you can do is slow it down.",
 "type": "M",
@@ -487,7 +487,7 @@
 },
 {
 "id": "3.03",
-"start": 194.84,
+"start": 193.34,
 "dur": 3.53,
 "text": "For a large part of aging, that picture may be wrong.",
 "type": "M",
@@ -496,7 +496,7 @@
 },
 {
 "id": "3.04",
-"start": 198.37,
+"start": 196.87,
 "dur": 3.01,
 "text": "Every cell in your body carries the same book.",
 "type": "E",
@@ -505,7 +505,7 @@
 },
 {
 "id": "3.05",
-"start": 201.38,
+"start": 199.88,
 "dur": 1.8,
 "text": "The book is your DNA.",
 "type": "E",
@@ -514,7 +514,7 @@
 },
 {
 "id": "3.06",
-"start": 203.18,
+"start": 201.68,
 "dur": 3.56,
 "text": "A nerve cell and a skin cell hold identical copies.",
 "type": "E",
@@ -523,7 +523,7 @@
 },
 {
 "id": "3.07",
-"start": 206.74,
+"start": 205.24,
 "dur": 3.65,
 "text": "What makes them different is which pages they keep open.",
 "type": "E",
@@ -532,8 +532,8 @@
 },
 {
 "id": "3.08",
-"start": 210.38,
-"dur": 4.72,
+"start": 208.88,
+"dur": 4.83,
 "text": "Tiny chemical marks hold some pages open and press others shut.",
 "type": "E",
 "picture": "Der Schnitt des Buches als Steilwand aus tausend Seiten, du winzig am Fuß; „hold some pages open\" goldene Klammern halten Spalten auf, Licht fällt heraus, „press others shut\" kleine schwarze Gewichte drücken andere zu. Schild CHEMICAL MARKS ⇐ die offene Seite dreht sich hochkant zur Wand",
@@ -541,8 +541,8 @@
 },
 {
 "id": "3.09",
-"start": 215.1,
-"dur": 2.63,
+"start": 213.72,
+"dur": 2.58,
 "text": "Over the years, those marks drift.",
 "type": "E",
 "picture": "„Over the years\" Tageslicht wandert schnell über die Wand, die Klammern rutschen wie Geröll",
@@ -550,8 +550,8 @@
 },
 {
 "id": "3.10",
-"start": 217.74,
-"dur": 2.87,
+"start": 216.29,
+"dur": 2.76,
 "text": "A page that should stay closed falls open.",
 "type": "E",
 "picture": "Eine Seite, die zu bleiben sollte, klappt wie eine Zugbrücke herunter, ihr Licht fällt falsch ins Bild",
@@ -559,8 +559,8 @@
 },
 {
 "id": "3.11",
-"start": 220.6,
-"dur": 3.5,
+"start": 219.06,
+"dur": 3.48,
 "text": "A page the cell badly needs gets pressed shut.",
 "type": "E",
 "picture": "Ein Gewicht rutscht auf die hellste Spalte, ihr Licht geht aus; du stemmst dich von unten dagegen, vergeblich",
@@ -568,8 +568,8 @@
 },
 {
 "id": "3.12",
-"start": 224.1,
-"dur": 2.06,
+"start": 222.53,
+"dur": 2.04,
 "text": "The book itself is mostly fine.",
 "type": "E",
 "picture": "Zurück: das ganze Buch steht heil im Raum, kein Riss, keine lose Seite",
@@ -577,8 +577,8 @@
 },
 {
 "id": "3.13",
-"start": 226.16,
-"dur": 2.47,
+"start": 224.57,
+"dur": 2.42,
 "text": "The cell has just lost its place.",
 "type": "E",
 "picture": "KERNSATZ, gepflanzt: das goldene Leseband gleitet aus den Seiten und fällt lang herunter; „lost its place\" es liegt vor deinen Füßen",
@@ -586,8 +586,8 @@
 },
 {
 "id": "3.14",
-"start": 228.63,
-"dur": 2.34,
+"start": 227.0,
+"dur": 2.43,
 "text": "That's why those skin cells could remember.",
 "type": "M",
 "picture": "Die Glasschale aus dem Hook, die Hautzellen darin gehen eine nach der anderen wieder an ⇐ das Band rollt sich zum Rand der Schale",
@@ -595,8 +595,8 @@
 },
 {
 "id": "3.15",
-"start": 230.97,
-"dur": 2.23,
+"start": 229.43,
+"dur": 2.19,
 "text": "Nothing in their book had been torn out.",
 "type": "E",
 "picture": "Die Seiten laufen wie ein Daumenkino durch, jede ist da ⇐ die runde Schale kippt zum Fächer der Seiten",
@@ -604,8 +604,8 @@
 },
 {
 "id": "3.16",
-"start": 233.21,
-"dur": 1.84,
+"start": 231.62,
+"dur": 1.82,
 "text": "It had only been misfiled.",
 "type": "E",
 "picture": "„misfiled\" eine Seite steckt quer an der falschen Stelle, zwei Finger ziehen sie heraus und schieben sie an ihren Platz, der Block schließt bündig",
@@ -613,8 +613,8 @@
 },
 {
 "id": "3.17",
-"start": 235.04,
-"dur": 4.69,
+"start": 233.44,
+"dur": 4.89,
 "text": "So the page for closing that cut on your hand may still be in your book too.",
 "type": "M",
 "picture": "Die richtig einsortierte Seite ganz groß, und als Goldzeichnung steht darauf deine Hand; „that cut\" quer über den Handrücken der feine Schnitt, seine Ränder rücken auf dem Papier ein Haar zusammen; du stehst winzig auf dem unteren Seitenrand ⇐ die eingeschobene Seite kommt nach vorn",
@@ -622,8 +622,8 @@
 },
 {
 "id": "3.18",
-"start": 239.74,
-"dur": 3.76,
+"start": 238.32,
+"dur": 3.56,
 "text": "In mice, scientists tested that idea head on.",
 "type": "M",
 "picture": "Eine Maus, groß im Vordergrund, sitzt auf der offenen Seite ihres eigenen Buchs und putzt sich; hinter ihr ein Laufrad und eine kleine Kerzenuhr, Morgenrosa ⇐ zwischen zwei Seiten kommt sie hervor",
@@ -631,8 +631,8 @@
 },
 {
 "id": "3.19",
-"start": 243.5,
-"dur": 4.75,
+"start": 241.88,
+"dur": 4.54,
 "text": "They scrambled the marks on purpose, without changing the DNA code itself.",
 "type": "E",
 "picture": "„scrambled the marks\" Handschuhfinger schieben an ihrem Buch alle Klammern durcheinander; „without changing the DNA code\" die Goldzeilen darunter bleiben Strich für Strich gleich ⇐ wir gehen durch ihre Barthaare ganz nah an die Zeilen",
@@ -640,8 +640,8 @@
 },
 {
 "id": "3.20",
-"start": 248.25,
-"dur": 1.8,
+"start": 246.43,
+"dur": 1.76,
 "text": "The mice aged faster.",
 "type": "E",
 "picture": "Die Maus rennt im Rad, daneben brennt ihre Kerze im Zeitraffer herunter ⇐ die Zeilen biegen sich zu den Sprossen des Rads",
@@ -649,8 +649,8 @@
 },
 {
 "id": "3.21",
-"start": 250.04,
-"dur": 1.33,
+"start": 248.19,
+"dur": 1.42,
 "text": "Their fur greyed.",
 "type": "M",
 "picture": "Ihr Fell wird von der Schwanzspitze bis zur Nase grau",
@@ -658,8 +658,8 @@
 },
 {
 "id": "3.22",
-"start": 251.38,
-"dur": 1.75,
+"start": 249.6,
+"dur": 1.67,
 "text": "Their bodies weakened.",
 "type": "M",
 "picture": "Sie wird schmal, das Rad läuft aus und steht",
@@ -667,8 +667,8 @@
 },
 {
 "id": "3.23",
-"start": 253.12,
-"dur": 4.96,
+"start": 251.28,
+"dur": 4.74,
 "text": "Then the team set the marks back, and tissue in the same mice looked young again.",
 "type": "E",
 "picture": "„set the marks back\" die Klammern im Buch der Maus springen an ihren Platz zurück · „tissue\" der Reif fährt über das sitzende Tier, in seinem Umriss leuchten Niere und Muskel frisch und golden auf; das Fell bleibt grau",
@@ -676,8 +676,8 @@
 },
 {
 "id": "3.24",
-"start": 258.08,
-"dur": 2.68,
+"start": 256.01,
+"dur": 2.61,
 "text": "In their cells, the clocks didn't just stop.",
 "type": "E",
 "picture": "In das leuchtende Gewebe hinein: lauter runde Zellen, in jeder eine winzige Kerze; einen Atemzug lang stehen alle ganz still ⇐ der goldene Muskel zerfällt in seine Zellen",
@@ -685,8 +685,8 @@
 },
 {
 "id": "3.25",
-"start": 260.76,
-"dur": 1.61,
+"start": 258.62,
+"dur": 1.45,
 "text": "They ran backwards.",
 "type": "E",
 "picture": "In allen Zellen zugleich steigt das Wachs, der Rauch kehrt in die Dochte zurück; groß „They ran backwards\". Klein: MOUSE CELLS · CELL 2023",
@@ -694,8 +694,8 @@
 },
 {
 "id": "3.26",
-"start": 262.38,
-"dur": 4.01,
+"start": 260.07,
+"dur": 3.95,
 "text": "The Harvard lab behind that experiment explained it like this.",
 "type": "M",
 "picture": "Dunkles Archiv am Abend, HARVARD MEDICAL SCHOOL: ein Filmprojektor von der Seite, seine Spule läuft rückwärts, sein Strahl legt ein helles Rechteck an die Wand ⇐ die runde Zelle mit ihrer Kerze wird zur Filmspule mit Lampe",
@@ -703,7 +703,7 @@
 },
 {
 "id": "3.27",
-"start": 266.38,
+"start": 264.02,
 "dur": 16.0,
 "text": "[CLIP C4]",
 "type": "C",
@@ -712,8 +712,8 @@
 },
 {
 "id": "3.28",
-"start": 282.38,
-"dur": 2.04,
+"start": 280.02,
+"dur": 1.98,
 "text": "Mice, not people.",
 "type": "E",
 "picture": "Das Rechteck bleibt als Licht an der Wand: davor sitzt die Maus mit kleinem Schatten, weit rechts beginnt dein riesiger; zwischen beiden klafft eine Lücke ⇐ der Clip schließt sich ins Rechteck",
@@ -721,8 +721,8 @@
 },
 {
 "id": "3.29",
-"start": 284.43,
-"dur": 2.83,
+"start": 282.0,
+"dur": 3.12,
 "text": "But it means the drift runs in both directions.",
 "type": "E",
 "picture": "Der Buchschnitt quer durchs Bild wie ein Strand aus Seiten: die Klammern treiben nach rechts, bleiben stehen, „both directions\" treiben zurück ⇐ die Lücke zwischen den Schatten füllt sich mit Seiten",
@@ -730,8 +730,8 @@
 },
 {
 "id": "3.30",
-"start": 287.25,
-"dur": 7.97,
+"start": 285.12,
+"dur": 7.63,
 "text": "Plenty of people are already trying to push their own drift backwards, with sleep, training and food, and a reading before and after.",
 "type": "E",
 "picture": "Ein Triptychon aus drei hohen Bildern: „sleep\" ein Schlafender unter einer Decke wie ein Hügel · „training\" eine Frau stemmt ein Gewicht · „food\" ein Mann schneidet Gemüse · „before and after\" links und rechts je eine Kerze, die zweite einen Strich höher ⇐ drei Klammern wachsen zu drei Rahmen",
@@ -739,17 +739,17 @@
 },
 {
 "id": "3.31",
-"start": 295.23,
-"dur": 4.63,
+"start": 292.75,
+"dur": 4.64,
 "text": "Simon follows exactly that kind of self-testing on his channel, Life Unlimited.",
 "type": "M",
-"picture": "Ein Zimmer bei Nacht: Simon im orangen Mantel von hinten filmt sich beim Messen, im kleinen Klappbildschirm der Kamera noch einmal er; Schild SIMON · LIFE UNLIMITED ⇐ das mittlere Bild schrumpft zum Klappbildschirm",
+"picture": "Ein Zimmer bei Nacht, an der Wand ein Bildschirm mit seinem Video „How to Recharge Your Cells“, darunter VIDEO IN THE DESCRIPTION: Simon im orangen Mantel von hinten filmt sich beim Messen, im kleinen Klappbildschirm der Kamera noch einmal er; Schild SIMON · LIFE UNLIMITED ⇐ das mittlere Bild schrumpft zum Klappbildschirm",
 "mark": "N"
 },
 {
 "id": "3.32",
-"start": 299.86,
-"dur": 2.47,
+"start": 297.39,
+"dur": 2.41,
 "text": "His question is the unglamorous one.",
 "type": "M",
 "picture": "Er knipst das große Studiolicht aus, eine nackte Glühbirne bleibt, darunter ein Blatt Papier",
@@ -757,8 +757,8 @@
 },
 {
 "id": "3.33",
-"start": 302.32,
-"dur": 4.58,
+"start": 299.81,
+"dur": 4.65,
 "text": "Did the number move, and did the person actually feel any different?",
 "type": "E",
 "picture": "Auf dem Blatt zwei Zeichnungen: „the number\" eine Flamme rückt einen Strich höher, sie bekommt einen Haken; „feel any different\" ein Mensch vor einer Treppe, dort bleibt das Fragezeichen stehen",
@@ -766,8 +766,8 @@
 },
 {
 "id": "3.34",
-"start": 306.9,
-"dur": 2.33,
+"start": 304.45,
+"dur": 2.42,
 "text": "But habits can only nudge.",
 "type": "E",
 "picture": "Ein Finger stupst eine der Klammern am Riesenbuch: sie rückt ein Haar und rutscht halb zurück ⇐ der Strich auf dem Blatt wird zur Klammer",
@@ -775,8 +775,8 @@
 },
 {
 "id": "3.35",
-"start": 309.24,
-"dur": 5.76,
+"start": 306.88,
+"dur": 5.69,
 "text": "To truly rewind, someone has to reach inside the cell and change which pages are open.",
 "type": "E",
 "picture": "„reach inside the cell\" eine riesige Hand greift durch die Haut der Zelle wie durch einen Vorhang aus Licht in den runden Saal · „which pages are open\" sie schlägt ein ganzes Paket Seiten um, Gold fällt über alles, du hältst deine Kapuze fest ⇐ der Finger holt aus und wird zur Hand",
@@ -784,8 +784,8 @@
 },
 {
 "id": "3.36",
-"start": 315.0,
-"dur": 3.39,
+"start": 312.56,
+"dur": 3.43,
 "text": "The way in was found twenty years ago, in Kyoto.",
 "type": "M",
 "picture": "Kyoto in der Dämmerung von oben: geschwungene Dächer, die fünfstöckige Pagode, dahinter Berge, ein einziges Laborfenster hell; „twenty years ago\" KYOTO · 2006 ⇐ die umgeschlagenen Seiten legen sich als Dächer hin",
@@ -793,17 +793,17 @@
 },
 {
 "id": "3.37",
-"start": 318.38,
-"dur": 6.46,
+"start": 316.0,
+"dur": 6.34,
 "text": "Shinya Yamanaka had become a doctor at his father's urging, then left the clinic because he felt powerless there.",
 "type": "M",
-"picture": "„his father's urging\" zwei große Hände legen einem jungen Mann von hinten den weißen Kittel um · „left the clinic\" der Kittel hängt am Haken neben einem Klinikfenster, durch das Fenster geht er klein mit Schirm über den Hof davon · „powerless\" vorn hängen die leeren Ärmel. SHINYA YAMANAKA, nur von hinten ⇐ das helle Laborfenster wird zum Klinikfenster",
+"picture": "„his father's urging\" zwei große Hände legen einem jungen Mann von hinten den weißen Kittel um · „left the clinic\" der Kittel hängt auf einem Ständer neben einem Klinikfenster, durch das Fenster geht er klein mit Schirm über den Hof davon · „powerless\" vorn hängen die leeren Ärmel. SHINYA YAMANAKA, nur von hinten ⇐ das helle Laborfenster wird zum Klinikfenster",
 "mark": "N"
 },
 {
 "id": "3.38",
-"start": 324.85,
-"dur": 3.32,
+"start": 322.33,
+"dur": 3.3,
 "text": "He went looking for the switches that keep an embryo young.",
 "type": "E",
 "picture": "Eine schwarze Wand mit 24 Schaltern, hoch darüber wie ein Lampion der junge Embryo aus wenigen leuchtenden Zellen; er steht klein davor, den Kopf im Nacken ⇐ der Lichtkreis der Hoflampe wird zum Embryo",
@@ -811,8 +811,8 @@
 },
 {
 "id": "3.39",
-"start": 328.17,
-"dur": 5.08,
+"start": 325.63,
+"dur": 5.1,
 "text": "The project was so risky that he made a young colleague an unusual promise.",
 "type": "M",
 "picture": "„risky\" zwei Figuren auf einem schmalen Brett hoch über dem Dunkel, „promise\" der Ältere streckt dem Jüngeren die Hand hin; hinter ihnen leuchtet ein Fenster im Format 16:9 ⇐ eine Schalterreihe kippt zum Brett",
@@ -820,7 +820,7 @@
 },
 {
 "id": "3.40",
-"start": 333.25,
+"start": 330.74,
 "dur": 14.28,
 "text": "[CLIP C3]",
 "type": "C",
@@ -829,7 +829,7 @@
 },
 {
 "id": "3.41",
-"start": 347.52,
+"start": 345.01,
 "dur": 2.53,
 "text": "The colleague never needed that job.",
 "type": "M",
@@ -838,7 +838,7 @@
 },
 {
 "id": "3.42",
-"start": 350.06,
+"start": 347.55,
 "dur": 1.68,
 "text": "The switches were real.",
 "type": "E",
@@ -847,7 +847,7 @@
 },
 {
 "id": "3.43",
-"start": 351.74,
+"start": 349.23,
 "dur": 5.0,
 "text": "There were four, and together they could send a grown cell all the way back to the beginning.",
 "type": "E",
@@ -856,7 +856,7 @@
 },
 {
 "id": "3.44",
-"start": 356.74,
+"start": 354.23,
 "dur": 6.6,
 "text": "The skin cells that lost thirty years got the same four, pressed only briefly, and afterward they were skin again.",
 "type": "E",
@@ -865,7 +865,7 @@
 },
 {
 "id": "3.45",
-"start": 363.33,
+"start": 360.82,
 "dur": 5.14,
 "text": "But for almost two decades, new versions of the switches came mostly from trial and error.",
 "type": "M",
@@ -874,7 +874,7 @@
 },
 {
 "id": "3.46",
-"start": 368.48,
+"start": 365.96,
 "dur": 2.89,
 "text": "Could a machine do better?",
 "type": "M",
@@ -883,7 +883,7 @@
 },
 {
 "id": "3.47",
-"start": 371.37,
+"start": 368.86,
 "dur": 2.12,
 "text": "Software can search wider.",
 "type": "E",
@@ -892,7 +892,7 @@
 },
 {
 "id": "3.48",
-"start": 373.49,
+"start": 370.98,
 "dur": 6.63,
 "text": "In a San Francisco lab, it helped predict which switches might make worn-out human skin cells act young again.",
 "type": "E",
@@ -901,7 +901,7 @@
 },
 {
 "id": "3.49",
-"start": 380.12,
+"start": 377.61,
 "dur": 5.31,
 "text": "The team tested two hundred candidates, and the few it studied most closely all worked.",
 "type": "E",
@@ -910,7 +910,7 @@
 },
 {
 "id": "3.50",
-"start": 385.43,
+"start": 382.92,
 "dur": 5.86,
 "text": "Still, a cell in a lab isn't a body, and younger skin won't clear that cold from your chest.",
 "type": "E",
@@ -919,25 +919,25 @@
 },
 {
 "id": "3.51",
-"start": 391.29,
+"start": 388.77,
 "dur": 2.99,
 "text": "A switch would have to reach every organ you own.",
 "type": "E",
-"picture": "„every organ you own\" goldene Fäden steigen aus der Schale zu elf Stellen im Körper; die meisten enden auf halber Höhe",
+"picture": "„every organ you own\" goldene Fäden steigen aus der Schale zu elf Medaillons, eins je Organ; die meisten enden auf halber Höhe",
 "mark": "B"
 },
 {
 "id": "3.52",
-"start": 394.27,
+"start": 391.76,
 "dur": 5.9,
 "text": "So what if a machine skipped the switches, and went straight for something you could swallow?",
 "type": "E",
-"picture": "„skipped the switches\" die Schalterwand geht Reihe um Reihe aus · „straight for\" der Reif zieht sich eng zusammen · „something you could swallow\" in seiner Mitte liegt eine kleine runde Tablette, hell wie ein Fenster ⇐ die Fäden bündeln sich zu den Leitungen der Wand",
+"picture": "„skipped the switches\" die Schalterwand geht Reihe um Reihe aus · „straight for\" der Reif zieht sich eng zusammen · „something you could swallow\" in seiner Mitte liegt auf einer offenen Hand eine kleine runde Tablette, hell wie ein Fenster ⇐ die Fäden bündeln sich zu den Leitungen der Wand",
 "mark": "N"
 },
 {
 "id": "4.01",
-"start": 400.18,
+"start": 397.67,
 "dur": 5.48,
 "text": "Something close to that has already happened, though the plan was to treat sick lungs.",
 "type": "M",
@@ -946,7 +946,7 @@
 },
 {
 "id": "4.02",
-"start": 405.65,
+"start": 403.14,
 "dur": 5.7,
 "text": "At Zhavoronkov's company, Insilico Medicine, the software does something stranger than reading.",
 "type": "M",
@@ -955,7 +955,7 @@
 },
 {
 "id": "4.03",
-"start": 411.36,
+"start": 408.85,
 "dur": 1.79,
 "text": "It invents.",
 "type": "M",
@@ -964,8 +964,8 @@
 },
 {
 "id": "4.04",
-"start": 413.14,
-"dur": 9.6,
+"start": 410.63,
+"dur": 9.2,
 "text": "One artificial intelligence system combed through mountains of biological data, looking for a single protein that drives scarring and is linked to aging.",
 "type": "E",
 "picture": "Gebirge aus Datenblättern bis zum Horizont, du winzig auf einem Grat; „combed\" Cyan-Strahlen ziehen wie ein Kamm durch die Hänge, Blätter wirbeln · „a single protein\" ein goldenes Korn bleibt in den Zinken hängen · „scarring\", „aging\" es dreht sich, auf der einen Seite eine Narbe, auf der anderen eine Kerze ⇐ die Linie zackt sich zur Bergkette",
@@ -973,8 +973,8 @@
 },
 {
 "id": "4.05",
-"start": 422.75,
-"dur": 8.96,
+"start": 419.83,
+"dur": 8.8,
 "text": "A second system then drew molecules that might block it, candidate after candidate, designs no chemist had sketched, and kept the most promising.",
 "type": "E",
 "picture": "„A second system\" ein zweiter Reif vor einem Block mit einer Kerbe, dem Korn von eben in groß · „candidate after candidate\" er zeichnet Moleküle in Glas, hält jedes an die Kerbe und lässt es fallen · „no chemist\" ein Chemiker steht mit leerem Block daneben · „most promising\" eines passt und leuchtet ⇐ das Korn wächst zum Block",
@@ -982,8 +982,8 @@
 },
 {
 "id": "4.06",
-"start": 431.7,
-"dur": 4.08,
+"start": 428.63,
+"dur": 4.06,
 "text": "From a blank page to a finished molecule took about a year and a half.",
 "type": "E",
 "picture": "„a blank page\" am linken Berg liegt ein leeres Blatt, „a finished molecule\" am rechten steht das Molekül; dazwischen wächst eine kurze goldene Brücke auf achtzehn Pfeilern, einer je Monat, „a year and a half\" ⇐ das Molekül wird zur Bergspitze rechts",
@@ -991,16 +991,16 @@
 },
 {
 "id": "4.07",
-"start": 435.79,
-"dur": 4.1,
+"start": 432.69,
+"dur": 3.95,
 "text": "That step usually swallows two and a half to four years.",
 "type": "E",
-"picture": "Darunter windet sich die alte Straße durch das ganze Tal zum selben Ziel, ein Wagen kriecht darauf: „two and a half to four years\"",
+"picture": "Darunter windet sich die alte Straße durch das ganze Tal zum selben Ziel, ein Wagen kriecht darauf: „two and a half to four years\" groß „2.5 to 4 YEARS\", klein THE COMPANY'S OWN COMPARISON",
 "mark": "B"
 },
 {
 "id": "4.08",
-"start": 439.88,
+"start": 436.64,
 "dur": 2.33,
 "text": "The drug is called rentosertib.",
 "type": "E",
@@ -1009,7 +1009,7 @@
 },
 {
 "id": "4.09",
-"start": 442.21,
+"start": 438.98,
 "dur": 4.4,
 "text": "It was built for a lung disease in which tissue stiffens like an old scar.",
 "type": "E",
@@ -1018,7 +1018,7 @@
 },
 {
 "id": "4.10",
-"start": 446.62,
+"start": 443.38,
 "dur": 3.02,
 "text": "And the trial was never set up to test reverse aging.",
 "type": "M",
@@ -1027,7 +1027,7 @@
 },
 {
 "id": "4.11",
-"start": 449.63,
+"start": 446.39,
 "dur": 8.06,
 "text": "But when researchers ran the patients' blood through six different aging clocks, the four built to read a person's age all moved the same way.",
 "type": "E",
@@ -1036,7 +1036,7 @@
 },
 {
 "id": "4.12",
-"start": 457.69,
+"start": 454.45,
 "dur": 7.46,
 "text": "After just four weeks, the people on the largest single dose read around three years younger than the people on a dummy pill.",
 "type": "E",
@@ -1045,7 +1045,7 @@
 },
 {
 "id": "4.13",
-"start": 465.15,
+"start": 461.92,
 "dur": 2.74,
 "text": "The honest limit is right there in the numbers.",
 "type": "E",
@@ -1054,7 +1054,7 @@
 },
 {
 "id": "4.14",
-"start": 467.89,
+"start": 464.65,
 "dur": 2.54,
 "text": "The other two clocks didn't clearly move.",
 "type": "E",
@@ -1063,7 +1063,7 @@
 },
 {
 "id": "4.15",
-"start": 470.44,
+"start": 467.19,
 "dur": 1.84,
 "text": "About ten people in each group.",
 "type": "E",
@@ -1072,7 +1072,7 @@
 },
 {
 "id": "4.16",
-"start": 472.27,
+"start": 469.04,
 "dur": 1.77,
 "text": "Four weeks is a blink.",
 "type": "E",
@@ -1081,7 +1081,7 @@
 },
 {
 "id": "4.17",
-"start": 474.05,
+"start": 470.81,
 "dur": 4.22,
 "text": "And whether a younger clock means a younger body still needs a real answer.",
 "type": "E",
@@ -1090,7 +1090,7 @@
 },
 {
 "id": "4.18",
-"start": 478.26,
+"start": 475.02,
 "dur": 1.65,
 "text": "But look at what they tested.",
 "type": "S",
@@ -1099,7 +1099,7 @@
 },
 {
 "id": "4.19",
-"start": 479.92,
+"start": 476.68,
 "dur": 4.75,
 "text": "A pill, shaped largely by software, carried by the blood to everything.",
 "type": "E",
@@ -1108,7 +1108,7 @@
 },
 {
 "id": "4.20",
-"start": 484.67,
+"start": 481.43,
 "dur": 7.43,
 "text": "One machine could read how old your organs are, another could design a molecule, and then the first could read again to see what moved.",
 "type": "E",
@@ -1117,7 +1117,7 @@
 },
 {
 "id": "4.21",
-"start": 492.1,
+"start": 488.86,
 "dur": 1.43,
 "text": "A loop.",
 "type": "E",
@@ -1126,7 +1126,7 @@
 },
 {
 "id": "4.22",
-"start": 493.52,
+"start": 490.29,
 "dur": 7.08,
 "text": "If software like this ends up working for every patient, not just a lucky few, superintelligence will have gone right.",
 "type": "M",
@@ -1135,7 +1135,7 @@
 },
 {
 "id": "4.23",
-"start": 500.61,
+"start": 497.37,
 "dur": 3.2,
 "text": "Making sure it does is the whole point of this channel.",
 "type": "S",
@@ -1144,7 +1144,7 @@
 },
 {
 "id": "4.24",
-"start": 503.81,
+"start": 500.56,
 "dur": 2.3,
 "text": "Is that a future you want to help push for?",
 "type": "M",
@@ -1153,7 +1153,7 @@
 },
 {
 "id": "4.25",
-"start": 506.11,
+"start": 502.87,
 "dur": 1.43,
 "text": "Subscribe.",
 "type": "M",
@@ -1162,7 +1162,7 @@
 },
 {
 "id": "4.26",
-"start": 507.54,
+"start": 504.3,
 "dur": 2.72,
 "text": "Want to learn how films like this are made?",
 "type": "M",
@@ -1171,7 +1171,7 @@
 },
 {
 "id": "4.27",
-"start": 510.25,
+"start": 507.01,
 "dur": 2.02,
 "text": "I will share my knowledge soon.",
 "type": "M",
@@ -1180,7 +1180,7 @@
 },
 {
 "id": "4.28",
-"start": 512.27,
+"start": 509.04,
 "dur": 2.65,
 "text": "The waitlist is in the pinned comment.",
 "type": "M",
@@ -1189,7 +1189,7 @@
 },
 {
 "id": "4.29",
-"start": 514.92,
+"start": 511.69,
 "dur": 3.52,
 "text": "So suppose someone closes that loop inside you.",
 "type": "E",
@@ -1198,7 +1198,7 @@
 },
 {
 "id": "4.30",
-"start": 518.45,
+"start": 515.21,
 "dur": 3.22,
 "text": "Not as a miracle, but one part at a time.",
 "type": "E",
@@ -1207,7 +1207,7 @@
 },
 {
 "id": "4.31",
-"start": 521.66,
+"start": 518.42,
 "dur": 1.97,
 "text": "Back to the question from the mirror.",
 "type": "S",
@@ -1216,7 +1216,7 @@
 },
 {
 "id": "4.32",
-"start": 523.63,
+"start": 520.39,
 "dur": 3.92,
 "text": "Which part of you would feel it first?",
 "type": "M",
@@ -1225,7 +1225,7 @@
 },
 {
 "id": "5.01",
-"start": 527.55,
+"start": 524.32,
 "dur": 3.03,
 "text": "Switches have to be delivered, place by place.",
 "type": "E",
@@ -1234,7 +1234,7 @@
 },
 {
 "id": "5.02",
-"start": 530.59,
+"start": 527.35,
 "dur": 2.1,
 "text": "So the likely order is simple.",
 "type": "E",
@@ -1243,7 +1243,7 @@
 },
 {
 "id": "5.03",
-"start": 532.68,
+"start": 529.45,
 "dur": 2.55,
 "text": "What's easiest to reach comes first.",
 "type": "E",
@@ -1252,7 +1252,7 @@
 },
 {
 "id": "5.04",
-"start": 535.24,
+"start": 532.0,
 "dur": 1.94,
 "text": "That puts your eyes at the front.",
 "type": "E",
@@ -1261,7 +1261,7 @@
 },
 {
 "id": "5.05",
-"start": 537.17,
+"start": 533.93,
 "dur": 2.23,
 "text": "One injection can reach an eye.",
 "type": "E",
@@ -1270,7 +1270,7 @@
 },
 {
 "id": "5.06",
-"start": 539.4,
+"start": 536.16,
 "dur": 4.93,
 "text": "In a first small trial, that gave people three of Yamanaka's four switches.",
 "type": "E",
@@ -1279,7 +1279,7 @@
 },
 {
 "id": "5.07",
-"start": 544.34,
+"start": 541.1,
 "dur": 6.1,
 "text": "If it works, even a damaged eye could find the edges of the road again, on the drive home in the dark.",
 "type": "S",
@@ -1288,7 +1288,7 @@
 },
 {
 "id": "5.08",
-"start": 550.43,
+"start": 547.2,
 "dur": 1.15,
 "text": "The curb.",
 "type": "S",
@@ -1297,7 +1297,7 @@
 },
 {
 "id": "5.09",
-"start": 551.59,
+"start": 548.35,
 "dur": 1.7,
 "text": "The cyclist.",
 "type": "S",
@@ -1306,7 +1306,7 @@
 },
 {
 "id": "5.10",
-"start": 553.28,
+"start": 550.04,
 "dur": 1.44,
 "text": "Then your skin.",
 "type": "M",
@@ -1315,7 +1315,7 @@
 },
 {
 "id": "5.11",
-"start": 554.73,
+"start": 551.49,
 "dur": 3.77,
 "text": "It's on the outside, so a treatment wouldn't have far to travel.",
 "type": "E",
@@ -1324,7 +1324,7 @@
 },
 {
 "id": "5.12",
-"start": 558.5,
+"start": 555.25,
 "dur": 2.47,
 "text": "The change that matters isn't vanity.",
 "type": "M",
@@ -1333,7 +1333,7 @@
 },
 {
 "id": "5.13",
-"start": 560.97,
+"start": 557.73,
 "dur": 5.29,
 "text": "It's that cut on your hand closing in days, the way it did when you fell off your bike as a kid.",
 "type": "M",
@@ -1342,7 +1342,7 @@
 },
 {
 "id": "5.14",
-"start": 566.25,
+"start": 563.01,
 "dur": 1.51,
 "text": "Then it goes deeper.",
 "type": "M",
@@ -1351,7 +1351,7 @@
 },
 {
 "id": "5.15",
-"start": 567.76,
+"start": 564.52,
 "dur": 5.11,
 "text": "Behind your breastbone sits a small organ you've probably never thought about, the thymus.",
 "type": "E",
@@ -1360,7 +1360,7 @@
 },
 {
 "id": "5.16",
-"start": 572.88,
+"start": 569.63,
 "dur": 3.92,
 "text": "It trains your immune cells, and it starts shrinking while you're still young.",
 "type": "E",
@@ -1369,7 +1369,7 @@
 },
 {
 "id": "5.17",
-"start": 576.79,
+"start": 573.55,
 "dur": 3.17,
 "text": "By sixty, much of it has turned to fat.",
 "type": "E",
@@ -1378,7 +1378,7 @@
 },
 {
 "id": "5.18",
-"start": 579.97,
+"start": 576.73,
 "dur": 3.56,
 "text": "That's part of why a cold can sit in your chest for weeks.",
 "type": "M",
@@ -1387,7 +1387,7 @@
 },
 {
 "id": "5.19",
-"start": 583.52,
+"start": 580.28,
 "dur": 2.15,
 "text": "And it may not be permanent.",
 "type": "M",
@@ -1396,7 +1396,7 @@
 },
 {
 "id": "5.20",
-"start": 585.67,
+"start": 582.43,
 "dur": 6.75,
 "text": "In one small study, with no comparison group, nine men in their fifties and sixties took a mix of drugs for a year.",
 "type": "E",
@@ -1405,7 +1405,7 @@
 },
 {
 "id": "5.21",
-"start": 592.42,
+"start": 589.18,
 "dur": 4.93,
 "text": "On most of their scans, the fat in the thymus began giving way to working tissue again.",
 "type": "E",
@@ -1414,7 +1414,7 @@
 },
 {
 "id": "5.22",
-"start": 597.36,
+"start": 594.12,
 "dur": 1.45,
 "text": "The feeling would be simple.",
 "type": "S",
@@ -1423,7 +1423,7 @@
 },
 {
 "id": "5.23",
-"start": 598.8,
+"start": 595.57,
 "dur": 2.71,
 "text": "Winter comes, and you stay well.",
 "type": "M",
@@ -1432,7 +1432,7 @@
 },
 {
 "id": "5.24",
-"start": 601.51,
+"start": 598.27,
 "dur": 3.18,
 "text": "And at the very end of the list, muscle.",
 "type": "E",
@@ -1441,7 +1441,7 @@
 },
 {
 "id": "5.25",
-"start": 604.7,
+"start": 601.46,
 "dur": 4.49,
 "text": "The quiet loss nobody notices until the day the suitcase won't go up.",
 "type": "E",
@@ -1450,7 +1450,7 @@
 },
 {
 "id": "5.26",
-"start": 609.18,
+"start": 605.95,
 "dur": 5.81,
 "text": "Muscles are everywhere, hundreds of them, and a treatment would have to reach and rebuild them all.",
 "type": "E",
@@ -1459,7 +1459,7 @@
 },
 {
 "id": "5.27",
-"start": 615.0,
+"start": 611.75,
 "dur": 3.32,
 "text": "If it did, you'd stop planning trips around the stairs.",
 "type": "E",
@@ -1468,8 +1468,8 @@
 },
 {
 "id": "5.28",
-"start": 618.32,
-"dur": 3.73,
+"start": 615.08,
+"dur": 3.7,
 "text": "For that one, you might expect the longest wait of all.",
 "type": "M",
 "picture": "„the longest wait\" der kleine Wagen ganz allein auf der Straße zu den Seilbergen, die Sonne geht über ihm unter, auf, unter, neben ihm wächst ein Setzling zum Baum ⇐ die gerade Route auf dem Plan ist die Straße",
@@ -1477,8 +1477,8 @@
 },
 {
 "id": "5.29",
-"start": 622.04,
-"dur": 2.41,
+"start": 618.77,
+"dur": 2.32,
 "text": "Notice what that list leaves out.",
 "type": "E",
 "picture": "„that list\" vier Zettel nebeneinander am Spiegelrahmen, ganz groß: Auge, Hand, Brust, Arm ⇐ die vier Halteschilder an der Straße werden zu den vier Zetteln",
@@ -1486,8 +1486,8 @@
 },
 {
 "id": "5.30",
-"start": 624.46,
-"dur": 2.34,
+"start": 621.1,
+"dur": 2.2,
 "text": "None of it is about looking thirty.",
 "type": "M",
 "picture": "„about looking thirty\" der Spiegel dreht sich am Scharnier weg, man sieht nur noch seine hölzerne Rückseite",
@@ -1495,8 +1495,8 @@
 },
 {
 "id": "5.31",
-"start": 626.79,
-"dur": 3.5,
+"start": 623.29,
+"dur": 3.54,
 "text": "It's about a body that answers when you ask something of it.",
 "type": "W",
 "picture": "LEITBILD 3: du hebst auf einem Hügel den Arm, und hinter dem Horizont hebt die riesige nachtblaue Gestalt im selben Augenblick ihren: dein Körper antwortet ⇐ die Holzmaserung wird zu Hügellinien",
@@ -1504,8 +1504,8 @@
 },
 {
 "id": "5.32",
-"start": 630.29,
-"dur": 6.32,
+"start": 626.84,
+"dur": 5.93,
 "text": "At seventy, that can be the difference between being looked after and still looking after someone you love.",
 "type": "S",
 "picture": "Ofenlicht, ein Sessel: „being looked after\" jemand legt dir mit siebzig eine Decke um die Schultern · „still looking after\" dieselbe Decke, jetzt legst du sie einem schlafenden Kind um ⇐ der gehobene Arm der Gestalt legt sich als Decke herunter",
@@ -1513,8 +1513,8 @@
 },
 {
 "id": "5.33",
-"start": 636.62,
-"dur": 3.55,
+"start": 632.76,
+"dur": 3.32,
 "text": "Which part comes back first is only half of that question.",
 "type": "E",
 "picture": "Halbmond groß über dem dunklen Haus: „Which part\" steht auf seiner hellen Hälfte ⇐ das Kissen unter dem Kopf des Kindes wird zum Mond",
@@ -1522,8 +1522,8 @@
 },
 {
 "id": "5.34",
-"start": 640.16,
-"dur": 1.95,
+"start": 636.09,
+"dur": 1.87,
 "text": "The other half is when.",
 "type": "E",
 "picture": "„when\" erscheint auf der dunklen Hälfte, sie bleibt dunkel",
@@ -1531,8 +1531,8 @@
 },
 {
 "id": "5.35",
-"start": 642.12,
-"dur": 1.21,
+"start": 637.96,
+"dur": 1.1,
 "text": "Not today.",
 "type": "M",
 "picture": "Eine Wolke schiebt sich davor, darauf „Not today\"",
@@ -1540,8 +1540,8 @@
 },
 {
 "id": "5.36",
-"start": 643.33,
-"dur": 3.83,
+"start": 639.05,
+"dur": 3.78,
 "text": "Even the man whose machines designed rentosertib says so.",
 "type": "M",
 "picture": "Der Mann im Schiefermantel vor seinem runden Fenster dreht sich zu uns um und hebt langsam die Hand, ALEX ZHAVORONKOV ⇐ hinter der Wolke kommt statt des Mondes das runde Fenster hervor",
@@ -1549,8 +1549,8 @@
 },
 {
 "id": "5.37",
-"start": 647.15,
-"dur": 12.48,
+"start": 642.84,
+"dur": 12.47,
 "text": "[CLIP C6]",
 "type": "C",
 "picture": "Nur Ton, eigenes Bild: eine Kerzenuhr mit einer goldenen Marke knapp über der Flamme, „one year of life\"; „no drug\" Tablette um Tablette rollt an ihren Fuß, die Flamme zuckt und erreicht die Marke nie; „healthy, optimized individual\" daneben dehnt sich ein kerngesunder Läufer. Stimm-Platte wie bei 2.35",
@@ -1558,8 +1558,8 @@
 },
 {
 "id": "5.38",
-"start": 659.63,
-"dur": 3.1,
+"start": 655.3,
+"dur": 2.95,
 "text": "Here is a realistic range, not a promise.",
 "type": "E",
 "picture": "Ein Weg führt in den Morgennebel: „range\" kein Punkt, sondern ein ganzes Stück des Wegs wird hell ⇐ die goldene Marke legt sich flach hin und wird zum Weg",
@@ -1567,8 +1567,8 @@
 },
 {
 "id": "5.39",
-"start": 662.74,
-"dur": 9.08,
+"start": 658.25,
+"dur": 8.99,
 "text": "If you're fifty today, treatments aimed at single diseases, an eye, a lung, could reach patients within about ten years, if the trials hold.",
 "type": "E",
 "picture": "„fifty today\" du am Meilenstein 50 · „an eye, a lung\" vor dem Stein 60 gehen zwei kleine Feuer an, eines hat die Form eines Auges, eines die einer Lunge · „if the trials hold\" die Brücke davor ist erst mit Kreide gezeichnet",
@@ -1576,7 +1576,7 @@
 },
 {
 "id": "5.40",
-"start": 671.82,
+"start": 667.25,
 "dur": 4.58,
 "text": "A reverse aging treatment you take simply because you're getting older is further out.",
 "type": "E",
@@ -1585,7 +1585,7 @@
 },
 {
 "id": "5.41",
-"start": 676.39,
+"start": 671.83,
 "dur": 3.07,
 "text": "Think of your late sixties or your seventies.",
 "type": "E",
@@ -1594,7 +1594,7 @@
 },
 {
 "id": "5.42",
-"start": 679.47,
+"start": 674.89,
 "dur": 1.86,
 "text": "The late twenty-thirties.",
 "type": "S",
@@ -1603,7 +1603,7 @@
 },
 {
 "id": "5.43",
-"start": 681.33,
+"start": 676.75,
 "dur": 1.57,
 "text": "A routine checkup.",
 "type": "M",
@@ -1612,7 +1612,7 @@
 },
 {
 "id": "5.44",
-"start": 682.89,
+"start": 678.33,
 "dur": 6.11,
 "text": "Along with your cholesterol, the printout shows eleven organ ages, and one line is flagged.",
 "type": "E",
@@ -1621,7 +1621,7 @@
 },
 {
 "id": "5.45",
-"start": 689.0,
+"start": 684.43,
 "dur": 3.57,
 "text": "Your immune system reads nine years older than the rest of you.",
 "type": "E",
@@ -1630,7 +1630,7 @@
 },
 {
 "id": "5.46",
-"start": 692.58,
+"start": 688.0,
 "dur": 3.73,
 "text": "For the first time, a number like that doesn't just sit in your file.",
 "type": "M",
@@ -1639,7 +1639,7 @@
 },
 {
 "id": "5.47",
-"start": 696.3,
+"start": 691.74,
 "dur": 3.46,
 "text": "It comes with a treatment, one a machine helped design.",
 "type": "E",
@@ -1648,7 +1648,7 @@
 },
 {
 "id": "5.48",
-"start": 699.76,
+"start": 695.2,
 "dur": 5.45,
 "text": "Six months later, a fresh sample goes back to the same machine, and the flagged line has moved.",
 "type": "E",
@@ -1657,7 +1657,7 @@
 },
 {
 "id": "5.49",
-"start": 705.22,
+"start": 700.64,
 "dur": 2.78,
 "text": "That winter, the cold doesn't stay.",
 "type": "S",
@@ -1666,8 +1666,8 @@
 },
 {
 "id": "5.50",
-"start": 708.0,
-"dur": 4.49,
+"start": 703.42,
+"dur": 4.5,
 "text": "And that whole future rests on one thing.",
 "type": "E",
 "picture": "Haus, Praxis, Stadt und Schnee schrumpfen zu einer kleinen Welt, „rests on one thing\" und die steht wie auf einer Nadel auf einer einzigen Kerze genau in der Bildmitte ⇐ die Kamera fährt durchs Fenster hinaus, hoch und weit zurück",
@@ -1675,8 +1675,8 @@
 },
 {
 "id": "6.01",
-"start": 712.49,
-"dur": 2.4,
+"start": 707.92,
+"dur": 2.38,
 "text": "The readings have to be trustworthy.",
 "type": "E",
 "picture": "HARTER SCHNITT (Pause 5): dieselbe Kerze an derselben Stelle, allein in nüchternem Schieferlicht; „trustworthy\" eine Hand hält eine Wasserwaage an ihr Zahlenband",
@@ -1684,7 +1684,7 @@
 },
 {
 "id": "6.02",
-"start": 714.88,
+"start": 710.3,
 "dur": 6.11,
 "text": "If the clocks themselves hold up, proving that a treatment works could take two years instead of twenty.",
 "type": "E",
@@ -1693,8 +1693,8 @@
 },
 {
 "id": "6.03",
-"start": 721.0,
-"dur": 3.2,
+"start": 716.41,
+"dur": 3.35,
 "text": "That's exactly where one stubborn critic comes in.",
 "type": "M",
 "picture": "Die Tür des Wartezimmers geht auf: ein Mann im pflaumenfarbenen Mantel steht gegen den Wind darin, neben ihm ein Hund ⇐ der schmale Rest des Zimmers wird zur Türöffnung",
@@ -1702,8 +1702,8 @@
 },
 {
 "id": "6.04",
-"start": 724.2,
-"dur": 3.28,
+"start": 719.76,
+"dur": 3.34,
 "text": "Matt Kaeberlein has spent his career studying aging.",
 "type": "M",
 "picture": "Er geht mit dem alten, graubärtigen Hund an einer endlosen Wand voller Laborbücher entlang, MATT KAEBERLEIN ⇐ das Licht der Tür läuft als Lichtstreifen die Regale entlang",
@@ -1711,8 +1711,8 @@
 },
 {
 "id": "6.05",
-"start": 727.48,
-"dur": 1.77,
+"start": 723.11,
+"dur": 1.74,
 "text": "He is not against the science.",
 "type": "M",
 "picture": "Er rückt eines der Bücher sorgsam gerade",
@@ -1720,7 +1720,7 @@
 },
 {
 "id": "6.06",
-"start": 729.25,
+"start": 724.85,
 "dur": 2.54,
 "text": "He is against selling it before it works.",
 "type": "E",
@@ -1729,8 +1729,8 @@
 },
 {
 "id": "6.07",
-"start": 731.78,
-"dur": 3.72,
+"start": 727.38,
+"dur": 3.8,
 "text": "And his verdict on the age tests you can order online is blunt.",
 "type": "M",
 "picture": "Ein Paket auf einer Fußmatte, AGE TEST KIT, von oben; seine Hände heben den Deckel ⇐ eine Schachtel bleibt vor dem Rollladen liegen",
@@ -1738,8 +1738,8 @@
 },
 {
 "id": "6.08",
-"start": 735.5,
-"dur": 3.35,
+"start": 731.18,
+"dur": 3.41,
 "text": "He calls them statistically meaningless.",
 "type": "E",
 "picture": "Innen im Deckel steht groß „statistically meaningless\", darunter MATT KAEBERLEIN",
@@ -1747,7 +1747,7 @@
 },
 {
 "id": "6.09",
-"start": 738.86,
+"start": 734.6,
 "dur": 1.62,
 "text": "He didn't just say it.",
 "type": "M",
@@ -1756,7 +1756,7 @@
 },
 {
 "id": "6.10",
-"start": 740.48,
+"start": 736.22,
 "dur": 1.94,
 "text": "He tested it on himself.",
 "type": "M",
@@ -1765,7 +1765,7 @@
 },
 {
 "id": "6.11",
-"start": 742.41,
+"start": 738.15,
 "dur": 4.76,
 "text": "On the same day, he sent his own sample to several test makers.",
 "type": "E",
@@ -1774,7 +1774,7 @@
 },
 {
 "id": "6.12",
-"start": 747.17,
+"start": 742.91,
 "dur": 15.25,
 "text": "[CLIP C14]",
 "type": "C",
@@ -1783,7 +1783,7 @@
 },
 {
 "id": "6.13",
-"start": 762.42,
+"start": 758.16,
 "dur": 1.24,
 "text": "One body.",
 "type": "E",
@@ -1792,7 +1792,7 @@
 },
 {
 "id": "6.14",
-"start": 763.66,
+"start": 759.4,
 "dur": 1.07,
 "text": "One day.",
 "type": "E",
@@ -1801,7 +1801,7 @@
 },
 {
 "id": "6.15",
-"start": 764.74,
+"start": 760.48,
 "dur": 2.48,
 "text": "A spread of almost twenty years.",
 "type": "E",
@@ -1810,7 +1810,7 @@
 },
 {
 "id": "6.16",
-"start": 767.22,
+"start": 762.96,
 "dur": 2.21,
 "text": "His target is the mail-in kit.",
 "type": "E",
@@ -1819,7 +1819,7 @@
 },
 {
 "id": "6.17",
-"start": 769.42,
+"start": 765.16,
 "dur": 4.32,
 "text": "If one gives you an age, treat it as a rumor, not a diagnosis.",
 "type": "M",
@@ -1828,7 +1828,7 @@
 },
 {
 "id": "6.18",
-"start": 773.75,
+"start": 769.49,
 "dur": 6.04,
 "text": "But even the best lab clock can be fooled, by a drug that turns back the number and makes nobody healthier.",
 "type": "E",
@@ -1837,7 +1837,7 @@
 },
 {
 "id": "6.19",
-"start": 779.78,
+"start": 775.52,
 "dur": 7.75,
 "text": "So in the United States, public money now pays seven teams to find out what really adds healthy years, and how to measure it sooner.",
 "type": "E",
@@ -1846,7 +1846,7 @@
 },
 {
 "id": "6.20",
-"start": 787.53,
+"start": 783.27,
 "dur": 6.09,
 "text": "No results yet, but any government could fund that, and any voter can ask for it.",
 "type": "M",
@@ -1855,7 +1855,7 @@
 },
 {
 "id": "S.01",
-"start": 793.62,
+"start": 789.37,
 "dur": 1.74,
 "text": "So the verdict is this.",
 "type": "M",
@@ -1864,7 +1864,7 @@
 },
 {
 "id": "S.02",
-"start": 795.37,
+"start": 791.11,
 "dur": 4.19,
 "text": "The skeptics are right, the clocks can't prove anything yet.",
 "type": "E",
@@ -1873,7 +1873,7 @@
 },
 {
 "id": "S.03",
-"start": 799.55,
+"start": 795.29,
 "dur": 3.75,
 "text": "But they're already a compass, telling the machines where to search.",
 "type": "E",
@@ -1882,7 +1882,7 @@
 },
 {
 "id": "S.04",
-"start": 803.3,
+"start": 799.04,
 "dur": 2.75,
 "text": "And those skin cells didn't only read younger.",
 "type": "E",
@@ -1891,7 +1891,7 @@
 },
 {
 "id": "S.05",
-"start": 806.05,
+"start": 801.79,
 "dur": 4.6,
 "text": "They made collagen more the way young cells do, and some of them moved faster.",
 "type": "E",
@@ -1900,7 +1900,7 @@
 },
 {
 "id": "S.06",
-"start": 810.65,
+"start": 806.39,
 "dur": 6.68,
 "text": "That's the kind of proof that counts: a road you can see at night, a winter you get through, a suitcase you lift.",
 "type": "M",
@@ -1909,7 +1909,7 @@
 },
 {
 "id": "S.07",
-"start": 817.34,
+"start": 813.08,
 "dur": 5.7,
 "text": "Which leaves the part that's already in your hands, and it's bigger than it sounds.",
 "type": "S",
@@ -1918,7 +1918,7 @@
 },
 {
 "id": "S.08",
-"start": 823.03,
+"start": 818.77,
 "dur": 6.89,
 "text": "Whether you'll always know the face in that mirror may depend partly on a number you can't feel, your blood pressure.",
 "type": "E",
@@ -1927,7 +1927,7 @@
 },
 {
 "id": "S.09",
-"start": 829.92,
+"start": 825.66,
 "dur": 3.94,
 "text": "In China, hundreds of villages joined a trial to bring it down.",
 "type": "M",
@@ -1936,7 +1936,7 @@
 },
 {
 "id": "S.10",
-"start": 833.87,
+"start": 829.61,
 "dur": 4.75,
 "text": "In half, trained health workers adjusted the treatment, supervised by doctors.",
 "type": "E",
@@ -1945,7 +1945,7 @@
 },
 {
 "id": "S.11",
-"start": 838.62,
+"start": 834.36,
 "dur": 5.77,
 "text": "Seven years on, their patients had about fifteen percent less dementia than those in the other villages.",
 "type": "E",
@@ -1954,7 +1954,7 @@
 },
 {
 "id": "S.12",
-"start": 844.38,
+"start": 840.12,
 "dur": 3.27,
 "text": "More people who still knew the faces at their own table.",
 "type": "S",
@@ -1963,7 +1963,7 @@
 },
 {
 "id": "S.13",
-"start": 847.65,
+"start": 843.39,
 "dur": 2.49,
 "text": "Any health system could copy that.",
 "type": "M",
@@ -1972,7 +1972,7 @@
 },
 {
 "id": "S.14",
-"start": 850.14,
+"start": 845.88,
 "dur": 2.56,
 "text": "But that only protects what you have.",
 "type": "E",
@@ -1981,7 +1981,7 @@
 },
 {
 "id": "S.15",
-"start": 852.71,
+"start": 848.45,
 "dur": 2.48,
 "text": "Capsules promise to make you younger.",
 "type": "M",
@@ -1990,7 +1990,7 @@
 },
 {
 "id": "S.16",
-"start": 855.18,
+"start": 850.92,
 "dur": 4.32,
 "text": "So scientists ran dozens of studies through the big aging clocks.",
 "type": "E",
@@ -1999,7 +1999,7 @@
 },
 {
 "id": "S.17",
-"start": 859.5,
+"start": 855.25,
 "dur": 4.26,
 "text": "A clock can be wrong about you and still show which way a whole group is moving.",
 "type": "E",
@@ -2008,7 +2008,7 @@
 },
 {
 "id": "S.18",
-"start": 863.76,
+"start": 859.5,
 "dur": 2.79,
 "text": "Supplements showed no consistent effect.",
 "type": "E",
@@ -2017,8 +2017,8 @@
 },
 {
 "id": "S.19",
-"start": 866.55,
-"dur": 4.39,
+"start": 862.29,
+"dur": 4.42,
 "text": "Healthy food together with exercise kept moving the reading younger.",
 "type": "E",
 "picture": "„Healthy food\" rechts eine volle Schüssel · „together with exercise\" daneben Laufschuhe; über beiden zusammen steigen die Flammen Stufe um Stufe, YOUNGER",
@@ -2026,8 +2026,8 @@
 },
 {
 "id": "S.20",
-"start": 870.95,
-"dur": 2.56,
+"start": 866.72,
+"dur": 2.41,
 "text": "Still, that's only a reading.",
 "type": "E",
 "picture": "Eine Hand fährt über die Flammen: sie sind nur gezeichnet, auf ein Blatt am Fenster",
@@ -2035,8 +2035,8 @@
 },
 {
 "id": "S.21",
-"start": 873.5,
-"dur": 3.26,
+"start": 869.12,
+"dur": 3.23,
 "text": "To see something come back, picture a nursing home.",
 "type": "S",
 "picture": "Ein langer Saal am späten Nachmittag, von der Tür aus gesehen, NURSING HOME · 1990, hohe Fenster, Staub im Licht ⇐ das Blatt am Fenster wird zum hohen Fenster des Saals",
@@ -2044,8 +2044,8 @@
 },
 {
 "id": "S.22",
-"start": 876.76,
-"dur": 2.46,
+"start": 872.36,
+"dur": 2.47,
 "text": "The people in this room are around ninety.",
 "type": "S",
 "picture": "Zehn alte Leute sitzen im Gegenlicht, Gehstöcke an den Lehnen, ihre Kerzen am Fensterbrett sind fast unten, AROUND 90",
@@ -2053,8 +2053,8 @@
 },
 {
 "id": "S.23",
-"start": 879.23,
-"dur": 2.16,
+"start": 874.83,
+"dur": 2.22,
 "text": "Most of us would bring them a blanket.",
 "type": "M",
 "picture": "Eine Decke senkt sich riesig und weich wie eine Welle über das Bild, alles wird still und dunkel",
@@ -2062,8 +2062,8 @@
 },
 {
 "id": "S.24",
-"start": 881.38,
-"dur": 3.77,
+"start": 877.04,
+"dur": 3.62,
 "text": "Researchers brought them heavy weights, for eight weeks.",
 "type": "M",
 "picture": "Die Decke wird weggezogen: darunter stehen Gewichte aus Eisen, das Licht glänzt darauf; „eight weeks\" acht Kreidestriche an der Wand ⇐ die Falten der Decke werden zu Gewichtsscheiben",
@@ -2071,8 +2071,8 @@
 },
 {
 "id": "S.25",
-"start": 885.15,
-"dur": 3.88,
+"start": 880.66,
+"dur": 3.92,
 "text": "By the end, their legs were on average more than twice as strong.",
 "type": "E",
 "picture": "Von der Seite, groß: ein altes Bein im Sitzen streckt sich gegen das Gewicht; „more than twice as strong\" neben der ersten Eisenscheibe hebt sich die zweite und noch ein Stück einer dritten. Klein: JAMA 1990 ⇐ eine Scheibe hängt jetzt am Seilzug",
@@ -2080,8 +2080,8 @@
 },
 {
 "id": "S.26",
-"start": 889.03,
-"dur": 3.65,
+"start": 884.59,
+"dur": 3.63,
 "text": "It was a tiny study, ten people and no comparison group.",
 "type": "E",
 "picture": "Weit zurück: „ten people\" zehn kleine Figuren in einem riesigen Saal, die Stühle gegenüber sind leer",
@@ -2089,8 +2089,8 @@
 },
 {
 "id": "S.27",
-"start": 892.68,
-"dur": 3.31,
+"start": 888.22,
+"dur": 3.25,
 "text": "But at ninety, the muscle still answered.",
 "type": "E",
 "picture": "Ganz nah im Muskel: das Seil liegt schlaff und grau, dann ruft jemand am anderen Ende, und Strang um Strang antwortet mit Gold ⇐ der Seilzug des Geräts ist das Seil",
@@ -2098,7 +2098,7 @@
 },
 {
 "id": "S.28",
-"start": 896.0,
+"start": 891.47,
 "dur": 1.6,
 "text": "And it can last.",
 "type": "E",
@@ -2107,7 +2107,7 @@
 },
 {
 "id": "S.29",
-"start": 897.6,
+"start": 893.07,
 "dur": 5.7,
 "text": "In a larger study, fairly healthy people around retirement age lifted heavy for a single year.",
 "type": "E",
@@ -2116,7 +2116,7 @@
 },
 {
 "id": "S.30",
-"start": 903.29,
+"start": 898.76,
 "dur": 5.28,
 "text": "Four years after they started, on one key test, the strength in their legs was still there.",
 "type": "E",
@@ -2125,7 +2125,7 @@
 },
 {
 "id": "S.31",
-"start": 908.58,
+"start": 904.04,
 "dur": 2.51,
 "text": "In the other groups, it had slipped.",
 "type": "E",
@@ -2134,7 +2134,7 @@
 },
 {
 "id": "S.32",
-"start": 911.09,
+"start": 906.55,
 "dur": 2.57,
 "text": "So what comes back first in you?",
 "type": "M",
@@ -2143,7 +2143,7 @@
 },
 {
 "id": "S.33",
-"start": 913.65,
+"start": 909.12,
 "dur": 0.93,
 "text": "Muscle.",
 "type": "E",
@@ -2152,7 +2152,7 @@
 },
 {
 "id": "S.34",
-"start": 914.59,
+"start": 910.05,
 "dur": 2.61,
 "text": "The last name on that list jumps to the front.",
 "type": "E",
@@ -2161,7 +2161,7 @@
 },
 {
 "id": "S.35",
-"start": 917.2,
+"start": 912.66,
 "dur": 5.66,
 "text": "It's the part of you that can already come back, with no switch, no pill and no laboratory.",
 "type": "E",
@@ -2170,7 +2170,7 @@
 },
 {
 "id": "S.36",
-"start": 922.86,
+"start": 918.33,
 "dur": 2.62,
 "text": "The cut and the cold may have to wait for one.",
 "type": "M",
@@ -2179,7 +2179,7 @@
 },
 {
 "id": "S.37",
-"start": 925.48,
+"start": 920.95,
 "dur": 1.57,
 "text": "The suitcase doesn't.",
 "type": "M",
@@ -2188,8 +2188,8 @@
 },
 {
 "id": "S.38",
-"start": 927.04,
-"dur": 5.28,
+"start": 922.51,
+"dur": 5.37,
 "text": "And every bit of muscle you keep is muscle no future drug has to rebuild.",
 "type": "E",
 "picture": "Zwei Seile: „muscle you keep\" das eine ist dick und ganz; „has to rebuild\" am anderen setzt der Reif mühsam Faser um Faser ein ⇐ der gezeichnete Koffergriff auf dem Zettel wird zum Seil",
@@ -2197,8 +2197,8 @@
 },
 {
 "id": "S.39",
-"start": 932.33,
-"dur": 1.51,
+"start": 927.88,
+"dur": 1.68,
 "text": "So start this week.",
 "type": "S",
 "picture": "Du ziehst den Vorhang auf, Morgenlicht fällt über den ganzen Boden bis zu deinen Schuhen ⇐ das dicke Seil ist die Vorhangkordel",
@@ -2206,8 +2206,8 @@
 },
 {
 "id": "S.40",
-"start": 933.84,
-"dur": 1.79,
+"start": 929.57,
+"dur": 1.76,
 "text": "Have your blood pressure taken.",
 "type": "E",
 "picture": "Dein Arm auf dem Tisch, eine Manschette bläst sich auf, der Zeiger klettert und bleibt stehen ⇐ der helle Streifen am Boden wird zur Tischkante",
@@ -2215,8 +2215,8 @@
 },
 {
 "id": "S.41",
-"start": 935.62,
-"dur": 5.59,
+"start": 931.33,
+"dur": 5.51,
 "text": "If it's high, get it treated, for the sake of your memory, and ask your doctor before you train.",
 "type": "M",
 "picture": "„get it treated\" neben dem Gerät ein Glas Wasser und eine Tablette · „your memory\" im Fenster hinter dir sitzt die Familie am Tisch · „ask your doctor\" die Ärztin schreibt etwas auf und nickt",
@@ -2224,8 +2224,8 @@
 },
 {
 "id": "S.42",
-"start": 941.22,
-"dur": 1.97,
+"start": 936.84,
+"dur": 1.98,
 "text": "Same with any health condition.",
 "type": "M",
 "picture": "Drei weitere Mappen liegen auf ihrem Tisch, sie legt die Hand darauf",
@@ -2233,8 +2233,8 @@
 },
 {
 "id": "S.43",
-"start": 943.18,
-"dur": 2.83,
+"start": 938.82,
+"dur": 2.9,
 "text": "Then lift, before a suitcase reminds you.",
 "type": "M",
 "picture": "Der Koffer steht nachts im Flur und tippt dir mit einer Ecke ans Bein, du siehst zu ihm hinunter ⇐ die Mappe wird zum Koffer",
@@ -2242,8 +2242,8 @@
 },
 {
 "id": "S.44",
-"start": 946.01,
-"dur": 4.71,
+"start": 941.72,
+"dur": 4.79,
 "text": "Twice a week, stand up from a chair again and again without using your hands.",
 "type": "E",
 "picture": "Von der Seite: du auf einem Stuhl, die Arme vor der Brust gekreuzt, du stehst auf, setzt dich, stehst auf, dein Schatten an der Wand macht mit; „Twice a week\" zwei Kreidestriche an der Wand · „without using your hands\" ⇐ der Koffer wird zur Sitzfläche",
@@ -2251,8 +2251,8 @@
 },
 {
 "id": "S.45",
-"start": 950.73,
-"dur": 2.26,
+"start": 946.5,
+"dur": 2.28,
 "text": "Once that's easy, hold something heavy.",
 "type": "E",
 "picture": "Beim nächsten Mal hältst du eine schwere Gießkanne vor der Brust und stehst trotzdem auf",
@@ -2260,7 +2260,7 @@
 },
 {
 "id": "S.46",
-"start": 952.99,
+"start": 948.78,
 "dur": 1.83,
 "text": "Carry full shopping bags, too.",
 "type": "S",
@@ -2269,8 +2269,8 @@
 },
 {
 "id": "S.47",
-"start": 954.82,
-"dur": 3.09,
+"start": 950.62,
+"dur": 3.06,
 "text": "It should feel hard, but under control.",
 "type": "M",
 "picture": "Eine Hand ganz nah am Henkel: die Finger fest, der Arm zittert ein wenig und bleibt gerade",
@@ -2278,7 +2278,7 @@
 },
 {
 "id": "S.48",
-"start": 957.9,
+"start": 953.67,
 "dur": 5.29,
 "text": "Put the capsule money into real food, but never stop anything your doctor prescribed.",
 "type": "E",
@@ -2287,7 +2287,7 @@
 },
 {
 "id": "S.49",
-"start": 963.2,
+"start": 958.97,
 "dur": 4.57,
 "text": "Then write down your blood pressure, and how far you can carry a full suitcase.",
 "type": "E",
@@ -2296,7 +2296,7 @@
 },
 {
 "id": "S.50",
-"start": 967.76,
+"start": 963.53,
 "dur": 2.22,
 "text": "They're crude, but they're honest.",
 "type": "M",
@@ -2305,16 +2305,16 @@
 },
 {
 "id": "S.51",
-"start": 969.99,
+"start": 965.75,
 "dur": 8.09,
 "text": "Those plain, honest numbers are also where Simon starts on Life Unlimited, sorting what already works from what only sounds good.",
 "type": "E",
-"picture": "Simon im orangen Mantel an einem langen Tisch, zwei Kisten: „what already works\" Hantel, Laufschuhe und Kissen kommen nach links ins Licht · „only sounds good\" glitzernde Fläschchen nach rechts ins Dunkel. SIMON · LIFE UNLIMITED ⇐ der Kreidestrich wird zur Tischkante",
+"picture": "Simon im orangen Mantel an einem langen Tisch, zwei Kisten: „what already works\" Hantel, Laufschuhe und Kissen kommen nach links ins Licht · „only sounds good\" glitzernde Fläschchen nach rechts ins Dunkel. SIMON · LIFE UNLIMITED. Auf einem Bildschirm hinter ihm sein Video „If You Can Pass These 5 Tests, You're Aging Well“, darunter VIDEO IN THE DESCRIPTION ⇐ der Kreidestrich wird zur Tischkante",
 "mark": "N"
 },
 {
 "id": "S.52",
-"start": 978.08,
+"start": 973.85,
 "dur": 2.74,
 "text": "If you want to begin somewhere, begin there.",
 "type": "M",
@@ -2323,7 +2323,7 @@
 },
 {
 "id": "S.53",
-"start": 980.82,
+"start": 976.59,
 "dur": 3.72,
 "text": "Now go back to that morning at sixty, in front of the mirror.",
 "type": "S",
@@ -2332,7 +2332,7 @@
 },
 {
 "id": "S.54",
-"start": 984.53,
+"start": 980.3,
 "dur": 2.16,
 "text": "You were reading a list of losses.",
 "type": "M",
@@ -2341,7 +2341,7 @@
 },
 {
 "id": "S.55",
-"start": 986.7,
+"start": 982.47,
 "dur": 0.87,
 "text": "The cut.",
 "type": "M",
@@ -2350,7 +2350,7 @@
 },
 {
 "id": "S.56",
-"start": 987.57,
+"start": 983.34,
 "dur": 0.95,
 "text": "The cold.",
 "type": "M",
@@ -2359,7 +2359,7 @@
 },
 {
 "id": "S.57",
-"start": 988.51,
+"start": 984.28,
 "dur": 1.3,
 "text": "The suitcase.",
 "type": "M",
@@ -2368,7 +2368,7 @@
 },
 {
 "id": "S.58",
-"start": 989.82,
+"start": 985.59,
 "dur": 2.27,
 "text": "Only this time, you've been lifting.",
 "type": "M",
@@ -2377,7 +2377,7 @@
 },
 {
 "id": "S.59",
-"start": 992.09,
+"start": 987.86,
 "dur": 2.38,
 "text": "And the suitcase isn't on the list anymore.",
 "type": "M",
@@ -2386,7 +2386,7 @@
 },
 {
 "id": "S.60",
-"start": 994.47,
+"start": 990.24,
 "dur": 3.29,
 "text": "The other two may be waiting on a page your cells can't find.",
 "type": "E",
@@ -2395,7 +2395,7 @@
 },
 {
 "id": "S.61",
-"start": 997.75,
+"start": 993.52,
 "dur": 4.2,
 "text": "And for the first time, a machine is learning where that page is.",
 "type": "E",
@@ -2404,7 +2404,7 @@
 },
 {
 "id": "S.62",
-"start": 1001.96,
+"start": 997.73,
 "dur": 2.36,
 "text": "Your body never forgot how to be young.",
 "type": "W",
@@ -2413,7 +2413,7 @@
 },
 {
 "id": "S.63",
-"start": 1004.32,
+"start": 1000.09,
 "dur": 2.07,
 "text": "It only lost its place.",
 "type": "W",
@@ -2422,7 +2422,7 @@
 },
 {
 "id": "S.64",
-"start": 1006.38,
+"start": 1002.15,
 "dur": 8.77,
 "text": "A future where that help reaches everyone, not only the first in line, is what superintelligence should bring, and it's what this channel works toward.",
 "type": "M",
@@ -2431,7 +2431,7 @@
 },
 {
 "id": "S.65",
-"start": 1015.15,
+"start": 1010.92,
 "dur": 1.52,
 "text": "Would you like to be part of that?",
 "type": "W",
@@ -2440,7 +2440,7 @@
 },
 {
 "id": "S.66",
-"start": 1016.67,
+"start": 1012.45,
 "dur": 1.45,
 "text": "Subscribe.",
 "type": "M",
@@ -2449,7 +2449,7 @@
 },
 {
 "id": "S.67",
-"start": 1018.12,
+"start": 1013.89,
 "dur": 2.72,
 "text": "Want to learn how films like this are made?",
 "type": "W",
@@ -2458,7 +2458,7 @@
 },
 {
 "id": "S.68",
-"start": 1020.85,
+"start": 1016.62,
 "dur": 1.92,
 "text": "I will share my knowledge soon.",
 "type": "W",
@@ -2467,7 +2467,7 @@
 },
 {
 "id": "S.69",
-"start": 1022.76,
+"start": 1018.53,
 "dur": 2.58,
 "text": "The waitlist is in the pinned comment.",
 "type": "M",
@@ -2476,7 +2476,7 @@
 },
 {
 "id": "S.70",
-"start": 1025.35,
+"start": 1021.12,
 "dur": 3.7,
 "text": "A few weeks later, a staircase at a train station.",
 "type": "S",
@@ -2485,7 +2485,7 @@
 },
 {
 "id": "S.71",
-"start": 1029.05,
+"start": 1024.82,
 "dur": 1.91,
 "text": "Someone is waiting behind you.",
 "type": "S",
@@ -2494,7 +2494,7 @@
 },
 {
 "id": "S.72",
-"start": 1030.95,
+"start": 1026.72,
 "dur": 1.55,
 "text": "You take hold of the handle.",
 "type": "M",
@@ -2503,7 +2503,7 @@
 },
 {
 "id": "S.73",
-"start": 1032.51,
+"start": 1028.28,
 "dur": 2.16,
 "text": "The suitcase goes up.",
 "type": "W",

@@ -1,6 +1,6 @@
 # Film 117 · Ton (audio/)
 
-> **Stand 29.12.2026, Fassung v13 (Konto B).** 44 Takes t00 bis t43, 49 Einträge mit den Clip-Slots, 17:29,7 mit Endbild, letztes Wort 17:13,7. Fünf Werbepausen (nach t06, t12, t20, t28, t32). Alles unter „v6“ weiter unten ist Geschichte.
+> **Stand 29.12.2026, Fassung v13 (Konto B).** 44 Takes t00 bis t43, 49 Einträge mit den Clip-Slots, 17:25,4 mit Endbild, letztes Wort 17:09,4 Fünf Werbepausen (nach t06, t12, t20, t28, t32). Am Abend 16 Takes neu, weil sie britisch klangen (`tools/akzent_check.py`), 14 davon mit dem Tag `[American accent]`: jetzt 32 mit r, 0 ohne r, 4 unklar, 8 zu kurz zum Messen. Die Seeds stehen in `make_segments.py`. Alles unter „v6“ weiter unten ist Geschichte.
 > Take-Adressen, Musik-Adressen und Akzente liegen im privaten Repo unter `uebergabe/117-ton/`, nie hier. Die Clip-Slots haben schon die Länge der echten Schnitte, sind aber still, bis die Schnitte da sind. Danach nur noch `bash rerun.sh <clips>`.
 > Geprüft: jedes Wort mit Whisper (fal-ai/wizper) gegen das Skript, kein Versprecher. Mix −14,0 LUFS, −1,3 dBTP.
 

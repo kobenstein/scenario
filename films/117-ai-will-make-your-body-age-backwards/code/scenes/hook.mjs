@@ -1,8 +1,12 @@
-// The hook, 0:00 to 0:54, rows H.01 to H.18.
-import { bk, blob, c3i, canvas, circlePts, clamp, even, form, H, halo, kf, limb, lin, memo, mix, mixHex, morph, P, plate, prng, q4, ring, rrPts, s2, scaled, spline, trace, type, W, withUnit, words, xo } from '../../../../bausatz/index.mjs';
-import { ageBand, body, book, candle, dish, fade, flame, giantFront, golden, goldenFoot, hand, HAND_LINE, handPlaces, hoop, mirror, note, NOTE_HAND, rim, you } from '../lib/signs.mjs';
-import { binInside, bone, brassAlong, brassRing, cabin, cake, cellAt, cellField, cells, coldBreath, cornerRoom, cutOutline, dial, eveningSky, fingertip, goldBurst, grass, grip, HALL, handGround, keyToDisc, labTable, labWall, lampRoom, lightTrail, morningRoom, nerveCell, nightfall, nightFloor, nightSky, nucleusHall, pillarOutline, pipette, plain, PLAIN, plaster, plasterHeap, pores, sideStand, skinHand, SKIN_UNIT, snowNight, stars, suitcase, sun, tap, tileWall, tipCrests, tipOutline, washstand } from '../lib/hook_parts.mjs';
-import { joins } from '../lib/joins.mjs';
+// The hook, 0:00 to 1:11, rows H.01 to H.22.
+import { bk, blob, c3i, canvas, circlePts, clamp, even, form, H, halo, kf, limb, lin, memo, mix, mixHex, morph, P, plate, prng, q4, rgba, ring, s2, scaled, spline, trace, type, W, withUnit, words, xo } from '../../../../bausatz/index.mjs';
+import { ageAt, ageBand, body, book, candle, dish, fade, flame, giantFront, golden, goldenFoot, hand, HAND_LINE, handPlaces, hoop, mirror, note, NOTE_HAND, rim, you } from '../lib/signs.mjs';
+import { bone, brassRing, cake, cellAt, cellField, cells, coldBreath, cornerRoom, cutOutline, dial, eveningSky, fingertip, goldBurst, grass, HALL, handGround, keyToDisc, labTable, labWall, lampRoom, lightTrail, morningRoom, nerveCell, nightfall, nightFloor, nightSky, nucleusHall, pillarOutline, pipette, plain, PLAIN, plaster, plasterHeap, pores, sideStand, skinHand, SKIN_UNIT, snowNight, stars, sun, tap, tileWall, tipCrests, tipOutline, washstand } from '../lib/hook_parts.mjs';
+import { seamless } from '../lib/a_seam.mjs';
+import { house, HOUSE_FOOT, houseTall } from '../lib/a_town.mjs';
+import { hillStreet, leftHouse, windowsAt } from './s1.mjs';
+import { caseOnStairs, deepFor, RISE, STEPS, stairAngle, stairs, WALL as WALL_R, well, wellFloor, wellWall, youFromAbove } from '../lib/a_stairwell.mjs';
+import { blankDial, cakeLayer, cakeWall, DIAL, figureLine, figureShape, flameFigure, laid, layerPts, nightHills, TOWER } from '../lib/a_night.mjs';
 
 // ── H.01 ──
 const FOOT = [960, 872]; // the ground between the hands of the giant
@@ -178,7 +182,7 @@ function keyToSun(ctx, u, before, after, t, s) {
       giantScene(ctx, t, s, { leave: s2(lin(0, 0.85, u)), alone: true });
       keyToDisc(ctx, mix(FOOT[0], PLAIN.sun[0], go), mix(FOOT[1] - 0.54 * TALL, sunAt(t, s.b, s.w('Reverse')), go) - 110 * Math.sin(Math.PI * go), 440 * (TALL / 1000), mix(134, PLAIN.sunR, go), s2(lin(0, 0.3, u)), lin(0, 0.12, u));
     },
-    pool: () => nightFloor(ctx, FLOOR, 1 - s2(lin(0, 0.45, u)), true),
+    pool: () => nightFloor(ctx, FLOOR, lin(0, 0.16, u) * (1 - s2(lin(0.16, 0.5, u))), true),
   });
   const walk = q4(lin(0, 0.98, u));
   const old = s2(lin(0.2, 1, u));
@@ -287,6 +291,7 @@ function leapToMirror(ctx, u, before, after, t, s) {
   const morning = { ...s, a: s.b, w: (...phrase) => s.w(...phrase) };
   const edge = (STANDARD - PLAIN.horizon) * (1 - near);
   plainScene(ctx, t, s, { drop: (STANDARD - PLAIN.horizon) * near, aside, youIn: false, sheIn: false, skyIn: 1 - s2(lin(0.35, 0.75, u)), landIn: 1 });
+  halo(ctx, place(she.x, 0)[0], she.ground + 6, 330, P.g3, (0.75 - 0.35 * lin(0, 150, she.ground - she.y)) * she.turn * (1 - s2(lin(0, 0.3, u))), { flat: 0.2, grain: 0.4 });
   // the oval: first around her, then on the wall
   const calm = q4(lin(0.05, 0.72, u));
   const deep = s2(lin(0.7, 1, u)); // the glass takes her in
@@ -343,7 +348,12 @@ function leapToMirror(ctx, u, before, after, t, s) {
       halo(c, 0, -h * 0.1, h * 0.62, P.g0, 0.85 * Math.sin(Math.PI * clamp(lin(0.66, 0.98, u))), { grain: 0.3 });
     },
     amid: (c) => {
-      if (u < 0.82) hoopOfLight(c);
+      if (u < 0.88) {
+        c.save();
+        c.globalAlpha *= 1 - lin(0.72, 0.88, u); // the frame is there, the light goes
+        hoopOfLight(c);
+        c.restore();
+      }
       if (glass < 1) figure(c, ...feet);
     },
   });
@@ -491,8 +501,9 @@ function cutToWindow(ctx, u, before, after, t, s) {
     ctx.restore();
     rim((c) => c.arc(x, y, reach, 0, 7), P.g1, 60, 0.9 * (1 - lin(0.7, 1, u)), { fall: 1.2 })(ctx);
   }
-  halo(ctx, x, y, r * 2.4, mixHex('#ff9d3c', '#7f9fe6', Math.round(wide * 10) / 10), 0.7, { grain: 0.4 });
+  halo(ctx, x, y, r * 2.4, mixHex('#ff9d3c', '#7f9fe6', Math.round(wide * 10) / 10), 0.7 * lin(0, 0.16, u), { grain: 0.4 });
   ctx.save();
+  ctx.globalAlpha *= lin(0.1, 0.3, u); // the night comes up behind the glow
   ctx.beginPath();
   trace(ctx, hole);
   ctx.clip();
@@ -503,12 +514,13 @@ function cutToWindow(ctx, u, before, after, t, s) {
   const ember = 1 - s2(lin(0.12, 0.5, u));
   if (ember > 0) {
     ctx.save();
-    if (ember < 1) ctx.globalCompositeOperation = 'lighter'; // it dies away as light, not as a film over the night
+    ctx.globalAlpha *= lin(0, 0.1, u);
+    const heart = hole.map(([px, py]) => [mix(mx, px, 0.86), mix(my, py, 0.5 + 0.3 * wide)]);
     form(ctx, hole, `rgba(247,147,46,${ember})`);
-    if (ember > 0.3) form(ctx, hole.map(([px, py]) => [mix(mx, px, 0.86), mix(my, py, 0.5 + 0.3 * wide)]), `rgba(254,234,168,${(ember - 0.3) / 0.7})`);
+    form(ctx, heart, `rgba(254,234,168,${ember ** 1.5})`);
     ctx.restore();
   }
-  rim(hole, P.g2, 26, 0.95 * (1 - lin(0.5, 0.7, u)))(ctx);
+  rim(hole, P.g2, 26, 0.95 * lin(0, 0.16, u) * (1 - lin(0.5, 0.7, u)))(ctx);
   const brass = s2(lin(0.3, 0.55, u));
   if (brass > 0) {
     ctx.save();
@@ -519,68 +531,126 @@ function cutToWindow(ctx, u, before, after, t, s) {
 }
 
 // ── H.08 ──
-const BIN = [180, 150, 1560, 620, 96]; // the opening of the overhead bin
-const binHole = () => rrPts(...BIN, 160);
-/** The way of the suitcase: down = px below the edge of the bin, rot its tilt, strain 0..1 how hard the arms tremble */
-function caseAt(t, s) {
-  const [come, lift, over, bin] = [s.w('suitcase'), s.w('lift'), s.w('overhead'), s.w('bin')];
-  const down = kf(t, [[come - 0.2, 430], [come + 0.5, -4, q4], [come + 0.72, 8, s2], [lift - 0.12, -34, s2], [lift + 0.02, -30], [lift + 0.34, 318, c3i], [lift + 0.46, 292, xo], [over - 0.06, 306], [over + 0.26, 138, q4], [bin - 0.02, 118, s2], [bin + 0.32, 560, c3i]]);
-  const rot = kf(t, [[come, 0.05], [come + 0.55, -0.012, q4], [lift - 0.1, 0.02, s2], [lift + 0.3, -0.085, c3i], [over, -0.05, xo], [over + 0.3, 0.035, q4], [bin, 0.05, s2], [bin + 0.3, 0.12, c3i]]);
-  const strain = kf(t, [[come + 0.3, 0], [come + 0.6, 0.55, s2], [lift - 0.05, 1, s2], [lift + 0.05, 0.2], [over, 0.2], [over + 0.25, 1, s2], [bin, 1], [bin + 0.2, 0.3]]);
-  const tremble = strain * (3.4 * Math.sin(t * 57) + 2.2 * Math.sin(t * 86 + 1));
-  const swing = 0.1 * Math.sin(t * 3.1) + 0.34 * ring(t - come - 0.42, 1.7, 2.6) - 0.5 * ring(t - lift - 0.3, 1.9, 2.4) + 0.3 * ring(t - over - 0.2, 1.7, 2.6);
-  return { x: 936 + tremble * 0.8, y: 752 + down + tremble, rot: rot + tremble * 0.0009, strain, swing, forward: 1 + 0.045 * s2(lin(lift - 0.45, lift - 0.05, t)) - 0.045 * lin(lift, lift + 0.2, t) };
-}
-/** Seen from inside the bin: hole = outline of its opening, solid 0..1 = how far the bin around it is there, warm 0..1 = the light on it, move = [dx, dy, size] of the suitcase, snow(c) is drawn instead of the cabin. All for the way in */
-function overhead(ctx, t, s, { hole = binHole(), solid = 1, move = [0, 0, 1], snow = null, warm = 1 } = {}) {
-  const push = 1 + 0.03 * lin(s.a, s.b, t);
-  const held = caseAt(t, s);
-  const wide = 780 * move[2] * held.forward;
-  const [x, y] = [held.x + move[0], held.y + move[1]];
-  ctx.save();
-  ctx.beginPath();
-  trace(ctx, hole);
-  ctx.clip();
-  if (snow) snow(ctx);
-  else scaled(ctx, 960, 460, push * 1.03, (c) => { c.translate(-960 - 6 * Math.sin(t * 0.7), -460); cabin(c); });
-  const side = (which) => {
-    const [ox, oy] = [which * wide * 0.5, -wide * 0.245];
-    return [x + ox * Math.cos(held.rot) - oy * Math.sin(held.rot), y + ox * Math.sin(held.rot) + oy * Math.cos(held.rot)];
+const WELL = { x: 790, y: 522, deep: 7.6 };
+const LIGHT_AT = 0.36; // the glass in the floor against the near mirror of H.09
+/** The camera over the stairwell: it sinks and turns a little all the time */
+const wellCam = (t, s) => ({ x: WELL.x, y: WELL.y, deep: WELL.deep - 0.42 * lin(s.a - 0.6, s.b + 0.4, t), turn: -0.11 + 0.05 * lin(s.a - 0.6, s.b + 0.4, t) });
+/** What the suitcase does: step = where its middle lies (0 = foot of the stairs), hold 1 … 0 = your hands lose it */
+function haul(t, s) {
+  const [come, not, carry, stairsAt] = [s.w('suitcase'), s.w("couldn't"), s.w('carry'), s.w('stairs')];
+  const step = kf(t, [[come - 0.1, 0.25], [come + 0.42, 0.66, s2], [come + 0.6, 0.58, s2], [not + 0.02, 0.74, s2], [carry + 0.02, 0.7], [carry + 0.26, 0.1, c3i], [stairsAt - 0.05, 0.06], [stairsAt + 0.26, -1, c3i], [stairsAt + 0.7, -1.1, xo]]);
+  const lift = kf(t, [[come, 0.3], [come + 0.4, 0.52, s2], [come + 0.62, 0.4, s2], [not, 0.62, s2], [carry + 0.02, 0.6], [carry + 0.26, 0.3, c3i], [stairsAt - 0.05, 0.3], [stairsAt + 0.26, 0, c3i]]);
+  const strain = kf(t, [[come, 0.3], [come + 0.4, 0.8, s2], [not, 1, s2], [carry + 0.1, 0.3], [stairsAt, 0.5], [stairsAt + 0.15, 0]]);
+  const knock = ring(t - carry - 0.26, 5, 9) + 1.4 * ring(t - stairsAt - 0.26, 4.5, 7);
+  const shake = strain * (0.006 * Math.sin(t * 57) + 0.004 * Math.sin(t * 86 + 1));
+  return {
+    step: step + shake, tip: lift + 0.05 * knock, up: Math.max(0, (step + 0.1) * RISE) + 0.03 * Math.abs(knock), skew: 0.1 + 0.05 * Math.sin(t * 1.4) + kf(t, [[carry, 0], [carry + 0.3, -0.16, c3i], [stairsAt, -0.12], [stairsAt + 0.45, 0.2, s2]]),
+    hold: 1 - s2(lin(stairsAt + 0.02, stairsAt + 0.12, t)), strain, lost: s2(lin(stairsAt + 0.05, stairsAt + 0.5, t)),
+    back: kf(t, [[come - 0.1, 0.16], [come + 0.42, 0.42, s2], [come + 0.6, 0.34], [not + 0.02, 0.5, s2], [carry + 0.05, 0.46], [carry + 0.28, 0.1, c3i], [stairsAt - 0.05, 0.2, s2], [stairsAt + 0.24, -0.3, c3i], [stairsAt + 0.8, -0.12, s2]]),
   };
-  const foot = (which) => [x + which * 640 * move[2], Math.max(1120, y + 420)];
-  for (const which of [-1, 1]) grip(ctx, 'arm', ...side(which), which, foot(which));
-  suitcase(ctx, x, y, wide, { rot: held.rot, swing: held.swing });
-  for (const which of [-1, 1]) grip(ctx, 'fingers', ...side(which), which, foot(which), { strain: held.strain });
-  ctx.restore();
+}
+/** The stairwell from right above. For the ways in and out: cam, scale = size of the glass in the floor against the near mirror, wound = how many steps are there, wall 0..1, reflection 0..1 = you show in the glass, people 0..1 = you and the suitcase come up on your step, steps 0..1 = how solid the stairs are, floorClip = radius of the floor that shows */
+function stairwell(ctx, t, s, { cam: given = wellCam(t, s), scale = (LIGHT_AT * WELL.deep) / given.deep, wound = STEPS, wall = 1, reflected = 0, people = 1, solid = 1, floorTo = WALL_R, floorIn = 1 } = {}) {
+  const cam = well(given);
+  if (wall > 0) {
+    ctx.save();
+    ctx.globalAlpha *= wall;
+    wellWall(ctx, cam);
+    ctx.restore();
+  }
+  if (floorIn > 0) {
+    ctx.save();
+    ctx.globalAlpha *= floorIn;
+    ctx.beginPath();
+    ctx.arc(cam.x, cam.y, (cam.wall * floorTo) / WALL_R, 0, 7);
+    ctx.clip();
+    wellFloor(ctx, cam, [CLOSE.x, CLOSE.y], scale);
+    scaled(ctx, cam.x, cam.y, scale, (c) => mirror(c, 0, 0, CLOSE.h, {
+      t, glow: 0.7, shine: 0.6 * (1 - reflected),
+      inside: (q) => {
+        halo(q, 0, 0, 0.62 * CLOSE.h, P.g0, 0.5 * (1 - reflected), { grain: 0.3 });
+        if (reflected <= 0) return;
+        q.globalAlpha *= reflected;
+        q.drawImage(nearPicture(), -NEAR[0] / 2, -NEAR[1] / 2);
+      },
+    }), cam.turn);
+    ctx.restore();
+  }
   ctx.save();
   ctx.globalAlpha *= solid;
-  if (solid > 0) binInside(ctx, hole, { warm });
+  stairs(ctx, cam, 0, 9, { wound });
+  if (people > 0) {
+    ctx.save();
+    const [px, py] = cam.at(2.1, stairAngle(1.4), 3 * RISE);
+    ctx.translate(px, py);
+    ctx.scale(people, people);
+    ctx.translate(-px, -py);
+    const now = haul(t, s);
+    const { hands } = caseOnStairs(ctx, cam, { angle: stairAngle(now.step), up: now.up, tip: now.tip, skew: now.skew });
+    const mine = stairAngle(2.55);
+    const empty = [-0.12, 0.1].map((v, i) => cam.at(1.96 + v, mine + (0.62 + 0.05 * i - 0.1 * now.lost) / 2.06, 3 * RISE + mix(0.7, 0.86, now.lost)));
+    youFromAbove(ctx, cam, { angle: mine, up: 3 * RISE, back: now.back + 0.012 * Math.sin(t * 2.1), crouch: 0.3 + 0.4 * now.strain - 0.3 * now.lost, sway: 0.02 * Math.sin(t * 1.3), hands: hands.map((at, i) => at.map((value, k) => mix(empty[i][k], value, now.hold))) });
+    ctx.restore();
+  }
+  stairs(ctx, cam, 9, STEPS, { wound });
   ctx.restore();
 }
-/** We fly into the window in your chest. A suitcase comes up behind its glass, the round brass widens to the opening of the bin around it */
-function windowToBin(ctx, u, before, after, t, s) {
+/** We fly to the round window in your chest. Its brass becomes the rail, and step by step the stairs wind out of it over the coat. The lamp in the snow turns into the light far below */
+function windowToWell(ctx, u, before, after, t, s) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const next = { ...s, a: s.b, b: s.e('H.08') };
+  const end = wellCam(t, next);
   const small = PANE.r * (1 + 0.07 * s2(lin(s.a - 0.4, s.b + 0.3, t)));
-  const grow = q4(lin(0, 0.84, u));
-  const [cx, cy] = [mix(PANE.x, 960, grow), mix(PANE.y, 460, grow)];
-  const [half, high] = [small * (780 / small) ** grow, small * (310 / small) ** grow];
-  const round = mix(1, 96 / 310, s2(lin(0.2, 0.9, u)));
-  const hole = rrPts(cx - half, cy - high, 2 * half, 2 * high, Math.min(half, high) * round, 160);
-  const inside = s2(lin(0.3, 0.52, u)); // the coat around it turns into the dark of the bin, then light falls into it
-  if (inside < 1) scaled(ctx, cx, cy, half / small, (c) => { c.translate(-PANE.x, -PANE.y); december(c, t, s, { glass: false }); });
-  const back = s2(lin(0.52, 1, u)); // the case goes to its place
-  const held = caseAt(t, next);
-  const size = mix(Math.max(2.3 * half, 5 * high) / 780, 1, back);
-  const top = cy + high - 2.4 * high * s2(lin(0.06, 0.36, u));
-  overhead(ctx, t, next, {
-    hole, solid: inside, warm: s2(lin(0.38, 0.74, u)),
-    move: [(cx - held.x) * (1 - back), (top + 382 * size - held.y) * (1 - back), size],
-    snow: u < 0.44 ? (c) => { c.save(); c.translate(cx, cy); snowNight(c, Math.hypot(half, high) + 8, t, gustAt(t, s)); c.restore(); } : null,
-  });
-  const wide = 0.31 * small * (1 + 0.7 * grow) * (1 - s2(lin(0.44, 0.8, u)));
-  if (wide > 1) brassAlong(ctx, hole, wide, s2(lin(0.3, 0.6, u)));
+  const go = q4(lin(0, 0.94, u));
+  const eye = small * (well(end).eye / small) ** go;
+  const [x, y] = [mix(PANE.x, end.x, go), mix(PANE.y, end.y, go)];
+  const cam = { x, y, deep: deepFor(eye), turn: end.turn - 1.5 * (1 - q4(lin(0.1, 1, u))) };
+  const wound = STEPS * s2(lin(0.12, 0.8, u)) ** 1.25;
+  const dark = s2(lin(0.3, 0.62, u));
+  if (dark < 1) scaled(ctx, x, y, eye / small, (c) => { c.translate(-PANE.x, -PANE.y); december(c, t, s, { glass: false }); });
+  if (dark > 0) form(ctx, (c) => c.arc(x, y, well(cam).wall + 2, 0, 7), rgba('#0b1140', dark)); // the dark under the steps
+  const lamp = u < 0.5 ? 0 : 1; // the change itself is hidden in the light of the lamp
+  stairwell(ctx, t, next, { cam, wound: 0, wall: dark, people: 0, floorIn: lamp, floorTo: mix(1.5, WALL_R, s2(lin(0.5, 0.7, u))) });
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.beginPath();
+  ctx.arc(0, 0, eye + 2, 0, 7);
+  ctx.clip();
+  if (lamp < 1) snowNight(ctx, eye + 4, t, gustAt(t, s));
+  const flood = s2(lin(0.2, 0.48, u)) * (1 - s2(lin(0.52, 0.82, u)));
+  const reach = eye * mix(0.3, 2.6, s2(lin(0.2, 0.48, u)));
+  if (flood > 0) for (const [size, colour] of [[1, P.g2], [0.72, P.g0]]) halo(ctx, mix(0.18 * eye, 0, s2(lin(0.2, 0.5, u))), mix(-0.12 * eye, 0, s2(lin(0.2, 0.5, u))), reach * size, colour, flood, { grain: 0.25, op: 'source-over' });
+  ctx.restore();
+  stairwell(ctx, t, next, { cam, wound, wall: 0, floorIn: 0, people: bk(lin(0.34, 0.68, u), 0.8) });
+  const brass = 1 - s2(lin(0.3, 0.66, u));
+  if (brass > 0) {
+    ctx.save();
+    ctx.globalAlpha *= brass;
+    brassRing(ctx, x, y, eye, { frost: 1 - s2(lin(0.2, 0.45, u)), rot: cam.turn - end.turn + 1.5 });
+    ctx.restore();
+  }
+}
+/** We fall through the stairwell to the light in its floor: it is the mirror, the tiles around it are its wall */
+function wellToMirror(ctx, u, before, after, t, s) {
+  if (u <= 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const next = { ...s, a: s.b, b: s.e('H.09') };
+  const from = wellCam(t, s);
+  const first = (LIGHT_AT * WELL.deep) / from.deep;
+  const near = creepAt(t, next);
+  const go = 0.45 * s2(u) + 0.55 * q4(lin(0, 0.98, u));
+  const scale = first * (near / first) ** go;
+  const share = (scale - first) / (near - first);
+  const cam = { x: mix(from.x, CLOSE.x, share), y: mix(from.y, CLOSE.y, share), deep: (from.deep * first) / scale, turn: from.turn * (1 - s2(u)) };
+  const reflected = s2(lin(0.4, 0.78, u));
+  const there = s2(lin(0.72, 0.97, u));
+  if (there < 1) stairwell(ctx, t, s, { cam, scale, reflected, solid: 0 });
+  if (there > 0) {
+    scaled(ctx, cam.x, cam.y, scale / near, (c) => { c.globalAlpha *= there; c.translate(-CLOSE.x, -CLOSE.y); after(c); }, cam.turn);
+  }
+  const solid = 1 - s2(lin(0.8, 0.98, u));
+  if (solid > 0) stairwell(ctx, t, s, { cam, wall: 0, floorIn: 0, solid });
 }
 
 // ── H.09 ──
@@ -633,56 +703,6 @@ function nearMirror(ctx, t, s, { framed = 1, frame = 1, apart = true } = {}) {
     hand(ctx, x - tip[0], y - tip[1], 760, { ...look, look: 'you', light: [-0.6, -1], warm: 1, aura: 0.6, arm: 900 });
   }
 }
-/** The flap of the bin falls shut: its inside is the glass of the mirror. Its edge turns to gold and bends to the oval frame */
-function flapToMirror(ctx, u, before, after, t, s) {
-  if (u <= 0) return before(ctx);
-  if (u >= 1) return after(ctx);
-  const next = { ...s, a: s.b, b: s.e('H.09') };
-  const shut = u < 0.36 ? c3i(lin(0, 0.36, u)) ** 0.8 : 1 - 0.05 * Math.abs(Math.sin((u - 0.36) * 34)) * Math.exp(-(u - 0.36) * 24);
-  const m = q4(lin(0.36, 0.98, u));
-  const near = creepAt(t, next);
-  const [w, h] = [NEAR[0] * near, NEAR[1] * near];
-  const hole = morph(binHole(), circlePts(CLOSE.x, CLOSE.y, 1, 160).map(([x, y]) => [CLOSE.x + ((x - CLOSE.x) * w) / 2, CLOSE.y + ((y - CLOSE.y) * h) / 2]), m);
-  const wall = s2(lin(0.5, 0.86, u)); // the bin turns into the wall
-  if (m <= 0) overhead(ctx, t, s);
-  else {
-    nearMirror(ctx, t, next, { framed: wall, frame: 0 });
-    ctx.save();
-    ctx.globalAlpha *= 1 - wall;
-    if (wall < 1) binInside(ctx, hole, { warm: 1 - 0.6 * wall });
-    ctx.restore();
-  }
-  if (m < 1) {
-    const [top, low] = [Math.min(...hole.map(([, y]) => y)), Math.max(...hole.map(([, y]) => y))];
-    const bottom = top + (low - top) * shut;
-    const inset = 200 * (1 - shut);
-    const door = [[100, top], [1820, top], [1820 - inset, bottom], [100 + inset, bottom]];
-    ctx.save();
-    ctx.beginPath();
-    trace(ctx, hole);
-    ctx.clip();
-    ctx.save();
-    ctx.beginPath();
-    trace(ctx, shut < 1 ? door : hole);
-    ctx.clip();
-    ctx.translate(CLOSE.x, mix(top, CLOSE.y, m));
-    ctx.scale(1, mix(shut, 1, m));
-    ctx.drawImage(nearPicture(), -mix(900, w / 2, m), mix(-560, -h / 2, m), mix(1800, w, m), mix(1800 * (NEAR[1] / NEAR[0]), h, m));
-    ctx.restore();
-    if (shut < 1) { // hung at its upper edge: still in the shade, with a thick lower edge
-      form(ctx, door, null, fade(960, top, 960, bottom, '#2a1240', 0.8 * (1 - shut)));
-      const thick = 26 * (1 - shut) + 8;
-      form(ctx, [[100 + inset, bottom - 2], [1820 - inset, bottom - 2], [1816 - inset, bottom + thick], [104 + inset, bottom + thick]], P.g3, fade(960, bottom + thick, 960, bottom - 4, P.g5, 0.9));
-    }
-    ctx.restore();
-  }
-  // the golden frame grows out of the edge
-  const wide = (74 / 800) * h * s2(lin(0.42, 0.88, u));
-  if (wide > 1) brassAlong(ctx, hole, wide, 0, 0);
-  const real = lin(0.9, 1, u);
-  if (real > 0) scaled(ctx, CLOSE.x, CLOSE.y, near, (c) => mirror(c, 0, 0, CLOSE.h, { lit: 0, glow: 0, frame: real, only: true }));
-}
-
 // ── H.10, H.11 ──
 const BOOK = [1050, 640, 1160]; // the middle of its gutter and its width
 const SPOT = { u: 0.42, v: 0.06, r: 0.17 }; // what is still read
@@ -926,10 +946,11 @@ function lab(ctx, t, s, { sunk = 0, wallIn = 1, set = true, candleIn = true } = 
   const down = downAt(t, s);
   const touch = kf(t, [[again - 0.35, 0], [again + 0.06, 1, q4], [again + 0.2, 0.93, s2], [again + 0.36, 1, s2]]); // the band moves up to the flame
   const wide = mix(0.36, 0.34, view.low);
-  if (!candleIn) ageBand(ctx, cx + (wide / 2 + 0.06) * ch, cy, ch);
+  const marks = mix(1, 0.54, view.low); // no numbers where the subtitles are
+  if (!candleIn) ageBand(ctx, cx + (wide / 2 + 0.06) * ch, cy, ch, { marks });
   else if (cx < 2200) candle(ctx, cx, cy, ch, {
     t: t < thirty - 0.32 || t > thirty ? t : thirty - 0.32 + (t - thirty + 0.32) * 0.2, age, wide, view: mix(1, -0.6, view.low), taper: 0.25 * view.low, drops: mix(1, 1.55, view.low), run: mix(0.45, 0.18 + 0.72 * down, view.low),
-    band: 1, gap: mix(mix(0.24, 0.05, touch), 0.06, view.low), mark: view.low < 0.5 ? 50 : null, tone: 0.75 + 0.25 * lin(middle - 0.1, middle + 0.2, t), flameSize: 0.2 * (1 + 0.18 * Math.exp(-(((t - middle - 0.15) / 0.22) ** 2))),
+    band: 1, marks, gap: mix(mix(0.24, 0.05, touch), 0.06, view.low), mark: view.low < 0.5 ? 50 : null, tone: 0.75 + 0.25 * lin(middle - 0.1, middle + 0.2, t), flameSize: 0.2 * (1 + 0.18 * Math.exp(-(((t - middle - 0.15) / 0.22) ** 2))),
     smoke: 0.9 * lin(0.02, 0.5, down) * view.low, suck: s2(lin(thirty, thirty + 0.8, t)), glow: mix(3, 2.1, view.low), lean: 10 * down * (t > thirty ? 1 : 0),
   });
   pipetteWork(ctx, t, took, view);
@@ -1193,8 +1214,12 @@ const HERE = { x: 735, y: 925, h: 430 }; // you before it
 const SHADE = { x: 1370, y: 1325, h: 1270 }; // your shadow on the back wall
 const STUCK = [['hand', 372, 236, 0.07], ['chest', 392, 350, -0.05], ['suitcase', 380, 466, 0.05]];
 const LINGER = [380, 480]; // the camera goes in here
-const lingerAt = (t, s) => 1 + 0.045 * s2(lin(s.a, s.b + 0.5, t)) + 0.002 * Math.sin(t * 0.9);
+const lingerAt = (t, s) => 1 + 0.075 * lin(s.a - 0.2, s.b + 0.6, t) + 0.002 * Math.sin(t * 0.9);
 const inShade = ([forward, up]) => [SHADE.x - (forward / 1000) * SHADE.h, SHADE.y - (up / 1000) * SHADE.h];
+const FACE = [40, 912]; // the eye of the shadow
+const STUB = [448, 716, 92]; // the candle at the edge of the washstand
+const orderAt = (s) => [s.w('likely') - 0.36, s.w('likely') + 0.06, s.w('order') - 0.02, s.w('order') + 0.42]; // eye, hand, chest, arm
+const ownAt = (t, s) => s2(lin(s.w('one thing') - 0.25, s.w('one thing') + 0.7, t)); // from here on the arm needs no lamp
 const flights = (s) => [[s.w('what') - 0.16, s.w('come') + 0.04], [s.w('back') - 0.34, s.w('first') + 0.02], [s.w('first') - 0.1, s.w('in you') - 0.06]];
 /** What your shadow does: it raises its hand, catches the first note and stands up straight, while you stand still */
 function shadeAt(t, s) {
@@ -1217,18 +1242,20 @@ const shadeHand = (c, { wrist, turn, reach }, draw) => {
  * You at the mirror, behind you your shadow up to the ceiling. The three notes let go one after the other and sail to it, and hand, chest and arm come back. For the way in: light = of the mirror on the room, wall 0..1 = the tiles,
  * stand 0..1 = the washstand comes up, notesIn 0..1 = they pop up, lit 0..1 = the glass, place = transform of the mirror instead of its own
  */
-function question(ctx, t, s, { light = 1, wall = 1, stand = 1, notesIn = 1, lit = 1, place = null, youIn = true } = {}) {
+function question(ctx, t, s, { light = 1, wall = 1, stand = 1, notesIn = 1, lit = 1, place = null, youIn = true, stub = true } = {}) {
   const [recall, own] = [s.w('remember'), s.w('in you')];
   const shade = shadeAt(t, s);
   const ways = flights(s);
   const landed = ways.map(([, end]) => s2(lin(end - 0.03, end + 0.22, t)));
   const pulse = 1 + 0.25 * Math.exp(-(((t - own - 0.12) / 0.16) ** 2)) + 0.05 * Math.sin(t * 4);
+  const alone = ownAt(t, s);
+  const lamp = light * (1 - 0.8 * alone);
   const spots = [inShade([shade.wrist[0] + 40, shade.wrist[1] + 24]), inShade([12, 690]), inShade([176, 800])];
   scaled(ctx, ...LINGER, lingerAt(t, s), (c) => {
     c.translate(-LINGER[0], -LINGER[1]);
     c.save();
     c.globalAlpha *= wall;
-    cornerRoom(c, light, (q) => {
+    cornerRoom(c, lamp, (q) => {
       q.save();
       q.beginPath();
       q.rect(471, -200, 2000, 1050);
@@ -1237,25 +1264,32 @@ function question(ctx, t, s, { light = 1, wall = 1, stand = 1, notesIn = 1, lit 
       shadeHand(q, shade, (h) => form(h, (k) => blob(k, HAND_LINE), '#000000'));
       q.restore();
       form(q, [[HERE.x - 35, HERE.y - 1], [HERE.x + 37, HERE.y + 5], [1505, 850], [1262, 850]], '#000000');
-    }, light >= 1 && t > ways[0][1] - 0.1 ? (q) => returning(q, t, shade, spots, landed, pulse) : null);
+    }, light >= 1 && t > ways[0][1] - 0.1 ? (q) => returning(q, t, shade, spots, landed, pulse, alone) : null);
+    if (alone > 0) for (const [share, r] of [[0.3, 250], [0.75, 250]]) halo(c, mix(spots[1][0], inShade(shade.wrist)[0], share), mix(inShade([70, 772])[1], inShade(shade.wrist)[1], share), r, '#ff9a3a', 0.34 * alone, { grain: 0.5 });
+    order(c, t, s, shade, alone);
     c.restore();
     c.save();
     if (place) c.transform(...place);
     else c.translate(FRAME.x, FRAME.y);
     const wave = Math.exp(-(((t - recall - 0.25) / 0.3) ** 2)) + 0.6 * Math.exp(-(((t - own - 0.2) / 0.25) ** 2));
-    mirror(c, 0, 0, FRAME.h, { t, turn: place ? FRAME.turn * place.turned : FRAME.turn, glow: 0.6 * light + 0.3 * wave, lit, shine: 0.5, ripple: 0.9 * wave });
+    mirror(c, 0, 0, FRAME.h, { t, turn: place ? FRAME.turn * place.turned : FRAME.turn, glow: 0.6 * lamp + 0.3 * wave, lit: lit * (1 - 0.7 * alone), shine: 0.5, ripple: 0.9 * wave });
     c.restore();
     const gust = Math.exp(-(((t - recall - 0.3) / 0.4) ** 2));
     if (stand > 0) {
       c.save();
       c.translate(-160 * (1 - stand), 460 * (1 - stand));
-      sideStand(c, light);
-      tap(c, 258, 724, 0.42, light);
-      cake(c, 116, 768, 128, { t, light });
+      sideStand(c, lamp);
+      tap(c, 258, 724, 0.42, lamp);
+      cake(c, 116, 768, 128, { t, light: lamp });
+      if (stub) candle(c, ...STUB, { t, age: 34, wide: 0.42, run: 0.4, puddle: 0.6, glow: 2.4, flameSize: 0.42 });
       c.restore();
     }
     const stoop = 0.34;
-    if (youIn) you(c, HERE.x, HERE.y, HERE.h, { t, age: 60, yaw: -1, stoop, nod: mix(-0.1, 0.3, s2(lin(own - 0.1, own + 0.5, t))), arms: { l: ['down', [296, 40, 830], s2(lin(own + 0.05, own + 0.8, t))], r: 'down' }, l: 1, r: 0.1, top: 0.5, shade: 0.9, dark: 0.3 });
+    const turned = s2(lin(s.w('one thing') + 0.1, s.w('one thing') + 1.1, t));
+    if (youIn) you(c, HERE.x, HERE.y, HERE.h, {
+      t, age: 60, yaw: mix(-1, -1.78, turned), stoop, look: -0.42 * turned, nod: mix(-0.1, 0.3, s2(lin(own - 0.1, own + 0.5, t))), l: mix(1, 0.35, alone), r: mix(0.1, 0.9, alone), top: 0.5, shade: 0.9, dark: 0.3,
+      arms: { l: ['down', [296, 40, 830], s2(lin(own + 0.05, own + 0.8, t)) * (1 - 0.55 * turned)], r: 'down' },
+    });
     STUCK.forEach(([kind, x, y, hang], i) => {
       const there = bk(lin(0.3 * i, 0.55 + 0.22 * i, notesIn));
       if (there > 0.02) flying(c, t, kind, [x, y, hang], ways[i], spots[i], shade, i, there, gust);
@@ -1283,18 +1317,19 @@ function flying(c, t, kind, [x, y, hang], [start, end], target, shade, i, there,
   });
 }
 /** The light in the shadow: its hand, its breath, its arm, joined by golden veins */
-function returning(q, t, shade, spots, [touched, breath, arm], pulse) {
+function returning(q, t, shade, spots, [touched, breath, arm], pulse, alone) {
   const warm = (at, r, power) => {
     halo(q, ...at, r, '#e0601c', 0.75 * power * pulse, { op: 'source-over', grain: 0.6 });
     halo(q, ...at, r * 0.62, '#ffae45', 0.85 * power * pulse, { op: 'source-over', grain: 0.6 });
   };
   const wrist = inShade(shade.wrist);
-  if (touched > 0) warm(spots[0], 230, 0.55 * touched);
+  if (touched > 0) warm(spots[0], 230, 0.55 * touched * (1 - 0.8 * alone));
   if (breath > 0) {
-    warm(spots[1], 270 * mix(0.6, 1, breath), breath);
-    halo(q, ...spots[1], 90 * mix(0.6, 1, breath), P.g0, 0.9 * breath * pulse, { op: 'source-over', grain: 0.4 });
+    warm(spots[1], 270 * mix(0.6, 1, breath), breath * (1 - 0.8 * alone));
+    halo(q, ...spots[1], 90 * mix(0.6, 1, breath), P.g0, 0.9 * breath * pulse * (1 - 0.9 * alone), { op: 'source-over', grain: 0.4 });
   }
-  if (arm > 0) warm(spots[2], 200, 0.8 * arm);
+  if (arm > 0) warm(spots[2], 200 + 90 * alone, 0.8 * arm);
+  if (alone > 0) for (const share of [0.1, 0.75]) warm([mix(spots[2][0], share < 0.5 ? inShade([70, 772])[0] : wrist[0], 0.62), mix(spots[2][1], share < 0.5 ? inShade([70, 772])[1] : wrist[1], 0.62)], 210, 0.75 * alone);
   if (touched > 0) shadeHand(q, shade, (h) => { // whole again: the cut of the note is gone
     h.lineCap = 'round';
     h.lineJoin = 'round';
@@ -1330,6 +1365,58 @@ function returning(q, t, shade, spots, [touched, breath, arm], pulse) {
     }
   });
   q.restore();
+}
+/** 41 points on a curve from a to d that is pulled towards b and c */
+const curve = (a, b, c, d) => Array.from({ length: 41 }, (_, i) => {
+  const [u, v] = [i / 40, 1 - i / 40];
+  return [0, 1].map((k) => v ** 3 * a[k] + 3 * v * v * u * b[k] + 3 * v * u * u * c[k] + u ** 3 * d[k]);
+});
+/** The likely order: a golden thread runs from the eye of the shadow to its hand, its chest and its arm, a number at every stop. Later only the last one stays */
+function order(c, t, s, shade, alone) {
+  const starts = orderAt(s);
+  if (t < starts[0] - 0.3) return;
+  const stops = [inShade(FACE), inShade([shade.wrist[0] + 78, shade.wrist[1] + 62]), inShade([12, 690]), inShade([176, 812])];
+  const [eye, palm, chest, arm] = stops;
+  const legs = [
+    curve(eye, [eye[0] - 90, eye[1] - 110], [palm[0] + 170, palm[1] - 130], palm),
+    curve(palm, [palm[0] - 120, palm[1] + 260], [palm[0] + 210, palm[1] + 560], chest),
+    curve(chest, [chest[0] + 90, chest[1] - 170], [arm[0] + 200, arm[1] - 120], arm),
+  ];
+  const fade3 = 1 - 0.86 * alone;
+  c.save();
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+  legs.forEach((leg, i) => {
+    const go = s2(lin(starts[i], starts[i + 1], t));
+    if (go <= 0) return;
+    const part = leg.slice(0, Math.max(2, Math.ceil(go * leg.length)));
+    for (const [colour, wide, alpha] of [['#5a1f14', 11, 0.85], [P.g3, 6.5, 1], [P.g0, 2.6, 1]]) {
+      c.globalAlpha = alpha * fade3;
+      c.strokeStyle = colour;
+      c.lineWidth = wide;
+      c.beginPath();
+      trace(c, part, false);
+      c.stroke();
+    }
+  });
+  c.restore();
+  const places = [[-122, 62], [34, 236], [168, 34], [-6, 160]];
+  stops.forEach(([x, y], i) => {
+    const on = lin(starts[i] - 0.05, starts[i] + 0.2, t);
+    if (on <= 0) return;
+    const last = i === 3;
+    const kept = last ? 1 : fade3;
+    halo(c, x, y, (last ? 74 + 40 * alone : 74) * on, P.g1, 0.95 * on * kept, { grain: 0.3 });
+    c.save();
+    c.globalAlpha *= kept;
+    form(c, (q) => q.arc(x, y, 13 * bk(on), 0, 7), P.g0);
+    const [dx, dy] = places[i];
+    scaled(c, x + dx, y + dy, mix(0.7, 1, xo(on)), (q) => {
+      q.globalAlpha *= on;
+      type(q, String(i + 1), 0, 0, { size: 128, color: last && alone > 0 ? mixHex('#0d1450', P.g1, Math.round(alone * 16) / 16) : '#0d1450', align: 'center' });
+    });
+    c.restore();
+  });
 }
 /** The book falls shut. Its cover carries a golden oval, comes up to us and spreads out as the dark tiles: the oval is the frame of the mirror, and its glass lights up */
 function bookToMirror(ctx, u, before, after, t, s) {
@@ -1376,6 +1463,360 @@ function bookToMirror(ctx, u, before, after, t, s) {
   });
 }
 
+// ── H.20 ──
+const TALLOW = { x: 1235, y: 874, h: 660, wide: 0.2 }; // the candle clock, as tall as you
+const PUSHER = { x: 884, y: 884, h: 640 };
+/** Where the flame stands. You push it up, it slides back, you try again: nobody knows where it belongs */
+const pushedAge = (t, s) => kf(t, [[s.w('But') - 0.2, 47], [s.w('turn back') + 0.1, 36, s2], [s.w('clock') + 0.05, 54, s2], [s.w("can't read") + 0.05, 42, s2], [s.w("can't read") + 0.8, 49, s2]]);
+const clockPush = (t, s) => 1 + 0.06 * lin(s.a - 0.6, s.b + 0.6, t);
+/** You and the clock without numbers. candleIn, bandIn 0..1 and set = without you, for the ways in and out */
+function blankClock(ctx, t, s, { light = 1, candleIn = true, bandIn = 1, youIn = true } = {}) {
+  const age = pushedAge(t, s);
+  const push = clockPush(t, s);
+  scaled(ctx, DIAL.x, DIAL.y, push, (c) => {
+    c.translate(-DIAL.x, -DIAL.y);
+    blankDial(c, light);
+    if (youIn) laid(c, PUSHER.x, PUSHER.y - 4, [-1.5, 0.17], (q) => you(q, 0, 0, PUSHER.h, { ...pusher(t, age), flat: '#120d33' }));
+    if (candleIn) clockCandle(c, t, age, bandIn);
+    if (youIn) you(c, PUSHER.x, PUSHER.y, PUSHER.h, pusher(t, age));
+  });
+}
+function clockCandle(c, t, age, bandIn) {
+  const { x, y, h, wide } = TALLOW;
+  if (bandIn > 0) emptyBand(c, x + (wide * h) / 2 + 0.17 * h, y, h, bandIn);
+  candle(c, x, y, h, { t, age, wide, run: 0.7, puddle: 1, flameSize: 0.24, glow: 2.6 });
+}
+/** The band of ages with its lines, but nobody has written the numbers */
+function emptyBand(c, x, y, h, amount) {
+  ageBand(c, x, y, h, { amount, marks: 0, tone: 0.75 });
+  c.save();
+  c.globalAlpha *= amount;
+  for (let age = 20; age <= 80; age += 5) form(c, (q) => q.rect(x, y - ageAt(age) * h - 2, h * (age % 10 ? 0.036 : 0.07), 4.5), P.g2);
+  c.restore();
+}
+/** Both hands under the flame, the head follows it */
+function pusher(t, age) {
+  const up = (TALLOW.h * ageAt(age) + 40) / PUSHER.h;
+  const hands = 1000 * up - 40;
+  return { t, age: 60, yaw: 0.86, stoop: 0.1, lean: 34, arms: { l: [355, 70, hands], r: [345, -40, hands - 40] }, nod: 0.34 + 0.9 * (up - 0.72), l: 0.05, r: 1, top: 0.35, shade: 0.9, dark: 0.2 };
+}
+
+/** The mirror is dark. The candle at the edge of the washstand grows until it is as tall as you, its light finds a dial without numbers on the wall */
+function stubToClock(ctx, u, before, after, t, s) {
+  if (u <= 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const next = { ...s, a: s.b, b: s.e('H.20') };
+  const zoom = lingerAt(t, s);
+  const push = clockPush(t, next);
+  const from = ([x, y], h) => [...[x, y].map((v, i) => { const p = [DIAL.x, DIAL.y][i]; return p + (LINGER[i] + (v - LINGER[i]) * zoom - p) / push; }), (h * zoom) / push];
+  const grow = q4(lin(0, 0.92, u));
+  const walk = s2(lin(0.06, 0.94, u));
+  const wall = s2(lin(0.12, 0.56, u));
+  question(ctx, t, s, { youIn: false, stub: false });
+  ctx.save();
+  ctx.globalAlpha *= wall;
+  blankClock(ctx, t, next, { light: s2(lin(0.34, 0.92, u)), candleIn: false, youIn: false });
+  ctx.restore();
+  scaled(ctx, DIAL.x, DIAL.y, push, (c) => {
+    c.translate(-DIAL.x, -DIAL.y);
+    const [cx, cy, ch] = from(STUB, STUB[2]).map((v, i) => mix(v, [TALLOW.x, TALLOW.y, TALLOW.h][i], grow));
+    const [x, y, h] = from([HERE.x, HERE.y], HERE.h).map((v, i) => mix(v, [PUSHER.x, PUSHER.y, PUSHER.h][i], walk));
+    const age = mix(34, pushedAge(t, next), grow);
+    const goal = pusher(t, pushedAge(t, next));
+    const reach = s2(lin(0.45, 1, u));
+    c.save();
+    c.globalAlpha *= s2(lin(0.6, 1, u));
+    laid(c, x, y - 4, [-1.5, 0.17], (q) => you(q, 0, 0, h, { ...goal, flat: '#120d33' }));
+    if (u > 0.6) emptyBand(c, TALLOW.x + (TALLOW.wide * TALLOW.h) / 2 + 0.17 * TALLOW.h, TALLOW.y, TALLOW.h, 1);
+    c.restore();
+    candle(c, cx, cy, ch, { t, age, wide: mix(0.42, TALLOW.wide, grow), run: mix(0.4, 0.7, grow), puddle: mix(0.6, 1, grow), glow: mix(2.4, 2.6, grow), flameSize: mix(0.42, 0.24, grow) });
+    you(c, x, y, h, {
+      ...goal, yaw: mix(2.22, goal.yaw, walk), stoop: mix(0.34, goal.stoop, walk), lean: goal.lean * reach, nod: mix(0.3, goal.nod, walk), look: -0.42 * (1 - walk), l: mix(0.35, goal.l, walk), r: mix(0.9, goal.r, walk), top: mix(0.5, goal.top, walk), dark: mix(0.3, goal.dark, walk),
+      ph: 1.2 * walk, amp: 0.7 * Math.sin(Math.PI * walk), arms: { l: ['down', goal.arms.l, mix(0.45, 1, reach)], r: ['down', goal.arms.r, reach] },
+    });
+  });
+}
+
+// ── H.21 ──
+const READ = { x: 640, y: 884, h: 700 }; // you in the gate
+const GATE = { y: 470, r: 470 };
+const SCALE = { x: 1330, y: 850, h: 690 }; // the band of ages that gets its numbers
+const GROUND = 842;
+const gateAt = (t, s) => kf(t, [[s.w('machine') - 0.24, 330], [s.w('has') + 0.42, 985, s2]]) + 5 * Math.sin(t * 1.1);
+/** The age the flame points to while it searches */
+const searchedAge = (t, s) => kf(t, [[s.w('work out') + 0.1, 60], [s.w('how old') + 0.05, 48, s2], [s.w('really') - 0.02, 71, s2], [s.w('really') + 0.42, 55, s2], [s.w('really') + 0.8, 63, s2], [s.w('really') + 1.15, 58, s2]]);
+const gatePush = (t, s) => 1 + 0.055 * lin(s.a - 0.6, s.b + 0.6, t);
+const FACING = { t: 0, age: 60, yaw: 0.14, stoop: 0.12, arms: 'down', l: 1, r: 0.15, top: 0.5, shade: 0.7, dark: 0.35 };
+/** The gate of light goes over you. Behind it you are what the machine sees: many small flames, none as high as the next */
+function gate(ctx, t, s, { gateIn = 1, bandIn = 1, ground = 1, youIn = true, ringIn = true } = {}) {
+  const x = gateAt(t, s);
+  const work = s.w('work out');
+  const push = gatePush(t, s);
+  scaled(ctx, 960, 620, push, (c) => {
+    c.translate(-960, -620);
+    c.save();
+    c.globalAlpha *= ground;
+    nightSky(c);
+    stars(c, t);
+    nightHills(c, GROUND, t);
+    nightFloor(c, GROUND, 0);
+    for (const [dx, power] of [[-24, 0.95], [130, 0.4]]) halo(c, x + dx, GROUND + 54, 620, mixHex(P.c3, P.c1, power > 0.5 ? 0.4 : 0), 0.62 * power * gateIn, { flat: 0.13, grain: 0.5 });
+    c.restore();
+    const ring = { tilt: 0.24, rot: Math.PI / 2, t, thick: 0.013, lit: gateIn };
+    if (ringIn) hoop(c, x, GATE.y, GATE.r, { ...ring, part: 'back' });
+    if (youIn) {
+      const clip = (from, to, draw) => {
+        if (to <= from) return;
+        c.save();
+        c.beginPath();
+        c.rect(from, -100, to - from, H + 200);
+        c.clip();
+        draw();
+        c.restore();
+      };
+      const [left, right] = [READ.x - 260, READ.x + 260];
+      const cut = clamp(x, left, right);
+      if (cut > left) halo(c, READ.x, READ.y - 330, 430, P.g3, 0.5 * lin(left, right, x), { grain: 0.5 });
+      clip(left, cut, () => flameFigure(c, READ.x, READ.y, READ.h, { t }));
+      clip(cut, right, () => you(c, READ.x, READ.y, READ.h, FACING));
+      if (cut > left && cut < right) halo(c, cut, READ.y - 330, 300, P.c1, 0.4 * gateIn, { grain: 0.4 });
+    }
+    if (ringIn) hoop(c, x, GATE.y, GATE.r, { ...ring, part: 'front' });
+    if (bandIn > 0) {
+      ageBand(c, SCALE.x, SCALE.y, SCALE.h, { amount: bandIn, marks: 1.1 * lin(work - 0.1, work + 0.62, t), tone: 0.55 });
+      const on = bandIn * lin(work - 0.35, work - 0.05, t);
+      const at = SCALE.y - ageAt(searchedAge(t, s)) * SCALE.h;
+      if (on > 0) {
+        halo(c, SCALE.x + 60, at, 210, P.g2, 0.42 * on, { grain: 0.4 });
+        flame(c, SCALE.x - 40, at + 42, 118, { t, lit: on, wick: false, glow: 2 });
+      }
+    }
+  });
+}
+
+/** The candle burns away. The ring of the dial comes loose, turns its edge to us and is the gate of the machine, the band goes with it */
+function dialToGate(ctx, u, before, after, t, s) {
+  if (u <= 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const next = { ...s, a: s.b, b: s.e('H.21') };
+  const [old, push] = [clockPush(t, s), gatePush(t, next)];
+  const from = (x, y, h) => [DIAL.x + (x - DIAL.x) * old, DIAL.y + (y - DIAL.y) * old, h * old];
+  const to = (x, y, h) => [960 + (x - 960) * push, 620 + (y - 620) * push, h * push];
+  const way = (a, b, share) => a.map((v, i) => mix(v, b[i], share));
+  const night = s2(lin(0.2, 0.7, u));
+  const go = q4(lin(0.04, 0.96, u));
+  const cold = s2(lin(0.15, 0.6, u));
+  blankClock(ctx, t, s, { light: 1 - s2(lin(0, 0.5, u)), candleIn: false, youIn: false });
+  ctx.save();
+  ctx.globalAlpha *= night;
+  gate(ctx, t, next, { gateIn: s2(lin(0.6, 1, u)), bandIn: 0, youIn: false, ringIn: false });
+  ctx.restore();
+  // the ring
+  const [rx, ry, r] = way(from(DIAL.x, DIAL.y, DIAL.r + 16), to(gateAt(t, next), GATE.y, GATE.r), go);
+  const ring = { tilt: mix(1, 0.24, go), rot: Math.PI / 2, t, thick: 0.013 };
+  hoop(ctx, rx, ry, r, { ...ring, part: 'back', lit: cold });
+  if (cold < 1) {
+    ctx.save();
+    ctx.globalAlpha *= 1 - cold;
+    rim((q) => q.ellipse(rx, ry, r * ring.tilt, r, 0, 0, 7), P.g3, 13, 0.9)(ctx);
+    ctx.restore();
+  }
+  // the candle goes down to its foot
+  const down = s2(lin(0, 0.55, u));
+  const [cx, cy, ch] = from(TALLOW.x, TALLOW.y, TALLOW.h);
+  if (down < 1) candle(ctx, cx, cy + 260 * down ** 2, ch, { t, age: mix(pushedAge(t, s), 86, down), wide: TALLOW.wide, run: 0.7, puddle: 1, lit: 1 - down, flameSize: 0.24, glow: 2.6, tone: 1 - down });
+  const bandAt = way(from(TALLOW.x + (TALLOW.wide * TALLOW.h) / 2 + 0.17 * TALLOW.h, TALLOW.y, TALLOW.h), to(SCALE.x, SCALE.y, SCALE.h), go);
+  emptyBand(ctx, ...bandAt, 1 - s2(lin(0.5, 0.9, u)));
+  ctx.save();
+  ctx.globalAlpha *= s2(lin(0.4, 0.75, u));
+  ageBand(ctx, ...bandAt, { marks: 0, tone: 0.55 });
+  ctx.restore();
+  const turn = s2(lin(0, 0.9, u));
+  const pose = pusher(t, pushedAge(t, s));
+  const you2 = way(from(PUSHER.x, PUSHER.y, PUSHER.h), to(READ.x, READ.y, READ.h), turn);
+  you(ctx, ...you2, {
+    ...FACING, t: u < 0.5 ? t : 0, yaw: mix(pose.yaw, FACING.yaw, turn), stoop: mix(pose.stoop, FACING.stoop, turn), lean: mix(pose.lean, 0, turn), nod: mix(pose.nod, 0, turn), ph: -1.1 * turn, amp: 0.6 * Math.sin(Math.PI * turn),
+    l: mix(pose.l, 1, turn), r: mix(1, 0.15, turn), top: mix(pose.top, 0.5, turn), shade: mix(pose.shade, 0.7, turn), dark: mix(pose.dark, 0.35, turn), arms: { l: [pose.arms.l, 'down', turn], r: [pose.arms.r, 'down', turn] },
+  });
+  hoop(ctx, rx, ry, r, { ...ring, part: 'front', lit: cold });
+}
+
+// ── H.22 ──
+const NUMBERS = [482, 656]; // left edge of the 6 and the 0 on top of the cake
+const ON_TOP = TOWER[2][1] - TOWER[2][3] - TOWER[2][2] * 0.2 + 26;
+const NUMBER = 1.72; // px per unit of the wax numbers
+const CAST = { x: 1075, y: 640, size: 3.15, lean: -0.13 }; // their shadow on the wall
+/** The shadow is no 60. It wanders */
+const castAt = (t, s) => {
+  const [least, thing] = [s.w('least'), s.w('thing about')];
+  const steps = [[least - 0.32, '60', '47'], [s.w('honest') + 0.18, '47', '53'], [thing + 0.24, '53', '66']];
+  const now = steps.findLast(([start]) => t >= start);
+  if (!now) return ['60', '60', 0];
+  return [now[1], now[2], s2(lin(now[0], now[0] + 0.42, t))];
+};
+const towerPush = (t, s) => 1.08 - 0.08 * lin(s.a - 0.6, s.b + 0.6, t);
+/** You with the lantern, looking up */
+const holder = (t) => ({ t, age: 60, yaw: 1.2, stoop: 0.12, nod: 0.95, arms: { l: [250, 40, 800], r: 'down' }, l: 0.15, r: 1, top: 0.6, shade: 0.7, dark: 0.1 });
+/** Your birthday cake from below, high as a house. You stand at its foot with a light, the wall behind it shows another number */
+function tower(ctx, t, s, { layersIn = [1, 1, 1], numbersIn = 1, castIn = 1, hoopIn = 1, wall = 1, youIn = true } = {}) {
+  const least = s.w('least');
+  const soft = s2(lin(least + 0.05, least + 0.95, t)) * (1 + 0.05 * Math.sin(t * 2.2));
+  scaled(ctx, 640, 900, towerPush(t, s), (c) => {
+    c.translate(-640, -900);
+    c.save();
+    c.globalAlpha *= wall;
+    c.drawImage(cakeWall(), -60, -60);
+    // shadow of the cake on the wall, then of the numbers
+    const dark = '#1b1547';
+    form(c, layerPts([CAST.x + 210, 1100, 560, 330], 0.12), dark);
+    form(c, layerPts([CAST.x + 215, 790, 330, 130], 0.12), dark);
+    c.restore();
+    if (castIn > 0) {
+      const [from, to, share] = castAt(t, s);
+      c.save();
+      c.globalAlpha *= castIn * wall;
+      [0, 1].forEach((i) => {
+        const line = figureLine(from[i], to[i], share, { twice: i === 1 }).map(([px, py]) => [CAST.x + i * 330 + px * CAST.size + py * CAST.lean * CAST.size + 5 * Math.sin(t * 5 + py * 0.03), CAST.y + 24 + py * CAST.size]);
+        form(c, figureShape(line, 43), dark);
+      });
+      c.restore();
+    }
+    const up = s2(lin(s.a + 1, s.a + 1.9, t)); // the hoop has come as the rim of the cake, now it rises behind the candles
+    const ringLies = lin(0.35, 0.05, up);
+    const ring = [640, mix(TOWER[2][1] - TOWER[2][3] - 4, 262, up), mix(226, 258, up)];
+    const look = { tilt: mix(-0.2, 1, up), t, thick: 0.016 };
+    if (hoopIn > 0 && up > 0) hoop(c, ...ring, { ...look, lit: hoopIn * (1 - ringLies) });
+    [2, 1, 0].forEach((i) => {
+      const [x, y, half, tall] = TOWER[i];
+      if (layersIn[i] > 0) cakeLayer(c, [x, y + 900 * (1 - layersIn[i]), half, tall], i);
+    });
+    if (hoopIn > 0 && ringLies > 0) hoop(c, ...ring, { ...look, part: 'front', lit: hoopIn * ringLies });
+    if (numbersIn > 0) ['6', '0'].forEach((digit, i) => waxNumber(c, t, digit, NUMBERS[i] + (i ? 0 : -34 * soft), ON_TOP, i === 0 ? -64 * soft : 0, numbersIn));
+    if (youIn) {
+      const [x, y] = [150, 884];
+      halo(c, x + 66, y - 150, 330, P.g2, 0.75, { grain: 0.4 });
+      halo(c, x + 40, y + 6, 300, P.g3, 0.6, { flat: 0.16, grain: 0.5 });
+      you(c, x, y, 212, holder(t));
+      lantern(c, x + 58, y - 172, 44, t);
+    }
+  });
+}
+/** A candle in the form of a figure, foot at (x, y). bend = how far it leans away, soft with shame */
+function waxNumber(c, t, digit, x, y, bend, up = 1) {
+  const line = figureLine(digit, digit, 0, { bend }).map(([px, py]) => [x + px * NUMBER, y + py * NUMBER * up]);
+  const shape = figureShape(line, 23 * Math.min(1, up * 2));
+  const head = line.reduce((a, b) => (b[1] < a[1] ? b : a));
+  flame(c, head[0] + 2, head[1] - 20, 92, { t: t + x, lit: up, lean: -bend * 0.2, glow: 1.9 });
+  form(c, shape.map(([px, py]) => [px + 9, py + 3]), '#6a3440');
+  body(c, shape, '#e79a55', rim(shape, '#7c3a3c', 13, 0.7), fade(0, head[1] - 20, 0, head[1] + 130, '#ffe0a0', 0.9), fade(x - 30, 0, x + 60, 0, '#ffd08a', 0.5));
+}
+/** A small lantern, its handle in your hand at (x, y) */
+function lantern(c, x, y, w, t) {
+  scaled(c, x, y, w / 44, (q) => {
+    form(q, limb([[-9, 16], [0, 0], [9, 16]], [1.8, 1.8, 1.8], 10), '#2a1840');
+    halo(q, 0, 40, 74, P.g1, 0.95, { grain: 0.3 });
+    form(q, [[-14, 18], [14, 18], [17, 58], [-17, 58]], P.g1, fade(0, 18, 0, 58, P.g0, 0.7));
+    flame(q, 0, 54, 26, { t, glow: 0 });
+    for (const px of [-15, 0, 15]) form(q, [[px - 1.4, 18], [px + 1.4, 18], [px * 1.14 + 1.4, 58], [px * 1.14 - 1.4, 58]], '#2a1840');
+    form(q, [[-17, 14], [17, 14], [15, 20], [-15, 20]], '#2a1840');
+    form(q, [[-19, 57], [19, 57], [19, 63], [-19, 63]], '#2a1840');
+  });
+}
+
+/** The gate tips over and lies down as the rim of the cake that comes up below it. The flames of your figure go into the lantern */
+function gateToCake(ctx, u, before, after, t, s) {
+  if (u <= 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const next = { ...s, a: s.b, b: s.e('H.22') };
+  const [push, big] = [gatePush(t, s), towerPush(t, next)];
+  const from = (x, y, h) => [960 + (x - 960) * push, 620 + (y - 620) * push, h * push];
+  const to = (x, y, h) => [640 + (x - 640) * big, 900 + (y - 900) * big, h * big];
+  const way = (a, b, share) => a.map((v, i) => mix(v, b[i], share));
+  const go = q4(lin(0, 0.86, u));
+  gate(ctx, t, s, { youIn: false, ringIn: false, bandIn: 1 - s2(lin(0.1, 0.4, u)), gateIn: 1 - s2(lin(0, 0.5, u)) });
+  const layersIn = [0, 1, 2].map((i) => q4(lin(0.1 + 0.08 * i, 0.8 + 0.08 * i, u)));
+  tower(ctx, t, next, { wall: s2(lin(0.25, 0.8, u)), layersIn, numbersIn: bk(lin(0.74, 1, u)), castIn: s2(lin(0.72, 1, u)), hoopIn: 0, youIn: false });
+  // you: from below the coat comes back over the flames
+  const [x, y, h] = way(from(READ.x, READ.y, READ.h), to(150, 884, 212), s2(lin(0.04, 0.92, u)));
+  const coat = s2(lin(0.02, 0.42, u));
+  const walk = lin(0.04, 0.92, u);
+  const bring = s2(lin(0.45, 0.95, u));
+  const k = h / 212;
+  if (bring > 0) {
+    halo(ctx, x + 66 * k, y - 150 * k, 330 * big, P.g2, 0.75 * bring, { grain: 0.4 });
+    halo(ctx, x + 40 * k, y + 6, 300 * big, P.g3, 0.6 * bring, { flat: 0.16, grain: 0.5 });
+  }
+  if (coat < 1) flameFigure(ctx, x, y, h, { t, lit: 1 - coat });
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x - h, y + 40 - (h + 60) * coat, 2 * h, h + 200);
+  ctx.clip();
+  const goal = holder(t);
+  you(ctx, x, y, h, {
+    ...goal, t: u < 0.5 ? 0 : t, yaw: mix(FACING.yaw, goal.yaw, s2(lin(0.5, 1, u))), nod: goal.nod * bring, ph: 1.6 * walk, amp: 0.8 * Math.sin(Math.PI * walk), arms: { l: ['down', goal.arms.l, bring], r: 'down' }, l: mix(1, goal.l, bring), dark: mix(0.35, goal.dark, bring), shade: 0.7,
+  });
+  ctx.restore();
+  if (bring > 0) {
+    ctx.save();
+    ctx.globalAlpha *= lin(0, 0.3, bring);
+    const [lx, ly] = [x + mix(20, 58, bring) * k, y - mix(86, 172, bring) * k];
+    lantern(ctx, lx, ly, 44 * k, t);
+    ctx.restore();
+  }
+  // the hoop
+  const end = to(640, TOWER[2][1] - TOWER[2][3] - 4 + 900 * (1 - layersIn[2]) * lin(0.86, 0.6, u), 226);
+  const [hx, hy, r] = way(from(gateAt(t, s), GATE.y, GATE.r), end, go);
+  const flip = s2(lin(0.05, 0.8, u));
+  const ring = { tilt: mix(0.24, -0.2, s2(lin(0.3, 0.8, u))), rot: (Math.PI / 2) * (1 - flip), t, thick: mix(0.013, 0.016, u) };
+  hoop(ctx, hx, hy, r, { ...ring, part: 'back', lit: 1 - s2(lin(0.6, 0.85, u)) });
+  hoop(ctx, hx, hy, r, { ...ring, part: 'front' });
+}
+
+// ── to 1.01 ──
+/** The three layers of the cake move apart and are the first houses of a steep street, the candles go in as light behind their windows */
+function cakeToHouses(ctx, u, before, after, t, s) {
+  if (u <= 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const next = { ...s, a: s.b, b: s.e('1.01') };
+  const big = towerPush(t, s);
+  const page = ([x, y]) => [640 + (x - 640) * big, 900 + (y - 900) * big];
+  hillStreet(ctx, t, next, { near: 3, sign: q4(lin(0.35, 1, u)) });
+  const night = 1 - s2(lin(0.06, 0.6, u));
+  ctx.save();
+  ctx.globalAlpha *= night;
+  tower(ctx, t, s, { layersIn: [0, 0, 0], numbersIn: 0, hoopIn: 0, youIn: false });
+  ctx.restore();
+  const open = s2(lin(0, 0.7, u));
+  hoop(ctx, ...page([640, 262]), 258 * big + 700 * open, { tilt: 1, t, thick: 0.016, lit: 1 - s2(lin(0, 0.5, u)) });
+  const at = [2, 1, 0].map((i) => {
+    const go = q4(lin(0.03 * (2 - i), 0.88 + 0.04 * (2 - i), u));
+    const [x, y, half, tall] = TOWER[i];
+    const [hx, hy, w] = leftHouse(i, t, next);
+    const layer = [...page([x, y]), half * big, tall * big].map((v, k) => mix(v, [hx, hy + HOUSE_FOOT * w, w / 2, (houseTall(i) + HOUSE_FOOT) * w][k], go));
+    const built = s2(lin(0.34, 0.74, u));
+    if (built < 1) cakeLayer(ctx, layer, i, 1, 0.2 * (1 - go));
+    if (built > 0) {
+      const wide = 2 * layer[2];
+      ctx.save();
+      ctx.globalAlpha *= built;
+      house(ctx, layer[0], layer[1] - HOUSE_FOOT * wide, wide, i, { lit: windowsAt(i, t, next) });
+      ctx.restore();
+    }
+    return [layer[0], layer[1] - layer[3]];
+  });
+  const left = 1 - s2(lin(0.05, 0.6, u));
+  if (left > 0.02) scaled(ctx, ...at[0], big * left, (c) => {
+    c.translate(-640, -(TOWER[2][1] - TOWER[2][3]));
+    ['6', '0'].forEach((digit, i) => waxNumber(c, t, digit, NUMBERS[i] - (i ? 0 : 34), ON_TOP, i ? 0 : -64));
+  });
+  const walk = lin(0, 0.8, u);
+  if (walk < 1) {
+    const [x, y] = page([150 - 330 * walk, 884]);
+    you(ctx, x, y, 212 * big, { ...holder(t), yaw: mix(1.2, -1, s2(lin(0, 0.3, u))), ph: 2 * walk, amp: 0.8 * lin(0, 0.15, u) });
+    lantern(ctx, x + mix(58, -50, s2(lin(0, 0.3, u))) * big, y - 172 * big, 44 * big, t);
+  }
+}
+
 export default () => [
   {
     id: 'H.01',
@@ -1384,17 +1825,20 @@ export default () => [
       stars(ctx, t);
       giantScene(ctx, t, s);
     },
-    out: { k: 'fn', lead: 0.36, dur: 1.05, fn: keyToSun },
+    out: { k: 'fn', lead: 0.36, dur: 1.05, fn: seamless(keyToSun) },
   },
-  { id: 'H.02', draw: (ctx, t, s) => plainScene(ctx, t, s), out: { k: 'fn', lead: 0.08, dur: 1.15, fn: leapToMirror } },
+  { id: 'H.02', draw: (ctx, t, s) => plainScene(ctx, t, s), out: { k: 'fn', lead: 0.08, dur: 1.15, fn: seamless(leapToMirror) } },
   { id: 'H.04', draw: (ctx, t, s) => bathroom(ctx, t, s), out: { k: 'fn', lead: 0.44, dur: 1.15, fn: noteToHand } },
-  { id: 'H.06', draw: (ctx, t, s) => openCut(ctx, t, s), out: { k: 'fn', lead: 0.52, dur: 1.1, fn: cutToWindow } },
-  { id: 'H.07', draw: (ctx, t, s) => december(ctx, t, s), out: { k: 'fn', lead: 0.5, dur: 1.2, fn: windowToBin } },
-  { id: 'H.08', draw: (ctx, t, s) => overhead(ctx, t, s), out: { k: 'fn', lead: 0.55, dur: 1.05, fn: flapToMirror } },
-  { id: 'H.09', draw: (ctx, t, s) => nearMirror(ctx, t, s), out: { k: 'fn', lead: 0.62, dur: 1.35, fn: cellToHall } },
-  { id: 'H.10', draw: (ctx, t, s) => hall(ctx, t, s), out: { k: 'fn', lead: 0.62, dur: 0.8, fn: spotToDish } },
+  { id: 'H.06', draw: (ctx, t, s) => openCut(ctx, t, s), out: { k: 'fn', lead: 0.52, dur: 1.1, fn: seamless(cutToWindow) } },
+  { id: 'H.07', draw: (ctx, t, s) => december(ctx, t, s), out: { k: 'fn', lead: 0.66, dur: 1.15, fn: seamless(windowToWell) } },
+  { id: 'H.08', draw: (ctx, t, s) => stairwell(ctx, t, s), out: { k: 'fn', lead: 0.7, dur: 1.15, fn: wellToMirror } },
+  { id: 'H.09', draw: (ctx, t, s) => nearMirror(ctx, t, s), out: { k: 'fn', lead: 0.62, dur: 1.35, fn: seamless(cellToHall) } },
+  { id: 'H.10', draw: (ctx, t, s) => hall(ctx, t, s), out: { k: 'fn', lead: 0.62, dur: 0.8, fn: seamless(spotToDish) } },
   { id: 'H.12', draw: (ctx, t, s) => lab(ctx, t, s), out: { k: 'fn', lead: 0.42, dur: 1.1, fn: waxToSkin } },
   { id: 'H.15', draw: (ctx, t, s) => skin(ctx, t, s), out: { k: 'fn', lead: 0.42, dur: 1.15, fn: ridgesToLines } },
-  { id: 'H.17', draw: (ctx, t, s) => remember(ctx, t, s), out: { k: 'fn', lead: 0.52, dur: 1.2, fn: bookToMirror } },
-  { id: 'H.18', draw: (ctx, t, s) => question(ctx, t, s), out: joins['H.18'] },
+  { id: 'H.17', draw: (ctx, t, s) => remember(ctx, t, s), out: { k: 'fn', lead: 0.52, dur: 1.2, fn: seamless(bookToMirror) } },
+  { id: 'H.18', draw: (ctx, t, s) => question(ctx, t, s), out: { k: 'fn', lead: 0.46, dur: 1.25, fn: seamless(stubToClock) } },
+  { id: 'H.20', draw: (ctx, t, s) => blankClock(ctx, t, s), out: { k: 'fn', lead: 0.56, dur: 1.2, fn: seamless(dialToGate) } },
+  { id: 'H.21', draw: (ctx, t, s) => gate(ctx, t, s), out: { k: 'fn', lead: 0.36, dur: 1.3, fn: seamless(gateToCake) } },
+  { id: 'H.22', draw: (ctx, t, s) => tower(ctx, t, s), out: { k: 'fn', lead: 0.5, dur: 1.3, fn: seamless(cakeToHouses) } },
 ];

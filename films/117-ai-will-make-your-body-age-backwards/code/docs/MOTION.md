@@ -106,13 +106,13 @@ Eine Station, ein Agent, dazu ein eigener Kritiker. Höchstens zwei Bau-Agenten 
 
 | Reihe | Agent | Zeilen | Zeit | Dateien | Wow-Momente |
 |---|---|---|---|---|---|
-| 1 | A Hook, Uhr und Blut | H.01 bis 2.15 | 0:00 bis 2:22 | `scenes/hook.mjs` (H.01 bis H.18 stehen), `scenes/s1.mjs`, `scenes/s2a.mjs`, `lib/chandelier.mjs` | H.03, H.14, 1.05, 2.07 |
-| 1 | C Schalter und Tablette | 3.28 bis 4.21 | 4:42 bis 8:13 | `scenes/s3b.mjs`, `scenes/s3c.mjs`, `scenes/s4a.mjs` | 3.35, 3.47, 3.49, 4.04, 4.11, 4.19 |
-| 2 | B Auge des Apparats, Buch, Maus | 2.16 bis 3.27 | 2:22 bis 4:42 | `scenes/s2b.mjs`, `scenes/s3a.mjs` | 3.08, 3.25 |
-| 2 | E Muskel, Wann, Kritiker | 5.24 bis 6.15 | 10:01 bis 12:47 | `scenes/s5b.mjs`, `scenes/s6.mjs` | 5.26, 5.31, 5.43, 6.02, 6.15 |
-| 3 | D Alle, dann die Straße | 4.22 bis 5.23 | 8:13 bis 10:01 | `scenes/s4b.mjs`, `scenes/s5a.mjs` | 5.01, 5.07, 5.21 |
-| 3 | G Diese Woche, Schluss | S.39 bis Endbild | 15:32 bis 17:30 | `scenes/end.mjs` | S.59, S.63, S.73 |
-| 4 | F Beweise | 6.16 bis S.38 | 12:47 bis 15:32 | `scenes/s6b.mjs`, `scenes/s7.mjs` | 6.18, S.05, S.17, S.24, S.27, S.33 |
+| 1 | A Hook, Uhr und Blut | H.01 bis 2.15 | 0:00 bis 2:21 | `scenes/hook.mjs` (H.01 bis H.18 stehen), `scenes/s1.mjs`, `scenes/s2a.mjs`, `lib/chandelier.mjs` | H.03, H.14, 1.05, 2.07 |
+| 1 | C Schalter und Tablette | 3.28 bis 4.21 | 4:42 bis 8:10 | `scenes/s3b.mjs`, `scenes/s3c.mjs`, `scenes/s4a.mjs` | 3.35, 3.47, 3.49, 4.04, 4.11, 4.19 |
+| 2 | B Auge des Apparats, Buch, Maus | 2.16 bis 3.27 | 2:21 bis 4:42 | `scenes/s2b.mjs`, `scenes/s3a.mjs` | 3.08, 3.25 |
+| 2 | E Muskel, Wann, Kritiker | 5.24 bis 6.15 | 9:58 bis 12:45 | `scenes/s5b.mjs`, `scenes/s6.mjs` | 5.26, 5.31, 5.43, 6.02, 6.15 |
+| 3 | D Alle, dann die Straße | 4.22 bis 5.23 | 8:10 bis 9:58 | `scenes/s4b.mjs`, `scenes/s5a.mjs` | 5.01, 5.07, 5.21 |
+| 3 | G Diese Woche, Schluss | S.39 bis Endbild | 15:27 bis 17:25 | `scenes/end.mjs` | S.59, S.63, S.73 |
+| 4 | F Beweise | 6.16 bis S.38 | 12:45 bis 15:27 | `scenes/s6b.mjs`, `scenes/s7.mjs` | 6.18, S.05, S.17, S.24, S.27, S.33 |
 
 **Grenzen zwischen zwei Stationen** stehen in `lib/joins.mjs`: Der letzte Shot einer Station bekommt `out: joins['2.15']`. Den Übergang schreibt, wer als Zweiter baut.
 
@@ -122,10 +122,10 @@ Harter Schnitt genau an der Marke, mit Formreim an derselben Stelle im Bild:
 | Pause | nach | davor | danach |
 |---|---|---|---|
 | 1 · 3:06,0 | 2.25 | orange Flamme, Mitte (960, 460), rund 520 hoch | 3.01: Rostfleck in derselben Form am Kinderrad |
-| 2 · 6:09,9 | 3.46 | Cyan-Reif frontal, Mitte (960, 460), Radius 260 | 3.47: derselbe Reif, offen in die Nacht |
-| 3 · 8:46,0 | 4.32 | hochovaler Ring im Spiegel, Mitte (960, 450), 560 × 720 | 5.01: ovaler See von oben, dasselbe Oval |
-| 4 · 11:51,0 | 5.50 | eine Kerze mit der ganzen Welt darauf, Docht bei (960, 520) | 6.01: dieselbe Kerze allein, derselbe Docht |
-| 5 · 13:41,5 | S.07 | zwei offene Hände als Schale, Mitte (960, 520), 900 breit | S.08: ovaler Handspiegel mit Goldrand in derselben Schale |
+| 2 · 6:17,6 | 3.46 | Cyan-Reif frontal, Mitte (960, 460), Radius 260 | 3.47: derselbe Reif, offen in die Nacht |
+| 3 · 8:44,3 | 4.32 | hochovaler Ring im Spiegel, Mitte (960, 450), 560 × 720 | 5.01: ovaler See von oben, dasselbe Oval |
+| 4 · 11:47,9 | 5.50 | eine Kerze mit der ganzen Welt darauf, Docht bei (960, 520) | 6.01: dieselbe Kerze allein, derselbe Docht |
+| 5 · 13:38,8 | S.07 | zwei offene Hände als Schale, Mitte (960, 520), 900 breit | S.08: ovaler Handspiegel mit Goldrand in derselben Schale |
 
 ## Fäden
 - **drei Zettel:** H.05 kommen an · H.18 flattern · 4.31, 4.32 glimmen · 5.29 (vier, mit dem Auge) · S.36, S.37 · S.54 bis S.60
