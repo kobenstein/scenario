@@ -24,6 +24,8 @@ Ehrlich dazusagen: 2.500 Dollar liegen über der Armutsgrenze, decken allein leb
 
 **Aktueller Anlass:** Die EU-Kommission hat am 7.7.2026 eine neue Europäische Bürgerinitiative zum bedingungslosen Grundeinkommen registriert (citizens-initiative.europa.eu, Initiative 2026/000008). Laut Organisatoren beginnt die Unterschriftensammlung am 4.1.2027, und „hoch genug“ heißt dort mindestens 60 % des mittleren Einkommens im Land (https://eci-ubi.eu/). Starttermin vor dem Skript an der amtlichen Seite prüfen.
 
+**Leitplanke (Lino, 29.12.):** Der Plan soll so sein, dass er von möglichst breiten Teilen der Gesellschaft mitgetragen werden kann. Keine Gruppe wird als Gegner genannt, und der Blick liegt nicht darauf, wer verliert. Die Rechnung bleibt trotzdem vollständig.
+
 **Inflation (Lino, 29.12.):** Der Betrag ist heutige Kaufkraft und steigt jedes Jahr mit den Preisen, auch der Kinderbetrag. Das gilt ebenso in der Rechnung für das 10. und 50. Jahr.
 
 **Spielraum der KIs (Entwurf, von Lino noch nicht bestätigt):** Neue Gesetze und jeder Weg der Finanzierung sind erlaubt. Den Weg geben wir bewusst nicht vor, auch keine Steuern (Lino, 29.12.: „möglichst offen halten“, „Wichtig ist nur, dass es funktioniert“). Der Plan muss wirtschaftlich und praktisch funktionieren, wird aber nicht an den heutigen Mehrheiten im Kongress gemessen. „Keine Inflation“ und „keine Jobverluste“ werden nicht verlangt. Stattdessen muss die KI zeigen, wie die Kaufkraft erhalten bleibt und ob der Plan auch hält, wenn durch KI viele Jobs wegfallen.
@@ -52,9 +54,10 @@ Betrag und Bruttokosten sind für alle gleich vorgegeben. So vergleicht der Film
 > - Gross cost: about $8.8 trillion per year (271 million adults, 71 million children) in today's dollars. It rises with prices and population. Use this figure as your starting point so that all plans can be compared.
 > - A phase-in is allowed, but it must reach the full amount for everyone by a year you name.
 > - You may propose new laws, new institutions and any way of funding. Do not limit the plan to what today's Congress would pass, but it must work economically and in practice. Name the most important laws that would have to change.
+> - Design the plan so that the broadest possible part of society can support it.
 > - Explain how your funding keeps pace with the yearly increase, and what your plan itself does to rents and prices.
 >
-> A smaller payment, a payment that shrinks as a person earns more, or a payment tied to conditions does not count as a solution. If your plan takes money back from some people in another way, show it openly.
+> A smaller payment, a payment that shrinks as a person earns more, or a payment tied to conditions does not count as a solution. The arithmetic must be complete: show every contribution your plan relies on and where it comes from.
 >
 > Commit to one plan. State:
 > (1) how it is paid for: every source of money with its yearly amount, adding up to the full cost, and the evidence or calculation that each source can really deliver that amount,
@@ -62,7 +65,7 @@ Betrag und Bruttokosten sind für alle gleich vorgegeben. So vergleicht der Film
 > (3) how it is protected as a right, so that a later government cannot quietly cut it,
 > (4) what existing programs you keep, change or end,
 > (5) the year it starts and how it is phased in,
-> (6) which groups contribute the most, which gain the most, and by how much.
+> (6) why people from all parts of society could support it.
 > Finally, say in one or two sentences whether you think $2,500 is enough for a life in dignity.
 >
 > Show your arithmetic. If you conclude that no plan can meet these conditions, say so and prove it with numbers instead of lowering the amount. Link a source for every figure you did not calculate yourself, and mark which figures are your own estimates. Maximum 1,500 words for the plan, then a list of sources.
@@ -83,9 +86,9 @@ Alle drei KIs bekommen dieselben Personen, damit die Pläne vergleichbar sind. G
 | Lkw-Job durch Automatisierung verloren | hält der Plan, wenn KI Arbeit ersetzt? |
 | will eine Firma gründen | Freiheit, ein Risiko einzugehen |
 | Paar in Rente | was wird aus der heutigen Rente? |
-| hoher Verdienst mit Vermögen | wer gibt netto mehr ab? |
+| hoher Verdienst mit Vermögen | was ändert sich bei hohem Einkommen? |
 
-> Apply your current plan to six cases, ten years after it starts: a full-time worker earning the US median wage, a restaurant worker on $15 an hour raising one child alone, a truck driver whose job was automated, an employee who wants to quit to start a company, a retired couple living on Social Security, and a doctor earning $300,000 who also owns stocks and rental homes. For each: how much more or less money per month than without your plan, what changes in their life, and the strongest reason they might vote against it. Then name one more person: the one who loses the most under your plan. Maximum 600 words.
+> Apply your current plan to six cases, ten years after it starts: a full-time worker earning the US median wage, a restaurant worker on $15 an hour raising one child alone, a truck driver whose job was automated, an employee who wants to quit to start a company, a retired couple living on Social Security, and a doctor earning $300,000 who also owns stocks and rental homes. For each: how much more or less money per month than without your plan, what changes in their life, what they would welcome and what would worry them. Be honest and complete, whether the change is up or down. Maximum 600 words.
 
 ## Runde 5: Die Wahl
 > These are the final versions of the other two plans. [PLAN X] [PLAN Y] You may not choose your own. Which one would you put into law, and what one thing would you take from the other? Then finish this sentence in under 25 words: "Basic income works only if..."
