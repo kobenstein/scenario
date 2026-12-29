@@ -1,6 +1,6 @@
 # Fragen an die drei KIs
 
-**Tatsächlich gestellt (29.12.2026):** Runde 1 wie unten, danach die neuen Runden 2 und 3 am Ende dieser Datei. Der Grund: In Runde 1 kam der volle Betrag erst 2037, 2046 und 2070. Lino wollte ihn ab 2030, ein kleinerer Betrag ist keine Option. Die ursprünglichen Runden 2 bis 5 und die Zusatzfrage wurden nicht gestellt. Denkstufe: Claude max, Astra und Gemini high.
+**Tatsächlich gestellt (29.12.2026):** Runde 1 wie unten, danach die neuen Runden 2 bis 4 und Weg B (offene Frage ohne Betrag) am Ende dieser Datei. Der Grund: In Runde 1 kam der volle Betrag erst 2037, 2046 und 2070. Lino wollte ihn ab 2030, ein kleinerer Betrag ist keine Option. Die ursprünglichen Runden 2 bis 5 und die Zusatzfrage wurden nicht gestellt. Denkstufe: Claude max, Astra und Gemini high.
 
 Befragt werden sollen Claude Opus 5.6, das beste verfügbare GPT Astra und Gemini 4 Neon. Gemini statt Grok ist ein Vorschlag von Claude, weil Grok in Recherche-Tests klar zurückliegt. Linos Antwort dazu steht aus.
 
@@ -131,3 +131,45 @@ Je Modell eine Datei in `gespraeche/`: genaue Modellkennung, Datum und Uhrzeit, 
 > (5) Your verdict: your own estimate in percent that the full payment starts on January 1, 2030, and, if it starts, that it is still paid in full in 2040. Then the one thing that would raise these chances the most.
 >
 > Maximum 900 words plus the table. Write in plain English that a viewer without economics training understands.
+
+## Neue Runde 4, so gestellt: Antwort auf die Kritik, gemeinsamer Plan mit 2.500 $
+> Last big round. The file holds your final plan, the final plans of the two other experts (Plan X and Plan Y), and what both of them criticized about your earlier plan.
+>
+> (1) Answer the criticism: for each of the two critics, say where they are right, where they are wrong, and what you change. Be direct. Maximum 150 words together.
+> (2) The joint plan: write the best single plan that all three of you could sign. Take the strongest parts of all three plans. The goal is fixed: the full $2,500 a month for every adult and $750 for every child from January 1, 2030, in today's purchasing power, universal, individual, unconditional, tax-free. A smaller payment is not an option. Try to close the money gap for good. Every tool is allowed, also ones none of you has used yet.
+> (3) The money: one table with cost and all funding sources for 2030, 2035 and 2040, in trillions of today's dollars. State how strongly you assume people and companies react to the taxes, and how much extra growth from AI you assume. Do not change an assumption just to make the numbers fit. Then show the remaining gap twice: once with no extra growth from AI, once with your AI assumption.
+> (4) The honest answer: is the gap closed, yes or no? If not, say exactly what is missing: how many trillion dollars a year, or how many extra points of growth a year, and what would have to happen to get it.
+> (5) The one sentence you want viewers to remember.
+>
+> Maximum 700 words plus the table. Write in plain English that a viewer without economics training understands. Mark your own estimates.
+
+## Weg B, offene Frage ohne Betrag (Lino, 29.12., 17:34 Wien: „ok B A geht ja nicht verloren und dann können wir immer noch entscheiden“)
+Kein Betrag, kein Modell, keine Steuer von uns. Frische Gespräche ohne die alten Pläne.
+
+**Vorgabe für alle:** Today is December 29, 2026. You can search the web. Show your numbers, link your sources and mark your own estimates. Write in plain English, at most 1,000 words plus tables.
+
+**B1**
+> AI could take millions of American jobs in the next 3 to 5 years. Design a basic income that works. By 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last. How you do it is up to you.
+
+**B2**
+> Two other experts got exactly the same question. The file holds your plan and theirs (Plan X and Plan Y).
+>
+> (1) Check them. For each of the two: the best idea, and the biggest flaw, shown with one number. Recalculate their most important numbers instead of trusting them. Then name the biggest flaw in your own plan. Maximum 200 words together.
+> (2) Now write one joint plan that all three of you could sign. The question stays the same: by 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last. How you do it is up to you. Say who gets how much per month (one adult alone, a couple, a lone parent with one child, a couple with two children), how it reaches people, and how it develops after 2030.
+> (3) The money: one table for 2030 with what is paid out, what comes back, the net cost and every source of money. Then one line each for what happens if 10 million jobs disappear and if AI brings no extra growth. Do not adjust numbers to make them fit. If a gap remains, show it.
+> (4) Who pays more than they get, and from what income?
+> (5) Does it work: yes, no or only if? Name the biggest risk, and your own estimate in percent that the plan could start by 2030 and that it would still pay in full in 2040 if it starts.
+> (6) One sentence viewers should remember.
+>
+> All amounts in 2026 dollars. Maximum 800 words plus tables. Write in plain English that a viewer without economics training understands. Mark your own estimates.
+
+**B3**
+> All three of you have now written a joint plan. They are close, but not the same. The file holds yours and the other two (Plan X and Plan Y). The question has not changed: by 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last.
+>
+> (1) The vote: you may not choose your own plan. Which of the other two would you sign, and which one change do you insist on?
+> (2) Settle the open points, one line each, with one reason: the monthly payment for one adult alone, a couple, a lone parent with one child and a couple with two children; how much of each earned dollar is given back, and whether that ever stops; the two most important taxes besides that.
+> (3) Does the plan you would sign really balance? Say yes or no, give the gap in trillions of dollars a year after your own check, and name the number you trust least.
+> (4) What would you never sign, even if the other two outvoted you?
+> (5) Say to an American who is afraid of losing their job to AI, in at most two sentences, what this plan would mean for them.
+>
+> Amounts in 2026 dollars. Maximum 350 words. Plain English. Mark your own estimates.
