@@ -1,19 +1,20 @@
 # Fragen an die drei KIs, Film #130
 
-Film: „I Gave 3 AIs $1 Trillion a Year to Fix the Planet“. Gleiche Serie wie #129, gleiche drei Modelle wie dort (dritte KI offen, siehe [STAND von #129](../../../129-basic-income/code/docs/STAND.md)). **Noch niemanden befragen,** Lino legt zuerst alle Filme fest.
+Film: „I Gave 3 AIs $1 Trillion a Year to Fix the Planet“. Gleiche Serie wie #129, befragt werden Claude Opus 5.6, GPT-6.3 Astra und Gemini 4 Neon. Lino hat die Befragung am 29.12. freigegeben, höchstens 20 Euro fal-Kosten für den ganzen Film, möglichst weniger ([kosten.json](kosten.json)).
 
 ## Was anders ist als bei #129
 #129 ist ein Streit: Plan, Angriff, Verteidigung, Wahl. Hier wird mit einem festen Budget gespielt: Geld verteilen, dem Zweifler antworten, die Hälfte verlieren, weit in die Zukunft schauen, sich einigen. Aus dem Entwurf im Anruf sind „Wo liegen die anderen falsch?“ und „Welcher fremde Plan ist besser?“ in Runde 5 gewandert, die Überraschungsfrage in Runde 2. Neu ist die Kürzung in Runde 3.
 
 ## Spielregeln
-- Es gelten die Spielregeln aus [FRAGEN.md von #129](../../../129-basic-income/code/docs/FRAGEN.md): gleicher Wortlaut, frisches Gespräch, höchste Denkstufe, jede Frage einmal, Antworten vollständig ablegen, ab 20 Dollar Lino fragen.
+- Es gelten die Spielregeln aus [FRAGEN.md von #129](../../../129-basic-income/code/docs/FRAGEN.md): gleicher Wortlaut, frisches Gespräch, höchste Denkstufe, jede Frage einmal, Antworten vollständig ablegen, Kosten nach jeder Anfrage mitzählen.
+- Frage 6 in Runde 1 hieß zuerst „who loses“. Vor dem Start neutral umformuliert, weil Lino bei #129 den Blick nicht auf Verlierer lenken will.
 - Alle Runden eines Modells laufen im selben Gespräch.
 - Das Geld ist **zusätzlich** zu dem, was heute schon fließt (Begründung in [ZAHLEN.md](ZAHLEN.md)).
 - Die Fragen nennen keine Schadenszahl und keine Bedarfszahl, damit wir den KIs nichts vorgeben.
 - „Fix“ heißt in allen Fragen: Die Erde erwärmt sich nicht weiter.
 
 ## Runde 1: Das Budget
-> Today is [DATE]. Research this thoroughly on the web before you answer. Prefer primary sources and recent data, and keep searching until your numbers hold up. You control $1 trillion of extra money every year, starting in 2027, on top of everything the world already spends on clean energy and climate. Your job: stop the planet from getting any hotter, and protect people from the warming that can no longer be avoided. Commit to one budget. State: (1) a table with at most eight lines that adds up to exactly $1,000 billion, with what each line buys, (2) how much other money, public or private, each line brings in, (3) in which year warming stops under your plan, and at how many degrees, (4) which rules or laws your plan needs that money cannot buy, (5) where advanced AI makes a real difference, and where it does not, (6) who loses under your plan. Show your arithmetic. If $1 trillion a year is not enough, say so and state what would be. Link a source for every figure you did not calculate yourself, and mark your own estimates. Maximum 1,500 words, then a list of sources.
+> Today is [DATE]. Research this thoroughly on the web before you answer. Prefer primary sources and recent data, and keep searching until your numbers hold up. You control $1 trillion of extra money every year, starting in 2027, on top of everything the world already spends on clean energy and climate. Your job: stop the planet from getting any hotter, and protect people from the warming that can no longer be avoided. Commit to one budget. State: (1) a table with at most eight lines that adds up to exactly $1,000 billion, with what each line buys, (2) how much other money, public or private, each line brings in, (3) in which year warming stops under your plan, and at how many degrees, (4) which rules or laws your plan needs that money cannot buy, (5) where advanced AI makes a real difference, and where it does not, (6) what changes for people whose work or income depends on fossil fuels today. Show your arithmetic. If $1 trillion a year is not enough, say so and state what would be. Link a source for every figure you did not calculate yourself, and mark your own estimates. Maximum 1,500 words, then a list of sources.
 
 ## Runde 2: Der Zweifler
 > Someone tells you: "I don't care about the climate. I care about my bills, my job and my kids. Why should this money not go to them?" Answer that person honestly, in money and in daily life, not in degrees. Include the strongest point on their side. Say in which year the money has paid for itself, if it ever does, and how sure you are. Then: what is one thing almost everyone believes about fixing the climate, on either side of the debate, that is wrong? Prove it with a source. Maximum 400 words.
