@@ -8,6 +8,13 @@ description: "Thema und Titel für den nächsten The-Good-Takeoff-Film finden, b
 Der Kanal ist englisch, Jakob schreibt Deutsch: Titel englisch, alles an Jakob deutsch.
 Dieser Skill ist der Ablauf. Die Regeln selbst stehen in `regeln/REGELN.md` im Repo `kobenstein/scenario` (maßgeblich; der Spiegel im Projektordner ist veraltet) (§2 Thema, §8 Titel, §9 Thumbnails). **Zuerst REGELN.md lesen.** Bei Widerspruch gilt: Jakobs neueste Aussage > REGELN.md > dieser Skill.
 
+## Leitfrage für jede neue Idee (Lino 29.12.2026, REGELN §2.1a)
+**„Wie kann Superintelligenz zu einer besseren Welt führen?“** Der Kanal zeigt, wie eine positive Zukunft mit Superintelligenz gelingen kann.
+- Schon beim Sammeln (Schritt 1) nach Themen suchen, die darauf eine Antwort geben.
+- Jeder Kandidat bekommt eine Zeile **„Bessere Welt: …“**: ein Satz, welche Antwort der Film gibt. Konkret, nicht „KI hilft der Menschheit“.
+- Fällt keine ehrliche Antwort ein, zuerst den Blickwinkel ändern (Schritt 2a). Bleibt sie aus, das in der Vorlage offen sagen („Bessere Welt: keine“).
+- Die Leitfrage bestimmt den Blickwinkel, nicht die Verpackung. Treffer-Tor (Schritt 2) und Titelregeln (Schritt 4) gelten unverändert: Reine System- und Lösungsthemen ziehen als Titel schlecht, die Antwort kommt im Film.
+
 ## Warum dieser Schritt der wichtigste ist (echte Kanaldaten, 20.11.2026)
 - Klickrate erklärt die Reichweite: Klickrate ↔ log(Aufrufe) r = 0,78, Bindung nur 0,29.
 - Jeder Film mit Klickrate ≥ 6,5 % bekam 64k–443k Impressionen, jeder unter 5 % höchstens 54k.
@@ -80,6 +87,7 @@ Titel, Bildtext und Motiv neben die letzten 7 Filme legen (geplant + live). Glei
 ## Schritt 7: Vorlage an Jakob
 Eine Nachricht, deutsch, kurz:
 - Top 3 Themen mit Punktzahl, je einem Satz „warum es dich betrifft“, dem Nachweis-Link und der Zeile „Länge: trägt ~NN Min mit 3–4 Stationen à N Szenen“ (Schritt 2a).
+- Pro Thema die Zeile „Bessere Welt: …“ (Leitfrage, REGELN §2.1a).
 - Pro Thema Haupt-Suchbegriff + 3 Titel + Bildtext, Empfehlung markiert, Zeichenzahl dahinter.
 - Jakobs eigene Titelideen immer mit in die Auswahl.
 - Kein Titel geht ohne Jakobs Freigabe in Gerüst oder Thumbnails (REGELN §8.5).
