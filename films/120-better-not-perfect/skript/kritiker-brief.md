@@ -24,9 +24,12 @@ Drei Noten von 1–10, je mit einem Satz Begründung: **Bindung** („Würde ich
 
 ## Für diesen Film
 Haupttitel: The Future of AI Is Better, Not Perfect. Bildtext Thumbnail A: BETTER, NOT PERFECT.
-[CLIP C1] Kevin Kelly: "Imagine if I had a magic wand, and I could make the world 1% better. You wouldn't be able to tell."
-[CLIP C2] Kevin Kelly: "It's not to dial back the technology. It's not to stop AI. It's to make better AI."
-[CLIP C3] Tekedra Mawakana: "We don't say whether, we say when, and we plan for them."
-[CLIP C4] Eliezer Yudkowsky: "If we got unlimited free retries and 50 years to solve everything, it'd be okay."
+**Clips** (each one or two sentences, you lead into it so the viewer knows who speaks)
+- **C1** Kevin Kelly: "Imagine if I had a magic wand, and I could make the world 1% better. You wouldn't be able to tell."
+- **C2** Kevin Kelly: "It's not to stop AI. It's to make better AI."
+- **C6** Kevin Kelly: "The way you punish someone eternally is you put 'em in the world that doesn't ever change."
+- **C7** Kevin Kelly: "Protopia is a direction. It's not a destiny."
+- **C4** Eliezer Yudkowsky: "If we got unlimited free retries and 50 years to solve everything, it'd be okay."
+
 Sprechtexte der letzten fünf Filme (Pfade ab /home/user/scenario/): films/110-ai-breakthroughs-2026/skript/vo-v4.txt, films/111-2027/skript/vo-v7.txt, films/116-ai-robots-just-had-their-chatgpt-moment/skript/skript-v7.md, films/118-agi-explained/skript/vo-v3.txt, films/123-ai-insiders-are-quitting/skript/vo-v5.txt
 Pflichtteile (Abo-Aufruf, Kurs-Hinweis) fehlen mit Absicht, sie kommen später dazu.
