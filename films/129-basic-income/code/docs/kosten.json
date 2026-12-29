@@ -1,0 +1,15 @@
+{
+ "waehrung": "USD",
+ "grenze": "20 Euro je Film (Lino, 29.12.2026)",
+ "posten": {
+  "test": 0.001644,
+  "r1-astra": 2.191788,
+  "r1-gemini": 0.853106,
+  "r2-astra": 0.3838932,
+  "r2-gemini": 0.34780125,
+  "r3-astra": 0.3888848,
+  "r3-gemini": 0.338565
+ },
+ "summe": 4.5057,
+ "hinweis": "Claude läuft über das Abo und kostet hier nichts extra."
+}
