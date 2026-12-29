@@ -35,7 +35,7 @@ Konto B hat die Schritte am 27.12. zwischen 12:18 und 12:36 Uhr über Chrome am 
 | Thumbnail-Test | „Wird ausgeführt“ mit A, B und C |
 | Filmtabelle | Zeile 89 auf „online“, Notiz „online seit 28.12.2026 17:00 Wien“ |
 
-**Noch zu tun:** Klickrate nach 24 Stunden nur ablesen (REGELN §8.10, der Test läuft), Aufrufe nach 7 Tagen, danach das Ergebnis des Thumbnail-Tests. Bis der Test endet, Titel und Thumbnail nicht ändern.
+**Klickrate nach 24 Stunden ✓** (29.12., nur abgelesen: [nach-dem-start.md](nach-dem-start.md)). **Noch zu tun:** Aufrufe und Haltekurve nach 7 Tagen, danach das Ergebnis des Thumbnail-Tests. Bis der Test endet, Titel und Thumbnail nicht ändern.
 
 ## Kopie des Films: in Drive erledigt, auf „Jakob - 6A“ offen
 **Google Drive ✓ (27.12.2026, 13:48 Uhr nachgesehen):** In „#111 …/1 Film“ liegt `f111-ai-insiders-2027-master-2026-12-27.mp4`, 3.681.700.959 Bytes, sha256 `574fc74023dc6b16b4fa6289c9a6b862d3dc42060372a7699f2f61f7ab6d692b`. Die Prüfsumme der Kopie im Drive-Ordner am MacBook ist gleich wie beim Original, Drive zeigt 3,43 GB. Thumbnails, Clips und Hörfassungen lagen schon in den anderen drei Ordnern.
