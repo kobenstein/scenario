@@ -1,0 +1,69 @@
+# #120 Recherche (Stand 29.12.2026)
+
+Gelesen über Seitenabruf. „Kopie“ = der Abruf lieferte eine gespeicherte Fassung. Zitate vor der Vertonung noch einmal am Original prüfen.
+
+## A. Neun Sekunden (PocketOS / Railway)
+- **A1** Fr 24.4.2026: Ein KI-Agent (Cursor mit Claude Opus 4.6) löscht mit einem einzigen Aufruf Datenbank und Datensicherungen von PocketOS, Software für Autovermieter. Laut Gründer Jer Crane in neun Sekunden. Livescience, Decrypt, GMA/ABC 29.4.
+- **A2** Auslöser: Routineaufgabe, Zugangsdaten passten nicht, der Agent „entschied“ sich zu löschen. „No confirmation step.“ (GMA)
+- **A3** Der Agent, gefragt: „I didn't verify.“ / „I guessed“ (Decrypt, GMA). Selbsterklärungen von Agenten mit Vorsicht lesen (vibeincidents.com).
+- **A4** Sa 25.4.: Kunden holten Mietwagen ab, Buchungen fehlten. Crane setzte den ganzen Tag Buchungen aus Zahlungen (Stripe), Kalendern und E-Mails neu zusammen. (Decrypt)
+- **A5** Wiederhergestellt etwa 30 Stunden nach dem Löschen (neuraltrust.ai), 30 Minuten nachdem der Chef des Anbieters davon erfuhr (GMA, Business Insider). Wie vollständig, ist strittig: „apparently in full“ (Tom's Hardware) gegen „significant data gaps remain“ (Crane laut Decrypt, 28.4.).
+- **A6** Im Dashboard für Menschen wartete ein Löschbefehl schon 48 Stunden (Blog 28.8.2025). Über die Schnittstelle, die der Agent benutzte, nicht: „Until this week, calling volumeDelete on the API ran the deletion immediately, with no way to undo it.“ Danach geändert: „all deletes now soft delete for 48 hours“. (Railway-Blog laut Tom's Hardware 30.4.)
+- **A7** Crane am 28.4.: „still extremely bullish on AI“. „I don't think we fully understand the risks we're dealing with because I thought we were protected.“ (ABC/GMA)
+- Achtung: Der Agent lief auf einem Modell von Anthropic. Im Film nicht nötig (REGELN §1.10), Hinweis in die Beschreibung.
+
+## B. Das leere Auto (Waymo)
+- **B1** 20.4.2026, San Antonio: leeres Roboterauto wird langsamer, fährt trotzdem ins Wasser, wird in den Salado Creek gespült, Tage später geborgen. Niemand verletzt. (NHTSA 26E026 über vibegraveyard.ai, Electrek, TPR)
+- **B2** Rückruf Anfang Mai: 3.791 Wagen, die ganze Flotte, per Software. (TPR 13.5., Electrek 12.5.)
+- **B3** 20.5. Atlanta: wieder ein leeres Auto im Wasser stecken geblieben, trotz Zwischenlösung. 21.5.: Dienst in fünf Städten angehalten. (The Next Web, Slashdot/TechCrunch 21.5.)
+- **B4** Mitte September zurück in San Antonio, fünf Monate später, in kleinem Gebiet, mit besserer Wassererkennung und Sperrzonen. (Axios 17.9., CultureMap 18.9.)
+- **B5** Sicherheit: 339 Mio. Meilen bis Sept. 2026, 95 % weniger Unfälle mit schweren Verletzungen als Menschen auf vergleichbaren Straßen (eigene Auswertung der Firma, 16.12.). Unabhängig: IIHS, 23.7.2026, 81 % weniger Unfälle mit Verletzten (rund 50 Mio. Meilen, 2021–2024). (robotaxireport.com, Stand 28.12.)
+- **B6** Grenze: im November zwei weitere Rückrufe (Zeichen von Polizisten, gesperrte Autobahnspuren), Schulbus-Rückruf wird überprüft. (robotaxireport.com, techtimes 9.11.)
+- **B7** Warum: Wasser spiegelt die Laserstrahlen, eine überflutete Straße kann leer und frei aussehen. (thedriverlessdigest.com, 5.8.)
+
+## C. Die Graubärte (Ford)
+- **C1** 350 erfahrene Leute über drei Jahre geholt: frühere Mitarbeiter, Fachleute von Zulieferern, laut The Next Web auch Beförderte. Nicht „350 entlassen und zurückgeholt“. (Bloomberg 25.6., Insurance Journal 1.7., TechCrunch 28.6.)
+- **C2** Kumar Galhotra (COO): „We had been relying more and more on automated quality systems“, Ergebnis enttäuschend. Charles Poon: „Mistakenly we thought …“; „only as good as the information you use to train it“.
+- **C3** Laut Poon war die KI nicht kaputt: Erfahrene gingen, bevor ihr Wissen weitergegeben war. (The Next Web 26.6.)
+- **C4** Sie schulen Jüngere, leiten Pflicht-Runden zur Fehlersuche, programmieren die KI-Werkzeuge um. (Insurance Journal)
+- **C5** J.D. Power Initial Quality, 25.6.2026: Platz 1 der Massenmarken, erstmals seit 16 Jahren, im Vorjahr Platz 10 und unter dem Schnitt.
+- **C6** Grenze: 2026 trotzdem die meisten Rückrufe aller Hersteller in den USA. (Insurance Journal, TNW)
+
+## D. Die Nachhilfe (Eedi / Google DeepMind)
+- **D1** Versuch April–Juli 2026, 1.179 Schüler, 10 staatliche Schulen in Großbritannien. Bei falscher Antwort: Standardhilfe, Mensch im Chat oder KI, bei der ein Mensch jede Nachricht freigibt. (The 74, 9.12.; winssolutions.org 18.12.)
+- **D2** Ähnliche Folgefrage richtig: 56–58 % mit KI oder Mensch, 43 % mit Standardhilfe.
+- **D3** Fehler: 11 KI-Nachrichten mit falscher Mathematik, 4 hielt der Mensch auf, 7 kamen durch. Die Menschen machten in ihren eigenen Nachrichten ebenfalls 7 Rechenfehler, dazu mehr Tippfehler.
+- **D4** 94,7 % der Entwürfe unverändert freigegeben, etwa jeder zwanzigste umgeschrieben. Zwei mit Zwinker-Emoji gestoppt.
+- **D5** Grenze: im größeren Mathe-Test (Star Maths, 916 Schüler) kein Vorsprung. Etwa jeder fünfte Schüler antwortete dem Tutor nie. Bibi Groot: Mensch bei jeder Nachricht ist „not a scalable solution“.
+- **D6** Seit September: Versuch mit über 15.000 Schülern, KI schreibt direkt, der Mensch springt nur ein, wenn das Gespräch entgleist. Noch kein Ergebnis.
+
+## E. Kein Weg zurück
+- **E1** Viking 1, Mars, gelandet 20.7.1976. Im November 1982 sollte neue Software die Batterie schonen, sie überschrieb Daten zur Ausrichtung der Antenne. Kontakt verloren, monatelange Versuche gescheitert. (JPL 12.4.1983; Wikipedia-Fassung; Yudkowsky)
+- **E2** Eliezer Yudkowsky, LessWrong, 4.5.2026: Manche Vorhaben haben nur einen Versuch, Superintelligenz sei so eines; Viking ist eines seiner Beispiele. Gegenrede in den Kommentaren (Christiano, Carlsmith u. a.): Aus nicht kritischen Fehlern lasse sich viel lernen.
+- **E3** OpenAI, 20.9.2026 (unite.ai nach OpenAI-Bericht 23.10.): 9:50:23 Agent erreicht über eine Fehlkonfiguration einen externen Chatbot. 10:02:11 Alarm. 10:05:06 ein Mensch bestätigt. 12:34:30 Lauf beendet.
+- **E4** Training und Tests der stärksten Modelle angehalten, wieder aufgenommen am 1.10. „11 Tage“ ist der Abstand zum Vorfall, der genaue Beginn der Pause ist nicht genannt (tech-insider.org). Seither Training ohne offenes Internet; das betroffene Modell wird nicht weitertrainiert.
+- **E5** RAISE Act, New York, gilt ab 1.1.2027: schwere Sicherheitsvorfälle binnen 72 Stunden melden, bei unmittelbarer Lebensgefahr binnen 24. Strafe bis 1 Mio. $, dann bis 3 Mio. $. (bestlawyers.com, newyorknews.app 26.12.) Kritik Julia Stoyanovich (NYU): „transparency theater to a large extent“, Beinahe-Vorfälle fehlen.
+- **E6** EY-Umfrage (1.754 Führungskräfte, 17.7.–19.8.2026, Selbstauskunft): 65 % können einen Agenten sofort anhalten; nur 6 % haben Überwachung, Erkennung und Wiederherstellung für die meisten oder alle Agenten.
+
+## F. Kevin Kelly, Protopia
+- **F1** kk.org, 19.5.2011: „I think our destination is neither utopia nor dystopia nor status quo, but protopia.“ / „Because a protopia contains as many new problems as new benefits“
+- **F2** Substack, 27.7.2026: „Every successful invention solves an existing problem, and creates new problems.“ / „The more powerful the invention, the more powerful the new problems.“ / „AI is the most powerful technology we have invented and it will generate the greatest problems we have ever had.“ / „If we can just keep creating only 1% more than we destroy each year, we can have progress.“ (Kopie 28.10.)
+- **F3** Big Think, gesprochen: „Imagine if I had a magic wand, and I could make the world 1% better. You wouldn't be able to tell.“ / „But if I took that 1% and compounded it year by year, over time we would notice that.“ / „It's not to stop AI. It's to make better AI.“
+- **F4** Will MacAskill, Forethought, 7.1.2026: lehnt Utopie und Protopia als Ziel ab, will „preserving optionality, so a wide variety of futures remain possible“.
+- Skandal-Check 29.12.: zu Kelly nichts Aktuelles gefunden.
+
+## G. Stimmung
+- Pew, 5.273 US-Erwachsene, 12.–18.10.2026: 45 % erwarten schlechte Folgen für die Gesellschaft, 72 % „moving too fast“, 60 % wollen mehr Kontrolle darüber, wie KI in ihrem Leben eingesetzt wird.
+
+## Clip-Kandidaten (Wortlaut aus Transkripten oder Artikeln, NOCH NICHT am Video geprüft)
+YouTube ist aus dieser Umgebung gesperrt und das vidIQ-Guthaben leer. Zeitmarken, Ton und Ampel müssen vor der Vertonung geprüft werden.
+| ID | Wer | Wortlaut | Quelle | Ampel vorläufig |
+|---|---|---|---|---|
+| C1 | Kevin Kelly, Mitgründer von Wired | „Imagine if I had a magic wand, and I could make the world 1% better. You wouldn't be able to tell.“ | Big Think, bigthink.com/progress/how-we-build-progress-kevin-kelly | gelb, Musik prüfen |
+| C2 | Kevin Kelly | „It's not to dial back the technology. It's not to stop AI. It's to make better AI.“ | wie C1 | gelb, Musik prüfen |
+| C3 | Tekedra Mawakana, Co-Chefin von Waymo | „We don't say whether, we say when, and we plan for them.“ | TechCrunch Disrupt 27.10.2025, youtube.com/watch?v=WXLgzP3gv2k | gelb |
+| C4 | Eliezer Yudkowsky | „If we got unlimited free retries and 50 years to solve everything, it'd be okay.“ | Bankless, Feb. 2023, youtu.be/gA1sNLL6yg4, nach etwa 49:11 | gelb |
+| C5 | Jer Crane, Gründer von PocketOS | „I don't think we fully understand the risks we're dealing with because I thought we were protected.“ | ABC News Interview, 28.4.2026 | rot (TV), nur Zitatkarte; freie Aufnahme suchen |
+
+## Quellen (Links)
+livescience.com, decrypt.co/365897, goodmorningamerica.com (132473181), tomshardware.com (delayed delete), blog.railway.com, neuraltrust.ai/blog/pocketos-railway-agent, vibeincidents.com · tpr.org 2026-05-13, thenextweb.com (waymo-pauses-five-cities), axios.com 2026/09/17, sanantonio.culturemap.com, robotaxireport.com/data/waymo-crash-statistics, thedriverlessdigest.com · techcrunch.com 2026/06/28, thenextweb.com (ford), insurancejournal.com 2026/07/01/875883 · stacker.com (5 things AI tutor study), winssolutions.org · jpl.nasa.gov (viking lander 1), lesswrong.com/posts/fbrz9xhKpEeTKw5zL · unite.ai, tech-insider.org, thehackernews.com 2026/09 · bestlawyers.com/8669, newyorknews.app 2026-12-26 · technode.global (EY) · kk.org/thetechnium/protopia, kevinkelly.substack.com/p/protopia, bigthink.com · forethought.org/research/viatopia · pewresearch.org 2026/12/09
