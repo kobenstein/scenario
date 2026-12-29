@@ -330,3 +330,297 @@ Frame it not as welfare, but as the **American Automation Dividend**—every cit
 * **Chance the full payment starts on January 1, 2030:** **10%.** Passing America’s biggest tax overhaul by mid-2028 and building a national VAT and payment system in two years is an extreme political and operational stretch.
 * **Chance it is still paid in full in 2040 (if it starts):** **35%.** Voters will fiercely defend $2,500 checks, yet without an AI boom closing the $1.1 trillion gap, inflation or debt pressure will likely erode their real value.
 * **The one thing that raises both chances most:** A **fast, visible wave of AI productivity and white-collar layoffs in 2027–2028**—creating both the voter urgency to force passage and the surging business output needed to fund it permanently.
+
+## Runde 4: Antwort auf die Kritik und gemeinsamer Plan mit 2.500 $
+
+Ab 16:20 UTC, Web: höchstens 4 Suchen. Das Modell bekam die drei Schlusspläne aus Runde 3 und die Kritik der anderen.
+
+**Frage**
+
+> Last big round. The file holds your final plan, the final plans of the two other experts (Plan X and Plan Y), and what both of them criticized about your earlier plan.
+>
+> (1) Answer the criticism: for each of the two critics, say where they are right, where they are wrong, and what you change. Be direct. Maximum 150 words together.
+> (2) The joint plan: write the best single plan that all three of you could sign. Take the strongest parts of all three plans. The goal is fixed: the full $2,500 a month for every adult and $750 for every child from January 1, 2030, in today's purchasing power, universal, individual, unconditional, tax-free. A smaller payment is not an option. Try to close the money gap for good. Every tool is allowed, also ones none of you has used yet.
+> (3) The money: one table with cost and all funding sources for 2030, 2035 and 2040, in trillions of today's dollars. State how strongly you assume people and companies react to the taxes, and how much extra growth from AI you assume. Do not change an assumption just to make the numbers fit. Then show the remaining gap twice: once with no extra growth from AI, once with your AI assumption.
+> (4) The honest answer: is the gap closed, yes or no? If not, say exactly what is missing: how many trillion dollars a year, or how many extra points of growth a year, and what would have to happen to get it.
+> (5) The one sentence you want viewers to remember.
+>
+> Maximum 700 words plus the table. Write in plain English that a viewer without economics training understands. Mark your own estimates.
+
+**Antwort**
+
+**(1) Answering the Critics**
+
+**Plan X:** Right that my 15% sales tax pushes up prices and forces roughly $0.6 trillion (E) in extra inflation-linked payouts missing from my table. Wrong to treat the full jump as pure loss, since exempting essentials softens it. **Change:** I drop the sales tax and add a 3.5% price buffer to the budget.
+
+**Plan Y:** Right that federal land and wealth taxes face constitutional hurdles, a three-year amendment is unrealistic, and unproven wealth-fund dividends should not be counted early. Wrong that my final table still relied on $1.56 trillion from those taxes (I had already moved them to backup) and wrong to equate them with court-tested corporate fees. **Change:** I cut federal land and wealth taxes completely and count Citizens’ Fund payouts only after 2030.
+
+---
+
+**(2) The Joint Plan: The American AI Dividend**
+
+Starting **January 1, 2030**, every U.S. resident gets **$2,500/month at age 18+** and **$750/month under 18**—universal, individual, unconditional, tax-free, and indexed to inflation.
+
+- **Two-Step Law & Majority:** A 2027 law builds a unified Citizen Registry, free Postal Service debit accounts, a public household gain-and-loss calculator, and a **one-million-person 2028 test** in AI-hit red and blue regions. By April 2029, a **51-vote budget law** enacts the full dividend without touching Social Security: retirees keep old checks and get topped up by at least **$300/month**.
+- **Automation-Proof Taxes & New Tools:** No sales tax and no 70% income tax. Instead, a **unified 24% tax on all pay and U.S.-sales business cash flow** taxes human wages and AI profits equally and blocks offshore profit-shifting. We fold cash welfare, end deductions and billionaire "buy, borrow, die" loopholes, trim corporate subsidies and Medicare drug overpayments, and add court-tested fees on **carbon, 0.1% Wall Street trading, AI compute and power, and spectrum auctions**.
+- **Citizens’ Wealth Fund:** Corporations worth over $1 billion pay a court-tested **2% yearly corporate-charter share fee** (2030–2044). Shares stay in the Fund; real dividends flow to the budget after 2030.
+- **Prices, Rents & Growth:** Taxes start July 2029 to cool demand and build a cash reserve; the Federal Reserve prints nothing. From 2027, Congress fast-tracks power plants and data centers, ties grants to legalizing apartments, and caps rent hikes at inflation plus 3% for three years (exempting new buildings).
+
+---
+
+**(3) The Money (Own Estimates, marked E)**
+
+**Assumptions:** Because $2,500/month lets some people work fewer hours and higher taxes trim extra work and investment, I assume U.S. output shrinks **6% in 2030** and **12% by 2035–2040** compared with no reform (E), reducing both old and new tax receipts. Without an AI boom, baseline growth is **1.6% a year** (E). My AI scenario adds **0.75 points of extra yearly growth** from 2028 to 2040 (E)—between cautious and bullish economists—raising federal collections by about 35 cents per extra dollar of output.
+
+| Cost / Funding Source ($ Trillions, 2026 Dollars, all E) | 2030 | 2035 | 2040 |
+| :--- | ---: | ---: | ---: |
+| Direct Payments ($2,500 adult / $750 child) | $8.92 | $9.07 | $9.18 |
+| Price Buffer (3.5%) & Running / Anti-Fraud | $0.37 | $0.38 | $0.39 |
+| Lost Existing Federal Taxes (6%→12% output shrinkage) | $0.40 | $0.87 | $0.94 |
+| Interest on New Bridge Debt (No-AI Baseline, 2.5% real) | $0.00 | $0.13 | $0.27 |
+| **Total Cost (No Extra AI Growth)** | **$9.69** | **$10.45** | **$10.78** |
+| 1. Social Security Coordination (keep checks + $300 min raise) | $1.29 | $1.45 | $1.55 |
+| 2. Folded Cash Benefits + Trimmed Subsidies & Drug Overpayments | $0.55 | $0.60 | $0.65 |
+| 3. Ended Deductions, Bottom Brackets & Billionaire Loopholes | $1.55 | $1.57 | $1.70 |
+| 4. Unified 24% Tax on All Pay & U.S.-Sales Business Cash Flow | $4.67 | $4.73 | $5.12 |
+| 5. Citizens’ Wealth Fund Dividends (2% share fee, shares kept) | $0.00 | $0.20 | $0.40 |
+| 6. Carbon, AI-Compute/Spectrum & 0.1% Wall Street Fees | $0.35 | $0.48 | $0.58 |
+| 7. 2029 Early-Collection Cash Reserve Draw | $0.80 | $0.00 | $0.00 |
+| **Total Funding (No Extra AI Growth)** | **$9.21** | **$9.03** | **$10.00** |
+| **Remaining Gap — No Extra AI Growth** | **−$0.48** | **−$1.42** | **−$0.78** |
+| *Extra Revenue & Interest Savings from +0.75%/yr AI Growth* | *+$0.21* | *+$0.72* | *+$1.40* |
+| **Remaining Gap — With +0.75%/yr AI Growth** | **−$0.27** | **−$0.70** | **+$0.62** |
+
+---
+
+**(4) The Honest Answer**
+
+**No—not without real AI growth.** Without an AI boom, the plan runs **$0.48 trillion short in 2030**, **$1.42 trillion in 2035**, and **$0.78 trillion in 2040**, adding roughly $11 trillion in debt (E). Even with **+0.75 points a year** of AI growth, borrowing runs through 2037 (peaking at **$0.70 trillion** in 2035, adding ~$4.4 trillion in bridge debt) before turning into a **$0.62 trillion surplus by 2040** (E).
+
+Closing the gap permanently requires one of two things:
+- **Faster growth:** At least **+0.5 extra points a year** to break even by 2040, or **+1.4 points a year** to erase the 2035 peak (E). That takes fast-tracked power plants and grids, plus AI expanding total output rather than only cutting jobs.
+- **Tougher taxes:** Finding **$0.8 to $1.4 trillion a year** more through a constitutional wealth or land tax, selling Citizens’ Fund shares, or pushing the unified tax above 30% (risking deeper job losses).
+
+---
+
+**(5) The One Sentence to Remember**
+
+We can build the legal, payment, and tax machinery to pay every American $2,500 a month by 2030, but only a real AI productivity boom—not accounting tricks—can pay for it forever.
+
+# Weg B: offene Frage ohne Betrag
+
+Frisches Gespräch ohne die alten Pläne. X und Y sind dieselben Modelle wie oben, ohne Namen.
+
+## B1: Der eigene Plan
+
+Ab etwa 16:38 UTC, Web: höchstens 8 Suchen.
+
+**Vorgabe für alle**
+
+> Today is December 29, 2026. You can search the web. Show your numbers, link your sources and mark your own estimates. Write in plain English, at most 1,000 words plus tables.
+
+**Frage**
+
+> AI could take millions of American jobs in the next 3 to 5 years. Design a basic income that works. By 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last. How you do it is up to you.
+
+**Antwort**
+
+### The American Resilience Dividend (2030 Blueprint)
+
+If AI eliminates millions of jobs by 2030, a workable basic income must solve two hard problems at once: it must pay enough to live with dignity, and it must draw revenue from sources that keep growing even if wages shrink. According to the [Congressional Budget Office (CBO, Feb. 2026)](https://www.cbo.gov/publication/62105), U.S. nominal GDP is projected to reach **$37.39 trillion** in 2030 ([CBO data](https://fiscalclock.com/data/cbo-economic-projections/)), while the [U.S. Census Bureau](https://www2.census.gov/programs-surveys/popproj/tables/2023/2023-summary-tables/np2023-d.xlsx) projects a population of **345.1 million** (**276.0 million adults** and **69.1 million children**).
+
+The design below—an automatic monthly cash floor paired with progressive tax recapture, preserved healthcare, and AI-resilient taxes—balances its budget in 2030 while explicitly accounting for economic trade-offs flagged by researchers and budget analysts.
+
+---
+
+### 1. What Everyone Receives (and Why It Supports Dignity)
+
+The [Department of Health and Human Services (HHS)](https://aspe.hhs.gov/poverty-guidelines) set the 2026 federal poverty line at **$15,960** for one person and **$33,000** for a family of four. Applying CBO’s roughly 2.3% annual inflation forecast yields a projected 2030 poverty line of about **$17,500** for one person and **$36,100** for a family of four **[Estimate]**. Barely hitting the poverty line does not guarantee dignity, especially in high-rent metros.
+
+This plan sets a universal monthly payment starting in 2030 (indexed annually to inflation):
+* **$1,750/month ($21,000/year)** for every adult (18+).
+* **$500/month ($6,000/year)** for every child (under 18), paid to the primary caregiver.
+* **Social Security integration:** Seniors and disabled beneficiaries keep whichever is higher—their Social Security check or $21,000/year—ensuring no retiree loses benefits while lifting lower-benefit seniors to the floor.
+* **Healthcare and housing intact:** Medicare, Medicaid, CHIP, unemployment insurance, and federal housing vouchers remain in place. Cash alone cannot guarantee dignity if one hospital bill or local rent spike wipes it out.
+
+| Household Type | 2030 Basic Income | Est. 2030 Poverty Line **[Estimate]** | Share of Poverty Line **[Estimate]** |
+| :--- | :---: | :---: | :---: |
+| Single adult | $21,000 ($1,750/mo) | $17,500 | 120% |
+| Two adults | $42,000 ($3,500/mo) | $23,700 | 177% |
+| Single parent + 2 children | $33,000 ($2,750/mo) | $29,900 | 110% |
+| Family of 4 (2 adults, 2 children) | $54,000 ($4,500/mo) | $36,100 | 150% |
+
+Evidence from the [OpenResearch guaranteed income study](https://www.openresearchlab.org/findings/key-findings-spending) ([NBER Working Paper 32719](https://www.nber.org/papers/w32719); [*Quarterly Journal of Economics*](https://academic.oup.com/qje/article/141/4/2675/8761769)), which gave 1,000 low-income Americans $1,000/month for three years, shows recipients raised monthly spending by **$310** on average—mostly on food (+$67), rent (+$52), transportation (+$50), and human capital (+$44)—supporting basic stability without wasteful splurging.
+
+---
+
+### 2. How the Math Works in 2030
+
+Sending $21,000 to roughly **208 million** non-Social-Security adults **[Estimate]**, topping up lower-benefit Social Security recipients, paying $6,000 to **69.1 million** children, and funding automated IRS/SSA delivery costs **$4.95 trillion gross** (13.2% of 2030 GDP).
+
+Two mechanisms bring the net new tax requirement down to **$2.73 trillion** (7.3% of 2030 GDP):
+1. **Automatic income-tax recapture:** Everyone gets the full monthly deposit—eliminating means-test paperwork, stigma, and waiting periods after a layoff. At tax time, a **15% phase-out surtax** on adjusted gross income above $45,000 (single) or $80,000 (joint) gradually recaptures the grant from households that still earn high incomes (breaking even around $185,000 for a single filer). That recaptures **$1.92 trillion** **[Estimate]**.
+2. **Consolidating overlapping cash/food programs:** CBO projects **$389 billion** in 2026 mandatory income-security spending, including SNAP ($100B), refundable tax credits like EITC and the Child Tax Credit ($105B), SSI ($67B), and family support/TANF ($37B). Consolidating SNAP, SSI, TANF cash, and refundable EITC/CTC into the larger, unconditional basic income saves about **$300 billion** by 2030 **[Estimate]**.
+
+The remaining **$2.73 trillion** comes from six diversified sources anchored outside ordinary wages—building on revenue baselines from the [CBO/Joint Committee on Taxation (JCT) Budget Options (Dec. 2026)](https://www.cbo.gov/budget-options), [CBO’s 5% VAT analysis](https://www.cbo.gov/budget-options/60961), and [CBO’s 2024 deficit-reduction options](https://www.cbo.gov/system/files/2024-12/60557-budget-options.pdf).
+
+| 2030 Budget Line Item | Annual Amount ($ Billions) | Basis / Source |
+| :--- | :---: | :--- |
+| **OUTLAYS** | | |
+| Adults (18+, excl. Social Security): ~208M × $21,000 | $4,368 | Census 2030 pop. **[Estimate]** |
+| Social Security / SSDI floor top-ups | $140 | Lifts low-benefit recipients to $21k **[Estimate]** |
+| Children (<18): 69.1M × $6,000 | $415 | [Census 2030 projection](https://www2.census.gov/programs-surveys/popproj/tables/2023/2023-summary-tables/np2023-d.xlsx) |
+| Administration (~0.5% automated IRS/SSA) | $25 | **[Estimate]** |
+| **Total Gross Outlays** | **$4,948** | **13.2% of 2030 GDP** |
+| **FUNDING & OFFSETS** | | |
+| Income-tax recapture (15% phase-out above $45k/$80k) | $1,920 | Nets out higher earners **[Estimate]** |
+| Consolidated federal programs (SNAP, SSI, EITC/CTC, TANF) | $300 | Scaled from [CBO 2026 baseline](https://www.cbo.gov/publication/62105) **[Estimate]** |
+| 10% broad-based Value-Added Tax (VAT) | $840 | Scaled from [CBO/JCT 5% VAT](https://www.cbo.gov/budget-options) ($4.4T/10yr) **[Estimate]** |
+| Corporate tax (28% + book min.) & 5% AI compute/rent levy | $540 | Above [CBO $477B 2030 base](https://www.govinfo.gov/content/pkg/CMR-Y10-00199317/pdf/CMR-Y10-00199317.pdf) **[Estimate]** |
+| Capital gains as ordinary income ($250k+) & 0.1% FTT | $480 | Scaled from [CBO/JCT 0.01% FTT](https://www.cbo.gov/system/files/2024-12/60557-budget-options.pdf) ($38B/yr) **[Estimate]** |
+| Top-earner loophole caps & payroll tax cap removal ($250k+) | $490 | Half of cap lift + deduction limits **[Estimate]** |
+| Carbon fee ($50/metric ton, rising 5%/yr) | $180 | Scaled from [CBO/JCT $25/ton](https://www.cbo.gov/system/files/2024-12/60557-budget-options.pdf) ($94B in 2030) **[Estimate]** |
+| Sovereign AI & Equity Fund dividend (5% on ~$4T fund) | $200 | Funded via 1% mega-cap equity levy & royalties **[Estimate]** |
+| **Total Funding** | **$4,950** | **+$2B surplus (Deficit-neutral)** |
+
+---
+
+### 3. Why It Lasts Beyond 2030
+
+* **Wage-proof revenue base:** Over three-quarters of the net new revenue comes from consumption (VAT), corporate and AI profits, capital gains, financial trades, carbon, and public equity ownership. If AI shifts national income from workers to capital owners and tech platforms, the tax base and Sovereign Fund automatically grow alongside it.
+* **Phased launch (2027–2030):** Rather than shocking prices overnight, Congress enacts the taxes and seeds the Sovereign Fund in 2027, starting adult payments at $500/month in 2028, $1,100 in 2029, and $1,750 in 2030.
+* **Rent and solvency guardrails:** Federal housing and transit grants are conditioned on local zoning reforms to expand housing supply, curbing landlord rent capture. An independent Trust Board holds a six-month reserve and triggers automatic, pre-legislated micro-adjustments to the VAT or AI levy if five-year projections fall out of balance.
+
+---
+
+### 4. Trade-Offs and Competing Perspectives
+
+No basic income of this scale is painless, and economists remain divided on its net effects:
+* **Tax burden and growth:** Raising $2.73 trillion in new federal revenue lifts federal taxes from CBO’s projected **17.6% of GDP** in 2030 to **24.9%** (bringing combined federal, state, and local taxes near the OECD average of ~35% **[Estimate]**). Critics argue that higher corporate, capital-gains, and phase-out rates could slow private investment and modestly reduce hours worked.
+* **Inflation risks:** Introducing a 10% VAT raises consumer prices once by roughly 7–8% **[Estimate]**, though the inflation-indexed cash floor leaves low- and middle-income households far ahead. Demand surges could still push up rents if local housing supply lags.
+* **Political durability:** Supporters contend that universal delivery—like Social Security—builds lasting bipartisan constituencies and cushions rapid technological disruption. Skeptics counter that enacting a VAT, carbon fee, and capital-tax overhaul simultaneously faces steep congressional hurdles, and that targeted job retraining or wage subsidies could cost less if AI creates as many jobs as it destroys.
+
+## B2: Kritik und gemeinsamer Plan
+
+Ab etwa 16:50 UTC, Web: höchstens 4 Suchen.
+
+**Frage**
+
+> Two other experts got exactly the same question. The file holds your plan and theirs (Plan X and Plan Y).
+>
+> (1) Check them. For each of the two: the best idea, and the biggest flaw, shown with one number. Recalculate their most important numbers instead of trusting them. Then name the biggest flaw in your own plan. Maximum 200 words together.
+> (2) Now write one joint plan that all three of you could sign. The question stays the same: by 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last. How you do it is up to you. Say who gets how much per month (one adult alone, a couple, a lone parent with one child, a couple with two children), how it reaches people, and how it develops after 2030.
+> (3) The money: one table for 2030 with what is paid out, what comes back, the net cost and every source of money. Then one line each for what happens if 10 million jobs disappear and if AI brings no extra growth. Do not adjust numbers to make them fit. If a gap remains, show it.
+> (4) Who pays more than they get, and from what income?
+> (5) Does it work: yes, no or only if? Name the biggest risk, and your own estimate in percent that the plan could start by 2030 and that it would still pay in full in 2040 if it starts.
+> (6) One sentence viewers should remember.
+>
+> All amounts in 2026 dollars. Maximum 800 words plus tables. Write in plain English that a viewer without economics training understands. Mark your own estimates.
+
+**Antwort**
+
+All amounts are in 2026 dollars (deflated ~10% from 2030 via CBO inflation). Estimates marked `[est.]`.
+
+### (1) Checking All Three Plans
+
+**Plan X.** Best idea: automatic monthly cash with paycheck withholding, a rent-linked solo supplement, and an unemployment emergency switch. Biggest flaw: a **~$350B/year `[est.]`** budget hole. Social Security capped at $1,640/month across ~69M adults saves ~$1.25T, not $1.46T (-$210B), and excluding 12M undocumented residents breaks the “everyone” rule (-$140B net). (Middle-income solo earners also keep 40¢ per extra dollar, not 50–62¢.)
+
+**Plan Y.** Best idea: funding 1M new affordable homes yearly, local cost-of-living adjustments, and zero speculative AI revenue. Biggest flaw: a crushing work penalty. Stacking a 60% clawback on its 15% flat tax, 7.65% payroll tax, and 12% income tax leaves typical workers keeping just **26¢** per extra dollar before state tax—yet it budgets $0 for reduced work and misses retained corporate AI profits.
+
+**My plan.** Biggest flaw: **$1,590/month** is too little for one adult (falling to ~$1,480 after its 10% sales tax), and recalculating its capped 15% phase-out raises ~$1.20T, not $1.75T—a **~$550B/year `[est.]`** hole.
+
+### (2) Joint Plan: The American Living Floor
+
+Every U.S. resident gets automatic monthly cash—no applications, asset tests, or proof of AI job loss. Adults receive **$1,500/month**, children **$550/month**, and adults living or parenting alone get a **$600/month** home supplement tied to county rents (~$350 in cheap areas to ~$1,300 in costly cities, plus modest couple top-ups).
+
+| Household (average-cost area, no other income) | Monthly (2026$) | Yearly (2026$) |
+|---|---:|---:|
+| One adult alone | $2,100 | $25,200 |
+| Couple (two adults) | $3,000 | $36,000 |
+| Lone parent, one child | $2,650 | $31,800 |
+| Couple, two children | $4,100 | $49,200 |
+
+**How it reaches people:** Cash lands monthly in a free Treasury or bank account. Employers withhold **25¢ per dollar earned** until your household’s payment is repaid (never more), leaving workers 45¢–67¢ per extra dollar before state tax. Lose your job, and withholding stops immediately while cash continues. Social Security counts toward the $1,500 base (no check shrinks). Medicare, Medicaid, unemployment insurance, and housing vouchers stay; ~31M uninsured residents get automatic baseline healthcare.
+
+**After 2030:** Laws pass in 2027, payments phase in over 2028–2029 (with an emergency switch triggering full payments next month if unemployment jumps 1 point), and full amounts begin in 2030. Payments then rise with local living costs plus half of real per-person economic growth. Federal funding builds ~1M affordable homes yearly tied to zoning reform so landlords cannot eat the floor. A public equity fund collects 1% new shares yearly from large corporations for ten years—reaching **~$0.30T/year `[est.]`** by 2037—while an independent actuary adjusts the sales tax and top contribution up to 1 point yearly.
+
+### (3) The Money (2030 Budget in 2026 Dollars)
+
+| 2030 Budget Line (real GDP = $34.0T) | $ Trillions | Basis |
+|---|---:|---|
+| **Paid Out** | | |
+| Adults (276.0M × $18,000) | 4.97 | Census 2030 projection |
+| Children (69.1M × $6,600) | 0.46 | Census 2030 projection |
+| Solo & lone-parent home supplements (~53M × $7,200) | 0.38 | `[est.]` |
+| **Gross cash payments** | **5.81** | |
+| **What Comes Back** | | |
+| Already covered by Social Security checks | -1.17 | Capped at $1,500/mo `[est.]` |
+| 25% paycheck give-back up to repayment | -2.51 | `[est.]` |
+| **Net cash payments** | **2.13** | 6.3% of real GDP |
+| **Other Program Costs** | | |
+| Baseline healthcare for ~31M uninsured | 0.20 | ~$6,500 each `[est.]` |
+| Cushion for fewer work hours (~5% drop) | 0.17 | `[est.]` |
+| High-rent couple top-ups, disability extras & delivery | 0.10 | `[est.]` |
+| Affordable housing construction (~1M homes/yr) | 0.09 | `[est.]` |
+| **Total Net Cost** | **2.69** | **7.9% of real GDP** |
+| **Funding Sources** | | |
+| 12% contribution on income above repayment point | 0.77 | Wages & capital `[est.]` |
+| 12% national sales tax (VAT; groceries, rent, healthcare exempt) | 0.51 | Scaled from CBO `[est.]` |
+| Replaced programs (SNAP, SSI, TANF, EITC, Child Tax Credit) | 0.40 | CBO 2026 baseline `[est.]` |
+| Close tax loopholes (deductions, gains at death, pass-throughs) | 0.25 | CBO options, overlap-cut `[est.]` |
+| Carbon fee ($45/ton) + 0.1% stock-trade tax | 0.21 | Scaled from CBO `[est.]` |
+| Corporate tax from 21% to 28% + foreign-profit rules | 0.16 | Scaled from CBO/JCT `[est.]` |
+| Public Equity Fund (2030 initial dividend) | 0.06 | 3 yrs of 1% shares `[est.]` |
+| **Total Funding** | **2.36** | **6.9% of real GDP** |
+| **Remaining 2030 Gap** | **-0.33** | **1.0% of real GDP `[est.]`** |
+
+An honest **-$0.33T `[est.]`** gap remains in 2030 (leaving Social Security’s payroll-tax cap untouched for its own shortfall). It narrows as the equity fund matures, or requires 2028–2029 pre-funding plus ~1–2 points on the sales tax and contribution.
+
+- **If 10 million jobs disappear:** The gap widens by **~$0.20T `[est.]`** (to -$0.53T) if AI profits stay taxed domestically—or **~$0.35T `[est.]`** across the federal budget if profits move offshore—triggering reserves and 1-point yearly rate adjustments.
+- **If AI brings no extra growth:** The 2030 gap stays **-$0.33T `[est.]`** (this budget assumes zero AI windfall), payments track inflation without real raises, and the equity fund grows slower (~$0.20T/year by 2037 `[est.]`).
+
+### (4) Who Pays More Than They Get?
+
+Counting the 25% give-back, the 12% sales tax (~4.5% of income after exemptions), and the replaced Child Tax Credit, the **top 35–40% of households `[est.]`** pay more than they get, while **60–65% `[est.]`** gain. Households become net payers around **$85,000** (single adult), **$122,000** (couple), **$101,000** (lone parent, one child), and **$153,000** (couple, two children) `[est.]`. Large corporations, wealthy investors, major polluters, and stock traders also pay more.
+
+### (5) Does It Work?
+
+**Only if** Congress passes both payment rails and taxes before layoffs hit, enforces housing construction, and lets automatic rate rules close the -$0.33T gap instead of cutting checks. **Biggest risk:** political paralysis—passing ~7% of GDP in new taxes while unemployment looks normal—plus local housing blockades letting landlords capture the cash in higher rents. **My odds:** **15% `[est.]`** it starts in full by 2030 (Congress rarely raises taxes preemptively); if it starts, **60% `[est.]`** it still pays in full in 2040, backed by universal voter support, the maturing equity fund, and automatic rate rules.
+
+### (6) One Sentence to Remember
+
+A basic income you can actually live on isn’t free—it takes honest taxes on spending and high incomes, millions of new homes, and a payment switch built before the AI layoffs arrive.
+
+## B3: Abstimmung
+
+Ab 17:03 UTC, ohne Web.
+
+**Frage**
+
+> All three of you have now written a joint plan. They are close, but not the same. The file holds yours and the other two (Plan X and Plan Y). The question has not changed: by 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last.
+>
+> (1) The vote: you may not choose your own plan. Which of the other two would you sign, and which one change do you insist on?
+> (2) Settle the open points, one line each, with one reason: the monthly payment for one adult alone, a couple, a lone parent with one child and a couple with two children; how much of each earned dollar is given back, and whether that ever stops; the two most important taxes besides that.
+> (3) Does the plan you would sign really balance? Say yes or no, give the gap in trillions of dollars a year after your own check, and name the number you trust least.
+> (4) What would you never sign, even if the other two outvoted you?
+> (5) Say to an American who is afraid of losing their job to AI, in at most two sentences, what this plan would mean for them.
+>
+> Amounts in 2026 dollars. Maximum 350 words. Plain English. Mark your own estimates.
+
+**Antwort**
+
+**(1) Vote:** I sign **Plan X**. Plan Y’s permanent 33% surtax on top of current income taxes pushes top federal rates past 70%, risking severe tax flight. **One change I insist on:** exempt groceries and healthcare from Plan X’s sales tax and lift the rate on other spending to 12%, so retirees and poorer families aren’t taxed on food and medicine.
+
+**(2) Open points (2026 dollars):**
+- **One adult alone:** $2,300 a month—covers a studio, food, and basics in an average area.
+- **Couple:** $3,400 a month—reflects shared rent while supporting both adults.
+- **Lone parent, one child:** $3,000 a month—pairs solo housing with $700 for child costs.
+- **Couple, two children:** $4,800 a month—keeps larger families well above poverty (1.7×).
+- **Give-back:** 33¢ per earned dollar, stopping once repaid (3× payout)—protects work incentives.
+- **Two other main taxes:** A 12% national sales tax (exempting groceries, rent, healthcare) plus a 12% contribution above repayment—broad bases that spare essentials.
+
+**(3) Does Plan X balance?** **No.** As written, its real 2030 gap is **-$0.45 trillion a year [est.]** (not -$0.07 trillion), after adjusting its 2030-dollar sales tax to 2026 dollars (-$0.07 trillion [est.]), fixing the adult count (-$0.04 trillion [est.]), and trimming its Social Security offset (-$0.27 trillion [est.]). My exemption adds ~$0.20 trillion a year [est.], covered by automatic rate rises. **Least trusted number:** the -$1.52 trillion Social Security offset, assuming ~85% [est.] of Social Security cancels floor checks despite shared-home couples and benefits above the cap.
+
+**(4) Never sign:** A permanent 33% surtax stacked onto current income taxes, or any floor relying on unproven AI windfalls without new housing—rates above 70% wreck revenue, and scarce housing hands cash to landlords.
+
+**(5) To an American afraid of AI:** If AI takes your job tomorrow, $2,300 a month—more for a family—is already in your account, paycheck withholding stops immediately, and no form asks why you were laid off. Your rent, food, and healthcare stay covered while you retrain or build what comes next.
