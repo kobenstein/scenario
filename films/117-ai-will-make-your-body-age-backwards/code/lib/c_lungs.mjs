@@ -26,9 +26,9 @@ const FILM = [430, 58, 860, 790];
 export const LAMP = [860, 452, 372];
 /** on 0..1 = the picture lights up · fog 0..1 = the lower part clouds over */
 export function xray(c, t, { lit, fog, bow }) {
-  ground(c, 'xray room', (x, y) => 0.05 + 0.34 * near(x, y, 860, 460, 760, 0.8, 1.6), [[0, '#050a22'], [0.4, '#0f2348'], [0.8, '#23507a'], [1, '#5a93a8']]);
+  ground(c, 'xray room', (x, y) => 0.1 + 0.56 * near(x, y, 900, 460, 860, 0.8, 1.6), [[0, '#050a22'], [0.4, '#0f2348'], [0.8, '#23507a'], [1, '#5a93a8']]);
   const [x, y, w, h] = FILM;
-  halo(c, 860, 460, 900, '#bfe4e0', 0.3 * lit, { grain: 0.4 });
+  halo(c, 900, 460, 1000, '#bfe4e0', 0.46 * lit, { grain: 0.4 });
   form(c, box(x - 40, y - 34, w + 80, h + 68), '#0a1534', rim(box(x - 40, y - 34, w + 80, h + 68), '#3f6f92', 6, 0.7));
   const film = art('c xray film', w, h, (q) => {
     q.translate(-x, -y);
@@ -84,15 +84,15 @@ export function xray(c, t, { lit, fog, bow }) {
   }
   // the doctor, only an outline against the light
   const lean = 0.34 + 0.12 * bow;
-  personS(c, 1690, 1330, 1240, { t, look: flatLook('#050a24'), flip: true, bow: lean, nod: -0.35, arms: 'desk' });
+  for (const [dx, dy, tone] of [[-9, -5, '#8fd4d2'], [0, 0, '#050a24']]) personS(c, 1690 + dx, 1330 + dy, 1240, { t, look: flatLook(tone), flip: true, bow: lean, nod: -0.35, arms: 'desk' });
 }
 
 // ── sails ──
 const MAST = 960;
 const SAIL = { y: 452, k: 4.05 };
 export const sailOutline = (side, wide = 1) => lungOutline(MAST + side * 20, SAIL.y, SAIL.k, side, wide);
-/** breath −1..1 · stiff 0..1 = how high the leather has come from below */
-export function sails(c, t, { breath, stiff, only = null }) {
+/** sea −1..1 = how the boat lies on the waves: it rises, sinks and leans · breath −1..1 · stiff 0..1 = how high the leather has come from below */
+export function sails(c, t, { breath, stiff, only = null, cloth = true, sea = 0 }) {
   if (!only) {
     ground(c, 'sail night', (x, y) => 0.08 + 0.55 * near(x, y, 620, 430, 760, 0.8, 1.5), [[0, '#04101f'], [0.35, '#0b2c44'], [0.7, '#1f6274'], [1, '#8cc4b4']]);
     c.drawImage(art('c sail sea', W + 240, 340, (q) => {
@@ -100,6 +100,12 @@ export function sails(c, t, { breath, stiff, only = null }) {
       body(q, smooth([...line, [2160, 340, 1], [0, 340, 1]]), '#072032', fade(760, 40, 760, 260, '#3c8a90', 0.75), rim(open(line), '#b4e0cc', 5, 0.7, { open: true }));
       for (let i = 0; i < 26; i++) form(q, (p) => p.ellipse(420 + ((i * 197) % 1300), 84 + (i % 7) * 30, 70 + (i % 5) * 26, 3.4, 0, 0, 7), 'rgba(178,226,206,.32)');
     }), -120, 830, W + 240, 340);
+  }
+  c.save();
+  c.translate(MAST, 940 + 13 * Math.abs(sea) - 7 * sea);
+  c.rotate(0.034 * sea);
+  c.translate(-MAST, -940);
+  if (!only) {
     const hull = [[600, 868], [700, 884], [960, 890], [1230, 882], [1400, 846], [1330, 940], [1210, 1010], [720, 1010], [630, 950]];
     body(c, smooth(hull), '#26162e', fade(560, 860, 900, 980, '#b9743c', 0.75), fade(1420, 1000, 1000, 900, '#0a0a24', 0.8), rim(open(hull.slice(0, 5)), '#ffd79a', 7, 0.85, { open: true }));
   }
@@ -109,13 +115,25 @@ export function sails(c, t, { breath, stiff, only = null }) {
   for (const side of [-1, 1]) for (const [a, b] of [[[MAST, 40], [MAST + side * 408, 640]], [[MAST, 60], [MAST + side * 330, 868]]]) { c.globalAlpha = only ? 0 : 0.7; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); }
   c.globalAlpha = 1;
   const still = (y) => clamp((y - (900 - 760 * stiff)) / 130 + 0.35 * stiff); // 1 = this height does not move any more
-  for (const side of [-1, 1]) {
+  if (cloth) for (const side of [-1, 1]) {
     const swell = (point) => { const [px, py] = point; const move = breath * (1 - still(py)); const out = Math.abs(px - MAST) / 420; return [px + side * 26 * move * out, py - 10 * move * out]; };
     const outline = sailOutline(side).map(swell);
     sail(c, outline, side, breath, stiff);
   }
   const mast = limb([[MAST, 890], [MAST, 460], [MAST, 16]], [16, 13, 8]);
   body(c, mast, '#4a2c3c', fade(MAST - 18, 0, MAST + 4, 0, '#ffd08a', 0.9), fade(MAST + 18, 0, MAST, 0, '#1c1030', 0.8));
+  c.restore();
+  if (!only) waves(c, t);
+}
+/** Two rows of waves run past in front of the bow */
+function waves(c, t) {
+  for (const [k, y, speed, tone, crest] of [[0, 966, 74, '#0b3247', '#7fc4b8'], [1, 1010, 150, '#06202f', '#b4e0cc']]) {
+    const long = 480 + 160 * k; // px from crest to crest
+    c.drawImage(art(`c sail wave ${k}`, W + 960, 240, (q) => {
+      const line = Array.from({ length: Math.ceil((W + 960) / 20) + 1 }, (_, i) => { const u = ((i * 20) % long) / long; return [i * 20, 62 - (26 + 10 * k) * (1 - Math.abs(Math.sin(Math.PI * u))) ** 1.5]; });
+      body(q, [...line, [W + 960, 240], [0, 240]], tone, fade(1100, 30, 1100, 190, '#3c8a90', 0.45), rim(open(line), crest, 7, 0.75, { open: true }));
+    }, 1), -160 - ((t * speed) % long), y - 30 + 6 * Math.sin(t * 1.7 + k * 2), W + 960, 240);
+  }
 }
 function sail(c, outline, side, breath, stiff) {
   const light = side < 0;

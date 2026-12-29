@@ -108,7 +108,7 @@ export function candle(ctx, x, y, h, {
   const outline = [...left, ...right.toReversed(), ...side3];
   const depth = Math.max(h * 0.34, half * 1.4);
   body(ctx, (c) => blob(c, outline, { k: 0.4 }), base,
-    fade(0, 0, 0, top + depth, dark, 0.95), // it glows only near the flame
+    fade(0, 0, 0, Math.min(top + depth, -h * 0.04), dark, 0.95), // it glows only near the flame
     fade(half * 1.05, 0, -half * 0.35, 0, dark, 0.75),
     rim(open(left), bright, half * 0.3, 0.7 * (0.3 + 0.7 * warm), { open: true }),
     fade(0, top - half * 0.2, 0, top + depth * 0.7, bright, 0.95 * lit),

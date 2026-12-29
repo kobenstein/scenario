@@ -1,5 +1,5 @@
 // Station C, what the clocks say: six candles over one tube of blood, two of them after four weeks, the same two very small in a hall, and the question beside a tall flame.
-import { art, blob, circlePts, clamp, dress, form, halo, mix, mixHex, P, personF, personS, prng, q4, s2, type, W, H } from '../../../../bausatz/index.mjs';
+import { art, blob, circlePts, clamp, dress, form, halo, lin, mix, mixHex, P, personF, personS, prng, q4, s2, soft, type, W, H } from '../../../../bausatz/index.mjs';
 import { ageAt, body, candle, fade, rim } from './signs.mjs';
 import { box, clipTo, faded, ground, near } from './c_kit.mjs';
 import { small } from './c_props.mjs';
@@ -10,7 +10,7 @@ const smooth = (points) => (c) => blob(c, points);
 export const FOOT = 742;
 export const SIX = [214, 494, 774, 1054, 1406, 1706].map((x, i) => ({ x, h: i < 4 ? 610 : [560, 580][i - 4], build: ['round', 'round', 'round', 'round', 'square', 'twist'][i] }));
 /** blood 0..1 = how far it has run · lit = [0..1 × 6] · same 0..1 = the four rise · odd = height the two others flicker · band 0..1 = the sign of the four */
-export function sixClocks(c, t, { blood, lit, same, odd, band }) {
+export function sixClocks(c, t, { blood, lit, same, odd, band, candles = () => 1 }) {
   ground(c, 'clock wall', (x, y) => 0.1 + 0.5 * near(x, y, 640, 420, 760, 0.6, 1.6) + 0.2 * near(x, y, 1560, 420, 420), [[0, '#040d20'], [0.35, '#0b2744'], [0.7, '#27566e'], [1, '#a88a6a']]);
   c.drawImage(art('c clock table', W + 240, 420, (q) => {
     form(q, box(0, 20, W + 240, 400), '#081c34', fade(760, 10, 760, 260, '#7a6a5c', 0.75), fade(2160, 0, 1500, 60, '#040c1c', 0.7));
@@ -36,9 +36,10 @@ export function sixClocks(c, t, { blood, lit, same, odd, band }) {
     const base = four ? '#8a5a34' : '#3a5a78';
     body(c, socket, base, fade(x - 100, 0, x + 10, 0, four ? '#ffdf9c' : '#a9ccd8', 0.7), fade(x + 100, 0, x, 0, '#10203c', 0.7), rim(socket, four ? '#ffe9b4' : '#cfe8ec', 5, 0.7));
     form(c, circlePts(x, FOOT + 52, 17, 30), mixHex('#0c2440', P.g1, Math.round(reached * 6) / 6), rim(circlePts(x, FOOT + 52, 17, 30), '#fff0c4', 4, 0.6));
-    const age = four ? mix(62, 56, same) + [0, 1.6, -1.2, 0.8][i] : [50, 58][i - 4] + odd[i - 4];
+    const age = four ? mix(61, 58, same) + [0, 1.6, -1.2, 0.8][i] : [50, 58][i - 4] + odd[i - 4];
+    if (four) halo(c, x, FOOT + 10 - h * ageAt(age) - 40, 230, P.g1, 0.75 * Math.sin(Math.PI * same) ** 0.7, { grain: 0.3 }); // three years are not much height, so all four flare up as they climb
     const up = mix(0, 1, s2(lit[i]));
-    candle(c, x, FOOT + 10, h, { t: t + i * 1.7, age, wide: four ? 0.17 : 0.2, lit: up, tone: 0.35 + 0.65 * up, run: 0.55, build, band: four ? 1 : 0, side: 1, gap: 0.03, mark: Math.round(age), flameSize: 0.16, puddle: 0.5 });
+    if (candles(i) > 0) candle(c, x, FOOT + 10, h, { t: t + i * 1.7, age, wide: four ? 0.17 : 0.2, lit: up, tone: 0.35 + 0.65 * up, run: 0.55, build, band: four ? candles(i) : 0, side: 1, gap: 0.03, mark: Math.round(age), flameSize: 0.16, puddle: 0.5 });
   });
   if (band > 0) {
     const a = s2(band * 1.4);
@@ -49,7 +50,7 @@ export function sixClocks(c, t, { blood, lit, same, odd, band }) {
 }
 
 // ── two of them, and a month ──
-const MOON = [960, 392];
+const MOON = [960, 290];
 export const PAIR = [{ x: 470, age: 57 }, { x: 1450, age: 60 }];
 export const PAIR_FOOT = 800;
 export const PAIR_H = 700;
@@ -71,13 +72,31 @@ function moon(c, x, y, r, phase) {
     c.restore();
   }
 }
-/** month 0..1 = one round of the moon · apart 0..1 = the flames stand three marks apart · strokes = [0..1 × 3] · labels, text, source 0..1 */
-export function twoClocks(c, t, { month, apart, strokes, labels, text, source }) {
+const cloud = () => soft('c month cloud', 900, 170, (q) => { for (const [x, y, rx, ry] of [[250, 100, 210, 26], [430, 72, 190, 34], [610, 96, 230, 24]]) form(q, (p) => p.ellipse(x, y, rx, ry, 0, 0, 7), 'rgba(150,196,204,.5)', fade(500, 20, 480, 120, '#e6efe4', 0.5)); }, 14);
+/** sky 0..1 = how far it has turned, trail 0..1 = how fast it does · month 0..1 = one round of the moon · apart 0..1 = the flames stand three marks apart · strokes = [0..1 × 3] · labels, text, source 0..1 */
+export function twoClocks(c, t, { sky = 0, trail = 0, month, apart, strokes, labels, text, source, pair = 1 }) {
   ground(c, 'month sky', (x, y) => 0.08 + 0.42 * near(x, y, MOON[0], MOON[1], 620, 0.9, 1.5) + 0.12 * clamp((y - 500) / 500), [[0, '#040b1e'], [0.4, '#0d2d4c'], [0.8, '#2c6a80'], [1, '#7ab0ae']]);
-  const random = prng(12);
-  for (let i = 0; i < 120; i++) { const [x, y, r] = [random() * W, random() * 720, 0.9 + random() * 2.1]; c.globalAlpha = 0.3 + 0.5 * Math.abs(Math.sin(t * 0.8 + i * 1.3)); form(c, circlePts(x, y, r, 8), '#dcecec'); }
-  c.globalAlpha = 1;
-  moon(c, ...MOON, 214, month);
+  const random = prng(12); // four weeks in fast motion: the whole sky turns, every star draws its trail
+  const turned = 0.9 * sky;
+  c.save();
+  c.lineCap = 'round';
+  c.strokeStyle = '#dcecec';
+  for (let i = 0; i < 170; i++) {
+    const [far, a0, r] = [420 + random() * 1250, random() * 2 * Math.PI, 0.9 + random() * 2.1];
+    const a = a0 + turned;
+    if (Math.sin(a) > -0.2) continue;
+    c.globalAlpha = 0.3 + 0.5 * Math.abs(Math.sin(t * 0.8 + i * 1.3));
+    c.lineWidth = 2 * r;
+    c.beginPath();
+    c.arc(960, 1240, far, a - 0.004 - 0.11 * trail, a);
+    c.stroke();
+  }
+  c.restore();
+  moon(c, ...MOON, 158, month); // it stays above the heights of the two candles
+  for (const [k, y, size] of [[0, 360, 1], [1, 214, 0.72]]) { // thin clouds before it
+    const x = ((k * 1500 + 5200 * size * sky + t * 40) % 3000) - 900;
+    c.drawImage(cloud(), x, y - 80 * size, 900 * size, 170 * size);
+  }
   c.drawImage(art('c month ledge', W + 240, 360, (q) => {
     const line = [[0, 40], [420, 22], [1080, 34], [1700, 18], [2160, 40]];
     body(q, smooth([...line, [2160, 360, 1], [0, 360, 1]]), '#071a30', fade(600, 20, 600, 170, '#a8845c', 0.55), fade(1560, 20, 1560, 170, '#8a7a5c', 0.5), rim((p) => blob(p, line, { close: false }), '#e0c89a', 6, 0.7, { open: true }));
@@ -85,21 +104,24 @@ export function twoClocks(c, t, { month, apart, strokes, labels, text, source })
   const ages = [mix(60, PAIR[0].age, apart), 60];
   PAIR.forEach(({ x }, i) => {
     halo(c, x, 420, 420, '#e8a04c', 0.4, { grain: 0.35 });
-    candle(c, x, PAIR_FOOT + 12, PAIR_H, { t: t + i * 2.2, age: ages[i], wide: 0.19, lit: 1, run: i ? 0.8 : 0.4, band: 1, side: i ? -1 : 1, gap: 0.03, mark: Math.round(ages[i]), flameSize: 0.15, puddle: 0.6 });
+    if (pair > 0) faded(c, 2 * pair, (q) => candle(q, x, PAIR_FOOT + 12, PAIR_H, { t: t + i * 2.2, age: ages[i], wide: 0.19, lit: 1, run: i ? 0.8 : 0.4, band: pair, side: i ? -1 : 1, gap: 0.03, mark: Math.round(ages[i]), flameSize: 0.15, puddle: 0.6 }));
     const a = s2(labels[i]);
     if (a > 0) type(c, ['LARGEST SINGLE DOSE', 'DUMMY PILL'][i], x, 866 + 12 * (1 - a), { size: 34, font: 'sans', weight: 700, sp: 4, align: 'center', color: P.cream, a });
   });
-  // three marks between the two heights, over the moon
+  // the three years at their true height, from scale to scale
   const top = (age) => PAIR_FOOT + 12 - PAIR_H * ageAt(age);
+  const [low, high] = [top(60), top(57)];
+  const base = 514 * q4(clamp(strokes[0] * 1.4));
+  if (base > 0) form(c, box(1206 - base, low - 1.5, base, 3), '#cfe4e0');
   strokes.forEach((u, i) => {
     if (u <= 0) return;
-    const y = mix(top(60), top(57), (i + 0.5) / 3) + (1 - i) * 34;
-    const half = 132 * q4(u);
-    form(c, box(960 - half - 7, y - 15, 2 * half + 14, 30), `rgba(9,30,54,${0.85 * q4(u)})`);
-    form(c, box(960 - half, y - 8, 2 * half, 16), P.g2, fade(0, y - 10, 0, y + 6, '#fff4cc', 0.8), rim(box(960 - half, y - 8, 2 * half, 16), '#6a3c24', 3, 0.6));
+    const y = mix(low, high, (i + 1) / 3);
+    const long = 514 * q4(u);
+    halo(c, 1206 - long / 2, y, long * 0.6, P.g2, 0.16 * u, { flat: 0.12 });
+    form(c, box(1206 - long, y - 3.4, long, 6.8), P.g2, fade(692, 0, 900, 0, '#fff4cc', 0.9));
   });
-  if (text > 0) type(c, 'around 3 years', 960, 716, { size: 84, align: 'center', color: P.g0, a: s2(text) });
-  if (source > 0) small(c, 'NATURE BIOTECHNOLOGY 2026', 960, 84, { size: 26, sp: 1.6, align: 'center', a: s2(source) });
+  if (text > 0) type(c, 'around 3 years', 960, 662, { size: 84, align: 'center', color: P.g0, a: s2(text) });
+  if (source > 0) small(c, 'NATURE BIOTECHNOLOGY 2026', 960, 112, { size: 26, sp: 1.6, align: 'center', a: s2(source) });
 }
 
 // ── the hall ──
@@ -108,10 +130,10 @@ const ASIDE = [[226, 800], [1694, 800]];
 /** far = the camera draws back · aside 0..1 light on the two others, odd = their flicker · people 0..1 · lids 0..1 = closed · month = phase of the moon */
 export const HALL = { feet: NEAR2, h: 150 };
 export function hall(c, t, { aside, odd, people, month, lone = 1 }) {
-  ground(c, 'hall dark', (x, y) => 0.06 + 0.3 * near(x, y, 960, 260, 360, 1.2, 1.6) + 0.26 * near(x, y, 960, 850, 420, 0.36, 1.4), [[0, '#030816'], [0.4, '#0a203a'], [0.8, '#245068'], [1, '#6a8a8a']]);
+  ground(c, 'hall dark', (x, y) => 0.06 + 0.3 * near(x, y, 960, 260, 360, 1.2, 1.6) + 0.26 * near(x, y, 960, 850, 420, 0.36, 1.4), [[0, '#071428'], [0.4, '#143452'], [0.8, '#357088'], [1, '#8fb4ae']]);
   c.drawImage(art('c hall', W + 240, H + 200, (q) => {
     q.translate(120, 60);
-    form(q, [[-140, 1160], [470, 690], [1450, 690], [2060, 1160]], '#081c32', fade(960, 860, 300, 1000, '#050f20', 0.7), fade(960, 850, 1620, 1000, '#050f20', 0.7));
+    form(q, [[-140, 1160], [470, 690], [1450, 690], [2060, 1160]], '#0e2e4a', fade(960, 860, 300, 1000, '#071a30', 0.7), fade(960, 850, 1620, 1000, '#071a30', 0.7));
     for (let i = -7; i <= 7; i++) { q.strokeStyle = '#1a3c56'; q.globalAlpha = 0.5; q.lineWidth = 3; q.beginPath(); q.moveTo(960 + i * 66, 690); q.lineTo(960 + i * 260, 1160); q.stroke(); }
     for (const y of [720, 766, 836, 950]) { q.beginPath(); q.moveTo(-140, y); q.lineTo(2060, y); q.stroke(); }
     q.globalAlpha = 1;
@@ -134,7 +156,24 @@ export function hall(c, t, { aside, odd, people, month, lone = 1 }) {
   c.restore();
   form(c, box(955, 44, 10, 556), '#0a1c34');
   for (const y of [210, 340, 470]) form(c, box(792, y - 4, 336, 8), '#0a1c34');
-  form(c, [[840, 700], [1080, 700], [1290, 1000], [660, 1000]], null, fade(960, 690, 960, 990, '#3f7f90', 0.32));
+  form(c, [[840, 700], [1080, 700], [1290, 1000], [660, 1000]], null, fade(960, 690, 960, 1010, '#a9dcd4', 0.62)); // the moon lies on the floor and stands as a beam in the dust
+  c.save();
+  c.globalCompositeOperation = 'screen';
+  form(c, [[790, 210], [1130, 210], [1300, 990], [640, 990]], null, fade(960, 180, 960, 980, '#2f6f86', 0.6));
+  c.restore();
+  c.save(); // dust that rises through the beam
+  const random = prng(21);
+  c.fillStyle = '#dff2ea';
+  for (let i = 0; i < 90; i++) {
+    const [u, start, speed, r] = [random(), random(), 16 + random() * 34, 1.2 + random() * 2.6];
+    const y = 960 - ((start * 760 + t * speed) % 760);
+    const half = mix(170, 330, (y - 210) / 780);
+    c.globalAlpha = 0.6 * Math.sin((Math.PI * (960 - y)) / 760) * (0.5 + 0.5 * Math.sin(t * 1.3 + i));
+    c.beginPath();
+    c.arc(960 + (u * 2 - 1) * half + 14 * Math.sin(t * 0.7 + i), y, r, 0, 7);
+    c.fill();
+  }
+  c.restore();
   ASIDE.forEach(([x, y], i) => {
     halo(c, x, y - 170, 250, '#d8984c', 0.42 * aside, { grain: 0.35 });
     halo(c, x, y + 4, 230, '#d8984c', 0.4 * aside, { flat: 0.2 });
@@ -154,14 +193,14 @@ function ring10(c, t, x, y, share, k, front) {
   for (let i = 0; i < 10; i++) {
     const a = (i / 10) * 2 * Math.PI + 0.31 + k * 0.2;
     if (Math.sin(a) > 0 !== front) continue;
-    const come = q4(clamp(share * 1.5 - 0.05 * ((i * 3) % 10)));
+    const come = s2(clamp(share * 1.3 - 0.03 * ((i * 3) % 10)));
     if (come <= 0) continue;
-    const reach = mix(1.55, 1, come);
+    const reach = mix(2.9, 1, come); // they come walking out of the dark
     const [px, py] = [x + 142 * reach * Math.cos(a), y + 6 + 54 * reach * Math.sin(a)];
     const size = 96 * (1 + 0.16 * Math.sin(a));
-    faded(c, s2(come * 1.6), (q) => {
+    faded(c, s2(come * 2.6), (q) => {
       form(q, (p) => p.ellipse(px + 16 * Math.cos(a), py + 6 * Math.sin(a), 24, 6, 0, 0, 7), 'rgba(2,8,20,.6)');
-      personF(q, px, py, size, { t: t + i, look: COATS[(i + k * 2) % 6], back: front ? 1 : 0, turn: front ? 0 : -0.6 * Math.cos(a), l: Math.cos(a) > 0.2 ? 1 : 0.1, r: Math.cos(a) < -0.2 ? 1 : 0.1, hair: ['short', 'bob', 'bun', 'short', 'curl', 'bob'][(i + k) % 6] });
+      personF(q, px, py, size, { t: t + i, ph: (142 * 1.9 * come) / (0.6 * 96), amp: 1 - s2(lin(0.8, 1, come)), look: COATS[(i + k * 2) % 6], back: front ? 1 : 0, turn: front ? 0 : -0.6 * Math.cos(a), l: Math.cos(a) > 0.2 ? 1 : 0.1, r: Math.cos(a) < -0.2 ? 1 : 0.1, hair: ['short', 'bob', 'bun', 'short', 'curl', 'bob'][(i + k) % 6] });
     });
   }
 }
@@ -182,15 +221,19 @@ export const TALLONE = { x: 560, foot: 872, h: 745 };
 const OLD = dress('plum', 'light', { hair: '#dcd6ea' });
 /** sign = [0..1, 0..1] the two bars · tip = angle of the sign · person 0..1 = has come beside it · fall 0..1 for the way on */
 export const BARS = [[968, 436], [968, 506]];
-export function question(c, t, { sign, tip, person, fall = 0, age }) {
+export function question(c, t, { sign, tip, person, fall = 0, age, flame = 1 }) {
   ground(c, 'question wall', (x, y) => 0.1 + 0.66 * near(x, y, TALLONE.x, 330, 640, 0.95, 1.4), [[0, '#040c1e'], [0.35, '#0d2c48'], [0.65, '#3a5f74'], [1, '#f0c078']]);
   c.drawImage(art('c question floor', W + 240, 260, (q) => { form(q, box(0, 0, W + 240, 260), '#071a30', fade(680, 0, 680, 190, '#c08a58', 0.75), fade(2160, 0, 1300, 60, '#040c1c', 0.8)); }), -120, 858, W + 240, 260);
   const { x, foot, h } = TALLONE;
-  candle(c, x, foot + 14, h, { t, age, wide: 0.19, lit: 1, run: 0.4, band: 1, side: -1, gap: 0.03, mark: Math.round(age), flameSize: 0.14, puddle: 0.7 });
+  if (flame > 0) faded(c, 2 * flame, (q) => candle(q, x, foot + 14, h, { t, age, wide: 0.19, lit: 1, run: 0.4, band: flame, side: -1, gap: 0.03, mark: Math.round(age), flameSize: 0.14, puddle: 0.7 }));
   // the same person as before, still bent, with a long shadow
   const px = mix(1660, 1400, q4(person));
   form(c, [[px - 70, foot + 26], [px + 40, foot + 20], [2100, foot + 110], [2100, foot + 200]], 'rgba(2,8,20,.6)');
-  personS(c, px, foot + 40, 600, { t, look: OLD, flip: true, bow: 0.4, dip: 26, nod: -0.1, arms: 'down', l: 0.05, r: 1, shade: 0.7, ph: (1660 - px) / 340, amp: person > 0 && person < 1 ? 0.6 * Math.sin(Math.PI * person) : 0, front: 1 });
+  const step = 0.3 + 0.35 * Math.sin(Math.PI * person);
+  const tip2 = px - 186 - 26 * Math.cos((1400 - px) / 24);
+  c.lineCap = 'round'; // bent, but safe on three points: two feet apart and a stick
+  for (const [width, colour, dx] of [[17, '#2a1836', 0], [8, '#e9b468', -3]]) { c.strokeStyle = colour; c.lineWidth = width; c.beginPath(); c.moveTo(px - 146 + dx, foot - 262); c.quadraticCurveTo(px - 176 + dx, foot - 290, px - 184 + dx, foot - 248); c.lineTo(tip2 + dx, foot + 38); c.stroke(); }
+  personS(c, px, foot + 40, 600, { t, look: OLD, flip: true, bow: 0.2, lean: 1, nod: -0.4, arms: 'desk', l: 0.05, r: 1, shade: 0.7, ph: (1660 - px) / 340 + 0.285, amp: step, front: 1 });
   const nail = [BARS[0][0] - 74, 470];
   c.save(); // the equals sign turns on its left nail
   c.translate(...nail);

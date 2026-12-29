@@ -87,7 +87,7 @@ function goldenLine(c, t, share) {
   c.lineJoin = 'round';
   for (const [width, colour, alpha] of [[34, '#d98f3a', 0.2], [11, P.g2, 1], [4, '#fffbe6', 0.95]]) {
     c.strokeStyle = colour;
-    c.globalAlpha = alpha;
+    c.globalAlpha = alpha * clamp(share * 20);
     c.lineWidth = width;
     c.beginPath();
     points.forEach(([x, y]) => c.lineTo(x, y));
@@ -128,10 +128,11 @@ const slope = (k) => art(`c paper slope ${k}`, W + 320, H + 60, (q) => {
   }
 }, k === 0 ? 0.8 : 1);
 const GRAIN = [1172, 566, 15];
+export const GRAINPLACE = [690, 470]; // where it lies when the camera is near
 /** comb 0..1 = the way of the rays over the slopes · found 0..1 = the grain shines · near01 0..1 = the camera is at the grain · spin = its turn in half circles, 0 scar … 1 candle · names of the sides [0..1, 0..1] */
 export function paperMountains(c, t, { comb, found, close, spin, names, drift }) {
   const size = Math.exp(mix(0, Math.log(16), close));
-  const [gx, gy] = [mix(GRAIN[0], 960, close), mix(GRAIN[1], 440, close)];
+  const [gx, gy] = [mix(GRAIN[0], GRAINPLACE[0], close), mix(GRAIN[1], GRAINPLACE[1], close)];
   scaled(c, gx - GRAIN[0] * size, gy - GRAIN[1] * size, size, (q) => {
     ground(q, 'paper sky', (x, y) => 0.12 + 0.62 * near(x, y, 1500, 210, 760, 0.6, 1.4), [[0, '#040e22'], [0.35, '#0b2a48'], [0.7, '#256a80'], [1, '#9cd4c4']]);
     RIDGES.forEach((_, k) => {
@@ -146,10 +147,40 @@ export function paperMountains(c, t, { comb, found, close, spin, names, drift })
     if (seen > 0) hoop(q, ...source, 92, { tilt: 0.26, lit: seen, t, thick: 0.04 });
   });
   if (found > 0) {
-    if (close > 0) ground(c, 'grain dark', (x, y) => 0.1 + 0.6 * near(x, y, 960, 440, 520, 0.9, 1.4), [[0, '#040e22'], [0.4, '#0b2a48'], [1, '#2f7a86']], { alpha: s2(lin(0.35, 0.85, close)) });
+    if (close > 0) nest(c, t, s2(lin(0.72, 0.95, close)), gx, gy, Math.max(0.95, size / 16));
     protein(c, t, gx, gy, mix(GRAIN[2], 236, close ** 1.5), { found, spin, detail: s2(lin(0.5, 0.95, close)) });
-    [['DRIVES SCARRING', names[0] * (1 - s2(lin(0.3, 0.6, spin)))], ['LINKED TO AGING', names[1]]].forEach(([text, a]) => { if (a > 0) type(c, text, 960, 812, { size: 40, font: 'sans', weight: 700, sp: 6, align: 'center', color: P.g1, a: s2(a) }); });
+    [['DRIVES SCARRING', names[0] * (1 - s2(lin(0.3, 0.6, spin)))], ['LINKED TO AGING', names[1]]].forEach(([text, a]) => { if (a > 0) type(c, text, 1090, 484, { size: 50, font: 'sans', weight: 700, sp: 6, color: P.g0, a: s2(a) }); });
   }
+}
+/** Near by: the hollow among the sheets in which the grain lay, two teeth of the comb stand beside it and light it. size 1 = arrived */
+function nest(c, t, a, x, y, size) {
+  if (a <= 0) return;
+  faded(c, a, (o) => scaled(o, x - GRAINPLACE[0] * size, y - GRAINPLACE[1] * size, size, (q) => q.drawImage(art('c grain nest', W + 400, H + 400, (p) => {
+    p.translate(200, 200);
+    form(p, box(-200, -200, W + 400, H + 400), '#0b2a48');
+    const random = prng(31);
+    const [cx, cy] = GRAINPLACE;
+    const sheets = Array.from({ length: 74 }, (_, i) => { const turn = i * 2.4 + random(); const far = 1500 - 1290 * (i / 74) ** 0.72; return { x: cx + Math.cos(turn) * far * 1.15, y: cy + Math.sin(turn) * far * 0.8, turn: random() * 1.2 - 0.6 + Math.cos(turn) * 0.3, w: 300 + random() * 150, far }; });
+    for (const one of sheets) {
+      p.save();
+      p.translate(one.x, one.y);
+      p.rotate(one.turn);
+      p.transform(1, 0, one.turn * 0.4, 0.72, 0, 0);
+      const [w, h] = [one.w, one.w * 1.3];
+      const lit = Math.exp(-((one.far / 640) ** 2)) * (one.x < cx + 260 ? 1 : 0.5);
+      form(p, box(-w / 2 + 16, -h / 2 + 26, w, h), 'rgba(3,14,34,.55)');
+      form(p, box(-w / 2, -h / 2, w, h), mixHex('#1d4f70', '#9cc8c4', Math.round(lit * 8) / 8), fade(-w * 0.6, -h * 0.6, w * 0.1, h * 0.1, mixHex('#2f7590', '#e4f2e2', Math.round(lit * 8) / 8), 0.75), fade(w * 0.6, h * 0.6, 0, 0, '#0d3050', 0.75));
+      for (let i = 0; i < 9; i++) form(p, box(-w * 0.4, -h * 0.4 + i * h * 0.09, w * (0.3 + 0.48 * random()), h * 0.022), 'rgba(12,44,76,.6)');
+      p.restore();
+    }
+    form(p, box(980, -200, 1140, H + 400), null, fade(1340, 0, 960, 0, '#07203a', 0.86)); // quiet ground for the words
+  }), -200, -200, W + 400, H + 400)));
+  c.save();
+  c.globalCompositeOperation = 'screen';
+  c.globalAlpha *= a;
+  const sway = 10 * Math.sin(t * 0.9);
+  for (const [top, foot] of [[330, 392], [900, 978]]) form(c, [[top - 14 + sway, -60], [top + 14 + sway, -60], [foot + 60 + sway, 1160], [foot - 60 + sway, 1160]], 'rgba(60,190,220,.34)', fade(0, 1000, 0, 200, '#020c16', 0.95));
+  c.restore();
 }
 function rays(c, t, comb, k) {
   const at = s2(clamp(comb * 1.1));
@@ -187,7 +218,7 @@ export function protein(c, t, x, y, r, { found = 1, spin = 0, detail = 1 }) {
   const wide = Math.max(0.12, Math.abs(face));
   scaled(c, x, y, r / 100, (q) => {
     const edge = (1 - wide) * 26 * (spin < 0.5 ? 1 : -1);
-    if (detail > 0) form(q, smooth(LUMP.map(([px, py]) => [px * wide + edge, py])), '#7a4418', fade(70, 80, 0, 0, '#4a2438', 0.7));
+    if (detail > 0) for (let k = 8; k > 0; k--) form(q, smooth(LUMP.map(([px, py]) => [px * wide + (edge * k) / 8, py])), '#7a4418', fade(70, 80, 0, 0, '#4a2438', 0.7)); // its thickness, without gaps
     const lump = LUMP.map(([px, py]) => [px * wide, py]);
     body(q, smooth(lump), P.g2, fade(-90 * wide, -96, 10, 0, '#fff4c8', 0.95), fade(96 * wide, 100, 0, 10, '#a4591e', 0.9), detail > 0 && rim(smooth(lump), '#fff8dc', 6, 0.8));
     if (detail <= 0) return;

@@ -1,4 +1,5 @@
 // Station C, first part, 4:42 to 6:11, rows 3.28 to 3.46: from the mouse to the wall with the switches and the mountain of levers that did not fit.
+import { filmed } from '../lib/c_camera.mjs';
 import { cellRoom, practiceFinger, strand, strandAt, STRAND_CLIPS } from '../lib/c_cell.mjs';
 import { boxPts, carry, clipTo, dive, faded, ground, near, on, push, shot, shrink, through } from '../lib/c_kit.mjs';
 import { foodPanel, mouse, PANEL, sleepPanel, trainPanel } from '../lib/c_mouse.mjs';
@@ -97,16 +98,17 @@ const FRAMES = [330, 760, 1190].map((x) => [x, 74]);
 const SHELF = 826;
 function altar(ctx, t, s, { bare = false } = {}) {
   const [sleep, train, food, first, last] = [s.w('sleep'), s.w('training'), s.w('food'), s.w('before'), s.w('after')];
-  const lights = [sleep, train, food].map((word) => s2(lin(word - 0.12, word + 0.3, t)));
+  const lights = [sleep, train, food].map((word) => 0.5 + 0.5 * s2(lin(word - 0.12, word + 0.3, t))); // one sees all three from the start, each lights up on its word
+  const warmUp = 0.2 * (0.5 - 0.5 * Math.cos((t - s.a) * 2.6)) * (1 - s2(lin(train - 0.3, train - 0.1, t))); // she tries the weight before her word comes
   const late = s2(lin(first - 0.3, first + 0.2, t));
   const cam = on(960, 470, 1 + 0.05 * lin(s.a, s.b, t), 960, 470);
   shot(ctx, cam, (c) => {
-    ground(c, 'altar wall', (x, y) => 0.1 + 0.5 * near(x, y, 960, 420, 800, 0.62, 2), [[0, '#0b0a2a'], [0.4, '#2a1d50'], [1, '#6a3f66']]);
+    ground(c, 'altar wall', (x, y) => 0.16 + 0.62 * near(x, y, 960, 420, 860, 0.66, 2), [[0, '#0b0a2a'], [0.4, '#2a1d50'], [1, '#6a3f66']]);
     const glowing = Math.max(...lights);
     FRAMES.forEach(([x, y], i) => {
       halo(c, x + 200, y + 350, 520, ['#3e62c8', '#e08a42', '#3f9a88'][i], 0.34 * lights[i], { flat: 1.2 });
     });
-    if (!bare) FRAMES.forEach(([x, y], i) => framed(c, x, y, () => [() => sleepPanel(c, t), () => trainPanel(c, t, kf(t, [[train - 0.1, 0], [train + 0.42, 1.05, q4], [train + 0.7, 1, s2]])), () => foodPanel(c, t, Math.max(0, t - food) * 1.9)][i](), lights[i] * (1 - 0.24 * late)));
+    if (!bare) FRAMES.forEach(([x, y], i) => framed(c, x, y, () => [() => sleepPanel(c, t), () => trainPanel(c, t, warmUp + kf(t, [[train - 0.1, 0], [train + 0.42, 1.05, q4], [train + 0.7, 1, s2]])), () => foodPanel(c, t, (t - s.a) * 0.8 + Math.max(0, t - food) * 1.1)][i](), lights[i] * (1 - 0.24 * late)));
     mantel(c, glowing);
     const burn = [s2(lin(first - 0.05, first + 0.25, t)), s2(lin(last - 0.05, last + 0.25, t))];
     const foot = SHELF + 16;
@@ -179,13 +181,13 @@ const pictureToScreen = (ctx, u, before, after) => shrink(ctx, u, before, after,
   shape: screenBack.outline, a: [screenBack.x, screenBack.y, screenBack.w], b: [960, 429, PANEL.w + 60], show: [0.06, 0.3], open: [0.3, 0.92],
 });
 const simon = (ctx, t, s) => {
-  const [off, look, number, feel] = [s.w('unglamorous'), s.r('3.33'), s.w('number'), s.w('any different')];
+  const [off, look, moves, feel] = [s.w('unglamorous'), s.r('3.33'), s.w('move'), s.w('any different')];
   const dark = kf(t, [[off - 0.05, 0], [off + 0.1, 0.75, s2], [off + 0.16, 0.6], [off + 0.34, 1, s2]]);
-  const go = q4(lin(look - 0.62, look + 0.42, t));
+  const go = q4(lin(look - 0.72, look + 0.26, t));
   const cam = SHEET.camera(go, t);
   shot(ctx, cam, (c) => simonRoom(c, t, {
     dark, pull: kf(t, [[off - 0.75, 0], [off - 0.2, 0.8, s2], [off, 1, s2], [off + 0.6, 0.1, s2]]), sign: lin(s.w('Simon') + 0.05, s.w('Simon') + 0.6, t),
-    drawn: lin(look - 0.1, look + 0.9, t), up: q4(lin(number - 0.05, number + 0.55, t)), tick: xo(lin(number + 0.7, number + 1.1, t)), second: lin(number + 1.0, number + 2.0, t), ask: bk(lin(feel, feel + 0.35, t)), away: go,
+    drawn: lin(look - 0.4, look + 0.35, t), up: q4(lin(moves - 0.05, moves + 0.5, t)), tick: xo(lin(moves + 0.45, moves + 0.8, t)), second: lin(moves + 0.85, moves + 1.8, t), ask: bk(lin(feel, feel + 0.35, t)), away: go,
   }));
 };
 
@@ -201,8 +203,9 @@ function strokeToClip(ctx, u, before, after, t, s) {
   const cam = { s: Math.exp(mix(0, Math.log(5), e)), x: 0, y: 0 };
   cam.x = mix(at[0], goal.x, e) - cam.s * at[0];
   cam.y = mix(at[1], goal.y, e) - cam.s * at[1];
-  const paper = s2(lin(0.3, 0.62, u));
+  const paper = s2(lin(0.42, 0.62, u));
   if (paper < 1) shot(ctx, cam, before);
+  faded(ctx, s2(lin(0.2, 0.4, u)), (c) => form(c, rect(-200, -200, W + 400, H + 400), '#f3deab', fade(-100, -100, 700, 520, '#fff8dc', 0.95))); // for a moment there is only paper
   faded(ctx, paper, () => {
     ctx.save();
     ctx.globalAlpha *= paper;
@@ -234,17 +237,19 @@ function fingerToHand(ctx, u, before, after, t, s) {
 const kyotoPicture = (ctx, t, s) => kyoto(ctx, t, {
   go: lin(s.a - 0.6, s.b + 0.6, t), lamp: s2(lin(s.a + 0.2, s.a + 0.7, t)), names: [lin(s.w('twenty') - 0.05, s.w('twenty') + 0.45, t), lin(s.w('Kyoto') - 0.05, s.w('Kyoto') + 0.45, t)],
 });
-function pagesToRoofs(ctx, u, before, after) {
+function pagesToRoofs(ctx, u, before, after, t, s) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const e = q4(lin(0, 0.95, u));
   after(ctx);
-  faded(ctx, 1 - s2(lin(0.3, 0.72, u)), (c) => shot(c, on(830, 700, 1 + 0.12 * e, 830, 700 + 330 * e), before));
+  const cam = on(830, 700, 1 + 0.12 * e, 830, 700 + 330 * e);
+  faded(ctx, 1 - s2(lin(0.3, 0.72, u)), (c) => shot(c, cam, before));
   const night = Math.round(s2(lin(0.3, 0.8, u)) * 16) / 16;
   [cellRoom.leftPage, cellRoom.page].forEach((page, i) => {
     const outline = morph(page.outline.map(([x, y]) => [x, y + 0]), roofOutline(i), e);
-    faded(ctx, s2(lin(0, 0.14, u)) * (1 - s2(lin(0.72, 1, u))), (c) => body(c, outline, mixHex('#f3deab', '#231f56', night), fade(outline[20][0], outline[20][1], outline[110][0], outline[110][1], mixHex('#fff6d8', '#e2896a', night), 0.8), rim(outline, mixHex(P.g2, '#ffc08a', night), 9, 0.8)));
+    faded(ctx, s2(lin(0.06, 0.34, u)) * (1 - s2(lin(0.72, 1, u))), (c) => body(c, outline, mixHex('#f3deab', '#231f56', night), fade(outline[20][0], outline[20][1], outline[110][0], outline[110][1], mixHex('#fff6d8', '#e2896a', night), 0.8), rim(outline, mixHex(P.g2, '#ffc08a', night), 9, 0.8)));
   });
+  faded(ctx, s2(lin(0, 0.06, u)) * (1 - s2(lin(0.3, 0.5, u))), (c) => shot(c, cam, (q) => reach(q, t, s, { alone: true }))); // you stay in front of the pages
   return undefined;
 }
 
@@ -252,7 +257,7 @@ function pagesToRoofs(ctx, u, before, after) {
 const clinicPicture = (ctx, t, s) => {
   const [urging, left] = [s.w("father's"), s.w('left')];
   clinic(ctx, t, {
-    laid: kf(t, [[s.a + 0.9, 0], [urging + 0.35, 1, s2]]), letGo: lin(urging + 0.6, urging + 1.25, t), go: 0.94 * lin(left - 0.25, s.b + 0.1, t), name: lin(s.a + 0.15, s.a + 0.75, t), swing: swingOf(t, left + 0.15),
+    laid: q4(lin(urging - 0.5, urging + 0.4, t)), letGo: lin(urging + 0.6, urging + 1.25, t), go: 0.94 * lin(left - 0.25, s.b + 0.1, t), name: lin(s.a + 0.15, s.a + 0.75, t), swing: swingOf(t, left + 0.15),
   });
 };
 /** The one lit window grows into the open door of the clinic */
@@ -357,7 +362,7 @@ const leverToHand = (ctx, u, before, after, t, s) => carry(ctx, u, before, after
   draw: (c, x, y, h, share) => faded(c, s2(lin(0, 0.18, share)) * (1 - s2(lin(0.72, 0.95, share))), (q) => lever(q, x, y, h / 260, { kind: 0, lit: 1, rot: 0.5 * Math.sin(Math.PI * share), sharp: 2 })),
 });
 
-export default () => [
+export default () => filmed([
   { id: '3.28', screen: LIGHT, draw: mousePicture, out: { k: 'fn', lead: 0.5, dur: 1.0, fn: gapToPages } },
   { id: '3.29', draw: strandPicture, out: { k: 'fn', lead: 0.45, dur: 1.2, fn: clipsToFrames } },
   { id: '3.30', draw: altar, out: { k: 'fn', lead: 0.45, dur: 1.2, fn: pictureToScreen } },
@@ -372,4 +377,4 @@ export default () => [
   { id: '3.42', draw: fourPicture, out: { k: 'fn', lead: 0.15, dur: 1.2, fn: leverNear } },
   { id: '3.44', draw: pressPicture, out: { k: 'fn', lead: 0.25, dur: 1.2, fn: leverToHand } },
   { id: '3.45', draw: benchPicture },
-];
+]);

@@ -142,6 +142,7 @@ export function kyoto(ctx, t, { go, lamp, names }) {
 const YOUNG = dress('slate', 'light', { hair: '#17132e' });
 const DOOR = [1060, 96, 560, 812]; // opening to the yard
 const STAND = 742;
+const COLLAR = 396; // height of his shoulders, his head stays free above it
 export const YARD_LAMP = [1476, 306, 40];
 /** laid 0..1 = the coat comes down on his shoulders · go 0..1 = his way out into the yard · slack = how the empty sleeves swing */
 export function clinic(ctx, t, { laid, letGo, go, name, swing }) {
@@ -159,15 +160,15 @@ export function clinic(ctx, t, { laid, letGo, go, name, swing }) {
   const [sx, foot] = [STAND, 1010];
   form(ctx, (c) => c.ellipse(sx - 60, foot + 10, 330, 34, 0, 0, 7), 'rgba(8,6,34,.55)');
   for (const dx of [-128, 128, 8]) form(ctx, limb([[sx, foot - 120], [sx + dx * 0.7, foot - 30], [sx + dx, foot + 8]], [10, 9, 7]), '#241a48', fade(sx + dx + 12, 0, sx + dx - 6, 0, '#c08a70', 0.75));
-  form(ctx, limb([[sx, foot - 110], [sx, 214]], [10, 10]), '#241a48', fade(sx + 12, 0, sx - 4, 0, '#c08a70', 0.8));
+  form(ctx, limb([[sx, foot - 110], [sx, COLLAR - 34]], [10, 10]), '#241a48', fade(sx + 12, 0, sx - 4, 0, '#c08a70', 0.8));
   if (go < 0.42) him(ctx, t, go);
-  const [dy, bend] = [-430 * (1 - laid), 1 - laid];
-  emptyCoat(ctx, sx, 236 + dy + 4 * Math.sin(laid * 9) * (1 - laid), 1.0, { t, swing: swing + 0.5 * bend, hung: s2(lin(0.06, 0.3, go)) });
+  const [dy, bend] = [-1300 * (1 - laid), 1 - laid];
+  emptyCoat(ctx, sx, COLLAR + dy + 4 * Math.sin(laid * 9) * (1 - laid), 0.96, { t, swing: swing + 0.5 * Math.min(1, 3 * bend), hung: s2(lin(0.06, 0.3, go)) });
   // two hands that put it on him
   const away = q4(letGo);
   if (away < 1) {
     for (const side of [-1, 1]) {
-      const [hx, hy] = [sx + side * (166 + 110 * away), 268 + dy - 620 * away];
+      const [hx, hy] = [sx + side * (164 + 130 * away), COLLAR + 26 + dy - 760 * away];
       const grip = { side: side < 0 ? 'left' : 'right', pose: mixPose(POSE.fine, POSE.relaxed, s2(letGo * 3)), yaw: -62, roll: 180 - side * 18, look: FATHER, elbow: [sx + side * 400, -460] };
       hand(ctx, ...aim([hx, hy], 'grip', 340, grip), 340, { ...grip, l: side < 0 ? 0.1 : 0.2, r: side > 0 ? 1 : 0.7, top: 0.3 });
     }

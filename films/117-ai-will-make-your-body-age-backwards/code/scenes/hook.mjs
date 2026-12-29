@@ -16,7 +16,7 @@ const FLOOR = FOOT[1] - 46; // line of the ground behind it
 function giantScene(ctx, t, s, { leave = 0, alone = false } = {}) {
   const [found, press, back] = [s.w('learning'), s.w('body'), s.w('age')];
   const zoom = kf(t, [[0, 1.2], [back - 0.2, 1.17, s2], [back + 1.15, 1, q4]]) + 0.004 * Math.sin(t * 0.9);
-  const up = kf(t, [[back - 0.4, 0], [back - 0.02, -0.07, s2], [back + 0.95, 1.03, q4], [back + 1.4, 1, s2]]);
+  const up = kf(t, [[back - 0.4, 0], [back - 0.02, -0.07, s2], [back + 0.8, 1.03, q4], [back + 1.2, 1, s2]]);
   const pushed = kf(t, [[press - 0.12, 0], [press + 0.05, 1, c3i], [back - 0.1, 0.85], [back + 0.12, 0, bk]]);
   const power = clamp(1 - 0.16 * pushed) * clamp(1 - leave * 5);
   const flow = 0.1 * Math.min(t, back) - 1.05 * Math.max(0, t - back);
@@ -49,8 +49,8 @@ function giantScene(ctx, t, s, { leave = 0, alone = false } = {}) {
 /** You at the foot of the giant: bent with a cane, then upright and dark-haired */
 function youAtGiant(c, t, s) {
   const back = s.w('age');
-  const young = q4(lin(back + 0.12, back + 1.0, t));
-  const lift = s2(lin(back + 0.35, back + 0.95, t));
+  const young = q4(lin(back + 0.05, back + 0.8, t));
+  const lift = s2(lin(back + 0.25, back + 0.75, t));
   halo(c, 4, -112, 150, P.g3, 0.62 * young, { grain: 0.4 }); // her dark hair needs light behind it
   you(c, 0, 8, 172, { t, age: mix(66, 30, young), yaw: 1.68, stoop: mix(0.82, 0, young), arms: { r: 'cane', l: ['down', 'up', lift] }, raise: 0.72, look: 0.05, nod: 0.5 * young, l: 0.7, r: 1, top: 0.7 });
 }
@@ -150,7 +150,7 @@ function shadowAndLeap(ctx, t, go, start, grown) {
   goldBurst(ctx, leapAt(she.air, go).x - 60, 832, t - she.air, 0.8);
   goldBurst(ctx, leapAt(she.land, go).x + 90, 852, t - she.land);
   const paint = (gold) => golden(ctx, she.x, she.y, she.h, {
-    t, pose: she.pose, gold, old: 1 - s2(lin(go + 0.12, go + 0.44, t)), dark: '#05071f', glow: she.turn, dust: gold * lin(go + 0.4, go + 0.8, t), drift: [-300, 30],
+    t, pose: she.pose, gold, old: 1 - s2(lin(go + 0.12, go + 0.44, t)), dark: '#05071f', glow: she.turn, dust: gold * lin(go + 0.4, go + 0.8, t), drift: [-300, 30], caneFoot: [-31, -92], // where your real cane stands
     basis: she.basis && [she.basis[0].map((value) => value * mix(Math.min(1, length * 1.4), 1, she.turn)), she.basis[1].map((value) => value * mix(length, 1, she.turn))],
   });
   const front = lin(go - 0.16, go + 0.18, t); // gold runs up from the feet
@@ -166,6 +166,8 @@ function shadowAndLeap(ctx, t, go, start, grown) {
       paint(gold);
       ctx.restore();
     }
+    // the front itself is light, no edge
+    halo(ctx, edge, STAND[1] + 6 + 0.195 * (edge - STAND[0]), 105, '#ffb84a', 0.95 * lin(0, 0.2, front) * (1 - s2(lin(980, 1180, edge))), { grain: 0.5 });
   }
 }
 
@@ -177,7 +179,7 @@ function keyToSun(ctx, u, before, after, t, s) {
   const drop = (FLOOR - PLAIN.horizon) * (1 - rise);
   const go = q4(lin(0.06, 0.98, u));
   plainScene(ctx, t, { ...s, a: s.b }, {
-    skyIn: s2(lin(0.04, 0.4, u)), landIn: lin(0, 0.12, u), drop, sunIn: false, youIn: false, grown: s2(lin(0.55, 1, u)),
+    skyIn: s2(lin(0.04, 0.4, u)), landIn: lin(0, 0.12, u), drop, sunIn: false, youIn: false, grown: s2(lin(0.5, 0.84, u)),
     giant: () => {
       giantScene(ctx, t, s, { leave: s2(lin(0, 0.85, u)), alone: true });
       keyToDisc(ctx, mix(FOOT[0], PLAIN.sun[0], go), mix(FOOT[1] - 0.54 * TALL, sunAt(t, s.b, s.w('Reverse')), go) - 110 * Math.sin(Math.PI * go), 440 * (TALL / 1000), mix(134, PLAIN.sunR, go), s2(lin(0, 0.3, u)), lin(0, 0.12, u));
@@ -218,8 +220,8 @@ function bathroom(ctx, t, s, { light = 1, tiles = 1, edge = 0, frame = 1, glass 
       c.save();
       if (glass < 1) c.globalCompositeOperation = 'screen';
       c.globalAlpha *= glass;
-      const young = s2(lin(mirrored - 0.06, mirrored + 0.2, t)) * (1 - s2(lin(own - 0.2, own + 0.12, t)));
-      const glint = Math.exp(-(((t - mirrored - 0.06) / 0.2) ** 2)) + 0.7 * Math.exp(-(((t - own + 0.04) / 0.2) ** 2));
+      const young = s2(lin(mirrored - 0.06, mirrored + 0.16, t)) * (1 - s2(lin(own + 0.08, own + 0.4, t)));
+      const glint = Math.exp(-(((t - mirrored - 0.03) / 0.13) ** 2)) + 0.55 * Math.exp(-(((t - own - 0.24) / 0.14) ** 2));
       mirror(c, GLASS.x + shake, GLASS.y, GLASS.h, { t, inside: inside ?? ((q, w, h) => reflection(q, t, h, young, glint)), glow: 0.7, shine: 0.6, ripple: 0.8 * glint, at: [0, 0.05], frame });
       c.restore();
     }
@@ -1023,10 +1025,12 @@ function labType(ctx, t, s, view) {
   if (view.low < 0.5) return;
   const said = (list) => list.map((word) => ({ w: word, t: s.w(word), e: s.we(word) }));
   const y = 290 - 0.35 * (250 - view.up);
-  const look = { size: 162, font: 'serif', color: '#141a55', gap: 0.2 };
+  // bright while the wall is still dark, dark as soon as the flame lights it
+  const day = s2(lin(s.w('thirty') + 0.16, s.w('thirty') + 0.34, t));
+  const look = { size: 162, font: 'serif', color: mixHex(P.g1, '#141a55', Math.round(day * 12) / 12), gap: 0.2 };
   words(ctx, t, said(['About', 'thirty']), 112, y, look);
   words(ctx, t, said(['years', 'younger']), 112, y + 152, look);
-  type(ctx, 'HUMAN SKIN CELLS IN A DISH · eLIFE 2022', 119, y + 222, { size: 27, font: 'sans', weight: 700, sp: 2.4, color: '#4a2146', a: s2(lin(s.w('years') + 0.1, s.w('younger'), t)) });
+  type(ctx, 'HUMAN SKIN CELLS IN A DISH · eLIFE 2022', 119, y + 222, { size: 27, font: 'sans', weight: 700, sp: 2.4, color: '#4a2146', a: s2(lin(s.w('younger') + 0.12, s.w('younger') + 0.34, t)) });
 }
 /** The spot that is still read lifts off the page and is the light in a dish. The table comes up, a hand sets it down hard */
 function spotToDish(ctx, u, before, after, t, s) {
@@ -1045,7 +1049,7 @@ function spotToDish(ctx, u, before, after, t, s) {
   const w = mix(from.rx / 0.474, dw, lift);
   const tilt = mix(from.ry / from.rx, view.tilt, lift);
   const glass = s2(lin(0.12, 0.42, u));
-  dish(ctx, x, y, w, { t, tilt, young: 0.85, cells: 0, lit: glass, glass, slosh: 0.8 * Math.sin(u * 5) * lift });
+  dish(ctx, x, y, w, { t, tilt, young: 0.85, cells: 0, lit: mix(glass, 0.9325, s2(lin(0.6, 1, u))), glass, slosh: 0.8 * Math.sin(u * 5) * lift * (1 - s2(lin(0.7, 1, u))) });
   if (glass < 1) {
     const level = 150 * Math.sqrt(1 - (tilt * 0.9) ** 2) * 0.42 * (w / 1000) * glass;
     const pool = (c) => c.ellipse(x, y - level, 0.474 * w, 0.474 * w * tilt, 0, 0, 7);
@@ -1264,7 +1268,7 @@ function question(ctx, t, s, { light = 1, wall = 1, stand = 1, notesIn = 1, lit 
       shadeHand(q, shade, (h) => form(h, (k) => blob(k, HAND_LINE), '#000000'));
       q.restore();
       form(q, [[HERE.x - 35, HERE.y - 1], [HERE.x + 37, HERE.y + 5], [1505, 850], [1262, 850]], '#000000');
-    }, light >= 1 && t > ways[0][1] - 0.1 ? (q) => returning(q, t, shade, spots, landed, pulse, alone) : null);
+    }, light >= 1 && t > ways[0][1] - 0.1 ? (q) => returning(q, t, shade, spots, landed, pulse, alone, ['start', 'coming back', 'without', 'laboratory'].map((word) => s.w(word))) : null);
     if (alone > 0) for (const [share, r] of [[0.3, 250], [0.75, 250]]) halo(c, mix(spots[1][0], inShade(shade.wrist)[0], share), mix(inShade([70, 772])[1], inShade(shade.wrist)[1], share), r, '#ff9a3a', 0.34 * alone, { grain: 0.5 });
     order(c, t, s, shade, alone);
     c.restore();
@@ -1317,7 +1321,7 @@ function flying(c, t, kind, [x, y, hang], [start, end], target, shade, i, there,
   });
 }
 /** The light in the shadow: its hand, its breath, its arm, joined by golden veins */
-function returning(q, t, shade, spots, [touched, breath, arm], pulse, alone) {
+function returning(q, t, shade, spots, [touched, breath, arm], pulse, alone, beats = []) {
   const warm = (at, r, power) => {
     halo(q, ...at, r, '#e0601c', 0.75 * power * pulse, { op: 'source-over', grain: 0.6 });
     halo(q, ...at, r * 0.62, '#ffae45', 0.85 * power * pulse, { op: 'source-over', grain: 0.6 });
@@ -1362,6 +1366,15 @@ function returning(q, t, shade, spots, [touched, breath, arm], pulse, alone) {
       q.beginPath();
       line.forEach(([px, py]) => q.lineTo(px, py));
       q.stroke();
+    }
+    // on its own a light runs from the chest down to the hand, one with every beat of the sentence
+    if (alone > 0) for (const beat of beats) {
+      const run = lin(beat - 0.08 + 0.05 * i, beat + 0.72 + 0.05 * i, t);
+      if (run <= 0 || run >= 1) continue;
+      const here = line[Math.min(line.length - 1, Math.floor(s2(run) * (line.length - 1)))];
+      const power = Math.sin(Math.PI * run) ** 0.6;
+      halo(q, ...here, side ? 74 : 120, '#ffc061', 0.85 * power, { op: 'source-over', grain: 0.4 });
+      halo(q, ...here, side ? 34 : 56, P.g0, power, { op: 'source-over', grain: 0.2 });
     }
   });
   q.restore();
@@ -1423,8 +1436,8 @@ function bookToMirror(ctx, u, before, after, t, s) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const next = { ...s, a: s.b, b: s.e('H.18') };
-  const shut = c3i(lin(0, 0.36, u));
-  const rise = q4(lin(0.28, 0.72, u));
+  const shut = c3i(lin(0.12, 0.42, u));
+  const rise = q4(lin(0.34, 0.74, u));
   const tiles = s2(lin(0.48, 0.72, u));
   const light = lin(0.74, 0.98, u);
   const zoom = lingerAt(t, next);
@@ -1649,13 +1662,13 @@ const CAST = { x: 1075, y: 640, size: 3.15, lean: -0.13 }; // their shadow on th
 /** The shadow is no 60. It wanders */
 const castAt = (t, s) => {
   const [least, thing] = [s.w('least'), s.w('thing about')];
-  const steps = [[least - 0.32, '60', '47'], [s.w('honest') + 0.18, '47', '53'], [thing + 0.24, '53', '66']];
+  const steps = [[least - 0.32, '60', '47'], [thing + 0.04, '47', '66']]; // two numbers, each stands long enough to be read
   const now = steps.findLast(([start]) => t >= start);
   if (!now) return ['60', '60', 0];
   return [now[1], now[2], s2(lin(now[0], now[0] + 0.42, t))];
 };
 const towerPush = (t, s) => 1.08 - 0.08 * lin(s.a - 0.6, s.b + 0.6, t);
-/** You with the lantern, looking up */
+/** You with the candle, looking up */
 const holder = (t) => ({ t, age: 60, yaw: 1.2, stoop: 0.12, nod: 0.95, arms: { l: [250, 40, 800], r: 'down' }, l: 0.15, r: 1, top: 0.6, shade: 0.7, dark: 0.1 });
 /** Your birthday cake from below, high as a house. You stand at its foot with a light, the wall behind it shows another number */
 function tower(ctx, t, s, { layersIn = [1, 1, 1], numbersIn = 1, castIn = 1, hoopIn = 1, wall = 1, youIn = true } = {}) {
@@ -1697,7 +1710,7 @@ function tower(ctx, t, s, { layersIn = [1, 1, 1], numbersIn = 1, castIn = 1, hoo
       halo(c, x + 66, y - 150, 330, P.g2, 0.75, { grain: 0.4 });
       halo(c, x + 40, y + 6, 300, P.g3, 0.6, { flat: 0.16, grain: 0.5 });
       you(c, x, y, 212, holder(t));
-      lantern(c, x + 58, y - 172, 44, t);
+      handCandle(c, x + 58, y - 172, 44, t);
     }
   });
 }
@@ -1710,20 +1723,17 @@ function waxNumber(c, t, digit, x, y, bend, up = 1) {
   form(c, shape.map(([px, py]) => [px + 9, py + 3]), '#6a3440');
   body(c, shape, '#e79a55', rim(shape, '#7c3a3c', 13, 0.7), fade(0, head[1] - 20, 0, head[1] + 130, '#ffe0a0', 0.9), fade(x - 30, 0, x + 60, 0, '#ffd08a', 0.5));
 }
-/** A small lantern, its handle in your hand at (x, y) */
-function lantern(c, x, y, w, t) {
+/** The candle in your hand, its saucer at (x, y) */
+function handCandle(c, x, y, w, t) {
   scaled(c, x, y, w / 44, (q) => {
-    form(q, limb([[-9, 16], [0, 0], [9, 16]], [1.8, 1.8, 1.8], 10), '#2a1840');
-    halo(q, 0, 40, 74, P.g1, 0.95, { grain: 0.3 });
-    form(q, [[-14, 18], [14, 18], [17, 58], [-17, 58]], P.g1, fade(0, 18, 0, 58, P.g0, 0.7));
-    flame(q, 0, 54, 26, { t, glow: 0 });
-    for (const px of [-15, 0, 15]) form(q, [[px - 1.4, 18], [px + 1.4, 18], [px * 1.14 + 1.4, 58], [px * 1.14 - 1.4, 58]], '#2a1840');
-    form(q, [[-17, 14], [17, 14], [15, 20], [-15, 20]], '#2a1840');
-    form(q, [[-19, 57], [19, 57], [19, 63], [-19, 63]], '#2a1840');
+    halo(q, 0, -44, 84, P.g1, 0.95, { grain: 0.3 });
+    form(q, (p) => p.rect(-6.5, -34, 13, 34), '#f3deab', fade(7, 0, -5, 0, '#b9704a', 0.75), fade(0, -34, 0, -16, P.g0, 0.8));
+    flame(q, 0, -32, 30, { t, glow: 0 });
+    form(q, [[-19, -3], [19, -3], [12, 5], [-12, 5]], '#8a5630', fade(0, -3, 0, 5, P.g2, 0.7));
   });
 }
 
-/** The gate tips over and lies down as the rim of the cake that comes up below it. The flames of your figure go into the lantern */
+/** The gate tips over and lies down as the rim of the cake that comes up below it. The flames of your figure go into the candle in your hand */
 function gateToCake(ctx, u, before, after, t, s) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
@@ -1760,7 +1770,7 @@ function gateToCake(ctx, u, before, after, t, s) {
     ctx.save();
     ctx.globalAlpha *= lin(0, 0.3, bring);
     const [lx, ly] = [x + mix(20, 58, bring) * k, y - mix(86, 172, bring) * k];
-    lantern(ctx, lx, ly, 44 * k, t);
+    handCandle(ctx, lx, ly, 44 * k, t);
     ctx.restore();
   }
   // the hoop
@@ -1784,9 +1794,9 @@ function cakeToHouses(ctx, u, before, after, t, s) {
   const night = 1 - s2(lin(0.06, 0.6, u));
   ctx.save();
   ctx.globalAlpha *= night;
-  tower(ctx, t, s, { layersIn: [0, 0, 0], numbersIn: 0, hoopIn: 0, youIn: false });
+  tower(ctx, t, s, { layersIn: [0, 0, 0], numbersIn: 0, castIn: 1 - s2(lin(0.06, 0.24, u)), hoopIn: 0, youIn: false });
   ctx.restore();
-  const open = s2(lin(0, 0.7, u));
+  const open = s2(lin(0.15, 0.75, u));
   hoop(ctx, ...page([640, 262]), 258 * big + 700 * open, { tilt: 1, t, thick: 0.016, lit: 1 - s2(lin(0, 0.5, u)) });
   const at = [2, 1, 0].map((i) => {
     const go = q4(lin(0.03 * (2 - i), 0.88 + 0.04 * (2 - i), u));
@@ -1809,11 +1819,11 @@ function cakeToHouses(ctx, u, before, after, t, s) {
     c.translate(-640, -(TOWER[2][1] - TOWER[2][3]));
     ['6', '0'].forEach((digit, i) => waxNumber(c, t, digit, NUMBERS[i] - (i ? 0 : 34), ON_TOP, i ? 0 : -64));
   });
-  const walk = lin(0, 0.8, u);
+  const walk = lin(0.15, 0.85, u);
   if (walk < 1) {
     const [x, y] = page([150 - 330 * walk, 884]);
-    you(ctx, x, y, 212 * big, { ...holder(t), yaw: mix(1.2, -1, s2(lin(0, 0.3, u))), ph: 2 * walk, amp: 0.8 * lin(0, 0.15, u) });
-    lantern(ctx, x + mix(58, -50, s2(lin(0, 0.3, u))) * big, y - 172 * big, 44 * big, t);
+    you(ctx, x, y, 212 * big, { ...holder(t), yaw: mix(1.2, -1, s2(lin(0.15, 0.42, u))), ph: 2 * walk, amp: 0.8 * lin(0.15, 0.3, u) });
+    handCandle(ctx, x + mix(58, -50, s2(lin(0.15, 0.42, u))) * big, y - 172 * big, 44 * big, t);
   }
 }
 
@@ -1833,10 +1843,10 @@ export default () => [
   { id: 'H.07', draw: (ctx, t, s) => december(ctx, t, s), out: { k: 'fn', lead: 0.66, dur: 1.15, fn: seamless(windowToWell) } },
   { id: 'H.08', draw: (ctx, t, s) => stairwell(ctx, t, s), out: { k: 'fn', lead: 0.7, dur: 1.15, fn: wellToMirror } },
   { id: 'H.09', draw: (ctx, t, s) => nearMirror(ctx, t, s), out: { k: 'fn', lead: 0.62, dur: 1.35, fn: seamless(cellToHall) } },
-  { id: 'H.10', draw: (ctx, t, s) => hall(ctx, t, s), out: { k: 'fn', lead: 0.62, dur: 0.8, fn: seamless(spotToDish) } },
+  { id: 'H.10', draw: (ctx, t, s) => hall(ctx, t, s), out: { k: 'fn', lead: 0.62, dur: 0.78, fn: seamless(spotToDish, { tail: false }) } },
   { id: 'H.12', draw: (ctx, t, s) => lab(ctx, t, s), out: { k: 'fn', lead: 0.42, dur: 1.1, fn: waxToSkin } },
   { id: 'H.15', draw: (ctx, t, s) => skin(ctx, t, s), out: { k: 'fn', lead: 0.42, dur: 1.15, fn: ridgesToLines } },
-  { id: 'H.17', draw: (ctx, t, s) => remember(ctx, t, s), out: { k: 'fn', lead: 0.52, dur: 1.2, fn: seamless(bookToMirror) } },
+  { id: 'H.17', draw: (ctx, t, s) => remember(ctx, t, s), out: { k: 'fn', lead: 0.34, dur: 1.15, fn: seamless(bookToMirror) } },
   { id: 'H.18', draw: (ctx, t, s) => question(ctx, t, s), out: { k: 'fn', lead: 0.46, dur: 1.25, fn: seamless(stubToClock) } },
   { id: 'H.20', draw: (ctx, t, s) => blankClock(ctx, t, s), out: { k: 'fn', lead: 0.56, dur: 1.2, fn: seamless(dialToGate) } },
   { id: 'H.21', draw: (ctx, t, s) => gate(ctx, t, s), out: { k: 'fn', lead: 0.36, dur: 1.3, fn: seamless(gateToCake) } },

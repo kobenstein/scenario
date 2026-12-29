@@ -1,6 +1,6 @@
 // Station C, how the drug came about: molecules tried at a notch, the short bridge over the old road, and the tablet with its name.
 import { art, blob, circlePts, clamp, form, halo, lin, memo, mix, mixHex, P, personF, q4, s2, scaled, spline, type, W, widthOf } from '../../../../bausatz/index.mjs';
-import { body, fade, hoop, rim } from './signs.mjs';
+import { body, fade, hoop, rim, you } from './signs.mjs';
 import { box, faded, ground, near } from './c_kit.mjs';
 import { KITTEL, molecule, moleculeOf, RENTO, small, tablet } from './c_props.mjs';
 
@@ -125,7 +125,7 @@ export function bridge(c, t, { piers, road, cart, labels, blank, mol, drift }) {
     type(c, '2.5 to 4', 1500, 794 + low, { size: 112, align: 'center', color: P.cream, a: s2(second * 1.5) });
     type(c, 'YEARS', 1500, 838 + low, { size: 32, font: 'sans', weight: 700, sp: 8, align: 'center', color: P.cream, a: s2(second * 1.5) });
   }
-  if (source > 0) small(c, 'THE COMPANY’S OWN COMPARISON', 1500, 883, { size: 26, align: 'center', a: s2(source) });
+  if (source > 0) small(c, 'THE COMPANY’S OWN COMPARISON', 1500, 868, { size: 26, align: 'center', a: s2(source) });
 }
 function span(c, piers) {
   const step = (RX - LX) / 19;
@@ -176,10 +176,20 @@ function sheetOnRock(c, a) {
 
 // ── the tablet with its name ──
 export const TAB = [960, 500, 372];
+/** It lies close to the lens, leaning and cut off by the page: the point `from` of its drawing is at (x, y) */
+const LIES = { from: [960, 475], x: 1300, y: 440, s: 1.68, rot: -0.15 };
+export const tabletPoint = ([px, py]) => {
+  const [dx, dy] = [(px - LIES.from[0]) * LIES.s, (py - LIES.from[1]) * LIES.s];
+  return [LIES.x + dx * Math.cos(LIES.rot) - dy * Math.sin(LIES.rot), LIES.y + dx * Math.sin(LIES.rot) + dy * Math.cos(LIES.rot)];
+};
 /** turn 0..1 = the molecule turns and is the tablet · name 0..1 = the letters are pressed into its rim */
 export function namedTablet(c, t, { turn, name }) {
   ground(c, 'tablet room', (x, y) => 0.08 + 0.62 * near(x, y, 960, 470, 700, 0.8, 1.5), [[0, '#040d20'], [0.35, '#0b2c48'], [0.7, '#22687c'], [1, '#a9dcc8']]);
   c.drawImage(art('c tablet table', W + 240, 460, (q) => form(q, (p) => p.ellipse(1080, 420, 1300, 380, 0, 0, 7), '#08233c', fade(1080, 40, 1080, 300, '#5fa8a8', 0.75))), -120, 640, W + 240, 460);
+  scaled(c, LIES.x, LIES.y, LIES.s, (q) => { q.translate(-LIES.from[0], -LIES.from[1]); bigTablet(q, { turn, name }); }, LIES.rot);
+  you(c, 330, 968, 300, { t, age: 60, yaw: 1.25, stoop: 0.22, nod: 0.7, l: 0.3, r: 1, top: 0.9 }); // so one sees how large the thing is for you
+}
+function bigTablet(c, { turn, name }) {
   const [x, y, r] = TAB;
   c.drawImage(art('c tablet shadow', 1300, 360, (q) => { for (let i = 0; i < 5; i++) form(q, (p) => p.ellipse(650, 180, 500 - i * 24, 120 - i * 10, 0, 0, 7), 'rgba(2,10,24,.2)'); }), x - 560, y + 150, 1300, 360);
   const shown = s2(turn);
@@ -215,5 +225,5 @@ export function namedTablet(c, t, { turn, name }) {
 export const halves = () => {
   const [x, y, r] = TAB;
   const wall = r * 0.34 * Math.sqrt(1 - 0.74 ** 2);
-  return [-1, 1].map((side) => Array.from({ length: 160 }, (_, i) => { const a = (i / 160) * 2 * Math.PI; const up = Math.sin(a) * side > 0 ? Math.sin(a) : side * 0.03; return [x + Math.cos(a) * r, y + 60 - wall + up * r * 0.74]; }));
+  return [-1, 1].map((side) => Array.from({ length: 160 }, (_, i) => { const a = (i / 160) * 2 * Math.PI; const up = Math.sin(a) * side > 0 ? Math.sin(a) : side * 0.03; return tabletPoint([x + Math.cos(a) * r, y + 60 - wall + up * r * 0.74]); }));
 };

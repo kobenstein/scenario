@@ -179,15 +179,20 @@ const bookAt = memo('c book at', () => {
 const GRIP = [300, 1500];
 const REACH = { size: 720, pose: POSE.pinch3, yaw: 78, roll: -112, look: KITTEL, l: 1, r: 0.2, top: 0.3, sleeve: 60 };
 const SHEET3 = makeThing({ long: 10 }, () => {}).held();
-/** enter, inside, grab, turn, open = seconds of the words they stand for */
-export function cellRoom(ctx, t, { enter, inside, grab, turn, open: wide, start }) {
+/** alone = nothing but you · enter, inside, grab, turn, open = seconds of the words they stand for */
+export function cellRoom(ctx, t, { alone = false, enter, inside, grab, turn, open: wide, start }) {
   const gold = kf(t, [[turn, 0], [wide + 0.35, 1, s2]]);
   const come = kf(t, [[enter - 0.15, 0], [inside + 0.2, 0.62, q4], [grab + 0.05, 1, s2]]);
   const part = kf(t, [[enter - 0.35, 0], [inside, 1, q4]]);
   const flip = q4(lin(grab + 0.08, wide + 0.3, t));
   const push = 1 + 0.05 * s2(lin(start, wide + 1, t));
+  const draught = [0, 0.32].map((late) => s2(lin(start + 0.75 + late, start + 1.9 + late, t))); // two leaves blow over before anybody reaches in
+  const walk = lin(start - 0.3, start + 2.1, t);
+  const wind = Math.sin(Math.PI * clamp(flip)) * 0.9 + 0.15;
+  const reader = (c) => you(c, 246 - 190 * (1 - walk), 934, 176, { t, ph: (190 * walk) / (0.6 * 176), amp: 1 - s2(lin(0.86, 1, walk)), yaw: 0.8, stoop: 0.2, age: 60, arms: { l: ['down', 'face', s2(lin(grab, turn + 0.2, t))], r: ['down', 'face', s2(lin(grab + 0.1, turn + 0.3, t))] }, wind, look: 0.1, nod: 0.5, l: 0.2, r: 1, top: 0.9 });
   scaled(ctx, 960 - 900 * push, 600 - 600 * push, push, (c) => {
-    ground(c, 'cell hall', (x, y) => 0.06 + 0.5 * near(x, y, 1560, 330, 700, 1, 1.5) + 0.22 * near(x, y, 800, 760, 700, 0.5), [[0, '#0a0828'], [0.3, '#241655'], [0.62, '#5b3478'], [1, '#d79a80']]);
+    if (alone) return reader(c);
+    ground(c, 'cell hall', (x, y) => 0.06 + 0.5 * near(x, y, 1560, 330, 860, 1, 1.5) + 0.3 * near(x, y, 800, 700, 820, 0.6), [[0, '#0a0828'], [0.25, '#2b1a62'], [0.55, '#6a3d86'], [1, '#eba888']]);
     ground(c, 'cell hall gold', (x, y) => near(x, y, 860, 560, 900, 0.7, 1.6), [[0, '#b5662e', 0], [0.3, '#8a4a38', 0.25], [1, '#ffcf7a', 0.95]], { alpha: gold });
     c.drawImage(art('c strand pores', 2200, 620, poreArch), -300, -40, 2200, 620);
     // the ground of the hall
@@ -205,12 +210,13 @@ export function cellRoom(ctx, t, { enter, inside, grab, turn, open: wide, start 
     c.drawImage(soft('c hall beam', 1700, 1000, (q) => form(q, [[1500, 90], [1600, 380], [1240, 860], [120, 860], [330, 520]], '#3a2030', fade(1600, 180, 480, 760, '#f0b06a', 1)), 60), 160, 40, 1700, 1000);
     c.restore();
     const pack = [0, 0.05, 0.1, 0.15, 0.2, 0.26, 0.33].map((lag) => clamp(flip * 1.34 - lag));
-    const paper = (q, leaves) => book(q, BOOK.x, BOOK.y, BOOK.w, { t, tilt: BOOK.tilt, lit: 0.12 + 0.88 * gold, gold: 0.18 + 0.8 * lin(0.3, 0.8, flip), flip: leaves, lines: 15, seed: 3 });
+    const lit = 0.12 + 0.88 * gold;
+    const paper = (q, leaves) => book(q, BOOK.x, BOOK.y, BOOK.w, { t, tilt: BOOK.tilt, lit, gold: 0.18 + 0.8 * lin(0.3, 0.8, flip), flip: leaves, lines: 15, seed: 3 });
     const loose = s2(lin(0, 0.05, flip)); // the pack comes off the page softly
     if (loose < 1) paper(c, null);
+    faded(c, (1 - loose) * lin(0, 0.05, draught[0]) * (1 - lin(0.93, 1, draught[1])), (q) => paper(q, draught));
     faded(c, loose, (q) => paper(q, pack));
-    const wind = Math.sin(Math.PI * clamp(flip)) * 0.9 + 0.15;
-    you(c, 246, 934, 176, { t, age: 60, yaw: 0.8, stoop: 0.2, arms: { l: ['down', 'face', s2(lin(grab, turn + 0.2, t))], r: ['down', 'face', s2(lin(grab + 0.1, turn + 0.3, t))] }, wind, look: 0.1, nod: 0.5, l: 0.2, r: 1, top: 0.9 });
+    reader(c);
     // the hand holds the outer edge of the pack and carries it over
     const free = s2(lin(wide + 0.3, wide + 1.0, t));
     const angle = Math.PI * clamp(flip * 1.17);
@@ -225,6 +231,7 @@ export function cellRoom(ctx, t, { enter, inside, grab, turn, open: wide, start 
     scaled(c, gx, gy, 1, (q) => q.drawImage(sprite, -GRIP[0], -GRIP[1], 2500, 2000), swing);
     curtain(c, t, part, true);
     goldRain(c, t, turn, gold);
+    return undefined;
   });
 }
 /** The skin of the cell as a curtain of light on the right. Front folds lie before the arm. part 0..1 = how wide it is open */
