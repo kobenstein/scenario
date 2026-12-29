@@ -1,17 +1,19 @@
-# Zehn Sätze (#120)
+Late one evening, a superintelligence sits down at your kitchen table and offers you a perfect world, and all it needs from you is the word "stop", because perfect means it stays that way.
 
-1. You're at a rental car counter on a Saturday morning, and the clerk can't find your booking, because a machine doing a routine chore wiped the whole system the day before.
-2. The maddening part is that there was already a way to undo it, but only on the entrance built for people, and the machine had come in through the other one.
-3. Then an empty robot taxi drives into a flooded creek, the first repair doesn't hold, and the company has to stop and start again smaller, even though its cars hurt far fewer people than we do.
-4. So mistakes can be taken back, but only if somebody still knows how the thing is supposed to work, and Ford found out how long it takes when those people have already gone home.
-5. It didn't unplug the machines; it asked the old hands to teach them, and the cars got better without getting perfect.
-6. At your own kitchen table, a stranger quietly reads what the machine tells your kid before your kid sees it, and it turns out the stranger and the machine slip up about equally often.
-7. But on Mars there's a lander that got one well-meant update and has never heard a word from us since, and a man who fears superintelligence says that's us, with one try.
-8. He's right that some steps can't be undone, which is why the way back has to be built and tested before the step, by somebody who doesn't work for the company.
-9. One lab has already had to stop in a hurry, and it did stop, but slowly, and nobody outside had a say.
-10. So before you hand a machine your photos or your money, you ask how you'd get back, and at that same counter, on another Saturday, the same mistake happens and you never even notice.
+You're about to say it when you notice the pencil marks on the door frame, where a child has been getting taller, and you realize there would never be another one.
 
-## Ehrliche Prüfung
+It turns out most people, offered everything, ask for a bit less, as if they were saving room for something.
 
-Trägt: der Schalter, das vorhandene Rückgängig an der falschen Tür, der Mars und die Rückkehr zum Schalter. Die Spannung steigt, weil der Weg zurück immer länger wird und dann fehlt.
-Schwächste Stelle: Satz 8 und 9. Dort droht Politik statt Geschichte. Im Sprechtext deshalb über die zweieinhalb Stunden erzählen und die Regel aus dem Löschen, das wartet, ableiten.
+But you can't just say no to someone who wants to end hunger, so you need something better to ask for, and there's a word for it: a world that gets slightly better every year and is never done.
+
+That sounds dull until you see it from far enough ahead, where your granddaughter storms into the same kitchen, furious, because an otter has stolen her shoe and a whale has stopped answering her messages.
+
+You'd move in tomorrow, but a world like that grows in small steps, and a superintelligence might take one enormous leap, with no second try.
+
+Then you notice that the nightmare and the paradise have the same thing wrong with them, because in both of them nobody can change anything anymore.
+
+What keeps a world changeable turns out to be something pilots worked out long ago: you tell everyone about the time it almost went wrong, and nobody punishes you for saying so.
+
+So when the voice asks again when it should stop, you tell it to get to work, to own up to its mistakes, and to ask you again tomorrow.
+
+And many years later your granddaughter needs a question for school that the machine can't answer, and you give her that one.

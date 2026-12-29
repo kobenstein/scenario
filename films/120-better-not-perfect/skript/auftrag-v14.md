@@ -1,0 +1,10 @@
+# Auftrag für die Überarbeitung (text-v13 zu text-v14)
+Nur die genannten Stellen anfassen, alles andere bleibt Wort für Wort. Die fünf Änderungen und die erste kleine Änderung (3:51) aus kritik-v13.md umsetzen. Entscheidungen und geprüfte Fakten dazu:
+
+1. **Studie (0:56).** Die Pille zuerst, sie ist das Greifbarste. Geprüft: „Now imagine there was a magic pill of eternal youth“, der mittlere Wert war 120 Jahre (Tausende Menschen, neun Länder; dieselbe Studie lief danach in 27 Ländern mit ähnlichem Bild). Neu und stärker als „three quarters“: **Fewer than one in ten people asked for complete happiness.** Benutze am besten nur diese zwei Funde plus „most asked for less“, die Skala darf dann weg. Bei „dozens of countries“ bleiben ist in Ordnung, wenn es die Studie insgesamt meint.
+2. **Nach der Enkelin ein Stück Wirklichkeit (9:55).** Geprüft: In Basel schwimmen Leute im Sommer nach der Arbeit im Rhein heim, die Kleider in einem wasserdichten Schwimmsack in Fischform. In Singapur sind die Otter zurück mitten in der Stadt, nachdem der Fluss gesäubert wurde; sie leben in Familien. Das ist der Wow-Moment des Mittelteils: Teile dieser Zukunft gibt es schon. Zwei bis vier Sätze, mit Witz, dann weiter zu „fifty years too early“ und Clip C7. Gib acht, dass die Enkelin-Szene dadurch nicht erklärt wird.
+3. **Sahara-Wald halbieren.**
+4. **Berg, Kapitän, Schirm klarer,** wie vorgeschlagen.
+5. **Weg vom Gesetz, zurück zum Mann im Auto.** Vorschlag der Kritik übernehmen. New York bleibt mit einem richtigen, kurzen Satz, dazu eine klare Forderung, was als Erstes geschehen soll und wer es tun kann (ein Halbsatz: Gesetzgeber oder Labore). Einige Labore teilen freiwillig schon einzelne Fälle, sage also nie, dass es niemand tut. Die neue Brücke zu Clip C2 übernehmen, wenn sie beim Hören sofort klar ist.
+6. „somebody is going to be very kind to you“ **bleibt** (es knüpft an die Urgroßmutter an), aber sorge dafür, dass es in der Szene hörbar aufgeht, am besten mit einem halben Satz dort, wo sie dich ansieht, „as if you'd grown up without a sky“.
+7. Umfang höchstens 2.500 Wörter ohne Clips, alle fünf Clips.

@@ -1,15 +1,19 @@
 import re,numpy as np,soundfile as sf
 from concurrent.futures import ProcessPoolExecutor
-SRC='/home/user/scenario/films/120-better-not-perfect/skript/vo-v9.txt'
+SRC='/home/user/scenario/films/120-better-not-perfect/skript/vo-v16.txt'
 CL={'C1':"Imagine if I had a magic wand, and I could make the world one percent better. You wouldn't be able to tell.",
-'C2':"It's not to dial back the technology. It's not to stop A.I. It's to make better A.I.",
-'C3':"We don't say whether, we say when, and we plan for them.",
-'C4':"If we got unlimited free retries and fifty years to solve everything, it'd be okay."}
+'C2':"It's not to stop A.I. It's to make better A.I.",
+'C4':"If we got unlimited free retries and fifty years to solve everything, it'd be okay.",
+'C6':"The way you punish someone eternally is you put them in the world that doesn't ever change.",
+'C7':"Protopia is a direction. It's not a destiny."}
+AUSSPRACHE={'Yudkowsky':'Yoodkowsky','Saint Helena':'Saint Heleena'}
 items=[]
 for p in [x.strip() for x in open(SRC).read().split('\n\n') if x.strip()]:
     m=re.match(r'\[CLIP (C\d)\]',p)
     if m: items.append((CL[m[1]],'bm_george',0.9)); continue
+    if p=='[pause]': items[-1]=(items[-1][0],items[-1][1],2.2)
     if p.startswith('['): continue
+    for x,y in AUSSPRACHE.items(): p=p.replace(x,y)
     items.append((p,'am_michael',0.6))
 k=None
 def run(it):

@@ -83,3 +83,18 @@ livescience.com, decrypt.co/365897, goodmorningamerica.com (132473181), tomshard
 - Alle KI-Beispiele sind von 2026 (PocketOS und San Antonio April, OpenAI September). Vorschlag an Lino: behalten. Antwort steht aus.
 - **Neu:** Waymo hat am Samstag, 26.12.2026, den Betrieb in San Francisco während Sturm und Überflutung gestoppt, „offline until conditions are safe“. Grund laut Berichten: das Wetter, kein Fehler der Autos. Ein Auto mit drei Fahrgästen saß nach einem Baumsturz fest, niemand verletzt. Stand 28.12. kein Neustart gemeldet, vor Einbau neu prüfen. Quellen: evxl.co/2026/12/28/waymo-san-francisco-storm-pause-ojai-stranded-passengers, tldrdailynews.com (nach San Francisco Standard).
 - **Zahl überholt:** „nearly thirty-eight hundred cars“ war die Flotte beim Rückruf. Heute laut Waymo über 7.000 (evxl.co/2026/12/23/waymo-2026-15-cities-7000-vehicles-925000-weekly-rides). Satz in vo-v9 steht in der Gegenwart und muss geändert werden.
+
+## H. Neustart 29.12. (Protopia gegen Utopia)
+- **H1/H2** Thomas More, Utopia (1516), Wortspiel „kein Ort“ (Wikipedia „Utopia (book)“). Text Gutenberg 2130: „they wear the same sort of clothes“; Reisen nur mit „passport from the Prince“; ohne Pass „punished as a fugitive“, beim zweiten Mal „condemned to slavery“.
+- **H3** Hornsey u. a. 2018, Psychological Science (psychologicalscience.org): 27 Länder (Studie 2: 5.650) und 9 Länder (Studie 1: 2.392). Ideal bei 70–80 % des Höchstwerts, Lebenszeit im Schnitt 90 Jahre, mit Pille für ewige Jugend Median 120, IQ rund 130. „they wanted about 75% of a good thing.“ Gesundheit wurde häufiger voll gewählt als Glück.
+- **H4** Our World in Data, A history of global living conditions: um 1800 starben rund 43 % der Neugeborenen vor dem fünften Geburtstag, 2021 4 %. Umfrage 2015: 6 % der US-Amerikaner finden, die Welt wird besser.
+- **H5** TWA 514, 1.12.1974, 92 Tote, Mount Weather. Sechs Wochen davor fast derselbe Fehler bei United, die Meldung blieb im eigenen Haus (flyingmag.com/asrs).
+- **H6** NASA ASRS seit 1976, über 2 Mio. Meldungen, freiwillig, vertraulich (nasa.gov). Schutz vor Strafe mit Ausnahmen (Unfälle, Straftaten, Absicht).
+- **H7** MIT News 7.8.2024 (Barnett): Risiko je Fluggast-Einstieg 1 zu 350.000 (1968–77), 1 zu 13,7 Mio. (2018–22).
+- **H8** SAFE, Open Secure AI Alliance, Entwurf 4.8.2026, über 120 Mitglieder, Beinahe-Vorfälle inbegriffen, laut Nvidia (Justin Boitano) nach dem Vorbild der NASA (Axios 11.8.2026; unite.ai). Kein Beleg für Mitgliedschaft von OpenAI, Anthropic, Google; vor der Vertonung prüfen.
+- **Clips C6, C7** Kelly, Big Think, bigthink.com/the-well/protopia. Wortlaut am Video prüfen.
+- Kelly, Substack 27.7.2026: „one person’s utopia will become another person’s prison“.
+- **H3b** Originalstudie (durham-repository.worktribe.com/OutputFile/1334113): Pille mit ewiger Jugend, Median 120 (Studie 1, 9 Länder); weniger als jeder Zehnte wählte volles Glück (Studie 1); Studie 2 in 27 Ländern mit ähnlichem Bild.
+- **H5b** NASA Callback 204 bestätigt: sechs Wochen vorher entging eine United-Mannschaft knapp, die eigenen Piloten wurden gewarnt, die FAA informiert, die anderen Linien nicht.
+- **H9** Basel: Heimschwimmen im Rhein mit Schwimmsack „Wickelfisch“ (basel.com, Business Insider). Singapur: Otter zurück in der Stadt, leben in Familien (National Geographic, sg101.gov.sg).
+- **H10** Schildkröte Jonathan, St. Helena, 194. Geburtstag im Dezember 2026, lebt (wtoc.com 14.12.2026).
