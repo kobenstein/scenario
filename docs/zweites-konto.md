@@ -31,7 +31,7 @@ Die geplanten Aufgaben laufen nur in Konto A. In Konto B nicht noch einmal anleg
 
 ## Als Nächstes: sechs Filme bis 5.1.2027
 
-Plan, Termine, Aufteilung und ein Brief je Film liegen im privaten Repo unter `good-takeoff-intern/uebergabe/plan-2026-12-31-bis-2027-01-05/README.md`. Für Konto A sind dort #127 (1.1.), #128 (2.1.) und #121 (4.1.) vorgesehen, für Konto B #117 (31.12.), #120 (3.1.) und #125 (5.1.). Gültig ist immer `films/belegung/`. Es gilt Denkstufe high, auch wenn die Projektanweisungen von Konto A noch max nennen.
+Plan, Termine, Aufteilung und ein Brief je Film liegen im privaten Repo unter `good-takeoff-intern/uebergabe/plan-2026-12-31-bis-2027-01-05/README.md`. **Die Auswahl wird gerade geändert (Lino, 29.12.): #121 und #127 sind gestrichen und werden nicht gebaut.** Fest sind #117 (31.12.) und #120 (3.1.), beide Konto B. Gültig ist immer `films/belegung/`. Es gilt Denkstufe high, auch wenn die Projektanweisungen von Konto A noch max nennen.
 
 ## Übergabe Film #111 „AI Insiders: 2027 Will Feel Like 10 Years“: erledigt
 
