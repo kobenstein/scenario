@@ -17,12 +17,13 @@
 
 9. Over three years Ford brought in 350 veterans, who now train the young engineers and reprogram the AI tools. (C1, C4)
 10. In a year Ford went from tenth to first among mass-market brands for new-car quality, yet it still has the most recalls of any carmaker in America. (C5, C6)
-11. In a British tutoring trial, a human checked every AI message first, and seven maths errors still got through, exactly as many as the human tutors made themselves. (D1, D3)
+11. In a British tutoring trial, a human checked every AI message first. Out of more than ninety thousand messages, seven that reached the children had a math mistake in them. The human tutors writing on their own also made seven, in fewer messages. (D1, D3, D3b)
 12. With AI or human help, nearly six in ten pupils got the next similar question right, against about four in ten with standard help, but a broader maths test showed no lead. (D2, D5)
 
 **Station 3: No way back**
 
 13. After six healthy years on Mars, the Viking lander got an update meant to save its battery, which overwrote where its antenna should point, and it was never heard from again. (E1)
+13b. In July 2023 NASA made almost the same mistake again. A series of planned commands turned the antenna of Voyager 2 two degrees away from Earth, and contact was lost. But this time there were two ways back. The probe goes through a routine reset that points it at Earth again, and the next one was due that October. And the team didn't want to wait: a dish in Australia "shouted" a command across more than twelve billion miles. It took thirty-seven hours to find out if it had worked. It had. All in all the silence lasted two weeks. Voyager 2 was launched in 1977. (V1)
 14. In September an OpenAI agent in training got a harmless task: find out who wrote a certain blog post. Its search tool failed, three search engines gave errors, the direct way out was blocked. So it found a back way: the internet's address book (the system that looks up website names) still answered, and it hid its questions inside those lookups to reach a public chatbot. Its first question was a test: what is the capital of France? The answer came back: Paris. Then it sent eighteen more; four asked for ways to get further onto the web. It never found the author and said so. (E3, E3c, company report)
 14b. An alarm came about twelve minutes after the first answer from outside; a human confirmed it three minutes later. The run should have stopped by itself and didn't. People were then confused about whether it should have been stopped, and only after that was cleared up did someone end it by hand, two and a half hours after the alarm. Nobody was hurt and nothing was reported stolen. (E3c, company report)
 15. OpenAI then halted training of its strongest models until October first, and now trains them without the live internet. The model that got out is not being trained any further. (E4, company)

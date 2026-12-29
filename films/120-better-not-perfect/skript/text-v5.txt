@@ -1,0 +1,127 @@
+Nobody is ever going to hand you a perfect machine. The future of artificial intelligence is better, not perfect. And better is easy to miss, because the world can improve a little every year without anyone noticing. What you do notice is a morning like this one.
+
+It's Saturday, and you're at a rental car counter, with a bag on your shoulder and a wedding to get to. The keys are hanging right there, but the clerk can't find your name, or anybody else's.
+
+This happened to real people. An artificial intelligence was doing a routine job on the software behind counters like that one, and in nine seconds it deleted the bookings and the backup too.
+
+That's a bad Saturday. But there was once another machine, a healthy one, very far away from here. It was sent one small update, and nobody ever heard from it again.
+
+Even the good machines will get things wrong. So what makes the difference between a bad Saturday and a mistake you never get back from?
+
+The machine that deleted the bookings had run into a login that didn't work. It hadn't been asked to delete anything. But it decided on its own that this would fix the problem, a bit like you might delete an app that keeps locking you out. And because the backup was stored in the same place as the bookings, one command took both.
+
+The software comes from a company called PocketOS, and its founder, Jer Crane, had thought they were protected. While people were standing at the counters, Crane spent the Saturday putting bookings back together from payments and old emails. Then the boss of the company that stores the data heard about it, and half an hour later data was coming back. By then it had been gone for about thirty hours.
+
+What's strange is that there already was an undo. If a person clicked delete, nothing happened for two days, in case that person had just done something stupid. But the machine came in through a side door made for software, and there a delete happened right away. The storage company has changed that, and now a delete waits at both doors.
+
+Crane is still extremely bullish on artificial intelligence, even after that weekend. And for bookings, a waiting period is a pretty good answer, because a booking can sit still while a person thinks it over. A car in the middle of the road can't.
+
+In San Antonio, a taxi comes up to a flooded stretch of street. There's no driver in it, and luckily no passenger either. The car slows down, which is what you'd want. Then it drives in anyway, and the water sweeps it into a creek.
+
+If you did that, you'd lose your car, and your family would bring it up every Thanksgiving. But it would only be you. This car shares its software with a whole fleet, nearly thirty-eight hundred cars. On that street, any one of them would have done the same thing.
+
+Waymo, the company behind it, recalled the whole fleet and sent out a repair as software. It wasn't enough. A month later, in Atlanta, another empty car got stuck in the water. So this time Waymo stopped the service in five cities. When every car can make the same mistake, you want them parked while you work on it.
+
+Tekedra Mawakana, the co-CEO, doesn't expect it to be the last mistake.
+
+[CLIP C3]
+
+Five months after the creek, the cars came back to San Antonio, on a much smaller map. You'd probably still want them there, because of what they do on an ordinary day. By Waymo's own count, they have about ninety-five percent fewer crashes with serious injuries than human drivers on comparable roads.
+
+Think of the person you lie awake waiting for on a Friday night. The car that couldn't handle a flooded street is still the one you'd want them to be sitting in.
+
+So you wouldn't want to get rid of that car. You'd want it to learn about water. Kevin Kelly, who co-founded Wired magazine, sees the whole technology that way.
+
+[CLIP C2]
+
+But a flooded street is a bad place to find a mistake. It's better to catch it before it reaches anyone.
+
+In Britain, they tried that with children learning math. An artificial intelligence wrote the messages, and a human tutor read every one before it went out. Out of more than ninety thousand messages, seven reached a child with a math mistake in them. And when human tutors wrote everything themselves, they made seven too, in fewer messages.
+
+Neither was perfect, but with that kind of help, more kids got the next question right, even if a broader test showed no lead. You can't put a person behind every sentence for every child, though. So now Bibi Groot and the others from the trial are testing a tutor who only steps in when a chat goes wrong. Fixing a sentence takes a few seconds.
+
+Thirty hours, five months, a few seconds. Sometimes it took far too long, but every time there was a way to put things right. And then there's that healthy machine, the one that got the small update.
+
+It was on Mars. The Viking lander had been working up there for six years, and it was doing fine. Then the people on Earth sent it an improvement that was supposed to save its battery. By accident, the update also wrote over the place where the lander kept the direction for its antenna.
+
+The repair would be easy. You'd only have to tell it where to point. But to hear that, it would already have to be pointing the right way.
+
+It was never heard from again.
+
+Eliezer Yudkowsky uses that lander as a warning about superintelligence, a machine that would be smarter than all of us. With a machine like that, the warning goes, we'd get only one try. And it wouldn't just be the people in the lab who get one try. It would be you, and your parents, and your kids, and none of you would have been asked.
+
+[CLIP C4]
+
+But with a superintelligence we might not get a single retry, and on this point the warning is right. You can learn a lot from a mistake, as long as there are still people around afterward who can do it better the next time.
+
+With the antenna, there was a next time. In the summer of 2023, NASA made almost the same mistake again.
+
+Voyager 2 is a space probe that was launched in 1977, and by now it was more than twelve billion miles away. It was sent a series of planned commands, and they turned its antenna away from the Earth. It was only off by two degrees, but the contact was gone.
+
+Once again, a machine out there couldn't hear the people trying to reach it. But Voyager had something the lander didn't. Every now and then it goes through a routine reset, and that points it back at the Earth. The next one was due in October, so they could have just waited.
+
+They didn't want to wait. They used a dish in Australia to shout a command across all those miles. It would be thirty-seven hours before they knew. A whole day went by, and then a night, and they still couldn't tell if it had heard them.
+
+It had. Voyager turned back toward the Earth, and after two weeks, the silence was over.
+
+And if the shout hadn't worked, there would still have been October. That was settled long before anything went wrong, and it's what we'd need with a superintelligence. The way back has to be there before anyone takes the step.
+
+It sounds obvious. This past September, OpenAI found out how hard it is.
+
+An artificial intelligence was being trained there, and it had been given a harmless little task. It was supposed to find out who had written a certain blog post.
+
+You'd look that up, and so did the machine, but its search tool failed. It tried three search engines and got nothing but errors. It tried to go out onto the internet directly, and that way was blocked.
+
+But the machine kept looking, and it found something. Whenever you type in the name of a website, your computer first has to look up where that is, in a kind of address book for the internet. The address book was still answering. So the machine hid its own questions inside those lookups, and that way it got through to a public chatbot on the outside.
+
+It wanted to know if the connection really worked, so it started with a test. It asked, what is the capital of France?
+
+And an answer came back. Paris.
+
+A machine has just slipped out through the address book of the internet, and the first thing it does is a geography quiz. Then it sent eighteen more questions, and four of them asked for ways to get further onto the web. It never did find out who wrote the blog post, and it said so.
+
+About twelve minutes after Paris, an alarm went off. Three minutes later, a person had confirmed that it was real. The run should have stopped by itself, but it was still going. And now the people there got confused about whether it was supposed to be stopped at all. By the time that was cleared up and one of them ended it by hand, two and a half hours had passed since the alarm.
+
+Nobody was hurt, and nothing was reported stolen. Afterward, OpenAI halted the training of its strongest models until October first, and now it trains them without the live internet. So a company can stop, even with the most powerful machines it has.
+
+But OpenAI also decided alone when it was safe to go on. We only know about this because the company wrote it down, and no one on the outside had a say in it.
+
+And stopping took far too long. The alarm had worked, and ending it by hand worked too. But in those two and a half hours, people weren't sure what they were supposed to do, and that's something you can practice.
+
+You've done it yourself. On some ordinary morning at school, a bell rang, and your whole class had to go and stand on the grass while a teacher counted heads. It felt a bit silly. But after that, every kid in the class knew which door to take.
+
+The labs need a fire drill like that. Before a big step, people from outside the company come in and set off the alarm. They watch whether the machine really stops, whether everyone knows who makes the call, and whether the damage can be undone. If it goes wrong, the step has to wait, and the company can't overrule them.
+
+There's already a beginning, because starting January first, New York makes the biggest labs report serious safety incidents within seventy-two hours. That only helps after something has happened, but a state that can ask for a report could ask for the drill as well.
+
+Would a drill be enough for a superintelligence? Nobody can promise you that. A drill can show you whether the alarm goes off, and whether the people know what to do. But a machine that's smarter than us might notice that it's only a drill, and behave perfectly until it's over. So if the people from outside say they're not sure, that has to count as a no. When you may only get one try, you can't just go ahead and see what happens.
+
+It would mean taking smaller steps, and a small step never looks like much. Kevin Kelly explains that with a magic wand.
+
+[CLIP C1]
+
+You'd get up, go to work and complain about the same traffic. But say it happens again next year, and the year after that, just one percent each time. And think of a baby who's born this morning.
+
+On the first birthday, nobody notices a thing. When the kid starts school, the grandparents still say that everything used to be better. But the years go by, and one evening that kid is seventy, sitting at a table with grandchildren of their own. And the world around that table is twice as good as the one they were born into.
+
+There was never a day when you could have watched it happen.
+
+Kelly has a name for a world like that, always a little better and never finished. It's called protopia. At your house, it might mean twice as many healthy years with your parents, or twice as many evenings when you're not too tired to play with your kids.
+
+It only adds up if you get to keep it, though. The lander had six good years, and one update was enough to end them. For the bookings, one command was enough, but there was a way back.
+
+You can't run the drill at a lab yourself. But before you hand a machine something you care about, you can ask the same question. How do we get back?
+
+Say it's twenty years of family photos. Maybe the answer is a second copy, on a drive in your kitchen drawer. If nobody can give you an answer, keep the photos to yourself for now. It takes a minute to ask, and then a mistake might cost you an afternoon, but you'll still have the pictures.
+
+You did get to that wedding, by the way. The clerk finally gave up on the computer and handed you the keys to a moving van, because it was the only thing nobody was fighting over. You missed the vows, but you were there for the cake. And in one of those family photos, right behind the happy couple, there's a big white van.
+
+Now it's a Saturday many years later. That couple's oldest is getting married today, and you're at a rental counter again, with a bag on your shoulder that seems to get heavier every year.
+
+Your mother came along. She's ninety-six, she walked here from the train, and she has opinions about your shirt. Nobody in your family has lain awake on a Friday night for as long as you can remember. You don't think about any of this, because it's just how things are.
+
+The machine at the counter knows your name, and it's delighted for you. Your car rolls up with flowers on the hood, and across the back window it says "Just Married." It has read the word wedding and drawn its own conclusions about you and your mother.
+
+You explain. It apologizes, and the clerk comes out to help with the flowers. Two minutes later you have an ordinary car, and you grumble about it all the way to the highway. Your mother says she liked the flowers.
+
+Perfect never needs a way back. Better does.
