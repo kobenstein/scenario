@@ -4,7 +4,7 @@ vo-v6-ton.txt = one paragraph per line, made from skript/vo-v6.txt (final after 
   [CLIP Cn: speaker, youtube-id time, "wording"] -> the running take ends here and is the clip's LEAD-IN ('lead': Cn, its last sentence frames the clip);
                   then a slot entry (id Cn, 'slot': True, est_dur from clips_cfg.json). build_vo.py puts the cut clip there (<clipwav>/Cn.wav) or, while
                   there is no cut, a SILENT placeholder of est_dur (C7 12 s · C3 15 s · C14 16 s; C4 and C6 are cut).
-  [MID-ROLL]      -> inline after the five questions; the marker is removed, the paragraph ends its take ('midroll'): 1.7 s air + picture cut + music change.
+  [MID-ROLL]      -> inline after the five questions or cliffhangers; the marker is removed, the paragraph ends its take ('midroll'): 1.7 s air + picture cut + music change.
   [LÖSUNG]        -> structure mark of the solution part: that paragraph starts a take flagged 'solution' (timing.json 'solution'); the voice never sees it.
 Voice tags (STANDARD-STIMME.md: sparingly, at most one per paragraph, at its start; NEVER [softly] / [whispers] / [quietly] / [hushed], REGELN §5.4):
   vo-v6 carries none. Every take starts with TAG_DEFAULT '[calm, conversational]' (the takes are generated one by one; the same opening tag keeps the
@@ -16,10 +16,10 @@ muscle, C6 Zhavoronkov, the checkup in the late 2030s) · 6 trust (Kaeberlein, C
 subscribe 2, course 2).
 VOICE_FIX = TTS-only spellings of single words (display words stay the script's); RETAKE = per-take voice text for a retake (segments 'voice'),
 SEED = per-take seed for a retake with the same text, both filled after the Whisper / breath check (see README).
-usage: make_segments.py [vo-v12-ton.txt] [out segments.json]"""
+usage: make_segments.py [vo-v13-ton.txt] [out segments.json]"""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); FILM = os.path.normpath(os.path.join(HERE, '..', '..'))
-SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(FILM, 'skript', 'vo-v12-ton.txt')
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(FILM, 'skript', 'vo-v13-ton.txt')
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'segments.json')
 CFG = json.load(open(os.path.join(HERE, 'clips_cfg.json')))
 SECS = [('H', 'Artificial intelligence is learning to make your body age backwards.'), ('1', 'In a small city in New Zealand'),
@@ -29,7 +29,7 @@ TAG_DEFAULT = 'calm, conversational'
 TAG = {}          # take id -> tag instead of TAG_DEFAULT (None = no tag)
 VOICE_FIX = {}    # e.g. {'Kaeberlein': 'Kay-ber-line'} for one word the voice gets wrong
 RETAKE = {}       # take id -> voice text sent instead of 'text' (retakes after the Whisper / breath check, see README)
-SEED = {}         # vo-v12: all takes new, seed 4301; per-take seeds after the Whisper / breath check. v6 values are in git (before 29.12.2026)
+SEED = {}         # vo-v13: all takes new, seed 4301; per-take seeds after the Whisper / breath check. v6 values are in git (before 29.12.2026)
 MAXC = 480
 SPLIT_BEFORE = ('If software like this ends up', 'A future where that help reaches everyone', 'Want to learn how films like this are made?')   # subscribe calls and course lines are takes of their own
 CTA = ('If software like this ends up', 'A future where that help reaches everyone')
@@ -82,7 +82,7 @@ for s in seg:
     assert s['chars'] <= 520, (s['id'], s['chars'])
 assert sum(1 for s in seg if s.get('cta')) == 2, [s['id'] for s in seg if s.get('cta')]
 assert sum(1 for s in seg if s.get('course')) == 2
-assert sum(1 for s in seg if s.get('midroll')) == 4, [s['id'] for s in seg if s.get('midroll')]
+assert sum(1 for s in seg if s.get('midroll')) == 5, [s['id'] for s in seg if s.get('midroll')]
 assert sum(1 for s in seg if s.get('slot')) == 5 and sum(1 for s in seg if s.get('lead')) == 5
 assert sum(1 for s in seg if s.get('solution')) == 1
 assert sum(1 for s in seg if s.get('partner')) == 2
