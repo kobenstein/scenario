@@ -29,11 +29,5 @@ Schaden = 128 Billionen × Prozent bei 3 Grad × (Erwärmung / 3)².
 - **Andere Messart:** 143 Milliarden im Jahr durch Extremwetter 2000 bis 2019, 63 % davon bewertete Todesfälle ([Newman und Noy](https://pmc.ncbi.nlm.nih.gov/articles/PMC10541421/)). Nie auf dieselbe Linie.
 - **Nie verwenden:** die zurückgezogene Nature-Studie (38 Billionen). Zur korrigierten Fassung (32 Billionen) habe ich keine begutachtete Veröffentlichung gefunden, also auch nicht verwenden.
 
-## Fünf Folgen, je eine Zahl
-| Folge | Zahl | Grenze |
-|---|---|---|
-| Hitze | rund 370.000 Tote im Jahr durch den Klimawandel, Schnitt 2016 bis 2023 ([Lancet Countdown 2026](https://eurekalert.org/news-releases/1148895)) | Modellschätzung |
-| Essen | 8 % weniger Ernte weltweit bis 2050, auch wenn Bauern sich anpassen ([Nature-Studie, UC Berkeley](https://nature.berkeley.edu/news/2025/06/climate-change-cuts-global-crop-yields-even-when-farmers-adapt)) | Prognose |
-| Zuhause | US-Hausversicherung von 2019 bis 2025 rund 70 % teurer ([Dallas Fed](https://www.dallasfed.org/research/economics/2026/0324)) | auch wegen höherer Baukosten |
-| Wasser | rund die Hälfte der Menschheit hat zeitweise schweren Wassermangel ([IPCC](https://ipcc.ch/report/ar6/wg2/chapter/summary-for-policymakers)) | Klima ist nur ein Grund von mehreren |
-| Heimat | 44 bis 216 Millionen Menschen könnten bis 2050 im eigenen Land umziehen müssen ([Weltbank](https://www.cbsnews.com/news/climate-change-200-million-move-2050-world-bank-report)) | sechs Weltregionen, je nach Klimapolitik |
+## Fünf Folgen
+Mit Prognosen und dem, was die KIs dagegen tun: [FOLGEN.md](FOLGEN.md).
