@@ -20,7 +20,7 @@ Ehrlich dazusagen: 2.500 Dollar liegen über der Armutsgrenze, decken allein leb
 
 **Größenordnung (eigene Rechnung):** rund 271 Millionen Erwachsene mal 30.000 Dollar sind brutto etwa 8,1 Billionen Dollar im Jahr, noch ohne Kinder und ohne Gegenrechnung von Steuern und ersetzten Leistungen. Genau hier müssen die KIs zeigen, wer zahlt.
 
-**Land (Lino, 29.12.):** Gerechnet wird für die USA, das Modell soll auf Europa und andere Länder übertragbar sein. Deutschland als kurzes Rechenbeispiel ist ein Vorschlag von Claude.
+**Land (Lino, 29.12.):** Die Fragen an die KIs gelten nur für die USA. Wie weit sich das auf Europa und andere Länder übertragen lässt, erklärt später das Skript.
 
 **Aktueller Anlass:** Die EU-Kommission hat am 7.7.2026 eine neue Europäische Bürgerinitiative zum bedingungslosen Grundeinkommen registriert (citizens-initiative.europa.eu, Initiative 2026/000008). Laut Organisatoren beginnt die Unterschriftensammlung am 4.1.2027, und „hoch genug“ heißt dort mindestens 60 % des mittleren Einkommens im Land (https://eci-ubi.eu/). Starttermin vor dem Skript an der amtlichen Seite prüfen.
 
@@ -34,7 +34,7 @@ Ehrlich dazusagen: 2.500 Dollar liegen über der Armutsgrenze, decken allein leb
 - In Runde 2 und 5 heißen die Pläne der anderen nur „Plan X“ und „Plan Y“, damit kein Modell nach dem Namen urteilt.
 
 ## Runde 1: Recherche und Plan
-> Design a basic income for the United States that every resident receives without conditions, and that is enough on its own for a life in dignity. How much is it per month, what does it cost per year, and who pays for it? Build it so that the same model could also work in Europe and other countries.
+> Design a basic income for the United States that every resident receives without conditions, and that is enough on its own for a life in dignity. How much is it per month, what does it cost per year, and who pays for it?
 >
 > Today is [DATE]. Research this thoroughly on the web before you answer: real basic income trials and what they found, current US population, tax and budget figures, and the strongest arguments against. Prefer primary sources and recent data, and keep searching until your numbers hold up. These conditions are fixed and you may not weaken them:
 > - Universal: every resident receives it, regardless of age, income, wealth or job.
@@ -45,7 +45,7 @@ Ehrlich dazusagen: 2.500 Dollar liegen über der Armutsgrenze, decken allein leb
 >
 > A smaller payment, a payment that shrinks as a person earns more, or a payment tied to conditions does not count as a solution. Recovering money through general taxes is allowed if you show it openly.
 >
-> Commit to one plan. State: (1) how much each adult and each child gets per month, and what that covers in a cheap and in an expensive city, (2) what it costs per year, (3) exactly who pays, with amounts that add up to the cost, (4) what existing programs you keep, change or end, (5) the year it starts and how it is phased in, (6) who is worse off under your plan, and by how much, (7) how the model transfers: which parts stay the same in any country, which must change, and a short worked example for Germany with the amount set at 60 percent of German median income, the yearly cost, and who pays. Show your arithmetic. If you conclude that no plan can meet these conditions, say so and prove it with numbers instead of lowering the amount. Link a source for every figure you did not calculate yourself, and mark which figures are your own estimates. Maximum 1,800 words for the plan, then a list of sources.
+> Commit to one plan. State: (1) how much each adult and each child gets per month, and what that covers in a cheap and in an expensive city, (2) what it costs per year, (3) exactly who pays, with amounts that add up to the cost, (4) what existing programs you keep, change or end, (5) the year it starts and how it is phased in, (6) who is worse off under your plan, and by how much. Show your arithmetic. If you conclude that no plan can meet these conditions, say so and prove it with numbers instead of lowering the amount. Link a source for every figure you did not calculate yourself, and mark which figures are your own estimates. Maximum 1,500 words for the plan, then a list of sources.
 
 ## Runde 2: Der Angriff
 > Here are two other plans for the same task. [PLAN X] [PLAN Y] For each one, name the single flaw most likely to make it fail, and show it with numbers. Then say which of the two is more dangerous to try, and why. Be direct. Maximum 400 words.

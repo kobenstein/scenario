@@ -10,7 +10,7 @@ Stand 29.12.2026, 14:45 Wien, Konto B. **Pausiert:** Lino will zuerst alle Filme
 
 **Vorgabe (Lino):** echtes bedingungsloses Grundeinkommen, hoch genug für ein würdevolles Leben. Umgesetzt als mindestens 2.500 Dollar im Monat je Erwachsenem, Herleitung in FRAGEN.md.
 
-Gerechnet wird für die USA, übertragbar auf Europa und andere Länder.
+Die KIs rechnen nur für die USA. Die Übertragung auf Europa und andere Länder erklärt das Skript, nicht die KIs.
 
 **Offen:** Zusatzfrage zum Irrtum, Gemini oder Grok als dritte KI (Empfehlung: Gemini, bisher von Lino genannt: Grok).
 
