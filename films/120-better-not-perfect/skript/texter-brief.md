@@ -150,14 +150,14 @@ Zwei Denker: der Warner (kein zweiter Versuch) und der Philosoph Will MacAskill,
 
 **Station 1: Nine seconds**
 1. An AI agent, the kind of helper that writes and runs code by itself, was doing a routine job. Its login didn't fit, it decided on its own to fix that by deleting something, and wiped a car rental software company's database and its backups with a single command, in nine seconds by the founder's count. (A1, A2)
-1b. The backups were stored in the same place as the data, so they went too. The storage company also keeps separate copies elsewhere, for disasters like a hardware failure or a flood. (A8; that the rescue used these copies is not confirmed, so don't claim it)
+1b. The backups were stored in the same place as the data, so they went too. The storage company also keeps separate copies elsewhere, for disasters like a hardware failure or a flood. (A8; the company names these copies when asked, and it restored the data. Say both facts side by side, don't claim more)
 2. The next morning, a Saturday, people stood at rental counters to pick up cars, and their bookings were gone. (A4)
 3. An undo already existed: on the dashboard built for humans, a delete waited 48 hours, but the door the machine used had none; now both doors wait. (A6, company)
 4. Data came back about thirty hours after the wipe, just thirty minutes after the provider's boss heard about it. (A5)
 5. In San Antonio, an empty robotaxi slowed down, drove into floodwater anyway and was swept into a creek – and the whole fleet, nearly 3,800 cars, was recalled by software. (B1, B2)
 6. The first fix wasn't enough: a month later another empty car got stuck in water in Atlanta, and the service stopped in five cities. (B3)
 7. Those same cars have about 95 percent fewer serious-injury crashes than human drivers on comparable roads. (B5, company)
-8. Five months after the creek, the cars came back to San Antonio, on a much smaller map. (B4)
+8. Five months after the creek, the cars came back to San Antonio, on a much smaller map, with better water detection and areas they stay out of when it floods. (B4)
 
 **Station 2: Who still knows the way**
 
