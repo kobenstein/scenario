@@ -33,6 +33,7 @@ Herleitung, Daten und Belege: `hook-bauplan.md`, `feedback-log.md`, `analysen/re
 ## 2. Thema und Leitgedanke (vor jedem Gerüst)
 
 1. **Treffer-Check bestanden** (`treffer-check.md`): Thema hat in der Nische in ~30 Tagen ≥100k bei einem kleinen/mittleren Kanal geholt. Gewinner-Spur = Ereignis „KI passiert gerade“ im Präsens, Durchbruch, berühmte Stimme, Zeitraster-Szenario, „Singularität ist da + Hoffnung“. Wirtschafts-, System-, Ethik- und Lösungsthemen sind der **2. Akt**, nicht die Verpackung. (2.–5.11.)
+1a. **Leitfrage für neue Ideen: „Wie kann Superintelligenz zu einer besseren Welt führen?“** (Lino 29.12., Konto B: „aufzeigen, wie eine positive Zukunft mit Superintelligenz gelingen kann“, „der Leitgedanke, den wir in neuen Ideen verfolgen sollten“). Sie gilt für den ganzen Kanal und ersetzt nicht den eigenen Leitgedanken pro Film (2.). Umsetzung (Lesart von Claude): Jede neue Idee nennt in einem Satz ihre Antwort auf die Leitfrage. Die Leitfrage bestimmt den Blickwinkel, nicht die Verpackung: §2.1 (Lösungs- und Systemthemen als 2. Akt), §2.5d (Treffer-Tor) und §1.3 (kein Hype) gelten unverändert. Im Skript führt §1.7b die Antwort aus.
 2. **Ein Leitgedanke pro Film:** eine kluge, sofort verständliche Behauptung oder Perspektive, nicht abgelutscht. „Leitbild“ heißt Gedanke der Geschichte, **kein** Bildmotiv, das durch den ganzen Film trägt (28.10.). Höchstens eine Metapher; sieben Bilder für dieselbe Idee = „verkopft“ (23.10.).
 3. **Leitgedanke ohne Rechenbeispiel.** Wenn er eine Erklärung braucht, ist er keiner. Jede Zahl und jede Wirtschaftsbehauptung, die ihn trägt, vorher gegen naheliegende Einwände prüfen (Wettbewerb, Preise, wer zahlt). (19./20.10.)
 4. **Eigener Kernsatz:** ein zitierbarer Satz, der im Hook anklingt und am Ende zurückkehrt (Vorbild „the least alien it will ever be“).
@@ -326,6 +327,7 @@ Herleitung: Zuschauer-Kommentar 19.12. „your videos are getting very repetitiv
 8. **Vor jedem Upload gegen die letzten zehn Filme (Jakob 27.12.):** Titel, Bildtext, Einstieg und Motiv neben die letzten zehn öffentlichen Filme legen (YouTube straft repetitive Inhalte ab). Wirkt der Film gleich, wird er umgebaut oder verschoben (§15.2a). Die Good-2050-Reihe bleibt bei höchstens 1× pro Woche.
 
 ## Änderungslog
+- 29.12.2026: §2.1a neu: Leitfrage für neue Ideen, „Wie kann Superintelligenz zu einer besseren Welt führen?“ (Lino in Konto B). Skill `good-takeoff-thema-titel` und Idea-Dump-Ablauf fragen sie ab. Treffer-Tor und Gewichtung unverändert.
 - 29.12.2026: §1.7b neu: Aufmerksamkeit auf Lösungen lenken, Antwort je Station schon im Gerüst (Lino in Konto B). §2.1, §3.4a und §3.5 unverändert.
 - 28.12.2026: §10 „Denkstufe high für alles“, ersetzt max; auf max Entstandenes bleibt gültig (Lino in Konto B: „nein wir wollen alles auf high umstelle“). `film_ausnahmen` für #110 und #116 dadurch erledigt.
 - 28.12.2026: §5.5 Ziel-Länge 15–17 Min statt 18–22 für neue Filme (~2.400–2.700 Wörter, Tempo neu gemessen: 160 Wörter pro fertiger Minute), länger nur mit Begründung im Gerüst; angepasst §2.5i, §3.2a, §3.9, §7, §12, §15.7, Skills, `clip-schritt.md` und `tools/regel_check.py` (Jakob 28.12.: „filmlänge ja“).
