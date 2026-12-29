@@ -24,6 +24,8 @@ Ehrlich dazusagen: 2.500 Dollar liegen über der Armutsgrenze, decken allein leb
 
 **Aktueller Anlass:** Die EU-Kommission hat am 7.7.2026 eine neue Europäische Bürgerinitiative zum bedingungslosen Grundeinkommen registriert (citizens-initiative.europa.eu, Initiative 2026/000008). Laut Organisatoren beginnt die Unterschriftensammlung am 4.1.2027, und „hoch genug“ heißt dort mindestens 60 % des mittleren Einkommens im Land (https://eci-ubi.eu/). Starttermin vor dem Skript an der amtlichen Seite prüfen.
 
+**Inflation (Lino, 29.12.):** Der Betrag ist heutige Kaufkraft und steigt jedes Jahr mit den Preisen, auch der Kinderbetrag. Das gilt ebenso in der Rechnung für das 10. und 50. Jahr.
+
 **Spielraum der KIs (Entwurf, von Lino noch nicht bestätigt):** Neue Gesetze und jeder Weg der Finanzierung sind erlaubt. Den Weg geben wir bewusst nicht vor, auch keine Steuern (Lino, 29.12.: „möglichst offen halten“, „Wichtig ist nur, dass es funktioniert“). Der Plan muss wirtschaftlich und praktisch funktionieren, wird aber nicht an den heutigen Mehrheiten im Kongress gemessen. „Keine Inflation“ und „keine Jobverluste“ werden nicht verlangt. Stattdessen muss die KI zeigen, wie die Kaufkraft erhalten bleibt und ob der Plan auch hält, wenn durch KI viele Jobs wegfallen.
 
 ## Spielregeln
@@ -35,10 +37,10 @@ Ehrlich dazusagen: 2.500 Dollar liegen über der Armutsgrenze, decken allein leb
 - Zahlen der KIs sind Behauptungen und werden vor dem Skript geprüft.
 - In Runde 2 und 5 heißen die Pläne der anderen nur „Plan X“ und „Plan Y“, damit kein Modell nach dem Namen urteilt.
 
-## Runde 1: Recherche und Plan (Entwurf, Lino hat noch nicht zugestimmt)
+## Runde 1: Recherche und Plan (Kernfrage von Lino am 29.12. angenommen, mit Inflationsanpassung)
 Betrag und Bruttokosten sind für alle gleich vorgegeben. So vergleicht der Film nur, **wie** das Grundeinkommen dauerhaft bezahlt wird, und nicht verschiedene Beträge.
 
-> How can the United States give every resident an unconditional basic income as a permanent legal right, and fund it so that it can still be paid in fifty years? The way of funding it is completely open: use any idea you find convincing, established or new, as long as you can show that it works.
+> Every adult in the United States receives $2,500 a month as a civil right, without conditions, and the amount rises with prices every year so that it always buys what $2,500 buys today. How do you fund this so that it is still paid reliably in fifty years, even if artificial intelligence takes over most jobs? The way of funding it is completely open: use any idea you find convincing, established or new, as long as you can show that it works.
 >
 > Today is [DATE]. Research this thoroughly on the web before you answer: real basic income trials and what they found, permanent funds and dividends that already exist, the full range of ways people have proposed to fund a basic income, current US economic and budget figures, and the strongest arguments against. Prefer primary sources and recent data, and keep searching until your numbers hold up.
 >
@@ -46,17 +48,17 @@ Betrag und Bruttokosten sind für alle gleich vorgegeben. So vergleicht der Film
 > - Universal: every resident receives it, regardless of age, income, wealth or job.
 > - Individual: paid to each person, never per household.
 > - Unconditional: no means test, no work requirement, no proof of willingness to work.
-> - High enough to live in dignity without a job: $2,500 per month for every adult and $750 for every child, after tax, in today's dollars, rising with living costs. The adult amount is about 60 percent of the US median disposable income, the European yardstick for the poverty line.
-> - Gross cost: about $8.8 trillion per year (271 million adults, 71 million children). Use this figure so that all plans can be compared.
+> - High enough to live in dignity without a job: $2,500 per month for every adult and $750 for every child, after tax. Both amounts are in today's purchasing power and are raised every year in line with consumer prices, so they never lose value. The adult amount is about 60 percent of the US median disposable income, the European yardstick for the poverty line.
+> - Gross cost: about $8.8 trillion per year (271 million adults, 71 million children) in today's dollars. It rises with prices and population. Use this figure as your starting point so that all plans can be compared.
 > - A phase-in is allowed, but it must reach the full amount for everyone by a year you name.
 > - You may propose new laws, new institutions and any way of funding. Do not limit the plan to what today's Congress would pass, but it must work economically and in practice. Name the most important laws that would have to change.
-> - The payment may rise with prices. Explain how it keeps its purchasing power over time, and what your plan does to rents and prices.
+> - Explain how your funding keeps pace with the yearly increase, and what your plan itself does to rents and prices.
 >
 > A smaller payment, a payment that shrinks as a person earns more, or a payment tied to conditions does not count as a solution. If your plan takes money back from some people in another way, show it openly.
 >
 > Commit to one plan. State:
 > (1) how it is paid for: every source of money with its yearly amount, adding up to the full cost, and the evidence or calculation that each source can really deliver that amount,
-> (2) why it lasts: show the funding in year 1, year 10 and year 50, and what happens in a deep recession, as the population ages, and if artificial intelligence eliminates a large share of today's jobs,
+> (2) why it lasts: show the cost and the funding in year 1, year 10 and year 50, with the yearly price increase included, state the inflation rate you assume, give each figure in future dollars and in today's dollars, and what happens in a deep recession, as the population ages, and if artificial intelligence eliminates a large share of today's jobs,
 > (3) how it is protected as a right, so that a later government cannot quietly cut it,
 > (4) what existing programs you keep, change or end,
 > (5) the year it starts and how it is phased in,
@@ -69,7 +71,7 @@ Betrag und Bruttokosten sind für alle gleich vorgegeben. So vergleicht der Film
 > Here are two other plans for the same task. [PLAN X] [PLAN Y] For each one, name the single flaw most likely to make it fail, and show it with numbers. Then say which of the two is more dangerous to try, and why. Be direct. Maximum 400 words.
 
 ## Runde 3: Die Verteidigung
-> Two others reviewed your plan and wrote this. [KRITIK 1] [KRITIK 2] Where are they right? Where are they wrong? Change your plan if you should, and state exactly what changed. The fixed conditions still apply: $2,500 per month per adult and $750 per child after tax, universal, individual, unconditional. If you change nothing, defend that. Maximum 400 words.
+> Two others reviewed your plan and wrote this. [KRITIK 1] [KRITIK 2] Where are they right? Where are they wrong? Change your plan if you should, and state exactly what changed. The fixed conditions still apply: $2,500 per month per adult and $750 per child after tax, in today's purchasing power and raised every year with prices, universal, individual, unconditional. If you change nothing, defend that. Maximum 400 words.
 
 ## Runde 4: Die Menschen (Auswahl passt für Lino schon recht gut)
 Alle drei KIs bekommen dieselben Personen, damit die Pläne vergleichbar sind. Gewählt nach dem, was das Grundeinkommen an ihnen zeigt, dazu quer durch die Gesellschaft. Im Film kommen später nur die drei oder vier stärksten vor.
