@@ -1,0 +1,26 @@
+# Film #131 „I Asked 3 AIs to End Crime Without Spying“
+
+Stand 30.12.2026, Konto B. **Skript fertig, wartet auf Linos Abnahme.** Bild, Stimme und Musik noch nicht begonnen. Vorschlag Bildtext: „THE RULE: NO SPYING“.
+
+**Gültiger Sprechtext:** [vo-v9.txt](../../skript/vo-v9.txt), rund 20 Minuten.
+
+**Erledigt**
+- Sechs Gesprächsrunden mit drei KIs ([FRAGEN.md](FRAGEN.md), [gespraeche/](gespraeche/))
+- Prüfung an den Quellen ([AUSWERTUNG.md](AUSWERTUNG.md))
+- Fünf Kritik-Runden (`skript/kritik-*.md`), [Regel-Check](../../skript/regel-check.md)
+- Hörfassung mit kostenloser Stimme (`code/audio/hoerfassung_kokoro.py`), nur zum Probehören
+
+**So geht es weiter (Konto A, erst wenn `films/belegung/131.json` auf „frei“ steht)**
+1. In `films/belegung/131.json` als Konto A eintragen.
+2. Clips aus [clips-kandidaten.json](../../skript/clips-kandidaten.json) ansehen, Wortlaut und Rechte prüfen, 5 bis 10 einsetzen. Adressen: privates Repo, `uebergabe/131/`.
+3. Mordrate 2026 kurz vor dem Upload neu prüfen (im Skript „looks set for“).
+4. Stimme, Bildplan, Bau, Ton, Render nach dem Skill `good-takeoff-pipeline`. Die Marken `[LÖSUNG]` und `[MID-ROLL]` vor der Sprachausgabe entfernen.
+5. In die Beschreibung: Claude ist von Anthropic, und die Antworten der KIs sind gekürzt zitiert.
+
+**Beim Bild beachten**
+- „Text me when you get home“ ist das Leitmotiv: Anfang, Wendepunkt (Minute 9), Schluss. Beim letzten Mal ohne Angst.
+- Keine Küchentische, Bäckereien, Kaffeetassen, Großmütter (Lino, 30.12.).
+- Gewalt nie zeigen, Kinder nie als Opfer. Türen, Licht, Telefon genügen.
+- Vorwürfe gegen Polizisten sind Vorwürfe: „accused“ und „suspected“ stehen lassen.
+
+**Kosten bisher:** 1,84 Dollar bei fal, nur KI-Befragung ([verbrauch.md](../../verbrauch.md)).
