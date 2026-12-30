@@ -1,5 +1,15 @@
 # Film #132 „3 AIs Invented the Perfect Political Party for the US“
 
+**ÜBERHOLT DURCH ZWEITEN DURCHGANG (Jakob, 30.12.2026).** Vertonung und Bildplan nach vo-v8 ruhen.
+- Jakob fand die Liste der Probleme zu eng (Klima und Ungleichheit fehlten). Alle drei KIs wurden offener neu gefragt: [gespraeche-2/](gespraeche-2/), Vergleich in [VERGLEICH-2.md](VERGLEICH-2.md).
+- Jede KI soll danach ihr eigenes Wahlprogramm schreiben, ohne feste Zahl von Punkten und ohne vorgegebenes Ziel. Wortlaut: Runde 2 neu in [FRAGEN.md](FRAGEN.md). **Erst abschicken, wenn Jakob dem Wortlaut zugestimmt hat.** Jede KI bekommt nur ihre eigene Diagnose als PDF.
+- Danach Jakob die drei Programme nebeneinander zeigen, mit Vorschlag für Streit, Abstimmung und Parteienvergleich. Erst nach seiner Antwort das Skript neu schreiben. Vor der Stimme fragt Konto A Jakob, hochgeladen wird nur mit seinem Okay.
+- Kosten: `python3 code/tools/kosten.py check <höchstkosten>` vor jeder Anfrage, danach `add`. Bisher 4,09 $ von 20 $.
+- Clips: C1 geholt und geschnitten (privates Repo). C2 und C3 fehlen: Das Video gibt es nur auf YouTube mit Anmeldung. Der Wortlaut stimmt mit dem amtlichen Protokoll.
+- Thumbnails A/B/C sind als Entwurf fertig, Jakob hat sie noch nicht gesehen.
+
+# Stand vor dem zweiten Durchgang
+
 Stand 30.12.2026. **Skript und Hörfassung fertig, von Lino an Konto A übergeben** („bitte script un d hörfassung auf github damit ich am jakob account weiter machen kann“). **Den Text hat Lino noch nicht ausdrücklich bestätigt: vor der Stimme das Skript bestätigen lassen.**
 
 ## So geht es weiter (Konto A)
