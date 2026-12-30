@@ -19,7 +19,7 @@ export default (T) => {
   const mit = (draw, ...d) => (ctx, t, s) => { draw(ctx, t, s); daemmer(ctx, ...d); };
 
   // ── 6.01 bis 6.04 · Licht: tiefe Sonne auf der Hauswand · riesig: die Skeptikerfigur · ohne Ton: sie löst die Arme, nickt und hält dir die leere Hand hin ──
-  const wandCam = (t, s) => ({ x: glide(t, [[s.a - 0.7, -90], [s.b + 0.8, 30]]), y: glide(t, [[s.a - 0.7, -30], [s.b + 0.8, 26]]), z: mix(0.98, 1.1, s2(lin(s.a - 0.7, s.b + 0.8, t))) });
+  const wandCam = (t, s) => ({ x: glide(t, [[s.a - 0.7, -90], [s.b + 0.8, 30]]), y: glide(t, [[s.a - 0.7, -30], [s.b + 0.8, -22]]), z: mix(0.98, 1.07, s2(lin(s.a - 0.7, s.b + 0.8, t))) });
   const wand = (ctx, t, s) => { const [f, n, g] = [s.r(R('And then asks')), s.r(R('Fine')), s.r(R('So what do I get'))]; hauswand(ctx, t, wandCam(t, s), { offen: q4(lin(f + 0.5, f + 1.7, t)), nickt: s2(lin(n, n + 0.22, t)) - s2(lin(n + 0.3, n + 0.65, t)), haelt: q4(lin(g - 0.25, g + 0.6, t)), blick: s2(lin(f, f + 0.8, t)) }); };
 
   // ── 6.05 · Licht: ein heller Fleck im Regenhimmel · riesig: die leere Hand · winzig: der Tropfen · ohne Ton: ein einziger Tropfen fällt hinein ──
@@ -38,11 +38,21 @@ export default (T) => {
 
   // ── 6.09, 6.10 · Licht: der Himmel auf dem Papier · riesig: ein Himmel, der nichts sagt · winzig: du mit dem Spaten · dann laufen am Buchrücken zwei Farben auseinander ──
   const himmelCam = (t, s) => { const a = s.r(R('And then, slowly')); return { x: glide(t, [[s.a - 0.7, 0], [s.b, 0]]), y: glide(t, [[s.a - 0.7, 0], [a - 0.3, -8], [a + 2.4, -90], [s.b + 0.6, -96]]), z: glide(t, [[s.a - 0.7, 0.985], [a - 0.3, 1.0], [a + 2.4, 1.5], [s.b + 0.6, 1.62]]) }; };
-  const himmel = (ctx, t, s) => { const a = s.r(R('And then, slowly')); doppelseite(ctx, t, himmelCam(t, s), { schaut: s2(lin(s.w('sky') - 0.4, s.w('sky') + 0.3, t)), farbe: kf(t, [[a + 0.3, 0], [s.w('slowly') + 0.5, 0.12], [s.w('part') + 0.75, 1, s2]]) }); };
+  const himmel = (ctx, t, s) => { const a = s.r(R('And then, slowly')); doppelseite(ctx, t, himmelCam(t, s), { tut: lin(s.a + 0.35, s.a + 2.5, t), schaut: s2(lin(s.w('sky') - 0.4, s.w('sky') + 0.3, t)), farbe: kf(t, [[a + 0.3, 0], [s.w('slowly') + 0.5, 0.12], [s.w('part') + 0.75, 1, s2]]) }); };
 
   // ── 6.11 bis 6.13 · Licht: links Glut, rechts Mond durch denselben Spalt · riesig: ein Bett · ohne Ton: dasselbe Zimmer, in der Mitte geteilt, beide wach, beide heben dieselbe Hand ──
   const bettCam = (t, s) => { const [z, k] = [s.r(R('Two people lie')), s.r(R('Both are a child'))]; return { x: glide(t, [[s.a - 1.5, 0], [s.b + 0.8, 0]]), y: glide(t, [[s.a - 1.5, -322], [z - 0.7, -318], [s.w('bedroom') + 0.2, 0], [k, 0], [k + 1.6, 12], [s.b + 0.8, 14]]), z: glide(t, [[s.a - 1.5, 3.5], [z - 0.7, 3.1], [s.w('bedroom') + 0.2, 1.0], [k, 1.03], [k + 1.6, 1.12], [s.b + 0.8, 1.14]]) }; };
-  const bett = (ctx, t, s) => { const k = s.r(R('Both are a child')); bettraum(ctx, t, bettCam(t, s), { spalt: 10 + 3 * Math.sin(t * 0.8), hebt: q4(lin(k - 0.1, k + 1.2, t)), malt: s2(lin(s.w('know') - 0.2, s.w('know') + 0.5, t)) }); };
+  const bett = (ctx, t, s) => { const k = s.r(R('Both are a child')); bettraum(ctx, t, bettCam(t, s), { spalt: 10 + 3 * Math.sin(t * 0.8), hebt: q4(lin(k - 0.1, k + 1.2, t)), malt: s2(lin(s.w('know') - 0.2, s.w('know') + 0.5, t)),
+    worte: (c) => { // auf den Vorhang gestickt, wird mit ihm klein
+      const a = 1 - s2(lin(s.w('Two people') - 0.55, s.w('Two people') + 0.1, t));
+      if (a <= 0) return;
+      const [l, r] = [spoken(T, 'near the end', 'end', s.a), spoken(T, 'of the century', 'century', s.a, { 2: 'CENTURY' })];
+      c.save(); c.globalAlpha *= a;
+      const rund = [...Array.from({ length: 8 }, (_, i) => [1.3 * Math.cos(i * 0.785) + 0.4, 1.3 * Math.sin(i * 0.785) + 0.5, 1]), [0, 0, 0]]; // ein dunkler Saum, damit die Schrift auf den hellen Falten steht
+      for (const [dx, dy, d] of rund) words(c, t, l, 934 + dx, 234 + dy, { size: 38, align: 'right', dur: 0.45, color: d ? '#4a1830' : '#fff8e6' });
+      for (const [dx, dy, d] of rund) words(c, t, r, 986 + dx, 234 + dy, { size: 38, dur: 0.45, color: d ? '#14226a' : '#ffffff' });
+      c.restore();
+    } }); };
 
   // ════ links: die Welt ohne Plan ════
   const fahrt = (t, s, x0, x1, y0 = 0, y1 = 0, z0 = 1, z1 = 1.06) => { const u = lin(s.a - 0.7, s.b + 0.8, t); return { x: mix(x0, x1, u), y: mix(y0, y1, u), z: mix(z0, z1, u) }; };
@@ -58,7 +68,7 @@ export default (T) => {
 
   // ════ rechts: die Welt mit Plan ════
   // 6.18, 6.19 · Licht: Mond · riesig: ein Papierfächer · ohne Ton: es ist heiß, das Thermometer steht höher als auf dem alten Foto
-  const faecherCam = (t, s) => { const b = s.r(R('Hotter than')); return { x: glide(t, [[s.a - 0.6, -120], [b - 0.3, -60], [b + 0.8, 760], [s.b + 0.8, 800]]), y: glide(t, [[s.a - 0.6, 10], [b - 0.3, 0], [b + 0.8, -30], [s.b + 0.8, -30]]), z: glide(t, [[s.a - 0.6, 1.0], [b - 0.3, 1.04], [b + 0.8, 1.0], [s.b + 0.8, 1.04]]) }; };
+  const faecherCam = (t, s) => { const b = s.r(R('Hotter than')); return { x: glide(t, [[s.a - 0.6, -190], [b - 0.3, -130], [b + 0.8, 760], [s.b + 0.8, 800]]), y: glide(t, [[s.a - 0.6, 10], [b - 0.3, 0], [b + 0.8, -30], [s.b + 0.8, -30]]), z: glide(t, [[s.a - 0.6, 1.0], [b - 0.3, 1.04], [b + 0.8, 1.0], [s.b + 0.8, 1.04]]) }; };
   const faecher = (ctx, t, s) => { const b = s.r(R('Hotter than')); faecherbild(ctx, t, faecherCam(t, s), { steigt: s2(lin(b + 0.2, b + 1.2, t)) }); };
   const feldCam = (t, s) => fahrt(t, s, -60, 60, 10, -10, 1.0, 1.06);
   // 6.21, 6.22 · Licht: Mond · ohne Ton: dasselbe Haus, dunkel, die Schwelle ist leer
@@ -74,7 +84,7 @@ export default (T) => {
   const oben = (ctx, t, s) => {
     const [g, h] = [s.w('all that money'), s.w("and it's still")];
     decke(ctx, t, deckeCam(t, s), {
-      geld: lin(g - 0.3, g + 0.5, t), weg: lin(h - 0.1, h + 1.3, t),
+      auto: lin(s.a + 0.75, s.a + 3.5, t), geld: lin(g - 0.3, g + 0.5, t), weg: lin(h - 0.1, h + 1.3, t),
       worte: (c) => { const o = { size: 104, color: '#fff8e4', dur: 0.4 }; words(c, t, spoken(T, 'all that money', 'money', s.a), 250, 744, o); words(c, t, spoken(T, "and it's still hot", 'hot', s.a), 250, 856, o); },
     });
   };
@@ -85,7 +95,7 @@ export default (T) => {
   const wannenCam = (t, s) => { const [d, v, h, g, n] = [s.r(R('A lot of the damage')), s.r(R('The tub is still')), s.r(R('But the water has')), s.r(R("That's what the skeptic")), s.r(R('Not the old'))]; return { x: glide(t, [[s.a - 0.7, -120], [d, -60], [v - 0.5, 290], [v + 0.5, 1360], [h - 0.35, 1420], [h + 0.75, 2560], [g, 2590], [n + 0.4, 2640], [s.b + 0.8, 2820]]), y: glide(t, [[s.a - 0.7, 10], [v - 0.5, -20], [v + 0.5, -110], [h - 0.35, -116], [h + 0.75, -20], [n, 0], [s.b + 0.8, 50]]), z: glide(t, [[s.a - 0.7, 1.0], [d, 1.05], [v - 0.5, 1.12], [v + 0.5, 1.0], [h - 0.35, 1.03], [h + 0.75, 1.1], [s.b + 0.8, 1.16]]) }; };
   const wanne = (ctx, t, s) => {
     const [v, h, g, n] = [s.r(R('The tub is still')), s.r(R('But the water has')), s.r(R("That's what the skeptic")), s.r(R('Not the old'))];
-    wannenrand(ctx, t, wannenCam(t, s), { loeffel: t > v - 0.6 ? t - v - 0.75 : null, rand: s2(lin(h + 0.5, h + 1.2, t)), da: xo(lin(g - 0.45, g + 0.25, t)) - q4(lin(n + 0.1, n + 0.9, t)), finger: s2(lin(g + 0.25, g + 1.6, t)), karte: lin(n - 0.6, s.b + 1.4, t) });
+    wannenrand(ctx, t, wannenCam(t, s), { worte: (c) => words(c, t, spoken(T, 'stopped', 'rising', h - 0.2, { 'rising.': 'RISING' }), 3060, 262, { size: 92, color: '#2a3478', dur: 0.4 }), loeffel: t > v - 0.6 ? t - v - 0.75 : null, rand: s2(lin(h + 0.5, h + 1.2, t)), da: xo(lin(g - 0.45, g + 0.25, t)) - q4(lin(n + 0.1, n + 0.9, t)), finger: s2(lin(g + 0.25, g + 1.6, t)), karte: lin(n - 0.6, s.b + 1.4, t) });
   };
 
   // ── 6.34 bis 6.36 · Licht: ein heller Fleck auf den Fliesen · riesig: der geschlossene Hahn, dann der Mantel · ohne Ton: ein Tropfen, der nicht fällt; sie sieht dich an, zieht den Mantel aus und hält ihn dir hin, darin MY VERDICT ──

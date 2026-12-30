@@ -98,6 +98,61 @@ In `pictures.tsv` steht nach dem Zeichen ⇐ das Ding, das sich verwandelt. Fehl
 | H.12 | H.13 | Rahmen und Griff fallen, das Glas des Spiegels wird der Leuchtkreis |
 | H.13 | H.14 | die Linien der Pläne werden die Rohre an der Wand, der Leuchtkreis schrumpft zum goldenen Tropfen |
 | H.15 | 1.01 | der goldene Tropfen wandert von (1390, 560) nach (960, 470) und wird das Siegel des mittleren Umschlags |
+| 1.38 | 1.39 | Naht A → B: die Wasserkante y 700 und das Spiegelbild von CLAUDE (960, 800) bleiben stehen (`see()` und `nahtAB` in `lib/s1b_teile.mjs`, zu benutzen von Station A) |
+| 1.39 | 1.40 | hinter dem See hebt sich eine weiße Wand aus der Nacht, wir steigen: er war das Wasser in der Wanne |
+| 1.41 | 1.42 | durch das Messing des Hahns ins aufgeschnittene Rohr |
+| 1.42 | 1.43 | die Rohrwand zieht vorbei, das waagrechte Rohr läuft weiter bis zum Rad |
+| 1.44 | 1.45 | mit dem Strahl hinunter an die Fliesen |
+| 1.45 | 1.46 | am selben Strahl wieder hinauf zum Rad |
+| 1.46 | 1.47 | das liegende Handrad kommt auf uns zu und richtet sich auf |
+| 1.47 | 1.48 | eine Speiche des goldenen Rads schwingt einmal herum |
+| 1.48 | 1.49 | der Strang vom Berg läuft als Kabel ins Haus |
+| 1.49 | 1.50 | durch das Kellerfenster auf die Straße |
+| 1.51 | 1.52 | Bahn um Bahn klappt der Wandschirm über die Straße |
+| 1.52 | 1.53 | durch das Loch im Bogen von ASTRA |
+| 1.54 | 1.55 | auf die Ziegelwand des Kesselhauses zu |
+| 1.56 | 1.57 | Rauch des Kraftwerks zieht vor die Mauer |
+| 1.57 | 1.58 | das Gold vor dem Tor läuft zur Lache auseinander, darin die Hände |
+| 1.59 | 1.60 | die Kamera gleitet vom Rad weiter in den Raum |
+| 1.60 | 1.61 | durch die Mauer nach draußen vor das Tor |
+| 1.61 | 1.62 | **harter Schnitt, Werbepause 1**: Schild SOLD → das mittlere von drei Feldern |
+| 1.64 | 1.65 | unter dem Hof hängt der Hahn |
+| 1.65 | 1.66 | das Wasser steigt über den Schirm, du stehst darunter |
+| 1.66 | 1.67 | die Kette entlang hinauf, bis oben Wurzeln ins Wasser hängen |
+| 1.67 | 1.68 | ein Baumstamm zieht dicht vorbei |
+| 1.68 | 1.69 | ein Fächerflügel schwingt einmal herum |
+| 1.70 | 1.71 | die Wanne bekommt einen Papierrand, jemand hält das Blatt |
+| 1.72 | 1.73 | der Lichtkreis im Saal wird der Rahmen des Clips |
+| 1.73 | 1.74 | der Clip schrumpft zum Bildchen auf deinem Handrücken |
+| 1.79 | 1.80 | die Hand bleibt stehen, hinter ihr öffnet sich die Wand mit den zehn Hähnen |
+| 1.80 | 2.01 | Naht B → C: die vier Zeichen lösen sich von der Hand und werden Karten, das goldene Licht bei (1390, 560) bleibt (`nahtBC` in `lib/s1b_teile.mjs`) |
+| 2.51 | 3.01 | `nahtCD` aus `lib/s3_teile.mjs` (zu benutzen von Station C): die Person mit verschränkten Armen bleibt stehen, x 1500, Fuß y 850, 480 px, aus dem Dunkel links werden Rasen und Lampions |
+| 3.01 | 3.02 | das Gartenfest zieht sich zu einer gemalten Pappe auf einer Bühne zusammen, die Lampions hängen weiter |
+| 3.02 | 3.03 | die Pappen der Bühne fahren zu beiden Seiten weg, dahinter liegt das dunkle Verhörzimmer |
+| 3.07 | 3.08 | sie lässt die Lampe fallen, wir gehen mit ihr nach rechts durch die Wand bis an die Leiter |
+| 3.09 | 3.10 | die Sonne über dem Dach wird die Lampe über dem Treppenhaus, das Dach sinkt weg |
+| 3.17 | 3.18 | die 26 Ballonspuren biegen sich zu den Linien des Fingerabdrucks |
+| 3.19 | 3.20 | der riesige Abdruck schrumpft auf das eine Messblatt im Regal |
+| 3.21 | 3.22 | `openInto`: das Prüfblatt im Archiv wird der Rahmen für Clip C4 |
+| 3.22 | 3.23 | der Clip schließt sich in den Rahmen über der Rechnung |
+| 3.24 | 3.25 | Schwenk nach unten, die Rechnung läuft durch und kommt unter der Zimmertür herein |
+| 3.25 | 3.26 | harter Schnitt an der Werbemarke, Formreim: Papierfahne unter der Tür und Redemanuskript auf dem Pult |
+| 3.27 | 3.28 | wir fahren in das Glas, das sie hochhält, es ist das Mietglas neben dem Zitat |
+| 3.28 | 3.29 | die Münzen fliegen aus dem Glas und werden die Lampen am Kinoschild |
+| 3.30 | 3.31 | die Kamera kippt vom Schild hinunter auf den Gehweg |
+| 3.33 | 3.34 | der Boden klappt hoch, aus der Seitenansicht wird der Platz von oben |
+| 3.35 | 3.36 | wir tauchen in die Öffnung des goldenen Topfs, auf seinem Grund liegt der Saal |
+| 3.37 | 3.38 | `openInto`: die Leinwand im Saal wird Clip C5 |
+| 3.38 | 4.01 | der Clip schließt sich in das helle Fenster am Ende der Kirche |
+| 4.01 | 4.02 | die Nischen klappen reihenweise um und sind Briefkästen |
+| 4.02 | 4.03 | wir fahren durch den Briefschlitz und liegen über der Fußmatte |
+| 4.08 | 4.09 | das Armaturenbrett schiebt sich vor die Fußmatte |
+| 4.10 | 4.11 | die Klappe des Handschuhfachs öffnet sich wie ein Augenlid, wir schauen von innen hinaus |
+| 4.11 | 4.12 | ein Scheibenwischer wischt den Frühling weg, dahinter die zwei Häuschen |
+| 4.12 | 4.13 | Schwenk nach oben in den Hang voller Häuser |
+| 4.14 | 4.15 | eine Hand zieht das Nachtbild wie ein Foto zur Seite weg |
+| 4.17 | 4.18 | das Blatt füllt das Bild und gibt beim Senken das Tor frei |
+| 4.20 | 4.21 | eine helle Linie läuft über das Bild und macht eine Stufe, darunter liegt der Weg |
 | 4.23 | 4.24 | die Skeptikerfigur bleibt sitzen, Kopf bei x 620, y 430, aus Creme wird Abendblau (`nahtDE` in `lib/s4b_teile.mjs`, zu benutzen von Station D) |
 | 4.25 | 4.26 | im großen Heft fahren wir in die freie Zeile hinein, sie wird die Zeile, in die du schreibst |
 | 4.28 | 4.29 | die Heftseite sinkt als Bogen Papier auf die Dielen, der goldene Knopf richtet sich auf und wird die Papierwanne |

@@ -243,8 +243,8 @@ const BLASEN = [ // [x, y, Breite, Farbe, Inhalt, Spiegel, Phase]
 const LIEGT = (i) => [BLASEN[i][0] + 30 * Math.sin(i * 3.1), 962 + ((i * 53) % 90)];
 export const LACHE = [980, 1000, 210, 0.24]; // die Lache in der Mitte, aus ihr läuft die Kreuzung
 
-/** an 0..1 = das Flutlicht geht an (0 = nur die runde Lampe auf #14183f) · steht 0..1 = die Skeptikerfigur steht auf · fall = Sekunden, seit die Blasen fallen · still 0..1 */
-export function tribuene(ctx, t, cam, { an = 1, steht = 0, fall = -1, still = 0 }) {
+/** an 0..1 = das Flutlicht geht an (0 = nur die runde Lampe auf #14183f) · steht 0..1 = die Skeptikerfigur steht auf · frage 0..1 = ihre eine Blase geht auf · fall = Sekunden, seit die Blasen fallen · still 0..1 */
+export function tribuene(ctx, t, cam, { an = 1, steht = 0, fall = -1, still = 0, frage = 0 }) {
   layer(ctx, cam, 0.3, (c) => {
     c.drawImage(tribuenenhimmel(), -100, -100);
     form(c, [[952, 300], [968, 300], [978, 480], [942, 480]], '#23286a', sh(942, 0, 962, 0, '#8a84c0', 0.6));
@@ -307,6 +307,17 @@ export function tribuene(ctx, t, cam, { an = 1, steht = 0, fall = -1, still = 0 
       }
     });
   });
+  if (frage > 0) layer(ctx, cam, 0.9, (c) => { // die eine Frage, die übrig bleibt
+    c.save();
+    c.translate(1262, 414 + 4 * Math.sin(t * 1.8));
+    c.scale(frage, frage);
+    c.translate(66, -112);
+    halo(c, 0, 0, 380, '#ffe0a0', 0.6);
+    form(c, [[-96, 50], [-66, 116], [-20, 50]], '#ffe9b8');
+    form(c, rund(-196, -84, 392, 156, 62), '#ffe9b8', sh(-170, -100, 60, 30, '#fffdf0', 0.85), sh(196, 90, 40, 0, '#d99a5c', 0.45));
+    type(c, 'CHINA?', 0, 32, { size: 112, align: 'center', color: '#2a2560' });
+    c.restore();
+  });
   if (an < 1) flaeche(ctx, NACHT, 1 - an);
   const [lx, ly, lr] = FLUT;
   const [px, py] = [mix(lx, imBild(cam, 0.3, lx, ly)[0], an), mix(ly, imBild(cam, 0.3, lx, ly)[1], an)];
@@ -316,14 +327,31 @@ export function tribuene(ctx, t, cam, { an = 1, steht = 0, fall = -1, still = 0 
 }
 
 /** Übergang 5.20 → 5.21. Einzusetzen in scenes/s5a.mjs: { id: R('"The planet gets'), draw: zitat, out: nahtEF }. Beide Bilder zeigen an der Naht dasselbe: die runde Lampe auf #14183f. */
-export const nahtEF = {
-  k: 'fn', lead: 0.03, dur: 0.3,
+export const nahtEF = { // die Ziegelwand sinkt weg, die Lampe bleibt stehen, dahinter sitzt schon die Menge
+  k: 'fn', lead: 0.44, dur: 1.0,
   fn(ctx, u, before, after) {
-    before(ctx);
-    ctx.save();
-    ctx.globalAlpha *= s2(u);
+    if (u <= 0) return before(ctx);
+    if (u >= 1) return after(ctx);
+    const kante = 384; // Oberkante der Wand
+    const tief = 720 * (0.45 * u ** 1.8 + 0.55 * s2(u));
     after(ctx);
+    ctx.save();
+    ctx.globalAlpha *= 1 - s2(lin(0.05, 0.6, u));
+    ctx.beginPath();
+    ctx.rect(-60, -60, W + 120, kante + 60 + tief);
+    ctx.clip();
+    before(ctx);
     ctx.restore();
+    if (u > 0.62) return undefined;
+    ctx.save();
+    ctx.globalAlpha *= 1 - s2(lin(0.22, 0.62, u)); // sie wird im Sinken Nacht
+    ctx.beginPath();
+    ctx.rect(-60, kante + tief, W + 120, H);
+    ctx.clip();
+    ctx.translate(0, tief);
+    before(ctx);
+    ctx.restore();
+    return undefined;
   },
 };
 
@@ -659,10 +687,10 @@ const bahndeck = () => art('F bahndeck', W + 500, 620, (c) => {
   for (let i = 0; i < 15; i++) { const x = 60 + i * 170; form(c, kasten(x, -6, 7, 98), '#3a3a86'); form(c, kasten(x, 2, 60, 5), '#3a3a86'); }
 }, 1);
 const bahnzug = () => art('F bahnzug', 3000, 130, (c) => {
-  form(c, (q) => { q.moveTo(3000, 12); q.lineTo(300, 12); q.bezierCurveTo(170, 14, 70, 62, 6, 100); q.lineTo(20, 122); q.lineTo(3000, 122); q.closePath(); }, '#eef0fb', sh(0, 130, 0, 50, '#6a68b0', 0.75), sh(0, 0, 0, 40, '#fffaf0', 0.8));
-  form(c, (q) => { q.moveTo(268, 34); q.bezierCurveTo(200, 38, 150, 58, 112, 78); q.lineTo(230, 78); q.closePath(); }, '#181e58', sh(150, 30, 220, 80, '#8f9ae0', 0.6));
-  for (let i = 0; i < 28; i++) form(c, rund(340 + i * 94 + Math.floor(i / 9) * 30, 40, 64, 32, 8), '#ffdf9c', sh(0, 78, 0, 44, '#d99a5c', 0.5));
-  form(c, kasten(70, 96, 2930, 9), '#4a6cd0');
+  form(c, (q) => { q.moveTo(2700, 12); q.lineTo(300, 12); q.bezierCurveTo(170, 14, 70, 62, 6, 100); q.lineTo(20, 122); q.lineTo(2980, 122); q.lineTo(2994, 100); q.bezierCurveTo(2930, 62, 2830, 14, 2700, 12); q.closePath(); }, '#eef0fb', sh(0, 130, 0, 50, '#6a68b0', 0.75), sh(0, 0, 0, 40, '#fffaf0', 0.8));
+  for (const d of [1, -1]) form(c, (q) => { const m = (x) => (d > 0 ? x : 3000 - x); q.moveTo(m(268), 34); q.bezierCurveTo(m(200), 38, m(150), 58, m(112), 78); q.lineTo(m(230), 78); q.closePath(); }, '#181e58', sh(d > 0 ? 150 : 2850, 30, d > 0 ? 220 : 2780, 80, '#8f9ae0', 0.6));
+  for (let i = 0; i < 24; i++) form(c, rund(340 + i * 94 + Math.floor(i / 9) * 30, 40, 64, 32, 8), '#ffdf9c', sh(0, 78, 0, 44, '#d99a5c', 0.5));
+  form(c, kasten(70, 96, 2860, 9), '#4a6cd0');
   for (const x of [1220, 2100]) form(c, kasten(x, 12, 14, 110), '#4a4a90');
 }, 1);
 /** zug = x der Zugspitze · stand 0..1 = Zeiger der Zapfsäule */
@@ -717,7 +745,7 @@ export function zapfsaeule(ctx, t, cam, { zug, stand, fahrt = 0 }) {
 }
 
 // ════ 5.26 · die Linie auf der Fahrbahn ════
-// CO2 aus fossilen Quellen und Zement, Mrd. t im Jahr, ungefähre, noch nicht geprüfte Werte: siehe data/s5b_china_co2.json. Gezeigt wird nur die Form, keine Zahl.
+// CO2 aus fossilen Quellen und Zement, Mrd. t im Jahr: siehe data/s5b_china_co2.json. Gezeigt wird nur die Form, keine Zahl.
 const KURVE = (reihe) => ({ x: (jahr) => 330 + (jahr - 2000) * 52, y: (wert) => 985 - wert * 70, reihe });
 /** Punkt der Linie beim Anteil u der ganzen Länge */
 const bahnpunkte = (reihe) => memo('F co2 bahn', () => { const k = KURVE(reihe); return spline(reihe.map(([j, v]) => [k.x(j), k.y(v)]), 260); });

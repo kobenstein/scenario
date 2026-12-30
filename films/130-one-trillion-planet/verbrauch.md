@@ -11,6 +11,9 @@
 | 30.12. | Bau Station E | 1 | Opus 5.6, high | 356.166 |
 | 30.12. | Kritik Station E | 1 | Opus 5.6, high | 372.090 |
 | 30.12. | Bau Station F | 1 | Opus 5.6, high | 73.082 (letzter Abschnitt) |
+| 30.12. | Kritik Station F | 1 | Opus 5.6, high | 121.148 (letzter Abschnitt) |
+| 30.12. | Bau Station B | 1 | Opus 5.6, high | 356.982 |
+| 30.12. | Bau Station D | 1 | Opus 5.6, high | 210.133 |
 
 ## fal
 Siehe [kosten.json](code/docs/kosten.json). Die Grenze von 20 Euro gilt nur für die Befragung der KIs (Lino, 30.12.).
