@@ -4,3 +4,4 @@
 - C: AGI Explained: What It Does to Your Job · Bildtext: CAN AI DO YOUR JOB?
 - Leitgedanke (Jakob, 22.12.2026): AGI kommt Haken für Haken
 - Suchbegriff: what is agi (28.000 im Monat), agi explained (11.000), vidIQ 22.12.2026
+- Stand 30.12.2026: Bildtext B hat den Thumbnail-Test gewonnen und steht für alle. Die Titel A, B und C laufen seit 30.12. als Titel-Test gegeneinander, bis etwa 13.1.2027 (Werte in `youtube.md`)

@@ -127,4 +127,16 @@ Diese Anteile sind die Sicherung: Startet Studio für diesen Film einen neuen Te
 
 ### Einordnung
 - Der Film hält die Zuschauer länger als üblich, die Schwachstelle ist der Klick. Auch die Filme davor lagen unter 6 %: #113 5,4 % (nach 24 Stunden), #89 4,7 % (25.12.), #123 4,2 %
-- §15.3: kein Tausch von selbst, der Film hat über 2.000 Aufrufe. §8.10: Unter 6 % gehört ein neuer Titel oder Bildtext her, und der Test sperrt ihn nicht mehr. Der Vorschlag liegt seit 30.12. bei Jakob, ohne sein Okay ändert sich nichts
+- §15.3: kein Tausch von selbst, der Film hat über 2.000 Aufrufe. §8.10: Unter 6 % gehört ein neuer Titel oder Bildtext her, und der Test sperrt ihn nicht mehr. Jakob hat am 30.12. um 13:45 per Karte „Drei Titel testen“ gewählt
+
+## Titel-Test läuft seit 30.12.2026, 13:49 Wien
+Test & Compare, „A/B-Test“, „Nur Titel“. Nach dem Neuladen in Studio abgelesen: „Test wird ausgeführt…“, geschätzte Restdauer 13 Tage 23 Stunden, also bis etwa 13.1.2027.
+1. AGI, Explained in 20 Minutes (bisheriger Titel, steht weiter in der API)
+2. AGI Explained: How You'll Know It's Here
+3. AGI Explained: What It Does to Your Job
+
+- Das Thumbnail ist bei allen drei B „HOW CLOSE IS AGI?“, der Gewinner des ersten Tests
+- **Bis der Test endet, Titel und Thumbnail nicht anfassen, auch nicht mit `tools/titel_aendern.py`.** Jede Änderung beendet ihn (REGELN §8.10)
+- Vergleichswert vor dem Start: Klickrate 4,9 % bei 37.541 Impressionen (30.12., 13:22)
+- Die Beschreibung ist nach dem Speichern in Studio geprüft: Zeichen für Zeichen gleich mit `beschreibung.txt`
+- Der alte Thumbnail-Test ist damit in Studio gelöscht. Seine Anteile stehen oben, direkt vor dem Löschen noch einmal gleich abgelesen
