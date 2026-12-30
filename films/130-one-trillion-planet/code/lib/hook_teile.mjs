@@ -588,11 +588,24 @@ function wachlieger(c, t, { kante, kanteHell, warm, wind, tropfen, streif }) {
       k.stroke();
     }
     k.restore();
-    // Der Schopf über der Stirn: ihn fasst der Luftzug
-    for (const [i, [x0, y0, lang]] of [[262, 150, 250], [226, 112, 300], [186, 78, 260], [140, 46, 200]].entries()) {
-      const w = wind * (0.62 + 0.26 * Math.sin(t * 8 + i * 0.9) + 0.12 * Math.sin(t * 13.7 + i));
-      const spitze = [x0 + lang * mix(0.5, 0.34, w), y0 - lang * mix(0.34, 1.0, w)];
-      form(k, limb([[x0 - 60, y0 + 40], [x0 + 26, y0 - 8 - 22 * w], [mix(x0, spitze[0], 0.72) + 34 * (1 - w), mix(y0, spitze[1], 0.55)], spitze], [30, 21, 12, 2.5]), '#141232', sh(x0 + 150, y0 - 60, x0 + 20, y0, kante, 0.7));
+    // Das Ohr am Haaransatz: daran erkennt man das Profil sofort
+    form(k, (q) => blob(q, [[34, 492], [76, 520], [84, 572], [58, 622], [44, 676], [8, 702], [-28, 676], [-44, 610], [-40, 540], [-10, 500]]), mixHex(haut, '#a87563', 0.18), sh(120, 560, 30, 590, kante, 0.75), sh(-70, 640, 10, 610, tiefe, 0.85));
+    k.save();
+    k.strokeStyle = rgba(tiefe, 0.7);
+    k.lineCap = 'round';
+    k.lineWidth = 9;
+    k.beginPath();
+    k.moveTo(48, 538);
+    k.bezierCurveTo(4, 512, -28, 566, -10, 628);
+    k.moveTo(40, 584);
+    k.bezierCurveTo(12, 574, 8, 612, 22, 640);
+    k.stroke();
+    k.restore();
+    // Der Schopf über der Stirn: weich nach hinten gefallen, der Luftzug hebt nur die Spitzen
+    for (const [i, [x0, y0, lang, dick]] of [[150, 58, 210, 34], [262, 150, 230, 30], [216, 104, 300, 36], [96, 30, 170, 30]].entries()) {
+      const w = wind * (0.62 + 0.26 * Math.sin(t * 6 + i * 1.7) + 0.12 * Math.sin(t * 10.3 + i));
+      const spitze = [x0 - lang * mix(0.62, 0.2, w), y0 - lang * mix(0.5, 0.74, w)];
+      form(k, limb([[x0 - 70, y0 + 60], [x0 + 4, y0 - 10], [x0 - lang * mix(0.16, 0.0, w), y0 - lang * 0.4], spitze], [dick, dick * 0.9, dick * 0.55, 3]), '#141232', sh(x0 + 90, y0 - 60, x0 - 10, y0 - 20, kante, 0.4));
     }
     // Das nasse Tuch: quer über Stirn und Augen, hängt an der Schläfe herunter
     const p = 5 * Math.sin(t * 1.9);

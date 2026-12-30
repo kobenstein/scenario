@@ -530,6 +530,16 @@ export default (T) => {
             ctx.stroke();
           }
           ctx.restore();
+          const da = s2(lin(0.8, 1, u));
+          const vorn = s2(lin(0.12, 0.24, u)) * (1 - da);
+          const sonneVorn = () => {
+            if (vorn <= 0) return;
+            ctx.save();
+            ctx.globalAlpha *= vorn;
+            sonne(ctx);
+            ctx.restore();
+          };
+          if (u < 0.7) sonneVorn(); // vor dem Hügel, aber hinter den Leuten: niemand wird durchsichtig
           for (const [i, p] of leute.entries()) {
             const w = q4(lin(0.02 + i * 0.012, 0.42 + i * 0.012, u));
             if (w >= 1) continue;
@@ -538,20 +548,13 @@ export default (T) => {
             wanderer(ctx, p, t, { h: mix(p.h, 5, w) });
             ctx.restore();
           }
-          const da = s2(lin(0.8, 1, u));
           if (da > 0) {
             ctx.save();
             ctx.globalAlpha *= da;
             after(ctx);
             ctx.restore();
           }
-          const vorn = s2(lin(0.12, 0.24, u)) * (1 - da);
-          if (vorn > 0) {
-            ctx.save();
-            ctx.globalAlpha *= vorn;
-            sonne(ctx);
-            ctx.restore();
-          }
+          if (u >= 0.7) sonneVorn();
           return undefined;
         },
       }),
