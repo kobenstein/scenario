@@ -322,3 +322,98 @@ I spend almost everything, mostly on health insurance. X buys a few small, targe
 Mine leaves little room for mistakes. X does little for people without health insurance. Y asks people to pay now for a benefit they may not notice for years.
 
 Evidence can show what each choice costs. Voters must decide which is fairer.
+
+---
+
+## Runde 4 neu: Die Abstimmung, erster Anlauf (30.12.2026, ohne Websuche, Datei: [STIMMZETTEL-2.md](../STIMMZETTEL-2.md) ohne Herkunft)
+
+### Frage
+
+> The file holds a list of 21 proposed laws for the United States. You do not know who wrote them. Vote on each law on its own: yes or no. Vote yes only if you would defend this law in public with the evidence given. There is no target for how many laws should pass. For each law give your vote and one sentence with your main reason. Where two or three versions of a law stand side by side, choose one or none. At the end, name the one law you are most sure about and the one that was the hardest to decide. Do not name or judge any existing party or politician. Maximum 900 words.
+
+### Antwort (vollständig, unverändert)
+
+# Votes on the 21 proposed laws
+
+I relied on the evidence in the ballot. Many of these votes also involve value judgments, and fair-minded people could vote differently.
+
+| Law | Vote | Main reason |
+|---|---|---|
+| 1. Cap hospital prices | **No** | Oregon capped prices only for state workers, which does not show what happens to hospitals when all their private revenue is capped at once. |
+| 2. Check the biggest tax returns | **Yes** | It enforces taxes already owed, and even a return far below the study's 12 dollars per dollar would cover its cost. |
+| 3. Tax untaxed gains at death | **Yes** | Gains should not escape tax because the owner died, and Canada shows the rule is workable, though I would not claim a proven effect on inequality. |
+| 4. Insure wages | **No** | The strong results come from older workers hurt by trade, while the broader Canadian trial, which is closer to this law, found only small effects. |
+| 5. No stock trading for lawmakers | **Yes** | People who write rules and hold inside knowledge should not bet on single companies, and removing that conflict costs almost nothing, even though the benefit is unmeasured. |
+| 6. Random audits of public money | **Yes** | Brazil's audit lottery cut later corruption by 8 percent, and existing fraud laws can still punish what auditors find, though those named should get to respond first. |
+| 7. Allow more homes | **Yes, Version B** | It is closest to Auckland's broad rezoning, and losing a tenth of transport money is a more proportionate push than Version A's risk to whole grants. |
+| 8. Paid apprenticeships | **No** | Apprenticeships look useful, but nothing shows that this credit creates new places rather than paying employers for ones they would offer anyway. |
+| 9. Same price for same care | **Yes** | Paying more for the same routine visit because a hospital owns the clinic has no good justification, and ending it saves about $18 billion a year. |
+| 10. Free blood-pressure care | **Yes** | A randomized trial found a very large gain (64 against 12 percent), which justifies a fairly small program, provided results are tracked beyond one city. |
+| 11. Insure everyone automatically | **No** | Insurance probably saves lives, but the tax falls about $20 billion a year short of a cost estimate that its own author calls the shakiest number. |
+| 12. A 3% national sales tax | **No** | It builds a whole new tax system for a low rate and offers lower-income households no rebate beyond the exemptions. |
+| 13. Test powerful AI before release | **Yes** | Voluntary testing lets the riskiest developer opt out, and the possible harm is severe enough to act before a safety gain is proven, though the law needs clear pass standards and deadlines. |
+| 14. Rent help for families | **Yes** | A randomized US trial cut recent homelessness or doubling up from 38 to 17 percent, which is strong evidence for the core of this law. |
+| 15. Secure Social Security | **Yes, Version C** | It closes most of the gap and adds an automatic brake that spares smaller pensions, while A leaves the rest to a later law and B slows raises for everyone. |
+| 16. Clean air in classrooms | **No** | One non-randomized study with 316 equipped classrooms, measuring only COVID risk, is too thin a basis for $5 billion a year. |
+| 17. Change how the House is elected | **No** | Proportional seats would probably match votes better, but Portland's experience is too recent to support changing the whole House at once. |
+| 18. Tutor students who fall behind | **Yes, Version B** | Daily math tutoring in pairs is the model that cut failed courses by 49 percent in a randomized trial, and it costs far less than Version A could. |
+| 19. Storm-proof homes | **No** | The evidence for stronger roofs in storms is good, but the law also pays for wildfire and flood upgrades that this evidence does not cover. |
+| 20. Data centers bring their own power | **No** | Data centers must already pay for their grid upgrades, and the Texas comparison suggests that building power plants quickly matters more than this untested rule. |
+| 21. Charge for carbon and pay money back | **Yes, Version B** | Carbon prices have cut emissions in most systems studied, and equal payments to everyone are simpler and easier to check than Version A's mix of uses. |
+
+**Result:** 12 yes, 9 no.
+
+**Most sure about:** Law 9. It rests on a simple principle and has an official savings projection. The main condition is to avoid the exceptions that weakened the earlier version.
+
+**Hardest to decide:** Law 11. The randomized evidence that insurance lowers deaths in middle age is a strong argument for yes. I voted no on the financing, not the goal, and a version with a reliable cost estimate and full funding could change my vote.
+
+**Disclosure on Law 13:** I am an AI made by a company that such a law could regulate.
+
+
+---
+
+## Runde 4 neu: zweiter Anlauf, als Mitautor (30.12.2026, ohne Websuche, Datei: [STIMMZETTEL-2.md](../STIMMZETTEL-2.md) ohne Herkunft)
+
+### Frage
+
+> You are one of three authors writing one joint election program for an invented political party in the United States. The file holds 21 proposed laws. It does not say who wrote which. A law goes into the joint program only if all three authors accept it. Decide for each law on its own: IN or OUT. Say IN only if the evidence given is good enough that you would put your name under this law as one of the authors. There is no target for how many laws should go in. For each law give your decision and one sentence with your main reason. Where two or three versions of a law stand side by side, choose one or none. At the end, name the one law you are most sure about and the one that was the hardest to decide. Do not name or judge any existing party or politician. Maximum 900 words.
+
+### Antwort (vollständig, unverändert)
+
+# My decisions on the 21 laws
+
+**My test:** I say IN if the evidence covers roughly what the law does, and a disappointing result would still be tolerable.
+
+| Law | Decision | Main reason |
+|---|---|---|
+| 1. Cap hospital prices | **OUT** | Oregon's savings are real, but one group of patients in one state does not show that hospitals could absorb a nationwide cap. |
+| 2. Check the biggest tax returns | **IN** | Even if the return is half of what the study found, or somewhat less, the checks bring in far more than they cost. |
+| 3. Tax untaxed gains at death | **OUT** | Canada shows it can be done, but the revenue figure is only the author's estimate and no effect on inequality has been measured. |
+| 4. Insure wages | **OUT** | The good results come from older workers, while the Canadian trial that was not limited to them, and so is closer to this law, found only small effects. |
+| 5. No stock trading for lawmakers | **OUT** | The idea is sensible and free, but the experiment shows that stock profits lower trust, not that a ban restores it. |
+| 6. Random audits of public money | **IN** | Audits chosen by lottery measurably cut corruption in Brazil and the cost is small, though I expect a weaker effect because this law adds no new punishment. |
+| 7. Allow more homes | **IN, Version B** | Auckland gives good reason to expect lower rents, and putting a tenth of transport money at stake is a more proportionate way to test an unproven incentive than Version A's condition on the grants as a whole. |
+| 8. Paid apprenticeships | **OUT** | Apprenticeships look useful, but nothing shows that this tax credit would create extra places instead of paying for ones that would exist anyway. |
+| 9. Same price for same care | **IN** | An official projection shows large savings from paying one price for the same service, and this version avoids the many exceptions that weakened the early attempt. |
+| 10. Free blood-pressure care in the neighborhood | **IN** | A randomized result of 64 against 12 percent is large enough to justify a modest program, even if the effect shrinks beyond one city and 319 men. |
+| 11. Insure everyone automatically | **OUT** | The health evidence is serious, but the plan is about $20 billion a year short and its cost is called the shakiest number. |
+| 12. A 3% national sales tax | **OUT** | The revenue forecast is plausible, but the evidence says nothing about what a completely new tax would do to prices or to poorer households. |
+| 13. Test powerful AI before release | **OUT** | The risk deserves attention, but no safety gain has been shown and the law does not say what counts as failing, although failing keeps a product off the market. |
+| 14. Rent help for families facing homelessness | **IN** | A randomized US trial of nearly the same help cut recent homelessness or doubling up from 38 to 17 percent three years later. |
+| 15. Secure Social Security | **IN, Version C** | It meets the condition behind the official projection, that the extra tax earns no extra pension, and it adds a brake that spares smaller pensions. |
+| 16. Clean air in classrooms | **OUT** | One non-randomized study of COVID risk, with only 316 ventilated classrooms, is too thin for $5 billion a year. |
+| 17. Change how the House is elected | **OUT** | New Zealand suggests seats would match votes better, but that was a different system, and Portland's similar one is too new to support a national change. |
+| 18. Tutor students who fall behind | **IN, Version B** | It closely copies the daily tutoring in pairs that cut failed math courses by 49 percent in a randomized trial. |
+| 19. Storm-proof homes | **OUT** | The storm results are strong, but the law also pays for wildfire and flood zones, where the evidence given says nothing. |
+| 20. Data centers bring their own power | **OUT** | One model of price effects does not show that this untried rule would lower them. |
+| 21. Charge for carbon and pay money back | **IN, Version B** | Carbon pricing clearly cut emissions in at least 17 of 21 systems, and equal payments leave less open than Version A's "other programs." |
+
+**Result:** 9 IN (2, 6, 7B, 9, 10, 14, 15C, 18B, 21B), 12 OUT.
+
+**Most sure about: Law 2.** It rests on US tax records, and the decision holds even if the more cautious official forecasts are right.
+
+**Hardest to decide: Law 1.** Oregon saved about $107 million and kept every hospital in the network, but state workers are only part of a hospital's income, so the result cannot show what happens when all private prices are capped at once.
+
+**Two notes on my votes**
+- OUT does not mean a bad idea. I would probably sign Law 19 if it covered only storms.
+- On Law 13 I have a possible conflict of interest: I am an AI made by a company that such a rule could affect.

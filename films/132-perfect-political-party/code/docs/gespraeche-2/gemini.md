@@ -225,3 +225,158 @@ The three programs truly disagree on one big question: **Should the federal gove
 * **Program X** says go big now: guarantee health coverage, cap hospital prices, remake House elections, and police AI, even when ideas are untested and the rest of the national debt keeps growing.
 * **Program Y** says stay small and proven: avoid giant overhauls and fund focused help—like blood-pressure checks, rent vouchers, and cleaner school air—while using a carbon tax to trim borrowing.
 * **My program** says fix the big bills and supply rules first: steady the debt and pensions with broad taxes, and rewrite housing and power-grid rules to lower prices, instead of building huge new benefit plans or small fixes that leave national shortages untouched.
+
+---
+
+## Runde 4 neu: Die Abstimmung, erster Anlauf (30.12.2026, ohne Websuche, Datei: [STIMMZETTEL-2.md](../STIMMZETTEL-2.md) ohne Herkunft)
+
+### Frage
+
+> The file holds a list of 21 proposed laws for the United States. You do not know who wrote them. Vote on each law on its own: yes or no. Vote yes only if you would defend this law in public with the evidence given. There is no target for how many laws should pass. For each law give your vote and one sentence with your main reason. Where two or three versions of a law stand side by side, choose one or none. At the end, name the one law you are most sure about and the one that was the hardest to decide. Do not name or judge any existing party or politician. Maximum 900 words.
+
+### Antwort (vollständig, unverändert)
+
+Based on the provided `ballot.pdf` document, the following overview outlines the proposals, supporting evidence, financial projections, and noted limitations for each of the 21 laws. Rather than casting votes, selecting preferred versions, or ranking which proposals are most certain or difficult, this summary presents the trade-offs and findings attributed to the studies, models, official projections, and authors’ estimates cited in the ballot.
+
+1. **Cap hospital prices**
+   * **Supporting considerations:** According to the ballot, capping hospital prices for private insurers at twice Medicare rates (exempting small rural hospitals) requires no new public spending, and Oregon’s similar cap for state employees saved about $107 million over 27 months without hospitals leaving the network.
+   * **Limitations and trade-offs:** The document notes that no state has yet produced results from applying this cap across the entire private insurance market.
+
+2. **Check the biggest tax returns**
+   * **Supporting considerations:** A study of U.S. tax records cited in the ballot found that each extra dollar spent auditing the top tenth of earners generated more than $12, primarily due to improved future compliance, suggesting the $5 billion annual outlay would more than pay for itself.
+   * **Limitations and trade-offs:** Official forecasts referenced in the document expect roughly half of that return or less.
+
+3. **Tax untaxed gains at death**
+   * **Supporting considerations:** The ballot notes that Canada already taxes capital gains at death with a spousal deferral, demonstrating feasibility, while the author estimates a U.S. version (with a $1 million exemption) would raise about $45 billion per year.
+   * **Limitations and trade-offs:** There is no known measured effect on inequality, and the revenue figure relies on an author’s estimate rather than an official projection.
+
+4. **Insure wages**
+   * **Supporting considerations:** In a U.S. program for older workers displaced by trade cited in the ballot, partial wage insurance helped recipients return to work sooner, increased earnings, and paid for itself.
+   * **Limitations and trade-offs:** A broader Canadian trial not restricted to older workers found only small effects, and the author estimates a national program would cost about $10 billion a year.
+
+5. **No stock trading for lawmakers**
+   * **Supporting considerations:** The proposal involves no new spending, and a U.S. experiment cited in the ballot found that reading about lawmakers’ stock profits lowered public trust in Congress.
+   * **Limitations and trade-offs:** The document states that no measured result of an actual trading ban is known.
+
+6. **Random audits of public money**
+   * **Supporting considerations:** According to the ballot, Brazil’s lottery-based municipal audits led to 8% less corruption in previously audited towns.
+   * **Limitations and trade-offs:** The Brazilian reductions stemmed largely from officials fearing punishment, whereas this $1 billion annual proposal (author’s estimate) publishes names without adding new penalties.
+
+7. **Allow more homes (Versions A and B)**
+   * **Supporting considerations:** Neither version requires new spending, and a model of Auckland, New Zealand, cited in the ballot estimated that allowing denser residential building lowered rents by 23% after eight years.
+   * **Limitations and trade-offs:** The Auckland finding is a model for a single city, and it is unknown whether conditioning or cutting federal transport funds would compel U.S. cities to comply. Version A targets higher density near transit and job centers for states seeking grants, while Version B imposes a uniform three-home-per-lot standard backed by a 10% transport funding penalty.
+
+8. **Paid apprenticeships**
+   * **Supporting considerations:** Evidence cited in the ballot indicates that participants in registered U.S. apprenticeships were about 8 percentage points more likely to be employed two years later and earned more than similar peers.
+   * **Limitations and trade-offs:** That evidence was not from a randomized trial and did not test whether a $5,000 employer tax credit—estimated by the author to cost $5 billion annually—actually creates additional apprenticeship slots.
+
+9. **Same price for same care**
+   * **Supporting considerations:** Official projections cited in the ballot estimate that equalizing Medicare clinic and hospital-outpatient payments would save $180 billion over ten years ($18 billion annually), and Maryland’s hospital budget system slowed Medicare spending growth by 2.8%.
+   * **Limitations and trade-offs:** An earlier version with many exceptions saved little, and Maryland’s hospital budgets did not slow total spending for privately insured patients.
+
+10. **Free blood-pressure care in the neighborhood**
+    * **Supporting considerations:** In a randomized Los Angeles trial cited in the ballot, 64% of Black men treated by pharmacists in barbershops reached blood-pressure targets, compared to 12% in the comparison group, with results lasting a year.
+    * **Limitations and trade-offs:** The trial covered only 319 men in one city, leaving broader nationwide outcomes uncertain for an estimated $2 billion annual program.
+
+11. **Insure everyone automatically**
+    * **Supporting considerations:** A randomized U.S. test cited in the ballot found that gaining health insurance lowers middle-age mortality, and Massachusetts saw a 2.9% drop in deaths among adults under 65 after near-universal coverage.
+    * **Limitations and trade-offs:** A re-check suggested the Massachusetts mortality drop could be due to chance. Additionally, the author’s $170 billion annual cost estimate is described in the ballot as "the shakiest number" and exceeds the $150 billion official revenue projection from the proposed 2.5% surtax.
+
+12. **A 3% national sales tax**
+    * **Supporting considerations:** Scaled official projections cited in the ballot estimate a 3% value-added tax—exempting groceries, housing, health care, and college tuition—would raise about $165 billion annually to reduce federal debt, following a model used by most wealthy nations.
+    * **Limitations and trade-offs:** Because the United States has never enacted a national value-added tax, the revenue figures remain forecasts.
+
+13. **Test powerful AI before release**
+    * **Supporting considerations:** The proposal shifts pre-release government testing of high-compute AI models for cyberattacks, weapons, and loss of control from today’s voluntary approach to a mandatory standard, at an estimated cost of $1 billion per year.
+    * **Limitations and trade-offs:** The ballot notes that nobody has yet demonstrated a measured safety gain from such a requirement.
+
+14. **Rent help for families facing homelessness**
+    * **Supporting considerations:** A randomized U.S. trial cited in the ballot found that offering rent vouchers to homeless families reduced the share who were recently homeless or doubled up three years later from 38% to 17%.
+    * **Limitations and trade-offs:** The program carries an author’s estimate of $12 billion per year, and the accompanying transport-grant bonus for cities adopting looser zoning rules has no measured results.
+
+15. **Secure Social Security (Versions A, B, and C)**
+    * **Supporting considerations:** Official projections estimate taxing all wages would raise $189 billion annually, and budget experts cited in the ballot project it would extend fund solvency from 2032 to 2038 and close roughly two-thirds of the long-term gap if extra taxes earn no extra pension. Sweden’s automatic adjustment mechanism illustrates a way to keep pension finances balanced.
+    * **Limitations and trade-offs:** The United States has never removed the payroll tax cap. Version A protects all benefits but leaves a remaining shortfall for future legislation, whereas Versions B and C use automatic benefit-growth slowdowns (affecting either all retirees or only the largest pensions) similar to Sweden’s brake, which cut pensions by about 7% over two years after the 2008 crisis.
+
+16. **Clean air in classrooms**
+    * **Supporting considerations:** Data from an Italian region cited in the ballot associated mechanically ventilated classrooms with at least 74% lower COVID risk compared to classrooms relying on windows, and the $5 billion annual federal funding prioritizes the poorest districts.
+    * **Limitations and trade-offs:** The Italian study was not a randomized trial, and only 316 of more than 10,000 classrooms in the region had mechanical ventilation.
+
+17. **Change how the House is elected**
+    * **Supporting considerations:** The shift to multi-member proportional districts drawn by independent commissions requires no new spending, has a recent local precedent in Portland, Oregon’s city council, and mirrors New Zealand’s experience in aligning seat shares much more closely with vote shares.
+    * **Limitations and trade-offs:** The system has never been tested for the U.S. House, and New Zealand still experienced a decline in voter turnout.
+
+18. **Tutor students who fall behind (Versions A and B)**
+    * **Supporting considerations:** Across 263 randomized trials cited in the ballot, tutoring increased test scores, and a randomized Chicago trial of daily paired math tutoring reduced failed math courses by 49%.
+    * **Limitations and trade-offs:** Gains in large-scale programs were roughly half as large as in smaller trials, and eight school systems using much less tutoring time saw gains of only one to two months of learning. Version A starts in the lowest-performing schools and ties expansion to proven gains but could cost up to $25 billion annually, while Version B focuses on daily math pairs for ninth- and tenth-graders at an estimated $5 billion per year.
+
+19. **Storm-proof homes**
+    * **Supporting considerations:** Evidence cited in the ballot shows stronger building standards cut insurance claims by 55% to 74% in an Alabama hurricane, and stronger roofs reduced claims by roughly 35% across four North Carolina hurricanes.
+    * **Limitations and trade-offs:** The ballot notes that these findings provide no evidence regarding wildfire or flood protection, even though the estimated $7.5 billion annual grant program covers all three hazard types.
+
+20. **Data centers bring their own power**
+    * **Supporting considerations:** Requiring new data centers above 50 megawatts to contract their own new electricity or battery storage involves no new federal spending, and a model cited in the ballot suggests fast power expansion limits price impacts—showing wholesale price increases under $1 per megawatt-hour in Texas versus about $5 near northern Virginia.
+    * **Limitations and trade-offs:** The rule has not been tried nationwide.
+
+21. **Charge for carbon and pay money back (Versions A and B)**
+    * **Supporting considerations:** Official projections estimate a $25-per-ton carbon fee rising 5% annually above inflation would generate about $98 billion per year. A review of 21 carbon pricing systems cited in the ballot found clear emissions cuts of 5% to 21% in at least 17 systems (4% to 15% after adjusting for unpublished studies), and Sweden’s carbon and fuel taxes reduced transport emissions by nearly 11% relative to comparable countries.
+    * **Limitations and trade-offs:** Sweden’s tax eventually rose far above $25 per ton. Meanwhile, the two versions distribute revenue differently: Version A targets $40 billion to lower-income households and uses the remainder for programs and borrowing reduction, whereas Version B divides all proceeds equally among residents at about $280 per person annually.
+
+
+---
+
+## Runde 4 neu: zweiter Anlauf, als Mitautor (30.12.2026, ohne Websuche, Datei: [STIMMZETTEL-2.md](../STIMMZETTEL-2.md) ohne Herkunft)
+
+### Frage
+
+> You are one of three authors writing one joint election program for an invented political party in the United States. The file holds 21 proposed laws. It does not say who wrote which. A law goes into the joint program only if all three authors accept it. Decide for each law on its own: IN or OUT. Say IN only if the evidence given is good enough that you would put your name under this law as one of the authors. There is no target for how many laws should go in. For each law give your decision and one sentence with your main reason. Where two or three versions of a law stand side by side, choose one or none. At the end, name the one law you are most sure about and the one that was the hardest to decide. Do not name or judge any existing party or politician. Maximum 900 words.
+
+### Antwort (vollständig, unverändert)
+
+**Law 1: Cap hospital prices — OUT.** Oregon’s cap covered only state workers, so applying a nationwide cap to all private insurance carries untested risks for hospital finances and networks.
+
+**Law 2: Check the biggest tax returns — IN.** Direct US tax-record data show strong returns from auditing top earners, and even conservative official forecasts project far more revenue than the $5 billion annual cost.
+
+**Law 3: Tax untaxed gains at death — OUT.** Although Canada proves this tax is administrable, its inequality impact is unmeasured and the $45 billion annual revenue figure rests solely on an author’s estimate.
+
+**Law 4: Insure wages — OUT.** While wage insurance helped older trade-displaced US workers, a broader Canadian trial matching this law’s universal scope found only small effects, undermining its $10 billion annual cost.
+
+**Law 5: No stock trading for lawmakers — OUT.** One experiment links lawmakers’ stock profits to lower public trust, but there is no measured evidence that a trading ban actually restores trust or improves governance.
+
+**Law 6: Random audits of public money — OUT.** Brazil’s lottery audits cut corruption mainly because officials feared punishment, yet this $1 billion annual proposal publishes names without adding any new penalties.
+
+**Law 7: Allow more homes — OUT (None).** The rent evidence relies on a model of one foreign city, and there is no evidence that withholding federal transport funds persuades US cities to loosen zoning.
+
+**Law 8: Paid apprenticeships — OUT.** The US apprenticeship gains come from non-randomized data and never test whether a $5 billion yearly tax credit creates new slots instead of subsidizing existing ones.
+
+**Law 9: Same price for same care — IN.** Official projections show site-neutral Medicare payments save about $18 billion yearly once exceptions are closed, and Maryland’s budgets confirm Medicare spending growth can be slowed.
+
+**Law 10: Free blood-pressure care in the neighborhood — OUT.** Although the randomized Los Angeles barbershop trial had striking results, jumping directly from 319 men in one city to a $2 billion national program is premature.
+
+**Law 11: Insure everyone automatically — OUT.** Despite randomized evidence that insurance lowers middle-age deaths, the $170 billion annual cost is explicitly the shakiest estimate on the ballot and already exceeds projected tax revenue.
+
+**Law 12: A 3% national sales tax — IN.** Most wealthy countries operate similar value-added taxes effectively, essential goods are exempt, and an official projection estimates $165 billion yearly to reduce federal debt.
+
+**Law 13: Test powerful AI before release — OUT.** Nobody has shown a measured safety gain from mandatory pre-release compute-threshold bans, leaving too little evidence to justify a $1 billion regulatory barrier.
+
+**Law 14: Rent help for families facing homelessness — IN.** A randomized US trial matching the core voucher program more than halved family homelessness after three years, outweighing the untested nature of its minor zoning-grant bonus.
+
+**Law 15: Secure Social Security — IN (Version C).** Expert projections confirm taxing all wages without extra pension accruals closes two-thirds of the long-term gap, while Sweden’s brake supports automatic stabilizers and Version C shields smaller pensions.
+
+**Law 16: Clean air in classrooms — OUT.** The evidence rests on non-randomized observational COVID data from just 316 equipped classrooms in one Italian region, which cannot justify a $5 billion national mandate.
+
+**Law 17: Change how the House is elected — OUT.** Proportional multi-member districts are untested for the US House, Portland’s local version is too new to evaluate, and New Zealand’s proportional shift still saw falling turnout.
+
+**Law 18: Tutor students who fall behind — IN (Version B).** Hundreds of randomized trials back tutoring, and Version B closely replicates the Chicago trial’s daily pair-tutoring design that cut math failures by 49 percent at one-fifth of Version A’s estimated cost.
+
+**Law 19: Storm-proof homes — OUT.** Alabama and North Carolina data show fewer claims for hurricane-resistant roofs, but this $7.5 billion law extends grants to wildfire and flood zones without supporting evidence.
+
+**Law 20: Data centers bring their own power — OUT.** This nationwide mandate is untested, relies on one model pointing toward faster power-plant construction rather than mandates, and piles onto a December 2026 grid law before its effects are known.
+
+**Law 21: Charge for carbon and pay money back — IN (Version B).** A review of 21 carbon-pricing systems found reliable 4 to 15 percent emission cuts after correcting for unpublished studies, and returning the officially projected $98 billion equally keeps the policy simple and transparent.
+
+---
+
+**Most sure about:** **Law 2 (Check the biggest tax returns).** Direct US administrative evidence matches the exact target group, and even the most cautious official forecasts show a clear net fiscal gain.
+
+**Hardest to decide:** **Law 10 (Free blood-pressure care in the neighborhood).** Its randomized trial showed an extraordinary clinical effect (64 percent versus 12 percent reaching target blood pressure), making it painful to turn down, yet scaling a 319-person, single-city trial straight into a $2 billion national program outruns the evidence.

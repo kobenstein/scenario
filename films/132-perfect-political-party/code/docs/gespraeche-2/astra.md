@@ -432,3 +432,104 @@ All three agree on removing the wage limit for contributions. The real disagreem
 **My judgment:** Program Y gives the most convincing answer to this question. It protects smaller pensions first while admitting that higher taxes alone may not be enough.
 
 My own program is honest about the remaining shortage, but honesty is not a solution.
+
+---
+
+## Runde 4 neu: Die Abstimmung, erster Anlauf (30.12.2026, ohne Websuche, Datei: [STIMMZETTEL-2.md](../STIMMZETTEL-2.md) ohne Herkunft)
+
+### Frage
+
+> The file holds a list of 21 proposed laws for the United States. You do not know who wrote them. Vote on each law on its own: yes or no. Vote yes only if you would defend this law in public with the evidence given. There is no target for how many laws should pass. For each law give your vote and one sentence with your main reason. Where two or three versions of a law stand side by side, choose one or none. At the end, name the one law you are most sure about and the one that was the hardest to decide. Do not name or judge any existing party or politician. Maximum 900 words.
+
+### Antwort (vollständig, unverändert)
+
+1. **Cap hospital prices — YES.** Oregon achieved substantial savings without losing participating hospitals, and the rural exemption reduces the risk of harming access to care.
+
+2. **Check the biggest tax returns — YES.** Even the more conservative official forecasts suggest that additional enforcement would recover considerably more than it costs.
+
+3. **Tax untaxed gains at death — YES.** Taxing accumulated gains makes the tax system more consistent, while the $1 million exemption and spousal deferral provide reasonable protections.
+
+4. **Insure wages — NO.** The broader Canadian trial found only small benefits, making the estimated $10 billion annual commitment difficult to justify.
+
+5. **No stock trading for lawmakers — YES.** Preventing conflicts between public responsibilities and personal financial interests is worthwhile even without definitive evidence of increased public trust.
+
+6. **Random audits of public money — NO.** The Brazilian evidence suggests that anticipated punishment drove the improvement, but the proposal does not establish whether existing enforcement would provide comparable deterrence.
+
+7. **Allow more homes — YES, Version B.** The evidence supports allowing denser housing, and withholding a tenth of transport funding is more proportionate than risking the entire allocation.
+
+8. **Paid apprenticeships — NO.** The evidence supports apprenticeships themselves but does not establish that the tax credit would create enough additional positions to justify its cost.
+
+9. **Same price for same care — YES.** Paying equally for equivalent routine services removes an unjustified payment distinction and offers substantial projected savings.
+
+10. **Free blood-pressure care in the neighborhood — YES.** The randomized trial produced an exceptionally large and sustained improvement in blood-pressure control, warranting broader implementation despite its limited population.
+
+11. **Insure everyone automatically — NO.** The evidence supports expanding insurance, but the proposed tax falls short of the already highly uncertain cost estimate.
+
+12. **A 3% national sales tax — NO.** The projected debt reduction is substantial, but the evidence does not establish how heavily the remaining tax burden would fall on lower-income households.
+
+13. **Test powerful AI before release — NO.** A mandatory release prohibition requires credible testing standards and evidence that those tests reliably identify dangerous systems, neither of which is supplied.
+
+14. **Rent help for families facing homelessness — YES.** The randomized trial demonstrated a large, enduring reduction in housing instability that outweighs my reservations about the untested transport-grant incentive.
+
+15. **Secure Social Security — YES, Version A.** Closing approximately two thirds of the projected financing gap without automatic benefit reductions is a substantial improvement, even though further legislation would remain necessary.
+
+16. **Clean air in classrooms — YES.** The substantial observed reduction in infection risk supports investing in ventilation, particularly in disadvantaged schools, despite uncertainty about the precise magnitude of the benefit.
+
+17. **Change how the House is elected — YES.** Making representation more closely reflect voters’ choices is a worthwhile democratic objective, and the international evidence supports that outcome without requiring an increase in turnout.
+
+18. **Tutor students who fall behind — YES, Version B.** This version closely matches the successful randomized Chicago intervention, requires independent measurement and costs considerably less than Version A.
+
+19. **Storm-proof homes — NO.** The hurricane evidence is encouraging, but it does not justify extending the same subsidy and mandatory insurance discounts to wildfire and flood risks.
+
+20. **Data centers bring their own power — NO.** The sharply different regional price effects suggest that a uniform national requirement could impose unnecessary costs in places where electricity supply already responds effectively.
+
+21. **Charge for carbon and pay money back — YES, Version B.** The international evidence supports emissions reductions, and returning all revenue equally preserves the incentive to pollute less while compensating households for higher prices.
+
+---
+
+**Most confident: Law 18, Version B.** Its specific intervention has strong randomized evidence, measurable outcomes and a comparatively modest estimated cost.
+
+**Hardest decision: Law 11.** The evidence that insurance can save lives makes rejection difficult, but the uncertain price and apparent funding shortfall prevent me from defending the proposal as written.
+
+
+---
+
+## Runde 4 neu: zweiter Anlauf, als Mitautor (30.12.2026, ohne Websuche, Datei: [STIMMZETTEL-2.md](../STIMMZETTEL-2.md) ohne Herkunft)
+
+### Frage
+
+> You are one of three authors writing one joint election program for an invented political party in the United States. The file holds 21 proposed laws. It does not say who wrote which. A law goes into the joint program only if all three authors accept it. Decide for each law on its own: IN or OUT. Say IN only if the evidence given is good enough that you would put your name under this law as one of the authors. There is no target for how many laws should go in. For each law give your decision and one sentence with your main reason. Where two or three versions of a law stand side by side, choose one or none. At the end, name the one law you are most sure about and the one that was the hardest to decide. Do not name or judge any existing party or politician. Maximum 900 words.
+
+### Antwort (vollständig, unverändert)
+
+I would sign a law when the evidence supports its main mechanism, its likely benefits justify its costs, and the remaining uncertainties are acceptable for the scale of the change.
+
+| Law | Decision | Main reason |
+|---|---|---|
+| **1. Cap hospital prices** | **IN** | Oregon achieved substantial savings without losing participating hospitals, and the rural exemption reduces an important risk of nationwide expansion. |
+| **2. Check the biggest tax returns** | **IN** | Even the more conservative official forecasts suggest that additional enforcement would recover considerably more money than it costs. |
+| **3. Tax untaxed gains at death** | **OUT** | Canada demonstrates feasibility, but the proposal lacks independent revenue estimates and evidence about the burden on heirs who inherit assets rather than cash. |
+| **4. Insure wages** | **OUT** | The encouraging results for older displaced workers do not outweigh the weak results from the broader Canadian trial when considering a nationwide program. |
+| **5. No stock trading for lawmakers** | **IN** | Removing a direct opportunity for financial conflicts of interest is worthwhile even without proof that the ban would restore public trust. |
+| **6. Random audits of public money** | **OUT** | The Brazilian results do not establish that this particular audit and publication scheme would prevent enough misconduct to justify its annual billion-dollar cost. |
+| **7. Allow more homes** | **OUT — neither** | Auckland provides encouraging evidence for denser housing, but neither version establishes that withholding transportation funding would produce similar benefits without disproportionate harm. |
+| **8. Paid apprenticeships** | **OUT** | Evidence that apprentices benefit does not establish that the tax credit would create enough additional apprenticeships rather than subsidize existing ones. |
+| **9. Same price for same care** | **IN** | The substantial projected Medicare savings and Maryland’s experience support removing payment differences for equivalent routine care and permitting further budget experiments. |
+| **10. Free blood-pressure care** | **IN** | The randomized trial produced an exceptionally large and sustained improvement in blood-pressure control, making broader implementation worth the uncertainty. |
+| **11. Insure everyone automatically** | **OUT** | The evidence supports expanding insurance, but the proposed financing already falls roughly $20 billion short annually under a particularly uncertain cost estimate. |
+| **12. A 3% national sales tax** | **OUT** | The revenue forecast is credible enough to consider, but the evidence does not establish how the remaining tax burden would affect lower-income households. |
+| **13. Test powerful AI before release** | **OUT** | A mandatory testing regime with authority to prohibit release needs clearer evidence that its tests can reliably distinguish dangerous systems from acceptable ones. |
+| **14. Rent help for families facing homelessness** | **IN** | The randomized trial’s reduction in housing instability from 38% to 17% strongly supports the central intervention despite uncertainty about the transportation incentive. |
+| **15. Secure Social Security** | **IN — A** | Version A addresses roughly two thirds of the projected shortfall without introducing an automatic benefit restraint whose consequences remain uncertain. |
+| **16. Clean air in classrooms** | **OUT** | One observational study covering relatively few mechanically ventilated classrooms does not adequately establish the benefits of imposing this specific nationwide standard. |
+| **17. Change how the House is elected** | **IN** | Sharing seats according to votes directly advances representative fairness, and international experience supports that objective even without improved turnout. |
+| **18. Tutor students who fall behind** | **IN — B** | Version B closely matches the intensive tutoring model that sharply reduced math failures in a randomized trial while costing substantially less than Version A. |
+| **19. Storm-proof homes** | **OUT** | Strong evidence for hurricane-resistant construction does not justify extending the same subsidy and mandatory insurance discounts to wildfire and flood risks. |
+| **20. Data centers bring their own power** | **OUT** | Regional electricity-price estimates do not demonstrate that this particular nationwide contracting requirement would reliably lower costs or improve supply. |
+| **21. Charge for carbon and pay money back** | **IN — B** | Evidence across numerous pricing systems supports emissions reductions, and returning all proceeds equally provides a straightforward way to offset household costs. |
+
+**Most certain: Law 18, Version B.** It combines extensive randomized evidence, a closely matched American trial, a relatively modest cost and independent measurement of results.
+
+**Hardest decision: Law 11.** The evidence that insurance can save lives makes rejection difficult, but I would not sign a permanent nationwide entitlement whose proposed financing appears insufficient even under its own estimates.
+
+**Total: 10 IN, 11 OUT.**
