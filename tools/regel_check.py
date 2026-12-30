@@ -5,7 +5,7 @@ Aufruf: python3 tools/regel_check.py <vo.txt> [weitere vo.txt ...]
 
 Meldet: Bann-Liste, Fahrplan-Sätze, Jahreszahlen der Vergangenheit und Zahlen
 in Minute 1, Fragen in Minute 1, Ich-Sätze des Erzählers, Clip-Anzahl, Wortzahl
-(Ziel 15–17 Min, Jakob 28.12.), Abo-Aufrufe, Kurs-Hinweise (2×, je nach einem Abo-Aufruf)
+(15–25 Min, die Geschichte entscheidet, Jakob 30.12.), Abo-Aufrufe, Kurs-Hinweise (2×, je nach einem Abo-Aufruf)
 und [MID-ROLL]-Marken (Anzahl nach Länge, REGELN §3.9), Lage der Marke [LÖSUNG]
 (spätestens 65 %, REGELN §3.4a).
 Treffer sind Hinweise für den Kritiker, kein automatisches Urteil
@@ -39,7 +39,7 @@ ZAHLWORT = (r"\b\d[\d,.]*\b|\b(one|two|three|four|five|six|seven|eight|nine|ten|
 
 FENSTER = (int(WPM * 0.5), WPM)  # Wörter ≈ 0:30 bis 1:00
 TEMPO = 160  # Wörter pro fertiger Filmminute mit Clips und Pausen (gemessen 28.12.)
-WORT_MIN, WORT_MAX = 15 * TEMPO, 17 * TEMPO  # Ziel 15–17 Min (Jakob 28.12.)
+WORT_MIN, WORT_MAX = 15 * TEMPO, 25 * TEMPO  # Spanne 15–25 Min (Jakob 30.12.)
 KURS = "I will share my knowledge soon."
 
 
@@ -164,7 +164,7 @@ def pruefe(pfad):
         funde += 1
     if not WORT_MIN <= len(woerter) <= WORT_MAX:
         print(f"  LÄNGE  {len(woerter)} Wörter ≈ {len(woerter)/TEMPO:.1f} Min "
-              f"(Ziel: 15–17 Min = {WORT_MIN}–{WORT_MAX} Wörter; länger nur mit Grund im Gerüst, REGELN §5.5)")
+              f"(Regel: 15–25 Min = {WORT_MIN}–{WORT_MAX} Wörter, die Geschichte entscheidet; REGELN §5.5)")
         funde += 1
     funde += pruefe_marken(roh, text, len(woerter))
     # §5.4 (Jakob 16.12.): das erste „AI“ im Film wird als „Artificial intelligence“ gesprochen, nie „A.I.“/„AI“
