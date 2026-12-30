@@ -1,27 +1,184 @@
 {
- "duration": 1207.981,
- "version": "CLIP PLACEHOLDER (silent clip slots of the estimated length)",
+ "duration": 1108.1,
+ "version": "CLIPS",
  "end_screen": {
-  "start": 1192.981,
+  "start": 1093.1,
   "dur": 15.0,
-  "end": 1207.981,
-  "call": "t38",
-  "call_start": 1172.325,
-  "call_end": 1183.464,
-  "last_word_end": 1191.981,
+  "end": 1108.1,
+  "call": "t40",
+  "call_start": 1076.34,
+  "call_end": 1085.61,
+  "last_word_end": 1092.1,
   "tail_after_vo": 16.0,
   "note": "after the last VO word: ~1 s, then the 15 s end screen (the music fades out over it)"
  },
  "channel_calls": {
-  "t16": {
-   "start": 469.885,
-   "end": 488.941
+  "t17": {
+   "start": 441.93,
+   "end": 456.69
   },
-  "t38": {
-   "start": 1172.325,
-   "end": 1183.464
+  "t40": {
+   "start": 1076.34,
+   "end": 1085.61
   }
  },
- "slots": [],
- "clips": []
+ "slots": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "sec": "1",
+   "start": 98.7,
+   "end": 113.55,
+   "dur": 14.85,
+   "under": false,
+   "placeholder": false,
+   "speaker": "Garrett Langley",
+   "role": "CEO, license plate camera company",
+   "source": "a16z, December 17, 2025",
+   "url": "",
+   "tc_note": "",
+   "lead_take": "t03",
+   "lower_third": "GARRETT LANGLEY · CEO, license plate camera company",
+   "wording": "Sitting at a comfortable desk, like we are here, a real-time crime center operator clicks a button that says launch drone. The drone is at the mall in about 40 seconds. From about a half mile away, we can zoom in, find that the individual has a tattoo.",
+   "file": "L2_langley.mp4",
+   "file_in_s": 9.4,
+   "file_out_s": 24.25
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "sec": "2",
+   "start": 229.79,
+   "end": 238.64,
+   "dur": 8.85,
+   "under": false,
+   "placeholder": false,
+   "speaker": "Keith Ellison",
+   "role": "Attorney General of Minnesota",
+   "source": "Office of the Minnesota Attorney General, December 22, 2025",
+   "url": "",
+   "tc_note": "0:37 bis 0:46 im Video. Bild: Ausschnitt oben, damit die eingebrannten Untertitel wegfallen.",
+   "lead_take": "t08",
+   "lower_third": "KEITH ELLISON · Attorney General of Minnesota",
+   "wording": "They did put them in there in Canada and in Mexico and in Europe. So they sold them in the United States because they could get away with it.",
+   "file": "E1_ellison.mp4",
+   "file_in_s": 37.35,
+   "file_out_s": 46.2
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "sec": "3",
+   "start": 373.24,
+   "end": 377.7,
+   "dur": 4.46,
+   "under": false,
+   "placeholder": false,
+   "speaker": "Michael Harrison",
+   "role": "then Police Commissioner, Baltimore",
+   "source": "CharmTV Baltimore, December 6, 2022",
+   "url": "",
+   "tc_note": "",
+   "lead_take": "t13",
+   "lower_third": "MICHAEL HARRISON · then Police Commissioner, Baltimore",
+   "wording": "Accepting help is not a requirement, but stopping violence is.",
+   "file": "B1_harrison.mp4",
+   "file_in_s": 18.14,
+   "file_out_s": 22.6
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "sec": "6",
+   "start": 708.53,
+   "end": 722.41,
+   "dur": 13.88,
+   "under": false,
+   "placeholder": false,
+   "speaker": "Rebecca Campbell",
+   "role": "Michigan State University",
+   "source": "National Institute of Justice, July 25, 2014",
+   "url": "",
+   "tc_note": "",
+   "lead_take": "t26",
+   "lower_third": "DR. REBECCA CAMPBELL · Michigan State University",
+   "wording": "What we found was that over the period of time that these kits were accumulating, Detroit had, on average, one. One victim advocate. Not one agency. One advocate trying to serve this entire city.",
+   "file": "N2_nij.mp4",
+   "file_in_s": 12.74,
+   "file_out_s": 26.62
+  },
+  {
+   "id": "C5",
+   "kind": "clip",
+   "sec": "7",
+   "start": 880.76,
+   "end": 887.61,
+   "dur": 6.85,
+   "under": false,
+   "placeholder": false,
+   "speaker": "David Sargent",
+   "role": "Maryland Network Against Domestic Violence",
+   "source": "New Thinking podcast, Center for Justice Innovation, May 18, 2011",
+   "url": "",
+   "tc_note": "Nur Ton (Podcast), Bild gezeichnet: Leinwand im Schulungsraum mit der echten Tonwelle.",
+   "lead_take": "t32",
+   "lower_third": "DAVID SARGENT · Maryland Network Against Domestic Violence",
+   "wording": "The officer tells the victim that she's in danger, that in situations like this people have been killed.",
+   "file": "D1_sargent.mp4",
+   "file_in_s": 47.9,
+   "file_out_s": 54.75
+  }
+ ],
+ "clips": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "sec": "1",
+   "start": 98.7,
+   "end": 113.55,
+   "under": false,
+   "speaker": "Garrett Langley",
+   "placeholder": false
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "sec": "2",
+   "start": 229.79,
+   "end": 238.64,
+   "under": false,
+   "speaker": "Keith Ellison",
+   "placeholder": false
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "sec": "3",
+   "start": 373.24,
+   "end": 377.7,
+   "under": false,
+   "speaker": "Michael Harrison",
+   "placeholder": false
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "sec": "6",
+   "start": 708.53,
+   "end": 722.41,
+   "under": false,
+   "speaker": "Rebecca Campbell",
+   "placeholder": false
+  },
+  {
+   "id": "C5",
+   "kind": "clip",
+   "sec": "7",
+   "start": 880.76,
+   "end": 887.61,
+   "under": false,
+   "speaker": "David Sargent",
+   "placeholder": false
+  }
+ ]
 }

@@ -1,0 +1,66 @@
+{
+ "_comment": "Film 129, music briefs for google/lyria-3.5 on fal. Prompt = style + ' A <len> track. ' + mood. from = row on which the track begins. Audio files are not in the repo.",
+ "style": "Instrumental underscore for a calm, humane documentary about ordinary people and money. Handmade and close: felt piano, warm low strings, bowed upright bass, distant vibraphone and glass harmonica, a small reed organ, slow analogue pads. A figure of three rising notes returns. Slow. No drums, percussion, beat, risers or impacts. No vocals, choir or humming. Not epic, not corporate. Quiet, the same level throughout, made to sit under a speaking voice.",
+ "tracks": {
+  "M0": {
+   "from": "H.01",
+   "len": "1:35",
+   "mood": "Night. A whole life hangs on thin threads over nothing. A deep steady drone from the first second, the figure of three rising piano notes that stops before the fourth, cool glass tones. Urgent without speed, a question left open. It ends on an open chord."
+  },
+  "M1": {
+   "from": "1.01",
+   "len": "1:00",
+   "mood": "A workshop lamp over a bill. Dry and curious, single low piano notes far apart, one bowed bass note, a hint of irony. The sums do not work out, the harmony keeps leaning and never settles."
+  },
+  "M2": {
+   "from": "2.01",
+   "len": "2:55",
+   "mood": "Morning light through tall windows of an empty gym. Something might work after all. Warm reed organ chords, gentle felt piano, soft plucked strings far apart, the three rising notes come more easily now. Friendly, clear, still careful, no celebration."
+  },
+  "M3": {
+   "from": "3.01",
+   "len": "3:00",
+   "mood": "Travelling from one kitchen to the next, meeting people one by one. Tender, attentive, with dry humour: felt piano, muted plucked strings, a small vibraphone figure, warm bass. Never sad, never sentimental, always interested. Even for the whole length."
+  },
+  "M4": {
+   "from": "3.70",
+   "len": "1:45",
+   "mood": "A hearing room, then a house full of family around one big sofa. Very intimate: close felt piano, low strings held very softly, long silences. Dignified, warm, restrained, no tears. The last half minute gets lighter and a little wry."
+  },
+  "M5": {
+   "from": "4.01",
+   "len": "2:15",
+   "mood": "A morning when the door no longer opens, then half a country goes dark. Cold glass tones over a low drone, sparse piano, the harmony sinks slowly step by step. Grave and very quiet, never horror, never hopeless. It ends on an unanswered chord."
+  },
+  "M6": {
+   "from": "5.01",
+   "len": "3:00",
+   "mood": "A search at night through lit windows, a detective story without a crime. Low pizzicato far apart, vibraphone, bowed glass, a curious bass figure, sly and patient. In the second half it becomes warmer and more thoughtful, almost moved. Even for the whole length."
+  },
+  "M7": {
+   "from": "5.60",
+   "len": "3:00",
+   "mood": "[0:00-0:30] Held breath over a long bill, then a quiet yes: warm organ and strings open up. [0:30-1:40] An old couple's living room with a model railway: tender, slightly comic felt piano and celesta-like glass. [1:40-3:00] Calm, precise, trustworthy, the three rising notes return, steady."
+  },
+  "M8": {
+   "from": "6.01",
+   "len": "2:05",
+   "mood": "Sunrise, a daydream that gets happier and sillier: spring in every street. Light plucked strings, glockenspiel-soft vibraphone, warm reed organ, a smiling bass, playful runs on felt piano. The brightest music of the film, still gentle and without drums. In the last fifteen seconds it thins out to one questioning note."
+  },
+  "M9": {
+   "from": "7.01",
+   "len": "2:10",
+   "mood": "Dusk in an archive. Two percent. Sober, wondering, dry: a low string drone, single piano notes, faint glass. After the middle a slow resolve grows, clear and calm, like somebody rolling up their sleeves. Never triumphant."
+  },
+  "M10": {
+   "from": "S.01",
+   "len": "2:30",
+   "mood": "An old car town, a philosopher who asks people what they really want, then a silent hallway. Amber and slow: reed organ, low strings, lonely felt piano, much space. Towards the end one warm bright chord opens like a workshop full of light."
+  },
+  "M11": {
+   "from": "S.46",
+   "len": "1:55",
+   "mood": "[0:00-0:20] A door that will not open, one low held note. [0:20-1:25] A Monday morning kitchen in the sun with nothing to do: very simple felt piano, warm strings, the three rising notes, and at last the fourth note arrives. Peaceful, wide, at home. [1:25-1:55] Only one long open chord that slowly fades into silence."
+  }
+ }
+}

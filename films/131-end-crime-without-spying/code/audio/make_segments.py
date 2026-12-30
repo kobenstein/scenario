@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Film 131 · skript/vo-v9-clips.txt (+ clips_cfg.json) -> segments.json (Takes für ElevenLabs v4). Vorlage: Film 120. vo-v9-clips.txt = vo-v9.txt plus die Clip-Marken, sonst Wort für Wort gleich.
+"""Film 131 · skript/vo-v10-clips.txt (+ clips_cfg.json) -> segments.json (Takes für ElevenLabs v4). Vorlage: Film 120. vo-v10-clips.txt = vo-v10.txt plus die Clip-Marken, sonst Wort für Wort gleich.
 Marken im Skript, jede auf eigener Zeile: [CLIP Cn] (davor steht der Einordnungssatz), [MID-ROLL], [LÖSUNG] (vor dem Lösungsteil), [pause] (vor dem Schluss).
 Jeder Take beginnt mit [calm, conversational] [American accent] (REGELN §14.1). VOICE = nur für die Stimme anders geschrieben (Lautschrift zwischen
 Schrägstrichen); 'align' = derselbe Text ohne Lautschrift, für die Wort-Ausrichtung in align_ps.py."""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); FILM = os.path.normpath(os.path.join(HERE, '..', '..'))
-SRC = os.path.join(FILM, 'skript', 'vo-v9-clips.txt'); OUT = os.path.join(HERE, 'segments.json')
+SRC = os.path.join(FILM, 'skript', 'vo-v10-clips.txt'); OUT = os.path.join(HERE, 'segments.json')
 CFG = json.load(open(os.path.join(HERE, 'clips_cfg.json')))
 SECS = [('H', 'Text me when you get home.'), ('1', "The four words were Gemini's."), ('2', "Claude's answer was to leave people alone"), ('3', 'I had thought of violence as something'),
-        ('4', 'These are only their own guesses.'), ('5', 'So now it was about my rule.'), ('6', 'I believed the no.'), ('7', 'The best answer I found comes from a man'),
+        ('4', 'These are only their own guesses.'), ('5', 'So now it was about my rule.'), ('6', 'I believed the no.'), ('7', 'The best answer I found starts with a boy'),
         ('8', 'Now imagine a superintelligence takes that call'), ('S', 'So can they end crime? No.')]
 TAGS = '[calm, conversational] [American accent] '
-VOICE = {"'80s and '90s": 'eighties and nineties'}
+VOICE = {}
 REGIE = {}   # Regiewort vor einem Absatz
 SEED = json.load(open(os.path.join(HERE, 'seeds.json'))) if os.path.exists(os.path.join(HERE, 'seeds.json')) else {}   # Neuaufnahmen
 MAXC = 620
