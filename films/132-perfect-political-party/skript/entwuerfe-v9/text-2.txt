@@ -14,7 +14,7 @@ Try that with people. Ask anybody what's wrong with this country, and after one 
 
 Not that they're neutral. In studies, machines like these often lean a bit to the left, and they all belong to companies that want your money. So whoever you vote for, stay suspicious.
 
-I picked three. Claude, Gemini, and Astra, which comes from the company behind ChatGPT. Each one got a blank page. Write down what's broken in America, and put the worst at the top. What would you put there?
+I picked three. Claude, Gemini, and Astra, made by the people who gave you ChatGPT. Each one got a blank page. Write down what's broken in America, and put the worst at the top. What would you put there?
 
 If it was immigration, crime, guns or abortion, it isn't on any of the pages, not as a problem of its own. That doesn't make you wrong. What the machines wrote down is just quieter.
 
@@ -22,7 +22,7 @@ There's the debt, what it costs to get sick, what it costs to have a home, and t
 
 I'm skipping one line, the one at the very top. That one turned out to be trouble.
 
-The rest looked almost boring to me, until I came across Kyunghee Lee, in Ohio. She's in her seventies, and her doctor's office had moved up one floor. “Same talking, same injection,” she says. But her share of the bill was suddenly more than ten times as much.
+The rest looked almost boring to me, until I came across a woman in Ohio. She's in her seventies, and her doctor's office had moved up one floor. “Same talking, same injection,” she says. But her share of the bill was suddenly more than ten times as much.
 
 How can one flight of stairs be that expensive?
 
@@ -61,7 +61,7 @@ The law starts smaller. Ninth and tenth graders who are falling behind get a mat
 
 Then you hit the middle of your life, and your body starts keeping secrets from you. With high blood pressure, you usually don't feel a thing. But every few weeks, you do sit still for a while. So in Los Angeles, pharmacists came to the barbershop, and treated men right there in the chair, cape and all.
 
-Half a year later, almost two out of three had it under control. Where men only got advice, it was one in nine. The law would make that free, wherever you already are. If you're nodding, so was I.
+Half a year later, almost two out of three had it under control. Where men only got advice, it was about one in nine. The law would make that free, wherever you already are. If you're nodding, so was I.
 
 And all those years, a piece of every paycheck goes to Social Security. Now remember a date for me. Late twenty thirty-two.
 
@@ -79,7 +79,7 @@ CLIP: “There should be no reason why we should have a cap on Social Security w
 
 That's the law. You pay in on your whole salary. If you make less than the limit, nothing changes for you. And if the money still runs low, the biggest checks stop growing. Could you live with that?
 
-And while we're up there, the top tenth of earners starts at about the same number. The IRS would look at them a lot more closely. No tax rate goes up, and even cautious forecasts say it brings in more than it costs. If you're one of them, you may get a call. Still a yes?
+And while we're up there, the top tenth of earners starts at about the same number. The IRS would look at them a lot more closely. No tax rate goes up, and even cautious forecasts say it brings in more than it costs. If you're one of them, keep your receipts. Still a yes?
 
 Then there's a law that sends money to you. Coal, oil and gas companies pay for the carbon dioxide they cause, and everyone in the country gets an equal share. You get exactly as much as the man who owns the refinery. The machine that wrote it figures about two hundred and eighty dollars a year for every person, kids included. But if the companies pass it all on, a gallon of gas costs you about twenty cents more, and power goes up, too. Worth it?
 
@@ -95,7 +95,7 @@ You already know one. If nobody in Congress trades stocks, you never have to won
 
 Or you run random checks on public money. Anybody who spends it could be next, and nobody calls ahead.
 
-Or you change how the House of Representatives gets elected. Today, if your side always loses where you live, your vote just disappears. Under this law, a party with a third of the votes gets a third of the seats. And citizens draw the districts, no longer the politicians.
+Or you change how the House of Representatives gets elected. Today, if your side always loses where you live, your vote just disappears. Under this law, a party with a third of the votes gets about a third of the seats. And citizens draw the districts, no longer the politicians.
 
 And then there's one about the machines themselves. Before a powerful artificial intelligence comes out, it has to be tested.
 

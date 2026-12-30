@@ -147,3 +147,13 @@ Jakobs Skript- und Hörfassungs-Feedback kommt ab jetzt wieder hierher: Datum ·
 - Zu den Thumbnails: „wärs auch cool wenn ich bei 1-2 thumbnails klar mach das es der test war zwischen den modellen“ · Regel: Testet ein Film mehrere KIs gegeneinander, zeigen das ein bis zwei der drei Thumbnails (Logos oder „3 AIs“), nicht alle drei.
 - „jetzt nur statt der kamera das 3te symbol bei einem“, dann „die kamera ohne die logos sonst passt alles“ · Regel: A, B und C haben drei verschiedene Motive. Eine Textvariante auf demselben Bild zählt nicht als eigenes Thumbnail.
 - „can ai end crime is super - safe without ai watching is etwas wage“ · Regel: Der Bildtext nennt das große Ergebnis in Alltagsworten (END CRIME), nicht die Nebenbedingung. Gut angekommen: „HOW AI WOULD END CRIME“, „I ASKED AI TO END CRIME“, „3 AIs PLAN TO END CRIME“.
+
+## 2026-12-30 · #132 3 AIs Invented the Perfect Political Party (Jakob)
+- Zur Liste der Probleme im Skript v8: „das sind nur sehr wenige konkrete sachen auf die die kis da draufgekommen sind - kluft zwischen arm und reich klimawandel etc standen nicht auf der liste?“ · Regel: Fragt ein Film KIs nach den größten Problemen, ist die Frage offen (jetzt und in Zukunft, keine feste Zahl), und das Skript sagt einmal hörbar, wie breit die Antworten waren.
+- Zu „zwölf Gesetze für alle“: „ich find jeder sollte ein wahlprogramm schreiben“ · Regel: Treten mehrere KIs an, macht jede zuerst ihren eigenen Vorschlag, danach streiten und stimmen sie ab.
+- Zu einem vorgegebenen Ziel in der Frage („möglichst allen gut gehen“): „denken sich dann manche wenn das vorgegeben ist klar das es links wird?“ · Regel: Bei politischen Themen kein Ziel in die Frage an die KIs schreiben, das nach einer Seite klingt.
+- Zum Grundeinkommen, das keine der drei wollte: Stelle als eigene Meinung nach dem Ergebnis, dazu „ma oder is das zu sehr beeinflussung?“ · Regel: Eigene Haltung klar als Meinung kennzeichnen, kurz, erst nach dem Ergebnis, mit einer offenen Frage an die Zuschauer.
+- Zu einer vierten Frage über KI selbst: „KI entwickelt sich selbst weitger hatten wir schon lass den weg“ · Regel: schon erzählte KI-Themen nicht als Nebenschauplatz wiederholen.
+- Zum Ablauf: „wichtig, dass du mir zuerst das Skript gibst, weil das ist ein wichtiger Film, den möchte ich abnehmen zuerst“ · Regel: Politische Filme nimmt Jakob am Skript selbst ab, vor Stimme und Bau.
+- Thumbnails A, B und C ohne KI-Logos freigegeben: „geil alle thumbs die du gezeigt hast sind freigegeben“.
+
