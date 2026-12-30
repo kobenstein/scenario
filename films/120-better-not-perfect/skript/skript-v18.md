@@ -106,7 +106,7 @@ It would be a good place to grow old. Some of it is already here. In Basel, Swit
 
 For the rest, you're fifty years too early, and nobody has promised it to you. What Kelly has in mind is a lot more modest.
 
-> **Clip, Kevin Kelly:** „The idea of protopia is that we aren't headed towards a future without problems. We're headed towards a future that is slightly better than last year.“
+> **Clip, Kevin Kelly:** „I believe in this idea of moving incrementally towards a slightly tiny bit better that's full of new problems rather than problem-free.“
 
 This channel is walking that way, toward a superintelligence that turns out well for everybody, otters included. Why don't you subscribe, and walk part of the way with us? Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.
 

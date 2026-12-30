@@ -39,3 +39,12 @@ Für diesen Film gilt keine Grenze, die 20 Euro betreffen nur Filme mit KI-Befra
 fal-Kosten bleiben 0 €. Hörfassung v16 mit Kokoro im Container, kostenlos.
 
 Hörfassung v17 (30.12.) ebenfalls mit Kokoro, kostenlos. Summe weiter 0 €.
+
+## Produktion Konto A (ab 30.12.2026)
+| Schritt | Agent | Modell | Denkstufe | Tokens |
+|---|---|---|---|---|
+| Geänderte Sätze v18 prüfen | frischer Leser | Opus 5.6 | max | 189.985 |
+
+| Datum | Wofür | Kosten | Summe |
+|---|---|---|---|
+| 30.12. | Stimme ElevenLabs v4 über fal: 33 Aufnahmen und 39 Neuaufnahmen, rund 36.000 Zeichen zu 0,08 $ je 1.000 | 2,90 $ | 2,90 $ |
