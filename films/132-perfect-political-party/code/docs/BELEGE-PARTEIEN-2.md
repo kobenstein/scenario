@@ -377,6 +377,16 @@ Fragen und Quellen stehen beim jeweiligen Punkt.
 - **Nicht darunter:** eine CO₂-Abgabe mit Rückzahlung. Gefragt wurde nur nach Zielen, Steuergutschriften und Vorschriften beim Klima.
 - Arnold Ventures, Data for Progress und das AI Policy Institute werben selbst für solche Gesetze. Die Zahl zur CO₂-Abgabe ist von 2020.
 
+**Der Name entscheidet (für die Wendung im Film)**
+
+- Geoffrey Cohen, Yale, 2003: In vier Studien mit Studierenden hing die Meinung zu einem Sozialprogramm „almost exclusively upon the stated position of one's political party“ ab. Der Inhalt des Programms und die eigene Weltanschauung zählten kaum. Die Teilnehmer bestritten, dass die Partei sie beeinflusst hatte, glaubten das aber von den anderen, vor allem von ihren Gegnern. Quelle: [Zusammenfassung, Journal of Personality and Social Psychology 85(5)](https://pubmed.ncbi.nlm.nih.gov/14599246/), DOI 10.1037/0022-3514.85.5.808.
+- **Grenze:** kleine Gruppen (28 bis 79 Studierende je Studie, laut [Bullock 2011](https://typeset.io/pdf/elite-influence-on-public-opinion-in-an-informed-electorate-48pj63b7og.pdf)). Spätere Arbeiten finden den Einfluss auch, aber oft schwächer, wenn Leute viel über den Vorschlag selbst erfahren. Im Film deshalb „in one well-known experiment“ und „students“.
+
+**Aktienhandel im neuen Kongress (Stand 30.12.2026, vor Stimme und Veröffentlichung neu prüfen)**
+
+- 9.12.2026: strengere Fassung im Repräsentantenhaus 242 zu 177, nötig waren zwei Drittel. Schwächere Fassung 296 zu 126 angenommen, der Senat hat nicht darüber abgestimmt. Beide verfallen am 3.1.2027.
+- Der künftige Sprecher will ein Verbot laut [Punchbowl](https://punchbowl.news/article/washington/house-dems-stock-trading-ban-challenges/) bis 30. Januar durchs Repräsentantenhaus bringen, als eigenes Gesetz, nicht über die Hausregeln.
+
 **Was gegenüber Runde 1 zu ergänzen ist** (in [BELEGE.md](BELEGE.md) nicht geändert)
 
 - Das ganze Programm der Demokraten ist lesbar. Runde 1 kannte nur die Kapitel eins bis vier.

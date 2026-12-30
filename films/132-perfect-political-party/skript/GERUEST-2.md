@@ -22,12 +22,12 @@ Das ist die einzige Metapher. Keine zweite daneben.
 **1. Was ist eigentlich kaputt? (etwa ein Fünftel, inklusive Einstieg)**
 - Der Einstieg sagt sofort, was der Titel verspricht, und macht den Zuschauer zum Mitspieler. Der Einsatz ist persönlich: Am Ende hast du vielleicht Leuten zugestimmt, die du nicht ausstehen kannst. Mindestens ein Gesetz soll man schon hier spüren.
 - Jede Maschine allein, erst nur die Probleme, auch die, die erst kommen. Worüber jeden Abend gestritten wird, steht auf keiner Liste als eigenes Problem. Was steht stattdessen da? Das Stille, das jeden trifft.
-- Ganz oben steht bei allen dreien dieselbe Wunde, in drei verschiedenen Sätzen: Wir trauen denen da oben nicht mehr, und einander auch nicht. Alle drei sagen, dass dieses Problem alle anderen schwerer macht.
+- Ganz oben steht bei allen dreien dieselbe Wunde, in drei verschiedenen Sätzen: Die Leute glauben nicht mehr daran, dass die da oben für sie arbeiten und dass man gemeinsam noch etwas hinbekommt. Alle drei sagen, dass dieses Problem alle anderen schwerer macht.
 - Zieht weiter: Wenn alle drei wissen, was kaputt ist, müsste die Reparatur doch leicht sein.
 
 **2. Was würden sie tun? (etwa ein Drittel, der Plan zum Nacherzählen)**
 - Ab hier sagt der Erzähler nicht mehr, von wem eine Idee kommt, weder von welcher Maschine noch welcher Partei sie ähnelt. Du sagst im Kopf Ja oder Nein.
-- Der Faden ist **ein Leben**: die ersten Lebensmonate, die neunte Klasse, eine Behandlung beim Arzt, das Alter. An jeder Stelle fängt dich ein Gesetz auf. Nicht vier Programme erklären, sondern vier Augenblicke, in denen man merkt: Das ist ja wirklich so. Und das könnte man ändern.
+- Der Faden ist **ein Leben**: die ersten Lebensmonate, die neunte Klasse, das Alter mit dem Arzt und der Rente (der gleiche Preis gilt für Medicare, also für Ältere). An jeder Stelle fängt dich ein Gesetz auf. Nicht vier Programme erklären, sondern vier Augenblicke, in denen man merkt: Das ist ja wirklich so. Und das könnte man ändern.
 - Dann ehrlich: Wer zahlt? Auch das sind Gesetze, und eines davon schickt jedem Geld zurück.
 - Zuletzt die Zeile ganz oben. Jede der drei Maschinen hatte genau dafür eine eigene Idee. Dazu eine Idee, die die Maschinen selbst betrifft.
 - Zieht weiter: Alles klingt vernünftig. Aber was bleibt übrig, wenn alle drei unterschreiben müssen?
@@ -42,17 +42,17 @@ Das ist die einzige Metapher. Keine zweite daneben.
 
 **4. Wessen Partei ist das? (etwa ein Viertel bis ein Drittel, hier beginnt die Lösung)**
 - Auflösung von unten nach oben, Partei für Partei, kurz. Dann sofort das Gefühl ansprechen, das jetzt in dir hochkommt, egal auf welcher Seite du stehst. Hat sich gerade eines deiner Ja verändert? Genau das ist gemessen worden: Der Name entscheidet, und jeder glaubt, das gelte nur für die anderen.
-- Ein ehrlicher Moment, gebündelt: wenige Gesetze, und solche Maschinen klingen in Studien oft eher links. Es misst, wem die Gesetze ähneln, nicht, wer recht hat.
-- Die Wendung: Dieselben Namen noch einmal zugedeckt, diesmal bei den Menschen. Gerade bei den Ideen, die die Maschinen fallen ließen, sind sich die Wähler beider Lager am einigsten.
+- Ein ehrlicher Moment, gebündelt in zwei, drei Sätzen: Es sind nur sechs Gesetze, und solche Maschinen klingen in Studien oft eher links. Gemessen ist, wem die Gesetze ähneln, nicht, wer recht hat.
+- Die Wendung: Die Namen noch einmal zugedeckt, diesmal bei den Menschen. Auf einmal sagen die Wähler beider Lager bei über hundert Vorschlägen dasselbe. Darunter sind Ideen, die die Maschinen nicht unterschreiben wollten. Für die oberste Zeile hätten wir Menschen also längst etwas, dem beide Seiten zustimmen.
 - Was in der Partei fehlt: das Grundeinkommen, als eigene Meinung des Erzählers (Wortlaut unten), mit der Frage an die Zuschauer.
 - Und die leere Zeile. Warum ließen die Maschinen sie leer? Weil ich einen Beweis verlangt hatte. Vertrauen ist aber genau das, was man gibt, bevor es einen Beweis gibt. Einmal weit hinauszoomen: Seit es Menschen gibt, hat immer jemand den ersten Schritt gemacht.
-- Ein echter Mensch, der ihn gemacht hat, ohne zu wissen, wie. Der Beweis kam hinterher. Mit ehrlicher Grenze.
+- Ein echter Mensch, der ihn gemacht hat, ohne zu wissen, wie. Mit ehrlicher Grenze. Der Beweis kam erst hinterher, und er kommt von jemandem, der dabei verloren hat: Ob man einer Regel trauen kann, zeigt nicht der Gewinner, sondern der Verlierer.
 - Was du ab morgen tun kannst: den Namen zudecken, bevor du urteilst. Eines der Gesetze nehmen, bei denen du genickt hast, deinen Abgeordneten fragen, Ja oder Nein, und später nachsehen. Der neue Kongress hat gerade angefangen.
 - Kernsatz als letzter Satz.
 
 ## Haltung
 - Beide Seiten fühlen sich gleich ernst genommen und gleich ertappt. Keine Partei ist der Bösewicht, keine Wahlempfehlung, keine Politiker beim Namen loben oder tadeln. Witze treffen den Erzähler, die Maschinen oder das System, nie Wähler.
-- Die drei Maschinen haben hörbar verschiedene Charaktere: Claude will viel auf einmal und gibt Fehler offen zu. Astra will klein anfangen, nur was bewiesen ist. Gemini will zuerst die Rechnungen in Ordnung bringen und legt sich ungern fest.
+- Die drei Maschinen haben hörbar verschiedene Charaktere: Claude will viel auf einmal und gibt Fehler offen zu. Astra will klein anfangen und sagt am häufigsten Ja, auch wenn der Beweis fehlt. Gemini will zuerst die Rechnungen in Ordnung bringen, ist am strengsten und legt sich ungern fest.
 - Bis zur Auflösung nie andeuten, welcher Partei das Ergebnis ähnelt. Bis zum Ende von Station 3 nie sagen, wie viele Gesetze übrig bleiben.
 
 ## Stelle zum Grundeinkommen (Jakob 30.12.: „ok so is gut“, fast wörtlich lassen)
