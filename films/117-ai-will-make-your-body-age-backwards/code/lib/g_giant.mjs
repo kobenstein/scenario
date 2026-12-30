@@ -1,5 +1,5 @@
 // S.62 to S.69: the giant that finds its place again, hundreds of them up to the horizon, the key that folds into a button, and the two of you under the stars.
-import { art, circlePts, clamp, dress, form, halo, lin, mix, morph, personF, resample, s2, scaled, type } from '../../../../bausatz/index.mjs';
+import { art, blob, circlePts, clamp, dress, form, halo, lin, mix, morph, personF, resample, s2, scaled, type } from '../../../../bausatz/index.mjs';
 import { channelNote } from './d_note.mjs';
 import { blot, chance, crownTree, faded, hills, lay, motes, scenery, smooth, step, TAU, tone } from './g_kit.mjs';
 import { giantSide } from './g_side.mjs';
@@ -127,13 +127,15 @@ export function everyone(ctx, t, { wave, first, turn }) {
   }
   shoulder(ctx, t, { day, turn });
 }
+/** A stretch of an outline that is not closed, for rim() */
+const open = (points) => (q) => blob(q, points, { close: false });
 /** Head and shoulder of your giant from behind, in front at the left, and you on it */
 function shoulder(ctx, t, { day, turn }) {
   const up = 5 * Math.sin(t * 0.9);
   const back = smooth([[-200, 700 + up, 1], [120, 690 + up], [360, 720 + up], [560, 794 + up], [716, 900 + up], [800, 1040], [830, 1230, 1], [-200, 1230, 1]]);
-  body(ctx, back, '#22338c', fade(640, 760, 260, 1010, '#5f86e8', 0.6), fade(-140, 1200, 260, 820, '#0f1550', 0.9), rim(smooth([[120, 690 + up], [360, 720 + up], [560, 794 + up], [716, 900 + up], [800, 1040]]), tone('#8fb4ff', '#ffd98a', day), 34, 0.95, { open: true }));
+  body(ctx, back, '#22338c', fade(640, 760, 260, 1010, '#5f86e8', 0.6), fade(-140, 1200, 260, 820, '#0f1550', 0.9), rim(open([[120, 690 + up], [360, 720 + up], [560, 794 + up], [716, 900 + up], [800, 1040]]), tone('#8fb4ff', '#ffd98a', day), 34, 0.95, { open: true }));
   const head = smooth([[60, 730 + up], [-60, 640 + up], [-130, 440 + up], [-70, 250 + up], [70, 176 + up], [210, 214 + up], [296, 340 + up], [300, 490 + up], [240, 640 + up], [180, 730 + up]]);
-  body(ctx, head, '#1e2e84', fade(310, 330, 20, 480, '#6a90ee', 0.6), fade(-120, 640, 120, 420, '#0f1550', 0.9), rim(smooth([[210, 214 + up], [296, 340 + up], [300, 490 + up], [240, 640 + up], [180, 730 + up]]), tone('#8fb4ff', '#ffd98a', day), 34, 0.95, { open: true }));
+  body(ctx, head, '#1e2e84', fade(310, 330, 20, 480, '#6a90ee', 0.6), fade(-120, 640, 120, 420, '#0f1550', 0.9), rim(open([[70, 176 + up], [210, 214 + up], [296, 340 + up], [300, 490 + up], [240, 640 + up], [180, 730 + up]]), tone('#8fb4ff', '#ffd98a', day), 34, 0.95, { open: true }));
   const ear = smooth([[196, 420 + up], [226, 384 + up], [262, 398 + up], [262, 456 + up], [230, 508 + up], [206, 490 + up]]);
   body(ctx, ear, '#2a3f9c', fade(270, 400, 210, 470, tone('#8fb4ff', '#ffd98a', day), 0.7), rim(ear, '#131a5c', 9, 0.8));
   blot(ctx, 500, 782 + up, 120, 20, '#0d1148', 0.7);

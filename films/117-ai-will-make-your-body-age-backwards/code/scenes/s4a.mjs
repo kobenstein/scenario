@@ -5,7 +5,7 @@ import { bridge, halves, namedTablet, PEAK, POCKET, pocket, TAB, tabletPoint } f
 import { facade, GRAINPLACE, LINE, paperMountains, protein, ridgeLine, ROUND } from '../lib/c_facade.mjs';
 import { eight, EIGHTLINE } from '../lib/c_land.mjs';
 import { BOXFRONT, drugBox, LAMP, sailOutline, sails, xray } from '../lib/c_lungs.mjs';
-import { boxPts, carry, faded, HOME, on, paged, push, shot, through } from '../lib/c_kit.mjs';
+import { boxPts, carry, faded, ground, HOME, near, on, paged, push, shot, through } from '../lib/c_kit.mjs';
 import { molecule, RENTO } from '../lib/c_props.mjs';
 import { BODYLINE, GROOVE, sleeper } from '../lib/c_sleeper.mjs';
 import { joins } from '../lib/joins.mjs';
@@ -153,7 +153,7 @@ const tabletToSails = (ctx, u, before, after) => {
 };
 
 // ── 4.10 · the box and the label nobody stuck on ──
-const boxPicture = (ctx, t, s) => { const [never, reverse] = [s.w('never'), s.w('reverse')]; drugBox(ctx, t, { lift: lin(never + 0.1, reverse + 0.15, t), bow: 1, name: lin(s.a + 0.05, s.a + 0.6, t) }); };
+const boxPicture = (ctx, t, s) => { const [never, reverse] = [s.w('never'), s.w('reverse')]; drugBox(ctx, t, { lift: lin(never - 0.15, reverse + 0.05, t), bow: 1, name: lin(s.a + 0.05, s.a + 0.6, t) }); };
 const [bx, by, bw, bh] = BOXFRONT;
 const sailsToBox = (ctx, u, before, after) => {
   const front = boxPts(bx, by, bw, bh);
@@ -206,7 +206,7 @@ const hallPicture = (ctx, t, s, extra) => {
   const [other, ten, blink] = [s.r('4.14'), s.w('ten'), s.w('blink')];
   const closed = Math.max(0, 1 - Math.abs(t - blink - 0.08) / 0.3);
   const shiver = (k) => 2.6 * Math.sin(t * 6.1 + k * 2) * Math.sin(t * 2.7 + k);
-  shot(ctx, hallAt(back(t, s)), (c) => hall(c, t, { aside: s2(lin(other - 0.05, other + 0.6, t)), odd: [shiver(0), shiver(1)], people: lin(ten - 0.95, ten + 0.85, t), month: t < blink + 0.08 ? 0.5 : 0.26, ...extra }));
+  shot(ctx, hallAt(back(t, s)), (c) => hall(c, t, { aside: s2(lin(other - 0.05, other + 0.6, t)), odd: [shiver(0), shiver(1)], people: lin(ten - 1.35, ten + 0.8, t), month: t < blink + 0.08 ? 0.5 : 0.26, ...extra }));
   lids(ctx, Math.min(1, closed * 1.25));
 };
 /** The camera draws back until the two candles are two points of light in a hall */
@@ -250,8 +250,9 @@ const pillPicture = (ctx, t, s, extra) => {
 function barToGroove(ctx, u, before, after, t, s) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
-  if (u < 0.52) leaving(before, u, (q) => questionPicture(q, t, s, { fall: 1 }), 0.05)(ctx);
-  faded(ctx, s2(lin(0.28, 0.52, u)), after);
+  if (u < 0.5) leaving(before, u, (q) => questionPicture(q, t, s, { fall: 1 }), 0.05)(ctx);
+  ground(ctx, 'lights out', (x, y) => 0.3 + 0.5 * near(x, y, 940, 700, 900, 0.62, 1.7), [[0, '#07163a'], [1, '#1c4f74']], { alpha: s2(lin(0.06, 0.34, u)) }); // the lights go out, only the bar still shines
+  faded(ctx, s2(lin(0.3, 0.55, u)), after);
   const e = xo(lin(0.05, 0.85, u));
   const [x, y] = [mix(940, GROOVE[0], e), mix(538, GROOVE[1], e) - 60 * Math.sin(Math.PI * e)];
   ctx.save();

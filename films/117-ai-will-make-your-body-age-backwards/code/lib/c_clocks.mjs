@@ -1,5 +1,5 @@
 // Station C, what the clocks say: six candles over one tube of blood, two of them after four weeks, the same two very small in a hall, and the question beside a tall flame.
-import { art, blob, circlePts, clamp, dress, form, halo, lin, mix, mixHex, P, personF, personS, prng, q4, s2, soft, type, W, H } from '../../../../bausatz/index.mjs';
+import { art, blob, circlePts, clamp, dress, flatLook, form, halo, lin, mix, mixHex, P, personF, personS, prng, q4, s2, soft, type, W, H } from '../../../../bausatz/index.mjs';
 import { ageAt, body, candle, fade, rim } from './signs.mjs';
 import { box, clipTo, faded, ground, near } from './c_kit.mjs';
 import { small } from './c_props.mjs';
@@ -130,7 +130,7 @@ const ASIDE = [[226, 800], [1694, 800]];
 /** far = the camera draws back · aside 0..1 light on the two others, odd = their flicker · people 0..1 · lids 0..1 = closed · month = phase of the moon */
 export const HALL = { feet: NEAR2, h: 150 };
 export function hall(c, t, { aside, odd, people, month, lone = 1 }) {
-  ground(c, 'hall dark', (x, y) => 0.06 + 0.3 * near(x, y, 960, 260, 360, 1.2, 1.6) + 0.26 * near(x, y, 960, 850, 420, 0.36, 1.4), [[0, '#071428'], [0.4, '#143452'], [0.8, '#357088'], [1, '#8fb4ae']]);
+  ground(c, 'hall dark', (x, y) => 0.1 + 0.34 * near(x, y, 960, 300, 520, 1.1, 1.5) + 0.26 * near(x, y, 960, 850, 420, 0.36, 1.4), [[0, '#071428'], [0.4, '#143452'], [0.8, '#357088'], [1, '#8fb4ae']]);
   c.drawImage(art('c hall', W + 240, H + 200, (q) => {
     q.translate(120, 60);
     form(q, [[-140, 1160], [470, 690], [1450, 690], [2060, 1160]], '#0e2e4a', fade(960, 860, 300, 1000, '#071a30', 0.7), fade(960, 850, 1620, 1000, '#071a30', 0.7));
@@ -159,7 +159,7 @@ export function hall(c, t, { aside, odd, people, month, lone = 1 }) {
   form(c, [[840, 700], [1080, 700], [1290, 1000], [660, 1000]], null, fade(960, 690, 960, 1010, '#a9dcd4', 0.62)); // the moon lies on the floor and stands as a beam in the dust
   c.save();
   c.globalCompositeOperation = 'screen';
-  form(c, [[790, 210], [1130, 210], [1300, 990], [640, 990]], null, fade(960, 180, 960, 980, '#2f6f86', 0.6));
+  form(c, (p) => { p.moveTo(640, 990); p.lineTo(790, 210); p.arc(960, 210, 170, Math.PI, 0); p.lineTo(1300, 990); p.closePath(); }, null, fade(960, 180, 960, 980, '#2f6f86', 0.6));
   c.restore();
   c.save(); // dust that rises through the beam
   const random = prng(21);
@@ -195,13 +195,19 @@ function ring10(c, t, x, y, share, k, front) {
     if (Math.sin(a) > 0 !== front) continue;
     const come = s2(clamp(share * 1.3 - 0.03 * ((i * 3) % 10)));
     if (come <= 0) continue;
-    const reach = mix(2.9, 1, come); // they come walking out of the dark
-    const [px, py] = [x + 142 * reach * Math.cos(a), y + 6 + 54 * reach * Math.sin(a)];
+    const far = (1 - come) * (k ? 1 : -1) * (300 + 60 * (i % 4)); // from the side where no light lies: first a dark figure, then a coat
+    const [px, py] = [x + 142 * Math.cos(a) + far, y + 6 + 54 * (1 + 0.8 * (1 - come)) * Math.sin(a)];
     const size = 96 * (1 + 0.16 * Math.sin(a));
-    faded(c, s2(come * 2.6), (q) => {
-      form(q, (p) => p.ellipse(px + 16 * Math.cos(a), py + 6 * Math.sin(a), 24, 6, 0, 0, 7), 'rgba(2,8,20,.6)');
-      personF(q, px, py, size, { t: t + i, ph: (142 * 1.9 * come) / (0.6 * 96), amp: 1 - s2(lin(0.8, 1, come)), look: COATS[(i + k * 2) % 6], back: front ? 1 : 0, turn: front ? 0 : -0.6 * Math.cos(a), l: Math.cos(a) > 0.2 ? 1 : 0.1, r: Math.cos(a) < -0.2 ? 1 : 0.1, hair: ['short', 'bob', 'bun', 'short', 'curl', 'bob'][(i + k) % 6] });
-    });
+    const lit = s2(lin(0.3, 0.8, come));
+    const figure = (look) => (q) => {
+      personF(q, px, py, size, { t: t + i, ph: (360 * come) / (0.6 * 96), amp: 1 - s2(lin(0.8, 1, come)), look, back: front ? 1 : 0, turn: front ? 0 : -0.6 * Math.cos(a), l: Math.cos(a) > 0.2 ? 1 : 0.1, r: Math.cos(a) < -0.2 ? 1 : 0.1, hair: ['short', 'bob', 'bun', 'short', 'curl', 'bob'][(i + k) % 6] });
+    };
+    // the shadow falls away from the candle and grows wider; out in the dark there is none
+    const [ux, uy, long] = [Math.cos(a), Math.sin(a), Math.sin(a) > 0 ? 92 : 54];
+    const edge = (far, side) => [px + ux * far - uy * side, py - 1 + 0.42 * (uy * far + ux * side)];
+    faded(c, (uy > 0 ? 0.62 : 0.4) * lit, (q) => form(q, [edge(0, -13), edge(0, 13), edge(long, 21), edge(long, -21)], '#020814'));
+    if (lit < 1) faded(c, s2(lin(0, 0.1, come)), figure(flatLook('#0a2238')));
+    faded(c, lit, figure(COATS[(i + k * 2) % 6]));
   }
 }
 /** Two dark lids over the whole page, closed 0..1 */

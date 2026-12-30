@@ -1,5 +1,5 @@
 // S.07 and S.08: your two open hands as a bowl. First you sit in them, tiny. After the cut your mirror lies in the same bowl, and a river presses its banks behind it.
-import { blob, form, halo, mix, prng, s2, soft, spline, W } from '../../../../bausatz/index.mjs';
+import { blob, clamp, form, halo, limb, mix, prng, s2, soft, spline, W } from '../../../../bausatz/index.mjs';
 import { blot, cloud, dusk, hills, lineOf, on, page, shot } from './f_kit.mjs';
 import { palms } from './f_hold.mjs';
 import { body, fade, mirror, rim, you } from './signs.mjs';
@@ -38,11 +38,28 @@ export function handsInLight(ctx, t, { near, rise = 0 }) {
 }
 
 // ── S.08 ──
-/** The two banks of the river in the shadow, from the head down into both shoulders. push = px they are pressed apart */
+/** The river comes up from the heart and branches in the head: [points, width at the fork, when it fills 0..1] */
+const ARMS = (() => {
+  const random = prng(805);
+  const list = [];
+  const grow = (x, y, angle, long, wide, from, depth) => { // a vessel, at its end it forks into two thinner ones
+    const bend = (random() - 0.5) * 0.7;
+    const line = [[x, y]];
+    for (let i = 1; i <= 3; i++) { const a = angle + bend * (i / 3); const [px, py] = line.at(-1); line.push([px + (Math.sin(a) * long) / 3, py - (Math.cos(a) * long) / 3]); }
+    const [ex, ey] = line.at(-1);
+    if (((ex - 960) / 292) ** 2 + ((ey - 108) / 262) ** 2 > 1) return; // all of it lies inside the head
+    list.push([line, wide, from, depth]);
+    if (depth >= 4) return;
+    for (const side of [-1, 1]) grow(ex, ey, angle + bend + side * (0.42 + 0.3 * random()), long * (0.68 + 0.14 * random()), wide * 0.62, from + 0.08, depth + 1);
+  };
+  for (const [x, y, angle, long, wide, from] of [[962, 372, -1.02, 150, 34, 0.585], [968, 356, 1.0, 156, 34, 0.6], [962, 268, -0.42, 128, 34, 0.66], [970, 250, 0.36, 128, 34, 0.67]]) grow(x, y, angle, long, wide, from, 1);
+  return list;
+})();
+/** The two banks of the river in the shadow, from the crown of the head down into the chest. push = px they are pressed apart */
 export function banks(push = 0) {
-  const middle = [[1010, -80], [980, 90], [1060, 240], [930, 420], [1010, 640], [890, 860], [960, 1180]];
-  const wide = [92, 104, 118, 128, 150, 176, 210];
-  const side = (s) => spline(middle.map(([x, y], i) => [x + s * (wide[i] + push * (0.6 + 0.4 * Math.sin(i * 1.9))), y]), 90);
+  const middle = [[978, 120], [966, 210], [972, 300], [946, 430], [980, 640], [930, 860], [960, 1180]];
+  const wide = [6, 20, 32, 46, 66, 92, 124];
+  const side = (s) => spline(middle.map(([x, y], i) => [x + s * (wide[i] + push * clamp(wide[i] / 90) * (0.8 + 0.2 * Math.sin(i * 1.9))), y]), 90);
   return [side(-1), side(1)];
 }
 /** What the mirror shows: you from the front. fog 0..1 = it mists over, only the collar stays clear */
@@ -87,20 +104,22 @@ function inHands(ctx, t, fog) {
 /** The amber river, it presses against its banks with every beat */
 export function riverIn(ctx, t, share, beat) {
   const [left, right] = banks(34 * beat);
-  const shape = (cut) => { const n = Math.max(2, Math.ceil(cut * left.length)); return [...left.slice(0, n), ...right.slice(0, n).reverse()]; };
-  const water = shape(share);
+  const n = Math.max(2, Math.ceil(clamp(share * 1.3) * left.length));
+  const water = [...left.slice(-n), ...right.slice(-n).reverse()];
+  const arms = ARMS.map(([points, wide, from, depth]) => { const go = clamp((share - from) / 0.09); if (go <= 0) return null; const line = spline(points, 12).slice(0, 2 + Math.round(11 * s2(go))); return (more) => limb(line, line.map((_, i) => (wide * (1 + 0.4 * beat) * (1 - (depth > 3 ? 0.7 : 0.34) * (i / 12)) + more) / 2)); }).filter(Boolean);
   halo(ctx, 960, 420, 760, '#c86a2c', (0.35 + 0.3 * beat) * share, { flat: 1.3, grain: 0.4 });
+  for (const [more, colour] of [[14, '#4a2450'], [6, '#ffe0a0']]) for (const arm of arms) form(ctx, arm(more), colour);
+  for (const bank of [left, right]) lineOf(ctx, bank.slice(-n), [[16 + 7 * beat, '#4a2450'], [8, '#ffe0a0']]);
+  for (const arm of arms) form(ctx, arm(0), '#e0913c');
   body(ctx, water, '#c8702c', fade(1160, 200, 900, 520, '#ffcf7a', 0.75), rim(water, '#7a3440', 26, 0.7));
   ctx.save();
   ctx.beginPath();
   water.forEach((p) => ctx.lineTo(...p));
   ctx.clip();
-  for (let i = 0; i < 9; i++) { // currents
-    const k = (i + 0.5) / 9;
-    const line = left.map(([x, y], n) => [mix(x, right[n][0], k) + 9 * Math.sin(n * 0.32 - t * 6 + i * 2), y]);
-    lineOf(ctx, line, [[i % 2 ? 9 : 5, i % 3 ? '#ffd98a' : '#8f4636', 0.55]]);
+  for (let i = 0; i < 4; i++) { // currents
+    const k = (i + 0.5) / 4;
+    const line = left.map(([x, y], m) => [mix(x, right[m][0], k) + 9 * Math.sin(m * 0.32 + t * 6 + i * 2), y]); // upwards
+    lineOf(ctx, line, [[i % 2 ? 7 : 4, i % 3 ? '#ffd98a' : '#8f4636', 0.45]]);
   }
   ctx.restore();
-  const n = Math.max(2, Math.ceil(share * left.length));
-  for (const bank of [left, right]) lineOf(ctx, bank.slice(0, n), [[17 + 7 * beat, '#4a2450'], [9, '#ffe0a0']]);
 }

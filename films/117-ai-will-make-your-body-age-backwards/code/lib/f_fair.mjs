@@ -1,7 +1,7 @@
 // S.14 to S.17: two hands keep a flame on its line, a barker spins a wheel of capsules, a road of studies runs through a gate of candle clocks, and a flock knows its way.
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { art, blob, clamp, form, halo, LOOK, mix, mixHex, personF, prng, s2, scaled, spline, type, W } from '../../../../bausatz/index.mjs';
-import { blot, chance, cloud, dusk, hills, lineOf, LOOKS, page, reachArm, TAU } from './f_kit.mjs';
+import { blot, chance, cloud, dusk, hills, lamplight, lineOf, LOOKS, page, reachArm, TAU } from './f_kit.mjs';
 import { carriedCandle, wickAt } from './f_hold.mjs';
 import { ageAt, body, candle, fade, flame, rim } from './signs.mjs';
 
@@ -69,7 +69,7 @@ export function capsuleWheel(ctx, t, x, y, r, turn, { lit = 1 } = {}) {
       const glint = Math.max(0, Math.sin(a * 3 + t * 2.4)) ** 8;
       if (glint > 0.05) halo(c, Math.cos(a) * ring, Math.sin(a) * ring, 70 * glint, '#fff6d8', glint, { grain: 0 });
     }
-    for (let i = 0; i < 24; i++) { const a = (i / 24) * TAU; form(c, (q) => q.arc(Math.cos(a) * 381, Math.sin(a) * 381, 9, 0, 7), (i + Math.floor(t * 8)) % 2 ? '#fff6cc' : '#c86a34'); }
+    for (let i = 0; i < 24; i++) { const a = (i / 24) * TAU; form(c, (q) => q.arc(Math.cos(a) * 381, Math.sin(a) * 381, 9, 0, 7), (i + Math.floor(t * 2)) % 2 ? '#fff6cc' : '#c86a34'); }
     body(c, (q) => q.arc(0, 0, 58, 0, 7), '#e0a040', fade(40, -50, -10, 10, '#fff4c4', 0.9), rim((q) => q.arc(0, 0, 58, 0, 7), '#7a3a34', 9, 0.8));
   });
 }
@@ -85,7 +85,7 @@ export function barker(ctx, t, { turn, pull, banner, wheel = true }) {
     for (const x of [820, 1662]) body(c, (q) => q.rect(x, 90, 34, 900), '#6a3a50', fade(x < 1200 ? x + 34 : x, 0, x < 1200 ? x : x + 34, 0, '#ffcf8c', 0.85));
   });
   // strings of bulbs
-  for (const [a, b, dip, n] of [[[-60, 150], [836, 120], 120, 13], [[1680, 120], [2000, 190], 60, 6]]) for (let i = 0; i <= n; i++) { const v = i / n; const [x, y] = [mix(a[0], b[0], v), mix(a[1], b[1], v) + 4 * dip * v * (1 - v)]; const on = (i + Math.floor(t * 4)) % 3 ? 1 : 0.55; halo(ctx, x, y, 46, '#ffb450', 0.8 * on, { grain: 0 }); form(ctx, (c) => c.arc(x, y, 9, 0, 7), on > 0.8 ? '#fff0b8' : '#d98a4a'); }
+  for (const [a, b, dip, n] of [[[-60, 150], [836, 120], 120, 13], [[1680, 120], [2000, 190], 60, 6]]) for (let i = 0; i <= n; i++) { const v = i / n; const [x, y] = [mix(a[0], b[0], v), mix(a[1], b[1], v) + 4 * dip * v * (1 - v)]; const on = (i + Math.floor(t * 1.6)) % 3 ? 1 : 0.55; halo(ctx, x, y, 46, '#ffb450', 0.8 * on, { grain: 0 }); form(ctx, (c) => c.arc(x, y, 9, 0, 7), on > 0.8 ? '#fff0b8' : '#d98a4a'); }
   if (wheel) capsuleWheel(ctx, t, ...WHEEL, turn);
   if (banner > 0) { // the banner hangs from both poles
     const drop = -260 * (1 - s2(banner));
@@ -142,6 +142,7 @@ const box = [Math.ceil(h * 2), Math.ceil(h * 2.3)];
     sheet(ctx, place, Math.floor(16 - n - go), lift);
   }
   towers.filter(([i]) => i <= 2).forEach(drawTower);
+  lamplight(ctx, 'f paper light', 1000, 450, 1150, { flat: 0.62, floor: 0.14, amount: 0.6, dark: '#33286c', half: '#b090b8' });
 }
 function sheet(ctx, place, id, lift) {
   const [a, b] = [place, Math.min(1.08, place + 0.052)];

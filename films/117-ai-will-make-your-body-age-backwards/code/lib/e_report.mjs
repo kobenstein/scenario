@@ -12,12 +12,19 @@ export const columnAt = (i) => SHEET.x + i * SHEET.step;
 export const heightOf = (age) => SHEET.foot - ageAt(age) * SHEET.h;
 const TICK = (SHEET.h * 0.86) / 60; // px of one year
 const WIDE = 2500;
-const paper = () => art('e report paper', WIDE, H + 240, (c) => {
-  c.drawImage(plate(WIDE, H + 240, (x, y) => 0.2 + 0.8 * near(x - 120, y - 120, 1000, 420, 1700, 0.7, 1.2), [[0, '#b9808c'], [0.4, '#e0b098'], [0.75, '#f4d3a8'], [1, '#fdebc8']], { grain: 0.26, seed: 91 }), 0, 0);
+const STRIP = [26, 922]; // upper and lower edge of the paper on the page
+/** One long strip of printer paper on a dark desk, holes along both edges */
+const paper = () => art('e report strip', WIDE, H + 240, (c) => {
+  c.drawImage(plate(WIDE, H + 240, (x, y) => 0.1 + 0.9 * near(x - 120, y - 120, 1000, 1000, 1200, 0.6, 1.2), [[0, '#2c2560'], [0.5, '#5a3f80'], [1, '#b0708c']], { grain: 0.3, seed: 90 }), 0, 0);
+  const [top, low] = STRIP;
+  form(c, [[0, low + 120], [WIDE, low + 120], [WIDE, low + 176], [0, low + 176]], null, fade(0, low + 118, 0, low + 172, '#0c0a2c', 0.85));
+  c.drawImage(plate(WIDE, low - top, (x, y) => 0.12 + 0.88 * near(x - 120, y + top, 1000, 420, 1500, 0.62, 1.3), [[0, '#a8768a'], [0.4, '#d9a898'], [0.75, '#f3d2a6'], [1, '#fff0cf']], { grain: 0.24, seed: 91 }), 0, top + 120);
   c.translate(120, 120);
-  // pale stripes and the holes of printer paper along its left edge
-  for (let i = 0; i < 13; i++) if (i % 2) form(c, [[-120, -120 + i * 104], [WIDE, -120 + i * 104], [WIDE, -16 + i * 104], [-120, -16 + i * 104]], 'rgba(232,170,130,.08)');
-  for (let i = 0; i < 26; i++) form(c, (q) => q.arc(26, -100 + i * 50, 9, 0, 7), '#c99a90');
+  form(c, [[-120, top], [WIDE, top], [WIDE, top + 5], [-120, top + 5]], '#fff6e0');
+  form(c, [[-120, low - 6], [WIDE, low - 6], [WIDE, low], [-120, low]], '#8a5a78');
+  for (const y of [top + 26, low - 24]) {
+    for (let k = 0; k < 42; k++) form(c, (q) => q.arc(-90 + k * 60, y, 10, 0, 7), '#33265f', fade(-90 + k * 60, y + 10, -90 + k * 60, y - 8, '#8a5a78', 0.6));
+  }
 }, 1);
 /** A golden pennant with a clip, (x, y) = where it is clipped on. fall 0..1 = it comes off and drops */
 function flag(c, x, y, w, { come = 1, fall = 0, t = 0 } = {}) {
@@ -54,8 +61,8 @@ function column(c, i, t, { there, age }) {
     q.drawImage(waxPicture(age), x - 70, SHEET.foot - SHEET.h - 30, 140, SHEET.h + 60);
     flame(q, x, heightOf(age) + 1, SHEET.h * 0.17, { t: t + i * 1.7, glow: 1.9 });
     const [one, two] = ORGANS[i].label.split(' ');
-    type(q, one, x, 842, { size: 26, font: 'sans', weight: 700, align: 'center', color: INK });
-    if (two) type(q, two, x, 870, { size: 26, font: 'sans', weight: 700, align: 'center', color: INK });
+    type(q, one, x, 844, { size: 28, font: 'sans', weight: 700, align: 'center', color: INK });
+    if (two) type(q, two, x, 872, { size: 28, font: 'sans', weight: 700, align: 'center', color: INK });
   });
 }
 /**
@@ -63,7 +70,7 @@ function column(c, i, t, { there, age }) {
  */
 export function report(ctx, t, { chol = 1, head = 1, there = () => 1, lined = 1, flagged = 1, nine = 0 }) {
   ctx.drawImage(paper(), -120, -120);
-  lamplight(ctx, 'report', 1050, 470, 850, { flat: 0.54, power: 1.6, floor: 0.12 }); // only the candles light the sheet
+  lamplight(ctx, 'report strip', 1050, 460, 1150, { flat: 0.6, power: 1.8, floor: 0.3, dark: '#4a3570', half: '#c79aa4' }); // only the candles light the sheet
   halo(ctx, 960 + 40 * Math.sin(t * 0.55), 380, 1050, '#ffb85c', 0.2 + 0.03 * Math.sin(t * 6), { flat: 0.3, grain: 0.35 });
   if (nine > 0) halo(ctx, columnAt(10) + 130, heightOf(SHEET.rest) + 60, 340, '#ffb46a', 0.5 * clamp(nine * 2), { flat: 0.7, grain: 0.35 }); // the light goes to the words
   if (chol > 0) faded(ctx, chol, (c) => {
@@ -104,7 +111,7 @@ const roomArt = () => art('e six months', W + 240, H + 240, (c) => {
   body(c, (q) => q.roundRect(x + w / 2 - 70, y - 26, 140, 52, 10), '#5a3f92', fade(x + w / 2, y - 30, x + w / 2, y + 26, '#c9b0e8', 0.7));
 }, 1);
 /** fall 0..1 = the way of the fresh drop from above into the dish · flash 0..1 · moved 0..1 = the flame has climbed to the line · off 0..1 the flag drops · label 0..1 · ring 0..1 = the hoop is there */
-export function sixMonths(ctx, t, { fall, flash, moved, off, label, ring = 1 }) {
+export function sixMonths(ctx, t, { fall, flash, moved, off, label, ring = 1, full = fall >= 1 ? 1 : 0 }) {
   ctx.drawImage(roomArt(), -120, -120);
   const { x, y, r } = HOOPAT;
   halo(ctx, x, y, 620, '#bff0ee', 0.35 + 0.5 * flash, { grain: 0.35 });
@@ -114,13 +121,13 @@ export function sixMonths(ctx, t, { fall, flash, moved, off, label, ring = 1 }) 
   const dish = [[x - 130, 900], [x - 104, 962], [x + 104, 962], [x + 130, 900]];
   body(ctx, dish, '#b9a3d8', fade(x + 130, 900, x - 60, 960, '#fff3dc', 0.9));
   form(ctx, (c) => c.ellipse(x, 900, 130, 20, 0, 0, 7), '#efe2ee', fade(x, 920, x, 880, '#a98cc8', 0.6));
-  if (fall >= 1) form(ctx, (c) => c.ellipse(x, 902, 84, 12, 0, 0, 7), '#ef9a3c', fade(x + 70, 890, x - 20, 906, '#ffe39a', 0.8));
+  if (full > 0) form(ctx, (c) => c.ellipse(x, 902, 84 * full, 12 * full, 0, 0, 7), '#ef9a3c', fade(x + 70, 890, x - 20, 906, '#ffe39a', 0.8));
   hoop(ctx, x, y, r, { tilt, part: 'back', t, thick: 0.03, lit: ring });
   if (fall > 0 && fall < 1) { const sink = s2(lin(0.93, 1, fall)); faded(ctx, s2(lin(0, 0.14, fall)) * (1 - 0.7 * sink), (c) => drop(c, x, mix(-70, 880, fall ** 1.6), 44 * (1 - 0.6 * sink), 1.25)); }
   hoop(ctx, x, y, r, { tilt, part: 'front', t, thick: 0.03, lit: ring, scan: 0.35 + 0.65 * flash, scanDepth: 0.75 });
   // a line of light from the machine to the sheet
   if (flash > 0) faded(ctx, flash, (c) => lineOf(c, [[x + r, y], [x + r + 90, y - 40], [PANEL.x + 40, levelBig(57)], [BIG.x - 100, levelBig(57)]], [[22, '#bff0ee', 0.4], [6, '#f4fffb']], { curved: true }));
-  if (label > 0) for (const [i, line] of ['SIX MONTHS', 'LATER'].entries()) type(ctx, line, 72, 126 + i * 62, { size: 50, font: 'sans', weight: 700, sp: 4, color: '#fbeed6', a: label });
+  if (label > 0) for (const [i, line] of ['SIX MONTHS', 'LATER'].entries()) type(ctx, line, 104, 132 + i * 58, { size: 46, font: 'sans', weight: 700, sp: 4, color: '#fbeed6', a: label });
   // the sheet: one candle, one line
   const level = levelBig(48);
   const tick = (BIG.h * 0.86) / 60;

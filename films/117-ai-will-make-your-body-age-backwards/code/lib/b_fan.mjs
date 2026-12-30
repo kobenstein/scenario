@@ -1,6 +1,6 @@
 // Station B, 3.14 to 3.17: the dish in which the skin cells wake up, the leaves of the book as a fan, and the page of the cut.
 import { aim, hand, POSE } from '../../../../bausatz/hands.mjs';
-import { art, blob, clamp, dress, form, halo, lin, limb, mix, P, prng, q4, resample, s2, spline, W } from '../../../../bausatz/index.mjs';
+import { art, blob, clamp, dress, form, halo, lin, limb, mix, P, prng, q4, s2, spline, STRIDE, W } from '../../../../bausatz/index.mjs';
 import { faded, ground, near, shot, TAU } from './b_kit.mjs';
 import { body, dish, fade, HAND_LINE, ribbon, rim, you } from './signs.mjs';
 import { tab } from './b_tome.mjs';
@@ -18,8 +18,8 @@ export function youngDish(ctx, t, { wake, tilt = 0.44, flat = 0 }) {
   const look = { t, tilt, spin: 0.05 * t, lit: 0.8, seed: 4, slosh: 0.25 * Math.sin(t * 2.1), glass: 1 - flat };
   const { x, y, w } = DISH;
   halo(ctx, x, y - 60, 900, P.amber, 0.55 * wake, { flat: 0.6 });
-  dish(ctx, x, y, w, { ...look, young: 0 });
-  if (wake > 0) {
+  dish(ctx, x, y, w, { ...look, young: wake >= 1 ? 1 : 0 });
+  if (wake > 0 && wake < 1) {
     ctx.save();
     ctx.beginPath();
     WAKE.forEach(([dx, dy], i) => {
@@ -45,14 +45,16 @@ const HOME_AT = 12; // the place of the page with the hand
 const angleOf = (i) => (-171 + (162 * i) / (N - 1)) * (Math.PI / 180);
 const polar = (a, r) => [SPINE[0] + Math.cos(a) * r, SPINE[1] + Math.sin(a) * r];
 const BACK = [34, -50]; // every leaf goes a little into the depth
-/** The leaf of the hand in its right place, as an outline of 160 points, for the way into it */
-export const rightLeaf = () => { const a = angleOf(HOME_AT); const [low, top] = [polar(a, LONG * 0.55), polar(a, LONG)]; const back = (p) => p.map((v, k) => v + BACK[k]); const middle = top.map((v, k) => v + BACK[k] / 2); return resample([middle, back(top), back(low), low, top, middle], 160); };
+/** The leaf of the hand in its right place: its upper corner, the way across it and the way down, for the way to its page */
+export const leafPlace = () => { const a = angleOf(HOME_AT); const [low, top] = [polar(a, LONG * 0.42), polar(a, LONG)]; return { top, across: BACK, down: low.map((v, i) => v - top[i]) }; };
 /** rise 0..1 = the leaves come up out of the flat stack · run 0..1 = they run over from right to left, one after the other · pull = [out, over, in], each 0..1, with near = the fingers are there and away = its colour goes back into the row · flush 0..1 = light runs along the cut edge */
-export function fan(ctx, t, { rise, run, pull, flush }) {
+export function fan(ctx, t, { there = 1, rise, run, pull, flush }) {
   paleRoom(ctx);
   halo(ctx, SPINE[0], SPINE[1] - 200, 1000, '#ffcf8a', 0.55 * rise, { grain: 0.35 });
   const [out, over, home] = pull;
   const covers = (c) => blob(c, [[SPINE[0] - LONG - 60, SPINE[1] + 6], [SPINE[0] - 30, SPINE[1] + 12], [SPINE[0] + 30, SPINE[1] + 12], [SPINE[0] + LONG + 60, SPINE[1] + 6], [SPINE[0] + LONG + 60, SPINE[1] + 30], [SPINE[0], SPINE[1] + 46], [SPINE[0] - LONG - 60, SPINE[1] + 30]], { k: 0.15 });
+  ctx.save();
+  ctx.globalAlpha *= there;
   form(ctx, (c) => c.ellipse(SPINE[0], SPINE[1] + 56, 800, 34, 0, 0, 7), 'rgba(30,14,66,.4)');
   const leafAt = (i) => {
     const mine = lin(((N - 1 - i) / N) * 0.62, ((N - 1 - i) / N) * 0.62 + 0.38, run); // the last ones stand first
@@ -68,6 +70,7 @@ export function fan(ctx, t, { rise, run, pull, flush }) {
     leaf(ctx, a, i, { bend: 0.24 * wave - 0.05 * Math.cos(a), flush: flush * Math.max(0, 1 - Math.abs(lin(0, 1, flush) * (N + 8) - 4 - i) / 5), hot: i === HOME_AT ? 1 : 0 });
   }
   body(ctx, covers, '#2c3a90', fade(0, SPINE[1] + 46, 0, SPINE[1], '#141850', 0.7), rim(covers, '#f0c060', 7, 0.8));
+  ctx.restore();
   if (rise < 0.6 || pull.away >= 1) return;
   // the leaf that was put away in the wrong place, crosswise
   const shake = 0.02 * Math.sin(t * 26) * (out > 0 && out < 1 ? 1 : 0);
@@ -190,7 +193,10 @@ function creases(ctx, go) {
   }
 }
 /** You on the lower edge of that page: painted after the evening light, so that your coat stays yellow */
-export const youOnPage = (ctx, t, cam) => shot(ctx, cam, (c) => you(c, 1530, 942, 176, { t, age: 60, yaw: -1.5, stoop: 0.12, nod: 0.75, arms: 'back', l: 1, r: 0.7, top: 0.8 }));
+export const youOnPage = (ctx, t, cam, leave = 0) => shot(ctx, cam, (c) => { // leave 0..1 = you walk out to the right
+  const [turn, walk] = [s2(lin(0, 0.22, leave)), 430 * lin(0.12, 1, leave) ** 1.25];
+  you(c, 1530 + walk, 942, 176, { t, age: 60, yaw: mix(2.5, 1, turn), stoop: 0.12, nod: mix(0.75, 0, turn), arms: turn > 0.5 ? 'down' : 'back', ph: walk / (STRIDE * 176), amp: 0.85 * s2(lin(0.1, 0.3, leave)), l: 1, r: 0.7, top: 0.8 });
+});
 function cut(ctx, there, close) {
   if (there <= 0) return;
   const M = 14;

@@ -43,9 +43,9 @@ function doorstep(ctx, t, knock) {
   });
   const beat = Math.max(0, Math.sin(knock * 7.4)) * (knock > 0 ? 1 : 0);
   blot(ctx, 880, 862, 130, 16, '#2a2460', 0.6);
-  you(ctx, 876, 862, 600, { t, yaw: 0.5, age: 60, stoop: 0.12, nod: -0.4, look: 0.1, arms: { l: 'down', r: [120 - 26 * beat, 20, 560 + 90 * Math.sin(knock * 3.7)] }, l: 0.15, r: 1, top: 0.4, shade: 0.6 });
+  you(ctx, 876, 862, 600, { t, yaw: 0.5, age: 60, stoop: 0.12, nod: -0.4, look: 0.1, arms: { l: 'down', r: [120 - 18 * beat, 20, 520] }, l: 0.15, r: 1, top: 0.4, shade: 0.6 });
   const melt = 1 - clamp(knock / 1.1); // what still lies on her shoulders
-  if (melt > 0) for (const [x, y, w] of [[830, 402, 30], [918, 404, 28], [874, 272, 26]]) body(ctx, (c) => blob(c, [[x - w, y + 6], [x, y - 13 * melt], [x + w, y + 6], [x, y + 12]]), '#e4e0f6', fade(x + w, y - 20, x - w * 0.2, y, '#fff8e6', 0.8));
+  if (melt > 0) for (const [x, y, w] of [[830, 402, 30], [918, 404, 28], [874, 272, 26]]) faded(ctx, clamp(melt * 4), (q) => body(q, (c) => blob(c, [[x - w, y + 6], [x, y - 13 * melt], [x + w, y + 6], [x, y + 12]]), '#e4e0f6', fade(x + w, y - 20, x - w * 0.2, y, '#fff8e6', 0.8)));
   const flakes = chance(662, 120);
   for (let i = 0; i < 40; i++) { // it falls off in lumps
     const born = (i / 40) * 1.5;
@@ -89,7 +89,7 @@ export function threeProofs(ctx, t, { lit, knock, up, framed = true, wall = 1, o
     ctx.scale(1.05 - 0.05 * on, 1.05 - 0.05 * on);
     ctx.translate(-x - w / 2, -y - h / 2);
     [() => nightRoad(ctx, t), () => doorstep(ctx, t, knock), () => oneStep(ctx, t, up)][i]();
-    if (on < 1) { ctx.globalAlpha *= 0.8 * (1 - on); ctx.fillStyle = '#171240'; ctx.fillRect(x - 60, y - 60, w + 120, h + 120); }
+    if (on < 1) { ctx.globalAlpha *= 0.58 * (1 - on); ctx.fillStyle = '#171240'; ctx.fillRect(x - 60, y - 60, w + 120, h + 120); }
     ctx.restore();
     if (framed) goldFrame(ctx, frameLine(i));
     ctx.restore();

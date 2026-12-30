@@ -21,8 +21,9 @@ const skinHills = () => art('d skin hills', W + 240, H + 240, (c) => {
   c.restore();
   rim((q) => smooth(HILL, { close: false })(q), '#fff0c4', 16, 0.8, { open: true })(c);
 });
-/** hop 0..1 = the crate makes its one step through the gate · hazy 0..1 = the far stops stand out in the haze */
-export function skinLand(ctx, t, { hop, hazy }) {
+/** stroke 0..1 = a warm breath of wind runs over the hairs from left to right · hop 0..1 = the crate makes its one step through the gate · hazy 0..1 = the far stops stand out in the haze */
+export function skinLand(ctx, t, { hop, hazy, stroke = 0 }) {
+  const wave = stroke > 0 && stroke < 1 ? mix(-300, 2300, stroke) : null;
   laySky(ctx, sky('skin morning', 1500, 300, 1200, [[0, '#8f86c8'], [0.35, '#c6a4c4'], [0.62, '#f6bfa6'], [0.85, '#ffe0b0'], [1, '#fffae4']], { base: 0.1, flat: 0.7 }));
   halo(ctx, 1500, 300, 560, '#fff3cc', 0.8, { grain: 0.35 });
   form(ctx, (c) => c.arc(1500, 300, 66, 0, 7), '#fffbe8');
@@ -31,7 +32,7 @@ export function skinLand(ctx, t, { hop, hazy }) {
   [[2, 560, 306, 128], [3, 168, 336, 96]].forEach(([stop, x, y, h], i) => stopSign(ctx, x, y + 4, h * mix(0.86, 1, bk(hazy)), stop, { name: 0, side: 1, lit: 0.8, glow: 0.7 * s2(clamp(hazy * 2 - i * 0.5)) * (1 - 0.3 * Math.sin(t * 3 + i)), t }));
   ctx.drawImage(skinHills(), -120, -120);
   road(ctx, LANE, { tone: '#d59a68', lit: '#fff3cc', shade: '#8a4d6c', go: 0 });
-  hair(ctx, t, 0);
+  hair(ctx, t, 0, wave);
   stopSign(ctx, 1500, 1016, 800, 1, { side: 1, rot: 0.008 * Math.sin(t * 1.2), t });
   // the gate and the crate right in front of it
   gate(ctx, 700, 922, 330, 1);
@@ -43,18 +44,19 @@ export function skinLand(ctx, t, { hop, hazy }) {
   ctx.rotate(0.1 * jump * Math.cos(Math.PI * hop));
   crate(ctx, 0, 0, 176, { on: 0.55 + 0.45 * s2(hop), side: 1 });
   ctx.restore();
-  hair(ctx, t, 1);
+  hair(ctx, t, 1, wave);
 }
 /** Fine hairs like grass, all bent the same way. row 0 = on the hills, 1 = in front */
-function hair(ctx, t, row) {
+function hair(ctx, t, row, wave = null) {
   const seeds = chance(230 + row, 900);
   const blades = Array.from({ length: row ? 54 : 150 }, (_, i) => [seeds[i * 4] * 2060 - 70, row ? 1100 : 600 + 420 * seeds[i * 4 + 1] ** 1.3, seeds[i * 4 + 2], seeds[i * 4 + 3]]).toSorted((a, b) => a[1] - b[1]);
   for (const [x, y, size, tone] of blades) {
     if (!row && Math.abs(x - 700) < 230 && y > 760) continue;
     const high = (row ? 210 : 40 + (y - 560) * 0.3) * (0.6 + 0.7 * size);
     const wide = row ? 9 : 2.4 + (y - 560) * 0.008;
-    const bend = high * (0.62 + 0.16 * Math.sin(t * 1.5 + x * 0.006 + size));
-    form(ctx, smooth([[x - wide, y, 1], [x + bend * 0.24 - wide * 0.4, y - high * 0.6], [x + bend, y - high, 1], [x + bend * 0.34 + wide * 0.5, y - high * 0.55], [x + wide, y, 1]]), row ? (tone > 0.6 ? '#b8607a' : '#5a3270') : (tone > 0.55 ? '#fff0c8' : '#7a4470'));
+    const near = wave === null ? 0 : Math.exp(-(((x - wave) / 230) ** 2)); // the wind lies on this one now
+    const bend = high * (0.62 + 0.16 * Math.sin(t * 1.5 + x * 0.006 + size) + 0.55 * near);
+    form(ctx, smooth([[x - wide, y, 1], [x + bend * 0.24 - wide * 0.4, y - high * 0.6], [x + bend, y - high * (1 - 0.22 * near), 1], [x + bend * 0.34 + wide * 0.5, y - high * 0.55], [x + wide, y, 1]]), mixHex(row ? (tone > 0.6 ? '#b8607a' : '#5a3270') : (tone > 0.55 ? '#fff0c8' : '#7a4470'), row ? '#e2876c' : '#ffd98a', Math.round(near * 9) / 10));
   }
 }
 /** Middle of the front of the crate when it stands in the gate, and its width */

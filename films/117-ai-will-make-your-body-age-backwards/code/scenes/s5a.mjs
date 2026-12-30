@@ -28,13 +28,13 @@ const landShot = (ctx, t, s) => {
 // ── 5.03 · from the ground: the first stop is close, the last one far behind the mountains ──
 const roadSlow = (t, s) => on(1160, 520, 1 + 0.07 * lin(s.a + 0.2, s.b + 0.5, t) ** 1.2, 1160, 520);
 const roadShot = (ctx, t, s) => shot(ctx, roadSlow(t, s), (c) => { roadLand(c, t, { go: t * 0.5 }); roadFront(c, t); });
-/** The camera comes down: the map tips away below us, its four signs stay and stand along the road that runs to the horizon */
+/** The camera comes down: the map tips away and sinks below us as one solid thing, its four signs stay and stand along the road that runs to the horizon behind it */
 const downToRoad = between((ctx, u, before, after, t, s) => {
   const e = q4(lin(0, 0.95, u));
   const next = shotOf(s, '5.03', '5.04');
   const [map, ground] = [landSlow(t, s), roadSlow(t, next)];
-  const tip = s2(lin(0, 0.7, u));
-  const [wide, high, low] = [1 + 0.9 * tip, 1 - 0.4 * tip, 540 + 700 * tip];
+  const tip = q4(lin(0, 0.8, u));
+  const [wide, high, low] = [1 + 0.7 * tip, 1 - 0.35 * tip, 540 + 1120 * tip];
   const signs = ROADSIDE.map((goal, i) => { // from their place on the tipping map, in px of the next picture
     const [x, y, size] = signOnLand(i);
     const flat = through(map, [x, y]);
@@ -43,28 +43,24 @@ const downToRoad = between((ctx, u, before, after, t, s) => {
     return goal.map((value, k) => (k === 2 ? Math.exp(mix(Math.log(from[2]), Math.log(value), e)) : mix(from[k], value, e)));
   });
   const there = s2(lin(0, 0.12, u)); // the signs that go along lie over those of the map
-  const gone = s2(lin(0.34, 0.54, u));
-  shot(ctx, ground, (c) => roadLand(c, t, { signs, go: t * 0.5, sink: -420 * (1 - e) }));
-  if (gone < 1) faded(ctx, 1 - gone, (page) => paged(page, (c) => {
+  const come = s2(lin(0.6, 0.95, u));
+  const top = low - 640 * high; // the far edge of the map
+  shot(ctx, ground, (c) => { roadLand(c, t, { signs, go: t * 0.5, sink: -420 * (1 - e) }); if (top >= 1080) roadFront(c, t, { signs, come, name: s2(lin(0.56, 0.78, u)) }); });
+  if (top < 1080) paged(ctx, (c) => {
     c.translate(960, low);
     c.scale(wide, high);
     c.translate(-960, -540);
     shot(c, map, (q) => bodyLand(q, t, { ...landState(t, s), signs: u < 0.12 ? landState(t, s).signs : () => 0 }));
     c.resetTransform(); // the library erases only inside 0 … W × 0 … H of the current units
-    const top = low - 720 * high;
-    const haze = c.createLinearGradient(0, top, 0, top + 510 * high); // its far edge melts into the hills
+    if (top + 90 * high <= 0) return;
+    const haze = c.createLinearGradient(0, top - 30, 0, top + 90 * high); // morning mist along its far edge, above the head
     haze.addColorStop(0, '#000');
-    haze.addColorStop(0.3, '#000');
     haze.addColorStop(1, 'rgba(0,0,0,0)');
     c.globalCompositeOperation = 'destination-out';
-    c.globalAlpha = s2(lin(0, 0.16, u));
     c.fillStyle = haze;
-    c.fillRect(0, 0, 1920, top + 510 * high);
-  }));
-  shot(ctx, ground, (c) => {
-    if (gone < 1) for (const i of [3, 2, 1]) faded(c, there, (q) => stopSign(q, ...signs[i], i, { name: 0, side: -1, rot: 0.05 * (1 - e) * Math.sin(t * 1.4 + i), t }));
-    faded(c, there, (q) => roadFront(q, t, { signs, come: s2(lin(0.6, 0.95, u)) }));
+    c.fillRect(0, 0, 1920, Math.max(0, top + 90 * high));
   });
+  if (top < 1080) shot(ctx, ground, (c) => { for (const i of [3, 2, 1, 0]) faded(c, there, (q) => stopSign(q, ...signs[i], i, { name: 0, side: -1, rot: 0.05 * (1 - e) * Math.sin(t * 1.4 + i), t })); });
 });
 
 // ── 5.04, 5.05 · the lake is an eye, one drop is enough for it ──
@@ -121,8 +117,8 @@ const dropToRain = between((ctx, u, before, after) => throughDrop(ctx, 1 - u, af
 
 // ── 5.10, 5.11 · skin, one step from the gate ──
 const skinShot = (ctx, t, s) => {
-  const [treatment, far] = [s.w('treatment'), s.w('far to travel')];
-  shot(ctx, on(760, 640, 1 + 0.055 * lin(s.a + 0.6, s.b + 0.4, t), 760, 640), (c) => skinLand(c, t, { hop: lin(treatment - 0.1, treatment + 0.5, t), hazy: s2(lin(far - 0.2, far + 0.4, t)) }));
+  const [outside, treatment, far] = [s.w('outside'), s.w('treatment'), s.w('far to travel')];
+  shot(ctx, on(760, 640, 1 + 0.055 * lin(s.a + 0.6, s.b + 0.4, t), 760, 640), (c) => skinLand(c, t, { stroke: lin(outside - 0.2, outside + 0.95, t), hop: lin(treatment - 0.1, treatment + 0.5, t), hazy: s2(lin(far - 0.2, far + 0.4, t)) }));
 };
 /** The light of our own lamps on the wet road gets wider and wider and is the morning on the hills */
 const lampsToMorning = between((ctx, u, before, after) => {

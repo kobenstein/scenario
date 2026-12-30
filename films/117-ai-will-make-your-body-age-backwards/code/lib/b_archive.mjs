@@ -1,6 +1,6 @@
 // Station B, 3.24 to 3.26: a candle clock in every cell, all of them run backwards, and the archive with the projector.
-import { art, blob, clamp, form, H, halo, lin, limb, mix, mixHex, P, prng, s2, type, W } from '../../../../bausatz/index.mjs';
-import { box, faded, ground, near, shot, TAU } from './b_kit.mjs';
+import { art, blob, clamp, form, H, halo, lin, limb, mix, mixHex, P, prng, s2, scaled, type, W } from '../../../../bausatz/index.mjs';
+import { box, clipTo, faded, ground, near, shot, TAU } from './b_kit.mjs';
 import { body, candle, fade, flame, rim } from './signs.mjs';
 
 // ── 3.24, 3.25 ──
@@ -75,7 +75,7 @@ const LENS = [842, 600];
 export const SCREEN = [1000, 196, 800];
 export const archiveWall = (ctx) => ground(ctx, 'b archive', (x, y) => clamp(0.14 + 0.55 * near(x, y, 1400, 420, 640) + 0.4 * near(x, y, 560, 560, 460)), [[0, '#1e1440'], [0.4, '#4a2c5e'], [0.7, '#7e4a62'], [1, '#c07c60']]);
 /** beam 0..1 = its light reaches the wall · bright 0..1 = and grows full · label 0..1 */
-export function archive(ctx, t, { beam, bright, label, cam }) {
+export function archive(ctx, t, { beam, bright, label, cam, film = null }) {
   const [sx, sy, sw] = SCREEN;
   const sh = (sw * 9) / 16;
   shot(ctx, cam, (c) => {
@@ -103,6 +103,19 @@ export function archive(ctx, t, { beam, bright, label, cam }) {
       halo(c, sx + sw / 2, sy + sh / 2, 900, '#ffe0a8', 0.6 * there * (0.7 + 0.3 * bright), { grain: 0.35 });
       form(c, [[LENS[0], LENS[1] - 16], [far, y0], [far, y1], [LENS[0], LENS[1] + 16]], `rgba(255,232,186,${0.26 + 0.06 * Math.sin(t * 23)})`);
       faded(c, there, (q) => form(q, box(sx, sy, sw, sh), '#fff0cc', fade(sx + sw, sy + sh, sx + sw * 0.3, sy + sh * 0.3, '#f2c896', 0.5 * (1 - bright))));
+      if (film) faded(c, there, (q) => { // what it shows, in the brown of an old film
+        clipTo(q, box(sx, sy, sw, sh));
+        scaled(q, sx, sy, sw / W, film);
+        q.globalCompositeOperation = 'color';
+        form(q, box(sx, sy, sw, sh), 'rgba(206,146,84,.72)');
+        q.globalCompositeOperation = 'soft-light';
+        form(q, box(sx, sy, sw, sh), `rgba(255,240,204,${0.5 + 0.06 * Math.sin(t * 19)})`);
+        q.globalCompositeOperation = 'source-over';
+        form(q, box(sx, sy, sw, sh), null, fade(sx, 0, sx + 130, 0, '#4a2434', 0.55), fade(sx + sw, 0, sx + sw - 130, 0, '#4a2434', 0.55), fade(0, sy + sh, 0, sy + sh - 90, '#4a2434', 0.5));
+        const worn = prng(Math.floor(t * 12)); // scratches and dust of the print
+        for (let i = 0; i < 2; i++) form(q, box(sx + worn() * sw, sy, 1.6, sh), 'rgba(255,244,214,.35)');
+        for (let i = 0; i < 5; i++) form(q, (p) => p.arc(sx + worn() * sw, sy + worn() * sh, 1 + worn() * 2.6, 0, 7), 'rgba(58,28,40,.55)');
+      });
       const random = prng(5);
       for (let i = 0; i < 40; i++) { // dust in the light
         const v = (random() + t * (0.02 + 0.03 * random())) % 1;

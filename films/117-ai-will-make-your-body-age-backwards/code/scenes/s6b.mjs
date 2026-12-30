@@ -1,6 +1,6 @@
 // Station F, first part, 12:43 to 13:09, rows 6.16 to 6.20: what a kit's number is worth, and who pays to find out what really helps.
-import { lin, mix, q4, resample, s2 } from '../../../../bausatz/index.mjs';
-import { between, big, carry, dive, faded, lineOf, on, pop, shot, shotOf, sunk, tag, through, way } from '../lib/f_kit.mjs';
+import { lin, mix, q4, resample, s2, spline } from '../../../../bausatz/index.mjs';
+import { between, big, bring, dive, faded, lineOf, on, opened, pop, shot, shotOf, tag, through, way } from '../lib/f_kit.mjs';
 import { nineTell, penInPocket, rumour } from '../lib/f_rumor.mjs';
 import { stubLab, STUB, WICK } from '../lib/f_stub.mjs';
 import { letterBox, SLOT, teamsLand, under } from '../lib/f_teams.mjs';
@@ -29,7 +29,7 @@ const START = on(600, 560, 1.22, 700, 560); // the framing in which 6.18 begins
 const penToWick = (ctx, u, before, after, t, s) => {
   const [px, py, long] = penInPocket(panAt(t, s));
   const [wx, wy] = through(START, WICK);
-  carry(ctx, u, sunk(before, s2(lin(0.04, 0.38, u)), '#8a6488'), after, { from: [px, py, long], to: [wx, wy - 14, 60], fade: [0.38, 0.7], keep: 0.2, draw: (c, x, y, size) => lineOf(c, [[x, y - size * 0.9], [x, y + size * 0.1]], [[size * 0.17, '#1b1236']]) });
+  bring(ctx, u, before, after, { from: [px, py, long], to: [wx, wy - 14, 60], keep: 0.2, open: [0.14, 0.86], draw: (c, x, y, size) => lineOf(c, [[x, y - size * 0.9], [x, y + size * 0.1]], [[size * 0.17, '#1b1236']]) });
 };
 
 // ── 6.18 · the clock is fooled ──
@@ -50,10 +50,12 @@ const flameToLand = (ctx, u, before, after) => {
   const cam = END;
   const [x, y] = through(cam, WICK);
   const h = 0.185 * STUB.h * cam.s;
-  const flame = resample([[x, y - h], [x + h * 0.11, y - h * 0.68], [x + h * 0.21, y - h * 0.36], [x + h * 0.17, y - h * 0.16], [x, y], [x - h * 0.17, y - h * 0.16], [x - h * 0.21, y - h * 0.36], [x - h * 0.11, y - h * 0.68], [x, y - h]], 160);
+  const edge = spline([[x, y - h], [x + h * 0.1, y - h * 0.7], [x + h * 0.2, y - h * 0.4], [x + h * 0.18, y - h * 0.16], [x, y]], 60);
+  const flame = resample([...edge, ...edge.toReversed().map(([px, py]) => [2 * x - px, py])], 160);
   dive(ctx, u, before, (c) => {
-    after(c);
-    faded(c, 1 - s2(lin(0.3, 0.72, u)), (q) => { q.fillStyle = '#ffd98a'; q.fillRect(-200, -200, 2400, 1500); });
+    c.fillStyle = '#ffd98a';
+    c.fillRect(-200, -200, 2400, 1500);
+    faded(c, s2(lin(0.36, 0.52, u)), (q) => opened(q, after, { x: 960, y: 620, r: 380 + 2300 * lin(0.4, 0.86, u) ** 1.8, soft: mix(0.8, 0.1, lin(0.5, 0.86, u)) })); // from the core outwards, the rim of the flame burns to the end
   }, { shape: flame, a: [x, y - h * 0.42, h * 0.5], b: [960, 540, 600], show: [0, 0.16], open: [0.5, 1] });
 };
 

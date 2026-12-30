@@ -10,8 +10,10 @@ import { brassRing } from '../lib/hook_parts.mjs';
 import { AGES, LEFTSIDE, practice, SUNUP, THROUGH } from '../lib/e_practice.mjs';
 import { FAR, fogPath, PATH } from '../lib/e_path.mjs';
 import { townMap, routeAt } from '../lib/e_map.mjs';
+import { filmed } from '../lib/e_camera.mjs';
+import { glassBefore, grassBefore } from '../lib/e_lens.mjs';
 import { clipWords } from '../lib/b_kit.mjs';
-import { between, blanket, boxPts, carry, change, faded, HOME, inAndOut, lamplight, on, shot, shrink, through, way } from '../lib/e_kit.mjs';
+import { between, blanket, boxPts, carry, change, faded, HOME, inAndOut, lamplight, on, shot, shrink, swept, through, way } from '../lib/e_kit.mjs';
 import { GIANT, longWait, ropeGiant, valley, WAIT, waitSigns } from '../lib/e_valley.mjs';
 import { plateOf, roadOutline, stopDrawing, STOPS } from '../lib/road.mjs';
 import { bodyLines, rope } from '../lib/rope.mjs';
@@ -43,10 +45,13 @@ const giantShot = (ctx, t, s) => {
   const cam = zoomTo(on(...UPPERARM, CLOSE, 960, 500), HOME, q4(lin(s.a + 0.42, hundreds - 0.05, t)));
   const slow = slowOn(t, s);
   shot(ctx, { s: cam.s * slow, x: cam.x * slow - 700 * (slow - 1), y: cam.y * slow - 900 * (slow - 1) }, (c) => ropeGiant(c, t, { tight, go: 300 * xo(lin(hundreds + 0.4, reach + 0.1, t)), lamp: s2(lin(hundreds + 0.3, hundreds + 0.9, t)) * (0.85 + 0.15 * Math.sin(t * 9)), drift: lin(s.a, s.b, t) }));
+  const near = xo(lin(hundreds - 0.55, hundreds + 0.7, t));
+  grassBefore(ctx, t, s, -260 - 90 * lin(hundreds, s.b, t), { up: near, seed: 5 });
+  grassBefore(ctx, t, s, 1420 - 90 * lin(hundreds, s.b, t), { up: 0.72 * near, seed: 6 });
 };
 /** The rope that held the suitcase is the biceps of the body */
 const ropeToArm = (ctx, u, before, after, t, s) => carry(ctx, u, before, after, {
-  from: [2322 - PAN, 256, 140], to: [960, 500, 0.135 * GIANT.h * CLOSE], fade: [0.36, 0.54], keep: 0.4,
+  from: [2322 - PAN, 256, 140], to: [960, 500, 0.135 * GIANT.h * CLOSE], fade: [0.28, 0.64], keep: 0.4,
   draw: (c, x, y, size, share) => faded(c, inAndOut(share, 0.12, 0.66), (q) => rope(q, [[x - size * 0.09 * share, y - size / 2], [x + size * 0.02, y], [x + size * 0.1 * share, y + size / 2]], mix(46, 165, s2(share)), { strands: 11, turns: mix(4, 0.6, share), gold: mix(0.2, 0.75, share), count: 60 })),
 });
 
@@ -91,10 +96,11 @@ const notesShot = (ctx, t, s) => {
   const [list, about, looking] = [s.w('that list'), s.w('about looking'), s.w('looking')];
   const z = 1 + 0.04 * lin(s.a + 0.7, s.b + 0.6, t);
   shot(ctx, on(700, 480, z, 700, 480), (c) => noteWall(c, t, { sheets: s2(lin(s.a + 0.62, s.a + 0.76, t)), turn: s2(lin(about - 0.3, looking + 0.9, t)), lift: (i) => Math.sin(Math.PI * lin(list - 0.1 + i * 0.22, list + 0.5 + i * 0.22, t)) }));
+  glassBefore(ctx, t, s);
 };
 /** The four stop signs along the road become the four notes on the wall */
 const signsToNotes = between((ctx, u, before, after, t, s) => {
-  change(ctx, u, before, after, 0.3, 0.56);
+  change(ctx, u, before, after, 0.22, 0.68);
   const cam = waitCam(t, s);
   const e = q4(lin(0, 0.9, u));
   faded(ctx, inAndOut(u, 0.3, 0.88), (c) => STOPS.forEach(({ kind }, i) => {
@@ -132,7 +138,7 @@ const roomShot = (ctx, t, s) => {
 };
 /** The arm of the giant comes down and is the blanket */
 const armToBlanket = between((ctx, u, before, after, t) => {
-  change(ctx, u, before, after, 0.34, 0.62);
+  change(ctx, u, before, after, 0.24, 0.74);
   const z = 1.07;
   const [hx, hy] = [900 + (BODYAT.x + 345 - 900) * z, 700 + (BODYAT.y - 780 - 700) * z];
   const arm = [0, 1, 2, 3].map((row) => [0, 1, 2, 3].map((k) => [hx - 40 + k * 32 + 14 * row * (1 - k / 3), hy - 150 + row * 170]));
@@ -150,7 +156,7 @@ const moonShot = (ctx, t, s) => {
 };
 /** The cushion behind the head of the child rises as the moon */
 const pillowToMoon = (ctx, u, before, after) => carry(ctx, u, before, after, {
-  from: [PILLOW[0] - WIDE - 24, PILLOW[1], PILLOW[2]], to: MOON, fade: [0.3, 0.6], keep: 0.75, bow: 60,
+  from: [PILLOW[0] - WIDE - 24, PILLOW[1], PILLOW[2]], to: MOON, fade: [0.22, 0.72], keep: 0.75, bow: 60,
   draw: (c, x, y, r, share) => { const disc = morph(resample([[x, y - r * 0.8], [x + r * 0.9, y - r * 0.7], [x + r * 0.88, y + r * 0.72], [x, y + r * 0.9], [x - r * 0.9, y + r * 0.8], [x - r, y - r * 0.66], [x, y - r * 0.8]], 120), circlePts(x, y, r, 120), s2(share)); faded(c, Math.sin(Math.PI * share) ** 0.4, (q) => { body(q, disc, '#f3dcb4', fade(x - r, y - r, x + r * 0.3, y + r * 0.4, '#fffbea', 0.9)); }); },
 });
 
@@ -179,7 +185,7 @@ const yearShot = (ctx, t, s) => {
 const LINES = [[0, 5, 138, 76, '#fbeed6'], [5, 10, 226, 76, '#fbeed6'], [10, 13, 314, 76, '#fbeed6'], [13, 17, 446, 150, '#ffce6a'], [17, 24, 542, 76, '#fbeed6']];
 /** The round window shrinks into the flame of the candle */
 const windowToFlame = (ctx, u, before, after, t, s) => carry(ctx, u, before, after, {
-  from: [...through(on(1000, 520, 1.045, 1000, 520), MOON), MOON[2] * 1.045], to: [1410, 330, 60], fade: [0.34, 0.62], keep: 0.86,
+  from: [...through(on(1000, 520, 1.045, 1000, 520), MOON), MOON[2] * 1.045], to: [1410, 330, 60], fade: [0.26, 0.72], keep: 0.86,
   draw: (c, x, y, r, share) => { const a = Math.sin(Math.PI * share) ** 0.5; halo(c, x, y, r * 2.4, '#ffe3a0', 0.8 * a); faded(c, a, (q) => body(q, circlePts(x, y, r, 90), '#ffdf9a', fade(x, y + r, x, y - r, '#fffbe6', 0.9))); },
 });
 
@@ -193,11 +199,12 @@ const pathShot = (ctx, t, s) => {
     you50: s2(lin(fifty - 0.7, fifty + 0.7, t)), fires: [s2(lin(eye - 0.05, eye + 0.4, t)), s2(lin(lung - 0.05, lung + 0.4, t))], chalk: lin(trials - 0.35, trials + 0.95, t),
     third: s2(lin(further - 0.4, further + 0.7, t)), older: t > take ? mix(0.34, 0.2, lin(further - 0.6, older + 3.4, t)) : null, olderSeen: s2(lin(take, take + 0.6, t)), passed: s2(lin(0.45, 0.95, close)),
   }));
+  if (close < 1) grassBefore(ctx, t, s, 1400 + 900 * close, { up: 0.8 * (1 - close), seed: 7 });
   if (close > 0) lamplight(ctx, 'far light', 1140, 500, 680, { flat: 0.85, power: 1.5, floor: 0.04, amount: close, dark: '#38296c', half: '#bb869c' });
 };
 /** The golden mark lies down and is the path */
 const markToPath = between((ctx, u, before, after, t, s) => {
-  change(ctx, u, before, after, 0.32, 0.58);
+  change(ctx, u, before, after, 0.24, 0.72);
   const cam = on(1410, 400, 1.05, 1410, 400);
   const [mx, my, mw] = MARK;
   const [a, b] = [through(cam, [mx, my]), through(cam, [mx + mw, my])];
@@ -218,7 +225,7 @@ const practiceShot = (ctx, t, s) => {
 const lightToSun = (ctx, u, before, after, t, s) => {
   const [sx, sy] = through(CITYVIEW, [1040 + SUNUP[0] / THROUGH, 130 + SUNUP[1] / THROUGH]);
   return carry(ctx, u, before, after, {
-    from: [1210, 490 - 46 * 3.7, 135], to: [sx, sy, 72], fade: [0.34, 0.64], keep: 1,
+    from: [1210, 490 - 46 * 3.7, 135], to: [sx, sy, 72], fade: [0.24, 0.74], keep: 1,
     draw: (c, x, y, r, share) => { const a = Math.sin(Math.PI * share) ** 0.6; halo(c, x, y, r * 3, '#ffd98a', 0.7 * a); faded(c, a, (q) => body(q, circlePts(x, y, r, 80), '#ffe9a8', fade(x, y + r, x, y - r, '#fffdf0', 0.9))); },
   });
 };
@@ -291,14 +298,14 @@ const monthsShot = (ctx, t, s) => {
   const [six, sample, same, flagged, moved] = [s.w('Six months'), s.w('a fresh'), s.w('same machine'), s.w('the flagged'), s.w('moved')];
   const through_ = same;
   shot(ctx, on(1000, 540, 1 + 0.035 * lin(s.a + 0.8, s.b + 0.5, t), 1000, 540), (c) => sixMonths(c, t, {
-    label: s2(lin(six + 0.25, six + 0.7, t)), fall: lin(sample + 0.05, sample + 2.05, t), flash: s2(lin(through_ - 0.25, through_ + 0.05, t)) * (1 - s2(lin(flagged, flagged + 0.6, t))),
+    label: s2(lin(six + 0.25, six + 0.7, t)), fall: lin(sample + 0.05, sample + 2.05, t), full: s2(lin(sample + 1.98, sample + 2.35, t)), flash: s2(lin(through_ - 0.25, through_ + 0.05, t)) * (1 - s2(lin(flagged, flagged + 0.6, t))),
     moved: q4(lin(flagged + 0.1, moved + 0.35, t)), off: lin(moved - 0.1, moved + 0.75, t),
     ring: s2(lin(s.a + 0.7, s.a + 0.84, t)) * (1 - s2(lin(s.b - 0.33, s.b - 0.23, t))), // while the hoop is on its way it is drawn by the way
   }));
 };
 /** A ring of the molecule opens into the hoop */
 const ringToHoop = between((ctx, u, before, after, t) => {
-  change(ctx, u, before, after, 0.3, 0.58);
+  change(ctx, u, before, after, 0.22, 0.68);
   const e = q4(lin(0, 0.92, u));
   const from = through(on(930, 420, 1.04, 930, 420), [MOLECULE[0] - 40 * MOLECULE[2], MOLECULE[1]]);
   faded(ctx, inAndOut(u, 0.12, 0.88), (c) => hoop(c, mix(from[0], HOOPAT.x, e), mix(from[1], HOOPAT.y, e), Math.exp(mix(Math.log(92), Math.log(HOOPAT.r), e)), { tilt: mix(1, 0.27, s2(lin(0.1, 0.9, u))), t, thick: mix(0.09, 0.03, e), rot: 0.5 * Math.sin(Math.PI * e), colour: mixHex(P.g2, P.c1, Math.round(e * 10) / 10) }));
@@ -311,7 +318,7 @@ const winterShot = (ctx, t, s) => {
 };
 /** The hoop turns to us and is the round glass in your chest */
 const hoopToGlass = (ctx, u, before, after, t) => carry(ctx, u, before, after, {
-  from: [HOOPAT.x, HOOPAT.y, HOOPAT.r], to: GLASSAT, fade: [0.3, 0.6], keep: 0.9,
+  from: [HOOPAT.x, HOOPAT.y, HOOPAT.r], to: GLASSAT, fade: [0.22, 0.7], keep: 0.9,
   draw: (c, x, y, r, share) => {
     faded(c, 1 - s2(lin(0.45, 0.8, share)), (q) => hoop(q, x, y, r, { tilt: mix(0.27, 1, s2(lin(0, 0.6, share))), t, thick: 0.03 + 0.12 * share }));
     faded(c, s2(lin(0.35, 0.7, share)), (q) => brassRing(q, x, y, r, { frost: 1 }));
@@ -334,23 +341,23 @@ const outOfHouse = (ctx, u, before, after, t, s) => {
   return shrink(ctx, u, before, after, { shape: boxPts(x - w / 2, y - w * 0.28, w, w * 0.5625), a: [x, y, w], show: [0.02, 0.3], open: [0.3, 0.85] });
 };
 
-export default () => [
-  { id: '5.24', draw: valleyShot, out: way(ropeToArm, 0.45, 1.2) },
+export default () => filmed([
+  { id: '5.24', draw: valleyShot, out: way(swept(ropeToArm, 0.28, 0.64), 0.45, 1.2) },
   { id: '5.26', draw: giantShot, out: way(ropesToStreets, 0.5, 1.3) },
   { id: '5.27', draw: mapShot, out: way(routeToRoad, 0.4, 1.2) },
-  { id: '5.28', draw: waitShot, out: way(signsToNotes, 0.4, 1.2) },
+  { id: '5.28', draw: waitShot, out: way(swept(signsToNotes, 0.22, 0.68), 0.4, 1.2) },
   { id: '5.29', draw: notesShot, out: way(grainToHills, 0.45, 1.2) },
-  { id: '5.31', draw: answerShot, out: way(armToBlanket, 0.35, 1.2) },
-  { id: '5.32', draw: roomShot, out: way(pillowToMoon, 0.35, 1.2) },
+  { id: '5.31', draw: answerShot, out: way(swept(armToBlanket, 0.24, 0.74), 0.35, 1.2) },
+  { id: '5.32', draw: roomShot, out: way(swept(pillowToMoon, 0.22, 0.72, { angle: Math.PI / 2 }), 0.35, 1.2) },
   { id: '5.33', draw: moonShot, out: way(cloudToWindow, 0.1, 1.2) },
-  { id: '5.36', draw: manShot, out: way(windowToFlame, 0.4, 1.2) },
-  { id: '5.37', draw: yearShot, out: way(markToPath, 0.4, 1.2) },
-  { id: '5.38', draw: pathShot, out: way(lightToSun, 0.45, 1.2) },
+  { id: '5.36', draw: manShot, out: way(swept(windowToFlame, 0.26, 0.72), 0.4, 1.2) },
+  { id: '5.37', draw: yearShot, out: way(swept(markToPath, 0.24, 0.72), 0.4, 1.2) },
+  { id: '5.38', draw: pathShot, out: way(swept(lightToSun, 0.24, 0.74, { angle: -Math.PI / 2 }), 0.45, 1.2) },
   { id: '5.42', draw: practiceShot, out: way(armsToColumns, 0.4, 1.3) },
   { id: '5.44', pre: -0.5, draw: reportShot, out: way(sheetToFolder, 0.35, 1.2) },
   { id: '5.46', draw: drawerShot, out: way(folderToCase, 0.35, 1.1) },
-  { id: '5.47', draw: caseShot, out: way(ringToHoop, 0.35, 1.2) },
-  { id: '5.48', draw: monthsShot, out: way(hoopToGlass, 0.35, 1.1) },
+  { id: '5.47', draw: caseShot, out: way(swept(ringToHoop, 0.22, 0.68), 0.35, 1.2) },
+  { id: '5.48', draw: monthsShot, out: way(swept(hoopToGlass, 0.22, 0.7, { angle: 0 }), 0.35, 1.1) },
   { id: '5.49', pre: -0.2, draw: winterShot, out: way(outOfHouse, 0.35, 1.2) },
   { id: '5.50', draw: worldShot },
-];
+]);

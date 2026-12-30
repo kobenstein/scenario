@@ -31,7 +31,7 @@ export function dawnRoom(ctx, t, { warm = 0, up = 0 } = {}) {
   ctx.drawImage(wall(), -120, -120);
   halo(ctx, 700, 760, 760, '#ffb48a', 0.45 + 0.25 * up, { grain: 0.4 });
   const seeds = chance(203, 120);
-  you(ctx, FIGURE.x, FIGURE.y, FIGURE.h, { t, age: 60, yaw: 0, dark: 0.6, l: 1, r: 0.35, top: 0.8, shade: 0.7, arms: 'down' });
+  you(ctx, FIGURE.x, FIGURE.y, FIGURE.h, { t, age: 60, yaw: 0, dark: 0.2, l: 1, r: 0.35, top: 0.8, shade: 0.7, arms: 'down' });
   if (warm > 0) halo(ctx, ...CHEST, 330, '#ffb040', 0.8 * warm, { grain: 0.4 });
   for (let i = 0; i < 24; i++) { // dust in the light of the window
     const [x, y] = [260 + seeds[i * 5] * 900 + 26 * Math.sin(t * 0.5 + i), 80 + ((seeds[i * 5 + 1] * 900 + t * (8 + 14 * seeds[i * 5 + 2])) % 900)];

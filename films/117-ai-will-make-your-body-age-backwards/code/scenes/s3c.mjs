@@ -70,7 +70,7 @@ const bodyPicture = (ctx, t, s, extra) => {
   const [low, chest] = [on(960, 962, 3.1, 960, 700), on(960, 300, 3.5, 960, 500)];
   const climb = kf(t, [[lab + 0.15, 0], [whole, 0.16, s2], [cold + 0.25, 1, s2]]);
   let cam = { s: mix(low.s, chest.s, climb), x: 0, y: 0 };
-  cam = on(960, mix(962, 300, climb), cam.s, 960, mix(700, 500, climb));
+  cam = on(960, mix(962, 300, climb), cam.s * (1 - 0.5 * Math.sin(Math.PI * climb) ** 1.5), 960, mix(700, 500, climb)); // farther off half way up, so that one sees a body and no hip
   const away = q4(lin(every - 0.75, every + 0.35, t));
   cam = zoomTo(cam, HOME, away);
   giantAndDish(ctx, t, { cam, snow: 0, organs: lin(every - 0.35, organ + 0.4, t), reach: q4(lin(every - 0.1, every + 1.35, t)), ...extra });

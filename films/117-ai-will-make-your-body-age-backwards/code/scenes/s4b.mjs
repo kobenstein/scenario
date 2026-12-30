@@ -2,7 +2,7 @@
 import { blister, foilPage, holdingHand, sunToTablet, undressing } from '../lib/d_blister.mjs';
 import { desk, emptySheet, pencilHand, pencilLine } from '../lib/d_desk.mjs';
 import { CHEST, dawnRoom, frameFromBehind, goldenLoop, loopAt, notesFromBehind, OVAL, palmOnGlass, smallChandelier, waves } from '../lib/d_glass.mjs';
-import { between, clipTo, faded, lineOf, on, shot, shotOf, through, way } from '../lib/d_kit.mjs';
+import { between, clipTo, faded, lineOf, on, paged, shot, shotOf, through, way } from '../lib/d_kit.mjs';
 import { channelNote } from '../lib/d_note.mjs';
 import { plain, plainState, pushSun, SLOPE, STUCK, sunAt } from '../lib/d_plain.mjs';
 import { c3i, form, glide, kf, lin, mix, q4, s2, trace, xo } from '../../../../bausatz/index.mjs';
@@ -137,7 +137,7 @@ const roomShot = (ctx, t, s, { loop = 1 } = {}) => {
 };
 /** How far the line of the pencil has closed to an eight */
 const closing = (t, s) => mix(DRAWN, 1, s2(lin(s.w('closes') - 0.05, s.w('that loop') + 0.3, t)));
-/** The line from the sheet flies into your chest and turns to gold on the way */
+/** You look up from the desk, and there you stand: the desk sinks out of the picture, its line stays in the air, turns to gold and flies into your chest */
 const lineToChest = between((ctx, u, _, after, t, s) => {
   const e = q4(lin(0.05, 0.95, u));
   const next = shotOf(s, '4.29', '5.01');
@@ -146,16 +146,24 @@ const lineToChest = between((ctx, u, _, after, t, s) => {
   const goal = [...through(to, CHEST), HALF * to.s];
   const [x, y] = [mix(middle[0], goal[0], e), mix(middle[1], goal[1], e) - 60 * Math.sin(Math.PI * e)];
   const half = Math.exp(mix(Math.log(middle[2]), Math.log(goal[2]), e));
-  const dark = 0.5 * s2(lin(0, 0.3, u));
-  if (u < 0.62) {
-    shot(ctx, on(...middle.slice(0, 2), mix(1, 1.25, e), x, y), (c) => deskShot(c, t, s, { loop: u < 0.1 ? 1 : 0 }));
-    faded(ctx, dark, (c) => { c.fillStyle = '#1a174c'; c.fillRect(-10, -10, 1940, 1100); });
+  const edge = 1150 * q4(lin(0.06, 0.82, u)); // the far edge of the desk
+  if (edge > 0.5) paged(ctx, (c) => shot(c, on(960, 540, 1.06 - 0.06 * e, 960, 540 + 90 * (1 - e)), (q) => roomShot(q, t, next, { loop: 0 })));
+  if (edge < 1110) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(-10, edge - 0.5, 1940, 1200);
+    ctx.clip();
+    shot(ctx, { s: 1, x: 0, y: edge }, (c) => deskShot(c, t, s, { loop: u < 0.17 ? 1 : 0 }));
+    const lip = Math.min(1, edge / 40);
+    ctx.fillStyle = `rgba(255,214,150,${0.85 * lip})`;
+    ctx.fillRect(-10, edge, 1940, 7);
+    ctx.fillStyle = `rgba(40,20,70,${0.35 * lip})`;
+    ctx.fillRect(-10, edge + 7, 1940, 12);
+    ctx.restore();
   }
-  faded(ctx, s2(lin(0.2, 0.6, u)), (c) => roomShot(c, t, next, { loop: 0 }));
-  const gold = s2(lin(0.1, 0.5, u));
   const points = loopAt(x, y, half);
-  faded(ctx, s2(lin(0, 0.1, u)) * (1 - gold), (c) => pencilLine(c, points, DRAWN, { wide: 9 * from.s }));
-  goldenLoop(ctx, points, mix(1, 0.8 * to.s, e), { drawn: DRAWN, amount: gold });
+  faded(ctx, s2(lin(0.02, 0.17, u)) * (1 - s2(lin(0.4, 0.6, u))), (c) => lineOf(c, points.slice(0, Math.round(DRAWN * 180) + 1), [[22, '#b5561a', 0.8]])); // gold on cream needs a dark rim
+  goldenLoop(ctx, points, mix(1, 0.8 * to.s, e), { drawn: DRAWN, amount: s2(lin(0, 0.17, u)) });
   faded(ctx, s2(lin(0.8, 1, u)), after);
 });
 

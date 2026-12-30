@@ -97,7 +97,7 @@ function figure(c) {
     trace(c, sleeve);
     c.clip();
     const cuts = i ? [[1240, 1.2], [1390, 1.38], [1520, 1.72], [1640, 2.0]] : [[690, 2.1], [570, 2.06], [440, 2.08], [350, 2.12]];
-    cuts.slice(0, 3).forEach(([x, turn], k) => { const y = i ? [612, 648, 634][k] : [620, 682, 750][k]; field(c, [[x - 70, y - 100], [x + 80, y - 110], [x + 90, y + 100], [x - 80, y + 110]], k % 2 ? '#f6c04a' : null, turn, 13, { alpha: 0.62, bow: 0.1 }); });
+    cuts.slice(0, i ? 4 : 3).forEach(([x, turn], k) => { const y = i ? [612, 648, 634, 588][k] : [620, 682, 750][k]; field(c, [[x - 70, y - 100], [x + 80, y - 110], [x + 90, y + 100], [x - 80, y + 110]], k % 2 ? '#f6c04a' : null, turn, 13, { alpha: 0.62, bow: 0.1 }); });
     c.restore();
     body(c, sleeve, null, rim(sleeve, '#fff6cc', 9, 0.5), fade(at[0], at[3], mix(at[0], at[2], 0.42), mix(at[3], at[1], 0.42), gold[2], 0.6));
   });
@@ -237,19 +237,22 @@ function lake(ctx, t, x, y, rx, ry, { fine = 0 } = {}) {
 }
 const SHORE = [[0, '#6b3f66'], [0.26, '#8f5560'], [0.46, '#b87552'], [0.68, '#e0a272'], [0.86, '#ffd3a0'], [1, '#fff0cc']];
 /** The shore from close by: brown slopes, and firs like lashes above it */
-const shore = () => art('d shore', W + 240, H + 240, (c) => {
+const shore = (whole) => art(`d shore ${whole ? 'whole' : 'soft'}`, W + 240, H + 240, (c) => {
+  if (!whole) { // all four edges run out into the wide picture: seen from higher up the page of the shore is no box on the face
+    c.drawImage(shore(true), 0, 0, W + 240, H + 240);
+    c.globalCompositeOperation = 'destination-in';
+    for (const [x, y] of [[W + 240, 0], [0, H + 240]]) {
+      const edges = c.createLinearGradient(0, 0, x, y);
+      for (let i = 0; i <= 24; i++) edges.addColorStop(i / 24, `rgba(0,0,0,${s2(lin(0.02, 0.3, Math.min(i / 24, 1 - i / 24)))})`);
+      c.fillStyle = edges;
+      c.fillRect(0, 0, W + 240, H + 240);
+    }
+    return;
+  }
   c.translate(120, 120);
   const [cx, cy] = [960, 450];
   relief(c, 'd shore land', [-120, -120, W + 240, H + 240], (x, y) => { const d = Math.hypot((x - cx) / 280, (y - cy) / 360); const a = Math.atan2(y - cy, x - cx); return 150 * Math.exp(-(((d - 1.95) / 0.78) ** 2)) + 12 * Math.sin(a * 5 + d * 1.8) * clamp(d - 1) * clamp(2.6 - d) + 60 * bump(x, y, 1720, 300, 420, 380) + 50 * bump(x, y, 200, 860, 460, 340) + 6 * Math.sin(x * 0.012 + Math.sin(y * 0.01) * 2); }, { x: 1800, y: -700, z: 1050, reach: 2600, wrap: 0.14 }, SHORE, { soft: 0, grain: 0.3, seed: 9, tone: (value) => value * 1.3 });
   lashes(c, cx, cy, 280, 360);
-  const mask = c.createRadialGradient(0, 0, 0.62, 0, 0, 1.02); // its rim runs out into the wide picture
-  mask.addColorStop(0, '#000');
-  mask.addColorStop(1, 'rgba(0,0,0,0)');
-  c.globalCompositeOperation = 'destination-in';
-  c.translate(W / 2, H / 2);
-  c.scale(W * 0.8, H * 0.8);
-  c.fillStyle = mask;
-  c.fillRect(-2, -2, 4, 4);
 });
 
 /** near01 1 = right above the lake, exactly where the mirror was … 0 = the whole land. Returns the framing */
@@ -263,7 +266,7 @@ export function bodyLand(ctx, t, { near01, veins, one, crates, roll, signs, main
   const sharp = s2(lin(0.12, 0.3, near01));
   if (sharp > 0 && near01 < 1) faded(ctx, sharp, (c) => c.drawImage(headLand(), ...HEADBOX));
   const nearer = s2(lin(0.7, 0.93, near01));
-  if (nearer > 0) faded(ctx, nearer, (c) => c.drawImage(shore(), EYE[0] - 1080 / CLOSE, EYE[1] - 570 / CLOSE, (W + 240) / CLOSE, (H + 240) / CLOSE));
+  for (const [whole, there] of [[false, nearer], [true, s2(lin(0.965, 0.995, near01))]]) if (there > 0) faded(ctx, there, (c) => c.drawImage(shore(whole), EYE[0] - 1080 / CLOSE, EYE[1] - 570 / CLOSE, (W + 240) / CLOSE, (H + 240) / CLOSE)); // right above the lake its page is larger than the picture
   const grown = Math.round(veins * 100) / 100;
   if (veins > 0) {
     VEINS.forEach((line, i) => shine(ctx, line.slice(0, Math.max(2, Math.ceil(line.length * clamp(grown * 2 - 0.09 * i)))), clamp(veins * 3 - 0.2 * i) * mix(0.95, 0.16, one), 6));
@@ -307,7 +310,8 @@ export function roadLand(ctx, t, { signs = ROADSIDE, go = 0, sink = 0 } = {}) {
 }
 /** The lake at the first stop, seen flat from the road, [x, y, half width, half height] */
 export const ROADLAKE = [330, 850, 300, 62];
-export function roadFront(ctx, t, { signs = ROADSIDE, come = 1 } = {}) {
+/** come 0..1 = lake and grass are there · name 0..1 = the plate under the first sign */
+export function roadFront(ctx, t, { signs = ROADSIDE, come = 1, name = 1 } = {}) {
   const [x, y, rx, ry] = ROADLAKE;
   faded(ctx, come, (c) => {
     const water = (q) => q.ellipse(x, y, rx, ry, 0, 0, 7);
@@ -316,7 +320,7 @@ export function roadFront(ctx, t, { signs = ROADSIDE, come = 1 } = {}) {
     c.strokeStyle = 'rgba(255,250,226,.7)';
     for (let i = 0; i < 3; i++) { const u = (t * 0.35 + i / 3) % 1; c.lineWidth = 3.4 * (1 - u); c.beginPath(); c.ellipse(x, y, rx * u, ry * u, 0, 0, 7); c.stroke(); }
   });
-  stopSign(ctx, ...signs[0], 0, { side: -1, lit: 1, rot: 0.006 * Math.sin(t * 1.1), t });
+  stopSign(ctx, ...signs[0], 0, { name, side: -1, lit: 1, rot: 0.006 * Math.sin(t * 1.1), t });
   const seeds = chance(88, 200);
   faded(ctx, come, (c) => { for (let i = 0; i < 60; i++) { const gx = 1180 + seeds[i * 3] * 800; const high = 60 + 90 * seeds[i * 3 + 1]; const foot = 1100 - 20 * seeds[i * 3 + 2]; form(c, smooth([[gx - 6, foot, 1], [gx + 10 + 10 * Math.sin(t * 1.6 + gx / 150), foot - high, 1], [gx + 7, foot, 1]]), i % 3 ? '#4a3278' : '#f0a77e'); } });
 }

@@ -783,3 +783,489 @@ Urteil nach dem Ausbessern. „neu“ = von mir geändert.
 | S.71 | Someone is waiting behind you. | Jemand mit Aktentasche stellt sich hinter dich | gut |
 | S.72 | You take hold of the handle. | Hand schließt sich um den Griff | gut, kurz |
 | S.73 | The suitcase goes up. | Du trägst den Koffer mühelos hinauf, der Riese richtet sich mit dir auf | sehr gut, neu |
+
+## Station F, Runde 1
+
+Geprüft: 12:43 bis 15:28, Zeilen 6.16 bis S.38. Grundlage: Vorschau der Station (halbe Größe), Bögen mit einem Bild alle 0,5 s, Streifen mit 12 Bildern je Übergang, `audio/timing.json`, `docs/shots.md`, Referenzbilder.
+Werkzeuge vor dem Ausbessern: `pruefen.mjs` ohne Fund, zu kurz stehen 6.16 (1,1 s), S.01 (1,0 s), S.14 (1,5 s), S.15 (1,5 s) · `pruefen.py` 28 Sprünge, keine Blitze, 0,4 harte Schnitte/min, Bewegung Median 0,85 und p90 3,80 (#123: 4 bis 8), Stillstand 1,4 %, Helligkeit 108 (#123: 79 bis 90).
+Alle Akzente hängen an ihrem Wort und sitzen. Zwei Ausnahmen: Der Fluss in S.08 stand nur 0,4 s voll da, die Kreidestriche in S.24 wurden erst 0,1 s vor dem Übergang fertig. Beides ist behoben.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 7 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe (neben den Referenzbildern, ohne Blick auf das Motiv) | 7 |
+| Eigene Motive (gegen `films/MOTIVE.md`, vor den Referenzbildern benotet) | 8,5 |
+| Bewegung und Kamera | 7 |
+| Übergänge | 5,5 |
+| Abwechslung | 8 |
+| **Gesamt** | **6,5** |
+
+Es tragen die Ideen: Stille Post, die Flamme als Kompass, die zwei Hänge voller Lampions, die nur gezeichneten Kerzen, das Schild, das nach vorn springt. Unter der 8 hielten die Station Übergänge, die in der Mitte leer liefen, und drei Bilder, die man ohne Ton nicht erkannte: Decke, Muskel, Bizeps.
+Die Noten gelten für den Stand **vor** dem Ausbessern. Den neuen Stand benotet Runde 2 durch einen anderen Kritiker.
+
+### Motiv-Abgleich
+Alle Bilder eigen, kein Treffer. Nächster Nachbar ist die Handfläche als Landschaft in #126. Hier sind es zwei offene Hände, in denen du sitzt, das ist ein anderes Bild. Leere Stühle (S.26) und Stadtfenster (S.13) gelten als abgenutzt, stehen hier aber für etwas, das der Satz nennt: keine Vergleichsgruppe, derselbe Tisch in jedem Haus.
+
+### Die fünf schwächsten Szenen
+**1. Die leeren Übergänge · 12:49, 13:46, 14:00, 14:06, 14:08, 14:40, 15:22**
+Was stört: Es waren Löcher, keine Verwandlungen. Das alte Bild versank ganz, dann kam ein einzelnes Ding auf leerem Grund, dann das neue Bild. Dasselbe Rezept steckte auch in S.18 → S.21, S.29 → S.32 und S.35 → S.36.
+Stattdessen: Das Ding bringt das neue Bild gleich mit. Es öffnet sich um den Docht, um die Lampe, zwischen den Ufern. Das alte dunkelt höchstens zur Hälfte ab. Erledigt.
+Code: `lib/f_kit.mjs`, `bring` und `opened`; `scenes/s6b.mjs`, `scenes/s7.mjs`
+
+**2. S.35 Der Muskel im Ärmel · 15:13 bis 15:18**
+Was stört: Er sah aus wie ein Football. Dazu schwebte der gewölbte Ärmel als gelbes Blatt neben dem Arm, solange der Arm noch unten war (15:12.8 bis 15:13.5). Die Faust wurde vom Schein blass.
+Stattdessen: Stränge wie im Muskel von S.27, an beiden Enden mit heller Sehne gebunden, erst grau und flach, dann golden und dick. Ärmel und Muskel drehen sich mit dem Arm, der Schein liegt dahinter. Erledigt.
+Code: `lib/f_first.mjs`, `armRope`, `flexed`
+
+**3. S.23 Die Decke · 14:35 bis 14:37**
+Was stört: Violette Wellen. Ohne Ton war das Wasser oder Nacht.
+Stattdessen: Eine genähte Flickendecke mit Fransen, unten bleibt der Boden des Saals zu sehen. Erledigt.
+Code: `lib/f_hall.mjs`, `bigBlanket`
+
+**4. S.27/S.28 Der Muskel · 14:48 bis 14:53**
+Was stört: Ein Haufen Rohre. Der stärkste Moment der Studie blieb unlesbar.
+Stattdessen: Fünf Stränge hängen schlaff und grau im Oberschenkel, der Ruf läuft hindurch, sie werden golden, ziehen an und schwellen zum Muskelbauch. Eine Sehne bindet sie zu dem einen Seil, das hinaus in den Morgen läuft. Erledigt.
+Code: `lib/f_muscle.mjs`, `insideMuscle`
+
+**5. S.29 bis S.31 Die Turnhalle · 14:54 bis 15:06**
+Was stört: Dreimal dasselbe Gruppenbild. Die gesunkenen Linien der anderen Gruppen waren kaum zu sehen, „vier Jahre später ist die Kraft noch da“ kam nicht an.
+Stattdessen: Auf „strength in their legs“ fährt die Kamera an die Knie und die goldene Linie, auf „other groups“ weiter nach rechts. Dort sinkt die Linie deutlich, die alte Höhe bleibt gestrichelt stehen. Erledigt.
+Code: `scenes/s7.mjs`, `gymCam`; `lib/f_gym.mjs`
+
+### Muss
+Offen: keins.
+
+Erledigt: die fünf oben · S.08: Der Blutfluss sah aus wie Speck, jetzt ein Gefäß, das sich im Kopf verzweigt, „blood pressure“ groß auf dem Wort · S.33: Das EYE-Schild war heller als die Antwort, jetzt tritt alles zurück, nur das letzte Schild leuchtet, größer als zuvor. Das Wort steht rund 1,9 s ruhig · S.24: Die Scheiben waren Speichenräder, jetzt Gusseisen · Sprünge: Ärztin richtet sich auf, Schnee auf den Schultern, Arm beim Abklopfen, Scheibe in S.25, Schein in S.28, Baumringe in S.30, Schein auf den Mänteln in S.31, Schild EYE und Arm in S.34 · Himmel und Wände am Rand tiefer, damit das Licht trägt.
+
+Sprünge, die `pruefen.py` jetzt noch meldet (13 statt 28), kein Muss: 13:54.43 (ein Lampion geht aus) · neun von 14:08.77 bis 14:10.77 (Glühbirnen auf dem Jahrmarkt) · 14:11.07 (die Kapsel zieht durchs Bild) · 15:20.00 (Licht auf den Zetteln wird in Stufen dunkler) · 15:21.67 (Falte im Zettel).
+
+### Kann
+- Die Station bleibt heller als #123 (107 statt 79 bis 90). Am hellsten sind Dorf, Fensterbrett und die Straße im Morgenlicht. Die Straße kommt aus `lib/d_body.mjs` und gehört Station D.
+- S.38, 15:23 bis 15:24.5: Das Seil steht allein vor einem leeren Verlauf. Ein Arm oder Bein als Schatten dahinter würde „muscle you keep“ sofort zeigen. Muss zum Übergang nach S.39 passen.
+- S.29/S.30: Die fünf vorderen Menschen stehen wie Kopien nebeneinander. Verschiedene Größen und Haltungen helfen.
+- 15:21.67: Die Falte im Zettel erscheint in einem Bild, besser über drei.
+- S.29 → S.32, 15:06.9: Die Straße ist etwa 0,3 s eine flache gelbe Fläche.
+- S.01, S.14 und S.15 stehen nur 1,0 bis 1,5 s. Mehr geben die Sätze nicht her.
+
+### Bleibt so
+6.17 Stille Post · 6.19 Fluss mit sieben Zelten · S.02/S.03 Kerze vom Sockel, Flamme als Kompass · S.04/S.05 Schale und Weberinnen · S.06 drei Bilder · S.07 → S.08 harter Schnitt in derselben Schale · S.11 zwei Hänge mit Lampions, 17 gegen 20 Punkte · S.12/S.13 Tisch, dann alle Häuser · S.17 Schwarm · S.18 bis S.20 Kerzenreihe, die nur gezeichnet ist · S.21/S.22 Saal · S.25 Bein mit gut zweieinhalb Scheiben · S.34 Sprung des Schilds.
+
+### Selbst ausgebessert
+Direkt in den Dateien der Station F. Vorher-Stand in `/tmp/claude-0/f117/kritik-F/vorher/`, Änderungen in `ausgebessert.diff` daneben, neue Vorschau `neu.mp4` (beginnt bei 12:42). `lib/joins.mjs`, `lib/signs`, `lib/road.mjs`, `lib/rope.mjs` und andere Stationen sind unverändert.
+
+| Datei | was | angesehen |
+|---|---|---|
+| `lib/f_kit.mjs` | `opened`, `bring` neu; `dusk` am Rand tiefer (gilt für alle Himmel und Wände der Station) | Bogen über die ganze Station |
+| `scenes/s6b.mjs` | 6.17 → 6.18, 6.18 → 6.19 | 12:49.1 bis 12:50.2 · 12:55.2 bis 12:56.4 |
+| `scenes/s7.mjs` | S.08 → S.09, S.11 → S.12, S.12 → S.14, S.14 → S.15, S.18 → S.21, S.24 → S.25, S.29 → S.32, S.35 → S.36, S.36 → S.38; Kamera in der Turnhalle; Schrift in S.09 und S.16 hell; „4 years later“ geht, bevor Menschen darunter stehen | jeder Übergang als Streifen mit 12 Bildern |
+| `lib/f_palms.mjs` | Gefäßbaum | 13:43.7 bis 13:45.8 |
+| `lib/f_hall.mjs` | Flickendecke, Gusseisen | 14:35.5 bis 14:41.4 |
+| `lib/f_muscle.mjs` | fünf Stränge, Sehne, weicher Rand | 14:48.3 bis 14:54 |
+| `lib/f_gym.mjs` | Linie sinkt weiter, Ringe und Schein weich | 14:59 bis 15:06.4 |
+| `lib/f_first.mjs` | S.33 Licht, S.34 Schild, S.35 Arm und Muskel | 15:09 bis 15:18 |
+| `lib/f_rumor.mjs`, `f_three.mjs`, `f_china.mjs`, `f_sill.mjs` | Ärztin; Schnee und Arm; rundes Tor sah aus wie eine Melone; Schüssel schwebte über dem Brett | Standbilder |
+
+Danach: `pruefen.mjs` über 12:42.5 bis 15:28 ohne Fund. Es meldete zuerst drei Kanten aus meinen Übergängen (14:29.9, 14:36.8, 15:18.0), sie sind behoben und nachgeprüft. `pruefen.py`: Median 0,89, p90 4,49, Stillstand 1,9 %, Helligkeit 107, keine Blitze.
+In `docs/pictures.tsv` nachziehen: S.08 (Fluss verzweigt sich im Kopf), S.09 und S.16 (Schrift hell), S.23 (Flickendecke), S.27 (fünf Stränge mit Sehne), S.30/S.31 (Kamera an den Knien, dann nach rechts).
+
+**Rechenzeit** je Bild in 1080p, ein Prozess, Median. Andere Stationen rechneten zugleich, die Werte schwanken um etwa 10 %. Schneller geworden ist nichts:
+
+| Stelle | vorher | jetzt |
+|---|---|---|
+| S.32 bis S.35 ohne Übergang | 160 bis 210 ms | 180 bis 220 ms |
+| S.34 → S.35, 15:12.4 bis 15:13.4 | bis 500 ms | bis 510 ms, **über 250** |
+| S.04 → S.05 | 300 ms | 300 ms, **über 250** |
+| S.08 mit Gefäßbaum | 240 bis 260 ms | 265 bis 330 ms, **über 250** |
+| S.23 Decke | 165 bis 200 ms | 220 bis 270 ms |
+| S.27 Muskel | 105 bis 120 ms | 170 bis 230 ms |
+
+Teuer sind die Übergänge, weil die Kamera zoomt und jedes Korn neu gerechnet wird. Mit einem eingefrorenen Bild ginge es schneller, das Korn würde dabei unscharf. Es sind nur rund 5 s Film, im Endrender weniger als eine Minute. Darum so gelassen.
+
+### Satz für Satz
+| Zeile | Satz | was das Bild ohne Ton sagt | Urteil |
+|---|---|---|---|
+| 6.16 | target is the mail-in kit | Neun Schatten beugen sich über ein Paket AGE TEST KIT | gut |
+| 6.17 | a rumor, not a diagnosis | Stille Post, 43 wird 61, die Ärztin legt den Stift weg | sehr gut |
+| 6.18 | the clock can be fooled by a drug | Tablette rollt an die Kerze, die Zahl fällt, der Mensch bleibt gebeugt | sehr gut |
+| 6.19 | public money pays seven teams | Goldener Fluss aus tausend Häusern in sieben Zelte | sehr gut |
+| S.01 | the verdict | Der Hammer legt sich leise hin | gut, kurz |
+| S.02 | the clocks can't prove anything yet | Kerze wird vom Sockel „the proof“ genommen | sehr gut |
+| S.03 | a compass | Die Flamme neigt sich, der Reif folgt ihr | gut |
+| S.04/S.05 | skin cells, collagen, moved faster | Zellen in der Schale ziehen goldene Fasern, einige gleiten schneller | gut |
+| S.06 | a road, a winter, a suitcase | Drei Bilder, eins nach dem anderen im Licht | sehr gut |
+| S.07 | already in your hands, bigger than it sounds | Hände groß wie Hügel, du sitzt darin | sehr gut |
+| S.08 | the face in that mirror, blood pressure | Spiegel beschlägt; vorher Speckstreifen, jetzt Gefäß bis in den Kopf | behoben |
+| S.09/S.10 | hundreds of villages, health workers | Dörfer in Terrassen, eine Helferin misst, die Ärztin schaut zu | gut |
+| S.11 | about fifteen percent less dementia | Auf dem einen Hang gehen weniger Lampions aus | sehr gut |
+| S.12/S.13 | faces at their own table, could copy that | Familie am Tisch, dann derselbe Tisch in jedem Haus | sehr gut |
+| S.14 | only protects what you have | Hände halten den Wind ab, die Flamme bleibt auf dem Strich | gut |
+| S.15 | capsules promise younger | Marktschreier am Kapselrad | sehr gut |
+| S.16 | dozens of studies through the clocks | Straße aus Papier zwischen riesigen Kerzen, 51 und 16 | gut |
+| S.17 | wrong about you, right about a group | Ein Vogel irrt, der Schwarm zieht klar in eine Richtung | sehr gut |
+| S.18/S.19 | supplements nothing, food with exercise younger | Flammen über den Fläschchen flach, mit Schüssel und Schuhen steigen sie | gut |
+| S.20 | only a reading | Die Kerzen sind nur auf Papier gezeichnet | sehr gut |
+| S.21/S.22 | nursing home, around ninety | Langer Saal, alte Menschen im Gegenlicht | gut |
+| S.23 | bring them a blanket | vorher: violette Wellen · jetzt: Flickendecke | behoben |
+| S.24 | heavy weights, eight weeks | Eisenscheiben, acht Striche | gut |
+| S.25 | more than twice as strong | Bein hebt eine, zwei und noch ein Stück Scheibe | sehr gut |
+| S.26 | ten people, no comparison group | Zehn im großen Saal, gegenüber leere Stühle, 10 und 0 | sehr gut |
+| S.27/S.28 | the muscle still answered, it can last | vorher: Rohre · jetzt: schlaffe Stränge werden zum goldenen Muskel | behoben |
+| S.29 | lifted heavy for a single year | Gruppe hebt die Stange, der Baum geht durch das Jahr | gut |
+| S.30/S.31 | strength still there, others slipped | vorher: dreimal dasselbe Bild · jetzt: Linie an den Knien bleibt, nebenan sinkt sie | behoben |
+| S.32 | what comes back first in you? | Du vor der Straße mit den vier Schildern | gut |
+| S.33 | Muscle. | Alles tritt zurück, das letzte Schild leuchtet, das Wort steht groß | behoben |
+| S.34 | jumps to the front | Das Schild springt vor deine Füße | sehr gut |
+| S.35 | no switch, no pill, no laboratory | vorher: Football im Ärmel · jetzt: goldener Muskel, Schalter, Tablette und Labor gehen weg | behoben |
+| S.36/S.37 | may have to wait, the suitcase doesn't | Zwei Zettel im Halbdunkel, der dritte flattert | gut |
+| S.38 | muscle you keep, no drug has to rebuild | Ein ganzes Seil, am anderen flickt der Reif | gut, Anfang leer |
+
+## Station A, Runde 2
+
+Geprüft: 0:00 bis 2:21, H.01 bis 2.15, frisch auf der neuen Zeitachse gerendert (0:00 bis 2:24, halbe Größe), dazu Streifen der geänderten Übergänge und die Betonungen im Hook gegen `audio/timing.json`. Die Noten standen fest, bevor ich Runde 1 gelesen habe.
+Werkzeuge vor dem Ausbessern: `pruefen.mjs` ohne Fund, zu kurz stehen H.09 (1,1 s), H.17 (0,9 s), 2.08 (1,5 s), 2.10 (1,4 s), 2.14 (1,2 s) · `pruefen.py` 7 Sprünge, keine Blitze, 0,4 harte Schnitte/min, Bewegung Median 0,65 und p90 3,59, Stillstand 2,7 %.
+
+| | Note (Stand vorgefunden) |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil | 8 |
+| Eigene Motive | 9 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 7 |
+| Abwechslung | 8,5 |
+| **Gesamt** | **7,5** |
+
+Der Hook trägt: Riese, goldener Schatten, Spiegel aus Zellen und Buch sind ohne Ton verständlich, die geprüften Betonungen H.01 bis H.12 sitzen. Unter der 8 hielten die Station fünf Stellen zwischen 1:17 und 2:21, an denen zwei Bilder oder Menschen durcheinander schienen oder das Bild stehen blieb, und eine unlesbare Quellenzeile.
+
+**Zu viele Sprünge?** Harte Schnitte kaum. Was wie ein Sprung wirkt, sind Überblendungen, in denen zwei Räume gleichzeitig zu sehen sind. Genau die habe ich ersetzt. H.06 bis H.08 bleiben mit drei Orten in zehn Sekunden die dichteste Strecke, die drei Zettel halten sie zusammen.
+
+### Die fünf schwächsten Szenen
+1. **2.15 Praxis und Labor (2:16 bis 2:21):** fünf Sekunden fast Standbild (Bewegung 0,25), das Labor klein, der Haken ohne Erklärung, körnige Lichtflecken auf Wand und Boden ohne sichtbare Lampe. Neu gebaut.
+2. **2.11 auf 2.12 (2:09.2):** zwei durchsichtige Menschen im Gerichtssaal, die Kerze stand in der Schrift RISK OF DYING. Neu gebaut.
+3. **1.02 auf 1.05 (1:26.5):** neun durchsichtige Menschen hinter der Festtafel. Neu gebaut.
+4. **1.01 auf 1.02 (1:17.1):** Häuser, Kinderwagen und Leute gekreuzt übereinander. Neu gebaut.
+5. **2.11 Wiese (2:03 bis 2:09):** klar und schön, aber nach „less than half" passiert nichts mehr. Kamera etwas kräftiger, mehr nicht.
+
+### Muss
+Alle sechs erledigt, offen ist keiner: M1 1.02 → 1.05 · M2 2.11 → 2.12 · M3 2.14 → 2.15 · M4 1.01 → 1.02 · M5 2.15 · M6 Quellenzeile in H.14 stand nur etwa 0,5 s.
+
+Die 7 Sprünge aus `pruefen.py` bleiben und sind harmlos: 0:27.6 und 0:28.4 Blatt hebt und legt sich · 0:34.6 Flüssigkeit wird kühler · 1:02.8 und 1:03.3 Zahlen am Band gehen an · 1:39.0 Briefzeile schreibt sich · 2:01.8 Karte steht auf der Kante.
+
+### Kann (offen)
+- 2.15 → 2.16 (2:21.3): Die Ärztin ist für zwei bis drei Bilder halb durchsichtig. Der Übergang (`windowToTube` in `lib/b_fair.mjs`) gehört Station B.
+- 2.11: ein dritter Beat auf „in the years they were followed", zum Beispiel wandert die Sonne ein Stück und beide Schatten mit ihr.
+- 1.05 (1:27.2 bis 1:27.5): Die Wandschatten sind beim Erscheinen halb durchsichtig. Als Schatten vertretbar.
+- H.10 (0:28.5): Der Glanz auf „still written" ist kaum zu sehen.
+- H.22 → 1.01 (1:10.7): Torte und Häuser liegen noch rund fünf Bilder übereinander, vorher rund zwölf.
+- 2.15: Das Fenster hat abends keine Mittelsprosse, am Morgen in 5.42 schon. Sie stünde sonst mitten im Leuchter.
+- Bewegung insgesamt: Median 0,67, am unteren Rand der Nachbarstationen (0,66 bis 0,94).
+
+### Selbst ausgebessert
+Vorher-Stand in `/tmp/claude-0/f117/kritik-A2/vorher/`, Änderungen in `ausgebessert.diff`, neuer Stand in `vorschau-nachher.mp4` (gleicher Ordner).
+
+| Datei | was | Zeit |
+|---|---|---|
+| `scenes/s1.mjs` `hillToBench` | Der Raum mit der Bank schwenkt als Ganzes vor die Straße, nichts scheint durch | 1:16.7 bis 1:17.6 |
+| `scenes/s1.mjs` `flamesToLamps`, `longBench` | Die Lichterkette bleibt oben, Bank und Leute sinken unten aus dem Bild, die Tafel steigt auf | 1:26.4 bis 1:27.6 |
+| `lib/a_party.mjs` `cakeGlow` | Der Schein der Torte liegt hinter den beiden Gästen, sie sind nicht mehr milchig | 1:27 bis 1:31 |
+| `scenes/s2a.mjs` `shadowToHandle` | Die Kamera steigt mit dem Stiel nach oben, die Wiese sinkt in die Nacht | 2:09.2 bis 2:10.2 |
+| `scenes/s2a.mjs` `slotToWindow` | Die Kamera fährt durch den Schlitz im Rücken | 2:15.6 bis 2:16.5 |
+| `scenes/s2a.mjs` `practice`, `lib/a_places.mjs` | 2.15 in zwei Beats: erst groß das Labor mit Leuchter, Röhrchen und zwei Forschenden, auf „not in" zurück durchs Fenster in die Praxis; unter dem Haken der fehlende Leuchter als gestrichelter Umriss. Licht nur noch vom Fenster | 2:16 bis 2:21 |
+| `scenes/s2a.mjs` | Umschlag gleitet von unten herein statt aufzublenden, 2.11 mit mehr Kamerafahrt | 2:12.4, 2:03 bis 2:09 |
+| `scenes/hook.mjs` | Quellenzeile in H.14 ab „thirty", etwa 1,3 s lesbar; Torte wird schneller zu Häusern | 0:40.9, 1:10.7 |
+
+Danach: `pruefen.mjs` über 0:38 bis 0:46, 1:08 bis 1:30 und 2:00 bis 2:26 (mit Übergang in 2.16) ohne Fund. Danach kam nur noch ein Schattenstreifen auf dem Praxisboden weg. `pruefen.py` über die ganze Station: dieselben 7 Sprünge, keine neuen, Bewegung Median 0,67, p90 3,79, Stillstand 2,2 %. 5.42 benutzt denselben Praxisraum und sieht aus wie geplant.
+`docs/shots.md` und `docs/pictures.tsv` beschreiben 2.15 noch in der alten Reihenfolge (Praxis vorn, Labor fern im Fenster).
+
+### Zweite Gesamtnote, Stand nach den Änderungen: 8
+Die durchsichtigen Menschen und die Doppelbilder innerhalb der Station sind weg, und 2.15 erzählt jetzt „im Labor, nicht in der Praxis" mit einer echten Kamerafahrt statt fünf Sekunden Standbild. Mehr als 8 gebe ich nicht, weil 2.11 am Ende steht, der Hook zwischen 0:14 und 0:24 sehr dicht ist und die Bewegung insgesamt am unteren Rand bleibt.
+
+Diese zweite Note vergebe ich auf eigene Umbauten, sie ist nicht unabhängig.
+
+## Station B, Runde 2 (2.16 bis 3.27, 2:21 bis 4:42)
+
+Noten für den vorgefundenen Stand, vergeben vor dem Lesen von Runde 1:
+
+| Bild zeigt den Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | Gesamt |
+|---|---|---|---|---|---|---|
+| 8 | 7,5 | 8,5 | 7,5 | 6 | 7,5 | **7** |
+
+Vorgefunden: **nicht frei.** Der Interviewclip C4 (3.27) ist noch ein Platzhalter und nicht bewertet.
+
+**Schwächste Szenen:** 3.17→3.18 (3:58), 3.13→3.15 (3:47 bis 3:50), 3.16→3.17 (3:53), 3.02 (3:11), 3.26 (4:21).
+
+**Muss (alle ausgebessert)**
+
+1. 3:58: Buchseite, Hand und du lagen durchsichtig und schräg über dem Mäuseraum. Jetzt gehst du vorher aus dem Bild, die Seite kippt undurchsichtig und wird zum Boden.
+2. 3:47: Die Schale lag durchsichtig über dir und der Leiter, dazu ein Keil in Sanduhrform. Jetzt öffnet sie sich fest im Ring von der Mitte zum Rand.
+3. 3:49: Die Schale löste sich auf, das Bild war fast leer. Jetzt kippt sie nach unten weg, während die Seiten schon aufstehen.
+4. 3:53: Die Seite kam als verzerrtes Vieleck. Jetzt dreht sich ein Bogen Papier aus dem Fächer nach vorn, du stehst aufrecht darauf.
+5. 3:11: Die Ölkanne schwebte. Jetzt hält deine Hand im gelben Ärmel ein Kännchen, die Tropfen laufen über den Rost.
+6. 4:21: Die Leinwand war rund zwei Sekunden leer. Jetzt läuft darauf das Experiment rückwärts als alter Film.
+7. 3:28.8: Eine lila Bodenplatte lag über den Hautzellen. Jetzt liegt dort nur das Buch, der Saal kommt später.
+8. 2:48.4: Die Menge blendete durchsichtig ein. Jetzt kommt jeder hinter einer Falte des Hangs hoch.
+9. 3:10.8: Die Rostpunkte standen im ersten Bild jedes Render-Stücks anders, das hätte beim Endrender in Stücken einzelne Sprünge gegeben. Behoben.
+
+**Kann (offen)**
+
+- 3:01.05: zwei bis drei Bilder Doppelbelichtung zwischen Leuchter und großer Kerze (`smokePicture`).
+- 3:22.0 bis 3:22.4: Die Welten gehen als gerade Streifen hinter den Büchern auf.
+- 4:05: Die Maus dreht um, ihr Kopf ist dabei oben angeschnitten.
+- 2:55: Der Nebelübergang ist weicher als der übrige Stil.
+- Helligkeit rund 100, bei #123 waren es 79 bis 90.
+- Nachzuholen: 4:23.5 bis 4:42 prüfen, sobald die Bilder von C4 da sind.
+
+**Zu viele Sprünge?** Es gibt nur einen harten Schnitt (3:06). Sonst entsteht jedes Bild aus einem Ding des vorigen. Am dichtesten ist 3.12 bis 3.17.
+
+**Ausgebessert in:** `lib/b_hill.mjs`, `b_bike.mjs`, `b_fan.mjs`, `b_mice.mjs`, `b_archive.mjs`, `scenes/s3a.mjs`. Geänderte Stellen Bild für Bild angesehen. `pruefen.mjs` meldet dort nur die fehlenden Bilder von C4. `pruefen.py` meldet noch zwei Sprünge (3:16.97 Beginn der Kreisblende, 3:53.83 schnelle Seite) und den Platzhalter, alles angesehen und harmlos.
+
+**Gesamt nach dem Ausbessern: 8, frei.** Alle Übergänge zeigen jetzt feste Dinge und Menschen ohne leeres Zwischenbild, und Ölkanne und Leinwand erzählen ihren Satz. Höher nicht, weil der Buchteil flächiger bleibt als die Referenz und die Stellen bei 3:01 und 3:22 noch offen sind.
+Einschränkung: Diese zweite Note stammt vom selben Kritiker, der ausgebessert hat, sie ist also nicht unabhängig.
+
+## Station C, Runde 2
+
+Geprüft: 4:42 bis 8:10, Zeilen 3.28 bis 4.21, Vorschau von 22:49. Erst ohne Ton ganz angesehen, dann Übergänge im Zehntelsekundenschritt, dann Werkzeuge und Referenzbilder. Die Noten standen fest, bevor ich Runde 1 gelesen habe. 5:30 bis 5:45 ist der Platzhalter für C3 und nicht bewertet.
+
+### Noten
+
+| | vorgefunden |
+|---|---|
+| Bild zeigt den Satz | 8 |
+| Stil | 7,5 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 7,5 |
+| Abwechslung | 8,5 |
+| **Gesamt** | **7,5** |
+
+**Gesamt nach dem Ausbessern: 8.** Alle fünf Muss-Punkte sind behoben und nachgesehen, und was noch stört, sind kurze Überblendungen (vier bis acht Bilder) und zwei ruhige Stellen, kein falsches Bild. Mehr als 8 gebe ich nicht: Der Stil liegt bei den Körpern (3.50, 4.19) noch knapp unter der Referenz, und ich benote hier meine eigene Arbeit.
+
+### Schwächste
+1. **3.50 (6:24 bis 6:27):** Die Fahrt am Körper hinauf blieb nah an der Hüfte hängen, unter den Füßen lag ein Oval als Schatten.
+2. **3.52 (6:35 bis 6:38):** Die Hand war hell, fast fotografisch, mit zitronengelbem Ärmel. „Du“ ist braun mit Bernsteinmantel.
+3. **4.19 (7:57 bis 8:01):** Schulter, Hals und Hand lasen sich als Klumpen.
+4. **4.15 (7:46 bis 7:48):** Die Menschen kamen durchsichtig herein und standen auf Ovalen.
+5. **3.30 (4:51 bis 4:52):** „before and after“ lag in zwei Kerzen, die halb aus dem Bild ragten.
+
+### Muss
+Die fünf Punkte oben. Alle ausgebessert, **offen: keiner.**
+
+### Kann (offen)
+- 4.02: „stranger than reading“ versteht man ohne Ton kaum.
+- 4.12: Die Quellenzeile steht klein und nah am oberen Rand.
+- Kurze Doppelbilder, etwa vier bis acht Bilder lang: 3.35→3.36 (5:13,0, nur Wand und Himmel), 3.37→3.38 (5:22,5), 3.38→3.39 (5:25,8), 3.52→4.01 (6:37,9), 4.12→4.13 (7:42,2), 4.16→4.17 (7:50,7), 4.10→4.11 (7:26,6), 4.19→4.20 (8:01,6).
+- 4.20: Die Acht steht fast vier Sekunden, nur die Reifen und das Licht bewegen sich.
+- 3.44: Der Finger ist heller als die übrigen Hände, gehört aber zu einem Laborkittel.
+- Knapp: 3.28 (0,9 s frei), 3.34 (1,4 s), 3.41 (1,2 s), 4.08 (1,3 s).
+
+### Ausgebessert
+- **3.30:** Bild kleiner gestellt, beide Kerzen ganz zu sehen. Die zweite steigt sichtbar, von 60 auf 53.
+- **3.35→3.36:** Die Hand geht aus dem Bild, bevor Kyoto kommt.
+- **3.50:** Die Kamera weicht auf halber Höhe zurück, man sieht einen Körper. Zwei Schatten fallen von der Schale weg nach außen.
+- **3.52:** Hand und Ärmel in den Farben von „du“, Hand und Tablette kleiner, Grund als indigoblaues Leuchten.
+- **4.10:** Das Etikett wird 0,25 s früher aufgehoben. `pruefen.mjs` meldete es je nach Fenster in den Untertiteln, jetzt nicht mehr.
+- **4.15:** Die Menschen kommen als dunkle, feste Umrisse aus dem Dunkel und bekommen im Licht ihre Farbe. Schlagschatten von der Kerze weg statt Ovale.
+- **4.17→4.18:** Erst wird es dunkel, dann kommt die Tablette. Kein Doppelbild mehr, der Balken trägt hinüber.
+- **4.19:** Profil, runde Schulter, Arm mit Ellenbeuge, Hand mit vier Fingern, Schatten unter dem Kiefer.
+- **Heller durch Licht, nicht durch Dunst:** 3.38, 3.47, 3.48, 3.50 bis 3.52, 4.13 bis 4.16, 4.20, 4.21. Gemessen danach: 3.38 74 · 3.50 75 · 3.51 69 · 3.52 71 · 4.13 88 · 4.14 86 · 4.15 85 · 4.16 75 · 4.20 86 · 4.21 85. Die Referenzbilder liegen bei 68 bis 92.
+- Die liegende Acht (`EIGHTLINE`) ist unverändert.
+
+Geändert: `scenes/s3b.mjs`, `s3c.mjs`, `s4a.mjs`, `lib/c_bay.mjs`, `c_body.mjs`, `c_camera.mjs`, `c_cell.mjs`, `c_clocks.mjs`, `c_land.mjs`, `c_sleeper.mjs`. Alte Dateien in `/tmp/claude-0/f117/kritik-C2/vorher/`, neue Stücke in `teile/`.
+
+`pruefen.mjs` über die Station (ohne den Platzhalter 5:30 bis 5:45): keine Sprünge, keine Schriftfunde. Gemeldet werden nur die fehlenden Clips C3 und C4 und die vier knappen Zeilen oben.
+
+Nachgesehen: die geänderten Übergänge und Bewegungen in 3.30, 3.35, 3.50, 3.52, 4.15, 4.17 bis 4.20 Bild für Bild, die ruhigen Strecken und die nur helleren Bilder in Schritten von 0,1 bis 0,2 s.
+
+## Station D, Runde 2
+
+Geprüft: 8:10 bis 9:58, Zeilen 4.22 bis 5.23. Ganze Station als Bogen (ein Bild pro Sekunde), dann die geänderten Stellen und ihre Übergänge als Streifen, die schwächsten Szenen, die Funde der Werkzeuge. Runde 1 erst gelesen, als die Noten standen.
+
+| | Vorgefunden | nach dem Ausbessern |
+|---|---|---|
+| Bild zeigt den Satz | 8 | 8,5 |
+| Stil | 7,5 | 8 |
+| Eigene Motive | 8,5 | 8,5 |
+| Bewegung und Kamera | 8 | 8 |
+| Übergänge | 7 | 8 |
+| Abwechslung | 8 | 8 |
+| **Gesamt** | **7,5** | **8** |
+
+**Zur zweiten Note:** Die Stellen, an denen Körper durchsichtig wurden, eine Bildkante im Gesicht stand oder du aus dem Boden hochgeschossen bist, sind weg, und dein Mantel hat jetzt in der ganzen Station eine Farbe. Mehr als 8 ist es nicht: 5.06 bleibt die flachste Szene, 5.12 bis 5.15 sind vier Orte in zwölf Sekunden, und die zweite Note gebe ich auf eigene Änderungen.
+
+**Zu viele Sprünge?** Nein, ein harter Schnitt (die Werbepause), alles andere wächst aus dem Bild davor. Eng bleibt 5.12 bis 5.15.
+
+### Die fünf schwächsten Szenen (vorgefundener Stand)
+1. **5.02 auf 5.03, 8:49,5:** Kopf und Straße lagen durchsichtig übereinander, das Gesicht löste sich auf. Erledigt.
+2. **5.01, 8:44,7 bis 8:45,0:** Beim Herausfahren aus dem See stand rund acht Bilder lang ein Rechteck mit harter Kante über Gesicht und Haar. In Runde 1 nicht gemeldet. Erledigt.
+3. **4.28 auf 4.29 und 4.29 bis 4.32:** Überblendung mit durchsichtigem Körper über WAITLIST. Dazu ein bronzebrauner Mantel, in 4.32 direkt neben dem gelben Ärmel derselben Person. Das Licht erklärt das nicht, es las sich als zweiter Mantel. Erledigt.
+4. **5.22, 9:54,8:** Du kamst in fünf Bildern von unten hoch wie mit einem Aufzug. Erledigt.
+5. **5.06, 8:56 bis 9:01:** Drei flache Umrisse neben dem Tropfen, das Tablett mit c-MYC schwebt vor zwei von ihnen. Verständlich, aber am wenigsten gezeichnet. Teilweise verbessert.
+
+### Muss
+Offen: keins.
+Erledigt: Punkte 1 bis 4 oben.
+`KANTE 8:09.94` (4.20 auf 4.22) ist ein Fehlalarm. Eigene Gegenprobe an sieben Zeitpunkten ab 8:09,2: Das laufende Licht auf der Acht springt dort in fast jeder Tausendstelsekunde genauso (bis 25 bis 38 von 255), auch ohne Übergang.
+
+### Kann
+- 5.06: Jemand hält das Tablett, statt dass es schwebt.
+- 5.13: Der Handrücken hat keine erkennbaren Nägel und kann kurz als Handfläche gelesen werden.
+- 5.23, 9:55,7: Bei der Drehung sind die Beine zwei bis drei Bilder lang doppelt zu sehen.
+- 5.21 auf 5.22: Männer und Flurwand überblenden etwa vier Bilder lang.
+- 4.28 auf 4.29: Das Ende der goldenen Linie liegt rund acht Bilder lang über dem P von PINNED, der Zettel stand da schon gut zwei Sekunden frei.
+- Helligkeit 124, #123 liegt bei 79 bis 90. Kommt von der Morgenpalette.
+
+### Ausgebessert
+Vorher-Stand in `kritik-D2/vorher/`, alles in `kritik-D2/ausgebessert.diff`, neue Vorschau `kritik-D2/vorschau.mp4`.
+
+| Stelle | was | Datei |
+|---|---|---|
+| 4.28 auf 4.29 | Der Schreibtisch sinkt aus dem Bild, dahinter stehst du. Die Linie bleibt in der Luft, wird golden und fliegt in deine Brust. Keine Überblendung mehr | `scenes/s4b.mjs` |
+| 4.29 bis 4.32 | Mantel gelb statt braun | `lib/d_glass.mjs` |
+| 5.01 | Die Nahaufnahme läuft an allen vier Rändern weich aus. Der rechte Ärmel hat bis zur Hand Furchen, sein helles Ende sah aus wie ein Verband | `lib/d_body.mjs` |
+| 5.02 auf 5.03 | Das Land kippt und sinkt als festes Ding nach unten weg, dahinter liegt die Straße. Die vier Schilder gehen mit, EYE erscheint erst, wenn das Schild steht | `scenes/s5a.mjs`, `lib/d_body.mjs` |
+| 5.06 | Die drei Menschen sind vor ihrem Wort nicht mehr durchsichtig | `lib/d_eye.mjs` |
+| 5.11 | Akzent auf „outside“: Ein warmer Windstoß läuft über die Härchen | `lib/d_skin.mjs`, `scenes/s5a.mjs` |
+| 5.21 auf 5.22 | Das Holz wächst von unten durch das Gold, vorher zwei schmutzig rosa Platten | `lib/d_door.mjs` |
+| 5.22 | Du gehst links an der Kamera vorbei durch die Tür | `lib/d_door.mjs` |
+
+**Station F (S.32 bis S.35):** `roadLand` ist unverändert. `roadFront` hat nur einen neuen Schalter `name`, der ohne Angabe dasselbe zeichnet wie vorher. Aus dem Code geschlossen, nicht neu gerendert.
+
+**Nachgeprüft:** `pruefen.mjs` über die ganze Station ohne Fund außer dem Fehlalarm. `pruefen.py`: 5 Sprünge, alle als Ausschnitt oder im Streifen angesehen und harmlos, keine Blitze. Bild für Bild (30 je Sekunde) angesehen: 8:31,2 bis 8:32,4 · 8:44,3 bis 8:45,5 · 8:49,0 bis 8:50,3 · 9:12,0 bis 9:13,2 · 9:53,5 bis 9:55,9. 5.06, der Mantel in 4.30 bis 4.32 und der Ärmel in 5.01 nur als Standbilder und Streifen.
+In `docs/shots.md` nachziehen: 4.29 (Übergang: der Schreibtisch sinkt weg).
+
+## Station E, Runde 2 (5.24 bis 6.15, 9:58 bis 12:45)
+
+### Noten für den vorgefundenen Stand (festgelegt vor dem Lesen von Runde 1)
+
+| Bild zeigt den Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | **Gesamt** |
+|---|---|---|---|---|---|---|
+| 8 | 7 | 8,5 | 6,5 | 7 | 7,5 | **7** |
+
+Das Gerüst stimmt: Fast jedes Bild entsteht aus einem Ding des vorigen, und die Motive (Seil als Muskel, Leuchter der Organe, Schachtel wird Bettdecke) gehören dem Film. Unter 8 hielten die Station angehobenes Schwarz mit rosa Schleier, eine fast stehende Kamera und Übergänge, in denen zwei Bilder gleich stark übereinander lagen.
+Der dunkle Platzhalter für Clip C14 (6.12) ist nicht bewertet.
+
+**Zu viele Sprünge?** Nein, mit einer Ausnahme: 6.09 und 6.10 standen 0,8 s und 1,1 s, das waren zwei neue Bilder für einen Gedanken. Jetzt eine Einstellung.
+
+### Die fünf schwächsten Szenen (vorgefunden)
+1. **5.44, 5.45** Befund: nicht als Ausdruck erkennbar, Schrift klein und kontrastarm.
+2. **5.37** Zitat, 12,5 s: Bild steht, der Läufer geht hinter das Schild, „individual.“ schwer zu lesen.
+3. **6.09, 6.10** Blut am Finger: zu kurz, zwei Bilder für einen Satz.
+4. **5.40, 5.41** Rückenansicht auf dem Weg: matschig, wenig Handlung.
+5. **5.36, 6.03** Schild klebt am Mantel, Pflanzen an der Tür sehen wie Spieße aus.
+
+### Muss (alle ausgebessert)
+1. Schwarz angehoben, wenig Tiefe → Dunkelheiten je Bild vertieft, unscharfe Vordergründe (Gras in 5.26 und 5.39, Zahnputzglas in 5.29).
+2. Bewegung Median 0,49 → ein durchgehender Kameraweg über die ganze Station (`lib/e_camera.mjs`). Null am Anfang der 5.24 und ab 6.12, damit die Nachbarn genau anschließen.
+3. 5.44, 5.45 → Streifen Endlospapier mit Lochrand auf dunklem Tisch, Schrift größer.
+4. 5.37 → langsame Fahrt, Läufer frei vom Schild, dunklerer Grund hinter dem Zitat.
+5. Doppelbelichtungen in 5.26, 5.29, 5.32, 5.33, 5.37, 5.38, 5.42, 5.48, 5.49, 6.02, 6.06, 6.09, 6.11 → das neue Bild kommt hinter einer breiten weichen Kante (`sweep`, `swept` in `lib/e_kit.mjs`).
+6. 6.09, 6.10 → eine Fahrt vom Bett bis zur Fingerspitze. Der Hund schaut zum Tropfen.
+
+### Kann
+Ausgebessert: Schild in 5.36 frei vom Mantel · runde Bäume statt Spieße in 6.03 · „SIX MONTHS LATER“ und „THE REST OF YOU“ in 5.48 mit Abstand zum Rand · Schale in 5.48 füllt sich, statt in einem Bild voll zu sein · die Worte auf dem Deckel gehen in 6.08 weg, bevor er sich löst, der Name kommt 0,25 s früher.
+Offen: 5.49 steht nur 1,5 s ohne Übergang (vom Sprechertempo vorgegeben) · 5.45 ist mit 156 das hellste Bild der Station · 5.40, 5.41 bleiben die ruhigste Stelle.
+
+### Werkzeuge
+| | vorher | nachher | #123 |
+|---|---|---|---|
+| Bewegung Median | 0,49 | 0,98 | 0,8 bis 1,8 |
+| Bewegung p90 | 3,37 | 4,44 | 4 bis 8 |
+| Helligkeit | 103,6 | 89,0 | 79 bis 90 |
+| Stillstand | 10,2 % | 9,1 %, fast nur der Platzhalter | 0,3 bis 2,7 |
+
+`pruefen.mjs`: keine Kante, kein Schriftfund, KURZ nur 5.49, dazu die erwartete Meldung zu C14. `pruefen.py`: 4 Sprünge, alle angesehen und gewollt (Nacht fällt in 5.28, Spiegel dreht sich auf die Kante, Fahrt in den Befund, Schachteldeckel geht auf), ein harter Schnitt 11:47.94 (gewollt).
+Übergänge aus 5.23 und nach 6.16 mit den Nachbardateien angesehen, ohne Versatz. Einstieg und Ausstieg des Clips erst prüfbar, wenn die Bilder von C14 da sind.
+
+### Zweite Note, Stand nach dem Ausbessern: **8**
+Licht, Tiefe und Bewegung liegen jetzt im Bereich der Referenz, und die Übergänge zeigen immer ein Bild, das ein anderes ablöst, statt zwei übereinander. Mehr als 8 ist es nicht, weil 5.40, 5.41 und der lange Halt in 5.37 weiter wenig Handlung haben und der Befund in 5.45 hell und flach bleibt.
+Die Note stammt von dem, der auch ausgebessert hat.
+
+## Station F, Runde 2 (12:45 bis 15:27, Reihen 6.16 bis S.38)
+
+**Noten, wie vorgefunden** (festgelegt, bevor ich Runde 1 gelesen habe)
+Bild zeigt den Satz 8,5 · Stil 7,5 · Eigene Motive 8,5 · Bewegung/Kamera 8 · Übergänge 7,5 · Abwechslung 8,5 · **Gesamt 7,5**
+
+**Note nach meinen Änderungen: 8.** Die vier Muss-Stellen sind weg, und die Übergänge der zweiten Hälfte zeigen keine durchsichtigen Menschen und keine Löcher mehr. Höher gehe ich nicht: Die Station ist mit 101 noch heller als die Vorlage (79 bis 90), und zwei Übergänge am Anfang (S.01→S.02, S.02→S.03) sind weiter schlichte Überblendungen. (Ich habe selbst ausgebessert, diese Note ist also nicht mehr unabhängig.)
+
+**Schwächste Szenen, wie vorgefunden**
+1. S.38 (15:23): Seil allein, kein Körper
+2. S.29/S.30 (14:54): fünfmal dieselbe Person an der Stange
+3. S.32→S.35 (15:12,6): im Schild endete das Zimmer, Beine hingen heraus
+4. S.27→S.29 (14:53): durchsichtige Menschen über dem Seil
+5. S.08→S.09 (13:45) Land in Giebelform, und S.35→S.36 (15:18) leerer Spiegel mit doppeltem Rahmen
+
+**Muss:** alle vier behoben (Schwächste 1 bis 4), keiner offen.
+
+**Kann, offen**
+- Helligkeit 101 (vorher 107), Vorlage 79 bis 90. Weiter runter nur über die Farben der hellen Szenen (S.09, S.11, S.29, S.32).
+- S.01→S.02 (13:11,4) und S.02→S.03 (13:15,3): rund 0,2 s Überblendung mit durchscheinenden Figuren.
+- S.01, S.14 und S.15 stehen ohne Übergang nur 1,0 bis 1,5 s.
+- Zettel am Spiegel: Licht springt in Stufen (15:20,0), Knick erscheint in einem Bild (15:21,67). Liegt in `lib/signs/mirror.mjs`, nicht in Station F.
+- 13:38,8 meldet das Werkzeug einen harten Schnitt: gewollt, die Hände bleiben stehen.
+- `docs/pictures.tsv`: S.38 (zwei Beine) und S.29 (fünf verschiedene Personen) nachziehen.
+
+**Ausgebessert**
+- S.38 neu gebaut: zwei große Beine als Schatten, dickes Goldseil im starken, dünnes im schwachen mit gestricheltem früherem Umriss. Übergang zu S.39 bleibt am Seil.
+- S.29/S.30: fünf einzelne Menschen (Größe, Breite, Kleidung, Handhaltung), auch die Gruppen dahinter verschieden.
+- S.32→S.35: Zimmer geht im Schild oben und unten weiter. S.27→S.29: Halle öffnet sich über und unter dem Seil.
+- S.33 „Muscle.“ größer (270 → 314) und frei vom Rand.
+- S.25: Schnüre der zweiten und dritten Scheibe standen in einem Bild da, jetzt steigen sie mit hoch.
+- S.05→S.06: Bilder nur noch in den goldenen Schlaufen statt quer über den Zellen.
+- 6.18→6.19: Land geht aus dem Kern der Flamme auf. S.08→S.09: runder Umriss statt Giebel. S.29→S.32: gelbe Fläche kürzer. S.35→S.36: Rahmen außen am Glas.
+- Himmel, Wände und Ränder der ganzen Station dunkler, Lampen am Jahrmarkt blinken ruhiger.
+
+**Geprüft:** `pruefen.mjs` über die ganze Station ohne Fund, geänderte Übergänge Bild für Bild angesehen. `pruefen.py`: kein Blitz, 11 Sprünge (die meisten schnelle Bewegung, zwei die Zettel oben), Stillstand 1,3 %, Bewegung 0,89 / 4,54. Ton habe ich nicht gehört.
+Vorschau `neu.mp4` (ab 12:42), Unterschiede `ausgebessert.diff`, alte Dateien `vorher/`, alles in `/tmp/claude-0/f117/kritik-F2/`.
+
+## Station G, Runde 2
+
+Geprüft: 15:28 bis 17:25, S.39 bis Endbild, am Stand vom 29.12., 22:15. Ganze Station als Bogen mit einem Bild pro Sekunde, geänderte Stellen und Übergänge als dichte Streifen, Funde der Werkzeuge. Runde 1 erst gelesen, als die Noten standen.
+
+| | Note vor dem Ausbessern |
+|---|---|
+| Bild zeigt den Satz | 7,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 8 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 8 |
+| Abwechslung | 8,5 |
+| **Gesamt** | **7,5** |
+
+**Zweite Gesamtnote, nach meinen Änderungen: 8.** Die Auflösung des Films sitzt jetzt ohne Ton: Der Koffer ist auf seinem Satz groß im Bild und geht Stufe für Stufe hinauf, erst danach öffnet sich der Blick auf die Gestalt, die sich mit dir aufrichtet. Mehr als 8 ist es nicht, weil einige Übergänge noch kurz doppelt belichten und S.39/S.40 sowie S.53 bis S.57 sehr knapp getaktet bleiben.
+
+### Die fünf schwächsten Szenen (Stand davor)
+1. **S.73 · 17:08,3:** Der Koffer war nur 150 px hoch, die Kamera stand schon beim ersten Wort in der Totalen, der erste Schritt kam nach „goes“. Der gelbe Mantel lief vor der leuchtenden Taste her. **Neu gebaut.**
+2. **S.70 bis S.72 · 17:01:** Die gebeugte Gestalt las sich als Tunnel hinter der Treppe. **Behoben.**
+3. **S.49 · 16:01:** Du warst einige Bilder lang durchsichtig, die Hand sprang in 0,1 s über die Seite und schrieb das ganze Wort. **Behoben.**
+4. **S.64 · 16:44:** Ein heller Streifen lief quer durch Kopf und Schulter der Gestalt. Das war ein Fehler im Code: Das Kantenlicht zeichnete auch die Schlusslinie der offenen Form. **Behoben.**
+5. **S.51, S.52 · 16:06:** Simons Ellenbogen standen weit ab, die Arme wirkten wie Schläuche. **Behoben.**
+
+### Muss
+Offen: keine. Erledigt: Punkte 1 bis 4 oben, dazu der Aktenkoffer des Wartenden, der beim Gehen neben der Hand schwebte.
+
+### Kann
+- S.63 → S.64 (16:43,1): rund 0,2 s doppelt belichtet, dein Mantel steht dabei sehr groß im Himmel.
+- S.39 → S.40 (15:29,6): Der Streifen ist jetzt früher Tisch, bleibt aber gut 0,2 s eine glatte Fläche.
+- S.69 → S.70 (17:01,2): Beide Haltungen der Gestalt liegen kurz übereinander.
+- S.50 → S.51 (16:05,9): fast nur eine Überblendung, die Linie als Tischkante sieht man kaum.
+- S.47 (15:51 bis 15:53): Die Faust steht fast still.
+- S.49 (16:01,5): Du wirst von den Schuhen aufwärts gezeichnet, zwei Bilder lang fehlt noch der Kopf.
+
+### Bleibt so
+Stuhl mit Schatten an der Wand, Straße von vorn, Zettel am Spiegel, Buch mit Reif, S.62/S.63, Lichtwelle in S.64, SUBSCRIBE aus der Taste, Endbild.
+
+### Ausgebessert
+- **S.73:** Die Kamera bleibt nah (2,15-fach) und steigt mit dem Koffer, der erste Schritt liegt vor „goes“. Rückfahrt von 17:09,3 bis 17:10,8, die Taste flammt erst auf, wenn du an ihr vorbei bist. S.72 → S.73: Der Koffer liegt in beiden Bildern an derselben Stelle. `stairCam`, `fromHandle`, `caseAt`.
+- **S.70 bis S.72:** Kopf und dunkle Taste schauen von Anfang an über die Stufen (`risen`). Beim Absteigen kommst du hinter dem Koffer an, vorher standest du auf ihm (`stepDown`).
+- **S.71, S.73:** Der Aktenkoffer hängt in der Hand und schwingt mit. Der Staub ist in der Nahaufnahme klein.
+- **S.43:** Auf „lift“ ziehst du am Griff, der Koffer kommt eine Handbreit hoch und sinkt zurück. S.42 → S.43 landet dafür 0,2 s früher.
+- **S.49, S.50:** Zahl, Weg der Hand und zweites Wort haben eigene Zeit, die Schrift steht nicht mehr am Bildrand.
+- **S.51, S.52:** kürzere Arme, die Schultern sitzen am Körper. **S.64:** Kantenlicht nur noch außen.
+- **S.39 → S.40:** Tisch und Arm kommen früher. Das erste Bild von S.39 und die Kordel sind unverändert.
+
+### Werkzeuge danach
+`pruefen.mjs` für alle geänderten Abschnitte ohne Fund (926 bis 945, 957 bis 978, 1002 bis 1022, 1020 bis 1045,4 s). Einmal meldete es einen Sprung bei 15:39,4 durch meine Änderung, der ist behoben.
+`pruefen.py`: 3 Sprünge (16:00,8 Hand, 17:06,7 Fahrt zum Griff, 17:09,3 Schritt), alle angesehen und harmlos. 0 harte Schnitte (vorher 1), Stillstand 1,4 % (vorher 3,2), Bewegung 0,56, Helligkeit 112.
+Freie Felder im Endbild: in 8 Stichproben ab 17:10,4 keine Figur und keine Schrift, nur Himmel, Hügel und Staub. Die Kamera steht dort ab etwa 17:10,8 still.
+Rechenzeit in 1080p unter Last: S.73 nah 256 ms je Bild (Ziel 250), Endbild 217 ms.
+
+Vorschau: `/tmp/claude-0/f117/kritik-G2/vorschau-G2.mp4` (halbe Größe, ab 15:28). Diff: `aenderungen.diff`, alte Dateien: `vorher/`, beide im selben Ordner.

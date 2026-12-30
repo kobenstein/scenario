@@ -51,11 +51,16 @@ export function festiveTable(ctx, top) {
     });
   }), -EDGE, top - 40, W + 2 * EDGE, 480);
 }
-/** The cake with the wax figures 3 and 8, (x, y) = middle of its foot, w = its width. up 0..1 = it rises */
-export function partyCake(ctx, x, y, w, t, up = 1) {
+/** The light around that cake. It lies behind the people at the table */
+export function cakeGlow(ctx, x, y, w, up = 1) {
   scaled(ctx, x, y, (w / 300) * Math.max(0.01, up), (c) => {
     halo(c, 0, -300, 560, P.g2, 0.6, { grain: 0.4 });
     halo(c, 0, -290, 250, P.g1, 0.6, { grain: 0.35 });
+  });
+}
+/** The cake with the wax figures 3 and 8, (x, y) = middle of its foot, w = its width. up 0..1 = it rises */
+export function partyCake(ctx, x, y, w, t, up = 1) {
+  scaled(ctx, x, y, (w / 300) * Math.max(0.01, up), (c) => {
     c.drawImage(art('a party cake', 400, 260, (q) => {
       q.translate(200, 200);
       form(q, (p) => p.ellipse(0, 4, 186, 18, 0, 0, 7), '#8a6a92', fade(0, -14, 0, 20, '#ffe6b0', 0.8));

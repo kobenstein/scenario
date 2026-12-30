@@ -5,6 +5,8 @@ import { rope } from './rope.mjs';
 import { body, fade, rim } from './signs.mjs';
 
 const LANE = spline([[-260, 830], [500, 640], [1250, 560], [2050, 590], [2900, 500], [3700, 470], [4400, 430]], 46);
+/** Two fibres right in front of the lens */
+const NEAR = [[...spline([[900, -160], [420, 40], [60, 250], [-160, 420]], 16), [-160, -160]], [...spline([[800, 1240], [1300, 1010], [1720, 860], [2300, 780], [2900, 900], [3500, 1240]], 28)]];
 export const ROPEWIDE = 400;
 /** The rope in the wide picture, before the camera pans. wave = x of the shake that runs along it, null = none */
 export const lane = (t, { taut, wave = null }) => LANE.map(([x, y]) => {
@@ -38,7 +40,22 @@ export function insideMuscle(ctx, t, { pan = 0, gold, taut, wave = null, light =
   if (light > 0) halo(ctx, 1980, 560, 900, '#ffcf7a', 0.75 * light, { grain: 0.4 });
   if (!bare) {
     const line = lane(t, { taut, wave });
-    rope(ctx, line, ROPEWIDE, { strands: 16, turns: 7.5, gold, taut: mix(0.2, 1, taut), count: 210, t, glow: 0.4 + 0.6 * taut });
+    if (pan < 2100) for (const [i, v] of [[0, -1], [4, 1], [1, -0.52], [3, 0.5], [2, 0]]) { // the belly of the muscle: five cords that lie apart when it is slack and swell together when it pulls
+      const own = line.filter(([x]) => x < 2260).map(([x, y]) => {
+        const belly = Math.exp(-(((x - 900) / 640) ** 2));
+        return [x, y + v * (96 + mix(96, 150, taut) * belly) + (1 - taut) * 34 * Math.sin(x / 260 + i * 2.3 + t * 0.5) * belly];
+      });
+      rope(ctx, own, mix(128, 176, taut), { strands: 9, turns: 4.6, gold: (k) => gold((i * 5 + Math.floor(k / 3)) % 16), taut: mix(0.55, 1, taut), count: 104, t: t + i, glow: 0.4 + 0.6 * taut });
+    }
+    if (pan > 0) { // outside it is one rope again, a sinew binds the cords
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(2070, -200, 4000, 1600);
+      ctx.clip();
+      rope(ctx, line, ROPEWIDE, { strands: 16, turns: 7.5, gold, taut: mix(0.2, 1, taut), count: 210, t, glow: 0.4 + 0.6 * taut });
+      ctx.restore();
+      for (let i = 0; i < 6; i++) { const x = 2010 + i * 27; const y = line.reduce((best, one) => (Math.abs(one[0] - x) < Math.abs(best[0] - x) ? one : best))[1]; lineOf(ctx, [[x + 14, y - 214], [x - 12, y - 110], [x - 16, y + 60], [x + 8, y + 214]], [[34, '#7a4a3c'], [26, '#e8d2ae'], [8, '#fffaf0']], { curved: true }); }
+    }
     if (wave !== null) { const [x, y] = line.reduce((best, one) => (Math.abs(one[0] - wave) < Math.abs(best[0] - wave) ? one : best)); halo(ctx, x, y, 420, '#ffcf6a', 0.95, { grain: 0.3 }); halo(ctx, x, y - 60, 190, '#fff4c8', 0.8, { grain: 0.2 }); } // the call
   }
   // the edge of the muscle, where the morning begins
@@ -49,7 +66,7 @@ export function insideMuscle(ctx, t, { pan = 0, gold, taut, wave = null, light =
     ctx.rect(1600, -160, 1100, 548);
     ctx.rect(1600, 786, 1100, 500);
     ctx.clip();
-    form(ctx, [[1600, -160], [2000, -160], [2000, 1240], [1600, 1240]], null, fade(2010, 0, 1640, 0, '#a8687c', 1));
+    ctx.save(); ctx.globalAlpha *= s2(clamp(pan / 420)); form(ctx, [[1600, -160], [2000, -160], [2000, 1240], [1600, 1240]], null, fade(2010, 0, 1640, 0, '#a8687c', 1)); ctx.restore();
     body(ctx, edge, '#a8687c', fade(2400, 500, 2040, 500, '#ffb98a', 0.9), rim((c) => edge.slice(1, 8).forEach((q) => c.lineTo(...q)), '#ffe3b0', 12, 0.8, { open: true }));
     ctx.restore();
   }
@@ -57,8 +74,8 @@ export function insideMuscle(ctx, t, { pan = 0, gold, taut, wave = null, light =
   if (pan < 2500) { // fibres right in front of the lens
     ctx.save();
     ctx.translate(-pan * 1.7, 0);
-    form(ctx, [[-160, -160], [900, -160], [420, 40], [60, 250], [-160, 420]], '#17123a', fade(700, 200, 200, -60, '#8a5078', 0.5));
-    form(ctx, [[1960, 1240], [800, 1240], [1300, 1010], [1720, 860], [2300, 760], [2900, 900], [3500, 1240]], '#17123a', fade(1200, 850, 1600, 1100, '#8a5078', 0.5));
+    form(ctx, NEAR[0], '#17123a', fade(700, 200, 200, -60, '#8a5078', 0.5));
+    form(ctx, NEAR[1], '#17123a', fade(1200, 850, 1600, 1100, '#8a5078', 0.5));
     ctx.restore();
   }
   motes(ctx, t, { x: 100, y: 100, w: 1700, h: 860 }, 30, '#ffdca8', 1.2);

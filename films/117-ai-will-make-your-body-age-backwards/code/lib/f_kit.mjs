@@ -1,7 +1,7 @@
 // Station F (6.16 to S.38), what several of its pictures use: painted rooms, a cone of light, small print, people with a voice of their own, an arm that goes where it is told.
-import { art, clamp, dress, form, H, halo, lin, limb, mix, mixHex, P, s2, type, W, widthOf } from '../../../../bausatz/index.mjs';
+import { art, canvas, clamp, dress, form, H, halo, lin, limb, memo, mix, mixHex, P, q4, s2, type, W, widthOf } from '../../../../bausatz/index.mjs';
 import { faded } from './e_kit.mjs';
-import { lay } from './g_kit.mjs';
+import { lay, on, shot } from './g_kit.mjs';
 import { body, fade } from './signs.mjs';
 
 export { between, blendOf, blot, boxPts, carry, chance, change, clipTo, cloud, cord, crownTree, dive, faded, frameOf, hills, holed, HOME, inAndOut, lay, lineOf, motes, near, on, paged, seamless, shot, shrink, smooth, softly, step, suitcase, TAU, through, tone, upTo, way } from './g_kit.mjs';
@@ -11,7 +11,9 @@ export { shotOf } from './d_kit.mjs';
 /** A ground for the whole page with 120 px to spare, painted once. draw works in px of the page */
 export const page = (ctx, key, draw) => ctx.drawImage(art(`f ${key}`, W + 240, H + 240, (c) => { c.translate(120, 120); draw(c); }, 1), -120, -120);
 /** Ground of a page() with its light at (x, y) */
-export const dusk = (c, x, y, reach, stops, options = {}) => lay(c, x, y, reach, stops, { seed: 301, ...options });
+/** The far half of every sky and wall is deeper than its stops say, so that the light has something to stand out from */
+const deeper = (stops) => stops.map(([at, colour]) => [at, at < 0.88 ? mixHex(colour, '#15103a', 0.6 * (1 - at / 0.88)) : colour]);
+export const dusk = (c, x, y, reach, stops, options = {}) => lay(c, x, y, reach * 0.86, deeper(stops), { seed: 301, ...options });
 /** When a phrase is said, seen from any shot: at(s, 'S.21', 'nursing') */
 export const at = (s, row, phrase, nth = 0) => s.T.G(phrase, nth, s.r(row) - 0.3);
 
@@ -77,4 +79,55 @@ export function reachArm(c, shoulder, hand, look, { w = 46, first = 150, second 
 export const lampLight = (ctx, x, y, r, a = 1, colour = '#e8953c') => { halo(ctx, x, y, r, colour, 0.75 * a, { grain: 0.4 }); halo(ctx, x, y, r * 0.42, P.g1, 0.8 * a, { grain: 0.3 }); };
 /** A picture that goes under in one tone, so that the next one can come up without two pictures lying over each other */
 export const sunk = (draw, amount, colour) => (c) => { draw(c); if (amount <= 0) return; c.save(); c.globalAlpha *= amount; c.fillStyle = colour; c.fillRect(-6000, -6000, 14000, 13000); c.restore(); };
+/**
+ * A picture that is only seen through an opening with a soft edge, so that it can take the place of the old one without a double exposure and without an empty page between them.
+ * way 'round' = a pool of light around (x, y) · 'tall' = a strip that opens to both sides of x · 'flat' = one that opens above and below y. r = how far it reaches, soft = share of r that fades
+ */
+export function opened(ctx, draw, { x, y, r, way = 'round', soft = 0.4 }) {
+  if (r <= 1) return;
+  const [picture, c] = memo('f opened', () => ({ pair: canvas() })).pair;
+  c.reset();
+  c.setTransform(ctx.getTransform());
+  c.save();
+  draw(c);
+  c.restore();
+  const image = way === 'round' ? c.createRadialGradient(x, y, 0, x, y, r) : way === 'tall' ? c.createLinearGradient(x - r, 0, x + r, 0) : c.createLinearGradient(0, y - r, 0, y + r);
+  for (let i = 0; i <= 8; i++) {
+    const a = `rgba(0,0,0,${s2(i / 8)})`; // from the edge inwards
+    const at = (soft * i) / 8;
+    if (way === 'round') image.addColorStop(1 - at, a);
+    else { image.addColorStop(at / 2, a); image.addColorStop(1 - at / 2, a); }
+  }
+  c.globalCompositeOperation = 'destination-in';
+  c.fillStyle = image;
+  c.fillRect(-3000, -3000, 8000, 8000);
+  ctx.save();
+  ctx.resetTransform();
+  ctx.drawImage(picture, 0, 0);
+  ctx.restore();
+}
+const REACH = { round: 2300, tall: 2300, flat: 1500 };
+/**
+ * One thing goes from its place in the old picture to its place in the new one and brings the new picture with it: around it the new one opens while the old one lies in half light.
+ * from, to = [x, y, size] · draw(ctx, x, y, size, u) · way as in opened() · open = [from, to] in u · dim = how dark the old one gets · keep = how much less than the thing the pictures grow
+ */
+export function bring(ctx, u, before, after, { from, to, draw, way = 'round', open = [0.1, 0.84], dim = 0.5, colour = '#1c1748', keep = 0.35, land = [0.1, 0.9], ease = q4 }) {
+  if (u <= 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const e = ease(u);
+  const size = Math.exp(mix(Math.log(from[2]), Math.log(to[2]), e));
+  const [x, y] = [mix(from[0], to[0], e), mix(from[1], to[1], e)];
+  const grown = (own) => Math.exp(Math.log(size / own) * (1 - keep));
+  const wide = lin(...open, u);
+  if (wide < 1) sunk((c) => shot(c, on(from[0], from[1], Math.max(grown(from[2]), coverOf(from, x, y)), x, y), before), dim * s2(lin(0, 0.4, u)), colour)(ctx);
+  const r = REACH[way] * wide ** 1.9;
+  const s = Math.max(size / to[2], coverOf(to, x, y, way === 'flat' ? W : r, way === 'tall' ? H : r)); // the thing in the new picture lies exactly under the one that travels
+  const next = (c) => shot(c, on(to[0], to[1], s, x, y), after);
+  if (wide >= 1) next(ctx);
+  else opened(ctx, next, { x, y, r, way, soft: 0.45 });
+  faded(ctx, (land[0] ? s2(lin(0, land[0], u)) : 1) * (1 - s2(lin(land[1], 1, u))), (c) => draw(c, x, y, mix(size, s * to[2], s2(lin(0, 0.3, u))), u));
+  return undefined;
+}
+/** The smallest size at which a picture hung at (x, y) by its point still covers the page, or as much of it as lies within rx and ry of that point, with the 118 px that every page() has to spare */
+const coverOf = ([px, py], x, y, rx = W, ry = H) => Math.max(Math.min(x, rx) / (px + 118), Math.min(y, ry) / (py + 118), Math.min(W - x, rx) / (W + 118 - px), Math.min(H - y, ry) / (H + 118 - py));
 export const pop = (from, dur, t) => s2(lin(from, from + dur, t));

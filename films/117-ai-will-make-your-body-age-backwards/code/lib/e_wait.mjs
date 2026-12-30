@@ -1,5 +1,5 @@
 // 6.01 to 6.03: the candle under the spirit level, the waiting room whose walls close from twenty chairs to two, and the man in its door.
-import { art, circlePts, clamp, dress, form, halo, H, memo, mix, P, personF, plate, prng, type, W } from '../../../../bausatz/index.mjs';
+import { art, circlePts, clamp, dress, form, halo, H, limb, memo, mix, P, personF, plate, prng, type, W } from '../../../../bausatz/index.mjs';
 import { aim, board, hand, makeThing, POSE, space } from '../../../../bausatz/hands.mjs';
 import { dog, MATT } from './e_dog.mjs';
 import { faded, lineOf, near, smooth } from './e_kit.mjs';
@@ -122,8 +122,12 @@ export function manInDoor(ctx, t, { open, come, wind = 1 }) {
   ctx.drawImage(outdoors(), -120, -120);
   for (const [px, h, bend] of [[720, 420, 70], [1230, 520, 84]]) { // young trees bend in the wind
     const sway = (bend + 16 * Math.sin(t * 5 + px)) * wind;
-    lineOf(ctx, [[px, 880], [px - sway * 0.25, 880 - h * 0.5], [px - sway, 880 - h]], [[13, '#7a5a7c']], { curved: true });
-    for (let i = 0; i < 9; i++) { const [a, b] = [i / 9, (i * 0.37) % 1]; body(ctx, (q) => q.ellipse(px - sway * (0.5 + 0.7 * a) - 46 * b, 880 - h * (0.55 + 0.5 * a), 48, 27, 0.35, 0, 7), i % 2 ? '#d98a6a' : '#e9ae6c', fade(px + 40, 880 - h, px - 90, 880 - h * 0.6, '#fff0c4', 0.6)); }
+    const at = (a) => [px - sway * a * a * 1.1, 886 - h * 0.86 * a];
+    body(ctx, limb([at(0), at(0.35), at(0.62), at(0.86)], [15, 12, 9, 5], 20), '#5a3f6c', fade(px + 16, 0, px - 20, 0, '#e8a888', 0.6));
+    for (const [a, dx, r] of [[0.58, 74, 62], [0.66, -58, 66], [0.8, 66, 70], [0.86, -40, 76], [1, 18, 74]]) { // one round crown that leans away from the wind
+      const [cx, cy] = [at(a)[0] + dx - 10 * Math.sin(t * 6 + a * 9) * wind, at(a)[1]];
+      body(ctx, (q) => q.ellipse(cx, cy, r * 1.12, r * 0.92, 0.25, 0, 7), a > 0.75 ? '#d98a5c' : '#b8626a', fade(cx + r, cy - r, cx - r * 0.5, cy + r * 0.5, '#ffdf9c', 0.75), fade(cx - r, cy + r, cx + r * 0.1, cy, '#6a3a6c', 0.5));
+    }
   }
   const h = mix(700, 800, come);
   const y = mix(925, 985, come);

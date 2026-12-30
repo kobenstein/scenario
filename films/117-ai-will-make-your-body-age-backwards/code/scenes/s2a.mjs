@@ -2,7 +2,7 @@
 import { bk, c3i, clamp, form, H, halo, kf, limb, lin, mix, mixHex, P, personT, q4, s2, scaled, spoken, type, W, words } from '../../../../bausatz/index.mjs';
 import { amberRiver, DRIFT, drop, FIELD, fieldNight, HALL_FLOOR, lampHall, letter, openLetter, RISERS, TOWER_TUBE, towerTube, tubeField, tubeNight } from '../lib/a_blood.mjs';
 import { laid } from '../lib/a_night.mjs';
-import { cardTable, court, dayMeadow, DOCTOR, emptyHook, envelope, giantBack, handleOf, labHill, nightStreet, officeRoom, pairPerson, slotBack, theGavel, vault, WINDOW } from '../lib/a_places.mjs';
+import { cardTable, court, dayMeadow, DOCTOR, emptyHook, envelope, giantBack, handleOf, labHill, missingLamp, nightStreet, officeRoom, pairPerson, slotBack, theGavel, vault } from '../lib/a_places.mjs';
 import { armOf, chandelier, chandelierPlaces, doubleCandle, organ, ORGANS } from '../lib/chandelier.mjs';
 import { joins } from '../lib/joins.mjs';
 import { fade, flame, hoop, rim, you } from '../lib/signs.mjs';
@@ -299,7 +299,7 @@ function flipCard(ctx, t, s) {
 const PAIR = [[610, 0], [1310, 1]];
 const STANDS = 560; // where their feet are
 const LONG = 330; // length of a shadow in px
-const meadowPush = (t, s) => 1 + 0.06 * lin(s.a - 0.5, s.b + 0.5, t);
+const meadowPush = (t, s) => 1 + 0.11 * lin(s.a - 0.5, s.b + 0.5, t);
 /** Day. Two people of the same size before a low sun, behind each lies a shadow: how likely it was to die during the study. One has a young brain and young defences, and the shadow is less than half */
 function meadow(ctx, t, s, { people = true, first = 1 } = {}) {
   const [brain, immune, less] = [s.w('brain'), s.w('immune'), s.w('less than half')];
@@ -351,7 +351,6 @@ function gavelStop(ctx, t, s, { gavel = true, letterIn = true, candleIn = true }
   const env = envelopeAt(t, s);
   if (letterIn && env.come > 0) {
     ctx.save();
-    ctx.globalAlpha *= lin(0, 0.12, env.come);
     ctx.translate(env.x, env.y);
     ctx.transform(1, 0, -0.18, 0.62, 0, 0);
     envelope(ctx, ENVELOPE, { write: lin(address - 0.1, address + 0.75, t) });
@@ -370,7 +369,7 @@ function twoFlames(ctx, t, s, shock = 0) {
 const ENVELOPE = 620; // its width
 const envelopeAt = (t, s) => {
   const come = s2(lin(s.w('address') - 0.5, s.w('address') + 0.02, t));
-  return { come, x: mix(1500, 912, come), y: mix(960, 826, come) };
+  return { come, x: mix(1760, 912, come), y: mix(1260, 826, come) };
 };
 
 // ── 2.14 ──
@@ -401,23 +400,32 @@ function backWithSlot(ctx, t, s, { post = null, dark = 0 } = {}) {
 
 // ── 2.15 ──
 const roomPush = (t, s) => 1 + 0.08 * lin(s.a - 0.5, s.b + 0.6, t);
-/** The doctor's room in the evening. On the ceiling only an empty hook. Through the window, far away on the hill, the laboratory where the chandelier shines */
-function practice(ctx, t, s, { room = 1 } = {}) {
-  const [labs, office] = [s.w('research labs'), s.w("doctor's office")];
+const NEAR = { x: 1405, y: 338, zoom: 2.7 }; // right in front of the window: it is wider than the picture
+/** Camera: first it stands before the laboratory on the hill, on "not in" it draws back through the window into the room */
+function officeCamera(t, s) {
+  const back = q4(lin(s.w('not in') - 0.72, s.w('not in') + 0.5, t));
   const push = roomPush(t, s);
-  scaled(ctx, 1240, 420, push, (c) => {
-    c.translate(-1240, -420);
-    labHill(c, t, 0.55 + 0.45 * s2(lin(labs - 0.3, labs + 0.5, t)));
-    c.save();
-    c.globalAlpha *= room;
-    officeRoom(c, 0.5 + 0.5 * s2(lin(office - 0.3, office + 0.4, t)));
-    const swing = 0.16 * Math.sin((t - office) * 3.2) * Math.exp(-Math.max(0, t - office) * 0.6) * lin(office - 0.2, office, t);
-    emptyHook(c, 580, 92, 214, swing);
-    const up = s2(lin(office - 0.5, office + 0.1, t));
-    const nod = mix(0.1, 0.95, up);
-    you(c, 330, 902, 520, { t, age: 60, yaw: mix(0.9, 0.7, up), stoop: 0.14, nod, look: 0.2 * (1 - up), arms: 'down', l: 0.1, r: 1, top: 0.7, shade: 0.75, dark: 0.15 });
-    personT(c, 800, 902, 548, { t, u: 0.34, look: DOCTOR, hair: 'bun', nod, flip: true, l: 0.2, r: 1, shade: 0.6 });
-    c.restore();
+  const close = NEAR.zoom * (1 + 0.07 * lin(s.a - 0.5, s.w('not in') - 0.3, t));
+  const zoom = Math.exp(mix(Math.log(close), Math.log(push), back));
+  const share = (1 / zoom - 1 / push) / (1 / close - 1 / push); // so that every edge runs straight outwards
+  return { zoom, back, x: mix(1240 + (960 - 1240) / push, NEAR.x, share), y: mix(420 + (540 - 420) / push, NEAR.y, share) };
+}
+/** Far away on the hill the laboratory, where the chandelier shines. Then the doctor's room in the evening: on the ceiling only an empty hook, both of you look up to where it is missing */
+function practice(ctx, t, s) {
+  const [labs, not, office] = [s.w('research labs'), s.w('not in'), s.w("doctor's office")];
+  const cam = officeCamera(t, s);
+  scaled(ctx, 960, 540, cam.zoom, (c) => {
+    c.translate(-cam.x, -cam.y);
+    labHill(c, t, 0.6 + 0.4 * s2(lin(labs - 0.3, labs + 0.4, t)), s2(lin(1.25, 1.9, cam.zoom)));
+    if (cam.zoom > 2.66) return;
+    officeRoom(c, 0, { evening: true });
+    const swing = 0.16 * Math.sin((t - not) * 3.2) * Math.exp(-Math.max(0, t - not) * 0.6) * lin(not - 0.2, not, t);
+    missingLamp(c, 602, 424, 178, 306, 0.85 * s2(lin(not + 0.22, not + 0.62, t)) * (0.86 + 0.14 * Math.sin(t * 5)));
+    emptyHook(c, 602, 92, 214, swing);
+    const up = s2(lin(office - 0.45, office + 0.1, t));
+    const nod = mix(0.1, 1, up);
+    you(c, 336, 902, 520, { t, age: 60, yaw: mix(0.9, 0.7, up), stoop: 0.14 - 0.1 * up, nod, look: 0.2 * (1 - up), arms: 'down', l: 0.1, r: 1, top: 0.7, shade: 0.75, dark: 0.15 });
+    personT(c, 890, 902, 548, { t, u: 0.34, side: -1, look: DOCTOR, hair: 'bun', nod, l: 0.35, r: 0.9, shade: 0.6 });
   });
 }
 
@@ -516,17 +524,39 @@ function ringToFive(ctx, u, before, after, t, s) {
   });
   if (u < 0.3) spit(ctx, t, s, hiss * (1 - lin(0, 0.3, u)));
 }
-/** The long shadow gets up from the grass and is the handle of a gavel. Night falls */
+/** The long shadow gets up from the grass and is the handle of a gavel. The camera goes up with it: the meadow with its two people sinks away below, the dark hall comes down from above */
 function shadowToHandle(ctx, u, before, after, t, s) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const next = shotOf(s, '2.12', '2.13');
-  const night = s2(lin(0.12, 0.6, u));
-  meadow(ctx, t, s, { first: 1 - s2(lin(0, 0.12, u)) });
-  ctx.save();
-  ctx.globalAlpha *= night;
-  gavelStop(ctx, t, next, { gavel: false });
-  ctx.restore();
+  const up = q4(lin(0.08, 0.92, u));
+  const seam = H * up;
+  if (up < 1) {
+    ctx.save();
+    ctx.translate(0, seam);
+    meadow(ctx, t, s, { first: 1 - s2(lin(0, 0.12, u)) });
+    ctx.restore();
+    ctx.fillStyle = `rgba(5,22,39,${0.86 * s2(lin(0.14, 0.55, u))})`; // night falls on it
+    ctx.fillRect(-10, -10, W + 20, H + 20);
+  }
+  if (up > 0) {
+    ctx.save();
+    ctx.translate(0, seam - H);
+    ctx.beginPath();
+    ctx.rect(-10, -80, W + 20, H + 80);
+    ctx.clip();
+    gavelStop(ctx, t, next, { gavel: false });
+    ctx.restore();
+    const soft = 300 * Math.min(1, 6 * up, 6 * (1 - up)); // no edge between them
+    if (soft > 1) {
+      const g = ctx.createLinearGradient(0, seam - soft, 0, seam + soft);
+      g.addColorStop(0, 'rgba(5,22,39,0)');
+      g.addColorStop(0.5, 'rgba(5,22,39,1)');
+      g.addColorStop(1, 'rgba(5,22,39,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(-10, seam - soft, W + 20, 2 * soft);
+    }
+  }
   const go = q4(lin(0, 0.86, u));
   const [bx, by] = [BLOW.x, hangAt(t, next.w("isn't"))];
   const from = [[606, 562], [572, 860]].map(([x, y]) => [960 + (x - 960) * meadowPush(t, s), 500 + (y - 500) * meadowPush(t, s)]);
@@ -563,39 +593,25 @@ function letterTurns(ctx, u, before, after, t, s) {
   const candle = 1 - lin(0.04, 0.34, u);
   if (candle > 0) { ctx.save(); ctx.globalAlpha *= candle; twoFlames(ctx, t, s); ctx.restore(); }
 }
-/** The bright slot grows wide and is the window, the light in it the laboratory on the hill */
+/** The camera goes through the bright slot. The back grows past us at the edges, and what shines in there is the laboratory on the hill */
 function slotToWindow(ctx, u, before, after, t, s) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
-  const next = shotOf(s, '2.15');
-  const go = q4(lin(0, 0.9, u));
-  backWithSlot(ctx, t, s, { dark: s2(lin(0.02, 0.4, u)) });
-  const push = roomPush(t, next);
-  const goal = [1240 + (WINDOW.x - 1240) * push, 420 + (WINDOW.y - 420) * push, WINDOW.w * push, WINDOW.h * push];
-  // the room comes up around the place of its window, there the growing slot is the only one until it has arrived
-  const [gx, gy, gw, gh] = [goal[0] - 26, goal[1] - 26, goal[2] + 52, goal[3] + 60];
-  for (const [inside, shown] of [[false, s2(lin(0.34, 0.76, u))], [true, s2(lin(0.5, 0.66, u))]]) {
-    if (shown <= 0) continue;
-    ctx.save();
-    ctx.beginPath();
-    if (!inside) ctx.rect(-10, -10, W + 20, H + 20);
-    ctx.rect(gx, gy, gw, gh);
-    ctx.clip('evenodd');
-    ctx.globalAlpha *= shown;
-    after(ctx);
-    ctx.restore();
-  }
-  const box = [SLOT.x - SLOT.w / 2, SLOT.y - SLOT.h / 2, SLOT.w, SLOT.h].map((v, i) => mix(v, goal[i], go));
-  const frame = 1 - s2(lin(0.72, 1, u));
-  if (u < 0.12) form(ctx, (c) => c.rect(...box), P.g1, fade(box[0] + box[2], 0, box[0] + box[2] * 0.3, 0, P.g2, 0.8)); // the slot stays bright while the hill comes up in it
+  const go = 0.45 * q4(lin(0, 0.86, u)) + 0.55 * s2(lin(0.04, 0.92, u)) ** 1.6;
+  const box = [SLOT.x - SLOT.w / 2, SLOT.y - SLOT.h / 2, SLOT.w, SLOT.h].map((v, i) => mix(v, [-70, -60, W + 140, H + 120][i], go));
+  const grown = box[3] / SLOT.h;
+  scaled(ctx, box[0] + box[2] / 2, box[1] + box[3] / 2, grown, (c) => { c.translate(-SLOT.x, -SLOT.y); backWithSlot(c, t, s); });
+  const wood = 20 * grown ** 0.8;
   ctx.save();
-  ctx.globalAlpha *= lin(0, 0.08, u) * frame;
-  form(ctx, (c) => { c.rect(box[0] - 20, box[1] - 20, box[2] + 40, box[3] + 40); }, mixHex('#8a5a2c', '#0c2a40', Math.round(go * 10) / 10));
+  ctx.globalAlpha *= lin(0, 0.08, u);
+  form(ctx, (c) => c.roundRect(box[0] - wood, box[1] - wood, box[2] + 2 * wood, box[3] + 2 * wood, 16 * grown ** 0.7), '#8a5a2c', fade(box[0] + box[2] + wood, 0, box[0] + box[2] * 0.2, 0, '#3a1c24', 0.5));
+  ctx.restore();
+  ctx.save();
   ctx.beginPath();
   ctx.rect(...box);
   ctx.clip();
-  scaled(ctx, 1240, 420, push, (c) => { c.translate(-1240, -420); labHill(c, t, 0.55); });
-  const glare = 1 - s2(lin(0.1, 0.6, u));
+  after(ctx);
+  const glare = 1 - s2(lin(0.12, 0.62, u));
   if (glare > 0) { ctx.globalAlpha *= glare; form(ctx, (c) => c.rect(...box), P.g1, fade(box[0] + box[2], 0, box[0] + box[2] * 0.3, 0, P.g2, 0.8)); }
   ctx.restore();
 }

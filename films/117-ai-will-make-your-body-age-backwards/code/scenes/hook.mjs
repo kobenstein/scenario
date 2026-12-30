@@ -1030,7 +1030,7 @@ function labType(ctx, t, s, view) {
   const look = { size: 162, font: 'serif', color: mixHex(P.g1, '#141a55', Math.round(day * 12) / 12), gap: 0.2 };
   words(ctx, t, said(['About', 'thirty']), 112, y, look);
   words(ctx, t, said(['years', 'younger']), 112, y + 152, look);
-  type(ctx, 'HUMAN SKIN CELLS IN A DISH · eLIFE 2022', 119, y + 222, { size: 27, font: 'sans', weight: 700, sp: 2.4, color: '#4a2146', a: s2(lin(s.w('younger') + 0.12, s.w('younger') + 0.34, t)) });
+  type(ctx, 'HUMAN SKIN CELLS IN A DISH · eLIFE 2022', 119, y + 230, { size: 27, font: 'sans', weight: 700, sp: 2.4, color: mixHex(P.g1, '#4a2146', Math.round(day * 12) / 12), a: s2(lin(s.w('thirty') - 0.05, s.w('thirty') + 0.2, t)) }); // already with "thirty", so that there is time to read it
 }
 /** The spot that is still read lifts off the page and is the light in a dish. The table comes up, a hand sets it down hard */
 function spotToDish(ctx, u, before, after, t, s) {
@@ -1803,7 +1803,7 @@ function cakeToHouses(ctx, u, before, after, t, s) {
     const [x, y, half, tall] = TOWER[i];
     const [hx, hy, w] = leftHouse(i, t, next);
     const layer = [...page([x, y]), half * big, tall * big].map((v, k) => mix(v, [hx, hy + HOUSE_FOOT * w, w / 2, (houseTall(i) + HOUSE_FOOT) * w][k], go));
-    const built = s2(lin(0.34, 0.74, u));
+    const built = s2(lin(0.46, 0.64, u));
     if (built < 1) cakeLayer(ctx, layer, i, 1, 0.2 * (1 - go));
     if (built > 0) {
       const wide = 2 * layer[2];

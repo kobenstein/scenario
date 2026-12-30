@@ -188,7 +188,7 @@ export const CLOCK = { x: 838, y: 742, h: 330 };
 export const SITS = { x: 1190, y: 812, size: 290 };
 export const RUNS = { x: WHEEL.x + 4, y: WHEEL.y + WHEEL.r - 22, size: 150 };
 /** cam · mess, home, glove, gold as for the page · sitting, running = options of labMouse for her on the page (with x, y, size) and in the wheel · spin = turn of the wheel in radians · age of the clock · scan 0..1 = the hoop goes over her from right to left, null = none */
-export function mouseRoom(ctx, t, { cam, mess = 0, home = 0, glove = null, gold = 0, sitting = null, running = null, spin = 0, age = 30, scan = null }) {
+export function mouseRoom(ctx, t, { cam, mess = 0, home = 0, glove = null, gold = 0, sitting = null, running = null, spin = 0, age = 30, scan = null, band = 1, floor = null, front = null }) {
   shot(ctx, cam, (c) => {
     ground(c, 'b mouse room', (x, y) => clamp(0.3 + 0.55 * near(x, y, 1350, 330, 760) + 0.16 * near(x, y, 420, 480, 420)), [[0, '#6a4a92'], [0.35, '#b0709c'], [0.65, '#eaa090'], [1, '#ffdca8']]);
     c.drawImage(art('b mouse light', 900, 700, (q) => { // the light of a window on the wall
@@ -196,6 +196,7 @@ export function mouseRoom(ctx, t, { cam, mess = 0, home = 0, glove = null, gold 
     }), 1060, 20, 900, 700);
     form(c, box(-260, 640, W + 520, 700), '#a8628c', fade(0, 640, 0, 860, '#eaa08c', 0.65), fade(0, 1200, 0, 900, '#5a3a86', 0.7));
     page(c, t, { mess, home, gold });
+    floor?.(c); // for the way into this picture: what lies on the floor …
     wheel(c, spin, true);
     if (running) {
       labMouse(c, RUNS.x, RUNS.y, RUNS.size, { t, ...running });
@@ -203,13 +204,14 @@ export function mouseRoom(ctx, t, { cam, mess = 0, home = 0, glove = null, gold 
     }
     wheel(c, spin, false);
     form(c, (q) => q.ellipse(CLOCK.x, CLOCK.y + 6, 110, 17, 0, 0, 7), 'rgba(90,40,90,.4)');
-    candle(c, CLOCK.x, CLOCK.y, CLOCK.h, { t, age, band: 1, side: 1, gap: 0.12, mark: age, run: clamp((age - 28) / 40), wide: 0.34, flameSize: 0.24 });
+    candle(c, CLOCK.x, CLOCK.y, CLOCK.h, { t, age, band, side: 1, gap: 0.12, mark: age, run: clamp((age - 28) / 40), wide: 0.34, flameSize: 0.24 });
     if (sitting) {
       const { x, y, size } = sitting;
       form(c, (q) => q.ellipse(x - 0.03 * size, y + 4, 1.38 * size, 0.09 * size, 0, 0, 7), 'rgba(120,56,80,.4)');
       labMouse(c, x, y, size, { t, ...sitting });
     }
     if (glove !== null) gloves(c, glove);
+    front?.(c); // … and what is still in front of everything
   });
 }
 function scanner(c, t, u, { x, y, size }) {

@@ -1,12 +1,13 @@
 // Station E, second part, 11:48 to 12:43, rows 6.01 to 6.15: a measure you can trust, twenty years against two, and the man who put nine tests to the test.
-import { between, carry, change, faded, inAndOut, lineOf, on, shot, through, way } from '../lib/e_kit.mjs';
+import { filmed } from '../lib/e_camera.mjs';
+import { between, carry, change, faded, inAndOut, lineOf, on, shot, swept, through, way } from '../lib/e_kit.mjs';
 import { doorLeaves, CHAIRS, chairX, GAP, levelAtCandle, manInDoor, NARROW, waitingRoom, walls, wallWords } from '../lib/e_wait.mjs';
-import { hanging, hisDrop, HISHAND, KIT, kitOnMat, nineLetters, onTheBed, SCREEN, TIP } from '../lib/e_test.mjs';
+import { hanging, hisDrop, HISTIP, KIT, kitOnMat, nineLetters, onTheBed, SCREEN, TIP } from '../lib/e_test.mjs';
 import { labWall, LEFTBOX, promiseBox, STALL, stall, TILTED } from '../lib/e_lab.mjs';
 import { FRAME, nineShadows } from '../lib/e_nine.mjs';
 import { joins } from '../lib/joins.mjs';
 import { body, fade } from '../lib/signs.mjs';
-import { bk, clamp, halo, lin, mix, mixHex, morph, openInto, q4, s2, W, xo } from '../../../../bausatz/index.mjs';
+import { bk, clamp, halo, lin, mix, mixHex, morph, openInto, q4, s2, W, xo, zoomTo } from '../../../../bausatz/index.mjs';
 
 // ── 6.01 · the same candle, sober ──
 const levelShot = (ctx, t, s) => {
@@ -19,7 +20,7 @@ const BAND = { x: 1228, y: 740, long: 1000, high: 188 };
 const SEATS = { x: 960, y: 648, long: CHAIRS * 92, high: 224 };
 /** The band of the candle lies down and gets as long as the row of chairs */
 const bandToChairs = between((ctx, u, before, after) => {
-  change(ctx, u, before, after, 0.3, 0.6);
+  change(ctx, u, before, after, 0.24, 0.72);
   const e = q4(lin(0, 0.86, u));
   const [long, high] = [mix(BAND.long, SEATS.long, e), mix(BAND.high, SEATS.high, e)];
   faded(ctx, inAndOut(u, 0.08, 0.76), (c) => {
@@ -97,7 +98,7 @@ const doorToBooks = between((ctx, u, before, after) => {
 });
 /** Fifteen of the spines jump out of their rows and are boxes on the stall */
 const booksToBoxes = between((ctx, u, before, after) => {
-  change(ctx, u, before, after, 0.34, 0.6);
+  change(ctx, u, before, after, 0.24, 0.72);
   for (let row = 0; row < 3; row++) for (let i = 2; i < 7; i++) {
     const e = q4(lin(0.03 * (i - 2) + 0.03 * row, 0.74 + 0.02 * i, u));
     const [bx, low] = [330 + i * 210 + 40 * row, [448, 680, 912][row]];
@@ -131,28 +132,26 @@ const boxToKit = (ctx, u, before, after) => carry(ctx, u, before, after, {
 const kitShot = (ctx, t, s) => {
   const [order, blunt, statistically, meaningless] = [s.w('order online'), s.w('blunt'), s.w('statistically'), s.w('meaningless')];
   const end = s.r('6.09');
+  const folds = 1 - s2(lin(end - 0.66, end - 0.36, t)); // the words go before the lid leaves the box
   const lift = 0.05 * s2(lin(order, order + 0.4, t)) + 0.95 * q4(lin(blunt - 0.25, statistically - 0.1, t));
   const cam = on(KIT.x, 400, 1 + 0.045 * lin(s.a + 0.8, blunt, t) - 0.045 * s2(lin(blunt - 0.2, statistically, t)) + 0.04 * lin(statistically, end + 0.5, t), KIT.x, 400);
-  shot(ctx, cam, (c) => kitOnMat(c, t, { lift, label: s2(lin(s.a + 0.62, s.a + 0.9, t)), hands: xo(lin(s.a + 0.5, s.a + 1.1, t)), verdict: 0.5 * s2(lin(statistically - 0.05, statistically + 0.35, t)) + 0.5 * s2(lin(meaningless - 0.05, meaningless + 0.3, t)), name: s2(lin(meaningless + 0.45, meaningless + 0.8, t)), snout: xo(lin(statistically + 0.2, statistically + 1.3, t)) }));
+  shot(ctx, cam, (c) => kitOnMat(c, t, { lift, label: s2(lin(s.a + 0.62, s.a + 0.9, t)), hands: xo(lin(s.a + 0.5, s.a + 1.1, t)), off: s2(lin(end - 0.36, end - 0.2, t)), words: folds, verdict: 0.5 * s2(lin(statistically - 0.05, statistically + 0.35, t)) + 0.5 * s2(lin(meaningless - 0.05, meaningless + 0.3, t)), name: folds * s2(lin(meaningless + 0.2, meaningless + 0.5, t)), snout: xo(lin(statistically + 0.2, statistically + 1.3, t)) }));
 };
 const COVER = [[330, 690], [730, 690], [730, 850], [320, 850]]; // the part of the cover left of him
 /** The lid folds over and is the cover of his bed */
 const lidToBed = between((ctx, u, before, after) => {
-  change(ctx, u, before, after, 0.12, 0.45);
+  change(ctx, u, before, after, 0.12, 0.62);
   const e = q4(lin(0, 0.88, u));
   const lid = [[KIT.x - 540, KIT.y - KIT.h], [KIT.x + 540, KIT.y - KIT.h], [KIT.x + 540, KIT.y], [KIT.x - 540, KIT.y]];
   const now = morph(lid, COVER, e).map(([x, y], i) => [x + (i < 2 ? 60 : 0) * Math.sin(Math.PI * e), y - (i < 2 ? 130 : 20) * Math.sin(Math.PI * e)]);
   const tone = mixHex('#fbeed6', '#8a5a9c', Math.round(s2(lin(0.25, 0.75, u)) * 10) / 10);
-  faded(ctx, inAndOut(u, 0.1, 0.84) * 0.98, (c) => body(c, now, tone, fade(now[1][0], now[1][1], now[3][0] + 200, now[3][1], '#ffe6cc', 0.75)));
+  faded(ctx, inAndOut(u, 0.1, 0.84), (c) => body(c, now, tone, fade(now[1][0], now[1][1], now[3][0] + 200, now[3][1], '#ffe6cc', 0.75)));
 });
 
-// ── 6.09, 6.10 · his own blood ──
-const bedShot = (ctx, t, s) => shot(ctx, on(HISHAND[0], HISHAND[1], 1 + 0.06 * lin(s.a + 0.6, s.b + 0.3, t), HISHAND[0], HISHAND[1]), (c) => onTheBed(c, t, { roll: s2(lin(s.a + 0.3, s.b - 0.1, t)), cover: s2(lin(s.a + 0.42, s.a + 0.62, t)) }));
-/** Closer and closer to his hand, in its light */
-const handToDrop = (ctx, u, before, after) => carry(ctx, u, before, after, {
-  from: [HISHAND[0], HISHAND[1], 60], to: [TIP[0], TIP[1], 340], fade: [0.35, 0.68], keep: 0.62, land: [0.45, 0.6],
-  draw: (c, x, y, r) => halo(c, x, y, r * 2.4, '#ffe9bc', 0.85, { grain: 0.3 }),
-});
+// ── 6.09, 6.10 · his own blood, one take: from the edge of his bed right up to his fingertip ──
+const NEARER = 2.5;
+/** share 0..1 = how close the camera is to his hand */
+const bedCam = (share, slow = 0) => zoomTo(on(HISTIP[0], 560, 1 + 0.05 * slow, HISTIP[0], 560), on(HISTIP[0], HISTIP[1], NEARER, ...TIP), share);
 const REST = [754, 520, 50]; // where the one drop hangs before it is nine
 /** The drop from its first bead to the middle of the next picture. go = second it lets go */
 const dropAt = (t, go, grow) => {
@@ -162,12 +161,14 @@ const dropAt = (t, go, grow) => {
   return [mix(from[0], REST[0], s2(e)), mix(from[1], REST[1], e ** 1.7) + swing, mix(from[2], REST[2], s2(e))];
 };
 const letGo = (s) => s.r('6.11') - 0.2;
-const dropShot = (ctx, t, s) => {
+const bedShot = (ctx, t, s) => {
   const [tested, himself, go] = [s.w('tested'), s.w('himself'), letGo(s)];
-  const grow = 0.42 * xo(lin(tested, tested + 0.5, t)) + 0.58 * s2(lin(himself - 0.15, go - 0.05, t)) + 0.03 * Math.sin(t * 6);
-  hisDrop(ctx, t, { grow, up: 960 * q4(lin(go + 0.02, go + 0.85, t)), at: dropAt(t, go, grow) });
+  const close = q4(lin(s.r('6.10') - 0.62, tested + 0.35, t));
+  const grow = 0.42 * xo(lin(tested + 0.05, tested + 0.55, t)) + 0.58 * s2(lin(himself - 0.15, go - 0.05, t)) + 0.03 * Math.sin(t * 6);
+  shot(ctx, bedCam(close, lin(s.a + 0.5, s.a + 2, t)), (c) => onTheBed(c, t, { roll: s2(lin(s.a + 0.2, s.a + 1.15, t)), cover: s2(lin(s.a + 0.42, s.a + 0.62, t)), out: s2(lin(s.a + 0.75, s.a + 1.35, t)), close }));
+  hisDrop(ctx, t, { grow: grow * s2(lin(tested, tested + 0.15, t)), at: dropAt(t, go, grow) });
 };
-const dropFalls = between((ctx, u, before, after) => change(ctx, u, before, after, 0.3, 0.8));
+const dropFalls = between((ctx, u, before, after) => change(ctx, u, before, after, 0.2, 0.8));
 
 // ── 6.11 · nine tubes, nine letters, one mailbox ──
 const lettersShot = (ctx, t, s) => {
@@ -186,15 +187,14 @@ const shadowsShot = (ctx, t, s) => {
   shot(ctx, on(960, 860, 1 + 0.02 * lin(spread, s.b + 0.5, t), 960, 860), (c) => nineShadows(c, t, { sun: lin(day - 0.15, spread + 0.75, t), cast, count: (i) => bk(lin(0, 0.24, t - (day + 0.5 + 0.125 * i))), span: q4(lin(almost - 0.3, almost + 0.55, t)), said: s2(lin(almost, years - 0.3, t)), pane: 1 - s2(lin(s.a + 0.5, day, t)) }));
 };
 
-export default () => [
-  { id: '6.01', draw: levelShot, out: way(bandToChairs, 0.4, 1.2) },
+export default () => filmed([
+  { id: '6.01', draw: levelShot, out: way(swept(bandToChairs, 0.24, 0.72, { angle: 0 }), 0.4, 1.2) },
   { id: '6.02', draw: roomShot, out: way(gapToDoor, 0.5, 1) },
   { id: '6.03', draw: doorShot, out: way(doorToBooks, 0.35, 1.2) },
-  { id: '6.04', draw: booksShot, out: way(booksToBoxes, 0.4, 1) },
+  { id: '6.04', draw: booksShot, out: way(swept(booksToBoxes, 0.24, 0.72, { angle: 0 }), 0.4, 1) },
   { id: '6.06', draw: stallShot, out: way(boxToKit, 0.2, 1) },
-  { id: '6.07', draw: kitShot, out: way(lidToBed, 0.45, 1) },
-  { id: '6.09', draw: bedShot, out: way(handToDrop, 0.25, 0.9) },
-  { id: '6.10', draw: dropShot, out: way(dropFalls, 0.2, 0.9) },
+  { id: '6.07', draw: kitShot, out: way(swept(lidToBed, 0.12, 0.62), 0.45, 1) },
+  { id: '6.09', draw: bedShot, out: way(swept(dropFalls, 0.2, 0.8), 0.2, 1) },
   { id: '6.11', draw: lettersShot, out: openInto(SCREEN) },
   { id: '6.13', screen: FRAME, draw: shadowsShot, out: joins['6.15'] },
-];
+]);

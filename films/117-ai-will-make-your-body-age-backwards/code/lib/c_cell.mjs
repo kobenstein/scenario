@@ -180,7 +180,7 @@ const GRIP = [300, 1500];
 const REACH = { size: 720, pose: POSE.pinch3, yaw: 78, roll: -112, look: KITTEL, l: 1, r: 0.2, top: 0.3, sleeve: 60 };
 const SHEET3 = makeThing({ long: 10 }, () => {}).held();
 /** alone = nothing but you · enter, inside, grab, turn, open = seconds of the words they stand for */
-export function cellRoom(ctx, t, { alone = false, enter, inside, grab, turn, open: wide, start }) {
+export function cellRoom(ctx, t, { alone = false, enter, inside, grab, turn, open: wide, start, leave = 0 }) {
   const gold = kf(t, [[turn, 0], [wide + 0.35, 1, s2]]);
   const come = kf(t, [[enter - 0.15, 0], [inside + 0.2, 0.62, q4], [grab + 0.05, 1, s2]]);
   const part = kf(t, [[enter - 0.35, 0], [inside, 1, q4]]);
@@ -219,10 +219,11 @@ export function cellRoom(ctx, t, { alone = false, enter, inside, grab, turn, ope
     reader(c);
     // the hand holds the outer edge of the pack and carries it over
     const free = s2(lin(wide + 0.3, wide + 1.0, t));
+    const gone = q4(leave);
     const angle = Math.PI * clamp(flip * 1.17);
     const held = bookAt(0.96 * Math.cos(angle), 0.12, 0.98 * Math.sin(angle));
     const from = [2420, 60];
-    const [gx, gy] = [mix(from[0], held[0], come) + 60 * free, mix(from[1], held[1], come) - 150 * free - 70 * Math.sin(Math.PI * come)];
+    const [gx, gy] = [mix(from[0], held[0], come) + 60 * free + 1700 * gone, mix(from[1], held[1], come) - 150 * free - 900 * gone - 70 * Math.sin(Math.PI * come)];
     const swing = -0.16 * Math.sin(angle) + 0.22 * (1 - come);
     const sprite = art('c reaching hand', 2500, 2000, (q) => {
       const [px, py] = aim(GRIP, 'grip', REACH.size, REACH);

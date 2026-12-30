@@ -111,8 +111,8 @@ function scarf(ctx, line, wide, knit = 1) {
 /** You on your way out and through the snow, with the light in your chest */
 function walker(ctx, t, { out, turn, go, tied }) {
   const e = s2(out);
-  const nearer = 1 - xo(lin(0, 0.34, out)); // you come past the camera
-  const me = { x: mix(960, WALKER.x, e), y: mix(1090, WALKER.y, e) + 1500 * nearer + 5 * Math.sin(t * 9) * turn, h: mix(1010, WALKER.h, e) * (1 + 0.5 * nearer) };
+  const nearer = (1 - lin(0, 0.46, out)) ** 2; // you come past the camera on its left, large first, your head stays at the height of our eyes
+  const me = { x: mix(960, WALKER.x, e) - 1620 * nearer, y: mix(1090, WALKER.y, e) + 1300 * nearer + 5 * Math.sin(t * 9) * turn, h: mix(1010, WALKER.h, e) * (1 + 1.3 * nearer) };
   form(ctx, (c) => c.ellipse(me.x, me.y + 2, me.h * 0.2, me.h * 0.022, 0, 0, 7), 'rgba(80,96,170,.45)');
   const late = turn * out;
   if (tied === 1 && late > 0.4) scarf(ctx, scarfLine(t, me, s2(clamp((late - 0.4) / 0.6))), me.h * 0.056);
@@ -157,7 +157,11 @@ export function leafToWings(ctx, [x, y, w], share) {
     const [cx, cy] = [mix(x + side * w * 0.26, 960 + side * DW * 0.25, share), mix(y, DY + DH / 2, share)];
     const reach = mix(w * 0.5, DH * 0.5, share);
     faded(ctx, s2(clamp(share * 9)), (c) => body(c, line, '#f0a42c', fade(cx - reach, cy - reach, cx + reach * 0.4, cy + reach * 0.3, '#fffbdc', 0.9), rim(line, '#fff6cc', 14, 0.9)));
-    faded(ctx, s2(clamp(share * 1.6 - 0.5)), (c) => body(c, line, WOOD[0], fade(960, cy - reach, 960 + side * DW * 0.5, cy + reach, WOOD[1], 0.6), rim(line, '#c9d0ff', 8, 0.6)));
+    const wood = clamp(share * 1.9 - 0.35); // the wood grows up through the gold, the two colours never mix to a third
+    if (wood > 0) faded(ctx, 1, (c) => {
+      if (wood < 1) { c.beginPath(); c.rect(0, cy + reach * 1.15 - 2.3 * reach * wood, W, H * 2); c.clip(); }
+      body(c, line, WOOD[0], fade(960, cy - reach, 960 + side * DW * 0.5, cy + reach, WOOD[1], 0.6), rim(line, '#c9d0ff', 8, 0.6));
+    });
     faded(ctx, s2(lin(0.8, 1, share)), (c) => { // the panels of the door show in the wood
       clipTo(c, line);
       c.drawImage(wingArt(side), side < 0 ? DX : DX + DW / 2, DY);

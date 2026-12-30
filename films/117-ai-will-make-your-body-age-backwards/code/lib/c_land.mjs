@@ -12,7 +12,7 @@ const LOOPS = [[500, 520], [1420, 520]];
 const eightAt = (u) => EIGHT[Math.round((((u % 1) + 1) % 1) * 240)];
 /** read 0..1 = the first hoop at work · design 0..1 = how much of the molecule is drawn · back 0..1 = light on its way from the second to the first · again 0..1 = it reads once more · round 0..1 = once all around · higher 0..1 one flame */
 export function eight(c, t, { read, design, back, again, round, higher, turn = 0, stream = true }) {
-  ground(c, 'eight ground', (x, y) => 0.1 + 0.42 * Math.max(near(x, y, ...LOOPS[0], 420, 0.8, 1.6), near(x, y, ...LOOPS[1], 420, 0.8, 1.6)), [[0, '#030a1a'], [0.35, '#0a2440'], [0.8, '#1f5870'], [1, '#4f9698']]);
+  ground(c, 'eight ground', (x, y) => 0.24 + 0.5 * Math.max(near(x, y, ...LOOPS[0], 420, 0.8, 1.6), near(x, y, ...LOOPS[1], 420, 0.8, 1.6)), [[0, '#030a1a'], [0.35, '#0a2440'], [0.8, '#1f5870'], [1, '#4f9698']]);
   c.drawImage(art('c eight lines', W + 240, H + 240, (q) => { // the land from above, as lines of height
     q.translate(120, 120);
     const random = prng(19);
@@ -49,7 +49,6 @@ export function eight(c, t, { read, design, back, again, round, higher, turn = 0
     form(c, circlePts(...eightAt(head), 19, 24), '#fffdf0');
   }
   LOOPS.forEach(([x, y], i) => {
-    form(c, circlePts(x, y, 150, 80), 'rgba(4,14,32,.45)');
     halo(c, x, y, 260, i ? P.c2 : P.g2, 0.32 + 0.3 * (i ? design : Math.max(read * 0.5, again)), { grain: 0.35 });
   });
   const [l, r] = LOOPS;

@@ -1,7 +1,7 @@
 // Reading the clock, 1:11 to 1:33, rows 1.01 to 1.05.
-import { bk, clamp, flatLook, form, H, halo, kf, limb, lin, mix, P, personS, q4, s2, scaled, type, W, withUnit, xo } from '../../../../bausatz/index.mjs';
+import { bk, c3i, clamp, flatLook, form, H, halo, kf, limb, lin, mix, P, personS, q4, s2, scaled, type, W, withUnit, xo } from '../../../../bausatz/index.mjs';
 import { seamless } from '../lib/a_seam.mjs';
-import { festiveTable, lightString, partyCake, partyWall } from '../lib/a_party.mjs';
+import { cakeGlow, festiveTable, lightString, partyCake, partyWall } from '../lib/a_party.mjs';
 import { bench, cuff, dentalMirror, deviceArm, echoScreen, FLOOR, gauge, heldCandle, hose, PEOPLE, placeOf, plate38, probe, sitter, studyRoom, TALL } from '../lib/a_bench.mjs';
 import { fade } from '../lib/signs.mjs';
 import { drop } from '../lib/a_blood.mjs';
@@ -57,24 +57,25 @@ const RAIL = 40; // height of the rail the devices hang from
 /** Where a point of the body of sitter i lies: [across, up] in shares of the height */
 const onBody = (i, across, up) => [placeOf(i) - 46 + across * TALL, FLOOR - up * TALL];
 /** Thirty-eight-year-olds on one long bench. A device for every part of the body, then a candle in every pair of hands */
-function longBench(ctx, t, s, { board = 1, line = true } = {}) {
+function longBench(ctx, t, s, { board = 1, line = 1, room = true, people = true, sunk = 0, burn = 1 } = {}) {
   const { x, zoom } = LINE(t, s);
   const [some, under, over] = [s.w('Some of'), s.w('under thirty'), s.w('over sixty')];
   const hold = s2(lin(some - 0.1, some + 0.6, t)); // the devices go, the candles come
-  studyRoom(ctx, -x * 0.5, 1 - 0.75 * hold);
+  if (room) studyRoom(ctx, -x * 0.5, 1 - 0.75 * hold);
+  if (!people) return { x, zoom, flames: [] };
   const foot = mix(FLOOR, 872, lin(1.02, 0.75, zoom));
   let wicks = []; // where the flames stand on the page, for the way out
-  scaled(ctx, 960, foot, zoom, (c) => {
+  scaled(ctx, 960, foot + sunk, zoom, (c) => {
     c.translate(-x, -FLOOR);
     bench(c, -1900, 1900);
-    form(c, (q) => q.rect(-1900, RAIL - 8, 3800, 15), '#7a5440', fade(0, RAIL + 8, 0, RAIL - 8, '#ffd9a0', 0.6));
+    if (sunk <= 0) form(c, (q) => q.rect(-1900, RAIL - 8, 3800, 15), '#7a5440', fade(0, RAIL + 8, 0, RAIL - 8, '#ffd9a0', 0.6));
     const flames = [];
     const seen = PEOPLE.map((_, i) => i).filter((i) => Math.abs(placeOf(i) - x) < 1150 / zoom);
     for (const i of seen) plate38(c, placeOf(i), 0.02 * Math.sin(t * 1.3 + i * 2));
     for (const i of seen) {
       sitter(c, i, t, { light: 1 - hold, nod: 0.35 * hold });
       const come = lin(0, 1, bk(lin(some - 0.05 + 0.05 * i, some + 0.45 + 0.05 * i, t)));
-      if (come > 0) flames[i] = heldCandle(c, i, t, PEOPLE[i].age, { lit: lin(0.6, 1, come), h: 470 * come });
+      if (come > 0) flames[i] = heldCandle(c, i, t, PEOPLE[i].age, { lit: burn * lin(0.6, 1, come), h: 470 * come });
     }
     if (hold < 1) {
       c.save();
@@ -82,7 +83,7 @@ function longBench(ctx, t, s, { board = 1, line = true } = {}) {
       devices(c, t, s, hold);
       c.restore();
     }
-    if (line && flames.length) flameLine(c, t, s, flames);
+    if (flames.length) flameLine(c, t, s, flames, line);
     wicks = flames.map(([fx, fy]) => [960 + (fx - x) * zoom, foot + (fy - 44 - FLOOR) * zoom]);
   });
   sourceBoard(ctx, 900, 'DUNEDIN STUDY', 'PNAS 2015', board * xo(lin(over - 0.2, over + 0.4, t)));
@@ -140,11 +141,11 @@ function sourceBoard(ctx, x, first, second, come) {
   type(ctx, second, x, y + 40, { size: 28, font: 'sans', weight: 500, sp: 3, color: P.cream, align: 'center' });
 }
 /** The flames joined to a line that jumps up and down. Two ages are written at it: the youngest and the oldest body */
-function flameLine(c, t, s, flames) {
+function flameLine(c, t, s, flames, strength = 1) {
   const [under, over] = [s.w('under thirty'), s.w('over sixty')];
   const go = s2(lin(under - 0.3, over + 0.35, t));
   const points = flames.filter(Boolean).map(([x, y]) => [x, y - 44]);
-  if (go > 0 && points.length > 2) {
+  if (go > 0 && strength > 0 && points.length > 2) {
     const shown = points.slice(0, Math.max(2, Math.ceil(go * points.length) + 1));
     const last = go * (points.length - 1);
     const i = Math.min(points.length - 2, Math.floor(last));
@@ -155,7 +156,7 @@ function flameLine(c, t, s, flames) {
     for (const [colour, wide, alpha] of [['#e07a2c', 16, 0.32], [P.g3, 6, 0.9], [P.g0, 2.4, 1]]) {
       c.strokeStyle = colour;
       c.lineWidth = wide;
-      c.globalAlpha = alpha;
+      c.globalAlpha = alpha * strength;
       c.beginPath();
       line.forEach((point) => c.lineTo(...point));
       c.stroke();
@@ -225,6 +226,7 @@ function party(ctx, t, s, { wall = 1, table = 1, cakeIn = 1, guests = true, lamp
     if (lamps !== null) lightString(c, t, LIGHTS, lamps);
     c.save();
     c.translate(0, 560 * (1 - table));
+    if (cakeIn > 0) cakeGlow(c, 960, CLOTH + 22, 330, cakeIn); // behind the two, so that nobody looks washed out
     if (guests) for (const [x, i, flip] of GUESTS) guest(c, t, x, i, flip);
     festiveTable(c, CLOTH);
     if (cakeIn > 0) partyCake(c, 960, CLOTH + 22, 330, t, cakeIn);
@@ -236,44 +238,52 @@ function guest(c, t, x, i, flip) {
   personS(c, x, 1010, 800, { t: t + i, sit: 1, look, hair, arms: 'desk', nod: 0.1, l: 0.05, r: 1, shade: 0.75, front: 0.5, flip });
 }
 
-/** The hill tips level, the street is the bench */
+const HUB = 3000; // px from the middle of the picture down to the axle of the wheel
+const TURN = 0.8; // how far round the wheel the bench waits
+/** The hill tips level. The room with the bench swings in on a huge wheel, in front of the street, until it lies level. Both stay whole, nobody shines through */
 function hillToBench(ctx, u, before, after, t, s) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const go = q4(lin(0, 0.96, u));
-  const slope = 0.82;
-  const tipped = (angle, draw) => {
+  const big = 1 + 0.65 * Math.sin(Math.PI * go);
+  const onWheel = (angle, draw) => {
     ctx.save();
-    ctx.translate(960, 660);
+    ctx.translate(960, 660 + HUB);
     ctx.rotate(angle);
-    withUnit(1 + 0.75 * Math.abs(Math.sin(angle)), () => {
-      const big = 1 + 0.75 * Math.abs(Math.sin(angle));
+    ctx.translate(0, -HUB);
+    withUnit(big, () => {
       ctx.scale(big, big);
       ctx.translate(-960, -660);
       draw();
     });
     ctx.restore();
   };
-  ctx.fillStyle = '#221a55';
-  ctx.fillRect(-100, -100, W + 200, H + 200);
-  const there = s2(lin(0.4, 0.6, u));
-  if (there < 1) tipped(slope * go, () => before(ctx));
-  if (there > 0) tipped(-slope * (1 - go), () => {
-    ctx.globalAlpha *= there;
+  if (go < 0.98) onWheel(0.3 * go, () => before(ctx));
+  onWheel(-TURN * (1 - go), () => {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(-60, -60, W + 120, H + 120);
+    ctx.clip();
     after(ctx);
+    ctx.restore();
+    if (go < 0.98) form(ctx, (c) => c.rect(W + 56, -60, 34, H + 120), '#2a1d58', fade(W + 90, 0, W + 50, 0, '#c98a78', 0.7)); // where the wall ends
   });
 }
-/** The line of flames lets go of the candles and hangs itself over the table as a string of lamps */
+/** The line of flames lets go of the candles and stays up as a string of lamps. The bench with its people sinks out of the picture, the table rises */
 function flamesToLamps(ctx, u, before, after, t, s) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const next = { ...s, a: s.b, b: s.e('1.05') };
-  const { flames } = longBench(ctx, t, s, { board: 1 - s2(lin(0.17, 0.42, u)) });
   const push = partyPush(t, next);
+  longBench(ctx, t, s, { people: false });
   ctx.save();
-  ctx.globalAlpha *= s2(lin(0.2, 0.5, u));
-  party(ctx, t, next, { table: q4(lin(0.2, 1, u)), cakeIn: bk(lin(0.55, 0.95, u)), lamps: null, shades: s2(lin(0.6, 1, u)) });
+  ctx.globalAlpha *= s2(lin(0.08, 0.55, u));
+  party(ctx, t, next, { table: -1, cakeIn: 0, guests: false, lamps: null, shades: s2(lin(0.62, 1, u)) });
   ctx.restore();
+  const sunk = 1000 * c3i(lin(0.02, 0.72, u));
+  const { flames } = longBench(ctx, t, s, { room: false, sunk: Math.max(0.01, sunk), line: 1 - lin(0.02, 0.16, u), burn: 1 - s2(lin(0.06, 0.3, u)), board: 1 - s2(lin(0.16, 0.42, u)) });
+  const table = q4(lin(0.3, 1, u));
+  if (table > 0) party(ctx, t, next, { wall: 0, shades: 0, table: mix(-0.6, 1, table), cakeIn: bk(lin(0.6, 0.96, u)), lamps: null });
   ctx.save();
   ctx.globalAlpha *= lin(0, 0.16, u);
   scaled(ctx, 960, 560, push, (c) => lightString(c, t, flames.map(([x, y], i) => {

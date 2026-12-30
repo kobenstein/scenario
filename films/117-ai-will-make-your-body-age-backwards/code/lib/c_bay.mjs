@@ -20,7 +20,7 @@ const STARS = memo('c lever stars', () => {
   }
   return list.toSorted((a, b) => a.depth - b.depth);
 });
-export const nightSky = (c) => ground(c, 'lever night', (x, y) => 0.1 + 0.5 * near(x, y, 960, 460, 1050, 0.8, 1.8), [[0, '#05051c'], [0.3, '#12144a'], [0.6, '#2c2d80'], [1, '#6660bc']]);
+export const nightSky = (c) => ground(c, 'lever night', (x, y) => 0.18 + 0.62 * near(x, y, 960, 460, 1050, 0.85, 1.7), [[0, '#05051c'], [0.3, '#12144a'], [0.6, '#2c2d80'], [1, '#6660bc']]);
 /** The levers that hang in the night. r = radius of the hoop: what lies inside it is lit. sink 0..1 = they go down as lights to the height `floor` */
 export function leverStars(c, t, { r, sink = 0, grow = 0, floor = 700 }) {
   for (const one of STARS) {

@@ -86,12 +86,16 @@ export function hill(ctx, t, { people = 0, fit = 0, run = 0, table = 0, climb = 
   for (const p of CROWD) {
     const u = s2(lin(p.come - 0.12, p.come, people));
     if (u <= 0) continue;
-    const y = p.y + (1 - u) * p.size * 0.4 + 0.012 * p.size * osc(t, 1, p.seed);
-    ctx.save();
-    ctx.globalAlpha *= u;
+    const y = p.y + (1 - u) * p.size * 1.35 + 0.012 * p.size * osc(t, 1, p.seed);
+    if (u < 1) { // they come up over a fold of the hill, never out of thin air
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(p.x - p.size, p.y - 2 * p.size, 2 * p.size, 2 * p.size);
+      ctx.clip();
+    }
     ctx.drawImage(back(p.kind), p.x - p.size * 0.225, y - p.size, p.size * 0.45, p.size);
-    ctx.restore();
-    if (u > 0.4) pack(ctx, p.x, y - p.size * 0.7, p.size * 0.52, { t, level: p.level, seed: p.seed, live: p.size > 60 });
+    pack(ctx, p.x, y - p.size * 0.7, p.size * 0.52, { t, level: p.level, seed: p.seed, live: p.size > 60 && u > 0.2 });
+    if (u < 1) ctx.restore();
   }
   if (label > 0) faded(ctx, label, (c) => {
     type(c, '40,000+ PEOPLE', 96, 196 - 14 * (1 - label), { size: 124, color: '#fff8e0' });
