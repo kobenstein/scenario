@@ -16,7 +16,9 @@
 
 [F5] From late 2032, Social Security can pay only 78 cents of every promised dollar, unless Congress acts. If you're counting on 2,000 dollars a month, 440 of them are gone.
 
-[F6] In the late fifties, most Americans usually trusted Washington. Today, fewer than one in five do. All three machines wrote that as long as this is broken, everything else is harder to fix.
+[F6] At the very top of all three lists: people no longer trust the ones in charge, and don't believe the country can still get something done together. In 1958, almost three out of four Americans usually trusted Washington. Today, fewer than one in five do. All three machines wrote that as long as this is broken, everything else is harder to fix.
+
+[F9] What it costs. Paying the same upstairs and downstairs would save Medicare about 18 billion dollars a year (official projection). Rent help costs about 12 billion, the math tutors about 5 billion (the machine's own estimates). So the stairs bring in about as much as the babies and the tutors cost together.
 
 **Station 4**
 
@@ -24,9 +26,7 @@
 
 [F8] In one well-known experiment, students judged a social program almost entirely by where their party stood, and thought only the others did that. *It was small.*
 
-[F9] In 1801, John Adams had lost the election to Thomas Jefferson. For the first time, the presidency had to go to the other party. At four in the morning on inauguration day, he left the White House and went home. He never wrote down why he didn't stay.
-
-[F10] In 2018, sixty-one of a hundred Michigan voters let citizens draw the districts. On the politicians' maps, the party with fewer votes kept winning the Michigan House (there, it was the Republicans). On the citizens' maps, that hasn't happened so far. Elsewhere it went the other way: in 2025, Republicans in Texas redrew their map early to win more seats, and California answered. Its voters agreed to put the citizens' map away until after 2030 and use one drawn by Democrats.
+[F10] In 2018, sixty-one of a hundred Michigan voters let citizens draw the districts. On the politicians' maps, the party with fewer votes kept winning the Michigan House (there, it was the Republicans). On the citizens' maps, that hasn't happened so far. Both sides do this. In Illinois, it's the Democrats who draw the lines, and a project at Princeton gave their map for Congress an F. And in 2025, Republicans in Texas redrew their map early to win more seats, and California answered. Its voters agreed to put the citizens' map away until after 2030 and use one drawn by Democrats.
 
 [F11] Researchers took proposals that had once found support on both sides, and asked thousands of Americans again, without saying which party wants what. On more than a hundred, most Republicans and most Democrats said the same.
 
@@ -58,21 +58,23 @@
 
 [L9] **A new way to elect the House.** A party gets as many seats as it gets votes, and citizens draw the districts, no longer the politicians. Claude's idea. One yes, from Astra.
 
-For L7, L8 and L9, each machine voted against its own idea without knowing it, and all three gave the same reason: not enough proof.
+For L7, L8 and L9, each machine voted against its own idea without knowing it, and all three gave the same reason: not enough proof. Proof was the narrator's own rule: only sign if there's enough of it.
+
+[L7a] **Gemini, word for word.** In its own platform, next to the stock ban, under “Problem solved”: “Broken public trust.” In the vote, about the same law, without its name on it: “There is no measured evidence that a trading ban actually restores trust.” *The second quote may only be shortened at the end. In the original it goes on: “or improves governance.”*
 
 [L10] **Test powerful artificial intelligence before it comes out.** Claude's idea. No yes. All three wanted proof first that such tests help.
 
-[L11] **Free blood-pressure care where you are anyway, at the barbershop for example.** In Los Angeles, pharmacists treated men right in the barber's chair. After six months, almost two out of three had it under control, against one in nine where they only got advice. *Astra's idea. Only Gemini said no. It called this one painful to turn down, but three hundred men in one city weren't enough.*
+[L11] **Free blood-pressure care where you are anyway, at the barbershop for example.** In Los Angeles, pharmacists came to Black-owned barbershops and treated men right in the chair. After six months, almost two out of three had it under control, against one in nine where they only got advice. *Astra's idea. Only Gemini said no. It called this one painful to turn down, but three hundred men in one city weren't enough.*
 
 ## People
 
-**Kyunghee Lee**, in her seventies, Ohio: her doctor's office moved up one floor. “Same talking, same injection,” but her share was more than ten times as much. Upstairs, the office counts as part of the hospital, and a hospital may charge more.
+**A woman in Ohio**, in her seventies (she stays anonymous): her doctor's office moved up one floor. “Same talking, same injection,” but her share was more than ten times as much. Upstairs, the office counts as part of the hospital, and a hospital may charge more.
 
 **Trinity**, ninth grade, eleventh in her class, kept slamming down her algebra pencil: “I quit.” What her tutor taught her was how to breathe. She finished first.
 
-**Katie Fahey**, 27, had never run a campaign. She posted: “I'd like to take on gerrymandering in Michigan.” Rich donors helped, and a court later threw out some of the new districts in Detroit.
+**Katie Fahey**, 27, had never run a campaign. She posted: “I'd like to take on gerrymandering in Michigan.” A court later threw out some of the new districts in Detroit.
 
-**Pamela Hornberger**, a Michigan Republican, lost her race on the citizens' maps by about three hundred votes. She called the maps fair.
+**Pamela Hornberger**, a Michigan Republican. The old maps had been good to her party. She lost her race on the citizens' maps by about three hundred votes. She called the maps fair.
 
 ## Clips
 
@@ -102,11 +104,11 @@ At least 45 seconds between two clips, also between C4 and C5. C3 says the same 
 ## Never say
 
 - that no machine ever backed testing them. One did in the first try, which didn't count. Say “this time” or “in the new round”.
-- that Lee's price was ten times higher (it was her share), or that this law would have saved her.
+- that the Ohio woman's price was ten times higher (it was her share), or that this law would have saved her.
 - that the 280 dollars are official.
 - that the hundred proposals were picked at random, or that most people would sign the whole list. It's law by law.
 - that the Democrats don't want to ban stock trading. They want a tougher ban.
-- why Adams left early. Nobody knows.
+- that the savings from the stairs would be handed to families or schools. The two sums are about the same size, that's all.
 - that the barbershop saved lives. They measured blood pressure.
 - any decimals.
 
@@ -122,8 +124,9 @@ Sources for everything that was already on [fact sheet 2](faktenzettel-2.md) are
 | F2 | [BELEGE-PROBLEME-2.md](../code/docs/BELEGE-PROBLEME-2.md), part A; [VERGLEICH-2.md](../code/docs/VERGLEICH-2.md) | Gap between rich and poor: Claude no. 3. Loneliness: Claude no. 10, Astra no. 7. Jobs and artificial intelligence: Claude no. 5, Gemini no. 6 |
 | F3 | [PROGRAMME-2.md](../code/docs/PROGRAMME-2.md) | 11, 7 and 7 laws |
 | F5 | BELEGE-PROBLEME-2.md, no. 27 | 22 % of 2,000 dollars are 440. Trustees, June 2026 |
-| F9 | [White House Historical Association](https://www.whitehousehistory.org/press-room/press-backgrounders/white-house-transitions-fact-sheet) | Left at 4 a.m. on March 4, 1801, first transfer to an opposing party, never recorded why |
-| F10 | [AP over PBS, June 3, 2026](https://www.pbs.org/newshour/politics/republicans-won-the-redistricting-battle-now-voters-will-decide-whether-they-win-congress); [California's Legislative Analyst](https://lao.ca.gov/BallotAnalysis/Proposition?number=50&year=2025) | Texas signed its map in August 2025. California's Proposition 50, November 2025, replaces the commission's map for Congress until after the 2030 census. Michigan's maps from 2011 were drawn by Republicans; old maps: 2012, 2014, 2018 and 2020, not 2016 |
+| F6 | [Marquette Law School, June 2026](https://law.marquette.edu/assets/community/poll/MLSPSC33/PressRelease_America250pt2.pdf); [Pew, December 4, 2025](https://www.pewresearch.org/politics/2025/12/04/public-trust-in-government-1958-2025/) | 73 % in 1958, 18 % in 2026 (Pew: 17 % in 2025). Each camp trusts Washington more when its own party is in charge |
+| F9 | [STIMMZETTEL-2.md](../code/docs/STIMMZETTEL-2.md), laws 9, 14, 18 | 18 billion a year (Congressional Budget Office, 180 billion in ten years) against 12 plus 5 billion, both author's estimates |
+| F10 | [AP over PBS, June 3, 2026](https://www.pbs.org/newshour/politics/republicans-won-the-redistricting-battle-now-voters-will-decide-whether-they-win-congress); [California's Legislative Analyst](https://lao.ca.gov/BallotAnalysis/Proposition?number=50&year=2025) | Illinois: [Princeton Gerrymandering Project's F](https://ivn.us/posts/gerrymandering-update-blue-and-red-states-get-fs-in-princeton-report-card), drawn by the Democratic legislature, [NPR Illinois, November 24, 2021](https://www.nprillinois.org/2021-11-24/new-congressional-maps-signed-into-law). Texas signed its map in August 2025. California's Proposition 50, November 2025, replaces the commission's map for Congress until after the 2030 census. Michigan's maps from 2011 were drawn by Republicans; old maps: 2012, 2014, 2018 and 2020, not 2016 |
 | F11 | [BELEGE-PARTEIEN-2.md](../code/docs/BELEGE-PARTEIEN-2.md), “Umfragen” | 112 proposals. The topics come from earlier, longer surveys where both camps already had a majority. 2,509 and 1,200 adults, online panels |
 | F13 | [Clerk of the House, roll call 345](https://clerk.house.gov/Votes/2026345); [Congressional Record](https://www.govinfo.gov/content/pkg/CREC-2026-12-09/html/CREC-2026-12-09-pt1-PgH6650.htm) | H.R. 11236, December 9, 2026: 242 to 177, Republicans 155 to 54, Democrats 86 to 123. A weaker bill (H.R. 11235) passed 296 to 126, no Senate vote. Both lapse on January 3, 2027. **Check again before the voice and before publishing** |
 | L2 | BELEGE-PARTEIEN-2.md | Federal tax credit for scholarships, tutoring counts as an expense |
@@ -131,4 +134,5 @@ Sources for everything that was already on [fact sheet 2](faktenzettel-2.md) are
 | L4 | [Journal of Accountancy](https://www.journalofaccountancy.com/news/2026/oct/social-security-wage-base-and-cola-announced-for-2027/) | 192,300 dollars in 2027. Astra voted for a version without the brake on the biggest checks |
 | L5 | [FinanceBuzz](https://financebuzz.com/news/income-top-10-percent-of-americans) | 187,608 dollars, per tax return, tax year 2023 |
 | L6 | [EPA](https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle); [STIMMZETTEL-2.md](../code/docs/STIMMZETTEL-2.md), law 21 B | 8,887 grams per gallon at 25 dollars a ton are about 22 cents. 4 times 280 are 1,120 |
+| L7a | [gemini.md](../code/docs/gespraeche-2/gemini.md), platform point 7 and second vote, law 5 | “**Problem solved:** Broken public trust, with only 17% trusting Washington …”; “there is no measured evidence that a trading ban actually restores trust or improves governance.” |
 | L11 | BELEGE-GESETZE-2.md | 52 shops, 319 men. After six months 63.6 against 11.7 % |

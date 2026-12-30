@@ -13,7 +13,7 @@ out=f"""# Texter-Brief, Film #132
 
 **Haupttitel:** 3 AIs Invented the Perfect Political Party for the US
 **Bildtext auf dem Thumbnail:** AI INVENTED A POLITICAL PARTY
-**Umfang:** So lang, wie die Geschichte ihn braucht, erwartet werden etwa 3.000 bis 3.500 Wörter mit Clips. Nicht auffüllen, nicht darauf kürzen. Vier Stationen.
+**Umfang:** So lang, wie die Geschichte ihn braucht, erwartet werden etwa 3.100 bis 3.300 Wörter mit Clips. Nicht auffüllen, nicht darauf kürzen. Vier Stationen.
 **Erzähler:** ein Ich-Erzähler, der den Versuch selbst gemacht hat. „Du“ bleibt die Hauptperson.
 **Arbeitssprache dieses Briefs:** Deutsch. **Der Sprechtext ist Englisch** (amerikanisch, gesprochen, einfache Wörter).
 
@@ -49,8 +49,8 @@ out=f"""# Texter-Brief, Film #132
 ### Haltung
 {halt}
 
-### Stelle zum Grundeinkommen (vom Auftraggeber so freigegeben, fast wörtlich lassen, höchstens an den Übergängen glätten)
-{ube.split(chr(10)+chr(10))[0]}
+### Kein Grundeinkommen im Text
+Dazu kommt später ein eigener, fertiger Absatz in den Abspann. Du schreibst nichts darüber.
 
 ---
 

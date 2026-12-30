@@ -2,7 +2,7 @@
 
 **Haupttitel:** 3 AIs Invented the Perfect Political Party for the US
 **Bildtext auf dem Thumbnail:** AI INVENTED A POLITICAL PARTY
-**Umfang:** So lang, wie die Geschichte ihn braucht, erwartet werden etwa 3.000 bis 3.500 Wörter mit Clips. Nicht auffüllen, nicht darauf kürzen. Vier Stationen.
+**Umfang:** So lang, wie die Geschichte ihn braucht, erwartet werden etwa 3.100 bis 3.300 Wörter mit Clips. Nicht auffüllen, nicht darauf kürzen. Vier Stationen.
 **Erzähler:** ein Ich-Erzähler, der den Versuch selbst gemacht hat. „Du“ bleibt die Hauptperson.
 **Arbeitssprache dieses Briefs:** Deutsch. **Der Sprechtext ist Englisch** (amerikanisch, gesprochen, einfache Wörter).
 
@@ -125,28 +125,29 @@ Keine zweite Metapher daneben. Nicht mit einem leeren Blatt oder einer leeren Ze
 **Einstieg (60 Sekunden).** Grundlage ist diese Fassung, du darfst sie glätten, aber nicht verlängern:
 > Three artificial intelligences invented the perfect political party for the United States. Perfect would mean it works for you, and for the neighbor whose yard sign you can't stand.
 >
-> You both get to vote on its laws, without seeing the names. Members of Congress can't trade stocks anymore. Yes or no?
+> You both get to vote on its laws, without being told whose idea they are. First law. Members of Congress can't trade stocks anymore. Yes or no?
 >
-> That took you about a second. I've got one thumb on the machine that wrote it, and the other on the party it sounds like. When I lift them, you may find out you just voted for that yard sign.
+> That took you about a second. I've got my thumb on the name of the party it sounds like. When I lift it, you may find out you just voted for that yard sign.
 >
 > So whose party is this?
 >
-> Even the machines couldn't tell you. When it was their turn to vote, I covered the names for them, too, and they voted down law after law, including some you'd have signed. One of those laws would have put the machines themselves to a test. Guess how that vote went.
+> Even the machines couldn't tell you. When it was their turn, I covered the names for them, too. And down went law after law, even some you'd have signed. One of those laws would have put the machines themselves to a test. Guess how that vote went.
 >
-> But in that one second, you did something no yard sign lets you do. You judged the idea before you saw the name.
+> And when I finally lifted my thumb, I put it right back down. I was sure I'd mixed something up.
 
 **1. Was ist eigentlich kaputt? (bis etwa 3:20)**
 - Warum Maschinen? Weil man bei Menschen nach einem Satz weiß, wen sie wählen. Gleich hier, nicht erst später: Ganz neutral sind auch sie nicht. Astra braucht einen Halbsatz, wer das ist.
 - Jede bekommt ein leeres Blatt, das Schlimmste kommt nach oben. Was abends im Fernsehen Streit macht, steht nirgends als eigenes Problem. Wer sich gerade für eines dieser Themen interessiert, darf sich nicht abgewiesen fühlen.
 - Was stattdessen da steht, ist leiser und findet dich, egal wen du wählst. Einmal, in höchstens zwei Sätzen, sagen, wie breit die Listen sind (Faktenzettel F2, auch die Kluft zwischen Arm und Reich und das, was Maschinen wie sie mit deiner Arbeit machen). Danach nicht weiter aufzählen, sondern an einem Fall zeigen: die Frau in Ohio und das eine Stockwerk. Daraus wird sofort das zweite Gesetz, über das man abstimmt.
+- Wer Einwanderung, Kriminalität, Waffen oder Abtreibung für das Wichtigste hält, darf nicht hören, sein Thema sei bloß laut.
 - Was ganz oben steht, verrät der Erzähler hier noch nicht. Man darf spüren, dass er etwas zurückhält. Nicht als Köder „alle drei sagten dasselbe“ verkaufen, das hatten drei Filme davor.
 - Das Missverständnis, kurz und ehrlich als eigener Irrtum des Erzählers.
 
 **2. Was würden sie tun? (bis etwa 9:30, der Plan zum Nacherzählen)**
 - Jede schreibt ihr eigenes Wahlprogramm, mit so vielen Gesetzen, wie sie will. Der Erzähler sortiert sie nach dem Alter, in dem man sie braucht. Der Faden ist ein Leben. An jeder Stelle fängt dich ein Gesetz auf, und an jeder Stelle stimmst du ab, jedes Mal ein bisschen anders gefragt: das Baby, die neunte Klasse, der Friseurstuhl in der Mitte des Lebens, der Lohnzettel und die Rente.
 - **Das Gesetz im Friseurstuhl fällt später.** Hier darf man es nur mögen, ohne Vorwarnung. Dann tut es weh.
-- Wer zahlt das? Zwei Gesetze, kurz. Der Zuschauer muss jedes Mal wissen, ob er selbst zahlt oder etwas bekommt.
-- Jetzt erst die oberste Zeile. Drei verschiedene Worte, dieselbe wunde Stelle: Die Leute glauben nicht mehr, dass die da oben für sie arbeiten und dass man gemeinsam noch etwas hinbekommt. Solange das kaputt ist, wird alles andere schwerer. Was für ein Gesetz schreibt man gegen Misstrauen? Jede Maschine hatte eine eigene Idee, eine davon kennst du schon. Kurz halten, das ist kein zweiter Vortrag.
+- Wer zahlt das? Zuerst die Überraschung: Für Miete und Nachhilfe zahlt ungefähr die Treppe (F9). Danach drei Gesetze, zügig. Der Zuschauer muss jedes Mal wissen, ob er selbst zahlt oder etwas bekommt.
+- Jetzt erst die oberste Zeile, und jetzt laut: drei leere Blätter, und ganz oben steht dreimal dasselbe. Die Leute glauben nicht mehr, dass die da oben für sie arbeiten und dass man gemeinsam noch etwas hinbekommt. Solange das kaputt ist, wird alles andere schwerer. Was für ein Gesetz schreibt man gegen Misstrauen? Jede Maschine hatte eine eigene Idee, eine davon kennst du schon. Kurz halten, das ist kein zweiter Vortrag.
 - Dazu die Idee, die die Maschinen selbst betrifft.
 - Zieht weiter: Nicken ist leicht. Was bleibt, wenn alle drei unterschreiben müssen?
 
@@ -155,28 +156,27 @@ Keine zweite Metapher daneben. Nicht mit einem leeren Blatt oder einer leeren Ze
 - Die Regeln: Namen zugedeckt. Jede stimmt über alle Gesetze ab, auch über ihre eigenen, sie weiß nur nicht, welche das sind. Ein Nein, und das Gesetz ist weg. Unterschreib nur, was gut genug belegt ist.
 - Der erste Anlauf geht schief (Gemini). Dann fällt der Friseurstuhl, zu dem du Ja gesagt hast.
 - Der Test für die Maschinen: keine der drei sagt Ja, und die Begründung ist komisch genug, um sie stehen zu lassen.
-- Die drei Ideen für die oberste Zeile: jede bekommt genau ein Ja. Der erste Daumen geht hoch.
+- Die drei Ideen für die oberste Zeile: jede bekommt genau ein Ja. Der Daumen auf den Maschinen geht hoch. Danach kommt eine Maschine wörtlich zu Wort (L7a), und der Erzähler gibt zu, dass „genug Beweis“ seine eigene Regel war. Ein halber Satz, keine Wendung daraus machen.
 - Was bleibt, hat einen Namen und sechs Gesetze, alle zum Nacherzählen. Und oben fehlt das Wichtigste.
 
 **4. Wessen Partei ist das? (bis etwa 21:30)**
-- **Deine Jas, eins nach dem anderen.** Nicht als Rangliste. Bei jedem Gesetz: Nach wem klingt es? Der Republikaner muss einmal schlucken und der Demokrat genauso. Die Summe danach in einem Satz. Das allererste Gesetz fehlt in der Reihe, und der Erzähler sagt, dass er den Daumen dort noch drauflässt.
+- **Deine Jas, eins nach dem anderen.** Nicht als Rangliste. Bei jedem Gesetz: Nach wem klingt es? Der Republikaner muss einmal schlucken und der Demokrat genauso. Auch wer bei allem Nein gesagt hat, muss ertappt werden: beim gleichen Preis hat er Obama und Trump abgelehnt. Danach die große Frage noch einmal laut stellen und klar beantworten, in höchstens drei Sätzen. Das allererste Gesetz fehlt in der Reihe, und der Erzähler sagt, dass er den Daumen dort noch drauflässt.
 - Was hat das gerade mit dir gemacht? Kein Wort im Gesetz ist anders, dazugekommen ist nur ein Name. Das ist gemessen worden, und jeder glaubt, es gelte nur für die anderen.
-- Was auf keinem Blatt steht: das Grundeinkommen, als Meinung des Erzählers (Wortlaut unten).
-- **Oben fehlt das Wichtigste, und die Maschinen hatten recht.** Es gibt keinen Beweis. Nachhilfe kann man testen, die eine Hälfte bekommt sie, die andere nicht. Aber Vertrauen? Dafür bräuchte man zwei Amerikas. Auch eine Superintelligenz könnte diesen Beweis nicht liefern, weil er erst entsteht, wenn jemand ohne ihn anfängt. Damit fällt das Missverständnis vom Anfang. (Nicht: „meine Regel war schuld“, das hatte ein anderer Film.)
-- Der stärkste Einwand, fair und kurz: Wer zuerst fair spielt, kann verlieren. Texas und Kalifornien haben es gerade vorgemacht, eine Seite fing an, die andere zog nach.
-- Wer hat trotzdem angefangen? Einmal weit zurück, vier, fünf Sätze: ein Präsident, der verlor. Dann Katie, 27, ohne Plan. Und der Beweis, der hinterher kam, ausgerechnet von jemandem, der verloren hatte.
+- **Ohne Umweg weiter: Oben fehlt das Wichtigste, und die Maschinen hatten recht.** Es gibt keinen Beweis. Nachhilfe kann man testen, die eine Hälfte bekommt sie, die andere nicht. Aber Vertrauen? Dafür bräuchte man zwei Amerikas. Auch die klügste Maschine müsste sagen: Den Beweis gibt es nicht, ihr habt ja noch nicht angefangen. Damit fällt das Missverständnis vom Anfang (auf jemanden warten, der schlau genug ist). Also muss jemand ohne Beweis anfangen, und das ist vielleicht der eine Job, den keine Maschine übernehmen kann. (Nicht: „meine Regel war schuld“, das hatte ein anderer Film.)
+- Der stärkste Einwand, fair und kurz: Wer zuerst fair spielt, kann verlieren. Texas und Kalifornien haben es gerade vorgemacht, in drei einfachen Sätzen.
+- Wer hat trotzdem angefangen? Sofort Katie, 27, ohne Plan. Gerrymandering machen beide Seiten, in Illinois die Demokraten, in Michigan die Republikaner. Und dann etwas, das hinterher kam, ausgerechnet von jemandem, der verloren hatte.
 - **Der letzte Daumen: das ganze Land.** Forscher haben gefragt, ohne zu sagen, welche Partei was will. Dann das allererste Gesetz: Was wurde daraus im Kongress, und was sagen die Leute zu Hause? Du warst dir mit ihnen längst einig, und niemand hat es dir gesagt.
 - Du hast übrigens schon angefangen, in der ersten Minute: Ja oder Nein, bevor du den Namen kanntest. Was du ab morgen tun kannst: den Namen zudecken, und den Menschen, der dich im neuen Kongress vertritt, dasselbe fragen.
 - Schluss mit dem Kernsatz, das Wahlschild ist das letzte Wort oder das letzte Bild.
 
 ### Haltung
 - Republikaner und Demokraten fühlen sich gleich ernst genommen und gleich oft ertappt. Keine Partei ist der Bösewicht, keine Wahlempfehlung. Witze treffen den Erzähler, die Maschinen oder das System, nie Wähler.
-- Der Film erscheint am 6. Januar. Nichts darf wie ein Seitenhieb auf eine bestimmte Wahl oder Person klingen. Der Präsident, der verlor, ist Geschichte und spricht für sich, ohne Kommentar.
+- Der Film erscheint am 6. Januar. Nichts darf wie ein Seitenhieb auf eine bestimmte Wahl oder Person klingen.
 - Bis Station 4 nie andeuten, welcher Partei das Ergebnis ähnelt. Bis zum Ende von Station 3 nie sagen, wie viele Gesetze übrig bleiben. Die Parteien der beiden Männer in den Clips C2 und C5 bleiben bis Station 4 zugedeckt.
 - Ehrliche Grenzen in Halbsätzen dort, wo sie hingehören, nicht gesammelt als Beichte.
 
-### Stelle zum Grundeinkommen (vom Auftraggeber so freigegeben, fast wörtlich lassen, höchstens an den Übergängen glätten)
-> None of the three asked for a basic income. They say mass job loss is still uncertain. I'm not so sure we should wait. If artificial intelligence does take over more of our work, people will need an income that doesn't depend on a job. That's just my view, so I put it to the test in this video. What would you add to the list?
+### Kein Grundeinkommen im Text
+Dazu kommt später ein eigener, fertiger Absatz in den Abspann. Du schreibst nichts darüber.
 
 ---
 
@@ -202,7 +202,9 @@ Du musst nicht alles benutzen. Die Kennungen kommen nicht in den Text. Was unter
 
 [F5] From late 2032, Social Security can pay only 78 cents of every promised dollar, unless Congress acts. If you're counting on 2,000 dollars a month, 440 of them are gone.
 
-[F6] In the late fifties, most Americans usually trusted Washington. Today, fewer than one in five do. All three machines wrote that as long as this is broken, everything else is harder to fix.
+[F6] At the very top of all three lists: people no longer trust the ones in charge, and don't believe the country can still get something done together. In 1958, almost three out of four Americans usually trusted Washington. Today, fewer than one in five do. All three machines wrote that as long as this is broken, everything else is harder to fix.
+
+[F9] What it costs. Paying the same upstairs and downstairs would save Medicare about 18 billion dollars a year (official projection). Rent help costs about 12 billion, the math tutors about 5 billion (the machine's own estimates). So the stairs bring in about as much as the babies and the tutors cost together.
 
 **Station 4**
 
@@ -210,9 +212,7 @@ Du musst nicht alles benutzen. Die Kennungen kommen nicht in den Text. Was unter
 
 [F8] In one well-known experiment, students judged a social program almost entirely by where their party stood, and thought only the others did that. *It was small.*
 
-[F9] In 1801, John Adams had lost the election to Thomas Jefferson. For the first time, the presidency had to go to the other party. At four in the morning on inauguration day, he left the White House and went home. He never wrote down why he didn't stay.
-
-[F10] In 2018, sixty-one of a hundred Michigan voters let citizens draw the districts. On the politicians' maps, the party with fewer votes kept winning the Michigan House (there, it was the Republicans). On the citizens' maps, that hasn't happened so far. Elsewhere it went the other way: in 2025, Republicans in Texas redrew their map early to win more seats, and California answered. Its voters agreed to put the citizens' map away until after 2030 and use one drawn by Democrats.
+[F10] In 2018, sixty-one of a hundred Michigan voters let citizens draw the districts. On the politicians' maps, the party with fewer votes kept winning the Michigan House (there, it was the Republicans). On the citizens' maps, that hasn't happened so far. Both sides do this. In Illinois, it's the Democrats who draw the lines, and a project at Princeton gave their map for Congress an F. And in 2025, Republicans in Texas redrew their map early to win more seats, and California answered. Its voters agreed to put the citizens' map away until after 2030 and use one drawn by Democrats.
 
 [F11] Researchers took proposals that had once found support on both sides, and asked thousands of Americans again, without saying which party wants what. On more than a hundred, most Republicans and most Democrats said the same.
 
@@ -244,21 +244,23 @@ Du musst nicht alles benutzen. Die Kennungen kommen nicht in den Text. Was unter
 
 [L9] **A new way to elect the House.** A party gets as many seats as it gets votes, and citizens draw the districts, no longer the politicians. Claude's idea. One yes, from Astra.
 
-For L7, L8 and L9, each machine voted against its own idea without knowing it, and all three gave the same reason: not enough proof.
+For L7, L8 and L9, each machine voted against its own idea without knowing it, and all three gave the same reason: not enough proof. Proof was the narrator's own rule: only sign if there's enough of it.
+
+[L7a] **Gemini, word for word.** In its own platform, next to the stock ban, under “Problem solved”: “Broken public trust.” In the vote, about the same law, without its name on it: “There is no measured evidence that a trading ban actually restores trust.” *The second quote may only be shortened at the end. In the original it goes on: “or improves governance.”*
 
 [L10] **Test powerful artificial intelligence before it comes out.** Claude's idea. No yes. All three wanted proof first that such tests help.
 
-[L11] **Free blood-pressure care where you are anyway, at the barbershop for example.** In Los Angeles, pharmacists treated men right in the barber's chair. After six months, almost two out of three had it under control, against one in nine where they only got advice. *Astra's idea. Only Gemini said no. It called this one painful to turn down, but three hundred men in one city weren't enough.*
+[L11] **Free blood-pressure care where you are anyway, at the barbershop for example.** In Los Angeles, pharmacists came to Black-owned barbershops and treated men right in the chair. After six months, almost two out of three had it under control, against one in nine where they only got advice. *Astra's idea. Only Gemini said no. It called this one painful to turn down, but three hundred men in one city weren't enough.*
 
 ## People
 
-**Kyunghee Lee**, in her seventies, Ohio: her doctor's office moved up one floor. “Same talking, same injection,” but her share was more than ten times as much. Upstairs, the office counts as part of the hospital, and a hospital may charge more.
+**A woman in Ohio**, in her seventies (she stays anonymous): her doctor's office moved up one floor. “Same talking, same injection,” but her share was more than ten times as much. Upstairs, the office counts as part of the hospital, and a hospital may charge more.
 
 **Trinity**, ninth grade, eleventh in her class, kept slamming down her algebra pencil: “I quit.” What her tutor taught her was how to breathe. She finished first.
 
-**Katie Fahey**, 27, had never run a campaign. She posted: “I'd like to take on gerrymandering in Michigan.” Rich donors helped, and a court later threw out some of the new districts in Detroit.
+**Katie Fahey**, 27, had never run a campaign. She posted: “I'd like to take on gerrymandering in Michigan.” A court later threw out some of the new districts in Detroit.
 
-**Pamela Hornberger**, a Michigan Republican, lost her race on the citizens' maps by about three hundred votes. She called the maps fair.
+**Pamela Hornberger**, a Michigan Republican. The old maps had been good to her party. She lost her race on the citizens' maps by about three hundred votes. She called the maps fair.
 
 ## Clips
 
@@ -288,10 +290,10 @@ At least 45 seconds between two clips, also between C4 and C5. C3 says the same 
 ## Never say
 
 - that no machine ever backed testing them. One did in the first try, which didn't count. Say “this time” or “in the new round”.
-- that Lee's price was ten times higher (it was her share), or that this law would have saved her.
+- that the Ohio woman's price was ten times higher (it was her share), or that this law would have saved her.
 - that the 280 dollars are official.
 - that the hundred proposals were picked at random, or that most people would sign the whole list. It's law by law.
 - that the Democrats don't want to ban stock trading. They want a tougher ban.
-- why Adams left early. Nobody knows.
+- that the savings from the stairs would be handed to families or schools. The two sums are about the same size, that's all.
 - that the barbershop saved lives. They measured blood pressure.
 - any decimals.
