@@ -2,7 +2,7 @@
 import { bk, canvas, circlePts, form, H, lin, memo, mix, morph, openInto, q4, resample, s2, spline, W, zoomTo } from '../../../../bausatz/index.mjs';
 import { archive, archiveWall, backwards, manyClocks, REEL, SCREEN } from '../lib/b_archive.mjs';
 import { FRAME, gallery, HOLE, meadow } from '../lib/b_bike.mjs';
-import { dishRing, fan, handPage, paleRoom, rightLeaf, youngDish, youOnPage } from '../lib/b_fan.mjs';
+import { dishRing, fan, handPage, paleRoom, leafPlace, youngDish, youOnPage } from '../lib/b_fan.mjs';
 import { hall, LADDER, LAID, onTome, PAIR, twoWorlds } from '../lib/b_halls.mjs';
 import { box, boxPts, clipTo, dive, evening, faded, HOME, on, push, shot, shrink, through } from '../lib/b_kit.mjs';
 import { seamless } from '../lib/a_seam.mjs';
@@ -123,20 +123,45 @@ const bookAt = (cam) => {
   return { shape: boxPts(x - w / 2, y - h / 2, w, h), a: [x, y, w] };
 };
 
+/** We go up to the book of the skin cell until it is the wall. Only the book itself lies over its cell, the hall around it comes when nearly nothing of it is left to see */
+const intoBook = (ctx, u, before, after, t, s) => {
+  if (u <= 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const { a } = bookAt(worldsCam(t, s));
+  const to = [...through(CLIFF, onTome(720, 310)), TOME.w * CLIFF.s];
+  const size = to[2] / a[2];
+  const cam = zoomTo(HOME, on(a[0], a[1], size, to[0], to[1]), q4(u));
+  const inside = cam.s / size;
+  const inner = { s: inside, x: cam.s * a[0] + cam.x - inside * to[0], y: cam.s * a[1] + cam.y - inside * to[1] };
+  shot(ctx, cam, before);
+  const around = s2(lin(0.56, 0.78, u));
+  faded(ctx, around, (c) => shot(c, inner, (q) => { form(q, box(-3000, -3000, 8000, 3860), '#4a2f82'); form(q, box(-3000, 1010, 8000, 3000), '#3a2468'); after(q); }));
+  if (around >= 1) return undefined;
+  ctx.save();
+  ctx.globalAlpha *= s2(lin(0, 0.3, u));
+  const [k, [x0, y0]] = [CLIFF.s * inside, through(inner, through(CLIFF, onTome(0, 0)))];
+  clipTo(ctx, (c) => c.roundRect(x0 - 110 * k, y0 - 104 * k, (TOME.w + 170) * k, (TOME.h + 134) * k, [90 * k, 40 * k, 12 * k, 130 * k]));
+  shot(ctx, inner, after);
+  ctx.restore();
+  return undefined;
+};
+
 // ── 3.14 to 3.16 · the dish becomes the fan of the leaves ──
 const leavesPicture = (ctx, t, s) => {
   const [cells, nothing, torn, misfiled] = [s.w('skin cells'), s.r('3.15'), s.w('torn out'), s.w('misfiled')];
   const tip = s2(lin(nothing - 0.45, nothing + 0.2, t));
-  if (tip < 1) {
+  const sunk = s2(lin(nothing + 0.12, nothing + 0.62, t)); // seen from the side it goes down behind the lower edge, while the leaves come up out of it
+  const theDish = (c) => shot(c, { s: 1 + 0.03 * lin(s.a + 0.8, nothing, t), x: -29 * lin(s.a + 0.8, nothing, t), y: 330 * tip + 420 * sunk }, (q) => youngDish(q, t, { wake: lin(cells - 0.35, s.w('remember') + 0.55, t), tilt: mix(0.44, 0.03, tip) }));
+  if (tip < 0.7) {
     paleRoom(ctx);
-    shot(ctx, { s: 1 + 0.03 * lin(s.a + 0.8, nothing, t), x: -29 * lin(s.a + 0.8, nothing, t), y: 330 * tip }, (c) => youngDish(c, t, { wake: lin(cells - 0.35, s.w('remember') + 0.55, t), tilt: mix(0.44, 0.03, tip) }));
+    theDish(ctx);
+    return undefined;
   }
-  const seen = lin(0.55, 1, tip);
-  if (seen <= 0) return undefined;
   const pull = [q4(lin(misfiled + 0.05, misfiled + 0.32, t)), q4(lin(misfiled + 0.3, misfiled + 0.68, t)), q4(lin(misfiled + 0.64, misfiled + 0.92, t))];
   pull.away = s2(lin(misfiled + 0.94, misfiled + 1.12, t));
   pull.near = s2(lin(torn + 0.75, misfiled + 0.02, t)) * (1 - s2(lin(misfiled + 0.94, misfiled + 1.2, t)));
-  faded(ctx, seen, (c) => fan(c, t, { rise: s2(lin(nothing + 0.05, nothing + 0.6, t)), run: lin(nothing + 0.15, torn + 0.35, t), pull, flush: lin(misfiled + 0.85, misfiled + 1.4, t) }));
+  fan(ctx, t, { there: s2(lin(0.7, 1, tip)), rise: s2(lin(nothing - 0.15, nothing + 0.4, t)), run: lin(nothing - 0.05, torn + 0.35, t), pull, flush: lin(misfiled + 0.85, misfiled + 1.4, t) });
+  if (sunk < 1) theDish(ctx);
   return undefined;
 };
 /** The ribbon curls up from the floor and is the rim of the dish */
@@ -149,11 +174,13 @@ const ribbonToRim = (ctx, u, before, after, t, s) => {
   const go = q4(lin(0, 0.62, u));
   const line = ring.map((p, i) => [mix(lying[i][0], p[0], go), mix(lying[i][1], p[1], go)]);
   cliffPicture(ctx, t, s, false);
-  const seen = lin(0.3, 0.62, u);
-  if (seen > 0) {
+  const grown = s2(lin(0.36, 0.62, u)); // the new room opens inside the ring, from its middle to its rim, and only then to the whole page
+  if (grown > 0) {
+    const rim = resample(dishRing(0.44), 160);
+    const [mx, my] = [rim.reduce((sum, [x]) => sum + x, 0) / 160, rim.reduce((sum, [, y]) => sum + y, 0) / 160];
+    const page = resample([[W / 2, -140], [W + 200, -140], [W + 200, H + 140], [-200, H + 140], [-200, -140], [W / 2, -140]], 160);
     ctx.save();
-    clipTo(ctx, morph(resample(line, 160), resample([[W / 2, -140], [W + 200, -140], [W + 200, H + 140], [-200, H + 140], [-200, -140], [W / 2, -140]], 160), s2(lin(0.55, 0.97, u))));
-    ctx.globalAlpha *= seen;
+    clipTo(ctx, morph(rim.map(([x, y]) => [mix(mx, x, grown), mix(my, y, grown)]), page, s2(lin(0.6, 0.97, u))));
     after(ctx);
     ctx.restore();
   }
@@ -161,16 +188,46 @@ const ribbonToRim = (ctx, u, before, after, t, s) => {
 };
 
 // ── 3.17 · the page of the cut ──
-const cutPicture = (ctx, t, s) => {
+const cutCam = (t, s) => on(740, 560, 1 + 0.13 * lin(s.a + 0.6, s.b, t), 740 - 70 * lin(s.a + 0.6, s.b, t), 560);
+const cutPicture = (ctx, t, s, figure = true, dusk = 1) => {
   const [that, still] = [s.w('that cut'), s.w('may still')];
-  const cam = on(740, 560, 1 + 0.13 * lin(s.a + 0.6, s.b, t), 740 - 70 * lin(s.a + 0.6, s.b, t), 560);
+  const cam = cutCam(t, s);
   handPage(ctx, t, { draw: s2(lin(s.a + 0.35, that - 0.1, t)), close: s2(lin(that + 0.1, still + 0.4, t)), cam });
-  evening(ctx, 700, 500, 0.95);
-  youOnPage(ctx, t, cam);
+  evening(ctx, 700, 500, 0.95, dusk);
+  if (figure) youOnPage(ctx, t, cam, lin(s.b - 1.15, s.b - 0.08, t)); // you leave before the page tips
+};
+/** The leaf in the fan turns towards us and is the page: one sheet from its place in the row to the whole picture, you stand upright on its lower edge */
+const leafToPage = (ctx, u, before, after, t, s) => {
+  if (u <= 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  before(ctx);
+  const go = q4(lin(0.04, 0.97, u));
+  if (go <= 0.001) return undefined;
+  const { top, across, down } = leafPlace();
+  const lerp = (a, b) => a.map((v, i) => mix(v, b[i], go));
+  const [o, x, y] = [lerp(top, [0, 0]), lerp(across, [W, 0]), lerp(down, [0, H])];
+  const crop = lerp([50, 0, 1836, 936], [0, 0, W, H]); // first only the paper, at the end all of the picture
+  const [page, c] = memo('b page of the cut', () => ({ pair: canvas() })).pair;
+  c.reset();
+  const own = { ...s, a: s.r('3.17'), b: s.r('3.18') };
+  cutPicture(c, t, own, false, s2(lin(0.35, 0.95, u))); // it comes out of the light row
+  const corner = (a, b) => [o[0] + x[0] * a + y[0] * b, o[1] + x[1] * a + y[1] * b];
+  const shade = 26 * Math.sin(Math.PI * go);
+  form(ctx, [[0, 0], [1, 0], [1, 1], [0, 1]].map(([a, b]) => corner(a, b).map((v) => v + shade)), `rgba(40,14,60,${0.45 * Math.sin(Math.PI * go)})`);
+  ctx.save();
+  ctx.transform(x[0] / W, x[1] / W, y[0] / H, y[1] / H, o[0], o[1]);
+  ctx.drawImage(page, crop[0], crop[1], crop[2], crop[3], 0, 0, W, H);
+  ctx.restore();
+  const cam = cutCam(t, own);
+  const [fx, fy] = through(cam, [1530, 942]);
+  const size = Math.sqrt((x[0] * y[1] - x[1] * y[0]) / (W * H)) * (W / crop[2]) * cam.s;
+  const foot = corner((fx - crop[0]) / crop[2], (fy - crop[1]) / crop[3]);
+  youOnPage(ctx, t, on(1530, 942, size, ...foot), 0);
+  return undefined;
 };
 
 // ── 3.18 to 3.23 · the mouse ──
-const micePicture = (ctx, t, s) => {
+const micePicture = (ctx, t, s, { floor = null, front = null, dusk = 1 } = {}) => {
   const [mix1, purpose, without, code, faster, greyed, weakened, setBack, tissue, young] = ['scrambled the marks', 'on purpose', 'without changing', 'dna code', 'aged faster', 'fur greyed', 'bodies weakened', 'set the marks', 'tissue in', 'looked young'].map((phrase) => s.w(phrase));
   const work = lin(mix1 - 0.35, without + 0.15, t);
   const cam = way(t, [
@@ -184,6 +241,9 @@ const micePicture = (ctx, t, s) => {
   const gone = lin(leave, arrive, t);
   const along = s2(gone);
   const toWheel = { x: mix(SITS.x, RUNS.x, along), y: mix(SITS.y, RUNS.y, along), size: mix(SITS.size, RUNS.size, along), fast: s2(lin(0, 0.15, gone)), run: (t - leave) * 3.6, face: gone <= 0 ? 1 : gone < 0.5 ? mix(1, -1, s2(lin(0, 0.24, gone))) : mix(-1, 1, s2(lin(0.78, 1, gone))) };
+  // she scurries in over the page as soon as it lies
+  const inn = lin(s.a + 0.12, s.a + 0.98, t);
+  if (inn < 1) Object.assign(toWheel, { x: mix(-430, SITS.x, 1 - (1 - inn) ** 2), y: mix(846, SITS.y, inn), fast: 1 - s2(lin(0.72, 1, inn)), run: t * 3.6 });
   const slow = lin(weakened - 0.7, weakened + 0.9, t);
   const begin = faster - 0.9;
   const ran = Math.max(0, Math.min(t, weakened - 0.7) - begin) + 0.8 * (slow - slow * slow / 2); // seconds of running, it comes to rest
@@ -192,34 +252,40 @@ const micePicture = (ctx, t, s) => {
     gold: s2(lin(without, without + 0.4, t)) * (1 - s2(lin(code + 1, code + 1.5, t))), home: lin(setBack - 0.05, setBack + 0.85, t),
     sitting: t < arrive ? { ...toWheel, sniff: s2(lin(-0.3, 0.6, Math.sin((t - s.a) * 2.1 + 5.2))) * (1 - s2(lin(leave - 0.4, leave, t))) } : null,
     running: t >= arrive ? { grey: s2(lin(greyed - 0.45, greyed + 0.75, t)), slim: s2(lin(weakened - 0.3, weakened + 0.8, t)), run: ran * 3.4, fast: pace, inner: s2(lin(tissue + 0.45, young + 0.35, t)) } : null,
-    spin: -ran * 7.5, age: 28 + 37 * lin(faster - 0.5, weakened + 0.7, t) - 2 * lin(tissue, young, t), scan: t > tissue + 0.05 && t < young + 0.75 ? lin(tissue + 0.05, young + 0.75, t) : null,
+    floor, front, spin: -ran * 7.5, age: 28 + 37 * lin(faster - 0.5, weakened + 0.7, t) - 2 * lin(tissue, young, t), scan: t > tissue + 0.05 && t < young + 0.75 ? lin(tissue + 0.05, young + 0.75, t) : null,
   });
-  evening(ctx, 960, 500, 0.85);
+  evening(ctx, 960, 500, 0.85, dusk);
 };
 /** The page tips back and is the floor under her */
-const tipBack = (ctx, u, before, after) => {
+const tipBack = (ctx, u, before, after, t, s) => {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
-  const go = q4(lin(0, 0.85, u));
-  after(ctx);
-  const seen = 1 - s2(lin(0.62, 0.95, u));
-  if (seen <= 0) return undefined;
-  const [sheet, c] = memo('b tipping page', () => ({ pair: canvas() })).pair;
-  c.reset();
-  before(c);
-  ctx.save();
-  ctx.globalAlpha *= seen;
+  const go = q4(lin(0, 0.72, u));
+  const [sheet, page] = memo('b tipping page', () => ({ pair: canvas() })).pair;
+  page.reset();
+  before(page);
   const STRIPS = 135;
   const top = mix(0, 640, go);
-  for (let i = 0; i < STRIPS; i++) {
-    const [v0, v1] = [i / STRIPS, (i + 1) / STRIPS];
-    const deep = (v) => mix(v, v ** 1.6, go);
-    const [y0, y1] = [mix(top, H, deep(v0)), mix(top, H, deep(v1))];
-    const wide = mix(1, mix(0.49, 1.05, deep(v0)), go);
-    const middle = mix(W / 2, mix(1120, 1150, deep(v0)), go);
-    ctx.drawImage(sheet, 0, v0 * sheet.height, sheet.width, sheet.height / STRIPS, middle - (W * wide) / 2, y0, W * wide, y1 - y0 + 1);
-  }
-  ctx.restore();
+  const lay = (c, from) => {
+    c.save();
+    clipTo(c, box(-200, from, W + 400, H + 200 - from));
+    for (let i = 0; i < STRIPS; i++) {
+      const [v0, v1] = [i / STRIPS, (i + 1) / STRIPS];
+      const deep = (v) => mix(v, v ** 1.6, go);
+      const [y0, y1] = [mix(top, H, deep(v0)), mix(top, H, deep(v1))];
+      const wide = mix(1, mix(0.49, 1.05, deep(v0)), go);
+      const middle = mix(W / 2, mix(1120, 1150, deep(v0)), go);
+      c.drawImage(sheet, 0, v0 * sheet.height, sheet.width, sheet.height / STRIPS, middle - (W * wide) / 2, y0, W * wide, y1 - y0 + 1);
+    }
+    c.restore();
+  };
+  // first it falls in front of everything, then it is the floor and what stands on it comes free from the top down. Only its ink changes
+  const cut = mix(top - 4, H, s2(lin(0.5, 0.66, u)));
+  micePicture(ctx, t, { ...s, a: s.r('3.18'), b: s.r('3.24') }, {
+    floor: (c) => faded(c, 1 - s2(lin(0.66, 0.94, u)), (q) => lay(q, top - 4)),
+    front: cut < H - 1 ? (c) => lay(c, cut) : null,
+    dusk: s2(lin(0, 0.6, u)),
+  });
   return undefined;
 };
 
@@ -233,9 +299,17 @@ const clocksPicture = (ctx, t, s) => {
 };
 
 // ── 3.26 · the archive ──
+/** The film on the wall: the experiment from before, and it runs backwards. go 0..1 = the wax climbs */
+const experiment = (ctx, t, go) => {
+  const shake = 2.2 * Math.sin(Math.floor(t * 12) * 2.4);
+  mouseRoom(ctx, t, {
+    cam: on(640, 590, 1.42, 960, 560 + shake), band: 0, spin: t * 5.5, age: mix(66, 34, s2(go)),
+    running: { grey: 1, slim: 0.55, run: -t * 2.6, fast: 0.85 },
+  });
+};
 const archivePicture = (ctx, t, s) => {
   const [harvard, explained] = [s.w('harvard lab'), s.w('explained')];
-  archive(ctx, t, { beam: s2(lin(harvard + 0.75, harvard + 1.5, t)), label: s2(lin(harvard + 0.55, harvard + 0.95, t)), bright: s2(lin(explained - 0.2, explained + 0.8, t)), cam: push(t, s, 0.035, 1200, 420) });
+  archive(ctx, t, { beam: s2(lin(harvard + 0.75, harvard + 1.5, t)), label: s2(lin(harvard + 0.55, harvard + 0.95, t)), bright: s2(lin(explained - 0.2, explained + 0.8, t)), cam: push(t, s, 0.035, 1200, 420), film: (c) => experiment(c, t, lin(s.a + 0.6, s.b + 0.4, t)) });
 };
 
 export default () => [
@@ -248,9 +322,9 @@ export default () => [
     dive(ctx, u, before, hallWide, { shape: circlePts(x, y, 17 * cam.s), a: [x, y, 34 * cam.s], b: [1040, 530, 1250], show: [0.1, 0.5], open: [0.45, 0.95] });
   } } },
   { id: '3.05', draw: housePicture, out: { k: 'fn', lead: 0, dur: 1.1, fn: seamless(split) } },
-  { id: '3.06', draw: worldsPicture, out: { k: 'fn', lead: 0.35, dur: 1.2, fn: (ctx, u, before, after, t, s) => dive(ctx, u, before, after, { ...bookAt(worldsCam(t, s)), b: [...through(CLIFF, onTome(720, 310)), TOME.w * CLIFF.s], show: [0, 0.3], open: [0.12, 0.8] }) } },
+  { id: '3.06', draw: worldsPicture, out: { k: 'fn', lead: 0.35, dur: 1.2, fn: intoBook } },
   { id: '3.08', draw: cliffPicture, out: { k: 'fn', lead: 0.25, dur: 1.1, fn: seamless(ribbonToRim) } },
-  { id: '3.14', draw: leavesPicture, out: { k: 'fn', lead: 0.1, dur: 0.9, fn: (ctx, u, before, after) => dive(ctx, u, before, after, { shape: rightLeaf(), a: [610, 470, 1000], show: [0, 0.25], open: [0.05, 0.9] }) } },
+  { id: '3.14', draw: leavesPicture, out: { k: 'fn', lead: 0.1, dur: 0.9, fn: leafToPage } },
   { id: '3.17', draw: cutPicture, out: { k: 'fn', lead: 0.45, dur: 1.2, fn: tipBack } },
   { id: '3.18', draw: micePicture, out: { k: 'fn', lead: 0.45, dur: 1.1, fn: (ctx, u, before, after) => {
     const [x, y, w] = musclePlace(RUNS.x, RUNS.y, RUNS.size);

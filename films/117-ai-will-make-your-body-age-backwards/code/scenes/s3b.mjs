@@ -96,12 +96,14 @@ function gapToPages(ctx, u, before, after) {
 // ── 3.30 · three pictures over a mantelpiece, a candle before and a candle after ──
 const FRAMES = [330, 760, 1190].map((x) => [x, 74]);
 const SHELF = 826;
+/** A little back from the page, so that both candles stand wholly in the picture */
+const altarCam = (t, a, b) => on(960, 470, 0.925 + 0.02 * lin(a, b, t), 960, 476);
 function altar(ctx, t, s, { bare = false } = {}) {
   const [sleep, train, food, first, last] = [s.w('sleep'), s.w('training'), s.w('food'), s.w('before'), s.w('after')];
   const lights = [sleep, train, food].map((word) => 0.5 + 0.5 * s2(lin(word - 0.12, word + 0.3, t))); // one sees all three from the start, each lights up on its word
   const warmUp = 0.2 * (0.5 - 0.5 * Math.cos((t - s.a) * 2.6)) * (1 - s2(lin(train - 0.3, train - 0.1, t))); // she tries the weight before her word comes
   const late = s2(lin(first - 0.3, first + 0.2, t));
-  const cam = on(960, 470, 1 + 0.05 * lin(s.a, s.b, t), 960, 470);
+  const cam = altarCam(t, s.a, s.b);
   shot(ctx, cam, (c) => {
     ground(c, 'altar wall', (x, y) => 0.16 + 0.62 * near(x, y, 960, 420, 860, 0.66, 2), [[0, '#0b0a2a'], [0.4, '#2a1d50'], [1, '#6a3f66']]);
     const glowing = Math.max(...lights);
@@ -112,9 +114,9 @@ function altar(ctx, t, s, { bare = false } = {}) {
     mantel(c, glowing);
     const burn = [s2(lin(first - 0.05, first + 0.25, t)), s2(lin(last - 0.05, last + 0.25, t))];
     const foot = SHELF + 16;
-    const rise = q4(lin(last + 0.02, last + 0.6, t));
+    const rise = q4(lin(last - 0.05, last + 0.4, t));
     candle(c, 118, foot, 590, { t, age: 60, wide: 0.23, lit: burn[0], tone: burn[0], run: 0.6, band: 1, side: 1, gap: 0.035, mark: 60, flameSize: 0.17, puddle: 0.6 });
-    candle(c, 1802, foot, 590, { t: t + 4, age: mix(60, 55, rise), wide: 0.23, lit: burn[1], tone: burn[1], run: 0.45, band: 1, side: -1, gap: 0.035, mark: rise > 0.5 ? 55 : 60, flameSize: 0.17, puddle: 0.6 });
+    candle(c, 1802, foot, 590, { t: t + 4, age: mix(60, 53, rise), wide: 0.23, lit: burn[1], tone: burn[1], run: 0.45, band: 1, side: -1, gap: 0.035, mark: rise > 0.5 ? 53 : 60, flameSize: 0.17, puddle: 0.6 });
   });
 }
 function framed(c, x, y, picture, lit) {
@@ -149,7 +151,7 @@ function clipsToFrames(ctx, u, before, after, t, s) {
   after(ctx);
   // the beach goes down to the level of the mantelpiece
   faded(ctx, 1 - s2(lin(0.45, 0.85, u)), (c) => { c.translate(0, 360 * e); before(c); });
-  const cam = on(960, 470, 1 + 0.05 * lin(next.a, next.a + 7.98, t), 960, 470);
+  const cam = altarCam(t, next.a, s.r('3.31'));
   const seen = s2(lin(0.3, 0.8, u));
   const come = s2(lin(0, 0.12, u));
   const ways = FRAMES.map(([x, y], i) => {
@@ -178,7 +180,7 @@ function clipsToFrames(ctx, u, before, after, t, s) {
 // ── 3.31 to 3.33 · Simon measures himself, then only a bulb and a sheet of paper ──
 /** The picture in the middle shrinks into the small screen of his camera */
 const pictureToScreen = (ctx, u, before, after) => shrink(ctx, u, before, after, {
-  shape: screenBack.outline, a: [screenBack.x, screenBack.y, screenBack.w], b: [960, 429, PANEL.w + 60], show: [0.06, 0.3], open: [0.3, 0.92],
+  shape: screenBack.outline, a: [screenBack.x, screenBack.y, screenBack.w], b: [960, 434, (PANEL.w + 60) * 0.94], show: [0.06, 0.3], open: [0.3, 0.92],
 });
 const simon = (ctx, t, s) => {
   const [off, look, moves, feel] = [s.w('unglamorous'), s.r('3.33'), s.w('move'), s.w('any different')];
@@ -224,7 +226,7 @@ function strokeToClip(ctx, u, before, after, t, s) {
 }
 
 // ── 3.35 · the hand reaches into the cell and turns a whole pack of pages ──
-const reach = (ctx, t, s, extra) => cellRoom(ctx, t, { enter: s.w('reach'), inside: s.w('inside'), grab: s.w('change'), turn: s.w('pages'), open: s.w('open'), start: s.a, ...extra });
+const reach = (ctx, t, s, extra) => cellRoom(ctx, t, { enter: s.w('reach'), inside: s.w('inside'), grab: s.w('change'), turn: s.w('pages'), open: s.w('open'), start: s.a, leave: lin(s.b - 0.55, s.b + 0.4, t), ...extra });
 /** The finger draws back and is the whole hand, the page with its clip was only one of many in the big book */
 function fingerToHand(ctx, u, before, after, t, s) {
   if (u <= 0) return before(ctx);

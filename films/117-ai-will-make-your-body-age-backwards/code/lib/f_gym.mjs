@@ -18,7 +18,7 @@ function yearTree(c, t, x, y, year) {
   const [tone, lit, dark] = SEASONS[k].map((colour, i) => mixHex(colour, SEASONS[k + 1][i], share));
   const bare = clamp(1 - Math.abs(season - 3.1) / 0.75); // winter
   const w = 34 + 17 * year;
-  const ring = clamp(1 - (year % 1) * 3) * (year > 0.9 ? 1 : 0);
+  const ring = s2(clamp((year % 1) * 9)) * s2(clamp(1.5 - (year % 1) * 3)) * (year > 0.98 ? 1 : 0);
   const trunk = [[x - w * 0.8, y + 60, 1], [x - w / 2, y - 60], [x - w * 0.42, y - 230], [x - 10, y - 330, 1], [x + 10, y - 330, 1], [x + w * 0.42, y - 230], [x + w / 2, y - 60], [x + w * 0.8, y + 60, 1]];
   for (const [bx, by, bw] of [[-190, -350, 17], [180, -370, 17], [-90, -440, 14], [96, -452, 14], [6, -480, 14], [-250, -270, 11], [240, -280, 11]]) lineOf(c, spline([[x, y - 190], [x + bx * 0.45, y + by * 0.7], [x + bx, y + by]], 12), [[bw + 2 * year, '#5a3a5c'], [bw * 0.35, '#e8a87c', 0.8]]);
   body(c, (q) => blob(q, trunk), '#5a3a5c', fade(x + w, y - 100, x - w * 0.3, y - 100, '#ffc48c', 0.85));
@@ -71,7 +71,7 @@ export function gym(ctx, t, { bend = 0, year = 0, line = 0, slip = 0, rest = 0, 
       const px = x + (i - 1.5) * 118;
       const py = y + (i % 2 ? 12 : 0);
       blot(ctx, px, py - 2, 62, 9, '#3a2050', 0.6);
-      personF(ctx, px, py, h, { t: t + i * 1.7 + g, look: aged(look, hair), hair: cut, arms: g ? (i % 2 ? 'pocket' : 'down') : 'reach', raise: g ? 0 : 0.45 + 0.25 * Math.sin(t * 2.2 + i), l: g ? 1 : 0.15, r: g ? 0.15 : 1, shade: 0.7 });
+      personF(ctx, px, py, h, { t: t + i * 1.7 + g, look: aged(look, hair), hair: cut, arms: g ? (i % 2 ? 'pocket' : 'down') : 'reach', raise: g ? 0 : (0.45 + 0.25 * Math.sin(t * 2.2 + i)) * (1 - slip), sit: 0.3 * slip, nod: -0.5 * slip, l: g ? 1 : 0.15, r: g ? 0.15 : 1, shade: 0.7 });
     });
   });
   // the front group with its bar
@@ -99,9 +99,9 @@ export function gym(ctx, t, { bend = 0, year = 0, line = 0, slip = 0, rest = 0, 
     const w = group.half * own * (g ? 1 : 0.94);
     if (w <= 1) return;
     const size = group.h / 590;
-    const low = g ? 34 * slip : 0;
+    const low = g ? 60 * slip : 0;
     if (slip > 0 && g) { ctx.save(); ctx.setLineDash([16, 13]); lineOf(ctx, [[group.x - w, at], [group.x + w, at]], [[4, '#fff0c4', 0.9 * clamp(slip * 4)]]); ctx.restore(); }
-    if (!g || slip < 0.02) halo(ctx, group.x, at, w * 0.7, '#ffc75a', 0.35 * own * (g ? 0.5 : 1), { grain: 0.3 });
+    halo(ctx, group.x, at, w * 1.1, '#ffc75a', 0.5 * own * (g ? 0.5 * (1 - slip) : 1), { flat: 0.1, grain: 0.2 });
     lineOf(ctx, [[group.x - w, at + low], [group.x + w, at + low]], [[18 * size, '#7a3f2c', 0.55], [11 * size, g ? mixHex('#ffc24a', '#a8829c', Math.round(slip * 10) / 10) : '#ffc24a'], [4 * size, g ? mixHex('#fff6d0', '#d8b8c4', Math.round(slip * 10) / 10) : '#fff6d0']]);
   });
   motes(ctx, t, { x: 380, y: 160, w: 1160, h: 760 }, 34, '#fff0c4', 1.1);

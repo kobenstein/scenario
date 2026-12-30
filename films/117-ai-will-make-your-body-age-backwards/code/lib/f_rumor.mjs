@@ -73,7 +73,7 @@ export function nineTell(ctx, t, { bend, fall = 1, step = 0, rise = 0, colour = 
       const [px, py, ph, pf] = row(i);
       const lift = s2(clamp(e * 1.4 - 0.05 * i));
       const x = mix(mix(wx, rx, own), px, lift);
-      return { i, x, y: mix(mix(wy, ry, own), py, lift), h: mix(mix(wh, rh, own), ph, lift), turn: mix(mix(1, face, own), pf, lift), bow: mix(mix(0.02 + 0.66 * old(i) ** 1.2, 0.72 + 0.2 * old(i), own), 0.03, lift), nod: mix(mix(-0.5 * old(i), -0.7, own), 0, lift), stick: old(i) > 0.6 ? 1 - lift : 0, lift };
+      return { i, own, x, y: mix(mix(wy, ry, own), py, lift), h: mix(mix(wh, rh, own), ph, lift), turn: mix(mix(1, face, own), pf, lift), bow: mix(mix(0.02 + 0.66 * old(i) ** 1.2, 0.72 + 0.2 * old(i), own), 0.03, lift), nod: mix(mix(-0.5 * old(i), -0.7, own), 0, lift), stick: old(i) > 0.6 ? 1 - lift : 0, lift };
     }).toSorted((a, b) => (e > 0.5 ? a.i - b.i : a.y - b.y));
     for (const p of people) {
       const turn = Math.sign(p.turn || 1) * Math.max(0.12, Math.abs(p.turn));
@@ -84,7 +84,7 @@ export function nineTell(ctx, t, { bend, fall = 1, step = 0, rise = 0, colour = 
       c.translate(p.x + 34 * tell, p.y);
       c.scale(turn, 1);
       const look = mode === 'flat' ? flatLook(TONES[p.i]) : lookOf(p.i);
-      const wear = { t: t + p.i, look, hair: mode === 'flat' && p.lift < 0.45 ? 'short' : p.i === 8 ? 'bun' : CUTS[p.i], bow: p.bow + 0.13 * tell - 0.04 * hears, nod: p.nod + 0.12 * tell, turn: 1 - 0.5 * hears, l: p.i === 8 ? 0.2 : 0.25, r: 0.95, shade: 0.7 };
+      const wear = { t: t + p.i, look, hair: mode === 'flat' && p.lift < 0.45 && !(p.i === 8 && p.own > 0.5) ? 'short' : p.i === 8 ? 'bun' : CUTS[p.i], bow: p.bow + 0.13 * tell - 0.04 * hears, nod: p.nod + 0.12 * tell, turn: 1 - 0.5 * hears, l: p.i === 8 ? 0.2 : 0.25, r: 0.95, shade: 0.7 };
       if (p.i === 8 && p.lift > 0.5) doctorArms(c, t, p, wear, pocket, writes, mode === 'flat');
       else if (p.i < 8 && tell > 0.02 && p.lift > 0.9) personS(c, 0, 0, p.h, { ...wear, arms: 'open', act: tell });
       else personS(c, 0, 0, p.h, { ...wear, arms: 'down' });
@@ -111,7 +111,7 @@ export function nineTell(ctx, t, { bend, fall = 1, step = 0, rise = 0, colour = 
 }
 /** The doctor listens with the pen on her sheet, then puts it into her breast pocket */
 function doctorArms(c, t, p, wear, pocket, writes, plain) {
-  personS(c, 0, 0, p.h, { ...wear, arms: 'none', bow: 0.03 + 0.05 * (1 - pocket), nod: 0.05 - 0.25 * (1 - pocket) + 0.1 * Math.sin(t * 2) * writes });
+  personS(c, 0, 0, p.h, { ...wear, arms: 'none', bow: mix(wear.bow, 0.03 + 0.05 * (1 - pocket), s2(clamp(p.lift * 2 - 1))), nod: mix(wear.nod, 0.05 - 0.25 * (1 - pocket) + 0.1 * Math.sin(t * 2) * writes, s2(clamp(p.lift * 2 - 1))) });
   if (plain) return;
   scaled(c, 0, 0, p.h / 1000, (q) => {
     reachArm(q, [20, -752], [104, -500], DOCTOR, { w: 42, first: 150, second: 150, bend: 1, l: 0, r: 0.5, far: true }); // the other hand keeps the board

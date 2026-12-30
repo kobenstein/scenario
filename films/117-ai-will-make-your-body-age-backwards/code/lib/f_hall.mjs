@@ -1,6 +1,6 @@
 // S.21 to S.26: a nursing home in 1990. The long hall in the late light, ten people around ninety, a blanket, iron, a leg that lifts, and the hall again from far away.
-import { art, blob, circlePts, clamp, form, halo, limb, mix, personS, s2, spline, W } from '../../../../bausatz/index.mjs';
-import { aged, blot, dusk, faded, lineOf, motes, page, TAU } from './f_kit.mjs';
+import { art, blob, circlePts, clamp, form, halo, limb, mix, personS, s2, spline, type, W } from '../../../../bausatz/index.mjs';
+import { aged, blot, dusk, faded, lineOf, motes, page } from './f_kit.mjs';
 import { body, fade, flame, rim } from './signs.mjs';
 
 /** Two views of the same room, metres → page. eye = height of the eye, back = metres further away */
@@ -83,8 +83,11 @@ export function hall(ctx, t, { view = 'door', candles = 0, empty = 0, dust = 1, 
 }
 
 // ── S.23, S.24 · the blanket ──
-/** The blanket over the whole page. low = page y of its lower edge, off 0..1 = it is drawn away to the upper left */
-export function bigBlanket(ctx, t, { low, off = 0 }) {
+const PATCHES = [['#8a5a86', '#e8b48c', '#4c7f8c', '#c98a4e', '#5d63a4'], ['#d9b48c', '#6a4a86', '#b0708a', '#3f6f86', '#e2c49a']].map((row) => row);
+/** Page y at which the fringe comes to rest: under it one still sees the floor and their feet */
+export const LAID = 846;
+/** The patchwork blanket over the whole page. low = page y of its lower edge, off 0..1 = it is drawn away to the upper left, dark 0..1 = it gets quiet under it */
+export function bigBlanket(ctx, t, { low, off = 0, dark = 0 }) {
   if (low < -120 || off >= 1) return;
   const wave = (x, k, amp = 1) => amp * (46 * Math.sin(x * 0.0031 + k * 0.9 + t * 1.6) + 20 * Math.sin(x * 0.0083 - t * 2.1 + k));
   const shift = [-3500 * off, -300 * off];
@@ -103,16 +106,30 @@ export function bigBlanket(ctx, t, { low, off = 0 }) {
   ctx.beginPath();
   shape.forEach((q) => ctx.lineTo(...q));
   ctx.clip();
+  const SIZE = 196; // patches sewn together, each hangs a little with the cloth
+  const corner = (i, k) => { const x = -300 + i * SIZE; return [x + 10 * Math.sin(k * 1.7 + i), low - 62 - k * SIZE + 0.8 * wave(x, k * 0.8 + 0.4) + 90 * Math.sin((Math.PI * (x + 300)) / (W + 1000)) * (1 - 0.1 * k)]; };
+  for (let k = 0; k < 7; k++) for (let i = 0; i < 15; i++) {
+    const four = [corner(i, k), corner(i + 1, k), corner(i + 1, k + 1), corner(i, k + 1)];
+    if (four.every(([, y]) => y + shift[1] < -160)) continue;
+    form(ctx, four, PATCHES[(i + k) % 2][(i * 3 + k * 2) % 5]);
+    const [mx, my] = four.reduce(([a, b], [x, y]) => [a + x / 4, b + y / 4], [0, 0]);
+    const seam = four.map(([x, y]) => [mix(mx, x, 0.88), mix(my, y, 0.88)]);
+    ctx.save();
+    ctx.setLineDash([15, 12]);
+    lineOf(ctx, [...seam, seam[0]], [[4.5, '#fff0cc', 0.62]]);
+    ctx.restore();
+    lineOf(ctx, [...four, four[0]], [[5, '#33235c', 0.7]]);
+  }
   for (let k = 0; k < 7; k++) { // folds that hang like waves
     const y = low - 150 - k * 190;
     const line = Array.from({ length: 25 }, (_, i) => { const x = -300 + (i * (W + 1000)) / 24; return [x, y + wave(x, k + 1, 1.3) + 120 * Math.sin((Math.PI * i) / 24 + k)]; });
     const band = [...line, ...line.toReversed().map(([x, py]) => [x, py + 104])];
-    body(ctx, band, null, fade(960, y - 30, 960, y + 190, '#a87aa8', 0.5), fade(960, y + 230, 960, y + 60, '#2a1f58', 0.55));
-    if (k === 0 || k === 1) lineOf(ctx, line.map(([x, py]) => [x, py + 150]), [[k ? 26 : 46, '#d9a26c', 0.85], [k ? 6 : 9, '#ffe3b0', 0.7]]);
+    body(ctx, band, null, fade(960, y - 30, 960, y + 190, '#ffd9a8', 0.4), fade(960, y + 230, 960, y + 60, '#2a1f58', 0.6));
   }
+  if (dark > 0) { ctx.globalAlpha *= 0.42 * dark; ctx.fillStyle = '#1c1650'; ctx.fillRect(-400, -500, W + 1200, 2400); }
   ctx.restore();
-  lineOf(ctx, edge, [[15, '#2a1f58'], [9, '#d9a26c'], [3, '#ffe9c0']]);
-  for (let i = 0; i < 90; i++) { const u = i / 90; const at = u * n; const j = Math.floor(at); const [x, y] = [mix(edge[j][0], edge[j + 1][0], at - j), mix(edge[j][1], edge[j + 1][1], at - j)]; lineOf(ctx, [[x, y], [x + 8 * Math.sin(i + t * 2), y + 40]], [[6, i % 2 ? '#c98f64' : '#a8705c']]); }
+  lineOf(ctx, edge, [[46, '#2a1f58'], [38, '#c98a5c'], [6, '#ffe9c0', 0.8]]);
+  for (let i = 0; i < 90; i++) { const u = i / 90; const at = u * n; const j = Math.floor(at); const [x, y] = [mix(edge[j][0], edge[j + 1][0], at - j), mix(edge[j][1], edge[j + 1][1], at - j)]; lineOf(ctx, [[x, y + 14], [x + 9 * Math.sin(i + t * 2), y + 66]], [[8, i % 2 ? '#e0b080' : '#b87c62']]); }
   ctx.restore();
 }
 /** An iron disc from the front, r = radius, part 0..1 = how much of it is there, from below */
@@ -125,8 +142,20 @@ export const ironDisc = (ctx, x, y, r, { rot = 0, part = 1, glint = 0 } = {}) =>
     const k = m / 100;
     const ring = (rr) => (q) => q.arc(m, m, rr * k, 0, 7);
     body(c, ring(97), '#39407a', fade(m - 80 * k, m - 90 * k, m + 10 * k, m + 10 * k, '#ffd9a0', 0.9), fade(m + 90 * k, m + 90 * k, m, m, '#141438', 0.9), rim(ring(97), '#8f9ad0', 5 * k, 0.7));
-    body(c, ring(76), '#2a2f64', fade(m + 60 * k, m + 70 * k, m - 20 * k, m - 10 * k, '#a87a94', 0.7), fade(m - 70 * k, m - 70 * k, m, m, '#12122f', 0.85));
-    for (let i = 0; i < 3; i++) { const a = (i / 3) * TAU - 0.5; body(c, limb([[m + Math.cos(a) * 26 * k, m + Math.sin(a) * 26 * k], [m + Math.cos(a) * 74 * k, m + Math.sin(a) * 74 * k]], [15 * k, 12 * k]), '#434a8a', fade(m - 60 * k, m - 60 * k, m + 40 * k, m + 40 * k, '#ffd0a0', 0.6)); }
+    body(c, ring(78), '#2f3570', fade(m + 60 * k, m + 70 * k, m - 20 * k, m - 10 * k, '#a87a94', 0.6), fade(m - 74 * k, m - 74 * k, m - 6 * k, m - 6 * k, '#12122f', 0.9)); // a cast plate: a thick rim, a sunken face, letters that stand out of it
+    c.strokeStyle = '#565fa6';
+    c.lineWidth = 3 * k;
+    c.beginPath();
+    ring(41)(c);
+    c.stroke();
+    for (const [side, text] of [[-1, 'HEAVY'], [1, 'IRON']]) for (const [i, letter] of [...text].entries()) {
+      const a = side * (-Math.PI / 2) * -1 + side * -1 * (i - (text.length - 1) / 2) * 0.34;
+      c.save();
+      c.translate(m + Math.cos(a) * 60 * k, m + Math.sin(a) * 60 * k);
+      c.rotate(a + (side < 0 ? Math.PI / 2 : -Math.PI / 2));
+      type(c, letter, 0, 9 * k, { size: 25 * k, font: 'sans', weight: 800, align: 'center', color: '#c9a690' });
+      c.restore();
+    }
     body(c, ring(30), '#4a5296', fade(m - 26 * k, m - 30 * k, m + 8 * k, m + 8 * k, '#ffe6b0', 0.9), rim(ring(30), '#1b1c48', 5 * k, 0.6));
     form(c, ring(11), '#100f2c');
   }, 1);
@@ -218,9 +247,9 @@ export function theLeg(ctx, t, { up, second, third, first = 1 }) {
   lineOf(ctx, [[1452 + 40, PULLEY[1] + 30], [1452 + 40, bar]], cable);
   body(ctx, (c) => c.roundRect(1160, bar - 15, 584, 30, 15), '#8a8fc0', fade(1300, bar - 20, 1310, bar + 14, '#ffe9bc', 0.9));
   // one disc, then two, then nearly three
-  const slots = [[1262, first, 1], [1452, second, 1], [1642, third, 0.74]];
+  const slots = [[1262, first, 1], [1452, second, 1], [1642, third, 0.74]]; // 1 + 1.74 = the 174 percent more
   for (const [i, [x, come, part]] of slots.entries()) if (come > 0) {
-    const y = bar + 118 + 420 * (1 - s2(come));
+    const y = bar + 118 + 700 * (1 - s2(come)); // from below the page
     if (part < 1) faded(ctx, 0.5 * s2(come), (c) => lineOf(c, circlePts(x, y, 88, 60), [[4, '#ffe0a8']]));
     ironDisc(ctx, x, y, 92, { rot: i, part, glint: clamp(come * 1.2 - 0.2) % 1 });
     lineOf(ctx, [[x, bar], [x, y - 60]], [[9, '#2a1f50'], [4, '#f0cf9c']]);

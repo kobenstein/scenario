@@ -109,6 +109,7 @@ function bowl(ctx, x, y, w, come) {
     const random = prng(181);
     for (let i = 0; i < 13; i++) { const a = -2.9 + (i / 12) * 2.65; const [px, py] = [x + Math.cos(a) * 138, y - 134 + Math.sin(a) * 46]; body(c, (q) => blob(q, [[px - 34, py + 26], [px - 18, py - 26 - 24 * random()], [px + 16, py - 30 - 18 * random()], [px + 34, py + 24]]), ['#3f7a5c', '#5a9a5c', '#2f6a64'][i % 3], fade(px + 34, py - 40, px - 10, py + 10, '#e0f4a4', 0.7)); }
     const shell = (q) => { q.moveTo(x - w / 2, y - 128); q.bezierCurveTo(x - w * 0.42, y + 8, x + w * 0.42, y + 8, x + w / 2, y - 128); q.closePath(); };
+    body(c, (q) => blob(q, [[x - 84, y - 44, 1], [x + 84, y - 44, 1], [x + 72, y - 2, 1], [x - 72, y - 2, 1]]), '#8a4a40', fade(x + 90, y - 20, x - 10, y - 20, '#ffcf98', 0.7)); // its foot stands on the sill
     body(c, shell, '#c87848', fade(x + w * 0.5, y - 120, x - w * 0.1, y - 40, '#ffe4a8', 0.85), fade(x - w * 0.5, y - 60, x - w * 0.02, y - 60, '#4a2450', 0.75));
     lineOf(c, circlePts(x, y - 128, 1, 40, 0).slice(0, 21).map(([px, py]) => [x + (px - x) * w * 0.5, y - 128 + (py - y + 128) * 12]), [[9, '#ffd9a0', 0.8]]);
   });

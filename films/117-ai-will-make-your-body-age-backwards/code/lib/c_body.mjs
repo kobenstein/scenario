@@ -26,12 +26,16 @@ const WAYS = memo('c threads', () => GOALS.map(wayTo));
 /** cam = framing · cough 0..1 = the pane shakes a little · reach 0..1 = the threads go up · names of the organs 0..1 · bare = the threads alone are left out */
 export function giantAndDish(ctx, t, { cam, reach, organs, snow, threads = 1 }) {
   shot(ctx, cam, (c) => {
-    ground(c, 'body night', (x, y) => 0.08 + 0.5 * near(x, y, 960, 480, 700, 0.9, 1.6), [[0, '#0a0a2c'], [0.4, '#1a1c5e'], [0.8, '#3d3c98'], [1, '#6a62b4']]);
+    ground(c, 'body night', (x, y) => 0.12 + 0.66 * near(x, y, 960, 480, 760, 0.95, 1.5), [[0, '#0a0a2c'], [0.4, '#1a1c5e'], [0.8, '#3d3c98'], [1, '#6a62b4']]);
     const floor = art('c body floor', W + 240, 260, (q) => {
       form(q, box(0, 60, W + 240, 200), '#0c0d38', fade(1080, 60, 1080, 220, '#4c4488', 0.75), fade(200, 60, 900, 60, '#0a0a2c', 0.8), fade(2000, 60, 1260, 60, '#0a0a2c', 0.8));
     }, 1.6);
     c.drawImage(floor, -120, 920, W + 240, 260);
-    form(c, (q) => q.ellipse(960, 1014, 250, 20, 0, 0, 7), 'rgba(4,4,24,.7)');
+    // the dish is the only lamp: both feet throw their shadow outwards, away from it
+    c.drawImage(art('c feet shadows', 1400, 260, (q) => {
+      q.translate(-260, -900);
+      for (const s of [-1, 1]) form(q, [[960 + s * 48, 1016], [960 + s * 74, 996], [960 + s * 700, 984], [960 + s * 700, 1160], [960 + s * 420, 1160]], null, fade(960 + s * 60, 1000, 960 + s * 640, 1060, '#05051e', 0.95));
+    }, 2), 260, 900, 1400, 260);
     form(c, box(890, 972, 140, 44), '#12123f'); // the floor between the feet lies in their shadow
     giantFront(c, ...FOOT, TALL, { t, pose: 'stand', up: 0.75, key: 0, aura: 1 });
     glass(c, t, snow);
@@ -119,6 +123,8 @@ function glass(c, t, snow) {
 // ── the wall that goes out ──
 const COLS = Array.from({ length: 13 }, (_, i) => i * 160);
 const LINES = [110, 330, 550, 770, 990];
+/** Your skin and your coat as everywhere in the film: the light of c_camera.mjs makes this picture brighter by two thirds, so they are painted darker */
+const YOURS = { ...LOOK.yellow, skin: ['#74503a', '#b98a58', '#432a24'], coat: ['#a87420', '#d8b468', '#643610'] };
 /** out 0..1 = row by row the switches go dark · ring = { r, lit } the hoop · pill 0..1 = the tablet in the middle · palm 0..1 = the hand under it */
 export function darkWall(c, t, { out, ring, pill, palm, pipes = 1 }) {
   ground(c, 'dark wall', (x, y) => 0.06 + 0.2 * near(x, y, 960, 500, 900, 0.7), [[0, '#06061f'], [0.5, '#12123c'], [1, '#26225c']]);
@@ -135,17 +141,17 @@ export function darkWall(c, t, { out, ring, pill, palm, pipes = 1 }) {
     const step = Math.round(on5[row] * 5) / 5;
     wallSwitch(c, x, y, 150, { on: step, lit: step, warm: 0.2 * step });
   }));
-  if (pill > 0 || palm > 0) ground(c, 'pill dark', (x, y) => clamp(1.25 * near(x, y, 960, 520, 560, 0.9, 2.2)), [[0, '#06061f', 0], [1, '#06061f', 0.96]], { alpha: Math.max(pill, palm) });
+  if (pill > 0 || palm > 0) ground(c, 'pill dark', (x, y) => clamp(1.25 * near(x, y, 960, 520, 560, 0.9, 2.2)), [[0, '#2a2872', 0], [0.6, '#221f62', 0.7], [1, '#2c2a78', 0.9]], { alpha: Math.max(pill, palm) });
   if (ring.lit > 0) hoop(c, 960, 470, ring.r, { tilt: 1, part: 'back', lit: ring.lit, t });
   if (pill > 0) halo(c, ...PILL.slice(0, 2), 420, P.g1, 0.55 * pill, { grain: 0.35 });
   if (palm > 0) {
-    const options = { pose: POSE.open, yaw: 0, roll: 8, look: LOOK.yellow, lines: 1, l: 0.35, r: 0.2, top: 0.9 };
-    const sprite = art('c palm', 1100, 1500, (q) => hand(q, ...aim([550, 700], 'palm', 800, options), 800, { ...options, elbow: [640, 1900] }));
+    const options = { pose: POSE.open, yaw: 0, roll: 8, look: YOURS, lines: 0.8, l: 0.3, r: 0.15, top: 0.7 };
+    const sprite = art('c palm', 1100, 1500, (q) => hand(q, ...aim([550, 700], 'palm', 700, options), 700, { ...options, elbow: [640, 1900] }));
     c.drawImage(sprite, PILL[0] - 550, PILL[1] - 700 + 40 + 1300 * (1 - q4(palm)), 1100, 1500);
   }
   if (pill > 0) faded(c, clamp(pill * 3), (q) => tablet(q, PILL[0], PILL[1] - 40 * (1 - q4(pill)), PILL[2] * mix(0.7, 1, q4(pill)), { tilt: 0.86, lit: 1, notch: 1, turn: 0.35, bright: '#fffdf0', colour: '#ffefc4', shade: '#b98a5a' }));
   if (ring.lit > 0) hoop(c, 960, 470, ring.r, { tilt: 1, part: 'front', lit: ring.lit, t });
 }
-export const PILL = [960, 470, 118];
+export const PILL = [960, 470, 92];
 /** The threads of the giant become the conduits of the wall: way i, pipe i as lines with 41 points in px of their pictures, and how far the thread had come */
 export const threadLines = () => WAYS.map((way, i) => [way, Array.from({ length: 41 }, (_, k) => [COLS[i] + 80 + (i > 5 ? 160 : 0), mix(H + 120, -120, k / 40)]), GOALS[i][2]]);

@@ -1,5 +1,5 @@
 // S.09 to S.13: a trial in the villages of rural China. Terraces in the haze, a blood pressure cuff in a yard, two slopes of lanterns, and the table where everybody is still known.
-import { art, blob, clamp, form, halo, lin, mix, mixHex, personF, personS, prng, s2, scaled, spline, type, W } from '../../../../bausatz/index.mjs';
+import { art, blob, circlePts, clamp, form, halo, lin, mix, mixHex, personF, personS, prng, s2, scaled, spline, type, W } from '../../../../bausatz/index.mjs';
 import { aged, blot, chance, dusk, faded, frameOf, lamplight, lampLight, lineOf, LOOKS, page, reachArm, tone } from './f_kit.mjs';
 import { body, fade, rim } from './signs.mjs';
 
@@ -83,8 +83,14 @@ export function yard(ctx, t, { wrap, pump, read }) {
     for (const [x, y, w] of [[1650, 262, 300], [1330, 300, 190]]) { c.save(); c.translate(x, y); c.scale(w / 160, w / 160); c.drawImage(hamlet(1), -210, -214); c.restore(); }
     body(c, [[-140, 300], [W + 140, 300], [W + 140, 860], [-140, 860]], '#c9ae94', fade(1500, 260, 300, 700, '#ffeec2', 0.75), fade(-140, 600, 620, 520, '#56648e', 0.9)); // the wall of the yard
     for (let i = 0; i < 26; i++) body(c, (q) => q.roundRect(-140 + i * 86, 262, 80, 54, [26, 26, 4, 4]), '#34597a', fade(-60 + i * 86, 250, -130 + i * 86, 320, '#cfe0c0', 0.5));
-    body(c, (q) => q.arc(560, 590, 178, 0, 7), '#3d7d74', fade(740, 420, 480, 640, '#e6f0b0', 0.8), rim((q) => q.arc(560, 590, 178, 0, 7), '#e9d9bc', 22, 1)); // the round gate and the terraces behind it
-    for (const [k, y] of [600, 640, 690].entries()) lineOf(c, spline([[392 + k * 6, y], [520, y - 16], [640, y + 10], [730 - k * 8, y - 6]], 20), [[4, '#eef0bc', 0.8]]);
+    body(c, (q) => q.arc(560, 590, 178, 0, 7), '#f0cf9c', fade(640, 440, 560, 640, '#fff6d4', 0.9)); // the round gate: evening sky, and the terraces behind it
+    c.save();
+    c.beginPath();
+    c.arc(560, 590, 178, 0, 7);
+    c.clip();
+    for (const [y, tone] of [[590, '#8a9ab8'], [640, '#5f9488'], [690, '#3d7d74']]) body(c, (q) => blob(q, [[360, y + 14, 1], [450, y - 18], [560, y + 8], [680, y - 24], [780, y, 1], [780, 800, 1], [360, 800, 1]]), tone, fade(700, y - 40, 520, y + 60, '#f2f0b8', 0.6));
+    c.restore();
+    lineOf(c, circlePts(560, 590, 186).concat([[560, 404]]), [[26, '#7a6a72'], [16, '#e9d9bc'], [5, '#fff6dc']]);
     form(c, (q) => q.rect(-140, 850, W + 280, 400), '#8d7f8e', fade(1300, 820, 500, 1160, '#ffe3ac', 0.8), fade(-140, 1000, 460, 940, '#3d4a7c', 0.85));
   });
   blot(ctx, 1010, 1000, 620, 60, '#3a3a68', 0.5);

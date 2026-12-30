@@ -1,5 +1,6 @@
 // Station B, 3.01 to 3.03: a child's bicycle in the high grass, rust in the shape of the flame, and that all of it was only a painting.
-import { art, blob, clamp, form, halo, lin, limb, mix, prng, q4, s2, scaled, W } from '../../../../bausatz/index.mjs';
+import { hand, handAt, makeThing, POSE, space, turnedBody } from '../../../../bausatz/hands.mjs';
+import { art, blob, clamp, form, halo, lin, limb, LOOK, mix, prng, s2, scaled, W } from '../../../../bausatz/index.mjs';
 import { box, clipTo, faded, ground, near, shot, TAU } from './b_kit.mjs';
 import { FLAME } from './b_smoke.mjs';
 import { body, fade, rim, you } from './signs.mjs';
@@ -123,9 +124,10 @@ function rust(ctx, creep) {
     for (let i = 0; i < 2600; i++) form(c, (q) => q.arc(random() * 330, random() * 560, 0.7 + random() * 1.7, 0, 7), ['rgba(48,20,22,.6)', 'rgba(240,150,70,.5)', 'rgba(150,70,34,.6)'][i % 3]);
   }, 1.4), 795, 190, 330, 560);
   ctx.restore();
+  const spot = prng(33); // its own row of numbers: art() above takes some from the other one, but only in the very first picture
   for (let i = 0; i < 26; i++) { // small places where it begins anew
-    const a = random() * TAU;
-    const [x, y, r] = [960 + 205 * Math.cos(a) * (0.75 + 0.5 * random()), 540 + 200 * Math.sin(a) * (0.75 + 0.4 * random()), 2.5 + random() * 6];
+    const a = spot() * TAU;
+    const [x, y, r] = [960 + 205 * Math.cos(a) * (0.75 + 0.5 * spot()), 540 + 200 * Math.sin(a) * (0.75 + 0.4 * spot()), 2.5 + spot() * 6];
     if (y > 250 && y < 700 && x > 740 && x < 1210) form(ctx, (c) => c.ellipse(x, y, r * 1.2 * scale, r * scale, 0, 0, 7), i % 2 ? '#8a4222' : '#b8602c');
   }
 }
@@ -134,28 +136,40 @@ const outline = (() => { // the flame as many small points
   FLAME.forEach(([x, y], i) => { const [nx, ny] = FLAME[(i + 1) % FLAME.length]; for (let k = 0; k < 4; k++) all.push([mix(x, nx, k / 4), mix(y, ny, k / 4)]); });
   return all;
 })();
+const [TIN, BRASS] = [['#a8543c', '#ffc98a', '#4a2448'], ['#c98f4a', '#ffe9ac', '#6a3a4c']];
+const NOSE = 800; // the tip of its spout
+/** An oiler with a long spout, 1000 units = one hand */
+const OILER = makeThing({ long: 1030, hold: [-40, 0] }, (c, { tilt, turn, light, shade }) => {
+  const view = space({ tilt, turn });
+  const outline = turnedBody(c, view, [[-230, 118], [-215, 128], [106, 128]], { colours: TIN, light, shade, end: TIN });
+  turnedBody(c, view, [[104, 135], [130, 135]], { colours: BRASS, light, shade, end: BRASS });
+  turnedBody(c, view, [[128, 122], [196, 92], [262, 30]], { colours: TIN, light, shade });
+  turnedBody(c, view, [[254, 30], [330, 18], [NOSE, 8]], { colours: BRASS, light, shade });
+  return outline;
+}).held();
+const OILING = { look: LOOK.yellow, side: 'left', pose: POSE.mug, yaw: 40, l: 0.3, r: 1, top: 0.6 };
+const TIP = [1040, 404]; // where the drops leave the spout
+/** Your hand comes in with the oiler: the best you can do */
 function oilCan(ctx, t, oil) {
-  const come = q4(clamp(oil / 0.7 + 0.9));
-  const [x, y] = [mix(2150, 1452, come), mix(-160, 128, come)];
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(-0.42 + 0.04 * Math.sin(t * 3));
-  ctx.drawImage(art('b oil can', 520, 330, (c) => {
-    c.translate(420, 150);
-    form(c, limb([[-60, 20], [-200, -20], [-372, -96]], [20, 12, 5], 20), '#6a3a5a', fade(-200, 20, -200, -60, '#e0a070', 0.7));
-    const can = [[-86, 40], [-60, -40], [60, -40], [88, 40], [88, 150], [-86, 150]];
-    body(c, (q) => blob(q, can, { k: 0.3 }), '#a8543c', fade(90, 150, -30, 0, '#4a2448', 0.9), fade(-90, 0, 30, 60, '#f0a860', 0.7), rim((q) => blob(q, can, { k: 0.3 }), '#ffe0a0', 9, 0.8));
-  }), -420, -150, 520, 330);
-  ctx.restore();
-  const nose = [x - 372 * Math.cos(-0.42) - 96 * Math.sin(0.42), y + 372 * Math.sin(0.42) - 96 * Math.cos(0.42)];
+  const come = s2(clamp(oil / 0.7 + 0.95));
+  const size = 360;
+  const options = { ...OILING, roll: -64 + 26 * (1 - come) + 1.2 * Math.sin(t * 3) };
+  const { grip } = handAt(0, 0, size, options);
+  const [dx, dy] = space({ tilt: grip.tilt, turn: grip.turn }).at(NOSE + 40);
+  const a = grip.angle; // in radians
+  const k = size / 1000;
+  const x = TIP[0] - grip.x - k * (dx * Math.cos(a) - dy * Math.sin(a)) + 1000 * (1 - come);
+  const y = TIP[1] - grip.y - k * (dx * Math.sin(a) + dy * Math.cos(a)) - 330 * (1 - come);
+  if (come > 0) hand(ctx, x, y, size, { ...options, holds: OILER, elbow: [x + 1500, y + 330] });
+  const nose = TIP;
   for (let i = 0; i < 6; i++) {
     const u = oil - i * 0.62;
     if (u < 0) continue;
     const fall = 0.5 * 1500 * u * u;
     const py = nose[1] + fall;
-    if (py > 640) { // it runs down over the rust
-      const run = clamp((u - Math.sqrt((640 - nose[1]) / 750)) / 1.1);
-      if (run < 1) faded(ctx, 1 - run, (c) => form(c, limb([[nose[0], 330], [nose[0] - 6, 330 + 260 * run]], [3, 9]), '#ffd98a'));
+    if (py > nose[1] + 150) { // it runs down over the rust
+      const run = clamp((u - Math.sqrt(150 / 750)) / 1.1);
+      if (run < 1) faded(ctx, 1 - run, (c) => form(c, limb([[nose[0], nose[1] + 110], [nose[0] - 6, nose[1] + 110 + 170 * run]], [3, 9]), '#ffd98a'));
       continue;
     }
     form(ctx, (c) => blob(c, [[nose[0], py - 26], [nose[0] + 9, py], [nose[0], py + 11], [nose[0] - 9, py]]), '#ffcf6a', fade(nose[0] + 9, py, nose[0] - 4, py, '#a85c24', 0.7));
