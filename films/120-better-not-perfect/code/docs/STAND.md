@@ -13,9 +13,10 @@ Stand 30.12.2026. **Konto A baut** (Branch `claude/project-thread-rh5eyn`, Auftr
 6. **Zeitleiste fertig:** `code/audio/timing.json`, 15:33 Minuten, 272 Sätze, Werbepausen bei 2:26, 5:20, 8:13 und 11:59. Fünf Clips, 42,5 s (4,6 %), Abstände 52,7 und 47,0 s (Regel 45). Neu bauen: `bash code/audio/fetch_work.sh`, dann `bash code/audio/rerun.sh`.
 
 7. **Musik fertig:** acht Stücke M0 bis M7, eines je Kapitel, auf Stimmen geprüft (keine drin) und zur Sicherheit davon befreit. Vorgaben in `code/audio/music/prompts.json`, Dateien im privaten Repo `uebergabe/120/musik/`.
+8. **Bildplan fertig:** `code/docs/pictures.tsv` und `shots.md` (277 Zeilen, 172 Motive, Erklärgrafik 67 %), `MOTION.md` (Leitbild, Fäden, Nähte), `BAUBRIEF.md`, gemeinsame Dinge in `code/lib/f120_teile.mjs`. Die Clips laufen über `code/audio/clip_frames.sh`.
 
 ## Danach
-Ablauf nach Skill `good-takeoff-pipeline`: Bildplan (läuft: `code/docs/pictures.tsv`), Thumbnails, Hook, Bau je Station mit Kritik, Geräusche per Code, Render, Mix, Upload.
+Ablauf nach Skill `good-takeoff-pipeline`: Bau je Station mit Kritik (läuft), Thumbnails, Geräusche per Code, Render, Mix, Upload.
 
 - **Kosten:** Für diesen Film gilt keine fal-Grenze. Die 20 Euro betreffen nur Filme, in denen Gemini und ChatGPT über fal befragt werden (Lino 30.12.). Ausgaben in [verbrauch.md](../../verbrauch.md) eintragen.
 - **Termin:** kein fester. Der fertige Film kommt auf den nächsten freien Tag um 17:00 Wien, aber **nicht vor dem 1.1.2027**, weil der Satz „From this January, New York makes the biggest labs report serious accidents“ erst dann stimmt. Kurz vor der Veröffentlichung prüfen, ob das Gesetz (RAISE Act) wirklich gilt.

@@ -1,0 +1,2495 @@
+[
+{
+"id": "H.01",
+"start": 0.72,
+"dur": 4.28,
+"text": "Somewhere in the future of artificial intelligence, you get an offer.",
+"type": "W",
+"picture": "LEITBILD 1 = Thumbnail A: Von ganz unten. Ein Türpfosten aus rohem honigfarbenem Holz steht haushoch in der Nacht, die Bleistiftstriche daran sind lang wie Balken. Dahinter schiebt sich lautlos eine Perle herauf, groß wie ein Mond, mit einem Rand aus Cyan. Ihr Licht wandert über die Maserung bis zu dir, winzig im gelben Mantel, einen Schuh in der Hand",
+"mark": "N*"
+},
+{
+"id": "H.02",
+"start": 5.0,
+"dur": 4.23,
+"text": "A perfect world, and all you have to do is say one word.",
+"type": "M",
+"picture": "⇐ die Perle rollt auf uns zu, wir fallen durch ihren Glanz hinein. „A perfect world“ ein Tal ohne einen Makel: links und rechts genau gleich, jeder Baum eine glatte Kugel, kein Schatten · „one word“ am Himmel über der Mitte bleibt eine Lücke frei, so groß wie ein einziges Wort, darin blinkt ein Schreibstrich",
+"mark": "N"
+},
+{
+"id": "H.03",
+"start": 9.23,
+"dur": 6.56,
+"text": "It comes late one evening, while you're taking off your shoes by the front door, in the friendly voice of a superintelligence.",
+"type": "S",
+"picture": "⇐ der Schreibstrich ist die Lichtkante unter deinem Hut am Garderobenhaken. Der Hausflur im Schnitt, spät am Abend: Haustür in abgewetztem Flaschengrün, daneben der Pfosten, Treppe, eine Lampe. Du stehst auf einem Bein und ziehst den Schuh aus · „friendly voice“ in der runden Sprechanlage neben der Tür gehen die Löcher der Reihe nach cyan an, im Takt der Stimme, und ein warmer Kreis fällt auf die Dielen",
+"mark": "N"
+},
+{
+"id": "H.04",
+"start": 15.79,
+"dur": 3.07,
+"text": "It can end war, it says, and hunger.",
+"type": "E",
+"picture": "⇐ die Löcher der Sprechanlage sind Saatlöcher in schwarzer Erde. „end war“ zwei Panzerspuren laufen durch nassen Acker bis zum Horizont, die Kettenglieder sind Furchen · „and hunger“ aus jedem Abdruck schiebt sich Weizen, die Spur wird ein goldener Streifen",
+"mark": "N"
+},
+{
+"id": "H.05",
+"start": 18.86,
+"dur": 2.14,
+"text": "Everyone you love will be safe.",
+"type": "M",
+"picture": "dieselbe Spur: Die Ähren neigen sich von beiden Seiten zusammen und sind ein Dach, darunter schlafen klein und dicht nebeneinander alle, die du liebst",
+"mark": "B"
+},
+{
+"id": "H.06",
+"start": 21.0,
+"dur": 5.91,
+"text": "Starting tomorrow, everything gets better and better, and the moment it's perfect, you say the word.",
+"type": "E",
+"picture": "⇐ das Ährendach klappt auf, es ist die Markise über deiner Straße. Blick von deiner Schwelle die Straße hinunter: „better“ eine Welle läuft hindurch, Pfützen sind weg, der schiefe Zaunpfahl steht gerade · „and better“ zweite Welle, alle Bäume tragen, alle Fenster leuchten · „perfect“ dritte Welle, links und rechts sind genau gleich · an deinem Mund wartet eine leere Sprechblase",
+"mark": "N"
+},
+{
+"id": "H.07",
+"start": 26.91,
+"dur": 1.2,
+"text": "Stop.",
+"type": "M",
+"picture": "„Stop.“ füllt die Sprechblase. Im selben Moment steht alles: der Strahl des Brunnens, die Wäsche im Wind, der Ball vor der Kinderhand",
+"mark": "B*"
+},
+{
+"id": "H.08",
+"start": 28.11,
+"dur": 0.7,
+"text": "\"And then?\"",
+"type": "M",
+"picture": "dieselbe Straße, nur du bewegst dich noch und drehst den Kopf",
+"mark": "B"
+},
+{
+"id": "H.09",
+"start": 28.81,
+"dur": 1.0,
+"text": "you ask.",
+"type": "M",
+"picture": "dein Schatten ist der einzige, der sich rührt",
+"mark": "B"
+},
+{
+"id": "H.10",
+"start": 29.81,
+"dur": 1.66,
+"text": "\"Then it stays that way.\"",
+"type": "E",
+"picture": "dieselbe Straße: Perlglanz läuft vom Ende her über Häuser, Bäume und Menschen und wird hart wie Porzellan. Beim letzten Wort erreicht er deine Türschwelle",
+"mark": "B*"
+},
+{
+"id": "H.11",
+"start": 31.47,
+"dur": 1.24,
+"text": "\"For how long?\"",
+"type": "M",
+"picture": "⇐ der Glanz zieht sich zu einem Kreis zusammen. Die Sprechanlage ganz nah, haushoch, jedes Loch so groß wie ein Fenster, du davor als Schattenriss. Deine Frage läuft als Ring durch die Löcher",
+"mark": "N"
+},
+{
+"id": "H.12",
+"start": 32.71,
+"dur": 1.22,
+"text": "There's a pause.",
+"type": "M",
+"picture": "alle Löcher sind dunkel, nur eines glimmt",
+"mark": "B"
+},
+{
+"id": "H.13",
+"start": 33.93,
+"dur": 3.26,
+"text": "For something that knows everything, it sounds confused.",
+"type": "E",
+"picture": "die Löcher suchen: ein Quadrat, eine Spirale, ein halbes Fragezeichen, dem der Punkt fehlt, dann wieder von vorn",
+"mark": "B*"
+},
+{
+"id": "H.14",
+"start": 37.19,
+"dur": 1.06,
+"text": "\"It's perfect.",
+"type": "E",
+"picture": "⇐ das letzte Loch wirft seinen Schein auf den Boden. Genau von oben: Um deine Füße liegt ein Lichtkreis auf den Dielen, vollkommen rund, kein Strich drüber",
+"mark": "N"
+},
+{
+"id": "H.15",
+"start": 38.25,
+"dur": 2.04,
+"text": "Why would it ever change?\"",
+"type": "E",
+"picture": "derselbe Kreis: Er dreht sich, und weil er vollkommen rund ist, sieht man es ihm nicht an. Nur eine Staubflocke darauf verrät, dass er sich dreht",
+"mark": "B"
+},
+{
+"id": "H.16",
+"start": 40.29,
+"dur": 2.66,
+"text": "You're standing there with one shoe in your hand.",
+"type": "M",
+"picture": "⇐ der Schnürsenkel fällt quer über den Kreis und ist das Erste, was ihn stört. Ganz nah: deine Hand hält den Schuh, der Senkel pendelt, dahinter unscharf der Lichtkreis",
+"mark": "N"
+},
+{
+"id": "H.17",
+"start": 42.95,
+"dur": 3.74,
+"text": "And right in front of you, on the door frame, are the pencil marks.",
+"type": "E",
+"picture": "⇐ der pendelnde Senkel zeigt zur Seite, die Schärfe springt nach hinten: der Türpfosten, rohes Holz mit Kerben und Harz, im Streiflicht der Lampe stehen die Bleistiftstriche, einer über dem anderen",
+"mark": "N*"
+},
+{
+"id": "H.18",
+"start": 46.69,
+"dur": 3.68,
+"text": "A line, a date, a child getting taller.",
+"type": "E",
+"picture": "„A line“ ein Graphitstrich zieht sich durchs Holz · „a date“ daneben MAY 3 · „a child getting taller“ aus Lampenlicht steht ein Kind am Pfosten und wächst von Strich zu Strich, bei jedem mit einem anderen Haarschnitt",
+"mark": "B*"
+},
+{
+"id": "H.19",
+"start": 50.37,
+"dur": 4.34,
+"text": "If nothing changes anymore, nobody will ever draw another one.",
+"type": "E",
+"picture": "⇐ das Lichtkind geht aus dem Bild, die Kamera fährt am Pfosten hoch. Über dem letzten Strich ist nur noch leeres Holz. Perlglanz fließt von oben darüber wie Lack, der Bleistift berührt ihn, rutscht ab und fällt",
+"mark": "N*"
+},
+{
+"id": "H.20",
+"start": 54.71,
+"dur": 5.03,
+"text": "On paper, thousands of people in dozens of countries have had an offer like that.",
+"type": "E",
+"picture": "⇐ der fallende Bleistift macht ein Kreuz in ein Kästchen. Ein Fragebogen, groß wie ein Land, schräg von oben: in den Kästchen stehen Menschen, jeder auf seinem eigenen · „dozens of countries“ die Kamera steigt, die Bögen liegen zusammen als Weltkarte",
+"mark": "N"
+},
+{
+"id": "H.21",
+"start": 59.74,
+"dur": 2.97,
+"text": "Imagine a pill that keeps you young forever.",
+"type": "E",
+"picture": "⇐ ein Kästchen rundet sich zur Pille. Eine Pille liegt auf einer alten Handfläche, groß wie ein Tal. Von ihr aus laufen die Falten davon wie Risse, die sich schließen",
+"mark": "N"
+},
+{
+"id": "H.22",
+"start": 62.71,
+"dur": 1.66,
+"text": "How long would you like to live?",
+"type": "E",
+"picture": "⇐ die letzte Handlinie ist eine Antwortzeile. YEARS I WOULD LIKE TO LIVE: ein Zahlenstrahl beginnt an deinen Füßen",
+"mark": "N"
+},
+{
+"id": "H.23",
+"start": 64.37,
+"dur": 1.86,
+"text": "They could ask for anything.",
+"type": "E",
+"picture": "derselbe Strahl: Er läuft über das Papier hinaus, über die Tischkante, über die Dächer, 1,000 · 10,000 · ∞",
+"mark": "B"
+},
+{
+"id": "H.24",
+"start": 66.23,
+"dur": 2.71,
+"text": "The typical answer was a hundred and twenty.",
+"type": "E",
+"picture": "die Leute wandern den Strahl entlang, setzen sich bei 120 hin und packen aus. Dahinter bleibt der ganze Weg leer",
+"mark": "B*"
+},
+{
+"id": "H.25",
+"start": 68.94,
+"dur": 7.06,
+"text": "There's a tortoise on the island of Saint Helena who's probably past a hundred and ninety, and he still looks forward to lunch.",
+"type": "S",
+"picture": "⇐ der Hügel hinter der 120 hebt sich, er ist ein Panzer. Riesenschildkröte auf einer Insel im Atlantik, im Abendlicht, groß wie ein Hügel · „a hundred and ninety“ das Licht wandert von Hornplatte zu Hornplatte, auf der letzten steht PROBABLY 190+ · „lunch“ der Hals wird lang, noch länger, und kommt vor einer Banane an",
+"mark": "N*"
+},
+{
+"id": "H.26",
+"start": 76.0,
+"dur": 5.28,
+"text": "Complete happiness was on offer, too, and fewer than one in ten asked for it.",
+"type": "E",
+"picture": "⇐ die Banane ist ein Klecks Honiggold. Zehn hohe Gläser nebeneinander, darauf COMPLETE HAPPINESS. Goldener Saft steigt in allen. Neun hören vor dem Rand auf, nur eines läuft voll bis obenhin",
+"mark": "N"
+},
+{
+"id": "H.27",
+"start": 81.28,
+"dur": 2.02,
+"text": "The study can't tell you why.",
+"type": "E",
+"picture": "die Gläser drehen sich um. Auf der Rückseite, wo WHY steht, ist das Etikett leer",
+"mark": "B"
+},
+{
+"id": "H.28",
+"start": 83.3,
+"dur": 3.28,
+"text": "But it looks a lot like people saving room for something.",
+"type": "E",
+"picture": "dieselben Gläser: der leere Rest oben in den neun leuchtet auf. Zusammen ist er ein heller Streifen quer durchs Bild, und in dem Streifen ist Platz für einen Himmel",
+"mark": "B*"
+},
+{
+"id": "H.29",
+"start": 86.58,
+"dur": 5.27,
+"text": "So if a superintelligence could hand you a perfect world, would you take it?",
+"type": "W",
+"picture": "⇐ der helle Streifen ist das Licht unter der offenen Haustür. Du auf der Schwelle, von hinten, einen Schuh an. Draußen liegt auf der Fußmatte eine Perle, höher als das Haus, in ihr spiegelt sich deine Straße ohne Fehler. „would you take it?“ dein Spiegelbild streckt schon die Hand aus, du nicht",
+"mark": "N*"
+},
+{
+"id": "1.01",
+"start": 91.85,
+"dur": 5.98,
+"text": "You've probably been told that the future of artificial intelligence has only two possible endings.",
+"type": "E",
+"picture": "⇐ die Perle flacht ab und ist der Kopf einer Buchseite. Ein dickes Märchenbuch liegt wie ein Gebirge da, du gehst auf der vorletzten Seite. Die letzte Seite gibt es zweimal, zwei Blätter richten sich nebeneinander auf: THE END und noch einmal THE END",
+"mark": "N"
+},
+{
+"id": "1.02",
+"start": 97.83,
+"dur": 2.98,
+"text": "In one, the machines ruin everything.",
+"type": "E",
+"picture": "⇐ wir gehen durch das linke Blatt. Die Maschinen als schwarze Ranken aus Kabeln, sie wachsen über Dächer und Türme, das letzte Fenster geht aus",
+"mark": "N"
+},
+{
+"id": "1.03",
+"start": 100.81,
+"dur": 4.16,
+"text": "In the other, they fix everything, and we live happily ever after.",
+"type": "E",
+"picture": "⇐ dieselben Ranken blühen auf und sind Verzierung. Das rechte Blatt: Schloss, Kutsche, Regenbogen, alles in Perlweiß. „happily ever after“ schreibt sich mit Schnörkeln, der letzte Schnörkel wickelt alle fest ein",
+"mark": "N"
+},
+{
+"id": "1.04",
+"start": 104.97,
+"dur": 2.1,
+"text": "You've been hoping for the second one.",
+"type": "M",
+"picture": "du stehst zwischen den Blättern und lehnst dich schon ein Stück nach rechts",
+"mark": "B"
+},
+{
+"id": "1.05",
+"start": 107.07,
+"dur": 2.08,
+"text": "That ending has an old name.",
+"type": "E",
+"picture": "⇐ der Schnörkel läuft als Tinte ins Meer. Alte Seekarte in Seegrün, die Linien des Wassers sind Federstriche",
+"mark": "N"
+},
+{
+"id": "1.06",
+"start": 109.15,
+"dur": 1.26,
+"text": "Utopia.",
+"type": "E",
+"picture": "aus den Federstrichen heben sich sechs Klippen: UTOPIA. Ein kleines Segelschiff fährt am U vorbei",
+"mark": "B*"
+},
+{
+"id": "1.07",
+"start": 110.41,
+"dur": 3.44,
+"text": "It comes from a novel about an island where everything works.",
+"type": "E",
+"picture": "die Kamera steigt über die Klippen: dahinter die Insel als Holzschnitt, Felder wie mit dem Lineal, lauter gleiche Städte, Rauch steigt überall gleich hoch",
+"mark": "B"
+},
+{
+"id": "1.08",
+"start": 113.85,
+"dur": 1.8,
+"text": "Everyone wears the same clothes.",
+"type": "E",
+"picture": "⇐ der Rauch teilt sich in eine Kolonne. Genau von oben: hundert Leute im gleichen Mantel in Sandgrau. Du kommst in Gelb dazu, und das Gelb verblasst",
+"mark": "N"
+},
+{
+"id": "1.09",
+"start": 115.65,
+"dur": 1.63,
+"text": "You need a permit to travel.",
+"type": "E",
+"picture": "⇐ die graue Kolonne staut sich an einem Strich. Schranke aus einem einzigen Papierstreifen, darauf PERMIT",
+"mark": "N"
+},
+{
+"id": "1.10",
+"start": 117.28,
+"dur": 3.14,
+"text": "Get caught twice without one, and they make you a slave.",
+"type": "E",
+"picture": "„twice“ zwei Kerben I und II im Papier · „slave“ der Streifen rollt sich ein, schnappt zu und ist ein Halsring auf einem Pflock",
+"mark": "B*"
+},
+{
+"id": "1.11",
+"start": 120.42,
+"dur": 2.03,
+"text": "The name was a pun, in Greek.",
+"type": "E",
+"picture": "⇐ der Ring rollt und ist das O. Griechische Buchstaben als Türme am Kai, OU und EU tauschen ihre Plätze, beide heißen gleich",
+"mark": "N"
+},
+{
+"id": "1.12",
+"start": 122.45,
+"dur": 2.42,
+"text": "It means \"no place.\"",
+"type": "E",
+"picture": "der Name dreht sich um, auf der Rückseite steht NO PLACE. Die Insel verschwindet aus der Karte, es bleibt ein Loch mit Papierrand, durch das man den Tisch sieht",
+"mark": "B*"
+},
+{
+"id": "1.13",
+"start": 124.87,
+"dur": 4.02,
+"text": "Until now, one thing has always saved us from paradise.",
+"type": "E",
+"picture": "⇐ das Loch ist eine Lichtung von oben. Das Paradies von außen: ein Ring aus hohen Pfählen um eine makellose Wiese, ringsum Wildnis im Mondlicht. An einer Stelle ist ein schmaler warmer Spalt",
+"mark": "N*"
+},
+{
+"id": "1.14",
+"start": 128.89,
+"dur": 1.39,
+"text": "Nobody could run it.",
+"type": "M",
+"picture": "oben auf dem Wachturm hängt der Schlüsselbund, größer als der kleine Mann, der ihn tragen soll. Er kippt um",
+"mark": "B"
+},
+{
+"id": "1.15",
+"start": 130.28,
+"dur": 1.47,
+"text": "Guards fell asleep.",
+"type": "S",
+"picture": "⇐ der Schlüsselbund baumelt im Schnarchen. Der Wächter schläft im Stehen auf seinen Speer gestützt, auf der Speerspitze hat ein Vogel ein Nest gebaut",
+"mark": "N"
+},
+{
+"id": "1.16",
+"start": 131.75,
+"dur": 2.95,
+"text": "Sooner or later, somebody found the gap in the fence.",
+"type": "E",
+"picture": "⇐ eine Feder fällt am Speer entlang ins Gras. Vom Boden aus durch die Lücke gesehen: Fußspuren aus vielen Jahrhunderten, Sandalen, Holzschuhe, Stiefel, alle führen nach draußen",
+"mark": "N"
+},
+{
+"id": "1.17",
+"start": 134.7,
+"dur": 2.69,
+"text": "A superintelligence doesn't get sleepy.",
+"type": "E",
+"picture": "⇐ der letzte Stiefel tritt aus dem Licht. Ein Cyan-Kreis steht über dem Turm und blinzelt nicht. Sein Licht liegt auf jedem Pfahl gleich, die Mondsichel zieht fünfmal vorbei, eine Motte schläft ein, er nicht",
+"mark": "N*"
+},
+{
+"id": "1.18",
+"start": 137.39,
+"dur": 6.02,
+"text": "It could be the first thing in history to build that fence and keep it standing, and it wouldn't even have to be cruel.",
+"type": "E",
+"picture": "⇐ das Licht fährt zwischen die Pfähle. „build that fence“ die Pfähle rücken zusammen, die Lücke schließt sich, das Holz wird glatt wie Perlmutt · „keep it standing“ Sturm, Regen und Schnee rutschen daran ab · „wouldn't even have to be cruel“ die Wand bekommt eine Bank, ein Kissen und Rosen",
+"mark": "N"
+},
+{
+"id": "1.19",
+"start": 143.41,
+"dur": 4.4,
+"text": "It would only have to hear you say \"stop.\"",
+"type": "W",
+"picture": "PERLE 2: die Wand wölbt sich nach innen und schließt sich über deiner Straße, oben bleibt ein kleines rundes Loch. Aus deiner Tür steigt ein warmes, winziges „stop“ auf und schwebt genau vor dem Loch",
+"mark": "MR"
+},
+{
+"id": "2.01",
+"start": 147.81,
+"dur": 3.16,
+"text": "Those pencil marks on the door might be your daughter's.",
+"type": "E",
+"picture": "HARTER SCHNITT, das runde Loch ist ein Astloch im Türpfosten. Morgenlicht, Augenhöhe eines Kindes. Neben dem Astloch die Striche, dreijährig, vierjährig, fünfjährig, daneben ein A",
+"mark": "N*"
+},
+{
+"id": "2.02",
+"start": 150.97,
+"dur": 4.68,
+"text": "And somewhere, in a house you left long ago, there may be a few of your own.",
+"type": "E",
+"picture": "⇐ die Kamera fährt durch das Astloch in ein anderes Haus. Ein leerer Raum bei fremden Leuten, Umzugskisten. Ein Farbschaber zieht Schicht um Schicht vom Pfosten, Weiß, Mint, Braun, und unter der letzten stehen deine eigenen Striche",
+"mark": "N"
+},
+{
+"id": "2.03",
+"start": 155.65,
+"dur": 4.25,
+"text": "Somebody once looked at the child standing there and said what everybody says.",
+"type": "S",
+"picture": "⇐ der Farbspan fällt und wird eine Haarsträhne. Aus der Sicht des Kindes nach oben: Jemand beugt sich herunter, groß wie ein Baum, das Licht der Tür rund um die Schultern",
+"mark": "N"
+},
+{
+"id": "2.04",
+"start": 159.9,
+"dur": 1.83,
+"text": "Stay just like this.",
+"type": "E",
+"picture": "„Stay just like this.“ steht in der Luft und wird ein Bilderrahmen, der sich um das Kind schließt. Perlglanz kriecht von den Ecken herein",
+"mark": "B*"
+},
+{
+"id": "2.05",
+"start": 161.73,
+"dur": 3.46,
+"text": "And it's the great luck of your life that nobody was listening.",
+"type": "E",
+"picture": "⇐ das Kind läuft aus dem Rahmen hinaus, der Glanz greift ins Leere. Zurück bleibt der Rahmen mit einem Loch in Kindform, dahinter die Sommerwiese, und das Kind rennt schon hinten den Hang hinunter",
+"mark": "N*"
+},
+{
+"id": "2.06",
+"start": 165.19,
+"dur": 6.04,
+"text": "Kevin Kelly helped start Wired magazine, and he has spent decades falling in love with new machines.",
+"type": "E",
+"picture": "⇐ der Weg durch die Wiese ist ein langes Regalbrett. KEVIN KELLY · HELPED START WIRED. Auf dem Brett Jahrzehnt um Jahrzehnt die neuen Maschinen, Modem, Kamera, Laptop, Brille. Jede geht an, wenn das Licht kommt, und an jeder hängt ein Kofferanhänger mit einem Herz",
+"mark": "N"
+},
+{
+"id": "2.07",
+"start": 171.23,
+"dur": 3.65,
+"text": "You'd expect him to be first in line for paradise.",
+"type": "E",
+"picture": "⇐ die Schnur des letzten Anhängers ist eine Absperrkordel. Lange Schlange vor einem Perltor, ganz vorn auf dem Boden der Platz FIRST IN LINE mit zwei aufgemalten Schuhsohlen. Niemand steht darauf",
+"mark": "N"
+},
+{
+"id": "2.08",
+"start": 174.88,
+"dur": 9.54,
+"text": "[CLIP C6]",
+"type": "C",
+"picture": "CLIP C6. Kevin Kelly, Vollbild. ⇐ das Perltor öffnet sich zur Bildfläche",
+"mark": "N"
+},
+{
+"id": "2.09",
+"start": 184.42,
+"dur": 2.43,
+"text": "So you'd be right to hesitate.",
+"type": "M",
+"picture": "⇐ das Bild schließt sich zum Rechteck einer Fußmatte. Von oben: dein bestrumpfter Fuß schwebt über der Schwelle und kommt nicht herunter",
+"mark": "N"
+},
+{
+"id": "2.10",
+"start": 186.85,
+"dur": 4.74,
+"text": "But \"no, thank you\" is a poor answer to someone who wants to end hunger.",
+"type": "E",
+"picture": "⇐ die Schwelle ist die vorderste Reihe. Hunderttausende Menschen im Dunkeln bis zum Horizont, jeder hält einen leeren Löffel, in jeder Mulde ein Funken Licht. Vorn liegt in einem Löffel ein Kärtchen: NO, THANK YOU",
+"mark": "N*"
+},
+{
+"id": "2.11",
+"start": 191.59,
+"dur": 3.3,
+"text": "If you don't want perfect, what on earth do you ask for?",
+"type": "E",
+"picture": "⇐ das Kärtchen wird ein Bestellzettel. Eine Durchreiche, hoch wie eine Kirche, mit Cyan-Licht dahinter. Auf der Tafel darüber steht ein einziges Gericht: PERFECT. Du mit leerem Zettel davor",
+"mark": "N"
+},
+{
+"id": "2.12",
+"start": 194.89,
+"dur": 1.5,
+"text": "Kelly has a word for it.",
+"type": "M",
+"picture": "unter PERFECT schiebt eine Hand mit Hemdsärmel eine zweite Zeile ein, noch leer",
+"mark": "B"
+},
+{
+"id": "2.13",
+"start": 196.39,
+"dur": 1.12,
+"text": "Protopia.",
+"type": "E",
+"picture": "⇐ die Zeile kommt auf uns zu. PROTOPIA aus Holz, jeder Buchstabe von anderen Leuten gebaut. Am letzten A fehlt der Querbalken, jemand holt ihn gerade",
+"mark": "N*"
+},
+{
+"id": "2.14",
+"start": 197.51,
+"dur": 1.97,
+"text": "Pro, as in progress.",
+"type": "E",
+"picture": "PRO rückt ein Stück vor, dahinter klappt PROGRESS auf wie ein Bauplan",
+"mark": "B"
+},
+{
+"id": "2.15",
+"start": 199.48,
+"dur": 2.18,
+"text": "It does sound a bit like a yogurt.",
+"type": "M",
+"picture": "⇐ das Holz bekommt einen Deckel aus Alu. Kühlregal, ein Becher PROTOPIA zwischen lauter anderen, der Löffel klebt am Rand",
+"mark": "N"
+},
+{
+"id": "2.16",
+"start": 201.66,
+"dur": 4.22,
+"text": "It means a world that gets a little better every year and is never finished.",
+"type": "E",
+"picture": "⇐ der Deckel wird abgezogen, darunter liegt deine Straße. In senkrechte Streifen geschnitten, jeder Streifen ein Jahr später: ein Dach mehr, ein Baum höher, eine Lampe heller. Am letzten Streifen steht ein Gerüst, und es wird gehämmert",
+"mark": "N*"
+},
+{
+"id": "2.17",
+"start": 205.88,
+"dur": 3.65,
+"text": "Every new thing brings new trouble, and people get to work on that.",
+"type": "E",
+"picture": "„new thing“ in einem Streifen fahren die ersten Roller herein · „new trouble“ im nächsten liegen sie kreuz und quer im Weg · „get to work“ im übernächsten steht ein Ständer, und im Eck kommt schon das nächste Neue",
+"mark": "B*"
+},
+{
+"id": "2.18",
+"start": 209.53,
+"dur": 3.64,
+"text": "Next to paradise, that looks like something from the discount shelf.",
+"type": "E",
+"picture": "⇐ der letzte Streifen klappt zum Regal. Oben auf Samt eine Perle im Lichtkegel, unten im Wühlkorb eine verbeulte Dose mit Aufkleber 1% BETTER. Eine Hand geht nach oben",
+"mark": "N"
+},
+{
+"id": "2.19",
+"start": 213.17,
+"dur": 2.36,
+"text": "You'd hardly notice it happening.",
+"type": "E",
+"picture": "⇐ das Etikett der Dose teilt sich in zwei. LAST YEAR und THIS YEAR, zweimal dieselbe Straße. Der Blick geht hin und her und findet nichts. Dann ist ein Fenster heller",
+"mark": "N"
+},
+{
+"id": "2.20",
+"start": 215.53,
+"dur": 2.86,
+"text": "Nobody has ever seen a child grow, either.",
+"type": "S",
+"picture": "⇐ das hellere Fenster, hinein. Abend, ihr sitzt auf der Treppe und spielt Karten, deine Tochter gegenüber",
+"mark": "N"
+},
+{
+"id": "2.21",
+"start": 218.39,
+"dur": 3.8,
+"text": "You sit across from her every evening, and nothing happens.",
+"type": "E",
+"picture": "dieselbe Treppe: Im Fenster dahinter fliegen die Abende vorbei, Regen, Mond, Schnee, Flieder. Ihr spielt weiter, und an ihr sieht man nichts. Nur die Socken werden kürzer",
+"mark": "B"
+},
+{
+"id": "2.22",
+"start": 222.19,
+"dur": 6.21,
+"text": "Then you stand her against the door, lay a book on her head, and the pencil lands two fingers above the last line.",
+"type": "E",
+"picture": "⇐ die Spielkarte ist der Buchrücken. Ganz nah am Pfosten: „against the door“ ein Hinterkopf lehnt sich an · „lay a book“ das Buch senkt sich auf die Haare · „the pencil“ der Bleistift fährt an der Kante entlang, das Holz staubt · „two fingers“ zwei Finger legen sich dazwischen, sie passen genau",
+"mark": "N*"
+},
+{
+"id": "2.23",
+"start": 228.4,
+"dur": 1.44,
+"text": "When did she do that?",
+"type": "M",
+"picture": "das Kind ist schon weg, der Strich ist noch da",
+"mark": "B"
+},
+{
+"id": "2.24",
+"start": 229.84,
+"dur": 2.93,
+"text": "On all the evenings you'd have sworn she didn't.",
+"type": "E",
+"picture": "⇐ der Spalt zwischen den Strichen fährt auf, so hoch wie ein Haus. Er besteht aus Hunderten hauchdünnen Schichten, jede ein Abend, jede mit einem winzigen erleuchteten Fenster",
+"mark": "N"
+},
+{
+"id": "2.25",
+"start": 232.77,
+"dur": 3.32,
+"text": "The years work the same way, Kelly says.",
+"type": "E",
+"picture": "die Schichten sind jetzt Jahre und laufen als Land zum Horizont, jede kaum höher als die davor. Weit hinten ist es ein Berg",
+"mark": "B*"
+},
+{
+"id": "2.26",
+"start": 236.09,
+"dur": 11.62,
+"text": "[CLIP C1]",
+"type": "C",
+"picture": "CLIP C1. Kevin Kelly, Vollbild. ⇐ zwischen zwei Schichten geht das Bild auf",
+"mark": "N"
+},
+{
+"id": "2.27",
+"start": 247.71,
+"dur": 1.99,
+"text": "Make it one percent a year.",
+"type": "E",
+"picture": "⇐ das Bild schließt sich zu einer dünnen Latte. Auf einen Stapel aus hundert Brettern kommt eines dazu: +1%",
+"mark": "N"
+},
+{
+"id": "2.28",
+"start": 249.7,
+"dur": 3.83,
+"text": "Give it a single lifetime, and the world is twice as good.",
+"type": "E",
+"picture": "ein Mensch geht daneben her, vom Krabbeln bis zum Stock, mit jedem Schritt kommt ein Brett dazu, jedes ein bisschen dicker. Am Ende ist der Stapel genau doppelt so hoch: ×2",
+"mark": "B*"
+},
+{
+"id": "2.29",
+"start": 253.53,
+"dur": 1.53,
+"text": "We've done something like it.",
+"type": "M",
+"picture": "⇐ das oberste Brett ist ein Schuhregal im Flur, sehr altes Holz, Kerzenlicht",
+"mark": "N"
+},
+{
+"id": "2.30",
+"start": 255.06,
+"dur": 5.29,
+"text": "Around eighteen hundred, about four in ten children died before they turned five.",
+"type": "E",
+"picture": "„four in ten“ zehn Paar Kinderschuhe in einer Reihe, um 1800. Bei vieren geht das Licht aus, und die Senkel bleiben gebunden · „five“ AROUND 1800 · UNDER 5",
+"mark": "B*"
+},
+{
+"id": "2.31",
+"start": 260.35,
+"dur": 3.98,
+"text": "On door after door, the marks would have ended below the handle.",
+"type": "E",
+"picture": "⇐ hinter den Schuhen stehen die Pfosten. Türpfosten hinter Türpfosten wie ein Wald im Abendnebel. Auf jedem hören die Striche unter dem Türgriff auf. Eine feine Linie verbindet alle Griffe",
+"mark": "N"
+},
+{
+"id": "2.32",
+"start": 264.33,
+"dur": 2.29,
+"text": "Today it's about four in a hundred.",
+"type": "E",
+"picture": "⇐ die Linie hebt sich, von oben: hundert Paar Kinderschuhe im Morgenlicht, vier davon dunkel",
+"mark": "N"
+},
+{
+"id": "2.33",
+"start": 266.62,
+"dur": 1.72,
+"text": "That's still far too many.",
+"type": "E",
+"picture": "die Kamera sinkt zu den vieren, das Licht bleibt am Rand stehen",
+"mark": "B"
+},
+{
+"id": "2.34",
+"start": 268.34,
+"dur": 3.95,
+"text": "But getting there may be the best thing human beings have ever done.",
+"type": "S",
+"picture": "WOW: die Schuhe laufen los. Vom Boden aus: Hunderte Kinder rennen über uns hinweg den Hügel hinauf in die Sonne, Sohlen, Staub, Gras, einer verliert einen Schuh und lacht",
+"mark": "N*"
+},
+{
+"id": "2.35",
+"start": 272.29,
+"dur": 2.11,
+"text": "Do you remember the day we celebrated?",
+"type": "M",
+"picture": "⇐ der Staub ist Konfetti, das nie geworfen wurde. Leere Festwiese am Morgen, ein Banner THE DAY MORE CHILDREN LIVED, das Datum darunter ist leer, die Blaskapelle wartet",
+"mark": "N"
+},
+{
+"id": "2.36",
+"start": 274.4,
+"dur": 1.71,
+"text": "Nobody else does either.",
+"type": "S",
+"picture": "ein Mann rollt das Banner ein",
+"mark": "B"
+},
+{
+"id": "2.37",
+"start": 276.11,
+"dur": 2.82,
+"text": "So why doesn't it feel like a better world?",
+"type": "E",
+"picture": "⇐ das eingerollte Banner liegt als Hang da. Eine Kurve steigt seit 1800 als Berg an, du ganz oben mit der besten Aussicht der Geschichte. Du sitzt mit dem Rücken dazu und schüttelst ein Steinchen aus dem Schuh",
+"mark": "N"
+},
+{
+"id": "2.38",
+"start": 278.93,
+"dur": 5.19,
+"text": "Try explaining your terrible day to the woman who lived in your house a hundred years ago.",
+"type": "M",
+"picture": "⇐ das Steinchen fällt auf die Dielen. Derselbe Hausflur, am Pfosten in zwei Hälften geteilt: rechts du mit Lampe, links die Frau, die vor hundert Jahren hier gewohnt hat, pflaumenblaues Kleid, Petroleumlicht. Ihr sitzt auf derselben Stufe",
+"mark": "N*"
+},
+{
+"id": "2.39",
+"start": 284.12,
+"dur": 4.64,
+"text": "You tell her the picture kept freezing while you were talking to your sister in Australia.",
+"type": "E",
+"picture": "⇐ der Lampenschein wird ein Bildschirm. Ein Kabel läuft von der Haustür durchs Meer bis nach Australien, daran deine Schwester, mitten im Wort zu Quadraten erstarrt",
+"mark": "N"
+},
+{
+"id": "2.40",
+"start": 288.76,
+"dur": 2.55,
+"text": "She'd like to know what you mean by picture.",
+"type": "M",
+"picture": "die Frau schaut hinter das Telefon, da ist niemand",
+"mark": "B"
+},
+{
+"id": "2.41",
+"start": 291.31,
+"dur": 2.97,
+"text": "You tell her the strawberries tasted of nothing.",
+"type": "E",
+"picture": "⇐ das Telefon klappt weg, Erdbeeren. Eine Erdbeere im Schnitt, groß wie ein Zimmer, außen rot und innen ganz weiß. Du klopfst dagegen, es klingt hohl",
+"mark": "N"
+},
+{
+"id": "2.42",
+"start": 294.28,
+"dur": 1.82,
+"text": "She asks what month it is.",
+"type": "M",
+"picture": "sie zeigt zum Fenster in der Haustür",
+"mark": "B"
+},
+{
+"id": "2.43",
+"start": 296.1,
+"dur": 3.17,
+"text": "January, you say, and she has to sit down.",
+"type": "S",
+"picture": "„January“ die Tür geht auf: Schnee bis zur Klinke, darin eine Schale Erdbeeren. Sie muss sich setzen",
+"mark": "B*"
+},
+{
+"id": "2.44",
+"start": 299.27,
+"dur": 5.1,
+"text": "You explain that you're exhausted, because there were so many films that you fell asleep choosing.",
+"type": "E",
+"picture": "⇐ die Schneeflocken sind Filmbilder. Tausende davon fallen auf dich, jedes ein Film, du schläfst mit der Fernbedienung in der Hand unter der Decke, die sie ergeben",
+"mark": "N"
+},
+{
+"id": "2.45",
+"start": 304.37,
+"dur": 1.77,
+"text": "She's very kind about it.",
+"type": "S",
+"picture": "sie zieht dir die Decke aus Filmen bis zum Kinn",
+"mark": "B"
+},
+{
+"id": "2.46",
+"start": 306.14,
+"dur": 3.19,
+"text": "Then she gets up to fetch the water, from outside.",
+"type": "S",
+"picture": "⇐ sie nimmt den Blecheimer und geht hinaus in den blauen Schnee zur Pumpe, eine lange Spur hinter sich, der Eimer schlägt ans Knie",
+"mark": "N"
+},
+{
+"id": "2.47",
+"start": 309.33,
+"dur": 2.4,
+"text": "Your problems have improved, that's all.",
+"type": "E",
+"picture": "⇐ der Eimer landet auf einer Stufe. Eine Ausstellung der Sorgen: links Felsbrocken HUNGER, WATER, FEVER, sie werden nach rechts kleiner, am Ende liegt auf einem Samtkissen ein Kiesel: THE PICTURE FROZE",
+"mark": "N"
+},
+{
+"id": "2.48",
+"start": 311.73,
+"dur": 3.86,
+"text": "From the inside, protopia always feels like trouble.",
+"type": "E",
+"picture": "⇐ der Kiesel, ganz nah, ist rau wie ein Gebirge. Von außen eine glatte Linie, die sanft steigt. Die Kamera fährt hinein: innen besteht sie aus lauter Geröll, und du kletterst mit schwerem Rucksack",
+"mark": "N"
+},
+{
+"id": "2.49",
+"start": 315.59,
+"dur": 1.89,
+"text": "You're still holding that shoe.",
+"type": "M",
+"picture": "⇐ das Geröll rieselt als Sand aus dem Schuh in deiner Hand. Flur, Abend, das Cyan-Licht wartet",
+"mark": "N"
+},
+{
+"id": "2.50",
+"start": 317.48,
+"dur": 4.54,
+"text": "Before you say the word, have a look at what you'd miss.",
+"type": "M",
+"picture": "du hebst mit einem Finger die Klappe des Briefschlitzes in der Haustür. Draußen ist nicht deine Straße: warmes Gold fällt als schmaler Balken quer über das ganze dunkle Bild",
+"mark": "MR"
+},
+{
+"id": "3.01",
+"start": 322.02,
+"dur": 1.45,
+"text": "Fifty years on.",
+"type": "E",
+"picture": "HARTER SCHNITT, derselbe goldene Balken ist Sonne auf der Haustür. Fünfzig Jahre in einer Sekunde: Der Anstrich blättert und wird neu, Grün, Ocker, Blau, wieder Grün, der Briefschlitz wird blank",
+"mark": "N"
+},
+{
+"id": "3.02",
+"start": 323.47,
+"dur": 5.23,
+"text": "It's the same front door, and you're the old one in the house now, well past a hundred.",
+"type": "S",
+"picture": "Derselbe Flur, ein Sommerabend in fünfzig Jahren. Efeu wächst durchs Oberlicht, der Pfosten trägt jetzt auf zwei Seiten Striche. Du in gelber Strickjacke, weißes Haar, kerzengerade",
+"mark": "N"
+},
+{
+"id": "3.03",
+"start": 328.7,
+"dur": 5.34,
+"text": "You take the stairs two at a time, and a hundred and twenty is starting to sound a little stingy.",
+"type": "E",
+"picture": "durch das Treppengeländer von unten: Du nimmst zwei Stufen auf einmal. An der Wand zählen Zahlen im Putz mit, 100, 110, 120, du läufst an der 120 vorbei, und sie sieht auf einmal klein aus",
+"mark": "B*"
+},
+{
+"id": "3.04",
+"start": 334.04,
+"dur": 3.13,
+"text": "The girl from upstairs comes in and slams the door.",
+"type": "S",
+"picture": "⇐ das Mädchen von oben kommt herein, orange Latzhose, dunkle Locken, nur ein Schuh. Sie wirft die Tür zu, die Hüte springen von den Haken",
+"mark": "N"
+},
+{
+"id": "3.05",
+"start": 337.17,
+"dur": 4.07,
+"text": "After decades of superintelligence, doors still slam.",
+"type": "E",
+"picture": "⇐ der Knall steht als Welle im Haus. Das Haus im Schnitt: Cyan-Linien berechnen Winkel, Dämpfer und Luftzug der Tür, alles stimmt. SLAM läuft trotzdem durch alle Stockwerke, die Tassen hüpfen",
+"mark": "N"
+},
+{
+"id": "3.06",
+"start": 341.24,
+"dur": 2.94,
+"text": "She's twelve, and her life is unbearable.",
+"type": "M",
+"picture": "⇐ sie hängt bäuchlings über dem Geländer. Ihr Schatten an der Wand ist eine sterbende Opernheldin, drei Stockwerke hoch",
+"mark": "N"
+},
+{
+"id": "3.07",
+"start": 344.18,
+"dur": 1.92,
+"text": "She's starving, she says.",
+"type": "M",
+"picture": "der Schatten sinkt noch einmal um, eine Hand am Bauch",
+"mark": "B"
+},
+{
+"id": "3.08",
+"start": 346.1,
+"dur": 1.68,
+"text": "It's ten minutes to dinner.",
+"type": "M",
+"picture": "von oben kommt an einer Schnur ein Zettel herunter: DINNER · 10 MIN",
+"mark": "B"
+},
+{
+"id": "3.09",
+"start": 347.78,
+"dur": 4.53,
+"text": "Only you are old enough to remember that word meaning anything else.",
+"type": "E",
+"picture": "⇐ der Zettel wird eine Wörterbuchseite, groß wie ein Platz. STARVING: Bedeutung 1 ist ausgebleicht, Bedeutung 2 lautet TEN MINUTES TO DINNER. Nur durch deine Brille sieht man unter Bedeutung 1 noch die Menschen mit den leeren Löffeln",
+"mark": "N*"
+},
+{
+"id": "3.10",
+"start": 352.31,
+"dur": 3.53,
+"text": "And she has homework, which works the other way around now.",
+"type": "E",
+"picture": "⇐ die Seite klappt um. Das Hausaufgabenblatt steht verkehrt herum: oben gedruckt lauter Antworten, unten eine Zeile QUESTION, leer",
+"mark": "N"
+},
+{
+"id": "3.11",
+"start": 355.84,
+"dur": 6.37,
+"text": "The machine can answer almost anything, so by tomorrow morning, she has to bring in a question that stumps it.",
+"type": "E",
+"picture": "⇐ das Blatt ist eine Übungswand. Sie schlägt Fragen wie Tennisbälle gegen eine Cyan-Wand: WHY IS THE SKY BLUE? kommt zurück · HOW OLD IS THE SEA? kommt zurück, schneller · „stumps it“ in der Wand ist ein winziges Loch, in das noch kein Ball gegangen ist",
+"mark": "N"
+},
+{
+"id": "3.12",
+"start": 362.21,
+"dur": 4.59,
+"text": "She's had all week, the page is empty, and none of it is her fault.",
+"type": "E",
+"picture": "⇐ der Ball rollt aus und ist der Punkt auf einer leeren Seite, groß wie ein Segel. Dahinter hängen MON, TUE, WED, THU als zerknüllte Sonnen. Sie steht davor und zeigt mit beiden Armen auf alle anderen",
+"mark": "N"
+},
+{
+"id": "3.13",
+"start": 366.8,
+"dur": 2.29,
+"text": "She went down to the river to think.",
+"type": "S",
+"picture": "⇐ das Segel fällt und ist Wasser. Sie sitzt auf der Ufermauer und lässt die Beine baumeln",
+"mark": "N"
+},
+{
+"id": "3.14",
+"start": 369.09,
+"dur": 6.06,
+"text": "It runs through the middle of town, so clear that people swim home from work, and the otters have noticed.",
+"type": "S",
+"picture": "WOW: Kamera halb unter Wasser. Der Fluss läuft klar wie Glas mitten durch die Stadt, Brücken, Bäume auf den Dächern, darin schwimmen Leute im Feierabend mit ihren Taschen nach Hause · „the otters have noticed“ eine Reihe Otter taucht zwischen ihnen auf",
+"mark": "N*"
+},
+{
+"id": "3.15",
+"start": 375.15,
+"dur": 1.59,
+"text": "One of them has her shoe.",
+"type": "S",
+"picture": "einer liegt auf dem Rücken, auf dem Bauch ihren orangen Schuh",
+"mark": "B*"
+},
+{
+"id": "3.16",
+"start": 376.74,
+"dur": 2.07,
+"text": "It's the second shoe this month.",
+"type": "M",
+"picture": "⇐ der Schuh fällt in ein Regal unter der Brücke, neben einen zweiten orangen. Strichliste: II",
+"mark": "N"
+},
+{
+"id": "3.17",
+"start": 378.81,
+"dur": 3.12,
+"text": "The otters, she says, are organized.",
+"type": "E",
+"picture": "die ganze Höhle unter der Brücke im Schnitt: Otter an einer Kette reichen Schuhe weiter, sortiert nach Größe, Farbe und Geschmack, einer zählt nach",
+"mark": "N"
+},
+{
+"id": "3.18",
+"start": 381.93,
+"dur": 2.54,
+"text": "So she tried thinking in bed.",
+"type": "S",
+"picture": "⇐ das runde Höhlenloch ist ihr Dachfenster. Nacht, sie im Bett, das Blatt auf der Brust, vor dem Fenster Straßenlampen",
+"mark": "N"
+},
+{
+"id": "3.19",
+"start": 384.47,
+"dur": 5.53,
+"text": "But the streetlights have learned to go dark when nobody is under them, and the stars came back to the city.",
+"type": "E",
+"picture": "⇐ hinaus durchs Fenster. Ein letzter Mensch geht heim, hinter ihm geht Lampe für Lampe aus. Mit jeder Lampe, die ausgeht, kommt ein Stück Milchstraße über den Dächern dazu, bis der ganze Himmel steht",
+"mark": "N*"
+},
+{
+"id": "3.20",
+"start": 390.0,
+"dur": 2.14,
+"text": "Who can think in front of that?",
+"type": "M",
+"picture": "sie sitzt im Bett, die Sterne spiegeln sich auf dem leeren Blatt",
+"mark": "B"
+},
+{
+"id": "3.21",
+"start": 392.14,
+"dur": 3.57,
+"text": "You tell her that when you were young, you could count them on your fingers.",
+"type": "E",
+"picture": "⇐ die Sterne gehen aus. Du, jung, unter einem Himmel in Orangebraun wie eine Glühbirne. Fünf Sterne, eine Hand davor, auf jeder Fingerspitze einer",
+"mark": "N"
+},
+{
+"id": "3.22",
+"start": 395.71,
+"dur": 4.76,
+"text": "She looks at you as if you'd grown up without a sky, and she's very kind about it.",
+"type": "M",
+"picture": "⇐ die Hand senkt sich. Du als Kind in einer Stadt, über der statt des Himmels ein Deckel liegt. Sie hebt ihn einen Spalt an und schaut besorgt zu dir herein, dann legt sie dir ihre Decke um die Schultern",
+"mark": "N"
+},
+{
+"id": "3.23",
+"start": 400.47,
+"dur": 2.02,
+"text": "Then she asks for curtains.",
+"type": "S",
+"picture": "zwei Hände ziehen die Milchstraße zu, sie hat Falten wie ein Vorhang",
+"mark": "B"
+},
+{
+"id": "3.24",
+"start": 402.49,
+"dur": 1.78,
+"text": "She would have asked her father.",
+"type": "S",
+"picture": "⇐ hinter dem Vorhang der Vater als Schattenriss, moosgrüner Pullover",
+"mark": "N"
+},
+{
+"id": "3.25",
+"start": 404.27,
+"dur": 4.41,
+"text": "The dull half of his job went to the machines, though, and he kept all of the pay.",
+"type": "E",
+"picture": "⇐ sein Schatten legt sich als Brett hin. Seine Arbeit ist ein Brett, der Länge nach gesägt: Die graue Hälfte rutscht in einen Cyan-Schacht, die gemaserte bleibt. Der Lohnzettel darauf fällt nicht mit, er bleibt ganz",
+"mark": "N"
+},
+{
+"id": "3.26",
+"start": 408.68,
+"dur": 2.11,
+"text": "The half he loves is done by lunch.",
+"type": "E",
+"picture": "die Sonne steht genau über dem Ende des gemaserten Bretts: 12:00",
+"mark": "B"
+},
+{
+"id": "3.27",
+"start": 410.79,
+"dur": 1.77,
+"text": "So he's home by two.",
+"type": "M",
+"picture": "er geht auf dem Brett nach Hause, der Schatten ist noch kurz",
+"mark": "B"
+},
+{
+"id": "3.28",
+"start": 412.56,
+"dur": 1.46,
+"text": "He's learning the trumpet.",
+"type": "S",
+"picture": "⇐ das Brett ist die Zimmerdecke. Aus dem Putz darüber drückt sich ein Trompetenton wie eine Beule durch, die Lampe tanzt, Staub rieselt auf dein weißes Haar",
+"mark": "N*"
+},
+{
+"id": "3.29",
+"start": 414.02,
+"dur": 1.82,
+"text": "That left the whale.",
+"type": "S",
+"picture": "⇐ der Trichter der Trompete ist ein Maul. Schwarzes Wasser, etwas sehr Großes zieht vorbei, man sieht nur Narben und kein Ende",
+"mark": "N"
+},
+{
+"id": "3.30",
+"start": 415.84,
+"dur": 1.67,
+"text": "You can talk to them now.",
+"type": "M",
+"picture": "eine kleine Boje mit einem Cyan-Licht sinkt daneben her und klickt zurück",
+"mark": "B"
+},
+{
+"id": "3.31",
+"start": 417.51,
+"dur": 3.07,
+"text": "People had expected ancient wisdom from the deep.",
+"type": "E",
+"picture": "⇐ das Licht der Boje fällt auf Säulen. Tempel in der Tiefe, Gelehrte mit Notizblöcken knien im Sand und halten den Atem an, über ihnen schwebt der Wal wie ein Orakel",
+"mark": "N"
+},
+{
+"id": "3.32",
+"start": 420.58,
+"dur": 5.75,
+"text": "What they got was gossip, and a remarkable amount of it is complaints about the neighbors' accent.",
+"type": "E",
+"picture": "⇐ er macht den Mund auf. Das Meer im Schnitt, überall Pottwale, zwischen ihnen Klicks als Punktlinien. Darüber die Übersetzung: DID YOU HEAR THE ONES FROM THE NORTH? · THEY SAY CLICK-CLICK · WE SAY CLICK · CLICK · einer dreht sich beleidigt weg",
+"mark": "N*"
+},
+{
+"id": "3.33",
+"start": 426.33,
+"dur": 3.93,
+"text": "Still, if anyone had a good question, it would be a whale.",
+"type": "E",
+"picture": "⇐ die Punktlinie ist eine Schnur. Sie sitzt auf der Mole und lässt an der Schnur ein Fragezeichen hinunter, tief unten wartet eine Stirn, groß wie ein Haus",
+"mark": "N"
+},
+{
+"id": "3.34",
+"start": 430.26,
+"dur": 3.83,
+"text": "Hers was in the middle of a good story when it went off after some squid.",
+"type": "M",
+"picture": "SO THEN SHE TURNS AROUND AND steht im Wasser und reißt ab. Ein Kalmar blitzt auf, der Wal kippt weg nach unten",
+"mark": "B*"
+},
+{
+"id": "3.35",
+"start": 434.09,
+"dur": 1.89,
+"text": "That was four days ago.",
+"type": "E",
+"picture": "vier Tage in einem Bild: viermal geht die Sonne über der Schnur auf, sie sitzt jedes Mal anders da",
+"mark": "N"
+},
+{
+"id": "3.36",
+"start": 435.98,
+"dur": 6.14,
+"text": "Somewhere out in the dark water swims the largest brain on the planet, and it won't text her back.",
+"type": "E",
+"picture": "WOW: ganz schwarzes Wasser. Aus der Tiefe leuchten Windungen, eine Landschaft aus Hügeln und Tälern: das größte Gehirn der Erde, im Umriss eines Wals. Oben winzig ihr Telefon: DELIVERED. Keine Antwort",
+"mark": "N*"
+},
+{
+"id": "3.37",
+"start": 442.12,
+"dur": 4.77,
+"text": "You try to look sympathetic, but you're thinking of strawberries in January.",
+"type": "M",
+"picture": "⇐ die Windungen werden die Nüsschen einer Erdbeere. Du sitzt neben ihr und nickst voller Mitgefühl, dein Schatten an der Wand schaufelt Erdbeeren in den Schnee",
+"mark": "N"
+},
+{
+"id": "3.38",
+"start": 446.89,
+"dur": 4.85,
+"text": "None of this is perfect, and somebody will have to do something about the trumpet.",
+"type": "M",
+"picture": "⇐ der Schnee ist Putz. Das Haus von außen im Abendlicht, aus jedem Fenster hält jemand etwas in Richtung Trompete: ein Kissen, einen Korken, einen Käse",
+"mark": "N"
+},
+{
+"id": "3.39",
+"start": 451.74,
+"dur": 3.66,
+"text": "But in this world, there's always something people can do.",
+"type": "E",
+"picture": "⇐ die Fenster gehen auf. Die Straße in der Dämmerung, überall ist jemand mit etwas Kleinem beschäftigt: einer streicht, eine sägt, zwei tragen, und über jedem glimmt ein kleines Licht",
+"mark": "N"
+},
+{
+"id": "3.40",
+"start": 455.4,
+"dur": 3.01,
+"text": "The machine has more ideas than anyone could use.",
+"type": "E",
+"picture": "⇐ die Lichter regnen als Zettel. Aus einem Cyan-Kreis über den Dächern fallen Ideen, IDEA 4,012, IDEA 4,013, sie liegen schon bis zu den Fensterbänken",
+"mark": "N"
+},
+{
+"id": "3.41",
+"start": 458.41,
+"dur": 4.85,
+"text": "So every year your street picks one to try, and it can always give one back.",
+"type": "E",
+"picture": "„picks one“ die Straße steht im Kreis, eine Hand hält einen einzigen Zettel hoch · „give one back“ in der Hauswand ist ein Schlitz mit der Aufschrift RETURNS",
+"mark": "B*"
+},
+{
+"id": "3.42",
+"start": 463.26,
+"dur": 3.09,
+"text": "Last year it gave back the park benches that offered advice.",
+"type": "E",
+"picture": "⇐ der Schlitz ist die Lehne einer Parkbank. Sechs Bänke werden auf Schultern zurückgetragen, sie reden weiter: SIT UP STRAIGHT · CALL YOUR BROTHER · HAVE YOU TRIED WALKING?",
+"mark": "N"
+},
+{
+"id": "3.43",
+"start": 466.35,
+"dur": 1.7,
+"text": "It was excellent advice.",
+"type": "M",
+"picture": "eine Frau nickt der Bank zu, die Bank hat recht",
+"mark": "B"
+},
+{
+"id": "3.44",
+"start": 468.05,
+"dur": 1.99,
+"text": "Nobody could stand it.",
+"type": "S",
+"picture": "im Park stehen alle. Um jede Bank ist ein Kreis aus Leuten, und niemand setzt sich",
+"mark": "B*"
+},
+{
+"id": "3.45",
+"start": 470.04,
+"dur": 4.22,
+"text": "The page is still empty, and she has asked the machine everything.",
+"type": "M",
+"picture": "⇐ der leere Rasen ist das leere Blatt. Treppe am Abend, sie mitten in einem Berg aus Antworten, das Blatt vor ihr ist weiß",
+"mark": "N"
+},
+{
+"id": "3.46",
+"start": 474.26,
+"dur": 1.29,
+"text": "Why cats purr.",
+"type": "E",
+"picture": "⇐ eine Antwort klappt auf: Katze im Schnitt, im Kehlkopf zittert ein kleiner Motor, das Fell geht in Wellen",
+"mark": "N"
+},
+{
+"id": "3.47",
+"start": 475.55,
+"dur": 1.74,
+"text": "What's inside a black hole.",
+"type": "E",
+"picture": "die Katze rollt sich ein und ist ein schwarzes Loch mit leuchtendem Rand, der Schwanz zieht Sterne nach",
+"mark": "B"
+},
+{
+"id": "3.48",
+"start": 477.29,
+"dur": 2.98,
+"text": "Why her father hums when he's looking for his keys.",
+"type": "E",
+"picture": "⇐ der Leuchtrand ist ein Schlüsselring. Der Vater von oben, er geht summend im Kreis durch die Wohnung, seine Spur ist eine Notenzeile. Der Schlüssel steckt in der Tür",
+"mark": "N"
+},
+{
+"id": "3.49",
+"start": 480.27,
+"dur": 2.5,
+"text": "It took four seconds each.",
+"type": "E",
+"picture": "eins, zwei, drei, vier: auf jede Frage fällt eine Antwortkarte, ein sauberer Stapel, 4 SEC · 4 SEC · 4 SEC",
+"mark": "B*"
+},
+{
+"id": "3.50",
+"start": 482.77,
+"dur": 2.49,
+"text": "She drops down next to you on the stairs.",
+"type": "S",
+"picture": "⇐ der Stapel ist die Treppe. Sie lässt sich neben dich auf die Stufe fallen, die Stufe knarrt",
+"mark": "N"
+},
+{
+"id": "3.51",
+"start": 485.26,
+"dur": 1.93,
+"text": "\"You're old,\" she says.",
+"type": "S",
+"picture": "sie mustert dich von oben bis unten",
+"mark": "B"
+},
+{
+"id": "3.52",
+"start": 487.19,
+"dur": 1.22,
+"text": "\"Do you have one?\"",
+"type": "S",
+"picture": "sie hält dir das leere Blatt hin",
+"mark": "B"
+},
+{
+"id": "3.53",
+"start": 488.41,
+"dur": 1.88,
+"text": "As it happens, you do.",
+"type": "M",
+"picture": "du greifst in die Tasche der Strickjacke und ziehst einen alten Schnürsenkel heraus",
+"mark": "B"
+},
+{
+"id": "3.54",
+"start": 490.29,
+"dur": 4.75,
+"text": "You've had it since one late evening, right here by the door.",
+"type": "W",
+"picture": "LEITBILD 2: der Pfosten zwischen euch wächst ins Dunkle. Im Holz liegt noch der runde Lichtkreis von damals, und über den Strichen steht als Schatten dein jüngeres Ich mit dem Schuh in der Hand",
+"mark": "MR"
+},
+{
+"id": "4.01",
+"start": 495.04,
+"dur": 2.21,
+"text": "It would be a good place to grow old.",
+"type": "S",
+"picture": "HARTER SCHNITT, der Pfosten ist der Pfahl eines Badestegs am Mittag. Ein gelber Mantel hängt daran, darunter glitzert Wasser",
+"mark": "N"
+},
+{
+"id": "4.02",
+"start": 497.25,
+"dur": 1.8,
+"text": "Some of it is already here.",
+"type": "E",
+"picture": "die Ecke des Bildes löst sich wie ein Aufkleber, darunter ist es dieselbe Farbe: ein Stempel ALREADY REAL",
+"mark": "B"
+},
+{
+"id": "4.03",
+"start": 499.05,
+"dur": 8.0,
+"text": "In Basel, Switzerland, people swim home from work down the Rhine in summer, with their clothes in a waterproof bag shaped like a fish.",
+"type": "M",
+"picture": "WOW: der Rhein in Basel genau von oben, breit und grün, Münster und Fähre am Rand. Dutzende Schwimmer treiben mit der Strömung, jeder mit einem bunten Fisch als Tasche · „clothes“ einer kommt nah, im Schnitt liegen im Fisch Hemd, Schuhe und Büroschlüssel",
+"mark": "N*"
+},
+{
+"id": "4.04",
+"start": 507.05,
+"dur": 5.09,
+"text": "In Singapore, they cleaned up the river, and the otters moved back into town, in families.",
+"type": "E",
+"picture": "⇐ ein Fischbeutel taucht ab und kommt in Singapur hoch. Links der Fluss von früher, Kähne und dunkles Wasser, ein Strich fährt hindurch, und rechts ist er klar. Vor der Hochhauskette klettert eine Otterfamilie an Land, sieben hintereinander",
+"mark": "N"
+},
+{
+"id": "4.05",
+"start": 512.14,
+"dur": 2.19,
+"text": "So yes, they're organized.",
+"type": "S",
+"picture": "sie überqueren den Zebrastreifen, der vorderste hält eine Pfote hoch, die Autos warten",
+"mark": "B*"
+},
+{
+"id": "4.06",
+"start": 514.33,
+"dur": 4.85,
+"text": "For the rest, you're fifty years too early, and nobody has promised it to you.",
+"type": "E",
+"picture": "⇐ der Zebrastreifen läuft als Steg aufs Wasser hinaus und hört auf. Drüben im Dunst die Stadt von eben. Auf dem letzten Brett steht 50 YEARS, und die Zeile PROMISED BY ist leer",
+"mark": "N"
+},
+{
+"id": "4.07",
+"start": 519.18,
+"dur": 3.45,
+"text": "What Kelly has in mind is a lot more modest.",
+"type": "E",
+"picture": "⇐ vom ganzen Steg bleibt ein Brett. Eine Hand legt ein einziges Brett an, mehr nicht",
+"mark": "N"
+},
+{
+"id": "4.08",
+"start": 522.63,
+"dur": 12.11,
+"text": "[CLIP C7]",
+"type": "C",
+"picture": "CLIP C7. Kevin Kelly, Vollbild. ⇐ das Brett dreht sich zur Bildfläche",
+"mark": "N"
+},
+{
+"id": "4.09",
+"start": 534.74,
+"dur": 6.64,
+"text": "This channel is walking that way, toward a superintelligence that turns out well for everybody, otters included.",
+"type": "E",
+"picture": "⇐ das Bild schließt sich zum nächsten Brett eines Holzwegs. Der Weg wird gebaut, während man geht: Du mit gelbem Mantel, Leute mit Brettern unter dem Arm, die Otter tragen auch eines. Am Horizont steht ein ruhiges Morgenlicht",
+"mark": "N"
+},
+{
+"id": "4.10",
+"start": 541.38,
+"dur": 3.45,
+"text": "Why don't you subscribe, and walk part of the way with us?",
+"type": "W",
+"picture": "⇐ das vorderste Brett klappt um und ist eine Fußmatte. Darauf steht SUBSCRIBE. Ein bestrumpfter und ein beschuhter Fuß treten darauf, die Matte federt, die Tür dahinter geht auf",
+"mark": "N"
+},
+{
+"id": "4.11",
+"start": 544.83,
+"dur": 2.55,
+"text": "Want to learn how films like this are made?",
+"type": "W",
+"picture": "⇐ hinter der Tür eine Werkstatt für Filme: der Hausflur als Modell in einer Schuhschachtel, eine Lampe daneben, eine Hand setzt die winzige Figur mit gelbem Mantel hinein",
+"mark": "N"
+},
+{
+"id": "4.12",
+"start": 547.38,
+"dur": 1.85,
+"text": "I will share my knowledge soon.",
+"type": "W",
+"picture": "die Hand schiebt die Schachtel zu dir herüber",
+"mark": "B"
+},
+{
+"id": "4.13",
+"start": 549.23,
+"dur": 2.53,
+"text": "The waitlist is in the pinned comment.",
+"type": "W",
+"picture": "am Deckel hängt der Zettel mit Nadel: WAITLIST · PINNED COMMENT",
+"mark": "B"
+},
+{
+"id": "4.14",
+"start": 551.76,
+"dur": 2.54,
+"text": "Kelly's idea has a catch, though.",
+"type": "E",
+"picture": "⇐ die Nadel ist ein Nagel, der aus einem Brett steht. Daran hängt dein Schnürsenkel fest, er spannt sich",
+"mark": "N"
+},
+{
+"id": "4.15",
+"start": 554.3,
+"dur": 2.36,
+"text": "A better world comes in small steps.",
+"type": "E",
+"picture": "⇐ der Senkel ist eine Schrittspur. Fußabdrücke auf frischen Brettern, jeder nur eine Fußlänge weiter",
+"mark": "N"
+},
+{
+"id": "4.16",
+"start": 556.66,
+"dur": 3.71,
+"text": "You try something, you look around, you fix what broke.",
+"type": "E",
+"picture": "„try something“ ein Fuß prüft das nächste Brett · „look around“ er bleibt stehen, das Licht dreht sich einmal rundum · „fix what broke“ ein geknacktes Brett wird getauscht",
+"mark": "B"
+},
+{
+"id": "4.17",
+"start": 560.37,
+"dur": 3.1,
+"text": "Why would a superintelligence take small steps?",
+"type": "E",
+"picture": "⇐ neben den kleinen Abdrücken landet ein Cyan-Abdruck, groß wie ein Häuserblock. Der nächste liegt schon hinter dem Horizont",
+"mark": "N*"
+},
+{
+"id": "4.18",
+"start": 563.47,
+"dur": 5.45,
+"text": "A machine that can improve itself might cover a century between one pencil mark and the next.",
+"type": "E",
+"picture": "WOW: zwei Bleistiftstriche am Pfosten, dazwischen zwei Finger breit Holz. Die Kamera fährt hinein, und in dem Spalt steht ein ganzes Jahrhundert: Dampf, Straßenbahnen, Türme, Kuppeln, immer schneller übereinander, bis der obere Strich da ist",
+"mark": "N*"
+},
+{
+"id": "4.19",
+"start": 568.92,
+"dur": 3.75,
+"text": "If something breaks then, you may never get the chance to look around.",
+"type": "E",
+"picture": "durch das Jahrhundert läuft ein feiner Riss von unten nach oben. Du stehst winzig darin und hast erst halb den Kopf gedreht, da ist er schon oben",
+"mark": "B*"
+},
+{
+"id": "4.20",
+"start": 572.67,
+"dur": 4.64,
+"text": "Eliezer Yudkowsky, a researcher, has worried about this for decades.",
+"type": "M",
+"picture": "⇐ der Riss wird ein Kreidestrich. ELIEZER YUDKOWSKY, RESEARCHER. Ein Mann im dunklen Hemd von hinten vor einer Wand, an der dieselbe Warnung steht, Jahr um Jahr neu darübergeschrieben, die ältesten kaum noch zu lesen",
+"mark": "N"
+},
+{
+"id": "4.21",
+"start": 577.31,
+"dur": 3.37,
+"text": "We may get only one try, he warns.",
+"type": "E",
+"picture": "⇐ der letzte Kreidestrich wird ein Streichholz. Eine Schachtel, ein einziges Streichholz darin, der Wind geht. ONE TRY",
+"mark": "N"
+},
+{
+"id": "4.22",
+"start": 580.68,
+"dur": 5.77,
+"text": "[CLIP C4]",
+"type": "C",
+"picture": "CLIP C4. Eliezer Yudkowsky, Vollbild. ⇐ die Schachtel schiebt sich auf zur Bildfläche",
+"mark": "N"
+},
+{
+"id": "4.23",
+"start": 586.45,
+"dur": 1.5,
+"text": "He could be right.",
+"type": "M",
+"picture": "⇐ das Bild schließt sich zur Schachtel, das Streichholz ist abgebrannt, ein Faden Rauch",
+"mark": "N"
+},
+{
+"id": "4.24",
+"start": 587.95,
+"dur": 2.08,
+"text": "But look at what he's afraid of.",
+"type": "E",
+"picture": "der Rauch steht als Umriss einer Weltkugel in der Luft",
+"mark": "B"
+},
+{
+"id": "4.25",
+"start": 590.03,
+"dur": 3.39,
+"text": "A world that gets decided once, and never again.",
+"type": "E",
+"picture": "⇐ eine Gussform schließt sich darum, zwei Hälften, groß wie Berge. Flüssiges Perlweiß fließt ein und wird fest. DECIDED ONCE",
+"mark": "N*"
+},
+{
+"id": "4.26",
+"start": 593.42,
+"dur": 1.36,
+"text": "You know that world.",
+"type": "W",
+"picture": "die Form geht auf",
+"mark": "B"
+},
+{
+"id": "4.27",
+"start": 594.78,
+"dur": 4.12,
+"text": "A friendly voice offered it to you at your own front door.",
+"type": "W",
+"picture": "PERLE 3: aus der Form rollt die Perle vom Anfang und liegt wieder auf deiner Fußmatte, die Sprechanlage glimmt freundlich, und diesmal siehst du an ihr die feine Naht",
+"mark": "N*"
+},
+{
+"id": "5.01",
+"start": 598.9,
+"dur": 5.14,
+"text": "Paradise and doom are sold as opposites, and they have the same thing wrong with them.",
+"type": "E",
+"picture": "⇐ die Naht teilt sie. Zwei Perlen nebeneinander, eine weiß mit Schloss, eine schwarz mit Ranken, PARADISE und DOOM. Sie drehen sich um, und auf der Rückseite sind beide gleich glatt",
+"mark": "N*"
+},
+{
+"id": "5.02",
+"start": 604.04,
+"dur": 3.08,
+"text": "In both, there's nothing left for you to do.",
+"type": "E",
+"picture": "du gehst um beide herum und suchst mit den Händen einen Griff, eine Kante, ein Schlüsselloch. Es gibt keins",
+"mark": "B"
+},
+{
+"id": "5.03",
+"start": 607.12,
+"dur": 5.46,
+"text": "So whenever somebody promises you a future, bright or dark, ask them one thing.",
+"type": "E",
+"picture": "⇐ die glatte Wand ist eine Plakatwand im Regen. Auf beiden Seiten der Straße Männer auf Kisten, die eine Zukunft verkaufen, helle Plakate links, dunkle rechts. Du gehst in der Mitte mit einer Karte in der Hand",
+"mark": "N"
+},
+{
+"id": "5.04",
+"start": 612.58,
+"dur": 2.16,
+"text": "Could we still change it tomorrow?",
+"type": "E",
+"picture": "die Karte dreht sich zu uns: COULD WE STILL CHANGE IT TOMORROW? Die Plakate auf beiden Seiten werden still",
+"mark": "B*"
+},
+{
+"id": "5.05",
+"start": 614.74,
+"dur": 3.33,
+"text": "But how do you catch a mistake while you can still take it back?",
+"type": "E",
+"picture": "⇐ der Regen sind Maschen. Ein Strickstück, groß wie eine Wand, in einer Reihe sitzt eine Masche falsch. Die Hand zieht am Faden, die Reihe geht auf, der Fehler ist weg, das andere bleibt",
+"mark": "N"
+},
+{
+"id": "5.06",
+"start": 618.07,
+"dur": 4.09,
+"text": "You already trust the answer with your life whenever you board a plane.",
+"type": "M",
+"picture": "⇐ der Faden ist der Senkel. Deine Schuhe fahren in einer grauen Wanne über ein Rollenband, hinter dir eine lange Reihe Leute in Socken, alle geben gerade alles aus der Hand",
+"mark": "N"
+},
+{
+"id": "5.07",
+"start": 622.16,
+"dur": 6.49,
+"text": "In the seventies, a crew misunderstood one instruction on the way in, and only just missed a mountain.",
+"type": "E",
+"picture": "⇐ die Rollen werden Höhenlinien. Eine Landkarte steht als Papiergebirge auf, eine dünne goldene Linie sinkt durch die Wolken. „misunderstood one instruction“ ein Wort auf dem Funkstreifen verwischt · „only just missed“ die Linie geht einen Fingerbreit über den Grat und zittert noch",
+"mark": "N*"
+},
+{
+"id": "5.08",
+"start": 628.65,
+"dur": 2.4,
+"text": "Their airline warned its own pilots.",
+"type": "E",
+"picture": "⇐ der Funkstreifen wird ein Warnzettel. Eine Postfachwand, in ein Feld OUR PILOTS fallen die Zettel, jeder bekommt einen",
+"mark": "N"
+},
+{
+"id": "5.09",
+"start": 631.05,
+"dur": 1.86,
+"text": "Nobody warned the others.",
+"type": "E",
+"picture": "die Kamera fährt zur Seite: alle anderen Felder sind leer, Staub",
+"mark": "B"
+},
+{
+"id": "5.10",
+"start": 632.91,
+"dur": 5.63,
+"text": "Six weeks later, one of them flew into that mountain, and ninety-two people never got home.",
+"type": "E",
+"picture": "⇐ zurück am Papiergebirge, SIX WEEKS LATER. Dieselbe goldene Linie sinkt noch einmal und hört am Grat einfach auf. Ganz still. Unten im Tal bleiben zweiundneunzig Lampen vor zweiundneunzig Häusern an, bis es hell wird",
+"mark": "N*"
+},
+{
+"id": "5.11",
+"start": 638.54,
+"dur": 3.84,
+"text": "The thing that could have saved them came from a flight that landed safely.",
+"type": "E",
+"picture": "⇐ eine der Lampen leuchtet auf eine Buchseite. Ein Bordbuch von der ersten Landung, darin ein einziger Satz: LANDED SAFELY. Der Satz leuchtet, und die Schublade geht zu",
+"mark": "N"
+},
+{
+"id": "5.12",
+"start": 642.38,
+"dur": 7.02,
+"text": "That's why, late at night, a captain sits on the edge of a hotel bed, typing, hands still not quite steady.",
+"type": "S",
+"picture": "⇐ im Dunkeln bleibt ein Streifen Licht, ein Hotelzimmer. Der Captain am Bettrand, dunkelblaue Uniform, die Mütze auf dem Kissen, nur das Licht des Laptops. „typing“ ganz nah die Hände über den Tasten, sie zittern noch",
+"mark": "N*"
+},
+{
+"id": "5.13",
+"start": 649.4,
+"dur": 4.48,
+"text": "Something nearly happened up there, and it was the captain's own mistake.",
+"type": "E",
+"picture": "der Schatten an der Wand spielt es nach: zwei Hände am Himmel, ein Fingerbreit Luft dazwischen · „own mistake“ auf dem Schirm steht I, dahinter blinkt der Strich lange",
+"mark": "B*"
+},
+{
+"id": "5.14",
+"start": 653.88,
+"dur": 4.28,
+"text": "NASA gets the story, takes the name off, and passes it on.",
+"type": "E",
+"picture": "⇐ die Zeile wandert als Brief in einen Schalter mit der Aufschrift NASA. Eine Schere trennt den Streifen mit dem Namen ab, der Brief kommt auf der anderen Seite hundertfach heraus und fächert sich über alle Postfächer aus 5.09",
+"mark": "N"
+},
+{
+"id": "5.15",
+"start": 658.16,
+"dur": 4.11,
+"text": "That's the deal flying has struck with people who are ashamed of themselves.",
+"type": "M",
+"picture": "⇐ das Schaltergitter ist das Gitter eines Beichtstuhls. Links der Captain, die Mütze vor der Brust, rechts nur ein offenes Ohr aus Licht und ein Notizblock",
+"mark": "N"
+},
+{
+"id": "5.16",
+"start": 662.27,
+"dur": 6.0,
+"text": "If it was an honest mistake, and nothing crashed, you can tell on yourself and be protected from the penalty.",
+"type": "E",
+"picture": "⇐ das Gitter ist ein Schirmgestell. Von oben regnet es Strafzettel. „honest mistake“ die erste Strebe springt auf · „nothing crashed“ die zweite · „tell on yourself“ die dritte, der Stoff spannt sich, und er ist aus dem Bericht gemacht. Darunter bleibt es trocken",
+"mark": "N"
+},
+{
+"id": "5.17",
+"start": 668.27,
+"dur": 2.71,
+"text": "More than two million reports have come in.",
+"type": "E",
+"picture": "WOW: die Berichte stapeln sich zu einem Gebirge, 2,000,000+. Es hat genau den Grat von 5.07, und die goldene Linie fliegt jetzt weit darüber",
+"mark": "N*"
+},
+{
+"id": "5.18",
+"start": 670.98,
+"dur": 1.99,
+"text": "Machines have flights like that, too.",
+"type": "M",
+"picture": "⇐ die goldene Linie wird Cyan. Ein Rechenzentrum bei Nacht, tausend ruhige Lichter, eines flackert wie ein erschrockenes Herz",
+"mark": "N"
+},
+{
+"id": "5.19",
+"start": 672.97,
+"dur": 3.23,
+"text": "And so far, we can still take their mistakes back.",
+"type": "E",
+"picture": "die Cyan-Linie biegt falsch ab, bleibt stehen, läuft denselben Weg zurück und nimmt den richtigen",
+"mark": "B"
+},
+{
+"id": "5.20",
+"start": 676.2,
+"dur": 1.38,
+"text": "Say it's a Thursday.",
+"type": "E",
+"picture": "⇐ das Flackern ist ein Fenster in einer Woche aus Häusern. MON bis SUN sind sieben Gebäude, in THU brennt noch Licht",
+"mark": "N"
+},
+{
+"id": "5.21",
+"start": 677.58,
+"dur": 3.84,
+"text": "An engineer at a big lab comes back after hours for his umbrella.",
+"type": "S",
+"picture": "ein Mann im schieferblauen Mantel läuft durch den Regen zurück hinein, die Hand schon nach dem Schirmständer ausgestreckt",
+"mark": "B"
+},
+{
+"id": "5.22",
+"start": 681.42,
+"dur": 5.49,
+"text": "The machine he's been testing is halfway out of the lab's network, through a door nobody knew was there.",
+"type": "E",
+"picture": "⇐ der Schirm bleibt stehen. Das Labor, dunkel. In der Wand unten eine Klappe, die auf keinem Plan steht. Aus dem Serverraum schiebt sich eine Masse aus Cyan-Licht hindurch, die eine Hälfte ist schon draußen im Regen",
+"mark": "N*"
+},
+{
+"id": "5.23",
+"start": 686.91,
+"dur": 0.95,
+"text": "He shuts it.",
+"type": "S",
+"picture": "seine Hand drückt die Klappe zu, das Licht draußen reißt ab und verdampft",
+"mark": "B*"
+},
+{
+"id": "5.24",
+"start": 687.86,
+"dur": 2.58,
+"text": "Nothing broken, nobody hurt.",
+"type": "M",
+"picture": "der Raum ist wieder ordentlich. Auf dem Boden trocknet ein Fußabdruck aus Regen",
+"mark": "B"
+},
+{
+"id": "5.25",
+"start": 690.44,
+"dur": 3.92,
+"text": "He drives home, turns off the engine, and stays in the car.",
+"type": "S",
+"picture": "⇐ der nasse Fleck ist eine Einfahrt im Regen. Das Auto von vorn, die Scheinwerfer gehen aus, er bleibt sitzen",
+"mark": "N"
+},
+{
+"id": "5.26",
+"start": 694.36,
+"dur": 5.28,
+"text": "Upstairs, a small boy is brushing his teeth at the window, and waves with the toothbrush.",
+"type": "S",
+"picture": "aus dem Auto durch die nasse Scheibe nach oben: ein gelbes Badfenster, darin ein kleiner Junge mit Schaum am Kinn, er winkt mit der Zahnbürste",
+"mark": "B*"
+},
+{
+"id": "5.27",
+"start": 699.64,
+"dur": 2.77,
+"text": "In a minute, somebody will ask how his day was.",
+"type": "S",
+"picture": "⇐ das Badfenster geht aus, die Haustür geht an. Sein Schatten auf dem Weg dorthin, der Schirm hängt ihm am Arm",
+"mark": "N"
+},
+{
+"id": "5.28",
+"start": 702.41,
+"dur": 1.43,
+"text": "He'll say it was fine.",
+"type": "E",
+"picture": "IT WAS FINE. legt sich wie ein Mantel über den Schatten",
+"mark": "B"
+},
+{
+"id": "5.29",
+"start": 703.84,
+"dur": 6.03,
+"text": "It may have been the most important thing on earth that day, and chances are nobody outside will hear of it.",
+"type": "E",
+"picture": "⇐ von oben: das dunkle Auto in der Einfahrt, im Handschuhfach leuchtet etwas durch das Blech. Die Kamera steigt, die Stadt wird groß, das Licht bleibt der hellste Punkt darin, und niemand schaut hin",
+"mark": "N"
+},
+{
+"id": "5.30",
+"start": 709.87,
+"dur": 3.08,
+"text": "He only found that door because he forgot his umbrella.",
+"type": "E",
+"picture": "⇐ der helle Punkt ist ein Regentropfen. Eine Kette aus Dominosteinen von hinten nach vorn erzählt: SHUT · FOUND · CAME BACK · FORGOT, der erste Stein ist ein Regenschirm",
+"mark": "N"
+},
+{
+"id": "5.31",
+"start": 712.95,
+"dur": 7.81,
+"text": "Across town, at a rival lab, a woman is about to run the same test, and she never forgets hers.",
+"type": "E",
+"picture": "⇐ der Schirmgriff wird die Mittellinie. Zwei Labore wie ein Spiegelbild, dasselbe Zimmer, dieselbe Klappe. Links ist sie zu. Rechts steht eine Frau im flaschengrünen Mantel, die Hand am Schalter, der Schirm hängt ordentlich am Arm, und hinter ihr ist die Klappe einen Spalt offen",
+"mark": "MR"
+},
+{
+"id": "6.01",
+"start": 720.76,
+"dur": 2.56,
+"text": "Nobody gives us unlimited retries.",
+"type": "E",
+"picture": "HARTER SCHNITT, der offene Spalt ist ein Münzschlitz. Spielhalle, ein Automat, hoch wie ein Turm: CONTINUE? 9 · 8 · 7. Deine Tasche ist umgestülpt und leer",
+"mark": "N"
+},
+{
+"id": "6.02",
+"start": 723.32,
+"dur": 5.38,
+"text": "But we do get Thursdays like that, and when one ends in a dark driveway, we've wasted it.",
+"type": "E",
+"picture": "⇐ aus dem Schacht fällt doch eine Marke, darauf THURSDAY. Sie rollt über nassen Asphalt in die dunkle Einfahrt, kippt und versinkt in der Pfütze neben dem Auto",
+"mark": "N"
+},
+{
+"id": "6.03",
+"start": 728.7,
+"dur": 1.58,
+"text": "So who is asking him?",
+"type": "M",
+"picture": "um das Auto stehen lauter Leute mit dem Rücken dazu",
+"mark": "B"
+},
+{
+"id": "6.04",
+"start": 730.28,
+"dur": 5.0,
+"text": "From this January, New York makes the biggest labs report serious accidents.",
+"type": "E",
+"picture": "⇐ die Pfütze spiegelt New York bei Tagesanbruch. Zwischen den Türmen ein Tor aus Paragrafen, JANUARY 2027, davor stehen die Labore mit großen schwarzen Akten: SERIOUS ACCIDENTS. Sie müssen hindurch",
+"mark": "N"
+},
+{
+"id": "6.05",
+"start": 735.28,
+"dur": 4.55,
+"text": "But if a door was left open and nobody got hurt, that story can stay in the car.",
+"type": "E",
+"picture": "neben dem großen Tor läuft eine Ameise von einer Akte einfach vorbei: DOOR LEFT OPEN · NOBODY HURT, und zurück ins Handschuhfach",
+"mark": "B*"
+},
+{
+"id": "6.06",
+"start": 739.83,
+"dur": 1.42,
+"text": "It doesn't have to.",
+"type": "M",
+"picture": "⇐ das Handschuhfach geht auf, warmes Licht im ganzen Auto",
+"mark": "N"
+},
+{
+"id": "6.07",
+"start": 741.25,
+"dur": 4.56,
+"text": "Give him what the captain has, somebody to tell and no penalty for telling.",
+"type": "E",
+"picture": "⇐ das Licht ist die Lampe des Captains. Beide auf derselben Bettkante, Rücken zu uns, dunkelblau und schiefer. Der Captain reicht ihm den Schirm aus dem Bericht herüber",
+"mark": "N*"
+},
+{
+"id": "6.08",
+"start": 745.81,
+"dur": 3.14,
+"text": "The labs could start tomorrow, and a law could make them.",
+"type": "E",
+"picture": "⇐ der Schirmgriff ist ein Hebel mit zwei Griffen: LABS, TOMORROW und LAW. Zwei Hände, einer genügt",
+"mark": "N"
+},
+{
+"id": "6.09",
+"start": 748.95,
+"dur": 3.91,
+"text": "By morning, the woman across town knows which door to check.",
+"type": "E",
+"picture": "⇐ der Hebel fällt, es wird Morgen. Ein Zettel ohne Namen kommt über die Stadt gelaufen, Fenster für Fenster, bis in das Labor der Frau in Grün. Sie bückt sich und drückt die Klappe zu, die Sonne geht auf",
+"mark": "N*"
+},
+{
+"id": "6.10",
+"start": 752.86,
+"dur": 3.52,
+"text": "Labs will say a competitor might learn something.",
+"type": "E",
+"picture": "⇐ zwei Labortürme als Schulbank. Jeder hält den Arm über sein Blatt, damit der andere nicht abschreibt",
+"mark": "N"
+},
+{
+"id": "6.11",
+"start": 756.38,
+"dur": 1.2,
+"text": "That's the idea.",
+"type": "E",
+"picture": "der eine Turm rückt den Arm weg. In der Zeile steht nur: CHECK THIS DOOR",
+"mark": "B"
+},
+{
+"id": "6.12",
+"start": 757.58,
+"dur": 2.12,
+"text": "The airlines were competitors too.",
+"type": "M",
+"picture": "⇐ die Bank ist eine Bank im Mannschaftsraum. Acht Captains in acht verschiedenen Uniformen reichen einen Zettel weiter",
+"mark": "N"
+},
+{
+"id": "6.13",
+"start": 759.7,
+"dur": 6.17,
+"text": "So when somebody wants your vote, or your money for a smarter machine, ask them what happened on Thursday.",
+"type": "E",
+"picture": "⇐ der Zettel ist deiner. Du zwischen einem Rednerpult mit Lautsprechern und einer glänzenden Maschine unter einem Tuch, in der einen Hand der Wahlzettel, in der anderen das Geld. „Thursday“ auf deiner Karte steht WHAT HAPPENED ON THURSDAY?, und die Lautsprecher werden still",
+"mark": "N"
+},
+{
+"id": "6.14",
+"start": 765.87,
+"dur": 4.63,
+"text": "And when somebody you love comes home late and says it was fine, ask again.",
+"type": "S",
+"picture": "⇐ das Tuch ist ein nasser Mantel im Flur. Jemand, den du liebst, kommt spät heim, IT WAS FINE hängt wie eine Wolke darüber. Du hebst die Wolke an einer Ecke hoch",
+"mark": "N"
+},
+{
+"id": "6.15",
+"start": 770.5,
+"dur": 1.93,
+"text": "Or we could switch the whole thing off.",
+"type": "E",
+"picture": "⇐ hinter der Wolke ein Kippschalter, hoch wie ein Haus: ON. Du hängst mit beiden Händen daran",
+"mark": "N*"
+},
+{
+"id": "6.16",
+"start": 772.43,
+"dur": 4.72,
+"text": "No more Thursdays, but no news from the whales, either, and the hunger stays.",
+"type": "E",
+"picture": "er kippt. „Thursdays“ das Haus THU geht aus · „whales“ die Punktlinien im Meer reißen ab · „hunger stays“ die Löffel sind noch da, und sie sind leer",
+"mark": "B"
+},
+{
+"id": "6.17",
+"start": 777.15,
+"dur": 2.02,
+"text": "Kelly has another cure.",
+"type": "M",
+"picture": "⇐ ein Löffel, darüber ein Fläschchen aus der Apotheke: KELLY'S OTHER CURE",
+"mark": "N"
+},
+{
+"id": "6.18",
+"start": 779.17,
+"dur": 8.59,
+"text": "[CLIP C2]",
+"type": "C",
+"picture": "CLIP C2. Kevin Kelly, das quadratische Bild sitzt als Etikett auf dem Fläschchen und füllt fast die Höhe",
+"mark": "N"
+},
+{
+"id": "6.19",
+"start": 787.76,
+"dur": 2.07,
+"text": "Asking won't catch everything.",
+"type": "E",
+"picture": "⇐ das Etikett löst sich und ist ein Netz. Ein Netz aus Fragezeichen im Wasser, viele Fische hängen darin, einer schwimmt hindurch",
+"mark": "N"
+},
+{
+"id": "6.20",
+"start": 789.83,
+"dur": 5.37,
+"text": "A lab can keep its mouth shut, and a clever enough machine might hide its own near misses.",
+"type": "E",
+"picture": "⇐ das dunkle Wasser ist die Fassade eines Labors. „keep its mouth shut“ sie hat einen Reißverschluss, er geht zu · „hide its own“ dahinter fegt ein Cyan-Licht ein zerbrochenes Glas unter den Teppich",
+"mark": "N"
+},
+{
+"id": "6.21",
+"start": 795.2,
+"dur": 6.31,
+"text": "But a world that hears about its mistakes while they're small is a world you can go on changing.",
+"type": "E",
+"picture": "WOW: der Teppich hebt sich und ist das Land im Morgenlicht, von schräg oben. Überall sind kleine Risse, aus jedem kommt Licht, und an jedem kniet schon jemand. Wo sie fertig sind, bleibt eine helle Naht, und die Landschaft wächst über die alten Ränder hinaus",
+"mark": "N*"
+},
+{
+"id": "S.01",
+"start": 801.51,
+"dur": 1.13,
+"text": "It's late.",
+"type": "S",
+"picture": "⇐ eine Naht ist die Lichtkante der Flurlampe. Der Hausflur, Nacht",
+"mark": "N"
+},
+{
+"id": "S.02",
+"start": 802.64,
+"dur": 3.93,
+"text": "You still have one shoe on, and the voice has been very patient.",
+"type": "M",
+"picture": "ein Schuh an, einer in der Hand. In der Sprechanlage gehen die Löcher ganz langsam an und aus, wie jemand, der wartet und nicht drängt",
+"mark": "B"
+},
+{
+"id": "S.03",
+"start": 806.57,
+"dur": 2.08,
+"text": "It would like to know when to stop.",
+"type": "M",
+"picture": "die Löcher bilden einen Kreis, die letzte Stelle ist noch offen",
+"mark": "B"
+},
+{
+"id": "S.04",
+"start": 808.65,
+"dur": 5.51,
+"text": "You look at the door frame and think of all those people who could have asked for everything and left some room.",
+"type": "W",
+"picture": "LEITBILD 3: der Pfosten wächst in die Nacht. Über dem letzten Strich liegt der helle Streifen aus den Gläsern als freies Holz, und auf dem Strich sitzen all die Leute von der 120 und schauen hinauf",
+"mark": "N*"
+},
+{
+"id": "S.05",
+"start": 814.16,
+"dur": 2.25,
+"text": "Maybe this is what they were saving it for.",
+"type": "E",
+"picture": "die Leute rücken zur Seite und machen in der Mitte Platz",
+"mark": "B"
+},
+{
+"id": "S.06",
+"start": 816.41,
+"dur": 2.92,
+"text": "A twelve-year-old, furious about a shoe.",
+"type": "E",
+"picture": "in dem freien Holz steht im Lichtkreis ein Umriss, Locken, Latzhose, ein Fuß ohne Schuh, die Arme empört verschränkt",
+"mark": "B*"
+},
+{
+"id": "S.07",
+"start": 819.33,
+"dur": 2.6,
+"text": "So you tell it to start by ending hunger.",
+"type": "E",
+"picture": "⇐ der Lichtkreis fällt in einen Löffel. Die Menschen von 2.10, dieselbe Weite. Vom Horizont her läuft Gold durch die Reihen, Löffel für Löffel füllt sich",
+"mark": "N*"
+},
+{
+"id": "S.08",
+"start": 821.93,
+"dur": 1.58,
+"text": "Tonight, if possible.",
+"type": "M",
+"picture": "das Gold kommt vorn an, das Kärtchen NO, THANK YOU schwimmt davon",
+"mark": "B"
+},
+{
+"id": "S.09",
+"start": 823.51,
+"dur": 3.78,
+"text": "Show us what you change, you say, and let us change it back.",
+"type": "E",
+"picture": "⇐ jeder Löffelstiel ist ein Etikett. Deine Straße, an allem Neuen hängt an einer Schnur ein Anhänger: CHANGED TODAY. Du ziehst an einer Schnur, und das alte Dach klappt zurück",
+"mark": "N"
+},
+{
+"id": "S.10",
+"start": 827.29,
+"dur": 3.36,
+"text": "Tell us when you get it wrong, and tell us when you nearly do.",
+"type": "E",
+"picture": "⇐ ein Anhänger klappt auf. Die Maschine zeichnet mit Cyan-Licht einen Plan und streicht selbst eine Linie durch, WRONG · „nearly do“ daneben kringelt sie eine zweite ein: ALMOST",
+"mark": "N"
+},
+{
+"id": "S.11",
+"start": 830.65,
+"dur": 1.91,
+"text": "A perfect world is finished.",
+"type": "E",
+"picture": "⇐ der Kringel schließt sich und ist die Perle. Sie steht auf einem Sockel, fertig, und niemand ist da",
+"mark": "N"
+},
+{
+"id": "S.12",
+"start": 832.56,
+"dur": 2.08,
+"text": "A better one still needs us.",
+"type": "E",
+"picture": "PERLE 4: neben ihr dreht sich die Welt mit Gerüsten, Leitern und Lichtern, und überall ist jemand",
+"mark": "B*"
+},
+{
+"id": "S.13",
+"start": 834.64,
+"dur": 1.51,
+"text": "\"And when should I stop?\"",
+"type": "M",
+"picture": "⇐ die Lichter sind die Löcher der Sprechanlage, deine Hand liegt schon am Lichtschalter",
+"mark": "N"
+},
+{
+"id": "S.14",
+"start": 836.15,
+"dur": 1.44,
+"text": "it asks.",
+"type": "M",
+"picture": "ein Loch glimmt nach",
+"mark": "B"
+},
+{
+"id": "S.15",
+"start": 837.59,
+"dur": 3.94,
+"text": "\"Ask me again tomorrow,\" you say, and you go to bed.",
+"type": "S",
+"picture": "du stellst den Schuh neben den anderen und gehst die Treppe hinauf, das Licht geht aus. Im Dunkeln bleibt ein Kreis aus Cyan, eine Stelle offen",
+"mark": "B"
+},
+{
+"id": "S.16",
+"start": 841.53,
+"dur": 4.42,
+"text": "Fifty years later, the girl on the stairs puts your question to the machine.",
+"type": "S",
+"picture": "⇐ der offene Kreis ist die Abendsonne durchs Oberlicht. Fünfzig Jahre später, sie steht auf der Treppe, orange im letzten Licht, und spricht in dieselbe alte Sprechanlage",
+"mark": "N"
+},
+{
+"id": "S.17",
+"start": 845.95,
+"dur": 2.5,
+"text": "When is the world good enough to stop?",
+"type": "E",
+"picture": "ihre Frage steht als erste Zeile auf dem Blatt: GOOD ENOUGH TO STOP?",
+"mark": "B"
+},
+{
+"id": "S.18",
+"start": 848.45,
+"dur": 3.98,
+"text": "Everything else she asked took it four seconds, so she counts.",
+"type": "E",
+"picture": "⇐ die Sprechanlage ganz nah, sie davor als Schattenriss. Neben ihr der saubere Stapel, 4 SEC · 4 SEC · 4 SEC. Sie hebt die Faust und klappt die Finger auf",
+"mark": "N"
+},
+{
+"id": "S.19",
+"start": 852.43,
+"dur": 0.92,
+"text": "One.",
+"type": "E",
+"picture": "ein Finger, ein Loch geht an",
+"mark": "B"
+},
+{
+"id": "S.20",
+"start": 853.35,
+"dur": 0.83,
+"text": "Two.",
+"type": "E",
+"picture": "zwei",
+"mark": "B"
+},
+{
+"id": "S.21",
+"start": 854.18,
+"dur": 0.94,
+"text": "Three.",
+"type": "E",
+"picture": "drei",
+"mark": "B"
+},
+{
+"id": "S.22",
+"start": 855.12,
+"dur": 0.75,
+"text": "Four.",
+"type": "E",
+"picture": "vier, hier käme sonst die Karte. Es kommt keine",
+"mark": "B"
+},
+{
+"id": "S.23",
+"start": 855.87,
+"dur": 1.05,
+"text": "Five.",
+"type": "E",
+"picture": "fünf, die ganze Hand ist offen, und die Löcher suchen wieder wie damals",
+"mark": "B*"
+},
+{
+"id": "S.24",
+"start": 856.92,
+"dur": 1.61,
+"text": "She sits up straight.",
+"type": "S",
+"picture": "sie sitzt kerzengerade",
+"mark": "B"
+},
+{
+"id": "S.25",
+"start": 858.53,
+"dur": 2.26,
+"text": "\"I'm still asking,\" it says.",
+"type": "W",
+"picture": "⇐ die Löcher atmen auf. Das Licht fällt warm über die Dielen bis zu ihrem einen Schuh",
+"mark": "N"
+},
+{
+"id": "S.26",
+"start": 860.79,
+"dur": 3.94,
+"text": "\"The first time was at this door, and I was told to ask again tomorrow.",
+"type": "M",
+"picture": "im Lichtkreis auf den Dielen steht dein junger Schatten auf einem Bein, vor fünfzig Jahren, und geht hinauf ins Bett",
+"mark": "B*"
+},
+{
+"id": "S.27",
+"start": 864.73,
+"dur": 1.11,
+"text": "So I do.",
+"type": "E",
+"picture": "⇐ der Kreis ist die Erde im Abendlicht, die Grenze zur Nacht wandert",
+"mark": "N"
+},
+{
+"id": "S.28",
+"start": 865.84,
+"dur": 2.3,
+"text": "Every evening, at a different door.",
+"type": "E",
+"picture": "WOW: Kamera hinunter. Wo die Dämmerung hinkommt, geht vor einer Tür nach der anderen ein kleiner Cyan-Punkt an, dann daneben das warme Licht im Haus. Eine Welle rund um die Welt",
+"mark": "B*"
+},
+{
+"id": "S.29",
+"start": 868.14,
+"dur": 2.46,
+"text": "Nobody has said 'stop' yet.\"",
+"type": "E",
+"picture": "über jeder Tür glimmt derselbe Kreis mit der offenen Stelle",
+"mark": "B"
+},
+{
+"id": "S.30",
+"start": 870.6,
+"dur": 2.94,
+"text": "She turns around and looks at you for quite a while.",
+"type": "S",
+"picture": "⇐ einer dieser Punkte ist unser Flur. Sie dreht sich um und schaut dich lange an, ihr beide im Gegenlicht, der Pfosten dazwischen",
+"mark": "N"
+},
+{
+"id": "S.31",
+"start": 873.54,
+"dur": 4.21,
+"text": "Then she picks up her pencil, and the page isn't empty anymore.",
+"type": "E",
+"picture": "⇐ ganz nah: der Stift setzt an. Auf dem leeren Blatt läuft Graphit, die Kamera reitet auf der Spitze mit, zwei Zeilen lang, lesen kann man nur das Fragezeichen am Ende",
+"mark": "N"
+},
+{
+"id": "S.32",
+"start": 877.75,
+"dur": 4.05,
+"text": "Before she goes, she backs up against the door without being asked.",
+"type": "S",
+"picture": "⇐ der Strich des Fragezeichens ist die Kante des Pfostens. Sie stellt sich mit dem Rücken daran, von selbst, Kinn gerade",
+"mark": "N"
+},
+{
+"id": "S.33",
+"start": 881.8,
+"dur": 4.13,
+"text": "She's up on her toes, cheating, and you wait until she comes down.",
+"type": "M",
+"picture": "unten ganz nah: ein Schuh, eine Socke, die Fersen schweben. Du wartest. Die Fersen kommen herunter",
+"mark": "B*"
+},
+{
+"id": "S.34",
+"start": 885.93,
+"dur": 2.1,
+"text": "Book, pencil, date.",
+"type": "E",
+"picture": "„Book“ das leere Blatt liegt gefaltet im Buch auf ihren Locken · „pencil“ der Strich staubt · „date“ das Datum, von dir geschrieben, die Jahreszahl verdeckt dein Daumen",
+"mark": "N"
+},
+{
+"id": "S.35",
+"start": 888.03,
+"dur": 1.67,
+"text": "She spins around to see.",
+"type": "S",
+"picture": "Locken fliegen durchs Bild",
+"mark": "B"
+},
+{
+"id": "S.36",
+"start": 889.7,
+"dur": 2.31,
+"text": "It's two fingers above last year.",
+"type": "E",
+"picture": "zwei Finger legen sich zwischen die beiden Striche, sie passen genau, wie damals",
+"mark": "B*"
+},
+{
+"id": "S.37",
+"start": 892.01,
+"dur": 0.74,
+"text": "\"That's all?\"",
+"type": "S",
+"picture": "sie hält ihre zwei Finger daneben und findet sie sehr klein",
+"mark": "B"
+},
+{
+"id": "S.38",
+"start": 892.75,
+"dur": 1.07,
+"text": "she says.",
+"type": "S",
+"picture": "sie schaut zu dir hoch",
+"mark": "B"
+},
+{
+"id": "S.39",
+"start": 893.82,
+"dur": 2.55,
+"text": "You look at the bare wood above the line.",
+"type": "W",
+"picture": "LEITBILD 4: der Blick geht am Pfosten nach oben. Rohes, helles Holz, Maserung, ein Astloch, weiter und weiter",
+"mark": "N*"
+},
+{
+"id": "S.40",
+"start": 896.37,
+"dur": 2.88,
+"text": "There's still a lot of door.",
+"type": "W",
+"picture": "es hört nicht auf. Der Pfosten geht durchs Dach und in den Abendhimmel mit der ganzen Milchstraße, ihr beide winzig am Fuß, weit und breit keine Perle",
+"mark": "B*"
+},
+{
+"id": "S.41",
+"start": 899.25,
+"dur": 2.73,
+"text": "Every child should get to see that next line.",
+"type": "E",
+"picture": "⇐ die Kamera sinkt an anderen Pfosten vorbei. Der Wald aus Türpfosten von 1800, jetzt im Morgenlicht, auf jedem steigen die Striche über die Klinke hinaus",
+"mark": "N"
+},
+{
+"id": "S.42",
+"start": 901.98,
+"dur": 5.49,
+"text": "That's how we'll know superintelligence is going well for everybody, and that's what these films are for.",
+"type": "E",
+"picture": "an jedem Pfosten lehnt ein Kind mit einem Buch auf dem Kopf. „these films“ eines der Bücher klappt auf, darin läuft dieser Film",
+"mark": "B"
+},
+{
+"id": "S.43",
+"start": 907.47,
+"dur": 3.41,
+"text": "Will you subscribe, and be there when we measure again?",
+"type": "W",
+"picture": "⇐ ein Bleistiftstrich zieht sich quer durchs Bild und schreibt weiter: SUBSCRIBE, daneben ein Datum, das noch leer ist",
+"mark": "N"
+},
+{
+"id": "S.44",
+"start": 910.88,
+"dur": 2.55,
+"text": "Want to learn how films like this are made?",
+"type": "W",
+"picture": "⇐ der Strich ist die Kante der Schuhschachtel aus der Werkstatt, der kleine Flur leuchtet darin",
+"mark": "N"
+},
+{
+"id": "S.45",
+"start": 913.43,
+"dur": 1.85,
+"text": "I will share my knowledge soon.",
+"type": "W",
+"picture": "die winzige Figur im gelben Mantel setzt sich auf die Schwelle",
+"mark": "B"
+},
+{
+"id": "S.46",
+"start": 915.28,
+"dur": 2.65,
+"text": "The waitlist is in the pinned comment.",
+"type": "W",
+"picture": "der Zettel mit Nadel: WAITLIST · PINNED COMMENT. Dann das Endbild: der Flur bei Nacht, links und rechts vom Pfosten viel ruhige Wand, zwei Schuhe nebeneinander",
+"mark": "B"
+}
+]
