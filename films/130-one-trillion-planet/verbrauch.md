@@ -4,6 +4,8 @@
 |---|---|---|---|---|
 | 30.12. | Clip-Recherche | 1 | Opus 5.6, high | 238.519 |
 | 30.12. | Faktencheck v10 | 1 | Opus 5.6, high | 226.107 |
+| 30.12. | Bau Hook | 1 | Opus 5.6, high | 292.421 |
+| 30.12. | Kritik Hook, Runde 1 | 1 | Opus 5.6, high | 380.179 |
 
 ## fal
-Siehe [kosten.json](code/docs/kosten.json). Grenze 20 Euro für den ganzen Film (Lino).
+Siehe [kosten.json](code/docs/kosten.json). Die Grenze von 20 Euro gilt nur für die Befragung der KIs (Lino, 30.12.).

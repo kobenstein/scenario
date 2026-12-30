@@ -4,7 +4,7 @@ Stand 30.12.2026, Konto B. **Im Bau.** Lino hat v10 am 30.12. freigegeben („pa
 
 **Erledigt:** Fragen ([FRAGEN.md](FRAGEN.md)), Prüfung von Zahlen und Titel ([ZAHLEN.md](ZAHLEN.md)), neun Runden mit drei KIs ([gespraeche/](gespraeche/)), Auswertung mit den stärksten Momenten ([AUSWERTUNG.md](AUSWERTUNG.md)).
 
-**Kosten:** 14,11 Dollar bei fal ([kosten.json](kosten.json)). Grenze laut Lino: höchstens 20 Euro für den ganzen Film, Stimme eingeschlossen. Vor jeder bezahlten Anfrage `python3 tools/kosten.py check <Betrag>`, danach `add`. Claude nie über fal, nur über das Abo.
+**Kosten:** 14,11 Dollar bei fal ([kosten.json](kosten.json)). Die Grenze von 20 Euro gilt laut Lino (30.12.) nur für die Befragung der KIs über fal, nicht für den Bau. Jede bezahlte Anfrage mit `python3 tools/kosten.py add` eintragen. Claude nie über fal, nur über das Abo.
 
 **Offen:**
 - Stimme ✓ (49 Aufnahmen, Akzent und Wortlaut geprüft, Dateien im privaten Repo `uebergabe/130/`). Reihenfolge: Clips (Kandidaten in [clips-kandidaten.json](../../skript/clips-kandidaten.json)), Bildplan, Bau je Station mit Kritik, Ton, Render, Lino zeigen.
