@@ -252,3 +252,108 @@ Direkt in `scenes/s4b.mjs`, `scenes/s5a.mjs`, `lib/s4b_teile.mjs`, `lib/s5a_teil
 | 5.16, 5.17 | Leerer Kohlezug, jemand zieht weg, Fenster gehen aus | trifft, Berge erst nach dem Umbau |
 | 5.19 | Astra misst die Straße statt der Erde | trifft |
 | 5.20 | Der Schornstein geht aus, die Stadt bleibt hell | trifft, erst nach dem Umbau |
+
+## Station F, Runde 1
+
+Geprüft: 13:41 bis 16:43, Zeilen 5.21 bis 5.38 und der ganze Akt 6, dazu die Naht 5.20 → 5.21. Die Scheiben der drei KIs sind Platzhalter und nur nach Ort und Lesbarkeit bewertet. Grundlage: Vorschau in halber Größe ohne Ton, Bögen, Streifen der Übergänge, Standbilder in 1080p.
+Werkzeuge, Stand vor der Ausbesserung: `pruefen.mjs` in sechs Stücken (am Stück reicht der Speicher nicht): 27 Übergänge ohne Kante, Schrift lesbar, nichts zu kurz · `pruefen.py` 6 Sprünge (alle harmlos: fallende Blase, Bus, Wolke, Dunst, Fenster), 0 Blitze, 1 harter Schnitt (Werbepause 5, gewollt), Bewegung Median 0,95 und p90 4,55, Stillstand 1,4 %, Helligkeit 89.
+
+Die Noten standen fest, bevor etwas geändert wurde. Die zweite Spalte vergibt derselbe Kritiker nach seiner eigenen Ausbesserung, sie ist also nicht unabhängig.
+
+| | Note | nach der Ausbesserung |
+|---|---|---|
+| Bild zeigt den Satz | 7,5 | 8,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 8 | 8,5 |
+| Eigene Motive | 8,5 | 8,5 |
+| Bewegung und Kamera | 7,5 | 8 |
+| Übergänge | 7 | 7,5 |
+| Abwechslung | 8 | 8 |
+| **Gesamt** | **7,5** | **8** |
+
+**Nach der Ausbesserung Gesamt 8, kein Muss-Punkt offen.** Es trägt: ein Draht mit zwei Enden, die Kisten mit dem Zitat, das Aquarellbuch, das Bett in zwei Welten, die zwei Brunnen. China wirkt nirgends wie ein Gegner, die zweite Welt nirgends wie ein Paradies. Unter der 8 hielten die Station Bilder, die das Gegenteil ihres Satzes sagten (volles Feld, sinkendes Wasser), und Körper in der Nahansicht (Kopf, Hälse, Hände am Löffel, Mantel).
+
+### Motiv-Abgleich
+Kein Treffer. Nahe dran: #131 hat eine warme Sprechblase als Licht (hier eine ganze Tribüne), #126 klopft durch eine Tapete (hier liegt die Hand still darauf), ein früherer Film hat ein Leuchtturmlicht über Menschen (hier trifft es Frachtkisten).
+
+### Die fünf schwächsten Szenen
+**1. 6.20 Das Feld · 15:52**
+Was stört: Es sieht nach reicher Ernte aus, der Satz sagt „have suffered here as well“.
+Stattdessen: kahle, rissige Flecken und geknickte Halme, etwa die Hälfte steht noch. **Umgesetzt.**
+Code: `lib/s6_teile.mjs`, `feldmitluecken`
+
+**2. 6.18, 6.19 Fächer · 15:47**
+Was stört: Der Kopf ist am Bildrand angeschnitten, der Hals ein dunkler Block, der Fächer ein Fleck. Die Person auf dem Foto trägt Orange, das gehört nur Dot Gilliam.
+Stattdessen: Kopf und Kissen ganz im Bild, richtiger Hals mit Ohr, Fächer mit Zweig, Petrol auf dem Foto. **Umgesetzt.**
+Code: `lib/s6_teile.mjs`, `faecherbild`; `scenes/s6.mjs`, `faecherCam`
+
+**3. 6.30, 6.31 Teelöffel und Wasserlinie · 16:25**
+Was stört: Niemand hält den Löffel wirklich. Die Schlammränder über dem Wasser sagen „es ist gesunken“, und nichts sagt „es steigt nicht mehr“.
+Stattdessen: Beide Hände greifen denselben Stiel und bleiben bei der Übergabe im Bild, die Ränder laufen nach rechts aus, am sauberen Email steht STOPPED RISING. **Umgesetzt.**
+Code: `lib/s6_teile.mjs`, `wannenrand`, `greift`
+
+**4. 6.36 Der Mantel · 16:37**
+Was stört: Ein Umhang fällt über den Mantel, statt dass sie ihn auszieht.
+Stattdessen: Der Mantel, den sie trägt, geht auf und hebt sich ab, darunter steht sie im Hemd. **Umgesetzt.**
+Code: `lib/s6_teile.mjs`, `hahnUndMantel`, `MU.an`
+
+**5. 6.11 Vorhang · 15:18**
+Was stört: 4,5 Sekunden Stoff nach der Werbepause, nichts sagt, dass wir am Ende des Jahrhunderts sind.
+Stattdessen: NEAR THE END / OF THE CENTURY, Wort für Wort zum Sprecher, links im warmen und rechts im kühlen Stoff. **Umgesetzt.**
+Code: `scenes/s6.mjs`
+
+### Muss
+Keiner offen. Behoben wurden außer den fünf Szenen oben:
+- 5.20 → 5.21: Dazwischen lag ein fast schwarzes Bild. Jetzt sinkt die Mauer weg, die Lampe bleibt stehen, die Tribüne ist schon dahinter.
+- 5.22: Ohne Ton fragte nichts nach China. Jetzt steht CHINA? in der Blase über der Skeptikerfigur.
+- 5.32: gerade statt runder Anführungszeichen, Schrift ging in den Rillen der Kisten unter.
+- 5.37, 5.38: Die Hand griff in den Karton mit dem Schornstein. Das wäre eine Antwort, der Satz sagt, dass sie niemand kennt. Jetzt schwebt sie dazwischen.
+- 6.01 bis 6.04: flache beige Flecken auf den Ärmeln, Kopf oben angeschnitten, beim Öffnen der Arme sprang die Hand in einem Bild um.
+- 6.24: dunkle Blöcke statt Hälsen.
+
+### Kann
+- Rund 13 der 29 Übergänge sind derselbe Schwenk (`schwenk`). Als Erstes lohnt 6.20 → 6.21, dort stehen nur ruhige Bilder nebeneinander.
+- 5.21: Bei 13:41,4 berührt das Schild GPT ASTRA aus Station E noch kurz den linken Bildrand.
+- 6.15: Unter der Glasglocke liegt ein Maiskolben, in `shots.md` steht ein Brot. Der Satz trifft trotzdem, der Eintrag sollte angepasst werden.
+- 5.37: Der Schatten des Kartons deckt eine Ecke der Karte CHINA ab, sie bleibt lesbar.
+- 6.36: Das Schlussbild steht fast still, Stillstand dort 5,9 %. Zum Satz passt das, mehr Ruhe verträgt es nicht.
+- `MOTION.md`, Zeile 5.20 → 5.21, beschreibt noch die alte Naht.
+
+### Bleibt so
+Kreuzung im Regen · Linie als Reifenspur, die zur Stromleitung wird · ein Draht, zwei Enden · Kisten mit dem Zitat · Hafentor · Aquarellbuch · Bett in zwei Welten · volles und stilles Nachbarhaus · zwei Brunnen von oben · Hahn mit dem Tropfen, der nicht fällt.
+
+### Selbst ausgebessert
+Direkt in `scenes/s5b.mjs`, `scenes/s6.mjs`, `lib/s5b_teile.mjs`, `lib/s6_teile.mjs`. Diff: `/tmp/f130-kritik-F/station-f-runde1.diff`. Neben den Punkten oben: Der Zug hat hinten auch eine Nase, auf der Doppelseite wachsen Solarplatten und Bäume nacheinander, über die Zimmerdecke wandert Scheinwerferlicht, die milde Haut ist wärmer. Geänderte Stellen neu gerendert und angesehen. `pruefen.mjs` danach über die ganze Station in sechs Stücken ohne Fund. `pruefen.py` auf den neuen Stücken: keine Blitze, vier harmlose Sprünge (13:44,8 Blase, 15:12,0 Ende des Umblätterns, 15:55,5 Dunst, 16:03,5 Tapetenrolle). Die ganze Station ist seither nicht noch einmal am Stück gerendert.
+
+### Satz für Satz
+| Zeile | was das Bild ohne Ton sagt | Urteil |
+|---|---|---|
+| 5.21, 5.22 | Alle reden, eine steht auf und fragt CHINA? | trifft, 5.22 erst nach dem Umbau |
+| 5.23, 5.24 | Stoßzeit im Regen, Grün, die Autos rollen ohne Auspuff an | trifft genau |
+| 5.25 | Ein Zug über der Zapfsäule, der Zeiger sinkt | trifft |
+| 5.26 | Die Linie steigt jahrelang und läuft dann flach | trifft genau |
+| 5.27, 5.28 | Der Leitung nach bis zum frischen Schornstein, daneben wachsen mehr | trifft genau |
+| 5.29 | Auto und Schornstein am selben Draht | trifft genau |
+| 5.30 | Ein Teller trägt fast ein Drittel des Kuchens | trifft genau |
+| 5.31, 5.32 | CLAUDE leuchtet am Kai, das Zitat steht auf den Kisten | trifft genau |
+| 5.33, 5.34 | Ein Anhänger, dann ein Tor, das nur für manche aufgeht | trifft |
+| 5.35, 5.36 | Kein Geschenk, darunter ein Auftragsbuch | trifft genau |
+| 5.37, 5.38 | Auftragsbuch oder Schornstein, die Hand bleibt in der Luft | trifft genau, erst nach dem Umbau |
+| 6.01 bis 6.04 | Verschränkte Arme gehen auf, die leere Hand | trifft genau |
+| 6.05 | Ein einziger Tropfen | trifft |
+| 6.06 bis 6.08 | Zwei Seiten, bis 2050 dasselbe Bild, derselbe Sturm | trifft genau |
+| 6.09 | Du hast alles getan, der Himmel bleibt ein Himmel | trifft |
+| 6.10, 6.11 | Zwei Farben laufen auseinander, NEAR THE END OF THE CENTURY | trifft, 6.11 erst nach dem Umbau |
+| 6.12, 6.13 | Ein Bett in zwei Welten, zwei alte Menschen, Kinderbilder am Pfosten | trifft genau |
+| 6.14, 6.15 | Verbrannter Garten, Essen als Schmuckstück | trifft |
+| 6.16, 6.17 | Volles Nachbarhaus, trockener Brunnen | trifft genau |
+| 6.18, 6.19 | Auch hier heiß, NOW steht über THEN | trifft, erst nach dem Umbau sauber |
+| 6.20 | Ein lückiges Feld, das noch steht | trifft, erst nach dem Umbau |
+| 6.21 bis 6.23 | Stilles Haus, leere Schwelle, der Brunnen mit Wasser | trifft genau |
+| 6.24 | Eine Wand zwischen zwei Betten | trifft genau |
+| 6.25 | Das Laken fliegt, die Decke, ein Topf Gold verdampft | trifft genau |
+| 6.26, 6.27 | Die Hand an der Tapete, nebenan ist es nur still | trifft |
+| 6.28, 6.29 | Volle Wanne, Schlammränder, umgekippte Zäune | trifft |
+| 6.30, 6.31 | Ein Löffel geht von Hand zu Hand, STOPPED RISING | trifft genau, erst nach dem Umbau |
+| 6.32, 6.33 | Der Finger am trockenen Rand, ein alter Sommer treibt weg | trifft |
+| 6.34, 6.35 | Der Hahn ist zu, sie sieht dich an | trifft genau |
+| 6.36 | Sie zieht den Mantel aus und hält ihn dir hin, MY VERDICT ist leer | trifft genau, erst nach dem Umbau |
