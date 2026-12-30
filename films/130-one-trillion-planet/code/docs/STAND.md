@@ -10,8 +10,8 @@ Stand 30.12.2026, Konto B. **Im Bau.** Lino hat v10 am 30.12. freigegeben („pa
 - Stimme ✓: 58 Aufnahmen, davon sechs Überleitungen zu den Clips (L1 bis L7) und fünf neue Takes ohne Allerweltsbilder (t11, t12, t26, t35, t43). Dateien im privaten Repo `uebergabe/130/stimme/`. Länge mit Clips 19:29.
 - Clips: sechs ausgewählt, [clips_cfg.json](../audio/clips_cfg.json), im Film noch stille Platzhalter. Geschnitten liegen sie auf dem MacBook unter `Downloads/film130-clips/schnitt.zip` (C1a, C3a, C4a, C5a, C6a, C7b), noch ungehört. Wortlaut am Ton prüfen, eng schneiden, als `C1.mp4` usw. ins private Repo, dann `audio/rerun.sh <ordner>`.
 - Bildplan ✓: 358 Zeilen in [pictures.tsv](pictures.tsv).
-- Hook ✓ (Kritik Runde 2: 8). Station E (4.24 bis 5.20) gebaut, Kritik ✓ (8). Station F (5.21 bis Ende Akt 6) gebaut, Kritik steht aus. Kein Render ohne „Motion-Kritik ✓“ in [motion-kritik.md](motion-kritik.md).
+- Hook ✓ (Kritik Runde 2: 8). Station E (4.24 bis 5.20) gebaut, Kritik ✓ (8). Station F (5.21 bis Ende Akt 6) Kritik ✓ (8). Station B (1.39 bis 1.80) und D (3.01 bis 4.23) gebaut, Kritik steht aus. Danach A, C, G. Kein Render ohne „Motion-Kritik ✓“ in [motion-kritik.md](motion-kritik.md).
 - Stationen A bis G: Reihenfolge in [MOTION.md](MOTION.md). Zuerst die Teile ohne KIs (D, G, E, F).
-- Aussehen der drei KIs offen: Lino will sie als Claude, Gemini und ChatGPT erkennen. Lino hat am 30.12. Männchen mit Logo-Kopf gewählt, das Bauteil kommt aus #129. Danach `maschine()` in `lib/zeichen.mjs` tauschen und die Szenen mit KIs bauen.
+- Aussehen der drei KIs offen: Lino will sie als Claude, Gemini und ChatGPT erkennen. Lino hat am 30.12. Männchen mit Logo-Kopf gewählt, das Bauteil ist `bausatz/ai-figures.mjs`. Danach `maschine()` in `lib/zeichen.mjs` tauschen und die Szenen mit KIs bauen.
 - Danach: Ton (`mix.py`, `subs.py` tragen noch Werte von #117), Musik in anderer Reihenfolge als #117, Render, Thumbnails, Lino zeigen.
 - Nicht mehr verwenden: Hitzetote „4,5 Millionen im Jahr“ (siehe FOLGEN.md).

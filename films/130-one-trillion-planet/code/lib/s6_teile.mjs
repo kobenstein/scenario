@@ -5,7 +5,7 @@
 import {
   art, blob, canvas, circlePts, clamp, dress, form, H, halo, layer, lin, limb, LOOK, memo, mix, orb, orbIn, P, personF, personS, plate, prng, q4, rgba, s2, scaled, sh, soft, spline, trace, type, W, xo,
 } from '../../../../bausatz/index.mjs';
-import { hand, POSE } from '../../../../bausatz/hands.mjs';
+import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
 import { hahn, topf, tropfen, vorhang } from './zeichen.mjs';
 import { flaeche, imBild, kasten, kreis, oval, rund, SKEPSIS, strich, stufe, wuerfel } from './s4b_teile.mjs';
 import { mitMaske, ringe } from './s5b_teile.mjs';
@@ -194,19 +194,21 @@ export function skepsisVorn(c, x, y, h, { t = 0, offen = 0, haelt = 0, nod = 0, 
     const pts = [[seite * schulter, -752 - atem], [p[0][0], p[0][1] - atem], [p[1][0], p[1][1] - atem]];
     return [pts, (q) => {
       const u = limb(pts, [43, 40, 31]);
-      form(q, u, mantel, sh(pts[1][0] - 44, pts[1][1] - 60, pts[1][0] - 4, pts[1][1] - 40, licht, (seite < 0 ? 0.6 : 0.16) * l), sh(pts[1][0] + 60, pts[1][1] + 60, pts[1][0] - 10, pts[1][1] - 10, tief, 0.85));
+      const links = Math.min(...pts.map(([a]) => a)) - 44; // Licht nur an der Kante, nie als flache Fläche
+      const vorn = seite < 0 && z > 0.5;
+      form(q, u, mantel, sh(links - 6, 0, links + (vorn ? 66 : 52), 0, licht, (seite < 0 ? 0.62 : 0.2) * l), sh(pts[1][0] + 60, pts[1][1] + 70, pts[1][0] - 10, pts[1][1] - 6, tief, 0.85));
     }];
   };
   scaled(c, x, y, h / 1000, (q) => {
     const [pr, ar] = arm(1, 112, [[176, -606], [-72, -654]], [[150, -606], [140, -470]], [[150, -606], [140, -470]], 0);
     const [pl, al] = arm(-1, 112, [[-176, -596], [66, -606]], [[-150, -606], [-140, -470]], [[-196, -640], [-286, -640]], haelt);
-    const faust = (pts, key, options, w) => { const [a, b] = [pts[1], pts[2]]; const v = Math.atan2(b[1] - a[1], b[0] - a[0]); legHand(q, key, b[0] + 34 * Math.cos(v), b[1] + 34 * Math.sin(v), 118, options, w ?? v + Math.PI / 2); };
+    const faust = (pts, key, options, w) => { const [a, b] = [pts[1], pts[2]]; const v = Math.atan2(b[1] - a[1], b[0] - a[0]); const k = s2(lin(0.36, 0.62, offen)); if (k <= 0.02) return; q.save(); q.translate(b[0], b[1]); q.scale(k, k); q.translate(-b[0], -b[1]); legHand(q, key, b[0] + 34 * Math.cos(v), b[1] + 34 * Math.sin(v), 118, options, w ?? v + Math.PI / 2); q.restore(); }; // die Hand gleitet aus dem Ärmel, nichts springt
     if (offen > 0.35) faust(pr, 'ruht r', { pose: POSE.relaxed, yaw: 110, sleeve: false, kurz: 0.62, l: 0.4, r: 1 });
     ar(q);
     if (haelt > 0.04) legHand(q, 'schale klein', pl[2][0] - 44, pl[2][1] - 8, 150, { pose: POSE.bowl, yaw: 74, roll: -90, side: 'left', sleeve: false, kurz: 0.62, l: 1, r: 0.2, top: 0.6 }, 0.6 * (1 - haelt) * -1);
     else if (offen > 0.35) faust(pl, 'ruht l', { pose: POSE.relaxed, side: 'left', yaw: 110, sleeve: false, kurz: 0.62, l: 1, r: 0.2 });
     al(q);
-    if (offen < 0.35) legHand(q, 'liegt auf', mix(118, 90, offen), -628 - atem, 112, { pose: POSE.rest, yaw: 180, sleeve: false, kurz: 0.6, l: 1, r: 0.4 }, 1.36);
+    if (offen < 0.4) { const k = 1 - s2(lin(0.06, 0.38, offen)); const [hx, hy] = pl[2]; q.save(); q.translate(hx, hy); q.scale(Math.max(0.02, k), Math.max(0.02, k)); legHand(q, 'liegt auf', 52, -22 - atem, 112, { pose: POSE.rest, yaw: 180, sleeve: false, kurz: 0.6, l: 1, r: 0.4 }, 1.36); q.restore(); }
   });
 }
 export const LEERHAND = [1236 - 1.24 * 330, 1420 - 1.24 * 650]; // dort hält sie die leere Hand hin
@@ -369,8 +371,8 @@ const himmelseite = () => art('F6 himmelseite', 1740, 880, (c) => {
   wasch(c, [[6, 780], [260, 742], [700, 760], [1180, 736], [1734, 764], [1734, 872], [6, 874]], '#a4bf94', '#5a8468', 0.75);
 }, 1.2);
 const seitenwolke = (i) => art(`F6 seitenwolke ${i}`, 620, 260, (c) => { const w = wuerfel(`seitenwolke ${i}`, 740 + i, 30); for (let k = 0; k < 9; k++) { c.fillStyle = 'rgba(252,246,234,.62)'; c.beginPath(); c.ellipse(110 + 400 * (k / 8), 140 + 40 * (w[k] - 0.5) - 40 * Math.sin((k / 8) * Math.PI), 80 + 40 * w[k + 9], 46 + 24 * w[k + 18], 0, 0, TAU); c.fill(); } }, 1.2);
-/** Der Himmel über die ganze Doppelseite. schaut 0..1 = du siehst hoch · farbe 0..1 = am Rücken laufen Bernstein und Blau auseinander */
-export function doppelseite(ctx, t, cam, { schaut = 0, farbe = 0 }) {
+/** Der Himmel über die ganze Doppelseite. tut 0..1 = Platten und Setzlinge kommen einer nach dem anderen · schaut 0..1 = du siehst hoch · farbe 0..1 = am Rücken laufen Bernstein und Blau auseinander */
+export function doppelseite(ctx, t, cam, { schaut = 0, farbe = 0, tut = 1 }) {
   buch(ctx, t, cam, { bilder: false, titel: 0 });
   layer(ctx, cam, 1, (c) => {
     c.drawImage(himmelseite(), 90, 84, 1740, 880);
@@ -381,8 +383,10 @@ export function doppelseite(ctx, t, cam, { schaut = 0, farbe = 0 }) {
     [[260, 150, 1.1, 9], [900, 90, 0.8, 6], [1330, 260, 1.25, 11], [560, 380, 0.7, 5]].forEach(([x, y, g, v], i) => c.drawImage(seitenwolke(i), x + v * (t % 200) - 1000 * 0 - v * 100, y, 620 * g, 260 * g));
     c.restore();
     // was du alles tust: Setzlinge, Solarplatten, und du mit dem Spaten
-    for (let i = 0; i < 7; i++) { const x = 1090 + i * 62; strich(c, [[x, 846 - (i % 2) * 6], [x, 806]], '#5a4a50', 4); wasch(c, oval(x, 800, 15, 20), '#6aa47c', '#35705c', 0.85); }
-    for (let i = 0; i < 4; i++) { const x = 420 + i * 108; strich(c, [[x + 40, 850], [x + 44, 816]], '#4a4a78', 5); wasch(c, [[x, 838], [x + 84, 838], [x + 100, 786], [x + 18, 786]], '#3f68b4', '#1f3478', 0.9); }
+    const da = (i) => { const u = lin(0.085 * i, 0.085 * i + 0.24, tut); return u < 1 ? xo(u) * (1 + 0.16 * Math.sin(Math.PI * u)) : 1; }; // Nr. i steht: abwechselnd Platte und Setzling
+    const waechst = (i, x, y, draw) => { const u = da(i); if (u <= 0.01) return; c.save(); c.translate(x, y); c.scale(u, u); c.translate(-x, -y); draw(); c.restore(); };
+    for (let i = 0; i < 7; i++) waechst(i < 4 ? 2 * i + 1 : i + 2, 1090 + i * 62, 846, () => { const x = 1090 + i * 62; const h = 1.5; strich(c, [[x, 846 - (i % 2) * 6], [x, 846 - 40 * h]], '#5a4a50', 5); wasch(c, oval(x, 846 - 46 * h, 15 * h, 20 * h), '#6aa47c', '#35705c', 0.85); });
+    for (let i = 0; i < 4; i++) waechst(2 * i, 470 + i * 108, 850, () => { const x = 420 + i * 108; strich(c, [[x + 40, 850], [x + 44, 816]], '#4a4a78', 5); wasch(c, [[x, 838], [x + 84, 838], [x + 100, 786], [x + 18, 786]], '#3f68b4', '#1f3478', 0.9); });
     personF(c, 940, 858, 96, { t, look: LOOK.yellow, back: 1, nod: schaut, away: 1, l: 0.6, r: 0.8 });
     strich(c, [[968, 862], [976, 800]], '#5a4048', 5);
     form(c, rund(961, 852, 15, 20, 4), '#8a90b8');
@@ -406,7 +410,7 @@ export function doppelseite(ctx, t, cam, { schaut = 0, farbe = 0 }) {
 // ════ 6.11 bis 6.13 · ein Bett in zwei Welten ════
 export const WELT = {
   heiss: { key: 'heiss', wand: [[0, '#4a1f3c'], [0.35, '#8a3a48'], [0.7, '#d9723e'], [1, '#ffbf6a']], schraege: ['#5a2844', '#c8643f'], holz: ['#6a3040', '#f0934c', '#34152c'], laken: ['#c47a5a', '#ffd9a0', '#6a2f48'], kissen: ['#e0a07a', '#fff0cc', '#8a4450'], haut: ['#a9603f', '#ffc98a', '#5c2a34'], hemd: ['#8a4a50', '#ffb878', '#4a2038'], haar: '#f2d8c0', licht: '#ffcf8a', stoff: '#6a2a3c', schein: '#ff9a44', hell: [P.g0, P.g1, P.amber] },
-  mild: { key: 'mild', wand: [[0, '#16205c'], [0.35, '#2c4490'], [0.7, '#5f88cc'], [1, '#c4dcf8']], schraege: ['#1c2a6c', '#4a70b4'], holz: ['#2a3a7c', '#8fb0ec', '#121a4c'], laken: ['#7088c8', '#e6eefc', '#2c3a80'], kissen: ['#a4b6e4', '#ffffff', '#44549c'], haut: ['#8a7a9c', '#dfe0fa', '#3c3a70'], hemd: ['#4a5ca8', '#b4ccf8', '#22306c'], haar: '#e6ecfc', licht: '#c8dcff', stoff: '#22427c', schein: '#8ab0ff', hell: ['#ffffff', '#dce8ff', '#8fb0ff'] },
+  mild: { key: 'mild', wand: [[0, '#16205c'], [0.35, '#2c4490'], [0.7, '#5f88cc'], [1, '#c4dcf8']], schraege: ['#1c2a6c', '#4a70b4'], holz: ['#2a3a7c', '#8fb0ec', '#121a4c'], laken: ['#7088c8', '#e6eefc', '#2c3a80'], kissen: ['#a4b6e4', '#ffffff', '#44549c'], haut: ['#96788c', '#f2dfe6', '#443668'], hemd: ['#4a5ca8', '#b4ccf8', '#22306c'], haar: '#e6ecfc', licht: '#c8dcff', stoff: '#22427c', schein: '#8ab0ff', hell: ['#ffffff', '#dce8ff', '#8fb0ff'] },
 };
 export const FENSTER = { x: 660, y: 24, w: 600, h: 400 };
 const halbwand = (p) => memo(`F6 halbwand ${p.key}`, () => plate(1300, 1240, (x, y) => clamp(0.12 + 0.86 * Math.exp(-(((x / 720) ** 2 + ((y - 330) / 520) ** 2) ** 0.8)) + 0.12 * lin(900, 300, y)), p.wand, { grain: 0.4, seed: 751 }));
@@ -470,7 +474,7 @@ function halbzimmer(c, t, p, { hebt = 0, deckt = 1, glas = 0.6, malt = 0 }) {
   legHand(c, `bett ${p.key}`, hg[0] + 52 * Math.cos(w), hg[1] + 52 * Math.sin(w), 176, { look: { ...dress('plum', 'tan'), skin: haut }, pose: POSE.relaxed, side: 'left', yaw: 160, sleeve: false, kurz: 0.62, l: 1, r: 0.2 }, w + Math.PI / 2);
 }
 /** spalt = Breite des Vorhangspalts in px · sonst wie halbzimmer */
-export function bettraum(ctx, t, cam, { spalt = 10, hebt = 0, malt = 0, naht = 1 }) {
+export function bettraum(ctx, t, cam, { spalt = 10, hebt = 0, malt = 0, naht = 1, worte = null }) {
   layer(ctx, cam, 1, (c) => {
     c.save();
     c.beginPath();
@@ -494,6 +498,7 @@ export function bettraum(ctx, t, cam, { spalt = 10, hebt = 0, malt = 0, naht = 1
     halo(c, 945, 700, 170, '#ffb060', 0.6 * naht, { flat: 3 });
     halo(c, 975, 700, 150, '#a8c8ff', 0.6 * naht, { flat: 3 });
     form(c, [[956, FENSTER.y], [964, FENSTER.y], [966, 1300], [954, 1300]], rgba('#fff6e2', 0.94 * naht));
+    worte?.(c);
   });
 }
 
@@ -709,10 +714,13 @@ export function faecherbild(ctx, t, cam, { steigt = 1, foto = 1 }) {
   layer(ctx, cam, 1, (c) => {
     // Brust im Schlafanzug, liegend, das Laken nur bis zum Bauch
     const a = 7 * Math.sin(t * 1.6);
+    c.save(); c.translate(150, 0); // Kissen und Kopf ganz im Bild
     form(c, (q) => blob(q, [[-300, 1200], [-320, 760], [-160, 640], [60, 650], [230, 720], [330, 860], [340, 1200]]), p.kissen[0], sh(-200, 640, 100, 900, '#ffffff', 0.7));
-    form(c, [[90, 640], [330, 640], [360, 860], [120, 860]], p.haut[2]);
+    form(c, (q) => blob(q, [[70, 700], [150, 690], [240, 640], [330, 760], [420, 900], [230, 960], [120, 860]]), p.haut[0], sh(150, 620, 260, 800, p.haut[1], 0.4), sh(200, 940, 200, 740, p.haut[2], 0.8));
     form(c, (q) => blob(q, [[-90, 700], [-80, 560], [-20, 500], [56, 484], [88, 462], [122, 486], [190, 500], [236, 570], [222, 660], [120, 730], [0, 760]]), p.haut[0], sh(-40, 460, 110, 660, p.haut[1], 0.9), sh(230, 740, 90, 640, p.haut[2], 0.7));
     form(c, (q) => blob(q, [[30, 486], [-60, 480], [-150, 560], [-160, 690], [-60, 780], [40, 770], [-30, 640]]), p.haar, sh(-150, 480, 0, 700, '#ffffff', 0.7));
+    form(c, (q) => blob(q, [[44, 590], [66, 562], [92, 584], [84, 632], [52, 634]]), p.haut[0], sh(40, 560, 90, 620, p.haut[1], 0.6), sh(100, 650, 70, 600, p.haut[2], 0.5));
+    c.restore();
     form(c, (q) => blob(q, [[200, 1200], [210, 860], [300, 690 - a], [440, 620 - a], [700, 640 - a], [1060, 730], [1290, 830], [1400, 1100]]), p.hemd[0], sh(200, 590, 420, 900, p.hemd[1], 0.8), sh(1400, 1000, 980, 860, p.hemd[2], 0.7));
     for (const x of [440, 900]) form(c, kreis(x, 742 - a * 0.7, 13), '#e6eeff');
     form(c, (q) => blob(q, [[760, 1100], [800, 760], [1000, 744], [1330, 850], [1480, 1100]]), p.laken[0], sh(760, 740, 1100, 1000, p.laken[1], 0.8));
@@ -723,7 +731,7 @@ export function faecherbild(ctx, t, cam, { steigt = 1, foto = 1 }) {
     c.rotate(wedelt(t));
     c.translate(-fx - 90, -fy - 470);
     form(c, rund(fx - 13, fy + fr - 30, 26, 270, 10), '#8a5a58', sh(fx - 14, 0, fx + 12, 0, '#ffe0b8', 0.7));
-    c.drawImage(art('F6 faecher', 2 * fr + 20, 2 * fr + 20, (q) => { const m = fr + 10; form(q, kreis(m, m, fr), '#f0d9b0', sh(0, 0, 1.4 * fr, 1.6 * fr, '#fffaf0', 0.8), sh(2 * fr, 2 * fr, fr, fr, '#a88cb0', 0.6)); for (let i = -7; i <= 7; i++) strich(q, [[m, 2 * m - 20], [m + Math.sin(i * 0.2) * fr * 0.96, m - Math.cos(i * 0.2) * fr * 0.96]], 'rgba(120,80,110,.34)', 5); strich(q, circlePts(m, m, fr - 6, 80), '#4a68b8', 13, { zu: true }); form(q, (z) => blob(z, [[150, 330], [210, 250], [300, 280], [350, 220], [430, 290], [380, 340], [260, 350]]), 'rgba(74,104,184,.55)'); }, 1.4), fx - fr - 10, fy - fr - 10, 2 * fr + 20, 2 * fr + 20);
+    c.drawImage(art('F6 faecher', 2 * fr + 20, 2 * fr + 20, (q) => { const m = fr + 10; form(q, kreis(m, m, fr), '#f0d9b0', sh(0, 0, 1.4 * fr, 1.6 * fr, '#fffaf0', 0.8), sh(2 * fr, 2 * fr, fr, fr, '#a88cb0', 0.6)); for (let i = -7; i <= 7; i++) strich(q, [[m, 2 * m - 20], [m + Math.sin(i * 0.2) * fr * 0.96, m - Math.cos(i * 0.2) * fr * 0.96]], 'rgba(120,80,110,.34)', 5); strich(q, circlePts(m, m, fr - 6, 80), '#4a68b8', 13, { zu: true }); strich(q, spline([[150, 330], [240, 262], [370, 214]], 20), 'rgba(74,104,184,.6)', 6); for (const [x, y, w] of [[196, 276, -1.2], [214, 312, 0.5], [262, 228, -1.3], [284, 276, 0.4], [330, 206, -1.1], [350, 246, 0.3]]) form(q, oval(x, y, 34, 14, w), 'rgba(74,104,184,.55)'); }, 1.4), fx - fr - 10, fy - fr - 10, 2 * fr + 20, 2 * fr + 20);
     legHand(c, 'faecher', fx - 6, fy + fr + 120, 300, { look: { ...dress('plum', 'tan'), skin: p.haut }, pose: POSE.grip, yaw: 170, sleeve: false, elbow: [820, 1500], l: 1, r: 0.3 }, 0.1);
     c.restore();
     // Fensterrahmen mit Thermometer, daneben das alte Foto
@@ -738,7 +746,7 @@ export function faecherbild(ctx, t, cam, { steigt = 1, foto = 1 }) {
     form(c, kasten(-196, -238, 400, 500), 'rgba(8,16,64,.45)'); form(c, kasten(-206, -250, 400, 500), '#fff6e4', sh(-206, -250, 194, 250, '#ffffff', 0.5));
     form(c, kasten(-182, -226, 352, 380), '#e8c48c', sh(-182, 150, 170, -220, '#fff0cc', 0.7));
     thermo(c, 70, -190, 210, 0.46, 0.62);
-    personF(c, -82, 142, 230, { t: 0, look: dress(['#c87a4c', '#fff0cc', '#8a4a44'], 'tan', { hair: '#4a3038' }), hair: 'bob', l: 1, r: 0.3 });
+    personF(c, -82, 142, 230, { t: 0, look: dress(['#4a8a94', '#fff0cc', '#1c4458'], 'tan', { hair: '#4a3038' }), hair: 'bob', l: 1, r: 0.3 });
     type(c, 'THEN', -6, 218, { size: 40, font: 'sans', weight: 700, sp: 5, align: 'center', color: '#4a3a78' });
     form(c, rund(-60, -276, 112, 44, 4), 'rgba(200,214,244,.75)');
     c.restore();
@@ -752,18 +760,29 @@ export function feldmitluecken(ctx, t, cam) {
   layer(ctx, cam, 0.35, (c) => c.drawImage(soft('F6 feldrand', 2400, 260, (q) => { form(q, (z) => blob(z, [[0, 260, 1], [0, 120], [400, 60], [900, 110], [1500, 40], [2100, 100], [2400, 70], [2400, 260, 1]]), '#34549c', sh(0, 40, 0, 240, '#c4b4c0', 0.6)); }, 4), -240, 340, 2400, 260));
   layer(ctx, cam, 0.7, (c) => form(c, kasten(-500, 540, W + 1000, 900), '#3a3464', sh(700, 540, 700, 860, '#d8a878', 0.6), sh(0, 1100, 0, 800, '#1c1c4c', 0.6)));
   const w = wuerfel('feldluecken', 802, 400);
+  const KAHL = [[640, 850, 250, 40], [1420, 775, 210, 27], [180, 735, 130, 17], [1010, 688, 120, 11]]; // kahle, rissige Flecken: [x, y, Breite, Tiefe], vorn groß, hinten klein
+  layer(ctx, cam, 0.9, (c) => KAHL.forEach(([x, y, b, h], k) => {
+    form(c, (q) => blob(q, circlePts(0, 0, 1, 12).map(([a2, b2], i) => [x + a2 * b * (1.25 + 0.25 * w[k * 12 + i]), y + b2 * h * (1.3 + 0.3 * w[k * 12 + i + 60])])), '#6e4f68', sh(x - b, y - h * 1.4, x + b * 0.4, y + h, '#d8a684', 0.6), sh(x + b, y + h * 1.4, x, y, '#3a2f60', 0.7));
+    for (let i = 0; i < 7; i++) { const [a2, r2] = [i * 0.9 + k, 0.35 + 0.6 * w[i + k * 7 + 200]]; strich(c, spline([[x + 0.1 * b * Math.cos(a2), y + 0.1 * h * Math.sin(a2)], [x + 0.55 * r2 * b * Math.cos(a2 + 0.2), y + 0.55 * r2 * h * Math.sin(a2 + 0.2)], [x + r2 * b * 1.15 * Math.cos(a2 - 0.1), y + r2 * h * 1.15 * Math.sin(a2 - 0.1)]], 10), 'rgba(66,40,70,.75)', 2 + h * 0.07); }
+  }));
   for (let j = 0; j < 6; j++) {
     const v = (j / 5) ** 1.5;
     layer(ctx, cam, 0.55 + 0.6 * v, (c) => {
-      const g = 0.3 + 0.95 * v;
-      const [n, y] = [Math.ceil(2300 / (150 * g)), 600 + 560 * v];
+      const g = 0.26 + 0.62 * v;
+      const [n, y] = [Math.ceil(2500 / (150 * g)), 610 + 430 * v];
       for (let i = 0; i < n; i++) {
-        const x = -180 + i * 150 * g + 40 * (w[(j * 40 + i) % 400] - 0.5);
-const welt = (x - 960) / g;
-        const luecke = [[-1500, 2.2], [-420, 3.6], [560, 1.4], [980, 4.1], [2300, 0.8], [-2600, 0.6]].some(([hx, hj], k) => ((welt - hx) / (470 + 90 * (k % 3))) ** 2 + ((j - hj) / 1.2) ** 2 < 0.75 + 0.5 * w[(j * 61 + i * 3) % 400]);
-        if (luecke) { if (j < 5) { form(c, oval(x + 60 * g, y - 4, 96 * g, 16 * g), 'rgba(30,24,70,.4)'); strich(c, spline([[x + 40 * g, y], [x + 60 * g, y - 60 * g], [x + 110 * g, y - 70 * g]], 10), '#7a6468', 6 * g); } continue; }
-        c.save(); c.translate(x + 130 * g, y); c.transform(1, 0, 0.075 * Math.sin(t * 1.5 - x * 0.004 + j) + 0.03 * Math.sin(t * 2.7 + i), 1, 0, 0);
-        c.drawImage(aehrenbund((i * 3 + j) % 5), -130 * g, -500 * g, 260 * g, 520 * g); c.restore();
+        const x = -260 + i * 150 * g + 40 * (w[(j * 40 + i) % 400] - 0.5);
+        const wurf = w[(j * 61 + i * 3) % 400];
+        const kahl = KAHL.some(([kx, ky, b, h]) => Math.abs(x + 130 * g - kx) < b * (1.15 - 0.35 * lin(0, 260, y - ky)) && y > ky - 1.6 * h && y - 330 * g < ky + 0.6 * h); // sie würde den Fleck verdecken
+        const halm = (hx, h, knick, f) => strich(c, spline(Math.abs(knick) > 56 ? [[hx, y], [hx + 4 * g, y - h * g], [hx + 0.5 * knick * g, y - h * g * 0.98], [hx + 0.9 * knick * g, y - h * g * 0.6]] : [[hx, y], [hx + 0.12 * knick * g, y - h * g]], 14), f, 7 * g);
+        if (kahl || wurf > 0.66) { // geknickt, abgebrochen, leer
+          for (let q = 0; q < 3; q++) { const z = w[(i * 5 + j * 31 + q * 17) % 400]; if (!kahl || z > 0.45) halm(x + (30 + 80 * q) * g, (kahl ? 34 : 90) + 60 * z, (z > 0.5 ? 1 : -1) * (40 + 40 * z), q % 2 ? '#a88a78' : '#8a6e74'); }
+          continue;
+        }
+        const schief = wurf > 0.6 ? 0.5 : wurf < 0.1 ? -0.42 : 0;
+        const hoch = 0.72 + 0.4 * w[(j * 23 + i * 7) % 400];
+        c.save(); c.translate(x + 130 * g, y); c.transform(1, 0, schief + 0.075 * Math.sin(t * 1.5 - x * 0.004 + j) + 0.03 * Math.sin(t * 2.7 + i), 1, 0, 0);
+        c.drawImage(aehrenbund((i * 3 + j) % 5), -130 * g, -500 * g * hoch, 260 * g, 520 * g * hoch); c.restore();
       }
     });
   }
@@ -787,10 +806,11 @@ export function wandschnitt(ctx, t, cam, { strampelt = 0 }) {
       form(c, (q) => blob(q, [[1062, 706], [1070, 634], [1160, 610], [1270, 640], [1290, 700]]), p.kissen[0], sh(1070, 610, 1200, 710, p.kissen[1], 0.8));
       const a = 5 * Math.sin(t * 1.25);
       // Rumpf, Kopf auf dem Kissen, Gesicht zur Decke
+      form(c, (q) => blob(q, [[1200, 640], [1240, 606], [1300, 612 - a * 0.5], [1370, 640], [1360, 704], [1250, 704]]), p.haut[0], sh(1240, 596, 1290, 670, p.haut[1], 0.45), sh(1290, 712, 1280, 640, p.haut[2], 0.75)); // der Hals, vom Kragen halb verdeckt
       form(c, (q) => blob(q, [[1270, 704, 1], [1290, 612 - a], [1420, 574 - a], [1560, 606], [1700, 640], [1800, 610 - 90 * strampelt], [1846, 640], [1850, 704, 1]]), p.hemd[0], sh(1300, 570, 1420, 700, p.hemd[1], 0.8), sh(1850, 720, 1700, 640, p.hemd[2], 0.6));
-      form(c, [[1226, 640], [1310, 622], [1320, 690], [1230, 690]], p.haut[2]);
       form(c, (q) => blob(q, [[1140, 596], [1166, 548], [1202, 532], [1217, 522], [1232, 534], [1262, 544], [1282, 580], [1270, 624], [1220, 652], [1164, 640]]), p.haut[0], sh(1150, 520, 1220, 630, p.haut[1], 0.9), sh(1280, 660, 1200, 600, p.haut[2], 0.7));
       form(c, (q) => blob(q, [[1196, 536], [1150, 540], [1112, 580], [1114, 632], [1150, 656], [1196, 650], [1170, 600]]), p.haar, sh(1110, 540, 1180, 640, '#ffffff', 0.7));
+      form(c, oval(1208, 606, 11, 17, -0.5), p.haut[0], sh(1196, 590, 1212, 612, p.haut[1], 0.6), sh(1222, 626, 1208, 606, p.haut[2], 0.6));
       // Laken: links am Fußende zusammengeschoben, rechts noch darüber
       if (i) form(c, (q) => blob(q, [[1410, 700, 1], [1424, 584 - a - 40 * strampelt], [1540, 560 - 90 * strampelt], [1680, 600 - 170 * strampelt], [1800, 580 - 220 * strampelt], [1880, 640 - 90 * strampelt], [1900, 800, 1], [1660, 830], [1420, 800, 1]]), p.laken[0], sh(1420, 540, 1700, 800, p.laken[1], 0.85), sh(1900, 830, 1800, 700, p.laken[2], 0.7));
       else form(c, (q) => blob(q, [[1700, 704, 1], [1720, 620], [1790, 570], [1870, 600], [1906, 700], [1890, 820], [1760, 830]]), p.laken[0], sh(1700, 560, 1840, 800, p.laken[1], 0.8), sh(1900, 830, 1830, 720, p.laken[2], 0.7));
@@ -810,11 +830,16 @@ export function wandschnitt(ctx, t, cam, { strampelt = 0 }) {
 }
 
 // ════ 6.25 · die Zimmerdecke ════
-export function decke(ctx, t, cam, { geld = 0, weg = 0, worte = null }) {
+export function decke(ctx, t, cam, { geld = 0, weg = 0, worte = null, auto = 0 }) {
   layer(ctx, cam, 0.8, (c) => {
     c.drawImage(memo('F6 decke', () => plate(W + 500, H + 400, (x, y) => clamp(0.3 + 0.44 * Math.exp(-(((x - 1450) / 700) ** 2 + ((y - 560) / 520) ** 2)) + 0.05 * Math.sin(x * 0.02 + 3 * Math.sin(y * 0.013))), [[0, '#1a2a6c'], [0.35, '#3a5aa4'], [0.7, '#7f9cd4'], [1, '#d4e0f4']], { grain: 0.5, seed: 821 })), -250, -200);
     // das Mondlicht wirft das Fenster an die Decke
     for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) form(c, [[1110 + a * 290 - b * 36, 170 + b * 290 + a * 26], [1376 + a * 290 - b * 36, 194 + b * 290 + a * 26], [1346 + a * 290 - b * 36, 450 + b * 290 + a * 26], [1080 + a * 290 - b * 36, 426 + b * 290 + a * 26]], rgba('#e6eeff', 0.42));
+    if (auto > 0 && auto < 1) for (const [q, a] of [[0, 1], [1, 0.8]]) { // draußen fährt ein Auto vorbei, sein Licht wandert über die Decke
+      const x = mix(-760, 2150, 0.5 * auto + 0.5 * s2(auto)) + q * mix(250, 330, auto);
+      const [b, neig] = [mix(190, 300, auto), mix(260, -240, auto)];
+      form(c, [[x + neig, -160], [x + b + neig, -160], [x + b, 760], [x, 760]], rgba('#ffe2b0', 0.3 * a * Math.sin(Math.PI * auto) ** 0.6));
+    }
     strich(c, spline([[-100, 700], [180, 640], [330, 690], [520, 620], [610, 640]], 40), 'rgba(26,42,108,.5)', 5);
     strich(c, spline([[330, 690], [380, 800], [470, 860]], 20), 'rgba(26,42,108,.4)', 4);
   });
@@ -866,16 +891,29 @@ export const PEGEL = 470;
 const emaille = () => memo('F6 emaille', () => plate(2600, 760, (x, y) => clamp(0.42 + 0.5 * Math.exp(-(((x - 1500) / 1050) ** 2)) - 0.34 * lin(120, 0, y) - 0.12 * lin(420, 760, y)), [[0, '#3a4a94'], [0.3, '#7f92cc'], [0.6, '#c8d2ec'], [1, '#fbf8f2']], { grain: 0.22, seed: 831 }));
 const wannenwasser = () => memo('F6 wannenwasser', () => plate(2600, 620, (x, y) => clamp(0.55 - 0.4 * lin(0, 560, y) + 0.4 * Math.exp(-(((x - 1500) / 820) ** 2 + ((y - 20) / 120) ** 2)) + 0.05 * Math.sin(y * 0.11 + 4 * Math.sin(x * 0.004))), [[0, '#0c1c58'], [0.35, '#1f4490'], [0.7, '#4a80c4'], [1, '#c4def4']], { grain: 0.3, seed: 832 }));
 const loeffelbild = () => art('F6 loeffel', 220, 620, (c) => { form(c, rund(97, 10, 26, 420, 12), '#a4aed4', sh(96, 0, 124, 0, '#ffffff', 0.9), sh(126, 0, 112, 0, '#4a5694', 0.7)); form(c, (q) => blob(q, [[110, 400], [164, 446], [176, 520], [150, 590], [110, 606], [70, 590], [44, 520], [56, 446]]), '#a4aed4', sh(44, 420, 150, 560, '#ffffff', 0.9), sh(180, 610, 110, 520, '#4a5694', 0.7)); form(c, (q) => blob(q, [[110, 440], [150, 470], [158, 520], [138, 570], [110, 582], [82, 570], [62, 520], [70, 470]]), '#5a92d4', sh(66, 450, 140, 560, '#dff0ff', 0.8)); }, 1.4);
+const GREIFT = {
+  a: { size: 400, feld: [0.9, 0.9, 5.2, 2.6], o: { look: dress(['#3f5a7c', '#ffe0b0', '#1c2c48'], 'deep'), pose: POSE.fine, yaw: 80, roll: -70, elbow: [7, 2.75], l: 0.6, r: 0.6 } },
+  b: { size: 330, feld: [5.6, 0.9, 0.9, 2.9], o: { look: dress(['#4a8a94', '#ffe6b8', '#1c4458'], 'light'), pose: POSE.fine, yaw: 80, roll: 70, side: 'left', elbow: [-7.6, 3], l: 0.3, r: 1 } },
+};
+/** Eine Hand am Löffelstiel, ihr Griff liegt auf (x, y). teil: 'behind' = was hinter dem Stiel liegt, 'before' = was davor liegt */
+function greift(c, wer, [x, y], teil) {
+  const { size, feld: [l, o, r, u], o: opt } = GREIFT[wer];
+  const mit = { ...opt, grip: { way: [0, 1, 0], front: [0, 0, 1], thick: 30 }, elbow: [(l + opt.elbow[0]) * size, (o + opt.elbow[1]) * size] };
+  const g = handAt(l * size, o * size, size, mit).grip;
+  c.drawImage(art(`F6 greift ${wer} ${teil}`, (l + r) * size, (o + u) * size, (q) => hand(q, l * size, o * size, size, { ...mit, only: teil }), 1), x - (g.x ?? g[0]), y - (g.y ?? g[1]), (l + r) * size, (o + u) * size);
+}
 /** loeffel = Sekunden seit dem Eintauchen (null = kein Löffel) · rand 0..1 = der trockene Saum leuchtet · finger 0..1 = wie weit der Finger gestrichen ist, da 0..1 = er ist im Bild · karte 0..1 = wie weit die Postkarte getrieben ist */
-export function wannenrand(ctx, t, cam, { loeffel = null, rand = 0, finger = 0, da = 0, karte = 0 }) {
+export function wannenrand(ctx, t, cam, { worte = null, loeffel = null, rand = 0, finger = 0, da = 0, karte = 0 }) {
   layer(ctx, cam, 1, (c) => {
     for (let k = 0; k < 2; k++) { const x0 = -340 + k * 2590; c.save(); c.translate(x0 + (k ? 2600 : 0), 0); c.scale(k ? -1 : 1, 1); c.drawImage(emaille(), 0, 40, 2600, 760); c.restore(); }
     form(c, kasten(-400, -300, 5300, 330), '#1c2a6c', sh(0, -100, 0, 60, '#4a64b0', 0.5)); // die nassen Fliesen darüber
     for (let i = 0; i < 26; i++) strich(c, [[-380 + i * 210, -300], [-380 + i * 210, 20]], 'rgba(160,184,240,.32)', 6);
     form(c, kasten(-400, 24, 5300, 74), '#e6eaf6', sh(0, 20, 0, 80, '#ffffff', 0.8), sh(0, 104, 0, 66, '#5a6cb0', 0.8));
     // Schlammränder: so hoch stand es bei jedem Sturm
-    const welle = (y, f, b, a, s) => strich(c, Array.from({ length: 110 }, (_, i) => [-360 + i * 48, y + 7 * Math.sin(i * 0.53 + s) + 4 * Math.sin(i * 1.7 + s)]), rgba(f, a), b);
+    const aus = (f, a) => { const g = c.createLinearGradient(1750, 0, 2420, 0); g.addColorStop(0, rgba(f, a)); g.addColorStop(1, rgba(f, 0)); return g; }; // weiter rechts ist die Emaille sauber
+    const welle = (y, f, b, a, s) => strich(c, Array.from({ length: 110 }, (_, i) => [-360 + i * 48, y + 7 * Math.sin(i * 0.53 + s) + 4 * Math.sin(i * 1.7 + s)]), aus(f, a), b);
     welle(PEGEL - 128, '#8a6a7c', 9, 0.34, 1); welle(PEGEL - 86, '#8a6a6c', 14, 0.42, 2.4); welle(PEGEL - 40, '#7a5a64', 20, 0.5, 4);
+    worte?.(c);
     // der trockene Saum genau über dem Wasser
     form(c, kasten(-400, PEGEL - 26, 5300, 30), rgba('#fff2d4', 0.35 + 0.55 * rand));
     if (finger > 0) form(c, rund(3960 - 760 * finger, PEGEL - 27, 760 * finger + 30, 26, 13), '#ffffff');
@@ -896,19 +934,24 @@ export function wannenrand(ctx, t, cam, { loeffel = null, rand = 0, finger = 0, 
     }
     if (loeffel !== null && cam.x > 700) {
       const hoch = s2(lin(0.35, 1.25, loeffel));
-      const [lx, ly, lw] = [2460 - 210 * s2(lin(1.5, 2.6, loeffel)), mix(PEGEL + 60, PEGEL - 130, hoch) - 260 * (1 - s2(lin(-0.75, 0, loeffel))), 0.22 - 0.34 * s2(lin(1.5, 2.6, loeffel))];
+      const [lx, ly, lw] = [2460 - 210 * s2(lin(1.5, 2.6, loeffel)), mix(PEGEL + 60, PEGEL - 84, hoch) - 260 * (1 - s2(lin(-0.75, 0, loeffel))), 0.22 - 0.34 * s2(lin(1.5, 2.6, loeffel))];
       const gibt = s2(lin(2.35, 3.0, loeffel));
       const nimmt = s2(lin(1.1, 1.95, loeffel));
-      const H1 = [lx + 70 + 500 * gibt, ly - 330 - 900 * gibt];
-      const H2 = [lx - 60 - 1500 * (1 - nimmt), ly - 280 + 500 * (1 - nimmt)];
-      if (nimmt > 0) legArm(c, 'loeffel b', H2[0], H2[1], 330, [4, 0.8, 0.8, 2.3], { look: dress(['#4a8a94', '#ffe6b8', '#1c4458'], 'light'), pose: POSE.fine, yaw: 100, roll: 70, side: 'left', elbow: [-7.6, 3], l: 0.3, r: 1 });
+      // Hand A gibt, Hand B nimmt: beide greifen denselben Stiel, der Löffel liegt zwischen Fingern und Daumen
+      const am = (h) => [lx + Math.sin(lw) * h, ly - Math.cos(lw) * h]; // Punkt auf dem Stiel, h px über der Kelle
+      const [A, B] = [am(352), am(244)];
+      const pa = [A[0] + 1500 * gibt, A[1] - 620 * gibt];
+      const pb = [B[0] - 1700 * (1 - nimmt), B[1] + 420 * (1 - nimmt)];
+      if (nimmt > 0) greift(c, 'b', pb, 'behind');
+      if (gibt < 1) greift(c, 'a', pa, 'behind');
       c.save(); c.translate(lx, ly); c.rotate(lw); c.drawImage(loeffelbild(), -110, -520, 220, 620); c.restore();
-      if (gibt < 1) legArm(c, 'loeffel a', H1[0], H1[1], 400, [0.8, 0.8, 3.6, 2.3], { look: dress(['#6a4a94', '#ffe0b0', '#2c1c58'], 'deep'), pose: POSE.fine, yaw: 100, roll: -70, elbow: [7, 2.75], l: 0.6, r: 0.6 });
+      if (gibt < 1) greift(c, 'a', pa, 'before');
+      if (nimmt > 0) greift(c, 'b', pb, 'before');
       if (loeffel > 0.5 && loeffel < 1.6) for (let i = 0; i < 3; i++) { const u = lin(0.5 + i * 0.3, 0.95 + i * 0.3, loeffel); if (u > 0 && u < 1) tropfen(c, lx + 10, mix(ly + 70, PEGEL, u * u), 34, { farbe: 'wasser' }); }
       ringe(c, t, [lx - 120, PEGEL + 30, lx + 120, PEGEL + 70], { n: 4, a: 0.7, gross: () => 90, flach: 0.2, seed: 12 });
     }
-    if (karte > 0 || cam.x > 2300) { // ein alter Sommer als Postkarte treibt davon
-      const [kx, ky] = [3480 + 620 * karte, PEGEL + 210 - 36 * karte + 5 * Math.sin(t * 1.3)];
+    if (karte > 0) { // ein alter Sommer als Postkarte treibt davon
+      const [kx, ky] = [2330 + 1700 * (1 - (1 - karte) ** 1.5), PEGEL + 210 - 36 * karte + 5 * Math.sin(t * 1.3)];
       c.save(); c.translate(kx, ky); c.rotate(-0.1 + 0.16 * karte + 0.02 * Math.sin(t)); c.transform(1, 0, -0.35, 0.62, 0, 0);
       form(c, kasten(-196, -124, 400, 260), 'rgba(8,20,72,.4)'); form(c, kasten(-200, -134, 400, 264), '#f6e4b8', sh(-200, -134, 200, 130, '#fff8e0', 0.7));
       form(c, kasten(-180, -114, 360, 224), '#e8c07c', sh(0, -114, 0, 100, '#f8e2a8', 0.8)); form(c, kreis(80, -44, 34), '#fff4cc'); form(c, kasten(-180, 14, 360, 96), '#7fa89c', sh(0, 14, 0, 110, '#d8d8a4', 0.6));
@@ -924,7 +967,7 @@ export const MANTEL = { x: 1190, y: 566, zettel: [1190, 566, 97, 63.7] };
 const kachelwand = () => memo('F6 kachelwand', () => { const [b, c] = canvas(2500, 1500); c.drawImage(plate(2500, 1500, (x, y) => clamp(0.14 + 0.66 * Math.exp(-(((x - 1250) / 700) ** 2 + ((y - 560) / 520) ** 2))), [[0, '#0c1244'], [0.35, '#24307c'], [0.7, '#5a68b4'], [1, '#b4b8dc']], { grain: 0.3, seed: 841 }), 0, 0); c.strokeStyle = 'rgba(10,14,60,.42)'; c.lineWidth = 7; for (let x = 60; x < 2500; x += 190) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 1500); c.stroke(); } for (let y = 40; y < 1500; y += 190) { c.beginPath(); c.moveTo(0, y); c.lineTo(2500, y); c.stroke(); } return b; });
 const HEMD = dress(['#5f86b4', '#ffe2b4', '#26406c'], 'brown');
 const MU = { // Umriss des Mantels: getragen und hingehalten, gleiche Punktzahl
-  an: [[-50, -262], [-104, -240], [-132, -120], [-150, 60], [-128, 100], [-104, 60], [-112, 250], [-60, 262], [0, 264], [60, 262], [112, 250], [104, 60], [128, 100], [150, 60], [132, -120], [104, -240], [50, -262], [0, -246]],
+  an: [[-62, -345], [-122, -305], [-168, -140], [-160, 10], [-138, 46], [-118, 20], [-158, 164], [-80, 174], [0, 174], [80, 174], [158, 164], [118, 20], [138, 46], [160, 10], [168, -140], [122, -305], [62, -345], [0, -326]],
   hin: [[-120, -318], [-282, -292], [-338, -190], [-386, 10], [-352, 60], [-318, 20], [-332, 292], [-160, 316], [0, 322], [160, 316], [332, 292], [318, 20], [352, 60], [386, 10], [338, -190], [282, -292], [120, -318], [0, -282]],
 };
 /** blick 0..1 = sie sieht zu dir · aus 0..1 = sie zieht den Mantel aus und hält ihn hin · zettel 0..1 · ruhe 0..1 = das Futter wird flache Tinte */
@@ -934,29 +977,42 @@ export function hahnUndMantel(ctx, t, cam, { blick = 0, aus = 0, zettel = 0, ruh
     form(c, kasten(-500, 962, W + 1000, 600), '#141a54', sh(1190, 950, 1190, 1080, '#6a74b8', 0.6));
     form(c, oval(MANTEL.x, 984, 190, 22), 'rgba(8,10,44,.5)');
     const h = 900;
-    const kleid = aus > 0.34;
-    personF(c, MANTEL.x, 990, h, { t, look: kleid ? HEMD : SKEPSIS.look, short: kleid ? 1 : 0, hair: SKEPSIS.hair, arms: aus > 0.02 ? 'none' : 'down', turn: -0.75 * (1 - blick), nod: 0.35 * (1 - blick), l: 0.8, r: 0.5 });
+    const kleid = aus > 0.13; // von da an hängt der Mantel davor, genau in seinem alten Umriss
+    personF(c, MANTEL.x, 990, h, { t, look: kleid ? HEMD : SKEPSIS.look, short: kleid ? 1 : 0, hair: SKEPSIS.hair, arms: kleid ? 'none' : 'down', turn: -0.75 * (1 - blick), nod: 0.35 * (1 - blick), l: 0.8, r: 0.5 });
     // der Hahn ganz vorn: zu, daran ein Tropfen, der nicht fällt
     hahn(c, 520, 650, 560, { ansicht: 'seite', auf: 0, tropfen: 0.92 + 0.05 * Math.sin(t * 2.2), rohr: 1200, licht: 1, hell: 0.95 });
   });
-  if (aus > 0) layer(ctx, cam, 1, (c) => {
+  if (aus > 0.01) layer(ctx, cam, 1, (c) => {
     const u = s2(aus);
     const { x } = MANTEL;
     const y = mix(560, MANTEL.y, u);
     const g = mix(1.0, 1, u);
-    const um = MU.an.map((p, i) => [x + g * mix(p[0], MU.hin[i][0], u) + 5 * u * Math.sin(t * 1.4 + i), y + g * mix(p[1], MU.hin[i][1], u) - 60 * Math.sin(Math.PI * u) - ([0, 1, 15, 16, 17].includes(i) ? 58 * Math.sin(Math.PI * u) ** 2 : 0) + (i > 5 && i < 11 ? 6 * u * Math.sin(t * 1.1 + i * 0.7) : 0)]);
+    const um = MU.an.map((p, i) => [x + g * mix(p[0], MU.hin[i][0], u) + 5 * u * Math.sin(t * 1.4 + i), y + g * mix(p[1], MU.hin[i][1], u) - 60 * Math.sin(Math.PI * u) - ([0, 1, 15, 16, 17].includes(i) ? 14 * Math.sin(Math.PI * u) ** 2 : 0) + (i > 5 && i < 11 ? 6 * u * Math.sin(t * 1.1 + i * 0.7) : 0)]);
     const [m, licht, tief] = SKEPSIS.look.coat;
+    c.save(); c.globalAlpha *= s2(lin(0.01, 0.12, aus)); // liegt erst deckungsgleich auf dem getragenen Mantel
     if (cam.z < 2.6) for (const s of [-1, 1]) { // Unterarme von den Schultern zu den Mantelschultern
       const v = s2(lin(0.3, 0.75, u));
       if (v <= 0) continue;
       form(c, limb([[x + s * 90, 340], [x + s * mix(120, 250, v), 420], [x + s * mix(110, 262, v), y - mix(140, 270, v)]], [40, 36, 28]), HEMD.coat[0], sh(x - 260, 0, x + 60, 0, HEMD.coat[1], 0.7));
     }
-    form(c, (q) => blob(q, um, { k: 0.8 }), m, sh(x - 270 * u - 130, y - 160, x - 210 * u - 70, y - 110, licht, 0.36), sh(x + 390, y + 320, x + 160, y, tief, 0.8));
+    form(c, (q) => blob(q, um, { k: 0.8 }), m, sh(x - mix(176, 396, u), 0, x - mix(112, 290, u), 0, licht, 0.55), sh(x + mix(176, 396, u), 0, x + mix(128, 330, u), 0, licht, 0.3 * (1 - u)), sh(x + 390, y + 320, x + 160, y, tief, 0.8));
+    const noch = 1 - s2(lin(0.06, 0.32, u)); // Kragen, Reißverschluss, Taschen und Hände in den Ärmeln gehören noch zum getragenen Mantel
+    if (noch > 0) {
+      c.save(); c.globalAlpha *= noch;
+      strich(c, [[x, y - 326], [x, y + 170]], rgba(tief, 0.9), 5);
+      for (const s of [-1, 1]) {
+        form(c, (q) => blob(q, [[x + s * 14, y - 268], [x + s * 26, y - 338], [x + s * 58, y - 374], [x + s * 80, y - 330], [x + s * 74, y - 276], [x + s * 40, y - 262]]), m, sh(x + s * 80 - 20, y - 380, x + s * 40 + 20, y - 300, licht, s < 0 ? 0.7 : 0.35), sh(x + s * 10, y - 250, x + s * 60, y - 330, tief, 0.5));
+        strich(c, [[x + s * 34, y + 34], [x + s * 92, y + 26]], rgba(tief, 0.8), 5);
+        form(c, oval(x + s * 132, y + 50, 22, 26), HEMD.skin[0], sh(x + s * 132 - 24, y + 30, x + s * 132 + 10, y + 60, HEMD.skin[1], 0.7));
+      }
+      c.restore();
+    }
+    c.restore();
     if (u > 0.25) { // das Futter: Tinte, mit weichem Rand
-      const f = s2(lin(0.25, 0.9, u));
-      const innen = [[-196, -262], [-262, -150], [-280, 60], [-272, 262], [0, 288], [272, 262], [280, 60], [262, -150], [196, -262], [0, -236]].map(([a, b]) => [x + a * f * (1 + 0.45 * ruhe), y + b * (1 + 0.3 * ruhe)]); // zuletzt füllt das Futter das Bild
+      const f = s2(lin(0.25, 0.9, u)), tiefe = (b) => (b > 0 ? b * mix(96, 322, u) / 322 : b); // das Futter endet immer über dem Saum
+      const innen = [[-196, -262], [-262, -150], [-280, 60], [-272, 262], [0, 288], [272, 262], [280, 60], [262, -150], [196, -262], [0, -236]].map(([a, b]) => [x + a * f * (1 + 0.45 * ruhe), y + tiefe(b) * (1 + 0.3 * ruhe)]); // zuletzt füllt das Futter das Bild
       form(c, (q) => blob(q, innen, { k: 0.7 }), P.ink, ...(ruhe < 1 ? [sh(x - 300, y - 260, x - 90, y + 40, '#3a2f74', 0.55 * (1 - ruhe))] : []));
-      if (ruhe < 1) for (const s of [-1, 1]) strich(c, spline([[x + s * 190 * f, y - 250], [x + s * 214 * f, y], [x + s * 200 * f, y + 262]], 20), rgba('#4a3f88', 0.6 * (1 - ruhe)), 5);
+      if (ruhe < 1) for (const s of [-1, 1]) strich(c, spline([[x + s * 190 * f, y - 250], [x + s * 214 * f, y], [x + s * 200 * f, y + tiefe(262)]], 20), rgba('#4a3f88', 0.6 * (1 - ruhe)), 5);
     }
     const g2 = s2(lin(0.42, 0.72, u)); // die Hände greifen über die Schultern des Mantels nach vorn
     if (cam.z < 2.6 && g2 > 0) for (const s of [-1, 1]) legHand2(c, g2, `mantel ${s}`, x + s * mix(200, 262, g2), y - mix(255, 288, g2), 128, { look: HEMD, pose: POSE.grip, side: s < 0 ? 'left' : 'right', yaw: 180, sleeve: false, kurz: 0.6, l: 0.8, r: 0.6 }, s * -0.5);

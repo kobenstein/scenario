@@ -18,7 +18,7 @@ export default (T) => {
   const triCam = (t, s) => ({ x: glide(t, [[s.a, 0], [s.w('ends'), 34], [s.b + 0.7, 10]]), y: glide(t, [[s.a, 0], [s.w('ends') + 0.3, -6], [s.b + 0.7, 74]]), z: glide(t, [[s.a, 1.0], [s.w('ends') + 0.4, 1.07], [s.b + 0.7, 1.17]]) });
   const tri = (ctx, t, s) => {
     const auf = s.w('ends') - 0.15;
-    tribuene(ctx, t, triCam(t, s), { an: s2(lin(s.a + 0.05, s.a + 0.85, t)), steht: s2(lin(auf, auf + 0.7, t)), fall: t - auf - 0.4, still: s2(lin(auf, auf + 0.9, t)) });
+    tribuene(ctx, t, triCam(t, s), { an: s2(lin(s.a - 0.45, s.a + 0.35, t)), frage: xo(lin(s.w('What about') + 0.1, s.w('What about') + 0.6, t)), steht: s2(lin(auf, auf + 0.7, t)), fall: t - auf - 0.4, still: s2(lin(auf, auf + 0.9, t)) });
   };
 
   // ── 5.23 · Licht: Scheinwerfer und Leuchtbänder im nassen Asphalt · riesig: die Kreuzung · winzig: du auf der Mittelinsel · ohne Ton: Stoßzeit im Regen, alle warten ──
@@ -82,11 +82,12 @@ export default (T) => {
       ziel: glide(t, [[s.a, 60], [z[0] - 0.5, 120], [z[0] + 0.15, 245], [z[1] - 0.45, 245], [z[1] + 0.15, 457], [z[2] - 0.45, 457], [z[2] + 0.15, 660]]),
       anhaenger: lin(s.w('condition') - 0.35, s.w('condition') + 0.35, t),
       worte: (c, i, x, y) => {
-        const o = { size: 68, color: '#fff6de', dur: 0.35 };
+        const o = { size: 68, color: '#fffbee', dur: 0.35 };
         const q = z[0];
-        if (i === 0) words(c, t, spoken(T, 'Without China', 'fails', q - 0.2, { Without: '“Without' }), x + 60, y + 124, { ...o, size: 84 });
-        if (i === 1) words(c, t, spoken(T, 'but China builds', 'panels', q - 0.2), x + 50, y + 124, o);
-        if (i === 2) words(c, t, spoken(T, "and I'm", 'buying', q - 0.2, { buying: 'buying.”' }), x + 50, y + 124, { ...o, size: 80 });
+        const zeile = (von, bis, map, wx, wy, w) => { words(c, t, spoken(T, von, bis, q - 0.2, map), wx + 5, wy + 6, { ...o, ...w, color: 'rgba(14,18,64,.62)' }); words(c, t, spoken(T, von, bis, q - 0.2, map), wx, wy, { ...o, ...w }); }; // ein Schatten in den Rillen, damit die Schrift am Handy steht
+        if (i === 0) zeile('Without China', 'fails', { 0: '“WITHOUT' }, x + 46, y + 134, { size: 96 });
+        if (i === 1) zeile('but China builds', 'panels', {}, x + 50, y + 126, { size: 67 });
+        if (i === 2) zeile("and I'm", 'buying', { 2: 'BUYING.”' }, x + 46, y + 132, { size: 92 });
       },
     });
   };
@@ -103,7 +104,7 @@ export default (T) => {
     theke(ctx, t, thekeCam(t, s), {
       schiebt: kf(t, [[nein - 0.7, 0], [nein - 0.05, 1, xo], [nein + 0.75, 1], [nein + 1.4, 0, s2]]), weg: s2(lin(nein - 0.05, nein + 0.75, t)),
       los: lin(g + 0.1, g + 0.95, t), auf: lin(g + 0.75, g + 1.45, t), da: xo(lin(w + 0.05, w + 0.95, t)),
-      handX: glide(t, [[w, 1010], [s.w('want') + 0.4, 960], [s.w('the order') + 0.2, 880], [s.w('smokestack') + 0.2, 1120], [n + 0.6, 1020], [s.b + 0.8, 1010]]),
+      handX: glide(t, [[w, 900], [s.w('want') + 0.2, 820], [s.w('the order') + 0.25, 640], [s.w('smokestack') + 0.2, 1300], [n + 1.1, 890], [n + 2.2, 850], [s.b + 0.8, 880]]), // erst zum Buch, dann zum Schornstein, dann bleibt sie dazwischen in der Luft
       lockt: [s2(lin(s.w('the order') - 0.2, s.w('the order') + 0.4, t)), s2(lin(s.w('smokestack') - 0.2, s.w('smokestack') + 0.4, t))],
     });
   };
