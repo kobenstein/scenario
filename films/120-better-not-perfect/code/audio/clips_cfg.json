@@ -35,7 +35,8 @@
   "lt_sub": "ORIGINAL FOOTAGE · CO-FOUNDER OF WIRED · FUTUROLOGY, 2026",
   "tc_note": "Whisper am Clip und Pegelkurve: Satz 21,78 bis 30,24; danach beginnt „so“",
   "window_start": 4625,
-  "crop": null
+  "crop": null,
+  "src": "Futurology · September 2026"
  },
  "C1": {
   "speaker": "Kevin Kelly",
@@ -85,7 +86,8 @@
    6.88,
    8.84,
    10.06
-  ]
+  ],
+  "src": "Through Conversations · May 2024"
  },
  "C7": {
   "speaker": "Kevin Kelly",
@@ -122,7 +124,8 @@
   "lt_sub": "ORIGINAL FOOTAGE · CO-FOUNDER OF WIRED · FUTUROLOGY, 2026",
   "tc_note": "ersetzt Burning Man LIVE (dort nur ein Standbild); selbe Datei wie C6, zusammen 19,6 s aus einer Quelle",
   "window_start": 4625,
-  "crop": null
+  "crop": null,
+  "src": "Futurology · September 2026"
  },
  "C4": {
   "speaker": "Eliezer Yudkowsky",
@@ -168,7 +171,8 @@
    1.83,
    2.45,
    3.79
-  ]
+  ],
+  "src": "Bankless · February 2023"
  },
  "C2": {
   "speaker": "Kevin Kelly",
@@ -210,6 +214,7 @@
    0,
    960,
    960
-  ]
+  ],
+  "src": "Humans in the Loop · January 2026"
  }
 }

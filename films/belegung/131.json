@@ -1,8 +1,8 @@
 {
   "film": "I Asked 3 AIs to End Crime Without Spying",
-  "konto": "B",
+  "konto": "A",
   "stand": "baut",
-  "branch": "claude/project-thread-c7s8vu",
+  "branch": "claude/project-thread-c5o6wd",
   "seit": "2026-12-30",
-  "hinweis": "Nur Gespräche mit den drei KIs, Skript und Hörfassung entstehen in Konto B (Auftrag Lino, 30.12.). Bild noch nicht begonnen. Sobald Lino das Skript freigibt, geht der Film auf „frei“ und Konto A baut ihn. Bis dahin nichts daran ändern."
+  "hinweis": "Von Konto B übernommen (30.12.). Gültig ist skript/vo-v9.txt. Bezahlte Stimme erst nach dem Ja zum Skript. Bis dahin: Clips, Bildliste, Bau auf der Zeit der Probestimme."
 }
