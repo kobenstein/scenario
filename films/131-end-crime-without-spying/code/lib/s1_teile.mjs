@@ -46,6 +46,14 @@ export function hinein(ctx, u, before, after, { von, nach, rand = null, rein = 0
   if (rand && !voll) blass(ctx, s2(lin(0, 0.1, u)) * (1 - s2(lin(auf[1] - 0.25, auf[1], u))), (q) => strich(q, [...loch, loch[0]], rand, 5 + 5 * u));
   ueber?.(ctx, { c, k: g, u });
 }
+/** Punkte von `nach` so drehen (und notfalls umkehren), dass sie Punkt für Punkt zu `von` passen: sonst verdreht sich der Umriss beim morph */
+export function passend(von, nach) {
+  const [a, b] = [mitte(von), mitte(nach)]; const n = von.length;
+  const nah = (ring, d) => von.reduce((sum, [x, y], i) => { const [px, py] = ring[(i + d) % n]; return sum + Math.hypot((x - a[0]) / a[2] - (px - b[0]) / b[2], (y - a[1]) / a[3] - (py - b[1]) / b[3]); }, 0);
+  let best = null;
+  for (const ring of [nach, nach.toReversed()]) for (let d = 0; d < n; d++) { const w = nah(ring, d); if (!best || w < best.w) best = { w, ring, d }; }
+  return best.ring.map((_, i) => best.ring[(i + best.d) % n]);
+}
 /** Ein Bild als eigene Leinwand, damit man es in Stücke schneiden kann (key je Verwandlung eine) */
 export function stuecke(key, draw) {
   const [picture, c] = memo(`s1 seite ${key}`, () => canvas(W, H));
@@ -289,7 +297,11 @@ export const kachel = (n, density = 1) => art(`s1 kachel ${n} ${density}`, 400, 
       form(c, (q) => blob(q, [[118, 118, 1], [150, 84], [214, 76], [262, 82], [306, 120, 1]], { k: 0.5 }), hell, sh(120, 130, 220, 70, mid, 0.6));
       form(c, (q) => q.arc(226, 112, 13, 0, 7), '#031019'); form(c, limb([[196, 124], [206, 112], [222, 122]], [16, 14, 10], 12), '#031019'); form(c, (q) => q.arc(246, 122, 13, 0, 7), '#04131c');
     } else if (kind === 1) { fig(184, 214, 168, { hair: 'short', lean: 24, turn: 0.9 }); fig(222, 214, 156, { hair: 'bob', lean: -24, turn: -0.9 }); }
-    else if (kind === 2) { c.save(); c.translate(150, 212); c.rotate(1.12); personF(c, 0, 0, 160, { look: f, arms: 'reach', raise: 0.8, ph: 0.2, amp: 1 }); c.restore(); form(c, (q) => q.roundRect(318, 192, 34, 22, 5), '#031019'); }
+    else if (kind === 2) { // die Einkaufstasche ist gerissen, jemand bückt sich nach den Orangen
+      fig(150, 212, 158, { hair: 'bun', lean: 30, nod: 0.6, arms: 'reach', raise: 0.25 });
+      form(c, [[252, 172], [296, 168], [304, 212], [246, 212]], '#031019'); strich(c, [[258, 172], [266, 152], [284, 150], [290, 168]], '#031019', 4);
+      for (const [x, y, q] of [[232, 208, 7], [322, 210, 8], [344, 202, 7], [214, 214, 6]]) form(c, (z) => z.arc(x, y, q, 0, 7), hell);
+    }
     else if (kind === 3) { fig(140, 208, 150, { hair: 'bun', arms: 'reach', raise: 1 }); fig(248, 208, 156, { arms: 'reach', raise: 0.7, ph: 0.2, amp: 1 }); }
     else if (kind === 4) { fig(230, 214, 160, { hair: 'curl', arms: 'phone' }); }
     else if (kind === 5) { fig(170, 212, 160, {}); fig(214, 212, 94, { hair: 'bob' }); }

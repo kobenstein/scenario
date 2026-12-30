@@ -117,3 +117,110 @@ Nach dem Einbau Bild für Bild ansehen: 2,2 bis 2,9 · 5,0 bis 5,7 · 18,9 bis 2
 | H.16 | Innocent people may not be watched, tracked, scored or listened to. | Du stickst vier Worte auf das Tuch vor dem Auge | stark |
 | H.17 | If they fail, each of us has to choose, safe or free. | Zwei Wege, SAFE und FREE, der Boden reißt | gut |
 | H.18 | Do I have to be watched to be safe? | Die Kamera beugt sich über dich, dazwischen nur das Tuch | stark |
+
+## Hook, Runde 2
+
+Geprüft: Bogen über 0:00 bis 0:54, dazu die neun geänderten Stellen aus Runde 1 in Einzelbildern. Der Prüfer kannte die Noten aus Runde 1 beim Benoten nicht.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil | 8,5 |
+| Eigene Motive | 9 |
+| Bewegung und Kamera | 8 |
+| Übergänge | 8 |
+| Abwechslung | 8,5 |
+| **Gesamt** | **8** |
+
+**Muss:** keiner. Die neun Stellen sind in Ordnung, am Hook wurde in dieser Runde nichts geändert.
+
+**Kann (alle offen):**
+- 0:30.2 bis 0:30.4: Für rund 6 Bilder liegt nur der Kreis auf fast leerem blauem Boden.
+- 0:42.45: waagrechte Naht zwischen Karte und Augenwand.
+- 0:46.6: Der Rand des ausblendenden Auges steht kurz als dunkles Rechteck da, die Tuchnaht ist doppelt.
+
+## Station 1, Runde 1
+
+Geprüft: 0:53.7 bis 3:03.3, Zeilen 1.01 bis 1.31, Vorschau, Bögen und Streifen der Übergänge. `pruefen.mjs` lief nicht (Speicher), die Funde des Bau-Agenten sind übernommen. **Die Noten gelten für den Stand vor den Ausbesserungen.**
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8 |
+| Stil | 8 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 7 |
+| Abwechslung | 8 |
+| **Gesamt** | **7,5** |
+
+### Die fünf schwächsten Szenen
+1. **1.09 Bilder wegwischen · 1:24.2:** In einem Kamerabild liegt ein Mensch auf der Straße, das liest sich als Opfer. Beim Wechsel zu 1.10 wird deine Hand mit der Bilderwand zerschnitten, Finger fliegen durchs Bild.
+2. **1.13 Werbeheft · 1:53.9:** Auge und Fackel haben lachende Münder, die Fackel auch Augen. Gesichter in Zeichnungen sind verboten.
+3. **1.18 MATCH · 2:14.8:** Die Mütze sitzt wie ein Lampenschirm und verdeckt den Kopf. Davor ein harter Sprung mitten im Hineinfahren (2:15.10).
+4. **1.18 → 1.20 · 2:19.7:** Der Umriss verdreht sich zu einer Fliege, du scheinst durch Kissen und NEVER WRONG.
+5. **1.31 Augenbinden · 2:59:** Gemini ist hinter dem Tuch nicht zu erkennen.
+
+### Muss
+| | Stelle | Status |
+|---|---|---|
+| 1 | 1.09: keine liegende Person; die Hand bleibt ganz (1:24 bis 1:28.4) | behoben: jemand bückt sich nach gefallenen Orangen, die Hand sinkt als Ganzes weg |
+| 2 | 1.13: Gesichter weg (1:53.9 bis 1:58.8) | behoben |
+| 3 | 1.18: Mütze kleiner, Kopf sichtbar (2:14.8 bis 2:17.5) | behoben |
+| 4 | 1.17 → 1.18: harter Sprung 2:15.10 | behoben: das Loch hing am kreisenden Blaulicht und sprang mit ihm zurück |
+| 5 | 1.18 → 1.20: Umriss und durchscheinender „du“ (2:19.5 bis 2:20.7) | behoben: neue Hilfe `passend()` in `lib/s1_teile.mjs`, du gehst nach unten aus dem Bild |
+| 6 | 1.06: Fäden laufen durch das Zitat (1:15 bis 1:18) | behoben |
+| 7 | 1.01 → 1.02: du kippst mit der Wand um (0:55.7 bis 0:56.8) | behoben |
+| 8 | 1.31: KIs beim Namen nennen (2:58.7 bis 3:03.3) | behoben |
+| 9 | 1.11: Mast durch LICENSE PLATE CAMERA CEO (1:31 bis 1:38) | behoben: Schild dahinter |
+| 10 | KANTE 1:39.20 und 2:32.20 (höchstens 9/255) | länger überblendet, nicht nachgemessen |
+
+### Kann (offen)
+Kristallfacetten decken den Körper nicht ganz (2:22) · Korn beim Hineinfahren grob (1:38.7) · Drohnen als Knäuel (1:01) · im Rückfenster kurz durchscheinende Figuren (2:11.5) · 1.27 → 1.29 klappt in sechs Bildern um, sehr schnell · Helligkeit 98,6 über dem Soll 79 bis 90.
+
+### Bleibt so
+Hand mit den Fäden · Wand aus Kamerabildern · X und Y haushoch, der Strich als Mittellinie · Parkhaus wird Studienzeilen · Hochsitz · Kameras als Sonnenblumen · Tuchrückseite · Werkbank mit Loch · Naht zu 2.01: das Auto steht auf beiden Seiten gleich.
+
+**Danach:** kein Muss offen, bis auf die nicht nachgemessenen KANTEN. Ehrlich geschätzt eine knappe 8. Die Note muss jemand geben, der die Ausbesserungen nicht geschrieben hat.
+
+## Station 2, Runde 1
+
+Geprüft: 3:03.3 bis 5:19, Zeilen 2.01 bis 2.37, wie Station 1. **Die Noten gelten für den Stand vor den Ausbesserungen.**
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8 |
+| Stil | 8 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 7 |
+| Abwechslung | 8 |
+| **Gesamt** | **7,5** |
+
+### Die fünf schwächsten Szenen
+1. **2.10 → 2.11 · 3:40.3:** Der fallende Balken füllt das ganze Bild mit einer Farbe. Davor haben alle Hände mit Telefon dieselbe dunkle Haut, und das Thema ist Diebstahl.
+2. **2.27 → 2.29 · 4:54.5:** Der Ballon füllt das Bild violett.
+3. **2.03 → 2.04 · 3:13.3:** Zwei schwarze Löcher versetzt übereinander.
+4. **2.22 bis 2.32 Betrüger:** dunkle Haut und Locken, vom Zufall gewählt. Das ist ein Klischee.
+5. **2.25 → 2.26 · 4:41.2:** Du rennst in der Luft, bevor der Steg da ist.
+
+### Muss
+| | Stelle | Status |
+|---|---|---|
+| 1 | 2.10 → 2.11: kein einfarbiges Bild (3:39.7 bis 3:40.9) | behoben: Straße und Autos bleiben an den Rändern, der Balken behält seine Stockwerke |
+| 2 | 2.27 → 2.29: kein violettes Bild (4:54.0 bis 4:55.0) | behoben: Ballon höchstens 1200 px, mit Glanzlicht |
+| 3 | 2.03 → 2.04: ein Loch (3:12.8 bis 3:13.8) | behoben: der Übergang rechnet das Pendeln des Zettels mit |
+| 4 | 2.35 → 2.37: du und die Fassade scheinen durch das Pflaster (5:16.4 bis 5:17.5) | behoben: der Schatten zieht als Band über das Bild (`docs/MOTION.md` nachgezogen) |
+| 5 | Hautfarbe des Betrügers (4:31 bis 5:03) und der Telefonhände (3:34 bis 3:40) | behoben: Betrüger hell mit grauem Haar, Hände gemischt |
+| 6 | 2.25 → 2.26: Steg vor den Füßen (4:40.6 bis 4:41.7) | behoben |
+| 7 | 2.31 → 2.33: leerer Streifen unten (5:03.6 bis 5:04.6) | behoben |
+| 8 | 2.33 → 2.34: Rand des alten Bildes sichtbar (5:07.4 bis 5:08.3) | behoben |
+| 9 | 2.27: CHATGPT stößt an deinen Kopf (4:45 bis 4:54) | behoben: Scheibe 92 px nach links |
+| 10 | 2.29 → 2.31: Lichtstreifen steht in einem Bild fertig da (4:58.5) | behoben, erst bei der Nachkontrolle gefunden |
+
+### Kann (offen)
+Schattenleute stehen kurz vor den Sitzenden (3:07.8) · Fuchsschwanz schwer lesbar (3:17) · Schilder stehen leer, bevor das Wort kommt (3:16 bis 3:18, 4:03 bis 4:06) · Daumen liegen auf dem Abspieldreieck, die Hände hängen im leeren Verlauf (3:36) · Zeichen bei WORSE unklar (4:30) · Bleistift ragt über die Tischkante (3:28.4) · 4:54.4 zwei Bilder lang Überblendung mit Figuren · Helligkeit 91,8, knapp über dem Soll. Die KANTEN 3:50.09 (laufender Clip) und 3:40.86 (Regen) sind harmlos.
+
+### Bleibt so
+Parkplatz mit Schatten · Autoregal mit Löchern · Zettel als Rolltor · Stadtmodell aus Pappe · Diebe auf dem Balken · leere Parklücke im Regen · Schloss mit Chip · Rubbellos · hundert Felder werden Teppich · Schatten aus dem Hörer · Regentonne · Schleuse · Karteikarte · Waffe nur als Schatten · Marmorstufen.
+
+**Danach:** kein Muss offen. Ehrlich geschätzt eine knappe 8, am schwächsten bleiben die Telefone in 2.10. Die Note muss jemand geben, der die Ausbesserungen nicht geschrieben hat. `pruefen.mjs` und die Renderzeit in 1080p sind für beide Stationen nach den Änderungen nicht gemessen.

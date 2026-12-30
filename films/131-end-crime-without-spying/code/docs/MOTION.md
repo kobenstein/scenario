@@ -159,7 +159,44 @@ Hinter „⇐“ steht in jeder Bildzeile, aus welchem Ding des vorigen Bildes s
 | 2.31 | 2.33 | Die Linien des Kielwassers glätten sich zu den leeren Zeilen der Karteikarte |
 | 2.33 | 2.34 | Die Karte schrumpft und liegt auf dem Stapel in deinem Arm |
 | 2.34 | 2.35 | Eine Schattenkante steigt schräg ins Bild, die Kamera fährt von dieser Kante zurück, bis man den Umriss sieht. 2.36 ist ein Beat |
-| 2.35 | 2.37 | Hinein in dieselbe Schattenkante, dann zieht sich der Schatten nach rechts unten zurück und gibt die Marmorstufen frei |
+| 2.35 | 2.37 | Hinein in dieselbe Schattenkante, dann zieht der Schatten als Band nach links oben über das Bild: vor ihm noch die Straße, hinter ihm schon die Marmorstufen |
+| 3.02 | 3.03 | Die Kamera fährt in den letzten hellen Platz hinein, die Schattenflecken werden zu Leuten auf dem Platz von oben |
+| 3.03 | 3.04 | Zwei riesige Marmorstufen steigen von unten auf, sinken wieder und geben die Straße frei. 3.05 ist ein Beat |
+| 3.05 | 3.06 | Die erste Sprechblase schwebt herüber, legt sich flach und ist der Kreidekreis |
+| 3.06 | 3.07 | Die Kreidelinie läuft aus dem Ring heraus und ist die Bordsteinkante, das Plan-Blatt schiebt sich darüber |
+| 3.07 | 3.08 | Die Kamera zieht von den Schuhen zurück, dieselben drei gehen weiter |
+| 3.08 | 3.09 | Die Kamera geht an ihn heran, sein Schatten teilt sich in zwei |
+| 3.09 | 3.10 | Die zwei Schatten füllen die Wand, aus ihnen treten die drei Leute. 3.11 bis 3.13 sind Beats |
+| 3.13 | 3.14 | Aus dem Licht der Mappe hebt sich ein goldener Ring, er ist die offene Schelle. 3.15 ist ein Beat |
+| 3.15 | 3.16 | Der Ring schließt sich und weitet sich zum goldenen Rahmen, darin schwenkt es zum Rednerpult |
+| 3.16 | 3.17 | Der Rahmen öffnet sich, bis der Clip das Bild füllt |
+| 3.17 | 3.18 | Der Rahmen legt sich um den Clip, fällt flach zu Boden und ist die goldene Schnur. 3.19: die Schnur wird fest und ist die Schwelle |
+| 3.19 | 3.20 | Hinter der Schwelle klappt die Straße hoch. 3.21 ist ein Beat |
+| 3.21 | 3.22 | Der Bildschirm dreht sich um, auf seiner Rückseite liegt der Raum von oben. 3.23 ist ein Beat |
+| 3.23 | 3.24 | Deine Sprechblase geht auf und gibt die Marmorstufen frei. 3.25: Rückzug, bis die Stufen Balken sind |
+| 3.25 | 3.26 | Hinein in den letzten Balken, darin liegt die Flutlinie |
+| 3.26 | 3.27 | Kamerafahrt am trockenen Strand entlang |
+| 3.27 | 3.28 | Hinein in das Telefon |
+| 3.28 | 3.29 | Die offene Hand nimmt eine Kreide, hinter ihr schieben sich die Tafeln hoch. 3.30 ist ein Beat |
+| 4.01 | 4.02 | Der Kreidestaub löst sich von der Tafel, jedes Korn ist ein Blatt Papier und legt sich auf den Berg |
+| 4.02 | 4.03 | Die Kamera steigt auf die Schnittkante des abgetragenen Bergs, dieselben Lagen liegen unter dir |
+| 4.03 | 4.04 | Hinein ins goldene Tuch an der Kamera, der Stoff strafft sich und ist die leuchtende Tischplatte. 4.05 ist ein Beat |
+| 4.04 | 4.06 | Kein Verwandeln, ein Weg: die Kamera geht auf deine Bank zu, du drehst dich zum Licht. 4.07 ist ein Beat |
+| 4.06 | 4.08 | Der Stift in deiner Hand rollt nach vorn, stellt sich auf und bohrt sich in die Werkbank. 4.09 und 4.10 sind Schwenks an derselben Werkbank |
+| 4.10 | 4.11 | Der Zettel bleibt an seiner Nadel, die Wand weicht zurück und ist die mittlere von drei Tafeln. 4.12 ist ein Beat |
+| 4.12 | 4.13 | Die drei Tafeln schieben sich wie Fensterscheiben übereinander. 4.14 ist ein Beat |
+| 4.14 | 4.15 | Hinein in die eine Zeile, auf der noch Staub liegt. 4.16 und 4.17 sind Beats |
+| 4.17 | 4.18 | Zwei Kreidebalken richten sich auf und sind die Pfosten der Haustür |
+| 4.18 | 4.19 | Hinein in die Sprechblase bis zum Wort home., dann geht die Kamera um das Wort herum: von hinten ist es Kulisse |
+| 4.19 | 4.20 | Der Lichtstreifen zwischen den Buchstabenschatten öffnet sich als Karte, das Gold zieht sich ins Haus zurück |
+| 4.20 | 4.21 | Die Kante, an der DANGER endet, kippt in die Waagrechte und ist der Bordstein |
+| 4.21 | 4.22 | Die zehn langen Schatten richten sich auf und sind Zaunpfähle. 4.23 ist ein Zoom auf den Mann mit dem Schlüssel |
+| 4.23 | 4.24 | Sein Schlüssel wird riesig und fährt ins Schloss, das man im Schnitt sieht. 4.25 ist ein Beat |
+| 4.25 | 4.26 | Einer der Riegel wird die Vorhangstange, der Vorhang zieht auf |
+| 4.26 | 4.27 | Der weiße Fleck in der Straße wird das Kuvert auf der Schwelle |
+| 4.27 | 4.28 | Der Schnee ist Kreidestaub, die Tafel fährt von oben herunter. 4.29 ist ein Beat |
+| 4.28 | 4.30 | Das Echo des Satzes zieht sich in senkrechte Striche und ist die Maserung der geschlossenen Tür |
+| 4.30 | 5.01 | Naht, harter Schnitt: `klinke(ctx, 1170, 470, 640, { nach: 'links', tuch: 1 })` mittig auf der Klinke, Tür `haustuer` X 420, Y 2670, h 5000, die Tuchschnur läuft zum Haken am Rahmen bei etwa (1680, 550) |
 
 ## Genauigkeit
 - **Nie zeigen:** Gewalt, Opfer, Kinder in Gefahr. Türen, Licht, Schatten, Telefon genügen. Keine Küchentische, Bäckereien, Kaffeetassen, Großmütter (Lino, 30.12.).

@@ -60,3 +60,7 @@ Ein Fremder ohne Ton muss das Standbild verstehen.
 - Nichts verdeckt das Bild länger als etwa eine Sekunde. Bodenschrift flach und gerade halten. Masten, Schilder und Leitern brauchen einen Fuß oder sind angeschnitten, keine losen Enden.
 - Bei Figuren über die Schulter passen Kopf, Schulter und Hand in der Größe zusammen: eine Person, nicht zwei.
 - Das Korn hat überall dieselbe Größe, auch auf kleinen und stark vergrößerten Dingen.
+- **Aus der Kritik an Station 1 und 2:** keine liegenden Körper, auch nicht winzig, und keine lächelnden Maskottchen. Figuren und Hände weglassen (`ohne()`), bevor ein Bild kippt, zerschnitten oder überblendet wird, und als Ganzes hinausführen. Nichts füllt das Bild einfarbig, ein Rand bleibt sichtbar. `morph` nur bei gleichem Startpunkt und Drehsinn, sonst `passend()` aus `lib/s1_teile.mjs`. Den Ausgangspunkt einer Verwandlung einfrieren, wenn er an etwas Bewegtem hängt. Täter nie über `crowd()` würfeln, keine Klischees. Verdeckte KIs brauchen ihren Namen.
+- **Helligkeit und Bewegung:** Station 1 bis 4 sind zu hell (92 bis 104, Soll 79 bis 90) und im Median zu ruhig (0,48 bis 0,71, Soll 0,8 bis 1,8). Große helle Flächen eine Stufe dunkler anlegen, das Licht enger halten, und in jeder stehenden Szene lebt etwas Großes langsam weiter: Kamerafahrt, Licht, Stoff, Wetter.
+- **Zahlenkurven** nie aus dem Gedächtnis. Fehlt die Reihe in `docs/`, das Bild ohne Datenverlauf lösen und melden.
+

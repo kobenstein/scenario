@@ -7,7 +7,7 @@ import { auto } from '../lib/s2_teile.mjs';
 import { bodenbild, crowd, kamera, kameraPunkte, ki, kreide, laterne, lichtkegel, personOben, REGEL, schattenOben, stiche, strich, tuch, tuchBlende, WHO, zipfel } from '../lib/f131_teile.mjs';
 import { blass, innen, RAD, rect, rolle, sicht, st, standbild, wurf } from '../lib/hook_teile.mjs';
 import {
-  autoOben, autoSeite, buchstabe, drohne, ebene, faden, fassade, hinein, kachel, kasten, keystone, knaeuel, LACK, PETROL, pilz, schein, STAHL, stuecke, wagen, XY, zirkel,
+  autoOben, autoSeite, buchstabe, drohne, ebene, faden, fassade, hinein, kachel, kasten, keystone, knaeuel, LACK, passend, PETROL, pilz, schein, STAHL, stuecke, wagen, XY, zirkel,
 } from '../lib/s1_teile.mjs';
 
 /** Was die Verwandlung gerade selbst zeichnet, lässt das Bild weg */
@@ -81,19 +81,24 @@ function h01(ctx, t, s) {
     form(c, (q) => q.ellipse(x - 34, y + 40, r * 1.06, r * 1.04, 0, 0, 7), 'rgba(3,18,28,.5)');
     ki(c, 'gemini', x, y + 4 * Math.sin(t * 1.1), r, { name: 'unten', an: at(t, s.w('gemini') - 0.16, 0.4, (z) => z), spricht: 0.6, dreh: -0.12, t, schrift: 58 });
   });
-  layer(ctx, cam, 1.25, (c) => {
-    const [x, y, h] = [1585, 1030, 330];
+  if (traeger !== 'du') du01(ctx, t, s);
+  tuchBlende(ctx, 1 + v, t);
+}
+/** Du vor der Wand. Beim Umkippen sinkst du als Ganzes aus dem Bild, statt mit der Wand gedehnt zu werden */
+function du01(ctx, t, s, tief = 0) {
+  const share = lin(s.a, s.b, t);
+  layer(ctx, { x: 0, y: mix(16, -10, share) , z: mix(1.015, 1.04, share) }, 1.25, (c) => {
+    const [x, y, h] = [1585, 1030 + tief, 330];
     wurf(c, x, y - 4, h, [30, 92], (q) => personF(q, 0, 0, 1000, { look: flatLook('#030b14'), back: 1 }), 0.8);
     personF(c, x, y, h, { ...du, t, back: 1, nod: 0.75, turn: -0.2, l: 0.5, r: 0.6, shade: 0.75 });
   });
-  tuchBlende(ctx, 1 + v, t);
 }
 /** Die Wand kippt nach hinten und liegt als Straße da */
 const nach02 = {
   k: 'fn', lead: 0.12, dur: 1.15,
-  fn(ctx, u, before, after) {
+  fn(ctx, u, before, after, t, s) {
     if (u >= 0.93) { after(ctx); return; }
-    const blatt = stuecke('a', before);
+    const blatt = stuecke('a', (c) => ohne('du', () => before(c)));
     after(ctx);
     const e = u < 0.62 ? (u / 0.62) ** 2.6 : 1 + 0.03 * Math.sin((u - 0.62) * 34) * (1 - lin(0.62, 0.85, u));
     const oben = mix(0, 250, e); const eng = mix(1, 0.34, e);
@@ -111,6 +116,7 @@ const nach02 = {
     });
     // Kante der Wand: sie ist dick
     blass(ctx, 1 - s2(lin(0.5, 0.72, u)), (c) => { const d = 46 * Math.sin(Math.min(1, e) * Math.PI) ** 0.7; if (d > 2) form(c, [[960 - 1200 * eng, oben], [960 + 1200 * eng, oben], [960 + 1200 * eng, oben + d], [960 - 1200 * eng, oben + d]], '#7fb3b8', sh(0, oben, 0, oben + d, '#dff3f1', 0.7)); });
+    if (u < 0.45) du01(ctx, t, s, 460 * c3i(clamp(u / 0.45)));
   },
 };
 
@@ -416,6 +422,10 @@ function h06(ctx, t, s) {
       const start = [griff[0] + (i - 19.5) * 3.1, griff[1] + 60];
       faden(c, spline([start, [mix(start[0], x, 0.36) + locker * 0.5, mix(start[1], 1080, 0.36)], [mix(start[0], x, 0.7) + locker, mix(start[1], 1080, 0.7)], [x, 1080], [x + (x - 960) * 0.1, 1180]], 16), i % 3 ? 5 : 8, { a: i % 4 ? 0.72 : 1 });
     });
+    for (const a of autos) { // vor den Bahnen gemalt, damit kein Faden durch die Worte läuft
+      const dach = a.y - 0.37 * a.l;
+      for (const q of [-0.26, -0.06, 0.12, 0.3]) faden(c, [[a.x + q * a.l * a.nach, dach + 20], [mix(a.x, griff[0], 0.4) + q * 90, mix(dach, griff[1], 0.4)]], 6, { a: 0.95 });
+    }
     // die Bahnen zwischen den Fäden, darauf die Worte
     zitat06.forEach(([text, von, bis, y], i) => {
       
@@ -430,8 +440,6 @@ function h06(ctx, t, s) {
       words(c, t, text.split(' ').map((w, q) => ({ w, t: gesagt[q] ?? gesagt.at(-1) })), 960, y + 10, { size: 104, align: 'center', color: P.cream });
     });
     for (const a of autos) {
-      const dach = a.y - 0.37 * a.l;
-      for (const q of [-0.26, -0.06, 0.12, 0.3]) faden(c, [[a.x + q * a.l * a.nach, dach + 20], [mix(a.x, griff[0], 0.4) + q * 90, mix(dach, griff[1], 0.4)]], 6, { a: 0.95 });
       scaled(c, a.x, a.y, 1, (q) => { autoSeite(q, 0, 0, a.l, { nach: a.nach, lack: ['#1b3450', '#a9dff0', '#081420'], lampen: 0.8, oben: 0.9 }); const puls = 0.5 + 0.5 * Math.sin(t * 6 + a.x); form(q, (z) => z.roundRect(-0.09 * a.l, -0.43 * a.l, 0.18 * a.l, 0.055 * a.l, 6), mixHex('#24508c', '#a9d2ff', st(puls))); halo(q, 0, -0.41 * a.l, 0.5 * a.l, '#5aa4ff', 0.75 * puls); }, a.w);
       form(c, (q) => q.ellipse(a.x, 964, a.l * 0.42 * (1 - 0.2 * straff), 13, 0, 0, 7), `rgba(2,8,14,${(0.75 - 0.35 * straff).toFixed(2)})`);
     }
@@ -511,6 +519,17 @@ function wandkamera(t, s) {
   const z = q4(lin(s.r('1.09') - 0.35, s.r('1.09') + 0.65, t));
   return { z, k: Math.exp(mix(Math.log(mix(1, 1.05, lin(s.a, s.r('1.09'), t))), Math.log(NAH * mix(1, 1.04, lin(s.r('1.09'), s.b, t))), z)) };
 }
+/** Deine Hand wischt die Bilder weg; tief = wie weit sie schon nach unten aus dem Bild ist */
+function hand09(ctx, t, s, tief = 0) {
+  const { z, k } = wandkamera(t, s); const [fx, fy] = FOKUS; const nullt = s.r('1.09');
+  const spur = [[nullt - 0.1, 1500, 1500], [nullt + 0.28, 1240, 760]];
+  for (const [i, j, w, r] of WEG) { const [x, y] = feld(i, j); const [px, py] = [960 + (x - fx) * k, 520 + (y - fy) * k + 60]; spur.push([nullt + w - 0.04, px - r * 120, py + 10], [nullt + w + 0.24, px + r * 230, py + 90]); }
+  spur.push([s.b + 0.5, 1300, 1400]);
+  const hx = kf(t, spur.map(([a, x]) => [a, x])); const hy = kf(t, spur.map(([a, , y]) => [a, y]));
+  const v = (kf(t + 0.05, spur.map(([a, x]) => [a, x])) - kf(t - 0.05, spur.map(([a, x]) => [a, x]))) / 260;
+  const bild = art('s1 09 hand', 1000, 1500, (q) => hand(q, 500, 430, 640, { look: du.look, pose: mixPose(POSE.open, POSE.flat, 0.4), yaw: 172, roll: -14, elbow: [760, 1500], l: 0.9, r: 0.3, shade: 0.7, t: null }), 1);
+  ctx.save(); ctx.translate(hx, hy + tief); ctx.rotate(clamp(v, -0.35, 0.35)); ctx.globalAlpha *= lin(0.6, 0.62, z); ctx.drawImage(bild, -500, -430); ctx.restore();
+}
 function h08(ctx, t, s) {
   const { z, k } = wandkamera(t, s);
   const [fx, fy] = FOKUS;
@@ -561,13 +580,7 @@ function h08(ctx, t, s) {
       ctx.save(); ctx.translate(960 + (x - fx) * k + f.dx, 520 + (y - fy) * k + f.dy); ctx.rotate(f.w); ctx.scale(k, k * (1 - 0.35 * Math.sin(u * 5) ** 2)); ctx.globalAlpha *= 0.95;
       ctx.drawImage(kachel(FREMDE[`${i} ${j}`], 1), -54, -30.4, 108, 60.75); ctx.restore();
     }
-    const spur = [[nullt - 0.1, 1500, 1500], [nullt + 0.28, 1240, 760]];
-    for (const [i, j, w, r] of WEG) { const [x, y] = feld(i, j); const [px, py] = [960 + (x - fx) * k, 520 + (y - fy) * k + 60]; spur.push([nullt + w - 0.04, px - r * 120, py + 10], [nullt + w + 0.24, px + r * 230, py + 90]); }
-    spur.push([s.b + 0.5, 1300, 1400]);
-    const hx = kf(t, spur.map(([a, x]) => [a, x])); const hy = kf(t, spur.map(([a, , y]) => [a, y]));
-    const v = (kf(t + 0.05, spur.map(([a, x]) => [a, x])) - kf(t - 0.05, spur.map(([a, x]) => [a, x]))) / 260;
-    const bild = art('s1 09 hand', 1000, 1500, (q) => hand(q, 500, 430, 640, { look: du.look, pose: mixPose(POSE.open, POSE.flat, 0.4), yaw: 172, roll: -14, elbow: [760, 1500], l: 0.9, r: 0.3, shade: 0.7, t: null }), 1);
-    ctx.save(); ctx.translate(hx, hy); ctx.rotate(clamp(v, -0.35, 0.35)); ctx.globalAlpha *= lin(0.6, 0.62, z); ctx.drawImage(bild, -500, -430); ctx.restore();
+if (traeger !== 'hand') hand09(ctx, t, s);
   }
 }
 /** Der Hauch auf der Scheibe zerfällt in lauter Bilder */
@@ -657,11 +670,11 @@ const mast10 = (c, x, w = 26) => { const { y, oben } = MAST10; form(c, [[x - w /
 /** Alle Bilder fallen wie nasses Laub, eins bleibt am Mast kleben */
 const nach10 = {
   k: 'fn', lead: 0.85, dur: 1.05,
-  fn(ctx, u, before, after) {
+  fn(ctx, u, before, after, t, s) {
     if (u <= 0) { before(ctx); return; }
     if (u >= 1) { after(ctx); return; }
     ohne('blatt', () => after(ctx));
-    const bild = stuecke('b', before);
+    const bild = stuecke('b', (c) => ohne('hand', () => before(c))); // die Hand wird nicht mit zerschnitten
     const k = NAH * 1.04; const [bw, bh] = [RA[0] * k, RA[1] * k];
     const stein = [];
     for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) stein.push([i, j]);
@@ -682,6 +695,7 @@ const nach10 = {
       if (klebt && v > 0.3) { ctx.globalAlpha *= 1; ctx.drawImage(kachel(12, 1), -54 * k, -30.4 * k, 108 * k, 60.75 * k); if (v < 0.6) { ctx.globalAlpha *= 1 - lin(0.3, 0.6, v); ctx.drawImage(bild, x0, y0, x1 - x0, y1 - y0, x0 - cx, y0 - cy, x1 - x0, y1 - y0); } } else ctx.drawImage(bild, x0, y0, x1 - x0, y1 - y0, x0 - cx, y0 - cy, x1 - x0, y1 - y0);
       ctx.restore();
     }
+    if (u < 0.6) hand09(ctx, t, s, 1300 * c3i(lin(0, 0.6, u)));
   },
 };
 
@@ -751,7 +765,7 @@ function h11(ctx, t, s) {
     form(c, (q) => q.ellipse(x - 30, y - 8, 150, 18, 0, 0, 7), 'rgba(5,20,28,.6)');
     personF(c, x, y, h, { look: dress(['#33505f', '#f2bd92', '#142a36'], 'light', { hair: '#5a4334' }), hair: 'short', back: 1, arms: 'pocket', turn: 0.35, nod: 0.3, l: 0.15, r: 1, shade: 0.75, t });
     const an = xo(lin(s.w('license') - 0.2, s.w('license') + 0.4, t));
-    if (an > 0) blass(c, an, (q) => { ['LICENSE PLATE', 'CAMERA CEO'].forEach((line, i) => type(q, line, 512, 800 + i * 44 + 12 * (1 - an), { size: 34, font: 'sans', weight: 700, sp: 5, align: 'right', color: P.cream })); });
+    if (an > 0) blass(c, an, (q) => { form(q, (z) => z.roundRect(170, 754, 368, 112, 12), '#0c2f3c', sh(170, 750, 420, 860, '#3f7f8c', 0.7)); strich(q, [[186, 768], [522, 768], [522, 852], [186, 852], [186, 768]], 'rgba(246,228,196,.55)', 3); ['LICENSE PLATE', 'CAMERA CEO'].forEach((line, i) => type(q, line, 354, 804 + i * 38 + 12 * (1 - an), { size: 34, font: 'sans', weight: 700, sp: 5, align: 'center', color: P.cream })); });
   });
 }
 const kam11 = (seite, nah) => art(`s1 11 kam ${seite} ${nah}`, 400, 400, (c) => { strich(c, [[200 + seite * 30, 176], [200, 128], [200, 170]], '#0c2a36', 20); kamera(c, 200 - seite * 14, 200, 250, { yaw: seite * -42, pitch: 12, auge: 1, warm: 0.9, kuehl: 0.2, ton: { licht: '#ffd9b0', hell: '#6f8fb4', grund: '#2c587c', dunkel: '#122f48', innen: '#081c30', warm: '#f4b27a' }, t: 0 }); }, nah ? 1 : 0.4);
@@ -820,7 +834,6 @@ function freunde13(c, t) { // Auge und Fackel, Arm in Arm, Mitte 960/520
   strich(c, spline([[668, 470], [610, 430], [590, 360]], 12), '#0f5d73', 17); form(c, (q) => q.arc(590, 352, 19, 0, 7), '#0f5d73');
   form(c, (q) => blob(q, [[622, 440, 1], [700, 338], [788, 312], [880, 338], [956, 440, 1], [880, 536], [788, 566], [700, 536]], { k: 0.42 }), '#f7fffb', sh(700, 330, 860, 560, '#bfeef2', 0.5), sh(900, 560, 780, 440, '#6fc7d4', 0.6));
   form(c, (q) => q.arc(790, 428, 84, 0, 7), '#22a6c6', orb(766, 400, 100, '#a6f3ff', 0.9)); form(c, (q) => q.arc(790, 428, 40, 0, 7), '#06303f'); form(c, (q) => q.arc(764, 400, 18, 0, 7), '#ffffff');
-  strich(c, spline([[744, 528], [790, 548], [838, 526]], 12), '#0f5d73', 9);
   c.restore();
   c.save(); c.translate(1130, 640); c.rotate(-wipp); c.translate(-1130, -640);
   bein(1104, 560, -14, '#3e6d76'); bein(1156, 560, 14, '#3e6d76');
@@ -828,7 +841,6 @@ function freunde13(c, t) { // Auge und Fackel, Arm in Arm, Mitte 960/520
   form(c, [[1070, 392], [1192, 392], [1164, 572], [1098, 572]], '#7fb6b8', sh(1196, 400, 1110, 440, '#f1fffa', 0.9), sh(1060, 560, 1130, 500, '#3e6d76', 0.7));
   form(c, (q) => q.roundRect(1050, 366, 162, 36, 12), '#a9d5d2', sh(1050, 366, 1050, 404, '#ffffff', 0.7));
   const f = Math.sin(t * 9) * 7; form(c, (q) => blob(q, [[1076, 364], [1070, 300], [1112 + f, 250], [1124 + f * 1.6, 190, 1], [1172 + f * 0.6, 262], [1192, 306], [1184, 364]]), '#ffd9a0', sh(1130, 360, 1130, 220, '#fff7dc', 0.95), sh(1070, 260, 1110, 300, '#f0a868', 0.7));
-  strich(c, spline([[1106, 480], [1131, 498], [1157, 479]], 12), '#244f59', 8); for (const x of [1112, 1150]) form(c, (q) => q.ellipse(x, 446, 7, 11, 0, 0, 7), '#244f59');
   c.restore();
   strich(c, spline([[914, 476], [968, 520], [1022, 506], [1080, 462]], 16), '#0f5d73', 17); strich(c, spline([[960, 446], [1000, 498], [1040, 494], [1086, 446]], 16), '#3e6d76', 15);
 }
@@ -1177,8 +1189,8 @@ function h17(ctx, t, s) {
 }
 const nach18 = {
   k: 'fn', lead: 0.3, dur: 1.1,
-  fn(ctx, u, before, after, t, s) { void s;
-    const x = 960 + (mix(-200, 2120, BLAU17(Math.min(t, t))) - 960) * 1.055; const cx = clamp(x, 420, 1500);
+  fn(ctx, u, before, after, t) {
+    const x = 960 + (mix(-200, 2120, BLAU17(t - u * 1.1)) - 960) * 1.055; const cx = clamp(x, 420, 1500);
     hinein(ctx, u, before, after, { von: [[cx - 220, 6], [cx + 220, 6], [cx + 150, 134], [cx - 150, 134]], nach: [SCHIRM18.x + SCHIRM18.w / 2, SCHIRM18.y + SCHIRM18.h / 2, SCHIRM18.w * 1.15], rand: '#a9d2ff', rein: 0.3, auf: [0.08, 0.86] });
   },
 };
@@ -1203,14 +1215,19 @@ function h18(ctx, t, s) {
   const cam = { x: mix(-14, 14, share), y: 0, z: mix(1.01, 1.04, share) };
   ebene(ctx, cam, 0.8, '18', kulisse18);
   layer(ctx, cam, 0.8, (c) => { const f = 0.12 * Math.max(0, Math.sin(t * 2.6)); if (f > 0) halo(c, SCHIRM18.x + SCHIRM18.w * 0.74, 330, 520, MINT.grund, f); });
-  layer(ctx, cam, 1.2, (c) => {
-    const [x, y, h] = [700, 1330, 1140];
+  if (traeger !== 'du') du18(ctx, t, s);
+}
+/** Der Polizist, der du bist. tief = wie weit die Figur schon nach unten aus dem Bild gegangen ist */
+function du18(ctx, t, s, tief = 0) {
+  const share = lin(s.a, s.b, t);
+  layer(ctx, { x: mix(-14, 14, share), y: 0, z: mix(1.01, 1.04, share) }, 1.2, (c) => {
+    const [x, y, h] = [700, 1330 + tief, 1140]; const da = 1 - clamp(tief / 700);
     const w = s.r('1.19') - 0.08;
     const erste = s2(lin(w, w + 0.42, t)); const zweite = s2(lin(w + 0.42, w + 0.95, t));
     const nick = 0.55 * Math.max(0, Math.sin((t - s.w('trusted') + 0.1) * 5.2)) * lin(s.w('trusted') - 0.12, s.w('trusted'), t) * (1 - lin(s.w('machine') + 0.3, s.w('machine') + 0.5, t));
     const gelb = st(lin(w + 0.3, w + 0.75, t), 10);
     const licht = { l: 0.1, r: 1, shade: 0.85, t };
-    halo(c, x, 1010, 700, MINT.grund, 0.3, { flat: 0.2 });
+    halo(c, x, 1010, 700, MINT.grund, 0.3 * da, { flat: 0.2 });
     const figur = (look, o = {}) => {
       if (erste < 1) personT(c, x, y, h, { look, hair: 'short', back: 1, u: 1 - erste, side: 1, nod: -nick, ...licht, ...o });
       else personT(c, x, y, h, { look, hair: 'short', u: zweite, side: 1, nod: 0.12, ...licht, ...o });
@@ -1218,9 +1235,9 @@ function h18(ctx, t, s) {
     figur(gelb >= 1 ? WHO.du.look : dress([mixHex('#0a1a24', '#f0ab2b', gelb), mixHex('#6fd8b8', '#ffe79b', gelb), mixHex('#030a10', '#7d4413', gelb)], [mixHex('#0e212b', '#b67d57', gelb), mixHex('#6fd8b8', '#f4c18b', gelb), mixHex('#030a10', '#68402f', gelb)], { hair: mixHex('#050d14', '#0c1132', gelb) }));
     // Mütze, solange es der Polizist ist
     const kappe = 1 - lin(w + 0.12, w + 0.4, t);
-    if (kappe > 0) blass(c, kappe, (q) => { q.translate(x, y - h * (0.925 + 0.012 * nick) + 14 * nick); q.scale(h / 1000, h / 1000); form(q, (z) => blob(z, [[-94, 12, 1], [-104, -44], [-52, -86], [0, -92], [52, -86], [104, -44], [94, 12, 1]]), '#0a1a24', sh(120, -60, 10, -20, '#6fd8b8', 0.8)); form(q, rect(-94, -4, 188, 24), '#050d14'); });
+    if (kappe > 0) blass(c, kappe, (q) => { q.translate(x, y - h * (0.925 + 0.012 * nick) + 14 * nick); q.scale(h / 1000, h / 1000); q.translate(0, -34); q.scale(0.66, 0.66); form(q, (z) => blob(z, [[-94, 12, 1], [-104, -44], [-52, -86], [0, -92], [52, -86], [104, -44], [94, 12, 1]]), '#0a1a24', sh(120, -60, 10, -20, '#6fd8b8', 0.8)); form(q, rect(-94, -4, 188, 24), '#050d14'); });
     // MATCH spiegelt sich auf dir
-    if (zweite > 0.3) { c.save(); c.globalCompositeOperation = 'screen'; halo(c, x + 150, 800, 330, MINT.grund, 0.55 * lin(0.3, 1, zweite)); c.restore(); }
+    if (zweite > 0.3) { c.save(); c.globalCompositeOperation = 'screen'; halo(c, x + 150, 800, 330, MINT.grund, 0.55 * da * lin(0.3, 1, zweite)); c.restore(); }
   });
 }
 
@@ -1275,14 +1292,14 @@ function h20(ctx, t, s) {
 /** MATCH verliert die Farbe, die Tafel zieht sich zusammen und wird Kristall */
 const nach20 = {
   k: 'fn', lead: 0.5, dur: 1.15,
-  fn(ctx, u, before, after) {
+  fn(ctx, u, before, after, t, s) {
     if (u <= 0) { before(ctx); return; }
     if (u >= 1) { after(ctx); return; }
     const S = SCHIRM18; const e = q4(lin(0.06, 0.82, u));
-    before(ctx); blass(ctx, s2(lin(0.08, 0.5, u)), (c) => ohne('kristall', () => after(c)));
+    ohne('du', () => before(ctx)); blass(ctx, s2(lin(0.08, 0.5, u)), (c) => ohne('kristall', () => after(c)));
     const von = resample(rrPts(S.x, S.y, S.w, S.h, 14, 24), 96); const { punkt } = kameraPunkte(KRI.x, KRI.y + 70, KRI.size, KRIO);
     const nach = resample([punkt(-490, -40, 160), punkt(-490, 210, 150), punkt(-300, 250, 0), punkt(460, 230, -40), punkt(560, 180, 100), punkt(560, -80, 150), punkt(440, -170, 160), punkt(-420, -170, 160)], 96);
-    const p = morph(von, nach, e);
+    const p = morph(von, passend(von, nach), e);
     const farbe = (a, b) => mixHex(a, b, st(lin(0.05, 0.55, u), 10));
     blass(ctx, Math.min(lin(0, 0.12, u), 1 - s2(lin(0.8, 1, u))), (c) => {
       form(c, p, farbe(MINT.dunkel, '#a9dbe6'), sh(mix(S.x, 700, e), 100, mix(1500, 1100, e), 600, farbe('#1f8a78', '#ffffff'), 0.8), sh(1500, 700, 1000, 420, farbe('#0a3a3a', '#5b9db0'), 0.7));
@@ -1291,6 +1308,7 @@ const nach20 = {
       if (h > 0) blass(c, h, (q) => sicht(q, [S.x + S.w * 0.74, S.y + 330], [mix(S.x + S.w * 0.74, 960, e), mix(S.y + 330, 440, e)], mix(1, 0.4, e), (z) => { strich(z, [[S.x + S.w * 0.62, S.y + 256], [S.x + S.w * 0.71, S.y + 352], [S.x + S.w * 0.88, S.y + 128]], farbe(MINT.hell, '#ffffff'), 58); type(z, 'MATCH', S.x + S.w * 0.7, S.y + 566, { size: 140, font: 'sans', weight: 800, sp: 14, align: 'center', color: farbe(MINT.hell, '#ffffff') }); }));
     });
     if (u > 0.8) blass(ctx, s2(lin(0.8, 1, u)), after);
+    if (u < 0.5) du18(ctx, t, s, 1150 * c3i(lin(0, 0.5, u))); // du gehst als Ganzes nach unten weg
   },
 };
 /** Der Abdruck im Samt ist ein Stellplatz */
@@ -1862,6 +1880,7 @@ function h31(ctx, t, s) {
       const [px, py] = [x + auf * (i ? 1 : 0), y + tast(i)];
       form(c, (q) => q.ellipse(px, 748, rr * 0.7, 15, 0, 0, 7), 'rgba(3,10,16,.6)'); halo(c, px + 20, 742, rr * 1.4, P.amber, 0.4, { flat: 0.16 });
       const neig = 0.06 * Math.sin(t * 1.9 + i) + (i ? 0 : 0.012 * prall); ki(c, name, px, py, rr, { wach: 0.8, dreh: 0.6, neig, licht: 0.8, t }); binde(c, px, py, rr, 0.69, neig, t + i);
+      type(c, name.toUpperCase(), px + 8, y - rr - 34, { size: 36, font: 'sans', weight: 700, sp: 7, align: 'center', color: P.cream });
     });
     if (v > 0 && v < 0.5) for (let i = 0; i < 5; i++) { const a = (-150 + i * 26) * RAD; const [ox, oy] = [AUTO31.x - 0.5 * AUTO31.w + 4, 590]; const l = 26 + 44 * xo(v * 2.4); strich(c, [[ox + l * Math.cos(a), oy + l * Math.sin(a)], [ox + (l + 26 * (1 - v * 2)) * Math.cos(a), oy + (l + 26 * (1 - v * 2)) * Math.sin(a)]], '#ffe79b', 6 * (1 - v * 2)); }
   });
@@ -1876,7 +1895,7 @@ export default (T) => [
   { id: '1.07', draw: h07, out: nach08 },
   { id: '1.08', draw: h08, out: genau(nach10, 0, 0.1), fast: (s) => [[s.r('1.09') - 0.35, s.b]] },
   { id: '1.10', draw: h10, out: genau(nach11, 0.12, 0.1) },
-  { id: '1.11', draw: h11, out: genau(inClip, 0, 0.16) },
+  { id: '1.11', draw: h11, out: genau(inClip, 0, 0.24) },
   { id: '1.13', draw: h13, out: nach14, fromClip: genau(ausClip, 0, 0.1), pre: T.G('the promise') - T.clip('C1').end },
   { id: '1.14', draw: h14, out: genau(nach15, 0.1, 0) },
   { id: '1.15', draw: h15, out: nach17, fast: (s) => [[s.r('1.16') - 0.4, s.r('1.16') + 0.4]] },
@@ -1884,7 +1903,7 @@ export default (T) => [
   { id: '1.18', draw: h18, out: nach20, fast: (s) => [[s.r('1.19') - 0.2, s.r('1.19') + 1]] },
   { id: '1.20', draw: h20, out: nach22 },
   { id: '1.22', draw: h22, out: nach23 },
-  { id: '1.23', draw: h23, out: genau(nach24, 0.12, 0.18) },
+  { id: '1.23', draw: h23, out: genau(nach24, 0.12, 0.26) },
   { id: '1.24', draw: h24, out: genau(nach25, 0.1, 0), fast: (s) => [[s.w('show'), s.w('did it') + 0.3]] },
   { id: '1.25', draw: h25, out: genau(nach26, 0.12, 0.1) },
   { id: '1.26', draw: h26, out: nach27, fast: (s) => [[s.w('all of those') - 0.2, s.we('at once') + 0.2]] },
