@@ -206,7 +206,7 @@ export const blaueStrasse = () => art('s7 street b', W + 200, H + 200, (c) => {
   // right house: new balcony
   form(c, poly(1330, 250, 760, 720), '#7a4a66', sh(1330, 500, 1700, 500, '#f0a98a', 0.6), sh(2060, 0, 1760, 0, '#24204e', 0.8));
   form(c, [[1300, 250], [2100, 250], [2100, 120], [1390, 120]], '#3a2a56', sh(1300, 250, 1600, 150, '#c98a94', 0.6));
-  fenster(1420, 340, 126, 190); fenster(1660, 340, 126, 190); fenster(1420, 700, 126, 170, 0);
+  fenster(1420, 340, 126, 190); fenster(1660, 340, 126, 190);
   form(c, poly(1622, 650, 150, 300), '#24306e', sh(1622, 0, 1740, 0, '#8a7ab8', 0.6));
   // our house
   const { l, r: right, traufe, first, unten } = HAUS;

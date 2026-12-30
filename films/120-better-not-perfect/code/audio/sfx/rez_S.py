@@ -1,5 +1,5 @@
 """Recipes for the end (13:21 to 15:33): the question the machine does not answer, and one more line on the post. Each function is one moment; second 0 is the time of its cue in cues.json.
-Between 851.8 and 865.3 there is no sound on purpose: she asks, and nobody answers."""
+Between 848.5 and 865.3 there is no sound on purpose: she asks, and nobody answers."""
 from klang import *
 
 
@@ -14,9 +14,9 @@ def ring_flies_off(rng):
 
 
 def tag_swings(rng):
-    """CHANGED TODAY: the tag at the house turns on its string; on the roof a panel folds open."""
-    panel = layers((0, 0, strike(rng, 'steel', 360, .0016, .03, -9)), (-2, .001, strike(rng, 'board', 240, .003, .9, -12)))
-    return hall(rng, layers((-1, 0, put(sheet(rng, .24, .09, .9, .3, -8), (-.7, -.5))), (0, .17, put(panel, .4)), (-5, .05, put(strike(rng, 'carton', 330, .003, 1, -10), -.6))), 'street', 2)
+    """CHANGED TODAY: the tag turns on its string and comes near; behind it a stiff blueprint slides out."""
+    plan = layers((0, 0, sheet(rng, .24, .10, 1.7, .9, -6)), (-7, .03, drag(rng, .16, .07, 'carton', 260, 1500, 2200)))
+    return hall(rng, layers((-2, 0, put(sheet(rng, .22, .08, .9, .3, -8), (-.7, -.5))), (0, .13, put(plan, (-.4, .1))), (-5, .04, put(strike(rng, 'carton', 330, .003, 1, -10), -.6))), 'street', 2)
 
 
 def lights_through_the_globe(rng):
@@ -30,9 +30,15 @@ def brass_switch(rng):
     return hall(rng, layers((-9, 0, put(fingertip(rng, 'latch', .004), .4)), (0, .09, put(turn, .4))), 'small room', 3)
 
 
-def ring_rises(rng):
-    """The light comes off the intercom and floats up the dark stairs, past two shoes with their laces."""
-    return leuchten(rng, .56, 262, .20, .20, .4, .42)
+def ring_stays(rng):
+    """You have gone up in your socks, the last stair gives a little; below, the ring of the intercom stays on beside two shoes."""
+    stair = hall(rng, put(layers((0, 0, strike(rng, 'box', 120, .011, 1, -22)), (-3, .03, creak(rng, .16, 'timber', 185, ((0, 30), (1, 22))))), .6), 'corridor', 2)
+    return layers((0, 0, leuchten(rng, .54, 262, .16, .22, .4)), (-5, .02, stair))
+
+
+def question_comes_near(rng):
+    """The sheet with GOOD ENOUGH TO STOP? comes towards you until it fills the picture. After it there is no sound for seventeen seconds."""
+    return hall(rng, put(sheet(rng, .42, .25, 1.4, .6, -7), (-.1, 0)), 'small room', 2)
 
 
 def lights_answer(rng):
@@ -40,9 +46,9 @@ def lights_answer(rng):
     return layers((0, 0, leuchten(rng, .46, 349, .16, .22, .5, .16)), (-6, .09, leuchten(rng, .37, 523, .10, .22, .4)))
 
 
-def letter_comes_near(rng):
-    """The child at the door holds out a letter; it comes so near that it fills the picture."""
-    return hall(rng, layers((0, 0, put(sheet(rng, .38, .16, 1.3, .6, -8), (-.2, 0)))), 'small room', 2)
+def page_slides_up(rng):
+    """She has looked at you for a while. Then a page slides up in front of the lens, quickly, and brings the writing hand along."""
+    return hall(rng, put(sheet(rng, .34, .08, 1.3, .6, -8), (-.1, .05)), 'small room', 1)
 
 
 def dot_of_the_question(rng):
@@ -51,9 +57,11 @@ def dot_of_the_question(rng):
     return hall(rng, layers((0, 0, put(dot, .2)), (-7, .09, put(fabric(rng, .26, .1, .6, .3), (.2, .5)))), 'small room', 2)
 
 
-def back_against_the_post(rng):
-    """She steps back against the doorpost: cloth, a heel, the wood takes her weight."""
-    return hall(rng, layers((-3, 0, put(fabric(rng, .18, .08, .7, .3), -.3)), (0, .10, put(strike(rng, 'timber', 128, .011, 1.1, -20), -.35)), (-4, .11, put(shoe(rng, 'board', 160, .8), -.3))), 'small room', 1)
+def stroke_becomes_post(rng):
+    """The long stroke of the question mark drops out of the writing and stands on the page as a doorpost."""
+    slides = drag(rng, .17, .11, 'reed', 420, 1500, 2300)
+    stands = layers((0, 0, strike(rng, 'timber', 132, .0042, 1.2, -13)), (-3, .001, strike(rng, 'board', 270, .0026, .9, -11)))
+    return hall(rng, layers((-4, 0, put(slides, -.2)), (0, .115, put(stands, -.25))), 'small room', 2)
 
 
 def heels_down(rng):
@@ -83,10 +91,10 @@ def page_and_strich(rng):
     return hall(rng, layers((-4, 0, put(sheet(rng, .22, .06, 1.0, .5, -9), (.0, -.2))), (0, .20, put(strich(rng, .9, .75), (-.3, .3)))), 'small room', 1)
 
 
-def dashes(rng):
-    """Above SUBSCRIBE the pencil makes a row of short dashes: room for the next line."""
-    row = [(.075 * k, .040, .8 + .2 * (k % 2)) for k in range(6)]
-    return hall(rng, layers((0, 0, put(writing(rng, row, 'pencil'), (-.1, .35))), (-4, .0, put(layers(*[(0, s, strike(rng, 'timber', 235, .003, .8, -13)) for s, _, _ in row]), .1))), 'small room', 1)
+def line_drops_as_ledge(rng):
+    """The line under SUBSCRIBE comes loose from the wood, slides down and is the front edge of the shoebox."""
+    lands = layers((0, 0, strike(rng, 'board', 205, .0032, 1, -12)), (-3, .001, strike(rng, 'carton', 170, .005, 1, -12)), (-5, .045, strike(rng, 'board', 235, .003, .8, -13)))
+    return hall(rng, layers((-6, 0, put(strike(rng, 'reed', 620, .0011, .8, -8), 0)), (-5, .01, put(drag(rng, .28, .17, 'board', 300, 1300, 1900), 0)), (0, .275, put(lands, 0))), 'small room', 1)
 
 
 def note_is_pinned(rng):

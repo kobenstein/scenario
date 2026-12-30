@@ -36,16 +36,17 @@ const spaet = {
     const ring = q4(at(t, s.w('when to stop') - 0.25, 1.1, (x) => x));
     const warten = (h) => 0.34 * Math.max(0, Math.sin(t * 1.25 - h[2] * 0.62)) ** 2; // slow, like someone who waits
     const muster = (h, i) => { const o = MUSTER.offen(h, i) * clamp((ring * 1.15 - ((h[3] + 0.8) % 1)) * 14); return Math.max(warten(h) * (1 - 0.75 * ring), o) * an; };
-    nah(ctx, an > 0 ? drift : 1, 300, 760, (c) => {
+    const kam = an > 0 ? drift : 1;
+    const nick = 0.35 * at(t, s.w('very patient') - 0.2, 0.7) - 0.2 * at(t, s.w('when to stop'), 0.6);
+    const ich = (c, flach) => du(c, 1398, 1012, 590, { t, l: 0.1, r: 1, turn: -0.75, nod: -0.35 + nick, swing: osc(t, 0.14, 1, 1.5), flach });
+    nah(ctx, kam, 300, 760, (c) => {
       B.halle(c, t, { an, muster });
       if (an <= 0) return;
-      blass(c, an, () => {
-        // your shadow runs away from the lamp over the floor
-        nur(c, [[-140, naht(-140)], [W + 140, naht(W + 140)], [W + 140, H + 140], [-140, H + 140]], () => { c.save(); c.globalAlpha *= 0.6; c.drawImage(soft('s7 shade you', 1240, 360, (q) => { q.translate(1060, 200); q.transform(0.3, 0.34, 1.5, 0.16, 0, 0); du(q, 0, 0, 590, { t: 0, flach: '#2a0f2e', turn: -0.75, nod: -0.3 }); }, 5), 338, 812, 1240, 360); c.restore(); });
-        const nick = 0.35 * at(t, s.w('very patient') - 0.2, 0.7) - 0.2 * at(t, s.w('when to stop'), 0.6);
-        du(c, 1398, 1012, 590, { t, l: 0.1, r: 1, turn: -0.75, nod: -0.35 + nick, swing: osc(t, 0.14, 1, 1.5) });
-      });
+      // your shadow runs away from the lamp over the floor
+      blass(c, an, () => nur(c, [[-140, naht(-140)], [W + 140, naht(W + 140)], [W + 140, H + 140], [-140, H + 140]], () => { c.save(); c.globalAlpha *= 0.6; c.drawImage(soft('s7 shade you', 1240, 360, (q) => { q.translate(1060, 200); q.transform(0.3, 0.34, 1.5, 0.16, 0, 0); du(q, 0, 0, 590, { t: 0, flach: '#2a0f2e', turn: -0.75, nod: -0.3 }); }, 5), 338, 812, 1240, 360); c.restore(); }));
+      ich(c, an < 1 ? NACHT : null);
     });
+    if (an > 0 && an < 1) blass(ctx, an, (c) => c.drawImage(B.folie((q) => nah(q, kam, 300, 760, (p) => ich(p, null))), 0, 0)); // the light comes up on you as on the wall: first a dark shape, never see-through
     // someone else's banister, close to the lens
     blass(ctx, an, (c) => c.drawImage(soft('s7 banister', 420, H + 200, (q) => { form(q, limb([[330, -40], [250, 420], [190, 1260]], [54, 62, 74]), '#170c26', sh(400, 0, 250, 40, '#c9783c', 0.55)); }, 12), 1610 + 30 * zieh(lin(s.a, s.b, t)), -90, 420, H + 200));
   },
@@ -157,7 +158,15 @@ const zeigher = {
     const auf = clamp(at(t, s.w('change it back') - 0.12, 0.95, (x) => bk(x, 1.3)), 0, 1.1);
     const zug = q4(lin(s.w('let us') - 0.25, s.w('change it back') + 0.45, t));
     const v = zieh(lin(s.a, s.b, t));
-    nah(ctx, 1.03 + 0.05 * v, 980, 420, (c) => {
+    // you, from behind, one foot in a sock: both hands at the string, left beside the coat
+    const [x, y, h] = [1500, 1150, 640];
+    const lehn = 0.09 * zug * (1 - 0.6 * at(t, s.w('change it back') + 0.7, 0.5));
+    const [k, m, co, si] = [1.03 + 0.05 * v, h / 1000, Math.cos(lehn), Math.sin(lehn)];
+    const strasse = ([px, py]) => [980 + (x + m * (px * co - py * si) - 980) / k, 420 + (y + m * (px * si + py * co) - 420) / k]; // place on the figure → place in the street
+    const figur = ([px, py]) => { const [a, b] = [(980 + (px - 980) * k - x) / m, (420 + (py - 420) * k - y) / m]; return [a * co + b * si, b * co - a * si]; };
+    const rechts = [mix(-92, -258, zug), mix(-690, -506, zug)]; // first hidden in front of the coat, then it reaches out and pulls too
+    let links = rechts;
+    nah(ctx, k, 980, 420, (c) => {
       c.drawImage(B.blaueStrasse(), -100, -100);
       const warm = at(t, s.w('change it back') + 0.5, 0.6);
       if (auf > 0.5) { form(c, circlePts(976, 402, 34, 40), '#ffd88e', orb(976, 402, 40, '#fff8d8', 0.9)); form(c, poly(973, 368, 6, 68), '#7a3f34'); halo(c, 976, 402, 190, '#ffcf8a', 0.6 * warm); }
@@ -166,18 +175,24 @@ const zeigher = {
       // smaller tags on everything new: awning, door, balcony, lamp
       for (const [x, y, w, i, line] of [[250, 736, 112, 1, 30], [470, 748, 104, 2, 34], [980, 710, 96, 3, 22], [1356, 318, 112, 4, 66], [1745, 566, 116, 5, 40], [1700, 700, 96, 6, 20]]) B.etikett(c, x, y, w, { sway: wind(i, 0.1), schnur: line, text: false, flip: i % 2 });
       // the string from the free corner of the roof to your hand
-      const hand = [1352 + 30 * zug, 706 + 66 * zug];
+      const hand = strasse(rechts);
       const sag = mix(150, 6, zug) * (1 - lin(0.2, 0.7, auf)) + 120 * lin(0.5, 1, auf);
-      form(c, limb(spline([[ex, ey], [mix(ex, hand[0], 0.5), mix(ey, hand[1], 0.5) + sag], hand], 12), new Array(25).fill(2.6)), '#ffeec8');
+      const seil = spline([[ex, ey], [mix(ex, hand[0], 0.5), mix(ey, hand[1], 0.5) + sag], hand], 12);
+      form(c, limb(seil, new Array(seil.length).fill(2.6)), '#ffeec8');
+      const ende = spline([hand, strasse([rechts[0] - 12, rechts[1] + 60]), strasse([rechts[0] - 4 + 9 * Math.sin(t * 2.1), rechts[1] + 118])], 8);
+      form(c, limb(ende, new Array(ende.length).fill(2.6)), '#ffeec8'); // what is left of it hangs down from your hand
+      const lang = (i) => Math.hypot(seil[i][0] - seil[i - 1][0], seil[i][1] - seil[i - 1][1]);
+      let [n, weg] = [seil.length - 1, (mix(188, 112, zug) * m) / k];
+      for (; n > 1 && weg > lang(n); n -= 1) weg -= lang(n);
+      const q = weg / lang(n);
+      links = figur([mix(seil[n][0], seil[n - 1][0], q), mix(seil[n][1], seil[n - 1][1], q)]); // the other hand a bit further along the string
       if (auf < 0.98) B.etikett(c, mix(ex, hand[0], 0.16), mix(ey, hand[1], 0.16) + sag * 0.55, 128, { sway: wind(9, 0.12) - 0.4 * auf, schnur: 14, text: false });
     }, 0, 0);
-    // you, from behind, one foot in a sock
-    const [x, y, h] = [1500, 1150, 640];
-    const lehn = 0.09 * zug * (1 - 0.6 * at(t, s.w('change it back') + 0.7, 0.5));
+    const arm = (S, E, T, o) => { const d = 30 / Math.hypot(T[0] - E[0], T[1] - E[1]); B.armP(ctx, x, y, h, [S, E, [mix(T[0], E[0], d), mix(T[1], E[1], d)]], WHO.you.look, o); }; // the middle of the hand lies on T
     ctx.save(); ctx.translate(x, y); ctx.rotate(lehn); ctx.translate(-x, -y);
+    arm([112, -738], [136, -604 + 14 * zug], rechts, { l: 0, r: 0 }); // your arms are in front of you, so from behind the coat covers most of them
+    arm([-112, -738], [mix(-204, -182, zug), mix(-606, -588, zug)], links);
     du(ctx, x, y, h, { t, back: 1, l: 1, r: 0.2, shoe: false, arms: 'none', turn: -0.45, nod: 0.35 + 0.3 * auf });
-    B.armP(ctx, x, y, h, [[-128, -742], [-218 - 10 * zug, -640 + 40 * zug], [-196 + 30 * zug, -704 + 116 * zug]], WHO.you.look);
-    B.armP(ctx, x, y, h, [[122, -742], [60, -596 + 20 * zug], [-90 + 10 * zug, -664 + 130 * zug]], WHO.you.look, { l: 0.5 });
     ctx.restore();
     // the big one, right in front of us
     const nahSway = 0.045 * Math.sin(t * 1.3);
@@ -745,91 +760,139 @@ const beine = (ctx, x, y, h, p) => scaled(ctx, x, y, h / 1000, (c) => {
   schuh(c, p.lN[1][0] + 22, p.lN[1][1] + 42, 158, { colours: SCHUH.girl, l: 0.5, r: 0.9 });
   form(c, limb([[0, 0], ...p.lN], [72, 56, 42]), coat, sh(-20, -76, 10, 0, lit, 0.2), sh(p.lN[0][0] + 70, p.lN[0][1], p.lN[0][0], p.lN[0][1], lit, 0.4));
 });
+/** S.32 in layers, back to front: on the way down to her shoe they change one after the other */
+const teile32 = (t, s) => {
+  const geh = lin(s.w('goes') - 0.45, s.w('backs') + 0.75, t); // backwards, step by step
+  const steht = at(t, s.w('backs') + 0.7, 0.5);
+  const gross = at(t, s.w('asked') - 0.55, 0.6); // she makes herself tall
+  const seite = (ctx, draw) => { ctx.save(); ctx.translate(W, 0); ctx.scale(-1, 1); draw(ctx); ctx.restore(); }; // drawn with the light from the left, seen from the other side: light and you are on the right
+  const raum = (ctx, draw) => seite(ctx, () => nah(ctx, kam32(t, s), 1180, 560, draw));
+  const x = mix(724, 1066, s2(geh));
+  const h = 560;
+  const ph = geh * 2.6;
+  const y = 962 - 0.43 * h - 3 * Math.abs(Math.sin(ph * Math.PI * 2)) * (1 - steht) - 8 * gross;
+  const pose = posen(geht(-ph, 0.62 * (1 - steht)), { ...POSE3.steht, lF: [[-12, 200], [-76, 384]], lean: -0.03 - 0.03 * gross, head: -0.06 * gross, aN: [[-18, -116], [-6, 12]], aF: [[0, -120], [14, 6]] }, steht); // the foot in the sock is at the wood
+  return {
+    wand: (ctx) => raum(ctx, (c) => c.drawImage(B.seitenFlur(), -100, -100)),
+    pfosten: (ctx, licht = 1) => raum(ctx, (c) => {
+      B.seitenPfosten(c);
+      halo(c, 1010, 500, 460, '#ffe7a8', 0.5 * steht * licht);
+      form(c, [[x - 40, 956], [x + 50, 950], [Math.min(1150, x + 420), 948], [Math.min(1150, x + 420), 984], [x + 40, 976]], rgba('#2a1030', 0.4 * licht));
+    }),
+    beine: (ctx) => raum(ctx, (c) => beine(c, x, y, h, pose)),
+    sie: (ctx) => raum(ctx, (c) => maedchen(c, x, y, h, pose, { t, flip: true, l: 0.35, r: 1, legs: false })),
+    du: (ctx) => seite(ctx, () => { // you wait at the edge, book and pencil in your hands
+      const ort = [170, 1560, 1330];
+      personS(ctx, ...ort, { t, ...WHO.old, arms: 'none', nod: 0.16 + 0.1 * steht, bow: 0.08, l: 1, r: 0.25 });
+      B.heft(ctx, 560, 900 - 10 * steht + 4 * Math.sin(t * 1.3), 380, { rot: -0.1 });
+      B.armP(ctx, ...ort, [[30, -740], [150, -560], [262, -508 + 3 * Math.sin(t * 1.3)]], WHO.old.look, { l: 0.9, r: 0.5, wide: 1.1 });
+    }),
+  };
+};
 const vonSelbst = {
   id: 'S.32',
   draw(ctx, t, s) {
-    const geh = lin(s.w('goes') - 0.45, s.w('backs') + 0.75, t); // backwards, step by step
-    const steht = at(t, s.w('backs') + 0.7, 0.5);
-    const gross = at(t, s.w('asked') - 0.55, 0.6); // she makes herself tall
-    ctx.save();
-    ctx.translate(W, 0);
-    ctx.scale(-1, 1); // drawn with the light from the left, seen from the other side: light and you are on the right
-    nah(ctx, kam32(t, s), 1180, 560, (c) => {
-      c.drawImage(B.seitenFlur(), -100, -100);
-      B.seitenPfosten(c);
-      halo(c, 1010, 500, 460, '#ffe7a8', 0.5 * steht);
-      const x = mix(724, 1066, s2(geh));
-      const h = 560;
-      const ph = geh * 2.6;
-      const y = 962 - 0.43 * h - 3 * Math.abs(Math.sin(ph * Math.PI * 2)) * (1 - steht);
-      form(c, [[x - 40, 956], [x + 50, 950], [Math.min(1150, x + 420), 948], [Math.min(1150, x + 420), 984], [x + 40, 976]], rgba('#2a1030', 0.4));
-      const pose = posen(geht(-ph, 0.62 * (1 - steht)), { ...POSE3.steht, lF: [[-12, 200], [-76, 384]], lean: -0.03 - 0.03 * gross, head: -0.06 * gross, aN: [[-18, -116], [-6, 12]], aF: [[0, -120], [14, 6]] }, steht); // the foot in the sock is at the wood
-      beine(c, x, y - 8 * gross, h, pose);
-      maedchen(c, x, y - 8 * gross, h, pose, { t, flip: true, l: 0.35, r: 1, legs: false });
-    });
-    // you wait at the edge, book and pencil in your hands
-    const [x, y, h] = [170, 1560, 1330];
-    personS(ctx, x, y, h, { t, ...WHO.old, arms: 'none', nod: 0.16 + 0.1 * steht, bow: 0.08, l: 1, r: 0.25 });
-    B.heft(ctx, 560, 900 - 10 * steht + 4 * Math.sin(t * 1.3), 380, { rot: -0.1 });
-    B.armP(ctx, x, y, h, [[30, -740], [150, -560], [262, -508 + 3 * Math.sin(t * 1.3)]], WHO.old.look, { l: 0.9, r: 0.5, wide: 1.1 });
-    ctx.restore();
+    const T = teile32(t, s);
+    for (const teil of [T.wand, T.pfosten, T.beine, T.sie, T.du]) teil(ctx);
   },
-  /** Down to her shoe, in one go. Both pictures lie on each other at the shoe, so nothing has to open */
+  /** Down to her shoe, in one go. Both pictures lie on each other at the shoe. She is never see-through: her legs turn from the small drawing into the big one, only wall, floor and wood pass over */
   out: { k: 'fn', lead: 0.45, dur: 1.15, fn(ctx, u, before, after, t, s) {
     if (u <= 0) return before(ctx);
     if (u >= 1) return after(ctx);
     const [k, k33] = [kam32(t, s), kam33(t, s)];
     const A = [740 + 143 * k, 560 + 391 * k, 88 * k]; // the ball of that foot and the length of the shoe
-    const Z = [900, 860 + 140 * k33, 470 * k33];
+    const Z = [900, 860 + 140 * k33, SOHLE * k33];
     const [x, y, r] = entlang(q4(u), A, Z);
-    const [ga, gz] = [r / A[2], r / Z[2]];
-    nah(ctx, ga, A[0], A[1], before, x - A[0], y - A[1]);
-    const da = s2(lin(0.45, 0.58, u));
-    if (da <= 0) return undefined;
-    ctx.save(); ctx.globalAlpha *= da;
-    ctx.drawImage(B.folie((c) => nah(c, gz, Z[0], Z[1], after, x - Z[0], y - Z[1]), (c) => ohneRand(c, x - Z[0] * gz, y - Z[1] * gz, gz)), 0, 0);
-    ctx.restore();
+    const alt = (draw, dx = 0, dy = 0) => nah(ctx, r / A[2], A[0], A[1], draw, x - A[0] + dx, y - A[1] + dy);
+    const neu = (draw, dx = 0) => nah(ctx, r / Z[2], Z[0], Z[1], (c) => nah(c, k33, 900, 860, draw), x - Z[0] + dx, y - Z[1]);
+    const grund = s2(lin(0.44, 0.56, u));
+    if (grund <= 0) { alt(before); return undefined; }
+    const [T32, T33] = [teile32(t, s), teile33(t, { ...s, a: s.r('S.33'), b: s.r('S.34') })];
+    if (grund < 1) alt(T32.wand);
+    // wall, skirting and floor of the new picture: their lines start where the old ones are and glide to their place, and they always fill the frame
+    const e = s2(lin(0.5, 1, u));
+    const zeile = (von, nach) => y + r * mix(von, (nach - 1000) / SOHLE, e);
+    const [oben, leiste, boden, unten] = [Math.min(0, y - (1100 / SOHLE) * r), zeile(-63 / 88, 462), zeile(-21 / 88, 650), Math.max(H + 4, y + (180 / SOHLE) * r)];
+    const g = Math.max(0.915, r / SOHLE);
+    blass(ctx, grund, (c) => { for (const [v0, v1, y0, y1] of [[0, 562, oben, leiste], [562, 750, leiste, boden], [750, 1280, boden, unten]]) c.drawImage(B.bodenNah(), 0, v0, W + 200, v1 - v0, x - 1000 * g, y0, (W + 200) * g, y1 - y0 + 1); });
+    // the post: the same edge, the wood gets finer
+    const v = s2(lin(0.44, 0.54, u));
+    if (r < 466) alt((c) => T32.pfosten(c, 1 - grund), -0.063 * r * v, -0.043 * r * v);
+    blass(ctx, s2(lin(0.54, 0.74, u)), () => neu(T33.pfosten));
+    // she
+    const w = s2(lin(0.47, 0.86, u));
+    blass(ctx, s2(lin(0.5, 0.75, u)), () => neu((c) => T33.licht(c, w)));
+    if (u < 0.47) alt(T32.beine); else neu((c) => T33.beine(c, w));
+    if (r < 450) alt(T32.sie, -0.41 * r * w);
+    // you go out of the picture on the right, then your shoes come in there
+    if (r < 380) alt(T32.du);
+    if (u > 0.62) neu(T33.du, 620 * (1 - lin(0.62, 1, u)) ** 3);
     return undefined;
   } },
 };
 
 // ═══ S.33 · on her toes, a little ═══
 const kam33 = (t, s) => 1.02 + 0.09 * zieh(lin(s.r('S.33'), s.r('S.34'), t));
-const zehen = {
-  id: 'S.33',
-  draw(ctx, t, s) {
-    const runter = s.w('comes down');
-    const hoch = q4(lin(s.a - 0.1, s.w('toes') + 0.2, t)) * (1 - 0.55 * bk(lin(runter - 0.1, runter + 0.5, t), 1.2) - 0.45 * q4(lin(s.w('comes down') + 0.42, s.w('comes down') + 0.8, t)));
-    const zittert = hoch * (0.05 * Math.sin(t * 17) + 0.03 * Math.sin(t * 11)) * (1 - lin(runter - 0.2, runter, t));
-    const f = clamp(hoch * 0.9 + zittert);
-    nah(ctx, kam33(t, s), 900, 860, (c) => {
-      c.drawImage(B.bodenNah(), -100, -100);
-      // our post on the left, her back is against it
+const SOHLE = 470; // the length of her shoe, its ball stands at (900, 1000)
+/** Her trouser legs in S.32, measured from the ball of that shoe in lengths of the shoe: hem, knee, hip, and how thick there */
+const BEINE32 = [[[-0.7, -0.72], [-0.406, -1.43], [-0.33, -2.7], [0.28, 0.356, 0.458]], [[-0.39, -0.42], [-0.202, -1.43], [-0.33, -2.7], [0.3, 0.356, 0.458]]];
+/** S.33 in layers. w 0..1 only on the way here: 0 = her legs stand as in S.32, 1 = as in this picture */
+const teile33 = (t, s) => {
+  const runter = s.w('comes down');
+  const hoch = q4(lin(s.a - 0.1, s.w('toes') + 0.2, t)) * (1 - 0.55 * bk(lin(runter - 0.1, runter + 0.5, t), 1.2) - 0.45 * q4(lin(s.w('comes down') + 0.42, s.w('comes down') + 0.8, t)));
+  const zittert = hoch * (0.05 * Math.sin(t * 17) + 0.03 * Math.sin(t * 11)) * (1 - lin(runter - 0.2, runter, t));
+  const f = clamp(hoch * 0.9 + zittert);
+  const tief = (w) => 113 * (1 - w); // in S.32 both feet stand on one line
+  return {
+    pfosten(c) { // our post on the left, her back is against it
       form(c, [[296, 902], [330, 890], [-100, 1000], [-100, 1090]], rgba('#1f0f30', 0.4));
       pfosten(c, 150, -100, 900, 330, { tone: 'tag', side: 0, size: 'nah', l: 0.1, r: 0.95, from: 900 });
       form(c, [[-16, 900], [315, 900], [350, 925], [-16, 940]], rgba('#1f0f30', 0.35));
-      // light runs under the heels
-      for (const [x, y, w] of [[700, 950, 420], [560, 890, 360]]) { form(c, [[x - 40, y], [x + 190, y - 6], [x + 150, y + 26], [x - w - 260 * f, y + 62], [x - w - 300 * f, y + 30]], rgba('#2a1030', 0.5)); halo(c, x - 120, y - 6, 210, '#ffe6a0', 0.75 * f, { flat: 0.24 }); }
-      const hose = (x, y, w, k) => form(c, limb([[x, y], [x - 18, y - 230], [x - 40, y - 1000]], [w, w * 1.12, w * 1.3]), WHO.girl.look.coat[k ? 0 : 0], sh(x + w * 1.4, 0, x - w * 0.2, 0, '#ffcf98', k ? 0.8 : 0.4), sh(x - w * 1.5, 0, x - w * 0.3, 0, '#6a2a1c', 0.7));
+    },
+    licht(c, w = 1) { // light runs under the heels
+      for (const [x, y, b] of [[700, 950, 420], [560, 890 + tief(w), 360]]) { form(c, [[x - 40, y], [x + 190, y - 6], [x + 150, y + 26], [x - b - 260 * f, y + 62], [x - b - 300 * f, y + 30]], rgba('#2a1030', 0.5)); halo(c, x - 120, y - 6, 210, '#ffe6a0', 0.75 * f, { flat: 0.24 }); }
+    },
+    beine(c, w = 1) {
+      const hose = (x, y, b, k) => {
+        const [p, d] = [[[x, y], [x - 18, y - 230], [x - 40, y - 1000]], [b, b * 1.12, b * 1.3]];
+        const alt = BEINE32[k];
+        const [q, e] = w < 1 ? [p.map(([px, py], i) => [mix(900 + SOHLE * alt[i][0], px, w), mix(1000 + SOHLE * alt[i][1], py, w)]), d.map((dick, i) => mix(SOHLE * alt[3][i], dick, w))] : [p, d];
+        const [hx, hb] = [q[0][0], e[0]];
+        const rand = Math.max(hx + hb * 1.4, q[1][0] + e[1] * 1.15, q[2][0] + e[2] * 1.1); // the lit edge
+        const [coat, , dark] = WHO.girl.look.coat;
+        form(c, limb(q, e), k || w >= 1 ? coat : mixHex(mixHex(coat, dark, 0.62), coat, w), sh(rand, 0, hx - hb * 0.2, 0, '#ffcf98', (k ? 0.8 : 0.4) * mix(0.5, 1, w)), sh(hx - hb * 1.5, 0, hx - hb * 0.3, 0, '#6a2a1c', 0.7 * mix(0.3, 1, w)));
+      };
       // far foot in the sock
-      const kn = B.sockenfuss(c, 640, 906, 330, f, { l: 0.4, bein: [-6, -190] });
+      const kn = B.sockenfuss(c, 640, 906 + tief(w), 330, f, { l: 0.4, bein: [-6, -190] });
       hose(kn[0] - 6, kn[1] - 210, 84, 0);
       // near foot in the orange shoe
       const a = 0.55 * f;
-      const L = 470;
+      const L = SOHLE;
       const [bx, by] = [900, 1000];
       const S = (px, py) => [bx + (L / 1000) * ((px - 240) * Math.cos(a) - py * Math.sin(a)), by + (L / 1000) * ((px - 240) * Math.sin(a) + py * Math.cos(a))]; // a place on the shoe
       B.schuhKippt(c, bx, by, L, f, { colours: SCHUH.girl, l: 0.25, r: 1, swing: 0.25 * f + 0.1 * Math.sin(t * 3) });
       const ein = S(-254, -440); // the opening: her ankle goes down into it, the rim lies in front
       nur(c, (q) => { q.ellipse(...ein, 0.166 * L, 0.036 * L, 0.08 + a, 0, Math.PI); q.lineTo(...S(-520, -2600)); q.lineTo(...S(120, -2600)); q.closePath(); }, () => {
-        form(c, limb([[ein[0] + 2, ein[1] + 14], [ein[0] - 6, ein[1] - 90], [ein[0] - 14, ein[1] - 220]], [57, 58, 66]), WHO.girl.look.skin[0], sh(ein[0] + 80, 0, ein[0] - 10, 0, '#ffcf98', 0.75), sh(0, ein[1] + 20, 0, ein[1] - 50, '#2a1018', 0.7));
+        const hoehe = mix(0.15, 1, w); // under the long trouser leg of S.32 it does not show
+        form(c, limb([[ein[0] + 2, ein[1] + 14], [ein[0] - 6, ein[1] - 90 * hoehe], [ein[0] - 14, ein[1] - 220 * hoehe]], [57, 58, 66]), WHO.girl.look.skin[0], sh(ein[0] + 80, 0, ein[0] - 10, 0, '#ffcf98', 0.75), sh(0, ein[1] + 20, 0, ein[1] - 50, '#2a1018', 0.7));
       });
       hose(ein[0] - 14, ein[1] - 178, 104, 1);
-      // your shoes wait
+    },
+    du(c) { // your shoes wait
       form(c, [[1480, 1010], [2100, 990], [2100, 1060], [1300, 1070]], rgba('#2a1030', 0.4));
       schuh(c, 1800, 992, 560, { flip: true, l: 1, r: 0.4, colours: SCHUH.you });
       schuh(c, 1770, 1056, 600, { flip: true, l: 1, r: 0.4, colours: SCHUH.you, rot: 0.1 * Math.max(0, Math.sin(t * 5.5)) * lin(s.w('wait') - 0.2, s.w('wait'), t) * (1 - lin(runter - 0.1, runter + 0.1, t)) });
       form(c, limb([[1990, 900], [2010, 300], [2020, -200]], [150, 170, 180]), WHO.old.look.legs[0], sh(1820, 0, 1990, 0, '#c9b0c8', 0.5));
+    },
+  };
+};
+const zehen = {
+  id: 'S.33',
+  draw(ctx, t, s) {
+    const T = teile33(t, s);
+    nah(ctx, kam33(t, s), 900, 860, (c) => {
+      c.drawImage(B.bodenNah(), -100, -100);
+      for (const teil of [T.pfosten, T.licht, T.beine, T.du]) teil(c);
     });
   },
   out: kante({ line: (e) => { const y = mix(H + 270, -330, e); return [[-200, y], [W + 200, y - 60]]; }, over: false, slideA: [0, 90], slideB: [0, -120], lead: 0.6, dur: 0.95, ease: (u) => u ** 1.25, edge: (c, pts) => { const y = (pts[0][1] + pts[1][1]) / 2; B.heft(c, 930, y, 2300, { rot: -0.026, zettelchen: 0 }); } }), // you lift the book past the lens, it comes down on her head
@@ -963,6 +1026,7 @@ const wald = {
     ebene(1.7, (c) => {
       const hoch = B.waldpfosten(c, vx, vy, vk, { nr: 5, striche: 5, neu: strichU(1), seite: -1 });
       kindDazu(c, vx, vy, vk, 3, ['lila', 1], hoch, false);
+      scaled(c, vx + 0.235 * vk, vy + 0.05 * vk, (hoch * vk) / 1000, (q) => form(q, (p) => blob(p, [[-64, -890], [-10, -906], [36, -904], [32, -846], [20, -786], [0, -738], [-34, -722], [-78, -738], [-96, -810]]), KINDER.lila.look.hair)); // so close, a bare ear would look like an eye: her hair covers it
       buchOrt = [vx + 0.205 * vk - 204 * v, vy + 0.05 * vk - hoch * vk * 0.985 + 130 * sinkt * 2.1];
     });
     // two hands take the book off her head, open it in front of us, and the film runs in it

@@ -1136,6 +1136,8 @@ export function einBrett(ctx, t, s, { altes = true, statt = null } = {}) {
   const [a, da] = [s.r('4.07'), wann(s, 'modest')];
   wasserOben(ctx);
   lichtnetz(ctx, t, { a: 0.4, n: 22, seed: 14, size: 110 });
+  // rings run over the water when the board lands. The water lies under joists, board and hand
+  for (let i = 0; i < 3; i += 1) { const u = lin(da + i * 0.1, da + 0.9 + i * 0.1, t); if (u > 0 && u < 1) for (const bx of [490, 1430]) form(ctx, (c) => { c.ellipse(bx, 620, 70 + 200 * u, 30 + 90 * u, 0, 0, 6.2832); c.moveTo(bx + 64 + 198 * u, 620); c.ellipse(bx, 620, 64 + 198 * u, 26 + 88 * u, 0, 0, 6.2832, true); }, rgba('#eafff4', 0.5 * (1 - u))); }
   einmal(ctx, 'balken', 380, -60, 1160, 1240, (c) => { // two joists under it
     for (const x of [450, 1390]) { form(c, poly(x + 26, -60, 80, 1240), rgba('#081a3c', 0.45)); c.drawImage(holz('s4 balken', 80, 1240, { tone: 'nacht', knots: [[0.5, 0.7, 0.8]] }), x, -60); form(c, poly(x, -60, 80, 1240), null, sh(x - 4, 0, x + 40, 0, '#ffe0b0', 0.5)); }
   });
@@ -1156,7 +1158,6 @@ export function einBrett(ctx, t, s, { altes = true, statt = null } = {}) {
   brett(ctx, q, { seed: 4, thick: 12 * (1 - flip), tone: ['#f0c684', '#fffbe0', '#9a6238'], naegel: false });
   const off = q4(lin(da + 0.12, da + 0.8, t));
   if (off < 1) handBild(ctx, 's4 legt 2', x + 474 + 40 * off, y + 52 + 1150 * off, 540, { pose: POSE.pat, yaw: 172, roll: -14, look: WHO.engineer.look, l: 0.9, r: 0.3, top: 0.7, arm: [1.0, 3.4] });
-  for (let i = 0; i < 3; i += 1) { const u = lin(da + i * 0.1, da + 0.9 + i * 0.1, t); if (u > 0 && u < 1) for (const bx of [490, 1430]) form(ctx, (c) => { c.ellipse(bx, 620, 70 + 200 * u, 30 + 90 * u, 0, 0, 6.2832); c.moveTo(bx + 64 + 198 * u, 620); c.ellipse(bx, 620, 64 + 198 * u, 26 + 88 * u, 0, 0, 6.2832, true); }, rgba('#eafff4', 0.5 * (1 - u))); }
 }
 /** Way 4.06 → 4.07: all boards fall away, the camera tips down, the last one stays */
 export const einesBleibt = { k: 'fn', lead: 0.6, dur: 1.25, fn(ctx, u, before, after, t, s) {

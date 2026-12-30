@@ -41,16 +41,25 @@ def cloth_sweeps(rng):
     return hall(rng, layers((0, 0, put(fabric(rng, .46, .16, 1.8, .4), (.6, -.4))), (-8, 0, put(gust(rng, .42, .16, 110, 480, .2), (.5, -.4)))), 'street', 1)
 
 
-def cloud_off_the_hook(rng):
-    """You take the cloud IT WAS FINE off its hook: the hook rings, soft wool goes up past your face."""
-    hook = layers((0, 0, strike(rng, 'brass', 1500, .0007, .08, -8)), (-4, .001, strike(rng, 'board', 420, .002, .9, -13)))
-    return hall(rng, layers((0, 0, put(hook, -.15)), (-3, .07, put(fabric(rng, .38, .16, 1.5, .05), 0)), (-6, .07, put(gust(rng, .38, .17, 150, 520, .1), 0))), 'small room', 2)
+def into_the_cloud(rng):
+    """You hold up the corner of the cloud IT WAS FINE; the ceiling is cloud too and comes down over the picture, soft wool all round."""
+    return hall(rng, layers((0, 0, put(fabric(rng, .44, .24, 1.6, .15), (.2, -.1))), (-3, 0, put(gust(rng, .44, .26, 170, 760, .3), 0))), 'small room', 1)
 
 
-def great_switch(rng):
-    """You hang on the switch as large as you are and push it up."""
-    clack = layers((0, 0, strike(rng, 'plastic', 210, .002, 1.4, -7)), (-1, .0012, strike(rng, 'box', 130, .004, 1.1, -15)), (-4, .045, strike(rng, 'latch', 820, .0007, .8, -8)))
-    return hall(rng, layers((0, 0, put(clack, .0)), (-14, .06, put(buzz(rng, size(.25), 100, 700, 1.3, -20) * fade(size(.25), .09, .01), 0))), 'valley', 0)
+def chain_runs_back(rng):
+    """The lamp that lit the whole world is out. The pull chain lets go: its catch snaps, the brass beads run back, the great shade answers."""
+    n = size(.30)
+    catch = layers((0, 0, strike(rng, 'latch', 980, .0007, .9, -7)), (-3, .001, strike(rng, 'box', 210, .003, .9, -13)), (-4, .018, strike(rng, 'latch', 1240, .0006, .7, -8)))
+    beads = chain(rng, .30, lambda k: 95 * fade(k, .13, .01) + 4, 2500, 1.0, -14)[:n + size(.12)]
+    shade = strike(rng, 'steel', 340, .003, .05, -16)
+    return hall(rng, layers((0, 0, put(catch, .05)), (1, .02, put(beads, (.05, -.1))), (-7, .004, put(shade, .1))), 'valley', 1)
+
+
+def empty_spoon(rng):
+    """You still hang on the chain, it ticks; below, the empty spoons stand in the dark, the nearest one catches a light and rings."""
+    beads = chain(rng, .16, 40, 2700, 1.0, -16)
+    spoon = layers((0, 0, strike(rng, 'coin', 1130, .0009, 1.5, -12)), (-5, .0005, strike(rng, 'latch', 640, .0015, .9, -12)))
+    return hall(rng, layers((-12, 0, put(beads, -.1)), (0, .13, put(spoon, .05))), 'big hall', 1)
 
 
 def net_under_water(rng):
@@ -61,11 +70,11 @@ def net_under_water(rng):
 
 
 def land_is_lifted(rng):
-    """The light lifts the woven land by its edge like a carpet."""
-    n = size(.42)
-    v = line(n, (0, 0), (.20, .7), (.34, 1), (.42, 0))
+    """The light flips the carpet up by its edge, all of it in one pull, and the carpet is the land."""
+    n = size(.36)
+    v = line(n, (0, 0), (.13, 1), (.24, .45), (.36, 0))
     weave = through(slips(rng, n, 90 + 160 * v, .4, .6) * v, body(rng, 'carton', 210, .9))[:n]
-    return hall(rng, layers((0, 0, put(fabric(rng, .42, .28, 2.2, .7), (.3, -.1))), (-3, 0, put(weave, (.2, -.1))), (-8, 0, put(gust(rng, .42, .3, 120, 500, .2), 0))), 'big hall', -1)
+    return hall(rng, layers((0, 0, put(fabric(rng, .36, .14, 2.2, .7), (.4, 0))), (-3, 0, put(weave, (.3, 0))), (-6, 0, put(gust(rng, .36, .15, 130, 620, .3), 0))), 'big hall', -1)
 
 
 def strich_across_the_land(rng):

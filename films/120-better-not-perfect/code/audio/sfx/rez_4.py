@@ -13,10 +13,14 @@ def fish_dives(rng):
     return hall(rng, layers((-8, 0, lapping(rng, .22, 9)), (0, .15, splash(rng, 1.0, .7, .30))), 'open', 2)
 
 
-def stripes_lift(rng):
-    """The white stripes of the crossing lift off the road and are boards."""
-    hit = lambda r, u: layers((0, 0, strike(r, 'board', r.uniform(230, 360), .002, .9, -10)), (-6, .002, strike(r, 'timber', r.uniform(140, 200), .003, .8, -14)))
-    return hall(rng, layers((0, 0, scatter(rng, .13, 5, hit, 1, .7, 2)), (-7, 0, put(gust(rng, .20, .10, 220, 1100, .6), 0))), 'street', 1)
+def bus_waits(rng):
+    """The otter holds up its paw and the bus waits: its brake lets the air go, the engine turns over slowly, small claws hurry across the road."""
+    n = size(.46)
+    air = noise(rng, n, 3300 - 1300 * np.arange(n) / n, .9, .8, 512) * line(n, (0, 0), (.012, 1), (.09, .75), (.24, .22), (.46, 0)) * restless(rng, n, 80, 2)
+    valve = strike(rng, 'latch', 760, .0012, .8, -9)
+    engine = through(slips(rng, n, 24, .06, .3) * line(n, (0, 0), (.05, 1), (.36, 1), (.46, 0)), layers((0, 0, body(rng, 'steel', 95, .12)), (-4, 0, body(rng, 'box', 130, .8))))[:n]
+    claws = scatter(rng, .36, 11, lambda r, u: strike(r, 'stone', r.uniform(900, 1700), .0009, .5, -8), 1, .7, 2)
+    return hall(rng, layers((0, 0, put(air, -.1)), (-3, 0, put(valve, -.1)), (-4, 0, put(engine, -.1)), (-9, .05, claws)), 'street', 1)
 
 
 def jetty_comes_apart(rng):
@@ -54,6 +58,13 @@ def note_and_pin(rng):
     return hall(rng, layers((-3, 0, put(sheet(rng, .19, .08, .8, .7, -10), 0)), (0, .13, put(pin, 0))), 'small room', 2)
 
 
+def pin_becomes_nail(rng):
+    """The brass pin jumps out of its note and falls past the edge of the table, growing as it turns: it will be the nail."""
+    out = layers((0, 0, strike(rng, 'board', 560, .0012, .8, -8)), (-3, .0006, strike(rng, 'brass', 2300, .0004, .05, -8)))
+    turn = lambda p, c: layers((0, 0, strike(rng, 'iron', p, c, .10, -9)), (-4, .0005, strike(rng, 'latch', 1.9 * p, .0005, .5, -9)))
+    return hall(rng, layers((0, 0, put(out, 0)), (-3, .16, put(turn(1050, .0006), .15)), (-1, .29, put(turn(740, .0009), .25)), (-9, .05, put(gust(rng, .34, .24, 260, 1300, .5), .15))), 'small room', 2)
+
+
 def lace_off_the_nail(rng):
     """The lace is tight round the nail, creaks, slips off and whips back."""
     tight = creak(rng, .24, 'reed', 520, ((0, 50), (.8, 130), (1, 150)))
@@ -61,9 +72,11 @@ def lace_off_the_nail(rng):
     return hall(rng, layers((-4, 0, put(tight, (.0, .2))), (0, .27, put(twang, (.4, -.4)))), 'open', 2)
 
 
-def steps_on_planks(rng):
-    """You walk on the boards that lie there so far: one shoe, one sock, water below."""
-    return hall(rng, layers((0, .0, put(step(rng, 'hollow', 1, .8), -.08)), (-7, .26, put(strike(rng, 'box', 125, .012, 1, -22), .06)), (-13, 0, lapping(rng, .36, 7))), 'open', 1)
+def lifted_off_the_planks(rng):
+    """You stand on the boards that lie there so far; the eye goes straight up, the water stays behind, the day shrinks to a spot of light."""
+    n = size(.24)
+    water = shape(lapping(rng, .24, 9), (500, 0), (4000, -6)) * fade(n, .11, .01)[:, None]
+    return hall(rng, layers((-6, 0, water), (0, 0, put(gust(rng, .52, .24, 210, 1500, .55), (0, .1))), (-8, .02, put(creak(rng, .18, 'timber', 210, ((0, 40), (1, 24))), -.05))), 'valley', 0)
 
 
 def strich_centuries(rng):
@@ -89,11 +102,12 @@ def match_burnt_out(rng):
     return hall(rng, layers((0, 0, put(glow, -.45)), (-3, 0, put(hiss, -.45)), (-9, 0, put(noise(rng, n, 420, .9, 1, 2048) * fade(n, .12, .02), -.45))), 'open', 2)
 
 
-def bar_unlocks(rng):
-    """The brass bar under the window DECIDED ONCE runs out of its lock, a last bolt falls."""
-    slide = drag(rng, .13, .06, 'latch', 620, 1500, 2700)
-    clack = layers((0, 0, strike(rng, 'brass', 980, .0008, .06, -7)), (-1, .001, strike(rng, 'iron', 330, .002, .12, -13)))
-    return hall(rng, layers((-4, 0, put(slide, (.2, 0))), (0, .115, put(clack, 0))), 'valley', -1)
+def bar_swings_open(rng):
+    """The steel bar across the two halves, long as a street, jumps out of its catch, swings over on its pivot and falls against the wall."""
+    catch = layers((0, 0, strike(rng, 'latch', 620, .0011, .9, -8)), (-4, .001, strike(rng, 'iron', 480, .0015, .10, -11)))
+    pivot = creak(rng, .28, 'iron', 260, ((0, 45), (.6, 95), (1, 60)), breath=-12)
+    falls = layers((0, 0, strike(rng, 'iron', 165, .0026, .22, -10)), (-2, .001, strike(rng, 'stone', 150, .004, 1.3, -14)), (-5, .055, strike(rng, 'iron', 190, .002, .15, -11)))
+    return hall(rng, layers((-4, 0, put(catch, .25)), (-6, .03, put(pivot, (.2, -.2))), (-9, .03, put(gust(rng, .30, .20, 150, 800, .3), (.2, -.2))), (0, .305, put(falls, -.25))), 'valley', -1)
 
 
 def intercom_lights_up(rng):
