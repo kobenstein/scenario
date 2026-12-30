@@ -86,14 +86,14 @@ In `pictures.tsv` steht nach dem Zeichen ⇐ das Ding, das sich verwandelt. Fehl
 | von | nach | was sich verwandelt |
 |---|---|---|
 | H.02 | H.03 | die zwei Stoffbahnen schrumpfen: die linke wird der einzige Schattenstreif, die rechte das dunkle Eckhaus, der Spalt wird der Tag |
-| H.03 | H.04 | der Schattenstreif klappt auf und ist das dunkle Zimmer, wo der Hund lag, liegt ein Mensch |
-| H.04 | H.05 | im selben Bild: der Lichtstreif auf dem Bett reißt als Trockenerde auf |
+| H.03 | H.04 | der Schattenstreif klappt auf und ist das dunkle Zimmer von der Bettkante aus: wo der Hund lag, liegt groß ein Kopf mit nassem Tuch |
+| H.04 | H.05 | im selben Bild: der Lichtstreif auf dem Laken, inzwischen bernsteinfarben, reißt als Trockenerde auf und wächst nach allen Seiten |
 | H.05 | H.06 | die Trockenerde kippt nach hinten und wird der Ackerboden |
-| H.06 | H.07 | der Hügel wölbt sich zum runden Tisch, der Zug zerstreut sich zu den Lichtpunkten der Karte, die Sonne wird der erste Glutpunkt |
-| H.07 | H.08 | im selben Bild: aus den zwei Glutpunkten läuft der Brand um den Äquator |
+| H.06 | H.07 | der Hügel wächst zum gestickten Kartentuch dicht vor uns, der Zug zerstreut sich zu seinen Stichen, die Sonne brennt sich als erste Glutstelle in den Sudan |
+| H.07 | H.08 | im selben Bild: aus den Glutstellen Mali und Sudan läuft der Brand los, die Kamera zieht zurück, bis der ganze runde Tisch zu sehen ist, dann erst kommst du von links dazu |
 | H.08 | H.09 | im selben Bild: der Brandrand hebt sich als drei Ringe ab, aus Glut wird Cyan, aus den Ringen werden die Scheiben |
 | H.09 | H.10 | die Tischplatte wird die Öffnung des Topfs, die hängende Decke sein goldener Bauch |
-| H.10 | H.11 | im selben Bild: die drei Wellen im Papier stellen sich als Wandschirme auf |
+| H.10 | H.11 | im selben Bild: drei Faltlinien laufen durch das Papier, daran stellen sich die Wandschirme auf |
 | H.11 | H.12 | das ganze Bild faltet sich wie ein Wandschirm zur Seite, dahinter das All |
 | H.12 | H.13 | Rahmen und Griff fallen, das Glas des Spiegels wird der Leuchtkreis |
 | H.13 | H.14 | die Linien der Pläne werden die Rohre an der Wand, der Leuchtkreis schrumpft zum goldenen Tropfen |

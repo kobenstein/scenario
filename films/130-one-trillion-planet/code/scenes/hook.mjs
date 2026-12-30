@@ -1,11 +1,11 @@
 // Film #130, Hook. H.01 bis H.15: Hitze tötet leise, dann wird es größer, dann drei Rivalen, ein Topf und eine Chance von zehn.
 import {
-  at, c3i, clamp, form, glide, H, layer, lin, mix, morph, orb, P, q4, resample, rgba, s2, sh, W, xo, scaled, type, widthOf, words, bk, halo, kf, LOOK, mixHex, personF, personS, STRIDE, osc, flatLook,
+  at, c3i, clamp, form, glide, H, layer, lin, mix, morph, orb, P, q4, resample, rgba, s2, sh, W, xo, scaled, type, widthOf, words, bk, halo, kf, LOOK, mixHex, personF, personS, STRIDE, osc, flatLook, zoomTo,
 } from '../../../../bausatz/index.mjs';
 import { goldTropfen, LETZTER, maschine, topf, topfRand, zehnHaehne, zeilen } from '../lib/zeichen.mjs';
 import { UMSCHLAG, umschlaege, umschlag } from '../lib/naht.mjs';
 import {
-  AEQUATOR, amRad, aufTisch, bettVonOben, BOGEN, boegen, ECKHAUS, fries, grund, hallenraum, handspiegel, HEISS, HUND, hund, innerhalb, landpunkte, LEUCHTE, leuchttisch, lichtschrift, NISCHEN, papierboden, papiererde, papierwelle, planlinien, planstriche, rohrZiel, SONNE, SPALT_X, SPIEGEL, spiegelglas, staub, STREIF, strasse, tisch, tischraum, tischUmriss, voll, wanderer, wandschirm, wandschrift, weltall, zimmer, zug, zwischenbild,
+  AEQUATOR, amRad, aufTisch, bettkante, boegen, ECKHAUS, etikett, faltlinie, fries, grund, hallenraum, handspiegel, HEISS, HUND, hund, innerhalb, LEUCHTE, leuchttisch, lichtschrift, NISCHEN, papierboden, papiererde, planlinien, planstriche, rohrZiel, SONNE, SPALT_X, SPIEGEL, spiegelglas, staub, stiche, stossfunken, STREIF, strasse, tisch, tischraum, voll, wanderer, wandschirm, wandschrift, weltall, zimmer, zug, zwischenbild,
 } from '../lib/hook_teile.mjs';
 
 /** Fahrt innerhalb eines Bildes: 0..1 von a bis b, sanft an beiden Enden */
@@ -27,18 +27,24 @@ export default (T) => {
   const zimmerCam = (t, s) => {
     const nah = fahrt(t, s.r(R('For most of them')) - 0.75, s.w('researchers say') + 0.25);
     // Atmender Halt davor und danach: ganz leise weiter hinein
-    return { nah, x: mix(8, 64, nah) + 6 * lin(0, 6, t), y: mix(6, -206, nah), z: mix(1.0, 2.24, nah) + 0.02 * lin(0, 6, t) + 0.05 * s2(lin(7, 10.8, t)) };
+    return { nah, x: mix(-42, 50, nah) + 82 * lin(0, 6, t) * (1 - 0.93 * nah), y: mix(6, -206, nah), z: mix(1.0 + 0.17 * lin(0, 6, t), 2.26, nah) + 0.13 * lin(7, 10.8, t) };
   };
   const zimmerBild = (ctx, t, s) => {
     const [fuenfzig, tausend] = [s.w('fifty'), s.we('thousand')];
     const cam = zimmerCam(t, s);
     const { nah } = cam;
     const heiss = s2(lin(s.r(R('For most of them')), s.we('climate change'), t));
+    const [hitze, tot] = [s.w('heat killed'), s.w('killed')];
     const [klima, wandel] = [s.w('climate'), s.w('change', 0)];
     zimmer(ctx, t, cam, {
       glut: 0.44 + 0.08 * at(t, fuenfzig, 1.2, s2) + 0.36 * heiss,
       stufen: s2(lin(klima - 0.95, s.we('climate change'), t)),
       spalt: 15 + 5 * at(t, fuenfzig, 1.6, s2) + 12 * heiss,
+      // „Last summer“ ein Luftzug hebt die rechte Bahn, der Streif wandert vom Knie zur Hüfte · „heat“ das Laken geht zu den Füßen · „killed“ der Arm sinkt, dann ist alles still
+      luft: Math.sin(Math.PI * lin(0.2, 2.5, t) ** 0.72) ** 1.3,
+      wandert: 1 - s2(lin(0.2, 1.45, t)),
+      schub: s2(lin(hitze - 0.12, hitze + 0.72, t)),
+      sinkt: s2(lin(tot + 0.02, tot + 0.95, t)) + 0.035 * Math.sin(5 * (t - tot - 0.95)) * Math.exp(-2.6 * (t - tot - 0.95)) * (t > tot + 0.95 ? 1 : 0),
       auf: (c, _, nur) => {
         const da = 1 - s2(lin(0.1, 0.62, nah));
         if (da > 0) {
@@ -56,15 +62,22 @@ export default (T) => {
   };
 
   // ── H.03 ──
-  const strassenCam = (t, s) => ({ x: mix(-16, 22, lin(s.a - 0.6, s.b + 0.6, t)), y: 4, z: mix(1.015, 1.06, lin(s.a - 0.6, s.b + 0.6, t)) });
+  const strassenCam = (t, s) => ({ x: mix(-52, 24, lin(s.a - 0.6, s.b + 0.6, t)), y: 4, z: mix(1.0, 1.066, lin(s.a - 0.6, s.b + 0.6, t)) });
   const strassenBild = (ctx, t, s, ohne) => strasse(ctx, t, strassenCam(t, s), { ohne });
 
   // ── H.04, H.05 ──
   const bettBild = (ctx, t, s) => {
     const warm = s2(lin(s.w("won't cool") - 0.25, s.we('cool down') + 0.1, t));
     const erde = lin(s.w('heat is only') - 0.1, s.we('only the start') + 0.15, t);
-    const cam = { x: mix(-18, 26, lin(s.a - 0.5, s.b, t)), y: mix(-10, 12, lin(s.a - 0.5, s.b, t)), z: mix(1.02, 1.085, lin(s.a - 0.5, s.b, t)) };
-    bettVonOben(ctx, t, cam, { warm, erde });
+    const cam = { x: mix(-66, 84, lin(s.a - 0.5, s.b, t)), y: mix(-8, 14, lin(s.a - 0.5, s.b, t)), z: mix(1.03, 1.2, lin(s.a - 0.5, s.b, t)) };
+    const zu = s.w('curtains');
+    bettkante(ctx, t, cam, {
+      warm,
+      erde,
+      dreh: kf(t, [[zu - 0.7, -0.95], [zu + 0.55, 0.92, s2], [zu + 1.5, 1.0, s2], [zu + 3.3, -0.5, s2]]), // auf „curtains closed“ dreht er sich zum Kopf
+      wind: s2(lin(zu + 0.2, zu + 0.6, t)) * (1 - 0.8 * s2(lin(zu + 1.9, zu + 2.7, t))),
+      tropfen: t - s.w('night'),
+    });
   };
 
   // ── H.06 ──
@@ -91,7 +104,18 @@ export default (T) => {
   const lage = (naeher, tief) => ({ // von schräg oben, bei den drei Rivalen sinkt die Kamera auf Tischhöhe
     cx: 960, cy: mix(mix(492, 480, naeher), 826, tief), rx: mix(mix(826, 912, naeher), 1030, tief), k: mix(mix(0.49, 0.56, naeher), 0.135, tief), fall: mix(230, 330, tief), tief,
   });
-  const tischLage = (t, s) => lage(lin(s.a + 0.95, s.w('So I took') + 0.3, t) ** 1.25, q4(lin(s.w('So I took') - 0.35, s.w('three rivals') + 0.55, t)));
+  const ganzerTisch = (t, s) => lage(lin(s.a + 0.95, s.w('So I took') + 0.3, t) ** 1.25, q4(lin(s.w('So I took') - 0.35, s.w('three rivals') + 0.55, t)));
+  /** Erst dicht über Nordafrika, auf „places“ von Mali hinüber zum Sudan, auf „On today's path“ hoch und zurück, bis der ganze Tisch da ist */
+  const tischLage = (t, s) => {
+    const fern = ganzerTisch(t, s);
+    const u = q4(lin(s.w('On today') - 0.06, s.w('end of the century') + 0.42, t));
+    if (u >= 1) return fern;
+    const [px, py, rx] = glide(t, [[s.a - 0.5, [-0.066, 0.412, 3060]], [s.w('places') - 0.2, [-0.036, 0.418, 3220]], [s.w('dangerously hot') + 0.75, [0.086, 0.43, 3600]], [s.w('On today') + 0.6, [0.096, 0.432, 3680]]]);
+    const k = 0.84;
+    const waag = zoomTo({ s: rx, x: 960 - px * rx, y: 0 }, { s: fern.rx, x: fern.cx, y: 0 }, u);
+    const senk = zoomTo({ s: rx * k, x: 0, y: 560 - py * rx * k }, { s: fern.rx * fern.k, x: 0, y: fern.cy }, u);
+    return { ...fern, cx: waag.x, cy: senk.y, rx: waag.s, k: senk.s / waag.s, fall: (fern.fall * waag.s) / fern.rx };
+  };
   const ringmitte = (v) => [v.cx, v.cy];
   const RIVALEN = [
     { wer: 'claude', x: 410, y: 356, r: 216, wort: 'Claude', knall: -1 },
@@ -108,8 +132,10 @@ export default (T) => {
       const u = t - stoss;
       const ruck = u > 0 ? 34 * Math.exp(-3.4 * u) * Math.sin(9 * u) : 0;
       const an = s2(lin(s.w(m.wort) - 0.12, s.w(m.wort) + 0.32, t));
+      const puls = u > 0 ? lin(0, 0.08, u) * Math.exp(-2.6 * u) * lin(1.9, 1.2, u) : 0; // der Stoß lässt alle kurz aufleuchten
+      const weit = lin(s.w('compete') + 0.6, s.we('ChatGPT') + 0.8, t); // danach rücken sie weiter voneinander ab und kommen uns näher
       return {
-        ...m, auf, an, x: mix(960, m.x - m.knall * 135 * eng + m.knall * ruck, auf), y: m.y + 7 * Math.sin(t * 0.9 + i * 2) + 14 * eng * (i === 1 ? -1 : 1), r: m.r * (1 + 0.05 * at(t, s.w(m.wort), 0.5, (z) => Math.sin(Math.PI * z))),
+        ...m, auf, an, puls, x: mix(960, m.x - m.knall * 135 * eng + m.knall * (ruck + 52 * weit), auf), y: m.y + 7 * Math.sin(t * 0.9 + i * 2) + 14 * eng * (i === 1 ? -1 : 1) - 12 * weit, r: m.r * (1 + 0.08 * weit) * (1 + 0.05 * at(t, s.w(m.wort), 0.5, (z) => Math.sin(Math.PI * z))),
       };
     });
   };
@@ -122,28 +148,15 @@ export default (T) => {
     tisch(ctx, t, {
       ...v,
       licht: mix(1, 0.34, s2(lin(1.2, 3.6, phi))),
-      punkte: [at(t, wenig + 0.15, 0.7), 1].map((u) => u * punkte * (1 - s2(lin(0.1, 0.7, phi)))),
+      punkte: [at(t, wenig + 0.3, 0.8), 1].map((u) => u * punkte * (1 - s2(lin(0.35, 1.1, phi)))),
       phi,
       glut: (0.86 + 0.14 * at(t, zwei, 0.6, s2)) * (1 - 0.92 * weg),
     });
-    const stil = { font: 'sans', weight: 600, sp: 7, color: P.g1 };
-    // „very few“: zwei Glutpunkte, ein Schild mit Strich
-    const heute = at(t, wenig + 0.25, 0.6, s2) * (1 - s2(lin(0.05, 0.6, phi)));
+    // „dangerously hot“: ein angenähtes Etikett neben der Stelle im Sudan, ihr Licht fällt darauf
+    const heute = s2(lin(s.w('average day') - 0.05, s.w('average day') + 0.55, t)) * (1 - s2(lin(s.w('On today') + 0.02, s.w('On today') + 0.4, t)));
     if (heute > 0) {
-      const [px, py] = aufTisch(33, 15.5);
-      const [x, y] = [v.cx + px * v.rx, v.cy + py * v.rx * v.k];
-      ctx.save();
-      ctx.globalAlpha *= heute;
-      ctx.strokeStyle = P.g1;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(x + 24, y);
-      ctx.lineTo(x + 24 + 130 * heute, y + 40 * heute);
-      ctx.lineTo(x + 24 + 196 * heute, y + 40 * heute);
-      ctx.stroke();
-      ctx.restore();
-      type(ctx, 'TODAY', x + 236, y + 50, { size: 58, a: heute });
-      type(ctx, 'DANGEROUSLY HOT ON AVERAGE', x + 238, y + 88, { ...stil, size: 26, sp: 3, a: s2(lin(s.w('average day'), s.w('dangerously hot') + 0.2, t)) * heute });
+      const [px, py] = aufTisch(...HEISS[1]);
+      etikett(ctx, v.cx + px * v.rx, v.cy + py * v.rx * v.k, v.rx / 3640, { auf: heute, zeile: s2(lin(s.w('dangerously hot') - 0.1, s.w('dangerously hot') + 0.45, t)) });
     }
     // „two billion“: groß im Ring
     const zahlWeg = 1 - s2(lin(s.w('So I took') - 0.15, s.w('So I took') + 0.35, t));
@@ -158,21 +171,35 @@ export default (T) => {
       }
     }
     if (scheiben && weg > 0) rivalenBild(ctx, t, s, v, weg);
-    if (menschen) staub(ctx, t, 960, 420, 1000, 460, { n: 60, farbe: '#c9d6ff', a: 0.42 });
-    if (menschen) {
-      du(ctx, t, { x: mix(240, 158, v.tief), y: mix(872, 1210, v.tief), h: mix(240, 560, v.tief), nod: 0.25 + 0.3 * v.tief });
+    if (menschen && t > s.w('On today')) {
+      staub(ctx, t, 960, 420, 1000, 460, { n: 60, farbe: '#c9d6ff', a: 0.42 * s2(lin(s.w('On today') + 0.8, s.w('end of the century') + 0.6, t)) });
+      // Du kommst von links an den Tisch: von vorn unten auf ihn zu, auf hellem Boden
+      const an = s2(lin(s.w("today's path") + 0.35, s.w('end of the century') + 1.0, t));
+      const steht = s2(lin(0.8, 1, an));
+      const h = mix(mix(400, 268, an), 560, v.tief);
+      du(ctx, t, { x: mix(mix(-190, 104, an), 158, v.tief), y: mix(mix(1130, 968, an), 1210, v.tief), h, ph: an * 2.1, amp: (1 - steht) * lin(0, 0.05, an), nod: 0.25 + 0.3 * v.tief, boden: (1 - v.tief) * lin(0.1, 0.6, an) });
     }
   };
   /** Du, von hinten, am Tischrand */
-  const du = (ctx, t, { x, y, h, ph = 0, amp = 0, nod = 0.25, schein = 1 }) => {
-    halo(ctx, x, y - 4, h * 0.62, '#5a70d0', 0.42 * schein, { flat: 0.3 });
+  const du = (ctx, t, { x, y, h, ph = 0, amp = 0, nod = 0.25, schein = 1, boden = 0 }) => {
+    if (boden > 0) { // heller Bodenfleck, davor lesen sich beide Beine; der Schatten fällt vom Tisch weg nach links vorn
+      halo(ctx, x + 6, y - 6, h * 0.95, '#7f95ea', 0.6 * boden * schein, { flat: 0.3 });
+      halo(ctx, x + 4, y - h * 0.16, h * 0.42, '#7c92ea', 0.42 * boden * schein);
+      ctx.save();
+      ctx.globalAlpha *= 0.62 * boden * schein;
+      ctx.translate(x, y);
+      ctx.transform(1, 0, 0.75, -0.26, 0, 0);
+      personF(ctx, 0, 0, h, { t, back: 1, look: flatLook('#0a1040'), ph, amp });
+      ctx.restore();
+    }
+    halo(ctx, x, y - 4, h * 0.62, '#5a70d0', 0.42 * schein * (1 - boden), { flat: 0.3 });
     personF(ctx, x, y, h, { t, back: 1, look: LOOK.yellow, l: 0.35, r: 1, lean: 5 * Math.sin(t * 0.7), nod, ph, amp });
   };
   const rivalenBild = (ctx, t, s, v, weg) => {
     const alle = rivalen(t, s);
     // Glanz auf dem Tuch
     for (const m of alle) {
-      halo(ctx, m.x, v.cy + 6, 330, P.c2, 0.5 * m.auf * mix(0.35, 1, m.an), { flat: v.k * 1.25 });
+      halo(ctx, m.x, v.cy + 6, 330, P.c2, 0.5 * m.auf * mix(0.4, 1, Math.max(m.an, 0.8 * m.puls)), { flat: v.k * 1.25 });
     }
     for (const m of alle) {
       // Der Brandring hebt sich ab: aus der flachen Ellipse wird ein aufrechter Ring, aus Glut wird Cyan
@@ -200,13 +227,14 @@ export default (T) => {
         const [bx, by] = [mix(AEQUATOR * v.rx, m.r, m.auf) / m.r, mix(AEQUATOR * v.rx * v.k, m.r, m.auf) / m.r];
         ctx.translate(mix(cx, m.x, m.auf), mix(cy, m.y, m.auf));
         ctx.scale(bx, by);
-        maschine(ctx, m.wer, 0, 0, m.r, { t, on: mix(0.16, 1, m.an), name: false });
+        maschine(ctx, m.wer, 0, 0, m.r, { t, on: mix(mix(0.3, 0.86, m.puls), 1, m.an), name: false });
         ctx.restore();
       }
       const wo = s.w(m.wort);
       const liste = { claude: [{ w: 'CLAUDE', t: wo }], gemini: [{ w: 'GEMINI', t: wo }], astra: [{ w: 'GPT', t: wo }, { w: 'ASTRA', t: s.w('Astra') }] }[m.wer];
       words(ctx, t, liste, m.x, 640, { size: 60, align: 'center', sp: 3 });
     }
+    stossfunken(ctx, t, t - s.w('compete'), alle, v.cy + 6, v.k);
     type(ctx, 'FROM THE MAKERS OF CHATGPT', 1510, 682, { size: 26, align: 'center', font: 'sans', weight: 600, sp: 2, color: P.c1, a: s2(lin(s.w('from the makers') - 0.05, s.w('makers') + 0.35, t)) });
   };
 
@@ -215,7 +243,7 @@ export default (T) => {
   const topfX = (t, s) => mix(545, 690, s2(lin(s.a - 0.5, s.we('a year') + 0.1, t)));
   const topfCam = (t, s) => { // erst der ganze Topf, dann hinüber zu den drei Nischen
     const u = q4(lin(s.w('First') - 0.42, s.w('each planned') + 0.45, t));
-    return { x: mix(mix(-14, 22, lin(s.a, s.w('First'), t)), 585, u), y: mix(0, -92, u), z: mix(mix(1, 1.035, lin(s.a, s.w('First'), t)), 1.96, u) + 0.02 * u * lin(s.w('First'), s.b, t), u };
+    return { x: mix(mix(-12, 25, lin(s.a - 0.5, s.w('First'), t)), 556, u), y: mix(0, -92, u), z: mix(mix(1, 1.065, lin(s.a - 0.5, s.w('First'), t)), 1.96, u) + 0.02 * u * lin(s.w('First'), s.b, t), u };
   };
   const topfBild = (ctx, t, s, { topfDa = true, scheiben = true, duDa = true, papierDa = 1 } = {}) => {
     const cam = topfCam(t, s);
@@ -225,13 +253,14 @@ export default (T) => {
     layer(ctx, cam, 1, (c) => {
       c.save();
       c.translate(0, 470 * (1 - papierDa));
-      papierboden(c, t);
+      const roll = Math.sin(Math.PI * s2(lin(papier - 0.12, papier + 1.25, t)) ** 0.8);
+      papierboden(c, t, { rollt: roll });
       c.restore();
-      const stell = NISCHEN.map((_, i) => bk(lin(first - 0.12 + i * 0.13, first + 0.5 + i * 0.13, t), 1.1));
-      const welle = (i) => 44 * at(t, papier - 0.05 + i * 0.16, 0.7, (u) => xo(u) * (1 + 0.5 * Math.sin(u * 9) * (1 - u)));
+      const stell = NISCHEN.map((_, i) => bk(lin(first + 0.12 + i * 0.12, first + 0.72 + i * 0.12, t), 1.1));
       const eng = s2(lin(first - 0.1, first + 0.6, t));
       // die drei Scheiben im Hintergrund, später jede in ihrer Nische
       NISCHEN.forEach((n, i) => {
+        faltlinie(c, n.x, lin(first - 0.16 + i * 0.12, first + 0.16 + i * 0.12, t), 1 - s2(lin(0.1, 0.5, stell[i])));
         wandschirm(c, n.x, stell[i], eng, n.y);
         if (!scheiben) return;
         halo(c, n.x, n.y, 190, P.c2, 0.32 * (1 - 0.55 * eng));
@@ -251,8 +280,7 @@ export default (T) => {
           });
         }
       });
-      for (const [i, n] of NISCHEN.entries()) papierwelle(c, n.x - 14, welle(i) * (1 - s2(lin(0, 0.4, stell[i]))), 150);
-      scaled(c, 1500 * -0.3, 850 * -0.3, 1.3, (q) => papiererde(q, 1500, 836, { strich: at(t, papier + 0.75, 0.75, s2), haus: lin(erde - 0.1, s.we('can live'), t) * (1 - s2(lin(first - 0.2, first + 0.3, t))), t }));
+      scaled(c, 1500 * -0.3, 850 * -0.3, 1.3, (q) => papiererde(q, 1500, 836, { strich: at(t, papier + 1.0, 0.75, s2), haus: lin(erde - 0.1, s.we('can live'), t) * (1 - s2(lin(first - 0.2, first + 0.3, t))), t }));
       // Der Topf: Schatten auf dem Papier, dann du, dann er
       if (topfDa) {
         topfMitSchrift(c, t, s, x);
@@ -289,20 +317,20 @@ export default (T) => {
   };
 
   // ── H.12 ──
-  const allCam = (t, s) => ({ x: mix(-30, 30, lin(s.a - 0.4, s.b + 0.6, t)), y: 0, z: mix(1.0, 1.06, lin(s.a - 0.4, s.b + 0.6, t)) });
+  const allCam = (t, s) => ({ x: mix(-44, 44, lin(s.a - 0.4, s.b + 0.6, t)), y: 0, z: mix(1.0, 1.085, lin(s.a - 0.4, s.b + 0.6, t)) });
   const spiegelLage = (t, s) => { // schwingt an unsichtbarer Schnur herein, mit etwas zu viel Schwung
     const da = s.w('mirror');
     const u = t - da + 0.55;
-    return { rein: s2(lin(0.1, 0.7, u)), dy: -1150 * (1 - bk(lin(0, 0.72, u), 1.3)), dreh: 0.12 + 0.34 * Math.exp(-1.5 * Math.max(0, u)) * Math.cos(4.4 * u) };
+    return { rein: s2(lin(0.1, 0.7, u)), dy: -mix(1150, 700, s2(lin(-0.9, -0.3, u))) * (1 - bk(lin(0, 0.72, u), 1.3)), dreh: 0.12 + 0.34 * Math.exp(-1.5 * Math.max(0, u)) * Math.cos(4.4 * u) };
   };
   const spiegelBild = (ctx, t, s, mehr = {}) => weltall(ctx, t, allCam(t, s), { ...spiegelLage(t, s), ...mehr });
 
   // ── H.13 ──
   const bogenLage = (t, s) => {
-    const deckt = s2(lin(s.w('almost') - 0.3, s.w('same') + 0.3, t));
-    return [[-1500, 40, -0.3, -30, 14, -0.034], [60, -1150, 0.22, 4, -16, 0.012], [1500, 60, 0.3, 34, 12, 0.04]].map(([vx, vy, vr, zx, zy, zr], i) => {
+    const deckt = s2(lin(s.w('almost') - 0.35, s.w('plan') + 0.1, t));
+    return [[-1500, 40, -0.3, -84, 26, -0.075], [60, -1150, 0.22, 10, -44, 0.03], [1500, 60, 0.3, 92, 30, 0.088]].map(([vx, vy, vr, zx, zy, zr], i) => {
       const da = xo(lin(s.a + 0.46 + i * 0.16, s.a + 1.14 + i * 0.16, t));
-      const rest = mix(1, 0.3, deckt);
+      const rest = mix(1, 0.11, deckt);
       return { x: LEUCHTE.x + mix(vx, zx * rest, da), y: LEUCHTE.y + mix(vy, zy * rest, da) + 5 * Math.sin(t * 1.1 + i * 1.7), rot: mix(vr, zr * rest, da) + 0.004 * Math.sin(t * 1.3 + i * 2) };
     });
   };
@@ -313,8 +341,9 @@ export default (T) => {
   };
 
   // ── H.14, H.15 ──
+  const wandNah = (t, s) => mix(1, 1.06, lin(s.a + 0.3, s.b + 0.7, t));
   const wandZoom = (ctx, t, s, draw) => { // Fahrt auf den letzten Hahn zu, der Tropfen bleibt genau auf seiner Stelle
-    const z = mix(1, 1.045, s2(lin(s.a + 0.4, s.b, t)));
+    const z = wandNah(t, s);
     scaled(ctx, LETZTER.x * (1 - z), LETZTER.y * (1 - z), z, draw);
   };
   const wandBild = (ctx, t, s, { tropfenDa = true, duDa = true } = {}) => {
@@ -322,7 +351,7 @@ export default (T) => {
     wandZoom(ctx, t, s, (c) => {
       const griff = s2(lin(einig - 0.5, einig - 0.05, t));
       const ruck = griff * (0.16 * Math.sin((t - einig) * 7) * Math.exp(-1.6 * Math.max(0, t - einig)));
-      const { rad } = zehnHaehne(c, { t, glut: 0.42 + 0.58 * at(t, eins - 0.1, 0.7, s2), dreh: ruck, tropfen: tropfenDa, zittern: griff * 0.8 });
+      const { rad } = zehnHaehne(c, { t, glut: 0.42 + 0.58 * at(t, eins - 0.1, 0.7, s2), dreh: ruck, tropfen: tropfenDa, zittern: griff * 0.8, stufen: 60 });
       // CLAUDE sagt es, die Zahl läuft auf der Wand auf uns zu und wird mit jedem Wort größer
       const wer = at(t, s.w('Claude') - 0.1, 0.5);
       if (wer > 0) {
@@ -441,90 +470,91 @@ export default (T) => {
     {
       id: R('With it come'),
       draw: (ctx, t, s) => friesBild(ctx, t, s),
-      out: { // Der Hügel wölbt sich zum runden Tisch, der Zug läuft in die Lichtpunkte der Karte aus, die Sonne sinkt als erster Glutpunkt darauf.
+      out: (next) => ({ // Der Hügel wächst zum Tuch, das ganz nah vor uns liegt. Der Zug zerstreut sich: jeder wird ein Stich der Karte. Die Sonne brennt sich als erster Glutpunkt in den Sudan.
         k: 'fn', lead: 0.45, dur: 1.35,
         fn(ctx, u, before, after, t, s) {
           if (u <= 0) return before(ctx);
           if (u >= 1) return after(ctx);
-          const v = lage(0, 0);
+          const v = tischLage(t, next.s);
           const aufBild = ([x, y]) => [v.cx + x * v.rx, v.cy + y * v.rx * v.k];
           const blick = friesBlick(t, s);
-          const zu = q4(lin(0, 0.86, u));
+          const zu = q4(lin(0, 0.8, u));
           // Die Sonne steigt kleiner werdend über den Hügel und legt sich als erster Glutpunkt an den Rand der Sahara
           const sonne = (c) => {
             const [hx, hy] = aufBild(aufTisch(...HEISS[1]));
-            const f = q4(lin(0.24, 0.92, u));
+            const f = q4(lin(0.2, 0.9, u));
             const h = s2(lin(0, 0.3, u));
-            const [sx, sy, sr] = [mix(SONNE.x, hx, f), mix(mix(SONNE.y, 330, h), hy, f), mix(mix(SONNE.r, 44, h), 15, f)];
-            halo(c, sx, sy, mix(mix(560, 300, h), 96, f), P.amber, mix(0.55, 0.95, f) * (1 - s2(lin(0.92, 1, u)) * 0.95), { flat: mix(1, 0.75, f) });
-            form(c, (q) => q.ellipse(sx, sy, sr, sr * mix(1, v.k * 1.2, f ** 3), 0, 0, 7), P.g1, orb(sx, sy - 20 * (sr / SONNE.r), sr * 1.3, P.g0, 0.9));
+            const [sx, sy, sr] = [mix(SONNE.x, hx, f), mix(mix(SONNE.y, 330, h), hy, f), mix(mix(SONNE.r, 96, h), 0.013 * v.rx, f)];
+            halo(c, sx, sy, mix(mix(560, 420, h), 0.085 * v.rx, f), P.amber, mix(0.55, 0.7, f), { flat: mix(1, v.k, f) });
+            form(c, (q) => q.ellipse(sx, sy, sr * mix(1, 1.2, f), sr * mix(1, v.k, f), 0, 0, 7), P.g1, orb(sx, sy - 20 * (sr / SONNE.r), sr * 1.3, P.g0, 0.9));
           };
           const land = zwischenbild((c) => friesBild(c, t, s, false, sonne)); // die Sonne erst noch hinter den Hügeln
           ctx.drawImage(land, 0, 0);
           form(ctx, voll, rgba('#0b1038', s2(lin(0.05, 0.62, u))));
-          const erde = [
-            ...Array.from({ length: 100 }, (_, i) => [mix(-60, W + 60, i / 99), grund(blick + mix(-60, W + 60, i / 99))]),
-            ...Array.from({ length: 100 }, (_, i) => [mix(W + 60, -60, i / 99), H + 60]),
-          ];
-          const stoff = s2(lin(0.22, 0.62, u));
-          innerhalb(ctx, morph(erde, tischUmriss(v), zu), (c) => {
-            c.drawImage(land, 0, 0);
+          const kamm = Array.from({ length: 100 }, (_, i) => mix(-60, W + 60, i / 99));
+          const erde = [...kamm.map((x) => [x, mix(grund(blick + x), -90 - 120 * Math.sin((Math.PI * (x + 60)) / (W + 120)), zu)]), [W + 60, H + 60], [-60, H + 60]];
+          const alt = [...kamm.map((x) => [x, grund(blick + x) - 2]), [W + 60, H + 60], [-60, H + 60]];
+          innerhalb(ctx, erde, (c) => {
+            form(c, voll, '#4b2c47'); // was der Hügel neu überdeckt, ist Erde
+            innerhalb(c, alt, (q) => q.drawImage(land, 0, 0));
             form(c, voll, rgba('#141c56', s2(lin(0.05, 0.4, u))));
-            if (stoff > 0) {
-              c.save();
-              c.globalAlpha *= stoff;
-              tisch(c, t, { ...v, raum: false, licht: 0 });
-              c.restore();
-            }
+            const stoff = s2(lin(0.18, 0.55, u));
+            if (stoff <= 0) return;
+            c.save();
+            c.globalAlpha *= stoff;
+            tisch(c, t, { ...v, raum: false, licht: s2(lin(0.6, 0.92, u)) });
+            c.restore();
           });
-          const raumDa = s2(lin(0.72, 1, u));
-          if (raumDa > 0) {
+          // Der Zug: jeder schrumpft zu einem Stich, und ihm nach strömen alle anderen auf das Tuch
+          const leute = zug(t, s.w('leave home'));
+          const { flaeche } = stiche();
+          const weg = 1 - s2(lin(0.88, 1, u));
+          ctx.save();
+          ctx.lineCap = 'round';
+          for (let i = 0; i < flaeche.length; i += 17) {
+            const [ax, ay] = aufBild(flaeche[i]);
+            if (ax < -20 || ax > W + 20 || ay < -20 || ay > H + 20) continue;
+            const p = leute[(i * 7) % leute.length];
+            const los = 0.1 + 0.34 * (((i * 13) % 101) / 101);
+            const w = q4(lin(los, los + 0.44, u));
+            if (w <= 0) continue;
+            const [x0, y0] = [p.x - blick, grund(p.x) - 60];
+            const [x, y] = [mix(x0, ax, w), mix(y0, ay, w) - 170 * Math.sin(Math.PI * w) * (0.3 + ((i * 29) % 60) / 60)];
+            const lang = 0.5 * flaeche[i][4] * v.rx * mix(0.3, 1, w);
+            const winkel = flaeche[i][2] + 2.4 * (1 - w) * ((i % 3) - 1);
+            ctx.strokeStyle = rgba(mixHex('#ffd89a', '#dcdff2', Math.round(w * 8) / 8), lin(0, 0.12, w) * weg);
+            ctx.lineWidth = 0.0026 * v.rx * mix(0.6, 1, w);
+            ctx.beginPath();
+            ctx.moveTo(x - lang * Math.cos(winkel), y - lang * Math.sin(winkel) * v.k);
+            ctx.lineTo(x + lang * Math.cos(winkel), y + lang * Math.sin(winkel) * v.k);
+            ctx.stroke();
+          }
+          ctx.restore();
+          for (const [i, p] of leute.entries()) {
+            const w = q4(lin(0.02 + i * 0.012, 0.42 + i * 0.012, u));
+            if (w >= 1) continue;
             ctx.save();
-            ctx.globalAlpha *= raumDa;
+            ctx.translate(-blick, -30 * Math.sin(Math.PI * w));
+            wanderer(ctx, p, t, { h: mix(p.h, 5, w) });
+            ctx.restore();
+          }
+          const da = s2(lin(0.8, 1, u));
+          if (da > 0) {
+            ctx.save();
+            ctx.globalAlpha *= da;
             after(ctx);
             ctx.restore();
           }
-          const vorn = s2(lin(0.18, 0.3, u));
+          const vorn = s2(lin(0.12, 0.24, u)) * (1 - da);
           if (vorn > 0) {
             ctx.save();
             ctx.globalAlpha *= vorn;
             sonne(ctx);
             ctx.restore();
           }
-          // Der Zug: jeder schrumpft zu einem Punkt und läuft auf die Karte, ihm nach strömen alle Lichter
-          const leute = zug(t, s.w('leave home'));
-          const punkte = landpunkte();
-          const schritt = 3;
-          const zeigen = 1 - s2(lin(0.86, 1, u));
-          for (let i = 0; i < punkte.length; i += schritt) {
-            const p = leute[(i * 7) % leute.length];
-            const los = 0.16 + 0.34 * (((i * 13) % 101) / 101);
-            const w = q4(lin(los, los + 0.42, u));
-            if (w <= 0) continue;
-            const [zx, zy] = aufBild(punkte[i]);
-            const [x0, y0] = [p.x - blick, grund(p.x) - 60];
-            const r = Math.hypot(...punkte[i]);
-            const gross = mix(2.2, 3.4 + 3 * r, w) * (v.rx / 760);
-            ctx.fillStyle = rgba(mixHex('#ffd89a', '#dfe6ff', Math.round(w * 8) / 8), lin(0, 0.12, w) * mix(0.35, 1, zeigen));
-            ctx.beginPath();
-            ctx.ellipse(mix(x0, zx, w), mix(y0, zy, w) - 130 * Math.sin(Math.PI * w) * (0.4 + ((i * 29) % 60) / 60), gross, gross * mix(1, v.k, w), 0, 0, 7);
-            ctx.fill();
-          }
-          for (const [i, p] of leute.entries()) {
-            const w = q4(lin(0.02 + i * 0.012, 0.42 + i * 0.012, u));
-            const klein = mix(p.h, 5, w);
-            if (w >= 1) continue;
-            ctx.save();
-            ctx.translate(-blick, 0);
-            ctx.translate(0, -30 * Math.sin(Math.PI * w));
-            wanderer(ctx, p, t, { h: klein });
-            ctx.restore();
-          }
-          // Du kommst an den Tisch
-          const an = q4(lin(0.3, 1, u));
-          du(ctx, t, { x: mix(150, 240, an), y: mix(1560, 872, an), h: mix(420, 240, an), ph: an * 1.5, amp: 1 - s2(lin(0.8, 0.98, u)), schein: 1 - raumDa });
+          return undefined;
         },
-      },
+      }),
     },
     {
       id: R('Today, very few people'),
@@ -569,6 +599,9 @@ export default (T) => {
             else c.ellipse(jetzt.cx, jetzt.cy + jetzt.fall, jetzt.rx * eng + rest, mix(ry, 0.05 * b, zu) + rest, 0, 0, Math.PI);
           }, (c) => tisch(c, t, { ...jetzt, k: ry / jetzt.rx, raum: false, licht: 0.34, phi: 4, glut: 0.0688 }));
           if (los > 0) for (const m of rivalen(t, s)) halo(ctx, m.x, v.cy + 6, 330, P.c2, 0.5 * los, { flat: v.k * 1.25 });
+          if (los > 0) innerhalb(ctx, (c) => c.ellipse(jetzt.cx, jetzt.cy, jetzt.rx, ry, 0, 0, 7), (c) => { // der Schein der Scheiben liegt noch auf der Platte
+            for (const m of rivalen(t, s)) halo(c, m.x, m.y, m.r * 2.15 * (1 + osc(t, 0.02, m.r % 7, 1.4)), P.c2, 0.62 * los);
+          });
           if (los > 0) type(ctx, 'FROM THE MAKERS OF CHATGPT', 1510, 682, { size: 26, align: 'center', font: 'sans', weight: 600, sp: 2, color: P.c1, a: los });
           ctx.save();
           ctx.globalAlpha *= gold;
@@ -667,6 +700,7 @@ export default (T) => {
           const l = spiegelLage(t, s);
           const z = 1 + (cam.z - 1) * (0.35 + 0.65 * 1.12);
           const [sx, sy] = [W / 2 + z * (SPIEGEL.x - W / 2 - cam.x * 1.12), H / 2 + z * (SPIEGEL.y + l.dy - H / 2)];
+          if (u < 0.06) return spiegelBild(ctx, t, s, { schatten: 1 - s2(lin(0, 0.5, u)) }); // noch hängt der Spiegel ganz
           spiegelBild(ctx, t, s, { ohneSpiegel: true, schatten: 1 - s2(lin(0, 0.5, u)) });
           ctx.save();
           ctx.globalAlpha *= s2(lin(0.12, 0.7, u));
@@ -803,7 +837,7 @@ export default (T) => {
           }
           ctx.save();
           ctx.globalAlpha *= s2(lin(0, 0.12, u));
-          goldTropfen(ctx, t, { x, y, glut: mix(1, 0.4, v), hoch: LETZTER.hoch * mix(1.045, 1, v) });
+          goldTropfen(ctx, t, { x, y, glut: mix(1, 0.4, v), hoch: LETZTER.hoch * mix(wandNah(t, s), 1, v) });
           ctx.restore();
           if (u > 0.86) {
             ctx.save();

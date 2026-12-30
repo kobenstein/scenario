@@ -425,7 +425,7 @@ const warmesLicht = () => memo('zehn haehne schein', () => plate(1500, 1300, (x,
  * haehne(i) 0..1 = wie weit Hahn i schon da ist (0 … 9, er wächst aus seinem Rohr) · rohre: false lässt Rohre und Hähne weg, nur die Wand · zittern = kleine Unruhe des Tropfens
  * Freie Wand für Schrift: x 90 … 1180, y 80 … 380. Gibt { rad: [x, y, r] } des letzten Hahns zurück.
  */
-export function zehnHaehne(ctx, { t = 0, glut = 1, dreh = 0, tropfen: mitTropfen = true, haehne = () => 1, rohre = true, zittern = 0 } = {}) {
+export function zehnHaehne(ctx, { t = 0, glut = 1, dreh = 0, tropfen: mitTropfen = true, haehne = () => 1, rohre = true, zittern = 0, stufen = 12 } = {}) {
   ctx.drawImage(wandFlaeche(), -100, -100);
   ctx.save();
   ctx.beginPath();
@@ -467,7 +467,7 @@ export function zehnHaehne(ctx, { t = 0, glut = 1, dreh = 0, tropfen: mitTropfen
     if (da <= 0) continue;
     const [x, y, s] = haehnePlatz(i);
     const nah = i === 9 ? 1 : 0.62 * Math.exp(-(9 - i) * 0.85);
-    const hell = Math.round(nah * glut * 12) / 12;
+    const hell = Math.round(nah * glut * stufen) / stufen;
     const von = haehnePlatz(i, LETZTER.x, WAND.rohr)[1];
     const bis = y - WAND.hahn * 0.38 * s;
     const m = messing(hell);
@@ -501,7 +501,7 @@ export function goldTropfen(ctx, t, { glut = 1, zittern = 0, x = LETZTER.x, y = 
  * hinten: false lässt das Licht hinter dem Spalt weg, wenn dort etwas anderes liegt
  */
 export function vorhang(ctx, x, y, w, h, {
-  spalt = 14, wo = 0.5, glut = 0.5, t = 0, farbe = '#241f52', licht = '#c9742c', falten = 16, stufen = 0, stange = false, auf = null, hinten = true, hell = [P.g0, P.g1, P.amber],
+  spalt = 14, wo = 0.5, glut = 0.5, t = 0, farbe = '#241f52', licht = '#c9742c', falten = 16, stufen = 0, stange = false, auf = null, hinten = true, hell = [P.g0, P.g1, P.amber], luft = 0,
 } = {}) {
   const mitte = x + w * wo;
   const zufall = memo(`vorhang zufall ${falten}`, () => {
@@ -524,9 +524,16 @@ export function vorhang(ctx, x, y, w, h, {
   });
   const linke = bahn(x, mitte - spalt / 2, links, -1);
   const rechte = bahn(mitte + spalt / 2, x + w, rechts, 1);
+  // Ein Luftzug (0..1) hebt die rechte Bahn: am Spalt am meisten, unten mehr als oben, die Falten legen sich nacheinander schräg
+  if (luft > 0) rechte.forEach((k, i) => k.forEach((p, j) => {
+    const v = j / 8;
+    const nah = (1 - i / rechts) ** 1.4;
+    p[0] += luft * w * (0.085 * nah * v ** 1.7 + 0.008 * Math.sin(v * 4.2 - t * 3.4 + i * 0.8) * v);
+    p[1] -= luft * h * 0.075 * nah * v ** 2.2;
+  }));
 
   if (hinten) {
-    form(ctx, [[mitte - spalt * 3 - 40, y], [mitte + spalt * 3 + 40, y], [mitte + spalt * 3 + 40, y + h], [mitte - spalt * 3 - 40, y + h]], hell[1], orb(mitte, y + h * 0.5, h * 0.62, hell[0], 0.95));
+    form(ctx, [[mitte - spalt * 3 - 40, y], [mitte + spalt * 3 + 40, y], [mitte + spalt * 3 + 40 + luft * w * 0.09, y + h], [mitte - spalt * 3 - 40, y + h]], hell[1], orb(mitte, y + h * 0.5, h * 0.62, hell[0], 0.95));
   }
   const saum = (i) => 7 * (w / 1230) * (1 + (i % 2)); // die Falten enden nicht alle auf einer Höhe
   const zeichne = (kanten, seite, versatz) => {
@@ -537,7 +544,7 @@ export function vorhang(ctx, x, y, w, h, {
       const xm = (a[4][0] + b[4][0]) / 2;
       const fern = Math.abs(xm - mitte) / w;
       const durch = clamp(glut * Math.exp(-((fern / (0.16 + 0.26 * glut)) ** 1.25)));
-      const pfad = [...a, [mix(a[8][0], b[8][0], 0.5), y + h + saum(nr) + 5], ...b.toReversed()];
+      const pfad = [...a, [mix(a[8][0], b[8][0], 0.5), (a[8][1] + b[8][1]) / 2 + saum(nr) + 5], ...b.toReversed()];
       const zu = seite < 0 ? 1 : -1; // Seite der Falte, die zum Spalt schaut
       const [zumLicht, dunkel] = zu > 0 ? [b[4][0], a[4][0]] : [a[4][0], b[4][0]];
       const stand = nr / (falten - 1); // Messstreifen
