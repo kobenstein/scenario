@@ -16,8 +16,12 @@
   "b2-astra": 0.3689032,
   "b2-gemini": 0.66361095,
   "b3-astra": 0.095074,
-  "b3-gemini": 0.194634
+  "b3-gemini": 0.194634,
+  "b4-astra": 0.292144,
+  "b4-gemini": 0.506739,
+  "b5-astra": 0.393114,
+  "b5-gemini": 0.516561
  },
- "summe": 7.214,
+ "summe": 8.923,
  "hinweis": "Claude läuft über das Abo und kostet hier nichts extra."
 }

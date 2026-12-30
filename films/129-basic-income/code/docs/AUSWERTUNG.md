@@ -1,6 +1,58 @@
 # Was die drei KIs gesagt haben, Film #129
 
-Befragung vom 29.12.2026: Claude Opus 5.6, GPT-6.3 Astra und Gemini 4 Neon. Volle Antworten: [Claude](gespraeche/claude.md), [Astra](gespraeche/astra.md), [Gemini](gespraeche/gemini.md). **Weg A:** 2.500 $ im Monat vorgegeben (vier Runden). **Weg B:** offene Frage ohne Betrag (drei Runden). Linos Entscheidung steht aus.
+Befragung vom 29.12.2026: Claude Opus 5.6, GPT-6.3 Astra und Gemini 4 Neon. Volle Antworten: [Claude](gespraeche/claude.md), [Astra](gespraeche/astra.md), [Gemini](gespraeche/gemini.md). **Weg A:** 2.500 $ im Monat vorgegeben (vier Runden). **Weg B:** offene Frage ohne Betrag (fünf Runden, die letzten zwei am 30.12.).
+
+## Schlussplan (30.12.2026): Er geht auf dem Papier auf, auch wenn die Hälfte der Arbeit wegfällt
+Linos Auftrag: Der Plan am Ende muss sich rechnerisch ausgehen, auch wenn Jobs ersetzt werden, und Vermögen und Finanztransaktionen müssen geprüft sein. Zwei neue Runden: **B4** (jede KI prüft den Siegerplan allein) und **B5** (jede schreibt den ganzen Plan fertig, kennt dabei die drei Reparaturen).
+
+**Antwort in drei Sätzen:** Solange viele verdienen, kommt der größte Teil von denen, die arbeiten und ihren Betrag zurückgeben. Fällt Arbeit weg, zahlen die Firmen, die mit Maschinen verdienen, und damit ihre Eigentümer. In allen vier Fällen kommt bei allen drei KIs mindestens so viel herein, wie hinausgeht, bei vollen 2.300 $ im Monat.
+
+**B4, der Härtetest:** Unverändert fehlen dem Siegerplan bei halbem Arbeitseinkommen 2,24 (Gemini), 2,61 (Claude) und 2,75 Billionen (Astra) im Jahr. Jede KI fand allein dieselbe Reparatur: eine Steuer auf das, was Firmen ohne Löhne verdienen.
+
+**B5, was übrig bleibt (Billionen Dollar im Jahr, Dollar von 2026)**
+| Arbeitseinkommen | Claude | Astra | Gemini |
+|---|---|---|---|
+| wie erwartet | +0,21 | +0,76 | +0,05 |
+| 10 % weniger | +0,11 | +0,66 | +0,08 |
+| 25 % weniger | +0,17 | +0,51 | +0,07 |
+| 50 % weniger | +0,26 | +0,26 | +0,12 |
+
+**Woher das Geld kommt**
+| | Claude | Astra | Gemini |
+|---|---|---|---|
+| Firmen und Maschinen | 12 bis 45 %, steigt automatisch | 60 % auf Gewinne, ersetzt die heutigen Gewinnsteuern | 12 bis 28 %, steigt automatisch |
+| Umsatzsteuer | 10 % | 10 % | 10 % |
+| Hohe Einkommen | 12 % | 12 % ab 100.000 $ Verdienst | 12 % |
+| Ein Dollar von drei zurück | ja | ja | ja |
+| Vermögen, jährlich | gerechnet (0,36 / 0,49), nicht genutzt | gerechnet (0,31 / 0,52), nicht genutzt | gerechnet (0,42 / 0,53), nicht genutzt |
+| Finanzgeschäfte | 0,08, genutzt | 0,04, nicht genutzt | 0,08 / 0,09, nicht genutzt |
+| Große Erbschaften | 35 % | nein | 30 % |
+| Land | nein | 2 % im Jahr | nein |
+
+**Warum keine Vermögenssteuer als Hauptquelle:** Claude und Gemini sehen ein Risiko vor Gericht, Astra hält Vermögen für schwer zu bewerten. Die Steuer brächte höchstens rund ein Fünftel dessen, was bei halbem Arbeitseinkommen fehlt. Finanzgeschäfte bringen noch weniger, weil bei höheren Sätzen weniger gehandelt wird.
+
+**Wer zahlt (Anteile, erwartet → 50 % weniger):** Arbeitende 48 bis 55 → 16 bis 19 %, Eigentümer von Firmen 9 bis 22 → 61 bis 67 %, alle beim Einkaufen 13 bis 16 → 7 bis 9 %. **Die Eigentümer behalten im 50-%-Fall trotzdem mehr als heute:** Claude rund zwei Drittel mehr, Astra 72 % mehr, Gemini rund 4 Billionen mehr. Im erwarteten Fall behalten sie weniger, bei Astra 39 %.
+
+**Wo er bricht (50-%-Fall plus Störung, Betrag für eine Person allein)**
+| | Claude | Astra | Gemini |
+|---|---|---|---|
+| ein Drittel der verschobenen Einkommen entkommt | 2.300 $ | 1.835 $ | 2.300 $ |
+| das Land produziert 10 % weniger | 1.850 $ | 1.646 $ | 2.300 $ |
+| beides | 1.400 $ | 514 $ | 1.770 $ |
+
+**Zwei Dinge trennen:** *Geht es sich aus?* Auf dem Papier ja. In Wirklichkeit nur, wenn die Maschinen so viel herstellen wie vorher die Menschen, die Steuer wirklich eingehoben wird, Steuern und Zahlungen in einem Gesetz stehen und genug Wohnungen gebaut werden. *Ist es wahrscheinlich?* Voll bis 2030 in Amerika: Claude und Astra je 2 %, Gemini unter 5 %. Claude: ähnlicher Plan in irgendeinem großen reichen Land bis 2040 rund 10 %.
+
+**Unsere Prüfung**
+- Alle Summen aller Tabellen in B4 und B5 nachgerechnet, sie stimmen (Rundung höchstens 0,02). Das prüft die Rechnung, nicht die Annahmen.
+- Das Polster ist dünn. Der 50-%-Fall kippt, wenn von der Firmensteuer mehr verloren geht als angenommen: Claude ab 51 % (angenommen 47), Gemini ab 33 % (angenommen 30), Astra ab 18 % (angenommen 15).
+- Die Startwerte unterscheiden sich (Wirtschaft 31 oder 34 Billionen, Gewinne 5 oder 6). Mit Claudes kleinerer Steuerbasis würde Geminis Satz nicht reichen.
+- Steuersätze in dieser Höhe auf alle Firmen gibt es laut Claude noch nirgends. Der Film sagt „on paper“.
+- Der Plan repariert das heutige Defizit nicht, er fügt nur nichts hinzu.
+- In B5 kannten die KIs die Reparaturen der anderen. **Unabhängig gefunden** ist die Idee „Maschinen zahlen“ nur in B4. So im Film sagen.
+
+**Sätze:** Claude: *“If a machine took over your work, its owner pays a large part of what it earns into the common pot.”* und *“No tax rate replaces goods that were never made.”* Astra: *“You have lost your job, but your income has not disappeared.”* und *“Balancing the books is not the same as protecting people.”*
+
+Alles Weitere unten ist der Stand vor diesen zwei Runden. Wo dort steht, dass keine Rechnung aufgeht, gilt jetzt dieser Abschnitt.
 
 ## Ergebnis Weg B: Alle drei landen beim selben Modell
 Frage: *“Design a basic income that works. By 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last. How you do it is up to you.”*

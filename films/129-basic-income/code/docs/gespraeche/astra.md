@@ -1279,3 +1279,369 @@ A guarantee that leaves people unable to afford decent housing, healthcare or di
 ## 5. To someone afraid of losing their job
 
 If AI takes your job, your monthly payment is already arriving, and your paycheck deductions stop immediately. You may lose your salary, but you won't have to lose your home, your healthcare or your dignity.
+
+## B4: Hält der Plan, wenn KI die Jobs ersetzt?
+
+30.12., ab etwa 00:35 UTC, frisches Gespräch, ohne Web. Als Datei: Entwurf A (von Claude) und die drei Abstimmungen aus B3, Namen durch Expert 1 bis 3 ersetzt.
+
+**Frage**
+
+> You and two other experts were asked to design a basic income that works: by 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last. The file holds the joint draft that won your vote (Draft A) and what each of the three of you said about it.
+>
+> One question is still open. Much of the money in this draft comes back from people who earn. But the reason for the whole plan is that AI may replace their jobs. So the plan has to hold even then.
+>
+> Test it against four cases for 2030: labor income as forecast, 10% lower, 25% lower and 50% lower. In the three lower cases AI and machines do the lost work, so the economy still produces as much as forecast, and the lost labor income goes to whoever owns the machines and companies.
+>
+> (1) Break the draft first. State the labor income you start from. What is the yearly gap in each case if nothing is changed? Count that people without jobs keep the full payment and give nothing back, and that today's taxes on wages, which already fund the rest of the government, shrink too.
+> (2) Now change whatever you need so that everyone can still live decently in every case. How you do it is up to you. One table with the four cases side by side: paid out, comes back from earners, every other source of money with its rate, everything that is lost elsewhere, and what remains at the end. Do not adjust numbers to make them fit. If a gap remains, show it.
+> (3) Who pays in the 50% case, and how much is left for them? How does the plan switch from the first case to the last without anyone waiting for a new law?
+> (4) Where does it break? Say what happens if a third of the shifted income escapes abroad or is hidden, and if machines replace the jobs but the economy produces 10% less than forecast.
+> (5) Verdict: does the plan work in all four cases? Yes, no or only if. If only if: name every condition in plain words. If no: say how much everyone could safely get in the 50% case.
+> (6) Say in at most two sentences, to someone who asks "who pays for this when nobody has a job anymore?", the honest answer.
+>
+> All amounts in 2026 dollars, per year, in trillions. Maximum 800 words plus tables. Write in plain English that a viewer without economics training understands. Mark your own estimates.
+
+**Antwort**
+
+# Can basic income survive the disappearance of jobs?
+
+**Verdict: Only if we change who pays.** Draft A depends too heavily on taxing people who work. I would keep its payments but replace much of its financing with a permanent tax on business profits, including those earned by machines.
+
+All figures below are **trillions of 2026 dollars per year**, unless stated otherwise. Figures not taken from the draft are my estimates, not official forecasts. The extra decimal places show the arithmetic, not the accuracy of the forecast.
+
+## 1. Break Draft A
+
+I start with estimated 2030 economic output of $31 trillion, including $17 trillion of labor income ($15 trillion in wages and $2 trillion in employer contributions and benefits) and $5 trillion of taxable business profits.
+
+I assume jobs disappear evenly across income groups. Someone losing their job keeps their entire basic income and repays nothing.
+
+I also accept Expert 3's more cautious estimates for Social Security savings, population and sales-tax receipts.
+
+| Draft A, unchanged | Forecast | Labor −10% | Labor −25% | Labor −50% |
+|---|---:|---:|---:|---:|
+| Economic output | 31.000 | 31.000 | 31.000 | 31.000 |
+| Labor income | 17.000 | 15.300 | 12.750 | 8.500 |
+| Income transferred to owners | 0 | 1.700 | 4.250 | 8.500 |
+| Starting deficit, corrected | 0.440 | 0.440 | 0.440 | 0.440 |
+| Lost basic-income repayments | 0 | 0.287 | 0.718 | 1.435 |
+| Lost 12% income contribution | 0 | 0.050 | 0.125 | 0.250 |
+| Lost existing federal wage taxes | 0 | 0.360 | 0.900 | 1.800 |
+| Lost state and local wage taxes | 0 | 0.060 | 0.150 | 0.300 |
+| Extra unemployment benefits | 0 | 0.120 | 0.300 | 0.600 |
+| Extra public healthcare costs | 0 | 0.060 | 0.150 | 0.300 |
+| Extra tax on machine profits | 0 | −0.476 | −1.190 | −2.380 |
+| **Annual funding gap** | **0.440** | **0.901** | **1.593** | **2.745** |
+
+These estimates assume existing federal wage taxes average 24% of wages, including employer payroll taxes, and state and local taxes average 4%. I allow 8% of lost wages for unemployment benefits and 4% for lost employer health coverage.
+
+I assume $0.50 trillion of Draft A's 12% contribution comes from labor. I even give Draft A the full 28% corporate tax on additional profits, assuming companies retain them.
+
+**At 50% job loss, Draft A's reserve would last less than four months.**
+
+## 2. The replacement plan
+
+Keep Draft A's living standard, local rent adjustment, healthcare, disability support and housing construction. Keep its repayment rule. Protect payments against rising living costs.
+
+Replace the additional income tax, corporate tax increase, carbon and trading taxes, and assorted tax-break closures with one principal source of money:
+
+**A 60% total tax on net business profits, collected where the business operates or sells its products.**
+
+This replaces existing taxes on those same profits. It is not 60% on top of them. Businesses deduct genuine expenses, including wages and equipment depreciation.
+
+I assume today's combined taxes on those profits average 25%. The budget explicitly replaces that existing revenue.
+
+### Complete annual budget
+
+Positive numbers provide money; negative numbers use money.
+
+| Annual budget | Forecast | Labor −10% | Labor −25% | Labor −50% |
+|---|---:|---:|---:|---:|
+| **Income available to tax** | | | | |
+| Wages | 15.000 | 13.500 | 11.250 | 7.500 |
+| Net business profits | 5.000 | 6.700 | 9.250 | 13.500 |
+| **Payments and services** | | | | |
+| Basic income paid out | −6.190 | −6.190 | −6.190 | −6.190 |
+| Healthcare expansion | −0.200 | −0.200 | −0.200 | −0.200 |
+| New housing | −0.090 | −0.090 | −0.090 | −0.090 |
+| Disability and administration | −0.100 | −0.100 | −0.100 | −0.100 |
+| Draft A's contingency allowance | −0.250 | −0.250 | −0.250 | −0.250 |
+| **Money coming in** | | | | |
+| Earners repay 33⅓%, capped | 2.870 | 2.583 | 2.153 | 1.435 |
+| Social Security already paid | 1.250 | 1.250 | 1.250 | 1.250 |
+| Replaced programs | 0.360 | 0.360 | 0.360 | 0.360 |
+| National sales tax, 10% | 0.750 | 0.750 | 0.750 | 0.750 |
+| Business profit tax, 60% | 3.000 | 4.020 | 5.550 | 8.100 |
+| Public investment fund and hoped-for AI growth | 0 | 0 | 0 | 0 |
+| **Revenue and services protected elsewhere** | | | | |
+| Replace existing profit taxes | −1.250 | −1.250 | −1.250 | −1.250 |
+| Replace federal wage taxes lost | 0 | −0.360 | −0.900 | −1.800 |
+| Replace state and local taxes lost | 0 | −0.060 | −0.150 | −0.300 |
+| Extra unemployment benefits | 0 | −0.120 | −0.300 | −0.600 |
+| Extra healthcare | 0 | −0.060 | −0.150 | −0.300 |
+| Borrowing | 0 | 0 | 0 | 0 |
+| **Annual surplus** | **+0.150** | **+0.283** | **+0.483** | **+0.815** |
+
+*My estimates. Totals calculated before rounding.*
+
+No tax rate changes between columns. No future AI growth is needed.
+
+## 3. Who pays when half the labor income disappears?
+
+| Owners of businesses and machines | Forecast | Labor −50% |
+|---|---:|---:|
+| Profits before tax | 5.000 | 13.500 |
+| Taxes paid | 3.000 | 8.100 |
+| **Profits owners keep** | **2.000** | **5.400** |
+
+Owners keep $3.4 trillion of the additional $8.5 trillion earned by machines. They remain substantially richer than before automation.
+
+Remaining workers still repay one dollar in three until their basic income is repaid. Everyone pays the sales tax when spending.
+
+**The switch is automatic.** Congress enacts the profit tax and payment guarantee together before 2030. Companies make quarterly payments. As wages disappear and profits rise, tax receipts move automatically from workers to owners. Surpluses accumulate in a national reserve.
+
+## 4. Where does it break?
+
+Two separate stress tests reveal the danger.
+
+| Annual balance | Forecast | Labor −10% | Labor −25% | Labor −50% |
+|---|---:|---:|---:|---:|
+| Main plan | +0.150 | +0.283 | +0.483 | +0.815 |
+| One-third of shifted income escapes taxation | +0.150 | −0.057 | −0.368 | −0.885 |
+| Output falls 10% below forecast | −1.785 | −1.652 | −1.453 | −1.120 |
+| **Both happen together¹** | **−1.785** | **−1.652** | **−1.683** | **−2.200** |
+
+¹ Escape applies only to positive additional profits remaining after the output loss.
+
+For lower output, I hold each case's wages fixed, subtract $3.1 trillion from profits and reduce sales-tax receipts by 10%.
+
+At 50% labor loss, the plan can withstand approximately **16% of shifted income escaping taxation**, not a third.
+
+The biggest uncertainty is whether a 60% profit tax can actually collect anything close to the amount shown.
+
+## 5. Final verdict: ONLY IF
+
+The arithmetic works in all four main cases. The real-world guarantee requires all of the following:
+
+- **Production continues.** Machines actually replace the goods and services previously produced by workers.
+- **The income becomes taxable profits.** It does not disappear into untaxed assets or revenues that America cannot reach.
+- **The starting profit estimate holds.** The economy provides approximately $5 trillion of taxable profits before additional automation.
+- **Taxes are collectible.** Foreign ownership, accounting tricks and overseas transfers cannot substantially defeat the tax.
+- **Investment continues.** Owners still build and maintain machines despite keeping only 40% of profits.
+- **Other estimates hold.** Healthcare, unemployment, repayments, existing tax losses and sales-tax receipts remain within the available cushion.
+- **Real necessities remain available.** Enough homes, food, energy and medical care exist; landlords cannot simply absorb the payments.
+- **Congress acts beforehand.** The taxes, payment guarantee and reserve must become permanent law together.
+
+I would sign this plan subject to those conditions. I would **not** promise that its financing is proven.
+
+## 6. The honest answer in two sentences
+
+If machines do the work, the people who own the machines must pay much of the cost from what those machines earn. If we cannot collect that money, or the machines cannot produce enough for everyone, the promised living standard cannot be guaranteed.
+
+## B5: Der Schlussplan ohne Lücke
+
+30.12., ab etwa 00:50 UTC, frisches Gespräch, ohne Web. Als Datei: Entwurf A, die drei Antworten aus B4 ohne Namen und eine Seite mit veröffentlichten Zahlen zu Vermögen und Finanzgeschäften.
+
+**Frage**
+
+> Three experts, you among them, designed a basic income for America: by 2030 everyone can live a decent, dignified life on it, and it has to last, even if AI replaces a large part of all jobs. The file holds the joint draft (Draft A), what each of the three found when testing it against lost jobs, and a page of public figures on other possible sources of money.
+>
+> What is missing is one final plan whose numbers really add up. Not "nearly", and not with a gap that a reserve covers. Please write it. Take whatever is best from any of the three repairs, or something new.
+>
+> (1) Sources. Before you choose, calculate what each of these could bring in per year in 2030, and in the case where labor income is 50% lower: a yearly tax on large fortunes; a tax on financial trades (shares, bonds, derivatives); inheritances and untaxed gains at death; land; company profits or what companies earn without paying wages; a public fund that owns shares; a sales tax; higher incomes. One table: rate, what is taxed and how large it is, how much slips away through avoidance, less trading or moving abroad, what is left. Do not count the same dollar twice: a tax on profits also lowers share prices and fortunes. Then say which you use, which you leave out, and why. The choice is entirely yours.
+> (2) The plan. One table with four cases side by side: labor income as forecast, 10%, 25% and 50% lower. In the lower cases machines do the lost work, the economy produces as much as forecast, and the lost income goes to the owners. State your starting values first (size of the economy, labor income, business profits). Show everything paid out, everything that is lost elsewhere (today's taxes on wages, health cover, state budgets), every source with its rate, and what is left. Avoidance must already be inside the numbers. The plan counts as balanced only if money in is at least as large as money out in all four cases.
+> (3) The hard cases, at 50% lower labor income: a) a third of the shifted income escapes on top, b) the economy produces 10% less than forecast, c) both. State in advance which steps apply automatically and in which order, and show for each case the money in and out after those steps. If everyone can then only get a smaller payment, say exactly how much per month one adult alone would get.
+> (4) Who pays, in the forecast case and in the 50% case: people who work, people with high incomes, owners of companies, large fortunes, everyone when shopping. Shares of the total, and what the owners keep compared with today.
+> (5) Separate two things. Does it add up? Yes, no or only if, with each condition in plain words. And how likely is it that a country actually does it, and what would have to happen first?
+> (6) The plan in five short sentences for someone at a kitchen table who has just lost their job.
+>
+> Do not adjust an assumption to make the total fit. If it does not add up, say so and show the gap. All amounts in 2026 dollars, per year, in trillions. Maximum 900 words plus tables. Plain English for a viewer without economics training. Mark your own estimates.
+
+**Antwort**
+
+# A basic income that can survive the disappearance of work
+
+**My proposal: keep Draft A’s payments, but change who finances them.** Tax business profits much more heavily, including profits earned by machines. Add a land tax. Do not depend on extraordinary economic growth, future inventions or borrowing.
+
+The plan balances in all four main cases. It cannot guarantee the original living standard in all three disaster cases.
+
+All financial totals are **trillions of 2026 dollars per year**, unless otherwise stated. **All projections, tax bases, avoidance allowances and probabilities are my estimates**, drawing on the supplied document. These are calculations, not official forecasts.
+
+## 1. Where the money could come from
+
+Starting economy in 2030: **$31 trillion**, including $17 trillion of labor income ($15 trillion in wages and $2 trillion in employer contributions), and $5 trillion of business profits. When half the labor income disappears, profits rise to $13.5 trillion.
+
+| Possible source | Rate | What is taxed | Taxable amount: forecast / −50% | Lost to avoidance, reduced activity or other losses | Money left: forecast / −50% |
+|---|---:|---|---:|---|---:|
+| Large fortunes | 2% yearly | Wealth above $50 million | 18.20 / 30.75 | 15% | 0.309 / 0.523 |
+| Financial trades | 0.01% | Shares, bonds and equivalent derivative trades | 461 / 572 | 25% less trading | 0.035 / 0.043 |
+| Inheritances | 20% | Large inheritances, excluding untaxed gains | 0.483 / 0.816 | 25% | 0.072 / 0.122 |
+| Untaxed gains at death | 25% | Previously untaxed increases in asset values | 0.322 / 0.544 | 25% | 0.060 / 0.102 |
+| **Land** | **2% yearly** | Private land, excluding buildings | 35 / 35 | 20%, including lower land values | **0.560 / 0.560** |
+| **Business profits** | **60% total** | Sales less wages, supplies and equipment wear | 5 / 13.5 | 15% | **2.550 / 6.885** |
+| Public investment fund | 3% ownership by 2030 | After-tax business earnings | 2.290 / 6.455 | Half retained by companies; 10% collection loss | 0.031 / 0.087 |
+| **National sales tax** | **10%** | Consumption, including food but excluding existing rents | 8.333 / 6.667 | 10% | **0.750 / 0.600** |
+| **Higher earned incomes** | **12%** | Earnings above $100,000 per adult | 5 / 2.5 | 16⅔% | **0.500 / 0.250** |
+
+**Avoiding double counting.** The wealth calculation starts from the document’s $22.6 trillion estimate. I assume half is company shares, whose value changes in proportion to what owners keep after the new business and land taxes. I apply the same adjustment to inheritances and gains, and to the share component of trading. These are alternatives, not amounts to add together.
+
+I use the four bold sources. Land cannot move abroad. Profits grow when machines replace workers. The sales tax spreads the cost. Higher earners contribute more.
+
+I leave out the other sources: fortunes and inheritances are harder to value and collect, trading taxes raise relatively little, and a public fund needs decades to mature.
+
+## 2. The plan
+
+Every adult receives $1,100 monthly, every child $700, and every household a locally adjusted housing payment averaging $1,200.
+
+| Household without other income | Monthly payment | Annual payment |
+|---|---:|---:|
+| One adult | $2,300 | $27,600 |
+| Couple | $3,400 | $40,800 |
+| One parent, one child | $3,000 | $36,000 |
+| Couple, two children | $4,800 | $57,600 |
+
+Payments follow living costs. Treasury pays monthly without a means test. Earners repay one dollar in three until their payment is recovered. Social Security counts toward the payment without reducing existing checks.
+
+The business tax replaces existing taxes on those profits, rather than adding 60% on top. Companies pay where they sell, including foreign companies selling in America. Land tax is not deductible.
+
+### Complete annual budget, 2030
+
+| | Forecast | Labor −10% | Labor −25% | Labor −50% |
+|---|---:|---:|---:|---:|
+| **Economy** | | | | |
+| Economic output | 31.000 | 31.000 | 31.000 | 31.000 |
+| Labor income | 17.000 | 15.300 | 12.750 | 8.500 |
+| Cash wages | 15.000 | 13.500 | 11.250 | 7.500 |
+| Business profits | 5.000 | 6.700 | 9.250 | 13.500 |
+| **Money needed** | | | | |
+| Gross basic income | 6.190 | 6.190 | 6.190 | 6.190 |
+| Healthcare for currently uninsured | 0.200 | 0.200 | 0.200 | 0.200 |
+| Additional housing construction | 0.090 | 0.090 | 0.090 | 0.090 |
+| Disability support and administration | 0.100 | 0.100 | 0.100 | 0.100 |
+| Draft A allowance for reduced work and additional households | 0.250 | 0.250 | 0.250 | 0.250 |
+| Replace existing profit taxes (25%) | 1.250 | 1.250 | 1.250 | 1.250 |
+| Replace lost federal wage taxes (24%) | 0 | 0.360 | 0.900 | 1.800 |
+| Replace lost state and local taxes (4%) | 0 | 0.060 | 0.150 | 0.300 |
+| Additional unemployment benefits (8% of lost wages) | 0 | 0.120 | 0.300 | 0.600 |
+| Additional healthcare (4% of lost wages) | 0 | 0.060 | 0.150 | 0.300 |
+| **Total needed** | **8.080** | **8.680** | **9.580** | **11.080** |
+| **Money available** | | | | |
+| Social Security already paid | 1.250 | 1.250 | 1.250 | 1.250 |
+| Earners repay 33⅓%, capped | 2.870 | 2.583 | 2.1525 | 1.435 |
+| Programs and credits replaced | 0.360 | 0.360 | 0.360 | 0.360 |
+| Business profits, 60%, after avoidance | 2.550 | 3.417 | 4.7175 | 6.885 |
+| Land, 2%, after losses | 0.560 | 0.560 | 0.560 | 0.560 |
+| Sales tax, 10%, after losses | 0.750 | 0.720 | 0.675 | 0.600 |
+| Higher earnings, 12%, after avoidance | 0.500 | 0.450 | 0.375 | 0.250 |
+| Borrowing, reserves and hoped-for AI growth | 0 | 0 | 0 | 0 |
+| **Total available** | **8.840** | **9.340** | **10.090** | **11.340** |
+| **Annual surplus** | **+0.760** | **+0.660** | **+0.510** | **+0.260** |
+
+The budget uses Expert 2’s more cautious starting figures. Lost jobs are spread evenly across earnings groups. Sales-tax receipts decline because wealthy owners spend less of their additional income.
+
+**No tax rate changes between these four cases.** Surpluses can accumulate, but none is needed to balance another column.
+
+## 3. Where it breaks
+
+Congress writes the emergency rules into the original law:
+
+1. Raise the business tax to 70%. Assume avoidance rises from 15% to 20%.
+2. Protect healthcare, disability support, housing construction and existing public services.
+3. If necessary, reduce net basic-income payments proportionately, without cutting existing Social Security. Restore them automatically when revenue recovers.
+
+For every dollar cut, I allow eight cents of additional lost sales-tax revenue.
+
+At 50% labor loss, one-third escaping means another $2.833 trillion becomes unreachable. Lower production removes $3.1 trillion from profits and reduces land and sales-tax receipts by 10%. In the combined disaster I subtract both losses in full.
+
+| Annual emergency budget | A: Extra escape | B: Output −10% | C: Both |
+|---|---:|---:|---:|
+| Economic output | 31.000 | 27.900 | 27.900 |
+| Reachable profits before ordinary avoidance | 10.667 | 10.400 | 7.567 |
+| Money needed before emergency action | 11.080 | 11.080 | 11.080 |
+| Money available at normal rates | 9.895 | 9.643 | 8.198 |
+| **Initial shortfall** | **1.185** | **1.437** | **2.882** |
+| Business tax at emergency rate, after avoidance | 5.973 | 5.824 | 4.237 |
+| Other money available before payment cuts | 4.455 | 4.339 | 4.339 |
+| Remaining shortfall | 0.652 | 0.917 | 2.504 |
+| Required reduction in net payments | 0.708 | 0.997 | 2.721 |
+| Additional sales-tax loss | 0.057 | 0.080 | 0.218 |
+| **Final money available** | **10.372** | **10.083** | **8.359** |
+| **Final money needed** | **10.372** | **10.083** | **8.359** |
+| **Final balance** | **0** | **0** | **0** |
+| **Monthly payment, adult alone** | **$1,835.19** | **$1,645.93** | **$514.22** |
+| Original living standard maintained? | No | No | No |
+
+Calculations use unrounded figures. The original net payment pool is $3.505 trillion after Social Security and repayments. The required cut equals the remaining shortfall divided by 0.92.
+
+The combined disaster is devastating. Balancing the books is not the same as protecting people.
+
+## 4. Who pays?
+
+Shares below cover new financing and repayments, excluding existing taxes and redirected benefits. They identify who pays directly; companies may pass some costs to customers or employees.
+
+| Who contributes | Forecast: amount | Share | Labor −50%: amount | Share |
+|---|---:|---:|---:|---:|
+| Workers repaying basic income | 2.870 | 48.0% | 1.435 | 16.9% |
+| Higher earners, additional tax | 0.500 | 8.4% | 0.250 | 2.9% |
+| Company owners, additional profit tax | 1.300 | 21.7% | 5.635 | 66.5% |
+| Landowners | 0.560 | 9.4% | 0.560 | 6.6% |
+| Large fortunes, separate wealth tax | 0 | 0% | 0 | 0% |
+| Everyone shopping | 0.750 | 12.5% | 0.600 | 7.1% |
+| **Total** | **5.980** | **100%** | **8.480** | **100%** |
+
+Large fortunes still contribute through company and land ownership.
+
+### What company owners keep
+
+I assign $0.16 trillion of land tax to businesses and $0.40 trillion to other landowners.
+
+| | Current rules, forecast economy | New plan, forecast | New plan, labor −50% |
+|---|---:|---:|---:|
+| Business profits before tax | 5.000 | 5.000 | 13.500 |
+| Profit taxes collected | 1.250 | 2.550 | 6.885 |
+| Additional business land tax | 0 | 0.160 | 0.160 |
+| **Owners keep** | **3.750** | **2.290** | **6.455** |
+| **Change from current rules before automation** | — | **−39%** | **+72%** |
+
+Owners sacrifice substantially before automation. After half of labor income disappears, they still keep $2.705 trillion more annually than under today’s rules before automation.
+
+## 5. Two different verdicts
+
+### Does it add up?
+
+**Yes in all four main cases. Only conditionally in the real world.**
+
+It requires:
+
+- Machines to maintain production.
+- Lost wages to become taxable business profits.
+- The government to collect at least approximately the amounts estimated.
+- Investment to continue despite substantially higher taxes.
+- Enough affordable homes, food, energy and healthcare to exist.
+- People to continue working sufficiently despite high combined taxes and repayments.
+
+The weakest assumption is collecting a 60% profit tax with only 15% leakage. At 50% labor loss, avoidance reaching approximately 18.2% eliminates the surplus.
+
+Neither the tax base nor that collection rate is proven.
+
+### Will America actually do it?
+
+| Event | My estimated probability |
+|---|---:|
+| Full implementation by 2030 | 2% |
+| If implemented, original living standard maintained through 2040 | 40% |
+
+Congress would need to legislate by 2027, establish company-level international tax collection and nationwide land valuations, begin building housing immediately, and introduce payments and taxes together in stages during 2028–29.
+
+The political obstacle is enormous: business owners would face immediate losses before automation made them richer. Landowners would resist annual taxation. A credible threat of widespread permanent unemployment could change those politics.
+
+## 6. Five sentences at the kitchen table
+
+You have lost your job, but your income has not disappeared.
+
+If you live alone, you still receive about $2,300 a month.
+
+Your healthcare continues, and your repayments stop.
+
+The companies earning money from machines now pay most of the bill when jobs disappear.
+
+We can protect that living standard only if the machines produce enough and we actually collect the money.
