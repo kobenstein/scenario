@@ -11,8 +11,8 @@ no other bracket marker, every clip id in clips_cfg.json with a transcript. vo-v
 usage: vo_from_skript.py [vo-v6.txt] [vo-v6-ton.txt]"""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); FILM = os.path.normpath(os.path.join(HERE, '..', '..'))
-SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(FILM, 'skript', 'vo-v6.txt')
-OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(FILM, 'skript', 'vo-v6-ton.txt')
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(FILM, 'skript', 'vo-v13.txt')
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(FILM, 'skript', 'vo-v13-ton.txt')
 CFG = json.load(open(os.path.join(HERE, 'clips_cfg.json')))
 out = []
 for l in (x.strip() for x in open(SRC, encoding='utf8').read().splitlines()):

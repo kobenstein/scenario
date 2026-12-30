@@ -33,7 +33,7 @@
   "lt_sub": "ORIGINAL FOOTAGE · INSILICO MEDICINE · THE BIOCENTURY SHOW, DEC 2026",
   "src_start": 2977.7,
   "src_end": 2986.255,
-  "est_dur": 12.0,
+  "est_dur": 8.555,
   "word_t": [
    0.0,
    0.11,
@@ -94,14 +94,15 @@
   ],
   "topic": "chapter 3: the drift runs both ways; the DNA is intact, the cell lost its place",
   "source": "PYjPqq8P70s 4:06.0-4:21.0",
-  "tc_note": "Speaker not named on screen; the video explains the Cell study (ICE mice). Cut 23.12.2026 from the download (C4.mkv, file 5,95–20,92 s = 14,98 s, 1080p29,97): starts on 'We used to think', ends after 'again.' before 'And if we can do that'. Whisper (wizper + whisper word level) hears 'lines of a recipe', NOT 'parts' (clips-kandidaten.json): wording follows the audio. The source has a MUSIC BED (about -29 dB under the speech, -20 LU): the clip sound in C4.mp4 is the Demucs vocals stem (htdemucs_ft, 4 shifts), music down to about -44 dB; C4-originalton.mp4 keeps the original mix (local only). 24.12.2026: PICTURE in-point 0.40 s later (pic_in): the source cuts from the mouse B-roll to the speaker at file 0.334 s; the sound still starts on 'We used to think' (moving the sound in-point would cut 'We used'), the picture holds the first speaker frame (0.40 s) for the first 0.40 s of the slot, under the portal in, then runs in sync. Picture source for the frames: clips/C4-bild.mp4 (C4.mkv from 5.95 s, video only, frame-exact with C4.mp4, runs 1.2 s past the out-point for the pull-out).",
+  "tc_note": "Speaker not named on screen; the video explains the Cell study (ICE mice). Cut 23.12.2026 from the download (C4.mkv, file 5,95–20,92 s = 14,98 s, 1080p29,97): starts on 'We used to think', ends after 'again.' before 'And if we can do that'. Whisper (wizper + whisper word level) hears 'lines of a recipe', NOT 'parts' (clips-kandidaten.json): wording follows the audio. The source has a MUSIC BED (about -29 dB under the speech, -20 LU): the clip sound in C4.mp4 is the Demucs vocals stem (htdemucs_ft, 4 shifts), music down to about -44 dB; C4-originalton.mp4 keeps the original mix (local only). 24.12.2026: PICTURE in-point 0.40 s later (pic_in): the source cuts from the mouse B-roll to the speaker at file 0.334 s; the sound still starts on 'We used to think' (moving the sound in-point would cut 'We used'), the picture holds the first speaker frame (0.40 s) for the first 0.40 s of the slot, under the portal in, then runs in sync. Picture source for the frames: clips/C4-bild.mp4 (C4.mkv from 5.95 s, video only, frame-exact with C4.mp4, runs 1.2 s past the out-point for the pull-out). 30.12.2026: heard only. The film draws its own picture for it (3.27, lib/b_recipe.mjs), word_t = word starts in the cut (pocketsphinx).",
   "url": "https://www.youtube.com/watch?v=PYjPqq8P70s&t=243s",
   "lower_third": "ORIGINAL FOOTAGE · HARVARD MEDICAL SCHOOL · 2023",
   "lt_name": "HARVARD MEDICAL SCHOOL · 2023",
   "lt_sub": "ORIGINAL FOOTAGE",
   "src_start": 246.0,
   "src_end": 261.0,
-  "est_dur": 15.0,
+  "est_dur": 14.98,
+  "word_t": [0.0, 0.19, 0.33, 0.43, 0.71, 0.93, 1.7, 1.82, 2.04, 2.41, 2.5, 2.54, 2.99, 3.21, 4.43, 4.69, 4.72, 5.19, 6.01, 6.16, 6.51, 6.77, 6.92, 7.19, 8.15, 8.31, 8.53, 8.63, 9.4, 9.55, 9.86, 10.15, 10.51, 10.62, 10.97, 12.03, 12.13, 12.3, 12.46, 12.63, 13.02, 13.6, 13.74, 13.81, 14.07, 14.25, 14.49],
   "pic_in": 0.4,
   "pic_file": "C4-bild.mp4"
  },
@@ -144,7 +145,7 @@
   "lt_sub": "ORIGINAL FOOTAGE · NOBEL LAUREATE · NOBEL PRIZE, 2017",
   "src_start": 53.05,
   "src_end": 66.31,
-  "est_dur": 15.0
+  "est_dur": 13.26
  },
  "C6": {
   "ampel": "gelb",
@@ -183,7 +184,7 @@
   "lt_sub": "ORIGINAL FOOTAGE · INSILICO MEDICINE · THE BIOCENTURY SHOW, DEC 2026",
   "src_start": 2157.2,
   "src_end": 2168.64,
-  "est_dur": 13.8,
+  "est_dur": 11.44,
   "word_t": [
    0.0,
    0.14,
@@ -252,6 +253,6 @@
   "lt_sub": "ORIGINAL FOOTAGE · OPTISPAN PODCAST · 11 MARCH 2025",
   "src_start": 450.38,
   "src_end": 464.6,
-  "est_dur": 15.0
+  "est_dur": 14.22
  }
 }

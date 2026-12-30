@@ -16,7 +16,7 @@ rm -rf "$W/clipwav"; mkdir -p "$W/clipwav" "$W/out"
 $PY "$HERE/clips_wav.py" "$W/clipwav" "$CLIPS"
 $PY "$HERE/build_vo.py" "$HERE" "$W" "$W/clipwav"
 $PY "$HERE/clips_json.py" "$HERE" "$W/clipwav"
-$PY "$HERE/mix.py" "$HERE" "$W"
+$PY -B "$HERE/mix.py" "$W"
 $PY "$HERE/subs.py" "$HERE" "$HERE"
 $PY "$HERE/../../../../tools/clip_check.py" "$HERE/clips.json" "$HERE/timing.json" || true
 echo "done: $HERE/timing.json, $W/mix.m4a"

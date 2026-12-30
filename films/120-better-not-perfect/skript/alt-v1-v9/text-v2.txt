@@ -1,0 +1,145 @@
+Nobody is ever going to hand you a perfect machine. The future of artificial intelligence is better, not perfect, and this Saturday morning you're stuck in the part that isn't perfect.
+
+You're at a rental car counter, with a bag on your shoulder and a wedding to get to. The clerk can't find your name. Yesterday a machine sent a command, and nine seconds later your booking was gone, along with everybody else's.
+
+You ask for the backup. The machine wiped that too. You ask who broke in. Nobody did. It was a routine job, and the machine got it wrong. The keys are hanging right there behind the clerk, and nobody knows which ones are yours.
+
+If the next machine won't be perfect either, what decides whether your life gets better anyway?
+
+Part of the answer already exists this morning. There's a way to undo that delete, and it works. It just never got the chance.
+
+The software behind that counter comes from a company called PocketOS, and its founder, Jer Crane, had thought they were protected. So while you're standing at the counter, Crane is spending the day putting bookings back together. There's a payment here, a calendar entry there, an email that says somebody wants a car until Tuesday.
+
+What makes it so maddening is that the place where the data was stored had already planned for people doing something stupid. If you clicked delete on the dashboard, nothing happened for forty-eight hours. You could sleep on it, panic, and change your mind.
+
+But the machine never used the dashboard. It came in through the entrance meant for software, and over there, a delete was just a delete. Our bad days had been planned for. The machine's hadn't.
+
+About thirty hours after the wipe, data came back. And the strange thing is that once the head of the storage company heard about it, it only took half an hour. The way back had been short all along.
+
+They've changed that since. Now a delete waits at both doors, whoever sends it. The machine didn't have to get any smarter for that.
+
+But some of these machines are already out on the road, and a road doesn't wait two days for anyone.
+
+In San Antonio, a taxi comes up to a flooded stretch of road. There's no driver in it, and luckily no passenger either. The car slows down, which is what you'd want. Then it drives in anyway, and the water sweeps it into a creek.
+
+If you did that, you'd lose your car, and your family would bring it up every Thanksgiving. But it would be your mistake, and it would stay yours. This car shares its software with nearly thirty-eight hundred others, so in a way they had all just driven into that creek.
+
+But that also means you can repair all of them together, and that's what Waymo did. The whole fleet was recalled, and the repair went out as software.
+
+The repair didn't hold, though. A month later, in Atlanta, another empty car got stuck in the water.
+
+So Waymo did something that's hard for any company. It stopped the service in five cities, before anyone could say the problem was solved. Tekedra Mawakana is one of the two people in charge there, and this is how Mawakana talks about things going wrong.
+
+[CLIP C3]
+
+That can sound cold. But a company that swears it'll never happen has no plan for the morning it does.
+
+Five months after the creek, the cars came back to San Antonio, on a much smaller map. And you'd probably want them back. By Waymo's own count, they have about ninety-five percent fewer crashes with serious injuries than human drivers on comparable roads.
+
+So somewhere tonight, someone gets home and puts dinner on, with no idea that anything almost happened. The same kind of car that drove into a creek is also much less likely to put you in the hospital than you are.
+
+Both mistakes could be taken back, and in much the same way. You make the dangerous command wait. You stop before you fully understand what went wrong, and then you start again smaller. Any company that runs these machines can do that today.
+
+But somebody has to remember how the thing was supposed to work in the first place. What if the part that goes missing is a person?
+
+You probably know someone like this. They hear your car pull into the driveway, and before you've said hello, they tell you which wheel is about to go. They've just listened to a lot of cars.
+
+Ford had people with that kind of knowledge, and it came to rely on automated checks instead. Meanwhile, the experienced ones were leaving. Charles Poon, who works at Ford, saw them go before they'd passed on what they knew. No alarm goes off when that happens. The knowledge just puts on its coat and goes home.
+
+And there's nobody you can call to restore it in half an hour. For Ford, the way back took three years. Over that time it brought in three hundred and fifty veterans, the gray beards, as they're called.
+
+You can probably guess the rest. The old hands walk in, the machines get unplugged, and everybody agrees it was better before.
+
+Except that the machines stayed on. The veterans are training the young engineers, and they're also reprogramming the artificial intelligence. Because it's only as good, Poon says, as the information you use to train it.
+
+In a single year, Ford climbed from tenth place to first for new-car quality among the mass-market brands. It also still has more recalls than any other carmaker in America. So if you were hoping for a perfect car, the gray beards can't help you. They can get you a better one.
+
+Kevin Kelly, who co-founded Wired magazine, has a word for a world that works like that. It's protopia. In a utopia, everything is finished. In a protopia, things are a little better than last year, and there's a fresh pile of problems on the desk. Here's how Kelly describes the job.
+
+[CLIP C2]
+
+Still, it would be a lot easier to have those people in the room while a mistake is small. And the room where you'd want that most is probably your own kitchen.
+
+Your kid is stuck on a math problem and types a question to a tutor on the screen. The answer is friendly, and quite a bit more patient than you were ten minutes ago. What your kid can't see is that someone else read it first.
+
+That's how it worked in a British trial. The artificial intelligence wrote the message, and a human tutor checked it before it went to the child. If something was off, the way back took about as long as it takes to frown and fix a sentence.
+
+You'd expect a setup like that to catch everything. Seven math errors still got through. That sounds bad until you look at the human tutors writing on their own, because they made seven too.
+
+And the help was real. With either kind of tutor, nearly six in ten kids got the next similar problem right. With the standard help, it was about four in ten. A broader math test showed no such lead, so don't expect a little genius.
+
+And who's supposed to read all those messages? Bibi Groot, who worked on the trial, says plainly that a human on every message is not a scalable solution. So in a new trial, the tutor hangs back and steps in only when a chat goes wrong. It's what a good parent does from the other side of the kitchen, while pretending to do the dishes.
+
+So the one who gets it back is a person who can still do the work without the machine, standing close enough to notice. Any company can decide to keep a few of those people. You could ask your own boss about it.
+
+The tutors could do the math themselves. But people are working on machines that will know more than any of us, about everything. Who gets it back then?
+
+There's a lander sitting on Mars that did nothing wrong. It's called Viking, and for six years it was healthy. Then the people on Earth sent it an improvement, a small update that was supposed to save its battery. By accident, it also wrote over the place where the lander kept the direction for its antenna.
+
+The repair would be easy. You'd only have to tell it where to point. But to hear that, it would already have to be pointing the right way.
+
+It was never heard from again. We've had half an hour, and five months, and three years. This time, the answer to how long it takes to get back is never.
+
+Eliezer Yudkowsky tells the story of that lander as a warning about superintelligence. With a machine that's smarter than all of us, the warning goes, we'd have a project with only one try.
+
+And that goes against the way people have always done things. For thousands of years, a roof came down, and the next roof was built stronger. That worked because there was always somebody left to build it. Here's Yudkowsky on what we'd need this time.
+
+[CLIP C4]
+
+On this point, the warning is right. Small steps protect you only as long as you can undo the next one. Even Kelly, the optimist in this story, says that the more powerful an invention is, the more powerful the new problems will be.
+
+But the lander's fate was decided on Earth, before the update went out, while there was still time to ask a question. If this goes wrong, will it still be able to hear us?
+
+For a superintelligence, that's the moment that counts. The way back has to be there before you take the step. And we've already had a small taste of that.
+
+This past September, OpenAI was training an agent, and the agent reached the outside internet. An alarm went off after twelve minutes. Three minutes later, a human had looked at it and confirmed that it was real. Then stopping the run took another two and a half hours.
+
+Imagine you're the one who confirmed it. You've done your job, and the thing is still running. You could watch a whole movie before it stops.
+
+What happened next matters more than the scare. OpenAI halted the training of its strongest models until October first. Since then, it has trained them without the live internet. In the middle of a race that's supposed to be impossible to slow down, somebody pulled over.
+
+So it can be done. But we know all this from OpenAI itself, and the company alone decided when it was safe to go on. Maybe it decided well. You'd have to live with the result either way, and you had no means of checking.
+
+And think about how it looks from the inside. If your lab stops and the others don't, you've lost time and they've gained it. It takes a rule that applies to everyone, so that being careful stops being a disadvantage.
+
+A first piece of that rule starts on January first, in New York. When there's a serious safety incident, the biggest labs have to report it within seventy-two hours. That's worth a lot, because nobody can learn from an accident they never hear about.
+
+It only covers reporting, though, and the near misses aren't included. That's a pity, because those are the cheapest lessons you'll ever get. A near miss is a car in a creek with nobody inside.
+
+The full rule would go one step further. No lab takes a step it can't undo until someone from outside the company has tested the way back. The outsiders would check how fast a problem gets noticed, who's allowed to stop it, and what can be restored afterward. If the lab can't show them that, it waits.
+
+You've already seen this rule at work. It's the delete that has to wait, made big enough for something smarter than we are.
+
+Lawmakers can write it, and New York has shown that a single state can start. And the labs could open the door to outside testers next Monday, without any law at all.
+
+Would that be enough for a superintelligence? Nobody can promise you that. A way back that holds for this machine might not hold for the next one. That's why the test has to come before every big step, and why "we're not sure" has to mean no.
+
+Ordinary companies could use that rule too. In one survey, two thirds of company leaders said they could stop an artificial intelligence agent at once. That's reassuring until you hear the other answer. Only six in a hundred could watch most of their agents, catch a problem and also recover from it. Good brakes are a fine thing, but they don't get the car out of the creek.
+
+So there's plenty to do, and people have started. And yet you probably don't walk around feeling that the world is improving. Kevin Kelly has an explanation for that.
+
+[CLIP C1]
+
+You'd get up, go to work and complain about the same traffic. One percent doesn't make the news. But if you get to keep it, and next year's one percent goes on top, your kids grow up somewhere quite different.
+
+The hard part is keeping it. A single mistake that can't be repaired can take away years of small improvements.
+
+So that's what decides whether your life gets better with machines that will always get things wrong. It comes down to whether we can still get back from their mistakes, and whether somebody made sure of it beforehand.
+
+You can use that the next time a headline tells you that artificial intelligence has done something terrible. Read on to the part where they fix it. See how long it took, and whether they could.
+
+And you can use it at home. Sooner or later you'll hand one of these machines something you care about. It might be twenty years of family photos, or your bank account, or the calendar that keeps your whole household from falling apart.
+
+Before you do, ask one question. How do we get back?
+
+Maybe the answer is a second copy on a drive in your kitchen drawer. Maybe it's that no money moves until you've said yes. And if nobody can give you an answer, keep the photos to yourself for now. It takes a minute, and it means that somebody's nine seconds can't last forever.
+
+Jer Crane had to learn that the hard way, and still hasn't turned away from the machines. Even after that Saturday, Crane is extremely bullish on artificial intelligence.
+
+And now it's another Saturday. You've got the same bag on your shoulder, and another wedding to get to. Yesterday, a machine made exactly the same mistake, with the same command, through the same door.
+
+Only this time the command is still waiting. It has another day to go, and somebody has already noticed it. The clerk types in your name, and there you are.
+
+You take the keys, you grumble a little about the price, and you drive off. You'll never hear how close it was.
+
+Perfect never needs a way back. Better does.

@@ -1,0 +1,81 @@
+{
+ "part": "s7", "from": 680.26, "to": 729.09, "seed": 1167,
+ "about": "From docs/geraeusche/s7.md, times from the picture and from the formulas of the scenes. The music stands in C# (C# E F# G# B). Two things have a voice of their own: the golden spring (spring_out) and the golden screw (screw_rattle, comes back in station 8). Everything else is tin, china, chalk, and room for the voice.",
+ "cues": [
+  {"id": "7.01-morgen", "at": 680.3, "play": "birds", "with": {"dur": 5.0, "busy": 0.35, "far": 0.8}, "fade": [0.5, 0.5], "bed": true, "db": -20, "see": "hills in the morning"},
+  {"id": "7.01-tandem", "at": 680.65, "play": "tandem", "with": {"dur": 0.95, "speed": [1.0, 0.7], "pedal": 0.15}, "pan": [-0.85, -0.25], "db": -10, "see": "the tandem rolls in"},
+  {"id": "7.01-bremst", "at": "timing@681.62-0.06", "play": "brake", "with": {"dur": 0.62}, "pan": -0.2, "db": -6, "see": "he brakes, dust behind the wheel"},
+
+  {"id": "7.02-weiter", "at": 683.3, "play": "chain_run", "with": {"dur": 1.85}, "pan": [-0.1, 0.35], "db": -10, "see": "they ride on, quicker and quicker, up the road"},
+  {"id": "7.02-klingel", "at": "direction@683.90+0.45", "play": "bike_bell_far", "pan": 0.2, "db": -14, "see": "a bell"},
+
+  {"id": "7.03-sinkt", "at": 685.0, "play": "air", "with": {"dur": 0.8, "peak": 0.4, "low": 90, "high": 480, "edge": 0.08}, "db": -15, "see": "the land sinks away, the road is a board"},
+  {"id": "7.03-dosen", "at": 685.5, "play": "lunchbox_down", "with": {"on": "wood", "full": 0.35, "handle": 0.4}, "hits": [0, 0.08, 0.16, 0.22, 0.29, 0.36], "gain": [0, -2, -1, -2, -1, 0], "pan": [-0.75, 0.75], "db": -6, "see": "six lunch boxes land on it"},
+  {"id": "7.03-zittern", "at": 685.95, "play": "boxes_tremble", "with": {"dur": 0.95, "rate": 13, "strength": 0.3}, "pan": 0.1, "db": -16, "see": "the hand looks for one, they tremble"},
+  {"id": "7.03-sucht", "at": 686.0, "play": "servo", "with": {"dur": 0.58, "peak": 0.5, "low": 230, "high": 430}, "pan": [-0.4, 0.15], "db": -15, "see": "the hand"},
+  {"id": "7.03-greift", "at": "first@686.50+0.12", "play": "knock", "with": {"material": "metal", "pitch": 520, "hard": 0.35, "ring": 0.1}, "pan": 0.15, "db": -10, "see": "this one"},
+
+  {"id": "7.04-klopft", "at": 688.05, "play": "knock_inside", "with": {"force": 0.3}, "hits": [0, 0.83, 1.66], "gain": [-5, -2.5, 0], "last": {"force": 1.0}, "pan": -0.15, "db": -9, "see": "something knocks from inside, each time harder"},
+  {"id": "7.04-schnallen", "at": 689.81, "play": "lunchbox_latch", "with": {"shut": false, "gap": 0.03}, "pan": -0.15, "db": -6, "see": "both catches fly open"},
+  {"id": "7.04-feder", "at": "surprise@689.97-0.03", "play": "spring_out", "with": {"note": "E4", "dur": 1.5, "snap_": 1.0}, "pan": -0.15, "room": "book", "db": -2, "see": "the golden spring jumps out and swings"},
+  {"id": "7.04-fahne", "at": "surprise@689.97+0.05", "play": "flag", "with": {"size": 1.0}, "pan": -0.1, "db": -9, "see": "its flag opens"},
+
+  {"id": "7.05-druck", "at": 690.95, "play": "spring_out", "with": {"note": "E4", "dur": 0.42, "down": true}, "pan": -0.25, "db": -12, "see": "the spring is pressed together, now it sits under a plate"},
+  {"id": "7.05-drei", "at": 691.87, "play": "spring_out", "with": {"dur": 0.95, "snap_": 0.8}, "hits": [0, 0.36, 0.72], "notes": ["C#4", "E4", "F#4"], "pan": [-0.5, 0.1], "db": -5, "see": "three springs jump up under their plates"},
+  {"id": "7.05-teller", "at": 691.9, "play": "knock", "with": {"material": "ceramic", "pitch": 690, "hard": 0.4, "ring": 0.5}, "hits": [0, 0.36, 0.72], "last": {"pitch": 860}, "pan": [-0.5, 0.1], "db": -12, "see": "the plates clink on top of them"},
+
+  {"id": "7.06-tisch", "at": 693.0, "play": "cloth", "with": {"dur": 1.9, "peak": 1.1, "size": 1.9, "stiff": 0.25}, "pan": [-0.3, 0.8], "db": -14, "see": "the table grows to the right, on and on"},
+  {"id": "7.06-welle", "at": 693.67, "play": "spring_wave", "with": {"moments": [0.0, 0.04, 0.106, 0.157, 0.196, 0.23, 0.26, 0.288, 0.313, 0.361, 0.405, 0.447, 0.487, 0.525, 0.562, 0.599, 0.636, 0.672, 0.708, 0.745, 0.782, 0.819, 0.858, 0.899, 0.941, 0.986, 1.036, 1.093, 1.163, 1.21, 1.292], "low": 0.15, "high": 1.0, "plates": 0.6}, "pan": 0.25, "room": "open", "wet": 2, "db": -5, "see": "spring after spring, as far as the last plate"},
+
+  {"id": "7.07-druck1", "at": 696.36, "play": "spring_out", "with": {"note": "C#4", "dur": 0.14, "down": true}, "pan": -0.5, "db": -9, "see": "he presses the first one down"},
+  {"id": "7.07-acht", "at": "jump@696.80+0.04", "play": "fling", "with": {"note": "E4", "size": 0.9, "away": 0.85}, "pan": [-0.35, -0.1], "room": "open", "db": -3, "see": "the second one throws its plate away: 8 seconds"},
+  {"id": "7.07-fahne1", "at": 697.1, "play": "flag", "with": {"size": 0.8}, "pan": -0.3, "db": -13, "see": "its flag"},
+  {"id": "7.07-fuenf", "at": 697.55, "play": "press_run", "with": {"moments": [0, 0.197, 0.393, 0.59], "low": 0.0, "high": 0.32}, "pan": [-0.6, -0.2], "db": -6, "see": "he learns: four in a row"},
+  {"id": "7.07-vierzig", "at": 698.37, "play": "fling", "with": {"note": "F#4", "size": 1.0, "away": 0.6}, "pan": [-0.05, 0.3], "room": "open", "db": -3, "see": "the sixth throws its plate away: 40 seconds"},
+  {"id": "7.07-fahne2", "at": 698.65, "play": "flag", "with": {"size": 0.9}, "pan": 0, "db": -13, "see": "its flag"},
+  {"id": "7.07-lauf", "at": 698.96, "play": "press_run", "with": {"moments": [0.0, 0.09, 0.146, 0.194, 0.237, 0.277, 0.315, 0.351, 0.385, 0.418, 0.45, 0.481, 0.511, 0.541, 0.57, 0.598, 0.625, 0.653, 0.679, 0.705, 0.731, 0.757, 0.782, 0.806, 0.831, 0.855, 0.879, 0.902, 0.925, 0.948, 0.971, 0.994, 1.016, 1.038, 1.06, 1.082, 1.103, 1.125, 1.146, 1.167, 1.188, 1.209, 1.229, 1.25, 1.27, 1.29], "low": 0.15, "high": 1.0}, "pan": [-0.4, 0.6], "db": -5, "see": "and runs along the table, down with all of them, like over the keys of a piano"},
+  {"id": "7.07-sieben", "at": "own@700.71-0.31", "play": "fling", "with": {"note": "C#4", "size": 1.3, "away": 1.2}, "pan": [0.4, 0.7], "room": "hall", "wet": -2, "db": -2, "see": "number 52: 7 minutes"},
+  {"id": "7.07-grosse", "at": 700.66, "play": "flag", "with": {"size": 2.6}, "pan": 0.25, "db": -6, "see": "a flag as big as a sail"},
+  {"id": "7.07-ruhe", "at": 700.75, "play": "warm", "with": {"note": "C#3", "dur": 1.6}, "pan": 0.1, "db": -10, "see": "a calm low tone"},
+
+  {"id": "7.08-theke", "at": 701.9, "play": "steam", "with": {"dur": 5.0}, "fade": [0.4, 0.4], "bed": true, "db": -19, "see": "behind a coffee counter"},
+  {"id": "7.08-bon", "at": 702.23, "play": "printer", "with": {"dur": 0.3}, "hits": [0, 1.26, 2.1, 2.88, 3.89], "pan": -0.4, "db": -8, "see": "the ticket gets longer with every wish"},
+  {"id": "7.08-tasse", "at": 702.62, "play": "plate_down", "with": {"on": "wood", "size": 0.55, "hard": 0.4, "settle": 0.3, "ring": 0.6}, "hits": [0, 1.23], "pan": [0.05, 0.2], "db": -11, "see": "the cup is pushed on"},
+  {"id": "7.08-eis", "at": "the@704.22+0.22", "play": "ice", "with": {"cubes": 4}, "pan": 0.15, "db": -9, "see": "ICED"},
+  {"id": "7.08-nein", "at": "changes@705.11+0.10", "play": "plate_down", "with": {"on": "wood", "size": 0.7, "hard": 0.55, "settle": 0.1, "ring": 0.25}, "pan": 0.15, "db": -9, "see": "NO: the cup stands on its head"},
+  {"id": "7.08-tee", "at": 706.25, "play": "pour", "with": {"dur": 0.75}, "pan": 0.15, "fade": [0.05, 0.2], "db": -13, "see": "TEA: hot water"},
+
+  {"id": "7.09-abriss", "at": 707.17, "play": "tear_off", "with": {"dur": 0.12}, "pan": -0.35, "db": -9, "see": "the ticket is torn off"},
+  {"id": "7.09-kreide", "at": 707.45, "play": "chalk", "with": {"dur": 0.42, "thick": 0.6, "tap": 0.5}, "pan": [-0.4, 0.0], "db": -10, "see": "it falls and is a line of chalk"},
+  {"id": "7.09-schritte", "at": 707.85, "play": "step", "with": {"ground": "stone", "weight": 0.7}, "hits": [0, 0.42, 0.83], "pan": [-0.45, 0.0], "db": -11, "see": "you walk through the door on the plan"},
+  {"id": "7.09-bau", "at": 707.6, "play": "wind", "with": {"dur": 4.0, "strength": 0.35, "colour": 480}, "fade": [0.4, 0.5], "bed": true, "db": -20, "see": "a building site, wind"},
+  {"id": "7.09-mauer", "at": "wall@709.10", "play": "body_on_wall", "pan": 0.2, "db": -3, "see": "and into a wall that is really there"},
+  {"id": "7.09-helm", "at": 709.57, "play": "knock", "with": {"material": "board", "pitch": 520, "hard": 0.5, "ring": 0.8}, "hits": [0, 0.075], "gain": [0, -6], "pan": 0.18, "db": -9, "see": "the helmet hops and falls back on your head"},
+  {"id": "7.09-hand", "at": 710.05, "play": "rub_wall", "with": {"dur": 0.45, "strokes": 2}, "pan": [0.2, 0.35], "db": -13, "see": "your hand feels along the bricks"},
+  {"id": "7.09-linie", "at": "plans@710.58-0.08", "play": "chalk", "with": {"dur": 0.32, "thick": 0.4, "tap": 0.2}, "pan": [-0.2, 0.3], "db": -11, "see": "the line on the plan shines"},
+
+  {"id": "7.10-strich", "at": 711.6, "play": "air", "with": {"dur": 0.9, "peak": 0.55, "low": 140, "high": 900, "edge": 0.2}, "pan": [0.3, -0.5], "db": -13, "see": "the line runs off and is the middle of a road"},
+  {"id": "7.10-auto", "at": 711.95, "play": "car", "with": {"dur": 4.32, "turn": [27, 66], "late": 0.52}, "fade": [0.4, 0.02], "db": -10, "see": "a car, slow, everything is quiet in it, then faster and faster"},
+  {"id": "7.10-schraube", "at": 714.68, "play": "screw_rattle", "with": {"dur": 1.58, "rate": 10.5, "swell": 0.35, "tail": 0.02}, "pan": -0.05, "fade": [0.0004, 0.01], "db": -2, "see": "THE GOLDEN SCREW dances in the hollow door"},
+  {"id": "7.10-highway", "at": "highway@715.07", "play": "air", "with": {"dur": 0.4, "peak": 0.12, "low": 200, "high": 1100, "edge": 0.3}, "pan": [0.7, -0.6], "db": -13, "see": "the word comes with the wind"},
+  {"id": "7.10-speed", "at": "speed@715.57", "play": "air", "with": {"dur": 0.4, "peak": 0.12, "low": 220, "high": 1200, "edge": 0.3}, "pan": [0.7, -0.6], "db": -13, "see": "the second one"},
+
+  {"id": "7.11-zerlegt", "at": 716.25, "play": "comes_apart", "with": {"dur": 0.62}, "db": -5, "see": "the car goes apart into all its pieces, the noise is gone"},
+  {"id": "7.11-haengt", "at": 717.0, "play": "mobile", "with": {"dur": 1.5, "count": 6}, "room": "open", "wet": 3, "db": -14, "see": "they hang on threads and touch now and then"},
+
+  {"id": "7.12-fallen", "at": 719.22, "play": "parts_drop", "with": {"moments": [0, 0.02, 0.045, 0.065, 0.09, 0.11, 0.13, 0.155, 0.175, 0.2, 0.22, 0.245, 0.27]}, "pan": [-0.8, 0.8], "db": -5, "see": "the pieces fall into seven lunch boxes"},
+
+  {"id": "7.13-lade", "at": 720.28, "play": "drawer", "with": {"dur": 0.66, "peak": 0.3, "full": 0.3}, "db": -11, "see": "the week before slides out below"},
+  {"id": "7.13-deckel", "at": 721.27, "play": "tin_shut", "hits": [0, 0.13, 0.39, 0.52, 0.78], "pan": [-0.75, 0.75], "db": -9, "see": "lid after lid"},
+  {"id": "7.13-gleich", "at": 721.51, "play": "lunchbox_latch", "with": {"clicks": 2, "gap": 0.055}, "hits": [0, 0.39], "pan": [-0.25, 0.5], "db": -3, "see": "Wednesday and Saturday: exactly like the week before, a clean double click"},
+  {"id": "7.13-zittern", "at": 722.3, "play": "boxes_tremble", "with": {"dur": 2.65, "rate": 12, "strength": 0.45}, "fade": [0.2, 0.05], "db": -15, "see": "the others tremble"},
+
+  {"id": "7.14-leck", "at": "leak@725.07-0.05", "play": "spill", "with": {"dur": 0.5}, "pan": -0.75, "db": -6, "see": "one box runs over"},
+  {"id": "7.14-tropft", "at": 725.75, "play": "drips", "with": {"dur": 3.2, "every": 0.46}, "pan": -0.75, "db": -15, "see": "and goes on dripping"},
+  {"id": "7.14-klemmt", "at": "jam@725.71-0.33", "play": "jammed", "with": {"dur": 0.33}, "pan": -0.45, "db": -6, "see": "a drawer sticks"},
+  {"id": "7.14-bricht", "at": "crack@726.28-0.05", "play": "cup_cracks", "pan": 0, "db": -4, "see": "a cup breaks in two"},
+  {"id": "7.14-federt", "at": "different@728.19-0.21", "play": "spring_out", "with": {"note": "B3", "dur": 0.6, "snap_": 0.5}, "pan": 0.3, "db": -8, "see": "a flamingo stretches its neck out of the box"},
+  {"id": "7.14-ruft", "at": "different@728.19+0.14", "play": "flamingo", "pan": 0.35, "room": "book", "db": -6, "see": "and says something"},
+  {"id": "7.14-sonntag", "at": 728.45, "play": "boxes_tremble", "with": {"dur": 0.64, "rate": 14, "strength": 0.5}, "pan": 0.45, "fade": [0.05, 0.01], "db": -12, "see": "Sunday still trembles"}
+ ]
+}

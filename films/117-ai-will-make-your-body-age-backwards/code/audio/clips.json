@@ -15,12 +15,12 @@
    "placeholder": false,
    "fallback": false,
    "dur": 8.555,
-   "slot_start": 236.14,
-   "slot_end": 244.695,
+   "slot_start": 149.6,
+   "slot_end": 158.155,
    "sec": "2",
    "transcript": "I can actually predict your age by, you know, photo better than I can predict it by just looking at you.",
-   "in": 236.14,
-   "out": 244.695,
+   "in": 149.6,
+   "out": 158.155,
    "ampel": "gelb",
    "einordnung": "Alex Zhavoronkov builds machines like these, and he makes a claim that sounds almost rude to every doctor who ever guessed your age.",
    "burned": false,
@@ -52,7 +52,7 @@
    "id": "C4",
    "kind": "clip",
    "speaker": "Harvard Medical School",
-   "role": "explainer video on the Cell study (ICE mice), narrator not named on screen",
+   "role": "explainer video",
    "source": "PYjPqq8P70s 4:06.0-4:21.0",
    "url": "https://www.youtube.com/watch?v=PYjPqq8P70s&t=243s",
    "src_start": 246.0,
@@ -61,13 +61,13 @@
    "file": "C4.mp4",
    "placeholder": false,
    "fallback": false,
-   "dur": 14.976,
-   "slot_start": 340.115,
-   "slot_end": 355.091,
+   "dur": 14.975,
+   "slot_start": 264.025,
+   "slot_end": 279.0,
    "sec": "3",
    "transcript": "We used to think that aging was like lines of a recipe being erased. Once a mutation occurred, the DNA code was lost forever. But now we know that cells still have the DNA intact. We just need to teach them how to read that code again.",
-   "in": 340.115,
-   "out": 355.091,
+   "in": 264.025,
+   "out": 279.0,
    "ampel": "gelb",
    "einordnung": "The Harvard lab behind that experiment explained it like this.",
    "burned": false,
@@ -93,7 +93,7 @@
      "Once a mutation occurred,"
     ],
     [
-     6.01,
+     5.96,
      "the DNA code was lost forever."
     ],
     [
@@ -101,11 +101,11 @@
      "But now we know that cells"
     ],
     [
-     9.84,
+     9.81,
      "still have the DNA intact."
     ],
     [
-     11.97,
+     11.98,
      "We just need to teach them"
     ],
     [
@@ -129,12 +129,12 @@
    "placeholder": false,
    "fallback": false,
    "dur": 13.26,
-   "slot_start": 406.971,
-   "slot_end": 420.231,
+   "slot_start": 330.73,
+   "slot_end": 343.99,
    "sec": "3",
    "transcript": "After 10 years, I'm going to have a small clinic. I have a medical license and I'm going to hire you as a receptionist. So, don't worry. It's a true story.",
-   "in": 406.971,
-   "out": 420.231,
+   "in": 330.73,
+   "out": 343.99,
    "ampel": "gelb",
    "einordnung": "The project was so risky that he made a young colleague an unusual promise.",
    "burned": false,
@@ -148,7 +148,7 @@
      "After 10 years,"
     ],
     [
-     0.95,
+     0.98,
      "I'm going to have a small clinic."
     ],
     [
@@ -188,12 +188,12 @@
    "placeholder": false,
    "fallback": false,
    "dur": 11.44,
-   "slot_start": 721.111,
-   "slot_end": 732.551,
+   "slot_start": 642.83,
+   "slot_end": 654.27,
    "sec": "5",
    "transcript": "There is no drug that has conclusively demonstrated the ability to give you one year of life if you are a healthy, optimized individual.",
-   "in": 721.111,
-   "out": 732.551,
+   "in": 642.83,
+   "out": 654.27,
    "ampel": "gelb",
    "einordnung": "Not today. Even the man whose machines designed rentosertib says so.",
    "burned": false,
@@ -207,11 +207,11 @@
      "There is no drug"
     ],
     [
-     1.56,
+     1.55,
      "that has conclusively demonstrated"
     ],
     [
-     4.67,
+     4.66,
      "the ability to give you"
     ],
     [
@@ -219,7 +219,7 @@
      "one year of life"
     ],
     [
-     8.38,
+     8.37,
      "if you are a healthy,"
     ],
     [
@@ -227,7 +227,7 @@
      "optimized individual."
     ]
    ],
-   "cue_end": 11.6
+   "cue_end": 11.59
   },
   {
    "id": "C14",
@@ -243,12 +243,12 @@
    "placeholder": false,
    "fallback": false,
    "dur": 14.22,
-   "slot_start": 851.471,
-   "slot_end": 865.691,
+   "slot_start": 742.91,
+   "slot_end": 757.13,
    "sec": "6",
    "transcript": "At the time, I was 53 years old, 53 and a half years old chronologically, and the results I got back were 43, 45, 48, 56, 57, 57, 60, 61, 61. So all over the map.",
-   "in": 851.471,
-   "out": 865.691,
+   "in": 742.91,
+   "out": 757.13,
    "ampel": "gelb",
    "einordnung": "He didn't just say it. He tested it on himself. On the same day, he sent his own sample to several test makers.",
    "burned": false,
@@ -282,7 +282,7 @@
      "56, 57, 57,"
     ],
     [
-     11.51,
+     11.5,
      "60, 61, 61."
     ],
     [

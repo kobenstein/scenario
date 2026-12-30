@@ -1,0 +1,41 @@
+# Verbrauch #120 (Konto B)
+
+| Schritt | Agent | Modell | Denkstufe | Tokens |
+|---|---|---|---|---|
+| Fakten verdichten | Faktenschreiber | Opus 5.6 | high | 75.931 |
+| Text v1 | Texter | Opus 5.6 | high | 97.941 |
+| Hooks (3) | Hook-Schreiber | Opus 5.6 | high | 87.465 |
+| Kritik Runde 1 (text-v2) | Zuschauer-Kritiker | Opus 5.6 | high | 113.635 |
+| Text v3 | Texter | Opus 5.6 | high | 111.633 |
+| Kritik Runde 2 | Zuschauer-Kritiker | Opus 5.6 | high | 114.802 |
+| Text v4 | Texter | Opus 5.6 | high | 101.463 |
+| Kritik Runde 3 | Zuschauer-Kritiker | Opus 5.6 | high | 117.924 |
+| Text v5 | Texter | Opus 5.6 | high | 104.364 |
+| Kritik Runde 4 | Zuschauer-Kritiker | Opus 5.6 | high | 115.914 |
+| Text v6 | Texter | Opus 5.6 | high | 110.217 |
+| Kritik Runde 5 | Zuschauer-Kritiker | Opus 5.6 | high | 114.884 |
+| Text v7 | Texter | Opus 5.6 | high | 96.463 |
+| Regel-Prüfung (vo-v8) | Regel-Prüfer | Opus 5.6 | high | 133.941 |
+| Faktencheck | Faktenprüfer | Opus 5.6 | high | 171.543 |
+| Korrekturen (vo-v9) | Texter | Opus 5.6 | high | 87.032 |
+
+Der Modell-Nachweis entfällt (Lino 29.12.).
+
+## fal-Kosten
+Für diesen Film gilt keine Grenze, die 20 Euro betreffen nur Filme mit KI-Befragung über fal (Lino 30.12.).
+
+| Datum | Wofür | Kosten | Summe |
+|---|---|---|---|
+| 29.12. | Hörfassung v9 (Kokoro, läuft kostenlos im Container) | 0 € | 0 € |
+
+## Neustart 29.12. (Lino: „komplett neu, sodass es wirklich extrem fesselt“)
+| Schritt | Modell | Denkstufe | Tokens |
+|---|---|---|---|
+| Text v10 bis v14 (5 Texter) | Opus 5.6 | high | 540.309 |
+| Kritik Runde 1 bis 5 | Opus 5.6 | high | 620.231 |
+| Faktencheck v12 | Opus 5.6 | high | 160.423 |
+| Regel-Prüfung v15 | Opus 5.6 | high | 159.237 |
+
+fal-Kosten bleiben 0 €. Hörfassung v16 mit Kokoro im Container, kostenlos.
+
+Hörfassung v17 (30.12.) ebenfalls mit Kokoro, kostenlos. Summe weiter 0 €.

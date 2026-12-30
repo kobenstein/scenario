@@ -1,8 +1,8 @@
 # Film 110 · Stand des Baus
 
-Stand 28.12.2026, 16:50. **Hochgeladen und eingeplant: `7GOc4KleYNQ`, privat, Termin Di 29.12.2026, 17:00 Wien.** Lino hat am 28.12. auf der Karte freigegeben: „Ja, freigeben“. Thumbnail A, Playlist, Untertitel, Werbung mit sechs Pausen, Endscreen und Thumbnail-Test sind gesetzt und nach dem Neuladen abgelesen (`../../verpackung/studio-auftrag.md`). Zeile 90 in der Filmtabelle steht. Alle zehn Teile haben Note 8, die Modell-Sperre ist frei. Lehren: `LEHREN.md`. **Bitte nichts davon noch einmal setzen.**
+Stand 29.12.2026, 17:15. **Online seit Di 29.12.2026, 17:00 Wien: `C2HUlOHkq6o`.** Kurs-Kommentar um 17:04 gesetzt und angepinnt, Werbung freigegeben, Thumbnail-Test läuft. Die erste Fassung `7GOc4KleYNQ` ist ersetzt und privat, im Titel steht „(OLD VERSION)“. Zeile 90 in der Filmtabelle steht auf „online“. Lehren: `LEHREN.md`.
 
-**Was noch kommt:** am 29.12. früh drei Faktenpunkte (`faktenstand.md`) · 17:01 Kurs-Kommentar setzen und anpinnen (Konto B) · Kontrolle, Filmtabelle auf „online“ · Original nach Drive „1 Film“ (liegt in Stücken im Projektordner von Konto B, `film-110/master/`) und auf „Jakob - 6A“ · Belegung löschen, Archivzeile.
+**Was noch kommt:** Original auf „Jakob - 6A“ (in Drive „1 Film“ liegt es seit 29.12., 3.439.101.402 Bytes, sha256 der Datei im Drive-Ordner am MacBook gleich dem Original) · am 30.12. nach 17:00 die Klickrate lesen.
 
 **Weitermachen nach einem Abbruch:** Die Tabelle unten sagt, was steht. Die Notizen der Agenten liegen in `bau-notizen/`, die Berichte der Kritiker in `kritik/`, die Aufträge in `auftraege/`. Ein neuer Agent macht mit denselben Aufträgen dort weiter. Verbrauch: `../../verbrauch.md`.
 

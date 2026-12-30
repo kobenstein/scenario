@@ -8,6 +8,13 @@ description: "Thema und Titel für den nächsten The-Good-Takeoff-Film finden, b
 Der Kanal ist englisch, Jakob schreibt Deutsch: Titel englisch, alles an Jakob deutsch.
 Dieser Skill ist der Ablauf. Die Regeln selbst stehen in `regeln/REGELN.md` im Repo `kobenstein/scenario` (maßgeblich; der Spiegel im Projektordner ist veraltet) (§2 Thema, §8 Titel, §9 Thumbnails). **Zuerst REGELN.md lesen.** Bei Widerspruch gilt: Jakobs neueste Aussage > REGELN.md > dieser Skill.
 
+## Leitfrage für jede neue Idee (Lino 29.12.2026, REGELN §2.1a)
+**„Wie kann Superintelligenz zu einer besseren Welt führen?“** Der Kanal zeigt, wie eine positive Zukunft mit Superintelligenz gelingen kann.
+- Schon beim Sammeln (Schritt 1) nach Themen suchen, die darauf eine Antwort geben.
+- Jeder Kandidat bekommt eine Zeile **„Bessere Welt: …“**: ein Satz, welche Antwort der Film gibt. Konkret, nicht „KI hilft der Menschheit“.
+- Fällt keine ehrliche Antwort ein, zuerst den Blickwinkel ändern (Schritt 2a). Bleibt sie aus, das in der Vorlage offen sagen („Bessere Welt: keine“).
+- Die Leitfrage bestimmt den Blickwinkel, nicht die Verpackung. Treffer-Tor (Schritt 2) und Titelregeln (Schritt 4) gelten unverändert: Reine System- und Lösungsthemen ziehen als Titel schlecht, die Antwort kommt im Film.
+
 ## Warum dieser Schritt der wichtigste ist (echte Kanaldaten, 20.11.2026)
 - Klickrate erklärt die Reichweite: Klickrate ↔ log(Aufrufe) r = 0,78, Bindung nur 0,29.
 - Jeder Film mit Klickrate ≥ 6,5 % bekam 64k–443k Impressionen, jeder unter 5 % höchstens 54k.
@@ -26,11 +33,11 @@ Jede Recherche mit frischer, datierter Quelle (REGELN §2.5b).
 3. **Abstand:** kein eigenes Thema mit gleichem Kern in den letzten 3 Wochen (Liste der Filme im Studio bzw. `nummern-liste.md` prüfen).
 4. **Nachweis außen:** gleiches Thema hat in ~30 Tagen bei einem kleinen/mittleren Kanal ≥ 100k oder ≥ 3× dessen Median geholt (Link notieren). Fehlt der Nachweis, darf das Thema nur mit eigenem Vorbild-Treffer weiter (Spur wie Friday, Altern, Jobs, 2037).
 5. **Einlösbar:** der Film kann das Versprechen mit echten, aktuellen Belegen einlösen (REGELN §8.4). Medizin nur mit Primärquellen.
-6. **Trägt 15–17 Minuten (Jakob 28.12.2026):** jeder neue Film zielt auf 15–17 Minuten (REGELN §5.5). Reicht das Thema dafür nicht (zu wenige Stationen, Belege, Clips, offene Fragen), ist es nicht raus, sondern wird abgewandelt (Schritt 2a).
+6. **Trägt mindestens 15 Minuten (Jakob 30.12.2026):** jeder Film wird 15–25 Minuten lang, die Geschichte entscheidet, wie lang genau (REGELN §5.5). Reicht das Thema dafür nicht (zu wenige Stationen, Belege, Clips, offene Fragen), ist es nicht raus, sondern wird abgewandelt (Schritt 2a).
 7. **Suchbegriff geprüft (REGELN §2.5j):** Haupt-Suchbegriff mit Volumen notiert (Schritt 3a). Fehlt einer, ist das Thema nicht raus, gilt aber als Nachrichten-Film, nicht als Katalog-Film; das in der Vorlage sagen.
 
 ## Schritt 2a: Thema für die Länge abwandeln (Jakob 17.12.: „du kannst die themen auch so abwandeln das sie für die länge optimal sind“)
-Ziel: ein Thema, das 15–17 Minuten mit echter Substanz füllt, ohne Strecken (REGELN §2.5i, §5.5a). Wege:
+Ziel: ein Thema, das mindestens 15 Minuten mit echter Substanz füllt, ohne Strecken (REGELN §2.5i, §5.5a). Wege:
 - **Breiter fassen:** vom Einzelfall oder einer Nachricht zur ganzen Entwicklung („Astra hört besser als wir“ → „Was KI 2026 besser kann als wir“).
 - **Zählung oder Rangliste:** „30 AI Breakthroughs of 2026“, „Every Job, Ranked“, „The 10 Jobs AI Takes First“. Zählungen bringen die Länge von selbst und halten mit der Uhr aus REGELN §3.2; im Gerüst in 3–4 große Gruppen bündeln (REGELN §3.3e).
 - **Zeitleiste:** Stufe für Stufe, mit höchstens 3–4 großen Stufen und hörbarer Brücke bei jedem Sprung (REGELN §3.3e; #95 war mit zu vielen Jahren schwer zu folgen).
@@ -80,6 +87,7 @@ Titel, Bildtext und Motiv neben die letzten 7 Filme legen (geplant + live). Glei
 ## Schritt 7: Vorlage an Jakob
 Eine Nachricht, deutsch, kurz:
 - Top 3 Themen mit Punktzahl, je einem Satz „warum es dich betrifft“, dem Nachweis-Link und der Zeile „Länge: trägt ~NN Min mit 3–4 Stationen à N Szenen“ (Schritt 2a).
+- Pro Thema die Zeile „Bessere Welt: …“ (Leitfrage, REGELN §2.1a).
 - Pro Thema Haupt-Suchbegriff + 3 Titel + Bildtext, Empfehlung markiert, Zeichenzahl dahinter.
 - Jakobs eigene Titelideen immer mit in die Auswahl.
 - Kein Titel geht ohne Jakobs Freigabe in Gerüst oder Thumbnails (REGELN §8.5).

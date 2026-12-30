@@ -1,0 +1,11 @@
+# Notiz an den Texter: v8 zu v9, letzte gezielte Runde (29.12.2026)
+
+Grundlage ist `vo-v8.txt`. Die Fassung ist stark (Staunen und Neuheit über 8). Nur die Bindung hängt noch an wenigen Stellen. Was hier nicht genannt ist, bleibt Wort für Wort stehen. „Bleibt unverändert“ aus `texter-notiz-v7.md` gilt weiter, der Einleitungssatz von C7 darf neu sein.
+
+1. **Der Höhepunkt gehört ans Ende des Lösungsteils.** Blutdruck in den Dörfern und die Kapseln kommen heute nach „Muscle. The last name on that list jumps to the front.“ und verlieren dadurch. Neue Reihenfolge nach „Which leaves the part that's already in your hands …“: zuerst Dörfer und Blutdruck, dann Kapseln gegen Essen und Bewegung (beide kürzer als heute), dann Pflegeheim, was bleibt, dann die Antwort „Muscle“, dann direkt die Schritte für diese Woche. Die Übergänge neu bauen, jeder mit einem Grund oder Widerspruch („but“, „therefore“).
+2. **Auge:** Sag, womit behandelt wird: mit drei der vier Schalter aus Kyoto (belegt), als eine Spritze ins Auge, in einer ersten kleinen Studie an Menschen. Das ist der Moment, in dem die Schalter zum ersten Mal in einem lebenden Menschen gedrückt wurden. Drei bis vier Sätze mit der Nachtfahrt, ohne Ergebnisse zu versprechen.
+3. **Widerspruch lösen:** „The readings have to be trustworthy. If they are, proving that something works could take two years instead of twenty.“ gegen „The clocks were never supposed to be the proof.“ Klar sagen: Heute zeigen die Uhren, wo man suchen muss. Beweisen dürfen sie erst, wenn sie selbst geprüft sind. Das Urteil entsprechend anpassen.
+4. **Augenfoto und C7:** Der Absatz „A photo of the back of your eye …“ entfällt. Der Clip selbst liefert die Überraschung (Zhavoronkov: Er kann dein Alter an einem Foto besser schätzen, als wenn er dich ansieht). Ein bis zwei Sätze Hinführung genügen, danach direkt „Scientists call these readings aging clocks …“.
+5. **Die Maschine bleibt im zweiten Teil im Spiel.** Bei der Haut anknüpfen: Genau an menschlichen Hautzellen hat die Software aus San Francisco gesucht. Ein bis zwei Sätze, was die Suche dort abkürzt. Nichts erfinden, was nicht im Skript oder in `loesungs-fakten-v7.md` steht.
+
+Länge: höchstens 2.700 gesprochene Wörter. Die vier Marken `[MID-ROLL]` bleiben an ihren Stellen.

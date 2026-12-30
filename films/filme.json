@@ -752,7 +752,7 @@
  {
   "nr": 96,
   "ordner": "96-your-money-in-2050",
-  "titel": "Your Money in 2050 If We Get AI Right",
+  "titel": "Who Pays You When AI Does the Work?",
   "video": "_ZClCHKgW2w",
   "veroeffentlicht": "2026-12-13",
   "skript_quellen": [
@@ -837,12 +837,36 @@
   "nr": 110,
   "ordner": "110-ai-breakthroughs-2026",
   "titel": "The 30 Biggest AI Breakthroughs of 2026",
-  "video": "7GOc4KleYNQ",
+  "video": "C2HUlOHkq6o",
   "veroeffentlicht": "2026-12-29T16:00:00Z",
   "skript_quellen": [
    "films/110-ai-breakthroughs-2026/skript"
   ],
   "thumbnail_quelle": "films/110-ai-breakthroughs-2026/verpackung/thumbs (a-sternbild = Upload, b-schriftrolle, c-planet)",
   "code_herkunft": "films/110-ai-breakthroughs-2026/code"
+ },
+ {
+  "nr": 116,
+  "ordner": "116-ai-robots-just-had-their-chatgpt-moment",
+  "titel": "AI Robots Just Had Their ChatGPT Moment",
+  "video": "DKGCONUByMU",
+  "veroeffentlicht": "2026-12-30T16:00:00Z",
+  "skript_quellen": [
+   "films/116-ai-robots-just-had-their-chatgpt-moment/skript"
+  ],
+  "thumbnail_quelle": "films/116-ai-robots-just-had-their-chatgpt-moment/verpackung/thumbs (a-work = Upload, b-hands, c-woke)",
+  "code_herkunft": "films/116-ai-robots-just-had-their-chatgpt-moment/code"
+ },
+ {
+  "nr": 117,
+  "ordner": "117-ai-will-make-your-body-age-backwards",
+  "titel": "AI Will Make Your Body Age Backwards",
+  "video": "92h4tLWvMJ4",
+  "veroeffentlicht": "2026-12-31T16:00:00Z",
+  "skript_quellen": [
+   "films/117-ai-will-make-your-body-age-backwards/skript"
+  ],
+  "thumbnail_quelle": "films/117-ai-will-make-your-body-age-backwards/verpackung/thumbs (b-rewind-koerper = Upload, c-schatten, 1-koffer)",
+  "code_herkunft": "films/117-ai-will-make-your-body-age-backwards/code"
  }
 ]

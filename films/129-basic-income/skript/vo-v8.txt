@@ -1,0 +1,283 @@
+Elon Musk wants Washington to send everyone checks. He calls it the best way to deal with unemployment caused by artificial intelligence. And Dario Amodei, whose company built Claude, warns that half of all entry-level office jobs could be gone by twenty thirty.
+
+That's only a few years away. So how do we get a basic income before we need it, one you can really live on, and who pays for it?
+
+I ran an experiment. I gave three of the most powerful artificial intelligences in the world, Claude, Astra and Gemini, one task. Find a way to pay everyone in America enough to live on, every month, for good. And show me where every dollar comes from.
+
+They found a way, on paper. If you live alone, twenty-three hundred dollars comes in, every month. You'd get it even if your job is safe, because plenty of people have a job and still live paycheck to paycheck.
+
+But the first time, they couldn't make it add up.
+
+I'd asked for twenty-five hundred dollars a month for every adult. So I started over, in fresh conversations, and left the amount to them. I only told them what the money has to do. By twenty thirty, it has to be enough for everyone in America to live a decent life, with dignity. And it has to last.
+
+Each of them came back with a plan. Then I sent each of them looking for mistakes in all three, including its own. And Claude caught itself. It had counted on far more money than people would ever pay in. "It did not balance," it admitted.
+
+So take all of this with a grain of salt. These are answers from machines, and they can be wrong. Check it with me, and make up your own mind.
+
+Claude repaired its plan, and then they voted. Nobody could pick itself. The repaired one won.
+
+That's the one with the twenty-three hundred dollars. A couple with two kids gets forty-eight hundred. You still go to work, and you still get paid. You don't apply for the money, and you don't have to prove that you deserve it.
+
+If you live alone, about half is for rent and utilities, and that part follows what rents are where you live. Then come groceries, the bus, your phone, new shoes when the old ones give out. And something's left for an evening with friends. It won't make you rich, but you could take the job you've always wanted, the one that pays a little less.
+
+A millionaire gets the money, too. That annoyed me, until I saw what happens next. The millionaire pays all of it back.
+
+Most of us would pay back some. Say you live alone and make forty thousand dollars a year. The plan sends you almost twenty-eight thousand. Out of every dollar you earn, a third goes back into the pot, on top of the taxes you pay now. For you, that's about thirteen thousand. There's also a new sales tax, ten percent, for everyone, and people with high incomes pay extra. When all of that is paid, you're still about eleven thousand dollars ahead.
+
+But why send it to everybody, just to collect so much of it again? Because nobody can tell you in advance which morning you're going to need it.
+
+You get to work, and your badge no longer opens the door. Today, that's when the forms start, and the phone calls. Under this plan, when your wages stop, that third stops, too. And the next payment comes just like the last one. As Gemini puts it, "no form asks why you were laid off."
+
+So with the jobs we have today, the plan holds. But the biggest share of the money comes from people with a paycheck. And I'd started all this because a lot of those paychecks could go away.
+
+So I tried to break it. Take away half of all the pay in the country, let machines do that work, and run the plan again. The payments still went out. But far less came back in. Every year, it was trillions of dollars short.
+
+So the machines went looking for the missing money, each one alone. And all three found it in the same place.
+
+Go back to that door. Your badge doesn't work anymore, but your work still gets done. The packages still go out, and customers still pay for them. Your wage didn't disappear. Whoever owns the machine has it now.
+
+So that's where the new plan gets it. In Claude's words: "If a machine took over your work, its owner pays a large part of what it earns into the common pot." The more work the machines take over, the more goes in.
+
+I didn't want to take their word for that, either. So each of them had to lay out every dollar in and every dollar out, with half of all pay gone. Then I had every sum checked again.
+
+This time, it's enough. You still get your twenty-three hundred dollars.
+
+So on paper, the money is there. But will America really do it by twenty thirty?
+
+Claude says the chance is two percent. Astra says two percent. Gemini says less than five.
+
+I had to read that again. They'd just shown me how to pay for it. And not one of them believes we'll do it. What do they know about us?
+
+[MID-ROLL]
+
+My first guess was the obvious one. Somebody has to pay for all this, and they're not going to like it.
+
+So I tried to think like the person who gets the bill. Let's make it you. You own a company that makes shower doors.
+
+You didn't set out to replace anybody. Your competitor bought the machines, so you bought the machines, and it turned into the best year you've ever had. Then a letter comes, and it wants a large piece of that year.
+
+I'd be furious. I'd think somebody was punishing me for getting it right.
+
+If half the pay disappears, owners like you bring in about two-thirds of the new money the plan needs. I expected the plan to break right there. But half the wages are gone, and the owners used to pay those. So even after the whole bill, they keep more than they do today.
+
+There's a catch. As long as nearly everyone still has a job, you keep less than you do now. You'd be paying for a disaster that hasn't happened. If I were you, I'd tell them, fine, call me when the jobs are gone.
+
+Then I tried to picture that call. Millions of people are out of work, the rent is due on Friday, and Congress is just starting to argue about it.
+
+Claude's plan has the argument beforehand. Its tax on profits starts at twelve percent. If wages disappear, it climbs by itself, up to forty-five, without another vote. And if all of this turns out to be exaggerated, it never climbs.
+
+You've probably wanted to interrupt me for a while now. Why pick on the shower door company? Tax the billionaires.
+
+I'd have started there too. But all three did the math, and a yearly tax on huge fortunes covers maybe a quarter of what's missing, at best. And it's hard to collect, and a court might throw it out. So none of them put it in the plan.
+
+Back to you. In your place, I'd move. On paper, at least, to one of those islands that seem to have more companies than people.
+
+All three had seen that coming. They don't care where the company lives. They look at where the shower doors go. Somebody in Ohio slides one open, soaking wet, and as far as the plan is concerned, you made that money in America.
+
+So you can afford it, and running won't help you much. But why should you pay at all? You took out the loan. What does somebody three states away have to do with your shower doors?
+
+I was on your side there. What changed my mind was a stupid little question. How does the machine know what a shower door is?
+
+[MID-ROLL]
+
+Seriously. You never explained it. Nobody at your company sat down with it.
+
+It had read manuals that somebody once had to write, probably on a deadline. Angry reviews. Two strangers arguing at one in the morning about why the bottom seal leaks. And a third one, who knew the answer, typed it out for nothing, and was never heard from again.
+
+If you've ever told a stranger online how to fix a toilet, it may have read that, too.
+
+So this next part is me talking, don't blame the machines for it. You paid for the thing, and you should make good money with it. But a lot of what it can do came from everyone else, and they've never seen a cent. If some of the profit goes back to them, I'd call that back pay.
+
+Now I knew who should pay, and why. So what was wrong with it? Two percent, the machines had said. Maybe the money never gets as far as you. Plenty has been collected for people who then never saw any of it.
+
+Forget the company. You're raising a child on your own now, and you make twenty-five thousand dollars a year.
+
+For the two of you, the plan sends three thousand dollars a month. I didn't trust that. When there's new help, somebody usually cancels the old help.
+
+So we did the math the mean way. The food assistance is gone. Two tax credits are gone. A third of your wages goes back to the pot, and the new sales tax sits on what you buy.
+
+You're still ahead, by at least nine thousand a year.
+
+So when the transmission in your car goes, you swear, you get it fixed, and that's the end of the story. Today, that story can go on for years.
+
+If your health insurance goes with the job, you get a public one, and nobody touches what the poor and the old already have. In case your landlord gets ideas, the plan pays for about a million extra homes a year, so there's somewhere else to go.
+
+By now I was starting to like this thing. But so far I'd only looked at people who are short of money. So I took two who aren't.
+
+They're married, and they're retired. Both of them worked all their lives, both get what the average retired worker gets, and together that's about forty-two hundred dollars a month. The plan guarantees a couple thirty-four hundred.
+
+And they get nothing on top. Wasn't this supposed to be for everyone? It is, but a Social Security check counts as part of the payment, and theirs is already bigger than that.
+
+Okay. That seemed fair to me.
+
+Then I remembered the sales tax. It doesn't ask how old you are. It's on the new washing machine, and on the train set for the grandson. For these two, it comes to about two hundred and eighty dollars, every month. I looked for the place in the plan where they get that back.
+
+There isn't one.
+
+[pause]
+
+Great. The plan that was going to catch everybody just sent these two a bill. Well, there's your two percent. Try winning an election against everybody's grandparents.
+
+I went back to all three with it. Separately, so they couldn't copy from each other. Would they even see the problem?
+
+[MID-ROLL]
+
+All three said I was right.
+
+Then each of them went off to fix it, alone. They came back with the same repair, and it's almost stupid how simple it is.
+
+Social Security already goes up when prices go up. It just does it late. Things get more expensive, and it can take up to a year until the check catches up. So don't wait. On the day the sales tax begins, Social Security goes up with it. With that, the two of them are at least as well off as they are now.
+
+It can cost up to a hundred and ninety billion dollars a year, which is a lot to spend on a couple I made up. But each of them found a way to pay for it, and I had everything added up again. It holds. Even with half of all pay gone.
+
+Three very clever machines had walked right past two retired people. I think about that when I hear the word superintelligence. That has to go well for every single one of us, and the only way to know is to look for whoever got left out. That's what I try to do here, and I'm going to miss people, too. How about you subscribe, and tell me who?
+
+Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.
+
+Can you still break the plan? Sure. Losing half the pay was only the bad case. So I took Claude's plan, since that's the one that won, and went for the terrible one. Half the wages gone, and on top of that, some of the profits slip away after all. And the machines are worse than promised, so the country produces a tenth less. Then your twenty-three hundred shrinks to about thirteen hundred. "No tax rate replaces goods that were never made," says Claude, and I can't argue with that.
+
+And even when it holds, some people lose. I'd rather you heard it from me. Take a couple that makes a hundred and twenty thousand a year. By Claude's math, they end the year with about forty-eight hundred less than they would today. And if you're old and live mostly on savings, or on a private pension, you can lose, too. "I would not promise that nobody loses," says Astra.
+
+They're allowed to be angry about that. But if the good job goes, or the savings run out, the money is there for them, too.
+
+And somewhere in there I noticed that I wanted this to exist. I'd brought them the worst hole I could find, and they'd closed it.
+
+So for a minute, I stopped checking and just let it run. What could happen, if that money really came? Every month, to everyone?
+
+Bosses have to be nice. Really nice, a fruit basket won't do it. Rotten boss? Bye. Same for the boyfriend you only kept for the rent. Scrubbing toilets pays better, or a machine does it. Four-day week? Just take it. Sleep! No more math in bed. Time for the kids. The entire recorder concert. Time for your father and his remote control. And if he needs help washing his hair, you do it, and the money still comes. Oh, and friends! Actually seeing them, after two years of texting "soon." A company buys a machine, and nobody keys the boss's car. The customers still have money, which is handy. The little town gets its bar back. Then a band. Back to school at fifty. Everyone thinks you're the professor. Start a company. Hot sauce. It fails. You still eat. Every kid starts out with the rent paid. No office, no form, no waiting room. Somebody finally spends ten years on a disease that's too rare to make anyone a dime. The shopping carts come out of the river. Somebody paints the same horse for four years. You take your sister out to dinner, and she asks what's wrong. Thanksgiving makes it all the way to the pie without politics. The little town gets a second band, sadly. And when a machine learns a new job, everybody gets a cut, so the whole street opens a beer.
+
+And right about there, I heard myself. The whole street is having a beer. So who's going to work on Monday?
+
+[MID-ROLL]
+
+Somebody had already asked something like that, in very large letters. In twenty sixteen, the biggest poster in the world lay on the ground in Geneva, larger than a football field. It said, "What would you do if your income were taken care of?"
+
+Soon after that, the Swiss voted on a basic income. About three out of four said no.
+
+So maybe that's where the two percent comes from. I think a lot of people read a slightly different poster. What would everybody else do? Because I know how I'd turn out. I'd be great. I'd be up at six. It's the rest of you I'm worried about.
+
+[LÖSUNG]
+
+One man took the question more seriously than that. His name was Frithjof Bergmann, and he taught philosophy at the University of Michigan. In the nineteen eighties, General Motors wanted machines to take over much of the work in its plants in Flint. Normally that means half the people go home.
+
+Bergmann said, keep all of them. For six months of the year, they work in the plant. And in the other six, they find out what they, in his words, "really, really want."
+
+He said "really" twice. If you only say it once, I think you get the answer people give at parties.
+
+The plants never did it. Nobody got their six months. But Bergmann worked with people in Flint anyway, and he asked them that question. Many of them had no idea. Well, who'd ever asked them? They needed help just to find out.
+
+And they did find things. Some opened small businesses. Some went back to school. Some wanted more time with their kids. One woman found out that she liked working with wood, and became a carpenter. And a man from the assembly line opened a yoga studio. In Flint, Michigan.
+
+Bergmann died in twenty twenty-one. Back then, he was asking people in one town. The machines we have now can write, and they can drive. So this time his question could land on just about anybody, and he isn't around to help.
+
+You drive a truck, for example. And one morning, the truck leaves without you. It backs out of the yard on its own, and it does it a little better than you.
+
+Your money comes anyway. So you sleep. Then you fix the faucet, and the gate, and everything else in the house that's been broken for years. At some point you're standing in the hallway with a screwdriver, and there's nothing left to fix.
+
+That scares me more than the taxes do. When you didn't show up at the loading dock, somebody called and yelled at you. Now nobody yells, and the plan can't do anything about that.
+
+So whatever Bergmann was doing in Flint, I'd want it in there, too. Somebody who finds you in that hallway, and has time, and asks.
+
+But I made up that truck driver. There are people who really have been sent money, every month, with no conditions. It was less than in this plan, and it stopped after a while.
+
+Tomas lived in Stockton, California, and he got five hundred dollars a month. He had a chance at a better job. But he was paid by the hour, and taking the day off for the interview would have cost him two hundred dollars.
+
+When the first payment came, he went. Michael Tubbs, the mayor back then, tells it in Tomas's words.
+
+[CLIP C3] Michael Tubbs: "I was able to take time off work, take a risk, bet on myself, and now I have a better job with more benefits, less hours, and I'm able to do more with my kids."
+
+Had I just picked the nicest story?
+
+[MID-ROLL]
+
+Then there was a bigger study. A thousand people got a thousand dollars a month, for three years. Heather was one of them. When it began, she was getting out of an abusive relationship, and she had just lost her father, and her job. "If I hadn't have had that money," she says, "I would've lost my apartment."
+
+Later, she bought herself a tattoo machine, and now she's hoping to make a living from it. "I survived," she says, "I learned a new skill, and I learned that there are really good people in this world."
+
+I wish they all sounded like that. Nikisha was in the same study. She has three children, and she lives out in the country, where the better jobs were an hour and a half away. The ones nearby didn't pay enough to cover child care. "I was grateful to receive it," she says, "but I don't really feel like it made a major difference in my life."
+
+On average, the people in that study worked one to two hours a week less. Out of every hundred, about four fewer had a job. I was hoping they'd spent the time on something I could put in a film. Mostly, they took it easy.
+
+Okay. But one to two hours a week? If I took that off, I wouldn't even mention it. And in a smaller trial in Germany, people went on working. They saw more of their friends, and they spent more than twice as much on others.
+
+Would it be more if the payment were bigger, and never stopped? I think so, yes. Some people would just quit. Put that in a campaign ad, and two percent starts to sound generous.
+
+But then I looked at the other ones, the ones who'd still show up. And that got me back to those two strangers at one in the morning, fighting about the bottom seal on a shower door. Nobody paid them for that. It just drove them nuts that the thing leaks.
+
+Now imagine a company full of those two. The woman at the next desk had an idea about the seal last night, and she's been waiting since seven to show you. Everybody in the building is there because they want to be, and they're crazy about what they do, and you get to walk into that on a Monday morning. How great would that be? I'd apply tomorrow.
+
+So no, not everybody comes in on Monday. And some things will cost more, because nobody has to take the night shift anymore just to keep the apartment. I could live with that.
+
+But there are people who worry about something worse than an empty office. In March of twenty twenty-four, lawmakers in Minnesota hold a hearing about sending people money like this. One of them is Ben Davis. He worked in addiction recovery for twelve years.
+
+[CLIP C2] Ben Davis: "I can just tell you that this program absolutely will be abused."
+
+I believe him. If you send money to everyone, some of it will be abused, and it will do harm. Those people need somebody who shows up in person, and that has to be paid for as well. I still wouldn't take the rent away from everyone else over it.
+
+In the same hearing, LeAndra Estis speaks. She's from Saint Paul, she got five hundred a month, and she tells them what she bought. New tires. And a sofa. A big one.
+
+I winced. Tires, of course. But a sofa? I could already hear what people were going to say about that sofa.
+
+[pause]
+
+Then she talks about her brother.
+
+He had pancreatic cancer. They gave him six months. He died after five.
+
+LeAndra is the only one in her family who has a house. So that's where they all came.
+
+[CLIP C1] LeAndra Estis: "During those five months we were able to gather at my home, and I was able to have a sofa."
+
+[pause]
+
+I'd vote for that sofa. But when did a whole country last agree on anything?
+
+The best I could come up with was twenty twenty. The Senate approved two trillion dollars in aid, and the vote was ninety-six to zero. I don't think those people could agree on lunch ninety-six to zero.
+
+So we can do it. We can even do it fast. Then why only two percent?
+
+[MID-ROLL]
+
+It turned out they'd told me. I'd been reading that two percent like a grade, for the plan, or for us. But look at the reasons they give. Claude had said it early on. The biggest risk is politics, because the new taxes "must pass before most people see why they need them." Gemini puts it shorter. "Very unlikely before a shock."
+
+Before. They both say before. I'd asked them about twenty thirty, and by then, most people will probably still have their jobs. They'd be voting for a new tax, against something they've only heard about. And I know what I'd tell them, because I already said it, back when we were making shower doors. Call me when the jobs are gone.
+
+Even with ten more years, and any big rich country you like, Claude only goes up to about ten percent.
+
+So that's what they know about us. It has to hurt first. You could hand us a perfect plan, and before it hurts, it's still a long shot.
+
+But once it does hurt, everything happens at once, and nobody has a year to sit down and work something out. They take what's there. Claude had a line about that, too, and I'd read right past it. "In a crisis, ready plans pass fast."
+
+Ready plans. Well, now there is one for a basic income. Every dollar in, every dollar out, and one ugly hole that's already been fixed. I think every country is going to need one, sooner or later.
+
+As far as Claude knows, no country taxes all its companies that heavily yet. So I'd try it small first. Claude would begin with a million people, in the places the machines reach first. If there's another hole like mine, that's where you'd find it.
+
+The people we elect could start on that now, while it doesn't hurt yet. Claude even wrote them the short version. "Pay everyone first and settle up later, so the money is already there on the day the job is gone."
+
+[pause]
+
+That morning again. You're at work, and your badge won't open the door.
+
+You try it a second time. The light stays red. It's a horrible moment, even now. Somebody's going to bring your mug out in a box.
+
+But you don't sit in the car and count how many months you've got. You drive home. Your key still fits. It's twenty past ten on a Wednesday, you've got your jacket on, and there's nothing you have to do.
+
+I keep coming back to that poster. This whole time, I've been working on the second half of it. "If your income were taken care of." You can do that part with a calculator. I never got around to the first half.
+
+So I tried it on myself. I had an answer right away, and it sounded great. It sounded like a brochure. Then I tried it again with Bergmann's second "really," and I'm still working on that one.
+
+I get about eighty years here. I'd hate to find the answer in the last one.
+
+And you? Say your rent is paid. This month, and next month, and from then on. It's twenty past ten.
+
+What would you do?
+
+[pause]
+
+What would you really, really do?
+
+[pause]
+
+No rush. I want superintelligence to go so well that everyone gets the time to answer that, and this channel is my part of it. Could you subscribe while you think it over?
+
+Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Film 110, voice V4 · timing.json + clip_cues.json → subtitles.srt and subtitles.ass, burned in at the end (REGELN 14.4: FontSize 19, Outline 1.4, MarginV 20).
+"""Film 110, voice V4 · timing.json + clip_cues.json → subtitles.srt, subtitles.vtt and subtitles.ass, burned in at the end (REGELN 14.4: FontSize 19, Outline 1.4, MarginV 20, here 30 because of the bar at the foot, lib/bar.mjs).
 
 One line of at most 34 characters at a time. Numbers become figures: every place of the countdown, every number from ten up, years and prices. The breaks fall where the
 sentence breathes: after a comma, before a connecting word, never inside a name or behind an article.
@@ -156,6 +156,8 @@ def main():
         return f'{hours}:{seconds % 3600 // 60:02d}:{seconds % 60:02d}{comma}{rest:0{digits}d}'
 
     (HERE / 'subtitles.srt').write_text(''.join(f"{n}\n{stamp(a, 3, ',')} --> {stamp(b, 3, ',')}\n{text}\n\n" for n, (a, b, text) in enumerate(cues, 1)), encoding='utf-8')
+    # for YouTube: its captions lie exactly on the burned-in line, so nobody reads the text twice, and the bar at the foot stays free
+    (HERE / 'subtitles.vtt').write_text('WEBVTT\n\n' + ''.join(f"{stamp(a, 3, '.')} --> {stamp(b, 3, '.')} line:84% position:50% align:center\n{text}\n\n" for a, b, text in cues), encoding='utf-8')
     head = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 384
@@ -165,7 +167,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Inter,19,&H00E2EFF3,&H00E2EFF3,&H80000000,&H00000000,0,0,0,0,100,100,0,0,1,1.4,0,2,20,20,20,1
+Style: Sub,Inter,19,&H00E2EFF3,&H00E2EFF3,&H80000000,&H00000000,0,0,0,0,100,100,0,0,1,1.4,0,2,20,20,30,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

@@ -1,0 +1,129 @@
+{
+ "part": "s6", "from": 568.41, "to": 680.26, "seed": 1166,
+ "about": "From docs/geraeusche/s6.md, times from the picture and from the formulas of the scenes. The music stands in A# (C D D# F G A#). A station of heavy and light: toast, dog, sock, then the iron foot, the fall, and at the end the word that lands like in the hook. Silence under the answer of Carolina Parada.",
+ "cues": [
+  {"id": "6.01-kueche", "at": 568.42, "play": "room", "with": {"dur": 6.9, "kind": "bakery"}, "fade": [0.05, 0.6], "bed": true, "db": -20, "see": "a bright kitchen after the break"},
+  {"id": "6.01-ofen", "at": 568.45, "play": "flame_oven", "with": {"dur": 7.0}, "pan": 0.3, "fade": [0.1, 0.4], "bed": true, "db": -17, "see": "the oven runs"},
+  {"id": "6.01-geht-auf", "at": "rise@573.16-0.20", "play": "rise", "with": {"dur": 0.64}, "pan": 0.3, "db": -8, "see": "the souffle with the face of a robot goes up"},
+  {"id": "6.01-faellt", "at": "crash@573.94", "play": "collapse", "with": {"dur": 0.42}, "pan": 0.3, "db": -6, "see": "and sinks into itself"},
+
+  {"id": "6.02-blech", "at": 575.6, "play": "slide", "with": {"dur": 0.8, "peak": 0.4, "size": 1.6}, "pan": [0.3, 0], "db": -13, "see": "the window of the oven becomes the wall of a toaster"},
+  {"id": "6.02-hebel", "at": 576.8, "play": "lever_down", "with": {"dur": 0.79}, "pan": 0.35, "db": -6, "see": "you hang on the lever, it goes down and the catch grips"},
+  {"id": "6.02-auf", "at": 578.4, "play": "lever_up", "pan": 0.2, "room": "hall", "wet": -5, "db": -4, "see": "the spring lets go, a slice flies"},
+
+  {"id": "6.03-kohle", "at": 579.5, "play": "ember", "with": {"dur": 1.7, "spits": 12}, "db": -15, "see": "the camera goes back, all around burnt slices"},
+  {"id": "6.03-scheiben", "at": 580.09, "play": "toast", "with": {"burnt": 1.0}, "hits": [0, 0.62, 1.24, 1.86], "pan": [-0.5, 0.5], "db": -9, "see": "he throws one burnt slice after the other"},
+  {"id": "6.03-gut", "at": "right@581.27+0.28", "play": "toast", "with": {"burnt": 0.1}, "pan": -0.15, "db": -11, "see": "the good one lands"},
+  {"id": "6.03-ton", "at": "once@581.60", "play": "warm", "with": {"note": "A#4", "dur": 0.8}, "pan": -0.15, "db": -10, "see": "butter: the one that counts for the video"},
+
+  {"id": "6.04-taucht", "at": 582.3, "play": "air", "with": {"dur": 0.8, "peak": 0.35, "low": 80, "high": 480, "edge": 0.1}, "db": -14, "see": "into the coal, it becomes a tile"},
+  {"id": "6.04-schritte", "at": 584.04, "play": "robot_step", "with": {"weight": 0.6, "ground": "stone", "joint": 0.9}, "hits": [0, 0.76, 1.1, 2.67], "gain": [0, -1, -1, -3], "pan": [-0.1, 0.1], "db": -10, "see": "the robot looks for free tiles"},
+  {"id": "6.04-dreirad", "at": "day@585.16+0.06", "play": "tricycle", "with": {"dur": 1.8, "peak": 0.5}, "pan": [0.85, -0.85], "db": -9, "see": "a tricycle crosses"},
+  {"id": "6.04-klingel", "at": "children@585.99-0.25", "play": "bike_bell", "with": {"note": "A#6"}, "pan": 0.25, "db": -8, "see": "ding, ding"},
+  {"id": "6.04-hund", "at": "pets@586.72-0.38", "play": "paws", "with": {"dur": 1.45, "rate": 10}, "pan": [-0.8, 0.75], "db": -8, "see": "the dog"},
+  {"id": "6.04-ball", "at": "pets@586.72-0.12", "play": "bounce", "with": {"count": 5, "dur": 1.25}, "pan": [-0.5, 0.9], "db": -9, "see": "and his ball"},
+
+  {"id": "6.05-tuch", "at": 588.0, "play": "pulled_cloth", "with": {"dur": 0.75}, "pan": 0.1, "db": -6, "see": "the floor is pulled away from under the plates"},
+  {"id": "6.05-kippt", "at": 589.0, "play": "toast", "with": {"burnt": 0.8}, "hits": [0, 0.5], "pan": [-0.3, 0.25], "db": -12, "see": "two slices turn black"},
+  {"id": "6.05-karte", "at": 589.25, "play": "marker", "with": {"dur": 0.3, "strokes": 3}, "db": -13, "see": "NOT YET"},
+
+  {"id": "6.06-steigt", "at": 589.7, "play": "air", "with": {"dur": 1.7, "peak": 0.5, "low": 90, "high": 420, "edge": 0.05}, "db": -15, "see": "the camera rises, the rows go on for ever"},
+  {"id": "6.06-welle", "at": "fails@591.77+0.10", "play": "black_wave", "with": {"dur": 0.92, "count": 48}, "db": -6, "see": "a large part of them tips over onto black"},
+  {"id": "6.06-sinkt", "at": 594.1, "play": "thud", "with": {"pitch": 88, "weight": 0.35, "hard": 0.3, "dust": 0.2}, "db": -10, "see": "the letters sink back"},
+
+  {"id": "6.07-jahrmarkt", "at": 594.75, "play": "funfair", "with": {"dur": 2.2}, "soft": 2400, "room": "open", "fade": [0.35, 0.4], "bed": true, "db": -19, "see": "a fair in clear air"},
+  {"id": "6.07-latte", "at": 595.26, "play": "bar_up", "with": {"dur": 0.66}, "pan": [0.3, 0.45], "db": -5, "see": "the second bar shoots out of the picture"},
+  {"id": "6.07-streckt", "at": 595.7, "play": "servo", "with": {"dur": 0.42, "peak": 0.2, "low": 230, "high": 460}, "pan": 0.35, "db": -13, "see": "he reaches for it in vain"},
+
+  {"id": "6.08-zoom", "at": 596.75, "play": "air", "with": {"dur": 0.5, "peak": 0.25, "low": 130, "high": 600, "edge": 0.1}, "pan": [0.2, -0.1], "db": -15, "see": "back to you and your toast"},
+  {"id": "6.08-schultern", "at": "shrug@598.50-0.16", "play": "cloth", "with": {"dur": 0.36, "peak": 0.14, "size": 0.9, "stiff": 0.15}, "db": -10, "see": "you shrug"},
+  {"id": "6.08-butter", "at": 598.9, "play": "spread_butter", "with": {"dur": 0.34}, "pan": 0.1, "db": -12, "see": "and butter it anyway"},
+
+  {"id": "6.09-laeuft", "at": 599.75, "play": "robot_step", "with": {"weight": 0.8, "ground": "wood", "joint": 0.6}, "hits": [0, 0.42, 0.84], "pan": [-0.35, 0.05], "db": -10, "see": "he walks to the counter"},
+  {"id": "6.09-gestellt", "at": "want@600.94+0.10", "play": "thud", "with": {"pitch": 84, "weight": 0.6, "hard": 0.5, "dust": 0.1, "material": "metal"}, "pan": 0.05, "db": -6, "see": "you put him on the counter"},
+  {"id": "6.09-scheine", "at": "money@601.23-0.12", "play": "notes_fan", "with": {"dur": 0.26, "count": 8}, "pan": 0.35, "db": -8, "see": "your money, fanned out"},
+
+  {"id": "6.10-schnecke", "at": 603.0, "play": "snail", "with": {"dur": 1.35}, "pan": [0.35, 0.05], "db": -9, "see": "the sock crawls along the table"},
+
+  {"id": "6.11-licht", "at": 604.62, "play": "spotlight", "with": {"note": "A#2"}, "hits": [0, 0.42], "pan": [-0.3, 0.3], "room": "hall", "wet": 1, "db": -7, "see": "a lamp over the arena"},
+  {"id": "6.11-raenge", "at": 605.3, "play": "crowd", "with": {"dur": 8.6, "heads": 12, "mood": 0.1, "far": 0.95}, "room": "hall", "fade": [0.8, 0.4], "bed": true, "db": -21, "see": "people far away in the dark"},
+  {"id": "6.11-banner", "at": 605.78, "play": "cloth", "with": {"dur": 0.55, "peak": 0.4, "size": 1.7, "stiff": 0.45}, "pan": 0, "db": -9, "see": "the banner drops"},
+  {"id": "6.11-kameras", "at": "cameras@609.07+0.08", "play": "lens", "with": {"dur": 0.4}, "hits": [0, 0.16], "pan": [-0.35, 0.35], "db": -12, "see": "two cameras look down"},
+  {"id": "6.11-greifer", "at": 609.99, "play": "grip", "hits": [0, 0.44], "pan": [-0.5, 0.5], "db": -9, "see": "two grippers snap"},
+  {"id": "6.11-socke", "at": "turned@611.10+0.05", "play": "wool", "with": {"dur": 1.25, "peak": 0.55}, "pan": [0.2, -0.15], "db": -9, "see": "the sock is turned inside out, gold comes out"},
+  {"id": "6.11-gold", "at": 612.3, "play": "warm", "with": {"note": "D5", "dur": 0.9}, "db": -13, "see": "the golden lining"},
+
+  {"id": "6.12-jubel", "at": "remarkable@613.42+0.02", "play": "crowd", "with": {"dur": 1.5, "heads": 26, "mood": 1, "far": 0.35, "peak": 0.35}, "room": "hall", "wet": 2, "fade": [0.06, 0.55], "db": -7, "see": "the whole arena jumps up"},
+
+  {"id": "6.13-uhr", "at": 614.55, "play": "tock", "with": {"pitch": 760}, "hits": [0, 0.21, 0.42, 0.63, 0.84, 1.05, 1.26, 1.47, 1.68], "gain": [0, -2], "vary": 0.02, "db": -15, "see": "the hand of the clock runs round once"},
+  {"id": "6.13-vier", "at": "four@614.85+0.08", "play": "sock_flop", "hits": [0, 0.1, 0.2, 0.3], "scatter": 0.15, "pan": 0.4, "db": -9, "see": "four socks"},
+  {"id": "6.13-zehn", "at": "ten@615.34+0.06", "play": "sock_flop", "hits": [0, 0.13, 0.26, 0.39, 0.52, 0.65], "scatter": 0.2, "pan": 0.4, "db": -9, "see": "up to ten socks"},
+  {"id": "6.13-einer", "at": 616.4, "play": "sock_flop", "with": {"size": 1.2}, "pan": -0.4, "db": -12, "see": "and his first"},
+
+  {"id": "6.14-vorhang", "at": 617.77, "play": "curtain", "with": {"dur": 1.04}, "room": "hall", "wet": -2, "db": -7, "see": "the curtain closes"},
+
+  {"id": "6.15-tuer", "at": 619.03, "play": "door_hiss", "with": {"dur": 0.5}, "pan": 0.45, "db": -9, "see": "the doors of the bus"},
+  {"id": "6.15-rennt", "at": 619.2, "play": "runner", "with": {"dur": 1.55, "gap": 0.238}, "pan": [-0.55, 0.1], "db": -7, "see": "you run, one foot in a shoe, the other bare"},
+  {"id": "6.15-bus", "at": 619.83, "play": "bus", "with": {"dur": 1.35}, "pan": [0.4, 0.95], "fade": [0.1, 0.3], "db": -8, "see": "the bus drives off"},
+
+  {"id": "6.16-eisen", "at": "weight@621.41+0.02", "play": "iron_foot", "with": {"size": 1.05, "ground": 1.0}, "room": "hall", "wet": -3, "db": 0, "see": "the iron foot comes down"},
+  {"id": "6.16-geschirr", "at": 621.8, "play": "crockery", "with": {"dur": 0.75, "count": 18}, "db": -7, "see": "everything on the table hops"},
+
+  {"id": "6.17-dielen", "at": 622.6, "play": "creak", "with": {"dur": 2.6, "pitch": 125, "tight": 0.35}, "pan": 0.1, "fade": [0.1, 0.1], "db": -11, "see": "the boards bend under him"},
+  {"id": "6.17-schritte", "at": 623.1, "play": "robot_step", "with": {"weight": 1.7, "ground": "wood", "joint": 0.4}, "hits": [0, 0.75, 1.5, 2.2], "pan": [0.1, 0.15], "db": -8, "see": "every step costs the floor something"},
+  {"id": "6.17-murmel", "at": "walking@623.20-0.10", "play": "marble", "with": {"dur": 2.3}, "pan": [0.75, 0.1], "db": -12, "see": "a marble rolls into the hollow"},
+  {"id": "6.17-kippt", "at": 625.61, "play": "topple", "with": {"dur": 0.62}, "pan": [0.1, 0.35], "db": -9, "see": "he tips over like a cupboard"},
+  {"id": "6.17-schlag", "at": 626.23, "play": "robot_falls", "with": {"size": 1.0}, "pan": 0.4, "room": "hall", "wet": -3, "db": 0, "see": "and hits the floor"},
+
+  {"id": "6.18-tuer", "at": 626.62, "play": "air", "with": {"dur": 0.6, "peak": 0.25, "low": 90, "high": 520, "edge": 0.15}, "pan": [0.3, -0.1], "db": -14, "see": "the quarter circle opens like a door"},
+  {"id": "6.18-stange", "at": "closer@628.80+0.02", "play": "knock", "with": {"material": "metal", "pitch": 285, "hard": 0.45, "ring": 0.1}, "pan": 0.25, "db": -7, "see": "he walks into the pole"},
+  {"id": "6.18-stange2", "at": "closer@628.80+0.03", "play": "knock", "with": {"material": "wood", "pitch": 240, "hard": 0.4, "ring": 1.3}, "pan": 0.15, "db": -9, "see": "the pole is made of wood"},
+  {"id": "6.18-striche", "at": 629.52, "play": "pole_mark", "hits": [0, 0.18, 0.36, 0.54], "notes": [420, 470, 530, 630], "pan": [-0.55, 0.15], "db": -9, "see": "mark after mark, three meters"},
+  {"id": "6.18-zehn", "at": "ten@631.36-0.06", "play": "pole_mark", "with": {"pitch": 520}, "pan": 0.2, "db": -12, "see": "10 FEET"},
+
+  {"id": "6.19-aufzug", "at": 632.03, "play": "lift", "with": {"dur": 0.86, "peak": 0.45, "low": 95, "high": 190}, "pan": 0.25, "db": -10, "see": "a small room comes up like an elevator"},
+  {"id": "6.19-halt", "at": 632.87, "play": "thud", "with": {"pitch": 96, "weight": 0.35, "hard": 0.35, "dust": 0.1}, "pan": 0.25, "db": -10, "see": "it stops"},
+  {"id": "6.19-vogel", "at": 632.88, "play": "flutter", "with": {"dur": 0.52, "rate": 17, "birds": 1}, "pan": [-0.95, -0.7], "db": -13, "see": "a bird comes to the end of the pole outside the window"},
+  {"id": "6.19-piep", "at": 634.42, "play": "bird", "with": {"pitch": 3300, "calls": 2, "slide": 0.25}, "pan": -0.7, "room": "open", "db": -13, "see": "one word from him"},
+
+  {"id": "6.20-werkstatt", "at": 634.95, "play": "room", "with": {"dur": 4.6, "kind": "shop"}, "fade": [0.4, 0.4], "bed": true, "db": -20, "see": "a workshop"},
+  {"id": "6.20-helm-ab", "at": 635.68, "play": "slide", "with": {"dur": 0.5, "peak": 0.25, "size": 0.6}, "pan": 0.2, "db": -13, "see": "the engineer takes off her helmet"},
+  {"id": "6.20-helm", "at": "pretend@638.06+0.07", "play": "helmet", "pan": 0.35, "db": -6, "see": "and lays it down beside the toaster, the sock and the iron foot"},
+
+  {"id": "6.21-band", "at": 639.5, "play": "till_belt", "with": {"dur": 2.43, "slows": 0.36}, "pan": [-0.2, 0.2], "fade": [0.25, 0.03], "db": -10, "see": "the belt of the till runs and creeps to a stop"},
+  {"id": "6.21-fragt", "at": "ready@641.85-0.02", "play": "beep", "pan": 0.45, "db": -10, "see": "READY?"},
+  {"id": "6.21-hand", "at": 642.1, "play": "cloth", "with": {"dur": 1.0, "peak": 0.4, "size": 0.7, "stiff": 0.1}, "pan": -0.2, "db": -15, "see": "she reaches out"},
+
+  {"id": "6.22-laden", "at": 643.6, "play": "room", "with": {"dur": 5.7, "kind": "office"}, "fade": [0.6, 0.35], "bed": true, "db": -21, "see": "the supermarket at night"},
+  {"id": "6.22-trenner", "at": "blunt@648.16+0.02", "play": "divider", "pan": 0.2, "db": -3, "see": "the bar lies across the belt in front of the robot"},
+
+  {"id": "6.24-schiebt", "at": 654.6, "play": "slide", "with": {"dur": 0.55, "peak": 0.3, "size": 0.9}, "pan": [-0.5, -0.05], "db": -9, "see": "he pushes the plate forward"},
+  {"id": "6.24-porzellan", "at": 655.15, "play": "plate_down", "with": {"on": "wood", "size": 0.9, "hard": 0.25, "settle": 0.2, "ring": 0.4}, "pan": -0.05, "db": -14, "see": "the plate sits again"},
+  {"id": "6.24-test", "at": 656.26, "play": "marker", "with": {"dur": 0.72, "strokes": 5}, "pan": 0.4, "db": -9, "see": "a hand writes: test"},
+  {"id": "6.24-strich", "at": "not@657.36+0.02", "play": "marker", "with": {"dur": 0.27, "strokes": 1}, "pan": [0.3, 0.55], "db": -5, "see": "and strikes PRODUCT out"},
+
+  {"id": "6.25-teller", "at": 659.3, "play": "plate_down", "with": {"on": "plate", "size": 1.0, "hard": 0.45, "settle": 0.4, "ring": 0.9}, "hits": [0, 0.74, 1.48, 2.22, 2.96, 3.7], "gain": [0, -1, -1, -1, -0.5, 0], "last": {"size": 0.66}, "vary": 0.01, "pan": 0.2, "db": -6, "see": "plate on plate, every night one more"},
+  {"id": "6.25-sprosse", "at": 659.72, "play": "creak", "with": {"dur": 0.2, "pitch": 270, "tight": 0.6}, "hits": [0, 0.75, 1.47, 2.23, 2.95], "pan": 0.25, "db": -15, "see": "the ladder creaks"},
+  {"id": "6.25-kippt", "at": 663.95, "play": "tower_tips", "with": {"dur": 0.72}, "pan": [0.2, 0.9], "db": -6, "see": "the tower leans over, and the picture is gone before it lands"},
+
+  {"id": "6.26-wiese", "at": 664.6, "play": "wind", "with": {"dur": 3.0, "strength": 0.35, "colour": 520}, "fade": [0.4, 0.5], "bed": true, "db": -18, "see": "a hill at dawn"},
+  {"id": "6.26-zug", "at": 664.75, "play": "march", "with": {"dur": 2.4, "many": 9}, "pan": [-0.4, 0.3], "fade": [0.2, 0.3], "db": -10, "see": "robots go over the hill"},
+
+  {"id": "6.27-folie", "at": "back@668.08+0.12", "play": "foil", "with": {"dur": 0.45}, "pan": 0, "db": -8, "see": "your dinner in foil"},
+  {"id": "6.27-tuer", "at": "have@668.81-0.20", "play": "fridge_shut", "with": {"dur": 0.6}, "pan": [0.35, -0.2], "db": -4, "see": "the door falls shut"},
+  {"id": "6.27-licht", "at": 669.26, "play": "latch", "with": {"size": 0.4}, "pan": -0.1, "db": -13, "see": "the light goes out"},
+  {"id": "6.27-brummt", "at": 669.25, "play": "idle_fridge", "with": {"dur": 1.1}, "fade": [0.15, 0.4], "db": -14, "see": "only the fridge hums on"},
+
+  {"id": "6.28-loeffel", "at": "bet@672.57+0.06", "play": "spoon_down", "pan": 0.05, "db": -6, "see": "the old man lays down his spoon"},
+
+  {"id": "6.29-karte", "at": 673.61, "play": "slide", "with": {"dur": 0.48, "peak": 0.25, "size": 0.7}, "pan": [-0.2, 0.45], "db": -9, "see": "the same card is pushed to and fro"},
+  {"id": "6.29-karte2", "at": 674.1, "play": "slide", "with": {"dur": 0.82, "peak": 0.35, "size": 0.75}, "pan": [0.45, -0.45], "db": -9, "see": "back"},
+  {"id": "6.29-karte3", "at": 674.95, "play": "slide", "with": {"dur": 1.0, "peak": 0.45, "size": 0.7}, "pan": [-0.45, 0.45], "db": -9, "see": "and to again"},
+  {"id": "6.29-karte4", "at": 675.98, "play": "slide", "with": {"dur": 1.85, "peak": 0.7, "size": 0.8}, "pan": [0.45, -0.1], "db": -10, "see": "all the way to the edge of the table"},
+
+  {"id": "6.30-haende", "at": 677.82, "play": "cloth", "with": {"dur": 0.4, "peak": 0.12, "size": 0.7, "stiff": 0.1}, "db": -15, "see": "both let go of it"},
+  {"id": "6.30-never", "at": "never@678.30+0.02", "play": "never_drop", "room": "hall", "db": -1, "see": "the word lands, the same blow as in the hook"},
+  {"id": "6.30-tasse", "at": 678.38, "play": "knock", "with": {"material": "ceramic", "pitch": 1180, "hard": 0.4, "ring": 0.6}, "hits": [0, 0.075, 0.135, 0.18, 0.215], "gain": [0, -3, -5, -8, -11], "pan": 0.4, "db": -13, "see": "the cup trembles after it"},
+  {"id": "6.30-morgen", "at": 679.2, "play": "wind", "with": {"dur": 2.5, "strength": 0.4, "colour": 600}, "fade": [0.7, 1.1], "bed": true, "db": -17, "see": "the view goes out over the edge of the table into a morning"}
+ ]
+}

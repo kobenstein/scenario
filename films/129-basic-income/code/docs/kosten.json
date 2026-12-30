@@ -1,0 +1,32 @@
+{
+ "waehrung": "USD",
+ "grenze": "20 Euro je Film (Lino, 29.12.2026)",
+ "posten": {
+  "test": 0.001644,
+  "r1-astra": 2.191788,
+  "r1-gemini": 0.853106,
+  "r2-astra": 0.3838932,
+  "r2-gemini": 0.34780125,
+  "r3-astra": 0.3888848,
+  "r3-gemini": 0.338565,
+  "r4-astra": 0.3277736,
+  "r4-gemini": 0.426786,
+  "b1-astra": 0.3249968,
+  "b1-gemini": 0.30651165,
+  "b2-astra": 0.3689032,
+  "b2-gemini": 0.66361095,
+  "b3-astra": 0.095074,
+  "b3-gemini": 0.194634,
+  "b4-astra": 0.292144,
+  "b4-gemini": 0.506739,
+  "b5-astra": 0.393114,
+  "b5-gemini": 0.516561,
+  "b6-astra-geschaetzt": 0.5,
+  "b6-gemini-geschaetzt": 0.7,
+  "stimme-74-aufnahmen": 2.27,
+  "stimme-17-neue-aufnahmen": 0.48,
+  "whisper": 0.05
+ },
+ "summe": 12.923,
+ "hinweis": "Claude läuft über das Abo und kostet hier nichts extra."
+}

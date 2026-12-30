@@ -7,6 +7,7 @@ Usage from code/tools, with YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN 
   upload110.py captions ID SRT          captions.insert (a token without the captions right answers 403, then the file goes in by hand in Studio)
   upload110.py show ID                  status, snippet and file details of the video
   upload110.py add PLAYLIST ID          puts the video at the end of the playlist, never twice
+  upload110.py retire PLAYLIST ID       a version that was replaced: stays private, loses its date and its place in the playlist, "(OLD VERSION)" in the title. Deletes nothing
 """
 import json, os, sys, time, urllib.request, urllib.error
 from yt import token, get
@@ -151,8 +152,22 @@ def add(pid, vid):
     log('playlist', pid, 'inserted', vid, 'at', r['snippet']['position'])
 
 
+def retire(pid, vid):
+    t = token()
+    if not channel_ok(t): sys.exit('STOP: wrong channel')
+    v = get(API + '/youtube/v3/videos?part=status,snippet&id=' + vid, t)['items'][0]
+    if v['status']['privacyStatus'] != 'private': sys.exit('STOP: it is not private')
+    status = {k: v['status'][k] for k in ('embeddable', 'publicStatsViewable', 'license', 'selfDeclaredMadeForKids', 'containsSyntheticMedia') if k in v['status']}
+    snippet = {k: v['snippet'][k] for k in ('description', 'tags', 'categoryId', 'defaultLanguage', 'defaultAudioLanguage') if k in v['snippet']}
+    mark = ' (OLD VERSION)'
+    call(t, 'PUT', 'videos?part=status,snippet', {'id': vid, 'status': {**status, 'privacyStatus': 'private'}, 'snippet': {**snippet, 'title': v['snippet']['title'].removesuffix(mark) + mark}})
+    for i in get(API + f'/youtube/v3/playlistItems?part=id&playlistId={pid}&videoId={vid}', t)['items']: call(t, 'DELETE', 'playlistItems?id=' + i['id'])
+    s = get(API + '/youtube/v3/videos?part=status,snippet&id=' + vid, t)['items'][0]
+    log('retired', vid, s['snippet']['title'], s['status']['privacyStatus'], 'publishAt', s['status'].get('publishAt'))
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if not a: sys.exit(__doc__)
     {'check': lambda: check(), 'upload': lambda: upload(a[1]), 'thumb': lambda: thumb(a[1], a[2]), 'captions': lambda: captions(a[1], a[2]),
-     'show': lambda: show(a[1]), 'add': lambda: add(a[1], a[2])}[a[0]]()
+     'show': lambda: show(a[1]), 'add': lambda: add(a[1], a[2]), 'retire': lambda: retire(a[1], a[2])}[a[0]]()

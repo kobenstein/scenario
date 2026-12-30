@@ -3,9 +3,9 @@
 
 Aufruf: python3 tools/regel_check.py <vo.txt> [weitere vo.txt ...]
 
-Meldet: Bann-Liste, Fahrplan-Sätze, Jahreszahlen der Vergangenheit und Zahlen
+Meldet: Bann-Liste, typische Claude-Bilder (Lino 30.12.), Fahrplan-Sätze, Jahreszahlen der Vergangenheit und Zahlen
 in Minute 1, Fragen in Minute 1, Ich-Sätze des Erzählers, Clip-Anzahl, Wortzahl
-(Ziel 15–17 Min, Jakob 28.12.), Abo-Aufrufe, Kurs-Hinweise (2×, je nach einem Abo-Aufruf)
+(15–25 Min, die Geschichte entscheidet, Jakob 30.12.), Abo-Aufrufe, Kurs-Hinweise (2×, je nach einem Abo-Aufruf)
 und [MID-ROLL]-Marken (Anzahl nach Länge, REGELN §3.9), Lage der Marke [LÖSUNG]
 (spätestens 65 %, REGELN §3.4a).
 Treffer sind Hinweise für den Kritiker, kein automatisches Urteil
@@ -31,6 +31,15 @@ BANN = [
     r"tell me in the comments", r"to wrap up", r"in conclusion",
     r"revolutionary", r"game.?changer", r"terrifying",
 ]
+# Typische Claude-Bilder (Lino 30.12.: „kitchen table etc.“, „bakery … das kommt jedesmal“).
+# Liste und Ausnahme: Skill good-takeoff-skript, „Keine typischen Claude-Bilder“.
+CLAUDE_BILD = [
+    r"\bkitchens?\b", r"\b(dinner|breakfast|dining) tables?\b", r"\bbaker(y|ies|s)?\b",
+    r"\bcoffee\b", r"\bkettle\b", r"\bcup of tea\b", r"\b(fridge|refrigerator)\b",
+    r"\b(great-)?grand(ma|pa|mother|father|parent|daughter|son|child|children|kid)s?\b",
+    r"\balarm clock\b|\byour alarm\b", r"\b(one|that) morning\b",
+    r"\b(on a|one|it'?s a) tuesday\b", r"\ba letter (arrives|comes|lands)\b",
+]
 FAHRPLAN = [r"in the next (\w+ )?minutes", r"in this video", r"most of us (picture|think|imagine)"]
 ZAHLWORT = (r"\b\d[\d,.]*\b|\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
             r"thirteen|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|"
@@ -39,7 +48,7 @@ ZAHLWORT = (r"\b\d[\d,.]*\b|\b(one|two|three|four|five|six|seven|eight|nine|ten|
 
 FENSTER = (int(WPM * 0.5), WPM)  # Wörter ≈ 0:30 bis 1:00
 TEMPO = 160  # Wörter pro fertiger Filmminute mit Clips und Pausen (gemessen 28.12.)
-WORT_MIN, WORT_MAX = 15 * TEMPO, 17 * TEMPO  # Ziel 15–17 Min (Jakob 28.12.)
+WORT_MIN, WORT_MAX = 15 * TEMPO, 25 * TEMPO  # Spanne 15–25 Min (Jakob 30.12.)
 KURS = "I will share my knowledge soon."
 
 
@@ -137,6 +146,12 @@ def pruefe(pfad):
             pos = len(text[:m.start()].split())
             print(f"  BANN/FAHRPLAN  „{m.group(0)}“ bei ~{pos // WPM}:{pos % WPM * 60 // WPM:02d}")
             funde += 1
+    for muster in CLAUDE_BILD:
+        for m in re.finditer(muster, text, re.I):
+            pos = len(text[:m.start()].split())
+            umfeld = " ".join(text[max(0, m.start() - 35):m.end() + 25].split())
+            print(f"  CLAUDE-BILD  „{m.group(0)}“ bei ~{pos // WPM}:{pos % WPM * 60 // WPM:02d}: …{umfeld}…")
+            funde += 1
     jahre = re.findall(r"\b(1[5-9]\d\d|20[01]\d|202[0-5])\b", minute1)
     jahre += re.findall(r"\b(nineteen \w+|two thousand( and)? \w+|twenty (ten|eleven|twelve|"
                         r"thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|"
@@ -164,7 +179,7 @@ def pruefe(pfad):
         funde += 1
     if not WORT_MIN <= len(woerter) <= WORT_MAX:
         print(f"  LÄNGE  {len(woerter)} Wörter ≈ {len(woerter)/TEMPO:.1f} Min "
-              f"(Ziel: 15–17 Min = {WORT_MIN}–{WORT_MAX} Wörter; länger nur mit Grund im Gerüst, REGELN §5.5)")
+              f"(Regel: 15–25 Min = {WORT_MIN}–{WORT_MAX} Wörter, die Geschichte entscheidet; REGELN §5.5)")
         funde += 1
     funde += pruefe_marken(roh, text, len(woerter))
     # §5.4 (Jakob 16.12.): das erste „AI“ im Film wird als „Artificial intelligence“ gesprochen, nie „A.I.“/„AI“
