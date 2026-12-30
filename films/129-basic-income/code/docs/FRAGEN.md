@@ -191,3 +191,19 @@ Kein Betrag, kein Modell, keine Steuer von uns. Frische Gespräche ohne die alte
 > (6) Say in at most two sentences, to someone who asks "who pays for this when nobody has a job anymore?", the honest answer.
 >
 > All amounts in 2026 dollars, per year, in trillions. Maximum 800 words plus tables. Write in plain English that a viewer without economics training understands. Mark your own estimates.
+
+## B5: Der Schlussplan ohne Lücke
+30.12., ab etwa 00:50 UTC, frisches Gespräch, ohne Web. Als Datei: Entwurf A, die drei Antworten aus B4 ohne Namen und eine Seite mit veröffentlichten Zahlen zu Vermögen und Finanzgeschäften.
+
+> Three experts, you among them, designed a basic income for America: by 2030 everyone can live a decent, dignified life on it, and it has to last, even if AI replaces a large part of all jobs. The file holds the joint draft (Draft A), what each of the three found when testing it against lost jobs, and a page of public figures on other possible sources of money.
+>
+> What is missing is one final plan whose numbers really add up. Not "nearly", and not with a gap that a reserve covers. Please write it. Take whatever is best from any of the three repairs, or something new.
+>
+> (1) Sources. Before you choose, calculate what each of these could bring in per year in 2030, and in the case where labor income is 50% lower: a yearly tax on large fortunes; a tax on financial trades (shares, bonds, derivatives); inheritances and untaxed gains at death; land; company profits or what companies earn without paying wages; a public fund that owns shares; a sales tax; higher incomes. One table: rate, what is taxed and how large it is, how much slips away through avoidance, less trading or moving abroad, what is left. Do not count the same dollar twice: a tax on profits also lowers share prices and fortunes. Then say which you use, which you leave out, and why. The choice is entirely yours.
+> (2) The plan. One table with four cases side by side: labor income as forecast, 10%, 25% and 50% lower. In the lower cases machines do the lost work, the economy produces as much as forecast, and the lost income goes to the owners. State your starting values first (size of the economy, labor income, business profits). Show everything paid out, everything that is lost elsewhere (today's taxes on wages, health cover, state budgets), every source with its rate, and what is left. Avoidance must already be inside the numbers. The plan counts as balanced only if money in is at least as large as money out in all four cases.
+> (3) The hard cases, at 50% lower labor income: a) a third of the shifted income escapes on top, b) the economy produces 10% less than forecast, c) both. State in advance which steps apply automatically and in which order, and show for each case the money in and out after those steps. If everyone can then only get a smaller payment, say exactly how much per month one adult alone would get.
+> (4) Who pays, in the forecast case and in the 50% case: people who work, people with high incomes, owners of companies, large fortunes, everyone when shopping. Shares of the total, and what the owners keep compared with today.
+> (5) Separate two things. Does it add up? Yes, no or only if, with each condition in plain words. And how likely is it that a country actually does it, and what would have to happen first?
+> (6) The plan in five short sentences for someone at a kitchen table who has just lost their job.
+>
+> Do not adjust an assumption to make the total fit. If it does not add up, say so and show the gap. All amounts in 2026 dollars, per year, in trillions. Maximum 900 words plus tables. Plain English for a viewer without economics training. Mark your own estimates.

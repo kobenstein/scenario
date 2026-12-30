@@ -1,38 +1,35 @@
 # Gerüst, Film #129 „I Asked 3 AIs to Make Basic Income Work“
 
-Stand 30.12.2026, Entwurf, wartet auf Linos Ja. Vorläufig angenommen: der Versuch mit 2.500 $ scheitert zuerst, dann kommt der gemeinsame Plan. Text der ersten Minuten: [einstieg-v1.txt](einstieg-v1.txt), Fakten: [faktenzettel.md](faktenzettel.md). Länge: 15 bis 25 Minuten, je nach Geschichte.
+Stand 30.12.2026, Entwurf, wartet auf Linos Ja. Text der ersten Minuten: [einstieg-v3.txt](einstieg-v3.txt), Fakten: [faktenzettel.md](faktenzettel.md). Länge: 15 bis 25 Minuten, je nach Geschichte.
 
 ## Fundament
-- **Fokussatz:** Drei KIs sollen ein Grundeinkommen bauen, von dem man würdig leben kann, und finden fast denselben Plan, aber sie glauben kaum, dass wir ihn rechtzeitig beschließen.
-- **Grundfrage:** Can everyone get enough to live on, and who pays for it?
-- **Erkenntnis:** Entscheidend ist der Zeitpunkt. Das Geld muss schon da sein, bevor der Job weg ist. Wer verdient, zahlt es später zurück.
-- **Missverständnis:** Grundeinkommen heißt, der Staat schenkt allen Geld, auch Millionären, und niemand kann das bezahlen.
+- **Fokussatz:** Drei KIs bauen ein Grundeinkommen, von dem man würdig leben kann, und finden die Quelle, die auch dann trägt, wenn Maschinen die Arbeit machen: die Maschinen selbst.
+- **Grundfrage:** Who pays for everyone when the jobs are gone?
+- **Erkenntnis:** Die Arbeit verschwindet nicht, nur der Lohn. Das Geld geht an die, denen die Maschinen gehören. Dort holt es der Plan.
+- **Missverständnis:** Wenn niemand mehr verdient, ist kein Geld mehr da.
 - **Kernsatz (Claude im Experiment):** Pay everyone first and settle up later, so the money is already there on the day the job is gone.
 
 ## Ablauf
-**Einstieg: Was auf dem Spiel steht.** Ein Job ist mehr als Geld: Wohnung, Arzt, sogar Lebensjahre. Künstliche Intelligenz kostet heute schon Jobs, und die Hilfe erreicht die meisten nicht. Darum der Auftrag an die drei KIs. Offene Frage: Geht das überhaupt?
+**Einstieg (rund 5 Minuten, als Hörprobe fertig).** Was ein verlorener Job kostet. Auftrag an die drei KIs. Erster Versuch mit festem Betrag geht sich nicht aus. Dann der Plan im Alltag: 2.300 $, der Millionär, der Morgen, an dem die Karte nicht mehr öffnet. Dann der Härtetest: halbe Arbeit weg, der Plan bricht. Alle drei finden allein dieselbe Quelle. Auf dem Papier geht es sich aus. Neue Frage: Warum glauben sie dann kaum, dass wir es tun?
 
-**Station 1: Der Versuch, der scheitert.** Kurz. Wir geben 2.500 $ für jeden Erwachsenen vor. Auszahlen ist leicht, das Geld dauerhaft einzusammeln schaffen sie nicht. Dann nehmen wir den Betrag weg und lassen sie frei bauen. Neue Frage: Was bauen sie, wenn niemand etwas vorgibt?
+**Station 1: Wer zahlt wirklich.** Küchentisch: wer mehr hat, wer mehr zahlt, was die Eigentümer behalten. Dann die Frage, die jeder stellt: Warum nicht einfach die Reichen oder die Börse besteuern? Sie haben es gerechnet: Vermögen hilft, reicht allein aber nicht. Finanzgeschäfte bringen noch weniger. Hier trennen sich die drei: Claude und Gemini holen etwas aus großen Erbschaften, Astra aus Land. Neue Frage: Und wenn die Firmen das Geld einfach wegbringen?
 
-**Station 2: Der Plan.** Alle drei landen fast beim selben. Jeder Schritt ist eine kleine Szene:
-1. **Das Geld ist schon da.** Jeden Monat, für alle, ohne Antrag. 2.300 $ für eine Person allein. Was dieser Monat enthält: Wohnung, Essen, Bus, ein Abend mit Freunden.
-2. **Wer verdient, zahlt zurück.** 33 Cent von jedem Dollar, bis der Betrag beglichen ist, dann ist Schluss. Damit ist die Millionärsfrage gelöst. Job weg heißt: Abzug weg, Geld bleibt.
-3. **Der Vermieter bekommt es nicht.** Eine Million neue Wohnungen im Jahr.
-4. **Der Notschalter.** Springt die Arbeitslosigkeit, kommt der volle Betrag im nächsten Monat.
-5. **Es wächst mit.** Wird das Land durch künstliche Intelligenz reicher, steigt der Betrag (Idee von Claude, Gemini übernimmt sie, Astra nicht).
-Neue Frage: Und wer zahlt das?
+**Station 2: Die KIs versuchen, ihren Plan kaputt zu machen.** Ein Drittel entkommt: Bei zwei von drei hält der volle Betrag. Das Land produziert weniger: Bei zwei von drei schrumpft er. „No tax rate replaces goods that were never made.“ Dazu die Mieten (eine Million neue Wohnungen im Jahr) und die Frage, ob wir dann aufhören zu arbeiten (Studie mit 1.000 $ im Monat). Echte Fehler, die sie beieinander fanden. Neue Frage: Woran hängt es dann?
 
-**Station 3: Die KIs greifen den Plan an.** Rechnung am Küchentisch: wer mehr hat, wer mehr zahlt. Echte Fehler, die sie beieinander finden, und die Abstimmung, bei der niemand sich selbst wählen darf. Hört man dann auf zu arbeiten? (Studie mit 1.000 $ im Monat.) Ehrlich: Eine Lücke bleibt, keine der drei sagt, dass die Rechnung ganz aufgeht. Neue Frage: Woran hängt es dann?
+**Station 3: Es hängt an uns.** Zwei Prozent bis 2030. Nicht die Rechnung ist das Hindernis, sondern der frühe Beschluss: Steuer und Zahlung in einem Gesetz, bevor die Jobs weg sind. Was die Chance hebt: klein anfangen, eine Region zuerst, jeder Haushalt sieht sein eigenes Ergebnis. Wächst das Land durch die Maschinen, wächst der Betrag mit. Danach Europa und die Welt: gleiche Regel, anderer Betrag (Recherche fehlt noch).
 
-**Station 4: Es hängt an uns.** Chance auf einen Start 2030: 3, 10 und 15 %. Einmal gestartet, hält es nach ihrer Schätzung 2040 etwa mit 50 bis 60 %. Nicht die Idee ist das Hindernis, sondern der frühe Beschluss. Was die Chance hebt: eine Region fängt an, jeder Haushalt sieht sein eigenes Ergebnis. Danach der Blick nach Europa und auf die Welt: gleiche Regel, anderer Betrag (Recherche dazu fehlt noch). Schluss: der Tag vom Anfang noch einmal, diesmal ist das Geld schon da.
+**Schluss: Der Plan, der sich ausgeht.** Noch einmal der Morgen mit der Karte, diesmal ist das Geld schon da, und man sieht, wer es eingezahlt hat. Der ganze Plan in fünf einfachen Sätzen.
 
 ## Genau bleiben
 - Beträge, Lücken und Chancen sind Schätzungen der KIs, nicht amtlich. Im Bild „AI estimate“.
 - Weg A und Weg B waren getrennte, frische Gespräche. Nie sagen, die KIs hätten nach dem Scheitern „umgedacht“. Richtig: Wir haben neu gefragt.
 - Der erste Plan jeder KI entstand blind. Die gleichen Zahlen (2.300 $, 33 Cent) kamen erst, nachdem sie die Pläne der anderen gelesen hatten. Blind waren sich alle drei nur bei der Richtung einig: Geld für alle abgesichert, wer mehr verdient, bekommt weniger oder zahlt zurück.
 - Der Wohnanteil gilt je Haushalt, deshalb bekommt ein Paar nicht das Doppelte.
-- Keine Gruppe als Gegner.
+- „Geht sich aus“ heißt: auf dem Papier, in den vier gerechneten Fällen. Bedingungen immer dazusagen. Getrennt davon die Chance, dass es jemand beschließt.
+- „Alle drei fanden dieselbe Quelle“ stimmt für den Härtetest, dort antwortete jede allein. Den letzten Plan schrieben sie mit Kenntnis der anderen Reparaturen.
+- Nicht „gescheitert“, sondern „ging sich nicht aus“ (Lino, 30.12.).
+- Keine Gruppe als Gegner, auch nicht die Eigentümer: Sie behalten im 50-%-Fall mehr als heute.
 
 ## Offen
-- Lino: Passt der gescheiterte erste Versuch vor dem Plan?
+- Lino: Ja zum Ablauf und zur Hörprobe?
 - Übertragung auf Europa und die Welt recherchieren.

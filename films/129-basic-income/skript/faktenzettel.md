@@ -24,7 +24,17 @@
 17. About a million new homes a year, so higher rents don't swallow the money. [K2]
 18. If unemployment jumps by one point within a year, full payments start the next month. [K2]
 19. Claude: "Pay everyone first and settle up later, so the money is already there on the day the job is gone." Astra: "You may lose your salary, but you won't have to lose your home, your healthcare or your dignity." Gemini: "no form asks why you were laid off." [K2]
-20. Chance that it starts by 2030, their own guesses: Claude 3%, Astra 10%, Gemini 15%. None of them says the books fully balance yet. [K2]
+20. Chance that it starts by 2030, their own guesses: Claude 3%, Astra 10%, Gemini 15%. (These guesses belong to the earlier version of the plan.) [K2]
+
+## The stress test and the final plan
+21. The question: what if labor income is 10, 25 or 50% lower and machines do that work? Unchanged, the winning plan is short by $2.2 to 2.7 trillion a year in the 50% case. [K3]
+22. Answering alone, all three made the same repair: tax what companies earn without paying wages. [K3]
+23. Then each wrote one complete plan. In all four cases more money comes in than goes out, with the full $2,300. On paper. [K4]
+24. In the 50% case owners of companies pay about two thirds of it, and still keep far more than today (Claude about two thirds more, Astra 72% more). [K4]
+25. All three calculated a yearly tax on large fortunes: about $0.3 to 0.5 trillion. None uses it. A tax on financial trades: under $0.1 trillion. Claude uses it. [K4]
+26. If the country produces 10% less in the 50% case, the payment falls to $1,850 (Claude) or $1,646 (Astra). Gemini keeps $2,300. [K4]
+27. Claude: "If a machine took over your work, its owner pays a large part of what it earns into the common pot." Claude: "No tax rate replaces goods that were never made." Astra: "You have lost your job, but your income has not disappeared." [K4]
+28. Chance of the full plan in America by 2030: Claude 2%, Astra 2%, Gemini under 5%. [K4]
 
 ---
 
@@ -37,4 +47,5 @@
 - **F6:** [Federal Reserve, Mai 2026](https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-savings-investments.htm).
 - **F7:** [KFF](https://www.kff.org/health-costs/issue-brief/long-term-trends-in-employer-based-coverage/), 165,6 Millionen, März 2025, Angehörige mitgezählt.
 - **K1:** Gespräche, Weg A, Runde 2 bis 4. **K2:** Gespräche, Weg B, B1 bis B3: [Claude](../code/docs/gespraeche/claude.md), [Astra](../code/docs/gespraeche/astra.md), [Gemini](../code/docs/gespraeche/gemini.md).
+- **K3, K4:** Runden B4 und B5 in denselben Dateien, geprüft in [AUSWERTUNG.md](../code/docs/AUSWERTUNG.md).
 - **Für später:** Die amtliche Armutsgrenze beruht auf einem Essensbudget für Notzeiten von 1963, mal drei, seither nur an Preise angepasst ([HHS](https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/further-resources-poverty-measurement-poverty-lines-their-history/history-poverty-thresholds)).
