@@ -81,3 +81,15 @@ Say openly: only Claude and Astra scored, five of twelve points are health, the 
 - **P5** https://ballotpedia.org/Idaho_Medicaid_Expansion_Initiative_(2018)
 - **C2, C3** House hearing, April 28, 2026
 - **AI quotes** code/docs/gespraeche/claude.md, astra.md, gemini.md
+
+## Nachgetragen 30.12.2026 (Kritik-Runden, Faktencheck)
+- Mississippi: Platz 49 (2013), Platz 9 (2024) beim Lesen in Klasse 4: [Gouverneur Reeves](https://governorreeves.ms.gov/?p=1478). Nach Abgleich mit der Herkunft der Kinder Platz 1: [Mississippi First](https://www.mississippifirst.org/contextualizing-mississippis-2024-naep-scores/). Phil Bryant, Legastheniker, wiederholte die dritte Klasse: [Bush Center](https://bushcenter.org/catalyst/the-fix/mississippis-reading-revolution)
+- Schusswaffentote ohne Suizide: 21.478 (2021), 14.779 (2025): [Gun Violence Archive](https://www.gunviolencearchive.org/past-tolls)
+- Festnahmen an der Südgrenze: 2,2 Mio. (2022), 98.708 (Fiskaljahr 2026, vorläufig): [Texas Scorecard](https://texasscorecard.com/federal/record-low-border-apprehensions-in-2026/). „Niedrigster Wert seit mehr als fünfzig Jahren“, nicht „aller Zeiten“: [Pew](https://www.pewresearch.org/short-reads/2026/02/02/migrant-encounters-at-the-us-mexico-border-are-at-their-lowest-level-in-more-than-50-years/)
+- Wohnungsgesetz: 85 zu 5 im Senat ([ABC](https://abc7.com/post/president-donald-trump-lets-bipartisan-housing-bill-become-law-signing-protest-gop-voter-id/19489190/)), Tim Scott und Elizabeth Warren als Verhandler ([Terner Center](https://ternercenter.berkeley.edu/blog/road-to-housing-crosses-the-finish-line-u-s-congress-passes-most-significant-housing-legislation-in-a-generation/)), Gesetz seit 11.7.2026
+- Montana 2023, Duplexe in Orten ab 5.000 Einwohnern: [Planning](https://planning.org/planning/2026/feb/did-the-montana-miracle-answer-the-states-housing-prayers/), [Sightline](https://sightline.org/2023/05/09/montanas-big-bipartisan-housing-deal/), Abstimmungen [LegiScan](https://www.legiscan.com/MT/votes/SB323/2023)
+- F1, F17: [Gallup, Okt. 2025](https://news.gallup.com/poll/696521/americans-need-third-party-offer-soft-support.aspx)
+- F16: [Stanford](https://news.stanford.edu/stories/2025/05/ai-models-llms-chatgpt-claude-gemini-partisan-bias-research-study)
+- P3: [NPR](https://www.npr.org/sections/health-shots/2021/08/21/1028529158/hospital-treatment-recovery-addiction-opioid-uber)
+- P1, C1: [Protokoll der Senatsanhörung](https://www.govinfo.gov/content/pkg/CHRG-119shrg62988/html/CHRG-119shrg62988.htm)
+- P2 (Trinity) kommt im Skript nicht mehr vor.
