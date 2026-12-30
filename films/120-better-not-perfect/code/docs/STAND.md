@@ -7,13 +7,17 @@ Stand 30.12.2026. **Konto A baut** (Branch `claude/project-thread-rh5eyn`, Auftr
 ## Erledigt vor dem Bau (30.12., Konto A)
 1. Belegung auf Konto A, `stand` auf `baut`.
 2. **Interview-Clips am Originalton geprüft.** Die vier Kelly-Stellen aus v17 stimmten im Wortlaut, stammten aber alle aus einem einzigen Gespräch mit Musik darunter. Beides verbietet REGELN §7. Darum kommen C6, C1, C7 und C2 jetzt aus vier anderen Kelly-Gesprächen ohne Musik. C4 (Yudkowsky) bleibt. Quellen und Zeitmarken: privates Repo, `uebergabe/120/README.md`.
-3. Abstände: C6 bis C1 rund 64 Sekunden, C7 bis C4 rund 52 (Regel 45).
-4. Laden von YouTube: Jakob 30.12. per Karte „Ja, ohne Anmeldung“. Die Cookie-Datei wird für diesen Film nicht benutzt.
+3. Laden von YouTube: Jakob 30.12. per Karte „Ja, ohne Anmeldung“. Die Cookie-Datei wird für diesen Film nicht benutzt. Alle Ausschnitte sind da, mehr wird nicht gebraucht.
+4. C7 getauscht: Burning Man LIVE zeigt nur ein Standbild, darum jetzt ein zweiter Satz aus dem Futurology-Gespräch („I believe in this idea of moving incrementally …“). C6 und C7 zusammen 19,6 s aus einem Video (Regel 20).
+5. **Stimme fertig:** 33 Aufnahmen t00 bis t32, je Abschnitt die beste gewählt (Akzent, Wortlaut mit Whisper, Hauch). Seeds in `code/audio/seeds.json`, mp3s im privaten Repo `uebergabe/120/stimme/`.
+6. **Zeitleiste fertig:** `code/audio/timing.json`, 15:33 Minuten, 272 Sätze, Werbepausen bei 2:26, 5:20, 8:13 und 11:59. Fünf Clips, 42,5 s (4,6 %), Abstände 52,7 und 47,0 s (Regel 45). Neu bauen: `bash code/audio/fetch_work.sh`, dann `bash code/audio/rerun.sh`.
+
+7. **Musik fertig:** acht Stücke M0 bis M7, eines je Kapitel, auf Stimmen geprüft (keine drin) und zur Sicherheit davon befreit. Vorgaben in `code/audio/music/prompts.json`, Dateien im privaten Repo `uebergabe/120/musik/`.
 
 ## Danach
-Ablauf nach Skill `good-takeoff-pipeline`: Stimme, Bildplan, Bau je Station mit Kritik, Ton, Render, Thumbnails, Upload.
+Ablauf nach Skill `good-takeoff-pipeline`: Bildplan (läuft: `code/docs/pictures.tsv`), Thumbnails, Hook, Bau je Station mit Kritik, Geräusche per Code, Render, Mix, Upload.
 
-- **Kosten:** Für diesen Film gilt keine fal-Grenze. Die 20 Euro betreffen nur Filme, in denen Gemini und ChatGPT über fal befragt werden (Lino 30.12.). Bisher 0 Euro, Ausgaben in [verbrauch.md](../../verbrauch.md) eintragen.
+- **Kosten:** Für diesen Film gilt keine fal-Grenze. Die 20 Euro betreffen nur Filme, in denen Gemini und ChatGPT über fal befragt werden (Lino 30.12.). Ausgaben in [verbrauch.md](../../verbrauch.md) eintragen.
 - **Termin:** kein fester. Der fertige Film kommt auf den nächsten freien Tag um 17:00 Wien, aber **nicht vor dem 1.1.2027**, weil der Satz „From this January, New York makes the biggest labs report serious accidents“ erst dann stimmt. Kurz vor der Veröffentlichung prüfen, ob das Gesetz (RAISE Act) wirklich gilt.
 - **Thumbnails** fehlen noch.
 
@@ -25,7 +29,7 @@ Ablauf nach Skill `good-takeoff-pipeline`: Stimme, Bildplan, Bau je Station mit 
 - Die Trompete des Vaters kommt von oben durch die Decke.
 
 ## Beim Ton beachten
-- Aussprache an der echten Stimme testen: Protopia, Basel, Saint Helena, Yudkowsky.
+- Aussprache von Saint Helena, Basel und Yudkowsky steht als Lautschrift in `code/audio/make_segments.py` und ist geprüft.
 - Der zweite Aufruf zum Abonnieren steht nach dem Schlusssatz.
 
 ## Inhaltlich nicht verändern

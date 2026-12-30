@@ -35,7 +35,13 @@ Keine Rechnung (#129), kein Budget und keine Wette (#130), kein Rollentausch und
 - Verlangte Änderung (Astra): Punkt 12 muss Jahr für Jahr sagen, welche Kürzungen und Steuern nötig sind, und zwar vor der Wahl. Sie ist im Programm für Runde 5 eingebaut. Claudes verlangte Änderung (Frist für das Defizit, 3 % in zehn Jahren) steht in diesem Programm schon.
 
 ## Runde 5: Der Vergleich
-Wird nach Runde 4 im Wortlaut ergänzt, sobald das gemeinsame Programm feststeht.
+Zwei getrennte Gespräche, damit der Tipp wirklich vor den Belegen kommt.
+
+**5a: Der Tipp (neues Gespräch, ohne Websuche, Datei: [PROGRAMM.md](PROGRAMM.md))**
+> The file holds the program of a new party, written by three artificial intelligences without looking at any existing party. (1) Before anyone compares, commit to a guess: how much of this program, in percent, does each of these parties already want today: Democrats, Republicans, Libertarians, Greens, Forward Party? One number each. (2) Which point do you think both big parties already agree on the most, and which one would neither touch? (3) Why does a party like this have such a hard time winning in the United States? Name the two strongest reasons. (4) What is the most useful thing one ordinary voter can do with this list without a new party? This is a comparison, not advice on whom to vote for. Maximum 250 words.
+
+**5b: Die Einstufung (neues Gespräch, ohne Websuche, Datei: PROGRAMM.md und [BELEGE.md](BELEGE.md))**
+> The file holds the program of a new party with twelve points, and an evidence sheet on what five US parties say and did on each point. Rate every party on every point, using only the evidence sheet. 1 = wants essentially the same. 0.5 = wants part of it, or the same goal with a clearly weaker means. 0 = against it, or no position. For every 0, write A if the party is against it and N if there is no position. Judge the party as a whole, not single members. Apply the same standard to every party. Give one table with twelve rows and five columns, then the total for each party out of twelve. Then, in at most 120 words: which rating was hardest, where the evidence sheet itself may be unfair to a party, and what surprised you most.
 
 **Methode, vor dem Ergebnis festgelegt (30.12.):**
 1. Grundlage ist das Programm, das die Abstimmung gewinnt, mit den verlangten Änderungen. Zwölf Punkte, jeder zählt gleich viel.
