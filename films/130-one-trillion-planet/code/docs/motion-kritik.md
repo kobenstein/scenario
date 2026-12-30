@@ -156,3 +156,99 @@ H.01 Luftzug, Laken, sinkender Arm · H.04 Licht von Blauweiß zu Bernstein, Tro
 Nach den Noten. Alle Stellen angesehen, `pruefen.mjs` (0:12 bis 0:20, 0:24 bis 0:29) und `pruefen.py` auf den neu gerenderten Stücken ohne Fund.
 - `lib/hook_teile.mjs`, `wachlieger`: Ohr am Haaransatz. Der Schopf fällt weich nach hinten, der Luftzug hebt nur die Spitzen.
 - `scenes/hook.mjs`, Übergang H.06 → H.07: Solange die Leute da sind, steht die Sonne hinter ihnen, niemand wird durchsichtig.
+
+## Station E, Runde 1
+
+Geprüft: 11:09 bis 13:42, Zeilen 4.24 bis 4.50 und 5.01 bis 5.20 (5.18 ist der Clip C6 und nur ein Platzhalter, nicht bewertet). Grundlage: Vorschau in halber Größe ohne Ton, Bogen alle 0,5 s, Streifen der Übergänge, Standbilder.
+Werkzeuge, Stand vor der Ausbesserung: `pruefen.mjs` 1 Fund (KANTE 11:22,9: Schere springt auf den Papierbogen), 23 Bilder, keines zu kurz · `pruefen.py` 12 Sprünge (6 davon echt), 0 Blitze, 1 harter Schnitt (Werbepause 4, gewollt), Bewegung Median 1,31 und p90 4,56, Stillstand 5,0 % (mit dem Platzhalter des Clips), Helligkeit 117.
+
+Die Noten standen fest, bevor etwas geändert wurde. Die zweite Spalte vergibt derselbe Kritiker nach seiner eigenen Ausbesserung, sie ist also nicht unabhängig.
+
+| | Note | nach der Ausbesserung |
+|---|---|---|
+| Bild zeigt den Satz | 8 | 8,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 8,5 | 8,5 |
+| Eigene Motive | 9 | 9 |
+| Bewegung und Kamera | 7 | 8 |
+| Übergänge | 7 | 7,5 |
+| Abwechslung | 8 | 8 |
+| **Gesamt** | **7,5** | **8** |
+
+**Nach der Ausbesserung Gesamt 8, kein Muss-Punkt offen.** Es trägt: Dächermeer, Stirnlampen, Stadt auf einem Bein, Overall am Tor. Unter der 8 hielten die Station falsche Körper und Dinge in der Nahansicht (Händedruck, Helm ohne Hand, Drehen in drei Stufen), Alpen statt Appalachen und der Schornstein, der bei „shut down“ weiterrauchte.
+
+### Motiv-Abgleich
+Alle Bilder eigen. Nahe dran, aber kein Treffer: #126 hat eine Wand aus Waschtrommeln, hier blickt man aus einer Trommel heraus, und der Satz nennt die Maschine.
+
+### Die fünf schwächsten Szenen
+**1. 5.05 Händedruck · 12:46,5**
+Was stört: Die dunklen Finger liegen wie Würste um das Handgelenk, es wirkt wie Händchenhalten. Der Stoffaufnäher erklärt nicht, warum dort eine Halle steht.
+Stattdessen: Zwei aus dem Werk stellen sich vor, auf dem Namensschild steht statt des Namens die Halle: HELLO, I AM · BLAST FURNACE / TIN MILL. **Umgesetzt.**
+Code: `lib/s5a_teile.mjs`, `vorstellung`
+
+**2. 5.16, 5.17 Appalachen · 13:17,4**
+Was stört: Spitze Zacken mit weißen Kanten, das sind die Alpen.
+Stattdessen: lange, niedrige Rücken aus gefaltetem Papier, dicht hintereinander. **Umgesetzt.**
+Code: `lib/s5a_teile.mjs`, `kamm`
+
+**3. 5.09, 5.10 Dot setzt sich · 13:00,6**
+Was stört: Der Arm verschwindet in einem Bild vom Schlüssel, danach fliegt der Helm ohne Hand vom Kopf in den Schoß.
+Stattdessen: Die Hand lässt den Schlüssel los, beide Hände nehmen den Helm ab und legen ihn in den Schoß. **Umgesetzt.**
+Code: `lib/s5a_teile.mjs`, `montagehalle` (`armBild`)
+
+**4. 4.41, 4.42 Wäschekorb · 11:58,5**
+Was stört: Seite, vorn, andere Seite in drei Stufen.
+Stattdessen: kein Drehen. Er geht mit dem vollen Korb unter der leeren Spinne nach links weg, die Lampe bleibt für den Übergang frei. **Umgesetzt.**
+Code: `scenes/s4b.mjs`, `hof`
+
+**5. 5.20 Zitat an der Wand · 13:36,5**
+Was stört: Der Schornstein raucht bis zum Ende weiter, der Satz verlangt das Gegenteil.
+Stattdessen: Bei „shut down“ kommt nichts mehr nach, der letzte Rauch löst sich ab und zieht weg, danach gehen bei „the town“ die Laternen an. **Umgesetzt.**
+Code: `lib/s5a_teile.mjs`, `zitatwand` (`still`)
+
+### Muss
+Keiner offen. Behoben wurden außer den fünf Szenen oben:
+- 4.25 → 4.26: Die neue Heftseite ging vor den Köpfen auf und schnitt sie ab. Sie öffnet sich jetzt in der freien Zeile darüber.
+- 4.25: Der lila Heftrand verschwand in einem Bild, jetzt blendet er aus. LESSONS und die erste Zeile sind größer.
+- 4.28 → 4.29: Die Schere sprang am Ende auf den Papierbogen (KANTE).
+- 4.39: Die Linie zu SOUTH-EAST QUEENSLAND lief an der Küste von New South Wales entlang, das Schild stand auf Höhe von Sydney. Jetzt führt sie vom Punkt über die offene See. Die Gebiete stimmen: Südaustralien 129 bis 141° Ost ab 26° Süd, New South Wales ab 29° Süd, Victoria und Tasmanien bleiben dunkel.
+- 4.43: CLAUDE und GEMINI lagen auf den Dächern der Nachbarn, jetzt stehen sie frei im Himmel.
+- 5.04: Das Spielfeld lag in einer anderen Flucht als die Straße daneben.
+- 5.11, 5.12: Der Mittelstreifen lief durch ABOUT 500 und BATTERY FACTORY. Fenster gingen in einem einzelnen Bild aus, ein Haus verschwand in einem Bild.
+
+### Kann
+- 18 der 22 Übergänge sind dieselbe Bauart (`portal`: ein Rechteck wächst oder schrumpft). Die Dinge darin sind verschieden, die Bewegung ist gleich. 5.03 → 5.04 ist jetzt eine Fahrt an einem Stahlpfeiler vorbei. Als Nächstes lohnen 5.06 → 5.07 (die Grundplatte bleibt liegen, das Werk sinkt weg, der Morgen kommt) und 4.42 → 4.43 (die Lampe steigt als Sonne auf).
+- 5.19: Die Reklametafel bleibt nach dem Clip fünf Sekunden leer. Ein gemaltes MAIN STREET würde sie füllen.
+- 4.43: Von 12:03 bis 12:06 geschieht nur wenig, bis das Dach aufklappt. Die Sonne könnte den goldenen Bogen sichtbar entlangwandern.
+- 4.26: „ask the people on the night shift“ läuft rechts aus dem Bild. Als Randnotiz in Ordnung, kürzer wäre sauberer.
+- 4.33: Der Stuhl ist nur an Sitz, Lehne und einem Bein zu erkennen.
+- Helligkeit: rund 117 im Mittel, für den hellen Mittag des Films in Ordnung. Nicht abdunkeln.
+
+### Bleibt so
+Dächermeer mit Goldstraßen · Blick aus der Trommel, Sprüharm, Steckerleiste · FREE 12 TO 3 mit der Uhr auf 0.00 · Overall am Tor mit MY JOB · Rückzug über die Kleinstadt und der harte Schnitt auf dieselbe Tallinie · drei Schatten am Ofen (drei Generationen, davor Dot als vierter, das stimmt mit dem Faktencheck) · 12,000 JOBS gegen ABOUT 500 · Stadt auf einem Bein · Zollstock an der Hauptstraße.
+
+### Selbst ausgebessert
+Direkt in `scenes/s4b.mjs`, `scenes/s5a.mjs`, `lib/s4b_teile.mjs`, `lib/s5a_teile.mjs`. Geändert und in Bewegung angesehen: 11:12 bis 11:23, 11:53 bis 12:04, 12:42 bis 12:47, 12:59 bis 13:03, 13:07 bis 13:08, 13:15 bis 13:24, 13:37 bis 13:42. `pruefen.mjs` danach: keine Kante mehr, nur die Meldung zum fehlenden Clip. `pruefen.py` auf den geänderten Stücken: ein harmloser Rest (13:07,6, drei Felder am Haus, das für die neue Halle weicht) und der Platzhalter des Clips. Die ganze Station wurde danach nicht noch einmal am Stück gerendert.
+
+### Satz für Satz
+| Zeile | was das Bild ohne Ton sagt | Urteil |
+|---|---|---|
+| 4.24, 4.25 | Jemand schreibt eine Lehre, viele schreiben mit | trifft |
+| 4.26 bis 4.28 | Eine freie Zeile, du füllst sie, SUBSCRIBE | trifft |
+| 4.29 bis 4.31 | Die Wanne als Modell, angeleuchtet; WAITLIST | trifft |
+| 4.32 bis 4.34 | Wäsche liegt da, jemand wartet auf 12:00, dann kostet Strom nichts | trifft genau |
+| 4.35 | Dächer machen Gold, es fließt durch die Straßen | trifft genau |
+| 4.36 bis 4.38 | waschen, spülen, laden | trifft genau |
+| 4.39 | Drei Gegenden Australiens, auch für Mieter | trifft |
+| 4.40 bis 4.42 | Die Hemden sind trocken, jemand trägt sie weg | trifft |
+| 4.43, 4.44 | Dach, Nachbarn, Speicher im Keller, Licht in der Nacht | trifft genau |
+| 4.45 bis 4.47 | Drüben brennt Licht, hier hängt MY JOB am Tor | trifft genau |
+| 4.48 bis 4.50 | Drei Felder für einen, dahinter eine ganze Stadt | trifft genau |
+| 5.01 bis 5.03 | Weirton, drei Generationen am Ofen, Dot Gilliam | trifft genau |
+| 5.04, 5.05 | Der Schein des Werks überall; die Halle als Name | trifft, 5.05 erst nach dem Umbau |
+| 5.06, 5.07 | Das Werk geht aus, auf der Platte wächst BATTERIES | trifft genau |
+| 5.08 bis 5.10 | Dot zieht die erste Schraube fest und setzt sich | trifft |
+| 5.11 bis 5.14 | 12,000, dann ABOUT 500, der Rest bleibt dunkel | trifft genau |
+| 5.15 | Eine Stadt wackelt auf einer Fabrik | trifft genau |
+| 5.16, 5.17 | Leerer Kohlezug, jemand zieht weg, Fenster gehen aus | trifft, Berge erst nach dem Umbau |
+| 5.19 | Astra misst die Straße statt der Erde | trifft |
+| 5.20 | Der Schornstein geht aus, die Stadt bleibt hell | trifft, erst nach dem Umbau |
