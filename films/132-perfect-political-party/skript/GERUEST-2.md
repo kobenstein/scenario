@@ -1,63 +1,69 @@
 # Gerüst 2, Film #132 „3 AIs Invented the Perfect Political Party for the US“
 
-Stand 30.12.2026. Ersetzt [GERUEST.md](GERUEST.md). Grundlage: [ERGEBNIS-2.md](../code/docs/ERGEBNIS-2.md). Bildtext Thumbnail A: **AI INVENTED A POLITICAL PARTY**. Länge 18 bis 22 Minuten, 2.800 bis 3.600 Wörter, vier Stationen. Ich-Erzähler (Lino, 30.12.), als würde er einer Freundin erzählen, was er da angestellt hat.
+Stand 30.12.2026, abends (neuer Kern, ersetzt die Fassung vom Nachmittag und [GERUEST.md](GERUEST.md)). Grundlage: [ERGEBNIS-2.md](../code/docs/ERGEBNIS-2.md). Bildtext Thumbnail A: **AI INVENTED A POLITICAL PARTY**. Vier Stationen, etwa 2.800 bis 3.400 Wörter. Ich-Erzähler, als würde er einer Freundin erzählen, was er da angestellt hat. Dieses Gerüst enthält Fragen und Gedanken. Die Fakten stehen im Faktenzettel, dort darf der Texter wählen.
 
 ## Fundament
-- **Fokussatz:** This is a story about three artificial intelligences that were asked to invent the party America needs. What's interesting is that all three, without talking to each other, named the same thing as most broken, but could not agree on a single law to fix it.
-- **Grundfrage (trägt den Film):** If three machines have to agree on one party, whose party does it turn out to be?
-- **Erkenntnis:** Agreeing on what is broken is easy. Agreeing on the repair is the hard part, for machines too. The quiet, proven repairs get through. The biggest one, trust, does not come from a program at all. It grows where people can check the work with their own eyes.
+- **Fokussatz:** This is a story about three artificial intelligences that were asked to invent the party America needs. What's interesting is that all three named the same thing as most broken, but once the names were covered, each of them voted against its own idea for fixing it.
+- **Grundfrage:** Whose party is it? Drei Maschinen, eine Partei, und du nickst bei den Gesetzen mit, bevor du weißt, wem sie gehören. Wessen Ideen hast du da unterschrieben?
+- **Erkenntnis:** Most of the time we're not fighting about the idea, we're fighting about the name on it. Cover the name, and people who can't stand each other agree. But somebody has to do that first, without any proof that the other side will do it too. Kein Programm und keine Maschine kann das für uns tun.
 - **Missverständnis:** Nothing gets fixed because people are too stupid, too bought or too divided, and something smart enough would simply know the answer.
-- **Kernsatz:** The most important line on the page is still empty. That one is ours. (Im Hook nur als Rätsel angedeutet: Eine Zeile blieb leer. Nicht verraten, welche und warum.)
+- **Kernsatz:** The most important line on the page is still empty. That one is ours. (Im Hook nur als Rätsel: Ganz oben auf dem Blatt blieb eine Zeile leer. Nicht sagen, welche und warum.)
 
-## Regeln für die Geschichte
-- Die Lösung bleibt lange offen. In Station 1 bis 3 nie verraten, welcher echten Partei das Ergebnis ähnelt und wie viele Gesetze übrig bleiben.
-- Fair: Beide Seiten fühlen sich gleich ernst genommen und gleich ertappt. Keine Partei ist der Bösewicht, keine Wahlempfehlung. Witze treffen den Erzähler, die Maschinen oder das System, nie Wähler.
-- Nicht 21 Gesetze aufzählen. Die sechs, die durchkommen, werden erlebt, zwei bis drei davon mit einem echten Menschen. Vom Rest fallen fünf bis sechs in der Abstimmung mit einer Pointe, die übrigen werden nicht genannt.
-- Die drei Maschinen haben hörbar verschiedene Charaktere: Claude will viel auf einmal und gibt Fehler offen zu. Astra will klein anfangen und nur, was bewiesen ist. Gemini will zuerst die Rechnungen in Ordnung bringen und legt sich ungern fest. Im Text heißen sie Claude, Astra und Gemini.
-- Offen sagen: Der Film entsteht mit Claude, die Abstimmung lief deshalb ohne Namen. Einmal, in einem Satz, dort, wo es zählt.
+## Das eine Mittel des Films: Namen zudecken
+Es kommt aus dem Versuch selbst und trägt dreimal, jedes Mal schärfer:
+1. **Du** hörst die Gesetze ohne Namen und stimmst im Kopf mit ab.
+2. **Die Maschinen** stimmen ab, ohne zu wissen, welche Idee von wem ist, und werfen ihre eigenen hinaus.
+3. **Das Land**: Amerikaner aus beiden Lagern werden gefragt, ohne dass jemand sagt, welche Partei was will.
 
-## Ablauf
+Das ist die einzige Metapher. Keine zweite daneben.
 
-**1. Die Diagnose (0:00 bis 5:00). Was ist eigentlich kaputt?**
-- Sofort, was der Titel verspricht: Ich habe drei Maschinen gebeten, eine Partei für Amerika zu erfinden. Nicht links, nicht rechts, kein Ziel vorgegeben. Einsatz für dich: Vielleicht gefällt dir das Ergebnis nicht, vielleicht deinem Nachbarn nicht. Frage: Wessen Partei kommt da heraus? Und: Eine Zeile blieb leer.
-- Der Auftrag: jede allein, erst nur die Probleme, auch die, die erst kommen, auch die, die man schwer messen kann.
-- Drei verschiedene Listen, acht bis zehn Punkte. Gemeinsam: Gesundheit, Wohnen, Wetter, Schulden und Renten. Eine nennt den Abstand zwischen Arm und Reich an dritter Stelle, zwei nennen künstliche Intelligenz.
-- Was auf keiner der drei Listen steht, obwohl es jeden Abend im Fernsehen läuft (Wortlaut in BELEGE-PROBLEME-2 prüfen).
-- Staunen: Ganz oben steht bei allen dreien dasselbe, in anderen Worten. Vertrauen. 1958 vertrauten fast drei von vier der Regierung in Washington, heute weniger als einer von fünf. Alle drei sagen auch, dass dieses Problem alle anderen schwerer macht.
-- Zieht weiter: Wenn alle drei dasselbe für kaputt halten, müsste der Rest doch leicht sein.
+## Die Kette der Fragen
 
-**2. Drei Parteien (5:00 bis 11:00). Was würden sie tun?**
-- Jede schreibt ihr eigenes Wahlprogramm. Drei Namen, drei Charaktere. Zusammen fünfundzwanzig Gesetze, und nur ein einziges steht in allen dreien.
-- Szene Preis: Dieselbe Behandlung, eine Etage höher, plötzlich ein Vielfaches (echter Fall, Research). Daraus „same price for same care“. [CLIP]
-- Szene Nachhilfe: ein echter Schüler in Chicago, zwei Kinder, ein Tutor, jeden Tag. [CLIP wenn möglich]
-- Szene Miete: Familien, die in einer Notunterkunft standen, in einem großen Versuch. Was ein Mietzuschuss verändert hat.
-- Die Rente: In sechs Jahren reicht das Geld für 78 von 100 Cent. Alle drei ziehen dieselbe unbequeme Folgerung.
-- Der Streit: Sie bekommen die Programme der anderen zu lesen, ohne Namen. Astra rechnet Claude vor, dass drei Prozent höhere Kosten den ganzen Überschuss auffressen. Jede nimmt etwas zurück. Der wahre Riss: groß und sofort, klein und bewiesen, oder zuerst die Rechnungen.
-- Zieht weiter: So streiten Menschen auch. Also machte ich es wie bei einer echten Abstimmung, nur mit einer Gemeinheit.
+**1. Was ist eigentlich kaputt? (etwa ein Fünftel, inklusive Einstieg)**
+- Der Einstieg sagt sofort, was der Titel verspricht, und macht den Zuschauer zum Mitspieler. Der Einsatz ist persönlich: Am Ende hast du vielleicht Leuten zugestimmt, die du nicht ausstehen kannst. Mindestens ein Gesetz soll man schon hier spüren.
+- Jede Maschine allein, erst nur die Probleme, auch die, die erst kommen. Worüber jeden Abend gestritten wird, steht auf keiner Liste als eigenes Problem. Was steht stattdessen da? Das Stille, das jeden trifft.
+- Ganz oben steht bei allen dreien dieselbe Wunde, in drei verschiedenen Sätzen: Wir trauen denen da oben nicht mehr, und einander auch nicht. Alle drei sagen, dass dieses Problem alle anderen schwerer macht.
+- Zieht weiter: Wenn alle drei wissen, was kaputt ist, müsste die Reparatur doch leicht sein.
 
-**3. Der Stimmzettel (11:00 bis 15:30). Was bleibt übrig, wenn keiner weiß, wessen Idee es ist?**
-- Einundzwanzig Gesetze, die Namen gelöscht, falsche Zahlen vorher korrigiert. Hinein kommt nur, was alle drei wollen.
-- Gemini wollte zuerst gar nicht abstimmen. Zweiter Anlauf, gleiche Worte für alle drei, Regel vorher festgelegt.
-- Dann fällt ein Gesetz nach dem anderen. Claude verwirft das Gesetz, mit dem es selbst am ersten Tag beginnen wollte, ohne zu wissen, dass es seines ist. Astra ebenso. Gemini lässt mehr als die Hälfte der eigenen fallen (Zahl prüfen).
-- Test für mächtige KI vor dem Start: Keine der drei KIs stimmt dafür. Kurze Pause.
-- Kein Aktienhandel für Abgeordnete, Stichproben beim Staatsgeld, ein anderes Wahlrecht: jedes bekommt genau eine Stimme. Das waren alle Gesetze gegen das Problem, das ganz oben stand. Die Zeile bleibt leer. (Ernte des Rätsels aus dem Hook.)
-- Sechs bleiben. Auch die Rückzahlung aus dem CO₂-Preis. Name: The Repair Party.
-- Zieht weiter: Und jetzt das, wovor ich mich gedrückt habe. Wem sieht sie ähnlich?
+**2. Was würden sie tun? (etwa ein Drittel, der Plan zum Nacherzählen)**
+- Ab hier sagt der Erzähler nicht mehr, von wem eine Idee kommt, weder von welcher Maschine noch welcher Partei sie ähnelt. Du sagst im Kopf Ja oder Nein.
+- Der Faden ist **ein Leben**: die ersten Lebensmonate, die neunte Klasse, eine Behandlung beim Arzt, das Alter. An jeder Stelle fängt dich ein Gesetz auf. Nicht vier Programme erklären, sondern vier Augenblicke, in denen man merkt: Das ist ja wirklich so. Und das könnte man ändern.
+- Dann ehrlich: Wer zahlt? Auch das sind Gesetze, und eines davon schickt jedem Geld zurück.
+- Zuletzt die Zeile ganz oben. Jede der drei Maschinen hatte genau dafür eine eigene Idee. Dazu eine Idee, die die Maschinen selbst betrifft.
+- Zieht weiter: Alles klingt vernünftig. Aber was bleibt übrig, wenn alle drei unterschreiben müssen?
 
-**4. Wessen Partei ist das? (15:30 bis 21:00)**
-- **Hier beginnt die Lösung.** Gesetz für Gesetz neben die echten Programme und Abstimmungen gelegt. Auflösung von unten nach oben: Forward und Libertarians, Republikaner etwa eins von acht, Greens knapp ein Drittel, Demokraten etwas mehr als die Hälfte.
-- Sofort ehrlich: Nur sechs Gesetze. Solche Maschinen klingen in Studien für beide Seiten oft links. Zwei der drei haben gezählt. Es misst Gesetze, nicht wer recht hat.
-- Die Überraschung in beide Richtungen: Der gleiche Preis wird gerade von einer republikanischen Regierung Schritt für Schritt eingeführt. Geld aus dem CO₂-Preis zurück an alle hat ein früherer republikanischer Außenminister vorgeschlagen (Research), heute will es keine der beiden großen Parteien. Beide großen Parteien schließen aus, was alle drei Maschinen bei den größten Renten tun würden. Und die Wähler liegen näher beieinander als ihre Parteien: Miethilfe, 74 und 89 von 100.
-- Was fehlt: Grundeinkommen (Jakobs Meinung, vereinbarter Text, siehe unten).
-- Die leere Zeile: Maschinen konnten sich nicht einigen. Aber Menschen haben genau so etwas schon getan. Katie Fahey, Michigan, 27, ein Satz auf Facebook, zwei Jahre später 61 von 100 dafür. Ehrlich: Ein Gericht ließ später Bezirke neu ziehen.
-- Zwei von drei Amerikanern vertrauen ihrer Regierung vor Ort, nicht einmal einer von drei dem Kongress. Dort, wo man das reparierte Ding mit eigenen Augen sieht.
-- Was du tun kannst, ohne auf eine neue Partei zu warten: ein Gesetz aus der Liste nehmen, die Kandidaten fragen, ja oder nein, und später nachsehen.
-- Kernsatz.
+**3. Was unterschreiben sie wirklich? (etwa ein Fünftel)**
+- Kurz und menschlich: Sie lesen die Programme der anderen und müssen eigene Fehler zugeben. Höchstens ein Beispiel, kein Streit über Zahlen.
+- Der Stimmzettel. Die Namen sind weg, damit keine für sich selbst stimmt. Die eine Regel des Erzählers: Unterschreib nur, was gut genug belegt ist. Eine Maschine will zuerst gar nicht abstimmen.
+- Ein Gesetz nach dem anderen fällt. Der Zuschauer vergleicht mit seinen eigenen Antworten. Die Idee, die Maschinen selbst zu testen, bekommt in der Abstimmung, die zählt, von keiner der drei ein Ja.
+- Der Höhepunkt: die Ideen für die oberste Zeile. Jetzt erst fallen die Namen: Jede Maschine stimmt gegen ihre eigene, ohne es zu wissen, und aus demselben Grund: nicht genug bewiesen.
+- Sechs Gesetze bleiben, die Partei hat einen Namen. In einem Atemzug zum Nacherzählen. Und oben eine leere Zeile. Der Erzähler hält das zuerst für ein Scheitern der Maschinen.
+- Zieht weiter: Und jetzt das, wovor ich mich gedrückt habe. Die Namen kommen zurück.
+
+**4. Wessen Partei ist das? (etwa ein Viertel bis ein Drittel, hier beginnt die Lösung)**
+- Auflösung von unten nach oben, Partei für Partei, kurz. Dann sofort das Gefühl ansprechen, das jetzt in dir hochkommt, egal auf welcher Seite du stehst. Hat sich gerade eines deiner Ja verändert? Genau das ist gemessen worden: Der Name entscheidet, und jeder glaubt, das gelte nur für die anderen.
+- Ein ehrlicher Moment, gebündelt: wenige Gesetze, und solche Maschinen klingen in Studien oft eher links. Es misst, wem die Gesetze ähneln, nicht, wer recht hat.
+- Die Wendung: Dieselben Namen noch einmal zugedeckt, diesmal bei den Menschen. Gerade bei den Ideen, die die Maschinen fallen ließen, sind sich die Wähler beider Lager am einigsten.
+- Was in der Partei fehlt: das Grundeinkommen, als eigene Meinung des Erzählers (Wortlaut unten), mit der Frage an die Zuschauer.
+- Und die leere Zeile. Warum ließen die Maschinen sie leer? Weil ich einen Beweis verlangt hatte. Vertrauen ist aber genau das, was man gibt, bevor es einen Beweis gibt. Einmal weit hinauszoomen: Seit es Menschen gibt, hat immer jemand den ersten Schritt gemacht.
+- Ein echter Mensch, der ihn gemacht hat, ohne zu wissen, wie. Der Beweis kam hinterher. Mit ehrlicher Grenze.
+- Was du ab morgen tun kannst: den Namen zudecken, bevor du urteilst. Eines der Gesetze nehmen, bei denen du genickt hast, deinen Abgeordneten fragen, Ja oder Nein, und später nachsehen. Der neue Kongress hat gerade angefangen.
+- Kernsatz als letzter Satz.
+
+## Haltung
+- Beide Seiten fühlen sich gleich ernst genommen und gleich ertappt. Keine Partei ist der Bösewicht, keine Wahlempfehlung, keine Politiker beim Namen loben oder tadeln. Witze treffen den Erzähler, die Maschinen oder das System, nie Wähler.
+- Die drei Maschinen haben hörbar verschiedene Charaktere: Claude will viel auf einmal und gibt Fehler offen zu. Astra will klein anfangen, nur was bewiesen ist. Gemini will zuerst die Rechnungen in Ordnung bringen und legt sich ungern fest.
+- Bis zur Auflösung nie andeuten, welcher Partei das Ergebnis ähnelt. Bis zum Ende von Station 3 nie sagen, wie viele Gesetze übrig bleiben.
 
 ## Stelle zum Grundeinkommen (Jakob 30.12.: „ok so is gut“, fast wörtlich lassen)
-> None of the three asked for a basic income. They say mass job loss is still uncertain. I'm not so sure we should wait. If AI does take over more of our work, people will need an income that doesn't depend on a job. That's just my view, so I put it to the test in this video. What would you add to the list?
+> None of the three asked for a basic income. They say mass job loss is still uncertain. I'm not so sure we should wait. If artificial intelligence does take over more of our work, people will need an income that doesn't depend on a job. That's just my view, so I put it to the test in this video. What would you add to the list?
 
-„AI“ wird nach Kanalregel ausgeschrieben. „This video“ verweist auf #129 und bleibt nur, wenn #129 dann öffentlich ist.
+„This video“ verweist auf #129 und bleibt nur, wenn #129 dann öffentlich ist (geplant 1.1.2027).
 
-## Unterschied zu den Nachbarn
-#129 rechnet, #130 wettet und verteilt ein Budget, #131 arbeitet mit Rollentausch und einem letzten Angebot. Hier: erfinden, blind abstimmen, dann danebenhalten. Nicht wiederholen: Einsprüche der Reihe nach entkräften, „hold on paper“, Rentnerpaar, großer Tagtraum als Aufzählung, Duschtüren.
+## Unterschied zu den Nachbarn (für den Thread, nicht für den Texter)
+#129 rechnet, #130 wettet und verteilt ein Budget, #131 arbeitet mit Rollentausch und einem letzten Angebot. Hier: erfinden, blind abstimmen, danebenhalten. Nicht wiederholen: Einsprüche der Reihe nach entkräften, „hold on paper“, Rentnerpaar, großer Tagtraum als Aufzählung, Duschtüren, „text me when you get home“, Türrahmen mit Bleistiftstrichen.
+
+## Entscheidungen im Thread
+- **Kein Hinweis im Film, dass er mit Claude entsteht** (REGELN §1.10, Jakob 20.10.). Das kommt in die Beschreibung. Im Film reicht der Grund, warum die Namen weg sind: damit keine Maschine für sich selbst stimmt.
+- **Streit nur ganz kurz** (Lehre aus #130, Lino 30.12.: „nur wie sie sich in der prognose bei zahlen uneinig sind“). Der Plan steht früh und zum Nacherzählen im Film.
+- **Keine fertigen Fakten-Szenen im Gerüst** (Lehre aus #120, Lino 29.12.: „es kommt mir sehr berichtsmäßig vor“).
