@@ -1,8 +1,8 @@
 {
   "film": "The Future of AI Is Better, Not Perfect",
-  "konto": "B",
-  "stand": "frei",
-  "branch": "claude/project-thread-hau636",
+  "konto": "A",
+  "stand": "baut",
+  "branch": "claude/project-thread-rh5eyn",
   "seit": "2026-12-30",
-  "hinweis": "Frei für Konto A (Lino 30.12.). Gültig: skript/vo-v17.txt. Zuerst lesen: films/120-better-not-perfect/code/docs/STAND.md. Vor der Stimme den Wortlaut der fünf Clips am Video prüfen. Alte Fassung in skript/alt-v1-v9 NICHT bauen. Nicht vor dem 1.1. veröffentlichen (Gesetz in New York)."
+  "hinweis": "Konto A baut seit 30.12. (Auftrag Jakob: komplett produzieren). Gültig: skript/vo-v17.txt. Alte Fassung in skript/alt-v1-v9 NICHT bauen. Vor dem Hochladen sieht Lino den fertigen Film. Nicht vor dem 1.1. veröffentlichen (Gesetz in New York). Stand: films/120-better-not-perfect/code/docs/STAND.md."
 }
