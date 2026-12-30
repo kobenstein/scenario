@@ -12,3 +12,5 @@ Frühere Schritte (KI-Runden mit Claude, Faktenrecherche, Texter bis v6, Kritik 
 
 ## fal-Kosten
 1,84 Dollar, nur für die Befragung von Astra und Gemini ([kosten.json](code/docs/kosten.json)). Claude lief über das Abo. Die Befragung ist abgeschlossen.
+
+**Konto A, 30.12.:** fünf Thumbnail-Bilder bei fal (openai/gpt-image-2.5/sunburst/edit), 20 vidIQ-Credits für vier Mitschriften.
