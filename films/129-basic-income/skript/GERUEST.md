@@ -1,6 +1,6 @@
 # Gerüst, Film #129 „I Asked 3 AIs to Make Basic Income Work“
 
-Stand 30.12.2026, Entwurf, wartet auf Linos Ja. Text der ersten Minuten: [einstieg-v3.txt](einstieg-v3.txt), Fakten: [faktenzettel.md](faktenzettel.md). Länge: 15 bis 25 Minuten, je nach Geschichte.
+Stand 30.12.2026, Entwurf, wartet auf Linos Ja. Text der ersten Minuten: [einstieg-v6.txt](einstieg-v6.txt), Fakten: [faktenzettel.md](faktenzettel.md). Länge: 15 bis 25 Minuten, je nach Geschichte.
 
 ## Fundament
 - **Fokussatz:** Drei KIs bauen ein Grundeinkommen, von dem man würdig leben kann, und finden die Quelle, die auch dann trägt, wenn Maschinen die Arbeit machen: die Maschinen selbst.
@@ -10,7 +10,7 @@ Stand 30.12.2026, Entwurf, wartet auf Linos Ja. Text der ersten Minuten: [einsti
 - **Kernsatz (Claude im Experiment):** Pay everyone first and settle up later, so the money is already there on the day the job is gone.
 
 ## Ablauf
-**Einstieg (rund 5 Minuten, als Hörprobe fertig).** Was ein verlorener Job kostet. Auftrag an die drei KIs. Erster Versuch mit festem Betrag geht sich nicht aus. Dann der Plan im Alltag: 2.300 $, der Millionär, der Morgen, an dem die Karte nicht mehr öffnet. Dann der Härtetest: halbe Arbeit weg, der Plan bricht. Alle drei finden allein dieselbe Quelle. Auf dem Papier geht es sich aus. Neue Frage: Warum glauben sie dann kaum, dass wir es tun?
+**Einstieg (rund 5 Minuten, als Hörprobe fertig).** Was ein verlorener Job kostet. Auftrag an die drei KIs. Erster Versuch mit festem Betrag geht sich nicht aus. Dann der Plan im Alltag: 2.300 $, der Millionär, der Morgen, an dem die Karte nicht mehr öffnet. Dann der Härtetest: halbe Arbeit weg, der Plan bricht. Alle drei finden allein dieselbe Quelle. Auf dem Papier geht es sich aus. Letzte Frage: Keine der drei glaubt, dass es kommt. Was wissen sie über uns?
 
 **Station 1: Wer zahlt wirklich.** Küchentisch: wer mehr hat, wer mehr zahlt, was die Eigentümer behalten. Dann die Frage, die jeder stellt: Warum nicht einfach die Reichen oder die Börse besteuern? Sie haben es gerechnet: Vermögen hilft, reicht allein aber nicht. Finanzgeschäfte bringen noch weniger. Hier trennen sich die drei: Claude und Gemini holen etwas aus großen Erbschaften, Astra aus Land. Neue Frage: Und wenn die Firmen das Geld einfach wegbringen?
 
@@ -29,6 +29,9 @@ Stand 30.12.2026, Entwurf, wartet auf Linos Ja. Text der ersten Minuten: [einsti
 - „Alle drei fanden dieselbe Quelle“ stimmt für den Härtetest, dort antwortete jede allein. Den letzten Plan schrieben sie mit Kenntnis der anderen Reparaturen.
 - Nicht „gescheitert“, sondern „ging sich nicht aus“ (Lino, 30.12.).
 - Keine Gruppe als Gegner, auch nicht die Eigentümer: Sie behalten im 50-%-Fall mehr als heute.
+
+## Kritik am Einstieg
+Vier Runden mit frischen Zuschauer-Kritikern, Noten Bindung / Staunen / Neuheit: v2 7,5 / 6,5 / 8, v3 7,5 / 7 / 7, v4 7,5 / 6,5 / 7,5, v5 8 / 7 / 8. Die Änderungen aus Runde vier stecken in v6, v6 selbst ist nicht mehr benotet. Ziel laut Skill ist über 8. Schwächste Stelle: Staunen in der Mitte (Miete, Einkauf). Beim ganzen Skript weiter prüfen.
 
 ## Offen
 - Lino: Ja zum Ablauf und zur Hörprobe?
