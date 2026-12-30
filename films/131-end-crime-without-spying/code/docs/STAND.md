@@ -1,8 +1,17 @@
 # Film #131 „I Asked 3 AIs to End Crime Without Spying“
 
-Stand 30.12.2026. **Skript und Hörfassung fertig, von Konto B an Konto A abgegeben.** Bild, Stimme und Musik noch nicht begonnen.
+Stand 30.12.2026. **Skript und Hörfassung fertig, von Konto B an Konto A abgegeben.** Seit 30.12. bei Konto A im Bau.
 
-**Achtung:** Lino hat den Text noch nicht ausdrücklich freigegeben. Vor der bezahlten Stimme fragen: „Passt das Skript so?“ Änderungswünsche zuerst einarbeiten.
+**Achtung:** Jakob hat den Text noch nicht abgenommen (30.12.: „wart mal ich hab noch garnicht das script abgenommen“). Er hört gerade die Hörfassung im Feedbackraum. Vor seinem Ja keine bezahlte Stimme, ohne sein Ja kein Upload.
+
+**Konto A, fertig am 30.12.**
+- Hörfassung, Skript und drei Thumbnails (A Kamera mit Tuch, B Handschellen, C geschlossenes Auge) im Feedbackraum
+- Ton-Skripte und vorläufige Zeitachse aus der Probestimme (`code/audio/`)
+- Bildliste, 297 Bilder ([shots.md](shots.md), von Hand nur [pictures.tsv](pictures.tsv)), [Bewegungsplan](MOTION.md), [Baubrief](BAUBRIEF.md), Eintrag in `films/MOTIVE.md`
+
+**Läuft:** elf Clip-Abschnitte laden, Wortlaut am Originalton prüfen, 6 bis 8 auswählen und als `[CLIP Cn]` in `skript/vo-v9-clips.txt` setzen.
+
+**Danach:** Jakobs Ja → Stimme → `shotliste.py` neu → `lib/f131_teile.mjs` und Hook → Kritiker → Stationen.
 
 Vorschlag Bildtext: „THE RULE: NO SPYING“.
 
