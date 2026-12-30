@@ -68,3 +68,7 @@
 40. Deutscher Versuch: 107 Menschen, 1.200 €, drei Jahre, 3,8 Stunden mehr pro Woche mit Freunden und Familie, 126 statt 50 € für Familie und Freunde und 28 statt 12 € Spenden im Monat, Arbeitszeit nicht messbar gesunken: [DIW](https://www.diw.de/de/diw_01.c.945347.de/publikationen/wochenberichte/2025_15_1/pilotprojekt_grundeinkommen__kein_rueckzug_vom_arbeitsmarkt__aber_bessere_mentale_gesundheit.html).
 41. Weniger Verbrechen NICHT behaupten: Finnland fand keinen Effekt ([NBER](https://www.nber.org/papers/w34547)).
 42. „In a crisis, ready plans pass fast“ (Claude, Weg A, Runde 3). „must pass before most people see why they need them“ (Claude, B-Runden). „Very unlikely before a shock“ (Gemini, B5).
+
+43. Elon Musk, X, 17.4.2026: „Universal HIGH INCOME via checks issued by the Federal government is the best way to deal with unemployment caused by AI.“ [Washington Times](https://www.washingtontimes.com/news/2026/apr/17/elon-musk-proposes-universal-high-income-answer-ai-driven-job-losses/). „High income“, nicht „basic income“.
+44. Dario Amodei, Mai 2025, Paraphrase: die Hälfte aller Einstiegsjobs im Büro könnte in einem bis fünf Jahren wegfallen. [Axios](https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic). Grundeinkommen nennt er im Juni 2026 als eine Möglichkeit: [Essay](https://darioamodei.com/post/policy-on-the-ai-exponential).
+45. Erster Versuch: 2.500 $ für jeden Erwachsenen, 750 $ je Kind. Schlussplan: 2.300 $ allein, 4.800 $ Paar mit zwei Kindern, Verkaufssteuer 10 %. Siehe Gespräche.
