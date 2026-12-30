@@ -108,6 +108,58 @@ Hinter „⇐“ steht in jeder Bildzeile, aus welchem Ding des vorigen Bildes s
 | H.16 | H.17 | Die Leinwand fällt nach vorn und liegt als Straße, die vier Nähte rücken auf die beiden Äste der Gabelung, das Auge weicht zurück an seinen Mast |
 | H.17 | H.18 | Der Riss läuft bis in den Himmel, beide Hälften fahren auseinander, dahinter liegt die Straße vom Anfang |
 | H.18 | 1.01 | Naht: das Tuch zieht quer von links oben nach rechts unten zu. `tuchBlende` steht bei t = 53,74 auf u = 1, 1.01 beginnt dort und lässt u auf 2 laufen |
+| 1.01 | 1.02 | Die Betonwand kippt nach hinten um und liegt als nasse Fahrbahn da, die vier Worte vergehen im Asphalt |
+| 1.02 | 1.03 | Ein Leinentuch rollt sich über die Kreuzung aus und ist der Stadtplan, die vorderste Drohne klappt zum Zirkel zusammen |
+| 1.03 | 1.05 | Der letzte Zirkelkreis öffnet sich, darin steht Claudes Scheibe (einzige Kreisöffnung aus einer gezeichneten Fläche in Station 1). 1.04 ist ein Beat auf demselben Plan |
+| 1.05 | 1.06 | Schwenk an den Fäden hinauf: am Bildrand liegen alle 40 Fäden an derselben Stelle, oben hält sie eine Hand |
+| 1.06 | 1.07 | Kamera weicht zurück: die Häuserschlucht war nur der Blick durch eine Scheibe in deinem Fenster |
+| 1.07 | 1.08 | Der Hauch auf dem Glas zerfällt vom Stirnabdruck aus in lauter Kamerabilder. 1.09 ist ein Zoom auf die Bilder mit Leuten |
+| 1.08 | 1.10 | Alle Bilder fallen wie nasses Laub, dahinter steht der Tag, eins bleibt am Mast kleben |
+| 1.10 | 1.11 | Der Mast fährt als Wischkante durchs Bild und ist der vorderste Kameramast der Allee |
+| 1.11 | 1.12 | Durch das runde Glas der vordersten Drohne in den Clip (eigenes `out`) |
+| 1.12 | 1.13 | Der Clip wird die Titelseite eines Prospekts, die blättert auf (`fromClip`) |
+| 1.13 | 1.14 | Der Prospekt schält sich von rechts unten als Rolle ab, darunter das Autoheck im kalten Morgen |
+| 1.14 | 1.15 | Der eine Strich, der X von Y trennt, fällt um und ist die Mittellinie, von ihr aus geht die Straße auf. 1.16 ist ein Schwenk zur Böschung |
+| 1.15 | 1.17 | Der helle Fleck im Scheinwerferlicht ist die Heckscheibe, von innen gesehen |
+| 1.17 | 1.18 | Das Blaulicht am Himmel des Autos wird der Bildschirm |
+| 1.18 | 1.20 | MATCH verliert die Farbe, die Tafel zieht sich zusammen und ist der Körper der Kristallkamera. 1.19: der Polizist dreht sich um und bist du |
+| 1.20 | 1.22 | Der Abdruck im Samt ist das Fenster ins Parkhaus. 1.21 ist ein Beat |
+| 1.22 | 1.23 | Die vier Decks klappen zu den Zeilen der Studien auf |
+| 1.23 | 1.24 | Die waagrechte Linie bleibt liegen und wird die Abspielleiste |
+| 1.24 | 1.25 | Der leere Rahmen, in dem der Kopf war, streckt sich zur Leiter des Hochsitzes |
+| 1.25 | 1.26 | Der Hochsitz schrumpft zum Streichholz, dahinter geht die Scheibe auf |
+| 1.26 | 1.27 | Auf einer der Kameras sitzt ein Schild, es ist das Namensschild am Mantel. 1.28: der Mantel bleibt, der Kopf wechselt |
+| 1.28 | 1.29 | Das goldene Tuch zieht zu und klappt auf seine Rückseite um |
+| 1.29 | 1.30 | Das Tuch schrumpft zur Matte unter dem Werkzeug |
+| 1.30 | 1.31 | Der leere Umriss der Kamera wird schwarz und ist ein Loch in die Nacht |
+| 1.31 | 2.01 | Naht: harter Schnitt. Auto, Mitte x 1240, Boden y 702, 620 breit, `auto()` aus `lib/s2_teile.mjs`, dieselbe Laterne wie in 2.01 |
+| 2.01 | 2.02 | Schwenk an derselben Wand entlang: die Schatten gehen mit, setzen sich und sind Leute auf der Bank |
+| 2.02 | 2.03 | Das Suchlicht rutscht hinunter und ist das Röntgenlicht, das über die parkenden Autos streicht |
+| 2.03 | 2.04 | Ein Loch im Auto kommt näher und ist der Ösenring des Werkstattzettels |
+| 2.04 | 2.05 | Der Zettel rollt als Fabriktor hoch, die Kamera fährt hindurch. 2.06 ist ein Beat am selben Band |
+| 2.05 | 2.07 | Eine Münze rollt bildgroß vorbei, hinter ihr liegt dasselbe Band von oben |
+| 2.07 | 2.08 | Die hinausgeworfene Kamera fällt weiter und landet als Pappe im Stadtmodell |
+| 2.08 | 2.09 | Das bemalte Auto kommt so nah, bis sein Lack das Bild füllt, darin liegt die aufgeschnittene Lenksäule |
+| 2.09 | 2.10 | Die Säule klappt am Schnitt auseinander, das leere Fach richtet sich auf und ist der Bildschirm mit dem Abspieldreieck |
+| 2.10 | 2.11 | Der hohe Balken fällt auf uns zu und liegt als trockene Parklücke im Asphalt. 2.12: das Fach darin wächst zum Rahmen |
+| 2.11 | 2.13 | `openInto`: der Clip geht im Rahmen des leeren Fachs auf |
+| 2.13 | 2.14 | `closeInto`: der Clip schließt sich in das leere Fach im großen Schloss |
+| 2.14 | 2.15 | Die Hebebühne sinkt durch den Boden, ihre Platte ist das Förderband |
+| 2.15 | 2.16 | Der Chip fliegt vom Band in die Kiste, die Kamera schwenkt durch den Pfeiler mit |
+| 2.16 | 2.17 | Der Schaukasten mit der dunklen Gasse wächst, bis man in ihr steht |
+| 2.17 | 2.18 | Eine Münze kratzt die Gasse Strich für Strich weg, darunter liegt der Plan von New York |
+| 2.18 | 2.19 | Hinein in einen hellen Hof: sein Licht ist die helle Straße, der dunkle Punkt darin wird der Dieb |
+| 2.19 | 2.20 | Die Kamera steigt, beide Straßen sind nur eines von hundert Feldern. 2.21 ist ein Beat |
+| 2.20 | 2.22 | Das Raster kippt nach hinten und ist der Teppich unter seinen Füßen. 2.23 ist ein Rückzug entlang des Kabels, 2.24 ein Beat |
+| 2.22 | 2.25 | Das Sparbuch rollt sich zur Regentonne |
+| 2.25 | 2.26 | Der Tropfen am Hahn fällt in die Schlucht und zieht sich zum Steg |
+| 2.26 | 2.27 | Ein Torblatt fällt vor das ganze Bild und geht als Schleuse auf. 2.28 ist ein Beat |
+| 2.27 | 2.29 | Das Schild 24 HOURS bläst sich auf und ist sein Ballon. 2.30 ist ein Beat |
+| 2.29 | 2.31 | Die Sonne kommt am selben Horizont wieder herauf, ein Lichtspalt klappt den Morgen auf. 2.32 ist ein Beat |
+| 2.31 | 2.33 | Die Linien des Kielwassers glätten sich zu den leeren Zeilen der Karteikarte |
+| 2.33 | 2.34 | Die Karte schrumpft und liegt auf dem Stapel in deinem Arm |
+| 2.34 | 2.35 | Eine Schattenkante steigt schräg ins Bild, die Kamera fährt von dieser Kante zurück, bis man den Umriss sieht. 2.36 ist ein Beat |
+| 2.35 | 2.37 | Hinein in dieselbe Schattenkante, dann zieht sich der Schatten nach rechts unten zurück und gibt die Marmorstufen frei |
 
 ## Genauigkeit
 - **Nie zeigen:** Gewalt, Opfer, Kinder in Gefahr. Türen, Licht, Schatten, Telefon genügen. Keine Küchentische, Bäckereien, Kaffeetassen, Großmütter (Lino, 30.12.).
