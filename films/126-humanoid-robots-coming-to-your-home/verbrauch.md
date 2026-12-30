@@ -19,8 +19,18 @@ Was davor nicht mitgeschrieben wurde, steht als „nicht erfasst“. Die ersten 
 | Feste Figuren A, die Maschinen | Bau-Agent | Opus 5.6 | max | 180.576 (vom Wochenlimit gestoppt, unfertig) |
 | Feste Figuren B, Hände und Dinge | Bau-Agent | Opus 5.6 | max | 378.858 (vom Wochenlimit gestoppt, unfertig) |
 | Feste Figuren C, dein Zuhause | Bau-Agent | Opus 5.6 | max | 324.159 (vom Wochenlimit gestoppt, unfertig) |
+| Skript v7 | Texter | Opus 5.6 | max | 258.080 |
+| Faktenstand 30.12. | Faktenprüfer | Opus 5.6 | max | 331.787 |
+| Bilder gegen #116 und ältere Filme abgleichen | Planer | Opus 5.6 | high | 335.836 |
+| Feste Figuren A fertig, die Maschinen | Bau-Agent | Opus 5.6 | high | 363.873 |
+| Feste Figuren B fertig, Hände und Dinge | Bau-Agent | Opus 5.6 | high | 266.636 |
+| Feste Figuren C fertig, dein Zuhause | Bau-Agent | Opus 5.6 | high | 342.875 |
+| Skript v8 | Texter | Opus 5.6 | max | 272.679 |
+| Bildliste und Baubrief auf v7 | Planer | Opus 5.6 | high | 284.050 |
+| Hook, erste Hälfte (H.01 bis H.10) | Bau-Agent | Opus 5.6 | high | 215.173 |
+| Hook, zweite Hälfte (H.11 bis H.23) | Bau-Agent | Opus 5.6 | high | 319.687 |
 
-Hauptsitzung seit 24.12., etwa 11:47 Wien auf Denkstufe max.
+Hauptsitzung seit 24.12., etwa 11:47 Wien auf Denkstufe max. Die Agenten vom 30.12. haben ihr Modell im Bericht genannt: claude-opus-5-6.
 
 ## Übernommener Code
 

@@ -7,6 +7,8 @@
 | 30.12. | Bau Hook | 1 | Opus 5.6, high | 292.421 |
 | 30.12. | Kritik Hook, Runde 1 | 1 | Opus 5.6, high | 380.179 |
 | 30.12. | Hook nachgebaut, Runde 2 | 1 | Opus 5.6, high | 237.323 |
+| 30.12. | Kritik Hook, Runde 2 | 1 | Opus 5.6, high | 266.914 |
+| 30.12. | Bau Station E | 1 | Opus 5.6, high | 356.166 |
 
 ## fal
 Siehe [kosten.json](code/docs/kosten.json). Die Grenze von 20 Euro gilt nur für die Befragung der KIs (Lino, 30.12.).

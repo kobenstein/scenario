@@ -1,5 +1,5 @@
 // The bell in the wall, from a button of 20 px to a dome as high as the picture, and the golden rings that run from it
-import { clamp, form, freeze, memo, mix, mixHex, orb, P, plate, rgba, scaled, sh, soft, W, H } from '../../../../bausatz/index.mjs';
+import { clamp, form, freeze, memo, mixHex, orb, P, plate, rgba, scaled, sh } from '../../../../bausatz/index.mjs';
 
 const BANDS = [0.05, 0.13, 0.24, 0.39, 0.57, 0.8]; // density of the grain from the inside of a ring to its edge
 const grainOf = (colour, density) => memo(`home ring ${colour} ${density}`, () => freeze(plate(256, 256, () => density, [[0, colour, 0], [1, colour, 1]], { grain: 1, seed: 5 })));

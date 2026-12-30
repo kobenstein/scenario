@@ -23,7 +23,9 @@
    "stating as much"
   ],
   "est_dur": 4.5,
-  "tc_note": "0:19:47.0-51.5"
+  "tc_note": "0:19:47.0-51.5",
+  "year": "2021",
+  "src": "US House Science Committee"
  },
  "C3": {
   "file": "C3.mp4",
@@ -53,7 +55,9 @@
    "stops warming up"
   ],
   "est_dur": 7.4,
-  "tc_note": "1:03:22.7-30.1"
+  "tc_note": "1:03:22.7-30.1",
+  "year": "2022",
+  "src": "US House hearing"
  },
  "C4": {
   "file": "C4.mp4",
@@ -85,7 +89,9 @@
    "the sun can't do it"
   ],
   "est_dur": 9.7,
-  "tc_note": "0:02:32.0-41.7"
+  "tc_note": "0:02:32.0-41.7",
+  "year": "2015",
+  "src": "UQx Denial101x (CC BY)"
  },
  "C5": {
   "file": "C5.mp4",
@@ -117,7 +123,9 @@
    "turn people off"
   ],
   "est_dur": 10.0,
-  "tc_note": "0:46:12.5-23.0"
+  "tc_note": "0:46:12.5-23.0",
+  "year": "2021",
+  "src": "EEI International"
  },
  "C6": {
   "file": "C6.mp4",
@@ -147,7 +155,9 @@
    "first job want to come back"
   ],
   "est_dur": 6.1,
-  "tc_note": "0:44:34.0-40.1"
+  "tc_note": "0:44:34.0-40.1",
+  "year": "2019",
+  "src": "US House hearing"
  },
  "C7": {
   "file": "C7.mp4",
@@ -175,6 +185,8 @@
    "to their success"
   ],
   "est_dur": 5.2,
-  "tc_note": "1:13:25.2-30.4"
+  "tc_note": "1:13:25.2-30.4",
+  "year": "2021",
+  "src": "Future of Life Institute"
  }
 }

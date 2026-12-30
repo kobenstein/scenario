@@ -1,5 +1,5 @@
 // What he is made of, from back to front. A part = { near, group, kind, lines, paint }: how near it is, its outlines in the picture and the way it looks in the light.
-import { form, halo, lin, mix, mixHex, orb, P, rgba, s2, sh, trace, unit } from '../../../../bausatz/index.mjs';
+import { clamp, form, halo, lin, mix, mixHex, orb, P, rgba, s2, sh, trace, unit } from '../../../../bausatz/index.mjs';
 import { PERSON, SHELL, SOCK, SOFTWARE } from './look.mjs';
 import { drawHeld, drawPads, handLines } from './robot_hand.mjs';
 import { SHOULDER, WAIST } from './robot_rig.mjs';
@@ -23,25 +23,49 @@ const along = (see, a, b) => {
   const [p, q] = [see(a), see(b)];
   return [q[0] - p[0], q[1] - p[1]];
 };
-/** The shadow that the part above throws on a tube, from a to b */
-const under = (see, a, b, tone, alpha = 0.9) => fall(...see(a).slice(0, 2), ...see(b).slice(0, 2), tone.dark, alpha, 0);
+/** The shadow that the part above throws on a tube, from a to b. On a tube that points at us it would be a hard line, so it goes. */
+const under = (see, a, b, tone, alpha = 0.9) => {
+  const [from, to] = [see(a), see(b)];
+  const long = Math.hypot(to[0] - from[0], to[1] - from[1]) / (from[2] * Math.hypot(...add(b, a, -1)));
+  return fall(from[0], from[1], to[0], to[1], tone.dark, alpha * s2(lin(0.45, 0.9, long)), 0);
+};
 /**
  * A part that comes from behind another one to its front: on the way it is drawn in both places, so nothing jumps. share 1 = in front
  * edge(share) = the outlines that hold what is already in front. Without them it fades over.
  */
 export const between = (part, behind, front, share, edge = null) => [
   ...(share < 1 ? [{ ...part, near: behind }] : []),
-  ...(share > 0 ? [{ ...part, near: front, paint: share < 1 ? partly(part.paint, share, edge) : part.paint }] : []),
+  ...(share > 0 ? [{ ...part, near: front, paint: share < 1 ? partly(part.paint, share, edge, part.whole ? null : part.lines) : part.paint }] : []),
 ];
-const partly = (paint, share, edge) => (c) => {
+const partly = (paint, share, edge, lines = null) => (c) => {
+  const open = edge?.(share);
+  if (open && lines?.length) { // cutting is slow, and mostly there is nothing to cut
+    const seen = lines.flat().map((point) => inside(open, point));
+    if (!seen.includes(true)) return;
+    if (!seen.includes(false)) {
+      paint(c);
+      return;
+    }
+  }
   c.save();
-  if (edge) {
+  if (open) {
     c.beginPath();
-    for (const line of edge(share)) trace(c, line);
+    for (const line of open) trace(c, line);
     c.clip('evenodd');
   } else c.globalAlpha *= share;
   paint(c);
   c.restore();
+};
+/** Is a point inside these outlines, counted even-odd? */
+const inside = (outlines, [x, y]) => {
+  let odd = false;
+  for (const line of outlines) {
+    for (let i = 0, j = line.length - 1; i < line.length; j = i++) {
+      const [[ax, ay], [bx, by]] = [line[i], line[j]];
+      if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) odd = !odd;
+    }
+  }
+  return odd;
 };
 /** A straight edge that wanders from (x + dx, y + dy) back to (x − dx, y − dy) */
 const straight = ([x, y], [dx, dy]) => (share) => {
@@ -59,23 +83,32 @@ function legParts({ see, body, pelvis }, { hip, knee, ankle, foot }, tone, far) 
   const joint = outlineOf(see, [[knee, 49]]);
   // A hanging leg comes out from under his hips, a lifted one lies in front of them. All in all a leg is one thing, the other leg is never in between.
   const way = norm(add(knee, hip, -1));
-  const lifted = s2(lin(0.72, 0.5, Math.max(dot(way, body.axes[1]), dot(way, pelvis.axes[1]))));
+  const lifted = liftOf({ body, pelvis }, { hip, knee });
   const middle = mix(hip[2], knee[2], 0.55);
   const behind = Math.min(middle, pelvis.origin[2] + 20);
-  const near = lifted > 0 ? middle + 30 : behind;
+  const turned = 36 * s2(lin(-0.3, -0.75, pelvis.axes[2][2]));
+  const forward = lifted * s2(lin(-34 + turned, 26 + turned, middle - pelvis.origin[2])); // from behind a lifted thigh goes away from us and stays under his hips
+  const near = forward > 0 ? Math.max(middle + 30, pelvis.origin[2] + 27) : behind;
   const [from, to] = [see(add(hip, way, -20)), see(add(knee, way, 20))];
   const out = straight([(from[0] + to[0]) / 2, (from[1] + to[1]) / 2], [(to[0] - from[0]) / 2, (to[1] - from[1]) / 2 + 30 * lifted]);
   const shadow = under(see, add(hip, pelvis.axes[1], 24), add(hip, pelvis.axes[1], 96), tone, 0.9 * (1 - 0.7 * lifted));
+  /** All of a leg goes over together, rank = its order within the leg */
+  const layer = (part, rank) => between({ ...part, group: 'legs' }, behind + rank, near + rank, forward, out);
   return [
-    { near: near - 0.1, kind: 'joint', lines: [joint], paint: (c) => rubber(c, joint, tone) },
-    ...between({ kind: 'shell', lines: [thigh], paint: (c) => shell(c, thigh, tone, { along: along(see, hip, knee), girth: 70, far, steps: [shadow] }) }, behind, near, lifted || 1, out),
-    { near: near + 0.1, kind: 'shell', lines: [calf], paint: (c) => shell(c, calf, tone, { along: along(see, knee, ankle), girth: 60, far, steps: [under(see, mix3(knee, ankle, 0.05), mix3(knee, ankle, 0.34), tone)] }) },
-    ...sockParts(see, { knee, ankle, foot }, near + 0.2, tone, far),
-  ].map((part) => ({ ...part, group: 'legs' }));
+    [{ kind: 'joint', lines: [joint], paint: (c) => rubber(c, joint, tone) }, -0.1],
+    [{ kind: 'shell', lines: [thigh], paint: (c) => shell(c, thigh, tone, { along: along(see, hip, knee), girth: 70, far, steps: [shadow] }) }, 0],
+    [{ kind: 'shell', lines: [calf], paint: (c) => shell(c, calf, tone, { along: along(see, knee, ankle), girth: 60, far, steps: [under(see, mix3(knee, ankle, 0.05), mix3(knee, ankle, 0.34), tone)] }) }, 0.1],
+    ...sockParts(see, { knee, ankle, foot }, tone, far).map((part, i) => [part, 0.3 + 0.1 * i]),
+  ].flatMap((part) => layer(...part));
 }
+/** 0 = the thigh hangs, 1 = it is lifted, as on a chair */
+const liftOf = ({ body, pelvis }, { hip, knee }) => {
+  const way = norm(add(knee, hip, -1));
+  return s2(lin(0.72, 0.5, Math.max(dot(way, body.axes[1]), dot(way, pelvis.axes[1]))));
+};
 
 /** Ringed sock, stripe by stripe: the shaft with its cuff and the foot */
-function sockParts(see, { knee, ankle, foot }, near, tone, far) {
+function sockParts(see, { knee, ankle, foot }, tone, far) {
   const cream = mixHex(mixHex(SOCK.cream, SOCK.shade, 0.5 * far + 0.5 * tone.night), SHELL.joint, 0.4 * tone.night);
   const blue = mixHex(SOCK.blue, SHELL.joint, 0.4 * far + 0.55 * tone.night);
   const [towards, away] = tone.l < tone.r ? [RIGHT, [-0.9, 0.44]] : [LEFT, [0.9, 0.44]];
@@ -102,13 +135,13 @@ function sockParts(see, { knee, ankle, foot }, near, tone, far) {
   })).sort((a, b) => a.near - b.near);
   return [
     {
-      near: near + 0.1, kind: 'sock', lines: [...shaft, cuff].map(({ line }) => line),
+      kind: 'sock', lines: [...shaft, cuff].map(({ line }) => line),
       paint(c) {
         const rings = [() => draw(shaft, 56, tubeStitches(bottom, top, radius))(c), () => draw([cuff], 56, tubeStitches(add(top, up, -4), add(top, up, 24), () => 62))(c)];
         for (const ring of above ? rings : rings.reverse()) ring();
       },
     },
-    { near: near + 0.2, kind: 'sock', lines: toes.map(({ line }) => line), paint: draw(toes, 64, footStitches(foot)) },
+    { kind: 'sock', lines: toes.map(({ line }) => line), paint: draw(toes, 64, footStitches(foot)) },
   ];
 }
 /** From this size on (pixels per unit) his socks are knitted and his shell has its fine seams */
@@ -214,8 +247,9 @@ function socket(c, see, torso, one, tone) {
 
 /** Air vents and a type plate on his back */
 function back(c, see, torso, tone) {
-  const { on, sees } = skinOf(see, torso, TORSO);
+  const { on, sees, beside } = skinOf(see, torso, TORSO);
   if (!sees(180, 20)) return;
+  c.globalAlpha *= lin(110, 98, Math.abs(beside(180)));
   const patch = (from, to, high, low) => [...[0, 0.25, 0.5, 0.75, 1].map((u) => on(180, mix(from, to, u), high)), ...[1, 0.75, 0.5, 0.25, 0].map((u) => on(180, mix(from, to, u), low))];
   for (let i = 0; i < 5; i++) {
     const y = -262 + 17 * i;
@@ -261,15 +295,21 @@ function headParts(pose, tone, look) {
     shell(c, disc, tone, { girth: 20, colour: mixHex(tone.base, tone.dark, 0.7) });
     if (face) shell(c, face, tone, { girth: 27, colour: mixHex(tone.base, tone.dark, 0.35) });
   };
-  const inFront = (one) => one.near > head.origin[2] + 4;
+  /** An ear comes out of the helmet, its outer edge first */
+  const outside = ({ disc, near }) => {
+    const { x, y } = boxOf(disc);
+    const [dx, dy] = [x - see(head.origin)[0], y - see(head.origin)[1]];
+    const long = Math.hypot(dx, dy) || 1;
+    return partly((c) => ear(c, ears.find((one) => one.disc === disc)), lin(-4, 52, near - head.origin[2]), straight([x, y], [(46 * dx) / long, (46 * dy) / long]));
+  };
   const glass = visorLine(see, head);
   const part = {
     kind: 'head', lines: [helmet, ...ears.map(({ disc }) => disc)], glass,
     paint(c) {
-      ears.filter((one) => !inFront(one)).forEach((one) => ear(c, one));
+      ears.forEach((one) => ear(c, one));
       shell(c, helmet, tone, { girth: 96 });
       if (glass) visor(c, see, head, helmet, tone, look);
-      ears.filter(inFront).forEach((one) => ear(c, one));
+      ears.filter(({ near }) => near > head.origin[2] - 4).forEach((one) => outside(one)(c));
     },
   };
   const near = nearOf(pose);
@@ -294,6 +334,7 @@ function visor(c, see, head, helmet, tone, look) {
   const skin = skinOf(see, head, HELMET);
   const { x, y, wide, high } = boxOf(line);
   form(c, helmet, null, (q) => {
+    q.globalAlpha *= lin(90 + VISOR, 78 + VISOR, Math.abs(skin.beside(0)));
     lit(q, visorLine(see, head, 5), mixHex(tone.dark, SHELL.joint, 0.35), fall(0, y - high, 0, y - high * 0.2, tone.dark, 0.6, 0), fall(0, y + high * 1.12, 0, y + high * 0.6, tone.light, 0.55 * Math.max(tone.l, tone.r), 0));
     form(q, line, SHELL.visor, sh(x + wide * 0.2, y + high, x - wide * 0.1, y - high * 0.6, '#1d2c78', 0.6), sh(x - wide, y - high * 0.4, x - wide * 0.55, y - high * 0.2, '#3a4fae', 0.35 * tone.l), look.reflect && ((e) => {
       const [m, a, b] = [skin.on(0, 0, 0), skin.on(0, 6, 0), skin.on(0, 0, 10)];
@@ -310,37 +351,41 @@ export function dots(c, see, head, { eyes = 0, think = 0, t = 0 }) {
     for (const k of [-1, 0, 1]) {
       const beat = 0.5 + 0.5 * Math.sin(5.2 * t - 1.1 * (k + 1));
       const [x, y] = on(0, k * 19, 4 - 5 * beat);
-      halo(c, x, y, 30, SOFTWARE.base, 0.8 * think * (0.4 + 0.6 * beat));
-      form(c, (q) => q.arc(x, y, 6.4, 0, 7), rgba(SOFTWARE.lit, think * (0.35 + 0.65 * beat)));
+      const here = think * lin(88, 74, Math.abs(beside(0) + k * 19));
+      if (here <= 0) continue;
+      halo(c, x, y, 30, SOFTWARE.base, 0.8 * here * (0.4 + 0.6 * beat));
+      form(c, (q) => q.arc(x, y, 6.4, 0, 7), rgba(SOFTWARE.lit, here * (0.35 + 0.65 * beat)));
     }
   }
   for (const one of eyes > 0 ? [-1, 1] : []) {
-    if (Math.abs(beside(0) + one * 24) > 86) continue;
+    const here = eyes * lin(88, 72, Math.abs(beside(0) + one * 24)); // round the edge it goes out softly
+    if (here <= 0) continue;
     const [m, a, b] = [on(0, one * 24, 2), on(0, one * 24 + 8, 2), on(0, one * 24, 16)];
-    halo(c, m[0], m[1], 54, PERSON.base, 0.55 * eyes, { grain: 0.2 });
+    halo(c, m[0], m[1], 54, PERSON.base, 0.55 * here, { grain: 0.2 });
     c.save();
     c.transform((a[0] - m[0]) / 13.6, (a[1] - m[1]) / 13.6, (b[0] - m[0]) / 14, (b[1] - m[1]) / 14, m[0], m[1]);
-    form(c, (q) => q.arc(0, 0, 13, 0, 7), rgba(P.g0, eyes), orb(3, 9, 15, PERSON.base, 0.6 * eyes));
+    form(c, (q) => q.arc(0, 0, 13, 0, 7), rgba(P.g0, here), orb(3, 9, 15, PERSON.base, 0.6 * here));
     c.restore();
   }
 }
 
 // ── arms ──
-function armParts(pose, cover, arm, tone, far) {
+function armParts(pose, { cover, body, belly }, arm, tone, far) {
   const { see, torso } = pose;
   const { side: one, shoulder, elbow, wrist } = arm;
   const [middle, near] = [torso.at(0, -180, 0)[2], nearOf(pose)];
   // His shoulder turns away behind his chest. What hangs lower goes by its own place.
   const shown = lin(-0.42, -0.1, one * torso.axes[0][2]);
   const ahead = (z) => Math.max(shown * s2(lin(-26, 6, z - middle)), s2(lin(20, 60, z - middle)));
-  const layer = (part, z, rank, share) => between(part, Math.min(z, near - 6) + 0.1 * rank, near + 1 + Math.max(0, z - middle) + 0.1 * rank, share, edge);
-  // Pointing at us the upper arm lies in front of its ball, otherwise it comes out from under it. Where that changes, it starts exactly at the edge of the ball.
-  const toUs = (elbow[2] - shoulder[2]) / Math.hypot(...add(elbow, shoulder, -1));
+  const lap = 48 * liftOf(pose, pose.legs[one < 0 ? 0 : 1]); // a hand on its thigh lies on top of it
+  const layer = (part, z, rank, share, lift = 0) => between(part, Math.min(z, near - 6) + 0.1 * rank, near + 1 + lift + Math.max(0, z - middle) + 0.1 * rank, share, edge);
+  // Pointing at us the upper arm lies in front of its ball, otherwise it comes out from under it. Where that changes, it has just let go of the ball: then nobody sees the change.
+  const toUs = see.faces(shoulder, norm(add(elbow, shoulder, -1)));
   const inFront = toUs > 0.25;
-  const start = inFront ? mix(76, 50, s2(lin(0.25, 0.7, toUs))) : 40;
+  const start = inFront ? mix(73, 50, s2(lin(0.25, 0.7, toUs))) : mix(56, 73, s2(lin(-0.1, 0.25, toUs)));
   const ball = outlineOf(see, [[shoulder, 64]]);
   const sleeve = tubeOf(see, shoulder, elbow, [[start, 40], [start + 34, 38]]);
-  const upper = tubeOf(see, shoulder, elbow, [[inFront ? start + 10 : 64, 42], [104, 43], [145, 40], [170, 37]], [10, 16]);
+  const upper = tubeOf(see, shoulder, elbow, [[start + 7, 42], [106, 43], [145, 40], [170, 37]], [10, 16]);
   const joint = outlineOf(see, [[elbow, 34]]);
   const fore = tubeOf(see, elbow, wrist, [[0, 42], [44, 53], [84, 52], [134, 43], [158, 38]], [26, 12]);
   const cuff = outlineOf(see, [[mix3(elbow, wrist, 0.9), 29], [add(wrist, arm.along, 4), 24]]);
@@ -353,7 +398,9 @@ function armParts(pose, cover, arm, tone, far) {
   }));
   const back = Math.max(0, Math.max(...cover.map(([x, y]) => x * ox + y * oy)) - inmost);
   const edge = drawnBack(cover, [-back * ox, -back * oy]);
-  const cup = outlineOf(see, [[torso.at(one * mix(170, 97, shown), SHOULDER[1] - WAIST + 3, 2), mix(63, 46, shown)]]); // seen from the far side the socket is a dark band over the ball
+  const fromBelow = s2(lin(0.15, 0.5, see.faces(shoulder, torso.way(0, 1, 0)))) * lin(0, 0.3, shown); // then the ball hides more of it
+  const cup = outlineOf(see, [[torso.at(one * (mix(170, 97, shown) - 80 * fromBelow), SHOULDER[1] - WAIST + 3, 2), mix(63, 46, shown)]]); // seen from the far side the socket is a dark band over the ball
+  const band = (c) => form(c, ball, null, (q) => rubber(q, cup, tone));
   const upperZ = mix(shoulder[2], elbow[2], 0.62);
   const foreZ = mix(elbow[2], wrist[2], 0.5);
   const handZ = add(wrist, arm.along, 46)[2];
@@ -361,28 +408,64 @@ function armParts(pose, cover, arm, tone, far) {
   // The end of his forearm that lies next to his body decides whether it passes in front of it. What hangs beside his body goes along with the upper arm.
   const axis = see(torso.at(0, -180, 0))[0];
   const beside = (point) => Math.abs(see(point)[0] - axis);
-  const free = (point) => upperAhead * s2(lin(130, 185, beside(point)));
+  const free = (point) => upperAhead * s2(lin(130, 185, beside(point))) * s2(lin(-130, -50, point[2] - middle)); // … unless it reaches away from us round his body
   const inner = beside(elbow) < beside(wrist) ? elbow : wrist;
   const foreAhead = Math.max(ahead(mix(foreZ, inner[2], 0.7)), free(inner));
+  // Forearm and hand lie on what comes before them, unless they point away from us. Where they are in space decides on which side of his legs they pass.
+  const foreToUs = see.faces(elbow, norm(add(wrist, elbow, -1)));
+  const foreOver = s2(lin(-0.55, -0.2, foreToUs)); // on the way it comes over the upper arm from the wrist to the elbow
+  const [armZ, armRank] = inFront ? [Math.max(upperZ, shoulder[2]), 3] : [Math.min(upperZ, shoulder[2], foreOver > 0 ? foreZ : Infinity), 0.5];
+  const [below, above] = [[Math.min(foreZ, armZ), -1], [Math.max(foreZ, armZ), 5]];
+  const [forearmZ, foreRank] = foreOver > 0 ? above : below;
+  const lapBelow = clamp(Math.max(0, armZ - middle) - Math.max(0, below[0] - middle), 0, lap); // … but not on top of an elbow that is nearer to us
+  const [cuffZ, cuffRank] = foreOver < 1 ? below : above; // always under the forearm
+  const handToUs = see.faces(wrist, arm.along);
+  const [palmZ, handRank] = handToUs > -0.2 ? [Math.max(handZ, forearmZ), foreRank + 1] : [Math.min(handZ, cuffZ), cuffRank - 1];
+  /** The rubber of a joint creeps over the end of the pad beside it, share by share, so that no order changes from one picture to the next */
+  const creep = (over, line, point, [dx, dy], share) => (c) => {
+    if (share > 0) form(c, (q) => over.forEach((pad) => trace(q, pad)), null, partly((q) => rubber(q, line, tone), share, straight(see(point), [dx, dy])));
+  };
+  const reachOf = (from, to, long) => norm([...along(see, from, to), 0.01]).map((value) => value * long);
+  const elbowOver = creep([upper], joint, elbow, reachOf(shoulder, elbow, 36), s2(lin(-0.15, 0.55, toUs)) * s2(lin(-0.35, 0, foreToUs)));
+  const cuffOver = creep([...behind, ...before], cuff, wrist, reachOf(wrist, add(wrist, arm.along, 30), -34), s2(lin(0.3, -0.2, handToUs)));
+  const elbowAhead = Math.max(ahead(elbow[2]), free(elbow));
+  const forePart = { kind: 'shell', lines: [fore], paint: (c) => shell(c, fore, tone, { along: along(see, elbow, wrist), girth: 54, far, steps: [under(see, mix3(elbow, wrist, 0.06), mix3(elbow, wrist, 0.36), tone)] }) };
   const parts = [
-    [{ kind: 'joint', lines: [sleeve], paint: (c) => rubber(c, sleeve, tone) }, shoulder[2], inFront ? 2 : 0, upperAhead],
-    [{ kind: 'shell', lines: [upper], paint: (c) => shell(c, upper, tone, { along: along(see, shoulder, elbow), girth: 47, far, steps: [under(see, mix3(shoulder, elbow, 0.4), mix3(shoulder, elbow, 0.68), tone)] }) }, inFront ? Math.max(upperZ, shoulder[2]) : Math.min(upperZ, shoulder[2]), inFront ? 3 : 0.5, upperAhead],
+    [{ kind: 'joint', lines: [sleeve], paint: (c) => rubber(c, sleeve, tone) }, armZ, armRank - 0.3, upperAhead],
+    [{ kind: 'shell', lines: [upper], paint: (c) => shell(c, upper, tone, { along: along(see, shoulder, elbow), girth: 47, far, steps: [under(see, mix3(shoulder, elbow, 0.4), mix3(shoulder, elbow, 0.68), tone)] }) }, armZ, armRank, upperAhead],
     [{ kind: 'shell', lines: [ball], paint: (c) => shell(c, ball, tone, { girth: 66, far }) }, shoulder[2], 1, shown],
-    [{ kind: 'joint', lines: [joint], paint: (c) => rubber(c, joint, tone) }, Math.min(upperZ, foreZ), -1, Math.max(ahead(elbow[2]), free(elbow))],
-    [{ kind: 'joint', lines: [cuff], paint: (c) => rubber(c, cuff, tone) }, foreZ, 4, foreAhead],
-    [{ kind: 'shell', lines: [fore], paint: (c) => shell(c, fore, tone, { along: along(see, elbow, wrist), girth: 54, far, steps: [under(see, mix3(elbow, wrist, 0.06), mix3(elbow, wrist, 0.36), tone)] }) }, foreZ, 5, foreAhead],
+    [{ kind: 'joint', lines: [joint], paint: (c) => rubber(c, joint, tone) }, armZ, armRank - 0.1, elbowAhead],
+    [{ kind: 'joint', lines: [], paint: elbowOver }, armZ, armRank + 0.1, elbowAhead],
+    [{ kind: 'joint', lines: [cuff], paint: (c) => rubber(c, cuff, tone) }, cuffZ, cuffRank - 0.5, foreAhead, foreOver < 1 ? lapBelow : lap],
+    ...(foreOver < 1 ? [[forePart, ...below, foreAhead, lapBelow]] : []),
+    ...(foreOver > 0 ? [[foreOver < 1 ? { ...forePart, paint: partly(forePart.paint, foreOver, straight(see(mix3(elbow, wrist, 0.5)), reachOf(elbow, wrist, 130))) } : forePart, ...above, foreAhead, lap]] : []),
     [{
-      kind: 'hand', lines: [...behind, ...before],
+      kind: 'hand', whole: !!arm.holds, lines: [...behind, ...before],
       paint(c) {
         drawPads(c, behind, tone, far);
         drawHeld(c, arm, see, { tone });
         drawPads(c, before, tone, far);
+        cuffOver(c);
       },
-    }, arm.along[2] > -0.5 ? Math.max(handZ, foreZ + 0.2) : handZ, 6, Math.max(ahead(handZ), free(wrist))],
+    }, palmZ, handRank, Math.max(ahead(handZ), free(wrist)), handToUs > -0.2 && foreOver > 0 ? lap : lapBelow],
   ];
+  // What lies in front of his body throws its shadow on it, the further away the deeper
+  const [towards, lower] = [tone.l < tone.r ? -1 : 1, 0.75];
+  const thrown = [[upper, upperZ, upperAhead], [fore, foreZ, foreAhead], [[...behind, ...before].flat(), handZ, Math.max(ahead(handZ), free(wrist))]];
+  const shade = {
+    near: near + 0.7, kind: 'shade', lines: [],
+    paint: (c) => form(c, (q) => [body, belly].forEach((line) => trace(q, line)), null, (q) => {
+      for (const [line, z, share] of thrown) {
+        const away = 13 + 0.16 * clamp(z - middle - 90, 0, 260);
+        const moved = hull(line).map(([x, y]) => [x + towards * away, y + lower * away]);
+        form(q, moved, rgba(tone.dark, 0.62 * share * (1 - 0.6 * tone.night)));
+      }
+    }),
+  };
   return [
+    shade,
     ...parts.flatMap((part) => layer(...part)),
-    ...(shown < 1 ? between({ kind: 'joint', lines: [cup], paint: (c) => rubber(c, cup, tone) }, near - 5.2, near + 1.15 + Math.max(0, shoulder[2] - middle), shown, edge) : []),
+    ...(shown < 1 ? between({ kind: 'joint', lines: [cup], paint: band }, near - 5.2, near + 1.15 + Math.max(0, shoulder[2] - middle), shown, edge) : []),
   ].map((part) => ({ ...part, group: one < 0 ? 'left' : 'right' }));
 }
 
@@ -399,7 +482,7 @@ export function partsOf(pose, options) {
     ...pose.legs.flatMap((leg) => legParts(pose, leg, tone, farOf(leg.hip[2]))),
     ...trunkParts(pose, chest, tone, options.chest),
     ...headParts(pose, tone, options),
-    ...pose.arms.flatMap((arm) => armParts(pose, cover, arm, tone, farOf(arm.shoulder[2]))),
+    ...pose.arms.flatMap((arm) => armParts(pose, { cover, body: chest, belly: outlineOf(see, stack(pose.pelvis, HIPS)) }, arm, tone, farOf(arm.shoulder[2]))),
   ];
   return parts.filter(({ group }) => !options.only || options.only.includes(group)).sort((a, b) => a.near - b.near);
 }

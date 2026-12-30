@@ -15,6 +15,6 @@ const CLIPS = {
 
 export const build = () => createFilm({
   dir: import.meta.url,
-  chunks: ['hook', 's1a', 's1b', 's2a', 's2b', 's3', 's4a', 's4b', 's5a', 's5b'],
+  chunks: ['hook', 'hook2', 's1a', 's1b', 's2a', 's2b', 's3', 's4a', 's4b', 's5a', 's5b'],
   clips: CLIPS,
 });

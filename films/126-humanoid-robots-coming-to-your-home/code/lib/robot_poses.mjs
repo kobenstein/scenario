@@ -20,6 +20,10 @@ export const ARM = {
   behind: { at: [52, -430, -196], fingers: [-0.75, 0.5, -0.2], palm: [0, -0.1, -1], elbow: [1, 0, -0.5], hand: 'open' },
   carry: { at: [266, -380, 26], fingers: [-0.1, 1, 0.1], palm: [-1, 0, 0.1], elbow: [0.5, 0.2, -1], hand: 'fist' },
   chest: { at: [40, -610, 190], fingers: [-1, -0.25, 0.1], palm: [0, 0, -1], elbow: [1, 0.8, 0], hand: 'flat' },
+  show: { at: [250, -800, 230], fingers: [-0.3, -0.15, 1], palm: [-1, 0, 0.2], elbow: [1, 0.9, -0.2], hand: 'fist' },
+  board: { at: [30, -560, 235], fingers: [-0.8, -0.35, 0.5], palm: [-0.1, -0.5, -0.85], elbow: [1, 0.8, -0.2], hand: 'grip' },
+  note: { at: [-10, -650, 262], fingers: [-0.8, 0.35, 0.45], palm: [-0.3, 0.6, -0.7], elbow: [1, 0.5, 0], hand: 'pinch' },
+  lapSide: { at: [104, -500, 270], fingers: [-0.35, 0.15, 1], palm: [-1, 0, -0.1], elbow: [1, 0.6, 0], hand: 'open' },
   hug: { at: [70, -560, 330], fingers: [-0.8, 0, 0.6], palm: [-0.5, 0.1, -0.8], elbow: [1, 0.4, 0], hand: 'open' },
 };
 /** Wiping a wall in arcs, u = arcs, one arc there and back per 1 */
@@ -41,9 +45,14 @@ export const POSE = {
   scrub: { fours: 1, right: { to: [120, -120, 640], fingers: [0, 0.2, 1], palm: [0, 1, 0], hand: 'rest' } }, // on all fours, one hand far ahead, under a sink
   sink: { bow: 0.42, left: { to: [-90, -430, 300], fingers: [0.3, 0.6, 0.7], palm: [0.8, 0.5, 0], hand: 'rest' }, right: { to: [90, -430, 300], fingers: [-0.3, 0.6, 0.7], palm: [-0.8, 0.5, 0], hand: 'rest' } },
   sit: { sit: 1 },
-  kerb: { sit: 1, seat: 25, bow: 0.12, nod: -0.2 },
+  kerb: { sit: 1, seat: 25, bow: 0.12, nod: -0.2, left: { to: [-104, -226, 74], fingers: [0.35, 0.75, 0.6], palm: [0.2, 0.5, -0.8], elbow: [-1, 0.5, -0.4], hand: 'rest' }, right: { to: [104, -226, 74], fingers: [-0.35, 0.75, 0.6], palm: [-0.2, 0.5, -0.8], elbow: [1, 0.5, -0.4], hand: 'rest' } }, // low, his forearms over his knees
   press: { bow: 0.3, right: { at: [90, -640, 420], fingers: [0, 0, 1], palm: [0, 1, 0], hand: 'point' } }, // give right.on the spot of the button
   fallen: { tip: 1.5 },
+  stoop: { bow: 0.66, crouch: 0.38, nod: 0.65 }, // bends down into a door frame
+  level: { left: ARM.hip, right: ARM.show, nod: 0.12, turn: -0.12 }, // something long in the fist, the other hand on his hip
+  clipboard: { left: ARM.board, right: ARM.note, nod: 0.34, turn: 0.1 }, // left.holds the board, right.holds the pen
+  lap: { sit: 1, bow: 0.1, nod: 0.3, left: ARM.lapSide, right: ARM.lapSide }, // both hands round something on his lap
+  shoulder: { turn: 0.3, nod: 0.05 }, // looks at someone on his shoulder: giantAt().shoulders
 };
 
 const NEUTRAL = { l: 1, r: 0.35, shade: 0.5, seat: 175, eye: 430, far: 3400 };

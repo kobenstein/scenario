@@ -1,5 +1,5 @@
 // The bathtub seen steeply from above: tiles, window light across the floor, room for a cat on its bottom
-import { blob, form, limb, mix, mixHex, orb, plate, prng, rgba, sh, W, H } from '../../../../bausatz/index.mjs';
+import { blob, form, limb, mixHex, plate, prng, rgba, sh, W, H } from '../../../../bausatz/index.mjs';
 import { flatPicture, PAD, smooth } from './home_stage.mjs';
 import { lightOf } from './home_light.mjs';
 
