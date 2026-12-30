@@ -98,6 +98,33 @@ In `pictures.tsv` steht nach dem Zeichen ⇐ das Ding, das sich verwandelt. Fehl
 | H.12 | H.13 | Rahmen und Griff fallen, das Glas des Spiegels wird der Leuchtkreis |
 | H.13 | H.14 | die Linien der Pläne werden die Rohre an der Wand, der Leuchtkreis schrumpft zum goldenen Tropfen |
 | H.15 | 1.01 | der goldene Tropfen wandert von (1390, 560) nach (960, 470) und wird das Siegel des mittleren Umschlags |
+| 4.23 | 4.24 | die Skeptikerfigur bleibt sitzen, Kopf bei x 620, y 430, aus Creme wird Abendblau (`nahtDE` in `lib/s4b_teile.mjs`, zu benutzen von Station D) |
+| 4.25 | 4.26 | im großen Heft fahren wir in die freie Zeile hinein, sie wird die Zeile, in die du schreibst |
+| 4.28 | 4.29 | die Heftseite sinkt als Bogen Papier auf die Dielen, der goldene Knopf richtet sich auf und wird die Papierwanne |
+| 4.31 | 4.32 | der Zettel WAITLIST an der Wand ist das Fenster im Mittagszimmer |
+| 4.33 | 4.34 | das Zifferblatt der Wanduhr ist die Anzeige des Stromzählers |
+| 4.34 | 4.35 | die Anzeige des Zählers ist eine Solarplatte im Meer |
+| 4.35 | 4.36 | die Sonne ist das Bullauge der Waschmaschine, von innen gesehen |
+| 4.36 | 4.38 | im selben Bild: die Trommel wird der Geschirrspüler, sein Sprüharm fegt den Boden frei und wird die Steckerleiste |
+| 4.38 | 4.39 | wir folgen dem Kabel der Leiste nach unten, es liegt als Küstenlinie um Australien weiter |
+| 4.39 | 4.40 | der Schlüsselbund mit RENTED ist die Wäschespinne im Hof |
+| 4.42 | 4.43 | die Glühbirne ist die Mittagssonne auf Claudes Bogen |
+| 4.44 | 4.45 | das Wohnzimmerfenster schrumpft zum einzigen hellen Fenster am anderen Ufer |
+| 4.47 | 4.48 | der Aufnäher MY JOB ist das erste Feld auf dem Werkshof |
+| 4.50 | 5.01 | harter Schnitt an Werbepause 4: dieselbe Tallinie, statt der Kleinstadt steht das Stahlwerk darin |
+| 5.01 | 5.02 | das glühende Hallentor ist der Ofen |
+| 5.03 | 5.04 | der orange Mantel ist das Trikot im Schaufenster |
+| 5.04 | 5.05 | die Glut am Ende der Straße ist die Lichtscheibe hinter dem Händedruck |
+| 5.05 | 5.06 | der Aufnäher BLAST FURNACE ist das Hallentor im Tal, kurz bevor es ausgeht |
+| 5.06 | 5.07 | der Grundriss des dunklen Werks ist die Grundplatte der neuen Halle |
+| 5.07 | 5.08 | durch das Tor der Batteriehalle hinein |
+| 5.10 | 5.11 | die Lampe am abgelegten Helm ist eine von zwölftausend |
+| 5.14 | 5.15 | die Batteriehalle ist das eine Bein unter der Stadt |
+| 5.15 | 5.16 | ein Fenster der wackelnden Stadt ist ein Fenster in den Papierbergen |
+| 5.17 | 5.18 | das letzte helle Fenster öffnet sich zum Clip C6 |
+| 5.18 | 5.19 | der Clip schließt sich in die leere Reklametafel über der Main Street |
+| 5.19 | 5.20 | die blanke Ziegelwand der Main Street ist die Wand mit dem Zitat |
+| 5.20 | 5.21 | die mittlere Laterne (x 960, y 300, 60 px, Grund `#14183f`) bleibt als einziges Licht stehen; `out` von 5.20 liefert Station F |
 
 ## Werbepausen
 Harter Schnitt genau an der Marke, mit Formreim: 1. Werkstor mit Schild SOLD → drei Felder auf dem Werkshof · 2. Herdring der Erde → die 0 in 2050 · 3. lange Rechnung → Papierfahne am Rednerpult · 4. Kleinstadt im Tal → Tal von Weirton · 5. Buchrücken → Spalt im Vorhang.

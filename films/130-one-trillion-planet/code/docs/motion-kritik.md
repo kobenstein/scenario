@@ -109,3 +109,50 @@ Nach den Noten, nur in `scenes/hook.mjs`. Diff: `/tmp/f130-kritik-hook/hook-rund
 | H.13 | But all three came back … | drei Pläne decken sich fast | gut |
 | H.14 | And still, Claude gives … | zehn Hähne, einer leuchtet, höchstens 1 von 10 | sehr gut |
 | H.15 | Why, if they all agree? | du am letzten Rad, nichts fällt | gut |
+
+
+## Hook, Runde 2
+
+Geprüft am 30.12.: 0:00 bis 1:06, H.01 bis H.15 und der Übergang zu 1.01. Gründlich: H.01, H.04, H.07, H.09, H.10 mit ihren Übergängen, 13 Streifen Bild für Bild, dazu Standbilder in 1080p. Der Rest nur auf neue Fehler.
+Werkzeuge: `pruefen.mjs` in fünf Stücken: keine KANTE, kein LEER, keine SCHRIFT, kein KURZ (am Stück bricht es wegen Speichermangel ab) · `pruefen.py`: keine Sprünge, keine Blitze, 0 harte Schnitte, Bewegung 0,83 (Ziel 0,8 bis 1,8), p90 4,92, Stillstand 0,8 %, Helligkeit 79.
+
+| | Stand des Bau-Agenten | nach meiner Ausbesserung |
+|---|---|---|
+| Bild zeigt den Satz | 8 | 8,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 8 | 8,5 |
+| Eigene Motive | 9 | 9 |
+| Bewegung und Kamera | 8 | 8 |
+| Übergänge | 7,5 | 8 |
+| Abwechslung | 8,5 | 8,5 |
+| **Gesamt** | **7,5** | **8** |
+
+**Nach der Ausbesserung mindestens 8, kein offener Muss-Punkt: Der Hook ist frei.** Die rechte Spalte habe ich selbst vergeben, also auf die eigenen Änderungen. Das Aussehen der drei KIs ist ein Platzhalter und nicht benotet.
+
+### Die zwei Sonderprüfungen
+- **H.04, Körper:** Arm, Ellbogen, Schulter, Ärmel, Hals und Kinn stimmen in Länge und Ansatz. Kopf, Kissen und nasses Tuch versteht man sofort. Gestört haben die Haarspitzen über der Stirn (sahen aus wie Krallen einer zweiten Hand) und das fehlende Ohr (der Kopf war nur eine schwarze Fläche). Beides behoben.
+- **H.07, Flimmern:** kein Flimmern in 1080p. Der Schwenk läuft mit höchstens 6 px je Bild, und die Stiche mit ihren Farbstufen wandern fest mit dem Stoff mit, kein Moiré, kein Springen. Bildversatz über die ganze Szene gemessen und vier Bilder nacheinander vergrößert angesehen (gerendertes Video, nicht in Echtzeit abgespielt).
+
+### Die fünf schwächsten Szenen
+1. **H.04** · 0:13 bis 0:17: Haarspitzen und Ohr, behoben.
+2. **H.06 → H.07** · 0:26,1 bis 0:26,3: Die Sonne sprang vor die Leute, dadurch wurden drei von ihnen durchsichtig. Behoben.
+3. **H.01** · ab 0:02: Zwischen Hüfte und Füßen liegen Bein, zusammengeschobenes Laken und Fuß eng beieinander, die Beine sind auf dem Handy nicht ganz klar. Kann-Punkt.
+4. **H.11** · 0:52: Das rechte Bildviertel ist leer. Kann-Punkt.
+5. **H.13** · 0:57 bis 0:58: Die drei Namen auf Ocker sind schwach, vor allem GEMINI. Kann-Punkt.
+
+### Muss
+Offen: keiner. Die fünf Muss-Punkte aus Runde 1 (H.01, H.04, H.07, H.09, H.10) sind erfüllt.
+
+### Kann
+- H.01: Unterschenkel 30 bis 40 px länger zwischen Laken und Fuß zeigen (`schlaefer` in `lib/hook_teile.mjs`).
+- H.11: Kamera etwa 60 px weiter nach links.
+- H.13: Namen dunkler (`boegen` in `lib/hook_teile.mjs`).
+- H.12: gezackte Sonnenstrahlen wirken kindlich, ein Kranz aus Korn reicht.
+- H.04: Zwischen Hals und Laken liegt bei x 1040 bis 1140, y 855 bis 880 ein kleiner heller Fleck, wo der Lichtstreif auf zwei Flächen trifft. Nur in 1080p zu sehen.
+
+### Bleibt so
+H.01 Luftzug, Laken, sinkender Arm · H.04 Licht von Blauweiß zu Bernstein, Tropfen, Ventilator · H.05 Riss aus dem Lichtstreif · H.06 ganzer Fries · H.07 gestickte Karte mit angesengten Stellen und Etikett · H.07 → H.08 Brand und Rückzug in einem Zug · H.09 Ringe steigen auf, Funken auf „compete“ · H.10 Tisch wird Topf, Papierecke rollt sich hoch, Erdkreis mit Haus · H.12 Handspiegel · H.14 zehn Hähne (nachgezählt) · H.15 → 1.01 Tropfen wird Siegel (einzige Kreisblende im Hook).
+
+### Selbst ausgebessert
+Nach den Noten. Alle Stellen angesehen, `pruefen.mjs` (0:12 bis 0:20, 0:24 bis 0:29) und `pruefen.py` auf den neu gerenderten Stücken ohne Fund.
+- `lib/hook_teile.mjs`, `wachlieger`: Ohr am Haaransatz. Der Schopf fällt weich nach hinten, der Luftzug hebt nur die Spitzen.
+- `scenes/hook.mjs`, Übergang H.06 → H.07: Solange die Leute da sind, steht die Sonne hinter ihnen, niemand wird durchsichtig.
