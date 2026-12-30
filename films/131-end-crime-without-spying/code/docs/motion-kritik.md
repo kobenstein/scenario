@@ -224,3 +224,157 @@ Schattenleute stehen kurz vor den Sitzenden (3:07.8) · Fuchsschwanz schwer lesb
 Parkplatz mit Schatten · Autoregal mit Löchern · Zettel als Rolltor · Stadtmodell aus Pappe · Diebe auf dem Balken · leere Parklücke im Regen · Schloss mit Chip · Rubbellos · hundert Felder werden Teppich · Schatten aus dem Hörer · Regentonne · Schleuse · Karteikarte · Waffe nur als Schatten · Marmorstufen.
 
 **Danach:** kein Muss offen. Ehrlich geschätzt eine knappe 8, am schwächsten bleiben die Telefone in 2.10. Die Note muss jemand geben, der die Ausbesserungen nicht geschrieben hat. `pruefen.mjs` und die Renderzeit in 1080p sind für beide Stationen nach den Änderungen nicht gemessen.
+
+## Station 1, Runde 2
+Geprüft: nur die geänderten Stellen, frisch gerendert (0:55.7 bis 3:03.3). Noten standen fest, bevor Runde 1 gelesen wurde.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8 |
+| Stil | 8 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 7,5 |
+| Abwechslung | 8 |
+| **Gesamt** | **8** |
+
+### Die fünf schwächsten Szenen
+1. **1.05 · 0:56.4:** Die Wandschrift liegt kurz über der Straße.
+2. **1.11 · 1:32:** Die Schilder sind klein.
+3. **1.13 · 1:37:** Die Dinge wirken noch etwas lustig für das Thema.
+4. **2:20.1:** Der Kristall beginnt als leere weiße Platte.
+5. **2:59.7:** GEMINI ist kurz am linken Rand angeschnitten.
+
+### Muss
+Keines. Alle acht Muss-Punkte aus Runde 1 sind im Bild bestätigt.
+
+### Kann (offen)
+Die fünf Punkte oben.
+
+### Bleibt so
+Alles, was in Runde 1 dort steht.
+
+**Danach:** nichts geändert. Die 8 gilt für die geprüften Stellen.
+
+## Station 2, Runde 2
+Geprüft: nur die geänderten Stellen, frisch gerendert (3:12.8 bis 5:17.5).
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8 |
+| Stil | 8 |
+| Eigene Motive | 8 |
+| Bewegung und Kamera | 8 |
+| Übergänge | 7,5 |
+| Abwechslung | 8 |
+| **Gesamt** | **8** |
+
+### Die fünf schwächsten Szenen
+1. **5:03.9:** Die Karteikarte schiebt sich kurz halb durchsichtig über das Boot.
+2. **3:35.2:** Ein Arm ist einen Moment halb durchsichtig.
+3. **4:38.5:** Ein Schatten ist durchsichtig.
+4. **3:40.0:** MORE THAN 10× ist weg, bevor der Balken kippt.
+5. **5:16.4 bis 5:16.8:** Der Schatten liest sich kurz wie ein Liegender, danach zwei bis drei Bilder fast leeres Pflaster.
+
+### Muss
+Keines. Die alten Muss-Punkte sind im Bild bestätigt.
+
+### Kann (offen)
+Die fünf Punkte oben.
+
+### Bleibt so
+Alles, was in Runde 1 dort steht.
+
+**Danach:** nichts geändert.
+
+## Station 3, Runde 1
+Geprüft: Vorschau 5:20.2 bis 7:13.9, erst ohne Ton, dann gegen MOTIVE.md, dann gegen die Referenzbilder.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8 |
+| Stil | 7 |
+| Eigene Motive | 8 |
+| Bewegung und Kamera | 7 |
+| Übergänge | 6,5 |
+| Abwechslung | 7 |
+| **Gesamt** | **7** |
+
+### Die fünf schwächsten Szenen
+1. **3.09 → 3.10 · 5:55.7:** Das ganze Bild wird pflaumenfarben, der junge Mann wird papierdünn gestaucht.
+2. **3.05 → 3.06 · 5:38.1:** Die fünf stehen ohne Köpfe im Kreis.
+3. **3.24 · 6:41:** Rote und grüne Mäntel.
+4. **3.27 · 6:59:** CRIME WENT UP steht nur eine halbe Sekunde.
+5. **3.28 · 7:05:** WAIT A MOMENT liegt über den Beinen, die Kreide schwebt neben der Hand.
+
+### Muss
+| | Stelle | Status |
+|---|---|---|
+| 1 | 3.05 → 3.06: Leute ohne Köpfe (5:37.7 bis 5:39.0) | behoben: erst der Kreis, dann stehen die fünf auf, du gehst von rechts hinein |
+| 2 | 3.08 → 3.09: der Mann ist doppelt (5:50.8 bis 5:51.9) | behoben |
+| 3 | 3.09 → 3.10: einfarbiges Bild, gestauchter Mann (5:55.2 bis 5:56.4) | behoben: neue Verwandlung um eine Hausecke |
+| 4 | 3.03 → 3.04: Marmor füllt das Bild, Text zu kurz (5:31.6 bis 5:32.8) | behoben: die Stufe zieht durch, darüber alt, darunter neu |
+| 5 | 3.24: rote und grüne Mäntel (6:41 bis 6:46), dazu die Gießende (5:32 bis 5:38) | behoben: Pflaume und Schiefer |
+| 6 | 3.06: deine Hand auf ihrer Brust (5:39 bis 5:41) | behoben: du bleibst davor stehen, offene Hand |
+| 7 | 3.08 HELP verdeckt, Schilder überlappen (5:45 bis 5:51); 3.10 Daumen auf HELP, langer Arm der Nachbarin (5:56 bis 6:02) | behoben: die drei gehen weiter auseinander, die Hände halten die Mappe außen, die Nachbarin hebt die offene Hand |
+| 8 | 3.27: Satz zu kurz lesbar (6:58 bis 7:00.8) | behoben: Text früher, Verwandlung später, jetzt rund 1,3 s |
+| 9 | 3.28 → 3.29: Kreide schwebt (7:05.8 bis 7:07) | behoben: sie hängt an der Fingerspitze |
+| 10 | 3.28 WAIT A MOMENT über den Beinen, KI-Namen blass (7:01 bis 7:13.9) | behoben: Text in den Himmel, dunkle Namensschilder. Rostroter Ärmel vorn ist jetzt indigo |
+| 11 | 3.03: <1% zu blass, harte Kante am Schattenkeil (5:27 bis 5:32) | behoben |
+| 12 | 3.09: der Schatten bei BE SHOT kippt mit erhobenen Armen (5:53 bis 5:55.5) | behoben: er steht und verblasst |
+| 13 | 3.17 → 3.18: der Clip mit einem echten Menschen wird zusammengedrückt (6:17.7 bis 6:18.9) | behoben: das Bild geht aus, erst dann fällt der Rahmen |
+| 14 | Station zu hell und zu ruhig (Prüfer: 104 und 0,48) | behoben, soweit messbar: eigene Messung vorher 106, jetzt etwa 91. Mehr Fahrt, wanderndes Licht |
+
+### Kann (offen)
+Dunkle Ovale bei 5:25.4 lesen sich als Flecken · Pfeil in 3.24 ist entbehrlich · fünf von zehn Westen ist eher die Hälfte als fast die Hälfte · <1% liegt schräg und bleibt das leiseste Wort im Bild · KI-Tücher in 3.29 klein.
+
+### Bleibt so
+Wolke über dem Viertel · Platz OAKLAND · Straße mit Sofa und Blasen · Plan-Blatt und echte Schuhe · Handschellen · offener Ring · Schnur und Schwelle · Raum von oben · Marmorstufen als Balken · Küstenlinie · Telefon-Welle · eingefrorene Faust · drei Schiefertafeln.
+
+**Danach:** kein Muss offen. Ehrlich geschätzt 7,5 bis 8. Es bleibt viel Orange am Stück. Die Verwandlungen brauchen in 1080p 260 bis 310 ms je Bild, `pruefen.mjs` ist nach den Änderungen nicht gelaufen. Die Note muss jemand anderer geben.
+
+## Station 4, Runde 1
+Geprüft: Vorschau 7:13.9 bis 9:07, erst ohne Ton, dann gegen MOTIVE.md, dann gegen die Referenzbilder.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil | 8 |
+| Eigene Motive | 8 |
+| Bewegung und Kamera | 7 |
+| Übergänge | 6 |
+| Abwechslung | 8 |
+| **Gesamt** | **7** |
+
+### Die fünf schwächsten Szenen
+1. **4.10 → 4.11 und 4.12 → 4.13 · 7:43.8, 7:49.6:** Du bist durchsichtig, riesig und doppelt.
+2. **4.03 → 4.04 · 7:26.6:** Doppelbild, dann ist alles goldener Stoff.
+3. **4.27 · 8:32:** Fremde Hand in orangem Ärmel.
+4. **4.28, 4.29 · 8:36:** Eine Tafel mit Text, die fast steht.
+5. **4.09 · 7:39:** Der Knoten liest sich als gelbe Klumpen.
+
+### Muss
+| | Stelle | Status |
+|---|---|---|
+| 1 | 4.02 → 4.03: Doppelbild (7:21.6 bis 7:22.8) | behoben: der Himmel geht als Band an der Schnittkante auf |
+| 2 | 4.03 → 4.04: Doppelbild und einfarbiges Tuch (7:25.8 bis 7:27.1) | behoben: das Tuch weht als Bahn durchs Bild |
+| 3 | 4.10 → 4.11: Doppelbild, durchsichtiges Du (7:43.3 bis 7:44.5) | behoben |
+| 4 | 4.12 → 4.13: durchsichtiges Du (7:49.1 bis 7:50.3) | behoben: du drehst dich um und bleibst da. In 4.13 kommst du deshalb nicht mehr von links herein |
+| 5 | 4.14 → 4.15: Doppelbild (7:56.6 bis 7:57.7) | behoben |
+| 6 | 4.21 → 4.22: zehn Frauen scheinen durch (8:15.1 bis 8:16.3) | behoben: der Bordstein ist die Kante |
+| 7 | 4.23 → 4.24: Schloss über Haus (8:22.3 bis 8:23.3) | behoben: rund um den Schlüssel |
+| 8 | 4.26 → 4.27: Straße über Türen (8:30.3 bis 8:31.4) | behoben: Schneewehe |
+| 9 | 4.29 → 4.30: Überblendung samt Figur (8:41.7 bis 8:42.8) | behoben |
+| 10 | 4.27: oranger Ärmel (8:31 bis 8:35.5) | behoben: schiefergrau |
+| 11 | 4.23: der Mann mit dem Schlüssel hatte per Zufall dunkle Haut (8:19 bis 8:25) | behoben: hell, unauffällig |
+| 12 | 4.18 steht zu kurz (8:03.2 bis 8:06) | behoben: die Fahrt beginnt 0,3 s später |
+| 13 | 4.30: die Klinke mit Knoten kann aus der Nähe anatomisch wirken (8:45 bis 8:47) | behoben in `klinke()` in `lib/f131_teile.mjs`, nur innen: Türschild mit Schlüsselloch, eckiger Griff mit abgewinkeltem Ende. Maße und Aufruf gleich, die Naht zu 5.01 passt. Gilt für alle Türen im Film |
+| 14 | Etwas zu hell und zu ruhig (Prüfer: 94 und 0,71) | behoben, soweit messbar: eigene Messung jetzt etwa 83, größere Fahrten, wanderndes Licht |
+
+### Kann (offen)
+Knoten in 4.09 · gebückte Figur in 4.12 · Zettel steht vor dem Wort (7:42) · Pixelstufen an den Buchstaben (8:06) · Tafel 4.28 bleibt ruhig · Zaunpfähle fliegen in 4.21 → 4.22 kurz wirr durcheinander.
+
+### Bleibt so
+Fingerschrift im Staub · Papierberg · LESS CRIME auf der Schnittkante · Straße im Schuhkarton · ND CRIME · Balkentafel · Blase und Tür in 4.18 · home. als Kulisse · DANGER endet an der Tür · zehn Frauen · Haus als Festung · Schloss mit zwölf Riegeln · Kuverts im Schnee · Tür mit Tuch.
+
+**Danach:** kein Muss offen. Station 5 sollte ihre Stellen mit der Klinke (5.01 und 5.25) kurz ansehen. Ehrlich geschätzt knapp 8. Teuerste Stelle ist 7:26 mit rund 520 ms je Bild in 1080p, 4.02 → 4.03 und 4.10 → 4.11 brauchen rund 375 ms. `pruefen.mjs` ist nach den Änderungen nicht gelaufen. Die Note muss jemand anderer geben.

@@ -1,6 +1,6 @@
 // Station 4, Drei Tafeln, 4.01 bis 4.30. Bilder: docs/shots.md, Verwandlungen: Übergangskarte in docs/MOTION.md, Dinge: lib/s4_teile.mjs
 import {
-  art, at, bk, blob, canvas, c3i, c3o, castShadow, circlePts, clamp, flatLook, form, H, halo, kf, lin, memo, mix, mixHex, morph, orb, osc, P, personF, personS, personT, plate, prng, q4, resample, rgba, s2, scaled, sh, spline, spoken, spring, stage, STRIDE, type, W, widthOf, words, xo,
+  art, at, bk, blob, canvas, c3i, c3o, castShadow, circlePts, clamp, dress, flatLook, form, H, halo, kf, lin, memo, mix, mixHex, morph, orb, osc, P, personF, personS, personT, plate, prng, q4, resample, rgba, s2, scaled, sh, spline, spoken, spring, stage, STRIDE, type, W, widthOf, words, xo,
 } from '../../../../bausatz/index.mjs';
 import { aim, hand, POSE } from '../../../../bausatz/hands.mjs';
 import { blase, bodenbild, crowd, haus, haustuer, kamera, ki, klinke, kreide, laterne, personOben, schattenOben, strassenzug, strich, tuch, WHO, zettel, zipfel } from '../lib/f131_teile.mjs';
@@ -53,6 +53,15 @@ const legtWeit = (ctx, picture, [ax, ay], [bx, by], k = 1, a = 1) => {
   ctx.drawImage(picture, 0, 0, W, H);
   ctx.restore();
 };
+/** Das neue Bild geht als waagrechtes Band von einer Linie aus auf, nach oben und unten. Eine wandernde Kante statt einer Überblendung: nie scheint etwas durch */
+const bandAuf = (ctx, y, a, farbe, draw) => {
+  if (a <= 0) return;
+  innen(ctx, rect(-40, y - a, W + 80, 2 * a), draw);
+  for (const v of [-1, 1]) { const ky = y + v * a; if (ky > -20 && ky < H + 20) box(ctx, -40, ky - 4, W + 80, 8, farbe); }
+};
+/** Abendliche Vignette mit wanderndem Licht über den helleren Bildern (a = 0…1) */
+const dunst = () => memo('s4 dunst', () => { const [pic, c] = canvas(W / 4, H / 4); const g = c.createRadialGradient(W / 8, H / 9, 50, W / 8, H / 8, 320); g.addColorStop(0, '#f8f4f0'); g.addColorStop(0.45, '#d9d4dc'); g.addColorStop(1, '#7c789a'); c.fillStyle = g; c.fillRect(0, 0, W, H); return pic; });
+const gedimmt = (draw, a = 1) => (ctx, t, s) => { draw(ctx, t, s); ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha *= a; ctx.drawImage(dunst(), -170 + 170 * Math.sin(t * 0.42), -30 + 30 * Math.cos(t * 0.31), W + 340, H + 60); ctx.restore(); };
 const du = { look: WHO.du.look, hair: WHO.du.hair };
 const schritt = (x, h) => x / (STRIDE * h);
 const KIS = ['claude', 'chatgpt', 'gemini'];
@@ -202,7 +211,11 @@ function h403(ctx, t, s) {
   gestrichelt(ctx, linie, rgba('#0c2a34', 0.8), 6, { u: w, strich: 30, luecke: 22 });
   const list = spoken(s.T, 'less', 'crime', s.a).map((one) => ({ ...one, w: one.w.replace(',', '').toUpperCase() }));
   words(ctx, t, list, 905, 452, { size: 150, align: 'center', color: '#12303a' });
-  // Leute gehen auf der Kante spazieren
+  if (traeger !== 'leute') leute403(ctx, t, s);
+  if (traeger !== 'kamera') kamera(ctx, KAM3.x, KAM3.y + 2 * Math.sin(t * 0.7), KAM3.size, { yaw: -52, pitch: 15, von: 10, tuch: 1, wind: 0.7, warm: 0.7, halter: { art: 'mast', nach: [330, 330] }, t });
+}
+/** Leute gehen auf der Kante spazieren */
+function leute403(ctx, t, s) {
   const leute = [[-60, 1, 208, 6], [250, 1, 196, 2], [388, 1, 206, 9], [1110, -1, 200, 4], [1244, -1, 212, 7]];
   leute.forEach(([x0, way, h, who], i) => {
     const x = x0 + way * 46 * (t - s.a);
@@ -211,17 +224,17 @@ function h403(ctx, t, s) {
     personS(ctx, x, y, h, { ...crowd(who), flip: way < 0, ph: schritt(46 * (t - s.a), h), amp: 0.9, t: t + i, l: x < 930 ? (way > 0 ? 0.15 : 1) : (way > 0 ? 1 : 0.15), r: x < 930 ? (way > 0 ? 1 : 0.15) : (way > 0 ? 0.15 : 1) });
   });
   { const x = 760 + 30 * (t - s.a); personS(ctx, x, ORT3[1] + 8, 214, { ...du, ph: schritt(30 * (t - s.a), 214), amp: 0.8, t, l: 0.2, r: 0.9, nod: 0.5 }); }
-  if (traeger !== 'kamera') kamera(ctx, KAM3.x, KAM3.y + 2 * Math.sin(t * 0.7), KAM3.size, { yaw: -52, pitch: 15, von: 10, tuch: 1, wind: 0.7, warm: 0.7, halter: { art: 'mast', nach: [330, 330] }, t });
 }
 // 4.02 ⇒ 4.03: die Kamera steigt auf die Schnittkante, dieselben Lagen bleiben an ihrem Platz
-const nach403 = wird(null, (ctx, u, A, B) => {
+const nach403 = wird('leute', (ctx, u, A, B, t, s) => {
   const e = q4(u);
   const k = Math.exp(mix(0, Math.log(K3), e));
   const [x, y] = [mix(BLICK3[0], ORT3[0], (k - 1) / (K3 - 1)), mix(BLICK3[1], ORT3[1], (k - 1) / (K3 - 1))];
   if (A) legt(ctx, A, BLICK3, [x, y], k);
-  if (B) legt(ctx, B, ORT3, [x, y], k / K3, s2(lin(0.3, 0.72, u)));
-  if (A && k / K3 < 1 && u > 0.3) legt(ctx, A, BLICK3, [x, y], k, 1 - s2(lin(0.3, 0.72, u)));
-}, { lead: 0.45, dur: 1.2, abB: 0.29, bisA: 0.73 });
+  if (B) bandAuf(ctx, y, 1100 * c3i(lin(0.36, 0.92, u)), '#ffe3a0', (c) => legtWeit(c, B, ORT3, [x, y], k / K3)); // der Himmel geht an der Schnittkante auf
+  const da = s2(lin(0.55, 0.96, u)); // die Leute steigen erst auf die Kante, wenn der Himmel offen ist: nie steht jemand ohne Kopf da
+  if (da > 0) innen(ctx, rect(-40, -40, W + 80, y + 10 + 40 + 120 * s2(lin(0.8, 1, da))), (c) => { c.translate(x, y); c.scale(k / K3, k / K3); c.translate(-ORT3[0], -ORT3[1] + 240 * (1 - da)); leute403(c, t, s); });
+}, { lead: 0.45, dur: 1.2, abB: 0.34, bisA: 0.93 });
 
 // ══ 4.04 · die Werkstatt: ein langer Tisch aus Licht, Pläne, Leute mit goldenen Stiften ══
 const RAUM = stage({ x: 0, h: 1.95, d: 5, yh: 372, f: 1120 });
@@ -355,27 +368,15 @@ function du404(ctx, t, s, a = 1) {
   if (traeger !== 'du') personS(ctx, x, y, h, { ...du, flip: true, sit: 1, arms: 'desk', bow: (0.2 + 0.05 * s2(lin(versucht - 0.3, versucht, t))) * (1 - richtet(t, s)), t, l: 0.12, r: 1, front: 1, nod: -0.7 * (1 - richtet(t, s)) });
 }
 // 4.03 ⇒ 4.04: hinein in das Tuch, bis es das Bild füllt. Der Stoff strafft sich und ist die leuchtende Tischplatte
-const nach404 = wird('tisch', (ctx, u, A, B, t) => {
-  const mitte = [KAM3.x - 150, KAM3.y + 24];
-  const e = lin(0, 0.5, u) ** 2;
-  const k = Math.exp(mix(0, Math.log(9), e));
-  const v = s2(lin(0.46, 0.96, u));
-  if (u < 0.5) legt(ctx, A, mitte, [mix(mitte[0], 960, s2(lin(0, 0.4, u))), mix(mitte[1], 540, s2(lin(0, 0.4, u)))], k);
-  if (u >= 0.42) legt(ctx, B, [0, 0], [0, 0], 1, s2(lin(0.44, 0.5, u)));
-  const voll = [[-260, 1300], [-200, -160], [2120, -160], [2180, 1300]];
-  const auf = s2(lin(0.36, 0.46, u));
-  if (auf > 0 && u < 0.999) {
-    const q = morph(voll, TISCH, v);
-    const faltig = 1 - s2(lin(0.5, 0.8, u));
-    blass(ctx, auf, (c) => {
-      innen(c, q, (z) => { tischplatte(z, q); if (faltig > 0) blass(z, faltig, (y) => tuch(y, 'flaeche', { x: 960, y: 540, winkel: 28, t })); });
-    });
-    // die Papierbahnen rollen sich auf der Platte aus
-    const roll = s2(lin(0.66, 1, u));
-    if (roll > 0) blass(ctx, roll, (c) => innen(c, q, (z) => { for (const [x, n] of [[-0.72, 0], [0, 1], [0.72, 2]]) bodenbild(z, PLATTE, bahn(n), [x - 0.3, x + 0.3], [-3.7, mix(-3.4, 2.9, roll)], { fein: 3, a: 0.96 }); }));
-    if (v > 0.55) legt(ctx, B, [0, 0], [0, 0], 1, s2(lin(0.86, 1, u)));
-  }
-}, { lead: 0.55, dur: 1.25, an: 0.05, aus: 0.05, bisA: 0.5, abB: 0.42 });
+const nach404 = wird(null, (ctx, u, A, B, t) => {
+  const e = s2(u); const x = mix(W + 60, -TUCH4 - 80, e); // linke Kante des Tuchs: links noch der Himmel, rechts schon die Werkstatt
+  if (A) legt(ctx, A, [KAM3.x, KAM3.y], [KAM3.x, KAM3.y], 1 + 0.18 * e);
+  const saum = (px, v) => Array.from({ length: 13 }, (_, i) => [px + 34 * Math.sin(i * 0.9 + t * 5 + v) + 90 * Math.sin((i / 12) * Math.PI), -40 + ((H + 80) * i) / 12]);
+  const [l, re] = [saum(x, 0), saum(x + TUCH4, 1.4)];
+  if (B) innen(ctx, [...re, [W + 400, H + 40], [W + 400, -40]], (c) => legt(c, B, [960, 540], [960 + 0.12 * Math.max(0, x + TUCH4), 540], 1.14 - 0.14 * e));
+  innen(ctx, [...l, ...re.toReversed()], (c) => { c.drawImage(art('s4 404 tuch', TUCH4 + 320, H + 80, (q) => { q.translate(160, 40); tuch(q, 'flaeche', { x: 960, y: 540, winkel: 28, t: 446 }); }), x - 160, -40); c.translate(x, 0); form(c, rect(TUCH4 - 200, -40, 330, H + 80), null, sh(TUCH4 + 90, 0, TUCH4 - 160, 0, '#7a4a1c', 0.8)); });
+}, { lead: 0.55, dur: 1.25, an: 0.05, aus: 0.05, bisA: 0.72, abB: 0.3 });
+const TUCH4 = 760;
 
 // ══ 4.06, 4.07 · du rückst zur Seite, neben dir ist Platz ══
 /** Der Ort im Plan, groß: x, y, w, h. Dasselbe Bild wie an der Wand in 4.04 */
@@ -695,10 +696,11 @@ const nach411 = wird('zettel', (ctx, u, A, B) => {
   const e = q4(u);
   const k = Math.exp(mix(0, Math.log(130 / 900), e));
   const [x, y] = [mix(960, 1150, e), mix(372, 660, e)];
-  legtWeit(ctx, A, [960, 372], [x, y], Math.max(k, 0.3), 1);
-  const auf = s2(lin(0.12, 0.42, u));
-  const kb = Math.exp(mix(Math.log(3.4), 0, e));
-  legt(ctx, B, [1150, 660], [x, y], kb, auf);
+  legtWeit(ctx, B, [1150, 660], [x, y], Math.exp(mix(Math.log(3.4), 0, e)));
+  // die alte Wand wird um den Zettel herum kleiner und verschwindet hinter ihm
+  const weg = s2(lin(0.45, 0.95, u));
+  const [l, o, re, un] = [mix(990, 440, weg), mix(400, 150, weg), mix(990, 440, weg), mix(740, 200, weg)].map((v) => v * k);
+  if (u < 0.97) { innen(ctx, rect(x - l, y - o, l + re, o + un), (c) => legt(c, A, [960, 372], [x, y], k)); ctx.save(); ctx.strokeStyle = HOLZ4.grund; ctx.lineWidth = 26 * k + 4; ctx.strokeRect(x - l, y - o, l + re, o + un); ctx.restore(); }
   zettelAn(ctx, x, y, 900 * k, 1, mix(-2, 5, e));
 }, { lead: 0.5, dur: 1.15, an: 0.05, aus: 0.06 });
 
@@ -715,7 +717,7 @@ const balken = (ctx, k, x, y, w, h, a, seed = 1) => { const p = kreidebalken(TIN
 const STAUB13 = [[130, 598, 1790, 590, 54], [160, 700, 1760, 694, 48], [700, 648, 1500, 640, 40]];
 const wege13 = (t, s) => {
   const [a, hin, um, zur, da] = [s.a - 0.2, s.w('side by side') + 0.75, s.w('one line') - 0.35, s.w('one line') + 0.35, s.r('4.14') - 0.15];
-  return kf(t, [[a + 0.5, -90], [hin + 0.45, 1130, (x) => x], [um, 1180, s2], [zur, 1150, s2], [da, 800, s2]]);
+  return kf(t, [[a + 0.5, DU11.x], [hin + 0.45, 1130, (x) => x], [um, 1180, s2], [zur, 1150, s2], [da, 800, s2]]);
 };
 function h413(ctx, t, s) { // s = 4.13, trägt 4.14
   standbild(ctx, 's4 413 ort', (c) => {
@@ -745,7 +747,8 @@ function h413(ctx, t, s) { // s = 4.13, trägt 4.14
   const links = t > s.w('one line') - 0.1;
   const dreht = s2(lin(s.r('4.14') - 0.2, s.r('4.14') + 0.35, t));
   const strecke = !links ? x + 90 : 1270 + 1180 - x;
-  wurf(ctx, x, 1016, 400, [(x - 960) * 0.3, 60], (c) => personS(c, 0, 0, 1000, { look: flatLook('#0b0f12'), flip: links, ph: schritt(strecke, 400), amp: clamp(Math.abs(v) / 260) }), 0.6);
+  if (traeger !== 'tafeln' && traeger !== 'du') wurf(ctx, x, 1016, 400, [(x - 960) * 0.3, 60], (c) => personS(c, 0, 0, 1000, { look: flatLook('#0b0f12'), flip: links, ph: schritt(strecke, 400), amp: clamp(Math.abs(v) / 260) }), 0.6);
+  if (traeger === 'tafeln' || traeger === 'du') return;
   if (dreht <= 0) personS(ctx, x, 1016, 400, { ...du, t, flip: links, ph: schritt(strecke, 400), amp: clamp(Math.abs(v) / 260), nod: 0.5, l: 0.7, r: 0.7, shade: 0.6 });
   else personT(ctx, x, 1016, 400, { ...du, t, u: dreht, side: links ? -1 : 1, back: 1, nod: 0.6, l: 0.7, r: 0.7, shade: 0.6 });
 }
@@ -754,17 +757,21 @@ const nach413 = wird('tafeln', (ctx, u, A, B, t, s) => {
   const e = q4(lin(0, 0.86, u));
   legt(ctx, A, [0, 0], [0, 0], 1);
   const auf = s2(lin(0.42, 0.8, u));
-  blass(ctx, 1 - s2(lin(0.1, 0.38, u)), (c) => du411(c, t, s));
   if (auf > 0) legt(ctx, B, [0, 0], [0, 0], 1, auf);
   const da = 1 - s2(lin(0.72, 0.98, u));
   if (da > 0) [0, 2, 1].forEach((k) => {
     const [x, y, w, h] = TAFELN[k];
     const ek = q4(clamp(lin(0.02 + 0.06 * (k === 1 ? 0 : 1), 0.86, u)));
     const q = [mix(x, BR.x, ek), mix(y, BR.y, ek), mix(w, BR.w, ek), mix(h, BR.h, ek)];
-    ctx.save(); ctx.globalAlpha *= da * (k === 1 ? 1 : mix(1, 0.72, e)); ctx.drawImage(kleineTafel(k), 40, 34, 520, 300, ...q);
+    ctx.save(); ctx.globalAlpha *= da; ctx.drawImage(kleineTafel(k), 40, 34, 520, 300, ...q);
     ctx.strokeStyle = HOLZ4.grund; ctx.lineWidth = mix(18, 24, ek); ctx.strokeRect(...q); ctx.restore();
   });
-}, { lead: 0.5, dur: 1.15, an: 0.05, aus: 0.06 });
+  // du bleibst da: das E fällt dir aus den Händen, du drehst dich um und gehst zur großen Tafel
+  const v = s2(lin(0.05, 0.9, u)); const [py, h] = [mix(DU11.y, 1016, v), mix(DU11.h, 400, v)]; const dreh = lin(0.05, 0.95, u);
+  buchstabeE(ctx, 668 - 60 * u, 632 + 1500 * lin(0, 0.7, u) ** 2, 214, -0.1 - 1.4 * u);
+  wurf(ctx, DU11.x, py, h, [(DU11.x - 960) * 0.33, 64], (c) => personF(c, 0, 0, 1000, { look: flatLook('#0b0f12') }), 0.6);
+  personT(ctx, DU11.x, py, h, { ...du, t, u: dreh < 0.5 ? s2(dreh * 2) : s2(2 - dreh * 2), side: dreh < 0.5 ? -1 : 1, l: 0.6, r: 0.8, shade: 0.6 });
+}, { lead: 0.5, dur: 1.15, an: 0.1, aus: 0.08 });
 
 // ══ 4.15 bis 4.17 · ganz nah: zwei Balken, die fast nicht kürzer wurden ══
 const NAH = { x0: 104, breit: 1670, zeilen: [[272, 236], [672, 636]], dick: 148 };
@@ -821,15 +828,17 @@ function h415(ctx, t, s) { // s = 4.15, trägt bis 4.17
   }
 }
 // 4.14 ⇒ 4.15: hinein in die Zeile, die noch unter dem Staub liegt
-const nach415 = wird(null, (ctx, u, A, B) => {
+const nach415 = wird('du', (ctx, u, A, B, t, s) => {
   const e = q4(u);
   const K = NAH.breit / BR.breit;
   const [pa, pb] = [[HEUTE, zeileY(4)], [NAH.x0 + NAH.breit, 346]];
   const k = Math.exp(mix(0, Math.log(K), e));
   const [x, y] = [mix(pa[0], pb[0], e), mix(pa[1], pb[1], e)];
   legt(ctx, A, pa, [x, y], k);
-  legt(ctx, B, pb, [x, y], k / K, s2(lin(0.25, 0.75, u)));
-}, { lead: 0.42, dur: 0.95 });
+  bandAuf(ctx, y, 1080 * c3i(lin(0.15, 0.9, u)), rgba(KREIDE, 0.85), (c) => legtWeit(c, B, pb, [x, y], k / K)); // der Staub geht an der Zeile auf
+  const dx = wege13(t, s); // du stehst vor der Tafel und bleibst unter uns zurück, ganz, nicht zerschnitten
+  if (u < 0.75) personT(ctx, x + (dx - pa[0]) * k, y + (1016 - pa[1]) * k + 900 * c3i(lin(0.02, 0.75, u)), 400 * k, { ...du, t, u: 1, side: -1, back: 1, nod: 0.6, l: 0.7, r: 0.7, shade: 0.6 });
+}, { lead: 0.42, dur: 1.05 });
 
 // ══ 4.18 · dieselbe Straße, aber das Haus steht vorn, und sein Oberlicht ist dunkel ══
 const GASSE18 = stage({ x: 0, h: 0.95, d: 6, yh: 792, f: 900, cx: 400 });
@@ -968,7 +977,7 @@ function homeInBlase(ctx) {
   return [BLASE18.x + (left + w / 2) * m, BLASE18.y + (0.5 * px * 1.2 + px * 0.35) * m, w * m];
 }
 // 4.18 ⇒ 4.19: hinein in die Sprechblase, bis das eine Wort home. allein dasteht
-const nach419 = wird(null, (ctx, u, A, B) => {
+const zoom419 = wird(null, (ctx, u, A, B) => {
   const [hx, hy, hw] = homeInBlase(ctx);
   const [zx, zy, zk] = gang(0)(0, 0, 22);
   const K = (FW().whole * zk) / hw;
@@ -981,7 +990,8 @@ const nach419 = wird(null, (ctx, u, A, B) => {
   if (a > 0) { // die Blase läuft rund um das Wort aus, bis alles ihr Gold ist
     blass(ctx, a, (c) => { gold19(c); sicht(c, [zx, zy], [x, y], k / K, (z) => fassade(z, gang(0), 0, { dick: 44 })); });
   }
-}, { lead: 0, dur: 1.1, an: 0.05, aus: 0.05, bisA: 0.63, abB: 0.94 });
+}, { lead: 0, dur: 1.4, an: 0.05, aus: 0.05, bisA: 0.63, abB: 0.94 });
+const nach419 = { ...zoom419, fn: (ctx, u, ...rest) => zoom419.fn(ctx, lin(0.21, 1, u), ...rest) }; // 0,3 s stehen lassen: der ganze Satz will gelesen sein
 
 // ══ 4.20 · die Karte des Heimwegs: DANGER hört genau an der Tür auf ══
 const TUER20 = 1322;
@@ -1196,17 +1206,17 @@ function h422(ctx, t, s) {
     }
   });
 }
-const MANN = { look: crowd(9).look, hair: 'short' };
+const MANN = { look: dress(['#4a5878', '#cfdcff', '#222b48'], 'light', { hair: '#6a5648' }), hair: 'short' }; // Täter nie über crowd(): hell, unauffällig, irgendwer
 // 4.21 ⇒ 4.22: die zehn Schatten richten sich auf und sind Zaunpfähle
 const nach422 = wird('schrift', (ctx, u, A, B) => {
   const e = q4(lin(0, 0.85, u));
   if (A) legt(ctx, A, [0, 0], [0, -220 * e], 1);
-  const auf = s2(lin(0.26, 0.46, u));
+  const kante = mix(H + 30, -30, s2(lin(0.14, 0.8, u))); // der Bordstein steigt durchs Bild, darunter liegt schon das neue
   // B rückt von einem Zaunstück zurück
   const k = Math.exp(mix(Math.log(2.9), 0, e));
   const S = ([a, b]) => [960 + (a - 960) * K22, 520 + (b - 560) * K22];
   const [zx, zy] = S(iso(3.5, 7.05, 0.4));
-  if (auf > 0) legt(ctx, B, [zx, zy], [mix(960, zx, e), mix(600, zy, e)], k, auf);
+  if (B && kante < H) { innen(ctx, rect(-40, kante, W + 80, H + 80), (c) => legtWeit(c, B, [zx, zy], [mix(960, zx, e), mix(600, zy, e)], k)); box(ctx, -40, kante - 16, W + 80, 18, '#8c6a78'); box(ctx, -40, kante + 2, W + 80, 9, '#0b1036'); }
   const da = s2(lin(0.0, 0.14, u)) * (1 - s2(lin(0.68, 0.94, u)));
   if (da > 0) blass(ctx, da, (c) => FRAUEN.forEach(({ x, y }, i) => {
     const w = q4(lin(0.02 + 0.03 * (i % 3), 0.7 + 0.03 * (i % 3), u));
@@ -1218,7 +1228,7 @@ const nach422 = wird('schrift', (ctx, u, A, B) => {
     strich(c, [f, [ex, ey]], '#241246', mix(58, 0.12 * ISO.c * k * K22, w));
     if (w > 0.4) blass(c, s2(lin(0.4, 1, w)), (q) => strich(q, [f, [ex, ey]], '#6f86d6', 0.1 * ISO.c * k * K22));
   }));
-}, { lead: 0.42, dur: 1.15, an: 0.16, bisA: 0.47, abB: 0.25 });
+}, { lead: 0.42, dur: 1.15, an: 0.16, bisA: 0.81, abB: 0.13 });
 
 // ══ 4.24, 4.25 · das prächtige Schloss im Schnitt ══
 const RIEGEL = Array.from({ length: 12 }, (_, i) => 118 + i * 63);
@@ -1286,13 +1296,14 @@ const schluessel24 = (ctx, drin, dreh) => { const x = mix(-760, KEY24.x, drin); 
 const nach424 = wird('schluessel', (ctx, u, A, B) => {
   const e = q4(lin(0, 0.9, u));
   legt(ctx, A, [1080, 420], [mix(1080, 960, e), mix(420, 470, e)], mix(1, 2.2, e));
-  const auf = s2(lin(0.3, 0.68, u));
-  if (auf > 0) legt(ctx, B, [LOCH24[0], LOCH24[1]], LOCH24, mix(1.3, 1, e), auf);
   const h = 1.8 * ISO.c * 2.75;
   const [kx, ky] = [1010 + 0.24 * h, 560 + 0.95 * 66 * 2.75 - 1.004 * h];
   const l = mix(0.36 * h, KEY24.l, e);
   const kA = mix(1, 2.2, e); const ab = q4(lin(0.12, 0.9, u)); // zuerst noch in seiner Hand
-  schluessel(ctx, mix(mix(1080, 960, e) + (kx - 1080) * kA, KEY24.x - 60, ab), mix(mix(420, 470, e) + (ky - 420) * kA, LOCH24[1], ab), l, { winkel: mix(-90, 0, e) });
+  const [sx, sy] = [mix(mix(1080, 960, e) + (kx - 1080) * kA, KEY24.x - 60, ab), mix(mix(420, 470, e) + (ky - 420) * kA, LOCH24[1], ab)];
+  const rund = 2100 * c3i(lin(0.16, 0.92, u)) + 60 * s2(lin(0.08, 0.2, u)); // rund um den Schlüssel geht das Schloss auf
+  if (rund > 1) { innen(ctx, circlePts(sx, sy, rund, 90), (c) => legtWeit(c, B, LOCH24, [mix(sx, LOCH24[0], s2(lin(0.3, 1, u))), mix(sy, LOCH24[1], s2(lin(0.3, 1, u)))], mix(1.3, 1, e))); ctx.save(); ctx.strokeStyle = MESS.grund; ctx.lineWidth = 16; ctx.beginPath(); ctx.arc(sx, sy, rund, 0, 7); ctx.stroke(); ctx.restore(); }
+  schluessel(ctx, sx, sy, l, { winkel: mix(-90, 0, e) });
 }, { lead: 0.4, dur: 1.0, an: 0.05, aus: 0.08 });
 
 // ══ 4.26 · die Straße von oben, am helllichten Tag, und ein Haus ist nur ein weißer Fleck ══
@@ -1305,7 +1316,7 @@ function h426(ctx, t, s) {
     form(c, rect(-40, 396, W + 80, 282), '#d9d4cf', sh(300, 390, 300, 520, '#fffaea', 0.7));
     form(c, rect(-40, 446, W + 80, 182), '#7d86aa', sh(300, 440, 1700, 620, '#b9bdd0', 0.7));
     for (let x = 0; x < W; x += 170) box(c, x, 534, 96, 7, 'rgba(255,250,236,.75)');
-    const F = [['#e2a58a', '#b0685e', '#7c4455'], ['#a9b8e6', '#6a7cbc', '#46568e'], ['#c9a9cc', '#8f6c9c', '#5f4676']];
+    const F = [['#e3c48e', '#b48f5c', '#7c6248'], ['#a9b8e6', '#6a7cbc', '#46568e'], ['#c9a9cc', '#8f6c9c', '#5f4676']];
     for (const [x, y, w, h, nr, f] of HAEUSER26) {
       const [a, b, d] = F[f];
       form(c, rect(x + 34, y + 30, w, h), 'rgba(42,44,92,.38)');
@@ -1349,6 +1360,7 @@ const nach426 = wird('riegel', (ctx, u, A, B) => {
 // ══ 4.27 · vier Türen, vier Kuverts, es schneit ══
 const TUEREN27 = [232, 700, 1168, 1636];
 const HEB27 = 3;
+const ARM27 = dress(['#56627e', '#dfe6ff', '#28304e'], 'tan'); // irgendjemand: Orange gehört nur ihr auf dem Heimweg
 function h427(ctx, t, s) {
   standbild(ctx, 's4 427 ort', (c) => {
     flaeche(c, '427 wand', -40, -40, W + 80, 780, (x, y) => 0.2 + 0.4 * fall(x, y, 1500, 420, 760, 1) + 0.1 * (y / 700), [[0, '#0f1b4e'], [0.4, '#25397f'], [0.7, '#5166ac'], [1, '#93a6d8']]);
@@ -1378,7 +1390,7 @@ function h427(ctx, t, s) {
     if (hoch > 0) halo(ctx, kx, ky, 330, '#ffdf9a', 0.7 * s2(lin(0, 0.3, hoch)) * (1 - 0.3 * hoch));
     kuvert(ctx, kx, ky, mix(212, 300, hoch), { flach: mix(0.42, 0.95, s2(lin(0, 0.4, hoch))), rot: mix(0.06, -0.14, hoch) });
     if (an > 0) {
-      const o = { look: WHO.home.look, side: 'right', pose: POSE.pinch, yaw: 40, pitch: 0, roll: -50, l: 0.9, r: 0.2, top: 0.8, shade: 0.7 };
+      const o = { look: ARM27, side: 'right', pose: POSE.pinch, yaw: 40, pitch: 0, roll: -50, l: 0.9, r: 0.2, top: 0.8, shade: 0.7 };
       const size = 380;
       const picture = art('s4 hand427', 900, 1500, (c) => { const p = aim([250, 250], 'index', size, o); hand(c, ...p, size, { ...o, elbow: [p[0] + 300, 1900] }); });
       const [zx, zy] = [kx + mix(86, 118, hoch) + 620 * (1 - an), ky + mix(18, 60, hoch) + 420 * (1 - an)];
@@ -1398,12 +1410,14 @@ const nach427 = wird('fleck', (ctx, u, A, B, t) => {
   const [zx, zy] = [TUEREN27[HEB27], 708];
   const [x, y] = [mix(fx, zx, e), mix(fy, zy, e) - 120 * Math.sin(Math.PI * e)];
   legt(ctx, A, [fx, fy], [mix(fx, 960, 0.4 * e), mix(fy, 420, e)], mix(1, 1.5, e));
-  const auf = s2(lin(0.3, 0.72, u));
-  if (auf > 0) legt(ctx, B, [zx, zy], [mix(zx, zx, e), zy + 60 * (1 - e)], mix(1.18, 1, e), auf);
+  // eine Schneewehe steigt durchs Bild, darunter liegt schon die Schwelle
+  const steigt = mix(H + 90, -110, s2(lin(0.06, 0.8, u)));
+  const wehe = (off) => Array.from({ length: 25 }, (_, i) => [-40 + i * 84, steigt + off + 26 * Math.sin(i * 0.8 + 1) + 12 * Math.sin(i * 2.1)]);
+  if (steigt < H + 60) { innen(ctx, [...wehe(0), [W + 60, H + 400], [-60, H + 400]], (c) => legt(c, B, [960, H], [960, H + 40 * (1 - e)], 1.1 - 0.1 * e)); form(ctx, [...wehe(-34), ...wehe(20).toReversed()], '#eef2ff', sh(0, steigt + 30, 0, steigt - 30, '#a9b6e0', 0.6)); }
   blass(ctx, 0.8 * Math.sin(Math.PI * u), (c) => flocken(c, t, 170, { tempo: 92, gross: [1.6, 5.4] }));
   const w = mix(FLECK.w, 212, e); const h = mix(FLECK.h, 212 * 0.66 * 0.42, e);
   const wirdK = s2(lin(0.45, 0.85, u));
-  if (wirdK < 1) blass(ctx, 1 - wirdK * 0.999, (c) => { c.save(); c.translate(x, y); c.rotate(0.06 * e + 0.5 * Math.sin(Math.PI * e)); form(c, rect(-w / 2, -h / 2, w, h), '#fffef8'); c.restore(); });
+  if (wirdK < 1) blass(ctx, 1, (c) => { c.save(); c.translate(x, y); c.rotate(0.06 * e + 0.5 * Math.sin(Math.PI * e)); form(c, rect(-w / 2, -h / 2, w, h), '#fffef8'); c.restore(); });
   if (wirdK > 0) kuvert(ctx, x, y, w / 0.9 * mix(0.9, 0.9, e), { flach: mix(0.9, 0.42, e), rot: 0.06 * e + 0.5 * Math.sin(Math.PI * e), a: wirdK });
 }, { lead: 0.42, dur: 1.1, an: 0.05, aus: 0.06 });
 
@@ -1534,9 +1548,10 @@ function tuerNah(ctx, X, Y, m) {
 const nach430 = wird('satz', (ctx, u, A, B, t, s) => {
   const e = q4(u);
   legt(ctx, A, [0, 0], [0, 0], 1);
-  const auf = s2(lin(0.35, 0.8, u));
-  if (auf > 0) legt(ctx, B, [0, 0], [0, 0], 1, auf);
-  const da = 1 - s2(lin(0.05, 0.4, u));
+  // von der Türmitte aus schiebt sich die Wand nach beiden Seiten auf
+  const auf = 1240 * s2(lin(0.3, 0.92, u));
+  if (auf > 0) { innen(ctx, rect(1130 - auf, -20, 2 * auf, H + 40), (c) => legt(c, B, [0, 0], [0, 0], 1)); for (const v of [-1, 1]) form(ctx, rect(1130 + v * auf - 7, -20, 14, H + 40), '#5b6cb4'); }
+  const da = 1 - s2(lin(0.05, 0.34, u));
   if (da > 0) { ctx.save(); ctx.translate(1130, 540); ctx.scale(mix(1, 0.86, e), mix(1, 1.5, e)); ctx.translate(-1130, -540); satz28(ctx, t, s, da); ctx.restore(); }
   const { X, Y, h } = ANFANG30; const m = h / 1000;
   KIS.forEach((name, k) => { const v = q4(lin(0.05 * k, 0.8 + 0.05 * k, u)); ki(ctx, name, mix(196, SCH30[k][0], v), mix(ZEIL28[k] + 5 * Math.sin(t * 1.1 + k), SCH30[k][1], v), mix(80, 58, v), { t, wach: 1, tuch: 1, name: u < 0.4 ? 'unten' : null, schrift: 26 }); });
@@ -1552,22 +1567,22 @@ const nach430 = wird('satz', (ctx, u, A, B, t, s) => {
 
 export default () => [
   { id: '4.01', draw: h401, out: nach402 },
-  { id: '4.02', draw: faehrt(h402, [1000, 640]), out: nach403 },
-  { id: '4.03', draw: faehrt(h403, [930, 700]), out: nach404 },
-  { id: '4.04', draw: faehrt(h404, [960, 380]), out: nach406 },
-  { id: '4.06', draw: faehrt(h406, [1000, 560], 0.05), out: nach408 },
-  { id: '4.08', draw: h408, out: nach411 },
-  { id: '4.11', draw: faehrt(h411, [760, 560], 0.07), out: nach413 },
-  { id: '4.13', draw: faehrt(h413, [960, 600], 0.045), out: nach415 },
+  { id: '4.02', draw: gedimmt(faehrt(h402, [1000, 640], 0.05), 0.5), out: nach403 },
+  { id: '4.03', draw: gedimmt(faehrt(h403, [930, 700], 0.06)), out: nach404 },
+  { id: '4.04', draw: gedimmt(faehrt(h404, [960, 380], 0.06), 0.8), out: nach406 },
+  { id: '4.06', draw: gedimmt(faehrt(h406, [1000, 560], 0.07), 0.7), out: nach408 },
+  { id: '4.08', draw: gedimmt(h408, 0.6), out: nach411 },
+  { id: '4.11', draw: gedimmt(faehrt(h411, [760, 560], 0.07), 0.8), out: nach413 },
+  { id: '4.13', draw: gedimmt(faehrt(h413, [960, 600], 0.05), 0.8), out: nach415 },
   { id: '4.15', draw: faehrt(h415, [760, 460], 0.03), out: nach418 },
   { id: '4.18', draw: h418, out: nach419 },
-  { id: '4.19', draw: h419, out: nach420 },
-  { id: '4.20', draw: faehrt(h420, [1322, 562], 0.06), out: nach421 },
-  { id: '4.21', draw: faehrt(h421, [960, 588], 0.06), out: nach422 },
+  { id: '4.19', draw: gedimmt(h419, 0.9), out: nach420 },
+  { id: '4.20', draw: gedimmt(faehrt(h420, [1322, 562], 0.07), 0.8), out: nach421 },
+  { id: '4.21', draw: gedimmt(faehrt(h421, [960, 588], 0.07), 0.8), out: nach422 },
   { id: '4.22', draw: h422, out: nach424 },
-  { id: '4.24', draw: faehrt(h424, [960, 480], 0.05), out: nach426 },
-  { id: '4.26', draw: faehrt(h426, [1135, 230], 0.12), out: nach427 },
-  { id: '4.27', draw: faehrt(h427, [960, 700], 0.05), out: nach428 },
-  { id: '4.28', draw: faehrt(h428, [900, 480], 0.05), out: nach430 },
+  { id: '4.24', draw: gedimmt(faehrt(h424, [960, 480], 0.07), 0.6), out: nach426 },
+  { id: '4.26', draw: gedimmt(faehrt(h426, [1135, 230], 0.12)), out: nach427 },
+  { id: '4.27', draw: faehrt(h427, [960, 700], 0.07), out: nach428 },
+  { id: '4.28', draw: faehrt(h428, [900, 480], 0.08), out: nach430 },
   { id: '4.30', draw: h430 },
 ];

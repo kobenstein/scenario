@@ -3,8 +3,8 @@ import {
   art, at, bk, blob, c3i, c3o, canvas, circlePts, clamp, dress, flatLook, form, H, halo, handShape, limb, lin, memo, mix, mixHex, morph, orb, orbitStage, osc, P, personF, personS, prng, q4, resample, rgba, ring, rrPts, s2, scaled, sh, soft, spline, spoken, spring, stage, STRIDE, type, W, widthOf, words, xo,
 } from '../../../../bausatz/index.mjs';
 import { freeze } from '../../../../bausatz/light.mjs';
-import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
-import { blase, bodenbild, crowd, ki, kreide, laterne, mappe, personOben, schattenOben, strich, tuch, WHO, zettel } from '../lib/f131_teile.mjs';
+import { aim, hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
+import { blase, bodenbild, crowd, ki, kiName, kreide, laterne, mappe, personOben, schattenOben, strich, tuch, WHO, zettel } from '../lib/f131_teile.mjs';
 import { blass, handMitTelefon, innen, RAD, rect, sicht, st, standbild, wurf } from '../lib/hook_teile.mjs';
 import { drin, fall, flaeche, foto, fugen, legt } from '../lib/s2_teile.mjs';
 import { drohne, hinein } from '../lib/s1_teile.mjs';
@@ -36,13 +36,16 @@ const faehrt = (draw, [mx, my] = [960, 540], weit = 0.035) => (ctx, t, s) => {
   ctx.save(); ctx.translate(mx, my); ctx.scale(k, k); ctx.translate(-mx, -my); draw(ctx, t, s); ctx.restore();
 };
 /** Die Dämmerung: Ränder und unteres Viertel werden pflaumenfarben, die Mitte bleibt in der Sonne */
-const daemmer = () => memo('s3 daemmer', () => { const [pic, c] = canvas(W / 4, H / 4); const g = c.createRadialGradient(W / 8, H / 9, 60, W / 8, H / 8, 330); g.addColorStop(0, '#fdf4ee'); g.addColorStop(0.45, '#ecd8da'); g.addColorStop(1, '#a07f9c'); c.fillStyle = g; c.fillRect(0, 0, W, H); const v = c.createLinearGradient(0, H / 4 * 0.72, 0, H / 4); v.addColorStop(0, 'rgba(120,80,130,0)'); v.addColorStop(1, 'rgba(96,58,112,.42)'); c.fillStyle = v; c.fillRect(0, 0, W, H); return freeze(pic); });
-const abend = (draw) => (ctx, t, s) => { draw(ctx, t, s); ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(daemmer(), 0, 0, W, H); ctx.restore(); };
+const daemmer = () => memo('s3 daemmer', () => { const [pic, c] = canvas(W / 4, H / 4); const g = c.createRadialGradient(W / 8, H / 9, 60, W / 8, H / 8, 330); g.addColorStop(0, '#e9d8d0'); g.addColorStop(0.42, '#bb9caa'); g.addColorStop(1, '#664b72'); c.fillStyle = g; c.fillRect(0, 0, W, H); const v = c.createLinearGradient(0, H / 4 * 0.72, 0, H / 4); v.addColorStop(0, 'rgba(120,80,130,0)'); v.addColorStop(1, 'rgba(84,48,104,.5)'); c.fillStyle = v; c.fillRect(0, 0, W, H); return freeze(pic); });
+/** Das Licht wandert: die Dämmerung liegt größer über dem Bild und treibt langsam */
+let licht3 = 0;
+const daemmert = (c) => c.drawImage(daemmer(), -170 + 170 * Math.sin(licht3 * 0.42), -30 + 30 * Math.cos(licht3 * 0.31), W + 340, H + 60);
+const abend = (draw, a = 1) => (ctx, t, s) => { draw(ctx, t, s); licht3 = t; ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha *= a; daemmert(ctx); ctx.restore(); };
 /** Etwas, das über dem fertigen Bild liegt, bekommt dieselbe Dämmerung (a = 0…1) */
 function imAbend(ctx, draw, a = 1) {
   if (a <= 0) { draw(ctx); return; }
   const [one, c] = memo('s3 imabend', () => canvas(W, H)); c.reset(); draw(c);
-  const [mask, m] = memo('s3 imabend 2', () => canvas(W, H)); m.reset(); m.drawImage(one, 0, 0); m.globalCompositeOperation = 'multiply'; m.globalAlpha = a; m.drawImage(daemmer(), 0, 0, W, H); m.globalAlpha = 1; m.globalCompositeOperation = 'destination-in'; m.drawImage(one, 0, 0);
+  const [mask, m] = memo('s3 imabend 2', () => canvas(W, H)); m.reset(); m.drawImage(one, 0, 0); m.globalCompositeOperation = 'multiply'; m.globalAlpha = a; daemmert(m); m.globalAlpha = 1; m.globalCompositeOperation = 'destination-in'; m.drawImage(one, 0, 0);
   ctx.drawImage(mask, 0, 0);
 }
 /** hinein() aus lib/s1_teile.mjs mit fertigen Bildern: beide Seiten werden nur einmal gemalt */
@@ -198,7 +201,7 @@ function h303(ctx, t, s) {
     abgedunkelt(ctx, '303', (c) => {
       const lang = mix(0, 2300, w);
       const [d0, d1] = [1, -1].map((v) => S.pt(X, 0, z + v * r * 0.94)[1]);
-      form(c, (q) => { q.moveTo(ox, d0); q.lineTo(ox + lang, d0 - 0.225 * lang); q.lineTo(ox + lang, d1 + 0.215 * lang); q.lineTo(ox, d1); q.ellipse(ox, oy, r * k * 0.97, (d1 - d0) / 2, 0, Math.PI / 2, Math.PI * 1.5); }, '#46206c', sh(ox - 60, oy, ox + 500, oy, '#331a55', 0.8));
+      form(c, (q) => { q.moveTo(ox, d0); q.lineTo(ox + lang, d0 - 0.225 * lang); q.quadraticCurveTo(ox + 1.16 * lang, oy, ox + lang, d1 + 0.215 * lang); q.lineTo(ox, d1); q.ellipse(ox, oy, r * k * 0.97, (d1 - d0) / 2, 0, Math.PI / 2, Math.PI * 1.5); }, '#46206c', sh(ox - 60, oy, ox + 500, oy, '#331a55', 0.8));
     }, 0.96 * s2(lin(0, 0.14, w)));
   }
   const [X, z] = KREIS3;
@@ -206,7 +209,7 @@ function h303(ctx, t, s) {
   kreidezug(ctx, RINGPUNKTE(S, KREIS3), 9, { u: s2(lin(eins - 0.35, eins + 0.55, t)) });
   if (traeger !== 'leute') RING5.map((p, i) => [p, FUENF[i]]).toSorted((a, b) => b[0][1] - a[0][1]).forEach(([[a, b], i]) => einKlein(ctx, S.X(X + a, z + b), S.Y(0, z + b), 1.74 * S.k(z + b), i));
   const e = at(t, s.w('one percent') - 0.05, 0.5, s2);
-  if (e > 0) { const pic = kreide('<1%', 260, { sp: 4 }); drin(ctx, rect(0, 640, 60 + 620 * e, 330), (c) => bodenbild(c, S, pic.picture, [-18.7, -9.4], [-7.4, -2.0])); }
+  if (e > 0) { const pic = kreide('<1%', 260, { farbe: '#fff8e6', art: 'farbe', sp: 4 }); const tief = kreide('<1%', 260, { farbe: '#4a2142', art: 'farbe', sp: 4 }); drin(ctx, rect(0, 600, 60 + 700 * e, 370), (c) => { bodenbild(c, S, tief.picture, [-19.05, -8.85], [-7.75, -1.75], { a: 0.8 }); bodenbild(c, S, pic.picture, [-19.2, -9.0], [-7.6, -1.6]); }); }
   const liste = wort(s, 'most of the', 'killings', eins);
   if (t > viele - 0.3) {
     const rows = [['MOST OF', 690], ['THE KILLINGS', 690]];
@@ -264,8 +267,8 @@ function h304(ctx, t, s) {
   // die Frau mit der Gießkanne, ganz vorn links
   ctx.drawImage(art('s3 tomaten', 420, 440, (c) => tomaten(c, 210, 420, 330), 1.1), 178 - 210, 872 - 420, 420, 440);
   const gx = 452; const gy = 930; wurfFest(ctx, 'giesst', gx, gy, 560, [-330, 210], (c) => personS(c, 0, 0, 1000, { look: flach, arms: 'pull', flip: true, act: 1 }), 0.5);
-  atmet(ctx, 'giesst', gx, gy, 560, t, (c, fx, fy) => personS(c, fx, fy, 560, { ...WHO.doorwoman, look: { ...WHO.doorwoman.look, coat: ['#8b3f4c', '#ffd9a0', '#472138'] }, flip: true, arms: 'none', bow: 0.12, l: 0.25, r: 1 }));
-  scaled(ctx, gx, gy, 0.56, (c) => { const g = 8 * Math.sin(t * 1.3); arm(c, { ...WHO.doorwoman.look, coat: ['#8b3f4c', '#ffd9a0', '#472138'] }, [-14, -758], [-46, -600], [-168, -606 + g], { dreh: Math.PI, seite: 1 }); kanne(c, -226, -560 + g, 230, t); });
+  atmet(ctx, 'giesst', gx, gy, 560, t, (c, fx, fy) => personS(c, fx, fy, 560, { ...WHO.doorwoman, look: { ...WHO.doorwoman.look, coat: ['#6a4a7c', '#ffd9a0', '#34204c'] }, flip: true, arms: 'none', bow: 0.12, l: 0.25, r: 1 }));
+  scaled(ctx, gx, gy, 0.56, (c) => { const g = 8 * Math.sin(t * 1.3); arm(c, { ...WHO.doorwoman.look, coat: ['#6a4a7c', '#ffd9a0', '#34204c'] }, [-14, -758], [-46, -600], [-168, -606 + g], { dreh: Math.PI, seite: 1 }); kanne(c, -226, -560 + g, 230, t); });
   // die Blasen
   const ab = s.w('they ask', 0); const mitte = lin(s.w('text', 0) - 0.2, s.w('home', 0) + 0.3, t);
   for (const [bx, by, bw, i] of BLASEN.toReversed()) {
@@ -290,19 +293,14 @@ function kanne(c, x, y, b, t) {
     for (let k = 0; k < 5; k++) strich(q, spline([[-860 + k * 18, -240], [-960 - k * 16, -60], [-1010 - k * 26, 420 + 40 * Math.sin(t * 9 + k)]], 8), 'rgba(255,244,214,.55)', 13);
   }, -0.16);
 }
-// 3.03 ⇒ 3.04: der Platz ist die Oberseite einer riesigen Marmorstufe, sie rückt zurück und ist die vorderste Haustreppe der Straße
+// 3.03 ⇒ 3.04: der Platz ist die Oberseite einer riesigen Marmorstufe, die Kamera sinkt an ihrer Stirn vorbei hinunter in die Straße
 const nach304 = wird('', (ctx, u, A, B) => {
-  const hoch = q4(lin(0, 0.55, u)); const weg = q4(lin(0.42, 1, u));
-  if (u < 0.6) legt(ctx, A, [0, 0], [0, -340 * hoch]);
-  const k = mix(1, 0.2, weg);
-  if (u >= 0.42) { const g = mix(1.5, 1, weg); legt(ctx, B, [640, 800], [640, 800], g); }
-  for (let i = 0; i < 2; i++) {
-    const steigt = q4(lin(0.02 + 0.12 * i, 0.5 + 0.05 * i, u)); if (steigt <= 0) continue;
-    const y = mix(1130, 600 * i - 30, steigt) + weg * (1250 + 120 * i); if (y > 1130) continue;
-    ctx.drawImage(riesenstufe(), -40, y);
-  }
-  void k;
-}, { lead: 0.62, dur: 1.4 });
+  const e = s2(lin(0, 1, u)); const y = mix(H + 10, -HOCH4 - 20, e); // Oberkante der Stufe: darüber der Platz, darunter die Straße
+  if (y > 0) legt(ctx, A, [0, 0], [0, y - H - 10]);
+  const unten = y + HOCH4; if (unten < H) drin(ctx, rect(-10, Math.max(-10, unten - 4), W + 20, H + 20), (c) => legt(c, B, [960, 1080], [960, 1080 + 0.16 * Math.max(0, unten)], 1 + 0.1 * (1 - e)));
+  imAbend(ctx, (c) => { c.drawImage(riesenstufe(), 0, 0, W + 80, HOCH4, -40, y, W + 80, HOCH4); form(c, rect(-40, unten, W + 80, 70), null, sh(0, unten, 0, unten + 70, '#2f1440', 0.75)); });
+}, { lead: 0.42, dur: 1.2 });
+const HOCH4 = 400;
 const riesenstufe = () => art('s3 riesenstufe', W + 80, 700, (c) => {
   form(c, rect(0, 0, W + 80, 700), '#d8b09c', sh(0, 90, W, 700, '#f3d3b0', 0.8), sh(0, 710, 0, 400, '#b57f78', 0.6));
   const random = prng(5); for (let i = 0; i < 9; i++) { const [x, y] = [W * random(), 110 + 420 * random()]; strich(c, spline([[x, y], [x + 120, y + 40], [x + 200, y + 100], [x + 340, y + 120]], 10), 'rgba(98,64,95,.28)', 3 + 3 * random()); }
@@ -323,17 +321,22 @@ const boden306 = (ctx) => standbild(ctx, 's3 306', (c) => {
 });
 const FIVE = RING5.map(([a, b], i) => [a * 0.92, b * 1.05, FUENF[i], ['pocket', 'down', 'down', 'pocket', 'down'][i]]);
 function h306(ctx, t, s) {
-  const S = S306; boden306(ctx);
-  const da = lin(s.r('3.06') + 0.1, s.w('talk') + 0.1, t);
+  boden306(ctx);
   if (traeger !== 'ring') kreidezug(ctx, ringe306(), 20);
-  const strecke = 1.6 * s2(da); const [dx, dz] = [3.5 - strecke, -0.75];
-  const all = [...FIVE.map(([X, z, i, arms]) => ({ X, z, draw(c, x, y, h) { personF(c, x, y, h, { ...crowd(i), t: t + i, arms, turn: mix(0.5 * Math.sin(i * 2), 0.75, s2(lin(0.2, 0.7, da))), l: 1, r: 0.15, shade: 0.7 }); }, steht: 1, fig: (c) => personF(c, 0, 0, 1000, { look: flach }) })),
-    { X: dx, z: dz, draw(c, x, y, h) { const g = s2(lin(0.62, 1, da)); personS(c, x, y, h, { ...du, flip: true, ph: strecke / (0.6 * 1.74) + 0.25, amp: 1 - s2(lin(0.86, 1, da)), arms: 'none', l: 1, r: 0.2, t }); scaled(c, x, y, h / 1000, (q) => arm(q, du.look, [-10, -758], [mix(-24, -96, g), mix(-590, -640, g)], [mix(-10, -262, g), mix(-450, -662, g)], { dreh: mix(Math.PI / 2, Math.PI, g), seite: 1, l: 1 })); }, fig: (c) => personS(c, 0, 0, 1000, { look: flach, flip: true, ph: strecke / (0.6 * 1.74) + 0.25, amp: 1 }) }].toSorted((a, b) => b.z - a.z);
-  for (const { X, z, fig, steht } of all) { const k = S.k(z); (steht ? (c, ...rest) => wurfFest(c, 'steht', ...rest) : wurf)(ctx, S.X(X, z), S.Y(0, z), 1.74 * k, [1.9 * k, 0.32 * k], fig, 0.5); }
-  for (const { X, z, draw } of all) { const k = S.k(z); draw(ctx, S.X(X, z), S.Y(0, z), 1.74 * k); }
+  if (traeger !== 'blase') leute306(ctx, t, s); // in der Verwandlung treten sie erst auf, wenn der Kreis liegt
+}
+/** Die fünf im Ring und du. auf(i) = 0…1: so weit sind sie schon da (nur in der Verwandlung) */
+function leute306(ctx, t, s, auf = () => 1) {
+  const S = S306;
+  const da = lin(s.r('3.06') + 0.1, s.w('talk') + 0.1, t);
+  const strecke = 1.2 * s2(da) - 2.6 * (1 - auf(5)); const [dx, dz] = [3.5 - strecke, -0.75];
+  const all = [...FIVE.map(([X, z, i, arms], n) => ({ X, z, n, draw(c, x, y, h) { personF(c, x, y, h, { ...crowd(i), t: t + i, arms, turn: mix(0.5 * Math.sin(i * 2), 0.75, s2(lin(0.2, 0.7, da))), l: 1, r: 0.15, shade: 0.7 }); }, steht: 1, fig: (c) => personF(c, 0, 0, 1000, { look: flach }) })),
+    { X: dx, z: dz, draw(c, x, y, h) { const g = s2(lin(0.62, 1, da)); personS(c, x, y, h, { ...du, flip: true, ph: strecke / (0.6 * 1.74) + 0.25, amp: 1 - s2(lin(0.86, 1, da)), arms: 'none', l: 1, r: 0.2, t }); scaled(c, x, y, h / 1000, (q) => arm(q, du.look, [-10, -758], [mix(-24, -74, g), mix(-590, -604, g)], [mix(-10, -206, g), mix(-450, -556, g)], { dreh: mix(Math.PI / 2, Math.PI, g), seite: 1, l: 1 })); }, fig: (c) => personS(c, 0, 0, 1000, { look: flach, flip: true, ph: strecke / (0.6 * 1.74) + 0.25, amp: 1 }) }].toSorted((a, b) => b.z - a.z);
+  for (const { X, z, fig, steht, n } of all) { const g = steht ? auf(n) : 1; if (g < 0.02) continue; const k = S.k(z) * g; (steht ? (c, ...rest) => wurfFest(c, 'steht', ...rest) : wurf)(ctx, S.X(X, z), S.Y(0, z), 1.74 * k, [1.9 * k, 0.32 * k], fig, 0.5); }
+  for (const { X, z, draw, steht, n } of all) { const g = steht ? auf(n) : 1; if (g >= 0.02) draw(ctx, S.X(X, z), S.Y(0, z), 1.74 * S.k(z) * g); }
 }
 // 3.05 ⇒ 3.06: die erste Blase schwebt herüber, legt sich hin und ist der Kreidekreis
-const nach306 = wird('blase', (ctx, u, A, B, t) => {
+const nach306 = wird('blase', (ctx, u, A, B, t, s) => {
   const [bx, by, bw] = BLASEN[0]; const bh = bw * 0.48;
   const q = s2(lin(0, 0.5, u)); const ziel = ringe306();
   const rund = resample(rrPts(bx - bw / 2, by - bh / 2, bw, bh, 64, 140), 141); const oval = resample([...ellipse(0, 0, R306, R306, 140, -Math.PI / 2).map(([a, b]) => S306.pt(a, 0, -b))], 141);
@@ -345,6 +348,7 @@ const nach306 = wird('blase', (ctx, u, A, B, t) => {
   const farbe = 1 - s2(lin(0.42, 0.66, u));
   if (farbe > 0) blass(ctx, farbe, (c) => { form(c, form0, '#ffc35a', sh(bx - 200, by - 200, 860, 700, '#fff0b8', 0.9)); if (q < 0.3) blass(c, 1 - q / 0.3, (d) => blase(d, mix(bx, 860, q), mix(by, 640, q) + 5 * Math.sin(t * 1.1), bw * (1 + q), { licht: 0 })); });
   if (u > 0.36 && w < 0.06) kreidezug(ctx, form0, 20, { a: s2(lin(0.36, 0.46, u)) }); void ziel;
+  if (u > 0.5) imAbend(ctx, (c) => leute306(c, t, s, (i) => (i === 5 ? s2(lin(0.5, 1, u)) : xo(lin(0.5 + 0.045 * i, 0.74 + 0.045 * i, u)))));
 }, { lead: 0.55, dur: 1.1 });
 
 // ══ 3.07 · links steht es als Plan auf dem Blatt, rechts gehen dieselben Schuhe über echtes Pflaster ══
@@ -408,7 +412,7 @@ const nach307 = wird('ring', (ctx, u, A, B) => {
 // ══ 3.08 · Marmorstufe um Marmorstufe, drei gehen nebeneinander, ihre Schatten laufen voraus ══
 const M8 = 236; // px je Meter an der Hauswand
 const H8 = 640; const BODEN8 = 838; const WAND8 = 770;
-const LANG8 = 3700;
+const LANG8 = 3700; const ABST8 = 286; // Abstand der drei: jedes Schild passt über seinen Kopf
 const reihe308 = () => art('s3 308 reihe', LANG8, H, (c) => {
   flaeche(c, 's3 308 grund', 0, 0, LANG8, 780, () => 0.4, [[0, '#8f4536'], [1, '#c7704a']]);
   for (let k = 0; k < 4; k++) front(c, (u, v) => [-160 + k * 5 * M8 + u * M8, WAND8 - v * M8], { ton: TONE[[1, 4, 0, 2][k]], hell: 0.92, fugen: 0.34, fein: 3, glas: (i) => ((i + k) % 3 === 1 ? 0.8 : 0), tuerLicht: k === 1 ? 0.8 : 0.15 });
@@ -420,20 +424,20 @@ const reihe308 = () => art('s3 308 reihe', LANG8, H, (c) => {
 }, 1);
 const SITZ8 = -160 + 2 * 5 * M8 + 3.85 * M8; // Mitte der Treppe, auf der er sitzt
 const weg8 = (t, s) => { const von = s.r('3.08'); const bis = s.r('3.09') - 0.75; const v = 372; const ziel = SITZ8 - 560; const rest = Math.max(0, bis - t); const brems = 0.7; const d = rest > brems ? (rest - brems / 2) * v : (rest * rest) / (2 * brems) * v; void von; return { x: ziel - d, geht: clamp(rest / brems) }; };
-const kam8 = (t, s) => mix(weg8(t, s).x - 690, SITZ8 - 1440, s2(lin(s.w('find') - 1.7, s.r('3.09') - 0.6, t)));
+const kam8 = (t, s) => mix(weg8(t, s).x - 800, SITZ8 - 1440, s2(lin(s.w('find') - 1.7, s.r('3.09') - 0.6, t)));
 function h308(ctx, t, s, nur = null) {
   const cam = clamp(kam8(t, s), 0, LANG8 - W); const { x, geht } = weg8(t, s);
   ctx.drawImage(reihe308(), -cam, 0);
-  const px = (i) => x - 212 * i - cam;
+  const px = (i) => x - ABST8 * i - cam;
   if (traeger !== 'drei') {
-    DREI.forEach((name, i) => wurf(ctx, px(i), BODEN8 + 14 * (i - 1), H8, [H8 * 1.3, 46], (c) => einerS(c, name, 0, 0, 1000, { flat: SCHATTEN, ph: schritt(x - 212 * i, H8) + i * 0.31, amp: geht }), 0.46));
+    DREI.forEach((name, i) => wurf(ctx, px(i), BODEN8 + 14 * (i - 1), H8, [H8 * 1.3, 46], (c) => einerS(c, name, 0, 0, 1000, { flat: SCHATTEN, ph: schritt(x - ABST8 * i, H8) + i * 0.31, amp: geht }), 0.46));
   }
   if (traeger !== 'er') junger(ctx, SITZ8 - cam, BODEN8 - 14, 600, t, { nod: -0.35 + 0.35 * at(t, s.r('3.09') - 1.1, 0.7, s2), turn: -0.55 * at(t, s.r('3.09') - 1.2, 0.8, s2) });
-  if (traeger !== 'drei') DREI.map((name, i) => [name, i]).toReversed().forEach(([name, i]) => einerS(ctx, name, px(i), BODEN8 + 14 * (i - 1), H8, { ph: schritt(x - 212 * i, H8) + i * 0.31, amp: geht, t }));
+  if (traeger !== 'drei') DREI.map((name, i) => [name, i]).toReversed().forEach(([name, i]) => einerS(ctx, name, px(i), BODEN8 + 14 * (i - 1), H8, { ph: schritt(x - ABST8 * i, H8) + i * 0.31, amp: geht, t }));
   [['A DETECTIVE', 'detective'], ['A NEIGHBOR', 'neighbor'], ['REAL HELP', 'help']].forEach(([text, w], i) => {
     const e = at(t, s.w(w) - 0.1, 0.4, s2) * (1 - at(t, s.w('find') + 0.2, 0.4, s2)); if (e <= 0) return;
-    const size = 30; const y = [148, 88, 148][i]; const w0 = widthOf(ctx, text, { size, font: 'sans', weight: 700, sp: 3 }) + 44; const mx = px(i) + 6;
-    blass(ctx, e, (c) => { strich(c, [[mx, y + 22], [mx, 196 + 14 * (i - 1) - (i === 1 ? 30 : 0)]], '#fff1d6', 3); form(c, (q) => q.roundRect(mx - w0 / 2, y - 34 + 14 * (1 - e), w0, 54, 27), '#3a1a40'); type(c, text, mx + 1, y + 4 + 14 * (1 - e), { size, font: 'sans', weight: 700, sp: 3, align: 'center', color: '#ffe9c8' }); });
+    const size = 27; const y = 146; const w0 = widthOf(ctx, text, { size, font: 'sans', weight: 700, sp: 2 }) + 34; const mx = px(i) + 6;
+    blass(ctx, e, (c) => { strich(c, [[mx, y + 22], [mx, 190 + 14 * (i - 1)]], '#fff1d6', 3); form(c, (q) => q.roundRect(mx - w0 / 2, y - 34 + 14 * (1 - e), w0, 54, 27), '#3a1a40'); type(c, text, mx + 1, y + 4 + 14 * (1 - e), { size, font: 'sans', weight: 700, sp: 2, align: 'center', color: '#ffe9c8' }); });
   });
   void nur;
 }
@@ -447,9 +451,9 @@ const nach308 = wird('drei', (ctx, u, A, B, t, s) => {
   const kante = zx - (bx * h) / H8; const weich = s2(lin(0.04, 0.24, u)); // links davon bleibt das Blatt stehen
   legt(ctx, B, [bx, by], [zx, zy], h / H8); legt(ctx, A, [ax, ay], [zx, zy], Math.max(h / 1300, 0.86), 1 - weich);
   if (weich > 0 && kante > -40) { drin(ctx, KANTENLINIE.map(([x, y]) => [x - KANTE7 + kante + 34, y]).concat([[-60, H + 20], [-60, -20]]), (c) => legt(c, A, [ax, ay], [zx, zy], Math.max(h / 1300, 0.86), 1)); blass(ctx, weich, (c) => form(c, [...KANTENLINIE.map(([x, y]) => [x - KANTE7 + kante + 34, y]), ...KANTENLINIE.map(([x, y]) => [x - KANTE7 + kante + 44, y]).toReversed()], '#fffaf0')); }
-  const ab = mix(460, 212, q); void ab;
-  DREI.forEach((name, i) => wurf(ctx, zx - mix(460, 212, q) * i, zy + 14 * i * q, h, [h * mix(0.7, 1.3, q), mix(-28, 46, q)], (c) => einerS(c, name, 0, 0, 1000, { flat: SCHATTEN, ph: schritt(x - 212 * i, H8) + i * 0.31, amp: 1 }), 0.44));
-  DREI.map((name, i) => [name, i]).toReversed().forEach(([name, i]) => einerS(ctx, name, zx - mix(460, 212, q) * i, zy + 14 * i * q, h, { ph: schritt(x - 212 * i, H8) + i * 0.31, amp: 1, t }));
+  const ab = mix(460, ABST8, q); void ab;
+  DREI.forEach((name, i) => wurf(ctx, zx - mix(460, ABST8, q) * i, zy + 14 * i * q, h, [h * mix(0.7, 1.3, q), mix(-28, 46, q)], (c) => einerS(c, name, 0, 0, 1000, { flat: SCHATTEN, ph: schritt(x - ABST8 * i, H8) + i * 0.31, amp: 1 }), 0.44));
+  DREI.map((name, i) => [name, i]).toReversed().forEach(([name, i]) => einerS(ctx, name, zx - mix(460, ABST8, q) * i, zy + 14 * i * q, h, { ph: schritt(x - ABST8 * i, H8) + i * 0.31, amp: 1, t }));
 }, { lead: 0.5, dur: 1.0 });
 const T07 = 340.91;
 
@@ -464,7 +468,7 @@ const wand309 = (ctx) => standbild(ctx, 's3 309', (c) => {
 });
 function schatten9(ctx, u, kipp) {
   // aus einem Schatten hinter ihm werden zwei
-  const wand = (x, spiegel, rot, fig) => { ctx.save(); ctx.translate(x, 802); ctx.rotate(rot); ctx.scale(0.76 * spiegel, 0.76); fig(ctx, '#4a1c3e'); ctx.restore(); };
+  const wand = (x, spiegel, fort, fig) => { ctx.save(); ctx.globalAlpha *= 1 - 0.62 * fort; ctx.translate(x, 802); ctx.scale(0.76 * spiegel, 0.76); ctx.drawImage(art(`s3 schatten ${fig === wirftP ? 'a' : 'b'}`, 1000, 1080, (c) => { c.translate(500, 1060); fig(c, '#4a1c3e'); }, 0.8), -500, -1060); ctx.restore(); };
   if (u < 1) wand(mix(960, 1190, u), 1, kipp, faelltP);
   wand(mix(960, 590, u), -1, 0, wirftP);
   if (u >= 1) wand(1190, 1, kipp, faelltP);
@@ -473,13 +477,13 @@ const er9 = (ctx, t, o = {}) => junger(ctx, 960, 868, 700, t, { l: 0.9, r: 0.55,
 function h309(ctx, t, s) {
   wand309(ctx);
   const u = q4(lin(s.r('3.09') + 0.25, s.w('risk') + 0.35, t));
-  const kipp = 0.52 * s2(lin(s.w('being') - 0.25, s.w('being') + 0.9, t)) + 0.02 * Math.sin(t * 1.2);
+  const kipp = s2(lin(s.w('being') - 0.25, s.w('being') + 0.9, t)); // so weit ist der zweite Schatten schon verblasst
   if (traeger !== 'schatten') schatten9(ctx, u, kipp);
   for (const [w, text, x, align] of [['shooting', 'SHOOT', 80, 'left'], ['being', 'BE SHOT', 1840, 'right']]) {
     const e = at(t, s.w(w) - 0.1, 0.5, s2);
     if (e > 0) drin(ctx, rect(0, 560, W, 150), (c) => type(c, text, x, 684 + 130 * (1 - e), { size: 122, weight: 700, sp: 4, align, color: '#fff0d4' }));
   }
-  if (traeger !== 'schatten') { form(ctx, (c) => c.ellipse(985, 690, 190, 16, 0, 0, 7), rgba(SCHATTEN, 0.35)); er9(ctx, t); }
+  if (traeger !== 'schatten') { form(ctx, (c) => c.ellipse(985, 690, 190, 16, 0, 0, 7), rgba(SCHATTEN, 0.35)); if (traeger !== 'er') er9(ctx, t); }
 }
 // 3.08 ⇒ 3.09: die Kamera geht an ihn heran
 const nach309 = wird('er', (ctx, u, A, B, t, s) => {
@@ -523,8 +527,8 @@ function drei10(ctx, t, s, flat = null) {
   });
   scaled(ctx, d, Y10, H10 / 1000, (c) => {
     if (!flat) offeneMappe(c, 20, -520, macht, t);
-    arm(c, L('mappe'), [-96, -762], [-176, -604], [mix(-120, -196, macht), -478], { dreh: 0.2, seite: -1 });
-    arm(c, L('mappe'), [96, -762], [180, -604], [mix(150, 206, macht), -474], { dreh: Math.PI - 0.2, seite: 1 });
+    arm(c, L('mappe'), [-96, -762], [-190, -590], [mix(-152, -200, macht), -404], { dreh: 0.2, seite: -1 });
+    arm(c, L('mappe'), [96, -762], [216, -590], [mix(192, 232, macht), -404], { dreh: Math.PI - 0.2, seite: 1 });
   });
   return { legtHand, L };
 }
@@ -546,10 +550,10 @@ function h310(ctx, t, s) {
   if (traeger !== 'leute') {
     const { legtHand, L } = drei10(ctx, t, s);
     stein310(ctx);
-    // ihre Hand liegt flach auf dem Marmor
+    // ihre offene Hand: es hört auf
     scaled(ctx, PLATZ10[1], Y10, H10 / 1000, (c) => {
       arm(c, L('muetze'), [-96 + 26 * legtHand, -762], [-150, -606], [-134, -466], { dreh: Math.PI / 2, seite: -1 });
-      arm(c, L('muetze'), [96 + 26 * legtHand, -762], [mix(140, 214, legtHand), mix(-606, -560, legtHand)], [mix(134, 236, legtHand), mix(-466, -282, legtHand)], { dreh: mix(Math.PI / 2, 0.12, legtHand), seite: 1, gross: 1.2 });
+      arm(c, L('muetze'), [96 + 26 * legtHand, -762], [mix(140, 218, legtHand), mix(-606, -616, legtHand)], [mix(134, 262, legtHand), mix(-466, -742, legtHand)], { dreh: mix(Math.PI / 2, -1.35, legtHand), seite: 1, gross: 1.2 });
     });
     const w = q4(lin(s.w('here is') - 0.1, s.w('here is') + 0.6, t));
     if (w > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha *= w; form(ctx, [[930, 786], [1180, 786], [1420, 900], [820, 900]], null, sh(1060, 780, 1080, 920, '#ffc766', 0.7, 1.4)); ctx.restore(); halo(ctx, 1180, 800, 330, '#ffc766', 0.5 * w, { flat: 0.4 }); }
@@ -563,38 +567,30 @@ function h310(ctx, t, s) {
   }
   if (traeger !== 'leute') er10(ctx, t);
 }
-// 3.09 ⇒ 3.10: die beiden Schatten füllen die Wand, die Kamera geht hinter ihn, und aus den Schatten treten drei Leute
-const nach310 = { k: 'fn', lead: 0.55, dur: 1.15, fn(ctx, u, before, after, t, s) {
-  if (u <= 0) { before(ctx); return; } if (u >= 1) { after(ctx); return; }
-  let A; let B; ohne('schatten', () => { A = foto('a', before); }); ohne('leute', () => { B = foto('b', after); });
-  const [e, f] = [c3i(lin(0, 0.46, u)), c3o(lin(0.46, 1, u))];
-  const plum = '#2f1440';
-  if (u < 0.46) {
-    legt(ctx, A, [960, 620], [960, 620], 1 + 0.12 * e);
-    const k = 0.76 * Math.exp(Math.log(9) * e); const kipp = 0.52 + 0.02 * Math.sin(t * 1.2);
-    blass(ctx, 1, (c) => { for (const [x, fig, fl, rot] of [[590, wirftP, -1, 0], [1190, faelltP, 1, kipp]]) { c.save(); c.translate(mix(x + 342 * Math.sin(rot), x < 960 ? 480 : 1440, e), 802 - 342 * Math.cos(rot)); c.scale(k * fl, k); c.rotate(rot); c.translate(0, 450); fig(c, plum); c.restore(); } });
-    blass(ctx, s2(lin(0.24, 0.44, u)), (c) => { c.fillStyle = plum; c.fillRect(0, 0, W, H); });
-  } else {
-    legt(ctx, B, [900, 560], [900, 560], 1.12 - 0.12 * f);
-    if (f < 0.55) { const a = 1 - s2(lin(0, 0.5, f)); blass(ctx, a, (c) => { c.fillStyle = plum; c.fillRect(0, 0, W, H); }); }
-    const k = Math.exp(Math.log(3.2) * (1 - f));
-    ctx.save(); ctx.translate(690, 620); ctx.scale(k, k); ctx.translate(-690, -620);
-    drei10(ctx, t, s, plum); ctx.restore();
-    const hell = s2(lin(0.5, 1, f));
-    if (hell > 0) { ctx.save(); ctx.translate(690, 620); ctx.scale(k, k); ctx.translate(-690, -620); const bild = foto('drei', (c) => { drei10(c, t, s); const L = WHO.muetze.look; scaled(c, PLATZ10[1], Y10, H10 / 1000, (q) => { for (const v of [-1, 1]) arm(q, L, [v * 96, -762], [v * 145, -606], [v * 134, -466], { dreh: Math.PI / 2, seite: v }); }); }); legt(ctx, bild, [0, 0], [0, 0], 1, hell); ctx.restore(); }
-    blass(ctx, s2(lin(0, 0.4, f)), stein310);
-  }
-  // er selbst: von vorn, wird groß, wandert nach rechts, und wir stehen hinter ihm
-  const [x0, y0, h0] = [960, 868, 700]; const [x1, y1, h1] = ER10; const g = s2(u); const h = Math.exp(mix(Math.log(h0), Math.log(h1), g));
-  const ky = mix(y0 - h0 * 0.708, y1 - h1 * 0.922, g); const x = mix(x0, x1, g);
-  const eng = Math.max(0.5, Math.abs(Math.cos(Math.PI * lin(0.3, 0.62, u))));
-  ctx.save(); ctx.translate(x, 0); ctx.scale(eng, 1); ctx.translate(-x, 0);
-  if (u < 0.46) junger(ctx, x, ky + 0.708 * h, h, t, { l: 0.9, r: mix(0.55, 0.05, g), nod: -0.25 }); else er10(ctx, t, [x, ky + 0.922 * h, h]);
-  ctx.restore();
-  if (u < 0.05) legt(ctx, foto('c', before), [0, 0], [0, 0], 1, 1 - s2(u / 0.05)); if (u > 0.93) legt(ctx, foto('c', after), [0, 0], [0, 0], 1, s2(lin(0.93, 1, u)));
-} };
+// 3.09 ⇒ 3.10: die Kamera geht um eine nahe Hausecke hinter ihn, dort stehen Umrisse wie an der Wand und werden drei Leute
+const nach310 = wird('leute', (ctx, u, A, B, t, s) => {
+  const e = s2(u); const x = mix(W + 60, -ECKE10 - 60, e); // linke Kante der Hausecke: links noch vorn, rechts schon hinter ihm
+  if (x > 0) legt(ctx, A, [960, 620], [960 - 0.5 * (W + 60 - x), 620], 1 + 0.06 * e); // die Wand zieht mit
+  const rechts = x + ECKE10;
+  if (rechts < W) drin(ctx, rect(rechts - 4, -10, W + 20, H + 20), (c) => {
+    const vor = 0.34 * Math.max(0, rechts); const k = 1.05 - 0.05 * e;
+    c.save(); c.translate(960 + vor, 560); c.scale(k, k); c.translate(-960, -560); c.drawImage(B, 0, 0, W, H); if (vor > 0) c.drawImage(B, 0, 0, 4, B.height, -vor / k - 60, 0, vor / k + 62, H);
+    const hell = s2(lin(0.72, 0.94, u)); // erst Umrisse wie an der Wand, dann drei Leute
+    if (hell < 1) { drei10(c, t, s, PLUM10); stein310(c); }
+    if (hell > 0) legt(c, foto('drei', (d) => imAbend(d, (q) => { drei10(q, t, s); stein310(q); const L = WHO.muetze.look; scaled(q, PLATZ10[1], Y10, H10 / 1000, (g) => { for (const v of [-1, 1]) arm(g, L, [v * 96, -762], [v * 145, -606], [v * 134, -466], { dreh: Math.PI / 2, seite: v }); }); })), [0, 0], [0, 0], 1, hell);
+    imAbend(c, (q) => er10(q, t)); c.restore();
+  });
+  imAbend(ctx, (c) => c.drawImage(ecke10(), x, -20));
+}, { lead: 0.5, dur: 1.2 });
+const PLUM10 = '#2f1440'; const ECKE10 = 430;
+const ecke10 = () => art('s3 310 ecke', ECKE10, H + 40, (c) => { // Hausecke ganz nah: Backstein, Marmorsockel, Eckkante im Licht
+  form(c, rect(0, 0, ECKE10, H + 40), '#6b3340', sh(0, 300, ECKE10 * 0.7, 420, '#d9824f', 0.8), sh(ECKE10, 0, ECKE10 * 0.45, 0, '#2a1034', 0.85));
+  fugen(c, 0, 0, ECKE10, H + 40, 150, 60, 'rgba(42,18,48,.4)', 6);
+  form(c, rect(0, 800, ECKE10, 330), M.grund, sh(0, 790, 260, 1000, M.licht, 0.85), sh(ECKE10, 0, 200, 0, M.tief, 0.8)); form(c, rect(0, 790, ECKE10, 26), M.hell);
+  form(c, rect(0, 0, 12, H + 40), '#ffd29a'); form(c, rect(ECKE10 - 16, 0, 16, H + 40), '#24102e');
+});
 const wirftP = (c, farbe) => { const L = flatLook(farbe); personF(c, 0, 0, 1000, { look: L, arms: 'none' }); arm(c, L, [96, -762], [250, -800], [404, -812], { dreh: 0, seite: 1 }); arm(c, L, [-96, -762], [-150, -610], [-138, -470], { dreh: Math.PI / 2 }); };
-const faelltP = (c, farbe) => { const L = flatLook(farbe); personF(c, 0, 0, 1000, { look: L, arms: 'none', nod: -0.4, lean: 20 }); arm(c, L, [96, -762], [236, -900], [330, -1010], { dreh: -0.8, seite: 1 }); arm(c, L, [-96, -762], [-250, -720], [-390, -790], { dreh: Math.PI + 0.4 }); };
+const faelltP = (c, farbe) => { const L = flatLook(farbe); personF(c, 0, 0, 1000, { look: L, arms: 'none', nod: 0.3 }); arm(c, L, [96, -762], [150, -610], [138, -470], { dreh: Math.PI / 2, seite: 1 }); arm(c, L, [-96, -762], [-150, -610], [-138, -470], { dreh: Math.PI / 2 }); };
 
 // ══ 3.14 bis 3.16 · goldene Handschellen wie eine Brücke, durch den offenen Ring fällt Abendlicht ══
 const himmel14 = (ctx, k) => {
@@ -757,10 +753,10 @@ const vonClip = { k: 'fn', lead: 0.97, dur: 1.15, fn(ctx, u, clip, after, t) {
   const [x, y, b] = RAHMEN16; const h = (b * 9) / 16;
   if (faellt2 >= 1) { spanne18 = [mix(x, -80, breit), mix(x + b, W + 80, breit)]; after(ctx); spanne18 = null; return; }
   ohne('schnur', () => after(ctx));
-  if (u < 0.46) { if (zu < 1) { rahmenclip(ctx, zu, 1, clip); return; } }
+  if (u < 0.46 && zu < 1) { rahmenclip(ctx, zu, 1, (c) => { clip(c); const d = s2(lin(0.1, 0.4, u)); if (d > 0) { c.save(); c.globalAlpha *= d; c.fillStyle = '#3a1636'; c.fillRect(0, 0, W, H); c.restore(); } }); return; } // das Bild geht aus, erst dann fällt der Rahmen
   const hh = Math.max(4, h * (1 - faellt2)); const cy = mix(y + h / 2, SCHNUR18, faellt2); const [x0, x1] = [mix(x, -80, breit), mix(x + b, W + 80, breit)];
   if (faellt2 < 1) {
-    drin(ctx, rect(x0, cy - hh / 2, x1 - x0, hh), (c) => { c.save(); c.translate(x, cy - hh / 2); c.scale(b / W, hh / H); clip(c); c.restore(); c.fillStyle = rgba('#3a1636', 0.85 * faellt2); c.fillRect(0, 0, W, H); });
+    drin(ctx, rect(x0, cy - hh / 2, x1 - x0, hh), (c) => { c.fillStyle = '#3a1636'; c.fillRect(0, 0, W, H); });
     imAbend(ctx, (c) => goldrahmen(c, [x0, cy - hh / 2, x1 - x0, hh], mix(40, 17, faellt2), 12));
   }
 } };
@@ -838,7 +834,7 @@ function schirm(ctx, x, y, b, t, frage, winkel = 0) {
     form(c, (q) => q.roundRect(-500, -330, 1000, 610, 44), '#4b2a50', sh(-520, -340, 100, 100, '#c98d8c', 0.85), sh(520, 300, 60, 0, '#22102c', 0.8));
     form(c, (q) => q.roundRect(-452, -284, 904, 512, 20), '#0c2c42', sh(-460, -300, 200, 200, '#1f6f86', 0.8), orb(0, -30, 460, '#2f9db4', 0.45));
     const eng = Math.abs(Math.cos(Math.PI * frage)); c.save(); c.scale(1, Math.max(0.04, eng));
-    if (frage < 0.5) { type(c, '87', 0, 96, { size: 380, font: 'sans', weight: 800, align: 'center', color: '#c9f6ff' }); type(c, 'SCORE', 0, -190, { size: 74, font: 'sans', weight: 700, sp: 14, align: 'center', color: '#7fd4e6' }); } else type(c, '?', 0, 128, { size: 440, font: 'sans', weight: 800, align: 'center', color: '#ffd9a0' });
+    if (frage < 0.5) { type(c, '87', 0, 176, { size: 330, font: 'sans', weight: 800, align: 'center', color: '#c9f6ff' }); type(c, 'SCORE', 0, -168, { size: 78, font: 'sans', weight: 700, sp: 14, align: 'center', color: '#7fd4e6' }); } else type(c, '?', 0, 128, { size: 440, font: 'sans', weight: 800, align: 'center', color: '#ffd9a0' });
     c.restore();
   }, winkel);
 }
@@ -939,7 +935,7 @@ function h324(ctx, t, s) {
   if (z >= 1) ctx.drawImage(art('s3 324 alle', W, H, (c) => JAHRE.forEach((_, i) => balken24(c, i, 1, 9))), 0, 0); else for (let i = 0; i < JAHRE.length; i++) balken24(ctx, i, z, lauf - (i - 44));
   flaeche(ctx, 's3 324 weg', 0, FUSS24, W, H - FUSS24, (x, y) => 0.16 + 0.76 * fall(x, y, 1700, 850, 1100, 0.4), [[0, '#3a1836'], [0.5, '#a05a4c'], [1, '#ffcb8a']], { grain: 0.4 }); form(ctx, rect(0, FUSS24, W, 7), '#4a2038');
   // auf jeder tieferen Stufe sitzen mehr Leute
-  for (const [j, u, wer] of SITZEN) { const [x, y, w] = stufe24(44 + j, z); const h = 250 * (w / 360) ** 0.8; const da = at(t, s.r('3.24') + 0.28 + 0.3 * j + 0.06 * u, 0.4, xo); if (da <= 0 || w < 60) continue; const k = da; ctx.save(); ctx.beginPath(); ctx.rect(x - 60, y - h * 1.1, w + 120, h * 1.4); ctx.clip(); const px = x + w * u; form(ctx, (c) => c.ellipse(px + 16, y + 3, h * 0.24, 7, 0, 0, 7), rgba(SCHATTEN, 0.35)); atmet(ctx, `324 ${j} ${wer}`, px, y + h * 0.262 + (1 - k) * h, h, t, (c, fx, fy) => personF(c, fx, fy, h, { ...crowd(wer), look: { ...crowd(wer).look, coat: [['#8b3f4c', '#ffd9a0', '#472138'], ['#46607e', '#ffdba0', '#232c50'], ['#5f6f45', '#ffe0a0', '#2f3a30'], ['#a5623a', '#ffdca0', '#55283a']][(j + Math.round(u * 9)) % 4] }, sit: 1, l: 1, r: 0.5, shade: 0.6, turn: 0.6 * Math.sin(wer), arms: wer % 3 ? 'down' : 'pocket' })); ctx.restore(); }
+  for (const [j, u, wer] of SITZEN) { const [x, y, w] = stufe24(44 + j, z); const h = 250 * (w / 360) ** 0.8; const da = at(t, s.r('3.24') + 0.28 + 0.3 * j + 0.06 * u, 0.4, xo); if (da <= 0 || w < 60) continue; const k = da; ctx.save(); ctx.beginPath(); ctx.rect(x - 60, y - h * 1.1, w + 120, h * 1.4); ctx.clip(); const px = x + w * u; form(ctx, (c) => c.ellipse(px + 16, y + 3, h * 0.24, 7, 0, 0, 7), rgba(SCHATTEN, 0.35)); atmet(ctx, `324 ${j} ${wer}`, px, y + h * 0.262 + (1 - k) * h, h, t, (c, fx, fy) => personF(c, fx, fy, h, { ...crowd(wer), look: { ...crowd(wer).look, coat: [['#6a4a7c', '#ffd9a0', '#34204c'], ['#46607e', '#ffdba0', '#232c50'], ['#5c6678', '#ffe0a0', '#2c3044'], ['#a5623a', '#ffdca0', '#55283a']][(j + Math.round(u * 9)) % 4] }, sit: 1, l: 1, r: 0.5, shade: 0.6, turn: 0.6 * Math.sin(wer), arms: wer % 3 ? 'down' : 'pocket' })); ctx.restore(); }
   // Titel über den tiefen Stufen
   const weg = 1 - lin(0.05, 0.3, z);
   if (weg > 0) { blass(ctx, weg, (c) => { words(c, t, wort(s, 'west', 'baltimore', s.a).map((o) => ({ ...o, w: o.w.toUpperCase() })), 830, 176, { size: 112, weight: 700, sp: 3, color: '#fff1d8' });
@@ -950,7 +946,7 @@ function h324(ctx, t, s) {
     const e1 = at(t, s.w('fewest') - 0.1, 0.45, s2); const e2 = at(t, s.w('almost') - 0.1, 0.45, s2);
     if (e1 > 0) drin(ctx, rect(0, 40, W, 116), (c) => type(c, 'FEWEST MURDERS', 84, 134 + 110 * (1 - e1), { size: 108, weight: 700, sp: 3, color: '#fff1d8' })); if (e2 > 0) drin(ctx, rect(0, 160, W, 100), (c) => type(c, 'IN ALMOST 50 YEARS', 84, 236 + 90 * (1 - e2), { size: 80, weight: 700, sp: 3, color: '#fff1d8' }));
     type(ctx, 'BALTIMORE', 1836, 100, { size: 40, font: 'sans', weight: 800, sp: 8, align: 'right', color: '#ffe2b4', a });
-    type(ctx, '2025', 1846, 880, { size: 44, font: 'sans', weight: 800, sp: 1, align: 'right', color: '#fff6e0', a: at(t, s.w('twenty') + 0.55, 0.4, s2) * a }); type(ctx, '1977', 88, 878, { size: 32, font: 'sans', weight: 700, sp: 2, color: '#ffe2b4', a });
+    type(ctx, '2025', 1846, 882, { size: 52, font: 'sans', weight: 800, sp: 1, align: 'right', color: '#ffffff', a: at(t, s.w('twenty') + 0.55, 0.4, s2) * a }); type(ctx, '1977', 88, 878, { size: 32, font: 'sans', weight: 700, sp: 2, color: '#ffe2b4', a });
   }
 }
 // 3.23 ⇒ 3.24: deine Blase geht auf und gibt die Straße frei
@@ -1022,13 +1018,13 @@ function h327(ctx, t, s) {
   if (traeger !== 'telefon') handMitTelefon(ctx, ...TEL27, 820, (c) => welle27(c, t), { winkel: 0 });
   const w = wort(s, 'almost', 'americans', s.a); void w;
   const typo = (text, x, y, size, when) => { const e = at(t, when - 0.1, 0.45, s2); if (e > 0) drin(ctx, rect(0, y - size, W, size * 1.25), (c) => type(c, text, x, y + size * 1.1 * (1 - e), { size, weight: 700, sp: 2, color: '#fff3dc' })); };
-  typo('ALMOST HALF THINK', 80, 150, 100, s.w('almost')); typo('CRIME WENT UP', 80, 254, 100, s.w('crime'));
+  typo('ALMOST HALF THINK', 80, 150, 100, s.w('almost')); typo('CRIME WENT UP', 80, 254, 100, s.w('crime') - 0.25);
 }
 // 3.26 ⇒ 3.27: die Kamera fährt den trockenen Strand entlang
 const nach327 = wird('', (ctx, u, A, B) => { const q = q4(u); legt(ctx, A, [0, 0], [-W * q, 0]); legt(ctx, B, [0, 0], [W * (1 - q), 0]); }, { lead: 0.5, dur: 1.0 });
 
 // ══ 3.28 · Schulhof: die Zeit bleibt stehen, bevor etwas passiert ══
-const TEEN1 = { look: dress(['#b0502f', '#ffd69a', '#5a2436'], 'tan', { hair: '#2b1b1c', jaw: 0.94 }), hair: 'curl' };
+const TEEN1 = { look: dress(['#5a5590', '#ffd69a', '#2b2352'], 'tan', { hair: '#2b1b1c', jaw: 0.94 }), hair: 'curl' };
 const TEEN2 = { look: dress(['#4f6f64', '#ffe0a4', '#24393f'], 'light', { hair: '#4a2c20', jaw: 0.94 }), hair: 'short' };
 const FAUST = [690, 446];
 const hof28 = (ctx) => standbild(ctx, 's3 328', (c) => {
@@ -1050,6 +1046,8 @@ const pfeife = (ctx, x, y, b, w = 0) => scaled(ctx, x, y, b / 1000, (c) => {
   form(c, rect(120, -230, 120, 96), '#5f2f1a'); form(c, (q) => q.arc(-60, 50, 112, 0, 7), GOLDENE.dunkel, sh(60, 160, -60, 30, GOLDENE.hell, 0.8)); form(c, (q) => q.arc(-330, -70, 46, 0, 7), GOLDENE.hell); form(c, (q) => q.arc(-330, -70, 20, 0, 7), '#5f2f1a');
 }, w);
 const faust28 = (ctx, u, t, [x, y] = FAUST, size = 560) => hand(ctx, x, y, size, { pose: mixPose(POSE.fist, POSE.open, u), side: 'right', yaw: 180, pitch: 0, roll: 74, look: TEEN1.look, elbow: [x - 640, y + 520], l: 0.35, r: 1, top: 0.4, t: null });
+/** Dunkles Schild hinter dem Namen einer Scheibe, damit er vor Fenstern und hellem Stein steht */
+const namensschild = (ctx, name, x, y, size, a, mitte) => { const [big, small] = kiName(name); const b = Math.max(widthOf(ctx, big, { size, font: 'sans', weight: 700, sp: size * 0.2 }), small ? widthOf(ctx, small, { size: Math.max(26, size * 0.52), font: 'sans', weight: 600, sp: size * 0.16 }) : 0) + size * 0.9; blass(ctx, a, (c) => form(c, (q) => q.roundRect(mitte ? x - b / 2 : x - size * 0.45, y - size * 1.08, b, size * (small ? 2.3 : 1.45), 18), '#2f1440')); };
 function h328(ctx, t, s) {
   hof28(ctx);
   const halt = s2(lin(s.w('teach') - 0.2, s.w('teach') + 0.2, t)); void halt;
@@ -1062,6 +1060,7 @@ function h328(ctx, t, s) {
   const redet = at(t, s.w('now', 0), 0.3, s2) * (1 - at(t, s.w('first'), 0.4, s2)); const [gx, gy] = [1640, 214];
   const tausch = lin(s.w('wait') - 0.25, s.w('wait') + 0.45, t);
   const da = at(t, s.w('gemini') - 0.3, 0.5, (x) => bk(x, 1.2));
+  if (da > 0) namensschild(ctx, 'gemini', gx, gy + 128 + 44 * 1.55, 44, clamp(da), true);
   if (da > 0) ki(ctx, 'gemini', gx, gy + 3 * Math.sin(t), 128 * da, { t, spricht: 0.7 * redet, tuch: 1, name: 'unten', schrift: 44, an: da });
   const [dx, dy] = [1436, 168]; const flug = at(t, s.w('drones') - 0.35, 0.5, xo);
   if (flug > 0 && tausch < 0.5) drohne(ctx, dx + 70 * (1 - flug) + 10 * Math.sin(t * 1.3), dy + 6 * Math.sin(t * 2.2), 230 * flug * Math.cos(Math.PI * tausch), { t, kipp: 0.05 * Math.sin(t * 1.4) + 1.4 * tausch, lack: ['#5c3a5c', '#ffd9a4', '#2a1238'] });
@@ -1069,10 +1068,10 @@ function h328(ctx, t, s) {
   // vorn: seine Schulter und die Faust
   ctx.drawImage(art('s3 328 schulter', 420, H, (c) => personF(c, 40, 1330, 1180, { ...TEEN1, back: 1, t: 0, arms: 'none', l: 0.2, r: 1, shade: 0.8, away: 0.7, turn: 0.6 }), 1), 0, 0);
   if (traeger !== 'hand') faust28(ctx, auf, t);
-  const e = at(t, s.w('wait') - 0.05, 0.45, s2); if (e > 0) drin(ctx, rect(0, 740, W, 110), (c) => type(c, 'WAIT A MOMENT', 1842, 824 + 110 * (1 - e), { size: 88, weight: 700, sp: 2, align: 'right', color: '#fff1d6' }));
+  const e = at(t, s.w('wait') - 0.05, 0.45, s2); if (e > 0) drin(ctx, rect(0, 40, W, 116), (c) => type(c, 'WAIT A MOMENT', 430, 134 + 116 * (1 - e), { size: 96, weight: 700, sp: 2, color: '#fff6e2' }));
 }
 // 3.27 ⇒ 3.28: in das Telefon hinein, die Welle steht still und ist ein Arm in der Luft
-const nach328 = { k: 'fn', lead: 0.55, dur: 1.15, fn(ctx, u, before, after) { const k = 820 / 860; hineinFoto(ctx, u, before, after, { von: rrPts(TEL27[0] - 178 * k, TEL27[1] - 392 * k, 356 * k, 784 * k, 40, 90), nach: [1330, 540, 700], rein: 0.18, auf: [0.05, 0.78], rand: '#ffe2c0' }); } };
+const nach328 = { k: 'fn', lead: 0.2, dur: 1.05, fn(ctx, u, before, after) { const k = 820 / 860; hineinFoto(ctx, u, before, after, { von: rrPts(TEL27[0] - 178 * k, TEL27[1] - 392 * k, 356 * k, 784 * k, 40, 90), nach: [1330, 540, 700], rein: 0.18, auf: [0.05, 0.78], rand: '#ffe2c0' }); } };
 
 // ══ 3.29, 3.30 · drei hohe Schiefertafeln, drei Scheiben mit verbundenen Augen ══
 const TAFEL = [[52, 'claude'], [682, 'chatgpt'], [1312, 'gemini']]; const TW = 556; const TU = 640; // Unterkante, daran hängt Station 4
@@ -1118,6 +1117,7 @@ function h329(ctx, t, s, nurWand = false) {
     stumpf(ctx, stift[0], stift[1], 0.62, 1.15);
     for (let k = 0; k < 6; k++) { const v = ((t * 0.9 + k / 6 + j * 0.13) % 1); if (schreibt > 0.5) blass(ctx, 0.5 * (1 - v), (c) => { c.fillStyle = '#fff3df'; c.beginPath(); c.arc(stift[0] - 12 + 24 * Math.sin(k * 5), stift[1] + 6 + 70 * v * v + 10 * v, 2.6 - 1.4 * v, 0, 7); c.fill(); }); }
     form(ctx, (c) => c.ellipse(kx + 40, 912, 110, 13, 0, 0, 7), rgba(SCHATTEN, 0.4));
+    namensschild(ctx, who, kx + r + 34, ky + 13, 38, 1, false);
     ki(ctx, who, kx, ky, r, { t, denkt: 0.8, name: 'rechts', schrift: 38 }); ctx.save(); ctx.translate(kx, 0); ctx.scale(-1, 1); ctx.translate(-kx, 0); augentuch(ctx, kx, ky, r, t); ctx.restore();
   });
   void nurWand;
@@ -1128,26 +1128,29 @@ const nach329 = wird('hand', (ctx, u, A, B, t) => {
   legt(ctx, A, [0, 0], [0, -260 * q]);
   drin(ctx, rect(0, H * (1 - q), W, H), (c) => legt(c, B, [0, 0], [0, H * (1 - q)])); if (q > 0 && q < 1) form(ctx, rect(0, H * (1 - q) - 8, W, 12), '#fff0d4');
   const greift = s2(lin(0, 0.36, u)); const weg = c3i(lin(0.6, 1, u)); const x = mix(FAUST[0], 560, s2(lin(0.1, 0.6, u))) - 260 * weg; const y = mix(FAUST[1], 420, s2(lin(0.1, 0.6, u))) + 1250 * weg;
-  hand(ctx, x, y, 560, { pose: mixPose(POSE.open, POSE.fine, greift), side: 'right', yaw: 180, pitch: 0, roll: mix(74, 48, greift), look: TEEN1.look, elbow: [x - 640, y + 520 + 200 * greift], l: 0.35, r: 1, top: 0.4 });
-  if (greift > 0.3) stumpf(ctx, x + 268, y - 210, 0.9, 3 * s2(lin(0.3, 0.8, greift)));
+  const o = { pose: mixPose(POSE.open, POSE.pinch, greift), side: 'right', yaw: 180, pitch: 0, roll: mix(74, 48, greift), look: TEEN1.look, elbow: [x - 640, y + 520 + 200 * greift], l: 0.35, r: 1, top: 0.4 };
+  const [ix, iy] = aim([0, 0], 'index', 560, o); // die Kreide sitzt an der Fingerspitze
+  if (greift > 0.3) stumpf(ctx, x - ix - 6, y - iy + 14, 0.62, 3.4 * s2(lin(0.3, 0.7, greift)));
+  hand(ctx, x, y, 560, o);
+
 }, { lead: 0.5, dur: 1.15 });
 
 export default () => [
-  { id: '3.01', draw: abend(faehrt(h301, [960, 800], 0.03)), out: nach303 },
-  { id: '3.03', draw: abend(faehrt(h303, [960, 600], 0.03)), out: nach304 },
-  { id: '3.04', draw: abend(faehrt(h304, [1400, 585], 0.05)), out: nach306 },
-  { id: '3.06', draw: abend(faehrt(h306, [960, 640], 0.05)), out: nach307 },
+  { id: '3.01', draw: abend(faehrt(h301, [960, 800], 0.055), 0.4), out: nach303 },
+  { id: '3.03', draw: abend(faehrt(h303, [960, 700], 0.05)), out: nach304 },
+  { id: '3.04', draw: abend(faehrt(h304, [1400, 585], 0.09)), out: nach306 },
+  { id: '3.06', draw: abend(faehrt(h306, [960, 640], 0.09)), out: nach307 },
   { id: '3.07', draw: abend(h307), out: nach308 },
   { id: '3.08', draw: abend(h308), out: nach309 },
-  { id: '3.09', draw: abend(faehrt(h309, [960, 800], 0.022)), out: nach310 },
-  { id: '3.10', draw: abend(faehrt(h310, [960, 880], 0.022)), out: nach314 },
+  { id: '3.09', draw: abend(faehrt(h309, [960, 800], 0.045)), out: nach310 },
+  { id: '3.10', draw: abend(faehrt(h310, [960, 880], 0.035)), out: nach314 },
   { id: '3.14', draw: abend(h314), out: zuClip },
-  { id: '3.18', draw: abend(faehrt(h318, [960, 640], 0.05)), fromClip: vonClip, out: nach320 },
-  { id: '3.20', draw: abend(faehrt(h320, [960, 640], 0.022)), out: nach322 },
-  { id: '3.22', draw: abend(faehrt(h322, [960, 480], 0.022)), out: nach324 },
-  { id: '3.24', draw: abend(faehrt(h324, [960, 840], 0.022)), out: nach326 },
-  { id: '3.26', draw: abend(faehrt(h326, [960, 640], 0.022)), out: nach327 },
-  { id: '3.27', draw: abend(faehrt(h327, [960, 640], 0.022)), out: nach328 },
-  { id: '3.28', draw: abend(faehrt(h328, [960, 560], 0.022)), out: nach329 },
-  { id: '3.29', draw: abend(faehrt(h329, [960, 640], 0.025)) },
+  { id: '3.18', draw: abend(faehrt(h318, [960, 800], 0.07)), fromClip: vonClip, out: nach320 },
+  { id: '3.20', draw: abend(faehrt(h320, [960, 800], 0.04)), out: nach322 },
+  { id: '3.22', draw: abend(faehrt(h322, [960, 480], 0.05)), out: nach324 },
+  { id: '3.24', draw: abend(faehrt(h324, [960, 860], 0.04)), out: nach326 },
+  { id: '3.26', draw: abend(faehrt(h326, [960, 760], 0.04)), out: nach327 },
+  { id: '3.27', draw: abend(faehrt(h327, [960, 640], 0.045)), out: nach328 },
+  { id: '3.28', draw: abend(faehrt(h328, [960, 640], 0.05)), out: nach329 },
+  { id: '3.29', draw: abend(faehrt(h329, [960, 640], 0.045)) },
 ];

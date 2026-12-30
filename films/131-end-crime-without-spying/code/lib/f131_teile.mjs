@@ -849,16 +849,18 @@ export function klinke(ctx, x, y, w, { material = 'messing', nach = 'links', dru
   if (material === 'licht') ctx.globalAlpha *= an;
   scaled(ctx, x, y, w / 1000, (c) => {
     c.scale(flat, 1);
-    if (schild) form(c, (q) => q.roundRect(-190, -620, 380, 1500, 120), C[2], sh(-200, 0, 60, 0, C[0], 0.95), sh(-200, -640, 40, -200, C[1], 0.6));
-    form(c, (q) => q.arc(14, 26, 236, 0, 7), rgba(C[3], 0.55));
-    form(c, (q) => q.arc(0, 0, 226, 0, 7), C[0], sh(-200, -200, 20, 20, C[1], 0.9), sh(210, 220, 20, 20, C[2], 0.9));
-    if (schild) form(c, (q) => { q.arc(0, 520, 46, 0, 7); q.rect(-24, 540, 48, 120); }, C[3]);
-    c.rotate(way * -0 + (way < 0 ? -1 : 1) * druck * 30 * RAD);
-    const bar = [[0, 0], [way * 300, -6], [way * 700, -10], [way * 960, 26]];
-    form(c, limb3(bar.map(([px, py]) => [px + 16, py + 34]), [118, 92, 86, 74]), rgba(C[3], 0.5));
-    form(c, limb3(bar, [128, 98, 92, 80]), C[0], sh(0, -130, 0, 16, C[1], 0.95), sh(0, 130, 0, 0, C[2], 0.95));
-    form(c, (q) => q.arc(way * 960, 26, 80, 0, 7), C[0], sh(way * 960, -60, way * 960, 40, C[1], 0.95), sh(way * 960, 110, way * 960, 30, C[2], 0.95));
-    form(c, (q) => q.arc(0, 0, 118, 0, 7), C[0], sh(-90, -100, 20, 10, C[1], 0.95), sh(100, 110, 0, 0, C[2], 0.9));
+    // Türschild mit Schlüsselloch, eckiger Griff mit abgewinkeltem Ende: auch ganz nah sofort eine Türklinke
+    const [oben, hoch] = schild ? [-620, 1500] : [-330, 900];
+    form(c, (q) => q.roundRect(-150, oben + 22, 330, hoch, 34), rgba(C[3], 0.55));
+    form(c, (q) => q.roundRect(-165, oben, 330, hoch, 34), C[2], sh(-190, oben, 80, 40, C[0], 0.95), sh(-190, oben - 20, -20, oben + 260, C[1], 0.6));
+    form(c, (q) => { q.arc(0, 330, 44, 0, 7); q.moveTo(-20, 340); q.lineTo(20, 340); q.lineTo(34, 460); q.lineTo(-34, 460); q.closePath(); }, C[3]);
+    for (const y of [oben + 62, oben + hoch - 62]) form(c, (q) => q.arc(0, y, 24, 0, 7), C[0], sh(-20, y - 20, 8, y + 8, C[1], 0.9));
+    c.rotate((way < 0 ? -1 : 1) * druck * 30 * RAD);
+    const griff = [[-way * 40, -66], [way * 850, -58], [way * 950, -20], [way * 962, 190], [way * 868, 190], [way * 858, 62], [-way * 40, 70]];
+    form(c, griff.map(([px, py]) => [px + 16, py + 34]), rgba(C[3], 0.5));
+    form(c, griff, C[0], sh(0, 90, 0, 0, C[2], 0.95));
+    form(c, [[-way * 40, -66], [way * 850, -58], [way * 950, -20], [way * 840, -14], [-way * 40, -20]], C[1]);
+    form(c, (q) => q.roundRect(-96, -96, 192, 192, 22), C[0], sh(-90, -100, 20, 10, C[1], 0.95), sh(100, 110, 0, 0, C[2], 0.9));
     if (zu > 0) { // das Tuch, mehrmals herumgeschlungen
       const u = s2(zu);
       for (const [i, px] of [430, 330, 230].entries()) form(c, limb3([[way * px - 40, -150 * u], [way * px + 10, 0], [way * px + 50, 160 * u]], [70 * u, 84 * u, 66 * u]), TUCH.grund, sh(way * px - 80, -120, way * px + 10, 0, TUCH.licht, 0.85), sh(way * px + 90, 120, way * px, 10, TUCH.dunkel, 0.9), i === 1 && sh(way * px, -160, way * px, -60, TUCH.hell, 0.7));

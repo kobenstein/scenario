@@ -131,7 +131,7 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 3.09 | 5:51.3 | 4.5 | M | He is the one most at risk of shooting somebody, or of being shot. | ⇐ sein Schatten teilt sich. Er sitzt still, an der Wand hinter ihm zwei Schatten: einer hebt den Arm, der andere fällt. SHOOT · BE SHOT | N |
 | 3.10 | 5:55.7 | 1.6 | S | They tell him to his face. | ⇐ die beiden Schatten sind jetzt die drei Leute vor ihm. Über seine Schulter gesehen, sie stehen auf Augenhöhe, nicht darüber | N |
 | 3.11 | 5:57.4 | 0.9 | M | We know. | die erste hält ihm ein Foto der Straße hin, WE KNOW. | B |
-| 3.12 | 5:58.2 | 1.5 | M | It has to stop. | die Nachbarin legt die flache Hand auf die Stufe, IT HAS TO STOP. | B |
+| 3.12 | 5:58.2 | 1.5 | M | It has to stop. | die Nachbarin hebt die offene Hand, IT HAS TO STOP. | B |
 | 3.13 | 5:59.7 | 1.7 | M | Here is help. | die dritte macht die Mappe auf, warmes Licht fällt ihm auf die Schuhe, HERE IS HELP. | B* |
 | 3.14 | 6:01.4 | 3.4 | M | He may have been waiting for handcuffs, or for a bullet. | ⇐ der Bügel der Mappe ist ein Metallring. THUMBNAIL B: riesige goldene Handschellen hängen über ihm wie eine Brücke, ein Ring offen · „or for a bullet“ durch den zweiten Ring fliegt langsam eine Kugel heran, groß wie ein Auto | N* |
 | 3.15 | 6:04.8 | 4.4 | M | Instead, three people are standing there because they want him to live. | Kugel und Schellen lösen sich in Abendlicht auf, durch den offenen Ring sieht man die drei auf der Treppe stehen, einer hält ihm die Hand hin | B* |

@@ -161,16 +161,16 @@ Hinter „⇐“ steht in jeder Bildzeile, aus welchem Ding des vorigen Bildes s
 | 2.34 | 2.35 | Eine Schattenkante steigt schräg ins Bild, die Kamera fährt von dieser Kante zurück, bis man den Umriss sieht. 2.36 ist ein Beat |
 | 2.35 | 2.37 | Hinein in dieselbe Schattenkante, dann zieht der Schatten als Band nach links oben über das Bild: vor ihm noch die Straße, hinter ihm schon die Marmorstufen |
 | 3.02 | 3.03 | Die Kamera fährt in den letzten hellen Platz hinein, die Schattenflecken werden zu Leuten auf dem Platz von oben |
-| 3.03 | 3.04 | Zwei riesige Marmorstufen steigen von unten auf, sinken wieder und geben die Straße frei. 3.05 ist ein Beat |
-| 3.05 | 3.06 | Die erste Sprechblase schwebt herüber, legt sich flach und ist der Kreidekreis |
+| 3.03 | 3.04 | Die Kamera sinkt an der Stirn einer riesigen Marmorstufe vorbei: darüber noch der Platz, darunter schon die Straße. 3.05 ist ein Beat |
+| 3.05 | 3.06 | Die erste Sprechblase schwebt herüber, legt sich flach und ist der Kreidekreis. Die fünf stehen erst auf, wenn der Kreis liegt |
 | 3.06 | 3.07 | Die Kreidelinie läuft aus dem Ring heraus und ist die Bordsteinkante, das Plan-Blatt schiebt sich darüber |
 | 3.07 | 3.08 | Die Kamera zieht von den Schuhen zurück, dieselben drei gehen weiter |
 | 3.08 | 3.09 | Die Kamera geht an ihn heran, sein Schatten teilt sich in zwei |
-| 3.09 | 3.10 | Die zwei Schatten füllen die Wand, aus ihnen treten die drei Leute. 3.11 bis 3.13 sind Beats |
+| 3.09 | 3.10 | Die Kamera geht um eine nahe Hausecke hinter ihn, dort stehen Umrisse wie an der Wand und werden die drei Leute. 3.11 bis 3.13 sind Beats |
 | 3.13 | 3.14 | Aus dem Licht der Mappe hebt sich ein goldener Ring, er ist die offene Schelle. 3.15 ist ein Beat |
 | 3.15 | 3.16 | Der Ring schließt sich und weitet sich zum goldenen Rahmen, darin schwenkt es zum Rednerpult |
 | 3.16 | 3.17 | Der Rahmen öffnet sich, bis der Clip das Bild füllt |
-| 3.17 | 3.18 | Der Rahmen legt sich um den Clip, fällt flach zu Boden und ist die goldene Schnur. 3.19: die Schnur wird fest und ist die Schwelle |
+| 3.17 | 3.18 | Der Rahmen legt sich um den Clip, das Bild geht aus, der Rahmen fällt flach zu Boden und ist die goldene Schnur. 3.19: die Schnur wird fest und ist die Schwelle |
 | 3.19 | 3.20 | Hinter der Schwelle klappt die Straße hoch. 3.21 ist ein Beat |
 | 3.21 | 3.22 | Der Bildschirm dreht sich um, auf seiner Rückseite liegt der Raum von oben. 3.23 ist ein Beat |
 | 3.23 | 3.24 | Deine Sprechblase geht auf und gibt die Marmorstufen frei. 3.25: Rückzug, bis die Stufen Balken sind |
@@ -179,24 +179,73 @@ Hinter „⇐“ steht in jeder Bildzeile, aus welchem Ding des vorigen Bildes s
 | 3.27 | 3.28 | Hinein in das Telefon |
 | 3.28 | 3.29 | Die offene Hand nimmt eine Kreide, hinter ihr schieben sich die Tafeln hoch. 3.30 ist ein Beat |
 | 4.01 | 4.02 | Der Kreidestaub löst sich von der Tafel, jedes Korn ist ein Blatt Papier und legt sich auf den Berg |
-| 4.02 | 4.03 | Die Kamera steigt auf die Schnittkante des abgetragenen Bergs, dieselben Lagen liegen unter dir |
-| 4.03 | 4.04 | Hinein ins goldene Tuch an der Kamera, der Stoff strafft sich und ist die leuchtende Tischplatte. 4.05 ist ein Beat |
+| 4.02 | 4.03 | Die Kamera steigt auf die Schnittkante des abgetragenen Bergs, von dieser Linie aus geht der Himmel als Band auf, dann steigen die Leute auf die Kante |
+| 4.03 | 4.04 | Das goldene Tuch der Kamera weht als breite Bahn durchs Bild: links noch der Himmel, rechts schon die Werkstatt. 4.05 ist ein Beat |
 | 4.04 | 4.06 | Kein Verwandeln, ein Weg: die Kamera geht auf deine Bank zu, du drehst dich zum Licht. 4.07 ist ein Beat |
 | 4.06 | 4.08 | Der Stift in deiner Hand rollt nach vorn, stellt sich auf und bohrt sich in die Werkbank. 4.09 und 4.10 sind Schwenks an derselben Werkbank |
-| 4.10 | 4.11 | Der Zettel bleibt an seiner Nadel, die Wand weicht zurück und ist die mittlere von drei Tafeln. 4.12 ist ein Beat |
-| 4.12 | 4.13 | Die drei Tafeln schieben sich wie Fensterscheiben übereinander. 4.14 ist ein Beat |
-| 4.14 | 4.15 | Hinein in die eine Zeile, auf der noch Staub liegt. 4.16 und 4.17 sind Beats |
+| 4.10 | 4.11 | Der Zettel bleibt an seiner Nadel, die alte Wand wird um ihn herum kleiner und verschwindet hinter ihm. 4.12 ist ein Beat |
+| 4.12 | 4.13 | Die drei Tafeln schieben sich übereinander, das E fällt dir aus der Hand, du drehst dich um und bleibst da. 4.14 ist ein Beat |
+| 4.14 | 4.15 | Hinein in die eine Zeile, auf der noch Staub liegt: von ihr aus geht das neue Bild als Band auf, du bleibst unter uns zurück. 4.16 und 4.17 sind Beats |
 | 4.17 | 4.18 | Zwei Kreidebalken richten sich auf und sind die Pfosten der Haustür |
 | 4.18 | 4.19 | Hinein in die Sprechblase bis zum Wort home., dann geht die Kamera um das Wort herum: von hinten ist es Kulisse |
 | 4.19 | 4.20 | Der Lichtstreifen zwischen den Buchstabenschatten öffnet sich als Karte, das Gold zieht sich ins Haus zurück |
 | 4.20 | 4.21 | Die Kante, an der DANGER endet, kippt in die Waagrechte und ist der Bordstein |
-| 4.21 | 4.22 | Die zehn langen Schatten richten sich auf und sind Zaunpfähle. 4.23 ist ein Zoom auf den Mann mit dem Schlüssel |
-| 4.23 | 4.24 | Sein Schlüssel wird riesig und fährt ins Schloss, das man im Schnitt sieht. 4.25 ist ein Beat |
+| 4.21 | 4.22 | Der Bordstein steigt durchs Bild, darunter liegt die Festung, die zehn langen Schatten sind ihre Zaunpfähle. 4.23 ist ein Zoom auf den Mann mit dem Schlüssel |
+| 4.23 | 4.24 | Rund um seinen Schlüssel geht das Schloss im Schnitt auf, der Schlüssel wird riesig und fährt hinein. 4.25 ist ein Beat |
 | 4.25 | 4.26 | Einer der Riegel wird die Vorhangstange, der Vorhang zieht auf |
-| 4.26 | 4.27 | Der weiße Fleck in der Straße wird das Kuvert auf der Schwelle |
+| 4.26 | 4.27 | Eine Schneewehe steigt durchs Bild, der weiße Fleck wird das Kuvert auf der Schwelle |
 | 4.27 | 4.28 | Der Schnee ist Kreidestaub, die Tafel fährt von oben herunter. 4.29 ist ein Beat |
-| 4.28 | 4.30 | Das Echo des Satzes zieht sich in senkrechte Striche und ist die Maserung der geschlossenen Tür |
+| 4.28 | 4.30 | Das Echo des Satzes zieht sich in senkrechte Striche, von der Türmitte aus geht die Wand nach beiden Seiten auf |
 | 4.30 | 5.01 | Naht, harter Schnitt: `klinke(ctx, 1170, 470, 640, { nach: 'links', tuch: 1 })` mittig auf der Klinke, Tür `haustuer` X 420, Y 2670, h 5000, die Tuchschnur läuft zum Haken am Rahmen bei etwa (1680, 550) |
+| 5.01 | 5.02 | Der Lichtspalt neben der Klinke geht auf, das Türblatt schwingt weg, das Tuch löst sich und ist das Fähnchen über dem Parkplatz |
+| 5.02 | 5.03 | Die Kamera senkt sich durch den Asphalt auf eine Flurwand, das Fähnchen reißt los und legt sich dem falschen Schatten um die Schultern |
+| 5.03 | 5.04 | Die Fußleiste steigt und ist die Hallenkante, der Umhang streckt sich zum Läufer vor den dreien. 5.05 ist ein Beat (drei Hauben, sechs Kerzen) |
+| 5.04 | 5.06 | Zoom auf die vorderste Haube, bis sie halb so breit ist wie das Bild, dann hebt sie sich. 5.07 ist eine Fahrt an der Tafel entlang |
+| 5.06 | 5.08 | Das Haus auf dem Teller bleibt stehen, Front klappt zu, Dach landet, die Glasglocke senkt sich. 5.09, 5.10 sind Beats |
+| 5.08 | 5.11 | Das Bild ist nur ein Plakat und reißt in fünf Bahnen ab, darunter liegt die alte Straße mit „Deploy total public surveillance“. Die Gemini-Scheibe bleibt |
+| 5.11 | 5.12 | Geminis Scheibe ist die Iris des rechten Auges, die zwei anderen kommen daneben herunter, dieselbe Straße. 5.13: vier Mauern fallen dazwischen, 5.14: Zoom in Geminis Raum |
+| 5.12 | 5.15 | Die Kamera fährt zurück, Geminis Raum ist ein Zimmer im Haus voller Zimmer |
+| 5.15 | 5.16 | Die Kamera sinkt am Haus entlang auf blanken Boden, das Kabelbund windet sich und ist im Spiegelbild die Krone |
+| 5.16 | 5.17 | Die Wasserlinie steigt aus dem Bild, das Spiegelbild richtet sich auf und sitzt im Sessel |
+| 5.17 | 5.18 | Der Sessel dreht sich um, die Hauswand ist die Kante zwischen heute und später. 5.19 ist ein Beat |
+| 5.18 | 5.20 | Die Schrift streicht sich durch, der letzte Strich richtet sich auf, wischt die Stube weg und bleibt als Spiegelrahmen stehen |
+| 5.20 | 5.21 | Der goldene Rahmen bleibt, im Glas wird es Holz: der Spiegel ist die geschlossene Tür. 5.22 ist ein Rückzug, 5.23 ein Beat (deine Hand) |
+| 5.21 | 5.24 | Der Lichtstreifen unter der Tür öffnet sich nach oben und unten, dahinter liegt das Haus im Schnitt. 5.25: Fahrt eine Tür weiter |
+| 5.24 | 5.26 | Aus der Rosette der hohen Klinke wächst das Glas, der Hebel geht in Claudes Logo auf |
+| 5.26 | 5.27 | Ein Strahl des Logos wird immer länger, teilt das Lid von oben bis unten und ist der Türspalt. 5.28 ist ein Beat |
+| 5.27 | 5.29 | Durch den Spalt hinaus zur Sprechblase |
+| 5.29 | 5.30 | Zoom auf eine dunkle Tür der Reihe, dieselbe Tür. 5.31 ist ein Beat |
+| 5.30 | 5.32 | Der Kassenzettel wird das Wäschezeichen im goldenen Tuch |
+| 5.32 | 5.33 | Das Tuch schlägt sich ein und ist Einwickelpapier auf dem Tresen. 5.34: Die Kamera senkt sich 720 px bis zu den Stiefeln |
+| 5.33 | 5.35 | Die Kante unten am Tresen ist der Bordstein und steigt aus dem Bild, darunter liegt die Straße bei Nacht |
+| 5.35 | 6.01 | Naht, harter Schnitt: Tuch `ausgebreitet` 430 x 268, Mitte (960, 520) |
+| 6.01 | 6.03 | Ein Ende des Knotens hängt als Lesebändchen herunter, die Kamera fährt an ihm entlang ins Buch. 6.02 ist ein Beat |
+| 6.03 | 6.04 | Eine Buchseite stellt sich auf, dreht sich bis zur Kante und ist die Tür im Hausschnitt. 6.05, 6.06 sind Beats (der Kratzer legt Ocker frei) |
+| 6.04 | 6.07 | Werbepause, harter Schnitt: Ocker unter dem Kratzer, Licht im Archiv |
+| 6.07 | 6.08 | Die Kamera steigt auf, die zehn Mappen auf dem Boden richten sich ins Raster aus. 6.09 ist ein Beat (neun YES) |
+| 6.08 | 6.10 | Eine Mappe klappt auf, dahinter liegt die Haustür. 6.11 ist ein Beat (Schnee, sechs Spuren hin und zurück) |
+| 6.10 | 6.12 | Das Schneefeld zieht sich zum Umriss der USA zusammen, die Tür wird die eine leuchtende Stadt |
+| 6.12 | 6.13 | Zoom in die leuchtende Stadt, ihre Dächer sind Pappdeckel |
+| 6.13 | 6.14 | Die Stadt zieht sich in den Drahtkorb des Mikrofons zusammen |
+| 6.14 | 6.15 | Das Mikrofon schwingt groß an der Kamera vorbei. 6.16 ist ein Beat |
+| 6.15 | 6.17 | Die Zeilen des Zitats werden Kreidestriche und richten sich zu zwei Blöcken auf. 6.18 ist ein Beat (Hand auf der Kreide) |
+| 6.17 | 6.19 | Der Block RAPE wächst und ist das Rolltor DETROIT |
+| 6.19 | 6.20 | Das Tor fährt hoch, die Kamera hindurch in die Halle, ein Regalfach rahmt sie ein |
+| 6.20 | 6.21 | Ein Regalpfosten wischt vorbei, eine Schachtel ganz nah. 6.22: Rückzug, die Schachteln glimmen als Laternen |
+| 6.21 | 6.23 | Durch die mittlere Laterne, die Person darin dreht sich und geht los (vier Rahmen) |
+| 6.23 | 6.24 | Durch das Regalfach, den vierten Rahmen, in den Gang |
+| 6.24 | 6.25 | Die Karteikarte mit dem einen Strich wächst und wird das Clipbild (`openInto`) |
+| 6.25 | 6.26 | Der Clip schließt sich ins Etikett der Schachtel auf Kym Worthys Schulter |
+| 6.26 | 6.27 | Die Schachtel fällt auf die Karte und ist der Punkt, von dem alle Fäden ausgehen. 6.28: Riegel, Fahrt zurück in ein Regal |
+| 6.27 | 6.29 | Ein Regalpfosten wischt vorbei, die Fächer sind leer, dahinter liegt die Straße. 6.30: Fahrt durch das leere Fach |
+| 6.29 | 6.31 | Durch den Vorhangspalt mit dem Cyan-Punkt in den Suchbildschirm |
+| 6.31 | 6.32 | Das Suchfeld zieht sich zum Faden an der Stoßstange zusammen |
+| 6.32 | 6.33 | Aus dem Auto wächst sein Schild als Suchfeld, die Streifen stapeln sich |
+| 6.33 | 6.34 | Ein Streifen wird groß und ist das Formular REASON |
+| 6.34 | 6.35 | Das Formular teilt sich in zwei Karteikarten, dazwischen steht die Astra-Scheibe. 6.36, 6.37 sind Beats |
+| 6.35 | 6.38 | Die Karten rücken klein nach rechts, die Scheibe dreht sich um und trägt den Satz. 6.39, 6.40 sind Beats (die Planken tauschen) |
+| 6.38 | 6.41 | Nach der Werbepause stellen sich die zwei Planken auf und sind die Türpfosten |
+| 6.41 | 7.01 | Naht, harter Schnitt: Türrahmen x 760 bis 1160 |
 
 ## Genauigkeit
 - **Nie zeigen:** Gewalt, Opfer, Kinder in Gefahr. Türen, Licht, Schatten, Telefon genügen. Keine Küchentische, Bäckereien, Kaffeetassen, Großmütter (Lino, 30.12.).
