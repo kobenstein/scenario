@@ -1,6 +1,12 @@
 # Film #132 „3 AIs Invented the Perfect Political Party for the US“
 
-Stand 30.12.2026, Konto B. **Skript fertig, wartet auf Linos Ja.** Danach geht der Film auf „frei“ und Konto A produziert ihn (Lino, 30.12.: „das script auf github so das ich es über jakobs account umsetzen kann“).
+Stand 30.12.2026. **Skript und Hörfassung fertig, von Lino an Konto A übergeben** („bitte script un d hörfassung auf github damit ich am jakob account weiter machen kann“). **Den Text hat Lino noch nicht ausdrücklich bestätigt: vor der Stimme das Skript bestätigen lassen.**
+
+## So geht es weiter (Konto A)
+1. In `films/belegung/132.json` Konto A und `baut` eintragen, mergen.
+2. Lino fragen, ob vo-v8 so bleibt. Änderungswünsche ins `regeln/feedback-log.md`, dann neue Fassung und nur die geänderten Sätze neu prüfen.
+3. Titelbilder A/B/C, Bildplan, Clips holen und am Ton prüfen. Das geht schon vor Linos Ja.
+4. Nach dem Ja: Stimme, Bau, Musik, Render nach dem Skill `good-takeoff-pipeline`. Vor dem Hochladen sieht Lino die Vorschau.
 
 **Maßgeblich:** [vo-v8.txt](../../skript/vo-v8.txt), rund 3.800 Wörter, 23 bis 24 Minuten. Alles davor sind Vorstufen.
 
@@ -13,7 +19,7 @@ Stand 30.12.2026, Konto B. **Skript fertig, wartet auf Linos Ja.** Danach geht d
 - Aufbau: [GERUEST.md](../../skript/GERUEST.md) (Stand vor den Kritik-Runden, das Skript geht vor). Fakten mit Quellen: [faktenzettel.md](../../skript/faktenzettel.md)
 - Zuschauer-Kritik: [kritik.md](../../skript/kritik.md). Regel-Prüfung: [regelcheck.md](../../skript/regelcheck.md)
 - Hörfassung neu erzeugen: [hoerfassung_kokoro.py](../audio/hoerfassung_kokoro.py)
-- Clips C1 bis C3 mit Quellen: privates Repo `uebergabe/132/`
+- Hörfassung (22:43 Minuten, auch 1,5-fach) und Clips C1 bis C3 mit Quellen: privates Repo `good-takeoff-intern/uebergabe/132/`
 
 ## Regeln, die hier besonders gelten
 - **Ich-Erzähler** ist Linos Wunsch und geht vor REGELN §1.6.
