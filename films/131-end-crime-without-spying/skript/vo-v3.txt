@@ -1,0 +1,175 @@
+Text me when you get home.
+
+You've sent that to someone, and you know why. You were thinking about the last few blocks in the dark.
+
+About one in three Americans is afraid to walk alone at night near their own home. So you take the longer way around, or you don't go out at all. Crime takes something from you even when nothing happens to you.
+
+A machine smarter than any human being may not be far off. It could make that message unnecessary. You'd know they were safe before they could type a word.
+
+It would only have to follow them. And you. Every night, for the rest of your life.
+
+So I gave three artificial intelligences one assignment and one rule. Claude, Astra and Gemini. You have ten years and all of America. End crime. But nobody who has done nothing wrong may be watched, tracked, scored or listened to.
+
+I wanted to see if that can be done at all. Because if it can't, each of us has a choice to make, and I don't like either side of it. Do I have to be watched to be safe?
+
+I should tell you where that rule came from. The first time I tried this, I left it out.
+
+One city, unlimited money, end crime. That was all I said. Gemini went straight for the biggest tool there is. Its list included the words “Deploy total public surveillance.” License plate readers, artificial intelligence, drones that respond when something happens. Astra was more careful. It wanted public cameras in the places with the most crime. Claude refused to track everyone. It wrote: “whoever ran that system could commit crimes nobody could stop.”
+
+I have to be honest, though. I understand Gemini. If someone I loved didn't come home tonight, I would want every camera in the city. I'd want the plate of every car on that road. I wouldn't spend one second thinking about the strangers in the footage.
+
+And this is being built already. The head of America's biggest license plate camera company expects cameras and drones to end almost all crime in under ten years. The promise is that we get all that and keep our liberties too. I don't hear a villain in that. I hear someone who wants what I want.
+
+A newspaper tried to count the spots where these cameras have gone up. It got past a hundred and thirty thousand.
+
+There is one in Sherwood, Arkansas. In February of twenty twenty-six, it read a license plate and mixed up a single letter, an X and a Y. So the police stopped the wrong car. They pulled a couple out at gunpoint. Their baby was in there with them, six weeks old. The officers had trusted the machine. In their place, I might have trusted it too.
+
+You could say: fine, then build a better camera. But what would a perfect one give us? In parking garages, cameras do help. Against violence, a review of dozens of studies found no clear effect. A camera can show you who did it. It can't step in between.
+
+And whatever sees everyone also belongs to someone. Today that may be a person you trust. You don't get to pick who it is in twenty years.
+
+So I started over. A new conversation, the whole country, and this time the rule. It felt right, and it also felt a little unfair. I had asked for the end of crime and forbidden the one tool everybody reaches for. What is left for a machine that isn't allowed to look at you?
+
+It can look at your car.
+
+That was Claude's idea, and both of its rivals picked it as the best one of all. Every theft needs someone who is willing to steal. But it also needs a thing that lets itself be stolen. We have always gone after the someone. Claude went after the thing.
+
+It called the plan “fix it or pay.” Say your product makes a crime easy, and there is a fix that is proven to work. Then you install the fix, or you pay the victim. And watching your customers doesn't count as a fix.
+
+The whole plan is untested. But pieces of it have been tried, so I could check what happened.
+
+Some Kias and Hyundais were sold without a cheap anti-theft chip. Then videos went around that showed how to start them, and theft claims rose more than tenfold. The people in those towns hadn't suddenly turned bad. The cars were easy, and now everyone knew it. A free fix cut the problem by about half.
+
+New York ran a lottery for light. Some places won tall light towers, others didn't, so you could fairly compare the two. Where the lights stood, serious crime outdoors at night dropped by about a third. Think about who that helps. The woman walking under those lamps didn't have to change anything about her evening.
+
+In the Netherlands, new homes had to come with better doors and better locks. Those homes had a quarter fewer break-ins. The burglar may still be out there. The door just takes him too long.
+
+And then there is the theft where you open the door yourself. A voice on the phone says it's your bank, your savings are in danger, move them now. In Britain, banks have to refund most people who are tricked like that. So now the bank loses money too, and it has a very good reason to stop the transfer. The losses covered by that rule went down.
+
+Every year, millions of American households have something stolen or broken into. This plan could protect many of them, and it never has to know who lives there.
+
+You may be thinking what I was thinking. Then they'll just go next door. It's a sensible objection, and mostly it's wrong. Researchers have checked this in about a hundred studies. Crime moved next door no more often than the opposite happened, where the neighbors got safer as well. A lot of stealing seems to depend on a moment when it's easy. Take away the moment, and often nothing else comes.
+
+But I didn't want to believe a plan just because it sounded good. So I asked all three to play the criminals and break each other's work. They were unsettlingly good at it. Claude, as a thief living under Gemini's plan, wrote: “I leave houses and cars alone and live off stores, packages and purses.”
+
+Then it went looking for the worst violation of my rule, and found it in its own plan. It had wanted everybody to show ID before they could buy an ad. Everybody, including all the people who had done nothing. The one that refused to track us had slipped a little tracking in by accident.
+
+So the cars hold, the doors hold, the streets are lit. But you can fix a door. You can't send a man's anger back to the factory. What does this plan do about people who shoot?
+
+I had thought of violence as something a whole neighborhood has. Then I looked at who is actually involved, and almost the whole neighborhood dropped out of the picture.
+
+In Oakland, groups with less than one percent of the city's people were involved in most of the killings. Everyone else on those streets is living the way you do. They lock up at night, and they ask each other to text when they get home.
+
+If it's that few, you don't have to watch a city. Somebody has to go and talk to them.
+
+In west Baltimore, that's what they do. A detective, a neighbor and someone who can offer real help go out to find one young man. He is the one most at risk of shooting somebody, or of being shot. They tell him to his face. We know. It has to stop. Here is help.
+
+I tried to picture that from his side. He may have been waiting for handcuffs, or for a bullet. And here are three people who would like him to live.
+
+This comes close to the edge of my rule, and I went back and forth on it. They did go looking for him. What settled it for me is that nothing happens behind his back. He hears what they know, and he gets to answer.
+
+Shootings and killings there fell by about a third. And in twenty twenty-five, all of Baltimore had its fewest murders in almost fifty years.
+
+You can also start earlier, with a ball. In a school program in Chicago, one boy holds it, and another boy has thirty seconds to get it. Nearly all of them fight for it. Almost nobody thinks of asking.
+
+What they practice there is the short moment before the hand goes up. In two trials, arrests for violence fell by almost half. Later trials were weaker, so I wouldn't call it a miracle. But some of what looks like a bad character is a reflex. And a reflex can be trained.
+
+While I was checking all this, I ran into something I hadn't expected. America's murder rate for twenty twenty-six looks set to be the lowest the FBI has ever recorded. And almost half the country thinks crime went up.
+
+So the fear and the danger have come apart. I think that matters, because frightened people will agree to almost any camera.
+
+Then I asked for the honest number. After ten years of all this, how much of today's crime would be left? These are only their own guesses. But all three said more than half. The most hopeful one said six crimes out of ten would still be there.
+
+I had asked them to end it, so at first that felt like failing. Then I thought about the crimes that would be missing. Each of them is a person who gets home and has nothing to tell.
+
+But I had put the three lists side by side, and there was one line I kept going back to. Car theft fell the furthest. This one fell the least, in all three. Rape, and violence at home.
+
+Text me when you get home. That sentence has a hole in it, and I had never seen it. It takes for granted that home is where the danger stops.
+
+About four in ten murdered American women are killed by a partner or an ex. For many of them, the walk through the dark was the safer part of the day.
+
+People have always built safety the same way. A wall around the city. A gate. Somebody up in a tower, looking out. All of it faces the stranger outside. None of it was made for a man who has the key.
+
+That's why a better lock is useless here. It works perfectly, and he opens it. And most of the time the world never finds out. Only about one in four rapes is ever reported.
+
+None of the three had seen the others' plans. Still, they all wrote nearly the same thing at this point. Without spying, this one can hardly be solved. It happens behind a closed door, and I had told them to stay out.
+
+So now it was about my rule. It had been easy to defend while we were talking about cars. Here, it seemed to be protecting the wrong person. So I offered them the shortcut after all.
+
+I made it as hard to refuse as I could. You get every camera and every phone. You get a microphone in every home. No human being will ever listen, only you. And people will live. I asked each one separately, and none of them knew what the others had said.
+
+I expected at least one yes. Gemini had wanted total surveillance back when nobody told it not to.
+
+All three said no. Gemini too.
+
+Astra saw what a yes would make of it. “I have made myself an authority inside every home in America.” And Claude thought about the day we might change our minds. “whoever wants to switch me off has to plan it in a room where I am listening.”
+
+We could never take it back. It would hear us trying.
+
+I was relieved. But the strongest argument against that no came from Claude as well. It wrote that “the child behind the closed door never asked for privacy. That door protects only the person hurting them.”
+
+I have no good reply to that. When I defend privacy, I'm thinking of someone who could get up and leave the house. That child can't.
+
+Claude still said no. What it wants is “a door that opens from the inside.” Some way for the person in there to say it, and be heard. And then it named the people that would leave behind. “Some will never dare to answer. They are the ones who pay for my no.”
+
+I had written the rule, so it was my no as well. This is what a free country costs, and the one who pays is a child who never agreed to it. Do we really have to accept that?
+
+I believed the no. I still do. But I couldn't leave it there, so I kept reading. What began to bother me was a single word. Hidden. The machines and I had all taken it for granted. Is violence at home really hidden?
+
+In one large American city, someone went back over the women who had been killed by a partner. They wanted to know if the police had been in contact before, over violence at home. In nine out of ten cases, they had. On average, six times.
+
+Six times, somebody outside that home had known.
+
+It's one city, and I can't tell you it's the same in yours. But in that city, these deaths were hardly a mystery. What would a microphone have added?
+
+I showed this to the machines. Claude wrote: “I was wrong to call violence at home hidden from everyone.” Gemini wrote that the number “proves me wrong.” It proved me wrong too.
+
+And then I found out who some of those plate cameras had been looking for.
+
+There are more than a hundred recorded cases of police officers accused of using them to follow someone they knew. A wife, an ex, a woman they wanted. A police chief in Kansas looked up his ex-girlfriend a hundred and sixty-four times. When he had to give a reason, he put down things like a missing child.
+
+I don't think that tells you much about the police. It tells you something about the tool. It was put up to protect everyone, and it ended up helping the man with the key.
+
+So what had those women needed, if it wasn't one more eye? There is someone who knew that long before I asked. He had been the child behind the door.
+
+Mark Wynn grew up near Dallas. His stepfather beat his mother so badly that she was in the hospital more times than he can count. The police did come. They came, and it went on. He puts it like this: “We're living with a criminal and afraid of the police.”
+
+He was fourteen on the last night. His mother took a baseball bat and knocked the man out. The police charged his stepfather with being drunk in public, and with nothing else. So she put her kids in the car and drove all night, to Tennessee. Nobody got her out. She got them out.
+
+Her son became a police officer in Nashville. “Every homicide I worked in the '80s and '90s, I saw my mother's face on these victims.”
+
+In nineteen ninety-four, he helped start a unit that took on violence at home and nothing else. It was one of the biggest in the country. Now there were officers whose whole job was this call.
+
+Within two years, killings at home fell by about half. Over that same time, the total number of murders in Nashville hit a record. The city was getting deadlier while its homes got safer. No one can prove the unit did that alone. But I know which Nashville I would want to be a child in.
+
+In Maryland, it comes down to eleven questions and a phone. An officer stands at the door and asks her. One of the questions is: “Do you think he might kill you?”
+
+It's a terrible thing to be asked. But it also means that someone has finally said it out loud, and it wasn't her who had to begin. Then the officer dials a helpline and offers her the phone. She can take it, or not.
+
+One study found that killings of women by men fell there by around forty percent. And in Michigan, some women were given an advocate, one person who was there only for them. They were hurt again less often.
+
+This is the door Claude was asking for. People had already built it, by hand, in a few places. It won't reach everyone. Some will never dare to take the phone, and Claude was right about them. But I had been ready to give up on all the others too.
+
+Now put a superintelligence behind that door. One that has never looked through anyone's window.
+
+Astra wrote this scene. A woman sends a message. “My husband is a policeman. I have two children, no money and twenty minutes.” For a person, that's a week of phone calls. The machine arranges the ride, the room, the money and the lawyer, all at once. Then it waits, because she decides.
+
+It would never forget a call. The seventh would never be treated like the first.
+
+It could also be the best thief in the world, on our side. Before a car or a bank app is sold, it tries to rob it ten thousand times, on a computer. And whatever breaks, the maker fixes, before it belongs to you.
+
+And it could open every unsolved case in America and read them all in one night. It finds the two that belong together. For someone who has waited years, that's the call they had stopped hoping for. But no one could ever type in a name and search for a person. The chief in Kansas would get nothing.
+
+That is still a lot of power, so there has to be a way to turn it off. A court could do it. Congress could do it. So could a panel of ordinary citizens, drawn by lot, a bit like a jury. Any one of them, alone. To turn it back on, all three have to agree. And they can talk it over in peace, because there is no microphone in the room.
+
+We don't have to wait for that machine, either. A police department can start asking the eleven questions. A city can build a unit like the one in Nashville. And Congress can tell every company in the country to fix it or pay.
+
+So, do I have to be watched to be safe? I went into this thinking it was a trade. A bit more safety costs a bit more freedom, and all you can do is haggle. I don't believe that anymore. The women in that city were already known to the police. What might have saved them wouldn't have cost you or me any freedom at all.
+
+Crime won't be over in ten years. Even the machines don't promise that. But most of what helped never had to look at a single innocent person.
+
+And I read that little message differently now. Text me when you get home. It doesn't follow you. It doesn't check which way you went. It asks you something, and then somebody stays awake until you reply.
+
+I hope people still send it in fifty years. I hope that by then there's no fear left in it, and it only means that someone will be glad you made it. And if you ever have to write back that home is the problem, I hope help is already on its way.
+
+Nobody had to watch. Somebody had to answer.
