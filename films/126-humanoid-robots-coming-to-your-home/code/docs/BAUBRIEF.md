@@ -1,6 +1,6 @@
 # Film 126 · Brief für jeden Bau-Agenten
 
-Aufruf jedes Agenten mit den Parametern `model: "opus"` und `effort: "max"`. Welches Teil deines ist, steht im Aufruf und unten.
+Aufruf jedes Agenten mit den Parametern `model: "opus"` und `effort: "high"` (Jakob 30.12.), Kritiker mit `effort: "max"`. Welches Teil deines ist, steht im Aufruf und unten.
 
 ## Zuerst laden und lesen
 1. Skills, volle Texte **aus dem Repo** (`regeln/skills/<Name>/SKILL.md`, die installierte Kopie ist älter und will noch three.js): `scenario-motion` (Kanalstil, gilt bei Widerspruch), `motion-director-gates`, `fluid-motion-design`, `world-class-motion-design`. Für Bilder mit Zahlen dazu der installierte Skill `dataviz`.
@@ -13,6 +13,7 @@ Aufruf jedes Agenten mit den Parametern `model: "opus"` und `effort: "max"`. Wel
 Ein echter Motion-Design-Film, keine animierte Illustration und keine Diashow. Jeder Satz hat sein eigenes, für diesen Film komponiertes Bild, das **wörtlich zeigt, was gesagt wird**. Ein Fremder ohne Ton muss das Standbild verstehen.
 
 - **Verboten:** Symbol mit Schlagwort in der Mitte, Text auf leerem Verlauf, immer gleiche Bildaufteilung, wiederkehrende fliegende Punkte, Gesichter, Rot, Logos, Porträts.
+- **Verbraucht (Jakob und Lino, 30.12., REGELN §16.9), auch als Nebensache im Bild:** Küchentisch, Esstisch, Kaffee, Tee, Wasserkessel, Zettel am Kühlschrank, Wecker, Bäckerei, Oma und Enkelin. Eine Küche gibt es nur, wo der Satz sie ausspricht. Dazu alles, was mit Flugzeugen zu tun hat.
 - **Gewollt:** große gestaltete Formen, ein Licht, das zur Geschichte gehört, echte Tiefe (3 bis 6 Ebenen), extreme Maßstäbe, Anschnitt, wechselnde Perspektiven (Schnitt, Draufsicht, ganz nah, Untersicht, über die Schulter), Material und Korn.
 - **Daran sind andere Filme hängen geblieben:** ein Bild, das nur aus Dingen auf einem Verlauf besteht · drei Bilder hintereinander mit dem Ding in der Mitte · Figuren, die schweben oder deren Hände neben dem Gegenstand greifen · eine Wand ohne Material · Übergänge, die am Ende um ein paar Pixel springen · ein großer Moment, der nach einer halben Sekunde vorbei ist.
 - **Größenverhältnis, im ganzen Film:** Der Riese ist gut dreimal so hoch wie du. Räume, Decken und Türen haben sein Maß, Möbel, Klinken und Klingeln deins. Bei der Straße, auf der er geht, sind auch die Häuser klein.
@@ -25,7 +26,9 @@ Die Bildliste sagt, **was** zu sehen ist. Aufteilung, Blickwinkel, Tiefe und Vor
 - Code und Kommentare auf Englisch, knapp, wie in `bausatz/`: sprechende Namen, eine Funktion je Ding, die Angaben als Kommentar direkt darüber. Keine Reste, keine auskommentierten Versuche.
 - Jedes Bild ist eine reine Funktion von `t`. Kein `Math.random`, kein `Date`. `ctx.globalAlpha` nur multiplizieren.
 - Bilder hängen an Zeilen und gesprochenen Wörtern, nie an Sekunden. In der Bildliste stehen die Wörter in „…“, das Bild dahinter kommt auf dieses Wort. Zeilen mit Marke B sind Beats im laufenden Bild und brauchen kein neues. Die Stimme wird an vier Stellen noch neu aufgenommen, die Zeiten verschieben sich also ein wenig: Mit Zeilen und Wörtern passt es dann von selbst.
-- Übergänge stehen in der Bildliste hinter „⇐“ und in der Übergangskarte: welches Ding aus A wird welche Form in B. Baue sie als `out: { k: 'fn', … }`, 1,2 bis 1,5 s, Landung auf dem Wort. Ist zwischen zwei kurzen Sätzen keine Zeit dafür, darf es auch 0,8 s dauern, aber nie ein harter Schnitt sein. Harte Schnitte gibt es nur an den fünf Werbepausen.
+- Übergänge stehen in der Bildliste hinter „⇐“ und in der Übergangskarte: welches Ding aus A wird welche Form in B. Baue sie als `out: { k: 'fn', … }`, 0,9 bis 1,5 s, je weiter der Weg, desto länger, Landung auf dem Wort. Danach hat das neue Bild eine halbe Sekunde ohne neue Hauptbewegung. Harte Schnitte gibt es nur an den fünf Werbepausen.
+- **Tempo (Jakob 24.12.: „vl minimal zu schnell“):** im Mittel mindestens 4 s je Bild, jedes steht mindestens 1,5 s ohne Übergang. Ist ein Satz dafür zu kurz, wird er ein Beat im laufenden Bild statt eines neuen: zwei Zeilen in einen Shot legen und bei der Abgabe melden. Was mit Absicht schnell ist, nennt der Shot in Sekunden: `fast: (s) => [[s.w('falls'), s.w('falls') + .4]]`.
+- Reine Zahlenlisten gehören nach `data/`.
 - **Echte Clips:** Der Shot davor bekommt `out: openInto([x, y, breite])`, der Shot danach die Angabe `screen: [x, y, breite]`. Beides ist ein 16:9-Feld, das im gezeichneten Bild schon als helle Fläche da ist. Vor jedem Aufruf `export CLIP_FRAMES=/home/user/f126/clipframes`.
 - Zitate wortgetreu wie in `docs/shots.md`, mit Namen. Behauptet wird nicht mehr als im Faktencheck: `../skript/faktencheck.md` und `docs/MOTION.md`, Abschnitt Genauigkeit.
 - Schrift im Film ist englisch. Zahlen und Zitate Instrument Serif ab 64 px, Beschriftung Inter ab 26 px, 54 px Rand, nichts unter `y = 885`.
@@ -37,7 +40,7 @@ Die Bildliste sagt, **was** zu sehen ist. Aufteilung, Blickwinkel, Tiefe und Vor
 1. Drei Zeilen je Bild vorab: Wo ist das Licht, was ist riesig, was sieht man ohne Ton? Dazu der Blickwinkel, damit er nicht zweimal hintereinander gleich ist. Erst dann Code.
 2. Bauen, dann Bogen ansehen (aus `code/`): `node ../../../bausatz/render.mjs --snap S.01,S.02,… --scale .4 --sheet /tmp/claude-0/f126/<teil>/bogen.jpg`. Jeden Übergang als Streifen: `--snap 12.0,12.1,12.2,…`. Einzelne Bilder auch in voller Größe ansehen.
 3. **Neben die Referenzbilder legen** und nur Licht, Schatten, Form, Maßstab und Tiefe vergleichen. Die schwächsten Bilder neu komponieren, nicht nachbessern. Wieder ansehen.
-4. `CHUNKS=<deine Datei> node --expose-gc ../../../bausatz/pruefen.mjs`, Vorschau rendern (`--scale .5 --jobs 2 --from … --to …`), `python3 ../../../bausatz/pruefen.py vorschau.mp4 --start …`. Alle Funde beheben.
+4. `CHUNKS=<deine Datei> node --expose-gc ../../../bausatz/pruefen.mjs`, Vorschau rendern (`--scale .5 --jobs 2 --from … --to …`), `python3 ../../../bausatz/pruefen.py vorschau.mp4 --start … --ausschnitte /tmp/claude-0/f126/<teil>/spruenge`. Jeden Ausschnitt ansehen, dazu jeden Übergang Bild für Bild (`python3 ../../../bausatz/streifen.py`). Alle Funde beheben.
 5. Abgeben, wenn du jedes Standbild als Plakat aufhängen würdest.
 
 **Abgabe:** Dateien, Pfad von Bogen und Vorschau, Messwerte, bekannte Schwächen, geänderte Bilder mit Zeile, was in den Bausatz gehört, neue starke Bilder für die Motivliste. Keine Selbstbenotung, das macht der Kritiker.
