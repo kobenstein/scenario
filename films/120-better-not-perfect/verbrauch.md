@@ -37,3 +37,5 @@ Grenze: nie über 20 Euro pro Film, wenn möglich weniger (Lino 29.12.). Vor jed
 | Regel-Prüfung v15 | Opus 5.6 | high | 159.237 |
 
 fal-Kosten bleiben 0 €. Hörfassung v16 mit Kokoro im Container, kostenlos.
+
+Hörfassung v17 (30.12.) ebenfalls mit Kokoro, kostenlos. Summe weiter 0 €.

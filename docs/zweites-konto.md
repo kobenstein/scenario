@@ -31,7 +31,7 @@ Die geplanten Aufgaben laufen nur in Konto A. In Konto B nicht noch einmal anleg
 
 ## Als Nächstes: Filme auf Vorrat
 
-Reihenfolge im privaten Repo: `good-takeoff-intern/uebergabe/plan-2026-12-31-bis-2027-01-05/README.md`. **Kein Film hat mehr einen festen Termin** (Lino 29.12.): so schnell wie möglich vorproduzieren, ein fertiger Film kommt auf den nächsten freien Tag um 17:00 Wien, vorher über die YouTube-API prüfen. **Konto A baut nur, was dort in der Spalte „Für Konto A“ freigegeben ist, zurzeit (29.12.) ist das keiner.** In Arbeit in Konto B: #117, #120, #129 und #130. Gültig ist immer `films/belegung/`.
+Reihenfolge im privaten Repo: `good-takeoff-intern/uebergabe/plan-2026-12-31-bis-2027-01-05/README.md`. **Kein Film hat mehr einen festen Termin** (Lino 29.12.): so schnell wie möglich vorproduzieren, ein fertiger Film kommt auf den nächsten freien Tag um 17:00 Wien, vorher über die YouTube-API prüfen. **Konto A baut nur, was dort in der Spalte „Für Konto A“ freigegeben ist, zurzeit (30.12.) ist das #120** ([STAND.md](../films/120-better-not-perfect/code/docs/STAND.md)). In Arbeit in Konto B: #129 und #130. Gültig ist immer `films/belegung/`.
 
 ## Übergabe Film #111 „AI Insiders: 2027 Will Feel Like 10 Years“: erledigt
 
