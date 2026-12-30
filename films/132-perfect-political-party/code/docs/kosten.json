@@ -48,6 +48,42 @@
   {
    "schritt": "Runde 5b Gemini",
    "usd": 0.137133
+  },
+  {
+   "schritt": "Durchgang 2, Runde 1 neu: Astra",
+   "usd": 0.666778
+  },
+  {
+   "schritt": "Durchgang 2, Runde 1 neu: Gemini",
+   "usd": 0.319401
+  },
+  {
+   "schritt": "Durchgang 2, Runde 2 neu: Astra",
+   "usd": 0.48153
+  },
+  {
+   "schritt": "Durchgang 2, Runde 2 neu: Gemini",
+   "usd": 0.406803
+  },
+  {
+   "schritt": "Zweiter Durchgang Runde 3 Streit (Astra, Gemini)",
+   "usd": 0.2394
+  },
+  {
+   "schritt": "Runde 4 Abstimmung, erster Anlauf (Astra, Gemini)",
+   "usd": 0.2017
+  },
+  {
+   "schritt": "Runde 4 zweiter Anlauf (Astra, Gemini)",
+   "usd": 0.2651
+  },
+  {
+   "schritt": "Runde 5 Astra",
+   "usd": 0.0981
+  },
+  {
+   "schritt": "Runde 5 Gemini",
+   "usd": 0.1471
   }
  ]
 }
