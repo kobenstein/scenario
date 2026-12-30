@@ -12,7 +12,7 @@
    "src_end": 2986.255,
    "lower_third": "ORIGINAL FOOTAGE · ALEX ZHAVORONKOV · INSILICO MEDICINE · THE BIOCENTURY SHOW, DEC 2026",
    "file": "C7.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
    "dur": 8.555,
    "slot_start": 149.6,
@@ -30,23 +30,23 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.0,
      "I can actually predict your age"
     ],
     [
-     2.65,
+     2.43,
      "by, you know, photo"
     ],
     [
-     4.19,
+     5.12,
      "better than I can predict it"
     ],
     [
-     6.45,
+     7.33,
      "by just looking at you."
     ]
    ],
-   "cue_end": 8.5
+   "cue_end": 8.75
   },
   {
    "id": "C4",
@@ -59,15 +59,15 @@
    "src_end": 261.0,
    "lower_third": "ORIGINAL FOOTAGE · HARVARD MEDICAL SCHOOL · 2023",
    "file": "C4.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
-   "dur": 14.98,
+   "dur": 14.975,
    "slot_start": 264.025,
-   "slot_end": 279.005,
+   "slot_end": 279.0,
    "sec": "3",
    "transcript": "We used to think that aging was like lines of a recipe being erased. Once a mutation occurred, the DNA code was lost forever. But now we know that cells still have the DNA intact. We just need to teach them how to read that code again.",
    "in": 264.025,
-   "out": 279.005,
+   "out": 279.0,
    "ampel": "gelb",
    "einordnung": "The Harvard lab behind that experiment explained it like this.",
    "burned": false,
@@ -77,43 +77,43 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.0,
      "We used to think that aging"
     ],
     [
-     1.88,
+     1.65,
      "was like lines of a recipe"
     ],
     [
-     3.55,
+     2.94,
      "being erased."
     ],
     [
-     4.39,
+     4.38,
      "Once a mutation occurred,"
     ],
     [
-     5.99,
+     5.96,
      "the DNA code was lost forever."
     ],
     [
-     7.92,
+     8.1,
      "But now we know that cells"
     ],
     [
-     9.59,
+     9.81,
      "still have the DNA intact."
     ],
     [
-     11.26,
+     11.98,
      "We just need to teach them"
     ],
     [
-     12.93,
+     13.55,
      "how to read that code again."
     ]
    ],
-   "cue_end": 14.93
+   "cue_end": 15.06
   },
   {
    "id": "C3",
@@ -126,15 +126,15 @@
    "src_end": 66.31,
    "lower_third": "ORIGINAL FOOTAGE · SHINYA YAMANAKA · NOBEL LAUREATE · NOBEL PRIZE, 2017",
    "file": "C3.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
    "dur": 13.26,
-   "slot_start": 330.735,
-   "slot_end": 343.995,
+   "slot_start": 330.73,
+   "slot_end": 343.99,
    "sec": "3",
    "transcript": "After 10 years, I'm going to have a small clinic. I have a medical license and I'm going to hire you as a receptionist. So, don't worry. It's a true story.",
-   "in": 330.735,
-   "out": 343.995,
+   "in": 330.73,
+   "out": 343.99,
    "ampel": "gelb",
    "einordnung": "The project was so risky that he made a young colleague an unusual promise.",
    "burned": false,
@@ -144,35 +144,35 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.09,
      "After 10 years,"
     ],
     [
-     1.44,
+     0.98,
      "I'm going to have a small clinic."
     ],
     [
-     4.29,
+     3.62,
      "I have a medical license"
     ],
     [
-     6.36,
+     5.89,
      "and I'm going to hire you"
     ],
     [
-     8.52,
+     7.38,
      "as a receptionist."
     ],
     [
-     10.08,
+     10.15,
      "So, don't worry."
     ],
     [
-     11.46,
+     12.32,
      "It's a true story."
     ]
    ],
-   "cue_end": 13.21
+   "cue_end": 13.45
   },
   {
    "id": "C6",
@@ -185,15 +185,15 @@
    "src_end": 2168.64,
    "lower_third": "ORIGINAL FOOTAGE · ALEX ZHAVORONKOV · INSILICO MEDICINE · THE BIOCENTURY SHOW, DEC 2026",
    "file": "C6.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
    "dur": 11.44,
-   "slot_start": 642.835,
-   "slot_end": 654.275,
+   "slot_start": 642.83,
+   "slot_end": 654.27,
    "sec": "5",
    "transcript": "There is no drug that has conclusively demonstrated the ability to give you one year of life if you are a healthy, optimized individual.",
-   "in": 642.835,
-   "out": 654.275,
+   "in": 642.83,
+   "out": 654.27,
    "ampel": "gelb",
    "einordnung": "Not today. Even the man whose machines designed rentosertib says so.",
    "burned": false,
@@ -203,31 +203,31 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.0,
      "There is no drug"
     ],
     [
-     1.5,
+     1.55,
      "that has conclusively demonstrated"
     ],
     [
-     4.36,
+     4.66,
      "the ability to give you"
     ],
     [
-     6.3,
+     6.44,
      "one year of life"
     ],
     [
-     7.65,
+     8.37,
      "if you are a healthy,"
     ],
     [
-     9.42,
+     9.3,
      "optimized individual."
     ]
    ],
-   "cue_end": 11.39
+   "cue_end": 11.59
   },
   {
    "id": "C14",
@@ -240,15 +240,15 @@
    "src_end": 464.6,
    "lower_third": "ORIGINAL FOOTAGE · MATT KAEBERLEIN · OPTISPAN PODCAST · 11 MARCH 2025",
    "file": "C14.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
    "dur": 14.22,
-   "slot_start": 742.915,
-   "slot_end": 757.135,
+   "slot_start": 742.91,
+   "slot_end": 757.13,
    "sec": "6",
    "transcript": "At the time, I was 53 years old, 53 and a half years old chronologically, and the results I got back were 43, 45, 48, 56, 57, 57, 60, 61, 61. So all over the map.",
-   "in": 742.915,
-   "out": 757.135,
+   "in": 742.91,
+   "out": 757.13,
    "ampel": "gelb",
    "einordnung": "He didn't just say it. He tested it on himself. On the same day, he sent his own sample to several test makers.",
    "burned": false,
@@ -258,39 +258,39 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.0,
      "At the time, I was 53 years old,"
     ],
     [
-     3.0,
+     2.42,
      "53 and a half years old"
     ],
     [
-     5.05,
+     3.6,
      "chronologically,"
     ],
     [
-     6.48,
+     4.84,
      "and the results I got back were"
     ],
     [
-     9.24,
+     6.38,
      "43, 45, 48,"
     ],
     [
-     10.23,
+     8.93,
      "56, 57, 57,"
     ],
     [
-     11.21,
+     11.5,
      "60, 61, 61."
     ],
     [
-     12.19,
+     13.21,
      "So all over the map."
     ]
    ],
-   "cue_end": 14.17
+   "cue_end": 14.43
   }
  ]
 }
