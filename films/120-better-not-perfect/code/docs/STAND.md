@@ -15,7 +15,7 @@ Stand 30.12.2026. **Frei für Konto A.** Lino hat das Skript am 30.12. für gut 
 ## Danach
 Ablauf nach Skill `good-takeoff-pipeline`: Stimme, Bildplan, Bau je Station mit Kritik, Ton, Render, Thumbnails, Upload.
 
-- **Kosten:** nie über 20 Euro bei fal für den ganzen Film, wenn möglich weniger. Bisher 0 Euro. Jeden Aufruf in [verbrauch.md](../../verbrauch.md) eintragen.
+- **Kosten:** Für diesen Film gilt keine fal-Grenze. Die 20 Euro betreffen nur Filme, in denen Gemini und ChatGPT über fal befragt werden (Lino 30.12.). Bisher 0 Euro, Ausgaben in [verbrauch.md](../../verbrauch.md) eintragen.
 - **Termin:** kein fester. Der fertige Film kommt auf den nächsten freien Tag um 17:00 Wien, aber **nicht vor dem 1.1.2027**, weil der Satz „From this January, New York makes the biggest labs report serious accidents“ erst dann stimmt. Kurz vor der Veröffentlichung prüfen, ob das Gesetz (RAISE Act) wirklich gilt.
 - **Thumbnails** fehlen noch.
 
