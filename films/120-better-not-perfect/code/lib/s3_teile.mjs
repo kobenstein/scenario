@@ -10,7 +10,7 @@
 //   maedchen(ctx, x, y, h, POSE3.sitzt, { t, … })      the girl from the side with free joints: x, y = her HIP (not her feet!), h = her standing height. Poses in POSE3, mixed with posen(a, b, u)
 // Also here: otter, wal (sperm whale), trompete, blatt (a sheet), bank (park bench), efeu, milchstrasse, haus fronts, ways between pictures (hinein, heraus).
 import {
-  art, at, blob, circlePts, clamp, even, flatLook, form, H, halo, limb, lin, memo, mix, mixHex, morph, orb, orbIn, osc, P, personF, personS, pixels, plate, prng, q4, rgba, s2, scaled, sh, spline, type, W, withUnit, xo, zoomTo,
+  art, at, blob, canvas, circlePts, clamp, even, flatLook, form, H, halo, limb, lin, memo, mix, mixHex, morph, orb, orbIn, osc, P, personF, personS, pixels, plate, prng, q4, rgba, s2, scaled, sh, spline, type, W, withUnit, xo, zoomTo,
 } from '../../../../bausatz/index.mjs';
 import { COAT, HOLZ, pfosten, SCHUH, schuh, senkel, strich, WHO } from './f120_teile.mjs';
 
@@ -451,6 +451,23 @@ export const heraus = (thing, { lead = 0.5, dur = 1.1, colour = null, veilA = 0.
     if (rim) rim(ctx, line, u);
   },
 });
+const [stueckSeite, stueckCtx] = canvas(); // emptied with reset() every time
+/** Something made of several parts, put down as ONE piece: it may fade (a) or turn into one colour (tint, tintA) without its parts showing through each other. Not inside of itself */
+export function einStueck(ctx, draw, { a = 1, tint = null, tintA = 0 } = {}) {
+  if (a <= 0.002) return;
+  stueckCtx.reset();
+  stueckCtx.setTransform(ctx.getTransform());
+  stueckCtx.save();
+  draw(stueckCtx);
+  stueckCtx.restore();
+  stueckCtx.resetTransform();
+  if (tint && tintA > 0.002) { stueckCtx.globalAlpha = 1; stueckCtx.globalCompositeOperation = 'source-atop'; stueckCtx.fillStyle = rgba(tint, tintA); stueckCtx.fillRect(0, 0, W, H); }
+  ctx.save();
+  ctx.resetTransform();
+  ctx.globalAlpha *= a;
+  ctx.drawImage(stueckSeite, 0, 0);
+  ctx.restore();
+}
 /** Clip a picture to an outline */
 export function fenster(ctx, pts, draw) {
   ctx.save();
@@ -603,34 +620,61 @@ export const leeresBlatt = (c, [x, y], { w = 210, h = 290, rot = 0 } = {}) => {
   form(c, poly(-20, -h * 0.5, w, h), P.paper, sh(-20, -h, w * 0.6, h * 0.3, '#ffffff', 0.75), sh(w, h, w * 0.3, 0, '#c39b82', 0.5));
   c.restore();
 };
+/** The empty sheet in the girl's hand (lap 0) and laid down on her lap (lap 1), for held: of maedchen(). page 0..1 = turned from its edge to its face. Her hand lies on it */
+const SCHOSS = [[84, -122], [300, -112], [264, -52], [44, -60]];
+const blattImSchoss = (c, at, turn, lap, page) => {
+  const open = s2(lin(0.02, 0.5, page));
+  const [cos, sin] = [Math.cos(0.08), Math.sin(0.08)];
+  const up = [[-20, -145], [190, -145], [190, 145], [-20, 145]].map(([x, y]) => [at[0] - 16 + (x * cos - y * sin) * open, at[1] - 40 + x * sin + y * cos]);
+  const q = up.map(([x, y], i) => [mix(x, SCHOSS[i][0], lap), mix(y, SCHOSS[i][1], lap)]);
+  if (lap > 0.6) form(c, q.map(([x, y]) => [x + 4, y + 10]), rgba('#7a2f18', 0.5 * lin(0.6, 1, lap)));
+  form(c, q, P.paper, sh(q[0][0], q[0][1] - mix(145, 20, lap), mix(q[0][0], q[2][0], 0.7), mix(q[0][1], q[2][1], 0.8), '#ffffff', 0.75), sh(q[2][0] + 20, q[2][1] + mix(145, 30, lap), mix(q[2][0], q[0][0], 0.6), mix(q[2][1], q[0][1], 0.5), '#c39b82', 0.5));
+  haendchen(c, at[0] - 14 * Math.cos(turn), at[1] - 14 * Math.sin(turn), turn, WHO.girl.look.skin, false, 1.05);
+};
+/**
+ * How you and the girl sit, as numbers, so that two pictures can be mixed (posen). at = the point of personS / maedchen, everything else in the frame of that point.
+ * duSitzt() and sieSitzt() draw them with that point as origin.
+ */
+export function paarStufe(t, { drop = 1, land = 0, look = 0, page = 0, lace = 0 } = {}) {
+  const you = { x: STUFE(3).x + 96, y: STUFE(3).y - 8 };
+  const H0 = 520;
+  const at = [you.x + 40, you.y + 0.265 * H0 + 4];
+  const rel = ([x, y]) => [you.x + x - at[0], you.y + y - at[1]];
+  // the hand lies on the knee, goes to the pocket and comes up in front of the chest with the lace
+  const go = s2(lin(0, 0.4, lace));
+  const come = s2(lin(0.42, 1, lace));
+  const hand = [mix(mix(-92, -38, go), -112, come), mix(mix(-26, -96, go), -214, come) - 14 * Math.sin(Math.PI * come)];
+  const sway = 0.18 * Math.sin(t * 3.1) * come;
+  const len = 176 * come;
+  const lap = s2(lin(0.04, 0.42, lace));
+  const pose = posen(posen(POSE3.plumps, { ...POSE3.sitzt, lean: 0.02, head: -0.1 - 0.25 * look, aN: [[-70, -110], [-20, 6]] }, land), { ...POSE3.sitzt, lean: 0.12, head: -0.22, aN: [[110, -190], [250, -230]] }, page);
+  return {
+    you: { at, h: H0, turn: mix(1, 0.75, clamp(look)), nod: -0.35 - 0.1 * look, l: 0.35, r: 1, come,
+      hand: rel(hand), rot: Math.PI + 0.35 + 0.35 * come, size: 0.62, thick: 6.5, wide: [27, 25, 19],
+      arm: [rel([22, -mix(176, 192, come)]), rel([8 - 34 * come, -84 - 26 * come]), rel([hand[0] + 16, hand[1] + 6 + 8 * come])],
+      lang: [[-4, -4 - 26 * come], [-8, -4], [-8 - 80 * sway, len * 0.4], [-8 + 60 * sway, len * 0.75], [-8 - 40 * sway, len]],
+      kurz: [[-8, -4], [-8 + 26 * come, len * 0.3], [-8 + 30 * come + 50 * sway, len * 0.62]],
+      lit: [-60, -200, 10, -140].map((v, i) => rel([v, v])[i % 2]), dark: [60, -60, 0, -120].map((v, i) => rel([v, v])[i % 2]) },
+    girl: { at: [STUFE(2).x + 80, STUFE(2).y - 60 - (1 - drop) * 210], h: 440, l: 1, r: 0.5, lap, page, top: (1 - land) * drop,
+      pose: posen(pose, { ...POSE3.sitzt, lean: 0.08, head: -0.16, aN: [[78, -130], [158, -104]] }, lap) },
+  };
+}
+export function duSitzt(ctx, t, p) {
+  const [coat, lit, dark] = WHO.old.look.coat;
+  personS(ctx, 0, 0, p.h, { ...WHO.old, t, flip: true, sit: 1, arms: 'none', turn: p.turn, nod: p.nod, l: p.l, r: p.r });
+  if (p.come > 0) for (const line of [p.lang, p.kurz]) senkel(ctx, line.map(([x, y]) => [p.hand[0] + x, p.hand[1] + y]), p.thick);
+  haendchen(ctx, p.hand[0], p.hand[1], p.rot, WHO.old.look.skin, false, p.size);
+  form(ctx, limb(p.arm, p.wide), coat, sh(...p.lit, lit, 0.7), sh(...p.dark, dark, 0.65));
+}
+export function sieSitzt(ctx, t, p) {
+  maedchen(ctx, 0, 0, p.h, p.pose, { t, l: p.l, r: p.r, top: p.top, held: p.page > 0.02 ? (c, at, turn) => blattImSchoss(c, at, turn, p.lap, p.page) : null });
+}
 /** You and the girl on the stairs, see the head of this file. Draw it as between of abendTreppe */
 export function stufenPaar(ctx, t, { drop = 1, land = 0, look = 0, page = 0, lace = 0, a = 1 } = {}) {
-  const you = { x: STUFE(3).x + 96, y: STUFE(3).y - 8 };
-  const girl = { x: STUFE(2).x + 74, y: STUFE(2).y - 60 };
-  const H0 = 520;
-  form(ctx, (q) => q.ellipse(you.x + 40, you.y + 3, 92, 9, 0, 0, 7), rgba('#2a1230', 0.42 * a));
-  const reach = lace;
-  personS(ctx, you.x + 40, you.y + 0.265 * H0 + 4, H0, { ...WHO.old, t, flip: true, sit: 1, arms: 'none', turn: mix(1, 0.75, clamp(look)), nod: -0.35 - 0.1 * look, l: 0.35, r: 1 });
-  { // the hand lies on the knee, goes to the pocket and comes up with the lace
-    const coat = WHO.old.look.coat;
-    const [skin, lit, dark] = WHO.old.look.skin;
-    const pocket = [you.x - 38, you.y - 96];
-    const up = [you.x - 88, you.y - 290];
-    const go = s2(lin(0, 0.4, reach));
-    const come = s2(lin(0.42, 1, reach));
-    const hand = [mix(mix(you.x - 92, pocket[0], go), up[0], come), mix(mix(you.y - 26, pocket[1], go), up[1], come) - 30 * Math.sin(Math.PI * come)];
-    if (come > 0) {
-      const sway = 0.18 * Math.sin(t * 3.1) * come;
-      const from = [hand[0] - 8, hand[1] - 4];
-      const len = 170 * come;
-      senkel(ctx, [[from[0] + 4, from[1] - 26 * come], from, [from[0] - 20 * sway * 4, from[1] + len * 0.4], [from[0] + 60 * sway, from[1] + len * 0.75], [from[0] - 40 * sway, from[1] + len]], 6.5);
-      senkel(ctx, [from, [from[0] + 26 * come, from[1] + len * 0.3], [from[0] + 30 * come + 50 * sway, from[1] + len * 0.62]], 6.5);
-    }
-    haendchen(ctx, hand[0], hand[1], Math.PI + 0.35 + 1.0 * come, [skin, lit, dark], false, 0.62);
-    form(ctx, limb([[you.x + 22, you.y - mix(176, 196, come)], [you.x + 8 - 56 * come, you.y - 84 - 116 * come], [hand[0] + 16 - 6 * come, hand[1] + 6 + 14 * come]], [27, 25, 19]), coat[0], sh(you.x - 60, you.y - 200, you.x + 10, you.y - 140, coat[1], 0.7), sh(you.x + 60, you.y - 60, you.x, you.y - 120, coat[2], 0.6));
-  }
-  const pose = posen(posen(POSE3.plumps, { ...POSE3.sitzt, lean: 0.02, head: -0.1 - 0.25 * look, aN: [[-70, -110], [-20, 6]] }, land), { ...POSE3.sitzt, lean: 0.12, head: -0.22, aN: [[110, -190], [250, -230]] }, page);
-  maedchen(ctx, girl.x + 6, girl.y - (1 - drop) * 210, 440, pose, { t, l: 1, r: 0.5, held: page > 0.05 ? (c, at0) => leeresBlatt(c, [at0[0] - 16, at0[1] - 40], { rot: 0.08 }) : null, top: (1 - land) * drop });
+  const p = paarStufe(t, { drop, land, look, page, lace });
+  form(ctx, (q) => q.ellipse(p.you.at[0], STUFE(3).y - 5, 92, 9, 0, 0, 7), rgba('#2a1230', 0.42 * a));
+  ctx.save(); ctx.translate(...p.you.at); duSitzt(ctx, t, p.you); ctx.restore();
+  ctx.save(); ctx.translate(...p.girl.at); sieSitzt(ctx, t, p.girl); ctx.restore();
 }
 /** The pile of answers */
 export const kartenPlatz = (w, i) => [((i * 37) % 23 - 11) * w * 0.004, -i * w * 0.085];

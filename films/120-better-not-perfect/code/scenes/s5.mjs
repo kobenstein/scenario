@@ -1,9 +1,11 @@
 // Station 5 "the mistake you can take back", 9:59 to 12:01. Every picture hangs on a row of docs/shots.md and on spoken words.
 import {
-  art, at, blob, canvas, circlePts, clamp, even, flatLook, form, H, halo, kf, layer, limb, lin, memo, mix, mixHex, morph, orb, orbIn, osc, P, personF, personS, personT, plate, prng, q4, rgba, ring,
-  rrPts, s2, scaled, sh, soft, spline, spoken, spring, stage, STRIDE, type, W, widthOf, words, xi, xo, zoomTo,
+  art, at, blob, canvas, circlePts, clamp, even, flatLook, form, H, halo, handShape, kf, layer, limb, lin, memo, mix, mixHex, morph, orb, orbIn, osc, P, personF, personS, personT, plate, prng, q4, rgba, ring,
+  rrPts, s2, scaled, sh, shading, soft, spline, spoken, spring, stage, STRIDE, type, W, widthOf, words, xi, xo, zoomTo,
 } from '../../../../bausatz/index.mjs';
 import { hand, handAt, handPath, POSE } from '../../../../bausatz/hands.mjs';
+import { hanging } from '../../../../bausatz/person-arms.mjs';
+import { joint } from '../../../../bausatz/person-parts.mjs';
 import { holz, kindF, NACHT, perle, schuh, SCHUH, WHO } from '../lib/f120_teile.mjs';
 import * as B from '../lib/s5_teile.mjs';
 
@@ -22,8 +24,32 @@ const sanft = (way, { von = 0.12, bis = 0.88 } = {}) => ({
     return undefined;
   },
 });
-/** Through a gate: rectangle A of the old picture becomes rectangle B of the new one. [x, y, w, h]. cover = colour the gate has while the pictures change places */
-function tor(ctx, u, before, after, A, Bx, { cover = null, ease = q4, p = 1, auf = [0.45, 1] } = {}) {
+/** The picture k times as large around the point x, y: a slow camera. Between save and restore */
+const nah = (ctx, x, y, k) => { ctx.translate(x * (1 - k), y * (1 - k)); ctx.scale(k, k); };
+/** Several shapes put down as one picture, so that none shines through the other while it fades */
+function alsBild(ctx, a, draw, mask = null) {
+  if (a <= 0) return;
+  const [page, c] = canvas(W, H);
+  c.save(); c.setTransform(ctx.getTransform()); draw(c); c.restore();
+  if (mask) {
+    const [soft, m] = canvas(W, H);
+    m.setTransform(ctx.getTransform()); mask(m);
+    c.globalCompositeOperation = 'destination-in'; c.drawImage(soft, 0, 0);
+  }
+  ctx.save(); ctx.resetTransform(); ctx.globalAlpha *= a; ctx.drawImage(page, 0, 0); ctx.restore();
+}
+/** A field without an edge: solid in its middle three quarters, gone at its rim */
+const weichesFeld = () => memo('s5 weiches feld', () => {
+  const [page, c] = canvas(480, 270);
+  for (const [x, y, op] of [[480, 0, 'source-over'], [0, 270, 'destination-in']]) {
+    const g = c.createLinearGradient(0, 0, x, y);
+    for (let i = 0; i <= 8; i += 1) { g.addColorStop(i / 64, `rgba(255,255,255,${s2(i / 8)})`); g.addColorStop(1 - i / 64, `rgba(255,255,255,${s2(i / 8)})`); }
+    c.globalCompositeOperation = op; c.fillStyle = g; c.fillRect(0, 0, 480, 270);
+  }
+  return page;
+});
+/** Through a gate: rectangle A of the old picture becomes rectangle B of the new one. [x, y, w, h]. cover = colour the gate has while the pictures change places. zu = share of the way at which `before` itself has closed the gate in that colour. weich = the new picture has no edge around the gate */
+function tor(ctx, u, before, after, A, Bx, { cover = null, ease = q4, p = 1, auf = [0.45, 1], zu = 0, weich = false } = {}) {
   const e = ease(u);
   const w = Math.exp(mix(Math.log(A[2]), Math.log(Bx[2]), e));
   const g = (w - A[2]) / (Bx[2] - A[2]);
@@ -42,18 +68,23 @@ function tor(ctx, u, before, after, A, Bx, { cover = null, ease = q4, p = 1, auf
   const z = Math.max(kb, kyb);
   const [ox, oy] = [r[0] + r[2] / 2 - (Bx[0] + Bx[2] / 2) * z, r[1] + r[3] / 2 - (Bx[1] + Bx[3] / 2) * z];
   edge[0] = Math.max(edge[0], ox - 20 * z); edge[1] = Math.max(edge[1], oy - 20 * z); edge[2] = Math.min(edge[2], ox + (W + 20) * z); edge[3] = Math.min(edge[3], oy + (H + 20) * z);
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(edge[0], edge[1], edge[2] - edge[0], edge[3] - edge[1]);
-  ctx.clip();
-  const seen = cover ? (u >= 0.2 ? 1 : 0) : s2(lin(0, 0.3, u));
-  ctx.globalAlpha *= seen;
-  ctx.translate(ox, oy);
-  ctx.scale(z, z);
-  after(ctx);
-  ctx.restore();
+  const seen = cover ? (u >= (zu || 0.2) ? 1 : 0) : s2(lin(zu, zu + (weich ? 0.16 : 0.3), u));
+  if (weich) {
+    const [w2, h2] = [(edge[2] - edge[0]) / 0.75, (edge[3] - edge[1]) / 0.75];
+    alsBild(ctx, seen, (c) => { c.translate(ox, oy); c.scale(z, z); after(c); }, (m) => m.drawImage(weichesFeld(), edge[0] - w2 / 8, edge[1] - h2 / 8, w2, h2));
+  } else {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(edge[0], edge[1], edge[2] - edge[0], edge[3] - edge[1]);
+    ctx.clip();
+    ctx.globalAlpha *= seen;
+    ctx.translate(ox, oy);
+    ctx.scale(z, z);
+    after(ctx);
+    ctx.restore();
+  }
   const seat = { ox, oy, z };
-  if (cover) { ctx.save(); ctx.beginPath(); ctx.rect(edge[0], edge[1], edge[2] - edge[0], edge[3] - edge[1]); ctx.clip(); veil(ctx, cover, s2(lin(0, 0.2, u)) * (1 - s2(lin(0.24, 0.62, u)))); ctx.restore(); }
+  if (cover) { ctx.save(); ctx.beginPath(); ctx.rect(edge[0], edge[1], edge[2] - edge[0], edge[3] - edge[1]); ctx.clip(); veil(ctx, cover, (zu ? seen : s2(lin(0, 0.2, u))) * (1 - s2(lin((zu || 0.2) + 0.04, 0.62, u)))); ctx.restore(); }
   return seat; // where the new picture lies just now
 }
 
@@ -160,7 +191,10 @@ function perlen(ctx, t, s, du = 1) {
         feel: s2(lin(both - 0.5, both + 0.25, t)), seek: t > both ? t - both : 0, ph: (t - s.a) * 1.15, amp: 1 - at(t, s.a + 3.1, 0.5, s2),
         wall: (side, hy) => (side < 0 ? KUGEL.l + Math.sqrt(r * r - (hy - y) ** 2) : KUGEL.m - Math.sqrt(r * r - (hy - y) ** 2)),
       });
-      if (page) { c.save(); c.resetTransform(); c.globalAlpha *= there; c.drawImage(page[0], 0, 0); c.restore(); }
+      if (page) { // first a dark shape, then the light of the white pearl finds him
+        p.resetTransform(); p.globalCompositeOperation = 'source-atop'; p.fillStyle = rgba('#0c1340', 1 - there); p.fillRect(0, 0, W, H);
+        c.save(); c.resetTransform(); c.globalAlpha *= lin(0, 0.35, there); c.drawImage(page[0], 0, 0); c.restore();
+      }
     }
   });
 }
@@ -214,14 +248,15 @@ const regenVorn = (ctx, t, a = 1) => {
   regen(ctx, t, { n: 130, long: 46, a: 0.3 * a, seed: 1, colour: '#b9c6f0' });
   regen(ctx, t, { n: 26, long: 130, a: 0.26 * a, thick: 5, speed: 2300, seed: 2, colour: '#cdd8f8' });
 };
-function duKarte(c, t, s, { feet = STEHT.y, h = STEHT.h, hold = 1, card = true, amp = 0, near = 0 } = {}) {
-  form(c, (q) => q.ellipse(1010, feet, 150, 16, 0, 0, 7), rgba('#050722', 0.65));
+function duKarte(c, t, s, { feet = STEHT.y, h = STEHT.h, hold = 1, card = true, amp = 0, near = 0, ground = true } = {}) {
+  if (ground) form(c, (q) => q.ellipse(1010, feet, 150, 16, 0, 0, 7), rgba('#050722', 0.65));
   personF(c, 960, feet, h, {
     ...WHO.you, t, ph: (t - s.a) * 0.92, amp, l: 1, r: 0.35, arms: 'carry', hold, loadW: 262, nod: -0.25 + 0.25 * near,
     load: (q, x, y, w, hh, { look }) => { if (card && hold > 0.05) { const k = s2(hold); form(q, poly(x - w / 2 * k, y + (1 - k) * 90, w * k, hh * k), look ? look.coat[0] : '#e9dfc8', look ? null : sh(x - w / 2, y, x + w * 0.3, y + 30, '#fffaf0', 0.8), look ? null : sh(x + w / 2, y + hh, x, y, '#a08a98', 0.6)); } },
   });
 }
-function strasse(ctx, t, s, du = 1) {
+/** du 0 = without him. nur 1 = him and his card alone, for the way out of the street */
+function strasse(ctx, t, s, du = 1, nur = 0) {
   const ask = s.w('ask them');
   const flip = at(t, s.w('one thing') - 0.05, 1.2, s2);
   const quiet = s2(lin(ask, ask + 0.9, t));
@@ -230,10 +265,10 @@ function strasse(ctx, t, s, du = 1) {
   const near = s2(flip);
   const cam = { x: 0, y: mix(0, 20, near), z: 1 + 0.09 * s2(lin(s.a + 1, s.b, t)) + 0.16 * near };
   layer(ctx, cam, 1, (c) => {
-    c.drawImage(gasse(), 0, 0);
+    if (!nur) c.drawImage(gasse(), 0, 0);
     const bright = 0.55 + 0.45 * at(t, s.w('bright') - 0.12, 0.35, s2);
     const gloom = 0.5 + 0.5 * at(t, s.w('dark') - 0.12, 0.35, s2);
-    for (let i = 6; i >= 0; i -= 1) for (const side of [-1, 1]) {
+    for (let i = nur ? -1 : 6; i >= 0; i -= 1) for (const side of [-1, 1]) {
       const z = -6 + i * GASSE.step + (run % GASSE.step);
       const nr = i - Math.floor(run / GASSE.step) + 7;
       const X = side * GASSE.wall;
@@ -249,7 +284,7 @@ function strasse(ctx, t, s, du = 1) {
       if (side < 0) halo(c, S.X(X, zm), S.Y(2.8, zm), 2.6 * S.k(zm), '#ffc46a', 0.34 * bright);
       else halo(c, S.X(X, zm), S.Y(2.8, zm), 2.4 * S.k(zm), '#8a63cc', 0.3 * gloom);
     }
-    for (const [k, i] of [[3, 3], [2, 2], [1, 1], [0, 0]]) {
+    for (const [k, i] of nur ? [] : [[3, 3], [2, 2], [1, 1], [0, 0]]) {
       const [x, z0] = VERKAEUFER[i];
       const z = z0 + run;
       const who = SAKKO[k];
@@ -262,9 +297,9 @@ function strasse(ctx, t, s, du = 1) {
       form(c, poly(fx - 0.42 * px, fy - 0.3 * px, 0.84 * px, 0.03 * px), rgba('#140f30', 0.6));
       personF(c, fx, fy - 0.52 * px, 1.78 * px, { ...who, t: t + i, arms: 'reach', raise: 0.35 + 0.6 * clamp(loud), l: lit ? 1 : 0.15, r: lit ? 0.3 : 0.7, turn: lit ? 0.7 : -0.7, lean: 8 * loud * (lit ? 1 : -1), nod: 0.3 });
     }
-    ringe(c, t, { n: 34, area: [120, 760, 1680, 300], a: 0.42 });
+    if (!nur) ringe(c, t, { n: 34, area: [120, 760, 1680, 300], a: 0.42 });
     const { h } = STEHT;
-    if (du) duKarte(c, t, s, { card: flip < 0.004, amp: 1 - at(t, ask + 0.15, 0.5, s2), near });
+    if (du) duKarte(c, t, s, { card: flip < 0.004, amp: 1 - at(t, ask + 0.15, 0.5, s2), near, ground: !nur });
     if (flip >= 0.004) {
       if (du === 0) return;
       // he turns the card round and holds it out to us
@@ -275,17 +310,18 @@ function strasse(ctx, t, s, du = 1) {
       const squeeze = Math.max(0.04, Math.abs(face));
       const sway = 0.006 * Math.sin(t * 1.7);
       scaled(c, cx, cy, 1, (q) => {
-        form(q, poly(-cw / 2 * squeeze + 16 * g, -ch / 2 + 24 * g, cw * squeeze, ch), rgba('#050722', 0.45 * g));
+        if (!nur) form(q, poly(-cw / 2 * squeeze + 16 * g, -ch / 2 + 24 * g, cw * squeeze, ch), rgba('#050722', 0.45 * g));
         const skin = WHO.you.look;
         form(q, poly(-cw / 2 * squeeze, -ch / 2, cw * squeeze, ch), '#e9dfc8', sh(-cw / 2, -ch / 2, cw * 0.3, ch * 0.1, '#fffaf0', 0.8), sh(cw * 0.6, ch * 0.7, 0, 0, '#a08a98', 0.55));
         if (face > 0.05) {
           q.save();
           q.scale(squeeze * (cw / 1060), ch / 520);
           const said = spoken(s.T, 'could we still change it tomorrow', undefined, s.w('could we') - 0.2, { 'tomorrow?': 'TOMORROW?' });
-          const ink = { color: '#1b1f4a', align: 'left' };
-          words(q, t, said.slice(0, 3), -462, -88, { size: 150, ...ink });
-          words(q, t, said.slice(3, 5), -462, 60, { size: 150, ...ink });
-          words(q, t, said.slice(5), -462, 212, { size: 164, ...ink, color: '#a55a18' });
+          const zeilen = [[said.slice(0, 3), -88, 150, '#1b1f4a'], [said.slice(3, 5), 60, 150, '#1b1f4a'], [said.slice(5), 212, 164, '#a55a18']];
+          for (const [list, y, size, color] of zeilen) { // it has been on the card all along in pencil, the voice goes over it in ink
+            words(q, t, list.map((w) => ({ ...w, t: s.a })), -462, y, { size, align: 'left', color: rgba(color, 0.2) });
+            words(q, t, list, -462, y, { size, align: 'left', color, from: 0, dur: 0.3, lead: 0.16, tint: (i, k) => rgba(color, k) });
+          }
           q.restore();
         }
         const k = mix(0.22, 1, g);
@@ -299,26 +335,30 @@ function strasse(ctx, t, s, du = 1) {
       }, sway);
     }
   });
-  if (du) regenVorn(ctx, t);
+  if (du && !nur) regenVorn(ctx, t);
 }
 
 // ── 5.05 · a wall of knitting. Light: a warm lamp from the upper left ──
 const STRICK = { top: 372, cols: 17, rows: 8, x0: 0, bad: 6 };
 const strickPos = (row, col) => [STRICK.x0 + col * B.MASCHE.w, STRICK.top + (row + 1) * B.MASCHE.h];
 const strickGrund = () => memo('s5 strickgrund', () => plate(W, H, (x, y) => 0.12 + 0.8 * Math.exp(-((Math.hypot(x - 260, (y + 40) * 1.1) / 900) ** 1.6)), [[0, '#0b1034'], [0.35, '#1b2a66'], [0.7, '#5d4a78'], [1, '#e39a5e']], { grain: 0.3, seed: 51 }));
-const strickLicht = (ctx, y0 = STRICK.top - 80) => { // the lamp falls across the wall of wool
-  form(ctx, poly(-40, y0, W + 80, H - y0 + 60), null, sh(W + 150, H + 100, 500, 420, '#1a1440', 0.72));
+const strickLicht = (ctx, a = 1) => { // the lamp falls across the wall of wool: a soft shade, only a little grain in it
+  ctx.save();
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.globalAlpha *= a;
+  ctx.drawImage(memo('s5 strickschatten', () => { const [page, c] = canvas(240, 135); const g = c.createLinearGradient(60, 40, 236, 150); g.addColorStop(0, '#ffffff'); g.addColorStop(0.45, '#c9b4c8'); g.addColorStop(1, '#5b4a86'); c.fillStyle = g; c.fillRect(0, 0, 240, 135); return page; }), -60, -60, W + 120, H + 120);
+  ctx.restore();
 };
 const strickWand = () => art('s5 strickwand', W, H, (c) => {
   for (let row = STRICK.rows; row >= 1; row -= 1) for (let col = -1; col < STRICK.cols; col += 1) B.drawMasche(c, ...strickPos(row, col));
 });
-const faden = (t, s, loop) => { // from the open stitch to the hand, still curly from the knitting
+const faden = (t, s, loop, curl = 1) => { // from the open stitch to the hand, still curly from the knitting
   const pull = at(t, s.w('take it') - 0.75, 1.75, s2);
   const [hx, hy] = [mix(1440, 1640, pull) + osc(t, 5), mix(250, 170, pull) + osc(t, 5, 2)];
   const n = 40;
   return { hand: [hx, hy], points: Array.from({ length: n + 1 }, (_, i) => {
     const u = i / n;
-    const calm = Math.sin(Math.PI * u) * (1 - 0.35 * pull);
+    const calm = curl * Math.sin(Math.PI * u) * (1 - 0.35 * pull);
     return [mix(loop[0], hx, u) + 9 * calm * Math.sin(u * 60), mix(loop[1], hy, u) + 96 * Math.sin(Math.PI * u) * (1 - 0.72 * pull) + 15 * calm * Math.cos(u * 60)];
   }) };
 };
@@ -329,63 +369,72 @@ const zieht = (t, s) => { // which stitch is open now, 16 … −1
 const fadenhand = () => art('s5 fadenhand', 900, 760, (c) => hand(c, 400, 330, 430, { look: WHO.you.look, pose: POSE.pinch, yaw: 90, roll: -72, side: 'left', l: 0.9, r: 0.2, elbow: [900, 640] }), 1);
 const GRIFF = memo('s5 griff', () => handAt(400, 330, 430, { pose: POSE.pinch, yaw: 90, roll: -72, side: 'left', elbow: [900, 640] }).grip);
 const garn = (ctx, points, wide = 15) => form(ctx, limb(points, [wide, wide], 90), '#d9c7a4', sh(points[0][0] - 60, 0, points[0][0] + 700, 0, '#fff6dc', 0.7), sh(0, points[0][1] + 60, 0, points[0][1] - 260, '#5a4a6c', 0.25));
-function stricken(ctx, t, s, { drop = 0, ground = 1, thread = true } = {}) {
+const strickKam = (t, s) => ({ x: mix(-14, 16, lin(s.a, s.b, t)), y: 0, z: mix(1, 1.045, s2(lin(s.a, s.b, t))) });
+/** wie(row, col) → { dx, dy, sx, sy, rot } of a stitch that is not yet, or no longer, in its place. licht 0..1 = the shade on the wool, hin 0..1 = how far the hand still is outside the picture */
+function stricken(ctx, t, s, { ground = 1, thread = true, wie = null, licht = 1, hin = 0 } = {}) {
   if (ground > 0) { ctx.save(); ctx.globalAlpha *= ground; ctx.drawImage(strickGrund(), 0, 0); ctx.restore(); }
   const open = zieht(t, s);
   const seen = at(t, s.w('mistake') - 0.1, 0.5, s2);
-  const cam = { x: mix(-14, 16, lin(s.a, s.b, t)), y: 0, z: mix(1, 1.045, s2(lin(s.a, s.b, t))) };
-  layer(ctx, cam, 1, (c) => {
-    c.save();
-    c.translate(0, drop);
-    c.drawImage(strickWand(), 0, 0);
-    for (let col = -1; col < STRICK.cols; col += 1) {
-      const [x, y] = strickPos(0, col);
+  layer(ctx, strickKam(t, s), 1, (c) => {
+    if (!wie) c.drawImage(strickWand(), 0, 0);
+    for (let row = wie ? STRICK.rows : 0; row >= 0; row -= 1) for (let col = -1; col < STRICK.cols; col += 1) {
+      const [x, y] = strickPos(row, col);
+      const { dx = 0, dy = 0, sx = 1, sy = 1, rot = 0 } = wie ? wie(row, col) ?? { dy: 9999 } : {};
+      if (y + dy < -60 || y + dy > H + 240) continue;
+      if (row > 0) { B.drawMasche(c, x + dx, y + dy, { sx, sy, rot }); continue; }
       const gone = clamp(col - open); // 0 there … 1 pulled out
       if (gone >= 1) continue;
-      const bad = col === STRICK.bad;
       const near = Math.max(0, 1 - Math.abs(col - open) / 2);
-      if (bad) {
-        halo(c, x, y - 50, 260, '#ffb35c', 0.75 * seen * (1 - gone));
-        B.drawMasche(c, x + 16, y - 20 - 14 * gone, { kind: 'schlecht', rot: 0.82 + 0.05 * Math.sin(t * 2.2), sx: (1 - gone) * 1.06, sy: 1.14 - 0.3 * gone });
-      } else B.drawMasche(c, x + near * 6, y - near * 5 - 22 * gone, { sx: 1 - gone, sy: 1 + 0.12 * near, rot: near * 0.12 });
+      if (col === STRICK.bad) {
+        halo(c, x + dx, y + dy - 60, 300, '#ffb35c', 0.85 * seen * (1 - gone));
+        B.drawMasche(c, x + dx, y + dy - 6 - 26 * gone, { kind: 'schlecht', rot: rot + 0.05 * Math.sin(t * 2.2) * seen, sx: sx * (1 - gone) * 1.1, sy: sy * (1.14 + 0.2 * gone) });
+      } else B.drawMasche(c, x + dx + near * 5, y + dy - 26 * gone, { sx: sx * (1 - gone), sy: sy * (1 + 0.1 * near + 0.16 * gone), rot: rot + near * 0.1 });
     }
-    strickLicht(c);
-    c.restore();
+    strickLicht(c, licht);
     if (thread) {
-      const loop = [clamp(open + 0.4, -1.2, STRICK.cols) * B.MASCHE.w, STRICK.top + 34 + drop];
-      const { hand: [hx, hy], points } = faden(t, s, loop);
-      garn(c, points);
-      garn(c, spline([[hx, hy], [hx + 34, hy + 90], [hx - 20 + osc(t, 14), hy + 230], [hx + 30 + osc(t, 20, 1), hy + 360]], 30));
-      c.drawImage(fadenhand(), hx - GRIFF.x, hy - GRIFF.y);
+      const loop = [clamp(open + 0.4, -1.2, STRICK.cols) * B.MASCHE.w, STRICK.top + 34];
+      const { hand: [hx, hy], points } = faden(t, s, loop, (1 - hin) ** 2);
+      const away = 620 * hin;
+      const end = points.map(([px, py], i) => [px + away * (i / 40) ** 2, py]);
+      garn(c, end);
+      garn(c, spline([[hx + away, hy], [hx + away + 34, hy + 90], [hx + away - 20 + osc(t, 14), hy + 230], [hx + away + 30 + osc(t, 20, 1), hy + 360]], 30));
+      c.drawImage(fadenhand(), hx + away - GRIFF.x, hy - GRIFF.y);
     }
   });
 }
-/** Rain turns into stitches */
-const regenWirdMaschen = {
-  k: 'fn', lead: 0.45, dur: 1.3,
-  fn(ctx, u, before, after, t) {
-    before(ctx);
-    const dark = s2(lin(0.1, 0.62, u));
-    ctx.save();
-    ctx.globalAlpha *= dark;
-    ctx.drawImage(strickGrund(), 0, 0);
-    ctx.restore();
-    const done = s2(lin(0.8, 1, u));
-    if (done < 1) for (let row = STRICK.rows; row >= 0; row -= 1) for (let col = -1; col < STRICK.cols; col += 1) {
-      const r = ((col * 37 + row * 61 + 200) % 97) / 97;
-      const g = s2(lin(0.02 + 0.3 * r + 0.03 * (STRICK.rows - row), 0.42 + 0.3 * r + 0.03 * (STRICK.rows - row), u));
-      if (g <= 0) continue;
-      const [x, y] = strickPos(row, col);
-      const bad = row === 0 && col === STRICK.bad;
-      const fall = (1 - g) ** 1.4 * (900 + 400 * r);
-      B.drawMasche(ctx, x + fall * 0.12 + (bad ? 16 : 0), y - fall - (bad ? 20 : 0), { kind: bad ? 'schlecht' : 'gut', rot: bad ? 0.82 * g : 0.12 * (1 - g), sx: mix(0.07, bad ? 1.06 : 1, g ** 2), sy: mix(2.2, bad ? 1.14 : 1, g) });
-    }
-    ctx.save();
-    ctx.globalAlpha *= done;
-    after(ctx);
-    ctx.restore();
+/** The lamp-lit dark behind the wall, with a soft lower edge: it comes down over the street */
+const strickHimmel = () => art('s5 strickhimmel', W, H + 300, (c) => {
+  c.drawImage(strickGrund(), 0, 0, W, H);
+  c.save(); c.translate(0, 2 * H); c.scale(1, -1); c.beginPath(); c.rect(0, H - 300, W, 300); c.clip(); c.drawImage(strickGrund(), 0, 0, W, H); c.restore();
+  const g = c.createLinearGradient(0, H, 0, H + 300);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+  c.globalCompositeOperation = 'destination-out'; c.fillStyle = g; c.fillRect(0, H, W, 300);
+}); // at full size: under a scale the fading edge stays hard
+/** The rain turns into wool and piles up to the wall. The street goes dark from above, and he and his card, solid to the last, go down behind the wall */
+const regenWirdMaschen = (next) => ({
+  k: 'fn', lead: 0.25, dur: 1.2,
+  fn(ctx, u, before, after, t, s) {
+    if (u <= 0) return before(ctx);
+    if (u >= 1) return after(ctx);
+    const down = (H + 40) * q4(lin(0.06, 0.8, u));
+    if (down < H) { ctx.save(); ctx.translate(0, down); before(ctx); ctx.restore(); }
+    ctx.drawImage(strickHimmel(), 0, Math.min(0, down - H - 300 * (1 - s2(lin(0, 0.4, u)))), W, H + 300);
+    const er = (c) => { c.save(); c.translate(0, down); strasse(c, t, s, 1, 1); c.restore(); }; // over his own picture, before the dark reaches him
+    if (u < 0.12) alsBild(ctx, lin(0.01, 0.12, u), er); else if (down < H) er(ctx);
+    stricken(ctx, t, next.s, {
+      ground: 0, licht: s2(lin(0.2, 0.75, u)), thread: u > 0.5, hin: 1 - s2(lin(0.5, 0.98, u)),
+      wie: (row, col) => {
+        const r = ((col * 37 + row * 61 + 200) % 97) / 97;
+        const start = 0.01 + 0.2 * r + 0.06 * (STRICK.rows - row);
+        const g = s2(lin(start, start + 0.29, u));
+        if (g <= 0) return null;
+        const fall = (1 - g) ** 1.4 * (900 + 400 * r);
+        return { dx: fall * 0.12, dy: -fall, rot: 0.12 * (1 - g), sx: mix(0.07, 1, g ** 2), sy: mix(2.2, 1, g) };
+      },
+    });
+    return undefined;
   },
-};
+});
 
 // ── 5.06 · shoes on the belt. Light: the mouth of the scanner ──
 const BAND = { y: 800, h: 150, step: 74 };
@@ -408,10 +457,20 @@ const wanneVorn = (c, x, y, w, k = 1) => { // tray seen from slightly above, x =
 const SCHUHE = (t, s) => { const run = (t - s.a) * 62; return { x: 640 + run, y: 792, run }; };
 const senkelPunkte = (t, x, y) => { const sw = 9 * Math.sin(t * 2.4); return spline([[x + 40, y - 270], [x + 92, y - 246], [x + 120, y - 190], [x + 112 + sw * 0.3, y - 120], [x + 120 + sw, y - 34]], 40); };
 const senkelVorn = (c, t, x, y) => { const p = senkelPunkte(t, x, y); garn(c, p, 6.5); form(c, limb(p.slice(-4), [7.5, 7.5], 8), '#a9824a'); };
-function wannen(ctx, t, s) {
+const wannenKam = (t, s) => { const share = lin(s.a, s.b, t); return { x: mix(-20, 26, share), y: 0, z: mix(1.02, 1.07, s2(share)) }; };
+/** What people have to give away, x, y = its foot, seen over the rim of the tray */
+const HABE = [
+  (c, x, y, l) => B.muetze(c, x, y - 6, 176, { lit: '#d6e6fb', a: 0.75 * l }),
+  (c, x, y) => { form(c, limb([[x - 34, y - 60], [x - 20, y - 112], [x + 20, y - 112], [x + 34, y - 60]], [6, 6, 6, 6], 30), '#5a2f42'); form(c, rrPts(x - 66, y - 70, 132, 84, 16, 60), '#8a3f52', sh(x + 80, 0, x - 20, 0, '#ffd0c0', 0.7)); form(c, poly(x - 66, y - 46, 132, 8), '#5a2438'); },
+  (c, x, y) => schuhe(c, x, y, ['#2c3a70', '#cfe0fa', '#12183e']),
+  (c, x, y) => schuhe(c, x, y, ['#1f5a4a', '#cfe8dc', '#0e2a2a']),
+  (c, x, y) => schuhe(c, x, y, ['#5a3a2c', '#f0cfa8', '#2a1a24']),
+  (c, x, y) => { form(c, (q) => q.ellipse(x, y - 24, 92, 16, 0, 0, 7), '#6a4a7a', sh(x + 96, 0, x - 10, 0, '#e8d8ff', 0.7)); form(c, (q) => blob(q, [[x - 52, y - 28], [x - 44, y - 76], [x, y - 90], [x + 44, y - 76], [x + 52, y - 28]]), '#6a4a7a', sh(x + 60, 0, x - 20, 0, '#e8d8ff', 0.7)); form(c, poly(x - 52, y - 44, 104, 12), '#3a2450'); },
+];
+const schuhe = (c, x, y, colours) => { for (const [dx, dy] of [[-24, -8], [16, 0]]) schuh(c, x + dx, y + dy, 150, { colours, l: 0.2, r: 1, laces: false }); };
+function wannen(ctx, t, s, { lace = true } = {}) {
   const { x, y, run } = SCHUHE(t, s);
-  const share = lin(s.a, s.b, t);
-  const cam = { x: mix(-20, 26, share), y: 0, z: mix(1.02, 1.07, s2(share)) };
+  const cam = wannenKam(t, s);
   layer(ctx, cam, 0.5, (c) => c.drawImage(halle(), -100, 0));
   layer(ctx, cam, 0.8, (c) => { // the queue, everybody in socks
     LEUTE.forEach(([name], i) => {
@@ -421,7 +480,7 @@ function wannen(ctx, t, s) {
       form(c, (q) => blob(q, [[px - 60, 700], [px + 50, 694], [px + 60, 708], [px - 250, 742], [px - 330, 734]]), rgba('#080b2a', 0.5));
       personF(c, px, 704 - i * 2, h, {
         ...who, look: { ...who.look, shoe: SOCKE[i] }, t: t + i * 1.7, arms: 'carry', loadW: 300, l: 0.1, r: 1, turn: 0.75, nod: -0.3,
-        load: (q, lx, ly, w) => { const front = wanneVorn(q, lx, ly + 96, w); form(q, (z) => blob(z, [[lx - 90, ly + 40], [lx - 60, ly - 14], [lx + 10, ly - 22], [lx + 70, ly - 4], [lx + 96, ly + 40]]), ['#5a3a58', '#39457c', '#7a4a34', '#2f5a56', '#4a3a72', '#6a5a80'][i], sh(lx + 100, 0, lx - 20, 0, '#cfe0fa', 0.7)); front(); },
+        load: (q, lx, ly, w) => { const front = wanneVorn(q, lx, ly + 96, w); HABE[i](q, lx, ly + 52, 1); front(); },
       });
     });
     const yx = 1330;
@@ -457,40 +516,41 @@ function wannen(ctx, t, s) {
     schuh(c, x + 60, y - 56, 540, { colours: SCHUH.you, l: 0.4, r: 1, swing: 0.06 * Math.sin(t * 2.4) });
     c.restore();
     front();
-    senkelVorn(c, t, x, y); // one lace hangs out over the edge
+    if (lace) senkelVorn(c, t, x, y); // one lace hangs out over the edge
   });
   // someone just in front of the lens
   layer(ctx, cam, 1.7, (c) => c.drawImage(soft('s5 schulter', 520, 900, (q) => {
     form(q, (z) => blob(z, [[-60, 900], [-60, 330], [60, 230], [200, 250], [330, 380], [380, 900]]), '#0a0d2c', sh(400, 0, 250, 0, '#8fb0e4', 0.7));
   }, 16), -120, 420, 520, 900));
 }
-/** The knitting falls away row by row, its thread becomes the lace */
-const fadenWirdSenkel = {
+/** The light goes on behind the wall, the knitting falls away row by row, and its thread becomes the lace */
+const fadenWirdSenkel = (next) => ({
   k: 'fn', lead: 0.35, dur: 1.2,
   fn(ctx, u, before, after, t, s) {
     if (u <= 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    after(ctx);
-    stricken(ctx, t, s, { drop: 1000 * xi(u * 0.94) * 1.55 + 40 * u, ground: 1 - s2(lin(0.05, 0.75, u)), thread: false });
-    const cam = { x: mix(-14, 16, 1), y: 0, z: 1.045 };
+    const dark = 1 - s2(lin(0.04, 0.27, u));
+    if (dark < 1) wannen(ctx, t, next.s, { lace: false });
+    stricken(ctx, t, s, { ground: dark, licht: 1 - s2(lin(0.15, 0.7, u)), thread: false, wie: (row, col) => { const at0 = 0.12 + 0.035 * (STRICK.rows - row) + 0.0035 * (STRICK.cols - col); return { dy: 1150 * xi(lin(at0, at0 + 0.42, u)), rot: 0.05 * Math.sin(col * 2.3) * lin(at0, at0 + 0.3, u) }; } });
     const { points, hand: [hx, hy] } = faden(t, s, [-1.2 * B.MASCHE.w, STRICK.top + 34]);
-    const next = { a: s.b, b: s.b + 4.09 };
-    const { x, y } = SCHUHE(t, next);
+    const { x, y } = SCHUHE(t, next.s);
     const lace = senkelPunkte(t, x, y);
-    const e = q4(lin(0, 0.92, u));
-    ctx.save();
-    ctx.globalAlpha *= 1 - s2(lin(0.93, 1, u));
-    layer(ctx, { ...cam, x: cam.x * (1 - e), z: mix(1.045, 1.02, e) }, 1, (c) => {
-      garn(c, points.map(([a, b], i) => [mix(a, lace[i][0], e), mix(b, lace[i][1], e)]), mix(15, 6.5, e));
+    const e = q4(lin(0.06, 0.94, u));
+    const [from, to] = [strickKam(t, s), wannenKam(t, next.s)];
+    layer(ctx, { x: mix(from.x, to.x, e), y: 0, z: mix(from.z, to.z, e) }, 1, (c) => {
+      const line = points.map(([a, b], i) => [mix(a, lace[i][0], e), mix(b, lace[i][1], e)]);
+      garn(c, line, mix(15, 6.5, e));
+      if (e > 0.9) form(c, limb(line.slice(-4), [7.5 * lin(0.9, 1, e), 7.5 * lin(0.9, 1, e)], 8), '#a9824a');
       c.save();
-      c.translate(560 * xi(lin(0, 0.7, u)), -700 * xi(lin(0, 0.7, u)));
+      c.translate(620 * xi(lin(0, 0.6, u)), -700 * xi(lin(0, 0.6, u)));
+      const loose = [[hx, hy], [hx + 34, hy + 90], [hx - 20 + osc(t, 14), hy + 230], [hx + 30 + osc(t, 20, 1), hy + 360]];
+      garn(c, spline(loose, 30));
       c.drawImage(fadenhand(), hx - GRIFF.x, hy - GRIFF.y);
       c.restore();
     });
-    ctx.restore();
     return undefined;
   },
-};
+});
 
 // ── 5.07 · WOW: a map stands up. Light: a low sun behind torn clouds ──
 const himmel = () => memo('s5 himmel', () => plate(W + 200, 760, (x, y) => 0.12 + 0.86 * Math.exp(-((Math.hypot((x - 420) * 0.72, y - 470) / 520) ** 1.6)), [[0, '#141c52'], [0.35, '#33498c'], [0.62, '#8d7f9c'], [0.82, '#f0ae70'], [1, '#fff0c0']], { grain: 0.3, seed: 71 }));
@@ -758,43 +818,86 @@ const DORF = memo('s5 dorf', () => { // ninety-two houses in the plain before th
   }
   return out.sort((a, b) => a[1] - b[1]).map(([x, z, v]) => [...see(x, z, 0), v, 1 + z * 0.0004]);
 });
-const HAUS = DORF.map(([x, y], i) => [Math.hypot(x - 1290, y - 850), i]).sort((a, b) => a[0] - b[0])[0][1];
-const haeuschen = () => art('s5 haeuschen', 60, 60, (c) => {
-  form(c, [[44, 56], [58, 60], [70, 56], [46, 40]], rgba('#050820', 0.6));
-  form(c, poly(12, 28, 32, 28), '#33457f', sh(8, 0, 34, 0, '#ffd38c', 0.55));
-  form(c, [[7, 30], [28, 8], [49, 30]], '#5468a8', sh(8, 30, 30, 14, '#cbd6ff', 0.5));
-  form(c, poly(23, 36, 10, 11), '#ffdf98');
-}, 2);
+const hausForm = (c, kind) => { // foot at y 100. One window is lit, and the lamp beside the door
+  const lit = (...pts) => { for (const [x, y, w, h] of pts) { form(c, poly(x, y, w, h), '#ffdf98', orb(x + w / 2, y + h / 2, w, '#fff6d8', 0.9)); form(c, poly(x + w / 2 - 0.9, y, 1.8, h), '#6a4a4a'); form(c, poly(x, y + h * 0.45, w, 1.6), '#6a4a4a'); } };
+  const door = (x, w = 12, h = 27) => { form(c, poly(x, 100 - h, w, h), '#131b48'); form(c, circlePts(x + w + 5, 100 - h + 3, 2.6, 12), '#fff2c4'); };
+  const body = (x, y, w) => form(c, poly(x, y, w, 100 - y), '#2f417c', sh(x - 6, 0, x + w * 0.7, 0, '#8f9fd6', 0.5), sh(0, 104, 0, 72, '#c98f5a', 0.4));
+  const roof = (...pts) => form(c, pts, '#4a5da0', sh(pts[0][0] - 4, pts[0][1], pts[0][0] + 44, pts[0][1] - 26, '#cbd6ff', 0.6));
+  if (kind === 0) { form(c, poly(64, 20, 9, 24), '#26356c'); body(24, 48, 52); roof([14, 54], [50, 16], [86, 54]); lit([34, 62, 18, 20]); door(58); }
+  if (kind === 1) { form(c, poly(24, 26, 9, 20), '#26356c'); body(12, 56, 76); roof([4, 60], [22, 30], [78, 30], [96, 60]); lit([20, 68, 16, 16], [66, 68, 14, 16]); door(43); }
+  if (kind === 2) { body(30, 34, 42); roof([21, 40], [51, 6], [81, 40]); lit([42, 46, 16, 15]); form(c, poly(36, 74, 12, 14), '#1c2860'); door(54, 11, 26); }
+  if (kind === 3) { form(c, poly(28, 22, 9, 24), '#26356c'); body(22, 50, 56); roof([12, 56], [44, 20], [88, 56]); lit([52, 63, 18, 19]); door(30); }
+};
+const haus = (kind) => art(`s5 haus ${kind}`, 100, 110, (c) => hausForm(c, kind), 2);
+const hausNah = () => art('s5 haus nah', 1000, 1100, (c) => scaled(c, 0, 0, 10, (q) => hausForm(q, 0)));
+/** The same ninety-two once we have come down into the valley: seven rows, [x, foot, height, kind] in the order of DORF */
+const TAL = memo('s5 tal', () => {
+  const random = prng(921);
+  const order = DORF.map(([x, y], i) => [x, y, i]).sort((p, q) => p[1] - q[1]);
+  const out = [];
+  let from = 0;
+  for (const [n, y, size] of [[20, 486, 34], [17, 520, 43], [15, 562, 54], [13, 617, 69], [11, 688, 88], [9, 776, 110], [7, 884, 138]]) {
+    order.slice(from, from + n).sort((p, q) => p[0] - q[0]).forEach(([, , i], k) => { out[i] = [24 + ((k + 0.5 + (random() - 0.5) * 0.34) * (W - 48)) / n, y - random() * size * 0.12, size, Math.floor(random() * 4)]; });
+    from += n;
+  }
+  return out;
+});
+const TALFOLGE = DORF.map((_, i) => i).sort((p, q) => TAL[p][2] - TAL[q][2] || TAL[p][1] - TAL[q][1]);
+const HAUS = TALFOLGE.filter((i) => TAL[i][2] === 110).sort((p, q) => Math.abs(TAL[p][0] - 1130) - Math.abs(TAL[q][0] - 1130))[0]; // through its window we get to the book
+TAL[HAUS][3] = 0;
+const waldrand = () => art('s5 waldrand', W + 400, 130, (c) => { // dark trees between the last houses and the mountain
+  const random = prng(64);
+  for (let x = -20; x < W + 420; x += 13 + random() * 22) { const [h, w] = [34 + random() * 66, 13 + random() * 13]; form(c, [[x - w, 130], [x - w * 0.5, 130 - h * 0.55], [x, 130 - h], [x + w * 0.5, 130 - h * 0.55], [x + w, 130]], '#0a1036', sh(x - w, 0, x, 0, '#33478f', 0.5)); }
+});
+const talboden = () => memo('s5 talboden', () => plate(W + 200, 700, (x, y) => 0.12 + 0.5 * Math.exp(-((Math.hypot((x - 1100) * 0.6, (y - 190) * 1.5) / 520) ** 1.6)), [[0, '#080c2c'], [0.4, '#16225c'], [1, '#3a4a86']], { grain: 0.28, seed: 105 }));
 function stille(ctx, t, s) {
   const dawn = s2(lin(s.w('never') - 0.2, s.b + 0.9, t));
-  ctx.drawImage(nachthimmel(0), -100, -190, W + 200, 830);
-  if (dawn > 0) { ctx.save(); ctx.globalAlpha *= 0.75 * dawn; ctx.drawImage(nachthimmel(1), -100, -190, W + 200, 830); ctx.restore(); }
-  form(ctx, poly(-60, 905, W + 120, 300), '#070a24');
-  ctx.drawImage(berg('nacht'), -100, 0);
-  kartusche(ctx, B.FERN, (q) => words(q, t, spoken(s.T, 'six weeks later', undefined, s.a - 0.3, { 2: 'LATER' }), 0, 38, { size: 98, color: '#dfe6ff' }));
-  DORF.forEach(([x, y, v, k], i) => {
-    const live = 1 + 0.12 * Math.sin(t * (1.3 + v) + i * 2.1);
-    halo(ctx, x - 4, y + 2, 46 * k, P.amber, 0.5 * live, { flat: 0.55 });
-    ctx.drawImage(haeuschen(), x - 18 * k, y - 33 * k, 36 * k, 36 * k);
-    halo(ctx, x - 15 * k, y - 3, 13, '#fff0c0', 0.95 * live, { grain: 0 });
-  });
   const stop = s.w('mountain') + 0.02;
-  const u = kf(t, [[s.a + 0.2, 0], [stop, 1, (v) => v]]);
-  const gone = s2(lin(stop + 0.05, stop + 1.5, t)); // it does not fall and does not burst. It is only not there any more
-  B.fluglinie(ctx, flug('ende'), u, { head: 1 - s2(lin(stop, stop + 0.5, t)), glow: 1 - gone, a: 1 - 0.8 * gone });
+  const down = s2(lin(stop + 0.42, stop + 2.0, t)); // nothing falls and nothing bursts. We only go down into the valley, where the lamps are
+  const ridge = B.GIPFEL();
+  const m = mix(1, 1.42, down);
+  ctx.drawImage(nachthimmel(0), -100, -190 - 60 * down, W + 200, 830);
+  if (dawn > 0) { ctx.save(); ctx.globalAlpha *= 0.75 * dawn; ctx.drawImage(nachthimmel(1), -100, -190 - 60 * down, W + 200, 830); ctx.restore(); }
+  form(ctx, poly(-60, 905, W + 120, 300), '#070a24');
+  scaled(ctx, mix(ridge.x, 1150, down) - ridge.x * m, mix(ridge.y, 128, down) - ridge.y * m, m, (c) => {
+    c.drawImage(berg('nacht'), -100, 0);
+    if (t < stop + 0.5) kartusche(c, B.FERN, (q) => words(q, t, spoken(s.T, 'six weeks later', undefined, s.a - 0.3, { 2: 'LATER' }), 0, 38, { size: 98, color: rgba('#dfe6ff', 1 - s2(lin(stop + 0.05, stop + 0.5, t))) }));
+    const gone = s2(lin(stop + 0.05, stop + 1.5, t)); // it does not fall and does not burst. It is only not there any more
+    B.fluglinie(c, flug('ende'), kf(t, [[s.a + 0.2, 0], [stop, 1, (v) => v]]), { head: 1 - s2(lin(stop, stop + 0.5, t)), glow: 1 - gone, a: 1 - 0.8 * gone });
+  });
+  if (down > 0) { // the floor of the valley comes up under us, out of the dark
+    ctx.save();
+    ctx.globalAlpha *= s2(lin(0, 0.24, down));
+    const y0 = mix(930, 458, s2(lin(0, 0.86, down)));
+    const g = mix(0.55, 1, down);
+    scaled(ctx, W / 2 - (W / 2 + 200) * g, y0 - 118 * g, g, (c) => c.drawImage(waldrand(), 0, 0));
+    ctx.drawImage(talboden(), -100, y0 - 4, W + 200, 700);
+    ctx.restore();
+  }
+  for (const i of TALFOLGE) {
+    const [x0, y1, v, k] = DORF[i];
+    const [x2, y2, size, kind] = TAL[i];
+    const [x, foot, h] = [mix(x0, x2, down), mix(y1, y2, down), Math.exp(mix(Math.log(38 * k), Math.log(size), down))];
+    const live = 1 + 0.12 * Math.sin(t * (1.3 + v) + i * 2.1);
+    if (x < -120 || x > W + 120) continue;
+    halo(ctx, x + 0.06 * h, foot + 0.02 * h, 1.25 * h, P.amber, 0.46 * live, { flat: 0.42 });
+    ctx.drawImage(haus(kind), x - 0.5 * h, foot - h, h, 1.1 * h);
+    halo(ctx, x + 0.2 * h, foot - 0.24 * h, 0.34 * h, '#fff0c0', 0.8 * live, { grain: 0 });
+  }
 }
 
 // ── 5.11 · a log book in an open drawer. Light: the one sentence ──
 const SEITE = [760, 178, 700, 560];
 const lade = () => art('s5 lade', W + 200, 1240, (c) => {
   c.translate(100, 60);
-  c.save(); c.translate(-100, 1080); c.rotate(-Math.PI / 2); c.drawImage(holz('s5 lade', 1240, 2120, { tone: 'nacht' }), 0, 0); c.restore();
+  c.save(); c.translate(-100, 1180); c.rotate(-Math.PI / 2); c.drawImage(holz('s5 lade', 1240, 2120, { tone: 'nacht' }), 0, 0); c.restore();
   form(c, poly(-100, -60, W + 200, 1240), null, orb(960, 440, 1100, '#e6a65c', 0.35));
   form(c, poly(-100, -60, W + 200, 1240), null, (q) => { q.fillStyle = rgba('#0c0a28', 0.45); q.fillRect(-100, -60, W + 200, 1240); });
   // the walls of the drawer and its front board
   form(c, poly(120, -60, 1680, 940), null, sh(120, 0, 260, 0, '#05061a', 0.9), sh(1800, 0, 1660, 0, '#05061a', 0.8), sh(0, 890, 0, 800, '#05061a', 0.8));
   for (const x of [60, 1800]) form(c, poly(x, -60, 60, 1010), '#4a2f38', sh(x, 0, x + 60, 0, '#c98b4a', x > 900 ? 0.7 : 0.4));
   form(c, poly(-20, 880, W + 40, 92), '#5a3830', sh(0, 874, 0, 926, '#ffcf8a', 0.75), sh(0, 980, 0, 930, '#150e2a', 0.8));
+  form(c, poly(-100, 1150, W + 200, 30), null, sh(0, 1182, 0, 1156, '#0a0820', 0.85)); // lower edge of the front
   // things that lie in there: a pencil, a paper clip, a key
   form(c, poly(1552, 690, 220, 16), '#c98b2a', sh(0, 688, 0, 700, '#ffe2a0', 0.8));
   form(c, [[1552, 690], [1552, 706], [1524, 698]], '#ead3a8');
@@ -818,26 +921,29 @@ const lade = () => art('s5 lade', W + 200, 1240, (c) => {
     while (x < to - 14) { const w = 8 + random() * 26; form(c, limb([[x, y - 9 - random() * 6], [x + w * 0.5, y - 14 - random() * 8], [x + w, y - 8]], [2.2, 2.6, 1.6], 10), rgba('#2a3068', 0.6)); x += w + 7; }
   }
 });
-function schublade(ctx, t, s, { spalt = 1 } = {}) {
+const zu = (t, s) => ((v) => v * v * (3 - 2 * v))(lin(s.b - 0.42, s.b + 0.5, t)); // the drawer runs in, 0 … 1
+const ladeNah = (t, s) => 1 + 0.045 * s2(lin(s.a, s.b + 0.4, t)); // we lean towards the entry
+function schublade(ctx, t, s, { raum = 1 } = {}) {
   const said = spoken(s.T, 'landed safely', undefined, s.a, { 1: 'SAFELY' });
   const lit = s2(lin(s.a + 0.2, s.a + 1.1, t)) * 0.35 + 0.65 * s2(lin(s.w('landed') - 0.1, s.w('safely') + 0.4, t));
-  const shut = ((v) => v * v * (3 - 2 * v))(lin(s.b - 1.05, s.b - 0.02, t));
-  form(ctx, ALL, '#05061c');
+  if (raum) form(ctx, ALL, '#05061c');
   ctx.save();
-  ctx.translate(0, -790 * shut);
+  nah(ctx, 1112, 438, ladeNah(t, s));
+  ctx.save();
+  ctx.translate(0, -790 * zu(t, s));
   ctx.drawImage(lade(), -100, -60);
   halo(ctx, 1080, 420, 660, '#ffcf82', 0.24 + 0.22 * lit, { flat: 0.75 });
-  words(ctx, t, said, 1112, 438, { size: 100, align: 'center', color: '#1b1f4a' });
+  // the entry has always stood there. When the voice reads it, it is ink again
+  words(ctx, t, said.map((w) => ({ ...w, t: s.a - 9 })), 1112, 438, { size: 100, align: 'center', color: rgba('#1b1f4a', 0.34) });
+  words(ctx, t, said, 1112, 438, { size: 100, align: 'center', color: '#1b1f4a', from: 0, dur: 0.3, tint: (i, k) => rgba('#1b1f4a', k) });
   form(ctx, poly(840, 456, 540, 4), rgba('#b87423', lit));
   halo(ctx, 1110, 400, 420, '#ffe9b0', 0.55 * lit, { flat: 0.34 });
   ctx.restore();
   // the table above it, its edge throws a shadow into the drawer
   form(ctx, poly(-60, 92, W + 120, 60), null, sh(0, 90, 0, 170, '#03041a', 0.95));
   form(ctx, poly(-60, -60, W + 120, 156), '#33222f', sh(0, 100, 0, 40, '#d99a5a', 0.55 + 0.3 * lit), sh(-60, 0, 700, 0, '#0c0a24', 0.8));
-  const slit = spalt * s2(lin(0.55, 0.95, shut)); // what is left of the light
-  if (slit > 0) { halo(ctx, 960, SPALT[1], 900, '#ffd58a', 0.5 * slit, { flat: 0.12 }); form(ctx, poly(SPALT[0], SPALT[1] - 3, SPALT[2], 6), rgba('#fff0c0', slit)); }
+  ctx.restore();
 }
-const SPALT = [160, 98, 1600];
 
 /** Into one of the empty holes: the night is in there */
 const insDunkel = {
@@ -856,37 +962,33 @@ const fensterWirdSeite = {
   fn(ctx, u, before, after) {
     if (u <= 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    const [x, y, , k] = DORF[HAUS];
-    const f = 0.6 * k;
-    return tor(ctx, u, before, after, [x + 2 * f - f * 5, y - 33 * k + 36 * f, 10 * f, 8 * f], SEITE, { p: 0.55 });
+    const [x, foot, h] = TAL[HAUS];
+    const near = s2(lin(0.3, 0.52, u)); // close up it is a house of its own, not an enlarged little one
+    return tor(ctx, u, (c) => {
+      before(c);
+      if (near <= 0) return;
+      form(c, poly(x - W, foot - W, 2 * W, 2 * W), rgba('#111a4e', 0.92 * near));
+      halo(c, x + 0.06 * h, foot + 0.02 * h, 1.25 * h, P.amber, 0.46 * near, { flat: 0.42, grain: 0 });
+      c.save(); c.globalAlpha *= near; c.drawImage(hausNah(), x - 0.5 * h, foot - h, h, 1.1 * h); c.restore();
+      halo(c, x + 0.2 * h, foot - 0.24 * h, 0.34 * h, '#fff0c0', 0.8 * near, { grain: 0 });
+    }, after, [x - 0.16 * h, foot - 0.38 * h, 0.18 * h, 0.2 * h], SEITE, { p: 0.82, auf: [0.64, 1], weich: true });
   },
 };
 
-/** The last strip of light becomes the edge of a screen, and round it lies a room */
-const spaltWirdSchirm = {
-  k: 'fn', lead: 0.02, dur: 1.3,
+/** The drawer runs in under the table, and below it lies the room in which nobody can hand it in */
+const ladeWirdZimmer = {
+  k: 'fn', lead: 0.42, dur: 1.3,
   fn(ctx, u, before, after, t, s) {
     if (u <= 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    form(ctx, ALL, '#05061c');
-    ctx.save();
-    ctx.globalAlpha *= s2(lin(0.3, 1, u));
     after(ctx);
-    ctx.restore();
-    const away = 460 * xi(lin(0, 0.6, u));
-    if (away < 455) { ctx.save(); ctx.translate(0, -away); ctx.beginPath(); ctx.rect(-60, -60, W + 120, 60 + 392); ctx.clip(); schublade(ctx, Math.max(t, s.b), s, { spalt: 0 }); ctx.restore(); }
-    const e = q4(u);
-    const [x, y] = B.ZIMMER.lap;
-    const { tall, lean } = B.LAPTOP;
-    const [a, b] = [[x - 9, y - 8], [x - 9 + tall * Math.sin(lean), y + 4 - tall * Math.cos(lean)]];
-    const p = [mix(SPALT[0], a[0], e), mix(SPALT[1], a[1], e)];
-    const q = [mix(SPALT[0] + SPALT[2], b[0], e), mix(SPALT[1], b[1], e)];
+    form(ctx, ALL, rgba('#05061c', 0.5 * (1 - s2(lin(0.3, 0.9, u)))));
     ctx.save();
-    ctx.globalAlpha *= 1 - s2(lin(0.86, 1, u));
-    halo(ctx, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, mix(900, 300, e), step16('#ffd58a', '#cfe6ff', e), 0.5, { flat: mix(0.12, 1, e) });
-    form(ctx, limb([p, q], [3.2, 3.2], 20), step16('#fff0c0', '#f4fbff', e));
-    ctx.restore();
-    return undefined;
+    ctx.translate(0, -420 * xi(lin(0.34, 0.86, u)));
+    const low = 438 + ladeNah(t, s) * (742 - 790 * zu(t, s));
+    form(ctx, poly(-60, low - 6, W + 120, 150), null, sh(0, low - 6, 0, low + 140, '#03041a', 0.85 * (1 - s2(lin(0.5, 0.92, u))))); // its shadow on what lies behind
+    schublade(ctx, t, s, { raum: 0 });
+    return ctx.restore();
   },
 };
 
@@ -916,27 +1018,51 @@ const wandlicht = () => memo('s5 wandlicht', () => plate(W + 200, H + 260, (x, y
 const schattenhand = (side) => soft(`s5 schattenhand ${side}`, 2800, 700, (c) => { // a flat hand is enough to be an aircraft
   const pose = { side: 'right', pose: POSE.flat, sleeve: 0.12, ...(side < 0 ? { yaw: 90, roll: -88 } : { yaw: -90, roll: 88 }) };
   form(c, handPath(side < 0 ? 700 : 2100, 350, 820, { ...pose, elbow: side < 0 ? [2700, 420] : [100, 420] }), '#0a0e33');
-}, 7, 2);
+}, 3, 2);
 const kommt = (t, s) => s.r ? [s.r('5.13'), s.w('up there'), s.w('own mistake')] : [];
 const blinkt = (since) => (since < 0.3 ? 1 : 0.5 + 0.5 * clamp(3.4 * Math.cos((since - 0.3) * Math.PI * 2 * 0.95), -1, 1));
-function haende(ctx, t, s, { seite = 1 } = {}) {
+/** The laptop on its way from the side view on his knees (0) to the front view (1): how its lid and its deck lie in the picture. Both hang on the hinge */
+const GELENK = [960, 683];
+function drehung(u, [x0, y0]) {
+  const e = q4(lin(0.06, 1, u));
+  const turn = s2(lin(0, 0.86, u)) * Math.PI / 2;
+  const [S, C] = [Math.max(0.045, Math.sin(turn)), Math.cos(turn)];
+  const k = Math.exp(mix(Math.log(176 / 650), 0, e));
+  const [hx, hy] = [mix(x0, GELENK[0], e), mix(y0, GELENK[1], e)];
+  const over = s2(lin(0.1, 0.9, u)); // we also rise a little and look down on the keys
+  const legt = (a, b, c, d) => (ctx) => ctx.transform(k * a, k * b, k * c, k * d, hx - k * (a * GELENK[0] + c * GELENK[1]), hy - k * (b * GELENK[0] + d * GELENK[1]));
+  const D = mix(0.066, 1, Math.min(S, over));
+  const flat = 1 - s2(lin(0, 0.35, u)); // seen from the side the lid is a dark edge with a thin bright line in front of it
+  const thin = -6 * flat * k / (176 / 650);
+  const right = (y) => [hx + thin + k * (S * 564 - 0.354 * C * (y - GELENK[1])), hy + k * (0.42 * C * over * 564 + y - GELENK[1])];
+  return { k, hx, hy, thin, kante: [right(GELENK[1]), right(36), 7.5 * flat * k / (176 / 650)], rand: [hx - 1.372 * C * k * 560, hy + D * k * 560, 27 * k * (1 - s2(lin(0, 0.5, u)))], deckel: legt(S, 0.42 * C * over, -0.354 * C, 1), tasten: legt(S, 0.42 * C * over, -1.372 * C, D) };
+}
+/** dreh < 1 = the laptop is still turning towards us: zimmer(ctx, k, x, y) paints the room behind it, enlarged k times around its hinge at x, y */
+function haende(ctx, t, s, { seite = 1, dreh = 1, ab = GELENK, zimmer = null } = {}) {
   const [thirteen, up, own] = kommt(t, s);
+  const way = dreh < 1 ? drehung(dreh, ab) : null;
+  const wand = way ? s2(lin(0.4, 0.76, dreh)) : 1;
   const pan = s2(lin(thirteen - 0.3, thirteen + 0.6, t)) * (1 - s2(lin(own - 0.95, own - 0.1, t)));
   const cleared = t > (thirteen + own) / 2;
   ctx.save();
   ctx.translate(0, 960 * pan);
+  if (wand < 1) zimmer(ctx, way.k, way.hx, way.hy);
+  ctx.save();
+  ctx.globalAlpha *= wand;
   form(ctx, poly(-60, 200, W + 120, 960), '#0a0e30', sh(0, 190, 0, 420, '#33468c', 0.55));
   ctx.drawImage(wandlicht(), -100, -1130);
+  ctx.restore();
   if (pan > 0.01) { // two hands at the sky
     const xa = kf(t, [[thirteen - 0.2, -330], [up + 0.12, 700, (v) => v], [own - 0.3, 1330, (v) => v]]);
     const near = s2(lin(up - 0.5, up, t)) * (1 - s2(lin(up + 0.35, up + 0.9, t)));
     const shake = 3 * near * Math.sin(t * 34);
-    ctx.drawImage(schattenhand(1), xa - 2100, -960 - 40 * (1 - near) + shake, 2800, 700);
-    ctx.drawImage(schattenhand(-1), W - xa - 700, -735 + 40 * (1 - near) - shake, 2800, 700);
+    ctx.drawImage(schattenhand(1), xa - 2100, -952 - 74 * (1 - near) + shake, 2800, 700); // a hand's breadth, then they pull away from each other
+    ctx.drawImage(schattenhand(-1), W - xa - 700, -743 + 74 * (1 - near) - shake, 2800, 700);
   }
   // the screen
   const [x, y, w, h] = SCHIRM;
-  halo(ctx, x + w / 2, y + h / 2, 1050, '#cfe6ff', 0.6, { flat: 0.7 });
+  halo(ctx, way ? way.hx : x + w / 2, way ? way.hy - 333 * way.k : y + h / 2, 1050 * (way ? way.k : 1), '#cfe6ff', 0.6 * (way ? s2(lin(0, 0.5, dreh)) : 1), { flat: 0.7 });
+  if (way) { ctx.save(); ctx.translate(way.thin, 0); way.deckel(ctx); }
   form(ctx, rrPts(x - 34, y - 34, w + 68, h + 90, 26, 100), '#0c1136', sh(0, y - 40, 0, y - 10, '#5f7cc0', 0.5));
   form(ctx, poly(x, y, w, h), mixHex('#8fa9d4', '#e8f1fb', seite), orb(x + w * 0.5, y + h * 0.4, w * 0.6, '#ffffff', 0.9), sh(0, y + h + 60, 0, y + h * 0.55, '#b7cbe8', 0.5));
   if (!seite) { /* the page has left */ } else if (!cleared) { // what he has written so far, too far away to read
@@ -957,37 +1083,50 @@ function haende(ctx, t, s, { seite = 1 } = {}) {
     const blink = blinkt(since);
     form(ctx, poly(x + 120 + (wide + 34) * there, y + 122, 12, 196), rgba('#1b1f4a', blink));
   }
+  if (way) {
+    ctx.restore();
+    const [low, high, wide] = way.kante;
+    if (wide > 0.4) form(ctx, limb([low, high], [wide, wide * 0.9], 20), '#1a2148', sh(low[0] + 60, low[1], low[0] + 10, low[1] - 20, '#4a5fa0', 0.4));
+    const [rx, ry, thick] = way.rand; // seen from the side the deck still has an edge
+    if (thick > 0.4) form(ctx, limb([[way.hx, way.hy], [rx, ry]], [thick, thick], 8), '#3f4a78', sh(0, way.hy - 10, 0, way.hy + 8, '#e9f5ff', 0.9));
+    ctx.save();
+    way.tasten(ctx);
+  }
   ctx.drawImage(tastatur(), -100, 640);
+  if (way) ctx.restore();
+  const far = way ? 640 * (1 - s2(lin(0.4, 1, dreh))) : 0; // they come in from below when the keys lie before us
   // his hands. They type, then they hold still, but not quite
   const work = 1 - s2(lin(thirteen - 0.7, thirteen - 0.2, t));
   const look = B.KUEHL;
-  for (const side of [1, -1]) {
+  if (far < 560) for (const side of [1, -1]) {
     const tap = work * Math.max(0, Math.sin((t * 3.1 + (side > 0 ? 0 : 0.5)) * Math.PI)) ** 3;
     const tremble = [2.6 * Math.sin(t * 57 + side) + 1.5 * Math.sin(t * 83), 2.2 * Math.sin(t * 63 + side * 2)];
     const px = 960 + side * 285 + tremble[0] + 5 * Math.sin(t * 1.3 + side);
-    const py = 838 + tremble[1] + 13 * tap + 24 * (1 - work);
+    const py = 838 + far + tremble[1] + 13 * tap + 24 * (1 - work);
     ctx.drawImage(soft('s5 handschatten', 460, 360, (q) => form(q, (z) => z.ellipse(230, 180, 150, 95, 0, 0, 7), rgba('#050824', 0.75)), 16), px - 230, py - 250, 460, 360);
-    const opt = { side: side > 0 ? 'right' : 'left', look, pose: POSE.hover, yaw: 180, roll: side * -12, pitch: -34, top: 1, l: 0.1, r: 0.1, shade: 0.9, t: t * 2.2, elbow: [960 + side * 520, 1500] };
+    const opt = { side: side > 0 ? 'right' : 'left', look, pose: POSE.hover, yaw: 180, roll: side * -12, pitch: -34, top: 1, l: 0.1, r: 0.1, shade: 0.9, t: t * 2.2, elbow: [960 + side * 520, 1500 + far] };
     hand(ctx, px, py, 430, opt);
     // golden rings on the sleeves
     const [wx, wy] = handAt(px, py, 430, opt).wrist;
-    const dir = Math.atan2(1500 - wy, 960 + side * 520 - wx);
+    const dir = Math.atan2(1500 + far - wy, 960 + side * 520 - wx);
     scaled(ctx, wx, wy, 1, (c) => { for (let i = 0; i < 4; i += 1) form(c, limb([[128 + i * 26, -84 - i * 2], [136 + i * 26, 0], [128 + i * 26, 84 + i * 2]], [6, 6.5, 6], 16), P.g3, sh(100, -90, 260, 90, P.g0, 0.7)); }, dir);
   }
   ctx.restore();
 }
-/** 5.12: first the room, on "typing" through the bright edge of the screen to his hands */
+/** 5.12: first the room. On "typing" we go round to his side of the laptop: it turns towards us and his hands lie before us */
 function bettrand(ctx, t, s) {
-  const from = s.w('typing') - 0.75;
-  const u = lin(from, from + 1.1, t);
-  const drift = s2(lin(s.a, from + 0.5, t));
-  const room = (c) => { const k = 1 + 0.06 * drift; scaled(c, -1240 * (k - 1), -640 * (k - 1), k, (q) => B.hotelzimmer(q, t)); };
-  if (u <= 0) return room(ctx);
+  const from = s.w('typing') - 0.85;
+  const u = lin(from, from + 1.25, t);
   if (u >= 1) return haende(ctx, t, s);
+  const k0 = 1 + 0.06 * s2(lin(s.a, from + 0.5, t));
   const [x, y] = B.ZIMMER.lap;
-  return tor(ctx, u, room, (c) => haende(c, t, s), [x - 18, y - 172, 76, 170], SCHIRM, { p: 0.8 });
+  const at0 = [x * k0 - 1240 * (k0 - 1), y * k0 - 640 * (k0 - 1)];
+  if (u <= 0) return scaled(ctx, at0[0] - x * k0, at0[1] - y * k0, k0, (q) => B.hotelzimmer(q, t));
+  const raum = (c, k, hx, hy, when) => { const z = k0 * k / (176 / 650); scaled(c, hx - x * z, hy - y * z, z, (q) => B.hotelzimmer(q, when, { laptop: 0 })); };
+  const half = drehung(0.5, at0); // from half way on the room is far too big and already half covered: one still of it is enough
+  const still = () => memo('s5 zimmer nah', () => { const [page, c] = canvas(W, H); raum(c, half.k, half.hx, half.hy, from + 0.625); return page; });
+  return haende(ctx, t, s, { dreh: u, ab: at0, zimmer: (c, k, hx, hy) => { if (u < 0.5) return raum(c, k, hx, hy, t); return scaled(c, hx - half.hx * k / half.k, hy - half.hy * k / half.k, k / half.k, (q) => q.drawImage(still(), 0, 0)); } });
 }
-
 
 // ── 5.14 · a counter and the wall behind it. Light: the lamp inside the counter ──
 const LUKE = [130, 236, 640, 560];
@@ -1515,20 +1654,62 @@ const lichtWirdFenster = {
 const MANN = { x: 480, h: 520 };
 const SCHIRMPLATZ = [230, 900, 136];
 const spur = [520, 590, 660, 730, 800, 870];
+/** An arm of a figure seen from the side (drawn with arms 'none') whose hand gets where it should: ziel = [x, y, rotation] in the picture, g 0 … 1 = on its way there from hanging */
+function langArm(ctx, { x, y, h, bow, amp, ph, dip }, [zx, zy, turn], g, look, { far = false, l = 0.3, r = 0.5 } = {}) {
+  const [k, hip, cycle] = [h / 1000, -474, 2 * Math.PI * ph];
+  const bob = amp * (6 - 13 * Math.abs(Math.sin(cycle))) + dip;
+  const swing = (far ? 0.46 : -0.46) * amp * Math.cos(cycle - 0.3);
+  scaled(ctx, x, y, k, (c) => {
+    c.translate(0, bob + hip);
+    c.rotate(bow);
+    c.translate(0, -hip);
+    const shoulder = far ? [14 * g, -764] : [-10, -762];
+    const [dx, dy] = [(zx - x) / k, (zy - y) / k - bob - hip];
+    const goal = [dx * Math.cos(bow) + dy * Math.sin(bow), dy * Math.cos(bow) - dx * Math.sin(bow) + hip];
+    const short = Math.min(1, 304 / Math.hypot(goal[0] - shoulder[0], goal[1] - shoulder[1]));
+    const rest = hanging(shoulder, swing).palm;
+    const palm = [0, 1].map((i) => mix(rest[i], mix(shoulder[i], goal[i], short), g));
+    const elbow = joint(shoulder, palm, 150, 157.8, -1);
+    const wrist = [mix(elbow[0], palm[0], 0.846), mix(elbow[1], palm[1], 0.846)];
+    const [coat, coatLit, coatDark] = look.coat;
+    const [skin, , skinDark] = look.skin;
+    const pose = [...palm, mix(rest[2], turn - bow, g)];
+    if (far) {
+      handShape(c, { ...look, skin: [mixHex(skin, skinDark, 0.55), skin, skinDark] }, ...pose, 1);
+      form(c, limb([shoulder, elbow, wrist], [42, 38, 27]), coatDark, ...shading(look, sh(wrist[0] + 30, wrist[1] + 30, elbow[0], elbow[1] - 10, coat, 0.7 * r * g)));
+      return;
+    }
+    const outline = limb([shoulder, elbow, wrist], [50, 46, 31]);
+    const left = Math.min(...outline.map(([px]) => px));
+    form(c, outline, coat, ...shading(look,
+      sh(left + 150, elbow[1], left + 40, elbow[1] - 20, coatDark, 0.09),
+      sh(left - 10, elbow[1] - 60, left + 70, elbow[1], coatDark, 0.4),
+      sh(left - 4, 0, left + 34, 0, coatLit, l),
+      sh(wrist[0] + 20, wrist[1] + 44, wrist[0] - 30, wrist[1] - 40, coatLit, 0.8 * r * g)));
+    handShape(c, look, ...pose, 1);
+  });
+}
+/** The hatch of the lab: how far it is closed, and the place on its upper side, rho from the hinge. Its light goes when it hits */
+const ZU = (shut, t) => lin(shut - 0.12, shut + 0.15, t) ** 1.8;
+function aufKlappe(zu, rho, off = 17) {
+  const angle = mix(Math.PI * 1.03, Math.PI / 2, zu);
+  return [1175 + rho * Math.cos(angle) - off * Math.sin(angle) * (angle > Math.PI ? -1 : 1), 650 + rho * Math.sin(angle) + off * Math.cos(angle), angle - Math.PI];
+}
 function labor22(ctx, t, s, { figur = 1, ort = 1 } = {}) {
   const shut = s.w('shuts');
   const half = s.w('halfway out');
   const go = s.we('nobody knew was there') - 0.25;
-  const klappe = 1 - xo(lin(shut + 0.02, shut + 0.3, t)) ;
-  const cut = shut + 0.12;
+  const zu = ZU(shut, t);
+  const cut = shut + 0.15;
   const aussen = t > cut ? 0 : kf(t, [[s.a - 0.4, 0.1], [half + 0.3, 0.55, s2], [s.w('door'), 0.68, (v) => v], [cut, 1, (v) => v]]);
   const innen = t > cut ? 1 - s2(lin(cut, cut + 1.1, t)) : 1;
-  const x = kf(t, [[go, MANN.x], [shut - 0.12, 905, s2]]);
+  const x = kf(t, [[go, MANN.x], [shut - 0.14, 884, s2], [shut - 0.06, 888, (v) => v], [shut + 0.16, 966, s2]]);
   const push = s2(lin(s.a + 0.6, shut - 0.2, t)) * (1 - s2(lin(shut + 0.5, shut + 2, t)));
-  const knock = 9 * ring(t - shut - 0.08, 5, 7);
+  const knock = 9 * ring(t - cut, 5, 7);
   const k = 1 + 0.09 * push;
   scaled(ctx, -1190 * (k - 1), -760 * (k - 1) + knock, k, (c) => {
-    B.laborSchnitt(c, t, { innen, aussen, klappe, dampf: t > cut ? t - cut : -1, ganz: (q) => {
+    let davor = null; // his near arm lies over the hatch
+    B.laborSchnitt(c, t, { innen, aussen, klappe: 1 - zu, dampf: t > cut ? t - cut : -1, ganz: (q) => {
       const dryAt = (i) => s2(lin(shut + 1.5 + i * 0.16, shut + 2.5 + i * 0.22, t)) * (i === 3 ? 0.35 : 1);
       B.nasseSpur(q, t, spur.filter((v) => v < x + 20), (i) => dryAt(i));
       if (ort) { halo(q, 190, 640, 420, P.amber, 0.34); B.staender(q, ...SCHIRMPLATZ, { l: 0.9, r: 0.9 * innen }); }
@@ -1536,18 +1717,30 @@ function labor22(ctx, t, s, { figur = 1, ort = 1 } = {}) {
       // he has only just let go of the umbrella. Then he turns round, on the spot
       const [free, half1, there] = [s.a + 1, s.a + 1.42, s.a + 1.84];
       const hand0 = 1 - s2(lin(s.a + 0.4, free, t));
-      const walk = lin(go, go + 0.25, t) * (1 - lin(shut - 0.35, shut - 0.1, t));
       const cyan = s2(lin(free, there, t)) * s2(lin(0.15, 0.6, innen));
       const plain = WHO.engineer.look;
       const look = { ...plain, coat: [plain.coat[0], B.step(plain.coat[1], B.CYANLICHT.coat[1], cyan), plain.coat[2]] };
-      const slam = s2(lin(shut - 0.4, shut - 0.05, t)) * (1 - s2(lin(shut + 0.7, shut + 1.3, t)));
       form(q, (z) => z.ellipse(x, 906, 130, 9, 0, 0, 7), rgba('#04061c', 0.65));
       const he = { ...WHO.engineer, look, t };
       const [back, front] = [mix(0.7, 0.4, lin(free, half1, t)), mix(0.1, 0.5, lin(free, half1, t))];
       const [back2, front2] = [mix(0.5, 0.12, lin(half1, there, t)), mix(0.4, 0.95, lin(half1, there, t)) * mix(0.35, 1, innen)];
       const before = (z) => personS(z, x, 900, MANN.h, { ...he, flip: true, ph: (1500 - 930.5) / (STRIDE * 130), amp: 0.15 * hand0, bow: 0.002 + 0.058 * hand0, arms: 'carry', hold: hand0, l: 0.7, r: 0.1 });
       const turned = (z) => personT(z, x, 900, MANN.h, { ...he, side: 1, u: 1 - lin(half1, there, t), l: back2, r: front2 });
-      const after = (z) => personS(z, x, 900, MANN.h, { ...he, ph: (x - MANN.x) / (STRIDE * MANN.h), amp: walk * 0.85, bow: 0.002 + 0.05 * s2(lin(there, there + 0.6, t)) + 0.24 * slam, arms: 'carry', hold: slam, nod: -0.1 * s2(lin(there + 0.2, there + 0.6, t)) - 0.3 * slam, l: back2, r: front2, front: s2(lin(there, there + 0.5, t)) });
+      // now he sees it: hands up. He bends down to the hole, looks for it on the plan, it is not there. Then he runs and throws himself on the hatch
+      const [oh, look1, plan] = [[there, there + 0.26, there + 0.8, there + 1.2], [s.w('network') + 0.2, s.w('network') + 0.6, s.w('door') - 0.05, s.w('door') + 0.25], [s.w('door'), s.w('door') + 0.34, s.w('knew') - 0.1, s.w('knew') + 0.25]].map(([p0, p1, p2, p3]) => s2(lin(p0, p1, t)) * (1 - s2(lin(p2, p3, t))));
+      const wirft = s2(lin(shut - 0.2, shut + 0.06, t)) * (1 - s2(lin(shut + 0.85, shut + 1.6, t)));
+      const man = { x, y: 900, h: MANN.h, ph: (x - MANN.x) / (STRIDE * MANN.h), amp: kf(t, [[go, 0], [go + 0.25, 0.85, s2], [shut - 0.16, 0.85], [shut + 0.1, 0.5, s2], [shut + 0.85, 0.5], [shut + 1.5, 0, s2]]), bow: 0.002 + 0.05 * s2(lin(there, there + 0.6, t)) * (1 - wirft) + 0.15 * look1 - 0.05 * plan + 0.98 * wirft, dip: 44 * wirft };
+      const g = s2(lin(shut - 0.36, shut - 0.13, t)) * (1 - s2(lin(shut + 0.85, shut + 1.45, t)));
+      const am = Math.min(zu, 0.6); // from here on it falls by itself, and he leans against it
+      const follow = s2(lin(shut + 0.09, shut + 0.34, t));
+      const griff = [aufKlappe(am, mix(188, 112, am / 0.6)), aufKlappe(am, mix(160, 88, am / 0.6))].map((p0, i) => p0.map((v, j) => mix(v, [[1160, 716, -1.2], [1162, 684, -1.2]][i][j], follow)));
+      const hoch = [[x + 92, 566 + 3 * Math.sin(t * 9), -1.15], [x + 108, 548 + 3 * Math.sin(t * 9 + 1), -1.15]];
+      const arm = (z, i) => langArm(z, man, g > 0 ? griff[i] : hoch[i], g > 0 ? g : oh, look, { far: i === 1, l: back2, r: front2 });
+      const after = (z) => {
+        arm(z, 1);
+        personS(z, x, 900, MANN.h, { ...he, ...man, lean: 0.5 * oh, arms: 'none', nod: -0.1 * s2(lin(there + 0.2, there + 0.6, t)) * (1 - plan) - 0.14 * look1 + 0.42 * plan - 0.2 * wirft, turn: 1 - 0.3 * plan, l: back2, r: front2, front: s2(lin(there, there + 0.5, t)) });
+        if (g > 0) davor = () => arm(z, 0); else arm(z, 0);
+      };
       const fade = (old, a) => { if (a <= 0) return; const [page, z] = canvas(W, H); z.setTransform(q.getTransform()); old(z); q.save(); q.resetTransform(); q.globalAlpha *= a; q.drawImage(page, 0, 0); q.restore(); }; // same figure, only the legs stand a little differently
       if (t < free) before(q);
       else if (t < half1) { personT(q, x, 900, MANN.h, { ...he, side: -1, u: lin(free + 0.06, half1, t), l: front, r: back }); fade(before, 1 - lin(free, free + 0.16, t)); }
@@ -1555,6 +1748,7 @@ function labor22(ctx, t, s, { figur = 1, ort = 1 } = {}) {
       else { after(q); fade(turned, 1 - lin(there, there + 0.3, t)); }
       return undefined;
     } });
+    davor?.();
   });
 }
 /** Stand and man stay where they are. Around them the street becomes the lab */
@@ -1756,14 +1950,19 @@ const wegbild = () => art('s5 wegbild', W + 200, H + 200, (c) => {
   form(c, poly(x, y, w, h), '#ffd58a', orb(cx, y + 90, 210, '#fffbe6', 0.95), sh(0, y + h, 0, y + h * 0.6, '#d98f4a', 0.6));
   form(c, [[x + w, y], [x + w + 70, y - 22], [x + w + 70, y + h + 26], [x + w, y + h]], '#2f6a58', sh(x + w, 0, x + w + 60, 0, '#ffe0a0', 0.75));
 });
-function haustuer(ctx, t, s) {
+const tuerNah = (t, s) => 1 + 0.06 * s2(lin(s.a, s.b + 0.8, t)); // we follow him a few steps
+/** licht 0..1 = the door is still the bright blind, kommt 0..1 = he comes from the car, from below, into its light */
+function haustuer(ctx, t, s, { licht = 0, kommt = 1 } = {}) {
   const cx = TUER[0] + TUER[2] / 2;
+  ctx.save();
+  nah(ctx, 1100, 860, tuerNah(t, s)); // around his words, or they slide into the subtitles
   ctx.drawImage(wegbild(), -100, -100);
   halo(ctx, cx, 360, 560, P.amber, 0.6);
   halo(ctx, cx, 560, 520, '#ffcf82', 0.35, { flat: 0.3 });
+  if (licht > 0) form(ctx, poly(...TUER), rgba('#ffe6ac', licht));
   const go = lin(s.a - 0.4, s.b + 0.5, t);
-  const h = mix(420, 366, go);
-  const [mx, my] = [mix(1034, 1052, go), mix(742, 700, go)];
+  const h = mix(420, 366, go) * mix(1.7, 1, kommt);
+  const [mx, my] = [mix(1034, 1052, go) - 60 * (1 - kommt), mix(742, 700, go) + 640 * (1 - kommt)];
   const walk = { t, back: 1, ph: go * 2.1, amp: 0.55 };
   const zu = (c, look) => B.schirmZu(c, 178, -520, 440, look ? { flat: look } : { rot: 0.04, l: 0.9, r: 0.5 });
   // his shadow comes towards us
@@ -1782,9 +1981,25 @@ function haustuer(ctx, t, s) {
   words(ctx, t, said, 7, 6, { size: 212, align: 'center', color: '#2a2050', lead: 0.14 });
   words(ctx, t, said, 0, 0, { size: 212, align: 'center', color: '#fff0cf', lead: 0.14 });
   ctx.restore();
+  ctx.restore();
 }
-/** The window upstairs goes out, the light comes down to the front door */
-const fensterWirdTuer = { k: 'fn', lead: 0.4, dur: 1.2, fn(ctx, u, before, after) { if (u <= 0) return before(ctx); if (u >= 1) return after(ctx); tor(ctx, u, before, after, GLAS, TUER, { p: 0.35, auf: [0.25, 0.9], cover: '#ffe6ac' }); return undefined; } };
+/** The blind comes down in front of the boy, the bright rectangle is the open front door, and his father walks into its light */
+const fensterWirdTuer = {
+  k: 'fn', lead: 0.42, dur: 1.25,
+  fn(ctx, u, before, after, t, s) {
+    if (u <= 0) return before(ctx);
+    if (u >= 1) return after(ctx);
+    const k = 1 + 0.05 * s2(lin(s.a, s.b, t));
+    const [x, y, w, h] = [960 + (GLAS[0] - 960) * k, 430 + (GLAS[1] - 430) * k, GLAS[2] * k, GLAS[3] * k];
+    const down = h * s2(lin(0, 0.29, u));
+    return tor(ctx, u, (c) => {
+      before(c);
+      for (const [px, py, pw, ph] of [[-600, -600, 602, 2400], [W - 2, -600, 602, 2400], [-600, -600, W + 1200, 600], [-600, H - 2, W + 1200, 602]]) form(c, poly(px, py, pw, ph), '#05071a'); // the dark of the car around the windscreen
+      form(c, poly(x, y, w, down), '#ffe6ac');
+      if (down > 24 && down < h) { form(c, poly(x, y + down - 16, w, 16), '#d59a55', sh(0, y + down - 20, 0, y + down - 6, '#ffe9b8', 0.7)); form(c, poly(x + w / 2 - 2, y + down, 4, Math.min(38, h - down)), '#8a5a3c'); }
+    }, (c) => haustuer(c, t, folgt(s, '5.27', '5.29'), { licht: 1 - s2(lin(0.44, 0.76, u)), kommt: xo(lin(0.4, 0.92, u)) }), [x, y, w, h], TUER, { p: 0.35, auf: [0.34, 0.92], zu: 0.29, weich: true });
+  },
+};
 
 // ── 5.29 · from above. Light: a thing in a glove box ──
 const BLOCK = [560, 430]; // one block with its half streets, in units of the first picture
@@ -1874,7 +2089,24 @@ function vonOben(ctx, t, s) {
   regen(ctx, t, { n: 60, long: mix(50, 16, e), slant: 0.05, speed: 900, a: 0.16 * (1 - e), seed: 61 });
 }
 const glideZoom = (t, s) => s2(lin(s.a + 0.9, s.b + 0.3, t));
-const tuerWirdStadt = { k: 'fn', lead: 0.35, dur: 1.2, fn(ctx, u, before, after) { if (u <= 0) return before(ctx); if (u >= 1) return after(ctx); tor(ctx, u, before, after, TUER, [1110, 540, 110, 150], { p: 0.4, auf: [0.1, 0.85] }); return undefined; } };
+/** We rise over the eaves and look down: the front of the house drops away with him, solid and lit, and behind it lies the street from above */
+const tuerWirdStadt = {
+  k: 'fn', lead: 0.25, dur: 1.15,
+  fn(ctx, u, before, after) {
+    if (u <= 0) return before(ctx);
+    if (u >= 1) return after(ctx);
+    const v = lin(0.04, 0.98, u);
+    const e = v < 0.5 ? 0.5 * (2 * v) ** 2.6 : 1 - 0.5 * (2 - 2 * v) ** 2.6;
+    ctx.save(); ctx.translate(0, -260 * (1 - e)); after(ctx); ctx.restore();
+    ctx.save();
+    ctx.translate(0, (H + 260) * e);
+    form(ctx, poly(-60, -240, W + 120, 90), null, sh(0, -146, 0, -240, '#04061c', 0.8)); // the depth behind the gutter
+    ctx.save(); ctx.beginPath(); ctx.rect(-60, -100, W + 120, H + 400); ctx.clip(); before(ctx); ctx.restore();
+    form(ctx, poly(-60, -100, W + 120, 70), null, sh(0, -102, 0, -40, '#04061c', 0.75)); // its shadow on the wall
+    form(ctx, rrPts(-60, -152, W + 120, 56, 26, 40), '#2b3777', sh(0, -156, 0, -120, '#8fa6ea', 0.7), sh(1100, -90, 1100, -122, '#f0b070', 0.55), sh(-60, 0, 500, 0, '#0a0f34', 0.6));
+    return ctx.restore();
+  },
+};
 
 // ── 5.30 · dominoes, backwards. Light: a drop ──
 const STEIN = { w: 186, h: 392, y: 806, x: [250, 560, 890, 1220, 1550] };
@@ -1962,7 +2194,10 @@ const punktWirdTropfen = {
 
 // ── 5.31 · one room, twice. Light: on the right a lamp, in the end only the slit ──
 const mitte = (ctx, a = 1) => { form(ctx, poly(950, -60, 20, H + 120), rgba('#a8632a', a), sh(948, 0, 966, 0, '#ffd694', 0.8 * a), sh(974, 0, 960, 0, '#4a2416', 0.6 * a)); };
+const laborNah = (t, s) => 1 + 0.07 * (1 - s2(lin(s.a, s.r('6.01') - 0.5, t))); // we draw back, slowly, and stand still in time for the slit
 function zweiLabore(ctx, t, s, { linie = 1, halb = null } = {}) {
+  ctx.save();
+  nah(ctx, 960, 620, laborNah(t, s)); // the line between them stays where it is
   const never = s.w('never forgets');
   const end = s.r('6.01');
   const open = s2(lin(never + 0.15, end - 0.85, t));
@@ -1990,6 +2225,7 @@ function zweiLabore(ctx, t, s, { linie = 1, halb = null } = {}) {
     B.schirmZu(ctx, 1152, 624, 290, { rot: 0.03 * Math.sin(t * 1.6) + 0.05 * ring(t - s.w('hers'), 1.4, 2.4), l: 0.7 - 0.4 * dim, r: 0.9 });
   }
   if (linie) mitte(ctx);
+  ctx.restore();
 }
 /** The umbrella goes to the middle and is the line between two rooms */
 const schirmWirdMitte = {
@@ -2015,7 +2251,7 @@ const schirmWirdMitte = {
     const g = (long - SCHIRMLANG) / (4200 - SCHIRMLANG);
     const [hx, hy] = schirmOrt(0);
     const solid = s2(lin(0.8, 1, u));
-    if (solid > 0) mitte(ctx, solid);
+    if (solid > 0) { ctx.save(); nah(ctx, 960, 620, laborNah(t, next)); mitte(ctx, solid); ctx.restore(); }
     ctx.save();
     ctx.globalAlpha *= 1 - s2(lin(0.78, 0.95, u));
     const w = 1 - 0.62 * grow;
@@ -2030,12 +2266,12 @@ const schirmWirdMitte = {
 export default () => [
   { id: '5.01', draw: perlen, out: sanft(kugelWirdStrasse) },
   { id: '5.03', draw: strasse, out: regenWirdMaschen },
-  { id: '5.05', draw: stricken, out: sanft(fadenWirdSenkel), fast: (s) => [[s.b - 0.4, s.b]] },
+  { id: '5.05', draw: stricken, out: fadenWirdSenkel, fast: (s) => [[s.b - 0.4, s.b]] },
   { id: '5.06', draw: wannen, out: rollenWerdenLinien },
   { id: '5.07', draw: gebirge, out: sanft(bergWirdZettel) },
   { id: '5.08', draw: faecher, fast: (s) => [[s.r('5.09') - 0.25, s.r('5.09') + 0.95]], out: insDunkel },
   { id: '5.10', draw: stille, out: fensterWirdSeite },
-  { id: '5.11', draw: schublade, out: spaltWirdSchirm, fast: (s) => [[s.b - 0.6, s.b]] },
+  { id: '5.11', draw: (ctx, t, s) => schublade(ctx, t, s), out: ladeWirdZimmer, fast: (s) => [[s.b - 0.42, s.b + 0.5]] },
   { id: '5.12', draw: bettrand },
   { id: '5.13', draw: haende, out: sanft(seiteWirdBrief, { von: 0.05 }) },
   { id: '5.14', draw: schalter, out: sanft(gitterWirdGitter) },

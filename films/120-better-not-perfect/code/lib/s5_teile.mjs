@@ -1,7 +1,7 @@
 // Film #120, station 5 "the mistake you can take back": what only this station draws.
 // Station 6 uses these again, so their places and numbers are fixed:
 //
-//   hotelzimmer(ctx, t, { on, kappe })                the whole room of 5.12: bed, cap on the pillow, rain at the window, the captain on the edge of the bed. on 0..1 = the laptop is lit, kappe 0 = no cap. Places: ZIMMER (lap = corner of the laptop)
+//   hotelzimmer(ctx, t, { on, kappe, laptop })                the whole room of 5.12: bed, cap on the pillow, rain at the window, the captain on the edge of the bed. on 0..1 = the laptop is lit, kappe 0 = no cap. Places: ZIMMER (lap = corner of the laptop)
 //   captain(ctx, x, y, h, { t, l, r, arms, bow, nod, flip })  only him, sitting, from the side: floor under his feet at y, h = his height standing up, look: KUEHL = lit by a screen
 //   schirm(ctx, x, y, r, { auf: [a, b, c], text, wann, stock, griff, l, t })  the open umbrella made of the report (5.16): x, y = tip, r = half its width, auf = how far each panel is open, text = [[line, line], …] on the panels, wann = 0..1 per text. dach(dx, r) = how far below the tip the canopy lies
 //   schirmZu(ctx, x, y, long, { rot, l, r })          the same umbrella furled: x, y = middle of the handle's bow (it hangs from there), long = length in px
@@ -156,17 +156,15 @@ export function anWand(ctx, picture, S, X, z0, z1, y0, y1, flip = false) {
 
 // ── 5.05: the knitting ──
 export const MASCHE = { w: 120, h: 92 };
-/** One stitch, two leaves that meet at the bottom. x = middle, y = its foot */
+/** One stitch: a loop of wool, narrow at the foot, round at the top. The next row comes out of it and covers its top, so the wall shows its V. kind 'schlecht' = the loop is twisted, in the wrong wool. x = middle, y = its foot */
 export const masche = (kind = 'gut') => art(`masche ${kind}`, 200, 220, (c) => {
-  const col = kind === 'gut' ? ['#d9c7a4', '#fff6dc', '#5a4a6c'] : ['#c77a2c', '#ffd18a', '#4f2430'];
-  for (const side of [-1, 1]) {
-    const p = [[100 + side * 3, 174], [100 + side * 30, 128], [100 + side * 35, 58]];
-    form(c, limb(p, [13, 25, 21]), col[0], sh(60 + (side > 0 ? 40 : -20), 40, 110 + (side > 0 ? 40 : -10), 90, col[1], 0.85), sh(150 + side * 20, 170, 96 + side * 26, 110, col[2], 0.8));
-    for (let i = 0; i < 5; i += 1) { // the twist of the wool
-      const q = spline(p, 6)[i + 1];
-      form(c, limb([[q[0] - 20, q[1] + 9], [q[0] + 18, q[1] - 11]], [2.4, 1.6], 8), rgba(col[2], 0.32));
-    }
-  }
+  const col = kind === 'gut' ? ['#d9c7a4', '#fff6dc', '#5a4a6c'] : ['#d07a28', '#ffd890', '#5a2430'];
+  const shade = [sh(44, 40, 112, 104, col[1], 0.85), sh(176, 196, 108, 96, col[2], 0.8)];
+  const twist = (line) => line.forEach((q, i) => { if (i % 3 === 1) form(c, limb([[q[0] - 17, q[1] + 10], [q[0] + 16, q[1] - 10]], [2.4, 1.5], 8), rgba(col[2], 0.34)); });
+  const wool = (points, radii) => { const line = spline(points, 5); form(c, limb(line, line.map((_, i) => { const u = (i / (line.length - 1)) * (radii.length - 1); const k = Math.min(radii.length - 2, Math.floor(u)); return mix(radii[k], radii[k + 1], u - k); }), 40), col[0], ...shade); twist(line); };
+  form(c, limb([[100, 150], [100, 186]], [36, 20], 20), rgba('#2a1f4a', 0.45)); // it stands out from the row below
+  if (kind === 'gut') wool([[95, 177], [73, 132], [61, 92], [100, 55], [139, 92], [127, 132], [105, 177]], [13, 24, 23, 20, 23, 24, 13]);
+  else { wool([[70, 180], [122, 138], [142, 88], [100, 46]], [14, 20, 21, 20]); form(c, limb([[132, 176], [84, 130]], [20, 25], 20), rgba(col[2], 0.6)); wool([[130, 180], [78, 138], [58, 88], [100, 46]], [14, 20, 21, 20]); }
 }, 1.2);
 export function drawMasche(ctx, x, y, { kind = 'gut', rot = 0, sx = 1, sy = 1 } = {}) {
   ctx.save();
@@ -431,8 +429,8 @@ export function laptopSeite(ctx, x, y, on = 1) {
   form(ctx, limb([[x, y], [tx, ty]], [8, 7], 20), '#1a2148', sh(x + 60, y, x + 10, y - 20, '#4a5fa0', 0.4));
   form(ctx, limb([[x - 9, y - 8], [tx - 9, ty + 4]], [3.4, 3.4], 20), mixHex('#3a4a80', '#f4fbff', on));
 }
-/** The room of 5.12. on = how bright the laptop is */
-export function hotelzimmer(ctx, t, { on = 1, kappe = 1 } = {}) {
+/** The room of 5.12. on = how bright the laptop is, laptop 0 = without it, only its light on him */
+export function hotelzimmer(ctx, t, { on = 1, kappe = 1, laptop = 1 } = {}) {
   const { floor, bed, feet, h, lap } = ZIMMER;
   ctx.drawImage(zimmerwand(), -100, -60);
   form(ctx, poly(-60, floor - 34, W + 120, 300), '#0a0d2e', sh(1230, floor - 60, 1230, floor + 120, '#3a4f92', 0.6 * on));
@@ -459,7 +457,8 @@ export function hotelzimmer(ctx, t, { on = 1, kappe = 1 } = {}) {
   form(ctx, poly(1606, 684, 62, 10), '#0c1034', sh(1600, 0, 1650, 0, '#6f89cc', 0.5 * on));
   form(ctx, (q) => q.ellipse(1040, floor + 6, 260, 16, 0, 0, 7), rgba('#04061c', 0.7));
   captain(ctx, feet, floor, h, { t, r: on, look: KUEHL });
-  laptopSeite(ctx, ...lap, on);
+  if (laptop) laptopSeite(ctx, ...lap, on);
+  else halo(ctx, lap[0] - 60, lap[1] - 90, 360, '#cfe6ff', 0.75 * on);
 }
 
 // ── 5.14: the counter ──

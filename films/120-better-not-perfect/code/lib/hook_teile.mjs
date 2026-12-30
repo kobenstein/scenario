@@ -16,13 +16,13 @@
 //   dieleAbends(ctx, t, …)      the hall in the evening
 //   du(ctx, x, y, h, options)  you with one shoe on and the other in your hand
 import {
-  art, at, blob, circlePts, clamp, dress, even, flatLook, form, H, halo, limb, lin, memo, mix, mixHex, orb, orbIn, osc, P, personF, plate, prng, q4, rgba, s2, scaled, sh, soft, spline, type, W, worldDots, xo,
+  art, at, blob, circlePts, clamp, dress, even, flatLook, form, H, halo, limb, lin, memo, mix, mixHex, orb, orbIn, osc, P, personF, plate, prng, q4, rgba, s2, scaled, sh, soft, spline, type, W, widthOf, xo,
 } from '../../../../bausatz/index.mjs';
-import { hand, POSE, makeThing, space, turnedBody } from '../../../../bausatz/hands.mjs';
+import { hand, mixPose, POSE, makeThing, space, turnedBody } from '../../../../bausatz/hands.mjs';
 import { legShape, handShape, headF, SHOE_SIDE } from '../../../../bausatz/person-parts.mjs';
 import { coatBody, coatCut, collar, halves, HIP, hoodBehind, neckline } from '../../../../bausatz/coat.mjs';
 import { seenFrom } from '../../../../bausatz/slices.mjs';
-import { anlage, flur, FLUR, HOLZ, holz, lichtkreis, MUSTER, kindF, kindS, perle, pfosten, schuh, senkel, strich, WHO } from './f120_teile.mjs';
+import { anlage, flur, FLUR, HOLZ, holz, lichtkreis, MUSTER, kindF, kindS, perle, pfosten, schuh, strich, WHO } from './f120_teile.mjs';
 
 export const box = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
 /** Steps of 1/16, for colours that change with time */
@@ -61,7 +61,7 @@ const sockeVorn = (c, x, flach, l) => {
 export const LEIT = {
   z: 7.6, b: 5.4, x: 3.1, tief: 3.0, // metres: distance, width, middle, depth
   marken: [2.9, 4.7, 6.35, 7.9, 9.35], // heights of the marks
-  daten: ['', 'MAY 1', 'MAY 3', 'APR 30', 'MAY 3'],
+  daten: ['', 'MAY 1', 'APR 30', 'MAY 2', 'MAY 3'], // the same four as on the near post, MAKRO.daten
   fuss: [-0.75, 0, 6.6],
 };
 const nachthimmel = () => memo('hook sky', () => plate(W + 200, H + 500, (x, y) => {
@@ -781,6 +781,18 @@ export function stimmeGross(ctx, t, { muster, x = RUND.x, y = RUND.y, r = RUND.r
     form(ctx, limb([[sx - r * 0.013, sy - r * 0.006], [sx + r * 0.013, sy + r * 0.006]], [r * 0.003, r * 0.003]), '#3a2030');
   }
 }
+/** The ledge below the big voice, on which you stand: a worn plank in cold light, its front in the dark. (0,0) of the picture = (-120, 962) of the film */
+export const simsNacht = () => art('hook ledge', W + 240, 260, (c) => {
+  form(c, [[0, 14], [W + 240, 2], [W + 240, 96], [0, 104]], '#4a3058', sh(1700, 0, 500, 60, '#b3a0d6', 0.5), sh(0, 112, 0, 52, '#120d34', 0.75));
+  const r = prng(44);
+  for (let i = 0; i < 9; i += 1) { // the grain runs along the plank
+    const [y, x1] = [20 + i * 9 + r() * 4, r() * 1500];
+    form(c, limb([[x1, y], [x1 + 200 + r() * 300, y + 4 * (r() - 0.5)], [x1 + 460 + r() * 420, y]], [0.6, 1.8 + r(), 0.6]), rgba('#1c1238', 0.6));
+  }
+  for (const [x, lean] of [[610, -16], [1490, 12]]) form(c, [[x, 8], [x + 4, 8], [x + 4 + lean, 100], [x + lean, 100]], '#1c1238'); // three planks
+  form(c, [[0, 104], [W + 240, 96], [W + 240, 260], [0, 260]], '#100d30', sh(0, 100, 0, 150, '#3c3a7a', 0.75), sh(1700, 0, 700, 0, '#24407c', 0.4));
+  form(c, [[0, 101], [W + 240, 93], [W + 240, 97], [0, 105]], '#a9c9f0', sh(200, 0, 1200, 0, '#4a3058', 0.95));
+});
 /** Patterns of the search. u 0..1 = how much of it is drawn */
 const drall = ([, , ring, turn]) => { for (let n = 0; n < 3; n += 1) if (Math.abs(ring - 0.6 - 2.4 * (turn + n)) <= 0.5) return (turn + n) / 2.3; return 9; };
 export const SUCHE = {
@@ -879,19 +891,74 @@ export const bodenWeich = () => soft('hook floor soft', W + 400, H + 200, (c) =>
   form(c, box(-300, 118, 2600, 26), '#0b0a2a');
   halo(c, 1500, 100, 700, '#f0a050', 0.5);
 }, 16);
-export const SCHUHBILD = { x: 100, y: -300, w: 1500, h: 1600, rot: 1.02, sohle: [330, 210], lang: 820 };
+/** The picture of hand and shoe: x, y, w, h = where it lies in the film. sohle = middle of the sole in the film, rot = how far the toe hangs down, lang = length in px */
+/** The ring of light on the floor, out of focus: 1500 × 760, its middle at (750, 380) */
+export const kreisWeich = () => soft('hook ring soft', 1500, 760, (c) => {
+  halo(c, 750, 380, 620, '#8fe6ff', 0.4, { flat: 0.42, grain: 0 });
+  lichtkreis(c, 750, 380, 560, { flat: 0.36, wide: 0.11 });
+}, 15);
+export const SCHUHBILD = { x: 0, y: -260, w: 1500, h: 1340, rot: 0.3, sohle: [868, 706], lang: 870 };
+/** A place on the near shoe (thousandths of its length, toe to the right, sole at 0) → film */
+export const amSchuh = (a, b) => { const { sohle: [x, y], rot, lang } = SCHUHBILD; const k = lang / 1000; return [x + (a * Math.cos(rot) - b * Math.sin(rot)) * k, y + (a * Math.sin(rot) + b * Math.cos(rot)) * k]; };
+const OESEN = [[-116, -404], [-62, -352], [0, -300], [66, -254], [136, -216]]; // eyelets, from the ankle to the toe
+const naht = (c, pts, col, wide, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = wide; c.lineCap = 'round'; if (dash) c.setLineDash(dash); c.beginPath(); spline(pts, 14).forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); c.restore(); };
+/** Your shoe from very near, in thousandths of its length. teil 'innen': tongue and the dark opening, 'aussen': everything in front of the fingers. The lamp stands at the upper right, the ring on the floor shines from below */
+function schuhNah(c, teil) {
+  const [leder, licht, tief, kalt] = ['#6d3a24', '#ffcf8c', '#24101f', '#8fdcf6'];
+  if (teil === 'innen') {
+    form(c, (q) => blob(q, [[-150, -400], [-150, -500, 1], [-96, -556], [-30, -528], [34, -446], [96, -372], [170, -292], [228, -226], [150, -210], [0, -290]]), '#8a4e30', sh(120, -500, -30, -350, licht, 0.9), sh(-170, 0, -90, 0, tief, 0.7));
+    naht(c, [[-126, -492], [-88, -532], [-36, -506], [18, -434], [76, -364]], rgba('#ffe6b8', 0.7), 4, [11, 9]);
+    form(c, (q) => blob(q, [[-446, -486], [-300, -520], [-150, -486], [-120, -430], [-280, -404], [-430, -430]]), '#1a0c1c', sh(-250, -530, -250, -455, '#a86a44', 0.8), sh(-120, 0, -260, 0, '#c98a5c', 0.45));
+    return;
+  }
+  // sole: heel, waist, front, and the welt with its stitches
+  form(c, (q) => blob(q, [[-470, -10, 1], [-478, 34], [-466, 78, 1], [-196, 74, 1], [-182, 36, 1], [-60, 26], [120, 40], [330, 42], [452, 18], [508, -44], [494, -70, 1], [300, -14], [0, -8]]), '#1d1026', sh(520, -60, 330, 30, '#ffb26a', 0.75), sh(0, 96, 0, 20, kalt, 0.62));
+  form(c, [[-474, 10], [-190, 12], [-189, 20], [-476, 18]], rgba('#0a0614', 0.8));
+  form(c, (q) => blob(q, [[-474, -20, 1], [-476, 4, 1], [0, 8], [320, 4], [462, -28], [508, -66, 1], [494, -84, 1], [440, -44], [300, -18], [0, -14]]), '#a8693c', sh(520, -80, 300, 0, '#ffe2ae', 0.85), sh(-480, 0, -120, 0, '#4a2430', 0.7));
+  naht(c, [[-462, -8], [-200, -5], [60, -3], [310, -8], [440, -38], [492, -72]], '#ffe9c4', 5, [13, 10]);
+  // the upper
+  const oben = (q) => blob(q, [[-466, -16, 1], [-484, -120], [-474, -262], [-452, -388], [-446, -486, 1], [-410, -492], [-330, -452], [-226, -424], [-134, -440, 1], [-60, -378], [40, -296], [140, -236], [250, -206], [362, -186], [450, -146], [494, -88, 1], [440, -44], [300, -18], [0, -14]]);
+  form(c, oben, leder, sh(0, 10, 0, -190, tief, 0.85), sh(-500, 0, -250, 0, tief, 0.7), sh(330, -420, 90, -150, licht, 0.95), orb(330, -210, 190, '#ffe2ae', 0.75), sh(0, 30, 0, -90, kalt, 0.3));
+  // panels: heel cap, quarter, toe cap. Each has an edge that catches light and a row of stitches
+  form(c, (q) => { q.moveTo(-466, -16); blob(q, [[-466, -16], [-484, -120], [-474, -262], [-452, -388], [-446, -486]], { close: false, move: false }); blob(q, [[-446, -486], [-380, -470], [-344, -300], [-312, -150], [-236, -14]], { close: false, move: false }); q.closePath(); }, '#4c2620', sh(-250, -300, -420, -200, '#d98f56', 0.55), sh(-500, 0, -400, 0, '#130818', 0.7), sh(0, 20, 0, -120, kalt, 0.28));
+  naht(c, [[-374, -470], [-338, -300], [-306, -150], [-230, -14]], '#2a1220', 6);
+  for (const d of [-14, -28]) naht(c, [[-374 + d, -462], [-338 + d, -300], [-306 + d, -150], [-230 + d, -20]], rgba('#ffd9a0', 0.85), 4, [13, 10]);
+  naht(c, [[168, -228], [150, -150], [92, -72], [20, -14]], '#2a1220', 6);
+  for (const d of [-14, -27]) naht(c, [[168 + d, -230], [150 + d, -152], [92 + d, -76], [20 + d, -20]], rgba('#ffd9a0', 0.9), 4, [13, 10]);
+  form(c, (q) => { q.moveTo(330, -190); blob(q, [[330, -190], [358, -120], [340, -24]], { close: false, move: false }); blob(q, [[340, -24], [440, -44], [494, -88], [450, -146], [390, -176], [330, -190]], { close: false, move: false }); q.closePath(); }, '#7d4329', sh(500, -190, 380, -70, '#ffe2ae', 0.95), sh(330, 0, 380, 0, tief, 0.6), sh(0, 0, 0, -80, tief, 0.5));
+  naht(c, [[330, -190], [358, -120], [340, -24]], '#2a1220', 6);
+  for (const d of [-13, -25]) naht(c, [[330 + d, -188], [358 + d, -120], [340 + d, -28]], rgba('#ffe2ae', 0.95), 4, [12, 9]);
+  for (const [pts, a] of [[[[-232, -356], [-160, -318], [-104, -322]], 0.75], [[[-246, -300], [-170, -262], [-92, -272]], 0.6], [[[214, -176], [232, -132], [222, -84]], 0.7], [[[252, -178], [274, -138], [268, -96]], 0.55]]) { naht(c, pts, rgba('#2a1220', a), 5); naht(c, pts.map(([x, y]) => [x + 3, y + 7]), rgba('#e09a5c', a * 0.6), 3.5); } // where the foot bends, the leather has folds
+  // the facing with its eyelets
+  form(c, (q) => { q.moveTo(-134, -440); blob(q, [[-134, -440], [-60, -378], [40, -296], [140, -236], [196, -218]], { close: false, move: false }); blob(q, [[196, -218], [150, -178], [88, -186], [0, -244], [-92, -324], [-176, -424], [-134, -440]], { close: false, move: false }); q.closePath(); }, '#8a4e30', sh(180, -420, 0, -220, '#ffe2ae', 0.95), sh(-190, -300, -60, -340, tief, 0.55));
+  naht(c, [[-164, -416], [-84, -322], [4, -246], [90, -192], [148, -186]], rgba('#ffe2ae', 0.8), 4, [12, 9]);
+  // the collar, a soft roll
+  form(c, limb(spline([[-440, -480], [-404, -484], [-330, -446], [-226, -418], [-140, -432]], 10), spline([[-440, -480], [-404, -484], [-330, -446], [-226, -418], [-140, -432]], 10).map(() => 13)), '#b06c42', sh(-140, -500, -300, -400, '#ffe2ae', 0.8));
+  for (const [x, y] of OESEN) { form(c, circlePts(x, y, 17, 30), '#d9a24e', orb(x + 6, y - 8, 14, '#fff3cf', 0.95)); form(c, circlePts(x, y, 9, 24), '#150a18'); }
+  // the lace across the tongue, one bar for every eyelet, as on every old boot
+  for (const [i, [x, y]] of OESEN.entries()) {
+    const [ex, ey] = [x + 76 - i * 4, y - 74 + i * 7];
+    form(c, limb([[x + 4, y + 9], [(x + ex) / 2 + 4, (y + ey) / 2 - 2], [ex + 4, ey + 9]], [13, 14, 12]), rgba('#1a0c1c', 0.6));
+    form(c, limb([[x, y], [(x + ex) / 2, (y + ey) / 2 - 12], [ex, ey]], [12, 14, 11]), '#f3e6c6', sh(x - 10, y + 20, x + 60, y - 50, '#a88a66', 0.55), sh(0, y - 80, 0, y - 20, '#ffffff', 0.6));
+  }
+}
 /** Hand and shoe once and for all, swinging is done by the scene. Origin of the picture: SCHUHBILD */
-export const handSchuh = () => art('hook hand and shoe', 1500, 1600, (c) => {
-  const o = { look: WHO.you.look, pose: POSE.hook, yaw: 150, roll: 176, pitch: -8, l: 0.5, r: 0.9, top: 0.2, elbow: [800, -500], sleeve: 60 };
-  const [hx, hy] = [700, 330];
-  hand(c, hx, hy, 640, { ...o, only: 'behind' });
-  scaled(c, 720, 560, 1, (k) => {
-    k.rotate(SCHUHBILD.rot);
-    schuh(k, SCHUHBILD.sohle[0], SCHUHBILD.sohle[1], SCHUHBILD.lang, { laces: false, l: 0.9, r: 0.7 });
-    scaled(k, ...SCHUHBILD.sohle, SCHUHBILD.lang / 1000, (q) => { for (let i = 0; i < 4; i += 1) senkel(q, [[-54 + i * 56, -344 + i * 36], [-8 + i * 54, -398 + i * 40], [52 + i * 48, -372 + i * 36]], 15); });
-  });
-  hand(c, hx, hy, 640, { ...o, only: 'before' });
-}, 0.8);
+export const handSchuh = () => art('hook hand and shoe', SCHUHBILD.w, SCHUHBILD.h, (c) => {
+  c.translate(-SCHUHBILD.x, -SCHUHBILD.y);
+  const { sohle: [x, y], rot, lang } = SCHUHBILD;
+  const o = HALT;
+  const nah = (teil) => scaled(c, x, y, lang / 1000, (k) => schuhNah(k, teil), rot);
+  nah('innen');
+  hand(c, ...o.at, o.size, { ...o, only: 'behind' });
+  nah('aussen');
+  c.save(); // only the thumb is on our side of the leather
+  c.beginPath();
+  limb(o.daumen, [70, 62, 52]).forEach(([a, b], i) => (i ? c.lineTo(a, b) : c.moveTo(a, b)));
+  c.clip();
+  hand(c, ...o.at, o.size, { ...o, only: 'before' });
+  c.restore();
+});
+const HALT = { at: [450, 246], size: 590, look: WHO.you.look, pose: POSE.pinch, yaw: 70, roll: 120, pitch: 0, l: 0.35, r: 0.95, top: 0.6, under: 0.2, sleeve: 30, elbow: [-300, -260], daumen: [[430, 268], [540, 236], [646, 200]] };
 
 // ── H.17 to H.19 · the door post from very near ──
 export const MAKRO = { x: 960, w: 1180, y0: 1500, marken: [772, 622, 470, 306], daten: ['MAY 1, 2023', 'APR 30, 2024', 'MAY 2, 2025', 'MAY 3, 2026'] };
@@ -912,7 +979,7 @@ export function makro(ctx, { y = 0, zoom = 1, x = MAKRO.x, scharf = 1, marks = 3
   const l = -MAKRO.w / 2;
   // what a hundred years did to it: notches, a run of resin, a nail
   for (const [nx, ny, nw, nh] of [[l, 902, 60, 34], [l, 566, 44, 26], [l, 60, 70, 40], [l, -420, 52, 30]]) form(ctx, [[nx - 4, ny - nh], [nx + nw, ny + 4], [nx - 4, ny + nh]], '#4a2418', sh(nx, ny + nh, nx + nw * 0.6, ny, '#ffe0a0', 0.9));
-  for (const [hx, hy, long] of [[l + 1000, 190, 300], [l + 900, -560, 260]]) {
+  for (const [hx, hy, long] of [[l + 1096, -60, 250], [l + 900, -560, 260]]) {
     form(ctx, limb([[hx + 8, hy], [hx + 14, hy + long * 0.6], [hx + 10, hy + long]], [13, 9, 19]), rgba('#2a1018', 0.5));
     form(ctx, limb([[hx, hy], [hx + 5, hy + long * 0.6], [hx, hy + long]], [13, 9, 19]), '#d9822a', sh(hx - 16, 0, hx + 6, 0, '#ffe9a8', 0.95));
     form(ctx, (q) => q.ellipse(hx - 6, hy + long - 4, 5, 9, 0, 0, 7), '#fff6d8');
@@ -938,43 +1005,81 @@ export const marke = (ctx, i, u, datum = u) => {
   strich(ctx, -430, y, 800, { u, thick: 15, seed: i + 21, tilt: -0.012 });
   if (datum > 0) { ctx.save(); ctx.beginPath(); ctx.rect(-440, y - 100, 480 * datum, 120); ctx.clip(); type(ctx, MAKRO.daten[i], -424, y - 24, { size: 66, font: 'italic', color: '#2a2138' }); ctx.restore(); }
 };
-// four haircuts of the same child: [half width, how far down the back goes, knot on top, pony tails, fringe, parting]
-const FRISUR = [[150, 10, 0, 0, 0.35, -0.1], [184, 150, 0, 0, 0.75, 0], [156, -30, 1, 0, 0.1, 0.35], [160, 40, 0, 1, 0.5, 0]];
-/** The child of lamplight. top = height of its crown, frisur 0..3 */
+// four haircuts of the same child, from the side: [how far the hair goes down the back, bun, pony tail, depth of the fringe]
+const FRISUR = [[178, 0, 0, 96], [430, 0, 0, 118], [150, 1, 0, 62], [150, 0, 1, 104]];
+/** The child of lamplight: one shape of light on the wood, from the side, its hand flat on its head to see how tall it is. top = height of the line that the hand touches, frisur 0..3 */
 export function lichtkind(ctx, x, top, { frisur = 0, a = 1, t = 0 } = {}) {
   if (a <= 0) return;
   const i = Math.min(2, Math.floor(frisur));
-  const [wide, down, knot, tails, fringe, part] = FRISUR[i].map((v, n) => mix(v, FRISUR[i + 1][n], s2(frisur - i)));
-  const y = top + 196 + 3 * Math.sin(t * 1.8);
-  const at2 = (list) => (q) => blob(q, list.map(([a1, b]) => [x + a1, y + b]));
-  const hair = '#c8742c';
-  const hairLit = [sh(x - 260, 0, x - 60, 0, '#f3b45c', 0.75), sh(0, y - 220, 0, y - 110, '#ffd98a', 0.6)];
-  halo(ctx, x, y + 60, 520, '#ffb84a', 0.8 * a);
+  const [lang, dutt, zopf, pony] = FRISUR[i].map((v, n) => mix(v, FRISUR[i + 1][n], s2(frisur - i)));
+  const y = top + 24;
+  const p = (list) => list.map(([px, py, ...ecke]) => [x + px, y + py, ...ecke]);
+  const atmet = 2.5 * Math.sin(t * 1.9);
   ctx.save();
   ctx.globalAlpha *= a;
-  if (knot > 0.02) form(ctx, circlePts(x + 16, y - 196 - 30 * knot, 62 * knot, 50), hair, ...hairLit);
-  if (tails > 0.02) for (const e of [-1, 1]) form(ctx, limb([[x + e * 140, y - 50], [x + e * (140 + 90 * tails), y + 10], [x + e * (140 + 86 * tails), y + 190 * tails]], [40 * tails, 54 * tails, 14 * tails]), hair, ...hairLit);
-  form(ctx, at2([[-wide, down], [-wide - 8, -60], [-wide * 0.82, -150], [-60, -194], [60, -194], [wide * 0.82, -150], [wide + 8, -60], [wide, down], [wide * 0.6, down + 26], [-wide * 0.6, down + 26]]), hair, ...hairLit);
-  form(ctx, at2([[-60, 100], [60, 100], [74, 172], [176, 214], [246, 300], [290, 1300], [-290, 1300], [-246, 300], [-176, 214], [-74, 172]]), '#ffc65c', sh(x - 320, 0, x - 60, 0, '#fff6cf', 0.95), sh(0, y + 760, 0, y + 260, '#c9702c', 0.7));
-  form(ctx, limb([[x, y + 70], [x, y + 196]], [54, 62]), '#eaa04a', sh(x - 70, 0, x, 0, '#ffe2a0', 0.7));
-  for (const e of [-1, 1]) form(ctx, (q) => q.ellipse(x + e * 128, y - 2, 24, 36, 0, 0, 7), '#ffcf70');
-  form(ctx, at2([[-126, -40], [-116, -120], [0, -170], [116, -120], [126, -40], [100, 76], [40, 134], [-40, 134], [-100, 76]]), '#ffd98a', sh(x - 170, 0, x + 30, 0, '#fffbe6', 0.95), sh(0, y + 190, 0, y + 60, '#e59a4a', 0.5));
-  const f = -96 + 62 * fringe;
-  form(ctx, at2([[-134, -20], [-138, -110], [-70, -184], [0, -196], [70, -184], [138, -110], [134, -20], [112, f - 14], [40 + part * 90, f], [part * 200, f - 26], [-40 + part * 90, f], [-112, f - 14]]), hair, ...hairLit);
+  halo(ctx, x - 10, y + 250, 560, '#ffb84a', 0.85);
+  // body and head are one shape: it is not a figure in front of the post, it is light on it, and further down it gets weak
+  const leib = (q) => blob(q, p([[0, 0], [-62, 12], [-104, 54], [-117, 102], [-110, 128], [-122, 146], [-139, 162], [-116, 175], [-121, 186], [-108, 193], [-116, 204], [-102, 216], [-104, 236], [-84, 252], [-42, 252], [-38, 296], [-74 - atmet, 338], [-104 - atmet, 430], [-128, 620], [-160, 1240, 1], [170, 1240, 1], [140, 620], [122, 430], [98, 344], [60, 300], [66, 246], [108, 190], [122, 120], [104, 52], [60, 10]]));
+  ctx.save();
+  ctx.beginPath();
+  leib(ctx);
+  const fade = ctx.createLinearGradient(0, y + 330, 0, y + 780);
+  fade.addColorStop(0, '#ffd984');
+  fade.addColorStop(1, rgba('#ffc460', 0.12));
+  ctx.fillStyle = fade;
+  ctx.fill();
+  ctx.clip();
+  form(ctx, box(x - 300, y - 40, 600, 1300), null, sh(x - 170, 0, x - 10, 0, '#fffbe2', 0.95 * lin(1300, 700, y)), sh(0, y + 900, 0, y + 330, '#c9792f', 0.28));
+  ctx.restore();
+  const haar = '#eda63f';
+  const glanz = [sh(x - 130, y - 20, x + 40, y + 60, '#ffe39a', 0.85), sh(x + 190, 0, x + 80, 0, '#c06f2a', 0.5)];
+  if (zopf > 0.02) form(ctx, limb(p([[104, 60], [104 + 84 * zopf, 34 + 20 * zopf], [104 + 142 * zopf, 60 + 110 * zopf], [104 + 128 * zopf + 5 * Math.sin(t * 2.3), 70 + 240 * zopf], [104 + 150 * zopf + 9 * Math.sin(t * 2.3), 70 + 310 * zopf]]), [18 + 10 * zopf, 38 * zopf + 6, 46 * zopf + 4, 34 * zopf + 3, 4]), haar, ...glanz);
+  if (dutt > 0.02) form(ctx, circlePts(x + 100 + 50 * dutt, y + 60 - 14 * dutt, 14 + 42 * dutt, 50), haar, ...glanz);
+  form(ctx, (q) => blob(q, p([[-110, pony, 1], [-122, 62], [-74, 4], [0, -11], [70, 2], [122, 48], [140, 122], [136 + 6 * lin(180, 430, lang), Math.max(170, lang * 0.7)], [126, lang, 1], [52, lang + 8, 1], [34, Math.min(lang - 6, 214)], [10, 160], [-24, 112], [-66, 100 + 0.2 * (pony - 60)]])), haar, ...glanz);
+  form(ctx, (q) => q.ellipse(x + 34, y + 152, 17, 25, 0.1, 0, 7), '#ffe7a6', sh(x + 60, 0, x + 26, 0, '#d98f3a', 0.7));
+  // the arm: from the shoulder over the elbow to the hand on the crown
+  const arm = p([[92, 366], [148, 326], [156, 240], [112, 100], [62, 12]]);
+  form(ctx, limb(arm.slice(1).map(([ax, ay]) => [ax + 6, ay + 8]), [30, 27, 23, 19]), rgba('#a85c20', 0.5));
+  form(ctx, limb(arm, [36, 31, 28, 23, 18]), '#ffd684', sh(x + 60, 0, x + 140, 0, '#fff3c4', 0.7), sh(x + 196, 0, x + 130, 0, '#c9792f', 0.6));
+  form(ctx, limb(p([[24, 368], [78, 356], [134, 334]]), [62, 58, 43]), '#f2b552', sh(x - 50, 0, x + 60, 0, '#ffe39a', 0.8), sh(x + 190, 0, x + 110, 0, '#b86a26', 0.6)); // the sleeve
+  form(ctx, limb(p([[68, 2], [20, -12], [-52, -13], [-80, -11]]), [17, 13, 11, 7]), '#ffe7a6', sh(0, y - 28, 0, y - 6, '#fffbe2', 0.9));
   ctx.restore();
 }
-/** Mother of pearl running down over the wood, front = height of its lower edge */
+/** Mother of pearl running down over the wood like thick lacquer, front = height of its lower edge. It glides as one, only its three runs hang a little further down */
+const TROPFEN = [[-392, 158, 42], [-70, 104, 34], [262, 226, 47]]; // x, how far the run hangs down, half its width
 export function lack(ctx, front, { t = 0 } = {}) {
   const l = -MAKRO.w / 2;
-  const edge = Array.from({ length: 13 }, (_, i) => [l + (i / 12) * MAKRO.w, front - 40 + 46 * Math.sin(i * 1.15 + 0.6) + 26 * Math.sin(i * 2.3)]);
-  const path = (dy) => (q) => { q.moveTo(l, front - 2600); q.lineTo(l, edge[0][1] + dy); blob(q, edge.map(([x, y]) => [x, y + dy]), { close: false, move: false }); q.lineTo(-l, front - 2600); q.closePath(); };
-  form(ctx, path(30), rgba('#2a1018', 0.28));
-  form(ctx, path(16), rgba('#2a1018', 0.35));
-  form(ctx, path(0), '#d3d8ee', sh(l, 0, l + 480, 0, '#ffffff', 0.95), sh(-l, 0, 90, 0, '#8791c6', 0.85), sh(l + 200, front - 1000, l + 620, front - 860, '#f6cfe0', 0.6), orb(-l - 200, front - 420, 420, '#bfeaf6', 0.7), sh(0, front + 40, 0, front - 120, '#9fb0de', 0.75));
-  const rim = edge.map(([x, y]) => [x, y - 20]);
-  form(ctx, limb(spline(rim, 8), spline(rim, 8).map((_, i, all) => 2 + 5 * Math.abs(Math.sin((i / all.length) * 9)))), rgba('#ffffff', 0.9));
-  form(ctx, [[l + 92, front - 2600], [l + 136, front - 2600], [l + 136, front - 230], [l + 92, front - 200]], rgba('#ffffff', 0.9));
-  form(ctx, [[l + 160, front - 2600], [l + 172, front - 2600], [l + 172, front - 270], [l + 160, front - 260]], rgba('#ffffff', 0.7));
+  if (front < -1700) return;
+  // the lower edge from left to right: nearly straight between the runs, each run a round drop on a neck
+  const tropfen = (x) => TROPFEN.reduce((sum, [tx, tief, breit]) => { const d = Math.abs(x - tx) / breit; return sum + (d < 1 ? tief - breit * (1 - Math.sqrt(1 - d * d)) : (tief - breit) * Math.exp(-(d - 1) * 3.4)); }, 0);
+  const fein = [];
+  for (let x = l; x <= -l + 0.1; x += 2) fein.push([x, front + tropfen(x) - 14 * Math.cos((x - l) / 190)]);
+  const weg = fein.reduce((all, [x, y], i) => [...all, i ? all[i - 1] + Math.hypot(x - fein[i - 1][0], y - fein[i - 1][1]) : 0], []);
+  const rand = []; // the same edge in steps of equal length, otherwise the necks get corners
+  for (let s = 0, i = 0; s < weg.at(-1); s += 6) {
+    while (weg[i + 1] < s) i++;
+    const u = (s - weg[i]) / (weg[i + 1] - weg[i]);
+    rand.push([mix(fein[i][0], fein[i + 1][0], u), mix(fein[i][1], fein[i + 1][1], u)]);
+  }
+  const flaeche = (dy, dx = 0) => (q) => { q.moveTo(l + dx, front - 2600); for (const [x, y] of rand) q.lineTo(x + dx, y + dy); q.lineTo(-l + dx, front - 2600); q.closePath(); };
+  form(ctx, flaeche(30, 10), rgba('#1d0c18', 0.34));
+  form(ctx, flaeche(14, 5), rgba('#1d0c18', 0.42));
+  form(ctx, flaeche(0), '#c9cfe9', // mother of pearl: broad clouds of colour that lie across, no folds
+    orb(l + 260, front - 330, 460, '#ffffff', 0.9), orb(-l - 160, front - 760, 520, '#bdeef6', 0.85), orb(l + 200, front - 1050, 480, '#f6d3e3', 0.85), orb(120, front - 130, 340, '#f3dcea', 0.7), sh(-l + 10, 0, -l - 420, 0, '#6f7cb8', 0.7));
+  // the edge is thick: dark right below it, a bright bead of light in it
+  const wulst = (von, bis, col) => { // a band inside the edge, from `von` to `bis` px away from it
+    const innen = (weit) => rand.map(([x, y], i) => {
+      const [a, b] = [rand[Math.max(0, i - 2)], rand[Math.min(rand.length - 1, i + 2)]];
+      const n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      return [x + ((b[1] - a[1]) / n) * weit, y - ((b[0] - a[0]) / n) * weit];
+    });
+    form(ctx, [...innen(von), ...innen(bis).reverse()], col);
+  };
+  wulst(0, 13, '#8f9bcf');
+  wulst(13, 20, '#ffffff');
+  for (const [tx, tief, breit] of TROPFEN) form(ctx, (q) => q.ellipse(tx + breit * 0.24, front + tief - breit * 1.35, breit * 0.13, breit * 0.44, 0.1, 0, 7), rgba('#ffffff', 0.95));
+  // the window of the door in it: two panes that lean with the gloss
+  for (const [x, w, a] of [[l + 118, 104, 0.92], [l + 240, 38, 0.7]]) form(ctx, [[x + 120, front - 1180], [x + 120 + w, front - 1180], [x + w, front - 260], [x, front - 260]], rgba('#ffffff', a), sh(0, front - 200, 0, front - 620, '#dfe6f8', 0.8));
 }
 /** The pencil: x axis = its length, tip at +x */
 export const bleistift = makeThing({ long: 1000, hold: [150, 0] }, (c, { tilt = 0, turn = 0, light, shade }) => {
@@ -990,90 +1095,110 @@ export const bleistift = makeThing({ long: 1000, hold: [150, 0] }, (c, { tilt = 
 export const pfostenWeich = () => soft('hook post far soft', 760, H + 120, (c) => {
   form(c, box(330, 0, 460, H + 120), '#123a3c', sh(330, 0, 700, 0, '#2f6a5c', 0.6));
   pfosten(c, 230, -20, H + 140, 300, { side: 0.16 });
-  [600, 470, 350, 250].forEach((y, i) => strich(c, 120, y, 200, { thick: 9, seed: i + 21 }));
-}, 13);
+  [658, 620, 582].forEach((y, i) => strich(c, 121, y, 203, { thick: 7, seed: i + 21 })); // where the near post has them when the focus gets there
+}, 9);
 
-// ── H.20 · the questionnaire, a land; from high above all sheets together are the world ──
+// ── H.20 · the questionnaire, a land; from above it is the same question on every sheet, each in its own language ──
 const BLATT = { w: 26, h: 34, dx: 30, dz: 38 }; // metres
-const KASTEN = [-9, -3, 3, 9].flatMap((X) => [-11, -5.5, 0, 5.5, 11].map((Z) => [X, Z]));
+const KASTEN = [-9, -3, 3, 9].flatMap((X) => [-11, -5.5, 0, 5.5].map((Z) => [X, Z]));
 export const KREUZ = [-3, -5.5]; // the box in which the pencil makes its cross
-const NAMEN = ['old', 'daughter', 'father', 'woman1926', 'engineer', 'rival', 'captain'];
+const FRAGEN = ['HOW LONG?', '¿CUÁNTO TIEMPO?', 'WIE LANGE?', 'BERAPA LAMA?', 'COMBIEN DE TEMPS ?', 'HUR LÄNGE?', 'GAANO KATAGAL?', 'JAK DLOUHO?', 'QUANTO TEMPO?', 'KUINKA KAUAN?', 'BAO LÂU?', 'NE KADAR SÜRE?', 'CÂT TIMP?', 'HOE LANG?', 'MENNYI IDEIG?', 'KOLIKO DUGO?', 'KWA MUDA GANI?', 'HVE LENGI?', 'HVOR LENGE?'];
+const PAPIER = ['#f6ead2', '#f2dcbc', '#fbf3e2', '#e6e2f0', '#f4d8c4', '#e4eadb'];
+const rest = (v, n) => ((v % n) + n) % n;
+const sprache = (i, j) => rest(i * 4 + j * 9, FRAGEN.length); // the same language never lies side by side
+const papier = (i, j) => (i || j ? PAPIER[rest(i * 5 + j * 2, 6)] : PAPIER[0]);
+/** One line of type that lies flat on a sheet: X = its middle, Z = its foot, in metres. hoeher: how much taller than wide its letters are, by itself a long question gets taller ones, like type on a road */
+const liegt = (ctx, K, text, X, Z, wide, color, hoeher = null) => {
+  const em = Math.min(6, wide / (widthOf(ctx, text, { size: 100 }) / 100)); // metres
+  const streck = hoeher ?? clamp(5.6 / em, 1, 1.75);
+  const [[x0, y0, k], [x1, y1], [x2, y2]] = [K.p(X, 0, Z), K.p(X + 1, 0, Z), K.p(X, 0, Z + em * streck)];
+  const gross = lin(21, 30, Math.hypot(x0 - x2, y0 - y2)); // a heading too small to read is not there yet
+  if (gross <= 0 || k <= 0 || y0 < -20 || y2 > H + 20) return;
+  const halb = (widthOf(ctx, text, { size: 100 }) * em) / 200;
+  const ecken = [Z, Z + em * streck].flatMap((z) => [-halb, halb].map((x) => K.p(X + x, 0, z)));
+  const frei = lin(0, 36, Math.min(...ecken.map(([x]) => Math.min(x, W - x)))); // no heading is cut off by the edge of the picture
+  if (frei <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= frei * gross;
+  ctx.transform(((x1 - x0) * em) / 100, ((y1 - y0) * em) / 100, (x0 - x2) / 100, (y0 - y2) / 100, x0, y0);
+  type(ctx, text, 0, 0, { size: 100, align: 'center', color });
+  ctx.restore();
+};
+const GRAU = { look: dress(['#7d86a8', '#fff0d2', '#39406a'], 'light', { hair: '#e9e6f2' }), hair: 'short', short: 1 }; // grey hair, a grey coat: yellow is only you
+const LEUTE = { ...WHO, grau: GRAU };
+const NAMEN = ['grau', 'daughter', 'father', 'woman1926', 'engineer', 'rival', 'captain'];
 const mensch = (i) => art(`hook person ${i}`, 220, 440, (c) => {
-  const who = WHO[NAMEN[i % 7]];
+  const who = LEUTE[NAMEN[i % 7]];
   personF(c, 110, 420, 390, { ...who, short: i % 3 === 0 ? 1 : who.short ?? 0, turn: [0.4, -0.5, 0, 0.7, -0.2, 0.2, -0.6][i % 7], nod: 0.7, arms: ['down', 'pocket', 'down', 'hold', 'pocket', 'down', 'down'][i % 7], l: 1, r: 0.35 });
 });
-const menschKlein = (i) => art(`hook person small ${i}`, 55, 110, (c) => c.drawImage(mensch(i), 0, 0, 55, 110));
-const LAND = () => memo('hook land', () => {
-  const dots = worldDots();
-  const step = Math.min(...[...new Set(dots.map((d) => d.lon))].sort((a, b) => a - b).map((v, i, all) => (i ? v - all[i - 1] : 99)).filter((v) => v > 1e-6));
-  const heim = dots.reduce((best, d) => (Math.hypot(d.lon - 22, d.lat - 2) < Math.hypot(best.lon - 22, best.lat - 2) ? d : best));
-  return { step, heim, blatt: dots.filter((d) => d.lat > -58).map((d) => [Math.round((d.lon - heim.lon) / step), Math.round((d.lat - heim.lat) / step)]) };
-});
-const meer = () => memo('hook sheet sea', () => plate(W + 200, H + 200, (x, y) => clamp(0.15 + 0.7 * Math.exp(-((Math.hypot(x - 700, y - 380) / 900) ** 2))), [[0, '#0a1140'], [0.4, '#16287c'], [0.75, '#2f55b4'], [1, '#6d9be0']], { grain: 0.26, seed: 61 }));
-/** hoch 0..1: from a few metres above the paper to a look at the whole world. kreuz 0..1 = how much of the cross is drawn */
-export const landKamera = (hoch) => {
-  const { step, heim } = LAND();
-  const far = 2900 * (2 / step);
-  const y = 6.4 * (far / 6.4) ** hoch;
-  const pitch = mix(-0.5, -Math.PI / 2 + 0.0005, s2(clamp(hoch * 1.9)));
-  const share = (y - 6.4) / (far - 6.4);
-  const [X, Z] = [mix(-1.2, ((8 - heim.lon) / step) * BLATT.dx, share), mix(-3.4, ((16 - heim.lat) / step) * BLATT.dz, share)];
-  return kamera({ x: X, y, z: Z - y / Math.tan(-pitch), pitch, f: 1050, cy: mix(560, 500, hoch) });
+const menschBild = (i, k) => { // the farther away, the smaller the picture, otherwise the crowd glitters
+  if (k > 60) return mensch(i);
+  const w = k > 26 ? 55 : 22;
+  return art(`hook person ${w} ${i}`, w, 2 * w, (c) => { c.imageSmoothingQuality = 'high'; c.drawImage(w === 55 ? mensch(i) : menschBild(i, 40), 0, 0, w, 2 * w); });
 };
-export function land(ctx, t, { hoch = 0, kreuz = 0, ohne = false } = {}) {
-  const { blatt } = LAND();
+const meer = () => memo('hook sheet sea', () => plate(W + 200, H + 200, (x, y) => clamp(0.15 + 0.7 * Math.exp(-((Math.hypot(x - 700, y - 380) / 900) ** 2))), [[0, '#0a1140'], [0.4, '#16287c'], [0.75, '#2f55b4'], [1, '#6d9be0']], { grain: 0.26, seed: 61 }));
+/** hoch 0..1: from a few metres above the paper up to where some forty sheets lie side by side */
+const FERN = 88;
+export const landKamera = (hoch) => {
+  const y = 6.4 * (FERN / 6.4) ** hoch;
+  const pitch = mix(-0.5, -0.82, s2(clamp(hoch * 1.3)));
+  const share = (y - 6.4) / (FERN - 6.4);
+  return kamera({ x: mix(-1.2, 4, share), y, z: mix(-3.4, 11, share) - y / Math.tan(-pitch), pitch, f: 1050, cy: mix(560, 500, hoch) });
+};
+/** kreuz 0..1 = how much of the cross is drawn · ohne: no people · klein 0..1: the people on the sheet with the cross sink into their boxes · nur: only these people, for a sheet that has already taken off */
+export function land(ctx, t, { hoch = 0, kreuz = 0, ohne = false, klein = 0, nur = false } = {}) {
   const K = landKamera(hoch);
-  ctx.drawImage(meer(), -100, -100);
+  if (!nur) ctx.drawImage(meer(), -100, -100);
   const horizon = K.pitch > -1.2 ? K.horizon : -1e4;
   const zn = K.z + (1.3 - Math.sin(-K.pitch) * K.y) / Math.max(0.02, Math.cos(K.pitch));
   const at3 = (X, Z) => K.xy(X, 0, Math.max(zn, Z));
   const quad = (X, Z, w, h) => [at3(X - w, Z - h), at3(X + w, Z - h), at3(X + w, Z + h), at3(X - w, Z + h)];
   const ahead = (Z) => Math.cos(K.pitch) * (Z - K.z) + Math.sin(K.pitch) * -K.y > 1.5;
   const near = [];
-  const far = [[], [], []];
-  for (const [i, j] of blatt) {
+  for (let j = 12; j > -4; j -= 1) for (let i = -9; i < 10; i += 1) {
     const [X, Z] = [i * BLATT.dx, j * BLATT.dz];
-    if (!ahead(Z + BLATT.h / 2) || (K.pitch > -1.2 && (Z - K.z > 420))) continue;
-    const [x, y, k] = K.p(X, 0, Z);
+    if (nur && (i || j)) continue;
+    if (!ahead(Z + BLATT.h / 2) || (hoch < 0.15 && Z - K.z > 420)) continue;
+    const [x, y, k] = K.p(X, 0, Math.max(zn + 0.1, Z));
     const r = 26 * k;
     if (ahead(Z - BLATT.h / 2) && (x < -r || x > W + r || y < -r * 1.4 || y > H + r * 1.4)) continue;
-    if (k > 2 || k < 0) near.push([X, Z, k, i, j]); else far[(((i * 5 + j * 3) % 7) + 7) % 3].push(quad(X, Z, BLATT.w / 2, BLATT.h / 2));
+    near.push([X, Z, k, i, j]);
   }
-  far.forEach((list, n) => {
-    if (!list.length) return;
-    const path = (dx, dy) => (q) => { for (const g of list) { q.moveTo(g[0][0] + dx, g[0][1] + dy); for (const p of g.slice(1)) q.lineTo(p[0] + dx, p[1] + dy); q.closePath(); } };
-    const s = Math.min(5, Math.hypot(list[0][0][0] - list[0][1][0], list[0][0][1] - list[0][1][1]) * 0.22);
-    form(ctx, path(s, s * 1.2), rgba('#060a2c', 0.6));
-    form(ctx, path(0, 0), ['#f4e6cc', '#efd9b6', '#fbf2df'][n], sh(1900, 1000, 900, 420, '#c08a9a', 0.5));
-  });
-  near.sort((a, b) => b[1] - a[1]);
-  for (const [X, Z] of near) { const g = quad(X, Z, BLATT.w / 2, BLATT.h / 2); form(ctx, g.map(([x, y]) => [x + 10, y + 14]), rgba('#060a2c', 0.55)); form(ctx, g, '#f4e6cc', sh(g[0][0], g[0][1], g[2][0], g[2][1], '#fffaf0', 0.5), horizon > -100 && sh(0, horizon, 0, horizon + 260, '#b9a3d6', 0.8)); }
+  if (!nur) for (const [X, Z, , i, j] of near) {
+    const g = quad(X, Z, BLATT.w / 2, BLATT.h / 2);
+    form(ctx, g.map(([x, y]) => [x + 10, y + 14]), rgba('#060a2c', 0.55));
+    form(ctx, g, papier(i, j), sh(g[0][0], g[0][1], g[2][0], g[2][1], '#fffaf0', 0.5), horizon > -100 && sh(0, horizon, 0, horizon + 260, '#b9a3d6', 0.8));
+  }
   const stand = [];
-  const druck = [[], [], [], []];
-  const kreuze = [];
+  const druck = [[], [], []];
   for (const [X, Z, k, i, j] of near) {
-    if (k > 3.4 || k < 0) for (const [n, zz] of [-13.8, -8.3, -2.8, 2.7, 8.2, 13.8].entries()) { // printed lines, the questions
-      for (const [x1, x2] of n === 5 ? [[-10, 3]] : [[-10.6, -4.6 + ((n * 3 + i + 300) % 4)], [1.2, 6 + ((n + j + 300) % 5)]]) druck[n === 5 ? 1 : 0].push([at3(X + x1, Z + zz), at3(X + x2, Z + zz), at3(X + x2, Z + zz + (n === 5 ? 0.9 : 0.42)), at3(X + x1, Z + zz + (n === 5 ? 0.9 : 0.42))]);
+    if (k > 3) for (const [n, zz] of [-13.8, -8.3, -2.8, 2.7, 8.2].entries()) { // printed lines, the questions
+      for (const [x1, x2] of [[-10.6, -4.6 + ((n * 3 + i + 300) % 4)], [1.2, 6 + ((n + j + 300) % 5)]]) druck[0].push([at3(X + x1, Z + zz), at3(X + x2, Z + zz), at3(X + x2, Z + zz + 0.42), at3(X + x1, Z + zz + 0.42)]);
     }
     KASTEN.forEach(([bx, bz], n) => {
       const g = quad(X + bx, Z + bz, 1.45, 1.45);
-      if (!ahead(Z + bz - 2) || g[2][1] > H || g[1][0] < 0 || g[0][0] > W || g[0][1] < 0) return;
-      druck[2].push(g);
-      druck[3].push(quad(X + bx, Z + bz, 1.28, 1.28));
+      if (!ahead(Z + bz - 2) || g[2][1] > H || Math.max(g[1][0], g[2][0]) < 0 || Math.min(g[0][0], g[3][0]) > W || g[0][1] < 0) return;
+      druck[1].push(g);
+      druck[2].push(quad(X + bx, Z + bz, 1.28, 1.28));
       const own = i === 0 && j === 0 && bx === KREUZ[0] && bz === KREUZ[1];
-      if (own && kreuz > 0) kreuze.push([X + bx, Z + bz]);
       const who = (i * 31 + j * 17 + n * 5 + 90000) % 9;
-      if (!own && who < 7) stand.push([X + bx, Z + bz, who]);
+      if (!own && who < 7) stand.push([X + bx, Z + bz, who, i || j ? 1 : 1 - klein]);
     });
   }
-  const alle = (list) => (q) => { for (const g of list) { q.moveTo(...g[0]); for (const p of g.slice(1)) q.lineTo(...p); q.closePath(); } };
-  ['#a7a3c4', '#5a5f9e', '#4a5296', '#fffaf0'].forEach((col, n) => { if (druck[n].length) form(ctx, alle(druck[n]), col, n === 3 && sh(1900, 1100, 900, 300, '#dccfe6', 0.6)); });
-  for (const [kx, kz] of kreuze) kreuzchen(ctx, K, kx, kz, kreuz);
+  if (!nur) {
+    const alle = (list) => (q) => { for (const g of list) { q.moveTo(...g[0]); for (const p of g.slice(1)) q.lineTo(...p); q.closePath(); } };
+    ['#a7a3c4', '#4a5296', '#fffaf0'].forEach((col, n) => { if (druck[n].length) form(ctx, alle(druck[n]), col, n === 2 && sh(1900, 1100, 900, 300, '#dccfe6', 0.6)); });
+    if (kreuz > 0) kreuzchen(ctx, K, ...KREUZ, kreuz);
+    for (const [X, Z, , i, j] of near) if (ahead(Z + 6)) liegt(ctx, K, FRAGEN[sprache(i, j)], X, Z + 10.4, 23, '#3d3a78');
+  }
   if (!ohne) {
     const up = Math.cos(K.pitch);
-    const da = stand.sort((a, b) => b[1] - a[1]).map(([X, Z, who]) => [...K.p(X, 0, Z), who]).filter(([x, y, k]) => k >= 7 && y < H + 200 && x > -k && x < W + k);
-    form(ctx, alle(da.map(([x, y, k]) => [[x - 0.2 * k, y], [x + 0.2 * k, y], [x + 1.3 * k, y + 0.42 * k], [x + 0.95 * k, y + 0.55 * k]])), rgba('#2a2560', 0.45));
-    for (const [x, y, k, who] of da) { const h = 1.95 * k * Math.max(0.25, up); ctx.drawImage(k > 60 ? mensch(who) : menschKlein(who), x - 0.51 * k, y - h * 1.06, 1.02 * k, h * 1.12); }
+    const da = stand.sort((a, b) => b[1] - a[1]).map(([X, Z, who, g]) => [...K.p(X, 0, Z), who, g]).filter(([x, y, k, , g]) => g > 0.02 && k >= 2.4 && y < H + 200 && x > -k && x < W + k);
+    form(ctx, (q) => { for (const [x, y, k, , g] of da) { q.moveTo(x - 0.2 * k, y); q.lineTo(x + 0.2 * k, y); q.lineTo(x + (0.2 + 1.1 * g) * k, y + 0.42 * k * g); q.lineTo(x + (0.75 * g + 0.2) * k, y + 0.55 * k * g); q.closePath(); } }, rgba('#2a2560', 0.45));
+    ctx.save();
+    ctx.imageSmoothingQuality = 'high';
+    for (const [x, y, k, who, g] of da) { const h = 1.95 * k * Math.max(0.25, up) * g; ctx.drawImage(menschBild(who, k), x - 0.51 * k, y - h * 1.06, 1.02 * k, h * 1.12); }
+    ctx.restore();
   }
 }
 const kreuzchen = (ctx, K, X, Z, u) => {
@@ -1085,34 +1210,89 @@ const kreuzchen = (ctx, K, X, Z, u) => {
   }
 };
 
-// ── H.21 · a pill in an old palm, wide as a valley ──
-export const PILLE = { x: 1010, y: 560, w: 330, h: 140 };
-const handtal = () => art('hook palm valley', W + 200, H + 200, (c) => {
-  c.drawImage(plate(W + 200, H + 200, (x, y) => clamp(0.1 + 0.8 * (y / 900) ** 1.3), [[0, '#131a56'], [0.4, '#4a3f8c'], [0.7, '#b8708c'], [1, '#ffcf96']], { grain: 0.3, seed: 71 }), 0, 0);
-  hand(c, 1080, 800, 2150, { look: dress('yellow', 'tan'), pose: POSE.open, yaw: 14, roll: 96, pitch: -4, l: 0.9, r: 0.15, top: 0.8, under: 0, lines: 1, sleeve: false, lens: 4 });
-}, 0.6);
-/** glatt 0..1 = how far the creases have closed, from the pill outwards */
+// ── H.21 · an old hand holds a pill up against the lamp ──
+export const PILLE = { x: 574, y: 566, w: 284, h: 120 };
+const ALTHAND = { at: [1176, 556], size: 1370, look: dress('yellow', 'tan'), pose: mixPose(POSE.pinch, POSE.relaxed, 0.3), yaw: 130, roll: -40, l: 1, r: 0, top: 0.35, under: 0.1, sleeve: 20, elbow: [2150, 1560] };
+/** A place on the hand, in thousandths of its size round the palm */
+const anHand = ([a, b]) => [ALTHAND.at[0] + a * 1.37, ALTHAND.at[1] + b * 1.37];
+export const LETZTE_FALTE = [[78, 352], [140, 288], [206, 214], [290, 136]].map(anHand); // the crease round the wrist: it is the one that stays
+const lampenlicht = () => memo('hook pill light', () => plate(W + 200, H + 200, (x, y) => { const d = Math.hypot(x - 690, (y - 640) * 1.12); return clamp(0.05 + 0.62 * Math.exp(-((d / 640) ** 2)) + 0.4 * Math.exp(-((d / 250) ** 4))); },
+  [[0, '#0e0f3c'], [0.25, '#2a2166'], [0.48, '#7a3f7c'], [0.7, '#e08a56'], [0.88, '#ffd48a'], [1, '#fff3cf']], { grain: 0.3, seed: 71 }));
+/** art 'jung' | 'alt' | 'licht': the same hand at twenty, at eighty, and all of light */
+const handAmLicht = (art2) => art(`hook hand ${art2}`, W + 200, H + 200, (c) => {
+  c.translate(100, 100);
+  const o = ALTHAND;
+  hand(c, ...o.at, o.size, art2 === 'licht' ? { ...o, look: flatLook('#fff0c0') } : o);
+  if (art2 !== 'alt') return;
+  c.globalCompositeOperation = 'source-atop'; // everything from here on lies in the skin
+  c.beginPath();
+  [[-100, -100], [2110, -100], [2200, 156], [1632, 734], [1332, 1040], [1190, 1180], [-100, 1180]].forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); // and not in the sleeve
+  c.clip();
+  const falte = (pts, deep, a = 1) => { const q = spline(pts.map(anHand), 10); const w = q.map((_, i) => deep * Math.sin(Math.PI * Math.min(1, (i + 0.6) / q.length)) + 0.3); form(c, limb(q.map(([x, y]) => [x + 2, y + deep * 1.1]), w), rgba('#ffdcae', 0.55 * a)); form(c, limb(q, w), rgba('#6a3a30', 0.85 * a)); };
+  const r = prng(80);
+  form(c, [[-420, -420], [330, -420], [330, 420], [-420, 420]].map(anHand), rgba('#8a5a48', 0.16));
+  const knoechel = [[-220, -110], [-174, -170], [-112, -178], [-46, -156]];
+  for (const [kx, ky] of knoechel) { // tendons from the knuckles to the wrist, with the hollows between them
+    const [zx, zy] = [150 + (kx + 220) * 0.5, 190 - (kx + 220) * 0.42];
+    const q = spline([[kx + 26, ky + 26], [mix(kx, zx, 0.45), mix(ky, zy, 0.42)], [zx, zy]].map(anHand), 12);
+    form(c, limb(q.map(([x, y]) => [x + 13, y + 15]), q.map((_, i) => 15 * (1 - i / q.length) + 5)), rgba('#7a4436', 0.34));
+    form(c, limb(q, q.map((_, i) => 10 * Math.sin(Math.PI * Math.min(1, 0.12 + i / q.length)) + 2)), rgba('#ffd9ac', 0.2));
+  }
+  for (const [pts, w] of [[[[-150, -92], [-60, -30], [-20, 60], [70, 118], [150, 236]], 8], [[[-60, -30], [30, -20], [96, 40], [176, 80]], 6.5], [[[-190, 40], [-90, 70], [-10, 142], [90, 230]], 7], [[[-20, 60], [-40, 130], [30, 214]], 5]]) { const q = spline(pts.map(anHand), 14); form(c, limb(q.map(([x, y]) => [x + 3, y + 6]), q.map(() => w * 0.8)), rgba('#5c3440', 0.3)); form(c, limb(q, q.map((_, i) => w * (1 - 0.5 * i / q.length))), rgba('#7d6a8c', 0.42)); } // veins
+  for (const [kx, ky] of knoechel) for (let i = -2; i < 3; i += 1) falte([[kx - 30 + i * 13, ky + 26 + Math.abs(i) * 5], [kx + i * 15, ky + 4], [kx + 24 + i * 12, ky - 30 + Math.abs(i) * 6]], 3.4 - 0.5 * Math.abs(i), 0.9);
+  for (const [cx, cy, dx, dy, n, wide] of [[-392, -170, 9, 22, 5, 30], [-420, -76, 3, 18, 4, 26], [-268, 58, 17, 9, 6, 32], [-330, 26, 13, 6, 3, 26], [-350, -232, 10, 16, 4, 24]]) for (let i = 0; i < n; i += 1) { const [x, y, u] = [cx + (i - n / 2) * dx, cy + (i - n / 2) * dy, wide * (0.75 + 0.5 * r())]; const [ax, ay] = [dy, -dx].map((v) => (v / Math.hypot(dx, dy)) * u); falte([[x - ax, y - ay], [x + dx * 0.35, y + dy * 0.35], [x + ax, y + ay]], 2.6 + r() * 1.8); } // the joints of the fingers
+  for (let i = 0; i < 46; i += 1) { // fine lines across the back of the hand, all of them bent round the wrist
+    const [u, v] = [r(), (r() - 0.5) * 1.5];
+    const [x, y] = [-190 + 380 * u + v * 118, -40 + 260 * u - v * 118];
+    const long = 34 + 60 * r();
+    falte([[x - long * 0.6, y + long * 0.72], [x + 9, y + 7], [x + long * 0.7, y - long * 0.6]], 1.1 + 1.7 * r() ** 2, 0.6);
+  }
+  for (const [d, deep] of [[-92, 2.6], [-58, 3.6], [-30, 4.2], [24, 3]]) falte([[78, 352], [140, 288], [206, 214], [290, 136]].map(([x, y]) => [x + d * 0.78, y + d * 0.68]), deep); // round the wrist
+  for (let i = 0; i < 17; i += 1) { const [x, y, s] = [-170 + 330 * r(), -110 + 300 * r(), 7 + 17 * r() ** 2]; form(c, (q) => q.ellipse(...anHand([x, y]), s * 1.5, s * 1.1, r() * 3, 0, 7), rgba('#7a4030', 0.42)); } // age spots
+}, 0.8);
+const haut = (ctx, weit, art2 = '', von = 0) => { // the hand, young inside the circle, old outside. art2 'licht': only the ring from `von` to `weit`, all of light
+  for (const [bild, r0, r1] of art2 ? [[art2, von, weit]] : [['alt', weit, 3000], ['jung', 0, weit]]) {
+    if (r1 <= r0) continue;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(PILLE.x, PILLE.y, r1, 0, 7);
+    ctx.closePath();
+    if (r0 > 0) { ctx.moveTo(PILLE.x + r0, PILLE.y); ctx.arc(PILLE.x, PILLE.y, r0, 0, -7, true); ctx.closePath(); }
+    ctx.clip('evenodd');
+    ctx.drawImage(handAmLicht(bild), -100, -100, W + 200, H + 200);
+    ctx.restore();
+  }
+};
+const WEIT = 820; // how far the pill works
+/** The thumb once more, in front of the pill. zu 0..1 = how far it has closed over it */
+const daumen = (ctx, weit, zu = 1) => {
+  if (zu <= 0) return;
+  const weg = [[-250, 74], [-330, 34], [-378, 24]].map(anHand);
+  ctx.save();
+  ctx.beginPath();
+  limb([weg[0], [mix(weg[0][0], weg[1][0], zu), mix(weg[0][1], weg[1][1], zu)], [mix(weg[0][0], weg[2][0], zu), mix(weg[0][1], weg[2][1], zu)]], [70, 60, 52]).forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+  ctx.clip();
+  haut(ctx, weit);
+  ctx.restore();
+};
+export const palmZoom = (share) => 1 + 0.09 * share;
+/** Only the thumb, over a pill that is still on its way */
+export const daumenVorn = (ctx, share, zu) => { const z = palmZoom(share); ctx.save(); ctx.translate(PILLE.x * (1 - z), PILLE.y * (1 - z)); ctx.scale(z, z); daumen(ctx, 0, zu); ctx.restore(); };
+/** glatt 0..1 = how far the creases have closed, from the pill outwards. They stop at the last one, the one round the wrist */
 export function palme(ctx, t, { glatt = 0, pille = 1, share = 0 } = {}) {
-  const z = 1 + 0.09 * share;
+  const z = palmZoom(share);
+  const zittern = 2.6 * (1 - s2(clamp(glatt * 1.6))) * Math.sin(t * 41) * lin(0.27, 0.33, share); // an old hand is never quite still, a young one is
   ctx.save();
   ctx.translate(PILLE.x * (1 - z), PILLE.y * (1 - z));
   ctx.scale(z, z);
-  ctx.drawImage(handtal(), -100, -100, W + 200, H + 200);
-  const r = prng(19);
-  for (let i = 0; i < 46; i += 1) { // the furrows of eighty years
-    const a = (i / 46) * 6.283 + (r() - 0.5) * 0.14;
-    const [from, to] = [150 + r() * 260, 420 + r() * 520];
-    const bend = (r() - 0.5) * 0.34;
-    const deep = 2.2 + r() ** 2 * 5;
-    const pts = [0, 0.33, 0.66, 1].map((w) => { const d = mix(from, to, w); const b = a + bend * w * w; return [PILLE.x + Math.cos(b) * d * 1.25, PILLE.y + 30 + Math.sin(b) * d * 0.72, d]; });
-    if (pts.some(([x, y]) => y < 300 + 40 * lin(1300, 1500, x))) continue; // only on the hand
-    const open = pts.map(([, , d], n) => deep * [0.25, 1, 0.8, 0.12][n] * clamp(1.05 - (glatt * 1150 - d + 120) / 200));
-    if (Math.max(...open) < 0.3) continue;
-    form(ctx, limb(pts.map(([x, y]) => [x + 1.5, y + deep * 0.9]), open), rgba('#ffe0b4', 0.8));
-    form(ctx, limb(pts.map(([x, y]) => [x, y]), open), '#7a4636');
-  }
-  if (glatt > 0 && glatt < 1) halo(ctx, PILLE.x, PILLE.y + 30, 240 + 700 * glatt, '#fff0c0', 0.5 * (1 - glatt) * lin(0, 0.25, glatt), { flat: 0.6 });
-  if (pille) pilleBild(ctx, PILLE.x, PILLE.y, PILLE.w, PILLE.h);
+  ctx.drawImage(lampenlicht(), -100, -100, W + 200, H + 200);
+  ctx.translate(zittern * 0.4, zittern);
+  const weit = WEIT * glatt;
+  haut(ctx, weit);
+  const falte = spline(LETZTE_FALTE, 10);
+  form(ctx, limb(falte, falte.map((_, i, all) => 0.5 + 6 * Math.sin((Math.PI * (i + 0.5)) / all.length))), '#5a2c28');
+  if (glatt > 0 && glatt < 1) for (const [breit, a] of [[80, 0.22], [40, 0.3], [14, 0.6]]) { ctx.save(); ctx.globalAlpha *= a * Math.min(1, glatt * 6) * (1 - s2(lin(0.75, 1, glatt))); haut(ctx, weit, 'licht', Math.max(0, weit - breit)); ctx.restore(); }
+  if (pille) { pilleBild(ctx, PILLE.x, PILLE.y, PILLE.w, PILLE.h); daumen(ctx, weit); }
   ctx.restore();
 }
 export const pilleBild = (ctx, x, y, w, h, { rund = 1, a = 1 } = {}) => {
@@ -1131,7 +1311,7 @@ const JAHR = 0.16; // metres for a year
 const zahlZ = (n) => (n <= 200 ? n * JAHR : { 1000: 62, 10000: 122 }[n]);
 export const HUEGEL = { X: 41, Z: 88, r: 20, h: 21.4 };
 /** The picture of the line. K = camera. leer: without the ground, for the way into the next picture · wander 0..1 people come, zahlen: how many of the far numbers are there 0..3 */
-export function strahl(ctx, t, K, { zahlen = 3, wander = 0, sitz = 0, titel = 1, linie = 1, himmel = true, huegel = true, ich = null } = {}) {
+export function strahl(ctx, t, K, { zahlen = 3, wander = 0, sitz = 0, titel = 1, linie = 1, himmel = true, huegel = true, ich = null, glanz = 1 } = {}) {
   const near = K.z + 1.3;
   const xy = (X, Y, Z) => K.xy(X, Y, Math.max(near, Z));
   if (himmel) abendHimmel(ctx, K.horizon);
@@ -1172,7 +1352,7 @@ export function strahl(ctx, t, K, { zahlen = 3, wander = 0, sitz = 0, titel = 1,
   const rightSide = [];
   for (const z of [0, 1, 2, 4, 7, 12, 20, 34, 60, 110, 220, 620]) { const Z = Math.min(z, end); if (Z < near && z !== 0) continue; line.push(xy(-wide, 0, Z)); rightSide.unshift(xy(wide, 0, Z)); }
   if (end > 36) form(ctx, [...line, ...rightSide].map(([x, y]) => [x + 3, y + 5]), rgba('#2a1650', 0.4));
-  halo(ctx, 960 + (0 - K.x) * 8, K.horizon + 10, 240, '#fff0b8', 0.8 * linie * (1 - 0.55 * clamp(zahlen)));
+  if (glanz > 0) halo(ctx, 960 + (0 - K.x) * 8, K.horizon + 10, 240, '#fff0b8', 0.8 * glanz * linie * (1 - 0.55 * clamp(zahlen)));
   form(ctx, [...line, ...rightSide], '#e08a24', sh(0, K.horizon - 6, 0, K.horizon + 260, '#fff0b0', 0.95));
   for (let n = 0; n <= 200; n += 5) { // ticks
     const Z = n * JAHR;
@@ -1210,22 +1390,14 @@ export function strahl(ctx, t, K, { zahlen = 3, wander = 0, sitz = 0, titel = 1,
     }
     ctx.restore();
   }
-  if (titel > 0) { // printed on the paper: a line of type that lies flat, row by row would be too soft, so it is put into perspective in slices
-    const pic = titelBild();
-    const [z1, z2] = [0.55, 2.35];
-    for (let i = 0; i < 40; i += 1) {
-      const [a, b] = [mix(z2, z1, i / 40), mix(z2, z1, (i + 1) / 40)];
-      if (b < near) break;
-      const [p, q] = [K.p(0, 0, a), K.p(0, 0, b)];
-      ctx.save();
-      ctx.globalAlpha *= titel;
-      const k = (p[2] + q[2]) / 2;
-      ctx.drawImage(pic, 0, (i / 40) * pic.height, pic.width, pic.height / 40, K.p(0.95, 0, (a + b) / 2)[0], p[1], 5.6 * k, q[1] - p[1] + 0.7);
-      ctx.restore();
-    }
+  if (titel > 0) { // printed on the paper like letters on a road: stretched away from us, so that they stand upright from where we are
+    ctx.save();
+    ctx.globalAlpha *= titel;
+    for (const [text, Z] of [['YEARS I WOULD', 2.3], ['LIKE TO LIVE', 0.5]]) if (Z > near) liegt(ctx, K, text, 3.05, Z, 3.9, '#3d3a78', 2.1);
+    ctx.restore();
   }
   // people: they come along the line, sit down at 120 and unpack
-  const who = ['daughter', 'father', 'woman1926', 'engineer', 'rival', 'old', 'captain', 'boy'];
+  const who = ['daughter', 'father', 'woman1926', 'engineer', 'rival', 'grau', 'captain', 'boy'];
   const plaetze = [[1.05, 19.3], [1.75, 21.2], [2.75, 21.5], [5.6, 20.6], [4.25, 19.1], [3.75, 21.3], [6.6, 21.6], [0.75, 21.6]];
   if (wander > 0) {
     for (const [X, Z, w, d, col] of [[2.7, 20.2, 1.75, 0.75, '#5fa3c4'], [2.7, 20.2, 1.55, 0.6, '#e9e2f6']]) { const u = lin(0.45, 0.7, wander); if (u <= 0) continue; form(ctx, [xy(X - w * u, 0, Z - d), xy(X + w * u, 0, Z - d), xy(X + w * u, 0, Z + d), xy(X - w * u, 0, Z + d)], col, sh(xy(X + w, 0, Z)[0], 0, xy(X - w * 0.4, 0, Z)[0], 0, '#ffe6b4', 0.7)); }
@@ -1247,13 +1419,13 @@ export function strahl(ctx, t, K, { zahlen = 3, wander = 0, sitz = 0, titel = 1,
         const front = down > 0.05 && Z1 > 20.4;
         ctx.save();
         if (down > 0) { ctx.beginPath(); ctx.rect(x - h, y - 2 * h, 2 * h, 2 * h + 0.03 * h); ctx.clip(); } // whoever sits, sits on the ground
-        (name === 'boy' ? kindF : personF)(ctx, x, y + down * 0.4 * h, name === 'boy' ? h * 0.72 : h, name === 'boy' ? { t, who: WHO.boy, back: 1 } : { t, ...WHO[name], back: front ? 0 : 1, ph: (Z / 1.05) + i * 0.3, amp: walk, arms: i % 2 && go < 0.95 ? 'hold' : 'down', raise: 0.1, thing: i % 2 && go < 0.95 ? korb : null, l: 0.3, r: 1, turn: down * [0.6, -0.5, 0.4][i % 3] });
+        (name === 'boy' ? kindF : personF)(ctx, x, y + down * 0.4 * h, name === 'boy' ? h * 0.72 : h, name === 'boy' ? { t, who: WHO.boy, back: 1 } : { t, ...LEUTE[name], back: front ? 0 : 1, ph: (Z / 1.05) + i * 0.3, amp: walk, arms: i % 2 && go < 0.95 ? 'hold' : 'down', raise: 0.1, thing: i % 2 && go < 0.95 ? korb : null, l: 0.3, r: 1, turn: down * [0.6, -0.5, 0.4][i % 3] });
         ctx.restore();
         if (down > 0.3) for (const e of [-1, 1]) { // legs on the blanket
-          const [bein, licht] = WHO[name].look.legs;
+          const [bein, licht] = LEUTE[name].look.legs;
           const v = front ? 1 : -0.25;
           form(ctx, limb([[x + e * 0.07 * h, y - 0.03 * h], [x + e * 0.15 * h, y + 0.0 * h * v], [x + e * 0.11 * h, y + 0.1 * h * v * down]], [0.05 * h, 0.045 * h, 0.035 * h]), front ? bein : mixHex(bein, '#1a1440', 0.3), sh(x + 0.24 * h, 0, x, 0, licht, 0.7));
-          if (front) form(ctx, (q) => q.ellipse(x + e * 0.115 * h, y + 0.12 * h * down, 0.036 * h, 0.04 * h, 0, 0, 7), WHO[name].look.shoe);
+          if (front) form(ctx, (q) => q.ellipse(x + e * 0.115 * h, y + 0.12 * h * down, 0.036 * h, 0.04 * h, 0, 0, 7), LEUTE[name].look.shoe);
         }
       }]);
       });
@@ -1269,7 +1441,6 @@ const picknick = (ctx, x, y, k) => scaled(ctx, x, y, k, (c) => {
   form(c, limb([[56, 0], [56, -52]], [13, 9]), '#3f8a6a', sh(72, 0, 50, 0, '#e8ffd0', 0.7));
   form(c, (q) => q.ellipse(104, -12, 34, 20, 0, 0, 7), '#e0a04a', sh(0, -34, 0, -4, '#fff0c0', 0.8));
 });
-const titelBild = () => art('hook answer line', 1900, 280, (c) => { type(c, 'YEARS I WOULD LIKE TO LIVE', 10, 200, { size: 150, color: '#3d3a78', sp: 4 }); });
 
 // ── H.25 · a tortoise, big as a hill ──
 const HORN = [ // scutes: costal ones below, the ones of the spine above, the last one carries the writing
@@ -1339,17 +1510,30 @@ export function schildkroete(ctx, x, y, k, { t = 0, kopf = 1, hals = 0, licht = 
     c.restore();
   });
 }
-/** The island in the evening. u: how far sea and land have come up */
-export function insel(ctx, t, { u = 1, himmel = true } = {}) {
+/** The island in the evening. u: how far sea and land have come up · himmel, meer, land: which parts of it */
+export function insel(ctx, t, { u = 1, himmel = true, meer: see = true, land: boden = true } = {}) {
   const hz = 560;
   if (himmel) abendHimmel(ctx, hz);
   const low = (1 - u) * 620;
-  form(ctx, box(-60, hz, W + 120, H), '#3a4a9a', sh(0, hz - 4, 0, hz + 150, '#ffb27a', 0.85), sh(0, H, 0, hz + 170, '#101a56', 0.8));
+  if (see) form(ctx, box(-60, hz, W + 120, H), '#3a4a9a', sh(0, hz - 4, 0, hz + 150, '#ffb27a', 0.85), sh(0, H, 0, hz + 170, '#101a56', 0.8));
   const r = prng(12);
-  for (let i = 0; i < 46; i += 1) { const v = r() ** 1.6; const [x, y] = [1350 + (r() - 0.5) * (260 + 900 * v), hz + 6 + v * 230]; const w = (16 + 90 * v) * (0.7 + 0.3 * Math.sin(t * 2.2 + i)); form(ctx, (q) => q.ellipse(x, y, w, 1.4 + 3 * v, 0, 0, 7), rgba('#ffeab4', 0.75)); }
-  form(ctx, (q) => { q.moveTo(-60, 1200 + low); blob(q, [[-60, 800 + low], [200, 742 + low], [620, 770 + low], [1100, 806 + low], [1560, 792 + low], [1760, 826 + low], [1980, 900 + low]], { close: false, move: false }); q.lineTo(1980, 1200 + low); q.closePath(); }, '#55703f', sh(0, 730 + low, 0, 900 + low, '#ffd98a', 0.8), sh(0, 1100 + low, 0, 900 + low, '#1c2148', 0.85));
+  for (let i = 0; i < 46; i += 1) { const v = r() ** 1.6; const [x, y] = [1350 + (r() - 0.5) * (260 + 900 * v), hz + 6 + v * 230]; const w = (16 + 90 * v) * (0.7 + 0.3 * Math.sin(t * 2.2 + i)); if (see) form(ctx, (q) => q.ellipse(x, y, w, 1.4 + 3 * v, 0, 0, 7), rgba('#ffeab4', 0.75)); }
+  if (!boden) return;
+  const ufer = (dy) => (q) => blob(q, [[-400, 1010], [-240, 880], [-60, 800], [200, 742], [620, 770], [1100, 806], [1560, 792], [1760, 826], [1980, 900], [2180, 1000], [2250, 1090], [2050, 1190], [1400, 1236], [600, 1240], [-160, 1190], [-390, 1100]].map(([x, y]) => [x, y + low + dy]));
+  form(ctx, ufer(22), '#e2b98a', sh(0, 1230 + low, 0, 1000 + low, '#7a4a5a', 0.6));
+  form(ctx, ufer(0), '#55703f', sh(0, 730 + low, 0, 900 + low, '#ffd98a', 0.8), sh(0, 1100 + low, 0, 900 + low, '#1c2148', 0.85));
   for (let i = 0; i < 60; i += 1) { const [x, y] = [r() * W, 850 + r() * 220 + low]; form(ctx, [[x - 7, y], [x - 2 + 4 * Math.sin(t * 1.6 + i), y - 26 - r() * 20], [x + 2, y - 4], [x + 9 + 4 * Math.sin(t * 1.6 + i), y - 20], [x + 8, y]], i % 3 ? '#6f8a4a' : '#3a5044'); }
 }
+/** The same sea, turned to honey: from x = von it has run `weit` px to both sides, its surface stands at height oben */
+export const goldmeer = (ctx, t, { von, weit, oben }) => {
+  if (weit <= 0) return;
+  const rand = (seite) => Array.from({ length: 11 }, (_, n) => [von + seite * (weit + Math.min(1, weit / 420) * (70 * Math.sin(n * 0.9 + 1) + 22 * Math.sin(n * 2.6 + t * 5) + n * 16)), oben - 1 + n * 52]);
+  const [links, rechts] = [rand(-1), rand(1)];
+  form(ctx, [...links, ...rechts.toReversed()], '#ef9f26', sh(0, oben - 6, 0, oben + 130, '#ffe98f', 0.95), sh(0, oben + 520, 0, oben + 170, '#a83e22', 0.6));
+  if (von - weit > -100) form(ctx, limb(spline(links, 5), spline(links, 5).map(() => 6 * Math.min(1, weit / 200))), '#ffe98f'); // the front of the wave
+  const r = prng(12);
+  for (let i = 0; i < 46; i += 1) { const v = r() ** 1.6; const [x, y] = [1350 + (r() - 0.5) * (260 + 900 * v), oben + 6 + v * 230]; const w = (16 + 90 * v) * (0.7 + 0.3 * Math.sin(t * 2.2 + i)); if (Math.abs(x - von) < weit - w) form(ctx, (q) => q.ellipse(x, y, w, 1.4 + 3 * v, 0, 0, 7), rgba('#fffbe0', 0.85)); }
+};
 /** A banana, w px long, u 0..1 = peeled */
 export const BANANE = [[-1, -0.1], [-0.55, 0.3], [0.1, 0.42], [0.7, 0.2], [1, -0.28], [0.86, -0.36], [0.5, -0.06], [0.05, 0.06], [-0.5, -0.06], [-0.88, -0.3]];
 export const banane = (ctx, x, y, s, rot = 0) => scaled(ctx, x, y, s / 100, (c) => {
@@ -1365,18 +1549,37 @@ export const haeuschen = (ctx, x, y, s) => scaled(ctx, x, y, s / 100, (c) => {
 });
 
 // ── H.26 to H.28 · ten glasses ──
-export const GLAS = { x: (i) => 177 + i * 174, w: 142, oben: 196, unten: 792, saft: 318, voll: 6 }; // the juice of nine stops at 318, one fills up
+export const GLAS = { x: (i) => 177 + i * 174, w: 148, eng: 19, boden: 26, oben: 196, unten: 792, saft: 318, voll: 6 }; // the juice of nine stops at 318, one fills up
+/** Half the width of a glass at height y: it gets narrower towards its foot */
+export const glasHalb = (y) => GLAS.w / 2 - GLAS.eng * clamp((y - GLAS.oben) / (GLAS.unten - GLAS.oben));
 const TEXT = [' C', 'OM', 'PL', 'ET', 'E ', 'HA', 'PP', 'IN', 'ES', 'S '];
 const wandGold = () => memo('hook juice wall', () => plate(W + 200, H + 200, (x, y) => clamp(0.12 + 0.7 * Math.exp(-(((y - 560) / 420) ** 2) - (((x - 1160) / 1100) ** 2))), [[0, '#140f3e'], [0.35, '#35286e'], [0.65, '#8a4a7c'], [0.88, '#d9825e'], [1, '#ffbe74']], { grain: 0.28, seed: 91 }));
-export const saftSpiegel = (stand, i) => mix(GLAS.unten - 14, i === GLAS.voll ? GLAS.oben + 6 : GLAS.saft, stand);
+/** The wall behind the shelf, it is farther away than the glasses */
+export const wandHinten = (ctx) => ctx.drawImage(wandGold(), -100, -100);
+export const saftSpiegel = (stand, i) => mix(GLAS.unten - GLAS.boden, i === GLAS.voll ? GLAS.oben + 6 : GLAS.saft, stand);
+/** The space inside glass i between two heights, as a path */
+export const imGlas = (i, y0, y1, dx = 7) => (q) => { const x = GLAS.x(i); const [a, b] = [glasHalb(y0) - dx, glasHalb(y1) - dx]; const r = Math.max(0, Math.min(16, (y1 - y0) / 2)); q.moveTo(x - a, y0); q.lineTo(x - b, y1 - r); q.quadraticCurveTo(x - b, y1, x - b + r, y1); q.lineTo(x + b - r, y1); q.quadraticCurveTo(x + b, y1, x + b, y1 - r); q.lineTo(x + a, y0); q.closePath(); };
+/** Juice in glass i up to height y */
+export const saft = (ctx, i, y, t, wave = 0) => {
+  const { unten, boden } = GLAS;
+  const [x, h] = [GLAS.x(i), glasHalb(y) - 7];
+  ctx.save();
+  ctx.beginPath();
+  imGlas(i, GLAS.oben - 8, unten - boden + 8)(ctx);
+  ctx.clip();
+  form(ctx, [[x - h - 9, y + wave], [x + h + 9, y - wave], [x + h + 9, unten + 20], [x - h - 9, unten + 20]], '#ef9f26', sh(x - h - 6, 0, x - h * 0.1, 0, '#ffe98f', 0.95), sh(x + h + 10, 0, x + h * 0.2, 0, '#b0501c', 0.8), sh(0, unten + 40, 0, unten - 260, '#a83e22', 0.5));
+  form(ctx, (q) => q.ellipse(x, y, h + 1, 9, 0, 0, 7), '#ffe28a');
+  const r = prng(i + 50);
+  for (let n = 0; n < 7; n += 1) { const by = unten - 30 - ((t * (30 + 40 * r()) + r() * 500) % 470); const bx = x + (r() - 0.5) * (GLAS.w - 56); if (by > y + 12) form(ctx, circlePts(bx, by, 2.5 + r() * 3.5, 14), rgba('#fff4b8', 0.75)); }
+  ctx.restore();
+};
 /** stand(i) 0..1 = how high the juice is · dreh(i) 0..1 = the glass has turned its back to us · leer 0..1 = the empty rest lights up and joins into one strip, `streifen` paints into it */
 export function glaeser(ctx, t, { stand = () => 1, dreh = () => 0, leer = 0, streifen = null, schild = 0, wand = true } = {}) {
-  const { x: X, w, oben, unten, voll } = GLAS;
-  if (wand) ctx.drawImage(wandGold(), -100, -100);
-  form(ctx, box(-60, unten, W + 120, 92), '#5a2f3e', sh(0, unten - 6, 0, unten + 40, '#ffc98a', 0.8), sh(0, unten + 110, 0, unten + 40, '#1c1038', 0.8)); // the shelf
-  form(ctx, box(-60, unten + 92, W + 120, 300), '#1a1244', sh(0, unten + 90, 0, unten + 190, '#0a0826', 0.9));
-  if (schild > 0) type(ctx, 'FEWER THAN 1 IN 10', X(voll) + 4, unten + 68, { size: 58, align: 'center', color: '#fff0c8', sp: 1, a: schild });
-  const innen = (i, dx = 0) => (q) => { const x = X(i); q.roundRect(x - w / 2 + 7 + dx, oben, w - 14 - 2 * dx, unten - oben - 12, 16); };
+  const { x: X, w, oben, unten, boden, voll } = GLAS;
+  if (wand) wandHinten(ctx);
+  form(ctx, box(-460, unten, W + 920, 92), '#5a2f3e', sh(0, unten - 6, 0, unten + 40, '#ffc98a', 0.8), sh(0, unten + 110, 0, unten + 40, '#1c1038', 0.8)); // the shelf
+  form(ctx, box(-460, unten + 92, W + 920, 700), '#1a1244', sh(0, unten + 90, 0, unten + 190, '#0a0826', 0.9));
+  if (schild > 0) type(ctx, 'FEWER THAN 1 IN 10', X(voll), oben - 54, { size: 62, align: 'center', color: '#fff0c8', sp: 1, a: schild });
   if (leer > 0 && streifen) { // the light joins behind the glasses
     ctx.save();
     ctx.beginPath();
@@ -1389,37 +1592,23 @@ export function glaeser(ctx, t, { stand = () => 1, dreh = () => 0, leer = 0, str
     const x = X(i);
     const u = stand(i);
     const y = saftSpiegel(u, i);
-    form(ctx, (q) => q.ellipse(x + 30, unten + 6, w * 0.7, 11, 0, 0, 7), rgba('#1a0f30', 0.45));
-    if (leer < 0.35) form(ctx, innen(i), rgba('#c9d6ff', 0.16 * (1 - lin(0, 0.35, leer))));
+    const [ho, hu] = [w / 2, glasHalb(unten)];
+    form(ctx, [[x - hu + 6, unten - 2], [x + hu - 4, unten - 2], [x + hu + 74, unten + 44], [x - hu + 60, unten + 44]], rgba('#1a0f30', 0.5)); // the light comes from the left, like everywhere in this film
+    if (leer < 0.35) form(ctx, imGlas(i, oben, unten - boden), rgba('#c9d6ff', 0.15 * (1 - lin(0, 0.35, leer))), sh(x - ho, 0, x - ho * 0.4, 0, '#ffffff', 0.35 * (1 - lin(0, 0.35, leer))));
+    if (u > 0) saft(ctx, i, y, t, (1 - u) * 7 * Math.sin(t * 9 + i) * (u > 0.02 ? 1 : 0));
+    // the glass: a thick foot that collects the light, two walls, a rim
+    form(ctx, (q) => { const b = glasHalb(unten - boden) - 2; q.moveTo(x - b, unten - boden + 4); q.lineTo(x - hu + 3, unten - 14); q.quadraticCurveTo(x - hu + 5, unten - 1, x - hu + 18, unten - 1); q.lineTo(x + hu - 18, unten - 1); q.quadraticCurveTo(x + hu - 5, unten - 1, x + hu - 3, unten - 14); q.lineTo(x + b, unten - boden + 4); q.quadraticCurveTo(x, unten - boden + 14, x - b, unten - boden + 4); q.closePath(); }, '#8f8fd0', sh(x - hu, 0, x + hu * 0.2, 0, '#ffffff', 0.85), sh(x + hu, 0, x + hu * 0.3, 0, '#4a3f86', 0.7), orb(x + 8, unten - 14, 34, '#ffd98a', 0.75));
+    const wandung = (seite, dick, col) => form(ctx, [[x + seite * (ho - dick), oben], [x + seite * ho, oben], [x + seite * hu, unten - 16], [x + seite * (hu - dick), unten - 16]], col, sh(0, oben - 40, 0, oben + 220, '#ffffff', 0.7));
+    wandung(-1, 6, rgba('#e9f0ff', 0.85));
+    wandung(1, 5, rgba('#b9bdf0', 0.8));
     ctx.save();
+    ctx.strokeStyle = rgba('#f4f7ff', 0.9);
+    ctx.lineWidth = 3.5;
     ctx.beginPath();
-    innen(i)(ctx);
-    ctx.clip();
-    const wave = (1 - u) * 7 * Math.sin(t * 9 + i) * (u > 0.02 ? 1 : 0);
-    form(ctx, [[x - w / 2, y + wave], [x + w / 2, y - wave], [x + w / 2, unten + 20], [x - w / 2, unten + 20]], '#ef9f26', sh(x - w * 0.55, 0, x - w * 0.02, 0, '#ffe98f', 0.95), sh(x + w * 0.6, 0, x + w * 0.1, 0, '#b0501c', 0.75), sh(0, unten + 40, 0, unten - 260, '#a83e22', 0.5));
-    form(ctx, (q) => q.ellipse(x, y, w / 2 - 6, 9, 0, 0, 7), '#ffe28a');
-    const r = prng(i + 50);
-    for (let n = 0; n < 7; n += 1) { const by = unten - 20 - ((t * (30 + 40 * r()) + r() * 500) % 470); const bx = x + (r() - 0.5) * (w - 40); if (by > y + 12) form(ctx, circlePts(bx, by, 2.5 + r() * 3.5, 14), rgba('#fff4b8', 0.75)); }
-    ctx.restore();
-    // glass
-    form(ctx, (q) => { q.roundRect(x - w / 2, oben - 4, w, unten - oben + 2, 20); q.roundRect(x - w / 2 + 6, oben - 10, w - 12, unten - oben - 6, 15); q.closePath(); }, null);
-    ctx.save();
-    ctx.strokeStyle = rgba('#e9f0ff', 0.8);
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.moveTo(x - w / 2 + 2.5, oben);
-    ctx.lineTo(x - w / 2 + 2.5, unten - 20);
-    ctx.quadraticCurveTo(x - w / 2 + 2.5, unten - 3, x - w / 2 + 22, unten - 3);
-    ctx.lineTo(x + w / 2 - 22, unten - 3);
-    ctx.quadraticCurveTo(x + w / 2 - 2.5, unten - 3, x + w / 2 - 2.5, unten - 20);
-    ctx.lineTo(x + w / 2 - 2.5, oben);
-    ctx.stroke();
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.ellipse(x, oben, w / 2 - 2, 9, 0, 0, 7);
+    ctx.ellipse(x, oben, ho - 2, 9, 0, 0, 7);
     ctx.stroke();
     ctx.restore();
-    if (i === voll && u > 0.97) { halo(ctx, x, oben, 180, '#ffe28a', 0.6 * lin(0.97, 1, u)); form(ctx, (q) => q.ellipse(x, oben + 1, w / 2 - 4, 12, 0, 0, 7), '#ffe98f', sh(0, oben - 14, 0, oben + 6, '#ffffff', 0.7)); }
+    if (i === voll && u > 0.97) { halo(ctx, x, oben, 180, '#ffe28a', 0.6 * lin(0.97, 1, u)); form(ctx, (q) => q.ellipse(x, oben + 1, ho - 4, 12, 0, 0, 7), '#ffe98f', sh(0, oben - 14, 0, oben + 6, '#ffffff', 0.7)); }
     // the label turns with the glass
     const d = dreh(i);
     const turn = d * Math.PI;
@@ -1427,9 +1616,9 @@ export function glaeser(ctx, t, { stand = () => 1, dreh = () => 0, leer = 0, str
       const a = turn - back * Math.PI;
       const c = Math.cos(a);
       if (c <= 0.02) continue;
-      const half = 56 * c;
       const cx = x + Math.sin(a) * 58;
-      form(ctx, box(cx - half, 446, 2 * half, 196), '#fff3dc', sh(x - 60, 0, x + 20, 0, '#ffffff', 0.7), sh(x + 74, 0, x + 14, 0, '#c99a86', 0.7));
+      const [h0, h1] = [58, 53].map((h) => h * c);
+      form(ctx, [[cx - h0, 446], [cx + h0, 446], [cx + h1, 642], [cx - h1, 642]], '#fff3dc', sh(x - 60, 0, x + 20, 0, '#ffffff', 0.7), sh(x + 74, 0, x + 14, 0, '#c99a86', 0.7));
       ctx.save();
       ctx.translate(cx, 0);
       ctx.scale(c, 1);
@@ -1440,7 +1629,7 @@ export function glaeser(ctx, t, { stand = () => 1, dreh = () => 0, leer = 0, str
       }
       ctx.restore();
     }
-    form(ctx, box(x - w / 2 + 17, oben + 26, 9, unten - oben - 90), rgba('#ffffff', 0.55));
+    form(ctx, [[x - ho + 18, oben + 26], [x - ho + 27, oben + 26], [x - hu + 27, unten - 74], [x - hu + 20, unten - 74]], rgba('#ffffff', 0.6)); // the reflex runs over glass and paper
   }
 }
 /** A morning sky with small clouds, the thing that has room in the gap */
@@ -1527,16 +1716,37 @@ export const naechster = (pts, ziel) => {
   for (const list of [ziel, ziel.toReversed()]) for (let k = 0; k < list.length; k += 5) { const turned = [...list.slice(k), ...list.slice(0, k)]; const sum = pts.reduce((a, [x, y], i) => a + (x - turned[i][0]) ** 2 + (y - turned[i][1]) ** 2, 0); if (sum < best[0]) best = [sum, turned]; }
   return best[1];
 };
-const bogenBild = () => art('hook sheet close', 1600, 1000, (c) => {
-  for (const [x, y, w] of [[90, 90, 620], [90, 330, 430], [860, 330, 560], [90, 640, 520], [860, 640, 380]]) form(c, box(x, y, w, 26), '#a7a3c4');
-  for (const [n, x] of [90, 400, 860, 1170].entries()) for (const y of [420, 730]) { form(c, box(x, y, 150, 150), '#4a5296'); form(c, box(x + 10, y + 10, 130, 130), '#fffaf0'); if (n === 1 && y === 420) for (const [a, b] of [[[x + 26, y + 124], [x + 128, y + 22]], [[x + 24, y + 24], [x + 126, y + 126]]]) form(c, limb([a, b], [9, 8]), '#2a2138'); }
+/** The print of the sheet with the cross, 40 px to a metre: the same boxes, lines and heading as in the land */
+const bogenBild = () => art('hook sheet close', BLATT.w * 40, BLATT.h * 40, (c) => {
+  const flach = { p: (X, _, Z) => [(X + BLATT.w / 2) * 40, (BLATT.h / 2 - Z) * 40, 40] };
+  const feld = (X, Z, w, h, col) => { const [x, y] = flach.p(X, 0, Z); form(c, box(x, y, w * 40, h * 40), col); };
+  for (const [n, zz] of [-13.8, -8.3, -2.8, 2.7, 8.2].entries()) for (const [x1, x2] of [[-10.6, -4.6 + ((n * 3 + 300) % 4)], [1.2, 6 + ((n + 300) % 5)]]) feld(x1, zz + 0.42, x2 - x1, 0.42, '#a7a3c4');
+  for (const [X, Z] of KASTEN) { feld(X - 1.45, Z + 1.45, 2.9, 2.9, '#4a5296'); feld(X - 1.28, Z + 1.28, 2.56, 2.56, '#fffaf0'); }
+  kreuzchen(c, flach, ...KREUZ, 1);
+  c.save(); c.beginPath(); c.rect(0, 0, 9999, 9999); liegt(c, flach, FRAGEN[0], 0, 10.4, 23, '#3d3a78'); c.restore();
 });
+/** The sheet with the cross takes off: e 0 = it lies in the land as K sees it, 1 = it stands upright before us as the rectangle [middle x, middle y, w, h] */
+export function bogenFliegt(ctx, K, e, [vx, vy, vw, vh]) {
+  const pic = bogenBild();
+  const g0 = vw / (K.xy(13, 0, 0)[0] - K.xy(-13, 0, 0)[0]);
+  const g = (g0 ** e - 1) / (g0 - 1); // it comes nearer at a steady pace
+  const N = 90;
+  const rows = Array.from({ length: N + 1 }, (_, n) => { const v = n / N; const Z = BLATT.h * (0.5 - v); const [l, y] = K.xy(-BLATT.w / 2, 0, Z); return [mix(l, vx - vw / 2, g), mix(K.xy(BLATT.w / 2, 0, Z)[0], vx + vw / 2, g), mix(y, vy - vh / 2 + vh * v, g)]; });
+  const rand = (dx, dy) => [...rows.map(([l, , y]) => [l + dx, y + dy]), ...rows.toReversed().map(([, r, y]) => [r + dx, y + dy])];
+  form(ctx, rand(10 + 50 * e, 14 + 90 * e), rgba('#060a2c', 0.55));
+  form(ctx, rand(0, 0), PAPIER[0], sh(rows[N][0], rows[N][2], rows[0][1], rows[0][2], '#fffaf0', 0.5));
+  for (let n = 0; n < N; n += 1) {
+    const [[l0, r0, y0], [l1, r1, y1]] = [rows[n], rows[n + 1]];
+    if (y1 < -4 || y0 > H + 4) continue;
+    ctx.drawImage(pic, 0, (n / N) * pic.height, pic.width, pic.height / N, (l0 + l1) / 2, y0, (r0 + r1 - l0 - l1) / 2, y1 - y0 + 0.8);
+  }
+}
 /** Between a sheet of paper and a pill */
 export const blattPille = (ctx, x, y, w, h, { rund, druck, v }) => {
   if (v > 0.6) halo(ctx, x, y, w * 0.95, '#fff3cf', 0.55 * lin(0.6, 1, v), { flat: 0.8 });
   const r = (Math.min(w, h) / 2) * rund;
-  form(ctx, (q) => q.roundRect(x - w / 2 + Math.min(14, w * 0.05), y - h / 2 + Math.min(26, h * 0.19), w, h, r), rgba('#3a1a30', 0.5));
-  form(ctx, (q) => q.roundRect(x - w / 2, y - h / 2, w, h, r), mixHex('#f4e6cc', '#fff4e2', v), (c) => {
+  form(ctx, (q) => q.roundRect(x - w / 2 + Math.min(40, w * 0.0493), y - h / 2 + Math.min(70, h * 0.2167), w, h, r), rgba('#3a1a30', 0.5));
+  form(ctx, (q) => q.roundRect(x - w / 2, y - h / 2, w, h, r), mixHex(PAPIER[0], '#fff4e2', v), v < 1 && sh(x - w / 2, y + h / 2, x + w / 2, y - h / 2, '#fffaf0', 0.5 * (1 - v)), (c) => {
     if (druck > 0) { c.save(); c.globalAlpha *= druck; c.drawImage(bogenBild(), x - w / 2, y - h / 2, w, h); c.restore(); }
     if (v > 0) { const e = s2(v); c.fillStyle = '#f0a93c'; c.fillRect(mix(x + w / 2, x, e), y - h, w, h * 2); }
   }, v > 0.3 && sh(0, y - h * 0.55, 0, y - h * 0.05, '#ffffff', 0.85 * lin(0.3, 1, v)), v > 0.3 && sh(0, y + h * 0.6, 0, y, '#a8606a', 0.7 * lin(0.3, 1, v)), v > 0.6 && ((c) => { c.fillStyle = rgba('#8a4a40', 0.5 * lin(0.6, 1, v)); c.fillRect(x - w * 0.006, y - h, w * 0.012, h * 2); }));

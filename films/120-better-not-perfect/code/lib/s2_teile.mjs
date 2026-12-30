@@ -3,10 +3,12 @@
 //   zweiFinger(ctx, t, { … })            close-up of the post: child, book, pencil, two fingers between two marks
 //   renner(ctx, x, y, h, { ph, who })    a child that runs away from us
 //   kinderZumSonne(ctx, t)               the hill with all of them
+//   frauS, frauF(ctx, x, y, h, { … })    the woman of 1926 in her dress, options like personS and personF
 // and the ways between two pictures: werde, kante, hinein, hinaus
-import { art, at, blob, canvas, circlePts, clamp, dress, even, flatLook, form, halo, handShape, H, limb, lin, memo, mix, mixHex, morph, orb, orbIn, osc, P, personF, plate, prng, q4, rgba, s2, scaled, sh, type, W, widthOf } from '../../../../bausatz/index.mjs';
+import { art, at, blob, canvas, circlePts, clamp, dress, even, flatLook, form, halo, handShape, H, limb, lin, memo, mix, mixHex, morph, orb, orbIn, osc, P, personF, personS, plate, prng, q4, rgba, ring, s2, scaled, sh, soft, type, W, widthOf } from '../../../../bausatz/index.mjs';
+import { breath, headF, joint } from '../../../../bausatz/person-parts.mjs';
 import { board, hand, handAt, makeThing, mixPose, POSE, space, turnedBody } from '../../../../bausatz/hands.mjs';
-import { COAT, holz, kindF, loeffel, pfosten, strich, WHO } from './f120_teile.mjs';
+import { COAT, holz, kindF, loeffel, pfosten, SCHUH, strich, WHO } from './f120_teile.mjs';
 
 export const poly = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
 export const VOLL = poly(-120, -120, W + 240, H + 240);
@@ -54,18 +56,21 @@ const box = (pts) => {
 /**
  * A thing from picture A travels and changes into a thing of picture B, and B opens from it.
  * from, to: outlines · colour [a, b] · open: 'hoch' (up and down first), 'breit' (to the sides first), 'form' (the outline itself grows) · push: how far A comes closer to the thing
- * skin(ctx, pts, u) paints the travelling thing, otherwise it is one colour with light
+ * skin(ctx, pts, u) paints the travelling thing, otherwise it is one colour with light · sinkt: instead of fading it goes down that many px and leaves the picture
+ * fest: the thing is painted the same in B, so it never fades, it is simply B's own from then on · rim: colour of a thin line round the opening
+ * mit: the camera follows the thing, so A grows with it and the thing never leaves its place in A · ease: how the thing gets going, a big zoom needs s2
  */
-export const werde = ({ from, to, colour = ['#c98b4a', '#c98b4a'], light = '#ffe0a2', open = 'hoch', lead = 0.5, dur = 1.1, push = 1.12, back = 1.06, skin = null, turn = 0.56 }) => ({
+export const werde = ({ from, to, colour = ['#c98b4a', '#c98b4a'], light = '#ffe0a2', open = 'hoch', lead = 0.5, dur = 1.1, push = 1.12, back = 1.06, skin = null, turn = 0.56, sinkt = 0, fest = false, rim = null, mit = false, ease = q4 }) => ({
   k: 'fn', lead, dur,
   fn(ctx, u, before, after, t, s) {
     const [A, B] = [from, to].map((way) => (typeof way === 'function' ? way(t, s) : way));
     const [a, b] = A.length === B.length ? [A, B] : [even(A.map(([x, y]) => [x, y, 1]), 120), even(B.map(([x, y]) => [x, y, 1]), 120)];
-    const e = q4(lin(0, turn + 0.06, u));
+    const e = ease(lin(0, turn + 0.06, u));
     const now = morph(a, b, e);
     const [x0, y0, x1, y1] = box(now);
     const [ax, ay, bx, by] = box(A);
-    nah(ctx, mix(1, push, s2(u)), (ax + bx) / 2, (ay + by) / 2, before);
+    if (mit) nah(ctx, Math.min((x1 - x0) / (bx - ax), (y1 - y0) / (by - ay)), (ax + bx) / 2, (ay + by) / 2, before, (x0 + x1 - ax - bx) / 2, (y0 + y1 - ay - by) / 2);
+    else nah(ctx, mix(1, push, s2(u)), (ax + bx) / 2, (ay + by) / 2, before);
     const v = s2(lin(turn - 0.08, 1, u));
     if (v > 0) {
       const wide = open === 'breit' ? v ** 0.6 : v;
@@ -75,11 +80,13 @@ export const werde = ({ from, to, colour = ['#c98b4a', '#c98b4a'], light = '#ffe
         : open === 'hebt' ? now.map(([x, y]) => [x, y < y1 - 30 ? y - (v ** 1.1) * (Math.max(...now.map((p) => (p[1] < y1 - 30 ? p[1] : 0))) + 60) : H + 200]) // its upper edge rises
         : poly(mix(x0, -80, wide ** 0.6), mix(y0, -80, high), mix(x1 - x0, W + 160, wide ** 0.6), mix(y1 - y0, H + 160, high));
       clipTo(ctx, region, (c) => nah(c, mix(back, 1, s2(lin(turn - 0.08, 1, u))), (x0 + x1) / 2, (y0 + y1) / 2, after));
+      if (rim) { const dick = 6 * s2(lin(turn - 0.08, turn + 0.08, u)); if (dick > 0.05) band(ctx, region, -dick / 2, dick, rim); }
     }
-    const shown = lin(0, 0.1, u) * (1 - s2(lin(turn + 0.02, 0.86, u)));
+    const shown = sinkt || fest ? lin(0, 0.1, u) * (u < (fest ? turn + 0.12 : 1) ? 1 : 0) : lin(0, 0.1, u) * (1 - s2(lin(turn + 0.02, 0.86, u)));
     if (shown > 0) {
       ctx.save();
       ctx.globalAlpha *= shown;
+      if (sinkt) ctx.translate(0, sinkt * lin(turn - 0.02, 0.97, u) ** 1.7);
       if (skin) skin(ctx, now, e, t);
       else form(ctx, now, farbe(colour[0], colour[1], e), sh((x0 + x1) / 2, y0 - 4, (x0 + x1) / 2, mix(y0, y1, 0.6), light, 0.6), sh((x0 + x1) / 2, y1 + 4, (x0 + x1) / 2, mix(y0, y1, 0.5), '#1a1238', 0.4));
       ctx.restore();
@@ -143,6 +150,95 @@ const tauch = (ctx, u, [x, y, w], outer, inner, { mask = null, veil = null, ease
 export const hinein = (rect, { lead = 0.6, dur = 1.1, ...more } = {}) => ({ k: 'fn', lead, dur, fn: (ctx, u, before, after) => tauch(ctx, u, rect, before, after, more) });
 /** The other way round: A shrinks to a thing in B */
 export const hinaus = (rect, { lead = 0.5, dur = 1.1, ...more } = {}) => ({ k: 'fn', lead, dur, fn: (ctx, u, before, after) => tauch(ctx, 1 - u, rect, after, before, more) });
+
+/** A band that runs along a closed outline, from `von` to `bis` px outside of it (for outlines that turn to the right) */
+export const band = (ctx, pts, von, bis, ...farbe2) => {
+  const n = pts.length;
+  const weit = (d) => pts.map(([px, py], i) => { const [a, b] = [pts[(i + n - 1) % n], pts[(i + 1) % n]]; const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [px + ((b[1] - a[1]) / l) * d, py - ((b[0] - a[0]) / l) * d]; });
+  form(ctx, (q) => { for (const ring2 of [weit(von), weit(bis).reverse()]) { ring2.forEach(([x, y], i) => (i ? q.lineTo(x, y) : q.moveTo(x, y))); q.closePath(); } }, ...farbe2);
+};
+
+// ── what everybody says, and the pane of mother of pearl that means it ──
+/** Somebody bends down to us, seen by a small child. b 0..1 = how far down, hand 0..1 = her arm swings up past the lens and the hand lies on our hair, press = how hard */
+export function bueckt(ctx, t, b, { look, hair = 'bun' }, { hand: reicht = 0, press = 0 } = {}) {
+  const [coat, lit, dark] = look.coat;
+  const sy = mix(520, 404, b) + 3 * Math.sin(t * 1.9);
+  const half = mix(330, 505, b);
+  const x = 960 + 10 * Math.sin(t * 0.8);
+  form(ctx, (q) => blob(q, [[x - half * 0.5, sy - 46], [x, sy - 92], [x + half * 0.5, sy - 46], [x + half * 0.98, sy + 74], [x + half * 1.06, sy + 420], [x + half * 1.24, 1290, 1], [x - half * 1.24, 1290, 1], [x - half * 1.06, sy + 420], [x - half * 0.98, sy + 74]]), coat,
+    orb(x, sy + 420, 520, dark, 0.85), sh(x - half * 1.06, sy, x - half * 0.72, sy + 90, lit, 0.95), sh(x + half * 1.06, sy, x + half * 0.72, sy + 90, lit, 0.95), sh(x, sy - 110, x, sy + 10, lit, 0.5));
+  form(ctx, limb([[x - half * 0.86, sy + 96], [x - half * 1.22, sy + 420], [x - half * 0.92, sy + 820]], [112, 98, 82]), coat, sh(x - half * 1.42, sy + 200, x - half * 1.08, sy + 240, lit, 0.9), sh(x - half * 0.7, sy + 420, x - half * 1.06, sy + 400, dark, 0.8)); // this hand is on her knee
+  const elle = [x + half * mix(1.16, 1.36, reicht), sy + mix(560, 300, reicht)];
+  form(ctx, limb([[x + half * 0.84, sy + 100], [mix(x + half * 1.08, elle[0], 0.45), mix(sy + 230, elle[1], 0.4) - 40 * reicht], elle], [112, 108, mix(92, 104, reicht)]), coat, sh(x + half * 1.5, sy + 60, x + half * 1.1, sy + 160, lit, 0.85), sh(x + half * 0.7, sy + 460, x + half * 1.0, sy + 330, dark, 0.8));
+  form(ctx, limb([[x + 6, sy + 120], [x + 2, sy + 460], [x - 6, 1240]], [7, 7, 8]), dark);
+  // the scarf hangs down to us
+  const zipfel = 26 * Math.sin(t * 1.7) + 46 * b;
+  for (const [dx, len, k] of [[74, 380, 0.7], [-62, 470, 1]]) form(ctx, limb([[x + dx * 0.6, sy + 20], [x + dx, sy + 40 + len * 0.5 * (1 + 0.3 * b)], [x + dx * 1.3 - zipfel * k * 0.5, sy + 40 + len * (1 + 0.35 * b)]], [58, 66, 62]), '#6fa08c', sh(x + dx - 80, 0, x + dx + 10, 0, '#dff0d0', 0.65), sh(x + dx + 80, 0, x + dx, 0, '#23504e', 0.7));
+  form(ctx, (q) => blob(q, [[x - 212, sy - 26], [x - 120, sy - 96], [x, sy - 116], [x + 120, sy - 96], [x + 212, sy - 26], [x + 150, sy + 74], [x, sy + 108], [x - 150, sy + 74]]), '#6fa08c', sh(x, sy - 120, x, sy + 10, '#e6f6d8', 0.75), sh(x, sy + 112, x, sy + 20, '#23504e', 0.75));
+  for (const dx of [-110, -40, 44, 116]) form(ctx, limb([[x + dx * 1.2, sy - 70], [x + dx, sy + 10], [x + dx * 0.7, sy + 86]], [2, 5, 2]), rgba('#23504e', 0.55));
+  scaled(ctx, x + 8 * b, mix(330, 442, b), mix(2.0, 3.35, b), (c) => { c.rotate(0.07 * b + 0.012 * Math.sin(t * 1.1)); headF(c, look, hair, -0.12 * b + 0.05 * Math.sin(t * 0.9), 0.1, { l: 0.85, r: 0.85, hood: 0, back: 0 }); });
+  // the forearm turns through the direction in which it points straight at us: first it hangs, then the hand is above our eyes
+  const lang = mix(-0.86, 1, reicht);
+  ctx.save();
+  ctx.translate(...elle);
+  ctx.rotate(mix(1.62, 0.905, reicht) - 0.012 * press);
+  ctx.scale(lang, mix(0.78, 1, reicht));
+  handBild(ctx, 'haar', -900, 0, 620, { pose: POSE.flat, yaw: 0, roll: -90, look, l: 0.4, r: 0.6, top: 0.9, arm: [900 / 620, 0] });
+  form(ctx, limb([[0, 0], [-300, 4], [-560, 0]], [106, 97, 86], 44), coat, sh(-300, -112, -300, -26, lit, 0.95), sh(-300, 116, -300, 20, dark, 0.85), sh(90, 40, -60, 0, dark, 0.4));
+  ctx.restore();
+}
+/** Our own fringe, right in front of the lens. druck 0..1 = a hand lies on it, seit = seconds since then */
+export function pony(ctx, t, druck, seit) {
+  const wackel = seit > 0 ? ring(seit, 2.4, 2.2) : 0;
+  for (let k = 0; k < 3; k += 1) {
+    ctx.save();
+    ctx.translate(0, -120 + (26 + 10 * k) * druck);
+    ctx.transform(1, 0, (0.02 + 0.012 * k) * Math.sin(t * (1.1 + 0.25 * k) + k * 2) + (k % 2 ? -0.2 : 0.16) * wackel, 1 + 0.1 * druck, 0, 0);
+    ctx.drawImage(ponyWeich(k), -260, -40, W + 520, 900);
+    ctx.restore();
+  }
+}
+// broad locks out of focus, parted a little left of the middle, the door's light in their tips
+const SCHEITEL = 830;
+const ponyWeich = (k) => soft(`pony ${k}`, W + 520, 900, (c) => {
+  const r = prng(83 + k * 7);
+  const n = [13, 11, 8][k];
+  for (let i = 0; i < n; i += 1) {
+    const x = -160 + ((i + 0.5 + 0.5 * (r() - 0.5)) / n) * (W + 320);
+    const seite2 = x < SCHEITEL ? -1 : 1;
+    const weit = Math.abs(x - SCHEITEL) / 1000;
+    const zu = seite2 * (90 + 190 * Math.min(1, weit) + 60 * r());
+    const lang = 200 + [96, 62, 20][k] + 50 * r() + 330 * Math.min(1.1, weit) ** 2.4;
+    const breit = [74, 62, 46][k] * (0.85 + 0.35 * r());
+    const pfad = [[x - zu * 0.35, 0], [x, lang * 0.42], [x + zu * 0.55, lang * 0.8], [x + zu, lang]];
+    form(c, limb(pfad.map(([px, py]) => [px + 260, py + 40]), [breit, breit * 0.98, breit * 0.62, 7], 40), ['#1d1024', '#2b1828', '#3b2130'][k],
+      sh(x + zu + 260, lang + 60, x + zu * 0.3 + 260, lang * 0.45, ['#7a4a38', '#a3683f', '#d09450'][k], [0.6, 0.7, 0.75][k]));
+    for (let j = 0; j < 3; j += 1) { const d = (j - 1) * breit * 0.5; form(c, limb(pfad.map(([px, py], m) => [px + 260 + d * (1 - m / 3.2), py + 40]), [2, 3.4, 2.6, 1], 30), rgba(j === 1 ? '#c48a54' : '#0f0818', 0.45)); }
+  }
+}, [16, 11, 7][k]);
+const PERLGLANZ = [[0, '#8f97c4'], [0.3, '#bfc9e2'], [0.55, '#dfe3f0'], [0.75, '#f4dfe6'], [1, '#ffffff']];
+/** A pane of mother of pearl in the window [x, y, w, h], with one round opening left: middle cx, cy, half its size a, b, ecke 2 = an ellipse … 9 = almost the window itself. blitz 0..1 = a gleam runs over it */
+export function perlscheibe(ctx, [x, y, w, h], { cx, cy, a, b, ecke = 2.4, blitz = 0 }) {
+  const bild = memo(`perlscheibe ${w}`, () => plate(w + 40, h + 40, (px, py) => 0.5 + 0.3 * Math.sin(px / 210 + py / 330) + 0.22 * Math.cos(py / 160 - px / 420), PERLGLANZ, { grain: 0.2 }));
+  const rund = even(Array.from({ length: 160 }, (_, i) => { const v = (i / 160) * 2 * Math.PI; const [c, s] = [Math.cos(v), Math.sin(v)]; return [cx + a * Math.sign(c) * Math.abs(c) ** (2 / ecke), cy + b * Math.sign(s) * Math.abs(s) ** (2 / ecke)]; }), 180);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x, y, w, h);
+  ctx.clip();
+  band(ctx, rund, -26, 4, rgba('#122238', 0.3)); // its shadow on the summer behind it
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x - 10, y - 10, w + 20, h + 20);
+  rund.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)));
+  ctx.closePath();
+  ctx.clip('evenodd');
+  ctx.drawImage(bild, x - 20, y - 20);
+  if (blitz > 0 && blitz < 1) { const gx = mix(x - 420, x + w + 240, blitz); for (const [dx, bw, k] of [[0, 120, 0.8], [170, 40, 0.55]]) form(ctx, [[gx + dx + 220, y], [gx + dx + 220 + bw, y], [gx + dx + bw, y + h], [gx + dx, y + h]], rgba('#ffffff', k)); }
+  ctx.restore();
+  band(ctx, rund, 0, 11, '#8f9bcf', sh(cx - a, cy - b, cx + a, cy + b, '#5f6aa8', 0.6));
+  band(ctx, rund, 11, 18, '#ffffff');
+  ctx.restore();
+}
 
 // ── the sea of spoons ──
 const SPARK = '#ffe6ae';
@@ -223,11 +319,12 @@ export function loeffelMeer(ctx, t, { gold = 0, hor = 318, vor = 0, zug = 0, him
 const LAUF = [WHO.daughter, { look: dress(COAT.moos, 'deep'), hair: 'short' }, { look: dress('slate', 'light', { hair: '#7a4a2c' }), hair: 'bob' }, { look: dress('plum', 'brown', { hair: '#2a1622' }), hair: 'curl' },
   { look: dress(COAT.schlaf, 'tan', { hair: '#241430' }), hair: 'short' }, { look: dress(COAT.flasche, 'deep', { hair: '#14102c' }), hair: 'curl' }];
 /** ph = strides, arms 0..1 = thrown up with joy, sock: the left foot has lost its shoe */
-export function renner(ctx, x, y, h, { ph = 0, who = LAUF[0], joy = 0, sock = false, sun = 1, turn = 0, dim = 0 } = {}) {
+export function renner(ctx, x, y, h, { ph = 0, who = LAUF[0], joy = 0, sock = false, sun = 1, turn = 0, dim = 0, bib = who === WHO.girl } = {}) {
   const { hair } = who;
   const veil = (colours) => (dim > 0 ? colours.map((one) => (typeof one === 'string' ? mixHex(one, '#3a2048', dim) : one)) : colours); // close to the lens they stand against the light
   const look = dim > 0 ? { ...who.look, coat: veil(who.look.coat), skin: veil(who.look.skin), legs: veil(who.look.legs) } : who.look;
-  const [coat, lit, dark] = look.coat;
+  const [hose, lit, hoseDark] = look.coat;
+  const [coat, dark] = bib ? ['#efe3c8', '#a08a78'].map((one) => (dim > 0 ? mixHex(one, '#3a2048', dim) : one)) : [hose, hoseDark]; // under the dungarees a light shirt
   const [skin, skinLit, skinDark] = look.skin;
   const hell = mixHex(lit, '#fff0b8', 0.5);
   scaled(ctx, x, y, h / 1000, (c) => {
@@ -239,9 +336,9 @@ export function renner(ctx, x, y, h, { ph = 0, who = LAUF[0], joy = 0, sock = fa
       const hip = [side * 56, -430 - bob];
       const knee = [side * mix(60, 84, up), -236 - 20 * up - bob * 0.5];
       const foot = [side * mix(52, 78, up), -44 - 214 * up];
-      const [leg, legLit, legDark] = look.legs;
+      const [leg, legLit, legDark] = bib ? look.coat : look.legs;
       form(c, limb([hip, knee, foot], [70, 54, 40]), leg, sh(0, -470, 0, -330, legDark, 0.7), sh(side * 130, -200, side * 60, -200, hell, 0.55 * sun), sh(-side * 10, 0, side * 30, 0, legLit, 0.25));
-      const shoe = sock && side < 0 ? '#f4ead2' : ['#6a4a3a', '#3b2f6e', '#8a5a34'][parseInt(who.look.coat[0].slice(1), 16) % 3];
+      const shoe = sock && side < 0 ? '#f4ead2' : bib ? SCHUH.girl[0] : ['#6a4a3a', '#3b2f6e', '#8a5a34'][parseInt(who.look.coat[0].slice(1), 16) % 3];
       if (up > 0.18) { // the sole looks at us
         const open = clamp((up - 0.18) / 0.4);
         const [sw, sl] = [44, mix(26, 84, open)];
@@ -265,6 +362,10 @@ export function renner(ctx, x, y, h, { ph = 0, who = LAUF[0], joy = 0, sock = fa
       form(c, limb([S, E, F], [46, 40, 33]), coat, sh(side * 260, E[1] - 30, side * 176, E[1], hell, 0.75 * sun), sh(side * 90, -600, side * 170, -590, dark, 0.6));
     }
     form(c, (q) => blob(q, [[-118, -664], [0, -692], [118, -664], [138, -540], [140, -396], [0, -366], [-140, -396], [-138, -540]]), coat, sh(0, -720, 0, -590, hell, 0.6 * sun), sh(0, -360, 0, -600, dark, 0.8), sh(150, 0, 86, 0, hell, 0.7 * sun), sh(-150, 0, -96, 0, hell, 0.6 * sun));
+    if (bib) { // dungarees from behind: the seat, and two straps that cross
+      form(c, (q) => blob(q, [[-62, -574], [62, -574], [98, -524], [137, -486], [140, -396], [0, -360], [-140, -396], [-137, -486], [-98, -524]]), hose, sh(0, -590, 0, -470, hell, 0.45 * sun), sh(0, -356, 0, -520, hoseDark, 0.8), sh(150, 0, 86, 0, hell, 0.7 * sun), sh(-150, 0, -96, 0, hell, 0.6 * sun));
+      for (const side of [-1, 1]) form(c, limb([[side * -40, -560], [side * 26, -622], [side * 80, -678]], [15, 15, 16]), hose, sh(0, -690, 0, -580, hell, 0.6 * sun));
+    }
     c.translate(turn * 16, 0);
     form(c, limb([[0, -650], [0, -712]], [38, 36]), skinDark);
     const top = mixHex(look.hair, '#ffd890', 0.55);
@@ -544,6 +645,51 @@ export function schnee(ctx, t, { n = 90, seed = 3, x0 = -50, x1 = 1970, y0 = -40
 export { hand, handAt, handShape, makeThing, mixPose, board, space, turnedBody, POSE, stufe, clipTo };
 
 // ── more ways between two pictures ──
+let blattSeite = null;
+/** One of the two pictures of a transition as a finished page, so that it can be put down in several pieces and is painted only once */
+export const seite = (draw) => { blattSeite ??= canvas(W, H); const [bild, c] = blattSeite; c.reset(); draw(c); return bild; };
+/** Outline of a rectangle with round corners */
+export const rundeck = (x, y, w, h, r) => [[x + w - r, y + r, -1], [x + w - r, y + h - r, 0], [x + r, y + h - r, 1], [x + r, y + r, 2]].flatMap(([cx, cy, q]) => Array.from({ length: 9 }, (_, i) => { const a = (q + i / 8) * (Math.PI / 2); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }));
+/** Through a lit window: wo(t) = [x, y, w, h] of the window in A. It flies towards us with its glazing bars, and B is behind the glass */
+export const durchsFenster = (wo, { lead = 0.45, dur = 1.1, nahe = 5, licht = '#ffdf9a', holz: bar = '#5a3222' } = {}) => ({ k: 'fn', lead, dur, fn(ctx, u, before, after, t) {
+  const [x, y, w, h] = wo(t);
+  const [cx, cy] = [x + w / 2, y + h / 2];
+  const e = s2(u); // a small thing that fills the picture: anything steeper looks like a cut
+  const grenze = 1.3 * Math.log(nahe);
+  const z = Math.exp(grenze * (1 - Math.exp((-e * Math.log((W * 1.5) / w)) / grenze))); // the house comes along with its window as long as it can
+  nah(ctx, z, cx, cy, before, mix(0, 960 - cx, e), mix(0, 540 - cy, e));
+  if (u <= 0) return;
+  const [mx, my] = [mix(cx, 960, e), mix(cy, 540, e)];
+  const [ww, hh] = [Math.exp(mix(Math.log(w), Math.log(W * 1.5), e)), Math.exp(mix(Math.log(h), Math.log(H * 1.62), e))];
+  const da = lin(0, 0.12, u);
+  halo(ctx, mx, my, ww * 1.3 + 60, licht, 0.7 * da * (1 - lin(0.55, 0.85, u)));
+  ctx.save();
+  ctx.globalAlpha *= da;
+  clipTo(ctx, poly(mx - ww / 2, my - hh / 2, ww, hh), (c) => {
+    const k = Math.min(1, Math.max(ww / W, hh / H));
+    c.save();
+    c.translate(mx, my);
+    c.scale(k, k);
+    c.translate(-960, -540);
+    after(c);
+    c.restore();
+    const hell = 1 - s2(lin(0.36, 0.78, u));
+    if (hell > 0) form(c, poly(mx - ww / 2, my - hh / 2, ww, hh), rgba(licht, hell), orb(mx, my, ww * 0.6, '#fff8dc', 0.7 * hell));
+  });
+  // its two wings swing open towards us, and we are inside
+  const dick = ww * 0.075;
+  const auf = 1.62 * s2(lin(0.36, 0.86, u));
+  for (const side of [-1, 1]) {
+    const pt = (a, b2) => [mx + side * (ww / 2) * (1 - a * Math.cos(auf)), my + (b2 - 0.5) * hh * (1 + 0.34 * a * Math.sin(auf))];
+    const leiste = (a0, a1, b0, b1) => form(ctx, [pt(a0, b0), pt(a1, b0), pt(a1, b1), pt(a0, b1)], bar, sh(...pt(a1, b0), ...pt(a0 - (a1 - a0), b0 + 0.02), '#e0a060', 0.55));
+    const [da2, db] = [dick / ww, (dick / hh) * 0.55];
+    leiste(0, da2, 0, 1);
+    leiste(1 - da2, 1, 0, 1);
+    for (const b2 of [0, 0.42 - db / 2, 1 - db]) leiste(0, 1, b2, b2 + db);
+  }
+  band(ctx, poly(mx - ww / 2, my - hh / 2, ww, hh), -2, dick * 1.1, '#7a4628');
+  ctx.restore();
+} });
 /** The camera pans: B lies next to A. way [dx, dy] = where A goes in px. seam(ctx, u, t) is painted over everything */
 export const schwenk = ([dx, dy], { lead = 0.45, dur = 1.1, seam = null, ease = q4 } = {}) => ({ k: 'fn', lead, dur, fn(ctx, u, before, after, t, s) {
   const e = ease(u);
@@ -604,6 +750,31 @@ export const wolke = (puffs, { lead = 0.5, dur = 1.1, colour = '#ffe2b0' } = {})
   form(ctx, VOLL, rgba(colour, 0.85 * (1 - s2(lin(0.1, 0.75, u)))));
   ctx.restore();
 } });
+/** The whole of A runs through a funnel into the thin stream at x, from height y down, and B is what stands round it */
+export const trichter = ({ x, y, breit = 70, lead = 0.55, dur = 1.0, sand = '#c9a06a' }) => ({ k: 'fn', lead, dur, fn(ctx, u, before, after) {
+  if (u <= 0) return before(ctx);
+  after(ctx);
+  if (u >= 1) return;
+  const [oben2, mitte, unten2] = [q4(lin(0, 0.94, u)), q4(lin(0.02, 0.86, u)), q4(lin(0, 0.78, u))];
+  const weg = lin(0.78, 0.98, u); // the last of it runs out downwards
+  const halb = (v) => mix(1130, (breit / 2) * (1 + 0.9 * v), v < 0.5 ? mix(oben2, mitte, v * 2) : mix(mitte, unten2, v * 2 - 1)) * (1 - 0.6 * weg);
+  const cx = (v) => mix(960, x + 26 * v, v < 0.5 ? mix(oben2, mitte, v * 2) : mix(mitte, unten2, v * 2 - 1));
+  const [top, low] = [mix(mix(-120, y, oben2), H + 90, weg ** 1.5), H + 120];
+  const seite = (s) => Array.from({ length: 25 }, (_, i) => { const v = i / 24; return [cx(v) + s * halb(v), mix(top, low, v)]; });
+  const [links, rechts] = [seite(-1), seite(1)];
+  clipTo(ctx, [...links, ...rechts.toReversed()], (c) => {
+    form(c, VOLL, sand);
+    c.save();
+    c.globalAlpha *= 1 - s2(lin(0.62, 0.86, u));
+    const eng = Math.max(0.1, Math.max(halb(0), halb(0.5)) / 1130);
+    c.translate(mix(960, x, mitte), mix(0, y * 0.6, oben2) + 260 * u);
+    c.scale(eng, mix(1, 0.72, mitte));
+    c.translate(-960, 0);
+    before(c);
+    c.restore();
+  });
+  if (u > 0.1) for (const kante2 of [links, rechts]) form(ctx, limb(kante2, kante2.map(() => 5 * lin(0.1, 0.3, u) * (1 - weg)), 40), '#ffe2ae');
+} });
 /** A turns away like a page, hinged at the side x */
 export const klapp = ({ x = W, lead = 0.45, dur = 1.05 } = {}) => ({ k: 'fn', lead, dur, fn(ctx, u, before, after) {
   const e = s2(u);
@@ -621,6 +792,60 @@ export const klapp = ({ x = W, lead = 0.45, dur = 1.05 } = {}) => ({ k: 'fn', le
 } });
 
 // ── people of this station ──
+/** Where a foot of personS is at this phase of the walk, forward only: the hem follows it */
+const tritt = (phase) => { const p = ((phase % 1) + 1) % 1; return p < 0.6 ? mix(180, -180, p / 0.6) : mix(-180, 180, s2((p - 0.6) / 0.4)); };
+const LEINEN = ['#eadfcd', '#fffdf4', '#a2909c'];
+/** The pleated flounce below the coat: outline from its left upper corner to the right one, falten = how many pleats */
+const volant = (c, look, [ol, or, oy], [ul, ur, uy], { t, l, r, falten = 7, vorn = 0, saum = 1 }) => {
+  const [coat, lit, dark] = look.coat;
+  const unten = Array.from({ length: falten * 2 + 1 }, (_, i) => { const v = i / (falten * 2); return [mix(ul, ur, v) + 3 * Math.sin(t * 1.3 + i), uy + (i % 2 ? 9 : 0) + 10 * Math.sin(Math.PI * v) + vorn * 22 * Math.sin(Math.PI * v)]; });
+  const rand = (dy) => (q) => { q.moveTo(ol, oy); q.quadraticCurveTo(mix(ol, ul, 0.35), mix(oy, uy, 0.55), ul, uy + dy); unten.forEach(([px, py]) => q.lineTo(px, py + dy)); q.quadraticCurveTo(mix(or, ur, 0.35), mix(oy, uy, 0.55), or, oy); q.quadraticCurveTo((ol + or) / 2, oy + 14, ol, oy); q.closePath(); };
+  form(c, rand(0), coat, sh(0, uy + 30, 0, oy, dark, 0.55), sh(Math.min(ol, ul) - 4, 0, mix(ul, ur, 0.3), 0, lit, 0.85 * l), sh(Math.max(or, ur) + 4, 0, mix(ul, ur, 0.72), 0, lit, 0.8 * r));
+  if (look.flat) return;
+  for (let i = 1; i < falten; i += 1) { const v = i / falten; const [x0, x1] = [mix(ol, or, v), mix(ul, ur, v)]; form(c, [[x0 - 1, oy + 12], [x0 + 1, oy + 12], [x1 + 6, uy + 8], [x1 - 7, uy + 8]], rgba(dark, 0.55)); }
+  form(c, limb([[ol + 2, oy + 3], [(ol + or) / 2, oy + 13], [or - 2, oy + 3]], [7, 7, 7], 24), LEINEN[0], sh(ol, 0, mix(ol, or, 0.4), 0, LEINEN[1], 0.8 * l), sh(or, 0, mix(ol, or, 0.55), 0, LEINEN[2], 0.7 * (1 - r))); // the ribbon where it is sewn on
+  if (saum) form(c, limb(unten.map(([px, py]) => [px, py - 26]), unten.map(() => 4), 40), LEINEN[0], sh(ul, 0, mix(ul, ur, 0.4), 0, LEINEN[1], 0.7 * l), sh(ur, 0, mix(ul, ur, 0.5), 0, LEINEN[2], 0.7 * (1 - r)));
+};
+/** The woman of 1926 from the side: the plum coat of the kit with a flounce down to her calves and a white collar. Options like personS */
+export function frauS(ctx, x, y, h, { look = WHO.woman1926.look, hair = WHO.woman1926.hair, kragen = true, ...o } = {}) {
+  personS(ctx, x, y, h, { look, hair, ...o });
+  const { t = 0, ph = 0, amp = 0, sit = 0, lean = 0, bow = 0, dip = 0, wind = 0, flip = false, l = 1, r = 0.4 } = o;
+  scaled(ctx, x, y, h / 1000, (c) => {
+    const cycle = 2 * Math.PI * ph;
+    const bob = amp * (6 - 13 * Math.abs(Math.sin(cycle)));
+    const hip = [mix(0, -30, sit), mix(-502, -292, sit) + bob + (1 - sit) * 8 * amp + dip];
+    const beine = [ph, ph + 0.5].map((p, far) => {
+      const stand = (far ? 38 : -40) * (1 - amp);
+      const ankle = [mix(mix(stand, far ? 202 : 176, sit), tritt(p), amp) - 6, -50];
+      return [joint(hip, ankle, 238, 224), ankle];
+    });
+    const auf = (hoch) => beine.map(([k, a]) => mix(k[0], a[0], clamp((hoch - k[1]) / (a[1] - k[1])))); // where the legs are at this height
+    const knie = beine.map(([k]) => k[0] - hip[0]);
+    const sway = 9 * amp * Math.sin(2 * cycle - 0.8);
+    const zug = [sway - 90 * wind + amp * 0.7 * Math.min(0, Math.min(...knie) + 20), 0.6 * sway + amp * 0.55 * Math.max(0, Math.max(...knie) - 40)];
+    const saum = auf(-140);
+    const oben = [mix(-118 + 0.8 * zug[0] + hip[0], 74, sit), mix(103 + 0.8 * zug[1] + hip[0], 246, sit), mix(-334 + bob, -252, sit)];
+    const unten = [mix(Math.min(-150, Math.min(...saum) - 58) - 60 * wind, 92, sit), mix(Math.max(128, Math.max(...saum) + 56), 276, sit), mix(-134, -116, sit)];
+    if (sit > 0.5) form(c, (q) => blob(q, [[-128, -290], [60, -304], [206, -302], [248, -272], [250, -234], [150, -218], [-40, -208], [-124, -224]]), look.coat[0], sh(0, -300, 0, -250, look.coat[1], 0.35 * l), sh(0, -200, 0, -262, look.coat[2], 0.6)); // it lies over her knees
+    volant(c, look, oben, unten, { t, l, r, falten: sit > 0.5 ? 5 : 7 });
+    if (!kragen || look.flat) return;
+    c.translate(hip[0] - 40 * lean, bob + sit * 214 + dip - breath(t));
+    c.rotate(0.1 * lean + 0.01 * amp * Math.sin(2 * cycle));
+    if (bow) { c.translate(0, -474); c.rotate(bow); c.translate(0, 474); }
+    form(c, (q) => blob(q, [[-74, -822], [-44, -856], [0, -862], [44, -850], [72, -812], [46, -782], [4, -792], [-40, -778]]), LEINEN[0], sh(-80, 0, -10, 0, LEINEN[1], 0.8 * l), sh(80, 0, 20, 0, LEINEN[1], 0.6 * r), sh(0, -776, 0, -826, LEINEN[2], 0.6));
+  }, 0, flip);
+}
+/** The same from the front. Options like personF */
+export function frauF(ctx, x, y, h, { look = WHO.woman1926.look, hair = WHO.woman1926.hair, ...o } = {}) {
+  const { t = 0, sit = 0, lean = 0, l = 1, r = 1 } = o;
+  personF(ctx, x, y, h, { look, hair, ...o });
+  scaled(ctx, x, y, h / 1000, (c) => {
+    c.translate(lean, 0);
+    volant(c, look, [mix(-160, -192, sit), mix(160, 192, sit), mix(-336, -262, sit)], [mix(-206, -212, sit), mix(206, 212, sit), mix(-134, -92, sit)], { t, l, r, vorn: sit, falten: 9 });
+    c.translate(0, sit * 214 - breath(t));
+    for (const side of [-1, 1]) form(c, (q) => blob(q, [[side * 3, -836, 1], [side * 40, -858], [side * 82, -826], [side * 74, -786], [side * 30, -776], [side * 3, -800, 1]]), LEINEN[0], sh(-84, 0, -10, 0, LEINEN[1], 0.8 * l), sh(84, 0, 10, 0, LEINEN[1], 0.8 * r), sh(0, -774, 0, -820, LEINEN[2], 0.55));
+  });
+}
 /** A child sitting, from the side, faces right: feet at (x, y). kurz 0..1 = how much too short the trousers have become, arm: [x, y] of the hand in units (1000 = height) */
 export function kindSitz(ctx, x, y, h, { t = 0, who = WHO.daughter, flip = false, kurz = 0, arm = [250, -470], turn = 0, nod = 0, l = 1, r = 0.4 } = {}) {
   const { look, hair } = who;
