@@ -33,11 +33,12 @@ Einwände stehen dort, wo der Zuschauer sie denkt, nie als Liste. Beispiele hei�
 - Weiter mit: Und wenn für alle gesorgt ist, steht dann noch jemand auf?
 
 **4. Was würdest du tun? (15:30 bis 24:30, stärkster Teil).** Das Plakat in Genf. Say you drive a truck, und der Truck fährt jetzt allein. Dann echte Menschen, die Geld bekommen haben:
-1. **Jess Torgerson**, Künstlerin, Fergus Falls, Minnesota. Vorher 60 Stunden Arbeit in der Woche. Danach Zeit für das, was ihr und dem Ort wichtig ist.
-2. **Lisa**, alleinerziehend, drei Söhne, Texas, 1.000 $ im Monat. Nahm eine schlechter bezahlte Stelle mit Zukunft an. Zwei Jahre später zwei Beförderungen und über 75.000 $.
-3. **Nikisha**, drei Kinder, auf dem Land, gleiche Studie. Bei ihr änderte sich wenig: keine Jobs in der Nähe, Betreuung zu teuer. Das nimmt dem Film den Werbeton und führt zur Frage, warum der Betrag zum Leben reichen muss.
-4. **LeAndra Estis**, Saint Paul, 500 $ im Monat. Sie kaufte ein großes Sofa. Ihr Bruder hatte Krebs. In seinen letzten fünf Monaten hatte die ganze Familie dort Platz. Die Antwort auf die Frage, die keine Statistik gibt. Höhepunkt.
-- Einwand „Die geben es für Drogen aus“: sagt ein Abgeordneter in derselben Anhörung. Fair zeigen, nicht vorführen.
+1. **Tomas**, Stockton, 500 $ im Monat. Mit dem ersten Geld ging er zu einem Vorstellungsgespräch. Vorher undenkbar: ein freier Tag kostete ihn 200 $. Danach bessere Stelle, weniger Stunden, mehr Zeit für die Kinder. Erzählt vom damaligen Bürgermeister Michael Tubbs.
+2. **Jess Torgerson**, Künstlerin, Fergus Falls, Minnesota. Vorher 60 Stunden Arbeit in der Woche. Danach Zeit für das, was ihr und dem Ort wichtig ist.
+3. **Nikisha**, drei Kinder, auf dem Land, 1.000 $ im Monat. Bei ihr änderte sich wenig: keine Jobs in der Nähe, Betreuung zu teuer. Das nimmt dem Film den Werbeton und führt zur Frage, warum der Betrag zum Leben reichen muss.
+4. **LeAndra Estis**, Saint Paul, 500 $ im Monat. Sie kaufte ein großes Sofa. Ihr Bruder hatte Krebs. In seinen letzten fünf Monaten kam die Familie bei ihr zusammen. Die Antwort auf die Frage, die keine Statistik gibt. Höhepunkt.
+- Reserve: Lisa, alleinerziehend, Texas (nahm eine schlechter bezahlte Stelle mit Zukunft, heute über 75.000 $), und Ebony, Mississippi (eigener Friseursalon, stellt andere ein).
+- Einwand „Die geben es für Drogen aus“: sagt der Abgeordnete Ben Davis in derselben Anhörung, er verweist auf zwölf Jahre in der Suchthilfe. Fair zeigen, nicht vorführen.
 - Einwand „Dann arbeitet niemand mehr“: Studie mit 1.000 $ im Monat, drei Jahre: rund 1,3 bis 1,4 Stunden weniger pro Woche, 2 Prozentpunkte weniger in Arbeit, eigenes Einkommen rund 1.500 $ im Jahr niedriger ([NBER 32719](https://nber.org/papers/w32719)). Also weniger, aber nicht nichts. Dazusagen: Das Geld war befristet und kleiner als in unserem Plan.
 - Einwand „Arbeit gibt Sinn“: Der Plan nimmt niemandem die Arbeit weg, nur den Zwang.
 - **Nicht wiederholen aus Film 5:** der Morgen mit der Nachricht am Handy, Lottogewinner, Kenia, Elon Musk, Bronnie Ware.
@@ -53,14 +54,18 @@ Einwände stehen dort, wo der Zuschauer sie denkt, nie als Liste. Beispiele hei�
 
 | Stelle | Aufnahme | Dürfen wir? | Ersatz |
 |---|---|---|---|
-| LeAndra Estis, Sofa | Anhörung im Parlament von Minnesota, 12.3.2024 | **Gelb.** Urheberrecht besteht, das Haus verlangt bei Verwendung die Nennung „Minnesota House of Representatives“. Kurz und besprochen wie unsere anderen Clips | Zitatkarte |
-| Abgeordneter, „will be abused“ | dieselbe Anhörung | **Gelb**, wie oben. Beide Clips zusammen höchstens 20 s | Zitatkarte |
-| Jess Torgerson | keine eigene Aufnahme. Ihr Zitat steht im öffentlichen Brief an das Parlament | nur Text | ist schon Ersatz |
-| Lisa, Nikisha | OpenResearch | **Rot.** Bedingungen erlauben nur private, nicht kommerzielle Nutzung und keine Weitergabe. Zu beiden gibt es nur Text | nacherzählen, je ein kurzes Zitat mit Quelle |
+| Ebony (Reserve), erzählt von Aisha Nyandoro | Anhörung im US-Kongress, 12.7.2023 | **Grün.** Aufnahme des Kongresses, nicht die von C-SPAN | Zitatkarte |
+| Tomas, erzählt von Michael Tubbs | Gespräch an der Universität Stanford, 19.8.2020 | **Grün nach unserer Regel** (Uni-Vortrag), aber geschützt: kurz und besprochen | Zitatkarte |
+| LeAndra Estis, Sofa | Parlament von Minnesota, 12.3.2024 | **Gelb.** Geschützt, das Haus verlangt die Nennung „Minnesota House of Representatives“. Kurz und besprochen | Zitatkarte |
+| Ben Davis, Einwand | dieselbe Anhörung | **Gelb**, wie oben. Beide zusammen höchstens 20 s | Zitatkarte |
+| Jess Torgerson | keine Aufnahme, Zitat im öffentlichen Brief an das Parlament | nur Text | ist schon Ersatz |
+| Lisa, Nikisha | OpenResearch | **Rot.** Nur private, nicht kommerzielle Nutzung erlaubt. Zu beiden gibt es nur Text | nacherzählen, je ein kurzes Zitat mit Quelle |
+
+**Freie Archive (Lino, 30.12.):** Wikimedia Commons, Internet Archive und Voice of America durchsucht, keine starke Aussage eines Empfängers gefunden, die frei nutzbar ist. Eigene Beiträge von Voice of America wären gemeinfrei. Nicht geprüft: YouTube mit dem Filter Creative Commons, von hier nicht erreichbar.
 
 Geprüft und nicht genommen: Programmvideo der Stadt Los Angeles (Musik im Ton), GiveDirectly (Kenia, schon Film 5), PBS, CBS, Hessischer Rundfunk (Sender, nur Zitatkarte), bpb-Podcast (Lizenz verbietet kommerzielle Nutzung).
 
-Fundstellen, Zeitmarken und Wortlaut liegen im privaten Repo `good-takeoff-intern/uebergabe/129/`. Die Regel nennt 5 bis 10 Clips pro Film, hier stehen erst zwei. Weitere aus grünen Quellen (Labore, Kongress) für Teil 2 und 5 beim Skript suchen.
+Fundstellen, Zeitmarken und Wortlaut liegen im privaten Repo `good-takeoff-intern/uebergabe/129/`. Die Regel nennt 5 bis 10 Clips pro Film, hier stehen vier. Weitere aus grünen Quellen (Labore, Kongress) für Teil 2 und 5 beim Skript suchen.
 
 ## Genau bleiben
 - Beträge, Lücken und Chancen sind Schätzungen der KIs, nicht amtlich. Im Bild „AI estimate“.
@@ -70,13 +75,13 @@ Fundstellen, Zeitmarken und Wortlaut liegen im privaten Repo `good-takeoff-inter
 - „Geht sich aus“ heißt: auf dem Papier, in den vier gerechneten Fällen. Bedingungen immer dazusagen. Getrennt davon die Chance, dass es jemand beschließt.
 - „Alle drei fanden dieselbe Quelle“ stimmt für den Härtetest, dort antwortete jede allein. Den letzten Plan schrieben sie mit Kenntnis der anderen Reparaturen.
 - Nicht „gescheitert“, sondern „ging sich nicht aus“ (Lino, 30.12.).
-- Echte Menschen: nur sagen, was belegt ist. Lisa und Nikisha sind die Namen auf der Seite der Studie, ob sie echt sind, steht dort nicht. Keiner von ihnen bekam ein Grundeinkommen zum Leben, sondern 500 oder 1.000 $ im Monat auf Zeit.
+- Echte Menschen: nur sagen, was belegt ist. Tomas und Ebony erzählen nicht selbst, andere sprechen über sie: so sagen. Lisa und Nikisha sind die Namen auf der Seite der Studie, ob sie echt sind, steht dort nicht. Keiner von ihnen bekam ein Grundeinkommen zum Leben, sondern 500 oder 1.000 $ im Monat auf Zeit.
 - Keine Gruppe als Gegner, auch nicht die Eigentümer: Sie behalten im 50-%-Fall mehr als heute.
 
 ## Kritik am Einstieg
 Vier Runden mit frischen Zuschauer-Kritikern, Noten Bindung / Staunen / Neuheit: v2 7,5 / 6,5 / 8, v3 7,5 / 7 / 7, v4 7,5 / 6,5 / 7,5, v5 8 / 7 / 8. Die Änderungen aus Runde vier stecken in v6, v6 selbst ist nicht mehr benotet. Ziel laut Skill ist über 8. Schwächste Stelle: Staunen in der Mitte (Miete, Einkauf). Beim ganzen Skript weiter prüfen.
 
 ## Offen
-- Originalton der Anhörung anhören, Wortlaut und Schnitt prüfen (bisher nur automatische Untertitel). Name des Abgeordneten prüfen.
+- Originalton der Anhörung anhören, Wortlaut und Schnitt prüfen (bisher nur automatische Untertitel).
 - Anfrage bei OpenResearch: entscheidet Lino. Der Film braucht sie nicht.
 - Übertragung auf Europa und die Welt recherchieren.
