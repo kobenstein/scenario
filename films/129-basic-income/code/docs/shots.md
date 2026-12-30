@@ -336,42 +336,42 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 5.71 | 16:10.9 | 3.7 | E | Social Security counts toward that, so they get nothing on top. | Der Zug ist höher als die Latte, also kommt nichts dazu: + $0 | B |
 | 5.72 | 16:14.5 | 0.8 | S | Okay. | Er zuckt mit den Schultern | B |
 | 5.73 | 16:15.3 | 1.8 | S | That seemed fair to me. | Du gehst Richtung Tür | B |
-| 5.74 | 16:17.1 | 2.8 | E | Then I remembered the sales tax. | ⇐ in der Tür bleibt dein Ärmel am Kassenbon hängen: SALES TAX 10 % | N* |
-| 5.75 | 16:19.9 | 1.9 | E | It doesn't ask how old you are. | Der Bon läuft an einem Ausweis mit Geburtsjahr vorbei, ohne anzuhalten | B |
+| 5.74 | 16:17.1 | 2.8 | E | Then I remembered the sales tax. | ⇐ Du gehst durch die Tür, dein Kassenbon rollt als Band mit: SALES TAX | N* |
+| 5.75 | 16:19.9 | 1.9 | E | It doesn't ask how old you are. | Das Band läuft an einem Ausweis vorbei, das Feld AGE bleibt leer | B |
 | 5.76 | 16:21.8 | 3.8 | E | It's on the new washing machine, and on the train set for the grandson. | Er klebt sich auf die neue Waschmaschine, dann auf die kleine Lokomotive | B |
 | 5.77 | 16:25.5 | 4.4 | E | For these two, it comes to about two hundred and eighty dollars, every month. | ABOUT $280 A MONTH, eine Kupplung löst sich, der letzte Waggon bleibt stehen | B* |
 | 5.78 | 16:30.0 | 2.2 | E | I looked for the place where they get that back. | ⇐ du gehst mit der Taschenlampe die Rechnung ab, Zeile um Zeile, von ganz nah wie eine Straße | N |
-| 5.79 | 16:32.1 | 2.3 | E | There isn't one. | An der Stelle, wo die Rückzahlung stehen müsste, ist blankes Papier | B* |
-| 5.80 | 16:34.4 | 0.9 | S | Great. | Die Taschenlampe geht aus | B |
+| 5.79 | 16:32.1 | 2.3 | E | There isn't one. | Auf der Rechnung steht THEY GET THAT BACK, darunter ein leeres gestricheltes Feld, dein Licht sucht es ab | B* |
+| 5.80 | 16:34.4 | 0.9 | S | Great. | Die Lampe geht aus, danach steht am selben Ort der goldene Boden mit allen | B |
 | 5.81 | 16:35.4 | 3.6 | W | The plan that was going to catch everybody just sent these two a bill. | LEITBILD, das erste hässliche Loch: Unter der Gartenbank der beiden fehlen genau zwei Dielen, sie sitzen mit den Füßen über der Nacht | N* |
 | 5.82 | 16:39.0 | 3.4 | S | Try winning an election against everybody's grandparents. | ⇐ Wahlkampfbühne: Alle Plätze sind mit Großeltern besetzt, die Handtaschen auf dem Schoß, keiner klatscht | N |
-| 5.83 | 16:42.4 | 1.9 | E | I went back to all three with it. | ⇐ die Handtaschen werden die drei Kabinen, du schiebst dreimal dasselbe Blatt unter dem Vorhang durch | N |
+| 5.83 | 16:42.4 | 1.9 | E | I went back to all three with it. | ⇐ Drei Zettel gehen durch die Schlitze unter den Vorhängen der drei KIs | N |
 | 5.84 | 16:44.3 | 2.8 | E | Separately, so they couldn't copy from each other. | Zwischen den Kabinen gehen Trennwände herunter | B |
 | 5.85 | 16:47.1 | 1.9 | E | Would they even see the problem? | Stille, drei gleiche Lichtspalte | B |
 | 5.86 | 16:48.9 | 1.8 | E | All three said I was right. | Dreimal kommt ein Zettel: YOU'RE RIGHT | B* |
 | 5.87 | 16:50.7 | 2.5 | E | Then each of them fixed it, alone. | ⇐ von oben: In jeder Kabine wird an einer eigenen Diele gesägt, keine sieht die andere | N |
 | 5.88 | 16:53.2 | 4.6 | E | They came back with the same repair, and it's almost stupid how simple it is. | Drei Dielen fahren heraus und sind Stück für Stück dieselbe | B* |
-| 5.89 | 16:57.8 | 3.4 | E | Social Security already goes up when prices go up. | ⇐ die Diele wird eine Rolltreppe: PRICES steigt eine Stufe, SOCIAL SECURITY steigt hinterher | N* |
+| 5.89 | 16:57.8 | 3.4 | E | Social Security already goes up when prices go up. | ⇐ Goldene Treppe: Der Einkaufswagen PRICES steigt voraus, die zwei mit SOCIAL SECURITY stehen unten | N* |
 | 5.90 | 17:01.1 | 2.3 | E | It just takes up to a year to catch up. | Zwischen beiden liegt UP TO A YEAR | B |
 | 5.91 | 17:03.4 | 1.2 | E | So don't wait. | Die Lücke wird zugeschoben | B |
-| 5.92 | 17:04.6 | 4.1 | E | On the day the sales tax begins, Social Security goes up with it. | SALES TAX BEGINS und SOCIAL SECURITY + treten auf dieselbe Stufe, DAY 1 | B* |
+| 5.92 | 17:04.6 | 4.1 | E | On the day the sales tax begins, Social Security goes up with it. | Beide landen zugleich mit der Bonrolle SALES TAX auf einer Stufe: SAME DAY | B* |
 | 5.93 | 17:08.8 | 3.5 | S | That leaves the two of them at least as well off as they are now. | ⇐ die zwei Dielen sitzen, ihre Füße stehen wieder, die kleine Bahn fährt darüber | N |
-| 5.94 | 17:12.3 | 6.4 | E | It can cost up to a hundred and ninety billion dollars a year, which is a lot to spend on a couple I made up. | UP TO $190 BILLION A YEAR als sehr langer Güterzug hinter der kleinen Lokomotive; das Paar daneben mit gestricheltem Umriss: MADE UP | B* |
+| 5.94 | 17:12.3 | 6.4 | E | It can cost up to a hundred and ninety billion dollars a year, which is a lot to spend on a couple I made up. | Die Worte sind Ladung auf den Waggons (UP TO …), danach wird das Paar zur Strichlinie: MADE UP | B* |
 | 5.95 | 17:18.7 | 4.3 | E | But each of them found a way to pay for it, and I had everything added up again. | ⇐ der Zug fährt über die Rechnung, jede der drei Maschinen hängt einen Waggon Geld an | N |
 | 5.96 | 17:23.1 | 0.9 | W | It holds. | Der Zug fährt über den Boden: Er hält | B* |
 | 5.97 | 17:23.9 | 2.5 | E | Even with half of all pay gone. | HALF OF ALL PAY GONE steht noch immer am Rand | B |
 | 5.98 | 17:26.4 | 2.4 | E | I'd even had them check each other's work. | ⇐ die drei Kabinen im Kreis, die Vorhänge offen, jede hält das Blatt der anderen | N |
 | 5.99 | 17:28.8 | 4.2 | E | Here's your plan, here are the other two, please be merciless. | Unter jeder Lampe liegen zwei fremde Rechnungen: PLEASE BE MERCILESS | B |
 | 5.100 | 17:33.0 | 2.5 | E | Claude had caught a mistake in its own that way. | Claudes Licht hält auf seiner eigenen Zeile an | B* |
-| 5.101 | 17:35.5 | 3.6 | E | It had counted on far more money than people would ever pay in. | ⇐ die Zeile ist ein aufgeblasener Geldsack, ein Stift sticht hinein, er wird auf sein wahres Maß klein | N |
-| 5.102 | 17:39.1 | 3.1 | E | "It did not balance," it admitted, and fixed it. | Zitat “It did not balance” · CLAUDE, darunter die korrigierte Zeile | B* |
+| 5.101 | 17:35.5 | 3.6 | E | It had counted on far more money than people would ever pay in. | ⇐ Eine Waage: Der Geldsack verliert Luft, sein Arm steigt | N |
+| 5.102 | 17:39.1 | 3.1 | E | "It did not balance," it admitted, and fixed it. | Claude verschiebt das Gewicht, die Waage steht gerade | B* |
 | 5.103 | 17:42.2 | 4.8 | E | Then they voted, nobody could pick itself, and that repaired plan won. | ⇐ drei Stimmzettel, auf jedem ist der eigene Name geschwärzt; die Urne zählt, der reparierte Plan liegt oben | N* |
-| 5.104 | 17:47.0 | 6.4 | S | And after all that, three very clever machines had still walked right past two retired people. | ⇐ drei Lichtkegel fahren an der Gartenbank vorbei, ohne anzuhalten | N |
+| 5.104 | 17:47.0 | 6.4 | S | And after all that, three very clever machines had still walked right past two retired people. | ⇐ Die drei KIs gehen mit Taschenlampen an der Bank vorbei | N |
 | 5.105 | 17:53.4 | 6.0 | S | I want superintelligence to go well for everybody, so I'm going to keep looking for whoever got left out. | ⇐ du nimmst selbst eine Lampe und gehst den Rand des goldenen Bodens ab | N |
 | 5.106 | 17:59.4 | 2.0 | E | And I'm going to miss people, too. | Hinter dir, wo du schon warst, bleiben zwei leere Umrisse | B |
 | 5.107 | 18:01.4 | 2.5 | E | How about you subscribe, and tell me who? | Auf der letzten Diele steht SUBSCRIBE, daneben ein Kästchen WHO'S MISSING? | B* |
 | 5.108 | 18:03.9 | 2.3 | E | Want to learn how films like this are made? | ⇐ die Diele klappt hoch und zeigt darunter die Werkstatt dieses Films: Skizze, Form, Licht | N |
-| 5.109 | 18:06.2 | 1.8 | E | I will share my knowledge soon. | Die Ebenen legen sich zu genau dieser Diele zusammen | B |
+| 5.109 | 18:06.2 | 1.8 | E | I will share my knowledge soon. | Skizze, Form und Licht schieben sich zu einem Brett zusammen | B |
 | 5.110 | 18:07.9 | 2.4 | E | The waitlist is in the pinned comment. | Zettel mit Nadel: WAITLIST · PINNED COMMENT | B |
 | 5.111 | 18:10.4 | 1.9 | E | Can you still break the plan? | ⇐ die Nadel wird die Abrissbirne am Seil: CAN YOU STILL BREAK IT? | N |
 | 5.112 | 18:12.2 | 0.8 | S | Sure. | Du nickst und ziehst den Helm auf | B |
@@ -443,32 +443,32 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 7.01 | 20:47.0 | 2.6 | E | Claude says the chance is two percent. | Harter Schnitt: hundert Losröhrchen in einem Holzbrett, zwei davon leuchten: CLAUDE · 2 % | N* |
 | 7.02 | 20:49.6 | 1.8 | E | Astra says two percent. | Zweites Brett: ASTRA · 2 % | B |
 | 7.03 | 20:51.4 | 2.5 | E | Gemini says less than five. | Drittes Brett: GEMINI · LESS THAN 5 % | B |
-| 7.04 | 20:53.8 | 1.8 | S | I had to read that again. | Du beugst dich so nah heran, dass dein Gesicht im Schatten eines Röhrchens liegt | B |
-| 7.05 | 20:55.6 | 1.7 | E | They'd shown me how to pay for it. | ⇐ das Brett wird die Rechnung: PAID FOR, jede Zeile gedeckt | N |
-| 7.06 | 20:57.3 | 2.5 | E | And not one of them believes we'll do it. | Daneben drei Cyan-Lichter, die sich eins nach dem anderen abwenden | B* |
+| 7.04 | 20:53.8 | 1.8 | S | I had to read that again. | Du beugst dich im Profil dicht an Geminis Brett mit den Losröllchen | B |
+| 7.05 | 20:55.6 | 1.7 | E | They'd shown me how to pay for it. | ⇐ Eine Riesenrechnung mit zwei gleich hohen Balken, Haken, Streifen PAID FOR | N |
+| 7.06 | 20:57.3 | 2.5 | E | And not one of them believes we'll do it. | Claude, Astra und Gemini wenden sich nacheinander ab, ihre Köpfe gehen aus | B* |
 | 7.07 | 20:59.9 | 1.9 | S | What do they know about us? | Nur auf dich fällt noch Licht | B |
-| 7.08 | 21:01.8 | 2.2 | S | My first guess was a campaign ad. | ⇐ dieses Licht ist ein Fernseher im dunklen Wohnzimmer: Wahlwerbung | N |
-| 7.09 | 21:03.9 | 4.7 | S | Thirty seconds, scary music, and somebody's cousin on a brand-new sofa. | Drei Beats: 0:30 läuft rückwärts, Nebelhorn-Landschaft, ein Cousin auf einem nagelneuen Sofa mit Folie, von unten beleuchtet | B* |
-| 7.10 | 21:08.6 | 3.3 | E | When does a whole country ever agree on anything? | ⇐ das Sofa zersägt sich in zwei Hälften, darauf ein Land, das sich mit dem Rücken zueinander setzt | N |
+| 7.08 | 21:01.8 | 2.2 | S | My first guess was a campaign ad. | ⇐ Das Bild wird ein Fernseher: leeres Pult, neutrale Fahnen in Grün und Creme, CAMPAIGN AD | N |
+| 7.09 | 21:03.9 | 4.7 | S | Thirty seconds, scary music, and somebody's cousin on a brand-new sofa. | 30 SECONDS als ablaufender Balken, Moor mit Mond und Tonwelle, ein Cousin auf cremefarbenem Sofa in Folie, Schild NEW | B* |
+| 7.10 | 21:08.6 | 3.3 | E | When does a whole country ever agree on anything? | ⇐ Das Sofa als Land mit Häusern auf der Lehne, zehn Leute Rücken an Rücken, eine Säge teilt es | N |
 | 7.11 | 21:11.9 | 3.0 | E | The best I could come up with was twenty twenty. | ⇐ das Archiv: ein Karton 2020, Staub, Masken an einem Haken | N |
-| 7.12 | 21:14.9 | 4.5 | E | The Senate approved two trillion dollars in aid, ninety-six to zero. | Hundert Senatspulte im Halbrund, alle Lampen gehen auf einer Seite an: 96 TO 0 · $2 TRILLION | B* |
-| 7.13 | 21:19.4 | 3.4 | S | I don't think those people could agree on lunch ninety-six to zero. | ⇐ dieselben Leute vor einer Speisekarte, 96 Zeigefinger auf 96 Gerichten | N |
+| 7.12 | 21:14.9 | 4.5 | E | The Senate approved two trillion dollars in aid, ninety-six to zero. | Hundert Pulte im Halbrund, 96 Lampen gehen als Welle an, vier Pulte bleiben dunkel: $2 TRILLION IN AID, 96 TO 0 | B* |
+| 7.13 | 21:19.4 | 3.4 | S | I don't think those people could agree on lunch ninety-six to zero. | ⇐ Sechs Leute an der Kantinentheke, jeder mit anderem Gericht in der Blase; bei „ninety-six“ werden alle Blasen zum gleichen Haken | N |
 | 7.14 | 21:22.8 | 2.3 | E | So we can do it, and fast. | Der Stapel Teller schießt trotzdem in Sekunden über die Theke: FAST | B |
-| 7.15 | 21:25.1 | 2.2 | E | Then why only two percent? | ⇐ ein Teller dreht sich und hat zwei goldene Flecken auf dem Rand: ONLY 2 %? | N |
+| 7.15 | 21:25.1 | 2.2 | E | Then why only two percent? | ⇐ Ein Teller von oben, ein 2-%-Splitter Torte im gestrichelten Kreis, Gabel, ONLY 2%? | N |
 | 7.16 | 21:27.3 | 1.9 | E | It turned out they'd told me. | ⇐ du blätterst im Durchschlag der Rechnung zurück, Blatt um Blatt wird das Papier blauer | N |
 | 7.17 | 21:29.1 | 1.7 | E | Claude had said it early on. | Eine Zeile ganz unten auf der ersten Seite leuchtet | B |
 | 7.18 | 21:30.8 | 6.5 | E | The biggest risk is politics, because the new taxes "must pass before most people see why they need them." | Zitat Wort für Wort, mit dem Durchschlag unterlegt: “must pass before most people see why they need them” · CLAUDE | B* |
-| 7.19 | 21:37.3 | 1.6 | E | Gemini puts it shorter. | ⇐ der zweite Durchschlag, viel kürzer | N |
+| 7.19 | 21:37.3 | 1.6 | E | Gemini puts it shorter. | ⇐ Eine Riesenschere kürzt ein langes Blatt, Gemini daneben, Claude schaut zu | N |
 | 7.20 | 21:38.9 | 2.6 | E | "Very unlikely before a shock." | “Very unlikely before a shock.” · GEMINI | B* |
 | 7.21 | 21:41.5 | 1.1 | E | Before. | ⇐ aus beiden Zetteln heben sich die gleichen Buchstaben: BEFORE | N* |
-| 7.22 | 21:42.6 | 2.2 | E | They both say before. | Sie legen sich übereinander, passgenau | B |
+| 7.22 | 21:42.6 | 2.2 | E | They both say before. | Claude schiebt den Umriss desselben Worts passgenau über BEFORE, Gemini steht daneben | B |
 | 7.23 | 21:44.8 | 3.9 | E | By twenty thirty, most people will probably still have their jobs. | ⇐ das Wort ist eine Uferpromenade: links BEFORE, trocken, Leute mit Aktentaschen; rechts am Horizont eine Wolkenwand | N |
-| 7.24 | 21:48.7 | 3.9 | E | They'd be voting for a new tax, against something they've only heard about. | Am Kiosk der Promenade verkauft jemand Deiche, keiner bleibt stehen; Schild NEW TAX | B* |
+| 7.24 | 21:48.7 | 3.9 | E | They'd be voting for a new tax, against something they've only heard about. | Astra steht im Kiosk NEW TAX mit Sandsäcken, keiner bleibt stehen | B* |
 | 7.25 | 21:52.6 | 4.8 | S | And I know what they'll say, because I said it myself, back when we were making shower doors. | ⇐ du in der Firmenhalle, Duschtüren, das Telefon am Ohr, dein eigenes Spiegelbild in zehn Scheiben sagt dasselbe | N |
 | 7.26 | 21:57.4 | 2.0 | E | Call me when the jobs are gone. | CALL ME WHEN THE JOBS ARE GONE, zehnmal hintereinander im Glas | B* |
-| 7.27 | 21:59.4 | 2.1 | E | So that's what they know about us. | In der letzten Scheibe stehen die drei Lichter und haben zugehört | B |
+| 7.27 | 21:59.4 | 2.1 | E | So that's what they know about us. | In der letzten Scheibe der Duschtüren stehen Claude, Astra und Gemini | B |
 | 7.28 | 22:01.5 | 2.0 | E | It has to hurt first. | Die Scheibe bekommt einen Sprung: IT HAS TO HURT FIRST | B* |
-| 7.29 | 22:03.5 | 4.3 | S | But once it does, nobody has a year to sit down and work something out. | ⇐ der Sprung ist ein Blitz über der Promenade, alle rennen in den leeren Saal | N |
+| 7.29 | 22:03.5 | 4.3 | S | But once it does, nobody has a year to sit down and work something out. | ⇐ Promenade im Sturm, BEFORE im Wasser, alle laufen an einem leeren Konferenztisch vorbei, vom Block A YEAR fliegen Blätter | N |
 | 7.30 | 22:07.8 | 1.5 | S | You take what's there. | Hände greifen in ein Regal, sie nehmen, was dasteht: eine Taschenlampe, eine Dose, irgendein Blatt | B* |
 | 7.31 | 22:09.3 | 3.3 | E | Claude had a line about that, and I'd read right past it. | ⇐ das Blatt trägt eine überlesene Zeile | N |
 | 7.32 | 22:12.7 | 3.3 | E | "In a crisis, ready plans pass fast." | “In a crisis, ready plans pass fast.” · CLAUDE | B* |
@@ -476,11 +476,11 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 7.34 | 22:17.4 | 2.8 | E | That's what I'd been missing in all that talk about checks. | ⇐ das Schecks-Band aus dem Hook, es steht noch immer | N |
 | 7.35 | 22:20.2 | 2.1 | E | No amount, and no math. | $ ______ und ein leeres Rechenfeld | B |
 | 7.36 | 22:22.4 | 4.9 | E | Well, now I have one with both, and two ugly holes that have already been fixed. | ⇐ das ZWEITE HAUPTBILD fertig: das Klemmbrett voll, OUT = IN, Ölfinger, zwei Flicken aus Klebeband über den zwei Löchern (THE DAY THE JOBS GO, THE GRANDPARENTS) | N* |
-| 7.37 | 22:27.2 | 2.8 | E | It comes from machines, so please, pick it apart. | Du legst einen blauen Stift dazu und schiebst es dem Zuschauer hin | B |
+| 7.37 | 22:27.2 | 2.8 | E | It comes from machines, so please, pick it apart. | Die drei KIs schieben die Rechnung über den Tischrand herüber, ein blauer Stift fällt daneben | B |
 | 7.38 | 22:30.1 | 3.5 | E | I think every country is going to need one, sooner or later. | ⇐ das Klemmbrett von weit oben: ein Punkt auf der Erdkugel, in jedem Land liegt ein leeres | N |
 | 7.39 | 22:33.6 | 5.4 | E | Claude would begin small, with a million people, in the places the machines reach first. | ⇐ Landkarte der USA als Werkbank: ein kleines Stück goldener Boden, 1 MILLION PEOPLE, dort, wo die Cyan-Lichter zuerst angehen | N |
 | 7.40 | 22:38.9 | 3.9 | S | The people we elect could start on that now, while it doesn't hurt yet. | Leute in Mänteln tragen die nächste Diele heran, die Sonne scheint noch | B |
-| 7.41 | 22:42.8 | 2.2 | E | Claude even wrote them the short version. | ⇐ auf der Diele steht mit Bleistift die kurze Fassung | N |
+| 7.41 | 22:42.8 | 2.2 | E | Claude even wrote them the short version. | ⇐ Claude sitzt auf der Diele, ein Bleistift schreibt Zeilen darauf | N |
 | 7.42 | 22:45.0 | 6.7 | W | "Pay everyone first and settle up later, so the money is already there on the day the job is gone." | LEITBILD: Das Zitat steht in Riesenschrift auf dem goldenen Boden wie das Plakat in Genf, von oben, Wort für Wort · CLAUDE; auf „already there“ tritt jemand aus einer Glastür darauf | N* |
 
 ## S · What do you really, really want?
