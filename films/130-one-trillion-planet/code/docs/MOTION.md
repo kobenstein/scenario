@@ -48,7 +48,7 @@ Nachtblau und Indigo = Welt und Wasser · Amber und Gold = Hitze am Menschen, Li
 
 **Mäntel, eine Farbe je Person für den ganzen Film:** Gelb = „du“, auch als Arbeiter am Kohlekraftwerk. Orange = Dot Gilliam (der Mann aus Weirton, ohne Gesicht). Pflaume = die Skeptikerfigur, seit „PLAYED BY US“ sichtbar ein Kostüm; am Schluss von Akt 6 hält sie dir den Mantel hin. Der Teenager im Schluss: helles Schlafshirt in Creme. Alle anderen dunkel (Indigo, Schiefer, Petrol).
 
-**Die drei Maschinen**, immer Cyan-Scheiben, am Bau unterscheidbar und immer mit Namen: CLAUDE = ein dicker Ring. GEMINI = zwei verschränkte Ringe. GPT ASTRA = eine Scheibe mit einem Punkt auf einer Umlaufbahn. Ein gemeinsames Bauteil in `lib/zeichen.mjs`, keine Logos.
+**Die drei KIs** sind Männchen mit ihrem Logo als Kopf (Lino, 30.12.): Claude orange, Gemini blau, GPT ASTRA weiß mit dem ChatGPT-Knoten. `ki(…)` in `lib/zeichen.mjs` zeichnet die ganze Figur, `maschine(…)` nur den Kopf für kleine Plätze. Beide kommen aus `bausatz/ai-figures.mjs`. Sie reden, zeigen, streiten; Cyan bleibt das Licht der Maschinen in Technik und Plänen.
 
 ## Feste Zeichen, gemeinsame Bauteile
 `lib/zeichen.mjs` (baut der Hook-Agent, alle anderen benutzen es): die drei Maschinen, der goldene Topf mit Füllstand, der Messinghahn mit Handrad, die Wand mit zehn Hähnen, der Vorhang. `lib/wanne.mjs` (baut der Agent von Station 1): die Wanne ganz, im Schnitt und der Fliesenrand. `lib/plan.mjs` (Station B): die vier Zeichen in Tinte auf dem Handrücken. `lib/brief.mjs` (Station D): Brief und Handschuhfach.
@@ -242,4 +242,4 @@ Geprüft gegen `films/MOTIVE.md` am 30.12.2026. Knapp daneben liegen: #113 Backb
 
 ## Tabu im ganzen Film (Lino 30.12.2026)
 Kein Küchentisch, Esstisch, Kaffee, Tee, Zettel am Kühlschrank, Großeltern, auch nicht im Bild. Ausnahme: der Kühlschrank in Akt 7, dort geht es wirklich um Kühlschränke.
-Die drei KIs müssen als Claude, Gemini und ChatGPT erkennbar sein. Wie sie aussehen (gezeichnete Logos oder Figuren), entscheidet Lino nach der Probe aus #129. Bis dahin werden nur Szenen ohne die KIs gebaut.
+Die drei KIs müssen als Claude, Gemini und ChatGPT erkennbar sein.
