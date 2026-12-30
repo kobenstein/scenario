@@ -103,3 +103,28 @@ agi, agi and jobs, agi explained, agi meaning, ai explained, artificial general 
 ### Einordnung
 - §15.3, 24 Stunden: nichts zu tun. Getauscht wird nur unter 2.000 Aufrufen und unter 6 % Klickrate zugleich
 - §8.10: Der Thumbnail-Test läuft bis etwa 10.1.2027. Bis dahin Titel und Thumbnail nicht anfassen
+
+## Studio-Werte vom 30.12.2026 (13:22 Wien, seit der Veröffentlichung, nur abgelesen)
+| | #118 | #123 am selben Tag |
+|---|---|---|
+| Aufrufe | 6.820 (420 mehr als üblich) | 5.960 (üblicher Bereich) |
+| Impressionen | 37.541 | 30.771 |
+| **Klickrate** | **4,9 %** | 4,2 % |
+| Wiedergabedauer im Schnitt | 6:48 = 40 % (2:13 über üblich) | 6:34 = 33 % (1:49 über üblich) |
+| Wiedergabezeit | 366,3 Stunden (176,3 über üblich) | 270,0 Stunden (üblicher Bereich) |
+| Nach 30 Sekunden noch dabei | 72,2 % | 66,5 % |
+| Neue Abos | 5 | 9 |
+
+366,3 Stunden geteilt durch 6:48 sind rund 3.230 Aufrufe. Studio rechnet den Schnitt also nicht über alle 6.820 Aufrufe.
+
+### Thumbnail-Test beendet
+Er lief nur vom 27.12. 17:00 bis 28.12. 01:47. Studio: „Wir haben einen Gewinner!“ Anteile an der Wiedergabezeit:
+- A „WHAT AGI REALLY MEANS“: 27,7 %
+- **B „HOW CLOSE IS AGI?“: 43,2 %, Gewinner, seitdem für alle sichtbar**
+- C „CAN AI DO YOUR JOB?“: 29,1 %
+
+Diese Anteile sind die Sicherung: Startet Studio für diesen Film einen neuen Test, löscht es den alten samt Bericht (gesehen bei #89 am 25.12.).
+
+### Einordnung
+- Der Film hält die Zuschauer länger als üblich, die Schwachstelle ist der Klick. Auch die Filme davor lagen unter 6 %: #113 5,4 % (nach 24 Stunden), #89 4,7 % (25.12.), #123 4,2 %
+- §15.3: kein Tausch von selbst, der Film hat über 2.000 Aufrufe. §8.10: Unter 6 % gehört ein neuer Titel oder Bildtext her, und der Test sperrt ihn nicht mehr. Der Vorschlag liegt seit 30.12. bei Jakob, ohne sein Okay ändert sich nichts
