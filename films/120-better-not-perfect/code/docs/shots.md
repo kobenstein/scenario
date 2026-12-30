@@ -45,7 +45,7 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | H.26 | 1:16.0 | 5.3 | E | Complete happiness was on offer, too, and fewer than one in ten asked for it. | ⇐ die Banane ist ein Klecks Honiggold. Zehn hohe Gläser nebeneinander, darauf COMPLETE HAPPINESS. Goldener Saft steigt in allen. Neun hören vor dem Rand auf, nur eines läuft voll bis obenhin | N |
 | H.27 | 1:21.3 | 2.0 | E | The study can't tell you why. | die Gläser drehen sich um. Auf der Rückseite, wo WHY steht, ist das Etikett leer | B |
 | H.28 | 1:23.3 | 3.3 | E | But it looks a lot like people saving room for something. | dieselben Gläser: der leere Rest oben in den neun leuchtet auf. Zusammen ist er ein heller Streifen quer durchs Bild, und in dem Streifen ist Platz für einen Himmel | B* |
-| H.29 | 1:26.6 | 5.3 | W | So if a superintelligence could hand you a perfect world, would you take it? | ⇐ der helle Streifen ist das Licht unter der offenen Haustür. Du auf der Schwelle, von hinten, einen Schuh an. Draußen liegt auf der Fußmatte eine Perle, höher als das Haus, in ihr spiegelt sich deine Straße ohne Fehler. „would you take it?“ dein Spiegelbild streckt schon die Hand aus, du nicht | N* |
+| H.29 | 1:26.6 | 5.3 | W | So if a superintelligence could hand you a perfect world, would you take it? | ⇐ der helle Streifen biegt sich zum Lichtring der Sprechanlage. Ihre Mitte öffnet sich, eine riesige blaue Maschinenhand gleitet heraus und reicht dir die Perle mit deiner Straße ohne Fehler. „would you take it?“ du hebst die Handfläche dagegen (Motiv von Thumbnail C) | N* |
 
 ## 1 · DER ZAUN: zwei Enden, Utopia als Insel mit Reiseerlaubnis; bisher konnte niemand das Paradies betreiben; MID-ROLL 1
 
