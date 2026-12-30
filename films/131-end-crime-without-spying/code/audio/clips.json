@@ -1,0 +1,284 @@
+{
+ "_comment": "Film 131 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent (cues spread over the estimated length). cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "speaker": "Garrett Langley",
+   "role": "CEO, license plate camera company",
+   "source": "a16z, December 17, 2025",
+   "url": "",
+   "src_start": null,
+   "src_end": null,
+   "lower_third": "GARRETT LANGLEY · CEO, license plate camera company",
+   "file": "L2_langley.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 14.85,
+   "slot_start": 98.7,
+   "slot_end": 113.55,
+   "sec": "1",
+   "transcript": "Sitting at a comfortable desk, like we are here, a real-time crime center operator clicks a button that says launch drone. The drone is at the mall in about 40 seconds. From about a half mile away, we can zoom in, find that the individual has a tattoo.",
+   "in": 98.7,
+   "out": 113.55,
+   "ampel": "gelb",
+   "einordnung": "The head of America's biggest license plate camera company expects cameras and drones to end almost all crime in under ten years.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.21,
+     "Sitting at a comfortable desk,"
+    ],
+    [
+     1.38,
+     "like we are here,"
+    ],
+    [
+     2.36,
+     "a real-time crime center operator"
+    ],
+    [
+     3.74,
+     "clicks a button that says"
+    ],
+    [
+     4.58,
+     "launch drone."
+    ],
+    [
+     6.15,
+     "The drone is at the mall"
+    ],
+    [
+     6.97,
+     "in about 40 seconds."
+    ],
+    [
+     8.76,
+     "From about a half mile away,"
+    ],
+    [
+     9.88,
+     "we can zoom in, find that"
+    ],
+    [
+     12.62,
+     "the individual has a tattoo."
+    ]
+   ],
+   "cue_end": 14.93
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "speaker": "Keith Ellison",
+   "role": "Attorney General of Minnesota",
+   "source": "Office of the Minnesota Attorney General, December 22, 2025",
+   "url": "",
+   "src_start": null,
+   "src_end": null,
+   "lower_third": "KEITH ELLISON · Attorney General of Minnesota",
+   "file": "E1_ellison.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 8.85,
+   "slot_start": 229.79,
+   "slot_end": 238.64,
+   "sec": "2",
+   "transcript": "They did put them in there in Canada and in Mexico and in Europe. So they sold them in the United States because they could get away with it.",
+   "in": 229.79,
+   "out": 238.64,
+   "ampel": "gruen",
+   "einordnung": "Minnesota's attorney general had a simple explanation for that.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "They did put them in there"
+    ],
+    [
+     1.12,
+     "in Canada and in Mexico"
+    ],
+    [
+     3.14,
+     "and in Europe."
+    ],
+    [
+     4.53,
+     "So they sold them"
+    ],
+    [
+     5.24,
+     "in the United States because"
+    ],
+    [
+     7.38,
+     "they could get away with it."
+    ]
+   ],
+   "cue_end": 8.9
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "speaker": "Michael Harrison",
+   "role": "then Police Commissioner, Baltimore",
+   "source": "CharmTV Baltimore, December 6, 2022",
+   "url": "",
+   "src_start": null,
+   "src_end": null,
+   "lower_third": "MICHAEL HARRISON · then Police Commissioner, Baltimore",
+   "file": "B1_harrison.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 4.46,
+   "slot_start": 373.24,
+   "slot_end": 377.7,
+   "sec": "3",
+   "transcript": "Accepting help is not a requirement, but stopping violence is.",
+   "in": 373.24,
+   "out": 377.7,
+   "ampel": "gruen",
+   "einordnung": "Baltimore's former police commissioner put it in one sentence.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.03,
+     "Accepting help is not"
+    ],
+    [
+     1.32,
+     "a requirement,"
+    ],
+    [
+     2.55,
+     "but stopping violence is."
+    ]
+   ],
+   "cue_end": 4.65
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "speaker": "Rebecca Campbell",
+   "role": "Michigan State University",
+   "source": "National Institute of Justice, July 25, 2014",
+   "url": "",
+   "src_start": null,
+   "src_end": null,
+   "lower_third": "DR. REBECCA CAMPBELL · Michigan State University",
+   "file": "N2_nij.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 13.88,
+   "slot_start": 708.53,
+   "slot_end": 722.41,
+   "sec": "6",
+   "transcript": "What we found was that over the period of time that these kits were accumulating, Detroit had, on average, one. One victim advocate. Not one agency. One advocate trying to serve this entire city.",
+   "in": 708.53,
+   "out": 722.41,
+   "ampel": "gruen",
+   "einordnung": "A researcher went in to find out why.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "What we found was that over the"
+    ],
+    [
+     1.46,
+     "period of time that these kits"
+    ],
+    [
+     2.71,
+     "were accumulating,"
+    ],
+    [
+     4.07,
+     "Detroit had, on average, one."
+    ],
+    [
+     7.47,
+     "One victim advocate."
+    ],
+    [
+     9.41,
+     "Not one agency."
+    ],
+    [
+     10.73,
+     "One advocate trying to serve"
+    ],
+    [
+     12.4,
+     "this entire city."
+    ]
+   ],
+   "cue_end": 13.72
+  },
+  {
+   "id": "C5",
+   "kind": "clip",
+   "speaker": "David Sargent",
+   "role": "Maryland Network Against Domestic Violence",
+   "source": "New Thinking podcast, Center for Justice Innovation, May 18, 2011",
+   "url": "",
+   "src_start": null,
+   "src_end": null,
+   "lower_third": "DAVID SARGENT · Maryland Network Against Domestic Violence",
+   "file": "D1_sargent.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 6.85,
+   "slot_start": 880.76,
+   "slot_end": 887.61,
+   "sec": "7",
+   "transcript": "The officer tells the victim that she's in danger, that in situations like this people have been killed.",
+   "in": 880.76,
+   "out": 887.61,
+   "ampel": "gruen",
+   "einordnung": "Here is what happens next, from a man who has taught it to thousands of officers.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.07,
+     "The officer tells the victim"
+    ],
+    [
+     2.14,
+     "that she's in danger,"
+    ],
+    [
+     4.06,
+     "that in situations like this"
+    ],
+    [
+     5.36,
+     "people have been killed."
+    ]
+   ],
+   "cue_end": 7.04
+  }
+ ]
+}

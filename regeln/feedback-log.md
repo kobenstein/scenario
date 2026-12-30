@@ -141,3 +141,9 @@ Jakobs Skript- und Hörfassungs-Feedback kommt ab jetzt wieder hierher: Datum ·
   → Ein gemeinsamer Logo-Satz für alle vier Filme. Er entsteht bei #129 in Konto B und kommt auf main. #131 und #132 verwenden genau diesen Satz und zeichnen keinen eigenen.
 - Lino, kurz danach: „oder alle 3 als männchen? die gegeneinander argumentiern usw?“
   → **Offen:** Reine Logos oder Männchen mit Logo als Kopf entscheidet Lino nach einer Probe aus #129. Szenen mit den KIs erst zeichnen, wenn der gemeinsame Satz auf main liegt. Alles andere kann vorher laufen.
+
+## 2026-12-30 · #131 I Asked 3 AIs to End Crime Without Spying (Jakob)
+- Zur wahren Familiengeschichte im Skript: „die frau mit dem baseballschläger haben wir die rechte über sie zu erzähllen“, danach „ok vl können wir das anonymisieren?“ und auf der Karte „Milder erzählen“ · Regel: Eine Privatperson, der oder deren Angehörigen etwas Schlimmes vorgeworfen wird oder zugestoßen ist, bleibt anonym (kein Name, Ort, Alter, kein auffälliges Detail), auch in Quellenliste und Beschreibung. Gewalt in einem Satz andeuten, nie ausmalen. Das Stimmprogramm lehnt ausgemalte Gewalt außerdem ab.
+- Zu den Thumbnails: „wärs auch cool wenn ich bei 1-2 thumbnails klar mach das es der test war zwischen den modellen“ · Regel: Testet ein Film mehrere KIs gegeneinander, zeigen das ein bis zwei der drei Thumbnails (Logos oder „3 AIs“), nicht alle drei.
+- „jetzt nur statt der kamera das 3te symbol bei einem“, dann „die kamera ohne die logos sonst passt alles“ · Regel: A, B und C haben drei verschiedene Motive. Eine Textvariante auf demselben Bild zählt nicht als eigenes Thumbnail.
+- „can ai end crime is super - safe without ai watching is etwas wage“ · Regel: Der Bildtext nennt das große Ergebnis in Alltagsworten (END CRIME), nicht die Nebenbedingung. Gut angekommen: „HOW AI WOULD END CRIME“, „I ASKED AI TO END CRIME“, „3 AIs PLAN TO END CRIME“.
