@@ -1,6 +1,6 @@
 // The cat and the dog. Standing, running and jumping they hang on one rig (spine, legs with joints, tail, head), sitting and sleeping they are drawn as one shape.
 // Units: 1000 = height of the animal when it sits up straight, so every pose of one animal has the same size. Ground at y = 0, up = negative, facing right.
-import { blob, clamp, form, limb, mix, mixHex, orb, P, rgba, s2, scaled, sh } from '../../../../bausatz/index.mjs';
+import { blob, clamp, form, limb, mix, mixHex, orb, P, s2, scaled, sh } from '../../../../bausatz/index.mjs';
 
 export const CAT = { dark: '#0f1540', base: '#2d3678', lit: '#7f88c8', bib: '#e4e2f1', bibDark: '#8a8bbd', eye: P.g1 };
 export const DOG = { dark: '#85749a', base: '#e6dccb', lit: '#fffaea', bibDark: '#8d7fa0', patch: '#8a5636', patchDark: '#4b2c28', eye: '#15163a' };

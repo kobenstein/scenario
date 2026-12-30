@@ -11,4 +11,14 @@
 Frühere Schritte (KI-Runden mit Claude, Faktenrecherche, Texter bis v6, Kritik 1 und 2) sind nicht einzeln erfasst.
 
 ## fal-Kosten
-1,84 Dollar, nur für die Befragung von Astra und Gemini ([kosten.json](code/docs/kosten.json)). Claude lief über das Abo. Die Grenze von 20 Euro galt nur für diese Befragung (Lino, 30.12.), nicht für Stimme, Bild und Musik.
+1,84 Dollar, nur für die Befragung von Astra und Gemini ([kosten.json](code/docs/kosten.json)). Claude lief über das Abo. Die Befragung ist abgeschlossen.
+
+**Konto A, 30.12.:**
+
+| Posten | Menge | Dollar |
+|---|---|---|
+| Thumbnails (openai/gpt-image-2.5/sunburst/edit) | 14 Bilder | rund 1,05 |
+| Stimme (elevenlabs/tts/eleven-v4) | 42 Aufnahmen, 16.904 Zeichen | rund 1,65 |
+| Stimme, neu gesprochen | 7 Aufnahmen | rund 0,30 |
+
+Dazu 20 vidIQ-Credits für vier Mitschriften.

@@ -1,0 +1,470 @@
+[
+ {
+  "id": "t00",
+  "sec": "H",
+  "text": "[calm, conversational] [American accent] Text me when you get home.\n\nYou've sent that to someone, and you know why. About one in three Americans is afraid to walk alone near home at night.\n\nSo I took that fear to three artificial intelligences, as powerful as they come. I gave them a city, unlimited money and one job. End crime. One of them came back with a list, and on it were four words. “Deploy total public surveillance.”\n\nIt would make that message unnecessary. You'd know they were safe before they could type a word. It would only have to follow them. And you. Every night, for the rest of your life.",
+  "align": "Text me when you get home.\n\nYou've sent that to someone, and you know why. About one in three Americans is afraid to walk alone near home at night.\n\nSo I took that fear to three artificial intelligences, as powerful as they come. I gave them a city, unlimited money and one job. End crime. One of them came back with a list, and on it were four words. “Deploy total public surveillance.”\n\nIt would make that message unnecessary. You'd know they were safe before they could type a word. It would only have to follow them. And you. Every night, for the rest of your life.",
+  "script": "Text me when you get home.\n\nYou've sent that to someone, and you know why. About one in three Americans is afraid to walk alone near home at night.\n\nSo I took that fear to three artificial intelligences, as powerful as they come. I gave them a city, unlimited money and one job. End crime. One of them came back with a list, and on it were four words. “Deploy total public surveillance.”\n\nIt would make that message unnecessary. You'd know they were safe before they could type a word. It would only have to follow them. And you. Every night, for the rest of your life.",
+  "chars": 569,
+  "seed": 4301
+ },
+ {
+  "id": "t01",
+  "sec": "H",
+  "text": "[calm, conversational] [American accent] So I asked again. This time they got all of America, ten years, and one rule. Innocent people may not be watched, tracked, scored or listened to.\n\nIf they fail, each of us has to choose, safe or free. Do I have to be watched to be safe?",
+  "align": "So I asked again. This time they got all of America, ten years, and one rule. Innocent people may not be watched, tracked, scored or listened to.\n\nIf they fail, each of us has to choose, safe or free. Do I have to be watched to be safe?",
+  "script": "So I asked again. This time they got all of America, ten years, and one rule. Innocent people may not be watched, tracked, scored or listened to.\n\nIf they fail, each of us has to choose, safe or free. Do I have to be watched to be safe?",
+  "chars": 236,
+  "seed": 5117
+ },
+ {
+  "id": "t02",
+  "sec": "1",
+  "text": "[calm, conversational] [American accent] The four words were Gemini's. It wanted license plate readers, artificial intelligence, and drones that respond when something happens. Astra, which comes from the company behind ChatGPT, was more careful. It asked for public cameras in the places with the most crime. The third one, Claude, refused to track everyone. It wrote: “whoever ran that system could commit crimes nobody could stop.”\n\nI do understand Gemini, though. If someone I loved didn't come home tonight, I would want every camera in the city. I wouldn't spend one second thinking about the strangers in the footage.",
+  "align": "The four words were Gemini's. It wanted license plate readers, artificial intelligence, and drones that respond when something happens. Astra, which comes from the company behind ChatGPT, was more careful. It asked for public cameras in the places with the most crime. The third one, Claude, refused to track everyone. It wrote: “whoever ran that system could commit crimes nobody could stop.”\n\nI do understand Gemini, though. If someone I loved didn't come home tonight, I would want every camera in the city. I wouldn't spend one second thinking about the strangers in the footage.",
+  "script": "The four words were Gemini's. It wanted license plate readers, artificial intelligence, and drones that respond when something happens. Astra, which comes from the company behind ChatGPT, was more careful. It asked for public cameras in the places with the most crime. The third one, Claude, refused to track everyone. It wrote: “whoever ran that system could commit crimes nobody could stop.”\n\nI do understand Gemini, though. If someone I loved didn't come home tonight, I would want every camera in the city. I wouldn't spend one second thinking about the strangers in the footage.",
+  "chars": 583,
+  "seed": 4301
+ },
+ {
+  "id": "t03",
+  "sec": "1",
+  "text": "[calm, conversational] [American accent] And this is being built already. The head of America's biggest license plate camera company expects cameras and drones to end almost all crime in under ten years.",
+  "align": "And this is being built already. The head of America's biggest license plate camera company expects cameras and drones to end almost all crime in under ten years.",
+  "script": "And this is being built already. The head of America's biggest license plate camera company expects cameras and drones to end almost all crime in under ten years.",
+  "chars": 162,
+  "seed": 4301,
+  "lead": "C1"
+ },
+ {
+  "id": "C1",
+  "sec": "1",
+  "slot": true,
+  "speaker": "Garrett Langley",
+  "role": "CEO, license plate camera company",
+  "source": "a16z, December 17, 2025",
+  "tc_note": "",
+  "lower_third": "GARRETT LANGLEY · CEO, license plate camera company",
+  "lt_name": "GARRETT LANGLEY",
+  "lt_sub": null,
+  "url": "",
+  "wording": "Sitting at a comfortable desk, like we are here, a real-time crime center operator clicks a button that says launch drone. The drone is at the mall in about 40 seconds. From about a half mile away, we can zoom in, find that the individual has a tattoo.",
+  "est_dur": 14.85
+ },
+ {
+  "id": "t04",
+  "sec": "1",
+  "text": "[calm, conversational] [American accent] The promise is that we get all that and keep our liberties too.\n\nBut in February of twenty twenty-six, a camera in Sherwood, Arkansas, read a license plate and mixed up a single letter, an X and a Y. So the police stopped the wrong car. They pulled a couple out at gunpoint. Their baby was in there with them, six weeks old. The officers had trusted the machine. In their place, I might have trusted it too.",
+  "align": "The promise is that we get all that and keep our liberties too.\n\nBut in February of twenty twenty-six, a camera in Sherwood, Arkansas, read a license plate and mixed up a single letter, an X and a Y. So the police stopped the wrong car. They pulled a couple out at gunpoint. Their baby was in there with them, six weeks old. The officers had trusted the machine. In their place, I might have trusted it too.",
+  "script": "The promise is that we get all that and keep our liberties too.\n\nBut in February of twenty twenty-six, a camera in Sherwood, Arkansas, read a license plate and mixed up a single letter, an X and a Y. So the police stopped the wrong car. They pulled a couple out at gunpoint. Their baby was in there with them, six weeks old. The officers had trusted the machine. In their place, I might have trusted it too.",
+  "chars": 407,
+  "seed": 4301
+ },
+ {
+  "id": "t05",
+  "sec": "1",
+  "text": "[calm, conversational] [American accent] Say the camera never made a mistake. What would it give us? In parking garages, cameras do help. Against violence, a review of dozens of studies found no clear effect. The camera can show you afterward who did it, but by then it has happened.\n\nAnd when a system can see everyone, somebody gets to run it. Before long, there may be a machine smarter than any human being, and it could look through all of those cameras at once. Today you might trust the person in charge of that. You don't get to pick who it is in twenty years.",
+  "align": "Say the camera never made a mistake. What would it give us? In parking garages, cameras do help. Against violence, a review of dozens of studies found no clear effect. The camera can show you afterward who did it, but by then it has happened.\n\nAnd when a system can see everyone, somebody gets to run it. Before long, there may be a machine smarter than any human being, and it could look through all of those cameras at once. Today you might trust the person in charge of that. You don't get to pick who it is in twenty years.",
+  "script": "Say the camera never made a mistake. What would it give us? In parking garages, cameras do help. Against violence, a review of dozens of studies found no clear effect. The camera can show you afterward who did it, but by then it has happened.\n\nAnd when a system can see everyone, somebody gets to run it. Before long, there may be a machine smarter than any human being, and it could look through all of those cameras at once. Today you might trust the person in charge of that. You don't get to pick who it is in twenty years.",
+  "chars": 527,
+  "seed": 4301
+ },
+ {
+  "id": "t06",
+  "sec": "1",
+  "text": "[calm, conversational] [American accent] That's where the rule came from. I had asked for the end of crime and taken away the one tool everybody reaches for. What is left for a machine that isn't allowed to look at you?",
+  "align": "That's where the rule came from. I had asked for the end of crime and taken away the one tool everybody reaches for. What is left for a machine that isn't allowed to look at you?",
+  "script": "That's where the rule came from. I had asked for the end of crime and taken away the one tool everybody reaches for. What is left for a machine that isn't allowed to look at you?",
+  "chars": 178,
+  "seed": 4301,
+  "midroll": true
+ },
+ {
+  "id": "t07",
+  "sec": "2",
+  "text": "[calm, conversational] [American accent] Claude's answer was to leave people alone and start with the things they steal. Nobody can say who the next car thief will be. But we often know which cars are easy to steal.\n\nIt called the plan “fix it or pay.” Say your product makes a crime easy, and there is a fix that is proven to work. Then you install the fix, or you pay the victim. And watching your customers doesn't count as a fix.",
+  "align": "Claude's answer was to leave people alone and start with the things they steal. Nobody can say who the next car thief will be. But we often know which cars are easy to steal.\n\nIt called the plan “fix it or pay.” Say your product makes a crime easy, and there is a fix that is proven to work. Then you install the fix, or you pay the victim. And watching your customers doesn't count as a fix.",
+  "script": "Claude's answer was to leave people alone and start with the things they steal. Nobody can say who the next car thief will be. But we often know which cars are easy to steal.\n\nIt called the plan “fix it or pay.” Say your product makes a crime easy, and there is a fix that is proven to work. Then you install the fix, or you pay the victim. And watching your customers doesn't count as a fix.",
+  "chars": 392,
+  "seed": 4301
+ },
+ {
+  "id": "t08",
+  "sec": "2",
+  "text": "[calm, conversational] [American accent] Nobody has tried the whole plan, but one case shows what it's for. Some Kias and Hyundais were sold without a cheap anti-theft chip. Then videos went around that showed how to start them, and theft claims rose more than tenfold. You could do everything right and come back to an empty parking spot, because of a missing part you had never heard of. Minnesota's attorney general had a simple explanation for that.",
+  "align": "Nobody has tried the whole plan, but one case shows what it's for. Some Kias and Hyundais were sold without a cheap anti-theft chip. Then videos went around that showed how to start them, and theft claims rose more than tenfold. You could do everything right and come back to an empty parking spot, because of a missing part you had never heard of. Minnesota's attorney general had a simple explanation for that.",
+  "script": "Nobody has tried the whole plan, but one case shows what it's for. Some Kias and Hyundais were sold without a cheap anti-theft chip. Then videos went around that showed how to start them, and theft claims rose more than tenfold. You could do everything right and come back to an empty parking spot, because of a missing part you had never heard of. Minnesota's attorney general had a simple explanation for that.",
+  "chars": 412,
+  "seed": 4301,
+  "lead": "C2"
+ },
+ {
+  "id": "C2",
+  "sec": "2",
+  "slot": true,
+  "speaker": "Keith Ellison",
+  "role": "Attorney General of Minnesota",
+  "source": "Office of the Minnesota Attorney General, December 22, 2025",
+  "tc_note": "0:37 bis 0:46 im Video. Bild: Ausschnitt oben, damit die eingebrannten Untertitel wegfallen.",
+  "lower_third": "KEITH ELLISON · Attorney General of Minnesota",
+  "lt_name": "KEITH ELLISON",
+  "lt_sub": null,
+  "url": "",
+  "wording": "They did put them in there in Canada and in Mexico and in Europe. So they sold them in the United States because they could get away with it.",
+  "est_dur": 8.85
+ },
+ {
+  "id": "t09",
+  "sec": "2",
+  "text": "[calm, conversational] [American accent] When a free fix came, the numbers dropped sharply. If the company had to pay for every stolen car, my guess is that the chip would have been in there from the start.\n\nCould that work for more than a car? A dark street can be fixed too, by the city. New York drew lots for new light towers, and where they stood, serious crime outdoors at night went down.\n\nBut then the thief just walks to the next street, I thought. Across about a hundred studies, that mostly isn't what happened. The streets nearby got safer at least as often as they got worse.",
+  "align": "When a free fix came, the numbers dropped sharply. If the company had to pay for every stolen car, my guess is that the chip would have been in there from the start.\n\nCould that work for more than a car? A dark street can be fixed too, by the city. New York drew lots for new light towers, and where they stood, serious crime outdoors at night went down.\n\nBut then the thief just walks to the next street, I thought. Across about a hundred studies, that mostly isn't what happened. The streets nearby got safer at least as often as they got worse.",
+  "script": "When a free fix came, the numbers dropped sharply. If the company had to pay for every stolen car, my guess is that the chip would have been in there from the start.\n\nCould that work for more than a car? A dark street can be fixed too, by the city. New York drew lots for new light towers, and where they stood, serious crime outdoors at night went down.\n\nBut then the thief just walks to the next street, I thought. Across about a hundred studies, that mostly isn't what happened. The streets nearby got safer at least as often as they got worse.",
+  "chars": 547,
+  "seed": 4301
+ },
+ {
+  "id": "t10",
+  "sec": "2",
+  "text": "[calm, conversational] [American accent] And if the thief never sets foot on a street? A man calls and says he's from your bank. Someone is in your account. Move your savings now, before they're gone. He makes his living in those few minutes when you're too frightened to stop and think.\n\nAstra's plan, still only an idea, is to make him wait. Whatever leaves your savings is held for one day, and until then you can cancel. He can keep you scared for an hour, maybe. He can't keep it up until tomorrow. By then you've called the bank yourself, and nobody there has ever heard of him. You cancel. And the bank didn't have to know or remember anything about you.",
+  "align": "And if the thief never sets foot on a street? A man calls and says he's from your bank. Someone is in your account. Move your savings now, before they're gone. He makes his living in those few minutes when you're too frightened to stop and think.\n\nAstra's plan, still only an idea, is to make him wait. Whatever leaves your savings is held for one day, and until then you can cancel. He can keep you scared for an hour, maybe. He can't keep it up until tomorrow. By then you've called the bank yourself, and nobody there has ever heard of him. You cancel. And the bank didn't have to know or remember anything about you.",
+  "script": "And if the thief never sets foot on a street? A man calls and says he's from your bank. Someone is in your account. Move your savings now, before they're gone. He makes his living in those few minutes when you're too frightened to stop and think.\n\nAstra's plan, still only an idea, is to make him wait. Whatever leaves your savings is held for one day, and until then you can cancel. He can keep you scared for an hour, maybe. He can't keep it up until tomorrow. By then you've called the bank yourself, and nobody there has ever heard of him. You cancel. And the bank didn't have to know or remember anything about you.",
+  "chars": 620,
+  "seed": 4301
+ },
+ {
+  "id": "t11",
+  "sec": "2",
+  "text": "[calm, conversational] [American accent] By now I was starting to believe in this. Then I pictured a man with a gun, and none of it was any use. Almost all of it was built for thieves.\n\nWhat do you do about people who shoot?",
+  "align": "By now I was starting to believe in this. Then I pictured a man with a gun, and none of it was any use. Almost all of it was built for thieves.\n\nWhat do you do about people who shoot?",
+  "script": "By now I was starting to believe in this. Then I pictured a man with a gun, and none of it was any use. Almost all of it was built for thieves.\n\nWhat do you do about people who shoot?",
+  "chars": 183,
+  "seed": 4301,
+  "midroll": true
+ },
+ {
+  "id": "t12",
+  "sec": "3",
+  "text": "[calm, conversational] [American accent] I had thought of violence as something a whole neighborhood has. Then I looked at who is actually involved.\n\nIn Oakland, groups with less than one percent of the city's people were involved in most of the killings. Everyone else on those streets is living the way you do. They ask each other to text when they get home, too.",
+  "align": "I had thought of violence as something a whole neighborhood has. Then I looked at who is actually involved.\n\nIn Oakland, groups with less than one percent of the city's people were involved in most of the killings. Everyone else on those streets is living the way you do. They ask each other to text when they get home, too.",
+  "script": "I had thought of violence as something a whole neighborhood has. Then I looked at who is actually involved.\n\nIn Oakland, groups with less than one percent of the city's people were involved in most of the killings. Everyone else on those streets is living the way you do. They ask each other to text when they get home, too.",
+  "chars": 324,
+  "seed": 4301
+ },
+ {
+  "id": "t13",
+  "sec": "3",
+  "text": "[calm, conversational] [American accent] If it's that few, you can go and talk to them. That's in Claude's plan, and in west Baltimore they already do it. A detective, a neighbor and someone who can offer real help go out to find one young man. He is the one most at risk of shooting somebody, or of being shot. They tell him to his face. We know. It has to stop. Here is help.\n\nHe may have been waiting for handcuffs, or for a bullet. Instead, three people are standing there because they want him to live. Baltimore's former police commissioner put it in one sentence.",
+  "align": "If it's that few, you can go and talk to them. That's in Claude's plan, and in west Baltimore they already do it. A detective, a neighbor and someone who can offer real help go out to find one young man. He is the one most at risk of shooting somebody, or of being shot. They tell him to his face. We know. It has to stop. Here is help.\n\nHe may have been waiting for handcuffs, or for a bullet. Instead, three people are standing there because they want him to live. Baltimore's former police commissioner put it in one sentence.",
+  "script": "If it's that few, you can go and talk to them. That's in Claude's plan, and in west Baltimore they already do it. A detective, a neighbor and someone who can offer real help go out to find one young man. He is the one most at risk of shooting somebody, or of being shot. They tell him to his face. We know. It has to stop. Here is help.\n\nHe may have been waiting for handcuffs, or for a bullet. Instead, three people are standing there because they want him to live. Baltimore's former police commissioner put it in one sentence.",
+  "chars": 529,
+  "seed": 4301,
+  "lead": "C3"
+ },
+ {
+  "id": "C3",
+  "sec": "3",
+  "slot": true,
+  "speaker": "Michael Harrison",
+  "role": "then Police Commissioner, Baltimore",
+  "source": "CharmTV Baltimore, December 6, 2022",
+  "tc_note": "",
+  "lower_third": "MICHAEL HARRISON · then Police Commissioner, Baltimore",
+  "lt_name": "MICHAEL HARRISON",
+  "lt_sub": null,
+  "url": "",
+  "wording": "Accepting help is not a requirement, but stopping violence is.",
+  "est_dur": 4.46
+ },
+ {
+  "id": "t14",
+  "sec": "3",
+  "text": "[calm, conversational] [American accent] But they did go looking for him, and that is the very edge of my rule. So in the plans, there is a line. You only get that visit if you've been convicted of violence, or if evidence ties you to a real shooting. A hunch isn't enough, and neither is a score from a computer. What settled it for me is that nothing happens behind your back. You hear what they know, and you get to answer.",
+  "align": "But they did go looking for him, and that is the very edge of my rule. So in the plans, there is a line. You only get that visit if you've been convicted of violence, or if evidence ties you to a real shooting. A hunch isn't enough, and neither is a score from a computer. What settled it for me is that nothing happens behind your back. You hear what they know, and you get to answer.",
+  "script": "But they did go looking for him, and that is the very edge of my rule. So in the plans, there is a line. You only get that visit if you've been convicted of violence, or if evidence ties you to a real shooting. A hunch isn't enough, and neither is a score from a computer. What settled it for me is that nothing happens behind your back. You hear what they know, and you get to answer.",
+  "chars": 385,
+  "seed": 4301
+ },
+ {
+  "id": "t15",
+  "sec": "3",
+  "text": "[calm, conversational] [American accent] In west Baltimore, shootings and killings went down. And in twenty twenty-five, the whole city had its fewest murders in almost fifty years. For twenty twenty-six, the whole country looks set for the lowest murder rate the FBI has ever recorded. And still, almost half of all Americans think crime went up.\n\nEven Gemini, which had wanted drones, now wanted to teach teenagers to wait a moment before the first punch.\n\nThen each of the three had to make a list. How much of each kind of crime would be left after ten years?",
+  "align": "In west Baltimore, shootings and killings went down. And in twenty twenty-five, the whole city had its fewest murders in almost fifty years. For twenty twenty-six, the whole country looks set for the lowest murder rate the FBI has ever recorded. And still, almost half of all Americans think crime went up.\n\nEven Gemini, which had wanted drones, now wanted to teach teenagers to wait a moment before the first punch.\n\nThen each of the three had to make a list. How much of each kind of crime would be left after ten years?",
+  "script": "In west Baltimore, shootings and killings went down. And in twenty twenty-five, the whole city had its fewest murders in almost fifty years. For twenty twenty-six, the whole country looks set for the lowest murder rate the FBI has ever recorded. And still, almost half of all Americans think crime went up.\n\nEven Gemini, which had wanted drones, now wanted to teach teenagers to wait a moment before the first punch.\n\nThen each of the three had to make a list. How much of each kind of crime would be left after ten years?",
+  "chars": 522,
+  "seed": 4301,
+  "midroll": true
+ },
+ {
+  "id": "t16",
+  "sec": "4",
+  "text": "[calm, conversational] [American accent] These are only their own guesses. But all three said that, taken together, more than half of today's crime would still be there.",
+  "align": "These are only their own guesses. But all three said that, taken together, more than half of today's crime would still be there.",
+  "script": "These are only their own guesses. But all three said that, taken together, more than half of today's crime would still be there.",
+  "chars": 128,
+  "seed": 4301
+ },
+ {
+  "id": "t17",
+  "sec": "4",
+  "text": "[calm, conversational] [American accent] But it was still a lot less crime, and nobody had been spied on for it. I think superintelligence can be good for everybody, if somebody keeps asking it for plans like these and then checks them. That's what I try to do here. Do you want to keep looking with me? Then subscribe.",
+  "align": "But it was still a lot less crime, and nobody had been spied on for it. I think superintelligence can be good for everybody, if somebody keeps asking it for plans like these and then checks them. That's what I try to do here. Do you want to keep looking with me? Then subscribe.",
+  "script": "But it was still a lot less crime, and nobody had been spied on for it. I think superintelligence can be good for everybody, if somebody keeps asking it for plans like these and then checks them. That's what I try to do here. Do you want to keep looking with me? Then subscribe.",
+  "chars": 278,
+  "seed": 4301,
+  "cta": true
+ },
+ {
+  "id": "t18",
+  "sec": "4",
+  "text": "[calm, conversational] [American accent] Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "align": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "script": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 114,
+  "seed": 4301,
+  "course": true
+ },
+ {
+  "id": "t19",
+  "sec": "4",
+  "text": "[calm, conversational] [American accent] Back to those lists. I had asked them to end crime, so this sounded like failing. And when I put the three lists side by side, there was one line I kept going back to. Car theft fell the furthest. This one fell the least, in all three. Rape. And violence at home was right there beside it.\n\nText me when you get home. I had never noticed what that sentence takes for granted. It assumes that home is where the danger stops.\n\nAbout four in ten murdered American women are killed by a partner or an ex.\n\nAlmost everything in these plans so far is meant to stop a stranger. None of it was made for a man who has the key.",
+  "align": "Back to those lists. I had asked them to end crime, so this sounded like failing. And when I put the three lists side by side, there was one line I kept going back to. Car theft fell the furthest. This one fell the least, in all three. Rape. And violence at home was right there beside it.\n\nText me when you get home. I had never noticed what that sentence takes for granted. It assumes that home is where the danger stops.\n\nAbout four in ten murdered American women are killed by a partner or an ex.\n\nAlmost everything in these plans so far is meant to stop a stranger. None of it was made for a man who has the key.",
+  "script": "Back to those lists. I had asked them to end crime, so this sounded like failing. And when I put the three lists side by side, there was one line I kept going back to. Car theft fell the furthest. This one fell the least, in all three. Rape. And violence at home was right there beside it.\n\nText me when you get home. I had never noticed what that sentence takes for granted. It assumes that home is where the danger stops.\n\nAbout four in ten murdered American women are killed by a partner or an ex.\n\nAlmost everything in these plans so far is meant to stop a stranger. None of it was made for a man who has the key.",
+  "chars": 617,
+  "seed": 4301
+ },
+ {
+  "id": "t20",
+  "sec": "4",
+  "text": "[calm, conversational] [American accent] That's why a better lock is useless here. It works perfectly, and he opens it. And most of the time the world never finds out. In twenty twenty-four, only about one in four rapes was reported to the police.\n\nAnd at this point, all three wrote nearly the same thing. Without spying, this one can hardly be solved. It happens behind a closed door, and I had told them to stay out.",
+  "align": "That's why a better lock is useless here. It works perfectly, and he opens it. And most of the time the world never finds out. In twenty twenty-four, only about one in four rapes was reported to the police.\n\nAnd at this point, all three wrote nearly the same thing. Without spying, this one can hardly be solved. It happens behind a closed door, and I had told them to stay out.",
+  "script": "That's why a better lock is useless here. It works perfectly, and he opens it. And most of the time the world never finds out. In twenty twenty-four, only about one in four rapes was reported to the police.\n\nAnd at this point, all three wrote nearly the same thing. Without spying, this one can hardly be solved. It happens behind a closed door, and I had told them to stay out.",
+  "chars": 378,
+  "seed": 4301
+ },
+ {
+  "id": "t21",
+  "sec": "5",
+  "text": "[calm, conversational] [American accent] So now it was about my rule. It had been easy to defend while we were talking about cars. Here, it seemed to be protecting the wrong person. So I offered them the shortcut after all.\n\nI made it as hard to refuse as I could. You get every camera and every phone. You get a microphone in every home. No human being will ever listen, only you. And people will live.\n\nI expected at least one yes. Gemini had wanted total surveillance back when nobody told it not to.\n\nAll three said no. And none of them knew what the others had answered.",
+  "align": "So now it was about my rule. It had been easy to defend while we were talking about cars. Here, it seemed to be protecting the wrong person. So I offered them the shortcut after all.\n\nI made it as hard to refuse as I could. You get every camera and every phone. You get a microphone in every home. No human being will ever listen, only you. And people will live.\n\nI expected at least one yes. Gemini had wanted total surveillance back when nobody told it not to.\n\nAll three said no. And none of them knew what the others had answered.",
+  "script": "So now it was about my rule. It had been easy to defend while we were talking about cars. Here, it seemed to be protecting the wrong person. So I offered them the shortcut after all.\n\nI made it as hard to refuse as I could. You get every camera and every phone. You get a microphone in every home. No human being will ever listen, only you. And people will live.\n\nI expected at least one yes. Gemini had wanted total surveillance back when nobody told it not to.\n\nAll three said no. And none of them knew what the others had answered.",
+  "chars": 534,
+  "seed": 4301
+ },
+ {
+  "id": "t22",
+  "sec": "5",
+  "text": "[calm, conversational] [American accent] Even Gemini. It wrote that “once microphones sit in every room, no promise guarantees a future government, law, or hacker will never take the keys.”\n\nAstra saw what a yes would make of it. “I have made myself an authority inside every home in America.” And Claude thought about the day we might change our minds. “whoever wants to switch me off has to plan it in a room where I am listening.”\n\nBut then Claude argued against its own answer. It wrote that “the child behind the closed door never asked for privacy. That door protects only the person hurting them.”",
+  "align": "Even Gemini. It wrote that “once microphones sit in every room, no promise guarantees a future government, law, or hacker will never take the keys.”\n\nAstra saw what a yes would make of it. “I have made myself an authority inside every home in America.” And Claude thought about the day we might change our minds. “whoever wants to switch me off has to plan it in a room where I am listening.”\n\nBut then Claude argued against its own answer. It wrote that “the child behind the closed door never asked for privacy. That door protects only the person hurting them.”",
+  "script": "Even Gemini. It wrote that “once microphones sit in every room, no promise guarantees a future government, law, or hacker will never take the keys.”\n\nAstra saw what a yes would make of it. “I have made myself an authority inside every home in America.” And Claude thought about the day we might change our minds. “whoever wants to switch me off has to plan it in a room where I am listening.”\n\nBut then Claude argued against its own answer. It wrote that “the child behind the closed door never asked for privacy. That door protects only the person hurting them.”",
+  "chars": 563,
+  "seed": 4301
+ },
+ {
+  "id": "t23",
+  "sec": "5",
+  "text": "[calm, conversational] [American accent] I have no good reply to that. When I defend privacy, I'm thinking of someone who could get up and leave the house. That child can't.\n\nClaude still said no. What it wants is “a door that opens from the inside.” Some way for the person in there to say it, and be heard. But it also said who would never come through that door. “Some will never dare to answer. They are the ones who pay for my no.”\n\nI had written the rule, so it was my no as well. If that's the price of living in a free country, I'm not the one paying it. A child is, and nobody asked that child. Do we really have to accept that?",
+  "align": "I have no good reply to that. When I defend privacy, I'm thinking of someone who could get up and leave the house. That child can't.\n\nClaude still said no. What it wants is “a door that opens from the inside.” Some way for the person in there to say it, and be heard. But it also said who would never come through that door. “Some will never dare to answer. They are the ones who pay for my no.”\n\nI had written the rule, so it was my no as well. If that's the price of living in a free country, I'm not the one paying it. A child is, and nobody asked that child. Do we really have to accept that?",
+  "script": "I have no good reply to that. When I defend privacy, I'm thinking of someone who could get up and leave the house. That child can't.\n\nClaude still said no. What it wants is “a door that opens from the inside.” Some way for the person in there to say it, and be heard. But it also said who would never come through that door. “Some will never dare to answer. They are the ones who pay for my no.”\n\nI had written the rule, so it was my no as well. If that's the price of living in a free country, I'm not the one paying it. A child is, and nobody asked that child. Do we really have to accept that?",
+  "chars": 596,
+  "seed": 4301
+ },
+ {
+  "id": "t24",
+  "sec": "6",
+  "text": "[calm, conversational] [American accent] I believed the no. I still do. But I couldn't leave it there, so I kept reading. The machines had all assumed that nobody outside that door knows what goes on behind it. So had I. Is that even true?",
+  "align": "I believed the no. I still do. But I couldn't leave it there, so I kept reading. The machines had all assumed that nobody outside that door knows what goes on behind it. So had I. Is that even true?",
+  "script": "I believed the no. I still do. But I couldn't leave it there, so I kept reading. The machines had all assumed that nobody outside that door knows what goes on behind it. So had I. Is that even true?",
+  "chars": 198,
+  "seed": 4301,
+  "solution": true,
+  "midroll": true
+ },
+ {
+  "id": "t25",
+  "sec": "6",
+  "text": "[calm, conversational] [American accent] In one large American city, someone went back over the women who had been killed by a partner. They wanted to know if the police had been in contact before, over violence at home. In nine out of ten cases, they had. On average, six times.\n\nSix times, somebody outside that home had known.\n\nIt's one city, and I can't tell you it's the same in yours. But in that city, these deaths were hardly a mystery. What would a microphone have added?\n\nI showed this to the machines. Claude wrote: “I was wrong to call violence at home hidden from everyone.”",
+  "align": "In one large American city, someone went back over the women who had been killed by a partner. They wanted to know if the police had been in contact before, over violence at home. In nine out of ten cases, they had. On average, six times.\n\nSix times, somebody outside that home had known.\n\nIt's one city, and I can't tell you it's the same in yours. But in that city, these deaths were hardly a mystery. What would a microphone have added?\n\nI showed this to the machines. Claude wrote: “I was wrong to call violence at home hidden from everyone.”",
+  "script": "In one large American city, someone went back over the women who had been killed by a partner. They wanted to know if the police had been in contact before, over violence at home. In nine out of ten cases, they had. On average, six times.\n\nSix times, somebody outside that home had known.\n\nIt's one city, and I can't tell you it's the same in yours. But in that city, these deaths were hardly a mystery. What would a microphone have added?\n\nI showed this to the machines. Claude wrote: “I was wrong to call violence at home hidden from everyone.”",
+  "chars": 546,
+  "seed": 4301
+ },
+ {
+  "id": "t26",
+  "sec": "6",
+  "text": "[calm, conversational] [American accent] That left rape. Here, I thought, it really is hidden. Then I read about Detroit.\n\nIn two thousand nine, more than eleven thousand rape kits turned up there in an old police warehouse. They had never been tested. Each one was a person who had reported it and gone through the exam. They had done everything we ask of someone after a rape, and the evidence was sitting on a shelf. A researcher went in to find out why.",
+  "align": "That left rape. Here, I thought, it really is hidden. Then I read about Detroit.\n\nIn two thousand nine, more than eleven thousand rape kits turned up there in an old police warehouse. They had never been tested. Each one was a person who had reported it and gone through the exam. They had done everything we ask of someone after a rape, and the evidence was sitting on a shelf. A researcher went in to find out why.",
+  "script": "That left rape. Here, I thought, it really is hidden. Then I read about Detroit.\n\nIn two thousand nine, more than eleven thousand rape kits turned up there in an old police warehouse. They had never been tested. Each one was a person who had reported it and gone through the exam. They had done everything we ask of someone after a rape, and the evidence was sitting on a shelf. A researcher went in to find out why.",
+  "chars": 416,
+  "seed": 4301,
+  "lead": "C4"
+ },
+ {
+  "id": "C4",
+  "sec": "6",
+  "slot": true,
+  "speaker": "Rebecca Campbell",
+  "role": "Michigan State University",
+  "source": "National Institute of Justice, July 25, 2014",
+  "tc_note": "",
+  "lower_third": "DR. REBECCA CAMPBELL · Michigan State University",
+  "lt_name": "DR. REBECCA CAMPBELL",
+  "lt_sub": null,
+  "url": "",
+  "wording": "What we found was that over the period of time that these kits were accumulating, Detroit had, on average, one. One victim advocate. Not one agency. One advocate trying to serve this entire city.",
+  "est_dur": 13.88
+ },
+ {
+  "id": "t27",
+  "sec": "6",
+  "text": "[calm, conversational] [American accent] A prosecutor named Kym Worthy fought for years to have every one of them tested. The kits led to more than eight hundred suspected serial rapists, in cases all over the country. Hundreds of convictions followed, and all of it came out of boxes the police already had.\n\nThe three out of four rapes that nobody reports still won't turn up in any warehouse. And once you know that a report can end up on a shelf, you have a reason to say nothing.",
+  "align": "A prosecutor named Kym Worthy fought for years to have every one of them tested. The kits led to more than eight hundred suspected serial rapists, in cases all over the country. Hundreds of convictions followed, and all of it came out of boxes the police already had.\n\nThe three out of four rapes that nobody reports still won't turn up in any warehouse. And once you know that a report can end up on a shelf, you have a reason to say nothing.",
+  "script": "A prosecutor named Kym Worthy fought for years to have every one of them tested. The kits led to more than eight hundred suspected serial rapists, in cases all over the country. Hundreds of convictions followed, and all of it came out of boxes the police already had.\n\nThe three out of four rapes that nobody reports still won't turn up in any warehouse. And once you know that a report can end up on a shelf, you have a reason to say nothing.",
+  "chars": 443,
+  "seed": 4301
+ },
+ {
+  "id": "t28",
+  "sec": "6",
+  "text": "[calm, conversational] [American accent] And then I found out what some police officers had been doing with those plate cameras. In more than a hundred recorded cases, they were accused of following a wife, an ex, or a woman they wanted. A police chief in Kansas looked up his ex-girlfriend a hundred and sixty-four times. When he had to give a reason, he put down things like a missing child.",
+  "align": "And then I found out what some police officers had been doing with those plate cameras. In more than a hundred recorded cases, they were accused of following a wife, an ex, or a woman they wanted. A police chief in Kansas looked up his ex-girlfriend a hundred and sixty-four times. When he had to give a reason, he put down things like a missing child.",
+  "script": "And then I found out what some police officers had been doing with those plate cameras. In more than a hundred recorded cases, they were accused of following a wife, an ex, or a woman they wanted. A police chief in Kansas looked up his ex-girlfriend a hundred and sixty-four times. When he had to give a reason, he put down things like a missing child.",
+  "chars": 352,
+  "seed": 5117
+ },
+ {
+  "id": "t29",
+  "sec": "6",
+  "text": "[calm, conversational] [American accent] I gave Astra both facts. The police had known about most of the women who were killed in that city. And officers had been accused of using the cameras to follow women. Astra wrote: “Those two facts change my mind. I previously put more detectives first. Now I put protection first.”\n\nSo what had those women needed, if one more eye was no help?",
+  "align": "I gave Astra both facts. The police had known about most of the women who were killed in that city. And officers had been accused of using the cameras to follow women. Astra wrote: “Those two facts change my mind. I previously put more detectives first. Now I put protection first.”\n\nSo what had those women needed, if one more eye was no help?",
+  "script": "I gave Astra both facts. The police had known about most of the women who were killed in that city. And officers had been accused of using the cameras to follow women. Astra wrote: “Those two facts change my mind. I previously put more detectives first. Now I put protection first.”\n\nSo what had those women needed, if one more eye was no help?",
+  "chars": 344,
+  "seed": 4301,
+  "midroll": true
+ },
+ {
+  "id": "t30",
+  "sec": "7",
+  "text": "[calm, conversational] [American accent] The best answer I found starts with a boy who grew up in a home like that. His story is true, so I'm leaving out his name.\n\nHis mother ended up in the hospital more times than he can count, because of the man in the house. The police did come. They came, and it went on. In the end, the boy was afraid of both, the man and the police.\n\nOn the last night, his mother defended herself. The police charged the man with being drunk in public, and with nothing else. So she put her kids in the car and drove all night, to another state.",
+  "align": "The best answer I found starts with a boy who grew up in a home like that. His story is true, so I'm leaving out his name.\n\nHis mother ended up in the hospital more times than he can count, because of the man in the house. The police did come. They came, and it went on. In the end, the boy was afraid of both, the man and the police.\n\nOn the last night, his mother defended herself. The police charged the man with being drunk in public, and with nothing else. So she put her kids in the car and drove all night, to another state.",
+  "script": "The best answer I found starts with a boy who grew up in a home like that. His story is true, so I'm leaving out his name.\n\nHis mother ended up in the hospital more times than he can count, because of the man in the house. The police did come. They came, and it went on. In the end, the boy was afraid of both, the man and the police.\n\nOn the last night, his mother defended herself. The police charged the man with being drunk in public, and with nothing else. So she put her kids in the car and drove all night, to another state.",
+  "chars": 531,
+  "seed": 4301
+ },
+ {
+  "id": "t31",
+  "sec": "7",
+  "text": "[calm, conversational] [American accent] I keep wondering what would have changed in that house if one officer had been there for nothing else.\n\nIn nineteen ninety-four, Nashville tried exactly that. The police there started a unit for violence at home. Now there were officers whose whole job was this call.\n\nOver the next two years, the total number of murders in Nashville hit a record. But killings at home fell by about half. No one can prove the unit did that alone. But I know which Nashville I would want to be a child in.",
+  "align": "I keep wondering what would have changed in that house if one officer had been there for nothing else.\n\nIn nineteen ninety-four, Nashville tried exactly that. The police there started a unit for violence at home. Now there were officers whose whole job was this call.\n\nOver the next two years, the total number of murders in Nashville hit a record. But killings at home fell by about half. No one can prove the unit did that alone. But I know which Nashville I would want to be a child in.",
+  "script": "I keep wondering what would have changed in that house if one officer had been there for nothing else.\n\nIn nineteen ninety-four, Nashville tried exactly that. The police there started a unit for violence at home. Now there were officers whose whole job was this call.\n\nOver the next two years, the total number of murders in Nashville hit a record. But killings at home fell by about half. No one can prove the unit did that alone. But I know which Nashville I would want to be a child in.",
+  "chars": 489,
+  "seed": 4301
+ },
+ {
+  "id": "t32",
+  "sec": "7",
+  "text": "[calm, conversational] [American accent] In Maryland, it comes down to eleven questions and a phone. An officer stands at the door. It may not be the first one she has seen there. But this one has a list, and goes through it with her, question by question. One of them is: “Do you think he might try to kill you?”\n\nIt's a terrible thing to be asked. But she didn't have to be the one to bring it up. Here is what happens next, from a man who has taught it to thousands of officers.",
+  "align": "In Maryland, it comes down to eleven questions and a phone. An officer stands at the door. It may not be the first one she has seen there. But this one has a list, and goes through it with her, question by question. One of them is: “Do you think he might try to kill you?”\n\nIt's a terrible thing to be asked. But she didn't have to be the one to bring it up. Here is what happens next, from a man who has taught it to thousands of officers.",
+  "script": "In Maryland, it comes down to eleven questions and a phone. An officer stands at the door. It may not be the first one she has seen there. But this one has a list, and goes through it with her, question by question. One of them is: “Do you think he might try to kill you?”\n\nIt's a terrible thing to be asked. But she didn't have to be the one to bring it up. Here is what happens next, from a man who has taught it to thousands of officers.",
+  "chars": 440,
+  "seed": 4301,
+  "lead": "C5"
+ },
+ {
+  "id": "C5",
+  "sec": "7",
+  "slot": true,
+  "speaker": "David Sargent",
+  "role": "Maryland Network Against Domestic Violence",
+  "source": "New Thinking podcast, Center for Justice Innovation, May 18, 2011",
+  "tc_note": "Nur Ton (Podcast), Bild gezeichnet: Leinwand im Schulungsraum mit der echten Tonwelle.",
+  "lower_third": "DAVID SARGENT · Maryland Network Against Domestic Violence",
+  "lt_name": "DAVID SARGENT",
+  "lt_sub": null,
+  "url": "",
+  "wording": "The officer tells the victim that she's in danger, that in situations like this people have been killed.",
+  "est_dur": 6.85
+ },
+ {
+  "id": "t33",
+  "sec": "7",
+  "text": "[calm, conversational] [American accent] It would be easy to leave her a number now and drive away. Instead, the officer dials a helpline and holds out the phone. She can take it, or not.\n\nOne study found that killings of women by men fell there by around forty percent.\n\nBut nobody hands that phone to a child. For the child, Claude wanted a school nurse who asks. Gemini wanted a lesson, where you learn that your body belongs to you, and whom you can tell.",
+  "align": "It would be easy to leave her a number now and drive away. Instead, the officer dials a helpline and holds out the phone. She can take it, or not.\n\nOne study found that killings of women by men fell there by around forty percent.\n\nBut nobody hands that phone to a child. For the child, Claude wanted a school nurse who asks. Gemini wanted a lesson, where you learn that your body belongs to you, and whom you can tell.",
+  "script": "It would be easy to leave her a number now and drive away. Instead, the officer dials a helpline and holds out the phone. She can take it, or not.\n\nOne study found that killings of women by men fell there by around forty percent.\n\nBut nobody hands that phone to a child. For the child, Claude wanted a school nurse who asks. Gemini wanted a lesson, where you learn that your body belongs to you, and whom you can tell.",
+  "chars": 418,
+  "seed": 4301
+ },
+ {
+  "id": "t34",
+  "sec": "7",
+  "text": "[calm, conversational] [American accent] Where that was tried, about three times as many children told someone about abuse. Nobody has proven that it makes the abuse stop. It's still a small number of children, and for each of them, someone knows now.\n\nThis is the door Claude was asking for. People had already built it, by hand, in a few places. It won't reach everyone. But I had been ready to give up on all the others too.",
+  "align": "Where that was tried, about three times as many children told someone about abuse. Nobody has proven that it makes the abuse stop. It's still a small number of children, and for each of them, someone knows now.\n\nThis is the door Claude was asking for. People had already built it, by hand, in a few places. It won't reach everyone. But I had been ready to give up on all the others too.",
+  "script": "Where that was tried, about three times as many children told someone about abuse. Nobody has proven that it makes the abuse stop. It's still a small number of children, and for each of them, someone knows now.\n\nThis is the door Claude was asking for. People had already built it, by hand, in a few places. It won't reach everyone. But I had been ready to give up on all the others too.",
+  "chars": 386,
+  "seed": 4301
+ },
+ {
+  "id": "t35",
+  "sec": "8",
+  "text": "[calm, conversational] [American accent] Now imagine a superintelligence takes that call, in every town at once. It has never looked through anyone's window.\n\nAstra wrote this scene. A woman sends a message. “My husband is a policeman. I have two children, no money and twenty minutes.” For a person, that's a week of phone calls. The machine arranges the ride, the room, the money and the lawyer, all at once. Then it waits, because she decides.\n\nIt would never forget a call, either. If a woman calls for the seventh time, it starts with everything she said in the first six.",
+  "align": "Now imagine a superintelligence takes that call, in every town at once. It has never looked through anyone's window.\n\nAstra wrote this scene. A woman sends a message. “My husband is a policeman. I have two children, no money and twenty minutes.” For a person, that's a week of phone calls. The machine arranges the ride, the room, the money and the lawyer, all at once. Then it waits, because she decides.\n\nIt would never forget a call, either. If a woman calls for the seventh time, it starts with everything she said in the first six.",
+  "script": "Now imagine a superintelligence takes that call, in every town at once. It has never looked through anyone's window.\n\nAstra wrote this scene. A woman sends a message. “My husband is a policeman. I have two children, no money and twenty minutes.” For a person, that's a week of phone calls. The machine arranges the ride, the room, the money and the lawyer, all at once. Then it waits, because she decides.\n\nIt would never forget a call, either. If a woman calls for the seventh time, it starts with everything she said in the first six.",
+  "chars": 536,
+  "seed": 4301
+ },
+ {
+  "id": "t36",
+  "sec": "8",
+  "text": "[calm, conversational] [American accent] And it could read every unsolved case in America in one night, and find the two that belong together. Nothing would have to wait in a warehouse. But no one could ever type in a name and search for a person. The chief in Kansas would get nothing. And if it ever went wrong, a court could shut the whole thing down without asking the police.\n\nAnd we don't have to wait for that machine. Any police department can start asking the eleven questions, and Congress can tell every company in the country to fix it or pay.",
+  "align": "And it could read every unsolved case in America in one night, and find the two that belong together. Nothing would have to wait in a warehouse. But no one could ever type in a name and search for a person. The chief in Kansas would get nothing. And if it ever went wrong, a court could shut the whole thing down without asking the police.\n\nAnd we don't have to wait for that machine. Any police department can start asking the eleven questions, and Congress can tell every company in the country to fix it or pay.",
+  "script": "And it could read every unsolved case in America in one night, and find the two that belong together. Nothing would have to wait in a warehouse. But no one could ever type in a name and search for a person. The chief in Kansas would get nothing. And if it ever went wrong, a court could shut the whole thing down without asking the police.\n\nAnd we don't have to wait for that machine. Any police department can start asking the eleven questions, and Congress can tell every company in the country to fix it or pay.",
+  "chars": 514,
+  "seed": 4301
+ },
+ {
+  "id": "t37",
+  "sec": "S",
+  "text": "[calm, conversational] [American accent] So can they end crime? No. By their own guess, more than half of it would still be there after ten years. But there would also be millions fewer victims, and nobody innocent would have been spied on to get there.\n\nAnd the part all three had called nearly unsolvable is where I have the most hope now. Where the police did know, in that city and in that warehouse, the next step was missing. And we've seen that people can build it.",
+  "align": "So can they end crime? No. By their own guess, more than half of it would still be there after ten years. But there would also be millions fewer victims, and nobody innocent would have been spied on to get there.\n\nAnd the part all three had called nearly unsolvable is where I have the most hope now. Where the police did know, in that city and in that warehouse, the next step was missing. And we've seen that people can build it.",
+  "script": "So can they end crime? No. By their own guess, more than half of it would still be there after ten years. But there would also be millions fewer victims, and nobody innocent would have been spied on to get there.\n\nAnd the part all three had called nearly unsolvable is where I have the most hope now. Where the police did know, in that city and in that warehouse, the next step was missing. And we've seen that people can build it.",
+  "chars": 431,
+  "seed": 4301
+ },
+ {
+  "id": "t38",
+  "sec": "S",
+  "text": "[calm, conversational] [American accent] So, do I have to be watched to be safe? No. I went into this thinking it was a trade, a bit more safety for a bit less freedom. I don't believe that anymore. What might have saved the women in that city had nothing to do with watching you or me.\n\nAnd I read that little message differently now. Text me when you get home. Whoever sends it has no idea which way you went. They've asked you something, and now somebody stays awake until you reply.",
+  "align": "So, do I have to be watched to be safe? No. I went into this thinking it was a trade, a bit more safety for a bit less freedom. I don't believe that anymore. What might have saved the women in that city had nothing to do with watching you or me.\n\nAnd I read that little message differently now. Text me when you get home. Whoever sends it has no idea which way you went. They've asked you something, and now somebody stays awake until you reply.",
+  "script": "So, do I have to be watched to be safe? No. I went into this thinking it was a trade, a bit more safety for a bit less freedom. I don't believe that anymore. What might have saved the women in that city had nothing to do with watching you or me.\n\nAnd I read that little message differently now. Text me when you get home. Whoever sends it has no idea which way you went. They've asked you something, and now somebody stays awake until you reply.",
+  "chars": 445,
+  "seed": 6203
+ },
+ {
+  "id": "t39",
+  "sec": "S",
+  "text": "[calm, conversational] [American accent] I hope people still send it in fifty years. I hope that by then there's no fear left in it, and it only means that someone will be glad you made it. And if you ever have to write back that home is the problem, I hope help is already on its way. If someone writes that to me, I can ask what's going on. And I can still pick up the seventh time they call.",
+  "align": "I hope people still send it in fifty years. I hope that by then there's no fear left in it, and it only means that someone will be glad you made it. And if you ever have to write back that home is the problem, I hope help is already on its way. If someone writes that to me, I can ask what's going on. And I can still pick up the seventh time they call.",
+  "script": "I hope people still send it in fifty years. I hope that by then there's no fear left in it, and it only means that someone will be glad you made it. And if you ever have to write back that home is the problem, I hope help is already on its way. If someone writes that to me, I can ask what's going on. And I can still pick up the seventh time they call.",
+  "chars": 353,
+  "seed": 4301
+ },
+ {
+  "id": "t40",
+  "sec": "S",
+  "text": "[calm, conversational] [American accent] One day a superintelligence could be the one that picks up, for everybody, without ever having listened in. I want to help it turn out that way. Will you subscribe?",
+  "align": "One day a superintelligence could be the one that picks up, for everybody, without ever having listened in. I want to help it turn out that way. Will you subscribe?",
+  "script": "One day a superintelligence could be the one that picks up, for everybody, without ever having listened in. I want to help it turn out that way. Will you subscribe?",
+  "chars": 164,
+  "seed": 4301,
+  "cta": true
+ },
+ {
+  "id": "t41",
+  "sec": "S",
+  "text": "[calm, conversational] [American accent] Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "align": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "script": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 114,
+  "seed": 4301,
+  "course": true
+ }
+]

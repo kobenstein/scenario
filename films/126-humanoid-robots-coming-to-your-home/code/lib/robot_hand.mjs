@@ -1,7 +1,7 @@
 // His hands in the size of the figure, about 110 units long: a padded palm, four fingers with two pads each, a thumb, thin dark joints.
 // Hands that fill the picture: hands.mjs.
 import { form, mixHex, trace } from '../../../../bausatz/index.mjs';
-import { LEFT, RIGHT, side } from './robot_skin.mjs';
+import { boxOf, LEFT, RIGHT, side } from './robot_skin.mjs';
 import { add, mix3, norm, outlineOf, RAD } from './robot_solid.mjs';
 
 /**
@@ -116,13 +116,14 @@ export function drawPads(c, lines, tone, far) {
   if (!lines.length) return;
   const base = mixHex(tone.base, tone.dark, Math.round(far * 8) / 8);
   const all = lines.flat();
+  const { x, y, wide, high } = boxOf(all);
   const [dx, dy] = tone.l < tone.r ? [-0.8, 0.6] : [0.8, 0.6];
   const steps = [side(all, [dx, dy], 66, tone.dark, Math.min(1, 1.6 * tone.shade)), side(all, LEFT, 22, tone.light, tone.l), side(all, RIGHT, 22, tone.light, tone.r, tone.r > 0.4 ? 1 : 0)];
   layPads(c, lines, base, tone.joint, 1.8);
   form(c, (q) => lines.forEach((line) => trace(q, line)), null, (q) => {
     for (const { plain, grain } of steps) {
       q.fillStyle = plain(q);
-      q.fillRect(-2000, -2000, 4000, 4000);
+      q.fillRect(x - wide - 4, y - high - 4, 2 * wide + 8, 2 * high + 8);
       grain?.(q);
     }
   });

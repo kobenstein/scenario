@@ -1,6 +1,6 @@
 // Your front door from above, and as one of the hundreds of doors in an endless wall
 import { blob, clamp, form, freeze, H, limb, memo, mix, mixHex, orb, P, plate, canvas, prng, rgba, scaled, sh, W } from '../../../../bausatz/index.mjs';
-import { box, grid, inLight, openRoom, paintSurface, patch, smooth } from './home_stage.mjs';
+import { box, grid, openRoom, paintSurface, patch, smooth } from './home_stage.mjs';
 import { LEAF } from './home_door.mjs';
 import { GLOW, lightOf } from './home_light.mjs';
 import { lightRing } from './home_rings.mjs';
@@ -250,7 +250,7 @@ const GAP = { x: 1.12, y: 1.72 }; // distance of two doors in door heights
 /**
  * doorWall({ cam, light, open, glow, bell }): the wall that never ends. Door (0, 0) is yours.
  * cam = { x, y } which door is in the middle, in columns and rows (stepless), size = height of a door in px: 620 your door alone … 80 more than two hundred of them
- * open, bell = numbers or (column, row) → 0..1 · light: 'evening' (default) or any other
+ * open, bell = numbers or (column, row) → 0..1 · light: 'evening' (default) or any other, by its name (no crossing of two)
  * → { at(column, row) { x, y, h } on the threshold, rows, columns, back(ctx) }. Figures stand on the ledge at `at`, drawn after back
  */
 export function doorWall({ cam: { x = 0, y = 0, size = 80 } = {}, light = 'evening', open = 0, bell = 0, glow = 'gold' } = {}) {
