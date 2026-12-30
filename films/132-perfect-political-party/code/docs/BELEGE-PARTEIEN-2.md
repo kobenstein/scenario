@@ -371,7 +371,10 @@ Fragen und Quellen stehen beim jeweiligen Punkt.
 
 **Umfragen**
 
-- Die Universität Maryland legt den Befragten vorher kurze Argumente für und gegen vor. Die Werte liegen deshalb oft höher als bei einer schnellen Frage am Telefon.
+- **Berichtigt am 30.12.2026:** Die Universität Maryland hat 2026 nur die Sachfrage gestellt („In the newest surveys, respondents were simply asked the policy question“). Argumente dafür und dagegen gab es nur in den früheren, langen Befragungen, aus denen die Themen stammen. Die Themen sind also vorausgewählt: Sie hatten schon einmal in beiden Lagern eine Mehrheit. Mitgemacht haben Leute aus Online-Panels, gewichtet auch nach Partei.
+- **Die große Zahl (National Common Ground, Februar und März 2026):** Bei 112 Vorschlägen ist eine Mehrheit der Republikaner und der Demokraten derselben Meinung, bei 88 davon mehr als zwei Drittel in beiden Lagern. 2.509 und 1.200 Erwachsene. Quellen: [Bericht vom 11.6.2026](https://vop.org/national-common-ground/), [Fragebogen mit allen Zahlen](https://publicconsultation.org/wp-content/uploads/2026/07/Common-Ground-National-Questionnaire.pdf). Im Fragebogen nachgesehen: Keine Frage sagt, welche Partei einen Vorschlag will. Parteien kommen nur vor, wo es um die Besetzung von Kommissionen geht (Fragen 80 und 108).
+- **Darunter genau die Ideen, die bei den drei KIs durchfielen:** kein Handel mit einzelnen Aktien für Abgeordnete (76 %, Republikaner 78, Demokraten 75, Frage 114), Wahlkreise von Bürgerkommissionen (81 %, Republikaner 81, Demokraten 83, Frage 108), neue KI-Programme müssen zuerst einen staatlichen Test bestehen (78 %, Republikaner 78, Demokraten 82, Frage 73, gemeint sind Programme mit großen Folgen für Menschen, etwa bei Krediten oder Anstellungen).
+- **Nicht darunter:** eine CO₂-Abgabe mit Rückzahlung. Gefragt wurde nur nach Zielen, Steuergutschriften und Vorschriften beim Klima.
 - Arnold Ventures, Data for Progress und das AI Policy Institute werben selbst für solche Gesetze. Die Zahl zur CO₂-Abgabe ist von 2020.
 
 **Was gegenüber Runde 1 zu ergänzen ist** (in [BELEGE.md](BELEGE.md) nicht geändert)
