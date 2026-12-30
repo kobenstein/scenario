@@ -20,11 +20,12 @@ const QUARTER = Math.PI / 2;
  *         What people carry is drawn by the film, in the units of the body (1000 = body height), and moves with the hands:
  *         load(ctx, x, y, w, h, { look, l, r, t, shade }) for 'carry': centred on x, upper edge at y. loadW = its width. look is only there for a flat silhouette.
  *         thing(ctx, t) for 'hold': origin in the hand
+ *         head(ctx, { turn, nod, back }) = another head than a human one, origin where the middle of the head is (ai-figures.mjs)
  * Light   l, r 0..1 = lit edge on the left and right side, shade 0..1 = depth of the shadow in front
  */
 export function personF(ctx, x, y, h, {
   t = 0, ph = 0, amp = 0, sit = 0, lean = 0, back = 0, wind = 0, short = 0, turn = 0, nod = 0, look = LOOK.yellow, hair = 'short', hood = 0, away = 1,
-  arms = 'down', raise = 0.6, hold = 1, load = null, loadW = 262, thing = null, l = 1, r = 1, shade = 0.55,
+  arms = 'down', raise = 0.6, hold = 1, load = null, loadW = 262, thing = null, head = null, l = 1, r = 1, shade = 0.55,
 } = {}) {
   scaled(ctx, x, y, h / 1000, (c) => {
     const [coat, coatLit, coatDark] = look.coat;
@@ -125,9 +126,16 @@ export function personF(ctx, x, y, h, {
     c.save();
     c.translate(turn * 6, -922 + 3 * amp * Math.sin(2 * cycle - 0.5));
     c.rotate(-1.4 * roll + 0.012 * Math.sin(t * 0.8));
-    headF(c, look, hair, turn, nod, { l, r, hood, back: back ? away : 0 });
+    if (!head) headF(c, look, hair, turn, nod, { l, r, hood, back: back ? away : 0 });
     c.restore();
     if (hood < 1) collar(c, look, seen, light);
+    if (head) { // somebody else's head, on top of the collar
+      c.save();
+      c.translate(turn * 6, -922 + 3 * amp * Math.sin(2 * cycle - 0.5));
+      c.rotate(-1.4 * roll);
+      head(c, { turn, nod, back });
+      c.restore();
+    }
 
     // ── arms in front of the body ──
     if (glows && !hidden) drawGlow();

@@ -473,7 +473,7 @@
 "dur": 6.67,
 "text": "You'd get the money even if your job is safe, because plenty of people have a job and still live paycheck to paycheck.",
 "type": "E",
-"picture": "⇐ der Flur wird eine Gehwegreihe im Schnitt: Leute gehen auf einer Eisfläche aus Lohnzetteln, unter einem steht SAFE JOB, das Eis ist auch dort dünn wie Papier; der goldene Boden liegt knapp darunter",
+"picture": "⇐ Umschläge liegen auf dem goldenen Boden unter dem Eis aus Schecks, oben gehen Leute darüber",
 "mark": "N"
 },
 {
@@ -482,7 +482,7 @@
 "dur": 3.88,
 "text": "You don't apply for it, and you don't have to prove that you deserve it.",
 "type": "E",
-"picture": "⇐ das Eis wird ein Antragsformular, zwanzig Seiten lang, mit PROVE IT; es rollt sich auf und du steigst einfach darüber",
+"picture": "⇐ Der Antrag APPLICATION · PROVE IT rollt sich ein, du steigst darüber",
 "mark": "N"
 },
 {
@@ -491,7 +491,7 @@
 "dur": 6.38,
 "text": "If it's just you, about half is for rent and utilities, and that part follows what rents are where you live.",
 "type": "E",
-"picture": "⇐ das Formular rollt sich zur Dielenansicht: $2,300 als Bodenplatte, in Zimmer geteilt. Eine Hälfte RENT + UTILITIES; ihre Wand wandert mit den Mieten einer Landkarte hin und her",
+"picture": "⇐ Das Haus steht im Schnitt auf seiner goldenen Platte, die Landschaft zieht dahinter vorbei",
 "mark": "N*"
 },
 {
@@ -500,7 +500,7 @@
 "dur": 7.18,
 "text": "In case your landlord gets ideas, the plan also pays for about a million extra homes a year, so there's somewhere else to go.",
 "type": "E",
-"picture": "Der Vermieter dreht an einem Rad RENT ↑, dahinter klappen Häuser aus dem Boden wie Reihen im Feld: ABOUT 1 MILLION EXTRA HOMES A YEAR; du gehst mit einer Topfpflanze unter dem Arm hinüber",
+"picture": "Der Vermieter dreht am Rad RENT, davor ein Feld neuer Häuser: ABOUT 1 MILLION EXTRA HOMES A YEAR",
 "mark": "B*"
 },
 {
@@ -554,7 +554,7 @@
 "dur": 2.77,
 "text": "The millionaire pays all of it back.",
 "type": "E",
-"picture": "Unter dem Deck läuft eine Rohrleitung: Der ganze Umschlag fällt durch und kommt am Steg wieder heraus, zurück in den Topf (THE POT, ein großer Emailletopf)",
+"picture": "Durch die Bullaugen der Yacht sieht man das Rohr, das zum Topf THE POT führt",
 "mark": "B*"
 },
 {
@@ -608,7 +608,7 @@
 "dur": 5.72,
 "text": "There's also a new sales tax, ten percent, for everyone, and people with high incomes pay extra.",
 "type": "E",
-"picture": "⇐ das abgeschnittene Stück wird ein Kassenbon, der aus der Kasse läuft: NEW SALES TAX 10 %, FOR EVERYONE; ein zweiter, dickerer Streifen HIGH INCOMES PAY EXTRA",
+"picture": "⇐ Alte Messingkasse, aus ihr kommt der Zettel: 10 % FOR EVERYONE, HIGH INCOMES PAY EXTRA",
 "mark": "N"
 },
 {
@@ -617,7 +617,7 @@
 "dur": 4.44,
 "text": "When all of that is paid, you're still about eleven thousand dollars ahead.",
 "type": "E",
-"picture": "Der Bon reißt ab, darunter bleibt stehen: STILL ABOUT $11,000 AHEAD",
+"picture": "Aus der Kasse springt die Fahne STILL ABOUT $11,000",
 "mark": "B*"
 },
 {
@@ -626,7 +626,7 @@
 "dur": 1.67,
 "text": "Not everybody is.",
 "type": "E",
-"picture": "⇐ der Bon knickt nach unten: Treppenabsatz, eine Stufe tiefer steht ein Paar",
+"picture": "⇐ Das Kassenpapier wird eine Treppe, auf einer Stufe steht das Paar",
 "mark": "N"
 },
 {
@@ -662,7 +662,7 @@
 "dur": 4.08,
 "text": "So why send it to everybody, just to collect so much of it again?",
 "type": "E",
-"picture": "⇐ die Stufen werden eine Schleife: Rohrleitung aus dem Topf zu allen Häusern und wieder zurück, dasselbe Gold fährt im Kreis",
+"picture": "⇐ Die Stadt von schräg oben, ringsum ein Rohrring, der an den Topf angeschlossen ist",
 "mark": "N"
 },
 {
@@ -671,7 +671,7 @@
 "dur": 3.97,
 "text": "Because nobody can tell you in advance which morning you're going to need it.",
 "type": "E",
-"picture": "⇐ die Schleife öffnet sich zu einer Straße im Morgengrauen: hundert Haustüren, hinter einer davon bleibt heute jemand mit einem Brief stehen. Es ist jedes Mal eine andere Tür",
+"picture": "⇐ Karten auf dem Tisch, jede ein Morgen; auf „need it“ deckt deine Hand LAST PAYCHECK auf",
 "mark": "N*"
 },
 {
@@ -788,7 +788,7 @@
 "dur": 4.81,
 "text": "So if the money comes anyway, who's going to work on Monday?",
 "type": "S",
-"picture": "⇐ ein Bett bleibt übrig, der Wecker zeigt MONDAY 6:00, eine Hand schwebt über der Taste",
+"picture": "⇐ Der Wecker springt auf „Monday“ von 5:59 auf 6:00",
 "mark": "N* MR"
 },
 {
@@ -1355,7 +1355,7 @@
 "dur": 1.53,
 "text": "I think so, yes.",
 "type": "E",
-"picture": "Der Zeiger darüber geht nach",
+"picture": "Über dem Fenster hängen 40 Lämpchen, eins je Stunde, hinten gehen einige aus",
 "mark": "B"
 },
 {
@@ -1373,7 +1373,7 @@
 "dur": 5.63,
 "text": "And some things would cost more, because nobody has to take the night shift anymore just to keep the apartment.",
 "type": "E",
-"picture": "⇐ Nachtschicht: Regalgang im Neonlicht, einer verlässt ihn, das Schild NIGHT SHIFT $ dreht seine Zahl höher; auf der Milch dahinter ein Aufschlag von ein paar Cent",
+"picture": "⇐ Schild NIGHT SHIFT · PAYS MORE NOW, an der Milch COSTS MORE, kein Betrag",
 "mark": "N"
 },
 {
@@ -1400,7 +1400,7 @@
 "dur": 3.71,
 "text": "There's another worry, though, and I can't do the math on that one.",
 "type": "E",
-"picture": "⇐ das Klemmbrett: eine Zeile, in die keine Zahl passt, der Stift schwebt",
+"picture": "⇐ Auf dem Klemmbrett ist STAYS IN BED durchgestrichen, darunter DOES HARM mit leerem, gestricheltem Kästchen",
 "mark": "N"
 },
 {
@@ -1436,7 +1436,7 @@
 "dur": 3.37,
 "text": "He worked in addiction recovery for twelve years.",
 "type": "E",
-"picture": "Hinter ihm zwölf Klappstühle im Kreis, einer je Jahr: 12 YEARS IN ADDICTION RECOVERY",
+"picture": "Zwölf Stühle klappen vor Ben Davis im Saal auf: 12 YEARS",
 "mark": "B"
 },
 {
@@ -1472,7 +1472,7 @@
 "dur": 4.99,
 "text": "Those people need somebody who shows up in person, and that has to be paid for as well.",
 "type": "S",
-"picture": "⇐ einer dieser dunklen Umschläge liegt auf einer Treppe; jemand setzt sich daneben, zwei Becher. Auf dem Klemmbrett eine neue Zeile: SOMEONE WHO SHOWS UP",
+"picture": "⇐ Der Zettel SOMEONE WHO SHOWS UP bekommt eine zweite Zeile: + PAID TOO",
 "mark": "N"
 },
 {
@@ -1508,7 +1508,7 @@
 "dur": 1.24,
 "text": "New tires.",
 "type": "E",
-"picture": "Vier neue Reifen rollen in den Saal",
+"picture": "Der Kassenzettel legt sich als Bahn auf den Boden, die Reifen rollen darauf herein",
 "mark": "B"
 },
 {
@@ -1580,7 +1580,7 @@
 "dur": 1.87,
 "text": "He had pancreatic cancer.",
 "type": "S",
-"picture": "⇐ das Sofa von hinten im Halbdunkel, eine Decke darüber, eine schmale Schulter darunter",
+"picture": "⇐ Das Sofa von hinten, die Decke über der Lehne, niemand darunter",
 "mark": "N"
 },
 {
@@ -1598,7 +1598,7 @@
 "dur": 1.73,
 "text": "He died after five.",
 "type": "E",
-"picture": "Nach dem fünften kommt keiner mehr",
+"picture": "Der sechste Lichtstreifen bleibt gestrichelt leer",
 "mark": "B*"
 },
 {
@@ -1661,7 +1661,7 @@
 "dur": 3.76,
 "text": "I'd spent all this time worrying that they'd walk away from their work.",
 "type": "S",
-"picture": "⇐ im Zugfenster spiegelt sich ein Mann, der vom Werktor weggeht",
+"picture": "⇐ Die Kamera fährt durch das Zugfenster zum Werktor",
 "mark": "N"
 },
 {
