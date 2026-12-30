@@ -1,8 +1,8 @@
 # Film 131 · I Asked 3 AIs to End Crime Without Spying · Bewegungsplan
 
-Stand 30.12.2026, **Entwurf auf der Zeitachse der Probestimme**. Das Skript v10 ist freigegeben (Jakob, 30.12.: „wenn das feedback eingearbeitet ist kannst du ganzen kriminalfilm bauen bitte“). Nach der echten Stimme `shotliste.py` neu laufen lassen und die Zeiten hier nachziehen.
-Gezeichnet wird mit dem Bausatz (`bausatz/`, Stil von #123) und den gemeinsamen Dingen dieses Films (`lib/f131_teile.mjs`, noch zu bauen).
-Bildliste: `docs/shots.md`, erzeugt mit `python3 ../../../bausatz/shotliste.py` aus `audio/timing.json` und `docs/pictures.tsv`. 306 Zeilen, davon fünf echte Clips.
+Stand 30.12.2026, auf der Zeitachse der echten Stimme (18:28 Minuten). Das Skript v10 ist freigegeben (Jakob, 30.12.: „wenn das feedback eingearbeitet ist kannst du ganzen kriminalfilm bauen bitte“).
+Gezeichnet wird mit dem Bausatz (`bausatz/`, Stil von #123) und den gemeinsamen Dingen dieses Films (`lib/f131_teile.mjs`).
+Bildliste: `docs/shots.md`, erzeugt mit `python3 ../../../bausatz/shotliste.py` aus `audio/timing.json` und `docs/pictures.tsv`. 305 Zeilen, davon fünf echte Clips.
 
 ## Leitgedanke
 *Sicherheit kommt nicht vom Zusehen, sondern davon, dass jemand abhebt.* Die Kamera schaut und tut nichts. Die Nachricht sieht nichts und hilft.
@@ -23,14 +23,14 @@ H.01 am Objektiv → H.08 rutscht ab, das Cyan-Auge geht auf → H.15, H.16 du b
 ## Weitere Fäden
 - **Die Sprechblase:** H.01, H.02, H.09 (wird gelöscht) → 3.05 (alle haben dieselbe) → 4.18, 4.19 (home ist nur Fassade) → 5.28 (wird gehört) → 7.32, 7.34 (Kinder füllen sie) → S.11 bis S.17 → Endbild: Antwort „Home.“
 - **Das halbrunde Oberlicht über der Tür** wirft einen Fächer aus Licht auf die Stufen. Hell heißt: hier ist es gut oder jemand hört zu. Dunkel in 4.18 und 4.30. In 7.21 werden seine elf Strahlen die elf Fragen. In 7.30 gehen vier von zehn an.
-- **Die kleine Klinke:** 5.25 (zu hoch) → 5.27 (wächst unten ins Holz) → 5.29 → 7.36, 7.37 (aus echtem Holz) → 7.38.
+- **Die kleine Klinke:** 5.25 (zu hoch) → 5.27 (wächst unten ins Holz) → 5.29 → 7.37, 7.38 (aus echtem Holz) → 7.39.
 - **Kleine Gummistiefel** stehen für das Kind: 5.21, 5.25, 5.34. Das Kind selbst sieht man erst, wenn ihm jemand hilft (7.17, 7.31, 7.32).
 - **Sechsmal:** 6.10, 6.11 Stiefelspuren hin und zurück → 7.20 → 8.11 sieben Perlen → S.19 der siebte Anruf.
 - **Schachteln:** 6.20 bis 6.28 → 8.12, 8.13 die Regale sind leer → S.05.
 - **Werkstattzettel FIX IT OR PAY:** 2.04 → 8.18.
 
 ## Die drei KIs
-Man erkennt sie sofort als Claude, ChatGPT und Gemini (Lino, 30.12.): Jede ist eine Cyan-Scheibe mit ihrem **Logo**, beim ersten Auftritt je Station mit Namen in Schrift (CLAUDE · ASTRA, dazu im Hook CHATGPT · GEMINI). Der Logo-Satz ist für #129 bis #132 derselbe und entsteht in #129. Gezeichnet wird nur über `ki(ctx, name, x, y, r, …)` aus `lib/f131_teile.mjs`: Bis der gemeinsame Satz auf main liegt, stehen dort die schlichten Logoformen, danach wird nur diese eine Funktion getauscht. **Unter jeder Scheibe bleibt so viel Platz frei, wie sie hoch ist**, falls Lino sich für Männchen mit Logo als Kopf entscheidet. In 5.27 wird aus einem Strahl von Claudes Logo der Türspalt. Ab H.16 tragen sie das goldene Tuch, wenn sie planen.
+Man erkennt sie sofort als Claude, ChatGPT und Gemini (Lino, 30.12.). Gezeichnet werden sie nur über `ki(ctx, name, x, y, r, …)` aus `lib/f131_teile.mjs`: eine Scheibe aus dunklem Glas mit Cyan-Rand, darauf das **Logo als dicke Plakette** aus dem gemeinsamen Satz (`aiLogo` in `bausatz/ai-figures.mjs`, derselbe für #129 bis #132). Beim ersten Auftritt je Station steht der Name dabei (CLAUDE · ASTRA mit CHATGPT darunter · GEMINI). **Unter jeder Scheibe bleibt so viel Platz frei, wie sie hoch ist**, falls Lino sich für die Figuren mit Logo als Kopf entscheidet, dann wird nur diese eine Funktion getauscht. In 5.27 wird aus einem Strahl von Claudes Logo der Türspalt. Ab H.16 tragen sie das goldene Tuch, wenn sie planen.
 
 ## Bewegung
 | | |
@@ -47,16 +47,16 @@ Nachtblau = Welt · Gold = Menschen, Licht, Tuch, Blase · Cyan = Maschine und K
 
 | Abschnitt | Das eine Licht | Farbwelt | Wow-Moment |
 |---|---|---|---|
-| Hook 0:01 | Straßenlampe und Sprechblase | Nachtblau, Bernstein, Cyan | **H.01** · **H.16** das Tuch |
-| 1 Die vier Worte 0:58 | Cyan-Licht, dann kalter Morgen | Petrol, Stahl, nasser Asphalt | **1.06** Fäden in einer Hand · **1.26** Kameras drehen sich wie Sonnenblumen |
-| 2 Fix it or pay 3:10 | Natriumlicht des Parkplatzes | Bernstein, Oliv, Violett | **2.10** Balken hoch wie ein Haus · **2.28** Schleuse |
-| 3 Die Treppe in Baltimore 5:39 | tiefe Abendsonne auf Backstein | Terrakotta, Aprikose, Marmorweiß | **3.03** Platz · **3.14** Handschellen |
-| 4 Drei Tafeln 7:40 | Lampe über der Tafel, ab 4.16 eine Stufe dunkler | Tafelgrün, Kreide, dann Nachtblau | **4.02** Berg · **4.18** das dunkle Oberlicht |
-| 5 Das Nein 9:29 | Streifen unter einer Tür | Schwarzviolett, Gold | **5.12** drei Lider · **5.27** die kleine Klinke |
-| 6 Sie wussten es 11:29 | Taschenlampe im Staub | Ocker, Schiefer | **6.20** Halle · **6.26** gegen den Sturm |
-| 7 Die Tür von innen 14:12 | Scheinwerfer, dann Verandalicht im Regen | Türkis, Regenblau, warmes Holz | **7.09** Fahrt durch die Nacht · **7.28** das Telefon über der Schwelle |
-| 8 Alle Anrufe zugleich 16:51 | Anbruch des Tages | Rosé, Gold, zartes Cyan | **8.01** · **8.12** |
-| Schluss 18:05 | dieselbe Straße, dann ein warmer Abend | Nachtblau wird Aprikose | **S.12** Blase als Mond · **S.16** Heimweg ohne Angst |
+| Hook 0:00 | Straßenlampe und Sprechblase | Nachtblau, Bernstein, Cyan | **H.01** · **H.16** das Tuch |
+| 1 Die vier Worte 0:53 | Cyan-Licht, dann kalter Morgen | Petrol, Stahl, nasser Asphalt | **1.06** Fäden in einer Hand · **1.26** Kameras drehen sich wie Sonnenblumen |
+| 2 Fix it or pay 3:03 | Natriumlicht des Parkplatzes | Bernstein, Oliv, Violett | **2.10** Balken hoch wie ein Haus · **2.28** Schleuse |
+| 3 Die Treppe in Baltimore 5:20 | tiefe Abendsonne auf Backstein | Terrakotta, Aprikose, Marmorweiß | **3.03** Platz · **3.14** Handschellen |
+| 4 Drei Tafeln 7:13 | Lampe über der Tafel, ab 4.16 eine Stufe dunkler | Tafelgrün, Kreide, dann Nachtblau | **4.02** Berg · **4.18** das dunkle Oberlicht |
+| 5 Das Nein 8:46 | Streifen unter einer Tür | Schwarzviolett, Gold | **5.12** drei Lider · **5.27** die kleine Klinke |
+| 6 Sie wussten es 10:33 | Taschenlampe im Staub | Ocker, Schiefer | **6.20** Halle · **6.26** gegen den Sturm |
+| 7 Die Tür von innen 13:13 | Scheinwerfer, dann Verandalicht im Regen | Türkis, Regenblau, warmes Holz | **7.09** Fahrt durch die Nacht · **7.28** das Telefon über der Schwelle |
+| 8 Alle Anrufe zugleich 15:39 | Anbruch des Tages | Rosé, Gold, zartes Cyan | **8.01** · **8.12** |
+| Schluss 16:42 | dieselbe Straße, dann ein warmer Abend | Nachtblau wird Aprikose | **S.12** Blase als Mond · **S.16** Heimweg ohne Angst |
 
 **Mäntel, eine Farbe je Person** (`WHO`): du gelb, dunkles kurzes Haar · die Person auf dem Heimweg orange · der Junge aus Kapitel 7 dunkelblau, ohne Namen · Kym Worthy petrolfarbenes Kostüm, nur von hinten · die Frau an der Tür moosgrün · der junge Mann in Baltimore schiefergrau · die drei auf der Treppe: Mantel mit Marke, Strickmütze, Mappe · das Kind dunkles Violett · der Falsche hat keine Figur, nur Mantel, Ärmel oder Schatten. Alle anderen Indigo, Pflaume, Schiefer. Keine Porträts, keine Logos außer denen der drei KIs.
 
@@ -91,6 +91,23 @@ Hinter „⇐“ steht in jeder Bildzeile, aus welchem Ding des vorigen Bildes s
 
 | von | nach | was sich verwandelt |
 |---|---|---|
+| H.01 | H.02 | Die ganze Straße schrumpft in den Rahmen des Telefons, die Blase bleibt dieselbe Blase |
+| H.02 | H.03 | Der Lichtteich der Laterne draußen richtet sich auf und ist der mittlere von drei Teichen genau von oben (die einzige Kreisöffnung des Hooks) |
+| H.03 | H.04 | Die Straße mit dem Schatten rollt sich als Teppich auf, darunter liegt der dunkle Raum, die Rolle landet auf deiner Schulter |
+| H.04 | H.05 | Die Rolle fällt, wird breit wie der Raum und rollt nach hinten aus: der Teppich ist der Boden, aus dem die Stadt aufsteht |
+| H.05 | H.06 | Beat: das Schild END CRIME fällt an zwei Schnüren ins Bild |
+| H.06 | H.07 | Die rechte Schnur des Schildes wird der Papierstreifen aus der Gemini-Scheibe, das Schild fällt aus dem Bild, die Kamera fährt nach rechts hinunter |
+| H.07 | H.08 | Beat: das Tuch rutscht vom Objektiv, der Blick leuchtet Wort für Wort aus |
+| H.08 | H.09 | Das fallende Tuch weht bildfüllend vorbei und gibt deinen Bildschirm frei |
+| H.09 | H.10 | Der blinkende Schreibstrich wird rund und ist dein Punkt auf der Karte, die Tastenreihen werden Häuserblöcke |
+| H.10 | H.11 | Der Punkt weitet sich zum Cyan-Kreis, die Karte kommt so nah, bis man auf der Straße steht |
+| H.11 | H.13 | Beats: ein zweiter Kreis um dich, dann steigt die Kamera, die Spuren der beiden Kreise weben die Stadt zu |
+| H.13 | H.14 | Das Gewebe bleibt Masche für Masche liegen und ist ein Vorhang, unter dessen Kante du stehst |
+| H.14 | H.15 | Der aufgeribbelte Faden legt sich als Küstenlinie auf den Boden, die Kamera senkt sich mit |
+| H.15 | H.16 | Das Tuch aus deiner Hand fliegt hinauf, strafft sich und ist die Leinwand vor dem riesigen Auge |
+| H.16 | H.17 | Die Leinwand fällt nach vorn und liegt als Straße, die vier Nähte rücken auf die beiden Äste der Gabelung, das Auge weicht zurück an seinen Mast |
+| H.17 | H.18 | Der Riss läuft bis in den Himmel, beide Hälften fahren auseinander, dahinter liegt die Straße vom Anfang |
+| H.18 | 1.01 | Naht: das Tuch zieht quer von links oben nach rechts unten zu. `tuchBlende` steht bei t = 53,74 auf u = 1, 1.01 beginnt dort und lässt u auf 2 laufen |
 
 ## Genauigkeit
 - **Nie zeigen:** Gewalt, Opfer, Kinder in Gefahr. Türen, Licht, Schatten, Telefon genügen. Keine Küchentische, Bäckereien, Kaffeetassen, Großmütter (Lino, 30.12.).
