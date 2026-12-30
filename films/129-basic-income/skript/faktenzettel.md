@@ -36,6 +36,14 @@
 27. Claude: "If a machine took over your work, its owner pays a large part of what it earns into the common pot." Claude: "No tax rate replaces goods that were never made." Astra: "You have lost your job, but your income has not disappeared." [K4]
 28. Chance of the full plan in America by 2030: Claude 2%, Astra 2%, Gemini under 5%. [K4]
 
+## Real people and the study (added 30.12.)
+29. Jess Torgerson, artist, Fergus Falls: "Before the guaranteed income, I was working 60 hours a week, which didn't leave time for the things that interest me." Letter to the Minnesota House, 19 March 2024. [P1]
+30. Lisa, single mother of three, Texas, $1,000 a month: "If I didn't have that money, there is no way I could have taken that pay cut." Two years later: over $75,000, two promotions. [P2]
+31. Nikisha, three children, rural, same study: "I was grateful to receive it, but I don't really feel like it made a major difference in my life." [P2]
+32. LeAndra Estis, Saint Paul, $500 a month: bought a large sofa. Her brother had pancreatic cancer and died five months later, the family gathered at her home. Hearing, Minnesota House, 12 March 2024. [P1]
+33. 1,000 people got $1,000 a month for three years: 2.0 points fewer in work, 1.3 to 1.4 hours less a week, about $1,500 less own income a year. [NBER 32719](https://nber.org/papers/w32719)
+34. "What would you do if your income were taken care of?" World's largest poster, Geneva, 2016. [Guinness](https://guinnessworldrecords.com/news/charity/2016/5/swiss-group-creates-largest-poster-ever-to-support-vote-for-basic-income-429715)
+
 ---
 
 ## Quellen (geöffnet 30.12.2026)
@@ -49,3 +57,4 @@
 - **K1:** Gespräche, Weg A, Runde 2 bis 4. **K2:** Gespräche, Weg B, B1 bis B3: [Claude](../code/docs/gespraeche/claude.md), [Astra](../code/docs/gespraeche/astra.md), [Gemini](../code/docs/gespraeche/gemini.md).
 - **K3, K4:** Runden B4 und B5 in denselben Dateien, geprüft in [AUSWERTUNG.md](../code/docs/AUSWERTUNG.md).
 - **Für später:** Die amtliche Armutsgrenze beruht auf einem Essensbudget für Notzeiten von 1963, mal drei, seither nur an Preise angepasst ([HHS](https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/further-resources-poverty-measurement-poverty-lines-their-history/history-poverty-thresholds)).
+- **P1, P2:** Fundstellen im privaten Repo `good-takeoff-intern/uebergabe/129/`.

@@ -1,6 +1,6 @@
 # Gerüst, Film #129 „I Asked 3 AIs to Make Basic Income Work“
 
-Stand 30.12.2026, Entwurf, wartet auf Linos Ja. Text der ersten Minuten: [einstieg-v6.txt](einstieg-v6.txt), Fakten: [faktenzettel.md](faktenzettel.md). Länge: 15 bis 25 Minuten, je nach Geschichte.
+Stand 30.12.2026. Aufbau von Lino freigegeben, Skript folgt. Text der ersten Minuten: [einstieg-v6.txt](einstieg-v6.txt), Fakten: [faktenzettel.md](faktenzettel.md). Länge: rund 30 Minuten (Lino, 30.12.).
 
 ## Fundament
 - **Fokussatz:** Drei KIs bauen ein Grundeinkommen, von dem man würdig leben kann, und finden die Quelle, die auch dann trägt, wenn Maschinen die Arbeit machen: die Maschinen selbst.
@@ -9,16 +9,58 @@ Stand 30.12.2026, Entwurf, wartet auf Linos Ja. Text der ersten Minuten: [einsti
 - **Missverständnis:** Wenn niemand mehr verdient, ist kein Geld mehr da.
 - **Kernsatz (Claude im Experiment):** Pay everyone first and settle up later, so the money is already there on the day the job is gone.
 
-## Ablauf
-**Einstieg (rund 5 Minuten, als Hörprobe fertig).** Was ein verlorener Job kostet. Auftrag an die drei KIs. Erster Versuch mit festem Betrag geht sich nicht aus. Dann der Plan im Alltag: 2.300 $, der Millionär, der Morgen, an dem die Karte nicht mehr öffnet. Dann der Härtetest: halbe Arbeit weg, der Plan bricht. Alle drei finden allein dieselbe Quelle. Auf dem Papier geht es sich aus. Letzte Frage: Keine der drei glaubt, dass es kommt. Was wissen sie über uns?
+## Zwei rote Fäden (Lino, 30.12.)
+- **Kopf:** Who pays?
+- **Herz:** What would you do if your income were taken care of? Die Frage stand im Mai 2016 in Genf auf dem größten Plakat der Welt, vor der Schweizer Abstimmung ([Guinness](https://guinnessworldrecords.com/news/charity/2016/5/swiss-group-creates-largest-poster-ever-to-support-vote-for-basic-income-429715)).
 
-**Station 1: Wer zahlt wirklich.** Küchentisch: wer mehr hat, wer mehr zahlt, was die Eigentümer behalten. Dann die Frage, die jeder stellt: Warum nicht einfach die Reichen oder die Börse besteuern? Sie haben es gerechnet: Vermögen hilft, reicht allein aber nicht. Finanzgeschäfte bringen noch weniger. Hier trennen sich die drei: Claude und Gemini holen etwas aus großen Erbschaften, Astra aus Land. Dann die Frage der Fairness (**Linos Gedanke, 30.12., unser Argument, nie als Aussage der KIs**): Die Maschinen haben aus dem gelernt, was Menschen geschrieben, gebaut und herausgefunden haben. Darum ist es gerecht, dass alle am Gewinn beteiligt sind. Vorher mit den älteren Filmen abgleichen („Ein Erbe, kein Almosen“, Film 5), nicht wiederholen. Neue Frage: Und wenn die Firmen das Geld einfach wegbringen?
+## Ablauf (von Lino freigegeben 30.12., rund 30 Minuten, rund 4.900 Wörter)
 
-**Station 2: Die KIs versuchen, ihren Plan kaputt zu machen.** Zuerst der Einwand, den jeder hat (Lino, 30.12.): Die Firmen ziehen weg. Die Abgabe zählt, wo verkauft wird, nicht wo die Firma sitzt (so rechnen alle drei; Claude: „the levy is charged where things are sold, not where the owner lives“). Wer wegzieht und weiter in Amerika verkauft, zahlt weiter. Offen bleibt, was versteckt wird. Ein Drittel entkommt: Bei zwei von drei hält der volle Betrag. Das Land produziert weniger: Bei zwei von drei schrumpft er. „No tax rate replaces goods that were never made.“ Dazu die Mieten (eine Million neue Wohnungen im Jahr) und die Frage, ob wir dann aufhören zu arbeiten (Studie mit 1.000 $ im Monat). Echte Fehler, die sie beieinander fanden. Neue Frage: Woran hängt es dann?
+Einwände stehen dort, wo der Zuschauer sie denkt, nie als Liste. Beispiele heißen „Say you drive a truck“, keine erfundenen Figuren. Weg bleiben Steuertabellen, die einzelnen KI-Runden und die meisten Prozentzahlen.
 
-**Station 3: Es hängt an uns.** Zwei Prozent bis 2030. Nicht die Rechnung ist das Hindernis, sondern der frühe Beschluss: Steuer und Zahlung in einem Gesetz, bevor die Jobs weg sind. Was die Chance hebt: klein anfangen, eine Region zuerst, jeder Haushalt sieht sein eigenes Ergebnis. Wächst das Land durch die Maschinen, wächst der Betrag mit. Linos Ausblick: Früher oder später brauchen alle Länder so ein System (als Ausblick, nicht als Tatsache). Danach Europa und die Welt: gleiche Regel, anderer Betrag (Recherche fehlt noch).
+**1. Der Versuch (0:00 bis 5:20).** Hörprobe v6. Was ein verlorener Job kostet, der Auftrag, der erste Versuch, der sich nicht ausgeht, dann der Plan, der sich auf dem Papier ausgeht. Endet offen: Keine der drei glaubt, dass es kommt.
 
-**Schluss: Der Plan, der sich ausgeht.** Noch einmal der Morgen mit der Karte, diesmal ist das Geld schon da, und man sieht, wer es eingezahlt hat. Der ganze Plan in fünf einfachen Sätzen.
+**2. Wer zahlt? (5:20 bis 11:00).** Say you own a lot: Was ändert sich für dich, was behältst du?
+- Einwand „Das ist unbezahlbar“: Der Lohn ist weg, die Arbeit nicht. Das Geld liegt jetzt bei den Eigentümern der Maschinen.
+- Einwand „Geld für Reiche“: Alle bekommen es, wer genug verdient, zahlt es zurück.
+- „Warum nicht nur Vermögen oder Börse?“: Hilft, reicht allein nicht. Hier trennen sich die drei KIs.
+- Einwand „Die Firmen ziehen weg“ (Lino): Die Abgabe zählt, wo verkauft wird. Offen bleibt, was versteckt wird.
+- Schluss mit Linos Fairness-Gedanken, als **unser** Argument, nie als Aussage der KIs: Die Maschinen haben aus dem gelernt, was Menschen geschrieben und gebaut haben.
+- Weiter mit: Schön gerechnet. Aber kommt es bei denen an, die es brauchen?
+
+**3. Hilft es denen, die es brauchen? (11:00 bis 15:30).** Zuerst say you raise a child alone on a low wage: klar im Plus. Dann ehrlich say you are both retired: Zwei durchschnittliche Renten liegen über dem Betrag, das Paar bekommt nichts dazu und zahlt die Verkaufssteuer. Rechnung: [AERMSTE.md](../code/docs/AERMSTE.md).
+- Einwand „Die Ärmsten verlieren, wenn alte Hilfen wegfallen“: Alte Hilfe endet erst, wenn man mehr bekommt als vorher.
+- Einwand „Dann steigen die Mieten“: Darum plant der Entwurf rund eine Million neue Wohnungen im Jahr. Ohne sie geht ein Teil an die Vermieter.
+- Weiter mit: Und wenn für alle gesorgt ist, steht dann noch jemand auf?
+
+**4. Was würdest du tun? (15:30 bis 24:30, stärkster Teil).** Das Plakat in Genf. Say you drive a truck, und der Truck fährt jetzt allein. Dann echte Menschen, die Geld bekommen haben:
+1. **Jess Torgerson**, Künstlerin, Fergus Falls, Minnesota. Vorher 60 Stunden Arbeit in der Woche. Danach Zeit für das, was ihr und dem Ort wichtig ist.
+2. **Lisa**, alleinerziehend, drei Söhne, Texas, 1.000 $ im Monat. Nahm eine schlechter bezahlte Stelle mit Zukunft an. Zwei Jahre später zwei Beförderungen und über 75.000 $.
+3. **Nikisha**, drei Kinder, auf dem Land, gleiche Studie. Bei ihr änderte sich wenig: keine Jobs in der Nähe, Betreuung zu teuer. Das nimmt dem Film den Werbeton und führt zur Frage, warum der Betrag zum Leben reichen muss.
+4. **LeAndra Estis**, Saint Paul, 500 $ im Monat. Sie kaufte ein großes Sofa. Ihr Bruder hatte Krebs. In seinen letzten fünf Monaten hatte die ganze Familie dort Platz. Die Antwort auf die Frage, die keine Statistik gibt. Höhepunkt.
+- Einwand „Die geben es für Drogen aus“: sagt ein Abgeordneter in derselben Anhörung. Fair zeigen, nicht vorführen.
+- Einwand „Dann arbeitet niemand mehr“: Studie mit 1.000 $ im Monat, drei Jahre: rund 1,3 bis 1,4 Stunden weniger pro Woche, 2 Prozentpunkte weniger in Arbeit, eigenes Einkommen rund 1.500 $ im Jahr niedriger ([NBER 32719](https://nber.org/papers/w32719)). Also weniger, aber nicht nichts. Dazusagen: Das Geld war befristet und kleiner als in unserem Plan.
+- Einwand „Arbeit gibt Sinn“: Der Plan nimmt niemandem die Arbeit weg, nur den Zwang.
+- **Nicht wiederholen aus Film 5:** der Morgen mit der Nachricht am Handy, Lottogewinner, Kenia, Elon Musk, Bronnie Ware.
+- Weiter mit: Wenn das Geld reicht und die Menschen es gut verwenden, warum glauben die drei nicht daran?
+
+**5. Warum glauben die KIs nicht daran? (24:30 bis 30:00).** Zwei Prozent bis 2030. Nicht nur die Politik: Entkommt ein Drittel, hält der volle Betrag bei zwei von drei. Produziert das Land weniger, schrumpft er bei zwei von drei. „No tax rate replaces goods that were never made.“ Wie ein Land anfangen könnte: klein, eine Region zuerst, Steuer und Zahlung in einem Gesetz. Dann Europa und die Welt (Recherche fehlt). Linos Ausblick, als Ausblick und nicht als Tatsache: Früher oder später brauchen alle Länder so etwas. Zurück zum Einstieg: Der Job ist weg, das Geld ist schon da. Letzte Worte: die Frage vom Plakat, an den Zuschauer.
+
+**Fragen, die weiterziehen (Mid-Rolls, sechs Stellen):** rund 5:20, 9:00, 13:00, 17:30, 21:30, 25:30. Jede vor einer offenen Frage, nie mitten in einer Geschichte.
+
+## Echte Aufnahmen: Was dürfen wir?
+
+**Grundsatz:** Der Film ist ohne fremden Ton vollständig. Jede Geschichte erzählt unsere Stimme mit eigener Animation und kurzem, belegtem Zitat. Originalton ersetzt höchstens eine Zitatkarte, der Text davor und danach bleibt gleich. So braucht es keine zwei ganzen Filme.
+
+| Stelle | Aufnahme | Dürfen wir? | Ersatz |
+|---|---|---|---|
+| LeAndra Estis, Sofa | Anhörung im Parlament von Minnesota, 12.3.2024 | **Gelb.** Urheberrecht besteht, das Haus verlangt bei Verwendung die Nennung „Minnesota House of Representatives“. Kurz und besprochen wie unsere anderen Clips | Zitatkarte |
+| Abgeordneter, „will be abused“ | dieselbe Anhörung | **Gelb**, wie oben. Beide Clips zusammen höchstens 20 s | Zitatkarte |
+| Jess Torgerson | keine eigene Aufnahme. Ihr Zitat steht im öffentlichen Brief an das Parlament | nur Text | ist schon Ersatz |
+| Lisa, Nikisha | OpenResearch | **Rot.** Bedingungen erlauben nur private, nicht kommerzielle Nutzung und keine Weitergabe. Zu beiden gibt es nur Text | nacherzählen, je ein kurzes Zitat mit Quelle |
+
+Geprüft und nicht genommen: Programmvideo der Stadt Los Angeles (Musik im Ton), GiveDirectly (Kenia, schon Film 5), PBS, CBS, Hessischer Rundfunk (Sender, nur Zitatkarte), bpb-Podcast (Lizenz verbietet kommerzielle Nutzung).
+
+Fundstellen, Zeitmarken und Wortlaut liegen im privaten Repo `good-takeoff-intern/uebergabe/129/`. Die Regel nennt 5 bis 10 Clips pro Film, hier stehen erst zwei. Weitere aus grünen Quellen (Labore, Kongress) für Teil 2 und 5 beim Skript suchen.
 
 ## Genau bleiben
 - Beträge, Lücken und Chancen sind Schätzungen der KIs, nicht amtlich. Im Bild „AI estimate“.
@@ -28,11 +70,13 @@ Stand 30.12.2026, Entwurf, wartet auf Linos Ja. Text der ersten Minuten: [einsti
 - „Geht sich aus“ heißt: auf dem Papier, in den vier gerechneten Fällen. Bedingungen immer dazusagen. Getrennt davon die Chance, dass es jemand beschließt.
 - „Alle drei fanden dieselbe Quelle“ stimmt für den Härtetest, dort antwortete jede allein. Den letzten Plan schrieben sie mit Kenntnis der anderen Reparaturen.
 - Nicht „gescheitert“, sondern „ging sich nicht aus“ (Lino, 30.12.).
+- Echte Menschen: nur sagen, was belegt ist. Lisa und Nikisha sind die Namen auf der Seite der Studie, ob sie echt sind, steht dort nicht. Keiner von ihnen bekam ein Grundeinkommen zum Leben, sondern 500 oder 1.000 $ im Monat auf Zeit.
 - Keine Gruppe als Gegner, auch nicht die Eigentümer: Sie behalten im 50-%-Fall mehr als heute.
 
 ## Kritik am Einstieg
 Vier Runden mit frischen Zuschauer-Kritikern, Noten Bindung / Staunen / Neuheit: v2 7,5 / 6,5 / 8, v3 7,5 / 7 / 7, v4 7,5 / 6,5 / 7,5, v5 8 / 7 / 8. Die Änderungen aus Runde vier stecken in v6, v6 selbst ist nicht mehr benotet. Ziel laut Skill ist über 8. Schwächste Stelle: Staunen in der Mitte (Miete, Einkauf). Beim ganzen Skript weiter prüfen.
 
 ## Offen
-- Lino: Ja zum Ablauf und zur Hörprobe?
+- Originalton der Anhörung anhören, Wortlaut und Schnitt prüfen (bisher nur automatische Untertitel). Name des Abgeordneten prüfen.
+- Anfrage bei OpenResearch: entscheidet Lino. Der Film braucht sie nicht.
 - Übertragung auf Europa und die Welt recherchieren.
