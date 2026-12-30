@@ -4,9 +4,9 @@ Stand 30.12.2026, Konto B. **In Produktion, von Lino am 30.12. komplett freigege
 
 **Produktion:** Stimme fertig (74 Aufnahmen, 26:51, Wortlaut per Whisper geprüft). `tools/akzent_check.py` meldet t21, t31 und t46 „ohne r“, das ist ein Messfehler: „dollars“ und „whether“ misst es in fast jeder Aufnahme so. Zeitachse: `audio/timeline.py`. Drei Interviews (C1 bis C3) und die echten Aufnahmen vom Plakat in Genf (G1, CC BY, Daniel Häni) werden geschnitten. Der Bau läuft nach der Tabelle „Bau-Stationen“ in MOTION.md.
 
-**Gebaut:** Station A (H.01 bis 1.14), Kritik Runde 1 eingearbeitet ([kritik/a-1.md](kritik/a-1.md)), Endnote aus Runde 2 fehlt noch. Musik: 12 Stücke erzeugt, Vorgaben in `audio/music/prompts.json`.
+**Gebaut:** Station A (H.01 bis 1.14), Kritik Runde 1 eingearbeitet ([kritik/a-1.md](kritik/a-1.md)), Endnote aus Runde 2 fehlt noch. Station B (2.01 bis 2.47) und D (3.51 bis 3.98) gezeichnet, Kritik fehlt noch. Musik: 12 Stücke erzeugt, Vorgaben in `audio/music/prompts.json`.
 
-**Wartet auf Lino:** Die drei KIs sollen im Bild erkennbar sein. Eine Probe zeigt sie als kleine Figuren mit ihrem Logo als Kopf. Bis zur Antwort werden nur Szenen ohne KIs gebaut, danach kommen die Figuren auch in Hook und Kapitel 1.
+**Die drei KIs (Lino hat am 30.12. Ja gesagt):** kleine Figuren mit ihrem Logo als Kopf, gemeinsames Bauteil `bausatz/ai-figures.mjs`, gilt für alle KI-Filme (#129 bis #132).
 
 **Erledigt:** Fragen ([FRAGEN.md](FRAGEN.md)), Weg A mit 2.500 $ (vier Runden), Weg B mit offener Frage (fünf Runden, zuletzt Härtetest und Schlussplan ohne Lücke), alles im Wortlaut ([gespraeche/](gespraeche/)), Auswertung ([AUSWERTUNG.md](AUSWERTUNG.md)), Ablauf ([GERUEST.md](../../skript/GERUEST.md)), Fakten ([faktenzettel.md](../../skript/faktenzettel.md)), Einstieg ([einstieg-v6.txt](../../skript/einstieg-v6.txt)). Hörprobe nur im Projektordner `film-129/`, jederzeit neu erzeugbar mit `films/130-one-trillion-planet/code/audio/hoerfassung_kokoro.py`.
 
