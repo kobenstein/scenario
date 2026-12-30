@@ -5,16 +5,16 @@
 Baut Konto A, Branch `claude/project-thread-m4m32x`. Termin vorerst Mittwoch, 6.1.2027, 17:00 Uhr Wien.
 
 ## So geht es weiter
-1. **Jakob nimmt das Skript ab.** Er will diesen Film zuerst abnehmen („weil das ist ein wichtiger Film, den möchte ich abnehmen zuerst“, 30.12.). Sein Ja kann auch über Linos Konto kommen. Änderungswünsche noch am selben Tag ins `regeln/feedback-log.md`, danach nur die geänderten Sätze neu prüfen.
+1. **Jakob nimmt das Skript ab** und will diesen Film zuerst abnehmen („weil das ist ein wichtiger Film, den möchte ich abnehmen zuerst“, 30.12.). Das Ja kann auch über Linos Konto kommen. Änderungswünsche noch am selben Tag ins `regeln/feedback-log.md`, danach nur die geänderten Sätze neu prüfen.
 2. **Pause, auch nach dem Ja** (Jakob, 30.12., wegen des Budgets): #120 und #131 werden zuerst fertig. Keine Stimme, kein Bildplan, kein Bau, bis der Koordinator sich meldet.
 3. **Zeitkritische Fakten neu prüfen** (Liste unten), erst dann die Stimme erzeugen.
 4. Clips holen und am Ton prüfen, Bildplan, Bau, Musik, Geräusche, Render nach dem Skill `good-takeoff-pipeline`.
 5. Fertig und geprüft darf der Film ohne weitere Rückfrage privat hochgeladen und eingeplant werden (Jakob, 30.12., 15:13 UTC).
 
 ## Entschieden (Jakob, 30.12.2026)
-- Das alte Skript (vo-v8) ist verworfen: Die Liste der Probleme war ihm zu eng. Die drei KIs wurden offener neu gefragt, jede schrieb ihr eigenes Wahlprogramm ohne feste Zahl von Gesetzen und ohne vorgegebenes Ziel.
+- Das alte Skript (vo-v8) ist verworfen: Die Liste der Probleme war Jakob zu eng. Die drei KIs wurden offener neu gefragt, jede schrieb ihr eigenes Wahlprogramm ohne feste Zahl von Gesetzen und ohne vorgegebenes Ziel.
 - **Thumbnails A, B, C sind so freigegeben, ohne KI-Logos, nichts mehr ändern:** A Berg „AI INVENTED A POLITICAL PARTY“, B Wahlurne „VOTE FOR AI'S PARTY?“, C Zylinder „AMERICA, MEET THE AI PARTY“. Alle drei Motive müssen im Film vorkommen.
-- **Grundeinkommen:** Der Text ist freigegeben, klar als seine Meinung mit offener Frage. Er steht jetzt im Abspann, nach dem letzten Satz der Geschichte. Ob er bleibt, entscheidet Jakob beim Hören. „this video“ meint #129, nur wenn der Film dann öffentlich ist.
+- **Grundeinkommen:** Der Text ist freigegeben, klar als Jakobs Meinung mit offener Frage, und steht jetzt im Abspann nach dem letzten Satz der Geschichte. Ob der Text bleibt, entscheidet Jakob beim Hören. „this video“ meint #129, nur wenn der Film dann öffentlich ist.
 
 ## Worum es geht
 Drei KIs schreiben je ein Wahlprogramm für die USA, zusammen 25 Gesetze. Dann stimmen sie ab, ohne zu wissen, von wem welches Gesetz stammt. Sechs bleiben übrig (The Repair Party). Jede Maschine stimmt dabei gegen ihre eigene Idee für mehr Vertrauen. Der Zuschauer stimmt die ganze Zeit mit, der Erzähler hält einen Daumen auf die Namen. Erst dann zeigt der Film, nach welcher Partei die Gesetze klingen, und am Schluss, dass die meisten Republikaner und die meisten Demokraten sich bei über hundert Vorschlägen einig sind.
