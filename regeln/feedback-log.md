@@ -138,4 +138,6 @@ Jakobs Skript- und Hörfassungs-Feedback kommt ab jetzt wieder hierher: Datum ·
 ## 2026-12-30 · Drei-KI-Filme (#129, #130, #131, #132): die KIs müssen erkennbar sein
 - Lino: „was wichtig is bei den ki filmen die 3 KIs sollen erkennbar sein als die die sie sind? vl mit gezeichneten logos in unserem stil aber so das man ihre logos klar erkennt?“
   → Vorgabe: Claude, ChatGPT (Astra) und Gemini sind im Bild sofort als sie selbst zu erkennen, am besten mit ihren Logos, gezeichnet in unserem Stil.
-  → Ein gemeinsamer Logo-Satz für alle vier Filme. Er entsteht bei #129 in Konto B und kommt auf main. #131 und #132 verwenden genau diesen Satz und zeichnen keinen eigenen. Bis er da ist, die Stellen im Bildplan freihalten.
+  → Ein gemeinsamer Logo-Satz für alle vier Filme. Er entsteht bei #129 in Konto B und kommt auf main. #131 und #132 verwenden genau diesen Satz und zeichnen keinen eigenen.
+- Lino, kurz danach: „oder alle 3 als männchen? die gegeneinander argumentiern usw?“
+  → **Offen:** Reine Logos oder Männchen mit Logo als Kopf entscheidet Lino nach einer Probe aus #129. Szenen mit den KIs erst zeichnen, wenn der gemeinsame Satz auf main liegt. Alles andere kann vorher laufen.
