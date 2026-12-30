@@ -1,0 +1,3224 @@
+[
+{
+"id": "H.01",
+"start": 0.73,
+"dur": 5.55,
+"text": "Last summer, heat killed an estimated fifty thousand people in Europe's cities.",
+"type": "W",
+"picture": "LEITBILD-Zimmer: ein Schlafzimmer unterm Dach in einer heißen Nacht, zugezogene Vorhänge, durch den Spalt fällt ein schmaler amberfarbener Lichtstreif quer über das Bett; „fifty thousand“ die Zahl steht als Lichtschrift auf dem Vorhangstoff, der sich kaum bewegt",
+"mark": "N*"
+},
+{
+"id": "H.02",
+"start": 6.28,
+"dur": 4.22,
+"text": "For most of them, researchers say, the reason was climate change.",
+"type": "E",
+"picture": "Derselbe Vorhang von ganz nah: hinter dem Stoff wird es heißer und heller, vom Amber zum fast weißen Gold; „climate change“ die Stofffalten sind Messstreifen, von Falte zu Falte heller (Quelle klein: ESTIMATE · EUROPEAN CITIES · SUMMER 2026)",
+"mark": "B"
+},
+{
+"id": "H.03",
+"start": 10.5,
+"dur": 2.41,
+"text": "Heat doesn't look like a disaster.",
+"type": "S",
+"picture": "Die Straße vor dem Haus am Tag, alles friedlich, blauer Himmel, ein Hund liegt flach im einzigen Schattenstreifen: nichts sieht nach Unglück aus ⇐ der Lichtspalt im Vorhang wird zum Sonnenstreif auf dem Pflaster",
+"mark": "N"
+},
+{
+"id": "H.04",
+"start": 12.91,
+"dur": 4.53,
+"text": "It looks like a bedroom with the curtains closed, and a night that won't cool down.",
+"type": "S",
+"picture": "Aufsicht aufs Bett: jemand liegt wach auf der Decke, ein nasses Tuch auf der Stirn, ein Ventilator schiebt die Luft nur im Kreis; „won't cool down“ der Mondfleck auf dem Laken glüht warm statt kühl ⇐ der Schatten des Hauses kippt und wird zum Bett",
+"mark": "N"
+},
+{
+"id": "H.05",
+"start": 17.44,
+"dur": 2.23,
+"text": "And heat is only the start.",
+"type": "M",
+"picture": "Der Mondfleck läuft über die Bettkante und breitet sich als trockene Erde aus",
+"mark": "B"
+},
+{
+"id": "H.06",
+"start": 19.67,
+"dur": 6.69,
+"text": "With it come failing harvests, dry wells, floods, and millions of people who have to leave home.",
+"type": "M",
+"picture": "Eine einzige lange Fahrt über ein Land wie ein Wandteppich: „harvests“ Ähren knicken in Reihen um · „wells“ ein Eimer schlägt unten auf Stein · „floods“ braunes Wasser steht bis zu den Fensterbänken · „leave home“ eine Menschenreihe mit Bettzeug auf dem Rücken zieht über die Hügelkante ⇐ aus dem Mondfleck wird das Ährenfeld",
+"mark": "N*"
+},
+{
+"id": "H.07",
+"start": 26.36,
+"dur": 5.66,
+"text": "Today, very few people live in places where even the average day is dangerously hot.",
+"type": "E",
+"picture": "Weltkarte aus Lichtpunkten wie eine Tischdecke auf einem runden Tisch; „very few“ nur an zwei winzigen Stellen glüht es amberfarben (Sahararand) ⇐ die Menschenreihe läuft in die Punkte der Karte aus",
+"mark": "N"
+},
+{
+"id": "H.08",
+"start": 32.02,
+"dur": 4.26,
+"text": "On today's path, by the end of the century, it could be two billion.",
+"type": "E",
+"picture": "Die Glut läuft wie ein Brandloch in Stoff rund um den Äquator, still und breit; „two billion“ die Zahl steht groß über dem glimmenden Rand",
+"mark": "B*"
+},
+{
+"id": "H.09",
+"start": 36.28,
+"dur": 8.69,
+"text": "So I took three rivals, built by companies that compete with each other: Claude, Gemini, and GPT Astra, from the makers of ChatGPT.",
+"type": "E",
+"picture": "Drei Cyan-Scheiben gehen über dem Tisch auf wie drei Monde, jede anders: CLAUDE mit einem dicken Ring, GEMINI mit zwei verschränkten Ringen, GPT ASTRA mit einem Punkt auf einer Umlaufbahn; jeder Name landet auf seinem Wort, sie rücken voneinander ab ⇐ der Brandrand hebt sich als Ring ab",
+"mark": "N*"
+},
+{
+"id": "H.10",
+"start": 44.97,
+"dur": 5.95,
+"text": "I gave them an extra trillion dollars a year, on paper, to keep the Earth a place we can live.",
+"type": "M",
+"picture": "DER TOPF: du, winzig im gelben Mantel, schiebst einen haushohen goldenen Suppentopf mit zwei Henkeln über den Boden vor die drei Scheiben; „trillion“ $1,000,000,000,000 A YEAR ist in seinen Rand getrieben, „on paper“ er steht auf einem Bogen Papier, der sich unter ihm wellt",
+"mark": "N*"
+},
+{
+"id": "H.11",
+"start": 50.92,
+"dur": 2.17,
+"text": "First, each planned alone.",
+"type": "E",
+"picture": "Drei hohe Paravents klappen zwischen den Scheiben auf, jede arbeitet für sich, ihr Licht nur in ihrer Nische ⇐ die drei Wellen im Papier stellen sich als Wandschirme auf",
+"mark": "N"
+},
+{
+"id": "H.12",
+"start": 53.09,
+"dur": 2.9,
+"text": "You might expect a giant mirror in space.",
+"type": "E",
+"picture": "Der Himmel klappt auf wie ein Zelt: ein riesiger runder Handspiegel hängt vor der Sonne, ein Griff wie im Bad, die Erde liegt in seinem Schatten, ein bisschen lächerlich",
+"mark": "N"
+},
+{
+"id": "H.13",
+"start": 55.99,
+"dur": 3.05,
+"text": "But all three came back with almost the same plan.",
+"type": "E",
+"picture": "Der Spiegel fällt weg, drei Bögen Papier gleiten aus den drei Nischen übereinander, gegen das Licht gehalten decken sich ihre Linien fast ganz ⇐ das Glas des Spiegels wird zum Leuchtkreis hinter den Bögen",
+"mark": "N"
+},
+{
+"id": "H.14",
+"start": 59.04,
+"dur": 3.9,
+"text": "And still, Claude gives the full plan at most one chance in ten.",
+"type": "E",
+"picture": "ZEHN HÄHNE: zehn Wasserhähne nebeneinander an einer langen dunklen Wand, jeder mit Handrad; nur unter dem letzten glimmt ein goldener Tropfen, die anderen bleiben dunkel; CLAUDE · AT MOST 1 IN 10 ⇐ die Linien der Bögen werden Rohre an der Wand",
+"mark": "N*"
+},
+{
+"id": "H.15",
+"start": 62.94,
+"dur": 2.2,
+"text": "Why, if they all agree?",
+"type": "M",
+"picture": "Du stehst winzig vor der Wand und legst die Hand an das Rad des letzten Hahns, der Tropfen fällt nicht",
+"mark": "B"
+},
+{
+"id": "1.01",
+"start": 65.14,
+"dur": 2.59,
+"text": "All three had been given the same words.",
+"type": "E",
+"picture": "Drei gleiche Umschläge gleiten im selben Augenblick in die drei Nischen, auf jedem dieselbe Zeile ⇐ der Tropfen löst sich und wird zum Siegel des Umschlags",
+"mark": "N"
+},
+{
+"id": "1.02",
+"start": 67.73,
+"dur": 6.79,
+"text": "\"Your job: stop the planet from getting any hotter, and protect people from the warming that can no longer be avoided.\"",
+"type": "E",
+"picture": "Der Satz selbst als Bauwerk: links „stop the planet from getting any hotter“ als schwerer Riegel vor einer Glut, rechts „protect people …“ als Dach, unter dem kleine Menschen stehen; beide Hälften bauen sich Wort für Wort im Takt auf",
+"mark": "N*"
+},
+{
+"id": "1.03",
+"start": 74.52,
+"dur": 3.01,
+"text": "You'd probably jump on the first half of that sentence.",
+"type": "E",
+"picture": "Alle Blicke gehen zum linken Riegel, dort drängen sich Leute und stemmen sich dagegen; du auch",
+"mark": "B"
+},
+{
+"id": "1.04",
+"start": 77.53,
+"dur": 2.53,
+"text": "Claude and Astra begin with the second.",
+"type": "E",
+"picture": "Zwei Scheiben (CLAUDE, GPT ASTRA) ziehen am Gedränge vorbei und bleiben über dem Dach rechts stehen",
+"mark": "B"
+},
+{
+"id": "1.05",
+"start": 80.06,
+"dur": 3.22,
+"text": "They begin with you, on the hottest night of the year.",
+"type": "M",
+"picture": "Unter dem Dach liegst du: dasselbe Schlafzimmer, aber jetzt von außen durch das Fenster gesehen, die Hitze flimmert über den Ziegeln ⇐ das gezeichnete Dach wird zum echten",
+"mark": "N"
+},
+{
+"id": "1.06",
+"start": 83.28,
+"dur": 2.36,
+"text": "Your phone buzzes before the heat arrives.",
+"type": "S",
+"picture": "Ganz nah am Nachttisch: das Telefon zittert über das Holz, stößt an ein Wasserglas, Kreise laufen im Wasser",
+"mark": "N"
+},
+{
+"id": "1.07",
+"start": 85.64,
+"dur": 2.83,
+"text": "It tells you how bad it will get, and where to go.",
+"type": "E",
+"picture": "Auf dem Bildschirm eine einfache Skala, die von Gelb zu Amber hinaufkriecht, dann ein Weg mit Punkten durch dein Viertel; TOMORROW 41°C · COOL ROOM 300 M",
+"mark": "B"
+},
+{
+"id": "1.08",
+"start": 88.47,
+"dur": 3.61,
+"text": "Down the street there's a cool room, open all night.",
+"type": "S",
+"picture": "Die Straße bei Nacht aus Augenhöhe: eine Turnhalle mit offenen Flügeltüren, kühles Licht fließt heraus wie Wasser über die Stufen, drinnen Feldbetten, Nachbarn, ein schlafendes Kind ⇐ der Punkteweg auf dem Bildschirm wird zum Gehweg",
+"mark": "N"
+},
+{
+"id": "1.09",
+"start": 92.08,
+"dur": 2.13,
+"text": "It doesn't sound like genius.",
+"type": "M",
+"picture": "Jemand reicht dir einen Pappbecher Wasser, sonst passiert nichts",
+"mark": "B"
+},
+{
+"id": "1.10",
+"start": 94.21,
+"dur": 5.58,
+"text": "But countries with good warning systems lose about six times fewer lives in disasters.",
+"type": "E",
+"picture": "Zwei gleich lange Gästebücher aufgeschlagen: links sechs volle Reihen kleiner Lichter, rechts eine; WITHOUT WARNING / WITH WARNING · ABOUT 6 TIMES FEWER DEATHS (UN) ⇐ die Reihen der Feldbetten werden zu den Reihen im Buch",
+"mark": "N*"
+},
+{
+"id": "1.11",
+"start": 99.79,
+"dur": 4.68,
+"text": "In twenty twenty-one, a heat wave killed people in Oregon and Washington.",
+"type": "E",
+"picture": "HITZEWELLE 2021: eine Straßenbahnoberleitung hängt schlaff durch, die Schienen in Portland wellen sich; OREGON · WASHINGTON 2021 als Straßenschild ⇐ Wärmebild der Straße",
+"mark": "N"
+},
+{
+"id": "1.12",
+"start": 104.47,
+"dur": 4.33,
+"text": "Vivek Shandas, a professor in Portland, had seen it coming.",
+"type": "M",
+"picture": "Ein Bericht mit Jahreszahl 2009 liegt aufgeschlagen auf dem heißen Asphalt, „seen it coming“ die Seite blättert um; der Papierrand wird der Bildrahmen des Clips",
+"mark": "N"
+},
+{
+"id": "1.13",
+"start": 108.8,
+"dur": 5.62,
+"text": "[CLIP C1]",
+"type": "C",
+"picture": "ORIGINAL FOOTAGE · VIVEK SHANDAS, House Science Committee 2021",
+"mark": "N"
+},
+{
+"id": "1.14",
+"start": 114.42,
+"dur": 3.28,
+"text": "And by the river, a new wall is waiting for the next flood.",
+"type": "M",
+"picture": "Querschnitt durch einen Fluss bei Hochstand: rechts wächst eine neue Mauer Stein auf Stein, dahinter liegen Gärten tiefer als das Wasser",
+"mark": "N"
+},
+{
+"id": "1.15",
+"start": 117.7,
+"dur": 2.03,
+"text": "You could never build that alone.",
+"type": "S",
+"picture": "Du allein mit einem einzigen Stein in den Armen vor der langen Mauerlücke, winzig",
+"mark": "B"
+},
+{
+"id": "1.16",
+"start": 119.73,
+"dur": 3.65,
+"text": "Astra put it like this: \"You can buy a new carpet after a flood.",
+"type": "E",
+"picture": "Nasser Teppich wird aufgerollt, ein neuer rollt sich aus, sein Muster ist das Zitat: “You can buy a new carpet after a flood.” GPT ASTRA ⇐ das Wasser hinter der Mauer rollt sich als Teppich ein",
+"mark": "N"
+},
+{
+"id": "1.17",
+"start": 123.38,
+"dur": 3.61,
+"text": "You cannot individually rebuild your town's drainage system.\"",
+"type": "E",
+"picture": "Eine Ecke des Teppichs klappt hoch, darunter liegt das ganze Kanalnetz der Stadt wie Wurzeln; “You cannot individually rebuild your town's drainage system.”",
+"mark": "B"
+},
+{
+"id": "1.18",
+"start": 126.99,
+"dur": 5.21,
+"text": "So about a quarter of the money goes into protecting people, most of it in poorer countries.",
+"type": "E",
+"picture": "Der goldene Topf im Schnitt: eine Kelle schöpft gut ein Viertel heraus, ABOUT 1/4; das Gold läuft in viele kleine Schalen auf einem langen Tisch, die meisten stehen weit hinten auf der anderen Seite der Erde ⇐ ein Kanaldeckel wird zum Rand des Topfs",
+"mark": "N"
+},
+{
+"id": "1.19",
+"start": 132.2,
+"dur": 3.22,
+"text": "Astra puts in more than either of the others.",
+"type": "E",
+"picture": "Drei Kellen nebeneinander, die von GPT ASTRA ist voller als die beiden anderen",
+"mark": "B"
+},
+{
+"id": "1.20",
+"start": 135.42,
+"dur": 2.71,
+"text": "But a warning only gets you through this summer.",
+"type": "S",
+"picture": "Das Telefon liegt dunkel auf dem Fensterbrett, draußen fallen die ersten Blätter in den kühlen Hof: der Sommer ist vorbei",
+"mark": "N"
+},
+{
+"id": "1.21",
+"start": 138.13,
+"dur": 2.43,
+"text": "The next one can still be hotter.",
+"type": "M",
+"picture": "Hinter dem Hügel wartet schon der nächste Sommer, eine größere Sonne schiebt sich über den Kamm",
+"mark": "B"
+},
+{
+"id": "1.22",
+"start": 140.56,
+"dur": 3.83,
+"text": "To slow that down, the machines went after something you can't see.",
+"type": "E",
+"picture": "Nachtlandschaft, in der sich nichts rührt; die drei Scheiben senken ihr Licht wie eine besondere Brille darüber, und die Luft bekommt Farbe ⇐ die Sonne kippt hinter den Kamm und lässt nur ihr Restlicht",
+"mark": "N"
+},
+{
+"id": "1.23",
+"start": 144.39,
+"dur": 5.44,
+"text": "Tonight, gas is escaping from an old well, from pipelines, from garbage dumps.",
+"type": "E",
+"picture": "DAS UNSICHTBARE GAS als bernsteinfarbene Schleier: „old well“ aus einem vergessenen Bohrloch im Feld · „pipelines“ an einer Naht im Rohr, das über den Hügel läuft · „garbage dumps“ aus einem Müllberg wie aus einem Vulkan",
+"mark": "N*"
+},
+{
+"id": "1.24",
+"start": 149.83,
+"dur": 2.93,
+"text": "It's methane, and it traps a lot of heat.",
+"type": "E",
+"picture": "METHANE: die Schleier legen sich als dicke Steppdecke über das Land, darunter staut sich die Wärme",
+"mark": "B"
+},
+{
+"id": "1.25",
+"start": 152.76,
+"dur": 1.6,
+"text": "But it has one weakness.",
+"type": "E",
+"picture": "Ein Faden hängt lose am Saum der Decke",
+"mark": "B"
+},
+{
+"id": "1.26",
+"start": 154.36,
+"dur": 3.13,
+"text": "After about twelve years, it fades.",
+"type": "E",
+"picture": "Jemand zieht daran, die Decke trennt sich Reihe um Reihe auf, zwölf Reihen, ABOUT 12 YEARS, dann ist die Luft klar",
+"mark": "B*"
+},
+{
+"id": "1.27",
+"start": 157.49,
+"dur": 1.84,
+"text": "So you send out crews.",
+"type": "S",
+"picture": "Lieferwagen mit Dachlichtern fahren in die Dämmerung aus, Leute in dunklen Overalls mit Schläuchen und Schlüsseln",
+"mark": "N"
+},
+{
+"id": "1.28",
+"start": 159.33,
+"dur": 1.92,
+"text": "They find the holes and seal them.",
+"type": "M",
+"picture": "Ganz nah: eine Hand zieht eine Schelle um das Rohr fest, der Schleier reißt ab",
+"mark": "N"
+},
+{
+"id": "1.29",
+"start": 161.25,
+"dur": 1.74,
+"text": "They catch the gas at the dump.",
+"type": "E",
+"picture": "Querschnitt durch den Müllberg: ein Netz aus Rohren saugt die Schleier ein, oben brennt damit eine Küchenlampe",
+"mark": "N"
+},
+{
+"id": "1.30",
+"start": 162.99,
+"dur": 1.95,
+"text": "You'd barely notice any of it.",
+"type": "S",
+"picture": "Du gehst mit der Einkaufstasche an der Halde vorbei und siehst nicht hin",
+"mark": "B"
+},
+{
+"id": "1.31",
+"start": 164.94,
+"dur": 3.51,
+"text": "But the air would, within years instead of decades.",
+"type": "E",
+"picture": "Dieselbe Landschaft als Rolle Film: unten ändert sich nichts, oben wird der Himmel von Bild zu Bild klarer; YEARS, NOT DECADES",
+"mark": "N"
+},
+{
+"id": "1.32",
+"start": 168.45,
+"dur": 1.47,
+"text": "Claude did the math.",
+"type": "E",
+"picture": "Die Scheibe CLAUDE schiebt zwei Gewichte auf eine Tischkante",
+"mark": "N"
+},
+{
+"id": "1.33",
+"start": 169.92,
+"dur": 6.25,
+"text": "Done fast, this prevents twice as much warming by twenty fifty as all the money it spends on CO2.",
+"type": "E",
+"picture": "Zwei Eisblöcke unter derselben Sonne: links DONE FAST · METHANE, rechts CO2; bis 2050 bleibt links doppelt so viel Eis stehen (WARMING PREVENTED BY 2050 · ×2) ⇐ aus den Gewichten werden Eisblöcke",
+"mark": "N*"
+},
+{
+"id": "1.34",
+"start": 176.17,
+"dur": 3.33,
+"text": "Then why not put the whole trillion into leaks?",
+"type": "M",
+"picture": "Du hältst die Kelle voller Gold und willst alles nach links gießen",
+"mark": "B"
+},
+{
+"id": "1.35",
+"start": 179.5,
+"dur": 3.17,
+"text": "Because CO2 doesn't fade in twelve years.",
+"type": "E",
+"picture": "Die Kelle hält an: rechts steht grauer Rauch in Glas eingeschlossen, zwölf Jahreszahlen laufen vorbei und er rührt sich nicht",
+"mark": "N"
+},
+{
+"id": "1.36",
+"start": 182.67,
+"dur": 3.77,
+"text": "It stays for centuries, and every year we add more.",
+"type": "E",
+"picture": "JAHRHUNDERTE: ein Gang aus Gesteinsschichten, unten Ritter, oben du, in jeder Schicht liegt derselbe graue Rauch, oben kommt jedes Jahr eine neue dazu; STAYS FOR CENTURIES",
+"mark": "N"
+},
+{
+"id": "1.37",
+"start": 186.44,
+"dur": 1.96,
+"text": "Methane can slow the heat down.",
+"type": "E",
+"picture": "Ein Wagen rollt eine lange Rampe hinunter, METHANE ist die Hand an der Bremse, er wird langsamer",
+"mark": "N"
+},
+{
+"id": "1.38",
+"start": 188.4,
+"dur": 2.16,
+"text": "CO2 decides where it ends.",
+"type": "E",
+"picture": "Die Kamera fährt voraus: wo die Rampe endet, bestimmt CO2, das unten am Ende immer noch Bretter anbaut",
+"mark": "B"
+},
+{
+"id": "1.39",
+"start": 190.56,
+"dur": 1.69,
+"text": "Claude found a picture for it.",
+"type": "E",
+"picture": "Die Scheibe CLAUDE spiegelt sich in einer dunklen Wasserfläche, die Kamera steigt",
+"mark": "N"
+},
+{
+"id": "1.40",
+"start": 192.25,
+"dur": 1.26,
+"text": "Think of a bathtub.",
+"type": "W",
+"picture": "DIE WANNE (Leitbild, Thumbnail): eine riesige weiße Wanne auf Löwenfüßen steht wie ein Gebirge in der Nacht, darüber ein Messinghahn so groß wie ein Kran, du winzig am Rand ⇐ die Wasserfläche ist das Wasser in ihr",
+"mark": "N*"
+},
+{
+"id": "1.41",
+"start": 193.51,
+"dur": 3.21,
+"text": "The tub is the air, and the water is CO2.",
+"type": "E",
+"picture": "Am Emaille leuchten zwei Beschriftungen auf: THE TUB = THE AIR, THE WATER = CO2; im Wasser spiegelt sich der Himmel mit Wolken",
+"mark": "B"
+},
+{
+"id": "1.42",
+"start": 196.72,
+"dur": 2.5,
+"text": "Everything we burn keeps the tap running.",
+"type": "E",
+"picture": "Hinauf ins Rohr des Hahns, im Schnitt: Autos, Schornsteine, Herde und Schiffe drücken ihren Rauch hinein, unten kommt er als dunkles Wasser heraus",
+"mark": "N"
+},
+{
+"id": "1.43",
+"start": 199.22,
+"dur": 2.07,
+"text": "Now turn the tap halfway down.",
+"type": "M",
+"picture": "Du drehst mit beiden Armen das große Handrad, bis zur Hälfte",
+"mark": "N"
+},
+{
+"id": "1.44",
+"start": 201.29,
+"dur": 1.4,
+"text": "It feels like progress.",
+"type": "M",
+"picture": "Der Strahl wird dünn, du trittst zurück und klopfst dir die Hände ab",
+"mark": "B"
+},
+{
+"id": "1.45",
+"start": 202.69,
+"dur": 4.52,
+"text": "But Claude says: \"A half-closed tap still fills the bath.\"",
+"type": "E",
+"picture": "Unten am Rand der Wanne: das Wasser steigt weiter an der Messlatte aus Fliesen, Fliese um Fliese verschwindet; “A half-closed tap still fills the bath.” CLAUDE, die Schrift steht auf den Fliesen und wird von unten nass",
+"mark": "N*"
+},
+{
+"id": "1.46",
+"start": 207.21,
+"dur": 1.54,
+"text": "It has to be shut.",
+"type": "M",
+"picture": "Zurück am Rad: es dreht sich ganz zu, ein letzter Schlag, Stille",
+"mark": "B"
+},
+{
+"id": "1.47",
+"start": 208.75,
+"dur": 4.0,
+"text": "So this is where the biggest share goes, about half of the money.",
+"type": "E",
+"picture": "Der goldene Topf wird gekippt, die Hälfte läuft in eine Rinne, die Rinne füllt das Handrad mit Gold: ABOUT 1/2",
+"mark": "N"
+},
+{
+"id": "1.48",
+"start": 212.75,
+"dur": 5.53,
+"text": "You make electricity without coal and gas, from sun, wind, water and nuclear power.",
+"type": "E",
+"picture": "Eine Gebirgsflanke aus vier Terrassen: „sun“ Spiegelfelder · „wind“ Rotoren · „water“ eine Staumauer · „nuclear“ zwei Kühltürme mit weißem Dampf; ihre Leitungen laufen in einen Strang",
+"mark": "N*"
+},
+{
+"id": "1.49",
+"start": 218.28,
+"dur": 4.81,
+"text": "Then you plug in whatever still burns something, from your car to the furnace in your basement.",
+"type": "E",
+"picture": "Der Strang läuft als Kabel in deine Garage, „car“ der Stecker rastet im Auto ein · „furnace“ und unten im Keller ersetzt er die Flamme im Ofen durch einen leisen Lüfter",
+"mark": "N"
+},
+{
+"id": "1.50",
+"start": 223.09,
+"dur": 3.57,
+"text": "One night you notice how quiet the street has become.",
+"type": "S",
+"picture": "Deine Straße bei Nacht: ein Auto gleitet vorbei und man hört nur das Laub, eine Katze hebt erst danach den Kopf",
+"mark": "N"
+},
+{
+"id": "1.51",
+"start": 226.66,
+"dur": 1.59,
+"text": "It sounds finished.",
+"type": "M",
+"picture": "Die Katze legt sich wieder hin",
+"mark": "B"
+},
+{
+"id": "1.52",
+"start": 228.25,
+"dur": 5.05,
+"text": "But then the three got to read each other's plans, and Gemini found a hole in Astra's.",
+"type": "E",
+"picture": "Die Wandschirme klappen zu, die drei Bögen werden im Kreis weitergereicht; „hole“ GEMINI hält den Bogen von ASTRA gegen das Licht, und mitten darin scheint ein Loch",
+"mark": "N*"
+},
+{
+"id": "1.53",
+"start": 233.3,
+"dur": 4.74,
+"text": "Astra was paying for clean power, and nothing to close old coal plants early.",
+"type": "E",
+"picture": "Durch das Loch gesehen: vorn neue Windräder im Licht, dahinter raucht das alte Kohlekraftwerk einfach weiter",
+"mark": "N"
+},
+{
+"id": "1.54",
+"start": 238.04,
+"dur": 1.5,
+"text": "Astra saw it, too.",
+"type": "M",
+"picture": "Die Scheibe GPT ASTRA schiebt sich selbst vor das Loch und schaut hindurch",
+"mark": "B"
+},
+{
+"id": "1.55",
+"start": 239.54,
+"dur": 4.15,
+"text": "\"Building clean power doesn't necessarily close a single coal plant.\"",
+"type": "E",
+"picture": "Das Zitat an der Kraftwerkswand als alte Werbemalerei: “Building clean power doesn't necessarily close a single coal plant.” GPT ASTRA",
+"mark": "N"
+},
+{
+"id": "1.56",
+"start": 243.69,
+"dur": 4.86,
+"text": "And later: \"I paid to build clean power without paying to close coal plants.\"",
+"type": "E",
+"picture": "Darunter wird frisch weitergemalt: “I paid to build clean power without paying to close coal plants.”",
+"mark": "B"
+},
+{
+"id": "1.57",
+"start": 248.55,
+"dur": 2.34,
+"text": "Now Astra pays to close them as well.",
+"type": "E",
+"picture": "Aus dem Topf läuft eine zweite, schmale Rinne bis vor das Werkstor des alten Kraftwerks",
+"mark": "N"
+},
+{
+"id": "1.58",
+"start": 250.89,
+"dur": 3.36,
+"text": "But somewhere, that tap is a person's job.",
+"type": "M",
+"picture": "Das Handrad der Wanne ganz nah: darauf liegen zwei Hände in Arbeitshandschuhen, es ist ein Arbeitsplatz",
+"mark": "N"
+},
+{
+"id": "1.59",
+"start": 254.25,
+"dur": 1.37,
+"text": "Say it's yours.",
+"type": "M",
+"picture": "Die Kamera fährt an den Armen hoch: gelber Mantel, das bist du",
+"mark": "B"
+},
+{
+"id": "1.60",
+"start": 255.62,
+"dur": 3.49,
+"text": "You work at the coal plant, like half the people you know.",
+"type": "S",
+"picture": "Schichtwechsel: ein Pausenraum mit Blechspinden, du unter Kollegen, alle mit Thermoskannen, hinter dem Fenster der Kühlturm",
+"mark": "N"
+},
+{
+"id": "1.61",
+"start": 259.11,
+"dur": 4.38,
+"text": "Now somebody wants to buy it, just to shut it down.",
+"type": "S",
+"picture": "Vor dem Werkstor steht ein glänzender Wagen, jemand mit Aktentasche hängt ein Schild SOLD ans Werkstor, du siehst von drinnen zu",
+"mark": "N MR"
+},
+{
+"id": "1.62",
+"start": 263.49,
+"dur": 2.36,
+"text": "Claude's plan has a rule for that day.",
+"type": "E",
+"picture": "Die Scheibe CLAUDE wirft einen Lichtstreifen auf den Boden des Werkshofs, drei Felder hintereinander, das Tor kommt zuletzt ⇐ harter Schnitt, das Schild reimt sich auf die Felder",
+"mark": "N"
+},
+{
+"id": "1.63",
+"start": 265.85,
+"dur": 3.83,
+"text": "First, you get a contract, and first pick of the new jobs.",
+"type": "E",
+"picture": "„contract“ im ersten Feld liegt ein Vertrag mit deinem Namen · „first pick“ im zweiten hängen drei Helme, du nimmst den ersten",
+"mark": "B"
+},
+{
+"id": "1.64",
+"start": 269.68,
+"dur": 2.32,
+"text": "Only then does the gate close.",
+"type": "M",
+"picture": "Erst jetzt rollt das schwere Tor zu, du stehst schon auf der anderen Seite",
+"mark": "B"
+},
+{
+"id": "1.65",
+"start": 272.0,
+"dur": 3.54,
+"text": "And a little still drips in, from farms and cement.",
+"type": "E",
+"picture": "DIE LETZTEN TROPFEN: der geschlossene Hahn tropft noch; in jedem Tropfen ein kleines Bild, „farms“ eine Kuh auf der Weide, „cement“ ein Betonmischer",
+"mark": "N"
+},
+{
+"id": "1.66",
+"start": 275.54,
+"dur": 2.49,
+"text": "So something has to take that back out.",
+"type": "M",
+"picture": "Du suchst am Boden der Wanne nach dem Stöpsel",
+"mark": "N"
+},
+{
+"id": "1.67",
+"start": 278.03,
+"dur": 2.59,
+"text": "Forests do it, if you let them stand.",
+"type": "E",
+"picture": "Ein Wald steht mit den Wurzeln im Wasser der Wanne und trinkt, Baum um Baum wird satter; an einer Stelle liegt eine Säge und niemand hebt sie auf",
+"mark": "N"
+},
+{
+"id": "1.68",
+"start": 280.62,
+"dur": 6.9,
+"text": "Later, machines join in that pull CO2 straight out of the air, even what came out of the very first cars.",
+"type": "M",
+"picture": "„machines“ große Fächer an der Wand der Wanne ziehen Schwaden aus der Luft in Stein hinunter · „very first cars“ einer der Schwaden hat noch die Form eines Autos von 1900 mit Speichenrädern",
+"mark": "N*"
+},
+{
+"id": "1.69",
+"start": 287.52,
+"dur": 4.35,
+"text": "Once as much goes out as drips in, the water stops rising.",
+"type": "E",
+"picture": "Querschnitt der Wanne: oben fällt ein Tropfen, unten geht einer hinaus, die Wasserlinie steht zum ersten Mal still",
+"mark": "N"
+},
+{
+"id": "1.70",
+"start": 291.87,
+"dur": 2.36,
+"text": "The Earth stops getting hotter.",
+"type": "M",
+"picture": "Von der stillen Linie steigt der Blick: die Glut am Horizont hört auf zu wachsen",
+"mark": "B"
+},
+{
+"id": "1.71",
+"start": 294.23,
+"dur": 1.77,
+"text": "That's not just a picture.",
+"type": "M",
+"picture": "Die Wanne mit der stillen Wasserlinie wird zum Blatt Papier, jemand hebt das Blatt hoch",
+"mark": "B"
+},
+{
+"id": "1.72",
+"start": 296.0,
+"dur": 5.03,
+"text": "Michael Mann, a climate scientist, told the US Congress the same thing.",
+"type": "E",
+"picture": "Saal im US-Kongress als Halbrund, eine Schreibtischlampe über einem leeren Platz mit Mikrofon, das Blatt mit der Wanne liegt dort; der Lichtkreis wird der Bildrahmen des Clips",
+"mark": "N"
+},
+{
+"id": "1.73",
+"start": 301.03,
+"dur": 8.42,
+"text": "[CLIP C3]",
+"type": "C",
+"picture": "ORIGINAL FOOTAGE · MICHAEL MANN, US Congress 2022",
+"mark": "N"
+},
+{
+"id": "1.74",
+"start": 309.45,
+"dur": 1.21,
+"text": "Protect people.",
+"type": "E",
+"picture": "DER PLAN IN VIER ZEICHEN: dein Handrücken, riesig wie ein Hügelland, ein Füller zeichnet auf jeden Satz ein Zeichen in Tinte: ein Dach",
+"mark": "N"
+},
+{
+"id": "1.75",
+"start": 310.66,
+"dur": 1.22,
+"text": "Stop the leaks.",
+"type": "E",
+"picture": "eine Schelle um ein Rohr",
+"mark": "B"
+},
+{
+"id": "1.76",
+"start": 311.88,
+"dur": 1.31,
+"text": "Shut the tap.",
+"type": "E",
+"picture": "ein Handrad",
+"mark": "B"
+},
+{
+"id": "1.77",
+"start": 313.19,
+"dur": 1.59,
+"text": "Catch the last drips.",
+"type": "E",
+"picture": "ein Tropfen mit einem Blatt",
+"mark": "B"
+},
+{
+"id": "1.78",
+"start": 314.78,
+"dur": 1.25,
+"text": "That's the whole plan.",
+"type": "E",
+"picture": "Alle vier Zeichen stehen nebeneinander auf dem Handrücken, die Tinte trocknet, der Glanz verschwindet",
+"mark": "B"
+},
+{
+"id": "1.79",
+"start": 316.03,
+"dur": 1.81,
+"text": "It fits on the back of your hand.",
+"type": "S",
+"picture": "Die Kamera zieht zurück: die Hand gehört dir im gelben Mantel, du hältst sie in den Himmel über der Stadt, sie deckt das ganze Kraftwerk ab",
+"mark": "N*"
+},
+{
+"id": "1.80",
+"start": 317.84,
+"dur": 3.76,
+"text": "So where does that one in ten come from?",
+"type": "E",
+"picture": "Hinter deiner erhobenen Hand die Wand mit den zehn Hähnen, der eine goldene Tropfen hängt noch immer",
+"mark": "N"
+},
+{
+"id": "2.01",
+"start": 321.6,
+"dur": 2.87,
+"text": "A plan can be simple and still be wrong.",
+"type": "E",
+"picture": "Ein Kartenhaus aus den vier Zeichen, vollkommen schlicht, die Kamera geht herum und sieht die Lücke dahinter",
+"mark": "N"
+},
+{
+"id": "2.02",
+"start": 324.47,
+"dur": 2.43,
+"text": "So I asked the machines to attack it.",
+"type": "E",
+"picture": "Die drei Scheiben kommen mit Hämmerchen aus Licht und klopfen jede Karte ab",
+"mark": "B"
+},
+{
+"id": "2.03",
+"start": 326.9,
+"dur": 2.27,
+"text": "And the trouble starts with the trillion.",
+"type": "E",
+"picture": "Sie klopfen an den goldenen Topf: er klingt hohl",
+"mark": "N"
+},
+{
+"id": "2.04",
+"start": 329.17,
+"dur": 2.03,
+"text": "It sounds like enough to buy anything.",
+"type": "E",
+"picture": "Der Topf aus der Sicht einer Ameise: er ragt höher als Berge, Schiffe und Hochhäuser passen hinein",
+"mark": "N"
+},
+{
+"id": "2.05",
+"start": 331.2,
+"dur": 2.09,
+"text": "It doesn't even buy this plan.",
+"type": "E",
+"picture": "Der Inhalt läuft in den Umriss des Plans am Boden und reicht nur bis zu einem Drittel",
+"mark": "N"
+},
+{
+"id": "2.06",
+"start": 333.29,
+"dur": 1.75,
+"text": "The plan needs about three.",
+"type": "E",
+"picture": "Zwei gestrichelte Töpfe daneben, leer: ABOUT $3 TRILLION A YEAR",
+"mark": "B*"
+},
+{
+"id": "2.07",
+"start": 335.04,
+"dur": 3.54,
+"text": "The second trillion is hiding in basements like yours.",
+"type": "M",
+"picture": "Die Kellertreppe hinunter: Tausende kleine Kellerlichter unter den Rasenflächen einer Vorstadt, von schräg oben wie Glühwürmchen",
+"mark": "N"
+},
+{
+"id": "2.08",
+"start": 338.58,
+"dur": 3.03,
+"text": "It's January, and your furnace just died.",
+"type": "S",
+"picture": "Dein Keller im Januar: der alte Ofen klickt, die blaue Flamme geht aus, Schnee liegt vor dem kleinen Fenster",
+"mark": "N"
+},
+{
+"id": "2.09",
+"start": 341.61,
+"dur": 3.1,
+"text": "A repairman stands on the stairs with two offers.",
+"type": "S",
+"picture": "Von unten die Treppe hinauf: der Monteur steht als dunkle Gestalt im Licht der Kellertür und hält zwei Blätter",
+"mark": "N"
+},
+{
+"id": "2.10",
+"start": 344.71,
+"dur": 2.7,
+"text": "One is a new furnace that burns gas.",
+"type": "E",
+"picture": "Das linke Blatt wird zum Ding: ein neuer Ofen mit kleiner Flamme, ein Rohr geht in die Straße",
+"mark": "N"
+},
+{
+"id": "2.11",
+"start": 347.41,
+"dur": 3.09,
+"text": "The other is a heat pump that burns nothing at all.",
+"type": "E",
+"picture": "Das rechte: eine Wärmepumpe, ihr Fächer dreht sich vor dem Schnee, kein Feuer, kein Rohr",
+"mark": "B"
+},
+{
+"id": "2.12",
+"start": 350.5,
+"dur": 1.84,
+"text": "You're not thinking about the planet.",
+"type": "S",
+"picture": "Du sitzt auf der untersten Stufe, dein Atem ist zu sehen, irgendwo hinter dir klebt ein Globus-Aufkleber, den du nicht ansiehst",
+"mark": "N"
+},
+{
+"id": "2.13",
+"start": 352.34,
+"dur": 3.54,
+"text": "You're wearing two sweaters, and you're looking at the price.",
+"type": "S",
+"picture": "Zwei Pullover übereinander, du ziehst die Ärmel über die Hände und liest nur die untere Zeile beider Blätter",
+"mark": "B"
+},
+{
+"id": "2.14",
+"start": 355.88,
+"dur": 2.73,
+"text": "If the clean one is the better deal, you take it.",
+"type": "E",
+"picture": "Die beiden unteren Zeilen als zwei Stufen: die der Wärmepumpe liegt tiefer, dein Finger tippt darauf",
+"mark": "N"
+},
+{
+"id": "2.15",
+"start": 358.61,
+"dur": 3.69,
+"text": "And without noticing, you've just put your own money into the plan.",
+"type": "E",
+"picture": "Eine Münze aus deiner Manteltasche rollt unbemerkt durch einen Spalt im Kellerboden und fällt in den zweiten, gestrichelten Topf",
+"mark": "N"
+},
+{
+"id": "2.16",
+"start": 362.3,
+"dur": 4.86,
+"text": "Enough nights like that, in enough homes and companies, and you have a trillion a year.",
+"type": "M",
+"picture": "DER ZWEITE TOPF: aus Tausenden Kellern regnet es golden herunter, bis der gestrichelte Umriss voll ist und fest wird: $1 TRILLION A YEAR",
+"mark": "N*"
+},
+{
+"id": "2.17",
+"start": 367.16,
+"dur": 2.15,
+"text": "But the third one is still missing.",
+"type": "E",
+"picture": "Der dritte Topf bleibt eine leere Linie",
+"mark": "B"
+},
+{
+"id": "2.18",
+"start": 369.31,
+"dur": 2.97,
+"text": "And Claude would start looking at the gas pump.",
+"type": "S",
+"picture": "Eine Tankstelle in der Prärie, eine einzige Säule steht allein unter ihrem Dachlicht, das Cyan der Scheibe CLAUDE fällt auf sie",
+"mark": "N"
+},
+{
+"id": "2.19",
+"start": 372.28,
+"dur": 7.4,
+"text": "In twenty twenty-six, governments were on track to spend about a trillion dollars making oil, gas and coal cheaper.",
+"type": "E",
+"picture": "Hinter der Säule läuft ein goldener Schlauch bis zu einer Reihe von Regierungsgebäuden; „oil“ „gas“ „coal“ drei Zapfhähne, in die er Gold pumpt; 2026 · ABOUT $1 TRILLION · MAKES OIL, GAS AND COAL CHEAPER",
+"mark": "N*"
+},
+{
+"id": "2.20",
+"start": 379.68,
+"dur": 5.6,
+"text": "Claude would give most of that to families like yours, in cash, before filling up gets more expensive.",
+"type": "M",
+"picture": "Der Schlauch wird umgesteckt: „families“ er füllt Briefkästen an einer Straße mit Scheinen · „before“ und erst danach klettert die Anzeige der Zapfsäule",
+"mark": "N"
+},
+{
+"id": "2.21",
+"start": 385.28,
+"dur": 2.31,
+"text": "Only a part would go into the plan.",
+"type": "E",
+"picture": "Ein dünner Rest tropft in den dritten Topf",
+"mark": "B"
+},
+{
+"id": "2.22",
+"start": 387.59,
+"dur": 1.99,
+"text": "And if that money never comes?",
+"type": "E",
+"picture": "Der dritte Topf bleibt fast leer, Staub weht über seinen Rand",
+"mark": "B"
+},
+{
+"id": "2.23",
+"start": 389.58,
+"dur": 1.46,
+"text": "The tap still closes.",
+"type": "E",
+"picture": "Die Wanne von der Seite: das Handrad dreht sich trotzdem",
+"mark": "N"
+},
+{
+"id": "2.24",
+"start": 391.04,
+"dur": 3.9,
+"text": "It just closes later, and until then, the water keeps rising.",
+"type": "E",
+"picture": "Aber langsam wie ein Mühlrad, und an den Fliesen verschwindet noch eine und noch eine Reihe",
+"mark": "B"
+},
+{
+"id": "2.25",
+"start": 394.94,
+"dur": 2.5,
+"text": "So I asked all three for a date.",
+"type": "E",
+"picture": "Drei Scheiben stehen vor einer leeren Wand, du reichst jeder ein Stück Kreide",
+"mark": "N"
+},
+{
+"id": "2.26",
+"start": 397.44,
+"dur": 3.68,
+"text": "When would the Earth stop getting hotter?",
+"type": "W",
+"picture": "Die Erde als glühender Herdring, der noch an ist, du davor mit der Hand über der Wärme: wann geht er aus?",
+"mark": "N* MR"
+},
+{
+"id": "2.27",
+"start": 401.12,
+"dur": 1.99,
+"text": "Astra said twenty fifty.",
+"type": "E",
+"picture": "An der Kreidewand schreibt GPT ASTRA groß 2050 ⇐ harter Schnitt, das Rund des Herdrings wird die 0",
+"mark": "N"
+},
+{
+"id": "2.28",
+"start": 403.11,
+"dur": 1.21,
+"text": "So did Gemini.",
+"type": "E",
+"picture": "GEMINI schreibt daneben dieselbe Zahl",
+"mark": "B"
+},
+{
+"id": "2.29",
+"start": 404.32,
+"dur": 1.82,
+"text": "It's a beautiful answer.",
+"type": "M",
+"picture": "Beide Zahlen glänzen wie eine Theaterkulisse, Applauslicht",
+"mark": "B"
+},
+{
+"id": "2.30",
+"start": 406.14,
+"dur": 3.26,
+"text": "A baby born tonight would just be starting out in life.",
+"type": "S",
+"picture": "Ein Neugeborenes in einem durchsichtigen Klinikbettchen, das Bettchen wächst zum Zimmer, darin steht eine junge Frau mit Umzugskartons",
+"mark": "N"
+},
+{
+"id": "2.31",
+"start": 409.4,
+"dur": 1.65,
+"text": "Claude was the odd one out.",
+"type": "E",
+"picture": "Die Kreide der dritten Scheibe quietscht erst jetzt: CLAUDE schreibt weit rechts, abseits",
+"mark": "N"
+},
+{
+"id": "2.32",
+"start": 411.05,
+"dur": 2.61,
+"text": "Its date was more than ten years later.",
+"type": "E",
+"picture": "2063, dazwischen dreizehn leere Fliesen",
+"mark": "B"
+},
+{
+"id": "2.33",
+"start": 413.66,
+"dur": 1.74,
+"text": "Remember, these are rivals.",
+"type": "M",
+"picture": "Drei Boxecken mit Hockern statt eines Rings, jede Scheibe in ihrer eigenen",
+"mark": "N"
+},
+{
+"id": "2.34",
+"start": 415.4,
+"dur": 2.86,
+"text": "You'd expect each of them to defend its own answer.",
+"type": "E",
+"picture": "Jede stellt sich vor ihre Zahl wie ein Torwart",
+"mark": "B"
+},
+{
+"id": "2.35",
+"start": 418.26,
+"dur": 1.84,
+"text": "So I asked them to bet.",
+"type": "M",
+"picture": "MURMELBAHN: ein haushohes Holzgerüst, unten drei Mulden, du legst drei goldene Murmeln oben auf die Kante",
+"mark": "N*"
+},
+{
+"id": "2.36",
+"start": 420.1,
+"dur": 1.93,
+"text": "Whose date would you put your money on?",
+"type": "E",
+"picture": "Die drei Mulden leuchten auf: 2050 · 2050 · 2063",
+"mark": "B"
+},
+{
+"id": "2.37",
+"start": 422.03,
+"dur": 2.17,
+"text": "Astra didn't protect itself.",
+"type": "E",
+"picture": "Die Scheibe GPT ASTRA stellt ihre eigene Weiche um",
+"mark": "B"
+},
+{
+"id": "2.38",
+"start": 424.2,
+"dur": 3.89,
+"text": "\"I'd bet on Claude's 2063 over our 2050.\"",
+"type": "E",
+"picture": "Ihre Murmel rollt an 2050 vorbei bis 2063, die Schrift läuft die Holzbahn entlang: “I'd bet on Claude's 2063 over our 2050.” GPT ASTRA",
+"mark": "B*"
+},
+{
+"id": "2.39",
+"start": 428.09,
+"dur": 1.1,
+"text": "And Gemini?",
+"type": "E",
+"picture": "Alle Lichter drehen sich zu GEMINI",
+"mark": "B"
+},
+{
+"id": "2.40",
+"start": 429.19,
+"dur": 3.22,
+"text": "\"I'd bet on Claude's early 2060s.\"",
+"type": "E",
+"picture": "Ihr Stein folgt: “I'd bet on Claude's early 2060s.” GEMINI",
+"mark": "B"
+},
+{
+"id": "2.41",
+"start": 432.41,
+"dur": 3.21,
+"text": "Two of the three machines had just bet against themselves.",
+"type": "E",
+"picture": "Von oben: drei Murmeln liegen in einer einzigen Mulde, zwei Mulden sind leer",
+"mark": "N"
+},
+{
+"id": "2.42",
+"start": 435.62,
+"dur": 5.42,
+"text": "The reason was other people's money: their early date had counted on far more of it showing up.",
+"type": "E",
+"picture": "Die leeren Mulden standen auf einem Stapel fremder Geldbeutel, die Beutel sind schlaff und sacken zusammen; OTHER PEOPLE'S MONEY",
+"mark": "N"
+},
+{
+"id": "2.43",
+"start": 441.04,
+"dur": 2.73,
+"text": "So picture what lies between those two dates.",
+"type": "E",
+"picture": "Zwischen 2050 und 2063 spannt sich ein Steg aus Sommern",
+"mark": "N"
+},
+{
+"id": "2.44",
+"start": 443.77,
+"dur": 4.56,
+"text": "More than ten summers, and every one of them has a chance to beat the last.",
+"type": "M",
+"picture": "Dreizehn Sonnen hintereinander am Himmel über einem Feldweg, jede will größer sein als die vorige, du gehst darunter",
+"mark": "N*"
+},
+{
+"id": "2.45",
+"start": 448.33,
+"dur": 2.68,
+"text": "But that only explains why the plan runs late.",
+"type": "M",
+"picture": "Ein verspäteter Zug steht auf der Strecke, er kommt, nur später",
+"mark": "N"
+},
+{
+"id": "2.46",
+"start": 451.01,
+"dur": 3.12,
+"text": "Late is not the same as one in ten.",
+"type": "E",
+"picture": "Daneben die Wand mit den zehn Hähnen: das ist etwas anderes",
+"mark": "N"
+},
+{
+"id": "2.47",
+"start": 454.13,
+"dur": 2.15,
+"text": "It's only partly the tools.",
+"type": "E",
+"picture": "Ein aufgeklappter Werkzeugkasten, fast alles ist da",
+"mark": "N"
+},
+{
+"id": "2.48",
+"start": 456.28,
+"dur": 5.44,
+"text": "The machines that pull CO2 out of the air are still tiny, and that does worry Claude.",
+"type": "E",
+"picture": "DIE KLEINE MASCHINE: ein Fächer zum Luftreinigen, so klein wie ein Fingerhut vor einem Berg aus grauem Rauch, die Scheibe CLAUDE beugt sich darüber",
+"mark": "N"
+},
+{
+"id": "2.49",
+"start": 461.72,
+"dur": 4.28,
+"text": "But almost everything else in this plan already exists, somewhere.",
+"type": "E",
+"picture": "Die übrigen Fächer des Kastens leuchten auf, in jedem ein kleiner Ort: Windpark, Dämmung, Bahn, Speicher",
+"mark": "B"
+},
+{
+"id": "2.50",
+"start": 466.0,
+"dur": 2.01,
+"text": "Mostly, it's us.",
+"type": "M",
+"picture": "Im Deckel des Kastens ist ein blanker Spiegel: wir",
+"mark": "B*"
+},
+{
+"id": "2.51",
+"start": 468.01,
+"dur": 8.27,
+"text": "Claude doubts that voters and governments will go along with this, and keep going, through all the years when nothing seems to change.",
+"type": "M",
+"picture": "EIN LANGER TISCH DER JAHRE: ein Seil, an dem eine Menge gemeinsam zieht; „voters“ „governments“ Leute lassen einzeln los · „nothing seems to change“ der Gegenstand am anderen Ende rührt sich nicht",
+"mark": "N"
+},
+{
+"id": "3.01",
+"start": 476.28,
+"dur": 2.58,
+"text": "You probably know somebody who wouldn't.",
+"type": "S",
+"picture": "Ein Gartenfest, jemand im pflaumenfarbenen Mantel steht mit verschränkten Armen abseits vom Tisch ⇐ der letzte Zieher am Seil verschränkt die Arme",
+"mark": "N"
+},
+{
+"id": "3.02",
+"start": 478.86,
+"dur": 5.45,
+"text": "So we played that person: a skeptic who doesn't care about the climate, and says so.",
+"type": "E",
+"picture": "DIE SKEPTIKERFIGUR: eine Bühne aus Pappe, du hältst den pflaumenfarbenen Mantel hoch wie ein Kostüm und schlüpfst hinein; Schild: PLAYED BY US (die Figur bleibt von hier an pflaume)",
+"mark": "N*"
+},
+{
+"id": "3.03",
+"start": 484.31,
+"dur": 2.59,
+"text": "And a real skeptic starts with the machines.",
+"type": "E",
+"picture": "Die Skeptikerfigur schiebt drei Lampenschirme beiseite und leuchtet den drei Scheiben ins Licht",
+"mark": "N"
+},
+{
+"id": "3.04",
+"start": 486.9,
+"dur": 1.58,
+"text": "So you three agree.",
+"type": "E",
+"picture": "Drei Scheiben nicken im selben Takt",
+"mark": "B"
+},
+{
+"id": "3.05",
+"start": 488.48,
+"dur": 1.39,
+"text": "Is that because it's true?",
+"type": "E",
+"picture": "Ihr Schatten an der Wand ist ein einziger",
+"mark": "N"
+},
+{
+"id": "3.06",
+"start": 489.87,
+"dur": 2.26,
+"text": "Or because you've all read the same things?",
+"type": "M",
+"picture": "Hinter ihnen ein Regal: alle drei Kabel führen in dasselbe eine Buch",
+"mark": "B*"
+},
+{
+"id": "3.07",
+"start": 492.13,
+"dur": 1.26,
+"text": "It can be both.",
+"type": "E",
+"picture": "Buch und Schatten bleiben beide stehen",
+"mark": "B"
+},
+{
+"id": "3.08",
+"start": 493.39,
+"dur": 3.06,
+"text": "So the answer to the next question doesn't come from them.",
+"type": "E",
+"picture": "Die Skeptikerfigur dreht den Scheiben den Rücken und geht durch die Hintertür ins Freie, der Himmel ist riesig",
+"mark": "N"
+},
+{
+"id": "3.09",
+"start": 496.45,
+"dur": 2.99,
+"text": "How do we know it's us, and not the sun?",
+"type": "W",
+"picture": "Mittags auf einem Dach: links die Sonne, groß und nah, rechts du mit einer Rauchfahne aus dem Grill, dazwischen eine heiße Dachpappe",
+"mark": "N"
+},
+{
+"id": "3.10",
+"start": 499.44,
+"dur": 5.07,
+"text": "If the sun were heating the Earth, it would have to get warmer high up in the atmosphere, too.",
+"type": "E",
+"picture": "Die Lufthülle als hohes Treppenhaus im Schnitt; „sun“ eine starke Lampe über dem Haus wärmt jedes Stockwerk, auch das oberste",
+"mark": "N*"
+},
+{
+"id": "3.11",
+"start": 504.51,
+"dur": 2.25,
+"text": "So you'd have to go up there and check.",
+"type": "M",
+"picture": "Du setzt den Fuß auf die erste Stufe, die Treppe verschwindet in Sternen",
+"mark": "B"
+},
+{
+"id": "3.12",
+"start": 506.76,
+"dur": 3.52,
+"text": "Weather balloons did, and then satellites, for decades.",
+"type": "E",
+"picture": "WETTERBALLON: ein weißer Ballon mit Messkästchen steigt durch alle Stockwerke, unter ihm wird das Land zur Karte; „satellites“ ein Satellit übernimmt den Faden · „decades“ Hunderte Ballonspuren stehen nebeneinander",
+"mark": "N*"
+},
+{
+"id": "3.13",
+"start": 510.28,
+"dur": 2.09,
+"text": "Up there, it's getting colder.",
+"type": "E",
+"picture": "Oben setzt sich Reif auf das Geländer: HIGH UP: COLDER",
+"mark": "N"
+},
+{
+"id": "3.14",
+"start": 512.37,
+"dur": 2.52,
+"text": "And down here, it keeps getting warmer.",
+"type": "E",
+"picture": "Die Zimmerpflanze im Erdgeschoss lässt die Blätter hängen, die Butter läuft vom Teller: DOWN HERE: WARMER",
+"mark": "B"
+},
+{
+"id": "3.15",
+"start": 514.89,
+"dur": 2.02,
+"text": "A stronger sun wouldn't do that.",
+"type": "E",
+"picture": "Die starke Lampe über dem Haus wird abgedreht, das Muster bleibt",
+"mark": "N"
+},
+{
+"id": "3.16",
+"start": 516.91,
+"dur": 1.43,
+"text": "CO2 would.",
+"type": "E",
+"picture": "Zwischen dem ersten und zweiten Stock schließt sich eine Decke aus grauem Glas",
+"mark": "B"
+},
+{
+"id": "3.17",
+"start": 518.34,
+"dur": 2.73,
+"text": "It holds the heat down here, where you live.",
+"type": "E",
+"picture": "Darunter staut sich die Wärme um dein Haus, darüber zieht es kalt",
+"mark": "B"
+},
+{
+"id": "3.18",
+"start": 521.07,
+"dur": 3.48,
+"text": "That pattern is the fingerprint scientists had been looking for.",
+"type": "E",
+"picture": "DER FINGERABDRUCK: die Ballonspuren, von oben gesehen, legen sich zu Linien, die Linien zu einem riesigen Abdruck über der Erde",
+"mark": "N*"
+},
+{
+"id": "3.19",
+"start": 524.55,
+"dur": 2.82,
+"text": "And the fingerprint is ours.",
+"type": "E",
+"picture": "Ein Daumen, so groß wie ein Hügel, senkt sich darauf und passt genau; es ist deiner",
+"mark": "B*"
+},
+{
+"id": "3.20",
+"start": 527.37,
+"dur": 3.02,
+"text": "Ben Santer has spent his career on that pattern.",
+"type": "E",
+"picture": "Regal mit Jahrzehnten von Messrollen, jede Rolle zeigt denselben Fingerabdruck in klein; du gehst mit einer Lampe daran entlang",
+"mark": "N"
+},
+{
+"id": "3.21",
+"start": 530.39,
+"dur": 3.21,
+"text": "He went looking for anything else that could have made it.",
+"type": "E",
+"picture": "Zwei andere Abdrücke werden zum Vergleich danebengelegt, SUN und VOLCANOES, keiner passt; der leere Rahmen daneben wird der Clip",
+"mark": "N"
+},
+{
+"id": "3.22",
+"start": 533.6,
+"dur": 10.74,
+"text": "[CLIP C4]",
+"type": "C",
+"picture": "ORIGINAL FOOTAGE · BEN SANTER, Denial101x 2015 (CC BY)",
+"mark": "N"
+},
+{
+"id": "3.23",
+"start": 544.34,
+"dur": 2.07,
+"text": "All right, so it's us.",
+"type": "M",
+"picture": "Du ziehst den Daumen zurück, er ist grau vom Ruß",
+"mark": "N"
+},
+{
+"id": "3.24",
+"start": 546.41,
+"dur": 1.54,
+"text": "Then who pays?",
+"type": "E",
+"picture": "Eine Restaurantrechnung, so lang wie eine Straße, rollt über einen Tisch, an dem viele sitzen",
+"mark": "N"
+},
+{
+"id": "3.25",
+"start": 547.95,
+"dur": 5.16,
+"text": "Why should somebody who can barely cover the rent pay for the weather?",
+"type": "S",
+"picture": "Ein kleines Zimmer, ein Einmachglas mit der Miete, drei Münzen fehlen, und unter der Tür schiebt sich die lange Rechnung herein",
+"mark": "N MR"
+},
+{
+"id": "3.26",
+"start": 553.11,
+"dur": 2.5,
+"text": "This would be the moment for a lecture.",
+"type": "E",
+"picture": "Ein Rednerpult mit erhobenem Zeigefinger aus Holz, das Mikrofon ist schon an ⇐ harter Schnitt, der Rechnungsstreifen reimt sich auf die Papierfahne am Pult",
+"mark": "N"
+},
+{
+"id": "3.27",
+"start": 555.61,
+"dur": 2.51,
+"text": "But Astra gave the skeptic the point.",
+"type": "E",
+"picture": "Die Scheibe GPT ASTRA lässt das Pult im Boden versinken und schiebt den Stuhl zur Skeptikerfigur hin",
+"mark": "B"
+},
+{
+"id": "3.28",
+"start": 558.12,
+"dur": 3.65,
+"text": "\"If you're struggling to pay rent, you have a very good argument.\"",
+"type": "E",
+"picture": "Das Zitat steht auf der Mietquittung im Einmachglas: “If you're struggling to pay rent, you have a very good argument.” GPT ASTRA",
+"mark": "N"
+},
+{
+"id": "3.29",
+"start": 561.77,
+"dur": 2.76,
+"text": "And Gemini needed only two words.",
+"type": "E",
+"picture": "Ein leeres Kinoschild mit Lampen, GEMINI holt zwei Kisten mit Buchstaben",
+"mark": "N"
+},
+{
+"id": "3.30",
+"start": 564.53,
+"dur": 1.64,
+"text": "\"Guilt fails.\"",
+"type": "E",
+"picture": "“Guilt fails.” GEMINI, zwei Wörter rasten ein",
+"mark": "B*"
+},
+{
+"id": "3.31",
+"start": 566.17,
+"dur": 1.95,
+"text": "You probably know that guilt.",
+"type": "M",
+"picture": "Ein kleiner grauer Regenwolkenballon hängt an deinem Handgelenk",
+"mark": "N"
+},
+{
+"id": "3.32",
+"start": 568.12,
+"dur": 5.24,
+"text": "You stand in the supermarket, or at the airport, and feel like you're the problem.",
+"type": "M",
+"picture": "„supermarket“ er folgt dir durch den Gang und regnet auf dein Gemüse · „airport“ er liegt als letzter Koffer auf dem Gepäckband (kein Flugzeug) · „the problem“ er wird größer als du",
+"mark": "N*"
+},
+{
+"id": "3.33",
+"start": 573.36,
+"dur": 1.82,
+"text": "And it doesn't even work.",
+"type": "M",
+"picture": "Du ziehst und ziehst an der Schnur, die Welt bewegt sich nicht",
+"mark": "B"
+},
+{
+"id": "3.34",
+"start": 575.18,
+"dur": 6.48,
+"text": "Ask people in Germany or the US, and more than a third say they'd give one percent of their income for the climate.",
+"type": "E",
+"picture": "Hundert Menschen von oben auf einem Platz, „more than a third“ mehr als ein Drittel hebt einen goldenen Zettel: 1% OF MY INCOME · SURVEY · GERMANY, US",
+"mark": "N*"
+},
+{
+"id": "3.35",
+"start": 581.66,
+"dur": 3.13,
+"text": "When it counts, almost nobody does.",
+"type": "E",
+"picture": "Der Spendentopf geht herum, ein Zettel nach dem anderen verschwindet in Manteltaschen; der Topf ist fast leer",
+"mark": "B"
+},
+{
+"id": "3.36",
+"start": 584.79,
+"dur": 5.94,
+"text": "Katharine Hayhoe is a climate scientist, and she talks to people who doubt her all the time.",
+"type": "M",
+"picture": "Zwei leere Stühle schräg zueinander auf einer kleinen Bühne, auf einem hängt der pflaumenfarbene Mantel, dazwischen geht ein Gespräch hin und her als Lichtbogen",
+"mark": "N"
+},
+{
+"id": "3.37",
+"start": 590.73,
+"dur": 2.6,
+"text": "She knows what guilt does to them.",
+"type": "E",
+"picture": "„guilt“ ein riesiger ausgestreckter Zeigefinger schiebt sich herein und der Stuhl mit dem Mantel dreht sich weg; seine Lehne wird der Rahmen des Clips",
+"mark": "N"
+},
+{
+"id": "3.38",
+"start": 593.33,
+"dur": 11.01,
+"text": "[CLIP C5]",
+"type": "C",
+"picture": "ORIGINAL FOOTAGE · KATHARINE HAYHOE, EEI International 2021",
+"mark": "N"
+},
+{
+"id": "4.01",
+"start": 604.34,
+"dur": 4.27,
+"text": "So a plan that needs billions of saints is a bad plan.",
+"type": "E",
+"picture": "EINE HEILIGENFIGUR IN DER NISCHE: eine Kathedrale mit Milliarden leeren Nischen, in einer einzigen steht jemand",
+"mark": "N*"
+},
+{
+"id": "4.02",
+"start": 608.61,
+"dur": 3.42,
+"text": "A good one has to work even when nobody is thinking about it.",
+"type": "M",
+"picture": "Die Nischen drehen sich und sind Briefkästen, der Postbote geht pfeifend vorbei ⇐ die Bögen der Nischen werden die Klappen der Briefkästen",
+"mark": "N"
+},
+{
+"id": "4.03",
+"start": 612.03,
+"dur": 1.77,
+"text": "Like a letter you never answer.",
+"type": "M",
+"picture": "DER BRIEF: er liegt auf deiner Fußmatte, ganz gewöhnlich",
+"mark": "N*"
+},
+{
+"id": "4.04",
+"start": 613.8,
+"dur": 1.58,
+"text": "It's from your power company.",
+"type": "E",
+"picture": "Oben ein Leitungsmast als Zeichen der Firma",
+"mark": "B"
+},
+{
+"id": "4.05",
+"start": 615.38,
+"dur": 2.68,
+"text": "Starting next month, you're getting green electricity.",
+"type": "E",
+"picture": "Die Zeilen werden zu Halmen, die im Wind stehen: STARTING NEXT MONTH: GREEN ELECTRICITY",
+"mark": "N"
+},
+{
+"id": "4.06",
+"start": 618.06,
+"dur": 1.53,
+"text": "It costs a little more.",
+"type": "E",
+"picture": "Unten eine kleine Zahl, ein bisschen höher als letztes Jahr",
+"mark": "B"
+},
+{
+"id": "4.07",
+"start": 619.59,
+"dur": 3.52,
+"text": "If you don't want it, just tell us, and you'll get the old kind.",
+"type": "E",
+"picture": "Ein Abschnitt zum Abtrennen mit gestrichelter Linie: NO THANKS, daneben eine offene Schere",
+"mark": "B"
+},
+{
+"id": "4.08",
+"start": 623.11,
+"dur": 1.82,
+"text": "You'll decide on the weekend.",
+"type": "M",
+"picture": "Du legst die Schere hin",
+"mark": "B"
+},
+{
+"id": "4.09",
+"start": 624.93,
+"dur": 3.82,
+"text": "So the letter goes in the glove compartment, with the parking tickets.",
+"type": "S",
+"picture": "DEIN HANDSCHUHFACH: die Klappe geht auf, das kleine Lämpchen ist das einzige Licht im dunklen Auto, „parking tickets“ der Brief rutscht zu einem Stapel Strafzettel, Klappe zu",
+"mark": "N*"
+},
+{
+"id": "4.10",
+"start": 628.75,
+"dur": 1.44,
+"text": "The weekend passes.",
+"type": "S",
+"picture": "Durch den Spalt der Klappe: Licht und Schatten von Samstag und Sonntag wandern über das Armaturenbrett",
+"mark": "B"
+},
+{
+"id": "4.11",
+"start": 630.19,
+"dur": 4.48,
+"text": "By spring, it's still in there, and you've been on green power for months.",
+"type": "M",
+"picture": "Blick aus dem Fach: die Klappe geht einen Spalt auf, draußen vor der Windschutzscheibe blüht es, der Brief ist unter Zetteln begraben; „green power“ hinter dem Auto leuchtet das Hauskabel seit Monaten heller",
+"mark": "N"
+},
+{
+"id": "4.12",
+"start": 634.67,
+"dur": 4.1,
+"text": "Two companies in Switzerland really made green power the normal choice.",
+"type": "E",
+"picture": "Zwei Schweizer Täler nebeneinander, in jedem ein Umspannhaus; TWO POWER COMPANIES · SWITZERLAND; der voreingestellte Schalter kippt auf GREEN",
+"mark": "N"
+},
+{
+"id": "4.13",
+"start": 638.77,
+"dur": 2.88,
+"text": "Before, hardly anyone had picked the green kind.",
+"type": "E",
+"picture": "Häuser am Hang mit Laternen über der Tür: hell nur eine Handvoll",
+"mark": "N"
+},
+{
+"id": "4.14",
+"start": 641.65,
+"dur": 3.79,
+"text": "Now most people had it, and five years later, they still did.",
+"type": "E",
+"picture": "Der ganze Hang ist hell, „five years later“ fünf Winter ziehen darüber und er bleibt hell",
+"mark": "B*"
+},
+{
+"id": "4.15",
+"start": 645.44,
+"dur": 1.95,
+"text": "Hold on, says the skeptic.",
+"type": "M",
+"picture": "Die Skeptikerfigur reißt den Brief vom Kühlschrank",
+"mark": "N"
+},
+{
+"id": "4.16",
+"start": 647.39,
+"dur": 1.05,
+"text": "You're tricking me.",
+"type": "E",
+"picture": "Sie hält ihn gegen das Licht der offenen Kühlschranktür und sucht den Trick",
+"mark": "B"
+},
+{
+"id": "4.17",
+"start": 648.44,
+"dur": 2.67,
+"text": "You're just counting on me to forget.",
+"type": "M",
+"picture": "Im Wasserzeichen: ein Sofa, auf dem du eingeschlafen bist",
+"mark": "B"
+},
+{
+"id": "4.18",
+"start": 651.11,
+"dur": 2.48,
+"text": "It would be a trick if the door were locked.",
+"type": "E",
+"picture": "Ein Gartentor mit einem großen Schloss",
+"mark": "N"
+},
+{
+"id": "4.19",
+"start": 653.59,
+"dur": 2.95,
+"text": "But anyone who asked got the old kind back.",
+"type": "E",
+"picture": "Das Schloss hängt nur lose, das Tor schwingt auf, einige gehen hindurch und bekommen auf der anderen Seite ihr altes Licht",
+"mark": "B"
+},
+{
+"id": "4.20",
+"start": 656.54,
+"dur": 2.45,
+"text": "Still, the skeptic is onto something.",
+"type": "M",
+"picture": "Die Skeptikerfigur bleibt am Tor stehen und tippt auf den Brief",
+"mark": "B"
+},
+{
+"id": "4.21",
+"start": 658.99,
+"dur": 1.99,
+"text": "That letter made your bill go up.",
+"type": "E",
+"picture": "Die Rechnung wächst wie eine Treppe um eine Stufe",
+"mark": "N"
+},
+{
+"id": "4.22",
+"start": 660.98,
+"dur": 2.04,
+"text": "And one day, you'd notice.",
+"type": "M",
+"picture": "Du stolperst über die Stufe",
+"mark": "B"
+},
+{
+"id": "4.23",
+"start": 663.02,
+"dur": 5.36,
+"text": "So the machines took a lesson from it: the easy way has to be the cheaper way, too.",
+"type": "E",
+"picture": "ZWEI WEGE: ein bequemer, breiter Weg und ein steiler; bis jetzt lag der Preis am bequemen, jetzt rollt die Scheibe ihn hinüber: THE EASY WAY = THE CHEAPER WAY",
+"mark": "N*"
+},
+{
+"id": "4.24",
+"start": 668.38,
+"dur": 3.3,
+"text": "That lesson came from somebody who doubted the machines.",
+"type": "M",
+"picture": "Die Skeptikerfigur sitzt mit am Tisch der drei Scheiben, vor ihr ein aufgeschlagenes Heft LESSONS, die erste Zeile ist von ihr",
+"mark": "N"
+},
+{
+"id": "4.25",
+"start": 671.68,
+"dur": 6.13,
+"text": "This channel wants superintelligence to turn out well for everybody, and that will take many more lessons like it.",
+"type": "M",
+"picture": "Viele Leute kommen dazu und schreiben in das Heft, die Seiten wachsen zu einem hellen Raum für alle",
+"mark": "B"
+},
+{
+"id": "4.26",
+"start": 677.81,
+"dur": 1.33,
+"text": "Got doubts of your own?",
+"type": "M",
+"picture": "Ein leerer Platz am Tisch, ein Stift liegt bereit",
+"mark": "N"
+},
+{
+"id": "4.27",
+"start": 679.14,
+"dur": 0.64,
+"text": "Good.",
+"type": "M",
+"picture": "Du setzt dich",
+"mark": "B"
+},
+{
+"id": "4.28",
+"start": 679.78,
+"dur": 2.46,
+"text": "Subscribe, and bring them along.",
+"type": "E",
+"picture": "Du schreibst, und die Zeile wird zum Knopf SUBSCRIBE",
+"mark": "B"
+},
+{
+"id": "4.29",
+"start": 682.24,
+"dur": 2.56,
+"text": "Want to learn how films like this are made?",
+"type": "M",
+"picture": "WIE DER FILM ENTSTEHT: auf den Dielen eines Bastelzimmers steht die Wanne als kleines Papiermodell, daneben Schere und Papierreste",
+"mark": "N"
+},
+{
+"id": "4.30",
+"start": 684.8,
+"dur": 1.84,
+"text": "I will share my knowledge soon.",
+"type": "E",
+"picture": "Du knipst eine Taschenlampe an, und das Modell steht plötzlich in seiner Nacht",
+"mark": "B"
+},
+{
+"id": "4.31",
+"start": 686.64,
+"dur": 2.55,
+"text": "The waitlist is in the pinned comment.",
+"type": "E",
+"picture": "Ein Zettel mit Nadel: WAITLIST · PINNED COMMENT",
+"mark": "B"
+},
+{
+"id": "4.32",
+"start": 689.19,
+"dur": 2.55,
+"text": "It's noon, in a rented apartment.",
+"type": "S",
+"picture": "Mittag, ein sonniges Zimmer in einer Mietwohnung, Eukalyptuslicht durch die Jalousie, Streifen auf dem Boden",
+"mark": "N"
+},
+{
+"id": "4.33",
+"start": 691.74,
+"dur": 4.19,
+"text": "There's a pile of laundry on the floor, and somebody has been waiting for the clock.",
+"type": "S",
+"picture": "Der Wäscheberg aus der Sicht der Katze: ein Gebirge, dahinter du im gelben Mantel über der Stuhllehne sitzend, den Blick zur Mikrowellenuhr 11:59",
+"mark": "N"
+},
+{
+"id": "4.34",
+"start": 695.93,
+"dur": 3.87,
+"text": "Because now, for three hours, the power costs nothing.",
+"type": "E",
+"picture": "12:00, der Stromzähler hält an und zeigt drei Stunden lang 0.00: FREE · 12 TO 3",
+"mark": "N*"
+},
+{
+"id": "4.35",
+"start": 699.8,
+"dur": 4.31,
+"text": "The sun is high, and solar panels are pouring electricity into the grid.",
+"type": "E",
+"picture": "DACHLANDSCHAFT IN SÜDAUSTRALIEN von oben: ein Meer aus Solarplatten kippt zum Licht, aus jeder fließt Gold in die Straßen wie Bäche",
+"mark": "N*"
+},
+{
+"id": "4.36",
+"start": 704.11,
+"dur": 1.99,
+"text": "So the washing machine goes on.",
+"type": "E",
+"picture": "Blick aus der Trommel der Waschmaschine: der erste Strumpf fällt herein, das Rund beginnt sich zu drehen",
+"mark": "N"
+},
+{
+"id": "4.37",
+"start": 706.1,
+"dur": 1.28,
+"text": "Then the dishwasher.",
+"type": "E",
+"picture": "Aus dem Rund wird der Sprüharm im Geschirrspüler",
+"mark": "B"
+},
+{
+"id": "4.38",
+"start": 707.38,
+"dur": 2.01,
+"text": "Then every phone in the house.",
+"type": "E",
+"picture": "Eine Steckerleiste wie ein kleiner Bahnhof, ein Telefon nach dem anderen fährt ein",
+"mark": "B"
+},
+{
+"id": "4.39",
+"start": 709.39,
+"dur": 4.69,
+"text": "In parts of Australia, you can already choose a deal like that, even if you rent.",
+"type": "E",
+"picture": "Eine Karte Australiens aus ockerfarbener Erde wie ein Kuchenblech, drei Gegenden leuchten; daran ein Bund Mieterschlüssel an einem Anhänger RENTED",
+"mark": "N"
+},
+{
+"id": "4.40",
+"start": 714.08,
+"dur": 2.61,
+"text": "By evening, the shirts are dry.",
+"type": "S",
+"picture": "Abend auf dem Balkon, trockene Hemden bewegen sich wie Leute, die Feierabend haben",
+"mark": "N"
+},
+{
+"id": "4.41",
+"start": 716.69,
+"dur": 2.43,
+"text": "Nobody became a better person today.",
+"type": "M",
+"picture": "Du trägst den Korb hinein, kein Heiligenschein, nur eine Glühbirne über dem Kopf",
+"mark": "B"
+},
+{
+"id": "4.42",
+"start": 719.12,
+"dur": 2.03,
+"text": "Somebody did the laundry.",
+"type": "S",
+"picture": "Der leere Wäscheständer im letzten Licht",
+"mark": "B"
+},
+{
+"id": "4.43",
+"start": 721.15,
+"dur": 10.24,
+"text": "Claude wants midday power like that in its plan, and Gemini wants the power itself to be yours: panels on your roof, or shared with the neighbors, and a battery for the night.",
+"type": "E",
+"picture": "„midday power“ CLAUDE legt einen Mittagsbogen in den Plan · „panels on your roof“ GEMINI klappt dein Dach zu Solarplatten auf · „shared with the neighbors“ Leitungen laufen über den Gartenzaun · „battery“ im Keller füllt sich ein Tank mit Licht für die Nacht",
+"mark": "N*"
+},
+{
+"id": "4.44",
+"start": 731.39,
+"dur": 3.64,
+"text": "Then the sun works for you, whatever you think about the climate.",
+"type": "E",
+"picture": "Nacht: das Haus leuchtet aus seinem eigenen Tank, die Skeptikerfigur sitzt darin und liest Zeitung",
+"mark": "B"
+},
+{
+"id": "4.45",
+"start": 735.03,
+"dur": 2.96,
+"text": "But try telling that to somebody at the coal plant.",
+"type": "M",
+"picture": "Der Schein des Hauses fällt über den Fluss bis ans Werkstor des Kohlekraftwerks ⇐ der Tank wird zum Fenster des Pausenraums",
+"mark": "N"
+},
+{
+"id": "4.46",
+"start": 737.99,
+"dur": 1.8,
+"text": "A cheap wash is nice.",
+"type": "M",
+"picture": "Ein sauberer Arbeitsoverall hängt am Tor",
+"mark": "B"
+},
+{
+"id": "4.47",
+"start": 739.79,
+"dur": 3.76,
+"text": "What good is it if the thing you're closing is my job?",
+"type": "E",
+"picture": "In der Brusttasche steckt der Vertrag, auf dem Rücken steht MY JOB",
+"mark": "N"
+},
+{
+"id": "4.48",
+"start": 743.55,
+"dur": 3.37,
+"text": "There's the contract, and first pick of the new jobs.",
+"type": "E",
+"picture": "Die drei Felder aus dem Werkshof liegen wieder da: Vertrag, Helm, Tor",
+"mark": "N"
+},
+{
+"id": "4.49",
+"start": 746.92,
+"dur": 1.35,
+"text": "That's good for you.",
+"type": "M",
+"picture": "Du stehst im ersten Feld",
+"mark": "B"
+},
+{
+"id": "4.50",
+"start": 748.27,
+"dur": 3.98,
+"text": "But is it enough for a whole town?",
+"type": "W",
+"picture": "Rückzug: hinter dir liegt eine ganze Kleinstadt im Tal, Laden, Schule, Kirche, Spielfeld, und das eine Feld ist winzig",
+"mark": "N* MR"
+},
+{
+"id": "5.01",
+"start": 752.25,
+"dur": 5.6,
+"text": "In Weirton, West Virginia, there's a man who knows that question better than any machine.",
+"type": "W",
+"picture": "WEIRTON: ein enges Tal am Ohio, Stahlwerk und Häuser am Hang bei Dämmerung; das Ortsschild WEIRTON, WEST VIRGINIA ⇐ harter Schnitt, gleiche Tallinie",
+"mark": "N*"
+},
+{
+"id": "5.02",
+"start": 757.85,
+"dur": 3.16,
+"text": "His family made steel there for three generations.",
+"type": "E",
+"picture": "DREI SCHATTEN AM OFEN: drei Generationen stehen nacheinander vor derselben Glut, dreimal derselbe Schatten an der Hallenwand",
+"mark": "N*"
+},
+{
+"id": "5.03",
+"start": 761.01,
+"dur": 2.22,
+"text": "His name is Dot Gilliam.",
+"type": "E",
+"picture": "Der dritte dreht sich um, oranger Mantel, Namensschild DOT GILLIAM (ohne Gesicht)",
+"mark": "B"
+},
+{
+"id": "5.04",
+"start": 763.23,
+"dur": 3.26,
+"text": "In a town like that, the mill isn't only where you work.",
+"type": "S",
+"picture": "Das Werk ist überall in der Stadt: sein Schein liegt auf der Torte in der Bäckerei, auf dem Spielfeld, auf dem Kinderbett",
+"mark": "N"
+},
+{
+"id": "5.05",
+"start": 766.49,
+"dur": 2.41,
+"text": "It's how you explain who you are.",
+"type": "M",
+"picture": "Ein Händedruck, statt des Namens steht auf dem Ärmel die Halle, in der man arbeitet",
+"mark": "N"
+},
+{
+"id": "5.06",
+"start": 768.9,
+"dur": 1.99,
+"text": "Then the steel days ended.",
+"type": "W",
+"picture": "Die Glut im Ofen geht aus, ein Fenster des Tals nach dem anderen wird blau",
+"mark": "N"
+},
+{
+"id": "5.07",
+"start": 770.89,
+"dur": 5.7,
+"text": "And a couple of years ago, on that same land, a new factory went up, one that makes batteries.",
+"type": "E",
+"picture": "Auf derselben Grundplatte: alte Pfeiler werden zu einem Raster, daraus steht eine helle, flache Halle auf; BATTERIES",
+"mark": "N*"
+},
+{
+"id": "5.08",
+"start": 776.59,
+"dur": 1.9,
+"text": "Somebody had to help equip it.",
+"type": "E",
+"picture": "Von innen: leere Halle, Kisten, eine Maschine ohne Schrauben",
+"mark": "N"
+},
+{
+"id": "5.09",
+"start": 778.49,
+"dur": 2.14,
+"text": "One of them was Dot.",
+"type": "M",
+"picture": "Der Mann im orangen Mantel zieht die erste fest",
+"mark": "B"
+},
+{
+"id": "5.10",
+"start": 780.63,
+"dur": 1.96,
+"text": "It would be nice to stop there.",
+"type": "S",
+"picture": "Er setzt sich auf eine Kiste und nimmt den Helm ab, warmes Licht, ein schöner Schluss",
+"mark": "B"
+},
+{
+"id": "5.11",
+"start": 782.59,
+"dur": 4.58,
+"text": "But in the steel days, twelve thousand people worked in Weirton's mill.",
+"type": "E",
+"picture": "SCHICHTWECHSEL VON OBEN: zwölftausend kleine Stirnlampen strömen über die Straße vor dem Werkstor, ein Fluss aus Licht; 12,000 JOBS",
+"mark": "N*"
+},
+{
+"id": "5.12",
+"start": 787.17,
+"dur": 2.63,
+"text": "The battery factory has about five hundred jobs.",
+"type": "E",
+"picture": "Der Fluss versiegt bis auf ein Grüppchen vor der neuen Halle: ABOUT 500",
+"mark": "B*"
+},
+{
+"id": "5.13",
+"start": 789.8,
+"dur": 2.05,
+"text": "So yes, it can be done.",
+"type": "E",
+"picture": "Das Grüppchen leuchtet, es ist echt",
+"mark": "B"
+},
+{
+"id": "5.14",
+"start": 791.85,
+"dur": 2.29,
+"text": "And no, it isn't enough yet.",
+"type": "E",
+"picture": "Die lange Straße dahinter bleibt dunkel",
+"mark": "B"
+},
+{
+"id": "5.15",
+"start": 794.14,
+"dur": 3.24,
+"text": "A town can't live on one lucky factory.",
+"type": "E",
+"picture": "DIE STADT AUF EINEM BEIN: die Kleinstadt ruht auf einem Tisch mit einem einzigen Bein, der Halle, und wackelt",
+"mark": "N"
+},
+{
+"id": "5.16",
+"start": 797.38,
+"dur": 3.27,
+"text": "Peter Hille works in the coal country of Appalachia.",
+"type": "E",
+"picture": "Bergkette der Appalachen aus gefaltetem Papier, ein leerer Kohlezug steht im Tal, in den Orten brennen einzelne Fenster",
+"mark": "N"
+},
+{
+"id": "5.17",
+"start": 800.65,
+"dur": 3.38,
+"text": "He told Congress what towns like these need.",
+"type": "M",
+"picture": "Aus dem Tal führt eine Straße mit Umzugskartons hinaus, Licht um Licht geht aus; das letzte helle Fenster wird der Rahmen des Clips",
+"mark": "N"
+},
+{
+"id": "5.18",
+"start": 804.03,
+"dur": 7.27,
+"text": "[CLIP C6]",
+"type": "C",
+"picture": "ORIGINAL FOOTAGE · PETER HILLE, US Congress 2019",
+"mark": "N"
+},
+{
+"id": "5.19",
+"start": 811.3,
+"dur": 5.16,
+"text": "Maybe that's why Astra, of all things, judges the whole plan by a town.",
+"type": "M",
+"picture": "Die Scheibe GPT ASTRA legt einen Zollstock nicht an die Erde, sondern an die Hauptstraße der Kleinstadt",
+"mark": "N"
+},
+{
+"id": "5.20",
+"start": 816.46,
+"dur": 5.36,
+"text": "\"The planet gets fixed when we can shut down the coal plant without shutting down the town.\"",
+"type": "M",
+"picture": "Das Zitat als Wandbild an der Ziegelwand der Main Street: “The planet gets fixed when we can shut down the coal plant without shutting down the town.” GPT ASTRA; „shut down“ der Schornstein dahinter hört auf zu rauchen · „the town“ und die Laternen der Straße bleiben an",
+"mark": "N*"
+},
+{
+"id": "5.21",
+"start": 821.82,
+"dur": 3.76,
+"text": "That leaves the question that ends most arguments about the climate.",
+"type": "S",
+"picture": "Eine Tribüne voller Leute, Sprechblasen aus Licht schwirren durcheinander, die Skeptikerfigur steht auf und alle Blasen fallen herunter",
+"mark": "N"
+},
+{
+"id": "5.22",
+"start": 825.58,
+"dur": 1.48,
+"text": "What about China?",
+"type": "E",
+"picture": "Alle verstummen, in der Suppenschüssel spiegelt sich ein Umriss",
+"mark": "B"
+},
+{
+"id": "5.23",
+"start": 827.06,
+"dur": 5.33,
+"text": "So stand at an intersection there for a minute, in one of the big cities, at rush hour.",
+"type": "S",
+"picture": "EINE KREUZUNG IN CHINA zur Stoßzeit, von oben schräg, Regen, Lichter, Hunderte Autos und Roller warten ⇐ die Schüssel wird zum Kreisverkehr mit Mittelinsel",
+"mark": "N*"
+},
+{
+"id": "5.24",
+"start": 832.39,
+"dur": 4.56,
+"text": "The light turns green, and more and more of the cars pull away without a sound.",
+"type": "S",
+"picture": "Auf Radhöhe: die Ampel springt um, die Reifen rollen an und man sieht nur das Wasser spritzen, kein Auspuff",
+"mark": "B"
+},
+{
+"id": "5.25",
+"start": 836.95,
+"dur": 4.61,
+"text": "There are so many electric cars and trains now that they've helped China burn less oil.",
+"type": "E",
+"picture": "Eine Zapfsäule am Straßenrand, ein Zug gleitet über sie hinweg, ihr Zeiger sinkt",
+"mark": "N"
+},
+{
+"id": "5.26",
+"start": 841.56,
+"dur": 4.62,
+"text": "And for more than two years, its CO2 has mostly stopped growing.",
+"type": "E",
+"picture": "Eine Linie auf der nassen Fahrbahn: sie steigt über Jahre steil an und läuft seit mehr als zwei Jahren flach; CHINA · CO2 PER YEAR",
+"mark": "N*"
+},
+{
+"id": "5.27",
+"start": 846.18,
+"dur": 7.36,
+"text": "But follow the power line out of the city, far enough, and you may find a coal plant so new that the paint still shines.",
+"type": "M",
+"picture": "DER WEG DER LEITUNG: die Kamera folgt dem Draht von Mast zu Mast, aus der Stadt, über Reisfelder und Berge, „so new“ bis zu einem Kohlekraftwerk, an dem die Farbe noch glänzt",
+"mark": "N*"
+},
+{
+"id": "5.28",
+"start": 853.54,
+"dur": 3.01,
+"text": "China hasn't added this many in about ten years.",
+"type": "E",
+"picture": "Gerüste fallen, Schornstein neben Schornstein; MOST NEW COAL PLANTS IN ABOUT TEN YEARS",
+"mark": "B"
+},
+{
+"id": "5.29",
+"start": 856.55,
+"dur": 3.57,
+"text": "The quiet car and the new smokestack, on the same wire.",
+"type": "E",
+"picture": "EIN DRAHT, ZWEI ENDEN: links das leise Auto an der Ladesäule, rechts der frische Schornstein",
+"mark": "N*"
+},
+{
+"id": "5.30",
+"start": 860.12,
+"dur": 4.13,
+"text": "And almost a third of the world's CO2 comes from this one country.",
+"type": "E",
+"picture": "Die Rauchsäulen der Welt als Kuchen, fast ein Drittel davon liegt auf einem einzigen Teller: ALMOST 1/3",
+"mark": "N"
+},
+{
+"id": "5.31",
+"start": 864.25,
+"dur": 1.69,
+"text": "Claude doesn't talk around it.",
+"type": "M",
+"picture": "Die Scheibe CLAUDE geht am Kai eines Hafens an wie ein Leuchtfeuer",
+"mark": "N"
+},
+{
+"id": "5.32",
+"start": 865.94,
+"dur": 5.46,
+"text": "\"Without China it fails, but China builds most solar panels, and I'm buying.\"",
+"type": "E",
+"picture": "Das Zitat steht auf den Seiten dreier riesiger Frachtkisten, die nacheinander ins Licht schwenken: “Without China it fails, but China builds most solar panels, and I'm buying.” CLAUDE; aus der letzten schauen Solarplatten",
+"mark": "N*"
+},
+{
+"id": "5.33",
+"start": 871.4,
+"dur": 1.76,
+"text": "But there's a condition.",
+"type": "E",
+"picture": "An der Kiste hängt ein Anhänger",
+"mark": "B"
+},
+{
+"id": "5.34",
+"start": 873.16,
+"dur": 5.21,
+"text": "The money and the orders go only to countries that stop building new coal plants.",
+"type": "E",
+"picture": "DAS HAFENTOR: Kisten und Gold fahren auf dem Kai an; „only to countries that stop“ die Schranke geht nur auf, wo der Bauzaun am Kraftwerk leer bleibt",
+"mark": "N*"
+},
+{
+"id": "5.35",
+"start": 878.37,
+"dur": 2.5,
+"text": "Listen to what it isn't asking for.",
+"type": "E",
+"picture": "Ein Geschenk mit Schleife wird zurückgeschoben",
+"mark": "N"
+},
+{
+"id": "5.36",
+"start": 880.87,
+"dur": 2.17,
+"text": "China doesn't have to be generous.",
+"type": "E",
+"picture": "Die Schleife fällt ab, darunter ist ein Auftragsbuch",
+"mark": "B"
+},
+{
+"id": "5.37",
+"start": 883.04,
+"dur": 3.29,
+"text": "It has to want the order more than the next smokestack.",
+"type": "M",
+"picture": "ZWEI ANGEBOTE auf einer Theke: das Auftragsbuch und ein Schornstein im Karton, eine Hand schwebt dazwischen",
+"mark": "N*"
+},
+{
+"id": "5.38",
+"start": 886.33,
+"dur": 3.37,
+"text": "And nobody can promise you that it will.",
+"type": "E",
+"picture": "Die Hand bleibt in der Luft",
+"mark": "B"
+},
+{
+"id": "6.01",
+"start": 889.7,
+"dur": 1.97,
+"text": "The skeptic takes a moment.",
+"type": "M",
+"picture": "Die Skeptikerfigur lehnt an einer Hauswand, atmet aus, es ist kurz ganz ruhig",
+"mark": "N"
+},
+{
+"id": "6.02",
+"start": 891.67,
+"dur": 3.01,
+"text": "And then asks the fairest question of all.",
+"type": "M",
+"picture": "Sie nimmt zum ersten Mal die Arme auseinander",
+"mark": "B"
+},
+{
+"id": "6.03",
+"start": 894.68,
+"dur": 0.76,
+"text": "Fine.",
+"type": "M",
+"picture": "Sie nickt",
+"mark": "B"
+},
+{
+"id": "6.04",
+"start": 895.44,
+"dur": 1.3,
+"text": "So what do I get?",
+"type": "E",
+"picture": "Sie hält die leere Hand auf",
+"mark": "B*"
+},
+{
+"id": "6.05",
+"start": 896.74,
+"dur": 4.26,
+"text": "In the weather, for a long time, almost nothing you could see.",
+"type": "E",
+"picture": "In die Hand fällt: ein einziger Regentropfen, wie immer",
+"mark": "N"
+},
+{
+"id": "6.06",
+"start": 901.0,
+"dur": 4.22,
+"text": "Put two worlds side by side, one with the plan and one without.",
+"type": "E",
+"picture": "ZWEI WELTEN ALS AUFGESCHLAGENES AQUARELLBUCH: links WITHOUT THE PLAN, rechts WITH THE PLAN, dieselbe Straße, spiegelgleich",
+"mark": "N*"
+},
+{
+"id": "6.07",
+"start": 905.22,
+"dur": 3.75,
+"text": "Until about the middle of the century, you can hardly tell them apart.",
+"type": "E",
+"picture": "Zwei Pinsel ziehen beide Hälften gleichzeitig weiter, bis etwa 2050 Strich für Strich dasselbe",
+"mark": "B"
+},
+{
+"id": "6.08",
+"start": 908.97,
+"dur": 3.06,
+"text": "Almost the same heat, almost the same storms.",
+"type": "E",
+"picture": "Über beide Hälften läuft derselbe Sturm, dieselbe flirrende Luft",
+"mark": "B"
+},
+{
+"id": "6.09",
+"start": 912.03,
+"dur": 3.55,
+"text": "You'd do everything right, and the sky wouldn't thank you.",
+"type": "M",
+"picture": "Du pflanzt, schraubst, trägst, und schaust hoch: der Himmel ist einfach ein Himmel",
+"mark": "N"
+},
+{
+"id": "6.10",
+"start": 915.58,
+"dur": 4.23,
+"text": "And then, slowly, they part.",
+"type": "E",
+"picture": "Am Buchrücken laufen zwei Farben auseinander, erst haarfein",
+"mark": "N* MR"
+},
+{
+"id": "6.11",
+"start": 919.81,
+"dur": 3.25,
+"text": "It's a summer night, near the end of the century.",
+"type": "W",
+"picture": "Eine Sommernacht am Ende des Jahrhunderts: das Schlafzimmer aus dem ersten Bild, der Vorhang ist ein anderer ⇐ harter Schnitt, der Buchrücken wird der Vorhangspalt",
+"mark": "N"
+},
+{
+"id": "6.12",
+"start": 923.06,
+"dur": 5.96,
+"text": "Two people lie awake in the same bedroom, on the same street, one in each world.",
+"type": "E",
+"picture": "DAS BETT IN ZWEI WELTEN: ein Zimmer, durch das Kopfkissen geteilt, links glutwarmes, rechts mildes Licht, zwei alte Menschen liegen spiegelgleich wach",
+"mark": "N*"
+},
+{
+"id": "6.13",
+"start": 929.02,
+"dur": 3.35,
+"text": "Both are a child you know today, grown old.",
+"type": "E",
+"picture": "Beide heben dieselbe Hand, am Bettpfosten hängen Kinderkritzeleien von heute",
+"mark": "B"
+},
+{
+"id": "6.14",
+"start": 932.37,
+"dur": 5.45,
+"text": "In the first world, the last summer was bad, and the next one will probably be worse.",
+"type": "S",
+"picture": "Links: draußen steht die Luft über versengten Gärten, der Wetterdienst zeigt wieder Amber",
+"mark": "N"
+},
+{
+"id": "6.15",
+"start": 937.82,
+"dur": 3.77,
+"text": "Food has become expensive, because too many harvests failed.",
+"type": "M",
+"picture": "Links: ein Marktstand, ein einziges Brot unter einer Glasglocke wie ein Schmuckstück, dahinter ein Feld aus Stoppeln",
+"mark": "N"
+},
+{
+"id": "6.16",
+"start": 941.59,
+"dur": 2.14,
+"text": "And the house next door is crowded.",
+"type": "S",
+"picture": "Links: das Nachbarhaus, in jedem Fenster schläft jemand auf dem Boden",
+"mark": "N"
+},
+{
+"id": "6.17",
+"start": 943.73,
+"dur": 3.6,
+"text": "A family moved in there after their own well ran dry.",
+"type": "E",
+"picture": "Ihr alter Brunnen von oben: ein trockener Kreis mit einem Eimer darin",
+"mark": "B"
+},
+{
+"id": "6.18",
+"start": 947.33,
+"dur": 2.63,
+"text": "In the second world, it's hot, too.",
+"type": "S",
+"picture": "Rechts: dieselbe Hitze, ein Fächer auf der Brust",
+"mark": "N"
+},
+{
+"id": "6.19",
+"start": 949.96,
+"dur": 2.04,
+"text": "Hotter than the summers you know.",
+"type": "S",
+"picture": "Rechts: das Thermometer am Fenster steht höher als auf dem alten Foto daneben",
+"mark": "B"
+},
+{
+"id": "6.20",
+"start": 952.0,
+"dur": 3.39,
+"text": "The harvests have suffered here as well, only less.",
+"type": "M",
+"picture": "Rechts: ein lückiges, aber stehendes Feld",
+"mark": "N"
+},
+{
+"id": "6.21",
+"start": 955.39,
+"dur": 1.96,
+"text": "But next door, it's quiet.",
+"type": "S",
+"picture": "Rechts: das Nachbarhaus liegt dunkel und still",
+"mark": "B"
+},
+{
+"id": "6.22",
+"start": 957.35,
+"dur": 1.78,
+"text": "That family never came.",
+"type": "E",
+"picture": "Eine leere Hausschwelle, kein Bettzeug, kein Koffer",
+"mark": "B"
+},
+{
+"id": "6.23",
+"start": 959.13,
+"dur": 4.38,
+"text": "Their well still has water, and tonight they're asleep in their own beds.",
+"type": "S",
+"picture": "DER ANDERE BRUNNEN: weit weg, der Mond spiegelt sich im Wasser, drumherum ein schlafendes Haus",
+"mark": "N*"
+},
+{
+"id": "6.24",
+"start": 963.51,
+"dur": 2.59,
+"text": "Neither of the two can see the other world.",
+"type": "E",
+"picture": "Zwischen beiden Betten steht eine Wand, auf ihr nur Tapete",
+"mark": "N"
+},
+{
+"id": "6.25",
+"start": 966.1,
+"dur": 7.93,
+"text": "So the one in the better world kicks off the sheet, stares at the ceiling, and thinks: all that money, and it's still hot.",
+"type": "M",
+"picture": "Rechts: das Laken fliegt weg, die Decke des Zimmers ganz nah, „all that money“ der goldene Topf glimmt als Fleck an der Decke, „still hot“ und verdunstet",
+"mark": "N"
+},
+{
+"id": "6.26",
+"start": 974.03,
+"dur": 1.36,
+"text": "How could they know?",
+"type": "M",
+"picture": "Die Hand liegt an der Tapete",
+"mark": "B"
+},
+{
+"id": "6.27",
+"start": 975.39,
+"dur": 3.84,
+"text": "From that bed, the quiet next door is just quiet.",
+"type": "S",
+"picture": "Durch das Fenster das stille Nachbarhaus, eine Grille",
+"mark": "B"
+},
+{
+"id": "6.28",
+"start": 979.23,
+"dur": 1.79,
+"text": "And the thought isn't even wrong.",
+"type": "E",
+"picture": "Die Wanne steht wieder da, die Fliesen oben sind längst nass",
+"mark": "N"
+},
+{
+"id": "6.29",
+"start": 981.02,
+"dur": 3.68,
+"text": "A lot of the damage comes anyway, even if we do all of it.",
+"type": "E",
+"picture": "Um sie herum Schlammränder, umgekippte Zäune: vieles ist passiert",
+"mark": "B"
+},
+{
+"id": "6.30",
+"start": 984.7,
+"dur": 3.77,
+"text": "The tub is still full, and emptying it will take generations.",
+"type": "M",
+"picture": "Ein Teelöffel schöpft Wasser aus der riesigen Wanne, Generation um Generation gibt ihn weiter",
+"mark": "N*"
+},
+{
+"id": "6.31",
+"start": 988.47,
+"dur": 2.03,
+"text": "But the water has stopped rising.",
+"type": "E",
+"picture": "Die Wasserlinie an den Fliesen ist trocken gerändert: sie steigt nicht mehr",
+"mark": "B*"
+},
+{
+"id": "6.32",
+"start": 990.5,
+"dur": 1.69,
+"text": "That's what the skeptic gets.",
+"type": "M",
+"picture": "Die Skeptikerfigur fährt mit dem Finger über den trockenen Rand",
+"mark": "B"
+},
+{
+"id": "6.33",
+"start": 992.19,
+"dur": 1.75,
+"text": "Not the old summers back.",
+"type": "M",
+"picture": "Ein alter Sommer als vergilbte Postkarte treibt davon",
+"mark": "N"
+},
+{
+"id": "6.34",
+"start": 993.94,
+"dur": 2.2,
+"text": "An end to it getting worse.",
+"type": "E",
+"picture": "Der Hahn, zu, still, daran ein Tropfen, der nicht fällt",
+"mark": "N"
+},
+{
+"id": "6.35",
+"start": 996.14,
+"dur": 1.26,
+"text": "Is that enough?",
+"type": "M",
+"picture": "Die Skeptikerfigur sieht zu dir",
+"mark": "B"
+},
+{
+"id": "6.36",
+"start": 997.4,
+"dur": 6.2,
+"text": "We don't know, because our skeptic never gave a verdict, so that one is yours to answer.",
+"type": "M",
+"picture": "Sie zieht den pflaumenfarbenen Mantel aus und hält ihn dir hin, darin steckt ein leerer Zettel MY VERDICT",
+"mark": "N"
+},
+{
+"id": "7.01",
+"start": 1003.6,
+"dur": 2.73,
+"text": "So which of the two worlds will it be?",
+"type": "M",
+"picture": "Die zwei Buchhälften stehen wie Klappen vor dir, du dazwischen",
+"mark": "N"
+},
+{
+"id": "7.02",
+"start": 1006.33,
+"dur": 1.66,
+"text": "Claude expects neither.",
+"type": "E",
+"picture": "Die Scheibe CLAUDE geht an beiden vorbei",
+"mark": "B"
+},
+{
+"id": "7.03",
+"start": 1007.99,
+"dur": 2.75,
+"text": "There's a line in its answer that's easy to miss.",
+"type": "E",
+"picture": "Eine Seite voller Zeilen, die Kamera sucht zwischen den Zeilen",
+"mark": "N"
+},
+{
+"id": "7.04",
+"start": 1010.74,
+"dur": 2.79,
+"text": "\"If half happens, which I expect.\"",
+"type": "E",
+"picture": "Eine Zeile bleibt stehen: “If half happens, which I expect.” CLAUDE",
+"mark": "B*"
+},
+{
+"id": "7.05",
+"start": 1013.53,
+"dur": 1.03,
+"text": "Half.",
+"type": "E",
+"picture": "Alles um HALF herum fällt weg",
+"mark": "B"
+},
+{
+"id": "7.06",
+"start": 1014.56,
+"dur": 2.52,
+"text": "So Claude doesn't think we'll do nothing.",
+"type": "M",
+"picture": "Eine Decke wird gestrickt, groß genug für die ganze Erde, sie wächst Reihe um Reihe",
+"mark": "N"
+},
+{
+"id": "7.07",
+"start": 1017.08,
+"dur": 4.07,
+"text": "It thinks we'll start, and mean it, and then stop somewhere in the middle.",
+"type": "M",
+"picture": "„start“ die Nadeln klappern · „mean it“ warm und schön · „stop“ in der Mitte hängt der Faden, die Nadeln stecken im Knäuel",
+"mark": "B"
+},
+{
+"id": "7.08",
+"start": 1021.15,
+"dur": 1.25,
+"text": "You know that kind of half.",
+"type": "M",
+"picture": "Dein Garagentor geht hoch",
+"mark": "N"
+},
+{
+"id": "7.09",
+"start": 1022.4,
+"dur": 1.21,
+"text": "It's in your garage.",
+"type": "S",
+"picture": "Licht fällt auf eine Decke am Boden",
+"mark": "B"
+},
+{
+"id": "7.10",
+"start": 1023.61,
+"dur": 3.91,
+"text": "It's the bike you took apart, and really did want to fix.",
+"type": "S",
+"picture": "DAS HALBE RAD: ein Fahrrad liegt in Einzelteilen, die Schrauben liebevoll in einem Muffinblech sortiert, Staub darüber",
+"mark": "N*"
+},
+{
+"id": "7.11",
+"start": 1027.52,
+"dur": 1.23,
+"text": "A bike can wait.",
+"type": "S",
+"picture": "Eine Spinne hat ihr Netz in die Speichen gebaut",
+"mark": "B"
+},
+{
+"id": "7.12",
+"start": 1028.75,
+"dur": 1.39,
+"text": "The tub can't.",
+"type": "E",
+"picture": "Aus dem Rad wird das Handrad des Hahns, der Strahl läuft halb",
+"mark": "N*"
+},
+{
+"id": "7.13",
+"start": 1030.14,
+"dur": 7.06,
+"text": "With half the plan, it keeps getting hotter for ten or twenty years longer, and it only stops once the other half follows.",
+"type": "E",
+"picture": "Die Fliesen der Wanne als Zeitachse: „ten or twenty years longer“ Reihe um Reihe verschwindet weiter · „the other half follows“ erst als eine zweite Hand dazukommt, schließt das Rad",
+"mark": "N"
+},
+{
+"id": "7.14",
+"start": 1037.2,
+"dur": 1.78,
+"text": "Put an age on Claude's date.",
+"type": "E",
+"picture": "Ein Schulfoto wird umgedreht, hinten steht: AGE 14",
+"mark": "N"
+},
+{
+"id": "7.15",
+"start": 1038.98,
+"dur": 3.05,
+"text": "Somebody who is fourteen today could be around fifty.",
+"type": "E",
+"picture": "Die Person auf dem Foto wächst Bild für Bild: 14 · AROUND 50 · WHOLE PLAN",
+"mark": "B"
+},
+{
+"id": "7.16",
+"start": 1042.03,
+"dur": 1.53,
+"text": "That's with the whole plan.",
+"type": "E",
+"picture": "Der Hahn daneben ist zu",
+"mark": "B"
+},
+{
+"id": "7.17",
+"start": 1043.56,
+"dur": 4.35,
+"text": "With half of it, the same kid would be over sixty, maybe almost eighty.",
+"type": "E",
+"picture": "Die Reihe der Fotos läuft weiter: OVER 60 · ALMOST 80 · HALF THE PLAN, die Haare werden grau",
+"mark": "N*"
+},
+{
+"id": "7.18",
+"start": 1047.91,
+"dur": 5.2,
+"text": "But there's one good argument against Claude, and you've probably opened its door twice today.",
+"type": "S",
+"picture": "Lauter Türgriffe, eine Wand voller Griffe, auf „door“ zieht deine Hand am richtigen und kaltes Licht fällt heraus: ein Kühlschrank; die Kamera fährt an den Fächern vorbei nach hinten in die Kühlschlangen",
+"mark": "N*"
+},
+{
+"id": "7.19",
+"start": 1053.11,
+"dur": 6.29,
+"text": "Refrigerators used to run on chemicals that ate a hole in the sky, in the layer that shields you from the sun.",
+"type": "E",
+"picture": "DAS LOCH IM HIMMEL: aus der Rückwand vieler alter Kühlschränke steigt Gas auf und frisst ein Loch in einen hauchdünnen Schirm über der Erde, helle Strahlen fallen durch",
+"mark": "N*"
+},
+{
+"id": "7.20",
+"start": 1059.4,
+"dur": 3.32,
+"text": "To heal it, the whole world had to stop making them.",
+"type": "M",
+"picture": "Eine Menge greift gemeinsam nach dem Rand des Lochs wie nach einem Sprungtuch",
+"mark": "N"
+},
+{
+"id": "7.21",
+"start": 1062.72,
+"dur": 2.89,
+"text": "And at first, China and India stayed out.",
+"type": "E",
+"picture": "Zwei große Lücken im Kreis: CHINA · INDIA",
+"mark": "B"
+},
+{
+"id": "7.22",
+"start": 1065.61,
+"dur": 3.91,
+"text": "If somebody had asked you that day, you might have said what Claude says now.",
+"type": "M",
+"picture": "Du stehst in einem Laden von 1987 vor einem Röhrenfernseher, darauf das Loch über der Erde, und zuckst die Schultern",
+"mark": "N"
+},
+{
+"id": "7.23",
+"start": 1069.52,
+"dur": 1.65,
+"text": "We'll do half.",
+"type": "E",
+"picture": "Auf dem Bildschirm steht HALF",
+"mark": "B"
+},
+{
+"id": "7.24",
+"start": 1071.17,
+"dur": 3.94,
+"text": "Then came a shared pot of money, and the pot paid for the switch.",
+"type": "M",
+"picture": "DER GEMEINSAME TOPF: derselbe goldene Topf, nur klein, auf einem langen Tisch, viele Hände legen etwas hinein, die Kelle füllt neue Kühlschränke",
+"mark": "N*"
+},
+{
+"id": "7.25",
+"start": 1075.11,
+"dur": 1.72,
+"text": "China and India came in.",
+"type": "E",
+"picture": "Die beiden Lücken schließen sich",
+"mark": "B"
+},
+{
+"id": "7.26",
+"start": 1076.83,
+"dur": 2.72,
+"text": "In the end, so did every country on Earth.",
+"type": "E",
+"picture": "Der Ring aus Menschen ist rund um die Erde geschlossen",
+"mark": "B*"
+},
+{
+"id": "7.27",
+"start": 1079.55,
+"dur": 3.13,
+"text": "Today, the world hardly makes those chemicals anymore.",
+"type": "E",
+"picture": "Der dünne Schirm wächst zu, ein letzter Faden; die alten Spraydosen und Kühlschlangen liegen vergessen in einer Kellerkiste",
+"mark": "N"
+},
+{
+"id": "7.28",
+"start": 1082.68,
+"dur": 2.44,
+"text": "And you still have cold milk.",
+"type": "S",
+"picture": "Kühlschranktür auf, ein Glas kalte Milch in deiner Hand, dahinter der heile Himmel",
+"mark": "N"
+},
+{
+"id": "7.29",
+"start": 1085.12,
+"dur": 3.43,
+"text": "Susan Solomon helped find out what was eating that hole.",
+"type": "E",
+"picture": "ANTARKTIS bei Nacht: ein kleiner Trupp mit Messgerät auf dem Eis, ein Lichtstrahl misst hinauf zum Loch im Himmel",
+"mark": "N"
+},
+{
+"id": "7.30",
+"start": 1088.55,
+"dur": 3.65,
+"text": "She gives the credit to the people who built the replacements.",
+"type": "M",
+"picture": "Werkbänke in einer Reihe bis zum Horizont, an jeder tauscht jemand eine Kühlpatrone aus; das Licht der letzten Werkbank wird der Rahmen des Clips",
+"mark": "N"
+},
+{
+"id": "7.31",
+"start": 1092.2,
+"dur": 6.34,
+"text": "[CLIP C7]",
+"type": "C",
+"picture": "ORIGINAL FOOTAGE · SUSAN SOLOMON, Future of Life Institute 2021",
+"mark": "N"
+},
+{
+"id": "7.32",
+"start": 1098.54,
+"dur": 1.88,
+"text": "This time it's much bigger.",
+"type": "E",
+"picture": "Hinter dem Kühlschrank ragt der Umriss der riesigen Wanne auf",
+"mark": "N"
+},
+{
+"id": "7.33",
+"start": 1100.42,
+"dur": 2.03,
+"text": "It's nearly everything we burn.",
+"type": "E",
+"picture": "Alles, was brennt, steht als Schattenriss vor einer Flamme: Autos, Schiffe, Öfen, Schornsteine",
+"mark": "N"
+},
+{
+"id": "7.34",
+"start": 1102.45,
+"dur": 2.46,
+"text": "But it didn't take saints back then, either.",
+"type": "E",
+"picture": "Die Kathedrale mit den leeren Nischen, das Licht geht darin aus",
+"mark": "N"
+},
+{
+"id": "7.35",
+"start": 1104.91,
+"dur": 2.2,
+"text": "It took a pot.",
+"type": "W",
+"picture": "Auf ihrem Boden steht der goldene Topf und leuchtet von innen",
+"mark": "B*"
+},
+{
+"id": "S.01",
+"start": 1107.11,
+"dur": 6.2,
+"text": "Next summer, somewhere, a fourteen-year-old will lie awake because the night won't cool down.",
+"type": "S",
+"picture": "NÄCHSTER SOMMER: das Zimmer eines Teenagers, Poster, Kopfhörer, Bett am Fenster, jemand liegt wach",
+"mark": "N*"
+},
+{
+"id": "S.02",
+"start": 1113.31,
+"dur": 5.93,
+"text": "They'll get up, pull back the curtains, push the window open, and wait for the air to move.",
+"type": "S",
+"picture": "„get up“ barfuß über warme Dielen · „curtains“ der Vorhang aus dem ersten Bild geht auf · „window“ das Fenster klappt nach außen · „wait“ ein Haar bewegt sich, noch nicht",
+"mark": "B"
+},
+{
+"id": "S.03",
+"start": 1119.24,
+"dur": 3.71,
+"text": "Around their fiftieth birthday, there will be another night like that.",
+"type": "M",
+"picture": "Das Fenster bleibt, das Zimmer altert um es herum: Poster werden Bilder, das Bett ein Doppelbett; dieselbe Person mit grauen Schläfen am selben Griff",
+"mark": "N*"
+},
+{
+"id": "S.04",
+"start": 1122.95,
+"dur": 2.26,
+"text": "Maybe it's as bad as it will ever get.",
+"type": "E",
+"picture": "Draußen am Horizont steht die Glut als stille Linie",
+"mark": "N"
+},
+{
+"id": "S.05",
+"start": 1125.21,
+"dur": 2.8,
+"text": "Maybe it's just one more on the way up.",
+"type": "E",
+"picture": "Dieselbe Linie, und dahinter schiebt sich noch eine höhere heran",
+"mark": "B"
+},
+{
+"id": "S.06",
+"start": 1128.01,
+"dur": 2.14,
+"text": "Which one it will be isn't a riddle.",
+"type": "E",
+"picture": "Die Kamera fährt aus dem Fenster und immer weiter zurück",
+"mark": "N"
+},
+{
+"id": "S.07",
+"start": 1130.15,
+"dur": 2.19,
+"text": "We know where the tap is.",
+"type": "W",
+"picture": "DIE WANNE im ersten Morgenlicht, ganz: das Haus liegt winzig an ihrem Rand, darüber der Hahn; das Handrad glänzt, eine Leiter lehnt daran",
+"mark": "N*"
+},
+{
+"id": "S.08",
+"start": 1132.34,
+"dur": 3.08,
+"text": "These three machines could only put a plan on paper.",
+"type": "M",
+"picture": "Die drei Scheiben legen den Plan auf den Wannenrand und treten zurück",
+"mark": "N"
+},
+{
+"id": "S.09",
+"start": 1135.42,
+"dur": 3.49,
+"text": "One day, superintelligence could help us carry it out.",
+"type": "M",
+"picture": "Ihr Licht wird zur Leiter bis hinauf zum Rad",
+"mark": "B"
+},
+{
+"id": "S.10",
+"start": 1138.91,
+"dur": 4.56,
+"text": "We make these films so that it's good for everybody, that kid at the window first.",
+"type": "M",
+"picture": "Viele Menschen steigen hinauf, jeder mit eigenem Mantel, das Kind vom Fenster zuerst",
+"mark": "N"
+},
+{
+"id": "S.11",
+"start": 1143.47,
+"dur": 1.53,
+"text": "Is that worth a click to you?",
+"type": "M",
+"picture": "Es legt die Hand an das Rad und schaut zu dir herunter",
+"mark": "B"
+},
+{
+"id": "S.12",
+"start": 1145.0,
+"dur": 1.53,
+"text": "Subscribe.",
+"type": "E",
+"picture": "Das Rad trägt die Schrift SUBSCRIBE und bewegt sich ein Stück",
+"mark": "B*"
+},
+{
+"id": "S.13",
+"start": 1146.53,
+"dur": 2.56,
+"text": "Want to learn how films like this are made?",
+"type": "E",
+"picture": "Zurück auf den Dielen: das kleine Papiermodell der Wanne im Schein der Taschenlampe",
+"mark": "N"
+},
+{
+"id": "S.14",
+"start": 1149.09,
+"dur": 1.84,
+"text": "I will share my knowledge soon.",
+"type": "E",
+"picture": "Die Taschenlampe geht aus, das Morgenlicht reicht",
+"mark": "B"
+},
+{
+"id": "S.15",
+"start": 1150.93,
+"dur": 2.74,
+"text": "The waitlist is in the pinned comment.",
+"type": "E",
+"picture": "Zettel mit Nadel: WAITLIST · PINNED COMMENT; danach Endbild 15 s: die Wanne im Morgenlicht, das Wasser liegt ruhig, viele kleine Leute am Rad, Platz für Kacheln",
+"mark": "N"
+}
+]

@@ -4,10 +4,14 @@ Stand 30.12.2026, Konto B. **Im Bau.** Lino hat v10 am 30.12. freigegeben („pa
 
 **Erledigt:** Fragen ([FRAGEN.md](FRAGEN.md)), Prüfung von Zahlen und Titel ([ZAHLEN.md](ZAHLEN.md)), neun Runden mit drei KIs ([gespraeche/](gespraeche/)), Auswertung mit den stärksten Momenten ([AUSWERTUNG.md](AUSWERTUNG.md)).
 
-**Kosten:** 14,11 Dollar bei fal ([kosten.json](kosten.json)). Grenze laut Lino: höchstens 20 Euro für den ganzen Film, Stimme eingeschlossen. Vor jeder bezahlten Anfrage `python3 tools/kosten.py check <Betrag>`, danach `add`. Claude nie über fal, nur über das Abo.
+**Kosten:** 14,37 Dollar bei fal ([kosten.json](kosten.json)). Die Grenze von 20 Euro gilt laut Lino (30.12.) nur für die Befragung der KIs über fal, nicht für den Bau. Jede bezahlte Anfrage mit `python3 tools/kosten.py add` eintragen. Claude nie über fal, nur über das Abo.
 
-**Offen:**
-- Stimme ✓ (49 Aufnahmen, Akzent und Wortlaut geprüft, Dateien im privaten Repo `uebergabe/130/`). Reihenfolge: Clips (Kandidaten in [clips-kandidaten.json](../../skript/clips-kandidaten.json)), Bildplan, Bau je Station mit Kritik, Ton, Render, Lino zeigen.
-- „AIs“ steht viermal im Sprechtext, wie im Titel. Aussprache an der echten Stimme testen, REGELN §5.4 verbietet nur das kurze „AI“.
-- Ziffern in den KI-Zitaten (2063, 4%) für die Stimme ausschreiben.
+**Stand der Teile (30.12., 15:30):**
+- Stimme ✓: 58 Aufnahmen, davon sechs Überleitungen zu den Clips (L1 bis L7) und fünf neue Takes ohne Allerweltsbilder (t11, t12, t26, t35, t43). Dateien im privaten Repo `uebergabe/130/stimme/`. Länge mit Clips 19:29.
+- Clips: sechs ausgewählt, [clips_cfg.json](../audio/clips_cfg.json), im Film noch stille Platzhalter. Geschnitten liegen sie auf dem MacBook unter `Downloads/film130-clips/schnitt.zip` (C1a, C3a, C4a, C5a, C6a, C7b), noch ungehört. Wortlaut am Ton prüfen, eng schneiden, als `C1.mp4` usw. ins private Repo, dann `audio/rerun.sh <ordner>`.
+- Bildplan ✓: 358 Zeilen in [pictures.tsv](pictures.tsv).
+- Hook: Runde 2 gebaut, Kritik Runde 2 steht aus. Kein Render ohne „Motion-Kritik ✓“ in [motion-kritik.md](motion-kritik.md).
+- Stationen A bis G: Reihenfolge in [MOTION.md](MOTION.md). Zuerst die Teile ohne KIs (D, G, E, F).
+- Aussehen der drei KIs offen: Lino will sie als Claude, Gemini und ChatGPT erkennen. Probe kommt aus #129. Danach `maschine()` in `lib/zeichen.mjs` tauschen und die Szenen mit KIs bauen.
+- Danach: Ton (`mix.py`, `subs.py` tragen noch Werte von #117), Musik in anderer Reihenfolge als #117, Render, Thumbnails, Lino zeigen.
 - Nicht mehr verwenden: Hitzetote „4,5 Millionen im Jahr“ (siehe FOLGEN.md).

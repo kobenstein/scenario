@@ -1,0 +1,203 @@
+{
+ "duration": 1168.67,
+ "version": "CLIP PLACEHOLDER (silent clip slots of the estimated length)",
+ "end_screen": {
+  "start": 1153.67,
+  "dur": 15.0,
+  "end": 1168.67,
+  "call": "t47",
+  "call_start": 1132.34,
+  "call_end": 1145.65,
+  "last_word_end": 1152.67,
+  "tail_after_vo": 16.0,
+  "note": "after the last VO word: ~1 s, then the 15 s end screen (the music fades out over it)"
+ },
+ "channel_calls": {
+  "t28": {
+   "start": 668.38,
+   "end": 681.36
+  },
+  "t47": {
+   "start": 1132.34,
+   "end": 1145.65
+  }
+ },
+ "slots": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "sec": "1",
+   "start": 108.8,
+   "end": 113.3,
+   "dur": 4.5,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Vivek Shandas",
+   "role": "professor, Portland State University",
+   "source": "House Science Committee, 21 Jul 2021",
+   "url": "https://www.youtube.com/watch?v=rPHsPesyHg8&t=1187s",
+   "tc_note": "0:19:47.0-51.5",
+   "lead_take": "L1",
+   "lower_third": "ORIGINAL FOOTAGE · VIVEK SHANDAS · PORTLAND STATE UNIVERSITY · US CONGRESS, JULY 2021",
+   "wording": "We knew who was going to die. I wrote a report in 2009 stating as much.",
+   "note": "no cut yet: a SILENT placeholder of the estimated length (4.5 s). bash rerun.sh <clips dir with C1.mp4> puts the clip here (its own sound and length) and everything after moves."
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "sec": "1",
+   "start": 301.03,
+   "end": 308.43,
+   "dur": 7.4,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Michael Mann",
+   "role": "climate scientist",
+   "source": "US Congress, 8 Feb 2022",
+   "url": "https://www.youtube.com/watch?v=sKBoCCLDG2A&t=3802s",
+   "tc_note": "1:03:22.7-30.1",
+   "lead_take": "L3",
+   "lower_third": "ORIGINAL FOOTAGE · MICHAEL MANN · CLIMATE SCIENTIST · US CONGRESS, FEB 2022",
+   "wording": "And the net effect is that if we stop burning fossil fuels right now, if we bring those emissions to zero, the planet stops warming up.",
+   "note": "no cut yet: a SILENT placeholder of the estimated length (7.4 s). bash rerun.sh <clips dir with C3.mp4> puts the clip here (its own sound and length) and everything after moves."
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "sec": "3",
+   "start": 533.6,
+   "end": 543.3,
+   "dur": 9.7,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Ben Santer",
+   "role": "climate scientist",
+   "source": "UQx Denial101x, 28 Apr 2015, CC BY",
+   "url": "https://www.youtube.com/watch?v=EOrUYQhGzT8&t=152s",
+   "tc_note": "0:02:32.0-41.7",
+   "lead_take": "L4",
+   "lower_third": "ORIGINAL FOOTAGE · BEN SANTER · CLIMATE SCIENTIST · DENIAL101X, 2015 (CC BY)",
+   "wording": "We know of no natural mechanisms that can generate something like that, sustained for three or four decades. Volcanoes can't do it. The sun can't do it.",
+   "note": "no cut yet: a SILENT placeholder of the estimated length (9.7 s). bash rerun.sh <clips dir with C4.mp4> puts the clip here (its own sound and length) and everything after moves."
+  },
+  {
+   "id": "C5",
+   "kind": "clip",
+   "sec": "3",
+   "start": 593.33,
+   "end": 603.33,
+   "dur": 10.0,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Katharine Hayhoe",
+   "role": "climate scientist",
+   "source": "EEI International, 19 Nov 2021",
+   "url": "https://www.youtube.com/watch?v=21WqBRoIDFA&t=2772s",
+   "tc_note": "0:46:12.5-23.0",
+   "lead_take": "L5",
+   "lower_third": "ORIGINAL FOOTAGE · KATHARINE HAYHOE · CLIMATE SCIENTIST · EEI INTERNATIONAL, 2021",
+   "wording": "If we begin the conversation by judging, by guilting, by condemning people, that is not going to change people's minds. It is just going to turn people off.",
+   "note": "no cut yet: a SILENT placeholder of the estimated length (10 s). bash rerun.sh <clips dir with C5.mp4> puts the clip here (its own sound and length) and everything after moves."
+  },
+  {
+   "id": "C6",
+   "kind": "clip",
+   "sec": "5",
+   "start": 804.03,
+   "end": 810.13,
+   "dur": 6.1,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Peter Hille",
+   "role": "works in Appalachian coal country",
+   "source": "US Congress, 12 Feb 2019",
+   "url": "https://www.youtube.com/watch?v=WHQKAK3dGRo&t=2674s",
+   "tc_note": "0:44:34.0-40.1",
+   "lead_take": "L6",
+   "lower_third": "ORIGINAL FOOTAGE · PETER HILLE · APPALACHIA · US CONGRESS, FEB 2019",
+   "wording": "We must make them places where the young people growing up there want to stay, where those who went off to college or their first job want to come back.",
+   "note": "no cut yet: a SILENT placeholder of the estimated length (6.1 s). bash rerun.sh <clips dir with C6.mp4> puts the clip here (its own sound and length) and everything after moves."
+  },
+  {
+   "id": "C7",
+   "kind": "clip",
+   "sec": "7",
+   "start": 1092.2,
+   "end": 1097.4,
+   "dur": 5.2,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Susan Solomon",
+   "role": "atmospheric scientist",
+   "source": "Future of Life Institute, 16 Sep 2021",
+   "url": "https://www.youtube.com/watch?v=7hwh-uDo-6A&t=4405s",
+   "tc_note": "1:13:25.2-30.4",
+   "lead_take": "L7",
+   "lower_third": "ORIGINAL FOOTAGE · SUSAN SOLOMON · ATMOSPHERIC SCIENTIST · FUTURE OF LIFE INSTITUTE, 2021",
+   "wording": "And the ozone layer is actually finally beginning to heal. So, it's a real testimony to their success.",
+   "note": "no cut yet: a SILENT placeholder of the estimated length (5.2 s). bash rerun.sh <clips dir with C7.mp4> puts the clip here (its own sound and length) and everything after moves."
+  }
+ ],
+ "clips": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "sec": "1",
+   "start": 108.8,
+   "end": 113.3,
+   "under": false,
+   "speaker": "Vivek Shandas",
+   "placeholder": true
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "sec": "1",
+   "start": 301.03,
+   "end": 308.43,
+   "under": false,
+   "speaker": "Michael Mann",
+   "placeholder": true
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "sec": "3",
+   "start": 533.6,
+   "end": 543.3,
+   "under": false,
+   "speaker": "Ben Santer",
+   "placeholder": true
+  },
+  {
+   "id": "C5",
+   "kind": "clip",
+   "sec": "3",
+   "start": 593.33,
+   "end": 603.33,
+   "under": false,
+   "speaker": "Katharine Hayhoe",
+   "placeholder": true
+  },
+  {
+   "id": "C6",
+   "kind": "clip",
+   "sec": "5",
+   "start": 804.03,
+   "end": 810.13,
+   "under": false,
+   "speaker": "Peter Hille",
+   "placeholder": true
+  },
+  {
+   "id": "C7",
+   "kind": "clip",
+   "sec": "7",
+   "start": 1092.2,
+   "end": 1097.4,
+   "under": false,
+   "speaker": "Susan Solomon",
+   "placeholder": true
+  }
+ ]
+}
