@@ -20,3 +20,9 @@ Lino: v7 („What if you lost your job …“) spricht zu wenige an. Verlangt: D
 - „could“ und „entry-level“ bei Amodei nie kürzen. Seine Firma hinter Claude wird im selben Satz genannt.
 - Altman nicht genannt: Er hat seine Warnung im Mai 2026 abgeschwächt.
 - Regel-Check: 0 HART. Abweichung: mehrere Zahlen in Minute 1.
+
+## Umbau v9, 30.12.
+Lino: Elon erst als Zweites, die Tech-Chefs lassen das Wie weg; v8 verriet am Anfang das ganze Konzept, die Lösung soll ständig offen bleiben. Neue Reihenfolge: Dringlichkeit, Lücke, Auftrag, Fehlschlag mit 2.500 $, zweiter Anlauf, Bruchversuch Menschen, Bruchversuch Maschinen (Geldquelle bei rund 50 %), Rentner, Feuerwerk, 2 %, Bergmann, Schluss.
+- Kritiker (vor den Korrekturen): Bindung 7, Spannung 6, Staunen 6, Neuheit 7. Die meisten Vorschläge sind eingebaut, danach nicht neu benotet. Bewusst nicht: Abo in der Mitte streichen (Pflicht), Firma mit Leuten, die da sein wollen, streichen (Wunsch von Lino).
+- Faktenprüfer: alle fünf Fehler und die unsicheren Stellen angepasst. „leave out the how“ stimmt bei Amodei nicht ganz (er nennt Steuern), darum „There's no amount, and no math“.
+- Regel-Check: 0 HART. Abweichungen: 31 Minuten nach Rechner, erster Abo-Aufruf bei 69 %.
