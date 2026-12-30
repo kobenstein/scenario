@@ -45,4 +45,5 @@ assert sum('midroll' in s for s in tk) == 5 and sum('cta' in s for s in tk) == 2
 for s in tk: assert not re.search(r'\d|\bAI\b', s['text']), (s['id'], s['text'])
 json.dump(seg, open(OUT, 'w'), indent=1, ensure_ascii=False)
 print(len(tk), 'takes', sum(s['chars'] for s in tk), 'chars,', sum(len(s['text']) for s in tk), 'sent')
-for s in seg: print(s['id'], s['sec'], s.get('chars'), *[k for k in ('midroll', 'solution', 'cta', 'course', 'lead') if k in s], (s.get('script') or s['wording'])[:70].replace('\n', ' / '))
+if os.environ.get('V'):
+  for s in seg: print(s['id'], s['sec'], s.get('chars'), *[k for k in ('midroll', 'solution', 'cta', 'course', 'lead') if k in s], (s.get('script') or s['wording'])[:70].replace('\n', ' / '))
