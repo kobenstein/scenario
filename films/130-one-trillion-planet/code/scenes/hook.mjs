@@ -368,9 +368,6 @@ export default (T) => {
     });
   };
 
-  // ── Platzhalter für 1.01. Agent A ersetzt diese Szene durch seine eigene und übernimmt nur umschlaege() ──
-  const PLATZHALTER_1_01 = (ctx, t) => umschlaege(ctx, t);
-
   return [
     {
       id: R('Last summer, heat killed'),
@@ -852,6 +849,5 @@ export default (T) => {
         },
       },
     },
-    { id: R('All three had been given'), draw: PLATZHALTER_1_01 },
   ];
 };

@@ -5,7 +5,7 @@
 import {
   art, blob, circlePts, clamp, dress, form, H, halo, layer, lin, LOOK, memo, mix, mixHex, morph, orb, orbIn, osc, P, personF, personS, personT, plate, prng, q4, resample, rgba, rrPts, s2, scaled, scrawl, sh, soft, trace, type, W,
 } from '../../../../bausatz/index.mjs';
-import { maschine } from './zeichen.mjs';
+import { ki } from './zeichen.mjs';
 
 // ════ Hilfen ════
 export const stufe = (a, b, u, n = 16) => mixHex(a, b, Math.round(clamp(u) * n) / n);
@@ -136,6 +136,12 @@ export const MENGE = [
   { look: dress('indigo', 'tan', { hair: '#3a2230' }), hair: 'bun', h: 0.92 },
 ];
 
+const KI_NAMEN = { claude: 'CLAUDE', gemini: 'GEMINI', astra: 'GPT ASTRA' };
+/** Der Name einer KI über ihrem Kopf. Füße der Figur bei x, y, h = ihre Höhe. Unter den Füßen läge er in der Untertitelzone */
+export const kiSchild = (c, wer, x, y, h, a = 1, size = 30, farbe = P.cream) => type(c, KI_NAMEN[wer], x, y - h - size * 0.35, { size, font: 'sans', weight: 700, sp: size * 0.18, align: 'center', color: farbe, a });
+/** Schlagschatten einer stehenden KI, dx = wohin er fällt */
+export const kiSchatten = (c, x, y, h, dx = 0.3, a = 0.45, farbe = '#050a1e') => form(c, [[x - 0.09 * h, y], [x + 0.09 * h, y], [x + (dx + 0.1) * h, y + 0.13 * h], [x + (dx - 0.13) * h, y + 0.13 * h]], rgba(farbe, a));
+
 // ════ 4.24, 4.25 · das Heft der Lehren ════
 export const DU_ZEILE = [560, 262, 640, 74]; // die freie Zeile im großen Heft [Mitte x, Mitte y, Breite, Höhe], dort fährt die Kamera hinein
 const raumwand = () => memo('heft wand', () => plate(W + 300, H + 200, (x, y) => {
@@ -176,18 +182,22 @@ export function heftseiten(g) {
 const INKS = ['#3b2b68', '#1f3f86', '#1d5a6c', '#5a3a2a', '#2c2662', '#41506a'];
 
 /**
- * Das ganze Bild 4.24/4.25. gross = Wachsen der Seiten · erste = wie viel von der ersten Zeile steht · puls = die Scheiben leuchten auf · leute(i) → [0..1 Weg nach hinten, 0..1 Arm hoch, 0..1 geschrieben]
+ * Das ganze Bild 4.24/4.25. gross = Wachsen der Seiten · erste = wie viel von der ersten Zeile steht · puls = die drei KIs leuchten auf · hoert 0..1 = sie zeigen auf ihre Zeile · leute(i) → [0..1 Weg nach hinten, 0..1 Arm hoch, 0..1 geschrieben]
  */
-export function heftraum(ctx, t, cam, { gross = 0, erste = 1, puls = 0, leute = null, sitzt = 1, freie = 1 }) {
+export function heftraum(ctx, t, cam, { gross = 0, erste = 1, puls = 0, hoert = 0, leute = null, sitzt = 1, freie = 1 }) {
   const s = heftseiten(gross);
   layer(ctx, cam, 0.5, (c) => c.drawImage(raumwand(), -150, -100));
-  if (gross < 1) layer(ctx, cam, 0.62, (c) => {
-    [['claude', 880, 158], ['gemini', 1234, 140], ['astra', 1588, 158]].forEach(([wer, x, y], i) => maschine(c, wer, x, y + 5 * Math.sin(t * 0.9 + i * 2), 104 * (1 + 0.05 * puls), { t, on: 0.86 + 0.14 * puls, schrift: 28 }));
-  });
   layer(ctx, cam, 1, (c) => {
     const weg = 520 * s2(gross * 1.3);
     // Boden
     form(c, kasten(-300, mix(846, 700, gross), 2600, 600), '#161b52', sh(1134, 840, 1134, 1090, stufe('#5f5790', '#e9dfc6', gross), 0.75), sh(-300, 0, 500, 0, '#0a0f36', 0.8 * (1 - gross)));
+    // die drei stehen um das Heft: Claude schaut ihr über die Schulter, die anderen zwei warten hinter dem Pult
+    if (gross < 1) KREIS.forEach(([wer, x, y0, h, dreh, seite], i) => {
+      const y = y0 - 230 * s2(clamp(gross * 1.6)); // sie bleiben hinter den wachsenden Seiten, auch mit den Füßen
+      if (i === 0) kiSchatten(c, x, y, h, -0.3);
+      ki(c, wer, x, y, h, { t: t + i * 1.7, turn: dreh, nod: -0.7 + 0.5 * puls, tilt: seite * 0.05 * Math.sin(t * 0.9 + i), arms: i === 1 ? 'pocket' : 'hold', raise: 0.05 + 0.5 * hoert, flip: seite < 0, l: i ? 1 : 0.2, r: i ? 0.2 : 1, glow: 0.5 + 0.5 * puls });
+      kiSchild(c, wer, x, y, h, 1, 28);
+    });
     // Pult
     if (weg < 500) {
       form(c, kasten(706, 690 + weg, 1600, 220), '#262762', sh(1134, 680 + weg, 1134, 880 + weg, '#5a5596', 0.7), sh(720, 0, 860, 0, '#141642', 0.8));
@@ -241,6 +251,7 @@ export function heftraum(ctx, t, cam, { gross = 0, erste = 1, puls = 0, leute = 
   // sie sitzt links, das bleibende Ding der Naht: Fuß (620, 850), Kopf (620, 430)
   layer(ctx, cam, 1, (c) => skepsisSitzt(c, t, { sitzt, zeigt: 0.5 + 0.5 * erste, hell: 0.6 + 0.4 * gross }));
 }
+const KREIS = [['claude', 330, 868, 620, 0.7, 1], ['gemini', 1540, 872, 540, -0.7, -1], ['astra', 1728, 880, 610, -0.8, -1]]; // wer, x, Fuß y, Höhe, Blick, Arm nach links −1 / rechts 1
 export const LEUTE = [
   { x: 250, y: 905, h: 520, wer: MENGE[0], rechts: false, zeilen: [[0.12, 3], [0.1, 4]], worte: ['start with my street', 'show me the bill'], schritte: 2 },
   { x: 470, y: 868, h: 470, wer: MENGE[1], rechts: false, zeilen: [[0.52, 1], [0.5, 6]], worte: ['ask the farmers', 'who fixes it'], schritte: 2.2 },
@@ -1476,8 +1487,8 @@ function zeitungsleser(c, x, y, h, t, look, hair) {
     },
   });
 }
-/** bogen 0..1 = Mittagsbogen gelegt, mittag 0..1 = sein mittleres Stück glüht, sonne = Winkel auf dem Bogen 0..1, offen(i), leitung(i) 0..1 = Strom zu Nachbar i, tank 0..1, nacht 0..1, cl, ge = an für die Scheiben */
-export function hausbild(ctx, t, cam, { bogen = 1, mittag = 1, sonne = 0.5, offen = () => 0, leitung = () => 0, tank = 0, nacht = 0, cl = 1, ge = 0 }) {
+/** bogen 0..1 = Mittagsbogen gelegt, mittag 0..1 = sein mittleres Stück glüht, sonne = Winkel auf dem Bogen 0..1, offen(i), leitung(i) 0..1 = Strom zu Nachbar i, tank 0..1, nacht 0..1, cl, ge 0..1 = wach, clRede, geRede 0..1 = redet und zeigt */
+export function hausbild(ctx, t, cam, { bogen = 1, mittag = 1, sonne = 0.5, offen = () => 0, leitung = () => 0, tank = 0, nacht = 0, cl = 1, ge = 0, clRede = 0, geRede = 0 }) {
   const { x: hx, boden, b, wand, dach } = HAUS;
   layer(ctx, cam, 0.35, (c) => {
     c.drawImage(himmelTag(), -350, -40);
@@ -1556,12 +1567,13 @@ export function hausbild(ctx, t, cam, { bogen = 1, mittag = 1, sonne = 0.5, offe
       strich(c, kette.slice(0, Math.max(2, Math.ceil(40 * Math.min(1, l * 1.6)))), '#3a2c62', 9);
       for (let j = 0; j < 6; j++) { const v = (j / 6 + t * 0.6) % 1; if (v < l * 1.6) { const [px, py] = kette[Math.floor(v * 39)]; halo(c, px, py, 26, P.g1, 0.8 * (1 - 0.6 * nacht)); form(c, kreis(px, py, 7), P.g0); } }
     }
-  });
-  layer(ctx, cam, 0.2, (c) => {
-    if (cl > 0) maschine(c, 'claude', 245, 168, 96, { t, on: cl * (1 - 0.45 * nacht), name: false });
-    type(c, 'CLAUDE', 245, 310, { size: 34, font: 'sans', weight: 700, align: 'center', sp: 6, color: stufe('#173a68', P.cream, nacht), a: cl });
-    if (ge > 0) maschine(c, 'gemini', 1675, 168, 96 * Math.max(0.02, s2(ge)), { t, on: ge * (1 - 0.45 * nacht), name: false });
-    type(c, 'GEMINI', 1675, 310, { size: 34, font: 'sans', weight: 700, align: 'center', sp: 6, color: stufe('#173a68', P.cream, nacht), a: ge });
+    // die zwei stehen im Garten und zeigen, was in ihren Plan soll: Claude auf den Mittag, Gemini aufs Dach
+    for (const [wer, x, wach, rede, seite] of [['claude', 548, cl, clRede, 1], ['gemini', 1372, ge, geRede, -1]]) {
+      const h = 330;
+      kiSchatten(c, x, boden + 4, h, -seite * 0.3, 0.3, '#2a1c4a');
+      ki(c, wer, x, boden + 6, h, { t: t + x, on: (0.35 + 0.65 * wach) * (1 - 0.35 * nacht), talk: rede, turn: seite * 0.55, nod: 0.5 * rede, arms: 'hold', raise: s2(rede) * 0.95, flip: seite < 0, l: 0.9, r: 0.9, glow: 0.35 + 0.3 * wach });
+      kiSchild(c, wer, x, boden + 6, h, wach, 30, stufe('#173a68', P.cream, nacht));
+    }
   });
 }
 

@@ -94,14 +94,14 @@ export default (T) => {
     const beide = s.r(R('It can be both'));
     const los = s.b - 0.55;
     const aus = los - 0.42;
-    const hebt = kf(t, [[s.a, 0.15], [s.w('real skeptic') + 0.6, 0.45, s2], [schatten - 0.3, 0.45], [schatten + 0.6, 1, s2], [buch, 1], [buch + 0.7, 0.1, s2], [beide, 0.1], [beide + 0.6, 0.6, s2], [aus - 0.4, 0.6], [aus, 0, s2]]);
+    const hebt = kf(t, [[s.a, 0.15], [s.w('real skeptic') + 0.6, 0.45, s2], [schatten - 0.3, 0.45], [schatten + 0.6, 1, s2], [buch, 1], [buch + 0.7, 0.1, s2], [beide, 0.1], [mix(beide, aus, 0.5), 0.5, s2], [aus, 0, s2]]);
     const [x, y, h] = D.RAUM.sie;
     return {
       licht: sanft(t, s.w('starts') - 0.25, s.w('starts') + 0.35) * (1 - 0.25 * sanft(t, buch, buch + 0.6) + 0.25 * sanft(t, beide, beide + 0.5)), hebt,
       lampe: [x - 220 * h / 1000, y - mix(580, 770, hebt) * h / 1000],
       nickt: sanft(t, einig + 0.2, einig + 0.5) * (1 - sanft(t, einig + 1.35, einig + 1.65)),
       eins: sanft(t, schatten - 0.05, schatten + 0.75),
-      buch: sanft(t, buch + 0.1, buch + 0.9), kabel: sanft(t, buch - 0.1, buch + 0.8), namen: sanft(t, s.w('machines') - 0.3, s.w('machines') + 0.3),
+      blick: sanft(t, schatten - 0.1, schatten + 0.4) * (1 - sanft(t, beide + 0.1, beide + 0.6)), buch: sanft(t, buch + 0.05, buch + 0.7), namen: sanft(t, s.w('machines') - 0.3, s.w('machines') + 0.3),
       sie: t < los + 0.002, arm: lin(aus, los, t), lampeFaellt: lin(aus, aus + 0.34, t),
     };
   };
@@ -109,9 +109,9 @@ export default (T) => {
     const buch = s.r(R("Or because you've all"));
     const beide = s.r(R('It can be both'));
     return {
-      x: glide(t, [[s.a - 0.5, 90], [buch - 0.2, -30], [buch + 1.0, -120], [beide + 0.68, 0], [s.b + 0.6, 0]]),
-      y: glide(t, [[s.a - 0.5, -60], [buch - 0.2, -96], [buch + 1.0, 190], [beide + 0.7, 0], [s.b + 0.6, 0]]),
-      z: kf(t, [[s.a - 0.5, 1.16], [buch - 0.2, 1.24, s2], [buch + 1.0, 1.42, s2], [Math.min(beide + 0.68, s.b - 0.56), 1.0, s2], [s.b + 0.6, 1.0]]), // steht beim Loslassen genau, denn ab da zeichnet der Übergang sie
+      x: glide(t, [[s.a - 0.5, 90], [buch - 0.2, -30], [buch + 1.0, -130], [beide + 0.68, 0], [s.b + 0.6, 0]]),
+      y: glide(t, [[s.a - 0.5, -60], [buch - 0.2, -96], [buch + 1.0, 62], [beide + 0.7, 0], [s.b + 0.6, 0]]),
+      z: kf(t, [[s.a - 0.5, 1.1], [buch - 0.2, 1.16, s2], [buch + 1.0, 1.25, s2], [Math.min(beide + 0.68, s.b - 0.56), 1.0, s2], [s.b + 0.6, 1.0]]), // steht beim Loslassen genau, denn ab da zeichnet der Übergang sie
     };
   };
 
@@ -119,7 +119,7 @@ export default (T) => {
   const dachFrage = (s) => s.r(R("How do we know it's us"));
   const dachP = (t, s) => {
     const f = dachFrage(s);
-    return { sie: t >= s.a + 0.55, steigt: lin(s.a + 0.55, f - 0.1, t), frage: kf(t, [[f, 0], [s.w("it's us") - 0.1, 0], [s.w("it's us") + 0.35, 0.95, s2], [s.w('not the sun') - 0.05, 0.95], [s.w('not the sun') + 0.45, -0.95, s2]]) };
+    return { sie: t >= s.a + 0.55, ki: lin(s.a + 0.35, s.a + 1.15, t), steigt: lin(s.a + 0.55, f - 0.1, t), frage: kf(t, [[f, 0], [s.w("it's us") - 0.1, 0], [s.w("it's us") + 0.35, 0.95, s2], [s.w('not the sun') - 0.05, 0.95], [s.w('not the sun') + 0.45, -0.95, s2]]) };
   };
   const dachBild = (ctx, t, s, dazu = {}) => {
     const f = dachFrage(s);
@@ -131,7 +131,7 @@ export default (T) => {
     dx: 1, lead: 0.55, dur: 1.1, saum: 420,
     bruecke(ctx, u, a, b, t) {
       const [x, y, h] = D.RAUM.sie;
-      const gx = mix(x, D.DACH.leiter, s2(u));
+      const gx = mix(x, D.DACH.leiter + 11.5, s2(u)); // + 11,5: so weit steht die Kamera im Dachbild noch links
       const boden = mix(y, D.DACH.kante + 930 - 880, s2(u));
       const gr = mix(h, 470, s2(u));
       const weg = s2(u) * (W - (x - D.DACH.leiter)) * 0.6;
@@ -335,7 +335,7 @@ export default (T) => {
   };
   const pultCam = (t, s) => ({ x: glide(t, [[s.a - 1.5, 0], [s.w('Astra') + 0.2, 0], [s.b + 0.3, 70]]), y: 0, z: kf(t, [[T.MR(3), 1], [s.w('Astra'), 1.05, s2], [s.b + 0.3, 1.04, s2]]) });
   const pult = (ctx, t, s) => D.pultbild(ctx, t, pultCam(t, s), pultP(t, s));
-  const handglas = (t, s) => feld(pultCam(t, s), 1, [1371, 583, 142, 198]);
+  const handglas = (t, s) => feld(pultCam(t, s), 1, [1388, 509, 142, 198]);
 
   // ── 3.28 · Licht: das Glas leuchtet · riesig: das Mietglas · ohne Ton: das Zitat auf der Mietquittung ──
   const quittungCam = (t, s) => ({ x: mix(-16, 18, lin(s.a, s.b, t)), y: 0, z: mix(1, 1.035, lin(s.a, s.b, t)) });
@@ -356,7 +356,7 @@ export default (T) => {
   const astraKlein = (c, x, y, r, t, a) => { c.save(); c.globalAlpha *= a; D.maschinchen(c, 'astra', x, y, r, t); c.restore(); };
 
   // ── 3.29, 3.30 · Licht: der Lampenrand · riesig: das Schild · ohne Ton: zwei Wörter, mehr braucht es nicht ──
-  const kinoP = (t, s) => { const [a, b] = [s.w('Guilt'), s.w('fails')]; return { w1: lin(a - 0.3, a + 0.12, t), w2: lin(b - 0.26, b + 0.14, t), blitz: Math.sin(Math.PI * lin(b, b + 0.7, t)) }; };
+  const kinoP = (t, s) => { const [a, b] = [s.w('Guilt'), s.w('fails')]; return { redet: sanft(t, a - 0.1, a + 0.05) * (1 - sanft(t, b + 0.6, b + 0.9)), zeigt: sanft(t, s.w('Gemini') - 0.1, s.w('Gemini') + 0.5), w1: lin(a - 0.3, a + 0.12, t), w2: lin(b - 0.26, b + 0.14, t), blitz: Math.sin(Math.PI * lin(b, b + 0.7, t)) }; };
   const kinoCam = (t, s) => ({ x: mix(-14, 14, lin(s.a - 0.5, s.b, t)), y: 5 * ring(t - s.w('fails') - 0.08, 5, 6), z: mix(1, 1.045, lin(s.a - 0.5, s.b + 0.6, t)) });
   /** Die Münzen fliegen aus dem Glas und werden die Lampen am Rand des Schilds */
   const muenzenWerdenLampen = (next, s) => ({
@@ -389,7 +389,7 @@ export default (T) => {
         const x = mix(von[0], zu[0], w);
         const y = mix(von[1], zu[1], w) - 190 * Math.sin(Math.PI * w) * (0.5 + 0.5 * Math.sin(i * 2.4));
         const f = lin(0.6, 1, w);
-        if (f < 1) D.muenze(ctx, x, y, mix(0.093 * gh, 17, w ** 0.6));
+        if (f < 1) { ctx.save(); ctx.globalAlpha *= lin(0, 0.05, u); D.muenze(ctx, x, y, mix(0.093 * gh, 17, w ** 0.6)); ctx.restore(); }
         if (f > 0) { ctx.save(); ctx.globalAlpha *= f; D.kinolampe(ctx, x, y, mix(1, 0.55 + 0.45 * Math.sin(t * 7 - i * 0.8), f), 17 * zu[2]); ctx.restore(); }
       }
     },

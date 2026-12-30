@@ -48,7 +48,7 @@ export function briefblatt(c, t, p) {
   // drei Zeilen Kleingedrucktes werden Halme im Wind
   const w = wuerfel('halme', 901, 200);
   const u = clamp(p.halme);
-  for (let z = 0; z < 3; z++) zeile(c, -430, 590 + z * 48 + 100 * s2(u) * (2 - z) * 0.45, mix([860, 800, 620][z], 860, u), 13, rgba(TINTE, 0.45 * (1 - 0.7 * u)));
+  for (let z = 0; z < 3; z++) zeile(c, -430, 590 + z * 48 + (174 - z * 48) * s2(u), mix([860, 800, 620][z], 860, u), 13, rgba(TINTE, 0.45 * (1 - 0.72 * u)));
   if (u > 0) for (let i = 0; i < 70; i++) {
     const x = -426 + i * 12.4;
     const hoch = (70 + 110 * w[i]) * s2(lin(0.25 * w[i + 70], 0.6 + 0.4 * w[i + 70], u));
@@ -119,7 +119,14 @@ export function mattenbild(ctx, t, cam, p) {
     briefblatt(c, t, { ...p, faltet: lin(0.25, 1, p.offen) });
     if (p.schere) { const [x, y, wi, auf] = p.schere; c.save(); c.translate(x + 14, y + 22); c.rotate(wi); c.scale(1.15, 1.15); c.globalAlpha *= 0.3; schere(c, auf, 0); c.restore(); c.save(); c.translate(x, y); c.rotate(wi); c.scale(1.15, 1.15); schere(c, auf); c.restore(); }
     c.restore();
-    if (p.hand) { const [x, y] = p.hand; hand(c, x, y, 620, { look: LOOK.yellow, pose: POSE.pinch, side: 'right', yaw: 178, roll: -52, elbow: [x + 700, y + 760], l: 1, r: 0.2, t }); }
+    if (p.hand) { // die Hand kommt von unten, fasst die Schere am Gelenk und dreht sich mit ihr. Daumen und Finger sind zu sehen
+      const [sx, sy, w, da] = p.hand;
+      const dreh = (a, b) => [a * Math.cos(w + 0.8) - b * Math.sin(w + 0.8), a * Math.sin(w + 0.8) + b * Math.cos(w + 0.8)];
+      const [ox, oy] = dreh(170, 60);
+      const [ex, ey] = dreh(700, 760);
+      const [x, y] = [sx + ox, sy + oy + 1000 * (1 - da)];
+      hand(c, x, y, 620, { look: LOOK.yellow, pose: POSE.pinch, side: 'right', yaw: 150, roll: -52 + ((w + 0.8) * 180) / Math.PI, elbow: [x + ex, y + ey], l: 1, r: 0.2, t });
+    }
   });
 }
 
@@ -191,7 +198,7 @@ export function handschuhfach(ctx, t, cam, p) {
     }
     halo(c, x + b - 90, y + 34, 330, '#ffdc94', 0.75);
     form(c, rund(x + b - 140, y + 8, 100, 24, 10), '#fff6d4');
-    if (p.hand) { const [hx, hy] = p.hand; hand(c, hx, hy, 420, { look: LOOK.yellow, pose: POSE.pinch, side: 'right', yaw: 175, roll: -78, elbow: [hx + 760, hy + 420], l: 0.8, r: 0.1, t }); }
+    if (p.hand) { const [hx, hy] = p.hand; hand(c, hx, hy, 420, { look: LOOK.yellow, pose: POSE.pinch, side: 'right', yaw: 150, roll: -78, elbow: [hx + 760, hy + 420], l: 0.8, r: 0.1, t }); }
     // die Klappe, unten angeschlagen
     const w = mix(0, 2.15, p.auf);
     const kante = y + h - h * Math.cos(w) * (Math.cos(w) > 0 ? 1 : 0.86);
