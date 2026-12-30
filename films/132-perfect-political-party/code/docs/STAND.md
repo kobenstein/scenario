@@ -2,7 +2,7 @@
 
 Stand 30.12.2026, Konto B. **Skript fertig, wartet auf Linos Ja.** Danach geht der Film auf „frei“ und Konto A produziert ihn (Lino, 30.12.: „das script auf github so das ich es über jakobs account umsetzen kann“).
 
-**Maßgeblich:** [vo-v8.txt](../../skript/vo-v8.txt), rund 3.800 Wörter, 24 Minuten. Alles davor sind Vorstufen.
+**Maßgeblich:** [vo-v8.txt](../../skript/vo-v8.txt), rund 3.800 Wörter, 23 bis 24 Minuten. Alles davor sind Vorstufen.
 
 **Worum es geht:** Drei KIs suchen die größten Probleme der USA, schreiben je ein Parteiprogramm mit zwölf Punkten und stimmen ab. Danach wird das Siegerprogramm mit den heutigen Parteien verglichen. Ergebnis: Demokraten gut 6 von 12, Greens 4,5, Republikaner knapp 3, Libertarians 2, Forward 1. Keine Partei passt ganz, auf fünf Punkten haben beide großen denselben halben Punkt.
 

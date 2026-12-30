@@ -55,3 +55,9 @@ Nur für den Anschluss geändert: „nothing in there“ zu „nothing on the li
 - [MID-ROLL] 5: 17:14 (72 %), nach „But this one?“
 - [MID-ROLL] 6: 19:49 (83 %), nach „I'd built a party that hardly anybody would dare to vote for.“
 - Abo-Aufruf und Kurs-Satz: 23:01 (97 %)
+
+## Danach in vo-v8 geändert (30.12.)
+- Punkt 4 erledigt: „Claude is from a company called Anthropic“ ist raus (REGELN §1.10), jetzt „You might know Claude already“. Die Offenlegung gehört in die Beschreibung.
+- Punkt 6 erledigt: „perfect political party“ steht im zweiten Satz.
+- Die Rückzahlung der Steuer (bis zu 1.000 Dollar bei wenig Einkommen) ist drin.
+- Damit 19/24. Die Hörfassung dauert 22:42 Minuten ohne Clips.
