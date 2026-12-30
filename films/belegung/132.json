@@ -1,8 +1,8 @@
 {
   "film": "3 AIs Invented the Perfect Political Party for the US",
   "konto": "B",
-  "stand": "baut",
-  "branch": "claude/project-thread-akddij",
+  "stand": "frei",
+  "branch": "main",
   "seit": "2026-12-30",
-  "hinweis": "Nur Gespräche mit den drei KIs, Skript und Hörfassung entstehen in Konto B (Auftrag Lino, 30.12.). Bild noch nicht begonnen. Sobald Lino das Skript freigibt, geht der Film auf „frei“ und Konto A baut ihn. Bis dahin nichts daran ändern."
+  "hinweis": "Von Lino am 30.12. an Konto A übergeben. Skript (vo-v8.txt) und Hörfassung fertig, Bild und Stimme nicht begonnen. Den Text hat Lino noch nicht ausdrücklich bestätigt: vor der Stimme bestätigen lassen. Einstieg: films/132-perfect-political-party/code/docs/STAND.md"
 }
