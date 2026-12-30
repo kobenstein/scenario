@@ -25,9 +25,9 @@
  {
   "id": "t02",
   "sec": "1",
-  "text": "[calm, conversational] [American accent] Turing isn't the robot. Turing is the person steering it.\n\nYou'd probably never think to ask. You hear \"home robot,\" and you picture a better dishwasher. You want to know what it can do.\n\nBut no dishwasher has ever made anyone feel what that customer in San Francisco felt. On a later visit, a robot is cleaning the toilet.\n\nIt's slow work. The robot takes a toilet brush, starts to scrub, and the head of the brush falls off. The robot pokes it back on. It scrubs some more, and the head falls off again. The robot pokes it back on. The head falls off a third time. The robot pokes it back on.\n\nYou'd expect some annoyance. But watching it wipe down the kitchen, what that customer felt was \"fond gratitude.\"\n\nNobody feels that for a dishwasher. You feel it for someone who's trying. And somebody was.",
-  "script": "Turing isn't the robot. Turing is the person steering it.\n\nYou'd probably never think to ask. You hear \"home robot,\" and you picture a better dishwasher. You want to know what it can do.\n\nBut no dishwasher has ever made anyone feel what that customer in San Francisco felt. On a later visit, a robot is cleaning the toilet.\n\nIt's slow work. The robot takes a toilet brush, starts to scrub, and the head of the brush falls off. The robot pokes it back on. It scrubs some more, and the head falls off again. The robot pokes it back on. The head falls off a third time. The robot pokes it back on.\n\nYou'd expect some annoyance. But watching it wipe down the kitchen, what that customer felt was \"fond gratitude.\"\n\nNobody feels that for a dishwasher. You feel it for someone who's trying. And somebody was.",
-  "chars": 843
+  "text": "[calm, conversational] [American accent] Turing isn't the robot. Turing is the person steering it.\n\nYou'd probably never think to ask. You hear \"home robot,\" and you picture a better dishwasher. You want to know what it can do.\n\nBut no dishwasher has ever made anyone feel what that customer in San Francisco felt. On a later visit, a robot is cleaning the toilet.\n\nIt's slow work. The robot takes a toilet brush, starts to scrub, and the head of the brush falls off. The robot pokes it back on. It scrubs some more, and the head falls off again. The robot pokes it back on. The head falls off a third time. The robot pokes it back on.\n\nYou'd expect some annoyance. But watching it wipe down the surfaces, what that customer felt was \"fond gratitude.\"\n\nNobody feels that for a dishwasher. You feel it for someone who's trying. And somebody was.",
+  "script": "Turing isn't the robot. Turing is the person steering it.\n\nYou'd probably never think to ask. You hear \"home robot,\" and you picture a better dishwasher. You want to know what it can do.\n\nBut no dishwasher has ever made anyone feel what that customer in San Francisco felt. On a later visit, a robot is cleaning the toilet.\n\nIt's slow work. The robot takes a toilet brush, starts to scrub, and the head of the brush falls off. The robot pokes it back on. It scrubs some more, and the head falls off again. The robot pokes it back on. The head falls off a third time. The robot pokes it back on.\n\nYou'd expect some annoyance. But watching it wipe down the surfaces, what that customer felt was \"fond gratitude.\"\n\nNobody feels that for a dishwasher. You feel it for someone who's trying. And somebody was.",
+  "chars": 844
  },
  {
   "id": "t03",
@@ -94,9 +94,9 @@
  {
   "id": "c00",
   "sec": "2",
-  "text": "[calm, conversational] [American accent] Fair enough, you think. As long as it does the bathroom. So what do you really get in twenty twenty-seven?\n\n[wry] [American accent] A butler. In parts. Some assembly required.\n\nLG has the legs, and picked Las Vegas to show them off. A year ago, its home robot still had wheels. Safer around children and pets, LG said. In December, it announced legs anyway, but no date for your home.\n\nThe arm is for sale. It's attached to a vacuum, and it picks up socks.\n\nCalifornia has the cleaning. You've met the crew. If you get an invite, two humanoids will do the bathroom, for up to fifty dollars an hour each. People included.\n\nTwo people without robots cost about the same, and they're faster.",
-  "script": "Fair enough, you think. As long as it does the bathroom. So what do you really get in twenty twenty-seven?\n\nA butler. In parts. Some assembly required.\n\nLG has the legs, and picked Las Vegas to show them off. A year ago, its home robot still had wheels. Safer around children and pets, LG said. In December, it announced legs anyway, but no date for your home.\n\nThe arm is for sale. It's attached to a vacuum, and it picks up socks.\n\nCalifornia has the cleaning. You've met the crew. If you get an invite, two humanoids will do the bathroom, for up to fifty dollars an hour each. People included.\n\nTwo people without robots cost about the same, and they're faster.",
-  "chars": 729,
+  "text": "[calm, conversational] [American accent] Fair enough, you think. As long as it does the bathroom. So what do you really get in twenty twenty-seven?\n\n[wry] [American accent] A butler. In parts. Some assembly required.\n\nLG has the legs, and picked Las Vegas to show them off. A year ago, its home robot still had wheels. Harder to knock over, LG said. In December, it announced legs anyway, but no date for your home.\n\nThe arm is for sale. It's attached to a vacuum, and it picks up socks.\n\nCalifornia has the cleaning. You've met the crew. If you get an invite, two humanoids will do the bathroom, for up to fifty dollars an hour each. People included.\n\nTwo people without robots cost about the same, and they're faster.",
+  "script": "Fair enough, you think. As long as it does the bathroom. So what do you really get in twenty twenty-seven?\n\nA butler. In parts. Some assembly required.\n\nLG has the legs, and picked Las Vegas to show them off. A year ago, its home robot still had wheels. Harder to knock over, LG said. In December, it announced legs anyway, but no date for your home.\n\nThe arm is for sale. It's attached to a vacuum, and it picks up socks.\n\nCalifornia has the cleaning. You've met the crew. If you get an invite, two humanoids will do the bathroom, for up to fifty dollars an hour each. People included.\n\nTwo people without robots cost about the same, and they're faster.",
+  "chars": 719,
   "ces": true
  },
  {
@@ -134,25 +134,16 @@
  {
   "id": "t12",
   "sec": "3",
-  "text": "[wry] [American accent] Well, at least there's nobody in the vacuum.\n\nOne man hooked his up to a PlayStation controller, because he wanted to steer it himself. And suddenly he could reach about seven thousand others. Strangers' vacuums, in strangers' homes, with the cameras and the microphones live. In twenty-four countries. He hadn't broken in. The door was just open.\n\nIt's been shut since. In Europe, a device like that has to be locked by law. In America, that depends on your state.\n\nBut no law can do anything about gravity.\n\nIt never bothered the vacuum, says one of the people behind the Roomba.",
-  "script": "Well, at least there's nobody in the vacuum.\n\nOne man hooked his up to a PlayStation controller, because he wanted to steer it himself. And suddenly he could reach about seven thousand others. Strangers' vacuums, in strangers' homes, with the cameras and the microphones live. In twenty-four countries. He hadn't broken in. The door was just open.\n\nIt's been shut since. In Europe, a device like that has to be locked by law. In America, that depends on your state.\n\nBut no law can do anything about gravity.\n\nIt never bothered the vacuum, says one of the people behind the Roomba.",
-  "chars": 605
- },
- {
-  "id": "C10",
-  "sec": "3",
-  "slot": true,
-  "speaker": "Rodney Brooks, roboticist, co-founder of iRobot",
-  "source": "UC Berkeley, 2026",
-  "topic": "",
-  "transcript": "\"They never fell downstairs. How do we know that? We got sued for all sorts of stuff. We never got sued for a robot falling downstairs.\""
+  "text": "[wry] [American accent] Well, at least there's nobody in the vacuum.\n\nOne man hooked his up to a PlayStation controller, because he wanted to steer it himself. And suddenly he could reach about seven thousand others. Strangers' vacuums, in strangers' homes, with the cameras and the microphones live. In twenty-four countries. He hadn't broken in. The door was just open.\n\nIt's been shut since. In Europe, a device like that has to be locked by law. In America, that depends on your state.\n\nBut no law can do anything about gravity.\n\nOne wet tile, and your feet go out from under you. For half a second, you're in the air.",
+  "script": "Well, at least there's nobody in the vacuum.\n\nOne man hooked his up to a PlayStation controller, because he wanted to steer it himself. And suddenly he could reach about seven thousand others. Strangers' vacuums, in strangers' homes, with the cameras and the microphones live. In twenty-four countries. He hadn't broken in. The door was just open.\n\nIt's been shut since. In Europe, a device like that has to be locked by law. In America, that depends on your state.\n\nBut no law can do anything about gravity.\n\nOne wet tile, and your feet go out from under you. For half a second, you're in the air.",
+  "chars": 622
  },
  {
   "id": "t13",
   "sec": "3",
-  "text": "[thoughtful] [American accent] A robot on two legs doesn't need stairs to fall. And Henry Evans worries about who's underneath. Press the emergency stop on a robot with wheels, and it freezes. Press it on one that walks, he says, and it \"collapses on anything under it, including the patient.\"\n\nHenry would be that patient. He's been paralyzed for more than twenty years. He can't step aside.\n\nThe robot he uses at home has wheels. The legs can wait.\n\nSo there may be a stranger at the controls. There are strangers in the hands. On a bad day, there's one behind the eyes. And if the thing falls, it falls on you. Why on earth would you open the door?",
-  "script": "A robot on two legs doesn't need stairs to fall. And Henry Evans worries about who's underneath. Press the emergency stop on a robot with wheels, and it freezes. Press it on one that walks, he says, and it \"collapses on anything under it, including the patient.\"\n\nHenry would be that patient. He's been paralyzed for more than twenty years. He can't step aside.\n\nThe robot he uses at home has wheels. The legs can wait.\n\nSo there may be a stranger at the controls. There are strangers in the hands. On a bad day, there's one behind the eyes. And if the thing falls, it falls on you. Why on earth would you open the door?",
-  "chars": 651,
+  "text": "[thoughtful] [American accent] A robot on two legs can have that half second, too. And Henry Evans worries about who's underneath. Press the emergency stop on a robot with wheels, and it freezes. Press it on one that walks, he says, and it \"collapses on anything under it, including the patient.\"\n\nHenry would be that patient. He's been paralyzed for more than twenty years. He can't step aside.\n\nThe robot he uses at home has wheels. The legs can wait.\n\nSo there may be a stranger at the controls. There are strangers in the hands. On a bad day, there's one behind the eyes. And if the thing falls, it falls on you. Why on earth would you open the door?",
+  "script": "A robot on two legs can have that half second, too. And Henry Evans worries about who's underneath. Press the emergency stop on a robot with wheels, and it freezes. Press it on one that walks, he says, and it \"collapses on anything under it, including the patient.\"\n\nHenry would be that patient. He's been paralyzed for more than twenty years. He can't step aside.\n\nThe robot he uses at home has wheels. The legs can wait.\n\nSo there may be a stranger at the controls. There are strangers in the hands. On a bad day, there's one behind the eyes. And if the thing falls, it falls on you. Why on earth would you open the door?",
+  "chars": 654,
   "midroll": true
  },
  {
@@ -266,9 +257,9 @@
  {
   "id": "t24",
   "sec": "5",
-  "text": "[calm, conversational] [American accent] This channel has a question, too. How does superintelligence turn out well for everybody? Shall we find out together? Subscribe.\n\nWant to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
-  "script": "This channel has a question, too. How does superintelligence turn out well for everybody? Shall we find out together? Subscribe.\n\nWant to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
-  "chars": 285,
+  "text": "[calm, conversational] [American accent] This channel has a question, too. Who will superintelligence let in? The answer should be everybody. Shall we find out how? Subscribe.\n\nWant to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "script": "This channel has a question, too. Who will superintelligence let in? The answer should be everybody. Shall we find out how? Subscribe.\n\nWant to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 291,
   "cta": true,
   "course": true
  }
