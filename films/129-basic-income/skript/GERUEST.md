@@ -1,5 +1,7 @@
 # Gerüst, Film #129 „I Asked 3 AIs to Make Basic Income Work“
 
+> **Überholt in Teilen (30.12.):** Maßgeblich ist `vo-v7.txt`. Neu gegenüber diesem Ablauf: Reparatur der Renten in Teil 3, danach die Aufzählung der guten Wirkungen, Heather statt Jess, Ich-Erzähler, Schluss mit Bergmann.
+
 Stand 30.12.2026. Aufbau von Lino freigegeben, Skript folgt. Text der ersten Minuten: [einstieg-v6.txt](einstieg-v6.txt), Fakten: [faktenzettel.md](faktenzettel.md). Länge: rund 30 Minuten (Lino, 30.12.).
 
 ## Fundament
