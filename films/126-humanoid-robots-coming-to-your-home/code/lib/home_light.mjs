@@ -3,7 +3,7 @@ import { mixHex, P } from '../../../../bausatz/index.mjs';
 import { DOOR } from './look.mjs';
 
 /** A material in three tones [shade, body, lit] from its own colour: the air of the room tints it, the light gilds its edge */
-const material = (own, { shadow, air, dim, key, gild }) => [mixHex(own, shadow, 0.88), mixHex(own, air, dim), mixHex(own, key, gild)];
+export const material = (own, { shadow, air, dim, key, gild }) => [mixHex(own, shadow, 0.88), mixHex(own, air, dim), mixHex(own, key, gild)];
 const brassIn = ({ shadow, air, dim }) => [mixHex(P.g4, shadow, dim * 0.7), mixHex(P.g3, air, dim * 0.42), mixHex(P.g1, air, dim * 0.12)];
 
 /** Warm light behind the door, from the dark corner to the lamp itself */
@@ -100,8 +100,8 @@ export const SKY = {
 
 const STEPS = 16;
 const blend = (a, b, u) => {
-  if (typeof a === 'string' && a.startsWith('#')) return mixHex(a, b, u);
-  if (Array.isArray(a)) return a.length === b.length ? a.map((value, i) => blend(value, b[i], u)) : u < 0.5 ? a : b;
+  if (typeof a === 'string' && a.startsWith('#')) return mixHex(a, b ?? a, u);
+  if (Array.isArray(a)) return Array.from({ length: Math.max(a.length, b.length) }, (_, i) => blend(a[Math.min(i, a.length - 1)], b[Math.min(i, b.length - 1)], u)); // stops of different length: the last one counts twice
   if (a && typeof a === 'object') return Object.fromEntries(Object.keys(a).map((name) => [name, blend(a[name], b[name], u)]));
   return typeof a === 'number' ? a + ((b ?? 0) - a) * u : a;
 };

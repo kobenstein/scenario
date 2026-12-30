@@ -1,6 +1,6 @@
 // Your front door: deep blue, two panels, brass. The leaf has his size, handle, peephole, chain and bell have yours.
-import { blob, clamp, form, halo, limb, memo, mix, mixHex, orb, orbIn, P, prng, rgba, sh, type } from '../../../../bausatz/index.mjs';
-import { box, grid, inLight, joints, onto, openRoom, paintSurface, patch, smooth, tone } from './home_stage.mjs';
+import { blob, clamp, form, halo, limb, mix, mixHex, orbIn, P, prng, rgba, sh, type } from '../../../../bausatz/index.mjs';
+import { floorShadow, box, grid, inLight, joints, onto, openRoom, paintSurface, patch, smooth, tone } from './home_stage.mjs';
 import { GLOW } from './home_light.mjs';
 import { bell, rings } from './home_rings.mjs';
 
@@ -68,6 +68,7 @@ const VIEWS = {
   middle: { x: 0, h: 1.55, d: 14.8, yh: 654, f: 2200 },
   door: { x: 0, h: 1.55, d: 9.6, yh: 718, f: 2200 },
   mat: { x: 0, h: 0.62, d: 4.3, yh: 545, f: 2200 },
+  bell: { x: 2.053, h: 1.28, d: 0.22, yh: 540, f: 2200 },
 };
 const POSTS = { front: [5.6], middle: [-3.98, 3.98], door: [-1.93, 1.93], mat: [] };
 const FACADE = { side: 'back', at: WALL_Z, u: [-9, 14], v: [0, 9] };
@@ -228,10 +229,10 @@ function drawLamp(ctx, S, L, on) {
 
 /**
  * frontDoor({ view, cam, light, open, handle, press, rung, inside, glow, lamp, number, plant })
- * view: 'front' H.20, door left of the middle, wall for type on the right · 'middle' calm wall on both sides · 'door' the leaf as high as the picture · 'mat' low above the mat, wide as a stage
+ * view: 'front' H.20, door left of the middle, wall for type on the right · 'middle' calm wall on both sides · 'door' the leaf as high as the picture · 'mat' low above the mat, wide as a stage · 'bell' the bell as big as a plate right of the middle, the edge of the door on the left
  * light: see bath() · open 0..1 inwards · handle 0..1 pressed · press 0..1 the bell button · rung = seconds since it was pressed, golden rings run over the wall
  * inside 0..1 light in the hall, glow its colour: 'gold' | 'amber' | 'moon' | 'cyan' | 'dark' · lamp 0..1 (burns in the evening and at night) · number '2027' · plant false = no bush
- * → { S, L, at, back(ctx, t, through), front(ctx) }. through(ctx) draws who stands behind the threshold, in front of the hall and clipped to the opening.
+ * → { S, L, at, back(ctx, t, through), shadow(ctx, who, draw), front(ctx) }. through(ctx) draws who stands behind the threshold, in front of the hall and clipped to the opening.
  *   at.giant, at.you { x, y, h } · at.bell { x, y, r } · at.lamp, at.number, at.handle, at.peephole, at.threshold { x, y, k } · at.door, at.mat { x0, y0, x1, y1 } · at.onLeaf(u, v) metres from the hinge and the floor → [x, y]
  */
 export function frontDoor({ view = 'front', cam = {}, light = 'evening', open = 0, handle = 0, press = 0, rung = null, inside = 1, glow = 'gold', lamp = null, number = '', plant = true } = {}) {
@@ -245,6 +246,9 @@ export function frontDoor({ view = 'front', cam = {}, light = 'evening', open = 
   const wall = (x0, y0, x1, y1) => patch(S, FACADE, x0, y0, x1, y1);
   const green = plant && view !== 'mat' && room.thing('bush', { x: [BUSH.x - 0.75, BUSH.x + 0.75], y: [-0.02, 2.1], Z: BUSH.Z }, bush);
   const spot = ([x, y]) => ({ x, y, k });
+  const gap = Math.min(half - 0.01, -half + LEAF.width * Math.cos(open * 1.42));
+  const way = [WALL_Z, 0.5, -1, -3, -5.5, -9].filter((Z) => Z > -S.d + 0.4);
+  const spill = [...way.map((Z) => S.pt(thrown(gap, Z), 0, Z)), ...way.toReversed().map((Z) => S.pt(thrown(half + 0.05, Z), 0, Z))];
   const [near, away] = [S.k(MAT.Z[0]), S.k(MAT.Z[1])];
   return {
     S, L,
@@ -298,15 +302,14 @@ export function frontDoor({ view = 'front', cam = {}, light = 'evening', open = 
       // threshold and leaf
       form(ctx, patch(S, PORCH, -half, WALL_Z - 0.14, half, WALL_Z), L.brass[1], sh(X(-half), 0, X(half), 0, L.brass[0]));
       const dim = 0.3 * (1 - lamplit);
-      const tones = { dark: mixHex(L.door.dark, L.shadow, dim), base: mixHex(L.door.base, L.shadow, dim), lit: mixHex(L.door.lit, L.door.base, dim), brass: L.brass };
+      const tonesOf = (l) => ({ dark: mixHex(l.door.dark, l.shadow, dim), base: mixHex(l.door.base, l.shadow, dim), lit: mixHex(l.door.lit, l.door.base, dim), brass: l.brass });
+      const tones = tonesOf(L);
       const lockSide = mixHex(L.door.lit, warm[3][1], inside * clamp(open * 6));
-      if (open === 0 && handle === 0 && (lamplit === 0 || lamplit === 1)) room.thing(`leaf ${lamplit}`, { x: [-half - 0.05, half + 0.05], y: [0, LEAF.height], Z: WALL_Z }, () => (q, s) => paintLeaf(q, leafMap(s, { Z: WALL_Z }), tones)).draw(ctx);
+      if (open === 0 && handle === 0 && (lamplit === 0 || lamplit === 1)) room.thing(`leaf ${lamplit}`, { x: [-half - 0.05, half + 0.05], y: [0, LEAF.height], Z: WALL_Z }, (colours) => (q, s) => paintLeaf(q, leafMap(s, { Z: WALL_Z }), tonesOf(colours))).draw(ctx);
       else form(ctx, wall(-half, 0, half, LEAF.height), null, (q) => paintLeaf(q, leaf, tones, { handle, edge: lockSide }));
       // light that falls out over the mat, as wide as the gap
       if (open > 0 && inside > 0) {
-        const gap = Math.min(half - 0.01, -half + LEAF.width * Math.cos(open * 1.42));
-        const way = [WALL_Z, 0.5, -1, -3, -5.5, -9].filter((Z) => Z > -S.d + 0.4);
-        form(ctx, [...way.map((Z) => S.pt(thrown(gap, Z), 0, Z)), ...way.reverse().map((Z) => S.pt(thrown(half + 0.05, Z), 0, Z))], null, (q) => {
+        form(ctx, spill, null, (q) => {
           q.globalAlpha *= inside * clamp(open * 5) * (1 - 0.85 * L.sun);
           room.paint(q, `spill ${glow}`, [PORCH], paintSpill(glow));
         });
@@ -329,6 +332,11 @@ export function frontDoor({ view = 'front', cam = {}, light = 'evening', open = 
       bell(ctx, bx, by, BELL.r * k, { press, brass: L.brass, light: -1.2 });
       drawLamp(ctx, S, L, on);
       if (green) green.draw(ctx);
+    },
+    /** The shadow of whoever stands in the light that falls out of the open door: call it after back(), who = at.giant or at.you, draw(ctx) = the same figure once more */
+    shadow(ctx, who, draw, alpha = 0.92) {
+      const strength = alpha * inside * clamp(open * 5) * (1 - 0.85 * L.sun);
+      if (strength > 0) form(ctx, spill, null, (q) => floorShadow(q, S, INNER.lamp, who, draw, { under: (c) => room.paint(c, 'wall with lamp', [FACADE, PORCH], paintFacade(1)), alpha: strength }));
     },
     /** Porch posts with their railing, close to the lens */
     front(ctx) {

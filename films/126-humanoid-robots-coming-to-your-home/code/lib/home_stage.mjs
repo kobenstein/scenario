@@ -92,10 +92,10 @@ export function tiles(S, plane, { du, dv, seed = 7 }, each) {
 
 /** A drawing on a surface that only shows where light falls: draw(ctx), masked in grain by value([x, y, Z]) 0..1 */
 export function inLight(ctx, S, plane, value, draw, options = { grain: 0.5 }) {
-  const [picture, c] = canvas(WIDE, HIGH);
+  const [picture, c] = page('in light', WIDE, HIGH);
   c.translate(PAD, PAD);
   form(c, corners(S, plane), null, draw);
-  const [mask, m] = canvas(WIDE, HIGH);
+  const [mask, m] = page('in light, mask', WIDE, HIGH);
   m.translate(PAD, PAD);
   paintSurface(m, S, plane, value, [[0, '#ffffff', 0], [1, '#ffffff', 1]], options);
   c.globalCompositeOperation = 'destination-in';
@@ -119,6 +119,15 @@ export function grid(ctx, S, plane, cell, { dark = '#050926', depth = 0.55, lit,
 }
 
 // ── the finished painting and the camera ──
+const pages = new Map();
+/** A helper canvas that is used again in every frame, empty and at least this big: [canvas, ctx]. A new one per frame would fill the memory. */
+export function page(name, width = W, height = H) {
+  const old = pages.get(name);
+  if (!old || old[0].width < width || old[0].height < height) pages.set(name, canvas(Math.max(width, old?.[0].width ?? 0), Math.max(height, old?.[0].height ?? 0)));
+  else old[1].reset();
+  return pages.get(name);
+}
+
 const KEEP = 14; // big paintings that stay in memory, the oldest one goes first
 const kept = new Map();
 export function painting(key, S, draw) {
@@ -192,7 +201,7 @@ const fading = () => memo('home fading', () => plate(FADE, FADE, (x, y) => (1 - 
 export function mirrorImage(ctx, [x0, x1], ground, reach, draw, alpha = 0.5) {
   const [width, height] = [Math.ceil(x1 - x0), Math.ceil(Math.min(reach, H + PAD - ground))];
   if (width < 2 || height < 2 || alpha <= 0) return;
-  const [picture, c] = canvas(width, height);
+  const [picture, c] = page('mirror', width, height);
   c.setTransform(1, 0, 0, -1, -x0, ground);
   draw(c);
   c.setTransform(1, 0, 0, 1, 0, 0);
@@ -200,7 +209,7 @@ export function mirrorImage(ctx, [x0, x1], ground, reach, draw, alpha = 0.5) {
   c.drawImage(fading(), 0, 0, FADE, FADE, 0, 0, width, reach);
   ctx.save();
   ctx.globalAlpha *= alpha;
-  ctx.drawImage(picture, x0, ground);
+  ctx.drawImage(picture, 0, 0, width, height, x0, ground, width, height);
   ctx.restore();
 }
 
@@ -215,39 +224,43 @@ export function floorShadow(ctx, S, lamp, who, draw, { under, colour = '#050926'
   const tall = who.h * 1.3;
   const side = who.h * 0.75;
   const fine = Math.min(1, 700 / tall); // a shadow needs no detail
-  const [picture, c] = canvas(Math.ceil(2 * side * fine), Math.ceil(tall * fine));
+  const [width, height] = [Math.ceil(2 * side * fine), Math.ceil(tall * fine)];
+  const [picture, c] = page('shadow figure', width, height);
   c.scale(fine, fine);
   c.translate(side - who.x, tall - who.y);
   draw(c);
   c.setTransform(1, 0, 0, 1, 0, 0);
   c.globalCompositeOperation = 'source-in';
   c.fillStyle = colour;
-  c.fillRect(0, 0, picture.width, picture.height);
-  const height = (Y) => { // how high above the floor the light grazes the figure that ends on the screen line Y
+  c.fillRect(0, 0, width, height);
+  const cut = freeze(picture);
+  const grazes = (Y) => { // how high above the floor the light grazes the figure that ends on the screen line Y
     const Z = S.f / Math.max(1e-3, (Y - S.yh) / S.h) - S.d;
     const share = (Z0 - Z) / (lamp[2] - Z);
     return [share, lamp[1] * share * who.k, S.k(Z)];
   };
   const [left, right] = [S.x + (who.x - side - S.cx) / who.k, S.x + (who.x + side - S.cx) / who.k];
-  const [mask, m] = canvas();
-  for (let Y = Math.round(S.Y(0, Z0)); Y < H; Y++) {
-    const [share, from, k] = height(Y);
-    const [, to] = height(Y + 1);
+  const [mask, m] = page('shadow', W / 2, H / 2);
+  m.scale(0.5, 0.5);
+  for (let Y = 2 * Math.round(S.Y(0, Z0) / 2); Y < H; Y += 2) {
+    const [share, from, k] = grazes(Y);
+    const [, to] = grazes(Y + 2);
     if (from >= tall) break;
     const [x0, x1] = [left, right].map((x) => S.cx + (lamp[0] + (x - lamp[0]) / (1 - share) - S.x) * k);
-    m.drawImage(picture, 0, Math.max(0, (tall - to) * fine), picture.width, Math.max(0.5, (to - from) * fine), x0, Y, x1 - x0, 1);
+    m.drawImage(cut, 0, Math.max(0, (tall - to) * fine), width, Math.max(0.5, (to - from) * fine), x0, Y, x1 - x0, 2);
   }
   let shadow = mask;
   if (under) {
-    const [sheet, s] = canvas();
+    const [sheet, s] = page('shadow floor', W / 2, H / 2);
+    s.scale(0.5, 0.5);
     under(s);
     s.globalCompositeOperation = 'destination-in';
-    s.drawImage(mask, 0, 0);
+    s.drawImage(mask, 0, 0, W, H);
     shadow = sheet;
   }
   ctx.save();
   ctx.globalAlpha *= alpha;
-  ctx.drawImage(shadow, 0, 0);
+  ctx.drawImage(shadow, 0, 0, W, H);
   ctx.restore();
 }
 
@@ -297,7 +310,7 @@ export function openRoom(name, views, { view, cam, light }) {
         const picture = painting(`${key} ${what} ${lamp}`, S0, (c, s) => draw(c, s, colours));
         if (alpha === 1) lay(ctx, picture, planes, S, S0);
         else {
-          const [sheet, c] = canvas();
+          const [sheet, c] = page('light');
           lay(c, picture, planes, S, S0);
           ctx.save();
           ctx.globalAlpha *= alpha;

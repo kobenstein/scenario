@@ -36,6 +36,9 @@ function barrel(part, from, to, radius, end, tip) {
   return wrap(...face(from, radius), middle, ...(tip ? [tip] : face(to, end)));
 }
 
+/** How near to a change of order the mixing starts: tilt of the palm, distance of thumb and palm */
+const [EDGEWAYS, PASSING] = [0.22, 16];
+
 export function robot(c, seen, { light, shade, shell = SHELL, things = [], arm = true, only = null, tips = null, flatColour = null }) {
   const { bones, ball, facing, front } = seen;
   const skin = [shell.base, shell.lit, shell.dark];
@@ -99,24 +102,41 @@ export function robot(c, seen, { light, shade, shell = SHELL, things = [], arm =
       }
     };
     const thumb = seen.parts.find((p) => p.name === 'thumb' && p.i === 0);
-    const deep = (x, y, z) => facing([x, y, z])[2];
-    const layers = [
-      { z: deep(0, 20, 0), draw: rubberCore }, { z: deep(0, 20, -34), balls: BACK }, { z: deep(-20, 30, 30), balls: EDGE }, { z: deep(0, -30, 28), balls: UPPER },
-      { z: facing(between(thumb.from, thumb.to, 0.5))[2], thumb },
-    ].sort((p, q) => p.z - q.z);
-    for (const layer of layers) {
-      if (layer.draw) layer.draw();
-      else if (layer.thumb) {
-        const outline = wrap(ball(add(thumb.from, [0, 0, 8]), 84), thumb.inside(0.42, 84, 18), thumb.inside(0.86, 64, 4));
-        shadowOn(outline, drawn.filter((d) => d.plate));
-        paint(outline, skin, ...barLight(ball(thumb.from, 84), ball(thumb.to, 70), thumb.light, light, skin, shade));
-        drawn.push({ part: thumb, outline, plate: true });
-      } else {
-        const outline = plate(layer.balls);
-        paint(outline, skin, ...plateLight(outline, light, skin, shade, { most: 130 }));
-        drawn.push({ part: { name: 'palm' }, outline, plate: true });
+    /** The layers from behind. turned = their order once the hand has turned over its edge */
+    const order = (turned) => {
+      const z = (p) => (turned ? facing(p)[2] - 2 * p[2] * facing([0, 0, 1])[2] : facing(p)[2]);
+      return [{ z: z([0, 20, 0]), draw: rubberCore }, { z: z([0, 20, -34]), balls: BACK }, { z: z([-20, 30, 30]), balls: EDGE }, { z: z([0, -30, 28]), balls: UPPER }, { z: z(between(thumb.from, thumb.to, 0.5)), thumb }].sort((p, q) => p.z - q.z);
+    };
+    const drawAll = (layers) => {
+      for (const layer of layers) {
+        if (layer.draw) layer.draw();
+        else if (layer.thumb) {
+          const outline = wrap(ball(add(thumb.from, [0, 0, 8]), 84), thumb.inside(0.42, 84, 18), thumb.inside(0.86, 64, 4));
+          shadowOn(outline, drawn.filter((d) => d.plate));
+          paint(outline, skin, ...barLight(ball(thumb.from, 84), ball(thumb.to, 70), thumb.light, light, skin, shade));
+          drawn.push({ part: thumb, outline, plate: true });
+        } else {
+          const outline = plate(layer.balls);
+          paint(outline, skin, ...plateLight(outline, light, skin, shade, { most: 130 }));
+          drawn.push({ part: { name: 'palm' }, outline, plate: true });
+        }
       }
-    }
+    };
+    // Where layers change their order, seen on edge or as the thumb passes the palm, both orders are mixed, so nothing jumps
+    const now = order(false);
+    const at = now.findIndex((layer) => layer.thumb);
+    const [near, next] = [at - 1, at + 1].filter((i) => now[i]).map((i) => [Math.abs(now[i].z - now[at].z) / PASSING, i]).sort((p, q) => p[0] - q[0])[0];
+    const edge = Math.abs(facing([0, 0, 1])[2]) / EDGEWAYS;
+    const sure = rise(0, 1, Math.min(edge, near));
+    if (sure < 1 && !flatColour) {
+      const other = edge < near ? order(true) : now.map((layer, i) => (i === at ? now[next] : i === next ? now[at] : layer));
+      drawAll(other);
+      drawn.length = 0;
+      c.save();
+      c.globalAlpha *= 0.5 + 0.5 * sure;
+      drawAll(now);
+      c.restore();
+    } else drawAll(now);
   };
   /** A thin dark line of shade round a plate that lies on others */
   const shadowOn = (outline, onto) => {

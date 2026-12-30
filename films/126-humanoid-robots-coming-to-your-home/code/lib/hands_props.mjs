@@ -1,4 +1,4 @@
-// What hands hold for a moment: knife, match, phone, microphone, mug, chain, banknote, controller, suitcase, sponge, plate, mango. Same options as in things.mjs, and .held({ … }) for a hand.
+// What hands hold for a moment: knife, match, matchbox, phone, microphone, keys, mahjong tile, lever, chain, banknote, controller, suitcase, sponge, plate, mango. Same options as in things.mjs, and .held({ … }) for a hand.
 import { circlePts, clamp, form, halo, mix, mixHex, orb, P, rrPts, trace } from '../../../../bausatz/index.mjs';
 import { fall } from '../../../../bausatz/hands-light.mjs';
 import { board, makeThing, onFace, plateLight, ring, space, turnedBody } from '../../../../bausatz/hands-solid.mjs';
@@ -10,7 +10,7 @@ const WOOD = ['#8a4f33', '#e0a570', '#46231c'];
 const WHITE = ['#e9e3ea', '#fffdf4', '#7a78b8'];
 const PAPER = [P.cream, '#fffdf2', '#a08bb0'];
 
-/** Kitchen knife: x runs from the handle to the point, turn 0 = we see its flat side with the edge below, turn 90 = we look down on its back */
+/** A big knife: x runs from the handle to the point, turn 0 = we see its flat side with the edge below, turn 90 = we look down on its back */
 export const knife = makeThing({ long: 1500, hold: [-250, 0], middle: [230, 0] }, (c, { tilt, turn, light, shade, flat }) => {
   const view = space({ tilt, turn });
   const put = (points, z = 0) => points.map(([x, y]) => view.at(x, y, z));
@@ -104,37 +104,115 @@ export const microphone = makeThing({ long: 1240, hold: [-250, 0], middle: [0, 0
   return outline;
 });
 
-/** Coffee mug, open at +x. ear = where its handle sits, degrees round it: 90 = on the right */
-export const mug = makeThing({ long: 520, upright: true }, (c, { tilt, turn, light, shade, flat, coffee = 0.86, ear = 90, colours = ['#e2a93c', '#fff0b8', '#8f5a26'] }) => {
-  const view = space({ tilt, turn });
-  const angle = ((ear + turn) * Math.PI) / 180;
-  const front = Math.cos(angle) * Math.cos((tilt * Math.PI) / 180) >= 0;
-  const flatView = space({ tilt });
-  const handle = () => {
-    const line = closed([[150, 196], [152, 300], [96, 364], [-20, 372], [-112, 316], [-126, 190]], 48).slice(0, 41);
-    const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
-    const rim = (grow, side) => line.map(([x, r]) => [x + (x - 10) * grow, 190 + (r - 190) * (1 + grow)]).map(([x, r]) => flatView.at(x, r * sin + side * 26 * cos, r * cos - side * 26 * sin));
-    const [outer, inner] = [0.13, -0.24].map((grow) => [rim(grow, 1), rim(grow, -1)]);
-    const strips = [outer, inner, [outer[0], inner[0]], [outer[1], inner[1]]]; // its broad outside and inside, its two narrow edges
-    const band = strips.flatMap(([a, b]) => a.slice(1).map((p, i) => hull([a[i], p, b[i], b[i + 1]])));
-    form(c, (q) => band.forEach((piece) => trace(q, piece)), flat ?? colours[0], ...(flat ? [] : plateLight(band.flat(), light, colours, shade)));
+/** A bunch of keys on a ring with a leather tag, the ring on top. sway = degrees the keys swing, best 6 * Math.sin(t * 3) */
+export const keys = makeThing({ long: 760, hold: [330, 0], upright: true }, (c, { light, shade, flat, sway = 0 }) => {
+  const swing = (points, degrees) => {
+    const [cos, sin] = [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)];
+    return points.map(([x, y]) => [130 + (x - 130) * cos - y * sin, (x - 130) * sin + y * cos]);
   };
-  if (!front) handle();
-  const outline = turnedBody(c, flatView, [[-250, 168], [-246, 180], [-228, 194], [-200, 200], [240, 206], [250, 204]], { colours, end: null, light, shade, flatColour: flat });
-  if (!flat && tilt > 0) {
-    form(c, ring(flatView, 250, 206), mixHex(colours[0], colours[1], 0.6));
-    const inside = ring(flatView, 250, 188);
-    form(c, inside, colours[2]);
-    c.save();
-    c.beginPath();
-    trace(c, inside);
-    c.clip();
-    const pool = ring(flatView, mix(-230, 236, coffee), 188);
-    form(c, pool, '#4a2418', ...plateLight(pool, light, ['', '#b9743c', '#1d0c12'], shade, { deep: 0.4 }));
-    c.restore();
+  const donut = (x, y, r, inner, put = (points) => points) => (q) => {
+    trace(q, put(circlePts(x, y, r, 40)));
+    trace(q, put(circlePts(x, y, inner, 40)).reverse());
+  };
+  const paint = (path, outline, colours) => form(c, path, flat ?? colours[0], ...(flat ? [] : plateLight(outline, light, colours, shade, { deep: 0.5 })));
+  const tag = swing(rrPts(-330, -78, 440, 156, 50), 24 + 0.6 * sway);
+  paint(tag, tag, ['#8a4f33', '#e0a570', '#46231c']);
+  if (!flat) form(c, swing(circlePts(76, 0, 18, 20), 24 + 0.6 * sway), '#2a1430');
+  const teeth = [[-330, 26], [-366, 0], [-330, -26], [-290, -26], [-276, -62], [-250, -62], [-238, -40], [-212, -40], [-198, -70], [-172, -70], [-160, -26], [-60, -26], [-60, 26]];
+  for (const [degrees, colours, much] of [[-26, [P.g2, P.g0, P.g4], 1.25], [0, STEEL, 0.85]]) {
+    const put = (points) => swing(points, degrees + much * sway);
+    const [blade, bow] = [put(teeth), put(circlePts(20, 0, 112, 40))];
+    paint(blade, blade, colours);
+    paint(donut(20, 0, 112, 34, put), bow, colours);
   }
-  if (front) handle();
+  const loop = circlePts(230, 0, 136, 48);
+  paint(donut(230, 0, 136, 112), loop, STEEL);
+  return loop;
+});
+
+/** Matches in their box, seen a little from above. open 0..1: how far the tray is out · sticks = how many lie in it · face(q): paints on the lid, 760 × 420 units round its middle */
+export const matchbox = makeThing({ long: 820 }, (c, { tilt, turn, light, shade, flat, open = 0, sticks = 9, face = null }) => {
+  const view = space({ tilt, turn: turn - 38 });
+  const more = { light, shade, flatColour: flat };
+  const LID = ['#2f55c8', '#9db8ff', '#17246e'];
+  const slid = open * 560;
+  const along = (by) => ({ ...view, at: (x, y, z) => view.at(x + by, y, z) });
+  if (open > 0.01) {
+    const tray = along(slid);
+    board(c, tray, [780, 440, 150], { corner: 6, colours: ['#e9dcc0', '#fffaf0', '#8d7f9c'], edge: ['#d9c7a4', '#fff3d6', '#7d6a8c'], ...more });
+    if (!flat) {
+      const hole = [[-364, -196], [364, -196], [364, 196], [-364, 196]].map(([x, y]) => tray.at(x, y, 75));
+      form(c, hole, '#4a3450', ...plateLight(hole, light, ['', '#7a5a62', '#241736'], shade));
+      c.save();
+      c.beginPath();
+      trace(c, hole);
+      c.clip();
+      for (let i = 0; i < sticks; i++) {
+        const y = -160 + (320 * i) / Math.max(1, sticks - 1);
+        const lean = 9 * Math.sin(i * 5.1);
+        const stick = [[-340, y - 13 + lean], [300, y - 13 - lean], [300, y + 13 - lean], [-340, y + 13 + lean]].map(([px, py]) => tray.at(px, py, 40));
+        form(c, stick, '#e8c48e', ...plateLight(stick, light, ['', '#fff0cc', '#8a6048'], shade, { deep: 0.8 }));
+        form(c, hull(circlePts(312, y - lean, 24, 20).concat(circlePts(286, y - lean, 20, 16)).map(([px, py]) => tray.at(px, py, 44))), '#c9702c');
+      }
+      c.restore();
+    }
+  }
+  const outline = board(c, view, [820, 480, 190], { corner: 4, colours: LID, edge: ['#7a4a38', '#c98a64', '#3a1f2a'], ...more, face: (q) => {
+    form(q, rrPts(-380, -210, 760, 420, 20), P.cream);
+    form(q, rrPts(-356, -186, 712, 372, 12), LID[0]);
+    if (face) face(q);
+    else form(q, blobStar(0, 0, 150), P.g2, orb(0, 0, 110, P.g0, 0.9));
+  } });
+  if (!flat && view.way([0, 1, 0])[2] > 0.05) { // the rough side
+    const strip = [[-380, -62], [380, -62], [380, 62], [-380, 62]].map(([x, z]) => view.at(x, 241, z));
+    form(c, strip, '#4a2a34', ...plateLight(strip, light, ['', '#a8705c', '#2a1426'], shade));
+  }
   return outline;
+});
+const blobStar = (x, y, r) => Array.from({ length: 24 }, (_, i) => {
+  const [angle, long] = [(i / 24) * 2 * Math.PI, i % 2 ? 0.62 * r : r];
+  return [x + long * Math.cos(angle), y + long * Math.sin(angle)];
+});
+
+/** A mahjong tile, ivory with a teal back. face(q): paints on it, 250 × 330 units round its middle, top up; without it: circles. Its top is +x */
+export const tile = makeThing({ long: 380, upright: true }, (c, { tilt, turn, light, shade, flat, face = null, dots = 4 }) => {
+  const view = space({ tilt, turn });
+  const more = { corner: 34, light, shade, flatColour: flat };
+  const back = board(c, { ...view, at: (x, y, z) => view.at(x, y, z - 62) }, [380, 290, 76], { colours: ['#1f8a84', '#8fe6d6', '#0b3f4a'], edge: ['#1f8a84', '#8fe6d6', '#0b3f4a'], ...more });
+  const ivory = (q) => board(q, { ...view, at: (x, y, z) => view.at(x, y, z + 38) }, [380, 290, 124], { colours: ['#efe3c6', '#fffbec', '#9a86a8'], edge: ['#d9c6a2', '#fff6dc', '#84709a'], ...more, face: (p) => {
+    p.save();
+    p.rotate(Math.PI / 2);
+    if (face) face(p);
+    else {
+      const rows = dots > 3 ? 2 : 1;
+      for (let i = 0; i < dots; i++) {
+        const [x, y] = rows === 2 ? [i % 2 ? 58 : -58, (Math.floor(i / 2) - (Math.ceil(dots / 2) - 1) / 2) * 112] : [0, (i - (dots - 1) / 2) * 112];
+        form(p, circlePts(x, y, 46, 32), i % 3 ? '#1f6f8f' : P.g3);
+        form(p, circlePts(x, y, 30, 28), '#efe3c6');
+        form(p, circlePts(x, y, 16, 20), i % 3 ? '#1f6f8f' : P.g3);
+      }
+    }
+    p.restore();
+  } });
+  const front = view.way([0, 0, 1])[2] >= 0 ? ivory(c) : null;
+  if (!front) { // from behind the teal half lies in front
+    ivory(c);
+    board(c, { ...view, at: (x, y, z) => view.at(x, y, z - 62) }, [380, 290, 76], { colours: ['#1f8a84', '#8fe6d6', '#0b3f4a'], edge: ['#1f8a84', '#8fe6d6', '#0b3f4a'], ...more });
+  }
+  return hull([...back, ...(front ?? back)]);
+});
+
+/** A lever with a handle across: the hand grips the handle, its rod runs to the foot. foot = [x, y] of its lower end, seen from the middle of the handle, in units of the hand */
+export const lever = makeThing({ long: 620 }, (c, { tilt, turn, angle = 0, light, shade, flat, foot = [0, 1500] }) => {
+  const view = space({ tilt, turn });
+  const more = { light, shade, flatColour: flat };
+  const [cos, sin] = [Math.cos((angle * Math.PI) / 180), Math.sin((angle * Math.PI) / 180)];
+  const [fx, fy] = [foot[0] * cos + foot[1] * sin, foot[1] * cos - foot[0] * sin]; // the rod keeps its direction in the picture, however the hand turns
+  const n = Math.hypot(fx, fy) || 1;
+  const [ox, oy] = [(-fy / n) * 34, (fx / n) * 34];
+  const rod = [[ox, oy], [fx + ox, fy + oy], [fx - ox, fy - oy], [-ox, -oy]];
+  form(c, rod, flat ?? STEEL[0], ...(flat ? [] : plateLight(rod, light, STEEL, shade)));
+  return turnedBody(c, view, [[-310, 40], [-300, 54], [-270, 60], [0, 56], [270, 60], [300, 54], [310, 40]], { colours: ['#d79f38', P.g0, P.g4], end: ['#d79f38', P.g0, P.g4], ...more });
 });
 
 const linkShape = (long, wide) => rrPts(-long / 2, -wide / 2, long, wide, wide / 2);
@@ -232,13 +310,15 @@ export const suitcase = makeThing({ long: 2300, hold: [0, 0], middle: [0, 640] }
   return hull([[-330, -30], [330, -30], [330, 60], [-330, 60]].map(([x, y]) => view.at(x, y)));
 });
 
-/** Kitchen sponge */
+const PORES = Array.from({ length: 34 }, (_, i) => [((i * 0.7549) % 1) * 510 - 255, ((i * 0.5698) % 1) * 320 - 160, 5 + ((i * 7) % 5) * 2.2]);
+/** A sponge: soft and yellow at turn 0, its green scrubbing side behind (turn 180) */
 export const sponge = makeThing({ long: 580 }, (c, { tilt, turn, light, shade, flat }) => {
   const view = space({ tilt, turn });
-  const outline = board(c, view, [580, 390, 170], { corner: 34, colours: ['#f2c14a', '#fff0a8', '#a8692c'], back: ['#2f8f86', '#8fe0cf', '#124a52'], edge: ['#dba238', '#ffe08a', '#8a5224'], light, shade, flatColour: flat, face: (q) => {
-    [[-190, -90, 22], [-60, 60, 30], [90, -110, 18], [200, 40, 26], [-150, 110, 16], [30, -30, 14], [150, 130, 14], [-230, 20, 12]].forEach(([x, y, r]) => form(q, circlePts(x, y, r, 18), '#c98a30'));
-  } });
-  return outline;
+  const slab = (z, thick, colours, face) => () => board(c, { ...view, at: (x, y, deep) => view.at(x, y, deep + z) }, [580, 390, thick], { corner: 34, colours, light, shade, flatColour: flat, face });
+  const soft = slab(28, 130, ['#f2c14a', '#fff0a8', '#a8692c'], (q) => form(q, (r) => PORES.forEach(([x, y, size]) => trace(r, circlePts(x, y, size, 14))), '#cf9136'));
+  const rough = slab(-66, 58, ['#2a7f82', '#8fe0cf', '#114650']);
+  const layers = view.way([0, 0, 1])[2] >= 0 ? [rough, soft] : [soft, rough];
+  return hull(layers.flatMap((draw) => draw()));
 });
 
 /** A plate: its axis is x, so tilt 90 shows us its face */
