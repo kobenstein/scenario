@@ -1,7 +1,7 @@
-// The first try on paper: you write the amount into the bill (1.01 to 1.03), what it is for (1.04), and three bills that do not add up (1.05 to 1.07).
-import { art, bk, form, H, halo, lin, mix, orb, osc, P, plate, q4, rgba, ring, s2, sh, type, W, widthOf, xo, spring } from '../../../../bausatz/index.mjs';
+// The first try on paper: you write the amount into the bill (1.01 to 1.03), what it is for (1.04), and the three with their bills that do not add up (1.05 to 1.07).
+import { art, bk, clamp, form, H, halo, lin, mix, orb, osc, P, plate, q4, rgba, ring, s2, sh, type, W, widthOf, xo, spring } from '../../../../bausatz/index.mjs';
 import { hand, handAt, mixPose, POSE } from '../../../../bausatz/hands.mjs';
-import { ballpoint, booth, BOOTH, car, chances, CLIP, clipboard, clipPoint, dusk, MACHINES, placed, stamp, TONE, WHO, writingHand } from './signs.mjs';
+import { aiFigure, ballpoint, booth, car, chances, CLIP, clipboard, clipPoint, dusk, figureOf, MACHINES, placed, stamp, TONE, WHO, writingHand } from './signs.mjs';
 
 const rect = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
 const INK = '#2a2146';
@@ -231,7 +231,7 @@ export function drawersShot(ctx, t, s) {
     });
   });
 }
-/** 1.04 → 1.05: the drawers are shut, each front grows and is the lower part of a booth. Its handle is the slot. */
+/** 1.04 → 1.05: the drawers are shut, each front grows and is the booth of one of the three. Their heads are what we see first in it. */
 export function frontsToBooths(ctx, u, before, after) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
@@ -239,33 +239,58 @@ export function frontsToBooths(ctx, u, before, after) {
   const grow = q4(lin(0.18, 1, u));
   const show = s2(lin(0.12, 0.42, u));
   if (show <= 0) return undefined;
+  const lower = 235 * (1 - grow) ** 1.3;
   const outer = [[-10, 675], [675, 1245], [1245, W + 10]];
   ctx.save();
   ctx.beginPath();
   DRAWER.xs.forEach((x, i) => {
     const [x0, x1] = [mix(x - DRAWER.w / 2, outer[i][0], grow), mix(x + DRAWER.w / 2, outer[i][1], grow)];
-    const [y0, y1] = [mix(DRAWER.y, -10, grow), mix(DRAWER.y + DRAWER.h, H + 10, grow)];
+    const [y0, y1] = [Math.max(lower - 1, mix(DRAWER.y, -10, grow)), mix(DRAWER.y + DRAWER.h, H + 10, grow)];
     ctx.rect(x0, y0, x1 - x0 + 0.5, y1 - y0);
   });
   ctx.clip();
   ctx.globalAlpha *= show;
-  ctx.translate(0, 62 * (1 - grow));
+  ctx.translate(0, lower);
   after(ctx);
   ctx.restore();
   return undefined;
 }
 
-// ── 1.05 to 1.07 · three bills over the edge of the table ──
-const EDGE = 560;
-const SLOT_Y = 372;
+// ── 1.05 to 1.07 · the three hold out their bills, and they do not add up ──
+const EDGE = 596; // the front edge of the table, BACK = the one on their side
+const BACK = 476;
+const ROOM = { xs: [390, 960, 1530], booth: 676, high: 640, feet: 702, h: 590 }; // three booths in the gym, and who stands in front of them
 const STRIP = { w: 206, gap: 12 };
-const FULL = [318, 296, 330]; // how far GOES OUT hangs over the edge
-const SHORT = [150, 112, 128];
+const FULL = [258, 240, 262]; // how far GOES OUT hangs over the edge
+const SHORT = [112, 84, 98];
+const roomArt = () => art('129 bill room', W, H, (c) => {
+  c.drawImage(plate(W, H, (x, y) => (y < 640 ? 0.12 + 0.24 * Math.exp(-((Math.hypot((x - 960) * 0.45, y - 420) / 330) ** 2)) : 0.14 + 0.52 * Math.exp(-((Math.hypot((x - 1010) * 0.5, (y - 830) * 1.5) / 330) ** 2))), [[0, '#070a28'], [0.25, '#111a58'], [0.6, '#1f4c86'], [1, '#3a9ab8']], { grain: 0.28, seed: 161 }), 0, 0);
+  form(c, rect(-10, 632, W + 20, 8), '#0b1140');
+  // the lines of the court, and the shadow of the table on them
+  c.save();
+  c.globalAlpha *= 0.5;
+  form(c, [[-10, 716], [W + 10, 716], [W + 10, 723], [-10, 723]], '#8fb6dc');
+  c.strokeStyle = '#8fb6dc';
+  c.lineWidth = 9;
+  c.beginPath();
+  c.ellipse(960, 1190, 760, 260, 0, 3.3, 6.13);
+  c.stroke();
+  c.restore();
+  form(c, [[60, 760], [1860, 760], [2010, 880], [-90, 880]], null, sh(0, 742, 0, 830, '#050822', 0.75), sh(0, 900, 0, 830, '#050822', 0.5));
+}, 1);
+/** The long table with two trestles, open underneath: there we see their legs and the floor of the gym */
 const tableArt = () => art('129 bill table', W, H, (c) => {
-  c.drawImage(plate(W, H, (x, y) => 0.12 + (y < 330 ? 0.3 * Math.exp(-((y - 260) ** 2) / 26000) : 0), [[0, '#080b2a'], [0.5, '#132a6a'], [1, '#2a8aa8']], { grain: 0.28, seed: 161 }), 0, 0);
-  form(c, rect(-10, 404, W + 20, EDGE - 404), '#7a4a34', sh(960, 395, 960, 470, '#2c6b8c', 0.7), sh(960, EDGE + 20, 960, 470, '#e2a263', 0.85));
-  form(c, rect(-10, EDGE, W + 20, 30), '#a86a42', sh(960, EDGE - 6, 960, EDGE + 18, '#ffd9a0', 0.9));
-  form(c, rect(-10, EDGE + 30, W + 20, H), '#141546', sh(960, EDGE + 20, 960, EDGE + 190, '#0a0d30', 0.9), sh(-100, 900, 700, 860, '#2a2468', 0.5));
+  const [wood, lit, dark] = ['#7a4a34', '#e2a263', '#331d2d'];
+  for (const x of [675, 1245]) {
+    form(c, rect(x - 13, EDGE + 40, 26, 30), dark);
+    for (const side of [-1, 1]) form(c, [[x + side * 6, EDGE + 40], [x + side * 34, EDGE + 40], [x + side * 104, 1006], [x + side * 72, 1006]], '#5a3536', sh(x + side * 20 - 40, 700, x + side * 60, 720, '#b97a52', 0.75), sh(0, 1040, 0, 780, '#1b1440', 0.8));
+    form(c, rect(x - 62, 838, 124, 20), '#5a3536', sh(0, 832, 0, 850, '#b97a52', 0.7));
+  }
+  form(c, [[24, BACK], [W - 24, BACK], [W + 60, EDGE], [-60, EDGE]], wood, sh(960, BACK - 10, 960, BACK + 60, '#2c6b8c', 0.7), sh(960, EDGE + 20, 960, BACK + 54, lit, 0.85));
+  c.strokeStyle = rgba(dark, 0.4);
+  c.lineWidth = 3;
+  for (const y of [510, 552]) { c.beginPath(); c.moveTo(-10, y); c.lineTo(W + 10, y); c.stroke(); }
+  form(c, rect(-60, EDGE, W + 120, 42), '#a86a42', sh(960, EDGE - 6, 960, EDGE + 20, '#ffd9a0', 0.9), sh(960, EDGE + 48, 960, EDGE + 22, dark, 0.8));
 }, 1);
 const stripArt = (seed) => (c) => {
   form(c, rect(0, 0, STRIP.w, 700), TONE.paper[0], sh(-14, 0, 80, 0, TONE.paper[1], 0.9), sh(STRIP.w + 14, 0, STRIP.w - 60, 0, TONE.paper[2], 0.65));
@@ -283,12 +308,12 @@ const chip = (c) => {
   form(c, (q) => q.arc(0, 0, 64, 0, 7), '#f3e6c6', sh(-60, -60, 20, 20, '#ffffff', 0.7), sh(70, 70, 10, 10, '#c2a684', 0.7));
   type(c, 'BOOM', 0, 17, { size: 52, align: 'center', color: '#1d3a34' });
 };
-/** One strip: out of the slot, over the table, over its edge. hang = px below the edge */
+/** One strip: from their hands over the table and over its edge. hang = px below the edge */
 function strip(ctx, i, side, x, hang, head, a) {
   if (hang <= -150) return;
   const over = Math.max(0, hang);
   const onTable = Math.min(1, (hang + 170) / 170);
-  const [y0, y1] = [SLOT_Y + 26, mix(SLOT_Y + 26, EDGE, onTable)];
+  const [y0, y1] = [BACK + 10, mix(BACK + 10, EDGE, onTable)];
   const left = x - STRIP.w / 2;
   const picture = art(`129 bill strip ${i} ${side} 1.5`, STRIP.w, 700, stripArt(i * 2 + side + 1), 1.5);
   const k = picture.width / STRIP.w;
@@ -298,45 +323,68 @@ function strip(ctx, i, side, x, hang, head, a) {
   ctx.drawImage(picture, 0, (cut - 300 * onTable) * k, picture.width, 300 * onTable * k, left, y0, STRIP.w, y1 - y0);
   form(ctx, rect(left, y0, STRIP.w, y1 - y0), null, sh(0, y0 - 6, 0, y0 + 60, '#3a6a8c', 0.5));
   if (over > 0) {
-    form(ctx, rect(left + 12, EDGE + 8, STRIP.w, over), rgba('#050822', 0.5));
+    form(ctx, rect(left + 14, EDGE + 42, STRIP.w, Math.max(0, over - 30)), rgba('#050822', 0.5));
     ctx.drawImage(picture, 0, cut * k, picture.width, over * k, left, EDGE, STRIP.w, over);
     form(ctx, rect(left, EDGE, STRIP.w, Math.min(40, over)), null, sh(0, EDGE - 4, 0, EDGE + 26, '#fffaf0', 0.8));
-    if (over > 66) {
-      const y = EDGE + over;
-      form(ctx, rect(left, y - 66, STRIP.w, 66), side ? '#d9a93e' : '#8f86c4', sh(left - 10, 0, left + 110, 0, side ? P.g0 : '#d9d3f4', 0.7));
-      type(ctx, head, x, y - 21, { size: 33, font: 'sans', weight: 700, sp: 1.5, align: 'center', color: INK, a });
-    }
+    const y = EDGE + over;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(left, EDGE, STRIP.w, over); // the head of the column comes over the edge with its paper
+    ctx.clip();
+    form(ctx, rect(left, y - 66, STRIP.w, 66), side ? '#d9a93e' : '#8f86c4', sh(left - 10, 0, left + 110, 0, side ? P.g0 : '#d9d3f4', 0.7));
+    type(ctx, head, x, y - 21, { size: 33, font: 'sans', weight: 700, sp: 1.5, align: 'center', color: INK, a });
+    ctx.restore();
   }
+}
+/** How the three behave: they slap their bills down, then each blames the other two, one of them bets on a boom, and it does not help. Options of aiFigure */
+function quarrel(i, t, s, boom) {
+  const [answer, couldnt, sums, not, bet] = [s.w('had') + 0.17 * i, s.w("couldn't"), s.w('add up'), s.w('Not without'), s.w('betting')];
+  const span = (from, to, soft = 0.16) => s2(lin(from - soft, from, t)) * (1 - s2(lin(to, to + soft, t)));
+  const slaps = 1 - s2(lin(answer - 0.12, answer + 0.1, t)); // the roll of paper is up in the hand, then it comes down
+  const listens = s2(lin(not - 0.15, not + 0.2, t));
+  const gone = s2(lin(boom + 0.1, boom + 0.5, t));
+  const bounce = 0.5 + 0.5 * Math.sin(t * 13 + i);
+  // [points up, turned to the right side of the picture, shakes the head, talks]
+  const acts = [
+    [span(couldnt - 0.1, sums - 0.1) * (0.5 + 0.12 * bounce), 0.75, span(sums, not) * 0.8, span(couldnt - 0.1, sums - 0.1)],
+    [Math.max(span(sums - 0.12, not - 0.1) * (0.42 + 0.14 * bounce), 0.95 * span(bet - 0.42, bet - 0.14, 0.2)), mix(-0.75, 0.75, s2(lin(sums - 0.36, sums - 0.06, t))), span(couldnt, sums - 0.2), span(sums - 0.12, not)],
+    [span(couldnt + 0.35, not - 0.05) * (0.62 + 0.3 * bounce), -0.75, span(couldnt + 0.35, not) * 0.6, span(couldnt + 0.35, sums + 0.3)],
+  ][i];
+  const [points, towards, no, talk] = acts;
+  const row = s2(lin(couldnt - 0.35, couldnt, t)) * (1 - listens);
+  const watches = [0.8, 0, -0.8][i] * listens * (1 - 0.6 * gone);
+  const turn = clamp(towards * row + watches + 0.5 * no * Math.sin(t * 15), -0.9, 0.9);
+  const flip = i === 2;
+  return {
+    arms: 'hold', flip, raise: Math.max(0.6 * slaps, points), turn: flip ? -turn : turn, talk: 0.9 * talk, glow: 0.5, l: 0.7, r: 0.7,
+    nod: 0.3 * slaps - 0.55 * listens - 0.3 * gone + 0.35 * talk, tilt: 0.09 * towards * row + (i - 1) * 0.12 * gone, lean: (flip ? -1 : 1) * (34 * towards * row * (0.6 + 0.4 * talk) + 12 * Math.sin(t * 7 + 2 * i) * row),
+    thing: slaps > 0.02 ? (c) => { c.scale(1, slaps); form(c, (q) => q.roundRect(-34, -170, 68, 230, 30), TONE.paper[0], sh(-40, 0, 6, 0, TONE.paper[1], 0.95), sh(44, 0, 4, 0, TONE.paper[2], 0.8)); } : null,
+  };
 }
 export function billsShot(ctx, t, s) {
   const answer = s.w('had');
   const bet = s.w('betting');
-  const near = s2(lin(s.w('Not without') - 0.2, bet - 0.05, t));
-  const zoom = 1 + 0.3 * near;
+  const near = s2(lin(s.w('Not without') - 0.2, bet + 0.1, t));
+  const zoom = 1 + 0.06 * near; // together with push() just so much that the names above and the ends of the bills stay in the picture
   ctx.save();
-  ctx.translate(960, 640);
+  ctx.translate(960, 470);
   ctx.scale(zoom, zoom);
-  ctx.translate(-960, -640 - 40 * near);
-  ctx.drawImage(tableArt(), 0, 0);
-  // the lower parts of the booths: name, slot, light behind the cloth
-  MACHINES.forEach((who, i) => {
-    const x = DRAWER.xs[i];
-    halo(ctx, x, 120, 420, P.c2, 0.4);
-    stamp(ctx, `booth panel ${who}`, 540, 420, (c) => {
-      const [base, lit, dark] = ['#27337c', '#6d86dc', '#0d1344'];
-      form(c, rect(0, 0, 540, 412), base, sh(-10, 0, 150, 60, lit, 0.6), sh(560, 420, 300, 220, dark, 0.85));
-      for (let f = 0; f < 9; f++) form(c, rect(44 + f * 50.2, 0, 50.2, 214), TONE.curtain[0], sh(40 + f * 50.2, 0, 68 + f * 50.2, 0, TONE.curtain[1], 0.8), sh(98 + f * 50.2, 0, 68 + f * 50.2, 0, TONE.curtain[2], 0.95));
-      form(c, rect(44, 204, 452, 12), P.c0);
-      type(c, BOOTH.name[who], 270, 316, { size: 84, align: 'center', color: P.c0 });
-      form(c, (q) => q.roundRect(24, 352, 492, 34, 14), '#050822');
-      form(c, (q) => q.roundRect(14, 386, 512, 10, 5), lit);
-    }, x - 270, 0, 1, 1.5);
-    halo(ctx, x, 208, 330, P.c1, 0.5 + osc(t, 0.05, i), { flat: 0.24 });
-  });
+  ctx.translate(-960, -470);
+  ctx.drawImage(roomArt(), 0, 0);
   const boom = s.we('boom') + 0.12;
+  MACHINES.forEach((who, i) => {
+    const x = ROOM.xs[i];
+    halo(ctx, x, ROOM.booth + 10, 360, P.c2, 0.45 + osc(t, 0.04, i), { flat: 0.2 });
+    booth(ctx, x, ROOM.booth, ROOM.high, { who, open: 1, gate: 1, seep: 0, name: 1, empty: true, t: t + i, den: 1.5 });
+  });
+  MACHINES.forEach((who, i) => {
+    form(ctx, (q) => q.ellipse(ROOM.xs[i], ROOM.feet - 2, 92, 13, 0, 0, 7), rgba('#050822', 0.6));
+    aiFigure(ctx, ROOM.xs[i], ROOM.feet, ROOM.h * (i === 2 ? 0.95 : 1), { who: figureOf(who), t: t + 2 * i, ...quarrel(i, t, s, boom) });
+  });
+  ctx.drawImage(tableArt(), 0, 0);
   const sums = s.w('add up');
   MACHINES.forEach((who, i) => {
-    const x = DRAWER.xs[i];
+    const x = ROOM.xs[i];
     const come = xo(lin(answer - 0.1 + i * 0.17, answer + 1.15 + i * 0.17, t));
     const pull = i === 1 ? spring(t - bet, 1.5, 4.5) * (t < boom ? 1 : 1 - spring(t - boom - 0.12, 2.1, 5)) : 0;
     const long = mix(-160, FULL[i], come) + 5 * ring(t - sums, 2, 3);
@@ -365,7 +413,7 @@ export function billsShot(ctx, t, s) {
     const drop = lin(bet - 0.3, bet, t) ** 2;
     if (drop <= 0) return;
     const taken = q4(lin(boom, boom + 0.75, t));
-    const [cx, cy] = [x + STRIP.w / 2 + 6 + 560 * taken, mix(200, EDGE + (t < boom ? short : FULL[1]) - 8, drop) + 380 * taken];
+    const [cx, cy] = [x + STRIP.w / 2 + 6 + 560 * taken, mix(330, EDGE + (t < boom ? short : FULL[1]) - 8, drop) + 380 * taken];
     const size = 0.98;
     const reach = q4(lin(boom - 0.62, boom - 0.02, t));
     const how = { look: WHO.you.look, pose: mixPose(POSE.reach, POSE.mug, reach), yaw: 40, pitch: 10, roll: -62, l: 0.7, r: 0.2, top: 0.9, shade: 0.8 };

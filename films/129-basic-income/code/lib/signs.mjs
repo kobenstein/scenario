@@ -4,7 +4,7 @@
 //   leitbild      paycheck  thread  clod  hangingLand  clodAt  car           signs/paper.mjs, signs/hanging.mjs
 //   golden floor  floorTop  floorEye  floorEdge  pillar  lay                 signs/floor.mjs, signs/base.mjs
 //   the bill      clipboard  clipPoint  ballpoint  beadChain                 signs/clipboard.mjs   writingHand  signs/writing.mjs
-//   machines      machine  booth  boothPoint  MACHINES                       signs/booths.mjs
+//   machines      machine  booth  boothPoint  boothFigure  MACHINES  figureOf  signs/booths.mjs
 //   the three AIs aiFigure  aiLogo  aiHead  AIS  AI_NAME                 signs/ais.mjs
 //   things        envelope  pinNote  pot  potLevel  mug  glassDoor  showerDoor  waterDrop  sofa  train  rail
 //   people        WHO.you … WHO.bergmann, crowd(i)                           signs/things.mjs
