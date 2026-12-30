@@ -1,0 +1,502 @@
+[
+ {
+  "id": "t00",
+  "sec": "H",
+  "text": "[calm, conversational] [American accent] About six in ten Americans say the country needs a third party. So I had three artificial intelligences build the perfect political party.\n\nI know how that sounds. But I really wanted to know one thing. Which party on your ballot comes closest to it?\n\nYou know that ballot. Every couple of years somebody hands you a form you didn't write. You find the name you mind the least, and you fill in the little box.\n\nSo what if the perfect party has been on that form the whole time? What if it's yours? Or what if it's the one you can't stand?",
+  "align": "About six in ten Americans say the country needs a third party. So I had three artificial intelligences build the perfect political party.\n\nI know how that sounds. But I really wanted to know one thing. Which party on your ballot comes closest to it?\n\nYou know that ballot. Every couple of years somebody hands you a form you didn't write. You find the name you mind the least, and you fill in the little box.\n\nSo what if the perfect party has been on that form the whole time? What if it's yours? Or what if it's the one you can't stand?",
+  "script": "About six in ten Americans say the country needs a third party. So I had three artificial intelligences build the perfect political party.\n\nI know how that sounds. But I really wanted to know one thing. Which party on your ballot comes closest to it?\n\nYou know that ballot. Every couple of years somebody hands you a form you didn't write. You find the name you mind the least, and you fill in the little box.\n\nSo what if the perfect party has been on that form the whole time? What if it's yours? Or what if it's the one you can't stand?",
+  "chars": 538,
+  "seed": 4301
+ },
+ {
+  "id": "t01",
+  "sec": "H",
+  "text": "[calm, conversational] [American accent] First I asked what's wrong with America. And none of the three lists had immigration on it. None of them had abortion, or guns. For millions of people, those are the reason they vote at all.\n\nI thought something had gone wrong. So I checked what I'd actually asked for. Tell me what's wrong, like a good doctor would. How many people does it hurt, how badly, and is it getting worse?\n\nThe missing three still matter, and I went back to them later. But I'd asked what's getting worse. And with guns and the border, the numbers have gone way down.",
+  "align": "First I asked what's wrong with America. And none of the three lists had immigration on it. None of them had abortion, or guns. For millions of people, those are the reason they vote at all.\n\nI thought something had gone wrong. So I checked what I'd actually asked for. Tell me what's wrong, like a good doctor would. How many people does it hurt, how badly, and is it getting worse?\n\nThe missing three still matter, and I went back to them later. But I'd asked what's getting worse. And with guns and the border, the numbers have gone way down.",
+  "script": "First I asked what's wrong with America. And none of the three lists had immigration on it. None of them had abortion, or guns. For millions of people, those are the reason they vote at all.\n\nI thought something had gone wrong. So I checked what I'd actually asked for. Tell me what's wrong, like a good doctor would. How many people does it hurt, how badly, and is it getting worse?\n\nThe missing three still matter, and I went back to them later. But I'd asked what's getting worse. And with guns and the border, the numbers have gone way down.",
+  "chars": 545,
+  "seed": 4301
+ },
+ {
+  "id": "t02",
+  "sec": "H",
+  "text": "[calm, conversational] [American accent] If you leave out suicides, deaths from gun violence are down by about a third since twenty twenty-one. At the southern border, there were more than two million arrests in twenty twenty-two. In twenty twenty-six, after the crackdown, it was under a hundred thousand, the lowest in more than fifty years.\n\nI would've lost money on at least one of those.\n\nAnd abortion just isn't the kind of thing you can measure like that.\n\nThe second half of the job was, tell me what you'd do about it. It has to have helped real people somewhere already. And I don't care if it sounds left or right.",
+  "align": "If you leave out suicides, deaths from gun violence are down by about a third since twenty twenty-one. At the southern border, there were more than two million arrests in twenty twenty-two. In twenty twenty-six, after the crackdown, it was under a hundred thousand, the lowest in more than fifty years.\n\nI would've lost money on at least one of those.\n\nAnd abortion just isn't the kind of thing you can measure like that.\n\nThe second half of the job was, tell me what you'd do about it. It has to have helped real people somewhere already. And I don't care if it sounds left or right.",
+  "script": "If you leave out suicides, deaths from gun violence are down by about a third since twenty twenty-one. At the southern border, there were more than two million arrests in twenty twenty-two. In twenty twenty-six, after the crackdown, it was under a hundred thousand, the lowest in more than fifty years.\n\nI would've lost money on at least one of those.\n\nAnd abortion just isn't the kind of thing you can measure like that.\n\nThe second half of the job was, tell me what you'd do about it. It has to have helped real people somewhere already. And I don't care if it sounds left or right.",
+  "chars": 584,
+  "seed": 4301
+ },
+ {
+  "id": "t03",
+  "sec": "H",
+  "text": "[calm, conversational] [American accent] Which is easy to say. I caught myself hoping a little anyway.\n\nThe three are called Claude, Astra and Gemini. You might know Claude already. Astra is from the makers of ChatGPT, and Gemini is from Google. Each of them had to come up with a whole party, and it only got twelve laws to do it.",
+  "align": "Which is easy to say. I caught myself hoping a little anyway.\n\nThe three are called Claude, Astra and Gemini. You might know Claude already. Astra is from the makers of ChatGPT, and Gemini is from Google. Each of them had to come up with a whole party, and it only got twelve laws to do it.",
+  "script": "Which is easy to say. I caught myself hoping a little anyway.\n\nThe three are called Claude, Astra and Gemini. You might know Claude already. Astra is from the makers of ChatGPT, and Gemini is from Google. Each of them had to come up with a whole party, and it only got twelve laws to do it.",
+  "chars": 290,
+  "seed": 4301
+ },
+ {
+  "id": "t04",
+  "sec": "1",
+  "text": "[calm, conversational] [American accent] But back to the lists. Gemini's came with a note. Its problems were, quote, \"presented without ranking them by severity.\" Keep that in mind about Gemini. It doesn't get better.\n\nStill, four problems were on all three lists.\n\nThe first is what it costs to see a doctor. In a single year, one in four adults skipped care they needed because of the price. So think of four people you like. Chances are one of them has been putting something off, and hasn't mentioned it to you.\n\nThen there's what it costs to live anywhere. I don't have to explain that one, you pay it every month.",
+  "align": "But back to the lists. Gemini's came with a note. Its problems were, quote, \"presented without ranking them by severity.\" Keep that in mind about Gemini. It doesn't get better.\n\nStill, four problems were on all three lists.\n\nThe first is what it costs to see a doctor. In a single year, one in four adults skipped care they needed because of the price. So think of four people you like. Chances are one of them has been putting something off, and hasn't mentioned it to you.\n\nThen there's what it costs to live anywhere. I don't have to explain that one, you pay it every month.",
+  "script": "But back to the lists. Gemini's came with a note. Its problems were, quote, \"presented without ranking them by severity.\" Keep that in mind about Gemini. It doesn't get better.\n\nStill, four problems were on all three lists.\n\nThe first is what it costs to see a doctor. In a single year, one in four adults skipped care they needed because of the price. So think of four people you like. Chances are one of them has been putting something off, and hasn't mentioned it to you.\n\nThen there's what it costs to live anywhere. I don't have to explain that one, you pay it every month.",
+  "chars": 578,
+  "seed": 4301
+ },
+ {
+  "id": "t05",
+  "sec": "1",
+  "text": "[calm, conversational] [American accent] Then kids who aren't learning to read, and that number I had to look at twice. Four in ten fourth graders don't even reach the lowest bar on the national test. They're nine, maybe ten years old. And from here on, every other subject is going to come at them in sentences.\n\nThe last one is the debt, or really the interest on it. Washington pays about three billion dollars in interest. A day.\n\nI asked which problem makes all the other ones harder to fix.",
+  "align": "Then kids who aren't learning to read, and that number I had to look at twice. Four in ten fourth graders don't even reach the lowest bar on the national test. They're nine, maybe ten years old. And from here on, every other subject is going to come at them in sentences.\n\nThe last one is the debt, or really the interest on it. Washington pays about three billion dollars in interest. A day.\n\nI asked which problem makes all the other ones harder to fix.",
+  "script": "Then kids who aren't learning to read, and that number I had to look at twice. Four in ten fourth graders don't even reach the lowest bar on the national test. They're nine, maybe ten years old. And from here on, every other subject is going to come at them in sentences.\n\nThe last one is the debt, or really the interest on it. Washington pays about three billion dollars in interest. A day.\n\nI asked which problem makes all the other ones harder to fix.",
+  "chars": 455,
+  "seed": 4301,
+  "midroll": true
+ },
+ {
+  "id": "t06",
+  "sec": "2",
+  "text": "[calm, conversational] [American accent] Astra said the debt. Claude said the government itself. And part of that is something I'd never thought of as a problem, more as an embarrassment. It keeps switching itself off.\n\nThere were three shutdowns in about half a year. The last one only hit Homeland Security, but it dragged on for seventy-six days, longer than any before it.\n\nAnd I read about a woman who's training to be an air traffic controller.",
+  "align": "Astra said the debt. Claude said the government itself. And part of that is something I'd never thought of as a problem, more as an embarrassment. It keeps switching itself off.\n\nThere were three shutdowns in about half a year. The last one only hit Homeland Security, but it dragged on for seventy-six days, longer than any before it.\n\nAnd I read about a woman who's training to be an air traffic controller.",
+  "script": "Astra said the debt. Claude said the government itself. And part of that is something I'd never thought of as a problem, more as an embarrassment. It keeps switching itself off.\n\nThere were three shutdowns in about half a year. The last one only hit Homeland Security, but it dragged on for seventy-six days, longer than any before it.\n\nAnd I read about a woman who's training to be an air traffic controller.",
+  "chars": 409,
+  "seed": 4301
+ },
+ {
+  "id": "t07",
+  "sec": "2",
+  "text": "[calm, conversational] [American accent] Her husband is a disabled combat veteran, so the family lives on what she makes. When the government shut down, she still had to go to work, just without the paycheck. So she drove for DoorDash. Twice, she went and sold her own blood plasma.\n\nAnd in the middle of all that, her son graduated from aviation school. She couldn't afford to go.\n\nThe head of the controllers' union told her story in the Senate.",
+  "align": "Her husband is a disabled combat veteran, so the family lives on what she makes. When the government shut down, she still had to go to work, just without the paycheck. So she drove for DoorDash. Twice, she went and sold her own blood plasma.\n\nAnd in the middle of all that, her son graduated from aviation school. She couldn't afford to go.\n\nThe head of the controllers' union told her story in the Senate.",
+  "script": "Her husband is a disabled combat veteran, so the family lives on what she makes. When the government shut down, she still had to go to work, just without the paycheck. So she drove for DoorDash. Twice, she went and sold her own blood plasma.\n\nAnd in the middle of all that, her son graduated from aviation school. She couldn't afford to go.\n\nThe head of the controllers' union told her story in the Senate.",
+  "chars": 406,
+  "seed": 4301,
+  "lead": "C1"
+ },
+ {
+  "id": "C1",
+  "sec": "2",
+  "slot": true,
+  "speaker": "Nick Daniels",
+  "role": "president, air traffic controllers' union",
+  "source": "U.S. Senate hearing, Nov 19, 2025",
+  "tc_note": null,
+  "lower_third": "ORIGINAL FOOTAGE · NICK DANIELS · U.S. SENATE, NOV 2025",
+  "lt_name": "NICK DANIELS",
+  "lt_sub": "ORIGINAL FOOTAGE · CONTROLLERS' UNION · U.S. SENATE, 2025",
+  "url": "https://www.commerce.senate.gov/2025/11/flying-on-empty-how-shutdowns-threaten-air-safety-travel-and-the-economy_2",
+  "wording": "No American should ever be forced to work without a paycheck.",
+  "est_dur": 4.5
+ },
+ {
+  "id": "t08",
+  "sec": "2",
+  "text": "[calm, conversational] [American accent] I can't picture anybody, in any party, standing up to argue the opposite. And since then, it's happened two more times.\n\nSo what would a machine do about it? I had three parties by now, and I'm going to show you one of them, Claude's. Most of the ideas were in the other two as well.\n\nClaude has read more than any person who ever lived, and this is what it had. If Congress doesn't finish the new budget in time, the old one just keeps running.\n\nThat's the whole law. I actually laughed. My phone plan has had this figured out for years.",
+  "align": "I can't picture anybody, in any party, standing up to argue the opposite. And since then, it's happened two more times.\n\nSo what would a machine do about it? I had three parties by now, and I'm going to show you one of them, Claude's. Most of the ideas were in the other two as well.\n\nClaude has read more than any person who ever lived, and this is what it had. If Congress doesn't finish the new budget in time, the old one just keeps running.\n\nThat's the whole law. I actually laughed. My phone plan has had this figured out for years.",
+  "script": "I can't picture anybody, in any party, standing up to argue the opposite. And since then, it's happened two more times.\n\nSo what would a machine do about it? I had three parties by now, and I'm going to show you one of them, Claude's. Most of the ideas were in the other two as well.\n\nClaude has read more than any person who ever lived, and this is what it had. If Congress doesn't finish the new budget in time, the old one just keeps running.\n\nThat's the whole law. I actually laughed. My phone plan has had this figured out for years.",
+  "chars": 538,
+  "seed": 4301
+ },
+ {
+  "id": "t09",
+  "sec": "2",
+  "text": "[calm, conversational] [American accent] About twenty states already do it, at least partly. With a law like that in Washington, she would've had her paycheck. She might have been in the front row at that graduation.\n\nAnd here I started keeping score in my head. Twelve laws, one point each. Which of the real parties would sign this today? You can play along if you like. For the shutdown law, I gave the point to both of the big ones. I was very sure of that.",
+  "align": "About twenty states already do it, at least partly. With a law like that in Washington, she would've had her paycheck. She might have been in the front row at that graduation.\n\nAnd here I started keeping score in my head. Twelve laws, one point each. Which of the real parties would sign this today? You can play along if you like. For the shutdown law, I gave the point to both of the big ones. I was very sure of that.",
+  "script": "About twenty states already do it, at least partly. With a law like that in Washington, she would've had her paycheck. She might have been in the front row at that graduation.\n\nAnd here I started keeping score in my head. Twelve laws, one point each. Which of the real parties would sign this today? You can play along if you like. For the shutdown law, I gave the point to both of the big ones. I was very sure of that.",
+  "chars": 420,
+  "seed": 4301
+ },
+ {
+  "id": "t10",
+  "sec": "2",
+  "text": "[calm, conversational] [American accent] The next one starts in Mississippi, with a boy who has to do third grade twice. He can't get the words off the page. Then one teacher notices what's actually wrong. The boy is dyslexic. And that teacher helps him get back on track.\n\nHis name is Phil Bryant, and he grows up to be the governor of Mississippi.",
+  "align": "The next one starts in Mississippi, with a boy who has to do third grade twice. He can't get the words off the page. Then one teacher notices what's actually wrong. The boy is dyslexic. And that teacher helps him get back on track.\n\nHis name is Phil Bryant, and he grows up to be the governor of Mississippi.",
+  "script": "The next one starts in Mississippi, with a boy who has to do third grade twice. He can't get the words off the page. Then one teacher notices what's actually wrong. The boy is dyslexic. And that teacher helps him get back on track.\n\nHis name is Phil Bryant, and he grows up to be the governor of Mississippi.",
+  "chars": 308,
+  "seed": 4301
+ },
+ {
+  "id": "t11",
+  "sec": "2",
+  "text": "[calm, conversational] [American accent] At that point his state is forty-ninth in the country in fourth-grade reading. So in twenty thirteen he pushes for a law. Teach every child the sounds that letters make. Check early who's stuck, and then help them, the way that teacher helped him. And if a child still can't read at the end of third grade, they may have to do it again.\n\nHe of all people knew what that last part feels like.\n\nAnd Mississippi, the state that was forty-ninth? Today it's ninth. The list has the same law, just without repeating the grade.\n\nSo who gets that point?",
+  "align": "At that point his state is forty-ninth in the country in fourth-grade reading. So in twenty thirteen he pushes for a law. Teach every child the sounds that letters make. Check early who's stuck, and then help them, the way that teacher helped him. And if a child still can't read at the end of third grade, they may have to do it again.\n\nHe of all people knew what that last part feels like.\n\nAnd Mississippi, the state that was forty-ninth? Today it's ninth. The list has the same law, just without repeating the grade.\n\nSo who gets that point?",
+  "script": "At that point his state is forty-ninth in the country in fourth-grade reading. So in twenty thirteen he pushes for a law. Teach every child the sounds that letters make. Check early who's stuck, and then help them, the way that teacher helped him. And if a child still can't read at the end of third grade, they may have to do it again.\n\nHe of all people knew what that last part feels like.\n\nAnd Mississippi, the state that was forty-ninth? Today it's ninth. The list has the same law, just without repeating the grade.\n\nSo who gets that point?",
+  "chars": 545,
+  "seed": 4301,
+  "midroll": true
+ },
+ {
+  "id": "t12",
+  "sec": "3",
+  "text": "[calm, conversational] [American accent] Bryant is a Republican. Then again, it's a law that spends money on struggling kids in public schools. I wrote down a question mark.\n\nAnother law is about addiction. Right now, help often looks like this. You turn up in an emergency room, on possibly the worst day of your life. And somebody hands you a phone number. There's a clinic, call them, good luck.",
+  "align": "Bryant is a Republican. Then again, it's a law that spends money on struggling kids in public schools. I wrote down a question mark.\n\nAnother law is about addiction. Right now, help often looks like this. You turn up in an emergency room, on possibly the worst day of your life. And somebody hands you a phone number. There's a clinic, call them, good luck.",
+  "script": "Bryant is a Republican. Then again, it's a law that spends money on struggling kids in public schools. I wrote down a question mark.\n\nAnother law is about addiction. Right now, help often looks like this. You turn up in an emergency room, on possibly the worst day of your life. And somebody hands you a phone number. There's a clinic, call them, good luck.",
+  "chars": 357,
+  "seed": 4301
+ },
+ {
+  "id": "t13",
+  "sec": "3",
+  "text": "[calm, conversational] [American accent] In one emergency room, researchers tried something else. Some patients got the phone number, and others got their first medication right there. A month later they counted who was in treatment. With the phone number, it was thirty-seven in a hundred. With the medication, seventy-eight.\n\nA month isn't a whole life, I know. But Daniel Browne had been on opioids since he was fourteen. He got his first dose right in the emergency room, too, in a small town in California. More than a year later he was still working, and he was talking to his family again.\n\nSo that's the law. Start while they're still in the building.",
+  "align": "In one emergency room, researchers tried something else. Some patients got the phone number, and others got their first medication right there. A month later they counted who was in treatment. With the phone number, it was thirty-seven in a hundred. With the medication, seventy-eight.\n\nA month isn't a whole life, I know. But Daniel Browne had been on opioids since he was fourteen. He got his first dose right in the emergency room, too, in a small town in California. More than a year later he was still working, and he was talking to his family again.\n\nSo that's the law. Start while they're still in the building.",
+  "script": "In one emergency room, researchers tried something else. Some patients got the phone number, and others got their first medication right there. A month later they counted who was in treatment. With the phone number, it was thirty-seven in a hundred. With the medication, seventy-eight.\n\nA month isn't a whole life, I know. But Daniel Browne had been on opioids since he was fourteen. He got his first dose right in the emergency room, too, in a small town in California. More than a year later he was still working, and he was talking to his family again.\n\nSo that's the law. Start while they're still in the building.",
+  "chars": 618,
+  "seed": 4301
+ },
+ {
+  "id": "t14",
+  "sec": "3",
+  "text": "[calm, conversational] [American accent] And the point? Both sides, I guessed. Everybody knows somebody.\n\nFor rent, the list goes all the way to Auckland, in New Zealand. The city let people build more homes on most lots. So take your own rent, and add more than a quarter. That's roughly what people there would've been paying six years later under the old rules, researchers found.\n\nThe list wants to allow up to four homes on a lot. I can already hear the neighbors. One has a Democrat's sign in the yard, the other has a Republican's, and they're walking to the town meeting together to stop this. I just drew a shrug.",
+  "align": "And the point? Both sides, I guessed. Everybody knows somebody.\n\nFor rent, the list goes all the way to Auckland, in New Zealand. The city let people build more homes on most lots. So take your own rent, and add more than a quarter. That's roughly what people there would've been paying six years later under the old rules, researchers found.\n\nThe list wants to allow up to four homes on a lot. I can already hear the neighbors. One has a Democrat's sign in the yard, the other has a Republican's, and they're walking to the town meeting together to stop this. I just drew a shrug.",
+  "script": "And the point? Both sides, I guessed. Everybody knows somebody.\n\nFor rent, the list goes all the way to Auckland, in New Zealand. The city let people build more homes on most lots. So take your own rent, and add more than a quarter. That's roughly what people there would've been paying six years later under the old rules, researchers found.\n\nThe list wants to allow up to four homes on a lot. I can already hear the neighbors. One has a Democrat's sign in the yard, the other has a Republican's, and they're walking to the town meeting together to stop this. I just drew a shrug.",
+  "chars": 581,
+  "seed": 4301
+ },
+ {
+  "id": "t15",
+  "sec": "3",
+  "text": "[calm, conversational] [American accent] With hospital bills I thought, all right, finally an easy one. It wants a ceiling on what a hospital can charge. Oregon did that for the people who work for the state. It told the hospitals, we'll pay up to here, and that's it.\n\nYou'd think the hospitals would say fine, take your people somewhere else. Not one of them did. And in about two years, Oregon saved over a hundred million dollars.\n\nYou probably have a party in mind already. So did I. But now listen to a hearing in Congress. The man in charge of it is a Republican.",
+  "align": "With hospital bills I thought, all right, finally an easy one. It wants a ceiling on what a hospital can charge. Oregon did that for the people who work for the state. It told the hospitals, we'll pay up to here, and that's it.\n\nYou'd think the hospitals would say fine, take your people somewhere else. Not one of them did. And in about two years, Oregon saved over a hundred million dollars.\n\nYou probably have a party in mind already. So did I. But now listen to a hearing in Congress. The man in charge of it is a Republican.",
+  "script": "With hospital bills I thought, all right, finally an easy one. It wants a ceiling on what a hospital can charge. Oregon did that for the people who work for the state. It told the hospitals, we'll pay up to here, and that's it.\n\nYou'd think the hospitals would say fine, take your people somewhere else. Not one of them did. And in about two years, Oregon saved over a hundred million dollars.\n\nYou probably have a party in mind already. So did I. But now listen to a hearing in Congress. The man in charge of it is a Republican.",
+  "chars": 529,
+  "seed": 4301,
+  "lead": "C2"
+ },
+ {
+  "id": "C2",
+  "sec": "3",
+  "slot": true,
+  "speaker": "Jason Smith",
+  "role": "Republican, committee chairman",
+  "source": "U.S. House hearing, Apr 28, 2026",
+  "tc_note": null,
+  "lower_third": "ORIGINAL FOOTAGE · REP. JASON SMITH · U.S. HOUSE, APR 2026",
+  "lt_name": "REP. JASON SMITH",
+  "lt_sub": "ORIGINAL FOOTAGE · REPUBLICAN · U.S. HOUSE, 2026",
+  "url": "https://waysandmeans.house.gov/2026/05/01/nine-key-moments-hearing-with-health-system-ceos/",
+  "wording": "Simply put, hospitals are charging an insane amount for care.",
+  "est_dur": 4.0
+ },
+ {
+  "id": "t16",
+  "sec": "3",
+  "text": "[calm, conversational] [American accent] And this man runs one of the biggest hospital companies in the country.",
+  "align": "And this man runs one of the biggest hospital companies in the country.",
+  "script": "And this man runs one of the biggest hospital companies in the country.",
+  "chars": 71,
+  "seed": 4301,
+  "lead": "C3"
+ },
+ {
+  "id": "C3",
+  "sec": "3",
+  "slot": true,
+  "speaker": "Sam Hazen",
+  "role": "CEO, HCA Healthcare",
+  "source": "U.S. House hearing, Apr 28, 2026",
+  "tc_note": null,
+  "lower_third": "ORIGINAL FOOTAGE · SAM HAZEN · U.S. HOUSE, APR 2026",
+  "lt_name": "SAM HAZEN",
+  "lt_sub": "ORIGINAL FOOTAGE · CEO, HCA HEALTHCARE · U.S. HOUSE, 2026",
+  "url": "https://waysandmeans.house.gov/2026/05/01/nine-key-moments-hearing-with-health-system-ceos/",
+  "wording": "Health care in this country has never been better nor more advanced, but it is also too expensive for too many people.",
+  "est_dur": 9.0
+ },
+ {
+  "id": "t17",
+  "sec": "3",
+  "text": "[calm, conversational] [American accent] That's the man who sends the bill. And he's telling you it's too high.",
+  "align": "That's the man who sends the bill. And he's telling you it's too high.",
+  "script": "That's the man who sends the bill. And he's telling you it's too high.",
+  "chars": 70,
+  "seed": 4301
+ },
+ {
+  "id": "t18",
+  "sec": "4",
+  "text": "[calm, conversational] [American accent] My score was a mess by now, and there were seven laws left.\n\nOne says that citizens draw the voting maps, so politicians can't draw their own. I figured every party is for that, in the states where it's losing.\n\nAnother makes it free to get your blood pressure checked and treated. I couldn't imagine anybody fighting about blood pressure, so I gave that one to everybody.\n\nThen there's health insurance for the poorest people. That one went to the Democrats.",
+  "align": "My score was a mess by now, and there were seven laws left.\n\nOne says that citizens draw the voting maps, so politicians can't draw their own. I figured every party is for that, in the states where it's losing.\n\nAnother makes it free to get your blood pressure checked and treated. I couldn't imagine anybody fighting about blood pressure, so I gave that one to everybody.\n\nThen there's health insurance for the poorest people. That one went to the Democrats.",
+  "script": "My score was a mess by now, and there were seven laws left.\n\nOne says that citizens draw the voting maps, so politicians can't draw their own. I figured every party is for that, in the states where it's losing.\n\nAnother makes it free to get your blood pressure checked and treated. I couldn't imagine anybody fighting about blood pressure, so I gave that one to everybody.\n\nThen there's health insurance for the poorest people. That one went to the Democrats.",
+  "chars": 459,
+  "seed": 4301
+ },
+ {
+  "id": "t19",
+  "sec": "4",
+  "text": "[calm, conversational] [American accent] After that comes help with depression, from the family doctor you already have. And for kids who are far behind in math, a tutor every single day, thrilled or not.\n\nThat's ten. Nearly all of it is already running somewhere, just never in the same place. You'd have to work in Oregon, learn to read in Mississippi, and rent in New Zealand.\n\nI noticed I was getting a bit excited, which is usually a good moment to ask who's paying.",
+  "align": "After that comes help with depression, from the family doctor you already have. And for kids who are far behind in math, a tutor every single day, thrilled or not.\n\nThat's ten. Nearly all of it is already running somewhere, just never in the same place. You'd have to work in Oregon, learn to read in Mississippi, and rent in New Zealand.\n\nI noticed I was getting a bit excited, which is usually a good moment to ask who's paying.",
+  "script": "After that comes help with depression, from the family doctor you already have. And for kids who are far behind in math, a tutor every single day, thrilled or not.\n\nThat's ten. Nearly all of it is already running somewhere, just never in the same place. You'd have to work in Oregon, learn to read in Mississippi, and rent in New Zealand.\n\nI noticed I was getting a bit excited, which is usually a good moment to ask who's paying.",
+  "chars": 430,
+  "seed": 4301,
+  "midroll": true
+ },
+ {
+  "id": "t20",
+  "sec": "4",
+  "text": "[calm, conversational] [American accent] You are. Number eleven is a new tax, five percent on the things you buy, except for groceries and rent. If you don't earn much, you get up to a thousand dollars of it back. I put down a zero in every row.\n\nWell, I thought, at least that takes care of the debt. But I'd asked each machine to pick its own work apart, and Claude went straight for the money. Every year, Washington spends a lot more than it takes in. The tax has to pay for the other laws first, and what's left fills about a twentieth of that hole.",
+  "align": "You are. Number eleven is a new tax, five percent on the things you buy, except for groceries and rent. If you don't earn much, you get up to a thousand dollars of it back. I put down a zero in every row.\n\nWell, I thought, at least that takes care of the debt. But I'd asked each machine to pick its own work apart, and Claude went straight for the money. Every year, Washington spends a lot more than it takes in. The tax has to pay for the other laws first, and what's left fills about a twentieth of that hole.",
+  "script": "You are. Number eleven is a new tax, five percent on the things you buy, except for groceries and rent. If you don't earn much, you get up to a thousand dollars of it back. I put down a zero in every row.\n\nWell, I thought, at least that takes care of the debt. But I'd asked each machine to pick its own work apart, and Claude went straight for the money. Every year, Washington spends a lot more than it takes in. The tax has to pay for the other laws first, and what's left fills about a twentieth of that hole.",
+  "chars": 513,
+  "seed": 4301
+ },
+ {
+  "id": "t21",
+  "sec": "4",
+  "text": "[calm, conversational] [American accent] So the last law, number twelve, puts a limit on how much Washington can borrow. And that means cuts, or even more taxes.\n\nAll the numbers the machines came up with are estimates. But this is Claude's estimate of Claude's own idea, and it's terrible. And then comes one more line. \"Point twelve will hurt.\"\n\nI'd like to see that on a campaign poster.\n\nBut the machines had written three parties, and I only needed one. So I let them vote on it. Astra voted for Claude's. Claude voted for Gemini's. And Gemini wrote a really thoughtful comparison, and didn't pick.\n\nI'd built myself a swing voter, and it stayed home.",
+  "align": "So the last law, number twelve, puts a limit on how much Washington can borrow. And that means cuts, or even more taxes.\n\nAll the numbers the machines came up with are estimates. But this is Claude's estimate of Claude's own idea, and it's terrible. And then comes one more line. \"Point twelve will hurt.\"\n\nI'd like to see that on a campaign poster.\n\nBut the machines had written three parties, and I only needed one. So I let them vote on it. Astra voted for Claude's. Claude voted for Gemini's. And Gemini wrote a really thoughtful comparison, and didn't pick.\n\nI'd built myself a swing voter, and it stayed home.",
+  "script": "So the last law, number twelve, puts a limit on how much Washington can borrow. And that means cuts, or even more taxes.\n\nAll the numbers the machines came up with are estimates. But this is Claude's estimate of Claude's own idea, and it's terrible. And then comes one more line. \"Point 12 will hurt.\"\n\nI'd like to see that on a campaign poster.\n\nBut the machines had written three parties, and I only needed one. So I let them vote on it. Astra voted for Claude's. Claude voted for Gemini's. And Gemini wrote a really thoughtful comparison, and didn't pick.\n\nI'd built myself a swing voter, and it stayed home.",
+  "chars": 611,
+  "seed": 4301
+ },
+ {
+  "id": "t22",
+  "sec": "4",
+  "text": "[calm, conversational] [American accent] So I broke the tie with Astra's vote. It hadn't written either of the two, and I liked its reason. That awful bit about the money? \"That admission earns my trust.\"\n\nSo Claude's list it is. It's called the Proof Party, I guess because it only takes ideas that have already worked for somebody. And on the poster, it says: \"Check us on every one.\"",
+  "align": "So I broke the tie with Astra's vote. It hadn't written either of the two, and I liked its reason. That awful bit about the money? \"That admission earns my trust.\"\n\nSo Claude's list it is. It's called the Proof Party, I guess because it only takes ideas that have already worked for somebody. And on the poster, it says: \"Check us on every one.\"",
+  "script": "So I broke the tie with Astra's vote. It hadn't written either of the two, and I liked its reason. That awful bit about the money? \"That admission earns my trust.\"\n\nSo Claude's list it is. It's called the Proof Party, I guess because it only takes ideas that have already worked for somebody. And on the poster, it says: \"Check us on every one.\"",
+  "chars": 345,
+  "seed": 4301
+ },
+ {
+  "id": "t23",
+  "sec": "5",
+  "text": "[calm, conversational] [American accent] I'm stealing that line for this channel. If superintelligence is coming, it should work for all of us, no matter who you vote for. And you shouldn't have to take my word for it. Want to keep an eye on me? Subscribe.",
+  "align": "I'm stealing that line for this channel. If superintelligence is coming, it should work for all of us, no matter who you vote for. And you shouldn't have to take my word for it. Want to keep an eye on me? Subscribe.",
+  "script": "I'm stealing that line for this channel. If superintelligence is coming, it should work for all of us, no matter who you vote for. And you shouldn't have to take my word for it. Want to keep an eye on me? Subscribe.",
+  "chars": 215,
+  "seed": 4301,
+  "cta": true
+ },
+ {
+  "id": "t24",
+  "sec": "5",
+  "text": "[calm, conversational] [American accent] Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "align": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "script": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 114,
+  "seed": 4301,
+  "course": true
+ },
+ {
+  "id": "t25",
+  "sec": "5",
+  "text": "[calm, conversational] [American accent] But there was still nothing on the list about guns, immigration or abortion. So I went back and asked.\n\nWith guns, Claude and Astra landed in almost the same spot. You can own one, and you have to lock it away from children. For some gun owners, I know, that second half is exactly the fight.\n\nOn immigration, both would enforce the rules. But then there are people who came illegally, a long time ago. Astra's party lets them become citizens, if they qualify. Claude's doesn't promise that.",
+  "align": "But there was still nothing on the list about guns, immigration or abortion. So I went back and asked.\n\nWith guns, Claude and Astra landed in almost the same spot. You can own one, and you have to lock it away from children. For some gun owners, I know, that second half is exactly the fight.\n\nOn immigration, both would enforce the rules. But then there are people who came illegally, a long time ago. Astra's party lets them become citizens, if they qualify. Claude's doesn't promise that.",
+  "script": "But there was still nothing on the list about guns, immigration or abortion. So I went back and asked.\n\nWith guns, Claude and Astra landed in almost the same spot. You can own one, and you have to lock it away from children. For some gun owners, I know, that second half is exactly the fight.\n\nOn immigration, both would enforce the rules. But then there are people who came illegally, a long time ago. Astra's party lets them become citizens, if they qualify. Claude's doesn't promise that.",
+  "chars": 491,
+  "seed": 4301
+ },
+ {
+  "id": "t26",
+  "sec": "5",
+  "text": "[calm, conversational] [American accent] And with abortion, they came apart completely. Astra's party protects access until about the point where a baby could survive outside the womb. Claude's doesn't take a position, but its candidates have to tell you theirs before the election. If this is the issue you vote on, I'm guessing at least one of those isn't good enough for you.",
+  "align": "And with abortion, they came apart completely. Astra's party protects access until about the point where a baby could survive outside the womb. Claude's doesn't take a position, but its candidates have to tell you theirs before the election. If this is the issue you vote on, I'm guessing at least one of those isn't good enough for you.",
+  "script": "And with abortion, they came apart completely. Astra's party protects access until about the point where a baby could survive outside the womb. Claude's doesn't take a position, but its candidates have to tell you theirs before the election. If this is the issue you vote on, I'm guessing at least one of those isn't good enough for you.",
+  "chars": 337,
+  "seed": 4301
+ },
+ {
+  "id": "t27",
+  "sec": "5",
+  "text": "[calm, conversational] [American accent] With rents or reading, you can go and look what helped. But when a life begins, or who belongs here, that's about what's sacred to you. You can stack studies up to the ceiling, and the question will still be sitting there. I'd be pretty uneasy if a machine tried to answer it for you.\n\nMaybe you've been wondering for a while if these machines don't have a side themselves.",
+  "align": "With rents or reading, you can go and look what helped. But when a life begins, or who belongs here, that's about what's sacred to you. You can stack studies up to the ceiling, and the question will still be sitting there. I'd be pretty uneasy if a machine tried to answer it for you.\n\nMaybe you've been wondering for a while if these machines don't have a side themselves.",
+  "script": "With rents or reading, you can go and look what helped. But when a life begins, or who belongs here, that's about what's sacred to you. You can stack studies up to the ceiling, and the question will still be sitting there. I'd be pretty uneasy if a machine tried to answer it for you.\n\nMaybe you've been wondering for a while if these machines don't have a side themselves.",
+  "chars": 373,
+  "seed": 4301,
+  "midroll": true
+ },
+ {
+  "id": "t28",
+  "sec": "6",
+  "text": "[calm, conversational] [American accent] That's been studied. Researchers showed Republicans and Democrats how systems like these answer questions. On more than half of them, both sides said the answers mostly leaned left. Which is at least something they agreed on.\n\nSo I had them look for a tilt in the party they'd voted for. Astra went through Claude's list and found some both ways. A price ceiling is more of a left idea, it said, and a sales tax is more of a right one. It counted three that might lean left, and two that might lean right. Claude did the same with the one it had picked, and admitted, \"I count more on the left.\"",
+  "align": "That's been studied. Researchers showed Republicans and Democrats how systems like these answer questions. On more than half of them, both sides said the answers mostly leaned left. Which is at least something they agreed on.\n\nSo I had them look for a tilt in the party they'd voted for. Astra went through Claude's list and found some both ways. A price ceiling is more of a left idea, it said, and a sales tax is more of a right one. It counted three that might lean left, and two that might lean right. Claude did the same with the one it had picked, and admitted, \"I count more on the left.\"",
+  "script": "That's been studied. Researchers showed Republicans and Democrats how systems like these answer questions. On more than half of them, both sides said the answers mostly leaned left. Which is at least something they agreed on.\n\nSo I had them look for a tilt in the party they'd voted for. Astra went through Claude's list and found some both ways. A price ceiling is more of a left idea, it said, and a sales tax is more of a right one. It counted three that might lean left, and two that might lean right. Claude did the same with the one it had picked, and admitted, \"I count more on the left.\"",
+  "chars": 595,
+  "seed": 4301
+ },
+ {
+  "id": "t29",
+  "sec": "6",
+  "text": "[calm, conversational] [American accent] Only after that did I tell them about the real parties. Claude and Astra went through all twelve laws, with the same rule for everybody. If the party stands behind it, that's a point. If it goes part of the way, that's half.\n\nGemini gave no points to anybody, which I suppose is also a way of being fair.\n\nAll right. Get your own card ready, even if it's only a guess. Twelve points would be the perfect party. Whose is it?",
+  "align": "Only after that did I tell them about the real parties. Claude and Astra went through all twelve laws, with the same rule for everybody. If the party stands behind it, that's a point. If it goes part of the way, that's half.\n\nGemini gave no points to anybody, which I suppose is also a way of being fair.\n\nAll right. Get your own card ready, even if it's only a guess. Twelve points would be the perfect party. Whose is it?",
+  "script": "Only after that did I tell them about the real parties. Claude and Astra went through all twelve laws, with the same rule for everybody. If the party stands behind it, that's a point. If it goes part of the way, that's half.\n\nGemini gave no points to anybody, which I suppose is also a way of being fair.\n\nAll right. Get your own card ready, even if it's only a guess. Twelve points would be the perfect party. Whose is it?",
+  "chars": 423,
+  "seed": 4301,
+  "solution": true
+ },
+ {
+  "id": "t30",
+  "sec": "6",
+  "text": "[calm, conversational] [American accent] Let me go from the bottom up. There's a small party called Forward, which set out to be the reasonable middle. It gets one point. It does leave a lot up to its candidates. But if you were sure the perfect party sits right in the middle, well, it doesn't seem to.\n\nThe Libertarians get two. And one of those is a point nobody else got in full, the limit on borrowing.\n\nThe Republicans get a bit under three. These are laws for Washington, and many Republicans would rather leave that to the states. There's no full point, it's nearly all half points. But hang on to those halves, they're going to matter in a minute.",
+  "align": "Let me go from the bottom up. There's a small party called Forward, which set out to be the reasonable middle. It gets one point. It does leave a lot up to its candidates. But if you were sure the perfect party sits right in the middle, well, it doesn't seem to.\n\nThe Libertarians get two. And one of those is a point nobody else got in full, the limit on borrowing.\n\nThe Republicans get a bit under three. These are laws for Washington, and many Republicans would rather leave that to the states. There's no full point, it's nearly all half points. But hang on to those halves, they're going to matter in a minute.",
+  "script": "Let me go from the bottom up. There's a small party called Forward, which set out to be the reasonable middle. It gets one point. It does leave a lot up to its candidates. But if you were sure the perfect party sits right in the middle, well, it doesn't seem to.\n\nThe Libertarians get two. And one of those is a point nobody else got in full, the limit on borrowing.\n\nThe Republicans get a bit under three. These are laws for Washington, and many Republicans would rather leave that to the states. There's no full point, it's nearly all half points. But hang on to those halves, they're going to matter in a minute.",
+  "chars": 615,
+  "seed": 4301
+ },
+ {
+  "id": "t31",
+  "sec": "6",
+  "text": "[calm, conversational] [American accent] The Greens, four and a half.\n\nAnd on top, the Democrats. With a bit over six. They have the full point on voting maps, on hospital prices, and on insuring the poorest.\n\nOkay. If you're cheering right now, or yelling at the screen, give me a second.",
+  "align": "The Greens, four and a half.\n\nAnd on top, the Democrats. With a bit over six. They have the full point on voting maps, on hospital prices, and on insuring the poorest.\n\nOkay. If you're cheering right now, or yelling at the screen, give me a second.",
+  "script": "The Greens, four and a half.\n\nAnd on top, the Democrats. With a bit over six. They have the full point on voting maps, on hospital prices, and on insuring the poorest.\n\nOkay. If you're cheering right now, or yelling at the screen, give me a second.",
+  "chars": 248,
+  "seed": 4301
+ },
+ {
+  "id": "t32",
+  "sec": "6",
+  "text": "[calm, conversational] [American accent] The Democrats came first, and that stands. But this list was written and scored by the kind of machines that people from both parties find a bit left-leaning. So part of that lead may just be the machines. And five of the twelve laws are about health, so that counts for a lot. On health, I also had a newer, more detailed paper from the Democrats than from the Republicans.\n\nAnd if you'd rather have your own state decide, you've got a point. Mississippi didn't wait for Washington to teach its kids to read.",
+  "align": "The Democrats came first, and that stands. But this list was written and scored by the kind of machines that people from both parties find a bit left-leaning. So part of that lead may just be the machines. And five of the twelve laws are about health, so that counts for a lot. On health, I also had a newer, more detailed paper from the Democrats than from the Republicans.\n\nAnd if you'd rather have your own state decide, you've got a point. Mississippi didn't wait for Washington to teach its kids to read.",
+  "script": "The Democrats came first, and that stands. But this list was written and scored by the kind of machines that people from both parties find a bit left-leaning. So part of that lead may just be the machines. And five of the twelve laws are about health, so that counts for a lot. On health, I also had a newer, more detailed paper from the Democrats than from the Republicans.\n\nAnd if you'd rather have your own state decide, you've got a point. Mississippi didn't wait for Washington to teach its kids to read.",
+  "chars": 509,
+  "seed": 4301
+ },
+ {
+  "id": "t33",
+  "sec": "6",
+  "text": "[calm, conversational] [American accent] But look at first place again. The party that comes closest is still missing almost half of it. So whose is the perfect party? Nobody's, really. You can't vote for it anywhere.\n\nAnd do you remember what you put down for the shutdowns? The old budget just keeps running. I'd given that one to both sides. Not one of these parties, as a party, is asking for it.\n\nThe only other law like that is the tax. Fine, I saw that coming. But this one?",
+  "align": "But look at first place again. The party that comes closest is still missing almost half of it. So whose is the perfect party? Nobody's, really. You can't vote for it anywhere.\n\nAnd do you remember what you put down for the shutdowns? The old budget just keeps running. I'd given that one to both sides. Not one of these parties, as a party, is asking for it.\n\nThe only other law like that is the tax. Fine, I saw that coming. But this one?",
+  "script": "But look at first place again. The party that comes closest is still missing almost half of it. So whose is the perfect party? Nobody's, really. You can't vote for it anywhere.\n\nAnd do you remember what you put down for the shutdowns? The old budget just keeps running. I'd given that one to both sides. Not one of these parties, as a party, is asking for it.\n\nThe only other law like that is the tax. Fine, I saw that coming. But this one?",
+  "chars": 440,
+  "seed": 4301,
+  "midroll": true
+ },
+ {
+  "id": "t34",
+  "sec": "7",
+  "text": "[calm, conversational] [American accent] My best guess is that a shutdown is also a threat, and in a negotiation a threat is worth something. This year one side needs it, and next year it might be the other. So nobody wants to give it away. And the person who pays for it is sitting in a plasma center with a needle in her arm.\n\nAnd then I went back to those half points the Republicans got. On five of the twelve laws, the Democrats have exactly the same score, half a point. Addiction, building homes, even the limit on borrowing. Reading, the one with my question mark. And yes, blood pressure. They're both already halfway there.",
+  "align": "My best guess is that a shutdown is also a threat, and in a negotiation a threat is worth something. This year one side needs it, and next year it might be the other. So nobody wants to give it away. And the person who pays for it is sitting in a plasma center with a needle in her arm.\n\nAnd then I went back to those half points the Republicans got. On five of the twelve laws, the Democrats have exactly the same score, half a point. Addiction, building homes, even the limit on borrowing. Reading, the one with my question mark. And yes, blood pressure. They're both already halfway there.",
+  "script": "My best guess is that a shutdown is also a threat, and in a negotiation a threat is worth something. This year one side needs it, and next year it might be the other. So nobody wants to give it away. And the person who pays for it is sitting in a plasma center with a needle in her arm.\n\nAnd then I went back to those half points the Republicans got. On five of the twelve laws, the Democrats have exactly the same score, half a point. Addiction, building homes, even the limit on borrowing. Reading, the one with my question mark. And yes, blood pressure. They're both already halfway there.",
+  "chars": 592,
+  "seed": 4301
+ },
+ {
+  "id": "t35",
+  "sec": "7",
+  "text": "[calm, conversational] [American accent] Take building homes. Tim Scott, a Republican, and Elizabeth Warren, a Democrat, helped work out a housing law together. It does less than the list asks for. But it went through the Senate, eighty-five to five. Did you hear about it? I hadn't.\n\nThen I looked at the voters. Take the ceiling on hospital prices, where the parties are further apart. There's a poll from twenty twenty-three. Of the people who'd voted for Biden, seventy-six in a hundred wanted it. With Trump voters, it was seventy. If I'd covered up the names, could you have told me which was which?",
+  "align": "Take building homes. Tim Scott, a Republican, and Elizabeth Warren, a Democrat, helped work out a housing law together. It does less than the list asks for. But it went through the Senate, eighty-five to five. Did you hear about it? I hadn't.\n\nThen I looked at the voters. Take the ceiling on hospital prices, where the parties are further apart. There's a poll from twenty twenty-three. Of the people who'd voted for Biden, seventy-six in a hundred wanted it. With Trump voters, it was seventy. If I'd covered up the names, could you have told me which was which?",
+  "script": "Take building homes. Tim Scott, a Republican, and Elizabeth Warren, a Democrat, helped work out a housing law together. It does less than the list asks for. But it went through the Senate, eighty-five to five. Did you hear about it? I hadn't.\n\nThen I looked at the voters. Take the ceiling on hospital prices, where the parties are further apart. There's a poll from twenty twenty-three. Of the people who'd voted for Biden, seventy-six in a hundred wanted it. With Trump voters, it was seventy. If I'd covered up the names, could you have told me which was which?",
+  "chars": 564,
+  "seed": 4301
+ },
+ {
+  "id": "t36",
+  "sec": "7",
+  "text": "[calm, conversational] [American accent] I'd always thought nothing gets fixed because Americans want opposite things. And on some questions they do. But on a lot of this, they're standing pretty close together. The parties are further apart than the people who vote for them.\n\nYou don't notice, because agreeing doesn't make any noise. Nobody has ever interrupted a football game to announce that eighty-five senators got along.\n\nBut if so many people want the same things, why is there no party for it?",
+  "align": "I'd always thought nothing gets fixed because Americans want opposite things. And on some questions they do. But on a lot of this, they're standing pretty close together. The parties are further apart than the people who vote for them.\n\nYou don't notice, because agreeing doesn't make any noise. Nobody has ever interrupted a football game to announce that eighty-five senators got along.\n\nBut if so many people want the same things, why is there no party for it?",
+  "script": "I'd always thought nothing gets fixed because Americans want opposite things. And on some questions they do. But on a lot of this, they're standing pretty close together. The parties are further apart than the people who vote for them.\n\nYou don't notice, because agreeing doesn't make any noise. Nobody has ever interrupted a football game to announce that eighty-five senators got along.\n\nBut if so many people want the same things, why is there no party for it?",
+  "chars": 463,
+  "seed": 4301
+ },
+ {
+  "id": "t37",
+  "sec": "7",
+  "text": "[calm, conversational] [American accent] Well, say there is. Next election, the Proof Party is on your form. You like it, you've got the pen in your hand. And then you think, hang on. Nobody else is going to do this.\n\nIn almost every race, only first place counts. So if you pick the one you love, you might be helping the one you can't stand. And in the next booth there's somebody who likes it just as much, and they're not picking it either, because of you.\n\nMore than half of Americans say they worry a lot about wasting their vote like that. And with these rules, they're right to.",
+  "align": "Well, say there is. Next election, the Proof Party is on your form. You like it, you've got the pen in your hand. And then you think, hang on. Nobody else is going to do this.\n\nIn almost every race, only first place counts. So if you pick the one you love, you might be helping the one you can't stand. And in the next booth there's somebody who likes it just as much, and they're not picking it either, because of you.\n\nMore than half of Americans say they worry a lot about wasting their vote like that. And with these rules, they're right to.",
+  "script": "Well, say there is. Next election, the Proof Party is on your form. You like it, you've got the pen in your hand. And then you think, hang on. Nobody else is going to do this.\n\nIn almost every race, only first place counts. So if you pick the one you love, you might be helping the one you can't stand. And in the next booth there's somebody who likes it just as much, and they're not picking it either, because of you.\n\nMore than half of Americans say they worry a lot about wasting their vote like that. And with these rules, they're right to.",
+  "chars": 545,
+  "seed": 4301
+ },
+ {
+  "id": "t38",
+  "sec": "7",
+  "text": "[calm, conversational] [American accent] So, congratulations to me. I'd built a party that hardly anybody would dare to vote for.",
+  "align": "So, congratulations to me. I'd built a party that hardly anybody would dare to vote for.",
+  "script": "So, congratulations to me. I'd built a party that hardly anybody would dare to vote for.",
+  "chars": 88,
+  "seed": 4301,
+  "midroll": true
+ },
+ {
+  "id": "t39",
+  "sec": "8",
+  "text": "[calm, conversational] [American accent] But I'd kept coming across people who had already gotten one of these laws passed. Just the one, and without any new party.\n\nMichigan, two days after the election of twenty sixteen. Katie Fahey is twenty-seven, and she works for a recycling association. What bothers her is the voting maps. The politicians in power get to draw the lines, so they can pretty much pick who gets to vote for them.\n\nSo she goes on Facebook and writes this. \"I'd like to take on gerrymandering in Michigan. If you're interested in doing this as well, please let me know.\" And then a smiley.",
+  "align": "But I'd kept coming across people who had already gotten one of these laws passed. Just the one, and without any new party.\n\nMichigan, two days after the election of twenty sixteen. Katie Fahey is twenty-seven, and she works for a recycling association. What bothers her is the voting maps. The politicians in power get to draw the lines, so they can pretty much pick who gets to vote for them.\n\nSo she goes on Facebook and writes this. \"I'd like to take on gerrymandering in Michigan. If you're interested in doing this as well, please let me know.\" And then a smiley.",
+  "script": "But I'd kept coming across people who had already gotten one of these laws passed. Just the one, and without any new party.\n\nMichigan, two days after the election of twenty sixteen. Katie Fahey is twenty-seven, and she works for a recycling association. What bothers her is the voting maps. The politicians in power get to draw the lines, so they can pretty much pick who gets to vote for them.\n\nSo she goes on Facebook and writes this. \"I'd like to take on gerrymandering in Michigan. If you're interested in doing this as well, please let me know.\" And then a smiley.",
+  "chars": 569,
+  "seed": 4301
+ },
+ {
+  "id": "t40",
+  "sec": "8",
+  "text": "[calm, conversational] [American accent] That's how you'd look for someone to split the gas to a concert.\n\nBut people did let her know. They collected more than four hundred thousand signatures. And two years after that smiley, the whole state got to vote on it. Sixty-one percent said yes. Now it's a group of citizens who draw the maps, even if a court once sent some of them back.",
+  "align": "That's how you'd look for someone to split the gas to a concert.\n\nBut people did let her know. They collected more than four hundred thousand signatures. And two years after that smiley, the whole state got to vote on it. Sixty-one percent said yes. Now it's a group of citizens who draw the maps, even if a court once sent some of them back.",
+  "script": "That's how you'd look for someone to split the gas to a concert.\n\nBut people did let her know. They collected more than four hundred thousand signatures. And two years after that smiley, the whole state got to vote on it. Sixty-one percent said yes. Now it's a group of citizens who draw the maps, even if a court once sent some of them back.",
+  "chars": 342,
+  "seed": 4301
+ },
+ {
+  "id": "t41",
+  "sec": "8",
+  "text": "[calm, conversational] [American accent] That same year, in Idaho, some volunteers are driving around in a green camper van. They want health insurance for the poorest people in the state. Now, Idaho has picked the Republican for president every single time this century. And this is an idea most people would file under Democrats. Idaho votes, and it's sixty-one percent again. And the state's lawmakers later added a work requirement.",
+  "align": "That same year, in Idaho, some volunteers are driving around in a green camper van. They want health insurance for the poorest people in the state. Now, Idaho has picked the Republican for president every single time this century. And this is an idea most people would file under Democrats. Idaho votes, and it's sixty-one percent again. And the state's lawmakers later added a work requirement.",
+  "script": "That same year, in Idaho, some volunteers are driving around in a green camper van. They want health insurance for the poorest people in the state. Now, Idaho has picked the Republican for president every single time this century. And this is an idea most people would file under Democrats. Idaho votes, and it's sixty-one percent again. And the state's lawmakers later added a work requirement.",
+  "chars": 395,
+  "seed": 4301
+ },
+ {
+  "id": "t42",
+  "sec": "8",
+  "text": "[calm, conversational] [American accent] And then Montana, twenty twenty-three. The governor is a Republican, and so is most of the legislature. Homes have gotten too expensive, so he gets people into one room who don't normally talk. \"We had Realtors on the same side as the environmental groups,\" one Republican senator said. In all but the smallest towns, they make it legal to build a home for two families where only a single house had been allowed. It passes, with votes from both parties.",
+  "align": "And then Montana, twenty twenty-three. The governor is a Republican, and so is most of the legislature. Homes have gotten too expensive, so he gets people into one room who don't normally talk. \"We had Realtors on the same side as the environmental groups,\" one Republican senator said. In all but the smallest towns, they make it legal to build a home for two families where only a single house had been allowed. It passes, with votes from both parties.",
+  "script": "And then Montana, twenty twenty-three. The governor is a Republican, and so is most of the legislature. Homes have gotten too expensive, so he gets people into one room who don't normally talk. \"We had Realtors on the same side as the environmental groups,\" one Republican senator said. In all but the smallest towns, they make it legal to build a home for two families where only a single house had been allowed. It passes, with votes from both parties.",
+  "chars": 454,
+  "seed": 4301
+ },
+ {
+  "id": "t43",
+  "sec": "8",
+  "text": "[calm, conversational] [American accent] It's two homes on a lot, not four, and it's too early to know what that does to the rents. But that's three ideas from my list, and they're the law now. And nobody had to switch parties for it.",
+  "align": "It's two homes on a lot, not four, and it's too early to know what that does to the rents. But that's three ideas from my list, and they're the law now. And nobody had to switch parties for it.",
+  "script": "It's two homes on a lot, not four, and it's too early to know what that does to the rents. But that's three ideas from my list, and they're the law now. And nobody had to switch parties for it.",
+  "chars": 193,
+  "seed": 4301
+ },
+ {
+  "id": "t44",
+  "sec": "S",
+  "text": "[calm, conversational] [American accent] Astra had a better word for my party. It called it \"a measuring instrument rather than a political party.\"\n\nAnd Claude had some advice in there for you. \"Pick one point, not twelve.\"\n\nSo pick the one that's closest to your own life. Maybe it's your rent. Or maybe it's one of those four people you like, the one who keeps putting off the doctor.\n\nNot every state lets you put a law on the ballot, but in every state, somebody is going to ask for your vote. And when they do, whatever party they're from, you send one question back. Will you vote for this? And under it, two little boxes, yes and no.",
+  "align": "Astra had a better word for my party. It called it \"a measuring instrument rather than a political party.\"\n\nAnd Claude had some advice in there for you. \"Pick one point, not twelve.\"\n\nSo pick the one that's closest to your own life. Maybe it's your rent. Or maybe it's one of those four people you like, the one who keeps putting off the doctor.\n\nNot every state lets you put a law on the ballot, but in every state, somebody is going to ask for your vote. And when they do, whatever party they're from, you send one question back. Will you vote for this? And under it, two little boxes, yes and no.",
+  "script": "Astra had a better word for my party. It called it \"a measuring instrument rather than a political party.\"\n\nAnd Claude had some advice in there for you. \"Pick one point, not twelve.\"\n\nSo pick the one that's closest to your own life. Maybe it's your rent. Or maybe it's one of those four people you like, the one who keeps putting off the doctor.\n\nNot every state lets you put a law on the ballot, but in every state, somebody is going to ask for your vote. And when they do, whatever party they're from, you send one question back. Will you vote for this? And under it, two little boxes, yes and no.",
+  "chars": 599,
+  "seed": 4301
+ },
+ {
+  "id": "t45",
+  "sec": "S",
+  "text": "[calm, conversational] [American accent] If it's a yes, check on them a year later. Artificial intelligence can go through all their votes for you now, as long as you make it show you the page.\n\nIf they give you a Gemini, put them down as a no.",
+  "align": "If it's a yes, check on them a year later. Artificial intelligence can go through all their votes for you now, as long as you make it show you the page.\n\nIf they give you a Gemini, put them down as a no.",
+  "script": "If it's a yes, check on them a year later. Artificial intelligence can go through all their votes for you now, as long as you make it show you the page.\n\nIf they give you a Gemini, put them down as a no.",
+  "chars": 203,
+  "seed": 4301
+ },
+ {
+  "id": "t46",
+  "sec": "S",
+  "text": "[calm, conversational] [American accent] And since we're handing out questions, I have one for you. Should superintelligence be good for everybody, or only for whoever wins? This channel is here for everybody. If that's your answer, too, subscribe.",
+  "align": "And since we're handing out questions, I have one for you. Should superintelligence be good for everybody, or only for whoever wins? This channel is here for everybody. If that's your answer, too, subscribe.",
+  "script": "And since we're handing out questions, I have one for you. Should superintelligence be good for everybody, or only for whoever wins? This channel is here for everybody. If that's your answer, too, subscribe.",
+  "chars": 207,
+  "seed": 4301,
+  "cta": true
+ },
+ {
+  "id": "t47",
+  "sec": "S",
+  "text": "[calm, conversational] [American accent] Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "align": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "script": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 114,
+  "seed": 4301,
+  "course": true
+ },
+ {
+  "id": "t48",
+  "sec": "S",
+  "text": "[calm, conversational] [American accent] At the next election, you'll be standing there again, with a form you didn't write, looking for the name you mind the least. The Proof Party won't be on it. But this time, one of those names got a form from you first. It had one question on it, and two little boxes.\n\nEvery election, you fill out their form. This time, they fill out yours.",
+  "align": "At the next election, you'll be standing there again, with a form you didn't write, looking for the name you mind the least. The Proof Party won't be on it. But this time, one of those names got a form from you first. It had one question on it, and two little boxes.\n\nEvery election, you fill out their form. This time, they fill out yours.",
+  "script": "At the next election, you'll be standing there again, with a form you didn't write, looking for the name you mind the least. The Proof Party won't be on it. But this time, one of those names got a form from you first. It had one question on it, and two little boxes.\n\nEvery election, you fill out their form. This time, they fill out yours.",
+  "chars": 340,
+  "seed": 4301
+ }
+]

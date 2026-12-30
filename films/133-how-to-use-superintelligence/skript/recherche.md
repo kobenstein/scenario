@@ -1,14 +1,14 @@
-# #133 How to Use Superintelligence (Arbeitstitel): Vorbereitung, 30.12.2026
+# #133 How to Use Superintelligence : Vorbereitung, 30.12.2026
 
 Auftrag Jakob (30.12.): Film darüber, wie man Superintelligenz bedient, mit welchem Mindset, vor allem „ambitious“. Anlass: Gespräch Nate Herk mit Felix Rieseberg (Anthropic), https://youtu.be/WAgDpy3XecM, 37:37, 26.12.2026. Grundlage ist sein Artikel vom 13.10.2026: https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/
 
-**Stand: wartet auf Jakobs Wahl von Titel und Leitgedanken.** Kein Skript, kein Bau.
+**Stand: Titel „How to Use Superintelligence“ und Leitgedanke „Sag, was du wirklich willst“ von Jakob gewählt (Karte, 30.12.).** Skript beginnt, sobald #120 und #131 eingeplant sind.
 
-## Leitgedanke (Empfehlung A)
-- **A:** Die Antwort wird nur so groß wie dein Wunsch. Der Engpass wandert vom Können zum Wollen. Kernsatz-Vorschlag: „It will only ever be as ambitious as you are.“
-- B: Sag, was du wirklich willst (der falsch formulierte Wunsch).
-- C: Du traust dich nicht, weil es noch keiner getan hat (als Szene in A besser).
-- Bessere Welt: Wenn viele Menschen Größeres verlangen als einen schnelleren Arbeitstag, wird aus der Technik Fortschritt für alle.
+## Leitgedanke (gewählt)
+Sag, was du wirklich willst. Superintelligenz ist wie ein erfüllter Wunsch, gefährlich ist der falsch formulierte. Kernsatz-Vorschlag: „It will give you what you ask for. So what do you really want?“
+- Groß denken bleibt drin: Das Ziel hinter dem Ziel ist fast immer der größere Wunsch.
+- Bessere Welt: Wenn wir gemeinsam sagen können, was wir wirklich wollen, wird aus der Technik Fortschritt für alle.
+- Nicht gewählt: „Die Antwort wird nur so groß wie dein Wunsch“; „Du traust dich nicht, weil es noch keiner getan hat“ (als Szene brauchbar).
 
 ## Gespräch (automatische Auswertung des ganzen Videos, Zitate und Zeitmarken noch am Video prüfen)
 - 2:12 Es fehlt selten am Modell, meist am Menschen.
@@ -27,13 +27,13 @@ Auftrag Jakob (30.12.): Film darüber, wie man Superintelligenz bedient, mit wel
 5. Schluss: Was würden wir gemeinsam verlangen?
 6. Riesebergs Firma verdient an größeren Wünschen (REGELN §1.9a).
 
-## Aufbau-Skizze (kein Gerüst): eine Bitte, die immer größer wird
-Motor: Höhenanzeige. Bitte: Heizkostenrechnung der Mutter. (1) Einspruch schreiben. (2) Nie wieder Angst vor der Rechnung. (3) Für die ganze Straße, fast umsonst; Zahlen perfekt und falsch, wer prüft? (4) ab ~60 % Lösung: richtig bestellen, dann die gemeinsame Frage. Echter Versuch mit EINER KI (kein weiterer Drei-KI-Film). Länge etwa 16 bis 18 Min.
+## Aufbau-Skizze (kein Gerüst): ein Wunsch, viermal ausgesprochen
+Bitte: Heizkostenrechnung der Mutter. (1) Aufgabe: Einspruch schreiben. (2) Wörtlich genommen: „so klein wie möglich“, Wohnung kalt (Gedankenexperiment, Wendung; dazu Studie 2611.30185). (3) Ziel hinter dem Ziel: warm und nie wieder Angst; Riesebergs Absturz-Geschichte. (4) ab ~60 % Lösung: richtig bestellen, dann: Was wollen wir gemeinsam wirklich? Echter Versuch mit EINER KI (kein weiterer Drei-KI-Film). Länge etwa 16 bis 18 Min.
 
 ## Titel
-- **You're Asking AI for Too Little** (31, Empfehlung), Bildtext ASK FOR THE IMPOSSIBLE
+- **How to Use Superintelligence** (28, gewählt von Jakob 30.12.; Anleitungs-Titel laut §8.9 schwach, Bild und Hook müssen Geschichte zeigen), Bildtext-Vorschlag WHAT DO YOU WANT?
+- You're Asking AI for Too Little (31, war Empfehlung)
 - You're Thinking Too Small for Superintelligence (47, nah an #75)
-- How to Use Superintelligence (Arbeitstitel; Anleitungs-Titel laut §8.9 schwach)
 
 Treffer-Tor etwa 6,2: Einsatz 7, Datum 4, Treffernähe 3, Nachfrage 9, Suche 5 (geschätzt, vidIQ ohne Guthaben), Haltung 10.
 
