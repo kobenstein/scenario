@@ -92,3 +92,100 @@ Four tests: how many households a problem hits, how many decades it will last, h
 * Pew Research Center (May 2025): [Americans’ Declining Trust in Each Other and Reasons Behind It](https://www.pewresearch.org/2025/05/08/americans-trust-in-one-another/)
 * Pew Research Center (December 2025): [Public Trust in Government: 1958–2025](https://www.pewresearch.org/politics/2025/12/04/public-trust-in-government-1958-2025/)
 * Stanford Digital Economy Lab (August 2026): [Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence](https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf)
+
+## Runde 2 neu: Das eigene Wahlprogramm
+
+Neues Gespräch. Als Datei nur die eigene Diagnose von oben, ohne Linkadressen.
+
+### Frage
+> Today is December 30, 2026. You were asked for the biggest problems of the United States, the ones already here and the ones that will arrive in the future. The file holds your answer. Now write the election program of a new political party for the United States. Begin with one sentence: what does this party want to achieve? Then write the program. Start from the problems, not from any existing party. What counts is whether an idea works. Set your own priorities and decide for yourself how many points the program needs. Every point must be a concrete law or decision, so that anyone could check later whether a politician voted for it or against it. For each point: what exactly changes, in one or two sentences a fourteen-year-old understands, which problem it solves, the best evidence that it works (a real place and the measured effect, or say openly that nobody has tried it yet), and who will not like it. You may search the web, at most eight searches. After the points: what it costs in total and where the money comes from, which of your own problems the program does not solve, the one point you would start with on the first day, and the one point you are least sure about. Give the party a name and one sentence for its poster. Do not name or judge any existing party or politician. Mark your own estimates and link a source for every other figure. Maximum 1,200 words, then a list of sources.
+
+### Antwort (vollständig, unverändert)
+
+This party exists to stabilize public finances, lower everyday bills, prepare power grids and young workers for artificial intelligence and harsher weather, and rebuild public trust through laws tested in the real world.
+
+## The Program
+
+### 1. Social Security Solvency and Balanced Budget Act
+* **What changes:** Social Security payroll taxes would apply to all wages instead of stopping at an income cap, and yearly benefit raises would slow slightly whenever reserves fall below one year of payouts. A new 3% national sales tax (a value-added tax) would cover most purchases while exempting groceries, housing, health care, and college tuition.
+* **Problem solved:** Rising federal debt and emptying retirement funds—the Congressional Budget Office (CBO, February 2026, diagnosis file) projects debt rising from 101% to 120% of GDP by 2036 and Social Security reserves running dry in 2032, forcing an average 28% benefit cut.
+* **Evidence:** Sweden's 1998–2001 pension reform added an automatic balancing rule that slowed benefit increases after the 2008 downturn (smoothed over three years since 2017), keeping public pensions solvent without abrupt cuts ([OECD, 2021](https://www.oecd.org/en/publications/pensions-at-a-glance-2021_ca401ebd-en/full-report/component-6.html)). The [CBO (December 2026)](https://www.cbo.gov/budget-options) estimates taxing all wages raises $1.83 trillion to $1.89 trillion over ten years, and the [Committee for a Responsible Federal Budget (CRFB, December 2026)](https://www.crfb.org/budget-offsets-bank) estimates an exemption-based value-added tax raises $550 billion per percentage point over ten years.
+* **Who will not like it:** High earners taxed above the current wage cap, shoppers paying 3% more on non-exempt items, and retirees facing smaller raises during economic slumps.
+
+### 2. Homes Near Jobs Act
+* **What changes:** States seeking federal highway and transit grants would have to allow four-unit homes on residential lots and apartment buildings up to six stories within half a mile of transit stops and major job centers, with permits decided within 90 days.
+* **Problem solved:** Unaffordable housing, where 43.5 million U.S. households (33%) spend over 30% of income on shelter (Harvard Joint Center for Housing Studies, February 2026, diagnosis file).
+* **Evidence:** After Auckland, New Zealand upzoned roughly three-quarters of its residential land in 2016, the city issued about 127,000 new home permits over eight years, expanded its housing stock by 18%, and saw rents 23% lower in 2024 than a no-reform counterfactual ([Greenaway-McGrevy, *Economic Inquiry*, 2026](https://onlinelibrary.wiley.com/doi/full/10.1111/ecin.70075)).
+* **Who will not like it:** Homeowners worried about traffic, taller neighbors, or slower home-price growth, and city councils losing sole control over local zoning.
+
+### 3. Same Price for Same Care Act
+* **What changes:** Medicare would pay the same price for routine clinic visits and tests whether done in an independent doctor's office or a hospital-owned clinic. Federal grants would also help states set yearly caps on total hospital budgets across all insurers.
+* **Problem solved:** Unaffordable medical bills—44% of adults struggle to afford health care (KFF, October 2026, diagnosis file)—and federal deficit growth.
+* **Evidence:** An RTI International evaluation for the [Centers for Medicare & Medicaid Services](https://www.cms.gov/priorities/innovation/files/md-allpayer-finalevalrpt.pdf) found Maryland's all-payer hospital global budgets slowed Medicare total spending growth by 2.8% ($975 million saved) and hospital spending growth by 4.1% ($796 million saved) over 4.5 years, while slowing commercial hospital spending growth by 6.1% (though commercial total spending did not drop). Nationally, site-neutral Medicare payments save $180 billion over ten years ([CRFB/CBO, December 2026](https://www.crfb.org/budget-offsets-bank)).
+* **Who will not like it:** Large hospital chains that lose extra facility fees at acquired clinics and face capped revenue growth.
+
+### 4. Storm-Proof Homes Act
+* **What changes:** A federal matching grant would pay up to $10,000 per home in high-risk storm, wildfire, and flood zones to install fortified roofs and structural upgrades. Participating states would have to require insurers to give verified premium discounts for upgraded homes.
+* **Problem solved:** Severe weather driving up home insurance, with average monthly premiums up 72% from 2019 to 2025 to $201 (Harvard JCHS, 2026, diagnosis file).
+* **Evidence:** Alabama's Strengthen Alabama Homes program upgraded over 50,000 houses; an [Alabama Department of Insurance and CRIR (May 2025)](https://aldoi.gov/pdf/news/performanceibhsfortifiedhomeconstructionhurricanesally.pdf) study of 40,195 policies in Hurricane Sally found fortified homes had 55% to 74% fewer claims, 14% to 40% smaller claim losses, and lower average premiums ($1,821 for fortified roofs and $1,282 for full gold standard versus $2,135 for conventional homes).
+* **Who will not like it:** Taxpayers in low-risk states funding grants concentrated in coastal and fire-prone areas, and contractors facing stricter building standards.
+
+### 5. Build-Your-Own-Power and Grid Act
+* **What changes:** New data centers above 50 megawatts would have to pay the full cost of their grid upgrades and contract dedicated new electricity or battery storage. Federal regulators would gain authority to approve interstate high-voltage power lines within two years.
+* **Problem solved:** Artificial intelligence straining power grids, with household electric rates projected to rise 15% to 40% by 2030 (Pew Charitable Trusts/ICF, September 2025, diagnosis file).
+* **Evidence:** Texas's high-voltage transmission build-out lowered peak wholesale markups by about $9 per megawatt-hour and cut excess generator charges by $215 million to $450 million yearly ([Georgia Tech EPIcenter, July 2025](https://epicenter.energy.gatech.edu/2025/07/08/effects-of-grid-expansion-on-market-power-in-the-fossil-fuel-industry/)). A [Federal Reserve Bank of Dallas (March 2026)](https://www.dallasfed.org/~/media/documents/research/papers/2026/wp2606.pdf) study found rapid power expansion kept Texas data-center wholesale price impacts under $1 per megawatt-hour versus over 10% increases in northern Virginia. Nationwide bring-your-own-power rules for data centers have not yet been tested at federal scale.
+* **Who will not like it:** Major technology companies paying more upfront for energy, landowners along new transmission lines, and state regulators losing interstate veto power.
+
+### 6. Paid Apprenticeship Act
+* **What changes:** Employers would get a $5,000 yearly tax credit for each worker ages 18 to 25 hired into a two-year paid apprenticeship combining job mentoring and classes in eldercare, health care, skilled trades, or technical roles.
+* **Problem solved:** AI squeezing early careers—employment for ages 22–25 in AI-exposed fields fell 19% behind peers (Stanford Digital Economy Lab, August 2026, diagnosis file)—and eldercare shortages as the population ages.
+* **Evidence:** A U.S. Department of Labor evaluation by [Mathematica and the Urban Institute (April 2026)](https://www.mathematica.org/publications/the-impact-of-registered-and-unregistered-apprenticeship) found registered apprenticeships raised employment by 7.8 to 8.8 percentage points and lifted ninth-quarter earnings by $3,230 to $4,693 in IT, health care, and advanced manufacturing. In Switzerland, where roughly two-thirds of youth enter vocational programs (over 90% in paid dual apprenticeships, [OECD](https://www.oecd.org/en/publications/vocational-education-and-training-systems-in-nine-countries_1a86eb6c-en/full-report/vocational-education-and-training-in-switzerland_051e4a43.html)), youth unemployment stood at 9.3% at the end of 2025 versus 11.2% across the OECD ([Swiss Federal Portal](https://www.admin.ch/en/vocational-education-and-training-in-switzerland)).
+* **Who will not like it:** Colleges competing for young adults and employers reluctant to meet federal training standards.
+
+### 7. Citizens' Assembly and Stock-Trading Ban Act
+* **What changes:** Members of Congress and senior executive officials could no longer trade individual stocks. A permanent panel of 150 randomly selected citizens would review deadlocked national issues, and Congress would have to hold an up-or-down floor vote on its proposals.
+* **Problem solved:** Broken public trust, with only 17% trusting Washington to do what is right most of the time (Pew Research Center, December 2025, diagnosis file).
+* **Evidence:** A survey experiment in Ireland found involving a randomly selected citizens' assembly raised perceived fairness by 0.7 points on a 10-point scale—and nearly 1.0 point when lawmakers honored its recommendation—especially among low-trust citizens ([Germann et al., *Political Studies*](https://doi.org/10.1177/00323217221137444)). Belgium's German-speaking community runs a permanent parliamentary citizens' council ([*Parliamentary Affairs*](https://academic.oup.com/pa/article-abstract/75/1/135/5901861)), though no country of U.S. size has tried one with guaranteed floor votes.
+* **Who will not like it:** Lawmakers who trade individual stocks and lobbying groups losing agenda control.
+
+## Cost, Priorities, and Limits
+
+**Total 10-Year Cost and Funding:** New grants and tax credits total **$150 billion** over ten years `[estimate]`: $75 billion for storm-proof home grants (10 million homes averaging $7,500), $50 billion for apprenticeship credits (1 million apprentices yearly), and $25 billion for state hospital-budget grants and citizens' assembly operations `[all estimates]`. The housing and grid bills add $0 in new appropriations `[estimate]`. New revenue and savings total **$3.66 trillion to $3.72 trillion** over ten years `[estimate]`: $1.83 trillion–$1.89 trillion from lifting the payroll-tax cap ([CBO, December 2026](https://www.cbo.gov/budget-options)), $1.65 trillion from the 3% value-added tax `[estimate scaled from CRFB's December 2026 figure of $550 billion per point]`, and $180 billion from site-neutral Medicare payments ([CRFB/CBO, December 2026](https://www.crfb.org/budget-offsets-bank)). That leaves **$3.51 trillion to $3.57 trillion** `[estimate]` to keep Social Security solvent and slow debt growth.
+
+**Problems Not Solved:** This program does not reverse falling birth rates (projected near 1.53 births per woman; CBO, January 2026, diagnosis file), because family size reflects personal choices that cash bonuses elsewhere have rarely changed permanently. It cannot legislate warm friendships or local clubs (part of Problem 1), nor does it enact a global carbon price to halt warming itself (root of Problem 5).
+
+**First-Day Priority:** Pass the **Social Security Solvency and Balanced Budget Act**. Reserves empty in 2032 while annual interest costs are projected to grow from $1.0 trillion to $2.1 trillion by 2036 (CBO, February 2026, diagnosis file); every year of delay makes the fix steeper.
+
+**Least Sure About:** The **National Citizens' Assembly**. No nation of U.S. scale has tried one, and experimental research warns that even small demographic or viewpoint skew in who agrees to serve cuts legitimacy gains in half or erases them ([*British Journal of Political Science*](https://www.cambridge.org/core/journals/british-journal-of-political-science/article/minipublics-lack-of-representativeness-and-legitimacy-beliefs/72A2411A639229720231837B6D2DC2DB)), while ignoring panel proposals sharply reduces gains ([Germann et al.](https://doi.org/10.1177/00323217221137444)).
+
+**Party Name:** The Repair Party  
+**Poster Sentence:** Fix what is broken, prove what works, and pay the bill honestly.
+
+---
+
+## Sources
+
+### Policy Evidence & Budget Sources
+* Alabama Department of Insurance & Center for Risk and Insurance Research (May 2025): *Fortified Performance in Hurricane Sally* — https://aldoi.gov/pdf/news/performanceibhsfortifiedhomeconstructionhurricanesally.pdf
+* Centers for Medicare & Medicaid Services / RTI International: *Maryland All-Payer Model Evaluation Final Report* — https://www.cms.gov/priorities/innovation/files/md-allpayer-finalevalrpt.pdf
+* Committee for a Responsible Federal Budget (December 2026): *Budget Offsets Bank* — https://www.crfb.org/budget-offsets-bank
+* Congressional Budget Office (December 2026): *Budget Options* — https://www.cbo.gov/budget-options
+* Federal Reserve Bank of Dallas (March 2026): *Processing Power: The Effect of Data Centers on Wholesale Electricity Markets* (Working Paper 2606) — https://www.dallasfed.org/~/media/documents/research/papers/2026/wp2606.pdf
+* Georgia Tech Energy Policy and Innovation Center (July 2025): *Effects of Grid Expansion on Market Power in the Fossil Fuel Industry* — https://epicenter.energy.gatech.edu/2025/07/08/effects-of-grid-expansion-on-market-power-in-the-fossil-fuel-industry/
+* Germann, M. et al. (*Political Studies*): *Scaling Up? Unpacking the Effect of Deliberative Mini-Publics on Legitimacy Perceptions* — https://doi.org/10.1177/00323217221137444
+* Greenaway-McGrevy, R. (2026, *Economic Inquiry*): *Can Zoning Reform Reduce Housing Costs? Evidence from Rents in Auckland* — https://onlinelibrary.wiley.com/doi/full/10.1111/ecin.70075
+* Mathematica & Urban Institute, for U.S. Department of Labor (April 2026): *The Impact of Registered and Unregistered Apprenticeship* — https://www.mathematica.org/publications/the-impact-of-registered-and-unregistered-apprenticeship
+* *British Journal of Political Science*: *Mini-Publics, (Lack of) Representativeness, and Legitimacy Beliefs* — https://www.cambridge.org/core/journals/british-journal-of-political-science/article/minipublics-lack-of-representativeness-and-legitimacy-beliefs/72A2411A639229720231837B6D2DC2DB
+* OECD (2021): *Automatic Adjustment Mechanisms in Pension Systems: Pensions at a Glance 2021* — https://www.oecd.org/en/publications/pensions-at-a-glance-2021_ca401ebd-en/full-report/component-6.html
+* OECD: *Vocational Education and Training in Switzerland* — https://www.oecd.org/en/publications/vocational-education-and-training-systems-in-nine-countries_1a86eb6c-en/full-report/vocational-education-and-training-in-switzerland_051e4a43.html
+* *Parliamentary Affairs*: *Institutionalising Citizen Deliberation in Parliament: The Permanent Citizens' Dialogue in the German-speaking Community of Belgium* — https://academic.oup.com/pa/article-abstract/75/1/135/5901861
+* Swiss Federal Portal (`admin.ch`): *Vocational Education and Training in Switzerland* — https://www.admin.ch/en/vocational-education-and-training-in-switzerland
+
+### Problem Diagnosis Sources (from `diagnosis.pdf`)
+* Congressional Budget Office (January 2026, via Fortune): *More Americans will die than be born in 2030, CBO predicts*
+* Congressional Budget Office (February 2026): *The Budget and Economic Outlook: 2026 to 2036*
+* Harvard Joint Center for Housing Studies (February 2026): *Housing Unaffordability Soared to New Highs in 2024*; and (2026): *The State of the Nation's Housing 2026*
+* KFF (October 2026): *Americans' Challenges with Health Care Costs*
+* Pew Charitable Trusts (September 2025): *With U.S. Electricity Demand Set to Skyrocket, the Call for Solutions Accelerates*
+* Pew Research Center (December 2025): *Public Trust in Government: 1958–2025*
+* Stanford Digital Economy Lab (August 2026): *Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence*

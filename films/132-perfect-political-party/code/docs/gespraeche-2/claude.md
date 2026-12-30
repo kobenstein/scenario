@@ -111,3 +111,142 @@ The order is my judgment, not a measurement. "Sure" means how sure I am that the
 17. [Bulletin of the Atomic Scientists, 2026 Doomsday Clock statement](https://thebulletin.org/doomsday-clock/2026-statement/)
 18. [Gallup loneliness survey, October 2024, via ABC7](https://abc7.com/1-5-us-adults-reports-daily-loneliness-gallup/15430562/)
 19. [Pew Research Center, trust in one another, May 2025](https://www.pewresearch.org/2025/05/08/americans-trust-in-one-another/)
+
+## Runde 2 neu: Das eigene Wahlprogramm
+
+Neues Gespräch. Als Datei nur die eigene Diagnose von oben, ohne Linkadressen.
+
+### Frage
+> Today is December 30, 2026. You were asked for the biggest problems of the United States, the ones already here and the ones that will arrive in the future. The file holds your answer. Now write the election program of a new political party for the United States. Begin with one sentence: what does this party want to achieve? Then write the program. Start from the problems, not from any existing party. What counts is whether an idea works. Set your own priorities and decide for yourself how many points the program needs. Every point must be a concrete law or decision, so that anyone could check later whether a politician voted for it or against it. For each point: what exactly changes, in one or two sentences a fourteen-year-old understands, which problem it solves, the best evidence that it works (a real place and the measured effect, or say openly that nobody has tried it yet), and who will not like it. You may search the web, at most eight searches. After the points: what it costs in total and where the money comes from, which of your own problems the program does not solve, the one point you would start with on the first day, and the one point you are least sure about. Give the party a name and one sentence for its poster. Do not name or judge any existing party or politician. Mark your own estimates and link a source for every other figure. Maximum 1,200 words, then a list of sources.
+
+### Antwort (vollständig, unverändert)
+
+We want an America where a normal life is healthy, affordable and safe, and where people can see for themselves that their government solves problems.
+
+# The Proof Party
+
+**Poster: "If it works, we do it. If it doesn't, we stop."**
+
+Each point below is one federal law. Each law includes an independent public review after five years. Problem numbers refer to my diagnosis.
+
+## The program
+
+### 1. Cap hospital prices
+- **What changes:** No hospital may charge private insurers more than twice what Medicare, the public plan for older people, pays. Small rural hospitals are exempt.
+- **Solves:** Expensive care (2).
+- **Evidence:** Private insurers pay [over 2.5 times Medicare prices](https://www.milbank.org/publications/how-payment-caps-can-reduce-hospital-prices-and-spending-lessons-from-the-oregon-state-employee-plan/). Oregon capped prices for state workers and [saved $107.5 million in 27 months; every hospital stayed in the network](https://sph.brown.edu/news/2025-12-02/hospital-price-caps). A cap for all private insurance is untested.
+- **Who won't like it:** Large hospital chains.
+
+### 2. Insure everyone automatically
+- **What changes:** Every legal resident without insurance is enrolled in a basic public plan, with fees based on income. An extra 2.5% tax on income above $100,000 ($200,000 for couples) pays for it.
+- **Solves:** Early deaths and skipped care (2).
+- **Evidence:** [26.7 million people under 65 were uninsured in 2024](https://www.kff.org/uninsured/key-facts-about-the-uninsured-population/). After Massachusetts covered nearly everyone, [deaths among adults aged 20–64 fell 2.9% compared with similar counties elsewhere](https://doi.org/10.7326/M13-2275). It was not a randomized trial.
+- **Who won't like it:** Higher earners, some insurers, and people who dislike automatic enrollment.
+
+### 3. Legalize more homes
+- **What changes:** Cities lose a tenth of their federal transport money unless they allow three homes on every residential lot and decide on permits within 90 days.
+- **Solves:** Housing costs (7).
+- **Evidence:** Auckland, New Zealand, allowed denser building on about three-quarters of its residential land. Eight years later, [rents were an estimated 23% lower than without the reform](https://doi.org/10.1111/ecin.70075). Using transport money as pressure is untested.
+- **Who won't like it:** Homeowners who want their street unchanged, and city councils.
+
+### 4. Test powerful AI before release
+- **What changes:** Companies may not release AI above a computing limit set by law until a public lab has tested it for help with cyberattacks, weapons and escaping human control. If it fails, it stays off the market.
+- **Solves:** AI risks (5), and part of the engineered-disease risk (9).
+- **Evidence:** None yet. I know of no country with a measured safety gain from such a rule.
+- **Who won't like it:** AI companies, and people who fear falling behind rival countries.
+
+### 5. Insure wages
+- **What changes:** If you are laid off and your next job pays less, the government covers half the difference for two years, up to $10,000.
+- **Solves:** Job shocks from AI and trade (5), and one bad month ruining a family (3).
+- **Evidence:** A US program for older workers hurt by trade [got people back to work sooner, raised long-run earnings and paid for itself](https://doi.org/10.3386/w32464). A version for everyone is untested.
+- **Who won't like it:** People who say it subsidizes low-paying employers.
+
+### 6. Make House elections fairer
+- **What changes:** States with three or more House seats elect three to five members per district, with seats shared according to votes. Independent commissions draw the lines.
+- **Solves:** Leaders gaining from anger, and voters who feel unheard (1).
+- **Evidence:** Congress can do this by changing [a 1967 law](https://www.law.cornell.edu/uscode/text/2/2c). In New Zealand's last election under the old system, [35% of votes won 50 of 99 seats](https://en.wikipedia.org/wiki/1993_New_Zealand_general_election). In the first proportional one, [34% won 44 of 120](https://en.wikipedia.org/wiki/1996_New_Zealand_general_election). But [turnout later fell](https://www.cambridge.org/core/journals/british-journal-of-political-science/article/abs/electoral-system-change-generations-competitiveness-and-turnout-in-new-zealand-19632005/6AF1DAC18220ADDAEFC52FBC33917C38), and I found no proof of lasting trust.
+- **Who won't like it:** Politicians in safe seats.
+
+### 7. Charge polluters, pay people
+- **What changes:** Coal, oil and gas companies pay $25 per ton of carbon dioxide, rising 5% a year. All the money is shared equally among residents, about $280 each per year (my estimate).
+- **Solves:** Climate change (4).
+- **Evidence:** Across carbon-pricing systems worldwide, [significant cuts in emissions ranged from 5% to 21%](https://doi.org/10.1038/s41467-024-48512-w).
+- **Who won't like it:** Fuel companies and people who drive far.
+
+### 8. Tutor every child who falls behind
+- **What changes:** Every public-school pupil below the basic level gets three small-group lessons a week, during school.
+- **Solves:** Weak basic skills (8).
+- **Evidence:** Across [263 trials](https://doi.org/10.26300/zygj-m525), tutoring raised test scores. The gains in large programs were only about half as big, so quality checks are part of the law.
+- **Who won't like it:** Schools that must rearrange their day.
+
+### 9. Rescue Social Security
+- **What changes:** The payroll tax applies to all wages, not only those below [this year's limit of $184,500](https://www.newsnationnow.com/business/your-money/tax-cap-save-social-security/amp/). It earns no extra pension. If money still runs short, the largest pensions stop rising first.
+- **Solves:** Unpaid promises (6).
+- **Evidence:** This would close [roughly two-thirds of the long-term gap](https://www.newsnationnow.com/business/your-money/tax-cap-save-social-security/amp/). That is a projection, not a measured result. Medicare's tax already has [no wage limit](https://www.irs.gov/taxtopics/tc751).
+- **Who won't like it:** High earners, their employers and retirees with large pensions.
+
+### 10. Tax untaxed gains at death
+- **What changes:** When someone dies, the growth in value of their shares and property is taxed as if sold. The first $1 million of gains is free, and spouses can wait.
+- **Solves:** Concentrated wealth (3).
+- **Evidence:** Canada [already does this](https://www.canada.ca/en/revenue-agency/services/tax/individuals/life-events/doing-taxes-someone-died/prepare-returns/report-income/capital-gains.html). I found no measured effect on inequality.
+- **Who won't like it:** Wealthy families and some owners of farms and firms.
+
+### 11. Check the biggest tax returns
+- **What changes:** The tax agency gets an extra $5 billion a year for ten years, usable only for auditing the top tenth of earners.
+- **Solves:** Debt (6) and unfair rules (3).
+- **Evidence:** US data show [each extra $1 spent on such audits brings in over $12](https://doi.org/10.3386/w31376), mostly because people pay more honestly afterward.
+- **Who won't like it:** Rich people who underpay.
+
+## What it costs
+
+These are my rough yearly estimates.
+
+| Spending | Billion | Income | Billion |
+|---|---|---|---|
+| Health coverage | $170 | 2.5% tax (point 2) | $140 |
+| Tutoring | $25 | Tax at death | $45 |
+| Wage insurance | $10 | Audits | $30 |
+| Audits and AI lab | $6 | | |
+| **Total** | **$211** | **Total** | **$215** |
+
+I based the two taxes on [published ten-year figures](https://www.crfb.org/blogs/cbos-revenue-savings-options): $560 billion per percentage point, and $570 billion for gains at death. Those predate the 2025 tax law. I counted only half the audit return. Health coverage is the shakiest number.
+
+Two more flows stay separate. The carbon charge collects about $96 billion and pays it all back. The payroll change raises roughly $140 billion, only for pensions (my estimate from [similar official options](https://www.davemanuel.com/balance-the-budget.php)).
+
+## What it does not solve
+
+- **War and disease (9):** Almost untouched. One country cannot legislate trust between rivals.
+- **Loneliness (10):** I know no law with strong enough evidence.
+- **Debt (6):** Beyond pensions, it keeps growing.
+- **First jobs (5):** Wage insurance helps people who already had one.
+- **Climate (4):** This price is only a start, and other countries must act too.
+
+## First day
+
+**Point 1, hospital prices.** It needs no new tax, has been tried here, and could show quickly that government can work.
+
+## Least sure
+
+**Point 6, elections.** It targets what I consider the deepest problem, but fairer seats may not bring back trust. More parties could also mean more deadlock.
+
+## Sources
+
+1. My diagnosis (attached file, diagnosis.pdf): problem numbers
+2. [Milbank Memorial Fund: lessons from Oregon's hospital payment cap](https://www.milbank.org/publications/how-payment-caps-can-reduce-hospital-prices-and-spending-lessons-from-the-oregon-state-employee-plan/)
+3. [Brown University: hospital price caps in Oregon, December 2025](https://sph.brown.edu/news/2025-12-02/hospital-price-caps)
+4. [KFF: key facts about the uninsured, June 2026](https://www.kff.org/uninsured/key-facts-about-the-uninsured-population/)
+5. [Mortality after Massachusetts health reform, 2014 (abstract read)](https://doi.org/10.7326/M13-2275)
+6. [Zoning reform and rents in Auckland, Economic Inquiry, 2026 (abstract read)](https://doi.org/10.1111/ecin.70075)
+7. [Wage Insurance for Displaced Workers, NBER, 2024 (abstract read)](https://doi.org/10.3386/w32464)
+8. [US law requiring single-member House districts, 2 U.S.C. 2c](https://www.law.cornell.edu/uscode/text/2/2c)
+9. [Wikipedia: New Zealand election, 1993](https://en.wikipedia.org/wiki/1993_New_Zealand_general_election)
+10. [Wikipedia: New Zealand election, 1996](https://en.wikipedia.org/wiki/1996_New_Zealand_general_election)
+11. [Electoral system change and turnout in New Zealand, British Journal of Political Science (abstract read)](https://www.cambridge.org/core/journals/british-journal-of-political-science/article/abs/electoral-system-change-generations-competitiveness-and-turnout-in-new-zealand-19632005/6AF1DAC18220ADDAEFC52FBC33917C38)
+12. [Review of carbon pricing results, Nature Communications, 2024 (abstract read)](https://doi.org/10.1038/s41467-024-48512-w)
+13. [Tutoring at scale, review of 263 trials (abstract read)](https://doi.org/10.26300/zygj-m525)
+14. [NewsNation: removing the Social Security tax cap, citing Social Security projections](https://www.newsnationnow.com/business/your-money/tax-cap-save-social-security/amp/)
+15. [IRS: Social Security and Medicare tax rates, December 2026](https://www.irs.gov/taxtopics/tc751)
+16. [Canada Revenue Agency: capital gains of a person who died](https://www.canada.ca/en/revenue-agency/services/tax/individuals/life-events/doing-taxes-someone-died/prepare-returns/report-income/capital-gains.html)
+17. [Returns to tax audits across the income distribution, NBER, 2023 (abstract read)](https://doi.org/10.3386/w31376)
+18. [Committee for a Responsible Federal Budget: revenue options, February 2025, based on Congressional Budget Office figures](https://www.crfb.org/blogs/cbos-revenue-savings-options), also the basis for the carbon charge ($960 billion over ten years)
+19. [Dave Manuel: list of Congressional Budget Office options, 2025–2034](https://www.davemanuel.com/balance-the-budget.php)

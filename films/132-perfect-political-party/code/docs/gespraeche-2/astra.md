@@ -144,3 +144,191 @@ I also counted losses of freedom, dignity, opportunity, belonging and hope. A pr
 - CDC — *Loneliness Among Adults: United States, 2025*, December 2026, and *Health Effects of Social Isolation and Loneliness*. ([cdc.gov](https://www.cdc.gov/nchs/data/hestat/hestat125.htm?utm_source=openai))
 - OECD — *Planning Ahead for the Next Pandemic*, 2026. ([oecd.org](https://www.oecd.org/en/publications/planning-ahead-for-the-next-pandemic_c5602a1c-en/full-report.html))
 - Stockholm International Peace Research Institute — *SIPRI Yearbook 2026: World Nuclear Forces*. ([sipri.org](https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf))
+
+## Runde 2 neu: Das eigene Wahlprogramm
+
+Neues Gespräch. Als Datei nur die eigene Diagnose von oben, ohne Linkadressen.
+
+### Frage
+> Today is December 30, 2026. You were asked for the biggest problems of the United States, the ones already here and the ones that will arrive in the future. The file holds your answer. Now write the election program of a new political party for the United States. Begin with one sentence: what does this party want to achieve? Then write the program. Start from the problems, not from any existing party. What counts is whether an idea works. Set your own priorities and decide for yourself how many points the program needs. Every point must be a concrete law or decision, so that anyone could check later whether a politician voted for it or against it. For each point: what exactly changes, in one or two sentences a fourteen-year-old understands, which problem it solves, the best evidence that it works (a real place and the measured effect, or say openly that nobody has tried it yet), and who will not like it. You may search the web, at most eight searches. After the points: what it costs in total and where the money comes from, which of your own problems the program does not solve, the one point you would start with on the first day, and the one point you are least sure about. Give the party a name and one sentence for its poster. Do not name or judge any existing party or politician. Mark your own estimates and link a source for every other figure. Maximum 1,200 words, then a list of sources.
+
+### Antwort (vollständig, unverändert)
+
+The **Open Ledger Party** wants to build an America where ordinary people can afford a decent life, live longer, trust their government and leave their children a safer country than they inherited.
+
+# THE OPEN LEDGER PARTY
+## Election program for the United States
+*December 30, 2026*
+
+We offer seven bills for seven separate votes. We would publish the results of each law annually, including failures.
+
+All spending amounts are our own proposed budgets. All measured results come from the linked research.
+
+---
+
+## 1. Make corruption harder to hide
+
+**The Public Money Act**
+
+Every year, independent federal auditors will randomly select 2,000 recipients of federal grants and contracts for investigation. Their findings, including the names of responsible companies and officials, must be published within 30 days of completion, subject to privacy and national security protections.
+
+**Problem:** Weakening democracy, corruption and declining public trust.
+
+**Evidence:** Brazil randomly audited municipalities receiving federal money. Researchers found that previously audited municipalities subsequently committed **8% fewer corrupt acts**. ([journals.uchicago.edu](https://www.journals.uchicago.edu/doi/abs/10.1086/699209?journalCode=jpe&utm_source=openai))
+
+**Who will dislike it:** Contractors, local officials and government departments accustomed to limited scrutiny.
+
+**Annual budget:** $1 billion.
+
+## 2. Prevent strokes before people reach the hospital
+
+**The Neighborhood Health Act**
+
+Give community clinics, pharmacies and participating neighborhood businesses federal funding to provide free blood-pressure checks and treatment. Trained pharmacists working with doctors can adjust medication without requiring another appointment.
+
+**Problem:** Preventable illness, early death and expensive medical care.
+
+**Evidence:** In a randomized Los Angeles trial involving Black men, pharmacists treated patients in barbershops. After six months, approximately **64% reached their blood-pressure target, compared with 12%** in the comparison group. ([pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/29527973/))
+
+**Who will dislike it:** Medical providers concerned about transferring responsibilities to pharmacists and businesses unwilling to accommodate medical services.
+
+**Annual budget:** $2 billion.
+
+## 3. Keep children out of homeless shelters
+
+**The Family Housing Act**
+
+Create an additional federal rent-voucher fund for low-income families with children who are homeless or facing eviction. Families would pay 30% of their income toward eligible rent, with the government covering the remainder up to a local limit.
+
+**Problem:** Unaffordable housing, family instability and childhood poverty.
+
+**Evidence:** In a randomized American housing study, **17%** of families offered permanent housing assistance subsequently experienced homelessness or severe housing instability, compared with **38%** receiving ordinary assistance. ([huduser.gov](https://www.huduser.gov/portal/sites/default/files/pdf/family-options-study-full-report.pdf?utm_source=openai#page=79))
+
+**Who will dislike it:** Opponents of housing subsidies and renters who narrowly miss eligibility.
+
+**Annual budget:** $12 billion.
+
+## 4. Make pollution expensive and return money to households
+
+**The Carbon and Household Dividend Act**
+
+Charge fossil-fuel suppliers $25 for every metric ton of carbon dioxide their fuels produce, increasing the charge annually by 5% above inflation. Distribute $40 billion annually in equal payments to people in households earning less than twice the federal poverty threshold.
+
+**Problem:** Climate change, environmental damage and the unequal burden of rising energy prices.
+
+**Evidence:** Sweden introduced carbon and consumption taxes on transport fuel. Transport emissions fell almost **11% relative to comparable countries**, with most of the reduction attributed to the carbon tax. ([aeaweb.org](https://www.aeaweb.org/articles?id=10.1257%2Fpol.20170144&page=538&utm_source=openai))
+
+**Who will dislike it:** Fossil-fuel producers, frequent drivers and energy-intensive manufacturers.
+
+**Annual dividend budget:** $40 billion.
+
+**Revenue:** Approximately $98 billion annually, using a Congressional Budget Office (CBO) projection. ([cbo.gov](https://www.cbo.gov/budget-options/63008))
+
+## 5. Protect Social Security without raising the retirement age
+
+**The Equal Contribution Act**
+
+Remove the income ceiling on Social Security contributions. Workers and employers would pay the existing percentage on all covered earnings, without increasing the maximum retirement benefit.
+
+**Problem:** An aging population, threatened retirement benefits and government borrowing.
+
+**Evidence:** The United States has not tried this exact reform. CBO estimates that it would postpone exhaustion of the retirement and survivors fund from **2032 to 2038**, without reducing scheduled benefits. This is a projection, not an observed result. ([cbo.gov](https://www.cbo.gov/budget-options/62996))
+
+**Who will dislike it:** High earners, their employers and highly paid self-employed workers.
+
+**Additional net federal revenue:** Approximately $189 billion annually, according to CBO. ([cbo.gov](https://www.cbo.gov/budget-options/62996))
+
+## 6. Give struggling students a personal tutor
+
+**The Mathematics Recovery Act**
+
+Offer federal grants to schools that provide struggling ninth- and tenth-grade students with 45 minutes of mathematics tutoring every school day, with no more than two students per tutor. Schools must report attendance and independently measured learning results.
+
+**Problem:** Declining mathematical ability and unequal educational opportunities.
+
+**Evidence:** A randomized Chicago experiment reduced mathematics course failures by **49%**. However, a later expansion delivering substantially fewer tutoring sessions found no statistically significant improvement in test scores. ([educationlab.uchicago.edu](https://educationlab.uchicago.edu/wp-content/uploads/sites/3/2024/03/UChicago-Education-Lab-PLI-Technical-Report-03.2024.pdf?utm_source=openai#page=7))
+
+**Who will dislike it:** School administrators facing scheduling difficulties and education suppliers selling competing programs.
+
+**Annual budget:** $5 billion.
+
+## 7. Prepare schools for the next pandemic
+
+**The Clean Classroom Air Act**
+
+Fund ventilation upgrades in public schools, beginning with the poorest districts. Participating schools must provide at least 10 liters of fresh air per second per student and publish annual inspection results.
+
+**Problem:** Airborne disease, future pandemics and disrupted education.
+
+**Evidence:** In Italy’s Marche region, classrooms with mechanical ventilation recorded at least **74% lower COVID-19 infection risk** than naturally ventilated classrooms. This was an observational study, not a randomized experiment. ([frontiersin.org](https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2022.1087087/full?utm_source=openai))
+
+**Who will dislike it:** School districts concerned about maintenance costs and taxpayers who consider pandemic preparation unnecessary.
+
+**Annual budget:** $5 billion.
+
+---
+
+## What does the entire program cost?
+
+The following is **our estimate for 2028–2037**, using CBO's 2027–2036 projections as approximate benchmarks for the two tax measures.
+
+| Federal budget item | Ten-year total |
+|---|---:|
+| Independent audits | $10 billion |
+| Preventive healthcare | $20 billion |
+| Housing assistance | $120 billion |
+| Household carbon dividends | $400 billion |
+| Mathematics tutoring | $50 billion |
+| School ventilation | $50 billion |
+| **Total new spending** | **$650 billion** |
+| Carbon tax revenue | $980 billion |
+| Additional net Social Security revenue | $1,890 billion |
+| **Total additional net revenue** | **$2,870 billion** |
+| **Estimated reduction in borrowing** | **$2,220 billion** |
+
+Revenue benchmarks: CBO. ([cbo.gov](https://www.cbo.gov/budget-options/63008))
+
+Social Security contributions remain reserved for Social Security. The carbon tax alone covers all new spending in our estimate.
+
+We count no speculative savings from healthier citizens, reduced corruption or better education. Actual revenue will depend on economic conditions and behavioral changes.
+
+## What this program does not solve
+
+- **Democracy:** Financial transparency cannot eliminate political hostility, concentrated influence or abuse of constitutional power.
+- **Healthcare:** Blood-pressure treatment does not make comprehensive medical care affordable.
+- **Housing:** Rent assistance does not create enough new homes.
+- **Climate:** An American carbon tax cannot stop global warming alone.
+- **Debt:** Borrowing falls, but the national debt and Social Security's long-term shortfall remain.
+- **Education:** Mathematics tutoring does not solve declining literacy.
+- **Loneliness:** We have no sufficiently convincing national solution.
+- **Pandemics:** Cleaner schools cannot prevent every outbreak.
+- **Nuclear war:** This program leaves that danger substantially untouched. We will not pretend otherwise.
+
+## What we would do on the first day
+
+**Introduce the Public Money Act.** Before asking citizens to trust us with more money or greater responsibilities, we should make it easier for them to discover when we misuse either.
+
+## The promise we are least certain about
+
+**The Mathematics Recovery Act.** Excellent tutoring works. Recruiting enough excellent tutors and delivering the promised instruction nationwide is another matter. We would require a new congressional vote after three years before continuing funding.
+
+---
+
+## Our election poster
+
+> **Judge us by the bills we pass and the bills you can afford to pay.**
+
+---
+
+## Sources
+
+1. *Diagnosis: The Biggest Problems Facing the United States*, December 30, 2026 — supplied document; basis for selecting the problems.
+2. [Journal of Political Economy — Do Government Audits Reduce Corruption?](https://www.journals.uchicago.edu/doi/abs/10.1086/699209)
+3. [New England Journal of Medicine — A Cluster-Randomized Trial of Blood-Pressure Reduction in Black Barbershops](https://pubmed.ncbi.nlm.nih.gov/29527973/)
+4. [U.S. Department of Housing and Urban Development — Family Options Study: Three-Year Impacts](https://www.huduser.gov/portal/sites/default/files/pdf/family-options-study-full-report.pdf)
+5. [American Economic Journal: Economic Policy — Carbon Taxes and CO₂ Emissions: Sweden as a Case Study](https://www.aeaweb.org/articles?id=10.1257/pol.20170144)
+6. [Congressional Budget Office — Impose a Tax on Emissions of Greenhouse Gases](https://www.cbo.gov/budget-options/63008)
+7. [Congressional Budget Office — Subject All Earnings to the Social Security Payroll Tax](https://www.cbo.gov/budget-options/62996)
+8. [University of Chicago Education Lab — Randomized Trials of High-Dosage Tutoring](https://educationlab.uchicago.edu/wp-content/uploads/sites/3/2024/03/UChicago-Education-Lab-PLI-Technical-Report-03.2024.pdf)
+9. [University of Chicago Education Lab — Tutoring Expansion Interim Results](https://educationlab.uchicago.edu/wp-content/uploads/sites/3/2025/06/UChicago-Education-Lab-PLI-Interim-Report-06.2025.pdf)
+10. [Frontiers in Public Health — Increasing Ventilation Reduces Airborne Transmission in Schools](https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2022.1087087/full)
