@@ -53,6 +53,13 @@ und melde die Zeile bei der Abgabe. `docs/pictures.tsv` ändert nur die Hauptsit
 - Die Kritik fand vor allem zu wenig Bewegung (Median unter 0,8), frontale, symmetrische Bilder hintereinander und Hände, die neben dem Ding greifen.
 - `pruefen.mjs` nur in Stücken von rund 30 s laufen lassen (Speicher), höchstens zwei Prozesse gleichzeitig.
 
+## Gelernt an B, D und E
+- Fertige Hilfen, bitte importieren statt neu schreiben: `lib/s4_parts.mjs` (`filmed`/`track` Kamera, `masked` Ausschnitt über eigene Ebene, `sleeveArm`, `handOver`, `barsWander`), `lib/s2_parts.mjs` (`above`, `morning`), `lib/s2_ways.mjs` (`through`/`outOf`), `lib/s3b_parts.mjs` (`live`, `onWall`, `along`, `extra`, `roundIt`), `boothFigure` in `lib/signs/booths.mjs`.
+- E hat Bewegung 1,19 im Median erreicht, weil jede Einstellung mit `filmed` eine langsame, durchgehende Kamerafahrt hat. D blieb bei 0,57 ohne sie.
+- `hand()` mit `elbow` und `pitch: 0` kann flackern, `pitch: 2` behebt es.
+- Viele kleine Leute einmal malen (`extra`), nicht in jedem Bild neu. `clip()` über viele Formen ist langsam, `masked` nicht.
+- Köpfe und Schriften nie am Rand anschneiden, auch nicht für eine halbe Sekunde.
+
 ## Die Stationen
 Tabelle „Bau-Stationen“ und „Nähte“ in `docs/MOTION.md`. Dazu gilt:
 

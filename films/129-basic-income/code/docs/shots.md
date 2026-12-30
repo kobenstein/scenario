@@ -121,56 +121,56 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 
 | id | Start | s | Typ | Satz | zeigt wörtlich | Marke |
 |---|---|---|---|---|---|---|
-| 3.01 | 5:01.2 | 4.5 | E | Somebody had already asked something like that, in very large letters. | Harter Schnitt, heller Tag: riesige Buchstaben von so nah, dass man nur Schwarz auf Creme sieht, ein Schuh läuft über ein O | N |
+| 3.01 | 5:01.2 | 4.5 | E | Somebody had already asked something like that, in very large letters. | Schuhe gehen über riesige Buchstaben auf einem Platz, ein Handy hebt sich, sein Bildschirm wird der Clip | N |
 | 3.02 | 5:05.7 | 6.5 | M | In twenty sixteen, the biggest poster in the world lay on the ground in Geneva, larger than a football field. | ⇐ [G1] ECHTE AUFNAHMEN, bildfüllend, unter der Stimme: das Plakat wird auf dem Platz in Genf ausgerollt, dann steigt der Hubschrauber darüber. Die Zeile davor öffnet mit openInto | N* |
 | 3.03 | 5:12.1 | 3.9 | M | It said, "What would you do if your income were taken care of?" | [G1] läuft weiter: die Flugaufnahme, auf der man die Frage liest. Die Zeile danach nennt screen | B* |
 | 3.04 | 5:16.0 | 3.4 | E | Soon after that, the Swiss voted on a basic income. | ⇐ das Plakat faltet sich zum Stimmzettel, der in eine Schweizer Urne fällt | N |
-| 3.05 | 5:19.4 | 2.9 | E | About three out of four said no. | Vier Umschläge auf dem Zähltisch, drei klappen auf NO, einer auf YES: ABOUT 3 OUT OF 4 SAID NO | B* |
-| 3.06 | 5:22.3 | 3.2 | S | I think a lot of them read a slightly different poster. | ⇐ der Zettel wird wieder zum Plakat auf dem Platz, Leute stehen am Rand, jeder hält die Hand über einen Teil der Schrift | N |
-| 3.07 | 5:25.5 | 1.6 | E | What would everybody else do? | Ein Wort auf dem Plakat klappt um: What would EVERYBODY ELSE do? | B* |
+| 3.05 | 5:19.4 | 2.9 | E | About three out of four said no. | Vier Stimmzettel klappen um: NO NO NO YES, an der Tischfront ABOUT 3 OUT OF 4 SAID NO | B* |
+| 3.06 | 5:22.3 | 3.2 | S | I think a lot of them read a slightly different poster. | ⇐ Das Plakat schräg von oben, Leute ringsum | N |
+| 3.07 | 5:25.5 | 1.6 | E | What would everybody else do? | Die unteren Bahnen klappen um: WHAT WOULD EVERYBODY ELSE DO? | B* |
 | 3.08 | 5:27.1 | 2.0 | S | Because I know how I'd turn out. | ⇐ das Wort wird dein Badezimmerspiegel: du von hinten, im Spiegel du mit geschwellter Brust | N |
 | 3.09 | 5:29.0 | 1.1 | S | I'd be great. | Im Spiegel hängt eine Medaille um deinen Hals | B |
 | 3.10 | 5:30.1 | 1.3 | S | I'd be up at six. | Im Spiegel joggst du, vor dem Spiegel hältst du dich am Waschbecken fest | B |
-| 3.11 | 5:31.4 | 2.3 | S | It's the rest of you I'm worried about. | Du schiebst den Vorhang neben dem Spiegel auf und musterst die Nachbarn gegenüber, alle in Unterhemden | B* |
-| 3.12 | 5:33.7 | 1.9 | E | I could have asked the machines. | ⇐ der Vorhang ist der einer Kabine, Cyan darunter, du lässt ihn zu | N |
+| 3.11 | 5:31.4 | 2.3 | S | It's the rest of you I'm worried about. | Du ziehst den Vorhang vor den Nachbarfenstern auf und wieder zu, er wird der Kabinenvorhang | B* |
+| 3.12 | 5:33.7 | 1.9 | E | I could have asked the machines. | ⇐ Drei Kabinen CLAUDE, ASTRA, GEMINI, die Schatten der Figuren mit Logo-Kopf hinter dem Vorhang, du gehst vorbei | N |
 | 3.13 | 5:35.6 | 5.1 | E | But there are people who really have been sent money, every month, with no conditions. | ⇐ du drehst dich um: Eine Landkarte der USA als dunkler Boden, darauf gehen warme Punkte an, vor jedem liegt jeden Monat ein Umschlag: NO CONDITIONS | N* |
-| 3.14 | 5:40.6 | 3.4 | E | It was less than in this plan, and it stopped after a while. | Neben den Punkten zwei Messlatten: LESS THAN THIS PLAN · AND IT ENDED | B |
+| 3.14 | 5:40.6 | 3.4 | E | It was less than in this plan, and it stopped after a while. | Goldene Monatspfosten unter der Linie LESS THAN THIS PLAN, dann leere Umrisse: AND IT ENDED | B |
 | 3.15 | 5:44.0 | 2.1 | S | I'd still rather go by them. | Du gehst zu einem der Punkte hin | B |
 | 3.16 | 5:46.1 | 4.9 | E | Tomas lived in Stockton, California, and he got five hundred dollars a month. | ⇐ der Punkt ist eine Straßenlaterne in Stockton: Tomas (Moosgrün) vor seinem Haus, $500 A MONTH am Briefkasten | N |
 | 3.17 | 5:51.1 | 2.1 | E | He had a chance at a better job. | ⇐ der Briefkasten klappt zur Bürotür BETTER JOB auf, sie steht einen Spalt offen | N |
 | 3.18 | 5:53.2 | 6.1 | E | But he was paid by the hour, and taking the day off for the interview would have cost him two hundred dollars. | Zwischen ihm und der Tür liegt ein Graben: ONE DAY OFF = −$200, seine Stechkarte hängt darüber | B* |
 | 3.19 | 5:59.3 | 2.5 | E | When the first payment came, he went. | Der Umschlag legt sich als Brett über den Graben, er geht hinüber | B* |
-| 3.20 | 6:01.8 | 4.4 | E | Michael Tubbs, the mayor back then, tells it in Tomas's words. | ⇐ die Tür wird die Leinwand eines Hörsaals: MICHAEL TUBBS · MAYOR OF STOCKTON BACK THEN, das Licht geht an | N |
+| 3.20 | 6:01.8 | 4.4 | E | Michael Tubbs, the mayor back then, tells it in Tomas's words. | ⇐ Ein kleiner Saal, Pult mit Namensschild MICHAEL TUBBS, niemand am Pult | N |
 | 3.21 | 6:06.2 | 11.9 | C | [CLIP C3] | [C3] echter Clip Michael Tubbs, danach schließt er sich in ein Rechteck der nächsten Szene |  |
 | 3.22 | 6:18.1 | 1.9 | S | That's almost too good. | ⇐ der Clip wird ein Bild in einem Fotoalbum mit Goldrand, die Kamera zieht zurück | N |
-| 3.23 | 6:20.0 | 2.4 | S | Had I just picked the nicest story? | Du blätterst: Die Seite davor und danach sind leer | B |
-| 3.24 | 6:22.4 | 1.8 | E | There was a much bigger study. | ⇐ das Album wird eine Tribüne: tausend Leute, jeder ein kleiner Kopf | N* |
-| 3.25 | 6:24.2 | 3.9 | E | A thousand people got a thousand dollars a month, for three years. | 1,000 PEOPLE × $1,000 A MONTH × 3 YEARS, ein Goldband läuft durch alle Reihen, drei Jahreszeitenrunden im Licht | B* |
-| 3.26 | 6:28.2 | 1.4 | S | Heather was one of them. | Ein Mensch steht auf: Heather (Bordeauxviolett) | B |
+| 3.23 | 6:20.0 | 2.4 | S | Had I just picked the nicest story? | Albumseiten mit leeren, gestrichelten Bildplätzen | B |
+| 3.24 | 6:22.4 | 1.8 | E | There was a much bigger study. | ⇐ Eine Tribüne mit genau 1.000 Plätzen | N* |
+| 3.25 | 6:24.2 | 3.9 | E | A thousand people got a thousand dollars a month, for three years. | Drei Tücher entrollen sich über der Tribüne: 1,000 PEOPLE · × $1,000 A MONTH · × 3 YEARS | B* |
+| 3.26 | 6:28.2 | 1.4 | S | Heather was one of them. | Das Jahreszeitenlicht wandert über die Tribüne, eine Frau in Violett steht auf | B |
 | 3.27 | 6:29.6 | 6.4 | S | When it began, she was getting out of an abusive relationship, and she had just lost her father, and her job. | ⇐ ihr Zimmer im Umzug: Drei Dinge verlassen den Raum nacheinander, ein zweites Paar Schuhe, ein gerahmtes Bild (Vater), ein Namensschild von der Arbeit | N |
 | 3.28 | 6:36.0 | 4.7 | E | "If I hadn't have had that money," she says, "I would've lost my apartment." | Das Zitat steht auf der Wohnungstür, unter deren Rahmen der goldene Umschlag wie ein Keil klemmt und sie offen hält. HEATHER | B* |
 | 3.29 | 6:40.7 | 5.0 | S | Later, she bought herself a tattoo machine, and now she's hoping to make a living from it. | ⇐ der Türkeil wird die Spitze einer Tätowiermaschine ganz nah, sie zieht eine feine Linie auf Übungshaut | N |
-| 3.30 | 6:45.6 | 6.8 | E | "I survived," she says, "I learned a new skill, and I learned that there are really good people in this world." | Die Linie schreibt das Zitat Wort für Wort als Ranke um einen Unterarm | B* |
+| 3.30 | 6:45.6 | 6.8 | E | "I survived," she says, "I learned a new skill, and I learned that there are really good people in this world." | Ein Übungsarm, vier Ranken wachsen unter vier Zeilen des Zitats | B* |
 | 3.31 | 6:52.4 | 2.7 | S | I wish they all sounded like that. | ⇐ die Ranke läuft aus und ist eine Landstraße bei Abend | N |
 | 3.32 | 6:55.1 | 2.0 | S | Nikisha was in the same study. | Nikisha (Tannengrün) steht an ihrem Ende vor dem Haus, drei Kinder auf der Veranda | B |
-| 3.33 | 6:57.1 | 5.5 | E | She has three children, and she lives out in the country, where the better jobs were an hour and a half away. | ⇐ die Straße von oben als Lineal: HOME · 1½ HOURS · BETTER JOBS, ihr Auto kriecht darüber | N* |
-| 3.34 | 7:02.6 | 3.2 | E | The ones nearby didn't pay enough to cover child care. | In der Nähe zwei kleine Läden: Der Lohnzettel wird neben CHILD CARE gelegt, CHILD CARE ist länger | B |
+| 3.33 | 6:57.1 | 5.5 | E | She has three children, and she lives out in the country, where the better jobs were an hour and a half away. | ⇐ Die Straße als Lineal von oben, 1½ HOURS als Maßlinie | N* |
+| 3.34 | 7:02.6 | 3.2 | E | The ones nearby didn't pay enough to cover child care. | Der Streifen PAY ist kürzer als CHILD CARE | B |
 | 3.35 | 7:05.8 | 6.3 | E | "I was grateful to receive it," she says, "but I don't really feel like it made a major difference in my life." | Das Zitat steht auf dem Straßenrand wie Reklametafeln hintereinander, das Auto fährt daran vorbei. NIKISHA | B* |
-| 3.36 | 7:12.1 | 1.8 | S | That one stayed with me. | ⇐ die letzte Tafel bleibt als Zettel an deiner Pinnwand hängen, alle anderen Geschichten rutschen herunter | N |
+| 3.36 | 7:12.1 | 1.8 | S | That one stayed with me. | ⇐ Die Fotos der anderen Geschichten fallen von der Pinnwand, eins bleibt | N |
 | 3.37 | 7:13.9 | 3.2 | E | A thousand dollars, and three kids. | Ein Umschlag, daneben drei Kinderteller; er deckt gerade einen | B |
 | 3.38 | 7:17.2 | 5.2 | E | So would this plan make a difference, if you're on your own with a child and the pay is low? | ⇐ der Teller wird die Wohnung einer Mutter mit Kind, darunter liegt der goldene Boden, sie steht noch auf dem Türsims | N |
 | 3.39 | 7:22.4 | 2.6 | E | Say you make twenty-five thousand dollars a year. | Klemmbrett an ihrer Wand: $25,000 A YEAR | B |
 | 3.40 | 7:25.0 | 3.1 | E | For the two of you, the plan sends three thousand a month. | Zwei Schuhpaare, groß und klein, auf dem Boden: $3,000 A MONTH | B* |
 | 3.41 | 7:28.1 | 2.0 | S | That sounded too good to me. | Du klopfst misstrauisch mit dem Knöchel gegen den Boden | B |
-| 3.42 | 7:30.1 | 3.7 | E | When there's new help, somebody usually cancels the old help. | ⇐ das Klopfen lässt an der Wand eine Hilfe nach der anderen vom Nagel fallen, sobald die neue aufgehängt wird | N |
+| 3.42 | 7:30.1 | 3.7 | E | When there's new help, somebody usually cancels the old help. | ⇐ Rettungsringe an blauer Bretterwand: NEW HELP hängt, OLD HELP fällt | N |
 | 3.43 | 7:33.8 | 2.4 | E | So we did the math the mean way. | ⇐ das Klemmbrett ganz nah, dunkle Tinte: THE MEAN WAY | N* |
-| 3.44 | 7:36.2 | 1.8 | E | The food assistance is gone. | − FOOD ASSISTANCE, die Zeile wird durchgestrichen | B |
-| 3.45 | 7:37.9 | 1.6 | E | Two tax credits are gone. | − TWO TAX CREDITS | B |
-| 3.46 | 7:39.5 | 5.1 | E | A third of your wages goes back to the pot, and the new sales tax sits on what you buy. | − ⅓ OF WAGES, dann − SALES TAX auf der Einkaufstüte | B |
+| 3.44 | 7:36.2 | 1.8 | E | The food assistance is gone. | Neben dem Klemmbrett ein Korb, FOOD ASSISTANCE wird durchgestrichen | B |
+| 3.45 | 7:37.9 | 1.6 | E | Two tax credits are gone. | Zwei Marken TAX CREDIT werden durchgestrichen | B |
+| 3.46 | 7:39.5 | 5.1 | E | A third of your wages goes back to the pot, and the new sales tax sits on what you buy. | Ein Lohnstreifen, ein Drittel davon geht in THE POT, dann eine Tüte SALES TAX | B |
 | 3.47 | 7:44.7 | 2.9 | E | You're still ahead, by at least nine thousand a year. | Trotzdem bleibt unten: AT LEAST $9,000 A YEAR AHEAD | B* |
 | 3.48 | 7:47.6 | 5.8 | S | So when the transmission in your car goes, you swear, you get it fixed, and that's the end of the story. | ⇐ das Klemmbrett hängt in der Werkstatt, darüber ihr Auto auf der Hebebühne, das Getriebe liegt auf dem Boden; sie flucht, zahlt, fährt weg | N |
-| 3.49 | 7:53.4 | 2.8 | E | Today, that story can go on for years. | Dieselbe Rechnung ohne Boden: aus der einen Seite fällt eine Ziehharmonika aus Mahnungen, Jahr um Jahr | B* |
-| 3.50 | 7:56.1 | 1.0 | S | Good for you. | Das Auto hupt einmal | B |
+| 3.49 | 7:53.4 | 2.8 | E | Today, that story can go on for years. | TODAY auf dem Klemmbrett, daraus faltet sich eine Papier-Ziehharmonika YEAR 1, YEAR 2 … | B* |
+| 3.50 | 7:56.1 | 1.0 | S | Good for you. | Die Kamera fährt am Torpfosten der Werkstatt vorbei auf die Straße, das Auto fährt nach rechts | B |
 | 3.51 | 7:57.1 | 4.1 | E | But if you can get by on less work, wouldn't you do less? | ⇐ das Auto parkt vor der Arbeit, der Zeiger der Parkuhr zeigt WORK LESS?; der Fuß bleibt über der Bremse | N |
 | 3.52 | 8:01.2 | 1.2 | E | People did. | Die Parkuhr rattert eine Raste zurück | B* |
 | 3.53 | 8:02.4 | 4.8 | E | On average, in that big study, they worked one to two hours a week less. | ⇐ ihr Zifferblatt wird eine Arbeitswoche als Band aus 40 Kacheln: Eine bis zwei klappen heraus, ON AVERAGE 1–2 HOURS LESS A WEEK | N* |
@@ -280,48 +280,48 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 5.15 | 13:06.6 | 1.7 | S | So let's make it you. | Der Stuhl dreht sich: Der Rücken trägt eine gelbe Jacke | B* |
 | 5.16 | 13:08.3 | 3.0 | S | You own a company that makes shower doors. | ⇐ dein Firmenschild geht über einer Halle an: SHOWER DOORS, dahinter Duschtüren in Reihen wie ein Wald aus Glas | N* |
 | 5.17 | 13:11.3 | 2.3 | S | You didn't set out to replace anybody. | ⇐ zwischen den Glasscheiben stehst du mit deinen Leuten von früher bei einem Betriebsfoto | N |
-| 5.18 | 13:13.6 | 5.9 | E | Your competitor bought the machines, so you bought the machines, and it turned into the best year you've ever had. | Drei Beats: gegenüber gehen beim Konkurrenten Cyan-Lichter an, dann bei dir, dann schießt die Jahreskurve als Reihe immer höherer Duschtüren nach oben: BEST YEAR EVER | B* |
+| 5.18 | 13:13.6 | 5.9 | E | Your competitor bought the machines, so you bought the machines, and it turned into the best year you've ever had. | Die Kamera fährt aus dem Betriebsfoto auf die Straße: gegenüber ALSO SHOWER DOORS mit Maschinen, dann bei dir, deine Leute gehen; auf dem Dach wachsen sechs Türen: BEST YEAR EVER | B* |
 | 5.19 | 13:19.5 | 3.3 | E | Then a letter comes, and it wants a large piece of that year. | ⇐ die höchste Tür wird ein Brief, größer als du, mit einem herausgetrennten Stück in der Form deines Jahres | N |
 | 5.20 | 13:22.8 | 1.5 | S | I'd be furious. | Du zerknüllst den Rand | B |
 | 5.21 | 13:24.3 | 2.9 | S | I'd think I was being punished for getting it right. | Eine Siegerschleife hängt an dir, ein Strafzettel klebt darauf | B |
 | 5.22 | 13:27.2 | 5.4 | E | If half the pay disappears, owners like you bring in about two-thirds of the new money. | ⇐ der Strafzettel wird die Säulenansicht: Unter dem gerissenen Boden wachsen neue Säulen aus Duschtürglas und Gold, OWNERS: ABOUT ⅔ OF THE NEW MONEY | N* |
 | 5.23 | 13:32.5 | 2.4 | S | I expected the plan to break right there. | Du wartest auf den Knacks, die Hand an der Säule | B |
-| 5.24 | 13:35.0 | 3.0 | E | But you used to pay those wages, and now you don't. | ⇐ dein Lohnbuch, zwei Seiten: WAGES YOU USED TO PAY, lang; auf der anderen Seite jetzt leer | N |
-| 5.25 | 13:38.0 | 3.9 | E | Even after the whole bill, owners keep more than they do today. | Der ganze Brief legt sich in die leere Seite, es bleibt ein goldener Rand: OWNERS KEEP MORE THAN TODAY | B* |
-| 5.26 | 13:41.8 | 3.8 | E | As long as nearly everyone still has a job, though, you keep less. | ⇐ das Buch blättert zurück: Alle Leute sitzen noch an ihren Plätzen, der goldene Rand schrumpft: NEARLY EVERYONE STILL HAS A JOB | N |
-| 5.27 | 13:45.6 | 2.9 | S | You'd be paying for a disaster that hasn't happened. | Du zahlst an der Kasse für einen Sandsack, draußen scheint die Sonne | B |
-| 5.28 | 13:48.5 | 4.4 | S | If I were you, I'd tell them, fine, call me when the jobs are gone. | ⇐ du am Schreibtischtelefon: CALL ME WHEN THE JOBS ARE GONE, du legst auf | N |
+| 5.24 | 13:35.0 | 3.0 | E | But you used to pay those wages, and now you don't. | ⇐ Lohnbuch: Die Lohnzeilen wandern von WAGES YOU USED TO PAY auf die Seite NOW | N |
+| 5.25 | 13:38.0 | 3.9 | E | Even after the whole bill, owners keep more than they do today. | Der ganze Brief THE WHOLE BILL legt sich auf diese Löhne, unten schaut Gold heraus: OWNERS KEEP MORE THAN TODAY | B* |
+| 5.26 | 13:41.8 | 3.8 | E | As long as nearly everyone still has a job, though, you keep less. | ⇐ Die Seite blättert zurück, Papierleute klappen an ihren Tischen auf, ein Platz ist gestrichelt leer: YOU KEEP LESS | N |
+| 5.27 | 13:45.6 | 2.9 | S | You'd be paying for a disaster that hasn't happened. | Du stapelst Sandsäcke in der Sonne, an der Mauer hängt die Quittung FLOOD WALL PAID | B |
+| 5.28 | 13:48.5 | 4.4 | S | If I were you, I'd tell them, fine, call me when the jobs are gone. | ⇐ Die Worte stehen draußen auf den Telefondrähten und hüpfen, als du auflegst | N |
 | 5.29 | 13:52.8 | 2.4 | S | Then I tried to picture that call. | ⇐ das Telefon klingelt in einem leeren Flur des Kapitols | N |
 | 5.30 | 13:55.2 | 6.8 | E | Millions of people are out of work, the rent is due on Friday, and Congress is just starting to argue about it. | Drei Beats: Schlange um den Block, RENT DUE FRIDAY an jeder Tür, im Saal werden erst die Stühle gerückt | B* |
-| 5.31 | 14:02.0 | 2.6 | E | Claude's plan has the argument beforehand. | ⇐ ein Heizungsthermostat an der Wand: Er wird jetzt eingestellt, im Sommer | N* |
+| 5.31 | 14:02.0 | 2.6 | E | Claude's plan has the argument beforehand. | ⇐ Claude auf der Leiter stellt das Thermostat TAX ON PROFITS ein, daneben ein Fenster mit WAGES | N* |
 | 5.32 | 14:04.5 | 2.7 | E | Its tax on profits starts at twelve percent. | TAX ON PROFITS, der Zeiger steht auf 12 % | B* |
-| 5.33 | 14:07.3 | 5.3 | E | If wages disappear, it climbs by itself, up to forty-five, without another vote. | Draußen erlöschen Lohntüten, der Zeiger klettert von selbst bis 45 %: NO SECOND VOTE | B* |
-| 5.34 | 14:12.6 | 4.1 | E | And if all of this turns out to be exaggerated, it never climbs. | Sie gehen wieder an, der Zeiger bleibt auf 12 % | B |
-| 5.35 | 14:16.7 | 2.2 | S | In your place, I'd move. | ⇐ das Thermostat fällt in einen Karton, du ziehst um | N |
+| 5.33 | 14:07.3 | 5.3 | E | If wages disappear, it climbs by itself, up to forty-five, without another vote. | Im Fenster wird es Winter, die Lohnlampen gehen aus, der Zeiger klettert allein: NO SECOND VOTE | B* |
+| 5.34 | 14:12.6 | 4.1 | E | And if all of this turns out to be exaggerated, it never climbs. | Lampen und Sommer kommen wieder, der Zeiger geht von 45 % zurück und bleibt auf 12 % | B |
+| 5.35 | 14:16.7 | 2.2 | S | In your place, I'd move. | ⇐ Das Zifferblatt wird der Mond, du ruderst mit Kartons und gelbem Briefkasten los | N |
 | 5.36 | 14:18.9 | 4.7 | E | At least the mailbox, to one of those islands that seem to have more companies than people. | Kleine Insel, mehr Briefkästen als Palmen, du schraubst deinen gelben dazu | B* |
-| 5.37 | 14:23.6 | 1.9 | E | All three had seen that coming. | Drei Cyan-Lichter liegen schon am Strand | B |
-| 5.38 | 14:25.5 | 2.3 | E | They only look at where the shower doors go. | ⇐ eine Duschtür auf der Reise: Schiff, Lkw, Ladentür; die Linie auf der Landkarte ist die Rechnung | N |
+| 5.37 | 14:23.6 | 1.9 | E | All three had seen that coming. | Claude, Astra und Gemini sitzen schon winkend am Strand | B |
+| 5.38 | 14:25.5 | 2.3 | E | They only look at where the shower doors go. | ⇐ Karte der USA: Die Tür fährt per Lkw auf der goldenen Linie nach Ohio, die drei schauen ihr nach | N |
 | 5.39 | 14:27.8 | 5.2 | S | Somebody in Ohio slides one open, soaking wet, and you made that money in America. | ⇐ Badezimmer in Ohio: Eine nasse Silhouette schiebt deine Tür auf, Dampf; ein goldener Faden läuft von ihrem Griff in die Landkarte: SOLD IN AMERICA = TAXED IN AMERICA | N* |
 | 5.40 | 14:33.1 | 1.4 | S | But why should you pay at all? | ⇐ du vor dem Briefkasten, die Arme offen: WHY ME? | N |
-| 5.41 | 14:34.4 | 1.3 | E | You took out the loan. | Der Kreditvertrag klappt hinter dir auf wie eine Schleppe | B |
-| 5.42 | 14:35.8 | 4.0 | S | What does somebody three states away have to do with your shower doors? | Drei Bundesstaaten weiter winkt ein Fremder im Bademantel | B* |
-| 5.43 | 14:39.8 | 1.6 | S | I was on your side. | ⇐ eine Tribünenbank: du als Besitzer im gelben Mantel, neben dir legt sich eine Hand mit dem Werkstatt-Kugelschreiber auf die Lehne (der Erzähler, nur als Hand) | N |
+| 5.41 | 14:34.4 | 1.3 | E | You took out the loan. | Der Vertrag LOAN rollt sich hinter dir als Straße aus | B |
+| 5.42 | 14:35.8 | 4.0 | S | What does somebody three states away have to do with your shower doors? | Flug über drei Schlagbäume zu einem Fremden im Bademantel vor seiner Haustür | B* |
+| 5.43 | 14:39.8 | 1.6 | S | I was on your side. | ⇐ Eine Bank von hinten, auf der Lehne steht YOUR SIDE | N |
 | 5.44 | 14:41.3 | 3.3 | S | What changed my mind was a stupid little question. | Eine kleine Frage rollt uns als Murmel vor die Füße | B |
 | 5.45 | 14:44.6 | 2.8 | E | How does the machine know what a shower door is? | ⇐ die Murmel ist das Auge der Maschine, ganz nah: Sie betrachtet eine Duschtür und zerlegt sie in Wörter. HOW DOES IT KNOW? | N* |
 | 5.46 | 14:47.4 | 2.4 | S | Nobody at your company sat down with it. | Der Lehrstuhl neben ihr war nie besetzt: ein Hocker mit Schutzfolie | B |
 | 5.47 | 14:49.8 | 4.6 | E | It had read manuals that somebody once had to write, probably on a deadline. | ⇐ hinein in die Maschine: Ihr Inneres ist eine Halle aus Handbüchern, ganz hinten tippt jemand um Mitternacht unter einer Lampe | N |
 | 5.48 | 14:54.4 | 1.3 | E | Angry reviews. | Einsterne-Bewertungen hängen wie Fledermäuse von der Decke | B |
-| 5.49 | 14:55.6 | 4.2 | E | Two strangers arguing at one in the morning about why the bottom seal leaks. | ⇐ zwei erleuchtete Fenster in zwei Städten, 1:07 AM, dazwischen fliegen Sprechblasen über das ganze Land: THE BOTTOM SEAL | N* |
+| 5.49 | 14:55.6 | 4.2 | E | Two strangers arguing at one in the morning about why the bottom seal leaks. | ⇐ Zwei erleuchtete Fenster um 1 AM streiten in Sprechblasen über THE BOTTOM SEAL | N* |
 | 5.50 | 14:59.9 | 5.5 | E | And a third one, who knew the answer, typed it out for nothing, and was never heard from again. | Ein drittes Fenster geht an, eine einzige ruhige Zeile kommt heraus, es geht wieder aus | B* |
-| 5.51 | 15:05.4 | 5.3 | E | If you've ever told a stranger online how to fix a toilet, it may have read that, too. | ⇐ die Zeile fließt durch ein Rohr und eine Toilette kopfüber: Dein alter Forenbeitrag liegt auch in der Halle | N |
+| 5.51 | 15:05.4 | 5.3 | E | If you've ever told a stranger online how to fix a toilet, it may have read that, too. | ⇐ Schnitt durch Toilette und Rohr: HOW TO FIX A TOILET wird zur Maschine hinuntergespült | N |
 | 5.52 | 15:10.7 | 3.6 | S | This next part is me talking, don't blame the machines for it. | ⇐ du trittst vor die drei Kabinen und ziehst ihre Vorhänge zu, das Licht fällt nur noch auf dich | N |
 | 5.53 | 15:14.3 | 3.1 | S | You paid for the thing, and you should make good money with it. | Du klopfst der Maschine auf das Gehäuse, der Kaufbeleg klebt daran | B |
 | 5.54 | 15:17.4 | 4.7 | E | But a lot of what it can do came from everyone else, and they've never seen a cent. | ⇐ das Gehäuse wird durchsichtig: Sie ist aus Millionen kleiner beschriebener Zettel gebaut, jeder mit der Handschrift von jemandem; darunter ein leeres Tellerchen | N* |
 | 5.55 | 15:22.0 | 3.8 | E | If some of the profit goes back to them, I'd call that back pay. | Von oben fällt Gold an den Zetteln entlang zurück zu den Leuten: BACK PAY | B* |
-| 5.56 | 15:25.9 | 2.9 | E | Now I knew who should pay, and why. | ⇐ das Klemmbrett: WHO PAYS bekommt einen Namen und einen Grund | N |
+| 5.56 | 15:25.9 | 2.9 | E | Now I knew who should pay, and why. | ⇐ Klemmbrett: WHO PAYS: OWNERS, WHY: IT'S FAIR | N |
 | 5.57 | 15:28.7 | 3.0 | S | But being fair doesn't cover anybody's rent. | Ein Vermieter hält die offene Hand hin, du legst FAIR hinein, er schaut darauf | B |
-| 5.58 | 15:31.7 | 1.8 | E | Trillions were missing. | Das Loch von oben, die Marke TRILLIONS blinkt nicht, sie wartet | B |
-| 5.59 | 15:33.5 | 2.4 | S | Is this enough? | ⇐ die neuen Glassäulen tragen den Boden bis kurz vor das Loch, du hebst den Fuß: IS THIS ENOUGH? | N* MR |
+| 5.58 | 15:31.7 | 1.8 | E | Trillions were missing. | Das Loch gestrichelt mit TRILLIONS, du am Rand | B |
+| 5.59 | 15:33.5 | 2.4 | S | Is this enough? | ⇐ Neue Säulen und Bretter engen das Loch ein, du gehst bis an die Kante und hebst den Fuß: IS THIS ENOUGH? | N* MR |
 | 5.60 | 15:35.9 | 6.2 | E | I had each of them lay out every dollar in and every dollar out, with half of all pay gone. | Harter Schnitt: Drei Rechnungen als drei Bahnen über den Hallenboden, jede Zeile ein Schritt; HALF OF ALL PAY GONE am Anfang jeder Bahn | N* |
 | 5.61 | 15:42.1 | 2.3 | E | Then I had every sum checked again. | Eine zweite Hand mit anderem Stift geht jede Summe noch einmal ab | B |
 | 5.62 | 15:44.4 | 3.8 | E | The machines do the work, and their owners pay in. | ⇐ die Bahnen werden zwei Ströme: Maschinen arbeiten, Besitzer zahlen ein, beide laufen in den Topf | N |
