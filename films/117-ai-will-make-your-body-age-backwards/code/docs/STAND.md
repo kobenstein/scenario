@@ -17,5 +17,4 @@
 1. Clip-Schnitte aus `uebergabe/117` im privaten Repo (kommen von Konto A), dann `bash code/audio/rerun.sh <clips>`.
 2. Endrender auf GitHub (`code/render-job.json`), Master. **Endstand Lino zeigen, erst danach hochladen.**
 3. GitHub legt die Teile auf wechselnde Speicher (`productionresultssa…`). Den gemeldeten mit `update_environment` freigeben, dann `cloud_render.mjs fetch` noch einmal.
-- fal-Grenze 20 Euro pro Film, Liste in `verbrauch.md`.
 - `pruefen.mjs` braucht viel Speicher: immer in Stücken von 15 bis 40 s (`--from`, `--to`).
