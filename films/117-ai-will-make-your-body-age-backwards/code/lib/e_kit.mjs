@@ -13,6 +13,34 @@ export const change = (ctx, u, before, after, from = 0.34, to = 0.6) => {
   if (u < to) before(ctx);
   faded(ctx, s2(lin(from, to, u)), after);
 };
+/**
+ * The new picture does not shimmer through the old one, it comes over the page from one side behind a wide soft edge, so nobody stands there twice.
+ * angle = where it runs to: 0 to the right, Math.PI to the left, Math.PI / 2 down, -Math.PI / 2 up · share 0..1 = how far it is · wide = width of the edge as a share of the page
+ */
+export function sweep(ctx, share, after, { angle = Math.PI, wide = 0.42 } = {}) {
+  if (share <= 0) return;
+  if (share >= 1) { ctx.save(); ctx.globalAlpha = 1; after(ctx); ctx.restore(); return; }
+  const [page, c] = memo('e sweep', () => ({ pair: canvas() })).pair;
+  c.reset();
+  c.setTransform(ctx.getTransform());
+  after(c);
+  c.resetTransform(); // the edge runs over the page, however the picture lies on it
+  const [dx, dy] = [Math.cos(angle), Math.sin(angle)];
+  const long = Math.abs(dx) * (W + 160) + Math.abs(dy) * (H + 160);
+  const edge = -0.5 * long + share * (1 + wide) * long; // how far the front of it has come from the middle of the page
+  const mask = c.createLinearGradient(W / 2 + dx * (edge - wide * long), H / 2 + dy * (edge - wide * long), W / 2 + dx * edge, H / 2 + dy * edge);
+  for (let i = 0; i <= 8; i++) mask.addColorStop(i / 8, `rgba(0,0,0,${1 - s2(i / 8)})`);
+  c.globalCompositeOperation = 'destination-in';
+  c.fillStyle = mask;
+  c.fillRect(0, 0, W, H);
+  ctx.save();
+  ctx.globalAlpha = 1;
+  ctx.resetTransform();
+  ctx.drawImage(page, 0, 0);
+  ctx.restore();
+}
+/** Any way from picture to picture, in which the new one sweeps in between from and to (of u) instead of fading in. The way itself has to fade over the same stretch */
+export const swept = (fn, from, to, options) => (ctx, u, before, after, t, s) => fn(ctx, u, before, u >= to ? after : (c) => sweep(c, lin(from, to, u), after, options), t, s);
 /** A transition with exact ends: middle(ctx, u) is only asked in between */
 export const between = (middle) => (ctx, u, before, after, t, s) => {
   if (u <= 0) return before(ctx);

@@ -12,8 +12,8 @@ export { shotOf } from './d_kit.mjs';
 export const page = (ctx, key, draw) => ctx.drawImage(art(`f ${key}`, W + 240, H + 240, (c) => { c.translate(120, 120); draw(c); }, 1), -120, -120);
 /** Ground of a page() with its light at (x, y) */
 /** The far half of every sky and wall is deeper than its stops say, so that the light has something to stand out from */
-const deeper = (stops) => stops.map(([at, colour]) => [at, at < 0.75 ? mixHex(colour, '#15103a', 0.4 * (1 - at / 0.75)) : colour]);
-export const dusk = (c, x, y, reach, stops, options = {}) => lay(c, x, y, reach, deeper(stops), { seed: 301, ...options });
+const deeper = (stops) => stops.map(([at, colour]) => [at, at < 0.88 ? mixHex(colour, '#15103a', 0.6 * (1 - at / 0.88)) : colour]);
+export const dusk = (c, x, y, reach, stops, options = {}) => lay(c, x, y, reach * 0.86, deeper(stops), { seed: 301, ...options });
 /** When a phrase is said, seen from any shot: at(s, 'S.21', 'nursing') */
 export const at = (s, row, phrase, nth = 0) => s.T.G(phrase, nth, s.r(row) - 0.3);
 

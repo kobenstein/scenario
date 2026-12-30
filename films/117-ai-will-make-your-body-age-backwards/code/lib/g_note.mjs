@@ -1,5 +1,5 @@
 // S.49, S.50: the notebook with two plain lines, your blood pressure and how far you carry the full suitcase.
-import { art, clamp, form, LOOK, mix, scrawl, type, widthOf } from '../../../../bausatz/index.mjs';
+import { art, clamp, form, LOOK, mix, s2, scrawl, type, widthOf } from '../../../../bausatz/index.mjs';
 import { hand, handAt, makeThing, POSE, space, turnedBody } from '../../../../bausatz/hands.mjs';
 import { blot, faded, lay, lineOf, scenery, suitcase, upTo } from './g_kit.mjs';
 import { body, fade, you } from './signs.mjs';
@@ -63,10 +63,10 @@ function post(c, metres, up) {
   });
 }
 /**
- * The open notebook. title, value, second 0..1 = what is written of BLOOD PRESSURE, of its numbers and of SUITCASE · go 0..1 = your way along the second line,
+ * The open notebook. title, value, second 0..1 = what is written of BLOOD PRESSURE, of its numbers and of SUITCASE, hop1 0..1 = the hand goes down to the second line · go 0..1 = your way along the second line,
  * stand 0..1 = the suitcase stands and you let go, stroke 0..1 = the crooked mark beside it, hop 0..1 = the hand goes from there to the number, number 0..1 = the metres
  */
-export function notebook(ctx, t, { title, value, second, go, stand, stroke, hop, number }) {
+export function notebook(ctx, t, { title, value, hop1, second, go, stand, stroke, hop, number }) {
   scenery(ctx, 'notebook', (c) => {
     lay(c, 420, 100, 1500, [[0, '#4a2f78'], [0.35, '#8a4f88'], [0.7, '#d08a80'], [1, '#ffcf98']], { base: 0.1, seed: 241 });
     const page = [[150, -140], [1900, -140], [1990, 1210], [40, 1210]];
@@ -92,13 +92,15 @@ export function notebook(ctx, t, { title, value, second, go, stand, stroke, hop,
     const size = 0.33 * h;
     const swing = Math.sin(2 * Math.PI * ph) * amp;
     const tilt = 0.03 * swing;
-    faded(ctx, Math.min(1, go * 14), (c) => {
-      blot(c, x - 10, LINE + 3, 150, 15, '#8a5a96', 0.5);
-      const case_ = () => suitcase(c, mix(x + 0.055 * h + 7 * swing, ENDSAT, stand), mix(LINE - 0.078 * h, LINE - 2, stand), size, { handle: 0, rot: tilt, lit: 0.6, side: -1 });
-      if (stand > 0.5) case_();
-      you(c, x, LINE, h, { t, yaw: 1, age: 60, stoop: 0.12 - 0.08 * stand, ph, amp, lean: -14 * (1 - stand), arms: { r: stand > 0 ? [mix(52, 26, stand), -128, mix(442, 470, stand)] : [52 + 18 * swing, -128, 442], l: 'down' }, l: 1, r: 0.3, top: 0.7, shade: 0.55 });
-      if (stand <= 0.5) case_();
-    });
+    const drawn = s2(Math.min(1, go * 9)); // you are drawn from the shoes up, never see-through
+    ctx.save();
+    if (drawn < 1) { ctx.beginPath(); ctx.rect(x - h, LINE + 40 - (h + 80) * drawn, 2 * h, (h + 80) * drawn); ctx.clip(); }
+    blot(ctx, x - 10, LINE + 3, 150, 15, '#8a5a96', 0.5);
+    const case_ = () => suitcase(ctx, mix(x + 0.055 * h + 7 * swing, ENDSAT, stand), mix(LINE - 0.078 * h, LINE - 2, stand), size, { handle: 0, rot: tilt, lit: 0.6, side: -1 });
+    if (stand > 0.5) case_();
+    you(ctx, x, LINE, h, { t, yaw: 1, age: 60, stoop: 0.12 - 0.08 * stand, ph, amp, lean: -14 * (1 - stand), arms: { r: stand > 0 ? [mix(52, 26, stand), -128, mix(442, 470, stand)] : [52 + 18 * swing, -128, 442], l: 'down' }, l: 1, r: 0.3, top: 0.7, shade: 0.55 });
+    if (stand <= 0.5) case_();
+    ctx.restore();
   }
   // the crooked mark and the number beside it
   const mark = upTo([[MARK, LINE - 150], [MARK - 9, LINE - 96], [MARK + 7, LINE - 44], [MARK - 4, LINE + 10], [MARK + 4, LINE + 46]], stroke);
@@ -106,8 +108,9 @@ export function notebook(ctx, t, { title, value, second, go, stand, stroke, hop,
   const four = number > 0 ? figures(ctx, `${FAR} m`, MARK - 74, LINE - 182, 104, number) : null;
   // the hand writes each of them
   if (second < 1) {
-    const place = three ?? two ?? one;
-    pencilHand(ctx, ...place);
+    const down = (k) => mix(two[k], [380, 470][k], hop1);
+    const place = three ?? (two ? [down(0), down(1)] : one);
+    pencilHand(ctx, ...place, 30 * Math.sin(Math.PI * hop1));
   } else if (go < 0.25) pencilHand(ctx, 640 + 6400 * go, 486 + 900 * go, 40);
   if (stroke > 0 || stand > 0) { const from = mark.at(-1); const place = four ?? [mix(from[0], MARK - 74, hop), mix(from[1], LINE - 192, hop)]; const far = 1 - stand; pencilHand(ctx, place[0] + 700 * far, place[1] + 300 * far, stroke > 0 ? 0 : 30); }
 }

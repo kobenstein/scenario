@@ -7,7 +7,16 @@ export const WINDOW = { x: 520, y: 40, w: 880, h: 560 };
 /** The three groups: feet, height, middle and half width. The first one trains with the heavy bar */
 export const GROUPS = [{ x: 960, y: 1010, h: 590, half: 540 }, { x: 262, y: 806, h: 372, half: 236 }, { x: 1658, y: 806, h: 372, half: 236 }];
 export const kneeOf = ({ y, h }) => y - h * 0.255;
-const FRONT = [['teal', 'silver', 'short'], ['rose', 'white', 'bun'], ['indigo', 'silver', 'bob'], ['moss', 'white', 'short'], ['plum', 'silver', 'curl']];
+/** Five people, not one five times: h = height, w = how stout, dy = a step nearer, short = tracksuit top, legs = its trousers, rest = what the hands do without the bar: [left, right] = [across, height, elbow] in units of the body */
+const TRACK = { grey: ['#4c5284', '#ffd9a8', '#23274f'], wine: ['#6a3a62', '#ffc8a0', '#321c40'], sea: ['#2f6272', '#c8f0dc', '#173348'], night: ['#1b2454', '#d8a868', '#0d1236'] };
+const HANGS = [140, -440, 1];
+const FRONT = [
+  { look: 'teal', hair: 'silver', cut: 'short', h: 626, w: 0.96, dy: -6, short: 1, legs: 'grey', rest: [[112, -536, 1], [112, -536, 1]] },
+  { look: 'rose', hair: 'white', cut: 'bun', h: 528, w: 1.1, dy: 12, short: 0, legs: 'night', rest: [[22, -520, 1], [22, -516, 1]] },
+  { look: 'indigo', hair: 'silver', cut: 'bob', h: 584, w: 0.94, dy: -2, short: 1, legs: 'wine', rest: [HANGS, [226, -1000, -1]] },
+  { look: 'moss', hair: 'white', cut: 'short', h: 556, w: 1.2, dy: 14, short: 1, legs: 'sea', rest: [HANGS, [112, -536, 1]] },
+  { look: 'plum', hair: 'silver', cut: 'curl', h: 606, w: 0.92, dy: 0, short: 0, legs: 'night', rest: [HANGS, HANGS] },
+];
 const SIDES = [[['sand', 'silver', 'bob'], ['slate', 'white', 'short'], ['rose', 'silver', 'short'], ['teal', 'white', 'curl']], [['sky', 'white', 'short'], ['plum', 'silver', 'bun'], ['moss', 'silver', 'short'], ['sand', 'white', 'bob']]];
 const SEASONS = [['#e890a8', '#ffe4dc', '#8a4a88'], ['#5f9a5c', '#e0f4a4', '#2f5a6a'], ['#d9803c', '#ffd98a', '#7a3a5c'], ['#b8a8d0', '#f4eeff', '#6a5a9a'], ['#e890a8', '#ffe4dc', '#8a4a88']];
 /** The tree outside. year = how many years have passed, 0 = spring of the first; the trunk grows a ring with every one */
@@ -71,20 +80,31 @@ export function gym(ctx, t, { bend = 0, year = 0, line = 0, slip = 0, rest = 0, 
       const px = x + (i - 1.5) * 118;
       const py = y + (i % 2 ? 12 : 0);
       blot(ctx, px, py - 2, 62, 9, '#3a2050', 0.6);
-      personF(ctx, px, py, h, { t: t + i * 1.7 + g, look: aged(look, hair), hair: cut, arms: g ? (i % 2 ? 'pocket' : 'down') : 'reach', raise: g ? 0 : (0.45 + 0.25 * Math.sin(t * 2.2 + i)) * (1 - slip), sit: 0.3 * slip, nod: -0.5 * slip, l: g ? 1 : 0.15, r: g ? 0.15 : 1, shade: 0.7 });
+      personF(ctx, px, py, h * [1.03, 0.9, 1.07, 0.95][(i + g) % 4], { t: t + i * 1.7 + g, look: { ...aged(look, hair), legs: TRACK[['grey', 'night', 'wine', 'sea'][(i + 2 * g) % 4]] }, short: i % 2 ? 0 : 1, hair: cut, arms: g ? (i % 2 ? 'pocket' : 'down') : 'reach', raise: g ? 0 : (0.45 + 0.25 * Math.sin(t * 2.2 + i)) * (1 - slip), sit: 0.3 * slip, nod: -0.5 * slip, l: g ? 1 : 0.15, r: g ? 0.15 : 1, shade: 0.7 });
     });
   });
   // the front group with its bar
-  const { x, y, h } = GROUPS[0];
+  const { x, y } = GROUPS[0];
   const free = s2(clamp(rest * 3)); // hands let go
   const bar = mix(barY(bend), y - 100, s2(clamp(rest * 3.2)) ** 1.6);
   const roll = -2300 * clamp(rest * 1.5 - 0.5) ** 1.7;
-  FRONT.forEach(([look, hair, cut], i) => {
+  FRONT.forEach((one, i) => {
     const px = x + (i - 2) * 206;
-    const tone = aged(look, hair);
-    blot(ctx, px, y - 3, 110, 15, '#3a2050', 0.7);
-    personF(ctx, px, y, h, { t: 0, look: tone, hair: cut, arms: 'none', sit: 0.82 * bend, lean: 0, nod: 0.06 * Math.sin(t + i), l: 0.75, r: 0.75, shade: 0.8 });
-    scaled(ctx, px, y, h / 1000, (c) => { for (const side of [-1, 1]) reachArm(c, [side * 112, -768 + 176 * bend], [side * mix(128, 150, free), mix(((barY(bend) - y) / h) * 1000, -438, free)], tone, { w: 50, first: 166, second: 166, bend: -side, l: side < 0 ? 0.8 : 0.1, r: side > 0 ? 0.8 : 0.1 }); });
+    const py = y + one.dy;
+    const tone = { ...aged(one.look, one.hair), legs: TRACK[one.legs] };
+    const up = (at) => ((barY(at) - py) / one.h) * 1000; // where the bar is, in the units of this body
+    const long = Math.min(196, Math.max(166, (768 + up(0)) / 2 + 3, (592 + up(1)) / 2 + 3)); // arms long enough for it in both postures
+    blot(ctx, px, py - 3, 110 * one.w, 15, '#3a2050', 0.7);
+    ctx.save();
+    ctx.translate(px, 0);
+    ctx.scale(one.w, 1);
+    ctx.translate(-px, 0);
+    personF(ctx, px, py, one.h, { t: 0, look: tone, hair: one.cut, short: one.short, arms: 'none', sit: 0.82 * bend, lean: 0, nod: 0.06 * Math.sin(t + i), l: 0.75, r: 0.75, shade: 0.8 });
+    scaled(ctx, px, py, one.h / 1000, (c) => [-1, 1].forEach((side, k) => {
+      const [rx, ry, out] = one.rest[k];
+      reachArm(c, [side * 112, -768 + 176 * bend], [side * mix(128, rx, free), mix(up(bend), ry, free)], tone, { w: 50, first: long, second: long, bend: -side * mix(1, out, free), l: side < 0 ? 0.8 : 0.1, r: side > 0 ? 0.8 : 0.1 });
+    }));
+    ctx.restore();
   });
   if (held > 0 && rest < 1) faded(ctx, held, (c) => {
     c.translate(roll, 0);
@@ -92,7 +112,7 @@ export function gym(ctx, t, { bend = 0, year = 0, line = 0, slip = 0, rest = 0, 
     plates(c, BAR[0] - 20, bar, -1);
     plates(c, BAR[1] + 20, bar, 1);
   });
-  if (rest < 0.2) faded(ctx, held * (1 - s2(clamp(rest * 5))), (c) => FRONT.forEach(([look, hair], i) => { const skin = aged(look, hair).skin; for (const side of [-1, 1]) { const hx = x + (i - 2) * 206 + side * 128 * (h / 1000); body(c, (q) => q.roundRect(hx - 17, barY(bend) - 17, 34, 36, 14), skin[0], fade(hx, bar - 22, hx, bar + 6, skin[1], 0.9)); } })); // fingers close round it
+  if (rest < 0.2) faded(ctx, held * (1 - s2(clamp(rest * 5))), (c) => FRONT.forEach((one, i) => { const skin = aged(one.look, one.hair).skin; for (const side of [-1, 1]) { const hx = x + (i - 2) * 206 + side * 128 * one.w * (one.h / 1000); body(c, (q) => q.roundRect(hx - 17, barY(bend) - 17, 34, 36, 14), skin[0], fade(hx, bar - 22, hx, bar + 6, skin[1], 0.9)); } })); // fingers close round it
   if (line > 0) GROUPS.forEach((group, g) => {
     const at = kneeOf(group);
     const own = s2(clamp(line * 1.5 - 0.25 * g));

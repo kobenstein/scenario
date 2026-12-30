@@ -29,6 +29,10 @@ Bis zum 24.12.2026, 11:40 lief die Bildarbeit auf Denkstufe „high“. Diese Bi
 | 30.12. | Motion-Kritik C, Runde 2, mit Ausbessern | Agent | claude-opus-5-6 | high | 180.333 |
 | 30.12. | Motion-Kritik A, Runde 2, mit Ausbessern | Agent | claude-opus-5-6 | high | 325.898 |
 | 30.12. | Motion-Kritik B, Runde 2, mit Ausbessern | Agent | claude-opus-5-6 | high | 80.745 |
+| 30.12. | Motion-Kritik D, Runde 2, mit Ausbessern | Agent | claude-opus-5-6 | high | 369.015 |
+| 30.12. | Motion-Kritik E, Runde 2, mit Ausbessern | Agent | claude-opus-5-6 | high | 182.618 |
+| 30.12. | Motion-Kritik F, Runde 2, mit Ausbessern | Agent | claude-opus-5-6 | high | 160.540 |
+| 30.12. | Motion-Kritik G, Runde 2, mit Ausbessern | Agent | claude-opus-5-6 | high | 343.295 |
 
 ## fal-Kosten
 Grenze: nie über 20 Euro pro Film (Lino 29.12.), gerechnet wird mit 20 Dollar. Vor jedem bezahlten Aufruf schätzen und mit der Summe vergleichen.

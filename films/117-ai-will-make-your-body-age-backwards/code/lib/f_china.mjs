@@ -66,7 +66,7 @@ export function villages(ctx, t, { chosen = 0, drift = 0 }) {
     halo(ctx, x + size * 0.1, y - size * 0.3, size * 0.9, '#ff9e3c', 0.7, { grain: 0.2 });
     form(ctx, (c) => c.arc(x + size * 0.1, y - size * 0.3, lamp, 0, 7), gold > 0.5 ? '#fff6cf' : '#ffd884');
   });
-  lamplight(ctx, 'f terraces', 1180, 560, 1150, { flat: 0.72, floor: 0.12, amount: 0.62, dark: '#2c4a86', half: '#a8b4cc' });
+  lamplight(ctx, 'f terraces', 1180, 560, 1150, { flat: 0.72, floor: 0.12, amount: 0.86, dark: '#2c4a86', half: '#a8b4cc' });
   if (chosen < 1) VILLAGES.forEach(([x, y, size]) => halo(ctx, x + size * 0.1, y - size * 0.3, size * 1.5, '#ff9e3c', 0.6 * (1 - 0.6 * chosen), { grain: 0.3 }));
   const haze = chance(9, 30);
   for (let i = 0; i < 7; i++) { // haze that moves through the valleys
@@ -122,7 +122,7 @@ export function yard(ctx, t, { wrap, pump, read }) {
   const reachTo = [mix(1300, 1352, wrap) + 5 * Math.sin(t * 5) * (1 - wrap), mix(520, 566, wrap) + 4 * Math.sin(t * 4) * pump];
   reachArm(ctx, [1160, 390], reachTo, LOOKS.nurse, { w: 48, first: 160, second: 170, bend: 1, l: 0.3, r: 1 });
   // leaves close to us
-  lamplight(ctx, 'f yard', 1230, 480, 1080, { flat: 0.8, floor: 0.1, amount: 0.6, dark: '#2c4076', half: '#a5a8c4' });
+  lamplight(ctx, 'f yard', 1230, 480, 1080, { flat: 0.8, floor: 0.1, amount: 0.82, dark: '#2c4076', half: '#a5a8c4' });
   leaves(ctx, t);
 }
 function gaugeOn(ctx, t, x, y, pump) {

@@ -15,8 +15,9 @@ export function bigCase(ctx, x, y, h, { rot = 0, lit = 1, side = 1, handle = 0 }
     form(c, circlePts(0, -51, 1.6, 14), '#3a2468');
   }, rot);
 }
-/** The hallway at night. tip = radians the suitcase leans towards your leg, look 0..1 = you look down at it */
-export function hallway(ctx, t, { tip, look, nudge, bare = false }) {
+const GRIPAT = 1.2; // height of the pulled-out handle, in heights of the suitcase
+/** The hallway at night. tip = radians the suitcase leans towards your leg, pull = { reach, up } 0..1 = your hand is at its handle, it is off the ground, look 0..1 = you look down at it */
+export function hallway(ctx, t, { tip, look, nudge, pull = { reach: 0, up: 0 }, bare = false }) {
   scenery(ctx, 'hallway', (c) => {
     lay(c, 1500, 420, 900, [[0, '#1c1c62'], [0.35, '#43368c'], [0.65, '#9a5f96'], [0.85, '#e8996c'], [1, '#ffd890']], { base: 0.12, seed: 211 });
     // a door ajar at the far end with light behind it
@@ -40,13 +41,13 @@ export function hallway(ctx, t, { tip, look, nudge, bare = false }) {
   halo(ctx, 1520, 480, 560, '#ffcf80', 0.32 + 0.03 * Math.sin(t * 3), { grain: 0.35 });
   const [cx, cy, h] = NIGHTCASE;
   blot(ctx, 636, 1046, 420, 44, '#15144c', 0.8);
-  you(ctx, 716 - 9 * nudge, 1040, 940, { t, yaw: 0.86, age: 60, stoop: 0.26 + 0.14 * look, look: 0.1, nod: 0.1 - 1.05 * look, arms: 'down', l: 0.1, r: 1, top: 0.35, shade: 0.75, dark: 0.2 });
+  you(ctx, 716 - 9 * nudge, 1040, 940, { t, yaw: 0.86, age: 60, stoop: 0.26 + 0.14 * look, look: 0.1, nod: 0.1 - 1.05 * look, lean: -22 * pull.up, arms: { l: 'down', r: ['down', [(cx - 40 - 716) / 0.94, -60, (1040 - cy + h * GRIPAT + 64 * pull.up) / 0.94], pull.reach] }, l: 0.1, r: 1, top: 0.35, shade: 0.75, dark: 0.2 });
   blot(ctx, cx - 150, cy - 4, 380, 40, '#15144c', 0.75);
   if (bare) return;
   // it rests on its left wheel while it leans
   const half = h * 0.24;
   ctx.save();
-  ctx.translate(cx - half, cy);
+  ctx.translate(cx - half, cy - 64 * pull.up);
   ctx.rotate(-tip);
   bigCase(ctx, half, 0, h, { lit: 0.8, side: 1, handle: 0.55 });
   ctx.restore();

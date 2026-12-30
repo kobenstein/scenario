@@ -106,7 +106,7 @@ export function manAtWindow(ctx, t, { round, hand, name }) {
   const light = { l: 0.15, r: 1, shade: 0.75, look: SLATE, t };
   if (round < 0.5) personT(ctx, ...at, { ...light, u: 1 - round * 2, side: -1, back: 1 });
   else blendOf(ctx, clamp(hand * 5), (c) => personT(c, ...at, { ...light, u: round * 2 - 1, side: -1 }), (c) => personF(c, ...at, { ...light, arms: 'reach', raise: hand, nod: 0.05 }));
-  plaque(ctx, 590, 540, 'ALEX ZHAVORONKOV', 'INSILICO MEDICINE', { size: 40, come: name });
+  plaque(ctx, 506, 540, 'ALEX ZHAVORONKOV', 'INSILICO MEDICINE', { size: 40, come: name });
 }
 
 // ── 5.37 · the mark above the flame ──
@@ -147,11 +147,11 @@ export function oneYear(ctx, t, { hits, mark = 1, runner = 1, plate: named = 0 }
   }
   hits.forEach((at, i) => rollingTablet(ctx, lin(at - 1.1, at, t) + 0.6 * lin(at + 5, at + 6, t), i));
   if (runner > 0) { // runs on the spot, full of strength
-    const ph = t * 1.35;
+    const ph = t * 1.5;
     const bounce = 16 * Math.abs(Math.sin(ph * 2 * Math.PI));
     faded(ctx, runner, (c) => {
-      form(c, (q) => q.ellipse(420, 1022, 130 - bounce * 2, 15, 0, 0, 7), 'rgba(50,20,70,.35)');
-      personS(c, 420, 1018 - bounce, 430, { t, look: RUNNER, hair: 'short', ph, amp: 1, bow: 0.1, l: 0.15, r: 1, shade: 0.55, wind: 0.2 });
+      form(c, (q) => q.ellipse(262, 1022, 130 - bounce * 2, 15, 0, 0, 7), 'rgba(50,20,70,.35)');
+      personS(c, 262, 1018 - bounce, 430, { t, look: RUNNER, hair: 'short', ph, amp: 1.25, bow: 0.16, l: 0.15, r: 1, shade: 0.55, wind: 0.2 });
     });
   }
   if (named > 0) plaque(ctx, 880, 806, 'ALEX ZHAVORONKOV · INSILICO MEDICINE', 'ORIGINAL AUDIO · BIOCENTURY 2026', { size: 27, come: named });

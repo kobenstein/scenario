@@ -131,7 +131,9 @@ export function dropRoom(ctx, t, { levers, tray, people, label }) {
     const left = x - 280 * k;
     const top = y - 940 * k + 40 * (1 - on);
     faded(ctx, on, (c) => c.drawImage(bright, left - 10 * k, top - 10 * k, 580 * k, 980 * k));
-    faded(ctx, 0.35 + 0.65 * on, (c) => c.drawImage(plain, left, top, 560 * k, 960 * k));
+    const far = art(`d outline far ${i}`, 560, 960, (c) => { c.drawImage(plain, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = '#6c529e'; c.fillRect(0, 0, 560, 960); }); // before their word they stand in the haze, but never transparent
+    ctx.drawImage(far, left, top, 560 * k, 960 * k);
+    faded(ctx, on, (c) => c.drawImage(plain, left, top, 560 * k, 960 * k));
     ctx.restore();
   });
   // the drop

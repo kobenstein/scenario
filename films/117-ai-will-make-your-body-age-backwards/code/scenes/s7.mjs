@@ -105,13 +105,25 @@ const weaveShot = (ctx, t, s) => {
 /** Three of the fibres straighten and bend into three frames */
 const fibresToFrames = between((ctx, u, before, after, t, s) => {
   shot(ctx, weaveCam(t, s), (c) => weave(c, t, { ...weaveAt(t, s) }));
-  page(ctx, s2(lin(0.2, 0.62, u)), (c) => threeProofs(c, t, { ...proofsAt(t, shotOf(s, 'S.06', 'S.07')), framed: false }));
   const e = q4(lin(0.05, 0.9, u));
-  CHOSEN.forEach((line, i) => {
+  const proofs = { ...proofsAt(t, shotOf(s, 'S.06', 'S.07')), framed: false };
+  threeProofs(ctx, t, { ...proofs, wall: s2(lin(0.14, 0.5, u)), off: () => -2000 }); // the bare wall comes over the tissue …
+  const loops = CHOSEN.map((line, i) => {
     const there = [...line.map((p) => through(weaveCam(t, s), p)), ...line.map((p) => through(weaveCam(t, s), p)).toReversed()]; // down and up again: a loop that opens into a frame
     const loop = Array.from({ length: 160 }, (_, k) => { const at = (((k + 0) / 160) * (there.length - 1)); const n = Math.floor(at); return there[n].map((v, axis) => mix(v, there[n + 1][axis], at - n)); });
-    goldFrame(ctx, morph(loop, frameLine(i), e), s2(lin(0, 0.14, u)));
+    return morph(loop, frameLine(i), e);
   });
+  loops.forEach((line, i) => { // … and every loop has its own picture inside, nowhere else
+    const middle = (points) => points.reduce((sum, p) => sum + p[0], 0) / points.length;
+    ctx.save();
+    ctx.beginPath();
+    line.forEach((p) => ctx.lineTo(p[0], p[1]));
+    ctx.clip();
+    ctx.translate(middle(line) - middle(frameLine(i)), 0);
+    threeProofs(ctx, t, { ...proofs, wall: 1, off: (k) => (k === i ? 0 : -2000) });
+    ctx.restore();
+  });
+  for (const line of loops) goldFrame(ctx, line, s2(lin(0, 0.14, u)));
 });
 
 // ── S.06 · the proof that counts ──
@@ -144,7 +156,7 @@ const banksToTerraces = between((ctx, u, before, after, t, s) => {
   const [dx, dy] = shadowAt(1);
   const [left, right] = banks(34 * pulse(t)).map((bank) => bank.map(([x, y]) => [x + dx, y + dy]));
   const water = resample([...left, ...right.toReversed(), left[0]], 160);
-  const land = resample([[960, -160], [-200, -160], [-200, 1260], [2120, 1260], [2120, -160], [960, -160]], 160);
+  const land = resample(Array.from({ length: 81 }, (_, i) => { const a = (i / 80) * 2 * Math.PI; return [960 - 1500 * Math.sin(a), 560 - 900 * Math.cos(a)]; }), 160); // round, so that on the way it stays a flood and never a gable
   const shore = morph(water, land, e); // it bursts its banks, and what lies between them is the land
   page(ctx, s2(lin(0.02, 0.36, u)), (c) => { c.save(); clipTo(c, shore); after(c); c.restore(); });
   lineOf(ctx, [...shore, shore[0]], [[mix(24, 60, e), '#4a2450', 0.8 * s2(lin(0, 0.1, u))], [mix(9, 26, e), '#ffe0a0', s2(lin(0, 0.1, u))]]);
@@ -412,8 +424,9 @@ const ropeToBar = between((ctx, u, before, after, t, s) => {
   const at = muscleAt(t, s);
   if (u < 0.12) before(ctx);
   else shot(ctx, muscleCam(t, s), (c) => insideMuscle(c, t, { ...at, bare: true }));
-  page(ctx, s2(lin(0.22, 0.7, u)), (c) => gym(c, t, { ...gymAt(t, shotOf(s, 'S.29', 'S.32')), held: s2(lin(0.88, 1, u)) }));
   const y = barY(0);
+  sunk(() => undefined, 0.45 * s2(lin(0, 0.4, u)), '#4a2c66')(ctx);
+  opened(ctx, (c) => gym(c, t, { ...gymAt(t, shotOf(s, 'S.29', 'S.32')), held: s2(lin(0.88, 1, u)) }), { x: 960, y: mix(500, y, e), r: 1500 * lin(0.08, 0.8, u) ** 1.7, way: 'flat' }); // the hall opens above and below the rope, nobody in it is ever half there
   const from = lane(t, { taut: at.taut }).map(([x, py]) => [x - at.pan, py]);
   const n = from.length - 1;
   const line = from.map(([x, py], i) => [mix(x, mix(BAR[0], BAR[1], i / n), e), mix(py, y, e)]);
@@ -455,7 +468,7 @@ const bridge = (ctx, u, before, after, { from, to, colour, at, keep = [0.86, 1] 
 /** The golden line on the floor is the road */
 const lineToRoad = between((ctx, u, before, after, t, s) => {
   const [[x0, y0], [x1]] = [-1, 1].map((side) => through(gymCam(t, s), [GROUPS[0].x + side * 0.94 * GROUPS[0].half, kneeOf(GROUPS[0])]));
-  bridge(ctx, u, before, after, { from: [[x1, y0 - 6], [x0, y0 - 6], [x0, y0 + 6], [x1, y0 + 6]], to: ROAD, colour: '#ffcf7a', at: [y0, 700] });
+  bridge(ctx, u, before, after, { from: [[x1, y0 - 6], [x0, y0 - 6], [x0, y0 + 6], [x1, y0 + 6]], to: ROAD, colour: '#ffcf7a', at: [y0, 700], keep: [0.5, 0.86] });
 });
 
 // ── S.32, S.33, S.34 · the road in the morning ──
@@ -469,7 +482,7 @@ const roadShot = (ctx, t, s) => {
   ctx.translate(0, bump);
   shot(ctx, roadCam(t, s), (c) => morningRoad(c, t, at));
   ctx.restore();
-  big(ctx, 'Muscle.', 860, 262, 270, Math.min(pop(word - 0.05, 0.3, t), 1 - pop(jumps - 0.35, 0.35, t)), { color: '#fff6d8' });
+  big(ctx, 'Muscle.', 800, 297, 314, Math.min(pop(word - 0.05, 0.3, t), 1 - pop(jumps - 0.35, 0.35, t)), { color: '#fff6d8' });
 };
 /** The arm on the sign is your arm */
 const signToArm = (ctx, u, before, after) => { const [x, y, r] = plateOf(...LANDED); dive(ctx, u, before, after, { shape: circlePts(x, y, r * 0.84), a: [x, y, r * 1.9], b: [1000, 560, 2300], show: [0.05, 0.4], open: [0.5, 1] }); };
@@ -495,21 +508,23 @@ const labToMirror = between((ctx, u, before, after) => {
   ctx.globalAlpha *= s2(lin(0, 0.22, u));
   opened(ctx, mirrorWall, { x: 2600, y: 0, r: 2600 - GLASSRIM.x + 200, way: 'tall', soft: 0.12 }); // the tiles of the bathroom begin behind the frame
   ctx.restore();
-  const shape = morph(boxPts(x0 - way * e, y0, w0, h0), resample([...ringOf(), ringOf()[0]], 160), e);
+  const FRAME = 152; // the frame of the mirror lies outside its glass
+  const glass = ringOf().map(([x, y]) => { const [dx, dy] = [x - GLASSRIM.x, y - GLASSRIM.y]; const k = 1 + FRAME / 2 / Math.hypot(dx, dy); return [GLASSRIM.x + dx * k, GLASSRIM.y + dy * k]; });
+  const shape = morph(boxPts(x0 - way * e, y0, w0, h0), resample([...glass, glass[0]], 160), e);
   faded(ctx, s2(lin(0, 0.12, u)), (c) => {
     c.beginPath();
     shape.forEach((p) => c.lineTo(...p));
     c.closePath();
     c.fillStyle = '#1f1a4c';
     c.fill();
-    c.lineWidth = mix(24, 96, e);
+    c.lineWidth = mix(24, FRAME, e);
     c.strokeStyle = mixHex('#4a3a78', '#b9803a', Math.round(12 * s2(e)) / 12);
     c.stroke();
-    c.lineWidth = mix(5, 30, e);
+    c.lineWidth = mix(5, 90, e);
     c.strokeStyle = mixHex('#c79a98', '#e6b45c', Math.round(12 * s2(e)) / 12);
     c.stroke();
   });
-  faded(ctx, s2(lin(0.6, 0.94, u)), after); // the notes and you
+  faded(ctx, s2(lin(0.56, 0.88, u)), after); // the notes and you
 });
 
 // ── S.36, S.37 · the notes ──

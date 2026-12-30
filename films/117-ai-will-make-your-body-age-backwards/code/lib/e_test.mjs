@@ -1,6 +1,6 @@
 // 6.07 to 6.12: the test kit on the doormat, the verdict in its lid, the drop he gave himself, and nine envelopes for one mailbox.
 import { art, circlePts, clamp, form, halo, H, limb, lin, mix, personS, plate, prng, q4, s2, scaled, soft, type, W } from '../../../../bausatz/index.mjs';
-import { aim, hand, POSE } from '../../../../bausatz/hands.mjs';
+import { aim, hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { drop } from './a_blood.mjs';
 import { dog, MATT, snoutFromAbove } from './e_dog.mjs';
 import { faded, lamplight, lineOf, near, smooth } from './e_kit.mjs';
@@ -19,7 +19,7 @@ const mat = () => art('e doormat', W + 240, H + 240, (c) => {
   form(c, (q) => q.roundRect(206, 366, 1568, 790, 14), null, (q) => { q.strokeStyle = '#e8c9b4'; q.lineWidth = 9; q.globalAlpha *= 0.7; q.stroke(); });
 }, 1);
 /** label 0..1 = what is printed on the lid · lift 0 = the lid is closed … 1 = it stands open towards the top of the page · hands 0..1 = they have come · verdict, name 0..1 · snout 0..1 */
-export function kitOnMat(ctx, t, { lift, label = 1, hands, verdict, name, snout }) {
+export function kitOnMat(ctx, t, { lift, label = 1, hands, verdict, name, snout, off = 0, words = 1 }) {
   ctx.drawImage(mat(), -120, -120);
   lamplight(ctx, 'mat', 1080, 480, 850, { flat: 0.8, power: 1.6, floor: 0.05 }); // the lamp over the front door
   const { x, y, w, h } = KIT;
@@ -57,12 +57,12 @@ export function kitOnMat(ctx, t, { lift, label = 1, hands, verdict, name, snout 
       ctx.restore();
     }
   } else {
-    body(ctx, lid, '#fbeed6', fade(right, far, left + 200, y, '#fffdf6', 0.85), rim(lid, '#8a6a94', 10, 0.6, { fall: 1 }));
+    if (off < 1) faded(ctx, 1 - off, (c) => body(c, lid, '#fbeed6', fade(right, far, left + 200, y, '#fffdf6', 0.85), rim(lid, '#8a6a94', 10, 0.6, { fall: 1 })));
     const s = -Math.cos(angle);
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(1, s);
-    if (verdict > 0) { type(ctx, '“statistically', 0, -286, { size: 170, align: 'center', color: '#3a2a6e', a: clamp(verdict * 2) }); type(ctx, 'meaningless”', 0, -138, { size: 170, align: 'center', color: '#8a2f6a', a: clamp(verdict * 2 - 1) }); }
+    if (verdict > 0) { type(ctx, '“statistically', 0, -286, { size: 170, align: 'center', color: '#3a2a6e', a: words * clamp(verdict * 2) }); type(ctx, 'meaningless”', 0, -138, { size: 170, align: 'center', color: '#8a2f6a', a: words * clamp(verdict * 2 - 1) }); }
     if (name > 0) type(ctx, 'MATT KAEBERLEIN', 0, -58, { size: 38, font: 'sans', weight: 700, sp: 7, align: 'center', color: '#6d3a78', a: name });
     ctx.restore();
   }
@@ -76,7 +76,7 @@ export function kitOnMat(ctx, t, { lift, label = 1, hands, verdict, name, snout 
 }
 
 // ── 6.09, 6.10 ──
-export const TIP = [1010, 330]; // the fingertip in the close picture
+export const TIP = [840, 330]; // the fingertip when the camera is close
 const bedroom = () => art('e his room', W + 240, H + 240, (c) => {
   c.drawImage(plate(W + 240, H + 240, (x, y) => 0.12 + 0.88 * near(x - 120, y - 120, 1420, 380, 1050, 0.8, 1.1), [[0, '#231f5a'], [0.35, '#4e3d84'], [0.7, '#b0708a'], [1, '#ffc88c']], { grain: 0.3, seed: 155 }), 0, 0);
   c.translate(120, 120);
@@ -91,48 +91,41 @@ const bedroom = () => art('e his room', W + 240, H + 240, (c) => {
   form(c, (q) => q.rect(316, 146, 208, 168), '#e8c4ac', fade(520, 146, 330, 300, '#fff0d8', 0.7));
   form(c, smooth([[340, 300, 1], [380, 236], [450, 220], [500, 260], [510, 300, 1]]), '#8f6fa6');
 }, 1);
-/** He sits on the edge of the bed. roll 0..1 = the sleeve goes up · cover 0..1 = the blanket lies on the bed (it was the lid) */
-export function onTheBed(ctx, t, { roll, cover = 1 }) {
+export const HISTIP = [1300, 560]; // and on the page of the bedroom
+/** He sits on the edge of the bed. roll 0..1 = the sleeve goes up · cover 0..1 = the blanket lies on the bed (it was the lid) · out 0..1 = he holds his finger out to the light · close 0..1 = how near the camera is: the room behind him gets soft */
+export function onTheBed(ctx, t, { roll, cover = 1, out = 0, close = 0 }) {
   ctx.drawImage(bedroom(), -120, -120);
+  if (close > 0) faded(ctx, close, (c) => c.drawImage(soft('e his room soft', W + 240, H + 240, (q) => q.drawImage(bedroom(), 0, 0), 11), -120, -120, W + 240, H + 240));
   halo(ctx, 1680, 500, 620, '#ffdc94', 0.65, { grain: 0.35 });
   body(ctx, [[90, 700], [1040, 700], [1040, 930], [90, 930]], '#8f7cb0', fade(1040, 700, 480, 900, '#ffe2c0', 0.85));
   body(ctx, smooth([[130, 700], [150, 620], [280, 596], [400, 620], [420, 700]]), '#b9a0c4', fade(430, 600, 230, 690, '#fff0dc', 0.8));
   if (cover > 0) faded(ctx, cover, (c) => { const cloth = [[330, 690], [1056, 690], [1066, 850], [320, 850]]; body(c, cloth, '#8a5a9c', fade(1066, 690, 500, 850, '#ffcfac', 0.75), rim(cloth, '#4a2f6c', 10, 0.5)); lineOf(c, [[330, 722], [1058, 722]], [[14, '#f3dcc4', 0.85]]); });
   const [x, y, h] = [830, 990, 930];
   personS(ctx, x, y, h, { t, look: MATT, hair: 'short', sit: 1, arms: 'none', bow: 0.1, nod: -0.45, l: 0.15, r: 1, shade: 0.6 });
-  // one bare forearm held out, the other hand pushes the sleeve up
+  // one forearm held out, bare up to where the other hand has pushed the sleeve
   const [sx, sy] = [x - 10, y - h * 0.545];
-  const elbow = [sx + 120, sy + 170];
-  const wrist = [sx + 350, sy + 60];
+  const elbow = [sx + 96, sy + 176];
+  const tip = [mix(HISTIP[0] - 70, HISTIP[0], out), mix(HISTIP[1] + 34, HISTIP[1], out) + 2 * Math.sin(t * 1.7)];
   const upper = limb([[sx, sy], [mix(sx, elbow[0], 0.6), mix(sy, elbow[1], 0.6)], elbow], [58, 52, 44], 24);
-  const bare = limb([elbow, [mix(elbow[0], wrist[0], 0.5), mix(elbow[1], wrist[1], 0.5) + 4], wrist], [38, 34, 24], 24);
-  body(ctx, bare, '#d49a7c', fade(wrist[0], wrist[1] - 60, elbow[0], elbow[1] + 30, '#ffe4c4', 0.85), rim(bare, '#8a4a5c', 7, 0.4));
-  body(ctx, circlePts(wrist[0] + 26, wrist[1] - 8, 31, 40), '#d49a7c', fade(wrist[0] + 60, wrist[1] - 40, wrist[0], wrist[1] + 20, '#ffe4c4', 0.85));
+  const options = { look: MATT, pose: mixPose(POSE.relaxed ?? POSE.open, POSE.point, out), yaw: 60, roll: 96, l: 0.3, r: 0.9, top: 0.9, sleeve: mix(70, 620, roll) };
+  hand(ctx, ...aim(tip, 'index', 205, options), 205, { ...options, elbow });
+  const cuff = [mix(tip[0] - 190, elbow[0] + 70, roll), mix(tip[1] + 30, elbow[1] - 20, roll)];
   body(ctx, upper, '#6d3a78', fade(elbow[0] + 40, sy, sx - 50, elbow[1], '#ffc9a0', 0.6), rim(upper, '#341a4c', 9, 0.5));
-  const edge = mix(0.86, 0.2, roll);
-  const cuff = [mix(elbow[0], wrist[0], edge), mix(elbow[1], wrist[1], edge)];
-  const sleeve = limb([elbow, cuff], [47, 46], 12);
-  body(ctx, sleeve, '#6d3a78', fade(cuff[0], cuff[1] - 60, elbow[0] - 30, elbow[1] + 30, '#ffc9a0', 0.7));
-  form(ctx, limb([[cuff[0] - 7, cuff[1] - 46], [cuff[0] + 13, cuff[1] + 42]], [13, 13], 10), '#8f5596', fade(cuff[0] + 20, 0, cuff[0] - 20, 0, '#ffd9b8', 0.7));
-  const other = limb([[sx + 10, sy + 10], [sx + 90, sy + 40], [cuff[0] - 6, cuff[1] - 52]], [48, 38, 26], 24);
-  body(ctx, other, '#7a4486', fade(cuff[0], sy - 20, sx, sy + 90, '#ffc9a0', 0.7), rim(other, '#341a4c', 8, 0.5));
-  body(ctx, circlePts(cuff[0] + 6, cuff[1] - 42, 30, 40), '#d49a7c', fade(cuff[0] + 40, cuff[1] - 70, cuff[0] - 20, cuff[1] - 20, '#ffe4c4', 0.85));
-  dog(ctx, 1330, 1000, 380, { t, sit: 1, nod: 0.75 + 0.08 * Math.sin(t * 1.9), wag: 0.7, side: 1, flip: true });
-  return [wrist[0] + 50, wrist[1] - 10];
+  body(ctx, circlePts(elbow[0] - 2, elbow[1] - 2, 45, 40), '#6d3a78', fade(elbow[0] + 40, elbow[1] - 50, elbow[0] - 30, elbow[1] + 30, '#ffc9a0', 0.6));
+  const rest = [mix(cuff[0], sx + 170, out), mix(cuff[1] - 46, sy + 196, out)]; // then the other hand lies on his knee
+  const other = limb([[sx + 10, sy + 10], [mix(sx + 90, sx + 60, out), mix(sy + 40, sy + 130, out)], rest], [48, 38, 26], 24);
+  body(ctx, other, '#7a4486', fade(rest[0], sy - 20, sx, sy + 90, '#ffc9a0', 0.7), rim(other, '#341a4c', 8, 0.5));
+  body(ctx, circlePts(rest[0] + 10, rest[1] + 6, 29, 40), '#d49a7c', fade(rest[0] + 44, rest[1] - 24, rest[0] - 16, rest[1] + 24, '#ffe4c4', 0.85));
+  dog(ctx, 1590, 1010, 336, { t, sit: 1, nod: 0.95 + 0.08 * Math.sin(t * 1.9), wag: 0.7, side: 1, flip: true });
 }
-export const HISHAND = [1220, 535]; // where his hand is in that picture
 /** The drop as it hangs at his fingertip: [x, y, r] */
 export const hanging = (grow) => [TIP[0] - 6, TIP[1] + 34 + 62 * grow, 58 * grow];
-/** Close: his finger from the left, the drop at its tip grows. grow 0..1 · up = px his hand has gone up · at = [x, y, r] of the drop once it has let go */
-export function hisDrop(ctx, t, { grow, up = 0, at = null }) {
-  ctx.drawImage(soft('e drop ground', W + 240, H + 240, (c) => { c.drawImage(bedroom(), 800, 300, 1280, 780, 0, 0, W + 240, H + 240); }, 17), -120, -120, W + 240, H + 240); // the same room, out of focus, with its lamp
-  halo(ctx, 1560, 410, 560, '#ffb865', 0.42 + 0.02 * Math.sin(t * 1.9), { grain: 0.35 });
-  lamplight(ctx, 'drop', 1240, 440, 800, { flat: 0.85, power: 1.4, floor: 0.06, dark: '#38296c', half: '#bb869c' });
-  const options = { look: MATT, pose: POSE.point, yaw: 60, roll: 108, l: 0.3, r: 0.9, top: 0.9 };
-  const tip = [TIP[0], TIP[1] - up];
-  if (up < 900) hand(ctx, ...aim(tip, 'index', 760, options), 760, { ...options, elbow: [-900, 120 - up] });
-  const [x, y, r] = at ?? hanging(grow);
-  if (r > 1.5) { halo(ctx, x, y, 260, '#ffb04a', 0.55 * grow, { grain: 0.3 }); drop(ctx, x, y, r, 0.95); }
+/** The drop at his fingertip, on the page. grow 0..1 · at = [x, y, r] */
+export function hisDrop(ctx, t, { grow, at }) {
+  const [x, y, r] = at;
+  if (grow <= 0 || r <= 1.5) return;
+  halo(ctx, x, y, 260, '#ffb04a', 0.55 * grow, { grain: 0.3 });
+  drop(ctx, x, y, r * Math.min(1, grow * 4), 0.95);
 }
 
 // ── 6.11 ──

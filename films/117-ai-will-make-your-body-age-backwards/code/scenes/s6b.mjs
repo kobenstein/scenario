@@ -1,6 +1,6 @@
 // Station F, first part, 12:43 to 13:09, rows 6.16 to 6.20: what a kit's number is worth, and who pays to find out what really helps.
 import { lin, mix, q4, resample, s2, spline } from '../../../../bausatz/index.mjs';
-import { between, big, bring, dive, faded, lineOf, on, pop, shot, shotOf, tag, through, way } from '../lib/f_kit.mjs';
+import { between, big, bring, dive, faded, lineOf, on, opened, pop, shot, shotOf, tag, through, way } from '../lib/f_kit.mjs';
 import { nineTell, penInPocket, rumour } from '../lib/f_rumor.mjs';
 import { stubLab, STUB, WICK } from '../lib/f_stub.mjs';
 import { letterBox, SLOT, teamsLand, under } from '../lib/f_teams.mjs';
@@ -53,8 +53,9 @@ const flameToLand = (ctx, u, before, after) => {
   const edge = spline([[x, y - h], [x + h * 0.1, y - h * 0.7], [x + h * 0.2, y - h * 0.4], [x + h * 0.18, y - h * 0.16], [x, y]], 60);
   const flame = resample([...edge, ...edge.toReversed().map(([px, py]) => [2 * x - px, py])], 160);
   dive(ctx, u, before, (c) => {
-    after(c);
-    faded(c, 1 - s2(lin(0.3, 0.72, u)), (q) => { q.fillStyle = '#ffd98a'; q.fillRect(-200, -200, 2400, 1500); });
+    c.fillStyle = '#ffd98a';
+    c.fillRect(-200, -200, 2400, 1500);
+    faded(c, s2(lin(0.36, 0.52, u)), (q) => opened(q, after, { x: 960, y: 620, r: 380 + 2300 * lin(0.4, 0.86, u) ** 1.8, soft: mix(0.8, 0.1, lin(0.5, 0.86, u)) })); // from the core outwards, the rim of the flame burns to the end
   }, { shape: flame, a: [x, y - h * 0.42, h * 0.5], b: [960, 540, 600], show: [0, 0.16], open: [0.5, 1] });
 };
 

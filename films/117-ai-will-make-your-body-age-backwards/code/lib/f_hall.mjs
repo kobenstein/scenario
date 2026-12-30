@@ -1,6 +1,6 @@
 // S.21 to S.26: a nursing home in 1990. The long hall in the late light, ten people around ninety, a blanket, iron, a leg that lifts, and the hall again from far away.
 import { art, blob, circlePts, clamp, form, halo, limb, mix, personS, s2, spline, type, W } from '../../../../bausatz/index.mjs';
-import { aged, blot, dusk, faded, lineOf, motes, page } from './f_kit.mjs';
+import { aged, blot, dusk, faded, lamplight, lineOf, motes, page } from './f_kit.mjs';
 import { body, fade, flame, rim } from './signs.mjs';
 
 /** Two views of the same room, metres → page. eye = height of the eye, back = metres further away */
@@ -38,6 +38,7 @@ const roomOf = (ctx, name) => page(ctx, `hall ${name}`, (c) => {
     const pool = quad([[-3.1, 0, from + 0.5], [1.7, 0, from + 1.5], [1.7, 0, to + 1.5], [-3.1, 0, to + 0.5]]);
     body(c, pool, null, fade(pool[0][0] - 60, 0, pool[2][0] + 260, 0, '#ffe6a4', 0.75, 1.4));
   }
+  lamplight(c, `f hall ${name}`, ...(name === 'door' ? [640, 470] : [700, 420]), 1050, { flat: 0.75, floor: 0.08, amount: 0.8, dark: '#33286c', half: '#b094bc' }); // the late light comes in through the windows, the far wall and the ceiling lie in the evening
 });
 /** The beams between window and floor, as one soft picture over the people */
 const beams = (ctx, name, a) => faded(ctx, a, (q) => page(q, `hall beams ${name}`, (c) => {
@@ -252,6 +253,6 @@ export function theLeg(ctx, t, { up, second, third, first = 1 }) {
     const y = bar + 118 + 700 * (1 - s2(come)); // from below the page
     if (part < 1) faded(ctx, 0.5 * s2(come), (c) => lineOf(c, circlePts(x, y, 88, 60), [[4, '#ffe0a8']]));
     ironDisc(ctx, x, y, 92, { rot: i, part, glint: clamp(come * 1.2 - 0.2) % 1 });
-    lineOf(ctx, [[x, bar], [x, y - 60]], [[9, '#2a1f50'], [4, '#f0cf9c']]);
+    lineOf(ctx, [[x, mix(y - 60, bar, s2(clamp(come * 1.5)))], [x, y - 60]], [[9, '#2a1f50'], [4, '#f0cf9c']]); // its cord climbs ahead of it to the bar
   }
 }

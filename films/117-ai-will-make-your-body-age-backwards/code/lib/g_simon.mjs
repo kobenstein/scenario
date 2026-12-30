@@ -196,10 +196,11 @@ export function sorting(ctx, t, { go, dark, on, ticks, sign, glow, out, look }) 
   });
   lies.filter(({ share }) => share <= 0.7).forEach(put);
   for (const { side, hand } of arms) {
-    const shoulder = [px + side * 122, 446];
-    const elbow = joint(shoulder, hand, 240, 236, side < 0 ? -1 : 1);
+    const shoulder = [px + side * 114, 442];
+    const far = Math.hypot(hand[0] - shoulder[0], hand[1] - shoulder[1]);
+    const elbow = joint(shoulder, hand, Math.max(204, far * 0.52), Math.max(196, far * 0.51), side < 0 ? -1 : 1);
     handShape(ctx, LOOK.orange, hand[0], hand[1], Math.atan2(hand[1] - elbow[1], hand[0] - elbow[0]), side < 0 ? -1 : 1, 1.1);
-    const sleeve = smooth(limb([shoulder, elbow, [mix(hand[0], elbow[0], 0.13), mix(hand[1], elbow[1], 0.13)]], [58, 50, 36], 16));
+    const sleeve = smooth(limb([shoulder, elbow, [mix(hand[0], elbow[0], 0.13), mix(hand[1], elbow[1], 0.13)]], [56, 46, 34], 16));
     const [coat, lit, deep] = LOOK.orange.coat;
     body(ctx, sleeve, coat, fade(shoulder[0] - 80, shoulder[1] - 40, shoulder[0] + 20, elbow[1], lit, side < 0 ? 0.9 : 0.5), fade(elbow[0] + 60, elbow[1] + 70, elbow[0] - 20, elbow[1] - 40, deep, 0.7), rim(sleeve, deep, 10, 0.35));
   }
