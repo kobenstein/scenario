@@ -19,7 +19,7 @@ Startseite des Raums. Rot umrandet ist nur, wo Jakobs Reaktion auf die neueste F
 
 - **Thumbnails:** Jeder Film, der nicht `live` ist, erscheint von selbst, sobald `media/fNN-thumb<A|B|C>-vN` da ist. Eine neue Fassung (höheres `v`) wird wieder rot. `note` enthält „Titel: …“, das ist der gezeigte Paartitel.
 - **Titelwahl:** Rot, solange `films/fNN` `wait: "jakob"` und `need` mit `title` oder `idea` hat, `ideas/fNN-vN` existiert und Jakob noch nicht reagiert hat.
-- **Steuerung:** `config/overview`, Feld `films.fNN`: `title` (überschreibt), `slot` (Termin), `order`, `msg` (kurzer Hinweis), `done: true` (Jakob hat im Chat abgenommen, nie rot), `fin: true` (fertig, unten, nur ansehen), `after` (Zeit; nur neuere Fassungen zählen), `lino: true` (nur ansehen), `skip: true` (ausblenden). Vor dem Schreiben lesen und nur den eigenen Film ändern (`merge`).
+- **Steuerung:** `config/overview`, Feld `films.fNN`: `title` (überschreibt), `slot` (Termin), `order`, `msg` (kurzer Hinweis), `done: true` (Jakob hat im Chat abgenommen, nie rot), `fin: true` (fertig, unten, nur ansehen), `after` (Zeit; nur neuere Fassungen zählen), `lino: true` (nur ansehen), `label` (eigener Status, zum Beispiel „Zurückgestellt“), `skip: true` (ausblenden). Vor dem Schreiben lesen und nur den eigenen Film ändern (`merge`).
 - **Reaktionen:** landen in `feedback` und wecken wie bisher den Feedbackraum-Thread. „Passt“ trägt `tags: ["hooked"]`. Ein Wunsch zum Titel hat `kind: "idea"` und `media: "fNN-title"`.
 
 ## Feedback lesen
