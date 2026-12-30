@@ -1,0 +1,4565 @@
+[
+{
+"id": "H.01",
+"start": 0.6,
+"dur": 3.01,
+"text": "Machines are learning to do the work that pays your rent.",
+"type": "S",
+"picture": "Nachtblaue Bürohalle auf Augenhöhe: Eine große Cyan-Scheibe hängt über deinem Schreibtisch und stempelt Papier, ihr Licht liegt auf deinem gelben Rücken. Der Papierstreifen, den sie bedruckt, ist eine Lohnabrechnung mit dem Wort RENT",
+"mark": "N*"
+},
+{
+"id": "H.02",
+"start": 3.61,
+"dur": 3.04,
+"text": "And almost everything in America hangs on a paycheck.",
+"type": "E",
+"picture": "⇐ der Streifen fliegt hoch und wird ein GEHALTSSCHECK so breit wie eine Stadt (PAY TO: YOU), quer am Nachthimmel. An seiner Unterkante hängen an goldenen Fäden Häuser, Straßen, ein ganzer Stadtteil; du winzig unten auf einer kleinen hängenden Scholle",
+"mark": "N*"
+},
+{
+"id": "H.03",
+"start": 6.65,
+"dur": 4.49,
+"text": "The apartment does, and the car, and for a lot of us, even the doctor.",
+"type": "E",
+"picture": "Die Kamera sinkt an drei Fäden entlang, jedes Ding schwingt auf sein Wort ins Licht: deine Wohnung (aufgeschnitten, Licht im Zimmer), dein Auto, die Liege beim Arzt",
+"mark": "B"
+},
+{
+"id": "H.04",
+"start": 11.14,
+"dur": 3.15,
+"text": "Normally, if you lose a job, you go and find another one.",
+"type": "E",
+"picture": "Der Scheck reißt an einer Ecke ab, alles sackt ein Stück, ein zweiter Scheck schiebt sich von rechts darunter und fängt die Fäden auf",
+"mark": "B"
+},
+{
+"id": "H.05",
+"start": 14.29,
+"dur": 4.45,
+"text": "But once a machine has learned yours, it could be doing it everywhere at once.",
+"type": "E",
+"picture": "⇐ die Schrift auf dem Scheck wird ein Raster aus Bürofenstern: Eine Cyan-Scheibe lernt an deinem Tisch, auf „everywhere at once“ leuchtet dieselbe Scheibe an tausend Tischen bis zum Horizont, die gelben Punkte davor gehen beiseite",
+"mark": "N*"
+},
+{
+"id": "H.06",
+"start": 18.74,
+"dur": 7.67,
+"text": "Dario Amodei, whose company built Claude, warns that half of all entry-level office jobs could be gone by twenty thirty.",
+"type": "E",
+"picture": "⇐ die Tischreihen kippen hoch und sind die Etagen eines Bürohochhauses im Schnitt. Text: DARIO AMODEI · ANTHROPIC, WHICH BUILT CLAUDE. Auf „half“ leert sich die untere Hälfte (die Einstiegsjobs), Stockwerk um Stockwerk; Marke: ENTRY-LEVEL OFFICE JOBS · COULD BE GONE · BY 2030",
+"mark": "N"
+},
+{
+"id": "H.07",
+"start": 26.41,
+"dur": 2.92,
+"text": "He calls a basic income one possible answer.",
+"type": "E",
+"picture": "⇐ das dunkle halbe Hochhaus wird ein Rednerpult aus Holz, darauf ein leerer Umschlag im Licht: BASIC INCOME, daneben mit Bleistift „one possible answer“",
+"mark": "N"
+},
+{
+"id": "H.08",
+"start": 29.33,
+"dur": 2.25,
+"text": "Money for everyone, every month.",
+"type": "E",
+"picture": "Der Umschlag vervielfacht sich: ein Fächer aus zwölf Umschlägen, auf jedem ein Monat, einer rutscht vor jede Haustür einer Straße",
+"mark": "B"
+},
+{
+"id": "H.09",
+"start": 31.58,
+"dur": 3.38,
+"text": "Elon Musk wants Washington to send everyone checks.",
+"type": "E",
+"picture": "⇐ die Umschläge fallen in eine Postsortiermaschine: Schecks rasen auf einem Band aus der Kuppel von Washington, Beschriftung ELON MUSK: SEND EVERYONE CHECKS",
+"mark": "N"
+},
+{
+"id": "H.10",
+"start": 34.96,
+"dur": 1.28,
+"text": "But that's where it stops.",
+"type": "E",
+"picture": "Das Band bleibt mit einem Ruck stehen",
+"mark": "B"
+},
+{
+"id": "H.11",
+"start": 36.24,
+"dur": 1.96,
+"text": "There's no amount, and no math.",
+"type": "E",
+"picture": "Ganz nah auf einem Scheck: das Feld für den Betrag ist leer ($ ______), das Feld für die Rechnung daneben ist leer",
+"mark": "B*"
+},
+{
+"id": "H.12",
+"start": 38.2,
+"dur": 2.88,
+"text": "And you can't start building one the week the rent is due.",
+"type": "S",
+"picture": "⇐ das leere Feld wird ein Türspion von innen: draußen der Vermieter mit gefalteter Rechnung RENT DUE, du drinnen mit einem Hammer und zwei Brettern in der Hand",
+"mark": "N"
+},
+{
+"id": "H.13",
+"start": 41.08,
+"dur": 1.92,
+"text": "So I ran an experiment.",
+"type": "E",
+"picture": "⇐ die Bretter legen sich zum VERSUCHSAUFBAU: dunkle Turnhalle, drei Wahlkabinen mit Vorhang nebeneinander, unter jedem Vorhang schimmert Cyan",
+"mark": "N*"
+},
+{
+"id": "H.14",
+"start": 43.0,
+"dur": 1.93,
+"text": "I asked the machines.",
+"type": "E",
+"picture": "Du trittst mit einem Blatt vor die Kabinen",
+"mark": "B"
+},
+{
+"id": "H.15",
+"start": 44.93,
+"dur": 7.34,
+"text": "I gave three of the most powerful artificial intelligences in the world, Claude, Astra and Gemini, one task.",
+"type": "E",
+"picture": "Die Vorhänge gehen einer nach dem anderen einen Spalt auf, je eine Maschine: CLAUDE (Scheibe mit einem Ring), ASTRA (Scheibe mit vierzackigem Schlitz), GEMINI (zwei sich berührende Scheiben). In jede Kabine geht dasselbe Blatt",
+"mark": "B*"
+},
+{
+"id": "H.16",
+"start": 52.27,
+"dur": 4.96,
+"text": "Find a way to pay everyone in America enough to live on, every month, for good.",
+"type": "E",
+"picture": "⇐ hinein in das Blatt: eine Aufgabe aus drei Zeilen über einer endlosen Straße voller Leute: EVERYONE IN AMERICA · ENOUGH TO LIVE ON · EVERY MONTH, FOR GOOD. Die Zeilen leuchten auf ihrem Wort auf",
+"mark": "N*"
+},
+{
+"id": "H.17",
+"start": 57.23,
+"dur": 2.4,
+"text": "And show me where every dollar comes from.",
+"type": "E",
+"picture": "Unter der letzten Zeile läuft ein goldener Dollar rückwärts an einer gestrichelten Spur bis zu seiner Quelle: FROM WHERE?",
+"mark": "B"
+},
+{
+"id": "H.18",
+"start": 59.63,
+"dur": 1.37,
+"text": "I didn't want an essay.",
+"type": "S",
+"picture": "⇐ ein dicker Papierstapel ESSAY klatscht auf einen Tisch, du schiebst ihn weg",
+"mark": "N"
+},
+{
+"id": "H.19",
+"start": 61.0,
+"dur": 2.85,
+"text": "I wanted a bill, like the one you get from a mechanic.",
+"type": "E",
+"picture": "Darunter liegt das ZWEITE HAUPTBILD: ein Klemmbrett aus der Autowerkstatt mit Ölfingern, Durchschlagpapier, Kugelschreiber an der Kette",
+"mark": "B*"
+},
+{
+"id": "H.20",
+"start": 63.85,
+"dur": 4.01,
+"text": "This much goes out, this much comes in, and here's who pays.",
+"type": "E",
+"picture": "Die Rechnung schreibt drei Kopfzeilen: GOES OUT · COMES IN · WHO PAYS, alle Felder leer",
+"mark": "B*"
+},
+{
+"id": "H.21",
+"start": 67.86,
+"dur": 1.97,
+"text": "I half expected excuses.",
+"type": "S",
+"picture": "⇐ das Klemmbrett kippt, wir sehen von oben die drei Kabinen, unter den Vorhängen quillt Papier heraus",
+"mark": "N"
+},
+{
+"id": "H.22",
+"start": 69.83,
+"dur": 4.47,
+"text": "Three long, polite answers about how complicated everything is.",
+"type": "E",
+"picture": "Drei Papierschlangen rollen quer durch die Halle: IT'S COMPLICATED, IT DEPENDS, ON THE OTHER HAND; du stehst bis zu den Knien darin",
+"mark": "B"
+},
+{
+"id": "H.23",
+"start": 74.3,
+"dur": 2.79,
+"text": "What I was afraid of was a clear no.",
+"type": "E",
+"picture": "⇐ alle Schlangen fallen zu einem einzigen leeren Blatt zusammen, darauf nur ein kleines NO.",
+"mark": "N"
+},
+{
+"id": "H.24",
+"start": 77.09,
+"dur": 5.48,
+"text": "Say some of the smartest machines we've ever built sit down with this, and they can't find a way.",
+"type": "W",
+"picture": "LEITBILD in der dunklen Form: Der Scheck hängt am Himmel, die Städte an den Fäden, darunter nichts als Nacht. Drei Cyan-Lichter suchen den Abgrund ab und finden nichts, worauf man stehen könnte",
+"mark": "N*"
+},
+{
+"id": "H.25",
+"start": 82.57,
+"dur": 2.27,
+"text": "What do you tell everyone whose paycheck stops?",
+"type": "W",
+"picture": "Faden um Faden reißt, die Schollen mit den kleinen Leuten sacken und halten gerade noch",
+"mark": "B"
+},
+{
+"id": "H.26",
+"start": 84.84,
+"dur": 1.73,
+"text": "\"Sorry, we checked\"?",
+"type": "S",
+"picture": "⇐ ein Bankschalter mit Gitter, dahinter eine Cyan-Scheibe, die einen Zettel durchschiebt: „Sorry, we checked“",
+"mark": "N"
+},
+{
+"id": "H.27",
+"start": 86.57,
+"dur": 2.93,
+"text": "I really didn't want to make that film.",
+"type": "S",
+"picture": "⇐ der Schieber des Schalters ist die Klappe einer Filmkamera; du nimmst die Hand vor das Objektiv, das Licht dahinter bleibt golden",
+"mark": "N"
+},
+{
+"id": "1.01",
+"start": 89.5,
+"dur": 1.91,
+"text": "I'd set the amount myself.",
+"type": "E",
+"picture": "⇐ das Licht hinter der Hand wird die Lampe über dem Klemmbrett. Deine Hand trägt in das leere Feld ein",
+"mark": "N"
+},
+{
+"id": "1.02",
+"start": 91.41,
+"dur": 6.01,
+"text": "Twenty-five hundred dollars a month for every adult, starting in twenty thirty, and something extra for kids.",
+"type": "E",
+"picture": "$2,500 A MONTH · EVERY ADULT · STARTING 2030, dahinter eine zweite Zeile + KIDS",
+"mark": "B*"
+},
+{
+"id": "1.03",
+"start": 97.42,
+"dur": 1.7,
+"text": "That didn't seem greedy to me.",
+"type": "S",
+"picture": "Du lehnst dich zurück, der Stuhl knarrt",
+"mark": "B"
+},
+{
+"id": "1.04",
+"start": 99.12,
+"dur": 3.51,
+"text": "It's rent, and groceries, and a car that hopefully starts.",
+"type": "E",
+"picture": "⇐ die Zahl klappt auf wie eine Küchenschublade: drei Fächer, RENT, GROCERIES, A CAR; das kleine Auto hustet und springt an",
+"mark": "N"
+},
+{
+"id": "1.05",
+"start": 102.63,
+"dur": 1.87,
+"text": "Then I had my answer.",
+"type": "E",
+"picture": "⇐ die Schublade schiebt sich zu und ist der Schlitz einer Kabine: Alle drei schieben ihre Rechnung heraus",
+"mark": "N*"
+},
+{
+"id": "1.06",
+"start": 104.5,
+"dur": 1.54,
+"text": "They couldn't make it add up.",
+"type": "E",
+"picture": "Drei Rechnungen nebeneinander, bei jeder ist GOES OUT länger als COMES IN, das überstehende Stück hängt über die Tischkante",
+"mark": "B*"
+},
+{
+"id": "1.07",
+"start": 106.04,
+"dur": 3.51,
+"text": "Not without betting on an economic boom.",
+"type": "E",
+"picture": "Unter der kürzesten Seite klemmt ein Roulette-Chip mit der Aufschrift BOOM, du ziehst ihn weg, die Seite sackt ab",
+"mark": "B"
+},
+{
+"id": "1.08",
+"start": 109.55,
+"dur": 2.54,
+"text": "I'd been getting ready for the big arguments.",
+"type": "S",
+"picture": "⇐ die Tischkante wird die Kante einer Debattierbühne: zwei leere Pulte, Mikrofone, volle Ränge im Dunkel",
+"mark": "N"
+},
+{
+"id": "1.09",
+"start": 112.09,
+"dur": 1.28,
+"text": "Whether it's fair.",
+"type": "E",
+"picture": "Auf dem linken Pult leuchtet FAIR?",
+"mark": "B"
+},
+{
+"id": "1.10",
+"start": 113.37,
+"dur": 2.17,
+"text": "Whether anybody deserves it.",
+"type": "E",
+"picture": "Auf dem rechten DESERVED?",
+"mark": "B"
+},
+{
+"id": "1.11",
+"start": 115.54,
+"dur": 3.87,
+"text": "We never even got there, because more money went out than came in.",
+"type": "E",
+"picture": "⇐ beide Pulte sinken ein, denn der Bühnenboden ist eine Badewanne im Schnitt: Der Hahn oben tropft (IN), der Abfluss unten ist rohrweit (OUT), der Pegel fällt sichtbar",
+"mark": "N*"
+},
+{
+"id": "1.12",
+"start": 119.41,
+"dur": 3.94,
+"text": "And suddenly I had a theory about why people leave out the math.",
+"type": "S",
+"picture": "⇐ der Strudel im Abfluss wird ein Loch in einem Redemanuskript, genau dort, wo die Zahlen stehen sollten; ein Redner hält es ins Licht, durch das Loch sieht man dich",
+"mark": "N"
+},
+{
+"id": "1.13",
+"start": 123.35,
+"dur": 2.01,
+"text": "So can it be done at all?",
+"type": "E",
+"picture": "⇐ durch das Loch hindurch: eine leere Zahlenskala von $0 bis $2,500 als Hauswand, ein goldener Zeiger fährt hinauf",
+"mark": "N"
+},
+{
+"id": "1.14",
+"start": 125.36,
+"dur": 5.28,
+"text": "Is there any amount you could really live on that a country can keep paying?",
+"type": "E",
+"picture": "Der Zeiger wandert zwischen zwei Marken, unten ENOUGH TO LIVE ON, oben WHAT A COUNTRY CAN KEEP PAYING. Die Marken überlappen nicht, der Zeiger pendelt in der Lücke",
+"mark": "N* MR"
+},
+{
+"id": "2.01",
+"start": 130.64,
+"dur": 5.22,
+"text": "I started over, in fresh conversations, and this time I left the amount to them.",
+"type": "E",
+"picture": "Harter Schnitt, helles Morgenlicht: dieselbe Turnhalle, Fenster offen, drei frische Kabinen, die alten Rechnungen im Besen. Auf „left the amount to them“ ist das Betragsfeld auf dem Blatt leer",
+"mark": "N"
+},
+{
+"id": "2.02",
+"start": 135.86,
+"dur": 2.43,
+"text": "I only told them what the money has to do.",
+"type": "E",
+"picture": "Auf dem Blatt steht nur eine Zeile: WHAT THE MONEY HAS TO DO",
+"mark": "B"
+},
+{
+"id": "2.03",
+"start": 138.29,
+"dur": 5.83,
+"text": "By twenty thirty, it has to be enough for everyone in America to live a decent life, with dignity.",
+"type": "E",
+"picture": "⇐ die Zeile zieht sich als Kreidelinie über den Hallenboden und zeichnet einen Wohnungsgrundriss: Bett, Tisch, Badewanne, Tür. ENOUGH · FOR EVERYONE · BY 2030 · WITH DIGNITY; du stehst aufrecht darin",
+"mark": "N*"
+},
+{
+"id": "2.04",
+"start": 144.12,
+"dur": 1.66,
+"text": "And it has to last.",
+"type": "E",
+"picture": "Die Linie läuft weiter durch die Hallentür hinaus und hört nicht auf: TO LAST",
+"mark": "B"
+},
+{
+"id": "2.05",
+"start": 145.78,
+"dur": 3.27,
+"text": "This time, they came back with a plan that works.",
+"type": "W",
+"picture": "LEITBILD hell: Unter den hängenden Städten schiebt sich ein goldener BODEN herein, so weit wie das Land, und legt sich einen Handbreit unter deine Füße. Du trittst vom schwankenden Brett darauf. Er hält",
+"mark": "N*"
+},
+{
+"id": "2.06",
+"start": 149.05,
+"dur": 4.62,
+"text": "If you live alone, it sends you twenty-three hundred dollars, every month.",
+"type": "E",
+"picture": "⇐ eine Diele des Bodens ist deine Diele zu Hause, von oben: eine Wohnung für eine Person, auf den Boden eingelegt $2,300 EVERY MONTH",
+"mark": "N*"
+},
+{
+"id": "2.07",
+"start": 153.67,
+"dur": 2.09,
+"text": "That's close to what I'd asked for.",
+"type": "E",
+"picture": "Daneben blass die alte Kreidezahl $2,500, eine Schuhlänge weiter",
+"mark": "B"
+},
+{
+"id": "2.08",
+"start": 155.76,
+"dur": 5.06,
+"text": "But I'd wanted twenty-five hundred for every adult, so five thousand for a couple.",
+"type": "E",
+"picture": "⇐ die Wohnung wird doppelt: zwei Schuhpaare an der Tür, darüber Kreide 2 × $2,500 = $5,000",
+"mark": "N"
+},
+{
+"id": "2.09",
+"start": 160.82,
+"dur": 3.67,
+"text": "This plan sends a couple thirty-four hundred, because they share the rent.",
+"type": "E",
+"picture": "Zwei Wohnungen schieben sich ineinander, eine Küche und eine Miete fallen weg: $3,400 · THEY SHARE THE RENT",
+"mark": "B*"
+},
+{
+"id": "2.10",
+"start": 164.49,
+"dur": 2.51,
+"text": "With two kids, it's forty-eight hundred.",
+"type": "E",
+"picture": "Zwei kleine Zimmer klappen an: $4,800",
+"mark": "B"
+},
+{
+"id": "2.11",
+"start": 167.0,
+"dur": 3.0,
+"text": "You still go to work, and you still get paid.",
+"type": "S",
+"picture": "⇐ die Wohnungstür von innen: Du ziehst die Schuhe an und gehst zur Arbeit, auf der Türmatte liegt neben dem Umschlag ein Lohnzettel",
+"mark": "N"
+},
+{
+"id": "2.12",
+"start": 170.0,
+"dur": 6.67,
+"text": "You'd get the money even if your job is safe, because plenty of people have a job and still live paycheck to paycheck.",
+"type": "E",
+"picture": "⇐ der Flur wird eine Gehwegreihe im Schnitt: Leute gehen auf einer Eisfläche aus Lohnzetteln, unter einem steht SAFE JOB, das Eis ist auch dort dünn wie Papier; der goldene Boden liegt knapp darunter",
+"mark": "N"
+},
+{
+"id": "2.13",
+"start": 176.67,
+"dur": 3.88,
+"text": "You don't apply for it, and you don't have to prove that you deserve it.",
+"type": "E",
+"picture": "⇐ das Eis wird ein Antragsformular, zwanzig Seiten lang, mit PROVE IT; es rollt sich auf und du steigst einfach darüber",
+"mark": "N"
+},
+{
+"id": "2.14",
+"start": 180.55,
+"dur": 6.38,
+"text": "If it's just you, about half is for rent and utilities, and that part follows what rents are where you live.",
+"type": "E",
+"picture": "⇐ das Formular rollt sich zur Dielenansicht: $2,300 als Bodenplatte, in Zimmer geteilt. Eine Hälfte RENT + UTILITIES; ihre Wand wandert mit den Mieten einer Landkarte hin und her",
+"mark": "N*"
+},
+{
+"id": "2.15",
+"start": 186.93,
+"dur": 7.18,
+"text": "In case your landlord gets ideas, the plan also pays for about a million extra homes a year, so there's somewhere else to go.",
+"type": "E",
+"picture": "Der Vermieter dreht an einem Rad RENT ↑, dahinter klappen Häuser aus dem Boden wie Reihen im Feld: ABOUT 1 MILLION EXTRA HOMES A YEAR; du gehst mit einer Topfpflanze unter dem Arm hinüber",
+"mark": "B*"
+},
+{
+"id": "2.16",
+"start": 194.11,
+"dur": 5.1,
+"text": "Then come groceries, the bus, your phone, new shoes when the old ones give out.",
+"type": "E",
+"picture": "Die zweite Hälfte füllt sich: Einkaufstüte, Bus, Telefon, neue Schuhe neben den alten mit Loch",
+"mark": "B"
+},
+{
+"id": "2.17",
+"start": 199.21,
+"dur": 2.48,
+"text": "And something's left for an evening with friends.",
+"type": "S",
+"picture": "Im letzten Zimmer brennt Licht: ein Abend mit Freunden, sechs Paar Beine unter einem Tisch",
+"mark": "B"
+},
+{
+"id": "2.18",
+"start": 201.69,
+"dur": 5.77,
+"text": "It won't make you rich, but you could take the job you've always wanted, the one that pays a little less.",
+"type": "S",
+"picture": "⇐ die Beine unter dem Tisch werden die Beine einer Werkbank: Du streichst ein Holzboot, daneben ein Schild PAYS A LITTLE LESS, auf der anderen Straßenseite der Büroturm mit deinem alten Fenster",
+"mark": "N"
+},
+{
+"id": "2.19",
+"start": 207.46,
+"dur": 2.19,
+"text": "A millionaire gets the money, too.",
+"type": "E",
+"picture": "⇐ das Boot liegt neben einer Yacht: Der Umschlag landet auch auf ihrem polierten Deck",
+"mark": "N"
+},
+{
+"id": "2.20",
+"start": 209.65,
+"dur": 3.32,
+"text": "That annoyed me, until I saw what happens next.",
+"type": "S",
+"picture": "Du stehst am Steg, die Hände in den Hüften",
+"mark": "B"
+},
+{
+"id": "2.21",
+"start": 212.97,
+"dur": 2.77,
+"text": "The millionaire pays all of it back.",
+"type": "E",
+"picture": "Unter dem Deck läuft eine Rohrleitung: Der ganze Umschlag fällt durch und kommt am Steg wieder heraus, zurück in den Topf (THE POT, ein großer Emailletopf)",
+"mark": "B*"
+},
+{
+"id": "2.22",
+"start": 215.74,
+"dur": 2.16,
+"text": "Most of us would pay back some.",
+"type": "E",
+"picture": "⇐ der Topf in Riesengroß, Küche von oben: Viele Hände legen etwas zurück, verschieden viel",
+"mark": "N*"
+},
+{
+"id": "2.23",
+"start": 217.9,
+"dur": 3.13,
+"text": "Say you live alone and make forty thousand dollars a year.",
+"type": "E",
+"picture": "⇐ der Topfrand wird der Rand deines Klemmbretts: YOU, ALONE · $40,000 A YEAR",
+"mark": "N"
+},
+{
+"id": "2.24",
+"start": 221.03,
+"dur": 2.78,
+"text": "The plan sends you almost twenty-eight thousand.",
+"type": "E",
+"picture": "Goldener Balken schiebt sich herein: + ALMOST $28,000",
+"mark": "B*"
+},
+{
+"id": "2.25",
+"start": 223.81,
+"dur": 5.61,
+"text": "Out of every dollar you earn, a third goes back into the pot, on top of the taxes you pay now.",
+"type": "E",
+"picture": "Ein Dollar von der Seite in drei Stücke geschnitten, ein Drittel rutscht in den Topf: ON TOP OF TODAY'S TAXES",
+"mark": "B*"
+},
+{
+"id": "2.26",
+"start": 229.42,
+"dur": 2.51,
+"text": "For you, that's about thirteen thousand.",
+"type": "E",
+"picture": "− ABOUT $13,000",
+"mark": "B"
+},
+{
+"id": "2.27",
+"start": 231.93,
+"dur": 5.72,
+"text": "There's also a new sales tax, ten percent, for everyone, and people with high incomes pay extra.",
+"type": "E",
+"picture": "⇐ das abgeschnittene Stück wird ein Kassenbon, der aus der Kasse läuft: NEW SALES TAX 10 %, FOR EVERYONE; ein zweiter, dickerer Streifen HIGH INCOMES PAY EXTRA",
+"mark": "N"
+},
+{
+"id": "2.28",
+"start": 237.65,
+"dur": 4.44,
+"text": "When all of that is paid, you're still about eleven thousand dollars ahead.",
+"type": "E",
+"picture": "Der Bon reißt ab, darunter bleibt stehen: STILL ABOUT $11,000 AHEAD",
+"mark": "B*"
+},
+{
+"id": "2.29",
+"start": 242.09,
+"dur": 1.67,
+"text": "Not everybody is.",
+"type": "E",
+"picture": "⇐ der Bon knickt nach unten: Treppenabsatz, eine Stufe tiefer steht ein Paar",
+"mark": "N"
+},
+{
+"id": "2.30",
+"start": 243.76,
+"dur": 3.07,
+"text": "Take a couple that makes a hundred and twenty thousand a year.",
+"type": "E",
+"picture": "Das Paar, zwei Aktentaschen: $120,000 A YEAR",
+"mark": "B"
+},
+{
+"id": "2.31",
+"start": 246.83,
+"dur": 4.9,
+"text": "By Claude's math, they end the year with about forty-eight hundred less than they would today.",
+"type": "E",
+"picture": "Die Stufe unter ihnen sinkt ein Stück: ABOUT $4,800 LESS A YEAR · CLAUDE'S MATH",
+"mark": "B*"
+},
+{
+"id": "2.32",
+"start": 251.73,
+"dur": 1.86,
+"text": "I'd rather you heard that from me.",
+"type": "S",
+"picture": "Du setzt dich zu ihnen auf die Stufe",
+"mark": "B"
+},
+{
+"id": "2.33",
+"start": 253.59,
+"dur": 4.08,
+"text": "So why send it to everybody, just to collect so much of it again?",
+"type": "E",
+"picture": "⇐ die Stufen werden eine Schleife: Rohrleitung aus dem Topf zu allen Häusern und wieder zurück, dasselbe Gold fährt im Kreis",
+"mark": "N"
+},
+{
+"id": "2.34",
+"start": 257.67,
+"dur": 3.97,
+"text": "Because nobody can tell you in advance which morning you're going to need it.",
+"type": "E",
+"picture": "⇐ die Schleife öffnet sich zu einer Straße im Morgengrauen: hundert Haustüren, hinter einer davon bleibt heute jemand mit einem Brief stehen. Es ist jedes Mal eine andere Tür",
+"mark": "N*"
+},
+{
+"id": "2.35",
+"start": 261.64,
+"dur": 2.75,
+"text": "With the jobs we have today, the plan holds.",
+"type": "W",
+"picture": "LEITBILD: der goldene Boden von der Kante gesehen, getragen von Tausenden Säulen, jede Säule ein aufgerollter Gehaltsscheck. Er liegt waagerecht",
+"mark": "N"
+},
+{
+"id": "2.36",
+"start": 264.39,
+"dur": 1.33,
+"text": "On paper.",
+"type": "E",
+"picture": "Die Kante kommt nah: Der Boden ist aus Papier, ON PAPER",
+"mark": "B*"
+},
+{
+"id": "2.37",
+"start": 265.72,
+"dur": 2.81,
+"text": "On paper, every diet works, too.",
+"type": "S",
+"picture": "⇐ das Papier ist ein Diätplan am Kühlschrank; davor du nachts mit Kuchen",
+"mark": "N"
+},
+{
+"id": "2.38",
+"start": 268.53,
+"dur": 2.49,
+"text": "And take all of this with a grain of salt.",
+"type": "E",
+"picture": "⇐ der Plan wird eine Tischplatte, darauf ein einzelnes Salzkorn, groß wie ein Fels, du daneben",
+"mark": "N"
+},
+{
+"id": "2.39",
+"start": 271.02,
+"dur": 3.35,
+"text": "These are answers from machines, and they can be wrong.",
+"type": "E",
+"picture": "Im Salzkorn spiegeln sich die drei Maschinen verzerrt: THEY CAN BE WRONG",
+"mark": "B"
+},
+{
+"id": "2.40",
+"start": 274.37,
+"dur": 2.74,
+"text": "So check it with me, and make up your own mind.",
+"type": "E",
+"picture": "Du reichst dem Zuschauer einen Bleistift aus dem Bild",
+"mark": "B"
+},
+{
+"id": "2.41",
+"start": 277.11,
+"dur": 2.33,
+"text": "You'd be building your life on this thing.",
+"type": "E",
+"picture": "⇐ der Bleistift wird ein Pfosten: ein Rohbau auf dem goldenen Papierboden, deine Möbel stehen schon darin",
+"mark": "N"
+},
+{
+"id": "2.42",
+"start": 279.44,
+"dur": 4.66,
+"text": "If I could knock it over, I wanted to do it now, while nobody was living on it.",
+"type": "W",
+"picture": "Du holst mit einer Abrissbirne aus, das Haus ist noch leer",
+"mark": "B*"
+},
+{
+"id": "2.43",
+"start": 284.1,
+"dur": 4.09,
+"text": "I started with what everybody asks, usually about five seconds in.",
+"type": "E",
+"picture": "⇐ die Birne schwingt durch und ist die Glocke in einer Fernsehshow: Tausend erhobene Hände, eine Stoppuhr zeigt 5 SECONDS",
+"mark": "N"
+},
+{
+"id": "2.44",
+"start": 288.19,
+"dur": 1.45,
+"text": "I'd ask it, too.",
+"type": "S",
+"picture": "Eine der Hände trägt einen gelben Ärmel",
+"mark": "B"
+},
+{
+"id": "2.45",
+"start": 289.64,
+"dur": 3.3,
+"text": "The biggest share of the money in that pot comes out of paychecks.",
+"type": "E",
+"picture": "⇐ der Topf im Schnitt: drei Zuläufe, der dickste kommt aus Lohntüten, PAYCHECKS",
+"mark": "N"
+},
+{
+"id": "2.46",
+"start": 292.94,
+"dur": 3.41,
+"text": "If enough people stay in bed, there's nothing left to pay them with.",
+"type": "E",
+"picture": "Straße mit Betten statt Autos, alle schlafen; der dicke Zulauf wird ein Tropfen, der Pegel sinkt",
+"mark": "B*"
+},
+{
+"id": "2.47",
+"start": 296.35,
+"dur": 4.81,
+"text": "So if the money comes anyway, who's going to work on Monday?",
+"type": "S",
+"picture": "⇐ ein Bett bleibt übrig, der Wecker zeigt MONDAY 6:00, eine Hand schwebt über der Taste",
+"mark": "N* MR"
+},
+{
+"id": "3.01",
+"start": 301.16,
+"dur": 4.52,
+"text": "Somebody had already asked something like that, in very large letters.",
+"type": "E",
+"picture": "Harter Schnitt, heller Tag: riesige Buchstaben von so nah, dass man nur Schwarz auf Creme sieht, ein Schuh läuft über ein O",
+"mark": "N"
+},
+{
+"id": "3.02",
+"start": 305.68,
+"dur": 6.45,
+"text": "In twenty sixteen, the biggest poster in the world lay on the ground in Geneva, larger than a football field.",
+"type": "M",
+"picture": "⇐ [G1] ECHTE AUFNAHMEN, bildfüllend, unter der Stimme: das Plakat wird auf dem Platz in Genf ausgerollt, dann steigt der Hubschrauber darüber. Die Zeile davor öffnet mit openInto",
+"mark": "N*"
+},
+{
+"id": "3.03",
+"start": 312.13,
+"dur": 3.91,
+"text": "It said, \"What would you do if your income were taken care of?\"",
+"type": "M",
+"picture": "[G1] läuft weiter: die Flugaufnahme, auf der man die Frage liest. Die Zeile danach nennt screen",
+"mark": "B*"
+},
+{
+"id": "3.04",
+"start": 316.04,
+"dur": 3.39,
+"text": "Soon after that, the Swiss voted on a basic income.",
+"type": "E",
+"picture": "⇐ das Plakat faltet sich zum Stimmzettel, der in eine Schweizer Urne fällt",
+"mark": "N"
+},
+{
+"id": "3.05",
+"start": 319.43,
+"dur": 2.85,
+"text": "About three out of four said no.",
+"type": "E",
+"picture": "Vier Umschläge auf dem Zähltisch, drei klappen auf NO, einer auf YES: ABOUT 3 OUT OF 4 SAID NO",
+"mark": "B*"
+},
+{
+"id": "3.06",
+"start": 322.28,
+"dur": 3.22,
+"text": "I think a lot of them read a slightly different poster.",
+"type": "S",
+"picture": "⇐ der Zettel wird wieder zum Plakat auf dem Platz, Leute stehen am Rand, jeder hält die Hand über einen Teil der Schrift",
+"mark": "N"
+},
+{
+"id": "3.07",
+"start": 325.5,
+"dur": 1.55,
+"text": "What would everybody else do?",
+"type": "E",
+"picture": "Ein Wort auf dem Plakat klappt um: What would EVERYBODY ELSE do?",
+"mark": "B*"
+},
+{
+"id": "3.08",
+"start": 327.05,
+"dur": 1.98,
+"text": "Because I know how I'd turn out.",
+"type": "S",
+"picture": "⇐ das Wort wird dein Badezimmerspiegel: du von hinten, im Spiegel du mit geschwellter Brust",
+"mark": "N"
+},
+{
+"id": "3.09",
+"start": 329.03,
+"dur": 1.1,
+"text": "I'd be great.",
+"type": "S",
+"picture": "Im Spiegel hängt eine Medaille um deinen Hals",
+"mark": "B"
+},
+{
+"id": "3.10",
+"start": 330.13,
+"dur": 1.29,
+"text": "I'd be up at six.",
+"type": "S",
+"picture": "Im Spiegel joggst du, vor dem Spiegel hältst du dich am Waschbecken fest",
+"mark": "B"
+},
+{
+"id": "3.11",
+"start": 331.42,
+"dur": 2.26,
+"text": "It's the rest of you I'm worried about.",
+"type": "S",
+"picture": "Du schiebst den Vorhang neben dem Spiegel auf und musterst die Nachbarn gegenüber, alle in Unterhemden",
+"mark": "B*"
+},
+{
+"id": "3.12",
+"start": 333.68,
+"dur": 1.88,
+"text": "I could have asked the machines.",
+"type": "E",
+"picture": "⇐ der Vorhang ist der einer Kabine, Cyan darunter, du lässt ihn zu",
+"mark": "N"
+},
+{
+"id": "3.13",
+"start": 335.56,
+"dur": 5.09,
+"text": "But there are people who really have been sent money, every month, with no conditions.",
+"type": "E",
+"picture": "⇐ du drehst dich um: Eine Landkarte der USA als dunkler Boden, darauf gehen warme Punkte an, vor jedem liegt jeden Monat ein Umschlag: NO CONDITIONS",
+"mark": "N*"
+},
+{
+"id": "3.14",
+"start": 340.65,
+"dur": 3.36,
+"text": "It was less than in this plan, and it stopped after a while.",
+"type": "E",
+"picture": "Neben den Punkten zwei Messlatten: LESS THAN THIS PLAN · AND IT ENDED",
+"mark": "B"
+},
+{
+"id": "3.15",
+"start": 344.01,
+"dur": 2.13,
+"text": "I'd still rather go by them.",
+"type": "S",
+"picture": "Du gehst zu einem der Punkte hin",
+"mark": "B"
+},
+{
+"id": "3.16",
+"start": 346.14,
+"dur": 4.92,
+"text": "Tomas lived in Stockton, California, and he got five hundred dollars a month.",
+"type": "E",
+"picture": "⇐ der Punkt ist eine Straßenlaterne in Stockton: Tomas (Moosgrün) vor seinem Haus, $500 A MONTH am Briefkasten",
+"mark": "N"
+},
+{
+"id": "3.17",
+"start": 351.06,
+"dur": 2.14,
+"text": "He had a chance at a better job.",
+"type": "E",
+"picture": "⇐ der Briefkasten klappt zur Bürotür BETTER JOB auf, sie steht einen Spalt offen",
+"mark": "N"
+},
+{
+"id": "3.18",
+"start": 353.2,
+"dur": 6.09,
+"text": "But he was paid by the hour, and taking the day off for the interview would have cost him two hundred dollars.",
+"type": "E",
+"picture": "Zwischen ihm und der Tür liegt ein Graben: ONE DAY OFF = −$200, seine Stechkarte hängt darüber",
+"mark": "B*"
+},
+{
+"id": "3.19",
+"start": 359.29,
+"dur": 2.52,
+"text": "When the first payment came, he went.",
+"type": "E",
+"picture": "Der Umschlag legt sich als Brett über den Graben, er geht hinüber",
+"mark": "B*"
+},
+{
+"id": "3.20",
+"start": 361.81,
+"dur": 4.39,
+"text": "Michael Tubbs, the mayor back then, tells it in Tomas's words.",
+"type": "E",
+"picture": "⇐ die Tür wird die Leinwand eines Hörsaals: MICHAEL TUBBS · MAYOR OF STOCKTON BACK THEN, das Licht geht an",
+"mark": "N"
+},
+{
+"id": "3.21",
+"start": 366.2,
+"dur": 11.9,
+"text": "[CLIP C3]",
+"type": "C",
+"picture": "[C3] echter Clip Michael Tubbs, danach schließt er sich in ein Rechteck der nächsten Szene",
+"mark": ""
+},
+{
+"id": "3.22",
+"start": 378.1,
+"dur": 1.93,
+"text": "That's almost too good.",
+"type": "S",
+"picture": "⇐ der Clip wird ein Bild in einem Fotoalbum mit Goldrand, die Kamera zieht zurück",
+"mark": "N"
+},
+{
+"id": "3.23",
+"start": 380.03,
+"dur": 2.41,
+"text": "Had I just picked the nicest story?",
+"type": "S",
+"picture": "Du blätterst: Die Seite davor und danach sind leer",
+"mark": "B"
+},
+{
+"id": "3.24",
+"start": 382.44,
+"dur": 1.81,
+"text": "There was a much bigger study.",
+"type": "E",
+"picture": "⇐ das Album wird eine Tribüne: tausend Leute, jeder ein kleiner Kopf",
+"mark": "N*"
+},
+{
+"id": "3.25",
+"start": 384.25,
+"dur": 3.92,
+"text": "A thousand people got a thousand dollars a month, for three years.",
+"type": "E",
+"picture": "1,000 PEOPLE × $1,000 A MONTH × 3 YEARS, ein Goldband läuft durch alle Reihen, drei Jahreszeitenrunden im Licht",
+"mark": "B*"
+},
+{
+"id": "3.26",
+"start": 388.17,
+"dur": 1.41,
+"text": "Heather was one of them.",
+"type": "S",
+"picture": "Ein Mensch steht auf: Heather (Bordeauxviolett)",
+"mark": "B"
+},
+{
+"id": "3.27",
+"start": 389.58,
+"dur": 6.4,
+"text": "When it began, she was getting out of an abusive relationship, and she had just lost her father, and her job.",
+"type": "S",
+"picture": "⇐ ihr Zimmer im Umzug: Drei Dinge verlassen den Raum nacheinander, ein zweites Paar Schuhe, ein gerahmtes Bild (Vater), ein Namensschild von der Arbeit",
+"mark": "N"
+},
+{
+"id": "3.28",
+"start": 395.98,
+"dur": 4.71,
+"text": "\"If I hadn't have had that money,\" she says, \"I would've lost my apartment.\"",
+"type": "E",
+"picture": "Das Zitat steht auf der Wohnungstür, unter deren Rahmen der goldene Umschlag wie ein Keil klemmt und sie offen hält. HEATHER",
+"mark": "B*"
+},
+{
+"id": "3.29",
+"start": 400.69,
+"dur": 4.96,
+"text": "Later, she bought herself a tattoo machine, and now she's hoping to make a living from it.",
+"type": "S",
+"picture": "⇐ der Türkeil wird die Spitze einer Tätowiermaschine ganz nah, sie zieht eine feine Linie auf Übungshaut",
+"mark": "N"
+},
+{
+"id": "3.30",
+"start": 405.65,
+"dur": 6.77,
+"text": "\"I survived,\" she says, \"I learned a new skill, and I learned that there are really good people in this world.\"",
+"type": "E",
+"picture": "Die Linie schreibt das Zitat Wort für Wort als Ranke um einen Unterarm",
+"mark": "B*"
+},
+{
+"id": "3.31",
+"start": 412.42,
+"dur": 2.73,
+"text": "I wish they all sounded like that.",
+"type": "S",
+"picture": "⇐ die Ranke läuft aus und ist eine Landstraße bei Abend",
+"mark": "N"
+},
+{
+"id": "3.32",
+"start": 415.15,
+"dur": 1.97,
+"text": "Nikisha was in the same study.",
+"type": "S",
+"picture": "Nikisha (Tannengrün) steht an ihrem Ende vor dem Haus, drei Kinder auf der Veranda",
+"mark": "B"
+},
+{
+"id": "3.33",
+"start": 417.12,
+"dur": 5.51,
+"text": "She has three children, and she lives out in the country, where the better jobs were an hour and a half away.",
+"type": "E",
+"picture": "⇐ die Straße von oben als Lineal: HOME · 1½ HOURS · BETTER JOBS, ihr Auto kriecht darüber",
+"mark": "N*"
+},
+{
+"id": "3.34",
+"start": 422.63,
+"dur": 3.17,
+"text": "The ones nearby didn't pay enough to cover child care.",
+"type": "E",
+"picture": "In der Nähe zwei kleine Läden: Der Lohnzettel wird neben CHILD CARE gelegt, CHILD CARE ist länger",
+"mark": "B"
+},
+{
+"id": "3.35",
+"start": 425.8,
+"dur": 6.3,
+"text": "\"I was grateful to receive it,\" she says, \"but I don't really feel like it made a major difference in my life.\"",
+"type": "E",
+"picture": "Das Zitat steht auf dem Straßenrand wie Reklametafeln hintereinander, das Auto fährt daran vorbei. NIKISHA",
+"mark": "B*"
+},
+{
+"id": "3.36",
+"start": 432.1,
+"dur": 1.84,
+"text": "That one stayed with me.",
+"type": "S",
+"picture": "⇐ die letzte Tafel bleibt als Zettel an deiner Pinnwand hängen, alle anderen Geschichten rutschen herunter",
+"mark": "N"
+},
+{
+"id": "3.37",
+"start": 433.94,
+"dur": 3.23,
+"text": "A thousand dollars, and three kids.",
+"type": "E",
+"picture": "Ein Umschlag, daneben drei Kinderteller; er deckt gerade einen",
+"mark": "B"
+},
+{
+"id": "3.38",
+"start": 437.17,
+"dur": 5.2,
+"text": "So would this plan make a difference, if you're on your own with a child and the pay is low?",
+"type": "E",
+"picture": "⇐ der Teller wird die Wohnung einer Mutter mit Kind, darunter liegt der goldene Boden, sie steht noch auf dem Türsims",
+"mark": "N"
+},
+{
+"id": "3.39",
+"start": 442.37,
+"dur": 2.61,
+"text": "Say you make twenty-five thousand dollars a year.",
+"type": "E",
+"picture": "Klemmbrett an ihrer Wand: $25,000 A YEAR",
+"mark": "B"
+},
+{
+"id": "3.40",
+"start": 444.98,
+"dur": 3.07,
+"text": "For the two of you, the plan sends three thousand a month.",
+"type": "E",
+"picture": "Zwei Schuhpaare, groß und klein, auf dem Boden: $3,000 A MONTH",
+"mark": "B*"
+},
+{
+"id": "3.41",
+"start": 448.05,
+"dur": 2.01,
+"text": "That sounded too good to me.",
+"type": "S",
+"picture": "Du klopfst misstrauisch mit dem Knöchel gegen den Boden",
+"mark": "B"
+},
+{
+"id": "3.42",
+"start": 450.06,
+"dur": 3.74,
+"text": "When there's new help, somebody usually cancels the old help.",
+"type": "E",
+"picture": "⇐ das Klopfen lässt an der Wand eine Hilfe nach der anderen vom Nagel fallen, sobald die neue aufgehängt wird",
+"mark": "N"
+},
+{
+"id": "3.43",
+"start": 453.8,
+"dur": 2.39,
+"text": "So we did the math the mean way.",
+"type": "E",
+"picture": "⇐ das Klemmbrett ganz nah, dunkle Tinte: THE MEAN WAY",
+"mark": "N*"
+},
+{
+"id": "3.44",
+"start": 456.19,
+"dur": 1.75,
+"text": "The food assistance is gone.",
+"type": "E",
+"picture": "− FOOD ASSISTANCE, die Zeile wird durchgestrichen",
+"mark": "B"
+},
+{
+"id": "3.45",
+"start": 457.94,
+"dur": 1.59,
+"text": "Two tax credits are gone.",
+"type": "E",
+"picture": "− TWO TAX CREDITS",
+"mark": "B"
+},
+{
+"id": "3.46",
+"start": 459.53,
+"dur": 5.13,
+"text": "A third of your wages goes back to the pot, and the new sales tax sits on what you buy.",
+"type": "E",
+"picture": "− ⅓ OF WAGES, dann − SALES TAX auf der Einkaufstüte",
+"mark": "B"
+},
+{
+"id": "3.47",
+"start": 464.66,
+"dur": 2.89,
+"text": "You're still ahead, by at least nine thousand a year.",
+"type": "E",
+"picture": "Trotzdem bleibt unten: AT LEAST $9,000 A YEAR AHEAD",
+"mark": "B*"
+},
+{
+"id": "3.48",
+"start": 467.55,
+"dur": 5.8,
+"text": "So when the transmission in your car goes, you swear, you get it fixed, and that's the end of the story.",
+"type": "S",
+"picture": "⇐ das Klemmbrett hängt in der Werkstatt, darüber ihr Auto auf der Hebebühne, das Getriebe liegt auf dem Boden; sie flucht, zahlt, fährt weg",
+"mark": "N"
+},
+{
+"id": "3.49",
+"start": 473.35,
+"dur": 2.79,
+"text": "Today, that story can go on for years.",
+"type": "E",
+"picture": "Dieselbe Rechnung ohne Boden: aus der einen Seite fällt eine Ziehharmonika aus Mahnungen, Jahr um Jahr",
+"mark": "B*"
+},
+{
+"id": "3.50",
+"start": 476.14,
+"dur": 0.97,
+"text": "Good for you.",
+"type": "S",
+"picture": "Das Auto hupt einmal",
+"mark": "B"
+},
+{
+"id": "3.51",
+"start": 477.11,
+"dur": 4.06,
+"text": "But if you can get by on less work, wouldn't you do less?",
+"type": "E",
+"picture": "⇐ das Auto parkt vor der Arbeit, der Zeiger der Parkuhr zeigt WORK LESS?; der Fuß bleibt über der Bremse",
+"mark": "N"
+},
+{
+"id": "3.52",
+"start": 481.17,
+"dur": 1.22,
+"text": "People did.",
+"type": "E",
+"picture": "Die Parkuhr rattert eine Raste zurück",
+"mark": "B*"
+},
+{
+"id": "3.53",
+"start": 482.39,
+"dur": 4.78,
+"text": "On average, in that big study, they worked one to two hours a week less.",
+"type": "E",
+"picture": "⇐ ihr Zifferblatt wird eine Arbeitswoche als Band aus 40 Kacheln: Eine bis zwei klappen heraus, ON AVERAGE 1–2 HOURS LESS A WEEK",
+"mark": "N*"
+},
+{
+"id": "3.54",
+"start": 487.17,
+"dur": 3.72,
+"text": "Out of every hundred, about four fewer had a job.",
+"type": "E",
+"picture": "⇐ die Kacheln werden hundert Spinde: Vier gehen zu, ABOUT 4 FEWER IN 100 HAD A JOB",
+"mark": "N"
+},
+{
+"id": "3.55",
+"start": 490.89,
+"dur": 3.28,
+"text": "I was hoping they'd spent the time on something I could put in a film.",
+"type": "S",
+"picture": "⇐ hinter einer Spindtür sucht ein Filmteam mit Scheinwerfer nach einer großen Szene",
+"mark": "N"
+},
+{
+"id": "3.56",
+"start": 494.17,
+"dur": 1.85,
+"text": "Mostly, they took it easy.",
+"type": "S",
+"picture": "Im Scheinwerfer liegt jemand auf einer Luftmatratze im Gras und schaut in die Wolken",
+"mark": "B*"
+},
+{
+"id": "3.57",
+"start": 496.02,
+"dur": 0.86,
+"text": "Okay.",
+"type": "S",
+"picture": "Der Scheinwerfer geht aus",
+"mark": "B"
+},
+{
+"id": "3.58",
+"start": 496.88,
+"dur": 2.3,
+"text": "But one to two hours a week?",
+"type": "E",
+"picture": "⇐ die zwei Kacheln liegen allein auf deiner Hand",
+"mark": "N"
+},
+{
+"id": "3.59",
+"start": 499.18,
+"dur": 2.56,
+"text": "If I took that off, I wouldn't even mention it.",
+"type": "S",
+"picture": "Du steckst sie in die Jackentasche, von außen sieht man nichts",
+"mark": "B"
+},
+{
+"id": "3.60",
+"start": 501.74,
+"dur": 3.84,
+"text": "And in a smaller trial in Germany, people went on working.",
+"type": "E",
+"picture": "⇐ die Tasche wird eine Werkstatt in Berlin, die Leute arbeiten weiter: SMALLER TRIAL · GERMANY",
+"mark": "N"
+},
+{
+"id": "3.61",
+"start": 505.58,
+"dur": 4.52,
+"text": "They saw more of their friends, and they spent more than twice as much on others.",
+"type": "E",
+"picture": "Am Abend zwei Balken aus Bierbänken: MORE TIME WITH FRIENDS, und der Balken SPENT ON OTHERS wächst auf mehr als das Doppelte",
+"mark": "B*"
+},
+{
+"id": "3.62",
+"start": 510.1,
+"dur": 4.01,
+"text": "Would it be more if the payment were bigger, and never stopped?",
+"type": "E",
+"picture": "⇐ die Bank wird ein Regler BIGGER · NEVER STOPS, deine Hand schiebt ihn hinauf",
+"mark": "N"
+},
+{
+"id": "3.63",
+"start": 514.11,
+"dur": 1.53,
+"text": "I think so, yes.",
+"type": "E",
+"picture": "Der Zeiger darüber geht nach",
+"mark": "B"
+},
+{
+"id": "3.64",
+"start": 515.64,
+"dur": 1.76,
+"text": "Some people would just quit.",
+"type": "S",
+"picture": "Eine Figur legt die Schürze ab und geht aus dem Bild",
+"mark": "B"
+},
+{
+"id": "3.65",
+"start": 517.4,
+"dur": 5.63,
+"text": "And some things would cost more, because nobody has to take the night shift anymore just to keep the apartment.",
+"type": "E",
+"picture": "⇐ Nachtschicht: Regalgang im Neonlicht, einer verlässt ihn, das Schild NIGHT SHIFT $ dreht seine Zahl höher; auf der Milch dahinter ein Aufschlag von ein paar Cent",
+"mark": "N"
+},
+{
+"id": "3.66",
+"start": 523.03,
+"dur": 1.32,
+"text": "I could live with that.",
+"type": "S",
+"picture": "Du nimmst die Milch trotzdem",
+"mark": "B"
+},
+{
+"id": "3.67",
+"start": 524.35,
+"dur": 4.59,
+"text": "I'd gone looking for a whole country that stays in bed, and I couldn't find it.",
+"type": "W",
+"picture": "⇐ die Kühlschranktür wird die Morgensonne über einer Landkarte als Bettdecke: ein ganzes Land, zugedeckt; du hebst die Decke, darunter sind fast alle Betten leer und gemacht",
+"mark": "N*"
+},
+{
+"id": "3.68",
+"start": 528.94,
+"dur": 3.71,
+"text": "There's another worry, though, and I can't do the math on that one.",
+"type": "E",
+"picture": "⇐ das Klemmbrett: eine Zeile, in die keine Zahl passt, der Stift schwebt",
+"mark": "N"
+},
+{
+"id": "3.69",
+"start": 532.65,
+"dur": 3.51,
+"text": "What if the money does somebody harm?",
+"type": "S",
+"picture": "⇐ der Umschlag gleitet nachts unter einer Tür durch; im Zimmer dahinter nur der Schatten einer Flasche und einer zusammengesunkenen Schulter",
+"mark": "N* MR"
+},
+{
+"id": "3.70",
+"start": 536.16,
+"dur": 6.29,
+"text": "In March of twenty twenty-four, lawmakers in Minnesota hold a hearing about sending people money like this.",
+"type": "E",
+"picture": "Harter Schnitt: Anhörungssaal in Minnesota aus der Höhe der Zuschauerbänke, MINNESOTA HOUSE OF REPRESENTATIVES · MARCH 2024",
+"mark": "N"
+},
+{
+"id": "3.71",
+"start": 542.45,
+"dur": 1.87,
+"text": "One of them is Ben Davis.",
+"type": "S",
+"picture": "Ein Namensschild wird hingestellt: REP. BEN DAVIS",
+"mark": "B"
+},
+{
+"id": "3.72",
+"start": 544.32,
+"dur": 3.37,
+"text": "He worked in addiction recovery for twelve years.",
+"type": "E",
+"picture": "Hinter ihm zwölf Klappstühle im Kreis, einer je Jahr: 12 YEARS IN ADDICTION RECOVERY",
+"mark": "B"
+},
+{
+"id": "3.73",
+"start": 547.69,
+"dur": 5.9,
+"text": "[CLIP C2]",
+"type": "C",
+"picture": "[C2] echter Clip Ben Davis",
+"mark": ""
+},
+{
+"id": "3.74",
+"start": 553.59,
+"dur": 1.09,
+"text": "I believe him.",
+"type": "S",
+"picture": "⇐ das Rechteck des Clips wird ein Fenster, davor stehst du und nickst",
+"mark": "N"
+},
+{
+"id": "3.75",
+"start": 554.68,
+"dur": 5.16,
+"text": "If you send money to everyone, some of it will be abused, and it will do harm.",
+"type": "E",
+"picture": "Hinter dem Fenster eine Straße mit hundert Umschlägen, einige verlieren ihr Gold und werden dunkel: SOME OF IT WILL DO HARM",
+"mark": "B*"
+},
+{
+"id": "3.76",
+"start": 559.84,
+"dur": 4.99,
+"text": "Those people need somebody who shows up in person, and that has to be paid for as well.",
+"type": "S",
+"picture": "⇐ einer dieser dunklen Umschläge liegt auf einer Treppe; jemand setzt sich daneben, zwei Becher. Auf dem Klemmbrett eine neue Zeile: SOMEONE WHO SHOWS UP",
+"mark": "N"
+},
+{
+"id": "3.77",
+"start": 564.83,
+"dur": 3.4,
+"text": "I still wouldn't take the rent away from everyone else over it.",
+"type": "E",
+"picture": "⇐ die Straße von der Seite: Eine Hand will den Boden unter allen Häusern wegziehen, wegen eines dunklen Hauses; sie lässt los",
+"mark": "N"
+},
+{
+"id": "3.78",
+"start": 568.23,
+"dur": 3.05,
+"text": "In the same hearing, LeAndra Estis speaks.",
+"type": "S",
+"picture": "⇐ zurück im Saal, das Mikrofon wird heruntergebogen: LEANDRA ESTIS im orangen Mantel, von hinten",
+"mark": "N"
+},
+{
+"id": "3.79",
+"start": 571.28,
+"dur": 4.98,
+"text": "She's from Saint Paul, she got five hundred a month, and she tells them what she bought.",
+"type": "E",
+"picture": "SAINT PAUL · $500 A MONTH; aus ihrer Handtasche kommt ein langer Einkaufszettel",
+"mark": "B"
+},
+{
+"id": "3.80",
+"start": 576.26,
+"dur": 1.24,
+"text": "New tires.",
+"type": "E",
+"picture": "Vier neue Reifen rollen in den Saal",
+"mark": "B"
+},
+{
+"id": "3.81",
+"start": 577.5,
+"dur": 0.96,
+"text": "And a sofa.",
+"type": "E",
+"picture": "Dahinter ein SOFA",
+"mark": "B"
+},
+{
+"id": "3.82",
+"start": 578.46,
+"dur": 1.46,
+"text": "A big one.",
+"type": "S",
+"picture": "Es ist so groß, dass es zwei Bankreihen beiseiteschiebt",
+"mark": "B*"
+},
+{
+"id": "3.83",
+"start": 579.92,
+"dur": 1.24,
+"text": "I winced.",
+"type": "S",
+"picture": "⇐ du in der letzten Reihe rutschst tiefer in den Sitz",
+"mark": "N"
+},
+{
+"id": "3.84",
+"start": 581.16,
+"dur": 1.48,
+"text": "Tires, of course.",
+"type": "S",
+"picture": "Die Reifen bekommen einen Haken",
+"mark": "B"
+},
+{
+"id": "3.85",
+"start": 582.64,
+"dur": 1.32,
+"text": "But a sofa?",
+"type": "S",
+"picture": "Das Sofa bleibt ohne Haken im Licht stehen",
+"mark": "B"
+},
+{
+"id": "3.86",
+"start": 583.96,
+"dur": 4.69,
+"text": "I could already hear what people were going to say about that sofa.",
+"type": "E",
+"picture": "⇐ um das Sofa wachsen Sprechblasen aus Zeitungspapier: A SOFA?!, MUST BE NICE, MY TAXES",
+"mark": "N"
+},
+{
+"id": "3.87",
+"start": 588.65,
+"dur": 1.91,
+"text": "Then she talks about her brother.",
+"type": "S",
+"picture": "Die Blasen fallen stumm herunter, das Licht wird wärmer",
+"mark": "B"
+},
+{
+"id": "3.88",
+"start": 590.56,
+"dur": 1.87,
+"text": "He had pancreatic cancer.",
+"type": "S",
+"picture": "⇐ das Sofa von hinten im Halbdunkel, eine Decke darüber, eine schmale Schulter darunter",
+"mark": "N"
+},
+{
+"id": "3.89",
+"start": 592.43,
+"dur": 1.62,
+"text": "They gave him six months.",
+"type": "E",
+"picture": "An der Wand sechs Streifen Fensterlicht",
+"mark": "B"
+},
+{
+"id": "3.90",
+"start": 594.05,
+"dur": 1.73,
+"text": "He died after five.",
+"type": "E",
+"picture": "Nach dem fünften kommt keiner mehr",
+"mark": "B*"
+},
+{
+"id": "3.91",
+"start": 595.78,
+"dur": 3.33,
+"text": "LeAndra is the only one in her family who has a house.",
+"type": "S",
+"picture": "⇐ ihr Haus von außen, als einziges in der Straße erleuchtet, Autos von überall parken davor",
+"mark": "N*"
+},
+{
+"id": "3.92",
+"start": 599.11,
+"dur": 2.41,
+"text": "So that's where they all came.",
+"type": "S",
+"picture": "Leute mit Schüsseln gehen hinein",
+"mark": "B"
+},
+{
+"id": "3.93",
+"start": 601.52,
+"dur": 7.9,
+"text": "[CLIP C1]",
+"type": "C",
+"picture": "[C1] echter Clip LeAndra Estis",
+"mark": ""
+},
+{
+"id": "3.94",
+"start": 609.42,
+"dur": 1.74,
+"text": "I'd vote for that sofa.",
+"type": "S",
+"picture": "⇐ das Rechteck wird die Lehne des Sofas: Eine ganze Familie sitzt darauf, dicht an dicht; du wirfst einen Zettel mit SOFA in die Urne",
+"mark": "N"
+},
+{
+"id": "3.95",
+"start": 611.16,
+"dur": 4.25,
+"text": "And as far as I can tell, most people would still show up on Monday.",
+"type": "E",
+"picture": "⇐ die Lehne wird ein Bahnsteig am Montag, fast alle sind da, nur wenige Lücken",
+"mark": "N"
+},
+{
+"id": "3.96",
+"start": 615.41,
+"dur": 1.79,
+"text": "But show up for what?",
+"type": "S",
+"picture": "Der Zug kommt: Er ist leer und hat keine Türen",
+"mark": "B*"
+},
+{
+"id": "3.97",
+"start": 617.2,
+"dur": 3.76,
+"text": "I'd spent all this time worrying that they'd walk away from their work.",
+"type": "S",
+"picture": "⇐ im Zugfenster spiegelt sich ein Mann, der vom Werktor weggeht",
+"mark": "N"
+},
+{
+"id": "3.98",
+"start": 620.96,
+"dur": 4.49,
+"text": "I'd only started this whole thing because the work might walk away from them.",
+"type": "S",
+"picture": "Das Bild dreht sich um: Er steht still, und das Werktor rollt auf Rädern von ihm weg",
+"mark": "B*"
+},
+{
+"id": "4.01",
+"start": 625.45,
+"dur": 3.58,
+"text": "You get there, and your badge no longer opens the door.",
+"type": "S",
+"picture": "⇐ die GLASTÜR am Morgen: deine Karte am Leser, das Lämpchen bleibt bernstein, die Tür bleibt zu",
+"mark": "N*"
+},
+{
+"id": "4.02",
+"start": 629.03,
+"dur": 3.31,
+"text": "Inside, a machine is doing what you did on Friday.",
+"type": "S",
+"picture": "Durch das Glas: An deinem Tisch arbeitet eine Cyan-Scheibe, deine Tasse steht noch da",
+"mark": "B*"
+},
+{
+"id": "4.03",
+"start": 632.34,
+"dur": 3.69,
+"text": "Today, that's when the forms start, and the phone calls.",
+"type": "E",
+"picture": "⇐ das Glas wird eine Telefonwarteschleife: Formulare fallen, das Kabel wickelt sich um dich, YOU ARE NUMBER 214",
+"mark": "N"
+},
+{
+"id": "4.04",
+"start": 636.03,
+"dur": 4.63,
+"text": "Under this plan, when your wages stop, the third you pay in stops, too.",
+"type": "E",
+"picture": "⇐ das Kabel wird zwei Leitungen am Haus: DEINE STUNDE NULL. Auf „stops“ geht der Hahn WAGES zu und im selben Moment der Hahn ⅓ PAID IN",
+"mark": "N*"
+},
+{
+"id": "4.05",
+"start": 640.66,
+"dur": 2.64,
+"text": "And the next payment comes just like the last one.",
+"type": "E",
+"picture": "Die dritte Leitung läuft weiter, der Umschlag fällt wie jeden Monat auf die Matte",
+"mark": "B*"
+},
+{
+"id": "4.06",
+"start": 643.3,
+"dur": 4.03,
+"text": "As Gemini puts it, \"no form asks why you were laid off.\"",
+"type": "E",
+"picture": "⇐ auf dem Umschlag steht das Zitat, Wort für Wort: “no form asks why you were laid off” · GEMINI",
+"mark": "N"
+},
+{
+"id": "4.07",
+"start": 647.33,
+"dur": 3.85,
+"text": "If your health insurance goes with the job, you get a public one.",
+"type": "E",
+"picture": "Die Karte HEALTH INSURANCE am Schlüsselbrett verblasst, eine neue PUBLIC PLAN steckt schon dahinter",
+"mark": "B"
+},
+{
+"id": "4.08",
+"start": 651.18,
+"dur": 3.99,
+"text": "So for you, that morning, the plan does what it promised.",
+"type": "W",
+"picture": "LEITBILD: Du gehst von der Glastür rückwärts, die Scholle bricht, du stehst eine Handbreit tiefer auf dem goldenen Boden. Gehalten",
+"mark": "N"
+},
+{
+"id": "4.09",
+"start": 655.17,
+"dur": 2.85,
+"text": "Then I did it to half the paychecks in the country.",
+"type": "E",
+"picture": "Die Kamera steigt: Jede zweite Scholle im ganzen Land fällt gleichzeitig",
+"mark": "B*"
+},
+{
+"id": "4.10",
+"start": 658.02,
+"dur": 4.86,
+"text": "Take away half of all the pay, let machines do that work, and run the plan again.",
+"type": "E",
+"picture": "⇐ Rechentafel als Versuch: die Säulen aus Schecks von vorn, jede zweite wird herausgezogen und durch eine Cyan-Scheibe neben dem Boden ersetzt: HALF OF ALL PAY GONE",
+"mark": "N*"
+},
+{
+"id": "4.11",
+"start": 662.88,
+"dur": 1.74,
+"text": "The payments still went out.",
+"type": "E",
+"picture": "Von oben fallen weiter alle Umschläge heraus",
+"mark": "B"
+},
+{
+"id": "4.12",
+"start": 664.62,
+"dur": 3.99,
+"text": "But that pot lives on paychecks, and far less came back in.",
+"type": "E",
+"picture": "Der Zulauf unten wird halb so dick, dann ein Rinnsal",
+"mark": "B*"
+},
+{
+"id": "4.13",
+"start": 668.61,
+"dur": 4.09,
+"text": "Every year, it was trillions of dollars short.",
+"type": "E",
+"picture": "⇐ der Boden sackt in der Mitte durch, ein Loch reißt auf: TRILLIONS SHORT, EVERY YEAR",
+"mark": "N*"
+},
+{
+"id": "4.14",
+"start": 672.7,
+"dur": 1.27,
+"text": "Trillions.",
+"type": "W",
+"picture": "Du stehst am Rand und siehst hinab",
+"mark": "B*"
+},
+{
+"id": "4.15",
+"start": 673.97,
+"dur": 2.49,
+"text": "I'd been so careful about the people.",
+"type": "S",
+"picture": "⇐ das Loch wird die Linse eines Fernrohrs: Du hattest die ganze Zeit auf die Menschen in den Betten geschaut",
+"mark": "N"
+},
+{
+"id": "4.16",
+"start": 676.46,
+"dur": 3.09,
+"text": "Whether they'd get up, whether they'd spend it right.",
+"type": "E",
+"picture": "Eine Strichliste an deinem Fernrohr: GET UP? und SPEND IT RIGHT?, beides abgehakt",
+"mark": "B"
+},
+{
+"id": "4.17",
+"start": 679.55,
+"dur": 3.83,
+"text": "And then it broke on a day when every single one of them would have come in.",
+"type": "S",
+"picture": "⇐ das Fernrohr senkt sich: Vor dem Werktor steht die ganze Schlange, alle mit Brotzeit, alle wach, das Tor ist zu",
+"mark": "N"
+},
+{
+"id": "4.18",
+"start": 683.38,
+"dur": 5.07,
+"text": "What I had was a basic income that works fine as long as not too many people need it.",
+"type": "E",
+"picture": "⇐ das Tor wird ein Regenschirmstand: FREE UMBRELLAS · WHILE IT'S DRY; der erste Tropfen fällt, der Stand rollt sich ein",
+"mark": "N*"
+},
+{
+"id": "4.19",
+"start": 688.45,
+"dur": 1.89,
+"text": "Tax the billionaires, then.",
+"type": "E",
+"picture": "⇐ der Regen wird Konfetti aus Zeitungsköpfen: TAX THE BILLIONAIRES auf einem Pappschild mitten im Bild",
+"mark": "N"
+},
+{
+"id": "4.20",
+"start": 690.34,
+"dur": 2.49,
+"text": "Maybe you've been yelling that at me for a while.",
+"type": "S",
+"picture": "Der Zuschauer steht als dunkler Rücken davor und ruft es",
+"mark": "B"
+},
+{
+"id": "4.21",
+"start": 692.83,
+"dur": 1.65,
+"text": "I'd have started there, too.",
+"type": "S",
+"picture": "Du hast dasselbe Schild unter dem Arm",
+"mark": "B"
+},
+{
+"id": "4.22",
+"start": 694.48,
+"dur": 7.61,
+"text": "But all three have done the math on that, and a yearly tax on huge fortunes covers maybe a quarter of what's missing, at best.",
+"type": "E",
+"picture": "⇐ das Schild wird ein Eimer Gold, ausgeschüttet in das Loch im Boden: Es füllt sich bis zu einer Marke ABOUT ¼, AT BEST; drei Cyan-Lichter messen nach",
+"mark": "N*"
+},
+{
+"id": "4.23",
+"start": 702.09,
+"dur": 3.28,
+"text": "And it's hard to collect, and a court might throw it out.",
+"type": "E",
+"picture": "Ein Teil davon sickert durch Ritzen (HARD TO COLLECT), ein Gerichtssiegel klappt als Deckel darauf (A COURT MIGHT THROW IT OUT)",
+"mark": "B"
+},
+{
+"id": "4.24",
+"start": 705.37,
+"dur": 2.21,
+"text": "So none of them put it in the plan.",
+"type": "E",
+"picture": "Drei Rechnungen, auf allen bleibt die Zeile leer",
+"mark": "B"
+},
+{
+"id": "4.25",
+"start": 707.58,
+"dur": 3.41,
+"text": "A tax on trading stocks would bring in even less.",
+"type": "E",
+"picture": "Ein Fingerhut Gold: TAX ON TRADING STOCKS",
+"mark": "B"
+},
+{
+"id": "4.26",
+"start": 710.99,
+"dur": 2.0,
+"text": "The people who still have a job?",
+"type": "E",
+"picture": "⇐ der Fingerhut wird ein Helm: einer, der noch Arbeit hat",
+"mark": "N"
+},
+{
+"id": "4.27",
+"start": 712.99,
+"dur": 3.08,
+"text": "They'd have to carry themselves and everybody else.",
+"type": "E",
+"picture": "Auf seinen Schultern steht eine Pyramide aus Leuten samt ihren Möbeln, seine Knie zittern",
+"mark": "B*"
+},
+{
+"id": "4.28",
+"start": 716.07,
+"dur": 1.93,
+"text": "I wouldn't even know how to ask them.",
+"type": "S",
+"picture": "Du stehst vor ihm, machst den Mund auf und drehst wieder um",
+"mark": "B"
+},
+{
+"id": "4.29",
+"start": 718.0,
+"dur": 5.48,
+"text": "And if you shrink the payment until it fits, nobody can live on it, and then why bother?",
+"type": "E",
+"picture": "⇐ die Zahl $2,300 als Zimmer, dessen Wände zusammenrücken, bis du darin nur noch stehen kannst: IT FITS",
+"mark": "N*"
+},
+{
+"id": "4.30",
+"start": 723.48,
+"dur": 2.7,
+"text": "This was the one day the whole thing was for.",
+"type": "E",
+"picture": "⇐ das enge Zimmer ist ein Kalendertag aus Licht: THE ONE DAY IT WAS FOR",
+"mark": "N"
+},
+{
+"id": "4.31",
+"start": 726.18,
+"dur": 7.1,
+"text": "The machines take the work, the paychecks stop, and a few months later, the money that was supposed to catch you runs out, too.",
+"type": "E",
+"picture": "⇐ Kettenreaktion von der Seite, drei Beats: Scheibe schiebt den Arbeiter weg, die Säule bricht, Monate später fällt der goldene Boden selbst",
+"mark": "N*"
+},
+{
+"id": "4.32",
+"start": 733.28,
+"dur": 3.67,
+"text": "And the more work the machines take over, the bigger the hole.",
+"type": "E",
+"picture": "Cyan-Balken wächst, und genau im selben Maß wächst das Loch",
+"mark": "B*"
+},
+{
+"id": "4.33",
+"start": 736.95,
+"dur": 4.49,
+"text": "It looked like the clear no I'd been afraid of, only with more decimals.",
+"type": "E",
+"picture": "⇐ das kleine Blatt mit NO. aus dem Hook, jetzt NO.000000, die Nullen laufen über den Rand",
+"mark": "N"
+},
+{
+"id": "4.34",
+"start": 741.44,
+"dur": 7.36,
+"text": "Where do you find trillions of dollars, every single year, in a country where half the pay is gone?",
+"type": "W",
+"picture": "LEITBILD, tiefster Punkt: Das zerrissene goldene Land von oben, halb dunkel, in der Mitte das Loch; du mit dem Klemmbrett am Rand: COMES IN: ______",
+"mark": "N* MR"
+},
+{
+"id": "5.01",
+"start": 748.8,
+"dur": 2.95,
+"text": "The machines went looking, each one alone.",
+"type": "E",
+"picture": "Harter Schnitt: die drei Kabinen bei Nacht, aus jeder fährt ein einzelner Cyan-Lichtkegel in eine andere Richtung davon",
+"mark": "N"
+},
+{
+"id": "5.02",
+"start": 751.75,
+"dur": 2.47,
+"text": "I'd kept saying that the pay was gone.",
+"type": "E",
+"picture": "⇐ ein Kegel trifft auf eine Vermisstenanzeige am Laternenpfahl: MISSING: YOUR PAY",
+"mark": "N"
+},
+{
+"id": "5.03",
+"start": 754.22,
+"dur": 1.23,
+"text": "Gone where?",
+"type": "E",
+"picture": "Der Zettel dreht sich um, auf der Rückseite ein Pfeil als gefaltete Papierform",
+"mark": "B*"
+},
+{
+"id": "5.04",
+"start": 755.45,
+"dur": 2.6,
+"text": "Go back to that door, and look through the glass.",
+"type": "S",
+"picture": "⇐ die GLASTÜR, diesmal bei Nacht von ganz nah: Du legst die Hände an die Scheibe",
+"mark": "N*"
+},
+{
+"id": "5.05",
+"start": 758.05,
+"dur": 1.13,
+"text": "The lights are on.",
+"type": "S",
+"picture": "Drinnen sind alle Lampen an",
+"mark": "B"
+},
+{
+"id": "5.06",
+"start": 759.18,
+"dur": 1.74,
+"text": "Your work still gets done.",
+"type": "S",
+"picture": "An deinem Tisch wird gearbeitet",
+"mark": "B"
+},
+{
+"id": "5.07",
+"start": 760.92,
+"dur": 3.39,
+"text": "The packages still go out, and customers still pay for them.",
+"type": "E",
+"picture": "⇐ hinter dem Glas läuft das Paketband, Kisten gehen hinaus, Goldmünzenlicht kommt durch dieselbe Luke herein: CUSTOMERS STILL PAY",
+"mark": "N"
+},
+{
+"id": "5.08",
+"start": 764.31,
+"dur": 2.03,
+"text": "So your wage didn't disappear.",
+"type": "E",
+"picture": "⇐ eine Lohntüte mit deinem Namen fährt auf dem Band an deinem leeren Platz vorbei",
+"mark": "N*"
+},
+{
+"id": "5.09",
+"start": 766.34,
+"dur": 2.62,
+"text": "Whoever owns the machine has it now.",
+"type": "E",
+"picture": "Sie biegt ab und fällt in ein Büro ein Stockwerk höher: WHOEVER OWNS THE MACHINE",
+"mark": "B*"
+},
+{
+"id": "5.10",
+"start": 768.96,
+"dur": 1.7,
+"text": "All three found it there.",
+"type": "E",
+"picture": "Die drei Lichtkegel treffen sich genau dort",
+"mark": "B"
+},
+{
+"id": "5.11",
+"start": 770.66,
+"dur": 3.04,
+"text": "So Claude rebuilt its plan and went to get it.",
+"type": "E",
+"picture": "⇐ CLAUDE am Klemmbrett: Die Zeile COMES IN wird aufgetrennt, eine neue Leitung kommt aus der Maschine",
+"mark": "N"
+},
+{
+"id": "5.12",
+"start": 773.7,
+"dur": 7.37,
+"text": "In its own words: \"If a machine took over your work, its owner pays a large part of what it earns into the common pot.\"",
+"type": "E",
+"picture": "Das Zitat Wort für Wort auf der Leitung, darunter fließt der Anteil in den Topf · CLAUDE",
+"mark": "B*"
+},
+{
+"id": "5.13",
+"start": 781.07,
+"dur": 3.26,
+"text": "The more work the machines take over, the more goes in.",
+"type": "E",
+"picture": "Mehr Cyan-Scheiben, mehr Gold in der Leitung: beide steigen zusammen",
+"mark": "B*"
+},
+{
+"id": "5.14",
+"start": 784.33,
+"dur": 2.26,
+"text": "But that owner isn't going to like it.",
+"type": "S",
+"picture": "⇐ am oberen Ende der Leitung sitzt ein Besitzer im Drehstuhl mit verschränkten Armen, vom Rücken",
+"mark": "N"
+},
+{
+"id": "5.15",
+"start": 786.59,
+"dur": 1.67,
+"text": "So let's make it you.",
+"type": "S",
+"picture": "Der Stuhl dreht sich: Der Rücken trägt eine gelbe Jacke",
+"mark": "B*"
+},
+{
+"id": "5.16",
+"start": 788.26,
+"dur": 3.0,
+"text": "You own a company that makes shower doors.",
+"type": "S",
+"picture": "⇐ dein Firmenschild geht über einer Halle an: SHOWER DOORS, dahinter Duschtüren in Reihen wie ein Wald aus Glas",
+"mark": "N*"
+},
+{
+"id": "5.17",
+"start": 791.26,
+"dur": 2.31,
+"text": "You didn't set out to replace anybody.",
+"type": "S",
+"picture": "⇐ zwischen den Glasscheiben stehst du mit deinen Leuten von früher bei einem Betriebsfoto",
+"mark": "N"
+},
+{
+"id": "5.18",
+"start": 793.57,
+"dur": 5.91,
+"text": "Your competitor bought the machines, so you bought the machines, and it turned into the best year you've ever had.",
+"type": "E",
+"picture": "Drei Beats: gegenüber gehen beim Konkurrenten Cyan-Lichter an, dann bei dir, dann schießt die Jahreskurve als Reihe immer höherer Duschtüren nach oben: BEST YEAR EVER",
+"mark": "B*"
+},
+{
+"id": "5.19",
+"start": 799.48,
+"dur": 3.33,
+"text": "Then a letter comes, and it wants a large piece of that year.",
+"type": "E",
+"picture": "⇐ die höchste Tür wird ein Brief, größer als du, mit einem herausgetrennten Stück in der Form deines Jahres",
+"mark": "N"
+},
+{
+"id": "5.20",
+"start": 802.81,
+"dur": 1.49,
+"text": "I'd be furious.",
+"type": "S",
+"picture": "Du zerknüllst den Rand",
+"mark": "B"
+},
+{
+"id": "5.21",
+"start": 804.3,
+"dur": 2.86,
+"text": "I'd think I was being punished for getting it right.",
+"type": "S",
+"picture": "Eine Siegerschleife hängt an dir, ein Strafzettel klebt darauf",
+"mark": "B"
+},
+{
+"id": "5.22",
+"start": 807.16,
+"dur": 5.39,
+"text": "If half the pay disappears, owners like you bring in about two-thirds of the new money.",
+"type": "E",
+"picture": "⇐ der Strafzettel wird die Säulenansicht: Unter dem gerissenen Boden wachsen neue Säulen aus Duschtürglas und Gold, OWNERS: ABOUT ⅔ OF THE NEW MONEY",
+"mark": "N*"
+},
+{
+"id": "5.23",
+"start": 812.55,
+"dur": 2.44,
+"text": "I expected the plan to break right there.",
+"type": "S",
+"picture": "Du wartest auf den Knacks, die Hand an der Säule",
+"mark": "B"
+},
+{
+"id": "5.24",
+"start": 814.99,
+"dur": 2.96,
+"text": "But you used to pay those wages, and now you don't.",
+"type": "E",
+"picture": "⇐ dein Lohnbuch, zwei Seiten: WAGES YOU USED TO PAY, lang; auf der anderen Seite jetzt leer",
+"mark": "N"
+},
+{
+"id": "5.25",
+"start": 817.95,
+"dur": 3.87,
+"text": "Even after the whole bill, owners keep more than they do today.",
+"type": "E",
+"picture": "Der ganze Brief legt sich in die leere Seite, es bleibt ein goldener Rand: OWNERS KEEP MORE THAN TODAY",
+"mark": "B*"
+},
+{
+"id": "5.26",
+"start": 821.82,
+"dur": 3.79,
+"text": "As long as nearly everyone still has a job, though, you keep less.",
+"type": "E",
+"picture": "⇐ das Buch blättert zurück: Alle Leute sitzen noch an ihren Plätzen, der goldene Rand schrumpft: NEARLY EVERYONE STILL HAS A JOB",
+"mark": "N"
+},
+{
+"id": "5.27",
+"start": 825.61,
+"dur": 2.87,
+"text": "You'd be paying for a disaster that hasn't happened.",
+"type": "S",
+"picture": "Du zahlst an der Kasse für einen Sandsack, draußen scheint die Sonne",
+"mark": "B"
+},
+{
+"id": "5.28",
+"start": 828.48,
+"dur": 4.36,
+"text": "If I were you, I'd tell them, fine, call me when the jobs are gone.",
+"type": "S",
+"picture": "⇐ du am Schreibtischtelefon: CALL ME WHEN THE JOBS ARE GONE, du legst auf",
+"mark": "N"
+},
+{
+"id": "5.29",
+"start": 832.84,
+"dur": 2.36,
+"text": "Then I tried to picture that call.",
+"type": "S",
+"picture": "⇐ das Telefon klingelt in einem leeren Flur des Kapitols",
+"mark": "N"
+},
+{
+"id": "5.30",
+"start": 835.2,
+"dur": 6.78,
+"text": "Millions of people are out of work, the rent is due on Friday, and Congress is just starting to argue about it.",
+"type": "E",
+"picture": "Drei Beats: Schlange um den Block, RENT DUE FRIDAY an jeder Tür, im Saal werden erst die Stühle gerückt",
+"mark": "B*"
+},
+{
+"id": "5.31",
+"start": 841.98,
+"dur": 2.57,
+"text": "Claude's plan has the argument beforehand.",
+"type": "E",
+"picture": "⇐ ein Heizungsthermostat an der Wand: Er wird jetzt eingestellt, im Sommer",
+"mark": "N*"
+},
+{
+"id": "5.32",
+"start": 844.55,
+"dur": 2.73,
+"text": "Its tax on profits starts at twelve percent.",
+"type": "E",
+"picture": "TAX ON PROFITS, der Zeiger steht auf 12 %",
+"mark": "B*"
+},
+{
+"id": "5.33",
+"start": 847.28,
+"dur": 5.35,
+"text": "If wages disappear, it climbs by itself, up to forty-five, without another vote.",
+"type": "E",
+"picture": "Draußen erlöschen Lohntüten, der Zeiger klettert von selbst bis 45 %: NO SECOND VOTE",
+"mark": "B*"
+},
+{
+"id": "5.34",
+"start": 852.63,
+"dur": 4.09,
+"text": "And if all of this turns out to be exaggerated, it never climbs.",
+"type": "E",
+"picture": "Sie gehen wieder an, der Zeiger bleibt auf 12 %",
+"mark": "B"
+},
+{
+"id": "5.35",
+"start": 856.72,
+"dur": 2.18,
+"text": "In your place, I'd move.",
+"type": "S",
+"picture": "⇐ das Thermostat fällt in einen Karton, du ziehst um",
+"mark": "N"
+},
+{
+"id": "5.36",
+"start": 858.9,
+"dur": 4.74,
+"text": "At least the mailbox, to one of those islands that seem to have more companies than people.",
+"type": "E",
+"picture": "Kleine Insel, mehr Briefkästen als Palmen, du schraubst deinen gelben dazu",
+"mark": "B*"
+},
+{
+"id": "5.37",
+"start": 863.64,
+"dur": 1.89,
+"text": "All three had seen that coming.",
+"type": "E",
+"picture": "Drei Cyan-Lichter liegen schon am Strand",
+"mark": "B"
+},
+{
+"id": "5.38",
+"start": 865.53,
+"dur": 2.3,
+"text": "They only look at where the shower doors go.",
+"type": "E",
+"picture": "⇐ eine Duschtür auf der Reise: Schiff, Lkw, Ladentür; die Linie auf der Landkarte ist die Rechnung",
+"mark": "N"
+},
+{
+"id": "5.39",
+"start": 867.83,
+"dur": 5.24,
+"text": "Somebody in Ohio slides one open, soaking wet, and you made that money in America.",
+"type": "S",
+"picture": "⇐ Badezimmer in Ohio: Eine nasse Silhouette schiebt deine Tür auf, Dampf; ein goldener Faden läuft von ihrem Griff in die Landkarte: SOLD IN AMERICA = TAXED IN AMERICA",
+"mark": "N*"
+},
+{
+"id": "5.40",
+"start": 873.07,
+"dur": 1.37,
+"text": "But why should you pay at all?",
+"type": "S",
+"picture": "⇐ du vor dem Briefkasten, die Arme offen: WHY ME?",
+"mark": "N"
+},
+{
+"id": "5.41",
+"start": 874.44,
+"dur": 1.34,
+"text": "You took out the loan.",
+"type": "E",
+"picture": "Der Kreditvertrag klappt hinter dir auf wie eine Schleppe",
+"mark": "B"
+},
+{
+"id": "5.42",
+"start": 875.78,
+"dur": 3.99,
+"text": "What does somebody three states away have to do with your shower doors?",
+"type": "S",
+"picture": "Drei Bundesstaaten weiter winkt ein Fremder im Bademantel",
+"mark": "B*"
+},
+{
+"id": "5.43",
+"start": 879.77,
+"dur": 1.56,
+"text": "I was on your side.",
+"type": "S",
+"picture": "⇐ eine Tribünenbank: du als Besitzer im gelben Mantel, neben dir legt sich eine Hand mit dem Werkstatt-Kugelschreiber auf die Lehne (der Erzähler, nur als Hand)",
+"mark": "N"
+},
+{
+"id": "5.44",
+"start": 881.33,
+"dur": 3.31,
+"text": "What changed my mind was a stupid little question.",
+"type": "S",
+"picture": "Eine kleine Frage rollt uns als Murmel vor die Füße",
+"mark": "B"
+},
+{
+"id": "5.45",
+"start": 884.64,
+"dur": 2.75,
+"text": "How does the machine know what a shower door is?",
+"type": "E",
+"picture": "⇐ die Murmel ist das Auge der Maschine, ganz nah: Sie betrachtet eine Duschtür und zerlegt sie in Wörter. HOW DOES IT KNOW?",
+"mark": "N*"
+},
+{
+"id": "5.46",
+"start": 887.39,
+"dur": 2.39,
+"text": "Nobody at your company sat down with it.",
+"type": "S",
+"picture": "Der Lehrstuhl neben ihr war nie besetzt: ein Hocker mit Schutzfolie",
+"mark": "B"
+},
+{
+"id": "5.47",
+"start": 889.78,
+"dur": 4.58,
+"text": "It had read manuals that somebody once had to write, probably on a deadline.",
+"type": "E",
+"picture": "⇐ hinein in die Maschine: Ihr Inneres ist eine Halle aus Handbüchern, ganz hinten tippt jemand um Mitternacht unter einer Lampe",
+"mark": "N"
+},
+{
+"id": "5.48",
+"start": 894.36,
+"dur": 1.28,
+"text": "Angry reviews.",
+"type": "E",
+"picture": "Einsterne-Bewertungen hängen wie Fledermäuse von der Decke",
+"mark": "B"
+},
+{
+"id": "5.49",
+"start": 895.64,
+"dur": 4.24,
+"text": "Two strangers arguing at one in the morning about why the bottom seal leaks.",
+"type": "E",
+"picture": "⇐ zwei erleuchtete Fenster in zwei Städten, 1:07 AM, dazwischen fliegen Sprechblasen über das ganze Land: THE BOTTOM SEAL",
+"mark": "N*"
+},
+{
+"id": "5.50",
+"start": 899.88,
+"dur": 5.52,
+"text": "And a third one, who knew the answer, typed it out for nothing, and was never heard from again.",
+"type": "E",
+"picture": "Ein drittes Fenster geht an, eine einzige ruhige Zeile kommt heraus, es geht wieder aus",
+"mark": "B*"
+},
+{
+"id": "5.51",
+"start": 905.4,
+"dur": 5.3,
+"text": "If you've ever told a stranger online how to fix a toilet, it may have read that, too.",
+"type": "E",
+"picture": "⇐ die Zeile fließt durch ein Rohr und eine Toilette kopfüber: Dein alter Forenbeitrag liegt auch in der Halle",
+"mark": "N"
+},
+{
+"id": "5.52",
+"start": 910.7,
+"dur": 3.58,
+"text": "This next part is me talking, don't blame the machines for it.",
+"type": "S",
+"picture": "⇐ du trittst vor die drei Kabinen und ziehst ihre Vorhänge zu, das Licht fällt nur noch auf dich",
+"mark": "N"
+},
+{
+"id": "5.53",
+"start": 914.28,
+"dur": 3.07,
+"text": "You paid for the thing, and you should make good money with it.",
+"type": "S",
+"picture": "Du klopfst der Maschine auf das Gehäuse, der Kaufbeleg klebt daran",
+"mark": "B"
+},
+{
+"id": "5.54",
+"start": 917.35,
+"dur": 4.69,
+"text": "But a lot of what it can do came from everyone else, and they've never seen a cent.",
+"type": "E",
+"picture": "⇐ das Gehäuse wird durchsichtig: Sie ist aus Millionen kleiner beschriebener Zettel gebaut, jeder mit der Handschrift von jemandem; darunter ein leeres Tellerchen",
+"mark": "N*"
+},
+{
+"id": "5.55",
+"start": 922.04,
+"dur": 3.82,
+"text": "If some of the profit goes back to them, I'd call that back pay.",
+"type": "E",
+"picture": "Von oben fällt Gold an den Zetteln entlang zurück zu den Leuten: BACK PAY",
+"mark": "B*"
+},
+{
+"id": "5.56",
+"start": 925.86,
+"dur": 2.86,
+"text": "Now I knew who should pay, and why.",
+"type": "E",
+"picture": "⇐ das Klemmbrett: WHO PAYS bekommt einen Namen und einen Grund",
+"mark": "N"
+},
+{
+"id": "5.57",
+"start": 928.72,
+"dur": 3.02,
+"text": "But being fair doesn't cover anybody's rent.",
+"type": "S",
+"picture": "Ein Vermieter hält die offene Hand hin, du legst FAIR hinein, er schaut darauf",
+"mark": "B"
+},
+{
+"id": "5.58",
+"start": 931.74,
+"dur": 1.8,
+"text": "Trillions were missing.",
+"type": "E",
+"picture": "Das Loch von oben, die Marke TRILLIONS blinkt nicht, sie wartet",
+"mark": "B"
+},
+{
+"id": "5.59",
+"start": 933.54,
+"dur": 2.37,
+"text": "Is this enough?",
+"type": "S",
+"picture": "⇐ die neuen Glassäulen tragen den Boden bis kurz vor das Loch, du hebst den Fuß: IS THIS ENOUGH?",
+"mark": "N* MR"
+},
+{
+"id": "5.60",
+"start": 935.91,
+"dur": 6.2,
+"text": "I had each of them lay out every dollar in and every dollar out, with half of all pay gone.",
+"type": "E",
+"picture": "Harter Schnitt: Drei Rechnungen als drei Bahnen über den Hallenboden, jede Zeile ein Schritt; HALF OF ALL PAY GONE am Anfang jeder Bahn",
+"mark": "N*"
+},
+{
+"id": "5.61",
+"start": 942.11,
+"dur": 2.28,
+"text": "Then I had every sum checked again.",
+"type": "E",
+"picture": "Eine zweite Hand mit anderem Stift geht jede Summe noch einmal ab",
+"mark": "B"
+},
+{
+"id": "5.62",
+"start": 944.39,
+"dur": 3.83,
+"text": "The machines do the work, and their owners pay in.",
+"type": "E",
+"picture": "⇐ die Bahnen werden zwei Ströme: Maschinen arbeiten, Besitzer zahlen ein, beide laufen in den Topf",
+"mark": "N"
+},
+{
+"id": "5.63",
+"start": 948.22,
+"dur": 0.85,
+"text": "It's enough.",
+"type": "E",
+"picture": "OUT und IN sind gleich lang, die Kanten fluchten",
+"mark": "B*"
+},
+{
+"id": "5.64",
+"start": 949.07,
+"dur": 2.27,
+"text": "You still get your twenty-three hundred dollars.",
+"type": "W",
+"picture": "LEITBILD: Der Boden schließt sich über dem Loch, auf Säulen aus Schecks und Glas. $2,300, du stehst mitten darauf",
+"mark": "N*"
+},
+{
+"id": "5.65",
+"start": 951.34,
+"dur": 1.41,
+"text": "I could have stopped there.",
+"type": "S",
+"picture": "Du ziehst schon die Jacke zu, das Licht der Halle geht halb aus",
+"mark": "B"
+},
+{
+"id": "5.66",
+"start": 952.75,
+"dur": 4.21,
+"text": "But so far, I'd only looked at people who still work, or want to.",
+"type": "S",
+"picture": "⇐ du drehst dich noch einmal um: Auf dem Boden stehen nur Leute mit Werkzeug und Taschen",
+"mark": "N"
+},
+{
+"id": "5.67",
+"start": 956.96,
+"dur": 2.66,
+"text": "So I took two who are done with that.",
+"type": "S",
+"picture": "Ganz am Rand ein Paar ohne beides, auf einer Gartenbank",
+"mark": "B*"
+},
+{
+"id": "5.68",
+"start": 959.62,
+"dur": 2.38,
+"text": "They're married, and they're retired.",
+"type": "S",
+"picture": "⇐ Wohnküche: sie in Altrosa-Grau, er in Moosbraun, auf dem Boden fährt eine Modelleisenbahn (kleines festes Zeichen)",
+"mark": "N"
+},
+{
+"id": "5.69",
+"start": 962.0,
+"dur": 6.17,
+"text": "Both get what the average retired worker gets, and together that's about forty-two hundred dollars a month.",
+"type": "E",
+"picture": "Zwei Umschläge SOCIAL SECURITY fahren auf den Waggons herein: TOGETHER ABOUT $4,200 A MONTH",
+"mark": "B*"
+},
+{
+"id": "5.70",
+"start": 968.17,
+"dur": 2.69,
+"text": "The plan guarantees a couple thirty-four hundred.",
+"type": "E",
+"picture": "⇐ die Bahn fährt an einer Messlatte vorbei: PLAN GUARANTEES A COUPLE $3,400",
+"mark": "N"
+},
+{
+"id": "5.71",
+"start": 970.86,
+"dur": 3.66,
+"text": "Social Security counts toward that, so they get nothing on top.",
+"type": "E",
+"picture": "Der Zug ist höher als die Latte, also kommt nichts dazu: + $0",
+"mark": "B"
+},
+{
+"id": "5.72",
+"start": 974.52,
+"dur": 0.79,
+"text": "Okay.",
+"type": "S",
+"picture": "Er zuckt mit den Schultern",
+"mark": "B"
+},
+{
+"id": "5.73",
+"start": 975.31,
+"dur": 1.76,
+"text": "That seemed fair to me.",
+"type": "S",
+"picture": "Du gehst Richtung Tür",
+"mark": "B"
+},
+{
+"id": "5.74",
+"start": 977.07,
+"dur": 2.78,
+"text": "Then I remembered the sales tax.",
+"type": "E",
+"picture": "⇐ in der Tür bleibt dein Ärmel am Kassenbon hängen: SALES TAX 10 %",
+"mark": "N*"
+},
+{
+"id": "5.75",
+"start": 979.85,
+"dur": 1.9,
+"text": "It doesn't ask how old you are.",
+"type": "E",
+"picture": "Der Bon läuft an einem Ausweis mit Geburtsjahr vorbei, ohne anzuhalten",
+"mark": "B"
+},
+{
+"id": "5.76",
+"start": 981.75,
+"dur": 3.8,
+"text": "It's on the new washing machine, and on the train set for the grandson.",
+"type": "E",
+"picture": "Er klebt sich auf die neue Waschmaschine, dann auf die kleine Lokomotive",
+"mark": "B"
+},
+{
+"id": "5.77",
+"start": 985.55,
+"dur": 4.42,
+"text": "For these two, it comes to about two hundred and eighty dollars, every month.",
+"type": "E",
+"picture": "ABOUT $280 A MONTH, eine Kupplung löst sich, der letzte Waggon bleibt stehen",
+"mark": "B*"
+},
+{
+"id": "5.78",
+"start": 989.97,
+"dur": 2.18,
+"text": "I looked for the place where they get that back.",
+"type": "E",
+"picture": "⇐ du gehst mit der Taschenlampe die Rechnung ab, Zeile um Zeile, von ganz nah wie eine Straße",
+"mark": "N"
+},
+{
+"id": "5.79",
+"start": 992.15,
+"dur": 2.26,
+"text": "There isn't one.",
+"type": "E",
+"picture": "An der Stelle, wo die Rückzahlung stehen müsste, ist blankes Papier",
+"mark": "B*"
+},
+{
+"id": "5.80",
+"start": 994.41,
+"dur": 0.94,
+"text": "Great.",
+"type": "S",
+"picture": "Die Taschenlampe geht aus",
+"mark": "B"
+},
+{
+"id": "5.81",
+"start": 995.35,
+"dur": 3.62,
+"text": "The plan that was going to catch everybody just sent these two a bill.",
+"type": "W",
+"picture": "LEITBILD, das erste hässliche Loch: Unter der Gartenbank der beiden fehlen genau zwei Dielen, sie sitzen mit den Füßen über der Nacht",
+"mark": "N*"
+},
+{
+"id": "5.82",
+"start": 998.97,
+"dur": 3.42,
+"text": "Try winning an election against everybody's grandparents.",
+"type": "S",
+"picture": "⇐ Wahlkampfbühne: Alle Plätze sind mit Großeltern besetzt, die Handtaschen auf dem Schoß, keiner klatscht",
+"mark": "N"
+},
+{
+"id": "5.83",
+"start": 1002.39,
+"dur": 1.93,
+"text": "I went back to all three with it.",
+"type": "E",
+"picture": "⇐ die Handtaschen werden die drei Kabinen, du schiebst dreimal dasselbe Blatt unter dem Vorhang durch",
+"mark": "N"
+},
+{
+"id": "5.84",
+"start": 1004.32,
+"dur": 2.77,
+"text": "Separately, so they couldn't copy from each other.",
+"type": "E",
+"picture": "Zwischen den Kabinen gehen Trennwände herunter",
+"mark": "B"
+},
+{
+"id": "5.85",
+"start": 1007.09,
+"dur": 1.85,
+"text": "Would they even see the problem?",
+"type": "E",
+"picture": "Stille, drei gleiche Lichtspalte",
+"mark": "B"
+},
+{
+"id": "5.86",
+"start": 1008.94,
+"dur": 1.78,
+"text": "All three said I was right.",
+"type": "E",
+"picture": "Dreimal kommt ein Zettel: YOU'RE RIGHT",
+"mark": "B*"
+},
+{
+"id": "5.87",
+"start": 1010.72,
+"dur": 2.45,
+"text": "Then each of them fixed it, alone.",
+"type": "E",
+"picture": "⇐ von oben: In jeder Kabine wird an einer eigenen Diele gesägt, keine sieht die andere",
+"mark": "N"
+},
+{
+"id": "5.88",
+"start": 1013.17,
+"dur": 4.61,
+"text": "They came back with the same repair, and it's almost stupid how simple it is.",
+"type": "E",
+"picture": "Drei Dielen fahren heraus und sind Stück für Stück dieselbe",
+"mark": "B*"
+},
+{
+"id": "5.89",
+"start": 1017.78,
+"dur": 3.37,
+"text": "Social Security already goes up when prices go up.",
+"type": "E",
+"picture": "⇐ die Diele wird eine Rolltreppe: PRICES steigt eine Stufe, SOCIAL SECURITY steigt hinterher",
+"mark": "N*"
+},
+{
+"id": "5.90",
+"start": 1021.15,
+"dur": 2.29,
+"text": "It just takes up to a year to catch up.",
+"type": "E",
+"picture": "Zwischen beiden liegt UP TO A YEAR",
+"mark": "B"
+},
+{
+"id": "5.91",
+"start": 1023.44,
+"dur": 1.2,
+"text": "So don't wait.",
+"type": "E",
+"picture": "Die Lücke wird zugeschoben",
+"mark": "B"
+},
+{
+"id": "5.92",
+"start": 1024.64,
+"dur": 4.14,
+"text": "On the day the sales tax begins, Social Security goes up with it.",
+"type": "E",
+"picture": "SALES TAX BEGINS und SOCIAL SECURITY + treten auf dieselbe Stufe, DAY 1",
+"mark": "B*"
+},
+{
+"id": "5.93",
+"start": 1028.78,
+"dur": 3.5,
+"text": "That leaves the two of them at least as well off as they are now.",
+"type": "S",
+"picture": "⇐ die zwei Dielen sitzen, ihre Füße stehen wieder, die kleine Bahn fährt darüber",
+"mark": "N"
+},
+{
+"id": "5.94",
+"start": 1032.28,
+"dur": 6.44,
+"text": "It can cost up to a hundred and ninety billion dollars a year, which is a lot to spend on a couple I made up.",
+"type": "E",
+"picture": "UP TO $190 BILLION A YEAR als sehr langer Güterzug hinter der kleinen Lokomotive; das Paar daneben mit gestricheltem Umriss: MADE UP",
+"mark": "B*"
+},
+{
+"id": "5.95",
+"start": 1038.72,
+"dur": 4.35,
+"text": "But each of them found a way to pay for it, and I had everything added up again.",
+"type": "E",
+"picture": "⇐ der Zug fährt über die Rechnung, jede der drei Maschinen hängt einen Waggon Geld an",
+"mark": "N"
+},
+{
+"id": "5.96",
+"start": 1043.07,
+"dur": 0.87,
+"text": "It holds.",
+"type": "W",
+"picture": "Der Zug fährt über den Boden: Er hält",
+"mark": "B*"
+},
+{
+"id": "5.97",
+"start": 1043.94,
+"dur": 2.5,
+"text": "Even with half of all pay gone.",
+"type": "E",
+"picture": "HALF OF ALL PAY GONE steht noch immer am Rand",
+"mark": "B"
+},
+{
+"id": "5.98",
+"start": 1046.44,
+"dur": 2.36,
+"text": "I'd even had them check each other's work.",
+"type": "E",
+"picture": "⇐ die drei Kabinen im Kreis, die Vorhänge offen, jede hält das Blatt der anderen",
+"mark": "N"
+},
+{
+"id": "5.99",
+"start": 1048.8,
+"dur": 4.16,
+"text": "Here's your plan, here are the other two, please be merciless.",
+"type": "E",
+"picture": "Unter jeder Lampe liegen zwei fremde Rechnungen: PLEASE BE MERCILESS",
+"mark": "B"
+},
+{
+"id": "5.100",
+"start": 1052.96,
+"dur": 2.51,
+"text": "Claude had caught a mistake in its own that way.",
+"type": "E",
+"picture": "Claudes Licht hält auf seiner eigenen Zeile an",
+"mark": "B*"
+},
+{
+"id": "5.101",
+"start": 1055.47,
+"dur": 3.63,
+"text": "It had counted on far more money than people would ever pay in.",
+"type": "E",
+"picture": "⇐ die Zeile ist ein aufgeblasener Geldsack, ein Stift sticht hinein, er wird auf sein wahres Maß klein",
+"mark": "N"
+},
+{
+"id": "5.102",
+"start": 1059.1,
+"dur": 3.12,
+"text": "\"It did not balance,\" it admitted, and fixed it.",
+"type": "E",
+"picture": "Zitat “It did not balance” · CLAUDE, darunter die korrigierte Zeile",
+"mark": "B*"
+},
+{
+"id": "5.103",
+"start": 1062.22,
+"dur": 4.77,
+"text": "Then they voted, nobody could pick itself, and that repaired plan won.",
+"type": "E",
+"picture": "⇐ drei Stimmzettel, auf jedem ist der eigene Name geschwärzt; die Urne zählt, der reparierte Plan liegt oben",
+"mark": "N*"
+},
+{
+"id": "5.104",
+"start": 1066.99,
+"dur": 6.38,
+"text": "And after all that, three very clever machines had still walked right past two retired people.",
+"type": "S",
+"picture": "⇐ drei Lichtkegel fahren an der Gartenbank vorbei, ohne anzuhalten",
+"mark": "N"
+},
+{
+"id": "5.105",
+"start": 1073.37,
+"dur": 6.02,
+"text": "I want superintelligence to go well for everybody, so I'm going to keep looking for whoever got left out.",
+"type": "S",
+"picture": "⇐ du nimmst selbst eine Lampe und gehst den Rand des goldenen Bodens ab",
+"mark": "N"
+},
+{
+"id": "5.106",
+"start": 1079.39,
+"dur": 1.98,
+"text": "And I'm going to miss people, too.",
+"type": "E",
+"picture": "Hinter dir, wo du schon warst, bleiben zwei leere Umrisse",
+"mark": "B"
+},
+{
+"id": "5.107",
+"start": 1081.37,
+"dur": 2.51,
+"text": "How about you subscribe, and tell me who?",
+"type": "E",
+"picture": "Auf der letzten Diele steht SUBSCRIBE, daneben ein Kästchen WHO'S MISSING?",
+"mark": "B*"
+},
+{
+"id": "5.108",
+"start": 1083.88,
+"dur": 2.31,
+"text": "Want to learn how films like this are made?",
+"type": "E",
+"picture": "⇐ die Diele klappt hoch und zeigt darunter die Werkstatt dieses Films: Skizze, Form, Licht",
+"mark": "N"
+},
+{
+"id": "5.109",
+"start": 1086.19,
+"dur": 1.75,
+"text": "I will share my knowledge soon.",
+"type": "E",
+"picture": "Die Ebenen legen sich zu genau dieser Diele zusammen",
+"mark": "B"
+},
+{
+"id": "5.110",
+"start": 1087.94,
+"dur": 2.43,
+"text": "The waitlist is in the pinned comment.",
+"type": "E",
+"picture": "Zettel mit Nadel: WAITLIST · PINNED COMMENT",
+"mark": "B"
+},
+{
+"id": "5.111",
+"start": 1090.37,
+"dur": 1.85,
+"text": "Can you still break the plan?",
+"type": "E",
+"picture": "⇐ die Nadel wird die Abrissbirne am Seil: CAN YOU STILL BREAK IT?",
+"mark": "N"
+},
+{
+"id": "5.112",
+"start": 1092.22,
+"dur": 0.81,
+"text": "Sure.",
+"type": "S",
+"picture": "Du nickst und ziehst den Helm auf",
+"mark": "B"
+},
+{
+"id": "5.113",
+"start": 1093.03,
+"dur": 3.3,
+"text": "I took Claude's, and threw everything at it at once.",
+"type": "E",
+"picture": "Drei Gewichte hängen über dem Boden",
+"mark": "B"
+},
+{
+"id": "5.114",
+"start": 1096.33,
+"dur": 6.01,
+"text": "Half the wages gone, some of the profits slip away after all, and the country produces a tenth less.",
+"type": "E",
+"picture": "Sie fallen auf ihr Wort: HALF THE WAGES GONE · PROFITS SLIP AWAY · A TENTH LESS IS MADE",
+"mark": "B*"
+},
+{
+"id": "5.115",
+"start": 1102.34,
+"dur": 3.49,
+"text": "Then your twenty-three hundred shrinks to about thirteen hundred.",
+"type": "E",
+"picture": "⇐ der Boden zieht sich zusammen wie nasses Leder: $2,300 → ABOUT $1,300",
+"mark": "N*"
+},
+{
+"id": "5.116",
+"start": 1105.83,
+"dur": 5.91,
+"text": "\"No tax rate replaces goods that were never made,\" says Claude, and I can't argue with that.",
+"type": "E",
+"picture": "⇐ ein leeres Lagerregal, darauf das Zitat Wort für Wort: “No tax rate replaces goods that were never made” · CLAUDE",
+"mark": "N"
+},
+{
+"id": "5.117",
+"start": 1111.74,
+"dur": 3.11,
+"text": "And even when it holds, some people lose.",
+"type": "E",
+"picture": "⇐ das Regal wird die Treppe: Auch wenn der Boden hält, stehen einige tiefer als heute",
+"mark": "N"
+},
+{
+"id": "5.118",
+"start": 1114.85,
+"dur": 2.43,
+"text": "That couple with the good salaries does.",
+"type": "E",
+"picture": "Das Paar mit den Aktentaschen",
+"mark": "B"
+},
+{
+"id": "5.119",
+"start": 1117.28,
+"dur": 5.17,
+"text": "If you're old and live mostly on savings, or on a private pension, you can, too.",
+"type": "E",
+"picture": "Eine alte Frau mit Sparbuch, ein Mann mit PRIVATE PENSION",
+"mark": "B"
+},
+{
+"id": "5.120",
+"start": 1122.45,
+"dur": 2.0,
+"text": "They're allowed to be angry about that.",
+"type": "S",
+"picture": "Sie stampfen auf, der Boden dröhnt",
+"mark": "B"
+},
+{
+"id": "5.121",
+"start": 1124.45,
+"dur": 5.84,
+"text": "But if the good job goes, or the savings run out, the money is there for them, too.",
+"type": "E",
+"picture": "Eine Aktentasche fällt auf, ein Sparbuch wird leer: Der Boden ist auch unter ihnen",
+"mark": "B*"
+},
+{
+"id": "6.01",
+"start": 1130.29,
+"dur": 3.93,
+"text": "And somewhere in there I noticed that I wanted this to exist.",
+"type": "W",
+"picture": "⇐ LEITBILD bei Sonnenaufgang: Du legst Klemmbrett und Stift auf den Boden und setzt dich daneben",
+"mark": "N"
+},
+{
+"id": "6.02",
+"start": 1134.22,
+"dur": 1.38,
+"text": "It isn't perfect.",
+"type": "E",
+"picture": "Man sieht Flicken, Nägel und eine schiefe Diele",
+"mark": "B"
+},
+{
+"id": "6.03",
+"start": 1135.6,
+"dur": 3.33,
+"text": "But half the paychecks were gone, and the money still came.",
+"type": "E",
+"picture": "Über der dunklen Hälfte des Landes fallen trotzdem die Umschläge",
+"mark": "B*"
+},
+{
+"id": "6.04",
+"start": 1138.93,
+"dur": 3.97,
+"text": "So for a minute, I stopped checking and just let it run.",
+"type": "S",
+"picture": "Du drehst die Stoppuhr um, mit dem Glas nach unten",
+"mark": "B"
+},
+{
+"id": "6.05",
+"start": 1142.9,
+"dur": 2.62,
+"text": "What could happen, if that money really came?",
+"type": "W",
+"picture": "⇐ aus den Umschlägen wird ein Frühlingswind, der über die ganze Landkarte läuft und in jede Straße Farbe bringt",
+"mark": "N*"
+},
+{
+"id": "6.06",
+"start": 1145.52,
+"dur": 2.31,
+"text": "Every month, to everyone?",
+"type": "E",
+"picture": "In jedem Haus klappt der Briefschlitz im selben Takt",
+"mark": "B"
+},
+{
+"id": "6.07",
+"start": 1147.83,
+"dur": 1.76,
+"text": "Bosses have to be nice.",
+"type": "S",
+"picture": "FEUERWERK, schnelle gemalte Bilder, jedes gleitet ins nächste: ein Chef hält seinen Leuten die Tür auf, verbeugt sich",
+"mark": "N"
+},
+{
+"id": "6.08",
+"start": 1149.59,
+"dur": 2.78,
+"text": "Really nice, a fruit basket won't do it.",
+"type": "S",
+"picture": "Ein Obstkorb mit Schleife wird zurückgeschoben",
+"mark": "B"
+},
+{
+"id": "6.09",
+"start": 1152.37,
+"dur": 0.92,
+"text": "Rotten boss?",
+"type": "S",
+"picture": "⇐ der Korb wird der Kopf eines brüllenden Schattens über einem Schreibtisch",
+"mark": "N"
+},
+{
+"id": "6.10",
+"start": 1153.29,
+"dur": 1.11,
+"text": "Bye.",
+"type": "S",
+"picture": "Eine Hand winkt, die Tür schwingt",
+"mark": "B*"
+},
+{
+"id": "6.11",
+"start": 1154.4,
+"dur": 2.48,
+"text": "Same for the boyfriend you only kept for the rent.",
+"type": "S",
+"picture": "⇐ dieselbe Tür von außen: Sein Kram steht in Mülltüten davor, obenauf eine Spielkonsole",
+"mark": "N"
+},
+{
+"id": "6.12",
+"start": 1156.88,
+"dur": 3.15,
+"text": "Scrubbing toilets pays better, or a machine does it.",
+"type": "E",
+"picture": "⇐ die Tüte wird ein Putzeimer: Der Lohn auf dem Eimer steigt, oder eine Cyan-Scheibe nimmt die Bürste",
+"mark": "N"
+},
+{
+"id": "6.13",
+"start": 1160.03,
+"dur": 0.91,
+"text": "Four-day week?",
+"type": "E",
+"picture": "⇐ die Bürste wischt eine Woche an die Wand: M T W T, das F wischt sie weg",
+"mark": "N"
+},
+{
+"id": "6.14",
+"start": 1160.94,
+"dur": 0.98,
+"text": "Just take it.",
+"type": "S",
+"picture": "Du nimmst das F unter den Arm und gehst",
+"mark": "B"
+},
+{
+"id": "6.15",
+"start": 1161.92,
+"dur": 0.88,
+"text": "Sleep!",
+"type": "S",
+"picture": "⇐ das F kippt und ist ein Bett: Schlaf",
+"mark": "N*"
+},
+{
+"id": "6.16",
+"start": 1162.8,
+"dur": 1.72,
+"text": "No more math in bed.",
+"type": "E",
+"picture": "Zahlen steigen wie Schafe aus dem Kissen und fliegen davon",
+"mark": "B"
+},
+{
+"id": "6.17",
+"start": 1164.52,
+"dur": 1.18,
+"text": "Time for the kids.",
+"type": "S",
+"picture": "⇐ die Decke wird ein Zelt im Wohnzimmer, zwei Kinder und du",
+"mark": "N"
+},
+{
+"id": "6.18",
+"start": 1165.7,
+"dur": 2.41,
+"text": "The entire recorder concert.",
+"type": "S",
+"picture": "⇐ Schulaula: zwölf Blockflöten, eine quietscht, du sitzt bis zum Schluss",
+"mark": "N"
+},
+{
+"id": "6.19",
+"start": 1168.11,
+"dur": 2.73,
+"text": "Time for your father and his remote control.",
+"type": "S",
+"picture": "⇐ die Flöte wird die Fernbedienung deines Vaters, er hält sie verkehrt herum",
+"mark": "N"
+},
+{
+"id": "6.20",
+"start": 1170.84,
+"dur": 4.41,
+"text": "And if he needs help washing his hair, you do it, and the money still comes.",
+"type": "S",
+"picture": "Du wäschst ihm am Waschbecken die Haare, der Schaum leuchtet; auf der Matte landet der Umschlag",
+"mark": "B*"
+},
+{
+"id": "6.21",
+"start": 1175.25,
+"dur": 1.49,
+"text": "Oh, and friends!",
+"type": "S",
+"picture": "⇐ der Schaum ist Bierschaum: vier Freunde",
+"mark": "N"
+},
+{
+"id": "6.22",
+"start": 1176.74,
+"dur": 4.35,
+"text": "Actually seeing them, after two years of texting \"soon.\"",
+"type": "E",
+"picture": "Am Rand eine Chatliste aus lauter “soon”, zwei Jahre lang, sie fällt vom Tisch",
+"mark": "B"
+},
+{
+"id": "6.23",
+"start": 1181.09,
+"dur": 3.83,
+"text": "A company buys a machine, and nobody keys the boss's car.",
+"type": "S",
+"picture": "⇐ Firmenparkplatz: Die Maschine wird geliefert, das Auto des Chefs glänzt ohne Kratzer",
+"mark": "N"
+},
+{
+"id": "6.24",
+"start": 1184.92,
+"dur": 2.47,
+"text": "The customers still have money, which is handy.",
+"type": "E",
+"picture": "Die Ladenkasse klingelt, davor eine Schlange von Kunden",
+"mark": "B"
+},
+{
+"id": "6.25",
+"start": 1187.39,
+"dur": 2.14,
+"text": "The little town gets its bar back.",
+"type": "S",
+"picture": "⇐ dunkle Kleinstadtstraße, ein Leuchtschild BAR stottert und bleibt an",
+"mark": "N"
+},
+{
+"id": "6.26",
+"start": 1189.53,
+"dur": 1.34,
+"text": "Then a band.",
+"type": "S",
+"picture": "Kontrabass durch die Tür, er passt nicht",
+"mark": "B"
+},
+{
+"id": "6.27",
+"start": 1190.87,
+"dur": 1.79,
+"text": "Back to school at fifty.",
+"type": "S",
+"picture": "⇐ Hörsaal: du mit fünfzig, Rucksack",
+"mark": "N"
+},
+{
+"id": "6.28",
+"start": 1192.66,
+"dur": 1.86,
+"text": "Everyone thinks you're the professor.",
+"type": "S",
+"picture": "Alle stehen auf und schlagen die Hefte auf",
+"mark": "B*"
+},
+{
+"id": "6.29",
+"start": 1194.52,
+"dur": 1.21,
+"text": "Start a company.",
+"type": "S",
+"picture": "⇐ das Pult wird ein Verkaufsstand am Straßenrand",
+"mark": "N"
+},
+{
+"id": "6.30",
+"start": 1195.73,
+"dur": 1.46,
+"text": "Hot sauce.",
+"type": "S",
+"picture": "HOT SAUCE, eine Pyramide aus Flaschen",
+"mark": "B"
+},
+{
+"id": "6.31",
+"start": 1197.19,
+"dur": 1.03,
+"text": "It fails.",
+"type": "S",
+"picture": "Die Pyramide fällt um",
+"mark": "B*"
+},
+{
+"id": "6.32",
+"start": 1198.22,
+"dur": 1.32,
+"text": "You still eat.",
+"type": "S",
+"picture": "Du isst Taco mit der letzten Flasche",
+"mark": "B"
+},
+{
+"id": "6.33",
+"start": 1199.54,
+"dur": 2.27,
+"text": "Every kid starts out with the rent paid.",
+"type": "E",
+"picture": "⇐ Neugeborenenstation: jedes Bettchen steht auf einem kleinen Stück goldenen Bodens, RENT PAID",
+"mark": "N*"
+},
+{
+"id": "6.34",
+"start": 1201.81,
+"dur": 2.95,
+"text": "No office, no form, no waiting room.",
+"type": "E",
+"picture": "Hinter der Scheibe rollen Schalter, Formular und Wartezimmerstühle aus dem Bild",
+"mark": "B"
+},
+{
+"id": "6.35",
+"start": 1204.76,
+"dur": 5.37,
+"text": "Somebody finally spends ten years on a disease that's too rare to make anyone a dime.",
+"type": "S",
+"picture": "⇐ ein Labor bei Nacht über zehn Jahreszeiten im Fenster: Eine Forscherin an derselben Bank, für ein Fläschchen mit einem einzigen Namen",
+"mark": "N"
+},
+{
+"id": "6.36",
+"start": 1210.13,
+"dur": 2.11,
+"text": "The shopping carts come out of the river.",
+"type": "S",
+"picture": "⇐ Fluss im Morgenlicht: Leute ziehen Einkaufswagen heraus, tropfend, in einer Reihe",
+"mark": "N"
+},
+{
+"id": "6.37",
+"start": 1212.24,
+"dur": 3.18,
+"text": "Somebody paints the same horse for four years.",
+"type": "S",
+"picture": "⇐ eine Leinwand am Ufer: dasselbe Pferd, hundertmal, es wird besser",
+"mark": "N"
+},
+{
+"id": "6.38",
+"start": 1215.42,
+"dur": 3.41,
+"text": "You take your sister out to dinner, and she asks what's wrong.",
+"type": "S",
+"picture": "⇐ Restaurant, Kerzenlicht: Deine Schwester beugt sich vor",
+"mark": "N"
+},
+{
+"id": "6.39",
+"start": 1218.83,
+"dur": 3.8,
+"text": "Thanksgiving makes it all the way to the pie without politics.",
+"type": "S",
+"picture": "⇐ die Tafel wird länger, Thanksgiving, alle Generationen, der Kuchen kommt herein wie ein Mond",
+"mark": "N*"
+},
+{
+"id": "6.40",
+"start": 1222.63,
+"dur": 2.89,
+"text": "The little town gets a second band, sadly.",
+"type": "S",
+"picture": "⇐ die Kleinstadt: zweite Band gegenüber, beide spielen gegeneinander, Fenster gehen zu",
+"mark": "N"
+},
+{
+"id": "6.41",
+"start": 1225.52,
+"dur": 5.45,
+"text": "And when a machine learns a new job, everybody gets a cut, so the whole street opens a beer.",
+"type": "E",
+"picture": "⇐ die Straße von oben: Eine Cyan-Scheibe lernt etwas Neues, von ihr laufen goldene Streifen in jedes Haus, alle treten heraus, Kronkorken fliegen",
+"mark": "N*"
+},
+{
+"id": "6.42",
+"start": 1230.97,
+"dur": 2.95,
+"text": "And right about there, I heard myself.",
+"type": "S",
+"picture": "Einer der Leute hält inne: du, mit der Flasche in der Luft",
+"mark": "B"
+},
+{
+"id": "6.43",
+"start": 1233.92,
+"dur": 4.62,
+"text": "A whole street, drinking to a law that nobody has passed.",
+"type": "E",
+"picture": "⇐ das Straßenfest wird ein Entwurf auf Papier, die Farbe weicht: A LAW NOBODY HAS PASSED",
+"mark": "N"
+},
+{
+"id": "6.44",
+"start": 1238.54,
+"dur": 2.57,
+"text": "There's one question I haven't told you about yet.",
+"type": "E",
+"picture": "⇐ das Blatt hat eine Rückseite, dort steht noch eine Frage",
+"mark": "N"
+},
+{
+"id": "6.45",
+"start": 1241.11,
+"dur": 1.95,
+"text": "I'd asked all three of them.",
+"type": "E",
+"picture": "Drei Kabinen, drei Zettel liegen schon verdeckt bereit",
+"mark": "B"
+},
+{
+"id": "6.46",
+"start": 1243.06,
+"dur": 3.89,
+"text": "Will America really do it by twenty thirty?",
+"type": "E",
+"picture": "Die Frage groß auf der Rückseite: WILL AMERICA REALLY DO IT BY 2030?, der erste Zettel hebt sich an einer Ecke",
+"mark": "N* MR"
+},
+{
+"id": "7.01",
+"start": 1246.95,
+"dur": 2.63,
+"text": "Claude says the chance is two percent.",
+"type": "E",
+"picture": "Harter Schnitt: hundert Losröhrchen in einem Holzbrett, zwei davon leuchten: CLAUDE · 2 %",
+"mark": "N*"
+},
+{
+"id": "7.02",
+"start": 1249.58,
+"dur": 1.79,
+"text": "Astra says two percent.",
+"type": "E",
+"picture": "Zweites Brett: ASTRA · 2 %",
+"mark": "B"
+},
+{
+"id": "7.03",
+"start": 1251.37,
+"dur": 2.46,
+"text": "Gemini says less than five.",
+"type": "E",
+"picture": "Drittes Brett: GEMINI · LESS THAN 5 %",
+"mark": "B"
+},
+{
+"id": "7.04",
+"start": 1253.83,
+"dur": 1.81,
+"text": "I had to read that again.",
+"type": "S",
+"picture": "Du beugst dich so nah heran, dass dein Gesicht im Schatten eines Röhrchens liegt",
+"mark": "B"
+},
+{
+"id": "7.05",
+"start": 1255.64,
+"dur": 1.71,
+"text": "They'd shown me how to pay for it.",
+"type": "E",
+"picture": "⇐ das Brett wird die Rechnung: PAID FOR, jede Zeile gedeckt",
+"mark": "N"
+},
+{
+"id": "7.06",
+"start": 1257.35,
+"dur": 2.54,
+"text": "And not one of them believes we'll do it.",
+"type": "E",
+"picture": "Daneben drei Cyan-Lichter, die sich eins nach dem anderen abwenden",
+"mark": "B*"
+},
+{
+"id": "7.07",
+"start": 1259.89,
+"dur": 1.87,
+"text": "What do they know about us?",
+"type": "S",
+"picture": "Nur auf dich fällt noch Licht",
+"mark": "B"
+},
+{
+"id": "7.08",
+"start": 1261.76,
+"dur": 2.17,
+"text": "My first guess was a campaign ad.",
+"type": "S",
+"picture": "⇐ dieses Licht ist ein Fernseher im dunklen Wohnzimmer: Wahlwerbung",
+"mark": "N"
+},
+{
+"id": "7.09",
+"start": 1263.93,
+"dur": 4.66,
+"text": "Thirty seconds, scary music, and somebody's cousin on a brand-new sofa.",
+"type": "S",
+"picture": "Drei Beats: 0:30 läuft rückwärts, Nebelhorn-Landschaft, ein Cousin auf einem nagelneuen Sofa mit Folie, von unten beleuchtet",
+"mark": "B*"
+},
+{
+"id": "7.10",
+"start": 1268.59,
+"dur": 3.3,
+"text": "When does a whole country ever agree on anything?",
+"type": "E",
+"picture": "⇐ das Sofa zersägt sich in zwei Hälften, darauf ein Land, das sich mit dem Rücken zueinander setzt",
+"mark": "N"
+},
+{
+"id": "7.11",
+"start": 1271.89,
+"dur": 2.97,
+"text": "The best I could come up with was twenty twenty.",
+"type": "E",
+"picture": "⇐ das Archiv: ein Karton 2020, Staub, Masken an einem Haken",
+"mark": "N"
+},
+{
+"id": "7.12",
+"start": 1274.86,
+"dur": 4.55,
+"text": "The Senate approved two trillion dollars in aid, ninety-six to zero.",
+"type": "E",
+"picture": "Hundert Senatspulte im Halbrund, alle Lampen gehen auf einer Seite an: 96 TO 0 · $2 TRILLION",
+"mark": "B*"
+},
+{
+"id": "7.13",
+"start": 1279.41,
+"dur": 3.39,
+"text": "I don't think those people could agree on lunch ninety-six to zero.",
+"type": "S",
+"picture": "⇐ dieselben Leute vor einer Speisekarte, 96 Zeigefinger auf 96 Gerichten",
+"mark": "N"
+},
+{
+"id": "7.14",
+"start": 1282.8,
+"dur": 2.3,
+"text": "So we can do it, and fast.",
+"type": "E",
+"picture": "Der Stapel Teller schießt trotzdem in Sekunden über die Theke: FAST",
+"mark": "B"
+},
+{
+"id": "7.15",
+"start": 1285.1,
+"dur": 2.18,
+"text": "Then why only two percent?",
+"type": "E",
+"picture": "⇐ ein Teller dreht sich und hat zwei goldene Flecken auf dem Rand: ONLY 2 %?",
+"mark": "N"
+},
+{
+"id": "7.16",
+"start": 1287.28,
+"dur": 1.85,
+"text": "It turned out they'd told me.",
+"type": "E",
+"picture": "⇐ du blätterst im Durchschlag der Rechnung zurück, Blatt um Blatt wird das Papier blauer",
+"mark": "N"
+},
+{
+"id": "7.17",
+"start": 1289.13,
+"dur": 1.7,
+"text": "Claude had said it early on.",
+"type": "E",
+"picture": "Eine Zeile ganz unten auf der ersten Seite leuchtet",
+"mark": "B"
+},
+{
+"id": "7.18",
+"start": 1290.83,
+"dur": 6.5,
+"text": "The biggest risk is politics, because the new taxes \"must pass before most people see why they need them.\"",
+"type": "E",
+"picture": "Zitat Wort für Wort, mit dem Durchschlag unterlegt: “must pass before most people see why they need them” · CLAUDE",
+"mark": "B*"
+},
+{
+"id": "7.19",
+"start": 1297.33,
+"dur": 1.61,
+"text": "Gemini puts it shorter.",
+"type": "E",
+"picture": "⇐ der zweite Durchschlag, viel kürzer",
+"mark": "N"
+},
+{
+"id": "7.20",
+"start": 1298.94,
+"dur": 2.57,
+"text": "\"Very unlikely before a shock.\"",
+"type": "E",
+"picture": "“Very unlikely before a shock.” · GEMINI",
+"mark": "B*"
+},
+{
+"id": "7.21",
+"start": 1301.51,
+"dur": 1.06,
+"text": "Before.",
+"type": "E",
+"picture": "⇐ aus beiden Zetteln heben sich die gleichen Buchstaben: BEFORE",
+"mark": "N*"
+},
+{
+"id": "7.22",
+"start": 1302.57,
+"dur": 2.18,
+"text": "They both say before.",
+"type": "E",
+"picture": "Sie legen sich übereinander, passgenau",
+"mark": "B"
+},
+{
+"id": "7.23",
+"start": 1304.75,
+"dur": 3.9,
+"text": "By twenty thirty, most people will probably still have their jobs.",
+"type": "E",
+"picture": "⇐ das Wort ist eine Uferpromenade: links BEFORE, trocken, Leute mit Aktentaschen; rechts am Horizont eine Wolkenwand",
+"mark": "N"
+},
+{
+"id": "7.24",
+"start": 1308.65,
+"dur": 3.91,
+"text": "They'd be voting for a new tax, against something they've only heard about.",
+"type": "E",
+"picture": "Am Kiosk der Promenade verkauft jemand Deiche, keiner bleibt stehen; Schild NEW TAX",
+"mark": "B*"
+},
+{
+"id": "7.25",
+"start": 1312.56,
+"dur": 4.83,
+"text": "And I know what they'll say, because I said it myself, back when we were making shower doors.",
+"type": "S",
+"picture": "⇐ du in der Firmenhalle, Duschtüren, das Telefon am Ohr, dein eigenes Spiegelbild in zehn Scheiben sagt dasselbe",
+"mark": "N"
+},
+{
+"id": "7.26",
+"start": 1317.39,
+"dur": 2.0,
+"text": "Call me when the jobs are gone.",
+"type": "E",
+"picture": "CALL ME WHEN THE JOBS ARE GONE, zehnmal hintereinander im Glas",
+"mark": "B*"
+},
+{
+"id": "7.27",
+"start": 1319.39,
+"dur": 2.07,
+"text": "So that's what they know about us.",
+"type": "E",
+"picture": "In der letzten Scheibe stehen die drei Lichter und haben zugehört",
+"mark": "B"
+},
+{
+"id": "7.28",
+"start": 1321.46,
+"dur": 2.02,
+"text": "It has to hurt first.",
+"type": "E",
+"picture": "Die Scheibe bekommt einen Sprung: IT HAS TO HURT FIRST",
+"mark": "B*"
+},
+{
+"id": "7.29",
+"start": 1323.48,
+"dur": 4.33,
+"text": "But once it does, nobody has a year to sit down and work something out.",
+"type": "S",
+"picture": "⇐ der Sprung ist ein Blitz über der Promenade, alle rennen in den leeren Saal",
+"mark": "N"
+},
+{
+"id": "7.30",
+"start": 1327.81,
+"dur": 1.52,
+"text": "You take what's there.",
+"type": "S",
+"picture": "Hände greifen in ein Regal, sie nehmen, was dasteht: eine Taschenlampe, eine Dose, irgendein Blatt",
+"mark": "B*"
+},
+{
+"id": "7.31",
+"start": 1329.33,
+"dur": 3.34,
+"text": "Claude had a line about that, and I'd read right past it.",
+"type": "E",
+"picture": "⇐ das Blatt trägt eine überlesene Zeile",
+"mark": "N"
+},
+{
+"id": "7.32",
+"start": 1332.67,
+"dur": 3.29,
+"text": "\"In a crisis, ready plans pass fast.\"",
+"type": "E",
+"picture": "“In a crisis, ready plans pass fast.” · CLAUDE",
+"mark": "B*"
+},
+{
+"id": "7.33",
+"start": 1335.96,
+"dur": 1.45,
+"text": "Ready plans.",
+"type": "E",
+"picture": "Im Regal leuchtet ein leerer Platz mit dem Etikett READY PLANS",
+"mark": "B"
+},
+{
+"id": "7.34",
+"start": 1337.41,
+"dur": 2.84,
+"text": "That's what I'd been missing in all that talk about checks.",
+"type": "E",
+"picture": "⇐ das Schecks-Band aus dem Hook, es steht noch immer",
+"mark": "N"
+},
+{
+"id": "7.35",
+"start": 1340.25,
+"dur": 2.11,
+"text": "No amount, and no math.",
+"type": "E",
+"picture": "$ ______ und ein leeres Rechenfeld",
+"mark": "B"
+},
+{
+"id": "7.36",
+"start": 1342.36,
+"dur": 4.89,
+"text": "Well, now I have one with both, and two ugly holes that have already been fixed.",
+"type": "E",
+"picture": "⇐ das ZWEITE HAUPTBILD fertig: das Klemmbrett voll, OUT = IN, Ölfinger, zwei Flicken aus Klebeband über den zwei Löchern (THE DAY THE JOBS GO, THE GRANDPARENTS)",
+"mark": "N*"
+},
+{
+"id": "7.37",
+"start": 1347.25,
+"dur": 2.82,
+"text": "It comes from machines, so please, pick it apart.",
+"type": "E",
+"picture": "Du legst einen blauen Stift dazu und schiebst es dem Zuschauer hin",
+"mark": "B"
+},
+{
+"id": "7.38",
+"start": 1350.07,
+"dur": 3.5,
+"text": "I think every country is going to need one, sooner or later.",
+"type": "E",
+"picture": "⇐ das Klemmbrett von weit oben: ein Punkt auf der Erdkugel, in jedem Land liegt ein leeres",
+"mark": "N"
+},
+{
+"id": "7.39",
+"start": 1353.57,
+"dur": 5.37,
+"text": "Claude would begin small, with a million people, in the places the machines reach first.",
+"type": "E",
+"picture": "⇐ Landkarte der USA als Werkbank: ein kleines Stück goldener Boden, 1 MILLION PEOPLE, dort, wo die Cyan-Lichter zuerst angehen",
+"mark": "N"
+},
+{
+"id": "7.40",
+"start": 1358.94,
+"dur": 3.91,
+"text": "The people we elect could start on that now, while it doesn't hurt yet.",
+"type": "S",
+"picture": "Leute in Mänteln tragen die nächste Diele heran, die Sonne scheint noch",
+"mark": "B"
+},
+{
+"id": "7.41",
+"start": 1362.85,
+"dur": 2.17,
+"text": "Claude even wrote them the short version.",
+"type": "E",
+"picture": "⇐ auf der Diele steht mit Bleistift die kurze Fassung",
+"mark": "N"
+},
+{
+"id": "7.42",
+"start": 1365.02,
+"dur": 6.74,
+"text": "\"Pay everyone first and settle up later, so the money is already there on the day the job is gone.\"",
+"type": "W",
+"picture": "LEITBILD: Das Zitat steht in Riesenschrift auf dem goldenen Boden wie das Plakat in Genf, von oben, Wort für Wort · CLAUDE; auf „already there“ tritt jemand aus einer Glastür darauf",
+"mark": "N*"
+},
+{
+"id": "S.01",
+"start": 1371.76,
+"dur": 0.91,
+"text": "Okay.",
+"type": "S",
+"picture": "⇐ der Boden bekommt Morgenlicht, du stehst allein darauf",
+"mark": "N"
+},
+{
+"id": "S.02",
+"start": 1372.67,
+"dur": 1.21,
+"text": "Say it's there.",
+"type": "E",
+"picture": "Er ist da",
+"mark": "B"
+},
+{
+"id": "S.03",
+"start": 1373.88,
+"dur": 2.77,
+"text": "The job is gone, and the rent is paid.",
+"type": "S",
+"picture": "⇐ dein Wohnzimmer: an der Tür hängt die alte Zugangskarte, auf dem Tisch RENT · PAID",
+"mark": "N"
+},
+{
+"id": "S.04",
+"start": 1376.65,
+"dur": 2.33,
+"text": "What do you do on the day after that?",
+"type": "S",
+"picture": "Du sitzt auf der Bettkante, beide Hände auf den Knien, der Tag ist weit",
+"mark": "B*"
+},
+{
+"id": "S.05",
+"start": 1378.98,
+"dur": 5.11,
+"text": "One man took that question seriously long before anybody printed it on a poster.",
+"type": "S",
+"picture": "⇐ die Bettkante wird die Kante des Plakats in Genf, sie wird aufgerollt, darunter liegt ein altes Notizbuch",
+"mark": "N"
+},
+{
+"id": "S.06",
+"start": 1384.09,
+"dur": 5.05,
+"text": "His name was Frithjof Bergmann, and he taught philosophy at the University of Michigan.",
+"type": "E",
+"picture": "⇐ das Notizbuch schlägt einen Seminarraum auf: ein Mann (Petrol) von hinten, FRITHJOF BERGMANN · PHILOSOPHER · UNIVERSITY OF MICHIGAN",
+"mark": "N"
+},
+{
+"id": "S.07",
+"start": 1389.14,
+"dur": 6.18,
+"text": "In the nineteen eighties, General Motors wanted machines to take over much of the work in its plants in Flint.",
+"type": "E",
+"picture": "⇐ seine Tafel wird ein Werkstor: FLINT, MICHIGAN · 1980s · GENERAL MOTORS; eine Montagelinie im Schnitt, Greifarme übernehmen Platz um Platz",
+"mark": "N*"
+},
+{
+"id": "S.08",
+"start": 1395.32,
+"dur": 2.99,
+"text": "Normally that means half the people go home.",
+"type": "E",
+"picture": "Schichtende: Von zwei Reihen Spinden wird eine geleert",
+"mark": "B"
+},
+{
+"id": "S.09",
+"start": 1398.31,
+"dur": 2.39,
+"text": "Bergmann said, keep all of them.",
+"type": "E",
+"picture": "Bergmann hängt die Mäntel wieder auf",
+"mark": "B*"
+},
+{
+"id": "S.10",
+"start": 1400.7,
+"dur": 2.66,
+"text": "For six months of the year, they work in the plant.",
+"type": "E",
+"picture": "⇐ die Mäntel werden ein Jahr als Rad aus zwölf Speichen: sechs davon 6 MONTHS · THE PLANT",
+"mark": "N*"
+},
+{
+"id": "S.11",
+"start": 1403.36,
+"dur": 5.26,
+"text": "In the other six, they find out what they, in his words, \"really, really want.\"",
+"type": "E",
+"picture": "Die anderen sechs öffnen sich als Garten: “really, really want” · BERGMANN",
+"mark": "B*"
+},
+{
+"id": "S.12",
+"start": 1408.62,
+"dur": 1.75,
+"text": "He said \"really\" twice.",
+"type": "E",
+"picture": "⇐ REALLY, und noch einmal REALLY, zwei Türen hintereinander: Hinter der ersten eine Bühnenkulisse",
+"mark": "N"
+},
+{
+"id": "S.13",
+"start": 1410.37,
+"dur": 3.97,
+"text": "If you only say it once, I think you get the answer people give at parties.",
+"type": "S",
+"picture": "In der Kulisse eine Party, Sektglas, jemand sagt TRAVEL MORE; die zweite Tür ist zu",
+"mark": "B"
+},
+{
+"id": "S.14",
+"start": 1414.34,
+"dur": 1.83,
+"text": "The plants never did it.",
+"type": "E",
+"picture": "⇐ das Werkstor bleibt geschlossen, der Entwurf klemmt im Zaun",
+"mark": "N"
+},
+{
+"id": "S.15",
+"start": 1416.17,
+"dur": 2.32,
+"text": "Bergmann asked people in Flint anyway.",
+"type": "S",
+"picture": "Bergmann sitzt daneben auf zwei umgedrehten Kisten und fragt",
+"mark": "B"
+},
+{
+"id": "S.16",
+"start": 1418.49,
+"dur": 1.78,
+"text": "Many of them had no idea.",
+"type": "S",
+"picture": "Männer und Frauen schauen auf ihre Hände, leere Sprechblasen",
+"mark": "B*"
+},
+{
+"id": "S.17",
+"start": 1420.27,
+"dur": 2.07,
+"text": "Well, who'd ever asked them?",
+"type": "S",
+"picture": "Eine ganze Reihe solcher Kisten verschwindet im Dunst, nie benutzt",
+"mark": "B"
+},
+{
+"id": "S.18",
+"start": 1422.34,
+"dur": 2.65,
+"text": "But with some help, they found things.",
+"type": "S",
+"picture": "⇐ eine leere Blase füllt sich mit warmem Licht",
+"mark": "N"
+},
+{
+"id": "S.19",
+"start": 1424.99,
+"dur": 2.02,
+"text": "Some opened small businesses.",
+"type": "S",
+"picture": "Ein Rollladen in Flint geht hoch, noch einer",
+"mark": "B"
+},
+{
+"id": "S.20",
+"start": 1427.01,
+"dur": 4.57,
+"text": "One woman he worked with found out that she liked working with wood, and became a carpenter.",
+"type": "S",
+"picture": "⇐ der Rollladen wird ein Hobelspan, der sich von einem Brett rollt, so groß wie eine Welle; die Tischlerin (Kupferbraun) dahinter",
+"mark": "N*"
+},
+{
+"id": "S.21",
+"start": 1431.58,
+"dur": 2.81,
+"text": "And a man from the assembly line opened a yoga studio.",
+"type": "S",
+"picture": "⇐ das Brett ist ein Yogaboden: zehn Leute in Latzhosen im herabschauenden Hund",
+"mark": "N"
+},
+{
+"id": "S.22",
+"start": 1434.39,
+"dur": 1.51,
+"text": "In Flint, Michigan.",
+"type": "S",
+"picture": "Draußen vor dem Fenster die Schornsteine von Flint",
+"mark": "B*"
+},
+{
+"id": "S.23",
+"start": 1435.9,
+"dur": 1.33,
+"text": "That was one town.",
+"type": "E",
+"picture": "⇐ das Fenster ist ein Punkt auf der Landkarte",
+"mark": "N"
+},
+{
+"id": "S.24",
+"start": 1437.23,
+"dur": 5.0,
+"text": "This time, the machines could be coming to all of them, and Bergmann isn't around to ask.",
+"type": "E",
+"picture": "Alle Punkte werden cyan umrandet; am Rand eine leere Kiste",
+"mark": "B*"
+},
+{
+"id": "S.25",
+"start": 1442.23,
+"dur": 2.14,
+"text": "He died in twenty twenty-one.",
+"type": "S",
+"picture": "Auf der Kiste liegt das Notizbuch: FRITHJOF BERGMANN 1930–2021",
+"mark": "B"
+},
+{
+"id": "S.26",
+"start": 1444.37,
+"dur": 2.14,
+"text": "You drive a truck, for example.",
+"type": "S",
+"picture": "⇐ die Landkarte wird deine Windschutzscheibe: du am Steuer eines Lkw",
+"mark": "N"
+},
+{
+"id": "S.27",
+"start": 1446.51,
+"dur": 2.55,
+"text": "One morning, the truck leaves without you.",
+"type": "S",
+"picture": "⇐ derselbe Hof von außen am Morgen: Der Lkw rollt ohne dich los",
+"mark": "N*"
+},
+{
+"id": "S.28",
+"start": 1449.06,
+"dur": 3.72,
+"text": "It backs out of the yard on its own, a little better than you do it.",
+"type": "S",
+"picture": "Er setzt in einem Zug zurück, millimetergenau, du klatschst fast",
+"mark": "B"
+},
+{
+"id": "S.29",
+"start": 1452.78,
+"dur": 1.47,
+"text": "Your money comes anyway.",
+"type": "E",
+"picture": "Der Umschlag liegt schon im Kasten am Hoftor",
+"mark": "B"
+},
+{
+"id": "S.30",
+"start": 1454.25,
+"dur": 1.6,
+"text": "So you sleep.",
+"type": "S",
+"picture": "⇐ dein Zimmer mittags, Vorhang halb zu, deine Stiefel stehen auf einem Kissen",
+"mark": "N"
+},
+{
+"id": "S.31",
+"start": 1455.85,
+"dur": 5.8,
+"text": "Then you fix the faucet, and the gate, and everything else in the house that's been broken for years.",
+"type": "S",
+"picture": "⇐ eine lange Fahrt durch das aufgeklappte Haus, drei Beats: Wasserhahn, Gartentor, dann alles andere; hinter dir wird jedes Ding heil",
+"mark": "N"
+},
+{
+"id": "S.32",
+"start": 1461.65,
+"dur": 5.16,
+"text": "At some point you're standing in the hallway with a screwdriver, and there's nothing left to fix.",
+"type": "S",
+"picture": "Am Ende der Fahrt der Flur: du, der Schraubenzieher, alles gerade",
+"mark": "B*"
+},
+{
+"id": "S.33",
+"start": 1466.81,
+"dur": 2.68,
+"text": "That scares me more than the taxes do.",
+"type": "S",
+"picture": "⇐ der Flur wird länger und länger, du kleiner",
+"mark": "N*"
+},
+{
+"id": "S.34",
+"start": 1469.49,
+"dur": 4.08,
+"text": "When you didn't show up at the loading dock, somebody called and yelled at you.",
+"type": "S",
+"picture": "⇐ am hinteren Ende die Laderampe von früher: ein Telefonhörer, aus dem Zacken kommen",
+"mark": "N"
+},
+{
+"id": "S.35",
+"start": 1473.57,
+"dur": 1.48,
+"text": "Now nobody yells.",
+"type": "S",
+"picture": "Der Hörer hängt still am Kabel",
+"mark": "B"
+},
+{
+"id": "S.36",
+"start": 1475.05,
+"dur": 3.9,
+"text": "So whatever Bergmann was doing in Flint, I'd want that in the plan.",
+"type": "E",
+"picture": "⇐ das Klemmbrett bekommt eine letzte Zeile, mit der Hand: SOMEONE WHO ASKS",
+"mark": "N"
+},
+{
+"id": "S.37",
+"start": 1478.95,
+"dur": 4.47,
+"text": "Somebody who finds you in that hallway, and has time, and asks.",
+"type": "S",
+"picture": "⇐ zurück im Flur: Jemand (Petrol-Grau) stellt zwei Kisten hin und setzt sich",
+"mark": "N*"
+},
+{
+"id": "S.38",
+"start": 1483.42,
+"dur": 2.75,
+"text": "My guess is, you'd come up with something.",
+"type": "S",
+"picture": "Du setzt dich, der Schraubenzieher liegt auf dem Boden",
+"mark": "B"
+},
+{
+"id": "S.39",
+"start": 1486.17,
+"dur": 4.64,
+"text": "I had to think of those two strangers at one in the morning, fighting about a shower door.",
+"type": "S",
+"picture": "⇐ aus dem Licht unter der Haustür werden die zwei Fenster von 1:07 AM",
+"mark": "N"
+},
+{
+"id": "S.40",
+"start": 1490.81,
+"dur": 1.64,
+"text": "Nobody paid them for that.",
+"type": "E",
+"picture": "Neben jedem Fenster ein leeres Lohntütchen",
+"mark": "B"
+},
+{
+"id": "S.41",
+"start": 1492.45,
+"dur": 2.99,
+"text": "It just drove them nuts that the thing leaks.",
+"type": "S",
+"picture": "Ein Tropfen fällt von einer Duschtür, beide zeigen darauf",
+"mark": "B*"
+},
+{
+"id": "S.42",
+"start": 1495.44,
+"dur": 2.94,
+"text": "Now imagine a company full of those two.",
+"type": "S",
+"picture": "⇐ der Tropfen wird die Glaskuppel einer Werkhalle voller Leute, alle beugen sich über etwas",
+"mark": "N"
+},
+{
+"id": "S.43",
+"start": 1498.38,
+"dur": 5.93,
+"text": "The woman at the next desk had an idea about the seal last night, and she's been waiting since seven to show you.",
+"type": "S",
+"picture": "⇐ die Frau am Nachbartisch (Türkisgrau) hält dir ein Dichtungsgummi wie einen Fund hin, die Sonne steht noch tief: SINCE 7:00",
+"mark": "N"
+},
+{
+"id": "S.44",
+"start": 1504.31,
+"dur": 5.78,
+"text": "Everybody in the building is there because they want to be, and you get to walk into that on a Monday morning.",
+"type": "W",
+"picture": "⇐ das Gebäude von außen im Morgenlicht: Leute strömen von überall hinein, jeder aus eigener Richtung, keine Stechuhr; du trittst über die Schwelle",
+"mark": "N*"
+},
+{
+"id": "S.45",
+"start": 1510.09,
+"dur": 2.65,
+"text": "I'd apply tomorrow.",
+"type": "S",
+"picture": "Du ziehst eine Wartenummer: 1",
+"mark": "B"
+},
+{
+"id": "S.46",
+"start": 1512.74,
+"dur": 1.51,
+"text": "That morning again.",
+"type": "S",
+"picture": "⇐ dieselbe Morgensonne auf der GLASTÜR",
+"mark": "N"
+},
+{
+"id": "S.47",
+"start": 1514.25,
+"dur": 3.11,
+"text": "You're at work, and your badge won't open the door.",
+"type": "S",
+"picture": "Karte an den Leser, die Tür bleibt zu",
+"mark": "B"
+},
+{
+"id": "S.48",
+"start": 1517.36,
+"dur": 1.74,
+"text": "You try it a second time.",
+"type": "S",
+"picture": "Noch einmal",
+"mark": "B"
+},
+{
+"id": "S.49",
+"start": 1519.1,
+"dur": 1.69,
+"text": "The light stays red.",
+"type": "S",
+"picture": "Das Lämpchen bleibt orange, sein Licht liegt auf deinen Fingern",
+"mark": "B*"
+},
+{
+"id": "S.50",
+"start": 1520.79,
+"dur": 2.66,
+"text": "It's a horrible moment, even now.",
+"type": "S",
+"picture": "Dein Atem beschlägt das Glas",
+"mark": "B"
+},
+{
+"id": "S.51",
+"start": 1523.45,
+"dur": 2.78,
+"text": "Somebody's going to bring your mug out in a box.",
+"type": "S",
+"picture": "⇐ hinter dem Glas trägt jemand einen Karton, darin deine Tasse",
+"mark": "N"
+},
+{
+"id": "S.52",
+"start": 1526.23,
+"dur": 3.16,
+"text": "But you don't sit in the car and count how many months you've got.",
+"type": "E",
+"picture": "⇐ dein Auto auf dem Parkplatz, die Finger zählen am Lenkrad; auf „don't“ sind die Finger wieder ruhig und der goldene Boden liegt unter den Reifen",
+"mark": "N"
+},
+{
+"id": "S.53",
+"start": 1529.39,
+"dur": 1.11,
+"text": "You drive home.",
+"type": "S",
+"picture": "⇐ die Heimfahrt im Seitenspiegel, der Büroturm wird klein",
+"mark": "N"
+},
+{
+"id": "S.54",
+"start": 1530.5,
+"dur": 1.58,
+"text": "Your key still fits.",
+"type": "S",
+"picture": "Der Schlüssel dreht sich",
+"mark": "B*"
+},
+{
+"id": "S.55",
+"start": 1532.08,
+"dur": 5.3,
+"text": "It's twenty past ten on a Monday, you've got your jacket on, and there's nothing you have to do.",
+"type": "S",
+"picture": "⇐ deine Küche, 10:20 MONDAY, Sonne auf dem Tisch, die Jacke noch an, die Tasse aus dem Karton daneben; nichts wartet",
+"mark": "N*"
+},
+{
+"id": "S.56",
+"start": 1537.38,
+"dur": 2.81,
+"text": "I keep coming back to that poster in Geneva.",
+"type": "W",
+"picture": "⇐ der Küchenboden ist das Plakat: Du stehst auf riesigen Buchstaben, die Wände klappen weg, Genf von oben (gezeichnet)",
+"mark": "N*"
+},
+{
+"id": "S.57",
+"start": 1540.19,
+"dur": 3.35,
+"text": "This whole time, I've been working on the second half of it.",
+"type": "E",
+"picture": "Die zweite Hälfte der Frage ist aus Gold gelegt, die erste nur Umriss",
+"mark": "B"
+},
+{
+"id": "S.58",
+"start": 1543.54,
+"dur": 2.26,
+"text": "\"If your income were taken care of.\"",
+"type": "E",
+"picture": "“… if your income were taken care of?”",
+"mark": "B"
+},
+{
+"id": "S.59",
+"start": 1545.8,
+"dur": 1.92,
+"text": "You can do that part with a calculator.",
+"type": "E",
+"picture": "⇐ die goldene Hälfte liegt als Tasten eines Taschenrechners da",
+"mark": "N"
+},
+{
+"id": "S.60",
+"start": 1547.72,
+"dur": 2.0,
+"text": "The first half, you can't.",
+"type": "E",
+"picture": "Die Umrisse der ersten Hälfte: What would you do; keine Taste passt",
+"mark": "B*"
+},
+{
+"id": "S.61",
+"start": 1549.72,
+"dur": 1.76,
+"text": "So I tried it on myself.",
+"type": "S",
+"picture": "⇐ du trittst in das O von „do“",
+"mark": "N"
+},
+{
+"id": "S.62",
+"start": 1551.48,
+"dur": 2.67,
+"text": "I had an answer right away, and it sounded great.",
+"type": "S",
+"picture": "Aus dem O kommt sofort eine glänzende Antwort als Ballonbuchstaben",
+"mark": "B"
+},
+{
+"id": "S.63",
+"start": 1554.15,
+"dur": 1.85,
+"text": "It sounded like a brochure.",
+"type": "S",
+"picture": "Sie faltet sich zum Hochglanzprospekt mit Sonnenuntergang",
+"mark": "B*"
+},
+{
+"id": "S.64",
+"start": 1556.0,
+"dur": 5.02,
+"text": "Then I tried it again with Bergmann's second \"really,\" and I'm still working on that one.",
+"type": "S",
+"picture": "⇐ die zweite REALLY-Tür: Du hast die Hand an der Klinke, sie geht einen Spalt auf, warmes Licht, man sieht nicht hinein",
+"mark": "N"
+},
+{
+"id": "S.65",
+"start": 1561.02,
+"dur": 1.91,
+"text": "I get about eighty years here.",
+"type": "E",
+"picture": "⇐ aus dem Lichtspalt wird eine Wiese mit achtzig Bäumen in einer Reihe, einer je Jahr: ABOUT 80 YEARS",
+"mark": "N*"
+},
+{
+"id": "S.66",
+"start": 1562.93,
+"dur": 2.61,
+"text": "I'd hate to find the answer in the last one.",
+"type": "E",
+"picture": "Unter dem letzten liegt ein ungeöffneter Zettel",
+"mark": "B"
+},
+{
+"id": "S.67",
+"start": 1565.54,
+"dur": 0.89,
+"text": "And you?",
+"type": "S",
+"picture": "⇐ die Kamera dreht sich um und schaut zum Zuschauer: ein leerer Platz auf dem goldenen Boden im Morgenlicht",
+"mark": "N"
+},
+{
+"id": "S.68",
+"start": 1566.43,
+"dur": 1.6,
+"text": "Say your rent is paid.",
+"type": "E",
+"picture": "RENT · PAID liegt dort",
+"mark": "B"
+},
+{
+"id": "S.69",
+"start": 1568.03,
+"dur": 3.46,
+"text": "This month, and next month, and from then on.",
+"type": "E",
+"picture": "Die Dielen legen sich weiter bis zum Horizont: THIS MONTH · NEXT MONTH · FROM THEN ON",
+"mark": "B*"
+},
+{
+"id": "S.70",
+"start": 1571.49,
+"dur": 1.62,
+"text": "It's twenty past ten.",
+"type": "S",
+"picture": "Küchenlicht, 10:20",
+"mark": "B"
+},
+{
+"id": "S.71",
+"start": 1573.11,
+"dur": 2.21,
+"text": "What would you do?",
+"type": "E",
+"picture": "⇐ die Frage als Plakat auf dem Boden, dieses Mal ganz in Gold: What would you do?",
+"mark": "N*"
+},
+{
+"id": "S.72",
+"start": 1575.32,
+"dur": 3.43,
+"text": "What would you really, really do?",
+"type": "E",
+"picture": "REALLY, und noch einmal REALLY schieben sich hinein",
+"mark": "B*"
+},
+{
+"id": "S.73",
+"start": 1578.75,
+"dur": 1.04,
+"text": "No rush.",
+"type": "S",
+"picture": "Du legst dich daneben ins Gras",
+"mark": "B"
+},
+{
+"id": "S.74",
+"start": 1579.79,
+"dur": 7.3,
+"text": "I want superintelligence to go so well that everyone gets the time to answer that, and this channel is my part of it.",
+"type": "W",
+"picture": "LEITBILD, Ende: Das ganze Land auf dem goldenen Boden, die Schollen sind heruntergekommen und angewachsen, der zerrissene Scheck weht als Drachen am Himmel, Cyan-Lichter arbeiten in der Ferne; EVERYONE GETS THE TIME",
+"mark": "N*"
+},
+{
+"id": "S.75",
+"start": 1587.09,
+"dur": 2.54,
+"text": "Could you subscribe while you think it over?",
+"type": "E",
+"picture": "Eine Diele vorn: SUBSCRIBE · WHILE YOU THINK IT OVER",
+"mark": "B*"
+},
+{
+"id": "S.76",
+"start": 1589.63,
+"dur": 2.31,
+"text": "Want to learn how films like this are made?",
+"type": "E",
+"picture": "⇐ die Diele dreht sich, auf der Unterseite sind die Bleistiftlinien dieses Films",
+"mark": "N"
+},
+{
+"id": "S.77",
+"start": 1591.94,
+"dur": 1.75,
+"text": "I will share my knowledge soon.",
+"type": "E",
+"picture": "Die Linien werden Form, die Form bekommt Licht",
+"mark": "B"
+},
+{
+"id": "S.78",
+"start": 1593.69,
+"dur": 2.68,
+"text": "The waitlist is in the pinned comment.",
+"type": "E",
+"picture": "Zettel mit Nadel: WAITLIST · PINNED COMMENT; danach Endbild: ruhiger goldener Boden im Morgenlicht mit Platz für zwei Kacheln",
+"mark": "B"
+}
+]

@@ -1,0 +1,56 @@
+{
+ "C3": {
+  "speaker": "Michael Tubbs",
+  "role": "former Mayor of Stockton",
+  "year": "2020",
+  "src": "Stanford eCorner, August 19, 2020",
+  "lt_name": "MICHAEL TUBBS",
+  "lt_line": "ORIGINAL FOOTAGE · STANFORD ECORNER · AUGUST 2020",
+  "url": "https://www.youtube.com/watch?v=8Pgl1u12Bbc",
+  "est_dur": 11.0,
+  "ampel": "gruen",
+  "einordnung": "Michael Tubbs, the mayor back then, tells it in Tomas's words.",
+  "transcript": "I was able to take time off work, take a risk, bet on myself, and now I have a better job with more benefits, less hours, and I'm able to do more with my kids."
+ },
+ "C2": {
+  "speaker": "Ben Davis",
+  "role": "Minnesota State Representative",
+  "year": "2024",
+  "src": "Courtesy Minnesota House of Representatives, March 12, 2024",
+  "lt_name": "REP. BEN DAVIS",
+  "lt_line": "ORIGINAL FOOTAGE · COURTESY MINNESOTA HOUSE OF REPRESENTATIVES · MARCH 2024",
+  "url": "https://www.youtube.com/watch?v=XV7R-tkdnjI",
+  "est_dur": 5.0,
+  "ampel": "gelb",
+  "einordnung": "One of them is Ben Davis. He worked in addiction recovery for twelve years.",
+  "transcript": "I can just tell you that this program absolutely will be abused."
+ },
+ "C1": {
+  "speaker": "LeAndra Estis",
+  "role": "received $500 a month, Saint Paul",
+  "year": "2024",
+  "src": "Courtesy Minnesota House of Representatives, March 12, 2024",
+  "lt_name": "LEANDRA ESTIS",
+  "lt_line": "ORIGINAL FOOTAGE · COURTESY MINNESOTA HOUSE OF REPRESENTATIVES · MARCH 2024",
+  "url": "https://www.youtube.com/watch?v=XV7R-tkdnjI",
+  "est_dur": 7.0,
+  "ampel": "gelb",
+  "einordnung": "LeAndra is the only one in her family who has a house. So that's where they all came.",
+  "transcript": "During those five months we were able to gather at my home, and I was able to have a sofa."
+ },
+ "G1": {
+  "speaker": "Geneva, Switzerland",
+  "role": "The biggest poster in the world",
+  "year": "May 2016",
+  "src": "Daniel Häni, YouTube, CC BY",
+  "lt_name": "GENEVA · MAY 2016",
+  "lt_line": "ORIGINAL FOOTAGE · DANIEL HÄNI · CC BY",
+  "url": "",
+  "ampel": "gruen",
+  "under": [
+   "3.02",
+   "3.04"
+  ],
+  "transcript": ""
+ }
+}

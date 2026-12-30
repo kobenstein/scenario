@@ -1,4 +1,4 @@
-# #123 · AI Insiders Are Quitting to Warn You
+# #123 · He Gave Up $1M to Warn You About AI
 
 - Video: https://youtu.be/D3zu9Y29Qcw
 - Veröffentlicht: Sa 26.12.2026, 17:00 Wien
@@ -6,7 +6,9 @@
 
 ## Titel
 
-AI Insiders Are Quitting to Warn You
+He Gave Up $1M to Warn You About AI
+
+Bis 30.12.2026, 13:36 Wien: AI Insiders Are Quitting to Warn You
 
 ## Beschreibung
 
@@ -92,9 +94,28 @@ ai insiders, ai insiders quitting, ai researchers, ai risk, ai safety, ai warnin
 
 ## 24 Stunden nach dem Start, 27.12.2026 (17:41 Wien, öffentliche Zahlen per API)
 - **4.583 Aufrufe**, 53 Likes, 5 fremde Kommentare. Studio nannte am 26.12. als üblichen Bereich nach einem Tag 2.800 bis 4.300, der Film liegt also etwas darüber. #113 stand am selben Punkt bei 9.648
-- Klickrate, Impressionen und Testanteile fehlen noch: MacBook und iMac waren aus, und die Analytics-API liefert Impressionen nicht (geprüft 27.12.). Sie werden am 28.12. zusammen mit #118 im Studio abgelesen
+- Klickrate, Impressionen und Testanteile waren da noch nicht ablesbar, beide Rechner waren aus. Sie stehen unten beim 30.12.
 - Kommentare: Der mit den meisten Likes (6) nennt den Film Panikmache und hält dagegen, dass langsamere KI auch medizinische Durchbrüche verzögert. Vier Antwortvorschläge liegen in der Freigabe-Tabelle (Zeilen 49 bis 52), einer bleibt ohne Antwort, weil er im selben Moment kam wie drei Werbe-Kommentare von Bots
 
 ### Einordnung
 - §15.3, 24 Stunden: nichts zu tun. Getauscht wird nur unter 2.000 Aufrufen und unter 6 % Klickrate zugleich
-- §8.10: Der Thumbnail-Test läuft bis etwa 9.1.2027. Bis dahin Titel und Thumbnail nicht anfassen
+- §8.10: Der Thumbnail-Test lief zu diesem Zeitpunkt noch, darum blieben Titel und Thumbnail unverändert
+
+## 48 Stunden nach dem Start, 28.12.2026 (17:34 Wien, öffentliche Zahlen per API)
+- **5.609 Aufrufe**, 58 Likes, 5 fremde Kommentare, seit dem Vortag kein neuer
+- §15.3, 48 Stunden: mittel. Unter der Treffer-Grenze (10.000) und über der Flop-Grenze (3.000), also kein Nachlege-Film und kein Strich für die Familie
+
+## Vier Tage nach dem Start, 30.12.2026 (13:22 Wien, YouTube Studio)
+- **Klickrate 4,2 %** bei 30.771 Impressionen, 5.960 Aufrufe (im üblichen Bereich), 9 neue Abos
+- Wiedergabedauer im Schnitt 6:34 (33 %), das ist 1:49 über dem Üblichen. Nach 30 Sekunden sind noch 66,5 % dabei, Wiedergabezeit 270 Stunden
+- Thumbnail-Test beendet (26.12. 17:00 bis 29.12. 01:45), ohne klaren Sieger: A „AI BUILDERS ARE QUITTING“ 33,0 %, B „WARNING FROM INSIDE AI“ 32,4 %, C „AI THINKS OUT OF SIGHT“ 34,6 % der Wiedergabezeit. A bleibt für alle sichtbar
+
+### Einordnung
+- Wer klickt, bleibt überdurchschnittlich lange, und die drei Bilder unterscheiden sich kaum. Die schwache Stelle ist also der Titel
+- §8.10: Unter 6 % wird der Titel getauscht, und seit dem Testende bricht das nichts mehr ab. Dazu kommt §16.9: „AI Insiders“ steht auch bei #111, zwei Tage später erschienen
+- Zum Vergleich nach 24 Stunden: #113 5,4 % bei 45.977 Impressionen, #89 4,8 % bei 19.013
+
+## Titelwechsel, 30.12.2026 (13:36 Wien)
+- „AI Insiders Are Quitting to Warn You“ heißt jetzt **„He Gave Up $1M to Warn You About AI“**, von Jakob per Karte gewählt. Vergleich der drei Vorschläge in `titel.md`
+- Geändert mit `tools/titel_aendern.py`, sechsmal nachgelesen. Beschreibung, Tags, Kategorie und Thumbnail A sind unverändert
+- Vergleichswert für später: 4,2 % Klickrate bei 30.771 Impressionen, gelesen um 13:22. Was danach dazukommt, gehört zum neuen Titel
