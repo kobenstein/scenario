@@ -6,8 +6,8 @@ import {
   blob, circlePts, clamp, form, H, halo, layer, limb, lin, LOOK, memo, mix, orb, P, personF, personS, personT, plate, q4, rgba, s2, scaled, sh, spline, stage, trace, type, W, xo,
 } from '../../../../bausatz/index.mjs';
 import { hand, POSE } from '../../../../bausatz/hands.mjs';
-import { maschine } from './zeichen.mjs';
-import { kasten, kreis, MENGE, oval, rund, SKEPSIS, strich, stufe, wuerfel } from './s4b_teile.mjs';
+import { ki } from './zeichen.mjs';
+import { kasten, kiSchatten, kreis, MENGE, oval, rund, SKEPSIS, strich, stufe, wuerfel } from './s4b_teile.mjs';
 import { mast } from './s5b_teile.mjs';
 import { klipp, sanft, TAU } from './s3_teile.mjs';
 import { kleinbrief, TINTE } from './brief.mjs';
@@ -349,7 +349,7 @@ export function gegenlicht(ctx, t, cam, p) {
     c.restore();
     if (p.zeichen > 0) { halo(c, 0, 30, 330, '#ffe9a4', 0.7 * p.zeichen); c.save(); c.translate(30, 130); c.scale(1.08, 1.08); schlafsofa(c, t, p.zeichen); c.restore(); }
     c.restore();
-    personS(c, px, py, h, { t, look: SKEPSIS.look, hair: SKEPSIS.hair, arms: 'open', act, l: 0.05, r: 1, front: 0.9, nod: mix(-0.6, 0.35, act) + 0.08 * Math.sin(t * 2.2) });
+    personS(c, px, py, h, { t, look: { ...SKEPSIS.look, coat: ['#3f2e70', '#ffd67a', '#37265f'] }, hair: SKEPSIS.hair, arms: 'open', act, l: 0.05, r: 1, front: 0.9, nod: mix(-0.6, 0.35, act) + 0.08 * Math.sin(t * 2.2) });
   });
 }
 
@@ -376,7 +376,7 @@ export function gartentor(ctx, t, cam, p) {
       form(c, kreis(lx, ly - 318 * g, 30 * g), stufe('#7f7a8c', '#ffce7a', a), sh(lx - 30, ly - 350 * g, lx, ly - 310 * g, '#ffffff', 0.5));
     }
     // wer fragt, geht hindurch: erst außen an der Mauer entlang bis vor das Tor, dann mit dem Rücken zu uns hinein
-    const geher = (hinten) => [2, 1, 0].forEach((i) => {
+    const geher = (hinten) => [0, 1, 2].forEach((i) => {
       const v = p.geher(i);
       const teil = 0.5;
       const ein = lin(teil, 1, v);
@@ -459,19 +459,28 @@ const STEIL = () => memo('D4 steil', () => spline([[1180, 742], [1330, 690], [15
 export const preisOrt = (u) => {
   if (u <= 0) return [1210, WEG(1210) + 56, 1];
   const p = STEIL();
-  const v = clamp(u) * 46;
+  const v = clamp(u) * 78;
   const i = Math.min(p.length - 2, Math.floor(v));
   const q = [mix(p[i][0], p[i + 1][0], v - i), mix(p[i][1], p[i + 1][1], v - i)];
   const an = s2(lin(0, 0.24, u));
-  return [mix(1210, q[0], an), mix(WEG(1210) + 56, q[1] + 16, an), mix(1, 0.62, s2(u))];
+  return [mix(1210, q[0], an), mix(WEG(1210) + 56, q[1] + 16, an), mix(1, 0.7, s2(u))];
 };
-/** p: { stufe 0..1 (Block wächst aus dem Weg), du { x, stolpert 0..1, nach 0..1 }, roll 0..1, ki 0..1, sie x | null, t1, t2 0..1 } */
+const SCHIEBWEG = 78 / 80; // so weit auf dem steilen Weg endet der Block, der Weg ist etwa 1050 lang
+const WEGSTART = 1012; // hier stehen sie hinter dem Block, der erste ganz dicht
+/** Der Grat des Bergs. Über ihn verschwinden Block und Figuren */
+const GRAT = [[900, 780], [1080, 690], [1230, 500], [1420, 360], [1580, 250], [1730, 190], [1860, 260], [2140, 420]];
+const grat = (q) => blob(q, GRAT, { close: false, move: false });
+const ueberGrat = (c, n, draw) => (n <= 1.03 ? draw(c) : klipp(c, (q) => { q.moveTo(900, 1000); grat(q); q.lineTo(2140, -900); q.lineTo(-900, -900); q.lineTo(-900, 1000); q.closePath(); }, draw));
+const steilOrt = (u) => {
+  if (u > 1) { const d = (u - 1) * 1050; const v = Math.min(1, d / 40); return [1740 + 30 * v + 0.4 * Math.max(0, d - 40), 232 - 28 * v + Math.max(0, d - 40)]; }
+   const p = STEIL(); const v = clamp(u) * (p.length - 1); const i = Math.min(p.length - 2, Math.floor(v)); return [mix(p[i][0], p[i + 1][0], v - i), mix(p[i][1], p[i + 1][1], v - i)]; };
+/** p: { stufe 0..1 (Block wächst aus dem Weg), du { x, stolpert 0..1, nach 0..1 }, roll 0..1, ki 0..1 (die drei kommen), schiebt 0..1, ruft 0..1, sie x | null, t1, t2 0..1 } */
 export function zweiwege(ctx, t, cam, p) {
   const himmel = flaechig('wegehimmel', W + 300, 1200, (x, y) => 0.02 + 0.5 * lin(100, 900, y) ** 1.1 + 0.3 * fleck(x, y, 1250, 820, 800, 360), [[0, '#2c3a7c'], [0.25, '#5f6ca4'], [0.5, '#b49cac'], [0.72, '#f0cfa4'], [1, '#fff3d0']], 961, 0.3);
   layer(ctx, cam, 0.35, (c) => c.drawImage(himmel, -150, -150));
   layer(ctx, cam, 1, (c) => {
     // der Berg mit dem steilen Weg
-    form(c, (q) => { q.moveTo(900, 1000); blob(q, [[900, 780], [1080, 690], [1230, 500], [1420, 360], [1580, 250], [1730, 190], [1860, 260], [2140, 420]], { close: false, move: false }); q.lineTo(2140, 1000); q.closePath(); }, '#6a6f9c', sh(1200, 300, 1500, 640, '#f4d4a8', 0.75), sh(2100, 900, 1700, 600, '#2c3468', 0.7));
+    form(c, (q) => { q.moveTo(900, 1000); grat(q); q.lineTo(2140, 1000); q.closePath(); }, '#6a6f9c', sh(1200, 300, 1500, 640, '#f4d4a8', 0.75), sh(2100, 900, 1700, 600, '#2c3468', 0.7));
     const s = STEIL();
     strich(c, s.map(([x, y]) => [x + 5, y + 10]), rgba('#2c3468', 0.5), 32);
     strich(c, s, '#f0dcb4', 26);
@@ -482,11 +491,12 @@ export function zweiwege(ctx, t, cam, p) {
     strich(c, [[-200, WEG(-200)], [2120, WEG(2120)]], '#fffaf0', 6);
     for (let i = 0; i < 9; i++) { const x = -100 + i * 260; strich(c, [[x, 1010 - i * 8], [x + 120, 1004 - i * 8]], rgba('#b99c94', 0.4), 9); }
     // der Preis: ein Block, der aus dem Weg wächst
-    const [bx, by, g] = preisOrt(p.roll);
+    const ueber = 0.58 * (p.ueber ?? 0);
+    const [bx, by, g] = (() => { const o = preisOrt(p.roll); if (ueber <= 0) return o; const q = steilOrt(SCHIEBWEG + ueber); return [q[0], q[1] + 16, o[2]]; })();
     const hoch = 190 * p.stufe;
     const block = () => {
       if (hoch <= 1) return;
-      klipp(c, kasten(bx - 400, by - 900, 800, 900 + 4), (q) => scaled(q, bx, by, g, (z) => {
+      ueberGrat(c, SCHIEBWEG + ueber, (cc) => klipp(cc, kasten(bx - 400, by - 900, 800, 900 + 4), (q) => scaled(q, bx, by, g, (z) => {
         z.save();
         const w = p.roll > 0 && p.roll < 1 ? 0.09 * Math.sin(p.roll * 46) * lin(0, 0.05, p.roll) * lin(1, 0.93, p.roll) : 0;
         z.rotate(w);
@@ -496,7 +506,7 @@ export function zweiwege(ctx, t, cam, p) {
         form(z, [[132, -hoch], [172, -hoch - 34], [172, 156 - hoch], [132, 190 - hoch]], P.g4, sh(0, 190 - hoch, 0, 40 - hoch, P.g5, 0.7));
         type(z, 'PRICE', 0, -hoch + 122, { size: 92, align: 'center', color: '#5a2f1c', sp: 3 });
         z.restore();
-      }));
+      })));
     };
     const duBild = () => {
       const { x, stolpert, geht } = p.du;
@@ -505,15 +515,24 @@ export function zweiwege(ctx, t, cam, p) {
       personS(c, x, y - 10 * Math.sin(Math.PI * stolpert), 400, { t, look: LOOK.yellow, ph: x / 240, amp: geht, bow: 0.62 * Math.sin(Math.PI * Math.min(1, stolpert * 1.1)), arms: stolpert > 0 && stolpert < 1 ? 'carry' : 'down', hold: Math.sin(Math.PI * clamp(stolpert)), low: -0.7 * Math.sin(Math.PI * clamp(stolpert)), l: 0.8, r: 0.5, nod: -0.3 * stolpert });
     };
     if (p.roll > 0.2) { block(); duBild(); } else { duBild(); block(); }
-    // die Maschinen schieben ihn hinüber
-    if (p.ki > 0) ['claude', 'gemini', 'astra'].forEach((wer, i) => {
-      const [qx, qy, qg] = preisOrt(Math.max(0, p.roll - 0.03));
-      const r = 47 * mix(1, 0.86, p.roll);
-      const an = s2(lin(0.12 * i, 0.76 + 0.12 * i, p.ki)); // sie kommen von oben herein und legen sich hinter den Block
-      const mx = mix([700, 980, 820][i], qx - [186, 186, 270][i] * qg, an);
-      const my = mix(-90, qy - [54, 150, 102][i] * qg, an);
-      maschine(c, wer, mx, my + 5 * Math.sin(t * 3 + i), r, { t, on: 1, name: false, glanz: 0.7 });
-    });
+    // die drei kommen von links, schieben ihn an und laufen ihm auf dem steilen Weg nach
+    if (p.ki > 0) for (const i of [2, 1, 0]) {
+      const wer = ['claude', 'gemini', 'astra'][i];
+      const [qx, , qg] = preisOrt(p.roll);
+      const da = lin(0.06 * i, 0.82 + 0.06 * i, p.ki);
+      const start = [WEGSTART - i * 118, 0];
+      const x0 = mix(330 - i * 130, start[0], da);
+      const nach = p.roll * SCHIEBWEG + ueber - ((206 + 92 * i) * qg) / 1050; // wie weit er auf dem steilen Weg ist, vorher auf dem bequemen
+      const [sx, sy] = steilOrt(nach);
+      const hoch = s2(lin(-0.06, 0.05, nach));
+      const x = mix(x0 + Math.min(230, qx - 1210), sx, hoch);
+      const y = mix(WEG(x) + 58 + 8 * i, sy + 12, hoch);
+      const h = 320 * mix(1, Math.min(1, qg * 1.12), hoch) * (1 - 0.36 * s2(lin(0.8, 1.03, nach))); // am Grat kleiner, damit die Köpfe im Bild bleiben
+      const lauf = (da < 1 ? x : 1000 + 900 * (p.roll + ueber)) / (0.42 * 320);
+      const geht = Math.max(Math.min(1, da * 8, (1 - da) * 8), Math.min(1, p.roll * 20, Math.max((1 - p.roll) * 12, ueber * 20)));
+      kiSchatten(c, x, y, h, -0.3, 0.3 * (1 - hoch), '#4a3a5c');
+      ueberGrat(c, nach, (cc) => ki(cc, wer, x, y, h, { t: t + i, ph: lauf, amp: 0.8 * geht, lean: 46 * p.schiebt, turn: 0.6 - 0.25 * i * (1 - p.schiebt), arms: 'hold', raise: 0.3 * p.schiebt, talk: i === 1 ? p.ruft : 0, l: 0.25, r: 0.9 }));
+    }
     if (p.sie !== null) {
       form(c, [[p.sie - 60, 850], [p.sie + 60, 850], [p.sie - 90, 900], [p.sie - 250, 896]], rgba('#4a3a5c', 0.36));
       personS(c, p.sie, 850, 556, { t, ph: p.sie / 333.6, amp: p.geht, look: SKEPSIS.look, hair: SKEPSIS.hair, arms: 'down', l: 0.12, r: 0.6, front: 0.8, nod: 0.12 + 0.05 * Math.sin(1.3 * t) });

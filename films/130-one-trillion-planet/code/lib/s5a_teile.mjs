@@ -3,8 +3,8 @@ import {
   art, blob, circlePts, handShape, limb, clamp, flatLook, form, H, halo, layer, lin, LOOK, memo, mix, mixHex, osc, P, personF, personS, plate, prng, q4, resample, rgba, s2, scaled, sh, type, W, widthOf, canvas,
 } from '../../../../bausatz/index.mjs';
 import { joint } from '../../../../bausatz/person-parts.mjs';
-import { flaeche, haus3d, kasten, kreis, oval, rund, stufe, strich, tal, wuerfel } from './s4b_teile.mjs';
-import { maschine } from './zeichen.mjs';
+import { flaeche, haus3d, kasten, kiSchatten, kiSchild, kreis, oval, rund, stufe, strich, tal, wuerfel } from './s4b_teile.mjs';
+import { ki } from './zeichen.mjs';
 
 // ════ 5.01, 5.06 · Weirton: dasselbe Tal wie die Kleinstadt in 4.50, jetzt füllt ein Stahlwerk den Talboden ════
 const BREIT = 62;
@@ -784,7 +784,7 @@ export function appalachen(ctx, t, cam, { an, faltet = 1, wagen = 0, name = 0 })
 export const TAFEL = [690, 116, 480]; // leere Reklametafel auf dem Dach, 16:9: hier schließt sich der Clip
 export const ZIEGELWAND = [1655, 520, 330, 440];
 const mainhimmel = () => memo('mainhimmel', () => plate(W + 500, 1100, (x, y) => clamp(0.1 + 0.85 * (y / 760)), [[0, '#2f4fa0'], [0.45, '#7a8ccc'], [0.8, '#f4c4a8'], [1, '#ffe9bc']], { grain: 0.2, seed: 381 }));
-/** stab 0..1 = der Zollstock ist so weit ausgeklappt, astra 0..1 */
+/** stab 0..1 = der Zollstock ist so weit ausgeklappt, astra 0..1 = sie redet und zeigt die Straße entlang, name 0..1 */
 export function mainstreet(ctx, t, cam, { stab = 0, astra = 1, name = 1 }) {
   layer(ctx, cam, 0.3, (c) => { c.drawImage(mainhimmel(), -250, -60); });
   layer(ctx, cam, 0.5, (c) => { // die Erde, klein und unbeachtet am Rand
@@ -822,9 +822,9 @@ export function mainstreet(ctx, t, cam, { stab = 0, astra = 1, name = 1 }) {
     form(c, kasten(-600, 738, 3400, 34), '#e8d4cc', sh(0, 738, 0, 772, '#fff8ec', 0.7));
     form(c, kasten(-600, 770, 3400, 700), '#6f6298', sh(400, 770, 700, 1080, '#d9a8a8', 0.7), sh(0, 1200, 0, 960, '#3a3474', 0.7));
     // der Zollstock: Glied um Glied klappt er die Straße entlang
-    const n = 9;
+    const n = 7;
     const lang = 196;
-    let [x, y] = [150, 842];
+    let [x, y] = [540, 850];
     for (let i = 0; i < n; i++) {
       const u = clamp(stab * n - i);
       if (u <= 0) break;
@@ -843,10 +843,12 @@ export function mainstreet(ctx, t, cam, { stab = 0, astra = 1, name = 1 }) {
     // Leute auf dem Gehweg
     for (const [i, x0, v, look, hair] of [[0, 380, 62, LOOK.indigo, 'short'], [1, 1330, -54, LOOK.slate, 'bun'], [2, 1960, -70, LOOK.plum, 'curl']]) { const px = x0 + v * (t % 40) - v * 20; personS(c, px, 768, 176, { t, look, hair, ph: (Math.abs(v) * (t % 40)) / (0.6 * 176), amp: 1, flip: v < 0, l: 0.9, r: 0.5 }); }
   });
-  if (astra > 0) layer(ctx, cam, 0.25, (c) => {
-    const y = 196 + 8 * Math.sin(t * 1.1);
-    maschine(c, 'astra', 310, y, 126, { t, on: astra, name: false });
-    type(c, 'GPT ASTRA', 310, y + 186, { size: 44, font: 'sans', weight: 700, align: 'center', sp: 6, color: P.cream, a: name });
+  // Astra steht am Anfang der Straße und zeigt sie entlang
+  layer(ctx, cam, 1.04, (c) => {
+    const [x, y, h] = [410, 902, 590];
+    kiSchatten(c, x, y, h, -0.3, 0.4, '#2a2460');
+    ki(c, 'astra', x, y, h, { t, talk: 0.8 * astra * (1 - 0.5 * stab), turn: 0.25 + 0.4 * astra, nod: -0.3 * astra, arms: 'hold', raise: 0.02 + 0.3 * astra, l: 0.4, r: 1 });
+    kiSchild(c, 'astra', x, y, h, name, 38);
   });
 }
 const bk2 = (u) => { const v = u - 1; return 1 + 2.2 * v ** 3 + 1.2 * v ** 2; };
@@ -876,7 +878,10 @@ export function zitatwand(ctx, t, cam, { still = 0, laternen = 0.6, dunkel = 0, 
     c.drawImage(ziegel(), -200, 402, W + 400, 800);
     halo(c, 960, 420, 900, P.g3, 0.35 * laternen);
     if (text) text(c);
-    if (astra > 0) { maschine(c, 'astra', 236, 640, 112, { t, on: astra, name: false }); type(c, 'GPT ASTRA', 236, 806, { size: 36, font: 'sans', weight: 700, align: 'center', sp: 4, color: P.cream, a: astra }); }
+    if (astra > 0) { // sie steht vor der Wand, angeschnitten, und sagt den Satz
+      ki(c, 'astra', 214, 1216, 760, { t, talk: astra, turn: 0.45, nod: 0.3, arms: 'hold', raise: 0.42 + 0.06 * Math.sin(t * 1.9), l: 0.3, r: 1, on: 1 });
+      kiSchild(c, 'astra', 214, 1216, 760, 1, 34);
+    }
   });
   if (dunkel > 0) flaeche(ctx, '#14183f', dunkel);
   // Laternen an einem Seil quer über die Straße, die mittlere steht genau auf der Naht

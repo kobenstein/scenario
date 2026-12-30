@@ -3,7 +3,7 @@ import {
   bk, clamp, glide, H, kf, lin, mix, openInto, osc, q4, ring, s2, spoken, W,
 } from '../../../../bausatz/index.mjs';
 import { zeilen } from '../lib/zeichen.mjs';
-import { aufWanne, wannenbild } from '../lib/wanne.mjs';
+import { aufWanne, ORT, wannenbild } from '../lib/wanne.mjs';
 import { portal } from '../lib/s4b_teile.mjs';
 import { lachenwisch, schwenk } from '../lib/s5b_teile.mjs';
 import { flutwisch, staubwisch, tapetenwisch } from '../lib/s6_teile.mjs';
@@ -20,16 +20,26 @@ export default (T) => {
   const amWerk = spanne('Astra was paying', 'Astra saw it, too');
   const anWand = spanne('"Building clean power', 'And later');
 
+  /** 0..1 solange jemand redet */
+  const spricht = (t, von, bis) => sanft(t, von - 0.08, von + 0.12) * (1 - sanft(t, bis - 0.1, bis + 0.25));
+
   // ── 1.39 · Licht: die Scheibe über dem Wasser · riesig: der dunkle See · ohne Ton: jemand spiegelt sich, wir steigen ──
-  const seeCam = (t, s) => ({ x: 0, y: mix(0, -34, sanft(t, s.a + 0.3, s.b + 0.6)), z: 1 });
-  const see = (ctx, t, s) => B.see(ctx, t, seeCam(t, s));
+  const seeCam = (t, s) => { const a = s.r(R('Claude found a picture')); return { x: 0, y: mix(0, -34, sanft(t, a + 0.3, a + 2.3)), z: 1 }; };
+  const see = (ctx, t, s) => { const a = s.r(R('Claude found a picture')); B.see(ctx, t, seeCam(t, s), { redet: sanft(t, a - 0.05, a + 0.15) * (1 - sanft(t, a + 1.2, a + 1.5)), zeigt: sanft(t, a + 0.35, a + 0.95) }); };
 
   // ── 1.40, 1.41 · Licht: der Mond hinter dir · riesig: die Wanne, höher als die Berge · ohne Ton: der See war das Wasser in einer Badewanne ──
+  // CLAUDE steht noch da, wo er eben am Ufer stand: es ist der hintere Rand der Wanne. Punkt KIRAND liegt am Anfang genau auf seinem Platz in see()
+  const KIRAND = [720, 298, 78];
   const wanneCam = (t, s) => {
     const a = s.r(R('Think of a bathtub'));
-    const u = q4(lin(a - 0.45, a + 1.35, t));
-    const z = Math.exp(mix(Math.log(3.3), Math.log(1.0), u)) * mix(1, 1.07, sanft(t, a + 1.5, a + 4.6));
-    return { x: mix(-52, 0, u) + mix(0, -46, sanft(t, a + 1.5, a + 4.6)), y: mix(-168, 0, u) + mix(0, 12, sanft(t, a + 1.5, a + 4.6)), z };
+    const u = q4(lin(a - 0.12, a + 0.95, t));
+    const nah = B.SEE.ki[2] / KIRAND[2];
+    const spaet = sanft(t, a + 1.1, a + 4.6);
+    const z = Math.exp(mix(Math.log(nah), Math.log(0.93), u)) * mix(1, 1.09, spaet);
+    // sein Platz auf dem Schirm wandert von der Stelle im See an die Stelle im ganzen Bild
+    const c0 = [KIRAND[0] - W / 2 - (B.SEE.ki[0] - W / 2) / nah, KIRAND[1] - H / 2 - (B.SEE.ki[1] - seeCam(t, s).y - H / 2) / nah];
+    const v = (nah / z - 1) / (nah / 0.93 - 1); // so bleibt die Fahrt auf einer Linie
+    return { x: mix(c0[0], 0, clamp(u >= 1 ? 1 : v)) + mix(0, -30, spaet), y: mix(c0[1], -6, clamp(u >= 1 ? 1 : v)) + mix(0, 14, spaet), z };
   };
   const wanne = (ctx, t, s) => {
     const zeile = R('The tub is the air');
@@ -37,9 +47,13 @@ export default (T) => {
     wannenbild(ctx, t, wanneCam(t, s), {
       spiegel: mix(0.8, 1.5, sanft(t, s.r(zeile) + 0.4, s.r(zeile) + 1.4)),
       wolken: sanft(t, s.r(R('Think of a bathtub')) + 0.3, s.r(R('Think of a bathtub')) + 1.4),
+      hinten: (c) => { // CLAUDE auf dem hinteren Rand, zeigt auf das Wasser
+        const [x, y] = [(KIRAND[0] - ORT.x) / ORT.b * 1000, (KIRAND[1] - ORT.y) / ORT.b * 1000];
+        B.kiArme(c, 'claude', x, y, KIRAND[2] / ORT.b * 1000, { t, nod: -0.45, turn: 0.35, tilt: 0.05, talk: spricht(t, s.r(zeile), s.r(zeile) + 2.6), l: 1, r: 0.6, rechts: B.ARM.tief, glow: 0.7 });
+      },
       auf: (c, m) => {
-        aufWanne(c, m, 'THE TUB = THE AIR', { tief: 128, share: t < s.r(zeile) - 0.1 ? 0 : lin(w('tub') - 0.1, w('air') + 0.3, t) });
-        aufWanne(c, m, 'THE WATER = CO2', { tief: 214, share: t < s.r(zeile) ? 0 : lin(w('water') - 0.1, w('water') + 0.85, t) });
+        aufWanne(c, m, 'THE TUB = THE AIR', { tief: 126, share: t < s.r(zeile) - 0.1 ? 0 : lin(w('tub') - 0.1, w('air') + 0.3, t) });
+        aufWanne(c, m, 'THE WATER = CO2', { tief: 212, share: t < s.r(zeile) ? 0 : lin(w('water') - 0.1, w('water') + 0.85, t) });
       },
     });
   };
@@ -68,7 +82,7 @@ export default (T) => {
   const latteCam = (t, s) => ({ x: mix(-26, 34, lin(s.a - 0.5, s.b + 0.5, t)), y: mix(26, 0, sanft(t, s.a - 0.5, s.b)), z: mix(1.0, 1.05, lin(s.a - 0.5, s.b + 0.5, t)) });
   const lattePegel = (t, s) => mix(930, 512, sanft(t, s.w('half') - 0.6, s.b + 0.35, (u) => 0.5 * u + 0.5 * s2(u)));
   const latte = (ctx, t, s) => B.messlatte(ctx, t, latteCam(t, s), {
-    pegel: lattePegel(t, s), strahl: 0.42,
+    pegel: lattePegel(t, s), strahl: 0.42, redet: spricht(t, s.w('half'), s.we('bath')), zeigt: sanft(t, s.w('half') - 0.5, s.w('half') + 0.1), schaut: sanft(t, s.w('fills') - 0.1, s.w('fills') + 0.4),
     share: [t < s.w('half') - 0.45 ? 0 : lin(s.w('half') - 0.4, s.we('tap') - 0.1, t), t < s.w('still') - 0.2 ? 0 : lin(s.w('still') - 0.15, s.we('bath') - 0.1, t)],
   });
 
@@ -106,25 +120,31 @@ export default (T) => {
 
   // ── 1.52 · Licht: hinter dem Bogen · riesig: die drei Schirme · ohne Ton: die Pläne wandern weiter, in einem ist ein Loch ──
   const schCam = (t, s) => { const u = sanft(t, s.w('Gemini') - 0.2, s.w('hole') + 0.2); return { x: mix(mix(-24, 24, lin(s.a, s.b, t)), 60, u), y: mix(0, 46, u), z: mix(1.0, 1.16, u) * mix(1, 1.03, lin(s.w('hole'), s.b + 0.6, t)) }; };
-  const schirme = (ctx, t, s) => B.schirme(ctx, t, schCam(t, s), { auf: mix(0.9, 1, sanft(t, s.a - 0.3, s.a + 0.7)), wandern: lin(s.w('read') - 0.2, s.we('plans') + 0.15, t), hoch: sanft(t, s.w('Gemini') - 0.1, s.w('hole') - 0.05), scheint: sanft(t, s.w('hole') - 0.25, s.w('hole') + 0.25) });
+  const schirme = (ctx, t, s) => B.schirme(ctx, t, schCam(t, s), { auf: mix(0.9, 1, sanft(t, s.a - 0.3, s.a + 0.7)), wandern: lin(s.w('read') - 0.2, s.we('plans') + 0.15, t), redet: spricht(t, s.w('Gemini'), s.we('Astra')), hoch: sanft(t, s.w('Gemini') - 0.1, s.w('hole') - 0.05), scheint: sanft(t, s.w('hole') - 0.25, s.w('hole') + 0.25) });
 
   // ── 1.53, 1.54 · Licht: fahler Dunst hinter dem Werk · riesig: die neuen Windräder vorn · ohne Ton: das alte Werk raucht einfach weiter ──
   const werkCam = (t, s0, s = amWerk(s0)) => { const u = sanft(t, s.w('nothing') - 0.2, s.w('nothing') + 1.5); return { x: mix(mix(-70, -30, lin(s.a - 0.6, s.a + 2, t)), 70, u) + 40 * sanft(t, s.b - 1.6, s.b), y: mix(10, -20, u), z: mix(1.0, 1.16, u) }; };
-  const werk = (ctx, t, s0, s = amWerk(s0)) => B.werkblick(ctx, t, werkCam(t, s), { scheibe: q4(lin(s.r(R('Astra saw it, too')) - 0.35, s.r(R('Astra saw it, too')) + 0.65, t)) });
+  const werk = (ctx, t, s0, s = amWerk(s0)) => B.werkblick(ctx, t, werkCam(t, s), { kommt: lin(s.w('early') - 0.75, s.r(R('Astra saw it, too')) + 0.35, t), sieht: sanft(t, s.r(R('Astra saw it, too')) + 0.2, s.r(R('Astra saw it, too')) + 0.65), zeigt: sanft(t, s.w('early') + 0.6, s.w('early') + 1.1) });
 
   // ── 1.55, 1.56 · Licht: streift die Ziegel von links · riesig: die Mauer · ohne Ton: der Eintrag steht dort wie alte Reklame, darunter wird frisch weitergemalt ──
   const mauerCam = (t, s0, s = anWand(s0)) => ({ x: mix(-10, 14, lin(s.a - 0.5, s.b + 0.5, t)), y: mix(-26, -14, sanft(t, s.w('later') - 0.6, s.w('later') + 0.9)), z: mix(1.0, 1.035, lin(s.a - 0.5, s.b + 0.5, t)) });
   const mauer = (ctx, t, s0, s = anWand(s0)) => {
     const zug = (von, bis) => lin(von, bis, t);
+    // der Pinsel fährt durchgehend: Zeile malen, zum nächsten Zeilenanfang schwenken, weiter
+    const [m0, n1] = [s.w('paid') - 0.15, s.w('without') + 0.02];
+    const m1 = Math.min(m0 + 1.5, n1 - 0.4); const [m2, m3, m4] = [n1 + 0.95, n1 + 1.28, n1 + 1.95];
+    const spaet = s.w('later');
     B.brandmauer(ctx, t, mauerCam(t, s), {
+      redet: Math.max(spricht(t, s.w('Building clean'), s.we('coal plant')), spricht(t, s.w('paid') - 0.1, s.we('coal plants'))), zeigt: sanft(t, s.a - 0.3, s.a + 0.2) * (1 - sanft(t, spaet - 0.1, spaet + 0.5)), hebt: sanft(t, spaet - 0.1, spaet + 0.75),
+      pinsel: { da: sanft(t, m0 - 0.5, m0) * (1 - sanft(t, m4 + 0.02, m4 + 0.5)), zeile: sanft(t, m1, n1) + sanft(t, m2, m3), malt: t < m4 ? 1 : 0 },
       alt: [zug(s.a - 0.05, s.we('power') + 0.05), zug(s.w('necessarily') - 0.45, s.we('close') + 0.05), zug(s.w('single') - 0.3, s.we('plant') + 0.05)],
-      neu: [zug(s.w('paid') - 0.15, s.w('paid') + 1.35), zug(s.w('without') - 0.05, s.w('without') + 1.1), zug(s.w('without') + 1.2, s.w('without') + 1.95)],
+      neu: [zug(m0, m1), zug(n1, m2), zug(m3, m4)],
     });
   };
 
   // ── 1.57 · Licht: der goldene Topf · riesig: der Topf über dem Werk · ohne Ton: eine zweite, schmale Rinne läuft bis vors Tor ──
   const rinCam = (t, s) => ({ x: mix(170, -130, sanft(t, s.a - 0.2, s.b - 0.2)), y: mix(-60, 60, sanft(t, s.a - 0.2, s.b - 0.2)), z: mix(1.12, 1.18, lin(s.a - 0.5, s.b + 0.5, t)) });
-  const rinne = (ctx, t, s) => B.rinnenbild(ctx, t, rinCam(t, s), { u: sanft(t, s.a + 0.2, s.w('well') - 0.05), an: sanft(t, s.w('well') - 0.1, s.w('well') + 0.45) });
+  const rinne = (ctx, t, s) => B.rinnenbild(ctx, t, rinCam(t, s), { u: sanft(t, s.a + 0.2, s.w('well') - 0.05), an: sanft(t, s.w('well') - 0.1, s.w('well') + 0.45), redet: 0, zeigt: sanft(t, s.w('close') - 0.4, s.w('close') + 0.2) });
 
   // ── 1.58, 1.59 · Licht: von links oben auf dem Messing · riesig: Rad und Fäuste · ohne Ton: jemand hält genau diesen Hahn, und das bist du ──
   const griff = spanne('But somewhere', "Say it's yours");
@@ -135,7 +155,7 @@ export default (T) => {
   };
 
   // ── 1.60 · Licht: die Lampe über dir · riesig: der Kühlturm im Fenster · ohne Ton: alle hier tragen denselben Helm ──
-  const pause = (ctx, t, s) => B.pausenraum(ctx, t, { x: mix(-90, 90, lin(s.a - 0.6, s.b + 0.5, t)), y: 10, z: mix(1.14, 1.02, sanft(t, s.a - 0.4, s.b)) });
+  const pause = (ctx, t, s) => B.pausenraum(ctx, t, { x: mix(-90, 90, lin(s.a - 0.6, s.b + 0.5, t)), y: 10, z: mix(1.14, 1.02, sanft(t, s.a - 0.4, s.b)) }, { schicht: lin(s.a - 0.2, s.b - 0.9, t) });
 
   // ── 1.61 · Licht: die Torlampen, die Scheinwerfer · riesig: das Tor · ohne Ton: ein Wagen, ein Schild, du stehst dahinter ──
   const tor = (ctx, t, s) => {
@@ -143,7 +163,7 @@ export default (T) => {
     const an = q4(lin(h - 0.75, h - 0.05, t));
     const nach = Math.max(0, t - h + 0.05);
     const u = sanft(t, h - 0.3, s.b + 0.2);
-    B.werkstor(ctx, t, { x: mix(-50, 0, sanft(t, s.a - 0.4, h)), y: mix(8, -20, u), z: mix(1.0, 1.14, u) }, { wagen: lin(s.a - 0.9, s.w('buy') + 0.1, t), kommt: lin(s.w('somebody') - 0.3, h - 0.7, t), haengt: an, schwung: an >= 1 ? 0.1 * Math.exp(-nach * 1.7) * Math.sin(nach * 7) : 0 });
+    B.werkstor(ctx, t, { x: mix(-50, 0, sanft(t, s.a - 0.4, h)), y: mix(8, -20, u), z: mix(1.0, 1.14, u) }, { wagen: lin(s.a - 0.9, s.w('buy') + 0.1, t), kommt: lin(s.w('somebody') - 0.3, h - 0.7, t), haengt: an, schwung: an >= 1 ? 0.1 * Math.exp(-nach * 1.7) * Math.sin(nach * 7) : 0, nach: an >= 1 ? nach : 0 });
   };
 
   // ── 1.62 bis 1.64 · Licht: CLAUDE wirft es auf den Hof · riesig: die Felder · ohne Ton: Vertrag, Helm, und erst dann rollt das Tor zu ──
@@ -158,7 +178,7 @@ export default (T) => {
     const tempo = (glide(t + 0.05, weg) - glide(t - 0.05, weg)) / 0.1;
     B.felderbild(ctx, t, S, {
       an: (i) => sanft(t, [s.w('rule') - 0.2, s.w('rule') + 0.15, s.w('rule') + 0.55][i], [s.w('rule') + 0.3, s.w('rule') + 0.65, s.w('rule') + 1.15][i]),
-      scheibe: sanft(t, s.a - 0.4, s.a + 0.4), vertrag: lin(v1 - 0.6, v1 - 0.05, t), name: lin(v1 + 0.05, v1 + 0.55, t), helme: sanft(t, h1 - 0.75, h1 - 0.2), greift: lin(h1 + 0.2, h1 + 0.6, t), zu: sanft(t, zu + 0.45, zu + 1.55),
+      licht: sanft(t, s.w('rule') - 0.55, s.w('rule') - 0.05), redet: spricht(t, s.w('rule') - 0.4, s.w('new jobs')), blick: mix(-0.6, mix(0, 0.6, sanft(t, zu - 0.2, zu + 0.8)), sanft(t, h1 - 0.5, h1)), zeigt: sanft(t, v1 - 0.6, v1 - 0.1) * (1 - sanft(t, h1 + 0.9, zu + 0.2)), vertrag: lin(v1 - 0.75, v1, t), name: lin(v1 + 0.05, v1 + 0.55, t), helme: sanft(t, h1 - 0.75, h1 - 0.2), greift: lin(h1 + 0.2, h1 + 0.6, t), zu: sanft(t, zu + 0.45, zu + 1.55),
       du: { x, z: 0.9, ph: (x + 3.5) / (0.6 * 1.75), amp: clamp(Math.abs(tempo) / 1.6), arm: t > h1 - 0.1 && t < h1 + 0.7 ? 'open' : 'down', act: 0.8 },
     });
   };
@@ -234,7 +254,7 @@ export default (T) => {
   const haehne = (ctx, t, s) => { B.zehnHaehne(ctx, { t, glut: 0.85 + 0.15 * sanft(t, s.w('one in ten') - 0.1, s.w('one in ten') + 0.4), zittern: 1 }); B.planhand(ctx, t, letzteHand(t, s)); };
 
   return [
-    { id: R('Claude found a picture'), draw: see, out: B.auftauchen({ lead: 0.45, dur: 0.95 }) },
+    { id: R('Claude found a picture'), draw: see, out: B.auftauchen({ lead: 0.62, dur: 0.7 }) },
     { id: R('Think of a bathtub'), draw: wanne },
     { id: R('The tub is the air'), draw: wanne, out: (next, s) => portal({ A: (t) => B.muendungFeld(wanneCam(t, s)), B: () => [960, 540, 1920, 1080], lead: 0.6, dur: 1.15, rad: 0.5 }) },
     { id: R('Everything we burn'), draw: B.gedimmt(rohr, 0.05), out: schwenk({ dx: -1, dy: 0, lead: 0.55, dur: 1.15, wand: ['#3a2418', P_G, '#8a5a20'], breit: 70 }) },
@@ -253,8 +273,8 @@ export default (T) => {
     { id: R('"Building clean power'), draw: B.gedimmt(mauer, 0.07) },
     { id: R('And later'), draw: B.gedimmt(mauer, 0.07), out: staubwisch({ key: 'B rauch', farben: ['#6a62a0', '#b9aed4', '#2c2a66'], lead: 0.5, dur: 1.1 }) },
     { id: R('Now Astra pays'), draw: rinne, out: lachenwisch({ von: (t) => { const k = 1.18; return [960 + (690 - 960 + 130) * k, 540 + (846 - 540 - 60) * k, 110, 0.2]; }, lead: 0.5, dur: 1.1, kante: '#ffe9b0' }) },
-    { id: R('But somewhere'), draw: B.gedimmt(haende, 0.13) },
-    { id: R("Say it's yours"), draw: B.gedimmt(haende, 0.13), out: schwenk({ dx: 1, lead: 0.4, dur: 1.05, saum: 520 }) },
+    { id: R('But somewhere'), draw: B.gedimmt(haende, 0.04) },
+    { id: R("Say it's yours"), draw: B.gedimmt(haende, 0.04), out: schwenk({ dx: 1, lead: 0.4, dur: 1.05, saum: 520 }) },
     { id: R('You work at the coal'), draw: B.gedimmt(pause, 0.07), out: schwenk({ dx: 1, lead: 0.5, dur: 1.15, wand: ['#4a3f74', '#b0a0c0', '#2a2464'], breit: 120 }) },
     { id: R('Now somebody wants'), draw: tor },
     // Werbepause 1: harter Schnitt, das Schild am Tor reimt sich auf das mittlere Feld

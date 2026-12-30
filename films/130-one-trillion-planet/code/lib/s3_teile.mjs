@@ -6,8 +6,8 @@ import {
   art, at, blob, circlePts, clamp, dress, even, flatLook, form, H, halo, handShape, layer, lin, limb, LOOK, memo, mix, mixHex, morph, orb, orbIn, osc, P, personF, personS, personT, plate, prng, q4, resample, rgba, s2, scaled, sh, soft, spline, trace, type, W, widthOf, words, xo,
 } from '../../../../bausatz/index.mjs';
 import { hand, handAt, mixPose, POSE } from '../../../../bausatz/hands.mjs';
-import { maschine } from './zeichen.mjs';
-import { flaeche, kasten, kreis, MENGE, oval, rund, SKEPSIS, strich, stufe, wuerfel } from './s4b_teile.mjs';
+import { ki, maschine } from './zeichen.mjs';
+import { flaeche, kasten, kiSchatten, kiSchild, kreis, MENGE, oval, rund, SKEPSIS, strich, stufe, wuerfel } from './s4b_teile.mjs';
 
 export { flaeche, kasten, kreis, oval, rund, SKEPSIS, strich, stufe, wuerfel };
 
@@ -247,8 +247,8 @@ export function pappbuehne(ctx, t, cam, p) {
     for (const d of [-190, 190]) strich(c, [[d, -400], [d, 96]], '#3a2338', 6);
     form(c, kasten(-292 + 10, 90 + 14, 584, 196), rgba('#1e1430', 0.4));
     form(c, [[-292, 92], [288, 86], [294, 280], [-288, 286]], P.paper, sh(-300, 60, 60, 200, '#fff8e6', 0.8), sh(200, 310, 80, 160, '#b58f6c', 0.6));
-    type(c, 'PLAYED', 0, 176, { size: 92, align: 'center', color: '#3b2350', sp: 4 });
-    type(c, 'BY US', 0, 258, { size: 92, align: 'center', color: '#3b2350', sp: 4 });
+    type(c, 'THE SKEPTIC', 0, 184, { size: 102, align: 'center', color: '#3b2350', sp: 3 });
+    type(c, 'PLAYED BY US', 0, 250, { size: 44, font: 'sans', weight: 700, align: 'center', color: '#6a4a7c', sp: 8 });
     c.restore();
     // Scheinwerfer
     halo(c, 1080, 640, 760, '#ffdf9e', 0.3 * (p.schein ?? 1), { flat: 0.8 });
@@ -261,7 +261,7 @@ export function pappbuehne(ctx, t, cam, p) {
 }
 
 // ════ 3.03 bis 3.07 · das Verhör ════
-export const RAUM = { boden: 690, ki: [['claude', 470], ['gemini', 760], ['astra', 1050]], kiY: 352, kiR: 96, sie: [1470, 836, 580], buch: [800, 830] };
+export const RAUM = { boden: 690, ki: [['claude', 500], ['gemini', 780], ['astra', 1060]], kiY: 764, kiH: 500, sie: [1470, 836, 580], buch: [800, 830] };
 const raumwand = () => memo('D3 raumwand', () => plate(W + 400, 900, (x, y) => {
   const d = Math.hypot((x - 960) / 760, (y - 500) / 430);
   return 0.1 + 0.8 * Math.exp(-((d * 1.05) ** 2));
@@ -271,39 +271,45 @@ const raumboden = () => memo('D3 raumboden', () => plate(W + 400, 640, (x, y) =>
   const d = Math.hypot((x - 1060) / 820, (y - 140) / 250);
   return 0.08 + 0.74 * Math.exp(-((d * 1.1) ** 2));
 }, [[0, '#060a20'], [0.35, '#15283f'], [0.7, '#5c5a5c'], [1, '#c9a070']], { grain: 0.4, seed: 823 }));
-/** p: { licht 0..1, lampe [x, y] in der Welt, einig = Nicken, eins 0..1 (die drei Schatten werden einer), buch 0..1 (Licht auf dem Buch), kabel 0..1, sie } */
+/** Der Schatten einer KI an der Wand: Mantel und runder Kopf in einer Farbe */
+const kiFlach = (c, x, y, h, farbe, nick) => personF(c, x, y, h / 1.32, { t: 0, look: flatLook(farbe), short: 0.35, arms: 'down', head: (q) => form(q, kreis(0, -166 + nick, 236), farbe) });
+/** p: { licht 0..1, lampe [x, y] in der Welt, nickt 0..1, blick 0..1 (sie sehen einander an), eins 0..1 (die drei Schatten werden einer), buch 0..1 (Licht auf dem Buch, alle drei lesen), sie } */
 export function verhoer(ctx, t, cam, p) {
-  const { boden, ki, kiY, kiR } = RAUM;
-  const nick = (i) => 13 * p.nickt * Math.sin(t * 5.4);
+  const { boden, ki: drei, kiY, kiH } = RAUM;
+  const nick = p.nickt * Math.sin(t * 5.4);
   layer(ctx, cam, 0.8, (c) => {
     c.drawImage(raumwandDunkel(), -200, -200);
     c.save();
     c.globalAlpha *= p.licht;
     c.drawImage(raumwand(), -200, -200);
     c.restore();
-    // die Schatten der drei: erst jeder für sich, dann ein einziger
-    const s = p.eins;
-    const farbe = stufe('#0b2038', '#0a1a34', p.licht);
-    ki.forEach(([, x], i) => {
-      const [sx, sy, sr] = [mix(x - 70, 760, s), mix(kiY - 56, 300, s), mix(kiR * 1.3, 282, s)];
-      c.save();
-      c.globalAlpha *= p.licht * mix(0.62, i ? (s > 0.98 ? 0 : 0.62) : 0.9, s);
-      form(c, kreis(sx + nick(i) * 0.3, sy, sr), farbe);
-      c.restore();
-    });
+    // die Schatten der drei: erst jeder für sich, dann ein einziger. Deckend, damit sie beim Zusammenlaufen keine Flecken machen
+    if (p.licht > 0) {
+      const e = p.eins;
+      const farbe = stufe('#081830', '#0c2138', p.licht, 8);
+      drei.forEach(([, x]) => {
+        const h = kiH * mix(1.16, 1.62, e);
+        c.save();
+        c.globalAlpha *= p.licht;
+        kiFlach(c, mix(x - 96, 630, e), mix(boden + 34, boden + 130, e), h, farbe, 18 * nick * (1 - e));
+        c.restore();
+      });
+    }
   });
   layer(ctx, cam, 1, (c) => {
     c.drawImage(raumboden(), -200, boden);
     form(c, kasten(-200, boden - 5, W + 400, 8), '#0a1630');
-    // Kabel: von jeder Maschine zum Boden und in das eine Buch
     const [bx, by] = RAUM.buch;
-    ki.forEach(([, x], i) => {
-      const ziel = [bx + (i - 1) * 74, by - 52];
-      const pts = spline([[x, kiY + kiR], [x - 6 + 12 * Math.sin(t * 0.8 + i), 560], [x + (i - 1) * 30, boden + 20], [mix(x, ziel[0], 0.6) + (i - 1) * 70, 742], ziel], 40);
-      strich(c, pts.map(([a, b]) => [a + 6, b + 9]), rgba('#050818', 0.45), 13);
-      strich(c, pts, '#123a52', 13);
-      strich(c, pts.map(([a, b]) => [a - 2.5, b - 2.5]), mixHex('#1f5f78', P.c1, Math.round(8 * p.kabel) / 8), 4);
-      if (p.kabel > 0) for (let k = 0; k < 3; k++) { const v = (t * 0.55 + k / 3 + i * 0.17) % 1; const q = pts[Math.round((1 - v) * 40)]; halo(c, q[0], q[1], 34, P.c1, 0.8 * p.kabel * Math.sin(Math.PI * v)); }
+    // die drei stehen hinter dem Buch
+    drei.forEach(([wer, x], i) => {
+      kiSchatten(c, x, kiY, kiH, -0.3, 0.45 * p.licht);
+      const zumLicht = (1 - p.blick) * (1 - p.buch);
+      const einander = [0.7, 0.35 * Math.sin(t * 2.2), -0.7][i];
+      ki(c, wer, x, kiY, kiH, {
+        t: t + i * 1.9, on: 0.35 + 0.65 * p.licht, turn: 0.6 * zumLicht + einander * p.blick * (1 - p.buch) + [0.35, 0, -0.35][i] * p.buch,
+        nod: 1.9 * nick - 1.5 * p.buch, tilt: 0.07 * nick + [0.1, 0.03, -0.1][i] * p.buch, arms: i === 1 ? 'pocket' : 'down', l: 0.15, r: 0.35 + 0.65 * p.licht, shade: 0.7, glow: 0.35 + 0.2 * p.licht,
+      });
+      kiSchild(c, wer, x, kiY, kiH, p.namen, 30);
     });
     // das Buch: dick, aufgeschlagen, von schräg oben
     halo(c, bx, by - 30, 560, P.c2, 0.4 * p.buch, { flat: 0.5 });
@@ -315,9 +321,6 @@ export function verhoer(ctx, t, cam, p) {
     };
     seite(-1);
     seite(1);
-    ki.forEach((_, i) => form(c, rund(bx + (i - 1) * 74 - 15, by - 78, 30, 34, 6), '#123a52', sh(bx + (i - 1) * 74 - 15, 0, bx + (i - 1) * 74 + 12, 0, P.c1, 0.4 + 0.6 * p.kabel)));
-    // die drei
-    ki.forEach(([wer, x], i) => maschine(c, wer, x, kiY + nick(i), kiR, { t, on: 0.3 + 0.7 * p.licht, name: p.namen, glanz: 0.6 }));
     // sie, mit der Lampe in der Hand
     const [lx, ly] = p.lampe;
     halo(c, lx - 60, ly, 640, '#ffe2a4', 0.55 * p.licht);
@@ -334,7 +337,7 @@ export function verhoer(ctx, t, cam, p) {
   });
 }
 export function verhoerFigur(c, t, x, y, h, p) {
-  personS(c, x, y, h, { t, look: SKEPSIS.look, hair: SKEPSIS.hair, flip: true, arms: p.arm > 0 ? 'carry' : 'open', act: p.hebt ?? 0.4, hold: 1 - s2(p.arm ?? 0), low: -0.13 * (1 - s2(p.arm ?? 0)), l: 0.15, r: 1, front: 0.9, nod: 0.1 });
+  personS(c, x, y, h, { t, look: SKEPSIS.look, hair: SKEPSIS.hair, flip: true, arms: p.arm > 0 ? 'carry' : 'open', act: p.hebt ?? 0.4, hold: 1 - s2(p.arm ?? 0), low: -0.13 * (1 - s2(p.arm ?? 0)), l: 0.15, r: 1, front: 0.9 * (1 - s2(p.arm ?? 0)), nod: 0.1 });
   const act = p.hebt ?? 0.4;
   const hx = x - mix(214, 226, act) * h / 1000;
   const hy = y - mix(580, 770, act) * h / 1000;
@@ -363,6 +366,22 @@ const kellerwand = () => memo('D3 kellerwand', () => plate(W + 200, 1000, (x, y)
   const strahl = Math.abs(x - 100 - 1010 - (y - 0) * 0.16) / (130 + y * 0.12);
   return 0.08 + 0.75 * Math.exp(-(strahl ** 2.4)) * (1 - y / 1500);
 }, [[0, '#050a20'], [0.3, '#0d2340'], [0.6, '#2a5a74'], [1, '#bcd4c4']], { grain: 0.42, seed: 832 }));
+/** Beide Arme an der Leiter, von hinten gesehen: sie greifen abwechselnd nach oben und liegen vor ihr, also hinter Kopf und Mantel. v 0 = hängen wie bei arms 'down' … 1 = an den Holmen */
+function kletterarme(ctx, x, y, h, v, schritt) {
+  const [stoff, licht, tief] = SKEPSIS.look.coat;
+  const [haut, hautLicht, hautTief] = SKEPSIS.look.skin;
+  scaled(ctx, x, y, h / 1000, (c) => {
+    for (const d of [-1, 1]) {
+      const hoch = 0.5 + 0.5 * d * Math.sin(schritt * Math.PI);
+      const an = (a, b) => [d * mix(a[0], b[0], v), mix(a[1], b[1], v)];
+      const hand = an([134, -440], [102, mix(-868, -1040, hoch)]);
+      form(c, oval(hand[0], hand[1], 25, 31), haut, sh(hand[0] - 30, 0, hand[0], 0, hautLicht, 0.7), sh(0, hand[1] + 34, 0, hand[1], hautTief, 0.6 * v));
+      const arm = limb([[d * 98, -766], an([138, -606], [176, mix(-742, -850, hoch)]), an([134, -466], [108, mix(-846, -1016, hoch)])], [47, 45, 31]);
+      const aussen = Math.max(...arm.map(([px]) => d * px));
+      form(c, arm, stoff, sh(d * 40, -640, d * 160, -640, tief, 0.5 * (1 - v)), sh(d * 130, -600, d * 130, -800, tief, 0.6 * v), sh(d * (aussen + 22), -606, d * (aussen - 44), -596, licht, d < 0 ? 0.95 : 0.3));
+    }
+  });
+}
 /** cy = Höhe der Kamera in der Welt (0 = Dach, 880 = im Raum). p: { steigt 0..1 (aus dem Raum bis zur Hüfte in der Luke), frage 0..1 (Kopf von der Sonne zum Rauch) } */
 export function dach(ctx, t, cam, cy, p) {
   layer(ctx, cam, 0.4, (c) => {
@@ -391,8 +410,9 @@ export function dach(ctx, t, cam, cy, p) {
     // Raum darunter
     c.drawImage(kellerwand(), -100, k + 60, W + 200, 1040);
     if (cy > 250) {
-      RAUM.ki.forEach(([wer], i) => maschine(c, wer, 230 + i * 210, k + 430, 74, { t, on: 0.32, name: false, glanz: 0.4 }));
+      const da = s2(p.ki ?? 1);
       form(c, kasten(-100, k + 940, W + 200, 200), '#081428', sh(1080, k + 940, 700, k + 1040, '#6f9a9a', 0.6));
+      RAUM.ki.forEach(([wer], i) => { if (da <= 0) return; const x = 210 + i * 220 - 800 * (1 - da); kiSchatten(c, x, k + 962, 400, -0.3, 0.5); ki(c, wer, x, k + 962, 400, { ph: x / 170, amp: 0.8 * Math.min(1, 6 * (1 - da)), t: t + i * 1.9, on: 0.55, turn: 0.75, nod: 0.9 * p.steigt, l: 0.05, r: 0.8, shade: 0.9, glow: 0.2 }); });
       form(c, [[940, k + 944], [1220, k + 944], [1330, k + 1040], [960, k + 1040]], rgba('#d9ead0', 0.28));
     }
     // Leiter
@@ -403,7 +423,16 @@ export function dach(ctx, t, cam, cy, p) {
     const schritt = (k + 930 - fuss) / 130;
     if (p.sie !== false) klipp(c, kasten(-200, -400, W + 400, 2400), (q) => {
       const oben = p.steigt >= 1 ? 1 : 0;
-      personF(q, DACH.leiter + 6 * Math.sin(schritt * Math.PI), fuss, 470, { t, back: 1, ph: schritt * 0.5, amp: p.steigt > 0 && p.steigt < 0.97 ? 0.9 : 0, arms: p.steigt < 0.9 && p.steigt > 0 ? 'reach' : 'down', raise: mix(-0.17, 0.45 + 0.25 * Math.sin(schritt * Math.PI), s2(lin(0, 0.09, p.steigt)) * (1 - s2(lin(0.8, 0.9, p.steigt)))), look: SKEPSIS.look, hair: SKEPSIS.hair, turn: p.frage, away: 0.5 + 0.4 * Math.abs(p.frage), l: 0.95, r: 0.3 + 0.1 * oben });
+      const greift = s2(lin(0, 0.1, p.steigt)) * (1 - s2(lin(0.8, 0.94, p.steigt)));
+      const kx = DACH.leiter + 6 * Math.sin(schritt * Math.PI);
+      if (greift > 0) kletterarme(q, kx, fuss, 470, greift, schritt);
+      personF(q, kx, fuss, 470, { t, back: 1, ph: schritt * 0.5, amp: 0.9 * lin(0, 0.05, p.steigt) * (1 - lin(0.93, 0.98, p.steigt)), arms: greift > 0 ? 'none' : 'down', look: SKEPSIS.look, hair: SKEPSIS.hair, turn: p.frage, away: 1 - 0.12 * Math.abs(p.frage), l: 0.95, r: 0.3 + 0.1 * oben });
+      if (greift > 0 && greift < 0.3) { // solange die Arme noch hängen, liegen sie vor dem Mantel
+        q.save();
+        q.globalAlpha *= 1 - lin(0.05, 0.3, greift);
+        kletterarme(q, kx, fuss, 470, greift, schritt);
+        q.restore();
+      }
     });
     // Dach im Schnitt: Pappe, Dämmung, Balken. Vor ihr, damit sie in der Luke steckt
     for (const [a, b] of [[-200, l0], [l1, W + 200]]) {
@@ -441,7 +470,7 @@ export const rauchball = () => art('D3 rauchball', 300, 300, (c) => {
   orb(118, 112, 96, '#d9d2c4', 0.7)(c);
 }, 1);
 /** Die drei Haltungen für den Weg vom Verhör zur Leiter: umdrehen, gehen, vor die Leiter treten */
-export const personSeite = (c, x, y, h, t, v) => personT(c, x, y, h, { t, u: v < 0.5 ? s2(v * 2) : s2(2 - v * 2), side: v < 0.5 ? -1 : 1, look: SKEPSIS.look, hair: SKEPSIS.hair, l: 0.8, r: 0.6 });
+export const personSeite = (c, x, y, h, t, v) => personT(c, x, y, h, { t, u: v < 0.5 ? s2(v * 2) : s2(2 - v * 2), side: v < 0.5 ? -1 : 1, look: SKEPSIS.look, hair: SKEPSIS.hair, nod: 0.1 * (1 - v), l: mix(1, 0.7, s2(v)), r: mix(0.15, 0.8, s2(v)) });
 export const personGeht = (c, x, y, h, t, ph) => personS(c, x, y, h, { t, ph, amp: 1, look: SKEPSIS.look, hair: SKEPSIS.hair, l: 0.7, r: 0.8 });
 export const personLeiter = (c, x, y, h, t, v) => personT(c, x, y, h, { t, u: v, side: 1, back: 1, look: SKEPSIS.look, hair: SKEPSIS.hair, l: 0.95, r: 0.3 });
 
@@ -747,6 +776,10 @@ export function druckbild(ctx, t, cam, p) {
     form(c, (q) => q.ellipse(960, 3010, 3300, 2110, 0, Math.PI, 0), '#123a5c', sh(0, 890, 0, 1010, '#bfe0e8', 0.85));
     const w = wuerfel('land', 854, 60);
     for (let i = 0; i < 26; i++) { const x = -300 + 2520 * w[i]; const y = 3010 - 2110 * Math.sqrt(1 - ((x - 960) / 3300) ** 2) + 34 + 120 * w[i + 26]; form(c, kreis(x, y, 3 + 3 * w[i + 10]), rgba('#ffd890', 0.8)); }
+    if (p.du !== false) { // du stehst auf der Erde, mit ihr in einer Ebene
+      form(c, [[318, 938], [344, 938], [262, 966], [226, 966]], rgba('#04081c', 0.45));
+      personF(c, 330, 942, 112, { t, back: 1, look: LOOK.yellow, nod: 0.6, arms: 'down', l: 0.2, r: 1 });
+    }
   });
   layer(ctx, cam, 1, (c) => {
     const { x, y, g } = DRUCK;
@@ -766,7 +799,6 @@ export function druckbild(ctx, t, cam, p) {
       abdruck(c, x, y, g, { farbe: (q) => spurFarbe(q, -1.3 * g, 1.3 * g), a: p.linien, dick: 0.036 });
       if (p.passt > 0) abdruck(c, x, y, g, { farbe: '#fff0c0', a: p.passt * (0.75 + 0.2 * Math.sin(t * 5)), dick: 0.036 });
     }
-    if (p.du !== false) personF(c, 330, 930, 104, { t, back: 1, look: LOOK.yellow, nod: 0.6, arms: 'down', l: 0.2, r: 1 });
   });
 }
 
@@ -794,12 +826,12 @@ export function druckblatt(c, x, y, g, kind, name, { folie = false, dreh = 0, a 
   c.translate(x, y - 1.78 * g);
   c.rotate(dreh);
   c.translate(0, 1.78 * g);
-  const [b, h0, h1] = [1.2 * g, -1.62 * g, 1.98 * g];
+  const [b, h0, h1] = [1.2 * g, -1.62 * g, (folie ? 2.5 : 1.98) * g]; // die Folie ist länger, ihr Name steht unter dem Blatt und nie auf MEASURED
   if (!folie) form(c, kasten(-b + 10, h0 + 14, 2 * b, h1 - h0), rgba('#050a1e', 0.4));
   form(c, kasten(-b, h0, 2 * b, h1 - h0), folie ? rgba('#bfe0f0', 0.26) : P.paper, folie ? sh(-b, h0, b * 0.4, 0, '#eafaff', 0.28) : sh(-b, h0, b, h1 * 0.5, '#fffaf0', 0.7), folie ? null : sh(b, h1, 0, h1 * 0.4, '#b39c88', 0.6));
   if (folie) strich(c, kasten(-b, h0, 2 * b, h1 - h0), rgba('#eafaff', 0.6), 4, { zu: true });
   abdruck(c, 0, 0, g, { farbe: kind === 'mensch' ? '#2f3f8c' : kind === 'sonne' ? '#f2a43a' : '#c9668a', kind, dick: 0.036 });
-  type(c, name, 0, 1.74 * g, { size: 0.24 * g, font: 'sans', weight: 700, sp: 0.03 * g, align: 'center', color: folie ? '#f3efe2' : '#2a2150' });
+  type(c, name, 0, (folie ? 2.31 : 1.74) * g, { size: 0.24 * g, font: 'sans', weight: 700, sp: 0.03 * g, align: 'center', color: folie ? '#f3efe2' : '#2a2150' });
   form(c, rund(-0.18 * g, h0 - 0.16 * g, 0.36 * g, 0.26 * g, 6), '#26305c', sh(-20, h0 - 0.2 * g, 10, h0, '#a9b8f4', 0.7));
   c.restore();
   return a;
@@ -1034,7 +1066,7 @@ export function mietzimmer(ctx, t, cam, p) {
 // ════ 3.26, 3.27 · das Rednerpult ════
 const HOLZ = { ...LOOK.yellow, skin: ['#b97f4a', '#ffd9a0', '#5c3428'], coat: ['#8f5c38', '#e8b07a', '#4a2a28'] };
 const holzfinger = () => art('D3 holzfinger', 760, 900, (c) => {
-  hand(c, 400, 560, 640, { look: HOLZ, plain: true, pose: POSE.point, side: 'right', yaw: 20, roll: 0, sleeve: 20, l: 1, r: 0.2, elbow: [400, 1500] });
+  hand(c, 400, 560, 640, { look: HOLZ, plain: true, pose: POSE.point, side: 'right', yaw: 0, girth: 1.15, roll: 0, sleeve: 20, l: 1, r: 0.2, elbow: [400, 1500] });
 }, 1);
 export const GLASHAND = { x: 1480, y: 930, h: 600 };
 /** p: { sinkt 0..1, mikro 0..1 (fährt zu ihr), an 0..1 (ASTRA), da 0..1 } */
@@ -1076,8 +1108,8 @@ export function pultbild(ctx, t, cam, p) {
     if (p.sinkt > 0 && v < 1) form(c, [[690, 985], [1230, 985], [1260, 1012], [660, 1012]], rgba('#140f30', 0.9 * lin(0, 0.2, p.sinkt) * (1 - v)));
     // das Mikrofon: erst am Pult, dann bei ihr
     const mx = mix(1105, 1250, v);
-    const [kx, ky] = [mix(1050, 1330, v), mix(560, 470, v) - 60 * Math.sin(Math.PI * v)];
-    strich(c, spline([[mx, mix(640, 965, v)], [mx + 10, mix(600, 700, v)], [mix(1100, 1262, v), mix(560, 520, v)], [kx + 14, ky + 12]], 20), '#1a1f48', 12);
+    const [kx, ky] = [mix(1050, 1322, v), mix(560, 356, v) - 60 * Math.sin(Math.PI * v)]; // am Ende über dem Glas, vor ihrem Mund
+    strich(c, spline([[mx, mix(640, 965, v)], [mx + 10, mix(600, 700, v)], [mix(1100, 1258, v), mix(560, 440, v)], [kx + 14, ky + 12]], 20), '#1a1f48', 12);
     if (v > 0) form(c, oval(mx, 966, 62 * v, 12 * v), '#1a1f48');
     c.save();
     c.translate(kx, ky);
@@ -1087,9 +1119,10 @@ export function pultbild(ctx, t, cam, p) {
     form(c, kreis(kx + 2, ky + 34, 8), '#ffe08a');
     halo(c, kx, ky + 34, 60, P.g1, 0.9 + 0.1 * Math.sin(t * 6));
     for (let i = 0; i < 3; i++) { const w = (t * 0.7 + i / 3) % 1; strich(c, circlePts(kx, ky - 20, 50 + 120 * w, 50).filter(([, b]) => b < ky - 24), rgba('#ffe9b0', 0.4 * Math.sin(Math.PI * w)), 5); }
-    // ASTRA
-    maschine(c, 'astra', 356, 400, 128 * mix(0.9, 1, p.an), { t, on: mix(0.4, 1, p.an), name: true, glanz: 0.7 });
-    if (p.an > 0 && p.sinkt < 1) for (let i = 0; i < 3; i++) { const w = (t * 0.8 + i / 3) % 1; halo(c, mix(500, 760, w), mix(470, 760, w), 60, P.c1, 0.5 * p.an * Math.sin(Math.PI * w)); }
+    // Astra zeigt auf das Pult, dann auf sie
+    kiSchatten(c, 330, 930, 600, -0.3, 0.45, '#0b0f2c');
+    ki(c, 'astra', 330, 930, 600, { t, on: mix(0.7, 1, p.an), talk: 0.7 * p.an, turn: 0.55, nod: -0.4 * p.an * (1 - v), arms: 'hold', raise: mix(0, mix(0.34, 0.55, v), p.an), l: 0.2, r: 0.5 + 0.5 * p.an });
+    kiSchild(c, 'astra', 330, 930, 600, 1, 34);
   });
 }
 
@@ -1120,6 +1153,7 @@ export function quittung(ctx, t, cam, { schreibe, glanz = 0, auf = 1 }) {
 // ════ 3.29, 3.30 · das Kinoschild ════
 export const KINO = { x0: 470, x1: 1650, y0: 150, y1: 700 };
 export const LAMPEN = 46;
+const DACHKANTE = 862; // das Dach, auf dem Schild und Gemini stehen
 /** Lampe i auf dem Rand des Schilds */
 export const lampenPlatz = (i) => {
   const { x0, x1, y0, y1 } = KINO;
@@ -1136,7 +1170,7 @@ export function kinolampe(c, x, y, hell, r = 17) {
   halo(c, x, y, r * 4.4, '#ffdf8c', 0.62 * hell);
   form(c, kreis(x, y, r), stufe('#8a5a34', '#fff4cc', hell), sh(x + r, y + r, x, y, stufe('#4a2a28', '#ffc860', hell), 0.8));
 }
-/** p: { w1 0..1, w2 0..1 (die Wörter rasten ein), blitz 0..1, lampen (i) => 0..1 | null, an } */
+/** p: { w1 0..1, w2 0..1 (die Wörter rasten ein), redet, zeigt 0..1 (Gemini), blitz 0..1, lampen (i) => 0..1 | null, an } */
 export function kinoschild(ctx, t, cam, p) {
   const nacht = flaechig('kinonacht', W + 300, H + 300, (x, y) => 0.1 + 0.5 * fleck(x, y, 1200, 560, 900, 560) + 0.16 * (y / 1300), [[0, '#070a24'], [0.35, '#1a2454'], [0.7, '#4a4a86'], [1, '#a87aa0']], 882);
   layer(ctx, cam, 0.4, (c) => c.drawImage(nacht, -150, -150));
@@ -1148,30 +1182,34 @@ export function kinoschild(ctx, t, cam, p) {
   layer(ctx, cam, 1, (c) => {
     const { x0, x1, y0, y1 } = KINO;
     halo(c, (x0 + x1) / 2, (y0 + y1) / 2, 1000, '#ffd890', 0.42 + 0.2 * p.blitz);
-    for (const x of [x0 + 150, x1 - 150]) form(c, kasten(x - 24, y1 + 20, 48, 700), '#141a44', sh(x - 26, 0, x + 10, 0, '#c98f64', 0.6));
+    for (const x of [x0 + 150, x1 - 150]) form(c, kasten(x - 24, y1 + 20, 48, 220), '#141a44', sh(x - 26, 0, x + 10, 0, '#c98f64', 0.6));
+    form(c, kasten(-200, DACHKANTE, W + 400, 400), '#241c4c', sh(1060, DACHKANTE - 10, 1060, DACHKANTE + 90, '#d99a6c', 0.7), sh(0, DACHKANTE + 260, 0, DACHKANTE + 60, '#0b0e30', 0.8));
+    strich(c, [[-200, DACHKANTE], [W + 200, DACHKANTE]], '#f0b884', 5);
     form(c, rund(x0 - 46, y0 - 46, x1 - x0 + 92, y1 - y0 + 92, 30), '#4a2350', sh(x0 - 50, y0 - 50, x0 + 300, y1, '#c98a9a', 0.6), sh(x1 + 60, y1 + 60, x1 - 300, y0 + 200, '#1c1238', 0.8));
     form(c, kasten(x0 + 40, y0 + 40, x1 - x0 - 80, y1 - y0 - 80), '#fbeccb', sh(0, y0 + 20, 0, y0 + 260, '#ffffff', 0.6), sh(0, y1, 0, y1 - 240, '#e0aa74', 0.6));
     for (const y of [y0 + 262, y0 + 474]) strich(c, [[x0 + 40, y], [x1 - 40, y]], '#c9a480', 7, { rund: false });
     // Buchstabenreihe: jedes Wort kippt von oben auf seine Schiene
-    const wort = (text, y, u) => {
+    const wort = (text, y, u, oben) => {
       if (u <= 0) return;
-      klipp(c, kasten(x0 + 40, y0 + 40, x1 - x0 - 80, y1 - y0 - 80), (q) => {
+      klipp(c, kasten(x0 + 40, oben, x1 - x0 - 80, y1 - 40 - oben), (q) => { // die zweite Zeile rutscht unter der Schiene hervor, sonst läge sie kurz auf der ersten
         q.translate((x0 + x1) / 2, y - 330 * (1 - Math.min(1, u * 1.25)) ** 2 - 26 * Math.sin(Math.PI * lin(0.8, 1, u)));
         q.rotate(0.05 * (1 - lin(0, 1, u)));
         type(q, text, 0, 0, { size: 250, align: 'center', color: '#2a1a4c' });
       });
     };
-    wort('“Guilt', y0 + 254, p.w1);
-    wort('fails.”', y0 + 462, p.w2);
+    wort('“Guilt', y0 + 254, p.w1, y0 + 40);
+    wort('fails.”', y0 + 462, p.w2, y0 + 266);
     for (let i = 0; i < LAMPEN; i++) { const a = p.lampen?.(i) ?? 1; if (a <= 0) continue; const [x, y] = lampenPlatz(i); const lauf = 0.55 + 0.45 * Math.sin(t * 7 - i * 0.8); kinolampe(c, x, y, a * mix(lauf, 1, p.blitz)); }
-    // GEMINI und die zwei Kisten mit Buchstaben
-    maschine(c, 'gemini', 214, 390, 122, { t, on: 1, name: true, glanz: 0.7 });
+    // Gemini steht auf dem Dach vor dem Schild, neben sich zwei Kisten mit Buchstaben
+    kiSchatten(c, 214, DACHKANTE + 22, 560, -0.3, 0.5, '#070a24');
+    ki(c, 'gemini', 214, DACHKANTE + 22, 560, { t, talk: p.redet, turn: 0.55, nod: 0.5 * p.redet, arms: 'hold', raise: 0.1 + 0.55 * p.zeigt, l: 0.15, r: 1 });
+    kiSchild(c, 'gemini', 214, DACHKANTE + 22, 560, 1, 34);
     for (const [i, u] of [p.w1, p.w2].entries()) {
-      const x = 96 + i * 150;
-      const y = 830 + 200 * s2(lin(0, 0.6, u));
+      const x = 372 + i * 152;
+      const y = DACHKANTE - 82;
+      if (u < 1) type(c, i ? 'F' : 'G', x + 65, y + 8 - 60 * s2(u), { size: 84, align: 'center', color: '#fbeccb', a: 1 - lin(0.1, 0.8, u) });
       form(c, kasten(x, y, 130, 100), '#8a5a3c', sh(x + 140, y, x + 20, y + 60, '#ffd090', 0.7), sh(0, y + 110, 0, y + 40, '#3a2038', 0.7));
       strich(c, [[x, y + 34], [x + 130, y + 34]], '#5c3830', 5);
-      if (u < 0.2) type(c, i ? 'F' : 'G', x + 65, y + 6, { size: 84, align: 'center', color: '#fbeccb' });
       form(c, kasten(x - 4, y - 2, 138, 14), '#a87048');
     }
   });
@@ -1249,11 +1287,12 @@ export function schuldweg(ctx, t, cam, kx, p) {
       strich(c, [[kx0 + 36, 858], [kx0 + 216, 858]], '#c9d0e4', 9);
     }
     const zug = p.zieht;
-    const handOrt = [x + mix(0.13, 0.13, zug) * h - 16 * zug * 0.5 * (1 + Math.sin(t * 7.5)), bod - mix(0.52, 0.7, zug) * h];
+    const schiebt = p.gemuese > 0.5; // am Wagen hängt die Schnur am Handgelenk, sonst hältst du sie vor dir
+    const handOrt = [x + mix(schiebt ? 0.24 : 0.195, 0.13, zug) * h - 16 * zug * 0.5 * (1 + Math.sin(t * 7.5)), bod - mix(schiebt ? 0.59 : 0.682, 0.7, zug) * h];
     strich(c, spline([handOrt, [mix(handOrt[0], wx, 0.4), mix(handOrt[1], wy + 0.3 * p.g, 0.45) + 40 * (1 - zug)], [wx - 0.05 * p.g, wy + 0.32 * p.g]], 20), '#f0e6d0', 5);
     form(c, oval(x, bod + 4, 90, 11), rgba('#0e1c44', 0.5));
     const ruck = zug * 0.5 * (1 + Math.sin(t * 7.5));
-    personS(c, x - 16 * ruck, bod, h, { t, look: LOOK.yellow, ph: p.weg / (0.6 * h), amp: p.geht, arms: zug > 0.5 ? 'pull' : p.gemuese > 0.5 ? 'desk' : 'down', lean: zug * (0.55 + 0.25 * ruck), nod: mix(-0.5, 0.5, zug), l: 0.3, r: 0.9 });
+    personS(c, x - 16 * ruck, bod, h, { t, look: LOOK.yellow, ph: p.weg / (0.6 * h), amp: p.geht, arms: zug <= 0.5 && schiebt ? 'desk' : 'pull', lean: zug * (0.55 + 0.25 * ruck), nod: mix(-0.5, 0.5, zug), l: 0.3, r: 0.9 });
     wolke(c, wx, wy, p.g, t, { boden: p.nass ?? 900 });
     c.restore();
   });
@@ -1363,7 +1402,8 @@ export function saal(ctx, t, cam, p) {
   });
 }
 const riesenfinger = () => art('D3 riesenfinger', 1500, 800, (c) => {
-  hand(c, 880, 420, 980, { look: { ...LOOK.yellow, coat: ['#232a56', '#7f93d0', '#0c1132'], skin: ['#7a5a62', '#e8b48c', '#2c1f40'] }, pose: POSE.point, side: 'left', yaw: 90, roll: -90, l: 0.9, r: 0, top: 0.5, elbow: [2400, 520] });
+  // Innenseite der Hand: Zeigefinger oben, der Daumen liegt über den eingerollten Fingern, so liest man sofort „der zeigt auf euch“
+  hand(c, 880, 470, 980, { look: { ...LOOK.yellow, coat: ['#2c3568', '#8fa2dc', '#0c1132'], skin: ['#96685e', '#f2c49a', '#3a2442'] }, pose: POSE.point, side: 'right', yaw: 0, roll: -90, l: 0.9, r: 0, top: 0.6, elbow: [2400, 540] });
 }, 0.8);
 /** Eine Maschinenscheibe ohne Namen, für die Zeile unter einem Zitat */
 export const maschinchen = (c, wer, x, y, r, t) => maschine(c, wer, x, y, r, { t, on: 1, name: false, glanz: 0.5 });

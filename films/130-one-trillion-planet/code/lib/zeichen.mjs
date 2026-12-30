@@ -1,6 +1,6 @@
 // Gemeinsame Bauteile von Film #130. Gebaut vom Hook-Agenten, benutzt von allen Stationen, nicht nachbauen.
 //
-//   zeilen(T)       Satzanfang → Zeilennummer                     maschine(…)     CLAUDE, GEMINI, GPT ASTRA als Cyan-Scheiben
+//   zeilen(T)       Satzanfang → Zeilennummer                     maschine(…)     Logo-Kopf von CLAUDE, GEMINI, GPT ASTRA      ki(…)  dieselben als Männchen
 //   topf(…)         der goldene Suppentopf = das Geld              topfRand(…)     Schrift, die in seinen Rand getrieben ist
 //   hahn(…)         Messinghahn mit Handrad                        tropfen(…)      ein einzelner Tropfen, golden oder Wasser
 //   zehnHaehne(…)   die Wand mit zehn Hähnen, ein goldener Tropfen  vorhang(…)      der Vorhang mit glühendem Spalt
@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import {
   blob, clamp, form, halo, lin, memo, mix, mixHex, orb, orbIn, osc, P, plate, prng, rgba, s2, scaled, sh, type, W, H, widthOf,
 } from '../../../../bausatz/index.mjs';
+import { aiFigure, aiLogo } from '../../../../bausatz/ai-figures.mjs';
 
 // ── Zeilen ──
 const nackt = (text) => String(text).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -47,64 +48,19 @@ const kreis = (x, y, r) => (c) => c.arc(x, y, r, 0, 2 * Math.PI);
 const oval = (x, y, rx, ry, a = 0) => (c) => c.ellipse(x, y, Math.max(0.01, rx), Math.max(0.01, ry), a, 0, 2 * Math.PI);
 
 // ── die drei Maschinen ──
+const KOPF = { claude: 'claude', gemini: 'gemini', astra: 'chatgpt' };
 const NAMEN = { claude: 'CLAUDE', gemini: 'GEMINI', astra: 'GPT ASTRA' };
 
-/** Ein Leuchtring aus Material: Grundton, helle Kante oben links, dunkle Kante unten rechts */
-function leuchtring(c, x, y, aussen, innen, on) {
-  form(c, ring(x, y, aussen, innen), stufe('#0d3a55', P.c2, on),
-    sh(x - aussen, y - aussen * 0.8, x + aussen * 0.25, y + aussen * 0.2, stufe('#1b5874', P.c0, on), 0.92),
-    sh(x + aussen, y + aussen * 0.9, x + aussen * 0.05, y + aussen * 0.1, stufe('#07263f', P.c3, on), 0.85));
-}
-
 /**
- * maschine(ctx, wer, x, y, r, { t, on, name, dreh }): eine der drei KIs. wer = 'claude' (ein dicker Ring) | 'gemini' (zwei verschränkte Ringe) | 'astra' (Kern mit einem Punkt auf der Umlaufbahn).
- * x, y = Mitte der Scheibe · r = Radius in px, gut von 40 bis 700 · on 0..1 = aus bis leuchtend (0 ist eine dunkle Scheibe, kein Loch)
+ * maschine(ctx, wer, x, y, r, { t, on, name, dreh }): der Logo-Kopf einer der drei KIs, für kleine Plätze. wer = 'claude' | 'gemini' | 'astra' (Kopf von ChatGPT).
+ * Wo Platz ist, stehen sie als ganze Figur: ki(…).
+ * x, y = Mitte · r = halbe Breite in px · on 0..1 = schläft bis wach
  * name: true schreibt den Namen darunter, false nicht, 0..1 lässt ihn hinter seiner Grundlinie hochkommen · schrift = Größe des Namens in px, sonst passend zu r, nie unter 26
  * dreh = zusätzliche Drehung der Zeichnung in rad · glanz 0..1 = Lichthof um die Scheibe
  */
 export function maschine(ctx, wer, x, y, r, { t = 0, on = 1, name = true, schrift = null, dreh = 0, glanz = 1 } = {}) {
   if (!NAMEN[wer]) throw new Error(`maschine: „${wer}“ gibt es nicht, nur ${Object.keys(NAMEN).join(', ')}`);
-  const puls = 1 + osc(t, 0.02, r % 7, 1.4);
-  halo(ctx, x, y, r * 2.15 * puls, P.c2, 0.62 * on * glanz);
-  scaled(ctx, x, y, r / 100, (c) => {
-    // Scheibe: dunkles Glas, Licht von oben links, dünner heller Rand
-    form(c, kreis(0, 0, 100), stufe('#0b2440', P.c4, on),
-      orbIn(0, 0, 104, '#061a30', 0.85),
-      sh(-104, -70, -20, -10, stufe('#17486a', P.c3, on), 0.75));
-    form(c, ring(0, 0, 100, 95.5), stufe('#1d5876', P.c1, on), sh(80, 80, -20, -20, stufe('#0b2440', P.c3, on), 0.9));
-    if (wer === 'claude') {
-      orb(0, 0, 60, P.c2, 0.35 * on)(c);
-      leuchtring(c, 0, 0, 74 * (0.985 + 0.015 * puls), 43, on);
-    } else if (wer === 'gemini') {
-      c.save();
-      c.rotate(dreh + 0.12 * Math.sin(t * 0.5));
-      const [d, aussen, innen] = [25, 49, 34.5];
-      leuchtring(c, d, 0, aussen, innen, on);
-      form(c, ring(-d, 0, aussen + 3, innen - 3), stufe('#0b2440', '#0a4058', on)); // Schattenfuge, damit man drüber und drunter liest
-      leuchtring(c, -d, 0, aussen, innen, on);
-      c.beginPath(); // unten liegt der rechte Ring wieder oben: so sind sie verschränkt
-      c.rect(-16, 6, 34, 60);
-      c.clip();
-      form(c, ring(d, 0, aussen + 3, innen - 3), stufe('#0b2440', '#0a4058', on));
-      leuchtring(c, d, 0, aussen, innen, on);
-      c.restore();
-    } else {
-      form(c, kreis(0, 0, 25), stufe('#12425e', P.c1, on), sh(-26, -22, 8, 6, stufe('#1d5876', P.c0, on), 0.95), sh(26, 24, 2, 0, stufe('#0b2440', P.c3, on), 0.8));
-      const neigung = dreh - 0.42;
-      const winkel = t * 0.9 + 0.6;
-      const [a, b] = [79, 41];
-      c.strokeStyle = stufe('#1d5876', P.c1, on);
-      c.lineWidth = Math.max(3.2, 90 / r);
-      c.beginPath();
-      c.ellipse(0, 0, a, b, neigung, 0, 2 * Math.PI);
-      c.stroke();
-      const [px, py] = [a * Math.cos(winkel), b * Math.sin(winkel)];
-      const [mx, my] = [px * Math.cos(neigung) - py * Math.sin(neigung), px * Math.sin(neigung) + py * Math.cos(neigung)];
-      form(c, kreis(mx, my, 15.5), stufe('#0b2440', '#0a4058', on));
-      halo(c, mx, my, 34, P.c1, 0.8 * on);
-      form(c, kreis(mx, my, 12), stufe('#2a6d8a', P.c0, on), sh(mx + 12, my + 12, mx - 2, my - 2, stufe('#12425e', P.c2, on), 0.8));
-    }
-  });
+  aiLogo(ctx, x, y, r * 1.72, { who: KOPF[wer], on, rot: dreh + 0.03 * Math.sin(t * 1.3 + r), turn: 0.16 * Math.sin(t * 0.7 + r), glow: 0.75 * glanz });
   const share = name === true ? 1 : Number(name) || 0;
   if (share <= 0) return;
   const size = schrift ?? clamp(r * 0.2, 26, 58);
@@ -116,6 +72,22 @@ export function maschine(ctx, wer, x, y, r, { t = 0, on = 1, name = true, schrif
     ctx.clip();
   }
   type(ctx, NAMEN[wer], x, base + (1 - share) * size * 1.2, { size, font: 'sans', weight: 700, sp: size * 0.2, align: 'center', color: stufe('#5f93a8', P.c0, on) });
+  ctx.restore();
+}
+
+/**
+ * ki(ctx, wer, x, y, h, { name, schrift, … }): eine der drei als Männchen, Füße bei x, y, h = Höhe samt Kopf. Alle Haltungen von aiFigure (talk, turn, tilt, sit, arms, raise, flip, on …).
+ * name: true schreibt den Namen unter die Füße, 0..1 lässt ihn erscheinen
+ */
+export function ki(ctx, wer, x, y, h, { name = false, schrift = null, ...haltung } = {}) {
+  if (!NAMEN[wer]) throw new Error(`ki: „${wer}“ gibt es nicht, nur ${Object.keys(NAMEN).join(', ')}`);
+  aiFigure(ctx, x, y, h, { who: KOPF[wer], ...haltung });
+  const share = Number(name);
+  if (share <= 0) return;
+  const size = schrift ?? clamp(h * 0.075, 26, 48);
+  ctx.save();
+  ctx.globalAlpha *= share;
+  type(ctx, NAMEN[wer], x, y + size * 1.7, { size, font: 'sans', weight: 700, sp: size * 0.2, align: 'center', color: P.cream ?? '#f7ecd2' });
   ctx.restore();
 }
 

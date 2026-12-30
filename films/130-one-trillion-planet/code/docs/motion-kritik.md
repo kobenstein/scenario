@@ -357,3 +357,182 @@ Direkt in `scenes/s5b.mjs`, `scenes/s6.mjs`, `lib/s5b_teile.mjs`, `lib/s6_teile.
 | 6.32, 6.33 | Der Finger am trockenen Rand, ein alter Sommer treibt weg | trifft |
 | 6.34, 6.35 | Der Hahn ist zu, sie sieht dich an | trifft genau |
 | 6.36 | Sie zieht den Mantel aus und hält ihn dir hin, MY VERDICT ist leer | trifft genau, erst nach dem Umbau |
+
+## Station B, Runde 1
+
+Geprüft: 3:10 bis 5:22, Zeilen 1.39 bis 1.80 samt den Nähten zu A und C (1.73 ist der echte Clip, nicht bewertet). Grundlage: Vorschau vom 30.12., Bogen alle 0,5 s, alle Übergänge Bild für Bild, Standbilder, ohne Ton.
+Benotet ist zuerst der Stand vor meinen Ausbesserungen, daneben der Stand danach. Beide Noten sind von mir, die zweite benotet also eigene Arbeit.
+
+Werkzeuge vorher: `pruefen.mjs` 1 KANTE (Ende 1.46 → 1.47) · `pruefen.py` 4 Sprünge (3 zu sehen: Arm des Käufers, Vertrag, Torstab), Bewegung 0,91, p90 3,98, Stillstand 8,0 %, Helligkeit 89.
+Werkzeuge nachher: `pruefen.mjs` in drei Stücken (am ganzen Stück bricht es wegen Speichermangel ab): keine KANTE, kein LEER, keine SCHRIFT, nur die fehlenden Bilder von Clip C3 · `pruefen.py`: keine Sprünge, 1 geplanter harter Schnitt (4:22), Bewegung 0,89 (ohne Clip rund 1,0), p90 3,97 (ohne Clip rund 4,5), Stillstand 7,7 % (ohne Clip rund 1,6 %), Helligkeit 90 (ohne Clip 95, etwas über dem Ziel wegen des warmen Lichts).
+
+| | vorher | nachher |
+|---|---|---|
+| Bild zeigt den Satz | 7,5 | 8,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 6,5 | 8,5 |
+| Eigene Motive | 8,5 | 8,5 |
+| Bewegung und Kamera | 7,5 | 8 |
+| Übergänge | 7,5 | 8 |
+| Abwechslung | 7 | 8 |
+| **Gesamt** | **6,5** | **8** |
+
+**Die Gesamtnote nach der Ausbesserung ist 8, die Station ist sendefähig. Es braucht keine weitere Baurunde.**
+
+### Motiv-Abgleich
+Kein Treffer. Verwandt, aber anderes Bild und andere Aussage: #129 zeigt eine Badewanne im Schnitt mit zu großem Abfluss (hier läuft gleich viel zu wie ab, und die Wanne ist das Leitbild), #117 einen Handrücken als Hügelland (hier eine aufrechte Hand mit vier Zeichen aus Tinte).
+
+### Die fünf schwächsten Szenen (Stand vorher, alle fünf behoben)
+**1. 1.39, 1.40 Erster Blick auf die Wanne · 3:11 bis 3:14**
+Was stört: zu nah und angeschnitten, der Maßstab kommt nicht an, beim Aufstieg liegen zwei Bilder übereinander.
+Jetzt: CLAUDE bleibt am selben Fleck stehen, das Ufer unter ihm wird der hintere Wannenrand, die Kamera fährt zurück, bis bei 3:13 die ganze Wanne frei steht. Darunter ein Dorf mit Kirchturm und warmem Licht, ein Vogelschwarm. Die Schrift folgt der Wölbung der Wanne.
+Code: `scenes/s1b.mjs` `wanneCam`, `lib/wanne.mjs` `wanne`, `aufWanne`.
+
+**2. 1.55, 1.56 Zitat an der Ziegelwand · 4:00 bis 4:09**
+Was stört: blass, am linken Rand angeschnitten, niemand malt.
+Jetzt: dunklere Wand, helle Schrift mit Rand, GPT ASTRA steht auf einer Hängebühne, spricht den ersten Satz und malt den zweiten mit der langen Stange. Der Pinsel fährt ohne Sprung von Zeile zu Zeile.
+Code: `lib/s1b_teile.mjs` `ziegel`, `brandmauer`.
+
+**3. 1.47 bis 1.50 Gold, Terrassen, Garage, Straße · 3:29 bis 3:47**
+Was stört: fast alles blau in blau, kein zweites Licht.
+Jetzt: Das Gold leuchtet selbst, über den Terrassen steht die Abendsonne, in Garage und Keller brennt eine Lampe, auf der Straße stehen Lichtkegel.
+Code: `lib/s1b_teile.mjs` `ABEND`, `LAMPE`, `FRUEH`, `nachtplatte`.
+
+**4. 1.58 bis 1.60 Hände am Rad und Pausenraum · 4:11 bis 4:19**
+Was stört: graue Hände, danach eine frontale Reihe gleicher Leute.
+Jetzt: Hände in Hautfarbe. Zwei reden, zwei sitzen mit der Thermoskanne auf der Bank, einer kommt herein, du stehst davor.
+Code: `haendeAmRad`, `pausenraum`.
+
+**5. 1.46 → 1.47 Das Rad kippt · 3:28**
+Was stört: KANTE und kurz zwei Räder.
+Jetzt: Das neue Rad liegt auf dem alten, bis das alte Bild weg ist, dann erst richtet es sich auf.
+Code: `radkippt`.
+
+### Muss
+Nichts offen.
+
+Behoben, außer den fünf Szenen oben:
+- Alle Scheiben sind Figuren. 1.39 und 1.40 CLAUDE am Wasser und auf dem Rand, 1.45 CLAUDE vor den Fliesen (das Wasser steigt an ihm hoch), 1.52 alle drei vor ihren Schirmen, sie reichen die Pläne weiter, 1.54 und 1.57 ASTRA am Werk und am Tor, 1.62 bis 1.64 CLAUDE hinter dem Tisch mit der Lampe. Wer zitiert wird, redet, die anderen sehen hin.
+- 1.61: Der Käufer stellt den Koffer ab, bevor er das Schild hängt, sein Arm springt nicht mehr.
+- 1.63, 1.64: Vertrag und Torstäbe wachsen, statt aufzuspringen.
+
+### Kann
+- 1.46 → 1.47: Etwa sechs Bilder lang überblendet der Rest der Leitung. Fällt im Lauf kaum auf. Sauberer wäre, Rohr und Figur nach unten wegzufahren. `radkippt`.
+- 1.57: Rinne, Topf, Werk, Tor und Figur sind viel für 1,2 s. Wenn es beim Hören zu voll wirkt, die Rauchwolke weglassen. `rinnenbild`.
+- 1.52: Das linke Blatt ist am Ende am Rand angeschnitten, ohne Folgen für den Sinn.
+- `docs/MOTION.md`, Zeilen 1.38 → 1.39 und 1.39 → 1.40 beschreiben noch die Scheibe: jetzt steht CLAUDE als Figur bei (960, 706), 330 px hoch, und das Ufer wird der hintere Wannenrand.
+- In 1080p braucht die Wanne unter voller Last rund 260 ms je Bild, knapp über dem Ziel von 250.
+
+### Bleibt so
+Die Fahrt in den Hahn (1.41), das Zitat an den Fliesen mit steigendem Wasser (1.45), der Schwenk durch das Loch im Plan (1.52 → 1.53), SOLD am Tor (1.61), die drei Felder am Boden (1.62 bis 1.64), Tropfen mit Kuh und Betonmischer (1.65), der Schnitt durch die Wanne (1.69, 1.70), die Hand mit den vier Zeichen (1.74 bis 1.79) und beide Nähte: zu A steht CLAUDE ohne Ruck am See, zu C lösen sich die Zeichen als Karten.
+
+## Station D, Runde 1
+
+Geprüft: 7:56 bis 11:10, Zeilen 3.01 bis 3.38 und 4.01 bis 4.23, dazu die Naht 4.23 → 4.24. 3.22 und 3.38 sind echte Clips und hier nur Platzhalter, nicht bewertet. Vorher habe ich die Scheiben der drei KIs durch die Figuren mit Logo-Kopf ersetzt, auch in Station E (4.24, 4.25, 4.43, 5.19, 5.20). Grundlage: Vorschau in halber Größe ohne Ton, Bögen, Streifen der Übergänge, Standbilder.
+Werkzeuge, Stand vor der Ausbesserung, mit Figuren: `pruefen.mjs` in Stücken: vier Kanten (Anfang und Ende von 3.03 → 3.08 und von 3.28 → 3.29), Schrift lesbar, nichts zu kurz · `pruefen.py` 23 Sprünge, davon zwei echt (8:12,4 die Lampe fällt ruckartig, 10:56 die Leute am Tor tauschen die Reihenfolge), 0 Blitze, 1 harter Schnitt (Werbepause 3, gewollt), Bewegung Median 0,84 und p90 4,53, Stillstand 11,3 % (fast nur die zwei Platzhalter), Helligkeit 98.
+
+Die Noten standen fest, bevor etwas geändert wurde (die Figuren waren da schon drin). Die zweite Spalte vergibt derselbe Kritiker nach seiner eigenen Ausbesserung, sie ist also nicht unabhängig.
+
+| | Note | nach der Ausbesserung |
+|---|---|---|
+| Bild zeigt den Satz | 8 | 8,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 7,5 | 8 |
+| Eigene Motive | 8,5 | 8,5 |
+| Bewegung und Kamera | 7,5 | 8 |
+| Übergänge | 7,5 | 8 |
+| Abwechslung | 8,5 | 8,5 |
+| **Gesamt** | **7** | **8** |
+
+**Nach der Ausbesserung ist die Gesamtnote mindestens 8, kein Muss-Punkt offen.** Es trägt: das Treppenhaus als Atmosphäre, der Fingerabdruck, die Rechnung unter der Tür, die Nischen, die zu Briefkästen werden, der Blick aus dem Handschuhfach. Unter der 8 hielten die Station Hände in der Nahansicht und Übergänge, in denen dieselbe Figur zweimal im Bild stand.
+
+### Motiv-Abgleich
+Kein Treffer. Nahe dran: #126 plant in 2.38 ein Kinovordach mit Steckbuchstaben, hier steht es in 3.29/3.30. #126 ist noch nicht gebaut und sollte ausweichen. In `MOTIVE.md` stehen bei #130 noch „drei Cyan-Scheiben“.
+
+### Die fünf schwächsten Szenen
+**1. 3.37 Der Zeigefinger · 9:51**
+Was stört: Der riesige Finger ist ein Schlauch ohne Gelenke, man liest ihn nicht als Hand.
+Stattdessen: eine richtige zeigende Hand mit Daumen und eingerollten Fingern, hell gegen den dunklen Raum. **Umgesetzt.**
+Code: `lib/s3_teile.mjs`, `riesenfinger`
+
+**2. 4.07, 4.08 Die Schere · 10:18**
+Was stört: Der Arm kommt aus dem Nichts, die Hand hält die Schere nicht. Ein grauer Balken Kleingedrucktes läuft quer durchs Gras auf dem Brief.
+Stattdessen: Die Hand kommt von unten, fasst die Schere am Gelenk, dreht mit und nimmt sie nach rechts aus dem Bild. Das Kleingedruckte läuft auf die Bodenlinie der Halme. **Umgesetzt.**
+Code: `lib/brief.mjs`; `scenes/s4a.mjs`
+
+**3. 3.03 → 3.08 Aus dem Zimmer auf die Leiter · 8:12**
+Was stört: Die drei KIs stehen im Übergang doppelt im Bild, die Lampe springt beim Loslassen, und die Skeptikerfigur steigt die Leiter mit hängenden Armen hinauf.
+Stattdessen: Die drei kommen erst nach dem Übergang von links nach, die Lampe fällt aus der Hand, beide Arme greifen abwechselnd die Leiter. **Umgesetzt.**
+Code: `scenes/s3.mjs`, `mitgehen`, `dachP`; `lib/s3_teile.mjs`, `kletterarme`, `dach`
+
+**4. 4.23 → 4.24 Der Preisblock · 11:06**
+Was stört: Der Block bleibt mitten am Hang stehen, und beim Wechsel zum Heft sind die drei KIs doppelt da.
+Stattdessen: Sie schieben ihn über den Grat und verschwinden dahinter, erst dann kommt das Heft. **Umgesetzt.**
+Code: `lib/s4a_teile.mjs`, `GRAT`, `ueberGrat`, `steilOrt`; `scenes/s4a.mjs`, `wegeP`
+
+**5. 3.01, 3.02 Das Kostüm · 8:00**
+Was stört: PLAYED BY US allein sagt ohne Ton nicht, wer gespielt wird.
+Stattdessen: THE SKEPTIC, darunter PLAYED BY US. **Umgesetzt.**
+Code: `lib/s3_teile.mjs`
+
+### Muss
+Keiner offen. Behoben wurden außer den fünf Szenen oben:
+- 3.18, 3.19: „Du“ schwebte neben dem Abdruck in der Luft, jetzt stehst du mit Schatten auf der Erde.
+- 3.21: SUN und VOLCANOES lagen auf dem Wort MEASURED, jetzt stehen sie unter ihrem Blatt.
+- 3.27: Das Mikrofon verdeckte das R von RENT. 3.27 → 3.28: Das Glas war im Übergang zweimal da.
+- 3.28 → 3.29: Die Münzen sprangen am Anfang des Übergangs.
+- 3.30: „fails.“ stand doppelt über „Guilt“.
+- 3.31 bis 3.33: Die Schnur der Wolke begann neben der Hand.
+- 4.15 bis 4.17: Der ausgestreckte Arm der Skeptikerfigur war schwarz, jetzt pflaume.
+- 4.19: Die Leute am Tor tauschten in einem einzigen Bild die Reihenfolge.
+
+### Kann
+- 3.03 → 3.08: An beiden Enden bleibt ein kleiner Versatz an der Skeptikerfigur (Anfang 13 Felder bis 14 von 255, Ende 12 Felder bis 22). `pruefen.mjs` meldet ihn weiter als Kante, im laufenden Bild ist er kaum zu sehen.
+- Mehrere Figuren haben einen ovalen Fleck unter den Füßen statt eines gerichteten Schattens (3.02, 3.26, 3.31 bis 3.33, 3.36, 3.37, 4.21).
+- 3.11 bis 3.17: viel leerer Boden, das Schild WARMER steht knapp am linken Rand.
+- 3.12 und 4.21: deutlich mehr Korn als in den Nachbarbildern.
+- 3.20: „Du“ verdeckst kurz CLIMATE in der Zeile unter dem Namen.
+- 3.29: Das Kinoschild ist rund zwei Sekunden leer, bevor „Guilt“ einrastet.
+- 3.35: Die Arme, die den Zettel zurückziehen, wirken wie Stummel.
+- 4.15 bis 4.17: Die Haltung im Profil bleibt etwas steif, geändert ist nur die Farbe des Arms.
+- `shots.md` und `MOTION.md` beschreiben noch Scheiben statt Figuren, das alte Schild und die alten Übergänge 3.03 → 3.08 und 4.23 → 4.24.
+
+### Bleibt so
+Fest mit einer, die nicht zieht · ein gemeinsamer Schatten der drei · Treppenhaus als Atmosphäre · Fingerabdruck und Daumen · Rechnung unter der Tür · Wolke an der Schnur · hundert Menschen von oben und der Topf · Nischen, die Briefkästen werden · Handschuhfach und der Blick daraus · zwei Hänge mit 60 Häusern · Tor, das nie zu war · zwei Wege.
+
+### Selbst ausgebessert
+Direkt in `scenes/s3.mjs`, `scenes/s4a.mjs`, `lib/s3_teile.mjs`, `lib/s4a_teile.mjs`, `lib/brief.mjs`, für die Figuren auch in `scenes/s4b.mjs`, `scenes/s5a.mjs`, `lib/s4b_teile.mjs`, `lib/s5a_teile.mjs`. Diff: `/tmp/f130-kritik-D/station-d-runde1.diff`. Name und Lage von `nahtCD` sind unverändert.
+Die ganze Station und die geänderten Stellen aus Station E sind danach in Stücken neu gerendert und angesehen, einzelne Stellen später noch einmal. Die beiden echten Sprünge sind weg. `pruefen.mjs` meldet noch die Kante oben unter „Kann“ und bei 9:22,7 das Lauflicht am Kinoschild (2 Felder bis 8 von 255), dazu fehlende Bilder der echten Clips C4, C5 und C6, weil dort Platzhalter liegen.
+Zahlen gegen `skript/faktencheck-v10.md`: 3.34/3.35 (37 und 4 von 100) und 4.13/4.14 (erst 2 von 60 und 1 von 60 Lichtern, dann 51 und 53, nach fünf Jahren noch 48) stimmen.
+
+### Satz für Satz
+| Zeile | was das Bild ohne Ton sagt | Urteil |
+|---|---|---|
+| 3.01 | Alle feiern, eine steht mit verschränkten Armen abseits | trifft genau |
+| 3.02 | Du schlüpfst in den Mantel, THE SKEPTIC, PLAYED BY US | trifft genau, erst mit dem neuen Schild |
+| 3.03, 3.04 | Eine Lampe im Gesicht, drei KIs nicken im Takt | trifft genau |
+| 3.05 bis 3.07 | Ein gemeinsamer Schatten, ein gemeinsames Buch | trifft genau |
+| 3.08 | Sie dreht den dreien den Rücken zu und steigt ins Freie | trifft, erst nach dem Umbau sauber |
+| 3.09 | Links die Sonne, rechts dein Rauch, sie dazwischen | trifft genau |
+| 3.10 | Eine Lampe über dem Haus wärmt jeden Stock | trifft genau |
+| 3.11, 3.12 | Du gehst hinauf, ein Ballon steigt, dann ein Satellit | trifft |
+| 3.13, 3.14 | Oben Reif, unten welkt die Pflanze | trifft genau |
+| 3.15 bis 3.17 | Lampe aus, das Muster bleibt, eine Glasdecke staut die Wärme | trifft |
+| 3.18, 3.19 | Die Spuren werden ein Fingerabdruck, dein Daumen passt | trifft genau |
+| 3.20, 3.21 | Regale voller Messrollen, zwei fremde Abdrücke passen nicht | trifft |
+| 3.23 | Dein Daumen ist rußig | trifft genau |
+| 3.24, 3.25 | Eine endlose Rechnung schiebt sich zum fast leeren Mietglas | trifft genau |
+| 3.26, 3.27 | Der Zeigefinger am Pult versinkt, Astra gibt das Wort weiter | trifft |
+| 3.28 | Das Zitat auf der Mietquittung im Glas | trifft genau |
+| 3.29, 3.30 | Gemini steckt zwei Wörter ans Kinoschild | trifft genau |
+| 3.31 bis 3.33 | Eine Regenwolke an der Schnur, im Laden, am Flughafen, sie rührt sich nicht | trifft |
+| 3.34, 3.35 | Viele Hände gehen hoch, im Topf liegt fast nichts | trifft genau |
+| 3.36, 3.37 | Zwei Stühle im Gespräch, ein riesiger Finger, der Stuhl dreht sich weg | trifft, 3.37 erst nach dem Umbau |
+| 4.01 | Unzählige leere Nischen, ein einziger Heiliger | trifft genau |
+| 4.02 | Aus Nischen werden Briefkästen, die Post kommt von allein | trifft |
+| 4.03 bis 4.06 | Ein gewöhnlicher Brief, auf dem Gras wächst, etwas teurer | trifft genau |
+| 4.07, 4.08 | NO THANKS zum Abtrennen, die Schere wird weggelegt | trifft, erst nach dem Umbau |
+| 4.09 bis 4.11 | Handschuhfach zu, Licht wandert, draußen ist Frühling | trifft genau |
+| 4.12 bis 4.14 | Zwei Hänge, erst drei Lichter, dann fast alle, auch nach fünf Wintern | trifft genau |
+| 4.15 bis 4.17 | Sie prüft den Brief am Kühlschranklicht, darin schläfst du | trifft genau |
+| 4.18 bis 4.20 | Das Schloss hängt lose, wer will, geht durch | trifft genau |
+| 4.21, 4.22 | Die Rechnung wird eine Stufe, du stolperst darüber | trifft genau |
+| 4.23 | Die drei schieben PRICE vom bequemen Weg über den steilen Grat | trifft genau, erst nach dem Umbau |
