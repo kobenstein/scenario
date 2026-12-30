@@ -12,10 +12,12 @@ A und B stimmen nach dem Faktenstand von heute. C stützt sich auf Coxons Satz b
 
 ## Neuer Titel nach dem Start (30.12.2026, Klickrate 4,2 %)
 
+**Jakob wählte per Karte „He Gave Up $1M to Warn You About AI“, seit 13:36 Wien auf YouTube.** Empfohlen war der erste in der Tabelle.
+
 | Titel | Zeichen | Dafür | Dagegen |
 |---|---|---|---|
-| **The AI Warning That Cost Him $1 Million** | 39 | „AI warning“ wörtlich, Preis der Warnung, eingelöst bei 0:23 und noch einmal bei 17:53 | „Him“ bleibt offen |
-| He Gave Up $1M to Warn You About AI | 35 | Mensch, Opfer und „You“ in einem Satz, nahe am großen Vorbild | Suchbegriff nicht wörtlich, „to Warn You“ wie im alten Titel |
+| The AI Warning That Cost Him $1 Million | 39 | „AI warning“ wörtlich, Preis der Warnung, eingelöst bei 0:23 und noch einmal bei 17:53 | „Him“ bleibt offen |
+| **He Gave Up $1M to Warn You About AI** | 35 | Mensch, Opfer und „You“ in einem Satz, nahe am großen Vorbild | Suchbegriff nicht wörtlich, „to Warn You“ wie im alten Titel |
 | The AI Warning From Inside the Labs | 35 | „AI warning“ wörtlich, Jakob am 30.12. schon genannt | kein Ereignis, kein Bild im Kopf |
 
 Beleg für die Million: Jacob Coxon ließ bei Anthropic Anteile zurück, nach eigener Aussage siebenstellig, also mindestens eine Million (TIME und Axios, `skript/faktencheck.md` zu Skriptzeile 5). Seine OpenAI-Anteile behielt er, das steht in der Beschreibung. Darum nie „alles aufgegeben“ schreiben.

@@ -1,4 +1,4 @@
-# #123 · AI Insiders Are Quitting to Warn You
+# #123 · He Gave Up $1M to Warn You About AI
 
 - Video: https://youtu.be/D3zu9Y29Qcw
 - Veröffentlicht: Sa 26.12.2026, 17:00 Wien
@@ -6,7 +6,9 @@
 
 ## Titel
 
-AI Insiders Are Quitting to Warn You
+He Gave Up $1M to Warn You About AI
+
+Bis 30.12.2026, 13:36 Wien: AI Insiders Are Quitting to Warn You
 
 ## Beschreibung
 
@@ -112,3 +114,8 @@ ai insiders, ai insiders quitting, ai researchers, ai risk, ai safety, ai warnin
 - Wer klickt, bleibt überdurchschnittlich lange, und die drei Bilder unterscheiden sich kaum. Die schwache Stelle ist also der Titel
 - §8.10: Unter 6 % wird der Titel getauscht, und seit dem Testende bricht das nichts mehr ab. Dazu kommt §16.9: „AI Insiders“ steht auch bei #111, zwei Tage später erschienen
 - Zum Vergleich nach 24 Stunden: #113 5,4 % bei 45.977 Impressionen, #89 4,8 % bei 19.013
+
+## Titelwechsel, 30.12.2026 (13:36 Wien)
+- „AI Insiders Are Quitting to Warn You“ heißt jetzt **„He Gave Up $1M to Warn You About AI“**, von Jakob per Karte gewählt. Vergleich der drei Vorschläge in `titel.md`
+- Geändert mit `tools/titel_aendern.py`, sechsmal nachgelesen. Beschreibung, Tags, Kategorie und Thumbnail A sind unverändert
+- Vergleichswert für später: 4,2 % Klickrate bei 30.771 Impressionen, gelesen um 13:22. Was danach dazukommt, gehört zum neuen Titel
