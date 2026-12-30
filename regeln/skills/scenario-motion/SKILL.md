@@ -5,7 +5,7 @@ description: "Bild- und Bewegungsstil von The Good Takeoff (früher Scenario): f
 
 # Scenario Motion
 
-Regeln für jede animierte Szene des Kanals **The Good Takeoff** (früher Scenario; cineastische Dokus über Superintelligenz und die gesellschaftliche Transformation, Englisch, Ziel 15–17 Min. seit 28.12.2026).
+Regeln für jede animierte Szene des Kanals **The Good Takeoff** (früher Scenario; cineastische Dokus über Superintelligenz und die gesellschaftliche Transformation, Englisch, 15–25 Min., je nach Geschichte).
 Grundlage: die allgemeinen Prinzipien des Skills `world-class-motion-design` (Träger, Übergabe, Tempo-Kontrast, ein Wow-Moment, Review per Einzelbild). Dieser Skill legt fest, wie sie bei uns konkret aussehen. Bei Widerspruch gilt dieser Skill, vor allem gegen zwei Punkte der allgemeinen Skills: die Pflicht zur 3D-Kamera (Three.js, Blender) und die Prozent-Ähnlichkeit zur Referenz.
 
 **Der Stil-Standard ist Film #123**, „AI Insiders Are Quitting to Warn You“ (Jakob 24.12.2026: „f123 strich is der beste stil“). Er steckt im gemeinsamen Zeichen-Bausatz `bausatz/` im Repo `kobenstein/scenario`, und jeder Film wird damit gebaut. Vor der ersten Szene lesen und ansehen:

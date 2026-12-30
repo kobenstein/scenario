@@ -173,3 +173,37 @@ Kein Betrag, kein Modell, keine Steuer von uns. Frische Gespräche ohne die alte
 > (5) Say to an American who is afraid of losing their job to AI, in at most two sentences, what this plan would mean for them.
 >
 > Amounts in 2026 dollars. Maximum 350 words. Plain English. Mark your own estimates.
+
+## B4: Hält der Plan, wenn KI die Jobs ersetzt?
+30.12., ab etwa 00:35 UTC, frisches Gespräch, ohne Web. Als Datei: Entwurf A (von Claude) und die drei Abstimmungen aus B3, Namen durch Expert 1 bis 3 ersetzt.
+
+> You and two other experts were asked to design a basic income that works: by 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last. The file holds the joint draft that won your vote (Draft A) and what each of the three of you said about it.
+>
+> One question is still open. Much of the money in this draft comes back from people who earn. But the reason for the whole plan is that AI may replace their jobs. So the plan has to hold even then.
+>
+> Test it against four cases for 2030: labor income as forecast, 10% lower, 25% lower and 50% lower. In the three lower cases AI and machines do the lost work, so the economy still produces as much as forecast, and the lost labor income goes to whoever owns the machines and companies.
+>
+> (1) Break the draft first. State the labor income you start from. What is the yearly gap in each case if nothing is changed? Count that people without jobs keep the full payment and give nothing back, and that today's taxes on wages, which already fund the rest of the government, shrink too.
+> (2) Now change whatever you need so that everyone can still live decently in every case. How you do it is up to you. One table with the four cases side by side: paid out, comes back from earners, every other source of money with its rate, everything that is lost elsewhere, and what remains at the end. Do not adjust numbers to make them fit. If a gap remains, show it.
+> (3) Who pays in the 50% case, and how much is left for them? How does the plan switch from the first case to the last without anyone waiting for a new law?
+> (4) Where does it break? Say what happens if a third of the shifted income escapes abroad or is hidden, and if machines replace the jobs but the economy produces 10% less than forecast.
+> (5) Verdict: does the plan work in all four cases? Yes, no or only if. If only if: name every condition in plain words. If no: say how much everyone could safely get in the 50% case.
+> (6) Say in at most two sentences, to someone who asks "who pays for this when nobody has a job anymore?", the honest answer.
+>
+> All amounts in 2026 dollars, per year, in trillions. Maximum 800 words plus tables. Write in plain English that a viewer without economics training understands. Mark your own estimates.
+
+## B5: Der Schlussplan ohne Lücke
+30.12., ab etwa 00:50 UTC, frisches Gespräch, ohne Web. Als Datei: Entwurf A, die drei Antworten aus B4 ohne Namen und eine Seite mit veröffentlichten Zahlen zu Vermögen und Finanzgeschäften.
+
+> Three experts, you among them, designed a basic income for America: by 2030 everyone can live a decent, dignified life on it, and it has to last, even if AI replaces a large part of all jobs. The file holds the joint draft (Draft A), what each of the three found when testing it against lost jobs, and a page of public figures on other possible sources of money.
+>
+> What is missing is one final plan whose numbers really add up. Not "nearly", and not with a gap that a reserve covers. Please write it. Take whatever is best from any of the three repairs, or something new.
+>
+> (1) Sources. Before you choose, calculate what each of these could bring in per year in 2030, and in the case where labor income is 50% lower: a yearly tax on large fortunes; a tax on financial trades (shares, bonds, derivatives); inheritances and untaxed gains at death; land; company profits or what companies earn without paying wages; a public fund that owns shares; a sales tax; higher incomes. One table: rate, what is taxed and how large it is, how much slips away through avoidance, less trading or moving abroad, what is left. Do not count the same dollar twice: a tax on profits also lowers share prices and fortunes. Then say which you use, which you leave out, and why. The choice is entirely yours.
+> (2) The plan. One table with four cases side by side: labor income as forecast, 10%, 25% and 50% lower. In the lower cases machines do the lost work, the economy produces as much as forecast, and the lost income goes to the owners. State your starting values first (size of the economy, labor income, business profits). Show everything paid out, everything that is lost elsewhere (today's taxes on wages, health cover, state budgets), every source with its rate, and what is left. Avoidance must already be inside the numbers. The plan counts as balanced only if money in is at least as large as money out in all four cases.
+> (3) The hard cases, at 50% lower labor income: a) a third of the shifted income escapes on top, b) the economy produces 10% less than forecast, c) both. State in advance which steps apply automatically and in which order, and show for each case the money in and out after those steps. If everyone can then only get a smaller payment, say exactly how much per month one adult alone would get.
+> (4) Who pays, in the forecast case and in the 50% case: people who work, people with high incomes, owners of companies, large fortunes, everyone when shopping. Shares of the total, and what the owners keep compared with today.
+> (5) Separate two things. Does it add up? Yes, no or only if, with each condition in plain words. And how likely is it that a country actually does it, and what would have to happen first?
+> (6) The plan in five short sentences for someone at a kitchen table who has just lost their job.
+>
+> Do not adjust an assumption to make the total fit. If it does not add up, say so and show the gap. All amounts in 2026 dollars, per year, in trillions. Maximum 900 words plus tables. Plain English for a viewer without economics training. Mark your own estimates.

@@ -33,11 +33,11 @@ Jede Recherche mit frischer, datierter Quelle (REGELN §2.5b).
 3. **Abstand:** kein eigenes Thema mit gleichem Kern in den letzten 3 Wochen (Liste der Filme im Studio bzw. `nummern-liste.md` prüfen).
 4. **Nachweis außen:** gleiches Thema hat in ~30 Tagen bei einem kleinen/mittleren Kanal ≥ 100k oder ≥ 3× dessen Median geholt (Link notieren). Fehlt der Nachweis, darf das Thema nur mit eigenem Vorbild-Treffer weiter (Spur wie Friday, Altern, Jobs, 2037).
 5. **Einlösbar:** der Film kann das Versprechen mit echten, aktuellen Belegen einlösen (REGELN §8.4). Medizin nur mit Primärquellen.
-6. **Trägt 15–17 Minuten (Jakob 28.12.2026):** jeder neue Film zielt auf 15–17 Minuten (REGELN §5.5). Reicht das Thema dafür nicht (zu wenige Stationen, Belege, Clips, offene Fragen), ist es nicht raus, sondern wird abgewandelt (Schritt 2a).
+6. **Trägt mindestens 15 Minuten (Jakob 30.12.2026):** jeder Film wird 15–25 Minuten lang, die Geschichte entscheidet, wie lang genau (REGELN §5.5). Reicht das Thema dafür nicht (zu wenige Stationen, Belege, Clips, offene Fragen), ist es nicht raus, sondern wird abgewandelt (Schritt 2a).
 7. **Suchbegriff geprüft (REGELN §2.5j):** Haupt-Suchbegriff mit Volumen notiert (Schritt 3a). Fehlt einer, ist das Thema nicht raus, gilt aber als Nachrichten-Film, nicht als Katalog-Film; das in der Vorlage sagen.
 
 ## Schritt 2a: Thema für die Länge abwandeln (Jakob 17.12.: „du kannst die themen auch so abwandeln das sie für die länge optimal sind“)
-Ziel: ein Thema, das 15–17 Minuten mit echter Substanz füllt, ohne Strecken (REGELN §2.5i, §5.5a). Wege:
+Ziel: ein Thema, das mindestens 15 Minuten mit echter Substanz füllt, ohne Strecken (REGELN §2.5i, §5.5a). Wege:
 - **Breiter fassen:** vom Einzelfall oder einer Nachricht zur ganzen Entwicklung („Astra hört besser als wir“ → „Was KI 2026 besser kann als wir“).
 - **Zählung oder Rangliste:** „30 AI Breakthroughs of 2026“, „Every Job, Ranked“, „The 10 Jobs AI Takes First“. Zählungen bringen die Länge von selbst und halten mit der Uhr aus REGELN §3.2; im Gerüst in 3–4 große Gruppen bündeln (REGELN §3.3e).
 - **Zeitleiste:** Stufe für Stufe, mit höchstens 3–4 großen Stufen und hörbarer Brücke bei jedem Sprung (REGELN §3.3e; #95 war mit zu vielen Jahren schwer zu folgen).

@@ -624,3 +624,239 @@ Ab 17:03 UTC, ohne Web.
 **(4) Never sign:** A permanent 33% surtax stacked onto current income taxes, or any floor relying on unproven AI windfalls without new housing—rates above 70% wreck revenue, and scarce housing hands cash to landlords.
 
 **(5) To an American afraid of AI:** If AI takes your job tomorrow, $2,300 a month—more for a family—is already in your account, paycheck withholding stops immediately, and no form asks why you were laid off. Your rent, food, and healthcare stay covered while you retrain or build what comes next.
+
+## B4: Hält der Plan, wenn KI die Jobs ersetzt?
+
+30.12., ab etwa 00:35 UTC, frisches Gespräch, ohne Web. Als Datei: Entwurf A (von Claude) und die drei Abstimmungen aus B3, Namen durch Expert 1 bis 3 ersetzt.
+
+**Frage**
+
+> You and two other experts were asked to design a basic income that works: by 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last. The file holds the joint draft that won your vote (Draft A) and what each of the three of you said about it.
+>
+> One question is still open. Much of the money in this draft comes back from people who earn. But the reason for the whole plan is that AI may replace their jobs. So the plan has to hold even then.
+>
+> Test it against four cases for 2030: labor income as forecast, 10% lower, 25% lower and 50% lower. In the three lower cases AI and machines do the lost work, so the economy still produces as much as forecast, and the lost labor income goes to whoever owns the machines and companies.
+>
+> (1) Break the draft first. State the labor income you start from. What is the yearly gap in each case if nothing is changed? Count that people without jobs keep the full payment and give nothing back, and that today's taxes on wages, which already fund the rest of the government, shrink too.
+> (2) Now change whatever you need so that everyone can still live decently in every case. How you do it is up to you. One table with the four cases side by side: paid out, comes back from earners, every other source of money with its rate, everything that is lost elsewhere, and what remains at the end. Do not adjust numbers to make them fit. If a gap remains, show it.
+> (3) Who pays in the 50% case, and how much is left for them? How does the plan switch from the first case to the last without anyone waiting for a new law?
+> (4) Where does it break? Say what happens if a third of the shifted income escapes abroad or is hidden, and if machines replace the jobs but the economy produces 10% less than forecast.
+> (5) Verdict: does the plan work in all four cases? Yes, no or only if. If only if: name every condition in plain words. If no: say how much everyone could safely get in the 50% case.
+> (6) Say in at most two sentences, to someone who asks "who pays for this when nobody has a job anymore?", the honest answer.
+>
+> All amounts in 2026 dollars, per year, in trillions. Maximum 800 words plus tables. Write in plain English that a viewer without economics training understands. Mark your own estimates.
+
+**Antwort**
+
+All amounts are in **2026 dollars, per year, in trillions**. Estimates I added beyond Draft A are marked **(est.)**.
+
+### (1) How Draft A breaks
+
+In 2030, the forecast US economy is **$34.0T** (from Draft A). I start from **$18.0T** in total labor income (est.): **$16.0T** in cash pay and **$2.0T** in employer benefits like health insurance. When labor income falls 10%, 25% or 50%, **$1.80T**, **$4.50T** or **$9.00T** shifts to the owners of machines and companies.
+
+If Draft A is left unchanged, four leaks blow it open:
+* **Repayments drop:** About 90% of Draft A’s $2.87T pay-back comes from wages (est.), so jobless people keep full checks and repay nothing.
+* **Wage taxes shrink:** Existing federal payroll and income taxes take about 27% of cash pay (est.). Machines pay no payroll tax.
+* **Employer health plans vanish:** Covering newly jobless workers and families at Draft A’s $6,400/person costs $0.10T to $0.48T (est.).
+* **Sales tax dips:** Wealthy owners spend a smaller share of new profits than workers did, shrinking the 10% sales tax (est.).
+
+Existing taxes on business profits and realized stock gains recover only about **18%** of the shifted money (est.) because corporate write-offs, tax-exempt retirement funds, foreign shareholders and unsold stock escape tax. Draft A’s corporate rate hike and 12% top surtax claw back only about **4%** more net of lost high-wage workers (est.).
+
+| Draft A unchanged ($T/yr) | Forecast | 10% lower | 25% lower | 50% lower |
+|---|---:|---:|---:|---:|
+| Starting Draft A gap | -0.07 | -0.07 | -0.07 | -0.07 |
+| Lost pay-back from earners (est.) | 0.00 | -0.26 | -0.65 | -1.29 |
+| Lost existing federal wage taxes (est.) | 0.00 | -0.43 | -1.08 | -2.16 |
+| Public health cover for lost job plans (est.) | 0.00 | -0.10 | -0.24 | -0.48 |
+| Lost 10% sales tax from lower spending (est.) | 0.00 | -0.04 | -0.10 | -0.20 |
+| Existing taxes gained on shifted profit (est.) | 0.00 | +0.32 | +0.81 | +1.62 |
+| Draft A’s extra taxes on shifted profit (est.) | 0.00 | +0.07 | +0.17 | +0.34 |
+| **Yearly gap if nothing changes (est.)** | **-0.07** | **-0.51** | **-1.16** | **-2.24** |
+
+---
+
+### (2) The redesigned plan
+
+Everyone keeps Draft A’s full monthly payment ($2,300 alone, $4,800 for a couple with two children), the 33⅓% pay-back cap, and healthcare. One major change funds the shift: replace Draft A’s leaky corporate hike (21%→28%) with a **US Business Capital-Income Tax** collected at the company level on **US sales minus US wages, supplier bills and normal equipment wear**. Because it taxes US sales, foreign owners and tax-exempt funds cannot dodge it, and keeping workers lowers a company’s tax bill.
+
+Private business capital income starts at **$8.00T** and rises to **$17.00T** in the 50% case (est.). Assuming 15% still slips away (est.), the rate starts at **4.0%** and automatically rises **0.65 points** for every 1-point drop in labor’s share of the economy. (Higher company taxes slightly lower dividends, trimming personal taxes too—counted below.)
+
+| Redesigned plan ($T/yr, 2026$) | Forecast | 10% lower | 25% lower | 50% lower |
+|---|---:|---:|---:|---:|
+| **Paid out and lost elsewhere** | | | | |
+| Paid out (gross basic income) | -6.16 | -6.16 | -6.16 | -6.16 |
+| Social Security checks that already count | +1.52 | +1.52 | +1.52 | +1.52 |
+| Comes back from earners (33⅓% up to 3× pay) (est.) | +2.87 | +2.61 | +2.23 | +1.58 |
+| Other Draft A costs (baseline health, homes, cushion, admin) | -0.64 | -0.64 | -0.64 | -0.64 |
+| Lost elsewhere: existing federal wage taxes (27% of lost pay) (est.) | 0.00 | -0.43 | -1.08 | -2.16 |
+| Lost elsewhere: public cover for lost job health plans (est.) | 0.00 | -0.10 | -0.24 | -0.48 |
+| **Other sources of money (with rates)** | | | | |
+| National sales tax / VAT (10%, food in, existing rent out) (est.) | +0.82 | +0.78 | +0.72 | +0.62 |
+| Top income surtax (12% above 3× payment, net of dividend dip) (est.) | +0.70 | +0.70 | +0.70 | +0.69 |
+| Replaced federal programs (100% ended) | +0.36 | +0.36 | +0.36 | +0.36 |
+| Ended tax breaks (100% ended) | +0.23 | +0.23 | +0.23 | +0.23 |
+| Carbon tax and stock-trade tax (Draft A rates) | +0.12 | +0.12 | +0.12 | +0.12 |
+| Existing federal taxes gained on shifted capital (~18%, net) (est.) | 0.00 | +0.29 | +0.74 | +1.46 |
+| **NEW: US Business Capital-Income Tax** *(4.0% / 7.5% / 12.6% / 21.2%)* (est.) | +0.27 | +0.62 | +1.34 | +3.06 |
+| **What remains at the end (est.)** | **+0.09** | **-0.10** | **-0.16** | **+0.20** |
+
+The small middle-case gaps (-$0.10T and -$0.16T) sit under 0.5% of the economy and are bridged by Draft A’s $0.8T reserve or its board’s ±1-point nudge.
+
+---
+
+### (3) Who pays in the 50% case, and how it switches automatically
+
+In the 50% case, **owners of companies and machines** pay the bulk: **$6.67T** in total federal business and capital taxes—about **39%** of their $17.00T pre-tax income—leaving them **$10.3T** after tax (est.). That is still **$4.5T more** than the **$5.8T** they kept before AI (est.). Remaining workers keep paying today’s wage taxes and the 33⅓% pay-back (top federal wage rate stays capped at 51%); everyone pays the 10% sales tax when spending.
+
+No new law is needed to switch. The 2027 law ties the Business Capital-Income Tax rate directly to official quarterly government wage data, updating every six months while the $0.8T reserve bridges the lag. Payments never need switching: checks already arrive monthly, and paycheck clawbacks stop automatically the day wages stop.
+
+---
+
+### (4) Where it breaks
+
+* **One-third of shifted income escapes abroad or is hidden:** In the 50% case, losing a third of the $9.00T shift cuts the new business tax by -$0.35T (beyond our 15% slippage), existing capital taxes by -$0.49T, and the 12% surtax by -$0.07T—a **-$0.91T** hit that flips our +$0.20T surplus into a **-$0.71T/year gap** (est.). The reserve runs dry in a year unless enforcement stops the leak.
+* **Machines replace 50% of jobs, but the economy produces 10% less (-$3.40T):** Business capital income drops to $13.60T. Worse, because the economy shrank, wages look like a *larger* share of the smaller pie (29.4% vs. 26.5%), so the labor-share formula sets the new tax too low (19.3%). Total revenue drops **-$1.52T**, creating a **-$1.32T/year gap** (est.)—or **-$1.10T** even if the trigger tracks real payroll per adult instead. You cannot pay 100%-economy checks out of a 90%-sized economy.
+
+---
+
+### (5) Verdict
+
+**Only if.** The money exists in all four cases, so the plan works **only if**:
+1. Congress passes the taxes and automatic rate formula together with the payments, before full payouts begin.
+2. The business tax is based on US sales minus US wages and strictly enforced so profits cannot flee offshore.
+3. The automatic trigger tracks real wages per adult (not just wage share of GDP), and payments adjust down if total national output shrinks.
+4. The country actually builds the promised new homes so landlords do not swallow the checks.
+5. Political resolve holds against lobbying from the owners paying $3T in new taxes.
+
+---
+
+### (6) The honest answer
+
+When machines replace jobs, the money that used to go into paychecks goes to the companies and shareholders who own those machines—so they pay for the plan through a tax on their US business profits and sales, alongside the sales tax everyone pays when shopping. That only holds as long as the machines keep producing real wealth and the government collects the tax before the profits slip offshore.
+
+## B5: Der Schlussplan ohne Lücke
+
+30.12., ab etwa 00:50 UTC, frisches Gespräch, ohne Web. Als Datei: Entwurf A, die drei Antworten aus B4 ohne Namen und eine Seite mit veröffentlichten Zahlen zu Vermögen und Finanzgeschäften.
+
+**Frage**
+
+> Three experts, you among them, designed a basic income for America: by 2030 everyone can live a decent, dignified life on it, and it has to last, even if AI replaces a large part of all jobs. The file holds the joint draft (Draft A), what each of the three found when testing it against lost jobs, and a page of public figures on other possible sources of money.
+>
+> What is missing is one final plan whose numbers really add up. Not "nearly", and not with a gap that a reserve covers. Please write it. Take whatever is best from any of the three repairs, or something new.
+>
+> (1) Sources. Before you choose, calculate what each of these could bring in per year in 2030, and in the case where labor income is 50% lower: a yearly tax on large fortunes; a tax on financial trades (shares, bonds, derivatives); inheritances and untaxed gains at death; land; company profits or what companies earn without paying wages; a public fund that owns shares; a sales tax; higher incomes. One table: rate, what is taxed and how large it is, how much slips away through avoidance, less trading or moving abroad, what is left. Do not count the same dollar twice: a tax on profits also lowers share prices and fortunes. Then say which you use, which you leave out, and why. The choice is entirely yours.
+> (2) The plan. One table with four cases side by side: labor income as forecast, 10%, 25% and 50% lower. In the lower cases machines do the lost work, the economy produces as much as forecast, and the lost income goes to the owners. State your starting values first (size of the economy, labor income, business profits). Show everything paid out, everything that is lost elsewhere (today's taxes on wages, health cover, state budgets), every source with its rate, and what is left. Avoidance must already be inside the numbers. The plan counts as balanced only if money in is at least as large as money out in all four cases.
+> (3) The hard cases, at 50% lower labor income: a) a third of the shifted income escapes on top, b) the economy produces 10% less than forecast, c) both. State in advance which steps apply automatically and in which order, and show for each case the money in and out after those steps. If everyone can then only get a smaller payment, say exactly how much per month one adult alone would get.
+> (4) Who pays, in the forecast case and in the 50% case: people who work, people with high incomes, owners of companies, large fortunes, everyone when shopping. Shares of the total, and what the owners keep compared with today.
+> (5) Separate two things. Does it add up? Yes, no or only if, with each condition in plain words. And how likely is it that a country actually does it, and what would have to happen first?
+> (6) The plan in five short sentences for someone at a kitchen table who has just lost their job.
+>
+> Do not adjust an assumption to make the total fit. If it does not add up, say so and show the gap. All amounts in 2026 dollars, per year, in trillions. Maximum 900 words plus tables. Plain English for a viewer without economics training. Mark your own estimates.
+
+**Antwort**
+
+All amounts are yearly, in trillions of 2026 dollars (`$T`). Figures beyond Draft A and published 2026 national accounts are marked `(est.)`.
+
+---
+
+### (1) Sources of money
+
+Before choosing, here is what each source could raise per year in 2030 (forecast) and if labor income is 50% lower. To avoid counting any dollar twice, bases marked `*` in the −50% column are already reduced to reflect the US Machine Tax lowering share prices, dividends, and fortunes.
+
+| Source | Rate | Taxed base: 2030 / −50% | What slips away (avoidance, less trading, flight, tax offsets) | Net left: 2030 / −50% | Used? |
+|---|---|---|---|---|---|
+| Yearly tax on large fortunes | 2% >$50M, 3% >$1B (~2.5% avg) | $24.0T / $30.0T* (est.) | 30% (valuation fights, trusts, flight) | $0.42T / $0.53T (est.) | No |
+| Tax on financial trades | 0.1% shares/bonds, 0.01% deriv. (~0.04% avg) | $350T / $400T trades (est.) | 45% (less trading, moves abroad) | $0.08T / $0.09T (est.) | No |
+| Inheritances & untaxed gains at death | 30% above $2M gains / $5M estate | $0.60T / $0.80T* (est.) | 33% (gifts, trusts, charity) | **$0.12T / $0.16T** (est.) | **Yes** |
+| Land | 1.0% on private land | $28.0T / $28.0T (est.) | 30% (exemptions, local tax hit) | $0.20T / $0.20T (est.) | No |
+| US Machine Tax (sales in US minus US wages, supplies, normal wear) | 12% in 2030 → 28% at −50% | $7.50T / $16.50T (est.) | 30% (15% avoidance/write-offs + 15% drop in existing taxes) | **$0.63T / $3.23T** (est.) | **Yes** |
+| Public fund owning shares | 1%/yr new shares (3% owned by 2030) | $1.8T / $3.0T fund, 3% yield (est.) | 20% (firms stay private, lower payouts) | $0.04T / $0.07T (est.) | No |
+| National sales tax (VAT) | 10% (food in, existing rents out) | $10.0T / $8.5T (est.) | 20% (exemptions, CBO income-tax offset) | **$0.80T / $0.68T** (est.) | **Yes** |
+| Higher incomes | 12% above 3× payment | $7.40T / $6.40T* (est.) | 25% (avoidance, less work) | **$0.67T / $0.58T** (est.) | **Yes** |
+
+**What I use:** Four sources. The **US Machine Tax** replaces Draft A’s leaky corporate hike, carbon tax, stock-trade tax, and loophole list; because it taxes US sales (imports included) minus US wages, foreign owners and tax-exempt funds cannot dodge it, and keeping workers lowers a company’s tax bill. The **10% sales tax** is broad and already built into Draft A’s monthly living budget. The **12% high-income tax** keeps the plan progressive while human work dominates. **Inheritances and untaxed gains at death** tax large fortunes once per generation without legal uncertainty.
+
+**What I leave out:** A **yearly fortune tax** and a **federal land tax** face US constitutional barriers; land taxes also raid local school and city budgets. A **financial-trades tax** raises little before trading dries up or moves abroad. A **public share fund** yields almost nothing by 2030.
+
+---
+
+### (2) The final plan
+
+**2030 starting values (2026 dollars):** Economy **$34.00T** (Draft A / CBO); total labor income **$18.00T** (**$15.00T** cash wages + **$3.00T** employer payroll taxes and benefits, est., grown from 2026’s $16.5T); net business profits **$6.00T** (est., part of **$7.50T** total US business capital income including business interest and commercial rents).
+
+Everyone receives Draft A’s full monthly payment (**$2,300** for one adult alone; **$4,800** for a couple with two children), with the 1-in-3 repayment cap. Unemployment checks count toward the payment so nobody is paid twice (no check shrinks). The 2027 law locks in the Machine Tax rate table (**12% → 18% → 23% → 28%**), updating automatically every quarter based on official **real wages per adult**, with no new vote. Avoidance and tax offsets are already inside every figure.
+
+| Yearly budget ($T, 2026$) | Forecast | Labor −10% | Labor −25% | Labor −50% |
+|---|---|---|---|---|
+| *Memo: Total labor income / Shifted to owners* | *18.00 / 0.00* | *16.20 / 1.80* | *13.50 / 4.50* | *9.00 / 9.00* |
+| **Money out & lost elsewhere** | | | | |
+| Gross basic income paid out (Draft A) | −6.16 | −6.16 | −6.16 | −6.16 |
+| Baseline health (31M uninsured), homes, admin, cushion (Draft A) | −0.64 | −0.64 | −0.64 | −0.64 |
+| Lost existing federal wage taxes (26% of lost wages) (est.) | 0.00 | −0.39 | −0.98 | −1.95 |
+| Lost state & local wage taxes, refilled (4% of lost wages) (est.) | 0.00 | −0.06 | −0.15 | −0.30 |
+| Extra health cover for lost job plans ($6,400/person, net) (est.) | 0.00 | −0.09 | −0.22 | −0.44 |
+| **Total money out** | **−6.80** | **−7.34** | **−8.15** | **−9.49** |
+| **Money in** | | | | |
+| Social Security already counted (cautious est.) | +1.40 | +1.40 | +1.40 | +1.40 |
+| Earners repay 1-in-3 up to 3× payment (90% from wages) (est.) | +2.87 | +2.61 | +2.22 | +1.58 |
+| Replaced federal programs (Draft A) | +0.36 | +0.36 | +0.36 | +0.36 |
+| National sales tax (VAT), 10% (est.) | +0.80 | +0.78 | +0.74 | +0.68 |
+| High-income tax, 12% above 3× payment (est.) | +0.67 | +0.65 | +0.62 | +0.58 |
+| Inheritances & untaxed gains at death, 30% (est.) | +0.12 | +0.13 | +0.14 | +0.16 |
+| Existing federal taxes gained on shifted income (18%) (est.) | 0.00 | +0.32 | +0.81 | +1.62 |
+| **US Machine Tax** (rate: **12% / 18% / 23% / 28%**) (est.) | +0.63 | +1.17 | +1.93 | +3.23 |
+| **Total money in** | **+6.85** | **+7.42** | **+8.22** | **+9.61** |
+| **Balance (left over)** | **+0.05** | **+0.08** | **+0.07** | **+0.12** |
+
+---
+
+### (3) The hard cases (at 50% lower labor income)
+
+If money runs short, three automatic steps apply in fixed order:
+1. **Machine Tax rises up to 40%** (from 28%).
+2. **Sales tax rises up to 14%** (from 10%) and **high-income tax rises up to 16%** (from 12%), one point each at a time.
+3. **Basic income scales down proportionally** (last resort; reducing payouts also trims Social Security counted and earner repayments, so each 10% payment cut saves about $0.35T net, est.).
+
+| Hard case at −50% labor ($T, est.) | Gap before steps | Automatic steps triggered | Money in after steps | Money out after steps | Balance | One adult alone / month |
+|---|---|---|---|---|---|---|
+| **a) 1/3 of shifted income ($3.00T) escapes on top** | −1.19 | Machine Tax 40%; VAT 11%; High-inc 13% | +9.50 | −9.49 | +0.01 | **$2,300** (100%) |
+| **b) Economy produces 10% less (−$3.40T)** | −1.30 | Machine Tax 40%; VAT 12%; High-inc 14% | +9.50 | −9.49 | +0.01 | **$2,300** (100%*) |
+| **c) Both together** (1/3 of remaining $5.60T = $1.87T escapes) | −2.12 | Machine Tax 40%; VAT 14%; High-inc 16%; **payments cut 23%** | +8.09 | −8.07 | +0.02 | **$1,770** (77%) |
+
+*\*In (b), a 2-point higher sales tax trims real buying power slightly (to about $2,260 in pre-hike terms, est.). In (c), $1,770/month ($21,240/year) stays above the 2026 poverty line but falls short of a comfortable life.*
+
+---
+
+### (4) Who pays
+
+Shares below cover all money raised from people and businesses (**$5.09T** in Forecast; **$7.85T** at −50%, excluding existing Social Security and replaced programs, est.). Non-wage earner repayments ($0.29T) are counted under owners so nothing is double-counted.
+
+| Group | Forecast ($T / share) | Labor −50% ($T / share) |
+|---|---|---|
+| People who work (wage repayments) | $2.58T / **51%** | $1.29T / **16%** |
+| Owners of companies (Machine Tax, shifted taxes, non-wage repayments) | $0.92T / **18%** | $5.14T / **66%** |
+| Everyone when shopping (10% sales tax) | $0.80T / **16%** | $0.68T / **9%** |
+| People with high incomes (12% tax) | $0.67T / **13%** | $0.58T / **7%** |
+| Large fortunes (inheritances & gains at death) | $0.12T / **2%** | $0.16T / **2%** |
+| **Total paid by groups** | **$5.09T / 100%** | **$7.85T / 100%** |
+
+**What owners keep compared with today:** In 2026, US company profits are $4.9T ($4.0T kept after $0.9T tax), and total business capital income is about $7.3T (~$6.2T kept after federal business taxes, est.). In our 2030 forecast, owners keep **$5.77T** after federal business taxes (est.)—slightly less than today. In the −50% case, owners earn $16.50T, pay $5.95T in total federal business taxes (36%), and keep **$10.55T** (about **$10.2T** after extra personal taxes, est.)—roughly **$4.0T more per year than today**.
+
+---
+
+### (5) Does it add up—and will a country do it?
+
+**Does it add up? Only if:**
+- Congress passes the payments, the Machine Tax, and its automatic rate table together in one law before payouts begin.
+- The Machine Tax is collected on US sales (including imports) and strictly enforced so avoidance stays near 15%.
+- The rate trigger tracks real wages per adult and updates quarterly without a new vote.
+- Machines actually produce close to what replaced workers produced.
+- America builds the promised new homes so landlords do not swallow the checks.
+
+**How likely is it?** Very unlikely before a shock—under 5% by 2030 (est.). Passing new taxes worth roughly 6% of the economy before mass job losses hit is politically brutal, and business owners will lobby hard against a Machine Tax. **What would have to happen first:** A clear, rapid wave of AI-driven layoffs hitting middle-class voters across both parties, turning guaranteed income into emergency bipartisan self-defense—paired with a firm rule that benefits cannot pass without the taxes locked inside the same bill.
+
+---
+
+### (6) At the kitchen table
+
+You already receive $2,300 a month if you live alone—and more if you have children—sent straight to your account without proving need. The day your paycheck stops, the deductions paying it back stop too, so you keep every dollar right away. If you lost insurance with your job, free public health coverage steps in to protect your family. Companies that replace workers with machines automatically pay a higher tax on what they sell in America, so the money keeps coming even if millions lose work. When you find a new job, you keep most of every dollar you earn, because you only pay back a third until your basic income is covered.
