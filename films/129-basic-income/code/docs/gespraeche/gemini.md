@@ -624,3 +624,112 @@ Ab 17:03 UTC, ohne Web.
 **(4) Never sign:** A permanent 33% surtax stacked onto current income taxes, or any floor relying on unproven AI windfalls without new housing—rates above 70% wreck revenue, and scarce housing hands cash to landlords.
 
 **(5) To an American afraid of AI:** If AI takes your job tomorrow, $2,300 a month—more for a family—is already in your account, paycheck withholding stops immediately, and no form asks why you were laid off. Your rent, food, and healthcare stay covered while you retrain or build what comes next.
+
+## B4: Hält der Plan, wenn KI die Jobs ersetzt?
+
+30.12., ab etwa 00:35 UTC, frisches Gespräch, ohne Web. Als Datei: Entwurf A (von Claude) und die drei Abstimmungen aus B3, Namen durch Expert 1 bis 3 ersetzt.
+
+**Frage**
+
+> You and two other experts were asked to design a basic income that works: by 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last. The file holds the joint draft that won your vote (Draft A) and what each of the three of you said about it.
+>
+> One question is still open. Much of the money in this draft comes back from people who earn. But the reason for the whole plan is that AI may replace their jobs. So the plan has to hold even then.
+>
+> Test it against four cases for 2030: labor income as forecast, 10% lower, 25% lower and 50% lower. In the three lower cases AI and machines do the lost work, so the economy still produces as much as forecast, and the lost labor income goes to whoever owns the machines and companies.
+>
+> (1) Break the draft first. State the labor income you start from. What is the yearly gap in each case if nothing is changed? Count that people without jobs keep the full payment and give nothing back, and that today's taxes on wages, which already fund the rest of the government, shrink too.
+> (2) Now change whatever you need so that everyone can still live decently in every case. How you do it is up to you. One table with the four cases side by side: paid out, comes back from earners, every other source of money with its rate, everything that is lost elsewhere, and what remains at the end. Do not adjust numbers to make them fit. If a gap remains, show it.
+> (3) Who pays in the 50% case, and how much is left for them? How does the plan switch from the first case to the last without anyone waiting for a new law?
+> (4) Where does it break? Say what happens if a third of the shifted income escapes abroad or is hidden, and if machines replace the jobs but the economy produces 10% less than forecast.
+> (5) Verdict: does the plan work in all four cases? Yes, no or only if. If only if: name every condition in plain words. If no: say how much everyone could safely get in the 50% case.
+> (6) Say in at most two sentences, to someone who asks "who pays for this when nobody has a job anymore?", the honest answer.
+>
+> All amounts in 2026 dollars, per year, in trillions. Maximum 800 words plus tables. Write in plain English that a viewer without economics training understands. Mark your own estimates.
+
+**Antwort**
+
+All amounts are in **2026 dollars, per year, in trillions**. Estimates I added beyond Draft A are marked **(est.)**.
+
+### (1) How Draft A breaks
+
+In 2030, the forecast US economy is **$34.0T** (from Draft A). I start from **$18.0T** in total labor income (est.): **$16.0T** in cash pay and **$2.0T** in employer benefits like health insurance. When labor income falls 10%, 25% or 50%, **$1.80T**, **$4.50T** or **$9.00T** shifts to the owners of machines and companies.
+
+If Draft A is left unchanged, four leaks blow it open:
+* **Repayments drop:** About 90% of Draft A’s $2.87T pay-back comes from wages (est.), so jobless people keep full checks and repay nothing.
+* **Wage taxes shrink:** Existing federal payroll and income taxes take about 27% of cash pay (est.). Machines pay no payroll tax.
+* **Employer health plans vanish:** Covering newly jobless workers and families at Draft A’s $6,400/person costs $0.10T to $0.48T (est.).
+* **Sales tax dips:** Wealthy owners spend a smaller share of new profits than workers did, shrinking the 10% sales tax (est.).
+
+Existing taxes on business profits and realized stock gains recover only about **18%** of the shifted money (est.) because corporate write-offs, tax-exempt retirement funds, foreign shareholders and unsold stock escape tax. Draft A’s corporate rate hike and 12% top surtax claw back only about **4%** more net of lost high-wage workers (est.).
+
+| Draft A unchanged ($T/yr) | Forecast | 10% lower | 25% lower | 50% lower |
+|---|---:|---:|---:|---:|
+| Starting Draft A gap | -0.07 | -0.07 | -0.07 | -0.07 |
+| Lost pay-back from earners (est.) | 0.00 | -0.26 | -0.65 | -1.29 |
+| Lost existing federal wage taxes (est.) | 0.00 | -0.43 | -1.08 | -2.16 |
+| Public health cover for lost job plans (est.) | 0.00 | -0.10 | -0.24 | -0.48 |
+| Lost 10% sales tax from lower spending (est.) | 0.00 | -0.04 | -0.10 | -0.20 |
+| Existing taxes gained on shifted profit (est.) | 0.00 | +0.32 | +0.81 | +1.62 |
+| Draft A’s extra taxes on shifted profit (est.) | 0.00 | +0.07 | +0.17 | +0.34 |
+| **Yearly gap if nothing changes (est.)** | **-0.07** | **-0.51** | **-1.16** | **-2.24** |
+
+---
+
+### (2) The redesigned plan
+
+Everyone keeps Draft A’s full monthly payment ($2,300 alone, $4,800 for a couple with two children), the 33⅓% pay-back cap, and healthcare. One major change funds the shift: replace Draft A’s leaky corporate hike (21%→28%) with a **US Business Capital-Income Tax** collected at the company level on **US sales minus US wages, supplier bills and normal equipment wear**. Because it taxes US sales, foreign owners and tax-exempt funds cannot dodge it, and keeping workers lowers a company’s tax bill.
+
+Private business capital income starts at **$8.00T** and rises to **$17.00T** in the 50% case (est.). Assuming 15% still slips away (est.), the rate starts at **4.0%** and automatically rises **0.65 points** for every 1-point drop in labor’s share of the economy. (Higher company taxes slightly lower dividends, trimming personal taxes too—counted below.)
+
+| Redesigned plan ($T/yr, 2026$) | Forecast | 10% lower | 25% lower | 50% lower |
+|---|---:|---:|---:|---:|
+| **Paid out and lost elsewhere** | | | | |
+| Paid out (gross basic income) | -6.16 | -6.16 | -6.16 | -6.16 |
+| Social Security checks that already count | +1.52 | +1.52 | +1.52 | +1.52 |
+| Comes back from earners (33⅓% up to 3× pay) (est.) | +2.87 | +2.61 | +2.23 | +1.58 |
+| Other Draft A costs (baseline health, homes, cushion, admin) | -0.64 | -0.64 | -0.64 | -0.64 |
+| Lost elsewhere: existing federal wage taxes (27% of lost pay) (est.) | 0.00 | -0.43 | -1.08 | -2.16 |
+| Lost elsewhere: public cover for lost job health plans (est.) | 0.00 | -0.10 | -0.24 | -0.48 |
+| **Other sources of money (with rates)** | | | | |
+| National sales tax / VAT (10%, food in, existing rent out) (est.) | +0.82 | +0.78 | +0.72 | +0.62 |
+| Top income surtax (12% above 3× payment, net of dividend dip) (est.) | +0.70 | +0.70 | +0.70 | +0.69 |
+| Replaced federal programs (100% ended) | +0.36 | +0.36 | +0.36 | +0.36 |
+| Ended tax breaks (100% ended) | +0.23 | +0.23 | +0.23 | +0.23 |
+| Carbon tax and stock-trade tax (Draft A rates) | +0.12 | +0.12 | +0.12 | +0.12 |
+| Existing federal taxes gained on shifted capital (~18%, net) (est.) | 0.00 | +0.29 | +0.74 | +1.46 |
+| **NEW: US Business Capital-Income Tax** *(4.0% / 7.5% / 12.6% / 21.2%)* (est.) | +0.27 | +0.62 | +1.34 | +3.06 |
+| **What remains at the end (est.)** | **+0.09** | **-0.10** | **-0.16** | **+0.20** |
+
+The small middle-case gaps (-$0.10T and -$0.16T) sit under 0.5% of the economy and are bridged by Draft A’s $0.8T reserve or its board’s ±1-point nudge.
+
+---
+
+### (3) Who pays in the 50% case, and how it switches automatically
+
+In the 50% case, **owners of companies and machines** pay the bulk: **$6.67T** in total federal business and capital taxes—about **39%** of their $17.00T pre-tax income—leaving them **$10.3T** after tax (est.). That is still **$4.5T more** than the **$5.8T** they kept before AI (est.). Remaining workers keep paying today’s wage taxes and the 33⅓% pay-back (top federal wage rate stays capped at 51%); everyone pays the 10% sales tax when spending.
+
+No new law is needed to switch. The 2027 law ties the Business Capital-Income Tax rate directly to official quarterly government wage data, updating every six months while the $0.8T reserve bridges the lag. Payments never need switching: checks already arrive monthly, and paycheck clawbacks stop automatically the day wages stop.
+
+---
+
+### (4) Where it breaks
+
+* **One-third of shifted income escapes abroad or is hidden:** In the 50% case, losing a third of the $9.00T shift cuts the new business tax by -$0.35T (beyond our 15% slippage), existing capital taxes by -$0.49T, and the 12% surtax by -$0.07T—a **-$0.91T** hit that flips our +$0.20T surplus into a **-$0.71T/year gap** (est.). The reserve runs dry in a year unless enforcement stops the leak.
+* **Machines replace 50% of jobs, but the economy produces 10% less (-$3.40T):** Business capital income drops to $13.60T. Worse, because the economy shrank, wages look like a *larger* share of the smaller pie (29.4% vs. 26.5%), so the labor-share formula sets the new tax too low (19.3%). Total revenue drops **-$1.52T**, creating a **-$1.32T/year gap** (est.)—or **-$1.10T** even if the trigger tracks real payroll per adult instead. You cannot pay 100%-economy checks out of a 90%-sized economy.
+
+---
+
+### (5) Verdict
+
+**Only if.** The money exists in all four cases, so the plan works **only if**:
+1. Congress passes the taxes and automatic rate formula together with the payments, before full payouts begin.
+2. The business tax is based on US sales minus US wages and strictly enforced so profits cannot flee offshore.
+3. The automatic trigger tracks real wages per adult (not just wage share of GDP), and payments adjust down if total national output shrinks.
+4. The country actually builds the promised new homes so landlords do not swallow the checks.
+5. Political resolve holds against lobbying from the owners paying $3T in new taxes.
+
+---
+
+### (6) The honest answer
+
+When machines replace jobs, the money that used to go into paychecks goes to the companies and shareholders who own those machines—so they pay for the plan through a tax on their US business profits and sales, alongside the sales tax everyone pays when shopping. That only holds as long as the machines keep producing real wealth and the government collects the tax before the profits slip offshore.

@@ -173,3 +173,21 @@ Kein Betrag, kein Modell, keine Steuer von uns. Frische Gespräche ohne die alte
 > (5) Say to an American who is afraid of losing their job to AI, in at most two sentences, what this plan would mean for them.
 >
 > Amounts in 2026 dollars. Maximum 350 words. Plain English. Mark your own estimates.
+
+## B4: Hält der Plan, wenn KI die Jobs ersetzt?
+30.12., ab etwa 00:35 UTC, frisches Gespräch, ohne Web. Als Datei: Entwurf A (von Claude) und die drei Abstimmungen aus B3, Namen durch Expert 1 bis 3 ersetzt.
+
+> You and two other experts were asked to design a basic income that works: by 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last. The file holds the joint draft that won your vote (Draft A) and what each of the three of you said about it.
+>
+> One question is still open. Much of the money in this draft comes back from people who earn. But the reason for the whole plan is that AI may replace their jobs. So the plan has to hold even then.
+>
+> Test it against four cases for 2030: labor income as forecast, 10% lower, 25% lower and 50% lower. In the three lower cases AI and machines do the lost work, so the economy still produces as much as forecast, and the lost labor income goes to whoever owns the machines and companies.
+>
+> (1) Break the draft first. State the labor income you start from. What is the yearly gap in each case if nothing is changed? Count that people without jobs keep the full payment and give nothing back, and that today's taxes on wages, which already fund the rest of the government, shrink too.
+> (2) Now change whatever you need so that everyone can still live decently in every case. How you do it is up to you. One table with the four cases side by side: paid out, comes back from earners, every other source of money with its rate, everything that is lost elsewhere, and what remains at the end. Do not adjust numbers to make them fit. If a gap remains, show it.
+> (3) Who pays in the 50% case, and how much is left for them? How does the plan switch from the first case to the last without anyone waiting for a new law?
+> (4) Where does it break? Say what happens if a third of the shifted income escapes abroad or is hidden, and if machines replace the jobs but the economy produces 10% less than forecast.
+> (5) Verdict: does the plan work in all four cases? Yes, no or only if. If only if: name every condition in plain words. If no: say how much everyone could safely get in the 50% case.
+> (6) Say in at most two sentences, to someone who asks "who pays for this when nobody has a job anymore?", the honest answer.
+>
+> All amounts in 2026 dollars, per year, in trillions. Maximum 800 words plus tables. Write in plain English that a viewer without economics training understands. Mark your own estimates.

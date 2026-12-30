@@ -791,3 +791,116 @@ A payment people can't rely on: one that starts before its taxes are law, or is 
 ## 5. If you fear for your job
 
 If Congress passes this, the money is already there the day your job ends: $2,300 a month if you live alone, $4,300 for a couple with two children, nothing to prove. It won't replace a good salary, but it covers a modest home, food and a doctor, with no end date.
+
+## B4: Hält der Plan, wenn KI die Jobs ersetzt?
+
+30.12., ab etwa 00:35 UTC, frisches Gespräch, ohne Web. Als Datei: Entwurf A (von Claude) und die drei Abstimmungen aus B3, Namen durch Expert 1 bis 3 ersetzt.
+
+**Frage**
+
+> You and two other experts were asked to design a basic income that works: by 2030, everyone in America must be able to live a decent, dignified life on it, and it has to last. The file holds the joint draft that won your vote (Draft A) and what each of the three of you said about it.
+>
+> One question is still open. Much of the money in this draft comes back from people who earn. But the reason for the whole plan is that AI may replace their jobs. So the plan has to hold even then.
+>
+> Test it against four cases for 2030: labor income as forecast, 10% lower, 25% lower and 50% lower. In the three lower cases AI and machines do the lost work, so the economy still produces as much as forecast, and the lost labor income goes to whoever owns the machines and companies.
+>
+> (1) Break the draft first. State the labor income you start from. What is the yearly gap in each case if nothing is changed? Count that people without jobs keep the full payment and give nothing back, and that today's taxes on wages, which already fund the rest of the government, shrink too.
+> (2) Now change whatever you need so that everyone can still live decently in every case. How you do it is up to you. One table with the four cases side by side: paid out, comes back from earners, every other source of money with its rate, everything that is lost elsewhere, and what remains at the end. Do not adjust numbers to make them fit. If a gap remains, show it.
+> (3) Who pays in the 50% case, and how much is left for them? How does the plan switch from the first case to the last without anyone waiting for a new law?
+> (4) Where does it break? Say what happens if a third of the shifted income escapes abroad or is hidden, and if machines replace the jobs but the economy produces 10% less than forecast.
+> (5) Verdict: does the plan work in all four cases? Yes, no or only if. If only if: name every condition in plain words. If no: say how much everyone could safely get in the 50% case.
+> (6) Say in at most two sentences, to someone who asks "who pays for this when nobody has a job anymore?", the honest answer.
+>
+> All amounts in 2026 dollars, per year, in trillions. Maximum 800 words plus tables. Write in plain English that a viewer without economics training understands. Mark your own estimates.
+
+**Antwort**
+
+**I wrote most of Draft A, and it fails this test.** It taxes work heavily and machines lightly. With one new tax it holds, under conditions. All figures are yearly, in trillions of 2026 dollars. Everything not marked "draft" is my estimate.
+
+## 1. Breaking the draft
+
+I start from **$19.0 trillion** of labor income in 2030, about 56% of the economy: $16.0 trillion in pay, plus $3.0 trillion that employers spend on payroll tax and benefits. I also trust the draft's Social Security number less now ($1.40, not $1.52), so its gap starts at $0.19, not $0.07.
+
+| Draft unchanged | Forecast | −10% | −25% | −50% |
+|---|---|---|---|---|
+| Labor income | 19.0 | 17.1 | 14.25 | 9.5 |
+| Starting gap | 0.19 | 0.19 | 0.19 | 0.19 |
+| Less given back by earners | – | 0.19 | 0.50 | 1.07 |
+| Today's taxes on work lost | – | 0.47 | 1.16 | 2.33 |
+| Less from sales tax and 12% contribution | – | 0.06 | 0.16 | 0.31 |
+| Health cover lost with the job | – | 0.08 | 0.21 | 0.42 |
+| Extra taxes owners pay under the draft's rules | – | −0.34 | −0.86 | −1.71 |
+| **Yearly gap** | **0.19** | **0.65** | **1.36** | **2.61** |
+
+The draft's safety valve, one point a year on two taxes, raises only about $0.13 a year. In the 50% case, its $0.8 reserve is gone in under four months.
+
+## 2. The repair
+
+Everyone keeps the full payment: $2,300 a month for one adult alone. I change three things.
+
+1. **A machine levy.** Each company pays a percentage of its sales in America, minus what it pays for supplies, new machines and people. Replace a worker with a machine, and that wage is no longer subtracted. So the levy grows by itself when jobs vanish. Imports pay it too.
+2. **Health cover** for everyone who loses it with their job.
+3. **Unemployment checks count toward the payment**, so nobody is paid twice.
+
+| 2030, repaired plan | Forecast | −10% | −25% | −50% |
+|---|---|---|---|---|
+| **Paid out** (draft) | **6.16** | **6.16** | **6.16** | **6.16** |
+| Other costs in the draft | 0.64 | 0.64 | 0.64 | 0.64 |
+| Extra health cover | – | 0.08 | 0.21 | 0.42 |
+| Today's taxes on work lost, refilled | – | 0.47 | 1.16 | 2.33 |
+| **Total needed** | **6.80** | **7.35** | **8.17** | **9.55** |
+| Social Security already counted | 1.40 | 1.40 | 1.40 | 1.40 |
+| **Comes back from earners** (one dollar in three) | **2.87** | **2.68** | **2.37** | **1.80** |
+| Sales tax, 10% | 0.82 | 0.80 | 0.78 | 0.74 |
+| Contribution on high incomes, 12% | 0.71 | 0.66 | 0.60 | 0.48 |
+| Replaced programs, closed tax breaks, carbon and stock-trade tax, 28% corporate tax (draft) | 0.81 | 0.81 | 0.81 | 0.81 |
+| Those same taxes on owners' extra income (about 18%) | – | 0.34 | 0.86 | 1.71 |
+| **Machine levy: rate** | **10%** | **20%** | **28%** | **35%** |
+| Machine levy: money | 0.23 | 0.68 | 1.40 | 2.69 |
+| **Left over** | **+0.04** | **+0.03** | **+0.04** | **+0.08** |
+
+Sums can differ by 0.01 to 0.02 through rounding. I chose the levy rates to cover the need. I did not choose what they are charged on: $3.0 trillion today, plus 72 cents of each shifted dollar. The rest replaces worn-out machines or slips away. I also subtract 22% because the levy shrinks other taxes. The whole table could be wrong by $0.4 either way, so "left over" really means "roughly balanced".
+
+## 3. Who pays in the 50% case?
+
+Mostly the owners of companies, though roughly half of that ownership sits with foreigners, pension accounts and nonprofits.
+
+| Where the shifted $9.5 trillion goes | |
+|---|---|
+| Replacing worn-out machines | 1.9 |
+| Taxes and machine levy | 3.6 |
+| **Left for owners** | **4.0** |
+
+Owners also pay about $0.8 in levy on the business they already had. They still end up roughly **$3 trillion a year richer** than in the forecast without AI job losses. People who still have jobs pay the same rates as before.
+
+**The switch.** The 2027 law contains the whole rate table, from 10% to 35%. Companies already report wages every month. When the share of income going to workers falls, the levy moves up the table the next month. Congress doesn't vote again. The reserve covers the delay.
+
+## 4. Where it breaks
+
+If money runs short, a fixed order applies: levy up to 45%, then sales tax up to 15% and the contribution up to 18%, and only then smaller payments.
+
+| 50% case | Gap at 35% levy | Gap after all emergency steps | Payment that is still covered, one adult |
+|---|---|---|---|
+| A third of shifted income escapes | 1.1 | about 0.05 | about $2,300 |
+| Economy produces 10% less | 1.3 | about 0.3 | about $2,150 |
+| Both together | 2.5 | about 1.6 | **about $1,400** |
+
+Escape is survivable because the levy is charged where things are sold, not where the owner lives. Lower production is worse: the money simply doesn't exist. Both together break the plan. $1,400 a month is roughly the poverty line, not a decent life.
+
+One more limit: someone who lost a $60,000 job lives on about half of what they had. The payment covers a modest home, not an old mortgage.
+
+## 5. Verdict: only if
+
+- Congress passes the payments, levy and full rate table together, by 2027.
+- The levy is charged on sales in America, imports included.
+- Rates move monthly, without a vote.
+- The reserve is full before 2030.
+- Machines really produce about as much as the people they replace.
+- Not much more than a third of the shifted income escapes.
+- Enough modest homes get built.
+
+No country has ever run a levy this large. I trust the numbers in the 50% case least.
+
+## 6. The honest answer
+
+The machines pay: when a company earns money without workers, a fixed share of it goes to everyone, and the owners still end up richer than before. But that only works if the law is in place before the jobs are gone, and if the machines really produce as much as we did.
