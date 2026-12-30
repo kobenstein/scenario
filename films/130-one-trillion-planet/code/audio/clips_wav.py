@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Film 117 (from Film 105 / 102 / 103 / 95 / 81 / 90 / 79 v2) · cut the clip sound for build_vo.py / mix.py: <clips_dir>/<id>.mp4 (clips_cfg.json 'file', or any <id>*.mp4/.mov/.m4a/.wav)
+"""Film 130 (aus 117) · cut the clip sound for build_vo.py / mix.py: <clips_dir>/<id>.mp4 (clips_cfg.json 'file', or any <id>*.mp4/.mov/.m4a/.wav)
 -> <out_dir>/<id>.wav (48 kHz stereo) + <out_dir>/<id>.json {file, file_in_s, file_out_s} (the picture uses the same trim).
-C7 / C4 / C3 / C6 / C14 (films/117-ai-will-make-your-body-age-backwards/clips/<id>.mp4, local only, never in the repo; C4 + C6 cut here, C3 / C7 / C14 come from the iMac). Film 95: 'len' null (default) = the slot takes the clip's own length (build_vo.py moves everything after it). 'len' set = the slot keeps that length: sound from 'in' for exactly 'len' s (padded with silence if the file is shorter), so the real clips replace
+C1 C3 C4 C5 C6 C7 (privates Repo uebergabe/130/clips, nie im öffentlichen Repo). Film 95: 'len' null (default) = the slot takes the clip's own length (build_vo.py moves everything after it). 'len' set = the slot keeps that length: sound from 'in' for exactly 'len' s (padded with silence if the file is shorter), so the real clips replace
 the silent placeholders without moving any time. 'len' null: in/out from clips_cfg.json, null = automatic (first voiced 10-ms frame (-40 dBFS) - 0.15 s .. last voiced + 0.25 s).
 'mute' [[from, to], ...] (seconds of the FILE, film 105 K2: the interviewer's "Mhm" in a pause): that sound is replaced with the clip's own room tone (room_tone()).
 A missing file is skipped: its slot stays a silent placeholder in build_vo.py. LISTEN to every wav after the first run.
 usage: clips_wav.py <out_dir> [clips_dir]"""
 import json, os, re, subprocess, sys
 import numpy as np
-OUT = sys.argv[1].rstrip('/'); CLIPS = (sys.argv[2] if len(sys.argv) > 2 else os.environ.get('F117CLIPSRC', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../clips'))).rstrip('/')
+OUT = sys.argv[1].rstrip('/'); CLIPS = (sys.argv[2] if len(sys.argv) > 2 else os.environ.get('F130CLIPSRC', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../clips'))).rstrip('/')
 CFG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'clips_cfg.json')))
 os.makedirs(OUT, exist_ok=True)
 SR = 48000
@@ -35,7 +35,7 @@ def room_tone(wav, t0, t1, xf=.02, tile=.12, near=1.5):
     return (f'room tone {lv:.1f} dB from {j * h / SR:.2f}-{(j * h + n) / SR:.2f} s (clip loud frames {loud:.1f} dB)' if lv < loud - 20
             else f'SILENCE (no room tone 20 dB under the speech within {near} s: best {lv:.1f} dB, loud {loud:.1f} dB)')
 for cid, c in CFG.items():
-    if not re.match(r'C\d+[a-z]?$', cid): continue   # C7 / C6 Zhavoronkov, C4 Harvard Medical School, C3 Yamanaka, C14 Kaeberlein
+    if not re.match(r'C\d+[a-z]?$', cid): continue
     src = f"{CLIPS}/{c['file']}"
     if not os.path.exists(src):   # any file named <id>*.{mp4,mov,m4a,wav,mp3} in the clips dir
         import glob; g = sorted(sum((glob.glob(f"{CLIPS}/{cid}[-_.]*{e}") + glob.glob(f"{CLIPS}/{cid}{e}") + glob.glob(f"{CLIPS}/{cid}s{e}") for e in ('.mp4', '.mov', '.m4a', '.wav', '.mp3')), []))

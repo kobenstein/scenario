@@ -26,7 +26,7 @@ export default (T) => {
     const links = sanft(t, s.a - 0.4, s.w('hotter')) * (1 - sanft(t, s.w('protect') - 0.5, s.w('protect') + 0.6));
     const lauf = sanft(t, drei, drei + 1.1) * (1 - sanft(t, vier - 0.3, vier + 0.8));
     const rechts = sanft(t, vier - 0.3, vier + 0.8);
-    return { x: -40 * links - 70 * lauf + 372 * rechts, y: 4 * links + 10 * lauf + 14 * rechts, z: 1 + 0.03 * links + 0.1 * lauf + 0.06 * rechts + 0.01 * lin(s.a, s.b, t) };
+    return { x: -40 * links - 20 * lauf + 372 * rechts, y: 4 * links + 10 * lauf + 14 * rechts, z: 1 + 0.03 * links + 0.035 * lauf + 0.06 * rechts + 0.01 * lin(s.a, s.b, t) };
   };
   const auftragBild = (ohneDach) => (ctx, t, s0, s = bau(s0)) => {
     const drei = s.r(R("You'd probably jump"));
@@ -38,7 +38,7 @@ export default (T) => {
       wort: [an(s.a, s.we('job')), an(s.w('stop'), s.we('planet')), an(s.w('from getting'), s.we('getting')), an(s.w('any hotter'), s.we('hotter'))],
       dachDa: senkt, liste: [spoken(T, 'protect', 'people', s.a), spoken(T, 'from the warming', 'can', s.a), spoken(T, 'no longer', 'avoided', s.a, { 'avoided."': 'AVOIDED' })],
       lauf: lin(drei + 0.05, drei + 1.75, t), stemmt: sanft(t, drei + 1.7, drei + 2.1) * (0.7 + 0.3 * Math.sin(t * 5)),
-      kis: [lin(c - 0.4, c + 0.55, t), lin(c - 0.15, c + 0.95, t)], ohneDach, wortLicht: 1 - 0.76 * sanft(t, c - 0.35, c + 0.3),
+      kis: [lin(c - 0.4, c + 0.55, t), lin(c - 0.15, c + 0.95, t)], ohneDach, wortLicht: 1 - sanft(t, c - 0.5, c - 0.05),
     });
   };
   const hausCam = (t, s) => { const u = sanft(t, s.a + 0.9, s.b + 0.6); return { x: mix(-10, 60, u), y: mix(0, 26, u), z: mix(1, 1.09, u) }; };
@@ -165,7 +165,7 @@ export default (T) => {
 
   // ── 1.32 bis 1.35 · Licht: eine Sonne für beide · riesig: zwei Blöcke · ohne Ton: links bleibt doppelt so viel stehen; du willst alles dorthin tragen; rechts steht Rauch, der nicht weggeht ──
   const rech = spanne('Claude did the math', "Because CO2 doesn't fade");
-  const rechCam = (t, s0, s = rech(s0)) => { const v = s.r(R('Then why not put')); const f = s.r(R("Because CO2 doesn't fade")); return { x: kf(t, [[s.a - 0.6, -70], [v - 0.3, 60], [v + 0.9, -100, s2], [f - 0.2, -90], [f + 1.0, 40, s2], [s.b + 0.8, 70]]), y: kf(t, [[s.a, 0], [v, -8, s2], [f + 1, -4, s2]]), z: kf(t, [[s.a - 0.6, 0.99], [v - 0.3, 1.07], [f - 0.2, 1.04, s2], [f + 1.0, 1.08, s2], [s.b + 0.8, 1.11]]) }; };
+  const rechCam = (t, s0, s = rech(s0)) => { const v = s.r(R('Then why not put')); const f = s.r(R("Because CO2 doesn't fade")); return { x: kf(t, [[s.a - 0.6, -70], [v - 0.3, 60], [v + 0.9, -100, s2], [f - 0.2, -90], [f + 1.2, -104, s2], [s.b + 0.8, -84]]), y: kf(t, [[s.a, 0], [v, -8, s2], [f + 1, -4, s2]]), z: kf(t, [[s.a - 0.6, 0.99], [v - 0.3, 1.07], [f - 0.2, 1.04, s2], [f + 1.2, 1.02, s2], [s.b + 0.8, 1.06]]) }; };
   const rechBild = (ctx, t, s0, bloecke = true, s = rech(s0)) => {
     const d = s.r(R('Done fast, this prevents')); const v = s.r(R('Then why not put')); const f = s.r(R("Because CO2 doesn't fade")); const G = (p, von) => T.G(p, 0, von - 0.05);
     const z50 = G('twenty fifty', d);
@@ -186,7 +186,7 @@ export default (T) => {
     const rollt = (x) => 640 * Math.min(x, 0.9) + (x > 0.9 ? 640 * (1 - Math.exp(-1.35 * (x - 0.9))) / 1.35 : 0);
     const wo = rollt(v); const ende = 2500 + 74 * 5 * lin(n + 0.2, s.w('ends') + 0.1, t);
     const vor = sanft(t, n - 0.5, n + 0.55); const weg = s2(lin(s.w('ends') - 0.1, s.b - 0.47, t));
-    A.rampe(ctx, t, { ort: [mix(mix(1010, 540, vor), -330, weg), mix(mix(820, 450, vor), 280, weg)], weg: weg >= 1, bei: mix(wo, ende, vor), wagen: wo, ende, brems, da: sanft(t, n - 0.35, n + 0.5), wort: sanft(t, s.a - 0.1, s.a + 0.25), wort2: sanft(t, n - 0.1, n + 0.3), bretter: sanft(t, n, n + 0.4) });
+    A.rampe(ctx, t, { ort: [mix(mix(1010, 540, vor), -330, weg), mix(mix(820, 450, vor), 280, weg)], weg: weg >= 1, bei: mix(wo, ende, vor), wagen: wo, ende, brems, da: sanft(t, n + 0.5, n + 1.35), wort: sanft(t, s.a - 0.1, s.a + 0.25), wort2: sanft(t, n - 0.1, n + 0.3), bretter: sanft(t, n, n + 0.4) });
   };
 
   return [
@@ -198,7 +198,7 @@ export default (T) => {
     { id: R('Your phone buzzes'), draw: tisch },
     { id: R('It tells you how bad'), draw: tisch, out: (next, s) => A.punktfahrt((c, t, p) => tisch(c, t, s, p), (t) => halleCam(t, next.s), (t) => { const z = warnung(s); return lin(z.w('where to go') - 0.05, z.we('to go') + 0.1, t); }) },
     { id: R("Down the street there's"), draw: halleBild },
-    { id: R("It doesn't sound like genius"), draw: halleBild, out: (next, s) => lachenwisch({ von: (t) => { const [x, y] = A.becherOrt(912, 672, 1); const [px, py, z] = A.imBild(halleCam(t, s), 1, x, y - 62); return [px, py, 24 * z, 0.3]; }, lead: 0.45, dur: 1.15, kante: '#bfe8ff', seed: 9, unruhe: 0.12 }) },
+    { id: R("It doesn't sound like genius"), draw: halleBild, out: (next, s) => lachenwisch({ von: (t) => { const [x, y] = A.becherOrt(912, 672, 1); const [px, py, z] = A.imBild(halleCam(t, s), 1, x, y - 8 - 54 * 0.64); return [px, py, 15.4 * z, 0.3]; }, lead: 0.45, dur: 1.15, kante: '#bfe8ff', seed: 9, unruhe: 0.12 }) },
     { id: R('But countries with good'), draw: fluss, out: A.stegwirdgleis() },
     { id: R('In twenty twenty-one'), draw: strasse(), out: (next, s) => A.schildfaellt((t) => glS(t, s), (t) => berCam(t, next.s), (c, t) => strasse({ tafelDa: false })(c, t, s), (c, t) => ber({ ohneHeft: true })(c, t, next.s)) },
     { id: R('Vivek Shandas'), draw: ber(), out: (next, s) => openInto(((t) => { const [x, y, z] = A.imBild(berCam(t, s), 1, A.FOTO[0], A.FOTO[1]); return [x, y, A.FOTO[2] * z]; })(s.b)) },
@@ -209,14 +209,14 @@ export default (T) => {
     { id: R('So about a quarter'), draw: vier, out: A.erdwisch() },
     { id: R('Astra puts in more'), draw: kell, out: (next, s) => A.goldsonne({ von: (t) => { const [x, y, z] = A.imBild(kellCam(t, s), 1, A.KELLEN.x[2], A.KELLEN.y - 40); return [x, y, 120 * z]; }, nach: (t) => A.sonneKlein(sommCam(t, next.s), 0) }) },
     { id: R('But a warning only gets you'), draw: sommer },
-    { id: R('The next one can still be'), draw: sommer, out: (next, s) => portal({ A: (t) => A.feld(sommCam(t, s), 1, A.FENSTERLOCH), B: () => [960, 540, 1920, 1084], lead: 0.45, dur: 1.15, rad: 0.01 }) },
+    { id: R('The next one can still be'), draw: sommer, out: (next, s) => portal({ A: (t) => A.feld(sommCam(t, s), 1, A.FENSTERLOCH), B: () => [960, 540, 1920, 1084], lead: 0.45, dur: 1.15, rad: 0.01, weich: [0.04, 0.17] }) },
     { id: R('To slow that down, the machines'), draw: nacht },
     { id: R('Tonight, gas is escaping'), draw: nacht, out: (next, s) => A.deckenfall((c, t, hem, voll) => decke(c, t, next.s, dec(next.s), { hem, nurDecke: !voll })) },
     { id: R("It's methane, and it traps"), draw: (c, t, s) => decke(c, t, s) },
     { id: R('But it has one weakness'), draw: (c, t, s) => decke(c, t, s) },
     { id: R('After about twelve'), draw: (c, t, s) => decke(c, t, s), out: A.fadenwisch([1430, 960]) },
     { id: R('So you send out crews'), draw: trupps, out: (next, s) => A.rohrwisch() },
-    { id: R('They find the holes'), draw: dicht, out: schwenk({ dx: 1, lead: 0.4, dur: 1.0, saum: 420 }) },
+    { id: R('They find the holes'), draw: dicht, out: A.landet(schwenk({ dx: 1, lead: 0.4, dur: 1.0, saum: 420 })) },
     { id: R('They catch the gas'), draw: haldeBild },
     { id: R("You'd barely notice"), draw: haldeBild, out: (next, s) => A.filmwisch((t) => strCam(t, next.s), (t) => strLauf(t, next.s)) },
     { id: R('But the air would'), draw: strBild, out: (next, s) => A.eiswisch((t) => strCam(t, s), (t) => rechCam(t, next.s), (c, t) => rechBild(c, t, next.s, false)) },

@@ -7,7 +7,7 @@ import { kiSchild, MENGE, portal, SKEPSIS } from '../lib/s4b_teile.mjs';
 import { drehwisch, lachenwisch, schwenk } from '../lib/s5b_teile.mjs';
 import { flutwisch, tapetenwisch } from '../lib/s6_teile.mjs';
 import { kachelklapp } from '../lib/s4a_teile.mjs';
-import { nahtCD, vorn } from '../lib/s3_teile.mjs';
+import { vorn } from '../lib/s3_teile.mjs';
 import * as C from '../lib/s2_teile.mjs';
 
 const { ARM, armMix, feld, imBild, kiArme, sanft, schatten } = C;
@@ -31,6 +31,7 @@ export default (T) => {
     const dreht = sanft(t, s.b - 0.45, s.b);
     C.kartenhaus(ctx, t, hausCam(t, s), {
       dach: xo(lin(s.w('simple') - 0.05, s.w('simple') + 0.5, t)), rutscht: lin(falsch - 0.08, falsch + 0.75, t),
+      nachglanz: t < s.a + 0.849 ? 0 : 1 - sanft(t, s.a + 0.85, s.a + 1.6),
       wackel: (i) => 0.05 * nachher(t, [falsch + 0.05], 2.2, 2.6) * (i % 2 ? 1 : -1) + 0.055 * (i === 0 ? nachher(t, klopft.claude) : i === 3 ? -nachher(t, klopft.astra) : 0.6 * nachher(t, klopft.gemini)),
       leute: (c, ebene) => {
         const o = { t, h: 450, l: 0.4, r: 1, name: sanft(t, an - 0.5, an - 0.1), schrift: 30 };
@@ -127,7 +128,7 @@ export default (T) => {
 
   // ── 2.12, 2.13 · Licht: Schnee durchs Fenster · ohne Ton: du frierst in zwei Pullovern und liest nur die unterste Zeile, der kleine Globus an der Tür bleibt unbeachtet ──
   const stufe = spanne("You're not thinking about", "You're wearing two sweaters");
-  const stufeCam = (t, s0, s = stufe(s0)) => { const m = ab(s, "You're wearing two sweaters"); const u = q4(lin(m - 0.25, m + 0.95, t)); const v = sanft(t, s.w('looking') - 0.3, s.b + 0.5); return { x: mix(150, -40, u), y: mix(0, 40, u) + 60 * v, z: mix(1.0 + 0.06 * lin(s.a - 0.5, m + 0.4, t), 1.3, u) + 0.12 * v }; };
+  const stufeCam = (t, s0, s = stufe(s0)) => { const m = ab(s, "You're wearing two sweaters"); const u = q4(lin(m - 0.25, m + 0.95, t)); const v = sanft(t, s.w('looking') - 0.3, s.b + 0.5); return { x: mix(150, -40, u), y: mix(0, -6, u) + 22 * v, z: mix(1.0 + 0.06 * lin(s.a - 0.5, m + 0.4, t), 1.2, u) + 0.07 * v }; };
   const stufenbild = (ctx, t, s0, s = stufe(s0)) => C.stufenbild(ctx, t, stufeCam(t, s), { zieht: sanft(t, s.w('two') - 0.1, s.w('sweaters') + 0.3), zeile: sanft(t, s.w('looking') + 0.05, s.w('price') + 0.1), blick: sanft(t, s.w('looking') - 0.1, s.w('looking') + 0.5) });
 
   // ── 2.14 · Licht: von rechts oben auf das Papier · riesig: zwei Preise als Treppenstufen · ohne Ton: der Finger nimmt die niedrigere ──
@@ -203,7 +204,7 @@ export default (T) => {
   const antwort = spanne('Astra said twenty fifty', "It's a beautiful answer");
   const NULL = [C.TAFEL.x[0] + (0.84 + 0.33) * C.TAFEL.h, C.TAFEL.y - 0.5 * C.TAFEL.h]; // Mitte der ersten 0
   const nahCam = (() => { const z = 660 / C.TAFEL.h; return { z, x: NULL[0] - 960 - (RING[0] - 960) / z, y: NULL[1] - 540 - (RING[1] - 14 - 540) / z }; })();
-  const wandCam = (t, s0, s = antwort(s0)) => { const g = ab(s, 'So did Gemini'); const u = q4(lin(s.a + 0.25, s.w('fifty') + 0.15, t)); const v = q4(lin(g - 0.35, g + 0.7, t)); const w = sanft(t, ab(s, "It's a beautiful answer") - 0.3, s.b + 0.4); return { x: mix(mix(nahCam.x, -200, u), 30, v), y: mix(mix(nahCam.y, -46, u), 0, v), z: Math.exp(mix(mix(Math.log(nahCam.z), Math.log(1.3), u), Math.log(mix(0.95, 0.99, w)), v)) }; };
+  const wandCam = (t, s0, s = antwort(s0)) => { const g = ab(s, 'So did Gemini'); const u = q4(lin(s.a + 0.25, s.w('fifty') + 0.15, t)); const v = q4(lin(g - 0.35, g + 0.7, t)); const w = sanft(t, ab(s, "It's a beautiful answer") - 0.3, s.b + 0.4); return { x: mix(mix(nahCam.x, -200, u), 30, v), y: mix(mix(nahCam.y, -46, u), 0, v), z: Math.exp(mix(mix(Math.log(nahCam.z) + 0.05 * lin(T.MR(2), s.a + 0.6, t), Math.log(1.3), u), Math.log(mix(0.95, 0.99, w)), v)) }; };
   const zweimal = (ctx, t, s0, s = antwort(s0)) => {
     const g = ab(s, 'So did Gemini');
     const b = s.w('beautiful');
@@ -225,7 +226,7 @@ export default (T) => {
 
   // ── 2.31, 2.32 · Licht: Schiefer · riesig: die leere Strecke von dreizehn Jahren · ohne Ton: Claude steht weit abseits mit einer ganz anderen Zahl ──
   const abseits = spanne('Claude was the odd one', 'Its date was more');
-  const abseitsCam = (t, s0, s = abseits(s0)) => { const m = ab(s, 'Its date was more'); const u = q4(lin(m - 0.25, s.w('years') + 0.35, t)); return { x: mix(3150, 1345, u) + 40 * lin(s.a - 0.5, m, t), y: mix(30, -250, u), z: Math.exp(mix(Math.log(1.04), Math.log(0.385), u)) }; };
+  const abseitsCam = (t, s0, s = abseits(s0)) => { const m = ab(s, 'Its date was more'); const u = q4(lin(m - 0.25, s.w('years') + 0.35, t)); return { x: mix(3150, 1838, u) + 40 * lin(s.a - 0.5, m, t), y: mix(30, -240, u), z: Math.exp(mix(Math.log(1.04), Math.log(0.495), u)) }; };
   const einzeln = (ctx, t, s0, s = abseits(s0)) => {
     const m = ab(s, 'Its date was more');
     C.jahreswand(ctx, t, abseitsCam(t, s), { schreibt: [1, 1, s2(lin(s.a - 0.1, m + 0.1, t))], felder: lin(m - 0.1, s.w('later') + 0.1, t), blick: [0.9, 0.9, mix(0.4, -0.7, sanft(t, m + 0.2, m + 0.8))], staunt: sanft(t, m + 0.4, m + 1), namen: 1 - sanft(t, m - 0.1, m + 0.35) });
@@ -233,7 +234,7 @@ export default (T) => {
 
   // ── 2.33, 2.34 · Licht: der Scheinwerfer über der Matte · ohne Ton: drei Rivalen in drei Ecken, jeder unter seiner eigenen Zahl, dann springen sie auf und machen sich breit ──
   const ringSpanne = (s) => { const a = s.r(R('Remember, these are rivals')); return { ...s, a, b: s.e(R("You'd expect each of them")), w: (p, n) => T.G(p, n ?? 0, a - 0.05) }; };
-  const ringCam = (t, s0, s = ringSpanne(s0)) => { const u = sanft(t, s.a - 0.4, s.b + 0.5); return { x: mix(-44, 44, u), y: mix(-14, 20, u), z: mix(1.0, 1.07, u) }; };
+  const ringCam = (t, s0, s = ringSpanne(s0)) => { const u = sanft(t, s.a - 0.4, s.b + 0.5); return { x: mix(-44, 44, u), y: mix(30, 66, u), z: mix(1.0, 1.07, u) }; };
   const ringbild = (ctx, t, s0, s = ringSpanne(s0)) => {
     const d = s.w('defend');
     const r = s.w('rivals');
@@ -258,7 +259,7 @@ export default (T) => {
   const wettCam = (t, s0, s = wette(s0)) => {
     const z = wettZeit(s);
     const [x, y, l] = glide(t, [
-      [s.a + 0.6, [930, 470, Math.log(1.16)]], [z.zeigt - 0.12, [940, 500, Math.log(1.12)]], [z.zeigt + 0.95, [1010, 2330, Math.log(1.0)]], [z.astra - 0.35, [1010, 2320, Math.log(1.03)]],
+      [s.a + 0.6, [930, 396, Math.log(1.16)]], [z.zeigt - 0.12, [940, 416, Math.log(1.12)]], [z.zeigt + 0.95, [1010, 2330, Math.log(1.0)]], [z.astra - 0.35, [1010, 2320, Math.log(1.03)]],
       [z.astra + 0.75, [560, 1080, Math.log(1.32)]], [z.sagtA + 0.1, [680, 1100, Math.log(1.24)]], [z.sagtA + 1.1, [1000, 1130, Math.log(1.06)]], [z.fragt - 0.25, [1040, 1150, Math.log(1.06)]],
       [z.fragt + 0.65, [560, 1690, Math.log(1.3)]], [z.sagtB + 0.15, [600, 1700, Math.log(1.26)]], [z.sagtB + 1.0, [1000, 1740, Math.log(1.06)]], [z.sagtB + 1.95, [1020, 1760, Math.log(1.06)]], [s.b + 0.15, [1400, 2310, Math.log(1.22)]],
     ]);
@@ -376,7 +377,7 @@ export default (T) => {
     treppe: dunkel(treppe, [960, 470, 1100, 760], 0.5, 0.92),
     angebote: dunkel(angebote, [960, 560, 1150, 700], 0.32, 0.8),
     stufenbild: dunkel(stufenbild, [900, 520, 1150, 760], 0.48, 0.82),
-    preis: dunkel(preis, [1080, 560, 1100, 640], 0.31, 0.72),
+    preis: dunkel(preis, [1180, 560, 1250, 700], 0.42, 0.8),
     schnitt: dunkel(schnitt, [960, 540, 1250, 780], 0.7, 0.92),
     regnet: dunkel(regnet, [960, 620, 1200, 760], 0.55, 0.88),
     tanke: dunkel(tanke, [1100, 560, 1050, 640], 0.45, 0.9),
@@ -414,7 +415,7 @@ export default (T) => {
     { id: R('One is a new furnace'), draw: L.angebote },
     { id: R('The other is a heat pump'), draw: L.angebote, out: C.blattfall({ lead: 0.45, dur: 0.95 }) },
     { id: R("You're not thinking about"), draw: L.stufenbild },
-    { id: R("You're wearing two sweaters"), draw: L.stufenbild, out: (next, s) => portal({ A: (t) => { const c = stufeCam(t, stufe(s)); return feld(c, 1, [900, 760, 480, 270]); }, B: () => [960, 540, W, H], lead: 0.42, dur: 1.0, rad: 0.02, weich: [0.04, 0.5] }) },
+    { id: R("You're wearing two sweaters"), draw: L.stufenbild, out: (next, s) => portal({ A: (t) => { const c = stufeCam(t, stufe(s)); return feld(c, 1, [890, 676, 530, 318]); }, B: () => [960, 540, W, H], lead: 0.42, dur: 1.0, rad: 0.02, weich: [0.02, 0.2] }) },
     { id: R('If the clean one'), draw: L.preis, out: C.muenzwisch({ lead: 0.45, dur: 1.05 }) },
     { id: R('And without noticing'), draw: L.schnitt, out: C.topfsog({ lead: 0.42, dur: 1.1 }) },
     { id: R('Enough nights like that'), draw: L.regnet },
@@ -423,7 +424,7 @@ export default (T) => {
     { id: R('In twenty twenty-six, governments'), draw: L.preistafel, out: C.goldlauf({ lead: 0.45, dur: 1.1 }) },
     { id: R('Claude would give most'), draw: L.strasse, out: C.topfsturz({ lead: 0.45, dur: 1.1 }) },
     { id: R('Only a part would'), draw: L.topfgrund },
-    { id: R('And if that money'), draw: L.topfgrund, out: C.staubzug({ lead: 0.42, dur: 1.1 }) },
+    { id: R('And if that money'), draw: L.topfgrund, out: C.tropfenwisch({ von: (t, s) => imBild(grundCam(t, grund(s)), 1, 1180, 292), lead: 0.42, dur: 1.1 }) },
     { id: R('The tap still closes'), draw: L.muehle },
     { id: R('It just closes later'), draw: L.muehle, out: flutwisch(0.45, 1.15) },
     { id: R('So I asked all three'), draw: L.ausgabe, out: C.kreisglut({ von: (t, s) => { const [x, y, z] = imBild(ausCam(t, s), 1, C.KREISORT[0], C.KREISORT[1]); return [x, y, C.KREISORT[2] * z, C.KREISORT[3] * z]; }, bis: () => RING, lead: 0.4, dur: 1.05 }) },
@@ -452,6 +453,6 @@ export default (T) => {
     { id: R('The machines that pull CO2'), draw: L.rauch, out: tapetenwisch(0.45, 1.1) },
     { id: R('But almost everything else'), draw: L.kasten2 },
     { id: R("Mostly, it's us"), draw: L.kasten2, out: (next, s) => portal({ A: (t) => feld(kasten2Cam(t, s), 1, C.KASTEN.spiegel), B: () => [960, 540, W, H], lead: 0.45, dur: 1.15, rad: 0.06, kante: P.g2 }) },
-    { id: R('Claude doubts that voters'), draw: L.seil, out: nahtCD },
+    { id: R('Claude doubts that voters'), draw: L.seil, out: (next) => C.nahtZuD(next.s) },
   ];
 };

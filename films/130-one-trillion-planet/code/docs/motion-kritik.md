@@ -536,3 +536,217 @@ Zahlen gegen `skript/faktencheck-v10.md`: 3.34/3.35 (37 und 4 von 100) und 4.13/
 | 4.18 bis 4.20 | Das Schloss hängt lose, wer will, geht durch | trifft genau |
 | 4.21, 4.22 | Die Rechnung wird eine Stufe, du stolperst darüber | trifft genau |
 | 4.23 | Die drei schieben PRICE vom bequemen Weg über den steilen Grat | trifft genau, erst nach dem Umbau |
+
+## Figuren in Hook und 5.31 bis 5.33
+
+Geändert am 30.12.: H.09, H.10, H.11, H.13, H.14 (`scenes/hook.mjs`, neu `lib/hook_figuren.mjs`, kleine Zusätze in `lib/hook_teile.mjs`) und 5.31 bis 5.33 (`scenes/s5b.mjs`, `lib/s5b_teile.mjs`). Texte, Timing und Satzbilder sind geblieben. Vorher und nachher verglichen als Streifen und als Standbilder in 1080p. Die Noten habe ich selbst auf die eigene Arbeit vergeben, ein fremder Blick steht noch aus.
+
+| Szene | Befund | vorher (nur Köpfe) | nachher |
+|---|---|---|---|
+| H.09 | Die drei kommen hinter dem Tisch hoch, jeder Kopf steigt in seinen Ring. Bei „compete“ zeigen sie aufeinander, Funken an den Fingern. Wer genannt wird, meldet sich, sein Schild klappt auf dem Tisch hoch, am Ende streiten sie weiter. Ab etwa 0:38 sind alle drei Logos zu erkennen | 7 | 8,5 |
+| H.10 | Sie stehen mit Schatten auf dem Papier: Claude und GPT Astra zeigen auf den Topf, Gemini reißt die Arme hoch, später schauen sie auf das kleine Haus. Etwas klein, der Topf bleibt die Hauptsache | 7 | 8 |
+| H.11 | Jede steht in ihrer Nische und zeichnet auf einem Bogen vor der Brust. Weißer Bogen auf GPT Astras weißem Mantel trennt sich schwächer als bei den anderen | 7,5 | 8 |
+| H.13 | Sie bringen ihre Bögen von den Seiten und zeigen darauf. Rechts stehen zwei dicht beieinander, GPT Astra nah am Bildrand | 7,5 | 8 |
+| H.14 | Claude geht aus H.13 mit zur Wand, zeigt auf den letzten Hahn und verdeckt keinen der zehn. Er ersetzt das Logo neben dem Namen und ist mit 344 px die kleinste Figur | 8 | 8 |
+| 5.31 bis 5.33 | Claude steht statt des Leuchtturms auf der Mole und leuchtet mit einer Hafenlampe Zeile für Zeile an, der Arm folgt dem Kegel | 7,5 | 8,5 |
+
+**Gesamt für die geänderten Szenen: 8.**
+
+- **Übergänge:** H.08 → H.09, H.09 → H.10, H.10 → H.11 und H.13 → H.14 Bild für Bild angesehen. H.15 → 1.01 in zwölf Standbildern: Das Dunkel schließt sich auch über Claude, niemand wird durchsichtig. `pruefen.mjs`: kein Sprung an den Nähten, Schrift lesbar, nichts unter y = 885. `pruefen.py`: Hook ohne Sprünge und Blitze. Am Kai ein gemeldeter Sprung bei 14:24.27, der auch vorher schon gemeldet wurde: Er liegt in der vorbeiziehenden Wolkenbank, im Ausschnitt ist nichts zu sehen.
+- **Bewegung (Median):** 0:35 bis 1:06 von 0,42 auf 0,54, Stillstand von 7,3 auf 5,5 %. Das bleibt unter dem Ziel von 0,8, ist aber nicht hektisch. Kai 0,68 → 0,69.
+- **Rechenzeit in 1080p (Median, nebenan liefen andere Renderer, Last 4 bis 5 auf 4 Kernen):** H.09 231 ms, H.10 225 ms, H.13 170 ms, H.14 141 ms, Kai 123 ms. **Über 250 ms:** H.11 mit 257 ms (vorher 192) und der Übergang H.09 → H.10 mit 271 ms (vorher 234). Einzelne Bilder liegen höher, beim ersten Zeichnen großer Flächen auch vorher schon.
+- **Noch offen:** `docs/MOTION.md` und `docs/shots.md` beschreiben an diesen Stellen noch Scheiben und Leuchtfeuer.
+
+## Station A, Runde 1
+
+Geprüft: 1:05 bis 3:12, Zeilen 1.01 bis 1.38, dazu die Nähte H.16 → 1.01 und 1.38 → 1.39. 1.13 ist ein echter Clip und hier nur Platzhalter, nicht bewertet. Grundlage: Vorschau in halber Größe ohne Ton, Bögen, Streifen der Übergänge, Standbilder.
+Werkzeuge vorher: `pruefen.mjs` in Stücken: SCHRIFT 1.06 (HEAT WARNING 23 px), KANTE am Anfang von 1.11 → 1.12 und am Ende von 1.28 → 1.29 · `pruefen.py`: 18 Sprünge, alle angesehen, harmlos (Zähler, Kreiskanten, Decke), 0 harte Schnitte, ohne Clip Bewegung Median 0,82 und p90 4,95, Stillstand 0,9 %, Helligkeit 94,8.
+Werkzeuge nachher: `pruefen.mjs` ohne Kante und ohne Schriftfund, KURZ bei 1.01, 1.27, 1.28, 1.29, 1.32, 1.37 (0,8 bis 1,5 s) · `pruefen.py`: 25 Sprünge, nur stichprobenweise angesehen, dort harmlos, 0 harte Schnitte, ohne Clip Median 0,81 und p90 5,04, Stillstand 0,8 %, Helligkeit 94,3 (Ziel 79 bis 90).
+
+Die erste Spalte stand fest, bevor etwas geändert wurde. Die zweite vergibt derselbe Kritiker nach seiner eigenen Ausbesserung, sie ist also nicht unabhängig.
+
+| | Note vorher | nach der Ausbesserung |
+|---|---|---|
+| Bild zeigt den Satz | 8 | 8,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 8 | 8 |
+| Eigene Motive | 8,5 | 8,5 |
+| Bewegung und Kamera | 7,5 | 8 |
+| Übergänge | 6,5 | 8 |
+| Abwechslung | 8 | 8 |
+| **Gesamt** | **7** | **8** |
+
+Es tragen der Gasschleier, die Steppdecke, der Fluss aus Laternen und die Schichten. Unter der 8 hielten die Station vor allem Übergänge mit Doppelbelichtung oder einfarbigem Bild.
+
+### Motiv-Abgleich
+Alle Bilder eigen.
+
+### Die fünf schwächsten Szenen (Stand vorher, alle fünf behoben)
+**1. 1.36 → 1.37 Rampe · 3:06**
+Was stört: rund 10 Bilder Doppelbelichtung mit zwei Figuren, danach liegt die Stange mit METHANE vor dem Gesicht.
+Stattdessen: Der Rauchboden kippt, die Kamera fährt an ihm entlang, er geht in die Bretter der Rampe über. Die Hände liegen am Hebel, das Gesicht ist frei.
+Code: `lib/s1a_teile.mjs` `kippwisch`
+
+**2. 1.38 CO2 und See · 3:09**
+Was stört: Rampe und Rauch laufen über CLAUDE, der Satz zu CO2 ist nicht zu verstehen.
+Stattdessen: Der CO2-Beat hat etwa 1 s für sich, erst danach steigt der See.
+Code: `scenes/s1a.mjs` `ramBild`
+
+**3. 1.19 → 1.20 Goldsonne · 2:15**
+Was stört: etwa 0,4 s lang ein rein gelbes Bild.
+Stattdessen: Die Sonne füllt nie das ganze Bild, an den Seiten sieht man erst die Kellen, dann das Fenster.
+Code: `lib/s1a_teile.mjs` `goldsonne`
+
+**4. 1.04 → 1.05 Dach · 1:20**
+Was stört: CLAUDE und GPT ASTRA werden durchsichtig, die Riegelschrift läuft angeschnitten aus dem Bild.
+Stattdessen: Das Haus wächst mit weichem Saum von innen nach außen, die Riegelschrift erlischt vorher.
+Code: `lib/s1a_teile.mjs` `dachfahrt`; `scenes/s1a.mjs` `bauCam`
+
+**5. 1.12 Bericht von 2009 · 1:45**
+Was stört: Titel „HEAT IN THE CITY“ und Balkendiagramm sind erfunden und sehen wie eine echte Quelle aus.
+Stattdessen: nur REPORT, 2009 und graue Zeilen, dazu eine gezeichnete Stadt unter der Sonne ohne Titel und Zahlen. Das Straßenschild dreht sich um, seine Rückseite ist der Bericht.
+Code: `lib/s1a_teile.mjs` `schildfaellt`
+
+### Muss
+Keiner offen.
+
+### Kann
+- 1.03: Die Leute stehen vor dem Riegel, das Stemmen ist kaum zu sehen.
+- 1.18: Die Kelle bewegt sich ohne Hand.
+- 1.21 → 1.22: Die Figuren sind etwa 5 Bilder lang überblendet.
+- 1.24: Die Decke sieht aus der Nähe etwas nach Dachschindeln aus.
+- 1.27 bis 1.29: drei sehr kurze Bilder hintereinander.
+- 1.32 bis 1.35: 14 s dieselbe frontale Aufteilung, wenig Bewegung.
+- Helligkeit etwas über dem Zielbereich.
+
+### Bleibt so
+Umschläge und drei KIs, Auftrag als Bauwerk, Haus mit Thermometer, Punkteweg wird Gehweg, Turnhalle, Fluss aus Laternen, schmelzende Schienen, Mauer am Fluss, Teppich über dem Kanalnetz, Goldrohr in den Topf, drei Kellen, Gasschleier, Decke mit Faden, Filmstreifen, Eisblöcke werden Gläser, Schichten.
+
+### Selbst ausgebessert
+Außer den fünf Szenen oben:
+- 1.06: HEAT WARNING von 34 auf 64 px.
+- 1.36: 1700s, 1800s, 1900s und 1950s sind weg, sie stehen weder im Skript noch im Faktencheck. Jetzt TODAY, 50, 100, 200 YEARS AGO als reine Zeitachse, dazu STAYS FOR CENTURIES (belegt). Die Figur steht links von der Schrift.
+- 1.28 → 1.29: Kante weg, der Schwenk läuft weich aus, das Gas in den Rohren gleitet.
+- 1.09: Pappbecher kleiner. 1.21: Sonne größer, Schrift frei von der Fenstersprosse. 1.22/1.23: Schleier wachsen als ganze Fahne. 1.31: Lücke in YEARS, NOT DECADES geschlossen. 1.35: Figur bleibt ganz im Bild.
+
+Dateien: `scenes/s1a.mjs`, `lib/s1a_teile.mjs`. H.16 → 1.01 und 1.38 → 1.39 sind sauber. Die Tabelle Satz für Satz fehlt in diesem Abschnitt.
+
+## Station C, Runde 1
+
+Geprüft: 5:21 bis 7:58, Zeilen 2.01 bis 2.51 samt den Nähten 1.80 → 2.01 und 2.51 → 3.01. Grundlage: Vorschau in halber Größe ohne Ton, Bogen alle 0,5 s, Streifen aller Übergänge, 40 Standbilder. Nach dem Umbau ist die ganze Strecke neu gerechnet und noch einmal als Bogen angesehen, Bild für Bild nur die geänderten Übergänge. Alles in halber Größe, in 1080p nicht geprüft.
+Die Noten der ersten Spalte standen fest, bevor etwas geändert wurde. Die zweite Spalte vergibt derselbe Kritiker nach seiner eigenen Ausbesserung, sie ist also nicht unabhängig.
+
+Werkzeuge vorher: `pruefen.mjs` 3 KANTEN (1.80 → 2.01 Anfang und Ende, 2.51 → 3.01 Ende), SCHRIFT an 2.11, 2.39, 2.40, 2.44 · `pruefen.py` 8 Sprünge (1 echt: 7:56,8), 0 Blitze, 1 harter Schnitt (Werbepause 2, gewollt), Bewegung 0,81, p90 3,94, Stillstand 1,9 %, Helligkeit 90.
+Werkzeuge nachher, in vier Stücken von 40 s: `pruefen.mjs` 1 KANTE (1.80 → 2.01, Anfang, liegt bei Station B), SCHRIFT nur noch an 2.39, 2.40 und 2.44, wo die Schrift aus dem Bild fährt, nachdem sie zu lesen war · `pruefen.py` 7 Sprünge, alle in Wischbewegungen, keiner echt, 0 Blitze, Bewegung 0,79 (knapp unter dem Ziel 0,8), p90 3,98, Stillstand 1,2 %, Helligkeit 90.
+
+| | vorher | nachher |
+|---|---|---|
+| Bild zeigt den Satz | 7,5 | 8,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 7,5 | 8 |
+| Eigene Motive | 8,5 | 8,5 |
+| Bewegung und Kamera | 7,5 | 8 |
+| Übergänge | 7 | 8 |
+| Abwechslung | 8,5 | 8,5 |
+| **Gesamt** | **7,5** | **8** |
+
+Die Ideen trugen von Anfang an, gestört haben abgeschnittene Köpfe, zu lange Arme und Dinge, die man erst erraten musste. Nach dem Umbau ist die Station sendefähig, offen ist nur der Anfang der Naht 1.80 → 2.01 in der Datei von Station B.
+
+### Motiv-Abgleich
+Kein Treffer. Verwandt, aber anderer Ort und andere Aussage: #110 Zapfsäule ONE GOOD ANSWER und Briefkästen 1 IN 4, #129 Emailletopf THE POT und Insel aus Briefkästen, #117 und #131 Treppen.
+
+### Die fünf schwächsten Szenen (Stand vorher, alle fünf behoben)
+**1. 2.07 Die Vorstadt · 5:35 bis 5:38**
+Was stört: In den hinteren Reihen liegen die Kellerlichter mitten auf den Dächern davor, „basements“ ist nicht zu lesen.
+Jetzt: Der Blick ist steiler, in vier Reihen sieht man unter jedem Haus das Kellerfenster. Verdeckte Fenster bleiben aus, der Schein liegt nur noch auf Wand und Schnee.
+Code: `lib/s2_teile.mjs` `VORSTADT`, `REIHE`, `freieFenster`, `vorstadtbild`.
+
+**2. 2.42 Other people's money · 7:15 bis 7:21**
+Was stört: Die Beutel sehen aus wie gestapelte Steine.
+Jetzt: Zugebundene Säcke mit Schnur und $, sechs je Turm. Sie fallen zusammen, und die Mulden mit 2050 sinken mit.
+Code: `beutel`, `beutelturm`.
+
+**3. 2.25, 2.27 bis 2.31 Kreide · 6:35 bis 6:51**
+Was stört: Die Arme werden doppelt so lang wie der Körper und liegen über dem Logo. Die Kreide hat aus der Nähe Striche wie eine Straßenmarkierung.
+Jetzt: Gemini geht mit dem Kreis mit. An der langen Wand steckt die Kreide in einem Halter, der Arm behält seine Länge. Die Kreide hat Korn und einen rauen Rand, die Wand ist ruhig.
+Code: `KREISORT`, `kreideausgabe`, `jahreswand` (`stab`), `kreidestrich`, `tafelwand`.
+
+**4. 2.12, 2.13, 2.35 Abgeschnittene Köpfe · 5:52 und 6:58**
+Was stört: Dein Kopf ist oben ab, dazu flache blassgelbe Ärmel.
+Jetzt: Der Kopf bleibt im Bild, die Ärmel passen zum Mantel.
+Code: `scenes/s2.mjs` `stufeCam`, `wettCam`, `lib/s2_teile.mjs` `mensch`.
+
+**5. 2.32 Mehr als zehn Jahre später · 6:51 bis 6:54**
+Was stört: Die Figuren sind winzig, oben und unten ist alles leer, die Wand zeigt ein gespiegeltes Streifenmuster.
+Jetzt: Näher dran, nur Geminis 2050 und Claudes 2063, darüber eine Kreideklammer mit 13 YEARS LATER.
+Code: `abseitsCam`, `jahreswand`.
+
+### Muss
+**Offen, in der Datei von Station B:** 1.80 → 2.01, 5:21,05. Karten und goldener Tropfen springen am Anfang der Naht auf. In `lib/s1b_teile.mjs`, `nahtBC`:
+- `ctx.globalAlpha *= weg;` vor `plankarte` wird `ctx.globalAlpha *= weg * s2(lin(0, 0.16, u));`
+- `tropfen(ctx, 1390, 560, 46, { schein: 1 });` wird `tropfen(ctx, 1390, 560, 46, { schein: 1, a: s2(lin(0, 0.3, u)) });`
+
+In einer Kopie erprobt: `pruefen.mjs` meldet dann von 5:17 bis 5:27 nichts mehr. Hier nicht eingebaut, weil die Datei zu Station B gehört.
+
+Behoben, außer den fünf Szenen oben:
+- 2.05, 2.06: Die Trennlinien der Drittel laufen nicht mehr durch die Zeichen, nur Marken am Rand.
+- 2.11 → 2.12: kein leeres cremefarbenes Bild mehr, das Blatt ist schmaler und bedruckt.
+- 2.13 → 2.14: keine Doppelbelichtung mehr, das neue Bild geht genau auf den beiden Blättern auf.
+- 2.17 → 2.18: Die Kellerdecke endet nicht mehr mit harter Kante im Himmel.
+- 2.30: Das Baby hat ein lesbares Gesicht, Mütze und Ohr.
+- 2.36: Die Jahreszahlen stehen auf Schildern am Fuß der Mulden, nicht mehr halb auf der Öffnung.
+- 1.80 → 2.01, Ende: Der doppelte Schein des Tropfens klingt aus.
+- 2.51 → 3.01: Die Frau steht am Ende genau da, wo 3.01 sie zeichnet (`nahtZuD`).
+
+### Kann
+- 13 YEARS LATER in 2.32 steht nicht im Skript, dort heißt es „more than ten years later“. Die Zahl folgt aus 2063 minus 2050. Wer es lieber beim Wortlaut lässt, tauscht nur den Text in `jahreswand`.
+- 2.47, 2.49: Claude und Gemini stehen am Rand und sind zum Teil vom Deckel verdeckt. `werkzeugkasten`.
+- 2.48: Der Rauch wirkt etwas fest, fast wie Felsen. `rauchbild`.
+- 2.19, 2.20: Die obere Bildhälfte ist leer.
+- 2.17 → 2.18: Etwa vier Bilder lang liegt links noch ein blasser Streifen der Höhle im Himmel. Fällt im Lauf kaum auf.
+- 2.04, 2.23, 2.31, 2.39, 2.47 stehen ohne Übergang nur 0,8 bis 1,2 s, 2.23 und 2.39 bleiben dabei im selben Bild.
+- Rechenzeit in halber Größe im Mittel 180 bis 250 ms je Bild. Die einzelnen Bilder um 310 ms sind nicht beschleunigt.
+- `docs/MOTION.md` beschreibt bei 2.22 → 2.23 noch die Staubbank (jetzt fällt der letzte Tropfen), bei 2.27 bis 2.31 die Kreide in der Hand und bei 2.42 die Beutel als Stapel.
+
+### Bleibt so
+Der Riesentopf (2.04), die Flamme geht aus (2.08), die Treppe (2.09), die Münze im Schnitt (2.15), der Goldregen (2.16), die einsame Zapfsäule (2.18), der Topfgrund mit den drei Köpfen (2.21, 2.22), die Erde als Herdplatte (2.26), die Murmelbahn mit den Zitaten (2.38 bis 2.40), die dreizehn Sonnen (2.43, 2.44), wir im Spiegel (2.50), das Seil durch die Jahreszeiten (2.51) und die Übergänge mit Münze, Schlauch, Bettchen und Zug.
+
+### Selbst ausgebessert
+Außer den Muss-Punkten: 2.03 Klangringe nur noch auf dem Blech. 2.11 GAS blendet aus, bevor es am Rand hängt. 2.14 heller, die Hand ist besser zu sehen. 2.22 → 2.23 statt unscharfer Staubwolken fällt der letzte Tropfen, darin liegt schon der Hahn. 2.27 langsame Fahrt statt Stillstand. 2.33, 2.34 Namen hell auf dunklen Schildern und über der Untertitelzone. 2.47 bis 2.50 Hammer, Schraubendreher und Schlüssel im Deckel, ein Schloss statt der zwei gelben Lampen, der Kasten steht auf einer Werkbank.
+
+Dateien: `scenes/s2.mjs`, `lib/s2_teile.mjs`. Nichts an anderen Stationen geändert.
+
+### Satz für Satz, Stand nachher
+| Zeile | Ohne Ton zu sehen | Trifft |
+|---|---|---|
+| 2.01, 2.02 | Kartenhaus aus den vier Zeichen, das Dach rutscht ab, drei KIs klopfen es ab | trifft genau |
+| 2.03 | Claude klopft an den Topf, er ist fast leer | trifft genau |
+| 2.04 | Schiff, Hochhaus, Schloss und Zug passen in den Topf | trifft genau |
+| 2.05, 2.06 | Ein Topf füllt ein Drittel der Rinne, zwei fehlen | trifft genau |
+| 2.07 | Unter jedem Haus geht ein Kellerlicht an | trifft genau, erst nach dem Umbau |
+| 2.08 | Die Ofenflamme geht aus, der Raum wird kalt | trifft genau |
+| 2.09 | Der Handwerker hält oben an der Treppe zwei Blätter hoch | trifft genau |
+| 2.10, 2.11 | Der Ofen brennt am Gasrohr, die Pumpe dreht nur | trifft genau |
+| 2.12, 2.13 | Du frierst über den beiden Blättern, der kleine Globus bleibt unbeachtet | trifft genau |
+| 2.14 | Zwei Preise als Stufen, der Finger nimmt die niedrigere | trifft genau |
+| 2.15 | Du liest, die Münze fällt durch den Spalt in den zweiten Topf | trifft genau |
+| 2.16, 2.17 | Aus allen Kellern regnet Gold, der dritte Topf bleibt leer | trifft genau |
+| 2.18 | Claude leuchtet eine Zapfsäule an | trifft genau |
+| 2.19 | Gold läuft von den Ämtern in die Preistafel, Öl, Gas und Kohle werden billiger | trifft genau |
+| 2.20 | Derselbe Schlauch füllt Briefkästen, danach steigt der Preis | trifft genau |
+| 2.21, 2.22 | Auf dem Topfgrund tropft es, dann nichts mehr | trifft genau |
+| 2.23, 2.24 | Das Rad dreht langsam, das Wasser steigt | trifft genau |
+| 2.25 | Du verteilst Kreide an drei KIs | trifft genau |
+| 2.26 | Die Erde glüht als Herdplatte | trifft genau |
+| 2.27 bis 2.29 | Zweimal 2050, beide verbeugen sich im Lampenlicht | trifft genau |
+| 2.30 | Aus dem Bettchen wird das erste eigene Zimmer | trifft genau |
+| 2.31, 2.32 | Claude schreibt 2063, weit weg von 2050 | trifft genau |
+| 2.33, 2.34 | Drei Rivalen im Ring, jeder unter seiner Zahl | trifft genau |
+| 2.35 bis 2.40 | Astra und Gemini schicken ihre Murmeln zu Claudes 2063 | trifft genau |
+| 2.41 | Drei Murmeln in einer Mulde, zwei leer | trifft genau |
+| 2.42 | Die Geldsäcke unter 2050 fallen zusammen | trifft genau, erst nach dem Umbau |
+| 2.43, 2.44 | Dreizehn Sonnen zwischen 2050 und 2063, das Feld verdorrt | trifft genau |
+| 2.45 | THE PLAN kommt als Zug, aber LATE | trifft genau |
+| 2.46 | Zehn Hähne, einer tropft noch | trifft genau |
+| 2.47 | Das Werkzeug liegt da | trifft |
+| 2.48 | Winzige Maschine vor einem Berg aus CO₂ | trifft, Rauch etwas fest |
+| 2.49, 2.50 | Fast alle Fächer leuchten, im Spiegel stehen wir | trifft genau |
+| 2.51 | Einer nach dem anderen lässt das Seil los, eine verschränkt die Arme | trifft genau |

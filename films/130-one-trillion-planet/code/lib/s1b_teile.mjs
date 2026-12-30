@@ -1070,7 +1070,6 @@ export const nahtBC = (vorher) => ({ // die Zeichen lösen sich von der Hand und
     if (u <= 0) return before(ctx);
     if (u >= 1) return after(ctx);
     before(ctx);
-    const g = s2(lin(0, 0.6, u));
     ctx.save(); ctx.globalAlpha *= s2(lin(0.05, 0.6, u)); flaeche(ctx, '#0b1030'); ctx.restore();
     ctx.save(); ctx.globalAlpha *= s2(lin(0.55, 1, u)); after(ctx); ctx.restore();
     const [hx, hy, hg, roll] = vorher(t, s);
@@ -1078,10 +1077,9 @@ export const nahtBC = (vorher) => ({ // die Zeichen lösen sich von der Hand und
     for (const [i, name] of ZEICHEN.entries()) {
       const v = q4(lin(0.04 * i, 0.55 + 0.05 * i, u)); const [zx, zy, zg] = zeichenOrt(name, hx, hy, hg, roll);
       const [kx, ky, kw] = KARTEN[i];
-      if (weg > 0) { ctx.save(); ctx.globalAlpha *= weg; plankarte(ctx, name, mix(zx, kx, v), mix(zy, ky, v) - 90 * Math.sin(Math.PI * v), mix(zg * 1.9, 360, v), { dreh: mix((roll * Math.PI) / 180, kw, v), schmal: 1 - s2(lin(0, 0.3, u)), dunkel: 0.12 * (i % 2) }); ctx.restore(); }
+      if (weg > 0) { ctx.save(); ctx.globalAlpha *= weg * s2(lin(0, 0.16, u)); plankarte(ctx, name, mix(zx, kx, v), mix(zy, ky, v) - 90 * Math.sin(Math.PI * v), mix(zg * 1.9, 360, v), { dreh: mix((roll * Math.PI) / 180, kw, v), schmal: 1 - s2(lin(0, 0.3, u)), dunkel: 0.12 * (i % 2) }); ctx.restore(); }
     }
-    tropfen(ctx, 1390, 560, 46, { schein: 1 });
-    void g;
+    tropfen(ctx, 1390, 560, 46, { schein: 1, a: s2(lin(0, 0.3, u)) });
   },
 });
 /** 1.79 → 1.80: die Hand bleibt, hinter ihr wird aus dem Morgenhimmel die Wand mit den zehn Hähnen */
