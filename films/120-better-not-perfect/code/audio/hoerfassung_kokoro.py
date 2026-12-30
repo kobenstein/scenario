@@ -1,6 +1,6 @@
 import re,numpy as np,soundfile as sf
 from concurrent.futures import ProcessPoolExecutor
-SRC='/home/user/scenario/films/120-better-not-perfect/skript/vo-v16.txt'
+SRC='/home/user/scenario/films/120-better-not-perfect/skript/vo-v17.txt'
 CL={'C1':"Imagine if I had a magic wand, and I could make the world one percent better. You wouldn't be able to tell.",
 'C2':"It's not to stop A.I. It's to make better A.I.",
 'C4':"If we got unlimited free retries and fifty years to solve everything, it'd be okay.",
