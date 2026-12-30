@@ -30,7 +30,7 @@ Stand 30.12.2026. Geprüfter Sprechtext: [vo-v9.txt](../../skript/vo-v9.txt). Wo
 | Detroit: über 11.000 ungetestete Kits, über 800 Serientäter | CBS Detroit, Wayne County | „suspected“ stehen lassen |
 | Über 100 Polizisten beschuldigt | [Institute for Justice](https://ij.org/article/police-have-reportedly-used-license-plate-readers-to-stalk-romantic-interests-at-least-14-times-in-recent-years/): 113 Vorfälle | „accused“ stehen lassen |
 | Polizeichef in Kansas, 164 Suchen | [KAKE](https://www.kake.com/home/sedgwick-police-chief-tracked-ex-girlfriend-164-times-using-license-plate-cams/article_21fdfdba-5dc5-11ef-95c4-8be8baa3f10c.html) | Name im Film nicht genannt |
-| Mark Wynn | [News-Journal](https://news-journal.com/2025/10/15/8167/), [Yahoo/USA Today](https://www.yahoo.com/news/stepdad-beat-him-mom-years-100208457.html) | |
+| Familiengeschichte in Kapitel 7, im Film anonym | zwei Zeitungsberichte, Adressen im privaten Repo (`uebergabe/131`) | |
 | Nashville: zu Hause etwa die Hälfte weniger, insgesamt Rekord | Polizei Nashville: 23 (1993) auf 12 (1995); Christian Science Monitor 1995 | kein Beweis für die Ursache, das sagt der Film |
 | Maryland, elf Fragen, rund 40 % weniger | [Studie](https://www.sciencedirect.com/science/article/abs/pii/S0167268123004018), WHYY | eine Studie, nicht ausgelost |
 | Schulstunde: etwa dreimal so viele Kinder sagen es | Cochrane CD004380: 14 statt 4 von 1.000 | Rückgang des Missbrauchs nicht belegt |

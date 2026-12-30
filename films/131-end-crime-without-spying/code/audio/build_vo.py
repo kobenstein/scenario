@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Film 131 'I Asked 3 AIs to End Crime Without Spying' · die Aufnahmen und die Interview-Clips auf eine Zeitleiste legen -> vo_master.wav (Stimme + Clipton),
 vo_only.wav (nur Stimme, für mix_film.py), timing.json, slots.json. Vorlage: Film 130. Eingabe: segments.json (make_segments.py), Wortzeiten aus align_ps.py.
-CLIPS: [CLIP Cn] in skript/vo-v9-clips.txt, Angaben in clips_cfg.json. Der Satz davor ordnet ein.
+CLIPS: [CLIP Cn] in skript/vo-v10-clips.txt, Angaben in clips_cfg.json. Der Satz davor ordnet ein.
   <clipwav_dir>/<id>.wav da -> Clip mit eigenem Ton und eigener Länge, davor CLIP_IN, danach CLIP_OUT Sekunden Luft. Fehlt sie: stiller Platzhalter der Länge est_dur.
 LINES: eine Zeile je Satz, 'H.01' … 'S.nn' je Kapitel (Namen in LEVELS), dazu die Clips und END. Jedes Wort trägt seine Aufnahme ('sec') und seine Zeile ('line').
 Nach den fünf Mid-Roll-Zeilen kommen MIDROLL_GAP Sekunden Luft (harter Bildschnitt). Der Hook läuft ohne Pause in Kapitel 1 (REGELN §4).
@@ -25,7 +25,7 @@ LEVELS = {'H': 'HOOK: Text me when you get home; vier Wörter; die Regel; Do I h
           '4': 'DIE LISTEN: mehr als die Hälfte bleibt; Abo 1, Kurs; der Satz am Tiefpunkt; der Mann mit dem Schlüssel',
           '5': 'DIE ABKÜRZUNG: ein Mikrofon in jedem Zuhause; dreimal Nein; das Kind hinter der Tür',
           '6': 'WER ES WUSSTE [LÖSUNG]: MID-ROLL 4; sechsmal; Detroit; der Polizeichef in Kansas; MID-ROLL 5',
-          '7': 'DIE TÜR VON INNEN: Mark Wynn, Nashville; elf Fragen, Maryland; die Kinder',
+          '7': 'DIE TÜR VON INNEN: der Junge, Nashville; elf Fragen, Maryland; die Kinder',
           '8': 'DIE MASCHINE AM TELEFON: zwanzig Minuten; der siebte Anruf; ein Gericht kann abschalten',
           'S': 'SCHLUSS: No; niemand muss zusehen; Text me when you get home ohne Angst; Abo 2; Kurs'}
 SAME_BLOCK = {('H', '1')}   # no section gap between the hook and act 1
@@ -53,6 +53,15 @@ def word_fix(tid, W):
     return W
 # breaths cut into a take: (take, 'last word before|first word after', seconds of silence)
 BREATH = {}
+# quiet sentences lifted a little (measured: the only three that fall 5 dB or more below their take): (take, first word index found by text, last word, dB)
+RIDE = {'t13': [('It has to stop.', 2.7)], 't23': [("That child can't.", 2.9)], 't32': [("It's a terrible thing to be asked.", 6.0)]}
+def ride(tid, x, W):
+    txt = [nz(w[0]) for w in W]; x = x.copy()
+    for phrase, db in RIDE.get(tid, []):
+        p = [nz(w) for w in phrase.split()]; k = next(i for i in range(len(txt)) if txt[i:i + len(p)] == p)
+        a, b = int((W[k][1] - .06) * SR), int((W[k + len(p) - 1][2] + .08) * SR); r = int(.05 * SR); g = 10 ** (db / 20) - 1
+        env = np.zeros(len(x), np.float32); env[a:b] = 1; env[a:a + r] = np.linspace(0, 1, r); env[b - r:b] = np.linspace(1, 0, r); x *= 1 + g * env
+    return x
 def year_breaths(W):
     """bare year markers ('Twenty thirty.', 'Twenty twenty-seven,', 'Twenty fifty.') get YEAR_BREATH of air after them (a short breath after every year)"""
     out, st = [], 0
@@ -91,7 +100,7 @@ for s in SEG:
             j = json.load(open(f"{DL}/vo-{s['id']}.json")); v0, v1 = tail_voiced(mp3); j['words'] = word_fix(s['id'], j['words'])
         W = [[w, max(a, v0), min(b, v1 + .05)] for w, a, b in j['words']]
         W = [[w, a, max(b, a + .06)] for w, a, b in W]
-        x = np.zeros(int((W[-1][2] + .2) * SR), np.float32) if miss else dec(mp3)
+        x = np.zeros(int((W[-1][2] + .2) * SR), np.float32) if miss else ride(s['id'], dec(mp3), W)
         br = BREATH.get(s['id'], []) + year_breaths(W)
         if br: x, W = breathe(x, W, br); breaths += [(s['id'], k, g) for k, g in br]
         sw = re.sub(r'\[[^\]]*\]', ' ', s.get('script', '')).split()
