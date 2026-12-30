@@ -1,0 +1,271 @@
+Last summer, heat killed an estimated fifty thousand people in Europe's cities. For most of them, researchers say, the reason was climate change.
+
+Heat doesn't look like a disaster. It looks like a bedroom with the curtains closed, and a night that won't cool down.
+
+And heat is only the start. With it come failing harvests, dry wells, floods, and millions of people who have to leave home.
+
+Today, very few people live in places with dangerous heat all year round. On today's path, by the end of the century, it could be two billion.
+
+So I took three rivals, built by companies that compete with each other: Claude, Gemini, and GPT Astra, from the makers of ChatGPT. I gave them a trillion dollars a year, on paper, to keep the Earth a place we can live.
+
+First, each planned alone. You might expect a giant mirror in space. But all three came back with almost the same plan.
+
+And still, Claude gives the full plan at most one chance in ten.
+
+Why, if they all agree?
+
+All three had been given the same words. "Your job: stop the planet from getting any hotter, and protect people from the warming that can no longer be avoided."
+
+You'd probably jump on the first half of that sentence. Their plan begins with the second. It begins with you, on the hottest night of the year.
+
+Your phone buzzes before the heat arrives. It tells you how bad it will get, and where to go. Down the street there's a cool room, open all night.
+
+It doesn't sound like genius. But countries with good warning systems lose about six times fewer lives in disasters.
+
+And by the river, a new wall is waiting for the next flood. You could never build that alone. Astra put it like this: "You can buy a new carpet after a flood. You cannot individually rebuild your town's drainage system."
+
+So about a quarter of the money goes into protecting people. Astra puts in more than either of the others.
+
+But a warning only gets you through this summer. The next one can still be hotter.
+
+To slow that down, the machines went after something you can't see. Tonight, gas is escaping from an old well, from pipelines, from garbage dumps. It's methane, and it traps a lot of heat. But it has one weakness. After about twelve years, it fades.
+
+So you send out crews. They find the holes and seal them. They catch the gas at the dump. You'd barely notice any of it. But the air would, within years instead of decades.
+
+Claude did the math. Done fast, this prevents twice as much warming by twenty fifty as all the money it spends on CO2.
+
+Then why not put the whole trillion into leaks?
+
+Because CO2 doesn't fade in twelve years. It stays for centuries, and every year we add more. Methane can slow the heat down. CO2 decides where it ends.
+
+Claude found a picture for it. Think of a bathtub. The tub is the air, and the water is CO2. Everything we burn keeps the tap running.
+
+Now turn the tap halfway down. It feels like progress. But Claude says: "A half-closed tap still fills the bath."
+
+It has to be shut. So this is where the biggest share goes, about half of the money. You make electricity without coal and gas, from sun, wind, water and nuclear power. Then you plug in whatever still burns something, from your car to the furnace in your basement.
+
+One night you notice how quiet the street has become.
+
+It sounds finished. But then the three got to read each other's plans, and Gemini found a hole in Astra's. Astra was paying for clean power, and nothing to close old coal plants early.
+
+Astra saw it, too. "Building clean power doesn't necessarily close a single coal plant." And then: "I should have done both."
+
+Now Astra pays to close them as well.
+
+But somewhere, that tap is a person's job.
+
+Say it's yours. You work at the coal plant, like half the people you know. Now somebody wants to buy it, just to shut it down.
+
+[MID-ROLL]
+
+Claude's plan has a rule for that day. First, you get a contract, and first pick of the new jobs. Only then does the gate close.
+
+And a little still drips in, from farms and cement. So something has to take that back out. Forests do it, if you let them stand. Later, machines join in that pull CO2 straight out of the air, even what came out of your grandfather's first car.
+
+Once as much goes out as drips in, the water stops rising. The Earth stops getting hotter.
+
+Protect people. Stop the leaks. Shut the tap. Catch the last drips.
+
+You could explain it to a neighbor before the coffee gets cold. So where does that one in ten come from?
+
+A plan can be simple and still be wrong. So I asked the machines to attack it.
+
+And the trouble starts with the trillion.
+
+It sounds like enough to buy anything. It doesn't even buy this plan. The plan needs about three.
+
+The second trillion is hiding in basements like yours.
+
+It's January, and your furnace just died. A repairman stands on the stairs with two offers. One is a new furnace that burns gas. The other is a heat pump that burns nothing at all. You're not thinking about the planet. You're wearing two sweaters, and you're looking at the price.
+
+If the clean one is the better deal, you take it. And without noticing, you've just put your own money into the plan. Enough nights like that, in enough homes and companies, and you have a trillion a year.
+
+But the third one is still missing. And Claude would start looking at the gas pump.
+
+In twenty twenty-six, governments were on track to spend about a trillion dollars making oil, gas and coal cheaper. Claude would give most of that to families like yours, in cash, before filling up gets more expensive. Only a part would go into the plan.
+
+And if that money never comes? The tap still closes. It just closes later, and until then, the water keeps rising.
+
+So I asked all three for a date. When would the Earth stop getting hotter?
+
+[MID-ROLL]
+
+Astra said twenty fifty. So did Gemini. It's a beautiful answer. A baby born tonight would just be starting out in life.
+
+Claude was the odd one out. Its date was more than ten years later.
+
+Remember, these are rivals. You'd expect each of them to defend its own answer. So I asked them to bet. Whose date would you put your money on?
+
+Astra didn't protect itself. "I'd bet on Claude's 2063 over our 2050."
+
+And Gemini? "I'd bet on Claude's early 2060s."
+
+Two of the three machines had just bet against themselves.
+
+The reason was other people's money: their early date had counted on far more of it showing up.
+
+So picture what lies between those two dates. More than ten summers, and every one of them has a chance to beat the last.
+
+But that only explains why the plan runs late. Late is not the same as one in ten.
+
+It wasn't the tools that bothered Claude. Almost everything in this plan already exists, somewhere.
+
+It was us. Claude doubts that billions of people will go along with this, and keep going, through all the years when nothing seems to change.
+
+You probably know somebody who wouldn't. So we played that person: a skeptic who doesn't care about the climate, and says so.
+
+And a real skeptic starts with the machines. So you three agree. Is that because it's true? Or because you've all read the same things?
+
+It can be both. So the answer to the next question doesn't come from them.
+
+How do we know it's us, and not the sun?
+
+If the sun were heating the Earth, it would have to get warmer high up in the atmosphere, too. So you'd have to go up there and check. Weather balloons did, and then satellites, for decades.
+
+Up there, it's getting colder. And down here, it keeps getting warmer.
+
+A stronger sun wouldn't do that. CO2 would. It holds the heat down here, where you live. That pattern is the fingerprint scientists had been looking for. And the fingerprint is ours.
+
+All right, so it's us. Then who pays? Why should somebody who can barely cover the rent pay for the weather?
+
+[MID-ROLL]
+
+This would be the moment for a lecture. But Astra gave the skeptic the point. "If you're struggling to pay rent, you have a very good argument."
+
+And Gemini needed only two words. "Guilt fails."
+
+You probably know that guilt. You stand in the supermarket, or at the airport, and feel like you're the problem.
+
+And it doesn't even work. Ask people in Germany or the US, and more than a third say they'd give one percent of their income for the climate. When it counts, almost nobody does.
+
+[LÖSUNG]
+
+So a plan that needs billions of saints is a bad plan. A good one has to work even when nobody is thinking about it.
+
+Like a letter you never answer.
+
+It's from your power company. Starting next month, you're getting green electricity. It costs a little more. If you don't want it, just tell us, and you'll get the old kind.
+
+You'll decide on the weekend. So the letter goes on the fridge, under a magnet. The weekend passes. By spring, the paper is curling at the edges, and you've been on green power for months.
+
+Two companies in Switzerland really did this. Before, hardly anyone had picked the green kind. Now most people had it, and five years later, they still did.
+
+Hold on, says the skeptic. You're tricking me. You're just counting on me to forget.
+
+It would be a trick if the door were locked. But anyone who asked got the old kind back.
+
+Still, the skeptic is onto something. That letter made your bill go up. And one day, you'd notice. So the machines took a lesson from it: the easy way has to be the cheaper way, too.
+
+That lesson came from somebody who doubted the machines. This channel wants superintelligence to turn out well for everybody, and that will take many more lessons like it. Got doubts of your own? Good. Subscribe, and bring them along.
+
+Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.
+
+It's noon, in a rented apartment in Australia. There's a pile of laundry on the floor, and somebody has been waiting for the clock.
+
+Because now, for three hours, the power costs nothing. The sun is high, and solar panels are pouring electricity into the grid. So the washing machine goes on. Then the dishwasher. Then every phone in the house.
+
+In parts of Australia, you can already choose a deal like that, even if you rent.
+
+By evening, the shirts are dry. Nobody became a better person today. Somebody did the laundry.
+
+Claude wants midday power like that in its plan, and Gemini wants the power itself to be yours: panels on your roof, or shared with the neighbors, and a battery for the night. Then the sun works for you, whatever you think about the climate.
+
+But try telling that to somebody at the coal plant. A cheap wash is nice. What good is it if the thing you're closing is my job?
+
+There's the contract, and first pick of the new jobs. That's good for you. But is it enough for a whole town?
+
+[MID-ROLL]
+
+In Weirton, West Virginia, there's a man who knows that question better than any machine. His family made steel there for three generations. His name is Dot Gilliam.
+
+In a town like that, the mill isn't only where you work. It's how you explain who you are.
+
+Then the steel days ended. And a couple of years ago, on that same land, a new factory went up, one that makes batteries. Somebody had to help equip it. One of them was Dot.
+
+It would be nice to stop there. But in the steel days, twelve thousand people worked in Weirton's mill. The battery factory has about five hundred jobs.
+
+So yes, it can be done. And no, it isn't enough yet. A town can't live on one lucky factory.
+
+Maybe that's why Astra, of all things, judges the whole plan by a town. "The planet gets fixed when we can shut down the coal plant without shutting down the town."
+
+That leaves the question that ends most arguments at the dinner table. What about China?
+
+So stand at an intersection there for a minute, in one of the big cities, at rush hour. The light turns green, a whole row of cars pulls away, and you don't smell a thing.
+
+There are so many electric cars and trains now that China has started to burn less oil. And for more than two years, its CO2 has mostly stopped growing.
+
+But follow the power line out of the city, far enough, and you may find a coal plant so new that the paint still shines. China hasn't added this many in about ten years.
+
+The quiet car and the new smokestack, on the same wire. And almost a third of the world's CO2 comes from this one country.
+
+Claude doesn't talk around it. "Without China it fails, but China builds most solar panels, and I'm buying."
+
+But there's a condition. The money and the orders go only to countries that stop building new coal plants.
+
+Listen to what it isn't asking for. China doesn't have to be generous. It has to want the order more than the next smokestack. And nobody can promise you that it will.
+
+The skeptic takes a moment. And then asks the fairest question of all.
+
+Fine. So what do I get?
+
+For a long time, almost nothing you could see.
+
+Put two worlds side by side, one with the plan and one without. Until about the middle of the century, you can hardly tell them apart. The same heat, the same storms. You'd do everything right, and the sky wouldn't thank you.
+
+And then, slowly, they part.
+
+[MID-ROLL]
+
+It's a summer night, near the end of the century. Two people lie awake in the same bedroom, on the same street, one in each world. Both are a child you know today, grown old.
+
+In the first world, the last summer was bad, and the next one will probably be worse. Food has become expensive, because too many harvests failed. And the house next door is crowded. A family moved in there after their own well ran dry.
+
+In the second world, it's hot, too. Hotter than the summers you know. The harvests have suffered here as well, only less. But next door, it's quiet. That family never came. Their well still has water, and tonight they're asleep in their own beds.
+
+Neither of the two can see the other world. So the one in the better world kicks off the sheet, stares at the ceiling, and thinks: all that money, and it's still hot.
+
+How could they know? From that bed, the quiet next door is just quiet.
+
+And the thought isn't even wrong. More than half of the damage comes anyway, even if we do all of it. The tub is still full, and emptying it will take generations.
+
+But the water has stopped rising. That's what the skeptic gets. Not the old summers back. An end to it getting worse.
+
+Is that enough? We don't know, because our skeptic never gave a verdict, so that one is yours to answer.
+
+So which of the two worlds will it be?
+
+Claude expects neither.
+
+There's a line in its answer that's easy to miss. "If half happens, which I expect."
+
+Half. So Claude doesn't think we'll do nothing. It thinks we'll start, and mean it, and then stop somewhere in the middle.
+
+You know that kind of half. It's in your garage. It's the bike you took apart, and really did want to fix.
+
+A bike can wait. The tub can't. With half the plan, it keeps getting hotter for decades longer, and it only stops once the other half follows.
+
+Put an age on Claude's date. Somebody who is fourteen today could be around fifty.
+
+That's with the whole plan. With half of it, the same kid could be almost eighty.
+
+But there's one good argument against Claude, and it's humming in your kitchen, right behind that letter.
+
+Refrigerators used to run on chemicals that ate a hole in the sky, in the layer that shields you from the sun. To heal it, the whole world had to stop making them. And at first, China and India stayed out.
+
+If somebody had asked you that day, you might have said what Claude says now. We'll do half.
+
+Then came a shared pot of money, and the pot paid for the switch. China and India came in. In the end, so did every country on Earth. Today, the world hardly makes those chemicals anymore. And you still have cold milk.
+
+This time it's much bigger. It's nearly everything we burn. But it didn't take saints back then, either. It took a pot.
+
+Next summer, somewhere, a fourteen-year-old will lie awake because the night won't cool down. They'll get up, pull back the curtains, push the window open, and wait for the air to move.
+
+Around their fiftieth birthday, there will be another night like that. Maybe it's as bad as it will ever get. Maybe it's just one more on the way up.
+
+Which one it will be isn't a riddle.
+
+We know where the tap is.
+
+These three machines could only put a plan on paper. One day, superintelligence could help us carry it out. We make these films so that it's good for everybody, that kid at the window first. Is that worth a click to you? Subscribe.
+
+Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.
