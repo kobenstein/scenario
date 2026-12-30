@@ -66,80 +66,100 @@ Er wird zuerst gebaut und setzt den Maßstab für alle anderen.
 - Nur **ein** runder Durchflug: H.01 → H.02 durch den Tropfen. Alle anderen Übergänge bewegen oder verwandeln das Ding selbst.
 - Clip C5: `openInto` auf das Lautsprechergitter in H.22. Der Schnitt landet in einer Bewegung, kein Stillstand davor.
 
-### Teil 1a · 1.01 bis 1.34 · 1:04 bis 2:32 · `scenes/s1a.mjs`
-- Anfang: 1.01 nennt `screen`, der Clip C5 schließt sich ins weiße Feld des Klebeschilds auf seiner Brust.
-- Wow: 1.30 und 1.31 (die Wand aus vierzig Trommeln, die Lawine aus Ringelsocken) · 1.33 (aus seinem Umriss klappt die ganze Mannschaft auf).
-- 1.07 bis 1.16 ist ein Witz in drei Anläufen und braucht Timing: Der Bürstenkopf fällt jedes Mal anders, und wir sehen es jedes Mal aus einer anderen Richtung. Sein Bemühen ist rührend, nicht dumm. Die drei Schaumstriche zählen mit.
+### Teil 1a · 1.01 bis 1.34 · 1:02 bis 2:30 · `scenes/s1a.mjs`
+- Die Pixel an beiden Enden stehen in `docs/MOTION.md`, Tabelle „Nähte“. Das gilt für jeden Teil.
+- **1.01 bis 1.03 ist Thumbnail A**, das erste Bild nach dem Hook und der Grund, warum jemand geklickt hat. `f126-a-human-inside` daneben legen und nachstellen: Er steht hinter einer dunklen Kante, unten abgeschnitten, bildbreit. Richtwerte: Kopf (960, 215), kleine Tür Mitte (960, 640), 130 breit, Schwelle y 752, Kante y 905, Leiter bis y 985, du (960, 1000) mit h 170 von hinten. Der Mensch in der Tür ist hier ein dunkler Umriss mit Kopfhörern (kleiner Bügel, zeichnest du selbst). Ab „steering“ steht das Bild mindestens 1,5 s.
+- Das Namensschild HELLO, MY NAME IS TURING baust du als eigene Funktion `nameTag(ctx, x, y, w, { name })` in `lib/s1a_parts.mjs`: Es kommt in 2.48, 4.68 und 4.70 wieder. Dort liegen auch das Produktschild WASHES · FOLDS · SCRUBS (1.05, wird in 5.50 abgezogen) und die Papiergirlande (1.33, 1.34, wieder in 2.42).
+- Wow: 1.02 (die Brust geht auf) · 1.30 und 1.31 (die Wand aus vierzig Trommeln, die Lawine aus Ringelsocken) · 1.33 und 1.34 (aus seinem Umriss klappt die ganze Mannschaft auf).
+- 1.07 bis 1.14 ist ein Witz in drei Anläufen und braucht Timing: Der Bürstenkopf fällt jedes Mal anders, und wir sehen es jedes Mal aus einer anderen Richtung (nah, aus der Schüssel, vom Boden). Sein Bemühen ist rührend, nicht dumm. Die drei Schaumstriche zählen mit.
+- 1.15 und 1.16 sagen „kitchen“, zeigen aber nur eine dunkle Steinfläche unter dem Tuch. Kein Herd, kein Schrank, kein Tisch, keine Lampe darüber. Erst Faust, dann die langsame, weiche Bahn: Der Gegensatz ist das Bild.
 - 1.24 bis 1.27 ist ein einziger Lieferwagen, vier Stationen, vier Wörter.
-- Baut das Produktschild WASHES · FOLDS · SCRUBS (1.05) als eigene Funktion in `lib/s1a_parts.mjs`: In 5.49 wird es abgezogen.
-- Ende, Werbepause 1: die Papiergirlande als Reihe von x 180 bis 1740, Köpfe bei y 270, Standlinie y 780. Harter Schnitt.
+- 1.32 ist das kühle Gegenstück zu 2.60, dieselbe Tür: hier leer und sachlich, ohne Augen, ohne Gold.
 
-### Teil 1b · 1.35 bis 1.68 · 2:32 bis 4:36 · `scenes/s1b.mjs`
-- Anfang nach dem harten Schnitt: vier Wandschirme in derselben Reihe, x 180 bis 1740, Oberkante y 250, Standlinie y 780.
-- Wow: 1.54 (Wand aus 480 Handtüchern, eines leuchtet) · 1.60 (die ganze Landschaft kippt) · 1.65 bis 1.67 (Menschenpyramide, dann das Pfauenrad aus Händen).
-- 1.44 bis 1.49 spielt auf einer einzigen Fußmatte, die Schuhe wechseln.
+### Teil 1b · 1.35 bis 1.68 · 2:30 bis 4:33 · `scenes/s1b.mjs`
+- Wow: 1.38 (durch den Spiegel) · 1.54 (Wand aus 480 Handtüchern, eines leuchtet) · 1.60 (die ganze Landschaft kippt) · 1.65 bis 1.67 (aus einem Faden werden hundert, dann das Pfauenrad aus Händen).
+- 1.36 und 1.37 sind ein Ort: erst die Kuppel über den Hüten, dann der Scheinwerfer auf dem Schachbrettboden. Der große Spiegel hinten muss schon da sein.
+- 1.42 und 1.43 sind eine Einstellung: links der Riese von hinten, rechts Platz für den Menschen aus Vertragszeilen.
+- 1.44 bis 1.49 spielt auf einer einzigen Fußmatte, die Schuhe wechseln, sechs Beats auf ihr Wort.
+- 1.50 bleibt an seinen Füßen: Das Licht läuft über die Socken, die Flicken zählen die Jahre. Kein Kalender, keine Jahreszahlen. 1.51 fährt an ihm hinauf, die Leiter ist die aus 1.02.
 - 1.56: tausend Menschen, die ihm etwas beibringen. Kein Wort wie „Angestellte“.
+- 1.65: Am Ende sind es Fäden, keine Menschen übereinander. In 1.66 läuft nur einer zu einem Menschen, alle anderen in den Boden.
 - Baut den Berggrat mit den Wanderern in `lib/ridge.mjs` (1.59 bis 1.63): In 5.12 und 5.13 wächst er weiter.
 - Clip C4: 1.57 `openInto` auf die helle Seite des Reporterblocks, 1.59 nennt `screen` auf der Wandertafel.
-- Ende, Werbepause 2: zwei offene Hände im Licht, Mitten (690, 600) und (1230, 600), je rund 360 breit.
 
-### Teil 2a · 2.01 bis 2.28 · 4:36 bis 6:21 · `scenes/s2a.mjs`
-- Anfang nach dem harten Schnitt: zwei Sonnenflecken auf dem Boden, dieselben Mitten, dieselbe Größe wie die Hände.
-- Wow: 2.05 (Chor aus Roboterarmen) · 2.13 und 2.14 (über dir zwei riesige Hände, dann dieselbe Geste gepolstert) · 2.26 (deine Hand als Landschaft bei Nacht).
-- 2.13 bis 2.17 ist das Herz des Films: eine Geste, die niemand programmiert hat. Ruhig, warm, lange Einstellungen. Die zwei Klapse haben überall denselben Takt, sie kommen in 5.45 wieder.
-- Die Frau in Chennai und die Ingenieurin sind Könnerinnen bei der Arbeit, würdevoll gezeichnet.
-- Baut die Musterwohnung mit ihren Tapeten in `lib/flat.mjs` (2.01, 2.02, 2.06): 2.58 kommt darauf zurück.
+### Teil 2a · 2.01 bis 2.28 · 4:33 bis 6:17 · `scenes/s2a.mjs`
+- Wow: 2.04 (durch die Flügel des Ventilators) · 2.05 (Chor aus Roboterarmen) · 2.13 und 2.14 (über dir zwei riesige Hände, dann dieselbe Geste gepolstert) · 2.26 und 2.27 (deine Hand läutet).
+- 2.13 bis 2.17 ist das Herz des Films: eine Geste, die niemand programmiert hat. Ruhig, warm, lange Einstellungen. Die zwei Klapse haben überall denselben Takt, sie kommen in 5.46 wieder. Das goldene Milchglasfenster auch (5.45): in `lib/s2a_parts.mjs`.
+- 2.07 bis 2.10: Die Frau in Chennai und die Ingenieurin sind Könnerinnen bei der Arbeit, würdevoll gezeichnet. 2.08 ist eine Frage mit der Hand, kein Achselzucken und kein Spott.
+- 2.21: Die Hand schließt sich um die Mango und hält nichts. Das gelbe Licht auf dem Handteller muss gut lesbar sein, daraus wird die Reibefläche.
+- 2.26, 2.27: Deine Hand ist voller kleiner Messingklingeln, ihre hat fünf. Beide machen dieselbe Bewegung, nur deine läutet.
+- Baut die Musterwohnung mit ihren Tapeten in `lib/flat.mjs` (2.01, 2.02, 2.06): 2.63 kommt darauf zurück.
+- Baut das Kinderhandtuch mit Kapuze und Ohren als eigene Funktion in `lib/s2a_parts.mjs` (2.11): Das Mädchen trägt es in 4.72 und 4.76, in 5.04 ist es ein Vorhang.
 - Clip C7: 2.09 `openInto` auf das Schneidebrett mit der Kreideschrift, 2.11 nennt `screen` auf dem ausgebreiteten Badetuch.
-- Ende: 2.28 mit der Katze und dem Kamerasucher, letzter Shot `out: joins['2.28']`.
+- Ende: letzter Shot `out: joins['2.28']`.
 
-### Teil 2b · 2.29 bis 2.64 · 6:21 bis 8:23 · `scenes/s2b.mjs`
+### Teil 2b · 2.29 bis 2.69 · 6:17 bis 8:17 · `scenes/s2b.mjs`
 - Schreibt `joins['2.28']`: Die Katze springt aus dem Sucher auf den Wannenrand.
-- Wow: 2.34 (alle Teile im Gussrahmen, hoch wie ein Haus) · 2.54 (THE YEAR OF THE DOORBELL) · 2.59 (eine einzige Fahrt durch dein Haus) · 2.61 (die Münzfernrohre drehen sich zu dir).
-- 2.31 bis 2.53 ist ein roter Faden: ein Butler in Einzelteilen. Jedes Teil kommt aus dem Gussrahmen und geht in ihn zurück.
-- 2.38: WHEN, HOW MUCH und WHAT FOR bleiben sichtbar leer. 2.46: Die Kiste ist leer, NONE YET mit Datum. 2.48 bis 2.51: kein Name, SAYS ITS MAKER an jeder Angabe.
-- 2.52 bekommt Stille. Es ist das zärtlichste Bild des Teils.
+- Wow: 2.34 (alle Teile im Gussrahmen, hoch wie ein Haus) · 2.46 (zwei Koffer) · 2.60 (die Tür geht auf) · 2.64 (eine einzige Fahrt durch dein Haus) · 2.66 (die Münzfernrohre drehen sich zu dir).
+- 2.31 bis 2.58 ist ein roter Faden: ein Butler in Einzelteilen. Jedes Teil kommt aus dem Gussrahmen.
+- 2.38: ANNOUNCED IN DECEMBER steht da, nur die Schiene hinter IN YOUR HOME: bleibt leer.
+- **2.46 bis 2.49 ist Thumbnail C.** `f126-c-roommate` nachstellen mit `homeStreet({ view: 'street', light: 'night', open: 1 })`: Riese (591, 876, h 842) mit `yaw: 180`, zwei braune Koffer auf Höhe der Knie, du klein in der hellen Tür (1309, 652). Das Bild steht ganz, bevor der Anhänger sich dreht. Danach passiert auf jeden Satz genau eine Sache: Kopf, Aufkleber und Faden, Cyan.
+- 2.49: SAYS THE COMPANY steht im selben Moment da wie NOBODY STEERING.
+- 2.50, 2.51: Die Lampen sind keine Zahl. Du sitzt auf deiner Stufe und wartest.
+- 2.55 bis 2.57 ist das zärtlichste Bild des Teils und bekommt Stille. Die Schlange sind Lichtpunkte, keine Menschen. In 2.57 bewegt sich ihre Hand nicht, auch nicht ein bisschen. `layInto` aus `lib/hands_together.mjs`.
+- **2.59 und 2.60 ist Thumbnail B.** `f126-b-at-your-door` nachstellen mit `hall({ view: 'hall' })`: Tür x 706 bis 1118, y 154 bis 866; er steht draußen auf dem Weg, darum kleiner als in 'hall' vorgesehen: etwa (912, 850, h 690), dann passt der Helm mit den Augen unter den Sturz. Du davor von hinten. Rechts an der ruhigen Wand (x 1180 bis 1860, y 60 bis 560) groß 2027, darunter THE YEAR OF THE DOORBELL. Nach „answer“ steht das Bild mindestens 1,5 s.
+- 2.61 ist der Gegenschuss dazu: dieselbe Tür, jetzt von draußen. Alle Roboter des Teils sind wiederzuerkennen, auch als Umriss.
 - Baut den Gussrahmen in `lib/sprue.mjs`: In 5.36 kommt ein fünftes Teil dazu.
-- Ende, Werbepause 3: das helle Türfeld x 620 bis 1300, y 40 bis 870.
 
-### Teil 3 · 3.01 bis 3.50 · 8:23 bis 10:59 · `scenes/s3.mjs`
-- Anfang nach dem harten Schnitt: die Glastür des Putzdienstes im selben Feld, x 620 bis 1300, y 40 bis 870.
-- Wow: 3.15 und 3.16 (alle Klingeln, dann alle Türen) · 3.24 (siebentausend Lichter drehen mit) · 3.32 (der Tropfen vom allerersten Bild fällt) · 3.46 bis 3.49 (das Leitbild wird zur Angst).
-- 3.25 ist eine einzige Fahrt auf Fußhöhe, ohne Schnitt, durch lauter fremde Wohnungen.
-- 3.38 bis 3.40 muss ohne Ton klar sein: Mit Rädern bleibt er stehen, mit Beinen fällt er um, und zwar auf jemanden.
-- Baut in eigenen Dateien, was wiederkommt: `lib/doorwall.mjs` (die endlose Türenwand 3.14 bis 3.19, wieder 5.53 bis 5.57) und `lib/henry.mjs` (Henrys Zimmer mit Bett, graublauer Decke, Fenster und **der kleinen Lampe, die in jedem Bild dieses Zimmers brennt**, 3.37 bis 3.44, wieder 4.71 bis 4.78 und 5.01 bis 5.04).
+### Teil 3 · 3.01 bis 3.48 · 8:17 bis 10:48 · `scenes/s3.mjs`
+- Wow: 3.02 (die Tafel dreht sich im Regen) · 3.15 und 3.16 (alle Klingeln, dann alle Türen) · 3.24 (siebentausend Lichter drehen mit) · 3.32 (der Tropfen vom allerersten Bild fällt) · 3.45 bis 3.47 (das Leitbild wird zur Angst).
+- 3.01 bis 3.03 ist eine Einstellung: Reklametafeln, Sommer, Regen, Drehung. Vorn ohne Anführungszeichen, hinten wörtlich mit.
+- 3.08 und 3.09 spielen in deiner Diele, von der Treppe herunter gesehen. Die Spur draußen vor der Tür muss auf den ersten Blick zu sehen sein.
+- 3.27 bis 3.29: eine Faust, eine Tür, drei Zustände: heil, offen, zu. Kein Einbruch.
+- **3.32 bis 3.36 werden gerade neu geschrieben (Fassung 8).** Erst bauen, wenn die Bildliste dort nicht mehr OFFEN sagt. Der Clip C10 fällt weg: kein `openInto`, kein `screen`, die Zeile C10 in `film.mjs` muss heraus.
+- 3.37 und 3.38 müssen ohne Ton klar sein: Mit Rädern bleibt er stehen, mit Beinen fällt er um, und zwar auf jemanden.
+- 3.39 und 3.40 sehen wir mit Henrys Augen vom Kissen aus, 3.41 bis 3.43 von der Seite. Nie von oben auf sein Bett.
+- Baut in eigenen Dateien, was wiederkommt: `lib/doorwall.mjs` (die endlose Türenwand 3.14 bis 3.19, wieder 5.54 bis 5.57) und `lib/henry.mjs` (Henrys Zimmer mit Bett, graublauer Decke, Fenster und **der kleinen Lampe, die in jedem Bild dieses Zimmers brennt**, 3.39 bis 3.43, wieder 4.72 bis 4.79 und 5.01 bis 5.04). Links neben dem Bett muss Platz bleiben für die Höhle aus Decken in 5.04.
 - Henry liegt aufrecht und würdevoll, nie als Opfer. Die flachen Sauger sind schlicht und ohne Marke.
-- Clip C10: 3.34 bekommt ein helles Fenster auf dem Treppenabsatz unten, darauf `openInto`. 3.36 nennt `screen` in der hellen Seite des Spielsteins.
-- Ende, Werbepause 4: dunkle Tür, der Spion bei (1180, 430), Radius 26, sein Strahl ist gerade erloschen.
 
-### Teil 4a · 4.01 bis 4.47 · 10:59 bis 13:23 · `scenes/s4a.mjs`
-- Anfang nach dem harten Schnitt: alles weiß, an der Stelle des Spions ein einziges warmes Fenster, 90 breit, 110 hoch, Mitte (1180, 430).
-- Wow: 4.03 (112 gestanzte Löcher, Licht fällt hindurch) · 4.20 (Out she goes) · 4.39 (das Aquarium, hoch wie eine Kathedrale) · 4.46 (im Spiegelbild steht Georgena).
+### Teil 4a · 4.01 bis 4.47 · 10:48 bis 13:10 · `scenes/s4a.mjs`
+- Wow: 4.03 (112 Papierhelfer im Gegenlicht) · 4.05 (sie klappen wieder flach) · 4.20 (Out she goes) · 4.31 (Landschaft zwischen zwei Händen) · 4.40 (das Aquarium, hoch wie eine Kathedrale) · 4.46 (im Spiegelbild steht Georgena).
 - Hier wendet sich der Film: Aus dem Haken wird ein Geschenk. Weiß, Creme, Himmel, viel Luft.
-- Baut die beiden Rollstühle in `lib/s4a_parts.mjs`: Brendas elektrischen und Georgenas hohen, von hinten und von der Seite, mit Gewicht auf dem Boden.
-- 4.03, 4.05: genau 7 Spalten mal 16 Reihen, am Ende leuchten 20.
+- 4.03, 4.05: genau 7 Reihen mal 16 Figuren, am Ende stehen 20. Gezeichnet werden die langen Schatten, sie erzählen es.
+- 4.13 bis 4.16 ist eine Fahrt mit der Stange: Die Kamera sitzt auf ihrem Greifer. 4.13 und 4.14 zusammen dauern 3 s, also zwei klare Halte.
+- 4.20 dauert 1,1 s: Das Rad ist vorher schon groß im Bild (4.19), die Welt dreht sich nur einmal.
+- Baut die beiden Rollstühle in `lib/s4a_parts.mjs`: Brendas elektrischen und Georgenas hohen, von hinten und von der Seite, mit Gewicht auf dem Boden. In 4.39 sitzt ihre Frau daneben (dunkles Tannengrün, noch nicht in `look.mjs`).
 - Clip C3 ist klein und trägt ein Senderlogo. Er läuft gerahmt im Bildschirm der Stange: Schreib ein kleines Skript `audio/frame_c3.mjs`, das jedes Einzelbild aus `CLIP_FRAMES/C3` in den gezeichneten Rahmen setzt (Clip rund 1240 px breit) und das Ergebnis nach `CLIP_FRAMES/C3` schreibt. Die Originale legst du vorher nach `CLIP_FRAMES/C3-source`. 4.16 `openInto` auf den kleinen Bildschirm, 4.18 nennt `screen` in der Milchglasscheibe.
 - Clip C2: 4.46 `openInto` auf das Spiegelbild.
 
-### Teil 4b · 4.48 bis 4.81 · 13:23 bis 15:27 · `scenes/s4b.mjs`
-- Anfang: 4.48 nennt `screen`, der Clip schließt sich in das helle Feld der Eintrittskarte.
-- Wow: 4.51 (die riesige Laterne) · 4.53 (zwei Ringer, groß wie Berge) · 4.58 (die Augen gehen an) · 4.77 und 4.78 (It was him).
+### Teil 4b · 4.48 bis 4.82 · 13:10 bis 15:15 · `scenes/s4b.mjs`
+- Wow: 4.51 (die riesige Laterne) · 4.53 (zwei Ringer, groß wie Berge) · 4.58 (die Augen gehen an) · 4.78 und 4.79 (It was him).
 - Der kleine helle Roboter aus Tokio ist eine eigene Form in `lib/tokyo.mjs`: runder Kopf, zwei ovale Augen, kleine Flossenarme, auf der Schulter so groß wie ein Papagei. Kein nachgebautes Gerät. In 5.37 kommen seine Augen wieder.
-- 4.56 → 4.57, Werbepause 5: im Regal die Mitte zwischen seinen dunklen Augen bei (960, 460); danach dieselben zwei Augen bildfüllend, Mitten (620, 460) und (1300, 460). Harter Schnitt mitten in deinem Teil.
-- 4.65 ist Bild für Bild H.09 aus dem Hook, neu ist nur der Faden.
-- 4.71 bis 4.80: Henrys Zimmer kommt aus `lib/henry.mjs`. Die Lampe brennt in jedem Bild, ohne dass jemand darauf zeigt. Baut die Teegesellschaft und die Enkelin in `lib/s4b_parts.mjs`: In 5.04 stehen vier Tässchen da.
-- Clip C8: 4.62 `openInto` in das Licht der Augen, 4.64 nennt `screen` im hellen Küchenfenster. Clip C1: 4.80 `openInto` auf den Bildschirm der Stange.
+- 4.56 → 4.57, Werbepause 5: harter Schnitt mitten in deinem Teil, die Pixel stehen in MOTION.md, „Werbepausen“.
+- 4.64 → 4.65: 4.65 ist Bild für Bild H.09 aus dem Hook, neu ist nur der Faden. Kein Wochentag.
+- 4.66 bis 4.69: links der Riese, rechts der Kleine, bis zum Schluss. Der rechte grüßt und bekommt ein Schild mit Namen, der linke hat an derselben Stelle ein leeres und tritt ins Dunkel. Das Schild ist `nameTag` aus `lib/s1a_parts.mjs`.
+- 4.72 bis 4.81: Henrys Zimmer kommt aus `lib/henry.mjs`. Die Lampe brennt in jedem Bild, ohne dass jemand darauf zeigt. Das Mädchen (Flieder), die drei Stofftiere und der Ball liegen in `lib/s4b_parts.mjs`, das Tuch mit den Ohren kommt aus `lib/s2a_parts.mjs`; 5.04 braucht alles wieder. Kein gedeckter Tisch, keine Tassen, und nirgends steht, wie die beiden verwandt sind.
+- 4.73 bis 4.77 liegt die Kamera auf ihrer Höhe. 4.75 ist Stille: Der Ball liegt da.
+- Clip C8: 4.62 `openInto` in das Licht der Augen, 4.64 nennt `screen` im hellen Dachfenster. Clip C1 (jetzt Zeile 4.82, in `film.mjs` steht noch 4.81): 4.81 `openInto` auf den Bildschirm der Stange.
 
-### Teil 5a · 5.01 bis 5.29 · 15:27 bis 16:49 · `scenes/s5a.mjs`
-- Anfang: 5.01 nennt `screen: [930, 425, 60]`, der Clip schrumpft auf ein einziges Licht. Es ist die Lampe an Henrys Bett (`lib/henry.mjs`).
-- Wow: 5.09 (die Jalousie geht auf) · 5.17 und 5.18 (Tür in Tür bis zur Höhle) · 5.20 (der Körper bleibt, der Mensch reißt davon) · 5.22 (das kleine Wort IN rastet ein).
-- 5.09 dreht den Film um: Dieselbe Jalousie wie in H.07, jetzt andersherum.
+### Teil 5a · 5.01 bis 5.29 · 15:15 bis 16:37 · `scenes/s5a.mjs`
+- Wow: 5.03 (es war die Lampe) · 5.09 (die Jalousie geht auf) · 5.17 und 5.18 (Tür in Tür bis zur Höhle) · 5.20 (der Körper bleibt, der Mensch reißt davon) · 5.22 (das kleine Wort IN rastet ein).
+- 5.01 bis 5.04 ist ein Zimmer ohne Schnitt: Licht, Gehäuse, Lampe, Höhle aus Decken neben dem Bett.
+- 5.08 zeigt den Moment aus H.09 und H.10 von der anderen Seite: vorn du und das Bett, hinten durch die Tür der erstarrte Riese. Kein Wochentag. 5.09 dreht den Film um: dieselbe Jalousie wie in H.07, jetzt andersherum.
+- 5.10 und 5.11: die weiche Hand aus 2.55 bis 2.57, gleiche Haltung, gleicher Blickwinkel, damit man den Unterschied sieht. Erst drückt sie zurück, dann ist sie leer.
 - 5.12 und 5.13 führen den Berggrat aus `lib/ridge.mjs` weiter.
+- 5.14 und 5.15: dieselbe Einstellung genau von oben, `doorAbove({ view: 'mat' })`.
 - 5.18 bis 5.22 ist die These als Schrift: WHO'S THERE? bekommt ein Wort dazu. Jede Bewegung der Buchstaben hat einen Grund.
+- 5.26 bis 5.28 ist eine Einstellung auf Höhe seiner Brust: zehn Finger, das Schild, drei Antworten.
 - Ende: 5.29, das Leitbild in Kalt, die Kette vor dem Spalt. Letzter Shot `out: joins['5.29']`.
 
-### Teil 5b · 5.30 bis 5.59 und Endbild · 16:49 bis 18:27 · `scenes/s5b.mjs`
-- Schreibt `joins['5.29']`: Die Kette schwingt zurück, an ihrem Haken hängen Brille und Handschuhe.
-- Wow: 5.35 (in ihm stehen überall Menschen) · 5.45 (sie trocknet mit dir ab) · 5.50 bis 5.54 (die kleine Tür, „It's me“, alle Türen).
-- 5.45 und 5.52 sind der Grund, warum es diesen Film gibt. Ruhig, warm, ohne Kitsch, mit Zeit.
-- Kommt zurück auf: Produktschild (`lib/s1a_parts.mjs`), Gussrahmen (`lib/sprue.mjs`), Augen aus Tokio (`lib/tokyo.mjs`), Türenwand (`lib/doorwall.mjs`).
-- Endbild nach 5.59 ohne Schnitt, 15 s, fast still: deine Tür offen, warmes Licht auf der Matte. Links bleibt die Wand ruhig für zwei Elemente von YouTube (x 90 bis 700 / y 130 bis 480 und x 90 bis 700 / y 520 bis 860), nichts Wichtiges darunter.
+### Teil 5b · 5.30 bis 5.60 und Endbild · 16:37 bis 18:18 · `scenes/s5b.mjs`
+- Schreibt `joins['5.29']`: Die Kette schwingt zurück und wird der Faden, an dem Brille und Handschuhe hängen.
+- Wow: 5.31 (du klopfst an den großen Zeh) · 5.35 (in ihm stehen überall Menschen) · 5.39 (du regelst den Verkehr) · 5.45 und 5.46 (sie klopft auf das Tuch) · 5.51 bis 5.55 (die kleine Tür, „It's me“, alle Türen).
+- 5.46 und 5.53 sind der Grund, warum es diesen Film gibt. Ruhig, warm, ohne Kitsch, mit Zeit. Die Klapse in 5.46 sind Bild für Bild die aus 2.15 (`patTowel`), gleiches Fensterlicht. Danach halten deine Hände mindestens 1 s still.
+- 5.38 und 5.39 sind ein Bild: Die Ampel geht aus, du trittst in die Mitte, der Riese hält.
+- 5.48: Girlande, Partyhut, Papiertröte. Kein Kuchen, kein gedeckter Tisch.
+- 5.52: Du sprichst nicht sichtbar. Stirn und Hand an der Tür, die drei Wörter glimmen.
+- 5.58 bis 5.60: Die Brust sieht aus wie in 1.02, dieselbe Leiter, dasselbe Gold. Neu ist nur, wer darin sitzt. Nicht die Rückseite der Türenwand aus 3.19 wiederholen.
+- Kommt zurück auf: Produktschild (`lib/s1a_parts.mjs`), Milchglasfenster (`lib/s2a_parts.mjs`), Gussrahmen (`lib/sprue.mjs`), Augen aus Tokio (`lib/tokyo.mjs`), Türenwand (`lib/doorwall.mjs`).
+- Endbild nach 5.60 ohne Schnitt, 15 s, fast still: Die kleine Tür ist gewachsen und ist deine, offen, warmes Licht auf der Matte. Links bleibt die Wand ruhig für zwei Elemente von YouTube (x 90 bis 700 / y 130 bis 480 und x 90 bis 700 / y 520 bis 860), nichts Wichtiges darunter.

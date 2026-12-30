@@ -1,53 +1,47 @@
 # Film 126 · Stand zum Fortsetzen
 
-**30. Dezember 2026, 14:27 Wien: Bau läuft wieder.** Startzeichen des Koordinators, #113 und #123 sind live. Konto A baut auf `claude/project-thread-2yv8ye`.
+**30. Dezember 2026, 17:37 Wien: PAUSIERT**, bis #120 und #131 eingeplant sind. Jakob will wegen des Nutzungsbudgets zuerst zwei Filme fertig haben. Es läuft kein Agent. Der Koordinator gibt das Startzeichen. Termin bleibt vorerst **Di 5. Jänner 2027, 17:00 Wien**. Der Film gehört Konto A, Branch `claude/project-thread-2yv8ye`.
 
-Lesen in dieser Reihenfolge: diese Seite, `BAUBRIEF.md`, `MOTION.md`, `shots.md`. Agenten immer mit `model: "opus"`: Animation mit `effort: "high"` (Jakob 30.12.), Skript und Kritik mit `effort: "max"`. Die Modell-Sperre gibt es nicht mehr (Lino 29.12.).
+Lesen in dieser Reihenfolge: diese Seite, `BAUBRIEF.md`, `FIGUREN.md`, `MOTION.md`, `shots.md`. Agenten immer mit `model: "opus"`: Animation mit `effort: "high"`, Skript und Kritik mit `effort: "max"`. Im Bericht die Modell-ID nennen lassen.
 
 ## Fertig
-- Skript Fassung 6 (`skript/vo-v6.txt`), Faktencheck (`skript/faktencheck.md`, Zeilen 76 bis 101) und Zuschauer-Kritik (`skript/kritik-v6.md`: Bindung 8,7, Staunen 9,1, Neuheit 8,6).
-- Bildliste mit 345 Zeilen und 223 Übergängen, Bewegungsplan, Baubrief, Motive in `films/MOTIVE.md` (alles auf main, PR 156).
-- Stimme für alle Abschnitte außer c00, c01, t13 und t23. Dort liegen in `code/audio/timing.json` stumme Platzhalter.
-- 8 Clips geschnitten und freigestellt, Thumbnails A, B und C, Titel.
+- **Skript Fassung 8** (`skript/vo-v8.txt`), geprüft: `regel_check.py` 0 harte Treffer, 0 % gleiche Sätze mit #116. Faktencheck in `skript/faktencheck.md`. Die Küche, der Clip mit Rodney Brooks und der alte Schlussaufruf sind raus, weil sie in #116 vorkamen.
+- **Thumbnails und Titel** (`verpackung/titel.md`), von Jakob am 30.12. freigegeben. A HUMAN INSIDE mit „Humanoid Robots Coming to Your Home in 2027“ kommt beim Upload.
+- **Studio-Schritte** nach dem Upload: von Jakob am 30.12. per Karte freigegeben.
+- **Feste Figuren, Räume, Hände** (`code/lib/`), Anleitung in `FIGUREN.md`, Musterbögen `robot.jpg`, `hands.jpg`, `home.jpg`.
+- **Bildliste und Bewegungsplan** auf Fassung 7 des Skripts: 350 Zeilen, 189 gezeichnete Bilder, im Mittel 5,3 s, 196 Übergänge. Alle Motive, die in #116 oder anderen Filmen vorkommen, sind ersetzt.
+- **Hook** (H.01 bis H.23, 0 bis 56,5 s): erste Fassung gebaut, 0 harte Schnitte, noch von keinem Kritiker gesehen.
 
-## Offen, in dieser Reihenfolge
+## Achtung, Zwischenstand
+`code/audio/segments.json` und `takes_raw.json` sind schon Fassung 8. `timing.json`, `slots.json` und `data/rows.json` sind noch die vorläufige Zeitachse von Fassung 7, dort sind c00, t12 und t13 stumme Platzhalter. Der Hook ändert sich dadurch nicht mehr, ab 1.13 verschieben sich die Zeiten.
 
-### 1. Skript Fassung 7
-Ein Texter führt beide Berichte zusammen, höchstens eine Runde. Wo sie sich widersprechen, gilt der Faktencheck:
+## Weiter, in dieser Reihenfolge
 
-| Stelle | Kritik will | Faktencheck verlangt |
-|---|---|---|
-| Hand, Schluss | „It holds yours.“ behalten, stärkster Satz der Passage | **Rot.** Die Hand der verkauften Fassung bewegt sich nicht selbst. Man kann sie halten, sie hält nicht. |
-| Hand, Anzahlungen | „more than thirteen thousand customers have put down a deposit“ | 13.361 **Bestellungen** am Starttag, nicht Kunden |
-| Hand, KI | „runs on its own artificial intelligence, says the maker“ | „its own“ streichen, das Sprachmodell ist zugekauft |
-| LG | „Then it announced the legs, without saying when, how much, or what for.“ | mit Datum: „in December“ |
-| Neo | „You've met Neo, too. It's the robot Turing was steering.“ | „… arriving in a **customer's** home“ |
+### 1. Stimme und Zeitachse
+- Neu sprechen: nur noch **c00** (die erste Aufnahme klingt britisch, `akzent_check.py` +1,01). Neuer seed, Tag `[American accent]` steht schon im Text. t12 und t13 sind „unklar“ (+0,28 und −0,20), Wortlaut sauber; nehmen oder einmal neu versuchen.
+- Alle anderen Aufnahmen sind ausgewählt und liegen zusammen im Projektordner unter `stimme/v8-auswahl/`, mit Liste, woher jede kommt.
+- Dann `align_ps.py` für c00, `build_vo.py`, `bausatz/shotliste.py`.
 
-Dazu aus der Kritik: Putztruppe („you've met the crew“), Taucher (t16), Gesetz und Brooks straffen (t12, t13, ohne seinen Namen, er kommt in #116), Chifuyu beim Namen nennen (t19).
-Zeile 201 („A robot can hold your hand all by itself“) hängt an der Hand und muss mitgeprüft werden.
-Danach: `tools/regel_check.py`, `tools/ueberschneidung.py`, geänderte Abschnitte vertonen (mit `[American accent]`, REGELN §14.1), `tools/akzent_check.py`, Zeitachse neu bauen (`code/audio/`: `make_takes.py`, `make_segments.py`, `align_ps.py`, `build_vo.py`), `bausatz/shotliste.py`.
+### 2. Bildliste auf Fassung 8
+- `remap.py` überträgt den Plan auf die neue Nummerierung (Planquellen im Projektordner unter `plan/v7/`), danach `merge.py`, `bausatz/shotliste.py`, `motion.py`.
+- 3.32 bis 3.36 neu schreiben, Vorschlag: „gravity“ der Tropfen vom ersten Bild fällt, wir fallen mit · „One wet tile“ er trifft die Kachel, die Ringe werden zum Glanz, deine Socke rutscht weg · „in the air“ du hängst waagrecht und still über der Kachel · „A robot on two legs“ dieselbe Haltung, jetzt der Riese, bildbreit, sein Schatten wächst über den Boden · „Henry Evans“ der Schatten läuft eine graublaue Decke hinauf, wir schauen vom Kissen aus.
+- 2.37: Das Schild heißt jetzt **LG: HARDER TO KNOCK OVER**.
+- `film.mjs`: Clip C10 streichen, C1 sitzt auf 4.82, alle Zeilen nach dem Umzug prüfen. `look.mjs`: Mantel für Georgenas Frau (4.39), Vorschlag dunkles Tannengrün.
+- Zeilennummern von Station 3 in `BAUBRIEF.md`, `MOTION.md` und `FIGUREN.md` nachziehen, falls sie sich verschieben.
 
-**Bilder, die sich dadurch ändern:** 2.46 CONFIRMED IN A CUSTOMER'S HOME · 2.47 die Hand dreht sich nur ins Licht, sie öffnet sich nicht selbst · 2.49 RUNS ON AI · 2.51 13,000+ ORDERS AT LAUNCH · 2.52 die weiche Hand bleibt offen liegen, nur deine Hand im gelben Ärmel greift zu.
+### 3. Hook prüfen
+Neuer Kritiker (max), Ziel 8, höchstens drei Runden. Das ist mir selbst aufgefallen: Die orangen Tropfen auf dem Visier in H.01 lesen sich wie Flecken · der Riese von unten in H.09 und H.10 wirkt plump · Größenunterschied in H.20 · 20,9 bis 21,1 s sehr dunkel · H.10 deine winkende Hand sitzt knapp über dem Wannenrand · H.03 Eimer am Rand der Spiegelung angeschnitten · H.14 auf H.15 eine Kante unten bei 34,25 s · H.22 ab 54 s bewegen sich fast nur Lichter. Beide Hälften einmal zusammen rendern (`CHUNKS=hook,hook2`).
 
-### 2. Die festen Figuren
-Am 24.12. um 18:02 Wien vom Wochenlimit mitten in der Arbeit unterbrochen. Alle Dateien in `code/lib/` laden ohne Fehler, sind aber nicht abgenommen. Testbilder und Prüfskripte: `/mnt/project-files/scenario/film-126-home-robots/figuren-zwischenstand/`.
-Weiter geht es mit einem frischen Agenten je Satz, der auf diesen Dateien aufbaut und nichts neu anfängt.
+### 4. Stationen
+Neun Teile, höchstens drei Bau-Agenten zugleich: s1a, s1b, s2a · s2b, s3, s4a · s4b, s5a, s5b. Jeder Teil mit eigener Kritik.
+Schätzung nach dem Hook (23 Bilder, 535.000 Tokens, rund eine Stunde je Hälfte): 166 Bilder, etwa 4 Millionen Tokens für den Bau, 3 Millionen für die Kritik, zusammen 12 bis 14 Stunden bis zum fertigen Upload.
 
-| Satz | Steht | Fehlt |
-|---|---|---|
-| **A Maschinen** `lib/robot*.mjs` | Riese in jeder Drehung, Gang, Sitzen, Bücken, Griff, Rückseite, Blick von unten, Brusttür, Mensch am Steuer, Faden, Stange | `sheets/robot.mjs`, `docs/robot.jpg`. `robot_parts.mjs` wurde als Letztes geändert (Kante, an der ein Teil vor das andere tritt): Drehung als Streifen prüfen, die Fassung davor liegt bei den Prüfskripten |
-| **B Hände** `lib/hands*.mjs`, `lib/things.mjs` | Mensch, Roboter, weiche Hand und Handschuh an einem Gerüst, 33 Haltungen, Loslassen, Klapsen, Drehen, über 20 Dinge. **Die menschliche Hand liegt seit 25.12. für alle Filme in `bausatz/hands*.mjs`** (Bogen `bausatz/beispiel/haende.jpg`), hier bleiben Roboter, Handschuh, weiche Hand und die Dinge | `sheets/hands.mjs` und `docs/hands.jpg` für Roboter, Handschuh und Dinge, Zeile 2.52 neu (siehe oben), die kleinen Sprünge beim Drehen von Faust und zeigender Hand (`bausatz/README.md`, Hände) |
-| **C Zuhause** `lib/home_*.mjs` | Bad auf Augenhöhe, vom Boden und von oben, Haustür außen, innen und von oben, Klingel, Spion, Diele, Flur mit Kindertür, Treppe, Türenwand, Katze, Hund | `lib/home.mjs` als Einstieg, `sheets/home.mjs`, `docs/home.jpg`, **dein Haus von außen**, **das Sofa** |
-
-### 3. Bauen
-Hook allein und mit eigener Kritik bis 8, dann s1a, s1b, s2a · s2b, s3, s4a · s4b, s5a, s5b. Höchstens drei Agenten zugleich.
-
-### 4. Fertigstellen
-1080p auf den GitHub-Rechnern (`bausatz/README.md`, Endrender und Master), Musik, Geräusche per Code, Untertitel mit goldenem Wort (während C7 keine eigenen, dort sind welche eingebrannt), Vergleich mit den letzten zehn Filmen (REGELN §16.8), privat hochladen, Urheberrechts-Prüfung im Studio, nächster freier Termin um 17:00 Wien, frisch per API geholt. #116 lief am 30.12., eine Woche Abstand, außer ein Tag bliebe sonst leer.
+### 5. Fertigstellen
+Musik, Geräusche per Code, Untertitel mit goldenem Wort (während C7 keine eigenen, dort sind welche eingebrannt), 1080p auf den GitHub-Rechnern (`bausatz/README.md`), Vergleich mit den letzten zehn Filmen (REGELN §16.8), privat hochladen, Urheberrechts-Prüfung, einplanen, Studio-Schritte, Master nach Drive, Archiv.
 
 ## Kurz vor dem Release neu prüfen
-Neo (Ausweichsatz: „And the first ones are only just arriving.“), Tau (nur auf Einladung, Preis), LG, Roborock-Staubsauger, UBTECH U1, ISO 13482. Kommt der Film nach dem 4. Januar, auch Samsung (4.1., 19:00 Las Vegas) und LG (5.1., 8:00). `lgnewsroom.com` nie verlinken.
+Neo (Auslieferung), Tau (Einladung, Preis), Roborock, UBTECH U1, ISO 13482, Samsung (Pressetermin 5.1., 4:00 Wien) und **LG: Pressetermin am 5.1. um 17:00 Wien, genau zur Sendezeit.** `lgnewsroom.com` nie verlinken.
 
 ## Wo was liegt
-- Quellen der Bildliste (`p1.tsv` bis `p5.tsv`, `trans.tsv`, `merge.py`, `motion.py`): `/mnt/project-files/scenario/film-126-home-robots/plan/`. Ablauf: ändern, `merge.py`, `bausatz/shotliste.py`, `motion.py`.
-- Clips und Stimme: `/mnt/project-files/scenario/film-126-home-robots/{clips,stimme}/`. Einzelbilder der Clips macht `code/audio/clip_frames.sh` neu.
+- Planquellen und Werkzeuge: `/mnt/project-files/scenario/film-126-home-robots/plan/` (`v7/`, `remap.py`, `merge.py`, `motion.py`, `motion-head.md`).
+- Clips, Stimme, Vorschauen des Hooks: `/mnt/project-files/scenario/film-126-home-robots/{clips,stimme,bau}/`. Einzelbilder der Clips macht `code/audio/clip_frames.sh` neu.
