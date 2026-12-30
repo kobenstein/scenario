@@ -9,6 +9,7 @@ Gilt für jeden Langfilm, auch Neu-Uploads. Antwort an Jakob deutsch, alles auf 
 Release-Standard: privat hochladen, `publishAt` 17:00 Wien. Beschreibungsregeln: `regeln/REGELN.md` §12 (Repo).
 
 ## 1. Vor dem Upload prüfen
+0. **Letzte zehn Filme (REGELN §16.8, Pflicht):** `python3 tools/letzte_zehn.py NN --titel "…" --bildtext "…" --thumb <Datei> --bis <Sendetag>`. Exit 0 und bei Einstieg, Aufbau, Titel, Thumbnail und Schluss nirgends „gleich“, sonst nicht hochladen: ändern oder verschieben, lieber einen Tag auslassen. Tabelle mit Urteil als `verpackung/letzte-zehn.md` einchecken.
 1. **Richtiger Kanal:** `GET https://youtube.googleapis.com/youtube/v3/channels?part=id&mine=true` muss `UCozIWUuVxpyDVkNUXaOqPFg` liefern. Sonst abbrechen und Jakob melden (11.11. lag ein Token auf dem Privatkanal).
 2. **Echte Datei:** Größe mit `stat -L -c%s` (nie Symlink-Größe; 16.11. gingen zwei 41-Byte-Uploads raus). Master 1080p30, Ton −14 LUFS, Untertitel eingebrannt, `.srt` daneben.
    **Sicherung sofort (vor dem Upload):** genau diese Originaldatei nach Drive „#NN Titel/1 Film“ und auf „/Volumes/Jakob - 6A/2026_TheGoodTakeoff/#NN_Titel“ kopieren, Prüfsumme (`shasum -a 256`) mit dem Original vergleichen. Erst dann hochladen. Nie aus YouTube Studio herunterladen; fehlt das Original, Jakob melden. Schnellster Weg aus der Cloud nach Drive (27.12., #111: 3,7 GB in rund 35 Minuten, ohne Umweg über fal): `gedaechtnis-konto-b/film-sichern-macbook.md` in good-takeoff-intern.
