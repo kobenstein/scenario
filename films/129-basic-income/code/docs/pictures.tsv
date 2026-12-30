@@ -3,7 +3,7 @@ H.02	E	⇐ der Streifen fliegt hoch und wird ein GEHALTSSCHECK so breit wie eine
 H.03	E	Die Kamera sinkt an drei Fäden entlang, jedes Ding schwingt auf sein Wort ins Licht: deine Wohnung (aufgeschnitten, Licht im Zimmer), dein Auto, die Liege beim Arzt	B	The apartment does, and the car, and for a lot of us, even the doctor.
 H.04	E	Der Scheck reißt an einer Ecke ab, alles sackt ein Stück, ein zweiter Scheck schiebt sich von rechts darunter und fängt die Fäden auf	B	Normally, if you lose a job, you go and find another one.
 H.05	E	⇐ die Schrift auf dem Scheck wird ein Raster aus Bürofenstern: Eine Cyan-Scheibe lernt an deinem Tisch, auf „everywhere at once“ leuchtet dieselbe Scheibe an tausend Tischen bis zum Horizont, die gelben Punkte davor gehen beiseite	N*	But once a machine has learned yours, it could be doing it everywhere at once.
-H.06	E	⇐ die Tischreihen kippen hoch und sind die Etagen eines Bürohochhauses im Schnitt. Text: DARIO AMODEI · ANTHROPIC, WHICH BUILT CLAUDE. Auf „half“ leert sich die untere Hälfte (die Einstiegsjobs), Stockwerk um Stockwerk; Marke: ENTRY-LEVEL OFFICE JOBS · COULD BE GONE · BY 2030 · auf „built“ geht die Claude-Maschine an der Wand an und sinkt Stockwerk für Stockwerk hinunter	N	Dario Amodei, whose company built Claude, warns that half of all entry-level office jobs could be gone by twenty thirty.
+H.06	E	⇐ Die Tischreihen kippen hoch und sind die Etagen eines Bürohochhauses im Schnitt. Text: DARIO AMODEI · ANTHROPIC, WHICH BUILT CLAUDE. Auf „built“ kommt die Claude-Figur davor, ab „half“ wird unten Etage um Etage dunkel; Marke: ENTRY-LEVEL OFFICE JOBS · COULD BE GONE · BY 2030	N	Dario Amodei, whose company built Claude, warns that half of all entry-level office jobs could be gone by twenty thirty.
 H.07	E	⇐ das dunkle halbe Hochhaus wird ein Rednerpult aus Holz, darauf ein leerer Umschlag im Licht: BASIC INCOME, daneben mit Bleistift „one possible answer“	N	He calls a basic income one possible answer.
 H.08	E	Der Umschlag vervielfacht sich: ein Fächer aus zwölf Umschlägen, auf jedem ein Monat, einer rutscht vor jede Haustür einer Straße	B	Money for everyone, every month.
 H.09	E	⇐ die Umschläge fallen in eine Postsortiermaschine: Schecks rasen auf einem Band aus der Kuppel von Washington, Beschriftung ELON MUSK: SEND EVERYONE CHECKS · dazu Schecks, die aus der Kuppel durch den Himmel auf uns zu fliegen	N	Elon Musk wants Washington to send everyone checks.
@@ -12,26 +12,26 @@ H.11	E	Ganz nah auf einem Scheck: das Feld für den Betrag ist leer ($ ______), 
 H.12	S	⇐ das leere Feld wird ein Türspion von innen: draußen der Vermieter mit gefalteter Rechnung RENT DUE, du drinnen mit einem Hammer und zwei Brettern in der Hand	N	And you can't start building one the week the rent is due.
 H.13	E	⇐ die Bretter legen sich zum VERSUCHSAUFBAU: dunkle Turnhalle, drei Wahlkabinen mit Vorhang nebeneinander, unter jedem Vorhang schimmert Cyan	N*	So I ran an experiment.
 H.14	E	Du trittst mit einem Blatt vor die Kabinen	B	I asked the machines.
-H.15	E	Die Vorhänge gehen einer nach dem anderen einen Spalt auf, je eine Maschine: CLAUDE (Scheibe mit einem Ring), ASTRA (Scheibe mit vierzackigem Schlitz), GEMINI (zwei sich berührende Scheiben). In jede Kabine geht dasselbe Blatt · vor den Namen auf „three“, „most“, „powerful“ je ein kurzer Blick hinter den Vorhang	B*	I gave three of the most powerful artificial intelligences in the world, Claude, Astra and Gemini, one task.
+H.15	E	Auf „three“, „most“, „powerful“ wirft je eine Lampe den Schatten eines Logo-Kopfs auf den Vorhang. Bei ihrem Namen treten Claude, Astra und Gemini vor und nehmen ihr Aufgabenblatt	B*	I gave three of the most powerful artificial intelligences in the world, Claude, Astra and Gemini, one task.
 H.16	E	⇐ hinein in das Blatt: eine Aufgabe aus drei Zeilen über einer endlosen Straße voller Leute: EVERYONE IN AMERICA · ENOUGH TO LIVE ON · EVERY MONTH, FOR GOOD. Die Zeilen leuchten auf ihrem Wort auf	N*	Find a way to pay everyone in America enough to live on, every month, for good.
 H.17	E	Ein goldener Dollar läuft rückwärts an der gestrichelten Spur bis zu einem gestrichelten, leeren Portemonnaie: FROM WHERE? (gestrichelt heißt im Film „fehlt“)	B	And show me where every dollar comes from.
 H.18	S	⇐ ein dicker Papierstapel ESSAY klatscht auf einen Tisch, du schiebst ihn weg	N	I didn't want an essay.
 H.19	E	Darunter liegt das ZWEITE HAUPTBILD: ein Klemmbrett aus der Autowerkstatt mit Ölfingern, Durchschlagpapier, Kugelschreiber an der Kette	B*	I wanted a bill, like the one you get from a mechanic.
 H.20	E	Die Rechnung schreibt drei Kopfzeilen: GOES OUT · COMES IN · WHO PAYS, alle Felder leer	B*	This much goes out, this much comes in, and here's who pays.
-H.21	S	⇐ das Klemmbrett kippt, wir sehen die drei Kabinen: In Schüben platzen lose Blätter heraus, auf einigen steht BUT, WELL, HOWEVER	N	I half expected excuses.
-H.22	E	Drei Papierschlangen rollen quer durch die Halle: IT'S COMPLICATED, IT DEPENDS, ON THE OTHER HAND; du stehst bis zu den Knien darin	B	Three long, polite answers about how complicated everything is.
+H.21	S	⇐ Die drei schleudern lose Blätter aus den Kabinen, auf einigen steht BUT, WELL, HOWEVER	N	I half expected excuses.
+H.22	E	Sie erklären höflich, vor ihnen rollen drei Papierschlangen aus: IT'S COMPLICATED, IT DEPENDS, ON THE OTHER HAND; du stehst bis zu den Knien darin	B	Three long, polite answers about how complicated everything is.
 H.23	E	⇐ alle Schlangen fallen zu einem einzigen leeren Blatt zusammen, darauf nur ein kleines NO.	N	What I was afraid of was a clear no.
-H.24	W	LEITBILD in der dunklen Form: Der Scheck hängt am Himmel, die Städte an den Fäden, darunter nichts als Nacht. Drei Cyan-Lichter suchen den Abgrund ab und finden nichts, worauf man stehen könnte	N*	Say some of the smartest machines we've ever built sit down with this, and they can't find a way.
+H.24	W	LEITBILD in der dunklen Form: Der Scheck hängt am Himmel, die Städte an den Fäden. Tief darunter stehen die drei KIs auf einer eigenen Scholle, leuchten mit Taschenlampen in den Abgrund und schütteln den Kopf	N*	Say some of the smartest machines we've ever built sit down with this, and they can't find a way.
 H.25	W	Faden um Faden reißt, die Schollen mit den kleinen Leuten sacken und halten gerade noch	B	What do you tell everyone whose paycheck stops?
-H.26	S	⇐ ein Bankschalter mit Gitter, dahinter eine Cyan-Scheibe, die einen Zettel durchschiebt: „Sorry, we checked“	N	"Sorry, we checked"?
+H.26	S	⇐ Ein Schalter mit Gitter, dahinter die drei KIs; Astra schiebt den Zettel durch: „Sorry, we checked“	N	"Sorry, we checked"?
 H.27	S	⇐ der Schieber des Schalters ist die Klappe einer Filmkamera im Profil; du gehst hin und legst auf „film“ die Hand auf das Objektiv, die Spulen laufen aus, die Studiolampe bleibt	N	I really didn't want to make that film.
 1.01	E	⇐ das Licht hinter der Hand wird die Lampe über dem Klemmbrett. Deine Hand trägt in das leere Feld ein	N	I'd set the amount myself.
 1.02	E	$2,500 A MONTH · EVERY ADULT · STARTING 2030, dahinter eine zweite Zeile + KIDS	B*	Twenty-five hundred dollars a month for every adult, starting in twenty thirty, and something extra for kids.
 1.03	S	Du lehnst dich zurück, der Stuhl knarrt	B	That didn't seem greedy to me.
 1.04	E	⇐ die geschriebene Zeile löst sich als Papierstreifen, die Kamera fährt über die Tischkante zu drei Schubladen: RENT, GROCERIES, A CAR; das kleine Auto hustet und springt an	N	It's rent, and groceries, and a car that hopefully starts.
-1.05	E	⇐ die Schublade schiebt sich zu und ist der Schlitz einer Kabine: Alle drei schieben ihre Rechnung heraus	N*	Then I had my answer.
-1.06	E	Drei Rechnungen nebeneinander, bei jeder ist GOES OUT länger als COMES IN, das überstehende Stück hängt über die Tischkante	B*	They couldn't make it add up.
-1.07	E	Unter der kürzesten Seite klemmt ein Roulette-Chip mit der Aufschrift BOOM, du ziehst ihn weg, die Seite sackt ab	B	Not without betting on an economic boom.
+1.05	E	⇐ Die Schubladen werden drei Kabinen, die drei KIs knallen ihre Rechnungen auf einen langen Tisch	N*	Then I had my answer.
+1.06	E	Die drei streiten über den Rechnungen, bei jeder ist GOES OUT länger als COMES IN	B*	They couldn't make it add up.
+1.07	E	Astra wirft einen Roulette-Chip BOOM auf den Tisch, du ziehst ihn weg, die Seite sackt ab	B	Not without betting on an economic boom.
 1.08	S	⇐ die Tischkante wird die Kante einer Debattierbühne: Du kommst mit einem hohen Stapel Papier zwischen zwei Pulte, volle Ränge im Dunkel	N	I'd been getting ready for the big arguments.
 1.09	E	Ein Blatt fliegt auf das linke Pult, dort leuchtet FAIR?	B	Whether it's fair.
 1.10	E	Ein Blatt fliegt auf das rechte Pult, dort leuchtet DESERVED?	B	Whether anybody deserves it.
@@ -186,14 +186,14 @@ H.27	S	⇐ der Schieber des Schalters ist die Klappe einer Filmkamera im Profil;
 3.98	S	Das Bild dreht sich um: Er steht still, und das Werktor rollt auf Rädern von ihm weg	B*	I'd only started this whole thing because the work might walk away from them.
 4.01	S	⇐ die GLASTÜR am Morgen: deine Karte am Leser, das Lämpchen bleibt bernstein, die Tür bleibt zu	N*	You get there, and your badge no longer opens the door.
 4.02	S	Durch das Glas: An deinem Tisch arbeitet eine Cyan-Scheibe, deine Tasse steht noch da	B*	Inside, a machine is doing what you did on Friday.
-4.03	E	⇐ das Glas wird eine Telefonwarteschleife: Formulare fallen, das Kabel wickelt sich um dich, YOU ARE NUMBER 214	N	Today, that's when the forms start, and the phone calls.
+4.03	E	⇐ Du umarmst einen riesigen Telefonhörer, die Schnur wickelt dich ein, Anzeige YOU ARE NUMBER 214	N	Today, that's when the forms start, and the phone calls.
 4.04	E	⇐ das Kabel wird zwei Leitungen am Haus: DEINE STUNDE NULL. Auf „stops“ geht der Hahn WAGES zu und im selben Moment der Hahn ⅓ PAID IN	N*	Under this plan, when your wages stop, the third you pay in stops, too.
 4.05	E	Die dritte Leitung läuft weiter, der Umschlag fällt wie jeden Monat auf die Matte	B*	And the next payment comes just like the last one.
-4.06	E	⇐ auf dem Umschlag steht das Zitat, Wort für Wort: “no form asks why you were laid off” · GEMINI	N	As Gemini puts it, "no form asks why you were laid off."
-4.07	E	Die Karte HEALTH INSURANCE am Schlüsselbrett verblasst, eine neue PUBLIC PLAN steckt schon dahinter	B	If your health insurance goes with the job, you get a public one.
+4.06	E	⇐ Gemini kippt ein Formular WHY? um, dahinter steht das Zitat	N	As Gemini puts it, "no form asks why you were laid off."
+4.07	E	Der JOB-Ausweis reißt die Versicherungskarte vom Hakenbrett, dahinter hängt PUBLIC PLAN	B	If your health insurance goes with the job, you get a public one.
 4.08	W	LEITBILD: Du gehst von der Glastür rückwärts, die Scholle bricht, du stehst eine Handbreit tiefer auf dem goldenen Boden. Gehalten	N	So for you, that morning, the plan does what it promised.
-4.09	E	Die Kamera steigt: Jede zweite Scholle im ganzen Land fällt gleichzeitig	B*	Then I did it to half the paychecks in the country.
-4.10	E	⇐ Rechentafel als Versuch: die Säulen aus Schecks von vorn, jede zweite wird herausgezogen und durch eine Cyan-Scheibe neben dem Boden ersetzt: HALF OF ALL PAY GONE	N*	Take away half of all the pay, let machines do that work, and run the plan again.
+4.09	E	Jede Scholle hängt an ihrem eigenen kleinen Gehaltsscheck, die Hälfte fällt auf den goldenen Boden	B*	Then I did it to half the paychecks in the country.
+4.10	E	⇐ Der Boden kippt zu seiner Kante, darauf HALF OF ALL PAY GONE, dazwischen steigen Cyan-Scheiben auf	N*	Take away half of all the pay, let machines do that work, and run the plan again.
 4.11	E	Von oben fallen weiter alle Umschläge heraus	B	The payments still went out.
 4.12	E	Der Zulauf unten wird halb so dick, dann ein Rinnsal	B*	But that pot lives on paychecks, and far less came back in.
 4.13	E	⇐ der Boden sackt in der Mitte durch, ein Loch reißt auf: TRILLIONS SHORT, EVERY YEAR	N*	Every year, it was trillions of dollars short.
@@ -201,23 +201,23 @@ H.27	S	⇐ der Schieber des Schalters ist die Klappe einer Filmkamera im Profil;
 4.15	S	⇐ das Loch wird die Linse eines Fernrohrs: Du hattest die ganze Zeit auf die Menschen in den Betten geschaut	N	I'd been so careful about the people.
 4.16	E	Eine Strichliste an deinem Fernrohr: GET UP? und SPEND IT RIGHT?, beides abgehakt	B	Whether they'd get up, whether they'd spend it right.
 4.17	S	⇐ das Fernrohr senkt sich: Vor dem Werktor steht die ganze Schlange, alle mit Brotzeit, alle wach, das Tor ist zu	N	And then it broke on a day when every single one of them would have come in.
-4.18	E	⇐ das Tor wird ein Regenschirmstand: FREE UMBRELLAS · WHILE IT'S DRY; der erste Tropfen fällt, der Stand rollt sich ein	N*	What I had was a basic income that works fine as long as not too many people need it.
+4.18	E	⇐ Ein Schirmkarren FREE UMBRELLAS · WHILE IT'S DRY: Es regnet, die Schirme versinken, die Markise rollt ein, als Leute gerannt kommen	N*	What I had was a basic income that works fine as long as not too many people need it.
 4.19	E	⇐ der Regen wird Konfetti aus Zeitungsköpfen: TAX THE BILLIONAIRES auf einem Pappschild mitten im Bild	N	Tax the billionaires, then.
 4.20	S	Der Zuschauer steht als dunkler Rücken davor und ruft es	B	Maybe you've been yelling that at me for a while.
 4.21	S	Du hast dasselbe Schild unter dem Arm	B	I'd have started there, too.
-4.22	E	⇐ das Schild wird ein Eimer Gold, ausgeschüttet in das Loch im Boden: Es füllt sich bis zu einer Marke ABOUT ¼, AT BEST; drei Cyan-Lichter messen nach	N*	But all three have done the math on that, and a yearly tax on huge fortunes covers maybe a quarter of what's missing, at best.
+4.22	E	⇐ Ein Schacht im Schnitt, die drei KIs messen aus Höhlen mit Maßbändern nach: ABOUT 1/4 · AT BEST	N*	But all three have done the math on that, and a yearly tax on huge fortunes covers maybe a quarter of what's missing, at best.
 4.23	E	Ein Teil davon sickert durch Ritzen (HARD TO COLLECT), ein Gerichtssiegel klappt als Deckel darauf (A COURT MIGHT THROW IT OUT)	B	And it's hard to collect, and a court might throw it out.
-4.24	E	Drei Rechnungen, auf allen bleibt die Zeile leer	B	So none of them put it in the plan.
-4.25	E	Ein Fingerhut Gold: TAX ON TRADING STOCKS	B	A tax on trading stocks would bring in even less.
+4.24	E	Die drei halten je ihren Plan hoch, die Zeile WEALTH TAX ist bei allen leer	B	So none of them put it in the plan.
+4.25	E	Ein Fingerhut mit Garnrolle, TAX ON TRADING STOCKS, ein Tropfen fällt hinein	B	A tax on trading stocks would bring in even less.
 4.26	E	⇐ der Fingerhut wird ein Helm: einer, der noch Arbeit hat	N	The people who still have a job?
 4.27	E	Auf seinen Schultern steht eine Pyramide aus Leuten samt ihren Möbeln, seine Knie zittern	B*	They'd have to carry themselves and everybody else.
 4.28	S	Du stehst vor ihm, machst den Mund auf und drehst wieder um	B	I wouldn't even know how to ask them.
-4.29	E	⇐ die Zahl $2,300 als Zimmer, dessen Wände zusammenrücken, bis du darin nur noch stehen kannst: IT FITS	N*	And if you shrink the payment until it fits, nobody can live on it, and then why bother?
-4.30	E	⇐ das enge Zimmer ist ein Kalendertag aus Licht: THE ONE DAY IT WAS FOR	N	This was the one day the whole thing was for.
+4.29	E	⇐ Ein Puppenhauszimmer von oben, die Wände rücken zusammen, Möbel springen heraus: IT FITS	N*	And if you shrink the payment until it fits, nobody can live on it, and then why bother?
+4.30	E	⇐ Ein Raster durchgestrichener Tage, einer leuchtet: THE ONE DAY IT WAS FOR	N	This was the one day the whole thing was for.
 4.31	E	⇐ Kettenreaktion von der Seite, drei Beats: Scheibe schiebt den Arbeiter weg, die Säule bricht, Monate später fällt der goldene Boden selbst	N*	The machines take the work, the paychecks stop, and a few months later, the money that was supposed to catch you runs out, too.
-4.32	E	Cyan-Balken wächst, und genau im selben Maß wächst das Loch	B*	And the more work the machines take over, the bigger the hole.
+4.32	E	Eine riesige Cyan-Scheibe sitzt in der Lücke des goldenen Bodens	B*	And the more work the machines take over, the bigger the hole.
 4.33	E	⇐ das kleine Blatt mit NO. aus dem Hook, jetzt NO.000000, die Nullen laufen über den Rand	N	It looked like the clear no I'd been afraid of, only with more decimals.
-4.34	W	LEITBILD, tiefster Punkt: Das zerrissene goldene Land von oben, halb dunkel, in der Mitte das Loch; du mit dem Klemmbrett am Rand: COMES IN: ______	N* MR	Where do you find trillions of dollars, every single year, in a country where half the pay is gone?
+4.34	W	Tiefster Punkt: das zerrissene goldene Land von oben, darauf COMES IN: ____, die Hälfte geht aus	N* MR	Where do you find trillions of dollars, every single year, in a country where half the pay is gone?
 5.01	E	Harter Schnitt: die drei Kabinen bei Nacht, aus jeder fährt ein einzelner Cyan-Lichtkegel in eine andere Richtung davon	N	The machines went looking, each one alone.
 5.02	E	⇐ ein Kegel trifft auf eine Vermisstenanzeige am Laternenpfahl: MISSING: YOUR PAY	N	I'd kept saying that the pay was gone.
 5.03	E	Der Zettel dreht sich um, auf der Rückseite ein Pfeil als gefaltete Papierform	B*	Gone where?
@@ -225,13 +225,13 @@ H.27	S	⇐ der Schieber des Schalters ist die Klappe einer Filmkamera im Profil;
 5.05	S	Drinnen sind alle Lampen an	B	The lights are on.
 5.06	S	An deinem Tisch wird gearbeitet	B	Your work still gets done.
 5.07	E	⇐ hinter dem Glas läuft das Paketband, Kisten gehen hinaus, Goldmünzenlicht kommt durch dieselbe Luke herein: CUSTOMERS STILL PAY	N	The packages still go out, and customers still pay for them.
-5.08	E	⇐ eine Lohntüte mit deinem Namen fährt auf dem Band an deinem leeren Platz vorbei	N*	So your wage didn't disappear.
+5.08	E	⇐ Der Umschlag YOUR PAY kommt durch die Luke und fährt auf dem unteren Band	N*	So your wage didn't disappear.
 5.09	E	Sie biegt ab und fällt in ein Büro ein Stockwerk höher: WHOEVER OWNS THE MACHINE	B*	Whoever owns the machine has it now.
-5.10	E	Die drei Lichtkegel treffen sich genau dort	B	All three found it there.
-5.11	E	⇐ CLAUDE am Klemmbrett: Die Zeile COMES IN wird aufgetrennt, eine neue Leitung kommt aus der Maschine	N	So Claude rebuilt its plan and went to get it.
+5.10	E	Die drei KIs stehen unten und leuchten mit Taschenlampen zum Chefbüro hinauf	B	All three found it there.
+5.11	E	⇐ Claude steckt ein neues Rohr in einen Schlitz der Rechnung	N	So Claude rebuilt its plan and went to get it.
 5.12	E	Das Zitat Wort für Wort auf der Leitung, darunter fließt der Anteil in den Topf · CLAUDE	B*	In its own words: "If a machine took over your work, its owner pays a large part of what it earns into the common pot."
-5.13	E	Mehr Cyan-Scheiben, mehr Gold in der Leitung: beide steigen zusammen	B*	The more work the machines take over, the more goes in.
-5.14	S	⇐ am oberen Ende der Leitung sitzt ein Besitzer im Drehstuhl mit verschränkten Armen, vom Rücken	N	But that owner isn't going to like it.
+5.13	E	Cyan-Scheiben sitzen auf dem Rohr, das Gold läuft weiter in den Topf	B*	The more work the machines take over, the more goes in.
+5.14	S	⇐ Das Rohr endet mit einem Ventil neben dem Chefsessel	N	But that owner isn't going to like it.
 5.15	S	Der Stuhl dreht sich: Der Rücken trägt eine gelbe Jacke	B*	So let's make it you.
 5.16	S	⇐ dein Firmenschild geht über einer Halle an: SHOWER DOORS, dahinter Duschtüren in Reihen wie ein Wald aus Glas	N*	You own a company that makes shower doors.
 5.17	S	⇐ zwischen den Glasscheiben stehst du mit deinen Leuten von früher bei einem Betriebsfoto	N	You didn't set out to replace anybody.

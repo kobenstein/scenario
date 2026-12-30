@@ -1,6 +1,6 @@
 // Behind the door with two boards (H.12), and the gym with the three booths (H.13 to H.15).
 import { art, bk, castShadow, clamp, flatLook, form, H, halo, lin, mix, orb, orbIn, osc, P, personF, personS, plate, q4, rgba, ring, s2, sh, stage, W, words } from '../../../../bausatz/index.mjs';
-import { booth, boothPoint, crowd, MACHINES, placed, stamp, TONE } from './signs.mjs';
+import { booth, boothFigure, crowd, MACHINES, placed, stamp, TONE } from './signs.mjs';
 
 const rect = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
 
@@ -167,7 +167,7 @@ export function boardsOpen(ctx, u, before, after, t) {
   return undefined;
 }
 
-// ── H.13 to H.15 · the gym ──
+// ── H.13 to H.15 · the gym, and who comes out of the booths ──
 const GYM = stage({ h: 1.42, d: 5, yh: 420 });
 const BOOTH_Z = 1.1;
 const MIDDLE = 0.46; // the row stands a little to the right, you to the left of it
@@ -241,56 +241,74 @@ const walkIn = (s, t) => {
 const HANDOVER = 0.75;
 /** Where the sheet sticks out beside you while you hold it */
 const HELD_AT = (k) => [GYM.X(HERE.x, HERE.z) + 0.3 * k, GYM.Y(0, HERE.z) - 1.02 * k];
-/** Where the sheet for the middle booth is at the end: the way into H.16 goes through it */
+/** When the three are called, and when each of them gets its sheet */
+const called = (s) => [s.w('Claude'), s.w('Astra'), s.w('Gemini')];
+const HOLDS = { w: 250, up: 556 }; // the sheet in both hands: its width and its height over the feet, in units of the figure
+/** Where the sheet for booth i is on its way from your hand into theirs. The way into H.16 goes through the one in the middle. */
 const sheetAt = (i, t, s) => {
-  const go = s.w('one task') - 0.55 + i * 0.13;
+  const go = called(s)[i] + 0.36;
   const u = q4(lin(go, go + HANDOVER, t));
-  const k = GYM.k(HERE.z);
-  const from = HELD_AT(k);
-  const [sx, sy] = boothPoint(booths[i], 210, 620);
-  return { u, x: mix(from[0], sx, u), y: mix(from[1], sy, u) - 190 * Math.sin(Math.PI * u), w: mix(0.23 * k, 104, u), rot: 0.1 * (1 - u) + 0.5 * Math.sin(Math.PI * u) * (i - 1 || 0.6) };
+  const from = HELD_AT(GYM.k(HERE.z));
+  const { x, y, h } = boothFigure(booths[i], { step: 1 });
+  const size = h / 1320;
+  return { u, go, x: mix(from[0], x, u), y: mix(from[1], y - HOLDS.up * size, u) - (150 + 40 * i) * Math.sin(Math.PI * u), w: mix(0.23 * GYM.k(HERE.z), HOLDS.w * size, u), rot: 0.1 * (1 - u) + 0.45 * Math.sin(Math.PI * u) * (i % 2 ? 1 : -1) };
 };
 export function sheetOutline(t, s) {
-  const { x, y, w } = sheetAt(1, s.w('one task') + 2, s);
+  const { x, y, w } = sheetAt(1, s.b, s);
   const h = (w * TASK.h) / TASK.w;
   const zoom = camera(t, s);
-  return rect(x - w / 2, y - h / 2, w, h).map(([px, py]) => [CLOSER_AT + (px - CLOSER_AT) * zoom, 560 + (py - 560) * zoom]);
+  return rect(x - w / 2, y - h / 2, w, h).map((point) => point.map((v, axis) => CLOSER_AT[axis] + (v - CLOSER_AT[axis]) * zoom));
 }
-const CLOSER_AT = 700; // so that you stay in the picture
-const camera = (t, s) => 1 + 0.3 * lin(s.a + 0.7, s.b + 0.5, t);
+const CLOSER_AT = [800, 640]; // so that you and the third booth stay in the picture
+const camera = (t, s) => 1 + 0.2 * lin(s.a + 0.2, s.b, t);
 export function gymShot(ctx, t, s) {
-  const names = [s.w('Claude'), s.w('Astra'), s.w('Gemini')];
+  const names = called(s);
   const zoom = camera(t, s);
   ctx.save();
-  ctx.translate(CLOSER_AT, 560);
+  ctx.translate(...CLOSER_AT);
   ctx.scale(zoom, zoom);
-  ctx.translate(-CLOSER_AT, -560);
+  ctx.translate(-CLOSER_AT[0], -CLOSER_AT[1]);
   ctx.drawImage(gymArt(), 0, 0);
   const swell = s2(lin(s.w('three') - 0.2, s.w('powerful') + 0.4, t));
-  // before they have names, one after the other lets you see that somebody is in there
+  // before they have names, a lamp behind one curtain after the other throws their shadow on it, then behind all three
   const beats = [s.w('three'), s.w('most'), s.w('powerful')];
   const all = s.w('intelligences');
   booths.forEach((place, i) => {
     const since = t - beats[i] + 0.12;
-    const peek = lin(0, 0.22, since) * (1 - s2(lin(0.5, 1.15, since))) + 0.45 * lin(0, 0.25, t - all + 0.1) * (1 - s2(lin(0.4, 0.95, t - all)));
-    const wake = t - names[i] + 0.1;
-    const open = Math.max(0.78 * bk(lin(0, 0.6, wake), 1.2), 0.4 * peek);
-    const on = Math.min(1, 0.5 + 0.12 * swell + 0.45 * peek + 0.38 * s2(lin(0, 0.3, wake)));
+    const wake = t - names[i] + 0.2;
+    const lamp = Math.max(lin(0, 0.14, since) * (1 - 0.75 * s2(lin(0.55, 1.1, since))), 0.95 * lin(0, 0.2, t - all + 0.1)) * (1 - lin(0, 0.12, wake));
+    const open = bk(lin(0, 0.42, wake), 1.1);
+    const gate = s2(lin(0.04, 0.4, wake));
+    const step = s2(lin(0.26, 0.86, wake));
+    const sheet = sheetAt(i, t, s);
+    const takes = s2(lin(sheet.go + 0.2, sheet.go + HANDOVER - 0.08, t)); // both hands come up to it
+    const reads = s2(lin(sheet.go + HANDOVER, sheet.go + HANDOVER + 0.3, t));
+    const greets = lin(0.5, 0.75, wake) * (1 - lin(0.95, 1.25, wake));
+    const lit = Math.max(0.5 * lamp, s2(lin(0, 0.4, wake)));
     // the pool of light on the floor, and the shadow behind it
-    if (peek > 0) halo(ctx, place.x, place.y - 330, 620, P.c2, 0.55 * peek);
-    halo(ctx, place.x, place.y + 30, 330 + 60 * swell + 90 * peek, P.c2, (0.5 + 0.4 * swell) * on, { flat: 0.24 });
+    if (lamp > 0) halo(ctx, place.x, place.y - 330, 620, P.c2, 0.5 * lamp);
+    halo(ctx, place.x, place.y + 30, 330 + 60 * swell + 60 * lit, P.c2, (0.5 + 0.35 * swell) * (0.55 + 0.45 * lit), { flat: 0.24 });
     form(ctx, [[place.x - 176, place.y - 6], [place.x + 176, place.y - 6], [place.x + 196, place.y + 12], [place.x - 196, place.y + 12]], rgba('#050822', 0.55));
-    booth(ctx, place.x, place.y - 9 * peek, place.h, { who: place.who, open, on, seep: (0.75 + 0.5 * swell) * (1 - open), name: s2(lin(-0.02, 0.3, wake)), t: t + i, den: 1 });
+    booth(ctx, place.x, place.y - 6 * lamp, place.h, {
+      who: place.who, open, gate, step, on: 1, seep: (0.75 + 0.5 * swell) * (1 - open), shadow: lamp, name: s2(lin(0.05, 0.36, wake)), t: t + i, den: 1,
+      pose: {
+        arms: 'carry', hold: takes, loadW: HOLDS.w, talk: 0.7 * greets, glow: 0.45, l: i === 0 ? 1 : 0.5, r: 1,
+        turn: mix(-0.55, [0.12, 0, -0.12][i], reads) * s2(lin(0.5, 0.8, wake)) + 0.06 * Math.sin(t * 1.4 + 2 * i), nod: 0.35 * greets - 0.75 * reads, tilt: [0.05, -0.05, 0.05][i] * reads,
+        load: sheet.u < 1 ? null : (c, x, y, w, h, { look }) => { if (!look) taskSheet(c, x, -HOLDS.up, HOLDS.w); },
+      },
+    });
   });
   const { x, z, ph, amp, share } = walkIn(s, t);
   if (share > 0) {
     const k = GYM.k(z);
     const feet = GYM.pt(x, 0, z);
-    const figure = { t, back: 1, away: 0.85, turn: mix(0.5, 0.62 + 0.2 * Math.sin((t - names[0]) * 1.3), s2(lin(names[0] - 0.3, names[0], t))), arms: 'carry', hold: 1, ph, amp, nod: 0.2 };
+    const looksAt = names.reduce((sum, name, i) => mix(sum, [0.42, 0.62, 0.8][i], s2(lin(name - 0.3, name + 0.1, t))), 0.5);
+    const gives = Math.max(...[0, 1, 2].map((i) => { const late = t - sheetAt(i, t, s).go; return lin(-0.25, 0, late) * (1 - lin(0.1, 0.45, late)); }));
+    const figure = { t, back: 1, away: 0.85, turn: looksAt, arms: 'carry', hold: 1, ph, amp, nod: 0.2 + 0.25 * gives, lean: 16 * gives };
     castShadow(ctx, GYM, x, z, { light: [MIDDLE - 1, 1.6, BOOTH_Z], tip: [feet[0] - 260, feet[1] + 0.7 * k], col: '#050822', a: 0.7, fig: (q) => personF(q, 0, 0, 1000, { ...figure, look: flatLook('#050822') }) });
     const holding = sheetAt(2, t, s).u <= 0;
     if (holding) taskSheet(ctx, feet[0] + 0.3 * k, feet[1] - (1.02 + 0.02 * amp * Math.sin(ph * 12.6)) * k, 0.23 * k, 0.1);
-    [0, 1, 2].forEach((i) => { const { x: px, y: py, w, rot, u } = sheetAt(i, t, s); if (u > 0) { halo(ctx, px, py, 160, P.amber, 0.25 * u); taskSheet(ctx, px, py, w, rot); } });
+    [0, 1, 2].forEach((i) => { const { x: px, y: py, w, rot, u } = sheetAt(i, t, s); if (u > 0 && u < 1) { halo(ctx, px, py, 160, P.amber, 0.25 * Math.sin(Math.PI * u)); taskSheet(ctx, px, py, w, rot); } });
     personF(ctx, ...feet, 1.75 * k, { ...figure, l: 0.1, r: 1, shade: 0.8 });
   }
   ctx.restore();

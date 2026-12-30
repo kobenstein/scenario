@@ -1,8 +1,8 @@
 // What could come back: three long excuses (H.21, H.22), a clear no (H.23), a note through a grille (H.26), and the film you do not want to make (H.27).
-import { art, form, H, halo, limb, lin, LOOK, mix, orb, orbitStage, osc, P, personF, personS, plate, q4, rgba, s2, sh, type, W, words, xo } from '../../../../bausatz/index.mjs';
+import { art, bk, form, H, halo, limb, lin, LOOK, mix, orb, orbitStage, osc, P, personF, personS, plate, q4, rgba, s2, sh, type, W, words, xo } from '../../../../bausatz/index.mjs';
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { alongWith, workLamp } from './s1_bill.mjs';
-import { booth, chances, clipboard, lay, machine, MACHINES, placed, stamp, TONE } from './signs.mjs';
+import { aiFigure, booth, chances, clipboard, lay, MACHINES, placed, stamp, TONE } from './signs.mjs';
 
 const rect = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
 
@@ -40,6 +40,8 @@ const out = (i, t, s) => 8.45 * s2(lin(0, 1.5, t - [s.w('long'), s.w('polite'), 
 // The excuses: loose sheets that burst out of the booths
 const EXCUSES = ['BUT', 'WELL,', 'HOWEVER'];
 const SHEETS = 30; // per booth
+/** When they throw, from the word on: five sheets with every swing of the arm */
+const THROWS = [-0.5, -0.14, 0.18, 0.48, 0.76, 1.02];
 /** One of them, 150 × 200: a word every seventh time, otherwise print */
 const looseArt = (kind) => (c) => {
   form(c, rect(0, 0, 150, 200), '#ead9b4', sh(-20, -20, 90, 120, '#fff8e4', 0.95), sh(170, 220, 90, 110, '#a88a72', 0.6));
@@ -50,9 +52,9 @@ const looseArt = (kind) => (c) => {
   } else for (let l = 0; l < 9; l++) c.fillRect(16, 26 + l * 17, 118 - ((l * 37 + kind * 13) % 5) * 13, 6);
 };
 const loose = (c, kind) => stamp(c, `excuse ${kind}`, 150, 200, looseArt(kind), 0, 0, 1, 1);
-/** A sheet that lies or flies: its middle in metres on the stage, turned by `turn`, tilted by `tilt` while it is in the air */
-function sheetAt(ctx, kind, x, y, z, turn, tilt) {
-  const [w, d] = [0.92, 1.24];
+/** A sheet that lies or flies: its middle in metres on the stage, turned by `turn`, tilted by `tilt` while it is in the air. size < 1 while it leaves the hand */
+function sheetAt(ctx, kind, x, y, z, turn, tilt, size) {
+  const [w, d] = [0.92 * size, 1.24 * size];
   const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
   const at = (u, v) => TOP.pt(x + (u * cos - v * sin) * w, y - v * tilt * d, z + (u * sin + v * cos) * d);
   const [o, a, b] = [at(-0.5, 0.5), at(0.5, 0.5), at(-0.5, -0.5)];
@@ -65,7 +67,7 @@ const FLIGHTS = LANES.map((lane, i) => {
   const [side, far, turn, when] = [chances(i + 31, SHEETS), chances(i + 41, SHEETS), chances(i + 51, SHEETS), chances(i + 61, SHEETS)];
   return Array.from({ length: SHEETS }, (_, n) => {
     const reach = 0.7 + 4.3 * (0.35 * far[n] + 0.65 * (n / SHEETS));
-    return { x: lane + (side[n] - 0.5) * (1.3 + 0.62 * reach), z: BOOTH_Z - reach, turn: (turn[n] - 0.5) * 1.5, late: n < 3 ? -0.8 + n * 0.24 + i * 0.07 : -0.16 + Math.floor((n - 3) / 5) * 0.2 + 0.12 * when[n], kind: n % 7 === 4 ? (i + Math.floor(n / 7)) % 3 : 3 + (n % 3) };
+    return { x: lane + (side[n] - 0.5) * (1.3 + 0.62 * reach), z: BOOTH_Z - reach, turn: (turn[n] - 0.5) * 1.5, late: THROWS[Math.floor(n / 5)] + 0.05 * i + 0.13 * when[n], kind: n % 7 === 4 ? (i + Math.floor(n / 7)) % 3 : 3 + (n % 3) };
   }).sort((a, b) => a.late - b.late); // the last to come lies on top
 });
 /** landed: the ones on the floor, behind the booths and the ribbons, otherwise those in the air in front of them */
@@ -74,10 +76,27 @@ function excuses(ctx, t, s, landed) {
     const u = lin(0, 0.55, t - s.w('excuses') - late);
     if (u <= 0 || (u >= 1) !== landed) return;
     const v = 1 - (1 - u) ** 1.7;
-    const [px, pz] = [mix(LANES[i], x, v), mix(BOOTH_Z - 0.12, z, v)];
-    const y = mix(0.25, 0, u) + 1.5 * Math.sin(Math.PI * u) * (1 - 0.4 * u);
-    sheetAt(ctx, kind, px, Math.max(0, y), pz, turn + (1 - u) * 2.4 * (turn > 0 ? 1 : -1), 0.7 * Math.sin(Math.PI * u));
+    const [px, pz] = [mix(LANES[i] + (i === 2 ? -0.42 : 0.42), x, v), mix(BOOTH_Z - 0.55, z, v)]; // from the hand that throws
+    const y = 1.1 * (1 - u) ** 1.3 + 0.5 * Math.sin(Math.PI * u) * (1 - 0.4 * u); // low, so their heads stay in sight
+    sheetAt(ctx, kind, px, Math.max(0, y), pz, turn + (1 - u) * 2.4 * (turn > 0 ? 1 : -1), 0.7 * Math.sin(Math.PI * u), 0.45 + 0.55 * s2(lin(0, 0.3, u)));
   }));
+}
+/** What the three do: the curtain flies open, they hurl their excuses out, then each of them politely explains its long answer. Options of booth() */
+function thrower(i, t, s) {
+  const late = t - s.w('excuses') - 0.05 * i;
+  const wake = late - THROWS[0] + 0.34;
+  const swing = THROWS.reduce((most, at) => Math.max(most, late < at ? s2(lin(at - 0.16, at, late)) : 1 - s2(lin(at + 0.02, at + 0.19, late))), 0);
+  const says = [s.w('long'), s.w('polite'), s.w('how')][i];
+  const calm = s2(lin(says - 0.45, says - 0.1, t));
+  const talk = lin(says - 0.1, says + 0.2, t) * (1 - 0.45 * lin(says + 1.1, says + 1.6, t));
+  const bow = lin(says - 0.2, says + 0.15, t) * (1 - s2(lin(says + 0.35, says + 0.75, t)));
+  return {
+    open: bk(lin(0, 0.3, wake), 1.1), gate: s2(lin(0.02, 0.3, wake)), step: s2(lin(0.16, 0.62, wake)), seep: 1 - lin(0, 0.2, wake),
+    pose: {
+      arms: 'hold', flip: i === 2, raise: mix(0.75 * swing, 0.3 + 0.24 * Math.sin(t * 4.2 + 2 * i) * talk, calm), lean: 26 * swing * (1 - calm), talk: 0.8 * talk, glow: 0.45,
+      nod: mix(0.3 * swing, -0.85 * bow, calm), turn: mix(0.25, 0.3 * Math.sin(t * 1.9 + i), calm), tilt: (i === 2 ? -1 : 1) * (0.1 * swing * (1 - calm) - 0.07 * calm), l: 0.6, r: 1,
+    },
+  };
 }
 const LONG = 8.45;
 export const ribbonEnds = () => LANES.map((x) => { const [z0, z1] = [BOOTH_Z - LONG, BOOTH_Z - 0.3]; return [TOP.pt(x - 1.3, 0, z1), TOP.pt(x + 1.3, 0, z1), TOP.pt(x + 1.3, 0, Math.max(z0, -4.6)), TOP.pt(x - 1.3, 0, Math.max(z0, -4.6))]; });
@@ -121,7 +140,7 @@ export function excusesShot(ctx, t, s) {
     const px = TOP.X(x, BOOTH_Z);
     halo(ctx, px, y + 20, 270, P.c2, 0.7, { flat: 0.5 });
     const h = 3.1 * k;
-    booth(ctx, px + (1 - swell) * osc(t, 1, i), y, h, { who: MACHINES[i], open: 0, on: 1, seep: 1, name: 1, t: t + i, den: 0.5 });
+    booth(ctx, px + (1 - swell) * osc(t, 1, i), y, h, { who: MACHINES[i], name: 1, t: t + i, den: 0.5, ...thrower(i, t, s) });
     // its roof, because we look down on it
     form(ctx, [[px - 0.262 * h, y - 0.975 * h], [px + 0.262 * h, y - 0.975 * h], [px + 0.235 * h, y - 1.16 * h], [px - 0.235 * h, y - 1.16 * h]], '#1b2568', sh(0, y - 0.96 * h, 0, y - 1.1 * h, '#6d86dc', 0.6));
   });
@@ -236,11 +255,24 @@ const railArt = (ctx) => {
   form(ctx, rect(GRILLE.x0, RAIL.y, GRILLE.x1 - GRILLE.x0, RAIL.h), TONE.brass[0], sh(0, RAIL.y - 6, 0, RAIL.y + 26, TONE.brass[1], 0.95), sh(0, RAIL.y + RAIL.h + 8, 0, RAIL.y + 22, TONE.brass[2], 0.95));
   form(ctx, (q) => q.roundRect(890, RAIL.y + 12, 140, 20, 10), TONE.brass[2], sh(0, RAIL.y + 8, 0, RAIL.y + 26, '#2a1834', 0.8));
 };
+const CLERKS = [{ who: 'claude', x: 618, h: 690, turn: 0.45 }, { who: 'chatgpt', x: 911, h: 700, turn: 0 }, { who: 'gemini', x: 1204, h: 690, turn: 0.45 }];
 /** What the ways carry themselves: bars from the threads, the rail into the camera */
 export const held = { bars: false, rail: false };
 export function counterShot(ctx, t, s) {
   ctx.drawImage(counterArt(), 0, 0);
-  machine(ctx, 960, 330, 208, { t, glow: 0.8, den: 1 });
+  // the three who looked: they stand close together, and the one in the middle passes the note
+  const [sorry, checked] = [s.w('Sorry'), s.w('checked')];
+  halo(ctx, 911, 330, 620, P.c2, 0.5, { flat: 0.6 });
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(GRILLE.x0 - 16, GRILLE.top - 16, GRILLE.x1 - GRILLE.x0 + 32, RAIL.y + RAIL.h - GRILLE.top + 10);
+  ctx.clip();
+  CLERKS.forEach(({ who, x, h, turn }, i) => {
+    const sinks = s2(lin(checked - 0.2 + 0.1 * i, checked + 0.35 + 0.1 * i, t));
+    const passes = i === 1 ? lin(sorry - 0.5, sorry - 0.1, t) * (1 - s2(lin(sorry + 0.15, sorry + 0.5, t))) : 0;
+    aiFigure(ctx, x + osc(t, 3, i), 790 - 14 * passes, h, { who, t: t + i, flip: i === 2, arms: 'pocket', turn: turn * (1 - sinks) + 0.4 * Math.sin(t * 9) * sinks * (1 - sinks), nod: 0.15 - 0.85 * Math.max(sinks, 0.7 * passes), tilt: (i - 1) * 0.12 * sinks, talk: i === 1 ? 0.8 * lin(sorry - 0.1, sorry + 0.1, t) * (1 - lin(checked + 0.3, checked + 0.6, t)) : 0, glow: 0.5 });
+  });
+  ctx.restore();
   if (!held.bars) for (let i = 0; i < GRILLE.count; i++) brassBar(ctx, barX(i), GRILLE.top, 20, GRILLE.bottom - GRILLE.top);
   const pushed = xo(lin(s.w('Sorry') - 0.42, s.w('Sorry') + 0.25, t));
   ctx.save();
@@ -355,7 +387,7 @@ export function lensShot(ctx, t, s) {
     const [hx, hy] = [mix(x - 50, LENS.x + 44, up), mix(960, LENS.y + 30, up) + 0.4 * shake];
     const [ex, ey] = [mix(sx - 10, sx - 96, up), mix(sy + 230, sy + 172, up)];
     form(ctx, limb([[sx, sy], [ex, ey]], [70, 62]), coat, sh(ex - 80, 0, ex + 30, 0, coatLit, 0.7), sh(sx + 80, sy + 90, sx - 20, sy + 40, coatDark, 0.55));
-    hand(ctx, hx, hy, 330, { look: LOOK.yellow, pose: mixPose(POSE.relaxed, POSE.flat, up), side: 'left', yaw: -120, pitch: 0, roll: mix(-160, -4, up), elbow: [ex, ey], t, l: 0.9, r: 0.5, top: 0.7 });
+    hand(ctx, hx, hy, 330, { look: LOOK.yellow, pose: mixPose(POSE.relaxed, POSE.flat, up), side: 'left', yaw: -120, pitch: 2, roll: mix(-160, -4, up), elbow: [ex, ey], t, l: 0.9, r: 0.5, top: 0.7 });
   }
   ctx.restore();
   if (!alongWith.lamp) workLamp(ctx, SET_LAMP.x, SET_LAMP.y, t);

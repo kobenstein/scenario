@@ -50,7 +50,7 @@
 "dur": 7.67,
 "text": "Dario Amodei, whose company built Claude, warns that half of all entry-level office jobs could be gone by twenty thirty.",
 "type": "E",
-"picture": "⇐ die Tischreihen kippen hoch und sind die Etagen eines Bürohochhauses im Schnitt. Text: DARIO AMODEI · ANTHROPIC, WHICH BUILT CLAUDE. Auf „half“ leert sich die untere Hälfte (die Einstiegsjobs), Stockwerk um Stockwerk; Marke: ENTRY-LEVEL OFFICE JOBS · COULD BE GONE · BY 2030 · auf „built“ geht die Claude-Maschine an der Wand an und sinkt Stockwerk für Stockwerk hinunter",
+"picture": "⇐ Die Tischreihen kippen hoch und sind die Etagen eines Bürohochhauses im Schnitt. Text: DARIO AMODEI · ANTHROPIC, WHICH BUILT CLAUDE. Auf „built“ kommt die Claude-Figur davor, ab „half“ wird unten Etage um Etage dunkel; Marke: ENTRY-LEVEL OFFICE JOBS · COULD BE GONE · BY 2030",
 "mark": "N"
 },
 {
@@ -131,7 +131,7 @@
 "dur": 7.34,
 "text": "I gave three of the most powerful artificial intelligences in the world, Claude, Astra and Gemini, one task.",
 "type": "E",
-"picture": "Die Vorhänge gehen einer nach dem anderen einen Spalt auf, je eine Maschine: CLAUDE (Scheibe mit einem Ring), ASTRA (Scheibe mit vierzackigem Schlitz), GEMINI (zwei sich berührende Scheiben). In jede Kabine geht dasselbe Blatt · vor den Namen auf „three“, „most“, „powerful“ je ein kurzer Blick hinter den Vorhang",
+"picture": "Auf „three“, „most“, „powerful“ wirft je eine Lampe den Schatten eines Logo-Kopfs auf den Vorhang. Bei ihrem Namen treten Claude, Astra und Gemini vor und nehmen ihr Aufgabenblatt",
 "mark": "B*"
 },
 {
@@ -185,7 +185,7 @@
 "dur": 1.97,
 "text": "I half expected excuses.",
 "type": "S",
-"picture": "⇐ das Klemmbrett kippt, wir sehen die drei Kabinen: In Schüben platzen lose Blätter heraus, auf einigen steht BUT, WELL, HOWEVER",
+"picture": "⇐ Die drei schleudern lose Blätter aus den Kabinen, auf einigen steht BUT, WELL, HOWEVER",
 "mark": "N"
 },
 {
@@ -194,7 +194,7 @@
 "dur": 4.47,
 "text": "Three long, polite answers about how complicated everything is.",
 "type": "E",
-"picture": "Drei Papierschlangen rollen quer durch die Halle: IT'S COMPLICATED, IT DEPENDS, ON THE OTHER HAND; du stehst bis zu den Knien darin",
+"picture": "Sie erklären höflich, vor ihnen rollen drei Papierschlangen aus: IT'S COMPLICATED, IT DEPENDS, ON THE OTHER HAND; du stehst bis zu den Knien darin",
 "mark": "B"
 },
 {
@@ -212,7 +212,7 @@
 "dur": 5.48,
 "text": "Say some of the smartest machines we've ever built sit down with this, and they can't find a way.",
 "type": "W",
-"picture": "LEITBILD in der dunklen Form: Der Scheck hängt am Himmel, die Städte an den Fäden, darunter nichts als Nacht. Drei Cyan-Lichter suchen den Abgrund ab und finden nichts, worauf man stehen könnte",
+"picture": "LEITBILD in der dunklen Form: Der Scheck hängt am Himmel, die Städte an den Fäden. Tief darunter stehen die drei KIs auf einer eigenen Scholle, leuchten mit Taschenlampen in den Abgrund und schütteln den Kopf",
 "mark": "N*"
 },
 {
@@ -230,7 +230,7 @@
 "dur": 1.73,
 "text": "\"Sorry, we checked\"?",
 "type": "S",
-"picture": "⇐ ein Bankschalter mit Gitter, dahinter eine Cyan-Scheibe, die einen Zettel durchschiebt: „Sorry, we checked“",
+"picture": "⇐ Ein Schalter mit Gitter, dahinter die drei KIs; Astra schiebt den Zettel durch: „Sorry, we checked“",
 "mark": "N"
 },
 {
@@ -284,7 +284,7 @@
 "dur": 1.87,
 "text": "Then I had my answer.",
 "type": "E",
-"picture": "⇐ die Schublade schiebt sich zu und ist der Schlitz einer Kabine: Alle drei schieben ihre Rechnung heraus",
+"picture": "⇐ Die Schubladen werden drei Kabinen, die drei KIs knallen ihre Rechnungen auf einen langen Tisch",
 "mark": "N*"
 },
 {
@@ -293,7 +293,7 @@
 "dur": 1.54,
 "text": "They couldn't make it add up.",
 "type": "E",
-"picture": "Drei Rechnungen nebeneinander, bei jeder ist GOES OUT länger als COMES IN, das überstehende Stück hängt über die Tischkante",
+"picture": "Die drei streiten über den Rechnungen, bei jeder ist GOES OUT länger als COMES IN",
 "mark": "B*"
 },
 {
@@ -302,7 +302,7 @@
 "dur": 3.51,
 "text": "Not without betting on an economic boom.",
 "type": "E",
-"picture": "Unter der kürzesten Seite klemmt ein Roulette-Chip mit der Aufschrift BOOM, du ziehst ihn weg, die Seite sackt ab",
+"picture": "Astra wirft einen Roulette-Chip BOOM auf den Tisch, du ziehst ihn weg, die Seite sackt ab",
 "mark": "B"
 },
 {
@@ -1697,7 +1697,7 @@
 "dur": 3.69,
 "text": "Today, that's when the forms start, and the phone calls.",
 "type": "E",
-"picture": "⇐ das Glas wird eine Telefonwarteschleife: Formulare fallen, das Kabel wickelt sich um dich, YOU ARE NUMBER 214",
+"picture": "⇐ Du umarmst einen riesigen Telefonhörer, die Schnur wickelt dich ein, Anzeige YOU ARE NUMBER 214",
 "mark": "N"
 },
 {
@@ -1724,7 +1724,7 @@
 "dur": 4.03,
 "text": "As Gemini puts it, \"no form asks why you were laid off.\"",
 "type": "E",
-"picture": "⇐ auf dem Umschlag steht das Zitat, Wort für Wort: “no form asks why you were laid off” · GEMINI",
+"picture": "⇐ Gemini kippt ein Formular WHY? um, dahinter steht das Zitat",
 "mark": "N"
 },
 {
@@ -1733,7 +1733,7 @@
 "dur": 3.85,
 "text": "If your health insurance goes with the job, you get a public one.",
 "type": "E",
-"picture": "Die Karte HEALTH INSURANCE am Schlüsselbrett verblasst, eine neue PUBLIC PLAN steckt schon dahinter",
+"picture": "Der JOB-Ausweis reißt die Versicherungskarte vom Hakenbrett, dahinter hängt PUBLIC PLAN",
 "mark": "B"
 },
 {
@@ -1751,7 +1751,7 @@
 "dur": 2.85,
 "text": "Then I did it to half the paychecks in the country.",
 "type": "E",
-"picture": "Die Kamera steigt: Jede zweite Scholle im ganzen Land fällt gleichzeitig",
+"picture": "Jede Scholle hängt an ihrem eigenen kleinen Gehaltsscheck, die Hälfte fällt auf den goldenen Boden",
 "mark": "B*"
 },
 {
@@ -1760,7 +1760,7 @@
 "dur": 4.86,
 "text": "Take away half of all the pay, let machines do that work, and run the plan again.",
 "type": "E",
-"picture": "⇐ Rechentafel als Versuch: die Säulen aus Schecks von vorn, jede zweite wird herausgezogen und durch eine Cyan-Scheibe neben dem Boden ersetzt: HALF OF ALL PAY GONE",
+"picture": "⇐ Der Boden kippt zu seiner Kante, darauf HALF OF ALL PAY GONE, dazwischen steigen Cyan-Scheiben auf",
 "mark": "N*"
 },
 {
@@ -1832,7 +1832,7 @@
 "dur": 5.07,
 "text": "What I had was a basic income that works fine as long as not too many people need it.",
 "type": "E",
-"picture": "⇐ das Tor wird ein Regenschirmstand: FREE UMBRELLAS · WHILE IT'S DRY; der erste Tropfen fällt, der Stand rollt sich ein",
+"picture": "⇐ Ein Schirmkarren FREE UMBRELLAS · WHILE IT'S DRY: Es regnet, die Schirme versinken, die Markise rollt ein, als Leute gerannt kommen",
 "mark": "N*"
 },
 {
@@ -1868,7 +1868,7 @@
 "dur": 7.61,
 "text": "But all three have done the math on that, and a yearly tax on huge fortunes covers maybe a quarter of what's missing, at best.",
 "type": "E",
-"picture": "⇐ das Schild wird ein Eimer Gold, ausgeschüttet in das Loch im Boden: Es füllt sich bis zu einer Marke ABOUT ¼, AT BEST; drei Cyan-Lichter messen nach",
+"picture": "⇐ Ein Schacht im Schnitt, die drei KIs messen aus Höhlen mit Maßbändern nach: ABOUT 1/4 · AT BEST",
 "mark": "N*"
 },
 {
@@ -1886,7 +1886,7 @@
 "dur": 2.21,
 "text": "So none of them put it in the plan.",
 "type": "E",
-"picture": "Drei Rechnungen, auf allen bleibt die Zeile leer",
+"picture": "Die drei halten je ihren Plan hoch, die Zeile WEALTH TAX ist bei allen leer",
 "mark": "B"
 },
 {
@@ -1895,7 +1895,7 @@
 "dur": 3.41,
 "text": "A tax on trading stocks would bring in even less.",
 "type": "E",
-"picture": "Ein Fingerhut Gold: TAX ON TRADING STOCKS",
+"picture": "Ein Fingerhut mit Garnrolle, TAX ON TRADING STOCKS, ein Tropfen fällt hinein",
 "mark": "B"
 },
 {
@@ -1931,7 +1931,7 @@
 "dur": 5.48,
 "text": "And if you shrink the payment until it fits, nobody can live on it, and then why bother?",
 "type": "E",
-"picture": "⇐ die Zahl $2,300 als Zimmer, dessen Wände zusammenrücken, bis du darin nur noch stehen kannst: IT FITS",
+"picture": "⇐ Ein Puppenhauszimmer von oben, die Wände rücken zusammen, Möbel springen heraus: IT FITS",
 "mark": "N*"
 },
 {
@@ -1940,7 +1940,7 @@
 "dur": 2.7,
 "text": "This was the one day the whole thing was for.",
 "type": "E",
-"picture": "⇐ das enge Zimmer ist ein Kalendertag aus Licht: THE ONE DAY IT WAS FOR",
+"picture": "⇐ Ein Raster durchgestrichener Tage, einer leuchtet: THE ONE DAY IT WAS FOR",
 "mark": "N"
 },
 {
@@ -1958,7 +1958,7 @@
 "dur": 3.67,
 "text": "And the more work the machines take over, the bigger the hole.",
 "type": "E",
-"picture": "Cyan-Balken wächst, und genau im selben Maß wächst das Loch",
+"picture": "Eine riesige Cyan-Scheibe sitzt in der Lücke des goldenen Bodens",
 "mark": "B*"
 },
 {
@@ -1976,7 +1976,7 @@
 "dur": 7.36,
 "text": "Where do you find trillions of dollars, every single year, in a country where half the pay is gone?",
 "type": "W",
-"picture": "LEITBILD, tiefster Punkt: Das zerrissene goldene Land von oben, halb dunkel, in der Mitte das Loch; du mit dem Klemmbrett am Rand: COMES IN: ______",
+"picture": "Tiefster Punkt: das zerrissene goldene Land von oben, darauf COMES IN: ____, die Hälfte geht aus",
 "mark": "N* MR"
 },
 {
@@ -2048,7 +2048,7 @@
 "dur": 2.03,
 "text": "So your wage didn't disappear.",
 "type": "E",
-"picture": "⇐ eine Lohntüte mit deinem Namen fährt auf dem Band an deinem leeren Platz vorbei",
+"picture": "⇐ Der Umschlag YOUR PAY kommt durch die Luke und fährt auf dem unteren Band",
 "mark": "N*"
 },
 {
@@ -2066,7 +2066,7 @@
 "dur": 1.7,
 "text": "All three found it there.",
 "type": "E",
-"picture": "Die drei Lichtkegel treffen sich genau dort",
+"picture": "Die drei KIs stehen unten und leuchten mit Taschenlampen zum Chefbüro hinauf",
 "mark": "B"
 },
 {
@@ -2075,7 +2075,7 @@
 "dur": 3.04,
 "text": "So Claude rebuilt its plan and went to get it.",
 "type": "E",
-"picture": "⇐ CLAUDE am Klemmbrett: Die Zeile COMES IN wird aufgetrennt, eine neue Leitung kommt aus der Maschine",
+"picture": "⇐ Claude steckt ein neues Rohr in einen Schlitz der Rechnung",
 "mark": "N"
 },
 {
@@ -2093,7 +2093,7 @@
 "dur": 3.26,
 "text": "The more work the machines take over, the more goes in.",
 "type": "E",
-"picture": "Mehr Cyan-Scheiben, mehr Gold in der Leitung: beide steigen zusammen",
+"picture": "Cyan-Scheiben sitzen auf dem Rohr, das Gold läuft weiter in den Topf",
 "mark": "B*"
 },
 {
@@ -2102,7 +2102,7 @@
 "dur": 2.26,
 "text": "But that owner isn't going to like it.",
 "type": "S",
-"picture": "⇐ am oberen Ende der Leitung sitzt ein Besitzer im Drehstuhl mit verschränkten Armen, vom Rücken",
+"picture": "⇐ Das Rohr endet mit einem Ventil neben dem Chefsessel",
 "mark": "N"
 },
 {
