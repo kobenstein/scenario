@@ -48,3 +48,4 @@ Hörfassung v17 (30.12.) ebenfalls mit Kokoro, kostenlos. Summe weiter 0 €.
 | Datum | Wofür | Kosten | Summe |
 |---|---|---|---|
 | 30.12. | Stimme ElevenLabs v4 über fal: 33 Aufnahmen und 39 Neuaufnahmen, rund 36.000 Zeichen zu 0,08 $ je 1.000 | 2,90 $ | 2,90 $ |
+| 30.12. | Musik: 8 Stücke Lyria 3.5 zu 0,10 $ (M6 im zweiten Anlauf, der erste wurde vom Inhaltsfilter abgelehnt), dazu 8 Läufe Demucs zur Prüfung auf Stimmen, zusammen höchstens 1,60 $ | 1,60 $ | 4,50 $ |
