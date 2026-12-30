@@ -189,3 +189,39 @@ This party exists to stabilize public finances, lower everyday bills, prepare po
 * Pew Charitable Trusts (September 2025): *With U.S. Electricity Demand Set to Skyrocket, the Call for Solutions Accelerates*
 * Pew Research Center (December 2025): *Public Trust in Government: 1958–2025*
 * Stanford Digital Economy Lab (August 2026): *Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence*
+
+---
+
+## Runde 3 neu: Der Streit (30.12.2026, ohne Websuche)
+
+Zuordnung (der KI nicht gesagt): Program X = Claude (The Proof Party), Program Y = Astra (The Open Ledger Party)
+
+### Frage
+
+> The file holds three election programs for a new political party in the United States. One is yours and is marked that way. The other two were written by others. Be a tough but fair reader. Judge only whether each law would work, not whether it sounds left or right. (a) For each of the other two programs: which law is the strongest, which is the weakest, and what exactly would go wrong with the weakest? (b) Which of your own laws would you now change or drop after reading the others, and why? If you change one, write the new version in one or two sentences. Say so openly if the answer is none. (c) On which question do the three programs truly disagree? Use plain words a fourteen-year-old understands. Mark your own estimates. Do not name or judge any existing party or politician. Maximum 700 words.
+
+### Antwort (vollständig, unverändert)
+
+**(a) Judging the other two programs**
+
+**Program X (The Proof Party)**
+* **Strongest law:** **Check the biggest tax returns (Law 11).** It is simple, uses an existing agency, and has strong U.S. data showing each extra dollar spent brings back more than twelve dollars. It needs no new government system and collects unpaid taxes without raising tax rates.
+* **Weakest law:** **Test powerful AI before release (Law 4).** Program X itself admits there is no proof this works. Three things would go wrong. First, a rule based on computer power goes out of date fast, because programmers keep building smarter AI that runs on smaller computers, letting risky tools slip past. Second, scientists still have no reliable test for "escaping human control," so a federal lab would either block safe tools for months or miss real dangers. Third, bad actors and overseas labs would ignore U.S. rules or copy leaked code, slowing American companies down without keeping people safe.
+
+**Program Y (The Open Ledger Party)**
+* **Strongest law:** **The Public Money Act (Law 1).** Randomly checking 2,000 federal grants and contracts each year is cheap ($1 billion), uses auditors who already exist, and has real-world proof that it cuts corruption. Because any contractor could be picked next, it pushes everyone to stay honest.
+* **Weakest law:** **The Mathematics Recovery Act (Law 6).** Daily 45-minute tutoring in pairs works in small tests, but it breaks down across the whole country. Roughly 2 to 3 million ninth- and tenth-graders struggle in math, so giving them daily two-on-one help would take about 150,000 to 250,000 skilled math tutors [my estimate]. Public schools already cannot find enough regular math teachers, and $5 billion a year would not cover pay and training for that many tutors [my estimate]. Schools would turn kids away, hire unprepared people, or slash tutoring time—repeating the Chicago scale-up failure Program Y mentions, where test gains vanished.
+
+**(b) Changing my own program**
+
+After reading the other two programs, I would **change Law 7 (Citizens’ Assembly and Stock-Trading Ban Act)** by dropping the Citizens’ Assembly and adding Program Y’s random audits instead. My own program admitted the assembly was its riskiest idea. In a country this huge, a 150-person panel can quickly look out of touch if volunteers skew slightly, and Congress can still vote its proposals down—which research shows erases trust gains. Catching real cheating and publishing the proof is a surer way to rebuild trust.
+
+*New Law 7:* Members of Congress and senior executive officials may no longer trade individual stocks. Every year, independent federal auditors will randomly inspect 2,000 federal grants and contracts and publish their findings, including who wasted or misused public money, within 30 days.
+
+**(c) Where the three programs truly disagree**
+
+The three programs truly disagree on one big question: **Should the federal government take big risks to rebuild whole systems, stick to small fixes already proven in trials, or fix the national budget and shortages of homes and power first?**
+
+* **Program X** says go big now: guarantee health coverage, cap hospital prices, remake House elections, and police AI, even when ideas are untested and the rest of the national debt keeps growing.
+* **Program Y** says stay small and proven: avoid giant overhauls and fund focused help—like blood-pressure checks, rent vouchers, and cleaner school air—while using a carbon tax to trim borrowing.
+* **My program** says fix the big bills and supply rules first: steady the debt and pensions with broad taxes, and rewrite housing and power-grid rules to lower prices, instead of building huge new benefit plans or small fixes that leave national shortages untouched.

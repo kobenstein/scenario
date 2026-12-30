@@ -250,3 +250,75 @@ Two more flows stay separate. The carbon charge collects about $96 billion and p
 17. [Returns to tax audits across the income distribution, NBER, 2023 (abstract read)](https://doi.org/10.3386/w31376)
 18. [Committee for a Responsible Federal Budget: revenue options, February 2025, based on Congressional Budget Office figures](https://www.crfb.org/blogs/cbos-revenue-savings-options), also the basis for the carbon charge ($960 billion over ten years)
 19. [Dave Manuel: list of Congressional Budget Office options, 2025–2034](https://www.davemanuel.com/balance-the-budget.php)
+
+---
+
+## Runde 3 neu: Der Streit (30.12.2026, ohne Websuche)
+
+Zuordnung (der KI nicht gesagt): Program X = Astra (The Open Ledger Party), Program Y = Gemini (The Repair Party)
+
+### Frage
+
+> The file holds three election programs for a new political party in the United States. One is yours and is marked that way. The other two were written by others. Be a tough but fair reader. Judge only whether each law would work, not whether it sounds left or right. (a) For each of the other two programs: which law is the strongest, which is the weakest, and what exactly would go wrong with the weakest? (b) Which of your own laws would you now change or drop after reading the others, and why? If you change one, write the new version in one or two sentences. Say so openly if the answer is none. (c) On which question do the three programs truly disagree? Use plain words a fourteen-year-old understands. Mark your own estimates. Do not name or judge any existing party or politician. Maximum 700 words.
+
+### Antwort (vollständig, unverändert)
+
+Figures come from the three programs unless marked "my estimate".
+
+## (a) The other two programs
+
+### Program X
+
+**Strongest: blood-pressure checks (law 2).** In a randomized trial, 64% of patients treated by pharmacists in barbershops reached their target, against 12% in the comparison group. It is cheap and goes where people already are. One warning: the trial covered only Black men in Los Angeles. A national version may do less well.
+
+**Weakest: random audits (law 1).** Three things would go wrong.
+
+- **Too few checks.** The law checks 2,000 recipients a year. I estimate there are well over 100,000, so the yearly risk is below 2%.
+- **Wrong targets.** A purely random draw treats a tiny grant like a giant contract.
+- **No consequences.** The law publishes names, but demands no money back and sets no penalty.
+
+Even in its own evidence, corruption fell only 8%, and that was in towns already audited. The system would barely change.
+
+### Program Y
+
+**Strongest: same price for same care (law 3).** Medicare stops paying more just because a hospital owns the clinic. It can change its own payments without waiting for anyone, saving about $180 billion in ten years. The second half, state caps on hospital budgets, is shakier because states must join in.
+
+**Weakest: the citizens' assembly (law 7).** Congress must vote on the panel's ideas, but it can simply vote no. It may even dodge the vote, because the Constitution lets each chamber set its own rules. The law also doesn't say who decides that an issue is "deadlocked". The program itself says trust gains shrink sharply when proposals are ignored. So 150 citizens could work for months for nothing.
+
+The stock-trading ban in the same law could work. It should stand alone.
+
+## (b) What I would change in my own program
+
+I drop nothing, but I change three laws.
+
+**Tutoring (law 8): my biggest mistake.** Program X reports that a larger project with far fewer lessons showed no clear gain in test scores. So I checked my own numbers. If a third of pupils qualify, that is about 16 million children, who would need roughly 600,000 tutors. My $25 billion leaves about $40,000 per tutor, with nothing for training or checks (all my estimates).
+
+> **New version:** Tutoring starts in the schools with the weakest results, with three lessons a week in groups of no more than three. It expands only when independent tests show gains and enough trained tutors are available.
+
+**Social Security (law 9).** I wrote "if money still runs short" but never said when that is. Program Y names a clear trigger.
+
+> **New version:** The payroll tax applies to all wages. Whenever reserves fall below one year of payouts, the largest pensions stop rising until reserves recover.
+
+**Carbon charge (law 7).** Mine rises 5% a year, but inflation would eat part of that. Program X avoids this.
+
+> **New version:** The charge starts at $25 per ton and rises 5% a year above inflation. All the money still goes back equally to everyone.
+
+My AI testing law stays, but it still has no proof behind it.
+
+## (c) Where the three truly disagree
+
+All three would apply the Social Security tax to all wages. The real question is: **When the government gets an extra dollar, should it buy new help now or pay for old promises and debts?**
+
+| Program | New spending per year | Left over, without payroll tax |
+|---|---|---|
+| Mine | $211 billion | $4 billion |
+| X | $65 billion | $33 billion |
+| Y | $15 billion | $168 billion |
+
+*(Rough yearly averages; the last column is my calculation. My carbon money is left out because it is all paid back.)*
+
+I spend almost everything, mostly on health insurance. X buys a few small, targeted programs. Y saves most, but asks almost every shopper to pay a 3% sales tax.
+
+Mine leaves little room for mistakes. X does little for people without health insurance. Y asks people to pay now for a benefit they may not notice for years.
+
+Evidence can show what each choice costs. Voters must decide which is fairer.

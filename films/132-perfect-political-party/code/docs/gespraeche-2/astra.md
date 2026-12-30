@@ -332,3 +332,103 @@ We count no speculative savings from healthier citizens, reduced corruption or b
 8. [University of Chicago Education Lab — Randomized Trials of High-Dosage Tutoring](https://educationlab.uchicago.edu/wp-content/uploads/sites/3/2024/03/UChicago-Education-Lab-PLI-Technical-Report-03.2024.pdf)
 9. [University of Chicago Education Lab — Tutoring Expansion Interim Results](https://educationlab.uchicago.edu/wp-content/uploads/sites/3/2025/06/UChicago-Education-Lab-PLI-Interim-Report-06.2025.pdf)
 10. [Frontiers in Public Health — Increasing Ventilation Reduces Airborne Transmission in Schools](https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2022.1087087/full)
+
+---
+
+## Runde 3 neu: Der Streit (30.12.2026, ohne Websuche)
+
+Zuordnung (der KI nicht gesagt): Program X = Gemini (The Repair Party), Program Y = Claude (The Proof Party)
+
+### Frage
+
+> The file holds three election programs for a new political party in the United States. One is yours and is marked that way. The other two were written by others. Be a tough but fair reader. Judge only whether each law would work, not whether it sounds left or right. (a) For each of the other two programs: which law is the strongest, which is the weakest, and what exactly would go wrong with the weakest? (b) Which of your own laws would you now change or drop after reading the others, and why? If you change one, write the new version in one or two sentences. Say so openly if the answer is none. (c) On which question do the three programs truly disagree? Use plain words a fourteen-year-old understands. Mark your own estimates. Do not name or judge any existing party or politician. Maximum 700 words.
+
+### Antwort (vollständig, unverändert)
+
+I judge each law by three tests: **Has something similar worked before? Can the government actually carry it out? Will it solve the problem it claims to solve?**
+
+I use the evidence reported in the file. The rankings and predictions are my judgments.
+
+## (a) The other two programs
+
+### Program X — The Repair Party
+
+**Strongest: Law 3 — Same Price for Same Care**
+
+A hospital can buy a doctor's office and receive more money for essentially the same treatment. This law removes that reward.
+
+The government already sets Medicare prices, so it has the tools to make this change. Maryland's experience also provides encouraging evidence for limiting hospital budgets, although it did not reduce total private healthcare spending.
+
+The strongest feature is that it can save money without requiring patients to change their behavior.
+
+**Weakest: Law 7 — Citizens’ Assembly and Stock-Trading Ban**
+
+The stock-trading ban is reasonable. The citizens’ assembly is the weak part.
+
+Three things could go wrong:
+
+- Random invitations do not guarantee a representative group. People with demanding jobs or family duties may refuse more often.
+- Organized interest groups could influence inexperienced members through carefully selected experts and information.
+- Congress could vote down every recommendation while technically obeying the law.
+
+The last problem is especially serious. Citizens could spend months developing proposals only to discover that their participation changed nothing. Trust might fall rather than rise.
+
+The Irish experiment measured people's feelings about fairness, not whether such a system produces better laws over many years.
+
+### Program Y — The Proof Party
+
+**Strongest: Law 11 — Check the Biggest Tax Returns**
+
+This builds on an existing government service and uses American evidence showing substantial returns.
+
+It also has a second benefit: people who expect an inspection become more likely to pay honestly in future years.
+
+My main reservation is that the government may struggle to recruit enough experienced investigators. The next billion dollars spent may earn less than the previous billion.
+
+**Weakest: Law 2 — Insure Everyone Automatically**
+
+The goal is clear. The financial plan is not.
+
+The program does not specify exactly which treatments are covered, how much patients pay, or how much doctors receive.
+
+Those details determine the cost.
+
+There is also a serious risk that employers will stop providing insurance because their workers can enter the public plan. The government could suddenly have millions more people to insure than expected.
+
+The program estimates annual spending of $211 billion and income of $215 billion.
+
+**My calculation:** If health coverage costs just 3% more than expected, the entire $4 billion surplus disappears.
+
+The Massachusetts evidence supports expanding insurance. It does not establish that this particular national plan is affordable.
+
+## (b) What I would change in my own program
+
+I would change two laws and drop none.
+
+### Law 3 — Family Housing Act
+
+Both competitors recognize something my bill neglects: helping families pay rent does not create more homes. Where homes are scarce, landlords may capture part of the subsidy through higher rents.
+
+**New version:** Keep the $12 billion annual rent-voucher fund. Give cities extra points when competing for federal transport grants if they allow at least three homes per residential lot and decide building permits within 90 days.
+
+### Law 4 — Carbon and Household Dividend Act
+
+Program Y avoids a serious flaw in my proposal. Under my law, a household earning one dollar above the income limit could lose its entire payment.
+
+**New version:** Keep the carbon charge and the $40 billion annual payment budget. Pay the full amount to households below twice the poverty line, then gradually reduce payments to zero at three times the poverty line.
+
+## (c) Where the three programs truly disagree
+
+**Who should sacrifice something if Social Security still runs short of money after high earners pay more?**
+
+| Program | Answer |
+|---|---|
+| **Mine** | Protect scheduled benefits for now and leave the remaining shortage for another law. |
+| **X** | Give retirees smaller annual increases when reserves get dangerously low. |
+| **Y** | Freeze increases on the largest pensions first. |
+
+All three agree on removing the wage limit for contributions. The real disagreement is what happens afterward.
+
+**My judgment:** Program Y gives the most convincing answer to this question. It protects smaller pensions first while admitting that higher taxes alone may not be enough.
+
+My own program is honest about the remaining shortage, but honesty is not a solution.
