@@ -7,23 +7,23 @@ Bildliste mit allen 345 Sätzen: [`shots.md`](shots.md), erzeugt aus [`pictures.
 Kernsatz: *Don't ask what it can do. Ask who it lets in.*
 
 ## Leitbild
-Ein riesiger Roboter als Lichtform vor deiner tiefblauen Haustür, du winzig im gelben Mantel davor (Thumbnail A). Vier Stellen, jedes Mal weiter erzählt:
+Ein riesiger Roboter als Lichtform vor deiner tiefblauen Haustür, du winzig im gelben Mantel davor. Vier Stellen, jedes Mal weiter erzählt:
 
 | Zeile | Zustand |
 |---|---|
-| H.20, H.21 | die Frage: zwei warme Augen, in der Brust eine kleine geschlossene Tür, darunter Licht und die Schatten zweier Schuhe |
+| H.20, H.21 | die Frage: zwei warme Augen, in der Brust eine kleine geschlossene Tür, ihre Klinke geht nach unten. Von innen |
 | 3.46 bis 3.49 | die Angst: Fremde in der Brust, in den Händen, hinter den Augen, und dann fällt das ganze Ding auf dich |
 | 5.29 | kalt: dieselbe Gestalt ohne Namen, Regen läuft an ihr herunter, deine Kette bleibt vor |
 | 5.50 bis 5.52 | warm: Er bückt sich in deinen Türrahmen, die Brusttür steht weit offen, darin jemand, den du kennst |
 
-H.01 zeigt dasselbe Paar, riesig und winzig, in deinem Bad: Das erste Bild löst das Thumbnail ein. Gold hinter ihm, der Arm oben, der gelbe Mantel von hinten.
+H.01 zeigt dasselbe Paar, riesig und winzig, in deinem Bad: Gold hinter ihm, der Arm oben, der gelbe Mantel von hinten.
 
 ## Zweites Hauptbild: die kleine Tür in der Brust
 Deine eigene Haustür in klein, tiefblau, mit Spion und Messingklingel. Sie zählt die Geschichte mit. Dazwischen ist die Brust glatt.
 
 | Zeile | Zustand |
 |---|---|
-| H.21 | zu, Licht unter dem Spalt, zwei Schuhe |
+| H.21 | zu, die Ränder dunkel, die Klinke geht von innen nach unten |
 | 1.51, 1.55 | der Mensch geht nach Hause, steht aber erst halb draußen |
 | 1.56 | sie geht ganz auf: dahinter tausend, die ihm alles beibringen |
 | 2.50 | niemand, nur Cyan |
@@ -165,52 +165,50 @@ Aus der Bildliste erzeugt. „⇐“ dort heißt: So entsteht dieses Bild aus de
 | H.03 | H.04 | das blaue Türblatt neben der Klingel wird die Tür des Kleiderschranks |
 | H.05 | H.06 | der bernsteinfarbene Gitarrenkörper vorn im Haufen wird das bernsteinfarbene Röhrchen |
 | H.06 | H.07 | der Lichtspalt der Kindertür vervielfacht sich zu Sonnenstreifen |
-| H.07 | H.08 | die Lamellen werden Lüftungsschlitze |
 | H.08 | H.09 | der Schraubenkopf wird das runde Schultergelenk, die Kamera fährt daran hinunter bis auf den Boden |
 | H.10 | H.11 | dein Arm sinkt, das Handylicht darin nimmt die Kamera mit an die Ferse |
-| H.11 | H.12 | der Lichtkegel fährt am Bein hinauf, hinter ihm bleiben blaue Planlinien stehen |
 | H.13 | H.14 | die Kamera folgt dem losen Faden durch die Wand hinaus |
-| H.14 | H.15 | die leeren Handschuhe auf dem Tisch füllen sich mit Licht und heben sich |
+| H.14 | H.15 | die leeren Handschuhe auf dem Tisch füllen sich mit Licht und heben sich, unter ihnen fällt der Tisch in die Tiefe |
 | H.15 | H.16 | die beiden Hände greifen nach der Brille und setzen sie uns auf |
 | H.18 | H.19 | der Lichtspalt der Kindertür wird das eine helle Fenster in der Fassade |
 | H.19 | H.20 | der Nebel verdichtet sich zur riesigen Gestalt, die zwei Hälften des hellen Fensters werden ihre Augen |
-| H.21 | H.22 | der Lichtspalt unter der Brusttür zerfällt in die Lochreihen des Lautsprechers |
+| H.21 | H.22 | die Klinke bleibt unten, die Kamera rückt eine Handbreit zur Seite, dort sitzt die Gegensprechanlage |
 | H.22 | H.23 | der echte Clip öffnet sich, wie es im Bild davor steht |
 | H.23 | 1.01 | der Clip schließt sich ins weiße Feld des Klebeschilds |
-| 1.02 | 1.03 | das kleine Zimmer mit der Figur schrumpft und ist das Licht in der Brust hinter deinem Sofa |
-| 1.03 | 1.04 | die Buchseite, die du umblätterst, wird der Vorhang der Vorführbühne |
+| 1.02 | 1.03 | das kleine Zimmer mit der Figur schrumpft und ist das Licht in der Brust, über die du gerade wischst |
+| 1.03 | 1.04 | dein Tuch wischt quer durchs Bild und ist der Vorhang der Vorführbühne |
 | 1.05 | 1.06 | die drei Balken werden die Farbskala des Wärmebilds |
 | 1.06 | 1.07 | ihre warme Hand schließt sich um einen Bürstenstiel, die Farbfelder werden Kacheln |
-| 1.07 | 1.08 | der weiße Rand der Schüssel zieht sich lang und ist der Rand der Wanne |
-| 1.08 | 1.09 | die Schnecke kriecht weiter, ihr rundes Haus wird der Bürstenkopf |
+| 1.07 | 1.08 | der weiße Rand der Schüssel zieht sich lang und ist der Horizont |
+| 1.08 | 1.09 | der runde Sonnenfleck bleibt stehen und ist der Bürstenkopf |
 | 1.10 | 1.11 | der runde Bürstenkopf wird der Rand der Schüssel, durch den wir hinaufschauen |
 | 1.11 | 1.12 | das dunkle Visier läuft aus und ist der ganze Schattenriss vor dem Fenster |
 | 1.12 | 1.13 | das Fensterkreuz legt sich als Licht auf die Kacheln, die Kamera liegt am Boden |
-| 1.14 | 1.15 | der Bürstenkopf in seiner Hand wird der Knauf des Kesseldeckels |
-| 1.15 | 1.16 | der Dampf zieht weg, dahinter steht die Küche |
+| 1.14 | 1.15 | seine Hand schließt sich um den Stiel, den er gerade wieder aufgesteckt hat, und füllt das Bild |
+| 1.15 | 1.16 | die Faust öffnet sich, unter der flachen Hand liegt die nasse Platte |
 | 1.16 | 1.17 | die nasse Spur wird der Glanzstreifen auf der Tür der Spülmaschine |
 | 1.17 | 1.18 | Schaum quillt aus der Dichtung und legt sich als drei Striche an die Wand |
 | 1.19 | 1.20 | der Kachelhang klappt flach zur Draufsicht, die Schritte der Figur werden Sockenabdrücke |
-| 1.20 | 1.21 | Fugen und Abdrücke werden Stoff und Kreuzstiche |
-| 1.21 | 1.22 | ein Faden zieht sich aus dem Stickbild und führt unter die Lampe an den Tisch |
-| 1.22 | 1.23 | die Kamera weicht zurück, aus einem Rücken am Tisch werden zwei auf Hockern |
+| 1.20 | 1.21 | der Kachelboden richtet sich zur Wand auf, die Sockenabdrücke werden die dunklen Kacheln der Buchstaben |
+| 1.21 | 1.22 | eine Fuge zwischen den Kachelbuchstaben glüht auf, löst sich als Faden aus der Wand und führt in den Lichtkegel |
+| 1.22 | 1.23 | zwei von ihnen rücken auf ihren Hockern nach vorn, der Rest geht ins Dunkel |
 | 1.23 | 1.24 | die zwei winzigen Augen vor dem Haus werden die Scheinwerfer des Lieferwagens |
 | 1.27 | 1.28 | zwei Socken fallen aus der Trommel und stehen auf Dielen |
-| 1.28 | 1.29 | eine Socke rollt sich ein und liegt als erstes Paar auf dem Falttisch |
+| 1.28 | 1.29 | eine Socke rollt sich ein und legt sich als erstes Paar an den Rand des Glases |
 | 1.31 | 1.32 | die Lawine bricht an deinem Türrahmen ab, dahinter steht nur er |
 | 1.33 | 1.34 | die Kamera geht zwischen zwei Papierfiguren hindurch und dreht sich um |
 | 1.34 | 1.35 | **harter Schnitt**, Pause 1 (Tabelle oben) |
-| 1.35 | 1.36 | die Falten des goldenen Wandschirms klappen sich zur Dreieckskuppel auf |
-| 1.36 | 1.37 | die Hüte bleiben vorn stehen, die Birkenstämme werden weiße Küchenschränke |
+| 1.35 | 1.36 | das goldene Blech am Kragen des letzten Roboters klappt sich zur Dreieckskuppel auf |
+| 1.36 | 1.37 | die Hüte bleiben vorn stehen, die Birkenstämme werden die weißen Säulen des Vorführraums |
 | 1.37 | 1.38 | die Kamera fährt durch das Spiegelglas |
 | 1.38 | 1.39 | zurück durch das Glas, auf seiner Vorderseite liegt sofort wieder Spiegelung |
-| 1.39 | 1.40 | der Rahmen des Spiegels bekommt oben eine Klemme und ist ein Klemmbrett |
-| 1.40 | 1.41 | das Blatt schrumpft in deine Hand und ist der helle Bildschirm |
+| 1.39 | 1.40 | das Glas beschlägt, aus dem Beschlag treten Zeilen |
+| 1.40 | 1.41 | der Rahmen schrumpft in deine Hand und ist der helle Bildschirm |
 | 1.41 | 1.42 | das Telefon dreht sich um, seine dunkle Rückseite ist der Rücken des Riesen |
 | 1.42 | 1.43 | zwischen den leeren Fingern zieht sich die letzte Zeile des Vertrags als Streifen heraus |
 | 1.43 | 1.44 | der Papierstreifen fällt ab und liegt als gestreifte Fußmatte da |
-| 1.49 | 1.50 | das Licht, das vor den Socken aufhört, wandert eine Wand hinauf bis zum Nagel |
-| 1.50 | 1.51 | der Handschuh am Nagel füllt sich mit Cyan und ist die Hand des Riesen |
+| 1.49 | 1.50 | das Licht, das vor den Socken aufhörte, kommt zurück und springt über sie hinweg |
+| 1.50 | 1.51 | durch die letzte Masche sickert Cyan und steigt von den Füßen an im Riesen hoch |
 | 1.51 | 1.52 | die Leiter, auf der die Figur hinabsteigt, wird die schlanke Säule |
 | 1.52 | 1.53 | sie stellt ihren Wäschekorb ab, daneben stehen neunzehn weitere |
 | 1.53 | 1.54 | die glatten Stapel rücken zusammen und wachsen zur Wand |
@@ -222,33 +220,33 @@ Aus der Bildliste erzeugt. „⇐“ dort heißt: So entsteht dieses Bild aus de
 | 1.61 | 1.62 | die flache Scheibe zieht sich in die Höhe zur Säule |
 | 1.62 | 1.63 | das Hemd auf ihren Armen wird der Duschvorhang |
 | 1.63 | 1.64 | der Duschvorhang geht auf |
-| 1.64 | 1.65 | der runde Rücken der Katze wird der Rücken der untersten Figur |
-| 1.66 | 1.67 | unter dem Boden geht die Fahrt einfach weiter |
+| 1.64 | 1.65 | die Hand, die nicht weiterweiß, fischt die Gummiente aus der Wanne, die Kamera geht zurück bis auf den ganzen Riesen |
+| 1.66 | 1.67 | die Kamera folgt den übrigen Fäden unter den Boden, an ihren Enden sind Hände |
 | 1.68 | 2.01 | **harter Schnitt**, Pause 2 (Tabelle oben) |
 | 2.01 | 2.02 | die Tapetenbahn rollt von rechts über das Zimmer |
 | 2.02 | 2.03 | das Ende der Bahn schlägt um und ist das Handtuch auf ihrem Tisch |
-| 2.03 | 2.04 | auf das gefaltete Tuch legt sich das nächste und das nächste |
-| 2.04 | 2.05 | die Aufnahmepunkte an den Tüchern werden die kleinen Lichter an den Roboterarmen |
-| 2.05 | 2.06 | drei der gehobenen Tücher hängen still und sind drei Wände |
-| 2.06 | 2.07 | die helle Bewegungsspur wird die Klinge des Messers |
-| 2.07 | 2.08 | im Visier bleibt nur die Mango, ihre Schale löst sich |
-| 2.08 | 2.09 | der Punkt des Fragezeichens ist die erste Mangoscheibe |
+| 2.03 | 2.04 | das gefaltete Tuch bleibt liegen, die Kamera steigt bis über den Ventilator |
+| 2.04 | 2.05 | der Aufnahmepunkt vervielfacht sich zu den kleinen Lichtern an den Roboterarmen |
+| 2.05 | 2.06 | eines der gehobenen Tücher wird breit und ist die Wand |
+| 2.06 | 2.07 | die gelbe Blume wird die Mango auf dem Brett |
+| 2.07 | 2.08 | das Visier dreht sich zur Seite und ist die Linse an ihrer Stirn |
+| 2.08 | 2.09 | der helle Fleck um die eine Scheibe wird größer, neunundfünfzig weitere legen sich dazu |
 | 2.09 | 2.10 | der echte Clip öffnet sich, wie es im Bild davor steht |
 | 2.10 | 2.11 | der Clip schließt sich in das ausgebreitete Badetuch |
 | 2.11 | 2.12 | der letzte Knick im Handtuch wird der Falz im Faltblatt |
-| 2.12 | 2.13 | der Papierhut rutscht riesig in den Anschnitt, dahinter geht die Küchenlampe an |
-| 2.13 | 2.14 | im selben Bild wird Haut zu Polster und Küche zu Bad, nur das Licht bleibt stehen |
+| 2.12 | 2.13 | der Papierhut rutscht riesig in den Anschnitt, dahinter wird das Milchglasfenster hell |
+| 2.13 | 2.14 | im selben Bild wird Haut zu Polster und die Truhe zur Ablage, nur das Fensterlicht bleibt stehen |
 | 2.14 | 2.15 | die Kamera fährt in derselben Bewegung bis dicht an die Hand |
-| 2.15 | 2.16 | aus der Kante des geklopften Tuchs klappt das Etikett heraus und wächst |
-| 2.16 | 2.17 | die gewebten Zeilen werden die Fensterreihen einer langen Hauswand im Abendlicht |
+| 2.15 | 2.16 | die Kamera gleitet vom geklopften Tuch zum Handgelenk |
+| 2.16 | 2.17 | der runde Drehknopf wird das runde Fenster, das erste einer langen Hauswand im Abendlicht |
 | 2.17 | 2.18 | das letzte Fenster dreht sich um, jetzt sehen wir es von innen |
-| 2.18 | 2.19 | das Spiegelbild tritt vor und legt seine Hand über ihre |
-| 2.20 | 2.21 | der leere Schnitt des Messers wird die Kante der Glasscheibe |
-| 2.21 | 2.22 | die Scheibe kippt, wird rau und ist die Reibefläche der Schachtel |
+| 2.18 | 2.19 | das Spiegelbild tritt aus dem Glas, nimmt ihr das Messer ab und wird riesig |
+| 2.20 | 2.21 | der leere Schnitt des Messers wird die Kante des Lichtbilds |
+| 2.21 | 2.22 | das helle Rechteck wird rau und ist die Reibefläche der Schachtel |
 | 2.22 | 2.23 | aus einem Hölzchen werden zwei, je eines in einer Zeile |
 | 2.23 | 2.24 | die beiden Flammen rücken in zwei Brillengläser |
-| 2.25 | 2.26 | der Rauch wird die Wolke, durch die wir über die Hand fliegen |
-| 2.26 | 2.27 | die Lichter heben sich als leuchtender Umriss von der Hand ab |
+| 2.25 | 2.26 | der Rauch zieht ab, auf den Fingerkuppen sitzt etwas Blankes |
+| 2.26 | 2.27 | die goldenen Ringe laufen zusammen und heben sich als leuchtender Umriss von der Hand ab |
 | 2.27 | 2.28 | die winkende Hand senkt sich auf ein Fell |
 | 2.28 | 2.29 | die Katze springt aus dem Sucher der Kamera auf den Wannenrand |
 | 2.30 | 2.31 | aus dem Griff, den du losgelassen hast, wird das Stemmeisen in deiner Hand |
@@ -256,113 +254,109 @@ Aus der Bildliste erzeugt. „⇐“ dort heißt: So entsteht dieses Bild aus de
 | 2.34 | 2.35 | Teil 1 wird herausgeknipst und läuft aus dem Rahmen |
 | 2.35 | 2.36 | die Beine gehen am Vorhang vorbei und nehmen ihn mit |
 | 2.37 | 2.38 | das leuchtende Standdreieck klappt hoch und ist das Kinovordach |
-| 2.38 | 2.39 | die leere Schiene am Vordach wird die Hängeleiste im Laden |
-| 2.39 | 2.40 | der Arm fällt vom Haken in den Teppich und steckt im Sauger |
+| 2.38 | 2.39 | die leere Schiene am Vordach wird der Steg des Gussrahmens |
+| 2.39 | 2.40 | der Arm lässt das Schild los, fällt in den Teppich und steckt im Sauger |
 | 2.40 | 2.41 | die Ringelsocke knüllt sich zusammen, quillt auf und ist ein Schwamm |
-| 2.41 | 2.42 | der Schaum läuft ab, darunter liegt die Karte mit Goldrand |
-| 2.43 | 2.44 | das Schild klappt hoch und ist die Wand zwischen zwei Bädern |
-| 2.44 | 2.45 | die Trennwand bekommt Boden und Deckel und ist ein Karton |
-| 2.46 | 2.47 | die gestrichelte Linie des Kartons zieht sich in den Gussrahmen |
-| 2.47 | 2.48 | die schwebende Hand legt sich auf die Sofalehne hinter dir |
-| 2.48 | 2.49 | der helle Fernseher wird die offene Ladefläche des Lieferwagens |
-| 2.50 | 2.51 | aus dem Karton steigt die Hand und wächst, die Cyan-Punkte werden Menschen |
-| 2.51 | 2.52 | alles Fallende ist weg, die Hand bleibt offen, und deine legt sich hinein |
-| 2.52 | 2.53 | der Lampenschein wird das Tablett auf den Fingerspitzen |
-| 2.53 | 2.54 | das kreiselnde Tablett legt sich an die Wand und ist die Klingel |
-| 2.54 | 2.55 | der goldene Ring wird die Kurve des Treppengeländers |
-| 2.55 | 2.56 | dein fliegender Mantel weht durchs Bild, dahinter steht die Gruppe |
-| 2.57 | 2.58 | der Bilderrahmen vorn hängt jetzt an der Wand der Musterwohnung |
-| 2.58 | 2.59 | der Scheinwerfer wird das Flurlicht, durch seinen Kegel rennt der Hund |
-| 2.59 | 2.60 | die Küchenfliesen klappen zu fünf Feldern auseinander |
-| 2.60 | 2.61 | das fünfte Bad schrumpft zum erleuchteten Fenster deines Hauses im Tal |
-| 2.62 | 2.63 | der runde Blick durchs Rohr kippt zur Draufsicht, sein Rand wird der Viertelkreis |
-| 2.63 | 2.64 | die Kamera sinkt auf Augenhöhe, der Viertelkreis ist Licht auf der Schwelle |
-| 2.64 | 3.01 | **harter Schnitt**, Pause 3 (Tabelle oben) |
-| 3.03 | 3.04 | die Kamera geht durch die Glastür hinaus auf die nasse Straße |
+| 2.42 | 2.43 | der Schaum läuft ab, darunter liegt die Karte mit Goldrand |
+| 2.44 | 2.45 | das Schild klappt hoch und ist die Wand zwischen zwei Bädern |
+| 2.45 | 2.46 | die Trennwand bekommt Boden und Deckel und ist ein Karton |
+| 2.51 | 2.52 | die gestrichelte Linie des Kartons zieht sich in den Gussrahmen |
+| 2.52 | 2.53 | die schwebende Hand sinkt und liegt auf dem Rücken deines Hundes |
+| 2.53 | 2.54 | die Kamera gleitet von den Dielen an der Gestalt hinauf bis vor ihre Brust |
+| 2.54 | 2.55 | das Cyan aus der kleinen Tür zerfällt in Punkte, sie werden Menschen und stellen sich um die Hand an |
+| 2.57 | 2.58 | der Lampenschein wird das Tablett auf den Fingerspitzen |
+| 2.58 | 2.59 | das kreiselnde Tablett legt sich an die Wand und ist die Klingel |
+| 2.59 | 2.60 | der goldene Ring wird die Kurve des Treppengeländers |
+| 2.60 | 2.61 | dein fliegender Mantel weht durchs Bild, dahinter steht der erste Rahmen |
+| 2.62 | 2.63 | der Bilderrahmen vorn hängt jetzt an der Wand der Musterwohnung |
+| 2.63 | 2.64 | die oberste Bahn rollt sich ab und ist der Läufer auf deiner Treppe |
+| 2.64 | 2.65 | die Karos der zerwühlten Decke straffen sich zu Kacheln und sind schon die Spiegelung im Visier |
+| 2.65 | 2.66 | das letzte Bad im Visier wird klein und ist das erleuchtete Fenster deines Hauses im Tal |
+| 2.67 | 2.68 | die runde Linse kippt zur Draufsicht, ihr Rand wird der Viertelkreis |
+| 2.68 | 2.69 | die Kamera sinkt auf Augenhöhe, der Viertelkreis ist Licht auf der Schwelle |
+| 2.69 | 3.01 | **harter Schnitt**, Pause 3 (Tabelle oben) |
+| 3.03 | 3.04 | er geht los, die Tafeln gleiten ihm von den Schultern, die Kamera überholt ihn und schaut ihm in die offene Brust |
 | 3.07 | 3.08 | die Kamera zieht sich aus der Brust zurück, die Brusttür fällt zu, er steht noch in deiner Diele |
 | 3.08 | 3.09 | sein langer Schatten wird die Straße, auf der die Bilder liegen |
-| 3.09 | 3.10 | das hellste Sofortbild kommt nah und ist dein Telefon |
+| 3.09 | 3.10 | das halbe Sofortbild, das in seinem Schlitz steckt, wird das letzte Stück Stoff im Schlitz des Spenders |
 | 3.11 | 3.12 | die warme Zeile wird die Schiene der Türkette |
 | 3.13 | 3.14 | die Kamera weicht rückwärts durch das Holz hinaus, links und rechts stehen immer mehr Türen |
 | 3.17 | 3.18 | die Klingel neben dir kommt nah |
 | 3.18 | 3.19 | die Kamera fährt um die Kante der Türenwand herum |
 | 3.21 | 3.22 | die Arbeitslampe geht aus, ihr letzter Schein ist der Mondstreifen auf dem Teppich |
-| 3.22 | 3.23 | die dunklen Sofafüße rechts und links werden zwei riesige Hände |
-| 3.24 | 3.25 | ein einziger Punkt kommt auf uns zu, wir sind in seiner Kamera |
-| 3.25 | 3.26 | die Kamera hebt vom Boden ab |
-| 3.26 | 3.27 | eine der runden Scheiben wird der Zylinder des Türschlosses |
+| 3.22 | 3.23 | der Sauger gleitet weiter, unter ihm wird es ein anderer Teppich |
+| 3.24 | 3.25 | die tausend Lichtpunkte kommen näher, und in jedem steht jemand |
+| 3.25 | 3.26 | die Kamera steigt über ihre Köpfe |
+| 3.26 | 3.27 | eine der runden Scheiben wird der Türknauf, davor hebt sich die Faust |
 | 3.29 | 3.30 | die Lichtstriche der Türen drehen sich zu einem Kreis aus zwölf Sternen |
 | 3.30 | 3.31 | ein Stern wird die tief stehende Sonne über der Straße |
 | 3.31 | 3.32 | das aufgesprungene Schloss glänzt, wird rund und ist der Tropfen an der Bürste |
-| 3.32 | 3.33 | er schlägt auf, seine Ringe werden der runde Sauger |
-| 3.33 | 3.34 | der Sauger rollt los, der Anhänger fällt ab, vor ihm hört der Boden auf |
-| 3.34 | 3.35 | der echte Clip öffnet sich, wie es im Bild davor steht |
-| 3.35 | 3.36 | der Clip schließt sich in die Seite des Spielsteins |
-| 3.36 | 3.37 | der Schatten der Socke wächst über den Boden bis auf ein Bett |
-| 3.37 | 3.38 | das Bett von oben wird der hölzerne Knopfsockel |
-| 3.39 | 3.40 | der Schatten der eingeknickten Figur fällt auf die Decke |
-| 3.40 | 3.41 | die Kamera hebt den Blick vom Bett zum Fenster |
-| 3.42 | 3.43 | die Rollen des Hockers bleiben stehen und gehören zu einem breiten Sockel |
-| 3.43 | 3.44 | aus dem Sockel wächst die dünne Stange |
-| 3.44 | 3.45 | der Strohhalm im Glas wird ein Schirm im Ständer |
-| 3.45 | 3.46 | die beiden Beine treten aus dem Ständer in die Nacht und tragen wieder den ganzen Riesen |
-| 3.49 | 3.50 | sein Rumpf wird schwarz vor der Linse und ist die Innenseite deiner Tür |
-| 3.50 | 4.01 | **harter Schnitt**, Pause 4 (Tabelle oben) |
+| 3.33 | 3.34 | der echte Clip öffnet sich, wie es im Bild davor steht |
+| 3.34 | 3.35 | der Clip schließt sich in das gespiegelte Fenster auf der nassen Kachel (dort liegt jetzt `screen` für C10) |
+| 3.35 | 3.36 | der Schatten der Socke läuft über den Boden und eine graublaue Decke hinauf |
+| 3.36 | 3.37 | das hölzerne Fußende des Betts wird der Knopfsockel |
+| 3.38 | 3.39 | der Schatten der eingeknickten Figur fällt auf die Decke |
+| 3.39 | 3.40 | die Kamera dreht sich auf dem Kissen um und schaut mit ihm hinauf |
+| 3.40 | 3.41 | die runde Deckenlampe ist unser Auge, genau darunter liegt das Bett |
+| 3.41 | 3.42 | aus dem Sockel wächst die dünne Stange |
+| 3.42 | 3.43 | der Strohhalm im Glas wird ein Schirm im Ständer |
+| 3.43 | 3.44 | die beiden Beine treten aus dem Ständer in die Nacht und tragen wieder den ganzen Riesen |
+| 3.47 | 3.48 | sein Rumpf wird schwarz vor der Linse und ist die Innenseite deiner Tür |
+| 3.48 | 4.01 | **harter Schnitt**, Pause 4 (Tabelle oben) |
 | 4.01 | 4.02 | die Kamera fährt durch das warme Fenster hinein und dreht sich um |
-| 4.02 | 4.03 | die helle Fensterscheibe wird das Bewilligungsblatt |
-| 4.05 | 4.06 | das letzte leuchtende Loch wird der runde Klingelknopf |
-| 4.06 | 4.07 | die Tür daneben geht auf, der Schnee rutscht vom Knopf |
-| 4.07 | 4.08 | das Türlicht wird der Scheinwerfer, der lange Schatten der Stange bleibt liegen |
+| 4.02 | 4.03 | die Kamera sinkt auf das Fensterbrett, dort liegt ein Blatt und zerfällt entlang der Linien in Figuren |
+| 4.05 | 4.06 | die letzte der Papierfiguren steht auf einmal draußen vor der Tür |
+| 4.06 | 4.07 | die Tür daneben geht auf, der Luftzug legt die Papierfigur flach auf die Matte |
+| 4.07 | 4.08 | das Türlicht wird das Licht auf dem Plakat, der lange Schatten der Stange bleibt liegen |
 | 4.09 | 4.10 | der Hut verrutscht, unter seiner Krempe ist eine winzige Tür |
-| 4.12 | 4.13 | das erste Feld des Plans wird das Fach der Tablettenbox |
-| 4.13 | 4.14 | die runde Tablette wird der Teller |
-| 4.14 | 4.15 | der Tellerrand wird der Rand des Waschbeckens |
-| 4.15 | 4.16 | das Lämpchen am Mast bleibt an, um es herum wird es Küche |
+| 4.12 | 4.13 | das erste Bild der Bordüre wird das Fach der Tablettenbox |
+| 4.13 | 4.14 | die runde Tablette wird die Mulde des Löffels |
+| 4.14 | 4.15 | der Rand der Mulde wird der Rand des Waschbeckens |
+| 4.15 | 4.16 | das Lämpchen am Mast bleibt an, Brian nimmt das Handtuch vom Haken |
 | 4.16 | 4.17 | der echte Clip öffnet sich, wie es im Bild davor steht |
 | 4.17 | 4.18 | der Clip schließt sich in die Milchglasscheibe der Wohnungstür |
 | 4.19 | 4.20 | das Rad rollt über die Schwelle, die Kamera bleibt daran |
 | 4.20 | 4.21 | der aufgespritzte Schnee fällt als weiße Spielsteine auf grünen Filz |
-| 4.21 | 4.22 | der grüne Filz wird der Geldschein |
-| 4.22 | 4.23 | die offene Tür im Wasserzeichen wird deine |
-| 4.24 | 4.25 | dein Rücken an der Kordel wird dunkel und ist der sitzende Umriss |
+| 4.21 | 4.22 | die weißen Spielsteine schäumen auf und sind der Schaum in der Wanne |
+| 4.22 | 4.23 | die Schaumblasen werden runde Helme, genau von oben |
+| 4.24 | 4.25 | der Schatten des Rollstuhls bleibt liegen, richtet sich auf und ist der sitzende Umriss |
 | 4.25 | 4.26 | die Hände innen an der Haut werden Handabdrücke auf Fels |
-| 4.27 | 4.28 | der letzte schwere Schatten bleibt hängen, es ist deine Jacke am Haken |
-| 4.30 | 4.31 | die Ärmel der Jacke strecken sich nach links und rechts aus dem Bild, an ihren Enden zwei Hände |
+| 4.27 | 4.28 | die letzte der Strichfiguren bekommt einen gelben Mantel, ihr Sack bleibt daran hängen |
+| 4.30 | 4.31 | der Hügel teilt sich, seine Flanken strecken sich und sind zwei riesige offene Hände an den Bildrändern, du läufst auf der Straße dazwischen weiter |
 | 4.34 | 4.35 | die geschlossene Faust wird ein kleines Haus |
 | 4.35 | 4.36 | das eine Fenster kommt näher, bis wir drinnen sind |
 | 4.36 | 4.37 | der Fluss unter ihrem Fenster wird die Küste |
-| 4.38 | 4.39 | durch das Museumstor am Ende der Treppe hinein ins Blau |
-| 4.39 | 4.40 | die Kamera fährt bis dicht an die Scheibe |
+| 4.39 | 4.40 | durch das Museumstor am Ende der Treppe hinein ins Blau |
 | 4.42 | 4.43 | die Blasen verziehen sich, auf dem Glas liegen Spiegelbilder |
 | 4.46 | 4.47 | der echte Clip öffnet sich, wie es im Bild davor steht |
 | 4.47 | 4.48 | der Clip schließt sich in das helle Feld der Eintrittskarte |
-| 4.49 | 4.50 | das Bildfeld auf dem Ausweis, nur ein Umriss, wird das Fenster, an dem sie sitzt |
-| 4.50 | 4.51 | einer der Schirme kippt hoch, seine Rippen sind die Rippen der Laterne |
+| 4.49 | 4.50 | der helle Rand der Karte wird der Fensterrahmen, an dem sie sitzt |
+| 4.50 | 4.51 | ein Verdeck klappt hoch, seine Rippen sind die Rippen der Laterne |
 | 4.51 | 4.52 | die Kamera schwebt herunter bis an die Schulter |
-| 4.52 | 4.53 | zwei runde Teigkugeln auf dem Stand werden die Rücken der beiden Ringer |
+| 4.52 | 4.53 | die runden Rücken der beiden Steinlöwen werden die der Ringer |
 | 4.54 | 4.55 | das Wort aus Salz wird die Gravur auf dem Schild |
 | 4.55 | 4.56 | der letzte Schraubenkopf wird das Rad des Blechautos |
 | 4.56 | 4.57 | **harter Schnitt**, Pause 5 (Tabelle oben) |
 | 4.58 | 4.59 | die Kamera zieht sich zurück, die hellen Augen gehören dem rechten von zwei Köpfen, dann gehen auch sie noch einmal aus |
 | 4.62 | 4.63 | der echte Clip öffnet sich, wie es im Bild davor steht |
-| 4.63 | 4.64 | der Clip schließt sich in das helle Küchenfenster am Ende der Linie |
+| 4.63 | 4.64 | der Clip schließt sich in das helle Dachfenster am Ende der Linie (dort liegt jetzt `screen` für C8) |
 | 4.64 | 4.65 | der Faden führt weiter und endet an einem erhobenen Arm |
 | 4.65 | 4.66 | das Badfenster wird die helle Fläche, auf der beide nebeneinander stehen |
-| 4.67 | 4.68 | der Schatten des Riesen, der nicht gegrüßt hat, wird der Vorhang |
-| 4.69 | 4.70 | das Schild am Pullover wird die kleine Tür |
-| 4.70 | 4.71 | der warme Spalt wird die Zimmertür, in der das Mädchen steht |
-| 4.71 | 4.72 | die Kamera geht auf ihre Höhe hinunter |
-| 4.72 | 4.73 | hinter den Stofftieren rollt der Ball hervor |
-| 4.74 | 4.75 | ein Rad schiebt sich vor den wandernden Lichtfleck |
-| 4.75 | 4.76 | unser Blick geht am Mast hinauf |
-| 4.78 | 4.79 | das Bernsteinlicht am Bett wird der Lichtpunkt auf der Tafel |
-| 4.79 | 4.80 | der letzte Buchstabe fällt als erster auf den Zettel |
-| 4.80 | 4.81 | der echte Clip öffnet sich, wie es im Bild davor steht |
-| 4.81 | 5.01 | der Clip wird kleiner und kleiner und bleibt als ein einziges Licht stehen |
+| 4.68 | 4.69 | der Riese, der nicht gegrüßt hat, tritt aus dem Licht, übrig bleibt eine dunkle Schulterkante |
+| 4.70 | 4.71 | das Schild am Pullover wird die kleine Tür |
+| 4.71 | 4.72 | der warme Spalt wird die Zimmertür, in der das Mädchen steht |
+| 4.72 | 4.73 | die Kamera geht auf ihre Höhe hinunter |
+| 4.73 | 4.74 | das letzte Stofftier kippt um, der Ball rollt an ihm vorbei bis ans Bett |
+| 4.75 | 4.76 | der wandernde Lichtfleck scheint durch den Stoff |
+| 4.76 | 4.77 | sie hebt den Rand, unser Blick geht am Mast hinauf |
+| 4.79 | 4.80 | das Bernsteinlicht am Bett wird der Lichtpunkt auf der Tafel |
+| 4.80 | 4.81 | der letzte Buchstabe fällt als erster auf den Zettel |
+| 4.81 | 4.82 | der echte Clip öffnet sich, wie es im Bild davor steht |
+| 4.82 | 5.01 | der Clip wird kleiner und kleiner und bleibt als ein einziges Licht stehen |
 | 5.03 | 5.04 | der Lampenschirm wird das Dach aus Decken |
 | 5.04 | 5.05 | der helle Eingang der Höhle wird ein Bilderrahmen |
-| 5.05 | 5.06 | das Glas über dem dunklen Bild beschlägt und wird die Milchglaswand |
-| 5.07 | 5.08 | die helle Glasfläche wellt sich und ist deine Bettdecke |
+| 5.05 | 5.06 | das eine Bild, das im Schatten hängt, wird vom Nagel gehoben |
+| 5.07 | 5.08 | die gestreifte Tapete wellt sich und ist deine Bettdecke |
 | 5.08 | 5.09 | die Decke sinkt, dahinter bewegt sich die erste Lamelle |
 | 5.09 | 5.10 | der letzte Sonnenstreifen liegt auf zwei Händen |
 | 5.11 | 5.12 | die Falten des leeren Handschuhs werden der Berggrat |
@@ -375,24 +369,25 @@ Aus der Bildliste erzeugt. „⇐“ dort heißt: So entsteht dieses Bild aus de
 | 5.22 | 5.23 | das I von IN wird dein erhobener Zeigefinger |
 | 5.23 | 5.24 | der Finger krümmt sich, die Hand geht auf |
 | 5.24 | 5.25 | aus dem N wird eine Motte und fliegt zum Licht |
-| 5.25 | 5.26 | die Bahn der Motte wird der Klingelring |
-| 5.26 | 5.27 | das zehnte Licht wird die Lampe über dem Schild |
+| 5.25 | 5.26 | die Motte setzt sich auf die Spitze des ersten Fingers |
+| 5.26 | 5.27 | der zehnte Finger zeigt auf seine Brusttür, dort geht das Licht über dem Schild an |
 | 5.28 | 5.29 | die Schilder gehen eines nach dem anderen aus, Regen läuft darüber |
-| 5.29 | 5.30 | die Kette schwingt zurück, an ihrem Haken hängen Brille und Handschuhe |
-| 5.31 | 5.32 | wir tauchen in das Cyan ein |
+| 5.29 | 5.30 | die Kette schwingt zurück, wird dünn und ist der hängende Faden |
+| 5.31 | 5.32 | wir tauchen durch den Stoff in das Cyan ein |
 | 5.35 | 5.36 | die Bernsteinfiguren stehen still in Reihen und sind Teile im Gussrahmen |
 | 5.37 | 5.38 | das Namensschild wird ein Kennzeichen |
 | 5.38 | 5.39 | die weißen Streifen der Kreuzung werden die Glieder deiner Türkette |
 | 5.39 | 5.40 | das helle Kettenglied wird der Henkel seines Eimers |
 | 5.40 | 5.41 | der Zettel weht hoch und wird das letzte Abendlicht auf deiner Tür |
 | 5.42 | 5.43 | die Umrisse im Spion legen sich hin und sind Bergketten |
-| 5.43 | 5.44 | der Weg über die Berge ringelt sich zum Telefonkabel |
-| 5.44 | 5.45 | der Hörer am Ende des Kabels wird der Wasserhahn |
-| 5.45 | 5.46 | das gefaltete Tuch bekommt Stufen und ist eine Treppe |
-| 5.46 | 5.47 | das schiefe Regal wird die schiefe Girlande |
-| 5.47 | 5.48 | das eine helle Krankenhausfenster wird das eine helle Klingelschild |
-| 5.48 | 5.49 | das leere Schild daneben wird das Produktschild auf seiner Brust |
-| 5.50 | 5.51 | die kleine tiefblaue Tür wächst, bis sie deine Haustür ist |
-| 5.51 | 5.52 | du nimmst die Kette ab, die Tür geht auf |
-| 5.52 | 5.53 | das goldene Licht bleibt stehen, die Kamera weicht zurück |
-| 5.56 | 5.57 | die Türenwand wird zur Seite gerollt |
+| 5.43 | 5.44 | das helle Fenster hinter der letzten Bergkette kommt näher, streckt sich und ist der Bildschirm deines Telefons |
+| 5.44 | 5.45 | die dünnen Strahlen laufen zusammen und sind das goldene Licht im Milchglasfenster |
+| 5.46 | 5.47 | das gefaltete Tuch bekommt Stufen und ist eine Treppe |
+| 5.47 | 5.48 | das schiefe Regal wird die schiefe Girlande |
+| 5.48 | 5.49 | das eine helle Krankenhausfenster wird das eine helle Klingelschild |
+| 5.49 | 5.50 | das leere Schild daneben wird das Produktschild auf seiner Brust |
+| 5.51 | 5.52 | die kleine tiefblaue Tür wächst, bis sie deine Haustür ist |
+| 5.52 | 5.53 | du nimmst die Kette ab, die Tür geht auf |
+| 5.53 | 5.54 | das goldene Licht bleibt stehen, die Kamera weicht zurück |
+| 5.55 | 5.56 | die Kamera kommt vor einer der offenen Türen zur Ruhe, an ihrer Klingel |
+| 5.57 | 5.58 | die Türenwand wird zur Seite gerollt |

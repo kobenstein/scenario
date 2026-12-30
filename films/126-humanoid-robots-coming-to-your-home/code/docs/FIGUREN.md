@@ -1,0 +1,75 @@
+# Film 126 · Die festen Figuren und wie man sie benutzt
+
+Bögen zum Ansehen: `docs/robot.jpg`, `docs/hands.jpg`, `docs/home.jpg`. Unter jedem Bild dort stehen die Angaben, die es erzeugen. Zahlen in Klammern sind Zeilen der Bildliste. Nichts davon neu zeichnen, die Figuren sehen im ganzen Film gleich aus.
+
+## A · Die Maschinen · `lib/robot.mjs`
+Einheiten: 1000 = seine Höhe, Füße bei y = 0, y nach unten. Größen: du 250, er 780, Stange 210. Alles hängt nur an `t` und den Angaben.
+
+**`giant(ctx, x, y, h, {…})`**: x, y = Boden unter ihm, h = Höhe im Stehen.
+- Drehung `yaw` in Grad: 0 von vorn, 90 nach rechts, 180 von hinten, −90 nach links. Nur der Kopf: `turn, nod, tilt` −1..1.
+- Körper: `bow, lean, tip` im Bogenmaß (`tip` 1.5 = liegt) · `crouch, sit, fours, wide` 0..1 · `seat` Sitzhöhe (175, Stuhl 83, Bordstein 25) · `sway` in Einheiten.
+- Gang: `amp` 0..1, `ph = Weg / (GIANT_STRIDE * h)`. Dann rutscht kein Fuß.
+- Gesicht: `eyes` 0..1 **nur mit einem Menschen darin**, `think` 0..1 = drei Punkte in Cyan, sonst dunkel.
+- Licht: `l, r` 0..1 an der linken und rechten Kante, `shade` (.55 Tag, 1 Gegenlicht), Farbe `light`, `ground` 0..1 = kurzer Schatten an den Sohlen, weg vom Licht, `cast: [x, z]` von Hand.
+- `mode`: 'solid' · 'flat' (`tint`, `eyes`) · 'blueprint' (`power` 0..1 von den Füßen zum Kopf, `heart` 0..1, `paper`) · 'glass' (`level` 0..1, `inside(ctx)`).
+- `chest`: Angaben von `chestDoor` oder `fn(ctx)`, die auf das Brustfeld malt. `only: ['head','torso','legs','left','right']`.
+- Objektiv: `eye` (430), `far` (3400, kleiner = steiler), `pitch`.
+
+**Haltungen** `...POSE.name`, dazwischen `...mixPose(POSE.a, POSE.b, u)` (u etwas unter 0 holt aus, etwas über 1 schwingt über): stand · brush (H.01) · wave · hello (4.67) · offer · hip · behind (1.42, yaw 180) · level (5.46) · clipboard (1.40) · bowl (1.07, 1.11) · scrub (1.14, yaw 50–90) · sink (5.45) · stoop (5.52) · press (5.56, `right.on` = Punkt der Klingel) · sit (3.19, 5.47) · lap (5.40) · kerb (5.55, yaw 180) · shoulder (5.13) · fallen (3.49).
+
+**Arme** `left`/`right` = Seite im Bild, wenn er uns ansieht. `ARM`: brush, wave, offer, stop, hip, behind, carry, chest, hug, show, board, note, lapSide. Wischen: `right: wipe(u)`. Eigener Arm: `{ at | to | on: [x, y, z], fingers, palm, elbow, loose, hand, holds(ctx) }` (`at` hängt an der Brust, x nach außen; `to` am Boden; `on` ein Bildpunkt in seinen Einheiten). `hand`: rest, flat, open, fist, grip, point, pinch. `{ mix: [a, b, u] }` schwingt um die Schulter. `holds`: Ursprung im Griff, Stiel entlang y, Kopf bei −y. Klobürste aus `things.mjs`: `(c) => brush(c, 0, -75, 235, { roll: -90, loose: .35 })`.
+
+**Punkte** `giantAt(x, y, h, dieselben Angaben)`: `hands.left/right { grip, palm, tips[5], wrist, elbow, shoulder, angle, scale }` · `shoulders.left/right` (dort sitzt eine kleine Figur) · `eyes`, `head { x, y, r }` · `chest { x, y, scale, seen, spot(x, y, out) }` (Faden, Tür, Schild) · `feet { heel, toe, ankle }`, `knees`, `waist`, `back`, `joints`.
+
+**Nah**
+- `giantBelow(ctx, x, y, h, {…})` H.09, H.10, 4.65: x, y = Gürtel, h = Gürtel bis Scheitel, gibt `giantAt` zurück. Arm vor dem Fenster: `yaw 15, turn .25`, x 520, y 1230, h 1000.
+- `giantHead(ctx, x, y, w, { …, reflect(ctx, { w, h }) })` 2.21, 5.08.
+- `giantBack(ctx, { vents, screw 0..1, text, sweep -1..1 })` H.08, immer bildfüllend, `LAST_SCREW` = Startpunkt.
+- Socken H.11, 1.28, 3.36: `giant` mit h 1900–5200, `only: ['legs'], eye: 60, far: 1100`; Ferse `yaw 125, eye 120`.
+- Fahrt auf die Tür H.21: `a = giantAt(0, 0, h, o).chest`, dann `giant(ctx, 960 - a.x, 560 - a.y, h, o)`.
+
+**`chestDoor(ctx, x, y, w, {…})`**: x, y = Mitte, Höhe = w * 1.73. `seam` 0..1 · `open, handle, light, shoes` 0..1 · `hinge` 'left'|'right' · `inside(ctx, { w, h })`, Ursprung Mitte der Schwelle · `sign` Text oder `[[Text, 0..1], …]` · `label` Name mit kleiner Lampe · `intercom` 0..1.
+
+**`pilot(ctx, x, y, h, {…})`**, der Mensch am Steuer: `pose` stand, steer, walk, climb, wave, point, lean, sit, wall, open, hush, glide oder `{ mix: [a, b, u] }`; `yaw, sit, seat, glow, glasses, hair 'short'|'bun', tint`. Gang mit `PILOT_STRIDE`. Leiter: yaw 180 oder 90, `y = Fuß - 2 * RUNG * h * ph`. Punkte `pilotAt`.
+
+**`thread(ctx, von, nach, {…})`**, der Faden: `slack` 0 = straff, `sway` px, `pulse` 0..1 oder Liste, `glow, grown` 0..1, `width`. `nach = null` mit `length` = abgeschnitten. `threadAt(von, nach, u, {…})` = `{ x, y, angle }`.
+
+**`pole(ctx, x, y, h, {…})`**, die Stange: `yaw, lift, out, twist, droop` 0..1, `grip` −1..1, `look, nod, screen(ctx, { w, h }), shine, light, lamp, tag, spin, hat(ctx), door, note, roll, holds, tint, ground, tone`. Punkte `poleAt`. Der Hut ist nur bei yaw 90–120 zu sehen.
+
+**Vorsicht:** H.01 nicht mit yaw −8 (blaue Bürste verschwindet vor blauer Wand), sondern `yaw 40, turn -.95` · kein Oval unter den Füßen: `ground` plus `castShadow`/`floorShadow` mit derselben Figur in `mode: 'flat'` · `kerb` nicht bei yaw 120–150 und 210–240, `fours` nicht von hinten.
+**Schwach:** 51–72 ms bei 900 px, bildfüllend 170–290 ms · kleine Sprünge beim Drehen im Sitzen (etwa 50, 86, 233, 273°), von unten bei 255, `behind` bei 336, Kippen und Gehen auf allen vieren unruhig · clipboard, level, lap, stoop, kerb nur als Standbild geprüft · in H.09 verschmelzen die Finger im Gegenlicht, für echte Nahaufnahmen `hands.mjs` nehmen · das Ungeschickte muss aus der Bewegung kommen.
+
+## B · Hände und Dinge
+**`hand(ctx, x, y, size, {…})`** aus `lib/hands.mjs`: x, y = Handteller, size = Handgelenk bis Spitze des Mittelfingers in px.
+- `kind`: 'human' (Standard, mit `look: WHO.you.look`), 'robot', 'glove' (Glas in Cyan; `limp`, `glass` 0..1), 'soft' (hell, ohne Gelenke), 'light' (Bernstein, der Mensch am Steuer), 'pilot' (nachtblauer Stoffhandschuh), 'child' (kurze runde Finger, size etwa 0,6 einer Erwachsenenhand).
+- `side` 'right'|'left' · `yaw` 0 Handteller, 90 Daumenseite, 180 Rücken · `roll` im Uhrzeigersinn · `pitch` −40..40. Finger nach links, Teller nach unten = yaw 90–112, roll −84..−92. `elbow: [x, y]`. `t` in Sekunden = lebendige Finger.
+- `l, r, top, under, shade` 0..1. `tips: { colour, index: 1, … }` färbt Fingerkuppen (2.23, 2.25). `look: flatLook('#…')` = Schattenriss.
+
+**`POSE.`** open spread flat relaxed bowl pat rest hover reach fist knock thumb point knuckle scissors press snap snapped grip mic bottle mug hook knife pinch pinch3 fine fold phone phoneUp phoneFar clasp limp. Mischen `mixPose(a, b, 0..1)`; Finger nacheinander `roll(a, b, t, { from, dur, lag, first: 'index' })`; Winken `...wave(t)`. H.03 Knopf drücken: `kind: 'robot', pose: mixPose(POSE.press, POSE.point, .45), yaw: 104, roll: -84`.
+
+**Helfer** (alle mit `kind`): `handPath(x, y, size, o)` Umriss · `handAt(…)` Fingerpunkte · `aim([x, y], 'index'|'middle'|'grip'|…, size, o)` wo die Hand stehen muss · `changeHand(ctx, x, y, size, u, { from: { look }, pose })` Haut wird von den Kuppen her Roboter, ganze Hand bei u ≈ .35 · `handInHand(ctx, x, y, size, { holder: { kind }, held: { look } })` (5.10, 5.11; nicht mit 'child', nicht für 2.52).
+
+**Halten:** `hand(…, { pose: POSE.grip, holds: brush.held({ loose: 1 }) })`, allein `brush(ctx, x, y, size, { roll, tilt, turn, l, r, top, under, shade, flat })`. Hängendes `yaw: 120, roll: 170, pose: POSE.pinch3, grip: { way: [0,-1,0], front: [0,0,1] }`. Koffer `POSE.hook, yaw: 180, roll: 180, grip: { way: [1,0,0], front: [0,0,1] }`. Zwei Hände an einem Ding: beide mit `only: 'behind'`, dann das Ding, dann beide `only: 'before'`. Fallen lassen `letGo(ctx, x, y, size, t, { from: .2, pose, open, holds, aside, spin })`, die Hand bleibt still (2.51): `...LYING, open: LYING.pose`.
+
+**Dinge** `lib/things.mjs`: brush {loose, off, tape} · brushHead · sock {foot 15..90, wet, fat, sway} · socks · goggles {glass(q, i), glow, strap 'none'|'slack'|'hung'} · pillBottle {fill, cap, label(q)} · bucket {handle 0..90, water, foam} · clipboard {page(q), lift}.
+`lib/hands_props.mjs`: knife · match {lit, burnt, t, up} · matchbox {open, sticks, face} · phone {screen(q), tint} · microphone {foam} · keys {sway} · tile {face, dots} · lever {foot: [x, y]} · chain (allein `chain(ctx, punkte, size)`) · note {size, colours, face, behind} · controller {sticks} · suitcase · sponge (turn 180 = grüne Seite) · plateDish (tilt 70..90 = von oben) · mango {cut}.
+
+**Falten** `lib/hands_fold.mjs`: `foldAndPat(ctx, x, y, w, t, { robot: 0|1, look, second, elbows })` (x, y = Mitte der Tischkante unter dem flachen Tuch, w Breite des flachen Tuchs, gefaltet liegt es zwischen x − w/2 und x; Zeiten `FOLD`: hebt .3, liegt 1.9, Klapse 2.72 und 3.30, fertig 4.1; derselbe Aufruf mit `robot: 1` ist deckungsgleich, Werte dazwischen = der Wechsel läuft den Arm hinauf) · `patTowel(ctx, x, y, w, t, { robot, look, alone, elbow })` ganz nah, berührt bei .22 und .80, ruht ab 1.5 (2.15, 5.45), `alone: true` = nur das Tuch gibt nach. `lib/hands_cloth.mjs`: `towel(ctx, x, y, w, { layers })`, `label(…)`.
+
+**Zusammen** `lib/hands_together.mjs`: 2.52 `layInto(ctx, x, y, size, u, { squeeze, yours, open })`, u 0..1 über etwa 2,4 s, dann `squeeze: .6 * Math.sin(t * 1.6)`, die helle Hand bewegt sich nie · 2.47 `hand(ctx, x, y, size, { ...LYING, yaw, roll })`, nur yaw 75→38, roll 60→90 · H.15 `puppets(ctx, x, y, size, t, { act, apart: .66, below: 1.4, grown, pulse })`, am stärksten bei t ≈ .26 · 3.23 `playing(ctx, x, y, w, { sticks: [[x, y], [x, y]], roll, look })` · H.14, 1.51, 5.30 `worn(ctx, x, y, size, { way: 'table'|'nail', fill: 0..1, into: 'light'|'robot'|'glove', sway })`.
+
+**Vorsicht:** Mensch in fist/point nicht langsam durch yaw 225–255, grip nicht durch 66–76, sonst sind robot, soft, glove und child rundum sauber · blaue Dinge gehen auf blauem Grund unter, sie brauchen warmes Licht · Finger, die `holds` ganz verdeckt, können eine körnige Naht zeigen. **Tempo:** 28–56 ms bei size 600, soft 61, `puppets` 65–89, `layInto` 80–92.
+
+## C · Dein Zuhause · `import * as home from '../lib/home.mjs'`
+Immer `const D = home.frontDoor({…}); D.back(ctx, t); /* Figuren */ D.front(ctx, t);`. Alles unter `D.at` ist in Pixeln, Kamera schon eingerechnet: `const G = D.at.giant; giant(ctx, G.x, G.y, G.h, …)`, `at.you` für `personF`. `light`: 'dawn'|'day'|'evening'|'night'|'cold' oder `['night','dawn',0..1]`; `glow`: 'gold'|'amber'|'moon'|'cyan'|'dark'. `cam: { x, h, d }` in Metern (d: −1 näher; nur kleine Fahrten, 220 px Rand). Schatten `D.shadow(…)` mit derselben Figur als `{ mode: 'flat', tint: '#070b2a', eyes: 0, chest: null, ground: 0 }`.
+
+- **`frontDoor({ view, open 0..1, handle, press, rung, inside 0..1, glow, lamp 0..1, number: '2027', plant })`**, Standard Abend. 'front' (H.20): Tür x 487–898, Boden y 866, Klingel (1011, 686), Riese (670, 884, h 780), du (556, 967), Titel rechts x 1130–1720, y 60–600 (dort steht 2027 mit `number`) · 'middle': Tür x 754–1166 · 'door': Türblatt bildhoch x 656–1264 · 'mat': Matte x 208–1712, y 805–890 · 'bell' (H.03, 2.54, 5.14, 5.26): Klingel (1360, 480), Radius 224, `press: 1`, `rung` = Sekunden seit dem Drücken. `back(ctx, t, through)`: `through(c)` malt, wer hinter der Schwelle steht. `shadow(ctx, D.at.giant, draw)` ins Licht der offenen Tür; geschlossene Tür `castShadow` mit `tip: [120, 1040]`.
+- **`doorAbove({ view: 'swing'|'mat', open −1..1, inward, outward, pool })`**: Matte x 637–1283, y 664–975. **`doorWall({ cam: { x, y, size 80..620 }, open, bell })`**: Zahl oder `(col, row) → 0..1`, Tür (0,0) ist deine, `at(col, row)`, `light` nur als Name. Einzeln `smallDoor(ctx, x, y, h, { style, open, bell })`.
+- **`hall({ view, open, glow, chain, swing −1..1, handle, rim 0..1, ray 0..1, rayTo, jacket, rung })`**, Standard Nacht. 'hall': Tür x 706–1118, Boden y 866, Treppe links, Haken (1236, 629), du (724, 883), ruhige Wand x 1180–1860, y 60–560 · 'door': Spion (1180, 430) · 'gap': Kette, Spalt ab x 932, Schiene (1249, 674) · 'hooks': Jacke (1094, 443). `chain`: 1 = vor, .35 = zurückgeschoben, 0 = hängt (ab .35 hält sie die Tür bei .3, zum Öffnen 0). Der Riese ist nur bei `open: 1` ganz zu sehen, der Kopf hinter dem Sturz.
+- **`bath({ view, curtain 0..1|null })`**, Standard Morgen. 'eye' (H.01): Fenster x 1037–1544, y 60–847, Riese (1302, 884, h 780), du (920, 967), Titel auf den Kacheln `onWall(ctx, c => type(c, …))` x 64–980, y 80–560 · 'floor' (H.09, 4.65): Fenster x 783–1292, Riese (1034, 899), du (600, 914) · 'tub': `at.rim(u)`, `front(ctx, t, inTub)` · 'shelf': (789, 769). `mirror(ctx, at.giant, draw, .5)`; Bodenschatten `home.floorShadow(ctx, D.S, [2.2, 7.5, 9], at.giant, draw)`. `tubAbove({ x, y, zoom })`: `at.cat` (1019, 690), `at.rim(u)`. Vorhang `drape(ctx, 0, 1920, -40, 1150, { closed })`.
+- **`corridor({ view, open .16, glow 'amber', sign, swing })`**, Nacht. 'far' (H.06, H.18): Kindertür x 989–1203, y 241–748 · 'near': x 751–1112, y 56–909. **`stairway({ view: 'side'|'foot' })`**, Abend: `at.step(i)`, `at.pictures[i]`, `at.you` (1538, 895).
+- **`homeStreet({ view, lamp, window, open, glow, number })`**, Nacht. 'street' (3.46): Haus rechts, First (1340, 73), Fenster (1336, 330), Tür (1309, 652), Riese (591, 876, h 842), du (1076, 871) · 'gate': Haus mittig, Tür (919, 742) · `shadow(ctx, at.giant, fig)`, fig 1000 hoch, Füße bei 0,0. **`homeValley({ x, y, zoom, … })`**: Haus (1150, 655, h 150), Titel im Himmel x 64–1300, y 60–300, `at.crest(x)`; näher `{ zoom: 2.2, x: -300 }`. **`homeAbove({ x, y, zoom, … })`**: Titel x 64–620, y 80–460, Riese (1261, 734, h 149). `house(ctx, x, y, h 20..1000, { from: 'front'|'corner'|'above', light, lamp, window, open, number })`, `houseAt(x, y, h, { from })`.
+- **`lounge({ view, lamp 0..1, tv 0..1, screen(ctx), curtain })`**, Abend ('under' Nacht). 'front' (1.03): Riese hinter dem Sofa `at.behind`, nach `front` sitzend mit `sit: 1` (`at.giant`, `at.you`), davor `shadow(ctx, draw)`, Titel x 560–1130, y 60–480 · 'back' (2.48): Fernseher x 521–1399, y 158–629, `screen` in 16×9 Einheiten, Riese `yaw: 180`, du `back: 1` · 'under' (3.22): Spalt x 160–1760, y 433–697. **`kerb({ light, worn 0..1, home, lamp })`** (5.40), Morgen: back → `shadow(ctx, draw)` → Riese `sit: 1` (872, 849) → front, Titel y 60–180. `sofa(ctx, x, y, k = px je Meter, { from: 'front'|'back', worn })`, `floorLamp(ctx, x, y, k, { on, tilt })`; Sitzhöhe 0,94 m, Breite 6,3 m.
+- **Kleines:** `bell`, `rings`, `peephole(ctx, x, y, r, { through })`, `jacketOnHook`, `umbrellaStand`, `beam`, `childSign`, `rabbit`. **`cat(ctx, x, y, h, { pose: 'sit'|'sleep'|'above'|'leap' mit u, t, flip, l, r, ear, eyes })`**, **`dog(ctx, x, y, h, { pose: 'run'|'skid'|'stand'|'sit'|'up'|'sleep', ph, wag, tilt, pant })`**, Lauf `ph = Weg / (h * DOG_STRIDE)`.
+
+**Schwach:** Räume 8–127 ms (H.20 etwa 180, H.01 etwa 250 ms mit Riese und Schatten) · viele Räume in einem Prozess brauchen viele GB, deshalb Szenen in Stücken rendern, `doorAbove` wächst um 1,6 MB je Bild · `homeAbove` am Morgen ist am schwächsten · 2027 ist in `homeStreet` klein und nah an der Lampe · H.03, H.06, H.18, Treppe und `doorAbove` hat noch niemand mit Figuren gesehen · Lichtwechsel sind nur gerechnet, nicht angesehen.
