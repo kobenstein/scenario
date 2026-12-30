@@ -374,7 +374,7 @@
 "dur": 5.24,
 "text": "For now, these blood readings live mostly in research labs, not in your doctor's office.",
 "type": "M",
-"picture": "Vorn die Praxis deiner Ärztin am Abend, an der Decke nur ein leerer Haken, ihr seht beide hinauf; durchs Fenster fern auf dem Hügel das Labor, in dem der Leuchter strahlt („research labs\" zuerst, „your doctor's office\" dann) ⇐ der helle Schlitz weitet sich zum Fenster",
+"picture": "„research labs\" zuerst: auf dem Hügel das kleine Labor, in dem der Kronleuchter strahlt · „your doctor's office\" die Kamera fährt zurück in die Praxis deiner Ärztin, das Labor steht jetzt fern im Fenster, an der Decke nur ein leerer Haken mit gestricheltem Umriss des Leuchters, ihr seht beide hinauf ⇐ der helle Schlitz weitet sich zum Fenster",
 "mark": "N"
 },
 {
@@ -905,7 +905,7 @@
 "dur": 5.31,
 "text": "The team tested two hundred candidates, and the few it studied most closely all worked.",
 "type": "E",
-"picture": "Senkrecht von oben: zweihundert kleine Schalen in zehn Reihen, der ganze Tisch als Muster, 200 CANDIDATES; „the few\" vier davon rücken heraus und werden groß, „all worked\" in allen vieren werden die Hautzellen hell und dicht. Keine Kerzenuhr. Klein: HUMAN SKIN CELLS IN A LAB · PNAS 2026 ⇐ das Millimeterpapier wird zum Raster der Schalen",
+"picture": "Schräg von oben: ein langer Tisch mit zweihundert kleinen Schalen, eine Pipettenleiste geht darüber, 200 CANDIDATES liegt als Schrift auf dem Tisch; „the few\" vier große Schalen stehen vorn, „all worked\" in allen vieren werden die Hautzellen nacheinander golden. Klein: HUMAN SKIN CELLS IN A LAB · PNAS 2026 ⇐ das Millimeterpapier wird zum Tisch",
 "mark": "N*"
 },
 {
@@ -1094,7 +1094,7 @@
 "dur": 1.65,
 "text": "But look at what they tested.",
 "type": "S",
-"picture": "Alles Licht geht aus bis auf eines: die Tablette auf schwarzem Tisch, sonst nichts ⇐ das schiefe Gleichheitszeichen fällt und liegt als Kerbe in der Tablette",
+"picture": "Die Tablette liegt groß im einzigen Lichtkegel auf weiter, dunkler Ebene, du stehst klein daneben ⇐ das schiefe Gleichheitszeichen fällt und liegt als Kerbe in der Tablette",
 "mark": "N"
 },
 {
@@ -1103,7 +1103,7 @@
 "dur": 4.75,
 "text": "A pill, shaped largely by software, carried by the blood to everything.",
 "type": "E",
-"picture": "„shaped\" um die Tablette leuchten die Cyan-Linien auf, nach denen sie gebaut ist · „carried by the blood\" sie sinkt, und das Dunkel darunter ist deine Gestalt, die wie ein Gebirge unter der Nacht liegt: Gold läuft als Flussnetz durch sie hindurch · „everything\" elf Seen gehen an, du stehst klein am Ufer ⇐ die schwarze Tischplatte ist die Nacht über dem Gebirge",
+"picture": "„shaped\" die Tablette schwebt, um sie leuchten die Cyan-Linien auf, nach denen sie gebaut ist · „carried by the blood\" am Horizont hebt sich deine liegende Gestalt wie ein Gebirge, Gold läuft als Flussnetz durch sie · „everything\" ein Organ nach dem anderen geht an, du stehst klein davor ⇐ die Ebene wird zum Horizont der Gestalt",
 "mark": "N*"
 },
 {
@@ -1148,7 +1148,7 @@
 "dur": 2.3,
 "text": "Is that a future you want to help push for?",
 "type": "M",
-"picture": "„push\" die Sonne steckt hinter dem Hügel fest, du stemmst dich von unten dagegen, andere kommen dazu, sie rückt ein Stück hoch ⇐ der Horizont vor dir wölbt sich zum Hügel",
+"picture": "„push\" die Sonne steckt hinter dem Hügel fest, du schiebst sie den Hang hinauf, hinter dir kommen andere dazu und schieben mit ⇐ der Horizont vor dir wölbt sich zum Hügel",
 "mark": "N"
 },
 {
@@ -1157,7 +1157,7 @@
 "dur": 1.43,
 "text": "Subscribe.",
 "type": "M",
-"picture": "Die Sonne ist eine goldene Tablette im Blister, in sie geprägt SUBSCRIBE; ein Daumen drückt sie heraus, die Folie knackt ⇐ Hügel und Himmel werden zu Folie",
+"picture": "Eine goldene Kapsel im Blister, in sie geprägt SUBSCRIBE; eine Hand drückt sie heraus, die Folie reißt auf ⇐ Hügel und Himmel werden zu Folie",
 "mark": "N"
 },
 {
@@ -1193,7 +1193,7 @@
 "dur": 3.52,
 "text": "So suppose someone closes that loop inside you.",
 "type": "E",
-"picture": "Du von vorn, groß und dunkel; „closes that loop\" die liegende Acht legt sich klein und golden in deine Brust, ihr Licht läuft langsam im Takt des Atems ⇐ die erste gezeichnete Linie schließt sich zur Acht",
+"picture": "Du von vorn, groß, im gelben Mantel vor dem Abendfenster; „closes that loop\" die liegende Acht legt sich golden auf deine Brust, ihr Licht läuft langsam im Kreis ⇐ der Schreibtisch sinkt weg, die gezeichnete Linie schließt sich zur Acht",
 "mark": "N"
 },
 {
@@ -1202,7 +1202,7 @@
 "dur": 3.22,
 "text": "Not as a miracle, but one part at a time.",
 "type": "E",
-"picture": "„one part at a time\" am Kronleuchter wächst eine Kerze nach, dann die nächste, dann die nächste",
+"picture": "Die Acht öffnet sich zum ovalen Fenster in deiner Brust, darin der dunkle Kronleuchter; „one part at a time\" eine Kerze geht an, dann die nächste",
 "mark": "B"
 },
 {
@@ -1211,7 +1211,7 @@
 "dur": 1.97,
 "text": "Back to the question from the mirror.",
 "type": "S",
-"picture": "Aus dem Spiegel heraus gesehen: dein Umriss vor dem ersten Morgengrau, die Zettel von hinten am Rahmen, Licht scheint hindurch ⇐ die ovale Bahn der Acht wird zum ovalen Rahmen",
+"picture": "Aus dem Spiegel heraus gesehen: du vor dem Abendfenster, die Zettel von hinten am Rahmen, du legst die Hand ans Glas, Ringe laufen von ihr aus ⇐ das Oval in der Brust wird zum ovalen Rahmen",
 "mark": "N"
 },
 {
@@ -1229,7 +1229,7 @@
 "dur": 3.03,
 "text": "Switches have to be delivered, place by place.",
 "type": "E",
-"picture": "HARTER SCHNITT (Pause 3): an der Stelle des Spiegels liegt im selben Oval ein stiller See, genau von oben; ringsum im Morgenlicht dein Körper als Landschaft, der See ist das Auge, goldene Straßen wie Adern; „delivered\" am Tor stehen kleine Kisten, in jeder ein Schalter, „place by place\" die ersten rollen los",
+"picture": "HARTER SCHNITT (Pause 3): dein Körper als Landschaft genau von oben, im Profil: der See ist das Auge, das Haar ein Wald, der Mantel aus Weizenfeldern, goldene Straßen wie Adern; „delivered\" am Tor stehen kleine Kisten, „place by place\" rollen sie die Straßen entlang",
 "mark": "N*"
 },
 {
@@ -1328,7 +1328,7 @@
 "dur": 2.47,
 "text": "The change that matters isn't vanity.",
 "type": "M",
-"picture": "Ein Schminktisch mit Glühbirnen und lauter Tiegeln, du von hinten; „isn't vanity\" du knipst ihn aus und gehst ⇐ die Kiste klappt auf und ist der erste Tiegel",
+"picture": "Ein Schminkspiegel mit Glühbirnen und lauter Tiegeln, du von hinten; „isn't vanity\" die Birnen gehen eine nach der anderen aus ⇐ die Kiste klappt auf und ist der erste Tiegel",
 "mark": "N"
 },
 {
@@ -1337,7 +1337,7 @@
 "dur": 5.29,
 "text": "It's that cut on your hand closing in days, the way it did when you fell off your bike as a kid.",
 "type": "M",
-"picture": "„that cut\" der Schnitt auf dem Handrücken schließt sich, Tag um Tag; „fell off your bike\" das Kinderrad aus dem Gras, jetzt neu und glänzend: ein Kind kippt um, steht auf, fährt weiter ⇐ die letzte Glühbirne liegt als Glut im Schnitt",
+"picture": "„that cut\" der Schnitt auf dem Handrücken schließt sich, vier Sonnen stehen für die Tage; „fell off your bike\" dahinter fährt ein Kind mit dem Rad über den Hügel ⇐ die letzte Glühbirne liegt als Glut im Schnitt",
 "mark": "N"
 },
 {
@@ -1355,7 +1355,7 @@
 "dur": 5.11,
 "text": "Behind your breastbone sits a small organ you've probably never thought about, the thymus.",
 "type": "E",
-"picture": "Im Brustkorb wie in einem Kirchenschiff aus Rippen; „behind your breastbone\" vorn hängt ein kleines goldenes Doppelblatt, du stehst winzig darunter, „the thymus\" THYMUS auf dem Halteschild ⇐ die Kamera geht durch den offenen Mantel",
+"picture": "Im Brustkorb wie in einem Kirchenschiff aus Rippen, unten der helle Bogen unter dem Brustbein; „behind your breastbone\" oben hängt ein goldenes Doppelblatt, du stehst winzig darunter, „the thymus\" THYMUS auf dem Halteschild ⇐ die Kamera geht durch den offenen Mantel",
 "mark": "N"
 },
 {
@@ -1400,7 +1400,7 @@
 "dur": 6.75,
 "text": "In one small study, with no comparison group, nine men in their fifties and sixties took a mix of drugs for a year.",
 "type": "E",
-"picture": "„no comparison group\" zuerst eine leere Bank mit neun Kreideumrissen · „nine men in their fifties and sixties\" davor auf einer zweiten Bank neun Männer von hinten vor einem Fenster · „a mix of drugs\" drei Fläschchen auf dem Fensterbrett · „for a year\" draußen geht ein Baum durch vier Jahreszeiten ⇐ die steigende Flocke landet am Baum",
+"picture": "„no comparison group\" zuerst eine leere Bank mit neun Umrissen vor dem Fenster · „nine men in their fifties and sixties\" auf der zweiten Bank davor neun Männer von hinten · „a mix of drugs\" drei Fläschchen auf dem Fensterbrett · „for a year\" draußen geht ein Baum durch die vier Jahreszeiten ⇐ durch den Bogen unter dem Brustbein ins Fenster",
 "mark": "N"
 },
 {
@@ -1427,7 +1427,7 @@
 "dur": 2.71,
 "text": "Winter comes, and you stay well.",
 "type": "M",
-"picture": "Wintermorgen, dichter Schneefall überall, nur nicht in deiner Brust: dort brennt klein ein warmes Licht, du gehst aufrecht hinaus",
+"picture": "Die Tür geht auf in den Wintermorgen, du gehst aufrecht in den Schnee hinaus, dein Schal weht lang hinter dir",
 "mark": "B"
 },
 {
@@ -1751,7 +1751,7 @@
 "dur": 1.62,
 "text": "He didn't just say it.",
 "type": "M",
-"picture": "Er sitzt auf der Bettkante und krempelt den Ärmel hoch, der Hund sieht zu ⇐ der Deckel klappt zur Bettdecke",
+"picture": "Er sitzt auf der Bettkante und krempelt den Ärmel hoch, der Hund sieht zu, die Kamera geht schon auf seine Hand (ein Bild mit 6.10) ⇐ der Deckel klappt zur Bettdecke",
 "mark": "N"
 },
 {
@@ -1760,7 +1760,7 @@
 "dur": 1.94,
 "text": "He tested it on himself.",
 "type": "M",
-"picture": "Ein Tropfen von seiner eigenen Fingerspitze",
+"picture": "Groß: ein Tropfen von seiner eigenen Fingerspitze, der Hund schaut hinauf",
 "mark": "B"
 },
 {
@@ -1841,7 +1841,7 @@
 "dur": 7.75,
 "text": "So in the United States, public money now pays seven teams to find out what really adds healthy years, and how to measure it sooner.",
 "type": "E",
-"picture": "Land bei Nacht von oben, UNITED STATES: aus tausenden Häusern rinnt je ein goldener Tropfen, „public money\" sie sammeln sich zu einem Fluss, der sich „seven teams\" in sieben Arme teilt; an jedem Arm ein Zelt mit Lampe und ein Beet, in dem etwas ausprobiert wird: laufen, essen, schlafen, Mittel; „how to measure it sooner\" an jedem steckt ein Maßstab. Klein: ARPA-H 2026 ⇐ das gelbe Licht des Stummels zerfällt in die Fenster der Häuser",
+"picture": "Land bei Nacht, UNITED STATES über tausend Häusern: „public money\" aus ihnen rinnt Gold zu einem Fluss, der sich „seven teams\" in sieben Arme teilt; an jedem Arm ein Zelt mit Lampe, davor wird etwas ausprobiert: laufen, essen, schlafen, Mittel, heben; „how to measure it sooner\" an jedem steckt ein Maßstab. Klein: ARPA-H 2026 ⇐ durch die Flamme der Kerze",
 "mark": "N"
 },
 {
@@ -1922,7 +1922,7 @@
 "dur": 6.89,
 "text": "Whether you'll always know the face in that mirror may depend partly on a number you can't feel, your blood pressure.",
 "type": "E",
-"picture": "HARTER SCHNITT (Pause 5): in derselben Schale liegt jetzt dein Handspiegel, oval, Goldrand; „know the face\" das Spiegelbild beschlägt langsam, nur der gelbe Kragen bleibt · „your blood pressure\" hinter dir im riesigen Schatten drückt ein bernsteinfarbener Fluss im Takt gegen seine Ufer",
+"picture": "HARTER SCHNITT (Pause 5): in den Händen liegt jetzt dein Handspiegel, oval, Goldrand; „know the face\" das Spiegelbild beschlägt langsam, nur der gelbe Kragen bleibt · „your blood pressure\" hinter dir im riesigen Schatten steigt ein bernsteinfarbener Fluss auf und verzweigt sich im Kopf",
 "mark": "N"
 },
 {
@@ -1931,7 +1931,7 @@
 "dur": 3.94,
 "text": "In China, hundreds of villages joined a trial to bring it down.",
 "type": "M",
-"picture": "Reisterrassen im Morgendunst bis zum Horizont, dazwischen „hundreds of villages\" lauter kleine Dörfer mit je einem Licht, RURAL CHINA · 326 VILLAGES ⇐ die Uferlinien des Flusses werden zu Terrassen",
+"picture": "Reisterrassen im Morgendunst bis zum Horizont, dazwischen „hundreds of villages\" lauter kleine Dörfer mit je einem Licht, 326 VILLAGES · RURAL CHINA in heller Schrift ⇐ der Fluss wird zu den Terrassen",
 "mark": "N"
 },
 {
@@ -1949,7 +1949,7 @@
 "dur": 5.77,
 "text": "Seven years on, their patients had about fifteen percent less dementia than those in the other villages.",
 "type": "E",
-"picture": "„Seven years on\" zwei gleich große Hänge bei Nacht, auf jedem gleich viele Lampions; auf dem einen erlöschen mehr als auf dem anderen, „about fifteen percent less dementia\" groß dazwischen. Klein: ESC CONGRESS 2026 ⇐ die Dörfer teilen sich in zwei Hänge",
+"picture": "„Seven years on\" zwei gleich große Hänge bei Nacht, auf jedem gleich viele Lampions; auf dem einen erlöschen mehr als auf dem anderen, unten zählen Punkte mit (TREATMENT ADJUSTED, OTHER VILLAGES), „about 15% less dementia\" groß dazwischen. Klein: ESC CONGRESS 2026 ⇐ die Dörfer teilen sich in zwei Hänge",
 "mark": "N"
 },
 {
@@ -1967,7 +1967,7 @@
 "dur": 2.49,
 "text": "Any health system could copy that.",
 "type": "M",
-"picture": "Die Kamera steigt durchs Dach: derselbe Tisch unter derselben Lampe, im nächsten Haus wieder, in der nächsten Stadt wieder",
+"picture": "Die Kamera fährt durchs Fenster zurück: derselbe Tisch unter derselben Lampe, im nächsten Haus wieder, Reihe um Reihe, bis das Bild voll ist",
 "mark": "B"
 },
 {
@@ -1994,7 +1994,7 @@
 "dur": 4.32,
 "text": "So scientists ran dozens of studies through the big aging clocks.",
 "type": "E",
-"picture": "Eine Straße aus Papier, dutzende Studien hintereinander, 51 STUDIES, sie läuft durch ein Tor aus haushohen Kerzenuhren, 16 CLOCKS. Klein: NATURE MEDICINE 2026 ⇐ die Kapseln rollen auf ein Blatt",
+"picture": "Eine Straße aus Papier, dutzende Studien hintereinander, 51 STUDIES, links und rechts haushohe Kerzenuhren, 16 CLOCKS, Schrift hell. Klein: NATURE MEDICINE 2026 ⇐ die Kapseln rollen auf ein Blatt",
 "mark": "N"
 },
 {
@@ -2057,7 +2057,7 @@
 "dur": 2.22,
 "text": "Most of us would bring them a blanket.",
 "type": "M",
-"picture": "Eine Decke senkt sich riesig und weich wie eine Welle über das Bild, alles wird still und dunkel",
+"picture": "Eine Flickendecke mit Fransen senkt sich riesig und weich über das Bild",
 "mark": "B"
 },
 {
@@ -2084,7 +2084,7 @@
 "dur": 3.63,
 "text": "It was a tiny study, ten people and no comparison group.",
 "type": "E",
-"picture": "Weit zurück: „ten people\" zehn kleine Figuren in einem riesigen Saal, die Stühle gegenüber sind leer",
+"picture": "Weit zurück: „ten people\" zehn kleine Figuren an der Fensterseite eines langen Saals, 10 PEOPLE, die Stühle gegenüber sind leer, 0 TO COMPARE",
 "mark": "B"
 },
 {
@@ -2093,7 +2093,7 @@
 "dur": 3.25,
 "text": "But at ninety, the muscle still answered.",
 "type": "E",
-"picture": "Ganz nah im Muskel: das Seil liegt schlaff und grau, dann ruft jemand am anderen Ende, und Strang um Strang antwortet mit Gold ⇐ der Seilzug des Geräts ist das Seil",
+"picture": "Ganz nah im Muskel: fünf Stränge liegen schlaff und grau, dann läuft ein Licht hindurch, und Strang um Strang wird Gold, bis zur hellen Sehne ⇐ der Seilzug des Geräts ist das Seil",
 "mark": "N*"
 },
 {
@@ -2111,7 +2111,7 @@
 "dur": 5.7,
 "text": "In a larger study, fairly healthy people around retirement age lifted heavy for a single year.",
 "type": "E",
-"picture": "Eine Turnhalle im Morgenlicht, viele Menschen mit silbernem Haar in drei Gruppen, AROUND RETIREMENT AGE; „lifted heavy\" die vordere Gruppe hebt gemeinsam, vor dem Fenster geht „a single year\" ein Baum einmal durch das Jahr ⇐ das Seil wird zur Stange in vielen Händen",
+"picture": "Eine Turnhalle im Morgenlicht, viele Menschen mit silbernem Haar in drei Gruppen, AROUND RETIREMENT AGE; „lifted heavy\" vorn heben fünf verschiedene Personen gemeinsam eine Stange, vor dem Fenster geht „a single year\" ein Baum einmal durch das Jahr ⇐ das Seil wird zur Stange in vielen Händen",
 "mark": "N"
 },
 {
@@ -2120,7 +2120,7 @@
 "dur": 5.28,
 "text": "Four years after they started, on one key test, the strength in their legs was still there.",
 "type": "E",
-"picture": "„Four years\" der Baum draußen ist vier Ringe dicker; „the strength in their legs\" die goldene Linie auf Kniehöhe der ersten Gruppe steht noch genau dort, wo sie war. Klein: LISA STUDY · BMJ OPEN SEM 2024",
+"picture": "„Four years\" 4 YEARS LATER, der Baum draußen läuft durch die Jahre; „the strength in their legs\" die Kamera geht an die Knie, die goldene Linie der ersten Gruppe steht noch dort, wo sie war. Klein: LISA STUDY · BMJ OPEN SEM 2024",
 "mark": "B"
 },
 {
@@ -2129,7 +2129,7 @@
 "dur": 2.51,
 "text": "In the other groups, it had slipped.",
 "type": "E",
-"picture": "Bei den zwei anderen Gruppen ist dieselbe Linie ein Stück gesunken",
+"picture": "Die Kamera geht nach rechts zu den anderen Gruppen: dort sinkt die Linie, gestrichelt bleibt, wo sie war",
 "mark": "B"
 },
 {
@@ -2174,7 +2174,7 @@
 "dur": 2.62,
 "text": "The cut and the cold may have to wait for one.",
 "type": "M",
-"picture": "Der Spiegelrahmen von nah: zwei Zettel, Hand und Brust, hängen noch, ihre Zeichnungen warten im Halbdunkel ⇐ das dunkle Laborfenster wird zum Spiegel",
+"picture": "Der Spiegelrahmen von nah, du im Halbdunkel: Hand und Brust auf den Zetteln werden matt, der Koffer-Zettel leuchtet ⇐ das dunkle Laborfenster wird zum Spiegel",
 "mark": "N"
 },
 {
@@ -2192,7 +2192,7 @@
 "dur": 5.37,
 "text": "And every bit of muscle you keep is muscle no future drug has to rebuild.",
 "type": "E",
-"picture": "Zwei Seile: „muscle you keep\" das eine ist dick und ganz; „has to rebuild\" am anderen setzt der Reif mühsam Faser um Faser ein ⇐ der gezeichnete Koffergriff auf dem Zettel wird zum Seil",
+"picture": "Zwei Beine: „muscle you keep\" im linken ist das Seil dick und ganz; „has to rebuild\" im rechten ist es dünn und grau, der Reif setzt mühsam Faser um Faser ein, gestrichelt der alte Umriss ⇐ der gezeichnete Koffergriff auf dem Zettel wird zum Seil",
 "mark": "N"
 },
 {
@@ -2237,7 +2237,7 @@
 "dur": 2.9,
 "text": "Then lift, before a suitcase reminds you.",
 "type": "M",
-"picture": "Der Koffer steht nachts im Flur und tippt dir mit einer Ecke ans Bein, du siehst zu ihm hinunter ⇐ die Mappe wird zum Koffer",
+"picture": "Der Koffer steht nachts im Flur neben dir und tippt dir auf „lift\" mit einer Ecke ans Bein, du siehst zu ihm hinunter ⇐ die Mappe wird zum Koffer",
 "mark": "N"
 },
 {
@@ -2246,7 +2246,7 @@
 "dur": 4.79,
 "text": "Twice a week, stand up from a chair again and again without using your hands.",
 "type": "E",
-"picture": "Von der Seite: du auf einem Stuhl, die Arme vor der Brust gekreuzt, du stehst auf, setzt dich, stehst auf, dein Schatten an der Wand macht mit; „Twice a week\" zwei Kreidestriche an der Wand · „without using your hands\" ⇐ der Koffer wird zur Sitzfläche",
+"picture": "Von der Seite: du auf einem Stuhl, die Arme vor der Brust gekreuzt, du stehst auf, setzt dich, stehst auf, dein Schatten an der Wand macht mit; „Twice a week\" zwei Striche auf der Tafel an der Wand · „without using your hands\" ⇐ der Koffer wird zur Sitzfläche",
 "mark": "N"
 },
 {
@@ -2300,7 +2300,7 @@
 "dur": 2.22,
 "text": "They're crude, but they're honest.",
 "type": "M",
-"picture": "Der Koffer steht, daneben ein krummer Kreidestrich auf dem Asphalt: so weit, ehrlich",
+"picture": "Dein Notizbuch: blood pressure 118 / 76, darunter suitcase, du trägst den Koffer an 20 m und 40 m vorbei bis zum roten Strich bei 58 m: so weit, ehrlich",
 "mark": "B"
 },
 {
@@ -2372,7 +2372,7 @@
 "dur": 2.27,
 "text": "Only this time, you've been lifting.",
 "type": "M",
-"picture": "„lifting\" du schiebst die Ärmel hoch, auf dem dritten Zettel steigt der gezeichnete Koffer eine Stufe",
+"picture": "„lifting\" du schiebst im Spiegel die Ärmel hoch, auf dem dritten Zettel wird der gezeichnete Koffer golden und steigt eine Stufe",
 "mark": "B"
 },
 {
@@ -2399,7 +2399,7 @@
 "dur": 4.2,
 "text": "And for the first time, a machine is learning where that page is.",
 "type": "E",
-"picture": "„a machine is learning\" der Reif schwebt über dem offenen Buch · „where that page is\" die Seiten werden langsamer und halten an einer Stelle an, eine Seite glüht",
+"picture": "„a machine is learning\" der Reif schwebt über dem offenen Buch und wandert zur anderen Seite · „where that page is\" die Seiten halten an, eine Seite glüht",
 "mark": "B*"
 },
 {
@@ -2408,7 +2408,7 @@
 "dur": 2.36,
 "text": "Your body never forgot how to be young.",
 "type": "W",
-"picture": "LEITBILD 4: die riesige Gestalt sitzt gebeugt in der Nacht, die Taste in ihrer Brust ist dunkel, du lehnst an ihrem Knie, das goldene Leseband hängt ihr lose aus der Brust ⇐ der Buchrücken wird zum gebeugten Rücken",
+"picture": "LEITBILD 4: die riesige Gestalt sitzt gebeugt in der Nacht, die Taste in ihrer Brust ist dunkel, du lehnst an ihrem Knie, das goldene Leseband hängt ihr aus der Brust; der Reif tastet sie ab ⇐ aus der Buchseite heraus",
 "mark": "N"
 },
 {
@@ -2471,7 +2471,7 @@
 "dur": 2.58,
 "text": "The waitlist is in the pinned comment.",
 "type": "M",
-"picture": "Der Kanalzettel hängt am Nachthimmel, die Nadel ist ein Stern: WAITLIST · PINNED COMMENT",
+"picture": "Der Kanalzettel hängt am Nachthimmel neben der riesigen Gestalt, die dich in der Hand hält: WAITLIST · PINNED COMMENT",
 "mark": "B"
 },
 {
@@ -2489,7 +2489,7 @@
 "dur": 1.91,
 "text": "Someone is waiting behind you.",
 "type": "S",
-"picture": "Hinter dir bleibt jemand mit einer Aktentasche stehen und wartet höflich",
+"picture": "Hinter dir kommt jemand mit einer Aktentasche dazu und wartet höflich",
 "mark": "B"
 },
 {
@@ -2507,7 +2507,7 @@
 "dur": 2.16,
 "text": "The suitcase goes up.",
 "type": "W",
-"picture": "LEITBILD 5: ein Schwung, der Koffer geht hoch, Stufe um Stufe; hinter der Treppe richtet sich im selben Takt dein riesiger blauer Schatten auf, in der Brust leuchtet golden die Taste. Danach 15 s ruhiges Endbild: du stehst oben im Licht, der Himmel links bleibt frei für zwei Elemente (x 90 bis 700, y 130 bis 480 und 520 bis 860)",
+"picture": "LEITBILD 5: du nimmst den Koffer am Griff, er geht hoch, Stufe um Stufe; hinter der Treppe richtet sich im selben Takt dein riesiger blauer Schatten auf, in der Brust leuchtet golden die Taste. Danach 15 s ruhiges Endbild: du stehst oben im Torbogen, der Himmel links bleibt frei für zwei Elemente (x 90 bis 700, y 137 bis 480 und 520 bis 860)",
 "mark": "B*"
 }
 ]
