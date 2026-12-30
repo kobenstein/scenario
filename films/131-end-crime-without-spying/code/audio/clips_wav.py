@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Film 131 · Clipton für build_vo.py / mix_film.py schneiden (Vorlage: Film 130). <clips_dir>/<id>.mp4 (clips_cfg.json 'file') -> <out_dir>/<id>.wav (48 kHz stereo)
-+ <out_dir>/<id>.json {file, file_in_s, file_out_s}; das Bild nimmt denselben Ausschnitt. C6 / C1 / C7 / C4 / C2 liegen nie im Repo (Adressen: good-takeoff-intern, uebergabe/131).
++ <out_dir>/<id>.json {file, file_in_s, file_out_s}; das Bild nimmt denselben Ausschnitt. Die Clip-Dateien liegen nie im öffentlichen Repo (Adressen: good-takeoff-intern, uebergabe/131).
 in/out aus clips_cfg.json; null = automatisch (erstes lautes 10-ms-Stück über -40 dBFS minus 0,15 s bis letztes plus 0,25 s). 'len' = feste Länge ab 'in'.
 'mute' [[von, bis], …] in Sekunden der DATEI: ersetzt den Ton dort durch den Raumton des Clips (room_tone()). Fehlt eine Datei, bleibt der Platz ein stiller Platzhalter.
 Aufruf: clips_wav.py <out_dir> [clips_dir]"""

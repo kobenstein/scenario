@@ -9,8 +9,9 @@ import json, re, subprocess, sys
 import numpy as np
 from pocketsphinx import Decoder, Config, get_model_path
 A, DL = sys.argv[1].rstrip('/'), sys.argv[2].rstrip('/'); only = set(sys.argv[3:])
-EXTRA = {'waitlist': 'W EY T L IH S T', 'superintelligence': 'S UW P ER IH N T EH L AH JH AH N S', 'worthy': 'W ER DH IY', 'wynn': 'W IH N',
-         'streetlights': 'S T R IY T L AY T S'}   # not in cmudict
+EXTRA = {'waitlist': 'W EY T L IH S T', 'superintelligence': 'S UW P ER IH N T EH L AH JH AH N S', 'worthy': 'W ER DH IY',
+         'streetlights': 'S T R IY T L AY T S', 'intelligences': 'IH N T EH L AH JH AH N S AH Z', "gemini's": 'JH EH M AH N AY Z',
+         'chatgpt': 'CH AE T JH IY P IY T IY', "claude's": 'K L AO D Z', 'kias': 'K IY AH Z', 'helpline': 'HH EH L P L AY N'}   # not in cmudict
 REPLACE = {'helena': 'HH AH L IY N AH'}   # Saint Helena is spoken he-LEE-na; cmudict only has HEL-e-na (dict spelling kept as a second reading)
 SUBST = {}
 norm = lambda w: re.sub(r"[^a-z0-9']", '', w.lower().replace('’', "'")).strip("'")   # digits kept: 'G7'
