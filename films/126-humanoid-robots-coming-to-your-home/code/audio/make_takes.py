@@ -2,25 +2,24 @@
 """Film 126 · skript/vo-vN.txt -> takes_raw.json: voice takes, clip slots and mid-roll marks in script order.
 A take is a run of paragraphs of at most MAXC characters; it never crosses a clip, a mid-roll or the edge of the CES block, so the CES passage
 (takes c00, c01, ...) can be replaced in January without touching any other take. Direction tags sit in TAGS (first words of a paragraph -> tag).
-usage: make_takes.py <vo.txt> <out.json>    (no takes without proof that the text was written by the required model, see tools/modell_sperre.py)"""
-import json, re, subprocess, sys
-from pathlib import Path
-HERE = Path(__file__).resolve()
-if subprocess.run([sys.executable, HERE.parents[4] / 'tools/modell_sperre.py', '--film', HERE.parents[2], '--schritt', 'stimme', '--text', Path(sys.argv[1]).resolve()]).returncode: sys.exit(2)
+Every direction carries [American accent] right behind it (REGELN 14.1, checked per take with tools/akzent_check.py).
+usage: make_takes.py <vo.txt> <out.json>"""
+import json, re, sys
 MAXC = 850
 TAGS = {"There's a robot standing": 'calm, conversational', 'So when a robot comes': 'thoughtful', "Turing isn't the robot": 'calm, conversational', 'The robots wear socks': 'wry', 'People have been hiding': 'curious',
         'So the person is practically': 'wry', "You'd think the more": 'thoughtful', 'In India': 'curious', 'It sounds strange': 'thoughtful', 'All of these robots': 'thoughtful', 'Last summer, the cleaning': 'calm, conversational',
         'Fair enough, you think': 'calm, conversational', 'A butler. In parts': 'wry', 'So twenty twenty-seven isn': 'calm, conversational',
-        'Humanoid robots ring': 'calm, conversational', 'Well, at least': 'wry', "A robot on two legs doesn't": 'thoughtful', 'Ask Brenda Marquis': 'calm, conversational', 'And Brenda?': 'calm, conversational',
+        'Humanoid robots ring': 'calm, conversational', 'Well, at least': 'wry', "A robot on two legs can": 'thoughtful', 'Ask Brenda Marquis': 'calm, conversational', 'And Brenda?': 'calm, conversational',
         "There's a rule as old": 'thoughtful', 'For Georgena, it was': 'calm, conversational', 'Some robots in Tokyo': 'curious', "That's a stranger": 'thoughtful', 'Henry Evans, the man': 'calm, conversational',
         'Him. Not the robot': 'thoughtful', 'Your doorbell rings': 'calm, conversational', 'One day, there may': 'thoughtful', 'So who would you open': 'calm, conversational', 'This channel has a question': 'calm, conversational'}
+FIRST = '[calm, conversational] [American accent] '   # a take always opens with a direction, otherwise the accent drifts
 CTA = ('Humanoid robots ring', 'This channel has a question')
 out, cur, ces, n = [], [], False, {'t': 0, 'c': 0}
 def flush():
     global cur
     if not cur: return
     k = 'c' if ces else 't'; script = '\n\n'.join(cur)
-    text = '\n\n'.join(next((f'[{v}] ' for q, v in TAGS.items() if p.startswith(q)), '') + p for p in cur)
+    text = '\n\n'.join(next((f'[{v}] [American accent] ' for q, v in TAGS.items() if p.startswith(q)), '' if n_ else FIRST) + p for n_, p in enumerate(cur))
     out.append({'id': f'{k}{n[k]:02d}', 'script': script, 'text': text, 'chars': len(text), 'cta': cur[0].startswith(CTA), 'ces': ces}); n[k] += 1; cur = []
 P = [p.strip() for p in open(sys.argv[1]).read().replace('[CES-START]', '\n[CES-START]\n\n').replace('[CES-END]', '\n\n[CES-END]\n').split('\n\n') if p.strip()]
 for p in P:

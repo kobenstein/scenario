@@ -5,7 +5,7 @@ import { doorOn } from './robot_door.mjs';
 import { handPoints } from './robot_hand.mjs';
 import { chestField, dots, HELMET, partsOf, TORSO } from './robot_parts.mjs';
 import { SHOULDER, skeleton, WAIST } from './robot_rig.mjs';
-import { edge, LEFT, RIGHT, side, tones } from './robot_skin.mjs';
+import { edge, floorShade, LEFT, RIGHT, side } from './robot_skin.mjs';
 import { mix3, outlineOf, rowAt, skinOf, stack } from './robot_solid.mjs';
 
 /**
@@ -19,15 +19,16 @@ import { mix3, outlineOf, rowAt, skinOf, stack } from './robot_solid.mjs';
  * Face: eyes 0..1 = two warm points, only when a person is inside · think 0..1 = three cyan dots · both 0 = dark
  * Chest: chest = options of chestDoor(), or fn(ctx) that draws on the flat field in the middle of his chest, origin there, in his units
  * Light: l, r = light from the left and right, shade 0..1: .55 = day, 1 = his front lies in the shadow, light against us · light = its colour · shell = another SHELL
- * mode = 'solid' · 'flat' with tint · 'plan' (blueprint) with power 0..1 = his joints light up from the feet to the head, heart 0..1 = a warm light in the chest, paper = colour behind the lines
+ * mode = 'solid' · 'flat' with tint · 'blueprint' (or 'plan') with power 0..1 = his joints light up from the feet to the head, heart 0..1 = a warm light in the chest, paper = colour behind the lines
  *   'glass' with level 0..1 = how high the cyan stands in him, inside(ctx) = drawn in him, in his units
- * only = ['head', 'torso', 'legs', 'left', 'right'] draws just these · ground 0..1 = the dark under his feet
+ * only = ['head', 'torso', 'legs', 'left', 'right'] draws just these
+ * ground 0..1 = the short dark at his soles. It falls away from the light: to the side by l and r, towards us from shade .5 on. cast = [x, z] turns it by hand, in units.
  * Lens: eye = height of our eyes in his units (430 = in front of his belly, 1500 = we look down at him), far = our distance (smaller = more perspective) · t moves him a little
  */
 export function giant(ctx, x, y, h, options = {}) {
   scaled(ctx, x, y, h / 1000, (c) => {
     const pose = skeleton(options);
-    if (options.ground) contact(c, pose, options.ground);
+    if (options.ground) contact(c, pose, options.ground, options);
     const { chest } = options;
     const onChest = typeof chest === 'object' && chest ? (q, { at, tone }) => doorOn(q, (u, v, out = 0) => at(DOOR * u, DOOR * v, DOOR * out), { tone, ...chest }) : chest && ((q, { matrix }) => {
       q.save();
@@ -36,7 +37,7 @@ export function giant(ctx, x, y, h, options = {}) {
       q.restore();
     });
     const parts = partsOf(pose, { ...options, chest: onChest });
-    ({ solid, flat, plan, glass })[options.mode ?? 'solid'](c, parts, pose, options);
+    ({ solid, flat, plan, blueprint: plan, glass })[options.mode ?? 'solid'](c, parts, pose, options);
   });
 }
 const DOOR = 0.92; // his chest door is 92 units wide
@@ -144,21 +145,16 @@ function glass(c, parts, pose, { level = 0, inside = null, l = 1, r = 0.4, light
   c.restore();
 }
 
-/** The dark under whatever carries him: his feet, his toes, his knees */
-function contact(c, { see, legs }, alpha) {
-  const dark = (from, to, share) => {
-    if (share <= 0) return;
-    const [a, b] = [see([from[0], 0, from[2]]), see([to[0], 0, to[2]])];
-    const wide = Math.max(74, Math.abs(b[0] - a[0]) / 2 + 34);
-    const [x, y] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-    halo(c, x, y - 2, wide * 1.35, '#070a22', 0.95 * alpha * share, { flat: 0.2, op: 'source-over', grain: 0.8 });
-    halo(c, x, y - 4, wide, '#070a22', alpha * share, { flat: 0.12, op: 'source-over', grain: 0 });
-  };
-  for (const { foot, knee } of legs) {
-    const [heel, toes] = [foot.at(0, 0, -78), foot.at(0, 0, 128)];
-    dark(mix3(heel, toes, lin(-10, -90, heel[1]) * 0.8), toes, lin(-90, -10, toes[1]));
-    dark(knee, knee, lin(-130, -70, knee[1]));
-  }
+/** The short shadow at whatever carries him: his soles, his toes, his knees. It falls away from the light, like the long one of castShadow. */
+function contact(c, { see, legs }, alpha, options) {
+  const spots = legs.flatMap(({ foot, knee }) => {
+    const [heel, toes] = [foot.at(0, 0, -44), foot.at(0, 0, 100)];
+    return [
+      { from: mix3(heel, toes, lin(-10, -90, heel[1]) * 0.8), to: toes, radius: 50, share: lin(-90, -10, toes[1]) },
+      { from: knee, to: knee, radius: 48, share: lin(-130, -70, knee[1]) },
+    ];
+  });
+  floorShade(c, see, spots, alpha, options);
 }
 
 const jointsOf = ({ see, torso, pelvis, legs, arms }, power = 0) => {

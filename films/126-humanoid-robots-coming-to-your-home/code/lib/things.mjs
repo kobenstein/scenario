@@ -1,4 +1,4 @@
-// The things of this film that come back: toilet brush, ringed sock, goggles and gloves of the pilot, amber pill bottle, bucket, clipboard. What only hands hold lies in hands_props.mjs.
+// The things of this film that come back: toilet brush, ringed sock, goggles of the pilot (his gloves: worn() in hands_together.mjs), amber pill bottle, bucket, clipboard. What only hands hold lies in hands_props.mjs.
 //
 //   brush(ctx, 960, 540, 700, { roll: -40, loose: 1, l: .2, r: 1 })                     // alone: middle, length in px
 //   hand(ctx, 960, 540, 600, { pose: POSE.grip, holds: brush.held({ loose: 1 }) })      // in a hand, in its true size
