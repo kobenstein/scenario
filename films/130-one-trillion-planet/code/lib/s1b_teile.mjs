@@ -1,10 +1,10 @@
 // Bauteile von Station B (1.39 bis 1.80): die Wanne, der Plan und das Kraftwerk. Alles reine Funktionen von t.
 import {
-  art, blob, clamp, form, H, halo, layer, lin, LOOK, memo, mix, mixHex, orb, osc, P, personF, personS, personT, plate, q4, rgba, s2, scaled, sh, soft, spline, stage, type, W, widthOf,
+  art, blob, clamp, dress, form, H, halo, handShape, layer, limb, lin, LOOK, memo, mix, mixHex, orb, osc, P, personF, personS, personT, plate, q4, rgba, s2, scaled, sh, soft, spline, stage, type, W, widthOf,
 } from '../../../../bausatz/index.mjs';
 import { hand, POSE } from '../../../../bausatz/hands.mjs';
-import { hahn, maschine, topf, tropfen, zehnHaehne } from './zeichen.mjs';
-import { feld, flaeche, imBild, kasten, kreis, oval, rund, strich, stufe, werkshof, wuerfel } from './s4b_teile.mjs';
+import { hahn, ki, topf, tropfen, zehnHaehne } from './zeichen.mjs';
+import { feld, flaeche, imBild, kasten, kiSchatten, kreis, oval, rund, strich, stufe, werkshof, wuerfel } from './s4b_teile.mjs';
 import { autoSeite, daemmer, drehwisch, gleit } from './s5b_teile.mjs';
 import { fueller, handruecken, plan, plankarte, planOrt, ZEICHEN, zeichenOrt } from './plan.mjs';
 import { emaille, fliesenrand, imWannenbild, loewenfuss, ORT, SCHNITT, schnittpunkt, wanne, wannenbild, wannenschnitt, WASSER } from './wanne.mjs';
@@ -16,8 +16,13 @@ export const sanft = (t, a, b, e = s2) => e(lin(a, b, t));
 /** Kamera auf die Stelle (wx, wy) des Bilds, Vergrößerung z */
 export const auf = (wx, wy, z = 1) => ({ x: wx - W / 2, y: wy - H / 2, z });
 /** Nachthimmel als große Platte: Licht bei [x, y], weit = Reichweite, stops von dunkel nach hell */
-export const nachtplatte = (key, [lx, ly, weit], stops = NACHT, extra = null) => memo(`B platte ${key}`, () => plate(2500, 1500, (x, y) => clamp(0.1 + 0.8 * Math.exp(-((Math.hypot((x - 290 - lx) / weit, (y - 210 - ly) / (weit * 0.72)) * 1.05) ** 2)) + (extra ? extra(x - 290, y - 210) : 0)), stops, { grain: 0.26, seed: 300 + key.length }));
+export const nachtplatte = (key, [lx, ly, weit], stops = NACHT, extra = null) => memo(`B platte ${key}`, () => plate(2500, 1500, (x, y) => clamp(0.1 + 0.8 * Math.exp(-((Math.hypot((x - 290 - lx) / weit, (y - 210 - ly) / (weit * 0.72)) * 1.05) ** 2)) + (extra ? extra(x - 290, y - 210) : 0)), stops, { grain: stops === ABEND || stops === LAMPE || stops === FRUEH ? 0.17 : 0.24, seed: 300 + key.length }));
 export const NACHT = [[0, '#0b113e'], [0.25, '#17215c'], [0.55, '#304294'], [0.8, '#6072bc'], [1, '#a2aedf']];
+/** Farbwelten mit einem zweiten, warmen Licht: Blau bleibt die Nacht, Amber kommt vom Dorf, vom Abend oder von einer Lampe */
+export const ABEND = [[0, '#0e1346'], [0.25, '#272a6c'], [0.5, '#5c4a86'], [0.74, '#b0728a'], [0.88, '#e8a070'], [1, '#ffd596']];
+export const LAMPE = [[0, '#11163f'], [0.28, '#2b2d66'], [0.55, '#6b5680'], [0.8, '#c08f7e'], [1, '#ffe2b0']];
+export const FRUEH = [[0, '#141b56'], [0.25, '#343a84'], [0.5, '#7a6aa8'], [0.75, '#cf9fb0'], [1, '#ffe3bc']];
+const abendlicht = (hoehe, weit = 260) => (x, y) => 0.62 * Math.exp(-(((y - hoehe) / weit) ** 2)); // ein warmer Streifen über dem Horizont
 const platteDrauf = (c, p) => c.drawImage(p, -290, -210);
 /** Dunst als weiche Schwade, 1200 × 500 */
 const schwade = (key, seed, [f, hell], unschaerfe = 20) => soft(`B schwade ${key}`, 1200, 500, (c) => {
@@ -52,10 +57,50 @@ export function dampf(c, t, x, y, { breit = 60, hoch = 380, wind = 90, ton = 'we
 }
 const lampen = (c, x, y, w, h, an = 1, ton = P.g1) => { if (an > 0.02) { form(c, kasten(x, y, w, h), rgba(ton, an)); halo(c, x + w / 2, y + h / 2, Math.max(w, h) * 2.2, P.amber, 0.4 * an); } };
 
+// ════ die drei KIs mit eigenen Armen ════
+const KILOOK = { // Mantel und Handschuhe wie in bausatz/ai-figures.mjs
+  claude: dress(['#c4623f', '#ffd9b0', '#6e2f2c'], ['#f0dcc0', '#fff8e6', '#b08a78'], {}),
+  astra: dress(['#d9deea', '#ffffff', '#7f88b4'], ['#2a2f4c', '#aebbe8', '#12152c'], {}),
+  gemini: dress(['#3f74e0', '#cfe2ff', '#1d2f86'], ['#dbe6ff', '#ffffff', '#8a9ad8'], {}),
+};
+/** Haltungen eines Arms: [Ellbogen, Hand, Drehung der Hand] der rechten Seite in Einheiten des Körpers, links gespiegelt */
+export const ARM = {
+  haengt: [[138, -606], [134, -452], Math.PI / 2],
+  haelt: [[176, -600], [150, -520], 2.7],
+  zeigt: [[214, -716], [386, -716], 0],
+  tief: [[206, -640], [330, -520], 0.75],
+  hoch: [[232, -800], [330, -960], -1.1],
+  weit: [[232, -730], [392, -790], -0.35],
+  stirn: [[262, -800], [170, -960], -2.6],
+};
+export const armMix = (a, b, u) => [[mix(a[0][0], b[0][0], u), mix(a[0][1], b[0][1], u)], [mix(a[1][0], b[1][0], u), mix(a[1][1], b[1][1], u)], mix(a[2], b[2], u)];
+/** Wo die Hand eines Arms auf dem Bild liegt, seite −1 links, 1 rechts */
+export const handOrtKi = (x, y, h, arm, seite) => [x + seite * arm[1][0] * h / 1320, y + arm[1][1] * h / 1320];
+/** Wie ki(), aber mit zwei eigenen Armen: links, rechts = ARM.… oder armMix(…) */
+export function kiArme(ctx, wer, x, y, h, { links = ARM.haengt, rechts = ARM.haengt, t = 0, l = 1, r = 0.6, ...rest } = {}) {
+  ki(ctx, wer, x, y, h, { t, l, r, ...rest, arms: 'none' });
+  kiArm(ctx, wer, x, y, h, -1, links, { t, hell: l });
+  kiArm(ctx, wer, x, y, h, 1, rechts, { t, hell: r });
+}
+/** Ein Arm allein, damit etwas zwischen Körper und Hand liegen kann */
+export function kiArm(ctx, wer, x, y, h, seite, arm, { t = 0, hell = 1 } = {}) {
+  const look = KILOOK[wer];
+  const [mantel, licht, tief] = look.coat;
+  scaled(ctx, x, y, h / 1320, (c) => {
+    c.translate(0, -1.6 * Math.sin(t * 1.85));
+    const [el, ha, w] = arm;
+    const p = [[98, -752], el, ha].map(([px, py]) => [seite * px, py]);
+    const [dx, dy] = [p[2][0] - p[1][0], p[2][1] - p[1][1]];
+    const n = Math.hypot(dx, dy) || 1;
+    handShape(c, look, p[2][0] + (dx / n) * 20, p[2][1] + (dy / n) * 20, seite > 0 ? w : Math.PI - w, seite);
+    form(c, limb(p, [46, 43, 30]), mantel, sh(0, p[1][1] + 70, 0, p[1][1] - 30, tief, 0.7), sh(p[1][0], p[1][1] - 90, p[1][0], p[1][1] - 8, licht, 0.35 + 0.5 * hell), sh(seite * 60, -640, seite * 130, -660, tief, 0.5));
+  });
+}
+
 // ════ 1.39 · der dunkle See, über dem die Scheibe CLAUDE steht ════
-/** Naht A → B (docs/MOTION.md): Wasserkante y 700, Farbe #10204f, Nacht P.ink, Spiegelbild der Scheibe bei x 960, y 800 */
-export const SEE = { kante: 700, scheibe: [960, 600, 88], spiegel: 800 };
-export function see(ctx, t, cam = {}, { an = 1, name = 1 } = {}) {
+/** Naht A → B (docs/MOTION.md): Wasserkante y 700, Farbe #10204f, Nacht P.ink, CLAUDE steht bei x 960 auf der Kante, sein Spiegelbild darunter */
+export const SEE = { kante: 700, ki: [960, 706, 330], spiegel: 800 };
+export function see(ctx, t, cam = {}, { an = 1, name = 1, redet = 0, zeigt = 0 } = {}) {
   layer(ctx, cam, 0.5, (c) => {
     c.drawImage(memo('B see nacht', () => plate(2500, 1500, (x, y) => clamp(0.04 + 0.7 * Math.exp(-((Math.hypot((x - 1250) / 900, (y - 850) / 520) * 1.2) ** 2))), [[0, P.ink], [0.3, '#101c54'], [0.65, '#2a4a94'], [1, '#5f92cc']], { grain: 0.26, seed: 310 })), -290, -210);
     const w = wuerfel('B see sterne', 311, 200);
@@ -63,17 +108,20 @@ export function see(ctx, t, cam = {}, { an = 1, name = 1 } = {}) {
   });
   layer(ctx, cam, 1, (c) => {
     form(c, kasten(-300, SEE.kante, 2520, 900), WASSER.grund, sh(0, SEE.kante, 0, SEE.kante + 130, '#2c4a94', 0.6), sh(0, 1200, 0, 820, WASSER.tief, 0.8));
-    // Spiegelbild: gestapelte Lichtbänke in der Form der Scheibe
-    const [x, , r] = SEE.scheibe;
-    halo(c, x, SEE.spiegel, 420, P.c3, 0.42 * an, { flat: 0.55 });
-    for (let i = 0; i < 17; i++) {
-      const v = (i + 0.5) / 17;
-      const y = SEE.kante + 12 + 2 * r * 1.12 * v;
-      const halb = r * Math.sqrt(Math.max(0, 1 - (2 * v - 1) ** 2));
-      const dx = 9 * v * Math.sin(t * 2.2 + i * 1.1);
-      form(c, oval(x + dx, y, halb * (1.02 + 0.1 * Math.sin(t * 1.7 + i * 2)), 4.6), rgba(i % 3 === 1 ? '#a9f2ff' : '#59c8e6', (0.85 - 0.35 * v) * an));
-      if (Math.abs(v - 0.5) < 0.26) form(c, oval(x + dx, y, halb * 0.44, 4.8), rgba('#123a66', 0.9 * an)); // der Ring, kopfüber
+    // Spiegelbild: dieselbe Figur kopfüber, vom Wasser zerschnitten
+    const [x, fuss, h] = SEE.ki;
+    const haltung = { t, on: an, talk: redet, nod: -0.45, turn: 0.35 * zeigt, tilt: 0.05 * zeigt, l: 0.5, r: 0.5, rechts: armMix(ARM.haengt, ARM.tief, zeigt), glow: 0.7 };
+    halo(c, x, SEE.spiegel + 60, 420, '#e08a5c', 0.34 * an, { flat: 0.55 });
+    c.save();
+    c.beginPath(); c.rect(-300, SEE.kante + 5, 2520, 700); c.clip();
+    c.translate(0, 2 * fuss - 4); c.scale(1, -1);
+    kiArme(c, 'claude', x, fuss, h, { ...haltung, glow: 0.2 });
+    c.restore();
+    for (let i = 0; i < 22; i++) { // das Wasser davor: dunkle Bänke, nach unten dichter
+      const v = i / 21;
+      form(c, oval(x + 16 * Math.sin(t * 1.9 + i * 1.3), SEE.kante + 14 + 16.5 * i, 150 + 60 * v, 2.6 + 4.6 * v), rgba('#132657', 0.72 + 0.2 * v));
     }
+    form(c, kasten(-300, SEE.kante + 5, 2520, 900), rgba('#10204f', 0.3));
     for (let i = 0; i < 26; i++) { // kleine Wellen
       const v = ((i * 0.618) % 1) ** 1.6;
       const y = SEE.kante + 14 + 520 * v;
@@ -81,8 +129,9 @@ export function see(ctx, t, cam = {}, { an = 1, name = 1 } = {}) {
       form(c, oval(px, y, 40 + 120 * v, 1.6 + 3 * v), rgba('#7f9ce0', 0.32));
     }
     strich(c, [[-300, SEE.kante], [2220, SEE.kante]], rgba('#8fb0ea', 0.5), 3);
-    maschine(c, 'claude', x, SEE.scheibe[1] - 6 + osc(t, 3, 0, 1), r, { t, on: an, name: false });
-    if (name > 0) type(c, 'CLAUDE', x, 470, { size: 34, font: 'sans', weight: 600, sp: 6, align: 'center', color: '#c9f4ff', a: name });
+    halo(c, x, fuss - h * 0.62, 300, '#e08a5c', 0.4 * an);
+    kiArme(c, 'claude', x, fuss, h, haltung);
+    if (name > 0) type(c, 'CLAUDE', x, fuss - h - 26, { size: 34, font: 'sans', weight: 700, sp: 6, align: 'center', color: P.cream, a: name });
   });
 }
 
@@ -112,7 +161,7 @@ const maschinchen = (i) => art(`B maschinchen ${i}`, 320, 330, (c) => { // stehe
 }, 1.6);
 /** drueckt 0..1 = wie stark sie Rauch hineindrücken, laeuft 0..1 = das dunkle Wasser strömt */
 export function rohrbild(ctx, t, cam, { drueckt = 1, laeuft = 1 } = {}) {
-  layer(ctx, cam, 0.5, (c) => platteDrauf(c, nachtplatte('rohr', [1500, 120, 1150])));
+  layer(ctx, cam, 0.5, (c) => { platteDrauf(c, nachtplatte('rohr dorf', [1500, 60, 900], [[0, '#0b1140'], [0.3, '#18225e'], [0.6, '#2f3f90'], [1, '#8088c4']])); halo(c, 1100, 470, 1000, '#ff9c4a', 0.8, { flat: 0.36 }); });
   layer(ctx, cam, 1, (c) => {
     const { oben, unten, wand, ab, x } = ROHR;
     const innen = (q) => { q.moveTo(2300, oben + wand); q.lineTo(ab[0] + 70, oben + wand); q.bezierCurveTo(ab[0], oben + wand, ab[0], oben + wand + 30, ab[0], oben + wand + 90); q.lineTo(ab[0], 1300); q.lineTo(ab[1], 1300); q.lineTo(ab[1], unten + 60); q.bezierCurveTo(ab[1], unten, ab[1] + 10, unten, ab[1] + 70, unten); q.lineTo(2300, unten); q.closePath(); };
@@ -162,12 +211,16 @@ export const RAD = { hahn: [700, 716, 580], du: [1010, 380], wasser: 960 };
 /** dreh = Drehung in rad, strahl 0..1, zurueck 0..1 = du trittst zurück, klopft 0..1 = klopfst die Hände ab, stemmt −1..1 = Schwung */
 export function radbild(ctx, t, cam, { dreh = 0, strahl = 1, zurueck = 0, klopft = 0, stemmt = 0, tropf = 0, ruhig = 0, ohneRad = false } = {}) {
   layer(ctx, cam, 0.4, (c) => {
-    platteDrauf(c, nachtplatte('rad', [420, 330, 1000]));
+    platteDrauf(c, nachtplatte('rad dorf', [420, 330, 800], [[0, '#0b1140'], [0.25, '#18225e'], [0.5, '#2f3f90'], [0.75, '#6a6db0'], [1, '#c9b4cc']]));
+    for (const [px, r, a] of [[200, 620, 0.85], [1500, 760, 0.95]]) halo(c, px, 800, r, '#ff9c4a', a, { flat: 0.36 });
+    form(c, [[-300, 790], [60, 700], [300, 772], [640, 668], [980, 780], [1300, 690], [1560, 764], [1840, 676], [2300, 780], [2300, 1200], [-300, 1200]], '#262c70', sh(900, 830, 900, 660, '#d88a68', 0.5));
+    { const v = wuerfel('B rad dorf', 337, 120); for (let i = 0; i < 40; i++) { const [px, py] = [-60 + 2060 * v[i], 800 + 60 * v[40 + i]]; form(c, kasten(px, py, 5, 6), P.g1); halo(c, px, py, 16, P.amber, 0.5 + 0.3 * Math.sin(t * 2 + i)); } }
     const w = wuerfel('B rad sterne', 331, 200);
     for (let i = 0; i < 46; i++) { c.fillStyle = rgba('#eef2ff', 0.3 + 0.5 * w[i]); const g = 2 + 2 * w[60 + i]; c.fillRect(-100 + 2200 * w[120 + i], -100 + 640 * w[(i * 3) % 200], g, g); }
   });
   layer(ctx, cam, 0.62, (c) => { // hinterer Rand der Wanne, weit unten
-    form(c, (q) => { q.ellipse(900, 1010, 1420, 250, 0, Math.PI, 2 * Math.PI); q.ellipse(900, 1030, 1340, 190, 0, 0, Math.PI, true); q.closePath(); }, '#a9b6e2', sh(-300, 800, 900, 900, '#fbf8ee', 0.95), sh(2200, 900, 1100, 900, '#5a6ab4', 0.8));
+    form(c, (q) => q.ellipse(900, 1040, 1350, 205, 0, 0, TAU), '#5a69b4', sh(900, 830, 900, 940, '#33418c', 0.7));
+    form(c, (q) => { q.ellipse(900, 1010, 1420, 250, 0, Math.PI, 2 * Math.PI); q.ellipse(900, 1030, 1340, 190, 0, 0, Math.PI, true); q.closePath(); }, '#a9b6e2', sh(-300, 800, 900, 900, '#fbf8ee', 0.95), sh(2200, 900, 1100, 900, '#5a6ab4', 0.8), sh(1900, 760, 1500, 860, '#ffb878', 0.7));
   });
   layer(ctx, cam, 0.8, (c) => {
     form(c, (q) => q.ellipse(900, 1080, 1380, 210, 0, 0, TAU), WASSER.grund, sh(0, 870, 0, 1010, '#3d5fb2', 0.8), sh(-200, 900, 500, 1000, '#5f84d6', 0.5), sh(0, 1200, 0, 1000, WASSER.tief, 0.7));
@@ -195,13 +248,18 @@ export function radbild(ctx, t, cam, { dreh = 0, strahl = 1, zurueck = 0, klopft
 export const radKreis = (cam) => { const [hx, hy, g] = RAD.hahn; const [x, y, z] = imBild(cam, 1, hx + 0.06 * g, hy - 0.92 * g); return [x, y, 0.27 * g * z, 0.0756 * g * z]; };
 
 // ════ 1.45 · die Fliesen als Messlatte ════
-export const ZITAT1 = { x: 470, y: [330, 480], size: 142 };
-export function messlatte(ctx, t, cam, { pegel, share = [0, 0], strahl = 0.5, an = 1 } = {}) {
+export const ZITAT1 = { x: 580, y: [330, 480], size: 142 };
+export function messlatte(ctx, t, cam, { pegel, share = [0, 0], strahl = 0.5, an = 1, redet = 0, zeigt = 0, schaut = 0 } = {}) {
   fliesenrand(ctx, t, cam, {
     pegel,
     schrift: (c, unter) => {
       const farbe = unter ? '#0b1340' : '#18226a';
-      if (!unter) { c.save(); c.globalAlpha *= an; maschine(c, 'claude', 268, 330, 96, { t, on: 1, glanz: 0.7, name: false }); type(c, 'CLAUDE', 268, 480, { size: 32, font: 'sans', weight: 600, sp: 5, align: 'center', color: '#18226a' }); c.restore(); }
+      c.save(); c.globalAlpha *= an;
+      if (!unter) form(c, [[150, 800], [390, 800], [470, 850], [230, 850]], rgba('#2a3680', 0.4));
+      form(c, kasten(118, 812, 330, 26), '#a0acdc', sh(118, 0, 400, 0, '#ffffff', 0.7)); form(c, kasten(118, 838, 330, 60), '#5d6db6', sh(118, 838, 118, 890, '#2a3680', 0.7)); // die Seifenstufe, auf der er steht
+      kiArme(c, 'claude', 280, 818, 610, { t, talk: redet, turn: 0.45, nod: -0.2 + 0.3 * schaut * -1, tilt: 0.05 * redet, l: 1, r: 0.5, rechts: armMix(ARM.haengt, ARM.zeigt, zeigt), links: armMix(ARM.haengt, [[186, -640], [262, -742], -0.7], schaut), glow: 0.35 });
+      if (!unter) type(c, 'CLAUDE', 280, 176, { size: 32, font: 'sans', weight: 700, sp: 5, align: 'center', color: '#18226a' });
+      c.restore();
       for (const [i, zeile] of ['“A half-closed tap', 'still fills the bath.”'].entries()) {
         const n = share[i] * zeile.length;
         let x = ZITAT1.x;
@@ -257,7 +315,10 @@ export function goldstrang(c, punkte, breit, u, t, { rinne = 1 } = {}) {
 }
 /** gekippt 0..1, fliesst 0..1 = Strang, fuell = Stand im Rad 0..0.5 */
 export function goldbild(ctx, t, cam, { gekippt = 0, fliesst = 0, fuell = 0, worte = 0, dreh = 0, rad = true } = {}) {
-  layer(ctx, cam, 0.5, (c) => platteDrauf(c, nachtplatte('gold', [900, 300, 1050])));
+  layer(ctx, cam, 0.5, (c) => {
+    platteDrauf(c, nachtplatte('gold nacht', [900, 300, 1000], [[0, '#0a0f38'], [0.3, '#161f58'], [0.6, '#2a3880'], [0.85, '#4c5aa6'], [1, '#7f86c4']]));
+    halo(c, 420, 380, 760, '#e8963e', 0.55); halo(c, 1290, 560, 420 + 900 * fuell, '#ffae52', 0.35 + 1.0 * fuell);
+  });
   layer(ctx, cam, 1, (c) => {
     const [rx, ry, r] = GROSSRAD;
     strich(c, [[rx, ry + 60], [rx, 1300]], '#2a2f74', 86, { rund: false }); strich(c, [[rx - 22, ry + 60], [rx - 22, 1300]], '#7f8fd4', 16, { rund: false });
@@ -316,8 +377,8 @@ export function kuehlturm(c, x, y, b, h, { farbe = '#aab6e4', hell = '#f7f4ea', 
 /** an(i) 0..1 = Terrasse i arbeitet, strom 0..1 = der Strang unten glüht */
 export function terrassen(ctx, t, cam, { an = () => 1, strom = 1 } = {}) {
   layer(ctx, cam, 0.4, (c) => {
-    platteDrauf(c, nachtplatte('terrassen', [420, 420, 1050]));
-    form(c, kreis(330, 250, 70), '#fff3d2', sh(410, 330, 320, 250, '#d9c79e', 0.6)); halo(c, 330, 250, 330, '#c9d0f6', 0.6);
+    platteDrauf(c, nachtplatte('terrassen abend', [330, 560, 1000], ABEND, abendlicht(720, 230)));
+    halo(c, 330, 430, 520, '#ffc27a', 0.8); form(c, kreis(330, 430, 84), '#ffe9b4', sh(330, 530, 330, 420, '#ffb060', 0.7));
   });
   const S = (i) => TERRASSEN[i];
   for (let i = 3; i >= 0; i--) {
@@ -326,8 +387,8 @@ export function terrassen(ctx, t, cam, { an = () => 1, strom = 1 } = {}) {
     layer(ctx, cam, 0.7 + 0.1 * (3 - i), (c) => {
       const l = mx - b / 2;
       // Bergflanke unter der Terrasse
-      form(c, [[l - 40, y], [l - 90, y + 26], [l - 60, y + 90], [l - 200, 1400], [2400, 1400], [2400, y - 60], [mx + b / 2 + 60, y]], stufe('#31408e', '#2a3884', i / 3), sh(l - 220, y + 100, l + 460, y + 330, '#7c8ed4', 0.75), sh(2300, 1300, 1200, y + 200, '#141d5c', 0.85));
-      form(c, [[l - 50, y - 12], [2400, y - 12], [2400, y + 16], [l - 82, y + 16]], '#9fb0e6', sh(l - 60, 0, l + b, 0, '#f3f1ea', 0.85), sh(2400, 0, mx + b * 0.2, 0, '#3a4a9a', 0.8));
+      form(c, [[l - 40, y], [l - 90, y + 26], [l - 60, y + 90], [l - 200, 1400], [2400, 1400], [2400, y - 60], [mx + b / 2 + 60, y]], stufe('#31408e', '#2a3884', i / 3), sh(l - 220, y + 60, l + 380, y + 300, '#c98a90', 0.8), sh(2300, 1300, 1200, y + 200, '#141d5c', 0.85));
+      form(c, [[l - 50, y - 12], [2400, y - 12], [2400, y + 16], [l - 82, y + 16]], '#9fb0e6', sh(l - 60, 0, l + b, 0, '#ffdca8', 0.9), sh(2400, 0, mx + b * 0.2, 0, '#3a4a9a', 0.8));
       if (i === 0) for (let k = 0; k < 5; k++) { // Sonnenfelder, kippen dem Licht nach
         const px = l + 60 + k * 142;
         const w = -0.52 + 0.14 * Math.sin(t * 0.5);
@@ -367,23 +428,24 @@ export function terrassen(ctx, t, cam, { an = () => 1, strom = 1 } = {}) {
 export const HAUSKABEL = { garage: [900, 470], stecker: [1130, 372], ofen: [860, 1390], fenster: [1510, 1130, 250, 120] };
 /** ein 0..1 = Stecker sitzt, flamme 1 → 0, luefter 0 → 1 */
 export function hausschnitt(ctx, t, cam, { ein = 0, flamme = 1, luefter = 0 } = {}) {
-  layer(ctx, cam, 0.5, (c) => platteDrauf(c, nachtplatte('haus', [300, 160, 900])));
+  layer(ctx, cam, 0.5, (c) => platteDrauf(c, nachtplatte('haus nacht', [300, 160, 760], [[0, '#0a0f38'], [0.3, '#151d56'], [0.6, '#27347a'], [1, '#6673b8']])));
   layer(ctx, cam, 1, (c) => {
-    form(c, kasten(-900, 690, 4000, 2200), '#1a2262', sh(0, 700, 0, 1500, '#3a4896', 0.75)); // Erde
+    form(c, kasten(-900, 690, 4000, 2200), '#171c54', sh(0, 700, 0, 1500, '#4a3a74', 0.7)); // Erde
     const w = wuerfel('B haus steine', 341, 120);
     for (let i = 0; i < 40; i++) form(c, oval(-600 + 3400 * w[i], 760 + 1200 * w[40 + i], 16 + 26 * w[80 + i], 9 + 13 * w[80 + i], w[i]), '#2b3780');
     // Haus im Schnitt: Garage
     form(c, [[260, 60], [980, -190], [1700, 60]], '#2a357e', sh(300, -100, 900, 40, '#8b9bdc', 0.8));
-    form(c, kasten(330, 60, 1300, 640), '#5467ba', sh(330, 60, 1000, 500, '#cfd8f6', 0.8), sh(1650, 700, 1000, 380, '#2b3780', 0.85));
-    halo(c, 960, 110, 520, '#fff0c8', 0.6); form(c, rund(900, 74, 120, 20, 8), P.g0);
+    form(c, kasten(330, 60, 1300, 640), '#7d668e', sh(960, 60, 960, 640, '#ffd9a0', 0.9), sh(1660, 500, 1180, 380, '#2f2f74', 0.8), sh(320, 560, 640, 420, '#3a3780', 0.6));
+    halo(c, 960, 110, 560, '#ffdf9e', 0.95); form(c, rund(900, 74, 120, 20, 8), P.g0);
     for (const y of [180, 236]) strich(c, [[420, y], [640, y]], '#2b3780', 12, { rund: false });
     for (const [x, h, f] of [[430, 60, P.cream], [492, 44, '#7f95de'], [548, 70, P.g2]]) form(c, rund(x, 180 - h, 44, h - 6, 5), f, sh(x, 0, x + 40, 0, '#ffffff', 0.4));
     form(c, kasten(330, 676, 1300, 40), '#c9d2f2', sh(330, 0, 1100, 0, '#ffffff', 0.7), sh(1640, 0, 900, 0, '#4a5cae', 0.8));
     // Keller
-    form(c, kasten(330, 980, 1300, 660), '#3d4c9e', sh(400, 1500, 1000, 1200, '#8c94cc', 0.6 * 1), sh(1650, 1000, 900, 1300, '#1c2768', 0.85));
+    form(c, kasten(330, 980, 1300, 660), '#3b3f8a', sh(1130, 960, 1130, 1560, '#c99a92', 0.8), sh(1650, 1300, 1240, 1200, '#1c2262', 0.8), sh(320, 1560, 640, 1360, '#1c2262', 0.6));
     form(c, kasten(290, 940, 1380, 44), '#8d9cd8', sh(290, 0, 1100, 0, '#e8ecfa', 0.7)); form(c, kasten(290, 940, 42, 740), '#8d9cd8', sh(290, 0, 340, 0, '#e8ecfa', 0.8)); form(c, kasten(1628, 940, 42, 740), '#4a5cae'); form(c, kasten(290, 1640, 1380, 44), '#8d9cd8', sh(290, 0, 1100, 0, '#e8ecfa', 0.7));
     const [fx, fy, fw, fh] = HAUSKABEL.fenster; // Kellerfenster zur Straße
     form(c, rund(fx - fw / 2 - 12, fy - fh / 2 - 12, fw + 24, fh + 24, 6), '#dfe6fa'); form(c, kasten(fx - fw / 2, fy - fh / 2, fw, fh), '#1c2a70', sh(fx - fw / 2, fy - fh, fx + fw * 0.3, fy + fh * 0.5, '#8fa6ec', 0.9)); strich(c, [[fx, fy - fh / 2], [fx, fy + fh / 2]], '#dfe6fa', 8);
+    strich(c, [[1130, 984], [1130, 1050]], '#1c2768', 6); form(c, kreis(1130, 1066, 17), P.g0); halo(c, 1130, 1066, 420, '#ffd08a', 0.75);
     // Ofen
     const [ox, oy] = HAUSKABEL.ofen;
     const kalt = luefter;
@@ -413,23 +475,24 @@ export function hausschnitt(ctx, t, cam, { ein = 0, flamme = 1, luefter = 0 } = 
 /** wagen = x des Autos, kopf 0..1 = die Katze hebt den Kopf, blaetter 0..1 = Laub wirbelt */
 export function strassenbild(ctx, t, cam, { wagen = -500, weg = 0, kopf = 0, laub = 0, dreht = 0 } = {}) {
   layer(ctx, cam, 0.4, (c) => {
-    platteDrauf(c, nachtplatte('strasse', [1300, 420, 950]));
+    platteDrauf(c, nachtplatte('strasse nacht', [1300, 380, 800], [[0, '#0a0f3a'], [0.3, '#141d58'], [0.6, '#263480'], [1, '#5a68b4']]));
     const w = wuerfel('B strasse sterne', 351, 200);
     for (let i = 0; i < 50; i++) { c.fillStyle = rgba('#eef2ff', 0.3 + 0.5 * w[i]); const g = 2 + 2 * w[60 + i]; c.fillRect(-100 + 2200 * w[120 + i], -100 + 420 * w[(i * 3) % 200], g, g); }
   });
   layer(ctx, cam, 0.7, (c) => { // Häuserzeile
     for (const [i, [x, b, h]] of [[-260, 330, 330], [80, 290, 270], [380, 350, 350], [740, 280, 260], [1030, 340, 330], [1380, 300, 280], [1690, 350, 340], [2050, 300, 260]].entries()) {
       const y = 660;
-      form(c, kasten(x, y - h, b, h), '#3c4ca0', sh(x + b, y - h, x + b * 0.3, y, '#97a6e4', 0.7), sh(x, y, x + b * 0.5, y - h * 0.6, '#1f2a70', 0.75));
+      form(c, kasten(x, y - h, b, h), '#34408e', sh(x + b, y - h, x + b * 0.3, y, [0, 1, 5, 6].includes(i) ? '#e0a888' : '#8492d4', 0.7), sh(x, y, x + b * 0.5, y - h * 0.6, '#1f2a70', 0.75));
       form(c, [[x - 24, y - h + 6], [x + b * 0.5, y - h - 110], [x + b + 24, y - h + 6]], '#1c2568', sh(x + b, y - h - 90, x + b * 0.5, y - h, '#7384cc', 0.7));
       for (let k = 0; k < 2; k++) for (let r = 0; r < 2; r++) { const an = [[1, 0, 0, 1], [0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]][i % 4][k + 2 * r]; const [px, py] = [x + b * (0.18 + 0.42 * k), y - h + 50 + r * 120]; if (an) lampen(c, px, py, 60, 70, 0.92); else form(c, kasten(px, py, 60, 70), '#1a2464', sh(px + 60, py, px, py + 60, '#5f73c4', 0.7)); }
     }
   });
   layer(ctx, cam, 1, (c) => {
-    form(c, kasten(-400, 650, 2720, 700), '#2a357e', sh(1300, 650, 900, 900, '#7f90d6', 0.7), sh(0, 1100, 0, 800, '#121a52', 0.7));
+    form(c, kasten(-400, 650, 2720, 700), '#262f78', sh(1300, 650, 900, 900, '#6f7fc8', 0.55), sh(0, 1100, 0, 800, '#121a52', 0.7));
+    for (const lx of [336, 1736]) { halo(c, lx, 740, 520, '#ffb25e', 0.85, { flat: 0.24 }); form(c, [[lx - 40, 252], [lx + 40, 252], [lx + 330, 800], [lx - 330, 800]], null, sh(lx, 240, lx, 790, '#ffdf9e', 0.42, 0.08)); }
     form(c, kasten(-400, 640, 2720, 26), '#8d9cd8', sh(1500, 0, 300, 0, '#e4e9fb', 0.7));
     for (let x = -300; x < 2300; x += 260) form(c, [[x, 764], [x + 120, 764], [x + 112, 776], [x - 8, 776]], '#a9b6e6');
-    for (const lx of [240, 1640]) { strich(c, [[lx, 650], [lx, 250], [lx + 90, 236]], '#141c56', 13); halo(c, lx + 96, 262, 420, '#ffe6a8', 0.6); form(c, rund(lx + 60, 236, 74, 18, 8), P.g0); }
+    for (const lx of [240, 1640]) { strich(c, [[lx, 650], [lx, 250], [lx + 90, 236]], '#141c56', 13); halo(c, lx + 96, 262, 420, '#ffc878', 0.8); form(c, rund(lx + 60, 236, 74, 18, 8), P.g0); }
     if (wagen > -1100 && wagen < 3000) {
       form(c, [[wagen + 330, 700], [wagen + 1100, 640], [wagen + 1100, 830], [wagen + 330, 756]], null, sh(wagen + 330, 0, wagen + 1100, 0, '#fff0c0', 0.55));
       autoSeite(c, wagen, 800, 700, AUTOLACK, { weg, nass: false, licht: 1 });
@@ -476,33 +539,66 @@ const bogenblatt = (i, loch) => art(`B bogen ${i} ${loch}`, 340, 260, (c) => {
 }, 2);
 const windradStrich = (c, x, y, h, f) => { strich(c, [[x, y], [x, y - h]], f, 5); for (let k = 0; k < 3; k++) { const a = -1.57 + (k * TAU) / 3; strich(c, [[x, y - h], [x + 26 * Math.cos(a), y - h + 26 * Math.sin(a)]], f, 5); } };
 /** wandern 0..1 = jeder Bogen rückt einen Schirm weiter, hoch 0..1 = GEMINI hebt den Bogen von ASTRA gegen das Licht */
-export function schirme(ctx, t, cam, { wandern = 0, hoch = 0, scheint = 0, auf: offen = 1 } = {}) {
-  layer(ctx, cam, 0.5, (c) => platteDrauf(c, nachtplatte('schirme', [960, 250, 1000])));
+export function schirme(ctx, t, cam, { wandern = 0, hoch = 0, scheint = 0, redet = 0, auf: offen = 1 } = {}) {
+  layer(ctx, cam, 0.5, (c) => platteDrauf(c, nachtplatte('schirme raum', [960, 250, 900], [[0, '#0a0f38'], [0.3, '#151d56'], [0.6, '#2a357c'], [1, '#5a66ac']])));
   layer(ctx, cam, 0.8, (c) => {
     form(c, kasten(-300, 800, 2520, 700), '#26327c', sh(960, 800, 960, 1050, '#6d80cc', 0.7));
-    for (const x of SCHIRM.x) for (let k = -2; k < 2; k++) { const px = x + k * 118 * offen; const o = k % 2 ? 26 : 0; form(c, [[px, 60 + o], [px + 118 * offen, 60 + 26 - o], [px + 118 * offen, 838 + 26 - o], [px, 838 + o]], k % 2 ? '#3a4a9c' : '#4a5cac', sh(px, 100, px + 118, 700, '#8f9dd6', k % 2 ? 0.35 : 0.65), sh(px + 60, 860, px + 60, 500, '#1f2a70', 0.7)); }
+    for (const [n, x] of SCHIRM.x.entries()) halo(c, x, 890, 330, ['#e0905c', '#6f9cff', '#f0dcc0'][n], 0.6, { flat: 0.22 });
+    for (const [ton, x] of [[['#5c3a66', '#74486c', '#e8a07c'], SCHIRM.x[0]], [['#2c3f96', '#3750ac', '#8fb4ff'], SCHIRM.x[1]], [['#4c4884', '#5f5894', '#cfb4b8'], SCHIRM.x[2]]]) for (let k = -2; k < 2; k++) { const px = x + k * 118 * offen; const o = k % 2 ? 26 : 0; form(c, [[px, 60 + o], [px + 118 * offen, 60 + 26 - o], [px + 118 * offen, 838 + 26 - o], [px, 838 + o]], k % 2 ? ton[0] : ton[1], sh(px + 60, 60, px + 60, 720, ton[2], k % 2 ? 0.5 : 0.85), sh(px + 60, 880, px + 60, 560, '#1a1f5c', 0.7)); }
   });
   layer(ctx, cam, 1, (c) => {
-    for (const [i, wer] of ['claude', 'gemini', 'astra'].entries()) maschine(c, wer, SCHIRM.x[i], SCHIRM.y + osc(t, 5, i * 2, 1), SCHIRM.r, { t, on: 1, glanz: 0.7 });
-    for (const i of [0, 1, 2]) { // Bogen i gehört KI i und rückt nach links, der erste ganz nach rechts
+    const WER = ['claude', 'gemini', 'astra'];
+    const FUSS = [866, 850, 866];
+    const HOCH = [560, 580, 545];
+    const gibt = Math.sin(Math.PI * lin(0.08, 0.92, wandern)); // beim Weiterreichen strecken sich die Arme
+    const FREI = [[[ARM.haengt, ARM.zeigt]], null, [[ARM.stirn, ARM.haengt]]];
+    // zuerst: wo liegt welcher Bogen? Bogen i gehört KI i und rückt nach links, der erste ganz nach rechts
+    const lage = [0, 1, 2].map((i) => {
       const ziel = (i + 2) % 3;
       const u = s2(lin(0.06 * i, 0.85 + 0.06 * i, wandern));
-      let x = mix(SCHIRM.x[i], SCHIRM.x[ziel], u);
-      let y = SCHIRM.bogen - (i === 0 ? -120 : 40) * Math.sin(Math.PI * u);
-      let g = 1;
-      if (i === 2) { x = mix(x, 960, hoch); y = mix(y, 640, hoch); g = mix(1, 1.62, hoch); }
-      if (i !== 2 && hoch > 0) y += 60 * hoch;
-      c.save(); c.translate(x, y); c.rotate(0.03 * Math.sin(t * 1.3 + i) + 0.08 * Math.sin(Math.PI * u)); c.scale(g, g);
+      const p = { i, ziel, u, x: mix(SCHIRM.x[i], SCHIRM.x[ziel], u), y: SCHIRM.bogen - (i === 0 ? -130 : 30) * Math.sin(Math.PI * u), g: 0.92, d: 0 };
+      if (i === 2) { p.x = mix(p.x, 960, hoch); p.y = mix(p.y, 640, hoch); p.g = mix(p.g, 1.62, hoch); } else { const s = ziel === 0 ? -1 : 1; p.y += 150 * hoch; p.g = mix(p.g, 0.74, hoch); p.x += (s < 0 ? -50 : 100) * hoch; p.d = s * 0.2 * hoch; }
+      return p;
+    });
+    const griff = (i, seite) => { // die Hand am Rand des Bogens, der gerade am nächsten ist: [x, y, nah 0..1]
+      const p = lage.reduce((a, q) => (Math.abs(q.x - SCHIRM.x[i]) < Math.abs(a.x - SCHIRM.x[i]) ? q : a));
+      return [p.x + (seite > 0 ? 166 : -150) * p.g, p.y + 20, clamp(1.25 - Math.abs(p.x - SCHIRM.x[i]) / 230) * (i === 1 ? 1 : 1 - hoch)];
+    };
+    const armVon = (i, seite) => {
+      const [gx, gy, nah] = griff(i, seite);
+      const k = HOCH[i] / 1320;
+      const hand_ = [clamp(seite * (gx - SCHIRM.x[i]) / k, 60, 640), (gy - FUSS[i]) / k];
+      const frei = i === 1 ? ARM.weit : armMix(ARM.weit, FREI[i][0][seite < 0 ? 0 : 1], hoch);
+      return armMix(frei, [[Math.max(170, hand_[0] * 0.62), hand_[1] - 60], hand_, 0.9], nah);
+    };
+    for (const [i, wer] of WER.entries()) {
+      const [x, y, h] = [SCHIRM.x[i], FUSS[i], HOCH[i]];
+      kiSchatten(c, x, y, h, 0.3 * (i - 1), 0.5, '#0c1346');
+      const zu = [0.75, 0, -0.75][i] * hoch;
+      ki(c, wer, x, y, h, { t: t + i * 1.7, arms: 'none', talk: i === 1 ? redet : 0, nod: mix(-0.75 + 0.15 * Math.sin(t * 2 + i), i === 1 ? -0.1 : 0.1, hoch), turn: zu + (1 - hoch) * 0.5 * gibt * (i === 0 ? 1 : -1), tilt: i === 2 ? 0.12 * scheint : 0.03 * Math.sin(t + i), l: 0.8, r: 0.8, glow: 0.45 });
+      for (const seite of [-1, 1]) kiArm(c, wer, x, y, h, seite, armVon(i, seite), { t: t + i * 1.7, hell: 0.8 });
+      type(c, KINAME[i], x, y - h - 18, { size: 30, font: 'sans', weight: 700, sp: 5, align: 'center', color: P.cream });
+    }
+    for (const { i, u, x, y, g, d } of lage) {
+      c.save(); c.translate(x, y); c.rotate(d + 0.02 * Math.sin(t * 1.3 + i) + 0.08 * Math.sin(Math.PI * u)); c.scale(g, g);
       if (i === 2 && scheint > 0) { halo(c, 66, -2, 300, '#fff3c8', 0.9 * scheint); }
       form(c, kasten(-150, -110, 330, 250), rgba('#0c1346', 0.35));
       c.drawImage(bogenblatt(i, i === 2 && hoch > 0), -170, -130, 340, 260);
       if (i === 2 && hoch > 0) { form(c, oval(66, -2, 43, 39), stufe(P.paper, '#fff8dc', hoch)); if (scheint > 0) halo(c, 66, -2, 120, '#fffbe2', scheint); }
-      type(c, ['CLAUDE', 'GEMINI', 'GPT ASTRA'][i], -146, -92, { size: 24 / Math.sqrt(g) + 2, font: 'sans', weight: 600, sp: 1.5, color: '#2a3a96' });
+      type(c, KINAME[i], -146, -92, { size: 30 / Math.sqrt(g), font: 'sans', weight: 700, sp: 1.5, color: '#2a3a96' });
       c.restore();
+    }
+    for (const [i, wer] of WER.entries()) for (const seite of [-1, 1]) { // Daumen und Finger liegen vor dem Papier
+      const [gx, gy, nah] = griff(i, seite);
+      if (nah < 0.6) continue;
+      const [f, hell, tief] = KILOOK[wer].skin;
+      const k = (HOCH[i] / 1320) * lin(0.6, 0.8, nah);
+      for (const [n, l] of [[0, 62], [1, 70], [2, 58]].map(([a, b]) => [a, b])) form(c, rund(seite > 0 ? gx - l * k : gx - 14 * k, gy + (n * 30 - 46) * k, (l + 14) * k, 27 * k, 13 * k), f, sh(gx, gy - 60 * k, gx, gy + 20 * k, hell, 0.8), sh(gx, gy + 60 * k, gx, gy, tief, 0.5));
     }
     if (scheint > 0) form(c, [[1090, 636], [1000, 1300], [1500, 1300], [1100, 640]], null, sh(1070, 640, 1240, 1200, '#fff3c8', 0.6 * scheint));
   });
 }
+const KINAME = ['CLAUDE', 'GEMINI', 'GPT ASTRA'];
 /** Das Loch im Bogen von ASTRA auf dem Schirm */
 export const lochFeld = (cam) => { const [x, y, z] = imBild(cam, 1, 960 + 66 * 1.62, 640 - 2 * 1.62); return [x, y, 140 * z, 126 * z]; };
 
@@ -525,9 +621,9 @@ export function kraftwerk(c, t, x, y, k, { rauch = 1, an = 1 } = {}) {
     form(q, kasten(-40, -90, 90, 90), '#5a4668'); strich(q, [[-36, -84], [66, -196]], '#33285c', 18); strich(q, [[-40, -88], [62, -200]], '#8d84b4', 5);
   });
 }
-/** scheibe 0..1 = GPT ASTRA schiebt sich davor, licht 0..1 = ihr Schein liegt auf dem Werk */
-export function werkblick(ctx, t, cam, { scheibe = 0 } = {}) {
-  layer(ctx, cam, 0.4, (c) => platteDrauf(c, nachtplatte('werk', [1350, 500, 950], [[0, '#101850'], [0.25, '#24307c'], [0.55, '#5560ac'], [0.8, '#9a92c8'], [1, '#d8bfd0']])));
+/** kommt 0..1 = GPT ASTRA geht ins Bild, sieht 0..1 = Hand an den Kopf, zeigt 0..1 = zeigt auf das Werk */
+export function werkblick(ctx, t, cam, { kommt = 0, sieht = 0, zeigt = 0 } = {}) {
+  layer(ctx, cam, 0.4, (c) => platteDrauf(c, nachtplatte('werk abend', [1350, 560, 900], ABEND, abendlicht(760, 170))));
   layer(ctx, cam, 0.75, (c) => {
     form(c, [[-400, 800], [300, 744], [1000, 772], [2400, 736], [2400, 1500], [-400, 1500]], '#36408e', sh(1400, 740, 1000, 960, '#8f8cc8', 0.8));
     kraftwerk(c, t, 1240, 772, 1.18);
@@ -536,10 +632,15 @@ export function werkblick(ctx, t, cam, { scheibe = 0 } = {}) {
     form(c, [[-400, 880], [240, 850], [900, 905], [2400, 860], [2400, 1500], [-400, 1500]], '#1d2768', sh(300, 850, 500, 1050, '#6d80cc', 0.75));
     for (const [i, [x, y, h]] of [[640, 890, 380], [350, 872, 560], [90, 872, 420]].entries()) { windrad(c, x, y, h, t * 1.5 + i * 0.8); halo(c, x, y - h, 40, '#ffffff', 0.4 + 0.3 * Math.sin(t * 3 + i)); }
   });
-  if (scheibe > 0) layer(ctx, cam, 1.1, (c) => { const x = mix(2300, 1010, scheibe); halo(c, x + 160, 420, 520, P.c2, 0.35 * scheibe); maschine(c, 'astra', x, 330 + osc(t, 6, 1, 1), 128, { t, on: 1 }); });
+  if (kommt > 0) layer(ctx, cam, 1.1, (c) => { // GPT ASTRA tritt unter seine eigenen Windräder und sieht das alte Werk
+    const [x, y, h] = [mix(-240, 640, s2(kommt)), 962, 640];
+    const geht = clamp(4 * (1 - kommt)) * clamp(8 * kommt);
+    kiSchatten(c, x, y, h, -0.35, 0.5, '#0c1346');
+    kiArme(c, 'astra', x, y, h, { t, ph: (880 * s2(kommt)) / (0.6 * h), amp: 0.7 * geht, turn: mix(0.7, 0.55, sieht), nod: 0.25 * sieht, tilt: 0.1 * sieht, l: 0.35, r: 1, links: armMix(ARM.haengt, ARM.stirn, sieht), rechts: armMix(ARM.haengt, ARM.zeigt, zeigt), glow: 0.4 });
+  });
 }
 const ziegel = () => memo('B ziegel', () => {
-  const p = plate(2400, 1500, (x, y) => clamp(0.95 - 0.66 * Math.hypot((x - 900) / 1500, (y - 520) / 950)), [[0, '#2b2358'], [0.4, '#5a4474'], [0.75, '#94687c'], [1, '#c2927f']], { grain: 0.34, seed: 361 });
+  const p = plate(2400, 1500, (x, y) => clamp(0.95 - 0.66 * Math.hypot((x - 900) / 1500, (y - 520) / 950)), [[0, '#1f1a48'], [0.4, '#403260'], [0.75, '#6a4a66'], [1, '#94685f']], { grain: 0.26, seed: 361 });
   const g = p.getContext('2d');
   const w = wuerfel('B ziegel', 362, 900);
   for (let r = 0; r < 34; r++) for (let i = -1; i < 22; i++) {
@@ -553,39 +654,53 @@ const ziegel = () => memo('B ziegel', () => {
 const Z2 = [['“Building clean power', 'doesn’t necessarily close', 'a single coal plant.”'], ['“I paid to build clean power', 'without paying to close', 'coal plants.”']];
 export const WANDTEXT = { x: 190, y: [[240, 356, 472], [612, 712, 812]], size: [120, 108] };
 /** alt = Anteile 0..1 der drei Zeilen des ersten Zitats, neu = des zweiten, frisch gemalt */
-export function brandmauer(ctx, t, cam, { alt = [1, 1, 1], neu = [0, 0, 0] } = {}) {
+export function brandmauer(ctx, t, cam, { alt = [1, 1, 1], neu = [0, 0, 0], redet = 0, zeigt = 0, hebt = 0, pinsel = { da: 0, zeile: 0, malt: 0 } } = {}) {
   layer(ctx, cam, 1, (c) => {
     c.drawImage(ziegel(), -240, -210);
-    c.save(); c.globalAlpha *= 0.5; // verblasste Reklame: ein gemaltes Windrad
-    strich(c, [[1590, 1100], [1590, 400]], '#e4d2c0', 26); for (let k = 0; k < 3; k++) { const a = -1.35 + (k * TAU) / 3; form(c, [[1590, 400], [1590 + 120 * Math.cos(a - 0.12), 400 + 120 * Math.sin(a - 0.12)], [1590 + 300 * Math.cos(a), 400 + 300 * Math.sin(a)], [1590 + 60 * Math.cos(a + 0.2), 400 + 60 * Math.sin(a + 0.2)]], '#e4d2c0'); } form(c, kreis(1590, 400, 28), '#e4d2c0');
-    c.restore();
+    // die Hängebühne der Fassadenmaler: Bohle an zwei Seilen, darauf GPT ASTRA mit Farbtopf
     const { x, y, size } = WANDTEXT;
-    maschine(c, 'astra', x + 34, 94, 40, { t, on: 1, name: false, glanz: 0.6 });
-    type(c, 'GPT ASTRA', x + 96, 108, { size: 40, font: 'sans', weight: 600, sp: 5, color: '#c9f4ff' });
-    let pinsel = null;
+    const [ax, ay, ah] = MALER;
+    const wiegt = 3 * Math.sin(t * 0.9);
+    form(c, kasten(1322, 330, 380, 540), null, sh(1300, 600, 1700, 600, '#0c0d34', 0.4)); // sein Schatten auf der Wand
+    for (const sx of [1300, 1812]) strich(c, [[sx + wiegt * 0.4, -300], [sx + wiegt, 866]], '#d8b48c', 8);
+    form(c, kasten(1262 + wiegt, 862, 590, 26), '#a9744c', sh(1262, 862, 1500, 862, '#ffd9a0', 0.8)); form(c, kasten(1262 + wiegt, 888, 590, 18), '#4a2c3c');
+    const ort = []; // Pinselort je gemalter Zeile
     for (const [n, share] of [alt, neu].entries()) for (const [i, zeile] of Z2[n].entries()) {
-      const stil = { size: size[n], color: n ? '#ffe9ae' : '#efe2cc' };
-      const m = share[i] * zeile.length;
-      if (m <= 0) continue;
+      const stil = { size: size[n], color: n ? '#ffe08a' : '#fff8ea' };
       const breit = widthOf(c, zeile, stil);
       const rand = x + breit * share[i];
+      if (n) ort.push([rand, y[n][i]]);
+      if (share[i] <= 0) continue;
       c.save(); c.beginPath(); c.rect(x - 60, y[n][i] - size[n] * 1.1, rand - x + 60 + (share[i] >= 1 ? 60 : 0), size[n] * 1.6); c.clip();
-      type(c, zeile, x, y[n][i], { ...stil, a: n ? 1 : 0.9 });
+      type(c, zeile, x, y[n][i], stil);
       c.restore();
-      if (n && share[i] < 1) pinsel = [rand, y[n][i]];
-      if (n) for (const [k, v] of [0.18, 0.46, 0.83].entries()) { const fx = x + breit * v; const da = clamp((share[i] - v) * 5); if (da > 0) strich(c, [[fx, y[n][i] - 4], [fx, y[n][i] - 4 + (16 + 12 * k) * s2(da)]], '#ffe9ae', 5); }
     }
-    if (pinsel) { // breiter Malerpinsel
-      const [px, py] = pinsel;
-      c.save(); c.translate(px + 6, py - 26 + 24 * Math.sin(t * 17)); c.rotate(0.5);
-      form(c, kasten(-24, -36, 48, 60), '#ffe9ae', sh(-24, 0, 20, 0, '#fff8e0', 0.7)); form(c, kasten(-30, -72, 60, 40), '#aab6e4', sh(-30, 0, 10, 0, '#ffffff', 0.9)); form(c, (q) => blob(q, [[-20, -72, 1], [-14, -150], [-18, -290], [18, -290], [14, -150], [20, -72, 1]]), P.g3, sh(-20, 0, 8, 0, P.g1, 0.9));
+    // er malt mit einer langen Stange
+    const k = Math.min(1, Math.floor(pinsel.zeile)); const v = pinsel.zeile - k; const ruht = [1155 + 25 * Math.sin(t * 1.1), 640];
+    const amWort = [mix(ort[k][0], ort[k + 1][0], v), mix(ort[k][1], ort[k + 1][1], v) - 26 + 20 * Math.sin(t * 15) * pinsel.malt * (1 - Math.sin(Math.PI * v))];
+    const spitze = [mix(ruht[0], amWort[0], pinsel.da), mix(ruht[1], amWort[1], pinsel.da)];
+    const px = mix(1290, spitze[0], hebt) + 6; const py = mix(800, spitze[1], hebt);
+    const arm = armMix(armMix(ARM.haengt, ARM.zeigt, zeigt), [[196, -610], [300, -560], 0.35], hebt);
+    const [hx, hy] = handOrtKi(ax + wiegt, ay, ah, arm, -1);
+    kiArme(c, 'astra', ax + wiegt, ay, ah, { t, talk: redet, turn: -0.6, nod: 0.25 * zeigt - 0.15 * hebt, tilt: -0.05 * redet, l: 1, r: 0.35, links: ARM.haengt, rechts: ARM.haengt, glow: 0.45, ...(hebt + zeigt > 0 ? { links: arm } : {}) });
+    type(c, 'GPT ASTRA', ax + wiegt, ay - ah - 22, { size: 38, font: 'sans', weight: 700, sp: 5, align: 'center', color: P.cream });
+    form(c, kasten(1690 + wiegt, 794, 92, 70), '#dfe6fa', sh(1690, 0, 1760, 0, '#ffffff', 0.8), sh(1784, 0, 1740, 0, '#6d7cc4', 0.7)); form(c, oval(1736 + wiegt, 794, 46, 10), '#ffe08a');
+    if (hebt > 0.02) {
+      const w = Math.atan2(py - hy, px - hx);
+      const hinten = [hx - 130 * Math.cos(w), hy - 130 * Math.sin(w)];
+      c.save(); c.globalAlpha *= clamp(hebt * 5);
+      strich(c, [hinten, [px + 50 * -Math.cos(w), py - 50 * Math.sin(w)]], '#6e3f34', 15); strich(c, [[hinten[0], hinten[1] - 3], [px - 50 * Math.cos(w), py - 50 * Math.sin(w) - 3]], P.g1, 5);
+      c.translate(px, py); c.rotate(w - Math.PI / 2);
+      form(c, kasten(-24, -22, 48, 52), '#ffe08a', sh(-24, 0, 20, 0, '#fff8e0', 0.7)); form(c, kasten(-30, -58, 60, 38), '#aab6e4', sh(-30, 0, 10, 0, '#ffffff', 0.9));
       c.restore();
+      kiArm(c, 'astra', ax + wiegt, ay, ah, -1, arm, { t, hell: 1 });
     }
   });
 }
+const MALER = [1560, 864, 590];
 /** zweite, schmale Rinne vom Topf bis vor das Tor. u 0..1 = wie weit das Gold ist, an 0..1 = es kommt am Tor an */
-export function rinnenbild(ctx, t, cam, { u = 0, an = 0 } = {}) {
-  layer(ctx, cam, 0.45, (c) => platteDrauf(c, nachtplatte('rinnen', [1500, 240, 1100], [[0, '#101850'], [0.25, '#24307c'], [0.55, '#5560ac'], [0.8, '#9a92c8'], [1, '#e4cbc4']])));
+export function rinnenbild(ctx, t, cam, { u = 0, an = 0, redet = 0, zeigt = 0 } = {}) {
+  layer(ctx, cam, 0.45, (c) => platteDrauf(c, nachtplatte('rinnen abend', [1500, 260, 1000], ABEND, abendlicht(800, 150))));
   layer(ctx, cam, 0.8, (c) => { form(c, [[-400, 812], [500, 780], [1200, 822], [2400, 800], [2400, 1500], [-400, 1500]], '#2a357e', sh(900, 790, 700, 1000, '#7f8ccc', 0.75)); kraftwerk(c, t, 500, 806, 0.92, { rauch: 1 - 0.35 * an }); });
   layer(ctx, cam, 1, (c) => {
     topf(c, 1560, 470, 560, { fuell: 0.5, t, kipp: 0.7, glanz: 0.9 });
@@ -594,6 +709,8 @@ export function rinnenbild(ctx, t, cam, { u = 0, an = 0 } = {}) {
     // das Werkstor
     for (const x of [520, 700]) form(c, kasten(x - 16, 700, 32, 150), '#8d84b4', sh(x - 16, 0, x + 6, 0, '#e8dff0', 0.9)); for (let i = 0; i < 6; i++) strich(c, [[548 + i * 25, 716], [548 + i * 25, 846]], '#dfe3f6', 7); for (const y of [726, 836]) strich(c, [[536, y], [684, y]], '#dfe3f6', 9);
     if (an > 0) { halo(c, 700, 806, 260, P.g1, 0.9 * an); form(c, oval(690, 846, 110 * an, 15 * an), P.g1, sh(600, 0, 700, 0, P.g0, 0.9)); }
+    kiSchatten(c, 400, 878, 360, -0.4, 0.5, '#0c1346');
+    kiArme(c, 'astra', 400, 878, 360, { t, talk: redet, turn: 0.6, nod: 0.1, l: 0.3, r: 1, rechts: armMix(ARM.haengt, ARM.zeigt, zeigt), glow: 0.4 });
   });
 }
 /** Speiche des goldenen Rads für drehwisch(): liegend nach rechts */
@@ -602,11 +719,10 @@ export const speichenbalken = (c, lang) => { form(c, [[0, -26], [lang, -40], [la
 export const werkMauer = (cam) => feld(cam, 0.75, [1240 + 240 * 1.18, 772 - 130 * 1.18, 330 * 1.18, 186 * 1.18]);
 
 // ════ 1.58, 1.59 · zwei Hände am Rad ════
-const HANDSCHUH = { ...LOOK.yellow, skin: ['#c4ad86', '#fff1d0', '#6a5468'] };
-const armbild = (seite) => art(`B arm ${seite}`, 900, 1300, (c) => hand(c, 450, 330, 640, { side: seite < 0 ? 'left' : 'right', pose: POSE.fist, look: HANDSCHUH, girth: 1.12, yaw: 180 - seite * 6, roll: seite * 5, elbow: [450 - seite * 90, 1500], t: 0, l: 0.9, r: 0.5 }), 1);
+const armbild = (seite) => art(`B arm ${seite}`, 900, 1300, (c) => hand(c, 450, 330, 640, { side: seite < 0 ? 'left' : 'right', pose: POSE.fist, look: LOOK.yellow, yaw: 180 - seite * 6, roll: seite * 5, elbow: [450 - seite * 90, 1500], t: 0, l: 0.9, r: 0.5 }), 1);
 /** ruck = Drehung des Rads in rad, zieht 0..1 */
 export function haendeAmRad(ctx, t, cam, { ruck = 0 } = {}) {
-  layer(ctx, cam, 0.5, (c) => { platteDrauf(c, nachtplatte('haende', [560, 200, 1000])); });
+  layer(ctx, cam, 0.5, (c) => { platteDrauf(c, nachtplatte('haende abend', [380, 330, 900], ABEND)); });
   layer(ctx, cam, 1, (c) => {
     const [x, y, r] = [960, 1560, 1130];
     c.save(); c.translate(x, y); c.rotate(ruck); c.translate(-x, -y);
@@ -620,8 +736,10 @@ export function haendeAmRad(ctx, t, cam, { ruck = 0 } = {}) {
 
 // ════ 1.60 · Schichtwechsel im Kraftwerk ════
 export const helm = (c, x, y, g, farbe = P.g2) => { form(c, (q) => { q.moveTo(x - g * 0.62, y); q.bezierCurveTo(x - g * 0.56, y - g * 0.86, x + g * 0.56, y - g * 0.86, x + g * 0.62, y); q.closePath(); }, farbe, sh(x + g * 0.5, y - g * 0.7, x - g * 0.1, y - g * 0.1, '#ffffff', 0.7), sh(x - g * 0.6, y, x, y - g * 0.3, '#3a2f74', 0.45)); form(c, rund(x - g * 0.76, y - g * 0.07, g * 1.52, g * 0.14, g * 0.07), farbe, sh(x + g, 0, x - g * 0.2, 0, '#ffffff', 0.6)); };
-const KOLLEGEN = [[300, 830, 430, 'slate', 'short', '#dfe3f6'], [500, 856, 455, 'plum', 'bun', P.g1], [1160, 850, 448, 'indigo', 'bob', '#dfe3f6'], [1400, 836, 440, 'slate', 'short', P.g1], [1620, 860, 470, 'indigo', 'short', '#dfe3f6'], [1800, 842, 430, 'plum', 'curl', '#dfe3f6']];
-export function pausenraum(ctx, t, cam, { du = 1 } = {}) {
+const kanne = (q) => { form(q, rund(-34, -690, 68, 190, 14), '#dfe6fa', sh(-34, 0, 20, 0, '#ffffff', 0.8), sh(36, 0, 6, 0, '#6d7cc4', 0.7)); form(q, rund(-30, -730, 60, 48, 10), P.g3, sh(-30, 0, 14, 0, P.g1, 0.8)); }; // Thermoskanne
+// [x, Fuß, Höhe, Mantel, Frisur, Helm, Haltung]
+const KOLLEGEN = [[250, 836, 440, 'slate', 'short', '#dfe3f6', 'redet'], [470, 846, 452, 'plum', 'bun', P.g1, 'hoert'], [1240, 852, 470, 'indigo', 'bob', '#dfe3f6', 'sitzt'], [1440, 846, 462, 'slate', 'short', P.g1, 'sitzt'], [1690, 860, 476, 'indigo', 'short', '#dfe3f6', 'kommt']];
+export function pausenraum(ctx, t, cam, { du = 1, schicht = 1 } = {}) {
   layer(ctx, cam, 0.8, (c) => { // hinter dem Fenster
     form(c, kasten(1000, 40, 900, 560), '#3a4aa0', sh(1500, 560, 1450, 120, '#b9a8d4', 0.85));
     dampf(c, t, 1350, 190, { breit: 60, hoch: 230, wind: 90, ton: 'dunkel', a: 0.85, n: 10 }); kuehlturm(c, 1350, 560, 300, 372, { farbe: '#6a72b4', hell: '#dcdff6', dunkel: '#262e72' });
@@ -630,21 +748,26 @@ export function pausenraum(ctx, t, cam, { du = 1 } = {}) {
   layer(ctx, cam, 1, (c) => {
     // Wand mit ausgespartem Fenster
     c.save(); c.beginPath(); c.rect(-300, -300, 2520, 1700); c.rect(1080, 96, 700, 400); c.clip('evenodd');
-    platteDrauf(c, nachtplatte('pause', [820, 260, 900], [[0, '#1a2566'], [0.3, '#2c3c8a'], [0.6, '#5b6eb8'], [0.85, '#a3addc'], [1, '#d8d6e2']]));
+    platteDrauf(c, nachtplatte('pause lampe', [820, 200, 820], LAMPE));
     form(c, kasten(-300, 560, 2520, 10), rgba('#1d2a70', 0.5)); form(c, kasten(-300, 570, 2520, 230), rgba('#24327c', 0.35));
     c.restore();
     for (const [a, b] of [[[1070, 90], [1790, 90]], [[1070, 500], [1790, 500]], [[1075, 90], [1075, 500]], [[1785, 90], [1785, 500]], [[1430, 90], [1430, 500]]]) strich(c, [a, b], '#e4e9fb', 18, { rund: false });
     for (let i = 0; i < 6; i++) { // sechs Blechspinde
-      const x = 90 + i * 128; form(c, kasten(x, 210, 122, 560), i === 3 ? '#8794d8' : '#6f80cc', sh(x + 122, 210, x + 20, 500, '#dfe6fa', 0.75), sh(x, 770, x + 60, 520, '#2b3780', 0.7));
+      const x = 90 + i * 128; form(c, kasten(x, 210, 122, 560), i === 3 ? '#8a7aa8' : '#6a6aac', sh(x + 122, 210, x + 20, 500, '#ffdcae', 0.8), sh(x, 770, x + 60, 520, '#2b2f74', 0.75));
       for (let k = 0; k < 3; k++) strich(c, [[x + 34, 246 + k * 16], [x + 88, 246 + k * 16]], '#2b3780', 5); form(c, rund(x + 96, 470, 10, 44, 4), '#e4e9fb');
     }
-    form(c, kasten(-300, 770, 2520, 600), '#2c3a88', sh(820, 770, 760, 1000, '#8c9adc', 0.75), sh(0, 1200, 0, 960, '#141d5a', 0.7));
-    halo(c, 820, 60, 560, '#fff0c8', 0.55); strich(c, [[820, -300], [820, 30]], '#141d5a', 8); form(c, [[720, 74], [770, 24], [870, 24], [920, 74]], P.cream, sh(720, 0, 860, 0, '#ffffff', 0.8)); form(c, oval(820, 76, 96, 14), P.g0);
-    for (const [i, [x, y, h, look, hair, hut]] of KOLLEGEN.entries()) {
+    form(c, kasten(-300, 770, 2520, 600), '#2e2f74', sh(820, 770, 760, 1000, '#d8a08c', 0.8), sh(0, 1200, 0, 960, '#141d5a', 0.7));
+    halo(c, 820, 60, 620, '#ffdf9e', 0.8); strich(c, [[820, -300], [820, 30]], '#141d5a', 8); form(c, [[720, 74], [770, 24], [870, 24], [920, 74]], P.cream, sh(720, 0, 860, 0, '#ffffff', 0.8)); form(c, oval(820, 76, 96, 14), P.g0);
+    form(c, kasten(1110, 720, 460, 26), '#a9744c', sh(1110, 0, 1400, 0, '#ffd9a0', 0.8)); form(c, kasten(1110, 746, 460, 14), '#4a2c3c'); for (const bx of [1140, 1520]) form(c, kasten(bx, 760, 22, 92), '#4a2c3c'); // Bank
+    for (const [i, [x0, y, h, look, hair, hut, was]] of KOLLEGEN.entries()) {
+      const x = was === 'kommt' ? x0 + 300 * (1 - s2(schicht)) : x0;
       const s = x < 820 ? 1 : -1;
       form(c, [[x - 0.09 * h, y], [x + 0.09 * h, y], [x - s * 0.5 * h, y + 0.26 * h], [x - s * 0.7 * h, y + 0.24 * h]], rgba('#101850', 0.45));
-      personF(c, x, y, h, { t: t + i * 3.1, look: LOOK[look], hair, turn: s * (0.5 + 0.12 * Math.sin(t * 0.8 + i)), nod: 0.1 * Math.sin(t * 1.7 + i * 2), arms: i % 3 === 1 ? 'pocket' : 'down', l: s < 0 ? 1 : 0.3, r: s < 0 ? 0.3 : 1 });
-      helm(c, x + s * 0.012 * h, y - 0.905 * h, 0.13 * h, hut);
+      const o = { t: t + i * 3.1, look: LOOK[look], hair, nod: 0.12 * Math.sin(t * 1.7 + i * 2), l: s < 0 ? 1 : 0.3, r: s < 0 ? 0.3 : 1 };
+      const nick = was === 'redet' ? 0.012 * h * Math.sin(t * 5) : 0;
+      if (was === 'sitzt') { personF(c, x, y, h, { ...o, sit: 1, turn: 0.5 * (i % 2 ? -1 : 1), arms: 'carry', load: i % 2 ? null : kanne, hold: 1 }); helm(c, x + (i % 2 ? -1 : 1) * 0.012 * h, y - 0.692 * h, 0.13 * h, hut); }
+      else if (was === 'kommt') { personS(c, x, y, h, { ...o, flip: true, ph: (300 * s2(schicht)) / (0.6 * h), amp: clamp(5 * (1 - schicht)), arms: 'down', l: 0.3, r: 1 }); helm(c, x - 0.02 * h, y - 0.905 * h, 0.13 * h, hut); }
+      else { personS(c, x, y, h, { ...o, flip: was === 'hoert', arms: was === 'redet' ? 'open' : 'down', act: 0.35 + 0.35 * Math.sin(t * 2.6), l: was === 'hoert' ? 1 : 0.3, r: was === 'hoert' ? 0.3 : 1 }); helm(c, x + (was === 'redet' ? 0.02 : -0.02) * h, y - 0.905 * h + 0 * nick, 0.13 * h, hut); }
     }
     if (du > 0) { const [x, y, h] = [830, 920, 610]; form(c, [[x - 60, y], [x + 60, y], [x + 130, y + 130], [x - 70, y + 130]], rgba('#101850', 0.5)); personF(c, x, y, h, { t, look: LOOK.yellow, turn: 0.2 * Math.sin(t * 0.7), nod: 0.08 * Math.sin(t * 1.3), arms: 'carry', hold: 1, load: (q) => { helm(q, 0, -440, 150, P.cream); }, l: 0.9, r: 0.9 }); }
   });
@@ -653,8 +776,8 @@ export function pausenraum(ctx, t, cam, { du = 1 } = {}) {
 // ════ 1.61 · das Werkstor von außen, das Schild SOLD ════
 export const SCHILD = [960, 470, 470, 214];
 /** haengt 0..1 = Schild kommt an den Haken, schwung = Drehung in rad, kommt 0..1 = der Käufer tritt heran, wagen 0..1 = Auto rollt vor */
-export function werkstor(ctx, t, cam, { haengt = 1, schwung = 0, kommt = 1, wagen = 1 } = {}) {
-  layer(ctx, cam, 0.45, (c) => platteDrauf(c, nachtplatte('tor', [1000, 420, 1000], [[0, '#101850'], [0.25, '#24307c'], [0.55, '#5560ac'], [0.8, '#9a92c8'], [1, '#e4cbc4']])));
+export function werkstor(ctx, t, cam, { haengt = 1, schwung = 0, kommt = 1, wagen = 1, nach = 0 } = {}) {
+  layer(ctx, cam, 0.45, (c) => platteDrauf(c, nachtplatte('tor abend', [1000, 560, 900], ABEND, abendlicht(700, 180))));
   layer(ctx, cam, 0.7, (c) => { form(c, kasten(-300, 700, 2600, 700), '#36408e', sh(960, 700, 960, 900, '#a49cd0', 0.7)); kraftwerk(c, t, 1010, 712, 0.95); });
   layer(ctx, cam, 0.9, (c) => { const [x, y, h] = [560, 806, 330]; form(c, [[x - 26, y], [x + 26, y], [x - 60, y + 110], [x - 120, y + 106]], rgba('#141d5a', 0.5)); personF(c, x, y, h, { t, look: LOOK.yellow, l: 0.2, r: 1, turn: 0.45, arms: 'carry', load: (q) => helm(q, 0, -440, 150, P.cream) }); });
   layer(ctx, cam, 1, (c) => {
@@ -676,20 +799,37 @@ export function werkstor(ctx, t, cam, { haengt = 1, schwung = 0, kommt = 1, wage
   });
   layer(ctx, cam, 1.12, (c) => {
     const x = mix(2000, 1370, s2(kommt)); const y = 940;
-    if (kommt > 0) { form(c, [[x - 44, y], [x + 44, y], [x - 60, y + 130], [x - 150, y + 120]], rgba('#101850', 0.5)); personS(c, x, y, 560, { t, look: LOOK.slate, flip: true, arms: haengt > 0.02 && haengt < 1 ? 'pull' : 'down', ph: 1.6 * kommt, amp: 1 - lin(0.8, 1, kommt), l: 1, r: 0.6 }); form(c, rund(x + 14, y - 236, 122, 86, 8), P.g4, sh(x + 14, y - 230, x + 90, y - 170, P.g1, 0.8)); strich(c, [[x + 50, y - 236], [x + 54, y - 256], [x + 96, y - 256], [x + 100, y - 236]], P.g4, 8); }
+    if (kommt > 0) {
+      form(c, [[x - 44, y], [x + 44, y], [x - 60, y + 130], [x - 150, y + 120]], rgba('#101850', 0.5));
+      const ab = s2(lin(0.72, 1, kommt)); // er stellt die Tasche ab, bevor er das Schild anfasst
+      const [kx, ky] = [x + mix(-24, 118, ab), y - mix(250, 104, ab)];
+      const tasche = () => { form(c, rund(kx - 66, ky, 132, 92, 9), P.g4, sh(kx - 66, ky, kx + 20, ky + 60, P.g1, 0.85)); form(c, kasten(kx - 66, ky + 38, 132, 8), '#4a3019'); strich(c, [[kx - 26, ky], [kx - 22, ky - 22], [kx + 22, ky - 22], [kx + 26, ky]], '#4a3019', 9); };
+      if (ab > 0.5) tasche();
+      personS(c, x, y, 560, { t, look: LOOK.slate, flip: true, arms: 'carry', hold: s2(lin(0, 0.12, haengt)) * (1 - s2(lin(0, 0.55, nach))), ph: 1.6 * kommt, amp: 1 - lin(0.8, 1, kommt), l: 1, r: 0.6 });
+      if (ab <= 0.5) tasche();
+    }
     const ax = mix(-900, 60, s2(wagen)); form(c, [[ax + 420, 880], [ax + 1150, 800], [ax + 1150, 1010], [ax + 420, 930]], null, sh(ax + 420, 0, ax + 1150, 0, '#fff0c0', 0.5)); autoSeite(c, ax, 1000, 900, 0, { weg: 960 * s2(wagen), nass: false, licht: 1 });
   });
 }
 
 // ════ 1.62 bis 1.64 · drei Felder auf dem Werkshof (dieselben wie in Station E) ════
 export const hofS = (v) => { const [h, d] = [mix(9, 6.6, v), mix(11.4, 9, v)]; return stage({ x: mix(0, 4.0, v), h, d, yh: mix(700, 720, v) - (h * 1700) / d, f: 1700 }); };
-/** an(i), vertrag 0..1, helme 0..1, greift 0..1, zu 0..1 = Tor, scheibe 0..1 */
-export function felderbild(ctx, t, S, { an, du, vertrag = 0, helme = 0, greift = 0, zu = 0, scheibe = 1, name = 0 } = {}) {
+/** an(i), vertrag 0..1, helme 0..1, greift 0..1, zu 0..1 = Tor, licht 0..1 = CLAUDE hebt die Lampe, blick −1..1 */
+export function felderbild(ctx, t, S, { an, du, vertrag = 0, helme = 0, greift = 0, zu = 0, redet = 0, zeigt = 0, blick = 0, licht = 1, name = 0 } = {}) {
   flaeche(ctx, '#5a68b4');
   werkshof(ctx, t, S, { an, nurHof: true });
   daemmer(ctx, 'B hof', [960, 520, 1250], '#b4baf0', '#46529e');
-  const strahl = (i, a) => { if (a <= 0) return; const p = (x, z) => S.pt(x, 0, z); const X = [-4.4, 0, 4.4][i]; form(ctx, [[930, 170], [990, 170], p(X + 1.85, -1.75), p(X - 1.85, -1.75)], null, sh(960, 150, ...p(X, 1), '#a9f2ff', 0.34 * a * scheibe, 0.1)); };
-  if (scheibe > 0) for (const i of [0, 1, 2]) strahl(i, an(i));
+  // CLAUDE steht hinten am mittleren Feld und leuchtet mit der Handlampe auf den Hof
+  const kiP = { x: 0.1, z: 2.2, h: 2.25 };
+  const [cx, cy] = S.pt(kiP.x, 0, kiP.z); const ch = kiP.h * S.k(kiP.z);
+  const armR = armMix(ARM.haengt, ARM.hoch, licht);
+  const lampe = handOrtKi(cx, cy, ch, armR, 1); lampe[1] -= 0.05 * ch;
+  const strahl = (i, a) => { if (a <= 0) return; const p = (x, z) => S.pt(x, 0, z); const X = [-4.4, 0, 4.4][i]; form(ctx, [[lampe[0] - 8, lampe[1]], [lampe[0] + 8, lampe[1]], p(X + 1.85, -1.75), p(X - 1.85, -1.75)], null, sh(...lampe, ...p(X, 0.6), '#fff0c0', 0.42 * a, 0.1)); };
+  for (const i of [0, 1, 2]) strahl(i, an(i));
+  kiSchatten(ctx, cx, cy, ch, -0.3, 0.5, '#2a2464');
+  kiArme(ctx, 'claude', cx, cy, ch, { t, talk: redet, turn: blick, nod: -0.15, l: 0.6, r: 1, rechts: armR, links: armMix(ARM.haengt, ARM.weit, zeigt), glow: 0.5 });
+  halo(ctx, ...lampe, 0.5 * ch, '#fff0c0', 0.8 * licht); form(ctx, rund(lampe[0] - 0.035 * ch, lampe[1] - 0.05 * ch, 0.07 * ch, 0.1 * ch, 4), P.g2, sh(lampe[0], lampe[1] + 9, lampe[0], lampe[1] - 9, P.g0, 0.9));
+  type(ctx, 'CLAUDE', cx, cy - ch - 14, { size: 30, font: 'sans', weight: 700, sp: 5, align: 'center', color: '#1b2566' });
   const auf3 = (x, y, z) => S.pt(x, y, z);
   if (vertrag > 0) { // Vertrag steht im ersten Feld
     const k = S.k(0.9); const [x, y] = auf3(-5.3, 0, 0.9); const h = 2.7 * k * bkk(vertrag); const w = 2.0 * k;
@@ -701,11 +841,10 @@ export function felderbild(ctx, t, S, { an, du, vertrag = 0, helme = 0, greift =
   if (zu > 0 || S.x > 1) { // Rolltor am Rand des dritten Felds
     const [x, h] = [6.35, 2.3]; const z1 = 3.4; const z0 = mix(3.2, -1.9, zu);
     for (const z of [3.5, -2]) strich(ctx, [auf3(x, 0, z), auf3(x, h + 0.3, z)], '#33285c', 0.24 * S.k(z), { rund: false });
-    for (let z = z0; z <= z1; z += 0.42) strich(ctx, [auf3(x, 0.1, z), auf3(x, h, z)], '#e4e9fb', Math.max(3, 0.07 * S.k(z)));
+    for (let z = z0; z <= z1; z += 0.42) strich(ctx, [auf3(x, 0.1, z), auf3(x, h, z)], '#e4e9fb', Math.max(3, 0.07 * S.k(z)) * lin(0, 0.36, z1 - z) + 0.01);
     for (const y of [0.12, h / 2, h]) strich(ctx, [auf3(x, y, z0), auf3(x, y, z1)], '#e4e9fb', 0.1 * S.k(0));
   }
   if (du) { const k = S.k(du.z); const [x, y] = auf3(du.x, 0, du.z); form(ctx, [[x - 0.16 * k, y], [x + 0.16 * k, y], [x + 0.95 * k, y + 0.4 * k], [x + 0.6 * k, y + 0.42 * k]], rgba('#2a2464', 0.5)); personS(ctx, x, y, 1.75 * k, { t, look: LOOK.yellow, ph: du.ph, amp: du.amp, arms: du.arm ?? 'down', act: du.act ?? 0, l: 0.6, r: 1 }); if (greift >= 1) helm(ctx, x + 0.02 * k, y - 1.58 * k, 0.24 * k, P.g2); }
-  if (scheibe > 0) maschine(ctx, 'claude', 960, mix(-200, 150, s2(scheibe)) + osc(t, 4, 0, 1), 78, { t, on: 1, schrift: 30 });
 }
 const bkk = (u) => { const v = clamp(u) - 1; return 1 + 2.4 * v ** 3 + 1.4 * v ** 2; };
 
@@ -744,8 +883,8 @@ export function tropfenbild(c, t, x, y, h, was, { reif = 1 } = {}) {
 }
 /** eins, zwei = Höhe 0..1 der Tropfen, faellt1 = px, die der erste gefallen ist */
 export function letzteTropfen(ctx, t, cam, { eins = 1, zwei = 0, faellt1 = 0 } = {}) {
-  layer(ctx, cam, 0.5, (c) => platteDrauf(c, nachtplatte('letzte', [560, 520, 950])));
-  layer(ctx, cam, 0.8, (c) => { form(c, (q) => q.ellipse(960, 1270, 1700, 330, 0, 0, TAU), WASSER.grund, sh(0, 940, 0, 1080, '#4468bc', 0.85), sh(-200, 1000, 700, 1080, '#7f9ce0', 0.5)); for (let i = 0; i < 4; i++) { const u = (((t * 0.35 + i / 4) % 1) + 1) % 1; strich(c, Array.from({ length: 41 }, (_, k) => [960 + (60 + 620 * u) * Math.cos((k / 40) * TAU), 1040 + (60 + 620 * u) * 0.14 * Math.sin((k / 40) * TAU)]), rgba('#c4d6ff', 0.4 * (1 - u)), 4); } });
+  layer(ctx, cam, 0.5, (c) => { platteDrauf(c, nachtplatte('letzte dorf', [560, 480, 780], [[0, '#0a1040'], [0.3, '#182260'], [0.6, '#2f3f90'], [1, '#8f92cc']])); halo(c, 1400, 930, 900, '#ff9c4a', 0.8, { flat: 0.36 }); halo(c, 240, 930, 640, '#ff9c4a', 0.55, { flat: 0.34 }); });
+  layer(ctx, cam, 0.8, (c) => { form(c, (q) => q.ellipse(960, 1270, 1700, 330, 0, 0, TAU), WASSER.grund, sh(0, 940, 0, 1080, '#4468bc', 0.85), sh(-200, 1000, 700, 1080, '#7f9ce0', 0.5), sh(1700, 940, 1300, 1080, '#e89a62', 0.6)); for (let i = 0; i < 4; i++) { const u = (((t * 0.35 + i / 4) % 1) + 1) % 1; strich(c, Array.from({ length: 41 }, (_, k) => [960 + (60 + 620 * u) * Math.cos((k / 40) * TAU), 1040 + (60 + 620 * u) * 0.14 * Math.sin((k / 40) * TAU)]), rgba('#c4d6ff', 0.4 * (1 - u)), 4); } });
   layer(ctx, cam, 1, (c) => {
     if (eins > 0) { const h = 560 * eins; tropfenbild(c, t, 960, 176 + h * 0.5 + faellt1, h, 'kuh', { reif: clamp(eins * 1.6 - 0.4) }); }
     if (zwei > 0) { const h = 560 * zwei; tropfenbild(c, t, 960, 176 + h * 0.5, h, 'beton', { reif: clamp(zwei * 1.6 - 0.4) }); }
@@ -815,11 +954,11 @@ const oldtimer = () => soft('B oldtimer', 760, 480, (c) => { // Schwaden in Form
 export const FAECHER2 = [[1150, 400, 200], [1610, 400, 200]];
 /** laeuft 0..1 = Fächer drehen, alt 0..1 = der Schwaden von 1900 kommt heran */
 export function faecherwand(ctx, t, cam, { laeuft = 1, alt = 0, dreh = 0 } = {}) {
-  layer(ctx, cam, 0.45, (c) => platteDrauf(c, nachtplatte('faecher', [330, 300, 1050])));
+  layer(ctx, cam, 0.45, (c) => platteDrauf(c, nachtplatte('faecher frueh', [260, 420, 900], FRUEH, abendlicht(740, 170))));
   layer(ctx, cam, 1, (c) => {
     // die Emaillewand der Wanne, von der Seite, unten Fels
-    form(c, (q) => { q.moveTo(900, -300); q.lineTo(2400, -300); q.lineTo(2400, 800); q.lineTo(980, 800); q.bezierCurveTo(930, 560, 900, 200, 900, -300); q.closePath(); }, '#8794cc', sh(880, 0, 1300, 100, '#e8e8ee', 0.85), sh(2300, 800, 1500, 500, '#5a6ab4', 0.8));
-    form(c, [[-300, 760], [600, 742], [980, 778], [2400, 760], [2400, 1500], [-300, 1500]], '#2f3a86', sh(200, 740, 420, 980, '#8c98da', 0.75), sh(2300, 1300, 1300, 900, '#141c58', 0.8));
+    form(c, (q) => { q.moveTo(900, -300); q.lineTo(2400, -300); q.lineTo(2400, 800); q.lineTo(980, 800); q.bezierCurveTo(930, 560, 900, 200, 900, -300); q.closePath(); }, '#8794cc', sh(880, 0, 1360, 100, '#ffe6c8', 0.9), sh(2300, 700, 1400, 300, '#3c4a9c', 0.85));
+    form(c, [[-300, 760], [600, 742], [980, 778], [2400, 760], [2400, 1500], [-300, 1500]], '#2f3a86', sh(200, 740, 420, 980, '#c98a90', 0.75), sh(2300, 1300, 1300, 900, '#141c58', 0.8));
     const w = wuerfel('B fels', 391, 160); for (let i = 0; i < 34; i++) { const [x, y] = [-100 + 2200 * w[i], 830 + 300 * w[40 + i]]; form(c, [[x, y], [x + 60 + 80 * w[80 + i], y - 14], [x + 90 + 60 * w[80 + i], y + 26], [x + 20, y + 34]], rgba('#5a69b8', 0.4)); }
     // Rohre hinab in den Stein, das Gebundene wird fest
     for (const [i, [x, y, r]] of FAECHER2.entries()) {
@@ -830,8 +969,8 @@ export function faecherwand(ctx, t, cam, { laeuft = 1, alt = 0, dreh = 0 } = {})
       c.save(); c.translate(x, y); c.rotate(dreh * (i ? 1.05 : 1) + i); for (let k = 0; k < 6; k++) { c.rotate(TAU / 6); form(c, (q) => blob(q, [[10, -20], [44, -r * 0.6], [70, -r * 0.92], [4, -r * 0.96], [-34, -r * 0.6]]), '#7f95de', sh(-40, -r, 50, -40, '#eef3ff', 0.85)); } form(c, kreis(0, 0, 36), P.g2, sh(-30, -30, 14, 14, P.g0, 0.9)); c.restore();
       strich(c, [[x - r, y], [x + r, y]], rgba('#dfe6fa', 0.8), 7); strich(c, [[x, y - r], [x, y + r]], rgba('#dfe6fa', 0.8), 7);
     }
-    const bild = schwade('luft', 392, ['#8a82b8', '#e4def2'], 16);
-    for (let k = 0; k < 9; k++) { const u = (((t * 0.16 + k / 9) % 1) + 1) % 1; const ziel = FAECHER2[k % 2]; const v = u ** 1.5; const [x, y] = [mix(-240, ziel[0], v), mix(140 + (k * 211) % 520, ziel[1], v)]; const g = 0.42 * (1 - 0.8 * v); c.save(); c.globalAlpha *= 0.7 * laeuft * lin(0, 0.1, u) * (1 - lin(0.86, 1, u)); c.drawImage(bild, x - 600 * g, y - 250 * g, 1200 * g, 500 * g); c.restore(); }
+    const bild = schwade('luft dunkel', 392, ['#4a3f74', '#a88cae'], 14);
+    for (let k = 0; k < 9; k++) { const u = (((t * 0.16 + k / 9) % 1) + 1) % 1; const ziel = FAECHER2[k % 2]; const v = u ** 1.5; const [x, y] = [mix(-240, ziel[0], v), mix(140 + (k * 211) % 520, ziel[1], v)]; const g = 0.42 * (1 - 0.8 * v); c.save(); c.globalAlpha *= 0.85 * laeuft * lin(0, 0.1, u) * (1 - lin(0.86, 1, u)); c.drawImage(bild, x - 600 * g, y - 250 * g, 1200 * g, 500 * g); c.restore(); }
     if (alt > 0) { const v = alt; const rein = lin(0.72, 1, v); const x = mix(-420, 760, s2(lin(0, 0.72, v))) + 390 * rein ** 1.6; const g = mix(1.08, 0.12, rein ** 1.5); c.save(); c.translate(x, mix(430, 400, v) + osc(t, 9, 0, 1.4)); c.rotate(-0.04 + 0.5 * rein ** 2); c.scale(g, g * (1 - 0.3 * rein)); c.globalAlpha *= lin(0, 0.1, v) * (1 - lin(0.95, 1, v)); c.drawImage(oldtimer(), -380, -240, 760, 480); c.restore(); }
   });
 }
@@ -978,11 +1117,12 @@ export const radkippt = ({ radA, radB, hinten, dreh, lead = 0.35, dur = 1.05 }) 
   fn(ctx, u, before, after, t) {
     if (u <= 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    const [a, b] = [radA(t), radB(t)]; const q = gleit(u);
-    ctx.save(); const z = 1 + 0.5 * s2(lin(0, 0.7, u)); ctx.translate(a[0], a[1]); ctx.scale(z, z); ctx.translate(-a[0], -a[1]); before(ctx); ctx.restore();
-    ctx.save(); ctx.globalAlpha *= s2(lin(0.12, 0.62, u)); hinten(ctx, t); ctx.restore();
-    const [x, y, rx, ry] = [mix(a[0], b[0], q), mix(a[1], b[1], q), mix(a[2], b[2], q), mix(a[3], b[2], s2(lin(0.05, 0.95, u)))];
+    const [a, b] = [radA(t), radB(t)]; const q = gleit(lin(0.3, 1, u)); // erst wenn das alte Bild weg ist, wandert das Rad
+    ctx.save(); const z = 1 + 1.1 * s2(lin(0, 0.6, u)); ctx.translate(a[0], a[1]); ctx.scale(z, z); ctx.translate(-a[0], -a[1]); before(ctx); ctx.restore();
+    ctx.save(); ctx.globalAlpha *= s2(lin(0.24, 0.42, u)); hinten(ctx, t); ctx.restore();
+    const [x, y, rx, ry] = [mix(a[0], b[0], q), mix(a[1], b[1], q), mix(a[2] * z, b[2], q), mix(a[3] * z, b[2], s2(lin(0.28, 0.96, u)))];
     ctx.save(); ctx.globalAlpha *= lin(0, 0.14, u); ctx.translate(x, y); ctx.scale(rx / 330, ry / 330); grossrad(ctx, 0, 0, 330, { dreh: mix(dreh(t) - 1.2, dreh(t), q), t }); ctx.restore();
+    if (u > 0.86) { ctx.save(); ctx.globalAlpha *= lin(0.86, 1, u); after(ctx); ctx.restore(); }
   },
 });
 /** Naht A → B: `out` für 1.38 (Station A). Das letzte Bild von A zeigt dieselbe dunkle Wasserfläche mit der Kante y 700 und CLAUDE gespiegelt bei (960, 800); am einfachsten mit see(ctx, t, {}) selbst gezeichnet */

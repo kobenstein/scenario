@@ -32,15 +32,16 @@ export default (T) => {
     const greift = sanft(t, z.ende - 0.35, z.ende + 0.45);
     const kommt = sanft(t, z.nein + 0.1, z.nein + 1.0);
     const auf = 0.34 + 0.1 * Math.sin(t * 3.4) * (1 - greift);
-    const sx = mix(mix(-1250, -740, kommt), 420, weg);
+    const sx = mix(mix(-1250, -740, kommt), 1500, weg);
+    const neigt = -0.8 * sanft(t, z.ende + 0.4, z.ende + 1.1);
     const sy = schnitt + 210 * Math.sin(Math.PI * 0.5 * weg);
     const blattY = glide(t, [[z.firma, 56], [z.kostet - 0.5, 40], [z.kostet + 0.35, -430], [z.nein - 0.15, -440], [z.nein + 0.75, -596], [s.b + 1, -610]]);
     return {
       da: 1 - (1 - lin(s.a - 0.2, s.a + 0.55, t)) ** 3, offen: lin(z.firma - 0.2, z.firma + 0.7, t), blattY,
       titel1: at(t, s.w('Starting') - 0.1, 0.4), titel2: at(t, s.w('green electricity') - 0.15, 0.5), halme: lin(s.w('green electricity') - 0.1, s.w('green electricity') + 1.3, t),
       balken: at(t, z.kostet - 0.05, 0.6), mehr: at(t, s.w('little more') - 0.05, 0.5), nein: at(t, s.w('tell us') - 0.35, 0.45),
-      schere: t > z.nein ? [sx, sy, mix(0, 0.7, weg), Math.abs(auf) * (1 - 0.7 * greift)] : null,
-      hand: greift > 0 ? [960 + sx + mix(420, -120, greift), blattY + sy + mix(1000, 96, greift)] : null,
+      schere: t > z.nein ? [sx, sy, neigt, Math.abs(auf) * (1 - 0.8 * greift)] : null,
+      hand: greift > 0 ? [960 + sx, blattY + sy, neigt, greift] : null,
     };
   };
   const mattenCam = (t, s) => ({ x: 0, y: 0, z: kf(t, [[s.a - 0.6, 1.12], [s.a + 1.2, 1.02, s2], [s.b, 1.0, s2]]) });
@@ -211,12 +212,12 @@ export default (T) => {
   const wegeP = (t, s) => {
     const z = wegZeit(s);
     const [easy, cheap, auch] = [s.w('easy way'), s.w('cheaper'), s.w('too.')];
-    const roll = lin(easy - 0.75, cheap + 0.25, t);
-    const x = kf(t, [[s.a - 0.6, 430], [z.stolper + 0.02, 1006, (v) => v], [z.stolper + 0.5, 1034], [z.stolper + 1.15, 846, s2], [cheap - 0.35, 846], [s.b + 1, 1330, (v) => v]]);
+    const roll = lin(easy - 0.5, cheap + 0.4, t);
+    const x = kf(t, [[s.a - 0.6, 430], [z.stolper + 0.02, 1006, (v) => v], [z.stolper + 0.5, 1034], [z.stolper + 1.15, 700, s2], [easy - 0.1, 690], [s.b + 1, 1330, (v) => v]]);
     return {
-      stufe: bk(lin(s.w('bill') - 0.25, s.w('go up') + 0.35, t), 1.3), roll: s2(roll),
-      du: { x, stolpert: lin(z.stolper - 0.02, z.stolper + 0.75, t), geht: t < z.stolper ? 1 - lin(z.stolper - 0.1, z.stolper, t) : t < cheap - 0.35 ? 0.7 * Math.sin(Math.PI * lin(z.stolper + 0.5, z.stolper + 1.15, t)) : lin(cheap - 0.35, cheap - 0.1, t) },
-      ki: lin(z.regel + 0.05, easy - 0.7, t), sie: t > z.regel - 0.1 ? mix(-170, 620, s2(lin(z.regel, cheap - 0.25, t)) * 0.35 + 0.65 * lin(z.regel, cheap - 0.25, t)) : null, geht: 1 - sanft(t, cheap - 0.5, cheap - 0.25),
+      stufe: bk(lin(s.w('bill') - 0.25, s.w('go up') + 0.35, t), 1.3), roll: s2(roll), ueber: lin(cheap + 0.4, s.b - 0.2, t),
+      du: { x, stolpert: lin(z.stolper - 0.02, z.stolper + 0.75, t), geht: t < z.stolper ? 1 - lin(z.stolper - 0.1, z.stolper, t) : t < easy - 0.1 ? 0.7 * Math.sin(Math.PI * lin(z.stolper + 0.5, z.stolper + 1.15, t)) : lin(easy - 0.1, easy + 0.15, t) },
+      ki: lin(z.regel - 0.05, easy - 0.55, t), schiebt: sanft(t, easy - 0.85, easy - 0.5) * (1 - 0.6 * sanft(t, cheap + 0.1, cheap + 0.6)), ruft: sanft(t, z.regel + 0.6, z.regel + 0.8) * (1 - sanft(t, easy - 0.6, easy - 0.3)), sie: t > z.regel - 0.1 ? mix(-170, 620, s2(lin(z.regel, cheap - 0.25, t)) * 0.35 + 0.65 * lin(z.regel, cheap - 0.25, t)) : null, geht: 1 - sanft(t, cheap - 0.5, cheap - 0.25),
       text: (c) => {
         const farbe = '#fff6dc';
         type(c, 'THE EASY WAY', 90, 152, { size: 104, color: farbe, a: at(t, easy - 0.1, 0.4) });

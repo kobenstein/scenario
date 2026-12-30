@@ -116,9 +116,10 @@ function wasserflaeche(c, t, { wasser, ry, morgen, trifft, spiegel, licht }) {
  * wanne(ctx, x, y, breite, { t, wasser, licht, morgen, ry, fuesse, trifft, spiegel, auf }): die riesige weiße Emaille-Wanne auf Löwenfüßen, ohne Hahn und ohne Landschaft.
  * x, y = Boden mitten zwischen den Füßen · breite = Breite des Rands in px (Höhe 0,41 × breite) · wasser 0..1 = Stand · licht −1 | 1 = Seite, von der das Licht kommt · morgen 0..1
  * ry = halbe Höhe der Öffnung in Einheiten, größer = wir sehen weiter hinein · fuesse: false lässt sie weg · trifft [x, 0..1] = wo und wie stark der Strahl ins Wasser fällt (Einheiten)
+ * dorf 0..1 = warmes Licht von unten am Bauch
  * auf(c, { ry }) malt auf den Bauch, etwa mit aufWanne() · hinten(c), vorn(c) = etwas, das am hinteren Rand hinter dem vorderen steht oder ganz davor
  */
-export function wanne(ctx, x, y, breite, { t = 0, wasser = 0.8, licht = -1, morgen = 0, ry = 84, fuesse = true, trifft = null, spiegel = 1, auf = null, hinten = null } = {}) {
+export function wanne(ctx, x, y, breite, { t = 0, wasser = 0.8, licht = -1, morgen = 0, ry = 84, fuesse = true, trifft = null, spiegel = 1, auf = null, hinten = null, dorf = 0 } = {}) {
   const e = emaille(morgen);
   scaled(ctx, x, y, breite / 1000, (c) => {
     if (fuesse) for (const s of [-1, 1]) loewenfuss(c, s * 236, -26, 0.66, s, { hell: 0.25 + 0.35 * morgen, licht, morgen });
@@ -141,6 +142,7 @@ export function wanne(ctx, x, y, breite, { t = 0, wasser = 0.8, licht = -1, morg
       sh(-licht * 500, -180, -licht * 230, -230, e.tief, 0.75),
       sh(0, -44, 0, -190, e.schatten, 0.9),
       sh(0, -40, 0, -112, e.tief, 0.7),
+      ...(dorf > 0 ? [sh(-140, -36, -90, -150, '#ffb35c', 0.62 * dorf), sh(-300, -90, -210, -190, '#ffb35c', 0.4 * dorf)] : []), // das Dorf leuchtet von unten herauf
       (q) => {
         // der Glanz: ein schmales Fenster aus Licht, das der Rundung folgt
         form(q, (p) => blob(p, [[licht * 404, -322], [licht * 372, -316], [licht * 352, -214], [licht * 300, -140], [licht * 320, -136], [licht * 384, -204]].map(([px, py]) => [px, py + ry * 0.35])), rgba('#ffffff', 0.55 + 0.2 * morgen));
@@ -168,14 +170,15 @@ export function aufWanne(c, { ry }, text, { size = 74, tief = 130, share = 1, fa
   const stil = { size, font, weight, sp };
   const weite = widthOf(c, text, stil);
   const radius = 500 - 0.06 * tief;
+  const biegung = ry * 0.92 * clamp(1 - tief / 330); // der Bauch wird nach unten flacher, die Zeilen mit ihm
   for (let i = 0; i < text.length; i++) {
     const an = s2(lin(i / text.length, (i + 3) / (text.length + 2), share));
     if (an <= 0) continue;
     const m = widthOf(c, text.slice(0, i), stil) + widthOf(c, text[i], stil) / 2 - weite / 2;
     const w = mitte + m / radius;
     c.save();
-    c.translate(radius * Math.sin(w), MASS.rand + tief + ry * 0.9 * Math.cos(w) + 8 * (1 - an));
-    c.transform(Math.cos(w), -Math.sin(w) * (ry / radius) * 0.9, 0, 1, 0, 0);
+    c.translate(radius * Math.sin(w), MASS.rand + tief + ry * 0.9 - biegung * (1 - Math.cos(w)) + 8 * (1 - an));
+    c.transform(Math.cos(w), -Math.sin(w) * (biegung / radius), 0, 1, 0, 0);
     type(c, text[i], 0, 0, { ...stil, align: 'center', color: farbe, a: a * an });
     c.restore();
   }
@@ -246,7 +249,7 @@ function standrohr(c, hell, morgen) {
   const d = unten - oben;
   const x = ORT.saeule;
   const [li, gr, sc] = [stufe('#6d78b8', P.g1, hell), stufe('#343c7c', P.g3, hell), stufe('#141a48', stufe(P.g5, '#7a4a34', morgen), hell)];
-  form(c, (q) => { q.moveTo(x - d * 0.6, oben); q.bezierCurveTo(x + d * 0.35, oben, x + d * 0.5, oben + d * 0.3, x + d * 0.5, oben + d); q.lineTo(x + d * 0.5, 960); q.lineTo(x - d * 0.5, 960); q.lineTo(x - d * 0.5, unten + d * 0.25); q.bezierCurveTo(x - d * 0.5, unten, x - d * 0.52, unten, x - d * 0.6, unten); q.closePath(); }, gr,
+  form(c, (q) => { q.moveTo(x - d * 0.6, oben); q.bezierCurveTo(x + d * 0.35, oben, x + d * 0.5, oben + d * 0.3, x + d * 0.5, oben + d); q.lineTo(x + d * 0.5, 1060); q.lineTo(x - d * 0.5, 1060); q.lineTo(x - d * 0.5, unten + d * 0.25); q.bezierCurveTo(x - d * 0.5, unten, x - d * 0.52, unten, x - d * 0.6, unten); q.closePath(); }, gr,
     sh(x - d * 0.5, 0, x - d * 0.06, 0, li, 0.9), sh(x + d * 0.5, 0, x - d * 0.02, 0, sc, 0.92), sh(0, 960, 0, 700, sc, 0.7));
   for (const yy of [unten + d * 0.5, unten + d * 3.1, unten + d * 5.7]) form(c, (q) => q.roundRect(x - d * 0.68, yy, d * 1.36, d * 0.3, 5), gr, sh(x - d * 0.68, 0, x, 0, li, 0.95), sh(x + d * 0.68, 0, x + d * 0.1, 0, sc, 0.9));
 }
@@ -303,7 +306,16 @@ export function wannenbild(ctx, t, cam = {}, {
   layer(ctx, cam, 0.72, (c) => { // die Hügel, auf denen die Wanne steht, mit einem Dorf
     const p = huegel(1, 884, 44, 210);
     form(c, [...p, [2700, 1500], [-700, 1500]], stufe('#17225f', '#6f5d92', m), sh(0, 1000, 0, 832, stufe('#3c4e9e', '#e7a88e', m), 0.8));
-    for (const [hx, hw] of [[84, 30], [150, 26], [212, 32], [1500, 24], [1566, 30], [1636, 24], [1890, 30]]) { const [, hy] = p.reduce((a, b) => (Math.abs(b[0] - hx) < Math.abs(a[0] - hx) ? b : a)); haeuschen(c, hx, hy + 7, hw, { an: 1 - 0.7 * m, morgen: m }); }
+    // das Dorf: winzige Häuser bis unter den Bauch, ihr Licht hängt als warmer Dunst darüber
+    const v = zahlen('dorf', 137, 160);
+    const boden = (px) => p.reduce((a, b2) => (Math.abs(b2[0] - px) < Math.abs(a[0] - px) ? b2 : a))[1];
+    for (const [px, py, r, a] of [[300, 880, 420, 0.6], [900, 884, 560, 0.75], [1560, 884, 420, 0.55]]) halo(c, px, py, r, '#ffa24e', a * (1 - 0.8 * m), { flat: 0.34 });
+    for (let i = 0; i < 46; i++) {
+      const px = 20 + 1900 * ((i + 0.7 * v[i]) / 46);
+      haeuschen(c, px, boden(px) + 5 + 22 * v[50 + i] ** 2, 13 + 8 * v[100 + i], { an: v[(i * 3) % 160] > 0.2 ? 1 - 0.7 * m : 0, morgen: m });
+    }
+    const kx = 648; const ky = boden(kx) + 10; // der Kirchturm, der höchste Bau weit und breit
+    form(c, [[kx - 6, ky], [kx - 6, ky - 34], [kx, ky - 58], [kx + 6, ky - 34], [kx + 6, ky]], stufe('#4a56a4', '#c99a94', m), sh(kx - 7, 0, kx + 3, 0, stufe('#ffc988', '#ffe0b4', m), 0.7));
   });
   let rad = null;
   layer(ctx, cam, 1, (c) => {
@@ -319,16 +331,22 @@ export function wannenbild(ctx, t, cam = {}, {
       const h = du.h ?? 62;
       if (art === 's') personS(q, dx, dy, h, { t, look: LOOK.yellow, l: 1, r: 0.6, nod: 0.3 });
     };
-    wanne(c, ORT.x, ORT.y, ORT.b, { t, wasser, morgen: m, trifft: [(hx - ORT.x) / ORT.b * 1000, strahl], spiegel, auf, hinten: (q, mm) => { if (hinten) hinten(q, mm); } });
+    wanne(c, ORT.x, ORT.y, ORT.b, { t, wasser, morgen: m, trifft: [(hx - ORT.x) / ORT.b * 1000, strahl], spiegel, auf, dorf: 1 - m, hinten: (q, mm) => { if (hinten) hinten(q, mm); } });
     if (du) person(c, 's');
     const h = hahn(c, hx, hy, hg, { ansicht: 'seite', flip: true, auf: strahl, t, dreh, fall: spiegelY - hy + 6, hell, licht: 1, rohr: ORT.saeule - hx - 40, tropfen });
     rad = h.rad;
     if (leiter > 0) leiterbild(c, t, leiter, leute, m);
   });
+  layer(ctx, cam, 1.06, (c) => { // ein Schwarm zieht vor dem Bauch vorbei, klein wie Staub
+    for (let i = 0; i < 9; i++) {
+      const bx = 380 + ((t * 26 + i * 31 + 400) % 1150); const by = 690 - 0.06 * bx + 26 * Math.sin(i * 2.3) + 9 * Math.sin(t * 0.8 + i); const f = 5.5 * Math.sin(t * 9 + i * 1.7);
+      linie(c, [[bx - 9, by - f], [bx, by], [bx + 9, by - f]], rgba(stufe('#16205c', '#5a4478', m), 0.85 * lin(380, 460, bx) * (1 - lin(1450, 1530, bx))), 2.6);
+    }
+  });
   if (wolken > 0) layer(ctx, cam, 1.12, (c) => { // Wolken ziehen vor dem Bauch vorbei: so hoch ist sie
     c.save();
     c.globalAlpha *= 0.62 * wolken;
-    const farben = [stufe('#8d9ad6', '#ffd9bc', m, 4), stufe('#d5daf4', '#fff3dc', m, 4)];
+    const farben = [stufe('#8a7fb8', '#ffd9bc', m, 4), stufe('#f0cfb0', '#fff3dc', m, 4)]; // von unten warm
     c.drawImage(wolkenbank(`a${Math.round(m * 4)}`, 151, farben), -560 + 26 * Math.sin(t * 0.13) + t * 5 % 40, 676, 1240, 210);
     c.drawImage(wolkenbank(`b${Math.round(m * 4)}`, 152, farben), 1180 + 20 * Math.sin(t * 0.11 + 1), 716, 1180, 190);
     c.restore();
@@ -336,8 +354,8 @@ export function wannenbild(ctx, t, cam = {}, {
   layer(ctx, cam, 1.34, (c) => { // der nächste Hügel, dicht vor uns
     const p = huegel(3, 984, 60, 330);
     form(c, [...p, [2700, 1700], [-700, 1700]], stufe('#0b1140', '#453868', m), sh(0, 1090, 0, 930, stufe('#22307a', '#b9788a', m), 0.7));
-    for (const [tx, ty, sd, k] of [[610, 846, 1, 1], [1010, 850, 2, 0.8], [1500, 856, 3, 1.1], [-60, 872, 4, 1.05]]) c.drawImage(tannen(`${sd} ${Math.round(m * 4)}`, 160 + sd, [stufe('#0a103c', '#3d3266', m, 4), stufe('#2c3c88', '#a8708c', m, 4)]), tx, ty, 520 * k, 90 * k);
-    if (haus > 0) haeuschen(c, 262, 950, 92, { an: haus * (1 - 0.35 * m), morgen: m, gross: true });
+    for (const [tx, ty, sd, k] of [[-60, 4, 0.4], [170, 1, 0.42], [420, 2, 0.4], [650, 3, 0.42], [880, 4, 0.4], [1110, 1, 0.44], [1360, 2, 0.42], [1600, 3, 0.4], [1810, 4, 0.42]].map(([x0, sd0, k0]) => [x0, p.reduce((a, b) => (Math.abs(b[0] - x0 - 260 * k0) < Math.abs(a[0] - x0 - 260 * k0) ? b : a))[1] - 74 * k0, sd0, k0])) c.drawImage(tannen(`${sd} ${Math.round(m * 4)}`, 160 + sd, [stufe('#0a103c', '#3d3266', m, 4), stufe('#4a3f78', '#a8708c', m, 4)]), tx, ty, 520 * k, 90 * k);
+    if (haus > 0) haeuschen(c, 262, 950, 58, { an: haus * (1 - 0.35 * m), morgen: m, gross: true });
     const g = zahlen('gras', 154, 120);
     for (let i = 0; i < 60; i++) { const x = -200 + 2300 * g[i]; const [, y] = p.reduce((a, b) => (Math.abs(b[0] - x) < Math.abs(a[0] - x) ? b : a)); linie(c, [[x, y + 8], [x + 5 + 5 * Math.sin(t * 1.1 + i), y - 10 - 14 * g[60 + i]]], stufe('#16205c', '#6a5080', m), 3); }
   });

@@ -18,7 +18,7 @@ export default (T) => {
   // ── 4.24, 4.25 · Licht: das offene Heft · riesig: die Seiten werden Wände · ohne Ton: jemand schreibt eine Lehre, dann schreiben alle ──
   const heftCam = (t, s) => {
     const kanal = s.r(R('This channel wants'));
-    return { x: glide(t, [[s.a + 0.2, 0], [kanal + 1.4, 130], [kanal + 3.4, 60], [s.b + 1, 10]]), y: mix(0, -8, lin(s.a, s.b, t)), z: kf(t, [[s.a + 0.2, 1.0], [kanal + 1.5, 1.14, s2], [kanal + 3.3, 1.0, s2], [s.b + 1, 1.12, s2]]) };
+    return { x: glide(t, [[s.a + 0.2, 0], [kanal + 1.4, 60], [kanal + 3.4, 60], [s.b + 1, 10]]), y: mix(0, -8, lin(s.a, s.b, t)), z: kf(t, [[s.a + 0.2, 1.0], [kanal + 1.5, 1.1, s2], [kanal + 3.3, 1.0, s2], [s.b + 1, 1.12, s2]]) };
   };
   const heft = (ctx, t, s) => {
     const w = s.w('turn out well');
@@ -26,6 +26,7 @@ export default (T) => {
     heftraum(ctx, t, heftCam(t, s), {
       erste: s2(lin(s.w('came from') - 0.2, s.we('doubted') + 0.2, t)),
       puls: Math.sin(Math.PI * lin(s.w('superintelligence') - 0.1, s.we('superintelligence') + 0.4, t)),
+      hoert: s2(lin(s.w('came from') - 0.1, s.w('came from') + 0.5, t)),
       gross: fahrt(t, w - 0.15, w + 1.45),
       leute: (i) => {
         const los = w + 0.55 + [0.5, 0.25, 0.1, 0, 0.15, 0.32, 0.55][i];
@@ -301,6 +302,8 @@ export default (T) => {
       sonne: mix(0.44, 1.02, s2(lin(s.a, nacht + 0.5, t)) * 0.35 + 0.65 * lin(akku - 0.6, nacht + 0.3, t) ** 1.6),
       cl: s2(lin(s.a - 0.1, s.a + 0.4, t)),
       ge: s2(lin(gem - 0.12, gem + 0.4, t)),
+      clRede: s2(lin(s.a - 0.1, s.a + 0.35, t)) * (1 - s2(lin(gem - 0.55, gem - 0.1, t))),
+      geRede: s2(lin(gem - 0.1, gem + 0.35, t)) * (1 - s2(lin(akku + 0.2, akku + 0.8, t))),
       offen: (i) => s2(lin(0, 0.5, t - (dach - 0.12 + (i % 6) * 0.09 + (i > 5 ? 0.16 : 0)))),
       leitung: (i) => s2(lin(0, 0.85, t - (teil - 0.1 + [0.12, 0, 0.62, 0.75][i]))),
       tank: 0.12 * s2(lin(dach + 0.6, teil, t)) + 0.88 * s2(lin(akku - 0.35, nacht + 0.55, t)),

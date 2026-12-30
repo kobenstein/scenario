@@ -9,3 +9,5 @@
 | 30.12. | Bau Station D: 3.51 bis 3.98 | Agent | claude-opus-5-6 | high | 368.426 |
 | 30.12. | KI-Figuren in Station A eingebaut | Agent | claude-opus-5-6 | high | 360.076 |
 | 30.12. | Bau Station E: 4.01 bis 5.16 | Agent | claude-opus-5-6 | high | 214.358 |
+| 30.12. | Bau Station C: 3.01 bis 3.50 | Agent | claude-opus-5-6 | high | 114.349 |
+| 30.12. | Bau Station F: 5.17 bis 5.59 | Agent | claude-opus-5-6 | high | 358.748 |

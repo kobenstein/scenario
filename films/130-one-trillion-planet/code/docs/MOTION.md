@@ -48,7 +48,7 @@ Nachtblau und Indigo = Welt und Wasser · Amber und Gold = Hitze am Menschen, Li
 
 **Mäntel, eine Farbe je Person für den ganzen Film:** Gelb = „du“, auch als Arbeiter am Kohlekraftwerk. Orange = Dot Gilliam (der Mann aus Weirton, ohne Gesicht). Pflaume = die Skeptikerfigur, seit „PLAYED BY US“ sichtbar ein Kostüm; am Schluss von Akt 6 hält sie dir den Mantel hin. Der Teenager im Schluss: helles Schlafshirt in Creme. Alle anderen dunkel (Indigo, Schiefer, Petrol).
 
-**Die drei Maschinen**, immer Cyan-Scheiben, am Bau unterscheidbar und immer mit Namen: CLAUDE = ein dicker Ring. GEMINI = zwei verschränkte Ringe. GPT ASTRA = eine Scheibe mit einem Punkt auf einer Umlaufbahn. Ein gemeinsames Bauteil in `lib/zeichen.mjs`, keine Logos.
+**Die drei KIs** sind Männchen mit ihrem Logo als Kopf (Lino, 30.12.): Claude orange, Gemini blau, GPT ASTRA weiß mit dem ChatGPT-Knoten. `ki(…)` in `lib/zeichen.mjs` zeichnet die ganze Figur, `maschine(…)` nur den Kopf für kleine Plätze. Beide kommen aus `bausatz/ai-figures.mjs`. Sie reden, zeigen, streiten; Cyan bleibt das Licht der Maschinen in Technik und Plänen.
 
 ## Feste Zeichen, gemeinsame Bauteile
 `lib/zeichen.mjs` (baut der Hook-Agent, alle anderen benutzen es): die drei Maschinen, der goldene Topf mit Füllstand, der Messinghahn mit Handrad, die Wand mit zehn Hähnen, der Vorhang. `lib/wanne.mjs` (baut der Agent von Station 1): die Wanne ganz, im Schnitt und der Fliesenrand. `lib/plan.mjs` (Station B): die vier Zeichen in Tinte auf dem Handrücken. `lib/brief.mjs` (Station D): Brief und Handschuhfach.
@@ -98,6 +98,33 @@ In `pictures.tsv` steht nach dem Zeichen ⇐ das Ding, das sich verwandelt. Fehl
 | H.12 | H.13 | Rahmen und Griff fallen, das Glas des Spiegels wird der Leuchtkreis |
 | H.13 | H.14 | die Linien der Pläne werden die Rohre an der Wand, der Leuchtkreis schrumpft zum goldenen Tropfen |
 | H.15 | 1.01 | der goldene Tropfen wandert von (1390, 560) nach (960, 470) und wird das Siegel des mittleren Umschlags |
+| 1.01 | 1.02 | die drei Umschläge fliegen aus den Händen: der linke wird der Riegel vor der Glut, der mittlere der Stein YOUR JOB:, der rechte klappt zum Dach auf |
+| 1.02 | 1.04 | ein Bild: Riegel links, Dach rechts, die Kamera geht mit den Leuten nach links und mit CLAUDE und GPT ASTRA nach rechts |
+| 1.04 | 1.05 | das Dach bleibt stehen und wächst, darunter wird das Bauwerk zu deinem Haus |
+| 1.05 | 1.06 | durchs Fenster auf deinen Nachttisch, das leuchtende Telefon wächst zum Bild |
+| 1.07 | 1.08 | in die Karte auf dem Telefon hinein, sie klappt nach hinten auf den Gehweg, die Punkte des Wegs bleiben liegen |
+| 1.09 | 1.10 | das Wasser im Pappbecher breitet sich aus und ist der nächtliche Fluss |
+| 1.10 | 1.11 | am Ende des Stegs geht eine weiße Sonne auf, in ihrem Licht werden die Bohlen zu Schwellen |
+| 1.11 | 1.12 | das Straßenschild fällt auf den Asphalt und liegt als Bericht von 2009 da |
+| 1.12 | 1.13 | das Bild auf der aufgeschlagenen Seite wird der Clip C1 (`openInto`) |
+| 1.13 | 1.14 | der Clip zieht sich auf die Bautafel über den Gärten zurück (`screen`), dort steht dann NEW WALL |
+| 1.15 | 1.16 | von der Flussseite rollt eine Teppichrolle quer durchs Bild und legt den neuen Teppich aus |
+| 1.16 | 1.17 | im selben Bild: die Ecke des Teppichs schlägt um, darunter liegt das Kanalnetz |
+| 1.17 | 1.18 | im dicken Rohr läuft jetzt Gold, wir folgen ihm nach unten in den Topf |
+| 1.18 | 1.19 | die Erde wölbt sich herauf und füllt das Bild, auf ihr stehen die drei mit ihren Kellen |
+| 1.19 | 1.20 | das Gold in der Kelle von GPT ASTRA geht als Sonne auf und schrumpft zur kleinen Sonne im Fenster |
+| 1.21 | 1.22 | durch das Fenster hinaus in die Nacht |
+| 1.22 | 1.23 | im selben Land: die Kamera gleitet von den dreien zum Bohrloch, zum Rohr, zum Müllberg |
+| 1.23 | 1.24 | die Schleier sinken als Stoff herunter, decken alles zu und heben den Saum: die Steppdecke |
+| 1.26 | 1.27 | der aufgezogene Faden schießt über das Bild, wird breit und ist die Straße |
+| 1.27 | 1.28 | das Band der Straße schwillt an und ist das Rohr dicht vor uns |
+| 1.28 | 1.29 | Schwenk am Rohr entlang zum Müllberg |
+| 1.30 | 1.31 | das Bild zieht sich zum Einzelbild auf einem Filmstreifen zusammen |
+| 1.31 | 1.32 | zwei blaue Einzelbilder fallen aus dem Streifen und stehen als Eisblöcke da |
+| 1.34 | 1.35 | im selben Bild: aus Eis wird Glas, darin Gas und Rauch |
+| 1.35 | 1.36 | unter dem Glas geht es hinab in die Schichten, wo derselbe Rauch liegt |
+| 1.36 | 1.37 | die oberste Schicht kippt und ist die Rampe |
+| 1.37 | 1.38 | im selben Bild: die Kamera läuft dem Wagen voraus ans Ende der Rampe, von unten steigt der See herauf |
 | 1.38 | 1.39 | Naht A → B: die Wasserkante y 700 und das Spiegelbild von CLAUDE (960, 800) bleiben stehen (`see()` und `nahtAB` in `lib/s1b_teile.mjs`, zu benutzen von Station A) |
 | 1.39 | 1.40 | hinter dem See hebt sich eine weiße Wand aus der Nacht, wir steigen: er war das Wasser in der Wanne |
 | 1.41 | 1.42 | durch das Messing des Hahns ins aufgeschnittene Rohr |
@@ -126,6 +153,43 @@ In `pictures.tsv` steht nach dem Zeichen ⇐ das Ding, das sich verwandelt. Fehl
 | 1.73 | 1.74 | der Clip schrumpft zum Bildchen auf deinem Handrücken |
 | 1.79 | 1.80 | die Hand bleibt stehen, hinter ihr öffnet sich die Wand mit den zehn Hähnen |
 | 1.80 | 2.01 | Naht B → C: die vier Zeichen lösen sich von der Hand und werden Karten, das goldene Licht bei (1390, 560) bleibt (`nahtBC` in `lib/s1b_teile.mjs`) |
+| 2.02 | 2.03 | aus dem goldenen Tropfen neben dem Kartenhaus läuft das Blech des riesigen Topfs |
+| 2.03 | 2.04 | ein Schiff fällt dicht vor der Linse vorbei und landet im Topf hinter den Bergen |
+| 2.04 | 2.05 | Gold läuft als Saum von oben über das Bild, es kommt aus dem gekippten Topf |
+| 2.05 | 2.06 | im selben Bild: die Kamera geht zurück, zwei fehlende Töpfe stricheln sich neben den ersten |
+| 2.06 | 2.07 | wir sinken durch eine Decke hinunter über die verschneite Vorstadt |
+| 2.07 | 2.08 | durch dein helles Kellerfenster |
+| 2.08 | 2.09 | die Kellertür schwingt einmal herum |
+| 2.09 | 2.10 | das linke Angebotsblatt in der Hand des Handwerkers wächst auf uns zu |
+| 2.10 | 2.11 | im selben Bild: weiter zum zweiten Blatt |
+| 2.11 | 2.12 | ein Blatt Papier segelt vor der Linse vorbei |
+| 2.12 | 2.13 | im selben Bild: näher an deine Hände |
+| 2.13 | 2.14 | in die beiden Blätter hinein, ihre Preise sind Stufen |
+| 2.14 | 2.15 | eine riesige Münze rollt durch, klein liegt sie dann unter deiner Hand |
+| 2.15 | 2.16 | der gestrichelte Topf unter dem Boden bleibt stehen und wächst, die Erde wird zur Decke aus Kellern |
+| 2.16 | 2.17 | im selben Bild: Fahrt zum dritten, leeren Topf |
+| 2.17 | 2.18 | Schwenk nach rechts hinaus in die Prärie |
+| 2.18 | 2.19 | ein Schlauch voll Gold schwingt quer durch das Bild |
+| 2.19 | 2.20 | der Goldstrom schießt durch und füllt die Briefkästen |
+| 2.20 | 2.21 | Sturz über den gestrichelten Rand auf den Grund des dritten Topfs |
+| 2.22 | 2.23 | Staub aus dem leeren Topf zieht vor die Wand mit dem Hahn |
+| 2.24 | 2.25 | das Wasser unter dem Hahn steigt über das Bild |
+| 2.25 | 2.26 | der Kreidekreis an der Tafel fängt Feuer und ist der Herdring |
+| 2.26 | 2.27 | **harter Schnitt, Werbepause 2**: der Herdring der Erde wird die letzte 0 in 2050 |
+| 2.29 | 2.30 | das Licht am Boden unter der zweiten Zahl läuft auseinander, darin steht das Bettchen |
+| 2.30 | 2.31 | Kacheln klappen um. Davor, im selben Satz: aus dem Bettchen wird das erste eigene Zimmer |
+| 2.32 | 2.33 | drei Ringseile schnellen von unten hoch |
+| 2.34 | 2.35 | Schwenk hinauf aus dem Ring zum Podest der Murmelbahn |
+| 2.40 | 2.41 | die Mulde 2063, von der Seite gesehen, wird der volle Kreis von oben |
+| 2.41 | 2.42 | Schwenk nach unten zum Turm aus Geldbeuteln |
+| 2.42 | 2.43 | das Bild sackt in Bahnen weg wie die leeren Beutel |
+| 2.44 | 2.45 | die letzte und größte Sonne wird die Lampe der Lok |
+| 2.45 | 2.46 | der Zug rast durch das Bild, dahinter die zehn Hähne |
+| 2.46 | 2.47 | der Deckel des Werkzeugkastens klappt vorbei |
+| 2.47 | 2.48 | in das mittlere Fach hinein, zur kleinen Maschine vor dem Rauchberg |
+| 2.48 | 2.49 | Tapetenbahnen |
+| 2.49 | 2.50 | im selben Bild: hinauf in den Spiegel im Deckel |
+| 2.50 | 2.51 | durch den Spiegel hindurch zu den Leuten am Seil |
 | 2.51 | 3.01 | `nahtCD` aus `lib/s3_teile.mjs` (zu benutzen von Station C): die Person mit verschränkten Armen bleibt stehen, x 1500, Fuß y 850, 480 px, aus dem Dunkel links werden Rasen und Lampions |
 | 3.01 | 3.02 | das Gartenfest zieht sich zu einer gemalten Pappe auf einer Bühne zusammen, die Lampions hängen weiter |
 | 3.02 | 3.03 | die Pappen der Bühne fahren zu beiden Seiten weg, dahinter liegt das dunkle Verhörzimmer |
@@ -242,4 +306,4 @@ Geprüft gegen `films/MOTIVE.md` am 30.12.2026. Knapp daneben liegen: #113 Backb
 
 ## Tabu im ganzen Film (Lino 30.12.2026)
 Kein Küchentisch, Esstisch, Kaffee, Tee, Zettel am Kühlschrank, Großeltern, auch nicht im Bild. Ausnahme: der Kühlschrank in Akt 7, dort geht es wirklich um Kühlschränke.
-Die drei KIs müssen als Claude, Gemini und ChatGPT erkennbar sein. Wie sie aussehen (gezeichnete Logos oder Figuren), entscheidet Lino nach der Probe aus #129. Bis dahin werden nur Szenen ohne die KIs gebaut.
+Die drei KIs müssen als Claude, Gemini und ChatGPT erkennbar sein.
