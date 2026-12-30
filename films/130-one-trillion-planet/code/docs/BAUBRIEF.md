@@ -46,5 +46,5 @@ Nie `pkill`, nie Dateien anderer Agenten ändern, Vorschauen und Bögen nach `/t
 
 ## Clips und die drei KIs
 - **Echte Clips** (Zeilen mit Typ C) baut niemand, sie stehen in `film.mjs`. Der Satz davor endet mit einem 16:9-Rahmen, der zu seinem Bild gehört, und `out: openInto([x, y, breite])`. Der Satz danach nennt mit `screen: [x, y, breite]`, wo der Clip sich hineinschließt.
-- **KIs:** Ihr Aussehen steht noch nicht fest (Lino wählt zwischen gezeichneten Logos und Figuren). Zeichne sie nur über `maschine()` aus `lib/zeichen.mjs`, in einem ruhigen Feld von mindestens 260 × 260 px, und baue keine Geschichte, die nur mit runden Scheiben geht. Diese Bilder meldest du bei der Abgabe, sie werden später nachgezogen.
+- **KIs:** Lino hat Männchen mit dem Logo als Kopf gewählt, das Bauteil kommt aus #129 und wird später eingesetzt. Plane darum Platz für eine stehende oder sitzende Figur (etwa 260 px breit, 420 px hoch). Zeichne sie nur über `maschine()` aus `lib/zeichen.mjs`, in einem ruhigen Feld von mindestens 260 × 260 px, und baue keine Geschichte, die nur mit runden Scheiben geht. Diese Bilder meldest du bei der Abgabe, sie werden später nachgezogen.
 - Tabu im Bild: Küchentisch, Esstisch, Kaffee, Tee, Bäckerei, Zettel am Kühlschrank, Großeltern mit Enkeln.

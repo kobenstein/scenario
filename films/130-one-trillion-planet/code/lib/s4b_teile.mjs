@@ -137,7 +137,7 @@ export const MENGE = [
 ];
 
 // ════ 4.24, 4.25 · das Heft der Lehren ════
-export const DU_ZEILE = [560, 402, 640, 74]; // die freie Zeile im großen Heft [Mitte x, Mitte y, Breite, Höhe], dort fährt die Kamera hinein
+export const DU_ZEILE = [560, 262, 640, 74]; // die freie Zeile im großen Heft [Mitte x, Mitte y, Breite, Höhe], dort fährt die Kamera hinein
 const raumwand = () => memo('heft wand', () => plate(W + 300, H + 200, (x, y) => {
   const d = Math.hypot((x - 1230) / 1000, (y - 560) / 620);
   return 0.12 + 0.62 * Math.exp(-((d * 1.2) ** 2)) + 0.1 * lin(900, 0, y);
@@ -194,9 +194,12 @@ export function heftraum(ctx, t, cam, { gross = 0, erste = 1, puls = 0, leute = 
       form(c, [[720, 648 + weg], [2300, 648 + weg], [2300, 696 + weg], [690, 696 + weg]], '#6a5f94', sh(1134, 640 + weg, 1134 + 700, 660 + weg, '#d9cba8', 0.8), sh(690, 0, 800, 0, '#3b3870', 0.8));
     }
     halo(c, 1134, 520, 560 + 700 * gross, '#f3dfae', 0.5);
-    if (gross < 0.98) { // Schatten und Deckel des Hefts
+    if (gross < 0.98) { // Schatten und Deckel des Hefts, blendet aus, während die Seiten Wände werden
       const [a, b] = [s.l, s.r];
+      c.save();
+      c.globalAlpha *= 1 - lin(0.45, 0.97, gross);
       form(c, [[a[0][0] - 12, a[0][1] - 10], [a[1][0], a[1][1] - 10], [b[1][0] + 12, b[1][1] - 10], [b[2][0] + 12, b[2][1] + 10], [a[2][0], a[2][1] + 12], [a[3][0] - 12, a[3][1] + 10]], '#3b2b68', sh(a[0][0], 0, 1134, 0, '#1e1746', 0.7));
+      c.restore();
     }
     seite(c, s.l, false, gross);
     seite(c, s.r, true, gross);
@@ -209,12 +212,12 @@ export function heftraum(ctx, t, cam, { gross = 0, erste = 1, puls = 0, leute = 
       }
       if (!rechts) {
         const px = Math.hypot(ecken[1][0] - ecken[0][0], ecken[1][1] - ecken[0][1]);
-        zeileAuf(c, ecken, 0.08, 0.15, (q) => type(q, 'LESSONS', 0, 0, { size: px * 0.13, color: '#2a2456', sp: px * 0.008 }));
+        zeileAuf(c, ecken, 0.08, 0.15, (q) => type(q, 'LESSONS', 0, 0, { size: px * 0.15, color: '#2a2456', sp: px * 0.008 }));
       }
     }
     // Die erste Zeile ist von ihr: in Pflaume
     const px = Math.hypot(s.l[1][0] - s.l[0][0], s.l[1][1] - s.l[0][1]);
-    zeileAuf(c, s.l, 0.08, 0.234, (q) => tinte(q, 'easy has to be cheaper', 0, 0, px * 0.032, '#5a3a9c', erste));
+    zeileAuf(c, s.l, 0.08, 0.234, (q) => tinte(q, 'easy has to be cheaper', 0, 0, px * 0.037, '#5a3a9c', erste));
     if (gross > 0.4 && leute) LEUTE.forEach((p, i) => {
       const [, , schreibt] = leute(i);
       const ecken = p.rechts ? s.r : s.l;
@@ -1206,8 +1209,10 @@ export function australienbild(ctx, t, cam, { an, schluessel = -1 }) {
       const stil = { size: 32, font: 'sans', weight: 800, sp: 2.5, color: '#3a1c3c', a: u };
       if (i === 2) {
         const [x, y] = [ort(g.an)[0], ort(g.an)[1] - 26];
-        strich(c, [[x + 6, y], [mix(x + 6, 1318, u), mix(y, 640, u)]], P.cream, 5);
-        g.name.forEach((n, k) => type(c, n, 1300, 684 + k * 40, { ...stil, color: P.cream }));
+        // Die Linie läuft über die offene See, nicht an der Küste von New South Wales entlang
+        form(c, kreis(x + 6, y, 9), '#3a1c3c');
+        strich(c, [[x + 6, y], [mix(x + 6, 1440, u), mix(y, 606, u)]], P.cream, 5);
+        g.name.forEach((n, k) => type(c, n, 1420, 652 + k * 40, { ...stil, color: P.cream }));
       } else g.name.forEach((n, k) => type(c, n, ort(g.an)[0], ort(g.an)[1] - 18 + k * 38, { ...stil, align: 'center' }));
     });
   });
@@ -1280,7 +1285,7 @@ function hemd(c, i, sw, hell) {
 export const SPINNE = { mast: 2.22, arm: 2.05, seile: [0.8, 1.35, 1.9] };
 export const LAMPE = [2.62, 2.02, -0.2]; // die Glühbirne über der Hintertür
 /** S = Kamera, dreh = Drehung der Spinne, weg(i) 0..1 = Hemd i ist unterwegs in den Korb, korb = wie voll er ist, geh = Weg nach rechts in m, licht 0..1 = Glühbirne, dunkel 0..1 = der Abend wird Nacht */
-export function hofbild(ctx, t, S, { dreh, weg, korb = 0, geh = 0, amp = 0, licht = 0, dunkel = 0, wende = 0 }) {
+export function hofbild(ctx, t, S, { dreh, weg, korb = 0, geh = 0, amp = 0, licht = 0, dunkel = 0 }) {
   const horizont = S.Y(0, 30);
   ctx.drawImage(abendhimmel(), -200 - S.x * 20, horizont - 800);
   if (dunkel > 0) flaeche(ctx, '#1a1650', 0.42 * dunkel);
@@ -1331,7 +1336,7 @@ export function hofbild(ctx, t, S, { dreh, weg, korb = 0, geh = 0, amp = 0, lich
   }
   const dinge = linien.map((l) => ({ z: l.z + 0.02, malen: () => strich(ctx, [l.a, l.b], l.art === 'arm' ? '#aab0d8' : 'rgba(255,240,214,.85)', (l.art === 'arm' ? 0.05 : 0.016) * S.k(l.z)) }));
   // Hemden auf den Leinen
-  const mensch = [2.62 + geh, 0, -0.2];
+  const mensch = [2.62 - geh, 0, -0.35]; // er geht vor der leeren Spinne nach links hinaus
   for (let i = 0; i < 12; i++) {
     const seil = i < 8 ? 1.9 : 1.35;
     const n = i < 8 ? i % 4 : i - 8;
@@ -1395,9 +1400,8 @@ export function hofbild(ctx, t, S, { dreh, weg, korb = 0, geh = 0, amp = 0, lich
         for (let i = 1; i < 4; i++) strich(c, [[x - 190 + i * 9, y + (h * i) / 4], [x + 190 - i * 9, y + (h * i) / 4]], '#6f4566', 7);
         form(c, rund(x - 200, y - 12, 400, 28, 12), '#c98a68', sh(0, y - 14, 0, y + 14, '#f7cf98', 0.8));
       };
-    if (wende > 0.12 && wende < 0.88) personF(ctx, px, py, 1.72 * km, { t, look: LOOK.yellow, arms: 'carry', l: 0.4, r: 0.8, turn: mix(-1, 1, wende), load: (c, x, y, w, h) => { c.save(); c.translate(x, y); c.scale(mix(1, 0.8, Math.sin(Math.PI * wende)), 1); korbbild(c, 0, 0, w, 190); c.restore(); } });
-    else personS(ctx, px, py, 1.72 * km, {
-      t, look: LOOK.yellow, arms: 'carry', ph: geh / (0.6 * 1.72), amp, flip: wende < 0.5, l: geh > 0 ? 0.5 : 0.35, r: geh > 0 ? 0.6 : 0.9, nod: 0.05, loadH: 190,
+    personS(ctx, px, py, 1.72 * km, {
+      t, look: LOOK.yellow, arms: 'carry', ph: geh / (0.6 * 1.72), amp, flip: true, l: 0.35, r: 0.9, nod: 0.05, loadH: 190,
       load: korbbild,
     });
   }
@@ -1554,10 +1558,10 @@ export function hausbild(ctx, t, cam, { bogen = 1, mittag = 1, sonne = 0.5, offe
     }
   });
   layer(ctx, cam, 0.2, (c) => {
-    if (cl > 0) maschine(c, 'claude', 245, 215, 105, { t, on: cl * (1 - 0.45 * nacht), name: false });
-    type(c, 'CLAUDE', 245, 372, { size: 34, font: 'sans', weight: 700, align: 'center', sp: 6, color: stufe('#173a68', P.cream, nacht), a: cl });
-    if (ge > 0) maschine(c, 'gemini', 1675, 215, 105 * Math.max(0.02, s2(ge)), { t, on: ge * (1 - 0.45 * nacht), name: false });
-    type(c, 'GEMINI', 1675, 372, { size: 34, font: 'sans', weight: 700, align: 'center', sp: 6, color: stufe('#173a68', P.cream, nacht), a: ge });
+    if (cl > 0) maschine(c, 'claude', 245, 168, 96, { t, on: cl * (1 - 0.45 * nacht), name: false });
+    type(c, 'CLAUDE', 245, 310, { size: 34, font: 'sans', weight: 700, align: 'center', sp: 6, color: stufe('#173a68', P.cream, nacht), a: cl });
+    if (ge > 0) maschine(c, 'gemini', 1675, 168, 96 * Math.max(0.02, s2(ge)), { t, on: ge * (1 - 0.45 * nacht), name: false });
+    type(c, 'GEMINI', 1675, 310, { size: 34, font: 'sans', weight: 700, align: 'center', sp: 6, color: stufe('#173a68', P.cream, nacht), a: ge });
   });
 }
 

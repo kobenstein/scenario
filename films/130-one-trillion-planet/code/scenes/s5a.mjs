@@ -1,11 +1,12 @@
 // Film #130, Station E, Teil 2: „In Weirton, West Virginia, …“ bis zu Astras Satz über die Stadt (5.01 bis 5.20). Der Clip C6 liegt dazwischen.
 import fs from 'node:fs';
-import { bk, clamp, glide, halo, kf, lin, mix, openInto, orbitStage, P, q4, s2, spoken, stage, type, words, xo } from '../../../../bausatz/index.mjs';
+import { clamp, glide, H, halo, kf, lin, mix, openInto, orbitStage, P, q4, s2, spoken, stage, type, W, words, xo } from '../../../../bausatz/index.mjs';
 import { zeilen } from '../lib/zeichen.mjs';
+import { nahtEF } from '../lib/s5b_teile.mjs';
 import { feld, portal } from '../lib/s4b_teile.mjs';
 import {
-  ABZEICHEN, appalachen, BEIN, beinfenster, einbein, GLUTSCHEIBE, haendedruck, hallenfeld, HALLENRECHT, hallentor, helmlampe, LETZTESFENSTER, mainstreet, montagehalle, NEUHALLE, neubau, OFEN, ofenhalle, ortsschild,
-  PAPIERFENSTER, plattenfeld, scheinbild, schichtwechsel, STRASSENGLUT, TAFEL, TRIKOT, weirton, WERKTOR, ZAHL, ZIEGELWAND, zitatwand,
+  appalachen, BEIN, beinfenster, einbein, GLUTSCHEIBE, hallenfeld, HALLENRECHT, hallentor, helmlampe, LETZTESFENSTER, mainstreet, montagehalle, NEUHALLE, neubau, OFEN, ofenhalle, ortsschild,
+  PAPIERFENSTER, plattenfeld, scheinbild, schichtwechsel, SCHILD, stahlpfeiler, STRASSENGLUT, TAFEL, TRIKOT, vorstellung, weirton, WERKTOR, ZAHL, ZIEGELWAND, zitatwand,
 } from '../lib/s5a_teile.mjs';
 
 /** Beginn einer Zeile in s. Nur für `pre`: Der harte Schnitt liegt genau auf der Marke der Werbepause 4 */
@@ -34,9 +35,9 @@ export default (T) => {
   const scheinCam = (t, s) => ({ x: mix(-50, 66, s2(lin(s.a - 0.6, s.b + 0.6, t))), y: 0, z: mix(1.03, 1.1, lin(s.a - 0.6, s.b + 0.6, t)) });
   const schein = (ctx, t, s) => scheinbild(ctx, t, scheinCam(t, s), { an: (i) => s2(lin(0, 0.55, t - (s.a + [0.5, 1.15, 1.75][i]))) });
 
-  // ── 5.05 · Licht: die Glutscheibe hinter den Händen · riesig: der Händedruck · ohne Ton: am Ärmel steht die Halle ──
+  // ── 5.05 · Licht: die Glutscheibe hinter den Händen · riesig: zwei Leute von vorn · ohne Ton: auf dem Namensschild steht statt des Namens die Halle ──
   const handCam = (t, s) => ({ x: mix(-24, 24, lin(s.a - 0.6, s.b + 0.6, t)), y: 0, z: mix(1.0, 1.09, lin(s.a - 0.6, s.b + 0.6, t)) });
-  const haende = (ctx, t, s) => haendedruck(ctx, t, handCam(t, s), { zu: s2(lin(s.a - 0.5, s.a + 0.35, t)), schuettel: Math.max(0, (t - s.a - 0.35) * 1.15), auf: (i) => bk(lin(0, 0.4, t - (s.a + 0.35 + i * 0.4))) });
+  const haende = (ctx, t, s) => vorstellung(ctx, t, handCam(t, s), { auf: (i) => s2(lin(0, 0.3, t - (s.w('explain') - 0.1 + i * 0.5))) });
 
   // ── 5.06 · Licht: es geht aus · riesig: das dunkle Werk · ohne Ton: Fenster um Fenster wird blau ──
   const endeS = (t, s) => { const u = s2(lin(s.a - 0.6, s.b + 0.7, t)); return stage({ x: mix(-3, 3, u), h: mix(27, 31, u), d: mix(46, 58, u), yh: mix(226, 250, u), f: 1700 }); };
@@ -83,6 +84,7 @@ export default (T) => {
       sammeln: lin(bat + 0.1, fuenf + 0.25, t),
       halle: lin(bat - 0.05, bat + 0.7, t),
       werk: 1 - s2(lin(bat, bat + 1.2, t)),
+      streifen: 1 - s2(lin(s.w('about') - 0.3, s.w('about'), t)) * (1 - s2(lin(nein + 0.2, nein + 0.8, t))),
       schein: s2(lin(ja - 0.1, ja + 0.5, t)) * (0.85 + 0.15 * Math.sin(t * 4)) * (1 - 0.35 * s2(lin(nein, nein + 1, t))),
     });
     const a = 1 - s2(lin(bat - 0.2, bat + 0.2, t));
@@ -137,7 +139,7 @@ export default (T) => {
     const zeile = (von, bis, worte) => spoken(T, von, bis, s.a - 0.3).map((w, i) => ({ ...w, w: worte[i] ?? w.w }));
     const [aus, stadt, schluss] = [s.we('shut down'), s.w('the town'), s.r(R('That leaves the question'))];
     zitatwand(ctx, t, wandCam(t, s), {
-      rauch: 1 - lin(aus - 0.2, aus + 0.7, t),
+      still: Math.max(0, t - (aus - 0.15)),
       laternen: mix(0.45, 1, s2(lin(stadt - 0.1, stadt + 0.35, t))),
       dunkel: s2(lin(schluss - 0.42, schluss - 0.03, t)),
       text: (c) => {
@@ -149,11 +151,26 @@ export default (T) => {
     });
   };
 
+  /** Die Kamera fährt an der Hallenwand entlang nach rechts, vorbei am letzten Stahlpfeiler: dahinter beginnt die Straße mit dem Laden */
+  const amPfeiler = {
+    k: 'fn', lead: 0.45, dur: 1.15,
+    fn(ctx, u, before, after) {
+      if (u <= 0) return before(ctx);
+      if (u >= 1) return after(ctx);
+      const breit = 360;
+      const x = W + breit / 2 - q4(u) * (W + breit); // Mitte des Pfeilers
+      const teil = (malen, x0, x1, dx) => { ctx.save(); ctx.beginPath(); ctx.rect(x0, 0, x1 - x0, H); ctx.clip(); ctx.translate(dx, 0); malen(ctx); ctx.restore(); };
+      teil(before, -10, x, x - breit / 2 - W);
+      teil(after, x, W + 10, x + breit / 2);
+      stahlpfeiler(ctx, x, breit);
+    },
+  };
+
   return [
     { id: R('In Weirton'), pre: ZEILENSTART(R('In Weirton')) - T.MR(4), draw: ort, out: (next, s) => portal({ A: (t) => torfeld(talS(t, s)), B: (t) => feld(ofenCam(t, next.s), 1, OFEN), lead: 0.55, dur: 1.15, rad: 0.1 }) },
-    { id: R('His family made'), draw: ofen, out: (next, s) => portal({ A: (t) => feld(ofenCam(t, s), 1.3, [1430, 660, 200, 330]), B: (t) => feld(scheinCam(t, next.s), 1, TRIKOT), lead: 0.4, dur: 1.05, rad: 0.2 }) },
+    { id: R('His family made'), draw: ofen, out: amPfeiler },
     { id: R('In a town like that'), draw: schein, out: (next, s) => portal({ A: (t) => feld(scheinCam(t, s), 0.5, STRASSENGLUT), B: (t) => feld(handCam(t, next.s), 0.4, GLUTSCHEIBE), lead: 0.7, dur: 1.0, rad: 1 }) },
-    { id: R('It\'s how you explain'), draw: haende, out: (next, s) => portal({ A: (t) => feld(handCam(t, s), 1, [300, 525, 400, 190]), B: (t) => torfeld(endeS(t, next.s)), lead: 0.5, dur: 0.9, rad: 0.2 }) },
+    { id: R('It\'s how you explain'), draw: haende, out: (next, s) => portal({ A: (t) => feld(handCam(t, s), 1, SCHILD), B: (t) => torfeld(endeS(t, next.s)), lead: 0.5, dur: 0.9, rad: 0.2 }) },
     { id: R('Then the steel days'), draw: ende, out: (next, s) => portal({ A: (t) => { const S = endeS(t, s); const [x, y] = S.pt(0, 5, 66); const k = S.k(66); return [x, y, 34 * k, 16 * k]; }, B: (t) => plattenfeld(bauS(t, next.s)), lead: 0.08, dur: 1.05, rad: 0.04 }) },
     { id: R('And a couple of years'), draw: bau, out: (next, s) => portal({ A: (t) => hallentor(bauS(t, s)), B: (t) => HALLENRECHT(innenS(t, next.s)), lead: 0.55, dur: 1.15, rad: 0.02 }) },
     { id: R('Somebody had to help'), draw: innen, out: (next, s) => portal({ A: (t) => helmlampe(innenS(t, s)), B: (t) => { const S = schichtS(t, next.s); const [x, y] = S.pt(0, 1.7, 22); return [x, y, 14, 14]; }, lead: 0.5, dur: 1.2, rad: 1, kante: '#fffbe2' }) },
@@ -161,6 +178,6 @@ export default (T) => {
     { id: R('A town can\'t live'), draw: bein, out: (next, s) => portal({ A: (t) => feld(beinCam(t, s), 1, beinfenster(kipp(t, s))), B: (t) => feld(bergCam(t, next.s), 1, PAPIERFENSTER), lead: 0.5, dur: 1.15, rad: 0.02 }) },
     { id: R('Peter Hille works'), draw: berg, out: (next, s) => { const [x, y, w, h] = feld(bergCam(s.b, s), 1, LETZTESFENSTER); return openInto([x - w / 2, y - h / 2, w]); } },
     { id: R('Maybe that\'s why'), draw: main, screen: TAFEL, out: (next, s) => portal({ A: (t) => feld(mainCam(t, s), 1, ZIEGELWAND), B: (t) => feld(wandCam(t, next.s), 0.9, [960, 800, 1920, 800]), lead: 0.5, dur: 1.15, rad: 0.02 }) },
-    { id: R('"The planet gets'), draw: zitat }, // Naht nach Station F: das runde Licht bleibt bei x 960, y 300, 60 px, Grund #14183f; `out` liefert Station F
+    { id: R('"The planet gets'), draw: zitat, out: nahtEF },
   ];
 };

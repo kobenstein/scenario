@@ -113,8 +113,8 @@ In `pictures.tsv` steht nach dem Zeichen ⇐ das Ding, das sich verwandelt. Fehl
 | 4.47 | 4.48 | der Aufnäher MY JOB ist das erste Feld auf dem Werkshof |
 | 4.50 | 5.01 | harter Schnitt an Werbepause 4: dieselbe Tallinie, statt der Kleinstadt steht das Stahlwerk darin |
 | 5.01 | 5.02 | das glühende Hallentor ist der Ofen |
-| 5.03 | 5.04 | der orange Mantel ist das Trikot im Schaufenster |
-| 5.04 | 5.05 | die Glut am Ende der Straße ist die Lichtscheibe hinter dem Händedruck |
+| 5.03 | 5.04 | Fahrt an einem Stahlpfeiler vorbei, dahinter die Straße mit dem Schaufenster |
+| 5.04 | 5.05 | die Glut am Ende der Straße ist die Lichtscheibe hinter den beiden mit den Namensschildern |
 | 5.05 | 5.06 | der Aufnäher BLAST FURNACE ist das Hallentor im Tal, kurz bevor es ausgeht |
 | 5.06 | 5.07 | der Grundriss des dunklen Werks ist die Grundplatte der neuen Halle |
 | 5.07 | 5.08 | durch das Tor der Batteriehalle hinein |
@@ -124,7 +124,42 @@ In `pictures.tsv` steht nach dem Zeichen ⇐ das Ding, das sich verwandelt. Fehl
 | 5.17 | 5.18 | das letzte helle Fenster öffnet sich zum Clip C6 |
 | 5.18 | 5.19 | der Clip schließt sich in die leere Reklametafel über der Main Street |
 | 5.19 | 5.20 | die blanke Ziegelwand der Main Street ist die Wand mit dem Zitat |
-| 5.20 | 5.21 | die mittlere Laterne (x 960, y 300, 60 px, Grund `#14183f`) bleibt als einziges Licht stehen; `out` von 5.20 liefert Station F |
+| 5.20 | 5.21 | die mittlere Laterne (x 960, y 300, 60 px, Grund `#14183f`) bleibt als einziges Licht stehen und ist das Flutlicht der Tribüne (`nahtEF` in `lib/s5b_teile.mjs`, zu benutzen von 5.20) |
+| 5.22 | 5.23 | eine Lache unter der Tribüne läuft über das Bild, in ihr liegt die nasse Kreuzung |
+| 5.23 | 5.24 | ein Bus fährt dicht vor der Linse vorbei, dahinter stehen wir auf Radhöhe |
+| 5.24 | 5.25 | das Rad des anfahrenden Autos ist das Zifferblatt der Zapfsäule |
+| 5.25 | 5.26 | wir senken den Blick auf die nasse Straße, die Pfütze liegt schon auf der Fahrbahn mit der Linie |
+| 5.26 | 5.27 | die flache Linie läuft über den Bordstein hinaus und ist der Draht der Stromleitung |
+| 5.27 | 5.28 | im selben Bild: die Kamera weicht zurück, die Gerüste fallen, aus einem Schornstein werden viele, ein Bauzaun schiebt sich vor |
+| 5.28 | 5.29 | am Draht entlang zurück bis zum Auto |
+| 5.29 | 5.30 | mit dem Rauch nach oben, dort ist er die Wolke der Welt |
+| 5.30 | 5.31 | eine Wolkenbank zieht vor der Linse vorbei, dahinter liegt der Hafen |
+| 5.31 | 5.33 | im selben Bild: der Lichtkegel wandert Kiste um Kiste, dann fahren wir an den Anhänger heran |
+| 5.33 | 5.34 | am Kai entlang bis ans Hafentor |
+| 5.34 | 5.35 | ein Schlagbaum schwingt durchs Bild und legt die Theke frei |
+| 5.35 | 5.38 | im selben Bild: das Geschenk rutscht weg, die Schleife fällt, darin war ein Auftragsbuch, die Kamera zeigt den Schornstein im Karton |
+| 5.38 | 6.01 | durch die Hauswand nach draußen, dort lehnt die Skeptikerfigur |
+| 6.04 | 6.05 | wir fahren auf die leere Hand zu, sie bleibt deckungsgleich und ist die große Hand im Regen |
+| 6.05 | 6.06 | der Regentropfen in der Hand läuft als Wasserfarbe über das Papier |
+| 6.08 | 6.09 | eine Buchseite wird umgeschlagen |
+| 6.09 | 6.10 | im selben Bild: am Buchrücken laufen Bernstein und Blau auseinander |
+| 6.10 | 6.11 | harter Schnitt an Werbepause 5: der helle Strich im Buchrücken (x 960) ist der Spalt im Vorhang, Bernstein links, Blau rechts |
+| 6.11 | 6.12 | im selben Bild: zurück vom Spalt, bis das ganze geteilte Bett zu sehen ist |
+| 6.13 | 6.14 | durch die linke Wand hinaus in die versengten Gärten |
+| 6.14 | 6.15 | heißer Staub zieht vorbei |
+| 6.15 | 6.16 | weiter nach links zum Nachbarhaus |
+| 6.16 | 6.17 | von der Schwelle hinunter auf den Boden, dort liegt der trockene Brunnen |
+| 6.17 | 6.18 | der trockene Brunnen, von oben, ist der runde Papierfächer |
+| 6.19 | 6.20 | am Thermometer vorbei zum Fenster hinaus auf das Feld |
+| 6.20 | 6.21 | Dunst zieht über das Feld, dahinter steht dasselbe Nachbarhaus, dunkel |
+| 6.22 | 6.23 | vom leeren Eingang über das Dach zum anderen Brunnen |
+| 6.23 | 6.24 | Tapetenbahnen rollen herab, links warm, rechts blau |
+| 6.24 | 6.25 | das Laken fliegt über die Linse, dahinter ist die Zimmerdecke |
+| 6.25 | 6.26 | der Blick sinkt von der Decke auf die Tapete |
+| 6.27 | 6.28 | Wasser steigt durchs Bild und bleibt an der Emaille stehen |
+| 6.28 | 6.33 | im selben Bild: an der Wasserlinie entlang, vom Treibgut zum Löffel zum trockenen Saum |
+| 6.33 | 6.34 | hinauf zum Hahn |
+| 6.35 | 6.36 | im selben Bild: die Kamera fährt in das Futter des Mantels, bis nur noch der Zettel auf Tinte steht (Mitte x 960, y 520, 320 × 210) |
 
 ## Werbepausen
 Harter Schnitt genau an der Marke, mit Formreim: 1. Werkstor mit Schild SOLD → drei Felder auf dem Werkshof · 2. Herdring der Erde → die 0 in 2050 · 3. lange Rechnung → Papierfahne am Rednerpult · 4. Kleinstadt im Tal → Tal von Weirton · 5. Buchrücken → Spalt im Vorhang.

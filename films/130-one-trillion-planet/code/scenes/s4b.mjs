@@ -151,6 +151,13 @@ export default (T) => {
       before(ctx);
       form(ctx, umriss, rgba('#f0e6cf', v), sh(1240, 0, 700, 0, '#c5ac9c', 0.7 * v), sh(900, 900, 900, 780, '#f7eddb', 0.6 * v));
       ctx.restore();
+      const da = s2(lin(0.8, 0.98, u));
+      if (da > 0) { // Schere und Reste liegen auf dem Bogen, sobald er liegt
+        ctx.save();
+        ctx.globalAlpha *= da;
+        modell(ctx, t, next.s, { wanne: false, bogen: true });
+        ctx.restore();
+      }
       if (u > 0) {
         const [kx, ky, kz] = imBild(cam, 1, KNOPF[0], KNOPF[1]);
         const [mx, my, mz] = imBild(nach, 1, MODELL.x, MODELL.y);
@@ -163,7 +170,7 @@ export default (T) => {
         if (fest < 1) form(ctx, koerper, rgba(farbe, bei), sh(kx - 420, 0, kx + 100, 0, stufe(P.g0, '#fffaf0', auf), 0.8 * bei), sh(kx + 420, 0, kx + 60, 0, stufe(P.g3, '#a79fb4', auf), 0.7 * bei));
         if (u < 0.3) type(ctx, 'SUBSCRIBE', kx, ky + 45 * kz - 90 * Math.sin(Math.PI * auf), { size: 136 * kz, align: 'center', sp: 5, color: '#2a2150', a: bei * (1 - s2(lin(0.06, 0.3, u))) });
         if (fest > 0) {
-          form(ctx, (q) => q.ellipse(...imBild(nach, 1, MODELL.x + 90, 812).slice(0, 2), 330 * mz, 30 * mz, 0, 0, 7), rgba('#2a1f4a', 0.55 * s2(fest)));
+          form(ctx, (q) => q.ellipse(...imBild(nach, 1, MODELL.x + 90, 812).slice(0, 2), 330 * mz, 30 * mz, 0, 0, 7), rgba('#2a1f4a', 0.55 * s2(fest) * (1 - da)));
           ctx.save();
           ctx.globalAlpha *= s2(fest);
           scaled(ctx, mx, my - 90 * Math.sin(Math.PI * auf), mz, (c) => papierwanne(c, 0, 0, MODELL.b, { licht: -1, hell: 1 }));
@@ -271,9 +278,8 @@ export default (T) => {
       dreh: 0.3 + 0.62 * (t - s.a),
       weg: (i) => lin(los + i * 0.17, los + i * 0.17 + 0.55, t),
       korb: lin(los + 0.4, los + 2.4, t),
-      geh: 0.95 * Math.max(0, t - (wer - 0.35)) * lin(wer - 0.35, wer + 0.2, t),
+      geh: 1.25 * Math.max(0, t - (wer - 0.35)) * lin(wer - 0.35, wer + 0.2, t),
       amp: s2(lin(wer - 0.35, wer - 0.1, t)),
-      wende: s2(lin(wer - 0.72, wer - 0.3, t)),
       licht: s2(lin(s.w('better person') - 0.06, s.w('better person') + 0.16, t)),
       dunkel: s2(lin(nie, wer + 0.8, t)),
     });
