@@ -7,7 +7,8 @@ import {
   art, blob, canvas, circlePts, clamp, dress, flatLook, form, H, halo, layer, lin, LOOK, memo, mix, mixHex, orb, orbIn, osc, P, personF, personS, plate, prng, q4, rgba, s2, scaled, sh, soft, spline, stage, trace, type, W, widthOf, words, xo,
 } from '../../../../bausatz/index.mjs';
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
-import { maschine, topf } from './zeichen.mjs';
+import { ki, topf } from './zeichen.mjs';
+import { ARM, kiArm } from './s1b_teile.mjs';
 import { feld, flaeche, imBild, kasten, kreis, oval, rund, SKEPSIS, strich, stufe, wuerfel } from './s4b_teile.mjs';
 
 const TAU = 2 * Math.PI;
@@ -1094,7 +1095,7 @@ export const wolkenwisch = (lead = 0.75, dur = 1.5) => ({
 });
 
 // ════ 5.31 bis 5.33 · das Leuchtfeuer am Kai ════
-export const FEUER = [356, 356, 158];
+export const FEUER = [330, 822, 580]; // Claude auf der Mole: Füße x, y, Höhe. Er hält die Hafenlampe, aus ihr kommt der Kegel
 export const KISTEN = { x: 716, w: 1090, h: 206, y: [142, 354, 566] };
 const hafenhimmel = () => memo('F hafenhimmel', () => plate(W + 300, H + 200, (x, y) => clamp(0.14 + 0.5 * Math.exp(-(((x - 400) / 620) ** 2 + ((y - 420) / 420) ** 2)) + 0.3 * lin(200, 880, y)), [[0, '#0f1448'], [0.35, '#23307c'], [0.65, '#4a62a8'], [1, '#a9b4cf']], { grain: 0.3, seed: 671 }));
 const frachtkiste = (i, [farbe, hell, dunkel], offen) => art(`F frachtkiste ${i}`, KISTEN.w, KISTEN.h, (c) => {
@@ -1117,8 +1118,27 @@ const frachtkiste = (i, [farbe, hell, dunkel], offen) => art(`F frachtkiste ${i}
     form(c, kasten(618, 8, 26, h - 14), farbe, sh(618, 0, 644, 0, hell, 0.9));
   }
 }, 1.3);
-/** an(i) 0..1 = Zeile i steht im Licht · ziel = Höhe, auf die der Kegel zeigt (y) · feuer 0..1 · worte(c, i, x, y) · anhaenger 0..1 */
-export function hafen(ctx, t, cam, { an, ziel, feuer = 1, worte, anhaenger = 0 }) {
+/** Hafenlampe in der Hand: Trommel mit Linse, sie zeigt in Richtung w */
+function hafenlampe(c, x, y, w, an) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(w);
+  if (an > 0.05) halo(c, 62, 0, 190, '#c9f2fa', 0.75 * an);
+  form(c, rund(-30, -28, 60, 56, 14), '#232c74', sh(0, -30, 0, 12, '#8fa4e0', 0.8), sh(0, 32, 0, 6, '#0b0f3a', 0.7));
+  form(c, [[26, -30], [62, -42], [62, 42], [26, 30]], '#3a4798', sh(0, -44, 0, 10, '#b4c6f0', 0.8), sh(0, 46, 0, 12, '#10154a', 0.7));
+  form(c, oval(62, 0, 13, 42), '#5a6cae', orb(62, 0, 46, '#f4fdff', an), sh(62, -44, 62, 44, '#dff8fc', 0.7 * an));
+  c.restore();
+}
+/** redet 0..1 = Claude spricht · an(i) 0..1 = Zeile i steht im Licht · ziel = Höhe, auf die der Kegel zeigt (y) · feuer 0..1 · worte(c, i, x, y) · anhaenger 0..1 */
+export function hafen(ctx, t, cam, { an, ziel, feuer = 1, worte, anhaenger = 0, redet = 0 }) {
+  // Der Arm folgt dem Kegel: Schulter → Ellbogen → Lampe auf einer Geraden zur beleuchteten Zeile
+  const [kx, ky, kh] = FEUER;
+  const kk = kh / 1320;
+  const w = Math.atan2(ziel - (ky - 740 * kk), KISTEN.x + 300 - (kx + 98 * kk));
+  const hebt = s2(lin(0.35, 0.8, feuer)); // erst hängt der Arm mit der dunklen Lampe tief, dann hebt er sie
+  const wa = mix(0.9, w, hebt);
+  const [el, ha] = [[98 + 132 * Math.cos(wa + 0.16), -744 + 132 * Math.sin(wa + 0.16)], [98 + 268 * Math.cos(wa), -744 + 268 * Math.sin(wa)]];
+  const lampe = [kx + (ha[0] + 34 * Math.cos(wa)) * kk, ky + (ha[1] + 34 * Math.sin(wa) - 1.6 * Math.sin(t * 1.85)) * kk];
   layer(ctx, cam, 0.15, (c) => c.drawImage(hafenhimmel(), -150, -100));
   layer(ctx, cam, 0.45, (c) => { // Kräne und ein Schiff weit hinten
     for (const [x, h] of [[40, 300], [610, 380], [1880, 340]]) { form(c, [[x, 800], [x + 22, 800], [x + 22, 800 - h], [x, 800 - h]], '#1a2264'); strich(c, [[x - 150, 800 - h], [x + 260, 800 - h]], '#1a2264', 18); strich(c, [[x + 10, 750 - h], [x + 260, 800 - h]], '#1a2264', 6); strich(c, [[x + 10, 750 - h], [x - 150, 800 - h]], '#1a2264', 6); }
@@ -1128,11 +1148,13 @@ export function hafen(ctx, t, cam, { an, ziel, feuer = 1, worte, anhaenger = 0 }
     for (let i = 0; i < 26; i++) { const y = 822 + i * 11; const b = 120 + 60 * Math.sin(i * 2.3 + t * 1.3); strich(c, [[356 - b / 2 + 14 * Math.sin(i + t), y], [356 + b / 2, y]], rgba('#bfeaf4', 0.4 * feuer * (1 - i / 30)), 4); }
     // die Mole mit dem Turm
     form(c, [[60, 812], [650, 812], [690, 880], [20, 880]], '#2a3178', sh(356, 800, 356, 890, '#9fc4dc', 0.6));
-    form(c, [[286, 520], [426, 520], [470, 812], [242, 812]], '#c9d3ea', sh(480, 0, 360, 0, '#3a4a94', 0.8), sh(0, 820, 0, 620, '#2a3178', 0.6));
-    for (const y of [600, 710]) form(c, [[274 - (y - 600) * 0.15, y], [438 + (y - 600) * 0.15, y], [446 + (y - 600) * 0.15, y + 54], [266 - (y - 600) * 0.15, y + 54]], '#3f5cb4', sh(480, 0, 330, 0, '#1c2468', 0.8));
-    form(c, rund(250, 508, 212, 20, 6), '#1a2264');
-    maschine(c, 'claude', FEUER[0], FEUER[1], FEUER[2], { t, on: feuer, name: false });
-    type(c, 'CLAUDE', 356, 578, { size: 33, font: 'sans', weight: 700, sp: 2, align: 'center', color: '#1c2468' });
+    halo(c, kx, ky - 0.62 * kh, 330, '#ff9a6a', 0.22 + 0.14 * feuer);
+    form(c, [[kx - 78, ky + 2], [kx + 70, ky + 2], [kx - 40, ky + 50], [kx - 250, ky + 50]], null, sh(kx, ky, kx - 170, ky + 50, '#070a2c', 0.7)); // sein Schatten auf den Steinen, weg von der Lampe
+    ki(c, 'claude', kx, ky, kh, { t, on: 0.86 + 0.14 * feuer, talk: redet, turn: 0.55 * hebt, nod: 0.12 * redet, arms: 'none', glow: 0.35 + 0.25 * feuer, l: 0.45, r: 1 });
+    kiArm(c, 'claude', kx, ky, kh, -1, ARM.haengt, { t, hell: 0.5 });
+    hafenlampe(c, lampe[0], lampe[1], wa, feuer);
+    kiArm(c, 'claude', kx, ky, kh, 1, [el, ha, wa], { t, hell: 1 });
+    type(c, 'CLAUDE', kx, ky + 43, { size: 36, font: 'sans', weight: 700, sp: 7, align: 'center', color: P.cream });
     // der Kai mit den Kisten
     form(c, kasten(660, 772, 1700, 60), '#4a5298', sh(0, 770, 0, 830, '#b9c4e0', 0.5));
     form(c, kasten(660, 832, 1700, 500), '#1a2060', sh(660, 0, 900, 0, '#4a5aa0', 0.6));
@@ -1145,12 +1167,10 @@ export function hafen(ctx, t, cam, { an, ziel, feuer = 1, worte, anhaenger = 0 }
       worte?.(c, i, KISTEN.x, y);
     });
     // der Kegel
-    const [fx, fy, fr] = FEUER;
-    const w = Math.atan2(ziel - fy, KISTEN.x + 300 - fx);
     c.save();
-    c.translate(fx, fy);
-    c.rotate(w);
-    form(c, [[fr * 0.97, -46], [1560, -190], [1560, 190], [fr * 0.97, 46]], null, sh(fr, 0, 1500, 0, '#d6f6fa', 0.36 * feuer));
+    c.translate(...lampe);
+    c.rotate(Math.atan2(ziel - lampe[1], KISTEN.x + 300 - lampe[0]) * hebt + wa * (1 - hebt));
+    form(c, [[62, -34], [1500, -196], [1500, 196], [62, 34]], null, sh(50, 0, 1440, 0, '#d6f6fa', 0.42 * feuer * hebt));
     c.restore();
     if (anhaenger > 0) {
       const s = bk01(anhaenger);

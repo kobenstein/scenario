@@ -100,12 +100,12 @@ In `pictures.tsv` steht nach dem Zeichen ⇐ das Ding, das sich verwandelt. Fehl
 | H.15 | 1.01 | der goldene Tropfen wandert von (1390, 560) nach (960, 470) und wird das Siegel des mittleren Umschlags |
 | 1.01 | 1.02 | die drei Umschläge fliegen aus den Händen: der linke wird der Riegel vor der Glut, der mittlere der Stein YOUR JOB:, der rechte klappt zum Dach auf |
 | 1.02 | 1.04 | ein Bild: Riegel links, Dach rechts, die Kamera geht mit den Leuten nach links und mit CLAUDE und GPT ASTRA nach rechts |
-| 1.04 | 1.05 | das Dach bleibt stehen und wächst, darunter wird das Bauwerk zu deinem Haus |
+| 1.04 | 1.05 | das Dach bleibt stehen und wächst, darunter wird das Bauwerk von innen nach außen zu deinem Haus |
 | 1.05 | 1.06 | durchs Fenster auf deinen Nachttisch, das leuchtende Telefon wächst zum Bild |
 | 1.07 | 1.08 | in die Karte auf dem Telefon hinein, sie klappt nach hinten auf den Gehweg, die Punkte des Wegs bleiben liegen |
 | 1.09 | 1.10 | das Wasser im Pappbecher breitet sich aus und ist der nächtliche Fluss |
 | 1.10 | 1.11 | am Ende des Stegs geht eine weiße Sonne auf, in ihrem Licht werden die Bohlen zu Schwellen |
-| 1.11 | 1.12 | das Straßenschild fällt auf den Asphalt und liegt als Bericht von 2009 da |
+| 1.11 | 1.12 | das Straßenschild fällt, dreht sich um, seine Rückseite ist der Bericht von 2009 |
 | 1.12 | 1.13 | das Bild auf der aufgeschlagenen Seite wird der Clip C1 (`openInto`) |
 | 1.13 | 1.14 | der Clip zieht sich auf die Bautafel über den Gärten zurück (`screen`), dort steht dann NEW WALL |
 | 1.15 | 1.16 | von der Flussseite rollt eine Teppichrolle quer durchs Bild und legt den neuen Teppich aus |
@@ -123,7 +123,7 @@ In `pictures.tsv` steht nach dem Zeichen ⇐ das Ding, das sich verwandelt. Fehl
 | 1.31 | 1.32 | zwei blaue Einzelbilder fallen aus dem Streifen und stehen als Eisblöcke da |
 | 1.34 | 1.35 | im selben Bild: aus Eis wird Glas, darin Gas und Rauch |
 | 1.35 | 1.36 | unter dem Glas geht es hinab in die Schichten, wo derselbe Rauch liegt |
-| 1.36 | 1.37 | die oberste Schicht kippt und ist die Rampe |
+| 1.36 | 1.37 | die oberste Schicht kippt, die Kamera fährt an ihr entlang, sie geht in die Bretter der Rampe über |
 | 1.37 | 1.38 | im selben Bild: die Kamera läuft dem Wagen voraus ans Ende der Rampe, von unten steigt der See herauf |
 | 1.38 | 1.39 | Naht A → B: die Wasserkante y 700 und das Spiegelbild von CLAUDE (960, 800) bleiben stehen (`see()` und `nahtAB` in `lib/s1b_teile.mjs`, zu benutzen von Station A) |
 | 1.39 | 1.40 | hinter dem See hebt sich eine weiße Wand aus der Nacht, wir steigen: er war das Wasser in der Wanne |
@@ -279,6 +279,37 @@ In `pictures.tsv` steht nach dem Zeichen ⇐ das Ding, das sich verwandelt. Fehl
 | 6.28 | 6.33 | im selben Bild: an der Wasserlinie entlang, vom Treibgut zum Löffel zum trockenen Saum |
 | 6.33 | 6.34 | hinauf zum Hahn |
 | 6.35 | 6.36 | im selben Bild: die Kamera fährt in das Futter des Mantels, bis nur noch der Zettel auf Tinte steht (Mitte x 960, y 520, 320 × 210) |
+| 6.36 | 7.01 | harte, unsichtbare Naht: derselbe Zettel MY VERDICT auf Tinte (Mitte x 960, y 520, 320 × 210), dann zieht die Kamera zurück und du hältst ihn zwischen den zwei Welten |
+| 7.02 | 7.03 | CLAUDE trägt seine Antwort auf uns zu, das Blatt in seinen Händen wird die ganze Seite |
+| 7.05 | 7.06 | das Papier mit HALF legt sich als Decke um die Erde, von oben wird Strick daraus |
+| 7.07 | 7.08 | waagrechte Lamellen klappen um und sind das Garagentor |
+| 7.09 | 7.10 | die gestrickte Decke wächst aus dem Haufen, füllt das Bild und wird weggezogen |
+| 7.11 | 7.12 | ein goldener Zeiger läuft um die Nabe: aus dem Fahrrad wird das Handrad |
+| 7.13 | 7.14 | die Fliesen fallen von der Wand, eine dreht sich und ist die Rückseite des Fotos |
+| 7.17 | 7.18 | das Bild klappt in Feldern um, jedes Feld wird eine Schranktür mit Griff |
+| 7.18 | 7.19 | durch die Rückwand des Kühlschranks auf seine Kühlschlange |
+| 7.19 | 7.20 | im selben Bild erst vom Kühlschrank durch den Kamin zum Himmel, dann sinkt der Blick unter das Sprungtuch |
+| 7.21 | 7.22 | das ganze Bild schrumpft in einen der acht Fernseher |
+| 7.23 | 7.24 | die Röhre geht aus, ihr letzter heller Punkt fällt in den Topf |
+| 7.24 | 7.25 | der Topfrand wächst zum Reif, durch ihn sieht man das Sprungtuch |
+| 7.25 | 7.26 | der Boden biegt sich zum kleinen Planeten, in seiner Mitte wächst die Erde |
+| 7.26 | 7.27 | hinunter in den Keller |
+| 7.27 | 7.28 | eine Kühlschranktür schwenkt über das Bild |
+| 7.28 | 7.29 | Milch steigt hoch und ist der Schnee der Antarktis |
+| 7.29 | 7.30 | zur Seite, vom Eis an die Werkbänke |
+| 7.30 | 7.31 | das helle Tor am Ende der Halle ist der Clip |
+| 7.31 | 7.32 | der Clip schrumpft auf die Kühlschranktür |
+| 7.32 | 7.33 | Flammen schlagen vor der Linse hoch |
+| 7.33 | 7.34 | ein Schornstein zieht vorbei und ist ein Kirchenpfeiler |
+| 7.35 | S.01 | der Lichtschacht über dem Topf wird schmal und ist der glühende Spalt im Vorhang aus dem ersten Bild |
+| S.01 | S.03 | im selben Bild: Laken, Vorhang, Fenster, dann altert das Zimmer um das Kind herum |
+| S.03 | S.04 | in der Fensteröffnung steigt eine glühende Linie, wer davorsteht, bleibt vor uns stehen |
+| S.05 | S.06 | zur Seite, vor dasselbe Fenster von außen |
+| S.06 | S.07 | im selben Bild: vom Fenster zurück, bis die ganze Wanne dasteht |
+| S.07 | S.08 | auf das Handrad zu, von dort öffnet sich das nächste Bild, das Rad bleibt an seinem Platz |
+| S.09 | S.10 | die Leiter aus Licht hinauf |
+| S.12 | S.13 | das Handrad mit SUBSCRIBE kippt und ist das Rad am Papiermodell |
+| S.15 | Endbild | Morgenlicht streicht über das Papiermodell, dahinter steht die echte Wanne |
 
 ## Werbepausen
 Harter Schnitt genau an der Marke, mit Formreim: 1. Werkstor mit Schild SOLD → drei Felder auf dem Werkshof · 2. Herdring der Erde → die 0 in 2050 · 3. lange Rechnung → Papierfahne am Rednerpult · 4. Kleinstadt im Tal → Tal von Weirton · 5. Buchrücken → Spalt im Vorhang.

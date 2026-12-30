@@ -2,22 +2,24 @@
 """timing.json -> subtitles.srt + subtitles.ass (one line, bottom, phrase by phrase).
 usage: subs.py <audio_dir> <out_dir>
 Film 14/16/18/19/24/25/28/54/59: channel burn-in standard (FontSize 19 on 384x288, Outline 1.4, MarginV 20), one line of max 34 characters (REGELN §14.4).
-Film 117 (from 105 / 102 / 103 / 95): the interview clips C7 / C4 / C3 / C6 / C14 get the speaker's exact words from clips.json (clips_cfg.json cues): spread over the slot
-while it is a silent placeholder, aligned on the real cut (clips_json.py). Ages, years and figures with a unit as digits (60, 38, 1,000, 11 organ ages, 30 years, 2026, late 2030s). Every cue is ONE line of <= 34 characters (longer sentences are split into consecutive cues), so never more than 2 lines on screen."""
+Film 130 (aus 117): die Clips bekommen den Wortlaut aus clips.json (clips_cfg.json cues), auf stillen Plätzen gleichmäßig verteilt, sonst am Ton ausgerichtet. Every cue is ONE line of <= 34 characters (longer sentences are split into consecutive cues), so never more than 2 lines on screen."""
 import json, re, sys
 A, OUT = sys.argv[1].rstrip('/') + '/', sys.argv[2].rstrip('/') + '/'
 W = json.load(open(A + 'timing.json'))['words']; sys.setrecursionlimit(5000)
 # spoken numbers -> digits (longest patterns first: merge() takes the first pattern that matches at a word)
-NUM = [('two and a half to four years', '2.5 to 4 years'), ('twenty twenty-six', '2026'), ('late twenty-thirties', 'late 2030s'), ('thirty-eight', '38'), ('forty-five', '45'),
-       ('thirty-year', '30-year'), ('twenty-year', '20-year'), ('twenty years', '20 years'), ('thirty years', '30 years'), ('three years', '3 years'), ('nine years', '9 years'),
-       ('ten years', '10 years'), ('ten people', '10 people'), ('four weeks', '4 weeks'), ('six months', '6 months'), ('fifty times', '50 times'), ('a thousand', '1,000'),
-       ('eleven', '11'), ('fifties', '50s'), ('sixties', '60s'), ('seventies', '70s'), ('thirty', '30'), ('forty', '40'), ('fifty', '50'), ('sixty', '60'), ('seventy', '70')]
-# film 117: ages, years, counts with a unit and figures above nine as digits; 'nine men', 'one sample', 'a year and a half', 'two decades', 'into two' stay words (as in film 105)
+NUM = [('about six times fewer', 'about 6 times fewer'), ('twenty twenty-one', '2021'), ('twenty twenty-six', '2026'), ('twenty fifty', '2050'), ('fifty thousand', '50,000'),
+       ('twelve thousand', '12,000'), ('two billion', '2 billion'), ('five hundred', '500'), ('one percent', '1%'), ('about three', 'about $3 trillion'),
+       ('a trillion dollars', '$1 trillion'), ('an extra trillion dollars', 'an extra $1 trillion'), ('twelve years', '12 years'), ('ten years', '10 years'), ('five years', '5 years'),
+       ('two years', '2 years'), ('three hours', '3 hours'), ('ten or twenty years', '10 or 20 years'), ('one chance in ten', '1 chance in 10'), ('one in ten', '1 in 10'),
+       ('more than ten summers', 'more than 10 summers'), ('fourteen-year-old', '14-year-old'), ('fourteen', '14'), ('fiftieth', '50th'), ('around fifty', 'around 50'),
+       ('over sixty', 'over 60'), ('almost eighty', 'almost 80')]
+# Jahreszahlen, Geld, Alter und Zahlen mit Einheit als Ziffern; „one of them“, „three rivals“, „two worlds“, „half“, „a quarter“ bleiben Wörter
+NUM = [x for x in NUM if x[0] not in ('about three', 'an extra trillion dollars')]; NUM.sort(key=lambda x: -len(x[0].split()))
 def fix(s):
-    for a, b in NUM: s = re.sub(r'\b' + a + r'\b', b, s, flags=re.I)
+    for a, b in NUM: s = re.sub(r'\b' + a + r'\b', lambda m: b[0].upper() + b[1:] if m.group(0)[0].isupper() else b, s, flags=re.I)
     return s
 MAX = 34   # one line at the large size (~72 px on 1080p), Jakob 2026-10-21
-FN = set('a an the to of and or that in on for was is it its by with as at from than but if we our'.split())
+FN = set('a an the to of and or that in on for was is it its by with as at from than but if we our your their this these those any all every each almost more most even just only very so has had have having will would could can cannot must are were be been being get gets getting who how what when where which whether there you they i she he my new own same any no not doesn\'t don\'t isn\'t wouldn\'t still already never while because until'.split())
 def length(ws): return len(fix(' '.join(x['w'] for x in ws)))
 def split(ws):
     if length(ws) <= MAX or len(ws) < 2: return [ws]
@@ -30,36 +32,44 @@ def split(ws):
         if c < best: best, bi = c, k
     return split(ws[:bi]) + split(ws[bi:])
 # hand-made breaks where the balanced split would cut a phrase: sentence text -> cue texts, same words in order
-BREAKS = {   # film 117: phrases the balanced split would cut (sentence as merged words -> cue texts, digits as merged)
-    'A December cold you can still hear in your chest.': ['A December cold', 'you can still hear in your chest.'],
-    'Everything your cells knew when you were young is still written inside them.': ['Everything your cells knew', 'when you were young', 'is still written inside them.'],
-    'And the first thing it discovers is that the number on your birthday cake may be the least honest thing about you.': ['And the first thing it discovers', 'is that the number', 'on your birthday cake', 'may be the least honest', 'thing about you.'],
-    'People who could have shared a birthday party, living a generation apart.': ['People who could have shared', 'a birthday party,', 'living a generation apart.'],
-    'It only needs to have seen enough bodies to know what a younger one looks like.': ['It only needs to have seen', 'enough bodies to know', 'what a younger one looks like.'],
-    'The back of your eye is the one place a doctor can see your blood vessels and nerves directly, without cutting anything.': ['The back of your eye', 'is the one place a doctor', 'can see your blood vessels', 'and nerves directly,', 'without cutting anything.'],
-    'Imagine that at the optician one day.': ['Imagine that', 'at the optician one day.'],
-    "What's worn out stays worn out, and the best you can do is slow it down.": ["What's worn out stays worn out,", 'and the best you can do', 'is slow it down.'],
-    'They scrambled the marks on purpose, without changing the DNA code itself.': ['They scrambled the marks', 'on purpose,', 'without changing', 'the DNA code itself.'],
-    'Simon follows exactly that kind of self-testing on his channel, Life Unlimited.': ['Simon follows exactly', 'that kind of self-testing', 'on his channel, Life Unlimited.'],
-    'And for almost two decades after that, every new version of them was tuned by hand.': ['And for almost two decades', 'after that,', 'every new version of them', 'was tuned by hand.'],
-    'Even a perfect switch would have to reach every organ you own.': ['Even a perfect switch', 'would have to reach', 'every organ you own.'],
-    'Nobody designed it as a reverse aging drug.': ['Nobody designed it', 'as a reverse aging drug.'],
-    'After just 4 weeks, the people on the highest dose read around 3 years younger than the people on a dummy pill.': ['After just 4 weeks,', 'the people on the highest dose', 'read around 3 years younger', 'than the people', 'on a dummy pill.'],
-    'Not aimed at one organ, but carried by the blood to everything.': ['Not aimed at one organ,', 'but carried by the blood', 'to everything.'],
-    'Is that a future you want to help push for?': ['Is that a future', 'you want to help push for?'],
+BREAKS = {   # Film 130: Stellen, die der ausgewogene Umbruch zerreißen würde (Satz mit zusammengefassten Zahlen -> Zeilen)
+    'Today, very few people live in places where even the average day is dangerously hot.': ['Today, very few people', 'live in places', 'where even the average day', 'is dangerously hot.'],
+    'And still, Claude gives the full plan at most 1 chance in 10.': ['And still,', 'Claude gives the full plan', 'at most 1 chance in 10.'],
+    'I gave them an extra trillion dollars a year, on paper, to keep the Earth a place we can live.': ['I gave them', 'an extra trillion dollars a year,', 'on paper, to keep the Earth', 'a place we can live.'],
+    'So this is where the biggest share goes, about half of the money.': ['So this is where', 'the biggest share goes,', 'about half of the money.'],
+    'Later, machines join in that pull CO2 straight out of the air, even what came out of the very first cars.': ['Later, machines join in', 'that pull CO2', 'straight out of the air,', 'even what came out', 'of the very first cars.'],
+    'In 2026, governments were on track to spend about $1 trillion making oil, gas and coal cheaper.': ['In 2026,', 'governments were on track', 'to spend about $1 trillion', 'making oil, gas and coal cheaper.'],
+    'Claude would give most of that to families like yours, in cash, before filling up gets more expensive.': ['Claude would give most of that', 'to families like yours, in cash,', 'before filling up', 'gets more expensive.'],
+    'A baby born tonight would just be starting out in life.': ['A baby born tonight', 'would just be', 'starting out in life.'],
+    'More than 10 summers, and every one of them has a chance to beat the last.': ['More than 10 summers,', 'and every one of them', 'has a chance to beat the last.'],
+    "Or because you've all read the same things?": ["Or because you've all", 'read the same things?'],
+    "So the answer to the next question doesn't come from them.": ['So the answer', 'to the next question', "doesn't come from them."],
+    'Ben Santer has spent his career on that pattern.': ['Ben Santer', 'has spent his career', 'on that pattern.'],
+    'He went looking for anything else that could have made it.': ['He went looking', 'for anything else', 'that could have made it.'],
+    "By spring, it's still in there, and you've been on green power for months.": ["By spring, it's still in there,", "and you've been", 'on green power for months.'],
+    'Nobody became a better person today.': ['Nobody became', 'a better person today.'],
     'The waitlist is in the pinned comment.': ['The waitlist', 'is in the pinned comment.'],
-    "The change that matters isn't vanity.": ['The change that matters', "isn't vanity."],
-    "It's that cut on your hand closing in days, the way it did when you fell off your bike as a kid.": ["It's that cut on your hand", 'closing in days,', 'the way it did', 'when you fell off your bike', 'as a kid.'],
-    'By 60, much of it has turned to fat.': ['By 60,', 'much of it has turned to fat.'],
-    "That's part of why a cold can sit in your chest for weeks.": ["That's part of why", 'a cold can sit in your chest', 'for weeks.'],
-    'At 70, that can be the difference between being looked after and still looking after someone you love.': ['At 70, that can be', 'the difference between', 'being looked after', 'and still looking after', 'someone you love.'],
-    'Along with your cholesterol, the printout shows 11 organ ages, and one line is flagged.': ['Along with your cholesterol,', 'the printout shows', '11 organ ages,', 'and one line is flagged.'],
-    "They'll be the sick, because trials begin with patients who have something to lose.": ["They'll be the sick,", 'because trials begin', 'with patients', 'who have something to lose.'],
-    'The readings have to be trustworthy.': ['The readings', 'have to be trustworthy.'],
-    "It's that a fake number sold today could poison trust in the real one later.": ["It's that a fake number", 'sold today', 'could poison trust', 'in the real one later.'],
-    'Skip the kit and keep the plain ones, like your blood pressure, or how far you can carry a full suitcase.': ['Skip the kit', 'and keep the plain ones,', 'like your blood pressure,', 'or how far you can carry', 'a full suitcase.'],
-    'Muscle that remembers how to rebuild means you lift it without thinking, and the person waiting behind you never knows there was ever a question.': ['Muscle that remembers', 'how to rebuild', 'means you lift it', 'without thinking,', 'and the person waiting behind you', 'never knows', 'there was ever a question.'],
-    'But the person you were at 30 never left.': ['But the person', 'you were at 30 never left.'],
+    '"The planet gets fixed when we can shut down the coal plant without shutting down the town."': ['"The planet gets fixed', 'when we can shut down', 'the coal plant', 'without shutting down the town."'],
+    'And for more than 2 years, its CO2 has mostly stopped growing.': ['And for more than 2 years,', 'its CO2 has mostly', 'stopped growing.'],
+    'But follow the power line out of the city, far enough, and you may find a coal plant so new that the paint still shines.': ['But follow the power line', 'out of the city, far enough,', 'and you may find a coal plant', 'so new that the paint', 'still shines.'],
+    "China hasn't added this many in about 10 years.": ["China hasn't added this many", 'in about 10 years.'],
+    "Listen to what it isn't asking for.": ['Listen to what', "it isn't asking for."],
+    'And nobody can promise you that it will.': ['And nobody can promise you', 'that it will.'],
+    'And the house next door is crowded.': ['And the house next door', 'is crowded.'],
+    "Their well still has water, and tonight they're asleep in their own beds.": ['Their well still has water,', "and tonight they're asleep", 'in their own beds.'],
+    "So the one in the better world kicks off the sheet, stares at the ceiling, and thinks: all that money, and it's still hot.": ['So the one in the better world', 'kicks off the sheet,', 'stares at the ceiling, and thinks:', 'all that money,', "and it's still hot."],
+    'So which of the two worlds will it be?': ['So which of the two worlds', 'will it be?'],
+    'Refrigerators used to run on chemicals that ate a hole in the sky, in the layer that shields you from the sun.': ['Refrigerators', 'used to run on chemicals', 'that ate a hole in the sky,', 'in the layer', 'that shields you from the sun.'],
+    'If somebody had asked you that day, you might have said what Claude says now.': ['If somebody', 'had asked you that day,', 'you might have said', 'what Claude says now.'],
+    "But it didn't take saints back then, either.": ["But it didn't take saints", 'back then, either.'],
+    "Next summer, somewhere, a 14-year-old will lie awake because the night won't cool down.": ['Next summer, somewhere,', 'a 14-year-old will lie awake', "because the night won't cool down."],
+    "Maybe it's just one more on the way up.": ["Maybe it's just one more", 'on the way up.'],
+    "Which one it will be isn't a riddle.": ['Which one it will be', "isn't a riddle."],
+    'Around their 50th birthday, there will be another night like that.': ['Around their 50th birthday,', 'there will be', 'another night like that.'],
+    'Why should somebody who can barely cover the rent pay for the weather?': ['Why should somebody', 'who can barely cover the rent', 'pay for the weather?'],
+    'Both are a child you know today, grown old.': ['Both are a child you know today,', 'grown old.'],
+    "But there's one good argument against Claude, and you've probably opened its door twice today.": ["But there's one good argument", 'against Claude,', "and you've probably opened", 'its door twice today.'],
+    'And later: "I paid to build clean power without paying to close coal plants."': ['And later:', '"I paid to build clean power', 'without paying', 'to close coal plants."'],
 }
 USED = set()
 def pieces(snt):
@@ -85,7 +95,8 @@ def merge(W):
                 q0, p = m.group(1), m.group(3); nx = W[i + k]['w'] if i + k < len(W) else ''
                 if a.endswith('\\.') and not p and (not nx or (nx[0].isupper() and W[i + k]['sec'] == seg[-1]['sec'])) and nx not in ('I', 'Claude', 'Right.'): p = '.'   # Film 59: 'A.I. You' ends a sentence
                 if a.endswith('\\.') and p.startswith(('"', '”')): p = '.' + p   # Film 102: 'woke up to A.I."' -> 'AI."' (the quote and the sentence end there)
-                out.append({**seg[0], 'w': q0 + b + p, 'e': seg[-1]['e']}); i += k; break
+                b_ = b[0].upper() + b[1:] if seg[0]['w'].lstrip('"“')[0].isupper() else b
+                out.append({**seg[0], 'w': q0 + b_ + p, 'e': seg[-1]['e']}); i += k; break
         else: out.append(W[i]); i += 1
     return out
 W = merge(W)
@@ -94,7 +105,7 @@ for i, w in enumerate(W):
     cur.append(w); nxt = W[i + 1] if i + 1 < len(W) else None
     if not nxt or re.search(r'[.?!]["”]?$', w['w']) or nxt['s'] - w['e'] > .6 or nxt['sec'] != w['sec']: sents.append(cur); cur = []
 cues = [[c[0]['s'], c[-1]['e'], fix(' '.join(x['w'] for x in c))] for snt in sents for c in pieces(snt)]
-# clip slots C7 · C4 · C3 · C6 · C14: the speaker's wording (clips_cfg.json cues) with phrase times (clips.json "cues", seconds from the slot start).
+# Clips C1 C3 C4 C5 C6 C7: the speaker's wording (clips_cfg.json cues) with phrase times (clips.json "cues", seconds from the slot start).
 import os
 CL = json.load(open(A + 'clips.json')) if os.path.exists(A + 'clips.json') else {}
 if isinstance(CL.get('clips'), list): CL = {c['id']: c for c in CL['clips']}   # clip-schritt.md list form

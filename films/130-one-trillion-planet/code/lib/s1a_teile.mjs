@@ -122,9 +122,9 @@ function riegel(c, t, { wort, heiss = 1, schub = 0, an2 = 1 }) {
     c.drawImage(stein(i), x - 20 + dx, y[i] - 20, w + 40, h[i] + 40);
     const an = wort[i];
     if (an <= 0) continue;
-    const size = i === 0 ? 62 : 118;
+    const size = i === 0 ? 62 : 110;
     const mx = x + w / 2 + dx;
-    const basis = y[i] + (i === 0 ? 63 : 112);
+    const basis = y[i] + (i === 0 ? 63 : 110);
     halo(c, mx, y[i] + h[i] / 2, 400, P.amber, 0.34 * an * heiss, { flat: 0.32 });
     c.save();
     c.globalAlpha *= an2; c.beginPath(); c.rect(x, y[i] - 6, w * an, h[i] + 10); c.clip(); // die Glut brennt sich von links durch
@@ -271,11 +271,11 @@ export const dachfahrt = (camA, camB, ohneA, ohneB) => ({
     const [x, y] = [mix(ax, bx, q), mix(ay, by, q)];
     const mal = (px, py, k, draw) => { ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.translate(-px, -py); draw(ctx, t); ctx.restore(); };
     mal(ax, ay, g / az, u < 0.16 ? before : ohneA);
-    ctx.save(); ctx.globalAlpha *= s2(lin(0.3, 0.72, u));
-    const kb = g / (bz * HAUS.k);
-    flaeche(ctx, '#1d1c58');
-    mal(bx, by, kb, ohneB);
-    ctx.restore();
+    const kb = g / (bz * HAUS.k); // das Haus wächst unter seinem Dach hervor nach außen, die drei am Rand werden nicht durchsichtig
+    const weit = mix(-260, 1700, lin(0.14, 0.82, u) ** 1.25); const my = y + 330 * g;
+    if (weit > -200) mitMaske(ctx, (c) => { flaeche(c, '#1d1c58'); c.save(); c.translate(x, y); c.scale(kb, kb); c.translate(-bx, -by); ohneB(c, t); c.restore(); }, (c) => {
+      const r = c.createRadialGradient(x, my, Math.max(0, weit), x, my, Math.max(1, weit + 140)); r.addColorStop(0, 'rgba(0,0,0,1)'); r.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = r; c.fillRect(-10, -10, 1940, 1100);
+    });
     ctx.save(); ctx.globalAlpha *= lin(0, 0.15, u); dach(ctx, x, y, g, { ziegel: s2(lin(0.2, 0.8, u)) }); ctx.restore();
     if (u > 0.8) { ctx.save(); ctx.globalAlpha *= lin(0.8, 1, u); after(ctx); ctx.restore(); }
   },
@@ -304,7 +304,7 @@ function bildschirm(c, t, { grad = 0, karte = 0, weg = 0, punkte = true }) {
     const an = clamp(grad * 9.2 - i);
     form(c, rund(76 + i * 55, 600 + (1 - an) * 0, 46, 92, 10), '#233a7c', (q) => { if (an > 0) form(q, kasten(76 + i * 55, 692 - 92 * an, 46, 92 * an), mixHex('#ffe9a8', '#e8802e', i / 8)); });
   }
-  type(c, 'HEAT WARNING', 320, 772, { size: 34, font: 'sans', weight: 700, sp: 8, align: 'center', color: P.amber });
+  type(c, 'HEAT WARNING', 320, 796, { size: 64, font: 'sans', weight: 700, sp: 2, align: 'center', color: P.amber });
   c.restore();
   if (karte > 0) {
     c.save(); c.translate(0, 1230 * (1 - karte));
@@ -437,7 +437,7 @@ export function halle(ctx, t, cam, { ich = 560, geht = 0, amp = 0, licht = 1, hi
     personF(c, x + 250, unten + 78, 330, { t, sit: 1, look: LEUTE[3], hair: 'curl', l: 1, r: 0.2, turn: -0.4 });
     // Helferin und du
     const HH = 440;
-    const cup = (q, a, y) => { form(q, [[a - 24, y - 62], [a + 24, y - 62], [a + 17, y], [a - 17, y]], '#f3efe2', sh(a + 26, 0, a - 6, 0, '#9fc4e4', 0.7)); form(q, oval(a, y - 62, 24, 7), '#8fd0f4'); };
+    const cup = (q0, a0, y0) => scaled(q0, a0, y0 - 8, 0.64, (q) => { const [a, y] = [0, 8]; form(q, [[a - 24, y - 62], [a + 24, y - 62], [a + 17, y], [a - 17, y]], '#f3efe2', sh(a + 26, 0, a - 6, 0, '#9fc4e4', 0.7)); form(q, oval(a, y - 62, 24, 7), '#8fd0f4'); });
     schatten(c, hilft, 868, 90, -190, 70, 0.55, '#14265f');
     const meins = becher >= 1;
     personS(c, hilft, 870, HH, { t, look: LEUTE[4], hair: 'bun', flip: true, ph: hgeht / (STRIDE * HH), amp: hamp, arms: 'carry', hold: 1, low: 0, loadH: 60, load: () => {}, l: 0.9, r: 0.8 });
@@ -636,9 +636,21 @@ function heft(c, t, { blatt, name }) {
     if (breit > 0.02) { c.save(); c.beginPath(); trace(c, p); c.clip(); c.transform(breit * s, -40 * heb / (w / 2), 0, 1, x, y); inhalt(c, s); c.restore(); }
   };
   const zeilen = (q, x0, y0, n, lang, farbe = '#b7a88c') => { for (let i = 0; i < n; i++) form(q, rund(x0, y0 + i * 32, lang * (i === n - 1 ? 0.56 : 0.92 + 0.08 * ((i * 7) % 3) / 2), 9, 4), farbe); };
-  const titel = (q, s) => { const m = s < 0 ? -1 : 1; q.save(); q.scale(m, 1); const x0 = m < 0 ? -w / 2 : 0; type(q, '2009', x0 + 295, -60, { size: 230, align: 'center', color: '#1b2456' }); type(q, 'REPORT', x0 + 295, -262, { size: 42, font: 'sans', weight: 700, sp: 14, align: 'center', color: '#8a4f2a' }); strich(q, [[x0 + 190, -230], [x0 + 400, -230]], '#8a4f2a', 4); type(q, 'VIVEK SHANDAS', x0 + 295, 60, { size: 54, align: 'center', color: '#1b2456', a: name }); type(q, 'PORTLAND', x0 + 295, 112, { size: 30, font: 'sans', weight: 600, sp: 8, align: 'center', color: '#5a4a6a', a: name }); zeilen(q, x0 + 130, 190, 4, 330); q.restore(); };
+  const titel = (q, s) => { const m = s < 0 ? -1 : 1; q.save(); q.scale(m, 1); const x0 = m < 0 ? -w / 2 : 0; type(q, '2009', x0 + 295, -44, { size: 230, align: 'center', color: '#1b2456' }); type(q, 'REPORT', x0 + 295, -268, { size: 42, font: 'sans', weight: 700, sp: 14, align: 'center', color: '#8a4f2a' }); strich(q, [[x0 + 190, -240], [x0 + 400, -240]], '#8a4f2a', 4); type(q, 'VIVEK SHANDAS', x0 + 295, 60, { size: 54, align: 'center', color: '#1b2456', a: name }); type(q, 'PORTLAND', x0 + 295, 112, { size: 30, font: 'sans', weight: 600, sp: 8, align: 'center', color: '#5a4a6a', a: name }); zeilen(q, x0 + 130, 190, 4, 330); q.restore(); };
   const text = (q) => { zeilen(q, 60, -280, 18, 470); };
-  const foto = (q) => { form(q, kasten(FOTO[0] - x, FOTO[1] - y, FOTO[2], (FOTO[2] * 9) / 16), '#131a4c', sh(FOTO[0] - x + 460, FOTO[1] - y, FOTO[0] - x + 100, FOTO[1] - y + 200, '#3a5296', 0.7), (z) => { const w = wuerfel('A waermebild', 7, 60); for (let i = 0; i < 14; i++) { const h = 40 + 130 * w[i]; form(z, kasten(FOTO[0] - x + i * 34, FOTO[1] - y + 259 - h, 31, h), mixHex('#5a4a9c', '#ffb765', w[20 + i]), sh(0, FOTO[1] - y + 259, 0, FOTO[1] - y + 259 - h, '#8a3f6a', 0.7)); } }); type(q, 'HEAT IN THE CITY', 50, -232, { size: 48, color: '#1b2456' }); zeilen(q, 50, 130, 6, 470); };
+  const foto = (q) => { // ein Bild der Stadt unter der Sonne, ohne Titel und ohne Zahlen: nichts, was nach einer echten Seite aus dem Bericht aussieht
+    const [fx, fy, fw] = [FOTO[0] - x, FOTO[1] - y, FOTO[2]]; const fh = (fw * 9) / 16;
+    zeilen(q, 50, -292, 3, 470);
+    q.save(); q.beginPath(); q.rect(fx, fy, fw, fh); q.clip();
+    form(q, kasten(fx, fy, fw, fh), '#8a4f78', sh(fx + fw, fy, fx + 120, fy + 200, '#ffc67c', 0.9), sh(fx, fy + fh, fx + 120, fy + 60, '#3a2f78', 0.6));
+    form(q, kreis(fx + 356, fy + 70, 42), '#fff0c4');
+    for (const [bx, bw, bh, spitz] of [[-8, 74, 92, 0], [60, 58, 150, 1], [112, 92, 74, 0], [196, 64, 122, 0], [252, 70, 58, 1], [314, 60, 104, 0], [366, 110, 66, 0]]) {
+      const oben = fy + fh - bh; form(q, spitz ? [[fx + bx, fy + fh], [fx + bx, oben], [fx + bx + bw / 2, oben - 24], [fx + bx + bw, oben], [fx + bx + bw, fy + fh]] : kasten(fx + bx, oben, bw, bh), '#2b2a66', sh(fx + bx + bw, oben, fx + bx, oben + 40, '#f0a070', 0.7));
+      for (let k = 0; k < Math.floor(bh / 34); k++) for (let m = 0; m < Math.floor(bw / 26); m++) form(q, kasten(fx + bx + 9 + m * 25, oben + 14 + k * 32, 11, 15), rgba('#ffd992', 0.75));
+    }
+    q.restore();
+    zeilen(q, 50, 130, 6, 470);
+  };
   if (blatt <= 0) { seite(-1, (q) => { q.scale(-1, 1); q.translate(-w / 2, 0); zeilen(q, 60, -280, 18, 470); }); seite(1, (q) => titel(q, 1)); return; }
   seite(-1, (q) => { q.scale(-1, 1); q.translate(-w / 2, 0); zeilen(q, 60, -280, 18, 470); });
   seite(1, foto);
@@ -663,15 +675,20 @@ export const schildfaellt = (S, camB, maleA, maleB) => ({
     const v = s2(lin(0.05, 0.92, u));
     const [x, y] = [mix(ax, bx, v), mix(ay, by, v) - 110 * Math.sin(Math.PI * v)];
     const [bw, bh] = [mix(580 * ak, BERICHT.w * bz, v), mix(300 * ak, BERICHT.h * bz, v)];
-    const wechsel = s2(lin(0.3, 0.62, u));
+    const dreht = Math.cos(Math.PI * s2(lin(0.2, 0.74, u))); // das Schild dreht sich im Fallen einmal um, auf seiner Rückseite ist der Bericht
+    const quer = Math.max(0.02, Math.abs(dreht));
     ctx.save(); ctx.translate(x, y); ctx.rotate(-0.16 * Math.sin(Math.PI * v));
-    form(ctx, rund(-bw / 2 - 30, -bh / 2 + 44, bw, bh, 12), rgba('#231648', 0.5 * v));
-    if (wechsel < 1) { ctx.save(); ctx.scale(bw / 580, bh / 300); strassenschild(ctx, 0, 0, 1, 1 - wechsel); ctx.restore(); }
-    if (wechsel > 0) { ctx.save(); ctx.globalAlpha *= wechsel; ctx.scale(bw / BERICHT.w, bh / BERICHT.h); ctx.translate(-BERICHT.x, -BERICHT.y); heft(ctx, t, { blatt: 0, name: 0 }); ctx.restore(); }
+    form(ctx, rund((-bw / 2) * quer - 30, -bh / 2 + 44, bw * quer, bh, 12), rgba('#231648', 0.5 * v));
+    ctx.scale(quer, 1);
+    if (dreht > 0) { ctx.save(); ctx.scale(bw / 580, bh / 300); strassenschild(ctx, 0, 0, 1); ctx.restore(); }
+    else { ctx.save(); ctx.scale(bw / BERICHT.w, bh / BERICHT.h); ctx.translate(-BERICHT.x, -BERICHT.y); heft(ctx, t, { blatt: 0, name: 0 }); ctx.restore(); }
     ctx.restore();
+    if (u < 0.07) { ctx.save(); ctx.globalAlpha *= 1 - lin(0, 0.07, u); before(ctx); ctx.restore(); }
     if (u > 0.92) { ctx.save(); ctx.globalAlpha *= lin(0.92, 1, u); after(ctx); ctx.restore(); }
   },
 });
+/** Setzt einen Übergang weich auf dem neuen Bild auf: Die letzten Bilder blenden in das fertige Bild, das bis auf kleine Kanten schon daliegt */
+export const landet = (way, ab = 0.955) => ({ ...way, fn(ctx, u, before, after, ...rest) { way.fn(ctx, u, before, after, ...rest); if (u > ab && u < 1) { ctx.save(); ctx.globalAlpha *= lin(ab, 1, u); after(ctx); ctx.restore(); } } });
 /** Eine Zeile, die auf ihr Wort von unten hinter ihrer Grundlinie hochkommt: a 0..1 */
 export function schrift(c, text, x, y, { a = 1, size, ...rest }) {
   if (a <= 0.05) return;
@@ -907,11 +924,14 @@ export const goldsonne = ({ von, nach, lead = 0.5, dur = 1.2 }) => ({
   fn(ctx, u, before, after, t) {
     if (u <= 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    const [a, b] = [von(t), nach(t)]; const hin = q4(lin(0, 0.46, u)); const her = q4(lin(0.38, 1, u));
-    if (u < 0.45) before(ctx); else after(ctx);
-    const [x, y] = u < 0.45 ? [mix(a[0], 960, hin), mix(a[1], 540, hin)] : [mix(960, b[0], her), mix(540, b[1], her)];
-    const r = u < 0.45 ? mix(a[2], 1250, hin ** 1.5) : mix(1250, b[2], her ** 0.62);
-    const al = u < 0.45 ? s2(lin(0, 0.12, u)) : 1 - s2(lin(0.9, 1, u));
+    const [a, b] = [von(t), nach(t)]; const hin = q4(lin(0, 0.48, u)); const her = q4(lin(0.44, 1, u));
+    // Die Sonne füllt nie das ganze Bild. Hinter ihr wechselt der Ort, während sie am größten ist
+    const tausch = s2(lin(0.36, 0.58, u));
+    if (tausch < 1) before(ctx);
+    if (tausch > 0) { ctx.save(); ctx.globalAlpha *= tausch; after(ctx); ctx.restore(); }
+    const [x, y] = [mix(mix(a[0], 960, hin), b[0], her), mix(mix(a[1], 540, hin), b[1], her)];
+    const r = mix(mix(a[2], 800, hin ** 1.5), b[2], her ** 0.62);
+    const al = s2(lin(0, 0.12, u)) * (1 - s2(lin(0.9, 1, u)));
     halo(ctx, x, y, r * 1.7, P.g1, 0.7 * al);
     form(ctx, kreis(x, y, r), rgba('#ffd98c', al), sh(x - r, y - r, x + r * 0.3, y + r * 0.2, '#fff4d0', 0.8 * al));
   },
@@ -927,16 +947,16 @@ export function fensterbrett(ctx, t, cam, { klein = 0, gross = 0, laub = 1, wort
   ctx.save(); ctx.beginPath(); ctx.rect(loch[0] - loch[2] / 2, loch[1] - loch[3] / 2, loch[2], loch[3]); ctx.clip();
   layer(ctx, cam, 0.55, (c) => {
     legt(c, grund('herbst', [700, 560, 900], [[0, '#2a3a84'], [0.35, '#6a6fb0'], [0.7, '#c99aa8'], [1, '#ffdcae']], { kraft: 0.8, tief: 0.2, flach: 0.6 }));
-    if (gross > 0) { c.save(); c.globalAlpha *= s2(gross); legt(c, grund('naechster sommer', [1180, 520, 1000], [[0, '#7a3f74'], [0.3, '#c96a5c'], [0.6, '#ffae5a'], [0.85, '#ffe09a'], [1, '#fffbe8']], { kraft: 0.9, tief: 0.2, flach: 0.75 })); c.restore(); }
+    if (gross > 0) { c.save(); c.globalAlpha *= s2(gross); legt(c, grund('naechster sommer', [1180, 520, 1000], [[0, '#7a3f74'], [0.3, '#c96a5c'], [0.6, '#f0944e'], [0.85, '#ffb964'], [1, '#ffd48a']], { kraft: 0.9, tief: 0.2, flach: 0.75 })); c.restore(); }
     const sk = mix(330, 640, klein); halo(c, 690, sk, 260, '#ffe9b8', 0.7 * (1 - 0.6 * klein)); form(c, kreis(690, sk, 62), '#fff0c4');
-    if (gross > 0) { const y = mix(900, 420, gross); halo(c, 1180, y, 700, '#ffe2a0', 0.85 * gross); form(c, kreis(1180, y, 196), '#fff6da', sh(1040, y - 160, 1240, y + 60, '#ffffff', 0.8), sh(1180, y + 200, 1180, y + 60, '#ffc466', 0.6)); }
+    if (gross > 0) { const y = mix(900, 420, gross); halo(c, 1180, y, 620, '#ffe2a0', 0.6 * gross); form(c, kreis(1180, y, 236), '#fff6da', sh(1040, y - 190, 1240, y + 60, '#ffffff', 0.8), sh(1180, y + 240, 1180, y + 60, '#ffc466', 0.5)); }
     form(c, (q) => blob(q, [[-100, 1100, 1], [-100, 560], [300, 540], [690, 480], [1000, 560], [1300, 610], [1700, 540], [2030, 500], [2030, 1100, 1]], { k: 0.8 }), stufe('#3c4a94', '#8a4c70', gross), sh(700, 480, 760, 640, stufe('#e0b0a0', '#ffd08a', gross), 0.7));
     form(c, (q) => blob(q, [[-100, 1100, 1], [-100, 660], [420, 640], [900, 690], [1500, 640], [2030, 680], [2030, 1100, 1]], { k: 0.8 }), stufe('#25327c', '#5f3868', gross), sh(960, 640, 960, 740, stufe('#8a7fb4', '#f0a070', gross), 0.6));
   });
   layer(ctx, cam, 0.8, (c) => { // der Baum im Hof
     strich(c, spline([[1500, 1000], [1480, 700], [1500, 420], [1460, 160]], 30), '#2a2058', 44); for (const [a, b, d] of [[1490, 520, -180], [1496, 420, 150], [1476, 300, -140]]) strich(c, spline([[a, b], [a + d * 0.6, b - 70], [a + d, b - 150]], 14), '#2a2058', 20);
     const w = wuerfel('A baum', 61, 160);
-    for (let i = 0; i < 44; i++) { const x = 1300 + 380 * w[i]; const y = 40 + 330 * w[i + 44]; form(c, oval(x, y, 34, 20, 3 * w[i + 88] + 0.1 * Math.sin(t * 1.6 + i)), ['#d98a3c', '#b9603c', '#e8b04c'][i % 3], sh(x - 30, y - 20, x + 10, y, '#ffe2a4', 0.6)); }
+    for (let i = 0; i < 44; i++) { const x = 1300 + 380 * w[i]; const y = 40 + 330 * w[i + 44]; form(c, oval(x, y, 34, 20, 3 * w[i + 88] + 0.1 * Math.sin(t * 1.6 + i)), stufe(['#d98a3c', '#b9603c', '#e8b04c'][i % 3], ['#5f8a68', '#47705e', '#86a56c'][i % 3], gross), sh(x - 30, y - 20, x + 10, y, '#ffe2a4', 0.6)); } // im nächsten Sommer ist der Baum wieder grün
     for (let i = 0; i < 13; i++) { const v = (w[i + 100] + t * 0.16 * (0.8 + 0.5 * w[i + 115])) % 1; const x = 1560 - 760 * v * (0.5 + w[i + 130]) + 50 * Math.sin(t * 2.2 + i * 2); form(c, oval(x, mix(120, 800, v), 24 * laub, 13 * laub, 3 * Math.sin(t * 1.8 + i)), ['#d98a3c', '#c96a3c', '#e8b04c'][i % 3]); }
   });
   ctx.restore();
@@ -950,8 +970,8 @@ export function fensterbrett(ctx, t, cam, { klein = 0, gross = 0, laub = 1, wort
     form(c, [[600, 822], [860, 822], [830, 902], [540, 902]], rgba('#141643', 0.6)); form(c, (q) => { q.moveTo(640, 800); q.lineTo(872, 800); q.quadraticCurveTo(886, 800, 882, 812); q.lineTo(850, 878); q.quadraticCurveTo(846, 888, 830, 888); q.lineTo(580, 888); q.quadraticCurveTo(562, 888, 570, 876); q.lineTo(612, 810); q.closePath(); }, '#0e1338', sh(640, 796, 780, 880, '#6a74b8', 0.6)); strich(c, [[572, 886], [846, 886]], '#7f88c8', 5);
     form(c, oval(1150, 850, 24, 13, 0.4), '#d98a3c', sh(1130, 836, 1160, 856, '#ffe2a4', 0.7)); form(c, oval(1216, 872, 20, 11, -0.5), '#b9603c');
   });
-  schrift(ctx, 'THIS SUMMER', 700, 250, { size: 74, align: 'center', a: worte[0], color: '#fff6e0' });
-  schrift(ctx, 'NEXT SUMMER', 700, 250, { size: 74, align: 'center', a: worte[1], color: '#4a1f4a' });
+  schrift(ctx, 'THIS SUMMER', 610, 250, { size: 74, align: 'center', a: worte[0], color: '#fff6e0' });
+  schrift(ctx, 'NEXT SUMMER', 570, 250, { size: 74, align: 'center', a: worte[1], color: '#4a1f4a' });
 }
 /** dunkle weiche Fläche hinter Schrift */
 export const dunst = () => soft('A dunst', 620, 320, (q) => form(q, rund(60, 60, 500, 200, 60), rgba('#0a1040', 0.86)), 26);
@@ -972,12 +992,12 @@ const AMBER = ['#6e3a1c', '#9a5526', '#c97c34', '#eda94e', '#ffd083', '#fff0c0']
  */
 export function schleier(c, t, x, y, { auf = 1, hoch = 700, breit = 520, wind = 160, start = 26, seed = 1, a = 1, bahnen = 15 } = {}) {
   if (auf <= 0 || a <= 0) return;
-  const N = 22; const h = hoch * auf;
+  const N = 22; const h = hoch * auf; const voll = mix(0.12, 1, auf); // wächst als ganze Fahne, nie flach gedrückt
   const punkt = (j, v) => {
     const o = j / bahnen - 0.5;
-    const w = mix(start, breit, v ** 0.85) * (0.86 + 0.2 * Math.sin(v * 4.1 - t * 0.8 + seed));
-    const mitte = wind * v ** 1.6 + 74 * v * Math.sin(v * 4.6 - t * 1.05 + seed * 2);
-    return [x + mitte + w * (o + 0.075 * Math.sin(j * 1.25 + v * 5.2 - t * 1.3 + seed)), y - h * v - 26 * v * Math.sin(j * 0.8 + t * 0.9 + seed)];
+    const w = mix(start, Math.max(start, breit * voll), v ** 0.85) * (0.86 + 0.2 * Math.sin(v * 4.1 - t * 0.8 + seed));
+    const mitte = wind * voll * v ** 1.6 + 74 * voll * v * Math.sin(v * 4.6 - t * 1.05 + seed * 2);
+    return [x + mitte + w * (o + 0.075 * Math.sin(j * 1.25 + v * 5.2 - t * 1.3 + seed)), y - h * v - 26 * voll * v * Math.sin(j * 0.8 + t * 0.9 + seed)];
   };
   const farben = memo('A schleierfarben', () => AMBER);
   for (let j = 0; j < bahnen; j++) {
@@ -1223,7 +1243,7 @@ export function halde(ctx, t, cam, { saugt = 0, brennt = 0, ich = null, dunst: d
     const haupt = spline([[560, 520], [560, 372], [600, 340], [900, 340], [1010, 360], [1040, 470], [1040, 860]], 60);
     const rohr = (p, b) => { strich(c, p, '#141b54', b + 8); strich(c, p, '#aab6ee', b); strich(c, p.map(([x, y]) => [x - b * 0.2, y - b * 0.2]), '#ffffff', b * 0.2); };
     for (const p of netz) rohr(p, 20); rohr(haupt, 32);
-    for (const [i, p] of [...netz, haupt].entries()) for (let j = 0; j < 5; j++) { const v = (t * 0.8 + j / 5 + i * 0.17) % 1; const [x, y] = p[Math.floor(v * (p.length - 1))]; form(c, kreis(x, y, i === 5 ? 15 : 9), rgba('#ff9d2e', saugt * Math.sin(Math.PI * v) ** 0.5)); }
+    for (const [i, p] of [...netz, haupt].entries()) for (let j = 0; j < 5; j++) { const v = (t * 0.8 + j / 5 + i * 0.17) % 1; const k = v * (p.length - 1); const [x, y] = mixP(p[Math.floor(k)], p[Math.min(p.length - 1, Math.floor(k) + 1)], k % 1); form(c, kreis(x, y, i === 5 ? 15 : 9), rgba('#ff9d2e', saugt * Math.sin(Math.PI * v) ** 0.5)); }
     for (let i = 0; i < 26; i++) { const v = (t * 0.9 + i * 0.137) % 1; const [ex, ey] = [[230, 740], [400, 760], [560, 780], [730, 760], [900, 750]][i % 5]; const w = i * 2.4; form(c, oval(ex + 90 * (1 - v) * Math.cos(w), ey - 20 + 70 * (1 - v) * Math.sin(w), 16 * (1 - v) + 4, 5, w), rgba('#ffc466', 0.8 * saugt * Math.sin(Math.PI * v))); }
     // Weg und Laternen
     form(c, (q) => blob(q, [[-400, 1400, 1], [-400, 860], [300, 846], [1000, 850], [1700, 842], [2600, 850], [2600, 1400, 1]], { k: 0.8 }), '#22307a', sh(1500, 842, 1500, 1010, '#8f8cc4', 0.7), sh(300, 1200, 300, 940, '#101850', 0.7));
@@ -1259,7 +1279,7 @@ export function streifen(ctx, t, cam, { lauf = 0, wort = 0, wort2 = 0 } = {}) {
       c.save(); Object.assign(c, { strokeStyle: '#0a0f30', lineWidth: 6 }); c.strokeRect(x - w / 2, y - h / 2, w, h); c.restore();
     }
   });
-  schrift(ctx, 'YEARS,', 520, 146, { size: 124, align: 'center', a: wort, color: '#ffe9a8' }); schrift(ctx, 'NOT DECADES', 1180, 146, { size: 124, align: 'center', a: wort2 });
+  schrift(ctx, 'YEARS,', 470, 146, { size: 124, a: wort, color: '#ffe9a8' }); schrift(ctx, 'NOT DECADES', 822, 146, { size: 124, a: wort2 });
 }
 /** 1.30 → 1.31: das Bild zieht sich zu einem Einzelbild auf dem Streifen zusammen */
 export const filmwisch = (cam, lauf, lead = 0.4, dur = 1.1) => ({
@@ -1370,7 +1390,7 @@ export const eiswisch = (camA, camB, maleB, lead = 0.45, dur = 1.1) => ({
 
 // ════ 1.36 · Schichten aus Rauch, von den ersten Dampfmaschinen bis heute ════
 export const SCHICHT = { oben: 620, dick: 330, tief: 2300 };
-const ZEITEN = ['TODAY', '1950s', '1900s', '1800s', '1700s'];
+const ZEITEN = ['TODAY', '50 YEARS AGO', '100 YEARS AGO', '200 YEARS AGO', '']; // keine festen Jahreszahlen: Die Belege sagen nur „bleibt Jahrhunderte“
 /** neu 0..3 = so viele Jahresschichten sind oben dazugekommen */
 export function schichten(ctx, t, cam, { neu = 0 } = {}) {
   layer(ctx, cam, 0.3, (c) => legt(c, grund('schichten', [1300, 420, 1000], [[0, '#121a55'], [0.3, '#2e3c88'], [0.6, '#6468b0'], [0.85, '#c08a94'], [1, '#f6c498']], { kraft: 0.78, tief: 0.17, flach: 0.6 })));
@@ -1384,7 +1404,7 @@ export function schichten(ctx, t, cam, { neu = 0 } = {}) {
       for (let i = 0; i < 16; i++) form(c, oval(-100 + 2100 * wu[i + n * 16], oben + n * dick + 170 + 120 * wu[i + 90 + n * 16], 12 + 26 * wu[i + 180], 8 + 10 * wu[i + 200]), rgba('#141a50', 0.32));
       // in jeder Schicht derselbe graue Rauch
       form(c, [...linie(n, 24), ...linie(n, 112).reverse()], '#6b7096', sh(0, oben + n * dick + 20, 0, oben + n * dick + 90, '#a6abc8', 0.6)); for (let i = 0; i < 34; i++) { const x = -260 + i * 72; const r = 34 + 20 * wu[i + 220]; const y = (n ? kante(n, x) : oben) + 66 + 18 * Math.sin(i * 2.1); form(c, kreis(x, y, r), ['#747a9f', '#62678e', '#8287a9'][i % 3], sh(x - r, y - r, x + r * 0.3, y + r * 0.3, '#bcc0d6', 0.6), sh(x + r, y + r, x, y, '#40456e', 0.5)); }
-      type(c, ZEITEN[n], 150, oben + n * dick + 250, { size: 92, color: '#f3eee2' });
+      if (ZEITEN[n]) type(c, ZEITEN[n], 150, oben + n * dick + 250, { size: 92, color: '#f3eee2' });
     }
     // was in den Schichten steckt: Dampfmaschine, Zug, Wagen, Limousine
     const rad = (x, y, r, sp = 8) => { form(c, kreis(x, y, r), '#c9a07c', sh(x - r, y - r, x + r, y + r, '#ffe2b4', 0.6)); form(c, kreis(x, y, r * 0.78), '#3a3f7e'); for (let i = 0; i < sp; i++) { const w = (i * TAU) / sp; strich(c, [[x, y], [x + r * 0.8 * Math.cos(w), y + r * 0.8 * Math.sin(w)]], '#c9a07c', r * 0.09); } form(c, kreis(x, y, r * 0.16), '#e8c49a'); };
@@ -1397,7 +1417,7 @@ export function schichten(ctx, t, cam, { neu = 0 } = {}) {
     for (const [x, k, b] of [[1380, 260, 58], [1500, 330, 64], [1640, 220, 56]]) { form(c, [[x - b / 2, boden + 10], [x - b * 0.36, boden - k], [x + b * 0.36, boden - k], [x + b / 2, boden + 10]], '#8a86b8', sh(x + b / 2, 0, x - b * 0.3, 0, '#ffe0c0', 0.7)); for (let i = 0; i < 7; i++) { const v = (t * 0.22 + i / 7 + x * 0.01) % 1; form(c, kreis(x + 130 * v + 12 * Math.sin(i * 3 + t), boden - k - 20 - 210 * v, 20 + 46 * v), rgba('#7f84a6', 0.85 * (1 - v) * Math.min(1, 8 * v)), sh(x + 130 * v - 50, boden - k - 280 * v, x + 130 * v + 20, boden - k - 200 * v, '#e4d8dc', 0.5 * (1 - v))); } }
     form(c, kasten(1290, boden - 116, 470, 126), '#4a4f98', sh(1760, boden - 116, 1500, boden, '#e8b8a4', 0.6)); for (let i = 0; i < 7; i++) form(c, kasten(1322 + i * 62, boden - 78, 34, 36), P.g1);
     for (let i = 0; i < 3; i++) { const q = clamp(neu - i); if (q <= 0) continue; const y = oben - 26 * (i + 1); const vx = 2600 * (1 - q); form(c, kasten(-300 + vx, y, 2600, 27), ['#8a8fb0', '#a0a4c0', '#7a7fa2'][i], sh(0, y, 0, y + 24, '#e4e6f0', 0.6)); for (let k = 0; k < 30; k++) form(c, kreis(-280 + vx + k * 88 + 30 * i, y + 13, 12), rgba('#dcdeea', 0.4)); }
-    const g = 330; schatten(c, 620, boden, 60, -120, 16, 0.4); personF(c, 620, boden + 4, g, { t, look: LOOK.yellow, turn: 0.4 * Math.sin(t), nod: -0.7, l: 0.4, r: 1 });
+    const g = 330; schatten(c, 320, boden, 60, -120, 16, 0.4); personF(c, 320, boden + 4, g, { t, look: LOOK.yellow, turn: 0.4 * Math.sin(t), nod: -0.7, l: 0.4, r: 1 });
   });
 }
 
@@ -1427,24 +1447,27 @@ export function rampe(ctx, t, { ort, bei, wagen: wo, ende, brems = 0, da = 0, wo
     form(c, [[-250, -150], [250, -150], [216, -62], [-216, -62]], '#7a5a94', sh(-250, -150, 40, -70, '#f0c0a0', 0.65)); form(c, kasten(-262, -162, 524, 20), '#9a78a8', sh(-262, 0, 100, 0, '#ffe0bc', 0.6));
     for (const x of [-140, 140]) { form(c, kreis(x, -r, r), '#2a2a6c', sh(x - r, -2 * r, x, -r, '#8a84c0', 0.6)); form(c, kreis(x, -r, r * 0.74), '#c99a80'); for (let i = 0; i < 6; i++) { const w = wo / r + (i * TAU) / 6; strich(c, [[x, -r], [x + r * 0.7 * Math.cos(w), -r + r * 0.7 * Math.sin(w)]], '#4a3a78', 10); } form(c, kreis(x, -r, 13), '#ffe0bc'); }
     // Bremse: Klotz am Hinterrad, langer Hebel, deine Hände daran
-    const zu = 26 * (1 - brems); form(c, rund(-244 - zu, -118, 44, 96, 10), P.g2, sh(-244 - zu, -118, -204 - zu, -40, P.g0, 0.8)); c.save(); c.translate(-222 - zu, -80); c.rotate(mix(-0.1, -0.42, brems)); form(c, rund(-12, -330, 24, 340, 10), P.g3, sh(-12, 0, 8, 0, P.g0, 0.8)); c.restore();
+    const zu = 26 * (1 - brems); form(c, rund(-244 - zu, -118, 44, 96, 10), P.g2, sh(-244 - zu, -118, -204 - zu, -40, P.g0, 0.8)); c.save(); c.translate(-222 - zu, -80); c.rotate(-0.2 * brems); form(c, rund(-12, -330, 24, 340, 10), P.g3, sh(-12, 0, 8, 0, P.g0, 0.8)); c.restore();
     if (brems > 0) for (let i = 0; i < 10; i++) { const v = (t * 2.6 + i / 10) % 1; form(c, kreis(-190 - 150 * v, -40 + 30 * v * v - 60 * v * ((i * 0.37) % 1), 6 * (1 - v)), rgba('#fff0b0', brems * (1 - v))); }
-    c.save(); c.translate(-330 - zu, -2); c.rotate(-NEIGUNG * 0.6); personS(c, 0, 0, 430, { t, look: LOOK.yellow, arms: 'pull', lean: 0.2 + 0.5 * brems, ph: wo / (STRIDE * 430), amp: 0.7 * (1 - 0.6 * brems), l: 1, r: 0.6, nod: 0.2 }); c.restore();
-    if (wort > 0) { c.save(); c.translate(-222 - zu, -80); c.rotate(mix(-0.1, -0.42, brems)); c.translate(0, -330); c.rotate(-mix(-0.1, -0.42, brems) - NEIGUNG); strich(c, [[0, 0], [0, -150]], P.g3, 16); c.translate(0, -190); form(c, rund(-250, -60, 500, 112, 10), P.g2, sh(-250, -60, 60, 40, P.g0, 0.7)); type(c, 'METHANE', 0, 26, { size: 88, align: 'center', color: '#3a1d2c', a: wort }); c.restore(); }
+    c.save(); c.translate(-342 + 36 * (1 - brems) - zu, -2); c.rotate(-NEIGUNG * 0.6); personS(c, 0, 0, 430, { t, look: LOOK.yellow, arms: 'pull', lean: 0.2 + 0.5 * brems, ph: wo / (STRIDE * 430), amp: 0.7 * (1 - 0.6 * brems), l: 1, r: 0.6, nod: 0.2 }); c.restore();
+    if (wort > 0) { c.save(); c.translate(-222 - zu, -80); c.rotate(-0.2 * brems); c.translate(0, -330); c.rotate(0.2 * brems - NEIGUNG); strich(c, [[0, 0], [0, -150]], P.g3, 16); c.translate(0, -190); form(c, rund(-250, -60, 500, 112, 10), P.g2, sh(-250, -60, 60, 40, P.g0, 0.7)); type(c, 'METHANE', 0, 26, { size: 88, align: 'center', color: '#3a1d2c', a: wort }); c.restore(); }
     c.restore();
   }
   ctx.restore();
 }
-/** 1.36 → 1.37: die oberste Schicht kippt und ist die Rampe */
-export const kippwisch = (lead = 0.45, dur = 1.0) => ({
+/** 1.36 → 1.37: der Boden aus Rauch kippt, die Kamera fährt an ihm entlang nach rechts, und er geht ohne Lücke in die Bretter der Rampe über. Die Fuge liegt unter grauem Rauch */
+export const kippwisch = (lead = 0.5, dur = 1.1) => ({
   k: 'fn', lead, dur,
-  fn(ctx, u, before, after) {
+  fn(ctx, u, before, after, t) {
     if (u <= 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    const q = s2(u); const z = 1 + 0.42 * Math.sin(Math.PI * q);
-    const dreh = (w, mal) => { ctx.save(); ctx.translate(960, 690); ctx.rotate(w); ctx.scale(z, z); ctx.translate(-960, -690); mal(ctx); ctx.restore(); };
-    if (u < 0.72) dreh(NEIGUNG * q, before);
-    if (u > 0.28) { ctx.save(); ctx.globalAlpha *= s2(lin(0.28, 0.72, u)); dreh(-NEIGUNG * (1 - q), after); ctx.restore(); }
+    const q = s2(u); const w = NEIGUNG * s2(lin(0, 0.8, u));
+    const Ja = [2160, SCHICHT.oben - 78]; const Jb = [-230, 820 - (1010 + 230) * Math.tan(NEIGUNG)]; // rechtes Ende des Bodens, linkes Ende der Rampe
+    const J = [mix(Ja[0], Jb[0], q), mix(Ja[1], Jb[1], q)];
+    const lege = (c, von, dreh, mal) => { c.save(); c.translate(...J); c.rotate(dreh); c.translate(-von[0], -von[1]); mal(c); c.restore(); };
+    lege(ctx, Ja, w, before);
+    mitMaske(ctx, (c) => lege(c, Jb, w - NEIGUNG, after), (c) => { const g = c.createLinearGradient(J[0] - 110, J[1], J[0] + 110, J[1]); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)'); c.fillStyle = g; c.fillRect(-10, -10, 1940, 1100); });
+    lege(ctx, [0, 0], w, (c) => { for (let i = 0; i < 26; i++) { const r = 58 + 26 * Math.sin(i * 2.3); const [x, y] = [130 * Math.sin(i * 1.9 + 0.6 * t), 20 + i * 46]; form(c, kreis(x, y, r), ['#747a9f', '#62678e', '#8287a9'][i % 3], sh(x - r, y - r, x + r * 0.3, y + r * 0.3, '#bcc0d6', 0.6), sh(x + r, y + r, x, y, '#40456e', 0.5)); } });
   },
 });
 /** Der ganze Bildschirm fährt langsam hinein, um die Mitte */

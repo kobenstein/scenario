@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Film 117 · rebuild the work dir (takes, vocal-free music, sfx) from the private repository (good-takeoff-intern/uebergabe/130: addresses, accents), so rerun.sh works in a fresh container (template: film 105).
-# usage: bash fetch_work.sh [work_dir]   (default /tmp/claude-0/f117/audio). Takes = fal_urls.txt (the chosen take per id, retakes included). Music = eight existing Lyria tracks
-# of films 98 / 87 / 88 (music_urls.txt "id url vocals_url"; the vocals stem is subtracted by strip_vocals.py). Also runs align_ps.py (word times for build_vo.py).
-# Clip cuts are NOT fetched: they live only locally in films/117-…/clips/ (gitignored, no fal addresses).
+# Film 130 · Arbeitsordner aus dem privaten Repo füllen, damit rerun.sh auf einer frischen Maschine läuft.
+#   bash fetch_work.sh [ordner]     Standard /tmp/f130/audio
+# Stimme: good-takeoff-intern/uebergabe/130/stimme/vo-*.mp3 · Musik: uebergabe/130/musik/M0…M7.mp3 (schon ohne Gesang), sonst der Projektordner film-117/musik
+# Geräusche rechnet sfx.py selbst. Clips holt niemand automatisch: Ordner an rerun.sh geben (uebergabe/130/clips).
 set -euo pipefail
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; W="${1:-/tmp/claude-0/f117/audio}"; SRC="${F117INTERN:-$HERE/../../../../../good-takeoff-intern}/uebergabe/130"   # addresses and accents live in the private repository
-mkdir -p "$W/dl" "$W/music" "$W/sfx"
-while read id u; do [ -s "$W/dl/vo-$id.mp3" ] || curl -sS -o "$W/dl/vo-$id.mp3" "$u"; done < "$SRC/fal_urls.txt"
-while read id u v; do [ -s "$W/music/$id.raw.mp3" ] || curl -sS -o "$W/music/$id.raw.mp3" "$u"; [ -s "$W/music/$id.vocals.wav" ] || curl -sS -o "$W/music/$id.vocals.wav" "$v"; done < "$SRC/music_urls.txt"
-(cd "$W/music" && python3 "$HERE/strip_vocals.py" M0 M1 M2 M3 M4 M5 M6 M7)
-cp -n "$SRC"/sfx/*.mp3 "$W/sfx/"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; W="${1:-/tmp/f130/audio}"
+SRC="${F130INTERN:-$HERE/../../../../../good-takeoff-intern}/uebergabe/130"; MUSIK="${F130MUSIK:-$SRC/musik}"
+[ -f "$MUSIK/M7.mp3" ] || MUSIK=/mnt/project-files/film-117/musik
+mkdir -p "$W/dl" "$W/music"
+cp -n "$SRC"/stimme/vo-*.mp3 "$W/dl/"
+for i in 0 1 2 3 4 5 6 7; do [ -s "$W/music/M$i.mp3" ] || cp "$MUSIK/M$i.mp3" "$W/music/"; done
 python3 "$HERE/align_ps.py" "$HERE" "$W/dl"
-echo "work dir ready: $W"
+echo "fertig: $W"

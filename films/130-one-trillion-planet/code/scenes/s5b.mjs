@@ -4,7 +4,7 @@ import { clamp, glide, kf, lin, mix, orbitStage, q4, rgba, s2, spoken, stage, ty
 import { zeilen } from '../lib/zeichen.mjs';
 import { feld, imBild, portal, strich } from '../lib/s4b_teile.mjs';
 import {
-  bahnort, buswisch, daemmer, draht, drahtenden, drehwisch, FEUER, hafen, hafentor, KISTEN, kreuzung, LACHE, lachenwisch, LADE, LEITUNG, leitungsweg, NAH, radhoehe, radWeg, rauchtorte, schlagbaum, schwenk, strichbahn, theke, tribuene, wolkenwisch, zapfsaeule, ZIFFERBLATT,
+  bahnort, buswisch, daemmer, draht, drahtenden, drehwisch, hafen, hafentor, KISTEN, kreuzung, LACHE, lachenwisch, LADE, LEITUNG, leitungsweg, NAH, radhoehe, radWeg, rauchtorte, schlagbaum, schwenk, strichbahn, theke, tribuene, wolkenwisch, zapfsaeule, ZIFFERBLATT,
 } from '../lib/s5b_teile.mjs';
 
 const CO2 = JSON.parse(fs.readFileSync(new URL('../data/s5b_china_co2.json', import.meta.url), 'utf8')).reihe;
@@ -71,7 +71,7 @@ export default (T) => {
   const torteCam = (t, s) => ({ x: glide(t, [[s.a - 0.6, -40], [s.b + 0.8, 50]]), y: glide(t, [[s.a - 0.6, 24], [s.a + 0.8, 0], [s.b + 0.8, -8]]), z: mix(0.98, 1.05, s2(lin(s.a - 0.6, s.b + 0.8, t))) });
   const torte = (ctx, t, s) => rauchtorte(ctx, t, torteCam(t, s), { aus: xo(lin(s.w('third') - 0.35, s.w('third') + 0.75, t)), schrift: xo(lin(s.w('third') - 0.05, s.w('third') + 0.6, t)), name: s2(lin(s.w('one country') - 0.15, s.w('one country') + 0.3, t)) });
 
-  // ── 5.31 bis 5.33 · Licht: die Scheibe CLAUDE als Leuchtfeuer · riesig: drei Frachtkisten · ohne Ton: der Kegel holt Zeile um Zeile aus dem Dunkel ──
+  // ── 5.31 bis 5.33 · Licht: die Hafenlampe, mit der Claude auf der Mole steht · riesig: drei Frachtkisten · ohne Ton: der Kegel holt Zeile um Zeile aus dem Dunkel ──
   const Z = (s) => { const q = s.r(R('"Without China')); return [q - 0.05, s.w('but China'), s.w("and I'm")]; };
   const bed = (s) => s.r(R("But there's a condition"));
   const kaiCam = (t, s) => { const z = Z(s); const b = bed(s); return { x: glide(t, [[s.a - 0.7, -70], [z[0], 0], [b - 0.1, 30], [b + 0.9, 236], [s.b + 0.8, 250]]), y: glide(t, [[s.a - 0.7, 0], [b - 0.1, 6], [b + 0.9, 172], [s.b + 0.8, 178]]), z: glide(t, [[s.a - 0.7, 1.06], [z[0], 1.0], [b - 0.1, 1.02], [b + 0.9, 1.34], [s.b + 0.8, 1.36]]) }; };
@@ -80,6 +80,7 @@ export default (T) => {
     hafen(ctx, t, kaiCam(t, s), {
       feuer: 0.35 + 0.65 * s2(lin(s.a + 0.1, s.a + 0.7, t)), an: (i) => s2(lin(z[i] - 0.3, z[i] + 0.2, t)),
       ziel: glide(t, [[s.a, 60], [z[0] - 0.5, 120], [z[0] + 0.15, 245], [z[1] - 0.45, 245], [z[1] + 0.15, 457], [z[2] - 0.45, 457], [z[2] + 0.15, 660]]),
+      redet: s2(lin(z[0] - 0.1, z[0] + 0.15, t)) * (1 - s2(lin(s.we('buying') - 0.1, s.we('buying') + 0.25, t))) * (0.75 + 0.25 * Math.sin(t * 3)),
       anhaenger: lin(s.w('condition') - 0.35, s.w('condition') + 0.35, t),
       worte: (c, i, x, y) => {
         const o = { size: 68, color: '#fffbee', dur: 0.35 };
