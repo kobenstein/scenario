@@ -85,6 +85,26 @@
   {
    "schritt": "Runde 9 Gemini",
    "usd": 0.221964
+  },
+  {
+   "schritt": "Stimme v11, 49 Takes, 18.708 Zeichen",
+   "usd": 1.5
+  },
+  {
+   "schritt": "Stimme, 6 Wiederholungen",
+   "usd": 0.18
+  },
+  {
+   "schritt": "Stimme, 5 weitere Wiederholungen + Whisper-Prüfung",
+   "usd": 0.17
+  },
+  {
+   "schritt": "Stimme, 2 Wiederholungen",
+   "usd": 0.05
+  },
+  {
+   "schritt": "Stimme, 2 Wiederholungen t30",
+   "usd": 0.08
   }
  ]
 }
