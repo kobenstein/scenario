@@ -2,7 +2,7 @@
 
 Stand 30.12.2026, Konto B. **Skript fertig, wartet auf Linos Abnahme.** Bild, Stimme und Musik noch nicht begonnen. Vorschlag Bildtext: „THE RULE: NO SPYING“.
 
-**Gültiger Sprechtext:** [vo-v9.txt](../../skript/vo-v9.txt), rund 20 Minuten.
+**Gültiger Sprechtext:** [vo-v9.txt](../../skript/vo-v9.txt), gut 18 Minuten in der Hörfassung (Kokoro), rund 20 bei ruhigem Sprechtempo.
 
 **Erledigt**
 - Sechs Gesprächsrunden mit drei KIs ([FRAGEN.md](FRAGEN.md), [gespraeche/](gespraeche/))
