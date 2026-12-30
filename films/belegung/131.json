@@ -1,8 +1,8 @@
 {
   "film": "I Asked 3 AIs to End Crime Without Spying",
-  "konto": "B",
-  "stand": "frei",
-  "branch": "main",
+  "konto": "A",
+  "stand": "baut",
+  "branch": "claude/project-thread-c5o6wd",
   "seit": "2026-12-30",
-  "hinweis": "Skript (vo-v9.txt) und Hörfassung fertig, von Konto B abgegeben (Lino, 30.12.: „bitte script un d hörfassung auf github damit ich am jakob account weiter machen kann“). Linos ausdrückliches Ja zum Text fehlt noch: vor der bezahlten Stimme von Lino bestätigen lassen. Bild, Stimme und Musik noch nicht begonnen. Einstieg: films/131-end-crime-without-spying/code/docs/STAND.md"
+  "hinweis": "Von Konto B übernommen (30.12.). Gültig ist skript/vo-v9.txt. Bezahlte Stimme erst nach dem Ja zum Skript. Bis dahin: Clips, Bildliste, Bau auf der Zeit der Probestimme."
 }
