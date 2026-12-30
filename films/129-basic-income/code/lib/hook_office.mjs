@@ -1,6 +1,6 @@
 // The first pictures of the hook: the hall where a machine works at your desk (H.01), and the desks that become a tower (H.05, H.06).
 import { art, bk, blob, canvas, castShadow, clamp, flatLook, form, H, halo, lin, memo, mix, orbitStage, osc, P, personF, plate, q4, rgba, s2, sh, stage, type, W, words, spoken, xo } from '../../../../bausatz/index.mjs';
-import { chances, crowd, densityFor, machine, mug, placed, stamp, TONE } from './signs.mjs';
+import { aiFigure, chances, crowd, densityFor, machine, mug, placed, stamp, TONE } from './signs.mjs';
 
 const rect = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
 
@@ -260,7 +260,7 @@ export function offices(ctx, t, T, when, up) {
 }
 const AIM = [40, 600];
 /** While the tower stands, the camera goes slowly towards it */
-const nearer = (t, when) => 1 + 0.07 * lin(when.a6 + 0.4, when.half + 4.5, t);
+const nearer = (t, when) => 1 + 0.1 * lin(when.a6 + 0.3, when.half + 4.5, t);
 /** The lower half of the tower on the screen at t */
 export const towerHalf = (t, when) => rect(TOWER.left, TOWER.ground - (TOWER.floors / 2) * TOWER.floor, TOWER.right - TOWER.left, (TOWER.floors / 2) * TOWER.floor).map((point) => point.map((v, axis) => AIM[axis] + (v - AIM[axis]) * nearer(t, when)));
 function drawOffices(ctx, t, T, when, up) {
@@ -346,17 +346,23 @@ function drawOffices(ctx, t, T, when, up) {
     say('warns', undefined, 48, 292, { size: 70, map: { 0: 'WARNS:' } });
     say('half', undefined, 42, 478, { size: 210, color: P.g1 });
     say('entry-level', 'jobs', 50, 540, { size: 31, font: 'sans', weight: 700, sp: 2, map: { 0: 'OF ALL ENTRY-LEVEL' } });
-    say('could be gone', undefined, 48, 652, { size: 100 });
+    say('could be gone', undefined, 48, 646, { size: 88 }); // Claude's head needs its place
     say('by twenty thirty', undefined, 48, 762, { size: 100, color: P.g1, map: { 1: '2030', 2: '' } });
   }
   halo(ctx, wx + 700, wy + 330, 620, P.amber, 0.22 * slab);
-  // what his company built lights up on the wall, goes over into the tower and down it, floor by floor
-  const lit = s2(lin(when.built - 0.1, when.built + 0.25, t));
-  if (lit <= 0) return;
-  const over = q4(lin(when.half - 0.75, when.half + 0.1, t));
-  const sink = [0, 1].reduce((sum, i) => sum + q4(lin(0, 0.34, t - when.half - 0.12 - i * 0.42)), 0);
-  const x = mix(wx + 688, TOWER.left + 34, over);
-  const y = mix(wy + 92, TOWER.ground - 2.5 * TOWER.floor, over) + sink * TOWER.floor + osc(t, 3);
-  halo(ctx, x, y, 260, P.c2, 0.7 * lit);
-  machine(ctx, x, y, 48 * bk(lit), { who: 'claude', t, glow: 1 });
+  builtClaude(ctx, t, when);
+}
+/** What his company built: Claude comes up in front of the tower and points at the floors, from the top one down. Where he points, the jobs go. */
+function builtClaude(ctx, t, when) {
+  const comes = bk(lin(when.built - 0.12, when.built + 0.42, t), 1.3);
+  if (comes <= 0) return;
+  const floors = [0, 1, 2].map((i) => when.half + i * 0.42);
+  const points = s2(lin(floors[0] - 0.42, floors[0] - 0.02, t));
+  const sinks = (s2(lin(floors[1] - 0.2, floors[1] + 0.12, t)) + s2(lin(floors[2] - 0.2, floors[2] + 0.12, t))) / 2;
+  const done = s2(lin(floors[2] + 0.75, floors[2] + 1.25, t));
+  const raise = mix(points * mix(1, 0.26, sinks), 0, done);
+  const flick = floors.reduce((sum, at) => sum + Math.sin(Math.PI * lin(at - 0.1, at + 0.25, t)), 0);
+  const [x, y] = [722, 1030 + 520 * (1 - comes)];
+  form(ctx, (q) => q.ellipse(x, 1028, 78 * comes, 12, 0, 0, 7), rgba('#070d33', 0.6 * lin(0.4, 1, comes)));
+  aiFigure(ctx, x, y, 364, { who: 'claude', t, arms: 'reach', raise: raise + 0.05 * flick, lean: 24 * points * (1 - done) + 10 * flick, turn: mix(0, 0.75, points) * (1 - 0.7 * done), nod: mix(0, mix(0.7, -0.5, sinks), points) - 0.45 * done, tilt: 0.05 * flick - 0.05 * done, talk: 0.6 * flick, glow: 0.7, l: 0.6, r: 1 });
 }
