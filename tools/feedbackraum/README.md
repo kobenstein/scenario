@@ -13,6 +13,15 @@ Artefakt „Feedbackraum · The Good Takeoff“: https://claude.ai/artifact/GELx
 ## Leitgedanken an Stopp 1 (sonst bleibt der Schritt „Idee“ leer)
 Pro Film ein Eintrag `ideas/fNN-vN`: `film`, `v`, `at` (ISO), `note` (ein Satz, worum es geht) und `options`, eine Liste mit `id` („1“, „2“ …), `angle` (Leitgedanke), `titles` (Liste), `pitch` (ein bis zwei Sätze), wahlweise `thumb` (Bildtext-Idee) und `rec: true` bei der Empfehlung. Erst eintragen, dann in `films/fNN` `need: ["idea"]` und `wait: "jakob"` setzen.
 
+## Übersicht „Titel & Thumbnails“ (Jakob 30.12.2026)
+
+Startseite des Raums. Rot umrandet ist nur, wo Jakobs Reaktion auf die neueste Fassung fehlt. Sobald er „Passt“ oder „Ändern“ drückt, geht das Rot weg.
+
+- **Thumbnails:** Jeder Film, der nicht `live` ist, erscheint von selbst, sobald `media/fNN-thumb<A|B|C>-vN` da ist. Eine neue Fassung (höheres `v`) wird wieder rot. `note` enthält „Titel: …“, das ist der gezeigte Paartitel.
+- **Titelwahl:** Rot, solange `films/fNN` `wait: "jakob"` und `need` mit `title` oder `idea` hat, `ideas/fNN-vN` existiert und Jakob noch nicht reagiert hat.
+- **Steuerung:** `config/overview`, Feld `films.fNN`: `title` (überschreibt), `slot` (Termin), `order`, `msg` (kurzer Hinweis), `done: true` (Jakob hat im Chat abgenommen, nie rot), `fin: true` (fertig, unten, nur ansehen), `after` (Zeit; nur neuere Fassungen zählen), `lino: true` (nur ansehen), `label` (eigener Status, zum Beispiel „Zurückgestellt“), `skip: true` (ausblenden). Vor dem Schreiben lesen und nur den eigenen Film ändern (`merge`).
+- **Reaktionen:** landen in `feedback` und wecken wie bisher den Feedbackraum-Thread. „Passt“ trägt `tags: ["hooked"]`. Ein Wunsch zum Titel hat `kind: "idea"` und `media: "fNN-title"`.
+
 ## Feedback lesen
 `db_query` collection `feedback` mit `film == fNN` (Felder `kind`, `media`, `t`, `x`, `y`, `s`, `quote`, `tags`, `text`, `scope` one|all, `status`). Eingearbeitet: `status: done`, `doneV`, `reply`; Scope `all` zusätzlich in REGELN.md/Skill, Feld `skill`. Knöpfe im Raum (Einarbeiten, Freigabe, Claude wecken) schreiben `jobs/<id>` und wecken den Feedbackraum-Thread, der sie an den Film-Thread weitergibt.
 
