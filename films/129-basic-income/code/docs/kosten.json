@@ -1,6 +1,6 @@
 {
  "waehrung": "USD",
- "grenze": "20 Euro je Film (Lino, 29.12.2026)",
+ "grenze": "20 Euro nur für das Befragen von Astra und Gemini über fal, die Produktion zählt nicht dazu (Lino, 30.12.2026)",
  "posten": {
   "test": 0.001644,
   "r1-astra": 2.191788,
@@ -25,8 +25,9 @@
   "b6-gemini-geschaetzt": 0.7,
   "stimme-74-aufnahmen": 2.27,
   "stimme-17-neue-aufnahmen": 0.48,
-  "whisper": 0.05
+  "whisper": 0.05,
+  "musik-12-stuecke": 1.2
  },
- "summe": 12.923,
+ "summe": 14.123,
  "hinweis": "Claude läuft über das Abo und kostet hier nichts extra."
 }
