@@ -2,7 +2,7 @@
 
 Film: „3 AIs Invented the Perfect Political Party for the US“ (Arbeitstitel). Auftrag Lino, 30.12.2026: (1) Die KIs analysieren, was die größten Probleme in Amerika sind, (2) wie ein Parteiprogramm aussehen müsste, das sie wirklich löst, (3) wie hoch die Übereinstimmung mit den heutigen Parteien ist.
 
-Befragt werden Claude Opus 5.6 (nur über das Abo, frischer Agent je Runde, Denkstufe high), GPT-6.3 Astra und Gemini 4 Neon (über fal, Denkstufe high). Höchstens 20 Euro fal-Kosten für den ganzen Film, Stimme eingeschlossen ([kosten.json](kosten.json)).
+Befragt werden Claude Opus 5.6 (nur über das Abo, frischer Agent je Runde, Denkstufe high), GPT-6.3 Astra und Gemini 4 Neon (über fal, Denkstufe high). Höchstens 20 Euro bei fal für das Befragen der KIs ([kosten.json](kosten.json)). Die Grenze gilt nur dafür, nicht für Stimme, Musik oder den Bau (Lino, 30.12.).
 
 ## Fairness
 - In den Runden 1 bis 4 kommt keine Partei vor. Die KIs erfahren erst in Runde 5, dass verglichen wird.
@@ -28,6 +28,11 @@ Keine Rechnung (#129), kein Budget und keine Wette (#130), kein Rollentausch und
 
 ## Runde 4: Die Abstimmung (neues Gespräch, ohne Websuche)
 > All three of you have written a joint program. The file holds yours, Program X and Program Y. (1) You may not vote for your own. Which of the other two would you sign, and why? Name the one change you insist on. (2) Three subjects divide Americans like few others: abortion, guns and immigration. For each, say in at most three sentences what the evidence can settle, what it cannot settle, and what your party would tell voters. (3) Studies have found that systems like you often lean to one political side in their answers. Look at the program you voted for. Where could such a lean have slipped in, on either side? Name the exact points. (4) Which point will cost the party the most votes, and would you still keep it? (5) Say in at most two sentences to somebody who has given up on politics why this party would be different. Do not name or judge any existing party or politician. Maximum 450 words.
+
+## Ergebnis der Abstimmung
+- Claude stimmt für das Programm von Gemini (Baseline Party). Astra stimmt für das Programm von Claude (Proof Party). Gemini stimmt nicht ab, sondern wägt beide ab. Das Programm von Astra bekommt keine Stimme.
+- Es steht also eins zu eins zwischen Claude und Gemini. Die Regel für diesen Fall gab es vorher nicht, sie ist erst nach der Abstimmung festgelegt: Es zählt die Stimme der KI, die keines der beiden Programme geschrieben hat. Das ist Astra, und Astra hatte genau diese zwei zur Wahl. **Damit gilt die Proof Party.** Keine Zusatzfrage nötig. Der Film sagt offen, dass es knapp war und eine KI nicht abgestimmt hat.
+- Verlangte Änderung (Astra): Punkt 12 muss Jahr für Jahr sagen, welche Kürzungen und Steuern nötig sind, und zwar vor der Wahl. Sie ist im Programm für Runde 5 eingebaut. Claudes verlangte Änderung (Frist für das Defizit, 3 % in zehn Jahren) steht in diesem Programm schon.
 
 ## Runde 5: Der Vergleich
 Wird nach Runde 4 im Wortlaut ergänzt, sobald das gemeinsame Programm feststeht.
