@@ -3,7 +3,7 @@
 
 Aufruf: python3 tools/regel_check.py <vo.txt> [weitere vo.txt ...]
 
-Meldet: Bann-Liste, Fahrplan-Sätze, Jahreszahlen der Vergangenheit und Zahlen
+Meldet: Bann-Liste, typische Claude-Bilder (Lino 30.12.), Fahrplan-Sätze, Jahreszahlen der Vergangenheit und Zahlen
 in Minute 1, Fragen in Minute 1, Ich-Sätze des Erzählers, Clip-Anzahl, Wortzahl
 (15–25 Min, die Geschichte entscheidet, Jakob 30.12.), Abo-Aufrufe, Kurs-Hinweise (2×, je nach einem Abo-Aufruf)
 und [MID-ROLL]-Marken (Anzahl nach Länge, REGELN §3.9), Lage der Marke [LÖSUNG]
@@ -30,6 +30,15 @@ BANN = [
     r"now let'?s look", r"here'?s where it gets", r"just a scenario",
     r"tell me in the comments", r"to wrap up", r"in conclusion",
     r"revolutionary", r"game.?changer", r"terrifying",
+]
+# Typische Claude-Bilder (Lino 30.12.: „kitchen table etc.“, „bakery … das kommt jedesmal“).
+# Liste und Ausnahme: Skill good-takeoff-skript, „Keine typischen Claude-Bilder“.
+CLAUDE_BILD = [
+    r"\bkitchens?\b", r"\b(dinner|breakfast|dining) tables?\b", r"\bbaker(y|ies|s)?\b",
+    r"\bcoffee\b", r"\bkettle\b", r"\bcup of tea\b", r"\b(fridge|refrigerator)\b",
+    r"\b(great-)?grand(ma|pa|mother|father|parent|daughter|son|child|children|kid)s?\b",
+    r"\balarm clock\b|\byour alarm\b", r"\b(one|that) morning\b",
+    r"\b(on a|one|it'?s a) tuesday\b", r"\ba letter (arrives|comes|lands)\b",
 ]
 FAHRPLAN = [r"in the next (\w+ )?minutes", r"in this video", r"most of us (picture|think|imagine)"]
 ZAHLWORT = (r"\b\d[\d,.]*\b|\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
@@ -136,6 +145,12 @@ def pruefe(pfad):
         for m in re.finditer(muster, text, re.I):
             pos = len(text[:m.start()].split())
             print(f"  BANN/FAHRPLAN  „{m.group(0)}“ bei ~{pos // WPM}:{pos % WPM * 60 // WPM:02d}")
+            funde += 1
+    for muster in CLAUDE_BILD:
+        for m in re.finditer(muster, text, re.I):
+            pos = len(text[:m.start()].split())
+            umfeld = " ".join(text[max(0, m.start() - 35):m.end() + 25].split())
+            print(f"  CLAUDE-BILD  „{m.group(0)}“ bei ~{pos // WPM}:{pos % WPM * 60 // WPM:02d}: …{umfeld}…")
             funde += 1
     jahre = re.findall(r"\b(1[5-9]\d\d|20[01]\d|202[0-5])\b", minute1)
     jahre += re.findall(r"\b(nineteen \w+|two thousand( and)? \w+|twenty (ten|eleven|twelve|"

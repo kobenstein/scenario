@@ -226,7 +226,7 @@ Treffer-Check → Verpackung (Titel/Thumbnail-Idee, 2–3 Leitgedanken) → Jako
 - **Verantwortung benennen:** Hoffnung allein senkt laut Studie (Livio et al.) die gefühlte Verantwortung. Bei jeder hoffnungsvollen Stelle sagen, wer die Macht hat (Labore, Regierungen, Investoren, Wähler) und wie groß die Lücke zwischen Getanem und Nötigem ist.
 - **Nähe statt Ferne:** Superintelligenz auf eine menschliche Szene der nahen Zukunft herunterbrechen (Job, Klassenzimmer, Krankenhaus, Elternentscheidung).
 - **Ein Gesicht für jede Zahl:** erst die eine Pflegerin in Manila, dann die 30 Millionen.
-- **Eine Person, nicht ein Publikum:** „you“, nie „you guys“, „viewers“, „everyone watching“. Alltagsdetails als Bühne (Wecker, Arbeitsweg, Küchentisch, Gehaltszettel).
+- **Eine Person, nicht ein Publikum:** „you“, nie „you guys“, „viewers“, „everyone watching“. Keine typischen Claude-Bilder wie Küchentisch oder Bäckerei (Lino 30.12., Liste im Skill `good-takeoff-skript`, „Für den Texter“).
 - **Viele Stimmen und soziale Norm:** Arbeiterinnen, Eltern, Ingenieure, Gläubige, Konservative und Progressive, globaler Süden; zeigen, dass viele gewöhnliche Menschen schon handeln.
 - **Lösungen ohne Wundermittel:** keine Heldenverehrung, keine PR für Firmen, Ungetestetes als „untested“ benennen.
 - NICHT übernommen: Ich-Sätze des Erzählers (widerspricht den YPP-Regeln) und Eleven v4 für die Hörfassung (gilt: Kokoro, §10).
@@ -324,6 +324,7 @@ Herleitung: Zuschauer-Kommentar 19.12. „your videos are getting very repetitiv
    - Die Good-2050-Reihe läuft höchstens 1× pro Woche.
 
 ## Änderungslog
+- 30.12.2026: §11 Küchentisch und Wecker als empfohlene Bühne gestrichen, typische Claude-Bilder sind tabu (Lino in Konto B). Regel im Skill `good-takeoff-skript`, Prüfung in `tools/regel_check.py` (`CLAUDE-BILD`).
 - 30.12.2026: §16.8 Vergleich mit den letzten zehn Filmen ist fester Schritt vor jedem Upload, fünf Punkte, Prüfskript `tools/letzte_zehn.py`, Ergebnis in den Filmordner (Jakob 27.12., „ok“). Schritt 0 im Skill `good-takeoff-upload`.
 - 30.12.2026: §5.5 Filmlänge 15–25 Min, die Geschichte entscheidet, keine Zielzahl (ersetzt 15–17 Min vom 28.12.), ~2.400–4.000 Wörter; §5.5a Gestrichenes wird nicht mehr aufgefüllt; angepasst §2.5i, §3.2a, §3.9, §7, §12, §15.7, Skills, `clip-schritt.md`, `tools/regel_check.py` (Jakob 30.12.).
 - 29.12.2026: §14.1 Tag `[American accent]` statt nur eines neuen seeds, wenn eine Aufnahme britisch klingt (gemessen an #117, 13 Aufnahmen mit und 16 ohne Tag).

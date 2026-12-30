@@ -119,7 +119,7 @@ Vermeiden: Heldenverehrung (die Idee ist das Thema, nicht die Person), Wundermit
 ## Ultra-persönlich
 
 - **Eine Person, nicht ein Publikum.** „You“, nie „you guys“, „viewers“ oder „everyone watching“.
-- **Dein Leben als Bühne.** Sinnliche Alltagsdetails: der Wecker, der Arbeitsweg, der Küchentisch, die Hausaufgaben, die Gehaltsabrechnung.
+- **Dein Leben als Bühne.** Sinnliche Details, die nur zu dieser Geschichte gehören. Tabu sind typische Claude-Bilder wie Küchentisch, Bäckerei oder Wecker (Lino 30.12., Liste im Skill `good-takeoff-skript`).
 - **Ein Gesicht für jede Zahl.** Erst die eine Pflegerin in Manila, dann die 30 Millionen.
 - **Echte Stimmen wörtlich.** Wie bei Ken Burns tragen Originalzitate (Forscher, Arbeiterinnen, Politikerinnen) mehr als Paraphrasen.
 - **Ein Erzähler mit Haltung.** 2–3 ehrliche Sätze in Ich-Form an Wendepunkten („This is the part I can't stop thinking about.“, „I don't know how this ends. Nobody does.“). Er gibt Unwissen zu und lädt zum gemeinsamen Herausfinden ein. Weil der Kanal offen mit KI produziert wird, erfindet er keine Biografie und keine Erlebnisse; seine Haltung zeigt sich in Urteilen und Fragen.
