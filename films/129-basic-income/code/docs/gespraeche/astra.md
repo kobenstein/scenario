@@ -1645,3 +1645,165 @@ Your healthcare continues, and your repayments stop.
 The companies earning money from machines now pay most of the bill when jobs disappear.
 
 We can protect that living standard only if the machines produce enough and we actually collect the money.
+
+## B6: Die Renten reparieren (30.12.2026)
+
+> You are one of three experts who designed a basic income for America: by 2030 everyone can live a decent, dignified life on it, and it has to last, even if AI replaces a large part of all jobs. The file holds the joint draft with the household payments (Draft A), your own final plan, whose numbers add up in all four cases, and a page with official figures on Social Security.
+> 
+> Someone checked what the plan does to retired people and found a problem. A single Social Security check counts toward the payment. So a couple whose two checks together are near or above $3,400 a month gets little or nothing extra, but still pays the new 10% sales tax. They end up with less buying power than today. A rough estimate: about $65 a month less for an average couple, about $280 for a couple with two average retired-worker checks of $2,093. The plan never says whether old checks rise when the sales tax pushes prices up.
+> 
+> (1) Check this. Is it right? Work it out for four households: a single retiree on $1,400, a single retiree on $2,093, a couple on $3,238, a couple on $4,186. Show the month before and after: check, top-up, sales tax actually paid, what is left. State which spending the tax hits. Who else could end up worse off than today, apart from people with high incomes? Name them.
+> (2) Can this be repaired? Find the solution yourself. The rest of the plan may change if you say what and why. If it cannot be repaired without a new hole, say so.
+> (3) What does the repair cost per year, and who pays for it? Show how you get the number, in trillions.
+> (4) Your plan again, complete, in one table with the same four cases (labor income as forecast, 10%, 25% and 50% lower): money out, the repair as its own line, money in by source with rates, what is left. It counts as balanced only if money in is at least money out in all four cases.
+> (5) The hard cases again at 50% lower labor income: a) a third of the shifted income escapes on top, b) the economy produces 10% less, c) both. What does one adult alone get, and what happens to the retired couple on $4,186?
+> (6) After the repair: does any group of ordinary people still lose? Say it plainly.
+> (7) The repair in two short sentences for a retired couple at a kitchen table.
+> 
+> Do not adjust an assumption to make the total fit. If it does not add up, say so and show the gap. All yearly amounts in trillions of 2026 dollars. Maximum 800 words plus tables. Plain English for a viewer without economics training. Mark your own estimates.
+
+### A basic income that protects retired people
+
+**The objection is right.** My original plan protected the size of Social Security checks, but not what those checks could buy. I would change that. The revised plan balances in all four main cases, although the margin becomes dangerously small.
+
+All annual government figures below are **trillions of 2026 dollars**. Household figures are monthly dollars. My calculations and projections are estimates, not official forecasts.
+
+#### 1. What happens to retired people?
+
+I assume each household spends everything it receives, including $1,000 on existing rent (my estimate). The new sales tax covers food, utilities, clothing, transport and other purchases, but not existing rent. A $110 purchase includes $10 of tax. So the tax actually paid equals spending outside rent divided by eleven.
+
+##### Before the repair
+
+| Household | Check before | Left before | Check after | Top-up | Sales tax paid | Left after | Monthly change |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Single | $1,400 | $1,400 | $1,400 | $900 | $118.18 | $2,181.82 | **+$781.82** |
+| Single | $2,093 | $2,093 | $2,093 | $207 | $118.18 | $2,181.82 | **+$88.82** |
+| Couple | $3,238 | $3,238 | $3,238 | $162 | $218.18 | $3,181.82 | **−$56.18** |
+| Couple | $4,186 | $4,186 | $4,186 | $0 | $289.64 | $3,896.36 | **−$289.64** |
+
+The suggested losses of $65 and $280 are reasonable estimates. Actual losses depend on spending.
+
+The supplied Social Security figures confirm that checks already rise with consumer prices. But compensation can arrive about a year late, reflects an average spending pattern, and can reduce the basic-income top-up.
+
+Other potential losers include disabled workers, surviving spouses, people living on modest private pensions or savings, landowning households with little cash, and working families losing tax credits.
+
+#### 2. The repair
+
+**Give every Social Security recipient a separate purchasing-power guarantee worth 10% of their original check.**
+
+Pay it immediately. Do not count it against basic income, tax it, or use it to reduce other benefits.
+
+Keep ordinary inflation protection. When the regular Social Security adjustment catches up with the sales tax, reduce the separate supplement by that amount. Never compensate twice.
+
+Calculate basic-income top-ups using what Social Security would have paid without the sales tax.
+
+##### After the repair
+
+| Household | Original check | Top-up | Protection | Total received | Sales tax paid | Left | Change from today |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Single | $1,400 | $900 | $140.00 | $2,440.00 | $130.91 | $2,309.09 | **+$909.09** |
+| Single | $2,093 | $207 | $209.30 | $2,509.30 | $137.21 | $2,372.09 | **+$279.09** |
+| Couple | $3,238 | $162 | $323.80 | $3,723.80 | $247.62 | $3,476.18 | **+$238.18** |
+| Couple | $4,186 | $0 | $418.60 | $4,604.60 | $327.69 | $4,276.91 | **+$90.91** |
+
+This deliberately overprotects people whose spending is partly exempt. Even someone spending every dollar on taxable goods is protected against the direct sales tax.
+
+#### 3. What it costs, and who pays
+
+| Social Security recipients | Calculation | Annual checks |
+|---|---|---:|
+| Retired workers | 55.3 million × $2,093 × 12 | 1.3889 |
+| Spouses | 2.1 million × $988 × 12 | 0.0249 |
+| Widows and widowers | 3.5 million × $1,937 × 12 | 0.0814 |
+| Disabled workers | 7 million × $1,641 × 12 | 0.1378 |
+| **Listed groups** | | **1.6330** |
+| Include remaining recipients | Assume listed groups cover 95% of payments (my estimate) | 1.7190 |
+| Project to 2030 | 2% annual real growth in total checks for four years (my estimate) | 1.8607 |
+| **Annual protection cost** | **10% of projected checks** | **0.186** |
+
+The $1.250 trillion credited in my original budget is the amount offsetting basic income, not the entire Social Security system.
+
+**The repair costs approximately $186 billion annually.** Existing financing pays for it out of the original surplus. No tax rate increases. I count no additional sales-tax receipts from the supplement and budget its full cost, including compensation eventually delivered through ordinary adjustments.
+
+#### 4. The complete revised plan
+
+Keep the original monthly amounts: $1,100 per adult, $700 per child and a locally adjusted housing payment averaging $1,200 per household. Protect healthcare, disability assistance and housing construction. Keep all four original economic scenarios and collection assumptions.
+
+| Trillions of 2026 dollars | Forecast | Labor −10% | Labor −25% | Labor −50% |
+|---|---:|---:|---:|---:|
+| Economic output | 31.000 | 31.000 | 31.000 | 31.000 |
+| Labor income | 17.000 | 15.300 | 12.750 | 8.500 |
+| Cash wages | 15.000 | 13.500 | 11.250 | 7.500 |
+| Business profits | 5.000 | 6.700 | 9.250 | 13.500 |
+| **MONEY OUT** | | | | |
+| Gross basic income | 6.190 | 6.190 | 6.190 | 6.190 |
+| Healthcare for uninsured | 0.200 | 0.200 | 0.200 | 0.200 |
+| Additional housing | 0.090 | 0.090 | 0.090 | 0.090 |
+| Disability support and administration | 0.100 | 0.100 | 0.100 | 0.100 |
+| Allowance for reduced work and extra households | 0.250 | 0.250 | 0.250 | 0.250 |
+| Replace existing profit taxes | 1.250 | 1.250 | 1.250 | 1.250 |
+| Replace lost federal wage taxes (24%) | 0 | 0.360 | 0.900 | 1.800 |
+| Replace lost state/local taxes (4%) | 0 | 0.060 | 0.150 | 0.300 |
+| Extra unemployment benefits (8% of lost wages) | 0 | 0.120 | 0.300 | 0.600 |
+| Extra healthcare (4% of lost wages) | 0 | 0.060 | 0.150 | 0.300 |
+| **NEW: Social Security protection** | 0.186 | 0.186 | 0.186 | 0.186 |
+| **TOTAL OUT** | 8.266 | 8.866 | 9.766 | 11.266 |
+| **MONEY IN AND EXISTING SAVINGS** | | | | |
+| Social Security already paid | 1.250 | 1.250 | 1.250 | 1.250 |
+| Earners repay 33⅓%, capped at benefit | 2.870 | 2.583 | 2.1525 | 1.435 |
+| Replaced programs and credits | 0.360 | 0.360 | 0.360 | 0.360 |
+| Business profits: 60%, less 15% collection losses | 2.550 | 3.417 | 4.7175 | 6.885 |
+| Land: 2%, less 20% losses | 0.560 | 0.560 | 0.560 | 0.560 |
+| Sales tax: 10%, less 10% losses | 0.750 | 0.720 | 0.675 | 0.600 |
+| Earnings above $100,000 per adult: 12%, less 16⅔% losses | 0.500 | 0.450 | 0.375 | 0.250 |
+| Borrowing, reserves and hoped-for AI growth | 0 | 0 | 0 | 0 |
+| **TOTAL IN** | 8.840 | 9.340 | 10.090 | 11.340 |
+| **ANNUAL SURPLUS** | +0.574 | +0.474 | +0.324 | +0.074 |
+
+At half labor income, only $74 billion remains. Business-tax collection losses rising from 15% to approximately 15.9% would wipe that out. This is an extremely narrow margin.
+
+#### 5. The three disasters
+
+Keep the original emergency rules: business tax rises to 70%, collection losses rise to 20%, and essential services remain protected. I also protect Social Security and its new guarantee. Basic income bears the remaining cuts. Every dollar cut loses another eight cents of sales-tax revenue.
+
+| Annual emergency budget | A: Extra escape | B: Output −10% | C: Both |
+|---|---:|---:|---:|
+| Economic output | 31.000 | 27.900 | 27.900 |
+| Reachable business profits | 10.667 | 10.400 | 7.567 |
+| Money needed including repair | 11.266 | 11.266 | 11.266 |
+| Money available at normal rates | 9.895 | 9.643 | 8.198 |
+| Initial shortfall | 1.371 | 1.623 | 3.068 |
+| Emergency business tax collected | 5.973 | 5.824 | 4.237 |
+| Other money available | 4.455 | 4.339 | 4.339 |
+| Remaining shortfall | 0.838 | 1.103 | 2.690 |
+| Required basic-income cuts | 0.911 | 1.199 | 2.924 |
+| Additional sales-tax loss | 0.073 | 0.096 | 0.234 |
+| Final money available = needed | 10.355 | 10.067 | 8.342 |
+| **Monthly: adult alone, no other income** | **$1,703** | **$1,513** | **$382** |
+| Retired couple receives (checks + protection) | $4,604.60 | $4,604.60 | $4,604.60 |
+| Couple left after sales tax | $4,276.91 | $4,276.91 | $4,276.91 |
+
+The couple remains protected against the sales tax, assuming unchanged real spending costs. Protection against shortages or other price increases is not guaranteed.
+
+**The combined disaster breaks the promise of a dignified living income.** The books balance only because payments collapse.
+
+#### 6. Does anyone ordinary still lose?
+
+**Yes.** The repair solves one problem, not every problem.
+
+| Group | Why they could lose |
+|---|---|
+| Retired homeowners | Annual land tax can exceed their new protection. |
+| People with modest private pensions | Their private income receives no equivalent guarantee. |
+| Middle-income workers | Repayments, sales tax and lost credits can outweigh benefits. |
+| Small-business owners | Much higher profit taxes. |
+| People requiring expensive disability support | Existing assistance may exceed replacement payments. |
+| People dependent on basic income during disasters | Emergency payment cuts. |
+
+For example, a retired couple owning $100,000 of taxable land could owe $167 monthly in land tax. That exceeds their $91 monthly improvement in the example.
+
+I would not promise that nobody loses. Nor would I promise that the repaired plan survives every form of mass unemployment.
+
+#### 7. At the kitchen table
+
+**Your Social Security will go up enough to cover the new sales tax, starting the day that tax begins. You won't have to wait until January, and we won't take that extra money back through a smaller basic-income payment.**

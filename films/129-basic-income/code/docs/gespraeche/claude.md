@@ -1084,3 +1084,39 @@ No country I know of taxes profits across its whole economy this heavily. The 45
 3. If a machine took over your work, its owner pays a large part of what it earns into the common pot.
 4. Even if half of all pay disappears, the owners end up with more than today.
 5. But if the whole country produces much less, your payment shrinks too.
+
+## B6: Die Renten reparieren (30.12.2026)
+
+> You are one of three experts who designed a basic income for America: by 2030 everyone can live a decent, dignified life on it, and it has to last, even if AI replaces a large part of all jobs. The file holds the joint draft with the household payments (Draft A), your own final plan, whose numbers add up in all four cases, and a page with official figures on Social Security.
+> 
+> Someone checked what the plan does to retired people and found a problem. A single Social Security check counts toward the payment. So a couple whose two checks together are near or above $3,400 a month gets little or nothing extra, but still pays the new 10% sales tax. They end up with less buying power than today. A rough estimate: about $65 a month less for an average couple, about $280 for a couple with two average retired-worker checks of $2,093. The plan never says whether old checks rise when the sales tax pushes prices up.
+> 
+> (1) Check this. Is it right? Work it out for four households: a single retiree on $1,400, a single retiree on $2,093, a couple on $3,238, a couple on $4,186. Show the month before and after: check, top-up, sales tax actually paid, what is left. State which spending the tax hits. Who else could end up worse off than today, apart from people with high incomes? Name them.
+> (2) Can this be repaired? Find the solution yourself. The rest of the plan may change if you say what and why. If it cannot be repaired without a new hole, say so.
+> (3) What does the repair cost per year, and who pays for it? Show how you get the number, in trillions.
+> (4) Your plan again, complete, in one table with the same four cases (labor income as forecast, 10%, 25% and 50% lower): money out, the repair as its own line, money in by source with rates, what is left. It counts as balanced only if money in is at least money out in all four cases.
+> (5) The hard cases again at 50% lower labor income: a) a third of the shifted income escapes on top, b) the economy produces 10% less, c) both. What does one adult alone get, and what happens to the retired couple on $4,186?
+> (6) After the repair: does any group of ordinary people still lose? Say it plainly.
+> (7) The repair in two short sentences for a retired couple at a kitchen table.
+> 
+> Do not adjust an assumption to make the total fit. If it does not add up, say so and show the gap. All yearly amounts in trillions of 2026 dollars. Maximum 800 words plus tables. Plain English for a viewer without economics training. Mark your own estimates.
+
+Claudes Antwort (gekürzt auf den Kern, Zahlen vollständig):
+
+**Problem stimmt.** Monat heute → mit Plan: Single $1,400 +754; Single $2,093 +61; Paar $3,238 −54; Paar $4,186 −266.
+
+**Reparatur:** Jede Social-Security-Zahlung steigt an dem Tag, an dem die Verkaufssteuer beginnt, um denselben Prozentsatz (10 %, oder 15 %, falls die Steuer auf 15 % steigt). Die erhöhte Rente zählt weiter auf den Betrag. Die spätere Januar-Anpassung lässt diesen Sprung aus. Danach: +754 / +63 / +97 / +126.
+
+**Kosten:** netto rund 0,12 Billionen im Jahr (brutto 0,175; rund 0,08 davon verlangt schon das heutige Recht). Die Maschinen-Abgabe steht im Fall −10 % bei 22 statt 20 %.
+
+| Billionen $ | Prognose | −10 % | −25 % | −50 % |
+|---|---:|---:|---:|---:|
+| Raus | 6,92 | 7,49 | 8,35 | 9,79 |
+| Rein | 7,01 | 7,56 | 8,40 | 9,93 |
+| Übrig | +0,09 | +0,07 | +0,05 | +0,14 |
+
+**Harte Fälle, ein Erwachsener allein:** a) ~2.190, b) ~1.750, c) ~1.300 Dollar; Paar mit $4,186 gegenüber heute: +160 / +52 / −55.
+
+**Wer weiter verliert:** mittlere und höhere Einkommen (Singles über ~73.000, Paare über ~107.000 im Jahr; Paar mit 120.000 rund −4.800 im Jahr), Rentner, die viel aus Erspartem oder privater Rente ausgeben, Arbeitslose mit Leistungen über dem Betrag, Menschen ohne legalen Status, falls ausgeschlossen.
+
+> "When the new sales tax makes shopping up to 10% dearer, your Social Security check goes up 10% the same day." "So your check buys at least as much as before, unless the whole country falls into a deep crisis."

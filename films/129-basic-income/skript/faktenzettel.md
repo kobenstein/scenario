@@ -41,7 +41,7 @@
 30. Lisa, single mother of three, Texas, $1,000 a month: "If I didn't have that money, there is no way I could have taken that pay cut." Two years later: over $75,000, two promotions. [P2]
 31. Nikisha, three children, rural, same study: "I was grateful to receive it, but I don't really feel like it made a major difference in my life." [P2]
 32. LeAndra Estis, Saint Paul, $500 a month: bought a large sofa. Her brother had pancreatic cancer and died five months later, the family gathered at her home. Hearing, Minnesota House, 12 March 2024. [P1]
-33. 1,000 people got $1,000 a month for three years: 2.0 points fewer in work, 1.3 to 1.4 hours less a week, about $1,500 less own income a year. [NBER 32719](https://nber.org/papers/w32719)
+33. 1,000 people got $1,000 a month for three years: 4.2 points fewer in work, one to two hours less a week, about $1,900 less own income a year. The extra time went mostly to leisure. [QJE, August 2026](https://gwern.net/doc/economics/2026-vivalt.pdf). An older draft had smaller numbers, do not use them.
 34. "What would you do if your income were taken care of?" World's largest poster, Geneva, 2016. [Guinness](https://guinnessworldrecords.com/news/charity/2016/5/swiss-group-creates-largest-poster-ever-to-support-vote-for-basic-income-429715)
 35. Tomas, Stockton, $500 a month, told by Mayor Michael Tubbs, Stanford, August 2020: "I was able to take time off work, take a risk, bet on myself, and now I have a better job with more benefits, less hours, and I'm able to do more with my kids." [P3]
 36. Ebony, Mississippi, $1,000 a month, told by Aisha Nyandoro, US Congress, 12 July 2023: "She is not only an entrepreneur, but she is also employing others." [P4]
@@ -60,3 +60,11 @@
 - **K3, K4:** Runden B4 und B5 in denselben Dateien, geprüft in [AUSWERTUNG.md](../code/docs/AUSWERTUNG.md).
 - **Für später:** Die amtliche Armutsgrenze beruht auf einem Essensbudget für Notzeiten von 1963, mal drei, seither nur an Preise angepasst ([HHS](https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/further-resources-poverty-measurement-poverty-lines-their-history/history-poverty-thresholds)).
 - **P1 bis P4:** Fundstellen im privaten Repo `good-takeoff-intern/uebergabe/129/`.
+
+## Nachtrag 30.12.
+37. B6: Loch bei zwei Renten von zusammen rund 4.200 $ (rund 280 $ Kaufkraft im Monat), von allen drei gleich repariert. Siehe `code/docs/AUSWERTUNG.md`, Nachtrag B6.
+38. Frithjof Bergmann (1930 bis 2021), University of Michigan, Flint, General Motors, sechs Monate Werk, sechs Monate suchen, „really, really want“: [Context](https://www.context.org/?p=960), [Belt Magazine](https://beltmag.com/rise-fall-center-new-work-flint-bergmann-gull/), [Wikipedia](https://en.wikipedia.org/wiki/Frithjof_Bergmann). Die Tischlerin ist nicht sicher aus Flint, das Yoga-Studio schon.
+39. Heather, OpenResearch, nur nacherzählt: [Geschichte](https://www.openresearchlab.org/projects/unconditional-cash-study/participant-stories/heather).
+40. Deutscher Versuch: 107 Menschen, 1.200 €, drei Jahre, 3,8 Stunden mehr pro Woche mit Freunden und Familie, 126 statt 50 € für Familie und Freunde und 28 statt 12 € Spenden im Monat, Arbeitszeit nicht messbar gesunken: [DIW](https://www.diw.de/de/diw_01.c.945347.de/publikationen/wochenberichte/2025_15_1/pilotprojekt_grundeinkommen__kein_rueckzug_vom_arbeitsmarkt__aber_bessere_mentale_gesundheit.html).
+41. Weniger Verbrechen NICHT behaupten: Finnland fand keinen Effekt ([NBER](https://www.nber.org/papers/w34547)).
+42. „In a crisis, ready plans pass fast“ (Claude, Weg A, Runde 3). „must pass before most people see why they need them“ (Claude, B-Runden). „Very unlikely before a shock“ (Gemini, B5).

@@ -39,7 +39,7 @@ Einwände stehen dort, wo der Zuschauer sie denkt, nie als Liste. Beispiele hei�
 4. **LeAndra Estis**, Saint Paul, 500 $ im Monat. Sie kaufte ein großes Sofa. Ihr Bruder hatte Krebs. In seinen letzten fünf Monaten kam die Familie bei ihr zusammen. Die Antwort auf die Frage, die keine Statistik gibt. Höhepunkt.
 - Reserve: Lisa, alleinerziehend, Texas (nahm eine schlechter bezahlte Stelle mit Zukunft, heute über 75.000 $), und Ebony, Mississippi (eigener Friseursalon, stellt andere ein).
 - Einwand „Die geben es für Drogen aus“: sagt der Abgeordnete Ben Davis in derselben Anhörung, er verweist auf zwölf Jahre in der Suchthilfe. Fair zeigen, nicht vorführen.
-- Einwand „Dann arbeitet niemand mehr“: Studie mit 1.000 $ im Monat, drei Jahre: rund 1,3 bis 1,4 Stunden weniger pro Woche, 2 Prozentpunkte weniger in Arbeit, eigenes Einkommen rund 1.500 $ im Jahr niedriger ([NBER 32719](https://nber.org/papers/w32719)). Also weniger, aber nicht nichts. Dazusagen: Das Geld war befristet und kleiner als in unserem Plan.
+- Einwand „Dann arbeitet niemand mehr“: Studie mit 1.000 $ im Monat, drei Jahre: ein bis zwei Stunden weniger pro Woche, 4,2 Prozentpunkte weniger in Arbeit, eigenes Einkommen rund 1.900 $ im Jahr niedriger ([QJE, August 2026](https://gwern.net/doc/economics/2026-vivalt.pdf); ältere Entwürfe hatten kleinere Zahlen). Also weniger, aber nicht nichts. Dazusagen: Das Geld war befristet und kleiner als in unserem Plan.
 - Einwand „Arbeit gibt Sinn“: Der Plan nimmt niemandem die Arbeit weg, nur den Zwang.
 - **Nicht wiederholen aus Film 5:** der Morgen mit der Nachricht am Handy, Lottogewinner, Kenia, Elon Musk, Bronnie Ware.
 - Weiter mit: Wenn das Geld reicht und die Menschen es gut verwenden, warum glauben die drei nicht daran?
