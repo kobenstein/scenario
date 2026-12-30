@@ -23,69 +23,76 @@ H.15	M	Du stehst winzig vor der Wand und legst die Hand an das Rad des letzten H
 1.08	S	Die Straße bei Nacht aus Augenhöhe: eine Turnhalle mit offenen Flügeltüren, kühles Licht fließt heraus wie Wasser über die Stufen, drinnen Feldbetten, Nachbarn, ein schlafendes Kind ⇐ der Punkteweg auf dem Bildschirm wird zum Gehweg	N	Down the street there's a cool room, open all night.
 1.09	M	Jemand reicht dir einen Pappbecher Wasser, sonst passiert nichts	B	It doesn't sound like genius.
 1.10	E	Zwei gleich lange Gästebücher aufgeschlagen: links sechs volle Reihen kleiner Lichter, rechts eine; WITHOUT WARNING / WITH WARNING · ABOUT 6 TIMES FEWER DEATHS (UN) ⇐ die Reihen der Feldbetten werden zu den Reihen im Buch	N*	But countries with good warning systems lose about six times fewer lives in disasters.
-1.11	M	Querschnitt durch einen Fluss bei Hochstand: rechts wächst eine neue Mauer Stein auf Stein, dahinter liegen Gärten tiefer als das Wasser	N	And by the river, a new wall is waiting for the next flood.
-1.12	S	Du allein mit einem einzigen Stein in den Armen vor der langen Mauerlücke, winzig	B	You could never build that alone.
-1.13	E	Nasser Teppich wird aufgerollt, ein neuer rollt sich aus, sein Muster ist das Zitat: “You can buy a new carpet after a flood.” GPT ASTRA ⇐ das Wasser hinter der Mauer rollt sich als Teppich ein	N	Astra put it like this: "You can buy a new carpet after a flood.
-1.14	E	Eine Ecke des Teppichs klappt hoch, darunter liegt das ganze Kanalnetz der Stadt wie Wurzeln; “You cannot individually rebuild your town's drainage system.”	B	You cannot individually rebuild your town's drainage system."
-1.15	E	Der goldene Topf im Schnitt: eine Kelle schöpft gut ein Viertel heraus, ABOUT 1/4; das Gold läuft in viele kleine Schalen auf einem langen Tisch, die meisten stehen weit hinten auf der anderen Seite der Erde ⇐ ein Kanaldeckel wird zum Rand des Topfs	N	So about a quarter of the money goes into protecting people, most of it in poorer countries.
-1.16	E	Drei Kellen nebeneinander, die von GPT ASTRA ist voller als die beiden anderen	B	Astra puts in more than either of the others.
-1.17	S	Das Telefon liegt dunkel auf dem Fensterbrett, draußen fallen die ersten Blätter in den kühlen Hof: der Sommer ist vorbei	N	But a warning only gets you through this summer.
-1.18	M	Hinter dem Hügel wartet schon der nächste Sommer, eine größere Sonne schiebt sich über den Kamm	B	The next one can still be hotter.
-1.19	E	Nachtlandschaft, in der sich nichts rührt; die drei Scheiben senken ihr Licht wie eine besondere Brille darüber, und die Luft bekommt Farbe ⇐ die Sonne kippt hinter den Kamm und lässt nur ihr Restlicht	N	To slow that down, the machines went after something you can't see.
-1.20	E	DAS UNSICHTBARE GAS als bernsteinfarbene Schleier: „old well“ aus einem vergessenen Bohrloch im Feld · „pipelines“ an einer Naht im Rohr, das über den Hügel läuft · „garbage dumps“ aus einem Müllberg wie aus einem Vulkan	N*	Tonight, gas is escaping from an old well, from pipelines, from garbage dumps.
-1.21	E	METHANE: die Schleier legen sich als dicke Steppdecke über das Land, darunter staut sich die Wärme	B	It's methane, and it traps a lot of heat.
-1.22	E	Ein Faden hängt lose am Saum der Decke	B	But it has one weakness.
-1.23	E	Jemand zieht daran, die Decke trennt sich Reihe um Reihe auf, zwölf Reihen, ABOUT 12 YEARS, dann ist die Luft klar	B*	After about twelve years, it fades.
-1.24	S	Lieferwagen mit Dachlichtern fahren in die Dämmerung aus, Leute in dunklen Overalls mit Schläuchen und Schlüsseln	N	So you send out crews.
-1.25	M	Ganz nah: eine Hand zieht eine Schelle um das Rohr fest, der Schleier reißt ab	N	They find the holes and seal them.
-1.26	E	Querschnitt durch den Müllberg: ein Netz aus Rohren saugt die Schleier ein, oben brennt damit eine Küchenlampe	N	They catch the gas at the dump.
-1.27	S	Du gehst mit der Einkaufstasche an der Halde vorbei und siehst nicht hin	B	You'd barely notice any of it.
-1.28	E	Dieselbe Landschaft als Rolle Film: unten ändert sich nichts, oben wird der Himmel von Bild zu Bild klarer; YEARS, NOT DECADES	N	But the air would, within years instead of decades.
-1.29	E	Die Scheibe CLAUDE schiebt zwei Gewichte auf eine Tischkante	N	Claude did the math.
-1.30	E	Zwei Eisblöcke unter derselben Sonne: links DONE FAST · METHANE, rechts CO2; bis 2050 bleibt links doppelt so viel Eis stehen (WARMING PREVENTED BY 2050 · ×2) ⇐ aus den Gewichten werden Eisblöcke	N*	Done fast, this prevents twice as much warming by twenty fifty as all the money it spends on CO2.
-1.31	M	Du hältst die Kelle voller Gold und willst alles nach links gießen	B	Then why not put the whole trillion into leaks?
-1.32	E	Die Kelle hält an: rechts steht grauer Rauch in Glas eingeschlossen, zwölf Jahreszahlen laufen vorbei und er rührt sich nicht	N	Because CO2 doesn't fade in twelve years.
-1.33	E	JAHRHUNDERTE: ein Gang aus Gesteinsschichten, unten Ritter, oben du, in jeder Schicht liegt derselbe graue Rauch, oben kommt jedes Jahr eine neue dazu; STAYS FOR CENTURIES	N	It stays for centuries, and every year we add more.
-1.34	E	Ein Wagen rollt eine lange Rampe hinunter, METHANE ist die Hand an der Bremse, er wird langsamer	N	Methane can slow the heat down.
-1.35	E	Die Kamera fährt voraus: wo die Rampe endet, bestimmt CO2, das unten am Ende immer noch Bretter anbaut	B	CO2 decides where it ends.
-1.36	E	Die Scheibe CLAUDE spiegelt sich in einer dunklen Wasserfläche, die Kamera steigt	N	Claude found a picture for it.
-1.37	W	DIE WANNE (Leitbild, Thumbnail): eine riesige weiße Wanne auf Löwenfüßen steht wie ein Gebirge in der Nacht, darüber ein Messinghahn so groß wie ein Kran, du winzig am Rand ⇐ die Wasserfläche ist das Wasser in ihr	N*	Think of a bathtub.
-1.38	E	Am Emaille leuchten zwei Beschriftungen auf: THE TUB = THE AIR, THE WATER = CO2; im Wasser spiegelt sich der Himmel mit Wolken	B	The tub is the air, and the water is CO2.
-1.39	E	Hinauf ins Rohr des Hahns, im Schnitt: Autos, Schornsteine, Herde und Schiffe drücken ihren Rauch hinein, unten kommt er als dunkles Wasser heraus	N	Everything we burn keeps the tap running.
-1.40	M	Du drehst mit beiden Armen das große Handrad, bis zur Hälfte	N	Now turn the tap halfway down.
-1.41	M	Der Strahl wird dünn, du trittst zurück und klopfst dir die Hände ab	B	It feels like progress.
-1.42	E	Unten am Rand der Wanne: das Wasser steigt weiter an der Messlatte aus Fliesen, Fliese um Fliese verschwindet; “A half-closed tap still fills the bath.” CLAUDE, die Schrift steht auf den Fliesen und wird von unten nass	N*	But Claude says: "A half-closed tap still fills the bath."
-1.43	M	Zurück am Rad: es dreht sich ganz zu, ein letzter Schlag, Stille	B	It has to be shut.
-1.44	E	Der goldene Topf wird gekippt, die Hälfte läuft in eine Rinne, die Rinne füllt das Handrad mit Gold: ABOUT 1/2	N	So this is where the biggest share goes, about half of the money.
-1.45	E	Eine Gebirgsflanke aus vier Terrassen: „sun“ Spiegelfelder · „wind“ Rotoren · „water“ eine Staumauer · „nuclear“ zwei Kühltürme mit weißem Dampf; ihre Leitungen laufen in einen Strang	N*	You make electricity without coal and gas, from sun, wind, water and nuclear power.
-1.46	E	Der Strang läuft als Kabel in deine Garage, „car“ der Stecker rastet im Auto ein · „furnace“ und unten im Keller ersetzt er die Flamme im Ofen durch einen leisen Lüfter	N	Then you plug in whatever still burns something, from your car to the furnace in your basement.
-1.47	S	Deine Straße bei Nacht: ein Auto gleitet vorbei und man hört nur das Laub, eine Katze hebt erst danach den Kopf	N	One night you notice how quiet the street has become.
-1.48	M	Die Katze legt sich wieder hin	B	It sounds finished.
-1.49	E	Die Wandschirme klappen zu, die drei Bögen werden im Kreis weitergereicht; „hole“ GEMINI hält den Bogen von ASTRA gegen das Licht, und mitten darin scheint ein Loch	N*	But then the three got to read each other's plans, and Gemini found a hole in Astra's.
-1.50	E	Durch das Loch gesehen: vorn neue Windräder im Licht, dahinter raucht das alte Kohlekraftwerk einfach weiter	N	Astra was paying for clean power, and nothing to close old coal plants early.
-1.51	M	Die Scheibe GPT ASTRA schiebt sich selbst vor das Loch und schaut hindurch	B	Astra saw it, too.
-1.52	E	Das Zitat an der Kraftwerkswand als alte Werbemalerei: “Building clean power doesn't necessarily close a single coal plant.” GPT ASTRA	N	"Building clean power doesn't necessarily close a single coal plant."
-1.53	E	Darunter wird frisch weitergemalt: “I paid to build clean power without paying to close coal plants.”	B	And later: "I paid to build clean power without paying to close coal plants."
-1.54	E	Aus dem Topf läuft eine zweite, schmale Rinne bis vor das Werkstor des alten Kraftwerks	N	Now Astra pays to close them as well.
-1.55	M	Das Handrad der Wanne ganz nah: darauf liegen zwei Hände in Arbeitshandschuhen, es ist ein Arbeitsplatz	N	But somewhere, that tap is a person's job.
-1.56	M	Die Kamera fährt an den Armen hoch: gelber Mantel, das bist du	B	Say it's yours.
-1.57	S	Schichtwechsel: ein Pausenraum mit Blechspinden, du unter Kollegen, alle mit Thermoskannen, hinter dem Fenster der Kühlturm	N	You work at the coal plant, like half the people you know.
-1.58	S	Vor dem Werkstor steht ein glänzender Wagen, jemand mit Aktentasche hängt ein Schild SOLD an den Zaun, du siehst von drinnen zu	N MR	Now somebody wants to buy it, just to shut it down.
-1.59	E	Die Scheibe CLAUDE wirft einen Lichtstreifen auf den Boden des Werkshofs, drei Felder hintereinander, das Tor kommt zuletzt ⇐ harter Schnitt, der Zaun reimt sich auf die Felder	N	Claude's plan has a rule for that day.
-1.60	E	„contract“ im ersten Feld liegt ein Vertrag mit deinem Namen · „first pick“ im zweiten hängen drei Helme, du nimmst den ersten	B	First, you get a contract, and first pick of the new jobs.
-1.61	M	Erst jetzt rollt das schwere Tor zu, du stehst schon auf der anderen Seite	B	Only then does the gate close.
-1.62	E	DIE LETZTEN TROPFEN: der geschlossene Hahn tropft noch; in jedem Tropfen ein kleines Bild, „farms“ eine Kuh auf der Weide, „cement“ ein Betonmischer	N	And a little still drips in, from farms and cement.
-1.63	M	Du suchst am Boden der Wanne nach dem Stöpsel	N	So something has to take that back out.
-1.64	E	Ein Wald steht mit den Wurzeln im Wasser der Wanne und trinkt, Baum um Baum wird satter; an einer Stelle liegt eine Säge und niemand hebt sie auf	N	Forests do it, if you let them stand.
-1.65	M	„machines“ große Fächer an der Wand der Wanne ziehen Schwaden aus der Luft in Stein hinunter · „grandfather's first car“ einer der Schwaden hat noch die Form eines alten Autos mit runden Kotflügeln	N*	Later, machines join in that pull CO2 straight out of the air, even what came out of your grandfather's first car.
-1.66	E	Querschnitt der Wanne: oben fällt ein Tropfen, unten geht einer hinaus, die Wasserlinie steht zum ersten Mal still	N	Once as much goes out as drips in, the water stops rising.
-1.67	M	Von der stillen Linie steigt der Blick: die Glut am Horizont hört auf zu wachsen	B	The Earth stops getting hotter.
-1.68	E	DER PLAN IN VIER ZEICHEN als vier Kühlschrankmagnete, einer fällt auf jeden Satz: ein Dach	N	Protect people.
-1.69	E	eine Schelle um ein Rohr	B	Stop the leaks.
-1.70	E	ein Handrad	B	Shut the tap.
-1.71	E	ein Tropfen mit einem Blatt	B	Catch the last drips.
-1.72	S	Zwei dampfende Becher auf dem Gartenzaun, du erklärst dem Nachbarn mit den Händen vier Dinge, der Dampf ist noch da ⇐ die vier Magnete werden die vier Zaunpfosten	N	You could explain it to a neighbor before the coffee gets cold.
-1.73	E	Die Wand mit den zehn Hähnen hinter dem Zaun, der eine goldene Tropfen hängt noch immer	N	So where does that one in ten come from?
+1.11	E	HITZEWELLE 2021: eine Straßenbahnoberleitung hängt schlaff durch, die Schienen in Portland wellen sich; OREGON · WASHINGTON 2021 als Straßenschild ⇐ Wärmebild der Straße	N	In twenty twenty-one, a heat wave killed people in Oregon and Washington.
+1.12	M	Ein Bericht mit Jahreszahl 2009 liegt aufgeschlagen auf dem heißen Asphalt, „seen it coming“ die Seite blättert um; der Papierrand wird der Bildrahmen des Clips	N	Vivek Shandas, a professor in Portland, had seen it coming.
+1.13	C	ORIGINAL FOOTAGE · VIVEK SHANDAS, House Science Committee 2021	N	[CLIP C1]
+1.14	M	Querschnitt durch einen Fluss bei Hochstand: rechts wächst eine neue Mauer Stein auf Stein, dahinter liegen Gärten tiefer als das Wasser	N	And by the river, a new wall is waiting for the next flood.
+1.15	S	Du allein mit einem einzigen Stein in den Armen vor der langen Mauerlücke, winzig	B	You could never build that alone.
+1.16	E	Nasser Teppich wird aufgerollt, ein neuer rollt sich aus, sein Muster ist das Zitat: “You can buy a new carpet after a flood.” GPT ASTRA ⇐ das Wasser hinter der Mauer rollt sich als Teppich ein	N	Astra put it like this: "You can buy a new carpet after a flood.
+1.17	E	Eine Ecke des Teppichs klappt hoch, darunter liegt das ganze Kanalnetz der Stadt wie Wurzeln; “You cannot individually rebuild your town's drainage system.”	B	You cannot individually rebuild your town's drainage system."
+1.18	E	Der goldene Topf im Schnitt: eine Kelle schöpft gut ein Viertel heraus, ABOUT 1/4; das Gold läuft in viele kleine Schalen auf einem langen Tisch, die meisten stehen weit hinten auf der anderen Seite der Erde ⇐ ein Kanaldeckel wird zum Rand des Topfs	N	So about a quarter of the money goes into protecting people, most of it in poorer countries.
+1.19	E	Drei Kellen nebeneinander, die von GPT ASTRA ist voller als die beiden anderen	B	Astra puts in more than either of the others.
+1.20	S	Das Telefon liegt dunkel auf dem Fensterbrett, draußen fallen die ersten Blätter in den kühlen Hof: der Sommer ist vorbei	N	But a warning only gets you through this summer.
+1.21	M	Hinter dem Hügel wartet schon der nächste Sommer, eine größere Sonne schiebt sich über den Kamm	B	The next one can still be hotter.
+1.22	E	Nachtlandschaft, in der sich nichts rührt; die drei Scheiben senken ihr Licht wie eine besondere Brille darüber, und die Luft bekommt Farbe ⇐ die Sonne kippt hinter den Kamm und lässt nur ihr Restlicht	N	To slow that down, the machines went after something you can't see.
+1.23	E	DAS UNSICHTBARE GAS als bernsteinfarbene Schleier: „old well“ aus einem vergessenen Bohrloch im Feld · „pipelines“ an einer Naht im Rohr, das über den Hügel läuft · „garbage dumps“ aus einem Müllberg wie aus einem Vulkan	N*	Tonight, gas is escaping from an old well, from pipelines, from garbage dumps.
+1.24	E	METHANE: die Schleier legen sich als dicke Steppdecke über das Land, darunter staut sich die Wärme	B	It's methane, and it traps a lot of heat.
+1.25	E	Ein Faden hängt lose am Saum der Decke	B	But it has one weakness.
+1.26	E	Jemand zieht daran, die Decke trennt sich Reihe um Reihe auf, zwölf Reihen, ABOUT 12 YEARS, dann ist die Luft klar	B*	After about twelve years, it fades.
+1.27	S	Lieferwagen mit Dachlichtern fahren in die Dämmerung aus, Leute in dunklen Overalls mit Schläuchen und Schlüsseln	N	So you send out crews.
+1.28	M	Ganz nah: eine Hand zieht eine Schelle um das Rohr fest, der Schleier reißt ab	N	They find the holes and seal them.
+1.29	E	Querschnitt durch den Müllberg: ein Netz aus Rohren saugt die Schleier ein, oben brennt damit eine Küchenlampe	N	They catch the gas at the dump.
+1.30	S	Du gehst mit der Einkaufstasche an der Halde vorbei und siehst nicht hin	B	You'd barely notice any of it.
+1.31	E	Dieselbe Landschaft als Rolle Film: unten ändert sich nichts, oben wird der Himmel von Bild zu Bild klarer; YEARS, NOT DECADES	N	But the air would, within years instead of decades.
+1.32	E	Die Scheibe CLAUDE schiebt zwei Gewichte auf eine Tischkante	N	Claude did the math.
+1.33	E	Zwei Eisblöcke unter derselben Sonne: links DONE FAST · METHANE, rechts CO2; bis 2050 bleibt links doppelt so viel Eis stehen (WARMING PREVENTED BY 2050 · ×2) ⇐ aus den Gewichten werden Eisblöcke	N*	Done fast, this prevents twice as much warming by twenty fifty as all the money it spends on CO2.
+1.34	M	Du hältst die Kelle voller Gold und willst alles nach links gießen	B	Then why not put the whole trillion into leaks?
+1.35	E	Die Kelle hält an: rechts steht grauer Rauch in Glas eingeschlossen, zwölf Jahreszahlen laufen vorbei und er rührt sich nicht	N	Because CO2 doesn't fade in twelve years.
+1.36	E	JAHRHUNDERTE: ein Gang aus Gesteinsschichten, unten Ritter, oben du, in jeder Schicht liegt derselbe graue Rauch, oben kommt jedes Jahr eine neue dazu; STAYS FOR CENTURIES	N	It stays for centuries, and every year we add more.
+1.37	E	Ein Wagen rollt eine lange Rampe hinunter, METHANE ist die Hand an der Bremse, er wird langsamer	N	Methane can slow the heat down.
+1.38	E	Die Kamera fährt voraus: wo die Rampe endet, bestimmt CO2, das unten am Ende immer noch Bretter anbaut	B	CO2 decides where it ends.
+1.39	E	Die Scheibe CLAUDE spiegelt sich in einer dunklen Wasserfläche, die Kamera steigt	N	Claude found a picture for it.
+1.40	W	DIE WANNE (Leitbild, Thumbnail): eine riesige weiße Wanne auf Löwenfüßen steht wie ein Gebirge in der Nacht, darüber ein Messinghahn so groß wie ein Kran, du winzig am Rand ⇐ die Wasserfläche ist das Wasser in ihr	N*	Think of a bathtub.
+1.41	E	Am Emaille leuchten zwei Beschriftungen auf: THE TUB = THE AIR, THE WATER = CO2; im Wasser spiegelt sich der Himmel mit Wolken	B	The tub is the air, and the water is CO2.
+1.42	E	Hinauf ins Rohr des Hahns, im Schnitt: Autos, Schornsteine, Herde und Schiffe drücken ihren Rauch hinein, unten kommt er als dunkles Wasser heraus	N	Everything we burn keeps the tap running.
+1.43	M	Du drehst mit beiden Armen das große Handrad, bis zur Hälfte	N	Now turn the tap halfway down.
+1.44	M	Der Strahl wird dünn, du trittst zurück und klopfst dir die Hände ab	B	It feels like progress.
+1.45	E	Unten am Rand der Wanne: das Wasser steigt weiter an der Messlatte aus Fliesen, Fliese um Fliese verschwindet; “A half-closed tap still fills the bath.” CLAUDE, die Schrift steht auf den Fliesen und wird von unten nass	N*	But Claude says: "A half-closed tap still fills the bath."
+1.46	M	Zurück am Rad: es dreht sich ganz zu, ein letzter Schlag, Stille	B	It has to be shut.
+1.47	E	Der goldene Topf wird gekippt, die Hälfte läuft in eine Rinne, die Rinne füllt das Handrad mit Gold: ABOUT 1/2	N	So this is where the biggest share goes, about half of the money.
+1.48	E	Eine Gebirgsflanke aus vier Terrassen: „sun“ Spiegelfelder · „wind“ Rotoren · „water“ eine Staumauer · „nuclear“ zwei Kühltürme mit weißem Dampf; ihre Leitungen laufen in einen Strang	N*	You make electricity without coal and gas, from sun, wind, water and nuclear power.
+1.49	E	Der Strang läuft als Kabel in deine Garage, „car“ der Stecker rastet im Auto ein · „furnace“ und unten im Keller ersetzt er die Flamme im Ofen durch einen leisen Lüfter	N	Then you plug in whatever still burns something, from your car to the furnace in your basement.
+1.50	S	Deine Straße bei Nacht: ein Auto gleitet vorbei und man hört nur das Laub, eine Katze hebt erst danach den Kopf	N	One night you notice how quiet the street has become.
+1.51	M	Die Katze legt sich wieder hin	B	It sounds finished.
+1.52	E	Die Wandschirme klappen zu, die drei Bögen werden im Kreis weitergereicht; „hole“ GEMINI hält den Bogen von ASTRA gegen das Licht, und mitten darin scheint ein Loch	N*	But then the three got to read each other's plans, and Gemini found a hole in Astra's.
+1.53	E	Durch das Loch gesehen: vorn neue Windräder im Licht, dahinter raucht das alte Kohlekraftwerk einfach weiter	N	Astra was paying for clean power, and nothing to close old coal plants early.
+1.54	M	Die Scheibe GPT ASTRA schiebt sich selbst vor das Loch und schaut hindurch	B	Astra saw it, too.
+1.55	E	Das Zitat an der Kraftwerkswand als alte Werbemalerei: “Building clean power doesn't necessarily close a single coal plant.” GPT ASTRA	N	"Building clean power doesn't necessarily close a single coal plant."
+1.56	E	Darunter wird frisch weitergemalt: “I paid to build clean power without paying to close coal plants.”	B	And later: "I paid to build clean power without paying to close coal plants."
+1.57	E	Aus dem Topf läuft eine zweite, schmale Rinne bis vor das Werkstor des alten Kraftwerks	N	Now Astra pays to close them as well.
+1.58	M	Das Handrad der Wanne ganz nah: darauf liegen zwei Hände in Arbeitshandschuhen, es ist ein Arbeitsplatz	N	But somewhere, that tap is a person's job.
+1.59	M	Die Kamera fährt an den Armen hoch: gelber Mantel, das bist du	B	Say it's yours.
+1.60	S	Schichtwechsel: ein Pausenraum mit Blechspinden, du unter Kollegen, alle mit Thermoskannen, hinter dem Fenster der Kühlturm	N	You work at the coal plant, like half the people you know.
+1.61	S	Vor dem Werkstor steht ein glänzender Wagen, jemand mit Aktentasche hängt ein Schild SOLD ans Werkstor, du siehst von drinnen zu	N MR	Now somebody wants to buy it, just to shut it down.
+1.62	E	Die Scheibe CLAUDE wirft einen Lichtstreifen auf den Boden des Werkshofs, drei Felder hintereinander, das Tor kommt zuletzt ⇐ harter Schnitt, das Schild reimt sich auf die Felder	N	Claude's plan has a rule for that day.
+1.63	E	„contract“ im ersten Feld liegt ein Vertrag mit deinem Namen · „first pick“ im zweiten hängen drei Helme, du nimmst den ersten	B	First, you get a contract, and first pick of the new jobs.
+1.64	M	Erst jetzt rollt das schwere Tor zu, du stehst schon auf der anderen Seite	B	Only then does the gate close.
+1.65	E	DIE LETZTEN TROPFEN: der geschlossene Hahn tropft noch; in jedem Tropfen ein kleines Bild, „farms“ eine Kuh auf der Weide, „cement“ ein Betonmischer	N	And a little still drips in, from farms and cement.
+1.66	M	Du suchst am Boden der Wanne nach dem Stöpsel	N	So something has to take that back out.
+1.67	E	Ein Wald steht mit den Wurzeln im Wasser der Wanne und trinkt, Baum um Baum wird satter; an einer Stelle liegt eine Säge und niemand hebt sie auf	N	Forests do it, if you let them stand.
+1.68	M	„machines“ große Fächer an der Wand der Wanne ziehen Schwaden aus der Luft in Stein hinunter · „very first cars“ einer der Schwaden hat noch die Form eines Autos von 1900 mit Speichenrädern	N*	Later, machines join in that pull CO2 straight out of the air, even what came out of the very first cars.
+1.69	E	Querschnitt der Wanne: oben fällt ein Tropfen, unten geht einer hinaus, die Wasserlinie steht zum ersten Mal still	N	Once as much goes out as drips in, the water stops rising.
+1.70	M	Von der stillen Linie steigt der Blick: die Glut am Horizont hört auf zu wachsen	B	The Earth stops getting hotter.
+1.71	M	Die Wanne mit der stillen Wasserlinie wird zum Blatt Papier, jemand hebt das Blatt hoch	B	That's not just a picture.
+1.72	E	Saal im US-Kongress als Halbrund, eine Schreibtischlampe über einem leeren Platz mit Mikrofon, das Blatt mit der Wanne liegt dort; der Lichtkreis wird der Bildrahmen des Clips	N	Michael Mann, a climate scientist, told the US Congress the same thing.
+1.73	C	ORIGINAL FOOTAGE · MICHAEL MANN, US Congress 2022	N	[CLIP C3]
+1.74	E	DER PLAN IN VIER ZEICHEN: dein Handrücken, riesig wie ein Hügelland, ein Füller zeichnet auf jeden Satz ein Zeichen in Tinte: ein Dach	N	Protect people.
+1.75	E	eine Schelle um ein Rohr	B	Stop the leaks.
+1.76	E	ein Handrad	B	Shut the tap.
+1.77	E	ein Tropfen mit einem Blatt	B	Catch the last drips.
+1.78	E	Alle vier Zeichen stehen nebeneinander auf dem Handrücken, die Tinte trocknet, der Glanz verschwindet	B	That's the whole plan.
+1.79	S	Die Kamera zieht zurück: die Hand gehört dir im gelben Mantel, du hältst sie in den Himmel über der Stadt, sie deckt das ganze Kraftwerk ab	N*	It fits on the back of your hand.
+1.80	E	Hinter deiner erhobenen Hand die Wand mit den zehn Hähnen, der eine goldene Tropfen hängt noch immer	N	So where does that one in ten come from?
 2.01	E	Ein Kartenhaus aus den vier Zeichen, vollkommen schlicht, die Kamera geht herum und sieht die Lücke dahinter	N	A plan can be simple and still be wrong.
 2.02	E	Die drei Scheiben kommen mit Hämmerchen aus Licht und klopfen jede Karte ab	B	So I asked the machines to attack it.
 2.03	E	Sie klopfen an den goldenen Topf: er klingt hohl	N	And the trouble starts with the trillion.
@@ -94,7 +101,7 @@ H.15	M	Du stehst winzig vor der Wand und legst die Hand an das Rad des letzten H
 2.06	E	Zwei gestrichelte Töpfe daneben, leer: ABOUT $3 TRILLION A YEAR	B*	The plan needs about three.
 2.07	M	Die Kellertreppe hinunter: Tausende kleine Kellerlichter unter den Rasenflächen einer Vorstadt, von schräg oben wie Glühwürmchen	N	The second trillion is hiding in basements like yours.
 2.08	S	Dein Keller im Januar: der alte Ofen klickt, die blaue Flamme geht aus, Schnee liegt vor dem kleinen Fenster	N	It's January, and your furnace just died.
-2.09	S	Von unten die Treppe hinauf: der Monteur steht als dunkle Gestalt im Licht der Küchentür und hält zwei Blätter	N	A repairman stands on the stairs with two offers.
+2.09	S	Von unten die Treppe hinauf: der Monteur steht als dunkle Gestalt im Licht der Kellertür und hält zwei Blätter	N	A repairman stands on the stairs with two offers.
 2.10	E	Das linke Blatt wird zum Ding: ein neuer Ofen mit kleiner Flamme, ein Rohr geht in die Straße	N	One is a new furnace that burns gas.
 2.11	E	Das rechte: eine Wärmepumpe, ihr Fächer dreht sich vor dem Schnee, kein Feuer, kein Rohr	B	The other is a heat pump that burns nothing at all.
 2.12	S	Du sitzt auf der untersten Stufe, dein Atem ist zu sehen, irgendwo hinter dir klebt ein Globus-Aufkleber, den du nicht ansiehst	N	You're not thinking about the planet.
@@ -153,22 +160,28 @@ H.15	M	Du stehst winzig vor der Wand und legst die Hand an das Rad des letzten H
 3.14	E	Die Zimmerpflanze im Erdgeschoss lässt die Blätter hängen, die Butter läuft vom Teller: DOWN HERE: WARMER	B	And down here, it keeps getting warmer.
 3.15	E	Die starke Lampe über dem Haus wird abgedreht, das Muster bleibt	N	A stronger sun wouldn't do that.
 3.16	E	Zwischen dem ersten und zweiten Stock schließt sich eine Decke aus grauem Glas	B	CO2 would.
-3.17	E	Darunter staut sich die Wärme um deinen Küchentisch, darüber zieht es kalt	B	It holds the heat down here, where you live.
+3.17	E	Darunter staut sich die Wärme um dein Haus, darüber zieht es kalt	B	It holds the heat down here, where you live.
 3.18	E	DER FINGERABDRUCK: die Ballonspuren, von oben gesehen, legen sich zu Linien, die Linien zu einem riesigen Abdruck über der Erde	N*	That pattern is the fingerprint scientists had been looking for.
 3.19	E	Ein Daumen, so groß wie ein Hügel, senkt sich darauf und passt genau; es ist deiner	B*	And the fingerprint is ours.
-3.20	M	Du ziehst den Daumen zurück, er ist grau vom Ruß	N	All right, so it's us.
-3.21	E	Eine Restaurantrechnung, so lang wie eine Straße, rollt über einen Tisch, an dem viele sitzen	N	Then who pays?
-3.22	S	Ein kleines Zimmer, ein Einmachglas mit der Miete, drei Münzen fehlen, und unter der Tür schiebt sich die lange Rechnung herein	N MR	Why should somebody who can barely cover the rent pay for the weather?
-3.23	E	Ein Rednerpult mit erhobenem Zeigefinger aus Holz, das Mikrofon ist schon an ⇐ harter Schnitt, der Rechnungsstreifen reimt sich auf die Papierfahne am Pult	N	This would be the moment for a lecture.
-3.24	E	Die Scheibe GPT ASTRA lässt das Pult im Boden versinken und schiebt den Stuhl zur Skeptikerfigur hin	B	But Astra gave the skeptic the point.
-3.25	E	Das Zitat steht auf der Mietquittung im Einmachglas: “If you're struggling to pay rent, you have a very good argument.” GPT ASTRA	N	"If you're struggling to pay rent, you have a very good argument."
-3.26	E	Ein leeres Kinoschild mit Lampen, GEMINI holt zwei Kisten mit Buchstaben	N	And Gemini needed only two words.
-3.27	E	“Guilt fails.” GEMINI, zwei Wörter rasten ein	B*	"Guilt fails."
-3.28	M	Ein kleiner grauer Regenwolkenballon hängt an deinem Handgelenk	N	You probably know that guilt.
-3.29	M	„supermarket“ er folgt dir durch den Gang und regnet auf dein Gemüse · „airport“ er liegt als letzter Koffer auf dem Gepäckband (kein Flugzeug) · „the problem“ er wird größer als du	N*	You stand in the supermarket, or at the airport, and feel like you're the problem.
-3.30	M	Du ziehst und ziehst an der Schnur, die Welt bewegt sich nicht	B	And it doesn't even work.
-3.31	E	Hundert Menschen von oben auf einem Platz, „more than a third“ mehr als ein Drittel hebt einen goldenen Zettel: 1% OF MY INCOME · SURVEY · GERMANY, US	N*	Ask people in Germany or the US, and more than a third say they'd give one percent of their income for the climate.
-3.32	E	Der Spendentopf geht herum, ein Zettel nach dem anderen verschwindet in Manteltaschen; der Topf ist fast leer	B	When it counts, almost nobody does.
+3.20	E	Regal mit Jahrzehnten von Messrollen, jede Rolle zeigt denselben Fingerabdruck in klein; du gehst mit einer Lampe daran entlang	N	Ben Santer has spent his career on that pattern.
+3.21	E	Zwei andere Abdrücke werden zum Vergleich danebengelegt, SUN und VOLCANOES, keiner passt; der leere Rahmen daneben wird der Clip	N	He went looking for anything else that could have made it.
+3.22	C	ORIGINAL FOOTAGE · BEN SANTER, Denial101x 2015 (CC BY)	N	[CLIP C4]
+3.23	M	Du ziehst den Daumen zurück, er ist grau vom Ruß	N	All right, so it's us.
+3.24	E	Eine Restaurantrechnung, so lang wie eine Straße, rollt über einen Tisch, an dem viele sitzen	N	Then who pays?
+3.25	S	Ein kleines Zimmer, ein Einmachglas mit der Miete, drei Münzen fehlen, und unter der Tür schiebt sich die lange Rechnung herein	N MR	Why should somebody who can barely cover the rent pay for the weather?
+3.26	E	Ein Rednerpult mit erhobenem Zeigefinger aus Holz, das Mikrofon ist schon an ⇐ harter Schnitt, der Rechnungsstreifen reimt sich auf die Papierfahne am Pult	N	This would be the moment for a lecture.
+3.27	E	Die Scheibe GPT ASTRA lässt das Pult im Boden versinken und schiebt den Stuhl zur Skeptikerfigur hin	B	But Astra gave the skeptic the point.
+3.28	E	Das Zitat steht auf der Mietquittung im Einmachglas: “If you're struggling to pay rent, you have a very good argument.” GPT ASTRA	N	"If you're struggling to pay rent, you have a very good argument."
+3.29	E	Ein leeres Kinoschild mit Lampen, GEMINI holt zwei Kisten mit Buchstaben	N	And Gemini needed only two words.
+3.30	E	“Guilt fails.” GEMINI, zwei Wörter rasten ein	B*	"Guilt fails."
+3.31	M	Ein kleiner grauer Regenwolkenballon hängt an deinem Handgelenk	N	You probably know that guilt.
+3.32	M	„supermarket“ er folgt dir durch den Gang und regnet auf dein Gemüse · „airport“ er liegt als letzter Koffer auf dem Gepäckband (kein Flugzeug) · „the problem“ er wird größer als du	N*	You stand in the supermarket, or at the airport, and feel like you're the problem.
+3.33	M	Du ziehst und ziehst an der Schnur, die Welt bewegt sich nicht	B	And it doesn't even work.
+3.34	E	Hundert Menschen von oben auf einem Platz, „more than a third“ mehr als ein Drittel hebt einen goldenen Zettel: 1% OF MY INCOME · SURVEY · GERMANY, US	N*	Ask people in Germany or the US, and more than a third say they'd give one percent of their income for the climate.
+3.35	E	Der Spendentopf geht herum, ein Zettel nach dem anderen verschwindet in Manteltaschen; der Topf ist fast leer	B	When it counts, almost nobody does.
+3.36	M	Zwei leere Stühle schräg zueinander auf einer kleinen Bühne, auf einem hängt der pflaumenfarbene Mantel, dazwischen geht ein Gespräch hin und her als Lichtbogen	N	Katharine Hayhoe is a climate scientist, and she talks to people who doubt her all the time.
+3.37	E	„guilt“ ein riesiger ausgestreckter Zeigefinger schiebt sich herein und der Stuhl mit dem Mantel dreht sich weg; seine Lehne wird der Rahmen des Clips	N	She knows what guilt does to them.
+3.38	C	ORIGINAL FOOTAGE · KATHARINE HAYHOE, EEI International 2021	N	[CLIP C5]
 4.01	E	EINE HEILIGENFIGUR IN DER NISCHE: eine Kathedrale mit Milliarden leeren Nischen, in einer einzigen steht jemand	N*	So a plan that needs billions of saints is a bad plan.
 4.02	M	Die Nischen drehen sich und sind Briefkästen, der Postbote geht pfeifend vorbei ⇐ die Bögen der Nischen werden die Klappen der Briefkästen	N	A good one has to work even when nobody is thinking about it.
 4.03	M	DER BRIEF: er liegt auf deiner Fußmatte, ganz gewöhnlich	N*	Like a letter you never answer.
@@ -177,9 +190,9 @@ H.15	M	Du stehst winzig vor der Wand und legst die Hand an das Rad des letzten H
 4.06	E	Unten eine kleine Zahl, ein bisschen höher als letztes Jahr	B	It costs a little more.
 4.07	E	Ein Abschnitt zum Abtrennen mit gestrichelter Linie: NO THANKS, daneben eine offene Schere	B	If you don't want it, just tell us, and you'll get the old kind.
 4.08	M	Du legst die Schere hin	B	You'll decide on the weekend.
-4.09	S	DEIN KÜHLSCHRANK: der Brief rutscht unter einen der vier Magnete aus Station 1, der Kühlschrank ist die einzige Lampe in der dunklen Küche	N*	So the letter goes on the fridge, under a magnet.
-4.10	S	Sonntagabend, Montagmorgen: nur das Licht im Fenster hinter dem Kühlschrank wandert	B	The weekend passes.
-4.11	M	Zeitraffer am Brief: die Ecken rollen sich, Kinderbilder und ein Einkaufszettel wachsen darüber; „green power“ hinter der Wand läuft im Kabel seit Monaten ein anderes, helleres Licht	N	By spring, the paper is curling at the edges, and you've been on green power for months.
+4.09	S	DEIN HANDSCHUHFACH: die Klappe geht auf, das kleine Lämpchen ist das einzige Licht im dunklen Auto, „parking tickets“ der Brief rutscht zu einem Stapel Strafzettel, Klappe zu	N*	So the letter goes in the glove compartment, with the parking tickets.
+4.10	S	Durch den Spalt der Klappe: Licht und Schatten von Samstag und Sonntag wandern über das Armaturenbrett	B	The weekend passes.
+4.11	M	Blick aus dem Fach: die Klappe geht einen Spalt auf, draußen vor der Windschutzscheibe blüht es, der Brief ist unter Zetteln begraben; „green power“ hinter dem Auto leuchtet das Hauskabel seit Monaten heller	N	By spring, it's still in there, and you've been on green power for months.
 4.12	E	Zwei Schweizer Täler nebeneinander, in jedem ein Umspannhaus; TWO POWER COMPANIES · SWITZERLAND; der voreingestellte Schalter kippt auf GREEN	N	Two companies in Switzerland really made green power the normal choice.
 4.13	E	Häuser am Hang mit Laternen über der Tür: hell nur eine Handvoll	N	Before, hardly anyone had picked the green kind.
 4.14	E	Der ganze Hang ist hell, „five years later“ fünf Winter ziehen darüber und er bleibt hell	B*	Now most people had it, and five years later, they still did.
@@ -197,7 +210,7 @@ H.15	M	Du stehst winzig vor der Wand und legst die Hand an das Rad des letzten H
 4.26	M	Ein leerer Platz am Tisch, ein Stift liegt bereit	N	Got doubts of your own?
 4.27	M	Du setzt dich	B	Good.
 4.28	E	Du schreibst, und die Zeile wird zum Knopf SUBSCRIBE	B	Subscribe, and bring them along.
-4.29	M	WIE DER FILM ENTSTEHT: auf dem Küchenboden steht die Wanne als kleines Papiermodell, daneben Schere und Papierreste	N	Want to learn how films like this are made?
+4.29	M	WIE DER FILM ENTSTEHT: auf den Dielen eines Bastelzimmers steht die Wanne als kleines Papiermodell, daneben Schere und Papierreste	N	Want to learn how films like this are made?
 4.30	E	Du knipst eine Taschenlampe an, und das Modell steht plötzlich in seiner Nacht	B	I will share my knowledge soon.
 4.31	E	Ein Zettel mit Nadel: WAITLIST · PINNED COMMENT	B	The waitlist is in the pinned comment.
 4.32	S	Mittag, ein sonniges Zimmer in einer Mietwohnung, Eukalyptuslicht durch die Jalousie, Streifen auf dem Boden	N	It's noon, in a rented apartment.
@@ -228,32 +241,35 @@ H.15	M	Du stehst winzig vor der Wand und legst die Hand an das Rad des letzten H
 5.07	E	Auf derselben Grundplatte: alte Pfeiler werden zu einem Raster, daraus steht eine helle, flache Halle auf; BATTERIES	N*	And a couple of years ago, on that same land, a new factory went up, one that makes batteries.
 5.08	E	Von innen: leere Halle, Kisten, eine Maschine ohne Schrauben	N	Somebody had to help equip it.
 5.09	M	Der Mann im orangen Mantel zieht die erste fest	B	One of them was Dot.
-5.10	S	Er setzt sich auf die Kiste und trinkt Kaffee, warmes Licht, ein schöner Schluss	B	It would be nice to stop there.
+5.10	S	Er setzt sich auf eine Kiste und nimmt den Helm ab, warmes Licht, ein schöner Schluss	B	It would be nice to stop there.
 5.11	E	SCHICHTWECHSEL VON OBEN: zwölftausend kleine Stirnlampen strömen über die Straße vor dem Werkstor, ein Fluss aus Licht; 12,000 JOBS	N*	But in the steel days, twelve thousand people worked in Weirton's mill.
 5.12	E	Der Fluss versiegt bis auf ein Grüppchen vor der neuen Halle: ABOUT 500	B*	The battery factory has about five hundred jobs.
 5.13	E	Das Grüppchen leuchtet, es ist echt	B	So yes, it can be done.
 5.14	E	Die lange Straße dahinter bleibt dunkel	B	And no, it isn't enough yet.
 5.15	E	DIE STADT AUF EINEM BEIN: die Kleinstadt ruht auf einem Tisch mit einem einzigen Bein, der Halle, und wackelt	N	A town can't live on one lucky factory.
-5.16	M	Die Scheibe GPT ASTRA legt einen Zollstock nicht an die Erde, sondern an die Hauptstraße der Kleinstadt	N	Maybe that's why Astra, of all things, judges the whole plan by a town.
-5.17	M	Das Zitat als Wandbild an der Ziegelwand der Main Street: “The planet gets fixed when we can shut down the coal plant without shutting down the town.” GPT ASTRA; „shut down“ der Schornstein dahinter hört auf zu rauchen · „the town“ und die Laternen der Straße bleiben an	N*	"The planet gets fixed when we can shut down the coal plant without shutting down the town."
-5.18	S	Ein Abendessen, sechs Leute reden durcheinander, Sprechdampf über den Schüsseln, die Skeptikerfigur legt die Gabel hin	N	That leaves the question that ends most arguments at the dinner table.
-5.19	E	Alle verstummen, in der Suppenschüssel spiegelt sich ein Umriss	B	What about China?
-5.20	S	EINE KREUZUNG IN CHINA zur Stoßzeit, von oben schräg, Regen, Lichter, Hunderte Autos und Roller warten ⇐ die Schüssel wird zum Kreisverkehr mit Mittelinsel	N*	So stand at an intersection there for a minute, in one of the big cities, at rush hour.
-5.21	S	Auf Radhöhe: die Ampel springt um, die Reifen rollen an und man sieht nur das Wasser spritzen, kein Auspuff	B	The light turns green, and more and more of the cars pull away without a sound.
-5.22	E	Eine Zapfsäule am Straßenrand, ein Zug gleitet über sie hinweg, ihr Zeiger sinkt	N	There are so many electric cars and trains now that they've helped China burn less oil.
-5.23	E	Eine Linie auf der nassen Fahrbahn: sie steigt über Jahre steil an und läuft seit mehr als zwei Jahren flach; CHINA · CO2 PER YEAR	N*	And for more than two years, its CO2 has mostly stopped growing.
-5.24	M	DER WEG DER LEITUNG: die Kamera folgt dem Draht von Mast zu Mast, aus der Stadt, über Reisfelder und Berge, „so new“ bis zu einem Kohlekraftwerk, an dem die Farbe noch glänzt	N*	But follow the power line out of the city, far enough, and you may find a coal plant so new that the paint still shines.
-5.25	E	Gerüste fallen, Schornstein neben Schornstein; MOST NEW COAL PLANTS IN ABOUT TEN YEARS	B	China hasn't added this many in about ten years.
-5.26	E	EIN DRAHT, ZWEI ENDEN: links das leise Auto an der Ladesäule, rechts der frische Schornstein	N*	The quiet car and the new smokestack, on the same wire.
-5.27	E	Die Rauchsäulen der Welt als Kuchen, fast ein Drittel davon liegt auf einem einzigen Teller: ALMOST 1/3	N	And almost a third of the world's CO2 comes from this one country.
-5.28	M	Die Scheibe CLAUDE geht am Kai eines Hafens an wie ein Leuchtfeuer	N	Claude doesn't talk around it.
-5.29	E	Das Zitat steht auf den Seiten dreier riesiger Frachtkisten, die nacheinander ins Licht schwenken: “Without China it fails, but China builds most solar panels, and I'm buying.” CLAUDE; aus der letzten schauen Solarplatten	N*	"Without China it fails, but China builds most solar panels, and I'm buying."
-5.30	E	An der Kiste hängt ein Anhänger	B	But there's a condition.
-5.31	E	DAS HAFENTOR: Kisten und Gold fahren auf dem Kai an; „only to countries that stop“ die Schranke geht nur auf, wo der Bauzaun am Kraftwerk leer bleibt	N*	The money and the orders go only to countries that stop building new coal plants.
-5.32	E	Ein Geschenk mit Schleife wird zurückgeschoben	N	Listen to what it isn't asking for.
-5.33	E	Die Schleife fällt ab, darunter ist ein Auftragsbuch	B	China doesn't have to be generous.
-5.34	M	ZWEI ANGEBOTE auf einer Theke: das Auftragsbuch und ein Schornstein im Karton, eine Hand schwebt dazwischen	N*	It has to want the order more than the next smokestack.
-5.35	E	Die Hand bleibt in der Luft	B	And nobody can promise you that it will.
+5.16	E	Bergkette der Appalachen aus gefaltetem Papier, ein leerer Kohlezug steht im Tal, in den Orten brennen einzelne Fenster	N	Peter Hille works in the coal country of Appalachia.
+5.17	M	Aus dem Tal führt eine Straße mit Umzugskartons hinaus, Licht um Licht geht aus; das letzte helle Fenster wird der Rahmen des Clips	N	He told Congress what towns like these need.
+5.18	C	ORIGINAL FOOTAGE · PETER HILLE, US Congress 2019	N	[CLIP C6]
+5.19	M	Die Scheibe GPT ASTRA legt einen Zollstock nicht an die Erde, sondern an die Hauptstraße der Kleinstadt	N	Maybe that's why Astra, of all things, judges the whole plan by a town.
+5.20	M	Das Zitat als Wandbild an der Ziegelwand der Main Street: “The planet gets fixed when we can shut down the coal plant without shutting down the town.” GPT ASTRA; „shut down“ der Schornstein dahinter hört auf zu rauchen · „the town“ und die Laternen der Straße bleiben an	N*	"The planet gets fixed when we can shut down the coal plant without shutting down the town."
+5.21	S	Eine Tribüne voller Leute, Sprechblasen aus Licht schwirren durcheinander, die Skeptikerfigur steht auf und alle Blasen fallen herunter	N	That leaves the question that ends most arguments about the climate.
+5.22	E	Alle verstummen, in der Suppenschüssel spiegelt sich ein Umriss	B	What about China?
+5.23	S	EINE KREUZUNG IN CHINA zur Stoßzeit, von oben schräg, Regen, Lichter, Hunderte Autos und Roller warten ⇐ die Schüssel wird zum Kreisverkehr mit Mittelinsel	N*	So stand at an intersection there for a minute, in one of the big cities, at rush hour.
+5.24	S	Auf Radhöhe: die Ampel springt um, die Reifen rollen an und man sieht nur das Wasser spritzen, kein Auspuff	B	The light turns green, and more and more of the cars pull away without a sound.
+5.25	E	Eine Zapfsäule am Straßenrand, ein Zug gleitet über sie hinweg, ihr Zeiger sinkt	N	There are so many electric cars and trains now that they've helped China burn less oil.
+5.26	E	Eine Linie auf der nassen Fahrbahn: sie steigt über Jahre steil an und läuft seit mehr als zwei Jahren flach; CHINA · CO2 PER YEAR	N*	And for more than two years, its CO2 has mostly stopped growing.
+5.27	M	DER WEG DER LEITUNG: die Kamera folgt dem Draht von Mast zu Mast, aus der Stadt, über Reisfelder und Berge, „so new“ bis zu einem Kohlekraftwerk, an dem die Farbe noch glänzt	N*	But follow the power line out of the city, far enough, and you may find a coal plant so new that the paint still shines.
+5.28	E	Gerüste fallen, Schornstein neben Schornstein; MOST NEW COAL PLANTS IN ABOUT TEN YEARS	B	China hasn't added this many in about ten years.
+5.29	E	EIN DRAHT, ZWEI ENDEN: links das leise Auto an der Ladesäule, rechts der frische Schornstein	N*	The quiet car and the new smokestack, on the same wire.
+5.30	E	Die Rauchsäulen der Welt als Kuchen, fast ein Drittel davon liegt auf einem einzigen Teller: ALMOST 1/3	N	And almost a third of the world's CO2 comes from this one country.
+5.31	M	Die Scheibe CLAUDE geht am Kai eines Hafens an wie ein Leuchtfeuer	N	Claude doesn't talk around it.
+5.32	E	Das Zitat steht auf den Seiten dreier riesiger Frachtkisten, die nacheinander ins Licht schwenken: “Without China it fails, but China builds most solar panels, and I'm buying.” CLAUDE; aus der letzten schauen Solarplatten	N*	"Without China it fails, but China builds most solar panels, and I'm buying."
+5.33	E	An der Kiste hängt ein Anhänger	B	But there's a condition.
+5.34	E	DAS HAFENTOR: Kisten und Gold fahren auf dem Kai an; „only to countries that stop“ die Schranke geht nur auf, wo der Bauzaun am Kraftwerk leer bleibt	N*	The money and the orders go only to countries that stop building new coal plants.
+5.35	E	Ein Geschenk mit Schleife wird zurückgeschoben	N	Listen to what it isn't asking for.
+5.36	E	Die Schleife fällt ab, darunter ist ein Auftragsbuch	B	China doesn't have to be generous.
+5.37	M	ZWEI ANGEBOTE auf einer Theke: das Auftragsbuch und ein Schornstein im Karton, eine Hand schwebt dazwischen	N*	It has to want the order more than the next smokestack.
+5.38	E	Die Hand bleibt in der Luft	B	And nobody can promise you that it will.
 6.01	M	Die Skeptikerfigur lehnt an einer Hauswand, atmet aus, es ist kurz ganz ruhig	N	The skeptic takes a moment.
 6.02	M	Sie nimmt zum ersten Mal die Arme auseinander	B	And then asks the fairest question of all.
 6.03	M	Sie nickt	B	Fine.
@@ -268,7 +284,7 @@ H.15	M	Du stehst winzig vor der Wand und legst die Hand an das Rad des letzten H
 6.12	E	DAS BETT IN ZWEI WELTEN: ein Zimmer, durch das Kopfkissen geteilt, links glutwarmes, rechts mildes Licht, zwei alte Menschen liegen spiegelgleich wach	N*	Two people lie awake in the same bedroom, on the same street, one in each world.
 6.13	E	Beide heben dieselbe Hand, am Bettpfosten hängen Kinderkritzeleien von heute	B	Both are a child you know today, grown old.
 6.14	S	Links: draußen steht die Luft über versengten Gärten, der Wetterdienst zeigt wieder Amber	N	In the first world, the last summer was bad, and the next one will probably be worse.
-6.15	M	Links: eine Küche, auf dem Tisch ein einziges Brot unter einer Glasglocke, dahinter ein Feld aus Stoppeln	N	Food has become expensive, because too many harvests failed.
+6.15	M	Links: ein Marktstand, ein einziges Brot unter einer Glasglocke wie ein Schmuckstück, dahinter ein Feld aus Stoppeln	N	Food has become expensive, because too many harvests failed.
 6.16	S	Links: das Nachbarhaus, in jedem Fenster schläft jemand auf dem Boden	N	And the house next door is crowded.
 6.17	E	Ihr alter Brunnen von oben: ein trockener Kreis mit einem Eimer darin	B	A family moved in there after their own well ran dry.
 6.18	S	Rechts: dieselbe Hitze, ein Fächer auf der Brust	N	In the second world, it's hot, too.
@@ -307,21 +323,24 @@ H.15	M	Du stehst winzig vor der Wand und legst die Hand an das Rad des letzten H
 7.15	E	Die Person auf dem Foto wächst Bild für Bild: 14 · AROUND 50 · WHOLE PLAN	B	Somebody who is fourteen today could be around fifty.
 7.16	E	Der Hahn daneben ist zu	B	That's with the whole plan.
 7.17	E	Die Reihe der Fotos läuft weiter: OVER 60 · ALMOST 80 · HALF THE PLAN, die Haare werden grau	N*	With half of it, the same kid would be over sixty, maybe almost eighty.
-7.18	S	Deine Küche bei Nacht: der Kühlschrank summt, der Brief hängt noch da, die Kamera fährt am Papier vorbei nach hinten in die Kühlschlangen	N*	But there's one good argument against Claude, and it's humming in your kitchen, right behind that letter.
+7.18	S	Lauter Türgriffe, eine Wand voller Griffe, auf „door“ zieht deine Hand am richtigen und kaltes Licht fällt heraus: ein Kühlschrank; die Kamera fährt an den Fächern vorbei nach hinten in die Kühlschlangen	N*	But there's one good argument against Claude, and you've probably opened its door twice today.
 7.19	E	DAS LOCH IM HIMMEL: aus der Rückwand vieler alter Kühlschränke steigt Gas auf und frisst ein Loch in einen hauchdünnen Schirm über der Erde, helle Strahlen fallen durch	N*	Refrigerators used to run on chemicals that ate a hole in the sky, in the layer that shields you from the sun.
 7.20	M	Eine Menge greift gemeinsam nach dem Rand des Lochs wie nach einem Sprungtuch	N	To heal it, the whole world had to stop making them.
 7.21	E	Zwei große Lücken im Kreis: CHINA · INDIA	B	And at first, China and India stayed out.
-7.22	M	Du stehst in einer alten Küche vor einem Röhrenfernseher, darauf das Loch über der Erde, und zuckst die Schultern	N	If somebody had asked you that day, you might have said what Claude says now.
+7.22	M	Du stehst in einem Laden von 1987 vor einem Röhrenfernseher, darauf das Loch über der Erde, und zuckst die Schultern	N	If somebody had asked you that day, you might have said what Claude says now.
 7.23	E	Auf dem Bildschirm steht HALF	B	We'll do half.
 7.24	M	DER GEMEINSAME TOPF: derselbe goldene Topf, nur klein, auf einem langen Tisch, viele Hände legen etwas hinein, die Kelle füllt neue Kühlschränke	N*	Then came a shared pot of money, and the pot paid for the switch.
 7.25	E	Die beiden Lücken schließen sich	B	China and India came in.
 7.26	E	Der Ring aus Menschen ist rund um die Erde geschlossen	B*	In the end, so did every country on Earth.
 7.27	E	Der dünne Schirm wächst zu, ein letzter Faden; die alten Spraydosen und Kühlschlangen liegen vergessen in einer Kellerkiste	N	Today, the world hardly makes those chemicals anymore.
-7.28	S	Kühlschranktür auf, ein Glas kalte Milch in deiner Hand	N	And you still have cold milk.
-7.29	E	Hinter dem Kühlschrank ragt der Umriss der riesigen Wanne auf	N	This time it's much bigger.
-7.30	E	Alles, was brennt, steht als Schattenriss vor einer Flamme: Autos, Schiffe, Öfen, Schornsteine	N	It's nearly everything we burn.
-7.31	E	Die Kathedrale mit den leeren Nischen, das Licht geht darin aus	N	But it didn't take saints back then, either.
-7.32	W	Auf ihrem Boden steht der goldene Topf und leuchtet von innen	B*	It took a pot.
+7.28	S	Kühlschranktür auf, ein Glas kalte Milch in deiner Hand, dahinter der heile Himmel	N	And you still have cold milk.
+7.29	E	ANTARKTIS bei Nacht: ein kleiner Trupp mit Messgerät auf dem Eis, ein Lichtstrahl misst hinauf zum Loch im Himmel	N	Susan Solomon helped find out what was eating that hole.
+7.30	M	Werkbänke in einer Reihe bis zum Horizont, an jeder tauscht jemand eine Kühlpatrone aus; das Licht der letzten Werkbank wird der Rahmen des Clips	N	She gives the credit to the people who built the replacements.
+7.31	C	ORIGINAL FOOTAGE · SUSAN SOLOMON, Future of Life Institute 2021	N	[CLIP C7]
+7.32	E	Hinter dem Kühlschrank ragt der Umriss der riesigen Wanne auf	N	This time it's much bigger.
+7.33	E	Alles, was brennt, steht als Schattenriss vor einer Flamme: Autos, Schiffe, Öfen, Schornsteine	N	It's nearly everything we burn.
+7.34	E	Die Kathedrale mit den leeren Nischen, das Licht geht darin aus	N	But it didn't take saints back then, either.
+7.35	W	Auf ihrem Boden steht der goldene Topf und leuchtet von innen	B*	It took a pot.
 S.01	S	NÄCHSTER SOMMER: das Zimmer eines Teenagers, Poster, Kopfhörer, Bett am Fenster, jemand liegt wach	N*	Next summer, somewhere, a fourteen-year-old will lie awake because the night won't cool down.
 S.02	S	„get up“ barfuß über warme Dielen · „curtains“ der Vorhang aus dem ersten Bild geht auf · „window“ das Fenster klappt nach außen · „wait“ ein Haar bewegt sich, noch nicht	B	They'll get up, pull back the curtains, push the window open, and wait for the air to move.
 S.03	M	Das Fenster bleibt, das Zimmer altert um es herum: Poster werden Bilder, das Bett ein Doppelbett; dieselbe Person mit grauen Schläfen am selben Griff	N*	Around their fiftieth birthday, there will be another night like that.
@@ -334,6 +353,6 @@ S.09	M	Ihr Licht wird zur Leiter bis hinauf zum Rad	B	One day, superintelligence
 S.10	M	Viele Menschen steigen hinauf, jeder mit eigenem Mantel, das Kind vom Fenster zuerst	N	We make these films so that it's good for everybody, that kid at the window first.
 S.11	M	Es legt die Hand an das Rad und schaut zu dir herunter	B	Is that worth a click to you?
 S.12	E	Das Rad trägt die Schrift SUBSCRIBE und bewegt sich ein Stück	B*	Subscribe.
-S.13	E	Zurück auf dem Küchenboden: das kleine Papiermodell der Wanne im Schein der Taschenlampe	N	Want to learn how films like this are made?
+S.13	E	Zurück auf den Dielen: das kleine Papiermodell der Wanne im Schein der Taschenlampe	N	Want to learn how films like this are made?
 S.14	E	Die Taschenlampe geht aus, das Morgenlicht reicht	B	I will share my knowledge soon.
 S.15	E	Zettel mit Nadel: WAITLIST · PINNED COMMENT; danach Endbild 15 s: die Wanne im Morgenlicht, das Wasser liegt ruhig, viele kleine Leute am Rad, Platz für Kacheln	N	The waitlist is in the pinned comment.

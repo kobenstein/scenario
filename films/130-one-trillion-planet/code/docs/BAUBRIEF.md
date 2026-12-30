@@ -12,7 +12,7 @@
 - Steht im Auftrag. Die Aufteilung, die Dateien und die Wow-Momente stehen in `docs/MOTION.md` unter „Bau-Stationen“.
 - Sätze werden über ihren Text gefunden, die Nummern in `docs/shots.md` können sich noch verschieben, wenn Interview-Clips dazukommen. Darum bekommt jede Szene ihre Zeilennummer aus dem Satz: `const R = zeilen(T)` aus `lib/zeichen.mjs`, dann `id: R('Think of a bathtub')`. Nie eine Nummer von Hand eintragen, auch nicht in `s.r(...)`.
 - Übergabe am Anfang und am Ende: Tabelle „Nähte“ in `docs/MOTION.md`. Dein erstes und dein letztes Bild sehen genau so aus, wie es dort steht.
-- Gemeinsame Bauteile (`lib/zeichen.mjs`, `lib/wanne.mjs`, `lib/kueche.mjs`) benutzen, nicht nachbauen.
+- Gemeinsame Bauteile (`lib/zeichen.mjs`, `lib/wanne.mjs`, `lib/plan.mjs`, `lib/brief.mjs`) benutzen, nicht nachbauen.
 
 ## Maßstab
 Ein echter Motion-Design-Film, keine animierte Illustration und keine Diashow. Jeder Satz hat sein eigenes, für diesen Film komponiertes Bild, das **wörtlich zeigt, was gesagt wird**.

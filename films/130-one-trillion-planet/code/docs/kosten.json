@@ -107,6 +107,14 @@
   {
    "schritt": "Überleitungen zu den Clips, 7 Aufnahmen",
    "usd": 0.09
+  },
+  {
+   "schritt": "Stimme, 5 geänderte Takes",
+   "usd": 0.15
+  },
+  {
+   "schritt": "Whisper-Prüfung, 11 Aufnahmen",
+   "usd": 0.02
   }
  ]
 }

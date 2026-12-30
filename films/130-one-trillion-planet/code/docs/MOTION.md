@@ -40,10 +40,10 @@ Nachtblau und Indigo = Welt und Wasser · Amber und Gold = Hitze am Menschen, Li
 | 1 | kühle blaue Nacht, Emaille-Weiß, am Schluss erste Dämmerung |
 | 2 | Januar: Schiefer und Violett, Kellerlicht |
 | 3 | hoher klarer Himmel, Petrol bis Tinte |
-| 4 | Lösung: Küchenlicht, dann heller Mittag in Creme und Sonnengold |
+| 4 | Lösung: das kleine Licht im Handschuhfach, dann heller Mittag in Creme und Sonnengold |
 | 5 | Weirton in Kupferglut, dann Regenblau in China |
 | 6 | geteiltes Bild: links Glut, rechts mildes Blau |
-| 7 | Garage und Küche bei Nacht, Kühlschranklicht |
+| 7 | Garage bei Nacht, Kühlschranklicht |
 | Schluss | Nacht, dann Morgen |
 
 **Mäntel, eine Farbe je Person für den ganzen Film:** Gelb = „du“, auch als Arbeiter am Kohlekraftwerk. Orange = Dot Gilliam (der Mann aus Weirton, ohne Gesicht). Pflaume = die Skeptikerfigur, seit „PLAYED BY US“ sichtbar ein Kostüm; am Schluss von Akt 6 hält sie dir den Mantel hin. Der Teenager im Schluss: helles Schlafshirt in Creme. Alle anderen dunkel (Indigo, Schiefer, Petrol).
@@ -51,7 +51,7 @@ Nachtblau und Indigo = Welt und Wasser · Amber und Gold = Hitze am Menschen, Li
 **Die drei Maschinen**, immer Cyan-Scheiben, am Bau unterscheidbar und immer mit Namen: CLAUDE = ein dicker Ring. GEMINI = zwei verschränkte Ringe. GPT ASTRA = eine Scheibe mit einem Punkt auf einer Umlaufbahn. Ein gemeinsames Bauteil in `lib/zeichen.mjs`, keine Logos.
 
 ## Feste Zeichen, gemeinsame Bauteile
-`lib/zeichen.mjs` (baut der Hook-Agent, alle anderen benutzen es): die drei Maschinen, der goldene Topf mit Füllstand, der Messinghahn mit Handrad, die Wand mit zehn Hähnen, der Vorhang. `lib/wanne.mjs` (baut der Agent von Station 1): die Wanne ganz, im Schnitt und der Fliesenrand. `lib/kueche.mjs` (Station 4): Kühlschrank, Brief, vier Magnete.
+`lib/zeichen.mjs` (baut der Hook-Agent, alle anderen benutzen es): die drei Maschinen, der goldene Topf mit Füllstand, der Messinghahn mit Handrad, die Wand mit zehn Hähnen, der Vorhang. `lib/wanne.mjs` (baut der Agent von Station 1): die Wanne ganz, im Schnitt und der Fliesenrand. `lib/plan.mjs` (Station B): die vier Zeichen in Tinte auf dem Handrücken. `lib/brief.mjs` (Station D): Brief und Handschuhfach.
 
 ## Bau-Stationen
 | Agent | Abschnitte | Datei | Wow-Moment |
@@ -72,10 +72,10 @@ Reihenfolge: Hook zuerst, vom Kritiker abgenommen. Danach je zwei gleichzeitig, 
 |---|---|---|---|---|---|
 | Hook → 1 | du vor der Wand mit zehn Hähnen, Hand am Rad des letzten, der goldene Tropfen hängt bei x 1390, y 560, 46 px hoch | drei Umschläge, der Tropfen ist das Siegel des mittleren (Mitte x 960, y 470) | goldener Tropfen, `P.gold` | dunkle Wand `#0b1030` | Hook-Agent (`out` von „Why, if they all agree?“), Ziel ist eine Zeichnung `umschlaege(ctx, t)` in `lib/naht.mjs`, die Agent A als erstes Bild übernimmt |
 | A → B | Rampe von der Seite, unten CO2 als dunkler See am Ende der Rampe, Seekante y 700 quer durchs Bild | dieselbe dunkle Wasserfläche, Kante y 700, die Scheibe CLAUDE spiegelt sich bei x 960, y 800 | Wasserkante y 700, Farbe `#10204f` | Nacht `P.ink` | Agent B |
-| B → C | Gartenzaun, dahinter die Wand mit zehn Hähnen, der goldene Tropfen bei x 1390, y 560 | Kartenhaus aus den vier Zeichen, eine goldene Lampe bei x 1390, y 560 | Goldlicht an dieser Stelle | `#0b1030` | Agent B mit eigener Zeichnung des Kartenhauses aus `lib/naht.mjs` (baut C) |
+| B → C | die Wand mit zehn Hähnen, davor deine Hand mit den vier Zeichen, der goldene Tropfen bei x 1390, y 560 | Kartenhaus aus den vier Zeichen, eine goldene Lampe bei x 1390, y 560 | Goldlicht an dieser Stelle | `#0b1030` | Agent B mit eigener Zeichnung des Kartenhauses aus `lib/naht.mjs` (baut C) |
 | C → D | Menge zieht am Seil, der letzte Mensch am rechten Rand verschränkt die Arme (x 1500, Kopf y 380, Fuß y 850, Mantel pflaume) | dieselbe Person an derselben Stelle auf einem Gartenfest | die Person | links dunkel, rechts Lampions | Agent D |
 | D → E | zwei Wege, der Preis rollt hinüber; die Skeptikerfigur steht bei x 620, Fuß y 850 | sie sitzt am Tisch der drei Maschinen, Kopf x 620, y 430 | Skeptikerfigur | Creme bis Abendblau | Agent E |
-| E → F | Main Street mit dem Zitat an der Ziegelwand, Laternen an, eine davon bei x 960, y 300, 60 px | Lampe über dem Esstisch, x 960, y 300 | rundes Licht 60 px | `#14183f` | Agent F |
+| E → F | Main Street mit dem Zitat an der Ziegelwand, Laternen an, eine davon bei x 960, y 300, 60 px | Flutlicht über der Tribüne, x 960, y 300 | rundes Licht 60 px | `#14183f` | Agent F |
 | F → G | die Skeptikerfigur hält dir den Mantel hin, darin der Zettel (Mitte x 960, y 520, 320 × 210) | die zwei Buchhälften stehen links und rechts, du in der Mitte mit dem Zettel | der Zettel | Tinte | Agent G |
 
 Die Bilder an der Naht zeichnet der, der links genannt ist, genau nach dieser Tabelle; der andere darf sie importieren, nicht ändern.
@@ -100,13 +100,13 @@ In `pictures.tsv` steht nach dem Zeichen ⇐ das Ding, das sich verwandelt. Fehl
 | H.15 | 1.01 | der goldene Tropfen wandert von (1390, 560) nach (960, 470) und wird das Siegel des mittleren Umschlags |
 
 ## Werbepausen
-Harter Schnitt genau an der Marke, mit Formreim: 1. Zaun mit Schild SOLD → drei Felder auf dem Werkshof · 2. Herdring der Erde → die 0 in 2050 · 3. lange Rechnung → Papierfahne am Rednerpult · 4. Kleinstadt im Tal → Tal von Weirton · 5. Buchrücken → Spalt im Vorhang.
+Harter Schnitt genau an der Marke, mit Formreim: 1. Werkstor mit Schild SOLD → drei Felder auf dem Werkshof · 2. Herdring der Erde → die 0 in 2050 · 3. lange Rechnung → Papierfahne am Rednerpult · 4. Kleinstadt im Tal → Tal von Weirton · 5. Buchrücken → Spalt im Vorhang.
 
 ## Fäden
 - **Der Vorhang**: Hook (glühender Spalt) → Akt 6 (Ende des Jahrhunderts, anderer Stoff) → Schluss (der Teenager zieht ihn auf).
 - **Zehn Hähne, ein goldener Tropfen** = eine Chance von zehn: Hook, Ende Akt 1, „Late is not the same as one in ten“.
-- **Vier Magnete** (Dach, Schelle, Handrad, Tropfen mit Blatt) = der Plan. Einer davon hält später den Brief am Kühlschrank.
-- **Der Brief**: Fußmatte → Kühlschrank → Frühling mit eingerollten Ecken → Skeptikerfigur → Akt 7, der Kühlschrank summt dahinter.
+- **Vier Zeichen in Tinte** auf deinem Handrücken (Dach, Schelle, Handrad, Tropfen mit Blatt) = der Plan. Als Kartenhaus kommen sie in Akt 2 wieder.
+- **Der Brief**: Fußmatte → Handschuhfach bei den Strafzetteln → Frühling, immer noch darin → Skeptikerfigur.
 - **Drei Felder** Vertrag, Helm, Tor: Akt 1 und Akt 4.
 - **Das Fahrrad** in der Garage wird zum Handrad.
 
@@ -122,3 +122,7 @@ Quelle: `skript/faktencheck-v10.md`. Das Bild behauptet nie mehr als der Satz.
 
 ## Nicht wiederholen
 Geprüft gegen `films/MOTIVE.md` am 30.12.2026. Knapp daneben liegen: #113 Backblech und Teig (hier ein Suppentopf), #123 Krug voll Gold (hier ein Topf mit zwei Henkeln), #113 Umkleidehaken (hier Stirnlampen von oben), #110 Zeichentisch (hier ein Papiermodell auf dem Küchenboden), #117 runde Fenster und Kerzen (hier keine). Keine Flugzeuge, auch nicht am Flughafen: dort nur das Gepäckband.
+
+## Tabu im ganzen Film (Lino 30.12.2026)
+Kein Küchentisch, Esstisch, Kaffee, Tee, Zettel am Kühlschrank, Großeltern, auch nicht im Bild. Ausnahme: der Kühlschrank in Akt 7, dort geht es wirklich um Kühlschränke.
+Die drei KIs müssen als Claude, Gemini und ChatGPT erkennbar sein. Wie sie aussehen (gezeichnete Logos oder Figuren), entscheidet Lino nach der Probe aus #129. Bis dahin werden nur Szenen ohne die KIs gebaut.
