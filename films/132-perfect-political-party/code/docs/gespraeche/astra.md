@@ -7,6 +7,7 @@
 - **Web:** Websuche in Runde 1 und 2, danach keine
 - **Fremde Programme:** in Runde 3 und 4 hieß Gemini 4 Neon „Plan X“/„Program X“ und Claude Opus 5.6 „Plan Y“/„Program Y“. Das Modell bekam keine Namen genannt.
 - **Ablauf:** jede Runde ein neues Gespräch. Was vorher geschrieben wurde, bekam das Modell als PDF, ohne Linkadressen. In Runde 4 standen darin nur die drei gemeinsamen Programme samt Name und Plakatsatz.
+- **Runde 5:** zwei getrennte Gespräche. 5a mit [PROGRAMM.md](../PROGRAMM.md), 5b dazu mit [BELEGE.md](../BELEGE.md).
 - **Achtung:** Die Aussagen sind Antworten der KI, keine geprüften Tatsachen. Was geprüft ist, steht in `AUSWERTUNG.md`, sobald es die Datei gibt.
 
 ## Runde 1: Die Diagnose (frisches Gespräch, mit Websuche)
@@ -387,3 +388,83 @@ I would keep it, including the grocery and rent exemptions and low-income rebate
 ## 5. To someone who has given up on politics
 
 You will know what our promises cost and what sacrifices they require before you vote. Every year, we will publish a public scorecard showing what worked, what failed and what we owe you an explanation for.
+
+## Runde 5a: Der Tipp vor den Belegen
+
+**Frage**
+
+> The file holds the program of a new party, written by three artificial intelligences without looking at any existing party. (1) Before anyone compares, commit to a guess: how much of this program, in percent, does each of these parties already want today: Democrats, Republicans, Libertarians, Greens, Forward Party? One number each. (2) Which point do you think both big parties already agree on the most, and which one would neither touch? (3) Why does a party like this have such a hard time winning in the United States? Name the two strongest reasons. (4) What is the most useful thing one ordinary voter can do with this list without a new party? This is a comparison, not advice on whom to vote for. Maximum 250 words.
+
+**Antwort**
+
+### 1. My blind prediction
+
+Before comparing party platforms, I’d bet on the following overlap:
+
+| Party | Estimated agreement |
+|---|---:|
+| Democrats | 58% |
+| Republicans | 25% |
+| Libertarians | 8% |
+| Greens | 42% |
+| Forward Party | 17% |
+
+I’m counting agreement with the proposed policy mechanism, not merely its goal. These are predictions, not verified measurements. Forward is particularly difficult to estimate because it deliberately avoids comprehensive policy commitments.
+
+### 2. Most and least bipartisan
+
+**Most agreement: #1 — No more shutdowns.** Automatic funding extensions have already attracted bipartisan legislative support. Neither side enjoys being blamed for shutdowns.
+
+**Least agreement: #11 — A 5% national sales tax.** Republicans would resist an additional federal tax; Democrats would worry about its disproportionate burden on poorer households, even with rebates.
+
+### 3. Why winning is so difficult
+
+1. **The electoral system.** Winner-take-all elections encourage strategic voting. Even sympathetic voters fear wasting their vote or helping their least preferred candidate win.
+2. **No natural political coalition.** The program combines progressive healthcare, market-oriented housing reform, educational mandates and fiscal restraint. It challenges powerful constituencies across both parties without inheriting either party’s organizational machinery.
+
+### 4. What one ordinary voter can do
+
+**Turn the twelve points into a candidate questionnaire.** Send identical questions to every congressional candidate in your district. Request a yes, no or specific alternative for each proposal, then publish the answers side by side.
+
+The program’s greatest potential may be as a measuring instrument rather than a political party.
+
+## Runde 5b: Die Einstufung mit den Belegen
+
+**Frage**
+
+> The file holds the program of a new party with twelve points, and an evidence sheet on what five US parties say and did on each point. Rate every party on every point, using only the evidence sheet. 1 = wants essentially the same. 0.5 = wants part of it, or the same goal with a clearly weaker means. 0 = against it, or no position. For every 0, write A if the party is against it and N if there is no position. Judge the party as a whole, not single members. Apply the same standard to every party. Give one table with twelve rows and five columns, then the total for each party out of twelve. Then, in at most 120 words: which rating was hardest, where the evidence sheet itself may be unfair to a party, and what surprised you most.
+
+**Antwort**
+
+**Scoring:** 1 = essentially the same policy; 0.5 = partial agreement or weaker means; 0A = against; 0N = no established party position. I count broader policies that deliver the same outcome, but not isolated sponsorship by individual politicians.
+
+| Proof Party point | Democrats | Republicans | Libertarians | Greens | Forward |
+|---|---:|---:|---:|---:|---:|
+| 1. No more shutdowns | 0N | 0N | 0N | 0N | 0N |
+| 2. Fair voting maps | 1 | 0A | 0.5 | 1 | 1 |
+| 3. Hospital price ceiling | 1 | 0N | 0A | 1 | 0N |
+| 4. Automatic public insurance | 1 | 0A | 0A | 1 | 0N |
+| 5. Free blood pressure care | 0.5 | 0.5 | 0A | 0.5 | 0N |
+| 6. Immediate addiction treatment | 0.5 | 0.5 | 0A | 0N | 0N |
+| 7. Depression care at family doctor | 0N | 0N | 0A | 0N | 0N |
+| 8. Legal to build | 0.5 | 0.5 | 0.5 | 0N | 0N |
+| 9. Reading first | 0.5 | 0.5 | 0A | 0A | 0N |
+| 10. Daily math tutoring | 0.5 | 0N | 0A | 0N | 0N |
+| 11. National sales tax | 0A | 0N | 0A | 0N | 0N |
+| 12. Limit on borrowing | 0.5 | 0.5 | 1 | 0.5 | 0N |
+
+### Totals
+
+- **Democrats: 6/12**
+- **Republicans: 2.5/12**
+- **Libertarians: 2/12**
+- **Greens: 4/12**
+- **Forward: 1/12**
+
+### Assessment
+
+**Hardest rating:** Republicans on borrowing. The 3% target has congressional and Treasury support, but their enacted legislation increases deficits. I awarded partial agreement because the target has substantial institutional backing.
+
+**Potential unfairness:** The Democratic platform was only partially examined. Forward is also structurally disadvantaged because its deliberate absence of national policy positions scores identically to outright opposition, despite being distinguished by the letters.
+
+**Biggest surprise:** Democrats and Republicans receive identical ratings on six consecutive points (5–10 except 10), reflecting considerable bipartisan agreement on weaker versions of health, housing and education reforms. Neither party, however, clearly endorses the full requirements of those proposals.
