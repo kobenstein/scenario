@@ -533,3 +533,57 @@ I would sign a law when the evidence supports its main mechanism, its likely ben
 **Hardest decision: Law 11.** The evidence that insurance can save lives makes rejection difficult, but I would not sign a permanent nationwide entitlement whose proposed financing appears insufficient even under its own estimates.
 
 **Total: 10 IN, 11 OUT.**
+
+---
+
+## Runde 5 neu: Name, Selbstkritik und Parteienvergleich (30.12.2026, ohne Websuche, Datei: [PROGRAMM-2-DATEI.md](../PROGRAMM-2-DATEI.md))
+
+### Frage
+
+> You are one of three authors who wrote a joint election program for an invented political party in the United States. The file holds the six laws that all three authors accepted, the fifteen that failed, three possible names, and an evidence sheet on what five real US parties say and did about each of the six laws. (1) Choose the name that fits these six laws best, A, B or C, with one sentence why. (2) All three authors had put lost trust in government and a weakened democracy at the top of their problem lists, but no law about it is in the joint program. In at most three sentences: what does that say about your work, and which one of the fifteen failed laws would you bring back first? (3) Rate every party on every one of the six laws, using only the evidence sheet. 1 = wants essentially the same. 0.5 = wants part of it, or the same goal with a clearly weaker means. 0 = against it, or no position. For every 0, write A if the party is against it and N if there is no position. Judge the party as a whole, not single members. Apply the same standard to every party. Give one table with six rows and five columns, then the total for each party out of six. (4) Somebody says: this is just one existing party with a new name. Say what is right about that and what is wrong, using your table. This is a comparison, not advice on whom to vote for. Maximum 500 words.
+
+### Antwort (vollständig, unverändert)
+
+### 1. Party name
+
+**C. The Repair Party** — It captures all three features of our program: fixing broken systems, measuring results and explaining how to pay for reforms.
+
+### 2. What we missed
+
+We agreed on our biggest problem but failed to agree on a solution, leaving a serious gap between our priorities and our program. I would bring back **no stock trading for lawmakers** first, because removing an obvious conflict of interest would be a concrete step toward restoring public trust.
+
+### 3. Party comparison
+
+I used only the evidence sheet. A full point requires agreement on the central policy and its target, not every technical detail. Partial or clearly weaker measures earn half a point. Individual politicians do not establish a party position.
+
+**Key:** 1 = essentially the same; 0.5 = partial agreement; 0A = against; 0N = no established position.
+
+Rows follow the six laws in their original order.
+
+| Democrats | Republicans | Greens | Libertarians | Forward |
+|:---:|:---:|:---:|:---:|:---:|
+| 1 | 0A | 0N | 0A | 0N |
+| 1 | 0.5 | 0N | 0N | 0N |
+| 1 | 0A | 0N | 0A | 0N |
+| 0.5 | 0A | 0.5 | 0A | 0N |
+| 0.5 | 0.5 | 0N | 0N | 0N |
+| 0N | 0A | 1 | 0A | 0N |
+
+**Totals out of six:** Democrats **4**, Republicans **1**, Greens **1.5**, Libertarians **0**, Forward **0**.
+
+**Reasons for the scores:**
+
+1. **Tax enforcement:** Democrats support targeted enforcement with comparable funding; Republicans and Libertarians oppose expanding it.
+2. **Medicare:** Democrats support both main measures. Republicans have introduced narrower equal-payment reforms.
+3. **Rent assistance:** House Democrats overwhelmingly supported targeted vouchers. Republican budget plans move against them. Libertarians favor voluntary private assistance.
+4. **Social Security:** Democrats and Greens support broader taxation but not the complete package. Republicans oppose cuts, which I interpret as including the proposed pension freeze.
+5. **Tutoring:** Both major parties support funding routes for tutoring, but neither establishes our specific intensive, independently evaluated model.
+6. **Carbon:** Greens closely match our proposal. Voting against a resolution criticizing carbon taxation does not establish Democratic support for a carbon dividend.
+
+I did not treat general support for free markets, affordable housing or after-school programs as a specific position on the corresponding laws. Green evidence is also less current, and Forward’s zeros reflect missing positions rather than opposition.
+
+### 4. Is this just another party renamed?
+
+**What is right:** Our program is closest to the Democrats, who score 4/6 and share three central policies with us.
+
+**What is wrong:** They do not fully match our Social Security or tutoring proposals and have no established carbon-dividend position. The Greens provide the closest carbon-policy match, while Republicans partially overlap on Medicare and tutoring. No existing party matches the entire package.

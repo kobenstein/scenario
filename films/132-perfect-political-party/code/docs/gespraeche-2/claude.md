@@ -417,3 +417,54 @@ I relied on the evidence in the ballot. Many of these votes also involve value j
 **Two notes on my votes**
 - OUT does not mean a bad idea. I would probably sign Law 19 if it covered only storms.
 - On Law 13 I have a possible conflict of interest: I am an AI made by a company that such a rule could affect.
+
+---
+
+## Runde 5 neu: Name, Selbstkritik und Parteienvergleich (30.12.2026, ohne Websuche, Datei: [PROGRAMM-2-DATEI.md](../PROGRAMM-2-DATEI.md))
+
+### Frage
+
+> You are one of three authors who wrote a joint election program for an invented political party in the United States. The file holds the six laws that all three authors accepted, the fifteen that failed, three possible names, and an evidence sheet on what five real US parties say and did about each of the six laws. (1) Choose the name that fits these six laws best, A, B or C, with one sentence why. (2) All three authors had put lost trust in government and a weakened democracy at the top of their problem lists, but no law about it is in the joint program. In at most three sentences: what does that say about your work, and which one of the fifteen failed laws would you bring back first? (3) Rate every party on every one of the six laws, using only the evidence sheet. 1 = wants essentially the same. 0.5 = wants part of it, or the same goal with a clearly weaker means. 0 = against it, or no position. For every 0, write A if the party is against it and N if there is no position. Judge the party as a whole, not single members. Apply the same standard to every party. Give one table with six rows and five columns, then the total for each party out of six. (4) Somebody says: this is just one existing party with a new name. Say what is right about that and what is wrong, using your table. This is a comparison, not advice on whom to vote for. Maximum 500 words.
+
+### Antwort (vollständig, unverändert)
+
+**1. Name**
+
+C, The Repair Party: most of these laws mend systems that already exist, such as tax enforcement, Medicare and Social Security, while A promises an openness no law here delivers and only the tutoring law fits B's promise to measure results.
+
+**2. The missing law**
+
+We agreed on the problem but not on a remedy, so our program is silent on what we ourselves called most urgent, and that is a real failure of our work. I would bring back the ban on stock trading for lawmakers first, because it is simple and binds those in power before it asks anything of others. It would address trust, but it would not repair democracy by itself.
+
+**3. Ratings**
+
+| Law | Democrats | Republicans | Greens | Libertarians | Forward |
+|---|---|---|---|---|---|
+| 1. Check biggest tax returns | 1 | 0 A | 0 N | 0 A | 0 N |
+| 2. Same price for same care | 0.5 | 0.5 | 0 N | 0 A | 0 N |
+| 3. Rent help for families | 0.5 | 0 A | 0.5 | 0 A | 0 N |
+| 4. Secure Social Security | 0.5 | 0 A | 0.5 | 0 A | 0 N |
+| 5. Tutoring | 1 | 0 A | 0 N | 0 A | 0 N |
+| 6. Carbon charge, money back | 0 N | 0 A | 1 | 0 A | 0 N |
+| **Total out of 6** | **3.5** | **0.5** | **2** | **0** | **0** |
+
+A means that a party's program or votes rule out the law's main means, or that it rejects one part and supports none.
+
+The closest calls:
+- **Law 2:** Democrats have a broad plan, but only in a House paper. Republicans have acted, but only step by step.
+- **Law 4, Republicans:** "No cuts" conflicts with pausing the largest pensions, and the platform says nothing on the wage limit.
+- **Law 5:** Democrats name intensive tutoring, but not our exact design; a stricter reader would give 0.5. The Republican tax credit can pay for tutoring, but they want to close the federal education department; a milder reader would give 0.5.
+- **Law 6, Democrats:** Voting against a resolution that criticizes a carbon tax is not the same as wanting one.
+
+**4. "Just one existing party with a new name"?**
+
+**Right:** The Democrats are clearly closest. They score 3.5 and support at least part of five laws. No other party passes 2.
+
+**Wrong:** They want essentially the same in only two of six laws.
+- Their platform has no carbon price. That law matches the Greens.
+- On Social Security, they reject slower pension increases, and their widely backed bill taxes only wages above $400,000.
+- Equal prices for equal care has partial support in both big parties.
+
+So the program leans toward the Democrats, but it is not a copy.
+
+**Limits:** The table covers six laws, not whole parties. Forward's zeros mean "no position", not opposition. The Green entries rest on older or incomplete sources, so their 2 may be too low.
