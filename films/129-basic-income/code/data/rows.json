@@ -2642,7 +2642,7 @@
 "dur": 2.78,
 "text": "Then I remembered the sales tax.",
 "type": "E",
-"picture": "⇐ in der Tür bleibt dein Ärmel am Kassenbon hängen: SALES TAX 10 %",
+"picture": "⇐ Du gehst durch die Tür, dein Kassenbon rollt als Band mit: SALES TAX",
 "mark": "N*"
 },
 {
@@ -2651,7 +2651,7 @@
 "dur": 1.9,
 "text": "It doesn't ask how old you are.",
 "type": "E",
-"picture": "Der Bon läuft an einem Ausweis mit Geburtsjahr vorbei, ohne anzuhalten",
+"picture": "Das Band läuft an einem Ausweis vorbei, das Feld AGE bleibt leer",
 "mark": "B"
 },
 {
@@ -2687,7 +2687,7 @@
 "dur": 2.26,
 "text": "There isn't one.",
 "type": "E",
-"picture": "An der Stelle, wo die Rückzahlung stehen müsste, ist blankes Papier",
+"picture": "Auf der Rechnung steht THEY GET THAT BACK, darunter ein leeres gestricheltes Feld, dein Licht sucht es ab",
 "mark": "B*"
 },
 {
@@ -2696,7 +2696,7 @@
 "dur": 0.94,
 "text": "Great.",
 "type": "S",
-"picture": "Die Taschenlampe geht aus",
+"picture": "Die Lampe geht aus, danach steht am selben Ort der goldene Boden mit allen",
 "mark": "B"
 },
 {
@@ -2723,7 +2723,7 @@
 "dur": 1.93,
 "text": "I went back to all three with it.",
 "type": "E",
-"picture": "⇐ die Handtaschen werden die drei Kabinen, du schiebst dreimal dasselbe Blatt unter dem Vorhang durch",
+"picture": "⇐ Drei Zettel gehen durch die Schlitze unter den Vorhängen der drei KIs",
 "mark": "N"
 },
 {
@@ -2777,7 +2777,7 @@
 "dur": 3.37,
 "text": "Social Security already goes up when prices go up.",
 "type": "E",
-"picture": "⇐ die Diele wird eine Rolltreppe: PRICES steigt eine Stufe, SOCIAL SECURITY steigt hinterher",
+"picture": "⇐ Goldene Treppe: Der Einkaufswagen PRICES steigt voraus, die zwei mit SOCIAL SECURITY stehen unten",
 "mark": "N*"
 },
 {
@@ -2804,7 +2804,7 @@
 "dur": 4.14,
 "text": "On the day the sales tax begins, Social Security goes up with it.",
 "type": "E",
-"picture": "SALES TAX BEGINS und SOCIAL SECURITY + treten auf dieselbe Stufe, DAY 1",
+"picture": "Beide landen zugleich mit der Bonrolle SALES TAX auf einer Stufe: SAME DAY",
 "mark": "B*"
 },
 {
@@ -2822,7 +2822,7 @@
 "dur": 6.44,
 "text": "It can cost up to a hundred and ninety billion dollars a year, which is a lot to spend on a couple I made up.",
 "type": "E",
-"picture": "UP TO $190 BILLION A YEAR als sehr langer Güterzug hinter der kleinen Lokomotive; das Paar daneben mit gestricheltem Umriss: MADE UP",
+"picture": "Die Worte sind Ladung auf den Waggons (UP TO …), danach wird das Paar zur Strichlinie: MADE UP",
 "mark": "B*"
 },
 {
@@ -2885,7 +2885,7 @@
 "dur": 3.63,
 "text": "It had counted on far more money than people would ever pay in.",
 "type": "E",
-"picture": "⇐ die Zeile ist ein aufgeblasener Geldsack, ein Stift sticht hinein, er wird auf sein wahres Maß klein",
+"picture": "⇐ Eine Waage: Der Geldsack verliert Luft, sein Arm steigt",
 "mark": "N"
 },
 {
@@ -2894,7 +2894,7 @@
 "dur": 3.12,
 "text": "\"It did not balance,\" it admitted, and fixed it.",
 "type": "E",
-"picture": "Zitat “It did not balance” · CLAUDE, darunter die korrigierte Zeile",
+"picture": "Claude verschiebt das Gewicht, die Waage steht gerade",
 "mark": "B*"
 },
 {
@@ -2912,7 +2912,7 @@
 "dur": 6.38,
 "text": "And after all that, three very clever machines had still walked right past two retired people.",
 "type": "S",
-"picture": "⇐ drei Lichtkegel fahren an der Gartenbank vorbei, ohne anzuhalten",
+"picture": "⇐ Die drei KIs gehen mit Taschenlampen an der Bank vorbei",
 "mark": "N"
 },
 {
@@ -2957,7 +2957,7 @@
 "dur": 1.75,
 "text": "I will share my knowledge soon.",
 "type": "E",
-"picture": "Die Ebenen legen sich zu genau dieser Diele zusammen",
+"picture": "Skizze, Form und Licht schieben sich zu einem Brett zusammen",
 "mark": "B"
 },
 {
@@ -3515,7 +3515,7 @@
 "dur": 1.81,
 "text": "I had to read that again.",
 "type": "S",
-"picture": "Du beugst dich so nah heran, dass dein Gesicht im Schatten eines Röhrchens liegt",
+"picture": "Du beugst dich im Profil dicht an Geminis Brett mit den Losröllchen",
 "mark": "B"
 },
 {
@@ -3524,7 +3524,7 @@
 "dur": 1.71,
 "text": "They'd shown me how to pay for it.",
 "type": "E",
-"picture": "⇐ das Brett wird die Rechnung: PAID FOR, jede Zeile gedeckt",
+"picture": "⇐ Eine Riesenrechnung mit zwei gleich hohen Balken, Haken, Streifen PAID FOR",
 "mark": "N"
 },
 {
@@ -3533,7 +3533,7 @@
 "dur": 2.54,
 "text": "And not one of them believes we'll do it.",
 "type": "E",
-"picture": "Daneben drei Cyan-Lichter, die sich eins nach dem anderen abwenden",
+"picture": "Claude, Astra und Gemini wenden sich nacheinander ab, ihre Köpfe gehen aus",
 "mark": "B*"
 },
 {
@@ -3551,7 +3551,7 @@
 "dur": 2.17,
 "text": "My first guess was a campaign ad.",
 "type": "S",
-"picture": "⇐ dieses Licht ist ein Fernseher im dunklen Wohnzimmer: Wahlwerbung",
+"picture": "⇐ Das Bild wird ein Fernseher: leeres Pult, neutrale Fahnen in Grün und Creme, CAMPAIGN AD",
 "mark": "N"
 },
 {
@@ -3560,7 +3560,7 @@
 "dur": 4.66,
 "text": "Thirty seconds, scary music, and somebody's cousin on a brand-new sofa.",
 "type": "S",
-"picture": "Drei Beats: 0:30 läuft rückwärts, Nebelhorn-Landschaft, ein Cousin auf einem nagelneuen Sofa mit Folie, von unten beleuchtet",
+"picture": "30 SECONDS als ablaufender Balken, Moor mit Mond und Tonwelle, ein Cousin auf cremefarbenem Sofa in Folie, Schild NEW",
 "mark": "B*"
 },
 {
@@ -3569,7 +3569,7 @@
 "dur": 3.3,
 "text": "When does a whole country ever agree on anything?",
 "type": "E",
-"picture": "⇐ das Sofa zersägt sich in zwei Hälften, darauf ein Land, das sich mit dem Rücken zueinander setzt",
+"picture": "⇐ Das Sofa als Land mit Häusern auf der Lehne, zehn Leute Rücken an Rücken, eine Säge teilt es",
 "mark": "N"
 },
 {
@@ -3587,7 +3587,7 @@
 "dur": 4.55,
 "text": "The Senate approved two trillion dollars in aid, ninety-six to zero.",
 "type": "E",
-"picture": "Hundert Senatspulte im Halbrund, alle Lampen gehen auf einer Seite an: 96 TO 0 · $2 TRILLION",
+"picture": "Hundert Pulte im Halbrund, 96 Lampen gehen als Welle an, vier Pulte bleiben dunkel: $2 TRILLION IN AID, 96 TO 0",
 "mark": "B*"
 },
 {
@@ -3596,7 +3596,7 @@
 "dur": 3.39,
 "text": "I don't think those people could agree on lunch ninety-six to zero.",
 "type": "S",
-"picture": "⇐ dieselben Leute vor einer Speisekarte, 96 Zeigefinger auf 96 Gerichten",
+"picture": "⇐ Sechs Leute an der Kantinentheke, jeder mit anderem Gericht in der Blase; bei „ninety-six“ werden alle Blasen zum gleichen Haken",
 "mark": "N"
 },
 {
@@ -3614,7 +3614,7 @@
 "dur": 2.18,
 "text": "Then why only two percent?",
 "type": "E",
-"picture": "⇐ ein Teller dreht sich und hat zwei goldene Flecken auf dem Rand: ONLY 2 %?",
+"picture": "⇐ Ein Teller von oben, ein 2-%-Splitter Torte im gestrichelten Kreis, Gabel, ONLY 2%?",
 "mark": "N"
 },
 {
@@ -3650,7 +3650,7 @@
 "dur": 1.61,
 "text": "Gemini puts it shorter.",
 "type": "E",
-"picture": "⇐ der zweite Durchschlag, viel kürzer",
+"picture": "⇐ Eine Riesenschere kürzt ein langes Blatt, Gemini daneben, Claude schaut zu",
 "mark": "N"
 },
 {
@@ -3677,7 +3677,7 @@
 "dur": 2.18,
 "text": "They both say before.",
 "type": "E",
-"picture": "Sie legen sich übereinander, passgenau",
+"picture": "Claude schiebt den Umriss desselben Worts passgenau über BEFORE, Gemini steht daneben",
 "mark": "B"
 },
 {
@@ -3695,7 +3695,7 @@
 "dur": 3.91,
 "text": "They'd be voting for a new tax, against something they've only heard about.",
 "type": "E",
-"picture": "Am Kiosk der Promenade verkauft jemand Deiche, keiner bleibt stehen; Schild NEW TAX",
+"picture": "Astra steht im Kiosk NEW TAX mit Sandsäcken, keiner bleibt stehen",
 "mark": "B*"
 },
 {
@@ -3722,7 +3722,7 @@
 "dur": 2.07,
 "text": "So that's what they know about us.",
 "type": "E",
-"picture": "In der letzten Scheibe stehen die drei Lichter und haben zugehört",
+"picture": "In der letzten Scheibe der Duschtüren stehen Claude, Astra und Gemini",
 "mark": "B"
 },
 {
@@ -3740,7 +3740,7 @@
 "dur": 4.33,
 "text": "But once it does, nobody has a year to sit down and work something out.",
 "type": "S",
-"picture": "⇐ der Sprung ist ein Blitz über der Promenade, alle rennen in den leeren Saal",
+"picture": "⇐ Promenade im Sturm, BEFORE im Wasser, alle laufen an einem leeren Konferenztisch vorbei, vom Block A YEAR fliegen Blätter",
 "mark": "N"
 },
 {
@@ -3812,7 +3812,7 @@
 "dur": 2.82,
 "text": "It comes from machines, so please, pick it apart.",
 "type": "E",
-"picture": "Du legst einen blauen Stift dazu und schiebst es dem Zuschauer hin",
+"picture": "Die drei KIs schieben die Rechnung über den Tischrand herüber, ein blauer Stift fällt daneben",
 "mark": "B"
 },
 {
@@ -3848,7 +3848,7 @@
 "dur": 2.17,
 "text": "Claude even wrote them the short version.",
 "type": "E",
-"picture": "⇐ auf der Diele steht mit Bleistift die kurze Fassung",
+"picture": "⇐ Claude sitzt auf der Diele, ein Bleistift schreibt Zeilen darauf",
 "mark": "N"
 },
 {
