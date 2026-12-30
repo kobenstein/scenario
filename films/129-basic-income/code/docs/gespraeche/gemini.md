@@ -860,3 +860,89 @@ Shares below cover all money raised from people and businesses (**$5.09T** in Fo
 ### (6) At the kitchen table
 
 You already receive $2,300 a month if you live alone—and more if you have children—sent straight to your account without proving need. The day your paycheck stops, the deductions paying it back stop too, so you keep every dollar right away. If you lost insurance with your job, free public health coverage steps in to protect your family. Companies that replace workers with machines automatically pay a higher tax on what they sell in America, so the money keeps coming even if millions lose work. When you find a new job, you keep most of every dollar you earn, because you only pay back a third until your basic income is covered.
+
+## B6: Die Renten reparieren (30.12.2026)
+
+> You are one of three experts who designed a basic income for America: by 2030 everyone can live a decent, dignified life on it, and it has to last, even if AI replaces a large part of all jobs. The file holds the joint draft with the household payments (Draft A), your own final plan, whose numbers add up in all four cases, and a page with official figures on Social Security.
+> 
+> Someone checked what the plan does to retired people and found a problem. A single Social Security check counts toward the payment. So a couple whose two checks together are near or above $3,400 a month gets little or nothing extra, but still pays the new 10% sales tax. They end up with less buying power than today. A rough estimate: about $65 a month less for an average couple, about $280 for a couple with two average retired-worker checks of $2,093. The plan never says whether old checks rise when the sales tax pushes prices up.
+> 
+> (1) Check this. Is it right? Work it out for four households: a single retiree on $1,400, a single retiree on $2,093, a couple on $3,238, a couple on $4,186. Show the month before and after: check, top-up, sales tax actually paid, what is left. State which spending the tax hits. Who else could end up worse off than today, apart from people with high incomes? Name them.
+> (2) Can this be repaired? Find the solution yourself. The rest of the plan may change if you say what and why. If it cannot be repaired without a new hole, say so.
+> (3) What does the repair cost per year, and who pays for it? Show how you get the number, in trillions.
+> (4) Your plan again, complete, in one table with the same four cases (labor income as forecast, 10%, 25% and 50% lower): money out, the repair as its own line, money in by source with rates, what is left. It counts as balanced only if money in is at least money out in all four cases.
+> (5) The hard cases again at 50% lower labor income: a) a third of the shifted income escapes on top, b) the economy produces 10% less, c) both. What does one adult alone get, and what happens to the retired couple on $4,186?
+> (6) After the repair: does any group of ordinary people still lose? Say it plainly.
+> (7) The repair in two short sentences for a retired couple at a kitchen table.
+> 
+> Do not adjust an assumption to make the total fit. If it does not add up, say so and show the gap. All yearly amounts in trillions of 2026 dollars. Maximum 800 words plus tables. Plain English for a viewer without economics training. Mark your own estimates.
+
+##### (1) Checking the problem
+
+**Yes, the critic is right**—before inflation adjustments catch up. The 10% national sales tax (VAT) hits food, utilities, clothes, household goods, transport, phone/internet, dining/hobbies, out-of-pocket health care, and new homes. It exempts existing rents, mortgages, property taxes, insurance, and savings. For a typical retiree household, taxed items are about **73% of monthly spending** (est.). A 10% tax added to those prices takes 1/11 of taxed spending, or **6.64% of total monthly cash** (est.).
+
+| Household (monthly, est.) | Before: Check | After: Check | After: Top-up | After: Sales tax paid | After: Real buying power left | Net change |
+|---|---:|---:|---:|---:|---:|---:|
+| Single retiree ($1,400) | $1,400 | $1,400 | +$900 | −$153 | $2,147 | **+$747** |
+| Single retiree ($2,093) | $2,093 | $2,093 | +$207 | −$153 | $2,147 | **+$54** |
+| Couple ($3,238) | $3,238 | $3,238 | +$162 | −$226 | $3,174 | **−$64** |
+| Couple ($4,186) | $4,186 | $4,186 | $0 | −$278 | $3,908 | **−$278** |
+
+Under current law, Social Security's January cost-of-living adjustment (CPI-W) would eventually raise checks for the sales tax, **but up to a year late**—and our original budget never paid for that jump.
+
+Other non-wealthy people who could end up worse off: single retirees, disabled workers and survivors above ~$2,147/month (couples above ~$3,174); retirees with fixed private pensions, 401(k)/IRA withdrawals or annuities; veterans on VA disability and federal/military retirees during the lag; unemployed workers with checks near or above the floor; ordinary savers; middle-income workers just above break-even ($73,000 single / $107,000 couple); roughly 12 million people without legal status if excluded.
+
+##### (2) Can this be repaired?
+
+**Yes—for Social Security, without creating a budget hole, by changing two tax rates to pay for it.**
+
+**The repair:** a Day-1 VAT Adjustment locked into the law. When the 10% sales tax begins, all Social Security checks rise **+7.3%** immediately (+0.73% per point if the tax later rises). That jump is excluded from the next January's adjustment, so it is paid once on Day 1—never a year late and never twice. After the repair, the $3,238 couple gets $3,474 (keeps $3,238 real), and the $4,186 couple gets $4,492 (keeps $4,186 real).
+
+**What changes:** The $0.09T/year net cost would push three of four cases into deficit (−$0.01T to −$0.04T). Exempting food and health care would blow a $0.31T hole; stopping the Social Security offset would cost $1.40T. Instead: **high-income tax from 12% to 13%** (emergency cap stays 16%) and **inheritances/untaxed gains at death from 30% to 40%**.
+
+##### (3) Cost and who pays (2026 dollars)
+
+1. 2030 Social Security baseline: $1.633T + child beneficiaries ~$0.03T + ~10% real growth = **$1.80T/year** (est.).
+2. Gross boost: +7.3% × $1.80T = **$0.131T/year** (est.).
+3. Top-up offset: −$0.041T/year (est.).
+4. Net repair cost: **$0.09T/year** (est.).
+
+Who pays: high earners +$0.05–0.06T, large estates +$0.04–0.05T.
+
+##### (4) Complete updated plan
+
+| Yearly budget ($T, 2026$) | Forecast | Labor −10% | Labor −25% | Labor −50% |
+|---|---:|---:|---:|---:|
+| Gross basic income paid out (Draft A) | −6.16 | −6.16 | −6.16 | −6.16 |
+| Baseline health, homes, admin, cushion | −0.64 | −0.64 | −0.64 | −0.64 |
+| Lost existing federal wage taxes (26%) (est.) | 0.00 | −0.39 | −0.98 | −1.95 |
+| Lost state & local wage taxes, refilled (4%) (est.) | 0.00 | −0.06 | −0.15 | −0.30 |
+| Extra health cover for lost job plans (est.) | 0.00 | −0.09 | −0.22 | −0.44 |
+| **Repair: Day-1 Social Security boost (+7.3%, net) (est.)** | −0.09 | −0.09 | −0.09 | −0.09 |
+| **Total money out** | −6.89 | −7.43 | −8.24 | −9.58 |
+| Social Security already counted | +1.40 | +1.40 | +1.40 | +1.40 |
+| Earners repay 1-in-3 up to 3× payment (est.) | +2.87 | +2.61 | +2.22 | +1.58 |
+| Replaced federal programs (Draft A) | +0.36 | +0.36 | +0.36 | +0.36 |
+| National sales tax, 10% (est.) | +0.80 | +0.78 | +0.74 | +0.68 |
+| High-income tax, **13%** above 3× payment (est.) | +0.72 | +0.70 | +0.67 | +0.62 |
+| Inheritances & untaxed gains at death, **40%** (est.) | +0.16 | +0.17 | +0.19 | +0.21 |
+| Existing federal taxes gained on shifted income (18%) (est.) | 0.00 | +0.32 | +0.81 | +1.62 |
+| US Machine Tax (12% / 18% / 23% / 28%) (est.) | +0.63 | +1.17 | +1.93 | +3.23 |
+| **Total money in** | +6.94 | +7.51 | +8.32 | +9.70 |
+| **Balance** | +0.05 | +0.08 | +0.08 | +0.12 |
+
+##### (5) Hard cases at 50% lower labor income
+
+| Hard case ($T, est.) | Gap before steps | Steps triggered | Money in | Money out | Balance | One adult alone / mo | Retired couple ($4,186) / mo |
+|---|---:|---|---:|---:|---:|---|---|
+| **a)** 1/3 of shifted income escapes | −1.20 | MT 40%; VAT 12%; High-inc 15% | 9.69 | 9.60 | +0.09 | $2,300 (~$2,260 real) | $4,553 ($4,186 real) |
+| **b)** Economy 10% smaller | −1.31 | MT 40%; VAT 13%; High-inc 16% | 9.68 | 9.61 | +0.07 | $2,300 (~$2,240 real) | $4,583 ($4,186 real) |
+| **c)** Both together | −2.14 | MT 40%; VAT 14%; High-inc 16%; payments −27% | 8.02 | 7.99 | +0.03 | **$1,680** (~$1,630 real) | $4,614 ($4,186 real) |
+
+##### (6) Who still loses after the repair?
+
+Several ordinary groups: retirees with private pensions, 401(k)s, IRAs or annuities (that income loses ~6.6%); ordinary savers; unemployed workers near or above the floor; veterans on VA disability and federal/military retirees during the lag unless Congress adds the same fix (~$0.02T/year, est.); middle-income households just above break-even ($73k+ single / $107k+ couple); people without legal status (~12M) if left out.
+
+##### (7) At the kitchen table
+
+The day the new sales tax starts, your Social Security checks automatically rise by 7.3% so everyday prices never outrun your budget. Higher taxes on top earners and multimillion-dollar estates pay for it, and if the sales tax ever goes up in a crisis, your checks go up right alongside it.

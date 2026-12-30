@@ -2,7 +2,7 @@
 
 Eigene Rechnung, 30.12.2026, gegen den Schlussplan. Keine Aussage der KIs. Bewusst streng: Alte Hilfen mit dem Höchstbetrag (auch wo es ihn in echt nicht mehr gibt), Verkaufssteuer 10 % auf das ganze Einkommen samt Miete.
 
-**Antwort: Fast alle Armen gewinnen deutlich. Verlieren können Rentner und einzelne Sonderfälle.**
+**Antwort: Fast alle Armen gewinnen deutlich. Verlieren können einzelne Sonderfälle; die Lücke bei den Rentnern ist seit Runde B6 geschlossen.**
 
 | Haushalt | Bisher höchstens (pro Jahr) | Neu | Bleibt mehr |
 |---|---|---|---|
@@ -13,7 +13,8 @@ Eigene Rechnung, 30.12.2026, gegen den Schlussplan. Keine Aussage der KIs. Bewus
 | Paar, beide SSI | 25.300 $ | 40.800 $ | rund +11.400 $ |
 
 **Wo es eng wird**
-- **Rentner über dem Betrag.** Der Plan rechnet die Rente an. Durchschnitt laut SSA (über Gemini, noch im Original prüfen): 2.093 $ im Monat. Allein: gut 200 $ mehr, davon frisst die Verkaufssteuer das meiste. **Paar mit zwei Durchschnittsrenten: 4.186 $, der Betrag ist 3.400 $. Es bekommt nichts dazu und zahlt die Steuer, grob 280 $ im Monat, wenn ein Drittel des Geldes in die Miete geht.** Ob die Renten mit den Preisen nachziehen, sagt der Plan nicht.
+- **Rentner über dem Betrag (nur vor der Reparatur B6).** Der Plan rechnet die Rente an. Offizielle Werte ([SSA 2027](https://www.ssa.gov/news/en/cola/factsheets/2027.html)): Durchschnittspaar 3.238 $ im Monat, einzelner Arbeiter-Rentner 2.093 $. Das Durchschnittspaar verlor nur rund 54 bis 64 $ im Monat. Ein Paar, bei dem beide die Durchschnittsrente eines Arbeiters bekommen (4.186 $), verlor rund 270 bis 290 $. **Repariert am 30.12. von allen drei KIs, jede für sich:** Social Security steigt am selben Tag wie die Verkaufssteuer. Danach steht dieses Paar mindestens so gut da wie heute. Kosten 0,09 bis 0,19 Billionen $ im Jahr, alle Tabellen gehen auf (nachgerechnet). Die Reparatur gilt nur für Social Security, nicht für Pensionen von Veteranen, Beamten oder aus privaten Kassen.
+- **Weiter im Minus:** mittlere und höhere Einkommen (allein ab rund 73.000 $), Rentner, die vor allem von Erspartem oder privater Rente leben, bei Astra Hausbesitzer mit wertvollem Land.
 - **Vier oder mehr SSI-Bezieher in einem Haushalt:** Den Wohnanteil gibt es nur einmal, darum kippt es ins Minus (rund −3.600 $ im Jahr zusammen). Drei liegen etwa bei null.
 - **Nicht geregelt:** Mietgutscheine bleiben, aber zählt die Zahlung als Einkommen, steigt der eigene Mietanteil. Dasselbe gilt für Kinderbetreuung und Zuschläge einzelner Bundesstaaten.
 

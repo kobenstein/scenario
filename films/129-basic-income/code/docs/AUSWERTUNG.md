@@ -187,3 +187,17 @@ Die Familienwerte sind nicht direkt vergleichbar: Bei Gemini kommen noch höhere
 **Noch offen:** Lohnsteuerabzug 1943 drei Wochen nach Unterschrift, Senat 96 zu 0, drei Punkte Inflation durch Pandemiehilfe, 100 Milliarden Betrug, OECD-Zahl hinter den 2.500 $, Bevölkerungszahl. Vor dem Skript jede verwendete Zahl im Original prüfen.
 
 **Nur Schätzung der KIs, im Film so nennen:** alle Wahrscheinlichkeiten, Lücken, Preis- und Mietfolgen und Haushaltsbeispiele.
+
+## Nachtrag B6: Renten repariert (30.12.2026)
+Alle drei bestätigen das Loch und finden dieselbe Lösung: Social Security steigt am Tag, an dem die Verkaufssteuer beginnt. Summen aller drei Tabellen nachgerechnet, sie stimmen.
+
+| | Claude | Astra | Gemini |
+|---|---|---|---|
+| Rente steigt um | 10 % | 10 % als eigener Schutz, nicht angerechnet | 7,3 % |
+| Kosten im Jahr, Billionen $ | 0,12 netto | 0,186 | 0,09 netto |
+| Bezahlt durch | Reserve, Maschinen-Abgabe im Fall −10 % bei 22 statt 20 % | Reserve | Zuschlag auf hohe Einkommen 13 statt 12 %, Erbschaften 40 statt 30 % |
+| Übrig: Prognose / −10 / −25 / −50 % | 0,09 / 0,07 / 0,05 / 0,14 | 0,574 / 0,474 / 0,324 / 0,074 | 0,05 / 0,08 / 0,08 / 0,12 |
+| Paar mit 4.186 $, Monat gegen heute | +126 $ | +91 $ | ±0 |
+| Ein Erwachsener, wenn ein Drittel entkommt | ~2.190 $ | 1.703 $ | 2.300 $ |
+| wenn das Land ein Zehntel weniger produziert | ~1.750 $ | 1.513 $ | 2.300 $ |
+| beides zusammen | ~1.300 $ | 382 $ | 1.680 $ |
