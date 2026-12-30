@@ -11,4 +11,4 @@
 Frühere Schritte (KI-Runden mit Claude, Faktenrecherche, Texter bis v6, Kritik 1 und 2) sind nicht einzeln erfasst.
 
 ## fal-Kosten
-1,84 Dollar, nur für die Befragung von Astra und Gemini ([kosten.json](code/docs/kosten.json)). Claude lief über das Abo. Die Grenze von 20 Euro galt nur für diese Befragung (Lino, 30.12.), nicht für Stimme, Bild und Musik.
+1,84 Dollar, nur für die Befragung von Astra und Gemini ([kosten.json](code/docs/kosten.json)). Claude lief über das Abo. Die Befragung ist abgeschlossen.
