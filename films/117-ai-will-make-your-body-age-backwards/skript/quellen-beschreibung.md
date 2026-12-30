@@ -1,54 +1,68 @@
+Reverse aging used to be a dream. Now artificial intelligence is learning to read your biological age from a tube of blood, and to design a pill that seems to move it. So if a body can age backwards, what would come back first in yours?
+
+✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff
+
+✨ 🎬 Want to learn how these films are made? I'll share everything I know soon: https://aistronauts.at/film-course
+
+In this film: how AI aging clocks measure biological age, why your cells may still remember being young, and which part of you reverse aging could reach first. And the one thing on that list you can start this week, without any laboratory.
+
+THE TWO VIDEOS BY SIMON, LIFE UNLIMITED
+• How to Recharge Your Cells: https://www.youtube.com/watch?v=GJq2w59okX4
+• If You Can Pass These 5 Tests, You're Aging Well: https://www.youtube.com/watch?v=8AoLUPmj3mw
+
+Every animation in this film was built from scratch for it, in code. Clips marked ORIGINAL FOOTAGE are real recordings, credited below. The narration uses a synthetic voice. Spotted an error? Mention it in the comments.
+
+CHAPTERS
+0:00 Reverse aging: what would come back first?
+1:10 What is your biological age?
+1:32 How AI reads the age of 11 organs
+3:06 Why we age: the book in your cells
+5:12 Yamanaka factors, the four switches
+6:37 An AI-designed pill and six aging clocks
+8:44 Which part of you gets younger first?
+10:32 When will reverse aging be available?
+11:47 Can you trust a biological age test?
+13:09 The verdict
+13:38 What already works: blood pressure
+14:05 Supplements vs. food and exercise
+14:29 Getting stronger at 90
+15:27 Start this week
+
 SOURCES
 
-Biological age 28 to 61 at age 38: Dunedin Study, Belsky et al., PNAS (2015)
-https://pmc.ncbi.nlm.nih.gov/articles/PMC4522793/
+Aging clocks
+• Biological age at 38, Dunedin, PNAS 2015: https://pmc.ncbi.nlm.nih.gov/articles/PMC4522793/
+• Age of 11 organs, Nature 2023: https://pmc.ncbi.nlm.nih.gov/articles/PMC10700136/
+• Young brain and immune system, Nature Medicine 2025: https://doi.org/10.1038/s41591-025-03798-1
+• Organ age and lifestyle, Aging Cell 2025: https://pmc.ncbi.nlm.nih.gov/articles/PMC12686593/
 
-Blood proteins reveal the age of 11 organs; nearly 1 in 5 people has one organ aging fast: Oh et al., Nature (2023)
-https://doi.org/10.1038/s41586-023-06802-1
+Cells that remember
+• Skin cells about 30 years younger, eLife 2022: https://doi.org/10.7554/eLife.71624
+• Mouse experiment, Cell 2023: https://pmc.ncbi.nlm.nih.gov/articles/PMC10166133
+• Yamanaka's story: https://www.nobelprize.org/prizes/medicine/2012/yamanaka/biographical/
+• 200 candidates, PNAS 2026: https://pmc.ncbi.nlm.nih.gov/articles/PMC12799168/
 
-Young brain and immune system linked to lower risk of death: Oh et al., Nature Medicine (2025)
-https://doi.org/10.1038/s41591-025-03798-1
+The pill
+• Rentosertib, Nature Biotechnology 2024: https://doi.org/10.1038/s41587-024-02143-0
+• Six aging clocks, Nature Biotechnology 2026: https://www.nature.com/articles/s41587-026-03286-y
 
-AI estimates age from a photo of the back of the eye: Zhu et al., British Journal of Ophthalmology (2022)
-https://bjo.bmj.com/content/107/4/547
+What comes first
+• Eye trial, Life Biosciences 2026: https://www.lifebiosciences.com/life-biosciences-announces-first-in-human-data-from-ongoing-phase-1-trial-evaluating-er-100-in-optic-neuropathies/
+• Thymus, nine men, Aging Cell 2019: https://pmc.ncbi.nlm.nih.gov/articles/PMC6826138/
+• Seven teams, ARPA-H 2026: https://arpa-h.gov/news-and-events/research-teams-add-more-healthy-years-americans-lives-they-age
 
-Human skin cells read about 30 years younger after 13 days of partial reprogramming (in a dish): Gill et al., eLife (2022)
-https://doi.org/10.7554/eLife.71624
+What already works
+• Blood pressure and dementia, ESC 2026: https://www.escardio.org/news/press/press-releases/long-term-intensive-blood-pressure-control-reduces-dementia-risk/
+• 51 studies, 16 clocks, Nature Medicine 2026: https://pmc.ncbi.nlm.nih.gov/articles/PMC13577923/
+• Weights at 90, JAMA 1990: https://scholars.duke.edu/publication/1159008
+• One year of lifting, LISA 2024: https://pmc.ncbi.nlm.nih.gov/articles/PMC11191791
 
-Scrambling and restoring epigenetic marks makes mice age faster, then younger: Yang et al., Cell (2023)
-https://doi.org/10.1016/j.cell.2022.12.027
-Harvard Medical School summary:
-https://hms.harvard.edu/news/loss-epigenetic-information-can-drive-aging-restoration-can-reverse
+ORIGINAL FOOTAGE
+• Alex Zhavoronkov, The BioCentury Show: https://youtu.be/CIcRu_wUOE0
+• Harvard Medical School: https://youtu.be/PYjPqq8P70s
+• Shinya Yamanaka, Nobel Prize: https://youtu.be/wo1otwG2nu0
+• Matt Kaeberlein, Optispan: https://youtu.be/8mlRkXZFvi8
 
-Yamanaka's four factors (iPS cells): Takahashi & Yamanaka, Cell (2006)
-https://doi.org/10.1016/j.cell.2006.07.024
-Shinya Yamanaka, Nobel biography:
-https://www.nobelprize.org/prizes/medicine/2012/yamanaka/biographical/
-Yamanaka on his back-up plan for Kazutoshi Takahashi (clip):
-https://www.youtube.com/watch?v=wo1otwG2nu0
-Yamanaka interview, Museum of Science (2024):
-https://www.youtube.com/watch?v=JgHwxKCkxJ8
+The order and the time ranges are our own estimate. This film is not medical advice.
 
-OpenAI and Retro Biosciences redesign two Yamanaka factors with GPT-4b micro (lab cells, company report, 2025):
-https://openai.com/index/accelerating-life-sciences-research-with-retro-biosciences
-
-Rentosertib: AI-found target and AI-designed molecule in about 18 months: Ren et al., Nature Biotechnology (2024)
-https://doi.org/10.1038/s41587-024-02143-0
-Rentosertib phase 2a trial in lung fibrosis: Xu et al., Nature Medicine (2025)
-https://doi.org/10.1038/s41591-025-03743-2
-Aging clocks in the rentosertib trial: Zhavoronkov et al., Nature Biotechnology (2026)
-https://www.nature.com/articles/s41587-026-03286-y
-
-First human trial of an eye rejuvenation gene therapy (ER-100), first data: Life Biosciences (2026)
-https://www.lifebiosciences.com/life-biosciences-announces-first-in-human-data-from-ongoing-phase-1-trial-evaluating-er-100-in-optic-neuropathies/
-Trial registry entry NCT07290244:
-https://clinicaltrials.gov/study/NCT07290244
-
-Thymus regrowth in nine men (TRIIM): Fahy et al., Aging Cell (2019)
-https://pmc.ncbi.nlm.nih.gov/articles/PMC6826138/
-
-Alex Zhavoronkov on the BioCentury Show (clips, 2026):
-https://www.youtube.com/watch?v=CIcRu_wUOE0
-
-Matt Kaeberlein on consumer biological age tests (clips, 2025):
-https://www.youtube.com/watch?v=8mlRkXZFvi8
+Disclosure: Researched and written with the help of Claude, an AI model made by Anthropic. Facts as of Dec 29, 2026.
