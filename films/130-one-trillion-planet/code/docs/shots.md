@@ -280,7 +280,7 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 5.01 | 12:32.2 | 5.6 | W | In Weirton, West Virginia, there's a man who knows that question better than any machine. | WEIRTON: ein enges Tal am Ohio, Stahlwerk und Häuser am Hang bei Dämmerung; das Ortsschild WEIRTON, WEST VIRGINIA ⇐ harter Schnitt, gleiche Tallinie | N* |
 | 5.02 | 12:37.9 | 3.2 | E | His family made steel there for three generations. | DREI SCHATTEN AM OFEN: drei Generationen stehen nacheinander vor derselben Glut, dreimal derselbe Schatten an der Hallenwand | N* |
 | 5.03 | 12:41.0 | 2.2 | E | His name is Dot Gilliam. | Der dritte dreht sich um, oranger Mantel, Namensschild DOT GILLIAM (ohne Gesicht) | B |
-| 5.04 | 12:43.2 | 3.3 | S | In a town like that, the mill isn't only where you work. | Das Werk ist überall in der Stadt: sein Schein liegt auf der Torte in der Bäckerei, auf dem Spielfeld, auf dem Kinderbett | N |
+| 5.04 | 12:43.2 | 3.3 | S | In a town like that, the mill isn't only where you work. | Das Werk ist überall in der Stadt: sein Schein liegt auf dem Trikot im Schaufenster, auf dem Spielfeld, auf dem Kinderbett | N |
 | 5.05 | 12:46.5 | 2.4 | M | It's how you explain who you are. | Ein Händedruck, statt des Namens steht auf dem Ärmel die Halle, in der man arbeitet | N |
 | 5.06 | 12:48.9 | 2.0 | W | Then the steel days ended. | Die Glut im Ofen geht aus, ein Fenster des Tals nach dem anderen wird blau | N |
 | 5.07 | 12:50.9 | 5.7 | E | And a couple of years ago, on that same land, a new factory went up, one that makes batteries. | Auf derselben Grundplatte: alte Pfeiler werden zu einem Raster, daraus steht eine helle, flache Halle auf; BATTERIES | N* |
