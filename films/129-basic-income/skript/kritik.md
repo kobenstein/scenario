@@ -26,3 +26,6 @@ Lino: Elon erst als Zweites, die Tech-Chefs lassen das Wie weg; v8 verriet am An
 - Kritiker (vor den Korrekturen): Bindung 7, Spannung 6, Staunen 6, Neuheit 7. Die meisten Vorschläge sind eingebaut, danach nicht neu benotet. Bewusst nicht: Abo in der Mitte streichen (Pflicht), Firma mit Leuten, die da sein wollen, streichen (Wunsch von Lino).
 - Faktenprüfer: alle fünf Fehler und die unsicheren Stellen angepasst. „leave out the how“ stimmt bei Amodei nicht ganz (er nennt Steuern), darum „There's no amount, and no math“.
 - Regel-Check: 0 HART. Abweichungen: 31 Minuten nach Rechner, erster Abo-Aufruf bei 69 %.
+
+## v10, 30.12.
+Lino zu v9: bis 1:51 der schnellen Fassung super; danach zu lange im Hin und Her, es soll gleich ein Plan kommen, der funktioniert, die gegenseitige Kritik erst später. Umgesetzt: Prüfung, Claudes Fehler und Abstimmung stehen jetzt beim Loch der Rentner, der Vorbehalt bei „On paper“. Beim Plakat in Genf echte Aufnahmen vom Ausrollen und aus der Luft zeigen. Danach Freigabe für die komplette Produktion.
