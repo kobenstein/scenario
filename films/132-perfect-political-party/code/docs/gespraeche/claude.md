@@ -7,6 +7,7 @@
 - **Web:** Websuche in Runde 1 und 2, danach keine
 - **Fremde Programme:** in Runde 3 und 4 hieß GPT-6.3 Astra „Plan X“/„Program X“ und Gemini 4 Neon „Plan Y“/„Program Y“. Das Modell bekam keine Namen genannt.
 - **Ablauf:** jede Runde ein neues Gespräch. Was vorher geschrieben wurde, bekam das Modell als PDF, ohne Linkadressen. In Runde 4 standen darin nur die drei gemeinsamen Programme samt Name und Plakatsatz.
+- **Runde 5:** zwei getrennte Gespräche. 5a mit [PROGRAMM.md](../PROGRAMM.md), 5b dazu mit [BELEGE.md](../BELEGE.md).
 - **Achtung:** Die Aussagen sind Antworten der KI, keine geprüften Tatsachen. Was geprüft ist, steht in `AUSWERTUNG.md`, sobald es die Datei gibt.
 
 ## Runde 1: Die Diagnose (frisches Gespräch, mit Websuche)
@@ -325,3 +326,70 @@ Point 11, the 5% tax. Everyone would see it at the register, while the benefits 
 ## 5. To somebody who has given up
 
 We tell you the price before you vote, and we tell you where the evidence ends and our opinion begins. If a law of ours doesn't work, we'll say so first.
+
+## Runde 5a: Der Tipp vor den Belegen
+
+**Frage**
+
+> The file holds the program of a new party, written by three artificial intelligences without looking at any existing party. (1) Before anyone compares, commit to a guess: how much of this program, in percent, does each of these parties already want today: Democrats, Republicans, Libertarians, Greens, Forward Party? One number each. (2) Which point do you think both big parties already agree on the most, and which one would neither touch? (3) Why does a party like this have such a hard time winning in the United States? Name the two strongest reasons. (4) What is the most useful thing one ordinary voter can do with this list without a new party? This is a comparison, not advice on whom to vote for. Maximum 250 words.
+
+**Antwort**
+
+**1. My guess, before anyone compares**
+
+| Party | Already wants |
+|---|---|
+| Democrats | 55% |
+| Republicans | 20% |
+| Libertarians | 10% |
+| Greens | 45% |
+| Forward Party | 25% |
+
+Gut numbers, with partial matches counted as half. Forward's is shakiest: it takes few detailed national positions.
+
+**2. Most shared, least touchable**
+
+Most shared: **reading first** (point 9). Red and blue states alike have passed laws for teaching letter sounds. The fight would be over Washington requiring it, not over the idea.
+
+Untouchable: **the 5% national sales tax** (point 11). Democrats say sales taxes hit poorer people harder. Republicans dislike a new tax on top of the old ones. Some would accept one, but only to replace income tax.
+
+**3. Why such a party struggles**
+
+- **Winner takes all.** In most races, only first place counts. Win 15% everywhere and you can end up with zero seats. So voters avoid "wasting" their vote.
+- **The entry barrier.** Each state has its own ballot rules, often demanding thousands of signatures. A new party burns money and volunteers where the big two simply start.
+
+**4. What one voter can do**
+
+Pick one point, not twelve. Ask every candidate on your ballot, especially in the primary and for the state legislature: "Would you vote for this, yes or no?" Share the answers and check the votes later. Housing, reading and voting maps are largely decided in the states, where one voter is heard more easily.
+
+## Runde 5b: Die Einstufung mit den Belegen
+
+**Frage**
+
+> The file holds the program of a new party with twelve points, and an evidence sheet on what five US parties say and did on each point. Rate every party on every point, using only the evidence sheet. 1 = wants essentially the same. 0.5 = wants part of it, or the same goal with a clearly weaker means. 0 = against it, or no position. For every 0, write A if the party is against it and N if there is no position. Judge the party as a whole, not single members. Apply the same standard to every party. Give one table with twelve rows and five columns, then the total for each party out of twelve. Then, in at most 120 words: which rating was hardest, where the evidence sheet itself may be unfair to a party, and what surprised you most.
+
+**Antwort**
+
+| Point | Democrats | Republicans | Libertarians | Greens | Forward |
+|---|---|---|---|---|---|
+| 1. No more shutdowns | 0 N | 0 N | 0 N | 0 N | 0 N |
+| 2. Fair voting maps | 1 | 0 A | 0.5 | 1 | 1 |
+| 3. Ceiling on hospital prices | 1 | 0.5 | 0 A | 1 | 0 N |
+| 4. Automatic insurance for the poorest | 1 | 0 A | 0 A | 1 | 0 N |
+| 5. Free blood pressure care | 0.5 | 0.5 | 0 A | 0.5 | 0 N |
+| 6. Addiction treatment on the spot | 0.5 | 0.5 | 0 A | 0.5 | 0 N |
+| 7. Depression care at the family doctor | 0.5 | 0 N | 0 A | 0.5 | 0 N |
+| 8. Legal to build | 0.5 | 0.5 | 0.5 | 0 A | 0 N |
+| 9. Reading first | 0.5 | 0.5 | 0 A | 0 A | 0 N |
+| 10. A math tutor every day | 0.5 | 0 A | 0 A | 0 N | 0 N |
+| 11. A 5% national sales tax | 0 A | 0 N | 0 A | 0 N | 0 N |
+| 12. A limit on borrowing | 0.5 | 0.5 | 1 | 0.5 | 0 N |
+| **Total out of 12** | **6.5** | **3** | **2** | **5** | **1** |
+
+**My standard for everyone:** Going further than the point counts as 1. A stated principle that rules the point out counts as A. Bills backed only by single members don't count.
+
+**Hardest:** Republicans on borrowing. Their Treasury Secretary backs 3%, but their 2025 law adds $3.4 trillion to deficits. I gave 0.5, because I also didn't mark Democrats down for redrawing maps while proposing commissions.
+
+**Possibly unfair:** Democrats have a detailed health memo from 2026, and five points concern health. For Republicans the sheet relies mostly on a 2024 platform and votes. Forward's 1 mostly reflects silence, not disagreement. Part of the Democratic platform was never read.
+
+**Most surprising:** No party as a whole supports ending shutdowns automatically, although senators from both big parties lead the bill. And the Libertarians, last but one, earn a full point on debt, where both big parties get only half.
