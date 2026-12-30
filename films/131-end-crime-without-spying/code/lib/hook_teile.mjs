@@ -1,6 +1,6 @@
 // Kulissen und Verwandlungen des Hooks (scenes/hook.mjs). Alles, was auch andere Stationen brauchen, liegt in f131_teile.mjs.
 import {
-  art, blob, circlePts, clamp, flatLook, form, H, halo, lin, memo, mix, mixHex, orb, osc, P, personF, personS, plate, prng, rgba, s2, scaled, sh, spline, stage, STRIDE, type, W, withUnit,
+  art, blob, canvas, circlePts, clamp, flatLook, form, H, halo, lin, memo, mix, mixHex, orb, osc, P, personF, personS, plate, prng, rgba, s2, scaled, sh, spline, stage, STRIDE, type, W, withUnit,
 } from '../../../../bausatz/index.mjs';
 import { board, hand, makeThing, POSE, space } from '../../../../bausatz/hands.mjs';
 import { blase, strich, zipfel } from './f131_teile.mjs';
@@ -8,7 +8,7 @@ import { blase, strich, zipfel } from './f131_teile.mjs';
 export const RAD = Math.PI / 180;
 export const rect = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
 /** Stufen für Farben, die sich mit der Zeit ändern */
-export const st = (u, n = 16) => Math.round(clamp(u) * n) / n;
+export const st = (u, n = 8) => Math.round(clamp(u) * n) / n;
 /** Malt draw(c) nur innerhalb einer Punktliste */
 export function innen(ctx, points, draw) {
   ctx.save();
@@ -34,6 +34,18 @@ export function sicht(ctx, [ax, ay], [bx, by], k, draw, rot = 0) {
   ctx.scale(k, k);
   ctx.translate(-ax, -ay);
   withUnit(k, () => draw(ctx));
+  ctx.restore();
+}
+
+/** Was sich nicht mehr bewegt, wird einmal in voller Größe gemalt und liegt dann als fertiges Bild da */
+export const standbild = (ctx, key, draw) => ctx.drawImage(art(`f131 stand ${key}`, W, H, draw), 0, 0);
+/** Geworfener Schatten: fig(c) malt die Figur flach, 1000 hoch, Füße bei 0. Er läuft vom Fuß (x, y) um [dx, dy] px, h = Körperhöhe in px */
+export function wurf(ctx, x, y, h, [dx, dy], fig, a = 1) {
+  if (a <= 0.004) return;
+  ctx.save();
+  ctx.globalAlpha *= a;
+  ctx.transform(h / 1000, 0, -dx / 1000, -dy / 1000, x, y);
+  fig(ctx);
   ctx.restore();
 }
 
@@ -159,11 +171,16 @@ export function stadt(ctx, S, { steht = () => 1, gold = 0, kante = 90, t = 0, st
     const centre = x + w / 2 < S.x;
     const warm = gold > 0 && near < 4.6 ? st(clamp((gold * FLUSS.length - FLUSS.findIndex(([, fz]) => fz < z)) / 9) * clamp((4.8 - near) / 2.6), 8) : 0;
     const sx = centre ? x + w : x;
+    const fein = k > 27; // weit hinten sieht man die Schattierung der schmalen Seiten nicht
+    const winzig = k < 17;
+    const glut = (path, from, to, a) => { if (warm) form(ctx, path, null, sh(...from, ...to, '#f0a040', a * warm)); };
     const side = [p(sx, 0, z), p(sx, y, z), p(sx, y, z + d), p(sx, 0, z + d)];
-    form(ctx, side, dark, sh(...p(sx, 0, z + d / 2), ...p(sx, y * 0.9, z + d / 2), warm ? mixHex(lit, '#f0a040', warm) : base, 0.3 + 0.6 * warm));
-    if (S.h > y) form(ctx, [p(x, y, z), p(x, y, z + d), p(x + w, y, z + d), p(x + w, y, z)], mixHex(base, lit, 0.55), sh(...p(x, y, z + d), ...p(x + w * 0.7, y, z), lit, 0.8));
+    form(ctx, side, fein || !warm ? dark : mixHex(dark, '#8a5230', 0.5 * warm), fein && sh(...p(sx, 0, z + d / 2), ...p(sx, y * 0.9, z + d / 2), base, 0.3));
+    if (fein) glut(side, p(sx, 0, z + d / 2), p(sx, y * 0.9, z + d / 2), 0.85);
+    if (S.h > y) form(ctx, [p(x, y, z), p(x, y, z + d), p(x + w, y, z + d), p(x + w, y, z)], mixHex(base, lit, fein ? 0.55 : 0.75), fein && sh(...p(x, y, z + d), ...p(x + w * 0.7, y, z), lit, 0.8));
     const front = [p(x, 0, z), p(x, y, z), p(x + w, y, z), p(x + w, 0, z)];
-    form(ctx, front, base, sh(...p(x, y, z), ...p(x, y * 0.35, z), lit, 0.75), sh(...p(x, 0, z), ...p(x, y * 0.6, z), warm ? mixHex(dark, '#f0a040', warm) : dark, 0.75));
+    form(ctx, front, winzig ? mixHex(base, lit, 0.3) : base, !winzig && sh(...p(x, y, z), ...p(x, y * 0.35, z), lit, 0.75), fein && sh(...p(x, 0, z), ...p(x, y * 0.6, z), dark, 0.75 * (1 - 0.7 * warm)));
+    glut(front, p(x, 0, z), p(x, y * 0.6, z), 0.75);
     const dach = Math.floor(pick * 40) % 4;
     if (up > 0.5 && dach === 1 && high < 2.4) { // Giebeldach, damit es Häuser sind und keine Kisten
       const top = y + 0.62 * w * up;
@@ -216,32 +233,33 @@ export function laster(ctx, x, y, l, h, { rad = 0, t = 0 } = {}) {
     }
   });
 }
-/** Der Papierstreifen, der aus der Scheibe fällt: entlang einer Linie mit Breiten, u 0..1 = wie weit er da ist, mit Listenzeilen */
-export function listenband(ctx, points, widths, { u = 1, farbe = ['#efe3c8', '#fffaf0', '#a3926f'], tinte = '#4b4685', zeilen = 26, tinteA = 1 } = {}) {
+/** Der Papierstreifen, der aus der Scheibe fällt: entlang einer Linie mit Breiten, u 0..1 = wie weit er da ist, mit Listenzeilen. flach 0..1: das untere Ende liegt schon als Fahrbahn, ohne Zeilen und ohne dunkles Ende */
+export function listenband(ctx, points, widths, { u = 1, farbe = ['#efe3c8', '#fffaf0', '#a3926f'], tinte = '#4b4685', zeilen = 26, tinteA = 1, flach = 0 } = {}) {
   const line = spline(points, 60);
   const last = Math.max(2, Math.round(clamp(u) * 60));
   const wide = (i) => { const p = (i / 60) * (widths.length - 1); const a = Math.floor(Math.min(p, widths.length - 1.001)); return mix(widths[a], widths[a + 1], p - a); };
   const edge = (side) => line.slice(0, last + 1).map(([x, y], i) => { const [nx, ny] = line[Math.min(60, i + 1)]; const [px, py] = line[Math.max(0, i - 1)]; const l = Math.hypot(nx - px, ny - py) || 1; return [x + (side * wide(i) * (ny - py)) / l / 2, y - (side * wide(i) * (nx - px)) / l / 2]; });
   const [a, b] = [edge(-1), edge(1)];
-  form(ctx, [...a, ...b.toReversed()], farbe[0], sh(...b[0], mix(a[0][0], b[0][0], 0.2), mix(a[0][1], b[0][1], 0.2), farbe[1], 0.7), sh(...a[last], ...b[Math.max(0, last - 12)], farbe[2], 0.4));
+  form(ctx, [...a, ...b.toReversed()], farbe[0], sh(...b[0], mix(a[0][0], b[0][0], 0.2), mix(a[0][1], b[0][1], 0.2), farbe[1], 0.7), sh(...a[last], ...b[Math.max(0, last - 12)], farbe[2], 0.4 * (1 - flach)));
   for (let k = 1; k < zeilen; k++) {
     const i = Math.round((k / zeilen) * 60);
-    if (i >= last || i > 46) break;
-    const long = 0.5 + 0.3 * Math.sin(k * 2.7);
-    const [p, q] = [[mix(a[i][0], b[i][0], 0.16), mix(a[i][1], b[i][1], 0.16)], [mix(a[i][0], b[i][0], 0.16 + 0.68 * long), mix(a[i][1], b[i][1], 0.16 + 0.68 * long)]];
-    strich(ctx, [p, q], rgba(tinte, tinteA), clamp(wide(i) * 0.055, 1.5, 9));
+    if (i >= last || (flach && i > 47)) break;
+    const teile = [[0.12, 0.2], [0.27, 0.46 + 0.1 * Math.sin(k * 2.7)], [0.62, 0.8 + 0.08 * Math.sin(k * 4.1)]]; // Punkt der Aufzählung, zwei Wörter
+    for (const [n, m] of teile) strich(ctx, [[mix(a[i][0], b[i][0], n), mix(a[i][1], b[i][1], n)], [mix(a[i][0], b[i][0], m), mix(a[i][1], b[i][1], m)]], rgba(tinte, tinteA), clamp(wide(i) * 0.05, 1.5, 8));
   }
   return { ende: line[last], breite: wide(last) };
 }
-/** Loses Tuch, das durch die Luft taumelt: size = Breite. enden: die beiden gelösten Zipfel */
-export function fetzen(ctx, x, y, size, rot, t, { a = 1, enden = 1 } = {}) {
+/** Loses Tuch, das durch die Luft taumelt: size = Breite. enden: die beiden gelösten Zipfel. glatt 0..1: es strafft sich zum Rechteck, `hoch` mal so hoch wie breit */
+export function fetzen(ctx, x, y, size, rot, t, { a = 1, enden = 1, glatt = 0, hoch = 0.4 } = {}) {
   ctx.save();
   ctx.globalAlpha *= a;
   scaled(ctx, x, y, size / 1000, (c) => {
-    const w = (k, amount) => amount * Math.sin(t * 5.2 + k * 1.3);
-    const top = [[-500, -150 + w(0, 34)], [-330, -250 + w(1, 40)], [-120, -205 + w(2, 44)], [120, -285 + w(3, 40)], [350, -205 + w(4, 44)], [500, -240 + w(5, 34)]];
-    const low = [[520, 60 + w(5.4, 36)], [360, 215 + w(4.6, 44)], [130, 160 + w(3.4, 50)], [-110, 270 + w(2.3, 44)], [-320, 200 + w(1.4, 44)], [-470, 235 + w(0.3, 36)]];
-    if (enden) for (const [ex, ey, angle, seed] of [[-480, -120, 205, 1], [500, -200, -28, 4]]) zipfel(c, ex, ey, 420, angle, { t: t * 1.4, wind: 0.9, seed, breit: 120 });
+    const w = (k, amount) => amount * (1 - 0.75 * glatt) * Math.sin(t * 5.2 + k * 1.3);
+    const straff = (points, side) => points.map(([px, py], i) => [mix(px, side * (i * 200 - 500), glatt), mix(py, side * -500 * hoch, glatt) + (glatt ? 9 * glatt * Math.sin(i * 1.7 + side + t * 1.6) : 0), ...(i === 0 || i === 5 ? [1] : [])]);
+    const top = straff([[-500, -150 + w(0, 34)], [-330, -250 + w(1, 40)], [-120, -205 + w(2, 44)], [120, -285 + w(3, 40)], [350, -205 + w(4, 44)], [500, -240 + w(5, 34)]], 1);
+    const low = straff([[520, 60 + w(5.4, 36)], [360, 215 + w(4.6, 44)], [130, 160 + w(3.4, 50)], [-110, 270 + w(2.3, 44)], [-320, 200 + w(1.4, 44)], [-470, 235 + w(0.3, 36)]], -1);
+    const zipf = enden * (1 - s2(clamp(glatt * 1.25)));
+    if (zipf > 0.03) for (const [ex, ey, angle, seed] of [[...top[0], 205, 1].toSpliced(2, 1), [...top[5], -28, 4].toSpliced(2, 1)]) zipfel(c, ex + (seed === 1 ? 24 : -14), ey + 30, 420 * zipf, angle, { t: t * 1.4, wind: 0.9, seed, breit: 120 * mix(0.4, 1, zipf) });
     const outline = [...top, ...low];
     form(c, (q) => blob(q, outline), '#eda928', sh(-420, -300, 80, 60, '#ffd45e', 0.85), sh(460, 330, 60, -20, '#b87418', 0.85));
     c.save();
@@ -257,9 +275,29 @@ export function fetzen(ctx, x, y, size, rot, t, { a = 1, enden = 1 } = {}) {
       form(c, [...line, ...line.map(([lx, ly], i) => [lx - 13 * Math.sin((i / 18) * Math.PI), ly]).toReversed()], rgba('#ffe28a', 0.85));
     }
     c.restore();
-  });
+  }, rot);
   ctx.restore();
 }
+
+// ── H.13: ein Häuserblock genau von oben, Licht von links oben. 340 × 340, der Block selbst 300 × 300 in der Mitte ──
+const DACH = [['#2a3d93', '#6f8fe6', '#101a4c'], ['#3a2d86', '#8a78e0', '#191046'], ['#235a86', '#6cc0e0', '#0c2442'], ['#323585', '#7c86dc', '#141646']];
+export const block13 = (n, nah = false) => art(`f131 h13 block ${n % 8} ${nah}`, 340, 340, (c) => {
+  const random = prng(130 + (n % 8));
+  form(c, rect(34, 38, 300, 296), 'rgba(4,6,28,.55)');
+  form(c, rect(20, 20, 300, 300), '#0d1440');
+  const [cut, mid] = [110 + 70 * random(), 120 + 60 * random()];
+  const roofs = [[20, 20, cut, mid], [20 + cut, 20, 300 - cut, mid * 0.8], [20, 20 + mid, cut * 0.8, 300 - mid], [20 + cut * 1.25, 20 + mid * 1.15, 300 - cut * 1.25, 300 - mid * 1.15]];
+  roofs.forEach(([x, y, w, h], i) => {
+    const [base, lit, dark] = DACH[(n + i * (1 + (n & 1))) % 4];
+    const g = 5;
+    form(c, rect(x + g + 7, y + g + 9, w - 2 * g, h - 2 * g), 'rgba(3,5,24,.6)');
+    form(c, rect(x + g, y + g, w - 2 * g, h - 2 * g), dark, sh(x, y, x + w, y + h, lit, 0.55)); // die Attika
+    form(c, rect(x + g + 7, y + g + 7, w - 2 * g - 14, h - 2 * g - 14), base, sh(x, y, x + w * 0.7, y + h * 0.7, lit, 0.7), sh(x + w, y + h, x + w * 0.45, y + h * 0.45, dark, 0.8));
+    const [kx, ky] = [x + w * (0.3 + 0.35 * random()), y + h * (0.3 + 0.35 * random())];
+    form(c, rect(kx + 6, ky + 8, 26, 20), 'rgba(3,5,24,.6)');
+    if (i === n % 4) form(c, rect(kx, ky, 26, 20), '#e6a452', sh(kx, ky, kx + 26, ky + 20, '#ffe6a8', 0.8)); else form(c, rect(kx, ky, 26, 20), base, sh(kx - 4, ky - 4, kx + 22, ky + 16, lit, 0.95));
+  });
+}, nah ? 4 : 1.5);
 
 // ── H.13 / H.14: das Gewebe ──
 const FADEN = 96;
@@ -272,7 +310,7 @@ const garn = (kind) => art(`f131 garn ${kind}`, FADEN, FADEN, (c) => {
 /**
  * Garn über einem Raster. ox, oy = Bildpunkt der Kreuzung (0, 0), c = Abstand der Straßen in px, dick 0..1 = Fadenstärke, da(kind, i, along) → 0..1 ob der Faden dort schon liegt (kind 0 waagrecht: i = Zeile, along = Spalte)
  */
-export function gewebe(ctx, { ox, oy, c, dick = 0.9, da, x0 = -20, y0 = -20, x1 = W + 20, y1 = H + 20 }) {
+export function gewebe(ctx, { ox, oy, c, dick = 0.9, da, x0 = -20, y0 = -20, x1 = W + 20, y1 = H + 20, fest = false }) {
   const [i0, i1, j0, j1] = [Math.floor((x0 - ox) / c) - 1, Math.ceil((x1 - ox) / c) + 1, Math.floor((y0 - oy) / c) - 1, Math.ceil((y1 - oy) / c) + 1];
   const w = c * dick;
   const [across, along] = [garn(0), garn(1)];
@@ -288,7 +326,21 @@ export function gewebe(ctx, { ox, oy, c, dick = 0.9, da, x0 = -20, y0 = -20, x1 
   };
   const lies = new Map();
   const read = (kind, i, j) => { const key = kind * 1e6 + (i + 500) * 1000 + (j + 500); if (!lies.has(key)) lies.set(key, clamp(kind ? da(1, i, j) : da(0, j, i))); return lies.get(key); };
+  // fest: c bleibt gleich, dann liegen vier mal vier fertige Kreuzungen als ein Bild
+  const fertig = new Set();
+  if (fest) {
+    const n = 4;
+    const feld = art(`f131 gewebe ${c.toFixed(3)} ${dick}`, n * c + 2, n * c + 2, (q) => gewebe(q, { ox: c / 2, oy: c / 2, c, dick, da: (kind, line, along) => +(line >= -1 && line <= n && along >= -1 && along <= n), x0: 0, y0: 0, x1: n * c, y1: n * c }), 1);
+    for (let j = Math.ceil(j0 / n) * n; j + n - 1 <= j1; j += n) for (let i = Math.ceil(i0 / n) * n; i + n - 1 <= i1; i += n) {
+      let voll = true;
+      for (let k = 0; k < n * n && voll; k++) { const [a, b] = [i + (k % n), j + Math.floor(k / n)]; voll = read(0, a, b) >= 1 && read(1, a, b) >= 1; }
+      if (!voll) continue;
+      for (let k = 0; k < n * n; k++) fertig.add((i + (k % n)) * 10000 + j + Math.floor(k / n));
+      ctx.drawImage(feld, 0, 0, Math.ceil(n * c + 0.6), Math.ceil(n * c + 0.6), ox + (i - 0.5) * c, oy + (j - 0.5) * c, Math.ceil(n * c + 0.6), Math.ceil(n * c + 0.6));
+    }
+  }
   for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+    if (fertig.has(i * 10000 + j)) continue;
     const first = (i + j) & 1; // oben liegt immer abwechselnd der andere
     for (const kind of [1 - first, first]) { const share = read(kind, i, j); if (share > 0.01) put(kind, i, j, share); }
   }

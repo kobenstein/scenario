@@ -52,3 +52,11 @@ Ein Fremder ohne Ton muss das Standbild verstehen.
 - Bogen statt Einzelbilder ansehen, höchstens 12 Bilder je Bogen, sonst erkennst du nichts. Nach jeder Änderung nur die betroffenen Zeilen neu rendern.
 - `ctx.fillRect`-Folien, Text ohne Ding darunter und Menschen im leeren Verlauf sind die häufigsten Gründe für eine schlechte Note. Prüfe jedes Bild darauf, bevor du abgibst.
 - Zusatz: Mach die Bilder sichtbar besser, als es die Zeile verlangt. Lieber ein Bild mehr Tiefe und ein sprechendes Detail als eine zusätzliche Bewegung.
+
+## Lehren aus der Kritik am Hook (30.12., gelten von Anfang an)
+- **Rechenzeit:** `before()` und `after()` nie ineinander aufrufen, beide malen auf dieselbe Seite. Das eine Bild vorher auf eine eigene Leinwand legen. In `sh()` keine Mischfarbe, die sich je Bild ändert: feste Farben, per Deckkraft gemischt. Stehende Kulissen, ruhige Hände und Figuren einmal malen und wiederverwenden (`standbild` in `lib/hook_teile.mjs`, darfst du importieren). Was außerhalb des Bildes liegt, nicht malen. Miss mindestens 20 Stellen in 1080p, auch mitten in Übergängen.
+- **Figuren** nur als Ganzes blenden, sonst scheinen die Beine durch. Schatten mit `wurf` (`lib/hook_teile.mjs`), nie Ovale oder Parallelogramme.
+- **Übergänge:** verwandeln über gleiche Umrisse statt überblenden. Nie zwei Tücher, zwei Straßen oder zwei Schriftzüge zugleich. `weich` bei Zooms auf 0,03 bis 0,05.
+- Nichts verdeckt das Bild länger als etwa eine Sekunde. Bodenschrift flach und gerade halten. Masten, Schilder und Leitern brauchen einen Fuß oder sind angeschnitten, keine losen Enden.
+- Bei Figuren über die Schulter passen Kopf, Schulter und Hand in der Größe zusammen: eine Person, nicht zwei.
+- Das Korn hat überall dieselbe Größe, auch auf kleinen und stark vergrößerten Dingen.
