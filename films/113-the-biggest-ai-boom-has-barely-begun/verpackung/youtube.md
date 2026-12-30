@@ -97,3 +97,24 @@ Jakob postet den Film selbst auf LinkedIn und wollte ihn dafür kürzer: „einf
 - Geschnitten aus dem Master vom 25.12., blendet bei 13:59 aus, nach „The older one is almost twice as likely to build such a company.“ Sonst ist nichts geändert.
 - Der Abo-Block mit der Warteliste „in the pinned comment“ (10:37 bis 10:57) ist drin geblieben.
 - Weg: am MacBook mit ffmpeg aus dem Master in Drive, das Rechnen dauert dort unter einer Minute.
+
+## Fünf Tage nach dem Start, 30.12.2026 (Analytics-API, Daten bis 27.12., nur gelesen)
+
+Öffentlich gezählt 12.232 Aufrufe. YouTube liefert Haltekurven und Tageswerte mit rund drei Tagen Verzug. Die Werte unten beruhen deshalb bei #113 auf den ersten drei Tagen, bei #123 auf zwei und bei #118 auf einem.
+
+| Film | Länge | 0:30 | 1:00 | 3:00 | 5:00 | 10:00 | 15:00 |
+|---|---|---|---|---|---|---|---|
+| **#113 Blue Ocean** | 18:31 | 78 % | **62 %** | 44 % | 38 % | 30 % | 22 % |
+| #123 Insiders | 19:38 | 78 % | 62 % | 49 % | 41 % | 33 % | 27 % |
+| #118 AGI Explained | 16:58 | 76 % | 69 % | 56 % | 50 % | 39 % | 29 % |
+| #115 Model 7 | 22:37 | 81 % | 65 % | 48 % | 39 % | 29 % | 21 % |
+| #89 Why the Powerful | 11:17 | 67 % | 58 % | 45 % | 39 % | 29 % | – |
+| #105 Hinton | 11:02 | 70 % | 59 % | 42 % | 37 % | 28 % | – |
+
+- **Ziel erreicht:** 62,0 % sind bei 1:00 noch da (REGELN §15.4 verlangt 60 %). Im Vergleich mit ähnlich langen Videos auf YouTube liegt der Film im Durchschnitt (Rang 0,42 bis 0,52 auf der Skala von 0 bis 1).
+- **Lange Filme verlieren die Leute nicht früher.** Bei 1, 3, 5 und 10 Minuten halten die vier langen Filme etwa gleich viele oder mehr Zuschauer als die zwei kurzen. Je Aufruf werden bei #113 im Schnitt 2,6 Minuten gesehen, bei #89 und #105 rund 1,5 und 1,6.
+- **Stärkster Ausstieg im Einstieg, 0:22 bis 0:33** (87 auf 74 %): „The other four are still to come. Maybe you are one of the four. And still you feel late.“ Zehn bis elf Punkte zwischen 0:20 und 0:30 verlieren fast alle Vergleichsfilme, das ist also nicht der Satz allein.
+- **Danach liegen alle starken Ausstiege direkt hinter einer Werbepause** (4:15, 6:39, 9:59, 13:19, 16:17) oder hinter dem Abo-Block (11:06). Dazwischen fällt die Kurve gleichmäßig, eine Stelle im Inhalt, an der auffällig viele gehen, gibt es nicht.
+- **Was eine Werbestelle kostet** (21 Pausen in #113, #123, #118, #115): im Median 1,6 Prozentpunkte in den 25 Sekunden danach, sonst üblich sind 0,7 bis 1,0. Die erste Pause ist mit 2,0 bis 3,3 Punkten fast immer die teuerste.
+
+**Lehre für den nächsten Einstieg (Vermutung, noch kein Beweis):** Zwischen 0:30 und 1:00 verliert #118 nur 7 Punkte, #113, #123 und #115 je 16, obwohl alle bei 0:30 fast gleich stehen. #118 bleibt in dieser halben Minute in einer Szene, in der der Zuschauer selbst mitspielt und gerade verloren hat („You were the human, and you lost“), und hängt ein Rätsel daran („There must be something it still can't do. There is.“). Die drei anderen erzählen dort von jemand anderem: #113 vom Podcast-Team, #123 von Jacob Coxon, #115 vom Modell und seiner Liste. Also: von 0:30 bis 1:00 beim Zuschauer bleiben, das erste fremde Beispiel erst danach. Mitte Januar mit den 7-Tage-Werten nachprüfen (REGELN §15.7).
