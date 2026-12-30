@@ -1,8 +1,8 @@
 {
   "film": "Humanoid Robots Coming to Your Home in 2027",
   "konto": "A",
-  "stand": "wartet",
+  "stand": "baut",
   "branch": "claude/project-thread-2yv8ye",
-  "seit": "2026-12-26",
-  "hinweis": "Pausiert."
+  "seit": "2026-12-30",
+  "hinweis": "Konto A baut seit 30.12. weiter (Startzeichen Koordinator). Skript geht auf Fassung 7, danach Hook und Stationen. Stand: films/126-humanoid-robots-coming-to-your-home/code/docs/STAND.md."
 }

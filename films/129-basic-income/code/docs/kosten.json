@@ -22,8 +22,11 @@
   "b5-astra": 0.393114,
   "b5-gemini": 0.516561,
   "b6-astra-geschaetzt": 0.5,
-  "b6-gemini-geschaetzt": 0.7
+  "b6-gemini-geschaetzt": 0.7,
+  "stimme-74-aufnahmen": 2.27,
+  "stimme-17-neue-aufnahmen": 0.48,
+  "whisper": 0.05
  },
- "summe": 10.123,
+ "summe": 12.923,
  "hinweis": "Claude läuft über das Abo und kostet hier nichts extra."
 }

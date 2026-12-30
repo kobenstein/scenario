@@ -14,18 +14,25 @@ VOICE = {"Claude's 2063": "Claude's twenty sixty-three", 'our 2050': 'our twenty
 SEED = json.load(open(os.path.join(HERE, 'seeds.json'))) if os.path.exists(os.path.join(HERE, 'seeds.json')) else {}   # Neuaufnahmen
 MAXC = 480
 CTA = ('That lesson came from somebody', 'These three machines could only'); COURSE = 'Want to learn how films like this are made?'
+SPLIT = ('And by the river', "Maybe that's why Astra", "This time it's much bigger")   # Clip mitten im Take: der Rest heißt t04b usw., die alten Nummern bleiben
 paras = [l.strip() for l in open(SRC, encoding='utf8') if l.strip()]
-seg, cur, sec, si, n, sol = [], [], None, 0, 0, False
+seg, cur, sec, si, n, sol, carry, sfx = [], [], None, 0, 0, False, 0, ''
 def flush(**kw):
-    global cur, n, sol
+    global cur, n, sol, carry, sfx
     if not cur: return
     script = '\n\n'.join(cur); v = script
     for a, b in VOICE.items(): v = v.replace(a, b)
-    tid = f't{n:02d}'
+    lead = kw.get('lead'); half = kw.pop('half', False)
+    tid = 'L' + lead[1:] if lead else f't{n:02d}{sfx}'
     seg.append({'id': tid, 'sec': sec, 'text': TAGS + v, 'script': script, 'chars': len(script), 'seed': SEED.get(tid, 4301), **({'solution': True} if sol else {}),
                 **({'cta': True} if script.startswith(CTA) else {}), **({'course': True} if script.startswith(COURSE) else {}), **kw})
-    n += 1; cur = []; sol = False
-for l in paras:
+    if lead: cur = []
+    elif half: carry = len(script) + 2; cur = []; sfx = 'b'
+    else: n += 1; cur = []; carry = 0; sfx = ''
+    sol = False
+for i, l in enumerate(paras):
+    if i + 1 < len(paras) and paras[i + 1].startswith('[CLIP'):   # Überleitung: eigener Take L1 usw.
+        flush(half=paras[i + 2].startswith(SPLIT)); cur = [l]; continue
     m = re.match(r'^\[CLIP (C\d+)\]$', l)
     if m:
         k = m.group(1); c = CFG[k]; flush(lead=k)
@@ -36,7 +43,7 @@ for l in paras:
     assert '[' not in l, l
     if si < len(SECS) and l.startswith(SECS[si][1]): flush(); sec = SECS[si][0]; si += 1
     elif cur and (l.startswith(CTA + (COURSE,)) or cur[-1].startswith(COURSE)): flush()
-    elif cur and sum(len(x) + 2 for x in cur) + len(l) > MAXC: flush()
+    elif cur and sum(len(x) + 2 for x in cur) + carry + len(l) > MAXC: flush()
     cur.append(l)
 flush()
 assert si == len(SECS), SECS[si]

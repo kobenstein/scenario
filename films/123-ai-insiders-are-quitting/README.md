@@ -1,5 +1,6 @@
-# #123 · AI Insiders Are Quitting to Warn You
+# #123 · He Gave Up $1M to Warn You About AI
 
+- Titel bis 30.12.2026: AI Insiders Are Quitting to Warn You
 - Video: https://youtu.be/D3zu9Y29Qcw
 - Online ab 26.12.2026, 17:00 Wien
 - Master: 4.214.576.090 Bytes, 35.312 Bilder, sha256 `9be0b08af905d32189601c8fe4a36763276dd0c1d819238a3e30ad5ba6dbaebb`

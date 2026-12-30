@@ -34,7 +34,7 @@ Alle Rollen laufen auf Opus 5.6 (Agent model "opus") mit Denkstufe high (Lino 28
 1. **Fundament (Thread, vor dem Gerüst).** In fünf Zeilen: (a) Fokussatz mit „but“: „This is a story about X. What's interesting is Y.“ (b) die Grundfrage, die der Zuschauer sofort beantwortet haben will und nicht erraten kann, (c) die eine Erkenntnis, mit der er die nächste Schlagzeile anders liest, (d) das Missverständnis, das er mitbringt, (e) der Kernsatz, der im Hook anklingt und am Ende zurückkehrt.
 2. **Gerüst als Fragen-Kette.** Die Grundfrage trägt den ganzen Film. Jede Station beantwortet eine Frage und öffnet eine schärfere; die große Antwort kommt erst im letzten Fünftel. Höchstens 3–4 Stationen. Pro Station 2–3 Szenen mit Menschen, Staunen und Folgen für dich. Abschnitte heißen nach Gedanke und Gefühl, nicht nach Objekten.
 3. **Staunen-Faktenzettel (Faktenschreiber).** Höchstens eine Seite, ~600 Wörter: die 10–15 stärksten Fakten, je ein Satz, gerundet, mit Quellen-ID. Dazu 3–5 Menschen mit einem Satz zu ihrer Geschichte und die Clip-Kandidaten mit Wortlaut. Kein Fließtext, keine Hintergründe, keine Einschränkungen außer einer pro Fakt, wenn er sonst falsch wäre. Die volle Recherche bleibt beim Faktencheck.
-4. **Texter.** Schreibt zuerst die Geschichte in zehn Sätzen (so, wie man sie einer Freundin am Küchentisch erzählt). Erst wenn diese zehn Sätze ohne Zahlen fesseln, schreibt er den ganzen Sprechtext in einem Zug. Markiert nur `[CLIP Cn]`, keine anderen Marken.
+4. **Texter.** Schreibt zuerst die Geschichte in zehn Sätzen (so, wie man sie einer Freundin erzählt). Erst wenn diese zehn Sätze ohne Zahlen fesseln, schreibt er den ganzen Sprechtext in einem Zug. Markiert nur `[CLIP Cn]`, keine anderen Marken.
 5. **Hook (eigener Agent).** Drei Varianten mit verschiedenen Einstiegen für den **Haupttitel**, Favorit markiert. Die beiden anderen Test-&-Compare-Titel müssen nur zum Film passen, sie kommen nicht in den Hook.
 6. **Kritik-Runden.** Jede Runde ein frischer Zuschauer-Kritiker (neuer Agent, kennt frühere Kritiken nicht), dann arbeitet der Texter die Kritik ein. Schluss, sobald ein Kritiker bei Bindung, Staunen und Neuheit jeweils über 8 gibt, spätestens nach 5 Runden (Jakob 23.12.). Danach läuft keine weitere Runde „zum Feinschliff“: Korrekturen aus Faktencheck und Regel-Prüfung werden eingearbeitet und nur die geänderten Sätze geprüft (Lino 28.12.). Liegt eine der drei Noten dann unter 7, geht das Skript nicht an Jakob, sondern zurück ans Gerüst; das wird auch unter Zeitdruck nicht übergangen.
 7. **Regel-Prüfer.** Lässt `tools/regel_check.py` und `tools/ueberschneidung.py` laufen (gemeinsame 5-Wort-Folgen und gleiche Satzanfänge mit den drei Maßstab-Skripten und den letzten 5 Filmen; HART ab 1 % oder bei gleichem Satzanfang → zurück an den Texter), prüft gegen REGELN.md und setzt die Pflichtteile ein (Abo-Aufrufe mit Mission, Kurs-Sätze, `[MID-ROLL]`, `[LÖSUNG]`, „artificial intelligence“, „artificial general intelligence“ und „artificial superintelligence“ ausgeschrieben (nie AI, AGI, ASI), keine Wendung öfter als 2×, Suchbegriff, Bann-Liste, Abwechslung §16). Er ändert so wenig wie möglich: Ein Pflichtsatz wird an eine natürliche Stelle gesetzt, kein Absatz wird dafür umgeschrieben. Würde eine Regel die Geschichte verbiegen (z. B. der Suchbegriff passt in den ersten 30 Sekunden nicht natürlich), schreibt er eine Notiz an den Texter statt selbst umzubauen. „Bindung geht vor“ (REGELN §4) entscheidet.
@@ -62,7 +62,7 @@ Du schreibst den englischen Sprechtext für einen animierten Dokumentarfilm übe
 
 **Staunen zuerst, dann erklären.** Das Gefühl: „Gerade passiert etwas Bedeutendes.“ Mystisch, faszinierend. Erst das Wunder zeigen, dann den Mechanismus.
 
-**Du bist die Hauptperson.** „You“, eine Person, nie „you guys“ oder „viewers“. Keine erfundene Figur. Echte Menschen nur, wenn sie die Geschichte wirklich tragen, dann mit Namen und einem Moment, der zeigt, was sie wollen. Ein Gesicht für jede große Zahl. Dein Alltag ist die Bühne (Arbeitsweg, Küchentisch, Gehaltszettel), aber keine detailreichen Tagesabläufe ohne Staunen.
+**Du bist die Hauptperson.** „You“, eine Person, nie „you guys“ oder „viewers“. Keine erfundene Figur. Echte Menschen nur, wenn sie die Geschichte wirklich tragen, dann mit Namen und einem Moment, der zeigt, was sie wollen. Ein Gesicht für jede große Zahl. Dein Leben ist die Bühne, aber keine detailreichen Tagesabläufe ohne Staunen.
 
 **Nach vorn schauen.** Zukunft statt Vergangenheit, Geschichte höchstens als ein Satz. Denk so, als wären Superintelligenz und Roboter schon da. Menschen und ihr Erleben im Mittelpunkt, nicht Maschinen.
 
@@ -84,6 +84,8 @@ Du schreibst den englischen Sprechtext für einen animierten Dokumentarfilm übe
 
 **Neu sein.** Nichts aus früheren Filmen wiederholen: keinen Einstiegssatz, keine Leitfrage, keine Lösung, keine Figur. Wenn dir eine Formel einfällt, die nach Kanal klingt, ist sie wahrscheinlich verbraucht.
 
+**Keine typischen Claude-Bilder** (Lino 30.12.: „kitchen table etc. so sachen die sich immer wiederholen“, „das nervt das kommt jedesmal“). Das erste Alltagsbild, das dir einfällt, fällt dir in jedem Film ein. Tabu sind: Küche und Küchentisch, Esstisch, Bäcker und Bäckerei, Kaffee, Tee und Wasserkessel, Zettel am Kühlschrank, Oma und Enkelin, der Wecker, „one morning“ und „on a Tuesday“ als Szenenanfang, der Brief, der ankommt. Ein anderes Möbelstück oder ein anderer kleiner Laden ist dieselbe Masche. Nimm stattdessen einen Ort, einen Beruf oder einen Gegenstand, den es nur in dieser Geschichte gibt, am besten aus dem Faktenzettel. Findest du keinen, sag den Gedanken direkt, ohne Bild. Erlaubt ist ein Tabu-Bild nur, wenn der Film wirklich davon handelt (ein Roboter, der in der Küche arbeitet).
+
 **Der Hook (erste 60 Sekunden).** Die ersten Worte sagen, was der Titel verspricht. Dann eine Szene, in der du selbst steckst, mit sichtbarem Einsatz, und EINE Frage, die man nicht erraten kann. Bei 0:30–0:50 nicht erklären, einschränken, ankündigen oder zurückblicken, sondern eine harte Wendung in kurzen Schlägen oder ein überraschender Fakt, der die Frage schärfer macht. Bei 0:50–1:00 ein erster Gewinn, der die nächste Lücke öffnet. Keine Biografie, keine Firmendetails, keine poetisch-vagen Sätze, nicht mehr als eine Zahl.
 
 **Was die stärksten Skripte des Kanals gemeinsam haben** (bewusst ohne ihre Sätze, Bilder oder Aufbau, damit nichts übernommen wird):
@@ -92,7 +94,7 @@ Du schreibst den englischen Sprechtext für einen animierten Dokumentarfilm übe
 - Die Frage berührt dein eigenes Leben (deine Familie, deine Arbeit, deine Zeit), auch wenn das Thema groß ist.
 - Es gibt höchstens eine Zahl, die man fühlt, statt vieler, die man sich merken soll.
 - Es gibt eine einzige Metapher, und sie stammt aus dem Thema selbst, nicht aus früheren Filmen.
-- Die Sätze sind kurz und einfach, und der Text klingt, als würde jemand am Küchentisch erzählen.
+- Die Sätze sind kurz und einfach, und der Text klingt, als würde jemand einer Freundin davon erzählen.
 
 Erfinde für jeden Film eigene Einstiege, Bilder und Formen. Wenn sich ein Satz anfühlt wie „so klingt der Kanal“, ist er schon verbraucht.
 
@@ -118,6 +120,7 @@ Dann beantworte, je in einem Satz:
 5. Welche 60 Sekunden könnte man streichen, ohne dass etwas fehlt?
 6. Kann ich den Film einem Fremden in einem Satz erzählen, sodass er wissen will, wie er ausgeht? Welches starke Gefühl bleibt?
 7. Wiederholt das Skript etwas Bestimmtes aus den letzten fünf Filmen oder den drei Maßstab-Skripten: dieselbe Geschichte, dasselbe Beispiel, denselben Satz, denselben Einstieg, dieselbe Figur, Metapher oder Szene, dasselbe Schlussbild, oder läuft es in derselben Reihenfolge ab? Nur solche Wiederholungen werden gestrichen; ein Thema darf wiederkommen, wenn es sich für den Zuschauer nicht wiederholt anfühlt. Was die besten Filme richtig machen, wird nie gestrichen und kostet keine Punkte: eine Grundfrage, die lange trägt, Leichtigkeit, Staunen, Menschen statt Zahlen, Folgen für dich, die große Antwort erst am Ende. Absichtlich anders zu schreiben als die besten Filme ist ein Fehler (Jakob 23.12.). Zeile: „Abwechslung: geprüft gegen #A–#E und Maßstab-Skripte, gestrichen: …“
+8. Welche Alltagsbilder und Szenen könnten so in jedem beliebigen KI-Text stehen (Küchentisch, Bäckerei, Kaffee, Oma und Enkelin, „one morning“ und alles in dieser Art)? Zitiere jede Stelle. Sie wird gestrichen oder durch etwas ersetzt, das nur zu dieser Geschichte gehört (Lino 30.12.).
 
 Drei Noten von 1–10, je mit einem Satz Begründung: **Bindung** („Würde ich bis zum Ende schauen?“), **Staunen** („Wie oft habe ich gedacht: Wow, das wusste ich nicht, das passiert wirklich? Gibt es das in der ersten Minute und in jedem Abschnitt?“, Jakob 23.12.) und **Neuheit** („Erzählt mir das etwas, das ich auf diesem Kanal noch nicht gehört habe, oder wiederholt es Geschichten, Beispiele, Sätze, Einstiege oder den Ablauf der letzten fünf Filme?“, 10 = nichts davon wiederholt). Abzug gibt es nur für solche Wiederholungen, vor allem aus den letzten fünf Filmen. Ein Thema darf wiederkommen: Ein bekanntes Thema allein kostet keine Punkte, solange ein Zuschauer, der die letzten fünf Filme gesehen hat, nicht denkt „das kenne ich schon“ (Jakob 23.12.). Dass das Skript gute Mittel der besten Filme nutzt (Grundfrage, Leichtigkeit, Staunen, Menschen, Folgen für dich), kostet nie Punkte. Die Runden in Schritt 6 enden erst, wenn alle drei über 8 liegen. Danach die fünf wichtigsten Änderungen, jede mit Zeitstelle. Keine Regelprüfung, keine Formalien.
 
@@ -142,6 +145,7 @@ Jede Aussage von Jakob zu einem Skript oder einer Hörfassung (im Feedbackraum, 
 - [ ] Hook-Varianten nur für den Haupttitel
 - [ ] Kritik-Runden mit frischem Kritiker, Legende a–d, Bindung, Staunen und Neuheit über 8 (oder nach 5 Runden ≥ 7), Abwechslungs-Zeile
 - [ ] Regel-Prüfer: `regel_check.py` und `ueberschneidung.py` ohne HART, Pflichtteile drin, Geschichte nicht umgebaut
+- [ ] Keine typischen Claude-Bilder: jeder Treffer `CLAUDE-BILD` aus `regel_check.py` ersetzt oder mit einem Satz begründet
 - [ ] Hörfassung normal und 1,5-fach, Nachricht mit Kritik-Note, Regel-Check und Skill-Check
 
 ## Änderungen
@@ -150,4 +154,5 @@ Jede Aussage von Jakob zu einem Skript oder einer Hörfassung (im Feedbackraum, 
 - 23.12.2026: Texter, Hook-Schreiber und Zuschauer-Kritiker laufen auf Opus 5.6 mit Denkstufe max statt Fable 5.2 (Jakob: „nicht mehr Fable 5.2 nehmen, sondern Opus 5.6, überall“; Grund: Nutzungsguthaben, Opus kostet die Hälfte).
 - 23.12.2026: Ziel jetzt alle drei Noten über 8, höchstens 5 Runden (Jakob: „erst wenn script über 8 bewertet is in allen bereichen sonst am script iterieren max 5 durchgänge“). Neuheit straft nur echte Wiederholungen, vor allem aus den letzten 5 Filmen; was die besten Filme richtig machen, bleibt (Jakob: „nicht das er dann absichtlich alles anders macht … ein paar dinge haben sie ja richtig gemacht“). Themen dürfen sich wiederholen, solange der Zuschauer es nicht als „repetitive“ empfindet.
 - 24.12.2026: Modell-Sperre vor Hörfassung und Stimme (Jakob: „wie können wir sicher gehen das das nie wieder passiert?“).
+- 30.12.2026: „Keine typischen Claude-Bilder“ neu, dazu Kritiker-Frage 8 und Prüfung in `tools/regel_check.py` (Lino). Ausgezählt in 71 Sprechtexten: Küche in 18, Großeltern oder Enkel in 21, Esstisch in 11. Der Skill hatte den Küchentisch selbst dreimal vorgegeben, das ist gestrichen.
 - 29.12.2026: Modell-Sperre wieder gestrichen (Lino: „Lass den Modellcheck raus“).

@@ -1,0 +1,53 @@
+{
+ "grenze_usd": 20,
+ "posten": [
+  {
+   "schritt": "Runde 1 GPT-6.3 Astra",
+   "usd": 0.714664
+  },
+  {
+   "schritt": "Runde 1 Gemini 4 Neon",
+   "usd": 0.3357186
+  },
+  {
+   "schritt": "Runde 2 GPT-6.3 Astra",
+   "usd": 0.579958
+  },
+  {
+   "schritt": "Runde 2 Gemini 4 Neon",
+   "usd": 0.65117835
+  },
+  {
+   "schritt": "Runde 3 Astra",
+   "usd": 0.112244
+  },
+  {
+   "schritt": "Runde 3 Gemini",
+   "usd": 0.217548
+  },
+  {
+   "schritt": "Runde 4 Astra",
+   "usd": 0.064384
+  },
+  {
+   "schritt": "Runde 4 Gemini",
+   "usd": 0.102036
+  },
+  {
+   "schritt": "Runde 5a Astra",
+   "usd": 0.028056
+  },
+  {
+   "schritt": "Runde 5a Gemini",
+   "usd": 0.060948
+  },
+  {
+   "schritt": "Runde 5b Astra",
+   "usd": 0.100394
+  },
+  {
+   "schritt": "Runde 5b Gemini",
+   "usd": 0.137133
+  }
+ ]
+}

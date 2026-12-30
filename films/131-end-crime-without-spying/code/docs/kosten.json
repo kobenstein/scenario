@@ -1,0 +1,54 @@
+{
+ "grenze_usd": 20,
+ "zweck": "nur Befragung von GPT-6.3 Astra und Gemini 4 Neon ueber fal",
+ "posten": [
+  {
+   "schritt": "Runde 0 Astra",
+   "usd": 0.0212
+  },
+  {
+   "schritt": "Runde 0 Gemini",
+   "usd": 0.0324
+  },
+  {
+   "schritt": "Runde 1 Astra",
+   "usd": 0.2542
+  },
+  {
+   "schritt": "Runde 1 Gemini",
+   "usd": 0.3574
+  },
+  {
+   "schritt": "Runde 2 Astra",
+   "usd": 0.0684
+  },
+  {
+   "schritt": "Runde 2 Gemini",
+   "usd": 0.1548
+  },
+  {
+   "schritt": "Runde 3 Astra",
+   "usd": 0.1218
+  },
+  {
+   "schritt": "Runde 3 Gemini",
+   "usd": 0.3435
+  },
+  {
+   "schritt": "Runde 4 Astra",
+   "usd": 0.1024
+  },
+  {
+   "schritt": "Runde 4 Gemini",
+   "usd": 0.0754
+  },
+  {
+   "schritt": "Runde 5 Astra",
+   "usd": 0.1195
+  },
+  {
+   "schritt": "Runde 5 Gemini",
+   "usd": 0.1854
+  }
+ ]
+}
