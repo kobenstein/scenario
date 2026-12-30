@@ -22,7 +22,7 @@
 Der Modell-Nachweis entfällt (Lino 29.12.).
 
 ## fal-Kosten
-Grenze: nie über 20 Euro pro Film, wenn möglich weniger (Lino 29.12.). Vor jedem bezahlten Aufruf die Summe prüfen, Fehlversuche zählen mit.
+Für diesen Film gilt keine Grenze, die 20 Euro betreffen nur Filme mit KI-Befragung über fal (Lino 30.12.).
 
 | Datum | Wofür | Kosten | Summe |
 |---|---|---|---|
