@@ -1,16 +1,18 @@
 # Film #129 „I Asked 3 AIs to Make Basic Income Work“
 
-Stand 30.12.2026, Konto B. **Befragung fertig, der Schlussplan geht auf dem Papier auf. Lino hat den Aufbau in fünf Teilen und rund 30 Minuten freigegeben (30.12.). Runde B6 (Renten repariert) ist fertig, das ganze Skript [vo-v10.txt](../../skript/vo-v10.txt), von Lino am 30.12. für die komplette Produktion freigegeben ist fertig (fünf Kritikrunden, Faktencheck, Regeln, [kritik.md](../../skript/kritik.md)) und liegt mit Hörfassung bei Lino zur Freigabe. Gebaut wird erst nach seinem Ja.** Kein fester Termin.
+Stand 30.12.2026, Konto B. **In Produktion, von Lino am 30.12. komplett freigegeben (Upload erst nach seinem Ja zur Vorschau).** Skript: [vo-v10.txt](../../skript/vo-v10.txt), Bewegungsplan: [MOTION.md](MOTION.md), Bildliste: [shots.md](shots.md). Kein fester Termin.
+
+**Produktion:** Stimme fertig (74 Aufnahmen, 26:51, Wortlaut per Whisper geprüft). `tools/akzent_check.py` meldet t21, t31 und t46 „ohne r“, das ist ein Messfehler: „dollars“ und „whether“ misst es in fast jeder Aufnahme so. Zeitachse: `audio/timeline.py`. Drei Interviews (C1 bis C3) und die echten Aufnahmen vom Plakat in Genf (G1, CC BY, Daniel Häni) werden geschnitten. Der Bau läuft nach der Tabelle „Bau-Stationen“ in MOTION.md.
 
 **Erledigt:** Fragen ([FRAGEN.md](FRAGEN.md)), Weg A mit 2.500 $ (vier Runden), Weg B mit offener Frage (fünf Runden, zuletzt Härtetest und Schlussplan ohne Lücke), alles im Wortlaut ([gespraeche/](gespraeche/)), Auswertung ([AUSWERTUNG.md](AUSWERTUNG.md)), Ablauf ([GERUEST.md](../../skript/GERUEST.md)), Fakten ([faktenzettel.md](../../skript/faktenzettel.md)), Einstieg ([einstieg-v6.txt](../../skript/einstieg-v6.txt)). Hörprobe nur im Projektordner `film-129/`, jederzeit neu erzeugbar mit `films/130-one-trillion-planet/code/audio/hoerfassung_kokoro.py`.
 
 **Rahmen:** Die KIs rechnen nur für die USA, die Übertragung auf Europa und andere Länder erklärt das Skript. Keine Gruppe als Gegner, breite Mehrheit als Ziel.
 
-**Kosten:** rund 10,1 Dollar bei fal, die letzte Runde vorsichtig geschätzt ([kosten.json](kosten.json)). Grenze laut Lino: höchstens 20 Euro für den ganzen Film, Stimme eingeschlossen, möglichst weniger. Claude nie über fal, nur über das Abo.
+**Kosten:** rund 12,9 Dollar bei fal mit Stimme, die letzte Fragerunde vorsichtig geschätzt ([kosten.json](kosten.json)). Grenze laut Lino: höchstens 20 Euro für den ganzen Film, Stimme eingeschlossen, möglichst weniger. Claude nie über fal, nur über das Abo.
 
 **Zugang, der funktioniert:** fal, Endpunkt `openrouter/router/openai/v1/chat/completions`, Modelle `openai/gpt-6.3-astra` und `google/gemini-4-neon`, Denkstufe high, 40.000 bis 50.000 Tokens, Websuche über `openrouter:web_search` begrenzt auf 4 bis 5 Suchen, Verlauf als PDF. Claude als frischer Agent, Opus 5.6, Denkstufe max.
 
 **Offen**
 - Echte Aufnahmen: Der Film ist ohne fremden Ton vollständig, siehe Ablauf. Fundstellen im privaten Repo `uebergabe/129/`.
 - Prüfung, ob die Ärmsten verlieren: [AERMSTE.md](AERMSTE.md). Das Loch bei den Rentnern ist repariert und steht im Skript.
-- Seit 30.12. in Produktion: Stimme, Clips anhören und schneiden, Bau. Hörfassung neu erzeugen: `code/audio/hoerfassung.py`.
+- Bau, Musik, Geräusche, Mix, Render, Titelbilder, Beschreibung, Vorschau an Lino.
