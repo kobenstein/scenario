@@ -1,10 +1,8 @@
 // Film #117 "AI Will Make Your Body Age Backwards": all scenes on one timeline. Plan: docs/MOTION.md, one picture per sentence: docs/shots.md.
 import { createFilm } from '../../../bausatz/index.mjs';
 
-// The interviews with a real picture. C6 and C7 are heard only, so 2.18 and 5.37 are drawn like every other shot.
-// The source of C4 cuts to its speaker after 0.33 s, so the picture waits on frame 13.
+// The interviews with a real picture. C4, C6 and C7 are heard only, so 2.18, 3.27 and 5.37 are drawn like every other shot.
 const clips = {
-  C4: { row: '3.27', first: 13 },
   C3: { row: '3.40' },
   C14: { row: '6.12' },
 };

@@ -224,8 +224,8 @@ Aus der Bildliste erzeugt. „⇐“ dort heißt: So entsteht dieses Bild aus de
 | 3.19 | 3.20 | die Zeilen biegen sich zu den Sprossen des Rads |
 | 3.23 | 3.24 | der goldene Muskel zerfällt in seine Zellen |
 | 3.25 | 3.26 | die runde Zelle mit ihrer Kerze wird zur Filmspule mit Lampe |
-| 3.26 | 3.27 | Clip C4: das Bild öffnet sich in das echte Interview |
-| 3.27 | 3.28 | der Clip schließt sich ins Rechteck |
+| 3.26 | 3.27 | Clip C4 (nur Ton): das Rechteck des Projektors öffnet sich in das Rezept |
+| 3.27 | 3.28 | das Rezept schließt sich ins Rechteck |
 | 3.28 | 3.29 | die Lücke zwischen den Schatten füllt sich mit Seiten |
 | 3.29 | 3.30 | drei Klammern wachsen zu drei Rahmen |
 | 3.30 | 3.31 | das mittlere Bild schrumpft zum Klappbildschirm |

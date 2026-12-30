@@ -1,14 +1,15 @@
 // Station B, second part, 3:06 to 4:42, rows 3.01 to 3.27: aging is not rust. The book is complete, only the open page is the wrong one.
-import { bk, canvas, circlePts, form, H, lin, memo, mix, morph, openInto, q4, resample, s2, spline, W, zoomTo } from '../../../../bausatz/index.mjs';
+import { bk, canvas, circlePts, closeInto, form, H, lin, memo, mix, morph, openInto, q4, resample, s2, spline, W, words, zoomTo } from '../../../../bausatz/index.mjs';
 import { archive, archiveWall, backwards, manyClocks, REEL, SCREEN } from '../lib/b_archive.mjs';
 import { FRAME, gallery, HOLE, meadow } from '../lib/b_bike.mjs';
 import { dishRing, fan, handPage, paleRoom, leafPlace, youngDish, youOnPage } from '../lib/b_fan.mjs';
 import { hall, LADDER, LAID, onTome, PAIR, twoWorlds } from '../lib/b_halls.mjs';
-import { box, boxPts, clipTo, dive, evening, faded, HOME, on, push, shot, shrink, through } from '../lib/b_kit.mjs';
+import { box, boxPts, clipTo, clipWords, dive, evening, faded, HOME, on, push, shot, shrink, through } from '../lib/b_kit.mjs';
 import { seamless } from '../lib/a_seam.mjs';
 import { mouseRoom, musclePlace, RUNS, SITS } from '../lib/b_mice.mjs';
 import { bookCell, firstCell, mosaic } from '../lib/b_mosaic.mjs';
 import { ribbon, you } from '../lib/signs.mjs';
+import { recipe } from '../lib/b_recipe.mjs';
 import { MARKS, TOME } from '../lib/b_tome.mjs';
 
 // ── 3.01 to 3.03 · rust ──
@@ -312,6 +313,24 @@ const archivePicture = (ctx, t, s) => {
   archive(ctx, t, { beam: s2(lin(harvard + 0.75, harvard + 1.5, t)), label: s2(lin(harvard + 0.55, harvard + 0.95, t)), bright: s2(lin(explained - 0.2, explained + 0.8, t)), cam: push(t, s, 0.035, 1200, 420), film: (c) => experiment(c, t, lin(s.a + 0.6, s.b + 0.4, t)) });
 };
 
+// ── 3.27 · clip C4, heard only: the recipe ──
+const [CREAM, GOLD] = ['#fbeed6', '#ffce6a'];
+const QUOTE = [ // [first word, after the last, y, size, colour], two pages
+  [[0, 6, 150, 74, CREAM], [6, 12, 240, 74, CREAM], [12, 14, 364, 124, GOLD], [14, 18, 474, 74, CREAM], [18, 22, 562, 74, CREAM], [22, 24, 686, 124, GOLD]],
+  [[24, 29, 150, 74, CREAM], [29, 32, 240, 74, CREAM], [32, 35, 364, 124, GOLD], [35, 41, 474, 74, CREAM], [41, 44, 562, 74, CREAM], [44, 47, 686, 124, GOLD]],
+];
+const recipePicture = (ctx, t, s) => {
+  const said = clipWords(s.T, 'C4');
+  const at = (i) => said[i].t;
+  shot(ctx, push(t, s, 0.035, 1400, 430), (c) => recipe(c, t, {
+    erase: [at(8) - 0.1, at(12) + 0.1, at(13) + 0.75, at(20) - 0.1, at(22) + 0.1], blot: at(16) + 0.2,
+    light: lin(at(24) - 0.1, at(29) - 0.1, t), read: 5 * lin(at(39), at(46) + 0.35, t), dim: s2(lin(at(18), at(23) + 0.4, t)), named: s2(lin(s.T.clip('C4').start + 0.5, s.T.clip('C4').start + 1, t)),
+  }));
+  QUOTE.forEach((page, k) => faded(ctx, k ? 1 : 1 - s2(lin(at(24) - 0.4, at(24) - 0.05, t)), (c) => page.forEach(([from, to, y, size, color]) => {
+    words(c, t, said.slice(from, to).map((word, i) => ({ ...word, w: `${from + i === 0 ? '“' : ''}${word.w}${from + i === said.length - 1 ? '”' : ''}` })), 84, y, { size, color });
+  })));
+};
+
 export default () => [
   { id: '3.01', draw: rustPicture, out: { k: 'fn', lead: 0.25, dur: 1, fn: (ctx, u, before, after) => dive(ctx, u, before, after, { shape: circlePts(HOLE.x, HOLE.y, HOLE.r - 4), a: [HOLE.x, HOLE.y, 2 * HOLE.r], b: [960, 540, 962], show: [0, 0.35], open: [0.3, 0.9] }) } },
   { id: '3.04', draw: mosaicPicture, out: { k: 'fn', lead: 0.7, dur: 1, fn: (ctx, u, before, after, t, s) => {
@@ -333,4 +352,5 @@ export default () => [
   } } },
   { id: '3.24', draw: clocksPicture, out: { k: 'fn', lead: 0, dur: 1.15, fn: (ctx, u, before, after) => { archiveWall(ctx); shrink(ctx, u, before, after, { shape: circlePts(REEL.x, REEL.y, REEL.r), a: [REEL.x, REEL.y, 2 * REEL.r], b: [960, 540, 2.1 * REEL.r], show: [0.02, 0.3], open: [0.3, 0.9] }); } } },
   { id: '3.26', draw: archivePicture, out: openInto(SCREEN) },
+  { id: '3.27', draw: recipePicture, out: closeInto },
 ];
