@@ -31,7 +31,7 @@ Auftrag Jakob (30.12.): Film darüber, wie man Superintelligenz bedient, mit wel
 Motor: Höhenanzeige. Bitte: Heizkostenrechnung der Mutter. (1) Einspruch schreiben. (2) Nie wieder Angst vor der Rechnung. (3) Für die ganze Straße, fast umsonst; Zahlen perfekt und falsch, wer prüft? (4) ab ~60 % Lösung: richtig bestellen, dann die gemeinsame Frage. Echter Versuch mit EINER KI (kein weiterer Drei-KI-Film). Länge etwa 16 bis 18 Min.
 
 ## Titel
-- **You're Asking AI for Too Little** (32, Empfehlung), Bildtext ASK FOR THE IMPOSSIBLE
+- **You're Asking AI for Too Little** (31, Empfehlung), Bildtext ASK FOR THE IMPOSSIBLE
 - You're Thinking Too Small for Superintelligence (47, nah an #75)
 - How to Use Superintelligence (Arbeitstitel; Anleitungs-Titel laut §8.9 schwach)
 
