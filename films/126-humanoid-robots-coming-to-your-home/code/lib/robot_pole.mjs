@@ -2,7 +2,7 @@
 import { form, halo, mix, mixHex, P, rgba, s2, scaled, sh, spline, trace, type } from '../../../../bausatz/index.mjs';
 import { SHELL, SOFTWARE } from './look.mjs';
 import { doorOn } from './robot_door.mjs';
-import { rubber, shell, tones } from './robot_skin.mjs';
+import { floorShade, rubber, shell, tones } from './robot_skin.mjs';
 import { add, lens, mix3, outlineOf, place, RAD, stack, tube } from './robot_solid.mjs';
 
 /** Units: 1000 = floor to the top of the screen. It looks towards z, there the arm goes out. */
@@ -32,7 +32,7 @@ function bonesOf({ yaw = 40, lift = 0.5, out = 0.3, droop = 0, look = 0, nod = 0
  * screen(ctx, { w, h }) draws on its little screen, origin in the middle · shine 0..1 = how bright the screen is · look = degrees the screen turns, seen from its body, nod −1..1 = up
  * light 0..1 = the small lamp on the mast, lamp = its colour (cyan: software) · tag = text on the tag, null = none, spin = radians it has turned · hat(ctx) = hangs on the hook, origin at its tip, y down
  * door = null, or options of chestDoor(): the tiny door in the mast. Without `inside` a folded note lies behind it, note 0..1 = it slides out · roll = pixels it has rolled, turns the wheels
- * l, r, shade, light colour as in giant() (tone = { l, r, shade, light }) · tint = one flat colour, for a silhouette · ground 0..1 = the dark under it
+ * l, r, shade, light colour as in giant() (tone = { l, r, shade, light }) · tint = one flat colour, for a silhouette · ground 0..1 = the short shadow at its wheels, away from the light
  * only = ['base', 'mast', 'arm', 'gripper', 'screen', 'door', 'tag', 'hook'] draws just these, for a close-up take a large h · eye, far, pitch = the lens, see giant(): from below { eye: 40, far: 1100, pitch: 0.5 }
  */
 export function pole(ctx, x, y, h, options = {}) {
@@ -91,7 +91,7 @@ export function pole(ctx, x, y, h, options = {}) {
       for (const { lines } of shown) for (const one of lines) form(c, one, tint);
       return;
     }
-    if (ground > 0) for (const [wide, alpha] of [[190, 0.8], [130, 1]]) halo(c, 0, -4, wide, P.ink, alpha * ground, { flat: 0.16, op: 'source-over', grain: 0.6 });
+    if (ground > 0) floorShade(c, see, [{ from: body.origin, to: body.origin, radius: 88, share: 1 }, ...[-1, 1].map((one) => ({ from: body.at(one * 95, 0, -16), to: body.at(one * 95, 0, 16), radius: 12, share: 1 }))], ground, { l: 1, r: 0.3, shade: 0.5, ...options.tone });
     for (const { paint } of shown) paint(c);
   });
 }
@@ -108,7 +108,7 @@ function line(c, points, width, colour) {
   c.restore();
 }
 
-/** A rubber wheel with three spokes at each side of the base */
+/** A rubber wheel at each side of the base, with four holes like a button. No spokes: three in a ring are the star of a car maker. */
 function wheel(part, see, body, one, rolled, tone) {
   const [inner, outer] = [body.at(one * 84, -WHEEL, 0), body.at(one * 106, -WHEEL, 0)];
   const tyre = outlineOf(see, tube(inner, outer, [[0, WHEEL], [22, WHEEL]], [6, 6]));
@@ -119,12 +119,14 @@ function wheel(part, see, body, one, rolled, tone) {
     rubber(c, tyre, tone);
     if (seen < 0.05) return;
     shell(c, disc(26), tone, { girth: 24 });
-    for (let i = 0; i < 3; i++) {
-      const angle = rolled / WHEEL + (i * 2 * Math.PI) / 3;
-      const rim = body.at(one * 106, -WHEEL - 21 * Math.cos(angle), 21 * Math.sin(angle));
-      line(c, [see(outer), see(rim)], 5, tone.joint);
+    for (let i = 0; i < 4; i++) {
+      const angle = rolled / WHEEL + (i * Math.PI) / 2;
+      const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+      form(c, Array.from({ length: 14 }, (_, j) => {
+        const turn = (j / 14) * 2 * Math.PI;
+        return see(body.at(one * 106, -WHEEL - 12 * cos + 4.6 * Math.cos(turn), 12 * sin + 4.6 * Math.sin(turn))).slice(0, 2);
+      }), tone.joint);
     }
-    form(c, disc(6), tone.joint);
   });
 }
 

@@ -1,6 +1,6 @@
 # Fragen an die drei KIs, Film #130
 
-Film: „I Gave 3 AIs $1 Trillion a Year to Fix the Planet“. Gleiche Serie wie #129, befragt werden Claude Opus 5.6, GPT-6.3 Astra und Gemini 4 Neon. Lino hat die Befragung am 29.12. freigegeben, höchstens 20 Euro fal-Kosten für den ganzen Film, möglichst weniger ([kosten.json](kosten.json)).
+Film: „I Gave 3 AIs $1 Trillion a Year to Fix the Planet“. Gleiche Serie wie #129, befragt werden Claude Opus 5.6, GPT-6.3 Astra und Gemini 4 Neon. Lino hat die Befragung am 29.12. freigegeben, höchstens 20 Euro fal-Kosten für die Befragung, möglichst weniger ([kosten.json](kosten.json)).
 
 ## Was anders ist als bei #129
 #129 ist ein Streit: Plan, Angriff, Verteidigung, Wahl. Hier wird mit einem festen Budget gespielt: Geld verteilen, dem Zweifler antworten, die Hälfte verlieren, weit in die Zukunft schauen, sich einigen. Aus dem Entwurf im Anruf sind „Wo liegen die anderen falsch?“ und „Welcher fremde Plan ist besser?“ in Runde 5 gewandert, die Überraschungsfrage in Runde 2. Neu ist die Kürzung in Runde 3.

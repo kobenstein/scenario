@@ -28,7 +28,7 @@ export function chestDoor(ctx, x, y, w, options = {}) {
 export function doorOn(c, at, { seam = 1, open = 0, hinge = 'right', handle = 0, light = 0, shoes = 0, inside = null, sign = null, label = null, intercom = null, tone = tones() } = {}) {
   const [joint, relief, blue, brass] = [[0, 0.45], [0.35, 0.62], [0.55, 0.9], [0.82, 1]].map(([from, to]) => Math.round(s2(lin(from, to, seam)) * 16) / 16);
   /** What stands out of the chest comes nearer to us and grows */
-  const near = (x, y, out = 0) => at((x * 560) / (560 - out), (y * 560) / (560 - out), out);
+  const near = (x, y, out = 0) => at((x * 560) / (560 - out), (y * 560) / (560 - out), out).slice(0, 2);
   const box = (x0, y0, x1, y1) => [near(x0, y0), near(x1, y0), near(x1, y1), near(x0, y1)];
   const flat = (x, y, draw) => { // a flat drawing in units of the door at one spot of the chest
     const [o, a, b] = [near(x, y), near(x + 1, y), near(x, y + 1)];

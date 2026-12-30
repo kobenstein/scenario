@@ -6,8 +6,21 @@ Artefakt „Feedbackraum · The Good Takeoff“: https://claude.ai/artifact/GELx
 1. Satz-Zeiten (Hörfassung oder Film): `python3 -I woerter.py <datei> w.json` (faster-whisper base.en), bei vorhandenem Skript `python3 -I skript_abgleich.py skript.md w.json a.json` (Sätze im Wortlaut des Skripts).
 2. `python3 -I feedback_room.py media <datei> --kind audio|video|thumb --film fNN --v N [--variant A|B|C] [--words a.json] [--note "…"] --out /home/user/frmedia > m.json` (Ausgabe unter /home/user, nicht /tmp).
    **Platz:** Der Raum fasst 1 GB und war am 26.12.2026 voll. Vor einem ganzen Film `list_assets` mit `limit: 1` aufrufen und `usage` lesen. Ein Film braucht so 180 bis 240 MB, mit `--mb 90` nur 90 MB (zwei Durchgänge, 720p, rund 10 Minuten). Löschen nur eigenes Material, auf das kein `media`-Eintrag mehr zeigt. Alte Fassungen anderer Filme nur mit Jakobs Okay.
+   **Aufräumen nach dem Start (30.12.2026):** Ist der Film live und liegt sein Master mit genau passender Größe in Google Drive, löscht der Film-Thread seine ganzen Film-Vorschauen selbst: zuerst den Eintrag `media/fNN-video-vN`, dann dessen Teile und Poster mit `delete_asset` (endgültig). Vorher prüfen, dass kein anderer Eintrag auf die Teile zeigt. Hörfassungen, Thumbnails, Jakobs Feedback und der Idea Dump bleiben. Danach `films/fNN` auf `live` mit `yt` stellen.
 3. Dateien aus `files` per `upload_asset` (slug oben) hochladen; im `doc` jede `parts[].file` durch `{url: "/_blob/<id>", bytes}` ersetzen, `poster` ebenso.
 4. `db_write` / `db_write_files`: `media/fNN-<kind><variant>-vN` = doc; `films/fNN` mergen: `no`, `title`, `stage` (stop1–stop4, live), `step` (1–11), `stepAt`, `updated`, `note`, `thread` (eigene Thread-id), `wait: "jakob"`, `need` (idea, title, script, thumbs, film). Antwortet Jakob, Schritt aus `need` nehmen; nichts offen → `wait`/`need` löschen.
+
+## Leitgedanken an Stopp 1 (sonst bleibt der Schritt „Idee“ leer)
+Pro Film ein Eintrag `ideas/fNN-vN`: `film`, `v`, `at` (ISO), `note` (ein Satz, worum es geht) und `options`, eine Liste mit `id` („1“, „2“ …), `angle` (Leitgedanke), `titles` (Liste), `pitch` (ein bis zwei Sätze), wahlweise `thumb` (Bildtext-Idee) und `rec: true` bei der Empfehlung. Erst eintragen, dann in `films/fNN` `need: ["idea"]` und `wait: "jakob"` setzen.
+
+## Übersicht „Titel & Thumbnails“ (Jakob 30.12.2026)
+
+Startseite des Raums. Rot umrandet ist nur, wo Jakobs Reaktion auf die neueste Fassung fehlt. Sobald er „Passt“ oder „Ändern“ drückt, geht das Rot weg.
+
+- **Thumbnails:** Jeder Film, der nicht `live` ist, erscheint von selbst, sobald `media/fNN-thumb<A|B|C>-vN` da ist. Eine neue Fassung (höheres `v`) wird wieder rot. `note` enthält „Titel: …“, das ist der gezeigte Paartitel.
+- **Titelwahl:** Rot, solange `films/fNN` `wait: "jakob"` und `need` mit `title` oder `idea` hat, `ideas/fNN-vN` existiert und Jakob noch nicht reagiert hat.
+- **Steuerung:** `config/overview`, Feld `films.fNN`: `title` (überschreibt), `slot` (Termin), `order`, `msg` (kurzer Hinweis), `done: true` (Jakob hat im Chat abgenommen, nie rot), `fin: true` (fertig, unten, nur ansehen), `after` (Zeit; nur neuere Fassungen zählen), `lino: true` (nur ansehen), `label` (eigener Status, zum Beispiel „Zurückgestellt“), `skip: true` (ausblenden). Vor dem Schreiben lesen und nur den eigenen Film ändern (`merge`).
+- **Reaktionen:** landen in `feedback` und wecken wie bisher den Feedbackraum-Thread. „Passt“ trägt `tags: ["hooked"]`. Ein Wunsch zum Titel hat `kind: "idea"` und `media: "fNN-title"`.
 
 ## Feedback lesen
 `db_query` collection `feedback` mit `film == fNN` (Felder `kind`, `media`, `t`, `x`, `y`, `s`, `quote`, `tags`, `text`, `scope` one|all, `status`). Eingearbeitet: `status: done`, `doneV`, `reply`; Scope `all` zusätzlich in REGELN.md/Skill, Feld `skill`. Knöpfe im Raum (Einarbeiten, Freigabe, Claude wecken) schreiben `jobs/<id>` und wecken den Feedbackraum-Thread, der sie an den Film-Thread weitergibt.

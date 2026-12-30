@@ -1,6 +1,8 @@
 // How the light falls on him: every part is one flat colour, the shadow side and the lit edges break up into grain. Same rules as the people of the kit.
-import { clamp, form, lin, mixHex, orbIn, rgba, s2, sh, trace, unit } from '../../../../bausatz/index.mjs';
+import { clamp, form, lin, mix, mixHex, orbIn, rgba, s2, sh, trace, unit } from '../../../../bausatz/index.mjs';
+import { fall as strip } from '../../../../bausatz/hands-light.mjs';
 import { SHELL } from './look.mjs';
+import { add, hull, mix3 } from './robot_solid.mjs';
 
 /** Where the light at the left and at the right edge of the picture comes from: a little from above */
 export const LEFT = [-0.88, -0.48];
@@ -36,22 +38,25 @@ const PLAIN = 0.6;
 const GRAIN = 0.6;
 const EASE = [[0, 1], [0.18, 0.86], [0.4, 0.55], [0.62, 0.26], [0.82, 0.08], [1, 0]];
 
+/** Grain as in sh(), from ready pictures as long as they are big enough: a third of the time. reach = how far the body goes to both sides, in units */
+const stippled = (x0, y0, x1, y1, colour, alpha, reach) => (c) => (Math.hypot(x1 - x0, y1 - y0) * unit() < 900 && reach ? strip(x0, y0, x1, y1, colour, alpha, reach) : sh(x0, y0, x1, y1, colour, alpha))(c);
+
 /** Straight shading from (x0, y0) to (x1, y1), like sh() of the kit, but calm. grain 0 = the plain gradient alone, for weak light */
-export const fall = (x0, y0, x1, y1, colour, alpha, grain = 1) => ({
+export const fall = (x0, y0, x1, y1, colour, alpha, grain = 1, reach = 0) => ({
   plain(c) {
     const gradient = c.createLinearGradient(x0, y0, x1, y1);
     for (const [at, share] of EASE) gradient.addColorStop(at, rgba(colour, (grain ? PLAIN : 1) * alpha * share));
     return gradient;
   },
-  grain: grain ? sh(x0, y0, x1, y1, colour, GRAIN * alpha) : null,
+  grain: grain ? stippled(x0, y0, x1, y1, colour, GRAIN * alpha, reach) : null,
 });
 /** Straight light on an outline: full on its edge towards d, gone `deep` units further in */
 export const side = (line, d, deep, colour, alpha, grain = 1) => {
   let far = -Infinity;
   for (const [x, y] of line) far = Math.max(far, x * d[0] + y * d[1]);
-  const { x, y } = boxOf(line);
+  const { x, y, wide, high } = boxOf(line);
   const shift = far - (x * d[0] + y * d[1]);
-  return fall(x + d[0] * shift, y + d[1] * shift, x + d[0] * (shift - deep), y + d[1] * (shift - deep), colour, alpha, grain);
+  return fall(x + d[0] * shift, y + d[1] * shift, x + d[0] * (shift - deep), y + d[1] * (shift - deep), colour, alpha, grain, 1.1 * Math.hypot(wide, high));
 };
 /** Light that lies round a full body like a crescent: full on the edge towards d. round = how far it reaches round the body, power = how fast it thins out */
 export const wrap = (line, d, colour, alpha, round = 0.6, power = 5, grain = 1) => {
@@ -160,4 +165,24 @@ export function rubber(c, line, tone) {
   form(c, line, tone.joint);
   edge(c, line, LEFT, 3, tone.jointLit, tone.l);
   edge(c, line, RIGHT, 3, tone.jointLit, tone.r);
+}
+
+/**
+ * The short shadow where something stands on the floor, falling away from the light. spots = [{ from, to, radius, share }] in space, y does not matter: rounded footprints
+ * l, r, shade as in giant(): the light says where it falls. cast = [x, z] says it directly, in units on the floor, z = towards us
+ */
+export function floorShade(c, see, spots, alpha, { l = 1, r = 0.35, shade = 0.5, cast = [96 * (l - r), mix(-26, 74, lin(0.4, 1, shade))] } = {}) {
+  const ring = ([x, , z], radius) => Array.from({ length: 20 }, (_, i) => see([x + radius * Math.cos((i / 20) * 2 * Math.PI), 0, z + radius * Math.sin((i / 20) * 2 * Math.PI)]).slice(0, 2));
+  for (const { from, to, radius, share } of spots) {
+    if (share <= 0) continue;
+    const sole = [...ring(from, radius), ...ring(to, radius)];
+    const middle = mix3(from, to, 0.5);
+    const [start, end] = [middle, add(middle, [1.2 * cast[0], 0, 1.2 * cast[1]])].map(see);
+    const reach = Math.hypot(end[0] - start[0], end[1] - start[1]);
+    const fallen = hull([...sole, ...sole.map(([x, y]) => [x + end[0] - start[0], y + end[1] - start[1]])]);
+    form(c, hull(sole), rgba(SHELL.visor, 0.8 * alpha * share));
+    const half = radius + 0.4 * Math.abs(to[0] - from[0]);
+    const [ux, uy] = [(end[0] - start[0]) / (reach || 1), (end[1] - start[1]) / (reach || 1)];
+    form(c, fallen, null, sh(start[0] + 0.3 * half * ux, start[1] + 0.3 * half * uy, end[0] + half * ux, end[1] + half * uy, SHELL.visor, 0.8 * alpha * share));
+  }
 }

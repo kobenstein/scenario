@@ -1,6 +1,6 @@
 // Your bathroom. The window and the ceiling have his size, everything you touch has yours.
-import { blob, canvas, form, limb, mix, P, plate, prng, rgba, mixHex, scaled, sh } from '../../../../bausatz/index.mjs';
-import { besides, block, box, grid, joints, mirrorImage, NORMAL, onto, openRoom, paintSurface, patch, smooth, throughOpening, tiles, tone } from './home_stage.mjs';
+import { blob, form, limb, mix, prng, rgba, mixHex, scaled, sh } from '../../../../bausatz/index.mjs';
+import { besides, block, box, grid, joints, mirrorImage, NORMAL, openRoom, page, paintSurface, patch, smooth, throughOpening, tiles, tone } from './home_stage.mjs';
 import { lightOf } from './home_light.mjs';
 
 const ROOM = { x: [-9.5, 4.9], back: 1.25, near: -13.6, ceiling: 6.15 };
@@ -308,7 +308,7 @@ export function bath({ view = 'eye', cam = {}, light = 'dawn', curtain = 0 } = {
     mirror(ctx, { x, y, h }, draw, alpha = 0.5) { mirrorImage(ctx, [x - h * 0.55, x + h * 0.55], y, h, draw, alpha); },
     /** Lettering on the back wall: draw(ctx) in px as at rest. The joints run over the letters, and they stay on the wall when the camera moves. */
     onWall(ctx, draw) {
-      const [letters, c] = canvas();
+      const [letters, c] = page('letters');
       draw(c);
       c.globalCompositeOperation = 'source-atop';
       joints(c, S0, WALL, { ...wallJoints, gap: 0.013 });
