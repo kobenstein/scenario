@@ -9,9 +9,9 @@ export const build = () => createFilm({
   typeGlides: true,
   // The five interview clips. Their frames lie outside the repository: bash audio/clip_frames.sh <clips> $CLIP_FRAMES
   clips: {
-    C6: { row: '2.08' },
+    C6: { row: '2.08', named: [4.1] }, // before that the source cuts to the interviewer
     C1: { row: '2.26' },
-    C7: { row: '4.08' },
+    C7: { row: '4.08', named: [[3.2, 6.33], [7.7]] }, // wide shot of both first, then the interviewer from 6.33 to 7.57
     C4: { row: '4.22' },
     C2: { row: '6.18' }, // a square picture, set into its drawn stage by audio/clip_stage.mjs
   },
