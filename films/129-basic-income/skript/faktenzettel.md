@@ -43,6 +43,8 @@
 32. LeAndra Estis, Saint Paul, $500 a month: bought a large sofa. Her brother had pancreatic cancer and died five months later, the family gathered at her home. Hearing, Minnesota House, 12 March 2024. [P1]
 33. 1,000 people got $1,000 a month for three years: 2.0 points fewer in work, 1.3 to 1.4 hours less a week, about $1,500 less own income a year. [NBER 32719](https://nber.org/papers/w32719)
 34. "What would you do if your income were taken care of?" World's largest poster, Geneva, 2016. [Guinness](https://guinnessworldrecords.com/news/charity/2016/5/swiss-group-creates-largest-poster-ever-to-support-vote-for-basic-income-429715)
+35. Tomas, Stockton, $500 a month, told by Mayor Michael Tubbs, Stanford, August 2020: "I was able to take time off work, take a risk, bet on myself, and now I have a better job with more benefits, less hours, and I'm able to do more with my kids." [P3]
+36. Ebony, Mississippi, $1,000 a month, told by Aisha Nyandoro, US Congress, 12 July 2023: "She is not only an entrepreneur, but she is also employing others." [P4]
 
 ---
 
@@ -57,4 +59,4 @@
 - **K1:** Gespräche, Weg A, Runde 2 bis 4. **K2:** Gespräche, Weg B, B1 bis B3: [Claude](../code/docs/gespraeche/claude.md), [Astra](../code/docs/gespraeche/astra.md), [Gemini](../code/docs/gespraeche/gemini.md).
 - **K3, K4:** Runden B4 und B5 in denselben Dateien, geprüft in [AUSWERTUNG.md](../code/docs/AUSWERTUNG.md).
 - **Für später:** Die amtliche Armutsgrenze beruht auf einem Essensbudget für Notzeiten von 1963, mal drei, seither nur an Preise angepasst ([HHS](https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/further-resources-poverty-measurement-poverty-lines-their-history/history-poverty-thresholds)).
-- **P1, P2:** Fundstellen im privaten Repo `good-takeoff-intern/uebergabe/129/`.
+- **P1 bis P4:** Fundstellen im privaten Repo `good-takeoff-intern/uebergabe/129/`.
