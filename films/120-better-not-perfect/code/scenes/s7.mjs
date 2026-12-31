@@ -3,17 +3,29 @@
 import {
   art, at, bk, blob, circlePts, clamp, dress, even, flatLook, form, glide, H, halo, memo, kf, lin, limb, mix, mixHex, morph, orb, orbIn, osc, P, personF, personS, q4, rgba, s2, scaled, sh, soft, spline, spring, type, W, worldDots, xo
 } from '../../../../bausatz/index.mjs';
-import { anlage, COAT, FLUR, flur, HOLZ, kindF, kindS, lampe, lichtkreis, LOCH, loeffel, MUSTER, NACHT, perle, pfosten, schuh, SCHUH, senkel, strich, WARM, WHO, zettel } from '../lib/f120_teile.mjs';
+import { anlage, COAT, FLUR, HOLZ, kindF, kindS, lampe, lichtkreis, LOCH, loeffel, MUSTER, NACHT, perle, pfosten, schuh, SCHUH, senkel, strich, WARM, WHO, zettel } from '../lib/f120_teile.mjs';
 import { hand, handAt, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { du, kamera, LEIT, leitbild, stimmeGross, SUCHE } from '../lib/hook_teile.mjs';
-import { handBild, hinaus, hinein, kante, loeffelMeer, schwenk, spalt, filmBild, stiftHand, werde, wolke, zweiFingerHand } from '../lib/s2_teile.mjs';
-import { abendTreppe, armF, geht, haendchen, hinein as inDing, kartenStapel, maedchen, milchstrasse, funkeln, posen, POSE3, STUFE } from '../lib/s3_teile.mjs';
+import { handBild, kante, loeffelMeer, schwenk, spalt, filmBild, stiftHand, werde, wolke, zweiFingerHand } from '../lib/s2_teile.mjs';
+import { abendTreppe, geht, haendchen, hinein as inDing, kartenStapel, maedchen, milchstrasse, funkeln, posen, POSE3, STUFE } from '../lib/s3_teile.mjs';
 import { schuhschachtel } from '../lib/s4_teile.mjs';
 import * as B from '../lib/s7_teile.mjs';
 
 const { poly, naht, nah, nur, blass, s16 } = B;
 const zieh = (u) => 0.6 * u + 0.4 * u * u * (3 - 2 * u); // a slow camera that never quite stands
 const zoom = (a, b, u) => Math.exp(mix(Math.log(a), Math.log(b), u));
+const ruck = (u) => (u < 0.5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2); // sets off softly, lands softly, quick in between
+/** The way of a camera along a thing that both pictures have. p, q = where the thing is in the old and in the new one: x, y, size */
+const entlang = (u, p, q) => { const r = zoom(p[2], q[2], u); const k = (r - p[2]) / (q[2] - p[2]); return [mix(p[0], q[0], k), mix(p[1], q[1], k), r]; };
+/** For folie: the frame of a picture that is drawn g times as large with its corner at (x, y) never shows an edge */
+const ohneRand = (c, x, y, g) => {
+  const [l, o, re, un] = [x, y, W - x - W * g, H - y - H * g];
+  const tief = (d, lang) => d + Math.min(6 * d, 0.34 * lang * g);
+  if (l > 0.1) B.verlauf(tief(l, W), 0, l, 0)(c);
+  if (o > 0.1) B.verlauf(0, tief(o, H), 0, o)(c);
+  if (re > 0.1) B.verlauf(W - tief(re, W), 0, W - re, 0)(c);
+  if (un > 0.1) B.verlauf(0, H - tief(un, H), 0, H - un)(c);
+};
 
 // ═══ S.01–S.03 · it is late ═══
 const spaet = {
@@ -24,20 +36,20 @@ const spaet = {
     const ring = q4(at(t, s.w('when to stop') - 0.25, 1.1, (x) => x));
     const warten = (h) => 0.34 * Math.max(0, Math.sin(t * 1.25 - h[2] * 0.62)) ** 2; // slow, like someone who waits
     const muster = (h, i) => { const o = MUSTER.offen(h, i) * clamp((ring * 1.15 - ((h[3] + 0.8) % 1)) * 14); return Math.max(warten(h) * (1 - 0.75 * ring), o) * an; };
-    nah(ctx, an > 0 ? drift : 1, 300, 760, (c) => {
+    const kam = an > 0 ? drift : 1;
+    const nick = 0.35 * at(t, s.w('very patient') - 0.2, 0.7) - 0.2 * at(t, s.w('when to stop'), 0.6);
+    const ich = (c, flach) => du(c, 1398, 1012, 590, { t, l: 0.1, r: 1, turn: -0.75, nod: -0.35 + nick, swing: osc(t, 0.14, 1, 1.5), flach });
+    nah(ctx, kam, 300, 760, (c) => {
       B.halle(c, t, { an, muster });
       if (an <= 0) return;
-      blass(c, an, () => {
-        // your shadow runs away from the lamp: over the floor and up the post
-        nur(c, [[-140, naht(-140)], [W + 140, naht(W + 140)], [W + 140, H + 140], [-140, H + 140]], () => c.drawImage(soft('s7 shade you', 1100, 260, (q) => form(q, [[1040, 150], [700, 96], [90, 40], [20, 66], [60, 104], [700, 178], [1040, 196]], rgba('#2a0f2e', 0.62)), 8), 350, 858, 1100, 260));
-        const nick = 0.35 * at(t, s.w('very patient') - 0.2, 0.7) - 0.2 * at(t, s.w('when to stop'), 0.6);
-        du(c, 1398, 1012, 590, { t, l: 0.1, r: 1, turn: -0.75, nod: -0.35 + nick, swing: osc(t, 0.14, 1, 1.5) });
-      });
+      // your shadow runs away from the lamp over the floor
+      blass(c, an, () => nur(c, [[-140, naht(-140)], [W + 140, naht(W + 140)], [W + 140, H + 140], [-140, H + 140]], () => { c.save(); c.globalAlpha *= 0.6; c.drawImage(soft('s7 shade you', 1240, 360, (q) => { q.translate(1060, 200); q.transform(0.3, 0.34, 1.5, 0.16, 0, 0); du(q, 0, 0, 590, { t: 0, flach: '#2a0f2e', turn: -0.75, nod: -0.3 }); }, 5), 338, 812, 1240, 360); c.restore(); }));
+      ich(c, an < 1 ? NACHT : null);
     });
+    if (an > 0 && an < 1) blass(ctx, an, (c) => c.drawImage(B.folie((q) => nah(q, kam, 300, 760, (p) => ich(p, null))), 0, 0)); // the light comes up on you as on the wall: first a dark shape, never see-through
     // someone else's banister, close to the lens
     blass(ctx, an, (c) => c.drawImage(soft('s7 banister', 420, H + 200, (q) => { form(q, limb([[330, -40], [250, 420], [190, 1260]], [54, 62, 74]), '#170c26', sh(400, 0, 250, 40, '#c9783c', 0.55)); }, 12), 1610 + 30 * zieh(lin(s.a, s.b, t)), -90, 420, H + 200));
   },
-  out: schwenk([0, H], { lead: 0.4, dur: 1.15 }),
 };
 
 // ═══ S.04–S.06 · the post grows into the night, and they are all sitting there ═══
@@ -46,6 +58,31 @@ const oben = (t, s) => {
   const v = zieh(lin(s.w('people'), s.b, t));
   return { pitch: mix(0.34, 0.462, u) + 0.004 * v, camY: mix(0.9, 6.27, u), camX: mix(1.2, 2.75, u) + 0.1 * v, f: zoom(640, 1430, u) * (1 + 0.035 * v), u };
 };
+/** The front of the post in the picture: where its foot is, and for every line of the picture its left and right edge */
+const vorn = (t, s) => {
+  const { pitch, camY, camX, f } = oben(t, s);
+  const { x, b, z } = LEIT;
+  const K = kamera({ y: camY, x: camX, pitch, f });
+  return { fuss: K.p(x, 0, z)[1], reihe: (y) => { const h = camY + Math.tan(Math.min(1.553, Math.atan((H / 2 - y) / f) + pitch)) * z; return [K.p(x - b / 2, h, z)[0], K.p(x + b / 2, h, z)[0]]; } };
+};
+/** The hall sinks into the dark, only the post keeps its light. It grows until it is the one in the night */
+spaet.out = { k: 'fn', lead: 0.4, dur: 1.15, fn(ctx, u, before, after, t, s) {
+  if (u <= 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const d = 1 + 0.065 * zieh(lin(s.a, s.b, t));
+  const [l0, r0, f0] = [300 + 570 * d, 300 + 702 * d, 760 + 124 * d]; // the post in the hall
+  const neu = vorn(t, { ...s, a: s.r('S.04'), b: s.r('S.07') });
+  const e = q4(lin(0.06, 0.74, u));
+  before(ctx);
+  form(ctx, B.ALLES, rgba('#070a24', s2(lin(0, 0.42, u))));
+  const bild = B.folie(before);
+  const n = 216;
+  const hoch = mix(f0, neu.fuss, e) / n;
+  for (let i = 0; i < n; i += 1) { const v = i / n; const [l1, r1] = neu.reihe(v * neu.fuss); const [l, r] = [mix(l0, l1, e), mix(r0, r1, e)]; ctx.drawImage(bild, l0, v * f0, r0 - l0, f0 / n, l, i * hoch, r - l, hoch + 0.8); }
+  const da = s2(lin(0.5, 0.97, u));
+  if (da > 0.004) { ctx.save(); ctx.globalAlpha *= da; ctx.drawImage(B.folie(after), 0, 0); ctx.restore(); }
+  return undefined;
+} };
 const ringOben = (t, s) => { // where the ring of light hangs in the picture: x, y, radius
   const { pitch, camY, camX, f } = oben(t, s);
   const [x, y, k] = kamera({ y: camY, x: camX, pitch, f }).p(LEIT.x, LEIT.marken[4] + 1.12, LEIT.z);
@@ -121,27 +158,41 @@ const zeigher = {
     const auf = clamp(at(t, s.w('change it back') - 0.12, 0.95, (x) => bk(x, 1.3)), 0, 1.1);
     const zug = q4(lin(s.w('let us') - 0.25, s.w('change it back') + 0.45, t));
     const v = zieh(lin(s.a, s.b, t));
-    nah(ctx, 1.03 + 0.05 * v, 980, 420, (c) => {
+    // you, from behind, one foot in a sock: both hands at the string, left beside the coat
+    const [x, y, h] = [1500, 1150, 640];
+    const lehn = 0.09 * zug * (1 - 0.6 * at(t, s.w('change it back') + 0.7, 0.5));
+    const [k, m, co, si] = [1.03 + 0.05 * v, h / 1000, Math.cos(lehn), Math.sin(lehn)];
+    const strasse = ([px, py]) => [980 + (x + m * (px * co - py * si) - 980) / k, 420 + (y + m * (px * si + py * co) - 420) / k]; // place on the figure → place in the street
+    const figur = ([px, py]) => { const [a, b] = [(980 + (px - 980) * k - x) / m, (420 + (py - 420) * k - y) / m]; return [a * co + b * si, b * co - a * si]; };
+    const rechts = [mix(-92, -258, zug), mix(-690, -506, zug)]; // first hidden in front of the coat, then it reaches out and pulls too
+    let links = rechts;
+    nah(ctx, k, 980, 420, (c) => {
       c.drawImage(B.blaueStrasse(), -100, -100);
       const warm = at(t, s.w('change it back') + 0.5, 0.6);
       if (auf > 0.5) { form(c, circlePts(976, 402, 34, 40), '#ffd88e', orb(976, 402, 40, '#fff8d8', 0.9)); form(c, poly(973, 368, 6, 68), '#7a3f34'); halo(c, 976, 402, 190, '#ffcf8a', 0.6 * warm); }
       const [ex, ey] = B.neuesDach(c, auf);
       const wind = (i, a = 0.07) => a * Math.sin(t * 1.5 + i * 2.1);
       // smaller tags on everything new: awning, door, balcony, lamp
-      for (const [x, y, w, i, line] of [[250, 736, 112, 1, 30], [470, 748, 104, 2, 34], [980, 710, 96, 3, 22], [1500, 560, 120, 4, 40], [1745, 566, 116, 5, 40], [1700, 700, 96, 6, 20]]) B.etikett(c, x, y, w, { sway: wind(i, 0.1), schnur: line, text: false, flip: i % 2 });
+      for (const [x, y, w, i, line] of [[250, 736, 112, 1, 30], [470, 748, 104, 2, 34], [980, 710, 96, 3, 22], [1356, 318, 112, 4, 66], [1745, 566, 116, 5, 40], [1700, 700, 96, 6, 20]]) B.etikett(c, x, y, w, { sway: wind(i, 0.1), schnur: line, text: false, flip: i % 2 });
       // the string from the free corner of the roof to your hand
-      const hand = [1352 + 30 * zug, 706 + 66 * zug];
+      const hand = strasse(rechts);
       const sag = mix(150, 6, zug) * (1 - lin(0.2, 0.7, auf)) + 120 * lin(0.5, 1, auf);
-      form(c, limb(spline([[ex, ey], [mix(ex, hand[0], 0.5), mix(ey, hand[1], 0.5) + sag], hand], 12), new Array(25).fill(2.6)), '#ffeec8');
+      const seil = spline([[ex, ey], [mix(ex, hand[0], 0.5), mix(ey, hand[1], 0.5) + sag], hand], 12);
+      form(c, limb(seil, new Array(seil.length).fill(2.6)), '#ffeec8');
+      const ende = spline([hand, strasse([rechts[0] - 12, rechts[1] + 60]), strasse([rechts[0] - 4 + 9 * Math.sin(t * 2.1), rechts[1] + 118])], 8);
+      form(c, limb(ende, new Array(ende.length).fill(2.6)), '#ffeec8'); // what is left of it hangs down from your hand
+      const lang = (i) => Math.hypot(seil[i][0] - seil[i - 1][0], seil[i][1] - seil[i - 1][1]);
+      let [n, weg] = [seil.length - 1, (mix(188, 112, zug) * m) / k];
+      for (; n > 1 && weg > lang(n); n -= 1) weg -= lang(n);
+      const q = weg / lang(n);
+      links = figur([mix(seil[n][0], seil[n - 1][0], q), mix(seil[n][1], seil[n - 1][1], q)]); // the other hand a bit further along the string
       if (auf < 0.98) B.etikett(c, mix(ex, hand[0], 0.16), mix(ey, hand[1], 0.16) + sag * 0.55, 128, { sway: wind(9, 0.12) - 0.4 * auf, schnur: 14, text: false });
     }, 0, 0);
-    // you, from behind, one foot in a sock
-    const [x, y, h] = [1500, 1150, 640];
-    const lehn = 0.09 * zug * (1 - 0.6 * at(t, s.w('change it back') + 0.7, 0.5));
+    const arm = (S, E, T, o) => { const d = 30 / Math.hypot(T[0] - E[0], T[1] - E[1]); B.armP(ctx, x, y, h, [S, E, [mix(T[0], E[0], d), mix(T[1], E[1], d)]], WHO.you.look, o); }; // the middle of the hand lies on T
     ctx.save(); ctx.translate(x, y); ctx.rotate(lehn); ctx.translate(-x, -y);
+    arm([112, -738], [136, -604 + 14 * zug], rechts, { l: 0, r: 0 }); // your arms are in front of you, so from behind the coat covers most of them
+    arm([-112, -738], [mix(-204, -182, zug), mix(-606, -588, zug)], links);
     du(ctx, x, y, h, { t, back: 1, l: 1, r: 0.2, shoe: false, arms: 'none', turn: -0.45, nod: 0.35 + 0.3 * auf });
-    B.armP(ctx, x, y, h, [[-128, -742], [-218 - 10 * zug, -640 + 40 * zug], [-196 + 30 * zug, -704 + 116 * zug]], WHO.you.look);
-    B.armP(ctx, x, y, h, [[122, -742], [60, -596 + 20 * zug], [-90 + 10 * zug, -664 + 130 * zug]], WHO.you.look, { l: 0.5 });
     ctx.restore();
     // the big one, right in front of us
     const nahSway = 0.045 * Math.sin(t * 1.3);
@@ -237,8 +288,8 @@ const zweiWelten = {
     B.leiter(ctx, [gx - 690, 1010], [gx - 380, 210], 62, 17);
     B.leiter(ctx, [gx + 120, 1010], [gx + 60, 640], 44, 9);
     const wo = [
-      ['F', gx - 540, 690, 190, 'captain', 1.2], ['S', gx - 240, 92, 176, 'woman1926', 0], ['S', gx + 20, 26, 170, 'engineer', 1], ['K', gx + 240, 104, 130, 'boy', 0], ['F', gx + 470, 200, 168, 'father', -1],
-      ['F', gx + 610, 450, 170, 'old', 0.5], ['S', gx + 460, 700, 172, 'rival', 0], ['K', gx + 590, 700, 128, 'daughter', 0], ['F', gx + 480, 950, 176, 'you', 0.6], ['F', gx + 96, 800, 172, 'engineer', -1],
+      ['F', gx - 540, 690, 190, 'father', 1.2], ['S', gx - 240, 92, 176, 'woman1926', 0], ['S', gx + 20, 26, 170, 'engineer', 1], ['K', gx + 240, 104, 130, 'boy', 0], ['F', gx + 470, 200, 168, 'woman1926', -1],
+      ['F', gx + 610, 450, 170, 'captain', 0.5], ['S', gx + 460, 700, 172, 'rival', 0], ['K', gx + 590, 700, 128, 'daughter', 0], ['F', gx + 480, 950, 176, 'you', 0.6], ['F', gx + 96, 800, 172, 'engineer', -1],
     ];
     wo.forEach(([kind, x, y, h0, who, turn], i) => {
       const h = h0 * 1.3;
@@ -251,11 +302,13 @@ const zweiWelten = {
     for (const [x, y] of [[gx - 380, 150], [gx + 300, 236], [gx + 420, 480], [gx + 640, 730], [gx - 40, 560]]) { halo(ctx, x, y, 120, '#ffe2a0', 0.85); form(ctx, circlePts(x, y, 10, 20), '#fffbe2'); }
     ctx.restore();
   },
-  out: werde({ from: () => circlePts(1230, 520, 500, 120), to: () => circlePts(700, 430, 585, 120), open: 'form', push: 1.05, lead: 0.4, dur: 1.06, skin: (c, pts, e) => { form(c, pts, rgba('#3b2a3e', lin(0.05, 0.6, e))); const [cx, cy] = [mix(1230, 700, e), mix(520, 430, e)]; const r = mix(500, 585, e); LOCH.forEach(([x, y], i) => { const g = 0.9 * (0.3 + 0.7 * ((i * 37) % 10) / 10); halo(c, cx + x * r, cy + y * r, r * 0.09, mixHex('#ffe2a0', P.c1, s16(e)), g, { grain: 0 }); form(c, circlePts(cx + x * r, cy + y * r, r * 0.03, 16), mixHex('#fff4c8', '#c9f6ff', s16(e))); }); } }),
+  out: werde({ from: () => circlePts(1230, 520, 500, 120), to: (t, s) => circlePts(...platte13(t, s), 120), open: 'form', push: 1.05, back: 1, lead: 0.4, dur: 1.06, skin: (c, pts, e) => { form(c, pts, rgba('#3b2a3e', lin(0.05, 0.6, e))); const xs = pts.map((p) => p[0]); const ys = pts.map((p) => p[1]); const r = (Math.max(...xs) - Math.min(...xs)) / 2; const [cx, cy] = [Math.min(...xs) + r, Math.min(...ys) + r]; LOCH.forEach(([x, y], i) => { const g = 0.9 * (0.3 + 0.7 * ((i * 37) % 10) / 10); halo(c, cx + x * r, cy + y * r, r * 0.09, mixHex('#ffe2a0', P.c1, s16(e)), g, { grain: 0 }); form(c, circlePts(cx + x * r, cy + y * r, r * mix(0.03, 0.045, e), 16), mixHex('#fff4c8', '#c9f6ff', s16(e))); }); } }),
 };
-const werkzeug = (i) => (c) => { if (i % 3 === 0) { form(c, poly(-8, -150, 16, 190), '#8a5a34'); form(c, poly(-46, -186, 92, 44), '#8f9ac8', sh(-50, 0, 0, 0, '#ffffff', 0.7)); } else { form(c, poly(-70, -20, 140, 90), i % 2 ? '#d8685a' : '#c98b4a', sh(-74, 0, 20, 0, '#ffe6b0', 0.7)); } };
+const werkzeug = (i) => (c) => { if (i % 3 === 0) { form(c, poly(-8, -150, 16, 190), '#8a5a34'); form(c, poly(-46, -186, 92, 44), '#8f9ac8', sh(-50, 0, 0, 0, '#ffffff', 0.7)); } else { form(c, poly(-70, -20, 140, 90), i % 2 ? '#5a8fb8' : '#c98b4a', sh(-74, 0, 20, 0, '#ffe6b0', 0.7)); } };
 
 // ═══ S.13–S.14 · and when should I stop? ═══
+const kam13 = (t, s) => 1.02 + 0.075 * zieh(lin(s.r('S.13'), s.r('S.15'), t));
+const platte13 = (t, s) => { const k = kam13(t, s); return [1100 + (640 - 1100) * k, 520 + (430 - 520) * k, 560 * k]; }; // the intercom in the picture: x, y, radius
 const schalterBild = {
   id: 'S.13',
   draw(ctx, t, s) {
@@ -265,7 +318,7 @@ const schalterBild = {
     const laut = lin(-0.1, 0.1, sagt) * (1 - lin(ende - 0.05, ende + 0.3, t));
     const glimmt = lin(ende - 0.1, ende + 0.4, t) * (0.72 + 0.28 * Math.sin(t * 3.4));
     const reden = MUSTER.sprechen(t, 1);
-    nah(ctx, 1.02 + 0.075 * v, 1100, 520, (c) => {
+    nah(ctx, kam13(t, s), 1100, 520, (c) => {
       c.drawImage(B.schalterWand(), -100, -100);
       stimmeGross(c, t, { muster: (h, i) => Math.max(laut * reden(h, i), i === 0 ? glimmt : 0), x: 640, y: 430, r: 560, wand: false });
       halo(c, 640, 430, 260, P.c1, 0.4 * glimmt);
@@ -273,28 +326,53 @@ const schalterBild = {
     });
     const { x, y } = B.SCHALTER;
     const zitter = 2.4 * Math.sin(t * 2.1);
-    ctx.drawImage(soft('s7 hand shade', 900, 800, (q) => form(q, limb([[150, 170], [420, 400], [880, 760]], [66, 120, 170]), rgba('#04061c', 0.6)), 26), x - 240, y - 150, 900, 800);
-    const hier = memo('s7 switch tip', () => handAt(0, 0, 560, SCHALTHAND));
-    handBild(ctx, 's7 switch', x + 26 - hier.index[0] + 14 * v, y - 96 - hier.index[1] + zitter, 560, { ...SCHALTHAND, arm: [1.7, 2.3] });
+    const weg = lin(s.b - 0.4, s.b + 0.12, t) ** 2; // you take your hand down while the camera goes back
+    if (weg < 1) {
+      ctx.drawImage(soft('s7 hand shade', 900, 800, (q) => form(q, limb([[150, 170], [420, 400], [880, 760]], [66, 120, 170]), rgba('#04061c', 0.6)), 26), x - 240 + 900 * weg, y - 150 + 760 * weg, 900, 800);
+      const hier = memo('s7 switch tip', () => handAt(0, 0, 560, SCHALTHAND));
+      handBild(ctx, 's7 switch', x + 26 - hier.index[0] + 14 * v + 760 * weg, y - 96 - hier.index[1] + zitter + 700 * weg, 560, { ...SCHALTHAND, arm: [1.7, 2.3] });
+    }
   },
-  out: hinaus([476 - 640 * (78 / 560), 330 - 430 * (78 / 560), 1920 * (78 / 560)], { mask: circlePts(476, 330, 80, 120), lead: 0.4, dur: 1.15 }),
+  /** The camera goes back: the big intercom becomes the small one on the wall of the hall. The two lie on each other all the time, only the light changes: it comes from the lamp that enters on the right */
+  out: { k: 'fn', lead: 0.4, dur: 1.15, fn(ctx, u, before, after, t, s) {
+    if (u <= 0) return before(ctx);
+    if (u >= 1) return after(ctx);
+    const [A, Z] = [platte13(t, s), platte15(t, s)];
+    const [x, y, r] = entlang(q4(lin(0.06, 1, u)), A, Z);
+    const [ga, gz] = [r / A[2], r / Z[2]];
+    nah(ctx, gz, Z[0], Z[1], after, x - Z[0], y - Z[1]);
+    const weit = s2(lin(0.02, 0.6, u)); // how far the light of the lamp reaches
+    if (weit >= 1) return undefined;
+    const cam = kam15(t, s);
+    const [lx, ly] = [x + (960 + (604 - 960 - cam.x) * cam.z - Z[0]) * gz, y + (540 + (300 - 540 - cam.y) * cam.z - Z[1]) * gz];
+    const R = 3100 * weit;
+    ctx.drawImage(B.folie((c) => nah(c, ga, A[0], A[1], before, x - A[0], y - A[1]), (c) => {
+      const g = c.createRadialGradient(lx, ly, Math.max(0, R - 1000), lx, ly, Math.max(1, R));
+      for (const [q, a] of [[0, 0], [0.25, 0.1], [0.5, 0.5], [0.75, 0.9], [1, 1]]) g.addColorStop(q, `rgba(0,0,0,${a})`);
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      ohneRand(c, x - A[0] * ga, y - A[1] * ga, ga);
+    }), 0, 0);
+    return undefined;
+  } },
 };
 const SCHALTHAND = { look: WHO.you.look, pose: { ...POSE.relaxed, index: [6, 12, 14, 8] }, yaw: 168, pitch: 0, roll: -38, side: 'right', l: 0.15, r: 1, elbow: [1.7 * 560, 2.3 * 560] };
 
 // ═══ S.15 · ask me again tomorrow ═══
+const kam15 = (t, s) => { const v = zieh(lin(s.r('S.15'), s.r('S.16'), t)); return { x: -46 + 60 * v, y: -30 - 26 * v, z: 1.0 + 0.03 * v }; };
+const platte15 = (t, s) => { const cam = kam15(t, s); return [960 + (430 - 960 - cam.x) * cam.z, 540 + (300 - 540 - cam.y) * cam.z, 78 * cam.z]; }; // the same intercom, far away
 const insBett = {
   id: 'S.15',
   draw(ctx, t, s) {
     const bett = s.w('go to bed');
     const aus = lin(bett + 0.12, bett + 0.34, t); // the light goes out
-    const v = zieh(lin(s.a, s.b, t));
-    const cam = { x: -46 + 60 * v, y: -30 - 26 * v, z: 1.0 + 0.03 * v };
+    const cam = kam15(t, s);
     const steigt = lin(s.a - 0.2, bett + 0.9, t);
     abendTreppe(ctx, t, {
       cam, nacht: true, rail: 0, between: (c) => {
         const i = 0.4 + 5.2 * steigt; // which step
         const [x, y] = [STUFE(0).x + 178 * i + 60, STUFE(0).y - 132 * Math.min(6, Math.floor(i) + s2(lin(0.45, 0.95, i % 1)))];
         lampe(c, 604, 300, { on: 1 - aus, t });
+        B.schalter(c, { x: 543, y: 318, r: 17.8 }, 1 - aus); // the switch your hand was on
         anlage(c, 430, 300, 78, { muster: (h, k) => MUSTER.offen(h, k) * Math.max(0.25 + 0.2 * Math.sin(t * 1.4), aus), l: 1 - aus, right: 1 - aus, glow: 1 });
         form(c, (q) => blob(q, [[x - 30, y + 2], [x + 120, y + 2], [x + 240, y - 132 * 0.9], [x + 260, y - 420], [x + 190, y - 440], [x + 120, y - 150]]), rgba('#120a2a', 0.34));
         personS(c, x, y, 540, { t, ...WHO.you, look: { ...WHO.you.look, shoe: '#efe3c8' }, ph: i * 0.5, amp: 0.75, l: 1 - 0.8 * aus, r: 0.2, bow: 0.05, nod: 0.1, arms: 'down' });
@@ -302,50 +380,106 @@ const insBett = {
     });
     if (aus > 0) form(ctx, B.ALLES, rgba('#050822', 0.8 * aus));
     // in the dark only the ring stays
-    const [rx, ry] = [960 + (430 - 960 - cam.x) * cam.z, 540 + (300 - 540 - cam.y) * cam.z];
-    if (aus > 0) { halo(ctx, rx, ry, 620, P.c2, 0.42 * aus); lichtkreis(ctx, rx, ry, 54 * cam.z, { offen: 1, a: aus * (1 - lin(s.b - 0.45, s.b - 0.3, t)), wide: 0.12 }); }
+    const [rx, ry] = platte15(t, s);
+    if (aus > 0) { halo(ctx, rx, ry, 620, P.c2, 0.42 * aus); lichtkreis(ctx, rx, ry, 54 * cam.z, { offen: 1, a: aus, wide: 0.12 }); }
     // two shoes in front of us, side by side
     const l = 1 - aus;
-    const faellt = 1 - at(t, s.r('S.15') - 0.15, 0.42, (x) => x * x);
-    const kipp = -0.13 * Math.max(0, faellt) + 0.035 * Math.sin((t - s.r('S.15') - 0.27) * 16) * Math.exp(-Math.max(0, t - s.r('S.15') - 0.27) * 6) * (faellt > 0 ? 0 : 1);
+    const steht = s.w('tomorrow') + 0.2; // the second shoe stands beside the first
+    const faellt = 1 - at(t, steht - 0.42, 0.42, (x) => x * x);
+    const kipp = -0.13 * Math.max(0, faellt) + 0.035 * Math.sin((t - steht) * 16) * Math.exp(-Math.max(0, t - steht) * 6) * (faellt > 0 ? 0 : 1);
     ctx.drawImage(soft('s7 shoes shade', 1300, 260, (q) => form(q, limb([[80, 150], [660, 130], [1220, 140]], [60, 84, 40]), rgba('#050822', 0.75)), 16), -40, 890, 1300, 260);
     schuh(ctx, 470, 1000, 560, { swing: 0.05 * Math.sin(t * 1.2), l: 0.12 + 0.2 * l, r: 0.15 + 0.85 * l });
-    schuh(ctx, 640, 1052 - 170 * faellt, 610, { rot: kipp, swing: 0.5 * faellt + 0.12 * Math.sin((t - s.a) * 5) * Math.exp(-(t - s.a) * 1.1), l: 0.12 + 0.2 * l, r: 0.15 + 0.85 * l });
+    schuh(ctx, 640, 1052 - 240 * faellt, 610, { rot: kipp, swing: 0.5 * faellt + 0.12 * Math.sin((t - s.a) * 5) * Math.exp(-(t - s.a) * 1.1), l: 0.12 + 0.2 * l, r: 0.15 + 0.85 * l });
     if (aus > 0) for (const [x, y, w] of [[720, 880, 240], [560, 850, 170]]) halo(ctx, x, y, w, P.c2, 0.24 * aus, { flat: 0.5 });
   },
-  out: werde({ from: () => circlePts(480, 330, 54, 120), to: () => circlePts(SONNE7[0], SONNE7[1], SONNE7[2], 120), open: 'form', push: 1.35, lead: 0.45, dur: 1.3, skin: (c, pts, e) => { const xs = pts.map((p) => p[0]); const ys = pts.map((p) => p[1]); const r = (Math.max(...xs) - Math.min(...xs)) / 2; const [x, y] = [Math.min(...xs) + r, Math.min(...ys) + r]; halo(c, x, y, r * 4, mixHex(P.c2, '#ffb65c', s16(e)), 0.5 + 0.4 * e); if (e > 0.2) form(c, circlePts(x, y, r), rgba(mixHex('#0b1238', '#fff4d0', s16(e)), lin(0.2, 0.8, e))); blass(c, 1 - lin(0.5, 1, e), () => lichtkreis(c, x, y, r, { offen: 1 - lin(0.1, 0.6, e), wide: 0.12 })); } }),
+  /** Fifty years in one sweep: the place stays, the evening sun comes over it from the door, and she sits there */
+  out: { k: 'fn', lead: 0.45, dur: 1.3, fn(ctx, u, before, after) {
+    if (u <= 0) return before(ctx);
+    if (u >= 1) return after(ctx);
+    before(ctx);
+    const x = mix(-560, W + 560, 0.3 * u + 0.7 * s2(u)); // where the front of the light crosses the middle of the picture. It leans like the sunbeams
+    const [nx, ny] = [Math.cos(0.32), -Math.sin(0.32)];
+    const P1 = (d) => [x + nx * d, H / 2 + ny * d];
+    ctx.drawImage(B.folie(after, B.verlauf(...P1(-190), ...P1(150))), 0, 0);
+    const glut = Math.sin(Math.PI * u) ** 0.5;
+    for (const [d, a] of [[-330, 0.5], [150, 0.34]]) form(ctx, B.ALLES, null, (c) => { const g = c.createLinearGradient(...P1(-20), ...P1(d)); g.addColorStop(0, rgba('#ffd890', a * glut)); g.addColorStop(1, rgba('#ffd890', 0)); c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = g; c.beginPath(); const [mx, my] = P1(-20); const far = Math.sign(d) * 2600; c.moveTo(mx - ny * 2200, my + nx * 2200); c.lineTo(mx + ny * 2200, my - nx * 2200); c.lineTo(mx + ny * 2200 + nx * far, my - nx * 2200 + ny * far); c.lineTo(mx - ny * 2200 + nx * far, my + nx * 2200 + ny * far); c.closePath(); c.fill(); c.restore(); });
+    return undefined;
+  } },
 };
-const SONNE7 = [972, 132, 96];
 
-// ═══ S.16–S.17 · fifty years later ═══
+// ═══ S.16–S.17 · fifty years later, the same stairs ═══
+const kam16 = (t, s) => {
+  const von = kam15(t, s);
+  const u = q4(lin(s.r('S.16') + 0.55, s.w('machine') + 0.15, t));
+  return { x: mix(von.x, -204, u), y: mix(von.y, 4, u), z: zoom(von.z, 1.5, u) * (1 + 0.035 * zieh(lin(s.w('machine'), s.r('S.18') + 0.5, t))) };
+};
+const SITZT16 = [1030, 770, 575]; // her hip on the first step, her height
+const BLATT16 = [806, 686, 250, -0.06]; // the pad on her knees: middle, width, turn
+const blattOrt16 = (t, s) => { const { x, y, z } = kam16(t, s); return [960 + (BLATT16[0] - 960 - x) * z, 540 + (BLATT16[1] - 540 - y) * z, BLATT16[2] * z]; };
 const frage = {
   id: 'S.16',
-  draw(ctx, t, s) {
-    const v = zieh(lin(s.a, s.b, t));
+  draw(ctx, t, s, { blatt = 1 } = {}) {
     const spricht = Math.max(at(t, s.w('puts') - 0.1, 0.3) * (1 - at(t, s.w('machine') + 0.5, 0.3)), at(t, s.r('S.17'), 0.2) * (1 - at(t, s.we('to stop') + 0.1, 0.3)));
-    const z = 1.7;
-    nah(ctx, 1 + 0.035 * v, 600, 400, (q) => {
-      q.save();
-      q.translate(-1025, -76);
-      q.scale(z, z);
-      flur(q, t, { wann: 'abend', marks: 6, seite2: 3, muster: (h, i) => (i === 0 ? 0.55 + 0.2 * Math.sin(t * 2) : 0) + 0.75 * spricht * Math.max(0, Math.sin(t * 9 - h[2] * 1.4)) });
-      nur(q, poly(1016, 82, 318, 74), (c) => { halo(c, 1175, 122, 330, '#fff4c8', 0.95); form(c, circlePts(1175, 122, 56), '#fffbe2'); });
-      q.save(); q.globalCompositeOperation = 'screen'; // the sun through the light over the door
-      for (let i = 0; i < 4; i += 1) form(q, [[1030 + i * 78, 90], [1094 + i * 78, 90], [900 + i * 210 - 120, 900], [690 + i * 210 - 120, 900]], rgba('#ffb45c', 0.13 + 0.02 * Math.sin(t * 0.8 + i)));
-      q.restore();
-      q.restore();
+    const schreib = lin(s.w('puts') - 0.1, s.w('machine') + 0.4, t);
+    const zug = q4(lin(s.w('good enough') - 0.05, s.w('good enough') + 0.55, t));
+    abendTreppe(ctx, t, {
+      cam: kam16(t, s), marks: 6, rail: 0, between: (c) => {
+        lampe(c, 604, 300, { on: 0, t });
+        B.schalter(c, { x: 543, y: 318, r: 17.8 }, 0);
+        // the same intercom. It listens: the rings run inwards while she speaks
+        anlage(c, 430, 300, 78, { muster: (h, i) => Math.max(MUSTER.offen(h, i) * (0.5 + 0.12 * Math.sin(t * 2)) * (1 - 0.7 * spricht), spricht * clamp(0.32 + 0.62 * Math.sin(t * 9 + h[2] * 1.3))), l: 0.4, right: 1, glow: 1 });
+        // the sun lies on her and on the steps, her shadow goes up the stairs
+        halo(c, 860, 560, 620, '#ffd58a', 0.5);
+        const [hx, hy, h] = SITZT16;
+        const m = h / 1000;
+        form(c, (q) => blob(q, [[hx - 60, hy + 26, 1], [hx + 84, hy + 26, 1], [hx + 92, hy - 106], [hx + 262, hy - 110], [hx + 270, hy - 236], [hx + 372, hy - 250], [hx + 330, hy - 322], [hx + 160, hy - 300], [hx + 40, hy - 120]]), rgba('#5a2440', 0.3));
+        const nick = 0.05 * Math.sin(t * 5.2) * spricht;
+        const [bx, by, bw, dreh] = BLATT16;
+        const L = ([X, Y]) => [(hx - X) / m, (Y - hy) / m]; // a place in the picture → her own measure, she looks to the left
+        const auf = (px, py) => [bx + (bw / 600) * (px * Math.cos(dreh) - py * Math.sin(dreh)), by + (bw / 600) * (px * Math.sin(dreh) + py * Math.cos(dreh))]; // a place on the pad
+        const zeit = schreib * 2.35; // the first line, the way back, the second line
+        const [z1, weg, z2] = [clamp(zeit), ruck(lin(0.98, 1.37, zeit)), clamp(zeit - 1.35)];
+        const schrift = auf(mix(mix(-246, 196, z1), mix(-246, 74, z2), weg), -232 + 100 * weg + 14 * Math.sin(t * 26) * (schreib < 1 ? 1 : 0) * (1 - Math.sin(Math.PI * weg)));
+        const unter = auf(mix(-240, 190, zug), -194);
+        const ruht = auf(400, 118); // on her lap, clear of the pad
+        const zu = q4(lin(s.w('machine') + 0.35, s.w('machine') + 0.85, t)) * (1 - q4(lin(s.w('good enough') - 0.45, s.w('good enough') - 0.05, t))) + q4(lin(s.w('good enough') + 0.55, s.w('good enough') + 1.0, t));
+        const spitze = [0, 1].map((k) => mix(t < s.w('good enough') - 0.45 ? schrift[k] : unter[k], ruht[k], zu)); // where her pencil is
+        const griff = [spitze[0] + 17, spitze[1] + 20];
+        const ell = [mix(griff[0], hx, 0.5) + 34, Math.max(griff[1], hy - 100) + 30 - 64 * zu];
+        maedchen(c, hx, hy, h, { ...POSE3.sitzt, lean: 0.1 + 0.012 * Math.sin(t * 1.6), head: -0.12 - 0.2 * spricht + nick, aN: [L(ell), L(griff)], aF: [[150, -60], L(auf(-120, 356))], lN: [[214, -20], [232, 224]], lF: [[232, -8], [266, 228]], toeN: 0, toeF: 0 }, {
+          t, flip: true, l: 0.35, r: 1, shoes: 1, held: (q, [ax, ay], turn) => {
+            q.save(); q.scale(-1, 1);
+            const [cx, cy] = [(bx - hx) / m, (by - hy) / m];
+            if (blatt) B.frageblatt(q, cx, cy, bw / m, { rot: dreh, u: (z1 + z2) / 2, strich: zug });
+            form(q, limb([[(spitze[0] - hx) / m, (spitze[1] - hy) / m], [(spitze[0] - hx) / m + 50, (spitze[1] - hy) / m - 74], [(spitze[0] - hx) / m + 74, (spitze[1] - hy) / m - 110]], [3, 12, 12], 12), '#d79f38', sh((spitze[0] - hx) / m - 10, 0, (spitze[0] - hx) / m + 60, 0, '#fff0b8', 0.7));
+            q.restore();
+            haendchen(q, ax - 14 * Math.cos(turn), ay - 14 * Math.sin(turn), turn, WHO.girl.look.skin, false, 1.05);
+          },
+        });
+      },
     });
-    halo(ctx, SONNE7[0], SONNE7[1], 700, '#ffd58a', 0.6);
-    // she stands on the stairs with her back to us, in the last light
-    const nick = 0.12 * Math.sin(t * 5.2) * spricht;
-    kindF(ctx, 1560, 1300, 1190, { t, back: 1, shoes: 1, turn: -0.75 + 0.35 * at(t, s.r('S.17') - 0.2, 0.7), nod: 0.15 + nick, arms: 'none', l: 1, r: 0.5 });
-    const schreib = lin(s.w('puts') + 0.1, s.w('question') + 0.75, t);
-    const [bx, by] = [900, 700 + 6 * Math.sin(t * 1.4)];
-    B.frageblatt(ctx, bx, by, 520, { rot: -0.09 + 0.012 * Math.sin(t * 1.1), u: schreib, strich: q4(lin(s.w('good enough') - 0.05, s.w('good enough') + 0.55, t)) });
-    armF(ctx, 1560, 1300, 1190, -1, [[-306, -446], [-374 + 5 * Math.sin(t * 1.4), -424]], { l: 1 });
+    halo(ctx, 240, 160, 900, '#ffe0a0', 0.3);
   },
-  out: hinein([351, 543, 305], { mask: circlePts(393, 610, 83, 120), lead: 0.45, dur: 1.15 }),
+  /** Her question comes up to the lens, for a moment there is nothing else, then it stands on the ledge beside the big intercom */
+  out: { k: 'fn', lead: 0.45, dur: 1.15, fn(ctx, u, before, after, t, s) {
+    if (u <= 0) return before(ctx);
+    if (u >= 1) return after(ctx);
+    const M = [1062, 1262, 2300, 0.012];
+    const teil = u < 0.47;
+    const k18 = kam18(t, s);
+    const steigt = 116 * (1 - lin(0.8, 1, u) ** 2); // she lifts it over the stack and lets it slip down behind it
+    const [von, nach] = teil ? [[...blattOrt16(t, s), BLATT16[3]], M] : [M, [760 + (BLATT18[0] - 760) * k18, 520 + (BLATT18[1] - steigt - 520) * k18, BLATT18[2] * k18, BLATT18[3]]];
+    const k = teil ? s2(lin(0, 0.47, u)) : 1 - (1 - s2(lin(0.47, 0.84, u))) ** 1.4;
+    const [x, y, w] = entlang(k, von, nach);
+    const rot = mix(von[3], nach[3], k);
+    if (teil) nah(ctx, 1 + 0.25 * k, von[0], von[1], (c) => frage.draw(c, t, s, { blatt: 0 }));
+    else zaehlen.draw(ctx, t, { ...s, a: s.r('S.18'), b: s.r('S.25') }, { blatt: u < 0.8 ? 0 : [760 + (x - 760) / k18, 520 + (y - 520) / k18, w / k18, rot] });
+    if (u < 0.8) B.frageblatt(ctx, x, y, w, { rot, u: 1, strich: 1 });
+    return undefined;
+  } },
 };
+const BLATT18 = [868, 706, 218, 0.035]; // the sheet on the ledge, in the wall's own measure
+const kam18 = (t, s) => 1.02 + 0.075 * zieh(lin(s.r('S.18'), s.r('S.25'), t));
 
 // ═══ S.18–S.24 · she counts, and nothing comes ═══
 const MAEDCHENHAND = { ...WHO.girl.look, coat: ['#efe3c8', '#fffaf0', '#a08a78'] };
@@ -356,31 +490,31 @@ const ZAEHLT = (n) => { // n fingers up: index, middle, ring, little, then the t
 };
 const zaehlen = {
   id: 'S.18',
-  draw(ctx, t, s) {
+  draw(ctx, t, s, { blatt = BLATT18 } = {}) {
     const worte = ['One', 'Two', 'Three', 'Four', 'Five'].map((w, i) => s.r(`S.${19 + i}`));
     const auf = s.w('straight');
-    const v = zieh(lin(s.a, s.b, t));
     const gerade = q4(lin(auf - 0.35, auf + 0.45, t));
     // four seconds: that is how long it always took
     const sucht = lin(worte[4] - 0.1, worte[4] + 0.4, t);
     const muster = (h, i) => {
       const denkt = 0.148 * (0.5 + 0.5 * Math.sin(t * 2.2 - h[2] * 0.9)) ** 1.4; // hardly a glow: it does not answer
-      const nr = [h[2] === 6 && Math.floor(h[3] * 36) % 7 === 0 ? 1 : 0][0];
       const such = Math.max(SUCHE.spirale(lin(worte[4], worte[4] + 0.9, t))(h, i) * (1 - lin(worte[4] + 0.9, worte[4] + 1.3, t)), 0.5 * SUCHE.welle(((t * 0.7) % 1) * 2.1)(h, i) * lin(worte[4] + 1.0, worte[4] + 1.4, t));
-      return Math.max(denkt * (1 - sucht), such, 0 * nr);
+      const zuckt = worte.slice(0, 4).reduce((sum, w, n) => sum + (h[2] === n + 1 && t > w ? 0.5 * s2(lin(0, 0.14, t - w)) * Math.exp(-Math.max(0, t - w - 0.14) * 4) : 0), 0); // with every finger one ring twitches and goes out again
+      return Math.max(denkt * (1 - sucht), such, zuckt);
     };
-    nah(ctx, 1.02 + 0.075 * v, 760, 520, (c) => {
+    nah(ctx, kam18(t, s), 760, 520, (c) => {
       B.zaehlWand(c);
       stimmeGross(c, t, { muster, x: 262, y: 420, r: 500, wand: false });
       // the ledge with the answers of the afternoon
       B.sims(c);
+      if (blatt) B.frageblatt(c, ...blatt.slice(0, 3), { rot: blatt[3], u: 1, strich: 1 }); // her question, it still stands there
       kartenStapel(c, 860, 846, 250, 3);
       const platz = lin(worte[3] - 0.15, worte[3] + 0.15, t) * (1 - lin(worte[4] - 0.1, worte[4] + 0.4, t)); // here the next one should have fallen
       if (platz > 0) halo(c, 868, 776, 230, P.c1, 0.75 * platz, { flat: 0.42 });
     });
     halo(ctx, 262, 420, 900, P.c2, 0.22 + 0.06 * Math.sin(t * 2.2));
     // her head at the edge, dark curls against the last sun
-    const [kx, ky] = [1800 - 40 * gerade, 2010 - 128 * gerade + 5 * Math.sin(t * 1.7)];
+    const [kx, ky] = [1800 - 56 * gerade, 2030 - 206 * gerade + 5 * Math.sin(t * 1.7)];
     kindF(ctx, kx, ky, 1720, { t, back: 1, turn: -0.8, nod: mix(0.7, -0.1, gerade), arms: 'none', l: 0.7, r: 1 });
     // her hand
     const n = worte.reduce((sum, w) => sum + q4(lin(w - 0.2, w + 0.16, t)), 0);
@@ -409,12 +543,17 @@ const antwort = {
       halo(c, cx, cy, 980, P.c1, 0.3 * an);
       nur(c, circlePts(cx, cy, r * an + 0.5, 120), () => {
         c.drawImage(B.lichtscheibe(), cx - 440, cy - 440, 880, 880);
-        blass(c, 1 - treppe, () => { c.save(); c.translate(cx + 6, cy + 330); c.rotate(0.035 * Math.sin(t * 2.4)); const huepf = 16 * Math.max(0, Math.sin(t * 5)); c.drawImage(B.schattenDu(), -330, -760 - huepf, 660, 800); c.restore(); });
-        blass(c, treppe, () => {
+        const D = 900; // the two pictures hang side by side like the slides of a magic lantern, the next one is pushed in
+        if (treppe < 1) { c.save(); c.translate(cx + 6 - D * treppe, cy + 330); c.rotate(0.035 * Math.sin(t * 2.4)); const huepf = 16 * Math.max(0, Math.sin(t * 5)); c.drawImage(B.schattenDu(), -330, -760 - huepf, 660, 800); c.restore(); }
+        if (treppe > 0) {
+          c.save();
+          c.translate(D * (1 - treppe), 0);
           for (let i = 0; i < 9; i += 1) form(c, poly(cx - 300 + i * 92, cy + 300 - i * 76, 1000, 900), '#17305e');
           const i = 0.4 + 4.6 * steigt;
           personS(c, cx - 300 + 92 * i + 40, cy + 300 - 76 * (Math.floor(i) + s2(lin(0.4, 0.95, i % 1))), 420, { t, look: flatLook('#17305e'), hair: 'short', ph: i * 0.5, amp: 0.7, arms: 'down' });
-        });
+          c.restore();
+          if (treppe < 1) form(c, poly(cx + 408 - D * treppe, cy - 460, 84, 920), '#17305e');
+        }
       });
       blass(c, an, () => lichtkreis(c, cx, cy, r, { offen: 1, wide: 0.022 }));
       halo(c, cx, 990, 900, P.c1, 0.32 * an, { flat: 0.13 });
@@ -499,7 +638,7 @@ const erdumrundung = {
         if (an > 0.3) halo(ctx, 0, -size * 0.3, size * 0.9, '#ffc06a', 0.42 * an, { grain: 0 });
         if (an < 1) ctx.drawImage(B.welthaus(nr, false), -size / 2, -size, size, size * 1.0625);
         if (an > 0) blass(ctx, an, (c) => c.drawImage(B.welthaus(nr, true), -size / 2, -size, size, size * 1.0625));
-        if (ping > 0.02) { const [dx, dw] = B.DOOR[nr]; const rr = dw * k * (1.12 + 0.7 * (1 - xo(lin(0, 0.3, seit)))); lichtkreis(ctx, (dx - 320) * k, -82 * k, rr, { offen: 1, a: ping, wide: 0.1 }); }
+        if (ping > 0.02) { const [dx, dw] = B.DOOR[nr]; const rr = dw * k * (0.62 + 0.6 * (1 - xo(lin(0, 0.3, seit)))); lichtkreis(ctx, (dx - 320) * k, -82 * k, rr, { offen: 1, a: ping, wide: 0.1 }); }
         ctx.restore();
       }
     }
@@ -533,16 +672,29 @@ const umgedreht = {
     // you, fifty years older, at the right, from behind
     personF(ctx, 1640, 1500 - 5 * Math.sin(t * 1.4), 1290, { t, ...WHO.old, back: 1, turn: -0.5, nod: 0.3, arms: 'pocket', l: 1, r: 0.1 });
   },
-  out: inDing(() => { const { l, r, oben, unten } = B.TORLICHT; const q = (x, y) => [1010 + (x - 1010) * 1.09, 520 + (y - 520) * 1.09]; return [q(l, oben), q(r, oben), q(r, unten), q(l, unten)]; }, { lead: 0.45, dur: 1.15, colour: '#fff0c4', veilA: 0.9 }), // the bright door is the page
+  /** The sheet is held up in front of us. It is solid paper and brings its writing along */
+  out: { k: 'fn', lead: 0.45, dur: 1.15, fn(ctx, u, before, after) {
+    if (u <= 0) return before(ctx);
+    if (u >= 1) return after(ctx);
+    const e = ruck(u);
+    const y = (H + 240) * (1 - e);
+    const [l, r] = [y - 92, y - 24]; // its upper edge
+    ctx.save(); ctx.translate(0, -70 * e); before(ctx); ctx.restore();
+    form(ctx, [[-20, l - 120], [W + 20, r - 120], [W + 20, r + 8], [-20, l + 8]], null, sh(W / 2, (l + r) / 2 + 14, W / 2 - 4, (l + r) / 2 - 104, '#1c0c2c', 0.62));
+    nur(ctx, [[-20, l], [W + 20, r], [W + 20, H + 20], [-20, H + 20]], (c) => { c.translate(0, y); after(c); });
+    form(ctx, [[-20, l], [W + 20, r], [W + 20, r + 7], [-20, l + 7]], '#fffdf2');
+    return undefined;
+  } },
 };
 
 // ═══ S.31 · the last page ═══
+const kam31 = (t, s) => mix(930, 1390, zieh(lin(s.r('S.31') - 0.7, s.w('anymore') + 0.7, t))); // slow: writing that rushes past would flicker
 const blattLeer = {
   id: 'S.31',
   draw(ctx, t, s) {
     const u = lin(s.a + 0.15, s.w('anymore') - 0.5, t);
     const fr = lin(s.w('anymore') - 0.1, s.w('anymore') + 0.5, t);
-    const cam = mix(930, 1390, zieh(lin(s.a - 0.7, s.w('anymore') + 0.7, t))); // slow: writing that rushes past would flicker
+    const cam = kam31(t, s);
     ctx.save();
     ctx.translate(-cam, 0);
     ctx.drawImage(B.papierNah(), -100, -100);
@@ -565,79 +717,185 @@ const blattLeer = {
     stiftHand(ctx, tip[0] + heben * 0.5, tip[1] - 6 - heben + 3 * wackel * Math.sin(t * 23), 760, { look: MAEDCHENHAND, key: 'girl' });
     ctx.restore();
   },
-  out: werde({ from: B.poly(1078, 330, 62, 150), to: B.poly(582, -60, 192, 1010), colour: ['#2a2138', '#d9a566'], open: 'breit', push: 1.25, lead: 0.4, dur: 1.15 }), // the stroke of the question mark is the post
+  /** The stem of the question mark grows into the post. Then the paper parts along the post, to the left and to the right */
+  out: { k: 'fn', lead: 0.4, dur: 1.15, fn(ctx, u, before, after, t, s) {
+    if (u <= 0) return before(ctx);
+    if (u >= 1) return after(ctx);
+    const k = kam32(t, s);
+    const [l, r] = [740 - 151 * k, 740 + 39 * k]; // the edges of the post in the next picture
+    const g = s2(lin(0.46, 1, u));
+    if (g <= 0) {
+      before(ctx);
+      const e = ruck(lin(0, 0.48, u));
+      const cam = kam31(t, s);
+      const q = spline(B.FRAGEZEICHEN, 90);
+      const stiel = q.map(([x, y], i) => [2480 + x * 1.35 - cam, 570 + y * 1.3, 11 + 4 * Math.sin((i / q.length) * 6)]).slice(56); // as thick as it was written
+      const pts = morph(even(limb(stiel.map(([x, y]) => [x, y]), stiel.map((p) => p[2])), 160), even(poly(l, 0, r - l, H).map(([x, y]) => [x, y, 1]), 160), e);
+      const [xs, ys] = [pts.map((q) => q[0]), pts.map((q) => q[1])];
+      const [x0, y0] = [Math.min(...xs), Math.min(...ys)];
+      const bild = B.folie(after);
+      nur(ctx, pts, (c) => { c.drawImage(bild, l, 0, r - l, H, x0, y0, Math.max(...xs) - x0, Math.max(...ys) - y0); blass(c, 1 - s2(lin(0.45, 1, e)), (d) => form(d, B.ALLES, '#2a2138', sh(0, 160, 0, 560, '#5a5070', 0.4))); });
+      return undefined;
+    }
+    after(ctx);
+    for (const [seite, kante0, weit] of [[-1, l, l + 90], [1, r, W - r + 90]]) {
+      const x = kante0 + seite * g * weit;
+      form(ctx, poly(Math.min(x, x - seite * 90), -20, 90, H + 40), null, sh(x + seite * 10, 0, x - seite * 74, 0, '#1c0c2c', 0.6 * lin(0, 0.12, g)));
+      nur(ctx, seite < 0 ? poly(-20, -20, x + 20, H + 40) : poly(x, -20, W + 20 - x, H + 40), (c) => { c.translate(seite * g * weit, 0); before(c); });
+      form(ctx, poly(x - (seite > 0 ? 0 : 5), -20, 5, H + 40), rgba('#fffdf2', lin(0, 0.1, g)));
+    }
+    return undefined;
+  } },
 };
 
 // ═══ S.32 · she goes and stands there by herself ═══
+const kam32 = (t, s) => 1.02 + 0.06 * zieh(lin(s.r('S.32'), s.r('S.33'), t));
+/** Legs for maedchen({ legs: false }) when she looks to the right: then the foot with the shoe is the near one, as in the picture after this */
+const beine = (ctx, x, y, h, p) => scaled(ctx, x, y, h / 1000, (c) => {
+  const [coat, lit, dark] = WHO.girl.look.coat;
+  c.scale(-1, 1);
+  form(c, limb([[0, 0], ...p.lF], [72, 56, 42]), mixHex(coat, dark, 0.62));
+  form(c, (q) => blob(q, [[-42, 6], [-34, -26], [24, -20], [90, 18], [88, 46], [-38, 48]].map(([a, b]) => [a + p.lF[1][0], b + p.lF[1][1]])), '#d9c7a6', sh(p.lF[1][0] + 100, 0, p.lF[1][0] - 20, 0, '#f4ead2', 0.7));
+  form(c, poly(p.lF[1][0] - 44, p.lF[1][1] - 44, 78, 16), '#b85a28');
+  schuh(c, p.lN[1][0] + 22, p.lN[1][1] + 42, 158, { colours: SCHUH.girl, l: 0.5, r: 0.9 });
+  form(c, limb([[0, 0], ...p.lN], [72, 56, 42]), coat, sh(-20, -76, 10, 0, lit, 0.2), sh(p.lN[0][0] + 70, p.lN[0][1], p.lN[0][0], p.lN[0][1], lit, 0.4));
+});
+/** S.32 in layers, back to front: on the way down to her shoe they change one after the other */
+const teile32 = (t, s) => {
+  const geh = lin(s.w('goes') - 0.45, s.w('backs') + 0.75, t); // backwards, step by step
+  const steht = at(t, s.w('backs') + 0.7, 0.5);
+  const gross = at(t, s.w('asked') - 0.55, 0.6); // she makes herself tall
+  const seite = (ctx, draw) => { ctx.save(); ctx.translate(W, 0); ctx.scale(-1, 1); draw(ctx); ctx.restore(); }; // drawn with the light from the left, seen from the other side: light and you are on the right
+  const raum = (ctx, draw) => seite(ctx, () => nah(ctx, kam32(t, s), 1180, 560, draw));
+  const x = mix(724, 1066, s2(geh));
+  const h = 560;
+  const ph = geh * 2.6;
+  const y = 962 - 0.43 * h - 3 * Math.abs(Math.sin(ph * Math.PI * 2)) * (1 - steht) - 8 * gross;
+  const pose = posen(geht(-ph, 0.62 * (1 - steht)), { ...POSE3.steht, lF: [[-12, 200], [-76, 384]], lean: -0.03 - 0.03 * gross, head: -0.06 * gross, aN: [[-18, -116], [-6, 12]], aF: [[0, -120], [14, 6]] }, steht); // the foot in the sock is at the wood
+  return {
+    wand: (ctx) => raum(ctx, (c) => c.drawImage(B.seitenFlur(), -100, -100)),
+    pfosten: (ctx, licht = 1) => raum(ctx, (c) => {
+      B.seitenPfosten(c);
+      halo(c, 1010, 500, 460, '#ffe7a8', 0.5 * steht * licht);
+      form(c, [[x - 40, 956], [x + 50, 950], [Math.min(1150, x + 420), 948], [Math.min(1150, x + 420), 984], [x + 40, 976]], rgba('#2a1030', 0.4 * licht));
+    }),
+    beine: (ctx) => raum(ctx, (c) => beine(c, x, y, h, pose)),
+    sie: (ctx) => raum(ctx, (c) => maedchen(c, x, y, h, pose, { t, flip: true, l: 0.35, r: 1, legs: false })),
+    du: (ctx) => seite(ctx, () => { // you wait at the edge, book and pencil in your hands
+      const ort = [170, 1560, 1330];
+      personS(ctx, ...ort, { t, ...WHO.old, arms: 'none', nod: 0.16 + 0.1 * steht, bow: 0.08, l: 1, r: 0.25 });
+      B.heft(ctx, 560, 900 - 10 * steht + 4 * Math.sin(t * 1.3), 380, { rot: -0.1 });
+      B.armP(ctx, ...ort, [[30, -740], [150, -560], [262, -508 + 3 * Math.sin(t * 1.3)]], WHO.old.look, { l: 0.9, r: 0.5, wide: 1.1 });
+    }),
+  };
+};
 const vonSelbst = {
   id: 'S.32',
   draw(ctx, t, s) {
-    const v = zieh(lin(s.a, s.b, t));
-    const geh = lin(s.w('goes') - 0.45, s.w('backs') + 0.75, t); // backwards, step by step
-    const steht = at(t, s.w('backs') + 0.7, 0.5);
-    const gross = at(t, s.w('asked') - 0.55, 0.6); // she makes herself tall
-    ctx.save();
-    ctx.translate(W, 0);
-    ctx.scale(-1, 1); // drawn with the light from the left, seen from the other side: light and you are on the right
-    nah(ctx, 1.02 + 0.06 * v, 1180, 560, (c) => {
-      c.drawImage(B.seitenFlur(), -100, -100);
-      B.seitenPfosten(c);
-      halo(c, 1010, 500, 460, '#ffe7a8', 0.5 * steht);
-      const x = mix(724, 1066, s2(geh));
-      const h = 560;
-      const ph = geh * 2.6;
-      const y = 962 - 0.43 * h - 3 * Math.abs(Math.sin(ph * Math.PI * 2)) * (1 - steht);
-      form(c, [[x - 40, 956], [x + 50, 950], [Math.min(1150, x + 420), 948], [Math.min(1150, x + 420), 984], [x + 40, 976]], rgba('#2a1030', 0.4));
-      const pose = posen(geht(-ph, 0.62 * (1 - steht)), { ...POSE3.steht, lean: -0.03 - 0.03 * gross, head: -0.06 * gross, aN: [[-18, -116], [-6, 12]], aF: [[0, -120], [14, 6]] }, steht);
-      maedchen(c, x, y - 8 * gross, h, pose, { t, flip: true, l: 0.35, r: 1, shoes: 1 });
-    });
-    // you wait at the edge, book and pencil in your hands
-    const [x, y, h] = [170, 1560, 1330];
-    personS(ctx, x, y, h, { t, ...WHO.old, arms: 'none', nod: 0.16 + 0.1 * steht, bow: 0.08, l: 1, r: 0.25 });
-    B.heft(ctx, 560, 900 - 10 * steht + 4 * Math.sin(t * 1.3), 380, { rot: -0.1 });
-    B.armP(ctx, x, y, h, [[30, -740], [150, -560], [262, -508 + 3 * Math.sin(t * 1.3)]], WHO.old.look, { l: 0.9, r: 0.5, wide: 1.1 });
-    ctx.restore();
+    const T = teile32(t, s);
+    for (const teil of [T.wand, T.pfosten, T.beine, T.sie, T.du]) teil(ctx);
   },
-  out: hinein([718, 825, 310], { mask: circlePts(838, 930, 96, 120), veil: '#ffdf9c', lead: 0.45, dur: 1.15 }), // the light around her shoes grows
+  /** Down to her shoe, in one go. Both pictures lie on each other at the shoe. She is never see-through: her legs turn from the small drawing into the big one, only wall, floor and wood pass over */
+  out: { k: 'fn', lead: 0.45, dur: 1.15, fn(ctx, u, before, after, t, s) {
+    if (u <= 0) return before(ctx);
+    if (u >= 1) return after(ctx);
+    const [k, k33] = [kam32(t, s), kam33(t, s)];
+    const A = [740 + 143 * k, 560 + 391 * k, 88 * k]; // the ball of that foot and the length of the shoe
+    const Z = [900, 860 + 140 * k33, SOHLE * k33];
+    const [x, y, r] = entlang(q4(u), A, Z);
+    const alt = (draw, dx = 0, dy = 0) => nah(ctx, r / A[2], A[0], A[1], draw, x - A[0] + dx, y - A[1] + dy);
+    const neu = (draw, dx = 0) => nah(ctx, r / Z[2], Z[0], Z[1], (c) => nah(c, k33, 900, 860, draw), x - Z[0] + dx, y - Z[1]);
+    const grund = s2(lin(0.44, 0.56, u));
+    if (grund <= 0) { alt(before); return undefined; }
+    const [T32, T33] = [teile32(t, s), teile33(t, { ...s, a: s.r('S.33'), b: s.r('S.34') })];
+    if (grund < 1) alt(T32.wand);
+    // wall, skirting and floor of the new picture: their lines start where the old ones are and glide to their place, and they always fill the frame
+    const e = s2(lin(0.5, 1, u));
+    const zeile = (von, nach) => y + r * mix(von, (nach - 1000) / SOHLE, e);
+    const [oben, leiste, boden, unten] = [Math.min(0, y - (1100 / SOHLE) * r), zeile(-63 / 88, 462), zeile(-21 / 88, 650), Math.max(H + 4, y + (180 / SOHLE) * r)];
+    const g = Math.max(0.915, r / SOHLE);
+    blass(ctx, grund, (c) => { for (const [v0, v1, y0, y1] of [[0, 562, oben, leiste], [562, 750, leiste, boden], [750, 1280, boden, unten]]) c.drawImage(B.bodenNah(), 0, v0, W + 200, v1 - v0, x - 1000 * g, y0, (W + 200) * g, y1 - y0 + 1); });
+    // the post: the same edge, the wood gets finer
+    const v = s2(lin(0.44, 0.54, u));
+    if (r < 466) alt((c) => T32.pfosten(c, 1 - grund), -0.063 * r * v, -0.043 * r * v);
+    blass(ctx, s2(lin(0.54, 0.74, u)), () => neu(T33.pfosten));
+    // she
+    const w = s2(lin(0.47, 0.86, u));
+    blass(ctx, s2(lin(0.5, 0.75, u)), () => neu((c) => T33.licht(c, w)));
+    if (u < 0.47) alt(T32.beine); else neu((c) => T33.beine(c, w));
+    if (r < 450) alt(T32.sie, -0.41 * r * w);
+    // you go out of the picture on the right, then your shoes come in there
+    if (r < 380) alt(T32.du);
+    if (u > 0.62) neu(T33.du, 620 * (1 - lin(0.62, 1, u)) ** 3);
+    return undefined;
+  } },
 };
 
 // ═══ S.33 · on her toes, a little ═══
-const zehen = {
-  id: 'S.33',
-  draw(ctx, t, s) {
-    const runter = s.w('comes down');
-    const hoch = q4(lin(s.a - 0.1, s.w('toes') + 0.2, t)) * (1 - 0.55 * bk(lin(runter - 0.1, runter + 0.5, t), 1.2) - 0.45 * q4(lin(s.w('comes down') + 0.42, s.w('comes down') + 0.8, t)));
-    const zittert = hoch * (0.05 * Math.sin(t * 17) + 0.03 * Math.sin(t * 11)) * (1 - lin(runter - 0.2, runter, t));
-    const f = clamp(hoch * 0.9 + zittert);
-    const v = zieh(lin(s.a, s.b, t));
-    nah(ctx, 1.02 + 0.09 * v, 900, 860, (c) => {
-      c.drawImage(B.bodenNah(), -100, -100);
-      // our post on the left, her back is against it
+const kam33 = (t, s) => 1.02 + 0.09 * zieh(lin(s.r('S.33'), s.r('S.34'), t));
+const SOHLE = 470; // the length of her shoe, its ball stands at (900, 1000)
+/** Her trouser legs in S.32, measured from the ball of that shoe in lengths of the shoe: hem, knee, hip, and how thick there */
+const BEINE32 = [[[-0.7, -0.72], [-0.406, -1.43], [-0.33, -2.7], [0.28, 0.356, 0.458]], [[-0.39, -0.42], [-0.202, -1.43], [-0.33, -2.7], [0.3, 0.356, 0.458]]];
+/** S.33 in layers. w 0..1 only on the way here: 0 = her legs stand as in S.32, 1 = as in this picture */
+const teile33 = (t, s) => {
+  const runter = s.w('comes down');
+  const hoch = q4(lin(s.a - 0.1, s.w('toes') + 0.2, t)) * (1 - 0.55 * bk(lin(runter - 0.1, runter + 0.5, t), 1.2) - 0.45 * q4(lin(s.w('comes down') + 0.42, s.w('comes down') + 0.8, t)));
+  const zittert = hoch * (0.05 * Math.sin(t * 17) + 0.03 * Math.sin(t * 11)) * (1 - lin(runter - 0.2, runter, t));
+  const f = clamp(hoch * 0.9 + zittert);
+  const tief = (w) => 113 * (1 - w); // in S.32 both feet stand on one line
+  return {
+    pfosten(c) { // our post on the left, her back is against it
       form(c, [[296, 902], [330, 890], [-100, 1000], [-100, 1090]], rgba('#1f0f30', 0.4));
       pfosten(c, 150, -100, 900, 330, { tone: 'tag', side: 0, size: 'nah', l: 0.1, r: 0.95, from: 900 });
       form(c, [[-16, 900], [315, 900], [350, 925], [-16, 940]], rgba('#1f0f30', 0.35));
-      // light runs under the heels
-      for (const [x, y, w] of [[700, 950, 420], [560, 890, 360]]) { form(c, [[x - 40, y], [x + 190, y - 6], [x + 150, y + 26], [x - w - 260 * f, y + 62], [x - w - 300 * f, y + 30]], rgba('#2a1030', 0.5)); halo(c, x - 120, y - 6, 210, '#ffe6a0', 0.75 * f, { flat: 0.24 }); }
-      const hose = (x, y, w, k) => form(c, limb([[x, y], [x - 18, y - 230], [x - 40, y - 1000]], [w, w * 1.12, w * 1.3]), WHO.girl.look.coat[k ? 0 : 0], sh(x + w * 1.4, 0, x - w * 0.2, 0, '#ffcf98', k ? 0.8 : 0.4), sh(x - w * 1.5, 0, x - w * 0.3, 0, '#6a2a1c', 0.7));
+    },
+    licht(c, w = 1) { // light runs under the heels
+      for (const [x, y, b] of [[700, 950, 420], [560, 890 + tief(w), 360]]) { form(c, [[x - 40, y], [x + 190, y - 6], [x + 150, y + 26], [x - b - 260 * f, y + 62], [x - b - 300 * f, y + 30]], rgba('#2a1030', 0.5)); halo(c, x - 120, y - 6, 210, '#ffe6a0', 0.75 * f, { flat: 0.24 }); }
+    },
+    beine(c, w = 1) {
+      const hose = (x, y, b, k) => {
+        const [p, d] = [[[x, y], [x - 18, y - 230], [x - 40, y - 1000]], [b, b * 1.12, b * 1.3]];
+        const alt = BEINE32[k];
+        const [q, e] = w < 1 ? [p.map(([px, py], i) => [mix(900 + SOHLE * alt[i][0], px, w), mix(1000 + SOHLE * alt[i][1], py, w)]), d.map((dick, i) => mix(SOHLE * alt[3][i], dick, w))] : [p, d];
+        const [hx, hb] = [q[0][0], e[0]];
+        const rand = Math.max(hx + hb * 1.4, q[1][0] + e[1] * 1.15, q[2][0] + e[2] * 1.1); // the lit edge
+        const [coat, , dark] = WHO.girl.look.coat;
+        form(c, limb(q, e), k || w >= 1 ? coat : mixHex(mixHex(coat, dark, 0.62), coat, w), sh(rand, 0, hx - hb * 0.2, 0, '#ffcf98', (k ? 0.8 : 0.4) * mix(0.5, 1, w)), sh(hx - hb * 1.5, 0, hx - hb * 0.3, 0, '#6a2a1c', 0.7 * mix(0.3, 1, w)));
+      };
       // far foot in the sock
-      const kn = B.sockenfuss(c, 640, 906, 330, f, { l: 0.4, bein: [-6, -190] });
+      const kn = B.sockenfuss(c, 640, 906 + tief(w), 330, f, { l: 0.4, bein: [-6, -190] });
       hose(kn[0] - 6, kn[1] - 210, 84, 0);
       // near foot in the orange shoe
       const a = 0.55 * f;
-      const L = 470;
+      const L = SOHLE;
       const [bx, by] = [900, 1000];
-      const ank = [bx - L * 0.6 * Math.cos(a) + L * 0.36 * Math.sin(a), by - L * 0.6 * Math.sin(a) - L * 0.36 * Math.cos(a)];
-      form(c, limb([[ank[0] + 6, ank[1] + 60], [ank[0] - 6, ank[1] - 190]], [62, 60]), WHO.girl.look.skin[0], sh(ank[0] + 90, 0, ank[0], 0, '#ffcf98', 0.7));
+      const S = (px, py) => [bx + (L / 1000) * ((px - 240) * Math.cos(a) - py * Math.sin(a)), by + (L / 1000) * ((px - 240) * Math.sin(a) + py * Math.cos(a))]; // a place on the shoe
       B.schuhKippt(c, bx, by, L, f, { colours: SCHUH.girl, l: 0.25, r: 1, swing: 0.25 * f + 0.1 * Math.sin(t * 3) });
-      hose(ank[0] - 6, ank[1] - 190, 104, 1);
-      // your shoes wait
+      const ein = S(-254, -440); // the opening: her ankle goes down into it, the rim lies in front
+      nur(c, (q) => { q.ellipse(...ein, 0.166 * L, 0.036 * L, 0.08 + a, 0, Math.PI); q.lineTo(...S(-520, -2600)); q.lineTo(...S(120, -2600)); q.closePath(); }, () => {
+        const hoehe = mix(0.15, 1, w); // under the long trouser leg of S.32 it does not show
+        form(c, limb([[ein[0] + 2, ein[1] + 14], [ein[0] - 6, ein[1] - 90 * hoehe], [ein[0] - 14, ein[1] - 220 * hoehe]], [57, 58, 66]), WHO.girl.look.skin[0], sh(ein[0] + 80, 0, ein[0] - 10, 0, '#ffcf98', 0.75), sh(0, ein[1] + 20, 0, ein[1] - 50, '#2a1018', 0.7));
+      });
+      hose(ein[0] - 14, ein[1] - 178, 104, 1);
+    },
+    du(c) { // your shoes wait
       form(c, [[1480, 1010], [2100, 990], [2100, 1060], [1300, 1070]], rgba('#2a1030', 0.4));
       schuh(c, 1800, 992, 560, { flip: true, l: 1, r: 0.4, colours: SCHUH.you });
       schuh(c, 1770, 1056, 600, { flip: true, l: 1, r: 0.4, colours: SCHUH.you, rot: 0.1 * Math.max(0, Math.sin(t * 5.5)) * lin(s.w('wait') - 0.2, s.w('wait'), t) * (1 - lin(runter - 0.1, runter + 0.1, t)) });
       form(c, limb([[1990, 900], [2010, 300], [2020, -200]], [150, 170, 180]), WHO.old.look.legs[0], sh(1820, 0, 1990, 0, '#c9b0c8', 0.5));
+    },
+  };
+};
+const zehen = {
+  id: 'S.33',
+  draw(ctx, t, s) {
+    const T = teile33(t, s);
+    nah(ctx, kam33(t, s), 900, 860, (c) => {
+      c.drawImage(B.bodenNah(), -100, -100);
+      for (const teil of [T.pfosten, T.licht, T.beine, T.du]) teil(c);
     });
   },
-  out: kante({ line: (e) => { const y = mix(-330, H + 260, e); return [[-200, y], [W + 200, y - 60]]; }, over: true, slideA: [0, 90], slideB: [0, -120], lead: 0.45, dur: 1.0, ease: (u) => u ** 1.7, edge: (c, pts) => { const y = (pts[0][1] + pts[1][1]) / 2; B.heft(c, 930, y + 60, 2300, { rot: -0.026, zettelchen: 0 }); } }), // the book comes down
+  out: kante({ line: (e) => { const y = mix(H + 270, -330, e); return [[-200, y], [W + 200, y - 60]]; }, over: false, slideA: [0, 90], slideB: [0, -120], lead: 0.6, dur: 0.95, ease: (u) => u ** 1.25, edge: (c, pts) => { const y = (pts[0][1] + pts[1][1]) / 2; B.heft(c, 930, y, 2300, { rot: -0.026, zettelchen: 0 }); } }), // you lift the book past the lens, it comes down on her head
 };
 
 // ═══ S.34–S.38 · book, pencil, date, two fingers ═══
@@ -645,7 +903,7 @@ const messen = {
   id: 'S.34',
   draw(ctx, t, s) {
     const { alt, neu } = B.NAHPFOSTEN;
-    const buch = at(t, s.w('Book') - 0.42, 0.5, (x) => 1 - Math.abs(Math.cos(x * Math.PI * 1.5)) * (1 - x) ** 1.4);
+    const buch = at(t, s.w('pencil') - 0.4, 0.38, (x) => 1 - (1 - x) ** 3);
     const zug = q4(lin(s.w('pencil') - 0.12, s.w('pencil') + 0.42, t));
     const datum = lin(s.w('date') - 0.02, s.w('date') + 0.44, t);
     const hin = q4(lin(s.w('pencil') + 0.4, s.w('date') - 0.02, t)); // the pencil moves over to write the date
@@ -677,8 +935,8 @@ const g = s2(lin(0.02, 0.4, dreh)) * s2(lin(0.98, 0.6, dreh)); // they grow out 
         const [mx, my] = [kx + mix(dreh < 0.5 ? -95 : 95, 10, g), hipY - 715];
         for (let i = 0; i < 17; i += 1) { const w = i * 2.4 + dreh * 4; const weit = Math.sqrt((i + 0.5) / 17) * g; const [qx, qy, qr] = [mx + Math.cos(w) * (150 + 60 * wo) * weit, my + Math.sin(w) * 165 * weit, mix(30, 62 + 26 * ((i * 0.71) % 1), g)]; form(c, circlePts(qx, qy, qr, 36), WHO.girl.look.hair, orb(qx + 24, qy - 26, qr * 0.85, '#ffbe7a', 0.45 * g)); }
       }
-      const by = mix(-160, neu - 42, buch) - 900 * weg;
-      if (weg < 1) { B.heft(c, 1130, by, 620, { rot: 0.05 * (1 - buch) - 0.3 * weg }); haendeBuch(c, 1350, by - 30, t); }
+      const by = mix(-240, neu - 64, buch) - 900 * weg;
+      if (weg < 1) { B.heft(c, 1130, by, 620, { rot: 0.05 * (1 - buch) - 0.3 * weg }); haendeBuch(c, 1330, by - 44, t); }
     });
     // your hand with the pencil comes from the left
     const stift = at(t, s.w('pencil') - 0.6, 0.45) * (1 - q4(lin(s.w('date') + 0.45, s.w('date') + 1.05, t)));
@@ -709,7 +967,7 @@ const hinauf = {
   draw(ctx, t, s) {
     const a = s.a - 0.7;
     const los = s.w('line') - 0.25;
-    const cam = glideTo(t, [[a, [1.72, Math.log(2030)]], [s.w('bare'), [1.86, Math.log(1640)]], [los, [2.14, Math.log(1080)]], [los + 0.55, [3.35, Math.log(560)]], [los + 1.0, [5.2, Math.log(360)]], [los + 1.5, [7.8, Math.log(290)]], [los + 2.15, [9.62, Math.log(250)]], [s.b + 0.7, [9.95, Math.log(242)]]]);
+    const cam = glideTo(t, [[a, [1.72, Math.log(2030)]], [s.w('bare'), [1.86, Math.log(1640)]], [los, [2.14, Math.log(1080)]], [los + 0.55, [3.35, Math.log(560)]], [los + 1.0, [5.2, Math.log(360)]], [los + 1.5, [7.7, Math.log(300)]], [los + 2.1, [9.2, Math.log(268)]], [s.b + 0.8, [9.72, Math.log(226)]]]);
     const [y, ls] = cam;
     const mitte = mix(512, 960, q4(lin(s.a + 0.2, los + 0.2, t)));
     B.himmelsPfosten(ctx, t, { y, s: Math.exp(ls), mitte, paar: (c, X, Y, k) => { // the two of them at the skylight
@@ -718,8 +976,8 @@ const hinauf = {
       form(c, B.poly(x0, y0, w, h), '#ffcf7e', orb(x0 + w * 0.5, y0 + h, w * 0.7, '#fff6d0', 0.9));
       halo(c, x0 + w / 2, y0 + h / 2, 1.0 * k, '#ffc06a', 0.55);
       nur(c, B.poly(x0 - 40, y0 - 200, w + 80, h + 200), () => {
-        personF(c, x0 + w * 0.66, y0 + h + 0.78 * k, 1.3 * k, { t, ...WHO.old, back: 1, nod: 0.9, turn: -0.4, l: 0.6, r: 0.6 });
-        kindF(c, x0 + w * 0.28, y0 + h + 0.7 * k, 1.08 * k, { t, back: 1, nod: 0.9, turn: -0.2, l: 0.6, r: 0.6 });
+        personF(c, x0 + w * 0.66, y0 + h + 0.8 * k, 1.3 * k, { t, ...WHO.old, nod: -0.7, turn: -0.5, l: 0.9, r: 0.3 });
+        kindF(c, x0 + w * 0.27, y0 + h + 0.66 * k, 1.06 * k, { t, nod: -0.7, turn: -0.3, l: 0.9, r: 0.3 });
       });
     } });
   },
@@ -729,9 +987,13 @@ const hinauf = {
 const glideTo = (t, keys) => glide(t, keys);
 
 // ═══ S.41–S.42 · every child, the next line ═══
+const KINDER = { // six children, none of them in yellow or orange
+  lila: { look: dress(COAT.flieder, 'tan', { hair: '#3a2230' }), hair: 'bob' }, blau: { look: dress(COAT.schlaf, 'deep'), hair: 'short' }, moos: { look: dress(COAT.moos, 'light', { hair: '#a8743c' }), hair: 'curl' },
+  pflaume: { look: dress(COAT.pflaume, 'brown', { hair: '#1c1230' }), hair: 'curl' }, schiefer: { look: dress(COAT.schiefer, 'light', { hair: '#d9b070' }), hair: 'bob' }, rose: { look: dress(['#a8607a', '#ffd8d0', '#4a2440'], 'deep', { hair: '#1b1230' }), hair: 'short' },
+};
 const WALD = [ // x, foot, px per metre, side of the door, colour, number of lines, child: who, on which side of the post
-  [1010, 676, 62, 1, 3, 3, null], [700, 684, 70, -1, 5, 3, null], [1500, 684, 70, 1, 4, 3, null], [500, 700, 88, 1, 0, 4, ['boy', 1]], [1730, 706, 100, 1, 1, 4, ['daughter', -1]], [890, 716, 112, -1, 2, 4, ['boy', 1]],
-  [1290, 752, 168, 1, 0, 4, ['daughter', -1]], [690, 790, 232, -1, 1, 5, ['boy', 1]], [1660, 850, 330, 1, 3, 4, ['girl', -1]],
+  [1010, 676, 62, 1, 3, 3, null], [700, 684, 70, -1, 5, 3, null], [1500, 684, 70, 1, 4, 3, null], [500, 700, 88, 1, 0, 4, ['rose', 1]], [1730, 706, 100, 1, 1, 4, ['schiefer', -1]], [890, 716, 112, -1, 2, 4, ['schiefer', 1]],
+  [1290, 752, 168, 1, 0, 4, ['pflaume', -1]], [690, 790, 232, -1, 1, 5, ['blau', 1]], [1660, 850, 330, 1, 3, 4, ['moos', -1]],
 ];
 const wald = {
   id: 'S.41',
@@ -748,9 +1010,8 @@ const wald = {
     const kindDazu = (c, x, y, k, i, [who, dir], hoch, buch = true) => {
       const h = hoch * k;
       const kx = x + dir * 0.235 * k;
-      const base = who === 'girl' ? { ...WHO.daughter, look: dress(COAT.flasche, 'tan') } : WHO[who];
       form(c, [[kx - 0.1 * k, y + 0.05 * k], [kx + 0.1 * k, y + 0.05 * k], [kx + (kx - 1250) * 0.8 + 0.2 * k, y + 0.62 * k], [kx + (kx - 1250) * 0.8 - 0.2 * k, y + 0.62 * k]], rgba('#3a2440', 0.28));
-      kindS(c, kx, y + 0.05 * k, h, { t: t + i * 1.3, amp: 0, who: base, flip: dir < 0, bib: false, l: x > 1250 ? 1 : 0.3, r: x > 1250 ? 0.3 : 1 });
+      kindS(c, kx, y + 0.05 * k, h, { t: t + i * 1.3, amp: 0, who: KINDER[who], flip: dir < 0, bib: false, l: x > 1250 ? 1 : 0.3, r: x > 1250 ? 0.3 : 1 });
       if (!buch) return;
       c.save(); c.translate(kx - dir * 0.03 * k, y + 0.05 * k - h * 0.985); c.rotate(0.04 * Math.sin(t * 1.7 + i * 2)); B.kleinesBuch(c, 0, 0, 0.36 * k, i + 2); c.restore();
     };
@@ -761,32 +1022,30 @@ const wald = {
     }));
     // the one right in front of us: her line, her book
     const [vx, vy, vk] = [150, 1420, 830];
-    const hin = q4(lin(s.w('superintelligence') - 0.1, s.w('superintelligence') + 1.0, t));
     let buchOrt = [0, 0];
     ebene(1.7, (c) => {
       const hoch = B.waldpfosten(c, vx, vy, vk, { nr: 5, striche: 5, neu: strichU(1), seite: -1 });
-      kindDazu(c, vx, vy, vk, 3, ['daughter', 1], hoch, false);
+      kindDazu(c, vx, vy, vk, 3, ['lila', 1], hoch, false);
+      scaled(c, vx + 0.235 * vk, vy + 0.05 * vk, (hoch * vk) / 1000, (q) => form(q, (p) => blob(p, [[-64, -890], [-10, -906], [36, -904], [32, -846], [20, -786], [0, -738], [-34, -722], [-78, -738], [-96, -810]]), KINDER.lila.look.hair)); // so close, a bare ear would look like an eye: her hair covers it
       buchOrt = [vx + 0.205 * vk - 204 * v, vy + 0.05 * vk - hoch * vk * 0.985 + 130 * sinkt * 2.1];
     });
-    // one of the books opens, and the film runs in it
-    const auf = s2(lin(film - 0.75, film + 0.15, t));
-    const [bx, by, bw] = [mix(buchOrt[0], 1010, hin), mix(buchOrt[1], 560, hin) - 90 * Math.sin(Math.PI * hin) - 8 * Math.sin(t * 1.3) * hin, mix(300, 440, hin)];
-    if (auf <= 0) { ctx.save(); ctx.translate(bx, by); ctx.rotate(-0.16 * Math.sin(Math.PI * hin)); B.kleinesBuch(ctx, 0, 0, bw, 0); ctx.restore(); }
-    else {
-      const seit = Math.max(0, t - film - 0.25);
-      const k = Math.floor(seit / 1.0);
-      const blatt = s2(lin(0.12, 0.78, seit % 1.0));
-      const zeige = (c, n) => { c.drawImage(filmBild([0, 4, 1, 3, 2, 7, 5, 6][n % 8], 4), 0, 0, 414, 307); c.save(); c.globalCompositeOperation = 'screen'; form(c, B.poly(8, 30, 398, 220), null, orb(207 + 90 * Math.sin(t * 3 + n), 130, 240, '#ffe2a0', 0.22)); c.restore(); };
-      halo(ctx, bx, by + 120, 760, '#fff0c0', 0.85 * auf);
-      const dreht = q4(lin(0, 0.45, auf)); // it turns its cover to us, then it opens
-      const weit = mix(bw / 0.52, 880, auf);
-      ctx.save();
-      ctx.translate(bx - 0.25 * weit * (1 - auf), by - 60 * dreht - 72 * (1 - dreht));
-      ctx.scale(1, mix(0.18, 1, dreht));
-      B.offenesBuch(ctx, 0, 0, weit, auf, zeige, { k, blatt });
-      ctx.restore();
-      // small hands hold it
-      for (const k of [-1, 1]) { const x = bx + k * 880 * 0.485; const y = by - 60 * auf + 880 * 0.28 + 500 * (1 - auf) ** 2; form(ctx, limb([[x + k * 30, y + 620], [x + k * 34, y + 240], [x + k * 14, y + 76]], [84, 70, 50]), '#efe3c8', sh(x - 60, 0, x + 40, 0, '#fffaf0', 0.8), sh(x + 90, 0, x + 20, 0, '#a08a78', 0.6)); haendchen(ctx, x, y + 26, -Math.PI / 2 - k * 0.3, WHO.girl.look.skin, false, 1.35); }
+    // two hands take the book off her head, open it in front of us, and the film runs in it
+    const alle = s.w('for everybody');
+    const nimm = ruck(lin(alle - 0.12, alle + 0.72, t)); // from her head to us, it turns its cover up on the way
+    const auf = s2(lin(alle + 0.62, alle + 1.42, t));
+    const greift = q4(lin(alle - 0.75, alle - 0.12, t));
+    const w = zoom(300, 440, nimm);
+    const [x, y] = [mix(buchOrt[0] - w * 0.53, 1010, nimm) + 6 * Math.sin(t * 1.1) * nimm, mix(buchOrt[1], 806, nimm) - 70 * Math.sin(Math.PI * nimm) - 6 * Math.sin(t * 1.3) * nimm];
+    const seit = Math.max(0, t - film - 0.25);
+    const k = Math.floor(seit / 1.0);
+    const blatt = s2(lin(0.12, 0.78, seit % 1.0));
+    const zeige = (c, n) => { c.drawImage(filmBild([0, 4, 1, 3, 2, 7, 5, 6][n % 8], 4), 0, 0, 414, 307); c.save(); c.globalCompositeOperation = 'screen'; form(c, B.poly(8, 30, 398, 220), null, orb(207 + 90 * Math.sin(t * 3 + n), 130, 240, '#ffe2a0', 0.22)); c.restore(); };
+    if (auf > 0) halo(ctx, x, y - 200, 760, '#fff0c0', 0.85 * auf);
+    B.buchKlappt(ctx, x, y, w, nimm, auf, zeige, { k, blatt });
+    for (const q of [-1, 1]) {
+      const [hx, hy] = [q < 0 ? mix(x + 4, x - 0.97 * w, s2(lin(0.3, 1, auf))) : x + w * mix(1.03, 0.97, auf), y - 0.12 * w * nimm + 900 * (1 - greift)];
+      form(ctx, limb([[hx + q * (30 + 60 * (1 - nimm)), Math.max(hy + 620, H + 160)], [hx + q * 36, hy + 240], [hx + q * 14, hy + 76]], [84, 70, 50]), '#efe3c8', sh(hx - 60, 0, hx + 40, 0, '#fffaf0', 0.8), sh(hx + 90, 0, hx + 20, 0, '#a08a78', 0.6));
+      haendchen(ctx, hx, hy + 26, -Math.PI / 2 - q * 0.3, WHO.girl.look.skin, false, 1.35);
     }
   },
   out: spalt({ y: [676, 684], lead: 0.55, dur: 1.2, move: false, edge: (c, top, low, u) => { const q = q4(lin(0, 0.45, u)); for (const p of [B.poly(-10, -10, W + 20, top + 10), B.poly(-10, low, W + 20, H - low + 20)]) nur(c, p, () => strich(c, 190, 680, 1540, { thick: 15, seed: 91, u: q, tilt: 0 })); }, ease: (u) => q4(lin(0.36, 1, u)) }), // a pencil line runs across the picture and opens it
@@ -831,13 +1090,18 @@ const abo = {
 const KISTE = { x: 960, y: 944, w: 1480 };
 const imKarton = (hx, hy) => [KISTE.x - KISTE.w / 2 + (hx / 1920) * KISTE.w, KISTE.y - (1080 - hy) * (KISTE.w / 1920)]; // place in the hall → place in the box
 const ZETTEL = { box: [972, 172, 430], ende: [960, 150, 400] };
+/** The note drops into the picture on its pin and swings out. e = how far we are in the hall */
+const zettelHaengt = (ctx, t, s, e) => {
+  const [los, da] = [s.w('waitlist') - 0.42, at(t, s.w('waitlist') - 0.42, 0.62, (x) => 1 - (1 - x) ** 3)];
+  if (da > 0) zettel(ctx, mix(ZETTEL.box[0], ZETTEL.ende[0], e), mix(-330, mix(ZETTEL.box[1], ZETTEL.ende[1], e), da), mix(ZETTEL.box[2], ZETTEL.ende[2], e), { rot: -0.02, sway: 0.012 * Math.sin(t * 1.1) + 0.09 * Math.sin((t - los) * 7) * Math.exp(-Math.max(0, t - los) * 2.2) });
+};
+const kam44 = (t, s) => 1 + 0.045 * zieh(lin(s.a, s.b, t));
 const schachtel = {
   id: 'S.44',
-  draw(ctx, t, own) {
+  draw(ctx, t, own, { mitZettel = true } = {}) {
     const s = SCH(own);
-    const v = zieh(lin(s.a, s.b, t));
     const setzt = q4(lin(s.w('share') - 0.15, s.w('share') + 0.55, t));
-    nah(ctx, 1 + 0.045 * v, 960, 560, (c) => {
+    nah(ctx, kam44(t, s), 960, 560, (c) => {
       c.drawImage(B.werktisch(), -100, -100);
       // strips of film hang behind it in the dark
       for (let i = 0; i < 4; i += 1) for (const x of [24, 1716]) { c.save(); c.translate(x + 90, -30); c.rotate(0.03 * Math.sin(t * 0.7 + x)); c.globalAlpha *= 0.42; c.drawImage(filmBild((i * 3 + (x > 900 ? 2 : 0)) % 8, 2.2), -90, 30 + i * 140, 186, 138); c.restore(); }
@@ -855,40 +1119,47 @@ const schachtel = {
       const h = 292;
       personS(c, fx + 20 * setzt, fy + 14, h, { t, ...WHO.you, look: WHO.you.look, flip: true, sit: setzt, arms: 'down', nod: 0.1 - 0.25 * at(t, s.w('soon') - 0.1, 0.5), l: 0.3, r: 1 });
     });
+    if (mitZettel) zettelHaengt(ctx, t, s, 0);
   },
 };
-const ZETTELDA = (t, s) => at(t, s.w('waitlist') - 0.5, 0.9, (x) => bk(s2(x), 1.1));
+/** The post of the little hall as it stands there when everything around it is dark: painted once, as large as it is in the end */
+const pfostenImKasten = (s) => art('s7 pfosten im kasten', Math.round(B.ENDE.w), 2700, (c) => {
+  const t = mix(ENDSTART(s) - 0.78, ENDSTART(s) + 0.5, 0.5); const k = kam44(t, SCH(s)); const [x, y] = [960, 560 + 137.3 * k];
+  c.translate(Math.round(B.ENDE.w) / 2, 2700);
+  nah(c, B.ENDE.w / (47.8 * k), x, y, (q) => schachtel.draw(q, t, s, { mitZettel: false }), -x, -y);
+});
+/** The end picture: the hall at night. It hardly moves */
+const endbild = (ctx, t, s) => nah(ctx, 1 + 0.012 * lin(s.a + 3, s.b, t), 960, 560, (q) => {
+  q.drawImage(B.endFlur(), -100, -100);
+  const atem = 0.5 + 0.5 * Math.sin((t - s.a) * 0.9);
+  halo(q, 960, 330, 760, P.amber, 0.2 + 0.05 * atem);
+  anlage(q, 640, 300, 92, { muster: (h, i) => MUSTER.offen(h, i) * (0.45 + 0.4 * atem), l: 0.2, right: 1, glow: 0.8 });
+  form(q, limb([[770, 1002], [960, 1000], [1240, 1010]], [20, 34, 18]), rgba('#06081f', 0.5));
+  schuh(q, 872, 992, 270, { l: 0.5, r: 0.5, swing: 0.05 * Math.sin(t * 0.8) });
+  schuh(q, 1048, 1010, 276, { l: 0.5, r: 0.5, swing: 0.05 * Math.sin(t * 0.8 + 1) });
+});
 const ende = {
   id: 'S.46',
   draw(ctx, t, s) {
-    const rein = s2(lin(ENDSTART(s) - 0.7, ENDSTART(s) + 0.8, t));
-    // the camera goes into the box: its hall becomes the hall
-    const F = 172 / (62 * (KISTE.w / 1920)); // so much larger is the post in the end
-    const gross = zoom(1, F, rein);
-    if (rein < 1) nah(ctx, gross, 972, 560, (c) => schachtel.draw(c, t, s), -12 * rein, 40 * rein);
-    // its walls open like two sliding doors, beginning at the post
-    const auf = s2(lin(0.04, 0.96, rein));
-    if (auf > 0.007) nur(ctx, B.poly(960 + 12 * (1 - rein) - 1100 * auf, -100, 2 * 1100 * auf, H + 200), (c) => {
-      const k = gross / F;
-      nah(c, k * (1 + 0.012 * lin(s.a + 3, s.b, t)), 960, 560, (q) => {
-        if (rein < 1) { // the wall runs on to all sides
-          const e = B.endFlur();
-          for (const k of [-1, 1]) { q.save(); q.translate(960 + k * 960, 0); q.scale(-1, 1); q.drawImage(e, 100, 100, W, H, k < 0 ? 0 : -W, 0, W, H); q.restore(); }
-          q.save(); q.scale(1, -1); q.drawImage(e, 100, 100, W, 700, 0, 0, W, 700); q.restore();
-          for (const x of [-W, 0, W]) { q.drawImage(e, 100, 1200, W, 70, x, H - 2, W, 900); form(q, B.poly(x, H - 2, W, 900), null, sh(0, H + 340, 0, H - 2, '#090a28', 0.9)); }
-          for (const k of [-1, 1]) { q.save(); q.translate(960 + k * 960, 0); q.scale(-1, -1); q.drawImage(e, 100, 100, W, 700, k < 0 ? 0 : -W, 0, W, 700); q.restore(); }
-        }
-        q.drawImage(B.endFlur(), -100, -100);
-        const atem = 0.5 + 0.5 * Math.sin((t - s.a) * 0.9);
-        halo(q, 960, 330, 760, P.amber, 0.2 + 0.05 * atem);
-        anlage(q, 640, 300, 92, { muster: (h, i) => MUSTER.offen(h, i) * (0.45 + 0.4 * atem), l: 0.2, right: 1, glow: 0.8 });
-        form(q, limb([[770, 1002], [960, 1000], [1240, 1010]], [20, 34, 18]), rgba('#06081f', 0.5));
-        schuh(q, 872, 992, 270, { l: 0.5, r: 0.5, swing: 0.05 * Math.sin(t * 0.8) });
-        schuh(q, 1048, 1010, 276, { l: 0.5, r: 0.5, swing: 0.05 * Math.sin(t * 0.8 + 1) });
-      }, 12 * (1 - rein), 40 * rein * 0);
-    });
-    const da = ZETTELDA(t, s);
-    if (da > 0) zettel(ctx, mix(ZETTEL.box[0], ZETTEL.ende[0], rein), mix(-175, mix(ZETTEL.box[1], ZETTEL.ende[1], rein), da), mix(ZETTEL.box[2], ZETTEL.ende[2], rein), { rot: -0.02, sway: 0.012 * Math.sin(t * 1.1) + 0.05 * Math.sin((t - s.w('waitlist')) * 9) * Math.exp(-Math.max(0, t - s.w('waitlist')) * 3) });
+    const u = lin(ENDSTART(s) - 0.78, ENDSTART(s) + 0.5, t);
+    const e = s2(u);
+    if (u >= 1) endbild(ctx, t, s);
+    else { // the camera goes into the box, up to the post. The light goes out, only the post keeps it, then the hall comes out of the dark
+      const k = kam44(t, SCH(s));
+      const [A, Z] = [[960, 560 + 137.3 * k, 47.8 * k], [B.ENDE.x, B.ENDE.boden, B.ENDE.w]]; // the foot of the post and its width
+      const [x, y, r] = entlang(e, A, Z);
+      const [ga, gz] = [r / A[2], r / Z[2]];
+      if (u < 0.5) { // everything but the post goes dark
+        nah(ctx, ga, A[0], A[1], (q) => schachtel.draw(q, t, s, { mitZettel: false }), x - A[0], y - A[1]);
+        ctx.fillStyle = rgba('#070a24', s2(lin(0, 0.5, u))); ctx.beginPath(); ctx.rect(-20, -20, W + 40, H + 40); ctx.rect(x - r / 2, -20, r, y + 20); ctx.fill('evenodd');
+      } else {
+        form(ctx, B.ALLES, '#070a24');
+        const q = r / B.ENDE.w; ctx.drawImage(pfostenImKasten(s), x - r / 2, y - 2700 * q, r, 2700 * q);
+        const da = s2(lin(0.5, 1, u));
+        if (da > 0.004) { ctx.save(); ctx.globalAlpha *= da; ctx.drawImage(B.folie((c) => nah(c, gz, Z[0], Z[1], (q) => endbild(q, t, s), x - Z[0], y - Z[1]), (c) => ohneRand(c, x - Z[0] * gz, y - Z[1] * gz, gz)), 0, 0); ctx.restore(); }
+      }
+    }
+    zettelHaengt(ctx, t, s, e);
   },
 };
 const ENDSTART = (s) => s.we('comment') + 0.55;

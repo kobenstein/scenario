@@ -12,8 +12,8 @@ export default () => [
     if (u >= 1) after(ctx); else B.sticker(ctx, B.eckeWeit(t, s) + 2500 * q4(u), (c) => B.badesteg(c, t, s), (c) => B.rheinMitStempel(c, t, s), t);
   } } },
   { id: '4.03', draw: (ctx, t, s) => B.rheinMitStempel(ctx, t, s), fast: (s) => [[B.wann(s, 'with their') - 0.45, B.wann(s, 'clothes') + 0.4]], out: B.tauchtAb },
-  { id: '4.04', draw: (ctx, t, s) => B.singapur(ctx, t, s), fast: (s) => [[B.wann(s, 'cleaned up') - 0.2, B.wann(s, 'river') + 0.6]], out: B.stufenZuStreifen },
-  { id: '4.05', draw: (ctx, t, s) => B.zebrastreifen(ctx, t, s), out: B.streifenZuBrettern },
+  { id: '4.04', draw: (ctx, t, s) => B.singapur(ctx, t, s), fast: (s) => [[B.wann(s, 'cleaned up') - 0.2, B.wann(s, 'river') + 0.6]], out: B.treppeZurStrasse },
+  { id: '4.05', draw: (ctx, t, s) => B.zebrastreifen(ctx, t, s), out: B.strasseZumSteg },
   { id: '4.06', draw: (ctx, t, s) => B.stegEnde(ctx, t, s), out: B.einesBleibt },
   { id: '4.07', draw: (ctx, t, s) => B.einBrett(ctx, t, s), out: { ...openInto([340, 171.25, 1240]), dur: 0.767 } },
   { id: '4.09', screen: B.TAFEL9, draw: (ctx, t, s) => B.holzweg(ctx, t, s), out: B.brettZuMatte },

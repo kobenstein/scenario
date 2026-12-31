@@ -1,7 +1,7 @@
 // Film #120, station 7 · the ending: things that only the last two minutes need. Shared things live in f120_teile.mjs, the places we come back to in hook_, s2_ and s3_teile.mjs.
 //   naht(x) the edge of light of the first frame · halle (the hall from below the lamp) · etikett (tag on a string) · plan (sheet the machine draws on) · weltBaustelle · erdkugel, haustuer · himmelsPfosten …
 import {
-  art, at, blob, circlePts, CITIES, clamp, dress, even, flatLook, form, H, halo, limb, lin, memo, mix, mixHex, orb, orbIn, osc, P, personF, personS, plate, prng, q4, rgba, rrPts, s2, scaled, sh, soft, spline, type, W, worldDots
+  art, at, blob, canvas, circlePts, CITIES, clamp, dress, even, flatLook, form, H, halo, limb, lin, memo, mix, mixHex, orb, orbIn, osc, P, personF, personS, plate, prng, q4, rgba, rrPts, s2, scaled, sh, soft, spline, type, W, worldDots
 } from '../../../../bausatz/index.mjs';
 import { funkeln, milchstrasse, trompete } from './s3_teile.mjs';
 import { schuhAus } from './hook_teile.mjs';
@@ -24,6 +24,18 @@ export const nur = (ctx, pts, draw) => {
   ctx.restore();
 };
 export const blass = (ctx, a, draw) => { if (a <= 0.004) return; ctx.save(); ctx.globalAlpha *= clamp(a); draw(ctx); ctx.restore(); };
+let zweitesBild = null;
+/** Paints a whole picture on a second canvas. bleibt(c) may then fill, with a gradient, what stays of it: so one picture can pass softly into the other. Use the result at once, there is only one such canvas */
+export const folie = (draw, bleibt = null) => {
+  zweitesBild ??= canvas(W, H);
+  const [bild, c] = zweitesBild;
+  c.reset();
+  draw(c);
+  if (bleibt) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'destination-in'; bleibt(c); c.globalCompositeOperation = 'source-over'; }
+  return bild;
+};
+/** For folie: full before (x0, y0), nothing left behind (x1, y1) */
+export const verlauf = (x0, y0, x1, y1) => (c) => { const g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.5, 'rgba(0,0,0,.5)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); };
 /** Zoom of a drawing about (x, y) */
 export const nah = (ctx, s, x, y, draw, dx = 0, dy = 0) => { ctx.save(); ctx.translate(x + dx, y + dy); ctx.scale(s, s); ctx.translate(-x, -y); draw(ctx); ctx.restore(); };
 
@@ -78,9 +90,9 @@ export function halle(ctx, t, { an = 1, muster = MUSTER.aus } = {}) {
 // ── S.04 · all those people, on the last mark ──
 const LEUTE = [
   ['S', 1.0, 'you', 0], ['F', 1.12, 'woman1926'], ['K', 0.8, 'boy'], ['S', 1.02, 'captain', 1], ['F', 1.2, 'engineer'], ['K', 0.72, 'daughter'],
-  ['F', 1.1, 'father'], ['S', 0.98, 'old', 1], ['K', 0.78, 'girl'], ['F', 1.16, 'rival'], ['S', 1.0, 'engineer', 0], ['F', 1.08, 'old'],
+  ['F', 1.1, 'father'], ['S', 0.98, 'old', 1], ['K', 0.78, 'boy'], ['F', 1.16, 'rival'], ['S', 1.0, 'engineer', 0], ['F', 1.08, 'old'],
 ].map(([kind, tall, who, flip], i) => ({ kind, tall, who, flip, i }));
-const MANTEL = ['flieder', 'moos', 'schiefer', 'orange', 'flasche', 'schlaf', 'pflaume'];
+const MANTEL = ['flieder', 'moos', 'schiefer', 'flasche', 'pflaume', 'schlaf', 'captain']; // yellow is you, orange is she
 /** am(share, height) → [x, y, px per metre] on the front of the post. weg 0..1 = they make room in the middle */
 export function picknick(ctx, t, am, height, { weg = 0, hoch = 1, licht = 1 } = {}) {
   LEUTE.forEach(({ kind, tall, who, i }) => {
@@ -89,8 +101,7 @@ export function picknick(ctx, t, am, height, { weg = 0, hoch = 1, licht = 1 } = 
     const away = Math.abs(share) / 0.44;
     const u = q4(lin(0.3 * away, 0.7 + 0.3 * away, weg)); // the ones in the middle go first
     const [x, y, k] = am(share + side * u * mix(0.175, 0.03, away), height);
-    const own = who === 'you' || who === 'girl';
-    const look = { ...WHO[who].look, coat: own ? WHO[who].look.coat : COAT[MANTEL[i % MANTEL.length]] };
+    const look = { ...WHO[who].look, coat: COAT[MANTEL[i % MANTEL.length]] };
     const h = tall * k * 1.16;
     const live = u > 0.02 && u < 0.98 ? 1 : 0;
     form(ctx, (q) => q.ellipse(x - h * 0.16, y - h * 0.26, h * 0.2, h * 0.36, 0.12, 0, 7), rgba('#3a1a2a', 0.24 * licht));
@@ -191,11 +202,11 @@ export const blaueStrasse = () => art('s7 street b', W + 200, H + 200, (c) => {
   form(c, [[-140, 330], [640, 330], [600, 236], [-140, 236]], '#1a2154', sh(-140, 330, 200, 240, '#8a6fa4', 0.6));
   fenster(80, 420, 130, 170); fenster(330, 420, 130, 170, 0);
   form(c, poly(40, 690, 470, 240), '#ffd18a', orb(230, 860, 260, '#fff4c8', 0.8));
-  for (let i = 0; i < 9; i += 1) form(c, [[20 + i * 58, 640], [78 + i * 58, 640], [66 + i * 64, 726], [2 + i * 64, 726]], i % 2 ? '#f3e6d0' : '#d8685a', sh(0, 640, 0, 726, i % 2 ? '#a79ac4' : '#7a2f4c', 0.55));
+  for (let i = 0; i < 9; i += 1) form(c, [[20 + i * 58, 640], [78 + i * 58, 640], [66 + i * 64, 726], [2 + i * 64, 726]], i % 2 ? '#f3e6d0' : '#3f8f98', sh(0, 640, 0, 726, i % 2 ? '#a79ac4' : '#1c3f66', 0.55));
   // right house: new balcony
   form(c, poly(1330, 250, 760, 720), '#7a4a66', sh(1330, 500, 1700, 500, '#f0a98a', 0.6), sh(2060, 0, 1760, 0, '#24204e', 0.8));
   form(c, [[1300, 250], [2100, 250], [2100, 120], [1390, 120]], '#3a2a56', sh(1300, 250, 1600, 150, '#c98a94', 0.6));
-  fenster(1420, 340, 126, 190); fenster(1660, 340, 126, 190); fenster(1420, 700, 126, 170, 0);
+  fenster(1420, 340, 126, 190); fenster(1660, 340, 126, 190);
   form(c, poly(1622, 650, 150, 300), '#24306e', sh(1622, 0, 1740, 0, '#8a7ab8', 0.6));
   // our house
   const { l, r: right, traufe, first, unten } = HAUS;
@@ -536,16 +547,19 @@ export const messGrund = () => art('s7 measure', W + 200, H + 200, (c) => {
   pfosten(c, NAHPFOSTEN.x, -100, H + 100, NAHPFOSTEN.w, { tone: 'tag', side: 0.05, size: 'nah', from: 620, l: 0.3, r: 0.5 });
   form(c, poly(-120, -100, 230, H + 200), null, sh(-120, 0, 110, 0, '#2a1238', 0.6));
 });
+/** Your book, closed, lying flat and seen from its lower edge: two covers, the pages between them, the back on the left, a slip of paper looks out on the right */
 export function heft(ctx, x, y, w, { rot = 0, zettelchen = 1 } = {}) {
   scaled(ctx, x, y, w / 540, (c) => {
     c.rotate(rot);
-    form(c, poly(-262, 26, 548, 26), rgba('#2a1030', 0.35));
-    if (zettelchen) form(c, [[60, -30], [214, -34], [330, 18], [300, 26], [90, 20]], '#fff8e4', sh(60, -40, 200, 10, '#ffffff', 0.7), sh(330, 30, 200, 0, '#d09a70', 0.6));
-    form(c, poly(-262, -30, 510, 60), '#efe0bd', sh(0, -34, 0, 6, '#fffaf0', 0.7), sh(0, 34, 0, -8, '#b08a62', 0.7));
-    for (let i = 0; i < 6; i += 1) form(c, poly(-262, -22 + i * 9, 510, 2), rgba('#8a6a4a', 0.35));
-    form(c, poly(-276, -42, 540, 14), '#38518f', sh(280, 0, -120, 0, '#dfe8ff', 0.7));
-    form(c, poly(-276, 28, 540, 14), '#38518f', sh(280, 0, 0, 0, '#dfe8ff', 0.35), sh(0, 44, 0, 28, '#141c4a', 0.6));
-    form(c, (q) => blob(q, [[-250, -42, 1], [-286, -38], [-306, 0], [-286, 40], [-250, 42, 1]]), '#38518f', sh(-310, 0, -250, 0, '#8fa8e8', 0.6));
+    const [blau, hell, tief] = ['#38518f', '#b9ccff', '#141c4a'];
+    form(c, poly(-250, 40, 530, 30), rgba('#2a1030', 0.32)); // shade
+    if (zettelchen) form(c, [[180, -7], [300, -5], [304, 8], [180, 6]], '#fffaf0', sh(306, 0, 250, 0, '#d9a878', 0.35), sh(0, 12, 0, -2, '#b08a62', 0.4));
+    form(c, poly(-252, -40, 502, 80), '#efe0bd', sh(0, -42, 0, -14, '#8a6248', 0.5), sh(260, 0, 40, 0, '#fffaf0', 0.8), sh(-256, 0, -170, 0, '#8a6248', 0.55), sh(0, 42, 0, 12, '#b08a62', 0.6));
+    for (let i = 0; i < 9; i += 1) form(c, poly(-240, -31 + i * 7.6, 490, 1.7), rgba('#8a6a4a', 0.38));
+    if (zettelchen) form(c, poly(120, -2, 131, 2.6), rgba('#5a3a30', 0.4)); // where the slip lies between the pages
+    for (const [oben, k] of [[-53, 1], [37, 0.45]]) form(c, rrPts(-268, oben, 540, 16, 5, 60), blau, sh(286, 0, -60, 0, hell, 0.75 * k), sh(0, oben + 18, 0, oben + 6, tief, 0.55));
+    form(c, (q) => blob(q, [[-246, -53, 1], [-274, -51], [-289, -28], [-292, 0], [-289, 28], [-274, 51], [-246, 53, 1], [-254, 0]]), blau, sh(-296, 0, -262, 0, hell, 0.45), sh(0, 60, 0, 0, tief, 0.6));
+    for (const oben of [-30, 24]) form(c, (q) => blob(q, [[-291, oben, 1], [-252, oben, 1], [-252, oben + 6, 1], [-291, oben + 6, 1]]), '#d8a94e', sh(-294, 0, -262, 0, '#fff0b8', 0.7)); // gilt bands
   });
 }
 
@@ -630,9 +644,12 @@ export function himmelsPfosten(ctx, t, { y, s, stern = 1, paar = null, mitte: M 
   zeichne(Math.max(0, unten - 0.3), oben + 0.4);
   // marks, up to where they end
   [1.02, 1.16, 1.28, 1.41].forEach((m, i) => { if (m > unten - 0.1) { strich(ctx, M - 0.2 * s, Y(m), 0.17 * s, { thick: 0.0052 * s, seed: i + 41 }); strich(ctx, M + 0.035 * s, Y(m - 0.03), 0.16 * s, { thick: 0.0052 * s, seed: i + 51, color: '#7a3a1a' }); } });
-  if (oben > FIRST - 1.6) { // the roof closes behind us
+  if (oben > FIRST - 1.6 && y > 6.2) { // the roof closes behind us, one row of shingles after the other, from the eaves up to the ridge
     const k = s / 230;
-    blass(ctx, lin(6.6, 8.2, y), (c) => {
+    const zu = mix(4.2, 9.6, lin(6.2, 8.5, y));
+    const reihen = [];
+    for (let i = -30; i < 30; i += 1) { const m = Math.floor((zu + 0.3 * ((i * 5 + 180) % 7) / 7) / 0.15) * 0.15; reihen.push([M + i * 0.18 * s, Y(m)], [M + (i + 1) * 0.18 * s, Y(m)]); }
+    nur(ctx, zu > 9.5 ? ALLES : [...reihen, [M + 5.2 * s, H + 200], [M - 5.2 * s, H + 200]], (c) => {
       c.save();
       c.beginPath(); c.rect(-200, -200, W + 400, H + 400); c.rect(M - 0.25 * s, -200, 0.5 * s, Y(FIRST - 0.32) + 200); c.clip('evenodd');
       c.drawImage(dachBild(), M - 1000 * k, Y(FIRST) - 40 * k, 2000 * k, 1000 * k);
@@ -679,24 +696,67 @@ export const kleinesBuch = (ctx, x, y, w, nr) => {
   form(ctx, poly(x - w * 0.53, y - w * 0.17, w * 1.06, w * 0.045), buchDeckel[nr % 6], sh(x - w * 0.5, 0, x + w * 0.4, 0, '#fff0c0', 0.4));
   form(ctx, poly(x - w * 0.53, y - w * 0.03, w * 1.06, w * 0.04), buchDeckel[nr % 6], sh(0, y + w * 0.02, 0, y - w * 0.03, '#1a1238', 0.4));
 };
-/** An open book, seen from above and in front. auf 0..1 = how far it is open, seite(c, i) draws page i on 420 × 300 */
-export function offenesBuch(ctx, x, y, w, auf, seite, { k: nr = 0, blatt = 0 } = {}) {
+/** An open book, seen from above and in front. auf 0..1 = how far it is open, heb = how high its left half is still in the air, seite(c, i) draws page i on 420 × 300 */
+export function offenesBuch(ctx, x, y, w, auf, seite, { k: nr = 0, blatt = 0, heb = 0 } = {}) {
   scaled(ctx, x, y, w / 1000, (c) => {
     const o = auf;
     form(c, [[-500 * o - 14, 60], [500, 60], [540, 372], [-540 * o - 14, 372]], rgba('#3a2440', 0.4));
-    form(c, [[-486 * o, -6], [486, -6], [520, 340], [-520 * o, 340]], '#38518f', sh(520, 0, -100, 0, '#dfe8ff', 0.5));
+    form(c, [[0, -6], [486, -6], [520, 340], [0, 340]], '#38518f', sh(520, 0, -100, 0, '#dfe8ff', 0.5));
     for (const k of [-1, 1]) {
-      if (k < 0 && o < 0.08) continue;
+      if (k < 0 && o < 0.02) continue;
       const f = k < 0 ? o : 1;
       c.save();
-      c.transform(f, 0, 0, 1, 0, 0);
+      c.transform(f, k < 0 ? 0.46 * heb : 0, 0, 1, 0, 0);
+      if (k < 0) form(c, [[0, -6], [-486, -6], [-520, 340], [0, 340]], '#38518f', sh(520, 0, -100, 0, '#dfe8ff', 0.5));
       form(c, (q) => { q.moveTo(0, -4); q.bezierCurveTo(k * 90, -46, k * 300, -36, k * 470, -12); q.lineTo(k * 500, 322); q.bezierCurveTo(k * 320, 296, k * 100, 286, 0, 330); }, '#fbf1da', sh(k * 470, 0, k * 60, 0, '#ffffff', 0.6), sh(0, 0, k * 80, 0, '#b08a72', 0.6));
       c.transform(1, 0.02 * k, 0.03 * k, 1, k > 0 ? 44 : -458, -8);
       seite(c, k > 0 ? 2 * (nr + (blatt > 0 ? 1 : 0)) + 1 : 2 * (nr + (blatt >= 1 ? 1 : 0)));
       c.restore();
     }
-    if (blatt > 0 && blatt < 1) { const g = Math.cos(Math.PI * blatt); form(c, (q) => { q.moveTo(0, -4); q.bezierCurveTo(g * 120, -60 - 130 * Math.sin(Math.PI * blatt), g * 320, -40 - 170 * Math.sin(Math.PI * blatt), g * 470, -12 - 150 * Math.sin(Math.PI * blatt)); q.lineTo(g * 500, 322 - 120 * Math.sin(Math.PI * blatt)); q.bezierCurveTo(g * 320, 296 - 60, g * 100, 286, 0, 330); }, '#fff6e2', sh(g * 480, 0, 0, 0, '#e0b890', 0.5));
-      if (Math.abs(g) > 0.06) { const auf2 = Math.sin(Math.PI * blatt); c.save(); c.transform(g, -0.3 * auf2, 0, 1, 0, -26 * auf2); if (g < 0) { c.transform(-1, 0, 0, 1, 0, 0); c.translate(-458, 0); c.transform(1, 0, 0, 1, 0, 0); } else c.translate(44, 0); c.transform(1, 0, 0, 1 - 0.1 * auf2, 0, -8); seite(c, g > 0 ? 2 * nr + 1 : 2 * nr + 2); c.restore(); } }
+    if (blatt > 0 && blatt < 1) { // the leaf that turns. At both ends of its way it lies exactly on the page it was or becomes
+      const [g, h] = [Math.cos(Math.PI * blatt), Math.sin(Math.PI * blatt)];
+      form(c, (q) => { q.moveTo(0, -4); q.bezierCurveTo(g * mix(90, 120, h), -46 - 144 * h, g * mix(300, 320, h), -36 - 174 * h, g * 470, -12 - 150 * h); q.lineTo(g * 500, 322 - 120 * h); q.bezierCurveTo(g * 320, 296 - 60 * h, g * 100, 286, 0, 330); },
+        '#fbf1da', sh(g * 470, 0, g * 60, 0, '#ffffff', 0.6 * (1 - h)), sh(0, 0, g * 80, 0, '#b08a72', 0.6 * (1 - h)), sh(g * 480, 0, 0, 0, '#e0b890', 0.5 * h));
+      if (Math.abs(g) > 0.06) {
+        const k = Math.sign(g);
+        c.save();
+        c.transform(Math.abs(g), -0.3 * h * k, 0, 1, 0, -26 * h);
+        c.transform(1, 0.02 * k * (1 - h), 0.03 * k * (1 - h), 1 - 0.1 * h, k > 0 ? 44 : -458, -8);
+        seite(c, g > 0 ? 2 * nr + 1 : 2 * nr + 2);
+        c.restore();
+      }
+    }
+  });
+}
+
+/** A book that is taken off a head and opened. kipp 0 = we look at its edge, like kleinesBuch, 1 = we look down on it. auf 0..1 = its cover swings over to the left.
+ * x = its back, y = the lower edge of its front, w = width of the closed book */
+export function buchKlappt(ctx, x, y, w, kipp, auf, seite, more = {}) {
+  scaled(ctx, x, y, w / 500, (c) => {
+    const f = kipp * 1.25;
+    const [tief, dick] = [Math.sin(f) / Math.sin(1.25), Math.cos(f)]; // how much we see of its cover and of its edge
+    const [w0, d] = [Math.PI * auf, 88 * dick * (1 - auf)];
+    const [g, hoch] = [Math.cos(w0), Math.sin(w0)];
+    const [blau, hell, dunkel] = ['#38518f', '#dfe8ff', '#141c4a'];
+    // the edge towards us: cover, pages, cover
+    if (d > 0.5) {
+      form(c, poly(0, -d * 0.24, 520, d * 0.24), blau, sh(0, 0, 0, -d * 0.24, dunkel, 0.5), sh(540, 0, 0, 0, hell, 0.35));
+      form(c, poly(6, -d * 0.76, 500, d * 0.54), '#f4e8cc', sh(0, -d * 0.8, 0, 0, '#ffffff', 0.5));
+      for (let i = 1; i < 4; i += 1) form(c, poly(6, -d * (0.24 + 0.13 * i), 500, 1.6), rgba('#8a6a4a', 0.35));
+    }
+    c.save();
+    c.translate(0, -d);
+    c.scale(1, Math.max(0.001, tief));
+    c.translate(0, -340);
+    if (auf > 0) offenesBuch(c, 0, 0, 1000, Math.max(0, -g), seite, { ...more, heb: hoch });
+    if (g > 0) { // the cover, still on our side
+      c.transform(g, -0.46 * hoch, 0, 1, 0, 0);
+      form(c, [[0, -6], [486, -6], [520, 340], [0, 340]], blau, sh(540, 0, 40, 200, hell, 0.5), sh(-20, 0, 60, 0, dunkel, 0.5));
+      form(c, [[176, 96], [342, 96], [352, 176], [174, 176]], '#f4e8cc', sh(360, 90, 200, 170, '#ffffff', 0.6)); // the label
+      for (const [a, b] of [[118, 236], [140, 200]]) form(c, limb([[204, a], [204 + b - 118, a + 1]], [3, 3], 3), rgba('#3a3050', 0.7));
+    }
+    c.restore();
+    if (d > 0.5) form(c, poly(0, -d, 520, d * 0.24), blau, sh(0, -d * 0.7, 0, -d, dunkel, 0.35), sh(540, 0, 0, 0, hell, 0.55)); // front edge of the cover
   });
 }
 

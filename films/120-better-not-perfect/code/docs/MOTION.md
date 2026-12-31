@@ -17,7 +17,7 @@ Dazwischen ist der Pfosten nur ein normaler Türpfosten im Flur (2.01, 2.22, 2.3
 
 ## Zweites Hauptbild: die Perle
 Die perfekte Welt: fugenlos, ohne Schatten, mit einem Rand aus Cyan. Sie zählt die Geschichte mit.
-1. **H.01, H.02, H.29:** geht auf, wir fallen hinein, liegt haushoch auf deiner Fußmatte.
+1. **H.01, H.02, H.29:** geht auf, wir fallen hinein, eine riesige Maschinenhand reicht sie dir.
 2. **1.18, 1.19:** Aus dem Zaun wird ihre Wand, sie schließt sich über deiner Straße bis auf ein Loch.
 3. **4.25 bis 5.02:** Sie wird gegossen, hat jetzt eine Naht, bekommt einen schwarzen Zwilling. Beide haben keinen Griff.
 4. **S.11, S.12:** Sie steht fertig auf dem Sockel, und niemand ist da. Danach kommt sie nicht mehr vor.
@@ -50,7 +50,7 @@ Nachtblau und Indigo = Welt · Gold und Honigholz = Menschen, Licht · Cyan = Ma
 
 | Abschnitt | Das eine Licht | Farbwelt | Wow-Moment |
 |---|---|---|---|
-| Hook 0:01 | Flurlampe; draußen das kühle Leuchten der Perle | Nachtblau, Honigholz, Perlweiß | **H.01** Pfosten und Perle · **H.29** Perle auf der Fußmatte |
+| Hook 0:01 | Flurlampe; draußen das kühle Leuchten der Perle | Nachtblau, Honigholz, Perlweiß | **H.01** Pfosten und Perle · **H.29** Maschinenhand reicht die Perle |
 | 1 Paradies 1:32 | Mond über der Lichtung, dann der Cyan-Kreis, der nie blinzelt | Seegrün, Papier, Mondsilber | **1.17, 1.18** der Zaun wird Perlmutt |
 | 2 Protopia 2:28 | Morgen durch die Haustür, Löffel im Dunkeln, Petroleumlicht 1920er | Oliv, Ocker, Schneeblau | **2.34** die Schuhe laufen los |
 | 3 In fünfzig Jahren 5:22 | tiefe Abendsonne, dann Sterne, dann Tiefsee | Aprikose, Türkis, dann Mitternacht | **3.14** Fluss · **3.19** Sterne · **3.36** Gehirn |
@@ -80,7 +80,7 @@ Festgelegt, bevor gebaut wird. Beide Seiten zeichnen das Ding mit derselben Funk
 
 | Grenze | letztes Bild | erstes Bild | Ding, das bleibt: Stelle, Größe, Farbe | Hintergrund | Übergang zeichnet |
 |---|---|---|---|---|---|
-| Hook → 1 | H.29 | 1.01 | Perle, Mitte (960, 430), Radius 400, `perle()` | außen Nachtblau `#0b1238` | Station Hook: Perle bleibt stehen, der Flur gleitet nach unten weg. 1.01 beginnt mit genau dieser Perle allein auf Nachtblau und flacht sie dann ab |
+| Hook → 1 | H.29 | 1.01 | Perle, Mitte (960, 430), Radius 400, `perle()` | außen Nachtblau `#0b1238` | Station Hook: Die Kamera gleitet auf die Perle zu, Hand und du gehen aus dem Bild. 1.01 beginnt mit genau dieser Perle allein auf Nachtblau und flacht sie dann ab |
 | 1 → 2 | 1.19 | 2.01 | rundes Loch, Mitte (960, 400), Radius 60, dahinter warmes Licht `#ffd58a` | hart geschnitten | niemand, harter Schnitt |
 | 2 → 3 | 2.50 | 3.01 | goldener Balken quer über das ganze Bild, y 408 bis 452 | hart geschnitten | niemand, harter Schnitt |
 | 3 → 4 | 3.54 | 4.01 | senkrechter Pfosten, Mitte x = 960, Breite 230 | hart geschnitten | niemand, harter Schnitt |
@@ -89,10 +89,15 @@ Festgelegt, bevor gebaut wird. Beide Seiten zeichnen das Ding mit derselben Funk
 | 6 → S | 6.21 | S.01 | gerade Lichtkante von (300, 760) nach (1620, 330), Farbe `#ffd58a` | oberhalb dunkel, unterhalb warm | Station 6: alles außer der Lichtkante geht in Nachtblau weg. S.01 beginnt mit dieser Kante als Rand des Lampenlichts an der Flurwand |
 
 ## Übergangskarte
-Hinter „⇐“ steht in jeder Bildzeile, aus welchem Ding des vorigen Bildes sie entsteht. Dasselbe Ding trägt nie zweimal. Ändert ein Bau-Agent einen Übergang, trägt er ihn hier ein.
+Hinter „⇐“ steht in jeder Zeile von `shots.md`, aus welchem Ding des vorigen Bildes sie entsteht. Gebaut wurde mit Abweichungen, gültig ist `out` in `code/scenes/`. Nach der Kritik neu:
 
 | von | nach | was sich verwandelt |
 |---|---|---|
+| H.28 | H.29 | Der helle Streifen über den Gläsern biegt sich zum Kreis und wird der Lichtring der Sprechanlage |
+| 4.17 | 4.18 | Fahrt zwischen zwei Striche am Pfosten |
+| 6.14 | 6.15 | Tuch und Mantel werden zur Himmelslampe mit Zugkette |
+| S.25 | S.26 | Die Haustür bleibt, das Haus darum wechselt |
+| S.32 | S.33 | eine einzige Fahrt zu ihrem Schuh |
 
 ## Werbepausen
 1. 2:26:08 nach 1.19: Loch in der Perlkuppel → Astloch im Pfosten.
@@ -117,7 +122,7 @@ Hinter „⇐“ steht in jeder Bildzeile, aus welchem Ding des vorigen Bildes s
 ## Nicht wiederholen
 Ganze Liste am 30.12. gegen `films/MOTIVE.md` geprüft. Knapp daneben liegt:
 - **Bleistiftstriche am Türpfosten:** #113 2.32 hat einen weißen Pfosten mit Jahreszahlen neben einem wachsenden Stein. Unserer ist rohes, dickes Honigholz mit Astloch und Kerben, haushoch oder ganz nah, nie weiß, nie mit einer Datenreihe.
-- **Haustür:** #126 hat eine tiefblaue mit Spion und Kette, #123 eine hohe goldene. Unsere ist abgewetztes Flaschengrün mit Messing-Briefschlitz. Die Kamera schaut fast immer auf den Pfosten, nicht auf die Tür. Kein goldener Türspalt als großes Bild. H.29 zeigt die offene Tür von innen über deine Schulter.
+- **Haustür:** #126 hat eine tiefblaue mit Spion und Kette, #123 eine hohe goldene. Unsere ist abgewetztes Flaschengrün mit Messing-Briefschlitz. Die Kamera schaut fast immer auf den Pfosten, nicht auf die Tür. Kein goldener Türspalt als großes Bild.
 - **Cyan-Scheibe hinter etwas Großem:** #118 6.24. In H.01 geht eine Perle auf, weiß und kugelig, Cyan ist nur ihr Rand.
 - **Viele leere Schalen von oben:** #117. Darum Löffel, aus Augenhöhe.
 - **Gartenzaun OURS:** #118. Unserer ist ein Ring aus hohen Pfählen um eine Lichtung.

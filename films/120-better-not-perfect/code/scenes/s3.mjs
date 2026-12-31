@@ -1,7 +1,7 @@
 // Film #120, station 3 · fifty years on: the same front door, the girl from upstairs, homework the other way around, the river, the stars, the whales, the trumpet.
 // Rows 3.01 to 3.54. One light per picture: low evening sun, then stars, then the deep sea, then evening again.
 import {
-  art, at, bk, blob, circlePts, clamp, dress, even, flatLook, form, glide, H, halo, kf, layer, limb, lin, memo, mix, mixHex, morph, orb, orbIn, osc, P, personF, personS, pixels, plate, prng, q4, resample, rgba, ring, rrPts, s2, scaled, sh, soft, spline, spring, trace, type, W, widthOf, words, xi, xo, zoomTo,
+  art, at, bk, blob, circlePts, clamp, dress, even, flatLook, form, glide, H, halo, handShape, kf, layer, limb, lin, memo, mix, mixHex, morph, orb, orbIn, osc, P, personF, personS, pixels, plate, prng, q4, resample, rgba, ring, rrPts, s2, scaled, sh, soft, spline, spring, trace, type, W, widthOf, words, xi, xo, zoomTo,
 } from '../../../../bausatz/index.mjs';
 import { hand, handAt, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { anlage, COAT, flurBild, FLUR, HOLZ, holz, kindF, lichtkreis, loeffel, MARKEN, matte, MUSTER, NACHT, pfosten, SCHUH, schuh, senkel, strich, WARM, WHO } from '../lib/f120_teile.mjs';
@@ -1667,7 +1667,7 @@ function vorDenSternen(ctx, t, s, { sky = true } = {}) {
     const sheet = [[1090, 566], [1392, 520 + 8 * Math.sin(t)], [1450, 842], [1132, 880]];
     form(c, sheet.map(([a, b]) => [a + 12, b + 18]), rgba('#05071e', 0.6));
     form(c, sheet, '#8f92c8', sh(1100, 540, 1300, 760, '#f2eefc', 0.85), (q) => { q.globalAlpha *= 0.78; q.save(); q.transform(-0.5, 0.075, 0.2, 0.62, 1640, 340); q.drawImage(milchstrasse(), -100, 0); q.restore(); });
-    for (const [k, x] of [[0, 1132], [1, 1420]]) form(c, limb([[x - 10, 826 - k * 26], [x + 22, 806 - k * 26]], [20, 16], 10), '#5a3626', sh(x, 780 - k * 26, x, 816 - k * 26, '#c8a0d0', 0.6));
+    form(c, limb([[1122, 826], [1154, 806]], [20, 16], 10), '#5a3626', sh(1132, 780, 1132, 816, '#c8a0d0', 0.6)); // the thumb of the hand that holds it. The other hand is at her head
     kindF(c, 940, 1150, 860, { t, back: 1, arms: 'none', nod: 0.4 + 0.25 * give, turn: 0.2, l: 0.6, r: 0.8 });
     for (const [side, pts] of [[1, [[300, -500], [230, -392]]], [-1, [[mix(-210, -262, give), mix(-470, -560, give)], [mix(-160, -92, give), mix(-350, -812, give)]]]]) armF(c, 940, 1150, 860, side, pts, { l: 0.6 });
     // the bed as hills, the star blanket
@@ -3530,8 +3530,18 @@ function leitpfosten(c, t, s) {
     c.save(); c.translate(0, down); c.globalCompositeOperation = 'darken';
     const S = '#2c1638';
     einStueck(c, (q) => {
-      personF(q, 940, 440, 340, { t, look: flatLook(S), hair: 'short', arms: 'hold', raise: 0.42 });
-      schuh(q, 1036, 300, 74, { colours: [S, S, S], rot: 0.16, swing: 0.16 * Math.sin(t * 1.8), l: 0, r: 0 });
+      personF(q, 914, 440, 340, { t, look: flatLook(S), hair: 'short', arms: 'none' });
+      scaled(q, 914, 440, 0.34, (h) => {
+        form(h, limb([[-98, -768], [-138, -606], [-134, -466]], [47, 45, 31]), S);
+        handShape(h, flatLook(S), -134, -440, Math.PI / 2, -1);
+        form(h, limb([[98, -768], [190, -650], [299, -726]], [47, 43, 29]), S);
+        handShape(h, flatLook(S), 319, -742, -0.6, 1, 1, -1);
+        // he holds the shoe up by its lace, and it swings from his hand
+        h.translate(322, -738);
+        h.rotate(0.07 * Math.sin(t * 1.8));
+        form(h, limb([[0, 0], [3, 98], [0, 208]], [6, 6, 6], 20), S);
+        schuh(h, -11, 290, 235, { colours: [S, S, S], rot: 0.22, laces: false, l: 0, r: 0 });
+      });
     }, { a: 0.86 * older });
     c.restore();
   }

@@ -16,9 +16,11 @@
 //   dieleAbends(ctx, t, …)      the hall in the evening
 //   du(ctx, x, y, h, options)  you with one shoe on and the other in your hand
 import {
-  art, at, blob, circlePts, clamp, dress, even, flatLook, form, H, halo, limb, lin, memo, mix, mixHex, orb, orbIn, osc, P, personF, plate, prng, q4, rgba, s2, scaled, sh, soft, spline, type, W, widthOf, xo,
+  art, at, blob, circlePts, clamp, dress, even, flatLook, form, H, halo, limb, lin, memo, mix, mixHex, orb, orbIn, osc, P, personF, plate, prng, q4, rgba, s2, scaled, sh, soft, spline, type, W, widthOf, xo, personS,
 } from '../../../../bausatz/index.mjs';
 import { hand, mixPose, POSE, makeThing, space, turnedBody } from '../../../../bausatz/hands.mjs';
+import { seeHand } from '../../../../bausatz/hands-parts.mjs';
+import { wrap } from '../../../../bausatz/hands-shape.mjs';
 import { legShape, handShape, headF, SHOE_SIDE } from '../../../../bausatz/person-parts.mjs';
 import { coatBody, coatCut, collar, halves, HIP, hoodBehind, neckline } from '../../../../bausatz/coat.mjs';
 import { seenFrom } from '../../../../bausatz/slices.mjs';
@@ -1752,3 +1754,199 @@ export const blattPille = (ctx, x, y, w, h, { rund, druck, v }) => {
   }, v > 0.3 && sh(0, y - h * 0.55, 0, y - h * 0.05, '#ffffff', 0.85 * lin(0.3, 1, v)), v > 0.3 && sh(0, y + h * 0.6, 0, y, '#a8606a', 0.7 * lin(0.3, 1, v)), v > 0.6 && ((c) => { c.fillStyle = rgba('#8a4a40', 0.5 * lin(0.6, 1, v)); c.fillRect(x - w * 0.006, y - h, w * 0.012, h * 2); }));
   if (v > 0.5) form(ctx, (q) => q.roundRect(x - w * 0.36, y - h * 0.34, w * 0.6, h * 0.1, h * 0.05), rgba('#ffffff', 0.9 * lin(0.5, 1, v)));
 };
+
+// ── H.29 · the hand of the machine ──
+/** Its bones are the ones of the bausatz hands, so it has four fingers and a thumb that bend where a hand bends. A left hand, palm up, fingers to the left, its thumb towards us */
+const GREIFT = { thumb: [44, 40, -20, 34, 30], index: [6, 34, 40, 30], middle: [1, 38, 42, 32], ring: [-3, 42, 42, 32], little: [-8, 46, 40, 30], cup: 0.6, lean: 1, wrist: [0, 0] };
+const REICHT = { thumb: [54, 44, -24, 20, 12], index: [10, 10, 18, 16], middle: [3, 11, 20, 18], ring: [-5, 14, 21, 18], little: [-14, 18, 22, 18], cup: 0.4, lean: 1, wrist: [0, 0] };
+const KUGEL = { r: 232, at: [8, -86, 62 + 232] }; // the pearl, in units of the hand: it touches the middle of the palm
+const STAHL = { base: '#22388a', lit: '#6f9cf0', rand: '#e2f5ff', dark: '#080c33', kern: '#050822' };
+/**
+ * x, y = middle of the palm, size = wrist to tip of the middle finger in px. auf 0..1: closed round the pearl → open, it offers · arm: where its forearm comes from, [x, y] in the picture, it goes dark there
+ * licht 0..1: light of the joints · kugel(ctx, x, y, r): draws the pearl between the parts behind it and those before it · weg 0..1: the hand sinks away and leaves the pearl where it is · nurOrt: draws nothing. Returns the pearl's place { x, y, r }
+ */
+export function maschinenhand(ctx, x, y, size, { auf = 1, yaw = 47, pitch = 0, roll = -88, arm = null, licht = 1, kugel = null, schein = 1, weg = 0, nurOrt = false } = {}) {
+  const k = size / 1000;
+  const seen = seeHand(mixPose(GREIFT, REICHT, auf), { side: 'left', yaw, pitch, roll, lens: 4.2, elbow: arm && [(arm[0] - x) / k, (arm[1] - y) / k] });
+  const { ball, bones } = seen;
+  const [px, py, pz, pr] = ball(KUGEL.at, KUGEL.r);
+  const ort = { x: x + px * k, y: y + py * k, r: pr * k };
+  if (nurOrt) return ort;
+  // the shadow of the pearl on the palm, as a round thing lying in the palm
+  const [m, e1, e2] = [[0, 0], [1, 0], [0, 1]].map(([a, b]) => ball([KUGEL.at[0] + 62 + a * 190, KUGEL.at[1] + 26 + b * 200, 66]));
+  const schatten = (c) => { c.save(); c.transform((e1[0] - m[0]) / 450, (e1[1] - m[1]) / 450, (e2[0] - m[0]) / 450, (e2[1] - m[1]) / 450, m[0], m[1]); orb(0, 0, 504, '#03061f', 0.95, 0.75)(c); c.restore(); };
+  /** A shell: dark away from the pearl, blue in the middle, a cold edge where the pearl looks at it */
+  const schale = (c, path, mx, my, r, { fern = false, kante = 1 } = {}) => {
+    const [dx, dy] = [px - mx, py - pr * 0.35 - my];
+    const far = Math.hypot(dx, dy) || 1;
+    const [nx, ny] = [dx / far, dy / far];
+    const near = clamp(1.35 - far / (pr * 3.4)) * schein;
+    form(c, path, STAHL.base,
+      sh(mx - nx * r * 1.05, my - ny * r * 1.05, mx + nx * r * 0.35, my + ny * r * 0.35, STAHL.dark, fern && r === 150 ? 0.72 : 0.92),
+      sh(mx + nx * r * 1.08, my + ny * r * 1.08, mx - nx * r * 0.15, my - ny * r * 0.15, STAHL.lit, stufe(0.35 + 0.6 * near)),
+      sh(mx + nx * r * 1.04, my + ny * r * 1.04, mx + nx * r * 0.62, my + ny * r * 0.62, STAHL.rand, stufe(0.9 * near * kante)),
+      sh(0, my + r * 1.1, 0, my + r * 0.62, '#4c5fd0', 0.4), fern && schatten);
+  };
+  /** The light in a joint: a cyan band round the bone, of which we see the half that looks at us */
+  const band = (c, [bx, by, , r], [wx, wy, wz], breit = 1) => {
+    const bauch = 0.15 * Math.tanh(6 * wz) + 0.42 * wz; // passes through a straight line when the bone turns from towards us to away from us
+    const flach = Math.abs(bauch);
+    halo(c, bx, by, r * 1.9, P.c2, 0.3 * licht, { grain: 0 });
+    c.save();
+    c.translate(bx, by);
+    c.rotate(Math.atan2(wy, wx) + (bauch > 0 ? Math.PI : 0));
+    for (const [colour, w] of [[mixHex('#0a2a58', P.c2, stufe(licht)), 0.27], [mixHex('#123a66', P.c1, stufe(licht)), 0.17], [mixHex('#1c4a78', P.c0, stufe(licht)), 0.06]]) {
+      c.strokeStyle = colour;
+      c.lineWidth = r * w * breit;
+      c.beginPath();
+      c.ellipse(0, 0, r * flach, r * 0.86, 0, -Math.PI / 2, Math.PI / 2);
+      c.stroke();
+    }
+    c.restore();
+  };
+  const between2 = (a, b, u) => a.map((v, i) => mix(v, b[i], u));
+  const knochen = (c, p, fern) => {
+    const lang = Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1]);
+    const luft = p.name === 'thumb' && p.i === 0 ? 0 : clamp((0.62 * p.a[3]) / (lang + 1), 0, 0.34);
+    form(c, wrap([...p.a.slice(0, 3), p.a[3] * 0.8], [...p.b.slice(0, 3), p.b[3] * 0.8]), STAHL.kern);
+    if (luft) band(c, between2(p.a, p.b, luft * 0.1), p.way);
+    const [von, bis] = [between2(p.a, p.b, luft ? luft + 0.3 * p.a[3] / (lang + 1) : 0), p.i === 2 ? p.b : between2(p.a, p.b, 1 - 0.55 * p.b[3] / (lang + 1))];
+    const mitte = between2(von, bis, 0.5);
+    schale(c, wrap(von, bis), mitte[0], mitte[1], mitte[3] * 1.02, { fern });
+  };
+  const handteller = (c) => {
+    const F = ['index', 'middle', 'ring', 'little'];
+    // the forearm first, the palm lies over it
+    const w = bones.wrist;
+    const lang = arm ? bones.reach : 1500;
+    const am = (d, r) => ball(w.map((v, i) => v + bones.arm[i] * d), r);
+    const [a0, a1, a2] = [am(196, 108), am(lang * 0.6, 146), am(lang, 168)];
+    form(c, wrap(ball([0, 235, 6], 88), am(210, 92)), STAHL.kern);
+    band(c, am(58, 96), [...seen.facing(bones.arm).slice(0, 2), -0.4], 0.9);
+    const r = a1[3];
+    const way = Math.hypot(a2[0] - a0[0], a2[1] - a0[1]) || 1;
+    const [ux, uy] = [(a2[0] - a0[0]) / way, (a2[1] - a0[1]) / way];
+    const [ox, oy] = uy * uy > 0.999 ? [1, 0] : [uy, -ux].map((v) => v * (-ux < 0 ? 1 : -1)); // the upper side of the arm
+    form(c, wrap(a0, a2), '#04061c', sh(a0[0] + ux * way * 0.35, a0[1] + uy * way * 0.35, a0[0] + ux * way * 0.9, a0[1] + uy * way * 0.9, STAHL.base, 1),
+      sh(a1[0] - ox * r, a1[1] - oy * r, a1[0] + ox * r * 0.3, a1[1] + oy * r * 0.3, STAHL.dark, 0.92),
+      sh(a1[0] + ox * r * 1.1, a1[1] + oy * r * 1.1, a1[0] + ox * r * 0.1, a1[1] + oy * r * 0.1, STAHL.lit, 0.7),
+      sh(a0[0] - ux * a0[3], a0[1] - uy * a0[3], a0[0] - ux * a0[3] * 0.4, a0[1] - uy * a0[3] * 0.4, STAHL.rand, stufe(0.7 * schein)),
+      sh(a2[0] - ux * r * 0.1, a2[1] - uy * r * 0.1, a0[0] + ux * r * 0.55, a0[1] + uy * r * 0.55, '#04061c', 1, 1.6));
+    orb(a2[0] + ux * r * 0.15, a2[1] + uy * r * 0.15, r * 1.42, '#04061c', 1 - clamp(weg * 9), 0.6)(c); // its root is lost in the dark
+    const rand = [...F.map((name, i) => ball(bones[name].points[0], [62, 62, 59, 54][i])), ball([-70, 214, 4], 84), ball([66, 214, 4], 86)];
+    const [mx, my] = [0, 1].map((i) => rand.reduce((sum, b) => sum + b[i], 0) / rand.length);
+    schale(c, wrap(...rand), mx, my, 150, { fern: true, kante: 0.7 });
+  };
+  const alle = seen.order();
+  const vorn = (p) => p.name === 'thumb' || (p.name !== 'palm' && p.i === 2 && (p.a[2] + p.b[2]) / 2 > pz && Math.hypot(p.b[0] - px, p.b[1] - py) < pr);
+  const nah = 1 + 1.1 * weg; // the hand passes below the lens: it grows away from the pearl and sinks
+  const [ax, ay] = [ort.x + (x - ort.x) * nah + 120 * weg, ort.y + (y - ort.y) * nah + 420 * weg];
+  scaled(ctx, ax, ay, k * nah, (c) => { alle.filter((p) => !vorn(p)).forEach((p) => (p.name === 'palm' ? handteller(c) : knochen(c, p, true))); });
+  kugel?.(ctx, ort.x, ort.y, ort.r);
+  scaled(ctx, ax, ay, k * nah, (c) => { alle.filter(vorn).forEach((p) => knochen(c, p, false)); });
+  return ort;
+}
+/** Your street without a fault, bent into the ball, with nobody in it */
+export const strasseInPerle = (c, x, y, r) => c.drawImage(perlenBild(), x - r * 1.0125, y - r * 1.0125, r * 2.025, r * 2.025);
+const perlenBild = () => art('hook street in the pearl', 810, 810, (c) => {
+  const pic = strassenBild('perle', { wellen: [1, 1, 1], leute: false, steht: 5 });
+  const [x, y, r, R] = [405, 405, 404, 408];
+  const g = (u) => 0.5 + 0.5 * (Math.asin(clamp(u, -1, 1)) / (Math.PI / 2)) * 0.94;
+  c.beginPath(); c.arc(x, y, r, 0, 7); c.clip();
+  for (let i = 0; i < 60; i += 1) { const [u0, u1] = [-1 + (2 * i) / 60, -1 + (2 * (i + 1)) / 60]; c.drawImage(pic, 0, g(u0) * H, W, (g(u1) - g(u0)) * H, x - R * 1.32, y + u0 * R, R * 2.64, (u1 - u0) * R + 0.8); }
+});
+/** You from the side, facing right, one shoe on, the other in your right hand. halt 0..1: the left arm comes up and shows its palm: wait */
+export function duZoegerst(ctx, x, y, h, { t = 0, halt = 0, swing = 0, l = 0, r = 1, ...options } = {}) {
+  const { look } = WHO.you;
+  const [coat, lit, dark] = look.coat;
+  const [skin, skinLit, skinDark] = look.skin;
+  const lean = options.lean ?? 0;
+  const koerper = (c, draw) => { c.save(); c.translate(-40 * lean, 0); c.rotate(0.1 * lean); draw(c); c.restore(); };
+  scaled(ctx, x, y, h / 1000, (c) => koerper(c, () => { // the far arm
+    const [elbow, wrist] = [[mix(18, 132, halt), mix(-612, -672, halt)], [mix(44, 238, halt), mix(-486, -806, halt)]];
+    const a = mix(2.9, 0.16, halt); // where the fingers point: down, then up
+    c.save();
+    c.translate(wrist[0], wrist[1]); c.rotate(a);
+    for (const [dx, len, w] of [[-13, 74, 7.5], [-3, 84, 8], [8, 82, 8], [18, 70, 7.5]]) form(c, limb([[dx * 0.7, -34], [dx * 1.15, -34 - len * 0.5], [dx * 1.35, -30 - len]], [w + 2, w + 1, w - 0.5]), skin, sh(40, 0, 2, 0, skinLit, 0.9 * r), sh(-30, 0, 4, 0, skinDark, 0.5));
+    form(c, limb([[14, -24], [36, -46], [44, -68]], [11, 9, 7]), skin, sh(52, 0, 22, 0, skinLit, 0.9 * r));
+    form(c, (q) => blob(q, [[-17, 4], [-22, -30], [-18, -58], [4, -64], [24, -56], [24, -28], [15, 4]]), skin, sh(34, 0, -6, 0, skinLit, 0.9 * r), sh(-34, 0, -8, 0, skinDark, 0.6));
+    c.restore();
+    const sleeve = limb([[10, -764], elbow, wrist], [44, 42, 32]);
+    form(c, sleeve, mixHex(coat, dark, 0.3), sh(0, -640, 60, -740, dark, 0.7), sh(wrist[0] + 40, wrist[1] - 6, wrist[0] - 70, wrist[1] + 60, lit, 0.95 * r * halt));
+  }));
+  personS(ctx, x, y, h, { t, ...WHO.you, arms: 'none', l, r, ...options });
+  scaled(ctx, x, y, h / 1000, (c) => {
+const { ph = 0, amp = 0 } = options; // the near foot, where personS puts it, but in a sock
+    const phase = ((ph % 1) + 1) % 1;
+    const [stepX, stepY, stepTurn] = phase < 0.6 ? ((u) => [mix(180, -180, u), u < 0.12 ? (1 - u / 0.12) * 8 : u > 0.72 ? 58 * ((u - 0.72) / 0.28) ** 1.6 : 0, u < 0.16 ? -0.34 * (1 - u / 0.16) : u > 0.7 ? 0.85 * ((u - 0.7) / 0.3) ** 1.3 : 0])(phase / 0.6) : ((u) => [mix(-180, 180, s2(u)), mix(58, 8, u) + 44 * Math.sin(Math.PI * u) * (1 - u * 0.4), mix(0.85, -0.34, Math.min(1, u * 1.25))])((phase - 0.6) / 0.4);
+    const kipp = stepTurn * amp;
+    c.save();
+    c.translate(mix(-40, stepX, amp) - 6 + 34 * Math.sin(kipp), -stepY * amp - 4 - Math.max(0, kipp) * 12);
+    c.rotate(kipp);
+    form(c, (q) => blob(q, [[-36, -70, 1], [-2, -74], [26, -66, 1], [34, -40], [64, -25], [88, -10], [90, 4], [76, 9], [-32, 9], [-43, -8], [-40, -34]]), '#efe3c8', sh(70, -60, 10, -20, '#ffffff', 0.7), sh(-60, 0, -14, 0, '#8f7f9c', 0.6), sh(0, 16, 0, -10, '#8f7f9c', 0.5));
+    c.restore();
+    koerper(c, () => {
+      const [elbow, wrist] = [[-26, -622], [84, -536]];
+      c.save(); c.translate(wrist[0] + 26, wrist[1] + 8); c.rotate(swing);
+      schuh(c, 4, 118, 214, { rot: 0.95, swing: swing * 2 - 0.95, l: 0.3, r: 1 });
+      c.restore();
+      handShape(c, look, wrist[0] + 20, wrist[1] + 14, 0.7, 1);
+      form(c, limb([[-16, -762], elbow, wrist], [50, 46, 33]), coat, sh(-90, 0, -20, 0, dark, 0.8), sh(40, 0, -14, 0, lit, 0.55 * r));
+    });
+  });
+}
+/** The ledge at night: the board on which ten glasses stood, now in the light of the pearl. (0,0) of the picture = (-120, 792) */
+export const brettNacht = () => art('hook ledge of the hand', W + 240, 420, (c) => {
+  form(c, box(0, 0, W + 240, 94), '#35306c', sh(0, -4, 0, 60, '#7d8ed8', 0.75), sh(0, 100, 0, 40, '#15123e', 0.7));
+  const r = prng(29);
+  for (let i = 0; i < 16; i += 1) { const [yy, x1, len] = [8 + r() * 78, r() * 2000, 200 + r() * 420]; form(c, limb([[x1, yy], [x1 + len / 2, yy + 3 * (r() - 0.5)], [x1 + len, yy]], [0.5, 1.4 + r() * 1.3, 0.5]), rgba('#17123f', 0.55)); }
+  form(c, box(0, 92, W + 240, 330), '#0d0f34', sh(0, 88, 0, 150, '#39408c', 0.8));
+  form(c, box(0, 90, W + 240, 4), '#a9c9f0', sh(0, 0, 700, 0, '#35306c', 0.9), sh(W + 240, 0, 1500, 0, '#35306c', 0.8));
+});
+/** A strip of light that bends into a closed ring. e 0 = straight, from x0 to x1 at height y, d thick · 1 = the ring. pic: what is seen in it as long as it is a strip */
+export function streifenRing(ctx, e, { x0, x1, y, d, ring: { x, y: ry, r, d: rd }, pic, a = 1, farbe = P.c1 }) {
+  const lang = mix(x1 - x0, 2 * Math.PI * r, e);
+  const winkel = 2 * Math.PI * e;
+  const dick = mix(d, rd, s2(clamp(e * 1.25)));
+  const [mx, my] = [mix((x0 + x1) / 2, x, e), mix(y, ry - r, e)];
+  const punkt = (s) => { const w = s * winkel; if (Math.abs(winkel) < 1e-4) return [mx + s * lang, my, 0]; const R = lang / winkel; return [mx + R * Math.sin(w), my + R * (1 - Math.cos(w)), w]; };
+  const N = 120;
+  const kante = (seite) => Array.from({ length: N + 1 }, (_, i) => { const [px, py, w] = punkt(i / N - 0.5); return [px + Math.sin(w) * seite * dick / 2, py - Math.cos(w) * seite * dick / 2]; });
+  const umriss = [...kante(1), ...kante(-1).reverse()];
+  ctx.save();
+  ctx.globalAlpha *= a;
+  form(ctx, umriss, mixHex('#fff0cf', farbe, stufe(clamp(e * 1.6))));
+  const bild = 1 - s2(lin(0.12, 0.6, e));
+  if (pic && bild > 0) {
+    ctx.save();
+    ctx.globalAlpha *= bild;
+    for (let i = 0; i < N; i += 1) { const [px, py, w] = punkt((i + 0.5) / N - 0.5); ctx.save(); ctx.translate(px, py); ctx.rotate(w); ctx.drawImage(pic.bild, pic.x + (i / N) * pic.w, pic.y, pic.w / N, pic.h, -lang / N / 2 - 0.4, -dick / 2, lang / N + 0.8, dick); ctx.restore(); }
+    ctx.restore();
+  }
+  if (e > 0.3) form(ctx, [...kante(0.4), ...kante(-0.4).reverse()], rgba('#ecfcff', 0.9 * s2(lin(0.3, 0.8, e))));
+  ctx.restore();
+  return { mitte: [mx, my] };
+}
+/** The place out of which it comes: the round voice on the wall. auf 0..1 = its middle is open, an 0..1 = the closed circle of light */
+export const PFORTE = { x: 1505, y: 400, r: 520, ring: 520 * 0.69, loch: 520 * 0.47 };
+export function pforte(ctx, t, { auf = 1, an = 1 } = {}) {
+  const steht = (auf >= 1 && an >= 1) || (auf <= 0 && an <= 0) || (auf <= 0 && an >= 1); // these three are pictures
+  if (steht) ctx.drawImage(art(`hook gate ${auf >= 1} ${an >= 1}`, W, H, (c) => pforteMalen(c, 0, auf, an)), 0, 0, W, H); else pforteMalen(ctx, t, auf, an);
+}
+function pforteMalen(ctx, t, auf, an) {
+  const { x, y, r, loch } = PFORTE;
+  const weit = auf * loch;
+  ctx.drawImage(wandNacht(), -100, -100);
+  form(ctx, box(-60, -60, W + 120, H + 120), null, sh(-60, 0, 1250, 120, '#060923', 0.82), sh(0, -60, 0, 330, '#060923', 0.5)); // the night stands on the left, so the hand shines
+  stimmeGross(ctx, t, { x, y, r, wand: false, muster: ([, , ring]) => (ring === 5 ? an : 0) });
+  if (weit < 1) return;
+  form(ctx, circlePts(x, y, weit * 1.045), '#8a6243', sh(x + weit, y - weit, x - weit * 0.4, y + weit * 0.3, '#ffd9a0', 0.8), sh(x - weit, y + weit, x, y, '#1a1030', 0.8));
+  form(ctx, circlePts(x, y, weit), '#0c1546', sh(x - weit, y + weit * 0.6, x + weit * 0.5, y - weit * 0.3, '#2f62b8', 0.75));
+  for (const [k, colour] of [[0.88, '#0a103a'], [0.77, '#070b2a'], [0.67, '#04061c']]) form(ctx, circlePts(x + weit * (1 - k) * 0.55, y - weit * (1 - k) * 0.1, weit * k), colour, k > 0.7 && sh(x - weit * k, y + weit * k, x, y, '#24508f', 0.5 * k));
+  ctx.save();
+  ctx.lineWidth = 5; ctx.strokeStyle = P.c1; ctx.globalAlpha *= 0.9 * clamp(auf * 4);
+  ctx.beginPath(); ctx.arc(x, y, weit, 0, 7); ctx.stroke();
+  ctx.restore();
+}
+/** A soft dark spot on the floor */
+export const bodenSchatten = (ctx, x, y, rx, ry, a = 0.8) => { ctx.save(); ctx.translate(x, y); ctx.scale(rx / 200, ry / 200); orb(0, 0, 200, '#070925', a, 0.8)(ctx); ctx.restore(); };

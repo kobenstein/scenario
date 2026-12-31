@@ -6,7 +6,7 @@
 //   kai                  Greek letters as towers, on their backs stands NO PLACE
 //   lichtung turm luecke waechter wand kugel   the fence, from every side, until it is a pearl
 import {
-  art, at, bk, blob, circlePts, clamp, dress, flatLook, form, H, halo, limb, lin, memo, mix, mixHex, orb, orbIn, osc, P, personF, personS, plate, prng, q4, rgba, s2, scaled, sh, soft, spline, type, W, widthOf, xo,
+  art, at, bk, blob, circlePts, clamp, dress, flatLook, form, H, halo, limb, lin, memo, mix, mixHex, orb, orbIn, P, personF, personS, plate, prng, rgba, s2, scaled, sh, soft, spline, type, W, widthOf,
 } from '../../../../bausatz/index.mjs';
 import { handShape } from '../../../../bausatz/person-parts.mjs';
 import { NACHT, perle, schuh, WARM, WHO } from './f120_teile.mjs';
@@ -393,15 +393,15 @@ function inselKarte(ctx, t, K) {
   for (const [X, Z] of STAEDTE) {
     const [x, y, k] = K.p(X, 8, Z);
     const g = k * 0.112;
-    if (g < 0.02) continue;
+    if (g < 0.02 || k > 160) continue; // too far, or already behind us
     form(ctx, [[x - 118 * g, y], [x - 60 * g, y - 40 * g], [x - 200 * g, y + 20 * g], [x - 260 * g, y + 30 * g]], rgba('#1c4a50', 0.35));
     ctx.drawImage(stadtBild(), x - 120 * g, y - 172 * g, 240 * g, 180 * g);
-    rauch(ctx, x, y - 168 * g, k, t);
+    rauch(ctx, x, y - 168 * g, k, t, s2(clamp(-K.pitch * 6)));
   }
 }
 export const STAEDTE = [[0, 350], [-70, 327], [70, 327], [-127, 292], [127, 292], [-150, 238], [150, 238], [-104, 246], [104, 246], [-115, 188], [115, 188], [-66, 172], [66, 172]].sort((a, b) => b[1] - a[1]);
 export const RAUCH = 36; // metres, everywhere
-const rauch = (ctx, x, y, k, t) => { const hoch = RAUCH * k; for (let n = 0; n < 9; n += 1) { const u = n / 8; const weit = Math.sin(t * 1.1 - n * 0.9) * 0.5 * k; form(ctx, circlePts(x + weit * u, y - hoch * u, (1.5 + 2.1 * u) * k, 18), mixHex('#c9bda0', '#f6ecd2', u), sh(x + 4 * k, 0, x - 1.5 * k, 0, '#fffdf0', 0.8), sh(x - 4 * k, 0, x, 0, '#8d8a80', 0.5)); } };
+const rauch = (ctx, x, y, k, t, da = 1) => { if (da <= 0) return; const hoch = RAUCH * k * da; for (let n = 0; n < 9; n += 1) { const u = n / 8; const weit = Math.sin(t * 1.1 - n * 0.9) * 0.5 * k; form(ctx, circlePts(x + weit * u, y - hoch * u, (1.5 + 2.1 * u) * k * da, 18), mixHex('#c9bda0', '#f6ecd2', u), sh(x + 4 * k, 0, x - 1.5 * k, 0, '#fffdf0', 0.8), sh(x - 4 * k, 0, x, 0, '#8d8a80', 0.5)); } };
 
 // ── 1.08, 1.09: the column ──
 export const MENGE = kamera({ y: 8.2, pitch: -0.5, f: 1250 });
@@ -411,20 +411,36 @@ const geher = (wer, n, amp) => art(`s1 walker ${wer} ${n} ${amp}`, 180, 360, (c)
 const schattenLang = () => soft('s1 long shadow', 460, 200, (c) => { c.transform(1, 0.34, -0.2, 1, 40, 20); form(c, (q) => blob(q, [[0, 0], [60, -14], [190, -34], [250, -20], [262, -30], [300, -24], [312, 0], [300, 24], [262, 30], [250, 20], [190, 34], [60, 14]]), '#101c40'); }, 6, 2);
 const platz = () => memo('s1 square', () => plate(W + 200, H + 200, (x, y) => clamp(0.95 - 0.62 * Math.hypot((x - 200) / 1900, (y - 260) / 1150)), [[0, '#20505c'], [0.45, '#4f8f88'], [0.8, '#9cc8a4'], [1, '#e2e6b4']], { grain: 0.26, seed: 52 }));
 export const REIHE = { dx: 1.62, dz: 1.72 };
-/** strecke = metres they have walked, vorn = Z of the first row, stau 0..1 pushes the rows together, ich = { c, r, dz, gelb } */
-export function kolonne(ctx, t, { strecke = 0, vorn = 40, stau = 0, ich = null, amp = 1 } = {}) {
-  const K = MENGE;
+/** The field on the island that is their square: X, Z of the ground right under the camera MENGE */
+const PLATZORT = { X: 34.5, Z: 303.5 };
+/** Down from the island to the square, e 0..1: [the camera over the island, the same one measured from the square] */
+export const sinkflug = ([hoehe, neig], e) => {
+  const [d0, d1] = [(hoehe - 8) / Math.sin(-neig), MENGE.y / Math.sin(-MENGE.pitch)];
+  const d = d0 * (d1 / d0) ** e;
+  const m = (d0 - d) / (d0 - d1);
+  const w = mix(-neig, -MENGE.pitch, e) + 0.4 * Math.sin(Math.PI * e);
+  const [x, y, z] = [PLATZORT.X * m, d * Math.sin(w), mix((hoehe - 8) / Math.tan(-neig), PLATZORT.Z + MENGE.y / Math.tan(-MENGE.pitch), m) - d * Math.cos(w)];
+  const o = { pitch: -w, f: mix(1050, MENGE.f, e) };
+  return [kamera({ x, y: y + 8, z, ...o }), kamera({ x: x - PLATZORT.X, y, z: z - PLATZORT.Z, ...o })];
+};
+/** strecke = metres they have walked, vorn = Z of the first row, stau 0..1 pushes the rows together, ich = { c, r, dz, gelb }. K = another camera, feld = [x0, x1, z0, z1] the square is only this big */
+export function kolonne(ctx, t, { strecke = 0, vorn = 40, stau = 0, ich = null, amp = 1, K = MENGE, feld = null } = {}) {
+  ctx.save();
+  if (feld) { ctx.beginPath(); [[feld[0], feld[2]], [feld[1], feld[2]], [feld[1], feld[3]], [feld[0], feld[3]]].forEach(([X, Z], i) => { const [x, y] = K.p(X, 0, Z); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }); ctx.closePath(); ctx.clip(); }
   ctx.drawImage(platz(), -100, -100);
   ctx.save(); ctx.beginPath(); // slabs, laid with a ruler
   for (let X = -24; X <= 24; X += 2.43) { const [a, b] = [K.p(X, 0, 5), K.p(X, 0, 60)]; ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
   for (let n = 0; n < 24; n += 1) { const z = 4 + n * 2.43 - (strecke % 2.43); const [a, b] = [K.p(-30, 0, z), K.p(30, 0, z)]; ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
-  ctx.strokeStyle = rgba('#1d4c58', 0.42); ctx.lineWidth = 2.5; ctx.stroke(); ctx.restore();
+  ctx.strokeStyle = rgba('#1d4c58', 0.42); ctx.lineWidth = feld ? Math.min(2.5, 0.02 * K.p(0, 0, 15)[2]) : 2.5; ctx.stroke(); ctx.restore();
+  ctx.restore();
+  const draussen = (X, Z) => feld && (X < feld[0] || X > feld[1] || Z < feld[2] || Z > feld[3]);
   const leute = [];
   for (let r = 0; r < 26; r += 1) {
     const Z = vorn - r * REIHE.dz * mix(1, 0.68, clamp(stau * 1.7 - r * 0.07));
     if (Z < 3.4) break;
     if (Z > 34) continue;
     for (let c = -11; c <= 11; c += 1) {
+      if (draussen(c * REIHE.dx, Z)) continue;
       if (ich && r === ich.r && c === ich.c) { const [x, y, k] = K.p(c * REIHE.dx, 0, Math.max(2.6, Z - ich.dz)); leute.push([x, y, k, -1, 0]); continue; }
       const [x, y, k] = K.p(c * REIHE.dx + 0.12 * Math.sin(r * 5 + c * 3) * stau, 0, Z);
       if (x > -140 && x < W + 140) leute.push([x, y, k, (((c * 7 + r * 3) % 5) + 5) % 5, (r * 5 + c * 2) % 2]);
@@ -474,12 +490,36 @@ export function band3d(ctx, x, y, breit, hoch, { rund = 0, neig = 0.3, metall = 
 const pflockHimmel = () => memo('s1 stake sky', () => plate(W + 200, H + 100, (x, y) => clamp(0.06 + (y < 800 ? 0.75 * Math.exp(-(((x - 1750) / 700) ** 2) - (((y - 770) / 320) ** 2)) : 0)), [[0, '#0c1c30'], [0.35, '#234a5a'], [0.7, '#8a6a5c'], [1, '#f0b070']], { grain: 0.32, seed: 55 }));
 const pflockBoden = () => memo('s1 stake ground', () => plate(W + 200, 360, (x, y) => clamp(0.55 * Math.exp(-(((x - 1700) / 900) ** 2) - ((y / 240) ** 2)) + 0.06), [[0, '#0b1626'], [0.4, '#2c3a44'], [1, '#c98d5c']], { grain: 0.34, seed: 56 }));
 export const PFLOCK = { x: 900, y: 560 };
-export function pflock(ctx, t, { hoch = 1, rund = 1, metall = 1, x = PFLOCK.x, y = PFLOCK.y, breit = 1500, h = 150, kerben = [1, 1], schrift = 0.5, neig = 0.3, wackel = 0, grund = true, ring = true } = {}) {
+export const HALTER = { x: [196, 1724], oben: 338, y: 470 };
+/** The two posts of the barrier. hoch 0..1 = how far they stand out of the ground */
+export const schrankenpfosten = (ctx, hoch = 1) => {
+  for (const [i, px] of HALTER.x.entries()) {
+    const o = mix(960, HALTER.oben, hoch);
+    blende(ctx, 0.7 * hoch, (c) => form(c, [[px - 30, 930], [px + 30, 930], [px - 430 * hoch, 1040], [px - 510 * hoch, 1024]], '#060d1c'));
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 938); ctx.clip();
+    form(ctx, [[px - 36, 1000], [px - 34, o + 26], [px, o], [px + 34, o + 26], [px + 36, 1000]], '#3a2636', sh(px + 40, 0, px - 8, 0, '#e8a468', 0.9), sh(px - 38, 0, px + 6, 0, '#100b20', 0.8));
+    const r = prng(95 + i); for (let n = 0; n < 7; n += 1) { const q = px - 24 + r() * 48; strichweg(ctx, [[q, o + 60 + r() * 160], [q + 3, o + 240 + r() * 260]], 2.5, '#150e24', 0.6); }
+    ctx.restore();
+  }
+};
+/** Iron clamps in front of the strip. offen 0..1 = they have let go of it, hoch 0..1 = like their posts */
+export const klemmen = (ctx, a = 1, offen = 0, hoch = 1) => blende(ctx, a, (c) => { c.beginPath(); c.rect(0, 0, W, 938); c.clip(); for (const [i, px] of HALTER.x.entries()) scaled(c, px, HALTER.y + 104 + (960 - HALTER.oben) * (1 - hoch), 1, (q) => {
+  form(q, (z) => z.roundRect(-25, -208, 50, 208, 9), '#59516e', sh(28, 0, -8, 0, '#f0c090', 0.85), sh(-27, 0, 2, 0, '#1a1730', 0.8));
+  for (const y0 of [-186, -22]) form(q, circlePts(0, y0, 8, 18), '#2a2440', orb(3, y0 - 3, 7, '#ffdcae', 0.8));
+}, (i ? 1 : -1) * 2.2 * offen); });
+/** What was cut out of a notch at x falls to the ground, zeit = seconds since the cut */
+export const schnipsel = (ctx, x, zeit) => {
+  if (zeit <= 0) return;
+  const u = Math.min(zeit, 0.86);
+  const [y, liegt] = [400 - 110 * u + 870 * u * u, s2(lin(0.8, 0.86, zeit))];
+  scaled(ctx, x + 46 * u, Math.min(948, y), 1, (c) => { c.scale(1, mix(1, 0.34, liegt)); form(c, [[-17, -30], [17, -30], [0, 36]], '#fff0cc', sh(20, -20, -14, 10, '#ffffff', 0.6), sh(-20, 0, 6, 0, '#a98c78', 0.6)); }, 7.4 * u);
+};
+export function pflock(ctx, t, { hoch = 1, rund = 1, metall = 1, x = PFLOCK.x, y = PFLOCK.y, breit = 1500, h = 150, kerben = [1, 1], schrift = 0.5, neig = 0.3, wackel = 0, grund = true, ring = true, halter = 0, versinkt = 0 } = {}) {
   if (grund) {
-    ctx.drawImage(pflockHimmel(), -100, -50);
+    ctx.drawImage(pflockHimmel(), -100, -50); ctx.save(); ctx.translate(0, 110 * versinkt);
     const r = prng(15);
-    for (let i = 0; i < 15; i += 1) { const px = 60 + i * 132; form(ctx, box(px, 742 - (i % 3 === 1 ? 0 : 0), 60, 50), '#14283a', sh(px + 62, 0, px + 20, 0, '#c08a64', 0.5)); form(ctx, [[px - 6, 744], [px + 30, 716], [px + 66, 744]], '#0e1f30', sh(px + 66, 0, px + 30, 0, '#d89a68', 0.6)); for (let n = 0; n < 5; n += 1) form(ctx, circlePts(px + 30 + Math.sin(t * 0.9 - n) * 2, 706 - n * 22, 5 + n * 1.6, 14), rgba('#8fa0a0', 0.4)); void r; }
-    ctx.drawImage(pflockBoden(), -100, 782);
+    for (let i = 0; i < 15; i += 1) { const px = 60 + i * 132; form(ctx, box(px, 742 - (i % 3 === 1 ? 0 : 0), 60, 50), '#14283a', sh(px + 62, 0, px + 20, 0, '#c08a64', 0.5)); form(ctx, [[px - 6, 744], [px + 30, 716], [px + 66, 744]], '#0e1f30', sh(px + 66, 0, px + 30, 0, '#d89a68', 0.6)); for (let n = 0; n < 5; n += 1) form(ctx, circlePts(px + 30 + Math.sin(t * 0.9 - n) * 2, 706 - n * 22, 5 + n * 1.6, 14), rgba('#8fa0a0', 0.4 * (1 - versinkt))); void r; }
+    ctx.restore(); ctx.drawImage(pflockBoden(), -100, 782);
   }
   const boden = 930;
   const oben = mix(boden + 20, 236, hoch);
@@ -492,6 +532,7 @@ export function pflock(ctx, t, { hoch = 1, rund = 1, metall = 1, x = PFLOCK.x, y
     const r = prng(91); for (let i = 0; i < 9; i += 1) { const px = x - 26 + r() * 54; strichweg(c, [[px, oben + 70 + r() * 200], [px + 3, oben + 260 + r() * 330]], 2.5, '#150e24', 0.6); }
     c.restore();
   };
+  if (halter > 0) schrankenpfosten(ctx, halter);
   if (ring) band3d(ctx, x, y + 0.5 * (breit / (2 * Math.PI * Math.max(rund, 0.12))) * Math.sin(neig) * rund + wackel, breit, h, { rund, neig, metall, kerben, schrift, mitte: stab });
   else stab(ctx);
 }
@@ -557,11 +598,15 @@ const kaiHimmel = () => memo('s1 quay sky', () => plate(W + 200, 860, (x, y) => 
 const kaiWasser = () => memo('s1 quay water', () => plate(W + 200, 320, (x, y) => clamp(0.12 + 0.5 * Math.exp(-(((x - 890) / 330) ** 2)) * (1 - y / 420)), [[0, '#06182a'], [0.5, '#1f5a68'], [1, '#bcdcc4']], { grain: 0.3, seed: 62 }));
 export const KAI = { y: 822, x: (i) => 268 + i * 226 + (i > 1 ? 46 : 0), k: 1.12 };
 export const kaiO = { x: KAI.x(3), y: KAI.y - 200 * KAI.k }; // where the ring becomes a letter
-/** tausch 0..1: EY goes back, OY comes to the front. dreh(i) 0..1 letter i shows its back. ohneO: this letter comes from somewhere else */
-export function kai(ctx, t, { tausch = 1, dreh = () => 0, ohneO = 0, weg = 0, auf = () => 1 } = {}) {
+const kaiNacht = (ctx, t) => {
   ctx.drawImage(kaiHimmel(), -100, 0);
   form(ctx, circlePts(790, 176, 84), '#eef4dc', orb(760, 146, 90, '#ffffff', 0.9), orb(836, 226, 80, '#a8c8bc', 0.7)); halo(ctx, 790, 176, 330, '#d6ecd0', 0.5);
   for (const [x, y, w] of [[1040, 250, 360], [1560, 150, 460], [1330, 316, 380]]) form(ctx, (q) => blob(q, [[x - w / 2 + 10 * Math.sin(t * 0.4 + x), y], [x - w * 0.2, y - 34], [x + w * 0.15, y - 26], [x + w / 2, y + 4], [x, y + 16]]), '#1f5262', sh(x - w / 2, y - 40, x + 60, y + 10, '#8fbcae', 0.5));
+};
+/** himmel 0..1 = how much of this sky is there, hub = px the land lies lower. tausch 0..1: EY goes back, OY comes to the front. dreh(i) 0..1 letter i shows its back. ohneO: this letter comes from somewhere else */
+export function kai(ctx, t, { tausch = 1, dreh = () => 0, ohneO = 0, weg = 0, auf = () => 1, himmel = 1, hub = 0 } = {}) {
+  blende(ctx, himmel, (c) => kaiNacht(c, t));
+  ctx.save(); ctx.translate(0, hub);
   const r = prng(19); // the masts of the harbour far behind
   for (let i = 0; i < 26; i += 1) { const x = 20 + i * 76 + r() * 30; const h = 120 + r() * 170; strichweg(ctx, [[x, 780], [x + 3 * Math.sin(t * 0.8 + i), 780 - h]], 4, '#0d3040', 0.85); strichweg(ctx, [[x - 26, 780 - h * 0.7], [x + 28, 780 - h * 0.72]], 3, '#0d3040', 0.8); form(ctx, [[x + 3, 780 - h * 0.95], [x + 34, 780 - h * 0.42], [x + 3, 780 - h * 0.4]], rgba('#123a4a', 0.9)); }
   form(ctx, box(-60, 760, W + 120, 80), '#24505a', sh(300, 0, 1600, 0, '#9cc0ac', 0.6), sh(0, 846, 0, 770, '#0c2a38', 0.7));
@@ -570,18 +615,19 @@ export function kai(ctx, t, { tausch = 1, dreh = () => 0, ohneO = 0, weg = 0, au
   for (const [a, b, unten, schild, fort] of paare) {
     const k = KAI.k * (mix(0.6, 1, unten) + (schild ? -0.1 : 0.12) * Math.sin(Math.PI * unten));
     const x = 381 + (schild ? -46 : 40) * Math.sin(Math.PI * unten);
-    const y = mix(322, KAI.y, unten) - 520 * fort + (unten > 0.5 ? 470 : -400) * (1 - auf(0));
-    if (y < -40) continue;
+    const y = mix(322, KAI.y, unten) - 520 * fort + (unten > 0.5 ? 470 : -400) * (1 - auf(0)) - (unten > 0.5 ? 0 : hub);
+    if (y + hub < -40) continue;
     const d0 = schild ? 0 : 1;
     const s = 113 * (k / KAI.k);
     const seil = 1 - lin(0.985, 1, unten);
-    if (seil > 0) for (const q of [-1, 1]) strichweg(ctx, [[x + q * s, -20], [x + q * s + 5 * k, y - 392 * k]], 7 * k, '#c9a878', seil);
+    if (seil > 0) for (const q of [-1, 1]) strichweg(ctx, [[x + q * s, -20 - hub], [x + q * s + 5 * k, y - 392 * k]], 7 * k, '#c9a878', seil);
     [[a, -1, 0, 'N'], [b, 1, 1, 'O']].forEach(([zeichen, q, i, hinten]) => turmDrehen(ctx, x + q * s, y, k, zeichen, hinten, d0 ? Math.PI * dreh(i) : 0, 0.3 * (1 - unten)));
     if (schild) { form(ctx, box(x - 104 * k, y + 2, 208 * k, 56 * k), '#e9dcb8', sh(x - 100, 0, x + 80, 0, '#fffbe8', 0.8)); type(ctx, schild, x, y + 45 * k, { size: 46 * k, align: 'center', color: '#17404e', sp: 3 }); }
   }
   [['T', 'P'], ['O', 'L'], ['Π', 'A'], ['I', 'C'], ['A', 'E']].forEach(([v, h], n) => { const i = n + 2; if (i === 3 && ohneO >= 1) return; const a = auf(i); if (a > 0) turmDrehen(ctx, KAI.x(i), KAI.y + 470 * (1 - a), KAI.k, v, h, Math.PI * dreh(i)); });
   ctx.drawImage(kaiWasser(), -100, 836);
   for (let i = 0; i < 34; i += 1) { const y = 852 + ((i * 37) % 210); const x = ((i * 263 + t * 16) % 2100) - 90; strichweg(ctx, [[x, y], [x + 60 + (i % 5) * 26, y + 2 * Math.sin(t + i)]], 3, i % 3 ? '#4f8f94' : '#d4e6c8', 0.5); }
+  ctx.restore();
 }
 
 // ── 1.13: the clearing ──
@@ -592,8 +638,24 @@ const laub = (c, x, y, r, ton, licht, dunkel, seed, rund = 0) => { // a tree top
   const q = prng(seed);
   form(c, (z) => blob(z, Array.from({ length: 9 }, (_, i) => { const w = (i / 9) * 2 * Math.PI; const g = r * (0.78 + 0.42 * q()); return [x + Math.cos(w) * g, y + Math.sin(w) * g * 0.9]; })), ton, sh(x - r, y - r, x + r * 0.2, y + r * 0.1, licht, 0.8), sh(x + r, y + r, x - r * 0.1, y, dunkel, 0.9));
 };
-const lichtungBild = () => art('s1 clearing', W + 200, H + 200, (c) => {
-  c.translate(100, 100);
+const TURMFUSS = [Math.cos(RING.turm) * RING.r, RING.z + Math.sin(RING.turm) * RING.r];
+/** The hut on the tower: the middle of its opening and half its width and height, in the picture of the clearing */
+export const HUETTE = (() => { const o = OBEN.p(TURMFUSS[0], 11, TURMFUSS[1]); const b = 2.1 * OBEN.p(TURMFUSS[0], 0, TURMFUSS[1])[2]; return { x: o[0], y: o[1] - 34, b, h: 30 }; })();
+/** innen(ctx) = what one sees in the hut when one comes close */
+export function wachturm(c, innen0 = null) {
+  const [x, y, k] = OBEN.p(TURMFUSS[0], 0, TURMFUSS[1]); const o = OBEN.p(TURMFUSS[0], 11, TURMFUSS[1]); const b = 2.1 * k;
+  for (const s of [-1, 1]) form(c, [[x + s * b * 1.1 - 5, y + 6], [o[0] + s * b * 0.9 - 5, o[1]], [o[0] + s * b * 0.9 + 6, o[1]], [x + s * b * 1.1 + 6, y + 6]], '#2a2038', sh(x + s * b + 10, 0, x + s * b - 6, 0, '#e0a870', 0.8));
+  strichweg(c, [[x - b, y - 14], [o[0] + b, o[1] + 50]], 6, '#2a2038'); strichweg(c, [[x + b, y - 14], [o[0] - b, o[1] + 50]], 6, '#3a2c46');
+  form(c, box(o[0] - b, o[1] - 66, b * 2, 62), '#1a1534', sh(o[0] + b, 0, o[0] - b * 0.2, 0, '#7a5258', 0.7));
+  if (innen0) { c.save(); c.beginPath(); c.rect(o[0] - b, o[1] - 66, b * 2, 62); c.clip(); innen0(c); c.restore(); for (const s of [-1, 1]) form(c, box(o[0] + s * b - 2, o[1] - 66, 4, 62), '#2a2038', sh(o[0] + s * b + 3, 0, o[0] + s * b - 1, 0, '#e0a870', 0.7)); }
+  form(c, box(o[0] - b * 1.3, o[1] - 6, b * 2.6, 20), '#6a4a44', sh(o[0] + b * 1.3, 0, o[0], 0, '#ffd394', 0.8));
+  form(c, [[o[0] - b * 1.5, o[1] - 62], [o[0], o[1] - 122], [o[0] + b * 1.5, o[1] - 62]], '#33294e', sh(o[0] - b * 1.5, 0, o[0], 0, '#8fb9c8', 0.8), sh(o[0] + b * 1.5, 0, o[0], 0, '#c98f6c', 0.5));
+}
+const lichtungBild = () => art('s1 clearing', W + 200, H + 200, (c) => { c.translate(100, 100); lichtungMalen(c); }, 1.2);
+/** The same picture round the tower, fine enough to fly into: x, y, width, height of this piece */
+export const NAH = [HUETTE.x - 250, HUETTE.y - 150, 580, 420];
+export const turmUmgebung = (ctx) => ctx.drawImage(art('s1 clearing near', NAH[2], NAH[3], (c) => { c.translate(-NAH[0], -NAH[1]); lichtungMalen(c); }, 3.6), ...NAH);
+const lichtungMalen = (c) => {
   const K = OBEN;
   const mitte = K.p(RING.x, 0, RING.z);
   c.drawImage(plate(W + 200, H + 200, (x, y) => clamp(0.22 + 0.3 * Math.exp(-((Math.hypot(x - 200, y - 150) / 900) ** 2)) + 0.14 * Math.sin(x / 90 + Math.sin(y / 60) * 2) * Math.sin(y / 70)), [[0, '#06142a'], [0.5, '#12364a'], [1, '#3b7480']], { grain: 0.4, seed: 71 }), -100, -100);
@@ -624,17 +686,12 @@ const lichtungBild = () => art('s1 clearing', W + 200, H + 200, (c) => {
   // the fence
   const pfahl = (w) => { const [X, Z] = [RING.x + Math.cos(w) * RING.r, RING.z + Math.sin(w) * RING.r]; const vorn = Math.sin(w) < 0; const [a, o] = [K.p(X, 0, Z), K.p(X, RING.h + 0.5 * Math.sin(w * 37), Z)]; const b = 0.62 * a[2]; const bo = 0.62 * o[2]; form(c, [[a[0] - b, a[1]], [o[0] - bo, o[1] + bo * 0.9], [o[0], o[1] - bo * 0.5], [o[0] + bo, o[1] + bo * 0.9], [a[0] + b, a[1]]], vorn ? '#2a2546' : '#8a6a5c', vorn ? sh(a[0] - b - 2, 0, a[0] + b * 0.2, 0, '#8fb9c8', 0.75) : sh(a[0], a[1] + 4, o[0], o[1], '#ffdf9c', 0.8), sh(a[0] + b + 2, 0, a[0], 0, vorn ? '#0d0e2a' : '#4a3046', 0.8)); };
   const alle = Array.from({ length: RING.n }, (_, i) => -Math.PI + ((i + 0.5) / RING.n) * 2 * Math.PI).filter((w) => Math.abs(w - g) > 0.05).sort((a, b) => Math.sin(b) - Math.sin(a));
-  const [tw, tz] = [RING.turm, RING.z + Math.sin(RING.turm) * RING.r];
+  const tw = RING.turm;
   alle.filter((w) => Math.sin(w) > Math.sin(tw)).forEach(pfahl);
-  { const [x, y, k] = K.p(RING.x + Math.cos(tw) * RING.r, 0, tz); const o = K.p(RING.x + Math.cos(tw) * RING.r, 11, tz); const b = 2.1 * k;
-    for (const s of [-1, 1]) form(c, [[x + s * b * 1.1 - 5, y + 6], [o[0] + s * b * 0.9 - 5, o[1]], [o[0] + s * b * 0.9 + 6, o[1]], [x + s * b * 1.1 + 6, y + 6]], '#2a2038', sh(x + s * b + 10, 0, x + s * b - 6, 0, '#e0a870', 0.8));
-    strichweg(c, [[x - b, y - 14], [o[0] + b, o[1] + 50]], 6, '#2a2038'); strichweg(c, [[x + b, y - 14], [o[0] - b, o[1] + 50]], 6, '#3a2c46');
-    form(c, box(o[0] - b * 1.3, o[1] - 6, b * 2.6, 20), '#6a4a44', sh(o[0] + b * 1.3, 0, o[0], 0, '#ffd394', 0.8)); form(c, box(o[0] - b, o[1] - 66, b * 2, 62), '#1a1534', sh(o[0] + b, 0, o[0] - b * 0.2, 0, '#7a5258', 0.7));
-    form(c, [[o[0] - b * 1.5, o[1] - 62], [o[0], o[1] - 122], [o[0] + b * 1.5, o[1] - 62]], '#33294e', sh(o[0] - b * 1.5, 0, o[0], 0, '#8fb9c8', 0.8), sh(o[0] + b * 1.5, 0, o[0], 0, '#c98f6c', 0.5)); }
+  wachturm(c);
   alle.filter((w) => Math.sin(w) <= Math.sin(tw)).forEach(pfahl);
   male(baeume.filter(([, Z]) => Z <= RING.z));
-}, 1.2);
-export const TURMORT = (() => { const o = OBEN.p(Math.cos(RING.turm) * RING.r, 11, RING.z + Math.sin(RING.turm) * RING.r); return [o[0], o[1] - 34]; })();
+};
 export function lichtung(ctx, t, { s = 1, x = 0, y = 0 } = {}) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   ctx.drawImage(lichtungBild(), -100, -100, W + 200, H + 200);
@@ -725,8 +782,16 @@ export const ringpfad = (x, y, a, b, d, ecke = 0) => (q) => {
   lauf(a, b, 1); lauf(Math.max(1, a - d), Math.max(1, b - d), -1);
 };
 
-// ── 1.16: the gap, from the ground ──
-const UNTEN = kamera({ y: 1.1, pitch: -0.2, f: 1100 });
+// ── 1.16: the gap, seen from straight above ──
+const ZAUN = { c: [-1180, -545], r: 2180, w: 0.5236, halb: 0.0619, schritt: 0.0477, b: 50, hoch: 0.2, auge: [1010, 560] }; // part of the same great ring, its middle lies far to the left
+const AXT = [Math.cos(ZAUN.w), Math.sin(ZAUN.w)]; // the way out
+const LOCHZAUN = [ZAUN.c[0] + ZAUN.r * AXT[0], ZAUN.c[1] + ZAUN.r * AXT[1]];
+const amZaun = (w, r = ZAUN.r) => [ZAUN.c[0] + r * Math.cos(w), ZAUN.c[1] + r * Math.sin(w)];
+const hinaus = (d, q = 0) => [LOCHZAUN[0] + AXT[0] * d - AXT[1] * q, LOCHZAUN[1] + AXT[1] * d + AXT[0] * q]; // d px out through the gap, q to the side
+const ZAUNPFAHL = Array.from({ length: 18 }, (_, i) => ZAUN.w + (i % 2 ? 1 : -1) * (ZAUN.halb + Math.floor(i / 2) * ZAUN.schritt));
+const zaunkamera = (nah) => { const v = [ZAUN.auge[0] + 70 * nah, ZAUN.auge[1] - 20 * nah]; return { v, oben: ([x, y], h = ZAUN.hoch) => [v[0] + (x - v[0]) * (1 + h), v[1] + (y - v[1]) * (1 + h)], z: 1 + 0.05 * nah }; };
+/** The round top of the post beside the gap: [x, y, radius] on the screen */
+export const lueckenPfahl = (nah = 0) => { const K = zaunkamera(nah); const [x, y] = K.oben(amZaun(ZAUNPFAHL[0])); return [960 + (x - 960) * K.z, 540 + (y - 540) * K.z, ZAUN.b * (1 + ZAUN.hoch) * K.z]; };
 const sohle = { // one print in metres: u forwards, v sideways
   barfuss: [[[-0.13, 0.03], [-0.1, 0.045], [0, 0.03], [0.08, 0.055], [0.11, 0.0], [0.07, -0.045], [0, -0.035], [-0.1, -0.04]], [[0.145, 0.045, 0.021], [0.15, 0.012, 0.016], [0.142, -0.012, 0.014], [0.13, -0.032, 0.013], [0.112, -0.05, 0.011]], []],
   sandale: [[[-0.15, 0.0], [-0.13, 0.045], [0, 0.04], [0.1, 0.056], [0.16, 0.0], [0.1, -0.05], [0, -0.035], [-0.13, -0.042]], [], [[[0.02, 0.05], [0.1, 0]], [[0.02, -0.05], [0.1, 0]], [[-0.06, 0.045], [-0.06, -0.045]]]],
@@ -734,62 +799,79 @@ const sohle = { // one print in metres: u forwards, v sideways
   stiefel: [[[-0.045, 0.05], [0.1, 0.062], [0.17, 0.0], [0.1, -0.055], [-0.045, -0.045]], [[-0.11, 0, 0.05], ...[[0.0, 0.025], [0.0, -0.022], [0.05, 0.03], [0.05, 0], [0.05, -0.028], [0.1, 0.022], [0.1, -0.02]].map(([a, b]) => [a, b, -0.009])], []],
   turnschuh: [[[-0.15, 0.0], [-0.13, 0.046], [0, 0.036], [0.09, 0.056], [0.16, 0.0], [0.09, -0.05], [0, -0.032], [-0.13, -0.044]], [], [-0.11, -0.07, -0.03, 0.02, 0.06, 0.1].map((u) => [[u, 0.045], [u + 0.018, 0.015], [u, -0.012], [u + 0.018, -0.042]])],
 };
-const SPUREN = [['barfuss', -2.0], ['sandale', -0.95], ['holzschuh', 1.05], ['stiefel', 2.15], ['turnschuh', 0.12]];
-const trittOrte = SPUREN.map(([, x0]) => Array.from({ length: 6 }, (_, i) => { const e = i / 5; const z = mix(1.75, 5.7, e); const m = x0 * (1 - e) ** 1.25; const seite = i % 2 ? 1 : -1; return [m + seite * 0.13, z, Math.atan2(-x0 * 0.3 * (1 - e), 1)]; }));
-const tritt = (c, art0, X, Z, w) => {
+/** One print, 200 × 200, toes up. The light comes from behind the heel, so the far edge catches it */
+const tritt = (art0) => art(`s1 print ${art0}`, 200, 200, (c) => {
   const [aus, punkte, linien] = sohle[art0];
-  const G = 1.45; // bigger than life, so that they can be read
-  const p = ([u, v]) => UNTEN.p(X + G * (Math.sin(w) * u + Math.cos(w) * v), 0, Z + G * (Math.cos(w) * u - Math.sin(w) * v)).slice(0, 2);
-  const umriss = (list) => (q) => blob(q, list.map(p));
+  const p = ([u, v]) => [100 + v * 400, 100 - u * 400];
   const kreis = ([u, v, r]) => Array.from({ length: 10 }, (_, i) => [u + Math.abs(r) * Math.cos(i * 0.628), v + Math.abs(r) * Math.sin(i * 0.628)]);
-  const [mx, my] = p([0, 0]);
-  for (const [dy, ton] of [[4, '#ffe6a6'], [0, '#1d2336']]) { c.save(); c.translate(0, dy); form(c, umriss(aus), ton); for (const k of punkte) if (k[2] > 0) form(c, umriss(kreis(k)), ton); c.restore(); }
-  blende(c, 0.8, (q) => form(q, umriss(aus.map(([a, b]) => [a * 0.92, b * 0.86])), '#2f3448', sh(mx, my + 40, mx, my - 20, '#0d1226', 0.9)));
-  for (const k of punkte) if (k[2] < 0) form(c, umriss(kreis(k)), '#b39a6c');
-  for (const l of linien) strichweg(c, l.map(p), 4, '#a08c66', 0.9);
-};
-export const absatz = (() => { const [X, Z, w] = trittOrte[3][1]; return UNTEN.p(X + 1.45 * Math.sin(w) * -0.11, 0, Z - 1.45 * Math.cos(w) * 0.11); })(); // the round heel of the boot
-const wieseHinten = () => art('s1 meadow behind', 700, 700, (c) => {
-  c.drawImage(plate(700, 700, (x, y) => clamp(1.05 - Math.hypot((x - 350) / 420, (y - 380) / 520)), [[0, '#6f8f7e'], [0.4, '#d9b878'], [0.75, '#ffe9ac'], [1, '#fffbe6']], { grain: 0.3, seed: 91 }), 0, 0);
-  form(c, (q) => { q.moveTo(0, 470); q.quadraticCurveTo(350, 415, 700, 470); q.lineTo(700, 700); q.lineTo(0, 700); q.closePath(); }, '#a7cf9a', sh(0, 440, 0, 560, '#fff6c4', 0.9), sh(0, 700, 0, 580, '#5f9a86', 0.8));
-  for (const d of [-1, 1]) for (const [x, r] of [[95, 34], [170, 46]]) { strichweg(c, [[350 + d * x, 460], [350 + d * x, 400]], 7, '#8a7a94'); laub(c, 350 + d * x, 392, r, d * x === 95 || d * x === -95 ? '#f3c1d2' : '#a9dccb', '#ffffff', '#6ba9a2', 0, 1); }
-  form(c, [[330, 700], [370, 700], [352, 450], [348, 450]], '#fdf6e0');
+  const alles = [aus, ...punkte.filter((k) => k[2] > 0).map(kreis)];
+  for (const l of alles) form(c, (q) => blob(q, l.map(p).map(([x, y]) => [x, y - 7])), '#ffe2a0');
+  for (const l of alles) form(c, (q) => blob(q, l.map(p)), '#20253e', sh(0, 30, 0, 130, '#5a4a52', 0.8));
+  for (const k of punkte) if (k[2] < 0) form(c, (q) => blob(q, kreis(k).map(p)), '#c9a86a');
+  for (const l of linien) strichweg(c, l.map(p), 6, '#c9a86a', 0.9);
 }, 1.2);
-const pfahlNah = (i) => art(`s1 post ${i}`, 300, 1100, (c) => {
-  const r = prng(300 + i);
-  const w = 118;
-  form(c, (q) => blob(q, [[150 - w, 1090, 1], [150 - w + 6, 700], [150 - w - 4, 300], [150 - w, 0, 1], [150 + w, 0, 1], [150 + w - 5, 400], [150 + w + 3, 760], [150 + w, 1090, 1]]), '#2c2440', sh(150 - w, 0, 150 - 20, 0, '#6f9db4', 0.55), sh(150 + w, 0, 150 + 10, 0, '#0c0d24', 0.8), sh(0, 1100, 0, 800, '#0a0c20', 0.7),
-    (q) => { for (let n = 0; n < 16; n += 1) { const x = 150 - w + r() * 2 * w; const y = r() * 900; strichweg(q, spline([[x, y], [x + 6 - 12 * r(), y + 90], [x + 4, y + 120 + 160 * r()]], 10), 3, '#0c0d24', 0.55); } for (let n = 0; n < 3; n += 1) { const [x, y] = [150 + (r() - 0.5) * 120, 140 + r() * 700]; form(q, (z) => z.ellipse(x, y, 15, 25, 0, 0, 7), '#150f2a', sh(x - 20, 0, x + 6, 0, '#5a7a94', 0.6)); } });
+const SPUREN = [['barfuss', -26], ['sandale', -12], ['holzschuh', 13], ['stiefel', 27], ['turnschuh', 1]]; // whose, and by how many degrees it bends away from the straight way out
+const TRITTE = SPUREN.map(([, grad], n) => Array.from({ length: 7 }, (_, i) => { const d = [250, 196, 232, 176, 60][n] + i * 116; const w = (grad * Math.PI) / 180; const q = Math.tan(w) * d + (i % 2 ? 1 : -1) * 25; return [...hinaus(d, q), ZAUN.w + w + Math.PI / 2]; }));
+const zaunBoden = () => art('s1 gap ground', W + 700, H + 600, (c) => {
+  c.translate(350, 300);
+  c.drawImage(plate(W + 700, H + 600, (x0, y0) => { const [x, y] = [x0 - 350, y0 - 300]; const d = Math.hypot(x - ZAUN.c[0], y - ZAUN.c[1]) - ZAUN.r; return clamp(0.06 + 0.42 * s2(lin(120, 760, d)) + 0.1 * Math.sin(x / 70 + Math.sin(y / 48) * 2) * Math.sin(y / 61 + x / 210)); }, [[0, '#06101f'], [0.3, '#0f2c42'], [0.6, '#2c5a6c'], [1, '#86b0b4']], { grain: 0.42, seed: 191 }), -350, -300);
+  // the light that gets out
+  for (const [weit, a] of [[0.62, 0.22], [0.5, 0.35], [0.4, 0.5], [0.31, 0.6]]) blende(c, a, (q) => form(q, [hinaus(-30, -78), hinaus(-30, 78), hinaus(1700, 78 + 1700 * Math.tan(weit)), hinaus(1700, -78 - 1700 * Math.tan(weit))], '#f2b765', sh(...hinaus(1450), ...hinaus(220), '#15324a', 0.96), sh(...hinaus(-40), ...hinaus(330), '#fff0b8', 0.85)));
+  // nobody has ever mown here
+  const r = prng(192);
+  const wild = [];
+  for (let i = 0; i < 520; i += 1) { const [x, y] = [-330 + r() * (W + 660), -280 + r() * (H + 560)]; const [ex, ey] = [x - LOCHZAUN[0], y - LOCHZAUN[1]]; const d = ex * AXT[0] + ey * AXT[1]; const q = Math.abs(-ex * AXT[1] + ey * AXT[0]); const aus = Math.hypot(x - ZAUN.c[0], y - ZAUN.c[1]) - ZAUN.r; if (aus < 70 || q < 130 + d * 0.62) continue; wild.push([x, y, 26 + r() * 74 * lin(60, 420, aus), i]); }
+  for (const [x, y, g, i] of wild) { blende(c, 0.5, (q) => form(q, circlePts(x + g * 0.5, y + g * 0.45, g * 1.05, 26), '#030a18')); laub(c, x, y, g, ['#0f3344', '#174552', '#0c2a40'][i % 3], ['#5f9aa6', '#86bcc0', '#4f86a4'][i % 3], '#040e20', 1400 + i); if (g > 60) laub(c, x - g * 0.2, y - g * 0.24, g * 0.55, '#1d5260', '#a9d6d2', '#0a2236', 2400 + i); }
+  for (let i = 0; i < 150; i += 1) { const d = 90 + r() * 1300; const q = (r() - 0.5) * 2 * (100 + d * 0.55); const [x, y] = hinaus(d, q); const g = 3 + r() * 9; form(c, circlePts(x, y, g, 12), '#6a5348', sh(x - g, y - g * 0.6, x + g * 0.4, y + 2, '#ffe6a6', 0.9), sh(x + g, y + g, x, y, '#1c1c34', 0.8)); }
+  // the lawn of paradise: mown in arcs, every tree has its twin
+  const bogen0 = (rad, von = 0.02, bis = 1.06, n = 80) => Array.from({ length: n }, (_, i) => amZaun(mix(von, bis, i / (n - 1)), rad));
+  form(c, [...bogen0(ZAUN.r - 20), [-360, 1400], [-360, -320]], '#93c897', orb(...hinaus(-190), 760, '#fff3c0', 0.95), sh(-360, 0, 420, 300, '#4f9088', 0.7));
+  for (let i = 0; i < 9; i += 1) form(c, [...bogen0(ZAUN.r - 60 - i * 116), ...bogen0(ZAUN.r - 118 - i * 116).reverse()], rgba('#fffbe0', 0.34));
+  form(c, [hinaus(-20, -52), hinaus(-20, 52), hinaus(-1100, 52), hinaus(-1100, -52)], '#fdf4dc', sh(...hinaus(-20), ...hinaus(-420), '#ffffff', 0.8));
+  for (const [rad, abstand, gr] of [[214, 0.105, 84], [496, 0.12, 70]]) for (let i = -4; i <= 4; i += 1) { const w = ZAUN.w + (i + 0.5) * abstand; const [x, y] = amZaun(w, ZAUN.r - rad); blende(c, 0.42, (q) => form(q, (z) => z.ellipse(x - gr * 0.5, y + gr * 0.36, gr * 1.12, gr * 0.98, 0.5, 0, 7), '#1f5a5c')); laub(c, x, y, gr, i % 2 ? '#a9dccb' : '#f3c1d2', '#ffffff', i % 2 ? '#4f9a9a' : '#b9779f', 0, 1); }
 }, 1);
-const waldboden = () => art('s1 forest floor', W + 200, 640, (c) => {
-  c.drawImage(plate(W + 200, 640, (x, y) => clamp(0.12 + 0.95 * Math.exp(-(((x - 1060) / (90 + y * 1.15)) ** 2)) * (1 - y / 900) + 0.05 * Math.sin(x / 40 + y / 17)), [[0, '#0a1428'], [0.3, '#25405a'], [0.6, '#b08a5c'], [0.85, '#f0c884'], [1, '#fff0c0']], { grain: 0.5, seed: 93 }), 0, 0);
-}, 1);
-/** schritt(i) 0..1: how much of trail i is there. wer 0..1: somebody walks through */
+const pfahlkopf = (i) => art(`s1 post top ${i}`, 160, 160, (c) => { // sawn off, one ring for every year
+  const r = prng(210 + i);
+  form(c, circlePts(80, 80, 72, 60), '#a87850', orb(44, 60, 96, '#ffe0a0', 0.95), orbIn(80, 80, 72, '#43263a', 0.65, 5));
+  for (let n = 0; n < 7; n += 1) { const g = 10 + n * 8.6; const dreh = r() * 6; strichweg(c, Array.from({ length: 33 }, (_, k) => { const w = (k / 32) * 2 * Math.PI; const q = g * (1 + 0.05 * Math.sin(w * 3 + dreh + n)); return [82 + Math.cos(w) * q, 81 + Math.sin(w) * q]; }), n % 3 === 1 ? 3.4 : 2, '#6b3f34', 0.55); }
+  const w = r() * 6; strichweg(c, [[80 + 8 * Math.cos(w), 80 + 8 * Math.sin(w)], [80 + 66 * Math.cos(w + 0.12), 80 + 66 * Math.sin(w + 0.12)]], 3, '#3a2030', 0.7);
+}, 1.3);
+const LAEUFER = { coat: ['#5a4a80', '#ffe2a4', '#221a42'], hair: '#1d1026', skin: '#8a5a3c' };
+/** Somebody from straight above, 100 px = half a metre, walks upwards */
+const vonOben = (c, ph) => {
+  const w = 2 * Math.PI * ph;
+  for (const d of [-1, 1]) { const v = d * Math.sin(w) * 46; form(c, (q) => q.ellipse(d * 21, -v - 6, 15, 31, 0, 0, 7), '#1a1430', sh(0, -v + 26, 0, -v - 12, '#ffdf9c', 0.6)); }
+  for (const d of [-1, 1]) { const v = -d * Math.sin(w) * 40; form(c, limb([[d * 50, 2], [d * 64, -v * 0.5], [d * 58, -v]], [19, 17, 13]), LAEUFER.coat[0], sh(0, 34, 0, -20, LAEUFER.coat[1], 0.75)); form(c, circlePts(d * 57, -v - 9, 11, 16), LAEUFER.skin); }
+  form(c, (q) => blob(q, [[-60, 4], [-44, -27], [0, -35], [44, -27], [60, 4], [42, 34], [0, 42], [-42, 34]]), LAEUFER.coat[0], sh(0, 46, 0, -14, LAEUFER.coat[1], 0.95), sh(0, -40, 0, 4, LAEUFER.coat[2], 0.8));
+  form(c, circlePts(0, -10, 28, 30), LAEUFER.hair, orb(0, 14, 24, '#e8b070', 0.7));
+};
+const laeuferSchatten = (n) => art(`s1 long walker ${n}`, 300, 620, (c) => personF(c, 150, 600, 560, { back: 1, ph: n / 12, amp: 1, look: flatLook('#0a1024'), hair: 'curl' }), 0.7);
+/** schritt(i) 0..1: how much of trail i is there. wer 0..1: somebody comes out. nah 0..1 = the camera sinks */
 export function luecke(ctx, t, { schritt = () => 1, wer = 0, nah = 0 } = {}) {
-  const K = UNTEN;
-  const [, yb] = K.p(0, 0, 6);
-  ctx.save(); ctx.translate(960, yb); ctx.scale(1 + 0.05 * nah, 1 + 0.05 * nah); ctx.translate(-960, -yb);
-  ctx.drawImage(wieseHinten(), 610, yb - 560, 700, 700);
-  halo(ctx, 960, yb - 120, 420, '#fff3c4', 0.7);
-  ctx.drawImage(waldboden(), -100, yb - 6, W + 200, 640);
-  const b = 0.55 * K.p(0, 0, 6)[2];
-  for (const d of [-1, 1]) for (let i = 4; i >= 0; i -= 1) {
-    const x = 960 + d * (1.1 + 0.56 + i * 1.13) * K.p(0, 0, 6)[2];
-    ctx.save(); ctx.translate(x, yb + 24); ctx.scale((d * b) / 118, 1); ctx.drawImage(pfahlNah(i), -150, -1090); ctx.restore();
-    if (i === 0) for (const [w0, a] of [[34, 0.35], [18, 0.6], [8, 0.95]]) blende(ctx, a, (q) => form(q, box(d > 0 ? x - b : x + b - w0, -40, w0, yb + 58), '#ffd894'));
+  const K = zaunkamera(nah);
+  ctx.save(); ctx.translate(960, 540); ctx.scale(K.z, K.z); ctx.translate(-960, -540);
+  ctx.drawImage(zaunBoden(), -350, -300, W + 700, H + 600);
+  halo(ctx, ...hinaus(10), 330, '#ffe2a0', 0.55 + 0.04 * Math.sin(t * 2.1));
+  // what walked here before
+  SPUREN.forEach(([art0], n) => { const u = n === 4 ? (mix(-190, 470, wer) - 96) / 116 : schritt(n) * 7.6; TRITTE[n].forEach(([x, y, w], i) => { const a = lin(0, 0.7, u - i); if (a > 0) blende(ctx, a, (c) => { c.translate(x, y); c.rotate(w); const g = 118 * mix(1.16, 1, a); c.drawImage(tritt(art0), -g / 2, -g / 2, g, g); }); }); });
+  if (wer > 0) { // and now this one
+    const d = mix(-190, 470, wer);
+    const [x, y] = hinaus(d, 5 * Math.sin(d / 40));
+    const ph = (((d / 236) % 1) + 1) % 1;
+    blende(ctx, 0.62 * s2(lin(-40, 60, d)), (c) => { c.translate(x, y); c.rotate(ZAUN.w + Math.PI / 2); c.drawImage(laeuferSchatten(Math.floor(ph * 12) % 12), -104, -416, 208, 430); });
+    scaled(ctx, x, y, 1.02, (c) => vonOben(c, ph), ZAUN.w + Math.PI / 2);
   }
-  // what walked here
-  SPUREN.forEach(([art0], n) => { const u = schritt(n) * 6; trittOrte[n].forEach(([X, Z, w], i) => { const a = lin(0, 0.5, u - i); if (a > 0) blende(ctx, a, (c) => tritt(c, art0, X, Z, w)); }); });
-  if (wer > 0) { // somebody comes past us and walks in
-    const Z = mix(2.1, 7.6, wer ** 0.85); const X = 2.5 * (1 - s2(lin(0, 0.62, wer))) ;
-    const [x, y, k] = K.p(X, 0, Z); const h = 1.75 * k;
-    { const g = ctx.createLinearGradient(0, y, 0, y + 0.95 * h); g.addColorStop(0, rgba('#070d1f', 0.75 * (1 - lin(0.55, 0.85, wer)))); g.addColorStop(1, rgba('#070d1f', 0)); ctx.save(); ctx.beginPath(); for (const [n, [px, py]] of [[x - 0.15 * h, y], [x + 0.15 * h, y], [x + 0.27 * h + (x - 960) * 0.5, y + 0.95 * h], [x - 0.22 * h + (x - 960) * 0.5, y + 0.95 * h]].entries()) { if (n) ctx.lineTo(px, py); else ctx.moveTo(px, py); } ctx.fillStyle = g; ctx.fill(); ctx.restore(); }
-    personF(ctx, x, y, h, { t, look: dress(['#4a3f6a', '#ffe0a0', '#1d1636'], 'brown', { hair: '#1d1026' }), hair: 'curl', back: 1, amp: 0.9, ph: (t * 1.7) % 1, turn: -0.35 * (1 - lin(0.3, 0.6, wer)), arms: 'down', l: 0.9, r: 0.4 + 0.5 * wer, shade: 0.8 });
+  // the posts, high as houses, seen on their heads
+  const reihe = ZAUNPFAHL.map((w, i) => ({ p: amZaun(w), i })).sort((a, b) => Math.hypot(b.p[0] - K.v[0], b.p[1] - K.v[1]) - Math.hypot(a.p[0] - K.v[0], a.p[1] - K.v[1]));
+  for (const { p, i } of reihe) {
+    const o = K.oben(p); const [b, bo] = [ZAUN.b, ZAUN.b * (1 + ZAUN.hoch)];
+    const w = Math.atan2(o[1] - p[1], o[0] - p[0]); const [nx, ny] = [-Math.sin(w), Math.cos(w)];
+    const zum = [LOCHZAUN[0] - p[0], LOCHZAUN[1] - p[1]].map((v) => v / Math.hypot(LOCHZAUN[0] - p[0], LOCHZAUN[1] - p[1])); // the side that looks into the gap is lit
+    form(ctx, (q) => { q.moveTo(p[0] + nx * b, p[1] + ny * b); q.arc(p[0], p[1], b, w + Math.PI / 2, w - Math.PI / 2, false); q.lineTo(o[0] - nx * bo, o[1] - ny * bo); q.lineTo(o[0] + nx * bo, o[1] + ny * bo); q.closePath(); }, '#241d3a', sh(p[0] - nx * b, p[1] - ny * b, p[0] + nx * b * 0.2, p[1] + ny * b * 0.2, '#5f86a8', 0.55), sh(p[0] + nx * b, p[1] + ny * b, p[0], p[1], '#0a0b1e', 0.85), i < 2 && sh(p[0] + zum[0] * b, p[1] + zum[1] * b, p[0], p[1], '#ffd08a', 0.95));
+    ctx.drawImage(pfahlkopf(i % 4), o[0] - bo * 1.11, o[1] - bo * 1.11, bo * 2.22, bo * 2.22);
   }
+  for (let i = 0; i < 4; i += 1) halo(ctx, 900 + ((i * 420 + t * 26) % 1300), [90, 880, 1010, 300][i], 330, '#9fc8dc', 0.13, { flat: 0.45, grain: 0 });
   ctx.restore();
-  // grass right in front of us
-  const r = prng(95);
-  for (let i = 0; i < 74; i += 1) { const links = i % 2; const x = links ? -40 + r() ** 1.6 * 560 : W + 40 - r() ** 1.6 * 560; const h = 90 + r() * 250 * (1 - Math.abs(x - (links ? 0 : W)) / 700); const n = (links ? 1 : -1) * (20 + 50 * r()) + 8 * Math.sin(t * 1.3 + i); form(ctx, [[x - 9, 1090], [x + n * 0.4, 1090 - h * 0.6], [x + n, 1090 - h], [x + n * 0.4 + 9, 1090 - h * 0.55], [x + 10, 1090]], i % 3 ? '#0a1328' : '#122640', sh(links ? x + 40 : x - 40, 0, x, 0, '#c99c62', 0.35)); }
 }
 
 // ── 1.17: the one that does not sleep ──
@@ -800,23 +882,52 @@ export const auge = (ctx, x, y, r, { k = 1, licht = 1 } = {}) => {
   halo(ctx, x, y, r * 2.7, P.c1, 0.55 * licht); halo(ctx, x, y, r * 1.5, '#dffaff', 0.35 * licht);
   ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.lineWidth = 34 * k; ctx.strokeStyle = '#1d8fb0'; ctx.stroke(); ctx.lineWidth = 25 * k; ctx.strokeStyle = '#7fe9ff'; ctx.stroke(); ctx.lineWidth = 9 * k; ctx.strokeStyle = '#f2feff'; ctx.stroke(); ctx.restore();
 };
-/** mond 0..1 = how much of the night has passed, falter 0..1 flies in, zu 0..1 folds its wings */
-export function waechter(ctx, t, { mond = 0, falter = 0, zu = 0, ohneAuge = 0 } = {}) {
+/** The ring with the dark in it, any size. dicht 0..1 = how dark it is inside */
+export const augeVoll = (ctx, x, y, r, { dicht = 1, licht = 1, a = 1 } = {}) => blende(ctx, a, () => {
+  const g = r / AUGE.r;
+  if (dicht > 0) blende(ctx, dicht, (c) => { form(c, circlePts(x, y, r - 4 * g), '#071a30', orb(x, y + 60 * g, 150 * g, '#17506a', 0.9)); });
+  auge(ctx, x, y, r, { k: Math.max(0.42, g), licht });
+  blende(ctx, 0.5 * dicht, (c) => form(c, (q) => q.ellipse(x - 52 * g, y - 64 * g, 34 * g, 17 * g, -0.7, 0, 7), '#e8fdff'));
+});
+/** Where its beam points: it turns without a break */
+export const strahlWinkel = (t) => -0.32 + 0.34 * (t - 135);
+export const strahlKeil = (ctx, x, y, w, a = 1) => {
+  const L = 2300; const g = ctx.createRadialGradient(x, y, AUGE.r, x, y, 1500); g.addColorStop(0, rgba('#a8f2ff', 0.34)); g.addColorStop(1, rgba('#a8f2ff', 0));
+  for (const [weit, al] of [[0.17, 0.5], [0.1, 0.8]]) { ctx.save(); ctx.globalAlpha *= al * a; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(w - weit) * L, y + Math.sin(w - weit) * L); ctx.lineTo(x + Math.cos(w + weit) * L, y + Math.sin(w + weit) * L); ctx.closePath(); ctx.fillStyle = g; ctx.fill(); ctx.restore(); }
+};
+const wald17 = () => art('s1 watch wood', W + 200, 420, (c) => { // the wilderness behind the tower, its tops catch the ring's light
+  const r = prng(103);
+  for (const [n, y0, ton, licht, g0] of [[26, 190, '#0f2b48', '#3f9ab4', 62], [22, 268, '#0a1c36', '#2a7390', 78]]) for (let i = 0; i < n; i += 1) { const x = -20 + (i / (n - 1)) * (W + 240) + (r() - 0.5) * 50; const g = g0 * (0.7 + 0.6 * r()); const y = y0 - 40 * r() - 60 * Math.abs(x / (W + 200) - 0.5); laub(c, x, y, g, ton, licht, '#040a1a', 700 + i + n); form(c, box(x - g * 0.8, y, g * 1.6, 420 - y), ton); }
+  form(c, box(0, 300, W + 200, 120), '#081628');
+}, 1);
+const flattern = (t) => 0.35 + 0.65 * Math.abs(Math.cos(t * 26));
+/** auf = how wide the wings are open */
+export const motte = (ctx, x, y, auf, k = 1) => scaled(ctx, x, y, k, (c) => {
+  for (const d of [-1, 1]) { c.save(); c.scale(d * auf, 1); form(c, (q) => blob(q, [[2, -10, 1], [54, -58], [92, -46], [74, 2], [34, 12]]), '#c9a68c', sh(100, -60, 20, 0, '#fff0d8', 0.9)); form(c, (q) => blob(q, [[2, 0, 1], [58, 10], [54, 46], [22, 40]]), '#a88478', sh(70, 0, 10, 20, '#ffe6d0', 0.7)); form(c, circlePts(60, -30, 9, 16), '#5a3a4a'); c.restore(); }
+  form(c, (q) => q.ellipse(0, 6, 8, 30, 0, 0, 7), '#5a3a4a', sh(-10, 0, 4, 0, '#dffaff', 0.6));
+  for (const d of [-1, 1]) strichweg(c, spline([[0, -20], [d * 14, -42], [d * 28, -50]], 8), 2.5, '#e8d0b8');
+}, 0.5);
+const MONDLAUF = 3.36; // nights that go by
+/** mond 0..1 = how much of these nights has passed, falter 0..1 flies in, zu 0..1 folds its wings. For the ways in and out: ohneAuge, strahlen(ctx) = other beams, ohnePfaehle, sinkt = px the tower goes down, himmel(ctx) = laid over the sky */
+export function waechter(ctx, t, { mond = 0, falter = 0, zu = 0, ohneAuge = 0, ohneFalter = ohneAuge, strahlen = null, ohnePfaehle = 0, sinkt = 0, himmel = null } = {}) {
   ctx.drawImage(nacht17(), -100, 0);
   ctx.drawImage(sterne('watch', 230, 102, 760), 0, 0, W, H);
-  // five nights in one sky: every moon leaves its picture
-  for (let i = 0; i < 5; i += 1) {
-    const da = lin(i * 0.19, i * 0.19 + 0.12, mond);
-    if (da <= 0) continue;
-    const w = [-2.8, -2.4, -2.02, -1.12, -0.62][i] + 0.02 * Math.sin(t + i);
-    const [x, y] = [960 + 800 * Math.cos(w), 800 + 690 * Math.sin(w)];
-    blende(ctx, da, (c) => { halo(c, x, y, 150, '#cfe4ea', 0.4); form(c, (q) => { q.arc(x, y, 50, 0.5, 0.5 + Math.PI, false); q.arc(x + 17, y - 30, 62, 2.62 + 0.0, 0.0 + 1.0, true); q.closePath(); }, '#f3f4e2', sh(x - 40, y + 40, x + 20, y - 20, '#ffffff', 0.9)); });
+  { // one moon after another, each night shorter than a breath
+    const lauf = MONDLAUF * (1 - (1 - mond) ** 1.7);
+    const u = lauf % 1;
+    const ort = (v) => { const w = mix(-3.42, 0.28, v); return [960 + 800 * Math.cos(w), 800 + 690 * Math.sin(w)]; };
+    const tempo = MONDLAUF * 1.7 * (1 - mond) ** 0.7;
+    if (tempo > 0.12) for (const lang of [0.09, 0.06, 0.035]) { const [w, v] = [Math.max(0, u - lang * tempo), u - 0.013]; if (v - w > 0.004) form(ctx, limb(Array.from({ length: 9 }, (_, i) => ort(mix(w, v, i / 8))), Array.from({ length: 9 }, (_, i) => mix(3, 31, i / 8))), rgba('#dfeff0', 0.1)); }
+    const [x, y] = ort(u);
+    halo(ctx, x, y, 190, '#cfe4ea', 0.45);
+    form(ctx, (q) => { q.arc(x, y, 50, 0.5, 0.5 + Math.PI, false); q.arc(x + 17, y - 30, 62, 2.62, 1.0, true); q.closePath(); }, '#f3f4e2', sh(x - 40, y + 40, x + 20, y - 20, '#ffffff', 0.9));
   }
+  if (himmel) himmel(ctx);
   const X = 960;
-  for (const d of [0, 1]) { // it looks round without a break
-    const w = -0.32 + 0.34 * (t - 135) + d * Math.PI; const L = 1500; const g = ctx.createRadialGradient(X, AUGE.y, AUGE.r, X, AUGE.y, L); g.addColorStop(0, rgba('#a8f2ff', 0.34)); g.addColorStop(1, rgba('#a8f2ff', 0));
-    for (const [weit, a] of [[0.17, 0.5], [0.1, 0.8]]) { ctx.save(); ctx.globalAlpha *= a; ctx.beginPath(); ctx.moveTo(X, AUGE.y); ctx.lineTo(X + Math.cos(w - weit) * L, AUGE.y + Math.sin(w - weit) * L); ctx.lineTo(X + Math.cos(w + weit) * L, AUGE.y + Math.sin(w + weit) * L); ctx.closePath(); ctx.fillStyle = g; ctx.fill(); ctx.restore(); }
-  }
+  if (strahlen) strahlen(ctx); else for (const d of [0, 1]) strahlKeil(ctx, X, AUGE.y, strahlWinkel(t) + d * Math.PI);
+  ctx.save(); ctx.translate(0, sinkt);
+  ctx.drawImage(wald17(), -100, 560, W + 200, 420);
+  form(ctx, box(-100, 976, W + 200, 320), '#081628'); // no sky and no moon under the wood
   // legs, bracing, platform, hut
   const bein = (d, w, ton, licht) => form(ctx, [[X + d * 290 - w, 1100], [X + d * 150 - w * 0.7, 600], [X + d * 150 + w * 0.7, 600], [X + d * 290 + w, 1100]], ton, sh(X + d * 220, 500, X + d * 240, 900, licht, 0.7));
   for (const [y0, y1, a, b] of [[640, 800, 160, 205], [800, 990, 205, 260]]) for (const d of [-1, 1]) strichweg(ctx, [[X + d * a, y0], [X - d * b, y1]], 13, d > 0 ? '#1d2a4e' : '#14203e');
@@ -829,93 +940,167 @@ export function waechter(ctx, t, { mond = 0, falter = 0, zu = 0, ohneAuge = 0 } 
   for (const d of [-1, 1]) form(ctx, box(X + d * 164 - 9, 420, 18, 148), '#2a3560', sh(X + d * 164, 400, X + d * 164, 560, '#8fe9f8', 0.7));
   form(ctx, box(X - 215, 516, 430, 12), '#2a3560', sh(0, 508, 0, 524, '#a8f2ff', 0.8));
   form(ctx, [[X - 236, 432], [X - 60, 392], [X + 60, 392], [X + 236, 432]], '#1f2a54', sh(0, 380, 0, 432, '#a8f2ff', 0.9));
-  if (!ohneAuge) { form(ctx, circlePts(X, AUGE.y, AUGE.r - 4), '#071a30', orb(X, AUGE.y + 60, 150, '#17506a', 0.9)); auge(ctx, X, AUGE.y, AUGE.r); form(ctx, (q) => q.ellipse(X - 52, AUGE.y - 64, 34, 17, -0.7, 0, 7), rgba('#e8fdff', 0.5)); }
+  if (!ohneAuge) augeVoll(ctx, X, AUGE.y, AUGE.r);
   // a moth comes to the light and settles
-  if (falter > 0) {
+  if (falter > 0 && !ohneFalter) {
     const e = s2(falter);
     const [zx, zy] = [X + AUGE.r * Math.cos(-0.62), AUGE.y + AUGE.r * Math.sin(-0.62)];
     const [x, y] = [mix(1900, zx, e) + 90 * Math.sin(e * 9) * (1 - e), mix(700, zy, e) - 150 * Math.sin(e * 5) * (1 - e)];
-    const flug = 0.35 + 0.65 * Math.abs(Math.cos(t * 26));
-    const auf = mix(flug, 0.16, zu) * (falter >= 1 ? 1 : 1);
-    scaled(ctx, x, y, 1, (c) => { for (const d of [-1, 1]) { c.save(); c.scale(d * auf, 1); form(c, (q) => blob(q, [[2, -10, 1], [54, -58], [92, -46], [74, 2], [34, 12]]), '#c9a68c', sh(100, -60, 20, 0, '#fff0d8', 0.9)); form(c, (q) => blob(q, [[2, 0, 1], [58, 10], [54, 46], [22, 40]]), '#a88478', sh(70, 0, 10, 20, '#ffe6d0', 0.7)); form(c, circlePts(60, -30, 9, 16), '#5a3a4a'); c.restore(); } form(c, (q) => q.ellipse(0, 6, 8, 30, 0, 0, 7), '#5a3a4a', sh(-10, 0, 4, 0, '#dffaff', 0.6)); for (const d of [-1, 1]) strichweg(c, spline([[0, -20], [d * 14, -42], [d * 28, -50]], 8), 2.5, '#e8d0b8'); }, 0.5);
+    motte(ctx, x, y, mix(flattern(t), 0.16, zu));
   }
-  for (let i = -1; i < 15; i += 1) pfahl17(ctx, REIHE17.x(i), REIHE17.y + 0);
+  ctx.restore();
+  if (!ohnePfaehle) reihe17(ctx, sinkt);
 }
+export const reihe17 = (ctx, tiefer = 0) => { for (let i = -1; i < 15; i += 1) pfahl17(ctx, REIHE17.x(i), REIHE17.y + tiefer); };
 const pfahl17 = (ctx, x, y) => ctx.drawImage(pfahlCyan(), x - 90, y - 40, 180, 340);
 const pfahlCyan = () => art('s1 cyan post', 180, 340, (c) => { form(c, [[90 - 68, 340], [90 - 68, 106], [90, 40], [90 + 68, 106], [90 + 68, 340]], '#1b2a56', sh(90, 20, 90, 230, '#9ff0ff', 0.95), sh(90 + 70, 0, 90 + 6, 0, '#0a1030', 0.7), sh(0, 350, 0, 180, '#060a20', 0.8)); strichweg(c, [[90 - 66, 106], [90, 41], [90 + 66, 106]], 6, '#dffbff'); }, 1.3);
 
-// ── 1.18: the wall, from inside ──
-export const WAND = { oben: 206, unten: 836, x: (i) => -40 + 150 * i, luecke: 8 };
-const pfahlInnen = (sorte) => art(`s1 wall ${sorte}`, 190, 620, (c) => {
-  const glatt = sorte === 'perle';
-  const m = 95;
-  const r = prng(400 + (Number(sorte) || 0) * 7);
-  const aus = glatt ? (q) => { q.moveTo(m - 75.5, 620); q.lineTo(m - 75.5, 90); q.arc(m, 90, 75.5, Math.PI, 0); q.lineTo(m + 75.5, 620); q.closePath(); } : (q) => blob(q, [[m - 71, 620, 1], [m - 74, 340], [m - 70, 84, 1], [m - 4 + r() * 12, 8, 1], [m + 70, 92, 1], [m + 73, 360], [m + 71, 620, 1]]);
-  if (glatt) form(c, aus, '#cfd3e8', sh(m - 80, 0, m - 10, 0, '#8f98c8', 0.75), sh(m + 80, 0, m + 14, 0, '#7f88bc', 0.85), sh(m - 6, 0, m - 34, 0, '#ffffff', 0.4), sh(0, 10, 0, 330, '#bff2fb', 0.7), sh(0, 620, 0, 380, '#f6d8dc', 0.7), (q) => { q.fillStyle = rgba('#ffffff', 0.75); q.fillRect(m - 36, 80, 11, 540); });
-  else form(c, aus, '#7a5644', sh(m - 76, 0, m - 6, 0, '#e8b27a', 0.75), sh(m + 78, 0, m + 4, 0, '#2c1c3a', 0.85), sh(0, 0, 0, 260, '#3a3a62', 0.7), sh(0, 620, 0, 430, '#ffd89c', 0.45), (q) => { for (let i = 0; i < 13; i += 1) { const [x, y] = [m - 62 + r() * 124, 70 + r() * 420]; strichweg(q, spline([[x, y], [x + 5 - 10 * r(), y + 70], [x, y + 100 + r() * 80]], 10), 2.5, '#2c1c3a', 0.55); } for (let i = 0; i < 2; i += 1) { const [x, y] = [m - 36 + r() * 72, 170 + r() * 330]; form(q, (z) => z.ellipse(x, y, 11, 18, 0, 0, 7), '#3c2434', sh(x - 14, 0, x + 6, 0, '#d89a68', 0.7)); } });
-}, 1.2);
+// ── 1.18: the fence from inside, a ring of posts as high as a house ──
+const INNEN = kamera({ y: 1.4, pitch: 0.3, f: 700 });
+const RUND = { z: 3, r: 10, h: 9.5, b: 0.0955, n: 15, luecke: [2, 3, 4] };
+const BLASE = { tau: 0.42, unten: -0.42, oben: 1.46 };
+/** A place on the wall: a = angle to the right, v 0 = foot … 1 = top of the wall. zu 0 = it stands, 1 = it has closed over us and is the inside of the ball { x, y, r } */
+const amRund = (a, v, zu = 0, ball = null) => {
+  const [x0, y0, k] = INNEN.p(RUND.r * Math.sin(a), RUND.h * v, RUND.z + RUND.r * Math.cos(a));
+  if (zu <= 0) return [x0, y0, k];
+  const phi = (a / ((RUND.n + 0.5) * RUND.b)) * (Math.PI / 2);
+  const lat = mix(BLASE.unten, BLASE.oben, clamp(v));
+  const yy = Math.sin(lat) * Math.cos(BLASE.tau) + Math.cos(lat) * Math.cos(phi) * Math.sin(BLASE.tau);
+  return [mix(x0, ball.x + ball.r * Math.cos(lat) * Math.sin(phi), zu), mix(y0, ball.y - ball.r * yy, zu), k];
+};
+/** The outline of post j as a list of points. From the row under the watchtower (auf = 0) to its place in the ring (1) */
+const pfahlUmriss = (j, { hoch = 1, perl = 0, zu = 0, ball = null, auf = 1 } = {}) => {
+  const [a, d] = [j * RUND.b, RUND.b * 0.487];
+  const n = zu > 0 ? 8 : 1;
+  const ort = (s, v) => amRund(a + s * d, v * hoch, zu, ball).slice(0, 2);
+  const spitz = Math.min(1, hoch * 3) / hoch; // a post that is only just coming has no tip yet
+  const kappe = perl ? [-1, -0.8, -0.5, 0, 0.5, 0.8, 1].map((s) => ort(s, 1 + 0.052 * Math.sqrt(1 - Math.min(1, Math.abs(s)) ** 2) * spitz)) : [ort(-1, 1), ort(-0.5, 1 + 0.04 * spitz), ort(0, 1 + 0.08 * spitz), ort(0, 1 + 0.08 * spitz), ort(0, 1 + 0.08 * spitz), ort(0.5, 1 + 0.04 * spitz), ort(1, 1)];
+  const pts = [...Array.from({ length: n }, (_, i) => ort(-1, i / n)), ...kappe, ...Array.from({ length: n }, (_, i) => ort(1, 1 - (i + 1) / n))];
+  if (auf >= 1) return pts;
+  const x = 1010 + 150 * j;
+  const reihe = [...Array.from({ length: n }, () => [x - 68, H + 60]), [x - 68, 866], [x - 34, 833], [x, 800], [x, 800], [x, 800], [x + 34, 833], [x + 68, 866], ...Array.from({ length: n }, () => [x + 68, H + 60])];
+  return pts.map((p, i) => [mix(reihe[i][0], p[0], auf), mix(reihe[i][1], p[1], auf)]);
+};
+const stuetze = (j, o) => { // axis, middle and width of a post, for its light
+  const pts = pfahlUmriss(j, o); const m = pts.length;
+  const [fu, ob] = [[(pts[0][0] + pts[m - 1][0]) / 2, (pts[0][1] + pts[m - 1][1]) / 2], pts[Math.floor(m / 2)]];
+  const l = Math.hypot(ob[0] - fu[0], ob[1] - fu[1]) || 1;
+  const [nx, ny] = [-(ob[1] - fu[1]) / l, (ob[0] - fu[0]) / l]; // to the right
+  const halb = Math.max(...pts.map(([x, y]) => Math.abs((x - fu[0]) * nx + (y - fu[1]) * ny))) ;
+  const [mx, my] = [(fu[0] + ob[0]) / 2, (fu[1] + ob[1]) / 2];
+  const quer = (s) => [mx + nx * halb * s, my + ny * halb * s];
+  return { pts, fu, ob, quer };
+};
+const draussen = (pts) => pts.every(([x]) => x < -120) || pts.every(([x]) => x > W + 120);
+const holzpfahl = (c, j, o = {}) => {
+  const { pts, fu, ob, quer } = stuetze(j, o);
+  if (draussen(pts)) return;
+  const rand = Math.min(1, Math.abs(j) / 13);
+  const auf = stufe(o.auf ?? 1);
+  form(c, pts, mixHex('#1b2a56', mixHex('#845a4a', '#33233f', rand), auf),
+    sh(...quer(-1.1), ...quer(0.25), mixHex('#f6c890', '#9a6c78', rand), 0.85 * auf), sh(...quer(1.05), ...quer(-0.1), '#170f2a', 0.85),
+    sh(0, fu[1] + 30, 0, mix(fu[1], ob[1], 0.42), '#ffd898', 0.6 * auf * (1 - 0.4 * rand)), sh(0, ob[1] - 30, 0, mix(ob[1], fu[1], 0.45), mixHex('#9ff0ff', '#3f5fa0', auf), mix(0.95, 0.7, auf)),
+    auf >= 1 && ((q) => { const r = prng(600 + j); const [a, d] = [j * RUND.b, RUND.b * 0.487]; const p = (s, v) => amRund(a + s * d, v * (o.hoch ?? 1)); for (let n = 0; n < 6; n += 1) { const [s, v] = [(r() - 0.5) * 1.5, r() * 0.8]; strichweg(q, spline([p(s, v), p(s + 0.12 * (r() - 0.5), v + 0.08), p(s, v + 0.1 + 0.14 * r())].map((z) => z.slice(0, 2)), 8), 2.4, '#1d1330', 0.55); } const [x, y, k] = p((r() - 0.5) * 0.9, 0.2 + 0.6 * r()); form(q, (z) => z.ellipse(x, y, 0.12 * k, 0.2 * k, 0, 0, 7), '#2c1a34', sh(x - 0.14 * k, 0, x + 0.06 * k, 0, '#e8a878', 0.6)); }));
+  if (auf < 1) blende(c, 1 - auf, (q) => strichweg(q, pts.slice(Math.floor(pts.length / 2) - 3, Math.floor(pts.length / 2) + 4), 6, '#dffbff'));
+};
+const perlpfahl = (c, j, o = {}) => {
+  const { pts, fu, ob, quer } = stuetze(j, { ...o, perl: 1 });
+  if (draussen(pts)) return;
+  const rand = Math.min(1, Math.abs(j) / 13);
+  form(c, pts, mixHex('#d3d7ec', '#7c86c0', rand * 0.8), sh(...quer(-1.05), ...quer(-0.05), '#8792c6', 0.8), sh(...quer(1.05), ...quer(0.1), '#6b75b4', 0.9), sh(...quer(-0.1), ...quer(-0.5), '#ffffff', 0.5), sh(0, ob[1] - 20, 0, mix(ob[1], fu[1], 0.6), '#bff2fb', 0.7), sh(0, fu[1] + 20, 0, mix(fu[1], ob[1], 0.45), '#f8d6da', 0.75));
+  const [a, d] = [j * RUND.b, RUND.b * 0.487]; const p = (s, v) => amRund(a + s * d, v * (o.hoch ?? 1), o.zu, o.ball).slice(0, 2);
+  const n = o.zu > 0 ? 8 : 1; const glanz = (s) => Array.from({ length: n + 1 }, (_, i) => p(s, 0.02 + 0.93 * (i / n)));
+  form(c, [...glanz(-0.5), ...glanz(-0.33).reverse()], rgba('#ffffff', 0.7 * (1 - 0.6 * rand)));
+};
+const VON_AUSSEN = Array.from({ length: 2 * RUND.n + 1 }, (_, i) => i - RUND.n).sort((a, b) => Math.abs(b) - Math.abs(a));
+const mauer = (sorte) => art(`s1 ring wall ${sorte}`, W + 200, H + 100, (c) => { c.translate(100, 50); for (const j of VON_AUSSEN) if (sorte === 'perle') perlpfahl(c, j); else if (!RUND.luecke.includes(j)) holzpfahl(c, j); }, 1.1);
+const mauerHimmel = () => memo('s1 wall sky', () => plate(W + 200, 700, (x, y) => clamp(0.1 + 0.2 * (y / 700) + 0.6 * Math.exp(-(((x - 1060) / 640) ** 2) - (((y - 170) / 300) ** 2))), [[0, '#050c1f'], [0.35, '#123055'], [0.7, '#3a7fa0'], [1, '#a9e6ee']], { grain: 0.32, seed: 211 }));
+export const mauerNacht = (ctx) => { form(ctx, box(-100, 690, W + 200, 500), '#10284a'); ctx.drawImage(mauerHimmel(), -100, 0); ctx.drawImage(sterne('watch', 230, 102, 760), 0, 0, W, H); };
+export const AUGE18 = { x: 960, y: 158, r: 76 };
 const wildnis = () => art('s1 wild strip', 460, 600, (c) => {
   c.drawImage(plate(460, 600, (x, y) => clamp(0.1 + 0.75 * Math.exp(-(((x - 250) / 170) ** 2) - (((y - 150) / 210) ** 2))), [[0, '#071427'], [0.4, '#15405a'], [0.8, '#7fb0c0'], [1, '#e8f4ee']], { grain: 0.35, seed: 111 }), 0, 0);
-  form(c, circlePts(262, 120, 38), '#f3f6e6'); halo(c, 262, 120, 150, '#dff0ee', 0.6);
+  form(c, circlePts(262, 150, 44), '#f3f6e6'); halo(c, 262, 150, 170, '#dff0ee', 0.7);
   const r = prng(112);
   for (const [n, y, ton, licht] of [[7, 420, '#1f4a5c', '#8fc4cc'], [6, 500, '#12303f', '#5f97a4']]) for (let i = 0; i < n; i += 1) { const x = 20 + (i / (n - 1)) * 420 + r() * 20; const h = 150 + r() * 130; form(c, [[x - 6, y + 90], [x - 3, y - h * 0.5], [x + 3, y - h * 0.5], [x + 7, y + 90]], ton); laub(c, x, y - h * 0.62, 34 + r() * 24, ton, licht, '#071427', 500 + i + n); }
   form(c, (q) => blob(q, [[0, 520, 1], [120, 490], [280, 512], [460, 480, 1], [460, 600, 1], [0, 600, 1]]), '#0f2a38', sh(0, 470, 0, 560, '#7fb0b8', 0.5));
-  c.globalCompositeOperation = 'destination-out'; const g = c.createLinearGradient(0, 0, 0, 96); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.45, 'rgba(0,0,0,0.75)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 460, 96); c.globalCompositeOperation = 'source-over';
+  c.globalCompositeOperation = 'destination-out'; const g = c.createLinearGradient(0, 0, 0, 110); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.35, 'rgba(0,0,0,0.75)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 460, 110); c.globalCompositeOperation = 'source-over';
 }, 1.2);
 const sturm = () => memo('s1 storm', () => plate(2600, 420, (x, y) => clamp(0.3 + 0.2 * Math.sin(x / 130 + Math.sin(y / 60) * 1.6) + 0.18 * Math.sin(x / 57 + y / 44) + 0.16 * Math.sin(x / 310 - y / 90) - 0.12 * (y / 420)), [[0, '#0a1230'], [0.35, '#232c58'], [0.65, '#55608c'], [1, '#a9b2cc']], { grain: 0.35, seed: 113 }));
-const rasen = () => art('s1 inner lawn', W + 200, 330, (c) => {
-  c.drawImage(plate(W + 200, 330, (x, y) => clamp(0.35 + 0.55 * Math.exp(-(((x - 1060) / 640) ** 2) - (((y - 150) / 190) ** 2))), [[0, '#2f6a66'], [0.4, '#7fb98e'], [0.75, '#cfe3a8'], [1, '#fff4c0']], { grain: 0.35, seed: 114 }), 0, 0);
-  const f = [1060, -260];
-  for (let i = -8; i < 8; i += 1) if (i % 2 === 0) { const x = (n, y) => f[0] + (n * 172 * (y - f[1])) / (330 - f[1]); form(c, [[x(i, 0), 0], [x(i + 1, 0), 0], [x(i + 1, 330), 330], [x(i, 330), 330]], rgba('#fffbe0', 0.22)); }
+const fussweg = (von = -1.42, bis = 1.42, n = 60, v = 0, zu = 0, ball = null) => Array.from({ length: n + 1 }, (_, i) => amRund(mix(von, bis, i / n), v, zu, ball).slice(0, 2));
+const rasen = () => art('s1 ring lawn', W + 200, 420, (c) => { // mown round and round, like the clearing it is
+  c.translate(100, -700);
+  c.drawImage(plate(W + 200, 420, (x, y) => clamp(0.28 + 0.68 * Math.exp(-(((x - 1060) / 700) ** 2) - (((y - 190) / 200) ** 2))), [[0, '#23585c'], [0.4, '#6fae88'], [0.75, '#cfe3a8'], [1, '#fff4c0']], { grain: 0.35, seed: 114 }), -100, 700);
+  for (let r = 9.2; r > 0.6; r -= 1.1) { const kreis = (g) => Array.from({ length: 81 }, (_, i) => { const w = -Math.PI / 1.2 + (i / 80) * (Math.PI / 0.6); return INNEN.p(g * Math.sin(w), 0, Math.max(0.8, RUND.z + g * Math.cos(w))).slice(0, 2); }); form(c, [...kreis(r), ...kreis(r - 0.55).reverse()], rgba('#fffbe0', 0.24)); }
 }, 1);
 const rose = (c, x, y, r) => { form(c, circlePts(x, y, r, 24), '#f09ab8', orb(x - r * 0.3, y - r * 0.4, r, '#ffe6ee', 0.9)); strichweg(c, spline([[x - r * 0.4, y], [x, y - r * 0.4], [x + r * 0.4, y + r * 0.1], [x, y + r * 0.4], [x - r * 0.1, y]], 14), Math.max(1.5, r * 0.13), '#b8507c'); };
 const topiari = (ctx, x, y, k) => scaled(ctx, x, y, k, (c) => { blende(c, 0.45, (q) => form(q, (z) => z.ellipse(20, 6, 120, 16, 0, 0, 7), '#1c3f4a')); form(c, [[-44, 0], [-56, -84], [56, -84], [44, 0]], '#efe8f6', sh(-60, 0, 0, 0, '#ffffff', 0.9), sh(60, 0, 0, 0, '#9a90c4', 0.8)); strichweg(c, [[0, -84], [0, -190]], 14, '#8a6a7a'); for (const [yy, r] of [[-250, 88], [-392, 58]]) laub(c, 0, yy, r, '#8fcfb4', '#f4fff0', '#3f8a8c', 0, 1); });
-export const posten = (ctx, x, sorte, perl, y = WAND.oben) => { if (perl < 1) ctx.drawImage(pfahlInnen(sorte), x - 95, y - 10, 190, 720); if (perl > 0) blende(ctx, perl, (c) => c.drawImage(pfahlInnen('perle'), x - 95, y - 10, 190, 720)); };
-/** zu 0..1 the gap closes, lauf = where the light runs along the wall (in posts, −1 = not yet), sturmAn 0..1, bank/ kissen / rosen 0..1, blick 0 = to the gap, 1 = to us */
-export function wand(ctx, t, { zu = 0, lauf = -9, sturmAn = 0, bank = 0, kissen = 0, rosen = 0, blick = 0, ohneDu = false, fig = null } = {}) {
-  // outside: the weather
-  form(ctx, box(0, 380, W, 500), '#2a3462'); ctx.drawImage(sturm(), -640 + (t - 136) * 62, -60, 2600, 460);
-  halo(ctx, 1310, 170, 420, '#dff0ee', 0.4 * (1 - 0.6 * sturmAn));
+const tanne = (ctx, x, y, h, bieg) => { // outside, higher than the wall. bieg = how far the wind bends its tip, in heights
+  const p = (u, q) => [x + bieg * h * u ** 1.8 + q * h * 0.24 * (1 - u * 0.93), y - h * u + Math.abs(bieg) * h * 0.24 * u * u];
+  const pts = []; for (let i = 0; i <= 6; i += 1) { pts.push(p(i / 7, -1)); pts.push(p((i + 0.62) / 7, -0.5)); } pts.push(p(1, 0)); for (let i = 6; i >= 0; i -= 1) { pts.push(p((i + 0.62) / 7, 0.5)); pts.push(p(i / 7, 1)); }
+  form(ctx, pts, '#0b1d36', sh(x - h * 0.3, y - h, x + h * 0.12, y - h * 0.4, '#5f98ac', 0.7));
+};
+const TANNEN = Array.from({ length: 15 }, (_, i) => { const r = prng(230 + i); return [330 + i * 90 + (r() - 0.5) * 44, 150 + 90 * r() + 22 * Math.abs(i - 7), i]; });
+const RANKE18 = [-11, -8, -5, 6, 9, 12]; // the posts on which roses climb
+/** zu 0..1 = the three missing posts shoot up, lauf = how many posts from the gap have turned to pearl (−1 = none), sturmAn 0..1, bank / kissen / rosen 0..1, blick 0 = you look to the gap, 1 = to us, strahl 0..1 = the ring's light on the building site.
+ *  auf 0..1 = the way in: the row under the watchtower rises and bends into this ring, the sky is somebody else's. zu2 0..1 = the way out: the wall closes to the ball { x, y, r } */
+export function wand(ctx, t, { zu = 0, lauf = -9, sturmAn = 0, bank = 0, kissen = 0, rosen = 0, blick = 0, strahl = 0, ohneDu = false, fig = null, auf = 1, kuppel = 0, ball = null, ohneAuge = false, ring = AUGE18 } = {}) {
+  const tief = 480 * (1 - auf);
+  if (auf >= 1) mauerNacht(ctx);
   if (sturmAn > 0) {
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, WAND.oben + 80); ctx.clip();
-    for (let i = 0; i < 150; i += 1) { const v = 900 + ((i * 53) % 300); const y = ((i * 97 + t * v) % 420) - 40; const x = ((i * 131.7 - y * 0.32) % (W + 200)) - 60; strichweg(ctx, [[x, y], [x - 18, y + 54]], 3, '#cfe4f4', 0.55 * sturmAn); }
-    for (let i = 0; i < 70; i += 1) { const y = ((i * 71 + t * (90 + (i % 5) * 26)) % 400) - 30; const x = (i * 211.3 + 26 * Math.sin(t * 1.4 + i)) % W; form(ctx, circlePts(x, y, 4 + (i % 4) * 1.6, 10), rgba('#ffffff', 0.85 * s2(lin(0.4, 1, sturmAn)))); }
-    ctx.restore();
+    blende(ctx, sturmAn, (c) => c.drawImage(sturm(), -760 + (t - 139) * 190, -60, 3000, 620));
+    for (let i = 0; i < 190; i += 1) { const v = 1250 + ((i * 53) % 420); const y = ((i * 97 + t * v) % 640) - 90; const x = (((i * 131.7 - y * 0.42 - t * 90) % (W + 260)) + W + 260) % (W + 260) - 130; const n = (x - 960) / 1900; strichweg(ctx, [[x, y], [x - 24 + n * 60, y + 66]], 3, '#d6e8f6', 0.6 * sturmAn); }
+    for (let i = 0; i < 90; i += 1) { const y = ((i * 71 + t * (150 + (i % 5) * 40)) % 640) - 60; const x = (((i * 211.3 - t * 210 + 30 * Math.sin(t * 1.7 + i)) % W) + W) % W; form(ctx, circlePts(x, y, 3.5 + (i % 4) * 2, 10), rgba('#ffffff', 0.9 * s2(lin(0.4, 1, sturmAn)))); }
   }
+  for (const [x, h, i] of TANNEN) { const y = 420 - 0.00022 * (x - 960) ** 2 + tief * 2.3; tanne(ctx, x, y, h * 1.25, 0.03 * Math.sin(t * 1.1 + i) - sturmAn * (0.42 + 0.13 * Math.sin(t * 8 + i * 1.3))); }
+  if (!ohneAuge) augeVoll(ctx, ring.x, ring.y, ring.r, { licht: 1 - 0.35 * sturmAn });
   // through the gap
-  const lx = WAND.x(WAND.luecke) + 75 + 75;
-  if (zu < 1) { ctx.save(); ctx.globalAlpha *= s2(lin(1, 0.8, zu)); ctx.beginPath(); ctx.rect(lx - 160, 0, 170 + 150 * (1 - zu), H); ctx.clip(); ctx.drawImage(wildnis(), lx - 262, WAND.oben - 70, 552, 720); ctx.restore(); }
-  const perl = (i) => clamp((lauf - Math.abs(i - 6.67)) / 1.6);
-  for (let i = -1; i < 15; i += 1) { const rechts = i > WAND.luecke; const x = WAND.x(i) + (rechts ? 150 * (1 - zu) : 0); if (x > W + 90) continue; posten(ctx, x, String(((i % 3) + 3) % 3), perl(i)); const nah = 1 - Math.min(1, Math.abs(lauf - Math.abs(i - 6.67) - 0.6) / 1.1); if (nah > 0 && lauf > 0) blende(ctx, 0.85 * nah, (c) => halo(c, x, WAND.oben + 260, 260, P.c1, 0.8)); }
-  // what slides off above the wall
-  if (sturmAn > 0) blende(ctx, sturmAn, (c) => { strichweg(c, Array.from({ length: 61 }, (_, i) => [i * 32, WAND.oben - 16 + 5 * Math.sin(i * 0.8 + t * 5)]), 7, '#bff4ff', 0.85); halo(c, 960, WAND.oben - 14, 980, P.c1, 0.35, { flat: 0.08 }); for (let i = 0; i < 40; i += 1) { const u = (t * 2.2 + i * 0.37) % 1; const x = i * 49 + 10; const d = i % 2 ? 1 : -1; form(c, circlePts(x + d * 26 * u, WAND.oben - 20 - 34 * Math.sin(Math.PI * u), 3.5, 8), rgba('#e6fbff', 0.9 * (1 - u))); } });
-  ctx.drawImage(rasen(), -100, WAND.unten - 60, W + 200, 330);
-  form(ctx, box(-20, WAND.unten - 64, W + 40, 30), '#2f5a5c', sh(0, WAND.unten - 30, 0, WAND.unten - 60, '#8fc49a', 0.8));
-  // roses climb, one row each side, mirrored
-  if (rosen > 0) for (const d of [-1, 1]) for (let n = 0; n < 3; n += 1) {
-    const x0 = 960 + d * (330 + n * 190); const u = clamp(rosen * 1.5 - n * 0.22); if (u <= 0) continue;
-    const pts = spline([[x0, WAND.unten - 40], [x0 + d * 46, 680], [x0 - d * 30, 560], [x0 + d * 40, 440], [x0, 330]], 40);
-    const da = teil(pts, u); strichweg(ctx, da, 9, '#3f7f6c'); strichweg(ctx, da.map(([a, b]) => [a - 2, b]), 3, '#a9dcb0', 0.8);
-    for (let i = 4; i < 40; i += 5) { const g = bk(clamp(u * 40 - i, 0, 6) / 6, 1.4); if (g <= 0) continue; const [x, y] = pts[i]; const e = i % 2 ? 1 : -1; form(ctx, (q) => q.ellipse(x - e * 20, y + 4, 16 * g, 8 * g, e * 0.6, 0, 7), '#6fb58c', sh(x - 30, y - 10, x, y + 4, '#dff5c8', 0.7)); rose(ctx, x + e * 16, y, 21 * g); }
+  const [gl, gr] = [RUND.luecke[0] - 0.55, RUND.luecke[2] + 0.55].map((j) => j * RUND.b);
+  const [vor, nach] = [pfahlUmriss(RUND.luecke[0] - 1, { auf }), pfahlUmriss(RUND.luecke[2] + 1, { auf })];
+  if (zu < 1 && kuppel <= 0) blende(ctx, s2(lin(0.12, 0.5, auf)), (c) => { const eck = [vor[8], vor[7], nach[1], nach[0]]; const oben = Math.min(vor[7][1], nach[1][1]) - 12; const w = Math.max((Math.max(vor[8][1], nach[0][1]) - oben + 30) * 0.767, 1.5 * (eck[3][0] - eck[0][0])); const h = w / 0.767; c.beginPath(); eck.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.clip(); c.drawImage(wildnis(), (eck[0][0] + eck[3][0]) / 2 - w * 0.55, oben, w, h); });
+  // the wall
+  const dreht = (j) => clamp((lauf - Math.abs(j - RUND.luecke[1])) / 1.8);
+  const waechst = (j) => { const i = RUND.luecke.indexOf(j); return i < 0 ? 1 : bk(lin(i * 0.3, i * 0.3 + 0.4, zu), 0.7); };
+  if (auf < 1) for (const j of VON_AUSSEN) { const h = RUND.luecke.includes(j) ? 0.0015 : 1; holzpfahl(ctx, j, { auf, hoch: h }); }
+  else if (kuppel > 0) for (const j of VON_AUSSEN) perlpfahl(ctx, j, { zu: kuppel, ball });
+  else if (lauf >= 20) ctx.drawImage(mauer('perle'), -100, -50, W + 200, H + 100);
+  else {
+    ctx.drawImage(mauer('holz'), -100, -50, W + 200, H + 100);
+    for (const j of RUND.luecke) { const h = waechst(j); if (h > 0.01) holzpfahl(ctx, j, { hoch: h }); }
+    if (lauf > -1) for (const j of VON_AUSSEN) { const e = dreht(j); if (e <= 0) continue; ctx.save(); ctx.globalAlpha *= e; ctx.beginPath(); pfahlUmriss(j, { perl: 1 }).forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.clip(); ctx.drawImage(mauer('perle'), -100, -50, W + 200, H + 100); ctx.restore(); const nah = 1 - Math.abs(2 * e - 1); if (nah > 0.02) { const [x, y, k] = amRund(j * RUND.b, 0.5); blende(ctx, 0.9 * nah, (c) => halo(c, x, y, 3.4 * k, P.c1, 0.8, { flat: 1.4 })); } }
   }
-  topiari(ctx, 190, 952, 0.86); topiari(ctx, 1730, 952, 0.86);
-  if (bank > 0) scaled(ctx, 1385, 950, 0.84, (c) => {
+  if (strahl > 0) { const [a, b] = [amRund(gl, 0), amRund(gr, 0)]; const g = ctx.createLinearGradient(AUGE18.x, AUGE18.y, (a[0] + b[0]) / 2, a[1]); g.addColorStop(0, rgba('#a8f2ff', 0.6 * strahl)); g.addColorStop(1, rgba('#a8f2ff', 0.12 * strahl)); ctx.save(); ctx.beginPath(); ctx.moveTo(AUGE18.x - 20, AUGE18.y + 74); ctx.lineTo(AUGE18.x + 62, AUGE18.y + 46); ctx.lineTo(b[0] + 14, b[1]); ctx.lineTo(a[0] - 14, a[1]); ctx.closePath(); ctx.fillStyle = g; ctx.fill(); ctx.restore(); }
+  // what slides off along the top
+  if (sturmAn > 0 && kuppel <= 0) blende(ctx, sturmAn, (c) => { const o = fussweg(-1.42, 1.42, 90, 1.1); strichweg(c, o, 26, '#8fe9ff', 0.22); strichweg(c, o, 7, '#dffaff', 0.9); for (let i = 0; i < 54; i += 1) { const u = (t * 2.2 + i * 0.37) % 1; const [x, y, k] = amRund(mix(-1.3, 1.3, (i + 0.5) / 54), 1.11); const d = i % 2 ? 1 : -1; form(c, circlePts(x + d * 0.7 * k * u, y - 0.9 * k * Math.sin(Math.PI * u), 0.055 * k, 8), rgba('#eefcff', 0.95 * (1 - u))); } });
+  // the lawn, from the foot of the wall to our feet
+  const saum = kuppel > 0 ? fussweg(-1.42, 1.42, 60, 0, kuppel, ball) : fussweg().map(([x, y]) => [x, y - 182 * (1 - auf)]); // on the way in it stays at the feet of the posts
+  ctx.save(); ctx.translate(0, tief);
+  ctx.save(); ctx.beginPath(); [...saum, [W + 1200, H + 200], [-1200, H + 200]].forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.clip(); form(ctx, box(-20, 300, W + 40, H), '#5f9c84'); { const o = (kuppel > 0 ? Math.min(...saum.map((q) => q[1])) : 842) - 142; ctx.drawImage(rasen(), -100, o, W + 200, 1120 - o); } strichweg(ctx, saum, 26, '#173f4c', 0.55); ctx.restore();
+  // roses climb, as many on the left as on the right
+  if (rosen > 0) RANKE18.forEach((j, n) => {
+    const u = clamp(rosen * 1.7 - 0.12 * (n % 3) - 0.1); if (u <= 0) return;
+    const pts = Array.from({ length: 34 }, (_, i) => { const v = (i / 33) * 0.86; const [x, y, k] = amRund((j - 0.5 + 0.62 * Math.sin(v * 13 + j * 1.7)) * RUND.b, v, kuppel, ball); return [x, y, k]; });
+    const da = teil(pts, u); const dick = 0.1 * pts[16][2]; strichweg(ctx, da, dick, '#3f7f6c'); strichweg(ctx, da.map(([a, b]) => [a - dick * 0.2, b]), dick * 0.34, '#a9dcb0', 0.8);
+    for (let i = 3; i < 34; i += 3) { const g = bk(clamp(u * 34 - i, 0, 5) / 5, 1.4); if (g <= 0) continue; const [x, y, k] = pts[i]; const e = i % 2 ? 1 : -1; const r = 0.27 * k * g; form(ctx, (q) => q.ellipse(x - e * r * 0.9, y + r * 0.2, r * 0.8, r * 0.42, e * 0.6, 0, 7), '#6fb58c', sh(x - r * 1.6, y - r, x, y + r * 0.2, '#dff5c8', 0.7)); rose(ctx, x + e * r * 0.75, y, r); }
+  });
+  for (const d of [-1, 1]) topiari(ctx, 960 + d * 520, 902, 0.6);
+  if (bank > 0) scaled(ctx, 1236, 900, 0.62, (c) => {
     c.scale(1, clamp(bank, 0.02, 1.1));
     blende(c, 0.4, (q) => form(q, (z) => z.ellipse(0, 4, 210, 16, 0, 0, 7), '#1c3f4a'));
     for (const d of [-1, 1]) { form(c, box(d * 150 - 11, -190, 22, 194), '#e9e4f6', sh(d * 150 - 12, 0, d * 150 + 6, 0, '#ffffff', 0.8), sh(d * 150 + 14, 0, d * 150, 0, '#8f86bc', 0.8)); strichweg(c, spline([[d * 150, -128], [d * 196, -126], [d * 200, -86]], 12), 13, '#f4f0fc'); }
     for (const y of [-186, -152]) form(c, (q) => q.roundRect(-168, y, 336, 21, 10), '#f4f0fc', sh(0, y + 22, 0, y, '#9a90c4', 0.6));
     form(c, (q) => q.roundRect(-186, -88, 372, 27, 12), '#ffffff', sh(0, -60, 0, -84, '#9a90c4', 0.8));
   });
-  if (kissen > 0) { const y = mix(-120, 875, Math.min(1, kissen * 1.25) ** 2); const q = kissen > 0.8 ? 1 - 0.3 * Math.sin(Math.PI * lin(0.8, 1, kissen)) : 1; scaled(ctx, 1385, y, 0.84, (c) => { c.scale(1 + (1 - q) * 0.5, q); form(c, (z) => blob(z, [[-104, 0], [-112, -24], [-100, -56], [0, -62], [100, -56], [112, -24], [104, 0], [0, 6]]), '#f3b6cc', orb(-30, -56, 110, '#fff0f4', 0.9), sh(0, 8, 0, -24, '#b8648e', 0.7)); form(c, circlePts(0, -28, 6, 12), '#b8648e'); }); }
+  if (kissen > 0) { const y = mix(-140, 845, Math.min(1, kissen * 1.25) ** 2); const q = kissen > 0.8 ? 1 - 0.3 * Math.sin(Math.PI * lin(0.8, 1, kissen)) : 1; scaled(ctx, 1236, y, 0.62, (c) => { c.scale(1 + (1 - q) * 0.5, q); form(c, (z) => blob(z, [[-104, 0], [-112, -24], [-100, -56], [0, -62], [100, -56], [112, -24], [104, 0], [0, 6]]), '#f3b6cc', orb(-30, -56, 110, '#fff0f4', 0.9), sh(0, 8, 0, -24, '#b8648e', 0.7)); form(c, circlePts(0, -28, 6, 12), '#b8648e'); }); }
   if (!ohneDu) (fig ?? ((c) => duWand(c, t, { blick })))(ctx);
+  ctx.restore();
 }
-export const DUWAND = { x: 960, y: 1004, h: 412 };
-export const duWand = (ctx, t, { blick = 1, ...o } = {}) => { const { x, y, h } = DUWAND; blende(ctx, 0.5, (c) => form(c, (q) => q.ellipse(x + 12, y + 5, 88, 13, 0, 0, 7), '#1c3f4a')); du(ctx, x, y, h, { t, turn: 0.75 * (1 - blick), nod: 0.15 * (1 - blick), l: 0.9, r: 0.6, shade: 0.45, ...o }); };
+export const DUWAND = { x: 960, y: 916, h: 196 };
+export const duWand = (ctx, t, { blick = 1, x = DUWAND.x, y = DUWAND.y, h = DUWAND.h, ...o } = {}) => { blende(ctx, 0.5, (c) => form(c, (q) => q.ellipse(x + 6, y + 3, 0.22 * h, 0.032 * h, 0, 0, 7), '#1c3f4a')); du(ctx, x, y, h, { t, hood: 1, turn: 0.75 * (1 - blick), nod: 0.15 * (1 - blick), l: 0.9, r: 0.6, shade: 0.45, ...o }); };
 
 // ── 1.19: the ball ──
 /** You with both palms on the glass. heb 0 = arms hang, 1 = palms up */
 export function duGlas(ctx, x, y, h, { t = 0, heb = 1, l = 0.9, r = 0.9 } = {}) {
-  du(ctx, x, y, h, { t, shoe: false, arms: 'none', l, r, shade: 0.55 });
+  du(ctx, x, y, h, { t, shoe: false, arms: 'none', hood: 1, l, r, shade: 0.55 });
   const look = WHO.you.look;
   const [coat, lit, dark] = look.coat;
   const e = s2(heb);
@@ -945,9 +1130,9 @@ const innenwelt = () => art('s1 inner world', 1040, 1040, (c) => { // unit: r = 
 export const nachtboden = () => memo('s1 ball night', () => plate(W + 200, H + 1000, (x, y0, y = y0 - 540) => (y < 900 ? clamp(0.03 + 0.5 * (Math.max(0, y) / 900) ** 3.2) : clamp(0.36 - 0.3 * ((y - 900) / 400) + 0.3 * Math.exp(-(((x - 1060) / 620) ** 2) - (((y - 960) / 90) ** 2)))), [[0, '#050a26'], [0.3, '#0d1a56'], [0.6, '#1f3fae'], [1, '#6f8fe8']], { grain: 0.32, seed: 122 }));
 export const KUGEL = { x: 960, y: 580, r: 440 };
 export const LOCH = 0.11;
-export const duInKugel = ({ x, y, r }, sink = 0) => ({ x, y: y + 0.74 * r + sink, h: 1.02 * r });
-/** flug 0..1: we rise over the ball and look down into the round hole, which at the end is a circle at (960, 400), radius 60 */
-export function kugel(ctx, t, { x = KUGEL.x, y = KUGEL.y, r = KUGEL.r, flug = 0, ohneDu = false, grund = true, heb = 1, loch = 1, glas = 1 } = {}) {
+export const duInKugel = ({ x, y, r }, sink = 0) => ({ x, y: y + 0.78 * r + sink, h: 0.84 * r });
+/** flug 0..1: we rise over the ball and look down into the round hole, which at the end is a circle at (960, 400), radius 60. davor(ctx) = drawn over the world inside, under the glass, fig(ctx) = who stands in it instead of you */
+export function kugel(ctx, t, { x = KUGEL.x, y = KUGEL.y, r = KUGEL.r, flug = 0, ohneDu = false, grund = true, heb = 1, loch = 1, glas = 1, davor = null, fig = null } = {}) {
   const e = s2(flug);
   const p = mix(0.42, Math.PI / 2, e);
   const sink = r * 1.35 * (p - 0.42) / (Math.PI / 2 - 0.42);
@@ -956,22 +1141,26 @@ export function kugel(ctx, t, { x = KUGEL.x, y = KUGEL.y, r = KUGEL.r, flug = 0,
     ctx.save(); ctx.translate(0, 340 * e); ctx.drawImage(sterne('ball', 260, 123, 860), 0, 0, W, H); if (e > 0) ctx.drawImage(sterne('ball', 260, 123, 860), 0, -H, W, H); ctx.restore();
     halo(ctx, x, y + r * 0.98 + sink, r * 1.5, '#ffc45e', 0.85, { flat: 0.16 });
   }
-  halo(ctx, x, y, r * 1.5, '#ffd58a', 0.45 * (1 - 0.6 * e)); if (e > 0) halo(ctx, x, y, r * 1.6, '#8fe6ff', 0.3 * e);
+  halo(ctx, x, y + 0.2 * r, r * 1.62, '#ffc45e', 0.62 * (1 - 0.72 * e)); if (e > 0) halo(ctx, x, y, r * 1.6, '#8fe6ff', 0.3 * e);
   form(ctx, circlePts(x, y, r * 1.014, 160), mixHex('#ffe6a4', '#8fe6ff', stufe(e)));
   const s = r / 500;
   ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.clip();
   if (sink > 0) form(ctx, box(x - r, y - r, 2 * r, r + sink), '#3a4aa8');
   ctx.save(); ctx.translate(x, y + sink); ctx.scale(s, s); ctx.drawImage(innenwelt(), -520, -520, 1040, 1040); ctx.restore();
-  if (!ohneDu) { const d = duInKugel({ x, y, r }, sink); blende(ctx, 0.5, (c) => form(c, (q) => q.ellipse(d.x, d.y + 3, 0.2 * d.h, 0.028 * d.h, 0, 0, 7), '#28304e')); duGlas(ctx, d.x, d.y, d.h, { t, heb }); schuh(ctx, d.x + 0.27 * d.h, d.y - 0.01 * d.h, 0.17 * d.h, { l: 0.9, r: 0.6 }); }
+  if (davor) davor(ctx);
+  if (fig) fig(ctx);
+  else if (!ohneDu) { const d = duInKugel({ x, y, r }, sink); blende(ctx, 0.5, (c) => form(c, (q) => q.ellipse(d.x, d.y + 3, 0.2 * d.h, 0.028 * d.h, 0, 0, 7), '#28304e')); duGlas(ctx, d.x, d.y, d.h, { t, heb }); schuh(ctx, d.x + 0.27 * d.h, d.y - 0.01 * d.h, 0.17 * d.h, { l: 0.9, r: 0.6, laces: false }); }
   ctx.restore();
-  // the glass
-  if (glas > 0) blende(ctx, glas, (c) => {
-    for (const [a, b, w, al, col] of [[2.75, 4.1, 0.13, 0.5, '#eaf2ff'], [-0.75, 0.25, 0.09, 0.32, '#dfe9ff'], [2.5, 2.68, 0.07, 0.35, '#ffffff']]) blende(c, al * (1 - e), (q) => form(q, (z) => { z.arc(x, y, r * 0.955, a, b); z.arc(x + Math.cos((a + b) / 2) * -w * r, y + Math.sin((a + b) / 2) * -w * r, r * 0.955, b - 0.06, a + 0.06, true); z.closePath(); }, col));
+  // the glass: thick at the edge, two panes of light, warm where it stands
+  if (glas > 0) blende(ctx, glas * (1 - e), (c) => {
+    c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.clip(); form(c, circlePts(x, y, r, 120), null, orbIn(x, y, r, '#3b57c8', 0.75, 6)); c.restore();
+    const scheibe = (a, b, tiefe, al, farbe) => { const [p0, p1] = [a, b].map((w) => [x + Math.cos(w) * r * 0.95, y + Math.sin(w) * r * 0.95]); const m = (a + b) / 2; blende(c, al, (q) => form(q, (z) => { z.arc(x, y, r * 0.95, a, b); z.quadraticCurveTo(x + Math.cos(m) * r * tiefe, y + Math.sin(m) * r * tiefe, p0[0], p0[1]); z.closePath(); }, farbe, sh(...p1, ...p0, '#ffffff', 0.6))); };
+    scheibe(3.36, 4.16, 0.74, 0.5, '#dfe8ff'); scheibe(-0.66, 0.16, 0.84, 0.3, '#d3ddff'); scheibe(2.34, 2.68, 0.9, 0.34, '#ffe9b8');
   });
   // from above it is a pearl again: the closer we look, the less we see of him
   const haut = s2(lin(0.12, 0.72, flug));
   if (haut > 0) blende(ctx, haut, (c) => perle(c, x, y, r, { glow: 0, licht: [mix(-0.42, -0.5, e), mix(-0.72, -0.52, e)] }));
-  ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.lineWidth = 0.022 * r; ctx.strokeStyle = rgba('#fff3cc', 0.75 * (1 - e)); ctx.stroke(); ctx.restore();
+  if (e < 1) { const g = ctx.createLinearGradient(0, y - r, 0, y + r); g.addColorStop(0, rgba('#eaf1ff', 0.85 * (1 - e))); g.addColorStop(0.55, rgba('#ffe9ae', 0.9 * (1 - e))); g.addColorStop(1, rgba('#ffc85e', 1 - e)); ctx.save(); ctx.beginPath(); ctx.arc(x, y, r * 0.992, 0, 7); ctx.lineWidth = 0.026 * r; ctx.strokeStyle = g; ctx.stroke(); ctx.restore(); }
   // the round hole
   if (loch > 0) {
     const [hx, hy] = [x, y - r * Math.cos(p)];

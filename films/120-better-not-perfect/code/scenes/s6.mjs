@@ -23,8 +23,8 @@ const sanft = (way, { von = 0.1, bis = 0.9 } = {}) => ({
     return undefined;
   },
 });
-/** Through a gate: rectangle A of the old picture becomes rectangle Bx of the new one. [x, y, w, h] */
-function tor(ctx, u, before, after, A, Bx, { ease = q4, p = 1, auf = [0.45, 1], form: shape = null } = {}) {
+/** Through a gate: rectangle A of the old picture becomes rectangle Bx of the new one. [x, y, w, h]. Nothing is ever half there: the gate opens as a slit, spalt = until when, in u (0 = the gate is dark anyway, the new picture comes out of the dark) */
+function tor(ctx, u, before, after, A, Bx, { ease = q4, p = 1, auf = [0.45, 1], spalt = 0.2, form: shape = null } = {}) {
   const e = ease(u);
   const w = Math.exp(mix(Math.log(A[2]), Math.log(Bx[2]), e));
   const g = (w - A[2]) / (Bx[2] - A[2]);
@@ -39,29 +39,28 @@ function tor(ctx, u, before, after, A, Bx, { ease = q4, p = 1, auf = [0.45, 1], 
   const z = Math.max(r[2] / Bx[2], r[3] / Bx[3]);
   const [ox, oy] = [r[0] + r[2] / 2 - (Bx[0] + Bx[2] / 2) * z, r[1] + r[3] / 2 - (Bx[1] + Bx[3] / 2) * z];
   const edge = [Math.max(mix(r[0], -60, open), ox - 20 * z), Math.max(mix(r[1], -60, open), oy - 20 * z), Math.min(mix(r[0] + r[2], W + 60, open), ox + (W + 20) * z), Math.min(mix(r[1] + r[3], H + 60, open), oy + (H + 20) * z)];
+  if (spalt) { const slit = 0.5 * (1 - s2(lin(0, spalt, u))) * (edge[3] - edge[1]); edge[1] += slit; edge[3] -= slit; }
   ctx.save();
   ctx.beginPath();
   if (shape) shape(ctx, edge, open); else ctx.rect(edge[0], edge[1], edge[2] - edge[0], edge[3] - edge[1]);
   ctx.clip();
-  ctx.globalAlpha *= s2(lin(0, 0.3, u));
+  if (!spalt) ctx.globalAlpha *= s2(lin(0, 0.3, u));
   ctx.translate(ox, oy);
   ctx.scale(z, z);
   after(ctx);
   ctx.restore();
-  return { ox, oy, z };
+  return { ox, oy, z, r };
 }
-/** The camera moves on to the next place: dir [dx, dy] in pictures. naht(ctx, place, u) paints what passes at the joint, place = px in the direction of the move */
-function fahrt(ctx, u, before, after, [dx, dy], naht, ease = q4) {
+/** The camera moves on to the next place: dir [dx, dy] in pictures. naht(ctx, place, u) paints what stands between the two, place = px along the move. dick [a, b] = how far it reaches before and behind its place: the pictures lie that far apart, so it comes in from outside and leaves again */
+function fahrt(ctx, u, before, after, [dx, dy], naht, { dick: [a, b] = [0, 0], ease = q4 } = {}) {
   const e = ease(u);
-  ctx.save(); ctx.translate(-dx * W * e, -dy * H * e); before(ctx); ctx.restore();
-  ctx.save(); ctx.translate(dx * W * (1 - e), dy * H * (1 - e)); after(ctx); ctx.restore();
-  naht?.(ctx, dx ? (dx > 0 ? W * (1 - e) : W * e) : dy > 0 ? H * (1 - e) : H * e, u);
+  const vor = dx + dy > 0;
+  const weit = (dx ? W : H) + a + b;
+  const bild = (draw, q) => { if (Math.abs(q) >= (dx ? W : H)) return; ctx.save(); ctx.translate(dx ? q : 0, dy ? q : 0); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); draw(ctx); ctx.restore(); }; // each in its own frame: what lies beside it does not reach into the other
+  bild(before, (vor ? -1 : 1) * weit * e);
+  bild(after, (vor ? 1 : -1) * weit * (1 - e));
+  naht?.(ctx, vor ? weit - b - weit * e : weit * e - b, u);
 }
-/** A soft band of night across the joint of two pictures */
-const schleier = (colour, wide = 200) => (ctx, y, u) => {
-  const a = lin(0, 0.15, u) * (1 - lin(0.85, 1, u));
-  if (a > 0) { const g = ctx.createLinearGradient(0, y - wide, 0, y + wide); g.addColorStop(0, rgba(colour, 0)); g.addColorStop(0.5, rgba(colour, 0.95 * a)); g.addColorStop(1, rgba(colour, 0)); ctx.save(); ctx.fillStyle = g; ctx.fillRect(-20, y - wide, W + 40, 2 * wide); ctx.restore(); }
-};
 
 // ── 6.01 · an arcade, one machine is a tower. Light: its slot ──
 const ziffer = (s) => [[s.a - 9, '9'], [s.a + 0.72, '8'], [s.a + 1.45, '7']];
@@ -124,16 +123,16 @@ const markeAt = (t, s) => {
 };
 const LEUTE3 = [ // x, feet, height, view, look — all of them turn their backs to the car
   { x: 318, y: 690, h: 372, back: 1, look: WHO.father.look, hair: 'curl' }, { x: 812, y: 684, h: 366, back: 1, look: { ...WHO.woman1926.look }, hair: 'bun' },
-  { x: 92, y: 800, h: 470, side: -1, look: { ...WHO.engineer.look, coat: ['#2d4482', '#ffdf9c', '#121e4b'] }, hair: 'short' }, { x: 1052, y: 792, h: 462, side: 1, look: WHO.rival.look, hair: 'bob' },
+  { x: 92, y: 800, h: 470, side: -1, look: { ...WHO.engineer.look, coat: ['#2d4482', '#ffdf9c', '#121e4b'] }, hair: 'short' }, { x: 1052, y: 792, h: 462, side: 1, look: { ...WHO.woman1926.look, coat: ['#6a3a58', '#ffcf9c', '#2a1638'] }, hair: 'short' },
   { x: 262, y: 892, h: 500, arms: 'phone', look: { ...WHO.rival.look, coat: ['#3b2b68', '#ffd67a', '#1a1340'] }, hair: 'bun' }, { x: 906, y: 896, h: 506, arms: 'pocket', look: { ...WHO.engineer.look, coat: ['#1c2662', '#ffd67a', '#0c1138'] }, hair: 'curl' },
 ];
-function einfahrt6(ctx, t, s, { geld = 1, leute = 1, morgen = 0, ab = -999 } = {}) {
+function einfahrt6(ctx, t, s, { geld = 1, schein = geld, leute = 1, morgen = 0, ab = -999 } = {}) {
   const who = s.w('so who') - 0.1;
   const lamp = s2(lin(who, who + 0.6, t));
   const out = q4(lin(s.w('driveway') - 0.2, who + 0.9, t));
   const k = mix(1.1, 1, out);
   const m = markeAt(t, s);
-  const glut = (1 - m.sink) * geld;
+  const glut = (1 - m.sink) * schein; // schein: its light on the ground, while a transition carries the token itself
   scaled(ctx, -900 * (k - 1), -1000 * (k - 1), k, (c) => {
     c.drawImage(K.kerbe(), -100, -100);
     const LX = 1660;
@@ -156,12 +155,12 @@ function einfahrt6(ctx, t, s, { geld = 1, leute = 1, morgen = 0, ab = -999 } = {
     B.autoVorn(c, 556, 800, 700, { an: 0, innen: 0.55, spiegel: 0, t, lit: '#6a80c8' });
     if (glut > 0) halo(c, m.x, m.y + ROLL.r * (1 - m.liegt), 620, '#e9a04e', 0.34 * glut, { flat: 0.3 });
     if (leute) LEUTE3.filter((p) => !p.back && p.x > ab).forEach(person);
-    pfuetzeMit(c, t, s, morgen);
-    if (lamp < 1) form(c, poly(-200, -200, W + 500, H + 500), rgba('#060a28', 0.42 * (1 - lamp)));
-    if (geld) {
+    pfuetzeMit(c, t, s, morgen, lamp);
+    if (lamp < 1) form(c, poly(-200, -200, W + 500, H + 500), rgba('#060a28', 0.27 * (1 - lamp)));
+    if (schein) {
       const wet = m.y + ROLL.r * (1 - m.liegt);
-      if (m.liegt < 0.9) { c.save(); c.globalAlpha *= 0.2 * (1 - m.liegt); c.translate(0, wet + 6); c.scale(1, -0.36); c.translate(0, -wet); K.marke(c, m.x, m.y, ROLL.r, { rot: m.rot, glow: 0, text: 0 }); c.restore(); }
-      if (m.sink < 1) {
+      if (m.liegt < 0.9) { c.save(); c.globalAlpha *= 0.2 * (1 - m.liegt) * schein; c.translate(0, wet + 6); c.scale(1, -0.36); c.translate(0, -wet); K.marke(c, m.x, m.y, ROLL.r, { rot: m.rot, glow: 0, text: 0 }); c.restore(); }
+      if (m.sink < 1 && geld) {
         if (glut > 0) halo(c, m.x, m.y + 62 * m.sink, ROLL.r * 2.6, '#ffc870', 0.6 * glut);
         c.save();
         c.beginPath(); c.rect(-200, -200, 2400, 200 + (m.sink > 0 ? 868 + ROLL.r * 0.27 + 46 * (1 - s2(lin(0, 0.3, m.sink))) : 1100)); c.clip();
@@ -182,22 +181,36 @@ const personDark = (c, p, i, t, a) => { // before the lamp comes on they are onl
   else personF(c, p.x, p.y, p.h, { ...p, look, arms: p.arms === 'phone' ? 'carry' : p.arms, load: () => {}, t: t + i * 1.7 });
   c.restore();
 };
-const pfuetzeMit = (c, t, s, morgen) => K.pfuetze(c, t, { innen: (q) => { if (morgen > 0) form(q, ALL, rgba('#e9a58a', 0.7 * morgen)); } });
-/** The token falls out of the tray, the camera goes down with it */
+const pfuetzeMit = (c, t, s, morgen, lamp = 0) => K.pfuetze(c, t, { innen: (q) => {
+  for (const [x, w, h, roof] of [[1010, 170, 46, 22], [1225, 150, 34, 18], [1420, 200, 58, 26]]) { // the houses across the street, on their heads
+    const wob = (y) => 4 * Math.sin(t * 1.6 + y * 0.12);
+    form(q, [[x + wob(0), 790], [x + w + wob(0), 790], [x + w + wob(h), 790 + h], [x + w / 2 + wob(h + roof), 790 + h + roof], [x + wob(h), 790 + h]], '#0f1745', sh(0, 790 + h + roof, 0, 800, '#2b3a80', 0.35));
+  }
+  if (lamp > 0) { halo(q, 1536, 850, 150, '#ffcf8a', 0.5 * lamp, { flat: 0.5 }); for (let i = 0; i < 9; i += 1) { const y = 806 + i * 15; const l = (58 + 16 * Math.sin(t * 2.6 + i * 1.9)) * (1 - i * 0.06); const x = 1536 + 14 * Math.sin(t * 1.7 + i * 2.3); form(q, limb([[x - l, y], [x, y + 1], [x + l, y]], [0.8, 3.2, 0.8], 10), rgba('#ffe2a0', (0.85 - 0.06 * i) * lamp)); } }
+  if (morgen > 0) form(q, ALL, rgba('#e9a58a', 0.7 * morgen));
+} });
+/** One token after all: it drops into the black tray, and the camera goes in there after it. In the dark behind lies the drive */
 const markeFaellt = {
   k: 'fn', lead: 0.5, dur: 1.2,
   fn(ctx, u, before, after, t, s) {
     if (u <= 0) return before(ctx);
     if (u >= 1) return after(ctx);
     const next = folgt(s, '6.02', '6.04');
-    fahrt(ctx, u, (c) => halle(c, t, s), (c) => einfahrt6(c, t, next, { geld: 0 }), [0, 1], schleier('#0a0c30', 240));
+    const k = 1 + 0.045 * s2(lin(s.a - 0.5, s.b + 0.6, t));
+    const fach = [1400 - 86 * k, 470 + (K.FACH[1] - 30 - 470) * k, 172 * k, 70 * k];
+    const hell = s2(lin(0.45, 0.95, u));
+    const { r } = tor(ctx, u, (c) => halle(c, t, s), (c) => einfahrt6(c, t, next, { geld: 0, schein: hell }), fach, [0, 540 - 391, W, 782], { spalt: 0, auf: [0.4, 0.85], ease: (v) => q4(lin(0, 0.94, v)) });
     const m = markeAt(t, next);
-    const k = 1.1;
-    const to = [m.x * k - 90, m.y * k - 100];
-    const e = u;
-    const drop = lin(0, 0.72, e);
-    const [x, y] = [mix(K.FACH[0], to[0], s2(lin(0.04, 0.8, e))), mix(K.FACH[1] - 6, to[1], drop ** 1.7) - 90 * Math.sin(Math.PI * lin(0.72, 1, e)) * (1 - lin(0.72, 1, e))];
-    return K.marke(ctx, x, y, mix(34, ROLL.r * k, s2(lin(0, 0.7, e))), { rot: mix(-2.6, m.rot, s2(e)), glow: s2(lin(0, 0.4, u)) * 1, a: lin(0, 0.06, u) });
+    const to = [m.x * 1.1 - 90, m.y * 1.1 - 100];
+    const e = s2(lin(0.16, 0.96, u));
+    const drop = lin(0, 0.2, u) ** 1.6; // first it falls into the slot from above, behind its upper edge; from there on it stays in the gate and grows with it
+    const x = r[0] + r[2] * mix(0.5, to[0] / W, e);
+    const y = r[1] + r[3] * mix(mix(-0.7, 0.52, drop), (to[1] - 149) / 782, e);
+    ctx.save();
+    if (u < 0.3) { ctx.beginPath(); ctx.rect(r[0], r[1], r[2], r[3] + 400); ctx.clip(); }
+    K.marke(ctx, x, y, r[2] * mix(28 / 172, (ROLL.r * 1.1) / W, e), { rot: mix(-2.6, m.rot, s2(u)), glow: 0.6 + 0.4 * hell });
+    ctx.restore();
+    return undefined;
   },
 };
 
@@ -279,9 +292,11 @@ function newyork(ctx, t, s, { tilt = 0, tuerme = 1 } = {}) {
         vor: (q) => {
           const up = nr === 0 ? s2(lin(s.w('accidents') - 0.35, s.w('accidents') + 0.15, t)) : 0;
           const [ax, ay] = [mix(20, 150, up), mix(-330, -430, up)];
-          K.akte(q, ax, ay, 330, { rot: mix(-0.05, 0.04, up) + 0.02 * Math.sin(t * 3 + nr) * moving });
           const look = { coat: K.LABFARBE[nr], skin: ['#efe0c4', '#fffaf0', '#a08a98'] };
-          K.arm(q, look, [[200, -560], [mix(272, 330, up), -420 + 0 * up], [ax + 176, ay + 90]], { l: 0.2, r: 1, wide: 0.95 });
+          const rechts = () => K.arm(q, look, [[200, -560], [mix(272, 350, up), -420], [ax + 176, ay + 90]], { l: 0.2, r: 1, wide: 0.95, daumen: -1 });
+          if (up > 0) rechts();
+          K.akte(q, ax, ay, 330, { rot: mix(-0.05, 0.04, up) + 0.02 * Math.sin(t * 3 + nr) * moving });
+          q.save(); if (up > 0) { q.beginPath(); q.rect(mix(-400, ax + 146, s2(lin(0, 0.35, up))), -1400, 1200, 1600); q.clip(); } rechts(); q.restore();
           K.arm(q, look, [[-200, -560], [-268, -390], [ax - 170, ay + 130]], { l: 0.25, r: 0.4, wide: 0.95 });
         },
       });
@@ -341,20 +356,40 @@ const riesig = () => art('s6 riesig', 760, H + 200, (c) => {
   form(c, (q) => blob(q, [[-100, GRUND + 66, 1], [-100, GRUND + 30, 1], [398, GRUND + 30, 1], [410, GRUND + 66, 1]]), '#4a3f7a', sh(420, 0, 200, 0, '#ffd9a0', 0.8));
   form(c, poly(-100, -100, 300, 720), '#141c4e', sh(220, 0, 20, 0, '#6a7ab8', 0.8));
 });
-/** Towards the black file of the first lab, until it is as high as a house and its corner stands beside an ant */
+/** Towards the black file of the first lab, until it is as high as a house. It stays where it is, and from behind it comes the ground with the ant. Never through the label: black, white, black in half a second would be a flash */
 const zurAkte = { k: 'fn', lead: 0.45, dur: 1.2, fn(ctx, u, before, after, t, s) {
-  const c1 = { x: mix(-30, 24, lin(s.a - 0.6, s.b, t)), z: mix(1.02, 1.06, s2(lin(s.a, s.b, t))) };
-  const p1 = [W / 2 + (700 + 90 + 470 + 150 * 0.44 - W / 2 - c1.x) * c1.z, H / 2 + (PLATZ + 60 - 560 * 0.44 - H / 2) * c1.z];
+  if (u <= 0) return before(ctx);
+  if (u >= 1) return after(ctx);
   const next = folgt(s, '6.05', '6.06');
-  const c2 = grundkamera(t, next);
-  const p2 = [W / 2 + (480 - W / 2 - c2.x) * c2.z, H / 2 + (330 - H / 2) * c2.z];
-  const [w1, w2] = [330 * 0.44 * c1.z, 640 * c2.z];
-  const R = (p, w) => [p[0] - w / 2, p[1] - w * 0.65, w, w * 1.3];
-  durch(ctx, u, before, after, R(p1, w1), R(p2, w2), R([p2[0], p2[1]], w2 * 1.04), { mid: 0.62, soft: 0.07, p: 1.9 });
+  const ort = (tt, k) => { // the old picture at the time tt, k 0..1 = how near we are. Its file lies on the file of the new picture in the end
+    const c1 = { x: mix(-30, 24, lin(s.a - 0.6, s.b, tt)), z: mix(1.02, 1.06, s2(lin(s.a, s.b, tt))) };
+    const p1 = [W / 2 + (700 + 90 + 470 + 150 * 0.44 - W / 2 - c1.x) * c1.z, H / 2 + (PLATZ + 60 - 560 * 0.44 - H / 2) * c1.z];
+    const c2 = grundkamera(tt, next);
+    const p2 = [W / 2 + (480 - W / 2 - c2.x) * c2.z, H / 2 + (330 - H / 2) * c2.z];
+    const [w1, w2] = [330 * 0.44 * c1.z, 640 * c2.z];
+    const w = Math.exp(mix(Math.log(w1), Math.log(w2), k)); const g = (w - w1) / (w2 - w1);
+    return { p1, p2, w1, w2, w, x: mix(p1[0], p2[0], g), y: mix(p1[1], p2[1], g), rot: -(0.12 + 0.015 * Math.sin(tt * 1.4)) * k };
+  };
+  const lege = (c, draw, { x, y, w }, p, breit, rot) => { c.save(); c.translate(x, y); c.rotate(rot); c.scale(w / breit, w / breit); c.translate(-p[0], -p[1]); draw(c); c.restore(); };
+  const o = ort(t, s2(lin(0, 0.6, u)) ** 0.9); const { x, y, w } = o;
+  const auf = s2(lin(0.44, 1, u)); // how far the new place has come out from behind the file
+  if (u < 0.6) lege(ctx, before, o, o.p1, o.w1, o.rot);
+  else ctx.drawImage(art('s6 tor aus der naehe', W, H, (c) => { const da = s.b - 0.45 + 0.6 * 1.2; const z = ort(da, 1); lege(c, (q) => newyork(q, da, s), z, z.p1, z.w1, z.rot); }), 0, 0); // we have arrived: it stands still while it is being covered
+  if (auf <= 0) return undefined;
+  const [x0, x1, y0, y1] = [mix(x - w * 0.3, -300, auf), mix(x + w * 0.3, W + 300, auf), mix(y - w * 0.4, -300, auf), mix(y + w * 0.4, H + 300, s2(lin(0.44, 0.84, u)))]; // downwards first: the ground, the ant
+  const weich = 24 + 70 * auf;
+  ctx.drawImage(K.folie((c) => lege(c, after, o, o.p2, o.w2, 0), (c) => {
+    for (const [a, b, quer] of [[x0, x1, 1], [y0, y1, 0]]) {
+      const lang = b - a + 2 * weich; const v = c.createLinearGradient(quer ? a - weich : 0, quer ? 0 : a - weich, quer ? b + weich : 0, quer ? 0 : b + weich);
+      for (const [q, an] of [[0, 0], [weich / lang, 1], [1 - weich / lang, 1], [1, 0]]) v.addColorStop(q, `rgba(0,0,0,${an})`);
+      c.fillStyle = v; c.fillRect(0, 0, W, H);
+    }
+  }), 0, 0);
+  return undefined;
 } };
 const ameiseX = (t, s) => mix(420, 1560, lin(s.a - 0.2, s.r('6.06') - 1.55, t) ** 0.95);
 const grundkamera = (t, s) => ({ x: mix(0, 640, s2(lin(s.a + 0.75, s.r('6.06') - 0.9, t))), y: 0, z: 1.02 });
-const TRAG = { long: 330, w: 470 };
+const TRAG = { long: 330 };
 function ameisenweg(ctx, t, s, { zettel = 1 } = {}) {
   const cam = grundkamera(t, s);
   layer(ctx, cam, 1, (c) => {
@@ -369,7 +404,11 @@ function ameisenweg(ctx, t, s, { zettel = 1 } = {}) {
     K.ameise(c, x, g, TRAG.long, { ph, traegt: zettel ? (q) => K.schnipsel(q, 30, -300, 1424, { rot: 0 }) : null });
   });
 }
-const zettelOrt = (t, s) => { const cam = grundkamera(t, s); const x = ameiseX(t, s); return [W / 2 + (x + 10 - W / 2 - cam.x) * cam.z, H / 2 + (GRUND + 118 - 208 - H / 2) * cam.z]; };
+const zettelOrt = (t, s) => { // middle, turn and width of the slip on her back, in px of the picture
+  const cam = grundkamera(t, s); const x = ameiseX(t, s); const ph = x / 230; const k = TRAG.long / 1000;
+  const q = 0.03 * Math.sin(ph * 6); const hop = 10 * Math.sin(4 * Math.PI * ph);
+  return [W / 2 + (x + k * (30 * Math.cos(q) + 300 * Math.sin(q)) - W / 2 - cam.x) * cam.z, H / 2 + (GRUND + 118 + k * (30 * Math.sin(q) - 300 * Math.cos(q) - 330 + hop) - H / 2) * cam.z, q, 1424 * k * cam.z];
+};
 
 // ── 6.06 · in the car, from the back seat. Light: the glove box ──
 const BOX = [1120, 566, 470, 176];
@@ -391,12 +430,13 @@ const wagenVorn = () => art('s6 wagen vorn', W + 200, H + 200, (c) => {
   form(c, limb([[830, 96], [830, 128]], [6, 6], 6), '#0b0f33');
   form(c, rrPts(742, 122, 200, 62, 26, 60), '#0a0d2c', sh(740, 0, 860, 0, '#4a5ca4', 0.5));
 });
+const autoK = (t, s) => 1.02 + 0.05 * s2(lin(s.a, s.b + 0.6, t));
+const zettelImFach = (t, s) => { const inn = s2(lin(s.r('6.05') + 3.05, s.w('the car') + 0.02, t)); return { x: BOX[0] + BOX[2] / 2, y: mix(BOX[1] - 60, BOX[1] + 92, inn), w: mix(520, 400, inn), rot: mix(0, -0.05, inn) }; };
 function imAuto(ctx, t, s, { zettel = 1 } = {}) {
   const zu = klappeZu(t, s);
   const auf = s.w("doesn't have to") - 0.05;
   const licht = s2(lin(auf, auf + 0.5, t));
-  const push = s2(lin(s.a, s.b + 0.6, t));
-  const k = 1.02 + 0.05 * push;
+  const k = autoK(t, s);
   scaled(ctx, -1355 * (k - 1), -650 * (k - 1), k, (c) => {
     c.drawImage(wagen(), -100, -100);
     regen(c, t, { n: 40, long: 34, slant: 0.05, speed: 700, a: 0.25, box: [140, 60, 1700, 480], seed: 66 });
@@ -407,9 +447,9 @@ function imAuto(ctx, t, s, { zettel = 1 } = {}) {
     form(c, rrPts(x - 14, y - 14, w + 28, h + 28, 20, 60), '#0a0d2c', sh(0, y + h + 20, 0, y, '#5a6cb0', 0.3));
     form(c, rrPts(x, y, w, h, 12, 60), step('#04061a', '#ffd58a', licht), licht > 0.03 && orb(x + w / 2, y + h * 0.55, w * 0.55, '#fffbe2', 0.95 * licht), sh(0, y - 6, 0, y + 40, '#05061c', 0.7 * (1 - 0.4 * licht)));
     if (zettel) { // the slip slides in
-      const inn = s2(lin(s.r('6.05') + 3.05, s.w('the car') + 0.02, t));
-      c.save(); c.beginPath(); c.rect(x - 700, y - 400, w + 700 + 0, h + 400 - 4); c.clip();
-      K.schnipsel(c, x + w / 2 - mix(0, 0, inn), mix(y - 60, y + 92, inn), mix(520, 400, inn), { rot: mix(0.0, -0.05, inn), l: 0.4 + 0.5 * licht });
+      const z = zettelImFach(t, s);
+      c.save(); c.beginPath(); c.rect(x - 700, y - 400, w + 1400, h + 400 - 4); c.clip();
+      K.schnipsel(c, z.x, z.y, z.w, { rot: z.rot, l: 0.4 + 0.5 * licht });
       c.restore();
     }
     const open = 1 - zu; // lid: 1 = hangs down, 0 = shut
@@ -436,26 +476,25 @@ const zettelInsAuto = {
     if (u >= 1) return after(ctx);
     const next = { ...folgt(s, '6.06', '6.07'), a: s.r('6.06') - PRE };
     fahrt(ctx, u, (c) => ameisenweg(c, t, s, { zettel: 0 }), (c) => imAuto(c, t, next, { zettel: 0 }), [1, 0], (c, x) => { // the dark flank of the car
-      form(c, [[x - 60, -40], [x + 90, -40], [x + 60, H + 40], [x - 90, H + 40]], '#080b28', sh(x - 90, 0, x - 20, 0, '#e9a081', 0.5 * (1 - u)));
-    });
-    const k = 1.02;
-    const [ax, ay] = zettelOrt(t, s);
+      form(c, poly(x - 80, -40, 160, H + 80), '#080b28', sh(x - 80, 0, x - 20, 0, '#e9a081', 0.5 * (1 - u)));
+    }, { dick: [79, 79] });
+    const k = autoK(t, next);
+    const [ax, ay, rot, breit] = zettelOrt(t, s);
     const e = s2(lin(0.05, 0.95, u));
-    const to = [(BOX[0] + BOX[2] / 2) * k - 1355 * (k - 1), (BOX[1] - 60) * k - 650 * (k - 1)];
-    return K.schnipsel(ctx, mix(ax, to[0], e), mix(ay, to[1], e) - 40 * Math.sin(Math.PI * e), mix(TRAG.w, 520 * k, e));
+    const z = zettelImFach(t, next);
+    return K.schnipsel(ctx, mix(ax, z.x * k - 1355 * (k - 1), e), mix(ay, z.y * k - 650 * (k - 1), e) - 40 * Math.sin(Math.PI * e), mix(breit, z.w * k, e), { rot: mix(rot, z.rot, e), l: mix(0.8, 0.4, e) });
   },
 };
 const PRE = 1.75;
 
-/** Match in two moves: rectangle A of the old picture grows to M, there rectangle Bx of the new one takes over and settles. [x, y, w, h] */
-function durch(ctx, u, before, after, A, Bx, M, { mid = 0.5, soft: wide = 0.12, blitz = null, p = 2.2 } = {}) {
+/** Match in two moves: rectangle A of the old picture grows to M, there rectangle Bx of the new one takes over and settles. [x, y, w, h]. soft 0 = the two change places in one frame: for surfaces that look the same in both and fill the frame at mid. dreh = how A and Bx are turned */
+function durch(ctx, u, before, after, A, Bx, M, { mid = 0.5, soft: wide = 0.12, p = 2.2, dreh = [0, 0] } = {}) {
   const geo = (R, S, k) => { const w = Math.exp(mix(Math.log(R[2]), Math.log(S[2]), k)); const g = Math.abs(S[2] - R[2]) < 1 ? k : (w - R[2]) / (S[2] - R[2]); return [mix(R[0] + R[2] / 2, S[0] + S[2] / 2, g), mix(R[1] + R[3] / 2, S[1] + S[3] / 2, g), Math.sqrt(w * Math.exp(mix(Math.log(R[3]), Math.log(S[3]), k)))]; };
   const [cx, cy, size] = u < mid ? geo(A, M, (u / mid) ** p) : geo(M, Bx, 1 - (1 - (u - mid) / (1 - mid)) ** 3);
-  const over = s2(lin(mid - wide, mid + wide, u));
-  const put = (draw, R, a) => { if (a < 0.004) return; const z = size / Math.sqrt(R[2] * R[3]); ctx.save(); ctx.globalAlpha *= a; ctx.translate(cx - (R[0] + R[2] / 2) * z, cy - (R[1] + R[3] / 2) * z); ctx.scale(z, z); draw(ctx); ctx.restore(); };
-  if (over < 1) put(before, A, 1);
-  put(after, Bx, over);
-  if (blitz) { const a = 1 - Math.abs(u - mid) / (wide * 2.4); if (a > 0) { veil(ctx, blitz, 0.62 * s2(clamp(a))); } }
+  const over = wide ? s2(lin(mid - wide, mid + wide, u)) : Number(u >= mid);
+  const put = (draw, R, a, q) => { if (a < 0.004) return; const z = size / Math.sqrt(R[2] * R[3]); ctx.save(); ctx.globalAlpha *= a; ctx.translate(cx, cy); if (q) ctx.rotate(q); ctx.scale(z, z); ctx.translate(-(R[0] + R[2] / 2), -(R[1] + R[3] / 2)); draw(ctx); ctx.restore(); };
+  if (over < 1) put(before, A, 1, -dreh[0] * s2(lin(0, mid, u)));
+  put(after, Bx, over, -dreh[1] * (1 - s2(lin(mid, 1, u))));
 }
 
 // ── 6.07 · one edge of a bed for two. Light: the lamp on the night table ──
@@ -486,8 +525,8 @@ function bettkante(ctx, t, s) {
     K.nachttisch(c, ...NACHTLAMPE);
     const over = at(t, give, 0.9, (v) => 1 - (1 - clamp(v)) ** 3 * Math.cos(4.4 * v));
     const ux = mix(650, 986, over);
-    const uy = 66 - 26 * Math.sin(Math.PI * lin(give, give + 0.6, t));
-    const r = 480;
+    const uy = 98 - 26 * Math.sin(Math.PI * lin(give, give + 0.6, t));
+    const r = 450;
     const tip = 0.055 * Math.sin(Math.PI * lin(give, give + 0.8, t)) + osc(t, 0.006, 0.35);
     const grab = [ux + tip * 60, 620];
     // slips with PENALTY slide off it
@@ -495,17 +534,18 @@ function bettkante(ctx, t, s) {
       const u = lin(when, when + 1.25, t);
       if (u <= 0 || u >= 1) continue;
       const slide = clamp(u / 0.62);
-      const f = side * mix(0.12, 1.04, slide ** 1.7);
+      const f = side * mix(0.36, 1.04, slide ** 1.7);
       const fall = Math.max(0, u - 0.62) / 0.38;
       const px = ux + f * r + side * 120 * fall;
-      K.wortzettel(c, 'PENALTY', px, uy + B.dach(Math.min(Math.abs(f), 0.98) * r, r) - 34 + 640 * fall ** 1.8 - (u < 0.22 ? (1 - u / 0.22) ** 1.4 * 240 : 0), 210, { rot: side * Math.min(1.1, 0.1 + 0.85 * slide ** 1.6 + 0.8 * fall) + 0.1 * i, h: 70 });
+      K.wortzettel(c, 'PENALTY', px, uy + B.dach(Math.min(Math.abs(f), 0.98) * r, r) - 30 + 640 * fall ** 1.8 - (u < 0.16 ? (1 - u / 0.16) ** 1.4 * 240 : 0), 210, { rot: side * Math.min(1.1, 0.1 + 0.85 * slide ** 1.6 + 0.8 * fall) + 0.1 * i, h: 70 });
     }
     c.save(); c.translate(grab[0], grab[1]); c.rotate(tip); c.translate(-grab[0], -grab[1]);
     B.schirm(c, ux, uy, r, { t, stock: 1.2, text: [['HONEST', 'MISTAKE'], ['NOTHING', 'CRASHED'], ['TELL ON', 'YOURSELF']], l: 1 });
     c.restore();
     form(c, (q) => { q.moveTo(ux - r, uy + 300); q.lineTo(ux + r, uy + 300); q.lineTo(1560, 800); q.lineTo(560, 800); q.closePath(); }, rgba('#0d1038', 0.18)); // its shade
     const two = s2(lin(give + 0.35, give + 0.95, t));
-    const sitz = (x, y, who, side, more, arms) => {
+    const sitz = (x, y, who, side, more, arms, vorn) => {
+      if (vorn) scaled(c, x, y, PAAR.h / 1000, (q) => vorn(q));
       personF(c, x, y, PAAR.h, { ...who, t: t + x, back: 1, sit: 1, arms: 'none', ...more });
       scaled(c, x, y - 0 * side, PAAR.h / 1000, (q) => arms(q));
     };
@@ -513,9 +553,10 @@ function bettkante(ctx, t, s) {
     const [cx, cy] = PAAR.captain; const [nx, ny] = PAAR.neu; const u1 = PAAR.h / 1000;
     const local = (x, y, px) => [(px - x) / u1, (grab[1] - y) / u1];
     sitz(cx, cy, { ...WHO.captain, look: WHO.captain.look }, 1, { l: 1, r: 0.15, away: mix(1, 0.35, s2(lin(s.a + 0.2, s.a + 0.7, t))), turn: 0.9, nod: 0.1 }, (q) => {
-      K.arm(q, WHO.captain.look, [[-96, sy], [-150, sy + 180], [-120, sy + 330]], { l: 1, r: 0 });
+      K.arm(q, WHO.captain.look, [[-96, sy], [-150, sy + 180], [-120, sy + 330]], { l: 1, r: 0, streifen: 3 });
+    }, (q) => {
       const w = local(cx, cy, grab[0] - 8);
-      K.arm(q, WHO.captain.look, [[96, sy], [mix(96, w[0], 0.55) + 30, w[1] + 120], w], { l: 0.25, r: 0.2 });
+      K.arm(q, WHO.captain.look, [[88, sy + 10], [mix(96, w[0], 0.55) + 30, w[1] + 120], w], { l: 0.25, r: 0.2, streifen: 3 });
     });
     sitz(nx, ny, WHO.engineer, -1, { l: 0.85, r: 0.1, away: mix(1, 0.4, two), turn: -0.9, nod: mix(-0.6, 0.15, two) }, (q) => {
       K.arm(q, WHO.engineer.look, [[96, sy], [150, sy + 180], [110, sy + 330]], { l: 0.2, r: 0.1 });
@@ -527,7 +568,14 @@ function bettkante(ctx, t, s) {
     B.muetze(c, 1590, 752, 220, { rot: -0.08, lit: '#ffe0a8', a: 0.7 });
   });
 }
-const kastenWirdLampe = { k: 'fn', lead: 0.4, dur: 1.1, fn(ctx, u, before, after) { durch(ctx, u, before, after, [1120, 566, 470, 176], [230, 380, 200, 146], [560, 330, 900, 420], { blitz: '#ffd58a', mid: 0.45, soft: 0.09 }); } };
+/** In the glove box there is a room with a lamp. We go in through the flap */
+const fachWirdZimmer = { k: 'fn', lead: 0.4, dur: 1.1, fn(ctx, u, before, after, t, s) {
+  if (u <= 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const k = autoK(t, { ...s, a: s.r('6.06') - PRE });
+  const box = [BOX[0] * k - 1355 * (k - 1), BOX[1] * k - 650 * (k - 1), BOX[2] * k, BOX[3] * k];
+  return tor(ctx, u, before, after, box, [0, 60, W, W * BOX[3] / BOX[2]], { auf: [0.5, 0.94], spalt: 0.24, ease: (v) => q4(lin(0.06, 0.97, v)) });
+} };
 
 // ── 6.08, 6.09 · the city before and after sunrise. Light: first only its windows, then the sun ──
 const REIHE = [[-160, 390, 640], [236, 250, 716], [492, 300, 590], [798, 230, 672], [1034, 330, 548], [1370, 250, 636], [1626, 310, 572], [1942, 262, 676]];
@@ -609,35 +657,56 @@ function stadtlauf(ctx, t, s) {
   stadt(ctx, t, s, { morgen: s2(lin(s.a - 0.75, s.a + 0.75, t)), cam: stadtkamera(t, s), lauf: laufX(t, s), frau: 1, schieben: at(t, zu, 0.35, (v) => 1 - (1 - clamp(v)) ** 3) });
 }
 // the lever of 6.08
-const HEBEL = [960, 560];
+const HEBEL = [960, 520];
+const GRIFFX = 600;
 const LABSHAND = dress(['#33508f', '#ffe0a8', '#141c4e'], 'tan');
 const LAWHAND = dress(['#5a2f5c', '#ffd9a0', '#24123a'], 'deep');
-function hebelbild(ctx, t, s, { zug = 0, dahinter = 1 } = {}) {
+function hebelbild(ctx, t, s, { zug = 0, dahinter = 1, stange = 3000 } = {}) {
   if (dahinter) stadtlauf(ctx, t, folgt(s, '6.09', '6.10'));
-  const y = HEBEL[1] + 1720 * zug;
-  const sway = osc(t, 0.006, 0.5);
+  const [labs, law] = [s.w('labs could') - 0.1, s.w('law could') - 0.1];
+  const ruck = (when) => { const v = t - when - 0.3; return v < 0 ? 0 : 1 - Math.exp(-7 * v) * Math.cos(11 * v); }; // a hand takes hold: the rope gives a little, it does not go off yet
+  const y = HEBEL[1] + 1720 * zug + 16 * ruck(labs) + 16 * ruck(law);
+  const kipp = -0.028 * ruck(labs) + 0.028 * ruck(law);
   ctx.save();
-  ctx.translate(HEBEL[0], y); ctx.rotate(sway);
+  ctx.translate(HEBEL[0], y); ctx.rotate(osc(t, 0.006, 0.5));
   halo(ctx, 0, 60, 620, '#ffb968', 0.38);
-  ctx.drawImage(K.hebel(), -500, -1000);
-  const schild = (when) => { const v = lin(when, when + 0.5, t); return v <= 0 ? 0 : 1 + 0.09 * ring(t - when - 0.12, 2.4, 6); };
-  const [a, b] = [schild(s.a - 0.9), schild(s.a - 0.7)];
-  if (a) { ctx.save(); ctx.scale(Math.min(1, a), a); K.emaille(ctx, -330, -290, 460, 210, [['LABS', 120, 10], ['TOMORROW', 58, 74, '#a8603a']], { rot: -0.03 }); ctx.restore(); }
-  if (b) { ctx.save(); ctx.scale(Math.min(1, b), b); K.emaille(ctx, 330, -290, 460, 210, [['LAW', 150, 52]], { rot: 0.03 }); ctx.restore(); }
-  for (const [side, when, look] of [[-1, s.w('labs could') - 0.1, LABSHAND], [1, s.w('law could') - 0.1, LAWHAND]]) {
+  if (stange < 2000) form(ctx, (q) => { q.arc(0, -stange - 26, 34, 0, 7); q.moveTo(17, -stange - 26); q.arc(0, -stange - 26, 17, 0, 7, true); }, P.g3, sh(-40, -stange - 60, 10, -stange, P.g1, 0.8)); // the ring by which it hung
+  form(ctx, limb([[0, -stange], [0, -240]], [17, 17], 10), '#8f97bd', sh(-20, 0, -3, 0, '#f4f7ff', 0.85), sh(20, 0, 4, 0, '#2a3468', 0.8));
+  ctx.translate(0, -236); ctx.rotate(kipp); ctx.translate(0, 236);
+  for (const [side, when, zeilen] of [[-1, labs, [['LABS', 128, 8], ['TOMORROW', 60, 74, '#a8603a']]], [1, law, [['LAW', 158, 56]]]]) {
+    const v = t - when; const an = s2(lin(0, 0.25, v)); // the word is said, its plate gets the light and swings on its two chains
+    const schwung = 0.012 * Math.sin(t * 1.9 + side) + 0.09 * (v > 0 ? ring(v, 1.7, 3.2) : 0);
+    ctx.save(); ctx.translate(side * 316, -238); ctx.rotate(schwung * side);
+    for (const e of [-1, 1]) form(ctx, limb([[e * 150, 0], [e * 150, 62]], [5, 5], 6), P.g4, sh(e * 150 - 8, 0, e * 150 + 4, 0, P.g1, 0.8));
+    if (an > 0) halo(ctx, 0, 158, 330, '#ffd58a', 0.55 * an * (1 - 0.5 * lin(0.5, 1.4, v)));
+    K.emaille(ctx, 0, 158, 440, 210, zeilen);
+    ctx.restore();
+  }
+  ctx.drawImage(K.hebel(), -700, -400);
+  for (const [side, when, look] of [[-1, labs, LABSHAND], [1, law, LAWHAND]]) {
     const come = at(t, when, 0.6, (v) => 1 - (1 - clamp(v)) ** 3 * Math.cos(3.6 * v));
     if (come <= 0.001) continue;
-    ctx.save(); ctx.translate(side * 300 + side * 420 * (1 - come), -20 + 620 * (1 - come));
+    ctx.save(); ctx.translate(side * GRIFFX + side * 420 * (1 - come), 118 + 620 * (1 - come));
     const pic = art(`s6 hebelhand ${side}`, 900, 1000, (c) => hand(c, 450, 260, 330, { look, pose: POSE.grip, yaw: 180, roll: side * 6, side: side < 0 ? 'left' : 'right', elbow: [450 + side * 210, 960], l: side < 0 ? 0.4 : 1, r: side < 0 ? 1 : 0.4, top: 0.4 }));
     ctx.drawImage(pic, -450, -260); ctx.restore();
   }
   ctx.restore();
 }
-const griffWirdHebel = { k: 'fn', lead: 0.45, dur: 1.15, fn(ctx, u, before, after) { durch(ctx, u, before, after, [945, 596, 82, 60], [612, 440, 696, 420], [640, 430, 640, 420], { mid: 0.56, soft: 0.1, p: 1.8 }); } };
+/** The camera goes up through the ceiling of the hotel, past the floors above it, over the roofs. From the sky the shaft comes down */
+const durchDieDecke = { k: 'fn', lead: 0.45, dur: 1.15, fn(ctx, u, before, after, t, s) {
+  if (u <= 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const next = folgt(s, '6.08', '6.09');
+  return fahrt(ctx, u, before, (c) => hebelbild(c, t, next, { zug: -0.62 * (1 - at(u, 0.42, 0.58, (v) => 1 - (1 - clamp(v)) ** 3 * Math.cos(3.2 * v))) }), [0, -1], (c, y) => { // what lies between two storeys: beam, plaster, the edge the lamp still reaches
+    form(c, poly(-20, y - 64, W + 40, 80), '#1b1748', sh(0, y - 70, 0, y - 20, '#4a3f7a', 0.6));
+    form(c, poly(-20, y + 8, W + 40, 34), '#6d4a68', sh(300, 0, 1300, 0, '#ffd9a0', 0.8));
+    form(c, poly(-20, y + 40, W + 40, 12), rgba('#1b1038', 0.6));
+  }, { dick: [63, 41] });
+} };
 /** The lever goes down and as if it hung on the same rope the sun comes up */
 const hebelFaellt = { k: 'fn', lead: 0.6, dur: 1.0, fn(ctx, u, before, after, t, s) {
   after(ctx);
-  hebelbild(ctx, t, s, { dahinter: 0, zug: u < 0.18 ? 0.03 * Math.sin((u / 0.18) * Math.PI) * -1 : ((u - 0.18) / 0.82) ** 1.8 });
+  hebelbild(ctx, t, s, { dahinter: 0, stange: 1080, zug: u < 0.18 ? 0.03 * Math.sin((u / 0.18) * Math.PI) * -1 : ((u - 0.18) / 0.82) ** 1.8 });
 } };
 
 // ── 6.10 to 6.12 · a school bench across the city. Light: the same morning ──
@@ -762,9 +831,35 @@ function schulbank(ctx, t, s, { zettel = 1 } = {}) {
     }
   });
 }
-const zettelAufBank = { k: 'fn', lead: 0.35, dur: 1.0, fn(ctx, u, before, after, t, s) {
-  const x = (LUKE[0] - 150) - stadtkamera(t, s).x; // the note that has arrived becomes the sheet on the bench
-  durch(ctx, u, before, after, [x - 76, BODEN9 - 206, 152, 152], [1202, BANK + 24, 236, 74], [900, 380, 620, 420], { mid: 0.55, soft: 0.1, blitz: '#efe4cb' });
+/** The camera goes back: the whole morning, note, hatch and woman, is a sheet on a school bench. It turns into paper on the way */
+const morgenWirdBlatt = { k: 'fn', lead: 0.35, dur: 1.0, fn(ctx, u, before, after) {
+  if (u <= 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const e = q4(lin(0, 0.86, u));
+  const ziel = blattPunkte(TUERME[1][0], 0, 720); // where the sheet of the second lab lies
+  const [cx, cy, bw] = [(ziel[0][0] + ziel[2][0]) / 2, (ziel[0][1] + ziel[2][1]) / 2, ziel[2][0] - ziel[3][0]];
+  const w = Math.exp(mix(Math.log(W), Math.log(bw), e));
+  const g = (W - w) / (W - bw);
+  const z = w / bw;
+  const [mx, my] = [mix(W / 2, cx, g), mix(H / 2, cy, g)];
+  ctx.save(); ctx.translate(mx, my); ctx.scale(z, z); ctx.translate(-cx, -cy); after(ctx); ctx.restore();
+  const zu = 1 - s2(lin(0.9, 1, u)); // the last three frames: the arms of the lab lie on it again
+  if (zu <= 0) return undefined;
+  const legt = s2(lin(0.25, 1, e)); // upright at first, then it lies down on the bench
+  const voll = [[0, 0], [W, 0], [W, H], [0, H]].map(([x, y]) => [mx + (x - W / 2) * (w / W), my + (y - H / 2) * (w / W)]);
+  const liegt = ziel.map(([x, y]) => [mx + (x - cx) * z, my + (y - cy) * z]);
+  const pts = voll.map((p, i) => [mix(p[0], liegt[i][0], legt), mix(p[1], liegt[i][1], legt)]);
+  const papier = s2(lin(0.3, 0.92, e));
+  ctx.save(); ctx.globalAlpha *= zu;
+  form(ctx, pts.map(([x, y]) => [x + 5 * z * 0.4, y + 9 * z * 0.4]), rgba('#4a2a3a', 0.45 * lin(0, 0.3, e)));
+  form(ctx, pts, '#f6ecd2', (c) => {
+    if (papier >= 1) return;
+    const [y0, y1] = [Math.min(pts[0][1], pts[1][1]), Math.max(pts[2][1], pts[3][1])];
+    c.save(); c.globalAlpha *= 1 - papier; c.translate(mx - w / 2, y0); c.scale(w / W, (y1 - y0) / H); before(c); c.restore();
+  }, sh(pts[3][0], 0, pts[2][0], 0, '#fffdf4', 0.7 * papier), sh(0, pts[2][1] + 10, 0, pts[0][1], '#c9a08a', 0.35 * papier));
+  if (papier > 0.35) { ctx.save(); ctx.globalAlpha *= lin(0.35, 0.8, papier); for (let k = 0; k < 4; k += 1) { const v = (14 + k * 14 + 3) / 74; const [a, b] = [[mix(pts[0][0], pts[3][0], v), mix(pts[0][1], pts[3][1], v)], [mix(pts[1][0], pts[2][0], v), mix(pts[1][1], pts[2][1], v)]]; const at2 = (x) => [mix(a[0], b[0], x), mix(a[1], b[1], x)]; form(ctx, limb([at2(0.1), at2(0.86 - (k % 2) * 0.16)], [2.4 * z, 2.4 * z], 6), '#8d83a4'); } ctx.restore(); }
+  ctx.restore();
+  return undefined;
 } };
 
 // ── 6.13 · between two who want something. Light: warm from the lectern, cyan from under the cloth ──
@@ -817,12 +912,12 @@ function zwischen(ctx, t, s, { tuch = 1 } = {}) {
 /** The camera goes on with the note. A locker door passes */
 const zettelZuDir = { k: 'fn', lead: 0.5, dur: 1.1, fn(ctx, u, before, after, t, s) {
   const next = folgt(s, '6.13', '6.14');
-  fahrt(ctx, u, (c) => schulbank(c, t, s, { zettel: 0 }), after, [1, 0], (c, x) => form(c, poly(x - 46, -40, 92, H + 80), '#1b1748', sh(x - 50, 0, x + 10, 0, '#ffd9a0', 0.5)));
+  fahrt(ctx, u, (c) => schulbank(c, t, s, { zettel: 0 }), after, [1, 0], (c, x) => form(c, poly(x - 46, -40, 92, H + 80), '#1b1748', sh(x - 50, 0, x + 10, 0, '#ffd9a0', 0.5)), { dick: [45, 45] });
   const pos = weiter(t, s);
   const from = [kapX(0) + pos * 232, 560];
   const e = s2(u);
   const to = [952 + (-214) * 0.47, PLATZ13 + 4 - 690 * 0.47 + 40];
-  if (u < 0.92) K.laufzettel(ctx, mix(from[0], to[0], e), mix(from[1] + 62, to[1], e) - 90 * Math.sin(Math.PI * e), mix(132, 100, e), { beine: 0, amp: 0, rot: -0.12 * e, glow: 0.4, lines: ['CHECK', 'THIS DOOR'] });
+  if (u < 0.96) { ctx.save(); ctx.globalAlpha *= 1 - lin(0.8, 0.95, u); K.laufzettel(ctx, mix(from[0], to[0], e), mix(from[1] + 62, to[1], e) - 90 * Math.sin(Math.PI * e), mix(132, 100, e), { beine: 0, amp: 0, rot: -0.12 * e, glow: 0.4, lines: ['CHECK', 'THIS DOOR'] }); ctx.restore(); } // in your hand it is your ballot
 } };
 
 
@@ -863,65 +958,93 @@ function spaet(ctx, t, s, { mantel = 1, wolke = 1, weg = 0 } = {}) {
   });
   if (mantel) K.nasserMantel(ctx, mantelSatz.x, mantelSatz.y, mantelSatz.h, { t, sway: 0.02 * ring(t - s.a - 0.2, 0.9, 1.4) });
 }
-/** The cloth is pulled off, fills the picture and hangs on the hook as a wet coat */
-const tuchWirdMantel = { k: 'fn', lead: 0.55, dur: 1.35, fn(ctx, u, before, after, t, s) {
+/** The cloth is pulled off. It flies to the left, the camera with it, into the hall. On the way it turns over: its other side is her coat, and that catches on the hook */
+const tuchFliegt = { k: 'fn', lead: 0.55, dur: 1.35, fn(ctx, u, before, after, t, s) {
+  if (u <= 0) return before(ctx);
+  if (u >= 1) return after(ctx);
   const next = folgt(s, '6.14', '6.15');
-  if (u < 0.5) zwischen(ctx, t, s, { tuch: 0 }); else spaet(ctx, t, next, { mantel: 0 });
-  const e1 = s2(lin(0, 0.46, u)); const e2 = q4(lin(0.48, 1, u));
-  const cloth = [[-150, -960], [10, -1000], [160, -950], [226, -740], [262, -420], [330, -150], [170, -140], [0, -130], [-170, -140], [-338, -156], [-268, -420], [-230, -740]].map(([x, y]) => [1580 + x * 0.83, PLATZ13 + 40 + y * 0.83]);
-  const full = even([[-500, -300], [500, -520], [1500, -500], [2500, -260], [2700, 540], [2500, 1300], [1500, 1520], [900, 1440], [300, 1500], [-500, 1300], [-640, 700], [-600, 200]], 120);
-  const g = mantelSatz.h / 1000;
-  const coat = [[-160, 100], [-30, 0], [70, 30], [180, 110], [236, 420], [262, 800], [230, 990], [60, 1004], [-60, 992], [-210, 1000], [-250, 780], [-214, 400]].map(([x, y]) => [mantelSatz.x + x * g, mantelSatz.y + y * g]);
-  const pts = u < 0.48 ? morph(even(cloth, 120), full, e1) : morph(full, even(coat, 120), e2);
-  const wob = (1 - Math.abs(u - 0.48) * 1.6);
-  const path = pts.map(([x, y], i) => [x + 22 * wob * Math.sin(i * 0.42 + u * 9), y + 16 * wob * Math.cos(i * 0.36 - u * 8)]);
-  const c = s2(lin(0.3, 0.7, u));
-  const [a, l, d] = [mixHex(K.TUCH[0], '#2b3a7a', c), mixHex(K.TUCH[1], '#ffd08a', c), mixHex(K.TUCH[2], '#0e1440', c)];
-  const x0 = Math.min(...path.map((p) => p[0])); const x1 = Math.max(...path.map((p) => p[0]));
-  form(ctx, path, a, ...[[K.TUCH[1], x0, 0.4, 1 - c], ['#0e1440', x0, 0.4, c], [K.TUCH[2], x1, 0.6, 1 - c], ['#ffd08a', x1, 0.6, c]].filter((q) => q[3] > 0.01).map(([q, from, to, o]) => sh(from, 0, mix(x0, x1, to), 0, q, 0.7 * o))); // fixed colours cross-fade: a colour mixed anew in every frame costs a new grain ramp each time
-  const ww = x1 - x0; // folds, soft, they sway
-  form(ctx, path, null, (cc) => { const g = cc.createLinearGradient(x0, 0, x1, 160 * Math.sin(u * 5)); const N = 14; for (let i = 0; i <= N; i += 1) { const o = clamp(i / N + 0.022 * Math.sin(i * 2.3 + u * 8)); g.addColorStop(o, rgba(i % 2 ? d : l, i % 2 ? 0.6 : 0.42 * (1 - 0.5 * c))); } cc.fillStyle = g; cc.fillRect(x0 - 5, -900, ww + 10, 3000); });
-  if (u > 0.9) { ctx.save(); ctx.globalAlpha *= lin(0.9, 1, u); K.nasserMantel(ctx, mantelSatz.x, mantelSatz.y, mantelSatz.h, { t }); ctx.restore(); }
+  const fahr = lin(0.1, 0.96, u);
+  fahrt(ctx, fahr, (c) => zwischen(c, t, s, { tuch: 0 }), (c) => spaet(c, t, next, { mantel: 0 }), [-1, 0], (c, x) => { // the wall of the house, cut
+    form(c, poly(x - 70, -40, 110, H + 80), '#1a1034', sh(x - 74, 0, x - 10, 0, '#c98a5a', 0.55));
+    form(c, poly(x + 36, -40, 16, H + 80), rgba('#050722', 0.7));
+  }, { dick: [69, 39] });
+  const kz = 1 + 0.09 * s2(lin(s.a - 0.4, s.b, t));
+  const g0 = 0.83 * kz; const g1 = mantelSatz.h / 1000;
+  const schief = 0.03;
+  const c0 = [960 + (1580 - 960) * kz + 540 * g0 * Math.sin(schief), 560 + (PLATZ13 + 40 - 560) * kz - 540 * g0 * Math.cos(schief)]; // middle of the cloth, middle of the coat
+  const c1 = [mantelSatz.x, mantelSatz.y + 500 * g1];
+  const e = s2(lin(0.1, 0.9, u));
+  const flug = Math.sin(Math.PI * lin(0, 0.92, u));
+  const dreh = Math.cos(Math.PI * s2(lin(0.3, 0.72, u)));
+  const x = mix(c0[0], c1[0], e); const y = mix(c0[1], c1[1], e) - 190 * flug - 50 * Math.sin(Math.PI * lin(0, 0.3, u));
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.transform(1, 0, 0.42 * flug * (1 - 0.35 * e), 1, 0, 0); // the lower end stays behind
+  const pendelt = 0.02 * ring(t - next.a - 0.2, 0.9, 1.4) * s2(lin(0.7, 1, u)); // as it hangs afterwards
+  ctx.rotate(schief * (1 - lin(0, 0.4, u)) - 0.24 * flug);
+  ctx.scale(Math.max(0.2, Math.abs(dreh)) * mix(g0, g1, e), mix(g0, g1, e) * (1 - 0.1 * flug));
+  if (dreh > 0) { ctx.translate(0, 540); K.tuch(ctx, { t, glow: 0.65 * (1 - lin(0, 0.25, u)), wind: lin(0, 0.18, u) }); } else { ctx.translate(0, -500); ctx.rotate(pendelt); K.mantel(ctx, { t, schwung: -1.2 * flug + 20 * pendelt + 0.25 * Math.sin(t * 1.3) }); }
+  ctx.restore();
+  return undefined;
 } };
 
-// ── 6.15, 6.16 · the switch for everything. Light: the house THU, then nothing but a spark ──
-const SCH = { x: 1010, y: 470, h: 900 };
-const kippen = (t, s) => { const a = s.w('no more') - 0.12; return at(t, a, 0.5, (v) => (v < 0.75 ? (v / 0.75) ** 2.2 : 1) ); };
-const nacht15 = () => art('s6 nacht15', W + 200, H + 200, (c) => c.drawImage(plate(W + 200, H + 200, (x, y) => 0.08 + 0.42 * Math.exp(-((Math.hypot((x - 1100) * 0.6, y - 520) / 560) ** 1.5)), [[0, '#10164a'], [0.5, '#3a4698'], [1, '#a9a4dc']], { grain: 0.28, seed: 731 }), 0, 0));
-const stadt15 = () => art('s6 stadt15', 3000, 520, (c) => { const random = prng(732); for (let x = -40; x < 3000;) { const w = 70 + random() * 70; const h = 90 + random() * 150; const y = 420; form(c, random() > 0.4 ? [[x, y + 90], [x, y - h], [x + w / 2, y - h - 40], [x + w, y - h], [x + w, y + 90]] : poly(x, y - h, w, h + 90), '#1b2158', sh(x + w + 4, 0, x + w * 0.4, 0, '#7f8ac8', 0.4)); for (let i = 0; i < 6; i += 1) if (random() > 0.45) form(c, poly(x + 14 + (i % 2) * w * 0.4, y - h + 24 + Math.floor(i / 2) * 44, 15, 22), '#ffd58a'); x += w + 5; } }, 1);
-const MEER = { x: 1260, y: 560, w: 700, h: 560 };
-function schalterwelt(ctx, t, s) {
-  const um = kippen(t, s);
-  const zur = q4(lin(s.w('no more') + 0.02, s.w('thursdays') + 0.12, t)); // the camera goes back
-  const z = mix(1, 0.52, zur);
-  const push = 1 + 0.02 * lin(s.a - 0.5, s.w('no more'), t);
-  ctx.drawImage(nacht15(), -100, -100);
-  const thu = 1 - s2(lin(s.w('thursdays') + 0.12, s.w('thursdays') + 0.3, t));
+// ── 6.15, 6.16 · the lamp of the hall hangs over the whole world. Light: the lamp, until somebody pulls the chain ──
+const LICHT15 = { x: 960, y: 150, w: 560 }; // rim of the lamp in the world of the wide picture (camera at rest: world = picture)
+const KETTE = [800, 340]; // where your hands are
+const BODEN15 = 640;
+const klick = (s) => s.w('off') + 0.06;
+const zieht = (t, s) => { const v = t - klick(s) + 0.34; return v < 0 ? 0 : v < 0.34 ? 30 * (v / 0.34) ** 2 : 30 * Math.exp(-5 * (v - 0.34)) * Math.cos(12 * (v - 0.34)); }; // down, click, up again
+const zurueck = (t, s) => q4(lin(klick(s) + 0.2, s.w('thursdays') + 0.2, t)); // the camera goes back
+const nacht15 = () => art('s6 nacht15', W + 200, H + 200, (c) => c.drawImage(plate(W + 200, H + 200, (x, y) => 0.08 + 0.42 * Math.exp(-((Math.hypot((x - 1060) * 0.6, y - 420) / 600) ** 1.5)), [[0, '#0c1142'], [0.5, '#2d3884'], [1, '#8f8cc8']], { grain: 0.28, seed: 731 }), 0, 0));
+const abend15 = () => art('s6 abend15', W + 200, H + 200, (c) => c.drawImage(plate(W + 200, H + 200, (x, y) => 0.1 + 0.9 * Math.exp(-((Math.hypot((x - 1240) * 0.72, y - 260) / 560) ** 1.35)), [[0, '#141a52'], [0.35, '#3f3a7c'], [0.62, '#96667e'], [0.85, '#eab078'], [1, '#ffe6b0']], { grain: 0.28, seed: 733 }), 0, 0));
+const MEER = { x: 1260, w: 700 };
+function lampenwelt(ctx, t, s) {
+  const an = 1 - s2(lin(klick(s), klick(s) + 0.11, t));
+  const zur = zurueck(t, s);
+  const tief = s2(lin(s.we('thursdays') + 0.1, s.w('news from') + 0.55, t)); // and down to the spoons
+  const thu = 1 - s2(lin(s.we('thursdays') - 0.12, s.we('thursdays') + 0.06, t));
   const riss = lin(s.w('whales') - 0.05, s.w('whales') + 1.0, t);
-  const dunkel = 0.55 * (1 - thu) * zur;
-  if (zur > 0) welt16(ctx, t, s, { zur, thu, riss });
-  scaled(ctx, mix(0, 960 - SCH.x * 0.52 - 6, zur), mix(0, 292 - SCH.y * 0.52, zur), z * push, (c) => {
-    if (zur < 1) { c.save(); c.globalAlpha *= 1 - zur; c.drawImage(stadt15(), -500, 660); c.restore(); }
-    K.schalter(c, SCH.x, SCH.y, SCH.h, { um });
-    // you hang on it
-    const [gx, gy] = K.griffOrt(SCH.h, um);
-    const kick = ring(t - s.w('no more') - 0.36, 1.5, 2.2);
-    const swing = 0.09 * Math.sin(t * 2.9) * (1 - um) + 0.2 * kick;
-    const h = 430; const pull = 16 * Math.sin(t * 5.8) * (1 - um) * s2(lin(s.w('switch the') - 0.1, s.w('switch the') + 0.3, t));
-    c.save(); c.translate(SCH.x + gx, SCH.y + gy + 34); c.rotate(swing); c.translate(0, h * 1.02 + pull);
-    personF(c, 0, 0, h, { ...WHO.you, t, back: 1, arms: 'none', ph: t * 0.9, amp: 0.28 * (1 - um), l: 1, r: 0.35 });
-    scaled(c, 0, 0, h / 1000, (q) => { for (const e of [-1, 1]) K.arm(q, WHO.you.look, [[e * 94, -752], [e * 150, -880], [e * 62, -1030 - pull / 0.43]], { l: e < 0 ? 1 : 0.2, r: 0.4 }); });
-    c.restore();
-  });
-  if (dunkel > 0) form(ctx, ALL, rgba('#050722', dunkel * 0.16));
-  if (zur > 0.2) loeffel16(ctx, t, s);
+  const z = Math.exp(mix(Math.log(1.75 + 0.05 * lin(s.a - 0.5, klick(s), t)), 0, zur));
+  const [cx, cy] = [mix(900, 960, zur), mix(mix(326, 446, zur), 540, tief)];
+  ctx.drawImage(nacht15(), -100, -100);
+  if (an > 0) { ctx.save(); ctx.globalAlpha *= an; ctx.drawImage(abend15(), -100, -100); ctx.restore(); }
+  ctx.save();
+  ctx.translate(960, 540); ctx.scale(z, z); ctx.translate(-cx, -cy);
+  const off = 440 * (1 - zur); // sea and house stand nearer to us, they come in from the sides
+  const { x: lx, y: ly, w: lw } = LICHT15;
+  if (an > 0) form(ctx, [[lx - lw * 0.47, ly], [lx + lw * 0.47, ly], [lx + 900, 1200], [lx - 900, 1200]], rgba('#ffe2a0', 0.13 * an), sh(lx, ly, lx, 760, '#fff0c4', 0.5 * an));
+  K.dorf(ctx, -340, BODEN15 + 4, { an });
+  // the sea, cut open, right
+  const [mx, my] = [MEER.x + off, 290];
+  form(ctx, (q) => { q.moveTo(mx - 40, H + 300); q.lineTo(mx - 40, my + 14); for (let i = 0; i <= 24; i += 1) q.lineTo(mx + (i / 24) * (MEER.w + 700), my + 9 * Math.sin(i * 1.1 + t * 1.8)); q.lineTo(mx + MEER.w + 700, H + 300); q.closePath(); }, '#1f3f86', sh(0, my - 10, 0, my + 260, '#5fa6d8', 0.6), sh(0, H, 0, my + 240, '#0a1040', 0.9));
+  // the ground, one piece as far as the shore
+  form(ctx, (q) => blob(q, [[-900, BODEN15, 1], [mx - 420, BODEN15, 1], [mx - 300, 636], [mx - 220, 600], [mx - 150, 520], [mx - 90, 360], [mx - 30, my - 14], [mx + 46, my + 4], [mx + 60, 470], [mx + 120, 760], [mx + 260, H + 300, 1], [-900, H + 300, 1]]), '#1f2766', sh(0, BODEN15 - 6, 0, BODEN15 + 120, '#7f8cd0', 0.5), an > 0.02 && sh(0, BODEN15 - 6, 0, BODEN15 + 260, '#ffcf96', 0.7 * an), sh(mx - 60, my - 30, mx + 10, my + 150, '#a9b2ea', 0.6), sh(mx + 230, 0, mx + 40, 0, '#0d1240', 0.8), sh(0, H + 60, 0, 760, '#0d1240', 0.75));
+  if (zur > 0) {
+    K.wal(ctx, mx + 270, my + 112, 390, { t }); K.wal(ctx, mx + 470, my + 300, 430, { t, flip: true });
+    K.punktlinie(ctx, [mx + 350, my + 66], [mx + 520, my + 206], { riss, t, n: 9, r: 10 });
+    K.punktlinie(ctx, [mx + 210, my + 196], [mx + 330, my + 330], { riss: clamp(riss * 1.2 - 0.15), t: t + 1, n: 9, r: 10 });
+  }
+  hausTHU(ctx, 130 - off, BODEN15, thu);
+  // the lamp, its chain, and you on it
+  if (an > 0) halo(ctx, lx, ly + 20, 620, '#ffcf8a', 0.7 * an);
+  const zug = zieht(t, s) + 4 * Math.sin(t * 5.8) * s2(lin(s.w('switch the') - 0.1, s.w('switch the') + 0.3, t)) * lin(klick(s) - 0.3, klick(s) - 0.45, t);
+  const schwung = 0.05 * Math.sin(t * 2.3) + 0.11 * ring(t - klick(s) - 0.05, 0.9, 0.9);
+  const [kx, ky] = [KETTE[0], ly + 6]; const lang = KETTE[1] - ky + zug;
+  const hd = [kx + Math.sin(schwung) * lang, ky + Math.cos(schwung) * lang];
+  K.kugelkette(ctx, kx, ky, ...hd, { r: 4.2, an: 0.25 + 0.75 * an });
+  K.weltlampe(ctx, lx, ly, lw, { an });
+  const h = 226;
+  ctx.save(); ctx.translate(...hd); ctx.rotate(-schwung * 1.5);
+  form(ctx, limb([[0, -14], [0, 6], [0, 30]], [5, 9, 11], 20), '#a8632a', sh(-12, 0, 3, 0, '#ffd694', 0.4 + 0.5 * an)); // the wooden bob in your hands
+  ctx.translate(0, h * 1.02 + 6);
+  personF(ctx, 0, 0, h, { ...WHO.you, t, back: 1, arms: 'none', ph: t * 0.9, amp: 0.34 * lin(klick(s) + 0.9, klick(s) - 0.4, t) + 0.1, l: 0.3 + 0.2 * an, r: 0.3 + 0.7 * an });
+  scaled(ctx, 0, 0, h / 1000, (q) => { for (const e of [-1, 1]) K.arm(q, WHO.you.look, [[e * 94, -752], [e * 150, -880], [e * 40, -1000 + (e > 0 ? -34 : 6)]], { l: 0.3, r: 0.3 + 0.6 * an, daumen: 0 }); });
+  ctx.restore();
+  ctx.restore();
+  if (tief > 0) loeffel16(ctx, t, s);
 }
-function welt16(ctx, t, s, { zur, thu, riss }) {
-  ctx.save(); ctx.globalAlpha *= s2(lin(0.1, 0.7, zur));
-  const off = 160 * (1 - zur);
-  // the house THU, left
-  const [x, y] = [130 - off, 640];
-  form(ctx, poly(-60, y, W + 120, 500), '#1f2766', sh(0, y - 4, 0, y + 110, '#7f8cd0', 0.5), sh(0, H + 40, 0, 800, '#0d1240', 0.7));
+/** The house whose name is Thursday. Its light is the last one that goes out */
+function hausTHU(ctx, x, y, thu) {
   halo(ctx, x + 190, y - 150, 430, '#ffb968', 0.75 * thu);
   form(ctx, [[x - 34, y - 280], [x + 190, y - 440], [x + 414, y - 280]], '#241c50', sh(x, y - 300, x + 190, y - 440, '#3a4486', 0.5 * (1 - thu)), sh(x, y - 300, x + 190, y - 440, '#e09a70', 0.5 * thu));
   form(ctx, poly(x, y - 284, 380, 288), step('#1a2158', '#4a3468', thu), sh(x + 384, 0, x + 200, 0, '#3a4486', 0.5 * (1 - thu)), sh(x + 384, 0, x + 200, 0, '#e09a70', 0.5 * thu));
@@ -929,40 +1052,26 @@ function welt16(ctx, t, s, { zur, thu, riss }) {
   form(ctx, poly(x + 152, y - 132, 78, 136), step('#080b2a', '#ffd58a', thu), sh(0, y, 0, y - 80, '#a8603a', 0.4 * thu));
   form(ctx, rrPts(x + 60, y - 262, 260, 108, 12, 40), step('#39417c', '#f3e6c8', thu));
   type(ctx, 'THU', x + 190, y - 174, { size: 108, align: 'center', color: step('#141a4c', '#1b1f4a', thu) });
-  // the sea, cut open, right
-  const { w, h } = MEER; const mx = MEER.x + off; const my = 290;
-  form(ctx, (q) => { q.moveTo(mx, H + 40); q.lineTo(mx, my + 14); for (let i = 0; i <= 20; i += 1) q.lineTo(mx + (i / 20) * w, my + 9 * Math.sin(i * 1.1 + t * 1.8)); q.lineTo(mx + w, H + 40); q.closePath(); }, '#1f3f86', sh(0, my - 10, 0, my + 260, '#5fa6d8', 0.6), sh(0, H, 0, my + 240, '#0a1040', 0.9));
-  form(ctx, (q) => blob(q, [[mx - 420, 640, 1], [mx - 300, 636], [mx - 220, 600], [mx - 150, 520], [mx - 90, 360], [mx - 30, my - 14], [mx + 46, my + 4], [mx + 60, 470], [mx + 120, 760], [mx + 260, H + 60, 1], [mx - 420, H + 60, 1]]), '#1f2766', sh(mx - 60, my - 30, mx + 10, my + 150, '#a9b2ea', 0.7), sh(mx + 230, 0, mx + 40, 0, '#0d1240', 0.8), sh(0, H + 40, 0, 800, '#0d1240', 0.7)); // the shore
-  K.wal(ctx, mx + 270, my + 112, 390, { t }); K.wal(ctx, mx + 470, my + 300, 430, { t, flip: true });
-  K.punktlinie(ctx, [mx + 350, my + 66], [mx + 520, my + 206], { riss, t, n: 9, r: 10 });
-  K.punktlinie(ctx, [mx + 210, my + 196], [mx + 330, my + 330], { riss: clamp(riss * 1.2 - 0.15), t: t + 1, n: 9, r: 10 });
-  ctx.restore();
+  if (thu > 0) form(ctx, [[x + 40, y + 4], [x + 340, y + 4], [x + 460, y + 190], [x - 60, y + 190]], rgba('#ffcf8a', 0.16 * thu), sh(0, y, 0, y + 180, '#ffd9a0', 0.3 * thu));
 }
 const LOEFFEL16 = [[560, 752, 176], [960, 776, 206], [1360, 752, 176], [250, 786, 140], [1670, 786, 140]];
+/** Empty, and they beat on the ground for it: on "hunger" and on "stays" */
 function loeffel16(ctx, t, s) {
-  const hunger = s.w('hunger') - 0.1;
   LOEFFEL16.forEach(([x, y, size], i) => {
-    const up = at(t, s.w('news from') + 0.75 + i * 0.07, 0.8, (v) => 1 - (1 - clamp(v)) ** 3 * Math.cos(3.6 * v));
+    const up = at(t, s.we('thursdays') + 0.2 + i * 0.07, 0.8, (v) => 1 - (1 - clamp(v)) ** 3 * Math.cos(3.6 * v));
     if (up <= 0) return;
-    const spark = s2(lin(hunger + i * 0.05, hunger + 0.4 + i * 0.05, t));
-    const yy = y + (1 - up) * 560;
-    form(ctx, (q) => q.ellipse(x, 1010, size * 0.6, 18, 0, 0, 7), rgba('#050722', 0.6 * clamp(up)));
-    halo(ctx, x, yy, size * 1.2, '#ffcf8a', 0.32 * spark);
-    loeffel(ctx, x, yy, size, { funke: 0.12 + 0.88 * spark, long: 3.6 });
+    const klopf = [s.w('hunger'), s.w('hunger') + 0.2, s.w('stays'), s.w('stays') + 0.2].reduce((sum, w, k) => { const v = lin(w - 0.09, w + 0.07, t - (i % 2) * 0.03); return sum + (k === 3 ? 0.6 : 1) * Math.sin(Math.PI * v); }, 0);
+    const yy = y + (1 - up) * 560 - 30 * klopf;
+    form(ctx, (q) => q.ellipse(x, 1010, size * (0.6 - 0.1 * klopf), 18, 0, 0, 7), rgba('#050722', 0.6 * clamp(up)));
+    const hell = s2(lin(s.w('hunger') - 0.2, s.w('hunger') + 0.1, t)); // until then they stand there in the dark
+    loeffel(ctx, x, yy, size, { funke: 0.06 + 0.1 * hell, long: 3.6, l: 0.45 + 0.55 * hell });
   });
 }
-const wolkenbank = () => art('s6 wolkenbank', 1320, 600, (c) => K.wolke(c, 660, 360, 1200, { text: 0 }));
-/** Up through the cloud: the cloud fills the picture, behind it stands the switch */
-const wolkeReisst = { k: 'fn', lead: 0.45, dur: 1.2, fn(ctx, u, before, after, t, s) {
-  const next = folgt(s, '6.15', '6.17');
-  const e = q4(u);
-  if (e < 0.74) { ctx.save(); ctx.translate(0, 620 * e); before(ctx); ctx.restore(); }
-  if (e > 0.5) { ctx.save(); ctx.globalAlpha *= s2(lin(0.5, 0.74, e)); ctx.translate(0, -160 * (1 - e)); schalterwelt(ctx, t, next); ctx.restore(); }
-  for (const [i, bx, by, w, dir] of [[0, 520, 560, 1500, -1], [1, 1480, 480, 1500, 1], [2, 900, 860, 1900, -1], [3, 1000, 170, 1700, 1]]) {
-    const inn = s2(lin(0, 0.5, u)); const out = s2(lin(0.5, 1, u));
-    const [cx, cy] = [bx + dir * 1900 * out, by - 1100 * (1 - inn) * (i === 2 ? 0.9 : 1) + 200 * out];
-    if (Math.abs(cx - 960) < 960 + w * 0.52 && cy > -w * 0.2) ctx.drawImage(wolkenbank(), cx - w * 0.55, cy - w * 0.3, w * 1.1, w * 0.5);
-  }
+/** Up through the cloud that lay on her. Above it hangs the lamp, and it is not the lamp of one hall */
+const durchDieWolke = { k: 'fn', lead: 0.45, dur: 1.2, fn(ctx, u, before, after) {
+  if (u <= 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  return fahrt(ctx, u, before, after, [0, -1], (c, y) => K.wolkenbank(c, y + mix(-592, 592, u)), { ease: (v) => mix(s2(v), q4(v), 0.25) }); // slower than the other moves: it goes from the night into the light
 } };
 
 // ── 6.17 · the pharmacy. Light: from the left behind the spoon, through the brown glass ──
@@ -982,7 +1091,7 @@ function apotheke17(ctx, t, s, { label = 1 } = {}) {
 }
 const loeffelZuLoeffel = { k: 'fn', lead: 0.7, dur: 1.05, fn(ctx, u, before, after) {
   const [x, y, z] = LOEFFEL16[1]; const [a, b, zz] = LOEFFEL17;
-  durch(ctx, u, before, after, [x - z / 3, y - z / 2, z * 0.68, z], [a - zz / 3, b - zz / 2, zz * 0.68, zz], [700, 90, 612, 900], { mid: 0.55, soft: 0.1 });
+  durch(ctx, u, before, after, [x - z / 3, y - z / 2, z * 0.68, z], [a - zz / 3, b - zz / 2, zz * 0.68, zz], [700, 90, 612, 900], { mid: 0.55, soft: 0.05 });
 } };
 /** The camera goes up to the label, and the label speaks */
 const insEtikett = { k: 'fn', lead: 0.4, dur: 0.85, fn(ctx, u, before, clip, t, s) {
@@ -1075,10 +1184,9 @@ function untenDrin(c, t, s) {
   // the broken glass: goes ahead of the light
   const frag = (f, i) => { const px = Math.max(f.x, lx + 130 + 250 * f.w); const y = f.y + 0.02 * (px - f.x); const spin = f.rot + (px - f.x) * 0.012; form(c, [[px + f.s * Math.cos(spin), y + f.s * 0.5 * Math.sin(spin)], [px + f.s * 0.9 * Math.cos(spin + 2.2), y + f.s * 0.45 * Math.sin(spin + 2.2)], [px + f.s * 0.7 * Math.cos(spin + 4), y + f.s * 0.35 * Math.sin(spin + 4)]], '#bfe9f4', sh(px - f.s, y - f.s, px + f.s * 0.4, y + f.s * 0.3, '#ffffff', 0.9), sh(px + f.s, y + f.s, px, y, '#2f6f9a', 0.6)); void i; };
   form(c, [[TEPPICH[3][0] + 12, TEPPICH[3][1] + 16], [TEPPICH[2][0] + 20, TEPPICH[2][1] + 22], [TEPPICH[1][0], TEPPICH[1][1]], [TEPPICH[0][0], TEPPICH[0][1]]], rgba('#050722', 0.6));
-  if (lift > 0) form(c, [[TEPPICH[0][0] + 90, TEPPICH[0][1]], [TEPPICH[0][0] - 10, TEPPICH[0][1] - 130 * lift], [TEPPICH[3][0] - 10, TEPPICH[3][1] - 170 * lift], [TEPPICH[3][0] + 150, TEPPICH[3][1]]], '#050722');
   if (go < 1) { // what is left of the glass, and its pieces
     const px = Math.max(430, lx + 190); const a = 0.1 + (px - 430) * 0.004;
-    if (go < 0.86) { c.save(); c.translate(px, 800); c.rotate(-0.28 + a * 0.5); c.scale(1.25, 1.25); form(c, [[-62, 0], [-78, -120], [-44, -92], [-26, -168], [4, -104], [34, -150], [52, -96], [80, -128], [62, 0]], rgba('#9fdcee', 0.55), sh(-80, 0, -10, 0, '#ffffff', 0.9), sh(80, 0, 20, 0, '#2f6f9a', 0.7)); form(c, (q) => q.ellipse(0, 0, 62, 17, 0, 0, 7), '#d9f6ff', sh(0, 18, 0, -10, '#2f6f9a', 0.5)); c.restore(); }
+    if (go < 0.86) { c.save(); c.translate(px, 838); c.rotate(-0.2 + a * 0.5); c.scale(1.3, 1.3); K.weinglas(c); c.restore(); }
     SCHERBEN.forEach(frag);
   }
   teppich(c, lift);
@@ -1090,14 +1198,22 @@ function untenDrin(c, t, s) {
   perle6(c, lx, ly);
 }
 const perle6 = (c, x, y) => { form(c, circlePts(x, y, 92, 90), P.c1, orb(x - 24, y - 26, 110, '#ffffff', 0.95), sh(x + 100, y + 100, x + 10, y + 10, '#1f7fae', 0.8)); };
-/** The carpet has the pattern of fields. lift 0..1 = its left edge is up */
+/** The carpet has the pattern of fields. lift 0..1 = its front left corner is turned over, one sees what is under it */
+const ECKE20 = (lift) => { // the fold from the far edge to the near edge, and where the corner has gone
+  const [A, , C, D] = TEPPICH;
+  const [f, g] = [0.92 * lift, 0.3 * lift];
+  const P1 = [mix(D[0], A[0], f), mix(D[1], A[1], f)]; const P2 = [mix(D[0], C[0], g), mix(D[1], C[1], g)];
+  const [dx, dy] = [P2[0] - P1[0], P2[1] - P1[1]]; const k = ((D[0] - P1[0]) * dx + (D[1] - P1[1]) * dy) / (dx * dx + dy * dy || 1);
+  const F = [P1[0] + k * dx, P1[1] + k * dy];
+  return { P1, P2, D, T: [2 * F[0] - D[0] + 20 * lift, 2 * F[1] - D[1] - 150 * lift] };
+};
 function teppich(c, lift = 0) {
-  const q = [[TEPPICH[0][0] + 90 * lift, TEPPICH[0][1]], TEPPICH[1], TEPPICH[2], [TEPPICH[3][0] + 150 * lift, TEPPICH[3][1]]];
-  c.drawImage(teppichBild(), -100, -100);
-  if (lift > 0.004) { // the bent corner covers the first piece
-    form(c, [TEPPICH[0], q[0], q[3], TEPPICH[3]], '#050722');
-    form(c, (z) => { const [A, D] = [TEPPICH[0], TEPPICH[3]]; z.moveTo(...q[0]); z.quadraticCurveTo(A[0] + 96, A[1] - 150 * lift, A[0] - 30, A[1] - 128 * lift); z.lineTo(D[0] - 40, D[1] - 178 * lift); z.quadraticCurveTo(D[0] + 156, D[1] - 200 * lift, ...q[3]); z.closePath(); }, '#c9a06a', sh(0, TEPPICH[0][1] - 180, 0, TEPPICH[3][1], '#fff0c0', 0.5), sh(q[3][0], 0, TEPPICH[3][0], 0, '#4a3f7a', 0.7));
-  }
+  if (lift < 0.004) { c.drawImage(teppichBild(), -100, -100); return; }
+  const { P1, P2, D, T } = ECKE20(lift);
+  form(c, [P1, P2, [D[0] - 6, D[1] + 4]], '#050722', sh(D[0] - 40, 0, P2[0], 0, '#2f7f9f', 0.75)); // the light looks under it
+  c.save(); c.beginPath(); c.rect(-200, -200, W + 500, H + 500); c.moveTo(...P1); c.lineTo(D[0] - 60, D[1] - 40); c.lineTo(D[0] - 60, D[1] + 60); c.lineTo(D[0] + 60, D[1] + 60); c.lineTo(...P2); c.closePath(); c.clip('evenodd'); c.drawImage(teppichBild(), -100, -100); c.restore();
+  form(c, (z) => { z.moveTo(...P1); z.quadraticCurveTo(mix(P1[0], T[0], 0.4) - 26 * lift, mix(P1[1], T[1], 0.4) - 46 * lift, ...T); z.quadraticCurveTo(mix(P2[0], T[0], 0.4) + 30 * lift, mix(P2[1], T[1], 0.45) - 10 * lift, ...P2); z.closePath(); }, '#c9a06a', sh(T[0], T[1], mix(P1[0], P2[0], 0.5), mix(P1[1], P2[1], 0.5), '#fff0c0', 0.75), sh(mix(P1[0], P2[0], 0.5) - 20, mix(P1[1], P2[1], 0.5), mix(T[0], P2[0], 0.5), mix(T[1], P2[1], 0.5), '#5a3f6a', 0.6)); // its back
+  for (const [a, b] of [[P1, T], [T, P2]]) form(c, limb([a, [(a[0] + b[0]) / 2 + (b === T ? -14 : 14) * lift, (a[1] + b[1]) / 2 - 18 * lift], b], [3, 4.5, 3], 20), '#e9c890');
 }
 const LAND = { nah: [[-400, 988], [2100, 173], [3300, 1500], [-900, 1900]], fern0: [[-400, 988], [2100, 173], [2100, 173], [-400, 988]], fern: [[-400, 988], [2100, 173], [2260, 116], [-900, 116]] };
 const teppichBild = () => art('s6 teppich', W + 200, H + 200, (c) => { c.translate(100, 100); K.felder(c, K.ebene(TEPPICH), { fine: 1, dim: 0.12 }); const p = TEPPICH; for (const [a, b] of [[p[0], p[1]], [p[1], p[2]], [p[2], p[3]], [p[3], p[0]]]) form(c, limb([a, b], [7, 7], 8), '#e9c890'); for (let i = 0; i <= 26; i += 1) for (const [a, b, d] of [[p[1], p[2], 1], [p[0], p[3], -1]]) { const [x, y] = [mix(a[0], b[0], i / 26), mix(a[1], b[1], i / 26)]; form(c, limb([[x, y], [x + d * 26, y + 6]], [2.4, 1.6], 6), '#e9c890'); } });
@@ -1110,41 +1226,60 @@ function schweigen(ctx, t, s) {
   if (y < H + 60) { ctx.save(); ctx.translate(0, -y); ctx.drawImage(K.front(), -100, -100); K.maul(ctx, { zu, t, ruck }); ctx.restore(); }
   if (y > 60) { ctx.save(); ctx.translate(0, TIEF - y); untenDrin(ctx, t, s); ctx.restore(); }
 }
-/** The fish has swum through the mesh, the mesh is a window of the lab */
-const mascheWirdFenster = { k: 'fn', lead: 0.3, dur: 1.05, fn(ctx, u, before, after) { durch(ctx, u, before, after, [LOCHORT[0] - 80, LOCHORT[1] - 74, 160, 150], [628, 830, 112, 110], [560, 120, 800, 780], { mid: 0.5, soft: 0.1, blitz: '#124a72' }); } };
+/** The fish has swum through the mesh. We go through after it, and the mesh is a mouth that stands open */
+const mascheWirdMund = { k: 'fn', lead: 0.3, dur: 1.05, fn(ctx, u, before, after) {
+  if (u <= 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const { x, y, w, h } = K.MAUL;
+  return tor(ctx, u, before, after, [LOCHORT[0] - 76, LOCHORT[1] - 66, 152, 132], [x - w / 2, y - h * 0.62, w, h * 1.24], { spalt: 0.26, auf: [0.5, 0.96], ease: (v) => q4(lin(0.04, 0.96, v)), form: (c, [x0, y0, x1, y1], open) => { // the shape of a mouth, wide enough in the end for the whole frame
+    const [mx, my, a, b] = [(x0 + x1) / 2, (y0 + y1) / 2, ((x1 - x0) / 2) * (1 + 1.1 * open), ((y1 - y0) / 2) * (1 + 0.5 * open)];
+    c.moveTo(mx - a, my); c.quadraticCurveTo(mx, my - 2 * b, mx + a, my); c.quadraticCurveTo(mx, my + 2 * b, mx - a, my); c.closePath();
+  } });
+} };
 
 // ── 6.21 · the land. Light: the sun at the horizon, and what comes out of the ground ──
 const himmel21 = () => art('s6 himmel21', W + 200, 700, (c) => { c.drawImage(plate(W + 200, 700, (x, y) => 0.1 + 0.9 * Math.exp(-((Math.hypot((x - 640) * 0.45, y - 230) / 300) ** 1.3)), [[0, '#4a4a92'], [0.35, '#a9789a'], [0.65, '#f59a72'], [1, '#ffcf8f']], { grain: 0.22, seed: 791 }), 0, 0); });
 const landNah = () => art('s6 land nah', W + 200, H + 200, (c) => { c.translate(100, 100); K.felder(c, K.ebene(LAND.nah), {}); });
 const landFern = () => art('s6 land fern', W + 200, H + 200, (c) => { c.translate(100, 100); K.felder(c, K.ebene(LAND.fern), { cols: 11, rows: 7, seed: 757, gleich: [[-420, 2150], 0.35] }); form(c, poly(-100, 100, W + 200, 420), null, sh(0, 110, 0, 300, '#ffe0b4', 0.6)); });
-/** Cracks in the ground: middle [x, y] in the picture, half length, slope, who kneels there, when it is mended */
-const RISSE = [[640, 838, 210, -0.12, 'you', 0.2, 250, 0], [1190, 640, 190, -0.3, 'rival', 0.55, 200, 1], [1500, 860, 260, 0.1, 'girl', 1.0, 250, 0], [980, 985, 220, -0.2, 'captain', 1.4, 290, 1], [1640, 560, 130, -0.2, 'engineer', 0.8, 160, 0], [1370, 470, 100, -0.35, 'father', 1.3, 128, 1], [1790, 700, 120, -0.1, 'daughter', 1.7, 190, 1], [1650, 372, 70, -0.35, 'woman1926', 0.5, 92, 0]];
-const rissLinie = memo('s6 risse', () => RISSE.map(([x, y, l, m], n) => { const r = prng(800 + n); return Array.from({ length: 12 }, (_, i) => { const u = i / 11 * 2 - 1 + (i && i < 11 ? (r() - 0.5) * 0.13 : 0); return [x + u * l, y + u * l * m, (r() < 0.8 ? (i % 2 ? 1 : -1) : (i % 2 ? -0.4 : 0.4)) * (0.1 + r()) * l * 0.12]; }); }));
-function riss(c, n, mended, t) {
-  const line = rissLinie[n]; const l = RISSE[n][2];
-  const done = (i) => s2(lin(i / 11 - 0.12, i / 11 + 0.12, mended * 1.24 - 0.12));
-  const pts = line.map(([x, y, o], i) => [x, y + o * (1 - done(i))]);
-  const wide = (i) => mix(i === 0 || i === 11 ? 1 : l * (0.035 + 0.05 * Math.sin(Math.PI * i / 11)) * (i % 3 ? 1 : 0.6), l * 0.014 + 2, done(i));
-  const open = 1 - s2(mended);
-  halo(c, RISSE[n][0], RISSE[n][1], l * 1.7, '#ffd58a', 0.85 - 0.3 * mended, { flat: 0.42 });
-  const gap = (extra) => [...pts.map(([x, y], i) => [x - (i % 2) * l * 0.02, y - wide(i) - extra]), ...pts.map(([x, y], i) => [x + (i % 2) * l * 0.025, y + wide(i) + extra * 0.4]).reverse()];
-  if (open > 0.02) form(c, gap(l * 0.035 * open), rgba('#2a1c4a', 0.9));
-  if (open > 0.02) for (const i of [3, 6, 8]) { const [x, y] = pts[i]; const d = i % 2 ? 1 : -1; const k = 1 - done(i); if (k > 0.05) form(c, [[x - l * 0.03, y], [x + l * 0.09 * k, y + d * l * 0.11 * k], [x + l * 0.17 * k, y + d * l * 0.2 * k], [x + l * 0.04, y]], '#ffd58a'); }
-  form(c, gap(0), '#ffe2a0', orb(RISSE[n][0], RISSE[n][1], l, '#fffbe6', 0.95));
-  c.strokeStyle = '#fff6d8'; c.lineWidth = Math.max(2, l * 0.016); c.beginPath();
-  pts.forEach(([x, y], i) => { const a = done(i); if (a > 0.5 && i % 2) { c.moveTo(x - l * 0.016, y - l * 0.042 * a); c.lineTo(x + l * 0.016, y + l * 0.042 * a); } }); c.stroke();
-  void t;
+/** Cracks in the ground: middle [x, y] in the picture, half length, slope, who kneels there, when it is mended, height of the person, 1 = kneels at the right end */
+const RISSE = [[640, 846, 150, -0.12, 'you', 0.2, 250, 0], [1190, 640, 118, -0.3, 'rival', 0.55, 200, 1], [1490, 868, 158, 0.08, 'boy', 1.0, 196, 0], [990, 985, 150, -0.2, 'captain', 1.4, 290, 1], [1640, 560, 84, -0.2, 'engineer', 0.8, 160, 0], [1370, 470, 66, -0.35, 'father', 1.3, 128, 1], [1790, 700, 84, -0.1, 'daughter', 1.7, 190, 1], [1650, 372, 48, -0.35, 'woman1926', 0.5, 92, 0]];
+const rissZacken = memo('s6 risse', () => RISSE.map((_, n) => { const r = prng(800 + n); return Array.from({ length: 12 }, (_2, i) => (i === 0 || i === 11 ? [i / 11, 0, 0] : [(i + 0.62 * (r() - 0.5)) / 11, (r() < 0.76 ? (i % 2 ? 1 : -1) : (i % 2 ? -0.5 : 0.5)) * (0.25 + 0.9 * r()), 0.55 + 0.75 * r()])); })); // [where along the crack, how far beside it, how wide]
+/** Where the seam runs: never quite straight, somebody has sewn it by hand */
+const nahtOrt = (n, u) => { const [x, y, l, m] = RISSE[n]; const v = 2 * u - 1; return [x + v * l, y + v * l * m + l * 0.075 * Math.sin(u * 6.4 + n * 1.7)]; };
+/** A small dark crack with light in it. auf 0..1 = it opens, mended 0..1 = stitch by stitch it is closed again, from the side where somebody kneels */
+function riss(c, n, auf, mended) {
+  if (auf <= 0) return;
+  const [x, y, l, , , , , rechts] = RISSE[n];
+  const done = (u) => s2(lin(0, 0.16, mended * 1.18 - (rechts ? 1 - u : u)));
+  const pts = rissZacken[n].map(([u, o, w]) => { const [px, py] = nahtOrt(n, u); const d = 1 - done(u); return [px, py + o * l * 0.13 * d, l * 0.095 * w * Math.sin(Math.PI * clamp(u, 0.02, 0.98)) ** 0.6 * auf * d]; });
+  const gap = (k, more = 0) => [...pts.map(([px, py, w]) => [px, py - w * k - more * Math.min(1, w)]), ...pts.map(([px, py, w]) => [px, py + w * k + more * Math.min(1, w)]).reverse()];
+  halo(c, x, y, l * 1.9, '#ffc870', (0.8 - 0.5 * mended) * auf, { flat: 0.4 });
+  if (mended < 1) {
+    for (const [i, side, k] of [[3, -1, 0.3], [6, 1, 0.36], [8, -1, 0.24]]) { const [px, py, w] = pts[i]; if (w < 1) continue; const r = k * l * (w / (l * 0.095)); form(c, [[px - w * 0.9, py], [px + r * 0.42, py + side * r * 0.36], [px + r, py + side * r * 0.62], [px + r * 0.36, py + side * r * 0.2], [px + w * 0.9, py]], '#33204a'); } // it wants to run on, three short branches
+    form(c, gap(1.2, 3), '#33204a', sh(0, y - l * 0.3, 0, y + l * 0.1, '#1a1034', 0.7)); // the broken edge
+    form(c, gap(0.66), '#ffb24e', orb(x, y, l * 0.9, '#fff3c4', 0.95));
+  }
+  const N = Math.round(9 + l / 14);
+  const linie = Array.from({ length: 30 }, (_, i) => i / 29).filter((u) => done(u) > 0.5).map((u) => nahtOrt(n, u));
+  if (linie.length > 2) form(c, limb(linie, [1.4 + l * 0.006, 1.4 + l * 0.006], linie.length), rgba('#33204a', 0.75));
+  for (let i = 0; i < N; i += 1) { // the stitches
+    const u = (i + 0.5) / N; const a = s2(lin(0.45, 1, done(u))); if (a <= 0) continue;
+    const [px, py] = nahtOrt(n, u); const q = l * 0.062 + 2;
+    form(c, limb([[px - q * 0.55 * a, py + q * a], [px + q * 0.55 * a, py - q * a]], [1.2 + l * 0.011, 1.2 + l * 0.011], 5), '#fff0c0');
+  }
 }
 const KANTE = [[300, 760], [1620, 330]];
 const LANG = [[-420, 760 + 720 * 430 / 1320], [2200, 760 - 1900 * 430 / 1320]];
 const WEITER = (s) => s.w('you can go on') - 0.05;
+const landZoom = (t, s) => mix(1.13, 1, s2(lin(s.a - 0.8, WEITER(s) - 0.3, t)) ** 0.9);
+const LEGT = 0.66; // s after s.a: the carpet lies, from here on one sees the cracks and who has come
 function land(ctx, t, s) {
   const grow = q4(lin(WEITER(s), WEITER(s) + 1.0, t));
   const aus = s.r('S.01');
   const night = s2(lin(aus - 0.95, aus - 0.12, t));
   const drift = 0;
   if (night < 1) {
-    const zoom = mix(1.13, 1, s2(lin(s.a - 0.8, WEITER(s) - 0.3, t)) ** 0.9);
+    const zoom = landZoom(t, s);
     ctx.save(); ctx.translate(960 * (1 - zoom), 545 * (1 - zoom)); ctx.scale(zoom, zoom);
     ctx.drawImage(himmel21(), -100, -100);
     halo(ctx, 560, 118, 420, '#fff0c4', 0.5);
@@ -1167,10 +1302,14 @@ function land(ctx, t, s) {
     ctx.drawImage(landNah(), -100, -100);
     form(ctx, ALL, rgba('#2a2470', mix(0.42, 0.12, grow)), sh(300, 0, 1500, 900, '#ffcf9a', 0.0)); // before sunrise the ground is still blue, so one sees what comes out of it
     ctx.restore();
-    RISSE.forEach(([x, y, l, m, who, when, h, flip], i) => {
-      const mended = lin(s.a + 0.35 + when, s.a + 1.75 + when, t);
-      riss(ctx, i, mended, t);
-      K.kniet(ctx, x + (flip ? 0.42 : -0.42) * l, y + (flip ? 0.42 : -0.42) * l * m - h * 0.06, h, WHO[who].look, { t: t + i, flip: !!flip, arbeit: 1 - 0.8 * lin(0.9, 1, mended), hair: WHO[who].look.hair });
+    RISSE.forEach(([, , , , who, when, h, flip], i) => {
+      const da = s.a + LEGT + 0.05 * ((i * 3) % 8);
+      const mended = lin(s.a + 1.05 + when * 0.75, s.a + 2.3 + when * 0.75, t);
+      riss(ctx, i, s2(lin(da - 0.06, da + 0.26, t)), mended);
+      const auf = at(t, da + 0.05, 0.42, (v) => 1 - (1 - clamp(v)) ** 3 * Math.cos(4 * v)); // they come up out of the ground like in a pop-up book, bent over it already
+      if (auf <= 0.01) return;
+      const [nx, ny] = nahtOrt(i, flip ? 1 : 0);
+      K.kniet(ctx, nx + (flip ? 0.12 : -0.12) * h, ny - h * 0.05, h * auf, WHO[who].look, { t: t + i, flip: !!flip, arbeit: 1 - 0.8 * lin(0.9, 1, mended), hair: WHO[who].look.hair });
     });
     ctx.restore();
   }
@@ -1181,38 +1320,56 @@ function land(ctx, t, s) {
     const long = Math.hypot(1320, 430); const far = s2(lin(0.1, 0.95, night));
     const [x0, x1] = [mix(0, -700, far), mix(long * seam, 2200, far)];
     ctx.save(); ctx.translate(...KANTE[0]); ctx.rotate(Math.atan2(-430, 1320));
-    if (night < 1) form(ctx, poly(x0, -22, x1 - x0, 44), null, (c) => { const g = c.createLinearGradient(0, -22, 0, 34); g.addColorStop(0, rgba('#ffd58a', 0)); g.addColorStop(0.42, rgba('#ffd58a', 0.5 * (1 - night))); g.addColorStop(1, rgba('#ffd58a', 0)); c.fillStyle = g; c.fillRect(x0, -22, x1 - x0, 60); });
+    if (night < 1) { // its glow: light on the ground, so it makes the water lighter, not grey
+      ctx.save(); ctx.globalCompositeOperation = 'screen';
+      const g = ctx.createLinearGradient(0, -26, 0, 38); for (const [q, a] of [[0, 0], [0.42, 0.42], [1, 0]]) g.addColorStop(q, rgba('#ff9a3c', a * (1 - night)));
+      ctx.fillStyle = g; ctx.fillRect(x0, -26, x1 - x0, 64); ctx.restore();
+    }
     if (night > 0) form(ctx, poly(x0, 0, x1 - x0, 200), null, sh(0, 0, 0, 26, '#ffd58a', 0.75 * night));
     form(ctx, poly(x0, 0, x1 - x0, 12), mixHex('#fff0c4', '#ffd58a', s2(night)));
     ctx.restore();
   }
   void drift;
 }
-/** The carpet lifts, comes up to us and is the land */
+/** The carpet is thrown up: for a moment there is nothing but its fields. Then it comes down, flat as far as the horizon, and it is the land */
 const teppichWirdLand = { k: 'fn', lead: 0.55, dur: 1.4, fn(ctx, u, before, after, t, s) {
-  const e = q4(lin(0.02, 0.86, u)); const kz = kellerzug(t, s);
-  const quad = TEPPICH.map(([px, py]) => [900 + (px - 900) * kz, 760 + (py - 760) * kz]).map((p, i) => { const n = [[-400, 988], [2100, 173], [3300, 1500], [-900, 1900]][i]; const l = i === 0 || i === 3 ? 0.85 : 1.1; const v = clamp(e ** l); return [mix(p[0], n[0], v), mix(p[1], n[1], v) - 260 * Math.sin(Math.PI * v) * (i === 0 || i === 1 ? 1 : 0.4)]; });
-  if (u < 0.6) before(ctx);
-  const back = s2(lin(0.26, 0.58, u));
-  if (back > 0) { ctx.save(); ctx.globalAlpha *= back; after(ctx); ctx.restore(); }
-  if (u < 0.92) { ctx.save(); ctx.globalAlpha *= 1 - s2(lin(0.72, 0.92, u)); if (e < 0.7) form(ctx, quad.map(([x, y]) => [x + 40, y + 260 * Math.sin(Math.PI * e)]), rgba('#050722', 0.4 * (1 - e))); K.felder(ctx, K.ebene(quad), { fine: 1, dim: 0.12 * (1 - e), schnell: 1 }); ctx.restore(); }
+  if (u <= 0) return before(ctx);
+  if (u >= 0.86) return after(ctx); // it lies: the same fields on the same ground
+  const next = folgt(s, '6.21', 'S.01');
+  const kz = kellerzug(t, s); const z = landZoom(t, next);
+  const start = TEPPICH.map(([x, y]) => [900 + (x - 900) * kz, 760 + (y - 760) * kz]);
+  const hoch = [[-260, -440], [2260, -540], [2540, 1420], [-460, 1600]]; // just enough to cover the picture: so one can follow it
+  const ziel = LAND.nah.map(([x, y]) => [960 + (x - 960) * z, 545 + (y - 545) * z]);
+  const wurf = (i) => s2(lin(i < 2 ? 0.02 : 0.06, i < 2 ? 0.43 : 0.46, u)) ** (i === 1 ? 0.9 : 1); // the far edge goes up first
+  const fall = 1 - (1 - lin(0.46, 0.85, u)) ** 2.6;
+  const quad = u < 0.46 ? start.map((p, i) => [mix(p[0], hoch[i][0], wurf(i)), mix(p[1], hoch[i][1], wurf(i)) - 150 * Math.sin(Math.PI * wurf(i)) * (i < 2 ? 1 : 0)]) : hoch.map((p, i) => [mix(p[0], ziel[i][0], fall), mix(p[1], ziel[i][1], fall)]);
+  if (u < 0.46) before(ctx); else after(ctx);
+  ctx.save();
+  ctx.globalAlpha *= s2(lin(0, 0.05, u)); // still in its place: only the light of the cellar goes off it
+  if (u < 0.4) form(ctx, quad.map(([x, y], i) => [x + 30, y + (i < 2 ? 90 : 26)]), rgba('#050722', 0.5));
+  K.felder(ctx, K.ebene(quad), { fine: 1, schnell: 1 });
+  const rand = 7 * (1 - 0.6 * fall);
+  for (const [a, b] of [[0, 1], [1, 2], [2, 3], [3, 0]]) form(ctx, limb([quad[a], quad[b]], [rand, rand], 8), '#e9c890');
+  form(ctx, quad, null, sh(0, quad[0][1] - 60, 0, mix(quad[0][1], quad[3][1], 0.45), '#fff3cf', 0.42 * Math.sin(Math.PI * lin(0, 0.8, u))), (c) => { c.fillStyle = rgba('#2a2470', 0.42 * s2(lin(0.1, 0.84, u))); c.fillRect(-40, -40, W + 80, H + 80); });
+  ctx.restore();
+  return undefined;
 } };
 
 export default () => [
-  { id: '6.01', draw: halle, out: sanft(markeFaellt, { von: 0.06 }) },
+  { id: '6.01', draw: halle, out: markeFaellt },
   { id: '6.02', draw: einfahrt6, out: sanft(pfuetzeWirdStadt) },
-  { id: '6.04', draw: newyork, out: sanft(zurAkte) },
-  { id: '6.05', draw: ameisenweg, out: sanft(zettelInsAuto) },
-  { id: '6.06', pre: PRE, draw: imAuto, out: sanft(kastenWirdLampe) },
-  { id: '6.07', draw: bettkante, out: sanft(griffWirdHebel), fast: (s) => [[s.w('no penalty') - 0.2, s.b]] },
+  { id: '6.04', draw: newyork, out: zurAkte },
+  { id: '6.05', draw: ameisenweg, out: zettelInsAuto },
+  { id: '6.06', pre: PRE, draw: imAuto, out: fachWirdZimmer },
+  { id: '6.07', draw: bettkante, out: durchDieDecke, fast: (s) => [[s.w('no penalty') - 0.2, s.b]] },
   { id: '6.08', draw: hebelbild, out: hebelFaellt, fast: (s) => [[s.b - 0.6, s.b + 0.5]] },
-  { id: '6.09', draw: stadtlauf, out: sanft(zettelAufBank), fast: (s) => [[s.a - 0.4, s.w('door to check') + 0.2]] },
+  { id: '6.09', draw: stadtlauf, out: morgenWirdBlatt, fast: (s) => [[s.a - 0.4, s.w('door to check') + 0.2]] },
   { id: '6.10', draw: schulbank, out: sanft(zettelZuDir), fast: (s) => [[s.w('the airlines') - 0.4, s.b + 0.6]] },
-  { id: '6.13', draw: zwischen, out: sanft(tuchWirdMantel) },
-  { id: '6.14', draw: spaet, out: sanft(wolkeReisst) },
-  { id: '6.15', draw: schalterwelt, out: sanft(loeffelZuLoeffel) },
+  { id: '6.13', draw: zwischen, out: tuchFliegt },
+  { id: '6.14', draw: spaet, out: durchDieWolke },
+  { id: '6.15', draw: lampenwelt, out: sanft(loeffelZuLoeffel) },
   { id: '6.17', draw: apotheke17, out: insEtikett, fast: (s) => [[s.a - 0.7, s.a + 0.4], [s.b - 0.4, s.b + 0.5]] },
-  { id: '6.19', draw: netzbild, fromClip: etikettWirdNetz, out: sanft(mascheWirdFenster) },
-  { id: '6.20', draw: schweigen, out: sanft(teppichWirdLand) },
+  { id: '6.19', draw: netzbild, fromClip: etikettWirdNetz, out: mascheWirdMund },
+  { id: '6.20', draw: schweigen, out: teppichWirdLand },
   { id: '6.21', draw: land },
 ];
