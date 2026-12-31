@@ -50,6 +50,8 @@ def room_tone(x, a, b):
 
 os.makedirs(OUT, exist_ok=True)
 for name, clip in json.load(open(f'{HERE}/clips_cfg.json', encoding='utf8')).items():
+    if clip.get('under'):      # runs under the voice, without its own sound
+        continue
     start, end = clip['in'], clip['out']
     x = sound(f"{CLIPS}/{clip['file']}", start, end)
     for a, b in clip.get('mute', []):
