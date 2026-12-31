@@ -143,7 +143,7 @@ function whoRings(ctx, t, s) {
 /** 5.50, 5.51: the sign comes off, and there it was all the time */
 function whatItLetsIn(ctx, t, s) {
   const [can, who, inn] = [said(s, '5.50', 'what'), said(s, '5.51', 'who'), said(s, '5.51', 'in')];
-  underTheSign(ctx, t, { grip: run(t, s.a + 0.1, s.a + 0.65), peel: run(t, s.a + 0.7, can + 0.5), off: lin(can + 0.45, s.r('5.51') + 0.22, t), open: 0.17 * run(t, who + 0.05, inn + 0.15), light: 0.45 + 0.55 * run(t, who, inn + 0.2) });
+  underTheSign(ctx, t, { grip: run(t, s.a + 0.1, s.a + 0.65), peel: run(t, s.a + 0.7, can + 0.5), off: lin(can + 0.45, s.r('5.51') + 0.22, t), open: 0.34 * run(t, who + 0.05, inn + 0.3), light: 0.45 + 0.55 * run(t, who, inn + 0.2) });
 }
 /** 5.52, 5.53: the bell, your question, and the voice */
 function atYourDoor(ctx, t, s) {
@@ -163,7 +163,7 @@ function forEverybody(ctx, t, s) {
   const rang = (i, j) => who - 0.35 + 1.75 * outwards(i, j) ** 0.8;
   const letIn = (i, j) => everybody - 0.35 + 1.05 * outwards(i, j);
   everybodysDoor(ctx, t, {
-    far: run(t, s.a + 0.35, who + 0.9), gold: run(t, answer, everybody + 1.0),
+    far: run(t, s.a + 0.35, who + 0.9), gold: run(t, answer, everybody + 1.0), you: run(t, s.a + 0.38, s.a + 0.7),
     bell: (i, j) => (i || j ? lin(rang(i, j) - 0.04, rang(i, j) + 0.12, t) : 0), rung: (i, j) => ((i || j) && t > rang(i, j) && t - rang(i, j) < 1.5 ? t - rang(i, j) : -1),
     open: (i, j) => (i || j ? run(t, letIn(i, j), letIn(i, j) + 0.75) : 0.875),
   });
@@ -189,7 +189,7 @@ export default () => [
   { id: '5.36', draw: answerIn, out: way(0.5, 1.25, (ctx, u, before, after, t, s) => throughField(ctx, u, before, after, { from: TAG_FIELD, to: signAt(...himAt(t, s)) })) },
   { id: '5.38', draw: atNoon, out: way(0.35, 1.15, (ctx, u, before, after, t, s) => into(ctx, u, before, after, { from: bucketAt(...himAt(t, s)), to: LAP, shape: BUCKET, open: [0.2, 0.97] })) },
   { id: '5.40', draw: onTheKerb, out: way(0.35, 1.0, (ctx, u, before, after) => into(ctx, u, before, after, { from: DOOR_THERE, to: [912, 510, 206], shape: SHAPES.box(1, 1.73), open: [0.25, 0.97] })) },
-  { id: '5.41', draw: openForWhom, out: way(0.35, 0.1, (ctx, u, before, after) => after(ctx)) },
+  { id: '5.41', draw: openForWhom, out: way(0.35, 0.4, (ctx, u, before, after) => (u > 0 ? after : before)(ctx)) },
   { id: '5.44', draw: shutDoor, out: way(0.4, 0.85, (ctx, u, before, after, t, s) => { if (u < 1) before(ctx); if (u > 0) faded(ctx, lin(0.45, 1, u), after); }) },
   { id: '5.45', draw: secondPair, out: way(0, 1.2, (ctx, u, before, after) => throughField(ctx, lin(0.12, 1, u), before, after, { from: [760, 918, 620], to: [960, 930, 620] })) },
   { id: '5.47', draw: yourFather, out: way(0.35, 1.05, shelfOpens) },

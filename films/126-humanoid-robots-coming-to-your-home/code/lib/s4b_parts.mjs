@@ -1,7 +1,7 @@
 // Part 4b, 4.48 to 4.82: Aya in Tokyo, the eyes that light up, the one who said hello, and Henry with the little girl in his family.
 import { art, bk, blob, canvas, clamp, dress, flatLook, form, H, halo, limb, lin, memo, mix, mixHex, orb, P, personF, personS, plate, prng, rgba, s2, scaled, sh, soft, stage, trace, type, W, widthOf, words } from '../../../../bausatz/index.mjs';
 import { hand, POSE } from './hands.mjs';
-import { henryRoom } from './henry.mjs';
+import { betweenViews, henryRoom } from './henry.mjs';
 import { frontDoor } from './home_door.mjs';
 import { page } from './home_stage.mjs';
 import { WHO } from './look.mjs';
@@ -1682,11 +1682,13 @@ export function upTheMast(ctx, t, { up = 0, bend = 0, face = 0, near = 0, hem = 
   if (hem > 0) underTheTowel(ctx, t, { x: -900, up: H + 60 - hem, she: 0 });
 }
 /** 4.78 and 4.79: on the carpet again. The pole stands on the left, she sits in the middle, his bed is on the right */
+const BEHIND_LETTERS = { x: 0.3, h: 0.95, d: 2.3, yh: 520, f: 1500 };
 export const PLAYMATE = { X: -1.92, Z: 0.1, tall: 1.42 };
 const PLAY_CAM = { ...HENRY_VIEWS.carpet, x: -0.62 };
-/** way = { X, Z, turn, roll } of the ball · reach 0..1 = the gripper comes down to it, nudge 0..1 = it gives it a push · glow 0..1 = the thread from the screen to him, him 0..1 = the light at his end */
-export function playedBack(ctx, t, { way, reach = 0, nudge = 0, glow = 0, him = 0, joy = 0, near = 0 } = {}) {
-  const cam = { ...PLAY_CAM, d: 2.6 - 0.12 * near };
+const playCam = (near, away) => betweenViews({ ...PLAY_CAM, d: 2.6 - 0.12 * near }, BEHIND_LETTERS, away);
+/** way = { X, Z, turn, roll } of the ball · reach 0..1 = the gripper comes down to it, nudge 0..1 = it gives it a push · glow 0..1 = the thread from the screen to him, him 0..1 = the light at his end · away 0..1 = the camera on its way to the letters */
+export function playedBack(ctx, t, { way, reach = 0, nudge = 0, glow = 0, him = 0, joy = 0, near = 0, away = 0 } = {}) {
+  const cam = playCam(near, away);
   const S = stage(cam);
   const [px, py] = S.pt(PLAYMATE.X, 0, PLAYMATE.Z);
   const h = PLAYMATE.tall * S.k(PLAYMATE.Z);
@@ -1709,27 +1711,28 @@ export function playedBack(ctx, t, { way, reach = 0, nudge = 0, glow = 0, him = 
     },
   });
 }
-/** Where the light at his end is in the picture of playedBack() */
-export const HIS_LIGHT = (() => { const { at } = henryRoom({ view: { ...PLAY_CAM, d: 2.48 }, hour: 1 }); return [at.head.x - 34, at.head.y + 96]; })();
+/** Where the light at his end is while the camera goes over to him */
+export const hisLight = (near, away) => { const { at } = henryRoom({ view: playCam(near, away), hour: 1 }); return [at.head.x - 34, at.head.y + 96]; };
 
 // ── 4.80 · letter by letter ──────────────────────────────────────────────────────────────────────────────────────────
 const BOARD = { x: 210, y: 116, w: 1090, h: 700, columns: 7 };
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const cell = (letter) => { const i = ALPHABET.indexOf(letter); const [col, row] = [i % BOARD.columns, Math.floor(i / BOARD.columns)]; return [BOARD.x + 118 + col * 142, BOARD.y + 142 + row * 130]; };
-const roomFarBehind = (key, cam) => soft(`s4b ${key}`, W, H, (c) => henryDay(c, 0, { cam, nod: 0.1 }), 13);
+/** Where the ball lies in the end */
+export const STAYS = { X: -0.86, Z: -0.62, turn: 0, roll: 0 };
 const LETTER = { size: 104, align: 'center' };
 /** Where the last letter lets go: x, y = its foot, size */
 export const LAST_LETTER = { letter: 'T', at: cell('T'), size: 104 };
 /**
  * A board of glass with letters, and the light that jumps from one to the next. word = what it spells, step = how many letters it has reached (2.4 = on the way from the second to the third)
- * from = where the light comes from in px, voice = seconds since the small speaker began, null = silent, warm 0..1 = its rings, board 0..1 = it is there, up = px it has gone up, last = false: the last letter has gone
+ * from = where the light comes from in px, voice = seconds since the small speaker began, null = silent, warm 0..1 = its rings, board 0..1 = it is there, up = px it has gone up (less than 0: it still comes from below), the speaker goes down meanwhile, last = false: the last letter has gone, room 0..1 = the room behind it is out of focus
  */
-export function letterBoard(ctx, t, { word = 'THEREST', step = 0, from = [1500, 330], voice = null, warm = 0, board = 1, up = 0, last = true } = {}) {
-  ctx.drawImage(roomFarBehind('room behind the board', { x: 0.3, h: 0.95, d: 2.3, yh: 520, f: 1500 }), 0, 0, W, H);
-  tint(ctx, 'multiply', 0.9, [1500, 200, 100, 1000], [[0, '#c88a9a'], [1, '#5a3a86']]);
+export function letterBoard(ctx, t, { word = 'THEREST', step = 0, from = [1500, 330], voice = null, warm = 0, board = 1, up = 0, last = true, room = 1 } = {}) {
+  faded(ctx, room, (c) => c.drawImage(soft('s4b room behind the board', W, H, (q) => playedBack(q, 0, { way: STAYS, away: 1, joy: 1 }), 13), 0, 0, W, H));
+  tint(ctx, 'multiply', 0.9 * room, [1500, 200, 100, 1000], [[0, '#c88a9a'], [1, '#5a3a86']]);
   // the speaker and its rings
   ctx.save();
-  ctx.translate(0, 0.6 * up);
+  ctx.translate(0, 0.6 * Math.abs(up));
   const [vx, vy] = [1610, 742];
   if (voice !== null) for (let i = 0; i < 9; i++) {
     const age = voice - i * 0.34;
@@ -1777,7 +1780,8 @@ export function letterBoard(ctx, t, { word = 'THEREST', step = 0, from = [1500, 
     word.split('').slice(0, done).forEach((letter, i) => type(c, letter.toLowerCase(), BOARD.x + 150 + i * 62 + (i > 2 ? 44 : 0), BOARD.y + 652, { size: 92, font: 'italic', align: 'center', color: '#ffd06a' }));
     // the light itself, with a short tail
     const spots = word.split('').map((letter) => { const [x, y] = cell(letter); return [x, y - 36]; });
-    const place = (n) => { const m = clamp(n, 0, word.length); const i = Math.min(word.length - 1, Math.floor(m)); const u = s2(lin(0.3, 1, m - i)); const [a, b] = [i === 0 ? from : spots[i - 1], spots[i]]; return m >= word.length ? spots.at(-1) : [mix(a[0], b[0], u), mix(a[1], b[1], u) - 70 * Math.sin(Math.PI * u) * Math.min(1, Math.hypot(b[0] - a[0], b[1] - a[1]) / 200)]; };
+    const place = (n) => { const m = clamp(n, 0, word.length); const i = Math.min(word.length - 1, Math.floor(m)); const u = s2(lin(0.3, 1, m - i)); const [a, b] = [i === 0 ? [from[0], from[1] + up] : spots[i - 1], spots[i]]; return m >= word.length ? spots.at(-1) : [mix(a[0], b[0], u), mix(a[1], b[1], u) - 70 * Math.sin(Math.PI * u) * Math.min(1, Math.hypot(b[0] - a[0], b[1] - a[1]) / 200)]; };
+    c.globalAlpha *= room;
     for (let i = 7; i > 0; i--) { const [x, y] = place(step - i * 0.035); form(c, (q) => q.arc(x, y, 14 - i * 1.4, 0, 7), rgba('#ffc65a', 0.5 - 0.05 * i)); }
     const [x, y] = place(step);
     halo(c, x, y, 130, '#ffbf52', 0.9, { grain: 0.3 });
@@ -1799,7 +1803,7 @@ export function nameOnTheMast(ctx, t, { letters = 7, fallen = 1, bow = 1, hands 
   placed(ctx, [960, 560], 1 + 0.03 * near, [960, 560], (c) => {
     c.save();
     c.globalAlpha *= room;
-    c.drawImage(roomFarBehind('room behind the mast', { x: -0.2, h: 0.9, d: 1.6, yh: 560, f: 1500 }), 0, 0, W, H);
+    c.drawImage(soft('s4b room behind the mast', W, H, (q) => henryDay(q, 0, { cam: BEHIND_LETTERS, nod: 0.1 }), 13), 0, 0, W, H);
     halo(c, 1250, 330, 900, '#ffe2a0', 0.45, { grain: 0.35 });
     c.restore();
     c.translate(0, rise);

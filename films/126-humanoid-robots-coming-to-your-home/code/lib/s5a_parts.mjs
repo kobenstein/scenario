@@ -10,7 +10,7 @@ import { ball, girl, toys } from './s4b_parts.mjs';
 import { page } from './home_stage.mjs';
 import { rain } from './s3_parts.mjs';
 import { WHO } from './look.mjs';
-import { bath, dog, doorAbove, frontDoor, hall } from './home.mjs';
+import { bath, chainLinks, dog, doorAbove, frontDoor, hall } from './home.mjs';
 import { crest, HOME, peak, ridge, slope } from './ridge.mjs';
 import { brush, bucket } from './things.mjs';
 import { messyBed } from './hook_bed.mjs';
@@ -23,6 +23,16 @@ const still = (name, draw, w = W, h = H, density = 1) => art(`s5a ${name} ${w}x$
 const rect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 const INK = '#070a22';
 const AMBER = '#ffb84d';
+
+/** Lets a transition end in exactly the new picture: over its last frames the real one comes through, line on line */
+export const settles = (draw) => (ctx, u, before, after, t, s) => {
+  draw(ctx, u, before, after, t, s);
+  if (u <= 0.84 || u >= 1) return;
+  const [sheet, c] = page('s5a settles', ctx.canvas.width, ctx.canvas.height);
+  c.setTransform(ctx.getTransform());
+  after(c);
+  ctx.save(); ctx.resetTransform(); ctx.globalAlpha *= lin(0.84, 0.99, u); ctx.drawImage(sheet, 0, 0); ctx.restore();
+};
 
 // ═════════════════════════ 5.01 to 5.04 · it was the lamp at his bed ═════════════════════════
 /** The lamp of the clip, a wide lens so that the room goes on past the edges, and the camera from which the cave and he are seen */
@@ -141,7 +151,7 @@ export function bedside(ctx, t, { seen = 0, off = [0, 0, 0, 0, 0], room = 0, way
   if (room < 1) {
     place.dark(ctx, 1 - room, t);
     hollow(ctx, seen, off);
-    henryLamp(ctx, lamp.x, place.S.Y(0, 1.2), place.S.k(1.2) / 100, { table: false, base: room, hour: 0.32, t });
+    henryLamp(ctx, lamp.x + lamp.w / 2, place.S.Y(0, 1.2), place.S.k(1.2) / 100, { table: false, base: room, hour: 0.32, t });
   }
 }
 /** Where the bright entrance of the cave stands in its last picture: [x, y, half its width] */
@@ -332,7 +342,7 @@ export function family(ctx, t, { sun = 0, up = 0, take = 0, off = 0, palm = 0, f
     const options = { side: 'right', look: WHO.you.look, pose: mixHand(HAND.flat, HAND.knock, fist), yaw: mix(180, 150, fist), roll: mix(-14, -34, fist), elbow: [spot[0] + 620, spot[1] + 900], l: 0.75, r: 0.35, shade: 0.7, t };
     form(ctx, handPath(spot[0] + 26 + 30 * -Math.min(0, hit), spot[1] + 34, size, options), rgba('#0b0e3c', 0.5 * palm));
     hand(ctx, ...spot, size, options);
-    if (glow > 0 && fist < 1) halo(ctx, x, y, 250, '#ffb040', 0.34 * glow * (1 - fist), { grain: 0.4, op: 'source-over' }); // it shines through between your fingers
+    if (glow > 0 && fist < 1) halo(ctx, x, y, 250, '#ffb040', 0.34 * glow * (1 - fist) * lin(0.1, 0.9, palm), { grain: 0.4, op: 'source-over' }); // it shines through between your fingers
   }
 }
 
@@ -399,8 +409,8 @@ function bedFromTheSide(ctx, mess) {
   soft(mix(1690, 1700, mess), mix(664, 640, mess), 230, 110, mix(-0.16, -0.95, mess));
   // what you threw off last night
   const m = mess;
-  const y = (v) => mix(back + 50, v, m); // its lower end stays outside
-  form(ctx, (c) => blob(c, [[x0 + 60, y(790)], [700, y(700)], [800, y(640)], [890, y(668)], [980, y(596)], [1090, y(640)], [1180, y(610)], [1300, y(690)], [1420, y(728)], [1440, y(800)], [1300, y(850)], [1180, mix(996, 1010, m)], [1040, mix(1012, 1030, m)], [960, y(870)], [800, y(846)]]), '#d9bfae', sh(1250, 540, 900, 800, '#fff0cc', 0.9), sh(640, 1060, 940, 800, '#6a4a78', 0.85));
+  const y = (v) => mix(back + 50, v, m);
+  form(ctx, (c) => blob(c, [[x0 + 60, y(790)], [700, y(700)], [800, y(640)], [890, y(668)], [980, y(596)], [1090, y(640)], [1180, y(610)], [1300, y(690)], [1420, y(728)], [1440, y(800)], [1300, y(850)], [1180, y(1010)], [1040, y(1030)], [960, y(870)], [800, y(846)]]), '#d9bfae', sh(1250, 540, 900, 800, '#fff0cc', 0.9), sh(640, 1060, 940, 800, '#6a4a78', 0.85));
   for (const pts of [[[980, 600], [940, 720], [1010, 900]], [[1090, 644], [1080, 760], [1120, 980]], [[890, 670], [840, 740], [800, 840]], [[1180, 612], [1220, 720], [1190, 850]], [[760, 668], [730, 740], [690, 800]]]) form(ctx, limb(pts.map(([px, py]) => [px, y(py)]), [2, 13 * m, 4], 20), rgba('#6a4a78', 0.6 * m));
 }
 
@@ -476,10 +486,10 @@ export function fromYourBed(ctx, t, { froze, drop = 1, leap = -1, look = 0, wall
     form(q, limb([shoulder, mid, to], [0.047 * h, 0.042 * h, 0.031 * h], 30), coat, sh(to[0] + 60, to[1] - 40, mid[0], mid[1], lit, far ? 0.3 : 0.7), sh(shoulder[0] - 40, shoulder[1] + 50, mid[0], mid[1] - 6, deep, far ? 0.9 : 0.6));
   };
   const spread = (q) => {
-    if (drop < 1) return wallFalls(q, s2(drop), wall);
+    if (drop < 1) return wallFalls(q, s2(drop), wall, t);
     blanket(q, cloth, { air, t: u >= 1 ? 0 : t, lap: u > 0.9 ? mix(1, 0.42, lin(0.9, 1, u)) : null, waves: mix(1, 0.35, lin(0.85, 1, u)) });
   };
-  if (drop < 1) { mine(ctx); arm(ctx, true); spread(ctx); if (drop > 0.75) arm(ctx, false); return; }
+  if (drop < 1) { arm(ctx, true); mine(ctx); arm(ctx, false); spread(ctx); faded(ctx, lin(0.66, 0.86, drop), (q) => arm(q, false)); return; }
   if (u < 0.3) { arm(ctx, true); spread(ctx); mine(ctx); arm(ctx, false); return; }
   spread(ctx);
   arm(ctx, true);
@@ -487,9 +497,9 @@ export function fromYourBed(ctx, t, { froze, drop = 1, leap = -1, look = 0, wall
   arm(ctx, false);
 }
 /** The wall itself comes down: its rows sink and get narrow, the sun on it goes, what is left is striped cloth */
-function wallFalls(ctx, u, wall) {
+function wallFalls(ctx, u, wall, t) {
   const now = between4(WALLED, HELD, u);
-  blanket(ctx, now, { gold: 0.6 * u, waves: u, bright: s2(lin(0.1, 0.9, u)) });
+  blanket(ctx, now, { t, gold: 0.6 * u, waves: u, bright: s2(lin(0.1, 0.9, u)) });
   if (!wall || u > 0.6) return;
   const [sheet, w] = page('s5a wall', ctx.canvas.width, ctx.canvas.height);
   w.setTransform(sheet.width / W, 0, 0, sheet.height / H, 0, 0);
@@ -612,7 +622,7 @@ const RESTING = { ...mixHand(HAND.bowl, HAND.open, 0.6), thumb: HAND.open.thumb 
 export function squeezesBack(ctx, t, { hold = 0, press = 0, empty = 0, yours = 0, drain = 0, near = 0 } = {}) {
   ctx.drawImage(sunOnHands(), 0, 0, W, H);
   ctx.save();
-  const k = 1.02 + 0.07 * near;
+  const k = 1.02 + 0.13 * near;
   ctx.translate(960, 560);
   ctx.scale(k, k);
   ctx.translate(-960, -560);
@@ -625,11 +635,12 @@ export function squeezesBack(ctx, t, { hold = 0, press = 0, empty = 0, yours = 0
     holder: { kind, limp, glass: 1 - 0.82 * drain, elbow: [-900, 940], pose: mixHand(RESTING, HAND.clasp, clamp(1.02 * hold + 0.06 * press - 0.5 * s2(yours), 0, 1.1)) },
     held: { look: WHO.you.look, elbow: [2300, -1150], pose: mixHand(HAND.pat, HAND.clasp, 0.16 * hold + 0.75 * s2(yours)) },
   });
-  if (empty > 0) pair(ctx, 'glove');
-  if (empty < 1) {
+  if (empty >= 1) pair(ctx, 'glove');
+  else {
     if (empty <= 0) pair(ctx, 'soft');
     else {
       const right = emptyTo(empty);
+      framed(ctx, right, (c) => pair(c, 'glove'));
       framed(ctx, [[-400, -60], right[0], right[3], [-400, H + 60]], (c) => pair(c, 'soft'));
       const x = right[0][0];
       halo(ctx, x - 40, MEET.y - 20, 240, P.c1, 0.5 * Math.sin(Math.PI * empty), { grain: 0.35 });
@@ -657,7 +668,7 @@ export function noBiggerJob(ctx, t, { grow = 0, names = {}, two = 0, near = 0, c
   const onTop = (c) => {
     if (two <= 0) return;
     halo(c, top.x, top.y - 4, 120, '#fff0c0', 0.7 * two, { grain: 0.2 });
-    [[-21, 'you', 1, 0], [19, 'henry', -1, 6]].forEach(([dx, who, lean, dy]) => personF(c, top.x + dx, top.y + 44 + dy + 40 * (1 - two), 78, { t, ...WHO[who], back: 1, sit: 1, arms: 'none', lean: 14 * lean, turn: 0.3 * lean, l: 0.9, r: 0.9 }));
+    [[-21, 'you', 1, 0], [19, 'henry', -1, 6]].forEach(([dx, who, lean, dy]) => personF(c, top.x + dx, top.y + 44 + dy - 26 * (1 - two), mix(12, 78, two), { t, ...WHO[who], back: 1, sit: 1, arms: 'none', lean: 14 * lean, turn: 0.3 * lean, l: 0.9, r: 0.9 }));
   };
   const walker = (c) => {
     if (climb <= 0) return;
@@ -699,7 +710,8 @@ export function foldsAreHills(ctx, u, before, after) {
     ctx.stroke();
     ctx.restore();
   }
-  onItsPage(ctx, (c) => {
+  const [fold, c] = page('s5a fold', ctx.canvas.width, ctx.canvas.height);
+  c.setTransform(ctx.getTransform());
     c.save();
     c.beginPath();
     trace(c, land);
@@ -712,11 +724,10 @@ export function foldsAreHills(ctx, u, before, after) {
     c.strokeStyle = mixHex('#7fe3ff', '#7fa0dc', e);
     c.lineWidth = 7;
     c.lineJoin = 'round';
-    c.globalAlpha *= show;
     c.beginPath();
     trace(c, now, false);
     c.stroke();
-  });
+  ctx.save(); ctx.resetTransform(); ctx.globalAlpha *= show; ctx.drawImage(fold, 0, 0); ctx.restore();
 }
 
 // ═════════════════════════ 5.14, 5.15 · there it is again ═════════════════════════
@@ -744,12 +755,14 @@ function feetFromAbove(ctx, x, y, h, t, wiggle, more) {
 /** 5.14 and 5.15, exactly from above: ring = seconds since the bell · lamp 0..1 = the light over the door · here 0..1 = he stands there · wiggle −1..1 his toes · near = camera */
 export function onTheMat(ctx, t, { ring = -1, lamp = 0, here = 0, wiggle = 0, near = 0 }) {
   const D = doorAbove({ ...PORCH, pool: s2(lamp) });
-  const k = 1 + 0.045 * near;
+  const k = 1 + 0.08 * near;
   ctx.save();
   ctx.translate(960 * (1 - k), 300 * (1 - k));
   ctx.scale(k, k);
   D.back(ctx);
-  if (here > 0) onItsPage(ctx, (c) => {
+  if (here > 0) {
+    const [him, c] = page('s5a feet', ctx.canvas.width, ctx.canvas.height);
+    c.setTransform(ctx.getTransform());
     // the lamp hangs on the right beside the door: every shadow goes to the lower left
     const [sheet, q] = page('s5a shadows', c.canvas.width, c.canvas.height);
     q.setTransform(c.getTransform());
@@ -767,7 +780,8 @@ export function onTheMat(ctx, t, { ring = -1, lamp = 0, here = 0, wiggle = 0, ne
     c.globalCompositeOperation = 'source-atop';
     c.fillStyle = rgba('#0b1048', 0.9 * (1 - lamp));
     c.fillRect(-60, -60, W + 200, H + 200);
-  });
+    ctx.save(); ctx.resetTransform(); ctx.globalAlpha *= here; ctx.drawImage(him, 0, 0); ctx.restore();
+  }
   D.front(ctx);
   if (ring > 0) for (let i = 0; i < 3; i++) {
     const s = ring - 0.46 * i;
@@ -1216,21 +1230,25 @@ export function wallTurns(ctx, u, before, after) {
   }
   const [[xa, ka], [xb, kb]] = [at(-1), at(1)];
   form(ctx, [[xa, 560 - 560 * ka], [xb, 560 - 560 * kb], [xb, 560 + 520 * kb], [xa, 560 + 520 * ka]], rgba('#0d0f3c', 0.62 * sin));
-  if (cos < 0.5) form(ctx, rect(960 - 9, 40, 960 + 9, 1010), rgba('#1b3a9a', 1 - 2 * cos)); // the edge of the leaf, a line as before
+  if (cos < 0.5) form(ctx, rect(960 - 9, 0, 960 + 9, 862), rgba('#1b3a9a', (1 - 2 * cos) * lin(0, 0.1, u))); // the edge of the leaf, a line as before
 }
 /** 5.19 → 5.20: the glass swings open, we go out through it, and whoever stood there gets small and stands in the chest of the machine */
 export function outToTheMat(ctx, u, before, after, t, last) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const p = mix(last.p, 0.95, s2(lin(0.12, 1, u)));
-  const k = mix(0.8, 1, s2(lin(0.1, 0.75, u)));
-  closedDoors(ctx, t, { ...last, p, open: () => s2(lin(0, 0.5, u)), him: 1 - lin(0, 0.06, u), same: [0, 1].map((i) => 1 - lin(0.05 * i, 0.25 + 0.05 * i, u)), words: () => 1 - lin(0.3, 0.6, u), beyond: (c) => { c.save(); c.translate(...EYE); c.scale(k, k); c.translate(-EYE[0], -EYE[1]); framed(c, rect(0, 0, W, H), after); c.restore(); } });
-  const e = s2(lin(0, 0.72, u));
+  const size0 = doorSize(0, p);
+  const k = Math.min(1, Math.max(mix(0.8, 1, s2(lin(0.1, 0.75, u))), ((HOLE_H - 454) * size0) / EYE[1], (454 * size0) / (H - EYE[1]))); // the new picture always fills the whole doorway
+  closedDoors(ctx, t, { ...last, p, open: () => s2(lin(0.1, 0.56, u)), him: u < 0.1 ? 1 : 0, same: [0, 1].map((i) => 1 - lin(0.05 * i, 0.25 + 0.05 * i, u)), words: () => 1 - lin(0.3, 0.6, u), beyond: (c) => { c.save(); c.translate(...EYE); c.scale(k, k); c.translate(-EYE[0], -EYE[1]); framed(c, rect(0, 0, W, H), after); c.restore(); } });
+  const e = s2(lin(0.1, 0.76, u));
   const s0 = doorSize(0, last.p);
   const goal = [EYE[0] + (IN_CHEST[0] - EYE[0]) * k, EYE[1] + (IN_CHEST[1] - EYE[1]) * k];
   const size = Math.exp(mix(Math.log(s0), Math.log((IN_CHEST[2] * k) / 806), e));
   const [x, y] = [mix(EYE[0], goal[0] + 46 * size, e), mix(EYE[1] + 454 * s0, goal[1], e)];
-  faded(ctx, 1 - lin(0.72, 0.9, u), (c) => { for (const picture of [goldLine(), seenCaller()]) c.drawImage(picture, x - (HOLE_W / 2 + 20) * size, y - (HOLE_H + 50) * size, (HOLE_W + 40) * size, (HOLE_H + 70) * size); });
+  ctx.save(); // at first he is still behind the lower edge of the glass
+  ctx.beginPath(); ctx.rect(0, 0, W, EYE[1] + (454 - mix(34, -60, lin(0.1, 0.26, u))) * s0); ctx.clip();
+  faded(ctx, lin(0, 0.1, u) * (1 - lin(0.76, 0.92, u)), (c) => { for (const picture of [goldLine(), seenCaller()]) c.drawImage(picture, x - (HOLE_W / 2 + 20) * size, y - (HOLE_H + 50) * size, (HOLE_W + 40) * size, (HOLE_H + 70) * size); });
+  ctx.restore();
 }
 
 // ═════════════════════════ 5.20 · the body on your mat, the person somewhere else ═════════════════════════
@@ -1290,8 +1308,8 @@ export const IN_CHEST = (() => { const { chest } = giantAt(BODY.x, BODY.y, BODY.
 /** 5.20: gone 0..1 = how far the person has slid away along the thread · near = camera */
 export function personLeaves(ctx, t, { gone = 0, near = 0 }) {
   ctx.save();
-  const zoom = 1 + 0.03 * near;
-  ctx.translate(900 * (1 - zoom), 620 * (1 - zoom));
+  const zoom = 1 + 0.07 * near;
+  ctx.translate(FAR_POINT[0] * (1 - zoom), FAR_POINT[1] * (1 - zoom));
   ctx.scale(zoom, zoom);
   ctx.drawImage(wideValley(), 0, 0, W, H);
   [[1840, 880, 0.95], [1470, 902, 0.95], [1110, 922, 0.95]].forEach(([x, y, k]) => streetLamp(ctx, x, y, k, 1));
@@ -1376,7 +1394,7 @@ export function twoWords(ctx, t, { apart = 0, fall = 9, near = 0, text = 'IN' } 
     const hop = since > 0 ? -26 * Math.exp(-7 * since) * Math.abs(Math.sin(15 * since)) : 0;
     const y = LINE - 900 * drop ** 0.62 * (drop > 0 ? 1 : 0) + hop;
     const x = left + a + space;
-    if (since > 0) halo(ctx, x + i / 2, LINE - 90, 330, '#ffcf70', 0.75 * Math.exp(-1.6 * since) + 0.25, { grain: 0.35, op: 'source-over' });
+    if (since > 0) halo(ctx, x + i / 2, LINE - 90, 330, '#ffcf70', (0.75 * Math.exp(-1.6 * since) + 0.25) * lin(0, 0.1, since), { grain: 0.35, op: 'source-over' });
     for (const side of [0.2, 0.74]) form(ctx, rrPts(x + side * i - 12, y - 6, 24, 48, 5), BRASS[1], sh(x + side * i + 12, 0, x + side * i - 8, 0, BRASS[2], 0.8)); // its two bolts go through the rail
     ctx.save();
     ctx.translate(x + i / 2, y); ctx.rotate(0.12 * lin(0, 0.6, drop)); ctx.translate(-x - i / 2, -y);
@@ -1405,7 +1423,7 @@ export const FINGER = (() => { const size = 0.17 * DOORSTEP.h; return [RAISED[0]
 /** 5.23: up 0..1 = your finger · curl 0..1 = it goes back into the fist · tilt 0..1 = the neighbour and the dog · near = camera */
 export function atTheFence(ctx, t, { up = 1, curl = 0, tilt = 0, near = 0 }) {
   ctx.save();
-  const k = 1 + 0.04 * near;
+  const k = 1 + 0.09 * near;
   ctx.translate(880 * (1 - k), 620 * (1 - k)); ctx.scale(k, k);
   const V = porchView();
   ctx.save(); V.back(ctx, t); ctx.restore();
@@ -1425,7 +1443,7 @@ export function atTheFence(ctx, t, { up = 1, curl = 0, tilt = 0, near = 0 }) {
 /** The garden fence, and who looks over it: the neighbour and the dog, from behind */
 function fence(ctx, t, tilt, near) {
   ctx.save();
-  const k = 1 + 0.1 * near;
+  const k = 1 + 0.17 * near;
   ctx.translate(960 * (1 - k), 1000 * (1 - k)); ctx.scale(k, k);
   const dark = '#141a52';
   form(ctx, rect(-60, 942, W + 60, 964), dark, sh(0, 942, 0, 964, '#5a63b8', 0.5));
@@ -1445,25 +1463,27 @@ function fence(ctx, t, tilt, near) {
   ctx.restore();
 }
 /** 5.22 → 5.23: the door swings away with its words, the I stays where it is and is your finger, the camera goes back from it */
-export function letterIsFinger(ctx, u, before, after, t, fall) {
+export function letterIsFinger(ctx, u, before, after, t, fall, near) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const e = s2(lin(0.3, 1, u));
   const big = 0.72 * THE_I[2] / FINGER[2];
   const k = Math.exp(Math.log(big) * (1 - e));
-  const px = mix(THE_I[0], FINGER[0], e);
-  const foot = mix(THE_I[1], FINGER[1], e);
+  const cam = 1 + 0.035 * near;
+  const px = mix(960 + (THE_I[0] - 960) * cam, FINGER[0], e);
+  const foot = mix(560 + (THE_I[1] - 560) * cam, FINGER[1], e);
   ctx.save();
   ctx.translate(px, foot); ctx.scale(k, k); ctx.translate(-FINGER[0], -FINGER[1]);
   after(ctx);
   ctx.restore();
   const swing = lin(0, 0.52, u);
   if (swing < 1) {
-    const [sheet, q] = page('s5a words');
-    twoWords(q, t, { apart: 1, fall, near: 1, text: '' });
+    const [sheet, q] = page('s5a words', ctx.canvas.width, ctx.canvas.height);
+    q.setTransform(sheet.width / W, 0, 0, sheet.height / H, 0, 0);
+    twoWords(q, t, { apart: 1, fall, near, text: '' });
     const angle = 1.5 * s2(swing);
     const at = (v) => { const d = 1 + 0.9 * v * Math.sin(angle); return [(v * W * Math.cos(angle)) / d - 150 * s2(swing), 1 / d]; };
-    for (let j = 0; j < 64; j++) { const [[x0, k0], [x1]] = [at(j / 64), at((j + 1) / 64)]; if (x1 - x0 > 0.02) ctx.drawImage(sheet, (j / 64) * W, 0, W / 64, H, x0, 540 - 540 * k0, x1 - x0 + 0.8, H * k0); }
+    for (let j = 0; j < 64; j++) { const [[x0, k0], [x1]] = [at(j / 64), at((j + 1) / 64)]; if (x1 - x0 > 0.02) ctx.drawImage(sheet, (j / 64) * sheet.width, 0, sheet.width / 64, sheet.height, x0, 540 - 540 * k0, x1 - x0 + (angle > 0.02 ? 0.8 : 0), H * k0); }
     const [xe, ke] = at(1);
     form(ctx, [[0, 0], [xe, 540 - 540 * ke], [xe, 540 + 540 * ke], [0, H]], rgba('#0a1040', 0.5 * swing));
   }
@@ -1471,10 +1491,11 @@ export function letterIsFinger(ctx, u, before, after, t, fall) {
   if (stays > 0) {
     ctx.save();
     ctx.globalAlpha *= stays;
-    const size = k / big;
+    const size = (k / big) * mix(cam, 1, e);
+    const x = THE_I[0] - 0.17 * wide('IN');
     ctx.translate(px, foot); ctx.scale(size, size); ctx.translate(-THE_I[0], -THE_I[1]);
-    brassWord(ctx, 'I', THE_I[0] - wide('I') / 2, LINE, 1);
-    faded(ctx, 1 - lin(0, 0.16, u), (c) => brassWord(c, 'N', THE_I[0] + wide('I') / 2, LINE, 1));
+    brassWord(ctx, 'I', x, LINE, 1);
+    faded(ctx, 1 - lin(0, 0.16, u), (c) => brassWord(c, 'N', x + wide('IN') - wide('N'), LINE, 1));
     ctx.restore();
   }
 }
@@ -1504,7 +1525,10 @@ const slipper = (c, x, y, s) => {
   form(c, rect(x - 0.97 * s, y - 0.07 * s, x + 1.0 * s, y + 0.03 * s), '#6a3a4a');
 };
 /** The feet of both, wiggle −1..1 = his toes */
-function bothFeet(c, t, wiggle) {
+function bothFeet(c, t, wiggle, near = 0) {
+  c.save();
+  const k = 1 + 0.07 * near;
+  c.translate(960 * (1 - k), 900 * (1 - k)); c.scale(k, k);
   c.drawImage(thresholdRoom(), 0, 0, W, H);
   form(c, (q) => q.ellipse(600, GROUND + 26, 240, 20, 0, 0, 7), rgba('#3a1c52', 0.6));
   personS(c, 560, GROUND + 22, 2050, { ...WHO.you, arms: 'none', t: 0, l: 0.3, r: 1 });
@@ -1516,13 +1540,14 @@ function bothFeet(c, t, wiggle) {
   form(c, limb([[962, 150], [1060, 130], [LAMP_OUT[0], LAMP_OUT[1] - 44]], [9, 8, 7]), '#1c236a');
   form(c, soft([[LAMP_OUT[0] - 74, LAMP_OUT[1] + 6, 1], [LAMP_OUT[0] - 40, LAMP_OUT[1] - 52], [LAMP_OUT[0] + 40, LAMP_OUT[1] - 52], [LAMP_OUT[0] + 74, LAMP_OUT[1] + 6, 1]]), '#27308a', sh(LAMP_OUT[0] + 60, 0, LAMP_OUT[0] - 40, 0, '#a8a8f0', 0.6));
   form(c, circlePts(LAMP_OUT[0], LAMP_OUT[1] + 12, 30), '#fff2c4');
+  c.restore();
 }
 const PALM = { x: 850, y: 960, size: 900 };
 /** 5.24, 5.25: rise 0..1 = the hand is there, open 0..1 = it opens · fly = seconds since the N took off · sharp 0..1 = we look at the threshold · wiggle = his toes */
 export function smallChange(ctx, t, { rise = 1, open = 1, fly = -1, sharp = 0, wiggle = 0, near = 0 }) {
   if (sharp < 1) { // out of focus: painted small and pulled up in two steps
     const [tiny, a] = page('s5a tiny', 160, 90);
-    a.save(); a.scale(160 / W, 90 / H); bothFeet(a, t, wiggle); a.restore();
+    a.save(); a.scale(160 / W, 90 / H); bothFeet(a, t, wiggle, near); a.restore();
     const [mid, b] = page('s5a mid', 480, 270);
     [[0, 0], [-4, -2], [4, 2], [-2, 4], [2, -4], [-7, 0], [7, 0]].forEach(([dx, dy], i) => { b.globalAlpha = 1 / (i + 1); b.drawImage(tiny, 0, 0, 160, 90, dx, dy, 480, 270); });
     ctx.save(); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(mid, 0, 0, 480, 270, 0, 0, W, H); ctx.restore();
@@ -1530,7 +1555,7 @@ export function smallChange(ctx, t, { rise = 1, open = 1, fly = -1, sharp = 0, w
   if (sharp > 0) {
     const [clear, q] = page('s5a sharp', ctx.canvas.width, ctx.canvas.height);
     q.setTransform(ctx.getTransform());
-    bothFeet(q, t, wiggle);
+    bothFeet(q, t, wiggle, near);
     ctx.save(); ctx.globalAlpha *= sharp; ctx.resetTransform(); ctx.drawImage(clear, 0, 0); ctx.restore();
   }
   const y = PALM.y + 1300 * (1 - rise);
@@ -1589,14 +1614,15 @@ const enamel = (c, x, y, w, text, share, on) => {
   type(c, text, 8 + w / 2, 11, { size: 43, font: 'sans', weight: 700, sp: 1.5, align: 'center', color: mixHex('#1d2360', '#4a1f3e', on) });
   c.restore();
 };
+/** The camera of 5.26 to 5.28: [size, x, y] of the middle of his chest */
+const atDoor = (near) => [mix(1, 1.5, near), mix(960, 440, near), mix(654, 660, near)];
 /**
  * 5.26 to 5.28, at the height of his chest. count 0..10 = fingers up · ten 0..1 = the words · points 0..1 = the last finger shows the little door, the other hand goes down · away 0..1 = both hands are gone
  * name 0..1 = SAM lights up · near 0..1 = camera to the door · signs [a, b, c] 0..1 = the three answers lock in · off [name, a, b, c] 0..1 = they go out again · light 0..1 behind the door · moth = seconds until it lands (then negative), null = none
  */
 export function goodAnswer(ctx, t, { count = 0, ten = 0, points = 0, away = 0, name = 0, near = 0, signs = [0, 0, 0], off = [0, 0, 0, 0], light = 0, moth: lands = null, cold = 0 }) { // cold 0..1 = nobody is there any more
   ctx.drawImage(nightWall(), 0, 0, W, H);
-  const zoom = mix(1, 1.5, near);
-  const [cx, cy] = [mix(960, 440, near), mix(654, 660, near)];
+  const [zoom, cx, cy] = atDoor(near);
   ctx.save();
   ctx.translate(cx, cy); ctx.scale(zoom, zoom); ctx.translate(-960, -654);
   giant(ctx, CHEST.x, CHEST.y + 3 * Math.sin(1.3 * t), CHEST.h, { yaw: 0, close: true, eyes: 1 - cold, l: 0.35, r: 1, shade: mix(0.6, 0.95, cold), light: mixHex('#ffd9a4', '#7f9be8', cold), t, chest: { seam: 1, light, open: 0.34 * s2(lin(0.4, 1, light)), shoes: 0 } });
@@ -1611,7 +1637,7 @@ export function goodAnswer(ctx, t, { count = 0, ten = 0, points = 0, away = 0, n
   }
   ctx.restore();
   const texts = ['STEERING: SAM', 'WATCHING: NOBODY ELSE', 'IF IT BREAKS: THE COMPANY PAYS'];
-  texts.forEach((text, i) => enamel(ctx, 706, 470 + 156 * i, [420, 650, 912][i], text, signs[i], (0.25 + 0.75 * lin(0.8, 1, signs[i])) * (1 - off[i + 1])));
+  texts.forEach((text, i) => enamel(ctx, cx + 177 * zoom, cy - 190 + 156 * i, [420, 650, 912][i], text, signs[i], (0.25 + 0.75 * lin(0.45, 1, signs[i])) * (1 - off[i + 1])));
   if (ten > 0) type(ctx, `${Math.max(1, Math.round(count))} SECONDS`.replace(/^1 SECONDS/, '1 SECOND'), 960, 326, { size: 138, align: 'center', color: '#1f2766', a: ten * (1 - lin(0, 0.5, points)) });
   // his two hands
   const sway = 6 * Math.sin(1.6 * t);
@@ -1631,7 +1657,7 @@ export function goodAnswer(ctx, t, { count = 0, ten = 0, points = 0, away = 0, n
   if (lands !== null && lands > -1.2) { // the moth sits on his first finger until it goes up
     const u = s2(lin(0.7, 0, lands));
     const gone = Math.max(0, -lands - 0.25);
-    mothAt(ctx, mix(700, 316, u) + 60 * Math.sin(5 * lands) * (1 - u) - 420 * gone, mix(1100, 640, u) - 620 * gone, 62, lands > 0 || gone > 0 ? t : 0.05, 0.3);
+    mothAt(ctx, mix(700, 316, u) + 60 * Math.sin(5 * lands) * (1 - u) - 420 * gone, mix(1100, 640, u) - 620 * gone, 62, 0.05 + Math.max(0, lands) + gone, 0.3);
   }
 }
 
@@ -1641,44 +1667,108 @@ const wetNight = () => still('wet night', (c) => {
   c.drawImage(plate(W, H, (x, y) => 0.24 + 0.5 * (y / H), [[0, '#24307e'], [0.5, '#5468b8'], [1, '#a8b6e4']], { grain: 0.36, seed: 291 }), 0, 0);
   hills(c, 760, 120, 33, '#2a3a8a', '#6a7cc4');
 });
-/** 5.29: the same machine through the gap, the little door shut and dark, rain running down it. near 1..0 = the camera goes back, away 0..1 = you take half a step from the gap */
-export function onTheChain(ctx, t, { near = 0, away = 0 } = {}) {
+/** Where he stands before the gap, and how: switched off, his head hangs. u 0..1 = from the light and the view of 5.28 on, still = second at which he stopped */
+const STANDS = { x: 1034, y: 1062, h: 1010 };
+const switchedOff = (u, still) => ({ yaw: -14 * u, nod: 0.5 * u, eyes: 0, close: true, t: still, chest: { seam: 1, light: 0, shoes: 0 }, l: mix(0.35, 1, u), r: mix(1, 0.2, u), shade: mix(0.95, 0.9, u), light: mixHex('#7f9be8', '#c8d8ff', u) });
+/** The camera in your hall, near 1..0. In px: edge of the casing, edge of the leaf, its hinge */
+const inHall = (ctx, near) => { const k = 1 + 0.1 * near; ctx.translate(1000 * (1 - k), 600 * (1 - k)); ctx.scale(k, k); };
+const GAP = { x0: 932, x1: 1143, hinge: 1955 };
+const inView = (x, near) => 1000 + (x - 1000) * (1 + 0.1 * near);
+/** The wet night before your door. him(c) draws him, wet 0..1 = how hard it rains, on 0..1 = the water that runs down his shell */
+function inTheRain(c, t, him, wet = 1, on = 1) {
+  rain(c, t, 0.8 * wet, { colour: '#c8d8ff', ground: [880, 1000], rings: 20, seed: 5 });
+  him(c);
+  const r = prng(29);
+  for (let i = 0; i < 34 && on > 0; i++) {
+    const [x, y0, long, fast] = [850 + 230 * r(), 170 + 620 * r(), 60 + 150 * r(), 0.35 + 0.5 * r()];
+    const u = (t * fast + r()) % 1;
+    const y = y0 + 260 * u ** 1.4;
+    form(c, limb([[x, y - long * u], [x + 5 * Math.sin(9 * r()), y]], [1.4, 3.4]), rgba('#e4ecff', 0.75 * on * Math.sin(Math.PI * u)));
+  }
+  rain(c, t + 3, mix(0.8, 0.35, on) * wet, { colour: '#eef2ff', ground: [900, 1040], rings: 0, seed: 8 });
+}
+/** 5.29: the same machine through the gap, the little door shut and dark, rain running down it. near 1..0 = the camera goes back, away 0..1 = you take half a step from the gap, still = second at which he stopped */
+export function onTheChain(ctx, t, { near = 0, away = 0, still = 0 } = {}) {
   ctx.save();
-  const k = 1 + 0.06 * near;
-  ctx.translate(1000 * (1 - k), 600 * (1 - k)); ctx.scale(k, k);
-  const V = HALLWAY();
-  V.back(ctx, t, (c) => {
+  inHall(ctx, near);
+  HALLWAY().back(ctx, t, (c) => {
     c.drawImage(wetNight(), 0, 0, W, H);
-    rain(c, t, 0.8, { colour: '#c8d8ff', ground: [880, 1000], rings: 20, seed: 5 });
-    const him = { yaw: -14, eyes: 0, chest: { seam: 1, light: 0 }, l: 1, r: 0.2, shade: 0.9, light: '#c8d8ff', t: 0, nod: 0.12 };
-    giant(c, 1034, 1010, 1010, him);
-    const r = prng(29);
-    for (let i = 0; i < 34; i++) { // water on his shell
-      const [x, y0, long, fast] = [850 + 230 * r(), 120 + 620 * r(), 60 + 150 * r(), 0.35 + 0.5 * r()];
-      const u = (t * fast + r()) % 1;
-      const y = y0 + 260 * u ** 1.4;
-      form(c, limb([[x, y - long * u], [x + 5 * Math.sin(9 * r()), y]], [1.4, 3.4]), rgba('#e4ecff', 0.75 * Math.sin(Math.PI * u)));
-    }
-    rain(c, t + 3, 0.35, { colour: '#eef2ff', ground: [900, 1040], rings: 0, seed: 8 });
+    inTheRain(c, t, (q) => giant(q, STANDS.x, STANDS.y, STANDS.h, switchedOff(1, still)));
   });
-  V.front?.(ctx, t);
   personF(ctx, 470 - 34 * away, 1350 + 3 * Math.sin(1.5 * t), 900, { t, ...WHO.you, back: 1, arms: 'none', turn: mix(0.7, 0.15, away), l: 0.05, r: 0.9, shade: 0.9 });
   ctx.restore();
 }
-/** 5.28 → 5.29: his signs go out one after the other, then your door stands between you, left and right, until only a gap is open */
-export function doorBetween(ctx, u, old, after, t) {
+/** We go back from the little door in his chest, u 0..1, until he stands before the gap. from = camera of goodAnswer(), near = camera in the hall */
+function goesBack(c, u, from, near, still) {
+  const [zoom, cx, cy] = atDoor(from);
+  const k = 1 + 0.1 * near;
+  const start = { x: 1000 + (cx + zoom * (CHEST.x - 960) - 1000) / k, y: 600 + (cy + zoom * (CHEST.y + 3 * Math.sin(1.3 * still) - 654) - 600) / k, h: (zoom * CHEST.h) / k };
+  const door = (x, y, h, v) => { const { chest } = giantAt(x, y, h, switchedOff(v, still)); return [chest.x, chest.y]; };
+  const [a, b] = [door(start.x, start.y, start.h, 0), door(STANDS.x, STANDS.y, STANDS.h, 1)];
+  const h = start.h * (STANDS.h / start.h) ** u;
+  const share = (h - STANDS.h) / (start.h - STANDS.h); // one spot of the picture stays where it is, as in every zoom
+  const off = door(0, 0, h, u);
+  giant(c, mix(b[0], a[0], share) - off[0], mix(b[1], a[1], share) - off[1], h, switchedOff(u, still));
+}
+/** Your leaf, turned on its hinge until its edge stands `shift` px beside its place. → [how wide it is, how high] */
+const swung = (near, shift) => { const u = shift / (inView(GAP.hinge, near) - inView(GAP.x1, near)); return [1 - u, 1 + 0.3 * Math.max(0, u)]; };
+/** The chain while the leaf moves: it swings up and catches on the casing, hangs in a loop, pulls tight */
+function chainCatches(ctx, near, shift) {
+  const { at: { post, knob }, L } = HALLWAY();
+  const k = 1 + 0.1 * near;
+  const seen = ({ x, y }) => [1000 + (x - 1000) * k, 600 + (y - 600) * k];
+  const [p, q] = [seen(post), seen(knob)];
+  const at = (x) => [x, mix(p[1], q[1], (x - p[0]) / (q[0] - p[0]))];
+  const [a, b] = [at(inView(GAP.x0, near)), at(inView(GAP.x1, near))];
+  const [wide_, high] = swung(near, shift);
+  const hinge = inView(GAP.hinge, near);
+  const onLeaf = ([x, y]) => [hinge - (hinge - x) * wide_, 540 + (y - 540) * high];
+  const [end, long] = [onLeaf(b), b[0] - a[0]];
+  const line = [];
+  if (shift > 0) {
+    const angle = 1.25 * s2(lin(0, 420, shift));
+    for (let i = 0; i < 8; i++) line.push([end[0] - long * (1 - i / 8) * Math.cos(angle), end[1] + long * (1 - i / 8) * Math.sin(angle)]);
+  } else {
+    const sag = Math.sqrt(Math.max(0, 0.375 * (long + shift) * -shift));
+    line.push(p);
+    for (let i = 0; i < 12; i++) { const v = i / 12; line.push([mix(a[0], end[0], v), mix(a[1], end[1], v) + 4 * v * (1 - v) * sag]); }
+  }
+  for (let i = 0; i <= 4; i++) line.push(onLeaf([mix(b[0], q[0], i / 4), mix(b[1], q[1], i / 4)]));
+  chainLinks(ctx, line, 0.062 * post.k * k, L.brass);
+}
+/**
+ * 5.28 → 5.29: his answers go out one after the other, the little door shuts, it rains. We go back from him into your hall, your door closes before him, springs open again and hangs on its chain
+ * now = what goodAnswer() shows at this moment, still = second at which he stops, near = camera of the picture after
+ */
+export function doorBetween(ctx, u, after, t, { now, still, near }) {
   if (u >= 1) return after(ctx);
-  old(ctx, u);
-  const wet = lin(0.2, 0.5, u);
-  if (u < 0.98) rain(ctx, t, wet, { colour: '#c8d8ff', rings: 0, seed: 5 });
-  const e = s2(lin(0.34, 0.96, u));
-  if (e <= 0) return;
-  const [sheet, q] = page('s5a gap');
+  const back = s2(lin(0.42, 0.95, u));
+  const wet = lin(0.14, 0.45, u);
+  if (back <= 0) {
+    const left = 1 - s2(lin(0.28, 0.42, u));
+    goodAnswer(ctx, Math.min(t, still), { ...now, name: now.name * left, signs: now.signs.map((sign) => sign * left), off: [0, 1, 2, 3].map((i) => lin(0.03 + 0.08 * (3 - i), 0.1 + 0.08 * (3 - i), u)), light: now.light * (1 - lin(0.24, 0.38, u)), cold: s2(lin(0.1, 0.4, u)) });
+    ctx.save(); inHall(ctx, near); inTheRain(ctx, t, () => {}, wet, 0); ctx.restore();
+    return;
+  }
+  ctx.drawImage(nightWall(), 0, 0, W, H);
+  ctx.save();
+  inHall(ctx, near);
+  faded(ctx, back * 1.4, (c) => c.drawImage(wetNight(), 0, 0, W, H));
+  inTheRain(ctx, t, (c) => goesBack(c, back, now.near, near, still), wet, s2(lin(0.6, 1, back)));
+  ctx.restore();
+  // your door
+  const come = lin(0.46, 0.78, u);
+  if (come <= 0) return;
+  const [sheet, q] = page('s5a gap', ctx.canvas.width, ctx.canvas.height);
+  q.setTransform(sheet.width / W, 0, 0, sheet.height / H, 0, 0);
   after(q);
-  const [x0, x1] = [856, 1068];
-  const seen = lin(0.66, 0.95, u);
-  if (seen > 0) faded(ctx, seen, (c) => c.drawImage(sheet, x0, 0, x1 - x0, H, x0, 0, x1 - x0, H));
-  const [left, right] = [-(x0 + 40) * (1 - e), (W - x1 + 40) * (1 - e)];
-  ctx.drawImage(sheet, 0, 0, x0, H, left, 0, x0 + 0.5, H);
-  ctx.drawImage(sheet, x1, 0, W - x1, H, x1 + right, 0, W - x1, H);
+  const [x0, x1, hinge] = [GAP.x0, GAP.x1, GAP.hinge].map((x) => inView(x, near));
+  const px = sheet.width / W;
+  const left = -(x0 + 60) * (1 - s2(come));
+  ctx.drawImage(sheet, 0, 0, x0 * px, sheet.height, left, 0, x0, H);
+  const CLOSER = 104;
+  const shift = u < 0.8 ? mix(hinge - x1, -CLOSER, s2(lin(0.46, 0.8, u))) : u < 0.94 ? -CLOSER * (1 - lin(0.8, 0.94, u) ** 1.7) : -7 * Math.sin(Math.PI * lin(0.94, 1, u));
+  const [broad, high] = swung(near, shift);
+  if (broad > 0) ctx.drawImage(sheet, x1 * px, 0, (W - x1) * px, sheet.height, hinge - (hinge - x1) * broad, 540 - 540 * high, (W - x1) * broad, H * high);
+  chainCatches(ctx, near, shift);
 }

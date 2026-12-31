@@ -1,6 +1,6 @@
 // Part 4b, 4.48 to 4.82: Aya in Tokyo, the eyes that light up, the one who said hello, and Henry with the little girl in his family.
 import { bk, clamp, form, lin, mix, openInto, q4, rgba, s2, sh, spoken, stage, W, H } from '../../../../bausatz/index.mjs';
-import { ayaAtWindow, ball, BALL_R, behindTheBall, besideTheLight, BIG_SCREEN, cardToWindow, coneOfEyes, discToDisc, EYES_CLOSE, FACE_FAR, FACE_NEAR, fallingLetter, fighterHand, girl, GUEST_SIGN, HENRY_VIEWS, henryDay, HIS_LIGHT, inRoom, LAST_SCREW, letterBoard, lightToPool, lionsToFighters, nameOnTheMast, onCounter, onItsPage, onOneShoulder, ontoTheScreen, overTheRoofs, ownDoor, playedBack, rideAt, RIGHT_EYES, RING, saltToSign, saltWord, SHELF, SHOULDER_VIEW, sideBySide, someoneYouKnow, sumoHall, tagToDoor, threadToHisBack, throughTheGap, throughThePane, ticketAndCard, toys, toyShelf, underLantern, underTheTowel, upTheMast } from '../lib/s4b_parts.mjs';
+import { ayaAtWindow, ball, BALL_R, behindTheBall, besideTheLight, BIG_SCREEN, cardToWindow, coneOfEyes, discToDisc, EYES_CLOSE, FACE_FAR, FACE_NEAR, fallingLetter, fighterHand, girl, GUEST_SIGN, HENRY_VIEWS, henryDay, hisLight, inRoom, LAST_SCREW, letterBoard, lightToPool, lionsToFighters, nameOnTheMast, onCounter, onItsPage, onOneShoulder, ontoTheScreen, overTheRoofs, ownDoor, playedBack, rideAt, RIGHT_EYES, RING, saltToSign, saltWord, SHELF, SHOULDER_VIEW, sideBySide, someoneYouKnow, STAYS, sumoHall, tagToDoor, threadToHisBack, throughTheGap, throughThePane, ticketAndCard, toys, toyShelf, underLantern, underTheTowel, upTheMast } from '../lib/s4b_parts.mjs';
 import { betweenViews } from '../lib/henry.mjs';
 import { stillThere } from '../lib/hook_parts.mjs';
 import { box, faded, placed, within } from '../lib/s4a_parts.mjs';
@@ -128,10 +128,19 @@ const insideAt = (t, s) => {
   const [sometimes, inside, isnt] = [s.w('sometimes'), s.w('inside'), s.w('isn')];
   return { open: 0.1 + 0.56 * s2(lin(sometimes, inside + 0.3, t)) + 0.02 * Math.sin(1.7 * t), tilt: bk(lin(isnt - 0.25, isnt + 0.45, t), 1.2) + 0.05 * Math.sin(1.9 * t), near: lin(s.a, s.b, t) };
 };
+/** 4.78 and 4.79: the ball comes back, and who was in there */
+const pushedBack = (t, s) => {
+  const [start, end, play, was, him] = [s.r('4.78'), s.r('4.80'), said(s, '4.78', 'play'), s.r('4.79'), said(s, '4.79', 'him')];
+  return {
+    way: ballOnWay(t, [[[-1.28, -0.02], [STAYS.X, STAYS.Z], play - 0.05, play + 0.75, slows]]),
+    reach: s2(lin(start - 0.3, play - 0.15, t)) * (1 - 0.6 * s2(lin(play + 0.3, play + 1.1, t))), nudge: s2(lin(play - 0.18, play, t)) * (1 - s2(lin(play + 0.1, play + 0.5, t))),
+    joy: s2(lin(play + 0.45, play + 0.9, t)), glow: lin(was - 0.15, him + 0.12, t), him: s2(lin(him - 0.05, him + 0.25, t)), near: lin(start, end, t),
+  };
+};
 const boardStep = (t, s) => 7 * lin(s.r('4.80') + 0.2, s.r('4.81') - 0.45, t);
-const boardAt = (t, s) => {
+const boardAt = (t, s, away = 1) => {
   const [voice, computer] = [said(s, '4.80', 'voice'), said(s, '4.80', 'computer')];
-  return { step: boardStep(t, s), from: HIS_LIGHT, voice: t > voice - 0.2 ? t - voice + 0.2 : null, warm: s2(lin(voice - 0.1, computer + 0.8, t)) };
+  return { step: boardStep(t, s), from: hisLight(1, away), voice: t > voice - 0.2 ? t - voice + 0.2 : null, warm: s2(lin(voice - 0.1, computer + 0.8, t)) };
 };
 const nameAt = (t, s) => {
   const [robot, called, name] = ['robot', 'called', 'Stretch'].map((word) => said(s, '4.81', word));
@@ -389,19 +398,15 @@ export default (T) => [
   {
     id: '4.78',
     draw(ctx, t, s) {
-      const [play, was, him] = [s.w('play'), s.r('4.79'), said(s, '4.79', 'him')];
-      const way = ballOnWay(t, [[[-1.28, -0.02], [-1.28, -0.02], s.a, s.a + 0.1], [[-1.28, -0.02], [-0.86, -0.62], play - 0.05, play + 0.75, slows]]);
-      playedBack(ctx, t, {
-        way, reach: s2(lin(s.a - 0.3, play - 0.15, t)) * (1 - 0.6 * s2(lin(play + 0.3, play + 1.1, t))), nudge: s2(lin(play - 0.18, play, t)) * (1 - s2(lin(play + 0.1, play + 0.5, t))),
-        joy: s2(lin(play + 0.45, play + 0.9, t)), glow: lin(was - 0.15, him + 0.12, t), him: s2(lin(him - 0.05, him + 0.25, t)), near: lin(s.a, s.b, t),
-      });
+      playedBack(ctx, t, pushedBack(t, s));
     },
     out: {
       k: 'fn', lead: 0.45, dur: 1.15,
-      fn(ctx, u, before, after) { // we go to the light at his end, the board slides in front of it
-        const e = s2(lin(0, 0.75, u));
-        placed(ctx, HIS_LIGHT, 1 + 0.55 * e, HIS_LIGHT, before);
-        onItsPage(ctx, s2(lin(0.25, 0.85, u)), after);
+      fn(ctx, u, before, after, t, s) { // we go over to him, the room goes out of focus, the board comes up in front of it
+        const focus = s2(lin(0.4, 0.8, u));
+        const away = s2(lin(0, 0.66, u));
+        if (focus < 1) playedBack(ctx, t, { ...pushedBack(t, s), away });
+        letterBoard(ctx, t, { ...boardAt(t, s, away), room: focus, up: -1000 * (1 - s2(lin(0.22, 1, u))) });
       },
     },
   },

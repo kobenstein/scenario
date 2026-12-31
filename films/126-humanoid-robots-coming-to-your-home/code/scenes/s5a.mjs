@@ -3,7 +3,7 @@ import { bk, clamp, glide, lin, mix, s2, trace, xo } from '../../../../bausatz/i
 import { joins } from '../lib/joins.mjs';
 import { gaze, into, SHAPES } from '../lib/s3_parts.mjs';
 import {
-  atTheFence, bedside, blindOpens, bothSides, boxTips, closedDoors, doorBetween, family, FAR_POINT, foldsAreHills, fromYourBed, goodAnswer, intoTheCave, LEAP, letterIsFinger, lightRings, noBiggerJob, onTheChain, onTheMat, outToTheMat, PEEP, personLeaves, smallChange, squeezesBack, stripesAreSlats, twoWords, wallTurns,
+  atTheFence, bedside, blindOpens, bothSides, boxTips, closedDoors, doorBetween, family, FAR_POINT, foldsAreHills, fromYourBed, goodAnswer, intoTheCave, LEAP, letterIsFinger, lightRings, noBiggerJob, onTheChain, onTheMat, outToTheMat, PEEP, personLeaves, settles, smallChange, squeezesBack, stripesAreSlats, twoWords, wallTurns,
 } from '../lib/s5a_parts.mjs';
 
 const way = (lead, dur, fn) => ({ k: 'fn', lead, dur, fn });
@@ -52,13 +52,13 @@ function doors(t, { T }) {
   const [closed, who, enough, whoever, knocked, stood] = [at('closed', 924), at("who's", 925.4), at('enough', 926.9), at('whoever', 928), at('knocked', 928.4), at('stood', 929.5)];
   const first = [closed - 3.94, closed - 2.89, closed - 1.94, closed - 0.99, closed];
   const k = first.map((time) => time + 0.06);
-  const p = glide(t, [[k[0] - 0.9, -0.34], [k[0], -0.1], [k[0] + 0.5, 0], ...[1, 2, 3].flatMap((i) => [[k[i] - 0.05, i - 0.07], [k[i] + 0.42, i + 0.03]]), [k[4] - 0.08, 3.94], [k[4] + 0.72, 4], [who + 0.42, -0.2], [enough, -0.26], [stood + 1.2, -0.19]]);
+  const p = glide(t, [[k[0] - 0.9, -0.34], [k[0], -0.1], [k[0] + 0.5, 0], ...[1, 2, 3].flatMap((i) => [[k[i] - 0.05, i - 0.07], [k[i] + 0.42, i + 0.03]]), [k[4] - 0.08, 3.94], [k[4] + 0.58, 4], [who + 0.6, -0.22], [enough, -0.33], [stood + 1.2, -0.2]]);
   const shut = s2(lin(enough - 0.2, enough + 0.25, t));
   return {
     p,
     knock: (i) => t - k[i],
     there: (i) => (t > who - 0.3 ? 0 : s2(lin(k[i] - 0.36, k[i] - 0.1, t)) * (1 - s2(lin(k[i] + 0.36, k[i] + 0.62, t)))),
-    open: (i) => (i === 0 && t > enough - 0.3 ? 1 - shut : s2(lin(k[i] + (i === 4 ? 0.62 : 0.32), k[i] + (i === 4 ? 1.1 : 0.72), t))),
+    open: (i) => (i === 0 && t > enough - 0.3 ? 1 - shut : s2(lin(k[i] + (i === 4 ? 0.5 : 0.32), k[i] + (i === 4 ? 1.0 : 0.72), t))),
     words: (i) => s2(lin(who - 0.42 + 0.13 * (4 - i), who - 0.2 + 0.13 * (4 - i), t)),
     clear: 190 * s2(lin(whoever - 0.15, whoever + 0.1, t)) + 90 * s2(lin(knocked - 0.05, knocked + 0.15, t)) + 900 * s2(lin(knocked + 0.25, stood - 0.05, t)),
     whole: 150 * s2(lin(whoever - 0.1, whoever + 0.12, t)) + 90 * s2(lin(knocked - 0.05, knocked + 0.15, t)) + 900 * s2(lin(knocked + 0.35, stood + 0.05, t)),
@@ -75,15 +75,22 @@ function answer(t, { G }) {
   const signs = [steering + 0.1, nobody, breaks].map((time) => bk(lin(time - 0.06, time + 0.26, t)));
   return {
     count, ten: lin(0.2, 1.2, count), points: lin(tells - 0.12, tells + 0.4, t), name: s2(lin(name - 0.08, name + 0.18, t)), signs,
-    near: s2(lin(steering - 0.45, steering + 0.4, t)), away: lin(steering - 0.35, steering + 0.2, t), moth: good + 0.1 - t,
+    near: 0.1 * lin(good, steering - 0.45, t) + 0.82 * s2(lin(steering - 0.45, steering + 0.4, t)) + 0.08 * lin(steering + 0.3, steering + 5, t), away: lin(steering - 0.35, steering + 0.2, t), moth: good + 0.1 - t,
     light: 0.35 * lin(name, name + 0.3, t) + 0.21 * signs.reduce((sum, sign) => sum + clamp(sign), 0),
   };
+}
+
+/** 5.29: the camera goes back, you too */
+function gap(t, s) {
+  const [from, to] = [s.r('5.29'), s.r('5.30')];
+  const doesnt = s.T.G('inside', undefined, from) + 0.7;
+  return { near: 1 - lin(from, to - 0.5, t), away: s2(lin(doesnt, doesnt + 0.9, t)), still: from };
 }
 
 export default () => [
   { id: '5.01', screen: [930, 425, 60], out: way(0.4, 1.15, (ctx, u, a, b) => intoTheCave(ctx, u, a, b)), draw: (ctx, t, s) => bedside(ctx, t, lamp(t, s)) },
   { id: '5.05', draw: (ctx, t, s) => family(ctx, t, wall(t, s)), out: way(0.12, 0.85, (ctx, u, a, b, t, s) => (u < 1 ? fromYourBed(ctx, t, { ...bed(t, s.T), drop: u, wall: a }) : b(ctx))) },
-  { id: '5.08', out: way(0.2, 0.95, (ctx, u, a, b) => stripesAreSlats(ctx, u, a, b)), draw: (ctx, t, s) => fromYourBed(ctx, t, bed(t, s.T)) },
+  { id: '5.08', out: way(0.2, 0.95, settles((ctx, u, a, b) => stripesAreSlats(ctx, u, a, b))), draw: (ctx, t, s) => fromYourBed(ctx, t, bed(t, s.T)) },
   {
     id: '5.09', out: way(0.35, 1.0, (ctx, u, a, b) => into(ctx, u, a, b, { from: [560, 700, 420], to: [960, 610, 1000], open: [0.1, 0.98], mask: (q, o) => { const [w, h] = [mix(420, 1300, s2(lin(0, 0.5, o))), mix(3, 760, s2(lin(0.12, 1, o)))]; const [x, y] = [mix(560, 960, s2(lin(0, 0.7, o))), mix(700, 610, s2(lin(0, 0.7, o)))]; trace(q, [[x - w, y + 0.16 * w - h], [x + w, y - 0.16 * w - h], [x + w, y - 0.16 * w + h], [x - w, y + 0.16 * w + h]]); } })),
     draw(ctx, t, s) {
@@ -92,7 +99,7 @@ export default () => [
     },
   },
   {
-    id: '5.10', out: way(0.3, 1.25, (ctx, u, a, b) => foldsAreHills(ctx, u, a, b)),
+    id: '5.10', out: way(0.3, 1.25, settles((ctx, u, a, b) => foldsAreHills(ctx, u, a, b))),
     draw(ctx, t, s) {
       const [sq, all, itself, nobody, hand_] = [said(s, '5.10', 'squeeze'), said(s, '5.10', 'all'), said(s, '5.10', 'itself'), said(s, '5.11', 'nobody'), said(s, '5.11', 'hand')];
       const press = 0.6 * Math.sin(3.2 * (t - sq)) * lin(sq + 0.4, sq + 0.7, t) * (1 - lin(all, itself, t));
@@ -108,8 +115,8 @@ export default () => [
       const [bigger, job, being, no, machine, one] = [said(s, '5.12', 'bigger'), said(s, '5.12', 'job'), said(s, '5.12', 'being'), said(s, '5.12', 'no machine'), said(s, '5.12', 'machine'), said(s, '5.13', 'one')];
       const up = (at) => lin(at, at + 0.3, t);
       noBiggerJob(ctx, t, {
-        names: { dishes: up(bigger - 0.05), laundry: up(bigger + 0.17), bathroom: up(job + 0.08), being: up(being + 0.2) },
-        grow: lin(job + 0.15, being + 0.55, t), two: s2(lin(no - 0.35, no + 0.1, t)), near: s2(lin(no - 0.5, machine + 0.75, t)),
+        names: { dishes: up(bigger - 0.05), laundry: up(bigger + 0.17), bathroom: up(job + 0.08), being: up(being + 0.42) },
+        grow: lin(job + 0.15, being + 0.55, t), two: s2(lin(no - 0.35, no + 0.1, t)), near: 0.06 * lin(s.a, no - 0.5, t) + 0.86 * s2(lin(no - 0.5, machine + 0.75, t)) + 0.08 * lin(machine + 0.6, s.b + 0.3, t),
         climb: lin(machine + 0.2, s.b + 0.9, t) * 0.5 + 0.12 * lin(machine - 0.1, machine, t), going: 1, points: s2(lin(one - 0.35, one + 0.1, t)),
       });
     },
@@ -131,7 +138,7 @@ export default () => [
     draw(ctx, t, s) { const [person, entirely] = [said(s, '5.20', 'person'), said(s, '5.20', 'entirely')]; personLeaves(ctx, t, { gone: glide(t, [[person - 0.2, 0], [person + 0.3, 0.14], [entirely + 0.35, 1]]), near: lin(s.a, s.b, t) }); },
   },
   {
-    id: '5.21', out: way(0.25, 1.2, (ctx, u, a, b, t, s) => letterIsFinger(ctx, u, a, b, t, s.T.G('in', undefined, 937.5) + 0.04 - t)),
+    id: '5.21', out: way(0.25, 1.2, (ctx, u, a, b, t, s) => letterIsFinger(ctx, u, a, b, t, s.T.G('in', undefined, 937.5) + 0.04 - t, lin(s.a, s.b, t))),
     draw(ctx, t, s) { const [one, word, into_] = [said(s, '5.21', 'one'), said(s, '5.21', 'word'), said(s, '5.22', 'in')]; twoWords(ctx, t, { apart: bk(lin(one - 0.05, word + 0.12, t)), fall: into_ + 0.04 - t, near: lin(s.a, s.b, t) }); },
   },
   {
@@ -145,6 +152,9 @@ export default () => [
       smallChange(ctx, t, { rise: s2(lin(s.a - 0.5, s.a + 0.25, t)) * (1 - s2(lin(then + 0.05, then + 0.65, t))), open: s2(lin(s.a - 0.05, s.a + 0.5, t)), fly: t - then + 0.25, sharp: s2(lin(then + 0.15, then + 0.75, t)), wiggle: Math.sin(13 * (t - wait)) * Math.sin(Math.PI * lin(wait - 0.1, wait + 0.5, t)), near: lin(s.a, s.b, t) });
     },
   },
-  { id: '5.26', draw: (ctx, t, s) => goodAnswer(ctx, t, answer(t, s.T)), out: way(0.5, 1.4, (ctx, u, a, b, t, s) => doorBetween(ctx, u, (c) => goodAnswer(c, t, { ...answer(t, s.T), off: [0, 1, 2, 3].map((i) => lin(0.03 + 0.09 * (3 - i), 0.1 + 0.09 * (3 - i), u)), light: 1 - lin(0.28, 0.42, u), cold: s2(lin(0.1, 0.5, u)) }), b, t)) },
-  { id: '5.29', out: joins['5.29'], draw(ctx, t, s) { const doesnt = said(s, '5.29', 'inside') + 0.7; onTheChain(ctx, t, { near: 1 - s2(lin(s.a + 0.4, s.b - 0.9, t)), away: s2(lin(doesnt, doesnt + 0.9, t)) }); } },
+  {
+    id: '5.26', draw: (ctx, t, s) => goodAnswer(ctx, t, answer(t, s.T)),
+    out: way(0.6, 1.7, (ctx, u, a, b, t, s) => { const { near, still } = gap(t, s); doorBetween(ctx, u, b, t, { now: answer(t, s.T), still, near }); }),
+  },
+  { id: '5.29', out: joins['5.29'], draw: (ctx, t, s) => onTheChain(ctx, t, gap(t, s)) },
 ];
