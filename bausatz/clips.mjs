@@ -10,11 +10,12 @@ import { type, widthOf } from './type.mjs';
 
 const RATE = 30;
 const KEEP = 12; // decoded frames
-const NEAR = 1.5; // seconds before and after the clip in which a transition may still show it
+const NEAR = 3; // seconds before and after the clip in which a transition may still show it
 
 /**
  * The shots for all clips of a film, prepare(t) that loads the frame for t, and missing(from, to).
  * slots = { C2: { row: '3.18', crop: [x, y, w, h], first: 1, name: 'right', source: 'right' } }. row = row of the shot list, crop = cut out of the source (to lose a burnt-in label),
+ *   lead = frames in the folder that lie before the clip (cut from IN - lead / 30): the picture then already moves while the transition flies in, without them it stands still,
  *   first = first frame that may be seen, name and source = where the two labels stand when a face is on the left (see caption),
  *   named = [from, to] in seconds after the start of the clip: the name stands only then (the source cuts to the interviewer, or shows both). Several windows: [[from, to], …]
  * about = { C2: { speaker, role, year, src } } from audio/clips_cfg.json, folder = where the frames are
@@ -30,7 +31,7 @@ export function interviewClips({ T, slots, about, folder }) {
     return counted.get(id);
   };
   const frameAt = (id, t) => {
-    const number = clamp(Math.floor((t - T.clip(id).start) * RATE + 1e-6) + 1, slots[id].first ?? 1, count(id));
+    const number = clamp(Math.floor((t - T.clip(id).start) * RATE + 1e-6) + 1 + (slots[id].lead ?? 0), slots[id].first ?? 1, count(id));
     return path.join(folder, id, `f${String(number).padStart(5, '0')}.jpg`);
   };
 

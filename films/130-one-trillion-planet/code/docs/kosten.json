@@ -119,6 +119,10 @@
   {
    "schritt": "Thumbnails A/B/C, GPT Image 2.5 high (geschätzt)",
    "usd": 0.75
+  },
+  {
+   "schritt": "Clips verschriftlichen und prüfen (whisper, wizper)",
+   "usd": 0.02
   }
  ]
 }

@@ -822,3 +822,10 @@ Alle erledigt. Außer den fünf Szenen:
 
 ### Bleibt so
 Decke und Knäuel · Rad mit Spinnennetz und der Zeiger zum Handrad · Fliesen als Zeitachse mit +10 und +20 YEARS · Fernsehladen HALF · Röhre, deren letzter Punkt in den Topf fällt · der Ring um die Erde · Milch wird Schnee · Kathedrale mit dem leuchtenden Topf · Vorhang, Fenster und das alternde Zimmer · die Leiter aus Licht · SUBSCRIBE, das zum Rad am Papiermodell wird.
+
+## Clips eingesetzt · 31.12.
+- Sechs echte Clips im Film angesehen (Einflug, Bild, Name, Ausflug), auch 7.30 → 7.31 → 7.32. Burned-in-Logos, Namensschilder und die rote Uhr sind weggeschnitten.
+- Behoben: Vor dem ersten Wort stand das Clipbild bis zu 2,3 s still. Jetzt laufen 2,5 s der Quelle stumm davor (`lead` in `film.mjs`). Bei 7.30 → 7.31 fehlte das Bild im Übergang, weil der Bausatz erst 1,5 s vorher lud, jetzt 3 s.
+- Wortlaut aus dem fertigen Mix zurückgeschrieben: stimmt mit den Untertiteln überein.
+
+**Motion-Kritik ✓ – frei zum Render**
