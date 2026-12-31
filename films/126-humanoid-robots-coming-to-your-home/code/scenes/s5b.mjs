@@ -119,7 +119,8 @@ function yourFather(ctx, t, s) {
 function party(ctx, t, s, more = {}) {
   const [love, birthday] = [said(s, '5.48', 'love'), said(s, '5.48', 'birthday')];
   const blow = (at) => run(t, at, at + 0.16) * (1 - run(t, at + 0.75, at + 1.0));
-  yourBirthday(ctx, t, { blow: Math.max(0.9 * blow(love + 0.15), blow(birthday - 0.05)), hat: Math.sin(12 * (t - birthday)) * Math.exp(-3 * Math.max(0, t - birthday)) * (t > birthday ? 1 : 0), ...more });
+  const beat = (t - love - 0.1) / (birthday - love - 0.2); // each time you blow he sways away from you
+  yourBirthday(ctx, t, { beat, blow: Math.max(0.9 * blow(love + 0.15), blow(birthday - 0.05)), hat: Math.sin(12 * (t - birthday)) * Math.exp(-3 * Math.max(0, t - birthday)) * (t > birthday ? 1 : 0), ...more });
 }
 /** 5.49: one stranger after another */
 function whoRings(ctx, t, s) {

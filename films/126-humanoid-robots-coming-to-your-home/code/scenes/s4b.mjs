@@ -1,6 +1,6 @@
 // Part 4b, 4.48 to 4.82: Aya in Tokyo, the eyes that light up, the one who said hello, and Henry with the little girl in his family.
 import { bk, clamp, form, lin, mix, q4, rgba, s2, sh, spoken, stage, W, H } from '../../../../bausatz/index.mjs';
-import { ayaAtWindow, BALL_R, behindTheBall, besideTheLight, blindGoesUp, cardToWindow, clipInField, coneOfEyes, EYES_CLOSE, fallingLetter, fighterHand, HENRY_VIEWS, HUB_AT, henryDay, hisLight, inRoom, LET_GO, letterBoard, lightToPool, nameOnTheMast, onCounter, onItsPage, onOneShoulder, outOfHisChest, overTheRoofs, ownDoor, pastThePost, playedBack, rideAt, RIGHT_EYES, RING, saltToSign, saltWord, screenField, SCREWED, screwToWheel, SHELF, sideBySide, SUN_FALL, someoneYouKnow, STAYS, sumoHall, threadToHisBack, throughTheGap, throughThePane, ticketAndCard, toyShelf, underLantern, underTheHem, underTheTowel, upTheMast, visitorAt } from '../lib/s4b_parts.mjs';
+import { ayaAtWindow, BALL_R, behindTheBall, besideTheLight, blindGoesUp, cardToWindow, clipInField, clipToAttic, coneOfEyes, EYES_CLOSE, fallingLetter, fighterHand, HENRY_VIEWS, HUB_AT, henryDay, hisLight, inRoom, LET_GO, letterBoard, lightToPool, nameOnTheMast, onCounter, onItsPage, onOneShoulder, outOfHisChest, overTheRoofs, ownDoor, pastThePost, playedBack, rideAt, RIGHT_EYES, RING, saltToSign, saltWord, screenField, SCREWED, screwToWheel, SHELF, sideBySide, SUN_FALL, someoneYouKnow, STAYS, sumoHall, threadToHisBack, throughTheGap, throughThePane, ticketAndCard, toyShelf, underLantern, underTheHem, underTheTowel, upTheMast, visitorAt } from '../lib/s4b_parts.mjs';
 import { betweenViews } from '../lib/henry.mjs';
 import { stillThere } from '../lib/hook_parts.mjs';
 import { box, faded, within } from '../lib/s4a_parts.mjs';
@@ -341,11 +341,11 @@ export default (T) => [
   {
     id: '4.64',
     pre: 0.98,
-    fromClip: backFrom([560, 250, 800]),
+    fromClip: { k: 'fn', lead: 0.12, dur: 0.95, fn: (ctx, u, clip, after) => clipToAttic(ctx, [560, 250, 800], u, after, clip) },
     draw(ctx, t, s) {
       const [stranger, somewhere, looking, robot] = [s.w('stranger'), s.w('somewhere'), s.w('looking'), s.w('robot')];
       overTheRoofs(ctx, t, {
-        here: bk(lin(s.a + 0.78, stranger + 0.35, t), 0.7), out: q4(lin(stranger + 0.45, looking + 0.1, t)), line: lin(somewhere + 0.3, looking + 0.35, t), eyes: 0.35 + 0.65 * s2(lin(looking + 0.2, looking + 0.55, t)),
+        lamp: s2(lin(s.a + 0.28, s.a + 0.55, t)), glare: 1 - s2(lin(s.a + 0.55, s.a + 1.05, t)), here: bk(lin(s.a + 0.86, stranger + 0.38, t), 0.7), out: q4(lin(stranger + 0.45, looking + 0.1, t)), line: lin(somewhere + 0.3, looking + 0.35, t), eyes: 0.35 + 0.65 * s2(lin(looking + 0.2, looking + 0.55, t)),
         turn: -0.35 * (1 - s2(lin(looking - 0.2, looking + 0.4, t))), nod: 0.06 * Math.sin(1.4 * t), second: s2(lin(robot + 0.15, s.b + 0.1, t)),
       });
     },

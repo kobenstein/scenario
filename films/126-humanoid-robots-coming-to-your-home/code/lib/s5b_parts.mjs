@@ -11,6 +11,7 @@ import { FOLD, foldAndPat, patTowel } from './hands_fold.mjs';
 import { WHO } from './look.mjs';
 import { worn } from './hands_together.mjs';
 import * as home from './home.mjs';
+import { CHAIN } from './home_hall.mjs';
 import { humanInside, productSign } from './s1a_parts.mjs';
 import { bellOf, bellPlate, endlessWall, plateButton } from './doorwall.mjs';
 import { youInside } from './s3_parts.mjs';
@@ -118,11 +119,13 @@ const lone = (grown, dive = 0) => {
 };
 const nobodySocket = (grown) => lone(grown).socket;
 const HUNG = { l: 0.9, top: 0.4, shade: 0.7 };
+/** Where the lower end of the thread swings to, below the socket `top` in his back. Positive = to the left, like the things on it */
+const threadEnd = (top, { swing = 0, grown = 0 }, small = mix(1, 0.6, grown)) => [top[0] - Math.sin(swing) * 210 * small, mix(LONE.end, top[1] + 383 * small, grown)];
 /** The thread from the socket in his back, and what hangs on it. line 0..1, end = [x, y] if it is somewhere else than it would swing to */
 function nobodyThread(ctx, t, { level = 0, grown = 0, dive = 0, swing = 0, line = 1, things = true, end = null }) {
   const { socket: top, h } = lone(grown, dive);
   const small = mix(1, 0.6, grown) * (h / lone(grown).h);
-  const [x, y] = end ?? [top[0] + Math.sin(swing) * 210 * small, mix(LONE.end, top[1] + 383 * small, grown)];
+  const [x, y] = end ?? threadEnd(top, { swing, grown }, small);
   faded(ctx, Number(line), (c) => {
     form(c, (q) => q.arc(...top, 9 * small, 0, 7), '#10143f', sh(top[0] - 9, top[1] - 9, top[0] + 4, top[1] + 4, '#8d92d6', 0.9));
     thread(c, top, [x, y], { glow: 0.25, slack: 0, width: 4.4 * small });
@@ -602,73 +605,91 @@ function hisSign(c, a = 1) {
 }
 
 // ═════════════════════════ 5.29 → 5.30 · the chain becomes the thread ═════════════════════════
-// Where things are in hall({ view: 'gap' }), in px: the gap, the hinge, the end of the chain on the casing, the knob in the rail and the hole it comes out of
-const GAP = { x0: 932, x1: 1167, hinge: 1955, post: [889, 658], knob: [1371, 672], hole: [LONE.x, 674], rail: [1231, 654, 1386, 693], k: 341 };
-const BRASS = ['#4a3629', '#9f7c4b', '#ebdaa4'];
-/** The hall without its chain, in two halves: the wall with the casing goes past us on the left, the leaf swings away on the right. open 0..1 */
-function doorGivesWay(ctx, picture, open) {
-  const q = picture.width / W;
-  const covered = (x0, x1, y0, y1, from) => ctx.drawImage(picture, x0 * q, from * q, (x1 - x0) * q, (y1 - y0) * q, x0, y0, x1 - x0, y1 - y0); // a spot of the same wall lies over the chain
-  const half = (x0, x1, move, extra) => {
+/** The hall of 5.29 and where things are in it, in px: the ends of the chain, its hole, its scale and its brass, the rail with its slot, the gap from x0 to x1 and the hinge of the leaf */
+const CHAINED = () => memo('s5b chained', () => {
+  const { at, L } = home.hall({ view: 'gap', open: 0.3, chain: 1, light: 'cold', glow: 'moon' });
+  const { width } = home.LEAF;
+  const [far, near] = CHAIN.rail.map((from) => width - from);
+  const strip = (u0, u1, v) => [[u0, v], [u1, v], [u1, -v], [u0, -v]].map(([u, up]) => at.onLeaf(u, CHAIN.v + up, 0.02));
+  const [post, knob, hole] = [at.post, at.knob, at.lock].map(({ x, y }) => [x, y]);
+  return {
+    post, knob, hole, k: at.knob.k, brass: L.brass,
+    rail: strip(far - 0.05, near + 0.06, 0.045), slot: strip(far, near, 0.011), middle: at.onLeaf(width, CHAIN.v)[1],
+    x0: at.door.x0, x1: at.onLeaf(width, 0)[0], hinge: at.onLeaf(0, 0)[0],
+  };
+});
+/** The same hall without its chain: a strip of what is right above lies over it, the plate and the rail are bare */
+function bareHall(before) {
+  const [page, c] = memo('s5b hall page', () => canvas(W, H));
+  const { post, knob, hole, k, rail, slot, middle, brass: [dark, base, lit] } = CHAINED();
+  c.reset();
+  before(c);
+  const [x0, x1] = [post[0], rail[1][0] + 2];
+  const [y0, y1] = [x0, x1].map((x) => mix(post[1], knob[1], (x - post[0]) / (knob[0] - post[0])));
+  within(c, [[x0, y0 - 10], [x1, y1 - 10], [x1, y1 + 10], [x0, y0 + 10]], (q) => q.drawImage(page, 0, 34, W, H));
+  form(c, (q) => q.roundRect(post[0] - 0.05 * k, post[1] - 0.075 * k, 0.1 * k, 0.15 * k, 0.02 * k), base, sh(0, post[1] - 0.08 * k, 0, post[1], lit), sh(0, post[1] + 0.08 * k, 0, post[1] + 0.02 * k, dark));
+  form(c, rail, base, sh(0, middle - 0.05 * k, 0, middle, lit), sh(0, middle + 0.05 * k, 0, middle + 0.01 * k, dark));
+  form(c, slot, P.ink);
+  form(c, (q) => q.arc(...hole, 0.024 * k, 0, 7), P.ink);
+  return page;
+}
+/** The hall in two halves: the wall with the casing goes past us on the left, the leaf swings away on the right. open 0..1 */
+function doorGivesWay(ctx, page, open) {
+  const gap = CHAINED();
+  const half = (x0, x1, at, scale, from) => {
     ctx.save();
-    ctx.translate(...move[0]);
-    ctx.scale(...move[1]);
-    ctx.translate(-move[2], -540);
+    ctx.translate(at, 540);
+    ctx.scale(...scale);
+    ctx.translate(-from, -540);
     ctx.beginPath();
     ctx.rect(x0, -500, x1 - x0, H + 1000);
     ctx.clip();
-    ctx.drawImage(picture, 0, 0, W, H);
-    extra();
+    ctx.drawImage(page, 0, 0, W, H);
+    if (x0 > 0) form(ctx, rect(gap.x1 - 9, -500, W + 40, H + 500), rgba('#070a2c', 0.6 * open));
     ctx.restore();
   };
   const near = 1 + 0.7 * open;
-  half(-40, GAP.x0, [[-GAP.x0 * near * open * 1.04, 540], [near, near], 0], () => covered(907, GAP.x0, 640, 680, 590));
+  half(-40, gap.x0, -gap.x0 * near * open * 1.04, [near, near], 0);
   const turned = Math.cos(1.6 * open);
-  if (turned < 0.02) return;
-  half(GAP.x1, W + 40, [[mix(GAP.hinge, W + 160, open), 540], [turned, 1 + 0.3 * open], GAP.hinge], () => {
-    covered(GAP.x1, GAP.rail[0], 640, 700, 575);
-    const [x0, y0, x1, y1] = GAP.rail;
-    form(ctx, rect(...GAP.rail), BRASS[1], sh(0, y0 - 1, 0, GAP.hole[1], BRASS[2]), sh(0, y1 + 1, 0, GAP.hole[1] + 4, BRASS[0]));
-    form(ctx, rect(x0 + 18, GAP.hole[1] - 5, x1 - 14, GAP.hole[1] + 3), P.ink);
-    form(ctx, (c) => c.arc(GAP.hole[0], GAP.hole[1], 0.024 * GAP.k, 0, 7), P.ink);
-    form(ctx, rect(GAP.x1 - 9, -500, W + 40, H + 500), rgba('#070a2c', 0.6 * open));
-  });
+  if (turned >= 0.02) half(gap.x1, W + 40, mix(gap.hinge, W + 160, open), [turned, 1 + 0.3 * open], gap.hinge);
 }
-/** Brass links from the knob to the end that was on the casing. thin 0..1 = they become as fine as the thread */
-function looseChain(ctx, knob, end, { thin = 0, slack = 0, bend = 0 }) {
+/** Brass links from the end that was on the casing to the knob. thin 0..1 = they become as fine as the thread */
+function looseChain(ctx, knob, end, { thin = 0, bend = 0 }) {
+  const { k, brass } = CHAINED();
   const long = Math.hypot(end[0] - knob[0], end[1] - knob[1]) || 1;
   const [nx, ny] = [(end[1] - knob[1]) / long, (knob[0] - end[0]) / long];
-  const line = [0, 0.2, 0.4, 0.6, 0.8, 1].map((u) => [mix(end[0], knob[0], u) + nx * bend * Math.sin(Math.PI * u), mix(end[1], knob[1], u) + ny * bend * Math.sin(Math.PI * u) + 4 * u * (1 - u) * slack]);
-  home.chainLinks(ctx, line, mix(0.062 * GAP.k, 5, thin), BRASS);
-  for (const [[x, y], r] of [[end, 0.024], [knob, 0.03]]) form(ctx, (c) => c.arc(x, y, r * GAP.k * mix(1, 0.3, thin), 0, 7), BRASS[1], sh(x - 7, y - 8, x + 3, y + 3, BRASS[2]), sh(x + 7, y + 10, x, y, BRASS[0]));
+  const line = [0, 0.2, 0.4, 0.6, 0.8, 1].map((u) => [mix(end[0], knob[0], u) + nx * bend * Math.sin(Math.PI * u), mix(end[1], knob[1], u) + ny * bend * Math.sin(Math.PI * u)]);
+  home.chainLinks(ctx, line, mix(0.062 * k, 5, thin), brass);
+  for (const [[x, y], r] of [[end, 0.024], [knob, 0.03]]) form(ctx, (c) => c.arc(x, y, r * k * mix(1, 0.3, thin), 0, 7), brass[1], sh(x - 7, y - 8, x + 3, y + 3, brass[2]), sh(x + 7, y + 10, x, y, brass[0]));
 }
 /** 5.29 → 5.30: the chain comes off the casing, swings over to the right and hangs. The door gives way, behind it is the night, and the chain is the thread in his back */
 export function chainToThread(ctx, u, before, t, s) {
-  const now = nobodyNow(t, s);
   if (u <= 0) { before(ctx); return; }
+  const now = nobodyNow(t, s);
+  const { post, knob: held, hole, x0, x1 } = CHAINED();
   const open = s2(lin(0.24, 0.8, u));
   const landed = s2(lin(0.7, 1, u));
   const thin = s2(lin(0.44, 0.86, u));
   const dark = s2(lin(0.04, 0.3, u)); // what stood before the door goes under in the night
   const thread = s2(lin(0.78, 0.98, u));
-  const picture = memo('s5b hall page', () => canvas(W, H));
-  if (open < 1) { const [, c] = picture; c.reset(); before(c); }
+  const page = open < 1 && bareHall(before);
   nobodyThere(ctx, t, { ...now, line: 0, things: false });
-  if (dark < 1) faded(ctx, 1 - dark, (c) => within(c, rect(GAP.x0 - 2, 0, GAP.x1 + 2, H), (q) => q.drawImage(picture[0], 0, 0, W, H)));
-  if (open < 1) doorGivesWay(ctx, picture[0], open);
-  const swing = now.swing * landed;
+  if (dark < 1) faded(ctx, 1 - dark, (c) => within(c, rect(x0 - 2, 0, x1 + 2, H), (q) => q.drawImage(page, 0, 0, W, H)));
+  if (open < 1) doorGivesWay(ctx, page, open);
   // the end falls like a pendulum, runs past the plumb line and comes back
+  const [far, taut] = [Math.hypot(held[0] - post[0], held[1] - post[1]), Math.atan2(held[1] - post[1], held[0] - post[0])];
   const fall = lin(0.05, 0.36, u);
-  const angle = Math.PI / 2 + (Math.PI / 2 + 0.03) * (u < 0.36 ? Math.cos((Math.PI / 2) * fall ** 1.5) : -0.42 * Math.exp(-4.4 * (u - 0.36)) * Math.sin(15 * (u - 0.36))) * (1 - landed) - swing;
+  const angle = Math.PI / 2 + (Math.PI / 2 + taut) * (u < 0.36 ? Math.cos((Math.PI / 2) * fall ** 1.5) : -0.42 * Math.exp(-4.4 * (u - 0.36)) * Math.sin(15 * (u - 0.36))) * (1 - landed);
   const top = nobodySocket(now.grown);
   const up = s2(lin(0.5, 0.96, u));
   const slide = s2(lin(0.02, 0.24, u));
-  const knob = [mix(mix(GAP.knob[0], GAP.hole[0], slide), top[0], up), mix(mix(GAP.knob[1], GAP.hole[1], slide), top[1], up)];
-  const long = mix(mix(482, 345, s2(lin(0.05, 0.36, u))) + 100 * s2(lin(0.38, 0.5, u)), LONE.end - top[1], up); // for a moment its end is below the picture, and brings up what hangs on it
-  const end = [knob[0] + Math.cos(angle) * long, knob[1] + Math.sin(angle) * long];
-  faded(ctx, 1 - thread, (c) => looseChain(c, knob, end, { thin, slack: 7 * (1 - lin(0, 0.1, u)), bend: 60 * Math.sin(Math.PI * lin(0.05, 0.42, u)) }));
-  if (thread > 0) nobodyThread(ctx, t, { ...now, swing, end, line: thread, things: false });
-  if (u > 0.5) leftBehind(ctx, end, 216, 1.25 * (Math.PI / 2 - angle), 1, { ...HUNG, r: mix(0.4, 1, now.level) });
+  const knob = [0, 1].map((i) => mix(mix(held[i], hole[i], slide), top[i], up));
+  const long = mix(mix(far, 345, s2(lin(0.05, 0.36, u))) + 100 * s2(lin(0.38, 0.5, u)), LONE.end - top[1], up); // for a moment its end is below the picture, and brings up what hangs on it
+  const rest = threadEnd(top, now);
+  const end = [knob[0] + Math.cos(angle) * long, knob[1] + Math.sin(angle) * long].map((value, i) => mix(value, rest[i], landed));
+  faded(ctx, 1 - thread, (c) => looseChain(c, knob, end, { thin, bend: 60 * Math.sin(Math.PI * lin(0.05, 0.42, u)) }));
+  if (thread > 0) nobodyThread(ctx, t, { ...now, end, line: thread, things: false });
+  if (u > 0.5) leftBehind(ctx, end, 216, 1.25 * (Math.PI / 2 - angle + now.swing * landed), 1, { ...HUNG, r: mix(0.4, 1, now.level) });
 }
 
 // ═════════════════════════ 5.40 · free ═════════════════════════
@@ -1118,8 +1139,13 @@ const alongLine = (line, u) => {
   const v = clamp((go - far[i - 1]) / (far[i] - far[i - 1] || 1));
   return [mix(line[i - 1][0], line[i][0], v), mix(line[i - 1][1], line[i][1], v)];
 };
-/** Where the string of pennants hangs, u 0..1 from left to right: over his shoulders like a scarf */
-const stringAt = (u, sway) => { const line = memo('s5b party string', () => spline([[-40, 168], [330, 306], [640, 356], [850, 402], [1060, 344], [1230, 236], [1370, 122], [1960, -60]], 16)); const p = alongLine(line, u); return [p[0], p[1] + sway * Math.sin(9 * u)]; };
+/** Where the string of pennants hangs, u 0..1 from left to right: over his shoulders like a scarf. moved = how far his left and his right shoulder are from where it was hung, [[x, y], [x, y]] */
+function stringAt(u, sway, [left, right]) {
+  const line = memo('s5b party string', () => spline([[-40, 168], [330, 322], [640, 389], [850, 435], [1060, 377], [1230, 256], [1370, 128], [1960, -60]], 16));
+  const [x, y] = alongLine(line, u);
+  const [a, b] = [s2(lin(200, 640, x)) * lin(1060, 640, x), lin(640, 1060, x) * s2(lin(1400, 1060, x))];
+  return [x + a * left[0] + b * right[0], y + a * left[1] + b * right[1] + sway * Math.sin(9 * u)];
+}
 /** Bits of coloured paper sail down, few and slow */
 function paperBits(ctx, t) {
   const chance = prng(77);
@@ -1161,18 +1187,22 @@ const toFarRoom = (near) => {
   return { zoom, past: zoom ** 2, at: [mix(from[0], to[0], go), mix(from[1], to[1], go)] }; // past = how fast the room goes by, faster than what is out there
 };
 const FLAGS = ['#efe5d6', '#3f63c9', '#d9825a', '#2f8f9c', '#8a4f9c'];
-const stooping = (t) => ({ ...STAND.stoop, t, turn: -0.42, nod: 0.5, tilt: -0.06, l: 1, r: 0.3, light: '#ffe2b4', shade: 0.65, ground: 0.8 });
+const STOOPED = { ...STAND.stoop, crouch: 0.5, turn: -0.42, nod: 0.5, tilt: -0.06, l: 1, r: 0.3, light: '#ffe2b4', shade: 0.65, ground: 0.8 };
+/** He dances as far as the ceiling lets him: from one leg to the other and back in one beat, his head comes a moment later */
+const dancing = (t, beat) => { const go = 2 * Math.PI * beat; return { ...STOOPED, t, sway: 26 * Math.sin(go), lean: 0.05 * Math.sin(go), tilt: STOOPED.tilt + 0.3 * Math.sin(go - 0.6), crouch: STOOPED.crouch + 0.04 * Math.cos(2 * go) }; };
+/** What he wears moves with him: [left shoulder, right shoulder] in px, roll of his head in radians */
+const wearing = (him) => { const { shoulders: { left, right }, eyes: [a, b] } = giantAt(PARTY.x, PARTY.y, PARTY.h, him); return { shoulders: [left, right], roll: Math.atan2(b[1] - a[1], b[0] - a[0]) }; };
 /** Where he is on the way from the shelf to the party, come 0..1 */
 const underTheCeiling = (come) => { const go = s2(lin(0, 0.86, come)); return Object.fromEntries(['x', 'y', 'h'].map((key) => [key, mix(AT_SHELF[key], PARTY[key], go)])); };
 /**
- * 5.48. blow 0..1 = your paper horn unrolls · near 0..1 = the camera goes along his thread, out of the window and up to the hospital
+ * 5.48. blow 0..1 = your paper horn unrolls · beat = he dances, 1 = there and back · near 0..1 = the camera goes along his thread, out of the window and up to the hospital
  * come 0..1 = the crooked shelf of 5.47 is the crooked garland: 0 = he still stands there with the spirit level, was = what thatShelf had there: { falls, slide, no }
  */
-export function yourBirthday(ctx, t, { blow = 0, hat = 0, near = 0, come = 1, was = {} }) {
+export function yourBirthday(ctx, t, { blow = 0, beat = 0, hat = 0, near = 0, come = 1, was = {} }) {
   if (come < 1) shelfWall(ctx);
   asOne(ctx, come < 1 ? s2(lin(0.08, 0.6, come)) : 1, (c) => theRoom(c, t, near, underTheCeiling(come)));
   const { at: [ax, ay], past } = toFarRoom(near);
-  if (ax + (1300 - FAR_ROOM[0]) * past > 0) placed(ctx, [ax, ay], past, FAR_ROOM, (c) => theParty(c, t, { blow, hat, come, was }));
+  if (ax + (1300 - FAR_ROOM[0]) * past > 0) placed(ctx, [ax, ay], past, FAR_ROOM, (c) => theParty(c, t, { blow, beat, hat, come, was }));
 }
 /** What is behind him: the window, his thread out to the bright room, small lamps */
 function theRoom(ctx, t, near, him) {
@@ -1193,16 +1223,18 @@ function theRoom(ctx, t, near, him) {
   thread(ctx, [mix(ax, back[0], far), mix(ay, back[1], far)], [ax - 0.7 * half * zoom, ay], { slack: 0.16, sway: 6 * Math.sin(1.1 * t), glow: 0.9, pulse: (0.45 * t) % 1, width: 5 * zoom });
 }
 /** The board sags and is the string, its books tip over it and hang down as pennants */
-function garland(ctx, t, { blow, come, falls = 1 }) {
+function garland(ctx, t, { blow, come, moved, falls = 1 }) {
   const sway = 6 * Math.sin(1.3 * t);
   const [cos, sin] = [Math.cos(SHELF_TILT), Math.sin(SHELF_TILT)];
   const onBoard = (along, up = 0) => [SHELF.x0 + along * cos + up * sin, SHELF.y0 + along * sin - up * cos];
-  const line = Array.from({ length: 49 }, (_, i) => { const share = bk(lin(0.04 + 0.1 * Math.abs(i - 24) / 24, 0.92, come), 0.7); const [a, b] = [onBoard((i / 48) * SHELF_LONG, -18), stringAt(i / 48, sway)]; return [mix(a[0], b[0], share), mix(a[1], b[1], share)]; });
+  const line = Array.from({ length: 49 }, (_, i) => { const share = bk(lin(0.04 + 0.1 * Math.abs(i - 24) / 24, 0.92, come), 0.7); const [a, b] = [onBoard((i / 48) * SHELF_LONG, -18), stringAt(i / 48, sway, moved)]; return [mix(a[0], b[0], share), mix(a[1], b[1], share)]; });
   const thin = s2(lin(0.02, 0.5, come));
   ctx.strokeStyle = mixHex('#a9724e', '#fff3da', thin); ctx.lineWidth = mix(36, 4, thin); ctx.beginPath(); line.forEach((p) => ctx.lineTo(...p)); ctx.stroke();
   for (let n = 0; n < 15; n++) {
     const [a, b] = [line[3 * n + 1], line[3 * n + 3]];
     const pennant = { turn: Math.atan2(b[1] - a[1], b[0] - a[0]), w: Math.hypot(b[0] - a[0], b[1] - a[1]) };
+    const between = [line[3 * n + 2][0] - a[0], line[3 * n + 2][1] - a[1]]; // its edge follows the string where that bends
+    const [mx, my] = [between[0] * Math.cos(pennant.turn) + between[1] * Math.sin(pennant.turn), between[1] * Math.cos(pennant.turn) - between[0] * Math.sin(pennant.turn)];
     const book = come < 1 && BOOKS[n - 1];
     const tip = book ? s2(lin(0.08 + 0.05 * n, 0.55 + 0.05 * n, come)) : 1;
     const w = book ? mix(book[1], pennant.w, tip) : pennant.w;
@@ -1212,15 +1244,20 @@ function garland(ctx, t, { blow, come, falls = 1 }) {
     if (Math.abs(high) < 2) continue;
     const colour = book ? mixHex(book[3], FLAGS[n % 5], tip) : FLAGS[n % 5];
     const blown = (0.06 * Math.sin(2 * t + 3 * n + 1) + 0.3 * blow * Math.exp(-(((at[0] - 560) / 260) ** 2))) * tip;
-    placed(ctx, at, 1, [0, 0], (c) => form(c, [[0, 0], [w, 0], [mix(w, w / 2, tip) + 70 * blown, high], [mix(0, w / 2, tip) + 70 * blown, high]], colour, sh(-10, 0, w * 0.8, 0, mixHex(colour, '#fff6dc', 0.7), 0.7)), mix(SHELF_TILT + lean, pennant.turn, tip));
+    placed(ctx, at, 1, [0, 0], (c) => form(c, [[0, 0], [mix(w / 2, mx, tip), my * tip], [w, 0], [mix(w, w / 2, tip) + 70 * blown, high], [mix(0, w / 2, tip) + 70 * blown, high]], colour, sh(-10, 0, w * 0.8, 0, mixHex(colour, '#fff6dc', 0.7), 0.7)), mix(SHELF_TILT + lean, pennant.turn, tip));
   }
 }
 /** He, too tall for your room, with a hat and pennants; and you */
-function theParty(ctx, t, { blow, hat, come, was }) {
+function theParty(ctx, t, { blow, beat, hat, come, was }) {
   const { x, y, h } = underTheCeiling(come);
+  const there = s2(lin(0.02, 0.9, come));
+  const dance = dancing(t, beat);
   const door = lin(0, 0.4, come); // the little door shuts, and is only a chest again
-  const him = come < 1 ? { ...mixPose(measuring(t, was.no), stooping(t), s2(lin(0.02, 0.9, come))), chest: door < 1 ? { ...inHisChest(father('lean', t, { yaw: 14 + 16 * was.no })), open: 1 - s2(lin(0, 0.7, door)), light: 1 - door, seam: 1 - lin(0.6, 1, door) } : null } : stooping(t);
+  const him = come < 1 ? { ...mixPose(measuring(t, was.no), dance, there), chest: door < 1 ? { ...inHisChest(father('lean', t, { yaw: 14 + 16 * was.no })), open: 1 - s2(lin(0, 0.7, door)), light: 1 - door, seam: 1 - lin(0.6, 1, door) } : null } : dance;
   const { head, hands: { right } } = giantAt(x, y, h, { ...him, chest: null });
+  const [rest, now] = [memo('s5b party at rest', () => wearing(STOOPED)), wearing(dance)];
+  const moved = now.shoulders.map((shoulder, i) => shoulder.map((value, j) => there * (value - rest.shoulders[i][j])));
+  const roll = now.roll - rest.roll;
   if (come < 1) asOne(ctx, 1 - lin(0.08, 0.18, come), (c) => crookedShelf(c, t, was.falls, { off: [0, 3000, 0] }));
   onItsPage(ctx, (q) => giant(q, x, y, h, him));
   const down = lin(0, 0.46, come);
@@ -1229,12 +1266,14 @@ function theParty(ctx, t, { blow, hat, come, was }) {
     if (down < 0.3) fistOver(ctx, x, y, h, him, right.grip);
     crookedShelf(ctx, t, was.falls, { board: false, off: [420 * down, 1500 * down * down, 1.5 * down] });
   }
-  placed(ctx, [head.x - 0.16 * head.r, head.y - 0.98 * head.r - 520 * (1 - bk(lin(0.62, 1, come), 0.8))], 1, [0, 0], (c) => { // far too small
+  const [hx, hy] = [-0.16 * head.r, -0.98 * head.r];
+  const drop = 520 * (1 - bk(lin(0.62, 1, come), 0.8));
+  placed(ctx, [head.x + hx * Math.cos(roll) - hy * Math.sin(roll), head.y + hx * Math.sin(roll) + hy * Math.cos(roll) - drop], 1, [0, 0], (c) => { // far too small
     form(c, [[-34, 8], [34, 8], [2, -92]], '#d9825a', sh(-40, 0, 6, 0, '#ffd9b0', 0.8), sh(40, 0, 10, 0, '#7a3c50', 0.6));
     for (const [a, b] of [[-20, 10], [-46, 22]]) form(c, [[-34 + (a + 46) * 0.25 + 4, b - 24], [30 - (a + 46) * 0.3, b - 38], [27 - (a + 46) * 0.3, b - 50], [-30 + (a + 46) * 0.25 + 4, b - 36]], '#fff3da');
     form(c, (q) => q.arc(2, -96, 11, 0, 7), '#fff3da', orb(-1, -99, 11, '#ffffff', 0.9));
-  }, -0.2 + 0.05 * Math.sin(2.3 * t) + 0.1 * hat);
-  const string = (c) => garland(c, t, { blow, come, falls: was.falls });
+  }, -0.2 + roll + 0.05 * Math.sin(2.3 * t) + 0.1 * hat);
+  const string = (c) => garland(c, t, { blow, come, moved, falls: was.falls });
   if (come < 0.1) asOne(ctx, lin(0, 0.1, come), string); // for a moment it is still the shelf behind his hand
   else string(ctx);
   faded(ctx, lin(0.6, 1, come), (c) => paperBits(c, t));
