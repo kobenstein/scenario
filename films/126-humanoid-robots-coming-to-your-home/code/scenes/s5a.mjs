@@ -115,9 +115,9 @@ export default () => [
       const [bigger, job, being, no, machine, one] = [said(s, '5.12', 'bigger'), said(s, '5.12', 'job'), said(s, '5.12', 'being'), said(s, '5.12', 'no machine'), said(s, '5.12', 'machine'), said(s, '5.13', 'one')];
       const up = (at) => lin(at, at + 0.3, t);
       noBiggerJob(ctx, t, {
-        names: { dishes: up(bigger - 0.05), laundry: up(bigger + 0.17), bathroom: up(job + 0.08), being: up(being + 0.42) },
+        names: { dishes: up(bigger - 0.05), laundry: up(bigger + 0.17), bathroom: up(job + 0.08), being: up(being + 0.2) },
         grow: lin(job + 0.15, being + 0.55, t), two: s2(lin(no - 0.35, no + 0.1, t)), near: 0.06 * lin(s.a, no - 0.5, t) + 0.86 * s2(lin(no - 0.5, machine + 0.75, t)) + 0.08 * lin(machine + 0.6, s.b + 0.3, t),
-        climb: lin(machine + 0.2, s.b + 0.9, t) * 0.5 + 0.12 * lin(machine - 0.1, machine, t), going: 1, points: s2(lin(one - 0.35, one + 0.1, t)),
+        climb: glide(t, [[machine + 0.2, 0], [machine + 1.4, 0.28], [one + 0.2, 0.46], [s.b + 0.1, 0.57], [s.b + 0.8, 0.62]]), points: s2(lin(one - 0.35, one + 0.1, t)),
       });
     },
   },

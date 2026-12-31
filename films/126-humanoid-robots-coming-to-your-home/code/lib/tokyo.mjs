@@ -5,7 +5,7 @@
 //   little(ctx, x, y, h, { yaw: 30, eyes: 1, wave: 1, t })     the whole robot. x, y = middle of its underside, h = height
 //   littleAt(x, y, h, { yaw: 30 })                              where its eyes, its chest and its flippers are
 //   twoEyes(ctx, 960, 460, 680, { glow: 1, inside })            only the two eyes, very large
-import { blob, clamp, form, halo, mix, mixHex, orb, P, rgba, s2, scaled, sh } from '../../../../bausatz/index.mjs';
+import { blob, clamp, form, halo, lin, mix, mixHex, orb, P, rgba, s2, scaled, sh } from '../../../../bausatz/index.mjs';
 import { page } from './home_stage.mjs';
 import { nameTag } from './s1a_parts.mjs';
 
@@ -29,7 +29,12 @@ function posture({ yaw = 0, turn = 0, nod = 0, tilt = 0, wave = 0, sway = 0, t =
   /** A spot on the skull, seen from `a` degrees beside the face and `e` degrees above its middle → { x, y, depth } before the head is tilted */
   const onHead = (a, e) => { const [b, c] = [(face + a) * RAD, (e + up) * RAD]; return { x: HEAD.r * Math.sin(b) * Math.cos(c), y: HEAD.y - HEAD.r * Math.sin(c), depth: Math.cos(b) * Math.cos(c) }; };
   const turned = ([x, y]) => { const [dx, dy] = [x - neck[0], y - neck[1]]; const [co, si] = [Math.cos(roll + lean), Math.sin(roll + lean)]; return [neck[0] + dx * co - dy * si + 420 * lean, neck[1] + dx * si + dy * co]; };
-  const eyes = [-1, 1].map((side) => { const at = onHead(side * EYE.aside, 0); return { ...at, wide: clamp(at.depth / Math.cos(EYE.aside * RAD), 0, 1.12) }; });
+  const eyes = [-1, 1].map((side) => { // near the edge of the head it gets narrow, and it stays inside
+    const at = onHead(side * EYE.aside, 0);
+    const wide = clamp(at.depth / Math.cos(EYE.aside * RAD), 0, 1.12);
+    const room = HEAD.r - 1.16 * EYE.rx * APART * wide;
+    return { ...at, x: clamp(at.x, -room, room), wide };
+  });
   const flippers = [-1, 1].map((side, i) => {
     const a = (yaw + side * 90) * RAD;
     const lift = side > 0 ? Math.max(wave, arms[1]) : arms[0];
@@ -61,6 +66,7 @@ export function littleAt(x, y, h, options = {}) {
 /** The height at which the eyes of little() stand `w` px apart: from a close picture of its eyes back to the whole robot */
 export const heightForEyes = (w) => (1000 * w) / APART;
 
+const share = (u) => s2(clamp(u));
 const EGG = [[0, -1], [0.62, -0.79], [0.97, -0.24], [0.94, 0.34], [0.58, 0.85], [0, 1], [-0.58, 0.85], [-0.94, 0.34], [-0.97, -0.24], [-0.62, -0.79]];
 const eyeShape = (x, y, rx, ry) => (c) => blob(c, EGG.map(([u, v]) => [x + u * rx, y + v * ry]), { k: 0.56 });
 
@@ -108,16 +114,20 @@ export function little(ctx, x, y, h, options = {}) {
   const colour = flat ? { base: flat, lit: flat, dark: flat, seam: flat, hole: flat, deep: flat } : look;
   const lit = (...steps) => (flat ? [] : steps);
   const bright = [eyes].flat();
+  const fromLeft = share(0.5 + 2.5 * (l - r)); // 1 = the light comes from the left, 0 = from the right, and it goes over from one to the other
+  const inShade = (at, a) => [[1, fromLeft], [-1, 1 - fromLeft]].filter(([, part]) => part > 0.01).map(([s, part]) => sh(...at(s), colour.dark, a * part)); // the side away from it
   scaled(ctx, x, y, h / 1000, (c) => {
     const flipper = ({ from, to, i, depth }) => {
       if (!has(i ? 'right' : 'left')) return;
       const bend = [mix(from[0], to[0], 0.55), mix(from[1], to[1], 0.55)];
       const length = Math.hypot(to[0] - from[0], to[1] - from[1]) || 1;
       const [nx, ny] = [-(to[1] - from[1]) / length, (to[0] - from[0]) / length];
-      const s = nx * (l >= r ? -1 : 1) > 0 ? 1 : -1; // the side of it that looks at the light
+      const up = share(1.5 * (nx * (1 - 2 * fromLeft) - 0.6 * ny) + 0.5); // how much its side s = 1 looks at the light, which comes from the left or the right, and from above
       const paddle = [[-0.1, 0], [0, -34], [0.32, -52], [0.64, -60], [0.92, -44], [1.08, 0], [0.92, 44], [0.64, 60], [0.32, 52], [0, 34]].map(([u, out]) => [mix(from[0], to[0], u) + nx * out, mix(from[1], to[1], u) + ny * out]);
+      const sides = [[1, up], [-1, 1 - up]].filter(([, a]) => a > 0.01);
       form(c, (q) => blob(q, paddle), mixHex(colour.base, colour.dark, flat ? 0 : depth < -0.15 ? 0.45 : 0.08), ...lit(
-        sh(bend[0] - s * nx * 60, bend[1] - s * ny * 60, bend[0] + s * nx * 36, bend[1] + s * ny * 36, colour.dark, 0.4 + 0.5 * shade), sh(bend[0] + s * nx * 74, bend[1] + s * ny * 74, bend[0], bend[1], colour.lit, Math.max(l, r))));
+        ...sides.map(([s, a]) => sh(bend[0] - s * nx * 60, bend[1] - s * ny * 60, bend[0] + s * nx * 36, bend[1] + s * ny * 36, colour.dark, a * (0.4 + 0.5 * shade))),
+        ...sides.map(([s, a]) => sh(bend[0] + s * nx * 74, bend[1] + s * ny * 74, bend[0], bend[1], colour.lit, a * Math.max(l, r)))));
     };
     const [far, near] = [...p.flippers].sort((a, b) => a.depth - b.depth);
     const behind = [far, near].filter((f) => f.depth < 0.02);
@@ -126,7 +136,7 @@ export function little(ctx, x, y, h, options = {}) {
     if (has('body')) {
       const w = p.lean * 1;
       const shape = [[372 * w - 118, -400], [372 * w, -424], [372 * w + 118, -400], [300 * w + 176, -300], [120 * w + 208, -150], [196, -34], [140, 0, 1], [-140, 0, 1], [-196, -34], [120 * w - 208, -150], [300 * w - 176, -300]];
-      form(c, (q) => blob(q, shape), colour.base, ...lit(sh(0, 40, 0, -170, colour.dark, 0.35 + 0.5 * shade), sh(l >= r ? 250 : -250, 0, l >= r ? -10 : 10, -60, colour.dark, 0.35 + 0.6 * shade),
+      form(c, (q) => blob(q, shape), colour.base, ...lit(sh(0, 40, 0, -170, colour.dark, 0.35 + 0.5 * shade), ...inShade((s) => [250 * s, 0, -10 * s, -60], 0.35 + 0.6 * shade),
         sh(-226, -200, -70, -190, colour.lit, l), sh(226, -200, 84, -190, colour.lit, r), sh(0, -430, 0, -330, colour.dark, 0.75)));
     }
     before.forEach((f) => (Math.abs(f.depth) < 0.9 ? flipper(f) : null));
@@ -145,11 +155,11 @@ export function little(ctx, x, y, h, options = {}) {
       c.translate(-p.neck[0], -p.neck[1]);
       const R = HEAD.r;
       const knob = (side) => { const a = (p.face + side * 90) * RAD; return { x: (R + 4) * Math.sin(a), depth: Math.cos(a), wide: 0.34 + 0.66 * Math.abs(Math.cos(a)) }; };
-      const drawKnob = ({ x: kx, wide, depth }) => { if (depth < -0.3) return; form(c, (q) => q.ellipse(kx, HEAD.y + 14, 66 * wide, 66, 0, 0, 7), mixHex(colour.base, colour.dark, flat ? 0 : 0.3), ...lit(sh(kx - 70 * wide, HEAD.y - 50, kx + 20, HEAD.y + 20, colour.lit, l), sh(kx + 60 * wide, HEAD.y + 70, kx, HEAD.y + 10, colour.dark, 0.8))); };
+      const drawKnob = ({ x: kx, wide, depth }) => { if (depth < -0.62) return; form(c, (q) => q.ellipse(kx, HEAD.y + 14, 66 * wide, 66, 0, 0, 7), mixHex(colour.base, colour.dark, flat ? 0 : 0.3), ...lit(sh(kx - 70 * wide, HEAD.y - 50, kx + 20, HEAD.y + 20, colour.lit, l), sh(kx + 60 * wide, HEAD.y + 70, kx, HEAD.y + 10, colour.dark, 0.8))); };
       const knobs = [-1, 1].map(knob);
       knobs.filter((q) => q.depth <= 0.05).forEach(drawKnob);
       const skull = [[0, -1.0], [0.56, -0.86], [0.93, -0.42], [1.0, 0.06], [0.86, 0.56], [0.48, 0.88], [0, 0.96], [-0.48, 0.88], [-0.86, 0.56], [-1.0, 0.06], [-0.93, -0.42], [-0.56, -0.86]].map(([u, v]) => [R * u, HEAD.y + R * v]);
-      form(c, (q) => blob(q, skull), colour.base, ...lit(sh(0, HEAD.y + 1.05 * R, 0, HEAD.y + 0.3 * R, colour.dark, 0.3 + 0.5 * shade), sh(l >= r ? 1.05 * R : -1.05 * R, HEAD.y + 0.3 * R, l >= r ? 0.12 * R : -0.12 * R, HEAD.y, colour.dark, 0.3 + 0.62 * shade),
+      form(c, (q) => blob(q, skull), colour.base, ...lit(sh(0, HEAD.y + 1.05 * R, 0, HEAD.y + 0.3 * R, colour.dark, 0.3 + 0.5 * shade), ...inShade((s) => [1.05 * R * s, HEAD.y + 0.3 * R, 0.12 * R * s, HEAD.y], 0.3 + 0.62 * shade),
         sh(-1.1 * R, HEAD.y - 0.5 * R, -0.2 * R, HEAD.y - 0.1 * R, colour.lit, l), sh(1.1 * R, HEAD.y - 0.5 * R, 0.4 * R, HEAD.y - 0.2 * R, colour.lit, r)), (q) => {
         if (flat) return; // the seam of its cap runs round the skull above the eyes
         q.strokeStyle = rgba(colour.seam, 0.8);
@@ -160,16 +170,14 @@ export function little(ctx, x, y, h, options = {}) {
       });
       knobs.filter((q) => q.depth > 0.05).forEach(drawKnob);
       if (!flat) p.eyes.forEach((at, i) => {
-        const wide = at.wide;
-        if (at.depth < 0.12) return;
-        eye(c, at.x, at.y, EYE.rx * APART * wide, EYE.ry * APART, { glow: bright[i] ?? bright[0], look, rim: Math.max(l, r) });
+        if (at.wide > 0.02) eye(c, at.x, at.y, EYE.rx * APART * at.wide, EYE.ry * APART, { glow: bright[i] ?? bright[0], look, rim: Math.max(l, r) });
       });
       c.restore();
       if (!flat) p.eyes.forEach((at, i) => {
         const g = bright[i] ?? bright[0];
-        if (g <= 0 || at.depth < 0.12) return;
+        if (g <= 0 || at.wide <= 0) return;
         const [ex, ey] = p.turned([at.x, at.y]);
-        halo(c, ex, ey, 300, P.amber, 0.6 * g * lamp, { grain: 0.3 });
+        halo(c, ex, ey, 300, P.amber, 0.6 * g * lamp * s2(lin(0, 0.6, at.wide)), { grain: 0.3 });
       });
     }
     before.forEach((f) => (Math.abs(f.depth) >= 0.9 ? flipper(f) : null));

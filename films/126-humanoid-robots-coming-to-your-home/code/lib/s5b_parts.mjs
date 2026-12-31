@@ -427,8 +427,8 @@ export function throughField(ctx, u, before, after, { from, to, turn = 0.46 }) {
     const hold = (zoom - 1) / ((1.12 * W) / w - 1);
     placed(ctx, [mix(x, 960, hold), mix(y, 540, hold)], zoom, [x, y], draw);
   };
-  if (u < turn + 0.05) go(before, from, (Math.min(1, u / turn)) ** 1.7);
-  if (u > turn - 0.05) faded(ctx, lin(turn - 0.05, turn + 0.05, u), () => go(after, to, (1 - Math.max(0, (u - turn) / (1 - turn))) ** 2.2));
+  if (u < turn + 0.05) go(before, from, Math.min(1, u / turn) ** 1.5);
+  if (u > turn - 0.05) faded(ctx, lin(turn - 0.05, turn + 0.05, u), () => go(after, to, (1 - Math.max(0, (u - turn) / (1 - turn))) ** 1.5));
 }
 
 // ═════════════════════════ 5.38, 5.39 · the crossing at noon ═════════════════════════
@@ -760,8 +760,8 @@ export function whoForDoor(ctx, t, { near = 0, through = 0, hand: touch = 1, rim
   if (near > 0.55) faded(ctx, lin(0.55, 0.8, near), (c) => c.drawImage(still('blue wood', (q) => {
     q.drawImage(plate(W, H, (xx, yyy) => clamp(0.34 + 0.3 * Math.exp(-(((xx - 960) / 760) ** 2)) + 0.05 * Math.sin(yyy / 9 + 3 * Math.sin(xx / 260)) + 0.1 * Math.sin(yyy / 57 + Math.sin(xx / 400))), [[0, '#101a5c'], [0.5, '#2546b4'], [1, '#6f97ff']], { grain: 0.4, seed: 73 }), 0, 0);
   }), 0, 0));
-  if (r < 5) return;
-  home.peephole(ctx, x, y, r, { through: (c) => { const k = 1 / (ROUND.r * mix(1.12, 1, Math.max(near - 1, through))) / Math.exp(Math.log(3.4) * through); c.save(); c.scale(k, k); c.translate(-960, -mix(560, 540, through)); if (near > 0.3) beyond(c, t, out); c.restore(); } });
+  if (through < 1) home.peephole(ctx, x, y, r, { through: (c) => { const k = 1 / (ROUND.r * mix(1.12, 1, Math.max(near - 1, through))) / Math.exp(Math.log(3.4) * through); c.save(); c.scale(k, k); c.translate(-960, -mix(560, 540, through)); if (near > 0.3) beyond(c, t, out); c.restore(); } });
+  if (through > 0.5) faded(ctx, lin(0.5, 1, through), (c) => onItsPage(c, (q) => beyond(q, t, out))); // through the glass, and then without it
 }
 /** Fills the frame with what is outside once we are through */
 export const mountains = (ctx, t, walk) => beyond(ctx, t, { lie: 1, walk, home: 1 });
@@ -1035,6 +1035,15 @@ const alongLine = (line, u) => {
 };
 /** Where the string of pennants hangs, u 0..1 from left to right: over his shoulders like a scarf */
 const stringAt = (u, sway) => { const line = memo('s5b party string', () => spline([[-40, 168], [330, 306], [640, 356], [850, 402], [1060, 344], [1230, 236], [1370, 122], [1960, -60]], 16)); const p = alongLine(line, u); return [p[0], p[1] + sway * Math.sin(9 * u)]; };
+/** Bits of coloured paper sail down, few and slow */
+function paperBits(ctx, t) {
+  const chance = prng(77);
+  for (let i = 0; i < 20; i++) {
+    const [x, start, fall, spin, w] = [1370 * chance(), 780 * chance(), 52 + 40 * chance(), 1.6 + 2.2 * chance(), 12 + 8 * chance()];
+    const y = 104 + ((start + fall * t) % 780);
+    faded(ctx, Math.min(lin(104, 160, y), lin(884, 830, y)), (c) => placed(c, [x + 26 * Math.sin(0.9 * t + i), y], 1, [0, 0], (q) => form(q, rect(-w / 2, -0.8 * w * Math.abs(Math.cos(spin * t + i)) - 1, w / 2, 1), ['#fff3da', '#5d80e6', '#e58c5c', '#3fa3a8', '#a868b8'][i % 5]), 0.7 * Math.sin(1.1 * t + 2 * i)));
+  }
+}
 /** blow 0..1 = your paper horn unrolls · pulse = seconds the light runs along his thread */
 export function yourBirthday(ctx, t, { blow = 0, hat = 0 }) {
   ctx.drawImage(still('birthday room', (c) => {
@@ -1082,6 +1091,7 @@ export function yourBirthday(ctx, t, { blow = 0, hat = 0 }) {
     const w = Math.hypot(b[0] - a[0], b[1] - a[1]);
     placed(ctx, a, 1, [0, 0], (c) => { const blown = 0.06 * Math.sin(2 * t + i) + 0.3 * blow * Math.exp(-(((a[0] - 560) / 260) ** 2)); const colour = ['#efe5d6', '#3f63c9', '#d9825a', '#2f8f9c', '#8a4f9c'][((i - 1) / 3) % 5]; form(c, [[0, 0], [w, 0], [w / 2 + 70 * blown, 0.98 * w]], colour, sh(-10, 0, w * 0.8, 0, mixHex(colour, '#fff6dc', 0.7), 0.7)); }, turn);
   }
+  paperBits(ctx, t);
   // you blow, and the paper horn rolls out
   const you = { x: 330, y: 1030, h: 470 };
   personS(ctx, you.x, you.y, you.h, { t, ...WHO.you, arms: 'down', nod: -0.25, l: 0.3, r: 1, shade: 0.55 });
@@ -1155,7 +1165,7 @@ export function underTheSign(ctx, t, { grip = 1, peel = 0, off = 0, open = 0, li
   onItsPage(ctx, (q) => giant(q, x, y, BARE.h, bareHim(t, open, light)));
   if (open > 0) { // a slit of light falls over his chest
     const [slit, wide] = [BARE.x - 140, 300 * s2(open / 0.34)];
-    faded(ctx, lin(0, 0.1, open), (c) => form(c, [[slit, BARE.y - 262], [slit, BARE.y + 262], [slit - 1.5 * wide, H + 20], [slit - 2.2 * wide, H + 20], [slit - 1.3 * wide, BARE.y - 330]], null, sh(slit, BARE.y, slit - 1.08 * wide - 1, BARE.y + 60, '#ffe2a0', 0.75)));
+    faded(ctx, lin(0, 0.1, open), (c) => form(c, [[slit, BARE.y - 262], [slit, BARE.y + 262], [slit - 1.5 * wide, H + 20], [slit - 2.2 * wide, H + 20], [slit - 1.3 * wide, BARE.y - 262 - 0.23 * wide]], null, sh(slit, BARE.y, slit - 1.08 * wide - 1, BARE.y + 60, '#ffe2a0', 0.75)));
     halo(ctx, slit, BARE.y + 40, 460, '#ffd685', 0.5 * light * lin(0, 0.2, open), { grain: 0.35 });
   }
   const w = 2 * PRODUCT[2];
@@ -1319,7 +1329,7 @@ const GATE = { x: 960, top: 429, sill: 620, half: 83.5 }; // his little door in 
 const IN = 2.62; // how close the camera is
 /** From the units of 1.02 into the frame */
 const seenAt = (x, y, z = IN, mid = 560) => [960 + (x - 960) * z, mid + (y - 532) * z];
-export const GATE_AT = [...seenAt(960, 524.5), GATE.half * IN];
+export const gateAt = (near) => { const z = mix(1.9, IN, near); return [...seenAt(960, 524.5, z), GATE.half * z]; };
 export const DESK_LAMP = [...seenAt(925, 470), 40];
 /** The picture on your sheet: this very giant, with the open door and you in it */
 const onYourSheet = () => still('your sheet', (c) => {
@@ -1360,7 +1370,7 @@ export function howItIsMade(ctx, t, { near = 1, turned = 0, pinned = 0, lit = 1,
   if (turned > 0) {
     const u = bk(turned, 0.7);
     const [x0, y0] = at(934, 560);
-    const [x, y] = [mix(x0, 960, u), mix(y0, 584, u)];
+    const [x, y] = [mix(x0, 960, u) + 5 * u * Math.sin(1.3 * t), mix(y0, 584, u) + 6 * u * Math.sin(1.9 * t)];
     const w = mix(110, 960, u);
     const flat = mix(0.12, 1, s2(lin(0.15, 0.9, turned)));
     const h = (w * 9) / 16;
@@ -1369,7 +1379,7 @@ export function howItIsMade(ctx, t, { near = 1, turned = 0, pinned = 0, lit = 1,
       form(c, rect(-w / 2 + 16, -h / 2 + 26, w / 2 + 16, h / 2 + 26), rgba('#0b1040', 0.5));
       form(c, rect(-w / 2 - 22, -h / 2 - 22, w / 2 + 22, h / 2 + 22), '#fff6e2', sh(-w / 2, -h / 2, 0, h / 2, '#ffffff', 0.7), sh(w / 2 + 40, h / 2 + 30, w / 4, 0, '#c9a9b0', 0.5));
       c.drawImage(onYourSheet(), -w / 2, -h / 2, w, h);
-    }, -0.12 * (1 - u) - 0.025);
+    }, -0.12 * (1 - u) - 0.025 + 0.007 * u * Math.sin(1.6 * t));
     const size = 0.31 * w;
     if (turned > 0.25) for (const side of [-1, 1]) { // you hold it out to us
       const o = { look: WHO.you.look, side: side < 0 ? 'left' : 'right', pose: HAND.pinch, yaw: 150, roll: side * -62, elbow: [x + side * (w * 0.5 + 420), y + 760], l: 0.8, r: 0.5, shade: 0.6, t: t + side };
@@ -1388,7 +1398,7 @@ export function howItIsMade(ctx, t, { near = 1, turned = 0, pinned = 0, lit = 1,
       type(c, 'PINNED COMMENT', 0, 206, { size: 38, font: 'sans', weight: 800, sp: 1, align: 'center', color: '#c05a28' });
       form(c, (q) => q.arc(8, 26, 17, 0, 7), rgba('#3a2a5c', 0.4));
       form(c, (q) => q.arc(0, 14, 19, 0, 7), P.g3, orb(-6, 7, 18, '#fff6d0', 0.95));
-    }, 0.045 + 0.09 * Math.sin(11 * pinned) * (1 - pinned));
+    }, 0.045 + 0.09 * Math.sin(11 * pinned) * (1 - pinned) + 0.012 * pinned * Math.sin(2.3 * t));
   }
 }
 const HOME = () => memo('s5b home view', () => ({ x: -2.35, h: 1.55, d: 14.8, yh: 654, f: 2200 }));
