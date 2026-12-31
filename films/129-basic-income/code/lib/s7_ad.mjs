@@ -3,7 +3,7 @@ import { art, form, halo, lin, mix, orb, P, personF, personS, rgba, ring, sh, sp
 import { chances, crowd, jagged, placed, sofa, SOFA, WHO } from './signs.mjs';
 import { filmed, rect, track } from './s4_parts.mjs';
 import { ridge, skyPlate, tree } from './s3a_parts.mjs';
-import { DUSK, EVENING, glow, ground, settle, under } from './s7_parts.mjs';
+import { DUSK, EVENING, glow, ground, held, settle, under } from './s7_parts.mjs';
 
 // ── what runs on the screen, drawn in 1600 × 900 ──
 const TV = { x: 330, y: 70, w: 1260 }; // the screen in the room
@@ -11,13 +11,15 @@ const K = TV.w / 1600;
 const flag = (c, x, tones, sway) => {
   form(c, rect(x - 7, 170, 14, 640), '#b88a48', sh(x - 8, 0, x + 6, 0, '#ffe9b4', 0.9));
   form(c, (q) => q.arc(x, 160, 17, 0, 7), P.g1, orb(x - 5, 154, 18, P.g0, 1));
-  form(c, (q) => { q.moveTo(x, 190); q.bezierCurveTo(x + 90 + sway, 220, x + 100, 420, x + 60 + sway, 700); q.lineTo(x - 22, 720); q.closePath(); }, tones[0], sh(x + 130, 200, x + 30, 330, tones[1], 0.8), sh(x - 30, 0, x + 40, 0, tones[2], 0.7));
+  const cloth = (from, to, lift) => (q) => { q.moveTo(x + from, 186 + lift); q.bezierCurveTo(x + from + 14 + sway * 0.3, 330, x + from - 16 + sway, 470, x + from + 6 + sway, 640 - lift); q.quadraticCurveTo(x + (from + to) / 2 + sway, 668 - lift, x + to + sway * 1.3, 628 - 1.4 * lift); q.bezierCurveTo(x + to - 18 + sway, 470, x + to + 16 + sway * 0.4, 330, x + to, 196 + lift); q.closePath(); };
+  form(c, cloth(2, 136, 0), tones[0], sh(x + 150, 180, x + 40, 420, tones[1], 0.75), sh(x - 20, 700, x + 60, 420, tones[2], 0.7));
+  for (const [from, to] of [[38, 60], [88, 108]]) form(c, cloth(from, to, 6), null, sh(x + from, 0, x + to + 8, 0, tones[2], 0.6)); // its folds
 };
 const stageArt = () => ground('ad stage', 1600, 900, [[800, 250, 560, 1, 0.75]], { seed: 708, stops: [[0, DUSK.ink], [0.4, '#123a3c'], [0.75, '#3f8a72'], [1, '#ecf5c8']] });
 function lectern(c, t) {
   c.drawImage(stageArt(), 0, 0, 1600, 900);
   form(c, rect(0, 742, 1600, 160), '#163a3a', sh(0, 736, 0, 850, '#7fb894', 0.6));
-  [[330, 0], [470, 1], [1080, 1], [1220, 0]].forEach(([x, kind], i) => flag(c, x, kind ? ['#e6dabb', '#ffffff', '#8f8a90'] : ['#2f7f66', '#b9f0c8', '#143a3c'], 12 * Math.sin(t * 1.4 + i)));
+  [[210, 0], [400, 1], [1060, 1], [1250, 0]].forEach(([x, kind], i) => flag(c, x, kind ? ['#e6dabb', '#ffffff', '#8f8a90'] : ['#2f7f66', '#b9f0c8', '#143a3c'], 12 * Math.sin(t * 1.4 + i)));
   under(c, 800, 838, 250, 0.6);
   form(c, [[640, 470], [960, 470], [920, 836], [680, 836]], '#4a5f8c', sh(600, 480, 800, 560, '#dfe8ff', 0.75), sh(980, 830, 760, 600, DUSK.ink, 0.8));
   form(c, [[600, 430], [1000, 430], [972, 478], [628, 478]], '#7f93c4', sh(800, 424, 800, 470, '#ffffff', 0.8));
@@ -72,14 +74,14 @@ function cousin(c, t, s) {
   if (!cousin.gone) {
     sofa(c, SEAT.x, SEAT.y, SEAT.w, { tone: 'cream', foil: true, den: 1.5 });
     const shine = lin(s.w('brand') - 0.1, s.w('brand') + 0.9, t);
-    if (shine > 0 && shine < 1) { c.save(); c.beginPath(); c.rect(SEAT.x - 520, SEAT.y - 420, 1040, 400); c.clip(); const x = mix(SEAT.x - 700, SEAT.x + 700, shine); form(c, [[x, 380], [x + 90, 380], [x - 60, 800], [x - 150, 800]], rgba('#ffffff', 0.4)); c.restore(); }
+    if (shine > 0 && shine < 1) { c.save(); c.beginPath(); c.rect(SEAT.x - 425, SEAT.y - 425, 850, 405); c.clip(); const x = mix(SEAT.x - 700, SEAT.x + 700, shine); form(c, [[x, 380], [x + 90, 380], [x - 60, 800], [x - 150, 800]], rgba('#ffffff', 0.4)); c.restore(); }
     // the price tag still hangs on it
     placed(c, SEAT.x + 470, SEAT.y - 300, 1, 0.14 * Math.sin(t * 2.6) + 0.3 * ring(t - s.w('brand'), 1.5, 2.5), (q) => { form(q, rect(-2, 0, 4, 60), '#f4ecd2'); form(q, [[0, 48], [44, 84], [44, 188], [-44, 188], [-44, 84]], P.g1, sh(-50, 50, 30, 150, P.g0, 0.9)); type(q, 'NEW', 0, 152, { size: 36, font: 'sans', weight: 800, align: 'center', color: '#2a2146' }); });
   }
   const jump = ring(t - s.w('cousin'), 0.7, 3);
   const off = 1100 * lin(s.b - 0.8, s.b - 0.36, t) ** 2; // the ad is over
+  halo(c, SEAT.x - 40, SEAT.y + 60, 420, '#fff2c0', 0.4); // the lamp from below, behind the legs
   personF(c, SEAT.x - 40, SEAT.y + 52 + off, 760, { t, ...crowd(5), sit: 1, arms: 'pocket', nod: 0.16 + 0.1 * jump, turn: 0.18 * Math.sin(t * 2.2), lean: 6 * Math.sin(t * 1.4), l: 0.6, r: 0.6, shade: 0.9 });
-  halo(c, SEAT.x - 40, SEAT.y + 60, 420, '#fff2c0', 0.4); // the lamp from below
   words(c, t, spoken(s.T, "somebody's", 'cousin', s.a, { 0: 'SOMEBODY’S', 1: 'COUSIN' }), 800, 205, { size: 112, align: 'center', color: P.cream });
 }
 /** The ad: each picture pushes the last one out like a slide */
@@ -149,7 +151,16 @@ const duskSofa = () => art('129i dusk sofa', 1760, 690, (c) => {
   c.globalCompositeOperation = 'source-atop';
   form(c, rect(0, 0, 1760, 690), null, sh(-100, 100, 1300, 420, '#5a5a96', 0.5), sh(880, 760, 880, 330, '#2c2c62', 0.6), sh(1850, 620, 1100, 300, '#ffc27a', 0.6));
 }, 1.5);
-const crowdArt = (i) => art(`129i back to back ${i}`, 240, 220, (c) => personS(c, 92, 206, 214, { t: i, ...crowd(i), sit: 1, nod: -0.06, l: 0.5, r: 1, front: 1, shade: 0.6 }), 1.5);
+/** Who has settled on the seat: [half, distance from the cut, who, height, looks away from the cut (1) or towards it (-1), stands and argues, seconds he comes later] */
+const SETTLERS = [
+  [-1, 92, 1, 214, 1, 0, 0], [-1, 262, 14, 252, 1, 1, 0.1], [-1, 372, 3, 190, -1, 0, 0.22], [-1, 566, 9, 226, 1, 0, 0.16], [-1, 650, 17, 250, -1, 1, 0.3],
+  [1, 104, 7, 246, 1, 1, 0.06], [1, 236, 20, 196, 1, 0, 0.14], [1, 452, 5, 224, -1, 0, 0.26], [1, 548, 11, 212, 1, 0, 0.2]];
+const SEAT_Y = 344; // the seat above the feet of the sofa
+function settler(ctx, i, t) {
+  const [, , who, h, , stands] = SETTLERS[i];
+  const pose = stands ? { arms: 'open', act: 0.55 + 0.45 * Math.sin(t * 5 + i * 2), nod: 0.12 * Math.sin(t * 7 + i) } : { sit: 1, nod: -0.06 + 0.05 * Math.sin(t * 2 + i) };
+  personS(ctx, 0, stands ? 12 : 0.265 * h, h, { t: t + i, ...crowd(who), ...pose, l: 0.5, r: 1, front: 1, shade: 0.6 });
+}
 export const countryShot = filmed(track((s) => [[s.a - 0.7, 960, 560, 1.06], [s.w('country'), 960, 545, 1, (u) => u], [s.w('agree') + 0.2, 965, 550, 1.02, (u) => u], [s.b + 0.8, 975, 590, 1.12, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(skyPlate('i evening', 2200, 1240, EVENING, [1500, 900, 420], 712), -140, -80);
   const v = chances(5, 40);
@@ -177,19 +188,17 @@ export const countryShot = filmed(track((s) => [[s.a - 0.7, 960, 560, 1.06], [s.
     ctx.drawImage(townArt(), -20, BIG.y - 890, 1960, 800);
     ctx.drawImage(duskSofa(), BIG.x - 880, BIG.y - 689, 1760, 690);
     if (apart > 1) form(ctx, side < 0 ? rect(GAP - 44, 280, 60, 640) : rect(GAP - 16, 280, 60, 640), '#c98a52', sh(GAP + side * 2, 0, GAP + side * 44, 0, '#ffe2a6', 0.9));
-    // they sit with their backs to each other
-    for (let i = 0; i < 5; i++) {
-      const come = xo(lin(s.a - 0.2 + 0.07 * i, s.a + 0.3 + 0.07 * i, t));
-      const x = GAP + side * (120 + i * 138);
-      const y = BIG.y - 344 + 5 * Math.sin(t * 3 + i * 2 + side) - 90 * (1 - come);
-      const picture = crowdArt(i + (side > 0 ? 7 : 1));
+    // no two of them want the same
+    SETTLERS.forEach(([half, dist, , h, away, , late], i) => {
+      if (half !== side) return;
+      const come = xo(lin(s.a - 0.2 + late, s.a + 0.3 + late, t));
+      if (come <= 0) return;
       ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(side * 0.03 * Math.sin(t * 2 + i));
-      ctx.scale(side * (0.4 + 0.6 * come), 0.4 + 0.6 * come);
-      ctx.drawImage(picture, -152, -58, 306, 280);
+      ctx.translate(GAP + side * dist, BIG.y - SEAT_Y + 3 * Math.sin(t * 3 + i * 2) - 90 * (1 - come));
+      ctx.scale(side * away * (0.4 + 0.6 * come), 0.4 + 0.6 * come);
+      held(ctx, `settler ${i}`, t, h, (c, now) => settler(c, i, now), 12, [-0.75 * h, -1.1 * h, 1.5 * h, 1.5 * h]);
       ctx.restore();
-    }
+    });
     ctx.restore();
   }
   if (depth > 0 && depth < 1) { // the blade goes down through roofs, back and seat

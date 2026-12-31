@@ -1,5 +1,5 @@
 // 2020: the box in the archive (7.11), 96 to 0 (7.12), the same people at lunch (7.13, 7.14) and the two percent on a plate (7.15).
-import { art, form, halo, lin, mix, orb, P, personF, rgba, ring, sh, spoken, type, words, xo } from '../../../../bausatz/index.mjs';
+import { art, form, halo, lin, mix, orb, P, personF, personS, rgba, ring, sh, spoken, type, words, xo } from '../../../../bausatz/index.mjs';
 import { chances, crowd, placed, stamp } from './signs.mjs';
 import { filmed, rect, slab, track } from './s4_parts.mjs';
 import { line, tick } from './s3b_parts.mjs';
@@ -78,7 +78,7 @@ export const boxMouth = boxShot.on(LID);
 
 // ── 7.12 · one hundred desks, 96 lamps ──
 const WELL = [960, 905];
-const RINGS = [[16, 455, 250], [22, 610, 372], [28, 768, 490], [34, 930, 604]]; // seats, half width, height of the arc
+const RINGS = [[16, 500, 296], [22, 646, 402], [28, 790, 506], [34, 936, 606]]; // seats, half width, height of the arc
 const seats = () => art_('seats', () => RINGS.flatMap(([count, rx, ry], ring) => Array.from({ length: count }, (_, i) => {
   const a = Math.PI * (0.035 + (0.93 * i) / (count - 1));
   return { x: WELL[0] - Math.cos(a) * rx, y: WELL[1] - Math.sin(a) * ry, ring, k: 1 - 0.12 * ring, side: i / (count - 1) };
@@ -96,7 +96,7 @@ const hallArt = () => art('129i senate', 2300, 1300, (c) => {
   for (const [, rx, ry] of [...RINGS].reverse()) {
     form(c, (q) => { q.ellipse(WELL[0], WELL[1] + 34, rx + 84, ry + 62, 0, Math.PI, 0); q.lineTo(WELL[0] + rx + 84, 1300); q.lineTo(WELL[0] - rx - 84, 1300); q.closePath(); }, '#1b2c5c', sh(WELL[0], WELL[1] - ry - 60, WELL[0], WELL[1] - ry + 90, '#5a86a0', 0.4), sh(WELL[0], WELL[1] + 200, WELL[0], WELL[1] - ry + 80, '#0b1234', 0.7));
   }
-  form(c, (q) => { q.ellipse(WELL[0], WELL[1] + 34, 380, 196, 0, Math.PI, 0); q.lineTo(1340, 1300); q.lineTo(580, 1300); q.closePath(); }, null, orb(WELL[0], WELL[1], 380, '#3f7f8a', 0.5));
+  form(c, (q) => { q.ellipse(WELL[0], WELL[1] + 34, 425, 236, 0, Math.PI, 0); q.lineTo(1385, 1300); q.lineTo(535, 1300); q.closePath(); }, null, orb(WELL[0], WELL[1], 380, '#3f7f8a', 0.5));
 }, 1);
 /** Somebody behind a desk, once sitting and once with the hand up */
 const memberArt = (i, up) => art(`129i member ${i} ${up}`, 120, 130, (c) => personF(c, 60, 176, 152, { t: i, ...crowd(i), sit: up ? 0.25 : 0.7, arms: up ? 'reach' : 'pocket', raise: 0.9, turn: [0, -0.3, 0.3][i % 3], l: 0.5, r: 0.5, shade: 0.45 }), 1.5);
@@ -126,7 +126,7 @@ function rows(ctx, t, order, when, to) {
     stamp(ctx, on > 0.5 ? 'senate lamp on' : 'senate lamp off', 40, 42, on > 0.5 ? lampOn : lampOff, lx, ly, size, 2);
   }
 }
-export const senateShot = filmed(track((s) => [[s.a - 0.8, 960, 640, 1.3], [s.w('approved'), 960, 590, 1.12], [s.w('aid') + 0.3, 960, 545, 1.03, (u) => u], [s.w('zero') + 0.3, 960, 540, 0.99], [s.b + 0.8, 960, 556, 1.07, (u) => u]]), (ctx, t, s) => {
+export const senateShot = filmed(track((s) => [[s.a - 0.8, 960, 640, 1.3], [s.w('approved') - 0.1, 960, 556, 1.05], [s.w('aid') + 0.3, 960, 545, 1.03, (u) => u], [s.w('zero') + 0.3, 960, 540, 0.99], [s.b + 0.8, 960, 556, 1.07, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(hallArt(), -190, -110);
   const [from, to] = [s.w('Senate') + 0.1, s.w('ninety-six') + 0.25];
   const list = seats();
@@ -136,11 +136,11 @@ export const senateShot = filmed(track((s) => [[s.a - 0.8, 960, 640, 1.3], [s.w(
   glow(ctx, 960, 760, 1050, '#f4d58a', (0.42 + 0.3 * ring(t - s.w('zero'), 0.6, 2.5)) * all, { flat: 0.5 });
   held(ctx, 'hundred desks', t, 1, (c, now) => rows(c, now, order, when, to), t < to + 0.2 ? 30 : 10, [-60, 190, 2040, 790]);
   // the sum on the wall, the count in the well
-  words(ctx, t, spoken(s.T, 'two trillion', 'aid', s.a, { 0: '$2', 1: 'TRILLION', 2: '', 3: 'IN', 4: 'AID' }).filter(({ w }) => w), 960, 176, { size: 128, align: 'center', color: P.cream });
-  words(ctx, t, spoken(s.T, 'ninety-six', 'zero', s.w('ninety-six') - 0.5, { 0: '96', 1: 'TO', 2: '0' }), 960, 872, { size: 248, align: 'center', color: P.g0, gap: 0.2 });
+  words(ctx, t, spoken(s.T, 'two trillion', 'aid', s.a, { 0: '$2', 1: 'TRILLION', 2: '', 3: 'IN', 4: 'AID' }).filter(({ w }) => w), 960, 190, { size: 128, align: 'center', color: P.cream });
+  words(ctx, t, spoken(s.T, 'ninety-six', 'zero', s.w('ninety-six') - 0.5, { 0: '96', 1: 'TO', 2: '0' }), 960, 880, { size: 212, align: 'center', color: P.g0, gap: 0.2 });
 }, () => [960, 600, 1500, 0.4]);
 /** The inside of the zero, the way into the next picture */
-export const zeroOutline = senateShot.on(Array.from({ length: 28 }, (_, i) => { const a = (i / 28) * 2 * Math.PI; return [1226 + 24 * Math.cos(a), 787 + 66 * Math.sin(a)]; }));
+export const zeroOutline = senateShot.on(Array.from({ length: 28 }, (_, i) => { const a = (i / 28) * 2 * Math.PI; return [1187 + 20 * Math.cos(a), 807 + 56 * Math.sin(a)]; }));
 
 // ── 7.13, 7.14 · the same people at lunch ──
 const DISH = [
@@ -153,58 +153,94 @@ const DISH = [
 ];
 const plateArt = (c) => { form(c, (q) => q.ellipse(150, 52, 140, 32, 0, 0, 7), '#cdd6ee', sh(20, 20, 200, 60, '#ffffff', 1), sh(290, 90, 150, 50, '#5f74b0', 0.7)); form(c, (q) => q.ellipse(150, 48, 92, 19, 0, 0, 7), '#aab8de', sh(80, 60, 190, 36, '#ffffff', 0.7)); };
 const canteenArt = () => art('129i canteen', 2500, 1300, (c) => {
-  c.drawImage(ground('canteen', 2500, 1300, [[1240, 420, 880, 1.4, 0.55]], { seed: 731 }), 0, 0);
-  for (let i = 0; i < 25; i++) form(c, rect(i * 102, 560, 3, 330), rgba('#d9f0c0', 0.16));
-  for (let i = 0; i < 5; i++) form(c, rect(0, 560 + i * 66, 2500, 3), rgba('#d9f0c0', 0.16));
+  c.drawImage(ground('canteen', 2500, 1300, [[1250, 380, 760, 1.5, 0.62], [1250, 1120, 700, 2, 0.3]], { seed: 731 }), 0, 0);
+  for (let i = 0; i < 25; i++) form(c, rect(i * 102, 560, 3, 270), rgba('#d9f0c0', 0.13));
+  for (let i = 0; i < 5; i++) form(c, rect(0, 560 + i * 66, 2500, 3), rgba('#d9f0c0', 0.13));
   form(c, rect(0, 540, 2500, 14), '#5fa07c', sh(0, 536, 0, 556, '#e8ffd0', 0.8));
+  // the hatch to the kitchen: warm light from the right, the plates come from there
+  form(c, rect(1900, 130, 420, 360), '#0c2028');
+  form(c, rect(1916, 146, 388, 330), '#d99a4a', orb(2110, 420, 330, P.g0, 0.9), sh(1916, 140, 2000, 330, '#7a4a3a', 0.6));
+  for (const [x, h] of [[1980, 70], [2060, 46], [2160, 84], [2240, 58]]) form(c, rect(x, 300 - h, 40, h), rgba('#5a3434', 0.75));
+  form(c, rect(1900, 296, 420, 10), rgba('#5a3434', 0.9));
+  form(c, rect(1880, 476, 460, 26), '#a9c4b8', sh(0, 470, 0, 500, '#ffffff', 0.8));
+  form(c, rect(0, 830, 2500, 480), '#143a3c', sh(1250, 800, 1250, 1200, '#6fae8a', 0.55));
 }, 1);
-const EATERS = [[250, 3], [540, 8], [830, 13], [1120, 6], [1410, 19], [1700, 10]];
-const HIGH = 706; // the upper side of the counter
-export const lunchShot = filmed(track((s) => [[s.a - 0.7, 900, 520, 1.12], [s.w('lunch') + 0.1, 960, 500, 1.02], [s.r('7.14') - 0.1, 985, 500, 1.02, (u) => u], [s.w('fast') + 0.1, 1060, 540, 1.1], [s.b + 0.7, 1180, 560, 1.16, (u) => u]]), (ctx, t, s) => {
+const TABLE = { x: 960, y: 700, rx: 610, ry: 138 }; // a round one, everybody sees everybody
+const EATERS = [ // where each of them sits. side: 0 = behind the table, looks at us · -1, 1 = at its left or right end · 2 = in front, his back to us
+  { who: 13, side: 0, x: 776, y: 930, h: 700, bubble: [708, 156, 0.86], dish: 2 },
+  { who: 6, side: 0, x: 1150, y: 946, h: 740, bubble: [1080, 128, 0.86], dish: 4 },
+  { who: 3, side: -1, x: 452, y: 1052, h: 830, bubble: [462, 180, 0.96], dish: 0 },
+  { who: 10, side: 1, x: 1478, y: 1040, h: 800, bubble: [1452, 176, 1], dish: 1 },
+  { who: 19, side: 2, x: 168, y: 1420, h: 1150, bubble: [186, 206, 1.06], dish: 3 },
+  { who: 8, side: 2, x: 1760, y: 1450, h: 1130, bubble: [1742, 214, 1.06], dish: 5 },
+];
+const SPOTS = [[790, 640], [1130, 640], [560, 704], [1360, 704], [700, 782], [1216, 782]]; // a plate for each of them
+const lampArt = (c) => { form(c, rect(296, 0, 8, 190), '#0c2028'); form(c, (q) => { q.moveTo(90, 262); q.quadraticCurveTo(110, 176, 300, 172); q.quadraticCurveTo(490, 176, 510, 262); q.closePath(); }, '#2f7f66', sh(80, 160, 330, 260, '#d8ffd8', 0.8), sh(530, 280, 330, 200, '#0c2a30', 0.7)); form(c, rect(90, 258, 420, 9), '#fff2c0'); };
+const tableTop = (c) => {
+  form(c, (q) => q.ellipse(640, 182, 610, 138, 0, 0, 7), '#5f7f8a', sh(1240, 300, 600, 220, '#122b38', 0.8));
+  form(c, (q) => q.ellipse(640, 154, 610, 138, 0, 0, 7), '#c4cfca', orb(640, 120, 470, '#fff6dc', 0.95), sh(30, 260, 420, 170, '#5f7f8a', 0.55));
+};
+const eater = (c, { who, side, h }, i, now, row) => {
+  if (Math.abs(side) === 1) return personS(c, 0, 0, h, { t: now + i, ...crowd(who), flip: side > 0, sit: 1, arms: 'open', act: 0.25 + 0.6 * row * (0.5 + 0.5 * Math.sin(now * 5 + i * 2)), nod: row ? 0.16 * Math.sin(now * 6 + i) : 0.14 * Math.sin(now * 5), l: 0.3, r: 0.9, front: 1, shade: 0.6 });
+  if (side === 2) return personF(c, 0, 0, h, { t: now + i, ...crowd(who), back: 1, sit: 0.6, turn: (i % 2 ? -0.5 : 0.5) + 0.35 * row * Math.sin(now * 3 + i), nod: 0.14 * Math.sin(now * 5 + i) * (0.4 + row), l: i % 2 ? 0.9 : 0.1, r: i % 2 ? 0.1 : 0.9, shade: 0.95 });
+  return personF(c, 0, 0, h, { t: now + i, ...crowd(who), sit: 0.4, arms: i ? 'reach' : 'hold', raise: 0.15 + 0.55 * row * (0.5 + 0.5 * Math.sin(now * 4 + i * 2)), turn: row * (i ? -0.7 : 0.7) * (0.6 + 0.4 * Math.sin(now * 3 + i)), nod: 0.16 * Math.sin(now * 6 + i * 2), l: 0.7, r: 0.6, shade: 0.5 });
+};
+export const lunchShot = filmed(track((s) => [[s.a - 0.7, 960, 500, 1.1], [s.w('lunch') + 0.1, 960, 520, 0.99], [s.r('7.14') - 0.1, 960, 530, 1.02, (u) => u], [s.w('fast') + 0.1, 960, 560, 1.05], [s.b + 0.7, 975, 590, 1.12, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(canteenArt(), -290, -110);
   const same = s.w('ninety-six') - 0.05;
-  EATERS.forEach(([x, who], i) => {
-    const argue = 1 - lin(same, same + 0.3, t);
+  const go = s.r('7.14') - 0.1;
+  const sway = 0.02 * Math.sin(t * 1.3);
+  placed(ctx, 960, -130, 1, sway, (c) => stamp(c, 'canteen lamp', 600, 280, lampArt, -300, 0, 1, 1.25));
+  form(ctx, [[780, 140], [1140, 140], [TABLE.x + 560, TABLE.y], [TABLE.x - 560, TABLE.y]], null, sh(960, 120, 960, 760, '#fff2c0', 0.26));
+  const row = (now) => 1 - lin(same, same + 0.3, now);
+  const sits = (one, i) => {
     ctx.save();
-    ctx.translate(x + argue * 6 * Math.sin(t * 4 + i), 1124 + 6 * Math.sin(t * 2 + i));
-    held(ctx, `eater ${i}`, t, 740, (c, now) => { const row = 1 - lin(same, same + 0.3, now); personF(c, 0, 0, 740, { t: now + i, ...crowd(who), arms: 'pocket', turn: row * (i % 2 ? -0.7 : 0.7) * (0.6 + 0.4 * Math.sin(now * 3 + i)), nod: row * 0.2 * Math.sin(now * 6 + i * 2) + 0.1, l: 0.7, r: 0.6, shade: 0.5 }); });
+    ctx.translate(one.x + row(t) * 5 * Math.sin(t * 4 + i), one.y + 4 * Math.sin(t * 2 + i));
+    held(ctx, `eater ${i}`, t, one.h, (c, now) => eater(c, one, i, now, row(now)), 12);
     ctx.restore();
+  };
+  form(ctx, (c) => c.ellipse(TABLE.x + 40, 1030, 620, 86, 0, 0, 7), rgba('#050f1c', 0.5));
+  EATERS.forEach((one, i) => one.side === 0 && sits(one, i));
+  form(ctx, [[TABLE.x - 46, 800], [TABLE.x + 46, 800], [TABLE.x + 70, 1030], [TABLE.x - 70, 1030]], '#33566a', sh(TABLE.x - 60, 0, TABLE.x + 40, 0, '#a9d0d0', 0.6));
+  EATERS.forEach((one, i) => Math.abs(one.side) === 1 && sits(one, i));
+  stamp(ctx, 'round table', 1280, 330, tableTop, TABLE.x - 640, TABLE.y - 154, 1, 1.5);
+  const count = 1 - settle(go - 0.05, go + 0.2, t);
+  if (count > 0) { ctx.save(); ctx.globalAlpha *= count; words(ctx, t, spoken(s.T, 'ninety-six', 'zero', same - 0.3, { 0: '96', 1: 'TO', 2: '0' }), 960, 764, { size: 176, align: 'center', color: '#2a2146' }); ctx.restore(); }
+  // the same plate for everybody, shot over from the hatch
+  SPOTS.forEach(([x, y], n) => {
+    const i = [3, 1, 5, 0, 2, 4][n];
+    const [px, py] = SPOTS[i];
+    const start = go + 0.13 * n;
+    const u = xo(lin(start, start + 0.42, t));
+    if (t < start) return;
+    const [nx, ny] = [mix(2150, px, u), mix(470, py, u)];
+    const size = mix(0.5, 0.78, u) * (py > 760 ? 1.12 : 1);
+    if (u < 0.97) form(ctx, [[nx, ny - 26 * size], [nx + (2150 - nx) * 0.55, ny + (470 - ny) * 0.55 - 8], [nx + (2150 - nx) * 0.55, ny + (470 - ny) * 0.55 + 8], [nx, ny + 26 * size]], null, sh(nx, ny, nx + (2150 - nx) * 0.55, ny + (470 - ny) * 0.55, '#ffffff', 0.7 * (1 - u)));
+    form(ctx, (c) => c.ellipse(nx + 12, ny + 16, 140 * size, 30 * size, 0, 0, 7), rgba('#2a3a58', 0.4));
+    stamp(ctx, 'lunch plate', 300, 100, plateArt, nx - 150 * size, ny - 48 * size, size, 2);
+    stamp(ctx, 'dish 0', 160, 160, DISH[0], nx - 80 * size, ny - 134 * size, size, 2);
   });
+  EATERS.forEach((one, i) => one.side === 2 && sits(one, i));
   // what each of them wants, until all of them say yes to the same
-  EATERS.forEach(([x], i) => {
-    const said = mix(s.a + 0.35, s.w('lunch') + 0.15, i / 5);
+  EATERS.forEach(({ bubble: [x, y, size], dish }, i) => {
+    const said = mix(s.a + 0.3, s.w('lunch') + 0.1, [2, 4, 0, 3, 1, 5][i] / 5);
     const grown = xo(lin(said, said + 0.35, t));
     const turned = same + 0.05 * i;
     const flip = lin(turned, turned + 0.4, t);
-    const gone = settle(s.r('7.14') - 0.1, s.r('7.14') + 0.3, t);
+    const gone = settle(go - 0.1, go + 0.25, t);
     if (grown <= 0 || gone >= 1) return;
-    placed(ctx, x + 56, 196 + 6 * Math.sin(t * 2.4 + i) + 480 * gone, grown * (1 - 0.8 * gone), 0.03 * Math.sin(t * 3 + i), (c) => {
-      form(c, (q) => { q.moveTo(-60, 92); q.lineTo(-92, 156); q.lineTo(-6, 112); q.closePath(); }, '#f0e8cf');
+    placed(ctx, x, y + 6 * Math.sin(t * 2.4 + i), size * grown * (1 - gone), 0.03 * Math.sin(t * 3 + i), (c) => {
+      form(c, (q) => { q.moveTo(-10, 100); q.lineTo(20, 164); q.lineTo(54, 92); q.closePath(); }, flip > 0.5 ? P.g1 : '#f0e8cf');
       c.scale(Math.max(0.05, Math.abs(Math.cos(flip * Math.PI))), 1);
       form(c, (q) => q.arc(0, 0, 122, 0, 7), flip > 0.5 ? P.g1 : '#f0e8cf', orb(-40, -50, 150, '#ffffff', flip > 0.5 ? 0.4 : 0.9), sh(120, 140, 10, 10, flip > 0.5 ? P.g3 : '#a99fb8', 0.6));
-      if (flip > 0.5) tick(c, -62, 12, 120, 1, '#2a2146'); else stamp(c, `dish ${i}`, 160, 160, DISH[i], -88, -88, 1.1, 2);
+      if (flip > 0.5) tick(c, -58, -22, 112, 1, '#2a2146'); else stamp(c, `dish ${dish}`, 160, 160, DISH[dish], -88, -88, 1.1, 2);
     });
   });
-  // the counter
-  form(ctx, rect(-290, HIGH, 2500, 34), '#c9d6d8', sh(0, HIGH - 8, 0, HIGH + 30, '#ffffff', 0.9));
-  form(ctx, rect(-290, HIGH + 34, 2500, 560), '#1d4a44', sh(0, HIGH + 30, 0, HIGH + 260, '#6fae8a', 0.6), sh(0, 1100, 0, 820, DUSK.ink, 0.8));
-  for (let i = 0; i < 9; i++) form(ctx, rect(-160 + i * 270, HIGH + 90, 230, 300), rgba('#0c2a30', 0.45));
-  const go = s.r('7.14');
-  for (let i = 0; i < 13; i++) { // plates shoot along it
-    const start = go - 0.15 + 0.17 * i;
-    const x = mix(-600, 2500, lin(start, start + 0.85, t));
-    if (t < start || x >= 2500 || x <= -600) continue;
-    form(ctx, [[x - 660, HIGH - 26], [x - 40, HIGH - 38], [x - 40, HIGH + 6], [x - 660, HIGH - 14]], null, sh(x, 0, x - 640, 0, '#ffffff', 0.65));
-    stamp(ctx, `dish ${i % 6}`, 160, 160, DISH[i % 6], x + 60, HIGH - 170, 1, 2);
-    stamp(ctx, 'lunch plate', 300, 100, plateArt, x, HIGH - 62, 1, 2);
-  }
   const fast = xo(lin(s.w('fast') - 0.12, s.w('fast') + 0.25, t));
-  if (fast > 0) { ctx.save(); ctx.transform(1, 0, -0.16, 1, 1180 - 900 * (1 - fast) + 40 * lin(s.w('fast'), s.b + 0.7, t), 0); type(ctx, 'FAST', 0, 352, { size: 320, align: 'center', color: P.cream }); ctx.restore(); }
-  const count = 1 - settle(s.r('7.14') - 0.15, s.r('7.14') + 0.1, t);
-  if (count > 0) { ctx.save(); ctx.globalAlpha *= count; words(ctx, t, spoken(s.T, 'ninety-six', 'zero', same - 0.3, { 0: '96', 1: 'TO', 2: '0' }), 960, 818, { size: 150, align: 'center', color: P.g0 }); ctx.restore(); }
-}, (t, s) => [980, 480, 1450, 0.46]);
-/** The place on the counter from which the big plate comes */
-export const lunchPlate = lunchShot.on(rect(1080, HIGH - 62, 300, 100));
+  if (fast > 0) { ctx.save(); ctx.transform(1, 0, -0.16, 1, 450 + 1500 * (1 - fast) - 20 * lin(s.w('fast'), s.b + 0.7, t), 0); type(ctx, 'FAST', 0, 330, { size: 270, align: 'center', color: P.cream }); ctx.restore(); }
+}, () => [960, 560, 1400, 0.5]);
+/** The plate in front on the left, from which the big one comes */
+export const lunchPlate = lunchShot.on(rect(700 - 131, 782 - 42, 262, 88));
 
 // ── 7.15 · a very thin piece ──
 const PLATE = { x: 700, y: 545, r: 430 };

@@ -1,10 +1,10 @@
 // Everybody's grandparents in the election hall, and nobody claps (5.82). Their handbags become the three booths: the same sheet goes to each of them (5.83), walls come down between them (5.84), silence (5.85), three notes (5.86).
-import { art, dress, form, halo, lin, mix, mixHex, orb, P, personF, rgba, s2, sh, stage, type, W, H, xo } from '../../../../bausatz/index.mjs';
-import { hand, mixPose, POSE, turnTo } from '../../../../bausatz/hands.mjs';
-import { booth, BOOTH, boothPoint, placed, TONE, WHO } from './signs.mjs';
+import { art, dress, form, halo, lin, mix, orb, P, personF, rgba, s2, sh, stage, type, W, H, xo } from '../../../../bausatz/index.mjs';
+import { booth, boothPoint, placed, TONE, WHO } from './signs.mjs';
 import { extra, foldingChair } from './s3b_parts.mjs';
-import { filmed, nightfall, rect, settle, track } from './s4_parts.mjs';
-import { couple, coupleBox, handbag, INK, lit, PRINT, turnInto } from './s5c_parts.mjs';
+import { nightfall, rect, settle } from './s4_parts.mjs';
+import { couple, coupleBox, handbag, INK, lit, PRINT, turnInto, walksOn } from './s5c_parts.mjs';
+import { asOne } from './s5c_walk.mjs';
 
 // ── 5.82 · the hall ──
 const OLD = [
@@ -49,9 +49,9 @@ export const voteShot = (ctx, t, s) => {
   form(ctx, [[bx - 9, by + 74], [bx + 9, by + 74], [bx, by + 60]], '#5b6fb8');
   // you at the lectern: a hand half up, waiting for applause
   const raise = settle(s.w('winning'), s.w('election'), t) * (1 - 0.75 * settle(s.w('everybody') + 0.1, s.w('grandparents') + 0.2, t));
-  const [yx, yy] = [430 - 60 * sink, 1360];
-  personF(ctx, yx, yy, 1180, { t, look: WHO.you.look, back: 1, away: 0.9, arms: raise > 0.02 ? 'reach' : 'down', raise: 0.62 * raise, hold: raise, turn: 0.5 * settle(s.w('against'), s.w('everybody') + 0.2, t), l: 0.3, r: 0.9, shade: 0.75 });
-  form(ctx, [[yx - 230, 1000], [yx + 250, 1000], [yx + 220, 1100], [yx - 200, 1100]], '#6b4038', sh(0, 990, 0, 1050, '#ffcf98', 0.7));
+  const [yx, yy] = speakerAt(t, s);
+  if (!speaker.gone) personF(ctx, yx, yy, 1180, { t, look: WHO.you.look, back: 1, away: 0.9, arms: raise > 0.02 ? 'reach' : 'down', raise: 0.62 * raise, hold: raise, turn: 0.5 * settle(s.w('against'), s.w('everybody') + 0.2, t), l: 0.3, r: 0.9, shade: 0.75 });
+  if (!speaker.gone) lectern(ctx, yx);
   nightfall(ctx, 960, 560, 1450, 0.45, INK);
 };
 const pairAt = (S) => [S.X(0, 4.3), S.Y(0, 4.3), 1.8 * S.k(4.3)];
@@ -61,67 +61,101 @@ export const sitDown = (place, shot) => turnInto({
   paint: (ctx, outline, i, share, t) => { const [[x0, y0], [x1], [, y1]] = outline; couple(ctx, (x0 + x1) / 2, y1, (y1 - y0) / 0.82, { t, l: 0.75, r: 0.7 }); },
 });
 
-// ── 5.83 to 5.86 · three booths ──
-const NAMES = ['claude', 'astra', 'gemini'];
-const PLACES = [330, 960, 1590].map((x) => ({ x, y: 905, h: 800 }));
-const SLOT = PLACES.map((place) => boothPoint(place, 210, 686));
-const PUSH = (s) => [s.w('all three') + 0.04, s.w('three') + 0.28, s.w('with it') + 0.39];
+/** You, on the way from one hall into the other */
+const speaker = {};
+const lectern = (ctx, x, down = 0) => form(ctx, [[x - 230, 1000 + down], [x + 250, 1000 + down], [x + 220, 1200 + down], [x - 200, 1200 + down]], '#6b4038', sh(0, 990 + down, 0, 1050 + down, '#ffcf98', 0.7));
+const speakerAt = (t, s) => [430 - 60 * lin(s.a, s.b + 0.8, t), 1360, 1180];
+
+// ── 5.83 to 5.86 · three booths, one behind the other in a deep hall ──
+const HALL = [{ who: 'gemini', x: -2.15, z: 12.2 }, { who: 'astra', x: 0.25, z: 8.4 }, { who: 'claude', x: 1.95, z: 4.2 }]; // metres, from the back to the front
+const TALL = 2.6;
+const YOU = { x: -1.38, z: 1.2 };
+const WALLS = [{ x: -0.72, z0: 7.3, z1: 12.2 }, { x: 1.02, z0: 3.5, z1: 9.6 }];
+const boothsStage = (t, s) => {
+  const on = lin(s.a - 0.7, s.r('5.85'), t);
+  const near = settle(s.r('5.84') + 1.2, s.w('see the') + 0.1, t) * (1 - settle(s.w('problem') + 0.3, s.w('said') - 0.15, t)); // close to one of them, all alone
+  const last = lin(s.r('5.86') - 0.3, s.b + 0.7, t);
+  const thud = [0, 1].reduce((sum, i) => { const after = t - landsAt(s, i); return sum + (after > 0 ? 0.025 * Math.sin(after * 48) * Math.exp(-9 * after) : 0); }, 0);
+  return stage({ x: mix(mix(-0.12, 0.1, on), 0.22, near) + 0.12 * last, h: mix(1.75, 1.42, near) + thud, d: mix(mix(2.75, 2.35, on), -3.5 - 0.25 * lin(s.r('5.85') - 0.2, s.r('5.86'), t), near) - 0.35 * last, yh: mix(430, 470, near), f: 1700 });
+};
+const landsAt = (s, i) => s.r('5.84') + 0.4 + 0.42 * (1 - i);
+const placeOf = (S, { x, z }) => { const [px, py] = S.pt(x, 0, z); return { x: px, y: py, h: TALL * S.k(z) }; };
+/** A wall that comes down between two booths, high = metres it still hangs above the floor */
+const slab = (ctx, S, { x, z0, z1 }, high) => {
+  const from = Math.max(z0, 0.45 - S.d);
+  if (from >= z1) return;
+  const side = S.x < x ? -1 : 1; // the face we see
+  const face = x + side * 0.09;
+  const [a, b, c, d] = [S.pt(face, high, from), S.pt(face, high, z1), S.pt(face, high + 3.7, z1), S.pt(face, high + 3.7, from)];
+  form(ctx, [a, b, c, d], '#26316f', sh(b[0], 0, a[0], 0, '#7f92da', 0.55), sh(0, a[1] + 20, 0, mix(a[1], d[1], 0.5), INK, 0.6));
+  for (const share of [0.25, 0.5, 0.75]) { const z = 1 / mix(1 / (from + S.d), 1 / (z1 + S.d), share) - S.d; const [px, py] = S.pt(face, high, z); form(ctx, rect(px - 1.5, S.Y(high + 3.7, z), 3, py - S.Y(high + 3.7, z)), rgba(INK, 0.35)); }
+  if (from === z0) { const [px, py] = S.pt(x - 0.09, high, z0); const k = S.k(z0); form(ctx, rect(px, py - 3.7 * k, 0.18 * k, 3.7 * k), '#4457a8', sh(px - 6, 0, px + 0.2 * k, 0, '#c9d4ff', 0.8), sh(0, py + 10, 0, py - 1.4 * k, INK, 0.6)); }
+};
 const sheetArt = () => art('129g same sheet', 260, 330, (c) => { form(c, rect(0, 0, 260, 330), TONE.paper[0], sh(-20, -20, 150, 220, '#fff8e4', 0.9), sh(280, 350, 150, 200, '#8d7090', 0.6)); type(c, 'SALES TAX', 130, 60, { size: 46, align: 'center', color: PRINT }); for (let i = 0; i < 7; i++) { form(c, rect(28, 92 + i * 31, 80 + 40 * Math.abs(Math.sin(i * 2.1)), 12), rgba(PRINT, 0.5)); form(c, rect(180, 92 + i * 31, 52, 12), rgba(PRINT, 0.5)); } }, 1.5);
-export const boothsShot = filmed(track((s) => [[s.a - 0.7, 700, 600, 1.12], [s.w('three') + 0.1, 960, 590, 1.05, (u) => u], [s.r('5.84') + 0.2, 1080, 580, 1.0], [s.w('each other') + 0.3, 960, 540, 0.95], [s.r('5.86') - 0.35, 960, 545, 1.03, (u) => u], [s.w('said') + 0.1, 960, 735, 1.1], [s.b + 0.7, 960, 760, 1.18, (u) => u]]), (ctx, t, s) => {
-  ctx.drawImage(lit('booth hall', 2600, 1500, [[660, 640, 460, 1.5, 0.42], [1300, 640, 460, 1.5, 0.42], [1920, 640, 460, 1.5, 0.42]], { stops: [[0, '#070b24'], [0.4, '#16205a'], [0.75, '#5a5080'], [1, '#d9a878']], seed: 831 }), -340, -200, 2600, 1500);
-  form(ctx, rect(-340, 880, 2600, 420), '#141c4a', sh(0, 870, 0, 1040, '#6a5a8a', 0.6), sh(0, 1290, 0, 1080, INK, 0.7));
-  const hush = settle(s.r('5.85') - 0.2, s.r('5.85') + 0.3, t);
-  const read = settle(s.r('5.85') - 0.1, s.r('5.85') + 0.4, t) * (1 - settle(s.r('5.86') + 0.9, s.r('5.86') + 1.3, t) * 0.5);
-  for (const [i, place] of PLACES.entries()) {
-    if (boothsShot.gone) continue;
-    halo(ctx, place.x, 900, 330, P.c2, 0.5, { flat: 0.2 });
-    booth(ctx, place.x, place.y, place.h, { who: NAMES[i], name: 1, seep: 1 + 0.6 * hush, shadow: read, t: t + i * 1.3, den: 1 });
+const hallArt = () => lit('booth hall', 2600, 1500, [[1650, 520, 420, 1.3, 0.5], [1230, 620, 260, 1.7, 0.4], [900, 640, 220, 1.8, 0.3]], { stops: [[0, '#070b24'], [0.4, '#16205a'], [0.75, '#5a5080'], [1, '#d9a878']], seed: 831 });
+/** Where the answers stop on their way to you: metres, how wide */
+const ANSWERS = [{ x: -1.42, y: 0.52, z: 7.4 }, { x: 0.02, y: 0.62, z: 5.3 }, { x: 1.62, y: 0.68, z: 3.5 }];
+const answerAt = (S, i) => { const { x, y, z } = ANSWERS[i]; const k = S.k(z); const [px, py] = S.pt(x, y, z); return [px, py, 1.12 * k]; };
+export const boothsShot = (ctx, t, s) => {
+  const S = boothsStage(t, s);
+  ctx.fillStyle = '#0a0f2e';
+  ctx.fillRect(-300, -200, W + 600, H + 400);
+  const far = S.k(20) / 75;
+  ctx.drawImage(hallArt(), 960 - (S.x * S.k(20)) - 1300 * far, S.yh - 700 * far, 2600 * far, 1500 * far);
+  form(ctx, rect(-300, S.Y(0, 22), W + 600, H), '#141c4a', sh(0, S.Y(0, 22) - 10, 0, 880, '#6a5a8a', 0.65), sh(0, 1290, 0, 900, INK, 0.75));
+  ctx.save(); ctx.strokeStyle = rgba(INK, 0.5); ctx.lineWidth = 3; ctx.beginPath(); for (let x = -14; x < 15; x += 0.8) { ctx.moveTo(...S.pt(x, 0, 22)); ctx.lineTo(...S.pt(x, 0, 0.4 - S.d)); } ctx.stroke(); ctx.restore();
+  const awake = settle(s.r('5.85') - 0.25, s.r('5.85') + 0.2, t);
+  const falls = WALLS.map((wall, i) => { const at = landsAt(s, i); const go = lin(at - 0.36, at, t); const after = Math.max(0, t - at); return { wall, i, go, after, high: 5.2 * (1 - go * go) + 0.05 * Math.abs(Math.sin(after * 15)) * Math.exp(-8 * after) }; });
+  const gaveAt = (i) => [s.w('with it') + 0.42, s.w('three') + 0.3, s.w('all three') + 0.2][i];
+  for (const [i, spot] of HALL.entries()) {
+    if (spot.z + S.d > 0.9) {
+      const place = placeOf(S, spot);
+      const got = Math.exp(-(((t - gaveAt(i)) / 0.22) ** 2)); // the sheet has arrived
+      halo(ctx, place.x, place.y, 0.55 * place.h, P.c2, 0.55 + 0.4 * got, { flat: 0.22 });
+      booth(ctx, place.x, place.y, place.h, { who: spot.who, name: 1, seep: 1 + 0.6 * got + 0.4 * awake, shadow: awake, t: t + i * 1.3, den: 1.5 });
+    }
+    const down = falls[i];
+    if (down && down.go > 0) {
+      slab(ctx, S, down.wall, down.high);
+      const dust = lin(0, 0.12, down.after) * Math.exp(-3 * down.after);
+      if (dust > 0.03) for (let n = 0; n < 9; n++) { const z = mix(down.wall.z0, down.wall.z1, n / 9); if (z + S.d < 0.8) continue; const k = S.k(z); const [px, py] = S.pt(down.wall.x + (n % 2 ? 0.3 : -0.3) * (0.4 + 2 * down.after), 0.12 + 0.3 * down.after * (n % 3), z); form(ctx, (c) => c.ellipse(px, py, (0.16 + 0.3 * down.after) * k, (0.08 + 0.14 * down.after) * k, 0, 0, 7), rgba('#b9b6e6', 0.25 * dust)); }
+    }
   }
-  // walls between them
-  for (const [i, x] of [645, 1275].entries()) {
-    const at = s.r('5.84') + 0.05 + 0.42 * i;
-    const fall = lin(at, at + 0.34, t);
-    if (fall <= 0) continue;
-    const after = Math.max(0, t - at - 0.34);
-    const y = mix(-1250, 0, fall * fall) - 16 * Math.abs(Math.sin(after * 15)) * Math.exp(-7 * after);
-    form(ctx, rect(x - 26 + 34, y - 60, 60, 1010), rgba(INK, 0.45));
-    form(ctx, rect(x - 34, y - 80, 68, 1030), '#33407e', sh(x - 40, 0, x + 12, 0, '#a9b8f0', 0.8), sh(x + 40, 0, x + 6, 0, '#0c1238', 0.8));
-    form(ctx, rect(x - 48, y + 926, 96, 26), '#1d2660', sh(0, y + 920, 0, y + 940, '#8ba0e8', 0.7));
-    const dust = Math.exp(-3.2 * after) * (after > 0 ? 1 : 0);
-    if (dust > 0.02) for (let k = 0; k < 8; k++) form(ctx, (c) => c.ellipse(x + (k - 3.5) * 34 * (1 + 2.4 * after), 950 - 30 * after * (k % 3), 30 + 40 * after, 13 + 16 * after, 0, 0, 7), rgba('#b9b6e6', 0.22 * dust));
+  // the same sheet for each of them, thrown low over the floor
+  const [yx, yy, yh] = helperAt(S);
+  for (const [i, spot] of HALL.entries()) {
+    const at = gaveAt(i);
+    const go = lin(at - 0.62, at, t);
+    if (go <= 0 || go >= 1) continue;
+    const z = mix(YOU.z + 0.4, spot.z - 0.1, go);
+    const goal = boothPoint(placeOf(S, spot), 210, 686);
+    const share = (1 / (YOU.z + 0.4 + S.d) - 1 / (z + S.d)) / (1 / (YOU.z + 0.4 + S.d) - 1 / (spot.z - 0.1 + S.d));
+    const [px, py] = [mix(yx + 0.24 * yh, goal[0], share), mix(yy - 0.5 * yh, goal[1], share) - 0.32 * S.k(z) * Math.sin(Math.PI * go) + 0.05 * S.k(z) * Math.sin(go * 9 + i)];
+    const wide = 0.46 * S.k(z);
+    placed(ctx, px, py, wide / 260, 0.5 * Math.sin(go * 7 + i * 2) * (1 - go), (c) => { c.scale(1, mix(0.75, 0.1, s2(lin(0.72, 1, go)))); c.drawImage(sheetArt(), -130, -165, 260, 330); });
   }
-  passing(ctx, t, s);
   // three answers
-  for (const [i, [x, y]] of SLOT.entries()) {
-    const said = [s.r('5.86') + 0.02, s.w('said'), s.w('right') - 0.12][i];
-    const out = xo(lin(said, said + 0.42, t));
+  for (const i of [0, 1, 2]) {
+    const said = [s.w('right') - 0.12, s.w('said'), s.r('5.86') + 0.02][i];
+    const out = lin(said, said + 0.5, t);
     if (out <= 0) continue;
-    ctx.save(); ctx.beginPath(); ctx.rect(x - 220, y + 2, 440, 420); ctx.clip();
-    placed(ctx, x, y + mix(-250, 6, out), 1, 0.012 * Math.sin(t * 2.2 + i), (c) => { form(c, rect(-136, 12, 290, 236), rgba(INK, 0.4)); form(c, rect(-148, -30, 296, 262), TONE.paper[0], sh(-160, -40, 60, 120, '#fff8e4', 0.9), sh(170, 250, 40, 120, '#8d7090', 0.5)); type(c, 'YOU’RE', 0, 96, { size: 84, align: 'center', color: '#2b46a8' }); type(c, 'RIGHT', 0, 186, { size: 84, align: 'center', color: '#2b46a8' }); });
-    ctx.restore();
+    const go = xo(out);
+    const [ax, ay, wide] = answerAt(S, i);
+    const [gx, gy] = boothPoint(placeOf(S, HALL[i]), 210, 686);
+    placed(ctx, mix(gx, ax, go), mix(gy - 40, ay, go) - 130 * Math.sin(Math.PI * go) * (1 - go), (mix(0.3, 1, go) * wide) / 296, 0.014 * Math.sin(t * 2.2 + i) + 0.2 * (1 - go), (c) => { c.scale(1, mix(0.15, 1, go)); form(c, rect(-136, -116, 296, 262), rgba(INK, 0.4)); form(c, rect(-148, -131, 296, 262), TONE.paper[0], sh(-160, -140, 60, 20, '#fff8e4', 0.9), sh(170, 150, 40, 20, '#8d7090', 0.5)); type(c, 'YOU’RE', 0, -8, { size: 88, align: 'center', color: '#2b46a8' }); type(c, 'RIGHT', 0, 82, { size: 88, align: 'center', color: '#2b46a8' }); });
   }
-}, (t, s) => [960, 620, 1500, mix(0.35, 0.72, settle(s.r('5.85') - 0.2, s.r('5.85') + 0.3, t) * (1 - settle(s.r('5.86'), s.r('5.86') + 0.4, t)))]);
-/** The same sheet, three times: your hand lies on it and pushes it in */
-function passing(ctx, t, s) {
-  const times = PUSH(s);
-  const away = settle(times[2] + 0.2, times[2] + 0.7, t);
-  if (away >= 1) return;
-  const i = Math.max(0, times.findLastIndex((time, n) => n === 0 || t > times[n - 1] + 0.16));
-  const [x, y] = SLOT[i];
-  const go = s2(lin(times[i] - 0.15, times[i] + 0.16, t));
-  const come = i ? s2(lin(times[i - 1] + 0.16, times[i] - 0.15, t)) : 1;
-  const px = i ? mix(SLOT[i - 1][0], x, come) : mix(x + 60, x, go);
-  const top = y + mix(mix(150, 90, come) + 50 * Math.sin(Math.PI * come) * (i ? 1 : 0), -258, go) + (i ? 0 : 420 * (1 - settle(s.a + 0.2, times[0] - 0.12, t)));
-  if (go < 1) { ctx.save(); ctx.beginPath(); ctx.rect(-400, y - 2, 2800, 900); ctx.clip(); ctx.drawImage(sheetArt(), px - 105, top, 210, 266); ctx.restore(); }
-  const palm = Math.max(y + 205, top + 300) + 800 * away;
-  hand(ctx, px + 24, palm, 400, { look: WHO.you.look, side: 'right', pose: mixPose(POSE.flat, POSE.relaxed, 0.4), ...turnTo([-0.12, -0.8, 0.6], [0.05, 0.5, -0.86]), elbow: [px + 300, palm + 900], t, l: 0.6, r: 0.5, top: 0.9, shade: 0.6 });
-}
-/** Three handbags in the first two rows, on the screen */
-const bagsAt = (t, s) => { const S = voteStage(t, s); return [[-2.25, 4.3], [-0.28, 4.3], [2.25, 4.3]].map(([x, z]) => { const k = S.k(z); const [px, py] = S.pt(x, 0, z); return rect(px - 0.18 * k, py - 0.73 * k, 0.36 * k, 0.24 * k); }); };
-export const bagsToBooths = turnInto({
-  from: bagsAt, hide: [boothsShot], lead: 0.5, dur: 1.15, fit: 'w', fade: [0.12, 0.85],
-  to: (t, s) => PLACES.map(({ x, y, h }) => boothsShot.on(rect(x - (BOOTH.w * h) / BOOTH.h / 2, y - h, (BOOTH.w * h) / BOOTH.h, h))(t, s)),
-  paint: (ctx, outline, i, share) => { const [[x0, y0], [x1], [, y1]] = outline; const w = x1 - x0; const arch = (1 - share) ** 2; ctx.strokeStyle = BAGS[0]; ctx.lineWidth = 0.07 * w; ctx.lineCap = 'round'; if (arch > 0.02) { ctx.save(); ctx.globalAlpha *= Math.min(1, arch * 4); ctx.beginPath(); ctx.ellipse((x0 + x1) / 2, y0, 0.27 * w, 0.42 * w * arch, 0, Math.PI, 2 * Math.PI); ctx.stroke(); ctx.restore(); } form(ctx, outline, mixHex('#3c3458', '#27337c', share), sh(x0 - 0.1 * w, y0, x0 + 0.5 * w, y0 + 0.4 * (y1 - y0), mixHex('#d9b9d0', '#6d86dc', share), 0.75), sh(x1 + 10, y1, x0 + 0.5 * w, y0 + 0.5 * (y1 - y0), INK, 0.6)); for (let k = 1; k < 9; k++) form(ctx, rect(x0 + (k * w) / 9 - 2, mix(y1, y0 + 0.12 * (y1 - y0), share), 4, (y1 - y0) * 0.7 * share), rgba(INK, 0.35 * share)); },
+  if (!speaker.gone && YOU.z + S.d > 0.9) {
+    const threw = [0, 1, 2].reduce((sum, i) => sum + Math.exp(-(((t - gaveAt(i) + 0.6) / 0.13) ** 2)), 0);
+    personF(ctx, yx, yy, yh, { t, look: WHO.you.look, back: 1, away: 0.9, arms: 'hold', raise: 0.1 + 0.32 * Math.min(1, threw), lean: 12 * Math.min(1, threw), turn: 0.45 - 0.5 * settle(s.w('three') - 0.2, s.w('with it') + 0.3, t), l: 0.25, r: 0.95, shade: 0.75 });
+  }
+  const hush = settle(s.r('5.85') - 0.2, s.r('5.85') + 0.3, t) * (1 - settle(s.r('5.86') - 0.2, s.r('5.86') + 0.3, t));
+  nightfall(ctx, 1000, 560, 1500, mix(0.38, 0.66, hush), INK);
+};
+const helperAt = (S) => [...S.pt(YOU.x, 0, YOU.z), 1.8 * S.k(YOU.z)];
+/** You turn from the lectern to the booths */
+export const toTheBooths = walksOn({
+  at: speakerAt, then: (t, s) => helperAt(boothsStage(t, s)), hide: [speaker], lead: 0.45, dur: 1.1, most: 1,
+  draw: (ctx, x, y, h, share, t) => { asOne(ctx, (c) => personF(c, x, y, h, { t, look: WHO.you.look, back: 1, away: 0.9, arms: share < 0.04 ? 'reach' : 'hold', raise: mix(0.15, 0.1, share), hold: 0.25, turn: 0.45, l: 0.28, r: 0.92, shade: 0.75 })); if (share < 0.3) lectern(ctx, x, 500 * share); },
 });
-/** The three notes on the screen */
-export const notesAt = (t, s) => SLOT.map(([x, y]) => boothsShot.on(rect(x - 148, y + 4, 296, 236))(t, s));
+/** The three notes on the screen, from the front to the back */
+export const notesAt = (t, s) => { const S = boothsStage(t, s); return [2, 1, 0].map((i) => { const [x, y, wide] = answerAt(S, i); return rect(x - wide / 2, y - 0.443 * wide, wide, 0.886 * wide); }); };
