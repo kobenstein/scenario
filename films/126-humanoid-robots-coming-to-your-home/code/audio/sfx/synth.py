@@ -25,9 +25,9 @@ MATERIAL = {   # partials over the lowest one · T60 of a 500 Hz partial in s ·
     'metal': ((1, 1.51, 2.76, 3.9, 5.4, 7.2, 8.93), .8, .6, 4600),
 }
 ROOMS = {      # reverberation in s · share of it left at 8 kHz · seconds before the first reflections · level against the dry sound in dB
-    'open': (.9, .35, .020, -20), 'sea': (1.9, .30, .035, -17), 'deep': (2.4, .10, .012, -9), 'hall': (1.7, .35, .022, -13),
+    'open': (.9, .35, .020, -20), 'sea': (1.9, .30, .035, -17), 'hall': (1.7, .35, .022, -13),
     'bath': (.75, .62, .007, -11), 'room': (.45, .35, .008, -16), 'flat': (.6, .28, .010, -15),
-    'desk': (.35, .45, .006, -15), 'book': (.28, .30, .004, -14), 'street': (.8, .45, .018, -15),
+    'street': (.8, .45, .018, -15),
 }
 
 
@@ -207,14 +207,6 @@ def air(rng, dur=.8, peak=.4, low=150, high=650, edge=.4, rough=2.5, pan=0):
                        (-26 + 14 * edge, 0, band(rng, n, np.minimum(4.5 * c, 8000), .8) * v ** 3 * wander(rng, n, 24, rough))), pan, v)
 
 
-def wind(rng, dur=4, strength=.5, colour=420):
-    """Air of a place: slow gusts, no whistle."""
-    n = samples(dur)
-    return wide(lambda: stack((0, 0, band(rng, n, colour * wander(rng, n, .7, 1.5), .8) * wander(rng, n, .8, 2 + 4 * strength)),
-                              (-3, 0, band(rng, n, 130, .8, 2048) * wander(rng, n, 1.1, 3)),
-                              (-22 + 8 * strength, 0, band(rng, n, 2600, .9) * wander(rng, n, 1.5, 4))))
-
-
 def cloth(rng, dur=.6, peak=.25, size=1.0, stiff=.4, pan=0):
     """Coat, curtain, sail: folds slap irregularly, big cloth slowly and dark, stiff cloth crackles."""
     n = samples(dur)
@@ -239,30 +231,12 @@ def paper(rng, dur=.5, peak=.2, size=1.0, stiff=.5, pan=0):
                        (-9, 0, band(rng, n, 330 / size, .7) * v ** 1.4 * wander(rng, n, 15, 5))), pan, v)
 
 
-def tear(rng, dur=.5, pan=0):
-    """Paper rips: a snap, then fibres that break faster and faster, the sheet growls along."""
-    n = samples(dur)
-    u = np.arange(n) / n
-    v = (.35 + .65 * u ** .7) * wander(rng, n, 13, 4.5) * np.minimum(1, 12 * (1 - u))
-    return place(stack((-1, 0, grains(rng, n, 1500 * v + 200, 2600, 11000, .0003, 1.0) * v), (0, 0, grains(rng, n, 190 * v, 2200, 8000, .0014, 1.1)),
-                       (-5, 0, grains(rng, n, 120 * v, 600, 2200, .0024, .9)), (-5, 0, band(rng, n, 3000 + 2600 * u, .8, 512) * v * wander(rng, n, 110, 7)),
-                       (-8, 0, band(rng, n, 430, .6) * v * wander(rng, n, 42, 6)), (0, 0, burst(rng, samples(.05), 2400, 1.2, .004))), pan)
-
-
 def plastic(rng, dur=.5, peak=.2, pan=0):
     """Cling film: few, sharp, loud creases and small pops."""
     n = samples(dur)
     v = bell(n, peak, .7)
     return place(stack((0, 0, grains(rng, n, 520 * v * wander(rng, n, 13, 6), 2600, 10500, .0009, 1.1)), (-13, 0, grains(rng, n, 60 * v, 900, 2600, .0016, .8)),
                        (-15, 0, band(rng, n, 5200, .7) * v ** 2 * wander(rng, n, 24, 5))), pan, v)
-
-
-def pen(rng, dur=.2, press=.5, pan=0):
-    """One stroke of a nib on paper: it sticks and slips, the table under the sheet hums."""
-    n = samples(dur)
-    v = bell(n, .4 * dur, .6)
-    return place(stack((0, 0, band(rng, n, 4000 * (.7 + .5 * v), .6, 512) * v * wander(rng, n, 130, 6)), (-4, 0, grains(rng, n, 1500 * v, 3200, 9500, .0003, .8) * v),
-                       (-13 + 9 * press, 0, band(rng, n, 420, .6) * v * wander(rng, n, 60, 5))), pan, v)
 
 
 # ── contacts ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -276,16 +250,6 @@ def latch(rng, size=1.0, pan=0):
     gap = .022 * size
     return place(stack((-7, 0, struck(rng, 'metal', 1250 / size, .6, .10)), (0, gap, struck(rng, 'board', 190 / size, .7)),
                        (-6, gap, struck(rng, 'metal', 560 / size, .5, .14)), (-14, 3.2 * gap, struck(rng, 'metal', 900 / size, .4, .10))), pan)
-
-
-def thud(rng, pitch=60, weight=1.0, hard=.5, dust=.3, material='board', pan=0):
-    """A heavy thing lands: a pressure wave that sinks in pitch, the boards answer, air and dust are pushed out."""
-    n, f = samples(.3 + .7 * weight), hz(pitch)
-    t = np.arange(n) / SR
-    wave = np.sin(TAU * f * (t + .016 * (1 - np.exp(-t / .016)))) * fall(n, .04 + .07 * weight) * np.minimum(1, t / .002)
-    return place(stack((-2, 0, wave), (-1, 0, burst(rng, n, 150, .7, .025 + .03 * weight)), (-11 + 9 * hard, .001, burst(rng, n, 420, .8, .012 + .022 * weight)),
-                       (-5, 0, struck(rng, material, 4.2 * f, .4 + .5 * hard)), (-15 + 13 * hard, 0, burst(rng, n, 900 + 1500 * hard, 1.1, .005 + .009 * weight)),
-                       (-26 + 12 * dust, .02, band(rng, n, 900 * np.exp(-1.5 * t / t[-1]), 1.0) * bell(n, .10) * wander(rng, n, 20, 4))), pan)
 
 
 def step(rng, ground='stone', weight=1.0, pan=0):
@@ -310,36 +274,7 @@ def creak(rng, dur=.6, pitch=380, tight=.4, pan=0):
     return place(stack((0, 0, y), (-16, 0, band(rng, n, 2 * pitch, .8) * v * wander(rng, n, 30, 5))), pan)
 
 
-# ── water, sand ──────────────────────────────────────────────────────────────────────────────────────────────────────────
-def lapping(rng, dur=4, size=1.0, busy=.5):
-    """Calm water against hulls and stones: slow swells of dark noise, plops in their wake."""
-    n = samples(dur)
-
-    def ear():
-        swell = wander(rng, n, 1.3, 6)
-        return stack((0, 0, band(rng, n, 520 / size * swell ** .25, .9) * swell), (-7, 0, drops(rng, n, 26 * busy * swell, 320 / size, 1500 / size, .03)),
-                     (-17, 0, band(rng, n, 2400, .9) * swell ** 1.5 * wander(rng, n, 9, 4)))
-    return wide(ear)
-
-
-def oar(rng, dur=1.2, pan=0):
-    """One stroke: the blade cuts in, pulls a gurgling hollow behind it, drips."""
-    n = samples(dur)
-    pull = bell(n, .35 * dur)
-    return place(stack((0, 0, burst(rng, samples(.2), 850, 1.0, .03)), (-3, .02, band(rng, n, 420 + 260 * pull, .8) * pull * wander(rng, n, 14, 4)),
-                       (-3, .02, drops(rng, n, 60 * pull, 260, 1300, .03)), (-9, .5 * dur, drops(rng, n, 11, 900, 2600, .016))), pan)
-
-
-def splash(rng, size=1.0, pan=0):
-    """Something falls into water: slap, the hollow closes with a gulp, the spray rains back."""
-    n = samples(.9 + .7 * size)
-    late, rain = curve(n, (0, 0), (.05, .2), (.10, 1), (.28, 0)), curve(n, (0, 0), (.16, .1), (.4, 1), (.75, .3), (n / SR, 0))
-    return place(stack((0, 0, burst(rng, n, 1300, 1.3, .03 + .03 * size)), (0, 0, burst(rng, n, 160 / size ** .5, .8, .05 + .05 * size)),
-                       (-4, .03, drops(rng, n, 34 * late, 170 / size ** .5, 460 / size ** .5, .07, -.35, .4)),
-                       (-9, .01, band(rng, n, 3400, 1.0) * curve(n, (0, 0), (.04, 1), (.30, .30), (n / SR, 0)) * wander(rng, n, 38, 4)),
-                       (-10, 0, drops(rng, n, 110 * size * rain, 900, 4200, .011))), pan)
-
-
+# ── water ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 def gurgle(rng, dur=1.0, peak=.3, low=220, high=1400, busy=1.0, pan=0):
     """Air leaves a sinking thing: chains of bubbles, big ones first."""
     n = samples(dur)
@@ -347,67 +282,7 @@ def gurgle(rng, dur=1.0, peak=.3, low=220, high=1400, busy=1.0, pan=0):
     return place(stack((0, 0, drops(rng, n, 45 * busy * v, low, high, .035, -.12) * v ** .5), (-10, 0, band(rng, n, 1.3 * low, .8) * v * wander(rng, n, 11, 6))), pan)
 
 
-def deep(rng, dur=3, busy=.5):
-    """Under water: pressure in the ears, far bubbles, no highs."""
-    n = samples(dur)
-    return wide(lambda: stack((0, 0, band(rng, n, 85, .7, 4096) * wander(rng, n, 1.2, 3)), (-5, 0, band(rng, n, 240, .6, 2048) * wander(rng, n, 2, 4)),
-                              (-6, 0, drops(rng, n, 12 * busy, 260, 1100, .04, -.15))), .25)
-
-
-def pour(rng, dur=1.5, peak=.4, size=1.0, pan=0):
-    """Water runs off: a curtain that thins out into threads and drops."""
-    n = samples(dur)
-    v = bell(n, peak, .8)
-    return place(stack((0, 0, band(rng, n, 1500 / size, 1.1) * v * wander(rng, n, 21, 3)), (-3, 0, drops(rng, n, 230 * v ** .7, 500 / size, 3200, .014)),
-                       (-5, 0, band(rng, n, 230 / size, .8, 2048) * v ** 1.5 * wander(rng, n, 9, 3)), (-14, 0, band(rng, n, 5200, .8) * v ** 2 * wander(rng, n, 33, 4))), pan, v)
-
-
-def wave(rng, dur=2.0, peak=1.4, size=1.0, foam=.5, pan=0):
-    """A wall of water rises: weight below, a roar that opens, foam on the crest."""
-    n = samples(dur)
-    v = bell(n, peak, .8)
-    return place(stack((0, 0, band(rng, n, 70 / size, .7, 4096) * v * wander(rng, n, 5, 2)), (0, 0, band(rng, n, 220 + 520 * v, 1.0) * v ** 1.3 * wander(rng, n, 12, 3)),
-                       (-20 + 14 * foam, 0, band(rng, n, 3600, 1.0) * v ** 2.5 * wander(rng, n, 26, 3)), (-12, 0, drops(rng, n, 120 * v ** 2, 500, 2600, .014))), pan, v)
-
-
-def quench(rng, dur=.8, pan=0):
-    """Water runs over something hot or lit: it spits, hisses and goes quiet."""
-    n = samples(dur)
-    v = fall(n, .28 * dur) * np.minimum(1, np.arange(n) / SR / .012)
-    return place(stack((0, 0, band(rng, n, 5200 - 2600 * np.arange(n) / n, .8) * v * wander(rng, n, 34, 4)), (-4, 0, grains(rng, n, 420 * v, 1800, 8000, .0007, 1.2)),
-                       (-6, 0, drops(rng, n, 90 * v ** .6, 700, 3800, .010))), pan)
-
-
-def sand(rng, dur=.5, peak=.12, coarse=.4, weight=.5, pan=0):
-    """Sand runs or is patted: thousands of dry grains, a dull push when it carries weight."""
-    n = samples(dur)
-    v = bell(n, peak, .8)
-    return place(stack((0, 0, grains(rng, n, 5200 * v * wander(rng, n, 16, 3), 5200 - 2600 * coarse, 11000 - 3000 * coarse, .00016 + .0002 * coarse, .7) * v),
-                       (-6, 0, band(rng, n, 4300 - 1500 * coarse, .8) * v ** 1.5 * wander(rng, n, 24, 3)), (-24 + 26 * weight, 0, burst(rng, n, 140, .7, .035))), pan, v)
-
-
-# ── fire, engines, machines ──────────────────────────────────────────────────────────────────────────────────────────────
-def rumble(rng, dur=2.0, peak=.5, size=1.0, crackle=.5, pan=0):
-    """A burning engine: pressure below 90 Hz, torn roar, crackle of the flame."""
-    n = samples(dur)
-    v = bell(n, peak, .7)
-    return place(stack((0, 0, band(rng, n, 62 / size ** .5, .7, 4096) * v * wander(rng, n, 8, 3)), (-3, 0, band(rng, n, 210 * (1 + v) / size ** .4, 1.0) * v ** 1.2 * wander(rng, n, 19, 3)),
-                       (-15 + 8 * crackle, 0, grains(rng, n, 320 * v * wander(rng, n, 10, 5), 260, 2600, .0018, 1.2)),
-                       (-20, 0, band(rng, n, 3400, 1.0) * v ** 2 * wander(rng, n, 31, 3))), pan, v)
-
-
-def engine(rng, dur=2.5, beat=7.0, pan=0):
-    """A ship's diesel far off: slow uneven thumps, water churning behind."""
-    n, t = samples(dur), 0.0
-    beats, v = np.zeros(n), curve(n, (0, .3), (.25 * dur, 1), (dur, .5))
-    while t < dur:
-        i = int(t * SR)
-        beats[i:i + samples(.14)] += (rng.uniform(.7, 1.2) * fall(samples(.14), .05))[:n - i]
-        t += rng.uniform(.93, 1.07) / beat
-    return place(stack((0, 0, band(rng, n, 68, .5, 4096) * (beats + .25) * v), (-7, 0, band(rng, n, 210, .7) * (beats + .1) * v),
-                       (-9, 0, band(rng, n, 620, .9) * v * wander(rng, n, 5, 5))), pan)
-
-
+# ── far away ──────────────────────────────────────────────────────────────────────────────────────────────
 def horn(rng, dur=1.4, note='G2', pan=0):
     """A ferry far across the water: two reeds a hair apart, breath in front, the highs lost on the way."""
     n = samples(dur)
@@ -416,26 +291,6 @@ def horn(rng, dur=1.4, note='G2', pan=0):
     run = np.cumsum(1 - .05 * np.exp(-t / .07) - .02 * np.clip((t - dur + .3) / .3, 0, 1)) / SR      # the pressure builds up and lets go
     tone = sum(np.sin(TAU * hz(note) * k * d * run + rng.uniform(0, TAU)) * np.exp(-.34 * k) for k in range(1, 10) for d in (1, 1.0035))
     return place(stack((0, 0, tone * v * wander(rng, n, 6, .7)), (-19, 0, band(rng, n, 520, .8) * v * wander(rng, n, 18, 3))), pan)
-
-
-def press(rng, dur=3.5, rate=3.6, pan=0):
-    """A printing press: type bed strikes, the arm returns, rollers run, the sheet is pulled through."""
-    n, y = samples(dur + .4), []
-    for i in range(int(dur * rate)):
-        t = (i + rng.normal(0, .012)) / rate + .015
-        y += [(0, t, struck(rng, 'board', 150, .6)), (-6, t + .006, struck(rng, 'metal', 610, .45, .09)), (-8, t + .47 / rate, struck(rng, 'wood', 330, .4)),
-              (-12, t + .50 / rate, struck(rng, 'metal', 980, .4, .08))]
-    turn = .55 + .45 * np.sin(TAU * rate * np.arange(n) / SR - 1.2)
-    return place(stack((-8, 0, band(rng, n, 520, .9) * turn), (-9, 0, grains(rng, n, 900 * turn ** 3, 2200, 8500, .0004)), *y), pan)
-
-
-def clockwork(rng, dur=1.0, rate=11, size=1.0, pan=0):
-    """Small gears: pawl and tooth in turn, a light case around them."""
-    y = [(-14, 0, band(rng, samples(dur), 700 / size, .8) * bell(samples(dur), .5 * dur, .4))]
-    for i in range(int(dur * rate)):
-        kind, pitch, hard, ring = ('metal', 1500, .5, .05) if i % 2 else ('wood', 760, .6, .7)
-        y.append((-3 * (i % 2) + rng.normal(0, 2), max(0, (i + rng.normal(0, .11)) / rate), struck(rng, kind, pitch / size * rng.uniform(.9, 1.1), hard, ring)))
-    return place(stack(*y), pan)
 
 
 def shutter(rng, dur=1.0, peak=.4, pan=0):
@@ -451,17 +306,6 @@ def shutter(rng, dur=1.0, peak=.4, pan=0):
 
 
 # ── small bright things ──────────────────────────────────────────────────────────────────────────────────────────────────
-def coins(rng, dur=1.0, peak=.4, rate=40, notes=('C7', 'D7', 'G7', 'A7', 'C8'), pan=0):
-    """Gold rains on silk: thin discs clink, the cloth swallows each of them."""
-    n = samples(dur)
-    v = bell(n, peak, .6)
-    y = [(-10, 0, band(rng, n, 520, .8) * v * wander(rng, n, 22, 5))]
-    for i in np.flatnonzero(rng.random(n) < rate * v / SR):
-        y += [(rng.normal(-3, 4), i / SR, struck(rng, 'metal', hz(notes[rng.integers(len(notes))]) * rng.uniform(.985, 1.015), .4, .28)),
-              (rng.normal(-5, 3), i / SR, burst(rng, samples(.05), 480, .7, .008))]
-    return place(stack(*y), pan)
-
-
 def glow(rng, dur=2.0, peak=.8, notes=('F4', 'C5', 'A5'), breath=.5, pan=0, hold=False):
     """Light that swells: breath over the rims of glasses. Noise so narrow that it almost sings, never a plain tone. hold = stands after its peak until it is cut."""
     n = samples(dur)

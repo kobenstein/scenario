@@ -1,9 +1,9 @@
 // Part 5b, 5.30 to 5.61 and the end picture: nobody at the controls, somebody in there, your door, and who you open it for.
 import { lin, mix, s2, type } from '../../../../bausatz/index.mjs';
-import { faded, into, SHAPES } from '../lib/s3_parts.mjs';
+import { faded, into, outOf, SHAPES } from '../lib/s3_parts.mjs';
 import { within } from '../lib/s2b_parts.mjs';
 import {
-  atHisSock, besideYou, bucketAt, crossing, DOOR_BARE, DOOR_SHELF, DOOR_THERE, DOOR_UP, EMPTY_SIGN, FAR_ROOM, fifthPart, forFree, FRONT_DOOR, itsMe, LAP, LITTLE_DOOR, mountains, NAME_SIGN, nobodyNow, nobodyThere, onThePhone, PRODUCT, SHELF_LINE, signAt, strangersRing, TAG_FIELD, thatShelf, throughField, underTheSign, upYourStairs, whoForDoor, whoIsInHim, yourBirthday,
+  atHisSock, bellOnWall, besideYou, bothPress, bucketAt, crossing, DESK_LAMP, DOOR_BARE, DOOR_SHELF, DOOR_THERE, DOOR_UP, EMPTY_SIGN, everybodysDoor, FAR_ROOM, fifthPart, forFree, FRONT_DOOR, GATE_AT, HOME_DOOR, homeAtLast, howItIsMade, itsMe, LAP, LITTLE_DOOR, mountains, NAME_SIGN, nobodyNow, nobodyThere, onThePhone, OPEN_FRAME, OPEN_ON_WALL, outwards, PLATE_AT, PRODUCT, SHELF_LINE, signAt, strangersRing, TAG_FIELD, thatShelf, throughField, underTheSign, upYourStairs, whoForDoor, whoIsInHim, yourBirthday,
 } from '../lib/s5b_parts.mjs';
 
 const way = (lead, dur, fn) => ({ k: 'fn', lead, dur, fn });
@@ -68,7 +68,7 @@ function atNoon(ctx, t, s) {
     lane: lanes.map(([along, across, face, rest, colour]) => (along === 'x' ? { x: goes(rest, 4.6 * face)(t), z: across, along, face, colour, nod } : { x: across, z: rest + 0.9 * walk, along, face: 1, colour, nod: 0 })),
     him: { x: himAt(t, s)[0], z: himAt(t, s)[1], ph: 2.6 * Math.min(t, still) , amp: 0.35 * (1 - run(t, still - 0.3, still + 0.1)) },
     you: t > step - 0.55 ? { x: mix(9.6, 1.5, run(t, step - 0.55, you - 0.05)), z: -2.5, ph: 9 * t, amp: 1 - run(t, you - 0.35, you - 0.05), up: run(t, you - 0.2, you + 0.18) } : null,
-    lamp: t < out - 0.25 ? 1 : t < out + 0.05 ? (Math.sin(60 * t) > 0.2 ? 0.7 : 0.1) : 0, sway: 0.02 * Math.sin(1.7 * t), sign: 1,
+    lamp: t < out - 0.25 ? 1 : t < out + 0.05 ? (Math.sin(60 * t) > 0.2 ? 0.7 : 0.1) : 0, sway: 0.02 * Math.sin(1.7 * t), sign: run(t, s.a + 0.12, s.a + 0.45),
   });
 }
 
@@ -143,7 +143,7 @@ function whoRings(ctx, t, s) {
 /** 5.50, 5.51: the sign comes off, and there it was all the time */
 function whatItLetsIn(ctx, t, s) {
   const [can, who, inn] = [said(s, '5.50', 'what'), said(s, '5.51', 'who'), said(s, '5.51', 'in')];
-  underTheSign(ctx, t, { grip: run(t, s.a + 0.1, s.a + 0.65), peel: run(t, s.a + 0.7, can + 0.5), off: lin(can + 0.45, s.r('5.51') + 0.22, t), open: 0.17 * run(t, who + 0.05, inn + 0.15), light: run(t, who, inn + 0.2) });
+  underTheSign(ctx, t, { grip: run(t, s.a + 0.1, s.a + 0.65), peel: run(t, s.a + 0.7, can + 0.5), off: lin(can + 0.45, s.r('5.51') + 0.22, t), open: 0.17 * run(t, who + 0.05, inn + 0.15), light: 0.45 + 0.55 * run(t, who, inn + 0.2) });
 }
 /** 5.52, 5.53: the bell, your question, and the voice */
 function atYourDoor(ctx, t, s) {
@@ -157,18 +157,47 @@ function atYourDoor(ctx, t, s) {
   });
 }
 
+/** 5.54 to 5.56, one camera: your door is one of many, bell after bell, and then door after door */
+function forEverybody(ctx, t, s) {
+  const [who, answer, everybody] = [said(s, '5.55', 'who'), said(s, '5.56', 'answer'), said(s, '5.56', 'everybody')];
+  const rang = (i, j) => who - 0.35 + 1.75 * outwards(i, j) ** 0.8;
+  const letIn = (i, j) => everybody - 0.35 + 1.05 * outwards(i, j);
+  everybodysDoor(ctx, t, {
+    far: run(t, s.a + 0.35, who + 0.9), gold: run(t, answer, everybody + 1.0),
+    bell: (i, j) => (i || j ? lin(rang(i, j) - 0.04, rang(i, j) + 0.12, t) : 0), rung: (i, j) => ((i || j) && t > rang(i, j) && t - rang(i, j) < 1.5 ? t - rang(i, j) : -1),
+    open: (i, j) => (i || j ? run(t, letIn(i, j), letIn(i, j) + 0.75) : 0.875),
+  });
+}
+/** 5.57, 5.58: they wait for each other, then both press */
+function together(ctx, t, s) {
+  const press = said(s, '5.58', 'subscribe') + 0.06;
+  bothPress(ctx, t, { come: [run(t, s.a + 0.15, s.a + 0.85), run(t, s.a + 0.35, s.a + 1.05)], push: lin(press - 0.1, press, t) * (1 - 0.8 * run(t, press + 0.3, press + 0.55)), since: t - press });
+}
+/** 5.59 to 5.61 and the end: you draw in his chest, turn the sheet, pin the note; and the little door is yours */
+const HOME_FROM = 1.7; // seconds after the start of 5.61 at which the little door starts to grow: when the voice ends, you are home
+function theEnd(ctx, t, s) {
+  const [share, wait] = [said(s, '5.60', 'share'), said(s, '5.61', 'waitlist')];
+  const u = lin(s.r('5.61') + HOME_FROM, s.r('5.61') + HOME_FROM + 1.2, t);
+  into(ctx, u, (c) => howItIsMade(c, t, {
+    near: run(t, s.a - 0.5, s.a + 1.4), turned: lin(share - 0.45, share + 0.25, t) * (1 - run(t, wait - 0.32, wait + 0.08)), pinned: lin(wait - 0.05, wait + 0.4, t),
+  }), (c) => homeAtLast(c, t), { from: GATE_AT, to: HOME_DOOR, shape: SHAPES.box(1, 1.66), open: [0.1, 0.97] });
+}
+
 export default () => [
-  { id: '5.30', draw: whoRunsIt, out: way(0.45, 1.0, (ctx, u, before, after) => throughField(ctx, u, before, after, { from: [285, 170, 400], to: [1090, 960, 140] })) },
+  { id: '5.30', draw: whoRunsIt, out: way(0.45, 1.15, (ctx, u, before, after) => throughField(ctx, u, before, after, { from: [285, 170, 460], to: [960, 985, 400] })) },
   { id: '5.34', draw: decided, out: way(0.45, 0.95, (ctx, u, before, after) => into(ctx, u, before, after, { from: [960, 420, 34], to: LITTLE_DOOR, shape: SHAPES.box(1, 1.62), open: [0.12, 0.97] })) },
-  { id: '5.36', draw: answerIn, out: way(0.5, 1.0, (ctx, u, before, after, t, s) => throughField(ctx, u, before, after, { from: TAG_FIELD, to: signAt(...himAt(t, s)) })) },
+  { id: '5.36', draw: answerIn, out: way(0.5, 1.25, (ctx, u, before, after, t, s) => throughField(ctx, u, before, after, { from: TAG_FIELD, to: signAt(...himAt(t, s)) })) },
   { id: '5.38', draw: atNoon, out: way(0.35, 1.15, (ctx, u, before, after, t, s) => into(ctx, u, before, after, { from: bucketAt(...himAt(t, s)), to: LAP, shape: BUCKET, open: [0.2, 0.97] })) },
   { id: '5.40', draw: onTheKerb, out: way(0.35, 1.0, (ctx, u, before, after) => into(ctx, u, before, after, { from: DOOR_THERE, to: [912, 510, 206], shape: SHAPES.box(1, 1.73), open: [0.25, 0.97] })) },
-  { id: '5.41', draw: openForWhom, out: way(0.35, 0.3, (ctx, u, before, after) => (u < 1 ? before : after)(ctx)) },
+  { id: '5.41', draw: openForWhom, out: way(0.35, 0.1, (ctx, u, before, after) => after(ctx)) },
   { id: '5.44', draw: shutDoor, out: way(0.4, 0.85, (ctx, u, before, after, t, s) => { if (u < 1) before(ctx); if (u > 0) faded(ctx, lin(0.45, 1, u), after); }) },
-  { id: '5.45', draw: secondPair, out: way(-0.15, 1.05, (ctx, u, before, after) => throughField(ctx, u, before, after, { from: [760, 918, 620], to: [960, 930, 620] })) },
+  { id: '5.45', draw: secondPair, out: way(0, 1.2, (ctx, u, before, after) => throughField(ctx, lin(0.12, 1, u), before, after, { from: [760, 918, 620], to: [960, 930, 620] })) },
   { id: '5.47', draw: yourFather, out: way(0.35, 1.05, shelfOpens) },
   { id: '5.48', draw: party, out: way(0.45, 1.05, (ctx, u, before, after) => into(ctx, u, before, after, { from: FAR_ROOM, to: NAME_SIGN, shape: SHAPES.box(1, 0.85), open: [0.3, 0.97] })) },
   { id: '5.49', draw: whoRings, out: way(0.35, 1.0, (ctx, u, before, after) => into(ctx, u, before, after, { from: EMPTY_SIGN, to: PRODUCT, shape: SHAPES.box(1, 0.62), open: [0.12, 0.97] })) },
   { id: '5.50', draw: whatItLetsIn, out: way(0.3, 1.0, (ctx, u, before, after) => into(ctx, u, before, after, { from: DOOR_BARE, to: FRONT_DOOR, shape: SHAPES.box(1, 1.73), open: [0.12, 0.97] })) },
-  { id: '5.52', draw: atYourDoor },
+  { id: '5.52', draw: atYourDoor, out: way(0.3, 1.1, (ctx, u, before, after) => outOf(ctx, u, before, after, { from: OPEN_FRAME, to: OPEN_ON_WALL, shape: SHAPES.box(1, 2.95) })) },
+  { id: '5.54', draw: forEverybody, out: way(0.3, 0.95, (ctx, u, before, after) => into(ctx, u, before, after, { from: bellOnWall(1), to: PLATE_AT, shape: SHAPES.box(1, 0.74), open: [0.15, 0.97] })) },
+  { id: '5.57', draw: together, out: way(0.3, 1.0, (ctx, u, before, after) => into(ctx, u, before, after, { from: PLATE_AT, to: DESK_LAMP, shape: SHAPES.oval(1), open: [0.12, 0.97] })) },
+  { id: '5.59', draw: theEnd },
 ];

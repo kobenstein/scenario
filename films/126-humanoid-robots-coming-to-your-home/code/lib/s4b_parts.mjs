@@ -1,5 +1,5 @@
 // Part 4b, 4.48 to 4.82: Aya in Tokyo, the eyes that light up, the one who said hello, and Henry with the little girl in his family.
-import { art, bk, blob, canvas, clamp, dress, flatLook, form, H, halo, limb, lin, memo, mix, mixHex, orb, P, personF, personS, plate, prng, rgba, s2, scaled, sh, soft, trace, type, W, widthOf, words } from '../../../../bausatz/index.mjs';
+import { art, bk, blob, canvas, clamp, dress, flatLook, form, H, halo, limb, lin, memo, mix, mixHex, orb, P, personF, personS, plate, prng, rgba, s2, scaled, sh, soft, stage, trace, type, W, widthOf, words } from '../../../../bausatz/index.mjs';
 import { hand, POSE } from './hands.mjs';
 import { henryRoom } from './henry.mjs';
 import { frontDoor } from './home_door.mjs';
@@ -7,8 +7,8 @@ import { page } from './home_stage.mjs';
 import { WHO } from './look.mjs';
 import { CHILD_TOWEL, childHood } from './s2a_parts.mjs';
 import { box, faded, placed, rr, within } from './s4a_parts.mjs';
-import { giant, giantAt, thread } from './robot.mjs';
-import { nameTag } from './s1a_parts.mjs';
+import { giant, giantAt, pole, poleAt, thread } from './robot.mjs';
+import { nameTag, TAG_RATIO } from './s1a_parts.mjs';
 import { LITTLE, little, littleAt, twoEyes } from './tokyo.mjs';
 
 // ── things that other parts use as well: the little girl, her three soft toys, her ball ──────────────────────────────
@@ -661,9 +661,9 @@ export function guestWalks(ctx, x, y, h, t, { ph = 0, amp = 1, turn = 0, l = 1, 
 /** down 0..1 = how far the camera has come down from the paper of the lantern to the street, title 0..1, ph = steps the guest has walked */
 export function underLantern(ctx, t, { down = 1, title = 1, ph = 0, guest = true, push = 0 } = {}) {
   const fall = (1 - down) * 760; // what is near moves more
-  const zoom = 1 + 0.05 * push;
-  placed(ctx, [960, 620], zoom, [960, 620], (c) => {
-    if (fall > 0) { c.fillStyle = '#ffd68a'; c.fillRect(-80, -80, W + 160, H + 160); }
+  const zoom = (1 + 0.05 * push) * 1.75 ** (1 - down);
+  placed(ctx, [mix(1180, 960, down), 620], zoom, [mix(LANTERN.x, 960, down), 620], (c) => {
+    if (fall > 0) { c.fillStyle = '#331450'; c.fillRect(-W, -H, 3 * W, 3 * H); }
     oldTown(c, 0, 0.62 * fall);
     if (guest) { c.save(); c.translate(0, 0.72 * fall); guestWalks(c, 1236, 958 - 12 * ph, 316 - 7 * ph, t, { ph, robot: { yaw: 180 - 62 * s2(lin(1, 1.9, ph)) } }); c.restore(); }
     c.save();
@@ -785,14 +785,14 @@ function farWindow(ctx, t, on, point) {
  * look −1..1 = the robot's head, from away from us (0) to the side, face = degrees its body has turned to the right, tilt like a parrot, point 0..1 = its arm shows the lions, home 0..1 = her window lights up, step = the visitor's walk
  * part: 'ground' | 'people' draws only that
  */
-export function onOneShoulder(ctx, t, { face = 0, turn = 0, tilt = 0, nod = 0, point = 0, home = 0, amp = 0, ph = 0, push = 0, lions = 1, part = null, drift = 0 } = {}) {
+export function onOneShoulder(ctx, t, { face = 0, turn = 0, tilt = 0, nod = 0, point = 0, home = 0, amp = 0, ph = 0, push = 0, lions = 1, part = null, drift = 0, line = 1 } = {}) {
   if (part !== 'people') placed(ctx, [1300, 560], 1 + 0.05 * push, [1300, 560], (c) => {
     templeYard(c, -drift, 0);
     c.translate(-drift, 0);
     farWindow(c, t, home, s2(home));
-    if (home > 0) { // from the back of the robot up to her, behind the lions
+    if (home * line > 0) { // from the back of the robot up to her, behind the lions
       const [px, py, size] = perchOf(SHOULDER_VIEW.x, SHOULDER_VIEW.y, SHOULDER_VIEW.h);
-      thread(c, [px, py - 0.62 * size], [HOME_LIGHT.x + 40, HOME_LIGHT.y + HOME_LIGHT.h - 26], { slack: 0.05, sway: 6, t, width: 3.2, grown: s2(home), pulse: home >= 1 ? 1 - ((t * 0.9) % 1) : null });
+      thread(c, [px, py - 0.62 * size], [HOME_LIGHT.x + 40, HOME_LIGHT.y + HOME_LIGHT.h - 26], { slack: 0.05, sway: 6, t, width: 3.2, grown: s2(home) * line, pulse: home >= 1 && line >= 1 ? 1 - ((t * 0.9) % 1) : null });
     }
     if (lions > 0) for (const side of [-1, 1]) lionAt(c, side, { a: lions });
     for (const x of [LIONS.left, LIONS.right]) halo(c, x - 60, 700, 420, '#ffb35c', 0.16 + 0.12 * point, { grain: 0.4 });
@@ -891,10 +891,10 @@ function clayDust(ctx, since) {
  * gap = px that still lie between the two, hit = seconds since they met (negative before), apart 0..1 = they have let go of each other and stand aside, thrown 0..1 = the right one throws his salt
  * salt(ctx) draws what flies between them and Aya
  */
-export function sumoHall(ctx, t, { gap = 0, hit = -1, apart = 0, thrown = 0, fighters = 1, aya = 1, salt = null, zoom = 1 } = {}) {
+export function sumoHall(ctx, t, { gap = 0, hit = -1, apart = 0, thrown = 0, fighters = 1, aya = 1, salt = null, zoom = 1, hall = true } = {}) {
   const quake = hit > 0 ? 26 * Math.exp(-3.6 * hit) : 0;
   const shake = [quake * Math.sin(47 * hit), 0.8 * quake * Math.sin(61 * hit + 1)];
-  placed(ctx, [960 + shake[0], 540 + shake[1]], zoom * (1 + 0.0014 * quake), [960, 540], (c) => {
+  if (hall) placed(ctx, [960 + shake[0], 540 + shake[1]], zoom * (1 + 0.0014 * quake), [960, 540], (c) => {
     arena(c);
     const push = hit > 0 ? Math.exp(-5 * hit) * Math.cos(16 * hit) : 0;
     const place = (side) => (side < 0 ? RING.left - gap / 2 - RING.aside * s2(apart) : RING.right + gap / 2 + RING.aside * s2(apart));
@@ -1149,11 +1149,14 @@ export function toyShelf(ctx, t, { sweep = null, wheel = 0, push = 0, robot = tr
     }
   });
 }
+let deep = 0; // a page inside a page needs a sheet of its own
 /** A drawing of several parts laid over the picture as one, `alpha` strong */
-function onItsPage(ctx, alpha, draw) {
-  const [sheet, c] = page('s4b sheet', ctx.canvas.width, ctx.canvas.height);
+export function onItsPage(ctx, alpha, draw) {
+  const [sheet, c] = page(`s4b sheet ${deep}`, ctx.canvas.width, ctx.canvas.height);
   c.setTransform(ctx.getTransform());
+  deep++;
   draw(c);
+  deep--;
   ctx.save();
   ctx.globalAlpha *= alpha;
   ctx.resetTransform();
@@ -1485,16 +1488,16 @@ export function besideTheLight(ctx, t, { step = 0, warm = 0, on = 1, near = 0, b
 }
 
 // ── 4.71 · a warm gap ────────────────────────────────────────────────────────────────────────────────────────────────
-/** The giant's chest as large as the picture. open 0..1 = the little door, tilt −1..1 = how the one inside lays the head to the side */
+/** The giant's chest as large as the picture. open 0..1 = the little door, tilt −1..1 = how the one inside lays the head to the side, gone 0..1 = has stepped behind the door */
 const CHEST = (() => { const h = 4500; const { chest } = giantAt(0, 0, h, { yaw: 0 }); return { x: 1050 - chest.x, y: 520 - chest.y, h }; })();
 export const chestGap = () => { const { chest } = giantAt(CHEST.x, CHEST.y, CHEST.h, { yaw: 0 }); return chest; };
-export function someoneYouKnow(ctx, t, { open = 0.2, tilt = 0, near = 0, light = 1 } = {}) {
+export function someoneYouKnow(ctx, t, { open = 0.2, tilt = 0, near = 0, light = 1, gone = 0 } = {}) {
   placed(ctx, [1050, 520], 1 + 0.07 * near, [1050, 520], (c) => {
     ONE_CHEST.wall(c);
     const inside = (q, { w, h }) => {
       form(q, box(-w, -1.2 * h, 2 * w, 1.4 * h), '#f7b45c', orb(0.1 * w, -0.6 * h, 0.8 * w, '#fff0b8', 1), sh(0, 0.1 * h, 0, -0.35 * h, '#c06a5c', 0.8));
       q.save();
-      q.translate(mix(0.02, -0.09, clamp(tilt)) * w, 0.2 * h);
+      q.translate((mix(0.02, -0.09, clamp(tilt)) + 1.1 * gone) * w, 0.2 * h);
       const lean = -0.05 * tilt;
       q.rotate(lean);
       const dark = '#5c2450';
@@ -1527,7 +1530,7 @@ const tint = (c, mode, alpha, [x0, y0, x1, y1], stops) => {
   const g = c.createLinearGradient(x0, y0, x1, y1);
   for (const [u, colour] of stops) g.addColorStop(u, colour);
   c.fillStyle = g;
-  c.fillRect(-60, -60, W + 120, H + 120);
+  c.fillRect(-W, -H, 3 * W, 3 * H); // also when a camera moves the picture
   c.restore();
 };
 /** The low sun comes in through the window and turns the blue room gold and plum */
@@ -1542,7 +1545,7 @@ function afternoon(c, S) {
 /** A patch of sun on the floor in the shape of the window, its middle at X, Z */
 function sunPatch(c, S, X, Z, a) {
   if (a <= 0) return;
-  const at = (u, v) => S.pt(X + 0.62 * u - 0.3 * v, 0, Z + 0.5 * v);
+  const at = (u, v) => S.pt(X + 0.75 * u - 0.45 * v, 0, Z + 0.62 * v);
   form(c, [at(-1, 1), at(1, 1), at(1, -1), at(-1, -1)], rgba('#ffdf94', 0.9 * a), orb(...at(0, 0), 0.8 * S.k(Z), '#fff8dc', 0.9 * a, 0.5));
   for (const [p, q] of [[[-0.02, 1], [-0.02, -1]], [[-1, 0], [1, 0]]]) form(c, limb([at(...p), at(...q)], [0.02 * S.k(Z), 0.025 * S.k(Z)], 6), rgba('#a8505a', 0.4 * a));
 }
@@ -1564,12 +1567,16 @@ export function henryDay(ctx, t, { cam, door = 0, nod = 0, title = 0, inDoor = n
       type(ctx, word, x + line * 2.42 * k, y, { size: 0.8 * k, color: '#fff0cc', a: s2(lin(line * 0.35, 0.6 + line * 0.35, title)) });
     });
   }
-  if (sun) sunPatch(ctx, S, sun.X, sun.Z, sun.a);
   const sorted = [...things].sort((a, b) => b.Z - a.Z);
   const put = ({ X, Z, draw }) => { const [x, y] = S.pt(X, 0, Z); draw(ctx, { x, y, k: S.k(Z) }); };
   sorted.filter(({ Z }) => Z > 1.2).forEach(put);
   room.bed(ctx, t);
+  if (sun) sunPatch(ctx, S, sun.X, sun.Z, sun.a);
   sorted.filter(({ Z }) => Z <= 1.2).forEach(put);
+  if (sun?.a > 0) { // the beam from the window down to the patch: everything it passes becomes bright
+    const foot = (u) => S.pt(sun.X + 0.75 * u, 0, sun.Z);
+    form(ctx, [S.pt(0.1, 4.4, 3.4), S.pt(1.7, 4.4, 3.4), foot(1), foot(-1)], rgba('#fff0bc', 0.26 * sun.a), sh(...S.pt(0.9, 4.4, 3.4), ...foot(0), '#fffbe4', 0.4 * sun.a));
+  }
   over?.(ctx, room);
 }
 export const BALL_R = 0.2;
@@ -1588,8 +1595,10 @@ const clothInside = ground('under the towel', (c) => {
   for (let i = 0; i < 52; i++) form(c, box(-60, -60 + i * 23, W + 120, 2), rgba('#a04a78', 0.07));
   // two ears from inside, and the folds that run down from them
   for (const [x, lean] of [[610, -0.12], [1390, 0.12]]) {
-    form(c, (q) => blob(q, [[x - 190, 130, 1], [x - 150 + 500 * lean, -40], [x + 900 * lean, -190], [x + 150 + 500 * lean, -40], [x + 190, 130, 1], [x, 172]]), rgba('#c4607e', 0.55), sh(x, -160, x, 150, '#8a3a72', 0.75));
-    for (const [dx, bend, w] of [[-430, -90, 12], [-170, -30, 9], [60, 20, 8], [300, 80, 11]]) form(c, limb([[x + dx * 0.16, 110], [x + dx * 0.55 + bend, 480], [x + dx + bend, 1140]], [2, w, 1.7 * w], 50), rgba('#a8527c', 0.42), sh(x + dx - 30, 0, x + dx + 30, 0, '#ffe2b4', 0.4));
+    const tip = x + 420 * lean;
+    form(c, (q) => blob(q, [[x - 178, 250, 1], [x - 158, 150], [tip - 62, 50], [tip, 2, 0.6], [tip + 62, 50], [x + 158, 150], [x + 178, 250, 1], [x, 292]]), '#ee9f8c', sh(x, 270, x, 90, '#c4607e', 0.85), sh(x + 190, 0, x + 40, 0, '#ffe2bc', 0.7));
+    form(c, (q) => blob(q, [[x - 100, 236, 1], [x - 92, 160], [tip - 44, 92], [tip, 66], [tip + 44, 92], [x + 92, 160], [x + 100, 236, 1], [x, 262]]), '#ffd2a8', sh(x, 270, x, 110, '#e08a86', 0.85));
+    for (const [dx, bend, w] of [[-430, -90, 12], [-170, -30, 9], [60, 20, 8], [300, 80, 11]]) form(c, limb([[x + dx * 0.38, 262], [x + dx * 0.62 + bend, 560], [x + dx + bend, 1140]], [2, w, 1.7 * w], 50), rgba('#a8527c', 0.42), sh(x + dx - 30, 0, x + dx + 30, 0, '#ffe2b4', 0.4));
   }
 });
 /** Its lower edge, from inside: hem(x) = how high it hangs there, up = px it is lifted */
@@ -1597,16 +1606,16 @@ const hemLine = (x, up, t) => 1012 - up + 13 * Math.sin(x / 96 + 0.5 * t) + 9 * 
 /** The outline of the towel from its upper end down to the hem, `up` px lifted */
 const clothShape = (up, t) => { const edge = Array.from({ length: 41 }, (_, i) => { const x = -80 + (i / 40) * (W + 160); return [x, hemLine(x, up, t)]; }); return [[-80, -2400], [W + 80, -2400], ...edge.toReversed()]; };
 /**
- * We sit with her under the towel, the light comes through it. x = where the thin shadow stands, px, lean = how it tips when it brakes, up = px the hem is lifted, she = 0..1 she is there, look = turn of her head
+ * We sit with her under the towel, the light comes through it. x = where the thin shadow stands, px, lean = how it tips when it brakes, up = px the hem is lifted, floor = the strip of carpet below the hem, she = 0..1 she has come in from the left, look = turn of her head
  * Under the hem the picture that lies there already can be seen.
  */
-export function underTheTowel(ctx, t, { x = 1240, lean = 0, up = 0, down = 0, she = 1, look = 0, sun = 0 } = {}) {
-  const lift = up + down;
-  within(ctx, clothShape(lift, t), (c) => {
+export function underTheTowel(ctx, t, { x = 1240, lean = 0, up = 0, she = 1, look = 0, sun = 0, floor = false } = {}) {
+  if (floor) form(ctx, box(-60, 900, W + 120, 240), '#d9784e', sh(W, 0, 500, 0, '#ffd592', 0.95), sh(0, 1100, 0, 1010, '#8a3560', 0.5));
+  within(ctx, clothShape(up, t), (c) => {
     c.save();
-    c.translate(0, -0.55 * lift);
+    c.translate(0, -0.55 * up);
     clothInside(c);
-    if (lift > 0) { c.fillStyle = '#8a3a72'; c.fillRect(-60, H + 40, W + 120, 900); }
+    if (up > 0) { c.fillStyle = '#8a3a72'; c.fillRect(-60, H + 40, W + 120, 900); }
     if (sun > 0) halo(c, mix(300, 2000, sun), 460, 620, '#fff6d8', 0.6 * Math.sin(Math.PI * sun), { grain: 0.4 });
     // the shadow on the cloth: a base, a pole as thin as a finger, a small screen on top. It goes on far above us
     onItsPage(c, 0.62, (q) => {
@@ -1620,11 +1629,376 @@ export function underTheTowel(ctx, t, { x = 1240, lean = 0, up = 0, down = 0, sh
       form(q, limb([[-150, -430], [-186, -462], [-214, -448]], [8, 7, 6], 20), '#6a2a5e');
       form(q, limb([[-150, -430], [-186, -402], [-212, -412]], [8, 7, 6], 20), '#6a2a5e');
     });
-    form(c, limb(Array.from({ length: 24 }, (_, i) => { const px = -80 + i * 92; return [px, hemLine(px, lift, t) + 0.55 * lift - 15]; }), Array.from({ length: 24 }, () => 11), 130), '#ffe6cf', sh(0, 1070 - 0.45 * lift, 0, 990 - 0.45 * lift, '#b05f86', 0.7));
-    if (she > 0) {
-      form(c, (q) => q.ellipse(560, 1016, 330, 34, 0, 0, 7), rgba('#6a2358', 0.6));
-      girl(c, 560, 1052, 1010, { t, pose: 'sit', yaw: 78, hood: 0, turn: look, nod: 0.1 + 0.25 * look, l: 0, r: 1, shade: 1 });
-    }
+    form(c, limb(Array.from({ length: 24 }, (_, i) => { const px = -80 + i * 92; return [px, hemLine(px, up, t) + 0.55 * up - 15]; }), Array.from({ length: 24 }, () => 11), 130), '#ffe6cf', sh(0, 1070 - 0.45 * up, 0, 990 - 0.45 * up, '#b05f86', 0.7));
     c.restore();
+    if (she > 0) {
+      const gx = 560 - 1000 * (1 - she);
+      form(c, (q) => q.ellipse(gx, 1016, 330, 34, 0, 0, 7), rgba('#6a2358', 0.6));
+      girl(c, gx, 1052, 1010, { t, pose: 'sit', yaw: 78, hood: 0, turn: look, nod: 0.1 + 0.25 * look, l: 0, r: 1, shade: 1 });
+    }
   });
+}
+
+// ── 4.77 to 4.79 · a pole, a screen, a face ──────────────────────────────────────────────────────────────────────────
+/** He, drawn on its screen: an outline with glasses, no portrait. on 0..1 */
+export const himDrawn = (on, tilt = 0) => (c, { w, h }) => {
+  form(c, box(-w / 2, -h / 2, w, h), mixHex('#141a48', '#5a2c4e', Math.round(12 * on) / 12), orb(0, 0.1 * h, 0.75 * w, '#e8893a', 0.7 * on));
+  if (on <= 0) return;
+  c.save();
+  c.globalAlpha *= Math.min(1, 1.5 * on);
+  c.translate(0, 0.5 * h);
+  c.rotate(0.12 * tilt);
+  c.translate(0, -0.5 * h);
+  form(c, (q) => blob(q, [[-0.42 * w, 0.7 * h, 1], [-0.36 * w, 0.4 * h], [-0.12 * w, 0.27 * h], [0.12 * w, 0.27 * h], [0.36 * w, 0.4 * h], [0.42 * w, 0.7 * h, 1]]), '#c9622c', sh(0.4 * w, 0.2 * h, 0, 0.5 * h, '#ffb050', 0.8));
+  form(c, box(-0.055 * w, 0.14 * h, 0.11 * w, 0.18 * h), '#eda04a');
+  form(c, (q) => blob(q, [[0, -0.37 * h], [0.14 * w, -0.29 * h], [0.17 * w, -0.04 * h], [0.11 * w, 0.17 * h], [0, 0.25 * h], [-0.11 * w, 0.17 * h], [-0.17 * w, -0.04 * h], [-0.14 * w, -0.29 * h]]), '#ffc566', sh(0.2 * w, -0.3 * h, -0.02 * w, 0, '#fff0bc', 0.9), sh(-0.2 * w, 0.2 * h, 0, 0, '#d9702e', 0.6));
+  form(c, (q) => blob(q, [[-0.165 * w, -0.1 * h], [-0.175 * w, -0.28 * h], [-0.08 * w, -0.41 * h], [0.08 * w, -0.41 * h], [0.175 * w, -0.28 * h], [0.165 * w, -0.1 * h], [0.12 * w, -0.23 * h], [-0.12 * w, -0.23 * h]]), '#6a3024');
+  c.strokeStyle = '#4a1f34';
+  c.lineWidth = 0.02 * w;
+  c.beginPath();
+  for (const s of [-1, 1]) { c.moveTo(s * 0.076 * w + 0.058 * w, -0.05 * h); c.arc(s * 0.076 * w, -0.05 * h, 0.058 * w, 0, 7); c.moveTo(s * 0.134 * w, -0.06 * h); c.lineTo(s * 0.168 * w, -0.09 * h); }
+  c.moveTo(-0.018 * w, -0.06 * h);
+  c.lineTo(0.018 * w, -0.06 * h);
+  c.stroke();
+  c.restore();
+};
+const FROM_BELOW = { eye: 40, far: 1100 };
+const TOWER = { X: 0.3, Z: -1.42, tall: 1.24 };
+/** The camera of 4.77 and where the pole stands in its picture */
+function mastAt(up) {
+  const cam = { x: 0.1, h: 0.3, d: 2.4, yh: mix(610, 1240, up), f: 1000 };
+  const k = cam.f / (cam.d + TOWER.Z);
+  return { cam, x: 960 + (TOWER.X - cam.x) * k, y: cam.yh + cam.h * k, h: TOWER.tall * k };
+}
+/** 4.77: from the carpet up along the mast. up 0..1 = the look goes up, bend 0..1 = the screen bows down to her, face 0..1 = he comes on, near 0..1 = we go close to the screen, hem = px the towel still hangs into the picture */
+export function upTheMast(ctx, t, { up = 0, bend = 0, face = 0, near = 0, hem = 0, tilt = 0 } = {}) {
+  const { cam, ...S } = mastAt(up);
+  const options = { ...FROM_BELOW, t, yaw: -24, look: 14, nod: mix(0.35, -0.95, bend), lift: 0.36, out: 0.18, droop: 0.4, light: 1, lamp: P.amber, shine: 0.35 + 0.65 * face, tag: null, tone: { l: 0.35, r: 1, shade: 0.6, light: '#ffe0a0' }, ground: 0.6, screen: himDrawn(face, tilt) };
+  const [sx, sy] = poleAt(S.x, S.y, S.h, options).screen;
+  const zoom = 1 + 1.25 * near;
+  placed(ctx, [mix(sx, 960, near), mix(sy, 520, near)], zoom, [sx, sy], (c) => henryDay(c, t, {
+    cam, things: [{ X: TOWER.X, Z: TOWER.Z, draw: (q) => { floorPool(q, S.x, S.y, 210); pole(q, S.x, S.y, S.h, options); if (face > 0) halo(q, sx, sy + 30, 340, '#ffc060', 0.24 * face, { grain: 0.4 }); } }],
+  }));
+  if (hem > 0) underTheTowel(ctx, t, { x: -900, up: H + 60 - hem, she: 0 });
+}
+/** 4.78 and 4.79: on the carpet again. The pole stands on the left, she sits in the middle, his bed is on the right */
+export const PLAYMATE = { X: -1.92, Z: 0.1, tall: 1.42 };
+const PLAY_CAM = { ...HENRY_VIEWS.carpet, x: -0.62 };
+/** way = { X, Z, turn, roll } of the ball · reach 0..1 = the gripper comes down to it, nudge 0..1 = it gives it a push · glow 0..1 = the thread from the screen to him, him 0..1 = the light at his end */
+export function playedBack(ctx, t, { way, reach = 0, nudge = 0, glow = 0, him = 0, joy = 0, near = 0 } = {}) {
+  const cam = { ...PLAY_CAM, d: 2.6 - 0.12 * near };
+  const S = stage(cam);
+  const [px, py] = S.pt(PLAYMATE.X, 0, PLAYMATE.Z);
+  const h = PLAYMATE.tall * S.k(PLAYMATE.Z);
+  const options = { t, yaw: 72, look: -34, nod: -0.5 * (1 - 0.4 * glow), lift: mix(0.42, 0.06, reach), out: mix(0.2, 0.5, reach) + 0.14 * nudge, grip: 0.9, light: 1, lamp: P.amber, shine: 0.9, tag: null, tone: { l: 0.35, r: 1, shade: 0.6, light: '#ffe0a0' }, ground: 0.6, screen: himDrawn(1, Math.sin(1.7 * t)) };
+  henryDay(ctx, t, {
+    cam, door: 0, nod: 0.15 * Math.sin(1.1 * t) - 0.3,
+    things: [
+      { X: PLAYMATE.X, Z: PLAYMATE.Z, draw: (c) => { floorPool(c, px, py, 130); pole(c, px, py, h, options); } },
+      inRoom.girl(-0.62, -0.35, { t, pose: 'push', reach: 0.7 * joy, yaw: -62, turn: 0.1 * joy, nod: 0.35 * (1 - joy) + 0.3 * glow }),
+      inRoom.toy('elephant', 0.02, -0.75, { t, nod: 0.3 * joy * Math.sin(7 * t) }),
+      inRoom.ball(way.X, way.Z, { turn: way.turn, roll: way.roll }),
+    ],
+    over: (c, { at }) => {
+      if (glow <= 0) return;
+      tint(c, 'multiply', 0.55 * glow, [0, 0, 0, H], [[0, '#8a4a8a'], [1, '#6a3a80']]);
+      const [sx, sy] = poleAt(px, py, h, options).screen;
+      const to = [at.head.x - 34, at.head.y + 96];
+      for (const [x, y, a] of [[sx, sy, 1], [...to, him]]) if (a > 0) { halo(c, x, y, x === sx ? 190 : 250, '#ffb54a', (x === sx ? 0.5 : 0.95) * a * Math.min(1, 2 * glow), { grain: 0.4 }); form(c, (q) => q.arc(x, y, 15 * a, 0, 7), rgba('#fff1c0', x === sx ? 0 : 0.95)); }
+      thread(c, [sx + 40, sy], to, { slack: 0.1, sway: 7, t, width: 5, grown: s2(glow), pulse: glow < 1 ? glow * 0.96 : [(0.7 * t) % 1] });
+    },
+  });
+}
+/** Where the light at his end is in the picture of playedBack() */
+export const HIS_LIGHT = (() => { const { at } = henryRoom({ view: { ...PLAY_CAM, d: 2.48 }, hour: 1 }); return [at.head.x - 34, at.head.y + 96]; })();
+
+// ── 4.80 · letter by letter ──────────────────────────────────────────────────────────────────────────────────────────
+const BOARD = { x: 210, y: 116, w: 1090, h: 700, columns: 7 };
+const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const cell = (letter) => { const i = ALPHABET.indexOf(letter); const [col, row] = [i % BOARD.columns, Math.floor(i / BOARD.columns)]; return [BOARD.x + 118 + col * 142, BOARD.y + 142 + row * 130]; };
+const roomFarBehind = (key, cam) => soft(`s4b ${key}`, W, H, (c) => henryDay(c, 0, { cam, nod: 0.1 }), 13);
+const LETTER = { size: 104, align: 'center' };
+/** Where the last letter lets go: x, y = its foot, size */
+export const LAST_LETTER = { letter: 'T', at: cell('T'), size: 104 };
+/**
+ * A board of glass with letters, and the light that jumps from one to the next. word = what it spells, step = how many letters it has reached (2.4 = on the way from the second to the third)
+ * from = where the light comes from in px, voice = seconds since the small speaker began, null = silent, warm 0..1 = its rings, board 0..1 = it is there, up = px it has gone up, last = false: the last letter has gone
+ */
+export function letterBoard(ctx, t, { word = 'THEREST', step = 0, from = [1500, 330], voice = null, warm = 0, board = 1, up = 0, last = true } = {}) {
+  ctx.drawImage(roomFarBehind('room behind the board', { x: 0.3, h: 0.95, d: 2.3, yh: 520, f: 1500 }), 0, 0, W, H);
+  tint(ctx, 'multiply', 0.9, [1500, 200, 100, 1000], [[0, '#c88a9a'], [1, '#5a3a86']]);
+  // the speaker and its rings
+  ctx.save();
+  ctx.translate(0, 0.6 * up);
+  const [vx, vy] = [1610, 742];
+  if (voice !== null) for (let i = 0; i < 9; i++) {
+    const age = voice - i * 0.34;
+    if (age <= 0 || age > 2.1) continue;
+    const u = age / 2.1;
+    const tone = mixHex('#9a8ae0', '#ffb648', s2(clamp(warm + 0.12 * i - 0.2)));
+    ctx.strokeStyle = rgba(tone, 0.85 * (1 - u) ** 1.3 * Math.min(1, 8 * u));
+    ctx.lineWidth = 11 * (1 - 0.6 * u);
+    ctx.beginPath();
+    ctx.arc(vx, vy - 10, 88 + 560 * (1 - (1 - u) ** 1.6), 0, TAU);
+    ctx.stroke();
+  }
+  if (warm > 0) halo(ctx, vx, vy, 420, '#ffb648', 0.6 * warm, { grain: 0.4 });
+  form(ctx, box(1380, 846, 700, 300), '#5c2f5e', sh(1920, 830, 1400, 900, '#e8a05a', 0.8));
+  form(ctx, box(1370, 836, 700, 16), '#9a5a62', sh(1920, 830, 1500, 840, '#ffd08a', 0.9));
+  form(ctx, rr(vx - 98, vy - 118, 196, 212, 40), '#d8cdea', sh(vx - 110, vy, vx + 10, vy, '#fff3da', 0.9), sh(vx + 120, vy + 100, vx + 10, vy, '#6a559c', 0.85));
+  const beat = voice === null ? 0 : 0.5 + 0.5 * Math.sin(16 * t) * Math.sin(5.3 * t);
+  form(ctx, (q) => q.arc(vx, vy - 14, 68, 0, 7), '#3a2a6c', orb(vx, vy - 6, 68, mixHex('#6a5aa8', '#ffb648', Math.round(10 * warm) / 10), 0.8));
+  form(ctx, (q) => q.arc(vx, vy - 14, 26 + 5 * beat, 0, 7), '#241a4c', sh(vx - 30, vy - 50, vx, vy - 10, '#8a7ac8', 0.6));
+  ctx.restore();
+  // the board
+  if (board <= 0) return;
+  onItsPage(ctx, 1, (c) => {
+    c.translate(BOARD.x, BOARD.y + 60 * (1 - board) - up);
+    c.transform(1, 0.018, -0.03, 1, 0, 0);
+    c.translate(-BOARD.x, -BOARD.y);
+    c.globalAlpha *= board;
+    form(c, rr(BOARD.x, BOARD.y, BOARD.w, BOARD.h, 34), rgba('#fff4e4', 0.2), sh(BOARD.x + BOARD.w, BOARD.y - 100, BOARD.x + 500, BOARD.y + 420, '#fffbe8', 0.3), sh(BOARD.x, BOARD.y + BOARD.h, BOARD.x + 300, BOARD.y + 300, '#d8b8f0', 0.22));
+    form(c, [[BOARD.x + 640, BOARD.y], [BOARD.x + 800, BOARD.y], [BOARD.x + 450, BOARD.y + BOARD.h], [BOARD.x + 290, BOARD.y + BOARD.h]], rgba('#ffffff', 0.08));
+    c.strokeStyle = rgba('#fff6e2', 0.85);
+    c.lineWidth = 6;
+    c.beginPath();
+    c.roundRect(BOARD.x, BOARD.y, BOARD.w, BOARD.h, 34);
+    c.stroke();
+    const done = Math.floor(step);
+    for (const letter of ALPHABET) {
+      if (!last && letter === LAST_LETTER.letter) continue;
+      const [x, y] = cell(letter);
+      const at = word.split('').reduce((best, one, i) => (one === letter && i < step ? i : best), -1);
+      const since = at < 0 ? 9 : step - at - 1;
+      const lit = at < 0 ? 0 : since < 0 ? s2(lin(-0.25, 0, since)) : 1 - 0.65 * s2(lin(0.3, 2, since));
+      if (lit > 0) halo(c, x, y - 34, 110, '#ffb648', 0.75 * lit, { grain: 0.35 });
+      type(c, letter, x, y, { ...LETTER, color: mixHex('#fff4e2', '#ffd06a', Math.round(8 * lit) / 8) });
+    }
+    word.split('').slice(0, done).forEach((letter, i) => type(c, letter.toLowerCase(), BOARD.x + 150 + i * 62 + (i > 2 ? 44 : 0), BOARD.y + 652, { size: 92, font: 'italic', align: 'center', color: '#ffd06a' }));
+    // the light itself, with a short tail
+    const spots = word.split('').map((letter) => { const [x, y] = cell(letter); return [x, y - 36]; });
+    const place = (n) => { const m = clamp(n, 0, word.length); const i = Math.min(word.length - 1, Math.floor(m)); const u = s2(lin(0.3, 1, m - i)); const [a, b] = [i === 0 ? from : spots[i - 1], spots[i]]; return m >= word.length ? spots.at(-1) : [mix(a[0], b[0], u), mix(a[1], b[1], u) - 70 * Math.sin(Math.PI * u) * Math.min(1, Math.hypot(b[0] - a[0], b[1] - a[1]) / 200)]; };
+    for (let i = 7; i > 0; i--) { const [x, y] = place(step - i * 0.035); form(c, (q) => q.arc(x, y, 14 - i * 1.4, 0, 7), rgba('#ffc65a', 0.5 - 0.05 * i)); }
+    const [x, y] = place(step);
+    halo(c, x, y, 130, '#ffbf52', 0.9, { grain: 0.3 });
+    form(c, (q) => q.arc(x, y, 15, 0, 7), '#fff6d4');
+  });
+}
+
+// ── 4.81 · its name ──────────────────────────────────────────────────────────────────────────────────────────────────
+/** The screen on the mast, the field for openInto() */
+export const BIG_SCREEN = [716, 70, 488];
+const NOTE = { x: 960, y: 726, w: 900, h: 258, turn: -0.045 };
+const SCRAWL = [['S', -0.1, 6], ['T', 0.07, -8], ['R', -0.05, 10], ['E', 0.1, -4], ['T', -0.12, 8], ['C', 0.05, -6], ['H', 0.13, 6]];
+const CRAYON = ['#3f63c9', '#7a4cc0', '#2f8f7c', '#c0507e', '#7a4cc0', '#3f63c9', '#2f8f7c'];
+/** Where letter i stands on the note in px, for the letter that falls onto it */
+export const onNote = (i) => { const u = -366 + i * 122; const [co, si] = [Math.cos(NOTE.turn), Math.sin(NOTE.turn)]; return [NOTE.x + u * co - 62 * si, NOTE.y + u * si + (62 + SCRAWL[i][2]) * co]; };
+const LILAC = WHO.granddaughter.look;
+/** letters = how many are written, except the one that falls: fallen 0..1 · bow 0..1 = the ribbon is tied, hands 0..1 = hers are there, swing = how the note swings, rise = px it still stands too low, room 0..1 = the room behind it */
+export function nameOnTheMast(ctx, t, { letters = 7, fallen = 1, bow = 1, hands = 1, swing = 0, near = 0, rise = 0, room = 1 } = {}) {
+  placed(ctx, [960, 560], 1 + 0.03 * near, [960, 560], (c) => {
+    c.save();
+    c.globalAlpha *= room;
+    c.drawImage(roomFarBehind('room behind the mast', { x: -0.2, h: 0.9, d: 1.6, yh: 560, f: 1500 }), 0, 0, W, H);
+    halo(c, 1250, 330, 900, '#ffe2a0', 0.45, { grain: 0.35 });
+    c.restore();
+    c.translate(0, rise);
+    // the mast, its screen, his face on it
+    form(c, box(926, 300, 68, 860), '#aab0dc', sh(1010, 0, 960, 0, '#fff0c8', 0.95), sh(910, 0, 956, 0, '#4a4488', 0.85));
+    for (const y of [360, 980]) form(c, box(918, y, 84, 26), '#3a3478', sh(1010, 0, 960, 0, '#c8b8e8', 0.7));
+    const [x, y, w] = BIG_SCREEN;
+    const h = (w * 9) / 16;
+    form(c, rr(x - 26, y - 24, w + 52, h + 48, 40), '#b9bce4', sh(x + w + 60, y, x + 0.4 * w, y + 0.6 * h, '#fff4d2', 0.95), sh(x - 40, y + h + 40, x + 0.3 * w, y + 0.4 * h, '#4c4690', 0.85));
+    c.save();
+    c.beginPath();
+    c.roundRect(x, y, w, h, 16);
+    c.clip();
+    c.translate(x + w / 2, y + h / 2);
+    himDrawn(1, Math.sin(1.5 * t))(c, { w: w * 0.86, h: h * 1.02 });
+    c.restore();
+    halo(c, x + w / 2, y + h / 2, 430, '#ffc060', 0.2, { grain: 0.4 });
+    // the note hangs on the ribbon
+    c.save();
+    c.translate(960, 470);
+    c.rotate(NOTE.turn + 0.035 * swing);
+    c.translate(-960, -470);
+    const hole = NOTE.y - NOTE.h / 2 + 32;
+    form(c, limb([[950, 470], [936, hole - 40], [958, hole]], [7, 6, 6], 20), '#8a5ec8');
+    form(c, limb([[972, 470], [982, hole - 36], [962, hole]], [7, 6, 6], 20), '#a884e0');
+    form(c, (q) => { q.roundRect(NOTE.x - NOTE.w / 2 - 14, NOTE.y - NOTE.h / 2 + 18, NOTE.w, NOTE.h, 14); }, rgba('#3a1a52', 0.4));
+    form(c, (q) => { q.roundRect(NOTE.x - NOTE.w / 2, NOTE.y - NOTE.h / 2, NOTE.w, NOTE.h, 12); q.moveTo(NOTE.x + 13, hole); q.arc(NOTE.x, hole, 13, 0, TAU, true); }, '#fff3dc', sh(NOTE.x + NOTE.w / 2, NOTE.y - 200, NOTE.x, NOTE.y, '#fffdf2'), sh(NOTE.x - NOTE.w / 2, NOTE.y + 180, NOTE.x - 60, NOTE.y - 20, '#e4b4c4', 0.75));
+    for (const v of [-0.16, 0.32]) form(c, limb([[NOTE.x - 420, NOTE.y + v * NOTE.h + 4], [NOTE.x + 420, NOTE.y + v * NOTE.h - 2]], [1.6, 1.6], 4), rgba('#b48ad0', 0.5));
+    SCRAWL.forEach(([letter, turn, dy], i) => {
+      const u = i === 1 ? (fallen >= 1 ? 1 : 0) : lin(i > 1 ? i - 1 : i, i > 1 ? i : i + 1, letters);
+      if (u <= 0) return;
+      c.save();
+      c.translate(NOTE.x - 366 + i * 122, NOTE.y + 62 + dy);
+      c.rotate(turn);
+      c.scale(mix(0.7, 1, bk(u, 1.4)), mix(0.7, 1, bk(u, 1.4)));
+      type(c, letter, 0, 0, { size: 158, font: 'sans', weight: 800, align: 'center', color: CRAYON[i], a: Math.min(1, 3 * u) });
+      c.restore();
+    });
+    c.restore();
+    // the ribbon round the mast and its bow
+    form(c, limb([[918, 452], [960, 462], [1002, 450]], [15, 16, 15], 20), '#a884e0', sh(1010, 430, 950, 460, '#efe0ff', 0.8));
+    const big = bk(clamp(bow), 1.2);
+    for (const s of [-1, 1]) {
+      const at = (u, v) => [960 + s * u * mix(0.3, 1, big), 458 + v * mix(0.4, 1, big)];
+      form(c, limb([[960, 462], at(66, 40), at(112, 96), at(170, 110)], [9, 12, 13, 10], 40), '#8a5ec8', sh(...at(180, 40), ...at(60, 70), '#d8c0fa', 0.7));
+      form(c, (q) => blob(q, [[960, 456], at(70, -62), at(148, -74), at(178, -18), at(140, 26), at(60, 16)]), '#a884e0', sh(...at(s > 0 ? 190 : -20, -90), ...at(80, -10), '#f2e6ff', 0.85), sh(...at(60, 40), ...at(100, -20), '#6a3fae', 0.6));
+      form(c, (q) => blob(q, [at(34, -8), at(80, -34), at(130, -40), at(138, -16), at(96, 4)]), '#6a3fae', sh(...at(150, -50), ...at(80, -20), '#a884e0', 0.6));
+    }
+    form(c, (q) => blob(q, [[930, 442], [960, 434], [992, 444], [994, 474], [962, 484], [930, 474]]), '#b896ea', sh(1000, 430, 956, 462, '#f4eaff', 0.9), sh(925, 490, 950, 462, '#6a3fae', 0.7));
+    if (hands > 0) for (const s of [-1, 1]) {
+      const [hx, hy] = [960 + s * (mix(70, 214, big) + 900 * (1 - hands)), 470 + mix(10, 34, big) + 60 * (1 - hands)];
+      hand(c, hx, hy, 250, { side: s < 0 ? 'left' : 'right', look: LILAC, pose: POSE.pinch3, yaw: 60, roll: s * -70, elbow: [hx + s * 900, hy + 120], l: s < 0 ? 0.3 : 0.6, r: 1, shade: 0.6, t });
+    }
+  });
+}
+
+// ── ways from one picture into the next ──────────────────────────────────────────────────────────────────────────────
+/** 4.49 → 4.50: the card grows into her window, its paper becomes the lane, and the wall round the window covers table and hands */
+export function cardToWindow(ctx, u, before, after) {
+  const go = s2(lin(0, 0.66, u));
+  const [w, h] = [mix(CARD.w * 1.05, PANE.w, go), mix(CARD.h * 1.05, PANE.h, go)];
+  const at = [mix(960, PANE.x + PANE.w / 2, go), mix(452, PANE.y + PANE.h / 2, go)];
+  placed(ctx, at, w / (CARD.w * 1.05), [960, 452], before);
+  const scene = (c) => placed(c, at, Math.max(w / PANE.w, h / PANE.h), [PANE.x + PANE.w / 2, PANE.y + PANE.h / 2], after);
+  const field = box(at[0] - w / 2, at[1] - h / 2, w, h);
+  faded(ctx, s2(lin(0.14, 0.52, u)), (c) => within(c, field, scene));
+  const wide = 1500 * lin(0.2, 1, u) ** 2.2;
+  if (wide > 0) within(ctx, (q) => { q.rect(at[0] - w / 2 - wide, at[1] - h / 2 - wide, w + 2 * wide, h + 2 * wide); q.rect(at[0] + w / 2, at[1] - h / 2, -w, h); }, scene);
+}
+/** The two backs of 4.53 out of the two lions of 4.52: u 0 = lion, 1 = wrestler. gap as in sumoHall() */
+export function lionsToFighters(ctx, t, u, gap) {
+  const go = s2(lin(0.04, 0.6, u));
+  for (const side of [1, -1]) {
+    const who = side < 0 ? 0 : 1;
+    const [x0, x1] = side < 0 ? [LIONS.left, RING.left - gap / 2] : [LIONS.right, RING.right + gap / 2];
+    const [x, y, k] = [mix(x0, x1, go), mix(LIONS.y, RING.y, go), mix(LIONS.h, RING.h, go) / 1000];
+    const { skin } = FIGHTERS[who];
+    const dir = side < 0 ? 1 : -1;
+    const [stone, man] = [1 - s2(lin(0.04, 0.34, u)), s2(lin(0.36, 0.56, u))];
+    if (man < 1) {
+      const tone = (i) => mixHex(STONE[i], skin[i], Math.round(16 * go) / 16);
+      scaled(ctx, x, y, k, (c) => {
+        const shape = LION.map(([lx, ly, corner], i) => [mix(lx, FIGHTER_BODY[i][0], go), mix(ly, FIGHTER_BODY[i][1], go), corner]);
+        form(c, (q) => blob(q, shape), tone(0), sh(-460, -760, -120, -520, tone(1), 0.9), sh(420, -160, 60, -460, tone(2), 0.8));
+      }, 0, dir < 0);
+    }
+    if (stone > 0) lionAt(ctx, side, { x, y, h: 1000 * k, a: stone });
+    if (man > 0) onItsPage(ctx, man, (c) => scaled(c, x, y, k, (q) => { fighter(q, who, { t }); fighterArm(q, who, 0, 0, 0); }, 0, dir < 0));
+  }
+}
+/** Two round things at the same place: we go into the first until it is all there is, and come back out of the second. from, to = [x, y, r] */
+export function discToDisc(ctx, u, before, after, from, to) {
+  const FULL = 1250;
+  const [come, go] = [lin(0, 0.5, u) ** 2, 1 - (1 - lin(0.46, 1, u)) ** 2.4];
+  const middle = [W / 2, H / 2];
+  const view = (c, disc, share, draw) => { const r = disc[2] * (FULL / disc[2]) ** share; const near = share ** 0.8; placed(c, [mix(disc[0], middle[0], near), mix(disc[1], middle[1], near)], r / disc[2], [disc[0], disc[1]], draw); };
+  const swap = s2(lin(0.42, 0.54, u));
+  if (swap < 1) view(ctx, from, come, before);
+  if (swap > 0) onItsPage(ctx, swap, (c) => view(c, to, 1 - go, after));
+}
+/** 4.65 → 4.66: through one bright pane of the bathroom window, behind it the two already stand */
+export function throughThePane(ctx, u, before, after) {
+  const [x, y, w, h] = [952, 250, 214, 190];
+  const e = s2(u) ** 0.9;
+  const full = Math.max(W / w, H / h) * 1.04;
+  const zoom = full ** e;
+  const go = (zoom - 1) / (full - 1);
+  const at = [mix(x + w / 2, W / 2, go), mix(y + h / 2, H / 2, go)];
+  placed(ctx, at, zoom, [x + w / 2, y + h / 2], before);
+  const pane = box(at[0] - (w / 2) * zoom, at[1] - (h / 2) * zoom, w * zoom, h * zoom);
+  onItsPage(ctx, s2(lin(0.06, 0.34, u)), (q) => within(q, pane, (c) => placed(c, at, Math.max(Math.min(1, (w * zoom) / W), Math.min(1, (h * zoom) / H)), [W / 2, H / 2], after)));
+}
+/** 4.68 → 4.69: the light shrinks to a hard circle, slides over and becomes the pool under your lamp. The giant is left outside, in the dark */
+export function lightToPool(ctx, u, before, after, night) {
+  const { pool } = guestAt();
+  const [rx, ry] = [1.22 * pool.k, 0.24 * pool.k];
+  const go = s2(lin(0, 0.62, u));
+  const down = s2(lin(0.34, 0.9, u));
+  const ring = (q) => q.ellipse(mix(1290, pool.x, down), mix(560, pool.y, down), mix(1700, mix(330, rx, down), go), mix(1700, mix(330, ry, down), go), 0, 0, 7);
+  night(ctx, 0);
+  faded(ctx, 1 - 0.94 * s2(lin(0.2, 0.62, u)) - 0.06 * lin(0.62, 0.72, u), (c) => { c.fillStyle = '#1b1240'; c.fillRect(-60, -60, W + 120, H + 120); });
+  if (u < 0.63) within(ctx, ring, before);
+  faded(ctx, s2(lin(0.3, 0.62, u)), (c) => form(c, ring, '#ffe9b4', orb(pool.x - 40, pool.y - 10, rx, '#fff6d4', 0.9, 0.5)));
+  if (u > 0.72) onItsPage(ctx, s2(lin(0.72, 1, u)), after);
+}
+/** 4.70 → 4.71: the sign on the coat comes nearer, its white field turns into the little door. tag = [x, y, w, h] */
+export function tagToDoor(ctx, u, before, after, [x, y, w, h]) {
+  const zoomed = 7.2 ** s2(lin(0, 0.72, u));
+  const near = (zoomed - 1) / 6.2;
+  const { x: dx, y: dy, scale } = chestGap();
+  const at = [mix(x, dx, near), mix(y, dy, near)];
+  const grow = s2(lin(0.28, 0.86, u));
+  const [fw, fh] = [mix(w * zoomed, 100 * scale, grow), mix(h * zoomed, 173 * scale, grow)];
+  placed(ctx, at, zoomed, [x, y], before);
+  const spread = 2300 * lin(0.42, 1, u) ** 2;
+  const shape = (q) => q.roundRect(at[0] - fw / 2 - spread, at[1] - fh / 2 - spread, fw + 2 * spread, fh + 2 * spread, 10 + 0.5 * spread);
+  onItsPage(ctx, s2(lin(0.2, 0.46, u)), (c) => within(c, shape, after));
+}
+/** 4.71 → 4.72: the one inside goes aside, and the warm gap is the way into Henry's room. gone(c, share) = the chest, share of the way the figure has left */
+export function throughTheGap(ctx, u, gone, after) {
+  const { x, y, scale } = chestGap();
+  const hole = [x - 49 * scale, y - 84 * scale, 76 * scale, 168 * scale];
+  const e = s2(lin(0.12, 1, u));
+  const full = Math.max(W / hole[2], H / hole[3]) * 1.03;
+  const zoom = full ** e;
+  const go = (zoom - 1) / (full - 1);
+  const middle = [hole[0] + hole[2] / 2, hole[1] + hole[3] / 2];
+  const at = [mix(middle[0], W / 2, go), mix(middle[1], H / 2, go)];
+  placed(ctx, at, zoom, middle, (c) => gone(c, s2(lin(0, 0.42, u))));
+  const field = box(at[0] - (hole[2] * zoom) / 2, at[1] - (hole[3] * zoom) / 2, hole[2] * zoom, hole[3] * zoom);
+  onItsPage(ctx, s2(lin(0.22, 0.52, u)), (c) => within(c, field, (q) => placed(q, at, Math.max(Math.min(1, (hole[2] * zoom) / W), Math.min(1, (hole[3] * zoom) / H)), [W / 2, H / 2], after)));
+}
+/** 4.72 → 4.73: her ball rolls up to us until it is all there is, and rolls away again to where she sits now. from, to = { at: [x, y, r], roll, turn } of the ball in both pictures; `after` comes without its ball */
+export function behindTheBall(ctx, u, before, after, from, to) {
+  const FULL = 1240;
+  const first = u < 0.5;
+  const a = (first ? from : to).at;
+  const near = first ? lin(0, 0.5, u) ** 1.8 : (1 - lin(0.5, 1, u)) ** 1.8;
+  const r = a[2] * (FULL / a[2]) ** near;
+  (first ? before : after)(ctx);
+  const way = (r - a[2]) / (FULL - a[2]);
+  const [x, y] = [mix(a[0], 960, way), mix(a[1], 560, way)];
+  if (!first) floorPool(ctx, x, y + r, 1.1 * r, 0.5);
+  ball(ctx, x, y, r, { roll: mix(from.roll, to.roll + 2 * Math.PI * Math.ceil((from.roll - to.roll) / (2 * Math.PI) + 0.4), u * (2 - u)), turn: to.turn * s2(u), l: 0.3, right: 1, shade: 0.6 });
+}
+/** 4.77 → 4.78: the picture shrinks onto the little screen it is on. from = its screen in the first picture, to = in the second: [x, y, w, h] */
+export function ontoTheScreen(ctx, u, before, after, from, to) {
+  const e = s2(u);
+  const zoom = (from[2] / to[2]) ** (1 - e);
+  const share = (zoom - 1) / (from[2] / to[2] - 1);
+  const at = [mix(to[0], from[0], share), mix(to[1], from[1], share)];
+  placed(ctx, at, zoom, to, after);
+  const shrink = s2(lin(0, 0.5, u));
+  const [w, h] = [(to[2] * zoom) * mix(4.6, 1, shrink), (to[3] * zoom) * mix(4.6, 1, shrink)];
+  onItsPage(ctx, 1 - s2(lin(0.5, 0.86, u)), (c) => within(c, (q) => q.roundRect(at[0] - w / 2, at[1] - h / 2, w, h, 0.1 * h), (q) => placed(q, at, (to[2] * zoom) / from[2], from, before)));
+}
+/** Middle and size of the sign on the guest's coat in 4.70 */
+export const GUEST_SIGN = (() => { const { stands } = guestAt(); const h = 1.75 * stands.k; const [x, y] = [stands.x - 0.004 * h, stands.y - 0.752 * h]; return [960 + (x - 960) * 1.04, 560 + (y - 560) * 1.04 - 20, 0.166 * h, 0.166 * h * TAG_RATIO]; })();
+/** The little screen with his face, in the last picture of 4.77 and in the first of 4.78: [x, y, w, h] */
+export const [FACE_NEAR, FACE_FAR] = (() => {
+  const far = mastAt(1);
+  const near = [960, 520, 168 * 2.25 * (far.h / 1000), 116 * 2.25 * (far.h / 1000)];
+  const S = stage(PLAY_CAM);
+  const [px, py] = S.pt(PLAYMATE.X, 0, PLAYMATE.Z);
+  const h = PLAYMATE.tall * S.k(PLAYMATE.Z);
+  const [x, y] = poleAt(px, py, h, { yaw: 72, look: -34, nod: -0.5 }).screen;
+  return [near, [x, y, 0.168 * h, 0.116 * h]];
+})();
+/** 4.80 → 4.81: the T of the board turns over once and lands as the second letter on the note */
+export function fallingLetter(ctx, u) {
+  const { letter, at, size } = LAST_LETTER;
+  const e = s2(lin(0.04, 0.94, u));
+  const [x1, y1] = onNote(1);
+  const flip = Math.cos(Math.PI * lin(0.2, 0.7, u));
+  ctx.save();
+  ctx.translate(mix(at[0], x1, e), mix(at[1], y1, e ** 1.5) - 90 * Math.sin(Math.PI * e));
+  ctx.rotate(mix(0, SCRAWL[1][1] + NOTE.turn, e) + 0.3 * Math.sin(Math.PI * e));
+  const k = mix(size, 158, e) / 158;
+  ctx.scale(Math.max(0.04, Math.abs(flip)) * k, k);
+  type(ctx, letter, 0, 0, flip > 0 ? { size: 158, align: 'center', color: '#ffd06a' } : { size: 158, font: 'sans', weight: 800, align: 'center', color: CRAYON[1] });
+  ctx.restore();
 }

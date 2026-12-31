@@ -77,7 +77,7 @@ export function nobodyThere(ctx, t, { level = 0, grown = 0, dive = 0, swing = 0,
   halo(ctx, foot[0], foot[1] - 6, mix(320, 520, grown) * mix(1, 2, dive), cyan, 0.75 * level, { flat: 0.22, grain: 0.5 });
   if (dive >= 1) { ctx.drawImage(hugeLegs(), 0, -LEGS_UP, W, H + LEGS_UP); return; }
   const him = { ...HIM(t * (1 - dive), grown), ...(dive > 0 ? { only: ['legs'], eye: mix(430, 60, dive), far: Math.exp(mix(Math.log(3400), Math.log(1100), dive)) } : {}) };
-  const whole = dive < 0.35;
+  const whole = h < 2300; // so long some of his back is in the picture
   if (whole) him.only = undefined;
   if (level < 1) giant(ctx, ...foot, h, him);
   if (level > 0) onItsPage(ctx, (c) => {
@@ -244,7 +244,7 @@ export function atHisSock(ctx, t, { knocks, rise = 0, down = 0, lit = 0, sec = 0
   ctx.drawImage(nightSky(), 0, 0);
   placed(ctx, [960, mix(540, 470, go)], zoom, [mix(960, mix(1124, 1100, down), go), mix(540, mix(150, 236, down), go)], (c) => {
     nobodyThere(c, t, { level: 1, grown: 1, dive: 1 });
-    thousandHands(c, lit, sec);
+    faded(c, lin(0, 0.3, lit), (q) => thousandHands(q, lit, sec));
     nameTape(c, sewn, line);
     youKnock(c, t, knocks);
     ask?.(c);
@@ -334,7 +334,7 @@ export function whoIsInHim(ctx, t, { near = 1, clear = 0, people = null, pane = 
   ctx.drawImage(nightSky(), 0, 0);
   placed(ctx, [960, mix(1022, 1180, near)], mix(0.42, 0.9, near), [SEEN.x - 700, SEEN.y], (c) => c.drawImage(landscape(), 0, 0, LAND.w, LAND.h));
   halo(ctx, 960, y - 0.55 * h, mix(820, 1300, near), clear > 0 ? '#8fe6ff' : '#49d9ff', 0.45, { grain: 0.4 });
-  const pose = { t, ground: 0.8, ...(near > 0.6 ? { only: ['torso', 'head', 'left', 'right'] } : {}) };
+  const pose = { t, ground: 0.8, ...(near > 0.98 ? { only: ['torso', 'head', 'left', 'right'] } : {}) };
   if (clear > 0) {
     halo(ctx, 960, y - 4, 520, '#ffc061', 0.5 * clear, { flat: 0.2, grain: 0.4 });
     onItsPage(ctx, (c) => giant(c, 960, y, h, { ...pose, mode: 'glass', level: 1, l: 1, r: 0.7, eyes: clear, inside: (q) => { if (people) peopleInHim(q, t, people); } }));
@@ -720,7 +720,7 @@ function mist(ctx, t, y, a, i) {
   ctx.restore();
 }
 const SPY = [912, 647];
-const INSIDE = (rim) => home.hall({ view: 'hall', light: 'dawn', rim, chain: 1, jacket: { swing: 0 } });
+const INSIDE = (rim) => home.hall({ view: 'hall', light: ['dawn', 'day', 0.4], rim, chain: 1, jacket: { swing: 0 } });
 /** What the round window shows once it is large: middle, radius */
 const ROUND = { x: 960, y: 520, r: 452 };
 /**
@@ -782,12 +782,12 @@ export function onThePhone(ctx, t, { back = 1, rays = 1, tips = () => 0, say = n
       });
     }
     if (rays > 0) { // thin rays down to us over the floor
-      onItsPage(c, (page) => page.drawImage(still('five rays', (q) => PHONE.holes.forEach((x) => {
+      faded(c, rays, (page) => page.drawImage(still('five rays', (q) => PHONE.holes.forEach((x) => {
         const far = (u) => 960 + (x - 960) * (1 + 3.1 * u);
         const foot = 1130;
         form(q, [[x - 20, PHONE.y + 6], [x + 20, PHONE.y + 6], [far(1) + 74, foot], [far(1) - 74, foot]], null, sh(0, PHONE.y - 30, 0, foot + 200, '#ffdc92', 0.9));
         form(q, [[x - 9, PHONE.y + 6], [x + 9, PHONE.y + 6], [far(1) + 26, foot], [far(1) - 26, foot]], null, sh(0, PHONE.y - 60, 0, foot + 260, '#fff6d4', 0.9));
-      })), 0, 0), W);
+      }), W, H + 60), 0, 0));
       halo(c, 960, PHONE.foot + 110, 760, '#ffc774', 0.5 * rays, { flat: 0.24, grain: 0.4 });
       halo(c, 960, PHONE.foot + 96, 640, '#ffe6ac', rays, { flat: 0.19, grain: 0.3 });
       halo(c, 960, PHONE.foot + 96, 560, '#fff0c8', rays, { flat: 0.17, grain: 0.3 });
@@ -799,7 +799,7 @@ export function onThePhone(ctx, t, { back = 1, rays = 1, tips = () => 0, say = n
     onItsPage(ctx, (c) => PHONE.holes.forEach((x, i) => {
       const w = 2300 * wide ** 2.2;
       const mid = 960 + (x - 960) * (1 + 0.6 * wide);
-      form(c, [[mid - 20 - w, -40], [mid + 20 + w, -40], [mid + 90 + w, H + 40], [mid - 90 - w, H + 40]], rgba('#ffd98a', 0.4 + 0.5 * wide), sh(0, -200, 0, 700, '#fff2c4', 0.8));
+      form(c, [[mid - 20 - w, -40], [mid + 20 + w, -40], [mid + 90 + w, H + 40], [mid - 90 - w, H + 40]], rgba('#ffd98a', lin(0, 0.3, wide) * (0.4 + 0.5 * wide)), sh(0, -200, 0, 700, '#fff2c4', 0.8 * lin(0, 0.3, wide)));
     }));
   }
 }
@@ -848,7 +848,7 @@ export function besideYou(ctx, t, { hers, yours, near = 0, close = -1 }) {
   });
   if (his) { // one hand all the way, under it the room and the cloth change
     const k = NEARER.zoom ** (near - 1);
-    faded(ctx, s2(lin(0.24, 0.56, near)), (c) => onItsPage(c, (q) => placed(q, at, k, NEARER.to, closeLight)));
+    faded(ctx, s2(lin(0.24, 0.56, near)), (c) => onItsPage(c, (q) => placed(q, at, k, NEARER.to, (z) => { closeLight(z); halo(z, 1560, 120, 900 + 12 * Math.sin(0.8 * t), '#ffd070', 0.35, { grain: 0.2 }); })));
     // the close towel comes up in the place and size of the small one and grows from there
     const foot = [[at[0] + (700 - NEARER.from[0]) * wide, at[1] + (812 - NEARER.from[1]) * wide], [at[0] + (805 - NEARER.to[0]) * k, at[1] + (1058 - NEARER.to[1]) * k]];
     faded(ctx, lin(0.16, 0.3, near), (c) => onItsPage(c, (q) => placed(q, foot[0].map((value, i) => mix(value, foot[1][i], near)), (0.36 * wide) ** (1 - near) * k ** near, [805, 1058], (z) => {
@@ -1136,7 +1136,7 @@ export function underTheSign(ctx, t, { grip = 1, peel = 0, off = 0, open = 0, li
   if (light > 0) halo(ctx, BARE.x - 150, BARE.y + 120, 420, '#ffd685', 0.3 * light, { grain: 0.35 });
   const w = 2 * PRODUCT[2];
   const go = s2(off);
-  const shift = [980 * go ** 1.25, 420 * go * go - 60 * Math.sin(Math.PI * Math.min(1, 1.3 * go))];
+  const shift = [1750 * go ** 1.35, 520 * go * go - 60 * Math.sin(Math.PI * Math.min(1, 1.3 * go))];
   const turn = 0.42 * go;
   if (off < 1) placed(ctx, [BARE.x + shift[0] - w / 2, BARE.y + shift[1]], 1 + 0.12 * Math.sin(Math.PI * go), [-w / 2, 0], (c) => {
     c.transform(1, 0, -0.16 * Math.sin(Math.PI * go), 1, 0, 0);
@@ -1174,7 +1174,7 @@ export function itsMe(ctx, t, { ring = -1, words = [0, 0], rim = 0.6, chain = 1,
       const y = G.y + 6 + 90 * (1 - him);
       const o = { ...STAND.stoop, t, bow: mix(0.4, 0.62, him), nod: mix(0.3, 0.6, him), l: 0.7, r: 0.7, shade: 0.45, light: '#fff0c4' };
       
-      faded(q, lin(0, 0.35, him), (e) => onItsPage(e, (z) => giant(z, G.x - 6, y, h, { ...o, chest: { open: arms, light: 1, seam: 1, inside: (p, { h: tall }) => pilot(p, 0, 0, 0.82 * tall, { t, pose: { mix: ['stand', 'open', s2(lin(0.35, 1, arms))] }, glow: 0.2, hair: 'bun', glasses: 0 }) } })));
+      onItsPage(q, (z) => giant(z, G.x - 6, y, h, { ...o, chest: { open: arms, light: 1, seam: 1, inside: (p, { h: tall }) => pilot(p, 0, 0, 0.82 * tall, { t, pose: { mix: ['stand', 'open', s2(lin(0.35, 1, arms))] }, glow: 0.2, hair: 'bun', glasses: 0 }) } }));
       const { chest } = giantAt(G.x - 6, y, h, o);
       halo(q, chest.x, chest.y, 270, '#ffb45a', 0.32 * arms, { grain: 0.3 });
     });
@@ -1200,14 +1200,16 @@ export function itsMe(ctx, t, { ring = -1, words = [0, 0], rim = 0.6, chain = 1,
       const a = (1 - s2(lin(0.2, 0.7, open))) * lin(0, 0.1, ring);
       halo(c, rx, ry, 330, '#ffc861', 0.6 * a, { grain: 0.4 });
       home.lightRing(c, rx, ry, r, { width: 34, alpha: a });
-      home.lightRing(c, rx, ry, r + 34 + 60 * ((0.9 * ring) % 1), { width: 22, alpha: a * 0.4 * (1 - ((0.9 * ring) % 1)) });
+      home.lightRing(c, rx, ry, r + 34 + 60 * ((0.9 * ring) % 1), { width: 22, alpha: a * 0.6 * Math.sin(Math.PI * ((0.9 * ring) % 1)) });
     }
   });
   [['It’s', 1262], ['me.', 1492]].forEach(([word, x], i) => type(ctx, word, x, 372 + 16 * (1 - voice[i]), { size: 190, color: '#ffe7a8', a: voice[i] }));
 }
 
 /** The open doorway in the last picture of itsMe(): [middle x, y, half its width] */
-export const OPEN_FRAME = [839, 490, 276];
+export const OPEN_FRAME = [800, 520, 240];
+/** The opening of your door on the wall when the camera is still close */
+export const OPEN_ON_WALL = [1028, 560, 112];
 
 // ═════════════════════════ 5.54 to 5.56 · everybody ═════════════════════════
 const GUESTS = ['brenda', 'brian', 'georgena', 'sisterOne', 'henry', 'aya', 'granddaughter', 'engineer', 'chennai', 'sisterTwo'];
@@ -1215,7 +1217,7 @@ const guestAt = (i, j) => GUESTS[(((i * 7 + j * 3) % 10) + 10) % 10];
 /** Somebody waits from behind before a door: painted once per person and size */
 const waiting = (name, side) => still(`waits ${name} ${side}`, (c) => personF(c, 110, 268, 256, { ...WHO[name], back: 1, arms: 'down', nod: -0.1, turn: side * 0.3, l: side < 0 ? 1 : 0.4, r: side < 0 ? 0.4 : 1, shade: 0.6, away: 0.9 }), 220, 290, 1.4);
 /** Where your door is on the wall while the camera goes back, far 0..1: height of a door in px */
-export const wallCam = (far) => ({ x: 0.0, y: mix(0, 0.12, far), size: Math.exp(mix(Math.log(700), Math.log(136), far)), px: [mix(960, 900, far), mix(560, 600, far)] });
+export const wallCam = (far) => ({ x: 0.0, y: mix(0, 0.12, far), size: Math.exp(mix(Math.log(700), Math.log(172), far)), px: [mix(960, 900, far), mix(560, 610, far)] });
 /**
  * far 0..1 · gold 0..1 = the wall · bell(i, j), open(i, j) 0..1, rung(i, j) = seconds
  */
@@ -1361,7 +1363,7 @@ export const HOME_DOOR = [1330, 490, 216];
 const pairs = (k) => still(`shoes and socks ${k}`, (c) => {
   // two shoes of yours, seen from the front, and behind them his socks, each as long as your forearm
   for (const [x, turn] of [[250, -0.06], [352, 0.05]]) sock(c, x, 112, 168, { foot: 90, fat: 0.85, roll: 8 * turn, l: 1, r: 0.2, shade: 0.6 });
-  for (const x of [58, 122]) { form(c, (q) => blob(q, [[x - 26, 200, 1], [x - 28, 176], [x - 18, 150], [x, 143], [x + 18, 150], [x + 28, 176], [x + 26, 200, 1]]), '#2a2c70', sh(x - 32, 0, x + 10, 0, '#ffd79a', 0.75)); form(c, (q) => q.ellipse(x, 152, 15, 9, 0, 0, 7), '#11124a'); form(c, rect(x - 27, 196, x + 27, 204), '#fff0d0'); }
+  for (const x of [58, 122]) { form(c, (q) => blob(q, [[x - 26, 200, 1], [x - 28, 176], [x - 18, 150], [x, 143], [x + 18, 150], [x + 28, 176], [x + 26, 200, 1]]), '#e09a26', sh(x - 32, 0, x + 10, 0, '#fff0b8', 0.8), sh(x + 34, 0, x, 0, '#7a4a3c', 0.6)); form(c, (q) => q.ellipse(x, 152, 15, 9, 0, 0, 7), '#11124a'); form(c, rect(x - 27, 196, x + 27, 204), '#fff0d0'); }
 }, 460, 230, 2);
 /** The last picture: your door open, warm light on the mat, your shoes beside two ringed socks. Left the calm wall for what YouTube lays over it */
 export function homeAtLast(ctx, t) {
@@ -1370,7 +1372,7 @@ export function homeAtLast(ctx, t) {
     D.back(c, t);
     halo(c, 1290, 560, 620 + 10 * Math.sin(0.7 * t), '#ffd27a', 0.24, { grain: 0.4 });
     form(c, (q) => q.ellipse(1636, 884, 190, 15, 0, 0, 7), rgba('#070b2a', 0.5));
-    c.drawImage(pairs(1), 1450, 690, 400, 200);
+    c.drawImage(pairs(1), 1462, 676, 430, 215);
     D.front(c, t);
     dust(c, t, { from: [1090, 180, 1470, 860], count: 26, stir: [], at: [1280, 600], alpha: 0.6 });
   });

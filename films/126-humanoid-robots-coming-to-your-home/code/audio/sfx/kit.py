@@ -5,7 +5,7 @@ lies `peak` seconds later. Everything is computed, nothing is sampled. The robot
 """
 import numpy as np
 
-from synth import SR, TAU, air, band, bell, burst, cloth, creak, curve, db, drops, fall, grains, hz, latch, modes, place, samples, stack, struck, wander, wide
+from synth import SR, TAU, air, band, bell, burst, cloth, creak, curve, drops, fall, grains, hz, latch, modes, place, samples, stack, struck, wander, wide
 
 
 def soft(x, corner):
@@ -220,17 +220,6 @@ def roll(rng, dur=1.0, peak=.4, of='wood', pitch=180, turns=3.0, rough=.4, pan=0
     return carry(stack(*y), pan, v)
 
 
-def rug(rng, dur=1.0, peak=.4, size=1.0, flop=.6, pan=0):
-    """A carpet runs out over the boards: a soft heavy roll, its pile brushes the floor, at the end the loose edge flops down."""
-    n = samples(dur + .25)
-    v = np.zeros(n)
-    v[:samples(dur)] = bell(samples(dur), peak, .7)
-    lay = .93 * dur
-    return carry(stack((-3, 0, band(rng, n, 88 / size ** .5, .6, 4096) * v * wander(rng, n, 9, 3)), (0, 0, band(rng, n, 290 * (.7 + .5 * v), .8) * v ** 1.3 * wander(rng, n, 13, 4)),
-                       (-8, 0, band(rng, n, 1700, .9) * v ** 1.6 * wander(rng, n, 21, 4)), (-17, 0, grains(rng, n, 500 * v, 1200, 5200, .0006, .8)),
-                       (-14 + 14 * flop, lay, burst(rng, samples(.3), 170 / size ** .5, .8, .035)), (-19 + 14 * flop, lay + .004, burst(rng, samples(.3), 900, 1.0, .014))), pan, v)
-
-
 def slide(rng, dur=.8, peak=.32, size=1.0, pan=0):
     """A full cardboard box, a lid or a book is pushed: the bottom rubs, catches and lets go, the hollow inside hums along, it stops with a soft knock."""
     n = samples(dur + .16)
@@ -264,16 +253,6 @@ def rings(rng, dur=.7, peak=.35, count=9, pan=0):
     return carry(stack(*y), pan, v)
 
 
-def van(rng, dur=1.6, peak=.7, beat=29, pan=0):
-    """A delivery van goes by: four small cylinders, tyres on the street, it is deeper once it has passed."""
-    n = samples(dur)
-    v, t = bell(n, peak, .7), np.arange(n) / SR
-    turn = np.cumsum(beat * (1.04 - .09 / (1 + np.exp(-(t - peak) * 9))) * (1 + .01 * rng.standard_normal(1))) / SR
-    stroke = np.clip(np.cos(TAU * turn), 0, 1) ** 3 + .6 * np.clip(np.cos(TAU * turn + 2.6), 0, 1) ** 3
-    return place(stack((0, 0, band(rng, n, 82, .6, 4096) * (.25 + stroke) * v), (-3, 0, band(rng, n, 230, .7) * (.35 + stroke) * v), (-7, 0, band(rng, n, 900 * (.7 + .5 * v), .8) * v ** 1.8 * wander(rng, n, 17, 2)),
-                       (-17, 0, band(rng, n, 2900, .8) * v ** 2.4)), pan, v)
-
-
 def wings(rng, dur=.7, rate=9.0, size=1.0, away=.6, pan=0):
     """A pigeon takes off: the first beats clap, every stroke pushes air, the feathers whistle, it gets smaller."""
     n = samples(dur)
@@ -288,24 +267,6 @@ def wings(rng, dur=.7, rate=9.0, size=1.0, away=.6, pan=0):
     v = beats * np.linspace(1, 1 - away, n)
     return place(stack((0, 0, band(rng, n, 620 / size, .9) * v), (-6, 0, claps), (-7, 0, band(rng, n, 2700, .8) * v ** 1.4 * wander(rng, n, 60, 3)),
                        (-15, 0, band(rng, n, 1750, .07, 2048) * v)), pan)
-
-
-def pump(rng, dur=.5, size=1.0, pan=0):
-    """A foot pump: leather gives, air is pressed through the hose, the valve drops."""
-    n = samples(dur)
-    v = bell(n, .30 * dur, .8)
-    return place(stack((-3, 0, burst(rng, samples(.3), 120 / size, .7, .035)), (0, 0, band(rng, n, (700 + 500 * v) / size, .45) * v ** 1.3 * wander(rng, n, 17, 1.5)),
-                       (-9, 0, band(rng, n, 3000, .7) * v ** 2), (-14, 0, grains(rng, n, 160 * v, 260, 1100, .004, .9)), (-9, .86 * dur, struck(rng, 'wood', 330 / size, .4, .6))), pan, v)
-
-
-def pawl(rng, teeth=3, rate=18.0, size=1.0, stop=.8, pan=0):
-    """A catch jumps over the teeth of a wheel and drops into the last one: turnstile, roller blind, winch."""
-    y, t = [], 0.0
-    for i in range(teeth):
-        y += [(rng.normal(-7, 1), t, struck(rng, 'metal', 1350 / size * rng.uniform(.96, 1.04), .55, .045)), (-9, t, struck(rng, 'wood', 480 / size, .5, .5))]
-        t += (1 + .12 * i) / rate
-    y += [(-12 + 12 * stop, t, struck(rng, 'board', 185 / size, .7)), (-15 + 12 * stop, t + .003, struck(rng, 'metal', 640 / size, .5, .09))]
-    return place(stack(*y), pan)
 
 
 RAIN = {     # what it falls on: colour of the far drops in Hz, their level in dB · near drops from, to in Hz, how long each rings in s, how many per second
@@ -341,15 +302,6 @@ def string(rng, note='D3', dur=1.3, pull=.25, hard=.5, pan=0):
     return place(stack((0, pull, tone), (-13 if pull else -60, 0, rub), (-9, pull, burst(rng, samples(.1), 420, .9, .010)), (-15 + 6 * hard, pull, burst(rng, samples(.05), 2100, .8, .003))), pan)
 
 
-def drag(rng, dur=.5, peak=.2, pitch=170, grit=.4, pan=0):
-    """Something with weight is pushed across a table: it sticks and slips, the board below hums along. pitch = the board, grit = crumbs and rough edges."""
-    n = samples(dur)
-    v = bell(n, peak, .7)
-    slip = wander(rng, n, 58, 5)
-    return place(stack((0, 0, band(rng, n, 3.4 * pitch * (.75 + .5 * v), .75) * v * slip), (-3, 0, band(rng, n, pitch, .4, 2048) * v * wander(rng, n, 23, 4)),
-                       (-15 + 13 * grit, 0, grains(rng, n, 900 * v, 1300, 6000, .0007, 1.0) * v), (-13, 0, band(rng, n, 2700, .8) * v ** 1.5 * slip)), pan, v)
-
-
 def coin(rng, dur=1.0, peak=.3, rate=9, size=1.0, spin=0.0, pan=0):
     """A coin rolls over stone: every turn ticks, the rim hisses. spin 1 = it topples round itself, quicker and quicker, until it lies."""
     n, t = samples(dur + .25), .0
@@ -375,12 +327,6 @@ def lamp(rng, dur=.6, note='A#2', on=0, flicker=.6, pan=0):
     return place(stack((0, 0, hum), (-8, 0, arc), tick), pan)
 
 
-def gong(rng, note, dur=1.0):
-    """One shell of a telephone bell: three partials, the high ones gone at once."""
-    f = hz(note)
-    return modes(rng, samples(dur), f * np.array([1, 2.74, 5.2]), np.array([.9, .38, .16]) * dur, [1, .42, .22], .0004)
-
-
 def pin(rng, size=1.0, pan=0):
     """A drawing pin goes through paper into the board: it crunches in, the glass head stops with a tock."""
     m = samples(.035)
@@ -395,14 +341,6 @@ def slats(rng, weight=1.0, pan=0):
                        (-15, 0, grains(rng, n, 500 * fall(n, .04), 1100, 4200, .0010, .9))), pan)
 
 
-def flame(rng, dur=.5, pan=0):
-    """A wick takes fire: a small soft puff, then it flutters and spits."""
-    n = samples(dur)
-    v = np.minimum(1, np.arange(n) / SR / .018) * (.75 * fall(n, .06) + .25 * fall(n, .4 * dur))
-    return place(stack((0, 0, band(rng, n, 330 - 120 * np.arange(n) / n, .8) * v * wander(rng, n, 22, 3)), (-7, 0, band(rng, n, 1500, 1.0) * v ** 1.5 * wander(rng, n, 40, 4)),
-                       (-19, .02, grains(rng, n, 130 * v ** .5, 1100, 6000, .0011, .7))), pan)
-
-
 def relay(rng, size=1.0, pan=0):
     """A contact closes in a small case."""
     return place(stack((0, 0, struck(rng, 'board', 560 / size, .55, .7)), (-5, .001, struck(rng, 'metal', 1900 / size, .45, .04)), (-13, .013, struck(rng, 'metal', 1350 / size, .35, .04))), pan)
@@ -414,12 +352,6 @@ def switch(rng, size=1.0, bulb=.4, pan=0):
                        (-26 + 16 * bulb, .05, struck(rng, 'glass', 2100, .3, .10))), pan)
 
 
-def tap(rng, on='glass', pan=0):
-    """A fingertip on a screen or on a flat key."""
-    f, m = (1250, 'glass') if on == 'glass' else (520, 'board')
-    return place(stack((0, 0, burst(rng, samples(.05), 480, .8, .006)), (-6, 0, struck(rng, m, f, .25, .10 if on == 'glass' else .5)), (-10, .001, burst(rng, samples(.03), 1900, .8, .0025))), pan)
-
-
 def chalk(rng, dur=.3, strokes=1, wet=0.0, pan=0):
     """Chalk on slate or asphalt: it taps, then it sticks and slips along, dry and never squealing. strokes = lines within `dur`."""
     y, long = [], dur / strokes
@@ -429,12 +361,6 @@ def chalk(rng, dur=.3, strokes=1, wet=0.0, pan=0):
         y += [(-4, t, struck(rng, 'stone', rng.uniform(620, 860), .3, 1.1)), (-1 + rng.normal(0, 1), t, band(rng, n, 2300 * rng.uniform(.8, 1.15) * (.8 + .35 * v), .55, 512) * v * wander(rng, n, 120, 6)),
               (-9, t, grains(rng, n, 1500 * v, 2400, 7000, .0004, .8) * v), (-9, t, band(rng, n, 460, .7) * v * wander(rng, n, 50, 4))]
     return place(soft(stack(*y), 7000 - 3500 * wet), pan)
-
-
-def stamp(rng, size=1.0, pan=0):
-    """A rubber stamp on paper: the pad gives, the table answers, it peels off again."""
-    return place(stack((0, 0, burst(rng, samples(.25), 190 / size, .7, .024)), (-3, 0, struck(rng, 'board', 260 / size, .45, .8)), (-9, 0, burst(rng, samples(.08), 1300, .9, .006)),
-                       (-15, .12, grains(rng, samples(.05), 1800, 1500, 5200, .0007, .7))), pan)
 
 
 def door(rng, dur=1.1, peak=.45, size=1.0, squeak=.4, shut=0.0, pan=0):
