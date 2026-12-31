@@ -345,7 +345,7 @@ export default (T) => [
     draw(ctx, t, s) {
       const [stranger, somewhere, looking, robot] = [s.w('stranger'), s.w('somewhere'), s.w('looking'), s.w('robot')];
       overTheRoofs(ctx, t, {
-        lamp: s2(lin(s.a + 0.28, s.a + 0.55, t)), glare: 1 - s2(lin(s.a + 0.55, s.a + 1.05, t)), here: bk(lin(s.a + 0.86, stranger + 0.38, t), 0.7), out: q4(lin(stranger + 0.45, looking + 0.1, t)), line: lin(somewhere + 0.3, looking + 0.35, t), eyes: 0.35 + 0.65 * s2(lin(looking + 0.2, looking + 0.55, t)),
+        lamp: s2(lin(s.a + 0.2, s.a + 0.66, t)), glare: 1 - s2(lin(s.a + 0.68, s.a + 1.2, t)), here: bk(lin(s.a + 0.98, stranger + 0.42, t), 0.7), out: q4(lin(stranger + 0.45, looking + 0.1, t)), line: lin(somewhere + 0.3, looking + 0.35, t), eyes: 0.35 + 0.65 * s2(lin(looking + 0.2, looking + 0.55, t)),
         turn: -0.35 * (1 - s2(lin(looking - 0.2, looking + 0.4, t))), nod: 0.06 * Math.sin(1.4 * t), second: s2(lin(robot + 0.15, s.b + 0.1, t)),
       });
     },

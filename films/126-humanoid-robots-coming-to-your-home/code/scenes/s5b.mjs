@@ -125,8 +125,8 @@ function party(ctx, t, s, more = {}) {
 /** 5.49: one stranger after another */
 function whoRings(ctx, t, s) {
   const [first, mostly, strangers, ring] = [said(s, '5.49', 'first'), said(s, '5.49', 'mostly'), said(s, '5.49', 'strangers'), said(s, '5.49', 'ring')];
-  const at = [first + 0.15, mostly + 0.1, strangers + 0.05, ring - 0.05];
-  strangersRing(ctx, t, { press: (i) => lin(at[i] - 0.5, at[i], t) * (1 - run(t, at[i] + 0.3, at[i] + 0.8)), since: (i) => t - at[i] });
+  const at = [mostly + 0.06, strangers - 0.03, strangers + 0.34, ring - 0.05]; // the first one waits until we have arrived
+  strangersRing(ctx, t, { press: (i) => lin(at[i] - (i ? 0.5 : 0.36), at[i], t) * (1 - run(t, at[i] + 0.3, at[i] + 0.8)), since: (i) => t - at[i] });
 }
 /** Your hand comes to the corner of the sign */
 const takesHold = (t, s) => run(t, s.r('5.50') + 0.22, s.r('5.50') + 0.76);
@@ -196,7 +196,7 @@ export default () => [
   { id: '5.44', draw: shutDoor, out: way(0.4, 0.85, (ctx, u, before, after, t, s) => { if (u < 1) before(ctx); asOne(ctx, lin(0.45, 1, u), after); }) },
   { id: '5.45', draw: secondPair, out: way(0, 1.3, (ctx, u, before, after) => throughField(ctx, lin(0.24, 1, u), before, after, { from: [760, 918, 620], to: [960, 930, 620] })) },
   { id: '5.47', draw: yourFather, out: way(0.35, 1.15, (ctx, u, before, after, t, s) => (u > 0 && u < 1 ? party(ctx, t, s, { come: u, was: aboutTheShelf(t, s) }) : (u > 0 ? after : before)(ctx))) },
-  { id: '5.48', draw: party, out: way(0.45, 1.05, (ctx, u, before, after, t, s) => windowsAreBells(ctx, u, before, after, (c, near) => party(c, t, s, { near }))) },
+  { id: '5.48', draw: party, out: way(0.55, 1.35, (ctx, u, before, after, t, s) => windowsAreBells(ctx, u, before, after, (near, up) => party(ctx, t, s, { near, up }))) },
   { id: '5.49', draw: whoRings, out: way(0.35, 1.0, (ctx, u, before, after, t, s) => wearsIt(ctx, u, before, after, t, takesHold(t, s))) },
   { id: '5.50', draw: whatItLetsIn, out: way(0.22, 0.95, doorIsYours) },
   { id: '5.52', draw: atYourDoor, out: way(0.3, 1.1, (ctx, u, before, after) => throughField(ctx, u, before, after, { from: COAT_BACK, to: COAT_FRONT() })) },

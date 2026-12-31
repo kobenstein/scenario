@@ -1508,11 +1508,11 @@ function atticHouse(c) {
   form(c, gable(hx, top, half + 14, eaves + 14, 34), '#4a2f78', sh(hx + half, top, hx + 20, 300, '#ffbe8a', 0.95), sh(hx - half, eaves, hx - 120, 260, '#2c1c56', 0.8));
 }
 /** The lamp in there has just gone on and is too bright to see anything else. glare 0..1 = how far it reaches, in the units of atticRoom() */
-const atticGlare = (c, glare) => { if (glare > 0) form(c, box(-404, -230, 808, 460), rgba('#fff0c0', lin(0.75, 1, glare)), orb(118, 70, 1300 * glare, '#fff0c0', 1, 0.4)); };
+const atticGlare = (c, glare) => { if (glare > 0) form(c, box(-404, -230, 808, 460), rgba('#fff0c0', lin(0.75, 1, glare)), orb(118, 70, 1300 * glare ** 1.7, '#fff0c0', 1, 0.4)); };
 const atticBar = (c) => form(c, box(168, -226, 12, 452), '#5c2f6e', sh(192, 0, 168, 0, '#ffd09a', 0.8)); // of its window, in the same units
-/** Out of the clip into that window: the camera goes back, then the lamp in the room goes on and its light swallows the clip. With u = 0.7 there is only light */
+/** Out of the clip into that window: the camera goes back, then the lamp in the room goes on and its light swallows the clip. With u = 0.84 there is only light */
 export function clipToAttic(ctx, field, u, after, clip) {
-  const glare = lin(0.42, 0.7, u);
+  const glare = lin(0.3, 0.84, u);
   clipInField(ctx, field, q4(u), glare < 1 ? 1 : 0, after, (c) => { clip(c); placed(c, [W / 2, H / 2], W / 800, [0, 0], (q) => { atticGlare(q, glare); faded(q, lin(0.25, 0.85, glare), atticBar); }); });
 }
 /** Who sits there: the room under the slope, 800 × 450, origin in its middle. A stranger at a laptop, on the head a pointed cap with a bobble */
