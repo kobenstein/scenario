@@ -12,29 +12,31 @@ Every animation in this film was built from scratch for it, in code. Clips marke
 
 CHAPTERS
 0:00 Climate change: what is at stake
-1:05 The plan: how AI would fight global warming
-2:20 Methane: the fastest way to slow it down
-3:10 CO2 and the bathtub
-4:11 Closing a coal plant without losing the jobs
-5:22 What $1 trillion a year can and can't buy
-6:35 When will global warming stop?
-7:56 A climate skeptic asks: is it really us?
-9:05 Who should pay for climate change?
-10:06 Green energy that needs no saints
-11:31 Free solar power at noon
-12:34 A steel town after steel
-13:44 What about China?
-14:51 Two worlds: with and without the plan
-16:45 Claude's verdict: half
-17:30 How we healed the ozone layer
-18:29 We know where the tap is
+1:11 The plan: how AI would fight global warming
+2:27 Methane: the fastest way to slow it down
+3:17 CO2 and the bathtub
+4:17 Closing a coal plant without losing the jobs
+5:28 What $1 trillion a year can and can't buy
+6:42 When will global warming stop?
+8:03 A climate skeptic asks: is it really us?
+9:12 Who should pay for climate change?
+10:13 Green energy that needs no saints
+11:37 Free solar power at noon
+12:41 A steel town after steel
+13:50 What about China?
+14:58 Two worlds: with and without the plan
+16:52 Claude's verdict: half
+17:36 How we healed the ozone layer
+18:36 We know where the tap is
 
 SOURCES
 
 What is at stake
+• Los Angeles fires, January 2025, World Weather Attribution: https://www.worldweatherattribution.org/climate-change-increased-the-likelihood-of-wildfire-disaster-in-highly-exposed-los-angeles-area/
+• Texas flood, July 2025: https://www.cbc.ca/lite/story/1.7578905
 • 50,000 heat deaths in Europe's cities, LSHTM 2026: https://www.lshtm.ac.uk/newsevents/news/2026/more-50000-heat-related-deaths-estimated-european-urban-areas-during-summer
-• Two billion people in dangerous heat, Nature Sustainability 2023: https://www.eurekalert.org/news-releases/989473
-• Climate migration, World Bank: https://www.worldbank.org/en/news/press-release/2021/09/13/climate-change-could-force-216-million-people-to-migrate-within-their-own-countries-by-2050
+• Food at three degrees, Stanford / Nature 2025: https://sustainability.stanford.edu/news/climate-change-cuts-global-crop-yields-even-when-farmers-adapt
+• Climate migration, World Bank (up to 216 million, within their own countries): https://www.worldbank.org/en/news/press-release/2021/09/13/climate-change-could-force-216-million-people-to-migrate-within-their-own-countries-by-2050
 
 The plan
 • Early warning systems, WMO: https://wmo.int/media/news/early-warning-protection-expands-worldwide
