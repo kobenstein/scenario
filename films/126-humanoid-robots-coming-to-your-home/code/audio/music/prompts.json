@@ -1,0 +1,61 @@
+{
+ "_comment": "Film 126, music briefs for google/lyria-3.5 on fal (31 December 2026). Prompt = style + \" A <len> track. \" + mood. from = row on which the track begins, got = seconds delivered. M4: the first prompt was declined by the content filter, so the purely musical text under \"prompt\" was sent instead. All nine went through demucs (vocals 22 to 55 dB below the music, no voice found) and strip_vocals.py from film 120. Audio files are not in the repo.",
+ "style": "Instrumental underscore for a calm, intimate night documentary about a strange visitor at home. Deep slow drones, wide soft pads, felt piano with long decay, glass harmonica and bowed glass, now and then a touch of celesta. A short figure of three rising notes, like a polite doorbell that waits for an answer, comes back again and again. Slow, patient, mysterious, warm underneath. No drums, percussion, beat, pulse, ticking, risers or impacts. No vocals, choir, humming or spoken voice. Not epic, not horror, not corporate, not uplifting pop. Quiet, the same level throughout, made to sit under a speaking voice.",
+ "tracks": {
+  "M0": {
+   "from": "H.01",
+   "len": "1:15",
+   "mood": "Early morning in a tiled bathroom, something very large stands there and does not move. A low drone from the first second, single piano notes fall into long reverb, a thin glass tone that is a little too still. Curious, uncanny, slightly funny, never frightening. The three notes are asked once and stay unanswered. Ends on an open chord.",
+   "got": 72.3
+  },
+  "M1": {
+   "from": "1.01",
+   "len": "1:35",
+   "mood": "Somebody works slowly and carefully, fails, and tries again. Muted plucked strings far apart, felt piano with a small stumbling figure, a warm low pad. Tender humour and gratitude with a faint mystery underneath. In the last fifteen seconds it becomes very still, like a question.",
+   "got": 95.1
+  },
+  "M2": {
+   "from": "1.35",
+   "len": "2:10",
+   "mood": "Behind a mirror in an old exhibition hall, then in rooms full of people nobody mentions. Dark reed-like pad, bowed glass, slow low piano intervals, a hint of old celesta in the first twenty seconds. Investigative, sober, quietly ironic, then more and more human and warm towards the end.",
+   "got": 131.0
+  },
+  "M3": {
+   "from": "2.01",
+   "len": "1:55",
+   "mood": "Hands that fold, cut and wipe, far away, the same movement again and again. A gentle circling figure on muted harp and felt piano, warm pads, one long bowed string. Patient, curious, respectful. In the last third it becomes thinner and cooler, as if something could be seen but not felt.",
+   "got": 107.1
+  },
+  "M4": {
+   "from": "2.29",
+   "len": "1:55",
+   "mood": "A parcel in parts is unpacked on a winter evening, piece after piece, and it is not quite what was promised. Light pizzicato far apart, celesta, a soft low reed, glass tones. Dry and amused, with a longing that slowly grows underneath. Ends with an open question, no resolution.",
+   "got": 104.9,
+   "prompt": "Instrumental underscore for a calm, intimate documentary. Deep slow drones, wide soft pads, felt piano with long decay, glass harmonica and bowed glass, now and then a touch of celesta. A short figure of three rising notes comes back again and again. Slow, patient, mysterious, warm underneath. No drums, percussion, beat, pulse, ticking, risers or impacts. No vocals, choir, humming or spoken voice. Not epic, not corporate, not uplifting pop. Quiet, the same level throughout, made to sit under a speaking voice. A 1:55 track. Light pizzicato strings far apart, celesta, a soft low clarinet, glass tones. Dry and amused at first, then a quiet longing slowly grows underneath. Ends on an open chord without resolution."
+  },
+  "M5": {
+   "from": "3.01",
+   "len": "2:15",
+   "mood": "Night in a house with many doors, and one that was believed to be locked is open. Low bowed strings, a pad that sinks step by step, single high glass tones, much silence between the piano notes. Uneasy and watchful, later heavy like gravity, always quiet. Ends unresolved.",
+   "got": 131.0
+  },
+  "M6": {
+   "from": "4.01",
+   "len": "3:00",
+   "mood": "Winter light in the apartment of two people who need help, and one of them finally gets to leave the house. Felt piano with a simple open melody, warm low strings, soft pads. Tender, dignified, quietly hopeful, never sentimental. In the middle it becomes wide and very still, as if only a voice travelled on. Later a light, playful touch of harp.",
+   "got": 161.1
+  },
+  "M7": {
+   "from": "4.57",
+   "len": "1:40",
+   "mood": "Two small lights go on in the dark, and somebody says hello. Very soft glass harmonica, a warm drone, piano notes that answer each other for the first time. Intimate and moved, almost no movement, long silences. Near the end the three rising notes get a quiet answer.",
+   "got": 103.1
+  },
+  "M8": {
+   "from": "5.01",
+   "len": "3:00",
+   "mood": "[0:00-1:00] One bedside lamp, everything is seen again from the other side, very quiet felt piano, warm drone. [1:00-2:00] Back at the front door the question is asked, calm and firm, low strings, glass tones open wide one after the other. [2:00-3:00] Somebody you love comes in: the three notes and their answer, simple felt piano, warm strings, then one long open chord that slowly fades into silence.",
+   "got": 174.8
+  }
+ }
+}

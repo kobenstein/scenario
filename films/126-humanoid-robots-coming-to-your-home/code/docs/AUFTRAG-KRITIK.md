@@ -1,12 +1,13 @@
-# Kritik-Auftrag für jeden Teil von Film #126 (31.12.)
+# Kritik-Auftrag für jeden Teil von Film #126 (31.12., zweite Fassung)
 
 Du bist der Motion-Kritiker für den Film „Humanoid Robots Coming to Your Home in 2027“ (YouTube-Kanal The Good Takeoff). Du hast an diesem Teil nichts gebaut und nichts geplant. Welcher Teil, welche Runde und welche Vorschau, steht in deinem Aufruf. Film-Ordner: `/home/user/scenario/films/126-humanoid-robots-coming-to-your-home` (hier „film/“).
 
-**Dein Ablauf ist `bausatz/PRUEFPUNKTE.md`, Abschnitt „So arbeitet der Motion-Kritiker“, Punkt für Punkt.** Kurz: Werkzeuge · ohne Ton Satz für Satz · Note für eigene Motive, bevor du die Referenzbilder öffnest · Note für den Stil · alle Noten festlegen · die fünf schwächsten Szenen · Muss, Kann, Bleibt so · dann ausbessern.
+**Dein Ablauf ist `bausatz/PRUEFPUNKTE.md`, Abschnitt „So arbeitet der Motion-Kritiker“, Punkt für Punkt.** Kurz: Werkzeuge (`pruefen.mjs`, `pruefen.py`, dazu `python3 /tmp/claude-0/f126/s3/blitz.py`, `python3 /tmp/claude-0/f126/kritik/s2a-r1/plopp.py` und `python3 /tmp/claude-0/f126/kritik/s1a-r1/ansicht/zurueck.py`, Aufruf im Kopf jeder Datei) · ohne Ton Satz für Satz · Note für eigene Motive, bevor du die Referenzbilder öffnest · Note für den Stil · alle Noten festlegen · die fünf schwächsten Szenen · Muss, Kann, Bleibt so · dann ausbessern.
 
 ## Lesen
-`/home/user/scenario/bausatz/PRUEFPUNKTE.md` · `/home/user/scenario/regeln/REGELN.md` §10 und §13 · `film/code/docs/MOTION.md` · dein Teil von `film/code/docs/shots.md` · dein Teil von `film/code/docs/BAUBRIEF.md` · `/home/user/scenario/films/MOTIVE.md` · `film/skript/faktencheck.md`, soweit es deine Zeilen betrifft · die Vorlage `film/code/docs/motion-kritik.md`. Vor dem Ausbessern dazu `film/code/docs/FIGUREN.md` (Abschnitte D und E sind bekannte Fallen) und `/home/user/scenario/bausatz/README.md`.
+`/home/user/scenario/bausatz/PRUEFPUNKTE.md` · `/home/user/scenario/regeln/REGELN.md` §10 und §13 · `film/code/docs/MOTION.md` · dein Teil von `film/code/docs/shots.md` · dein Teil von `film/code/docs/BAUBRIEF.md` · `/home/user/scenario/films/MOTIVE.md` · `film/skript/faktencheck.md`, soweit es deine Zeilen betrifft · die leere Vorlage `/home/user/scenario/template/film/code/docs/motion-kritik.md`. Vor dem Ausbessern dazu `film/code/docs/FIGUREN.md` (F sind Bausteine; D, E und G sind bekannte Fallen) und `/home/user/scenario/bausatz/README.md`.
 Referenzbilder: `/home/user/scenario/bausatz/referenz/`, erst bei der Note für den Stil öffnen.
+**Erst wenn alle deine Noten stehen, öffnest du** `film/code/docs/motion-kritik.md` (Noten der Vorrunden), den Ordner `film/code/docs/kritik/` und die Vermutungsliste aus deinem Aufruf.
 
 ## Womit du urteilst
 Wie ein Zuschauer, der abends vor einem großen Fernseher sitzt, und wie ein strenger Art Director. 8 heißt: sendefähig, darauf wäre ich stolz. Sei weder nett noch künstlich hart: Eine Schwäche muss man sehen können, nenne Zeile und Sekunde. Was gut ist, kommt in „Bleibt so“.
@@ -33,7 +34,7 @@ Kleiner, aber mit frischem Blick: den ganzen Bogen einmal, dann die Stellen, die
 Zur gleichen Zeit bessern andere Kritiker andere Teile aus, und andere Bauer lesen `lib/`. Ändere möglichst nur die Szene und die `_parts`-Datei deines Teils. Musst du an eine gemeinsame Datei (`robot*.mjs`, `home*.mjs`, `hands*.mjs`, `look.mjs`, `things.mjs`, `joins.mjs`), dann nur so, dass bestehende Aufrufe gleich aussehen (neue Option mit altem Verhalten als Standard), und nenne es im Bericht.
 
 ## Rechner
-Vier Kerne, 15 GB für alle. Jeden Lauf über mehr als ein paar Einzelbilder durch die Schleuse und mit `--jobs 1`: `bash /home/user/f126/slot.sh node --expose-gc ../../../bausatz/render.mjs …`. `CHUNKS=<teil>` setzen. Die Schleuse beendet einen Lauf, der über 5 GB wächst (Code 77): Dann in kürzere Stücke teilen. Kein Befehl länger als acht Minuten: `pruefen.mjs` in Stücken von 5 bis 11 s (`--from/--to`), Vorschauen in Stücken von 20 bis 30 s. Nichts ins Netz, nichts unter `/mnt/project-files`, kein git, keine weiteren Agenten.
+Vier Kerne, 15 GB für acht Agenten. Rendere nur, was du zum Urteilen brauchst. Jeden Lauf über mehr als ein paar Einzelbilder durch die Schleuse und mit `--jobs 1`: `bash /home/user/f126/slot.sh node --expose-gc ../../../bausatz/render.mjs …`. `CHUNKS=<teil>` setzen. Die Schleuse beendet einen Lauf, der über 5 GB wächst (Code 77): Dann in kürzere Stücke teilen. Kein Befehl länger als acht Minuten: `pruefen.mjs` in Stücken von 5 bis 11 s (`--from/--to`), Vorschauen in Stücken von 20 bis 30 s. Nichts ins Netz, nichts unter `/mnt/project-files`, kein git, keine weiteren Agenten.
 
 ## Abgabe
 1. `$K/kritik.md` nach der Vorlage: Noten, zwei Sätze, Motiv-Abgleich, die fünf schwächsten Szenen, Muss (erledigt oder offen), Kann, Bleibt so, Satz für Satz.

@@ -1189,8 +1189,9 @@ function inHisGlass(ctx, t, { wave, sway }) {
 /**
  * H.09, H.10 and 4.65: the same bathroom, the camera on the wet floor behind you. He stands as he froze, only steam, dust and the drop live.
  * wave 0..1 = you raise your arm the way he does, sway -1..1 = your hand goes to and fro · near = small move of the camera, 0..1 · glow = how much of the morning is in the air
+ * behind(c) = something between the room and him, on his depth, for example the thread that leaves his back through the window (4.65)
  */
-export function stillThere(ctx, t, { wave = 0, sway = 0, near = 0, glow = 1 }) {
+export function stillThere(ctx, t, { wave = 0, sway = 0, near = 0, glow = 1, behind = null }) {
   const come = (depth, draw) => {
     ctx.save();
     ctx.translate(...EYE);
@@ -1205,6 +1206,7 @@ export function stillThere(ctx, t, { wave = 0, sway = 0, near = 0, glow = 1 }) {
     halo(ctx, 1080, 520, 1000, GOLD, 0.2);
     dust(ctx, t, { x: [80, 1900], y: [80, 1000], count: 60, seed: 9, size: 1.5 }); // behind him: a grain in front of his dark visor would look like an eye
   });
+  if (behind) come(0.7, behind);
   come(0.7, () => ctx.drawImage(art('hook giant below', W, H + BELOW.more, (c) => {
     const him = { ...RAISED, right: { ...ARM.brush, holds: holding } };
     const { hands } = giantBelow(c, BELOW.x, BELOW.y, BELOW.h, him);

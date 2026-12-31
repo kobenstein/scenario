@@ -33,6 +33,13 @@ Was davor nicht mitgeschrieben wurde, steht als „nicht erfasst“. Die ersten 
 | Station 1a (1.01 bis 1.34) | Bau-Agent | Opus 5.6 | high | 362.721 |
 | Station 1b (1.35 bis 1.68) | Bau-Agent | Opus 5.6 | high | 221.574 |
 | Station 2a (2.01 bis 2.28) | Bau-Agent | Opus 5.6 | high | 303.789 |
+| Hook, Kritik Runde 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 236.919 |
+| Station 1a, Kritik Runde 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 169.860 |
+| Station 1b, Kritik Runde 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 127.894 |
+| Station 2a, Kritik Runde 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 308.512 |
+| Station 2b (2.29 bis 2.69) | Bau-Agent | Opus 5.6 | high | 356.632 |
+| Station 3 (3.01 bis 3.48) | Bau-Agent | Opus 5.6 | high | 248.681 |
+| Station 4a (4.01 bis 4.47) | Bau-Agent | Opus 5.6 | high | 335.699 |
 
 Hauptsitzung seit 24.12., etwa 11:47 Wien auf Denkstufe max. Die Agenten vom 30. und 31.12. haben ihr Modell im Bericht genannt: claude-opus-5-6.
 
@@ -40,3 +47,11 @@ Hauptsitzung seit 24.12., etwa 11:47 Wien auf Denkstufe max. Die Agenten vom 30.
 
 Kein Bild, keine Figur und keine Szene stammt aus einem früheren Film. Gezeichnet wird mit dem gemeinsamen Bausatz `bausatz/`, dessen eigener Nachweis in `bausatz/modell-nachweis.json` liegt.
 Die 3D-Fassung des Hooks ist verworfen und gelöscht. Übernommen sind nur die Ton-Skripte in `code/audio/`, sie zeichnen kein Bild.
+
+## Dienste
+
+| Wofür | Kosten |
+|---|---|
+| Stimme, 27 Aufnahmen und neue Versuche (ElevenLabs v4 über fal) | rund 1,40 $ |
+| Musik, neun Stücke (Lyria 3.5 über fal, 31.12.). M4 brauchte eine zweite Beschreibung, die erste lehnte der Inhaltsfilter ohne Ergebnis ab | 0,90 $ |
+| Stimmen-Prüfung der neun Stücke (Demucs über fal, 31.12.), geschätzt nach Film 120 | höchstens 0,90 $ |
