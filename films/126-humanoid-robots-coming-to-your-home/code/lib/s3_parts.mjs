@@ -925,9 +925,10 @@ const seven = memo('s3 seven thousand', () => {
 });
 /**
  * 3.23, 3.24: rounds = how many figure eights it has driven · push = [x, y] of the right thumb, twitch 0..1 · others 0..1 = the seven thousand come on, from near to far · count = share of the number that stands on the horizon
- * near 0..1 = the camera goes past the hands to the lights
+ * near 0..1 = the camera goes past the hands to the lights · close 0..1 = it leans in towards the rug
  */
-export function steering(ctx, t, { rounds = 0, push = [0, 0], twitch = 0, others = 0, count = 0, near = 0 }) {
+export function steering(ctx, t, { rounds = 0, push = [0, 0], twitch = 0, others = 0, count = 0, near = 0, close = 0 }) {
+  if (close > 0) { const k = 1 + 0.1 * close; ctx.save(); ctx.translate(960, 640); ctx.scale(k, k); ctx.translate(-960, -640); steering(ctx, t, { rounds, push, twitch, others, count, near }); ctx.restore(); return; }
   const night = s2(lin(0, 0.35, others));
   const [S, his] = [stage({ ...HIS, h: mix(HIS.h, FLOOR_7000.h, s2(others)), yh: mix(HIS.yh, FLOOR_7000.yh, s2(others)) }), eight(rounds)];
   if (night < 1) ctx.drawImage(hisRoom(), 0, 0, W, H);
@@ -935,7 +936,7 @@ export function steering(ctx, t, { rounds = 0, push = [0, 0], twitch = 0, others
     c.drawImage(plate(W, H, (x, y) => (y < 330 ? 0.05 + 0.6 * Math.exp(-((330 - y) / 90)) * Math.exp(-(((x - 960) / 900) ** 2)) : 0.06 + 0.5 * Math.exp(-(((x - 960) / 800) ** 2) - ((y - 330) / 260) ** 2)), [[0, '#070a22'], [0.35, '#0a2350'], [0.7, '#0a4a66'], [1, '#2f8fa8']], { grain: 0.3, seed: 53 }), 0, 0);
   });
   if (others > 0) {
-    const reach = 1.3 * 60 ** (1.12 * others); // the light runs out to the horizon
+    const reach = 0.45 * 154 ** (1.12 * others); // the light runs out to the horizon
     const [dx, dz] = [his.X - DRIVE.X, his.Z - DRIVE.Z];
     const [c0, s0] = [Math.cos(his.way), Math.sin(his.way)];
     const sizes = [[], [], [], []];
@@ -1554,10 +1555,12 @@ function yourFeet(ctx, t, step, slip) {
   const [x2, y2] = [mix(-240, 250, s2(step)) + 1500 * second ** 1.45, ground + 40 - 1150 * second ** 1.45];
   if (slip >= 0) { // the bright streak it wipes into the water
     const end = Math.min(W + 200, x1 + 300);
-    form(ctx, limb([[640, ground + 8], [mix(640, end, 0.6), ground + 12], [end, ground + 2]], [3, 24, 34], 40).map(([x, y]) => [x, ground + (y - ground) * 0.55]), '#fff6d0', sh(620, 0, 1300, 0, '#7fa6f2', 0.8));
+    form(ctx, limb([[640, ground + 8], [mix(640, end, 0.6), ground + 12], [end, ground + 2]], [3, 24, 34], 40).map(([x, y]) => [x, ground + (y - ground) * 0.55 * lin(0, 0.15, go)]), '#fff6d0', sh(620, 0, 1300, 0, '#7fa6f2', 0.8));
     const chance = prng(31);
     for (let i = 0; i < 22; i++) { const [a, b, d] = [chance(), chance(), chance()]; const age = go - 0.5 * a * 0.5; if (age <= 0) continue; const y = ground - 20 - (300 + 760 * b) * age + 1100 * age * age; if (y < ground + 60 * d) bigDrop(ctx, 720 + 1500 * (0.5 * a) ** 1.7 * 0.6 + (420 + 1050 * d) * age, y, mix(7, 22, d), 1.35, 1 - 1.5 * age); }
-  } else if (step > 0.4) form(ctx, (q) => q.ellipse(x1 + 170, ground + 12, 250 * step, 24 * step, 0, 0, 7), rgba('#050a30', 0.6 * step));
+  }
+  const under = step * (1 - lin(0, 0.3, go));
+  if (step > 0.4 && under > 0) form(ctx, (q) => q.ellipse(x1 + 170, ground + 12, 250 * step, 24 * step, 0, 0, 7), rgba('#050a30', 0.6 * under));
   yourLeg(ctx, x2, y2, -0.75 * lin(0, 0.4, second) + 0.25 * (1 - s2(step)), [x2 - 60 - 180 * second, y2 - 430 + 120 * second], [120 + 260 * go, 90 + 130 * go], 1);
   yourLeg(ctx, x1, y1, (-0.34 * (1 - step ** 3)) - 0.5 * lin(0.05, 0.4, go), [x1 - 120 - 220 * go, y1 - 400 + 90 * go], [330 + 380 * go, 20 + 160 * go], 0);
   // the hem of the coat

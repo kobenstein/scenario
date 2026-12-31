@@ -140,9 +140,9 @@ export function endlessWall({ cam = {}, hour = 'dusk', open = 0, bell = 0, rung 
       if (who) for (const [i, j, spot] of visible) who(ctx, i, j, spot);
       if (sin > 0.05) { // where the wall ends in the sky
         const end = see(farthest * GAP.x, 0)[0];
-        if (end < W) {
+        if (end < W + 620) {
           const [a, b] = [0, 1].map((n) => mixHex(HOURS.dusk.sky[n], HOURS.morning.sky[n], morning));
-          form(ctx, [[end, 0], [W, 0], [W, H], [end, H]], a, sh(end, 0, end + 460, 0, b, 1), sh(0, H, 0, px[1], b, 0.6));
+          if (end < W) form(ctx, [[end, 0], [W, 0], [W, H], [end, H]], a, sh(end, 0, end + 460, 0, b, 1), sh(0, H, 0, px[1], b, 0.6));
           halo(ctx, end, px[1], 620, b, 0.75, { grain: 0.25, flat: 1 });
         }
       }

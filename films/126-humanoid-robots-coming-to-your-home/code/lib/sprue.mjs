@@ -124,7 +124,7 @@ export const raised = (c, text, x, y, size, { colour = '#dbe4ff', align = 'cente
   type(c, text, x - size * 0.025, y - size * 0.035, { ...style, color: '#ffffff' });
   type(c, text, x, y, { ...style, color: colour });
 };
-function frame(c, parts, { grown, gone, title }) {
+function frame(c, parts, { grown, gone, title, snip = 1 }) {
   const { wide, high } = sprueAt(0, 0, 1, parts);
   const [x0, x1, y0, y1] = [-wide / 2 + BAR / 2, wide / 2 - BAR / 2, -high / 2 + HEAD - BAR / 2, high / 2 - FOOT + BAR / 2];
   const middle = (y0 + y1) / 2;
@@ -133,7 +133,7 @@ function frame(c, parts, { grown, gone, title }) {
     const cx = x0 + BAR / 2 + CELL.w / 2 + i * (CELL.w + BAR);
     for (const [px, py, side] of GATES[name]) {
       const from = { top: [cx + px, y0], foot: [cx + px, y1], left: [cx - CELL.w / 2, middle + py], right: [cx + CELL.w / 2, middle + py] }[side];
-      rod(c, ...from, cx + px, middle + py, 17, g(0.62, 0.95) * (gone.includes(name) ? 0.34 : 1));
+      rod(c, ...from, cx + px, middle + py, 17, g(0.62, 0.95) * (gone.includes(name) ? 1 - 0.66 * snip : 1));
     }
   });
   parts.slice(1).forEach((_, i) => rod(c, x0 + (i + 1) * (CELL.w + BAR), y0, x0 + (i + 1) * (CELL.w + BAR), y1, BAR, g(0.3 + 0.06 * i, 0.6 + 0.06 * i)));
@@ -148,13 +148,13 @@ function frame(c, parts, { grown, gone, title }) {
 }
 /**
  * The kit. (x, y) = its middle, w = its width, light from the upper left.
- * parts = FOUR or FIVE · title = what is raised on the upper rim · gone = parts that are off, the ends of the rods stay · out = parts whose rods still stand but that you draw yourself with part()
+ * parts = FOUR or FIVE · title = what is raised on the upper rim · gone = parts that are off, the ends of the rods stay (snip 0..1 = the rods let go of them) · out = parts whose rods still stand but that you draw yourself with part()
  * grown 0..1 = the plastic runs into the frame · in: { legs: seconds since it clicked in, … } makes a part swing on its rods · shadow = [dx, dy, colour, alpha] on a wall close behind, null = none · density = how finely it is painted
  */
-export function sprue(ctx, x, y, w, { parts = FOUR, title = 'SOME ASSEMBLY REQUIRED', gone = [], out = [], grown = 1, clicked = {}, shadow = [26, 34, '#070b2a', 0.5], density = 1 } = {}) {
+export function sprue(ctx, x, y, w, { parts = FOUR, title = 'SOME ASSEMBLY REQUIRED', gone = [], out = [], grown = 1, snip = 1, clicked = {}, shadow = [26, 34, '#070b2a', 0.5], density = 1 } = {}) {
   const at = sprueAt(x, y, w, parts);
   const { wide, high, k } = at;
-  const still = grown >= 1;
+  const still = grown >= 1 && (snip >= 1 || !gone.length);
   const shown = parts.filter((name) => !gone.includes(name) && !out.includes(name));
   const paint = (c) => { c.translate(wide / 2 + 20, high / 2 + 20); frame(c, parts, { grown, gone, title }); };
   const whole = still && art(`s2b sprue ${parts.length} ${title} ${gone.join()} ${density}`, wide + 40, high + 40, (c) => withUnit(density, () => paint(c)), density);
@@ -173,7 +173,7 @@ export function sprue(ctx, x, y, w, { parts = FOUR, title = 'SOME ASSEMBLY REQUI
     ctx.restore();
   }
   if (still) ctx.drawImage(whole, ...place);
-  else scaled(ctx, x, y, k, (c) => { frame(c, parts, { grown, gone, title }); });
+  else scaled(ctx, x, y, k, (c) => { frame(c, parts, { grown, gone, title, snip }); });
   for (const name of shown) {
     const since = clicked[name] ?? 9;
     part(ctx, name, ...at.cells[name], k, 0.05 * (1 - spring(since, 3.2, 5)), { density });

@@ -51,10 +51,11 @@ function doorPlay(t, s) {
 /** 3.23, 3.24: he pushes the stick, it drives an eight; he pushes again, and all of them drive it */
 function drives(t, s) {
   const [own, he, sud, reach, seven] = [said(s, '3.23', 'because'), said(s, '3.23', 'he'), said(s, '3.24', 'suddenly'), said(s, '3.24', 'reach'), said(s, '3.24', 'seven')];
-  const rounds = 0.02 + 0.1 * s2(lin(s.a + 0.2, own, t)) + 0.22 * Math.max(0, t - he + 0.1) * lin(he - 0.1, he + 0.6, t) + 0.05 * Math.max(0, t - reach);
+  const rounds = 0.02 + 0.16 * s2(lin(s.a + 0.2, own, t)) + 0.22 * Math.max(0, t - he + 0.1) * lin(he - 0.1, he + 0.6, t) + 0.05 * Math.max(0, t - reach);
   const a = rounds * TAU;
   const busy = s2(lin(he - 0.35, he - 0.1, t));
-  return { rounds, push: [busy * Math.cos(a), busy * 0.8 * Math.cos(2 * a)], twitch: busy, others: lin(sud + 0.1, seven + 0.35, t), count: lin(seven - 0.15, seven + 0.6, t) };
+  const others = lin(sud + 0.1, seven + 0.35, t);
+  return { rounds, close: lin(s.a, sud, t) * (1 - s2(others)), push: [busy * Math.cos(a), busy * 0.8 * Math.cos(2 * a)], twitch: busy, others, count: lin(seven - 0.15, seven + 0.6, t) };
 }
 
 /** 3.14 to 3.18 in one breath: one bell, all bells, all doors, your door */

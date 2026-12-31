@@ -303,7 +303,6 @@ const OVERHEAD = [
   (c, on) => { form(c, [[-120, -106], [120, -106], [120, -84], [-120, -84]], '#4a5aa6', sh(0, -108, 0, -84, '#c3cdf6', 0.8)); for (const [x, a] of [[-74, 0.5], [74, -0.42]]) { c.save(); c.translate(x, -84); c.rotate(a); form(c, [[-5, 0], [5, 0], [5, 46], [-5, 46]], '#4a5aa6'); form(c, [[-34, 40], [34, 40], [48, 128], [-48, 128]], '#39488f', sh(-46, 0, 10, 0, '#c3cdf6', 0.85)); form(c, (q) => q.ellipse(0, 128, 48, 13, 0, 0, 7), mixHex('#8f9cd0', '#fff6d8', on)); c.restore(); } },
   (c, on) => { form(c, (q) => q.ellipse(0, -80, 190, 46, 0, 0, 7), '#8f9cd0', sh(0, -30, 0, -90, '#39488f', 0.7)); form(c, (q) => q.ellipse(0, -66, 176, 40, 0, 0, 7), mixHex('#c3cdf6', '#fff6e0', on), sh(-170, 0, 60, 0, '#ffffff', 0.8)); },
 ];
-export const OVERHEADS = OVERHEAD.length;
 /**
  * His ceiling, seen from the pillow: always the same corner, the same stain, the same glow of the lamp from below. which = 0 … 3, may lie between two lamps: the old one drops out of the picture, the next one swings in
  * letters(ctx) = what stands on the plaster

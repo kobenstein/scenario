@@ -537,7 +537,7 @@ export default () => [
       k: 'fn', lead: 0.45, dur: 1.2,
       fn(ctx, u, before, after) {
         const seam = 0.5;
-        const chest = [880, 900];
+        const chest = [776, 850];
         if (u < seam) {
           before(ctx);
           const e = s2(lin(0, seam, u));
@@ -546,7 +546,7 @@ export default () => [
         } else {
           const e = s2(lin(seam, 1, u));
           placed(ctx, pointBetween([960, 560], chest, e), 9 ** (1 - e), chest, after);
-          veil(ctx, '#1f2866', 1 - lin(seam, seam + 0.16, u));
+          veil(ctx, '#1f2866', 1 - lin(seam, seam + 0.1, u));
         }
       },
     },

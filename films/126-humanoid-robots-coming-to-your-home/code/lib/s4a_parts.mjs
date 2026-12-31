@@ -515,14 +515,14 @@ export function paperHours(ctx, t, S, { risen = () => 1, fallen = () => 0, hours
     ctx.restore();
   }
   { // the rest of the day: eight dark hours at the end of the row that we go along
-    const [z0, z1] = [0.3, 0.8];
-    const [a, b, c, d] = [S.fl(1.52, z0), S.fl(3.1, z0), S.fl(3.1, z1), S.fl(1.52, z1)];
+    const [z0, z1] = [0.82, 1.66];
+    const [a, b, c, d] = [S.fl(1.52, z0), S.fl(2.46, z0), S.fl(2.46, z1), S.fl(1.52, z1)];
     if (night > 0 && a[0] < W + 100) {
       form(ctx, [a, b, c, d], '#3a3f8c', sh(d[0] - 200, d[1] - 60, d[0] + 300, a[1], '#a99be6', 0.8), sh(b[0], b[1], a[0] + 300, a[1], '#1d2260', 0.8));
-      const k = S.k(0.42);
+      const k = S.k(1.1);
       ctx.save();
-      ctx.transform(1, 0, -0.1, 0.62, ...S.fl(1.6, 0.5));
-      type(ctx, 'SLEEP', 0, 0, { size: k * 0.17, font: 'sans', weight: 800, sp: k * 0.03, color: '#dfe5ff' });
+      ctx.transform(1, 0, -0.1, 0.8, ...S.fl(1.99, 1.08));
+      type(ctx, 'SLEEP', 0, 0, { align: 'center', size: k * 0.2, font: 'sans', weight: 800, sp: k * 0.03, color: '#dfe5ff' });
       ctx.restore();
     }
   }

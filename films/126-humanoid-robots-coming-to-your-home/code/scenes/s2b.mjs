@@ -1,12 +1,12 @@
 // Part 2b, 2.29 to 2.69: a butler in parts, two suitcases at your door, and what everybody wants to see: your home.
-import { bk, clamp, rgba, even, form, scaled, type, halo, lin, osc, mix, mixHex, ring, s2, sh, xo, H, W } from '../../../../bausatz/index.mjs';
-import { brush, brushHead, sock } from '../lib/things.mjs';
+import { bk, clamp, rgba, even, form, scaled, halo, lin, osc, mix, mixHex, ring, s2, sh, xo, H, W } from '../../../../bausatz/index.mjs';
+import { brush, brushHead } from '../lib/things.mjs';
 import {
-  atYourTub, BAR_AT, EMPTY_RAIL, lastYear, legsAlone, marquee, byInvitation, californiaSponge, foamWave, paintDoor, roommate, SHUT_DOOR, SPONGE,
+  atYourTub, BAR_AT, EMPTY_RAIL, lastYear, legsAlone, marquee, byInvitation, californiaSponge, foamWave, paintDoor, roommate, doorQuad, SPONGE,
   twoBaths, dashedGuest, HAND_BAR, lastBow, likeAJewel, lookingUp, OUTLINE, ROOMMATE, SITTING, SOFT_AT, softHandScene, STACK_TRAY, tray, WAITING,
-  winterStreet, overTheCarpet, ROLLED, showStage, crateScene, CROWBAR, crowbar, curtain, faded, KIT, placed, pointBetween, TAKEN, veil, framed,
+  winterStreet, overTheCarpet, ROLLED, showStage, crateScene, CROWBAR, crowbar, curtain, faded, KIT, placed, pointBetween, TAKEN, veil, framed, cornered,
   BACK_OF, bothWays, coin, coinSlot, DOOR_CIRCLE, doorbell, EYEPIECE, flatStrip, FRESH, GREETER, inHisVisor, LAST_DOOR, LOOK_IN, newWallpaper,
-  onItsPage, outWithHim, paperRoll, peeking, telescopes, throughYourHouse, TRAY_STOP, trayNow, YOUR_BED, YOUR_WINDOW,
+  foldingSign, onItsPage, outWithHim, paperRoll, peeking, telescopes, throughYourHouse, rolledTray, TRAY_STOP, trayNow, YOUR_BED, YOUR_WINDOW,
 } from '../lib/s2b_parts.mjs';
 import { through, tipOver } from '../lib/s1a_parts.mjs';
 import { LYING } from '../lib/hands_together.mjs';
@@ -48,10 +48,13 @@ function legsNow(t, s) {
   const bounce = 1 - Math.exp(-6 * Math.max(0, t - off)) * Math.cos(16 * Math.max(0, t - off));
   return { x: x + 0, yaw: 74 * walks, ph: (x - 760) / (0.32 * 1330), amp: walks, kick: t > off - 0.1 ? 0.8 * (1 - bounce) * lin(off - 0.1, off + 0.02, t) : 0 };
 }
+const stageZoom = (t, s) => 1.02 + 0.03 * lin(s.r('2.35'), s.r('2.36'), t);
+/** Where legs at x on the stage are on the screen, for legsAlone() */
+const onScreen = (x, camera, zoom) => ({ x: 960 + (x - 960) * zoom + 0.1 * (960 - camera), y: 540 + (842 - 540) * zoom, h: 1330 * zoom });
 function vegas(ctx, t, s, more = {}) {
   const [las, start] = [said(s, '2.35', 'Las'), s.r('2.35')];
   const legs = legsNow(t, s);
-  showStage(ctx, t, { legs, lights: 0.25 + 0.75 * lin(start + 0.3, las - 0.2, t), sign: lin(las - 0.12, las + 0.85, t), cam: [0.1 * (960 - legs.x), 0, 1.02 + 0.03 * lin(start, s.r('2.36'), t)], ...more });
+  showStage(ctx, t, { legs, lights: 0.25 + 0.75 * lin(start + 0.3, las - 0.2, t), sign: lin(las - 0.12, las + 0.85, t), cam: [0.1 * (960 - legs.x), 0, stageZoom(t, s)], ...more });
 }
 
 /** 2.36, 2.37: last year's poster, then the base rolls out of it and you try to knock it over */
@@ -85,20 +88,22 @@ function sponge(ctx, t, s, more = {}) {
   californiaSponge(ctx, t, { squeeze: press, grown: lin(cleaning - 0.6, cleaning + 0.5, t), pile: lin(cleaning + 0.1, met + 0.4, t), crew: lin(met - 0.1, met + 0.75, t), arrives: lin(Math.max(cal + 0.1, s.r('2.41') + 0.9), Math.max(cal + 0.1, s.r('2.41') + 0.9) + 0.55, t), cam: [-22 * lin(cal, met + 1.2, t), 0, 1 + 0.03 * s2(lin(cal, met + 1.2, t))], ...more });
 }
 
+const signSwing = (t, s) => { const since = t - s.r('2.44') - 0.45; return 0.12 * Math.exp(-3 * Math.max(0, since)) * Math.sin(12 * since) * lin(-0.05, 0.05, since); };
 /** 2.43, 2.44: by invitation only. Two of them, fifty dollars an hour, and the people inside */
 function invited(ctx, t, s, more = {}) {
   const [two, will, fifty, people] = [said(s, '2.43', 'two'), said(s, '2.43', 'will'), said(s, '2.43', 'fifty'), s.r('2.44')];
   const sprung = (at) => (t < at ? 0 : 1 - Math.exp(-7 * (t - at)) * Math.cos(15 * (t - at)));
   byInvitation(ctx, t, {
     near: 1 - s2(lin(will - 0.2, will + 1.15, t)), steps: [lin(two - 0.5, two + 0.45, t), lin(two - 0.3, two + 0.65, t)], meters: [sprung(fifty - 0.12), sprung(fifty + 0.1)],
-    dollars: 50 * xo(lin(fifty, fifty + 0.55, t)), lean: lin(people - 0.35, people + 0.35, t), sign: lin(people + 0.12, people + 0.5, t), swing: 0.12 * Math.exp(-3 * Math.max(0, t - people - 0.45)) * Math.sin(12 * (t - people - 0.45)) * lin(people + 0.4, people + 0.5, t), ...more,
+    dollars: 50 * xo(lin(fifty, fifty + 0.55, t)), lean: lin(people - 0.35, people + 0.35, t), sign: lin(people + 0.12, people + 0.5, t), swing: signSwing(t, s), ...more,
   });
 }
 
+const shutting = (t, s) => lin(s.r('2.46') - 0.32, s.r('2.46') + 0.06, t); // the door falls shut behind them
 /** 2.45: two people without robots. They are done, he is still looking */
 function sameBath(ctx, t, s, more = {}) {
   const [same, faster] = [said(s, '2.45', 'same'), said(s, '2.45', 'faster')];
-  twoBaths(ctx, t, { gone: lin(faster - 0.45, faster + 0.35, t), shut: lin(faster + 0.3, faster + 0.5, t), same: lin(same - 0.65, same - 0.1, t), ...more });
+  twoBaths(ctx, t, { gone: lin(faster - 0.45, faster + 0.35, t), shut: shutting(t, s), same: lin(same - 0.65, same - 0.1, t), ...more });
 }
 
 /** 2.46 to 2.49: one thing happens on every sentence */
@@ -147,7 +152,7 @@ function softHand(ctx, t, s, more = {}) {
 /** 2.58: he bows, and that was that */
 function butler(ctx, t, s, more = {}) {
   const [twenty, not] = [said(s, '2.58', 'twenty'), said(s, '2.58', "isn't")];
-  lastBow(ctx, t, { bow: lin(twenty + 0.62, not - 0.02, t), apart: t - not - 0.05, ...more });
+  lastBow(ctx, t, { bow: lin(Math.max(twenty + 0.62, s.r('2.58') + 1.1), not - 0.02, t), apart: t - not - 0.05, ...more });
 }
 
 /** 2.59, 2.60: the tray hits the frame of your door, the bell rings, and you answer it */
@@ -243,6 +248,13 @@ export default (T) => [
         const goal = [CROWBAR.x - 0.5 * CROWBAR.long * Math.cos(turn), CROWBAR.y - 0.5 * CROWBAR.long * Math.sin(turn)];
         const carried = () => [mix(TAKEN.x, goal[0], go) - 90 * Math.sin(Math.PI * go), mix(TAKEN.y, goal[1], go)];
         const turned = () => mix(TAKEN.roll, CROWBAR.roll + 180, go);
+        const loose = lin(0.42, 0.8, u); // the head never holds: it drops off, and the handle is a crowbar
+        const inYourHand = (c) => {
+          const [[x, y], roll, long] = [carried(), turned(), mix(TAKEN.size * 0.86, CROWBAR.long, go)];
+          const angle = roll * Math.PI / 180;
+          if (loose < 1) brushHead(c, x + 175 * Math.cos(angle) - 120 * loose, y + 175 * Math.sin(angle) + 1500 * loose * loose, 74, { roll: roll - 260 * loose, l: 1, r: 0.35, shade: 0.6 });
+          crowbar(c, x + 0.5 * long * Math.cos(angle), y + 0.5 * long * Math.sin(angle), long, roll + 180, lin(0.46, 0.78, u));
+        };
         ctx.save();
         ctx.translate(0, H * go);
         tub(ctx, t, s, { brushOn: false, lift: 0.0001, held: (c) => { c.save(); c.translate(0, -H * go); brush(c, ...carried(), TAKEN.size, { roll: turned(), l: 1, r: 0.3, shade: 0.5 }); c.restore(); } });
@@ -250,22 +262,16 @@ export default (T) => [
         if (go > 0) {
           ctx.save();
           ctx.translate(0, H * (go - 1));
-          crate(ctx, t, s, { bar: false });
+          crate(ctx, t, s, { bar: u >= 0.8 ? true : u < 0.68 ? false : (c) => { c.save(); c.translate(0, H * (1 - go)); inYourHand(c); c.restore(); } });
           ctx.restore();
         }
         if (go > 0 && go < 1) { // the floor between the two storeys
           const y = H * go;
           form(ctx, (c) => c.rect(-20, y - 70, W + 40, 110), '#141b5c', sh(0, y - 70, 0, y - 20, '#4a4a9e', 0.9), sh(0, y + 40, 0, y - 20, '#070a22', 0.9));
         }
-        const [x, y] = carried();
-        const [roll, long] = [turned(), mix(TAKEN.size * 0.86, CROWBAR.long, go)];
-        const angle = roll * Math.PI / 180;
-        if (u < 0.1) { /* still under his fingers */ } else if (u < 0.42) brush(ctx, x, y, TAKEN.size, { roll, l: 1, r: 0.3, shade: 0.5 });
-        else {
-          const loose = lin(0.42, 0.8, u); // the head never holds: it drops off, and the handle is a crowbar
-          if (loose < 1) brushHead(ctx, x + 175 * Math.cos(angle) - 120 * loose, y + 175 * Math.sin(angle) + 1500 * loose * loose, 74, { roll: roll - 260 * loose, l: 1, r: 0.35, shade: 0.6 });
-          crowbar(ctx, x + 0.5 * long * Math.cos(angle), y + 0.5 * long * Math.sin(angle), long, roll + 180, lin(0.46, 0.78, u));
-        }
+        // under his fingers first, then free in the air, then under yours
+        if (u >= 0.1 && u < 0.42) brush(ctx, ...carried(), TAKEN.size, { roll: turned(), l: 1, r: 0.3, shade: 0.5 });
+        else if (u >= 0.42 && u < 0.68) inYourHand(ctx);
       },
     },
   },
@@ -280,17 +286,17 @@ export default (T) => [
         const go = s2(lin(0.16, 0.94, u));
         const zoom = Math.exp(mix(0, Math.log(5.7), go));
         const centre = pointBetween([x, y], [960, 540], s2(lin(0, 0.62, go)));
-        placed(ctx, centre, zoom, [x, y], (c) => crate(c, t, s, { gone: ['legs'] }));
+        placed(ctx, centre, zoom, [x, y], (c) => crate(c, t, s, { gone: ['legs'], snip: lin(0, 0.12, u) }));
         // the stage lies behind the field from the first moment on, its light goes up
         const field = [[centre[0] - w * zoom / 2, centre[1] - h * zoom / 2], [centre[0] + w * zoom / 2, centre[1] - h * zoom / 2], [centre[0] + w * zoom / 2, centre[1] + h * zoom / 2], [centre[0] - w * zoom / 2, centre[1] + h * zoom / 2]];
         const inner = mix(0.42, 1, go);
         framed(ctx, field, (c) => faded(c, lin(0.04, 0.24, u), (q) => placed(q, pointBetween(centre, [960, 540], go), inner, [mix(760, 960, go), mix(560, 540, go)], (z) => vegas(z, t, s, { legs: null, spot: 760, shadow: { x: 760, a: s2(lin(0.6, 1, u)) } }))));
         // the legs themselves: from the frame onto the stage
         const legs = legsNow(t, s);
-        const size = mix(1015 * at.k, 1330 * 1.02, go);
+        const goal = onScreen(legs.x, legs.x, stageZoom(t, s));
+        const size = mix(1015 * at.k, goal.h, go);
         const hop = -70 * Math.sin(Math.PI * lin(0.2, 0.7, u));
-        const goal = [960 + (legs.x - 960) * 1.02 + 0.1 * (960 - legs.x), 540 + (842 - 540) * 1.02];
-        legsAlone(ctx, t, { ...legs, x: mix(x, goal[0], go), y: mix(y + 262 * at.k, goal[1], go) + hop, h: size, l: mix(1, 0.9, go), r: mix(0.35, 0.6, go), shade: 0.5 });
+        cornered(ctx, (c) => legsAlone(c, t, { ...legs, x: mix(x, goal.x, go), y: mix(y + 262 * at.k, goal.y, go) + hop, h: size, l: mix(1, 0.9, go), r: mix(0.35, 0.6, go), shade: mix(0.55, 0.5, go), crouch: 0.03 * go }));
       },
     },
   },
@@ -307,7 +313,7 @@ export default (T) => [
         framed(ctx, (c) => c.rect(edge - 60, -10, 2400, H + 20), (c) => vegas(c, t, s, { legs: null, spot: legs.x, shadow: { x: 1230, a: 1 - s2(lin(0.3, 0.45, u)) } }));
         curtain(ctx, t, edge - 40);
         const turn = rise(u, 0.24, 0.24);
-        legsAlone(ctx, t, { ...legs, x: 960 + (x - 960) * 1.05 - 27, y: 842 + 14, h: 1330 * 1.05, yaw: mix(legs.yaw, 78, turn), ph: legs.ph + (x - 1230) / (0.32 * 1330), amp: turn });
+        cornered(ctx, (c) => legsAlone(c, t, { ...legs, ...onScreen(x, legs.x, stageZoom(t, s)), yaw: mix(legs.yaw, 78, turn), ph: legs.ph + (x - 1230) / (0.32 * 1330), amp: turn }));
       },
     },
   },
@@ -322,7 +328,7 @@ export default (T) => [
         if (u < 0.5) {
           poster(ctx, t, s);
           const shape = quadBetween(STAND, big, up);
-          form(ctx, shape, cyan, sh(0, shape[2][1], 0, shape[0][1], '#8fe6ff', 0.5));
+          faded(ctx, lin(0, 0.16, u), (c) => form(c, shape, cyan, sh(0, shape[2][1], 0, shape[0][1], '#8fe6ff', 0.5)));
           return;
         }
         const zoom = Math.exp(mix(Math.log(5.2), 0, down));
@@ -355,15 +361,13 @@ export default (T) => [
       k: 'fn', lead: 0.3, dur: 1.15,
       fn(ctx, u, before, after, t, s) {
         const [swell, back] = [s2(lin(0.12, 0.5, u)), s2(lin(0.5, 1, u))];
-        const start = [848, 610];
-        if (u < 0.5) arm(ctx, t, s, u > 0 ? { sockOn: false, freed: lin(0, 0.2, u) } : {});
-        else sponge(ctx, t, s, { bare: true });
-        const crush = s2(lin(0, 0.16, u));
-        if (u > 0 && u < 0.16) scaled(ctx, start[0], start[1] + 20 * crush, 1, (c) => { c.scale(1 + 0.25 * crush, 1 - 0.62 * crush); sock(c, 0, 0, 300, { foot: 28, l: 0.3, r: 1, shade: 0.7, fat: 0.55 + 0.4 * crush }); });
+        const start = [765, 640];
+        if (u < 0.5) arm(ctx, t, s, { sockOn: u < 0.16, crush: s2(lin(0, 0.16, u)), freed: lin(0, 0.2, u) });
         if (u >= 0.12) {
           const h = u < 0.5 ? Math.exp(mix(Math.log(150), Math.log(8200), swell)) : Math.exp(mix(Math.log(8200), Math.log(SPONGE.h), back));
           const [x, y] = u < 0.5 ? [mix(start[0], 1500, swell), mix(start[1], 440, swell)] : [mix(1500, SPONGE.x, back), mix(440, SPONGE.y, back)];
-          coastSponge(ctx, x, y, h, { squeeze: 0.5 * Math.sin(Math.PI * lin(0.86, 1, u)), wet: u < 0.5 ? 0.3 : 1, thick: [66, 40], rot: 0.5 * (1 - swell) });
+          const itself = (c, pressed = 0) => coastSponge(c, x, y, h, { squeeze: pressed + 0.5 * Math.sin(Math.PI * lin(0.86, 1, u)), wet: u < 0.5 ? 0.3 : 1, thick: [66, 40], rot: 0.5 * (1 - swell) });
+          if (u < 0.5) itself(ctx); else sponge(ctx, t, s, { bare: itself });
         }
       },
     },
@@ -386,24 +390,24 @@ export default (T) => [
         const [turn, open] = [s2(lin(0, 0.45, u)), s2(lin(0.36, 1, u))];
         for (const side of [-1, 1]) framed(ctx, (c) => c.rect(side < 0 ? -10 : 960 + open * 980, -10, side < 0 ? 970 - open * 980 : 980, H + 20), (c) => { c.translate(side * open * 980, 0); invited(c, t, s, u > 0 ? { sign: 0 } : {}); });
         if (open > 0) framed(ctx, (c) => c.rect(960 - 980 * open, -10, 1960 * open, H + 20), (c) => after(c));
-        if (u > 0 && u < 0.98) scaled(ctx, 960, mix(635, 621, turn), 1, (c) => {
+        if (u > 0 && u < 0.98) cornered(ctx, (page) => scaled(page, 960, mix(635, 621, turn), 1, (c) => {
           const [w, h] = [mix(900, 830, turn), mix(150, 60, turn)];
           form(c, (q) => q.roundRect(-w / 2, -h / 2, w, h, 22 * (1 - turn)), mixHex('#fff3d2', '#6f7fd8', turn), sh(0, h / 2, 0, h / 2 - 26, mixHex('#d1a9bc', '#c9d4ff', turn), 0.8), sh(-w / 2, 0, -w / 2 + 40, 0, mixHex('#d1a9bc', '#26348c', turn), 0.7));
-          if (turn < 0.7) type(c, 'PEOPLE INCLUDED', 0, 28, { size: 78, font: 'sans', weight: 800, sp: 4.7, color: mixHex('#2b1c5a', '#5a66b8', turn), align: 'center', a: 1 - turn / 0.7 });
-        }, -Math.PI / 2 * turn);
+          faded(c, 1 - lin(0.02, 0.6, turn), (q) => foldingSign(q, 0, -75, 900, 'PEOPLE INCLUDED', { size: 78, chains: 0, swing: signSwing(t, s) })); // the sign itself, until it is a wall
+        }, -Math.PI / 2 * turn), 0.24);
       },
     },
   },
   { // 2.45: two people, no robots
     id: '2.45', draw: sameBath,
     out: { // into the door that has just shut. It opens again, and it is your front door
-      k: 'fn', lead: 0.72, dur: 1.2,
+      k: 'fn', lead: 0.3, dur: 1.2,
       fn(ctx, u, before, after, t, s) {
-        const [go, back] = [s2(lin(0, 0.46, u)), s2(lin(0.42, 1, u))];
+        const [go, back] = [s2(lin(0.12, 0.46, u)), s2(lin(0.42, 1, u))];
         const all = [[-80, -80], [W + 80, -80], [W + 80, H + 80], [-80, H + 80]];
         if (u < 0.44) {
           sameBath(ctx, t, s);
-          if (u > 0) paintDoor(ctx, quadBetween([SHUT_DOOR[0], SHUT_DOOR[1], SHUT_DOOR[2], SHUT_DOOR[3]], all, go));
+          if (u > 0) faded(ctx, lin(0, 0.05, u), (page) => cornered(page, (c) => paintDoor(c, quadBetween(doorQuad(shutting(t, s)), all, go)), 0.24));
           return;
         }
         const zoom = Math.exp(mix(Math.log(17), 0, back));
@@ -422,7 +426,7 @@ export default (T) => [
     out: { // he is only an outline. The camera rises over your roof until the street lies below
       k: 'fn', lead: 0.45, dur: 1.3,
       fn(ctx, u, before, after, t, s) {
-        const line = mix(ROOMMATE.y + 20, ROOMMATE.y - ROOMMATE.h - 60, s2(lin(0, 0.3, u)));
+        const line = mix(H + 20, ROOMMATE.y - ROOMMATE.h - 60, s2(lin(0, 0.3, u)));
         const old = (c) => {
           if (u <= 0) return before(c);
           framed(c, [[-20, -20], [W + 20, -20], [W + 20, line], [-20, line]], (q) => twoSuitcases(q, t, s));
@@ -435,7 +439,7 @@ export default (T) => [
   { // 2.50, 2.51: the street
     id: '2.50', draw: street,
     out: { // his outline beside you opens, and its dashed line pulls straight: the bar part 4 hangs on
-      k: 'fn', lead: 0.35, dur: 1.15,
+      k: 'fn', lead: 0.6, dur: 1.15,
       fn(ctx, u, before, after, t, s) {
         const cam = { zoom: 0.72 * 1.05, x: WAITING.x - 10, y: WAITING.y + 70 };
         const onScreen = ([px, py]) => [960 + (WAITING.x + 96 + px * 0.27 - cam.x) * cam.zoom, 540 + (WAITING.y + 26 - py * 0.27 - cam.y) * cam.zoom];
@@ -453,6 +457,7 @@ export default (T) => [
         const bar = big.map((_, i) => { const v = i / 120; const w = v < 0.25 ? 0.5 + 2 * v : v < 0.75 ? 1 - 2 * (v - 0.25) : 2 * (v - 0.75); return [mix(x0, x1, w), y]; });
         if (u < 0.84) { // the line itself
           ctx.save();
+          ctx.globalAlpha *= lin(0, 0.08, u);
           ctx.beginPath();
           big.map((point, i) => pointBetween(point, bar[i], pulls)).forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)));
           ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -469,11 +474,11 @@ export default (T) => [
   { // 2.52: the hand from China
     id: '2.52', draw: jewel,
     out: { // the frame folds away, the hand sinks to the floor of your hall, and there she sits
-      k: 'fn', lead: 0.18, dur: 1.15,
+      k: 'fn', lead: 0.1, dur: 1.1,
       fn(ctx, u, before, after, t, s) {
         const dark = s2(lin(0.2, 0.46, u));
         const sinks = s2(lin(0.24, 0.8, u));
-        if (u < 0.52) jewel(ctx, t, s, { fold: lin(0, 0.4, u), handToo: u < 0.24, cast: 1 - lin(0, 0.22, u), letters: 1 });
+        if (u < 0.52) jewel(ctx, t, s, { fold: lin(0, 0.4, u), handToo: u < 0.24, slip: lin(0, 0.24, u), cast: 1 - lin(0, 0.22, u), letters: 1 });
         if (u > 0.34) faded(ctx, s2(lin(0.34, 0.52, u)), (c) => onItsPage(c, (q) => company(q, t, s, { lit: mix(0.28, 1, s2(lin(0.5, 1, u))) })));
         veil(ctx, '#0a1244', 0.5 * dark * (1 - s2(lin(0.46, 0.78, u))));
         if (u >= 0.24 && u < 0.86) {
@@ -524,9 +529,11 @@ export default (T) => [
           const small = 268 * 0.5;
           const [cx, cy, k] = [mix(hx, 1356, back), mix(hy, 472, back), Math.exp(mix(Math.log(size * 1.03), Math.log(small), back))];
           const lying = { ...LYING, l: mix(0.25, 1, back), r: mix(0.6, 0.35, back), top: mix(0.75, 0, back), shade: 0.8 };
-          if (u < 0.92) hand(ctx, cx, cy, k, { ...lying, pose: mixPose(LYING.pose, POSE.rest, back), yaw: mix(38, 0, back), roll: mix(90, 0, back), elbow: [mix(-900, 1356, back ** 0.5), mix(hy - 60, 602, back)] });
-          else part(ctx, 'hand', 1356, 470, 0.5, 0);
-          tray(ctx, mix(px, STACK_TRAY.x, back), mix(py, STACK_TRAY.y, back), mix(560 * 1.03, STACK_TRAY.w, back), { open: mix(0.13, 0.1, back), tip: mix(0.02, 0.02 * Math.sin(t * 3), back) });
+          cornered(ctx, (c) => {
+            if (u < 0.92) hand(c, cx, cy, k, { ...lying, pose: mixPose(LYING.pose, POSE.rest, back), yaw: mix(38, 0, back), roll: mix(90, 0, back), elbow: [mix(-900, 1356, back ** 0.5), mix(hy - 60, 602, back)] });
+            else part(c, 'hand', 1356, 470, 0.5, 0);
+            tray(c, mix(px, STACK_TRAY.x, back), mix(py, STACK_TRAY.y, back), mix(560 * 1.03, STACK_TRAY.w, back), { open: mix(0.13, 0.1, back), tip: mix(0.02, 0.02 * Math.sin(t * 3), back) });
+          }, 0.33);
         }
         veil(ctx, '#0a1244', 0.62 * dark);
       },
@@ -538,15 +545,19 @@ export default (T) => [
       k: 'fn', lead: 0.55, dur: 1.05,
       fn(ctx, u, before, after, t, s) {
         const pan = s2(lin(0, 0.86, u));
-        placed(ctx, [960 - W * pan, 540], 1, [960, 540], (c) => butler(c, t, s, { withTray: false }));
-        placed(ctx, [960 + W * (1 - pan), 540], 1, [960, 540], (c) => framed(c, [[0, 0], [W, 0], [W, H], [0, H]], (q) => bell(q, t, s, { rollX: null })));
         const old = trayNow(t - said(s, '2.58', "isn't") - 0.05);
         const x = rolling(t, s);
         const v = s2(lin(0, 0.7, u));
         const turn = mix(Math.cos(old.turn), 1, s2(lin(0, 0.35, u)));
         const [px, py, w] = [mix(old.x, x, v), mix(old.y, 810, v), mix(STACK_TRAY.w, 152, v)];
-        form(ctx, (c) => c.ellipse(px, py + w * 0.5, 0.45 * w, 13, 0, 0, 7), rgba('#0a0c34', 0.6));
-        coin(ctx, px, py, w, mix(0.08, (x - 1130) / 76, v), turn);
+        const inHall = px - W * (1 - pan) > w; // from here on it rolls behind you
+        const itself = (z) => {
+          form(z, (c) => c.ellipse(px, mix(956, 938, v), mix(40 + 110 * Math.abs(Math.cos(old.turn)), 74, v), mix(16, 13, v), 0, 0, 7), rgba(mixHex('#4a2c48', '#060a2c', v), mix(0.6, 0.75, v)));
+          if (v < 1) coin(z, px, py, w, mix(0.08, x / 76 - 6 * Math.PI, v), turn); else rolledTray(z, px, py, w, x / 76);
+        };
+        placed(ctx, [960 - W * pan, 540], 1, [960, 540], (c) => butler(c, t, s, { withTray: false }));
+        placed(ctx, [960 + W * (1 - pan), 540], 1, [960, 540], (c) => framed(c, [[0, 0], [W, 0], [W, H], [0, H]], (q) => bell(q, t, s, { rollX: null, rolls: inHall ? (z) => { z.save(); z.translate(-W * (1 - pan), 0); itself(z); z.restore(); } : null })));
+        if (!inHall) itself(ctx);
       },
     },
   },
@@ -598,9 +609,9 @@ export default (T) => [
         const [x0, x1, r] = [mix(FRESH.x0 - 24, -120, wide), mix(FRESH.x1 + 46, W + 120, wide), mix(64, 96, wide)];
         wallpaper(ctx, t, s, { next: 0 });
         const own = s2(lin(0.02, 0.42, u)) * (y + 40) - 40; // so far down the paper already shows your house
-        if (own < y - 4) flatStrip(ctx, x0 + 30, x1 - 28, y, 'stripes');
+        if (own < y - 4) cornered(ctx, (c) => flatStrip(c, x0 + 30, x1 - 28, y, 'stripes'), 0.28);
         if (own > 0) framed(ctx, [[x0 + 30, -20], [x1 - 28, -20], [x1 - 28, own], [x0 + 30, own]], (c) => ride(c, t, s));
-        paperRoll(ctx, x0, x1, y, r, 'stripes');
+        cornered(ctx, (c) => paperRoll(c, x0, x1, y, r, 'stripes'), 0.28);
       },
     },
   },
@@ -642,7 +653,7 @@ export default (T) => [
   { // 2.66: they all would love to see yours
     id: '2.66', draw: scopes,
     out: { // up to the nearest one and into its eyepiece
-      k: 'fn', lead: 0.3, dur: 1.15,
+      k: 'fn', lead: 0.5, dur: 1.15,
       fn(ctx, u, before, after, t, s) { through(ctx, u, (c) => onItsPage(c, (q) => scopes(q, t, s)), (c) => onItsPage(c, (q) => slot(q, t, s)), { from: EYEPIECE, to: LOOK_IN, edge: '#141f68', fill: 0.3 }); },
     },
   },
