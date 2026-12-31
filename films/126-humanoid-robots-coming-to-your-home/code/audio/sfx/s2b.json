@@ -1,0 +1,23 @@
+{"part": "s2b", "from": 377.8, "length": 107.0, "out": 0.05, "about": "The butler in parts: legs, arm, sponge, hand. Then the year of the doorbell, your own home behind the door.",
+ "cues": [
+  {"on": "2.29 $ 0.00", "play": "scrub", "with": {"strokes": 2, "rate": 4.6, "wet": 0.6, "on": "bowl"}, "db": -9, "pan": -0.2, "room": "bath", "see": "you scrub the bathtub yourself, the cat looks on"},
+  {"on": "2.31 $ 0.12", "play": "creak", "with": {"dur": 0.38, "pitch": 260, "tight": 0.35}, "db": -8, "pan": 0.0, "room": "open", "see": "the front of the big wooden crate tips forward"},
+  {"on": "2.33 parts 0.20", "play": "crowd", "with": {"dur": 0.4, "peak": 0.3, "many": 9, "spread": 0.5}, "db": -7, "pan": 0.1, "room": "open", "see": "the butler falls apart into padded parts"},
+  {"on": "2.35 $ -0.02", "play": "cloth", "with": {"dur": 0.48, "peak": 0.2, "size": 1.8, "stiff": 0.2}, "db": -8, "pan": [-0.6, 0.4], "room": "hall", "see": "the stage curtain is drawn in front of the legs"},
+  {"on": "2.36 $ -0.02", "play": "tires", "with": {"dur": 0.38}, "db": -11, "pan": [0.0, 0.4], "see": "last year's robot rolls out of its poster on wheels"},
+  {"on": "2.37 $ 0.02", "play": "slats", "db": -10, "pan": 0.1, "see": "the board of the cinema turns over"},
+  {"on": "2.39 $ 0.00", "play": "limb", "with": {"dur": 0.3, "peak": 0.3, "size": 0.4, "pad": 0.3, "stop": 0.1}, "db": -10, "pan": [0.7, 0.3], "room": "flat", "see": "the arm rides in on its vacuum cleaner"},
+  {"on": "2.42 $ -0.04", "play": "foam", "with": {"dur": 0.45}, "db": -7, "pan": 0.0, "room": "bath", "see": "foam rises over the whole crew"},
+  {"on": "2.45 $ 0.04", "play": "scrub", "with": {"strokes": 2, "rate": 3.2, "wet": 0.4, "on": "bowl"}, "db": -9, "pan": -0.5, "room": "bath", "see": "the people have gone home, the robots are still scrubbing"},
+  {"on": "2.47 $ 0.05", "play": "limb", "with": {"dur": 0.45, "peak": 0.2, "size": 0.9, "pad": 0.8, "stop": 0.1}, "db": -10, "pan": -0.2, "room": "open", "see": "Neo stands in front of the house and turns his head"},
+  {"on": "2.49 $ 0.00", "play": "stitch", "db": -10, "pan": [-0.4, 0.3], "see": "he turns into a dashed line: not delivered yet"},
+  {"on": "2.52 $ -0.02", "play": "switch", "with": {"size": 1.4, "bulb": 0.5}, "db": -9, "pan": 0.2, "room": "hall", "see": "the light on the hand goes out and comes on over a stage"},
+  {"on": "2.58 $ -0.03", "play": "coin", "with": {"dur": 0.32, "peak": 0.2, "rate": 11, "size": 2.0, "spin": 0.3}, "db": -9, "pan": [-0.2, 0.2], "room": "room", "see": "the butler's tray rolls away to your front door"},
+  {"on": "2.59 $ 0.00", "use": "bell", "pan": -0.3, "room": "room", "see": "the doorbell, its waves run over the wall"},
+  {"on": "2.60 $ 0.12", "play": "pad", "with": {"size": 1.0}, "db": -12, "pan": [0.0, 0.2], "room": "room", "hits": [0, 0.44], "gain": [0, -2], "see": "he steps over the threshold in his socks"},
+  {"on": "2.63 $ -0.02", "play": "paper", "with": {"dur": 0.42, "peak": 0.14, "size": 1.6, "stiff": 0.3}, "db": -8, "pan": 0.0, "room": "room", "see": "the next roll of wallpaper runs down"},
+  {"on": "2.64 $ -0.02", "play": "cushion", "with": {"size": 0.7}, "db": -7, "pan": 0.1, "room": "room", "see": "the dog lies in your unmade bed with a sock"},
+  {"on": "2.66 $ -0.02", "play": "creak", "with": {"dur": 0.36, "pitch": 900, "tight": 0.7}, "db": -12, "pan": [0.0, 0.3], "room": "open", "see": "the coin telescope swings round towards your house"},
+  {"on": "2.67 $ 0.00", "play": "latch", "with": {"size": 1.1}, "db": -8, "pan": 0.3, "see": "the coin has dropped, the shutter of the telescope opens"},
+  {"on": "2.68 $ 0.00", "play": "door", "with": {"dur": 0.6, "peak": 0.3, "size": 1.0, "squeak": 0.4}, "db": -8, "pan": [0.2, -0.2], "room": "room", "see": "the door swings the other way"}
+]}

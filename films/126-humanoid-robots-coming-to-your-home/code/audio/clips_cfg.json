@@ -18,7 +18,7 @@
  },
  "C4": {
   "speaker": "Jesse Orrall",
-  "role": "Reporter, CNET",
+  "role": "Reporter (voice), CNET",
   "year": 2026,
   "src": "CNET",
   "file": "C4.mp4",
@@ -50,23 +50,6 @@
   ],
   "voice_isolated": false
  },
- "C10": {
-  "speaker": "Rodney Brooks",
-  "role": "Co-founder of iRobot, maker of the Roomba",
-  "year": 2026,
-  "src": "UC Berkeley",
-  "file": "C10.mp4",
-  "in": 0,
-  "out": 8.3,
-  "raw": "C10.mp4",
-  "seg": [
-   [
-    5.95,
-    14.25
-   ]
-  ],
-  "voice_isolated": false
- },
  "C3": {
   "speaker": "Brian Marquis",
   "role": "New Hampshire",
@@ -94,7 +77,7 @@
  },
  "C2": {
   "speaker": "Georgena Moran",
-  "role": "Portland, Oregon",
+  "role": "Portland, Oregon (voice)",
   "year": 2026,
   "src": "Hello Robot",
   "file": "C2.mp4",

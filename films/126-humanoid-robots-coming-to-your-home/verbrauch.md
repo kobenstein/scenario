@@ -29,10 +29,37 @@ Was davor nicht mitgeschrieben wurde, steht als „nicht erfasst“. Die ersten 
 | Bildliste und Baubrief auf v7 | Planer | Opus 5.6 | high | 284.050 |
 | Hook, erste Hälfte (H.01 bis H.10) | Bau-Agent | Opus 5.6 | high | 215.173 |
 | Hook, zweite Hälfte (H.11 bis H.23) | Bau-Agent | Opus 5.6 | high | 319.687 |
+| Hook, Kritik Runde 1 im neuen Stil, mit Ausbessern | Kritiker | Opus 5.6 | max | 354.196 |
+| Station 1a (1.01 bis 1.34) | Bau-Agent | Opus 5.6 | high | 362.721 |
+| Station 1b (1.35 bis 1.68) | Bau-Agent | Opus 5.6 | high | 221.574 |
+| Station 2a (2.01 bis 2.28) | Bau-Agent | Opus 5.6 | high | 303.789 |
+| Hook, Kritik Runde 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 236.919 |
+| Station 1a, Kritik Runde 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 169.860 |
+| Station 1b, Kritik Runde 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 127.894 |
+| Station 2a, Kritik Runde 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 308.512 |
+| Station 2b (2.29 bis 2.69) | Bau-Agent | Opus 5.6 | high | 356.632 |
+| Station 3 (3.01 bis 3.48) | Bau-Agent | Opus 5.6 | high | 248.681 |
+| Station 4a (4.01 bis 4.47) | Bau-Agent | Opus 5.6 | high | 335.699 |
+| Hook, Kritik Runde 3, mit Ausbessern | Kritiker | Opus 5.6 | max | 291.736 |
+| Station 2b, Kritik Runde 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 232.136 |
+| Station 3, Kritik Runde 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 324.732 |
+| Station 4a, Kritik Runde 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 322.633 |
+| Station 4b (4.48 bis 4.82) | Bau-Agent | Opus 5.6 | high | 330.333 |
+| Station 5a (5.01 bis 5.29) | Bau-Agent | Opus 5.6 | high | 329.919 |
+| Station 5b mit Endbild (5.30 bis Schluss) | Bau-Agent | Opus 5.6 | high | 352.077 |
+| Ton: Mischung, Untertitel, Geräusche bis 4a | Ton-Agent | Opus 5.6 | high | 253.759 |
 
-Hauptsitzung seit 24.12., etwa 11:47 Wien auf Denkstufe max. Die Agenten vom 30.12. haben ihr Modell im Bericht genannt: claude-opus-5-6.
+Hauptsitzung seit 24.12., etwa 11:47 Wien auf Denkstufe max. Die Agenten vom 30. und 31.12. haben ihr Modell im Bericht genannt: claude-opus-5-6. Bei den acht Agenten vom Nachmittag des 31.12. zählt der Verbrauch nur ab dem letzten Neustart der Umgebung, tatsächlich war es mehr.
 
 ## Übernommener Code
 
 Kein Bild, keine Figur und keine Szene stammt aus einem früheren Film. Gezeichnet wird mit dem gemeinsamen Bausatz `bausatz/`, dessen eigener Nachweis in `bausatz/modell-nachweis.json` liegt.
 Die 3D-Fassung des Hooks ist verworfen und gelöscht. Übernommen sind nur die Ton-Skripte in `code/audio/`, sie zeichnen kein Bild.
+
+## Dienste
+
+| Wofür | Kosten |
+|---|---|
+| Stimme, 27 Aufnahmen und neue Versuche (ElevenLabs v4 über fal) | rund 1,40 $ |
+| Musik, neun Stücke (Lyria 3.5 über fal, 31.12.). M4 brauchte eine zweite Beschreibung, die erste lehnte der Inhaltsfilter ohne Ergebnis ab | 0,90 $ |
+| Stimmen-Prüfung der neun Stücke (Demucs über fal, 31.12.), geschätzt nach Film 120 | höchstens 0,90 $ |

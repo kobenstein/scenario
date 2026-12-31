@@ -219,7 +219,7 @@ function trunkParts(pose, body, tone, chest) {
   const paintBody = (c) => {
     shell(c, body, tone, { girth: 170, steps: [{ grain: chin }] });
     form(c, body, null, (q) => {
-      for (const one of [-1, 1]) socket(q, see, torso, one, tone);
+      for (const [i, one] of [-1, 1].entries()) socket(q, see, torso, one, tone, tone.close ? pose.arms[i].shoulder : null);
       back(q, see, torso, tone);
     });
     if (chest) onChest(c, see, torso, chest, tone);
@@ -236,11 +236,17 @@ function trunkParts(pose, body, tone, chest) {
   ].map((part) => ({ ...part, group: 'torso' }));
 }
 
-/** The dark cup in which the ball of his shoulder turns, seen as a crescent beside it */
-function socket(c, see, torso, one, tone) {
+/** The dark cup in which the ball of his shoulder turns, seen as a crescent beside it. ball = where the ball is now */
+function socket(c, see, torso, one, tone, ball = null) {
   const outwards = torso.way(one * 0.92, 0.04, 0.4);
   const radius = 68 * s2(lin(0.02, 0.3, outwards[2])) - 9 * lin(0.7, 0.92, outwards[2]); // seen straight on it hides behind the ball
   if (radius < 1) return;
+  const lifted = ball ? add(ball, torso.at(one * SHOULDER[0], SHOULDER[1] - WAIST, 0), -1) : [0, 0, 0];
+  if (Math.hypot(...lifted) > 6) { // a raised arm takes its cup along: a crescent on the side of his body, wherever the ball is
+    const grown = s2(lin(0.02, 0.3, outwards[2]));
+    rubber(c, outlineOf(see, [[add(ball, torso.way(-one, 0.3, 0.1), 19 * grown), 62]]), tone);
+    return;
+  }
   const middle = torso.at(one * 164, SHOULDER[1] - WAIST + 2, 4);
   rubber(c, tubeOf(see, middle, add(middle, outwards, 12), [[0, radius], [8, radius]]), tone);
 }
@@ -370,7 +376,7 @@ export function dots(c, see, head, { eyes = 0, think = 0, t = 0 }) {
 }
 
 // ── arms ──
-function armParts(pose, { cover, body, belly }, arm, tone, far) {
+function armParts(pose, { cover, body, belly, thighs = [] }, arm, tone, far) {
   const { see, torso } = pose;
   const { side: one, shoulder, elbow, wrist } = arm;
   const [middle, near] = [torso.at(0, -180, 0)[2], nearOf(pose)];
@@ -399,8 +405,9 @@ function armParts(pose, { cover, body, belly }, arm, tone, far) {
   const back = Math.max(0, Math.max(...cover.map(([x, y]) => x * ox + y * oy)) - inmost);
   const edge = drawnBack(cover, [-back * ox, -back * oy]);
   const fromBelow = s2(lin(0.15, 0.5, see.faces(shoulder, torso.way(0, 1, 0)))) * lin(0, 0.3, shown); // then the ball hides more of it
-  const cup = outlineOf(see, [[torso.at(one * (mix(170, 97, shown) - 80 * fromBelow), SHOULDER[1] - WAIST + 3, 2), mix(63, 46, shown)]]); // seen from the far side the socket is a dark band over the ball
-  const band = (c) => form(c, ball, null, (q) => rubber(q, cup, tone));
+  const lifted = tone.close ? add(shoulder, torso.at(one * SHOULDER[0], SHOULDER[1] - WAIST, 0), -1) : [0, 0, 0]; // so far a raised arm has taken its ball along
+  const cup = outlineOf(see, [[add(torso.at(one * (mix(170, 97, shown) - 80 * fromBelow), SHOULDER[1] - WAIST + 3, 2), lifted), mix(63, 46, shown)]]); // seen from the far side the socket is a dark band over the ball
+  const band = (c) => form(c, tone.close ? outlineOf(see, [[shoulder, 65.6]]) : ball, null, (q) => rubber(q, cup, tone)); // from near by it also covers the lit edge of the ball
   const upperZ = mix(shoulder[2], elbow[2], 0.62);
   const foreZ = mix(elbow[2], wrist[2], 0.5);
   const handZ = add(wrist, arm.along, 46)[2];
@@ -454,7 +461,7 @@ function armParts(pose, { cover, body, belly }, arm, tone, far) {
   const thrown = [[upper, upperZ, upperAhead], [fore, foreZ, foreAhead], [[...behind, ...before].flat(), handZ, Math.max(ahead(handZ), free(wrist))]];
   const shade = {
     near: near + 0.7, kind: 'shade', lines: [],
-    paint: (c) => form(c, (q) => [body, belly].forEach((line) => trace(q, line)), null, (q) => {
+    paint: (c) => form(c, (q) => [body, belly, ...thighs].forEach((line) => trace(q, line)), null, (q) => {
       for (const [line, z, share] of thrown) {
         const away = 13 + 0.16 * clamp(z - middle - 90, 0, 260);
         const moved = hull(line).map(([x, y]) => [x + towards * away, y + lower * away]);
@@ -478,11 +485,13 @@ export function partsOf(pose, options) {
   const chest = outlineOf(see, stack(torso, TORSO));
   const [dx, dy] = along(see, torso.at(0, 0, 0), torso.at(0, 500, 0));
   const cover = hull([...chest, ...chest.map(([x, y]) => [x + dx, y + dy])]); // what his chest and everything below it can hide of an arm
+  const legs = pose.legs.flatMap((leg) => legParts(pose, leg, tone, farOf(leg.hip[2])));
+  const thighs = options.close ? legs.filter(({ kind }) => kind !== 'joint').flatMap(({ lines }) => lines) : [];
   const parts = [
-    ...pose.legs.flatMap((leg) => legParts(pose, leg, tone, farOf(leg.hip[2]))),
+    ...legs,
     ...trunkParts(pose, chest, tone, options.chest),
     ...headParts(pose, tone, options),
-    ...pose.arms.flatMap((arm) => armParts(pose, { cover, body: chest, belly: outlineOf(see, stack(pose.pelvis, HIPS)) }, arm, tone, farOf(arm.shoulder[2]))),
+    ...pose.arms.flatMap((arm) => armParts(pose, { cover, body: chest, belly: outlineOf(see, stack(pose.pelvis, HIPS)), thighs }, arm, tone, farOf(arm.shoulder[2]))),
   ];
   return parts.filter(({ group }) => !options.only || options.only.includes(group)).sort((a, b) => a.near - b.near);
 }

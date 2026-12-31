@@ -17,8 +17,9 @@ const either = (ctx, x, y, size, options, change) => (change > 0 && change < 1
  * Two hands fold a towel at the edge of a table and pat it. x, y = the middle of the table line under the flat towel, w = its width when it is flat; folded it lies between x − w / 2 and x · t = seconds, see FOLD
  * robot 0..1: 0 = skin, 1 = shell, between = the change runs from the fingertips up the arms (2.13 → 2.14) · look = whose hands · size = length of a hand · cloth = more options of towelFold (colours, band, depth)
  * elbows = [[x, y] of the left, of the right arm] in the picture · second = false: only one hand folds, the left end lies there alone
+ * freeHand(x, y, size, options) = gets the right hand as soon as it no longer holds the cloth, instead of it being painted here. For a way into another picture in which the hand must stay one hand
  */
-export function foldAndPat(ctx, x, y, w, t, { robot = 0, look = WHO.brian.look, size = 0.74 * w, cloth = {}, elbows = [[x - 1.25 * w, y - 0.02 * w], [x + 1.2 * w, y - 0.44 * w]], second = true, l = 0.45, r = 0.45, top = 1, under = 0, shade = 0.8 } = {}) {
+export function foldAndPat(ctx, x, y, w, t, { robot = 0, look = WHO.brian.look, size = 0.74 * w, cloth = {}, elbows = [[x - 1.25 * w, y - 0.02 * w], [x + 1.2 * w, y - 0.44 * w]], second = true, freeHand = null, l = 0.45, r = 0.45, top = 1, under = 0, shade = 0.8 } = {}) {
   const lamp = { l, r, top, under, shade };
   const u = s2(lin(FOLD.lift, FOLD.laid, t)) ** 0.92;
   const { high, dent } = pat(t - FOLD.over);
@@ -48,9 +49,9 @@ export function foldAndPat(ctx, x, y, w, t, { robot = 0, look = WHO.brian.look, 
   const holding = free < 0.02;
   if (holding) either(ctx, rx, ry, size, { ...right, only: 'behind' }, robot);
   towelFold(ctx, x, y, w, u, lying);
-  const shadow = (hx, hy, options, gap) => {
+  const shadow = (hx, hy, options, gap, there = 1) => {
     ctx.save();
-    ctx.globalAlpha *= mix(0.42, 0.16, clamp(gap)) * (shade / 0.8);
+    ctx.globalAlpha *= mix(0.42, 0.16, clamp(gap)) * (shade / 0.8) * there;
     form(ctx, at.face, null, (c) => form(c, handPath(hx - 0.02 * w, hy + (0.022 + 0.1 * gap) * w, size, { ...options, ...(robot >= 0.5 ? { kind: 'robot' } : {}) }), '#7a4a6c'));
     ctx.restore();
   };
@@ -58,19 +59,20 @@ export function foldAndPat(ctx, x, y, w, t, { robot = 0, look = WHO.brian.look, 
     shadow(lx, ly, left, 0.6 * away);
     either(ctx, lx, ly, size, left, robot);
   }
-  if (!holding) shadow(rx, ry, right, high * free);
-  either(ctx, rx, ry, size, holding ? { ...right, only: 'before' } : right, robot);
+  if (!holding) shadow(rx, ry, right, high * free, s2(lin(0.02, 0.3, free))); // it grows with the way of the hand: it must not be there from one picture to the next
+  if (freeHand && !holding) freeHand(rx, ry, size, robot >= 1 ? { ...right, kind: 'robot' } : right);
+  else either(ctx, rx, ry, size, holding ? { ...right, only: 'before' } : right, robot);
 }
 
 /**
  * The two pats from close up on a folded towel. x, y = middle of its upper front edge, w = its width, t = seconds since the hand starts to fall: touches at 0.22 and 0.80, it rests from 1.5 on
- * robot 0..1 and look as in foldAndPat() · alone = true: nobody is there, only the cloth gives way twice (2.16) · cloth = more options of towel() · elbow = [x, y] the arm runs to
+ * robot 0..1 and look as in foldAndPat() · alone = true: nobody is there, only the cloth gives way twice, 'shadow' = the hand is painted by somebody else, but its shadow lies on the cloth · cloth = more options of towel() · elbow = [x, y] the arm runs to
  */
 export function patTowel(ctx, x, y, w, t, { robot = 1, look = WHO.engineer.look, size = 0.61 * w, alone = false, cloth = {}, elbow = [x + 0.96 * w, y - 0.46 * w], l = 0.05, r = 1, top = 0.4, under = 0, shade = 0.85, dark = '#5a4688' } = {}) {
   const { high, dent } = pat(t);
   const lamp = { l, r, top, under, shade };
   const face = towel(ctx, x, y, w, { layers: 4, thick: 0.056, rise: 0.25, ...lamp, ...cloth, dent: { at: -0.12, deep: dent, wide: 0.5 } });
-  if (alone) return;
+  if (alone === true) return;
   const options = { look, side: 'right', pose: mixPose(POSE.pat, POSE.relaxed, 0.3 * high), yaw: 112, pitch: -4, roll: -92 + 9 * high, elbow: [elbow[0], elbow[1] - 0.04 * w * high], ...lamp, t };
   const [hx, hy] = [x - 0.013 * w, y - 0.199 * w + 0.036 * w * Math.max(0, dent) - 0.122 * w * high];
   ctx.save(); // its shadow on the cloth: further from the hand and softer the higher it is
@@ -78,5 +80,5 @@ export function patTowel(ctx, x, y, w, t, { robot = 1, look = WHO.engineer.look,
   const [sx, sy] = [hx - (0.026 + 0.096 * high) * w, y - 0.17 * w + 0.036 * w * dent];
   form(ctx, face, null, (c) => form(c, handPath(sx, sy, size * mix(1, 0.94, high), { ...options, ...(robot >= 0.5 ? { kind: 'robot' } : {}), elbow: [sx + 0.96 * w, sy - 0.08 * w] }), dark));
   ctx.restore();
-  either(ctx, hx, hy, size, options, robot);
+  if (alone !== 'shadow') either(ctx, hx, hy, size, options, robot);
 }

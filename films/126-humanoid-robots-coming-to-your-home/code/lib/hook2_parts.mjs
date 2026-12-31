@@ -1,7 +1,11 @@
 // What the second half of the hook needs and nobody else has: the room round the giant with a camera that walks round him, and the light of a phone in the dark.
-import { art, canvas, clamp, form, H, halo, lin, memo, mix, mixHex, orb, P, plate, prng, rgba, s2, scaled, sh, soft, trace, type, W, withUnit } from '../../../../bausatz/index.mjs';
+import { art, canvas, clamp, form, H, halo, lin, memo, mix, mixHex, orb, orbIn, P, plate, prng, rgba, s2, scaled, sh, soft, spline, trace, type, W, withUnit } from '../../../../bausatz/index.mjs';
 import { hull } from '../../../../bausatz/hands-shape.mjs';
+import { hand, handAt, handPath, POSE } from './hands.mjs';
+import { page } from './home_stage.mjs';
 import { PERSON } from './look.mjs';
+import { thread } from './robot_thread.mjs';
+import { goggles } from './things.mjs';
 
 // ── one lens for him and for the room he stands in ──
 /** The lens of giant() for everything else in his room. X to the right as he faces us, Y up is negative, Z in front of him, in his units. at(X, Y, Z) → [x, y, pixels per unit] */
@@ -64,6 +68,8 @@ export function towerRoom(ctx, lens, { pane = ['#1b3a9a', '#6f74c8'], glow = 1 }
   form(ctx, (c) => trace(c, corners), '#3c57a4', sh(0, away, 0, mix(away, near, 0.5), '#1d3276', 0.8));
 }
 
+/** The glass of the window, for darkness(): it keeps its own light */
+export const windowAt = (lens) => { const [a, b] = WALLS[0].window; const at = (X, Y) => lens.at(X, Y, WALLS[0].from[1]).slice(0, 2); return lens.depth(0, WALLS[0].from[1]) > -60 ? null : [at(a, -412), at(b, -412), at(b, -1214), at(a, -1214)]; };
 /** Where the empty socket is, for the light of the phone */
 export const socketAt = (lens) => lens.at(ROOM.side, -86, mix(-ROOM.side, ROOM.side, WALLS[1].socket));
 /** A socket as in the USA, both places empty */
@@ -84,16 +90,19 @@ function socket(ctx, lens, [X, Z], [X1, Z1]) {
 const [veilPicture, veil] = canvas();
 /**
  * Everything outside the light sinks into the dark: spots = [[x, y, r, how much 0..1], …], dark 0..1. The edge of the light is grain.
+ * by = 'source-over' lays the colour over the picture like a veil, 'multiply' takes light away: black stays black, and edges stay clear · except = [outline, share]: a window that keeps this much of its own light
  */
-export function darkness(ctx, spots, { dark = 0.86, colour = '#0a1038' } = {}) {
+export function darkness(ctx, spots, { dark = 0.86, colour = '#0a1038', by = 'source-over', except = null } = {}) {
   if (dark <= 0) return;
   veil.reset();
   veil.fillStyle = colour;
   veil.fillRect(0, 0, W, H);
   veil.globalCompositeOperation = 'destination-out';
+  if (except) form(veil, except[0], rgba('#000000', except[1]));
   for (const [x, y, r, much = 1] of spots) orb(x, y, r, '#000000', much, 0.42)(veil); // no translate here: the canvas library then cuts away what lies left of and above the origin
   ctx.save();
   ctx.globalAlpha *= dark;
+  ctx.globalCompositeOperation = by;
   ctx.drawImage(veilPicture, 0, 0);
   ctx.restore();
 }
@@ -142,11 +151,11 @@ function facePts(cam, points) {
   return out.length > 2 ? out : null;
 }
 
-const GOAL = { z: 150, x: 0, y: 20, w: 44, h: 46 }; // the dark house without a window, x and y = the hole for the cable
+const GOAL = { z: 150, x: 0, y: 20, w: 44, h: 46 }; // the dark house, all its windows bricked up, x and y = the hole for the cable
 const AIR = '#8d84c9'; // what the distance turns into
 const far = (colour, z, share = 1) => mixHex(colour, AIR, Math.round(clamp((z - 12) / 190) ** 0.8 * share * 16) / 16);
-/** The thread hangs from roof to roof on short masts */
-const HOLDERS = [[-5.6, 20.4, -5.4], [-1.6, 18.5, 16], [-1.1, 18.7, 46], [-1.3, 18.5, 78], [-0.8, 18.9, 110], [GOAL.x, GOAL.y - 0.16, GOAL.z + 1.4]];
+/** The thread hangs from roof to roof on short masts. Far away it is pulled tighter and goes one way only: seen from the front, every bow there would become a kink */
+const HOLDERS = [[-5.6, 20.4, -5.4], [-1.6, 18.5, 16], [-1.25, 18.75, 46], [-1, 18.95, 78], [-0.75, 19.1, 110], [GOAL.x, GOAL.y - 0.16, GOAL.z + 1.4]];
 const TOWN = memo('hook2 town', () => {
   const random = prng(126);
   const things = [];
@@ -177,7 +186,7 @@ export function lineAt(u) { // 0..1 → a place on it
   const i = Math.min(HOLDERS.length - 2, Math.floor(long));
   const v = long - i;
   const [a, b] = [HOLDERS[i], HOLDERS[i + 1]];
-  return [mix(a[0], b[0], v), mix(a[1], b[1], v) - [1.5, 1.4, 1, 0.7, 0.4][i] * 4 * v * (1 - v), mix(a[2], b[2], v)];
+  return [mix(a[0], b[0], v), mix(a[1], b[1], v) - [1.5, 1.4, 0.5, 0.25, 0.1][i] * 4 * v * (1 - v), mix(a[2], b[2], v)];
 }
 
 const SKY = [[0, '#141f63'], [0.3, '#2b3c96'], [0.52, '#6d62b8'], [0.7, '#d98a9a'], [0.84, '#ffbd84'], [1, '#ffe3a6']];
@@ -280,28 +289,62 @@ const PAINT = {
     const k = cam.at(x, y, z)[2];
     const [top, low] = [cam.at(x, h, z)[1], cam.at(x, y - 16, z)[1]];
     form(ctx, face, far('#2a2360', away, 0.45), sh(0, low, 0, mix(low, top, 0.6), far('#11153f', away, 0.35), 0.9), sh(cam.at(x + w / 2, y, z)[0], 0, cam.at(x + w / 2 - 2.4, y, z)[0], 0, '#ffab84', 0.8));
-    if (k > 26) { // bricks, as soon as one can see them
-      const show = Math.round(s2(lin(26, 70, k)) * 16) / 16;
+    walledUp(ctx, cam, k, away);
+    if (k > 26) { // bricks, as soon as one can see them, the upright joints a little later
       const [wide, high] = [0.62, 0.24];
-      const [c0, r0] = [Math.ceil(Math.min(12, W / 2 / k + 1) / wide), Math.ceil(Math.min(12, H / 2 / k + 1) / high)];
       const [mx, my] = [Math.round((cam.x - x) / wide), Math.round((cam.y - y) / high)];
+      const [c0, r0] = [Math.ceil((W / 2 / k + 1) / wide), Math.ceil((H / 2 / k + 1) / high)];
+      const [left, right] = [Math.max(mx - c0, Math.ceil(-w / 2 / wide)), Math.min(mx + c0, Math.floor(w / 2 / wide))];
+      const [down, up] = [Math.max(my - r0, Math.ceil(-y / high)), Math.min(my + r0, Math.floor((h - 2.7 - y) / high))];
       ctx.save();
-      ctx.strokeStyle = rgba('#120f3a', 0.8 * show);
       ctx.lineWidth = Math.max(1, 0.028 * k);
-      ctx.beginPath();
-      for (let row = my - r0; row <= my + r0; row++) {
-        const [a, b] = [cam.at(x + (mx - c0) * wide, y + (row + 0.5) * high, z), cam.at(x + (mx + c0) * wide, y + (row + 0.5) * high, z)];
-        trace(ctx, [a, b], false);
-        if (k > 60) for (let column = mx - c0; column <= mx + c0; column++) {
-          const at = x + (column + (row & 1 ? 0.5 : 0)) * wide;
-          trace(ctx, [cam.at(at, y + (row - 0.5) * high, z), cam.at(at, y + (row + 0.5) * high, z)], false);
+      for (const [upright, from, to] of [[false, 26, 70], [true, 46, 84]]) {
+        const show = Math.round(s2(lin(from, to, k)) * 16) / 16;
+        if (show <= 0) continue;
+        ctx.strokeStyle = rgba('#120f3a', 0.8 * show);
+        ctx.beginPath();
+        for (let row = down; row <= up; row++) {
+          if (!upright) {
+            trace(ctx, [cam.at(x + left * wide, y + (row + 0.5) * high, z), cam.at(x + right * wide, y + (row + 0.5) * high, z)], false);
+            continue;
+          }
+          for (let column = left; column <= right; column++) {
+            const at = x + (column + (row & 1 ? 0.5 : 0)) * wide;
+            trace(ctx, [cam.at(at, y + (row - 0.5) * high, z), cam.at(at, y + (row + 0.5) * high, z)], false);
+          }
         }
+        ctx.stroke();
       }
-      ctx.stroke();
       ctx.restore();
     }
   },
 };
+/** The windows of the dark house were bricked up long ago: only their arches and sills are left, round the hole in the middle. Over them the cornice, in the last light */
+function walledUp(ctx, cam, k, away) {
+  const { x, y, z, w, h } = GOAL;
+  const flat = (points) => facePts(cam, points.map(([a, b]) => [x + a, b, z]));
+  const shut = (colour, share = 0.45) => far(colour, away, share);
+  const fine = Math.round(16 * lin(8, 20, k)) / 16; // shadow and light in them, as soon as they are more than a line
+  for (let floor = -3; floor <= 3; floor++) for (const column of [-15.5, -9.3, -3.1, 3.1, 9.3, 15.5]) {
+    const b = y + 1.5 + 5.8 * floor;
+    const [sx, sy] = cam.at(x + column, b + 1.5, z);
+    if (sx < -2 * k || sx > W + 2 * k || sy < -3 * k || sy > H + 3 * k) continue;
+    const arch = (r, up = 0) => Array.from({ length: 11 }, (_, i) => 1 - i / 5).map((a) => [column + a * r, b + 3.12 - 0.4 * a * a - up]);
+    const pane = flat([[column - 1.25, b], [column + 1.25, b], ...arch(1.25)]);
+    if (!pane) continue;
+    form(ctx, pane, shut('#3a3178'));
+    if (fine <= 0) continue;
+    ctx.save();
+    ctx.globalAlpha *= fine;
+    form(ctx, flat([...arch(1.25), ...arch(1.25, 0.42).reverse()]), shut('#17123f')); // the arch throws its shadow
+    form(ctx, flat([[column - 1.25, b], [column - 1.02, b], [column - 1.02, b + 2.5], [column - 1.25, b + 2.72]]), shut('#8c6a9c')); // the side that looks towards the morning
+    form(ctx, flat([[column - 1.5, b - 0.3], [column + 1.5, b - 0.3], [column + 1.5, b], [column - 1.5, b]]), shut('#5d4f9a'));
+    ctx.restore();
+  }
+  const band = (from, to, out, colour, ...light) => { const face = flat([[-w / 2 - out, from], [w / 2 + out, from], [w / 2 + out, to], [-w / 2 - out, to]]); if (face && face.some((point) => point[1] > -20)) form(ctx, face, colour, ...light); };
+  band(h - 2.6, h - 1.9, 0, shut('#17123f'));
+  band(h - 1.9, h, 0.7, shut('#4c4090'), sh(cam.at(x + w / 2 + 0.7, y, z)[0], 0, cam.at(x - w / 4, y, z)[0], 0, '#ffab84', 0.75));
+}
 /** Outline of the hole in the wall, z = depth in the wall: a few bricks are gone, the cable goes in there */
 const GAP = [[-0.31, -0.36], [0.62, -0.36], [0.62, -0.12], [0.93, -0.12], [0.93, 0.12], [0.62, 0.12], [0.62, 0.36], [0, 0.36], [0, 0.12], [-0.62, 0.12], [-0.62, -0.12], [-0.31, -0.12]].map(([u, v]) => [u - 0.15, v]);
 const gapPts = (cam, deep = 0) => facePts(cam, GAP.map(([u, v]) => [GOAL.x + u, GOAL.y + v, GOAL.z + deep]));
@@ -311,13 +354,21 @@ export function gap(ctx, cam, inside) {
   if (!rear) return inside(ctx);
   const [x, y, k] = cam.at(GOAL.x, GOAL.y, GOAL.z + (front ? 0 : 0.35));
   if (front) halo(ctx, x, y, 2.4 * k, '#ff9a4a', mix(0.75, 0.3, lin(150, 900, k)));
-  form(ctx, front ?? [[0, 0], [W, 0], [W, H], [0, H]], '#c4622f');
+  const close = front ? lin(500, 1500, k) : 1; // what passes the lens is dark: its light comes from the room
+  form(ctx, front ?? [[0, 0], [W, 0], [W, H], [0, H]], mixHex('#c4622f', '#5a2440', close), orbIn(960, 540, 1150, '#1d0f36', 0.9 * close));
   if (k <= 60) return;
   if (front?.length === rear.length) front.forEach((p, i) => { // each side of the hole has its own light
     const j = (i + 1) % front.length;
     const [ux, uy] = [front[j][0] - p[0], front[j][1] - p[1]];
     const tone = Math.abs(ux) > Math.abs(uy) ? (ux > 0 ? '#ffd58c' : '#a3482f') : uy > 0 ? '#e58440' : '#ffb35c';
-    form(ctx, [p, front[j], rear[j], rear[i]], tone, sh((p[0] + front[j][0]) / 2, (p[1] + front[j][1]) / 2, (rear[i][0] + rear[j][0]) / 2, (rear[i][1] + rear[j][1]) / 2, '#6b2c3c', 0.55));
+    const [near, back] = [[p, front[j]], [rear[i], rear[j]]].map((ends) => [(ends[0][0] + ends[1][0]) / 2, (ends[0][1] + ends[1][1]) / 2]);
+    const [dx, dy] = [near[0] - back[0], near[1] - back[1]];
+    const wide = Math.hypot(rear[j][0] - rear[i][0], rear[j][1] - rear[i][1]) || 1;
+    const [nx, ny] = [(rear[j][1] - rear[i][1]) / wide, (rear[i][0] - rear[j][0]) / wide];
+    const deep = dx * nx + dy * ny; // straight away from the edge
+    const reach = Math.sign(deep) * Math.min(Math.abs(deep), 260); // as we pass, the dark comes into the picture
+    const from = close > 0 ? [back[0] + mix(dx, reach * nx, close), back[1] + mix(dy, reach * ny, close)] : near;
+    form(ctx, [p, front[j], rear[j], rear[i]], tone, sh(...from, ...back, mixHex('#6b2c3c', '#2a1238', close), mix(0.55, 0.96, close)));
   });
   ctx.save();
   ctx.beginPath();
@@ -327,23 +378,40 @@ export function gap(ctx, cam, inside) {
   ctx.restore();
 }
 
+/** The outline of a line that gets wider and narrower: points = [[x, y, half its width], …] */
+const ribbon = (points) => {
+  const side = (sign) => points.map(([x, y, r], i) => {
+    const [a, b] = [points[Math.max(0, i - 1)], points[Math.min(points.length - 1, i + 1)]];
+    const long = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [x - (sign * r * (b[1] - a[1])) / long, y + (sign * r * (b[0] - a[0])) / long];
+  });
+  return [...side(1), ...side(-1).reverse()];
+};
 function strung(ctx, cam, spark, glow) {
   const count = 160;
   const seen = Array.from({ length: count + 1 }, (_, i) => cam.see(...lineAt(i / count)));
   ctx.save();
   ctx.lineCap = 'round';
-  for (const [wide, colour, share] of [[7, PERSON.base, 0.14], [3.4, PERSON.base, 0.3], [1, mixHex(PERSON.base, PERSON.lit, 0.4), 1]]) {
+  for (const [wide, colour, share] of [[7, PERSON.base, 0.17], [3.4, PERSON.base, 0.36], [1, mixHex(PERSON.base, PERSON.lit, 0.4), 1]]) {
     ctx.strokeStyle = rgba(colour, share * glow);
+    const shine = [];
     for (let i = count; i > 0; i--) {
       const [a, b] = [seen[i], seen[i - 1]];
       if (a[2] < 0.4) break;
       const from = cam.put(a);
       const to = b[2] >= 0.4 ? cam.put(b) : cam.put(a.map((value, k) => mix(value, b[k], (0.4 - a[2]) / (b[2] - a[2]))));
-      ctx.lineWidth = wide * clamp(0.03 * from[2], 1.6, 7);
+      const across = wide * clamp(0.03 * from[2], 1.6, 7);
+      if (share < 1) { // its shine is one shape: stroke by stroke it would lie twice over every joint
+        if (!shine.length) shine.push([from[0], from[1], across / 2]);
+        shine.push([to[0], to[1], (wide * clamp(0.03 * to[2], 1.6, 7)) / 2]);
+        continue;
+      }
+      ctx.lineWidth = across;
       ctx.beginPath();
       trace(ctx, [from, to], false);
       ctx.stroke();
     }
+    if (shine.length > 1) form(ctx, ribbon(shine), rgba(colour, share * glow));
   }
   ctx.restore();
   if (spark !== null) {
@@ -415,7 +483,7 @@ function fan(c, x, y) {
   for (let i = 0; i < 4; i++) {
     c.save();
     c.translate(x, y);
-    c.rotate(0.35 + (i * Math.PI) / 2);
+    c.rotate(0.35 + (i * Math.PI) / 2 + 0.42);
     form(c, (q) => { q.moveTo(10, -16); q.bezierCurveTo(60, -96, 150, -92, 162, -40); q.bezierCurveTo(166, 4, 90, 26, 10, 16); q.closePath(); }, '#6b3350', sh(170, 0, 30, 0, '#ff9f52', i < 1 || i > 2 ? 0.9 : 0.35));
     c.restore();
   }
@@ -433,7 +501,10 @@ function fan(c, x, y) {
   c.stroke();
   c.restore();
   form(c, (q) => q.arc(x, y, 32, 0, 7), '#45204c', sh(x + 32, 0, x - 10, 0, '#ff9f52', 0.9));
-  form(c, [[x - 5, y + 30], [x + 7, y + 30], [x + 10, y + 178], [x - 2, y + 172]], '#ffd48a');
+  for (const [dx, long, colour] of [[-34, 176, '#c2563a'], [-8, 218, '#ffd48a']]) { // two ribbons, tied to the grille, limp
+    const line = spline([[x + dx, y + 150], [x + dx - 9, y + 150 + 0.4 * long], [x + dx + 6, y + 150 + 0.75 * long], [x + dx - 2, y + 150 + long]], 24, false);
+    form(c, [...line.map(([a, b]) => [a - 7, b]), ...line.map(([a, b]) => [a + 7, b + 5]).reverse()], colour);
+  }
 }
 /** A sign with a lamp in it */
 function lightBox(c, x, y, on) {
@@ -444,6 +515,120 @@ function lightBox(c, x, y, on) {
   form(c, (q) => q.roundRect(x - w / 2, y - h / 2, w, h, 20), '#1c0f3c');
   form(c, (q) => q.roundRect(x - w / 2 + 15, y - h / 2 + 15, w - 30, h - 30, 10), mixHex('#743a48', '#ffbd62', lit), orb(x, y, 520, '#ffe9b0', 0.9 * on), sh(0, y + h / 2, 0, y - 10, '#d8702f', 0.6 * on));
   type(c, 'OVERHEATED', x + 6, y + 37, { size: 102, font: 'sans', weight: 800, sp: 11, align: 'center', color: mixHex('#2f1138', '#3a0f2e', lit) });
+}
+
+// ── what lies on the table of the hot room ──
+/** Goggles and gloves as somebody dropped them. The gloves lie flat, their cuffs stand open towards us: nobody is in them. The rising hands of light start from the same places. */
+export const LAID = {
+  goggles: { x: 520, y: 738, size: 460, roll: -9 },
+  size: 384,
+  cuff: 0.76, // from the middle of the palm to the open end
+  gloves: [
+    { side: 'left', x: 1035, y: 772, yaw: 172, pitch: -20, roll: -52, pose: { ...POSE.relaxed, thumb: [30, 16, 10, 20, 16], index: [9, 3, 14, 10], middle: [2, 0, 9, 8], ring: [-4, 8, 30, 18], little: [-15, 3, 16, 12] } },
+    { side: 'right', x: 1478, y: 748, yaw: 188, pitch: -20, roll: 22, pose: { ...POSE.relaxed, thumb: [18, 26, 10, 26, 20], index: [5, 10, 34, 20], middle: [1, 2, 12, 10], ring: [-6, 1, 8, 8], little: [-17, 8, 24, 16] } },
+  ],
+};
+const CLOTH = ['#343f96', '#ffb377', '#1a1650']; // night blue in the light of the hot room
+const SHADE = '#1c0f3c';
+/** Where the open end of a glove lies */
+export const cuffOf = ({ x, y, roll }) => { const down = (roll * Math.PI) / 180; return [x - LAID.cuff * LAID.size * Math.sin(down), y + LAID.cuff * LAID.size * Math.cos(down), down]; };
+/** Smoke in one slow ribbon */
+function smoke(c, x, y, t, { high = 500, much = 1 } = {}) {
+  if (much <= 0) return;
+  for (let i = 0; i < 16; i++) {
+    const v = (i / 16 + t * 0.21) % 1;
+    halo(c, x + (8 + 62 * v) * Math.sin(5.2 * v - t * 1.6) + 40 * v, y - high * v ** 0.9, 20 + 80 * v, '#f0c9b0', 0.36 * much * Math.sin(Math.PI * v) ** 0.8, { grain: 0.5 });
+  }
+}
+/** gone 0..1 = everything slides out of the picture below us · fill 0..1 = light runs into the gloves from the fingertips, the hands of light rise out of them · heat 0..1 = smoke over the goggles */
+export function onTheTable(c, t, { gone = 0, fill = 0, heat = 1 } = {}) {
+  const g = LAID.goggles;
+  const away = 700 * gone;
+  const [x, y, turned] = [g.x, g.y + away, (g.roll * Math.PI) / 180];
+  if (y < H + 0.5 * g.size) {
+    const [sheet, q] = page('hook2 goggles on the table');
+    const loop = spline([[-440, -20], [-640, -110], [-600, -290], [-260, -370], [200, -372], [560, -300], [640, -130], [440, -30]], 80, false);
+    const band = (colour, width, dx, dy) => { q.save(); q.translate(dx, dy); q.strokeStyle = colour; q.lineWidth = width; q.beginPath(); trace(q, loop, false); q.stroke(); q.restore(); };
+    form(q, (e) => e.ellipse(x - 0.055 * g.size, y + 0.235 * g.size, 0.55 * g.size, 0.085 * g.size, turned, 0, 7), rgba(SHADE, 0.55));
+    q.save(); // the strap lies in a loop behind the frame
+    q.translate(x, y);
+    q.rotate(turned);
+    q.scale(g.size / 960, g.size / 960);
+    q.lineCap = 'round';
+    band(rgba(SHADE, 0.5), 66, -22, 30);
+    band('#171747', 70, 0, 0);
+    band(CLOTH[0], 52, 3, -8);
+    q.restore();
+    c.drawImage(sheet, 0, 0);
+    const [frame, e] = page('hook2 goggles in warm light');
+    goggles(e, x, y, g.size, { strap: 'none', l: 0.1, r: 1, top: 0.4, shade: 0.9, roll: g.roll });
+    e.globalCompositeOperation = 'source-atop';
+    form(e, [[0, 0], [W, 0], [W, H], [0, H]], null, sh(x + 0.56 * g.size, y - 60, x + 0.24 * g.size, y + 10, '#ffae6a', 0.8), sh(x - 0.5 * g.size, y + 40, x - 0.1 * g.size, y, '#1a1246', 0.55));
+    c.drawImage(frame, 0, 0);
+    smoke(c, x + 60, y - 0.2 * g.size, t, { much: heat * (1 - lin(0, 0.4, gone)) });
+  }
+  if (away > 420) return;
+  const laid = LAID.gloves.map((lying) => {
+    const glove = { ...lying, y: lying.y + away };
+    const [cx, cy, down] = cuffOf(glove);
+    return { ...glove, cx, cy, down, options: { kind: 'human', plain: true, girth: 1.14, look: { skin: CLOTH, coat: CLOTH }, sleeve: 30, side: glove.side, yaw: glove.yaw, pitch: glove.pitch, roll: glove.roll, pose: glove.pose, elbow: [cx, cy], l: 0.1, r: 1, top: 0.35, shade: 0.9 } };
+  });
+  const tip = handAt(laid[0].x, laid[0].y, LAID.size, laid[0].options).index;
+  if (gone < 0.3) thread(c, [760, 1200], tip, { t, slack: 0.2, sway: 2, width: 4.6, glow: mix(0.45, 1, fill) * (1 - gone / 0.3) }); // the end of the thread we came along
+  for (const { x: px, y: py, cx, cy, down, options } of laid) {
+    c.save();
+    c.globalAlpha *= 0.55;
+    form(c, handPath(px - 0.05 * LAID.size, py + 0.045 * LAID.size, LAID.size, options), SHADE);
+    c.restore();
+    hand(c, px, py, LAID.size, options);
+    const mouth = (grow) => (e) => e.ellipse(cx, cy, (0.196 + grow) * LAID.size, (0.07 + grow) * LAID.size, down, 0, 7);
+    form(c, mouth(0), '#6a5fb4');
+    form(c, mouth(-0.017), '#0b0e30');
+  }
+  if (fill > 0 && !gone) lightHands(c, laid.map(({ x: px, y: py, options }) => ({ x: px, y: py, size: LAID.size, options })), { run: fill, glow: fill });
+}
+
+// ── hands of light ──
+const SHINE = ['#ffab45', '#ffe9ae', '#e0692a'];
+/** A soft light inside a shape, smooth, with a little grain in it */
+const warm = (x, y, r, colour, alpha) => (q) => {
+  const g = q.createRadialGradient(x, y, 0, x, y, r);
+  for (const [at, share] of [[0, 1], [0.35, 0.82], [0.7, 0.3], [1, 0]]) g.addColorStop(at, rgba(colour, alpha * share));
+  q.fillStyle = g;
+  q.fillRect(x - r, y - r, 2 * r, 2 * r);
+  orb(x, y, 0.9 * r, colour, 0.35 * alpha)(q);
+};
+/**
+ * Hands made of light: white-hot in the palm and in the fingertips, towards the arm they come apart in grain, their shine lies on what is round them.
+ * list = [{ x, y, size, options, fade }], options of hand(), fade = [from, to] in hand lengths below the wrist where they end · run 0..1 = how far the light has come from the fingertips to the arm · glow = how far it shines
+ * only: 'behind' | 'before' = what lies behind or in front of a thing that both hold, as in hand()
+ */
+export function lightHands(ctx, list, { run = 1, glow = 1, only = null } = {}) {
+  if (run <= 0) return;
+  list.forEach(({ x, y, size, options, fade = [-0.06, 0.62] }, i) => {
+    const [sheet, q] = page(`hook2 hand of light ${i}`);
+    const look = { ...options, kind: 'human', plain: true, girth: 1.06, sleeve: false, look: { skin: SHINE, coat: SHINE }, only };
+    const place = handAt(x, y, size, look);
+    const tips = ['thumb', 'index', 'middle', 'ring', 'little'].map((name) => place[name]);
+    const [px, py] = place.palm;
+    if (only === 'behind') form(q, [place.knuckles.thumb, place.thumb, place.little, place.knuckles.little].map((p) => p.slice(0, 2)), SHINE[0]); // no gap between the thumb and the fingers
+    hand(q, x, y, size, look);
+    q.globalCompositeOperation = 'source-atop';
+    const all = [[0, 0], [W, 0], [W, H], [0, H]];
+    form(q, all, null, warm(px, py, 0.6 * size, '#fff0c2', 0.85), ...tips.map(([a, b]) => warm(a, b, 0.21 * size, '#fffaea', 1)));
+    const [wx, wy] = place.wrist;
+    const [ex, ey] = options.elbow;
+    const long = Math.hypot(ex - wx, ey - wy) || 1;
+    const along = (far) => [wx + ((ex - wx) / long) * far * size, wy + ((ey - wy) / long) * far * size];
+    const front = run < 1 ? mix(-1.3, fade[1], run) : fade[1]; // so far the light has come
+    const [gone, m] = page('hook2 hand of light, gone'); // painted apart: the canvas cuts off a turned shading that erases
+    form(m, all, null, sh(...along(front), ...along(Math.min(fade[0], front - 0.16)), '#000000', 1));
+    q.globalCompositeOperation = 'destination-out';
+    q.drawImage(gone, 0, 0);
+    if (only !== 'before') halo(ctx, px, py - 0.1 * size, 1.05 * size, P.amber, 0.34 * glow);
+    for (const [a, b] of only === 'before' ? tips.slice(0, 1) : tips) halo(ctx, a, b, 0.26 * size, '#ffcf7a', 0.32 * glow * lin(0, 0.3, run)); // in front lies only the thumb
+    ctx.drawImage(sheet, 0, 0);
+  });
 }
 
 // ── your bath as a doll's house, far below ──
@@ -488,7 +673,12 @@ export function dollHouse(ctx, lens, { walls = 1, wood = 0, him, you }) {
     const lid = ['#34489f', '#40479c', '#2d4092'][Math.floor(tone * 3)];
     box(X, Z, w, d, -top, 0, ['#1b2a78', '#152267', lid], sh(...at(X - w, -top, Z + d), ...at(X + w * 0.4, -top, Z - d * 0.4), '#8a78c8', 0.7));
     box(X + w * 0.3, Z - d * 0.2, 90, 90, -top - 160, -top, ['#1b2a78', '#152267', '#5a62b8']);
-    if (tone > 0.62) halo(ctx, ...at(X - w * 0.4, -top, Z + d * 0.2), 260 * lens.k, P.amber, 0.7);
+    if (tone > 0.62 && lens.depth(X, Z) < 500) { // somebody is still up there: a window in the roof, none of them close to us
+      const [a, b] = [X - w * 0.4, Z + d * 0.2];
+      form(ctx, flatOn([[a - 96, b - 70], [a + 96, b - 70], [a + 96, b + 70], [a - 96, b + 70]], -top), '#ffd88a');
+      form(ctx, flatOn([[a - 5, b - 70], [a + 5, b - 70], [a + 5, b + 70], [a - 5, b + 70]], -top), '#a8643c');
+      halo(ctx, ...at(a, -top, b), 250 * lens.k, P.amber, 0.5);
+    }
   }
   // the floor
   const { side, high, sill, thick } = DOLL;
@@ -518,11 +708,17 @@ export function dollHouse(ctx, lens, { walls = 1, wood = 0, him, you }) {
   // walls: the two behind stand high, the two in front are cut off low
   if (walls > 0) {
     const run = [[floor[0], floor[1]], [floor[1], floor[2]], [floor[2], floor[3]], [floor[3], floor[0]]].map(([a, b]) => ({ a, b, away: lens.depth((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) })).sort((p, q) => p.away - q.away);
-    const out = (point) => point.map((value) => value * (1 + thick / side));
+    const outer = (point) => point.map((value) => value * (1 + thick / side));
     const wallOf = ({ a, b, away }, behind) => {
       if (behind !== away < 0) return;
       const top = -(behind ? high : sill) * walls;
+      const free = (point) => behind && run.some((other) => other.away >= 0 && (other.a === point || other.b === point)); // here only a low wall goes on
+      const out = (point) => (free(point) ? point.map((value, i) => value + (a[i] === b[i] ? Math.sign(value) * thick : 0)) : outer(point)); // cut off square
       const [face, lid] = [[at(a[0], 0, a[1]), at(b[0], 0, b[1]), at(b[0], top, b[1]), at(a[0], top, a[1])], [at(a[0], top, a[1]), at(b[0], top, b[1]), at(out(b)[0], top, out(b)[1]), at(out(a)[0], top, out(a)[1])]];
+      for (const point of [a, b]) if (free(point)) { // … and there we see how thick it is
+        const [px, pz, qx, qz] = [...point, ...out(point)];
+        form(ctx, [at(px, 0, pz), at(px, top, pz), at(qx, top, qz), at(qx, 0, qz)], '#a9a5d6', sh(...at(px, 0, pz), ...at(px, top * 0.9, pz), '#4c5cb4', 0.85));
+      }
       if (behind) {
         const warm = a[0] === b[0];
         form(ctx, face, warm ? '#6e88dc' : '#8ba4ec', sh(...face[0], ...at(a[0], top * 0.8, a[1]), '#3f5cbb', 0.7), sh(...face[2], ...at((a[0] + b[0]) / 2, top * 0.5, (a[1] + b[1]) / 2), '#ffe2a8', warm ? 0.25 : 0.7));
@@ -591,26 +787,42 @@ export function wallCut(ctx, x, hole, w = 460) {
 
 // ── the goggles, from inside ──
 const LENS = { off: 0.2432, down: -0.0148, rx: 0.1977, ry: 0.1658 }; // where goggles() has its two glasses, as a share of its size
-/** Outline of the opening of goggles() at (x, y, size): two glasses, joined 0..1 = the bridge between them is gone, only a notch for the nose stays */
+/** The larger of two heights, and where they meet the corner is filled like the neck between two drops */
+const fillet = (a, b, k) => Math.max(a, b) + (k > 0 ? (Math.max(k - Math.abs(a - b), 0) / k) ** 2 * (k / 4) : 0);
+/** Outline of the opening of goggles() at (x, y, size): two glasses, joined 0..1 = they run into each other like two drops, only a notch for the nose stays */
 export function openingPath(c, x, y, size, joined) {
-  const cy = y + LENS.down * size;
+  const [cy, w, rx, ry] = [y + LENS.down * size, LENS.off * size, LENS.rx * size, LENS.ry * size];
   for (const side of [-1, 1]) {
-    const cx = x + side * LENS.off * size;
-    const line = Array.from({ length: 64 }, (_, i) => {
-      const angle = (i / 64) * 2 * Math.PI;
+    trace(c, Array.from({ length: 240 }, (_, i) => {
+      const angle = (i / 240) * 2 * Math.PI;
       const soft = (value) => Math.sign(value) * Math.abs(value) ** 0.8;
-      return [cx + LENS.rx * size * soft(Math.cos(angle)), cy + LENS.ry * size * soft(Math.sin(angle))];
-    });
-    trace(c, line);
+      return [x + side * w + rx * soft(Math.cos(angle)), cy + ry * soft(Math.sin(angle))];
+    }));
   }
   if (joined <= 0) return;
-  const [up, low, w] = [cy - 0.998 * LENS.ry * size * joined, cy + 0.6 * LENS.ry * size * joined, LENS.off * size];
-  c.moveTo(x - w, up);
-  c.lineTo(x + w, up);
-  c.lineTo(x + w, cy + 0.9 * LENS.ry * size * joined);
-  c.bezierCurveTo(x + 0.3 * w, cy + 0.9 * LENS.ry * size * joined, x + 0.2 * w, low, x, low);
-  c.bezierCurveTo(x - 0.2 * w, low, x - 0.3 * w, cy + 0.9 * LENS.ry * size * joined, x - w, cy + 0.9 * LENS.ry * size * joined);
-  c.closePath();
+  const k = 0.4 * Math.min(1, 5 * joined);
+  const column = (i) => {
+    const across = i / 120 - 1; // −1..1 from the middle of one glass to the middle of the other, in steps so small that the bridge is round when it fills the picture
+    const glass = Math.max(0, 1 - Math.abs(((1 - Math.abs(across)) * w) / rx) ** 2.5) ** 0.4;
+    return [x + across * w, fillet(glass, 0.998 * joined, k * (1 - joined)), fillet(glass, mix(0.58, 0.9, s2(lin(0, 0.8, Math.abs(across)))) * joined, k * (1 - 0.3 * joined))];
+  };
+  const columns = Array.from({ length: 241 }, (_, i) => column(i));
+  trace(c, [...columns.map(([a, up]) => [a, cy - Math.min(0.998, up) * ry]), ...columns.map(([a, , low]) => [a, cy + Math.min(0.998, low) * ry]).reverse()]);
+}
+/** The dark rim round that opening, everywhere equally wide */
+export function openingRim(ctx, x, y, size, joined) {
+  const [ring, c] = page('hook2 rim of the opening');
+  c.strokeStyle = '#0c1238';
+  c.lineWidth = 0.0354 * size;
+  c.lineJoin = 'round';
+  c.beginPath();
+  openingPath(c, x, y, size, joined);
+  c.stroke();
+  c.globalCompositeOperation = 'destination-out';
+  c.beginPath();
+  openingPath(c, x, y, size * 0.9995, joined);
+  c.fill();
+  ctx.drawImage(ring, 0, 0);
 }
 
 // ── a house in San Francisco, straight from the front ──
@@ -676,7 +888,7 @@ const fogBank = (i) => art(`sf fog ${i}`, 1900, 620, (c) => {
   for (const [row, colour, lit] of [[0, '#8f8bcb', '#c9bce2'], [1, '#aaa2d6', '#e6d3e4'], [2, '#c3b7df', '#f6e4e2']]) {
     const billows = Array.from({ length: 17 }, (_, k) => {
       const u = (k + 0.5 * random()) / 16.5;
-      return [130 + 1640 * u, 300 + 90 * row - 120 * Math.sin(Math.PI * u) * (0.6 + 0.4 * random()), (70 + 62 * random()) * (0.35 + 0.65 * Math.sin(Math.PI * clamp(u, 0.04, 0.96)))];
+      return [130 + 1640 * u, 300 + 90 * row - 120 * Math.sin(Math.PI * u) * (0.6 + 0.4 * random()), (74 + 58 * random()) * (0.72 + 0.28 * Math.sin(Math.PI * clamp(u, 0.04, 0.96)))]; // never so small that one floats alone
     });
     form(c, (q) => {
       for (const [x, y, r] of billows) { q.moveTo(x + r, y); q.arc(x, y, r, 0, 7); }
@@ -685,14 +897,14 @@ const fogBank = (i) => art(`sf fog ${i}`, 1900, 620, (c) => {
       q.lineTo(1640, 600);
       q.lineTo(260, 600);
       q.closePath();
-    }, colour, sh(0, 130 + 90 * row, 0, 360 + 90 * row, lit, 0.9));
+    }, colour, sh(0, 44 + 90 * row, 0, 420 + 90 * row, lit)); // it begins above the highest billow: where a shading begins inside a shape, a hairline runs through it
   }
 });
 /** window(ctx, { w, h }) paints into the bright window, origin in its middle · fog 0..1 · words(ctx) paints on the blind wall */
 export function sanFrancisco(ctx, { t, fog = 1, inside, words }) {
   ctx.drawImage(sfPicture(), -SF.shift[0], -SF.shift[1], ...SF.size);
   const { x, y, w, h } = BAY;
-  const banks = [[1, 2350, 1020, -30, 1, 1], [0, 1330, 1075, 24, 1, 1.15], [2, 1900, 1140, 46, 1, 1.35], [0, 1540, 210, 26, 0.75, 0.62]];
+  const banks = [[1, 2350, 1020, -30, 1, 1], [0, 1330, 1075, 24, 1, 1.15], [2, 1900, 1140, 46, 1, 1.35], [0, 1540, 210, 26, 0.92, 0.62]];
   const drift = ([i, x0, y0, speed, alpha, size]) => {
     ctx.save();
     ctx.globalAlpha *= alpha * fog;
@@ -717,4 +929,34 @@ export function sanFrancisco(ctx, { t, fog = 1, inside, words }) {
   drift(banks[0]);
   drift(banks[1]);
   drift(banks[2]);
+}
+
+// ── the fog that passes ──
+/** Its front lies at x = front and still has the light of the evening. Towards night it gets dark, behind that it thins out in grain. */
+export const PASSING = { w: 2500, h: 1300, front: 330, night: 1120 };
+const passing = () => art('hook2 fog that passes', PASSING.w, PASSING.h, (c) => {
+  const { w, h, front, night } = PASSING;
+  const random = prng(126);
+  const DARK = '#423c8e';
+  for (const [offset, big, colour, lit] of [[0, 150, '#807cc2', '#cdc1e6'], [170, 180, '#8a83c8', '#dccde6'], [370, 215, '#8079c0', '#cfc0e2']]) {
+    const billows = Array.from({ length: 11 }, (_, k) => [front + offset + 70 * Math.sin(k * 2.4 + offset) + 40 * (random() - 0.5), (k * (h + 160)) / 10 - 80 + 50 * (random() - 0.5), big * (0.72 + 0.5 * random())]);
+    form(c, (q) => {
+      for (const [x, y, r] of billows) { q.moveTo(x + r, y); q.arc(x, y, r, 0, 7); }
+      q.rect(front + offset, -10, night - front - offset, h + 20);
+    }, colour, sh(front + offset - 1.5 * big, 0, front + offset + 1.1 * big, 0, lit, 0.9));
+    for (const [x, y, r] of billows) if (random() < 0.6) form(c, (q) => q.arc(x, y, r, 0, 7), null, sh(x - 0.8 * r, y - r, x + 0.1 * r, y + 0.1 * r, lit, 0.7)); // each billow bulges
+  }
+  form(c, [[front + 430, 0], [night, 0], [night, h], [front + 430, h]], null, sh(night - 40, 0, front + 440, 0, DARK));
+  form(c, [[night - 1, 0], [w, 0], [w, h], [night - 1, h]], null, sh(night - 1, 0, night + 260, 0, DARK));
+  for (let k = 0; k < 34; k++) { // it does not end in a line, it tears into wisps
+    const u = k / 33;
+    const [x, y] = [mix(night - 120, w - 560, u ** 1.15), ((k * 0.618) % 1) * h];
+    const [r, long] = [mix(250, 120, u) * (0.75 + 0.5 * random()), mix(420, 560, random())];
+    const colour = mixHex(DARK, '#5f58ae', Math.round(6 * random()) / 6);
+    for (let j = 0; j < 7; j++) orb(x + (j / 6) * long, y + 30 * Math.sin(j * 0.9 + k), r * (0.45 + 0.55 * Math.sin((Math.PI * (j + 0.6)) / 7)), colour, mix(1, 0.6, u))(c);
+  }
+});
+/** The fog bank whose front stands at x = edge */
+export function fogThatPasses(ctx, edge) {
+  ctx.drawImage(passing(), edge - PASSING.front, (H - PASSING.h) / 2);
 }

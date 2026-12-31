@@ -78,7 +78,7 @@ export function robot(c, seen, { light, shade, shell = SHELL, things = [], arm =
         fall(a[0] - dx * 100, a[1] - dy * 100, a[0] + dx * 60, a[1] + dy * 60, shell.dark, 0.5 * shade * (1 - Math.abs(way[2])), 400));
       if (way[2] < -0.05) paint(armRing(seen, cuff + 4, 108, 100), rubber); // we look into its end
     };
-    if (way[2] < 0) {
+    if (way[2] < -1e-6) { // not < 0: an arm that lies exactly across has ±1e-17 there, and the wrist would jump in front of the shell and back
       drawShell();
       drawWrist();
     } else {

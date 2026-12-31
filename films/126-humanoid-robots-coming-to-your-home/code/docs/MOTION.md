@@ -1,6 +1,6 @@
 # Film 126 · Humanoid Robots Coming to Your Home in 2027 · Bewegungsplan
 
-Bildliste mit allen 350 Sätzen: [`shots.md`](shots.md), erzeugt aus [`pictures.tsv`](pictures.tsv). Hier steht, was die Bilder zusammenhält. Wer was baut: [`BAUBRIEF.md`](BAUBRIEF.md).
+Bildliste mit allen 351 Sätzen: [`shots.md`](shots.md), erzeugt aus [`pictures.tsv`](pictures.tsv). Hier steht, was die Bilder zusammenhält. Wer was baut: [`BAUBRIEF.md`](BAUBRIEF.md).
 
 ## Leitgedanke
 *Im Roboter steckt ein Mensch.* Zuerst ist das der Haken: Du lässt einen Fremden herein. Am Ende ist es das Geschenk: Es kann jemand sein, den du liebst.
@@ -49,7 +49,7 @@ Deine eigene Haustür in klein, tiefblau, mit Spion und Messingklingel. Sie zäh
 | 5.34 | dein Zuhause in klein, darunter drei Klingeln KEEP · SELL · DELETE |
 | 5.36, 5.37 | das Schild wird ab Werk eingeklickt |
 | 5.51, 5.53 | einen Spalt offen, dann weit |
-| 5.58 bis 5.60 | offen, die Leiter vom Anfang, und darin sitzt du |
+| 5.59 bis 5.61 | offen, die Leiter vom Anfang, und darin sitzt du |
 
 ## Feste Zeichen
 | Zeichen | bedeutet | so sieht es aus |
@@ -73,7 +73,7 @@ Deine eigene Haustür in klein, tiefblau, mit Spion und Messingklingel. Sie zäh
 | Brenda Marquis | Pflaume, elektrischer Rollstuhl |
 | Brian Marquis | Schiefer, Hut |
 | Georgena Moran | Petrol, hoher Rollstuhl |
-| ihre Frau (4.39) | dunkles Tannengrün, sitzt neben ihr am Fenster. Steht noch nicht in `look.mjs` |
+| ihre Frau (4.39) | dunkles Tannengrün (`WHO.wife`), sitzt neben ihr am Fenster |
 | ihre Schwestern | Indigo und Violett |
 | Aya Kaji | Ultramarin, cremefarbener Schal |
 | Chifuyu (4.67, 4.68) | nur als Name auf dem Schild des kleinen hellen Roboters |
@@ -88,10 +88,10 @@ Kein Mensch hat ein Gesicht. Wer im Rollstuhl sitzt oder im Bett liegt, ist aufr
 ## Bewegung
 | | |
 |---|---|
-| Tempo | ruhig, von der Stimme geführt: 5,3 s je Bild im Mittel, keins unter 2,4 s. Zeilen mit B sind Beats im laufenden Bild. Sätze über 5 s haben zwei bis drei Beats auf ihr Wort (die Wörter stehen in „…“ in der Bildliste) |
+| Tempo | ruhig, von der Stimme geführt: 5,1 s je Bild im Mittel. Zeilen mit B sind Beats im laufenden Bild. Sätze über 5 s haben zwei bis drei Beats auf ihr Wort (die Wörter stehen in „…“ in der Bildliste) |
 | Kurven | Kamera `q4`, Landungen `xo`, Überschwingen nur bei Dingen, die einrasten (Kette, Riegel, Schild, Bürstenkopf) |
 | Der Riese | schwer und behutsam. Er holt aus, bevor er etwas tut, setzt weich auf, und seine Hände kommen drei bis vier Bilder nach der Hand des Menschen, der ihn steuert |
-| Erstarren | der wichtigste Bewegungsreim: Alles läuft, dann steht der Riese von einem Bild aufs andere still, nur Staub, Licht und Tropfen leben weiter |
+| Erstarren | der wichtigste Bewegungsreim: Alles läuft, dann steht der Riese von einem Bild aufs andere still, nur Staub, Licht und Tropfen leben weiter. In 3.34 und 3.35 noch einmal: eine halbe Sekunde lang hängst du in der Luft, dann er |
 | Physik | Tropfen sind zäh und dehnen sich, Socken fallen weich und rollen, Messing klingt nach, Papier flattert und legt sich, der Faden hängt durch und schwingt nach, Handtücher geben nach und kommen wieder hoch |
 | Schrift | Zitate Wort für Wort im Takt der Stimme, der Name von Anfang an darunter |
 | Übergänge | ein Ding aus Bild A wird zur Form in Bild B (Karte unten). Harte Schnitte nur an den fünf Werbepausen und in die echten Clips |
@@ -140,13 +140,13 @@ Jede Grenze zwischen zwei Szenendateien. Beide Seiten bauen auf diese Pixel hin,
 | s4b → s5a (Clip C1) | 4.81 `openInto` auf den Bildschirm am Mast, so groß wie dort gezeichnet, mindestens 420 breit | 5.01 `screen: [930, 425, 60]`: ein einziges Bernsteinlicht im Schwarz. In 5.03 ist es die Lampe an Henrys Bett, an derselben Stelle |
 | s5a → s5b (`joins['5.29']`) | 5.29: Kette vor dem Spalt, Schiene und Schloss bei (1249, 674), Spalt ab x 932, `hall({ view: 'gap' })` | 5.30: Die Kette löst sich links, schwingt nach rechts und hängt bei x 1249 senkrecht. Sie wird der Faden aus seinem Rücken, an seinem Ende pendeln Brille und Handschuhe bei (1249, 700) |
 
-Zwei Schnitte liegen mitten in einer Datei: Pause 5 in s4b, und in s3 der frühere Clip C10 (3.33, 3.34 werden gerade neu geschrieben).
+Ein Schnitt liegt mitten in einer Datei: Pause 5 in s4b.
 
 ## Fäden
 Dinge, die wiederkommen und dabei mehr bedeuten:
-- **der hängende Tropfen:** H.01 bleibt in der Luft stehen · H.02 ist die Linse · H.09 zittert · 3.32 fällt endlich
+- **der hängende Tropfen:** H.01 bleibt in der Luft stehen · H.02 ist die Linse · H.09 zittert · 3.32 fällt endlich, 3.33 trifft er die Kachel
 - **die Jalousie:** H.07 geht zu, „niemand sieht das“ · 5.09 geht auf, das Beste an diesen Maschinen
-- **die Leiter:** 1.02 führt zum Menschen hinauf · 1.51 er steigt hinab und geht nach Hause · 5.58 du sitzt oben
+- **die Leiter:** 1.02 führt zum Menschen hinauf · 1.51 er steigt hinab und geht nach Hause · 5.59 du sitzt oben
 - **die Papiergirlande:** 1.33, 1.34 die ganze Mannschaft · 2.42 dieselben noch einmal, klein und nass
 - **deine Katze:** 1.64 schläft in der Wanne · 2.28 schnurrt unter deiner Hand · 2.29 sieht dir beim Putzen zu
 - **die Bürste:** H.01 hoch erhoben · 1.07 bis 1.14 dreimal verloren · 1.18 aus Schaum, den Hang hinauf · 2.30 er nimmt sie dir ab · 2.45, 2.65 · 5.15 mit Klebeband
@@ -164,7 +164,7 @@ Dinge, die wiederkommen und dabei mehr bedeuten:
 - **das Produktschild:** 1.05 WASHES · FOLDS · SCRUBS · 5.50 wird abgezogen, darunter ist die Tür
 - **Schilder mit Namen:** 1.01 TURING · 1.47 JOE, ANNA · 2.48 TURING auf dem Koffer · 4.55 MY OWN HOME · 4.68 CHIFUYU, daneben ein leeres · 4.70 MY NAME IS · 5.27 SAM · 5.38 STEERED BY SAM
 - **WHO'S IN THERE?:** 5.22 rastet ein · 5.31 am großen Zeh · 5.52 leise auf deiner Tür
-- **die endlose Türenwand:** 3.14 bis 3.19 · 5.54 bis 5.57
+- **die endlose Türenwand:** 3.14 bis 3.19 · 5.54 bis 5.58
 
 ## Genauigkeit
 Quelle: [`../../skript/faktencheck.md`](../../skript/faktencheck.md) und [`../../skript/faktenzettel.md`](../../skript/faktenzettel.md). Kein Bild behauptet mehr als der Satz.
@@ -191,10 +191,10 @@ Quelle: [`../../skript/faktencheck.md`](../../skript/faktencheck.md) und [`../..
 ## Nicht wiederholen
 Die ganze Bildliste ist gegen `films/MOTIVE.md` und die Bildlisten von #89, #98, #105, #110, #111, #113, #115 bis #118, #120, #123 und #129 bis #131 geprüft (30.12.). Knapp daneben, aber anders:
 - **Türen:** #123 hat eine hohe goldene Tür in blauer Wand. Unsere Haustür ist tiefblau, normal groß, mit Spion, Kette und Matte, und die Frage ist immer, wer davor steht. Ein goldener Spalt füllt bei uns nie das Bild.
-- **Roboter:** #116 hat einen cremefarbenen mit Schürze und runden Cyan-Augen, dazu Kind und Hund von oben auf dem Boden. Unserer ist blauviolett, hat ein dunkles Visier und zwei warme Punkte. 2.37 mit Kind und Hund ist darum von der Seite.
+- **Roboter:** #116 hat einen cremefarbenen mit Schürze und runden Cyan-Augen, dazu Kind und Hund von oben auf dem Boden. Unserer ist blauviolett, hat ein dunkles Visier und zwei warme Punkte. In 2.37 wirfst du dich mit der Schulter dagegen, von der Seite gesehen.
 - **Koffer:** #117 schleppt deinen die Treppe hinauf. In 2.46 trägt der Riese seine beiden bis vor deine Tür, und die Kamera steht hinter ihm.
 - **Handtuch falten:** #118 zeigt das Tuch als Landschaft. Hier geht es um die Hände und ihre Geste.
-- **„How films like this are made“:** #110 hat einen Zeichentisch, #113 ein Daumenkino, #118 eine Strichfigur. Bei uns 3.19 die Rückseite der Türenwand und 5.58 du in der Brust des Riesen. Dort ist die Tür die Hauptsache, nicht der Tisch.
+- **„How films like this are made“:** #110 hat einen Zeichentisch, #113 ein Daumenkino, #118 eine Strichfigur. Bei uns 3.19 die Rückseite der Türenwand und 5.59 du in der Brust des Riesen. Dort ist die Tür die Hauptsache, nicht der Tisch.
 - **Riesige Gestalt:** #117 hat deinen Körper mit einer Taste in der Brust. Bei uns sitzt in 4.25 ein Umriss, in dem ein Mensch keinen Ausgang findet.
 - **Verbraucht (Jakob und Lino, 30.12.), auch als Nebensache:** Küche, Küchentisch, Esstisch, Kaffee, Tee, Wasserkessel, Zettel am Kühlschrank, Wecker, Bäckerei, Oma und Enkelin, Flugzeuge, Briefe.
 - **Verboten**, weil vergeben: Hafen, Kristall, Abreißkalender, Schneespur von oben, Pop-up-Buch (#113) · Papierbahn, Waage, Rennbahn, Sanduhr, Bank mit Laterne, Wäscheleine, Punkte-Weltkarte, Klassenzimmer (#123) · Kästchenblatt, Hochsprunglatte, Stoppuhr, Dominos, Fragezeichen-Himmel (#118) · Kerzenuhr, Leuchter, Reif, Schalterwand, Jahrmarkt, goldener Schatten, Blick aus dem Gepäckfach, Körper als Gebirge (#117) · Ankunftstafel (#98) · Banktempel (#105).
@@ -315,9 +315,9 @@ Aus der Bildliste erzeugt. „⇐“ dort heißt: So entsteht dieses Bild aus de
 | 3.29 | 3.30 | der Lichtrand um die zugefallene Tür zerspringt in zwölf Sterne |
 | 3.30 | 3.31 | ein Stern wird die tief stehende Sonne über der Straße |
 | 3.31 | 3.32 | das aufgesprungene Schloss glänzt, wird rund und ist der Tropfen an der Bürste |
-| 3.33 | 3.34 | der echte Clip öffnet sich, wie es im Bild davor steht |
-| 3.34 | 3.35 | der Clip schließt sich in das gespiegelte Fenster auf der nassen Kachel (dort liegt jetzt `screen` für C10) |
-| 3.35 | 3.36 | der Schatten der Socke läuft über den Boden und eine graublaue Decke hinauf |
+| 3.33 | 3.34 | die Kamera folgt den wegrutschenden Füßen in die Höhe und bleibt mit ihnen in der Luft stehen |
+| 3.34 | 3.35 | dein Umriss bleibt in der Luft stehen und wächst zu seinem |
+| 3.35 | 3.36 | sein Schatten läuft über den Boden und eine graublaue Decke hinauf |
 | 3.36 | 3.37 | die schwankende Gestalt am Bettende schrumpft und ist eine Drückfigur aus Holz |
 | 3.38 | 3.39 | der Schatten der eingeknickten Figur fällt auf die Decke |
 | 3.40 | 3.41 | der Lampenschein an der Zimmerdecke führt die Wand hinunter bis zur Lampe neben dem Bett |
@@ -399,5 +399,5 @@ Aus der Bildliste erzeugt. „⇐“ dort heißt: So entsteht dieses Bild aus de
 | 5.51 | 5.52 | die kleine tiefblaue Tür wächst, bis sie deine Haustür ist |
 | 5.52 | 5.53 | du nimmst die Kette ab, die Tür geht auf |
 | 5.53 | 5.54 | das goldene Licht bleibt stehen, die Kamera weicht zurück |
-| 5.55 | 5.56 | die Kamera kommt vor einer der offenen Türen zur Ruhe, an ihrer Klingel |
-| 5.57 | 5.58 | das leuchtende Klingelschild wird die kleine Lampe über dem Zeichentisch in seiner Brust |
+| 5.56 | 5.57 | die Kamera kommt vor einer der offenen Türen zur Ruhe, an ihrer Klingel |
+| 5.58 | 5.59 | das leuchtende Klingelschild wird die kleine Lampe über dem Zeichentisch in seiner Brust |

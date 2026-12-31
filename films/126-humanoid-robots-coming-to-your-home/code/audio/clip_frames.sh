@@ -5,9 +5,11 @@
 set -euo pipefail
 clips=$1
 frames=$2
+# The last picture that still belongs to a clip: after it the source is already in its next shot
+last() { case $1 in C4) echo 193 ;; C7) echo 402 ;; *) echo 99999 ;; esac; }
 for clip in "$clips"/C*.mp4; do
   name=$(basename "$clip" .mp4)
   mkdir -p "$frames/$name"
-  ffmpeg -v error -y -i "$clip" -vf "fps=30,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080" -q:v 2 "$frames/$name/f%05d.jpg"
+  ffmpeg -v error -y -i "$clip" -vf "fps=30,scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080" -frames:v "$(last "$name")" -q:v 2 "$frames/$name/f%05d.jpg"
   echo "$name $(find "$frames/$name" -name 'f*.jpg' | wc -l)"
 done

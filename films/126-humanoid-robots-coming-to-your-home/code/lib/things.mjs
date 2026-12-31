@@ -5,7 +5,7 @@
 //
 // Every thing takes roll (turned clockwise in the picture), tilt (its far end or its top comes towards us), turn (round its own axis: 90 = from the edge, 180 = from behind),
 // the light of hand(): l, r, top, under, shade, and flat (one colour for a silhouette).
-import { circlePts, clamp, even, form, mix, mixHex, orb, P, prng, rrPts, spline, trace } from '../../../../bausatz/index.mjs';
+import { circlePts, clamp, even, form, mix, mixHex, orb, P, prng, rrPts, sh, spline, trace } from '../../../../bausatz/index.mjs';
 import { fall } from '../../../../bausatz/hands-light.mjs';
 import { board, makeThing, onFace, plateLight, ring, space, turnedBody, turnedLamps } from '../../../../bausatz/hands-solid.mjs';
 import { closed, hull } from '../../../../bausatz/hands-shape.mjs';
@@ -206,12 +206,23 @@ export const socks = makeThing({ long: 560 }, (c, { light, shade, flat, turn = 0
 });
 
 // ── goggles of the pilot ──
+/** Light on a big glass: a streak that follows its upper left edge, thickest at 225°, and dissolves towards both ends. Two halves, [points, brightest, gone] */
+const GLINT = (() => {
+  const at = (angle, share) => [Math.cos(angle * D) * 186, Math.sin(angle * D) * 156].map((v, i) => Math.sign(v) * [186, 156][i] * Math.abs(v / [186, 156][i]) ** 0.8 * share);
+  const half = (from, to) => {
+    const steps = Array.from({ length: 21 }, (_, i) => mix(from, to, i / 20));
+    const thick = (angle) => 0.095 * Math.cos(clamp(Math.abs(angle - 225) / 38) * Math.PI / 2) ** 0.7;
+    return [...steps.map((angle) => at(angle, 0.9)), ...steps.reverse().map((angle) => at(angle, 0.9 - thick(angle)))];
+  };
+  return [[half(187, 227), at(222, 0.85), at(190, 0.85)], [half(223, 263), at(228, 0.85), at(262, 0.85)]];
+})();
 /**
  * x, y = the middle between the glasses, size = the width of the frame. turn = nods, tilt = turned to one side.
  * glass(q, i): paints into the left (0) and the right (1) glass, clipped, 400 × 330 units round its middle. glow 0..1: light in the glasses
  * strap: 'none' | 'slack' (on a table) | 'hung' (up to a nail at 0.95 size above the middle)
+ * big = drawn so large that the glasses fill the picture: round glasses, and the glint is a bowed streak that dissolves · hands 0..1: glowing hands hold it, their fingertips light the frame
  */
-export const goggles = makeThing({ long: 960 }, (c, { tilt, turn, light, shade, flat, glass = null, glow = 0, strap = 'none' }) => {
+export const goggles = makeThing({ long: 960 }, (c, { tilt, turn, light, shade, flat, glass = null, glow = 0, strap = 'none', big = false, hands = 0 }) => {
   const view = space({ tilt, turn });
   const band = (points, wide) => {
     const line = spline(points, 40);
@@ -242,9 +253,10 @@ export const goggles = makeThing({ long: 960 }, (c, { tilt, turn, light, shade, 
     for (let i = 0; i < front.length; i += 2) trace(q, hull([front[i], rear[i], front[(i + 2) % front.length], rear[(i + 2) % front.length]]));
   }, NIGHT[2], ...plateLight(outline, light, NIGHT, shade, { litTo: 0.6 }));
   form(c, near, NIGHT[0], ...plateLight(near, light, NIGHT, shade));
+  if (hands > 0) for (const side of [-1, 1]) form(c, near, null, orb(...view.at(side * 190, -70, 110).slice(0, 2), 330, '#f0a878', 0.62 * hands), orb(...view.at(side * 200, -90, 110).slice(0, 2), 215, '#ffdca4', 0.7 * hands));
   for (const i of [0, 1]) {
     const middle = i ? 228 : -228;
-    const line = (grow) => circlePts(0, 0, 1, 48).map(([px, py]) => [Math.sign(px) * Math.abs(px) ** 0.8 * (186 + grow), Math.sign(py) * Math.abs(py) ** 0.8 * (156 + grow)]);
+    const line = (grow) => circlePts(0, 0, 1, big ? 240 : 48).map(([px, py]) => [Math.sign(px) * Math.abs(px) ** 0.8 * (186 + grow), Math.sign(py) * Math.abs(py) ** 0.8 * (156 + grow)]);
     const z = seen ? 112 : -132;
     const put = (points) => points.map(([px, py]) => view.at(middle + px, py - 14, z));
     form(c, put(line(17)), NIGHT[2]);
@@ -259,7 +271,8 @@ export const goggles = makeThing({ long: 960 }, (c, { tilt, turn, light, shade, 
       onFace(c, { at: (px, py, pz) => view.at(px + middle, py - 14, pz) }, z, null, (q) => glass(q, i), !seen);
       c.restore();
     }
-    form(c, put([[-128, -74], [-104, -112], [-40, -128], [-52, -106], [-96, -92], [-112, -62]]), '#b9c9ff');
+    if (big) for (const [streak, ...ends] of GLINT) form(c, put(streak), null, sh(...put(ends).flatMap(([px, py]) => [px, py]), '#c9d6ff', 1));
+    else form(c, put([[-128, -74], [-104, -112], [-40, -128], [-52, -106], [-96, -92], [-112, -62]]), '#b9c9ff');
   }
   return outline;
 });

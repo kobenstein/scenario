@@ -15,17 +15,17 @@ Einheiten: 1000 = seine Höhe, Füße bei y = 0, y nach unten. Größen: du 250,
 - `chest`: Angaben von `chestDoor` oder `fn(ctx)`, die auf das Brustfeld malt. `only: ['head','torso','legs','left','right']`.
 - Objektiv: `eye` (430), `far` (3400, kleiner = steiler), `pitch`.
 
-**Haltungen** `...POSE.name`, dazwischen `...mixPose(POSE.a, POSE.b, u)` (u etwas unter 0 holt aus, etwas über 1 schwingt über): stand · brush (H.01) · wave · hello (4.67) · offer · hip · behind (1.42, yaw 180) · level (5.47) · clipboard (1.40) · bowl (1.07, 1.11) · scrub (1.14, yaw 50–90) · sink (5.45) · stoop (5.48, 5.53) · press (5.56, 5.57, `right.on` = Punkt der Klingel) · sit (3.19) · lap (5.40) · kerb (derzeit in keiner Zeile, yaw 180) · shoulder (5.13) · fallen (3.47).
+**Haltungen** `...POSE.name`, dazwischen `...mixPose(POSE.a, POSE.b, u)` (u etwas unter 0 holt aus, etwas über 1 schwingt über): stand · brush (H.01) · wave · hello (4.67) · offer · hip · behind (1.42, yaw 180) · level (5.47) · clipboard (1.40) · bowl (1.07, 1.11) · scrub (1.14, yaw 50–90) · sink (5.45) · stoop (5.48, 5.53) · press (5.57, 5.58, `right.on` = Punkt der Klingel) · sit (3.19) · lap (5.40) · kerb (derzeit in keiner Zeile, yaw 180) · shoulder (5.13) · fallen (3.47) · waagrecht in der Luft (3.35) mit `tip` um 1.4.
 
 **Arme** `left`/`right` = Seite im Bild, wenn er uns ansieht. `ARM`: brush, wave, offer, stop, hip, behind, carry, chest, hug, show, board, note, lapSide. Wischen: `right: wipe(u)`. Eigener Arm: `{ at | to | on: [x, y, z], fingers, palm, elbow, loose, hand, holds(ctx) }` (`at` hängt an der Brust, x nach außen; `to` am Boden; `on` ein Bildpunkt in seinen Einheiten). `hand`: rest, flat, open, fist, grip, point, pinch. `{ mix: [a, b, u] }` schwingt um die Schulter. `holds`: Ursprung im Griff, Stiel entlang y, Kopf bei −y. Klobürste aus `things.mjs`: `(c) => brush(c, 0, -75, 235, { roll: -90, loose: .35 })`.
 
 **Punkte** `giantAt(x, y, h, dieselben Angaben)`: `hands.left/right { grip, palm, tips[5], wrist, elbow, shoulder, angle, scale }` · `shoulders.left/right` (dort sitzt eine kleine Figur) · `eyes`, `head { x, y, r }` · `chest { x, y, scale, seen, spot(x, y, out) }` (Faden, Tür, Schild) · `feet { heel, toe, ankle }`, `knees`, `waist`, `back`, `joints`.
 
 **Nah**
-- `giantBelow(ctx, x, y, h, {…})` H.09, H.10, 4.65: x, y = Gürtel, h = Gürtel bis Scheitel, gibt `giantAt` zurück. Arm vor dem Fenster: `yaw 15, turn .25`, x 520, y 1230, h 1000.
+- `giantBelow(ctx, x, y, h, {…})` H.09, H.10, 4.65: x, y = Gürtel, h = Gürtel bis Scheitel, gibt `giantAt` zurück. Der Hook (H.09) stellt ihn seit der Kritik über `stillThere()` auf, siehe Abschnitt D.
 - `giantHead(ctx, x, y, w, { …, reflect(ctx, { w, h }) })` 2.65, 5.08.
 - `giantBack(ctx, { vents, screw 0..1, text, sweep -1..1 })` H.08, immer bildfüllend, `LAST_SCREW` = Startpunkt.
-- Socken H.11, 1.28, 3.35, 5.31: `giant` mit h 1900–5200, `only: ['legs'], eye: 60, far: 1100`; Ferse `yaw 125, eye 120`.
+- Socken H.11, 1.28, 5.31: `giant` mit h 1900–5200, `only: ['legs'], eye: 60, far: 1100`; Ferse `yaw 125, eye 120`.
 - Fahrt auf die Tür H.21: `a = giantAt(0, 0, h, o).chest`, dann `giant(ctx, 960 - a.x, 560 - a.y, h, o)`.
 
 **`chestDoor(ctx, x, y, w, {…})`**: x, y = Mitte, Höhe = w * 1.73. `seam` 0..1 · `open, handle, light, shoes` 0..1 · `hinge` 'left'|'right' · `inside(ctx, { w, h })`, Ursprung Mitte der Schwelle · `sign` Text oder `[[Text, 0..1], …]` · `label` Name mit kleiner Lampe · `intercom` 0..1.
@@ -63,7 +63,7 @@ Einheiten: 1000 = seine Höhe, Füße bei y = 0, y nach unten. Größen: du 250,
 ## C · Dein Zuhause · `import * as home from '../lib/home.mjs'`
 Immer `const D = home.frontDoor({…}); D.back(ctx, t); /* Figuren */ D.front(ctx, t);`. Alles unter `D.at` ist in Pixeln, Kamera schon eingerechnet: `const G = D.at.giant; giant(ctx, G.x, G.y, G.h, …)`, `at.you` für `personF`. `light`: 'dawn'|'day'|'evening'|'night'|'cold' oder `['night','dawn',0..1]`; `glow`: 'gold'|'amber'|'moon'|'cyan'|'dark'. `cam: { x, h, d }` in Metern (d: −1 näher; nur kleine Fahrten, 220 px Rand). Schatten `D.shadow(…)` mit derselben Figur als `{ mode: 'flat', tint: '#070b2a', eyes: 0, chest: null, ground: 0 }`.
 
-- **`frontDoor({ view, open 0..1, handle, press, rung, inside 0..1, glow, lamp 0..1, number: '2027', plant })`**, Standard Abend. 'front' (H.20): Tür x 487–898, Boden y 866, Klingel (1011, 686), Riese (670, 884, h 780), du (556, 967), Titel rechts x 1130–1720, y 60–600 (dort steht 2027 mit `number`) · 'middle': Tür x 754–1166 · 'door': Türblatt bildhoch x 656–1264 · 'mat': Matte x 208–1712, y 805–890 · 'bell' (H.03, 5.56, 5.57): Klingel (1360, 480), Radius 224, `press: 1`, `rung` = Sekunden seit dem Drücken. `back(ctx, t, through)`: `through(c)` malt, wer hinter der Schwelle steht. `shadow(ctx, D.at.giant, draw)` ins Licht der offenen Tür; geschlossene Tür `castShadow` mit `tip: [120, 1040]`.
+- **`frontDoor({ view, open 0..1, handle, press, rung, inside 0..1, glow, lamp 0..1, number: '2027', plant })`**, Standard Abend. 'front' (H.20): Tür x 487–898, Boden y 866, Klingel (1011, 686), Riese (670, 884, h 780), du (556, 967), Titel rechts x 1130–1720, y 60–600 (dort steht 2027 mit `number`) · 'middle': Tür x 754–1166 · 'door': Türblatt bildhoch x 656–1264 · 'mat': Matte x 208–1712, y 805–890 · 'bell' (H.03, 5.57, 5.58): Klingel (1360, 480), Radius 224, `press: 1`, `rung` = Sekunden seit dem Drücken. `back(ctx, t, through)`: `through(c)` malt, wer hinter der Schwelle steht. `shadow(ctx, D.at.giant, draw)` ins Licht der offenen Tür; geschlossene Tür `castShadow` mit `tip: [120, 1040]`.
 - **`doorAbove({ view: 'swing'|'mat', open −1..1, inward, outward, pool })`**: Matte x 637–1283, y 664–975. **`doorWall({ cam: { x, y, size 80..620 }, open, bell })`**: Zahl oder `(col, row) → 0..1`, Tür (0,0) ist deine, `at(col, row)`, `light` nur als Name. Einzeln `smallDoor(ctx, x, y, h, { style, open, bell })`.
 - **`hall({ view, open, glow, chain, swing −1..1, handle, rim 0..1, ray 0..1, rayTo, jacket, rung })`**, Standard Nacht. 'hall': Tür x 706–1118, Boden y 866, Treppe links, Haken (1236, 629), du (724, 883), ruhige Wand x 1180–1860, y 60–560 · 'door': Spion (1180, 430) · 'gap': Kette, Spalt ab x 932, Schiene (1249, 674) · 'hooks': Jacke (1094, 443). `chain`: 1 = vor, .35 = zurückgeschoben, 0 = hängt (ab .35 hält sie die Tür bei .3, zum Öffnen 0). Der Riese ist nur bei `open: 1` ganz zu sehen, der Kopf hinter dem Sturz.
 - **`bath({ view, curtain 0..1|null })`**, Standard Morgen. 'eye' (H.01): Fenster x 1037–1544, y 60–847, Riese (1302, 884, h 780), du (920, 967), Titel auf den Kacheln `onWall(ctx, c => type(c, …))` x 64–980, y 80–560 · 'floor' (H.09, 4.65): Fenster x 783–1292, Riese (1034, 899), du (600, 914) · 'tub': `at.rim(u)`, `front(ctx, t, inTub)` · 'shelf': (789, 769). `mirror(ctx, at.giant, draw, .5)`; Bodenschatten `home.floorShadow(ctx, D.S, [2.2, 7.5, 9], at.giant, draw)`. `tubAbove({ x, y, zoom })`: `at.cat` (1019, 690), `at.rim(u)`. Vorhang `drape(ctx, 0, 1920, -40, 1150, { closed })`.
@@ -84,5 +84,71 @@ Immer `const D = home.frontDoor({…}); D.back(ctx, t); /* Figuren */ D.front(ct
 - **Riese von oben:** hohes `eye` 2800, `far` 2100, pitch 0. Bis h 8900 sauber. Nah: `only: ['torso','left','right']`, Punkte auf der Brust mit `giantAt(...).chest.spot(x, y)`.
 - **Lichthandschuhe** aus `worn` in `hand({ kind: 'light' })` überführen: `elbow` mischen, `t` weglassen. Fingerspitze mit `aim()`, fertige Hand mit `art()`.
 - Eigene `view`-Objekte für `frontDoor` und `bath` brauchen `memo`. `bell()` setzt einen runden weißen Fleck in die Kuppel.
-- `stillThere()` aus `lib/hook_parts.mjs` ist das Bild von H.09 und wird in 4.65 wieder gebraucht.
+- `stillThere()` aus `lib/hook_parts.mjs` ist das Bild von H.09 und wird in 4.65 wieder gebraucht. **Neu seit der Kritik (31.12.):** Die Kamera liegt auf dem nassen Boden hinter dir. Er ragt links auf und sieht auf dich herab, seine Faust mit der Bürste steht bei etwa (1300, 470) frei vor dem Fenster. Fenster: oben von x 712 bis 1404 bei y 184, die rechte Kante läuft schräg nach (1490, 1080). Du stehst rechts unten. Für den Faden aus seinem Rücken (4.65) gibt es `behind: (c) => …`: Das malt zwischen Raum und Riese, in seiner Tiefe.
+- `doorOn(…, { lever })`: Größe der Klinke, Standard 1. Das Türblatt blendet sich beim Herauswachsen über drei Bilder ein. `darkness()` kann `by: 'multiply'` und `except`.
+- `onTheTable()` und `lightHands()` in `lib/hook2_parts.mjs` zeigen, wie Brille und leere Handschuhe jetzt aussehen (gebraucht in 5.30).
+- Der Lichtpunkt auf `thread()` schwillt seit dem 31.12. weich an und sinkt weich ein.
+
+## E · Fallen im Bausatz (aus der Kritik am Hook, 31.12.)
+- `sh()` mit halber Deckkraft zieht eine Haarlinie, wenn die Startlinie in der Form liegt: Startlinie nach außen legen.
+- `destination-out` schneidet falsch ab, wenn dazu ein gedrehtes `sh()` oder ein `clip()` auf derselben Seite kommt: Maske auf einer eigenen Seite malen.
+- `giant(… mode: 'flat')` zeichnet nicht, was er hält.
+- `castShadow()` wird zum dünnen Strich, wenn das Licht von der Seite kommt.
+- `freeze()` auf einer Seite, die je Bild nur einmal gezeichnet wird, kostet nur Zeit (100 bis 150 ms).
+- Der Schlüssel von `pixels()` und `memo()` darf nichts enthalten, was sich mit der Kamera ändert, sonst wird das Bild jedes Mal neu gemalt.
+- Ein Lauf über weit verstreute Einzelbilder aus vielen Szenen wuchs auf 14 GB. Höchstens zehn solcher Bilder je Lauf, nie zwei Läufe zugleich.
 - Kandidaten für den gemeinsamen Bausatz, liegen in `lib/hook_parts.mjs` und `lib/hook2_parts.mjs`: flyer, lensOf, darkness, lightCone, bent, once, beams, outOfFocus.
+
+## F · Bausteine aus den fertigen Stationen (31.12.)
+Neu heißt hier immer: eine Option, ohne die alles aussieht wie vorher.
+- **Riese:** `giant({ close: true })` gibt jedem Fingerglied Licht und Schatten, die Arme werfen Schatten auf die Beine. Für jede Nahaufnahme nehmen. `bedroom({ thump })`. In seinem Visier bei `stillThere()` winkt dein Spiegelbild mit `wave` und `sway`.
+- **Menschen am Steuer:** `pilot({ wear, knit, wash, peeks })`: eigene Kleidung mit Kragen und Nähten statt nackter Rücken.
+- **Dinge:** `goggles({ big: true, hands: 0..1 })` (für 5.30) · `mango({ ripe, leaf })` · `foldAndPat({ freeHand })` · `patTowel({ alone: 'shadow' })`.
+- **Schilder** `lib/s1a_parts.mjs`: `productSign` (WASHES · FOLDS · SCRUBS, 5.50) · `nameTag` (4.66 bis 4.69, 5.27) · `garland`, `foam`, `step16`, `through`, `tipOver`.
+- **Kindertuch mit Ohren** `lib/s2a_parts.mjs`: `childTowel(ctx, x, y, w, { hood })` liegt da · `childHood(ctx, x, y, h, { t, part: 'behind'|'front', lift, shine, back })` auf dem Kopf (4.72 bis 4.79) · `childCurtain(ctx, x, y, w, h, { t, open })` als Vorhang der Höhle (5.04) · `goldenWindow(ctx, t)` und `closeTowel` für das Milchglasfenster (5.45, 5.46).
+- **Berggrat** `lib/ridge.mjs`: `ridge, crest, slope, peak, sign`, Ausgangslage `HOME` (5.12, 5.13).
+- **Gussrahmen** `lib/sprue.mjs`: `sprue(ctx, x, y, w, { parts: FIVE, gone, snip, grown })`, `sprueAt()` (5.36).
+- **Weiche Hand** `lib/s2b_parts.mjs`: `softHandScene(ctx, t, { yours, squeeze, lamp, cam, extra, her })`. Haltung und Blick von 2.56: `softHandScene(ctx, t, { yours: 1, squeeze: 0.6 * Math.sin(t * 3.4), lamp: 1, cam: [0, -10, 1.03] })`, `SOFT_AT` = { x: 800, y: 742, size: 800 } (5.10, 5.11).
+- **Türenwand** `lib/doorwall.mjs`: `endlessWall({ cam: { x, y, size, yaw, px }, hour: 'dusk'|'morning'|0..1, open, bell, rung, who })` gibt `{ at, flat, draw }`, Tür (0,0) ist deine blaue. `open`, `bell`, `rung`, `who` sind Zahl oder `(i, j) => …`. Klingel nah: `bellPlate(ctx, x, y, w, { text, lit, press })`, `plateButton` (5.54 bis 5.58).
+- **Henrys Zimmer** `lib/henry.mjs`: `henryRoom({ view: 'side'|'room'|'floor'|Kamera, hour, lamp, door, him, nod, inDoor, sun })` gibt `{ S, at, back, bed, dark }`. 5.01: `view: lampCamera([930, 425, 60])`, `dark(ctx, 1)` lässt nur die Lampe übrig, `betweenViews(a, b, u)` fährt zwischen zwei Kameras. Platz für die Höhle aus Decken: `at.cave`. Dazu `henryPillow, henryCeiling, henryLamp`.
+- **Rollstühle** `lib/s4a_parts.mjs`: `chairSide, chairBack, chairAbove` mit `kind: 'brenda'|'georgena'`.
+- **Eigene Seite:** `onItsPage(ctx, draw)`, `framed(ctx, umriss, draw)`, `cornered(ctx, draw, dunkel)`, `asPicture(ctx, [x, y, w, h], alpha, draw)` in `lib/s2b_parts.mjs`.
+
+## G · Fallen aus Bau und Kritik der Stationen (31.12.)
+**Im Code**
+- `sh()` deckt an und hinter seiner Startlinie voll, zwei übereinander addieren sich.
+- `destination-out` nach Verschieben oder Vergrößern löscht nur ein Viertel: auf einer eigenen Seite malen.
+- Eine Zeichnung aus mehreren Schichten mit `globalAlpha` ausblenden macht sie grau. Erst alles auf eine Seite, dann die Seite ausblenden.
+- `trace()` hat kein `beginPath` · `blob()` macht Schleifen, wenn zwei Punkte fast aufeinander liegen · `form()` gibt kein Licht, wo sich ein Umriss verkehrt herum selbst überdeckt.
+- Die Zeichenfläche verliert manchmal für ein einziges Bild den inneren von zwei verschachtelten `clip()`, dann ist eine Fläche falsch gefüllt. Figuren in Rahmen, Fenstern und Spiegeln zuerst auf eine eigene Seite (`framed`, `onItsPage`). Suchen mit `/tmp/claude-0/f126/s3/blitz.py film.mp4 <Start>`.
+- Der häufigste Grund für einen Helligkeitssprung an der Naht ist die fehlende Vignette in einem der beiden Bilder (`cornered`).
+- Kleines, das in einem Bild da ist und im nächsten fehlt, finden `pruefen.mjs` und `pruefen.py` nicht. Dafür `plopp.py`, `plopp3.py` in `/tmp/claude-0/f126/kritik/s2a-r1/` und `zurueck.py`, `einmal.py` in `/tmp/claude-0/f126/kritik/s1a-r1/ansicht/`.
+- `z.rect()` und danach `z.arc()` ohne `moveTo` zieht einen Keil. Durchsichtige Striche aus Einzelstücken bekommen Perlen, wo sie sich überdecken: `ribbon()` in `lib/hook2_parts.mjs`.
+- Was wegfliegt und wieder ansetzt, muss in Ort und Größe genau zum festen Teil passen. `film.mjs` vergrößert jedes Bild ein wenig: Koordinaten aus `at` nehmen, nicht aus einem Standbild ablesen. Eine Kamerafahrt gehört in `asOne`.
+- Eine Option, die erst ab einem Schwellenwert etwas zeichnet (`open > 0.05 ? light : 0`, `if (!holding) shadow(…)`), lässt es aufblitzen. Immer über eine kurze Strecke einblenden.
+- Vorschauen nur mit gleich kodierten Vorschauen vergleichen. Stückweise gerenderte Vorschauen an ganzen Bildnummern schneiden, sonst laufen sie um einige Bilder weg.
+
+**Im Bild: Das haben die Kritiker in jedem Teil beanstandet. Geh deine Bilder damit durch, bevor du abgibst.**
+1. **Übergang als Doppelbild.** Zwei Räume liegen durchsichtig übereinander, ein Mensch oder der Riese steht als Geist da. Richtig: Ein Ding aus dem alten Bild wächst, klappt, dreht sich oder wird weggezogen und deckt dabei immer. Oder die Kamera fährt wirklich dorthin.
+2. **Kreisblende als Notlösung.** Höchstens zwei in einem Teil.
+3. **Etwas ist von einem Bild aufs andere da oder weg:** Hand, Bürste, Schrift, Faden, Schatten. Alles kommt von irgendwoher und geht irgendwohin.
+4. **Mehrere Bilder fast schwarz oder leer** mitten im Übergang.
+5. **Der Satz steht nur auf einem Schild.** Ohne Schrift muss man ihn am Hauptding sehen: Es tut, was der Satz sagt, genau auf dem Wort.
+6. **Die falsche Farbe.** Gelb ist immer du. Bernstein ist der Mensch im Roboter, Cyan die Software. Ein gelber Ärmel an fremden Händen gibt eine falsche Antwort.
+7. **Dinge schweben** auf einer Farbfläche ohne Ort, Tisch, Hand oder Schatten.
+8. **Hände:** zwei rechte Hände ineinander, Ärmel als Stümpfe, ein Arm als Stab ohne Ellbogen, ein Werkzeug quer zur Schnittebene, die wichtige Hand vom Bildrand abgeschnitten.
+9. **Größen:** Mango so groß wie ein Kürbis, das Wichtigste nur 30 px klein, Schrift unter den Untertiteln (unter y 930 nichts Wichtiges).
+10. **Zu kurz:** ein Bild unter 1,5 s Ruhe, Schrift unter 0,8 s frei lesbar.
+
+## H Schnittstellen zwischen 4b, 5a und 5b (31.12., entstehen gerade)
+
+4b schreibt diese Dateien **als Erstes**, in der ersten halben Stunde, mit genau diesen Namen und Optionen. 5a und 5b lesen sie nur und bauen die Bilder, die sie brauchen (5.04, 5.37), zuletzt. Fehlt dann noch etwas: nicht nachbauen, sondern in der Abgabe melden.
+
+- `lib/tokyo.mjs`, der kleine helle Roboter aus Tokio
+  - `little(ctx, x, y, h, { yaw, turn, nod, tilt, eyes, wave, sway, look, sign, l, r, shade, flat, only })`: `x, y` ist die Mitte seiner Unterseite, `h` die ganze Höhe. `eyes` 0 bis 1 (dunkel bis wach), `wave` 0 bis 1 (Flossenarm grüßt).
+  - `littleAt(x, y, h, options)` gibt `{ eyes: [[x, y], [x, y]], eyeSize: [rx, ry], chest: { x, y, scale } }` zurück, damit andere darauf zielen können.
+  - `twoEyes(ctx, x, y, w, { glow, inside(ctx, i) })`: nur seine zwei Augen, groß. `x, y` ist die Mitte zwischen ihnen, `w` der Abstand ihrer Mitten. In 4.57 ist `w` 680, also Mitten bei (620, 460) und (1300, 460). `inside` malt in das Auge `i`.
+- `lib/s4b_parts.mjs`
+  - `girl(ctx, x, y, h, { pose, yaw, reach, hood, t, l, r, shade, flat })`: das Mädchen in Flieder, `pose` ist 'stand', 'sit', 'push', 'hide' oder 'hold'. `hood` 0 bis 1 ist das Tuch mit den Ohren aus `lib/s2a_parts.mjs`.
+  - `toys(ctx, x, y, s, { t, which, fall })`: die drei Stofftiere. `ball(ctx, x, y, r, { turn })`: der Ball.
+- `lib/joins.mjs`: `joins['5.29']` schreibt 5b (Kette wird Faden), 5a benutzt es. Pixel in `MOTION.md`, „Nähte“.

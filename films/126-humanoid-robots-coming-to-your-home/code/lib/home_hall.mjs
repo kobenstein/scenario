@@ -297,15 +297,15 @@ function outdoors(ctx, S, glow) {
 }
 
 /**
- * hall({ view, cam, light, open, glow, chain, swing, handle, rim, ray, rayTo, jacket, rung })
+ * hall({ view, cam, light, open, glow, chain, swing, handle, rim, ray, rayTo, jacket, rail, stand, edge, rung })
  * view: 'hall' the whole hall, stairs left, hooks right · 'door' close to the lock, peephole at (1180, 430) · 'hooks' jacket and umbrella stand beside the door · 'gap' from the left through the gap, for a door on its chain
  * light: see bath() · open 0..1 towards us, glow = colour of the light outside: 'gold' | 'amber' | 'moon' | 'cyan' | 'dark'
  * chain 1 on … .35 pulled back to the hole … 0 hangs, swing -1..1 while it hangs. From .35 up it stops the door at HALL.ajar · handle 0..1 pressed · rim 0..1 light in the cracks around the shut door
- * ray 0..1 light through the peephole, rayTo [x, y] px where it ends · jacket false = the hook is empty, or { swing } · rung = seconds since the bell rang
+ * ray 0..1 light through the peephole, rayTo [x, y] px where it ends · jacket false = the hook is empty, or { swing } · rail false = no hooks on the wall, stand false = no umbrella stand · edge = another colour for the edge of the open leaf · rung = seconds since the bell rang
  * → { S, L, at, back(ctx, t, through), shadow(ctx, who, draw), front(ctx) }. through(ctx) draws who stands outside, clipped to the opening. front is empty: put something of your own there.
  *   at.you, at.giant { x, y, h } · at.handle, at.peephole, at.lock, at.post, at.knob, at.hook, at.stand, at.threshold, at.newel { x, y, k } · at.door { x0, y0, x1, y1 } · at.onLeaf(u, v, out) metres from the hinge → [x, y] · at.step(i) front edge of step i
  */
-export function hall({ view = 'hall', cam = {}, light = 'night', open = 0, glow = 'gold', chain = 1, swing = 0, handle = 0, rim = 0, ray = 0, rayTo = null, jacket = true, rung = null } = {}) {
+export function hall({ view = 'hall', cam = {}, light = 'night', open = 0, glow = 'gold', chain = 1, swing = 0, handle = 0, rim = 0, ray = 0, rayTo = null, jacket = true, rail = true, stand = true, edge = null, rung = null } = {}) {
   const room = openRoom('hall', VIEWS, { view, cam, light });
   const { S, L, point, figure } = room;
   const Z = ROOM.back;
@@ -375,7 +375,7 @@ export function hall({ view = 'hall', cam = {}, light = 'night', open = 0, glow 
     }
     // the open leaf stands against the light: darker, with a glowing edge
     const tones = { dark: mixHex(L.door.dark, P.ink, 0.25 * flood), base: mixHex(L.door.base, L.door.dark, 0.45 * flood), lit: mixHex(L.door.lit, L.door.base, 0.45 * flood), brass: L.brass };
-    paintLeaf(ctx, leaf, tones, { light: 1, handle, edge: mixHex(L.door.lit, outside[3][1], flood) });
+    paintLeaf(ctx, leaf, tones, { light: 1, handle, edge: edge ? mixHex(L.door.lit, edge, clamp(4 * flood)) : mixHex(L.door.lit, outside[3][1], flood) });
     drawChain(ctx, S, leaf, chain, swing, L.brass);
   }
 
@@ -393,10 +393,10 @@ export function hall({ view = 'hall', cam = {}, light = 'night', open = 0, glow 
     back(ctx, t = 0, through = null) {
       layers(ctx, (is) => room.paint(ctx, `room ${is ? glow : 'shut'}`, [WALL, CEILING, LEFT, RIGHT, FLOOR], paintHall(is, glow)));
       drawDoor(ctx, through);
-      layers(ctx, (is) => room.thing(`hooks ${is ? glow : 'shut'}`, { x: [2.05, 3.95], y: [0.6, 1.95], Z: HOOKS.Z }, hooks(is, glow)).draw(ctx));
+      if (rail) layers(ctx, (is) => room.thing(`hooks ${is ? glow : 'shut'}`, { x: [2.05, 3.95], y: [0.6, 1.95], Z: HOOKS.Z }, hooks(is, glow)).draw(ctx));
       const edge = mixHex(L.cool, GLOW[glow][3][1], flood);
       if (jacket) S.on(ctx, HOOKS.x, HOOKS.Z - 0.05, (c) => jacketOnHook(c, L, { edge, swing: jacket.swing ?? 0 }), HOOKS.y - 0.03);
-      S.on(ctx, STAND.x, STAND.Z, (c) => umbrellaStand(c, L, { edge }));
+      if (stand) S.on(ctx, STAND.x, STAND.Z, (c) => umbrellaStand(c, L, { edge }));
       if (stairs) layers(ctx, (is) => room.paint(ctx, `stairs ${is ? glow : 'shut'}`, [STAIRS], paintStairs(is, glow)));
       if (ray > 0) {
         const [x, y] = leaf(half, LEAF.peephole);

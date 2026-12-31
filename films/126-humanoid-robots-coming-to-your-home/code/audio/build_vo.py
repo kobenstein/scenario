@@ -21,7 +21,7 @@ LEAD, END_SCREEN = 0.6, 15.0
 END_TAIL = float(os.environ.get('END_TAIL', 16.0))   # seconds from the last VO word to the end of the film (END_SCREEN of it is the end screen)
 PAUSE, GAP_SUB, GAP_SECTION = 1.2, 0.75, 1.3
 CLIP_IN, CLIP_OUT = 0.9, 0.9   # air before / after a clip slot (the quote cards had 0.9 s too)
-CLIP_DUR = {'C5': 6.5, 'C4': 8.0, 'C7': 9.0, 'C10': 9.0, 'C3': 9.0, 'C2': 8.0, 'C8': 8.0, 'C1': 11.0}   # placeholder lengths, estimated from the captions
+CLIP_DUR = {'C5': 6.5, 'C4': 8.0, 'C7': 9.0, 'C3': 9.0, 'C2': 8.0, 'C8': 8.0, 'C1': 11.0}   # placeholder lengths, estimated from the captions
 PLACEHOLDER = os.environ.get('CLIP_PLACEHOLDER') == '1'
 MODE = {s['id']: ('clip' if os.path.exists(f"{CW}/{s['id']}.wav") or PLACEHOLDER else 'ersatz') for s in SEG if s.get('slot')}
 ERSATZ_SLOTS = {}

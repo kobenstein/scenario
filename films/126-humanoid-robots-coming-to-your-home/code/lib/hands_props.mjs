@@ -86,13 +86,18 @@ export const phone = makeThing({ long: 790, upright: true }, (c, { tilt, turn, l
   return outline;
 });
 
-/** A reporter's microphone, its head at +x. foam = its colours */
-export const microphone = makeThing({ long: 1240, hold: [-250, 0], middle: [0, 0] }, (c, { tilt, turn, light, shade, flat, foam = ['#39408c', '#8fa3f5', '#151a4a'] }) => {
+/** The foam on its head without corners, as rings of turnedBody() */
+const ROUND = Array.from({ length: 26 }, (_, i) => {
+  const angle = ((147 - 5.6 * i) * Math.PI) / 180;
+  return [405 + 201 * Math.cos(angle), 180 * Math.sin(angle)];
+});
+/** A reporter's microphone, its head at +x. foam = its colours · round = true: the foam without corners, for a picture that it fills */
+export const microphone = makeThing({ long: 1240, hold: [-250, 0], middle: [0, 0] }, (c, { tilt, turn, light, shade, flat, foam = ['#39408c', '#8fa3f5', '#151a4a'], round = false }) => {
   const view = space({ tilt, turn });
   const more = { light, shade, flatColour: flat };
   const handle = () => turnedBody(c, view, [[-620, 42], [-612, 54], [-590, 62], [-300, 72], [100, 88], [190, 96]], { colours: DARK, end: DARK, ...more });
   const collar = () => turnedBody(c, view, [[176, 96], [186, 108], [238, 114], [250, 104]], { colours: STEEL, end: STEEL, ...more });
-  const head = () => turnedBody(c, view, [[244, 98], [270, 138], [320, 168], [400, 180], [480, 168], [550, 128], [592, 74], [606, 28]], { colours: foam, end: null, ...more });
+  const head = () => turnedBody(c, view, round ? ROUND : [[244, 98], [270, 138], [320, 168], [400, 180], [480, 168], [550, 128], [592, 74], [606, 28]], { colours: foam, end: null, ...more });
   if (tilt < 0) {
     head();
     collar();
@@ -333,20 +338,36 @@ export const plateDish = makeThing({ long: 1300 }, (c, { tilt, light, shade, fla
   return outline;
 });
 
-/** A mango. cut 0..1: how much of its cheek is sliced off from the +x end, the slices fall over */
-export const mango = makeThing({ long: 640 }, (c, { light, shade, flat, cut = 0 }) => {
-  const SKIN = ['#e8923a', '#ffd97a', '#a2502c'];
-  const whole = closed([[-320, 20], [-270, -120], [-120, -196], [70, -206], [240, -140], [318, -10], [280, 116], [120, 186], [-90, 192], [-250, 136]], 90);
+const FRECKLES = Array.from({ length: 30 }, (_, i) => [((i * 0.7549) % 1) * 560 - 280, ((i * 0.5698) % 1) * 330 - 165, 3.2 + ((i * 7) % 4) * 1.1]);
+/**
+ * A mango. cut 0..1: how much of its cheek is sliced off from the +x end, the slices fall over
+ * ripe = true: slimmer, with a red cheek, light freckles, a stem at the −x end and a leaf on it, so nobody takes it for a pumpkin · leaf: false leaves the leaf out
+ */
+export const mango = makeThing({ long: 640 }, (c, { light, shade, flat, cut = 0, ripe = false, leaf = true }) => {
+  const SKIN = ripe ? ['#f0a53a', '#ffe08a', '#a8463a'] : ['#e8923a', '#ffd97a', '#a2502c'];
+  const whole = closed(ripe
+    ? [[-306, -26], [-296, -108], [-196, -178], [-20, -196], [170, -160], [296, -64], [322, 24], [262, 104], [96, 158], [-110, 170], [-262, 118], [-312, 44]]
+    : [[-320, 20], [-270, -120], [-120, -196], [70, -206], [240, -140], [318, -10], [280, 116], [120, 186], [-90, 192], [-250, 136]], 90);
   const at = mix(330, -40, cut);
+  if (ripe && !flat) {
+    if (leaf) {
+      form(c, closed([[-326, 0], [-372, -92], [-352, -214], [-262, -330], [-232, -206], [-262, -88]], 60), '#2f7d5a', ...plateLight([[-372, -330], [-232, -330], [-232, 0], [-372, 0]], light, ['#2f7d5a', '#a8d078', '#174a4a'], shade));
+      form(c, [[-322, -14], [-306, -110], [-268, -300], [-262, -300], [-296, -110], [-312, -10]], '#cfe08a');
+    }
+    form(c, closed([[-296, -14], [-338, -20], [-344, 6], [-298, 22]], 24), '#6b4a34');
+  }
   c.save();
   if (cut > 0) {
     c.beginPath();
     c.rect(-400, -300, at + 400, 600);
     c.clip();
   }
-  form(c, whole, flat ?? SKIN[0], ...(flat ? [] : [...plateLight(whole, light, SKIN, shade), orb(-210, 60, 190, '#6f9a4a', 0.55, 1.2)]));
+  form(c, whole, flat ?? SKIN[0], ...(flat ? [] : ripe
+    ? [...plateLight(whole, light, SKIN, shade), orb(-150, -150, 330, '#cf3f45', 0.95, 0.9), orb(-290, 60, 170, '#6f9a4a', 0.75, 1.2), (q) => { q.fillStyle = 'rgba(255, 240, 180, .55)'; q.beginPath(); for (const [x, y, r] of FRECKLES) { q.moveTo(x + r, y); q.arc(x, y, r, 0, 7); } q.fill(); }]
+    : [...plateLight(whole, light, SKIN, shade), orb(-210, 60, 190, '#6f9a4a', 0.55, 1.2)]));
   c.restore();
-  const high = 200 * Math.sqrt(Math.max(0, 1 - (at / 322) ** 2));
-  if (cut > 0) form(c, closed([[at, -high], [at + 0.2 * high, 0], [at, high], [at - 0.2 * high, 0]], 48), flat ?? '#ffc23c', !flat && orb(at, 0, high * 0.7, '#fff0a0', 0.9));
+  const high = (ripe ? 176 : 200) * Math.sqrt(Math.max(0, 1 - (at / 322) ** 2));
+  const middle = ripe ? -14 : 0;
+  if (cut > 0) form(c, closed([[at, middle - high], [at + 0.2 * high, middle], [at, middle + high], [at - 0.2 * high, middle]], 48), flat ?? '#ffc23c', !flat && orb(at, middle, high * 0.7, '#fff0a0', 0.9));
   return whole;
 });
