@@ -13,7 +13,7 @@ import { worn } from './hands_together.mjs';
 import * as home from './home.mjs';
 import { CHAIN } from './home_hall.mjs';
 import { humanInside, productSign } from './s1a_parts.mjs';
-import { bellOf, bellPlate, endlessWall, plateButton } from './doorwall.mjs';
+import { bellOf, bellPlate, endlessWall, plateButton, styleAt } from './doorwall.mjs';
 import { youInside } from './s3_parts.mjs';
 import { closeTowel, counter, dust, FOLD_AT, goldenWindow } from './s2a_parts.mjs';
 import { asPicture, faded, framed, onItsPage, placed, pointBetween, veil, within } from './s2b_parts.mjs';
@@ -966,11 +966,13 @@ function finishedPile(ctx, sec) {
 export function besideYou(ctx, t, { hers, yours, near = 0, close = -1 }) {
   const mine = (c) => placed(c, [mix(YOURS.x, WAITS.x, near), mix(YOURS.y, WAITS.y, near)], mix(1, WAITS.k, near), [YOURS.x, YOURS.y], (q) => yourFold(q, yours));
   if (near >= 1) { closeTowel(ctx, t, close); onItsPage(ctx, mine); return; }
-  const front = lin(FOLD.laid - 0.01, FOLD.laid + 0.2, hers); // from then on foldAndPat() paints the hand before the cloth
-  const opens = near <= 0 && front > 0 && front < 1;
+  const free = s2(lin(FOLD.laid - 0.06, FOLD.over - 0.05, hers)) >= 0.02; // from then on foldAndPat() paints the hand before the cloth
+  const front = lin(FOLD.laid - 0.01, FOLD.laid + 0.2, hers);
+  const opens = near <= 0 && free && front < 1;
   const up = HIGHER * s2(lin(0, 0.4, near));
   const seen = (draw, c = ctx) => placed(c, [ASIDE * near, -up], 1, [0, 0], draw);
   const folds = (c, more) => foldAndPat(c, ...FOLD_AT, hers, { ...HERS, ...more });
+  const otherHand = (c) => framed(c, rect(-60, 300, 230, H), (q) => folds(q, { freeHand: () => {} })); // nothing of the cloth lies in this field
   let his = null;
   if (near > 0) {
     const soft = s2(lin(0.25, 0.8, near));
@@ -979,11 +981,13 @@ export function besideYou(ctx, t, { hers, yours, near = 0, close = -1 }) {
     if (soft > 0) asOne(ctx, 1 - soft, (c) => seen(room, c)); else seen(room);
     seen((c) => folds(c, { freeHand: (x, y, size, options) => { his = { x: x + ASIDE * near, y: y - up, size, options }; }, second: false }));
     const away = s2(lin(0, 0.4, near));
-    if (away < 1) placed(ctx, [-260 * away, 0], 1, [0, 0], (c) => framed(c, rect(-60, 300, 230, H), (q) => folds(q, { freeHand: () => {} }))); // she takes her other hand away
+    if (away < 1) placed(ctx, [-260 * away, 0], 1, [0, 0], otherHand); // she takes it away
   } else {
     kitchen(ctx, t, 0);
-    if (opens) onItsPage(ctx, (c) => folds(c, { freeHand: (...hand) => letsGo(c, front, ...hand) }));
-    else folds(ctx);
+    if (opens) { // the shadow of her palm comes with it, bit by bit
+      onItsPage(ctx, (c) => folds(c, { second: false, shade: 0.8 * front, cloth: { shade: 0.7 }, freeHand: (x, y, size, options) => letsGo(c, front, x, y, size, { ...options, shade: 0.8 }) }));
+      otherHand(ctx);
+    } else folds(ctx);
   }
   seen((c) => faded(c, 1 - 2 * near, (q) => dust(q, t, { from: [250, 20, 1600, 700], count: 34, stir: [], at: [660, 640], alpha: 0.8 })));
   if (his) {
@@ -1185,7 +1189,7 @@ function paperBits(ctx, t) {
     faded(ctx, Math.min(lin(104, 160, y), lin(884, 830, y)), (c) => placed(c, [x + 26 * Math.sin(0.9 * t + i), y], 1, [0, 0], (q) => form(q, rect(-w / 2, -0.8 * w * Math.abs(Math.cos(spin * t + i)) - 1, w / 2, 1), ['#fff3da', '#5d80e6', '#e58c5c', '#3fa3a8', '#a868b8'][i % 5]), 0.7 * Math.sin(1.1 * t + 2 * i)));
   }
 }
-const TOWN = { x: 1070, y: 120, w: 850, h: 680 }; // painted far beyond the window, for the way out there
+const TOWN = { x: 854, y: 120, w: 1066, h: 680 }; // painted far beyond the window, for the way out there
 /** The front of the hospital, seen from its bright window, in px of the painted town: its edges, the way from window to window, half a window */
 const FRONT = { left: -139, right: 83, roof: -65, foot: 485, across: 43, down: 25, w: 12, h: 6 };
 /** The night in the window. near = painted finer, for the way out there · hospital false = its place is empty */
@@ -1194,7 +1198,7 @@ const outThere = (near, hospital = true) => still(`night out there${near ? ', ne
   c.translate(-TOWN.x, -TOWN.y);
   const chance = prng(5);
   for (let i = 0; i < 70; i++) form(c, (z) => z.arc(TOWN.x + TOWN.w * chance(), TOWN.y + 280 * chance(), 0.8 + 1.3 * chance(), 0, 7), rgba('#ffffff', 0.7));
-  for (let i = 0; i < 16; i++) { const [x, h] = [1076 + 54 * i, 70 + 90 * chance()]; form(c, rect(x, 628 - h, x + 58, 820), '#1b1c5c', sh(x, 0, x + 60, 0, '#3f3f96', 0.6)); }
+  for (let i = 0; i < 20; i++) { const [x, h] = [860 + 54 * i, 70 + 90 * chance()]; form(c, rect(x, 628 - h, x + 58, 820), '#1b1c5c', sh(x, 0, x + 60, 0, '#3f3f96', 0.6)); }
   if (!hospital) return;
   const { left, right, roof, foot, across, down, w, h } = FRONT;
   c.translate(FAR_ROOM[0], FAR_ROOM[1]);
@@ -1255,10 +1259,13 @@ function theRoom(ctx, t, near, him, up) {
   const [left, top] = seen(PANES[1][0], PANES[1][1]);
   const [right, foot] = seen(PANES[1][2], PANES[1][3]);
   const inside = left > 0 || top > 0 || right < W || foot < H;
-  if (inside) placed(ctx, [ax, ay], past, FAR_ROOM, (c) => {
-    c.drawImage(birthdayRoom(), 0, 0);
-    for (let i = 0; i < 9; i++) { const [x, y] = [70 + 150 * i, 128 + 26 * Math.sin((i * Math.PI) / 2) ** 2]; halo(c, x, y + 10, 76, '#ffd58a', 0.5 + 0.12 * Math.sin(2 * t + 1.7 * i), { grain: 0.3 }); form(c, (q) => q.arc(x, y + 10, 13, 0, 7), '#fff0c4', orb(x, y + 8, 13, '#ffffff', 0.8)); form(c, rect(x - 1, 92, x + 1, y), '#5a4696'); }
+  const room = (c) => placed(c, [ax, ay], past, FAR_ROOM, (q) => {
+    q.drawImage(birthdayRoom(), 0, 0);
+    for (let i = 0; i < 9; i++) { const [x, y] = [70 + 150 * i, 128 + 26 * Math.sin((i * Math.PI) / 2) ** 2]; halo(q, x, y + 10, 76, '#ffd58a', 0.5 + 0.12 * Math.sin(2 * t + 1.7 * i), { grain: 0.3 }); form(q, (z) => z.arc(x, y + 10, 13, 0, 7), '#fff0c4', orb(x, y + 8, 13, '#ffffff', 0.8)); form(q, rect(x - 1, 92, x + 1, y), '#5a4696'); }
   });
+  const dusk = 0.75 * s2(lin(0.1, 0.5, near)); // its light stays behind us, or the bright bars would flash past the night
+  if (inside && dusk > 0) onItsPage(ctx, (c) => { room(c); c.globalCompositeOperation = 'source-atop'; veil(c, '#1b1a5c', dusk); });
+  else if (inside) room(ctx);
   const glow = (86 + 5 * Math.sin(2.2 * t)) * zoom ** 0.7;
   if (up > 0) onBoard((c) => namedSign(c, { up: tips, glow: mix((glow * TO_BOARD) / zoom, 300, tips) }));
   else halo(ctx, ax, ay, glow, '#ffcf70', 0.9, { grain: 0.3 });
@@ -1355,12 +1362,14 @@ const EMPTY_SIGN = signSpot(1, 1);
 const PUSHED = [[1, 0], [1, 3], [2, 1], [2, 3]]; // left, right, left, right, so that every hand is seen whole
 const BOARD = { left: 700, top: 130, w: W + 800, h: H + 460 }; // it is painted beyond the frame, for the way in
 const TO_BOARD = NAME_SIGN[2] / FAR_ROOM[2]; // px of 5.49 for one px of the painted town, when the camera has arrived there
-/** The outline of the front while it tips back, up 0..1: the axis is x 960 all the time. → { roof, foot } = height in the picture, wide(y) = half its width there */
+/** The outline of the front while it tips back, up 0..1: its edges turn at the height of the bright window, the axis is x 960 all the time. → { roof, foot } = height in the picture, wide(y) = half its width there */
 function frontAt(up) {
   const edge = (k) => [1130 * k, 1010 - 760 * (1 - k) * 1.55 + 130 * k];
-  const half = ((FRONT.right - FRONT.left) / 2) * TO_BOARD;
-  const [[top, roof], [low, foot]] = [[[half, NAME_SIGN[1] + FRONT.roof * TO_BOARD], edge(0.03)], [[half, 2400], edge(1.25)]].map(([a, b]) => pointBetween(a, b, up));
-  return { roof, foot, wide: (y) => mix(top, low, (y - roof) / (foot - roof)) };
+  const [[x0, y0], [x1, y1]] = [edge(0.03), edge(1.25)];
+  const lean = (x1 - x0) / (y1 - y0);
+  const window = NAME_SIGN[1];
+  const half = mix(((FRONT.right - FRONT.left) / 2) * TO_BOARD, x0 + (window - y0) * lean, up);
+  return { roof: mix(window + FRONT.roof * TO_BOARD, y0, up), foot: mix(2400, y1, up), wide: (y) => half + (y - window) * lean * up };
 }
 /**
  * Sign r, c on the way: { x, y, half, k } = its middle, half its width, its scale. up 0 = a window, one floor below the other
@@ -1377,8 +1386,10 @@ function signOnTheWay(r, c, up) {
     const grown = s2(lin(0.2, 1, up));
     return { x: 960 + ((x - 960) * now.wide(high)) / then.wide(y), y: high, half: half * grown, k: k * grown };
   }
-  const front = [NAME_SIGN[0] + FRONT.across * (c - NAMED[1]) * TO_BOARD, NAME_SIGN[1] + FRONT.down * (NAMED[0] - r) * TO_BOARD];
-  return { x: mix(front[0], x, up), y: mix(front[1], y + 900 * (floor - r), up), half: mix(FRONT.w * TO_BOARD, half, up), k: mix((FRONT.h * TO_BOARD) / 58, k, up) };
+  const [low, large] = [mix(NAME_SIGN[1] + FRONT.down * (NAMED[0] - r) * TO_BOARD, y + 2700 * (floor - r), up), mix((FRONT.h * TO_BOARD) / 58, k, up)];
+  const middle = (FRONT.left + FRONT.right) / 2;
+  const share = mix((FRONT.across * (c - NAMED[1]) - middle) / (FRONT.right - middle), (x - 960) / (1130 * k), up); // of half the front, so that no window leaves the wall
+  return { x: 960 + share * frontAt(up).wide(low + 130 * large * up), y: low, half: mix(FRONT.w * TO_BOARD, half, up), k: large };
 }
 /** Bells and empty signs up to the sky. up 0..1 = the front of the hospital tips back until we stand at its foot; the light goes from the bright window into all the others */
 function bellBoard(ctx, up = 1) {
@@ -1581,8 +1592,8 @@ export function itsMe(ctx, t, { ring = -1, comes = 1, touch = 1, words = [0, 0],
 /** 5.51 → 5.52: he goes under in the night, only his little door stays, and it is your front door */
 export const doorIsYours = (ctx, u, before, after) => onlyThis(ctx, u, before, after, { from: DOOR_BARE, to: FRONT_DOOR, outline: () => rect(-1, -1.76, 1, 1.76), dusk: '#17206a', ride: [0, 0.6], sink: [0.05, 0.42], becomes: [0.22, 0.52], rise: [0.44, 0.96] });
 /** Your coat from behind at the end of itsMe(), your coat from the front in the door outside: [middle x, y, width] */
-export const COAT_BACK = [604, 930, 120];
-export const COAT_FRONT = () => { const { x, y, h } = endlessWall({ cam: wallCam(0) }).at(0, 0); return [x + 0.07 * h, y - 0.17 * h, 0.075 * h]; };
+export const COAT_BACK = [607.7, 930, 120]; // on the seam, and there the zip of the front takes over
+export const COAT_FRONT = () => { const { x, y, h } = endlessWall({ cam: wallCam(0) }).at(0, 0); return [x + 0.0649 * h, y - 0.17 * h, 0.075 * h]; };
 
 // ═════════════════════════ 5.54 to 5.56 · everybody ═════════════════════════
 const GUESTS = ['brenda', 'brian', 'georgena', 'sisterOne', 'henry', 'aya', 'granddaughter', 'engineer', 'chennai', 'sisterTwo'];
@@ -1592,28 +1603,32 @@ const waiting = (name, side) => still(`waits ${name} ${side}`, (c) => personF(c,
 /** Where your door is on the wall while the camera goes back, far 0..1: height of a door in px */
 const wallCam = (far) => ({ x: 0.0, y: mix(0, 0.12, far), size: Math.exp(mix(Math.log(700), Math.log(172), far)), px: [mix(960, 900, far), mix(560, 610, far)] });
 /**
- * far 0..1, or cam = a camera of endlessWall() · gold 0..1 = the wall · you 0..1 = you wave from your door · bell(i, j), open(i, j) 0..1, rung(i, j) = seconds
+ * far 0..1, or cam = a camera of endlessWall() · gold 0..1 = the wall · bell(i, j), open(i, j) 0..1, rung(i, j) = seconds
+ * went(i, j) 0..1 = who rang goes in: over the threshold, then to the right behind the frame
  */
-export function everybodysDoor(ctx, t, { far, cam = wallCam(far), gold = 0, you = 1, bell, open, rung }) {
+export function everybodysDoor(ctx, t, { far, cam = wallCam(far), gold = 0, bell, open, rung, went }) {
   const wall = (hour) => endlessWall({
     cam, hour, bell, open, rung,
     who: (c, i, j, spot) => {
       if (i === 0 && j === 0) { // the hand that greets inside is the same one from outside
-        asOne(c, you, (q) => { q.save(); q.translate(2 * (spot.x + 0.07 * spot.h), 0); q.scale(-1, 1); youInside(q, t, spot, 0); q.restore(); });
+        c.save(); c.translate(2 * (spot.x + 0.07 * spot.h), 0); c.scale(-1, 1); youInside(c, t, spot, 0); c.restore();
         return;
       }
       const came = bell(i, j);
-      const go = lin(0.35, 1, open(i, j)); // into the light, over the threshold
+      const go = went(i, j);
       if (came <= 0 || go >= 1) return;
-      const side = (i + j) % 2 ? 1 : -1;
-      const tall = 0.47 * spot.h * (1 - 0.1 * go);
+      const [step, aside] = [s2(lin(0, 0.45, go)), lin(0.35, 1, go)];
+      const tall = 0.47 * spot.h * (1 - 0.1 * step);
       const k = tall / 256;
-      const x = spot.x + mix(0.06, -0.02, go) * spot.h;
-      const y = spot.y + mix(0.075, 0, go) * spot.h - (go > 0 ? 0.012 * spot.h * Math.abs(Math.sin(9 * go)) : 0);
+      const { shape, wide } = styleAt(i, j);
+      const jamb = spot.x + ((shape === 'double' ? 0.31 : 0.23) * wide) * spot.h;
+      const x = mix(spot.x + 0.06 * spot.h * (1 - step), jamb + 0.11 * spot.h, aside);
+      const y = spot.y + (0.075 * (1 - step) - 0.012 * Math.abs(Math.sin(9 * go))) * spot.h;
+      const guest = (q) => q.drawImage(waiting(guestAt(i, j), (i + j) % 2 ? 1 : -1), x - 110 * k, y - 268 * k, 220 * k, 290 * k);
       c.save();
-      c.globalAlpha *= Math.min(1, 1.6 * came) * (1 - s2(lin(0.45, 1, go)));
-      halo(c, x, y - 0.02 * spot.h, 0.2 * spot.h, '#0b0f3a', 0.6, { flat: 0.25, grain: 0.3 });
-      c.drawImage(waiting(guestAt(i, j), side), x - 110 * k, y - 268 * k, 220 * k, 290 * k);
+      c.globalAlpha *= Math.min(1, 1.6 * came);
+      halo(c, x, y - 0.02 * spot.h, 0.2 * spot.h, '#0b0f3a', 0.6 * (1 - step), { flat: 0.25, grain: 0.3 });
+      if (aside > 0) within(c, rect(jamb - spot.h, spot.y - spot.h, jamb, spot.y + 0.2 * spot.h), guest); else guest(c);
       c.restore();
     },
   });

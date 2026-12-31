@@ -156,7 +156,7 @@ function forEverybody(ctx, t, s, more = {}) {
   everybodysDoor(ctx, t, {
     far: run(t, s.a + 0.35, who + 0.9), gold: run(t, answer, everybody + 0.6),
     bell: (i, j) => (i || j ? lin(rang(i, j) - 0.04, rang(i, j) + 0.12, t) : 0), rung: (i, j) => ((i || j) && t > rang(i, j) && t - rang(i, j) < 1.5 ? t - rang(i, j) : -1),
-    open: (i, j) => (i || j ? run(t, letIn(i, j), letIn(i, j) + 0.7) : 0.875), ...more,
+    open: (i, j) => (i || j ? run(t, letIn(i, j), letIn(i, j) + 0.7) : 0.875), went: (i, j) => lin(letIn(i, j) + 0.3, letIn(i, j) + 1.05, t), ...more,
   });
 }
 /** 5.57, 5.58: they wait for each other, then both press */
@@ -199,7 +199,7 @@ export default () => [
   { id: '5.48', draw: party, out: way(0.55, 1.35, (ctx, u, before, after, t, s) => windowsAreBells(ctx, u, before, after, (near, up) => party(ctx, t, s, { near, up }))) },
   { id: '5.49', draw: whoRings, out: way(0.35, 1.0, (ctx, u, before, after, t, s) => wearsIt(ctx, u, before, after, t, takesHold(t, s))) },
   { id: '5.50', draw: whatItLetsIn, out: way(0.22, 0.95, doorIsYours) },
-  { id: '5.52', draw: atYourDoor, out: way(0.3, 1.1, (ctx, u, before, after) => throughField(ctx, u, before, after, { from: COAT_BACK, to: COAT_FRONT() })) },
+  { id: '5.52', draw: atYourDoor, out: way(0.4, 1.35, (ctx, u, before, after) => throughField(ctx, u, before, after, { from: COAT_BACK, to: COAT_FRONT() })) },
   { id: '5.54', draw: forEverybody, out: way(0.1, 0.95, closeToBell) },
   { id: '5.57', draw: together, out: way(0.12, 1.45, (ctx, u, before, after, t, s) => { // the gold of the bell is the light of your lamp
     throughField(ctx, u, before, after, { from: LIT_BUTTON, to: LAMP_LIGHT(atDesk(t, s)), turn: 0.41 });
