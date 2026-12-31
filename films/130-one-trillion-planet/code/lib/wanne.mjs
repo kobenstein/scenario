@@ -264,11 +264,11 @@ function leiterbild(c, t, da, leute, morgen) {
   const ende = leiterOrt(da);
   for (let i = 1; i < 44 * da; i++) { const [px, py] = leiterOrt(i / 44); linie(c, [[px - nx, py - ny], [px + nx, py + ny]], holz, 4); }
   for (const s of [-1, 1]) { linie(c, [[LEITER.von[0] + s * nx, LEITER.von[1] + s * ny], [ende[0] + s * nx, ende[1] + s * ny]], holz, 6); linie(c, [[LEITER.von[0] + s * nx - 2, LEITER.von[1] + s * ny], [ende[0] + s * nx - 2, ende[1] + s * ny]], rgba(hell, 0.8), 2); }
-  for (const { u, look, hair = 'short', h = 62 } of leute) {
+  for (const { u, look, hair = 'short', h = 62, dx = 0 } of leute) {
     if (u > da) continue;
     const [px, py] = leiterOrt(u);
     const steigt = Math.sin(t * 3 + u * 40);
-    personF(c, px + 2, py + 8, h, { t: t + u * 9, look, hair, back: 1, arms: 'reach', raise: 0.5 + 0.3 * steigt, ph: t * 0.4 + u * 7, amp: 0.45, l: 1, r: 0.3 });
+    personF(c, px + 2 + dx, py + 8, h, { t: t + u * 9, look, hair, back: 1, arms: 'reach', raise: 0.5 + 0.3 * steigt, ph: t * 0.4 + u * 7, amp: 0.45, l: 1, r: 0.3 });
   }
 }
 
@@ -277,11 +277,11 @@ function leiterbild(c, t, da, leute, morgen) {
  * cam = { x, y, z } der Kamera (z 1 = das ganze Bild) · wasser 0..1 = Stand · strahl 0..1 = Stärke · dreh = Drehung des Handrads in rad (ohne Angabe aus strahl)
  * morgen 0..1 = Licht: 0 Mondnacht, 1 erstes Morgenlicht (Schluss des Films) · du: false = niemand am Rand, sonst { x, y, h, blick } überschreibt den Platz
  * auf(c, m) malt auf den Bauch, siehe aufWanne() · haus 0..1 = dein kleines Haus links am Hügel, Licht im Fenster · leiter 0..1 = wie weit die Leiter zum Handrad steht
- * leute = [{ u, look, hair, h }] auf der Leiter, u 0..1 = wie weit oben · wolken 0..1 = Wolkenbank vor dem Bauch · hinten(c) = etwas am hinteren Rand, in Einheiten der Wanne · dazu(c) = ganz vorn, in px
- * tropfen 0..1 = hängt am Hahn, wenn er zu ist. Gibt { rad: [x, y, r] } des Handrads in der Bildebene zurück; auf dem Schirm mit imWannenbild(cam, x, y).
+ * leute = [{ u, look, hair, h, dx }] auf der Leiter, u 0..1 = wie weit oben · wolken 0..1 = Wolkenbank vor dem Bauch · hinten(c) = etwas am hinteren Rand, in Einheiten der Wanne · dazu(c) = ganz vorn, in px
+ * gras 0..1 = Halme auf dem nächsten Hügel (aus, wenn die Kamera ganz nah ist) · tropfen 0..1 = hängt am Hahn, wenn er zu ist. Gibt { rad: [x, y, r] } des Handrads in der Bildebene zurück; auf dem Schirm mit imWannenbild(cam, x, y).
  */
 export function wannenbild(ctx, t, cam = {}, {
-  wasser = 0.86, strahl = 1, morgen = 0, dreh = null, du = {}, auf = null, spiegel = 1, haus = 1, leiter = 0, leute = [], wolken = 1, hinten = null, dazu = null, tropfen = 0,
+  wasser = 0.86, strahl = 1, morgen = 0, dreh = null, du = {}, auf = null, spiegel = 1, haus = 1, leiter = 0, leute = [], wolken = 1, hinten = null, dazu = null, tropfen = 0, gras = 1,
 } = {}) {
   const m = Math.round(clamp(morgen) * 32) / 32;
   const w = zahlen('sterne', 133, 240);
@@ -357,7 +357,7 @@ export function wannenbild(ctx, t, cam = {}, {
     for (const [tx, ty, sd, k] of [[-60, 4, 0.4], [170, 1, 0.42], [420, 2, 0.4], [650, 3, 0.42], [880, 4, 0.4], [1110, 1, 0.44], [1360, 2, 0.42], [1600, 3, 0.4], [1810, 4, 0.42]].map(([x0, sd0, k0]) => [x0, p.reduce((a, b) => (Math.abs(b[0] - x0 - 260 * k0) < Math.abs(a[0] - x0 - 260 * k0) ? b : a))[1] - 74 * k0, sd0, k0])) c.drawImage(tannen(`${sd} ${Math.round(m * 4)}`, 160 + sd, [stufe('#0a103c', '#3d3266', m, 4), stufe('#4a3f78', '#a8708c', m, 4)]), tx, ty, 520 * k, 90 * k);
     if (haus > 0) haeuschen(c, 262, 950, 58, { an: haus * (1 - 0.35 * m), morgen: m, gross: true });
     const g = zahlen('gras', 154, 120);
-    for (let i = 0; i < 60; i++) { const x = -200 + 2300 * g[i]; const [, y] = p.reduce((a, b) => (Math.abs(b[0] - x) < Math.abs(a[0] - x) ? b : a)); linie(c, [[x, y + 8], [x + 5 + 5 * Math.sin(t * 1.1 + i), y - 10 - 14 * g[60 + i]]], stufe('#16205c', '#6a5080', m), 3); }
+    if (gras > 0) for (let i = 0; i < 60; i++) { const x = -200 + 2300 * g[i]; const [, y] = p.reduce((a, b) => (Math.abs(b[0] - x) < Math.abs(a[0] - x) ? b : a)); linie(c, [[x, y + 8], [x + 5 + 5 * Math.sin(t * 1.1 + i), y - 10 - 14 * g[60 + i]]], rgba(stufe('#16205c', '#6a5080', m), gras), 3); }
   });
   if (dazu) layer(ctx, cam, 1, dazu);
   return { rad };

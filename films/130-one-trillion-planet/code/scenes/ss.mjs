@@ -1,23 +1,23 @@
 // Station G, Schluss: S.01 bis S.15 und das Endbild. Die Bilder liegen in lib/s7_teile.mjs.
-import { clamp, glide, kf, lin, LOOK, mix, q4, s2, xo } from '../../../../bausatz/index.mjs';
+import { clamp, glide, H, kf, lin, LOOK, mix, q4, s2, W, xo } from '../../../../bausatz/index.mjs';
 import { hand, handAt, makeThing, POSE, space, turnedBody } from '../../../../bausatz/hands.mjs';
 import { zeilen } from '../lib/zeichen.mjs';
 import { ORT, wannenbild } from '../lib/wanne.mjs';
 import { bastelbild, MENGE, MODELL } from '../lib/s4b_teile.mjs';
 import { schwenk } from '../lib/s5b_teile.mjs';
-import { FE, feld, glutsteigt, handrad, hitzelinien, imBild, jugendzimmer, KIND, kindHinten, lichtband, lichtsaum, planrand, RAD10, radblende, RADM, radkippt, RAND8, rueckfahrt } from '../lib/s7_teile.mjs';
+import { FE, feld, foto, glutsteigt, handrad, hitzelinien, imBild, jugendzimmer, KIND, kindHinten, lichtband, lichtsaum, planrand, RAD10, radblende, RADM, radkippt, RAND8, rueckfahrt } from '../lib/s7_teile.mjs';
 
 const zu = (t, a, b) => s2(lin(a, b, t));
 const arme = (a, b, u) => a.map((s, i) => s.map((p, j) => [mix(p[0], b[i][j][0], u), mix(p[1], b[i][j][1], u)]));
 const HAENGT = [[[-132, -640], [-128, -500]], [[132, -640], [128, -500]]];
-const SPALT = [[[-150, -800], [-40, -900]], [[150, -800], [40, -900]]];
+const SPALT = [[[-186, -880], [-84, -1030]], [[186, -880], [84, -1030]]]; // greift die Bahnen über dem Kopf
 const WEIT = [[[-236, -850], [-390, -900]], [[236, -850], [390, -900]]];
 const DRUECKT = [[[-150, -760], [-120, -850]], [[150, -760], [120, -850]]];
 const OFFEN = [[[-240, -800], [-370, -800]], [[240, -800], [370, -800]]];
 const SIMS = [[[-168, -640], [-150, -470]], [[168, -640], [150, -470]]];
 
 /** Alle, die oben auf der Leiter stehen, das Kind zuerst */
-const ALLE = [[KIND, 'short'], [LOOK.yellow, 'short'], [LOOK.plum, 'bob'], ...[2, 5, 0].map((i) => [MENGE[i].look, MENGE[i].hair])].map(([look, hair], i) => ({ u: 0.95 - 0.145 * i, look, hair, h: i ? 60 : 52 }));
+const ALLE = [[KIND, 'short'], [LOOK.yellow, 'short'], [LOOK.plum, 'bob'], ...[2, 5, 0].map((i) => [MENGE[i].look, MENGE[i].hair])].map(([look, hair], i) => ({ u: 0.93 - 0.15 * i, look, hair, h: i ? 92 : 80, dx: -20 }));
 
 export default (T) => {
   const R = zeilen(T);
@@ -50,7 +50,7 @@ export default (T) => {
   // ── S.06, S.07 · Licht: der Morgen kommt über den Rand · riesig: die Wanne · ohne Ton: alles hängt an dem einen Hahn ──
   const wanne7 = (ctx, t, s) => {
     const tap = s.w('tap'); const u = lin(s.a + 0.15, s.a + 2.45, t); const f = s2(u);
-    rueckfahrt(ctx, t, f, { morgen: 0.86 * zu(t, s.a + 0.6, tap + 0.9), strahl: 1, du: false, leiter: 0, wasser: 0.86 });
+    rueckfahrt(ctx, t, f, { morgen: zu(t, s.a + 0.3, tap + 0.1), strahl: 1, du: false, leiter: 0, wasser: 0.86 });
     const g = zu(t, tap - 0.12, tap + 0.3) * (1 - 0.45 * zu(t, tap + 0.5, tap + 1.4)); // das Handrad fängt das erste Licht
     if (g > 0 && f > 0.98) glanz(ctx, ORT.hahn[0], ORT.hahn[1] - 0.74 * ORT.hahn[2], 90 + 40 * g, g, t);
   };
@@ -64,7 +64,7 @@ export default (T) => {
   const rad = (ctx, t, s) => {
     const [k, c, n] = [s.w('that kid'), s.r(R('Is that worth')), s.w('Subscribe')];
     const ruck = lin(n - 0.02, n + 0.55, t); const dreh = 0.07 * Math.sin(Math.max(0, t - c) * 2.2) * zu(t, c + 0.4, c + 0.9) * (1 - zu(t, n - 0.3, n)) + 0.52 * (1 - Math.exp(-7 * ruck) * Math.cos(9 * ruck)) * (ruck > 0 ? 1 : 0);
-    handrad(ctx, t, radCam(t, s), { kind: mix(0.25, 1, s2(lin(s.a - 0.4, s.w('the window') + 0.4, t))), greift: zu(t, c - 0.35, c + 0.25), schaut: zu(t, c + 0.3, c + 0.8) * (1 - zu(t, n - 0.35, n - 0.05)), schild: lin(n - 0.1, n + 0.32, t), dreh, strahl: 0.7 - 0.5 * zu(t, n, n + 0.6), leuchtet: zu(t, k, k + 0.8) * 0.5 + 0.5 * zu(t, n - 0.1, n + 0.3) });
+    handrad(ctx, t, radCam(t, s), { kind: mix(0.25, 1, s2(lin(s.a - 0.4, s.w('the window') + 0.4, t))), greift: zu(t, s.w('the window') - 0.4, s.w('the window') + 0.35), schaut: zu(t, c + 0.3, c + 0.8) * (1 - zu(t, n - 0.35, n - 0.05)), schild: lin(n - 0.1, n + 0.32, t), dreh, strahl: 0.7 - 0.5 * zu(t, n, n + 0.6), leuchtet: zu(t, k, k + 0.8) * 0.5 + 0.5 * zu(t, n - 0.1, n + 0.3) });
   };
 
   // ── S.13 bis S.15 · Licht: erst die Taschenlampe, dann der Morgen · ohne Ton: die riesige Wanne war aus Papier ──
@@ -82,8 +82,8 @@ export default (T) => {
     });
   };
   const modellbild = (ctx, t, s) => { modell(ctx, t, s); lichtsaum(ctx, 0.65 * zu(t, s.w('I will share') + 0.25, s.w('I will share') + 1.25), 900, 480); };
-  const endCam = (t, e) => { const v = t - e; return { x: 34 * Math.sin(v * 0.3), y: -14 + 9 * Math.sin(v * 0.42 + 1), z: 1.045 + 0.022 * Math.cos(v * 0.27) }; };
-  const endbild = (ctx, t, e) => { wannenbild(ctx, t, endCam(t, e), { morgen: 0.8 + 0.2 * s2(lin(e + 2, e + 15, t)), strahl: 0, tropfen: 1, leiter: 1, leute: ALLE.map((p, i) => ({ ...p, u: p.u + 0.006 * Math.sin(t * 0.6 + i * 2) })), du: false, dreh: 0.25 * Math.sin((t - e) * 0.35) }); lichtsaum(ctx, 0.8, 900, 430); };
+  const endCam = (t, e) => { const v = t - e; return { x: 26 * Math.sin(v * 0.3), y: -150 + 8 * Math.sin(v * 0.42 + 1), z: 0.8 + 0.012 * Math.cos(v * 0.27) }; }; // oben bleibt ein Himmel frei, breit genug für zwei Kacheln
+  const endbild = (ctx, t, e) => { wannenbild(ctx, t, endCam(t, e), { morgen: 1, strahl: 0, tropfen: 1, leiter: 1, leute: ALLE.map((p, i) => ({ ...p, u: p.u + 0.006 * Math.sin(t * 0.6 + i * 2) })), du: false, dreh: 0.25 * Math.sin((t - e) * 0.35) }); lichtsaum(ctx, 0.8, 900, 430); };
   const morgen = (s, e) => lichtband({ A: (t) => imBild(modellCam(t, s), 1, MODELL.x, MODELL.y).slice(0, 2).concat(MODELL.b * modellCam(t, s).z), B: (t) => { const [x, y, z] = imBild(endCam(t, e), 1, ORT.x, ORT.y); return [x, y, ORT.b * z]; } });
   const ENDE = 1.5;
   const werkstatt = (ctx, t, s) => {
@@ -96,13 +96,16 @@ export default (T) => {
   const saum = (bild, a, x, y) => (ctx, t, s) => { bild(ctx, t, s); lichtsaum(ctx, typeof a === 'function' ? a(t, s) : a, x, y); };
   return [
     { id: R('Next summer'), cam: zimmerCam, draw: zimmer, out: (next, s) => {
-      const tr = glutsteigt({ lead: 0.4, dur: 1.4, A: (t) => feld(zimmerCam(t, s), 1, [FE[0] + FE[2] / 2, FE[1] + FE[3] / 2, FE[2], FE[3]]), wer: (ctx, q, u, t) => { const [x, y, z] = imBild(zimmerCam(t, s), 1.08, kindX(t, s), 964); kindVorn(ctx, t, q, [x, y, kindOpt(t, s).h * z]); } });
+      const tr = glutsteigt({ lead: 0.4, dur: 1.4, A: (t) => feld(zimmerCam(t, s), 1, [FE[0] + FE[2] / 2, FE[1] + FE[3] / 2, FE[2], FE[3]]), wer: (ctx, q, u, t) => { const [x, y, z] = imBild(zimmerCam(t, s), 1.08, kindX(t, s), 964); const wie = (c) => kindVorn(c, t, q, [x, y, kindOpt(t, s).h * z]);
+        if (q >= 0.98) return wie(ctx);
+        const nur = foto(ctx, 'S.04 Umriss', wie); const mit = foto(ctx, 'S.04 Figur', (c) => { wie(c); lichtsaum(c, 0.4 * (1 - q), 990, 420); c.globalCompositeOperation = 'destination-in'; c.drawImage(nur, 0, 0, W, H); }); // der Lichtsaum des Zimmers liegt auch auf der Figur, sonst springt sie im ersten Bild heller
+        ctx.drawImage(mit, 0, 0, W, H); } });
       return { ...tr, fn(ctx, u, before, after, t) { if (u <= 0) return before(ctx); if (u >= 1) return after(ctx); return tr.fn(ctx, u, (c) => zimmer(c, t, s, true), (c) => { still = true; try { after(c); } finally { still = false; } }, t); } };
     } },
     { id: R("Maybe it's as bad"), draw: hitze, out: schwenk({ dx: -1, lead: 0.35, dur: 1.1, saum: 560 }) },
     { id: R('Which one it'), draw: saum(wanne7, (t, s) => 0.7 * zu(t, s.a + 0.9, s.a + 2.4), 1000, 380), fast: (s) => [[s.a + 0.3, s.a + 2.2]], out: (next) => radblende({ A: () => [ORT.hahn[0], ORT.hahn[1] - 0.74 * ORT.hahn[2], ORT.hahn[2]], B: (t) => { const [x, y, z] = imBild(randCam(t, next.s), 1, ...RAND8.rad); return [x, y, 780 * z]; }, lead: 0.12, dur: 1.15 }) },
     { id: R('These three machines'), draw: saum(rand, 0.75, 860, 480), out: schwenk({ dy: -1, lead: 0.4, dur: 1.2, saum: 560 }) },
-    { id: R('We make these'), draw: saum(rad, 0.75, 960, 420), out: (next, s) => radkippt({ A: (t) => { const [x, y, z] = imBild(radCam(t, s), 1, RADM[0], RADM[1]); return [x, y, RADM[2] * z, RADM[2] * z]; }, B: (t) => { const [x, y, z] = imBild(modellCam(t, next.s), 1, MODELL.x + 0.33 * MODELL.b, MODELL.y - 0.914 * MODELL.b); return [x, y, 0.092 * MODELL.b * z, 0.024 * MODELL.b * z]; }, lead: 0.3, dur: 1.2 }) },
+    { id: R('We make these'), draw: saum(rad, 0.6, 840, 470), out: (next, s) => radkippt({ A: (t) => { const [x, y, z] = imBild(radCam(t, s), 1, RADM[0], RADM[1]); return [x, y, RADM[2] * z, RADM[2] * z]; }, B: (t) => { const [x, y, z] = imBild(modellCam(t, next.s), 1, MODELL.x + 0.33 * MODELL.b, MODELL.y - 0.914 * MODELL.b); return [x, y, 0.092 * MODELL.b * z, 0.024 * MODELL.b * z]; }, lead: 0.3, dur: 1.2 }) },
     { id: R('Want to learn', 2), draw: werkstatt },
   ];
 };
