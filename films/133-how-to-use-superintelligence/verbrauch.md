@@ -8,6 +8,8 @@
 | Kritik Runde 1 | Zuschauer-Kritiker | Opus 5.6 | max | 266.708 |
 | Text 3 | Texter (neu) | Opus 5.6 | max | 174.688 |
 | Kritik Runde 2 | Zuschauer-Kritiker (neu) | Opus 5.6 | max | 243.792 |
+| Text 4 | Texter (fortgesetzt) | Opus 5.6 | max | nicht gemeldet |
+| Regel-Prüfung | Regel-Prüfer | Opus 5.6 | max | 175.768 |
 
 Denkstufe max für Skript und Kritik nach Jakobs Projektanweisung vom 30.12.2026.
 
@@ -15,3 +17,4 @@ Denkstufe max für Skript und Kritik nach Jakobs Projektanweisung vom 30.12.2026
 | Datum | Wofür | Kosten |
 |---|---|---|
 | 30./31.12. | Videoauswertung Gespräch, Kennedy-Band und Henderson-Vortrag (Higgsfield-Guthaben) | rund 8 Credits |
+| 31.12. | Thumbnails Runde 1, 4 Bilder (fal-Guthaben) | Betrag nicht gemeldet |
