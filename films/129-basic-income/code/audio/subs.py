@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Film 111 · English subtitles from the word times: subtitles.ass (burnt into the picture) and subtitles.srt (for YouTube).
+"""Film 129 · English subtitles from the word times: subtitles.ass (burnt into the picture) and subtitles.srt (for YouTube).
 
 One line at a time, at most 34 characters, so it can be read on a phone. A sentence is cut where it breathes: after a comma, before
 a preposition, never between a name's two halves or behind an article. The clips bring their own lines (clips.json).
@@ -16,10 +16,14 @@ WIDTH = 34
 SHORTEST = 1.0        # seconds a line stays at least, if the next one lets it
 AFTER = .25           # seconds it stays after its last word
 
-# Spoken numbers that are easier to read as figures. "Ten years", "six years", "nine more" are the images of this film and stay words.
-FIGURES = [('twenty twenty-seven', '2027'), ('June twenty-eighth', 'June 28'), ('forty-eight', '48'), ('twenty-nine', '29'), ('twenty-six', '26'),
-           ('twenty-two', '22'), ('twenty-one', '21'), ('two hundred', '200'), ('fifteen', '15'), ('twenty things', '20 things'),
-           ('twenty big', '20 big')]
+# Spoken numbers that are easier to read as figures: money, years, big numbers. Small counts ("three kids") stay words. Longest first.
+FIGURES = [('two hundred and eighty dollars', '$280'), ('a hundred and twenty thousand', '120,000'), ('a hundred and ninety billion dollars', '$190 billion'), ('a thousand dollars', '$1,000'), ('two trillion dollars', '$2 trillion'),
+           ('twenty-five hundred dollars', '$2,500'), ('twenty-three hundred dollars', '$2,300'), ('forty-two hundred dollars', '$4,200'), ('five hundred dollars', '$500'), ('two hundred dollars', '$200'),
+           ('forty thousand dollars', '$40,000'), ('twenty-five thousand dollars', '$25,000'), ('eleven thousand dollars', '$11,000'),
+           ('twenty-five hundred', '2,500'), ('twenty-three hundred', '2,300'), ('thirty-four hundred', '3,400'), ('forty-eight hundred', '4,800'), ('thirteen hundred', '1,300'), ('five hundred', '500'),
+           ('twenty-eight thousand', '28,000'), ('thirteen thousand', '13,000'), ('nine thousand', '9,000'), ('five thousand', '5,000'), ('three thousand', '3,000'),
+           ('ninety-six', '96'), ('nineteen eighties', '1980s'), ('twenty sixteen', '2016'), ('twenty twenty-four', '2024'), ('twenty twenty-one', '2021'), ('twenty twenty', '2020'), ('twenty thirty', '2030'),
+           ('ten percent', '10%'), ('twelve percent', '12%'), ('two percent', '2%'), ('eighty years', '80 years'), ('forty-five', '45')]
 WEAK = set("""a an the to of and or but that in on for was is it its by with as at from than if so not no your his her their my our who which be been
 has have had are were will would can could does did do just more most some any every each this these those first big real new own very too get
 last next same single second smartest clean human medical fusion cancer artificial one two three five six nine ten half
@@ -28,8 +32,7 @@ when where while because into about over like what how nobody everybody Dr.""".l
 OPENS = set('and but or that who which because when where while if so to in on for with from by at as than into about over like before after until without'.split())
 
 # Never cut inside these.
-WHOLE = ['furnace on yet', 'medicine approved', 'Dr. Weber', 'trying it', 'Japanese company', 'put that', 'ten years in one', 'take in tens of millions', 'companies like that', 'that none of', 'makes itself', 'make sure', 'wait for is',
-         'everything I can', 'look like', 'going on', 'get rid of', 'just long enough', 'picked up', 'say it', 'keep the tower', 'sent us all']
+WHOLE = ['in new work', 'look like', 'going on', 'get rid of', 'say it', 'make sure', 'really want', 'for good']
 
 
 def figures(words):

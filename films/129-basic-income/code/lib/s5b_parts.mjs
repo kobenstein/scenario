@@ -35,14 +35,16 @@ export const becomes = ({ from, to, paint, tall = true, fade = [0.22, 0.96], lea
     moved(ctx, size(a), [a.x, a.y], [now.x, now.y], before);
     const open = q4(lin(...fade, u));
     if (open > 0) { // the new picture unfolds from behind the thing to both sides
-      const [left, right] = [mix(now.x - now.w * 0.46, -10, open), mix(now.x + now.w * 0.46, W + 10, open)];
+      const wide = s2(lin(0, 0.12, open));
+      const half = now.w * 0.46 * wide; // from nothing: a strip as wide as the thing would jump in above and below it
+      const [left, right] = [mix(now.x - half, -10, open), mix(now.x + half, W + 10, open)];
       ctx.save();
       ctx.beginPath();
       ctx.rect(left, 0, right - left, H);
       ctx.clip();
       moved(ctx, size(b), [b.x, b.y], [now.x, now.y], after);
       ctx.restore();
-      for (const [x, dir] of [[left, -1], [right, 1]]) form(ctx, rect(x - 20, 0, 40, H), null, sh(x, 0, x + dir * 20, 0, SEA.ink, 0.6 * (1 - open)));
+      for (const [x, dir] of [[left, -1], [right, 1]]) form(ctx, rect(x - 20, 0, 40, H), null, sh(x, 0, x + dir * 20, 0, SEA.ink, 0.6 * (1 - open) * wide));
     }
     ctx.save();
     ctx.globalAlpha *= s2(lin(0, 0.14, u)) * (1 - s2(lin(0.86, 1, u)));

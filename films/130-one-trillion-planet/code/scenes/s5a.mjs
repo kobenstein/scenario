@@ -142,7 +142,7 @@ export default (T) => {
       still: Math.max(0, t - (aus - 0.15)),
       laternen: mix(0.45, 1, s2(lin(stadt - 0.1, stadt + 0.35, t))),
       dunkel: s2(lin(schluss - 0.42, schluss - 0.03, t)),
-      astra: 1 - s2(lin(s.we('the town') + 0.05, s.we('the town') + 0.35, t)),
+      astra: 1 - s2(lin(s.we('the town') - 0.05, s.we('the town') + 0.45, t)),
       text: (c) => {
         const o = { size: 106, color: '#fff6e2', dur: 0.4 };
         words(c, t, zeile('The planet', 'we can', ['“The', 'planet', 'gets', 'fixed', 'when', 'we', 'can']), 420, 560, o);

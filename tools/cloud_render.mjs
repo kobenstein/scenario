@@ -20,7 +20,7 @@ if (!['plan', 'part', 'fetch'].includes(mode) || !dir) { console.error('plan | p
 const code = path.resolve(dir), read = (file) => JSON.parse(fs.readFileSync(path.join(code, file), 'utf8')), job = read('render-job.json');
 const own = fs.existsSync(path.join(code, 'render.mjs')), renderer = own ? ['render.mjs'] : ['--expose-gc', fileURLToPath(new URL('../bausatz/render.mjs', import.meta.url))];
 const { duration, clips = [] } = own ? {} : read('audio/timing.json');
-job.from ??= 0; job.to ??= duration; job.home ??= clips.map(({ start, end }) => [Math.floor(start - 1.5), Math.ceil(end + 1.5)]);      // 1.5 s: a transition still shows the clip, see bausatz/clips.mjs
+job.from ??= 0; job.to ??= duration; job.home ??= clips.map(({ start, end }) => [Math.floor(start - 3), Math.ceil(end + 3)]);      // 3 s (NEAR in bausatz/clips.mjs): a transition still shows the clip, see bausatz/clips.mjs
 const sh = (cmd, args, o = {}) => execFileSync(cmd, args, { encoding: 'utf8', maxBuffer: 1 << 28, ...o });
 
 // the film in order: runs for the machines, cut on whole seconds so that they are all about equally long, and the ranges that stay at home between them

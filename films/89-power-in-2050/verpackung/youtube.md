@@ -126,3 +126,9 @@ Selbstprüfung der zwei Vorschläge:
 - 4.692 Aufrufe, 49 Likes, 9 Kommentare (8 fremde und der angepinnte eigene). Seit dem Start des Titel-Tests sind 544 Aufrufe dazugekommen (4.148 am 25.12. um 22:00)
 - Einordnung nach §15.3: weder Treffer (ab 10.000 in 48 Stunden) noch Flop (unter 3.000). Es ist nichts zu tun, der Titel-Test läuft weiter
 - Keine neuen Kommentare. Der Kommentar mit den meisten Likes (8, Wunsch nach 2027 bis 2030 statt 2050) ist über die API nicht mehr zu finden, also gelöscht oder ausgeblendet. Der Antwortvorschlag dazu entfällt, die anderen vier warten auf Jakobs „ok“
+
+## 7 Tage nach dem Start, 31.12.2026 (17:13 Wien, per API)
+- 5.226 Aufrufe, 52 Likes, 9 Kommentare (8 fremde und der angepinnte eigene, seit dem 25.12. keine neuen). Im Zahlen-Sheet eingetragen, Tab „Filme“, Zelle Z31
+- Einordnung nach §15.3: kein Treffer (ab 17.500 nach 7 Tagen). Es ist nichts zu tun, bis der Titel-Test zu Ende ist
+- Die Aufrufe kommen fast nicht mehr nach. Je Tag laut Analytics (US-Zeit): 3.737 am 24.12., danach 775, 407, 153 und 65 am 28.12. Von diesen Aufrufen kamen 88 % über Startseite und Abo-Feed und nur 4 % über Videovorschläge
+- **Titel-Test:** Der bisherige Titel ist per API unverändert zu lesen, der Test wurde von hier aus nicht angefasst. Ob er noch läuft und welche Anteile die Titel haben, zeigt nur Studio, beides wurde heute nicht abgelesen. Seit dem Start sind 1.078 Aufrufe dazugekommen, die Hälfte davon in den ersten 20 Stunden. Bei so wenigen Aufrufen kann der Test ohne klaren Sieger enden, dann bleibt der bisherige Titel stehen. Auswertung wie geplant am 9.1.2027

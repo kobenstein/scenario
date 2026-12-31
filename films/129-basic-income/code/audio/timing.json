@@ -163,10 +163,10 @@
 "lt_name": "MICHAEL TUBBS",
 "lt_line": "ORIGINAL FOOTAGE · STANFORD ECORNER · AUGUST 2020",
 "url": "https://www.youtube.com/watch?v=8Pgl1u12Bbc",
-"transcript": "I was able to take time off work, take a risk, bet on myself, and now I have a better job with more benefits, less hours, and I'm able to do more with my kids.",
-"file": null,
-"file_in_s": 0,
-"file_out_s": 11.0
+"transcript": "But with the $500, I was able to be entrepreneurial. I was able to take time off work, take a risk, bet on myself, and now I have a better job with more benefits, less hours, and I'm able to do more with my kids.",
+"file": "C3.mp4",
+"file_in_s": 7.57,
+"file_out_s": 18.57
 },
 {
 "id": "C2",
@@ -182,9 +182,9 @@
 "lt_line": "ORIGINAL FOOTAGE · COURTESY MINNESOTA HOUSE OF REPRESENTATIVES · MARCH 2024",
 "url": "https://www.youtube.com/watch?v=XV7R-tkdnjI",
 "transcript": "I can just tell you that this program absolutely will be abused.",
-"file": null,
-"file_in_s": 0,
-"file_out_s": 5.0
+"file": "C2.mp4",
+"file_in_s": 25.64,
+"file_out_s": 30.64
 },
 {
 "id": "C1",
@@ -199,10 +199,10 @@
 "lt_name": "LEANDRA ESTIS",
 "lt_line": "ORIGINAL FOOTAGE · COURTESY MINNESOTA HOUSE OF REPRESENTATIVES · MARCH 2024",
 "url": "https://www.youtube.com/watch?v=XV7R-tkdnjI",
-"transcript": "During those five months we were able to gather at my home, and I was able to have a sofa.",
-"file": null,
-"file_in_s": 0,
-"file_out_s": 7.0
+"transcript": "But during those five months, we were able to gather at my home, and I was able to have a sofa.",
+"file": "C1.mp4",
+"file_in_s": 27.53,
+"file_out_s": 34.53
 },
 {
 "id": "G1",
@@ -217,7 +217,7 @@
 "src": "Daniel Häni, YouTube, CC BY",
 "lt_name": "GENEVA · MAY 2016",
 "lt_line": "ORIGINAL FOOTAGE · DANIEL HÄNI · CC BY",
-"url": ""
+"url": "https://www.youtube.com/watch?v=GYX2aWJSy1g"
 }
 ],
 "sections": {
@@ -1474,7 +1474,7 @@
 "clip": "C3",
 "start": 366.2,
 "end": 377.2,
-"text": "I was able to take time off work, take a risk, bet on myself, and now I have a better job with more benefits, less hours, and I'm able to do more with my kids.",
+"text": "But with the $500, I was able to be entrepreneurial. I was able to take time off work, take a risk, bet on myself, and now I have a better job with more benefits, less hours, and I'm able to do more with my kids.",
 "speaker": "Michael Tubbs"
 },
 {
@@ -2052,7 +2052,7 @@
 "clip": "C1",
 "start": 601.52,
 "end": 608.52,
-"text": "During those five months we were able to gather at my home, and I was able to have a sofa.",
+"text": "But during those five months, we were able to gather at my home, and I was able to have a sofa.",
 "speaker": "LeAndra Estis"
 },
 {

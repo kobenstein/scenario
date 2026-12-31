@@ -10,7 +10,52 @@
   "est_dur": 11.0,
   "ampel": "gruen",
   "einordnung": "Michael Tubbs, the mayor back then, tells it in Tomas's words.",
-  "transcript": "I was able to take time off work, take a risk, bet on myself, and now I have a better job with more benefits, less hours, and I'm able to do more with my kids."
+  "transcript": "But with the $500, I was able to be entrepreneurial. I was able to take time off work, take a risk, bet on myself, and now I have a better job with more benefits, less hours, and I'm able to do more with my kids.",
+  "file": "C3.mp4",
+  "in": 7.57,
+  "out": 18.57,
+  "mute": [
+   [
+    7.57,
+    8.09
+   ]
+  ],
+  "src_start": 97.57,
+  "src_end": 108.57,
+  "cues": [
+   [
+    8.2,
+    "But with the $500,"
+   ],
+   [
+    9.52,
+    "I was able to be entrepreneurial."
+   ],
+   [
+    10.88,
+    "I was able to take time off work,"
+   ],
+   [
+    12.8,
+    "take a risk, bet on myself,"
+   ],
+   [
+    14.05,
+    "and now I have a better job"
+   ],
+   [
+    15.3,
+    "with more benefits, less hours,"
+   ],
+   [
+    17.28,
+    "and I'm able to do more"
+   ],
+   [
+    17.86,
+    "with my kids."
+   ]
+  ]
  },
  "C2": {
   "speaker": "Ben Davis",
@@ -23,7 +68,32 @@
   "est_dur": 5.0,
   "ampel": "gelb",
   "einordnung": "One of them is Ben Davis. He worked in addiction recovery for twelve years.",
-  "transcript": "I can just tell you that this program absolutely will be abused."
+  "transcript": "I can just tell you that this program absolutely will be abused.",
+  "file": "C2.mp4",
+  "in": 25.64,
+  "out": 30.64,
+  "mute": [
+   [
+    25.64,
+    26.3
+   ]
+  ],
+  "src_start": 1865.64,
+  "src_end": 1870.64,
+  "cues": [
+   [
+    26.58,
+    "I can just tell you"
+   ],
+   [
+    27.8,
+    "that this program"
+   ],
+   [
+    28.85,
+    "absolutely will be abused."
+   ]
+  ]
  },
  "C1": {
   "speaker": "LeAndra Estis",
@@ -36,7 +106,26 @@
   "est_dur": 7.0,
   "ampel": "gelb",
   "einordnung": "LeAndra is the only one in her family who has a house. So that's where they all came.",
-  "transcript": "During those five months we were able to gather at my home, and I was able to have a sofa."
+  "transcript": "But during those five months, we were able to gather at my home, and I was able to have a sofa.",
+  "file": "C1.mp4",
+  "in": 27.53,
+  "out": 34.53,
+  "src_start": 747.53,
+  "src_end": 754.53,
+  "cues": [
+   [
+    28.18,
+    "But during those five months,"
+   ],
+   [
+    29.55,
+    "we were able to gather at my home,"
+   ],
+   [
+    32.8,
+    "and I was able to have a sofa."
+   ]
+  ]
  },
  "G1": {
   "speaker": "Geneva, Switzerland",
@@ -45,12 +134,13 @@
   "src": "Daniel Häni, YouTube, CC BY",
   "lt_name": "GENEVA · MAY 2016",
   "lt_line": "ORIGINAL FOOTAGE · DANIEL HÄNI · CC BY",
-  "url": "",
+  "url": "https://www.youtube.com/watch?v=GYX2aWJSy1g",
   "ampel": "gruen",
   "under": [
    "3.02",
    "3.04"
   ],
-  "transcript": ""
+  "transcript": "",
+  "url2": "https://www.youtube.com/watch?v=yiy_MR4ntc0"
  }
 }

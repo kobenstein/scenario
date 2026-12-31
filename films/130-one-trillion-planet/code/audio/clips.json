@@ -12,17 +12,17 @@
    "src_end": null,
    "lower_third": "ORIGINAL FOOTAGE · VIVEK SHANDAS · PORTLAND STATE UNIVERSITY · US CONGRESS, JULY 2021",
    "file": "C1.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
-   "dur": 4.5,
+   "dur": 4.85,
    "slot_start": 108.8,
-   "slot_end": 113.3,
+   "slot_end": 113.65,
    "sec": "1",
    "transcript": "We knew who was going to die. I wrote a report in 2009 stating as much.",
    "in": 108.8,
-   "out": 113.3,
+   "out": 113.65,
    "ampel": null,
-   "einordnung": null,
+   "einordnung": "Vivek Shandas, a professor in Portland, had seen it coming.",
    "burned": false,
    "offset": 0,
    "fade_in": 0.01,
@@ -30,19 +30,19 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.08,
      "We knew who was going to die."
     ],
     [
-     1.87,
+     1.98,
      "I wrote a report in 2009"
     ],
     [
-     3.3,
+     3.65,
      "stating as much."
     ]
    ],
-   "cue_end": 4.45
+   "cue_end": 4.88
   },
   {
    "id": "C3",
@@ -55,17 +55,17 @@
    "src_end": null,
    "lower_third": "ORIGINAL FOOTAGE · MICHAEL MANN · CLIMATE SCIENTIST · US CONGRESS, FEB 2022",
    "file": "C3.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
-   "dur": 7.4,
-   "slot_start": 301.03,
-   "slot_end": 308.43,
+   "dur": 7.74,
+   "slot_start": 301.38,
+   "slot_end": 309.12,
    "sec": "1",
    "transcript": "And the net effect is that if we stop burning fossil fuels right now, if we bring those emissions to zero, the planet stops warming up.",
-   "in": 301.03,
-   "out": 308.43,
+   "in": 301.38,
+   "out": 309.12,
    "ampel": null,
-   "einordnung": null,
+   "einordnung": "Michael Mann, a climate scientist, told the US Congress the same thing.",
    "burned": false,
    "offset": 0,
    "fade_in": 0.01,
@@ -73,27 +73,27 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.08,
      "And the net effect is that"
     ],
     [
-     1.54,
+     1.14,
      "if we stop burning fossil fuels"
     ],
     [
-     3.2,
+     3.31,
      "right now, if we bring"
     ],
     [
-     4.37,
+     4.35,
      "those emissions to zero,"
     ],
     [
-     5.65,
+     5.74,
      "the planet stops warming up."
     ]
    ],
-   "cue_end": 7.35
+   "cue_end": 7.84
   },
   {
    "id": "C4",
@@ -106,17 +106,17 @@
    "src_end": null,
    "lower_third": "ORIGINAL FOOTAGE · BEN SANTER · CLIMATE SCIENTIST · DENIAL101X, 2015 (CC BY)",
    "file": "C4.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
-   "dur": 9.7,
-   "slot_start": 533.6,
-   "slot_end": 543.3,
+   "dur": 10.43,
+   "slot_start": 534.29,
+   "slot_end": 544.72,
    "sec": "3",
    "transcript": "We know of no natural mechanisms that can generate something like that, sustained for three or four decades. Volcanoes can't do it. The sun can't do it.",
-   "in": 533.6,
-   "out": 543.3,
+   "in": 534.29,
+   "out": 544.72,
    "ampel": null,
-   "einordnung": null,
+   "einordnung": "He went looking for anything else that could have made it.",
    "burned": false,
    "offset": 0,
    "fade_in": 0.01,
@@ -124,31 +124,31 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.38,
      "We know of no natural mechanisms"
     ],
     [
-     2.17,
+     3.52,
      "that can generate something"
     ],
     [
-     3.88,
+     4.83,
      "like that, sustained for"
     ],
     [
-     5.4,
+     6.2,
      "three or four decades."
     ],
     [
-     6.79,
+     7.9,
      "Volcanoes can't do it."
     ],
     [
-     8.18,
+     9.07,
      "The sun can't do it."
     ]
    ],
-   "cue_end": 9.65
+   "cue_end": 10.57
   },
   {
    "id": "C5",
@@ -161,17 +161,17 @@
    "src_end": null,
    "lower_third": "ORIGINAL FOOTAGE · KATHARINE HAYHOE · CLIMATE SCIENTIST · EEI INTERNATIONAL, 2021",
    "file": "C5.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
-   "dur": 10.0,
-   "slot_start": 593.33,
-   "slot_end": 603.33,
+   "dur": 10.65,
+   "slot_start": 594.75,
+   "slot_end": 605.4,
    "sec": "3",
-   "transcript": "If we begin the conversation by judging, by guilting, by condemning people, that is not going to change people's minds. It is just going to turn people off.",
-   "in": 593.33,
-   "out": 603.33,
+   "transcript": "Because if we begin the conversation by judging, by guilting, by condemning people, that is not going to change people's minds. It is just going to turn people off.",
+   "in": 594.75,
+   "out": 605.4,
    "ampel": null,
-   "einordnung": null,
+   "einordnung": "So a plan that needs billions of saints is a bad plan.",
    "burned": false,
    "offset": 0,
    "fade_in": 0.01,
@@ -179,35 +179,35 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
-     "If we begin the conversation"
+     0.16,
+     "Because if we begin"
     ],
     [
-     1.94,
-     "by judging, by guilting,"
+     1.12,
+     "the conversation by judging,"
     ],
     [
-     3.48,
-     "by condemning people,"
+     3.23,
+     "by guilting, by condemning people,"
     ],
     [
-     4.82,
+     5.52,
      "that is not going to change"
     ],
     [
-     6.55,
+     8.09,
      "people's minds."
     ],
     [
-     7.51,
+     8.91,
      "It is just going to"
     ],
     [
-     8.73,
+     9.68,
      "turn people off."
     ]
    ],
-   "cue_end": 9.95
+   "cue_end": 10.66
   },
   {
    "id": "C6",
@@ -220,17 +220,17 @@
    "src_end": null,
    "lower_third": "ORIGINAL FOOTAGE · PETER HILLE · APPALACHIA · US CONGRESS, FEB 2019",
    "file": "C6.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
-   "dur": 6.1,
-   "slot_start": 804.03,
-   "slot_end": 810.13,
+   "dur": 6.28,
+   "slot_start": 806.1,
+   "slot_end": 812.38,
    "sec": "5",
    "transcript": "We must make them places where the young people growing up there want to stay, where those who went off to college or their first job want to come back.",
-   "in": 804.03,
-   "out": 810.13,
+   "in": 806.1,
+   "out": 812.38,
    "ampel": null,
-   "einordnung": null,
+   "einordnung": "He told Congress what towns like these need.",
    "burned": false,
    "offset": 0,
    "fade_in": 0.01,
@@ -238,31 +238,31 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.06,
      "We must make them places"
     ],
     [
-     1.08,
+     1.12,
      "where the young people"
     ],
     [
-     1.93,
+     1.78,
      "growing up there want to stay,"
     ],
     [
-     3.1,
+     2.97,
      "where those who went off"
     ],
     [
-     4.03,
+     3.85,
      "to college or their first job"
     ],
     [
-     5.15,
+     5.2,
      "want to come back."
     ]
    ],
-   "cue_end": 6.05
+   "cue_end": 6.18
   },
   {
    "id": "C7",
@@ -275,17 +275,17 @@
    "src_end": null,
    "lower_third": "ORIGINAL FOOTAGE · SUSAN SOLOMON · ATMOSPHERIC SCIENTIST · FUTURE OF LIFE INSTITUTE, 2021",
    "file": "C7.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
-   "dur": 5.2,
-   "slot_start": 1092.2,
-   "slot_end": 1097.4,
+   "dur": 5.73,
+   "slot_start": 1094.45,
+   "slot_end": 1100.18,
    "sec": "7",
-   "transcript": "And the ozone layer is actually finally beginning to heal. So, it's a real testimony to their success.",
-   "in": 1092.2,
-   "out": 1097.4,
+   "transcript": "And the ozone layer is actually finally beginning to heal. So it's real testimony to their success.",
+   "in": 1094.45,
+   "out": 1100.18,
    "ampel": null,
-   "einordnung": null,
+   "einordnung": "She gives the credit to the people who built the replacements.",
    "burned": false,
    "offset": 0,
    "fade_in": 0.01,
@@ -293,23 +293,23 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.13,
      "And the ozone layer is actually"
     ],
     [
-     1.65,
+     1.58,
      "finally beginning to heal."
     ],
     [
-     2.91,
-     "So, it's a real testimony"
+     3.48,
+     "So it's real testimony"
     ],
     [
-     4.13,
+     4.56,
      "to their success."
     ]
    ],
-   "cue_end": 5.15
+   "cue_end": 5.72
   }
  ]
 }
