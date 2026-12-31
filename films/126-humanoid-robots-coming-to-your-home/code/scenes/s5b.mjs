@@ -200,9 +200,9 @@ export default () => [
   { id: '5.50', draw: whatItLetsIn, out: way(0.22, 0.95, doorIsYours) },
   { id: '5.52', draw: atYourDoor, out: way(0.3, 1.1, (ctx, u, before, after) => throughField(ctx, u, before, after, { from: COAT_BACK, to: COAT_FRONT() })) },
   { id: '5.54', draw: forEverybody, out: way(0.1, 0.95, closeToBell) },
-  { id: '5.57', draw: together, out: way(0.12, 1.3, (ctx, u, before, after, t, s) => { // the gold of the bell is the light of your lamp
-    throughField(ctx, u, before, after, { from: LIT_BUTTON, to: LAMP_LIGHT(atDesk(t, s)), turn: 0.36 });
-    veil(ctx, '#e3a245', 0.45 * s2(lin(0.25, 0, Math.abs(u - 0.37))));
+  { id: '5.57', draw: together, out: way(0.12, 1.45, (ctx, u, before, after, t, s) => { // the gold of the bell is the light of your lamp
+    throughField(ctx, u, before, after, { from: LIT_BUTTON, to: LAMP_LIGHT(atDesk(t, s)), turn: 0.41 });
+    veil(ctx, '#e3a245', 0.45 * s2(lin(0.25, 0, Math.abs(u - 0.42))));
   }) },
   { id: '5.59', draw: theEnd },
 ];

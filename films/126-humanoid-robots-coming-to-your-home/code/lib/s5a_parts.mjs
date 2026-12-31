@@ -756,13 +756,13 @@ export function squeezesBack(ctx, t, { hold = 0, press = 0, empty = 0, yours = 0
   form(ctx, (c) => c.ellipse(MEET.x + 40, MEET.y + 190, 860, 74, 0.02, 0, 7), rgba('#241446', 0.62));
   const light = { l: 0.2, r: 1, top: 1, under: 0, shade: 0.7 };
   const limp = 0.95 * s2(yours);
-  const pair = (c, kind) => {
+  const pair = (onto, kind) => atRest(onto, `two hands ${kind}`, hold >= 1 && none(press) && yours <= 0 && drain <= 0, (c) => {
     const [x, y] = [MEET.x - 1.5 * press, MEET.y];
     const both = { yaw: 60 - 4 * press, roll: 90, at: [0, -260, 170 - 70 * s2(yours)], way: [0.2, 0.97, -0.1] };
     const holder = { kind, limp, glass: 1 - 0.82 * drain, elbow: [-900, 940], pose: mixHand(RESTING, HAND.clasp, clamp(1.02 * hold + 0.06 * press - 0.5 * s2(yours), 0, 1.1)) };
     if (kind === 'glove') openWrist(c, x, y, MEET.size, { ...both, ...holder });
     handInHand(c, x, y, MEET.size, { ...both, ...light, holder, held: { look: WHO.you.look, elbow: [2300, -1150], pose: mixHand(HAND.pat, HAND.clasp, 0.16 * hold + 0.75 * s2(yours)) } });
-  };
+  }, 1.2);
   if (empty >= 1) pair(ctx, 'glove');
   else {
     if (empty <= 0) pair(ctx, 'soft');
@@ -2010,7 +2010,7 @@ export function doorBetween(ctx, u, after, t, { now, still, near }) {
   const back = s2(lin(0.42, 0.95, u));
   const wet = lin(0.14, 0.45, u);
   if (back <= 0) {
-    const left = (i) => 1 - s2(lin(0.22 - 0.05 * i, 0.42 - 0.05 * i, u)); // each folds away as soon as it is dark
+    const left = (i) => 1 - s2(lin(0.19 - 0.04 * i, 0.42 - 0.04 * i, u)); // each folds away as soon as it is dark
     goodAnswer(ctx, Math.min(t, still), { ...now, name: now.name * (1 - s2(lin(0.3, 0.42, u))), signs: now.signs.map((sign, i) => sign * left(i)), off: [0, 1, 2, 3].map((i) => lin(0.03 + 0.08 * (3 - i), 0.1 + 0.08 * (3 - i), u)), light: now.light * (1 - lin(0.14, 0.285, u)), open: now.open * (1 - s2(lin(0.1, 0.32, u))), cold: s2(lin(0.1, 0.4, u)) });
     ctx.save(); inHall(ctx, near); inTheRain(ctx, t, () => {}, wet, 0); ctx.restore();
     return;

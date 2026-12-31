@@ -1,6 +1,6 @@
 // Part 4b, 4.48 to 4.82: Aya in Tokyo, the eyes that light up, the one who said hello, and Henry with the little girl in his family.
-import { bk, clamp, form, lin, mix, openInto, q4, rgba, s2, sh, spoken, stage, W, H } from '../../../../bausatz/index.mjs';
-import { ayaAtWindow, BALL_R, behindTheBall, besideTheLight, BIG_SCREEN, blindGoesUp, cardToWindow, coneOfEyes, EYES_CLOSE, fallingLetter, fighterHand, HENRY_VIEWS, HUB_AT, henryDay, hisLight, inRoom, LET_GO, letterBoard, lightToPool, nameOnTheMast, onCounter, onItsPage, onOneShoulder, outOfHisChest, overTheRoofs, ownDoor, pastThePost, playedBack, rideAt, RIGHT_EYES, RING, saltToSign, saltWord, SCREWED, screwToWheel, SHELF, sideBySide, SUN_FALL, someoneYouKnow, STAYS, sumoHall, threadToHisBack, throughTheGap, throughThePane, ticketAndCard, toyShelf, underLantern, underTheHem, underTheTowel, upTheMast, visitorAt } from '../lib/s4b_parts.mjs';
+import { bk, clamp, form, lin, mix, q4, rgba, s2, sh, spoken, stage, W, H } from '../../../../bausatz/index.mjs';
+import { ayaAtWindow, BALL_R, behindTheBall, besideTheLight, blindGoesUp, cardToWindow, clipInField, coneOfEyes, EYES_CLOSE, fallingLetter, fighterHand, HENRY_VIEWS, HUB_AT, henryDay, hisLight, inRoom, LET_GO, letterBoard, lightToPool, nameOnTheMast, onCounter, onItsPage, onOneShoulder, outOfHisChest, overTheRoofs, ownDoor, pastThePost, playedBack, rideAt, RIGHT_EYES, RING, saltToSign, saltWord, screenField, SCREWED, screwToWheel, SHELF, sideBySide, SUN_FALL, someoneYouKnow, STAYS, sumoHall, threadToHisBack, throughTheGap, throughThePane, ticketAndCard, toyShelf, underLantern, underTheHem, underTheTowel, upTheMast, visitorAt } from '../lib/s4b_parts.mjs';
 import { betweenViews } from '../lib/henry.mjs';
 import { stillThere } from '../lib/hook_parts.mjs';
 import { box, faded, within } from '../lib/s4a_parts.mjs';
@@ -67,7 +67,7 @@ const counterAt = (t, s) => {
   const aside = q4(lin(tell + 0.1, tell + 1.5, t));
   const into = lin(speaks - 0.1, s.b - 0.1, t) ** 1.8;
   const home = s2(lin(last, speaks + 0.35, t));
-  const [close, near, eye] = [EYES_CLOSE * (1 + 0.1 * creeps(s.a, dark - 0.35, t)), 2, 11];
+  const [close, near, eye] = [EYES_CLOSE * (1 + 0.1 * creeps(s.a, dark - 0.35, t)), 2, 25];
   const zoom = (1 + 0.09 * creeps(dark, last, t)) * (back < 1 ? close ** (1 - back) : aside < 1 ? near ** aside : near * (eye / near) ** into);
   const at = back < 1 ? [mix(960, RIGHT_EYES[0], back), mix(460, RIGHT_EYES[1], back)] : aside < 1 ? [mix(RIGHT_EYES[0], 1460, aside), mix(RIGHT_EYES[1], 470, aside)] : [mix(mix(1460, 960, home), 960 + 76 * zoom, s2(into)), mix(470, 530, s2(into))];
   const on = back < 0.02 ? lin(inside - 0.08, inside + 0.3, t) : t < bright ? 1 - lin(dark + 0.35, dark + 0.75, t) : lin(bright + 0.02, bright + 0.4, t);
@@ -175,7 +175,10 @@ const guestLook = (t, s) => {
 /** 4.71: the little door opens once more, and it is somebody you know */
 const insideAt = (t, s) => {
   const [one, inside, isnt] = ['one', 'inside', 'isn'].map((word) => said(s, '4.71', word));
-  return { open: (0.66 + 0.02 * Math.sin(1.7 * t)) * s2(lin(one - 0.05, inside + 0.5, t)), tilt: bk(lin(isnt - 0.25, isnt + 0.45, t), 1.2) + 0.05 * Math.sin(1.9 * t), known: s2(lin(isnt - 0.05, isnt + 0.75, t)), near: lin(s.r('4.71'), s.r('4.72'), t) };
+  return {
+    handle: s2(lin(one - 0.22, one - 0.04, t)) * (1 - s2(lin(inside + 0.1, inside + 0.4, t))), open: (0.66 + 0.02 * Math.sin(1.7 * t)) * (1 - (1 - lin(one - 0.02, inside + 0.65, t)) ** 3),
+    tilt: bk(lin(isnt - 0.25, isnt + 0.45, t), 1.2) + 0.05 * Math.sin(1.9 * t), known: s2(lin(isnt - 0.05, isnt + 0.75, t)), near: lin(s.r('4.71'), s.r('4.72'), t),
+  };
 };
 /** 4.77: up along the mast to the screen, and who is on it */
 const mastLook = (t, s) => {
@@ -204,17 +207,21 @@ const nameAt = (t, s) => {
   return { letters: 6 * lin(robot + 0.1, name + 0.25, t), bow: s2(lin(called - 0.25, name + 0.35, t)), hands: s2(lin(s.r('4.81') + 0.05, robot + 0.4, t)) * (1 - s2(lin(name + 0.4, name + 1, t))), swing: Math.sin(2.6 * t) * Math.exp(-0.6 * Math.max(0, t - name)), near: lin(s.r('4.81'), s.r('4.82'), t) };
 };
 
+/** Out of a clip: the camera goes back from the field [x, y, width] in which it was playing, and in the end the field is empty */
+const backFrom = (field) => ({ k: 'fn', lead: 0.12, dur: 0.95, fn: (ctx, u, clip, after) => clipInField(ctx, field, q4(u), 1 - lin(0.72, 1, u), after, clip) });
+
 export default (T) => [
   // ── 4.48 and 4.49 · a day out, and a job ──
   {
     id: '4.48',
-    screen: [560, 250, 800],
+    pre: 0.98, // the clip is over a second before this row
+    fromClip: backFrom([560, 250, 800]),
     draw(ctx, t, s) {
       const [out, job, name, tokyo] = [said(s, '4.48', 'out'), s.r('4.49'), said(s, '4.49', 'Aya'), said(s, '4.49', 'Tokyo')];
       ticketAndCard(ctx, t, {
         list: spoken(T, 'a day out', undefined, s.r('4.48')).map((word, i) => ({ ...word, w: ['ONE', 'DAY', 'OUT'][i] })),
-        tear: lin(out - 0.32, out + 0.62, t), turn: s2(lin(job - 0.12, job + 0.62, t)), hands: lin(job + 0.2, name + 0.62, t),
-        name: lin(name - 0.05, name + 0.3, t), job: lin(tokyo - 0.2, tokyo + 0.15, t), near: creeps(s.a + 0.6, s.b, t),
+        sun: lin(s.a + 0.85, s.a + 2.2, t), tear: lin(out - 0.32, out + 0.62, t), turn: s2(lin(job - 0.12, job + 0.62, t)), hands: lin(job + 0.2, name + 0.62, t),
+        name: lin(name - 0.05, name + 0.3, t), job: lin(tokyo - 0.2, tokyo + 0.15, t), near: creeps(s.a + 0.83, s.b, t),
       });
     },
     out: {
@@ -328,16 +335,17 @@ export default (T) => [
       onCounter(ctx, t, { ...look, beam: (c) => coneOfEyes(c, t, { list, eye: [look.at[0] - 55 * look.zoom, look.at[1] + 3 * look.zoom], reach: look.cone, a: look.light, credit: look.credit }) });
       if (look.flood > 0) { ctx.fillStyle = rgba('#ffe6a8', look.flood); ctx.fillRect(0, 0, W, H); }
     },
-    out: openInto([560, 270, 800]),
+    out: { k: 'fn', lead: 0.1, dur: 0.61, fn(ctx, u, before, clip) { clip(ctx); faded(ctx, 1 - s2(u), before); } }, // nothing is left but the light of its eye, and out of the light comes the clip
   },
   // ── 4.64 · a stranger, somewhere else ──
   {
     id: '4.64',
-    screen: [560, 250, 800],
+    pre: 0.98,
+    fromClip: backFrom([560, 250, 800]),
     draw(ctx, t, s) {
       const [stranger, somewhere, looking, robot] = [s.w('stranger'), s.w('somewhere'), s.w('looking'), s.w('robot')];
       overTheRoofs(ctx, t, {
-        out: q4(lin(stranger + 0.45, looking + 0.1, t)), line: lin(somewhere + 0.3, looking + 0.35, t), eyes: 0.35 + 0.65 * s2(lin(looking + 0.2, looking + 0.55, t)),
+        here: bk(lin(s.a + 0.78, stranger + 0.35, t), 0.7), out: q4(lin(stranger + 0.45, looking + 0.1, t)), line: lin(somewhere + 0.3, looking + 0.35, t), eyes: 0.35 + 0.65 * s2(lin(looking + 0.2, looking + 0.55, t)),
         turn: -0.35 * (1 - s2(lin(looking - 0.2, looking + 0.4, t))), nod: 0.06 * Math.sin(1.4 * t), second: s2(lin(robot + 0.15, s.b + 0.1, t)),
       });
     },
@@ -403,7 +411,7 @@ export default (T) => [
     },
     out: { // the towel falls over us, the sun is still on it
       k: 'fn', lead: 0.45, dur: 1.6,
-      fn(ctx, u, before, after, t, s) {
+      fn(ctx, u, before, after, t) {
         before(ctx);
         underTheTowel(ctx, t, { x: 3400, up: (H + 60) * (1 - s2(lin(0, 0.58, u))) + 40 * Math.sin(Math.PI * lin(0.5, 0.75, u)), pan: 900 * (1 - s2(lin(0.24, 1, u))) });
       },
@@ -422,7 +430,7 @@ export default (T) => [
     },
     out: { // she lifts the hem
       k: 'fn', lead: 0.4, dur: 1.05,
-      fn(ctx, u, before, after, t, s) {
+      fn(ctx, u, before, after, t) {
         after(ctx);
         underTheTowel(ctx, t, { x: 1330, look: 0.5, up: (H + 60 - 150) * s2(lin(0.04, 1, u)), past: lin(0, 0.85, u) ** 1.7 });
       },
@@ -475,6 +483,6 @@ export default (T) => [
     draw(ctx, t, s) {
       nameOnTheMast(ctx, t, nameAt(t, s));
     },
-    out: openInto(BIG_SCREEN),
+    out: { k: 'fn', lead: 0.5, dur: 0.91, fn: (ctx, u, before, clip, t, s) => clipInField(ctx, screenField(nameAt(t, s).near), 1 - q4(u), lin(0, 0.14, u), before, clip) }, // into the screen, the clip is on it already
   },
 ];

@@ -54,7 +54,7 @@ function doors(t, { T }) {
   const [closed, who, enough, whoever, knocked, stood] = [at('closed', 924), at("who's", 925.4), at('enough', 926.9), at('whoever', 928), at('knocked', 928.4), at('stood', 929.5)];
   const first = [closed - 3.94, closed - 2.89, closed - 1.94, closed - 0.99, closed];
   const k = first.map((time) => time + 0.06);
-  const p = glide(t, [[k[0] - 0.9, -0.34], [k[0], -0.1], [k[0] + 0.5, 0], ...[1, 2, 3].flatMap((i) => [[k[i] - 0.05, i - 0.07], [k[i] + 0.42, i + 0.03]]), [k[4] - 0.08, 3.94], [k[4] + 0.58, 4], [who + 0.8, -0.24], [enough + 0.1, -0.46], [stood + 1.2, -0.29]]);
+  const p = glide(t, [[k[0] - 0.9, -0.34], [k[0], -0.1], [k[0] + 0.5, 0], ...[1, 2, 3].flatMap((i) => [[k[i] - 0.05, i - 0.07], [k[i] + 0.42, i + 0.03]]), [k[4] - 0.08, 3.94], [k[4] + 0.58, 4], [who + 0.8, -0.24], [enough + 0.1, -0.52], [stood + 1.2, -0.38]]);
   const shut = s2(lin(enough - 0.2, enough + 0.25, t));
   return {
     p,

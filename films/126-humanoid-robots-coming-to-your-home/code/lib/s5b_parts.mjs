@@ -7,7 +7,7 @@ import { bucket, goggles, sock } from './things.mjs';
 import { FIVE, part, sprue, sprueAt } from './sprue.mjs';
 import { twoEyes } from './tokyo.mjs';
 import { aim, hand, mixPose as mixHand, pat, POSE as HAND } from './hands.mjs';
-import { foldAndPat, patTowel } from './hands_fold.mjs';
+import { FOLD, foldAndPat, patTowel } from './hands_fold.mjs';
 import { WHO } from './look.mjs';
 import { worn } from './hands_together.mjs';
 import * as home from './home.mjs';
@@ -582,7 +582,7 @@ export const signAt = (x, z) => {
   const S = stage(HIGH);
   const h = 5.25 * S.k(z);
   const { chest } = giantAt(...S.pt(x, 0, z), h, { yaw: 0, eye: 1250, far: 2700 });
-  return [chest.x, chest.y - 0.009 * h, 0.241 * h];
+  return [chest.x, chest.y - 0.012 * h, 0.302 * h];
 };
 /** Where his bucket hangs: [middle x, y, half its width] */
 export const bucketAt = (x, z) => {
@@ -593,13 +593,12 @@ export const bucketAt = (x, z) => {
 };
 /** 5.39 → 5.40: the noon goes out like the lamp, only his bucket stays, and round it comes the dawn. from = [x, y, half the width] of the bucket at noon */
 export const onlyHisBucket = (ctx, u, before, after, from) => onlyThis(ctx, u, before, after, { from, to: LAP, by: 190, outline: () => [[-1.04, -1], [1.04, -1], [0.77, 1], [-0.77, 1]], dusk: '#1d2a80', ride: [0, 1], sink: [0.1, 0.48], rise: [0.36, 0.78] });
-/** The sign on his chest, 236 × 128 units round its middle */
+/** The sign on his chest, 296 × 152 units round its middle: a number plate */
 function hisSign(c, a = 1) {
-  form(c, (q) => q.roundRect(-114, -58, 236, 128, 12), rgba('#24245e', 0.5));
-  form(c, (q) => q.roundRect(-118, -64, 236, 128, 12), '#fff3da', sh(-118, -64, 0, 20, '#ffffff', 0.8), sh(118, 80, 30, -20, '#c5b2d8', 0.6));
-  for (const x of [-104, 104]) form(c, (q) => q.arc(x, -50, 5, 0, 7), P.g3);
-  type(c, 'STEERED BY', 0, -14, { size: 33, font: 'sans', weight: 800, sp: 1, align: 'center', color: '#24287a', a });
-  type(c, 'SAM', 0, 47, { size: 62, font: 'sans', weight: 800, sp: 3, align: 'center', color: '#c96a1e', a });
+  form(c, (q) => q.roundRect(-144, -70, 296, 152, 14), rgba('#24245e', 0.5));
+  form(c, (q) => q.roundRect(-148, -76, 296, 152, 14), '#fff3da', sh(-148, -76, 0, 24, '#ffffff', 0.8), sh(148, 95, 38, -24, '#c5b2d8', 0.6));
+  type(c, 'STEERED', 0, -11, { size: 58, font: 'sans', weight: 800, sp: 1, align: 'center', color: '#24287a', a });
+  type(c, 'BY SAM', 0, 54, { size: 58, font: 'sans', weight: 800, sp: 1, align: 'center', color: '#c96a1e', a });
 }
 
 // ═════════════════════════ 5.29 → 5.30 · the chain becomes the thread ═════════════════════════
@@ -825,8 +824,9 @@ const PHONE = { x0: 560, x1: 1360, top: -900, screen: 566, foot: 792, holes: [73
  * back 0..1 = the camera has gone back: the mountains fill the frame at 0 and the screen at 1 · rays 0..1 = warm light falls through the holes · tips(i) → 0..1 = fingertips lie on them from inside · say(c) = the words in the light · wide 0..1 = the rays run together
  */
 export function onThePhone(ctx, t, { back = 1, rays = 1, tips = () => 0, say = null, wide = 0, picture }) {
-  const zoom = Math.exp(mix(Math.log(1920 / (PHONE.x1 - PHONE.x0 - 76) * 1.04), 0, back));
-  const go = 1 - (zoom - 1) / (1920 / (PHONE.x1 - PHONE.x0 - 76) * 1.04 - 1);
+  const full = 1920 / (PHONE.x1 - PHONE.x0 - 76); // the screen is as wide as the frame
+  const zoom = full ** (1 - back);
+  const go = 1 - (zoom - 1) / (full - 1);
   const from = [mix(960, 960, go), mix(250, 540, go)];
   placed(ctx, [960, 540], zoom, from, (c) => {
     c.drawImage(still('dark room', (q) => {
@@ -838,7 +838,7 @@ export function onThePhone(ctx, t, { back = 1, rays = 1, tips = () => 0, say = n
     form(c, (q) => q.roundRect(PHONE.x0, PHONE.top, PHONE.x1 - PHONE.x0, PHONE.foot - PHONE.top, 78), '#20256e', sh(PHONE.x0 - 10, 0, PHONE.x0 + 90, 0, '#7f86dc', 0.75), sh(0, PHONE.foot + 30, 0, PHONE.foot - 140, '#0c1044', 0.8));
     const screen = (q) => q.roundRect(PHONE.x0 + 38, PHONE.top + 40, PHONE.x1 - PHONE.x0 - 76, PHONE.screen - PHONE.top - 40, 40);
     form(c, (q) => q.roundRect(PHONE.x0 + 31, PHONE.top + 33, PHONE.x1 - PHONE.x0 - 62, PHONE.screen - PHONE.top - 26, 46), '#080a2c');
-    within(c, screen, (q) => { const k = (PHONE.x1 - PHONE.x0 - 76) / 1920 / 1.04 * 1.02; q.save(); q.translate(960, 250); q.scale(k * mix(1, 1.62, back), k * mix(1, 1.62, back)); q.translate(-mix(960, FAR_HOUSE.x - 60, back), -mix(540, 560, back)); picture(q); q.restore(); });
+    within(c, screen, (q) => { const k = mix(1, 1.62, back) / full; q.save(); q.translate(960, 250); q.scale(k, k); q.translate(-mix(960, FAR_HOUSE.x - 60, back), -mix(540, 560, back)); picture(q); q.restore(); });
     form(c, screen, null, sh(PHONE.x0, -200, PHONE.x0 + 330, 160, '#ffffff', 0.12));
     // the holes: a slot row like under every phone, but each as large as your head
     for (const [i, x] of PHONE.holes.entries()) {
@@ -905,17 +905,30 @@ function herHand(sec) {
 }
 const NEARER = { from: [739, 557], to: [648, 250], zoom: 1.62 };
 const WAITS = { x: 2075, y: 1010, k: 1.84 }; // your hands beside her towel in the close picture
+/** Her hand lets go: what of it was behind the cloth comes forward. front 0..1 · ctx is a page with nothing on it but the cloth */
+function letsGo(ctx, front, x, y, size, options) {
+  ctx.save();
+  ctx.globalCompositeOperation = 'destination-over';
+  onItsPage(ctx, (c) => hand(c, x, y, size, { ...options, only: 'behind' }));
+  ctx.restore();
+  hand(ctx, x, y, size, { ...options, only: 'before' });
+  asOne(ctx, front, (c) => hand(c, x, y, size, options));
+}
 /** hers, yours = seconds of the two foldings · near 0..1 = the camera goes in on her hand, 1 = the picture of 2.15 · close = seconds since her hand starts to fall there */
 export function besideYou(ctx, t, { hers, yours, near = 0, close = -1 }) {
   const mine = (c) => placed(c, [mix(YOURS.x, WAITS.x, near), mix(YOURS.y, WAITS.y, near)], mix(1, WAITS.k, near), [YOURS.x, YOURS.y], (q) => yourFold(q, yours));
   if (near >= 1) { closeTowel(ctx, t, close); onItsPage(ctx, mine); return; }
   const at = NEARER.from.map((value, i) => mix(value, NEARER.to[i], near));
   const wide = NEARER.zoom ** near;
+  const front = lin(FOLD.laid - 0.01, FOLD.laid + 0.2, hers); // from then on foldAndPat() paints the hand before the cloth
+  const opens = near <= 0 && front > 0 && front < 1;
   let his = null;
   placed(ctx, at, wide, NEARER.from, (c) => {
     goldenWindow(c, t);
     counter(c);
-    foldAndPat(c, ...FOLD_AT, hers, { ...HERS, ...(near > 0 ? { freeHand: (x, y, size, options) => { his = { x, y, size, options }; } } : {}) });
+    const folds = (q, freeHand = null) => foldAndPat(q, ...FOLD_AT, hers, { ...HERS, freeHand });
+    if (opens) onItsPage(c, (q) => folds(q, (...free) => letsGo(q, front, ...free)));
+    else folds(c, near > 0 ? (x, y, size, options) => { his = { x, y, size, options }; } : null);
     if (near < 0.5) faded(c, 1 - 2 * near, (q) => dust(q, t, { from: [250, 20, 1600, 700], count: 34, stir: [], at: [660, 640], alpha: 0.8 }));
   });
   if (his) { // one hand all the way, under it the room and the cloth change
@@ -924,8 +937,11 @@ export function besideYou(ctx, t, { hers, yours, near = 0, close = -1 }) {
     // the close towel comes up in the place and size of the small one and grows from there
     const foot = [[at[0] + (700 - NEARER.from[0]) * wide, at[1] + (812 - NEARER.from[1]) * wide], [at[0] + (805 - NEARER.to[0]) * k, at[1] + (1058 - NEARER.to[1]) * k]];
     asOne(ctx, lin(0.16, 0.3, near), (c) => placed(c, foot[0].map((value, i) => mix(value, foot[1][i], near)), (0.36 * wide) ** (1 - near) * k ** near, [805, 1058], (z) => {
-      form(z, (e) => e.ellipse(PATTED.x - 60, PATTED.y + 0.24 * PATTED.w, 0.62 * PATTED.w, 0.07 * PATTED.w, 0, 0, 7), null, orb(PATTED.x - 60, PATTED.y + 0.24 * PATTED.w, 0.6 * PATTED.w, '#2a1c54', 0.75));
-      patTowel(z, PATTED.x, PATTED.y, PATTED.w, close, { ...HERS, ...CLOSE_LIGHT, alone: 'shadow' });
+      const { x, y, w } = PATTED;
+      const [low, below] = [y + 0.224 * w, lin(0.6, 1, near)]; // its shadow touches the cloth on the way, and is that of 2.15 when most of it lies below the frame
+      faded(z, 1 - below, (e) => form(e, [[x - 0.6 * w, low - 0.03 * w], [x + 0.49 * w, low - 0.03 * w], [x + 0.46 * w, low + 0.02 * w], [x + 0.3 * w, low + 0.09 * w], [x - 0.7 * w, low + 0.09 * w]], null, sh(0, low - 0.012 * w, 0, low + 0.09 * w, '#2a1c54', 0.9)));
+      faded(z, below, (e) => form(e, (q) => q.ellipse(x - 60, y + 0.24 * w, 0.62 * w, 0.07 * w, 0, 0, 7), null, orb(x - 60, y + 0.24 * w, 0.6 * w, '#2a1c54', 0.75)));
+      patTowel(z, x, y, w, close, { ...HERS, ...CLOSE_LIGHT, alone: 'shadow' });
     }));
     const there = herHand(close);
     const wideAt = ([x, y]) => [at[0] + (x - NEARER.from[0]) * wide, at[1] + (y - NEARER.from[1]) * wide];
@@ -1285,9 +1301,13 @@ export function strangersRing(ctx, t, { press, since, lit = 1 }) {
     const [x, y] = [spot.x - 122 * spot.k, spot.y];
     const gone = since(i);
     if (gone > 0) home.bell(ctx, x, y, 56 * spot.k, { press: 1 - s2(lin(0.3, 0.6, gone)), glow: Math.exp(-1.4 * gone) * (1 - lin(1.6, 2.6, gone)), shadow: '#2a1a4c' }); // it springs back, its glow goes out slowly
-    if (gone > 0 && gone < 0.9) home.lightRing(ctx, x, y, (60 + 330 * gone) * spot.k, { width: 60 * spot.k, alpha: 1 - gone / 0.9 });
+    if (gone > 0 && gone < 0.9) home.lightRing(ctx, x, y, (60 + 330 * gone) * spot.k, { width: 60 * spot.k, alpha: lin(0, 0.1, gone) * (1 - gone / 0.9) });
+  });
+  PUSHED.forEach(([r, c], i) => {
     const push = press(i);
     if (push <= 0) return;
+    const spot = bellSpot(r, c);
+    const [x, y] = [spot.x - 122 * spot.k, spot.y];
     const size = 330 * spot.k;
     const side = c < 2 ? -1 : 1;
     const o = { look: STRANGER, side: side < 0 ? 'left' : 'right', pose: mixHand(HAND.point, HAND.press, 0.3), yaw: 180, roll: side < 0 ? 24 : -24, pitch: 18, elbow: [x + side * 420, H + 420], l: 0.5, r: 0.5, top: 0.6, shade: 0.8, t: t + i };
@@ -1325,8 +1345,8 @@ export function wearsIt(ctx, u, before, after, t, grip) {
   const below = 1900 * (1 - lin(0.3, 0.98, u)) ** 2.4;
   if (below < 1890) onItsPage(ctx, (q) => giant(q, x, y + below, BARE.h, { ...bareHim(t), chest: null })); // the little door is still a secret
   const written = s2(lin(0.5, 0.95, u));
-  const [w, h] = [2 * size, mix(0.4, 0.62, s2(lin(0.1, 0.6, u))) * 2 * size];
-  placed(ctx, at, 1, [0, 0], (c) => form(c, (q) => q.roundRect(-w / 2, -h / 2, w, h, 0.02 * w), mixHex('#d9cbd6', '#fff3da', s2(lin(0.1, 0.6, u))), sh(-w / 2, -h / 2, 0, 0, '#ffffff', 0.7), sh(w / 2, h / 2, w / 8, 0, '#a99ac8', 0.6)));
+  const [w, h] = [mix(230 / 122, 2, s2(lin(0, 0.5, u))) * size, mix(100 / 122, 1.24, s2(lin(0.1, 0.6, u))) * size]; // at first it is the plate in its frame
+  faded(ctx, lin(0, 0.15, u), (c) => placed(c, at, 1, [0, 0], () => form(c, (q) => q.roundRect(-w / 2, -h / 2, w, h, 0.02 * w), mixHex('#d9cbd6', '#fff3da', s2(lin(0.1, 0.6, u))), sh(-w / 2, -h / 2, 0, 0, '#ffffff', 0.7), sh(w / 2, h / 2, w / 8, 0, '#a99ac8', 0.6))));
   asOne(ctx, written, (c) => productSign(c, ...at, w, { peel: 0.02 }));
   yourGrip(ctx, t, { grip });
 }
@@ -1386,7 +1406,7 @@ export function itsMe(ctx, t, { ring = -1, comes = 1, touch = 1, words = [0, 0],
       const h = 872;
       const y = G.y + 6 + 90 * (1 - him);
       const o = { ...STAND.stoop, t, bow: mix(0.4, 0.62, him), nod: mix(0.3, 0.6, him), l: 0.7, r: 0.7, shade: 0.45, light: '#fff0c4' };
-      onItsPage(q, (z) => giant(z, G.x - 6, y, h, { ...o, chest: { open: arms, light: 1, seam: 1, inside: (p, { h: tall }) => pilot(p, 0, 0, 0.82 * tall, { t, pose: { mix: ['stand', 'open', s2(lin(0.35, 1, arms))] }, glow: 0.2, hair: 'bun', glasses: 0, wear: DEAR }) } }));
+      onItsPage(q, (z) => giant(z, G.x - 6, y, h, { ...o, chest: { open: arms, light: lin(0.03, 0.5, arms), seam: 1, inside: (p, { h: tall }) => pilot(p, 0, 0, 0.82 * tall, { t, pose: { mix: ['stand', 'open', s2(lin(0.35, 1, arms))] }, glow: 0.2, hair: 'bun', glasses: 0, wear: DEAR }) } }));
       const { chest } = giantAt(G.x - 6, y, h, o);
       halo(q, chest.x, chest.y, 270, '#ffb45a', 0.32 * arms, { grain: 0.3 });
     });
@@ -1447,7 +1467,10 @@ export function everybodysDoor(ctx, t, { far, cam = wallCam(far), gold = 0, you 
   const wall = (hour) => endlessWall({
     cam, hour, bell, open, rung,
     who: (c, i, j, spot) => {
-      if (i === 0 && j === 0) { asOne(c, you, (q) => youInside(q, t, spot, 0)); return; }
+      if (i === 0 && j === 0) { // the hand that greets inside is the same one from outside
+        asOne(c, you, (q) => { q.save(); q.translate(2 * (spot.x + 0.07 * spot.h), 0); q.scale(-1, 1); youInside(q, t, spot, 0); q.restore(); });
+        return;
+      }
       const came = bell(i, j);
       const go = lin(0.35, 1, open(i, j)); // into the light, over the threshold
       if (came <= 0 || go >= 1) return;
