@@ -22,7 +22,7 @@ Einheiten: 1000 = seine Höhe, Füße bei y = 0, y nach unten. Größen: du 250,
 **Punkte** `giantAt(x, y, h, dieselben Angaben)`: `hands.left/right { grip, palm, tips[5], wrist, elbow, shoulder, angle, scale }` · `shoulders.left/right` (dort sitzt eine kleine Figur) · `eyes`, `head { x, y, r }` · `chest { x, y, scale, seen, spot(x, y, out) }` (Faden, Tür, Schild) · `feet { heel, toe, ankle }`, `knees`, `waist`, `back`, `joints`.
 
 **Nah**
-- `giantBelow(ctx, x, y, h, {…})` H.09, H.10, 4.65: x, y = Gürtel, h = Gürtel bis Scheitel, gibt `giantAt` zurück. Arm vor dem Fenster: `yaw 15, turn .25`, x 520, y 1230, h 1000.
+- `giantBelow(ctx, x, y, h, {…})` H.09, H.10, 4.65: x, y = Gürtel, h = Gürtel bis Scheitel, gibt `giantAt` zurück. Der Hook (H.09) stellt ihn seit der Kritik über `stillThere()` auf, siehe Abschnitt D.
 - `giantHead(ctx, x, y, w, { …, reflect(ctx, { w, h }) })` 2.65, 5.08.
 - `giantBack(ctx, { vents, screw 0..1, text, sweep -1..1 })` H.08, immer bildfüllend, `LAST_SCREW` = Startpunkt.
 - Socken H.11, 1.28, 5.31: `giant` mit h 1900–5200, `only: ['legs'], eye: 60, far: 1100`; Ferse `yaw 125, eye 120`.
@@ -84,5 +84,17 @@ Immer `const D = home.frontDoor({…}); D.back(ctx, t); /* Figuren */ D.front(ct
 - **Riese von oben:** hohes `eye` 2800, `far` 2100, pitch 0. Bis h 8900 sauber. Nah: `only: ['torso','left','right']`, Punkte auf der Brust mit `giantAt(...).chest.spot(x, y)`.
 - **Lichthandschuhe** aus `worn` in `hand({ kind: 'light' })` überführen: `elbow` mischen, `t` weglassen. Fingerspitze mit `aim()`, fertige Hand mit `art()`.
 - Eigene `view`-Objekte für `frontDoor` und `bath` brauchen `memo`. `bell()` setzt einen runden weißen Fleck in die Kuppel.
-- `stillThere()` aus `lib/hook_parts.mjs` ist das Bild von H.09 und wird in 4.65 wieder gebraucht.
+- `stillThere()` aus `lib/hook_parts.mjs` ist das Bild von H.09 und wird in 4.65 wieder gebraucht. **Neu seit der Kritik (31.12.):** Die Kamera liegt auf dem nassen Boden hinter dir. Er ragt links auf und sieht auf dich herab, seine Faust mit der Bürste steht bei etwa (1300, 470) frei vor dem Fenster. Fenster: oben von x 712 bis 1404 bei y 184, die rechte Kante läuft schräg nach (1490, 1080). Du stehst rechts unten. Für einen Faden aus seinem Rücken braucht `stillThere()` einen Rückruf zwischen Raum und Riese, den baut Teil 4b ein.
+- `doorOn(…, { lever })`: Größe der Klinke, Standard 1. Das Türblatt blendet sich beim Herauswachsen über drei Bilder ein. `darkness()` kann `by: 'multiply'` und `except`.
+- `onTheTable()` und `lightHands()` in `lib/hook2_parts.mjs` zeigen, wie Brille und leere Handschuhe jetzt aussehen (gebraucht in 5.30).
+- Der Lichtpunkt auf `thread()` schwillt seit dem 31.12. weich an und sinkt weich ein.
+
+## E · Fallen im Bausatz (aus der Kritik am Hook, 31.12.)
+- `sh()` mit halber Deckkraft zieht eine Haarlinie, wenn die Startlinie in der Form liegt: Startlinie nach außen legen.
+- `destination-out` schneidet falsch ab, wenn dazu ein gedrehtes `sh()` oder ein `clip()` auf derselben Seite kommt: Maske auf einer eigenen Seite malen.
+- `giant(… mode: 'flat')` zeichnet nicht, was er hält.
+- `castShadow()` wird zum dünnen Strich, wenn das Licht von der Seite kommt.
+- `freeze()` auf einer Seite, die je Bild nur einmal gezeichnet wird, kostet nur Zeit (100 bis 150 ms).
+- Der Schlüssel von `pixels()` und `memo()` darf nichts enthalten, was sich mit der Kamera ändert, sonst wird das Bild jedes Mal neu gemalt.
+- Ein Lauf über weit verstreute Einzelbilder aus vielen Szenen wuchs auf 14 GB. Höchstens zehn solcher Bilder je Lauf, nie zwei Läufe zugleich.
 - Kandidaten für den gemeinsamen Bausatz, liegen in `lib/hook_parts.mjs` und `lib/hook2_parts.mjs`: flyer, lensOf, darkness, lightCone, bent, once, beams, outOfFocus.

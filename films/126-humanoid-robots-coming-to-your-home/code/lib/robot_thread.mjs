@@ -50,11 +50,12 @@ export function thread(ctx, from, to, { pulse = null, glow = 1, grown = 1, width
   if (glow > 0) stroke(line, 0.4 * thin, rgba(PERSON.lit, 0.75 * glow));
   for (const at of pulse === null ? [] : [pulse].flat()) {
     if (at <= 0 || at >= grown) continue;
+    const there = clamp(at / 0.07) * clamp((grown - at) / 0.05); // it swells out of one end and sinks into the other, never on or off in a single frame
     const tail = piece(clamp(at - 0.09), at, 14);
     const [x, y] = tail.at(-1);
-    halo(ctx, x, y, 26 * thin, PERSON.base, 0.85, { grain: 0.5 });
-    tail.slice(1).forEach((point, i) => stroke([tail[i], point], thin * mix(0.8, 2.6, i / 13), rgba(PERSON.lit, mix(0.1, 1, i / 13))));
-    form(ctx, (c) => c.arc(x, y, 2.1 * thin, 0, 7), PERSON.lit);
+    halo(ctx, x, y, 26 * thin * mix(0.4, 1, there), PERSON.base, 0.85 * there, { grain: 0.5 });
+    tail.slice(1).forEach((point, i) => stroke([tail[i], point], thin * mix(0.8, 2.6, i / 13), rgba(PERSON.lit, mix(0.1, 1, i / 13) * there)));
+    form(ctx, (c) => c.arc(x, y, 2.1 * thin * there, 0, 7), PERSON.lit);
   }
   ctx.restore();
 }

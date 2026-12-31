@@ -29,8 +29,12 @@ Was davor nicht mitgeschrieben wurde, steht als „nicht erfasst“. Die ersten 
 | Bildliste und Baubrief auf v7 | Planer | Opus 5.6 | high | 284.050 |
 | Hook, erste Hälfte (H.01 bis H.10) | Bau-Agent | Opus 5.6 | high | 215.173 |
 | Hook, zweite Hälfte (H.11 bis H.23) | Bau-Agent | Opus 5.6 | high | 319.687 |
+| Hook, Kritik Runde 1 im neuen Stil, mit Ausbessern | Kritiker | Opus 5.6 | max | 354.196 |
+| Station 1a (1.01 bis 1.34) | Bau-Agent | Opus 5.6 | high | 362.721 |
+| Station 1b (1.35 bis 1.68) | Bau-Agent | Opus 5.6 | high | 221.574 |
+| Station 2a (2.01 bis 2.28) | Bau-Agent | Opus 5.6 | high | 303.789 |
 
-Hauptsitzung seit 24.12., etwa 11:47 Wien auf Denkstufe max. Die Agenten vom 30.12. haben ihr Modell im Bericht genannt: claude-opus-5-6.
+Hauptsitzung seit 24.12., etwa 11:47 Wien auf Denkstufe max. Die Agenten vom 30. und 31.12. haben ihr Modell im Bericht genannt: claude-opus-5-6.
 
 ## Übernommener Code
 
