@@ -1,0 +1,4104 @@
+1
+00:00:00,600 --> 00:00:01,500
+Machines are learning
+
+2
+00:00:01,540 --> 00:00:02,190
+to do the work
+
+3
+00:00:02,230 --> 00:00:03,500
+that pays your rent.
+
+4
+00:00:03,610 --> 00:00:04,580
+And almost everything
+
+5
+00:00:04,620 --> 00:00:06,410
+in America hangs on a paycheck.
+
+6
+00:00:06,650 --> 00:00:08,570
+The apartment does, and the car,
+
+7
+00:00:08,610 --> 00:00:09,600
+and for a lot of us,
+
+8
+00:00:09,640 --> 00:00:10,740
+even the doctor.
+
+9
+00:00:11,140 --> 00:00:12,760
+Normally, if you lose a job,
+
+10
+00:00:12,800 --> 00:00:14,180
+you go and find another one.
+
+11
+00:00:14,290 --> 00:00:15,430
+But once a machine has learned
+
+12
+00:00:15,470 --> 00:00:16,880
+yours, it could be doing
+
+13
+00:00:16,920 --> 00:00:18,440
+it everywhere at once.
+
+14
+00:00:18,740 --> 00:00:19,750
+Dario Amodei,
+
+15
+00:00:19,790 --> 00:00:21,320
+whose company built Claude,
+
+16
+00:00:21,360 --> 00:00:23,310
+warns that half of all entry-level
+
+17
+00:00:23,350 --> 00:00:25,910
+office jobs could be gone by 2030.
+
+18
+00:00:26,410 --> 00:00:27,800
+He calls a basic income
+
+19
+00:00:27,840 --> 00:00:29,210
+one possible answer.
+
+20
+00:00:29,330 --> 00:00:31,320
+Money for everyone, every month.
+
+21
+00:00:31,580 --> 00:00:32,980
+Elon Musk wants Washington
+
+22
+00:00:33,020 --> 00:00:34,710
+to send everyone checks.
+
+23
+00:00:34,960 --> 00:00:36,200
+But that’s where it stops.
+
+24
+00:00:36,240 --> 00:00:38,020
+There’s no amount, and no math.
+
+25
+00:00:38,200 --> 00:00:39,180
+And you can’t start building
+
+26
+00:00:39,220 --> 00:00:40,760
+one the week the rent is due.
+
+27
+00:00:41,080 --> 00:00:42,850
+So I ran an experiment.
+
+28
+00:00:43,000 --> 00:00:44,430
+I asked the machines.
+
+29
+00:00:44,930 --> 00:00:46,640
+I gave three of the most powerful
+
+30
+00:00:46,680 --> 00:00:47,970
+artificial intelligences
+
+31
+00:00:48,010 --> 00:00:49,350
+in the world, Claude,
+
+32
+00:00:49,390 --> 00:00:52,050
+Astra and Gemini, one task.
+
+33
+00:00:52,270 --> 00:00:53,600
+Find a way to pay everyone
+
+34
+00:00:53,640 --> 00:00:55,450
+in America enough to live on,
+
+35
+00:00:55,490 --> 00:00:57,040
+every month, for good.
+
+36
+00:00:57,230 --> 00:00:57,630
+And show me
+
+37
+00:00:57,670 --> 00:00:59,400
+where every dollar comes from.
+
+38
+00:00:59,630 --> 00:01:00,960
+I didn’t want an essay.
+
+39
+00:01:01,000 --> 00:01:02,180
+I wanted a bill, like the
+
+40
+00:01:02,220 --> 00:01:03,720
+one you get from a mechanic.
+
+41
+00:01:03,850 --> 00:01:04,870
+This much goes out,
+
+42
+00:01:04,910 --> 00:01:06,010
+this much comes in,
+
+43
+00:01:06,050 --> 00:01:07,360
+and here’s who pays.
+
+44
+00:01:07,860 --> 00:01:09,790
+I half expected excuses.
+
+45
+00:01:09,830 --> 00:01:11,700
+Three long, polite answers
+
+46
+00:01:11,740 --> 00:01:12,880
+about how complicated
+
+47
+00:01:12,920 --> 00:01:13,920
+everything is.
+
+48
+00:01:14,300 --> 00:01:14,960
+What I was afraid
+
+49
+00:01:15,000 --> 00:01:16,740
+of was a clear no.
+
+50
+00:01:17,090 --> 00:01:18,660
+Say some of the smartest machines
+
+51
+00:01:18,700 --> 00:01:19,970
+we’ve ever built sit down
+
+52
+00:01:20,010 --> 00:01:20,380
+with this,
+
+53
+00:01:20,420 --> 00:01:22,190
+and they can’t find a way.
+
+54
+00:01:22,570 --> 00:01:23,400
+What do you tell everyone
+
+55
+00:01:23,440 --> 00:01:24,790
+whose paycheck stops?
+
+56
+00:01:24,840 --> 00:01:26,190
+“Sorry, we checked”?
+
+57
+00:01:26,570 --> 00:01:27,430
+I really didn’t want
+
+58
+00:01:27,470 --> 00:01:28,470
+to make that film.
+
+59
+00:01:29,500 --> 00:01:31,310
+I’d set the amount myself.
+
+60
+00:01:31,410 --> 00:01:33,710
+$2,500 a month for every adult,
+
+61
+00:01:33,750 --> 00:01:35,130
+starting in 2030,
+
+62
+00:01:35,170 --> 00:01:37,270
+and something extra for kids.
+
+63
+00:01:37,420 --> 00:01:39,030
+That didn’t seem greedy to me.
+
+64
+00:01:39,120 --> 00:01:40,570
+It’s rent, and groceries,
+
+65
+00:01:40,610 --> 00:01:42,350
+and a car that hopefully starts.
+
+66
+00:01:42,630 --> 00:01:44,320
+Then I had my answer.
+
+67
+00:01:44,500 --> 00:01:45,950
+They couldn’t make it add up.
+
+68
+00:01:46,040 --> 00:01:46,800
+Not without betting
+
+69
+00:01:46,840 --> 00:01:48,300
+on an economic boom.
+
+70
+00:01:49,550 --> 00:01:50,380
+I’d been getting ready
+
+71
+00:01:50,420 --> 00:01:51,940
+for the big arguments.
+
+72
+00:01:52,090 --> 00:01:53,300
+Whether it’s fair.
+
+73
+00:01:53,370 --> 00:01:55,130
+Whether anybody deserves it.
+
+74
+00:01:55,540 --> 00:01:56,820
+We never even got there,
+
+75
+00:01:56,860 --> 00:01:57,840
+because more money went
+
+76
+00:01:57,880 --> 00:01:59,170
+out than came in.
+
+77
+00:01:59,410 --> 00:02:00,880
+And suddenly I had a theory
+
+78
+00:02:00,920 --> 00:02:01,810
+about why people
+
+79
+00:02:01,850 --> 00:02:02,940
+leave out the math.
+
+80
+00:02:03,350 --> 00:02:05,170
+So can it be done at all?
+
+81
+00:02:05,360 --> 00:02:06,250
+Is there any amount
+
+82
+00:02:06,290 --> 00:02:07,200
+you could really live
+
+83
+00:02:07,240 --> 00:02:09,190
+on that a country can keep paying?
+
+84
+00:02:10,640 --> 00:02:11,700
+I started over,
+
+85
+00:02:11,740 --> 00:02:13,310
+in fresh conversations,
+
+86
+00:02:13,350 --> 00:02:14,120
+and this time
+
+87
+00:02:14,160 --> 00:02:15,630
+I left the amount to them.
+
+88
+00:02:15,860 --> 00:02:16,590
+I only told them
+
+89
+00:02:16,630 --> 00:02:18,070
+what the money has to do.
+
+90
+00:02:18,290 --> 00:02:20,130
+By 2030, it has to be enough
+
+91
+00:02:20,170 --> 00:02:21,740
+for everyone in America to live
+
+92
+00:02:21,780 --> 00:02:23,870
+a decent life, with dignity.
+
+93
+00:02:24,120 --> 00:02:25,530
+And it has to last.
+
+94
+00:02:25,780 --> 00:02:27,080
+This time, they came back
+
+95
+00:02:27,120 --> 00:02:28,550
+with a plan that works.
+
+96
+00:02:29,050 --> 00:02:30,270
+If you live alone,
+
+97
+00:02:30,310 --> 00:02:33,400
+it sends you $2,300, every month.
+
+98
+00:02:33,670 --> 00:02:34,200
+That’s close
+
+99
+00:02:34,240 --> 00:02:35,450
+to what I’d asked for.
+
+100
+00:02:35,760 --> 00:02:37,360
+But I’d wanted 2,500
+
+101
+00:02:37,400 --> 00:02:38,430
+for every adult,
+
+102
+00:02:38,470 --> 00:02:40,480
+so 5,000 for a couple.
+
+103
+00:02:40,820 --> 00:02:42,990
+This plan sends a couple 3,400,
+
+104
+00:02:43,030 --> 00:02:44,390
+because they share the rent.
+
+105
+00:02:44,490 --> 00:02:46,740
+With two kids, it’s 4,800.
+
+106
+00:02:47,000 --> 00:02:48,030
+You still go to work,
+
+107
+00:02:48,070 --> 00:02:49,500
+and you still get paid.
+
+108
+00:02:50,000 --> 00:02:51,100
+You’d get the money even
+
+109
+00:02:51,140 --> 00:02:52,500
+if your job is safe,
+
+110
+00:02:52,540 --> 00:02:53,670
+because plenty of people
+
+111
+00:02:53,710 --> 00:02:55,090
+have a job and still live
+
+112
+00:02:55,130 --> 00:02:56,410
+paycheck to paycheck.
+
+113
+00:02:56,670 --> 00:02:57,770
+You don’t apply for it,
+
+114
+00:02:57,810 --> 00:02:58,970
+and you don’t have to prove
+
+115
+00:02:59,010 --> 00:03:00,050
+that you deserve it.
+
+116
+00:03:00,550 --> 00:03:01,780
+If it’s just you,
+
+117
+00:03:01,820 --> 00:03:03,030
+about half is for rent
+
+118
+00:03:03,070 --> 00:03:04,030
+and utilities,
+
+119
+00:03:04,070 --> 00:03:05,040
+and that part follows
+
+120
+00:03:05,080 --> 00:03:06,530
+what rents are where you live.
+
+121
+00:03:06,930 --> 00:03:08,830
+In case your landlord gets ideas,
+
+122
+00:03:08,870 --> 00:03:09,880
+the plan also pays
+
+123
+00:03:09,920 --> 00:03:10,790
+for about a million
+
+124
+00:03:10,830 --> 00:03:12,050
+extra homes a year,
+
+125
+00:03:12,090 --> 00:03:13,730
+so there’s somewhere else to go.
+
+126
+00:03:14,110 --> 00:03:16,090
+Then come groceries, the bus,
+
+127
+00:03:16,130 --> 00:03:17,610
+your phone, new shoes
+
+128
+00:03:17,650 --> 00:03:18,870
+when the old ones give out.
+
+129
+00:03:19,210 --> 00:03:20,080
+And something’s left
+
+130
+00:03:20,120 --> 00:03:21,550
+for an evening with friends.
+
+131
+00:03:21,690 --> 00:03:22,850
+It won’t make you rich,
+
+132
+00:03:22,890 --> 00:03:23,720
+but you could take
+
+133
+00:03:23,760 --> 00:03:25,130
+the job you’ve always wanted,
+
+134
+00:03:25,220 --> 00:03:26,960
+the one that pays a little less.
+
+135
+00:03:27,460 --> 00:03:29,420
+A millionaire gets the money, too.
+
+136
+00:03:29,650 --> 00:03:30,900
+That annoyed me,
+
+137
+00:03:30,940 --> 00:03:32,800
+until I saw what happens next.
+
+138
+00:03:32,970 --> 00:03:33,980
+The millionaire pays
+
+139
+00:03:34,020 --> 00:03:35,240
+all of it back.
+
+140
+00:03:35,740 --> 00:03:37,720
+Most of us would pay back some.
+
+141
+00:03:37,900 --> 00:03:38,780
+Say you live alone
+
+142
+00:03:38,820 --> 00:03:40,840
+and make $40,000 a year.
+
+143
+00:03:41,030 --> 00:03:43,550
+The plan sends you almost 28,000.
+
+144
+00:03:43,810 --> 00:03:45,470
+Out of every dollar you earn,
+
+145
+00:03:45,510 --> 00:03:47,280
+a third goes back into the pot,
+
+146
+00:03:47,320 --> 00:03:49,110
+on top of the taxes you pay now.
+
+147
+00:03:49,420 --> 00:03:51,590
+For you, that’s about 13,000.
+
+148
+00:03:51,930 --> 00:03:53,580
+There’s also a new sales tax,
+
+149
+00:03:53,620 --> 00:03:55,510
+10%, for everyone, and people
+
+150
+00:03:55,550 --> 00:03:57,330
+with high incomes pay extra.
+
+151
+00:03:57,650 --> 00:03:59,010
+When all of that is paid,
+
+152
+00:03:59,050 --> 00:04:01,590
+you’re still about $11,000 ahead.
+
+153
+00:04:02,090 --> 00:04:03,550
+Not everybody is.
+
+154
+00:04:03,760 --> 00:04:04,650
+Take a couple that makes
+
+155
+00:04:04,690 --> 00:04:06,530
+120,000 a year.
+
+156
+00:04:06,830 --> 00:04:07,760
+By Claude’s math,
+
+157
+00:04:07,800 --> 00:04:09,770
+they end the year with about 4,800
+
+158
+00:04:09,810 --> 00:04:11,340
+less than they would today.
+
+159
+00:04:11,730 --> 00:04:13,240
+I’d rather you heard that from me.
+
+160
+00:04:13,590 --> 00:04:15,490
+So why send it to everybody,
+
+161
+00:04:15,530 --> 00:04:16,080
+just to collect
+
+162
+00:04:16,120 --> 00:04:17,450
+so much of it again?
+
+163
+00:04:17,670 --> 00:04:18,720
+Because nobody can tell
+
+164
+00:04:18,760 --> 00:04:20,140
+you in advance which morning
+
+165
+00:04:20,180 --> 00:04:21,380
+you’re going to need it.
+
+166
+00:04:21,640 --> 00:04:23,060
+With the jobs we have today,
+
+167
+00:04:23,100 --> 00:04:24,240
+the plan holds.
+
+168
+00:04:24,390 --> 00:04:25,390
+On paper.
+
+169
+00:04:25,720 --> 00:04:28,200
+On paper, every diet works, too.
+
+170
+00:04:28,530 --> 00:04:29,300
+And take all
+
+171
+00:04:29,340 --> 00:04:30,870
+of this with a grain of salt.
+
+172
+00:04:31,020 --> 00:04:32,720
+These are answers from machines,
+
+173
+00:04:32,760 --> 00:04:34,150
+and they can be wrong.
+
+174
+00:04:34,370 --> 00:04:35,450
+So check it with me,
+
+175
+00:04:35,490 --> 00:04:36,930
+and make up your own mind.
+
+176
+00:04:37,110 --> 00:04:38,310
+You’d be building your life
+
+177
+00:04:38,350 --> 00:04:39,350
+on this thing.
+
+178
+00:04:39,440 --> 00:04:40,640
+If I could knock it over,
+
+179
+00:04:40,680 --> 00:04:41,780
+I wanted to do it now,
+
+180
+00:04:41,820 --> 00:04:43,600
+while nobody was living on it.
+
+181
+00:04:44,100 --> 00:04:44,560
+I started
+
+182
+00:04:44,600 --> 00:04:46,210
+with what everybody asks,
+
+183
+00:04:46,250 --> 00:04:48,070
+usually about five seconds in.
+
+184
+00:04:48,190 --> 00:04:49,310
+I’d ask it, too.
+
+185
+00:04:49,640 --> 00:04:50,760
+The biggest share of the money
+
+186
+00:04:50,800 --> 00:04:51,620
+in that pot comes
+
+187
+00:04:51,660 --> 00:04:52,870
+out of paychecks.
+
+188
+00:04:52,940 --> 00:04:53,770
+If enough people stay
+
+189
+00:04:53,810 --> 00:04:54,930
+in bed, there’s nothing
+
+190
+00:04:54,970 --> 00:04:56,080
+left to pay them with.
+
+191
+00:04:56,350 --> 00:04:58,120
+So if the money comes anyway,
+
+192
+00:04:58,160 --> 00:04:59,710
+who’s going to work on Monday?
+
+193
+00:05:01,160 --> 00:05:02,460
+Somebody had already asked
+
+194
+00:05:02,500 --> 00:05:03,570
+something like that,
+
+195
+00:05:03,610 --> 00:05:05,430
+in very large letters.
+
+196
+00:05:05,680 --> 00:05:07,850
+In 2016, the biggest poster
+
+197
+00:05:07,890 --> 00:05:08,710
+in the world lay
+
+198
+00:05:08,750 --> 00:05:10,100
+on the ground in Geneva,
+
+199
+00:05:10,140 --> 00:05:12,030
+larger than a football field.
+
+200
+00:05:12,130 --> 00:05:12,890
+It said,
+
+201
+00:05:12,930 --> 00:05:14,570
+“What would you do if your income
+
+202
+00:05:14,610 --> 00:05:15,730
+were taken care of?”
+
+203
+00:05:16,040 --> 00:05:17,790
+Soon after that, the Swiss voted
+
+204
+00:05:17,830 --> 00:05:19,260
+on a basic income.
+
+205
+00:05:19,430 --> 00:05:21,780
+About three out of four said no.
+
+206
+00:05:22,280 --> 00:05:23,430
+I think a lot of them read
+
+207
+00:05:23,470 --> 00:05:25,330
+a slightly different poster.
+
+208
+00:05:25,500 --> 00:05:26,920
+What would everybody else do?
+
+209
+00:05:27,050 --> 00:05:28,960
+Because I know how I’d turn out.
+
+210
+00:05:29,030 --> 00:05:30,070
+I’d be great.
+
+211
+00:05:30,130 --> 00:05:31,380
+I’d be up at six.
+
+212
+00:05:31,420 --> 00:05:32,450
+It’s the rest of you I’m
+
+213
+00:05:32,490 --> 00:05:33,490
+worried about.
+
+214
+00:05:33,680 --> 00:05:35,370
+I could have asked the machines.
+
+215
+00:05:35,560 --> 00:05:36,360
+But there are people
+
+216
+00:05:36,400 --> 00:05:38,370
+who really have been sent money,
+
+217
+00:05:38,410 --> 00:05:40,360
+every month, with no conditions.
+
+218
+00:05:40,650 --> 00:05:42,150
+It was less than in this plan,
+
+219
+00:05:42,190 --> 00:05:43,790
+and it stopped after a while.
+
+220
+00:05:44,010 --> 00:05:45,640
+I’d still rather go by them.
+
+221
+00:05:46,140 --> 00:05:47,440
+Tomas lived in Stockton,
+
+222
+00:05:47,480 --> 00:05:49,020
+California, and he got
+
+223
+00:05:49,060 --> 00:05:50,700
+$500 a month.
+
+224
+00:05:51,060 --> 00:05:52,850
+He had a chance at a better job.
+
+225
+00:05:53,200 --> 00:05:54,860
+But he was paid by the hour,
+
+226
+00:05:54,900 --> 00:05:55,800
+and taking the day
+
+227
+00:05:55,840 --> 00:05:56,750
+off for the interview
+
+228
+00:05:56,790 --> 00:05:58,900
+would have cost him $200.
+
+229
+00:05:59,290 --> 00:06:00,670
+When the first payment came,
+
+230
+00:06:00,760 --> 00:06:01,760
+he went.
+
+231
+00:06:01,810 --> 00:06:02,730
+Michael Tubbs,
+
+232
+00:06:02,770 --> 00:06:03,720
+the mayor back then,
+
+233
+00:06:03,760 --> 00:06:05,550
+tells it in Tomas’s words.
+
+234
+00:06:06,830 --> 00:06:08,110
+But with the $500,
+
+235
+00:06:08,150 --> 00:06:09,470
+I was able to be entrepreneurial.
+
+236
+00:06:09,510 --> 00:06:11,390
+I was able to take time off work,
+
+237
+00:06:11,430 --> 00:06:12,640
+take a risk, bet on myself,
+
+238
+00:06:12,680 --> 00:06:13,890
+and now I have a better job
+
+239
+00:06:13,930 --> 00:06:15,870
+with more benefits, less hours,
+
+240
+00:06:15,910 --> 00:06:16,450
+and I’m able to do more
+
+241
+00:06:16,490 --> 00:06:17,490
+with my kids.
+
+242
+00:06:18,100 --> 00:06:19,770
+That’s almost too good.
+
+243
+00:06:20,030 --> 00:06:20,750
+Had I just picked
+
+244
+00:06:20,790 --> 00:06:22,160
+the nicest story?
+
+245
+00:06:22,440 --> 00:06:24,150
+There was a much bigger study.
+
+246
+00:06:24,250 --> 00:06:26,250
+A thousand people got $1,000
+
+247
+00:06:26,290 --> 00:06:28,040
+a month, for three years.
+
+248
+00:06:28,170 --> 00:06:29,360
+Heather was one of them.
+
+249
+00:06:29,580 --> 00:06:31,000
+When it began, she was getting
+
+250
+00:06:31,040 --> 00:06:32,760
+out of an abusive relationship,
+
+251
+00:06:32,800 --> 00:06:33,850
+and she had just lost
+
+252
+00:06:33,890 --> 00:06:35,750
+her father, and her job.
+
+253
+00:06:35,980 --> 00:06:37,670
+“If I hadn’t have had that money,”
+
+254
+00:06:37,710 --> 00:06:38,900
+she says, “I would’ve
+
+255
+00:06:38,940 --> 00:06:40,190
+lost my apartment.”
+
+256
+00:06:40,690 --> 00:06:42,540
+Later, she bought herself a tattoo
+
+257
+00:06:42,580 --> 00:06:44,140
+machine, and now she’s hoping
+
+258
+00:06:44,180 --> 00:06:45,440
+to make a living from it.
+
+259
+00:06:45,650 --> 00:06:47,390
+“I survived,” she says,
+
+260
+00:06:47,510 --> 00:06:48,710
+“I learned a new skill,
+
+261
+00:06:48,750 --> 00:06:49,520
+and I learned
+
+262
+00:06:49,560 --> 00:06:50,640
+that there are really good
+
+263
+00:06:50,680 --> 00:06:51,920
+people in this world.”
+
+264
+00:06:52,420 --> 00:06:54,560
+I wish they all sounded like that.
+
+265
+00:06:55,150 --> 00:06:56,990
+Nikisha was in the same study.
+
+266
+00:06:57,120 --> 00:06:58,280
+She has three children,
+
+267
+00:06:58,320 --> 00:06:59,680
+and she lives out in the country,
+
+268
+00:06:59,720 --> 00:07:01,230
+where the better jobs were an hour
+
+269
+00:07:01,270 --> 00:07:02,340
+and a half away.
+
+270
+00:07:02,630 --> 00:07:04,190
+The ones nearby didn’t pay enough
+
+271
+00:07:04,230 --> 00:07:05,500
+to cover child care.
+
+272
+00:07:05,800 --> 00:07:07,280
+“I was grateful to receive it,”
+
+273
+00:07:07,320 --> 00:07:09,300
+she says, “but I don’t really feel
+
+274
+00:07:09,340 --> 00:07:10,220
+like it made a major
+
+275
+00:07:10,260 --> 00:07:11,600
+difference in my life.”
+
+276
+00:07:12,100 --> 00:07:13,710
+That one stayed with me.
+
+277
+00:07:13,940 --> 00:07:16,710
+$1,000, and three kids.
+
+278
+00:07:17,170 --> 00:07:18,270
+So would this plan
+
+279
+00:07:18,310 --> 00:07:19,290
+make a difference,
+
+280
+00:07:19,330 --> 00:07:20,930
+if you’re on your own with a child
+
+281
+00:07:20,970 --> 00:07:22,080
+and the pay is low?
+
+282
+00:07:22,370 --> 00:07:24,850
+Say you make $25,000 a year.
+
+283
+00:07:24,980 --> 00:07:26,130
+For the two of you, the plan
+
+284
+00:07:26,170 --> 00:07:27,840
+sends 3,000 a month.
+
+285
+00:07:28,050 --> 00:07:29,790
+That sounded too good to me.
+
+286
+00:07:30,060 --> 00:07:31,340
+When there’s new help, somebody
+
+287
+00:07:31,380 --> 00:07:33,300
+usually cancels the old help.
+
+288
+00:07:33,800 --> 00:07:36,050
+So we did the math the mean way.
+
+289
+00:07:36,190 --> 00:07:37,880
+The food assistance is gone.
+
+290
+00:07:37,940 --> 00:07:39,490
+Two tax credits are gone.
+
+291
+00:07:39,530 --> 00:07:41,050
+A third of your wages goes back
+
+292
+00:07:41,090 --> 00:07:42,720
+to the pot, and the new sales
+
+293
+00:07:42,760 --> 00:07:44,390
+tax sits on what you buy.
+
+294
+00:07:44,660 --> 00:07:45,540
+You’re still ahead,
+
+295
+00:07:45,580 --> 00:07:47,350
+by at least 9,000 a year.
+
+296
+00:07:47,550 --> 00:07:48,570
+So when the transmission
+
+297
+00:07:48,610 --> 00:07:50,470
+in your car goes, you swear,
+
+298
+00:07:50,510 --> 00:07:51,550
+you get it fixed,
+
+299
+00:07:51,590 --> 00:07:53,010
+and that’s the end of the story.
+
+300
+00:07:53,350 --> 00:07:54,700
+Today, that story can go
+
+301
+00:07:54,740 --> 00:07:55,940
+on for years.
+
+302
+00:07:56,140 --> 00:07:57,070
+Good for you.
+
+303
+00:07:57,110 --> 00:07:58,610
+But if you can get by on less
+
+304
+00:07:58,650 --> 00:08:00,670
+work, wouldn’t you do less?
+
+305
+00:08:01,170 --> 00:08:02,170
+People did.
+
+306
+00:08:02,390 --> 00:08:04,340
+On average, in that big study,
+
+307
+00:08:04,380 --> 00:08:05,710
+they worked one to two hours
+
+308
+00:08:05,750 --> 00:08:06,840
+a week less.
+
+309
+00:08:07,170 --> 00:08:08,410
+Out of every hundred,
+
+310
+00:08:08,450 --> 00:08:10,540
+about four fewer had a job.
+
+311
+00:08:10,890 --> 00:08:11,740
+I was hoping they’d spent
+
+312
+00:08:11,780 --> 00:08:12,590
+the time on something
+
+313
+00:08:12,630 --> 00:08:13,950
+I could put in a film.
+
+314
+00:08:14,170 --> 00:08:15,760
+Mostly, they took it easy.
+
+315
+00:08:16,020 --> 00:08:16,840
+Okay.
+
+316
+00:08:16,880 --> 00:08:19,010
+But one to two hours a week?
+
+317
+00:08:19,180 --> 00:08:20,040
+If I took that off,
+
+318
+00:08:20,080 --> 00:08:21,440
+I wouldn’t even mention it.
+
+319
+00:08:21,740 --> 00:08:23,800
+And in a smaller trial in Germany,
+
+320
+00:08:23,840 --> 00:08:25,470
+people went on working.
+
+321
+00:08:25,580 --> 00:08:26,900
+They saw more of their friends,
+
+322
+00:08:26,940 --> 00:08:28,390
+and they spent more than twice
+
+323
+00:08:28,430 --> 00:08:29,600
+as much on others.
+
+324
+00:08:30,100 --> 00:08:31,640
+Would it be more if the payment
+
+325
+00:08:31,680 --> 00:08:33,780
+were bigger, and never stopped?
+
+326
+00:08:34,110 --> 00:08:35,590
+I think so, yes.
+
+327
+00:08:35,640 --> 00:08:37,140
+Some people would just quit.
+
+328
+00:08:37,400 --> 00:08:38,850
+And some things would cost more,
+
+329
+00:08:38,890 --> 00:08:40,150
+because nobody has to take
+
+330
+00:08:40,190 --> 00:08:41,200
+the night shift anymore
+
+331
+00:08:41,240 --> 00:08:42,730
+just to keep the apartment.
+
+332
+00:08:43,030 --> 00:08:44,070
+I could live with that.
+
+333
+00:08:44,350 --> 00:08:45,640
+I’d gone looking for a whole
+
+334
+00:08:45,680 --> 00:08:46,990
+country that stays in bed,
+
+335
+00:08:47,030 --> 00:08:48,480
+and I couldn’t find it.
+
+336
+00:08:48,940 --> 00:08:49,710
+There’s another worry,
+
+337
+00:08:49,750 --> 00:08:50,920
+though, and I can’t
+
+338
+00:08:50,960 --> 00:08:52,280
+do the math on that one.
+
+339
+00:08:52,650 --> 00:08:53,310
+What if the money
+
+340
+00:08:53,350 --> 00:08:54,710
+does somebody harm?
+
+341
+00:08:56,160 --> 00:08:57,900
+In March of 2024,
+
+342
+00:08:57,940 --> 00:08:59,480
+lawmakers in Minnesota hold
+
+343
+00:08:59,520 --> 00:09:00,630
+a hearing about sending
+
+344
+00:09:00,670 --> 00:09:02,150
+people money like this.
+
+345
+00:09:02,450 --> 00:09:04,220
+One of them is Ben Davis.
+
+346
+00:09:04,320 --> 00:09:05,660
+He worked in addiction recovery
+
+347
+00:09:05,700 --> 00:09:07,040
+for twelve years.
+
+348
+00:09:08,630 --> 00:09:09,810
+I can just tell you
+
+349
+00:09:09,850 --> 00:09:10,860
+that this program
+
+350
+00:09:10,900 --> 00:09:12,690
+absolutely will be abused.
+
+351
+00:09:13,590 --> 00:09:14,590
+I believe him.
+
+352
+00:09:14,680 --> 00:09:16,510
+If you send money to everyone,
+
+353
+00:09:16,550 --> 00:09:18,240
+some of it will be abused,
+
+354
+00:09:18,280 --> 00:09:19,490
+and it will do harm.
+
+355
+00:09:19,840 --> 00:09:20,880
+Those people need somebody
+
+356
+00:09:20,920 --> 00:09:22,350
+who shows up in person,
+
+357
+00:09:22,390 --> 00:09:23,460
+and that has to be paid
+
+358
+00:09:23,500 --> 00:09:24,500
+for as well.
+
+359
+00:09:24,830 --> 00:09:26,000
+I still wouldn’t take the rent
+
+360
+00:09:26,040 --> 00:09:27,770
+away from everyone else over it.
+
+361
+00:09:28,230 --> 00:09:29,310
+In the same hearing,
+
+362
+00:09:29,350 --> 00:09:31,210
+LeAndra Estis speaks.
+
+363
+00:09:31,280 --> 00:09:32,510
+She’s from Saint Paul,
+
+364
+00:09:32,550 --> 00:09:34,750
+she got 500 a month, and she tells
+
+365
+00:09:34,790 --> 00:09:35,860
+them what she bought.
+
+366
+00:09:36,260 --> 00:09:37,370
+New tires.
+
+367
+00:09:37,500 --> 00:09:38,420
+And a sofa.
+
+368
+00:09:38,460 --> 00:09:39,460
+A big one.
+
+369
+00:09:39,920 --> 00:09:40,920
+I winced.
+
+370
+00:09:41,160 --> 00:09:42,540
+Tires, of course.
+
+371
+00:09:42,640 --> 00:09:43,680
+But a sofa?
+
+372
+00:09:43,960 --> 00:09:45,510
+I could already hear what people
+
+373
+00:09:45,550 --> 00:09:47,400
+were going to say about that sofa.
+
+374
+00:09:48,650 --> 00:09:50,370
+Then she talks about her brother.
+
+375
+00:09:50,560 --> 00:09:52,290
+He had pancreatic cancer.
+
+376
+00:09:52,430 --> 00:09:53,880
+They gave him six months.
+
+377
+00:09:54,050 --> 00:09:55,260
+He died after five.
+
+378
+00:09:55,780 --> 00:09:56,960
+LeAndra is the only
+
+379
+00:09:57,000 --> 00:09:59,010
+one in her family who has a house.
+
+380
+00:09:59,110 --> 00:10:00,870
+So that’s where they all came.
+
+381
+00:10:02,170 --> 00:10:03,500
+But during those five months,
+
+382
+00:10:03,540 --> 00:10:06,750
+we were able to gather at my home,
+
+383
+00:10:06,790 --> 00:10:08,520
+and I was able to have a sofa.
+
+384
+00:10:09,420 --> 00:10:11,050
+I’d vote for that sofa.
+
+385
+00:10:11,160 --> 00:10:12,880
+And as far as I can tell,
+
+386
+00:10:12,920 --> 00:10:13,870
+most people would still
+
+387
+00:10:13,910 --> 00:10:15,150
+show up on Monday.
+
+388
+00:10:15,410 --> 00:10:17,040
+But show up for what?
+
+389
+00:10:17,200 --> 00:10:18,360
+I’d spent all this time
+
+390
+00:10:18,400 --> 00:10:19,620
+worrying that they’d walk away
+
+391
+00:10:19,660 --> 00:10:20,710
+from their work.
+
+392
+00:10:20,960 --> 00:10:22,000
+I’d only started this whole
+
+393
+00:10:22,040 --> 00:10:22,900
+thing because the work
+
+394
+00:10:22,940 --> 00:10:24,400
+might walk away from them.
+
+395
+00:10:25,450 --> 00:10:27,140
+You get there, and your badge
+
+396
+00:10:27,180 --> 00:10:28,800
+no longer opens the door.
+
+397
+00:10:29,030 --> 00:10:30,690
+Inside, a machine is doing
+
+398
+00:10:30,730 --> 00:10:32,100
+what you did on Friday.
+
+399
+00:10:32,340 --> 00:10:33,870
+Today, that’s when the forms
+
+400
+00:10:33,910 --> 00:10:35,760
+start, and the phone calls.
+
+401
+00:10:36,030 --> 00:10:36,900
+Under this plan,
+
+402
+00:10:36,940 --> 00:10:38,460
+when your wages stop,
+
+403
+00:10:38,500 --> 00:10:40,490
+the third you pay in stops, too.
+
+404
+00:10:40,660 --> 00:10:41,830
+And the next payment comes
+
+405
+00:10:41,870 --> 00:10:43,080
+just like the last one.
+
+406
+00:10:43,300 --> 00:10:45,320
+As Gemini puts it, “no form
+
+407
+00:10:45,360 --> 00:10:46,980
+asks why you were laid off.”
+
+408
+00:10:47,330 --> 00:10:48,300
+If your health insurance
+
+409
+00:10:48,340 --> 00:10:49,490
+goes with the job,
+
+410
+00:10:49,530 --> 00:10:50,680
+you get a public one.
+
+411
+00:10:51,180 --> 00:10:53,220
+So for you, that morning,
+
+412
+00:10:53,260 --> 00:10:55,000
+the plan does what it promised.
+
+413
+00:10:55,170 --> 00:10:56,250
+Then I did it to half the
+
+414
+00:10:56,290 --> 00:10:57,750
+paychecks in the country.
+
+415
+00:10:58,020 --> 00:10:59,870
+Take away half of all the pay,
+
+416
+00:10:59,910 --> 00:11:01,300
+let machines do that work,
+
+417
+00:11:01,340 --> 00:11:02,730
+and run the plan again.
+
+418
+00:11:02,880 --> 00:11:04,420
+The payments still went out.
+
+419
+00:11:04,620 --> 00:11:06,570
+But that pot lives on paychecks,
+
+420
+00:11:06,610 --> 00:11:08,350
+and far less came back in.
+
+421
+00:11:08,610 --> 00:11:10,270
+Every year, it was trillions
+
+422
+00:11:10,310 --> 00:11:11,450
+of dollars short.
+
+423
+00:11:12,700 --> 00:11:13,740
+Trillions.
+
+424
+00:11:13,970 --> 00:11:15,190
+I’d been so careful
+
+425
+00:11:15,230 --> 00:11:16,300
+about the people.
+
+426
+00:11:16,460 --> 00:11:17,710
+Whether they’d get up,
+
+427
+00:11:17,750 --> 00:11:19,180
+whether they’d spend it right.
+
+428
+00:11:19,550 --> 00:11:20,590
+And then it broke on a day
+
+429
+00:11:20,630 --> 00:11:22,060
+when every single one of them
+
+430
+00:11:22,100 --> 00:11:23,100
+would have come in.
+
+431
+00:11:23,380 --> 00:11:25,000
+What I had was a basic income
+
+432
+00:11:25,040 --> 00:11:26,130
+that works fine as long
+
+433
+00:11:26,170 --> 00:11:27,950
+as not too many people need it.
+
+434
+00:11:28,450 --> 00:11:30,060
+Tax the billionaires, then.
+
+435
+00:11:30,340 --> 00:11:31,220
+Maybe you’ve been yelling
+
+436
+00:11:31,260 --> 00:11:32,630
+that at me for a while.
+
+437
+00:11:32,830 --> 00:11:34,220
+I’d have started there, too.
+
+438
+00:11:34,480 --> 00:11:35,970
+But all three have done the math
+
+439
+00:11:36,010 --> 00:11:38,110
+on that, and a yearly tax on huge
+
+440
+00:11:38,150 --> 00:11:40,050
+fortunes covers maybe a quarter
+
+441
+00:11:40,090 --> 00:11:41,830
+of what’s missing, at best.
+
+442
+00:11:42,090 --> 00:11:43,460
+And it’s hard to collect,
+
+443
+00:11:43,500 --> 00:11:45,110
+and a court might throw it out.
+
+444
+00:11:45,370 --> 00:11:46,260
+So none of them put
+
+445
+00:11:46,300 --> 00:11:47,300
+it in the plan.
+
+446
+00:11:47,580 --> 00:11:48,930
+A tax on trading stocks
+
+447
+00:11:48,970 --> 00:11:50,490
+would bring in even less.
+
+448
+00:11:50,990 --> 00:11:52,770
+The people who still have a job?
+
+449
+00:11:52,990 --> 00:11:54,370
+They’d have to carry themselves
+
+450
+00:11:54,410 --> 00:11:55,810
+and everybody else.
+
+451
+00:11:56,070 --> 00:11:56,640
+I wouldn’t even know
+
+452
+00:11:56,680 --> 00:11:57,740
+how to ask them.
+
+453
+00:11:58,000 --> 00:11:59,120
+And if you shrink the payment
+
+454
+00:11:59,160 --> 00:12:00,220
+until it fits,
+
+455
+00:12:00,260 --> 00:12:01,560
+nobody can live on it,
+
+456
+00:12:01,600 --> 00:12:02,980
+and then why bother?
+
+457
+00:12:03,480 --> 00:12:04,500
+This was the one day
+
+458
+00:12:04,540 --> 00:12:05,970
+the whole thing was for.
+
+459
+00:12:06,180 --> 00:12:07,630
+The machines take the work,
+
+460
+00:12:07,670 --> 00:12:08,940
+the paychecks stop,
+
+461
+00:12:08,980 --> 00:12:10,000
+and a few months later,
+
+462
+00:12:10,040 --> 00:12:11,120
+the money that was supposed
+
+463
+00:12:11,160 --> 00:12:12,860
+to catch you runs out, too.
+
+464
+00:12:13,280 --> 00:12:14,450
+And the more work the machines
+
+465
+00:12:14,490 --> 00:12:16,540
+take over, the bigger the hole.
+
+466
+00:12:16,950 --> 00:12:17,910
+It looked like the clear
+
+467
+00:12:17,950 --> 00:12:19,540
+no I’d been afraid of,
+
+468
+00:12:19,650 --> 00:12:21,080
+only with more decimals.
+
+469
+00:12:21,440 --> 00:12:22,120
+Where do you find
+
+470
+00:12:22,160 --> 00:12:23,600
+trillions of dollars,
+
+471
+00:12:23,640 --> 00:12:25,500
+every single year, in a country
+
+472
+00:12:25,540 --> 00:12:27,350
+where half the pay is gone?
+
+473
+00:12:28,800 --> 00:12:30,270
+The machines went looking,
+
+474
+00:12:30,360 --> 00:12:31,470
+each one alone.
+
+475
+00:12:31,750 --> 00:12:32,500
+I’d kept saying
+
+476
+00:12:32,540 --> 00:12:33,930
+that the pay was gone.
+
+477
+00:12:34,220 --> 00:12:35,220
+Gone where?
+
+478
+00:12:35,450 --> 00:12:36,570
+Go back to that door,
+
+479
+00:12:36,610 --> 00:12:38,000
+and look through the glass.
+
+480
+00:12:38,050 --> 00:12:39,080
+The lights are on.
+
+481
+00:12:39,180 --> 00:12:40,830
+Your work still gets done.
+
+482
+00:12:40,920 --> 00:12:42,320
+The packages still go out,
+
+483
+00:12:42,360 --> 00:12:44,240
+and customers still pay for them.
+
+484
+00:12:44,310 --> 00:12:46,220
+So your wage didn’t disappear.
+
+485
+00:12:46,340 --> 00:12:47,000
+Whoever owns
+
+486
+00:12:47,040 --> 00:12:48,460
+the machine has it now.
+
+487
+00:12:48,960 --> 00:12:50,480
+All three found it there.
+
+488
+00:12:50,660 --> 00:12:52,400
+So Claude rebuilt its plan
+
+489
+00:12:52,440 --> 00:12:53,530
+and went to get it.
+
+490
+00:12:53,700 --> 00:12:54,770
+In its own words:
+
+491
+00:12:55,090 --> 00:12:56,950
+“If a machine took over your work,
+
+492
+00:12:56,990 --> 00:12:58,290
+its owner pays a large
+
+493
+00:12:58,330 --> 00:12:59,450
+part of what it earns
+
+494
+00:12:59,490 --> 00:13:00,830
+into the common pot.”
+
+495
+00:13:01,070 --> 00:13:02,200
+The more work the machines
+
+496
+00:13:02,240 --> 00:13:04,210
+take over, the more goes in.
+
+497
+00:13:04,330 --> 00:13:05,140
+But that owner
+
+498
+00:13:05,180 --> 00:13:06,510
+isn’t going to like it.
+
+499
+00:13:06,590 --> 00:13:08,040
+So let’s make it you.
+
+500
+00:13:08,260 --> 00:13:09,180
+You own a company
+
+501
+00:13:09,220 --> 00:13:10,760
+that makes shower doors.
+
+502
+00:13:11,260 --> 00:13:12,050
+You didn’t set out
+
+503
+00:13:12,090 --> 00:13:13,500
+to replace anybody.
+
+504
+00:13:13,570 --> 00:13:14,190
+Your competitor
+
+505
+00:13:14,230 --> 00:13:15,110
+bought the machines,
+
+506
+00:13:15,150 --> 00:13:16,670
+so you bought the machines,
+
+507
+00:13:16,710 --> 00:13:17,890
+and it turned into the best
+
+508
+00:13:17,930 --> 00:13:19,200
+year you’ve ever had.
+
+509
+00:13:19,480 --> 00:13:20,860
+Then a letter comes, and it wants
+
+510
+00:13:20,900 --> 00:13:22,650
+a large piece of that year.
+
+511
+00:13:22,810 --> 00:13:24,200
+I’d be furious.
+
+512
+00:13:24,300 --> 00:13:25,460
+I’d think I was being punished
+
+513
+00:13:25,500 --> 00:13:26,660
+for getting it right.
+
+514
+00:13:27,160 --> 00:13:29,030
+If half the pay disappears,
+
+515
+00:13:29,070 --> 00:13:30,140
+owners like you bring
+
+516
+00:13:30,180 --> 00:13:31,220
+in about two-thirds
+
+517
+00:13:31,260 --> 00:13:32,260
+of the new money.
+
+518
+00:13:32,550 --> 00:13:33,450
+I expected the plan
+
+519
+00:13:33,490 --> 00:13:34,830
+to break right there.
+
+520
+00:13:34,990 --> 00:13:36,570
+But you used to pay those wages,
+
+521
+00:13:36,610 --> 00:13:37,810
+and now you don’t.
+
+522
+00:13:37,950 --> 00:13:39,850
+Even after the whole bill, owners
+
+523
+00:13:39,890 --> 00:13:41,550
+keep more than they do today.
+
+524
+00:13:41,820 --> 00:13:43,150
+As long as nearly everyone still
+
+525
+00:13:43,190 --> 00:13:45,370
+has a job, though, you keep less.
+
+526
+00:13:45,610 --> 00:13:47,000
+You’d be paying for a disaster
+
+527
+00:13:47,040 --> 00:13:48,290
+that hasn’t happened.
+
+528
+00:13:48,480 --> 00:13:50,190
+If I were you, I’d tell them,
+
+529
+00:13:50,230 --> 00:13:51,110
+fine, call me
+
+530
+00:13:51,150 --> 00:13:52,340
+when the jobs are gone.
+
+531
+00:13:52,840 --> 00:13:54,990
+Then I tried to picture that call.
+
+532
+00:13:55,200 --> 00:13:56,080
+Millions of people
+
+533
+00:13:56,120 --> 00:13:57,210
+are out of work,
+
+534
+00:13:57,250 --> 00:13:58,880
+the rent is due on Friday,
+
+535
+00:13:59,000 --> 00:14:00,430
+and Congress is just starting
+
+536
+00:14:00,470 --> 00:14:01,610
+to argue about it.
+
+537
+00:14:01,980 --> 00:14:02,590
+Claude’s plan
+
+538
+00:14:02,630 --> 00:14:04,430
+has the argument beforehand.
+
+539
+00:14:04,550 --> 00:14:07,090
+Its tax on profits starts at 12%.
+
+540
+00:14:07,280 --> 00:14:08,580
+If wages disappear,
+
+541
+00:14:08,620 --> 00:14:10,980
+it climbs by itself, up to 45,
+
+542
+00:14:11,020 --> 00:14:12,390
+without another vote.
+
+543
+00:14:12,630 --> 00:14:13,750
+And if all of this turns out
+
+544
+00:14:13,790 --> 00:14:14,970
+to be exaggerated,
+
+545
+00:14:15,030 --> 00:14:16,220
+it never climbs.
+
+546
+00:14:16,720 --> 00:14:18,750
+In your place, I’d move.
+
+547
+00:14:18,900 --> 00:14:20,180
+At least the mailbox,
+
+548
+00:14:20,220 --> 00:14:21,100
+to one of those islands
+
+549
+00:14:21,140 --> 00:14:22,440
+that seem to have more companies
+
+550
+00:14:22,480 --> 00:14:23,480
+than people.
+
+551
+00:14:23,640 --> 00:14:25,450
+All three had seen that coming.
+
+552
+00:14:25,530 --> 00:14:26,000
+They only look
+
+553
+00:14:26,040 --> 00:14:27,580
+at where the shower doors go.
+
+554
+00:14:27,830 --> 00:14:29,790
+Somebody in Ohio slides one open,
+
+555
+00:14:29,830 --> 00:14:31,460
+soaking wet, and you made
+
+556
+00:14:31,500 --> 00:14:32,810
+that money in America.
+
+557
+00:14:33,070 --> 00:14:34,400
+But why should you pay at all?
+
+558
+00:14:34,440 --> 00:14:35,690
+You took out the loan.
+
+559
+00:14:35,780 --> 00:14:36,340
+What does somebody
+
+560
+00:14:36,380 --> 00:14:37,320
+three states away
+
+561
+00:14:37,360 --> 00:14:39,270
+have to do with your shower doors?
+
+562
+00:14:39,770 --> 00:14:41,150
+I was on your side.
+
+563
+00:14:41,330 --> 00:14:42,370
+What changed my mind
+
+564
+00:14:42,410 --> 00:14:44,340
+was a stupid little question.
+
+565
+00:14:44,640 --> 00:14:45,600
+How does the machine know
+
+566
+00:14:45,640 --> 00:14:47,140
+what a shower door is?
+
+567
+00:14:47,390 --> 00:14:48,360
+Nobody at your company
+
+568
+00:14:48,400 --> 00:14:49,550
+sat down with it.
+
+569
+00:14:49,780 --> 00:14:50,810
+It had read manuals
+
+570
+00:14:50,850 --> 00:14:52,560
+that somebody once had to write,
+
+571
+00:14:52,600 --> 00:14:54,100
+probably on a deadline.
+
+572
+00:14:54,360 --> 00:14:55,600
+Angry reviews.
+
+573
+00:14:55,640 --> 00:14:56,860
+Two strangers arguing
+
+574
+00:14:56,900 --> 00:14:57,720
+at one in the morning
+
+575
+00:14:57,760 --> 00:14:59,660
+about why the bottom seal leaks.
+
+576
+00:14:59,880 --> 00:15:00,630
+And a third one,
+
+577
+00:15:00,670 --> 00:15:01,630
+who knew the answer,
+
+578
+00:15:01,670 --> 00:15:03,190
+typed it out for nothing,
+
+579
+00:15:03,230 --> 00:15:04,900
+and was never heard from again.
+
+580
+00:15:05,400 --> 00:15:06,830
+If you’ve ever told a stranger
+
+581
+00:15:06,870 --> 00:15:08,660
+online how to fix a toilet,
+
+582
+00:15:08,700 --> 00:15:10,190
+it may have read that, too.
+
+583
+00:15:10,700 --> 00:15:12,440
+This next part is me talking,
+
+584
+00:15:12,480 --> 00:15:14,030
+don’t blame the machines for it.
+
+585
+00:15:14,280 --> 00:15:15,400
+You paid for the thing,
+
+586
+00:15:15,440 --> 00:15:16,100
+and you should make
+
+587
+00:15:16,140 --> 00:15:17,210
+good money with it.
+
+588
+00:15:17,350 --> 00:15:19,000
+But a lot of what it can do came
+
+589
+00:15:19,040 --> 00:15:20,180
+from everyone else,
+
+590
+00:15:20,220 --> 00:15:21,800
+and they’ve never seen a cent.
+
+591
+00:15:22,040 --> 00:15:23,350
+If some of the profit goes back
+
+592
+00:15:23,390 --> 00:15:25,360
+to them, I’d call that back pay.
+
+593
+00:15:25,860 --> 00:15:26,940
+Now I knew who should
+
+594
+00:15:26,980 --> 00:15:28,420
+pay, and why.
+
+595
+00:15:28,720 --> 00:15:30,000
+But being fair doesn’t
+
+596
+00:15:30,040 --> 00:15:31,530
+cover anybody’s rent.
+
+597
+00:15:31,740 --> 00:15:33,220
+Trillions were missing.
+
+598
+00:15:33,540 --> 00:15:34,540
+Is this enough?
+
+599
+00:15:35,910 --> 00:15:36,800
+I had each of them
+
+600
+00:15:36,840 --> 00:15:37,990
+lay out every dollar
+
+601
+00:15:38,030 --> 00:15:39,850
+in and every dollar out,
+
+602
+00:15:39,890 --> 00:15:41,890
+with half of all pay gone.
+
+603
+00:15:42,110 --> 00:15:43,240
+Then I had every sum
+
+604
+00:15:43,280 --> 00:15:44,280
+checked again.
+
+605
+00:15:44,390 --> 00:15:45,600
+The machines do the work,
+
+606
+00:15:45,640 --> 00:15:46,970
+and their owners pay in.
+
+607
+00:15:48,220 --> 00:15:49,030
+It’s enough.
+
+608
+00:15:49,070 --> 00:15:51,240
+You still get your $2,300.
+
+609
+00:15:51,340 --> 00:15:52,680
+I could have stopped there.
+
+610
+00:15:52,750 --> 00:15:53,750
+But so far,
+
+611
+00:15:53,790 --> 00:15:54,790
+I’d only looked at people
+
+612
+00:15:54,830 --> 00:15:56,880
+who still work, or want to.
+
+613
+00:15:56,960 --> 00:15:58,470
+So I took two who are done
+
+614
+00:15:58,510 --> 00:15:59,510
+with that.
+
+615
+00:15:59,620 --> 00:16:00,540
+They’re married,
+
+616
+00:16:00,580 --> 00:16:01,860
+and they’re retired.
+
+617
+00:16:02,000 --> 00:16:03,650
+Both get what the average retired
+
+618
+00:16:03,690 --> 00:16:05,300
+worker gets, and together
+
+619
+00:16:05,340 --> 00:16:07,830
+that’s about $4,200 a month.
+
+620
+00:16:08,170 --> 00:16:09,110
+The plan guarantees
+
+621
+00:16:09,150 --> 00:16:10,700
+a couple 3,400.
+
+622
+00:16:10,860 --> 00:16:12,200
+Social Security counts toward
+
+623
+00:16:12,240 --> 00:16:14,250
+that, so they get nothing on top.
+
+624
+00:16:14,520 --> 00:16:15,270
+Okay.
+
+625
+00:16:15,310 --> 00:16:16,570
+That seemed fair to me.
+
+626
+00:16:17,070 --> 00:16:19,720
+Then I remembered the sales tax.
+
+627
+00:16:19,850 --> 00:16:21,540
+It doesn’t ask how old you are.
+
+628
+00:16:21,750 --> 00:16:23,040
+It’s on the new washing machine,
+
+629
+00:16:23,080 --> 00:16:24,180
+and on the train set
+
+630
+00:16:24,220 --> 00:16:25,300
+for the grandson.
+
+631
+00:16:25,550 --> 00:16:26,690
+For these two, it comes
+
+632
+00:16:26,730 --> 00:16:29,560
+to about $280, every month.
+
+633
+00:16:29,970 --> 00:16:30,700
+I looked for the place
+
+634
+00:16:30,740 --> 00:16:31,950
+where they get that back.
+
+635
+00:16:32,150 --> 00:16:33,160
+There isn’t one.
+
+636
+00:16:34,410 --> 00:16:35,310
+Great.
+
+637
+00:16:35,350 --> 00:16:36,550
+The plan that was going to catch
+
+638
+00:16:36,590 --> 00:16:37,570
+everybody just sent
+
+639
+00:16:37,610 --> 00:16:38,740
+these two a bill.
+
+640
+00:16:38,970 --> 00:16:40,280
+Try winning an election against
+
+641
+00:16:40,320 --> 00:16:41,890
+everybody’s grandparents.
+
+642
+00:16:42,390 --> 00:16:44,220
+I went back to all three with it.
+
+643
+00:16:44,320 --> 00:16:45,580
+Separately, so they couldn’t
+
+644
+00:16:45,620 --> 00:16:46,890
+copy from each other.
+
+645
+00:16:47,090 --> 00:16:48,690
+Would they even see the problem?
+
+646
+00:16:48,940 --> 00:16:50,540
+All three said I was right.
+
+647
+00:16:50,720 --> 00:16:52,840
+Then each of them fixed it, alone.
+
+648
+00:16:53,170 --> 00:16:53,680
+They came back
+
+649
+00:16:53,720 --> 00:16:54,920
+with the same repair,
+
+650
+00:16:54,960 --> 00:16:56,090
+and it’s almost stupid
+
+651
+00:16:56,130 --> 00:16:57,280
+how simple it is.
+
+652
+00:16:57,780 --> 00:16:59,680
+Social Security already goes up
+
+653
+00:16:59,720 --> 00:17:01,010
+when prices go up.
+
+654
+00:17:01,150 --> 00:17:01,920
+It just takes up
+
+655
+00:17:01,960 --> 00:17:03,330
+to a year to catch up.
+
+656
+00:17:03,440 --> 00:17:04,550
+So don’t wait.
+
+657
+00:17:04,640 --> 00:17:06,540
+On the day the sales tax begins,
+
+658
+00:17:06,580 --> 00:17:08,600
+Social Security goes up with it.
+
+659
+00:17:08,780 --> 00:17:09,860
+That leaves the two of them
+
+660
+00:17:09,900 --> 00:17:10,790
+at least as well
+
+661
+00:17:10,830 --> 00:17:12,060
+off as they are now.
+
+662
+00:17:12,280 --> 00:17:15,120
+It can cost up to $190 billion
+
+663
+00:17:15,160 --> 00:17:17,070
+a year, which is a lot to spend
+
+664
+00:17:17,110 --> 00:17:18,470
+on a couple I made up.
+
+665
+00:17:18,720 --> 00:17:19,640
+But each of them found
+
+666
+00:17:19,680 --> 00:17:20,800
+a way to pay for it,
+
+667
+00:17:20,840 --> 00:17:21,840
+and I had everything
+
+668
+00:17:21,880 --> 00:17:22,880
+added up again.
+
+669
+00:17:23,070 --> 00:17:23,900
+It holds.
+
+670
+00:17:23,940 --> 00:17:25,940
+Even with half of all pay gone.
+
+671
+00:17:26,440 --> 00:17:27,450
+I’d even had them check
+
+672
+00:17:27,490 --> 00:17:28,570
+each other’s work.
+
+673
+00:17:28,800 --> 00:17:29,510
+Here’s your plan,
+
+674
+00:17:29,550 --> 00:17:30,910
+here are the other two,
+
+675
+00:17:31,030 --> 00:17:32,630
+please be merciless.
+
+676
+00:17:32,960 --> 00:17:34,080
+Claude had caught a mistake
+
+677
+00:17:34,120 --> 00:17:35,330
+in its own that way.
+
+678
+00:17:35,470 --> 00:17:37,080
+It had counted on far more money
+
+679
+00:17:37,120 --> 00:17:38,850
+than people would ever pay in.
+
+680
+00:17:39,100 --> 00:17:40,290
+“It did not balance,”
+
+681
+00:17:40,330 --> 00:17:41,970
+it admitted, and fixed it.
+
+682
+00:17:42,220 --> 00:17:43,180
+Then they voted,
+
+683
+00:17:43,220 --> 00:17:44,560
+nobody could pick itself,
+
+684
+00:17:44,600 --> 00:17:46,490
+and that repaired plan won.
+
+685
+00:17:46,990 --> 00:17:48,170
+And after all that,
+
+686
+00:17:48,210 --> 00:17:49,980
+three very clever machines
+
+687
+00:17:50,020 --> 00:17:51,190
+had still walked right
+
+688
+00:17:51,230 --> 00:17:52,920
+past two retired people.
+
+689
+00:17:53,370 --> 00:17:54,550
+I want superintelligence
+
+690
+00:17:54,590 --> 00:17:56,120
+to go well for everybody,
+
+691
+00:17:56,160 --> 00:17:57,540
+so I’m going to keep looking
+
+692
+00:17:57,580 --> 00:17:59,100
+for whoever got left out.
+
+693
+00:17:59,390 --> 00:18:01,060
+And I’m going to miss people, too.
+
+694
+00:18:01,370 --> 00:18:02,500
+How about you subscribe,
+
+695
+00:18:02,540 --> 00:18:03,540
+and tell me who?
+
+696
+00:18:03,880 --> 00:18:04,860
+Want to learn how films
+
+697
+00:18:04,900 --> 00:18:06,000
+like this are made?
+
+698
+00:18:06,190 --> 00:18:07,780
+I will share my knowledge soon.
+
+699
+00:18:07,940 --> 00:18:08,480
+The waitlist
+
+700
+00:18:08,520 --> 00:18:09,870
+is in the pinned comment.
+
+701
+00:18:10,370 --> 00:18:12,040
+Can you still break the plan?
+
+702
+00:18:12,220 --> 00:18:12,990
+Sure.
+
+703
+00:18:13,030 --> 00:18:14,470
+I took Claude’s, and threw
+
+704
+00:18:14,510 --> 00:18:16,050
+everything at it at once.
+
+705
+00:18:16,330 --> 00:18:17,510
+Half the wages gone,
+
+706
+00:18:17,550 --> 00:18:18,790
+some of the profits slip away
+
+707
+00:18:18,830 --> 00:18:20,200
+after all, and the country
+
+708
+00:18:20,240 --> 00:18:21,980
+produces a tenth less.
+
+709
+00:18:22,340 --> 00:18:23,890
+Then your 2,300 shrinks
+
+710
+00:18:23,930 --> 00:18:25,470
+to about 1,300.
+
+711
+00:18:25,830 --> 00:18:27,450
+“No tax rate replaces goods
+
+712
+00:18:27,490 --> 00:18:28,660
+that were never made,”
+
+713
+00:18:28,700 --> 00:18:29,600
+says Claude,
+
+714
+00:18:29,640 --> 00:18:31,240
+and I can’t argue with that.
+
+715
+00:18:31,740 --> 00:18:33,290
+And even when it holds,
+
+716
+00:18:33,330 --> 00:18:34,650
+some people lose.
+
+717
+00:18:34,850 --> 00:18:35,770
+That couple with the good
+
+718
+00:18:35,810 --> 00:18:37,020
+salaries does.
+
+719
+00:18:37,280 --> 00:18:38,710
+If you’re old and live mostly
+
+720
+00:18:38,750 --> 00:18:40,410
+on savings, or on a private
+
+721
+00:18:40,450 --> 00:18:42,110
+pension, you can, too.
+
+722
+00:18:42,450 --> 00:18:42,840
+They’re allowed
+
+723
+00:18:42,880 --> 00:18:44,200
+to be angry about that.
+
+724
+00:18:44,450 --> 00:18:45,840
+But if the good job goes,
+
+725
+00:18:45,880 --> 00:18:47,360
+or the savings run out,
+
+726
+00:18:47,510 --> 00:18:49,240
+the money is there for them, too.
+
+727
+00:18:50,290 --> 00:18:52,040
+And somewhere in there I noticed
+
+728
+00:18:52,080 --> 00:18:53,970
+that I wanted this to exist.
+
+729
+00:18:54,220 --> 00:18:55,390
+It isn’t perfect.
+
+730
+00:18:55,600 --> 00:18:57,310
+But half the paychecks were gone,
+
+731
+00:18:57,350 --> 00:18:58,640
+and the money still came.
+
+732
+00:18:58,930 --> 00:19:00,090
+So for a minute,
+
+733
+00:19:00,240 --> 00:19:01,140
+I stopped checking
+
+734
+00:19:01,180 --> 00:19:02,500
+and just let it run.
+
+735
+00:19:02,900 --> 00:19:03,710
+What could happen,
+
+736
+00:19:03,750 --> 00:19:05,330
+if that money really came?
+
+737
+00:19:05,520 --> 00:19:07,330
+Every month, to everyone?
+
+738
+00:19:07,830 --> 00:19:09,550
+Bosses have to be nice.
+
+739
+00:19:09,590 --> 00:19:10,590
+Really nice,
+
+740
+00:19:10,630 --> 00:19:12,310
+a fruit basket won’t do it.
+
+741
+00:19:12,370 --> 00:19:13,250
+Rotten boss?
+
+742
+00:19:13,290 --> 00:19:14,290
+Bye.
+
+743
+00:19:14,400 --> 00:19:15,290
+Same for the boyfriend
+
+744
+00:19:15,330 --> 00:19:16,740
+you only kept for the rent.
+
+745
+00:19:16,880 --> 00:19:18,500
+Scrubbing toilets pays better,
+
+746
+00:19:18,540 --> 00:19:19,770
+or a machine does it.
+
+747
+00:19:20,030 --> 00:19:20,900
+Four-day week?
+
+748
+00:19:20,940 --> 00:19:21,880
+Just take it.
+
+749
+00:19:21,920 --> 00:19:22,760
+Sleep!
+
+750
+00:19:22,800 --> 00:19:24,290
+No more math in bed.
+
+751
+00:19:24,520 --> 00:19:25,660
+Time for the kids.
+
+752
+00:19:25,700 --> 00:19:27,850
+The entire recorder concert.
+
+753
+00:19:28,110 --> 00:19:28,960
+Time for your father
+
+754
+00:19:29,000 --> 00:19:30,340
+and his remote control.
+
+755
+00:19:30,840 --> 00:19:32,030
+And if he needs help washing
+
+756
+00:19:32,070 --> 00:19:33,610
+his hair, you do it,
+
+757
+00:19:33,650 --> 00:19:35,090
+and the money still comes.
+
+758
+00:19:35,250 --> 00:19:36,630
+Oh, and friends!
+
+759
+00:19:36,740 --> 00:19:38,130
+Actually seeing them,
+
+760
+00:19:38,170 --> 00:19:40,810
+after two years of texting “soon.”
+
+761
+00:19:41,090 --> 00:19:42,560
+A company buys a machine,
+
+762
+00:19:42,600 --> 00:19:44,770
+and nobody keys the boss’s car.
+
+763
+00:19:44,920 --> 00:19:46,330
+The customers still have money,
+
+764
+00:19:46,370 --> 00:19:47,350
+which is handy.
+
+765
+00:19:47,390 --> 00:19:49,390
+The little town gets its bar back.
+
+766
+00:19:49,530 --> 00:19:50,730
+Then a band.
+
+767
+00:19:50,870 --> 00:19:52,520
+Back to school at fifty.
+
+768
+00:19:52,660 --> 00:19:53,220
+Everyone thinks
+
+769
+00:19:53,260 --> 00:19:54,430
+you’re the professor.
+
+770
+00:19:54,520 --> 00:19:55,540
+Start a company.
+
+771
+00:19:55,730 --> 00:19:56,730
+Hot sauce.
+
+772
+00:19:57,190 --> 00:19:58,180
+It fails.
+
+773
+00:19:58,220 --> 00:19:59,260
+You still eat.
+
+774
+00:19:59,540 --> 00:20:00,570
+Every kid starts out
+
+775
+00:20:00,610 --> 00:20:01,670
+with the rent paid.
+
+776
+00:20:01,810 --> 00:20:02,590
+No office,
+
+777
+00:20:02,630 --> 00:20:04,470
+no form, no waiting room.
+
+778
+00:20:04,760 --> 00:20:06,710
+Somebody finally spends ten years
+
+779
+00:20:06,750 --> 00:20:08,210
+on a disease that’s too rare
+
+780
+00:20:08,250 --> 00:20:09,790
+to make anyone a dime.
+
+781
+00:20:10,130 --> 00:20:10,840
+The shopping carts
+
+782
+00:20:10,880 --> 00:20:11,960
+come out of the river.
+
+783
+00:20:12,240 --> 00:20:13,710
+Somebody paints the same horse
+
+784
+00:20:13,750 --> 00:20:15,070
+for four years.
+
+785
+00:20:15,420 --> 00:20:16,260
+You take your sister out
+
+786
+00:20:16,300 --> 00:20:16,850
+to dinner,
+
+787
+00:20:16,890 --> 00:20:18,330
+and she asks what’s wrong.
+
+788
+00:20:18,830 --> 00:20:20,380
+Thanksgiving makes it all the way
+
+789
+00:20:20,420 --> 00:20:22,470
+to the pie without politics.
+
+790
+00:20:22,630 --> 00:20:23,470
+The little town gets
+
+791
+00:20:23,510 --> 00:20:25,240
+a second band, sadly.
+
+792
+00:20:25,520 --> 00:20:26,480
+And when a machine learns
+
+793
+00:20:26,520 --> 00:20:28,570
+a new job, everybody gets a cut,
+
+794
+00:20:28,610 --> 00:20:30,740
+so the whole street opens a beer.
+
+795
+00:20:30,970 --> 00:20:32,390
+And right about there,
+
+796
+00:20:32,430 --> 00:20:33,740
+I heard myself.
+
+797
+00:20:33,920 --> 00:20:35,610
+A whole street, drinking
+
+798
+00:20:35,650 --> 00:20:37,780
+to a law that nobody has passed.
+
+799
+00:20:38,540 --> 00:20:39,290
+There’s one question
+
+800
+00:20:39,330 --> 00:20:40,850
+I haven’t told you about yet.
+
+801
+00:20:41,110 --> 00:20:42,660
+I’d asked all three of them.
+
+802
+00:20:43,060 --> 00:20:45,500
+Will America really do it by 2030?
+
+803
+00:20:46,950 --> 00:20:49,540
+Claude says the chance is 2%.
+
+804
+00:20:49,580 --> 00:20:51,170
+Astra says 2%.
+
+805
+00:20:51,370 --> 00:20:53,460
+Gemini says less than five.
+
+806
+00:20:53,830 --> 00:20:55,410
+I had to read that again.
+
+807
+00:20:55,640 --> 00:20:57,270
+They’d shown me how to pay for it.
+
+808
+00:20:57,350 --> 00:20:58,290
+And not one of them
+
+809
+00:20:58,330 --> 00:20:59,570
+believes we’ll do it.
+
+810
+00:20:59,890 --> 00:21:01,460
+What do they know about us?
+
+811
+00:21:01,760 --> 00:21:03,810
+My first guess was a campaign ad.
+
+812
+00:21:03,930 --> 00:21:05,690
+Thirty seconds, scary music,
+
+813
+00:21:05,730 --> 00:21:06,780
+and somebody’s cousin
+
+814
+00:21:06,820 --> 00:21:08,280
+on a brand-new sofa.
+
+815
+00:21:08,590 --> 00:21:09,740
+When does a whole country
+
+816
+00:21:09,780 --> 00:21:11,390
+ever agree on anything?
+
+817
+00:21:11,890 --> 00:21:12,850
+The best I could come up
+
+818
+00:21:12,890 --> 00:21:14,650
+with was 2020.
+
+819
+00:21:14,860 --> 00:21:16,970
+The Senate approved $2 trillion
+
+820
+00:21:17,010 --> 00:21:19,230
+in aid, 96 to zero.
+
+821
+00:21:19,410 --> 00:21:20,290
+I don’t think those people
+
+822
+00:21:20,330 --> 00:21:22,720
+could agree on lunch 96 to zero.
+
+823
+00:21:22,800 --> 00:21:24,950
+So we can do it, and fast.
+
+824
+00:21:25,100 --> 00:21:26,980
+Then why only 2%?
+
+825
+00:21:27,280 --> 00:21:28,900
+It turned out they’d told me.
+
+826
+00:21:29,130 --> 00:21:30,630
+Claude had said it early on.
+
+827
+00:21:30,830 --> 00:21:32,810
+The biggest risk is politics,
+
+828
+00:21:32,850 --> 00:21:34,720
+because the new taxes “must pass
+
+829
+00:21:34,760 --> 00:21:36,030
+before most people see
+
+830
+00:21:36,070 --> 00:21:37,150
+why they need them.”
+
+831
+00:21:37,330 --> 00:21:38,800
+Gemini puts it shorter.
+
+832
+00:21:38,940 --> 00:21:41,010
+“Very unlikely before a shock.”
+
+833
+00:21:41,510 --> 00:21:42,510
+Before.
+
+834
+00:21:42,570 --> 00:21:44,410
+They both say before.
+
+835
+00:21:44,750 --> 00:21:47,040
+By 2030, most people will probably
+
+836
+00:21:47,080 --> 00:21:48,460
+still have their jobs.
+
+837
+00:21:48,650 --> 00:21:50,290
+They’d be voting for a new tax,
+
+838
+00:21:50,330 --> 00:21:51,020
+against something
+
+839
+00:21:51,060 --> 00:21:52,240
+they’ve only heard about.
+
+840
+00:21:52,560 --> 00:21:53,830
+And I know what they’ll say,
+
+841
+00:21:53,870 --> 00:21:55,350
+because I said it myself, back
+
+842
+00:21:55,390 --> 00:21:57,040
+when we were making shower doors.
+
+843
+00:21:57,390 --> 00:21:58,890
+Call me when the jobs are gone.
+
+844
+00:21:59,390 --> 00:22:01,250
+So that’s what they know about us.
+
+845
+00:22:01,460 --> 00:22:02,980
+It has to hurt first.
+
+846
+00:22:03,480 --> 00:22:04,790
+But once it does,
+
+847
+00:22:04,840 --> 00:22:06,410
+nobody has a year to sit down
+
+848
+00:22:06,450 --> 00:22:07,640
+and work something out.
+
+849
+00:22:07,810 --> 00:22:09,020
+You take what’s there.
+
+850
+00:22:09,330 --> 00:22:10,770
+Claude had a line about that,
+
+851
+00:22:10,810 --> 00:22:12,330
+and I’d read right past it.
+
+852
+00:22:12,670 --> 00:22:13,640
+“In a crisis,
+
+853
+00:22:13,680 --> 00:22:15,630
+ready plans pass fast.”
+
+854
+00:22:15,960 --> 00:22:17,210
+Ready plans.
+
+855
+00:22:17,410 --> 00:22:18,430
+That’s what I’d been missing
+
+856
+00:22:18,470 --> 00:22:20,080
+in all that talk about checks.
+
+857
+00:22:20,250 --> 00:22:22,020
+No amount, and no math.
+
+858
+00:22:22,360 --> 00:22:24,430
+Well, now I have one with both,
+
+859
+00:22:24,470 --> 00:22:25,590
+and two ugly holes
+
+860
+00:22:25,630 --> 00:22:26,970
+that have already been fixed.
+
+861
+00:22:27,250 --> 00:22:28,180
+It comes from machines,
+
+862
+00:22:28,220 --> 00:22:29,790
+so please, pick it apart.
+
+863
+00:22:30,070 --> 00:22:31,260
+I think every country is going
+
+864
+00:22:31,300 --> 00:22:33,070
+to need one, sooner or later.
+
+865
+00:22:33,570 --> 00:22:35,120
+Claude would begin small,
+
+866
+00:22:35,160 --> 00:22:36,400
+with a million people,
+
+867
+00:22:36,440 --> 00:22:37,550
+in the places the machines
+
+868
+00:22:37,590 --> 00:22:38,650
+reach first.
+
+869
+00:22:38,940 --> 00:22:39,870
+The people we elect
+
+870
+00:22:39,910 --> 00:22:41,180
+could start on that now,
+
+871
+00:22:41,220 --> 00:22:42,530
+while it doesn’t hurt yet.
+
+872
+00:22:42,850 --> 00:22:43,470
+Claude even wrote
+
+873
+00:22:43,510 --> 00:22:44,690
+them the short version.
+
+874
+00:22:45,020 --> 00:22:46,790
+“Pay everyone first and settle up
+
+875
+00:22:46,830 --> 00:22:48,440
+later, so the money is already
+
+876
+00:22:48,480 --> 00:22:50,510
+there on the day the job is gone.”
+
+877
+00:22:51,760 --> 00:22:52,630
+Okay.
+
+878
+00:22:52,670 --> 00:22:53,750
+Say it’s there.
+
+879
+00:22:53,880 --> 00:22:54,800
+The job is gone,
+
+880
+00:22:54,840 --> 00:22:56,310
+and the rent is paid.
+
+881
+00:22:56,650 --> 00:22:57,470
+What do you do on the day
+
+882
+00:22:57,510 --> 00:22:58,510
+after that?
+
+883
+00:22:58,980 --> 00:23:00,230
+One man took that question
+
+884
+00:23:00,270 --> 00:23:02,250
+seriously long before anybody
+
+885
+00:23:02,290 --> 00:23:03,750
+printed it on a poster.
+
+886
+00:23:04,090 --> 00:23:06,100
+His name was Frithjof Bergmann,
+
+887
+00:23:06,140 --> 00:23:07,180
+and he taught philosophy
+
+888
+00:23:07,220 --> 00:23:08,880
+at the University of Michigan.
+
+889
+00:23:09,140 --> 00:23:10,380
+In the 1980s,
+
+890
+00:23:10,420 --> 00:23:12,130
+General Motors wanted machines
+
+891
+00:23:12,170 --> 00:23:13,610
+to take over much of the work
+
+892
+00:23:13,650 --> 00:23:15,020
+in its plants in Flint.
+
+893
+00:23:15,320 --> 00:23:16,270
+Normally that means
+
+894
+00:23:16,310 --> 00:23:17,810
+half the people go home.
+
+895
+00:23:18,310 --> 00:23:20,510
+Bergmann said, keep all of them.
+
+896
+00:23:20,700 --> 00:23:21,870
+For six months of the year,
+
+897
+00:23:21,910 --> 00:23:23,140
+they work in the plant.
+
+898
+00:23:23,360 --> 00:23:24,260
+In the other six,
+
+899
+00:23:24,300 --> 00:23:25,480
+they find out what they,
+
+900
+00:23:25,520 --> 00:23:26,970
+in his words, “really,
+
+901
+00:23:27,010 --> 00:23:28,150
+really want.”
+
+902
+00:23:28,620 --> 00:23:30,120
+He said “really” twice.
+
+903
+00:23:30,370 --> 00:23:31,720
+If you only say it once,
+
+904
+00:23:31,760 --> 00:23:32,620
+I think you get the answer
+
+905
+00:23:32,660 --> 00:23:34,020
+people give at parties.
+
+906
+00:23:34,340 --> 00:23:35,770
+The plants never did it.
+
+907
+00:23:36,170 --> 00:23:37,120
+Bergmann asked people
+
+908
+00:23:37,160 --> 00:23:38,270
+in Flint anyway.
+
+909
+00:23:38,490 --> 00:23:40,040
+Many of them had no idea.
+
+910
+00:23:40,270 --> 00:23:41,840
+Well, who’d ever asked them?
+
+911
+00:23:42,340 --> 00:23:43,670
+But with some help,
+
+912
+00:23:43,710 --> 00:23:44,850
+they found things.
+
+913
+00:23:44,990 --> 00:23:46,790
+Some opened small businesses.
+
+914
+00:23:47,010 --> 00:23:48,560
+One woman he worked with found out
+
+915
+00:23:48,600 --> 00:23:50,090
+that she liked working with wood,
+
+916
+00:23:50,130 --> 00:23:51,410
+and became a carpenter.
+
+917
+00:23:51,580 --> 00:23:52,610
+And a man from the assembly
+
+918
+00:23:52,650 --> 00:23:54,350
+line opened a yoga studio.
+
+919
+00:23:54,390 --> 00:23:55,610
+In Flint, Michigan.
+
+920
+00:23:55,900 --> 00:23:57,050
+That was one town.
+
+921
+00:23:57,230 --> 00:23:58,310
+This time, the machines
+
+922
+00:23:58,350 --> 00:23:59,910
+could be coming to all of them,
+
+923
+00:24:00,080 --> 00:24:01,990
+and Bergmann isn’t around to ask.
+
+924
+00:24:02,230 --> 00:24:03,870
+He died in 2021.
+
+925
+00:24:04,370 --> 00:24:06,310
+You drive a truck, for example.
+
+926
+00:24:06,510 --> 00:24:07,660
+One morning, the truck
+
+927
+00:24:07,700 --> 00:24:08,810
+leaves without you.
+
+928
+00:24:09,060 --> 00:24:10,020
+It backs out of the yard
+
+929
+00:24:10,060 --> 00:24:11,240
+on its own, a little
+
+930
+00:24:11,280 --> 00:24:12,470
+better than you do it.
+
+931
+00:24:12,780 --> 00:24:14,090
+Your money comes anyway.
+
+932
+00:24:14,250 --> 00:24:15,490
+So you sleep.
+
+933
+00:24:15,850 --> 00:24:17,390
+Then you fix the faucet,
+
+934
+00:24:17,430 --> 00:24:18,260
+and the gate,
+
+935
+00:24:18,300 --> 00:24:19,520
+and everything else in the house
+
+936
+00:24:19,560 --> 00:24:21,290
+that’s been broken for years.
+
+937
+00:24:21,650 --> 00:24:22,730
+At some point you’re standing
+
+938
+00:24:22,770 --> 00:24:24,540
+in the hallway with a screwdriver,
+
+939
+00:24:24,580 --> 00:24:26,310
+and there’s nothing left to fix.
+
+940
+00:24:26,810 --> 00:24:27,430
+That scares me
+
+941
+00:24:27,470 --> 00:24:29,160
+more than the taxes do.
+
+942
+00:24:29,490 --> 00:24:30,330
+When you didn’t show up
+
+943
+00:24:30,370 --> 00:24:31,310
+at the loading dock,
+
+944
+00:24:31,350 --> 00:24:33,340
+somebody called and yelled at you.
+
+945
+00:24:33,570 --> 00:24:34,850
+Now nobody yells.
+
+946
+00:24:35,050 --> 00:24:36,140
+So whatever Bergmann
+
+947
+00:24:36,180 --> 00:24:37,390
+was doing in Flint,
+
+948
+00:24:37,430 --> 00:24:38,830
+I’d want that in the plan.
+
+949
+00:24:38,950 --> 00:24:39,800
+Somebody who finds
+
+950
+00:24:39,840 --> 00:24:40,860
+you in that hallway,
+
+951
+00:24:40,900 --> 00:24:43,090
+and has time, and asks.
+
+952
+00:24:43,420 --> 00:24:44,330
+My guess is,
+
+953
+00:24:44,370 --> 00:24:45,650
+you’d come up with something.
+
+954
+00:24:46,170 --> 00:24:46,740
+I had to think
+
+955
+00:24:46,780 --> 00:24:47,840
+of those two strangers
+
+956
+00:24:47,880 --> 00:24:48,730
+at one in the morning,
+
+957
+00:24:48,770 --> 00:24:50,610
+fighting about a shower door.
+
+958
+00:24:50,810 --> 00:24:52,290
+Nobody paid them for that.
+
+959
+00:24:52,450 --> 00:24:53,580
+It just drove them nuts
+
+960
+00:24:53,620 --> 00:24:54,940
+that the thing leaks.
+
+961
+00:24:55,440 --> 00:24:56,690
+Now imagine a company
+
+962
+00:24:56,730 --> 00:24:58,120
+full of those two.
+
+963
+00:24:58,380 --> 00:24:59,590
+The woman at the next desk
+
+964
+00:24:59,630 --> 00:25:01,000
+had an idea about the seal
+
+965
+00:25:01,040 --> 00:25:02,420
+last night, and she’s been waiting
+
+966
+00:25:02,460 --> 00:25:04,110
+since seven to show you.
+
+967
+00:25:04,310 --> 00:25:05,720
+Everybody in the building is there
+
+968
+00:25:05,760 --> 00:25:07,220
+because they want to be,
+
+969
+00:25:07,300 --> 00:25:08,170
+and you get to walk
+
+970
+00:25:08,210 --> 00:25:09,990
+into that on a Monday morning.
+
+971
+00:25:10,090 --> 00:25:11,490
+I’d apply tomorrow.
+
+972
+00:25:12,740 --> 00:25:14,050
+That morning again.
+
+973
+00:25:14,250 --> 00:25:15,650
+You’re at work, and your badge
+
+974
+00:25:15,690 --> 00:25:16,860
+won’t open the door.
+
+975
+00:25:17,360 --> 00:25:18,840
+You try it a second time.
+
+976
+00:25:19,100 --> 00:25:20,470
+The light stays red.
+
+977
+00:25:20,790 --> 00:25:23,120
+It’s a horrible moment, even now.
+
+978
+00:25:23,450 --> 00:25:24,310
+Somebody’s going to bring
+
+979
+00:25:24,350 --> 00:25:26,030
+your mug out in a box.
+
+980
+00:25:26,230 --> 00:25:26,800
+But you don’t sit
+
+981
+00:25:26,840 --> 00:25:27,780
+in the car and count
+
+982
+00:25:27,820 --> 00:25:29,220
+how many months you’ve got.
+
+983
+00:25:29,390 --> 00:25:30,390
+You drive home.
+
+984
+00:25:30,500 --> 00:25:31,850
+Your key still fits.
+
+985
+00:25:32,080 --> 00:25:33,860
+It’s twenty past ten on a Monday,
+
+986
+00:25:33,900 --> 00:25:35,070
+you’ve got your jacket on,
+
+987
+00:25:35,110 --> 00:25:35,890
+and there’s nothing
+
+988
+00:25:35,930 --> 00:25:36,930
+you have to do.
+
+989
+00:25:37,380 --> 00:25:38,270
+I keep coming back
+
+990
+00:25:38,310 --> 00:25:40,070
+to that poster in Geneva.
+
+991
+00:25:40,190 --> 00:25:41,770
+This whole time, I’ve been working
+
+992
+00:25:41,810 --> 00:25:43,200
+on the second half of it.
+
+993
+00:25:43,540 --> 00:25:44,240
+“If your income
+
+994
+00:25:44,280 --> 00:25:45,420
+were taken care of.”
+
+995
+00:25:45,800 --> 00:25:46,500
+You can do that part
+
+996
+00:25:46,540 --> 00:25:47,640
+with a calculator.
+
+997
+00:25:47,720 --> 00:25:49,390
+The first half, you can’t.
+
+998
+00:25:49,720 --> 00:25:51,360
+So I tried it on myself.
+
+999
+00:25:51,480 --> 00:25:52,760
+I had an answer right away,
+
+1000
+00:25:52,800 --> 00:25:54,110
+and it sounded great.
+
+1001
+00:25:54,150 --> 00:25:55,590
+It sounded like a brochure.
+
+1002
+00:25:56,000 --> 00:25:56,860
+Then I tried it again
+
+1003
+00:25:56,900 --> 00:25:58,760
+with Bergmann’s second “really,”
+
+1004
+00:25:58,800 --> 00:26:00,760
+and I’m still working on that one.
+
+1005
+00:26:01,020 --> 00:26:02,790
+I get about 80 years here.
+
+1006
+00:26:02,930 --> 00:26:03,970
+I’d hate to find the answer
+
+1007
+00:26:04,010 --> 00:26:05,040
+in the last one.
+
+1008
+00:26:05,540 --> 00:26:06,390
+And you?
+
+1009
+00:26:06,430 --> 00:26:07,850
+Say your rent is paid.
+
+1010
+00:26:08,030 --> 00:26:09,860
+This month, and next month,
+
+1011
+00:26:09,900 --> 00:26:11,100
+and from then on.
+
+1012
+00:26:11,490 --> 00:26:12,910
+It’s twenty past ten.
+
+1013
+00:26:13,110 --> 00:26:14,110
+What would you do?
+
+1014
+00:26:15,320 --> 00:26:17,500
+What would you really, really do?
+
+1015
+00:26:18,750 --> 00:26:19,750
+No rush.
+
+1016
+00:26:19,790 --> 00:26:21,080
+I want superintelligence
+
+1017
+00:26:21,120 --> 00:26:22,920
+to go so well that everyone
+
+1018
+00:26:22,960 --> 00:26:24,510
+gets the time to answer that,
+
+1019
+00:26:24,550 --> 00:26:26,750
+and this channel is my part of it.
+
+1020
+00:26:27,090 --> 00:26:27,980
+Could you subscribe
+
+1021
+00:26:28,020 --> 00:26:29,130
+while you think it over?
+
+1022
+00:26:29,630 --> 00:26:30,610
+Want to learn how films
+
+1023
+00:26:30,650 --> 00:26:31,750
+like this are made?
+
+1024
+00:26:31,940 --> 00:26:33,530
+I will share my knowledge soon.
+
+1025
+00:26:33,690 --> 00:26:34,230
+The waitlist
+
+1026
+00:26:34,270 --> 00:26:35,620
+is in the pinned comment.
+

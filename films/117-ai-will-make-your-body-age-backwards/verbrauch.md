@@ -35,7 +35,6 @@ Bis zum 24.12.2026, 11:40 lief die Bildarbeit auf Denkstufe „high“. Diese Bi
 | 30.12. | Motion-Kritik G, Runde 2, mit Ausbessern | Agent | claude-opus-5-6 | high | 343.295 |
 
 ## fal-Kosten
-Grenze: nie über 20 Euro pro Film (Lino 29.12.), gerechnet wird mit 20 Dollar. Vor jedem bezahlten Aufruf schätzen und mit der Summe vergleichen.
 
 | Datum | Zweck | Kosten | Summe |
 |---|---|---|---|

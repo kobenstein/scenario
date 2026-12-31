@@ -17,6 +17,7 @@ const NEAR = 3; // seconds before and after the clip in which a transition may s
  * slots = { C2: { row: '3.18', crop: [x, y, w, h], first: 1, name: 'right', source: 'right' } }. row = row of the shot list, crop = cut out of the source (to lose a burnt-in label),
  *   lead = frames in the folder that lie before the clip (cut from IN - lead / 30): the picture then already moves while the transition flies in, without them it stands still,
  *   first = first frame that may be seen, name and source = where the two labels stand when a face is on the left (see caption),
+ *   leave = seconds before the next row at which the picture closes (0.12). The pause after a clip shows a frozen picture, 0.8 hides it,
  *   named = [from, to] in seconds after the start of the clip: the name stands only then (the source cuts to the interviewer, or shows both). Several windows: [[from, to], …]
  * about = { C2: { speaker, role, year, src } } from audio/clips_cfg.json, folder = where the frames are
  */
@@ -46,10 +47,10 @@ export function interviewClips({ T, slots, about, folder }) {
     }
   }
 
-  const shots = Object.entries(slots).map(([id, { row, crop = [0, 0, W, H], ...places }]) => ({
+  const shots = Object.entries(slots).map(([id, { row, crop = [0, 0, W, H], leave, ...places }]) => ({
     id: row,
     clip: id,
-    out: closeInto,
+    out: leave == null ? closeInto : (next) => ({ ...closeInto(next), lead: leave, dur: leave + 0.05 }),
     draw(ctx, t) {
       const picture = count(id) ? loaded.get(frameAt(id, t)) : null;
       ctx.fillStyle = P.ink;

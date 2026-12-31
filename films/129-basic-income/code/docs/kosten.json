@@ -26,8 +26,10 @@
   "stimme-74-aufnahmen": 2.27,
   "stimme-17-neue-aufnahmen": 0.48,
   "whisper": 0.05,
-  "musik-12-stuecke": 1.2
+  "musik-12-stuecke": 1.2,
+  "thumbnails-3-bilder-geschaetzt": 0.23,
+  "transkripte-clips-geschaetzt": 0.05
  },
- "summe": 14.123,
+ "summe": 14.403,
  "hinweis": "Claude läuft über das Abo und kostet hier nichts extra."
 }
