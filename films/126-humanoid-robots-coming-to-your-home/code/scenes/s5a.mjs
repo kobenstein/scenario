@@ -31,6 +31,7 @@ function wall(t, s) {
   return {
     sun: lin(s.a - 0.5, like + 0.75, t),
     up: mix(0.07 * lin(s.a - 0.3, still + 0.2, t), 1, s2(lin(like + 0.5, still + 0.2, t))),
+    near: lin(still - 0.05, s.b - 0.13, t),
     take: lin(still - 0.05, still + 0.32, t),
     off: lin(still + 0.32, still + 0.9, t),
     glow: s2(lin(still + 0.3, still + 0.8, t)),
@@ -53,7 +54,7 @@ function doors(t, { T }) {
   const [closed, who, enough, whoever, knocked, stood] = [at('closed', 924), at("who's", 925.4), at('enough', 926.9), at('whoever', 928), at('knocked', 928.4), at('stood', 929.5)];
   const first = [closed - 3.94, closed - 2.89, closed - 1.94, closed - 0.99, closed];
   const k = first.map((time) => time + 0.06);
-  const p = glide(t, [[k[0] - 0.9, -0.34], [k[0], -0.1], [k[0] + 0.5, 0], ...[1, 2, 3].flatMap((i) => [[k[i] - 0.05, i - 0.07], [k[i] + 0.42, i + 0.03]]), [k[4] - 0.08, 3.94], [k[4] + 0.58, 4], [who + 0.6, -0.22], [enough, -0.33], [stood + 1.2, -0.2]]);
+  const p = glide(t, [[k[0] - 0.9, -0.34], [k[0], -0.1], [k[0] + 0.5, 0], ...[1, 2, 3].flatMap((i) => [[k[i] - 0.05, i - 0.07], [k[i] + 0.42, i + 0.03]]), [k[4] - 0.08, 3.94], [k[4] + 0.58, 4], [who + 0.8, -0.24], [enough + 0.1, -0.33], [stood + 1.2, -0.2]]);
   const shut = s2(lin(enough - 0.2, enough + 0.25, t));
   return {
     p,
@@ -76,7 +77,7 @@ function answer(t, s) {
   const signs = [steering + 0.1, nobody, breaks].map((time) => bk(lin(time - 0.06, time + 0.26, t)));
   return {
     count, ten: lin(0.2, 1.2, count), points: lin(tells - 0.12, tells + 0.4, t), name: s2(lin(name - 0.08, name + 0.18, t)), signs,
-    near: 0.1 * lin(good, steering - 0.45, t) + 0.82 * s2(lin(steering - 0.45, steering + 0.4, t)) + 0.08 * lin(steering + 0.3, steering + 5, t), away: lin(steering - 0.35, steering + 0.2, t), landed: t - s.r('5.26') - 0.36,
+    near: 0.17 * lin(good - 0.4, steering - 0.3, t) + 0.71 * s2(lin(steering - 0.45, steering + 0.4, t)) + 0.12 * lin(steering + 0.2, steering + 5, t), away: lin(steering - 0.35, steering + 0.2, t), landed: t - s.r('5.26') - 0.36,
     light: 0.35 * lin(name, name + 0.3, t) + 0.21 * signs.reduce((sum, sign) => sum + clamp(sign), 0),
   };
 }
@@ -117,7 +118,7 @@ export default () => [
       const up = (at) => lin(at, at + 0.3, t);
       noBiggerJob(ctx, t, {
         names: { dishes: up(bigger - 0.05), laundry: up(bigger + 0.17), bathroom: up(job + 0.08), being: up(being + 0.2) },
-        grow: lin(job + 0.15, being + 0.55, t), two: s2(lin(no - 0.35, no + 0.1, t)), near: 0.06 * lin(s.a, no - 0.5, t) + 0.86 * s2(lin(no - 0.5, machine + 0.75, t)) + 0.08 * lin(machine + 0.6, s.b + 0.3, t),
+        grow: lin(job + 0.15, being + 0.55, t), two: s2(lin(no - 0.35, no + 0.1, t)), near: 0.1 * lin(s.a, no - 0.5, t) + 0.74 * s2(lin(no - 0.5, machine + 0.75, t)) + 0.16 * lin(machine + 0.5, s.b + 0.3, t),
         climb: glide(t, [[machine + 0.2, 0], [machine + 1.4, 0.28], [one + 0.2, 0.46], [s.b + 0.1, 0.57], [s.b + 0.8, 0.62]]), points: s2(lin(one - 0.35, one + 0.1, t)),
       });
     },
@@ -126,7 +127,7 @@ export default () => [
     id: '5.14', out: way(0.4, 1.0, (ctx, u, a, b) => boxTips(ctx, u, a, b)),
     draw(ctx, t, s) {
       const [rings, again, socks, ready] = [said(s, '5.14', 'rings'), said(s, '5.15', 'again'), said(s, '5.15', 'socks'), said(s, '5.15', 'ready')];
-      onTheMat(ctx, t, { ring: t - rings + 0.35, lamp: s2(lin(again - 0.12, again + 0.3, t)), here: s2(lin(again - 0.35, again - 0.1, t)), wiggle: Math.sin(11 * (t - socks)) * Math.sin(Math.PI * lin(socks, ready + 0.2, t)), near: lin(s.a, s.b, t) });
+      onTheMat(ctx, t, { ring: t - rings + 0.35, lamp: s2(lin(again - 0.12, again + 0.3, t)), here: lin(again - 0.72, again - 0.04, t), wiggle: Math.sin(11 * (t - socks)) * Math.sin(Math.PI * lin(socks, ready + 0.2, t)), near: lin(s.a, s.b, t) });
     },
   },
   {

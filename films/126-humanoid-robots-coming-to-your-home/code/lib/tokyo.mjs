@@ -103,7 +103,7 @@ export function twoEyes(ctx, x, y, w, { glow = 0, inside = null, look = LITTLE, 
  * Eyes   0..1, dark to awake, or [left, right]
  * Arms   wave 0..1 = its right flipper (on our right) goes up and greets, with t it beats · arms [left, right] 0..1 = how high each one is, without greeting
  * Body   sway −1..1 leans to the side
- * Sign   a name on its chest: 'CHIFUYU', '' = an empty tag, or { name, lift, flat … } as in nameTag()
+ * Sign   a name on its chest: 'CHIFUYU', '' = an empty tag, or { name, w = its width in thousandths of h, lift, flat … } as in nameTag()
  * Light  l, r 0..1 on the left and right edge, shade 0..1, look = colours like LITTLE, lamp 0..1 = how far the light of its own eyes falls on it
  * flat   a colour: only its silhouette, for shadows · only: ['head', 'body', 'left', 'right']
  */
@@ -145,7 +145,7 @@ export function little(ctx, x, y, h, options = {}) {
       c.save();
       c.translate(p.chest.x, p.chest.y - 8);
       c.scale(p.chest.wide, 1);
-      nameTag(c, 0, 0, 272, { l: 0.9, r: 0.3, flat: 1, ...tag });
+      nameTag(c, 0, 0, tag.w ?? 272, { l: 0.9, r: 0.3, flat: 1, ...tag });
       c.restore();
     }
     if (has('head')) {
