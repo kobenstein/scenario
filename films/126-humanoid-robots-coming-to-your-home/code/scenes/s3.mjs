@@ -2,7 +2,7 @@
 import { bk, H, lin, mix, s2, W, xo } from '../../../../bausatz/index.mjs';
 import { endlessWall } from '../lib/doorwall.mjs';
 import {
-  atTheFoot, backstage, besideHim, between, blackIsTheDoor, boardFalls, chainDoor, chestLook, dispenser, DROP, faded, fullOfStrangers, gaze, gravity, heHangs, homeInChest, into, KNOB, lampToMoon, legsCanWait, lightsOpen, LOW_SUN, oneDoor, outlineGrows, outOf, placed, pushPuppets, quietVacuum, READ_THIS, ringer, roundTheEdge, sameCeiling, sandwichMan, sendAway, shadowClimbs, SHAPES, STAND, starAt, starsBurst, stateLine, steering, strangers, subscribe, throughTheWood, vault, whyOpen, youHang, youInside,
+  aroundTheCloth, atTheFoot, backstage, besideHim, between, blackIsTheDoor, boardFalls, chainDoor, chestLook, dispenser, DROP, firstCloth, fullOfStrangers, gaze, gravity, heHangs, homeInChest, into, KNOB, lampToMoon, legsCanWait, lightsOpen, LOW_SUN, oneDoor, outlineGrows, outOf, placed, pushPuppets, quietVacuum, READ_THIS, ringer, ringerInLight, roundTheEdge, sameCeiling, sandwichMan, sendAway, shadowClimbs, SHAPES, SLOT, STAND, starAt, starsBurst, stateLine, steering, strangers, subscribe, throughTheWood, vault, whyOpen, youHang, youInside,
 } from '../lib/s3_parts.mjs';
 
 const TAU = 2 * Math.PI;
@@ -25,13 +25,19 @@ function walkIn(t, s) {
   return between(dogs, pills, s2(lin(seven - 0.22, seven + 0.14, t)));
 }
 
+/** 3.09: the slot under his visor, [x, y, half its width]. In the transition to 3.10 it becomes the slot of the phone, and in this share of the transition the cloth comes out of it */
+const HIS_SLOT = [1210.6, 167.3, 44.3];
+const OPENS = [0.46, 0.97];
+const [LEAD, RIDE] = [0.5, 1.2];
+
 /** 3.10, 3.11: two short tugs, then the whole roll comes, and on "read" it stands still at the paragraph */
 function unrolled(t, s) {
   const [rest, next, read] = [said(s, '3.10', 'rest'), said(s, '3.11', 'Next'), said(s, '3.11', 'read')];
   const pulls = [[rest - 0.1, 0.28, 150], [rest + 0.42, 0.3, 260]].map(([from, dur, way]) => way * s2(lin(from, from + dur, t)));
   const run = lin(rest + 0.85, next + 0.35, t);
-  const shown = 320 + pulls[0] + pulls[1] + (READ_THIS - 730) * s2(run) ;
-  return { out: Math.min(1500, shown), shown, tug: Math.sin(Math.PI * run) ** 0.6 * (run > 0 && run < 1 ? 1 : 0), warm: s2(lin(read - 0.1, read + 0.5, t)), hold: s2(lin(s.a, s.a + 0.5, t)) };
+  const first = firstCloth(lin(...OPENS.map((u) => s.a - LEAD + u * RIDE), t));
+  const shown = first + pulls[0] + pulls[1] + (READ_THIS - 730) * s2(run);
+  return { out: Math.min(1500, shown), shown, tug: Math.sin(Math.PI * run) ** 0.6 * (run > 0 && run < 1 ? 1 : 0), warm: s2(lin(read - 0.1, read + 0.5, t)), hold: s2(lin(s.a + 0.18, s.a + 0.58, t)) };
 }
 
 /** 3.12, 3.13: chain off, handle down, light. Then everything backwards */
@@ -78,7 +84,11 @@ function theWall(ctx, t, s) {
     bell: (i, j) => (i === 1 && j === 0 ? lin(one - 0.04, one + 0.05, t) : lin(0, 0.12, rings(i, j))),
     rung: (i, j) => (rings(i, j) >= 0 ? rings(i, j) : i === 1 && j === 0 && pressed >= 0 ? pressed % 1.6 : -1),
     open: (i, j) => (i === 0 && j === 0 ? 0.625 : 1) * s2(lin(0, 0.7, opens(i, j))),
-    who: (c, i, j, spot) => { if (i === 1 && j === 0 && back < 1) faded(c, 1 - lin(0.75, 1, back), (q) => ringer(q, t, spot, s2(lin(ring - 0.3, one, t)))); },
+    who: (c, i, j, spot) => {
+      if (i !== 1 || j !== 0 || home > 0) return;
+      if (back < 1) ringer(c, t, spot, s2(lin(ring - 0.3, one, t)));
+      else ringerInLight(c, them + 0.1, spot, lin(0.1, 0.8, opens(1, 0)));
+    },
   });
   wall.draw(ctx, t);
   if (home > 0.3) {
@@ -107,7 +117,7 @@ export default () => [
     draw(ctx, t, s) { homeInChest(ctx, t, { look: walkIn(t, s), way: 150 * Math.max(0, t - s.a + 1), open: 0.82 }); },
   },
   {
-    id: '3.08', out: way(0.5, 1.2, (ctx, u, a, b) => into(ctx, u, a, b, { from: [1228, 182, 34], to: [957, 420, 290], shape: SHAPES.box(1.1, 0.3), open: [0.46, 0.97] })),
+    id: '3.08', out: way(LEAD, RIDE, (ctx, u, a, b) => into(ctx, u, a, b, { from: HIS_SLOT, to: SLOT, open: OPENS, mask: aroundTheCloth })),
     draw(ctx, t, s) {
       const [send, away, only, stops] = [said(s, '3.08', 'send'), said(s, '3.08', 'away'), said(s, '3.09', 'only'), said(s, '3.09', 'stops')];
       sendAway(ctx, t, {
@@ -207,7 +217,7 @@ export default () => [
     draw(ctx, t, s) { const half = said(s, '3.35', 'half'); heHangs(ctx, t, { grow: s2(lin(half - 0.6, s.b, t)), near: lin(s.a, s.b, t) }); },
   },
   {
-    id: '3.36', out: way(0.45, 1.2, (ctx, u, a, b) => into(ctx, u, a, b, { from: [840, 260, 290], to: [1200, 300, 185], shape: SHAPES.box(0.8, 20) })),
+    id: '3.36', out: way(0.45, 1.2, (ctx, u, a, b) => into(ctx, u, a, b, { from: [914, 154, 97], to: [1192, 178, 62], shape: SHAPES.box(1.7, 20), ride: [0.3, 0.98] })),
     draw(ctx, t, s) { const [name, who] = [said(s, '3.36', 'Evans'), said(s, '3.36', 'underneath')]; atTheFoot(ctx, t, { sway: (0.025 + 0.03 * lin(who - 0.6, who + 0.5, t)) * Math.sin(2.1 * (t - s.a)), name: lin(name - 0.2, name + 0.15, t), near: lin(s.a, s.b, t) }); },
   },
   {

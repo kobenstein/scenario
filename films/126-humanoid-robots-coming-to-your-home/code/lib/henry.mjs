@@ -135,7 +135,6 @@ export function henryRoom({ view = 'side', hour = 0, lamp = 1, door = 0, him = t
   const kl = S.k(shade.Z);
   const spot = ([x, y]) => ({ x, y, k: S.k(HENRY.bed.Z) });
   const lampX = S.X(shade.x + shade.w / 2, shade.Z);
-  const lampY = S.Y(shade.top - 0.13, shade.Z);
   return {
     S,
     at: {
@@ -317,10 +316,17 @@ export function henryCeiling(ctx, t, { hour = 0, lamp = 1, which = 0, letters = 
     form(c, [[corner[0], corner[1]], [W + 40, 470], [W + 40, H + 40], [1372, H + 40]], mixHex(L.wall[0], '#7a5a78', 0.5 * lamp), sh(W, H, 1440, 560, '#ffc070', 0.75 * lamp));
     form(c, [[corner[0], corner[1]], [1372, H + 40], [-40, H + 40], [-40, 930]], L.wall[0], sh(1500, H + 80, 700, 760, mixHex(L.wall[1], '#ffc070', 0.55 * lamp), 0.7), sh(-40, 1000, 500, 900, L.wall[2], 0.6));
     for (const line of [[[corner[0], corner[1]], [W + 40, 470]], [[corner[0], corner[1]], [-40, 930]]]) form(c, limb(line, [7, 9], 12), mixHex(L.wall[1], '#ffe2b0', 0.4 * lamp));
-    // the stain in the plaster, a crack
-    form(c, (q) => blob(q, [[1440, 300], [1520, 250], [1620, 270], [1670, 340], [1630, 410], [1530, 440], [1450, 390]]), rgba('#7a5470', 0.55), orb(1560, 340, 90, mixHex(L.wall[1], '#c99a94', 0.5 * lamp), 0.7));
-    form(c, (q) => blob(q, [[1400, 430], [1435, 420], [1450, 450], [1422, 472], [1398, 458]]), rgba('#7a5470', 0.5));
-    form(c, limb([[1660, 330], [1730, 290], [1760, 220], [1840, 200], [1880, 140]], [1, 3, 2, 3, 1], 40), rgba('#2a2456', 0.7));
+    // the stain in the plaster with its brown edges, a crack runs through it
+    for (const [k, edge, a] of [[1, 8, 0.5], [0.66, 5, 0.36]]) {
+      const shape = [[1462, 372], [1498, 318], [1560, 330], [1604, 288], [1680, 306], [1704, 366], [1764, 398], [1742, 462], [1668, 470], [1624, 512], [1540, 486], [1488, 452]].map(([x, y]) => [1610 + k * (x - 1610) + 14 * (1 - k), 398 + k * (y - 398)]);
+      form(c, (q) => blob(q, shape), rgba('#8a6470', 0.3), sh(1760, 520, 1560, 380, '#e0b08e', 0.35 * lamp));
+      c.strokeStyle = rgba('#5e3f5e', a);
+      c.lineWidth = edge;
+      c.beginPath();
+      blob(c, shape);
+      c.stroke();
+    }
+    form(c, limb([[1366, 616], [1420, 540], [1486, 500], [1560, 420], [1612, 404], [1690, 316], [1752, 300], [1786, 226], [1850, 204], [1890, 140]], [1, 3, 2, 4, 2, 3, 2, 3, 2, 1], 70), rgba('#2a2456', 0.75));
     letters?.(c);
     const n = Math.floor(which);
     const u = which - n;
