@@ -71,35 +71,37 @@ const brochureOpens = {
 // ── 1.04, 1.05: a better dishwasher ──
 const turntable = (t, s) => glide(t, [[s.r('1.04') - 0.5, 1.35], [said(s, '1.04', 'dishwasher') + 0.05, 0.36], [s.r('1.06') + 1, 0.2]]);
 function show(ctx, t, s) {
-  const [hear, home, dish, know] = [said(s, '1.04', 'hear'), said(s, '1.04', 'home robot'), said(s, '1.04', 'dishwasher'), said(s, '1.05', 'know')];
+  const [hear, home, picture, know] = [said(s, '1.04', 'hear'), said(s, '1.04', 'home robot'), said(s, '1.04', 'picture'), said(s, '1.05', 'know')];
   const on = 0.12 + 0.88 * s2(lin(home - 0.06, home + 0.24, t));
   const near = q4(lin(s.r('1.05') - 0.25, know + 0.65, t));
+  const up = s.r('1.05') - 0.61; // the letters have been read, up they go: the camera would cut them off at the left edge
   theShow(ctx, t, {
-    lampOn: s2(lin(hear - 0.3, hear + 0.2, t)), letters: on,
+    lampOn: s2(lin(hear - 0.3, hear + 0.2, t)), letters: on, price: [0, 1, 2, 3].map((i) => s2(lin(0, 0.12, t - picture + 0.1 - 0.13 * i))),
     yaw: turntable(t, s),
     polish: 0.75 * (t - s.a), near,
+    lifted: c3i(lin(up, up + 0.8, t)) - 0.02 * Math.sin(Math.PI * lin(up - 0.3, up + 0.12, t)),
     stick: xo(lin(know - 0.12, know + 0.3, t)), sign: ['what', 'can', 'do'].map((word) => s2(lin(said(s, '1.05', word) - 0.03, said(s, '1.05', word) + 0.3, t))),
   });
 }
 
-/** The three bars grow until they are the whole picture, then they draw together into the scale of the heat camera */
+/** The three bars grow until they are the whole picture, then they draw together into the scale of the heat camera. One after the other, so nothing stands still in between */
 const barsToScale = {
   k: 'fn', lead: 0.45, dur: 1.15,
   fn(ctx, u, before, after, t, s) {
     const from = barsOnScreen(1, turntable(t, s), t);
     const full = [0, 1, 2].map((i) => rect(-40, (i * H) / 3, W + 40, ((i + 1) * H) / 3 + 1));
     const to = scaleParts();
-    const [open, close] = [q4(lin(0, 0.5, u)), q4(lin(0.46, 1, u))];
+    const [open, close] = [(i) => s2(lin(0.04 * i, 0.41 + 0.04 * i, u)), (i) => s2(lin(0.5 + 0.035 * i, 0.86 + 0.035 * i, u))]; // all three lie over the whole picture at .5, there it changes behind them
     if (u < 0.5) before(ctx); else after(ctx);
     ctx.save();
     ctx.globalAlpha *= lin(0, 0.12, u); // they lie on the printed ones
     [0, 2, 1].forEach((i) => {
-      const line = u < 0.48 ? morph(from[i], full[i], open) : morph(full[i], to[i], close);
+      const line = u < 0.5 ? morph(from[i], full[i], open(i)) : morph(full[i], to[i], close(i));
       const end = [heat(0.33), heat(0.6), heat(0.86)][i];
-      form(ctx, line, mixHex(['#2450b8', '#7a5cc8', '#f2a63a'][i], end, Math.round(close * 16) / 16), sh(0, line[0][1], 0, mix(line[0][1], line[3][1], 0.7), '#ffffff', 0.3 * (1 - close)));
+      form(ctx, line, mixHex(['#2450b8', '#7a5cc8', '#f2a63a'][i], end, Math.round(close(i) * 16) / 16), sh(0, line[0][1], 0, mix(line[0][1], line[3][1], 0.7), '#ffffff', 0.3 * (1 - close(i))));
     });
     ctx.restore();
-    if (close > 0.9) { ctx.save(); ctx.globalAlpha *= lin(0.9, 1, close); heatScale(ctx); ctx.restore(); }
+    if (u > 0.86) { ctx.save(); ctx.globalAlpha *= lin(0.86, 1, u); heatScale(ctx); ctx.restore(); }
   },
 };
 
@@ -154,7 +156,7 @@ function scrubbing(t, s) {
   let [tip, angle, loose] = [scrubbed(Math.max(0, m), force), NEAR.angle, 0];
   if (off) {
     const still_ = [end[0] + 62 * force * Math.sin(m * 15) * 0.2, end[1] + 62 * force * Math.sin(m * 15)];
-    const way = kf(t, [[falls, still_, lin01], [gone + 0.35, [end[0] + 60, end[1] - 70]], [pokes - 0.14, [neck[0] - 130, neck[1] - 170]], [pokes + 0.13, [neck[0] - 86, neck[1] + 6], s2], [back - 0.04, [neck[0] - 74, neck[1] - 120], s2], [on, neck, pushes]]);
+    const way = kf(t, [[gone, still_, lin01], [gone + 0.35, [end[0] + 60, end[1] - 70], s2], [pokes - 0.14, [neck[0] - 130, neck[1] - 170]], [pokes + 0.13, [neck[0] - 86, neck[1] + 6], s2], [back - 0.04, [neck[0] - 74, neck[1] - 120], s2], [on, neck, pushes]]);
     tip = t < gone ? still_ : way;
     angle = kf(t, [[gone, NEAR.angle], [pokes - 0.1, NEAR.angle - 1.2], [on - 0.04, REST_ANGLE, s2]]);
   } else if (t >= on) {
@@ -347,7 +349,7 @@ function van(ctx, t, s) {
   theVan(ctx, t, {
     gone: rolls(s, t), dip: ring(t - stop, 1.6, 4) + 0.7 * lin(stop - 0.5, stop, t) * (t < stop ? 1 : 0),
     driver: s2(lin(driver - 0.12, driver + 0.3, t)), door: xo(lin(helper - 0.3, helper + 0.35, t)), ramp: lin(helper - 0.1, helper + 0.18, t) ** 2 * (1 - 0.05 * Math.abs(ring(t - helper - 0.18, 4, 9))), helper: lin(helper + 0.2, door + 0.72, t), texts: s2(lin(answers - 0.25, answers + 0.35, t)), bubbles: t - texts + 0.08,
-    drum: s2(lin(washes - 0.45, washes + 0.15, t)), names: [lin(driver - 0.05, driver + 0.4, t), 1, lin(answers - 0.05, answers + 0.4, t), lin(washes - 0.1, washes + 0.35, t)],
+    drum: s2(lin(washes - 0.45, washes + 0.15, t)), suds: t - washes, names: [lin(driver - 0.05, driver + 0.4, t), 1, lin(answers - 0.05, answers + 0.4, t) + lin(s.r('1.27') - 0.5, s.r('1.27') - 0.12, t), lin(washes - 0.1, washes + 0.35, t)], // TEXTS is gone before the camera cuts it
     cam: vanCam(s, t),
   });
 }
@@ -401,13 +403,15 @@ const greeting = (t, s) => { const [a, b] = [said(s, '1.32', 'machine') - 0.35, 
 const doorCam = (s, t) => ({ x: 0, y: 0, z: mix(1.03, 1.055, lin(s.a, s.r('1.34') + 3.2, t)) });
 
 const DRUM = [1257, 449];
+/** The middle of the head in nearScrub(). Put on crooked it lies 17 px further along the handle and 51 px beside it */
+const middleOf = ({ tip: [x, y], angle, loose }) => { const [along, beside] = [17 * loose, 51 * loose]; return [x + along * Math.cos(angle) - beside * Math.sin(angle), y + along * Math.sin(angle) + beside * Math.cos(angle)]; };
 const GOES = {
   // 1.07: from her warm chest on the fields turn over and are tiles
   tiles: { k: 'fn', lead: 0.45, dur: 1.05, fn: (ctx, u, before, after) => tilesTurn(ctx, u, before, after, { from: [920, 480], size: 120, wave: 0.24 }) },
   // 1.09: the light runs over the whole picture, behind it we are very near
   sunSweep: { k: 'fn', lead: 0.45, dur: 1.0, fn: (ctx, u, before, after) => lightSweep(ctx, u, before, after) },
-  // 1.11: the head of the brush becomes the rim of the bowl
-  brushToRim: { k: 'fn', lead: 0.42, dur: 1.05, fn: (ctx, u, before, after, t, s) => through(ctx, u, before, after, { from: ((n) => onScreen([...n.tip, 125], n.cam))(scrubbing(t, s)), to: [HOLE.x, HOLE.y, HOLE.r], edge: '#eef7f6' }) },
+  // 1.11: the head of the brush becomes the rim of the bowl. It sits crooked, so its middle is not on the axis of the handle
+  brushToRim: { k: 'fn', lead: 0.42, dur: 1.05, fn: (ctx, u, before, after, t, s) => through(ctx, u, before, after, { from: ((n) => onScreen([...middleOf(n), 125], n.cam))(scrubbing(t, s)), to: [HOLE.x, HOLE.y, HOLE.r], edge: '#eef7f6' }) },
   // 1.13: the lens climbs over the rim of the bowl, down to the tiles
   rimToTiles: { k: 'fn', lead: 0.4, dur: 1.05, fn: (ctx, u, before, after) => overTheRim(ctx, u, before, after) },
   // 1.15: he holds up the brush that is whole again, its head comes right up to the lens and passes it

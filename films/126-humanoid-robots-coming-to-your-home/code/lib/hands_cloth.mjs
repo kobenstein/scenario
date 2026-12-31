@@ -10,7 +10,7 @@ const BAND = [SOCK.blue, '#8fb0ff', '#1d2f7c'];
 
 /**
  * A folded towel, its layers to us, seen a little from above. x, y = middle of its upper front edge, w = width in px · layers = folds on top of each other · rise = how much of its upper side we see
- * dent = { at: −1..1 along the front, deep 0..1, wide }: a hand presses there. The cloth gives way and all layers below a little less: pat() in the hands has the timing
+ * dent = { at: −1..1 along the front, deep 0..1, wide, squeeze }: a hand presses there, squeeze 0..1 = how dark that makes the folds, without it as dark as it is deep. The cloth gives way and all layers below a little less: pat() in the hands has the timing
  * colours, band = [base, lit, shadow] of the cloth and of its woven stripes
  */
 export function towel(ctx, x, y, w, { layers = 4, rise = 0.24, thick = 0.075, dent = null, l = 0.2, r = 1, top = 0, under = 0, shade = 0.75, colours = TERRY, band = BAND, flat = null } = {}) {
@@ -20,6 +20,7 @@ export function towel(ctx, x, y, w, { layers = 4, rise = 0.24, thick = 0.075, de
   const press = (u, layer) => (dent ? dent.deep * 0.85 * h * Math.exp(-(((u * 2 - 1 - dent.at) / (dent.wide ?? 0.42)) ** 2)) * (1 - layer / (layers + 0.6)) ** 1.1 : 0);
   const steps = 48;
   const reach = (dent?.wide ?? 0.42) * 0.5 * w;
+  const squeeze = dent?.squeeze ?? dent?.deep ?? 0;
   const wave = (u, i) => 0.05 * h * Math.sin(u * 5 + 2.1 * i);
   /** The upper line of a layer; the lowest one lies flat on the table */
   const line = (i, from = 0, to = 1) => Array.from({ length: steps + 1 }, (_, k) => {
@@ -51,18 +52,18 @@ export function towel(ctx, x, y, w, { layers = 4, rise = 0.24, thick = 0.075, de
       fall(x, middle + 0.62 * h, x, middle - 0.2 * h, dark, shade, w),
       ...plateLight(outline, light, colours, 0.5 * shade, { deep: 0.4, litTo: 0.8 }),
       fall(x, middle - 0.62 * h, x, middle - 0.28 * h, lit, 0.7 * light.bright, w));
-    if (dent?.deep > 0.02) form(ctx, outline, null, orb(x + (dent.at * w) / 2, middle + press(0.5 + dent.at / 2, i), 1.15 * reach, dark, 0.75 * clamp(dent.deep) * shade, 1.1)); // under the hand the folds are squeezed together
+    if (squeeze > 0.02) form(ctx, outline, null, orb(x + (dent.at * w) / 2, middle + press(0.5 + dent.at / 2, i), 1.15 * reach, dark, 0.75 * clamp(squeeze) * shade, 1.1)); // under the hand the folds are squeezed together
   }
   if (flat) {
     form(ctx, face, flat);
     return face;
   }
   form(ctx, face, base, ...plateLight(face, light, colours, shade, { deep: 0.5 }), fall(x, y - rise * w, x, y - 0.55 * rise * w, dark, 0.3 * shade, w));
-  if (dent && dent.deep > 0.02) { // the hollow: dark where it falls away from the lamp, lit where it climbs up to it again
+  if (squeeze > 0.02) { // the hollow: dark where it falls away from the lamp, lit where it climbs up to it again
     const at = topAt((dent.at + 1) / 2, 0.35);
     const side = light.side[0] >= 0 ? 1 : -1;
     ctx.save();
-    ctx.globalAlpha *= clamp(dent.deep * 1.3);
+    ctx.globalAlpha *= clamp(squeeze * 1.3);
     const patch = (aside, colour, alpha) => [-0.45, 0, 0.45].map((more) => orb(at[0] + (aside + more) * reach, at[1], 0.62 * reach, colour, alpha, 1));
     form(ctx, face, null, ...patch(0.4 * side, dark, 0.5 * shade), ...patch(-0.95 * side, lit, 0.3 * light.bright));
     ctx.restore();

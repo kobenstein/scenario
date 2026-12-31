@@ -48,6 +48,12 @@ Was davor nicht mitgeschrieben wurde, steht als „nicht erfasst“. Die ersten 
 | Station 5a (5.01 bis 5.29) | Bau-Agent | Opus 5.6 | high | 329.919 |
 | Station 5b mit Endbild (5.30 bis Schluss) | Bau-Agent | Opus 5.6 | high | 352.077 |
 | Ton: Mischung, Untertitel, Geräusche bis 4a | Ton-Agent | Opus 5.6 | high | 253.759 |
+| Station 1a, Kritik Runde 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 136.132 |
+| Station 1b, Kritik Runde 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 222.340 |
+| Station 2a, Kritik Runde 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 282.838 |
+| Station 4b, Kritik Runde 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 351.183 |
+| Station 5a, Kritik Runde 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 336.230 |
+| Station 5b, Kritik Runde 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 249.811 |
 
 Hauptsitzung seit 24.12., etwa 11:47 Wien auf Denkstufe max. Die Agenten vom 30. und 31.12. haben ihr Modell im Bericht genannt: claude-opus-5-6. Bei den acht Agenten vom Nachmittag des 31.12. zählt der Verbrauch nur ab dem letzten Neustart der Umgebung, tatsächlich war es mehr.
 

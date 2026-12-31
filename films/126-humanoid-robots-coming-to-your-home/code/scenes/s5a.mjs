@@ -1,27 +1,28 @@
 // Part 5a, 5.01 to 5.29: who it lets in. The lamp that was always on, the first minute from the other side, two words through every closed door, and one word more.
 import { bk, clamp, glide, lin, mix, s2 } from '../../../../bausatz/index.mjs';
 import { joins } from '../lib/joins.mjs';
-import { gaze, into, SHAPES } from '../lib/s3_parts.mjs';
+import { into, SHAPES } from '../lib/s3_parts.mjs';
+import { intoTheLight } from '../lib/s4b_parts.mjs';
 import {
-  atTheFence, bedside, blindOpens, bothSides, boxTips, closedDoors, doorBetween, family, FAR_POINT, foldsAreHills, fromYourBed, goodAnswer, intoTheCave, LEAP, letterIsFinger, lightRings, mothLeads, noBiggerJob, onTheChain, onTheMat, outToTheMat, PEEP, personLeaves, settles, smallChange, squeezesBack, stripesAreSlats, sunStrip, twoWords, wallTurns,
+  atTheFence, bedside, blindOpens, bothSides, boxTips, closedDoors, doorBetween, family, FAR_POINT, fistOpens, foldsAreHills, fromYourBed, goodAnswer, intoTheCave, LEAP, letterIsFinger, lightRings, mothLeads, noBiggerJob, onTheChain, onTheMat, outToTheMat, PEEP, personLeaves, settles, smallChange, squeezesBack, stripesAreSlats, sunStrip, twoWords, wallTurns,
 } from '../lib/s5a_parts.mjs';
 
 const way = (lead, dur, fn) => ({ k: 'fn', lead, dur, fn });
 /** When a word is said, counted from the start of a row on */
 const said = (s, row, word) => s.T.G(word, undefined, s.r(row) - 0.3);
 
-/** 5.01 to 5.04: a light, a robot round it that falls away like blankets, his lamp, and the cave beside his bed */
+/** 5.01 to 5.04: a light, round it on "him" a robot that falls apart on "not the robot", his lamp, and the cave beside his bed */
 function lamp(t, s) {
-  const [not, robot, he, time, took, let_, inside] = [said(s, '5.02', 'Not'), said(s, '5.02', 'robot'), s.r('5.03'), said(s, '5.03', 'time'), s.r('5.04'), said(s, '5.04', 'let'), said(s, '5.04', 'in')];
+  const [him, robot, he, took, let_] = [s.r('5.01'), said(s, '5.02', 'robot'), s.r('5.03'), s.r('5.04'), said(s, '5.04', 'let')];
   return {
-    seen: s2(lin(not - 0.35, not + 0.12, t)),
-    near: lin(not - 0.35, robot + 0.8, t),
-    off: [0, 0.1, 0.2, 0.32, 0.42].map((late) => lin(robot - 0.12 + late, robot + 0.5 + late, t)),
+    seen: s2(lin(him - 0.12, him + 0.42, t)),
+    near: lin(him - 0.12, robot + 0.8, t),
+    off: [0, 0.07, 0.13, 0.2, 0.25].map((late) => t - (robot - 0.1 + late)),
     room: s2(lin(he - 0.18, he + 0.56, t)),
     way: s2(lin(he, took + 0.35, t)),
     open: s2(lin(took - 0.05, took + 0.55, t)),
-    roll: s2(lin(took + 0.1, inside, t)),
-    warm: s2(lin(let_ - 0.02, inside + 0.2, t)),
+    roll: s2(lin(took + 0.05, let_ + 0.08, t)),
+    warm: s2(lin(let_ - 0.22, let_ + 0.16, t)),
   };
 }
 
@@ -51,11 +52,12 @@ function bed(t, T) {
 /** 5.17 to 5.19: back through time to the cave, out again to all of them, and the door of today turns to glass */
 function doors(t, { T }) {
   const at = (word, after) => T.G(word, undefined, after);
-  const [closed, who, enough, whoever, knocked, stood] = [at('closed', 924), at("who's", 925.4), at('enough', 926.9), at('whoever', 928), at('knocked', 928.4), at('stood', 929.5)];
+  const [closed, who, enough, whoever, knocked, was, stood] = [at('closed', 924), at("who's", 925.4), at('enough', 926.9), at('whoever', 928), at('knocked', 928.4), at('was', 928.9), at('stood', 929.5)];
   const first = [closed - 3.94, closed - 2.89, closed - 1.94, closed - 0.99, closed];
   const k = first.map((time) => time + 0.06);
-  const p = glide(t, [[k[0] - 0.9, -0.34], [k[0], -0.1], [k[0] + 0.5, 0], ...[1, 2, 3].flatMap((i) => [[k[i] - 0.05, i - 0.07], [k[i] + 0.42, i + 0.03]]), [k[4] - 0.08, 3.94], [k[4] + 0.58, 4], [who + 0.8, -0.24], [enough + 0.1, -0.52], [stood + 1.2, -0.38]]);
-  const shut = s2(lin(enough - 0.2, enough + 0.25, t));
+  const p = glide(t, [[k[0] - 0.9, -0.34], [k[0], -0.1], [k[0] + 0.5, 0], ...[1, 2, 3].flatMap((i) => [[k[i] - 0.05, i - 0.07], [k[i] + 0.42, i + 0.03]]), [k[4] - 0.08, 3.94], [k[4] + 0.58, 4], [who + 0.8, -0.24], [enough + 0.1, -0.36], [stood + 1.2, -0.26]]);
+  const shut = lin(enough - 0.24, enough + 0.12, t) ** 1.7; // it falls shut
+  const slammed = t - enough - 0.12;
   return {
     p,
     knock: (i) => t - k[i],
@@ -65,7 +67,24 @@ function doors(t, { T }) {
     clear: 190 * s2(lin(whoever - 0.15, whoever + 0.1, t)) + 90 * s2(lin(knocked - 0.05, knocked + 0.15, t)) + 900 * s2(lin(knocked + 0.25, stood - 0.05, t)),
     whole: 150 * s2(lin(whoever - 0.1, whoever + 0.12, t)) + 90 * s2(lin(knocked - 0.05, knocked + 0.15, t)) + 900 * s2(lin(knocked + 0.35, stood + 0.05, t)),
     hit: t > knocked - 0.14 ? t - knocked : t - whoever - 0.08,
-    same: [stood - 0.1, stood + 0.2].map((time) => s2(lin(time, time + 0.3, t))),
+    same: [was - 0.04, was + 0.2].map((time) => s2(lin(time, time + 0.26, t))), // "was" says it
+    feet: lin(enough + 0.38, whoever - 0.12, t),
+    swings: slammed > 0 ? 0.022 * Math.exp(-3.6 * slammed) * Math.sin(21 * slammed) : 0,
+  };
+}
+
+/** 5.23: your finger, the neighbour and the dog */
+function fence(t, s) {
+  const [from, to, saying] = [s.r('5.23'), s.r('5.24'), said(s, '5.23', 'saying')];
+  return { wag: s2(lin(from + 0.95, from + 1.5, t)), curl: s2(lin(to - 0.75, to - 0.35, t)), tilt: lin(saying - 0.15, saying + 0.4, t), near: lin(from, to, t) };
+}
+
+/** 5.24, 5.25: the two letters in your hand, the N takes off, the feet at the threshold */
+function change(t, s) {
+  const [from, then, to, costs, wait] = [s.r('5.24'), s.r('5.25'), s.r('5.26'), said(s, '5.24', 'costs'), said(s, '5.25', 'wait')];
+  return {
+    rise: 1 - s2(lin(then - 0.02, then + 0.5, t)), open: s2(lin(from - 0.05, from + 0.5, t)), toss: t - costs - 0.06,
+    fly: t - then + 0.3, until: to - then - 0.03, sharp: s2(lin(then - 0.05, then + 0.42, t)), wiggle: Math.sin(13 * (t - wait)) * Math.sin(Math.PI * lin(wait - 0.1, wait + 0.5, t)), near: lin(from, to, t),
   };
 }
 
@@ -91,23 +110,25 @@ function gap(t, s) {
 }
 
 export default () => [
-  { id: '5.01', pre: 0.98, screen: [930, 425, 60], out: way(0.4, 1.15, (ctx, u, a, b) => intoTheCave(ctx, u, a, b)), draw: (ctx, t, s) => bedside(ctx, t, lamp(t, s)) },
+  { id: '5.01', pre: 0.98, fromClip: intoTheLight([930, 425, 60]), out: way(0.2, 1.05, (ctx, u, a, b) => intoTheCave(ctx, u, a, b)), draw: (ctx, t, s) => bedside(ctx, t, lamp(t, s)) },
   { id: '5.05', draw: (ctx, t, s) => family(ctx, t, wall(t, s)), out: way(0.12, 0.85, (ctx, u, a, b, t, s) => (u < 1 ? fromYourBed(ctx, t, { ...bed(t, s.T), drop: u, wall: a }) : b(ctx))) },
-  { id: '5.08', out: way(0.2, 0.95, settles((ctx, u, a, b) => stripesAreSlats(ctx, u, a, b))), draw: (ctx, t, s) => fromYourBed(ctx, t, bed(t, s.T)) },
+  { id: '5.08', out: way(0.25, 0.85, settles((ctx, u, a, b) => stripesAreSlats(ctx, u, a, b))), draw: (ctx, t, s) => fromYourBed(ctx, t, bed(t, s.T)) },
   {
-    id: '5.09', out: way(0.35, 1.0, (ctx, u, a, b) => sunStrip(ctx, u, a, b)),
+    id: '5.09', out: way(0.12, 1.0, (ctx, u, a, b) => sunStrip(ctx, u, a, b)),
     draw(ctx, t, s) {
       const [best, machines] = [said(s, '5.09', 'best'), said(s, '5.09', 'machines')];
-      blindOpens(ctx, t, { tilt: (i) => lin(s.a + 0.62 + 0.09 * i, s.a + 0.98 + 0.09 * i, t), up: lin(best + 0.4, best + 1, t), him: s2(lin(best + 0.75, machines + 0.05, t)), wake: s2(lin(machines, machines + 0.4, t)), near: lin(s.a, s.b, t) });
+      const woken = Math.max(0, t - machines);
+      blindOpens(ctx, t, { tilt: (i) => lin(s.a + 0.56 + 0.045 * i, s.a + 0.84 + 0.045 * i, t), up: lin(best - 0.1, best + 0.42, t), him: s2(lin(best + 0.24, best + 0.56, t)), wake: s2(lin(machines - 0.1, machines + 0.22, t)), greets: woken ** 2 / (woken + 0.3), near: lin(s.a, s.b, t) }); // on "best" your room lies in the sun, on "machines" somebody is in him
     },
   },
   {
-    id: '5.10', out: way(0.3, 1.25, settles((ctx, u, a, b) => foldsAreHills(ctx, u, a, b))),
+    id: '5.10', out: way(0.42, 0.95, (ctx, u, a, b) => foldsAreHills(ctx, u, a, b)),
     draw(ctx, t, s) {
-      const [sq, all, itself, nobody, hand_] = [said(s, '5.10', 'squeeze'), said(s, '5.10', 'all'), said(s, '5.10', 'itself'), said(s, '5.11', 'nobody'), said(s, '5.11', 'hand')];
+      const [china, sq, all, itself, nobody, hand_] = [said(s, '5.10', 'china'), said(s, '5.10', 'squeeze'), said(s, '5.10', 'all'), said(s, '5.10', 'itself'), said(s, '5.11', 'nobody'), said(s, '5.11', 'hand')];
       const press = 0.6 * Math.sin(3.2 * (t - sq)) * lin(sq + 0.4, sq + 0.7, t) * (1 - lin(all, itself, t));
       squeezesBack(ctx, t, {
         hold: 0.06 * Math.sin(1.6 * t) * (1 - lin(sq - 0.3, sq, t)) + s2(lin(sq - 0.12, sq + 0.5, t)), press, near: lin(s.a, s.b, t),
+        asks: s2(lin(china - 0.05, china + 0.3, t)) * (1 - s2(lin(sq - 0.25, sq + 0.3, t))), // you squeeze first, then she answers
         empty: glide(t, [[all - 0.12, 0], [itself + 0.12, 0.56], [itself + 0.8, 1]]), yours: s2(lin(nobody - 0.08, nobody + 0.62, t)), drain: s2(lin(nobody + 0.45, hand_ + 0.4, t)),
       });
     },
@@ -116,9 +137,9 @@ export default () => [
     id: '5.12', out: way(0.35, 1.0, (ctx, u, a, b) => lightRings(ctx, u, a, b)),
     draw(ctx, t, s) {
       const [bigger, job, being, no, machine, one] = [said(s, '5.12', 'bigger'), said(s, '5.12', 'job'), said(s, '5.12', 'being'), said(s, '5.12', 'no machine'), said(s, '5.12', 'machine'), said(s, '5.13', 'one')];
-      const up = (at) => lin(at, at + 0.3, t);
+      const up = (at, long = 0.45) => lin(at, at + long, t);
       noBiggerJob(ctx, t, {
-        names: { dishes: up(bigger - 0.05), laundry: up(bigger + 0.17), bathroom: up(job + 0.08), being: up(being + 0.2) },
+        names: { dishes: up(bigger + 0.03), laundry: up(bigger + 0.21), bathroom: up(job + 0.09), being: up(being + 0.2, 0.3) }, // when the ridge stands still
         grow: lin(job + 0.15, being + 0.55, t), two: s2(lin(no - 0.35, no + 0.1, t)), near: 0.15 * lin(s.a, no - 0.5, t) + 0.69 * s2(lin(no - 0.5, machine + 0.75, t)) + 0.16 * lin(machine + 0.5, s.b + 0.3, t),
         climb: glide(t, [[machine + 0.2, 0], [machine + 1.4, 0.28], [one + 0.2, 0.46], [s.b + 0.1, 0.57], [s.b + 0.8, 0.62]]), points: s2(lin(one - 0.35, one + 0.1, t)),
       });
@@ -141,19 +162,16 @@ export default () => [
     draw(ctx, t, s) { const [person, entirely] = [said(s, '5.20', 'person'), said(s, '5.20', 'entirely')]; personLeaves(ctx, t, { gone: glide(t, [[person - 0.2, 0], [person + 0.3, 0.14], [entirely + 0.35, 1]]), near: lin(s.a, s.b, t) }); },
   },
   {
-    id: '5.21', out: way(0.1, 1.25, (ctx, u, a, b, t, s) => letterIsFinger(ctx, u, a, b, t, s.T.G('in', undefined, 937.5) + 0.04 - t, lin(s.a, s.b, t))),
+    id: '5.21', out: way(0.02, 1.32, (ctx, u, a, b, t, s) => letterIsFinger(ctx, lin(0.15, 1, u), a, b, t, s.T.G('in', undefined, 937.5) + 0.04 - t, lin(s.a, s.b, t))), // the question stands a moment longer than it is said
     draw(ctx, t, s) { const [one, word, into_] = [said(s, '5.21', 'one'), said(s, '5.21', 'word'), said(s, '5.22', 'in')]; twoWords(ctx, t, { apart: glide(t, [[one - 0.22, 0], [one - 0.06, -0.05], [word + 0.1, 1.04], [word + 0.3, 1]]), fall: into_ + 0.04 - t, near: lin(s.a, s.b, t) }); },
   },
   {
-    id: '5.23', out: way(0.35, 1.05, (ctx, u, a, b) => gaze(ctx, u, a, b, -1)),
-    draw(ctx, t, s) { const saying = said(s, '5.23', 'saying'); atTheFence(ctx, t, { wag: s2(lin(s.a + 0.95, s.a + 1.5, t)), curl: s2(lin(s.b - 0.75, s.b - 0.35, t)), tilt: lin(saying - 0.15, saying + 0.4, t), near: lin(s.a, s.b, t) }); },
+    id: '5.23', out: way(0.35, 1.05, (ctx, u, a, b, t, s) => fistOpens(ctx, u, a, b, t, fence(t, s), change(t, s))),
+    draw: (ctx, t, s) => atTheFence(ctx, t, fence(t, s)),
   },
   {
-    id: '5.24', out: way(0.6, 1.0, (ctx, u, a, b, t, s) => mothLeads(ctx, u, a, b, t, t - s.r('5.25') + 0.25)),
-    draw(ctx, t, s) {
-      const [costs, then, wait] = [said(s, '5.24', 'costs'), s.r('5.25'), said(s, '5.25', 'wait')];
-      smallChange(ctx, t, { rise: s2(lin(s.a - 0.5, s.a + 0.25, t)) * (1 - s2(lin(then + 0.05, then + 0.65, t))), open: s2(lin(s.a - 0.05, s.a + 0.5, t)), toss: t - costs - 0.06, fly: t - then + 0.25, until: s.b - then - 0.35, sharp: s2(lin(then + 0.15, then + 0.75, t)), wiggle: Math.sin(13 * (t - wait)) * Math.sin(Math.PI * lin(wait - 0.1, wait + 0.5, t)), near: lin(s.a, s.b, t) });
-    },
+    id: '5.24', out: way(0.33, 0.85, (ctx, u, a, b, t, s) => mothLeads(ctx, u, a, b, t, t - s.r('5.25') + 0.3)),
+    draw: (ctx, t, s) => smallChange(ctx, t, change(t, s)),
   },
   {
     id: '5.26', draw: (ctx, t, s) => goodAnswer(ctx, t, answer(t, s)),
