@@ -1,13 +1,12 @@
 # Film 116 · Stand
 
-**28. Dezember 2026, 18:20 Wien (Konto B): HOCHGELADEN UND EINGEPLANT** für Mi 30.12.2026, 17:00 Wien, Video `DKGCONUByMU`. Lino hat den Film angesehen und freigegeben. Studio-Schritte sind erledigt, siehe [`../../verpackung/studio-auftrag.md`](../../verpackung/studio-auftrag.md). 17:31, 1080p30, −14,1 LUFS, Untertitel eingebrannt. Die Modell-Sperre meldet FREI.
+**31. Dezember 2026, 17:00 Wien (Konto B): ONLINE seit Mi 30.12.2026, 17:00 Wien**, Video `DKGCONUByMU`. Release-Check und Werte nach 24 Stunden: [`../../verpackung/nach-dem-start.md`](../../verpackung/nach-dem-start.md), Studio-Schritte: [`../../verpackung/studio-auftrag.md`](../../verpackung/studio-auftrag.md). 17:31, 1080p30, −14,1 LUFS, Untertitel eingebrannt. Die Modell-Sperre meldet FREI.
 
 Master: 3.657.637.836 Bytes, sha256 `caf02beed70e20170cd0b2961bb3b815e5b1ecfedf6f812e392472b60ffa55d5`.
 
 ## Offen
-1. 30.12., 17:03: Kurs-Kommentar anpinnen, 17:20 Release-Check (Konto B)
-2. 31.12., 17:00: Klickrate lesen
-3. Kopie der Originaldatei nach Drive („#116 … / 1 Film“)
+1. Haltekurve und Ergebnis des Thumbnail-Tests nach rund 7 Tagen lesen
+2. Kopie der Originaldatei nach Drive („#116 … / 1 Film“)
 
 Neu rendern, falls nötig: `render-job.json` ändern und hochladen, dann `node tools/cloud_render.mjs fetch …`, `bausatz/pruefen.py`, `bausatz/master.py` (Befehle in `bausatz/README.md`).
 

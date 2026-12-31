@@ -16,7 +16,5 @@ Konto B hat die Schritte am 28.12. über Chrome am MacBook gesetzt, danach neu g
 | Filmtabelle | Zeile #116 in „Filme und Ideen“ eingetragen: geplant, Termin, Links |
 
 ## Offen
-1. **30.12., 17:03 Uhr:** Kurs-Kommentar als @thegoodtakeoff schreiben und anpinnen. Das macht **Konto B selbst**. Vorher nachsehen, ob schon einer da ist, nie einen zweiten schreiben.
-2. **30.12., 17:20 Uhr:** öffentlich, Beschreibung, Untertitel, Werbung an, Thumbnail-Test läuft. Filmtabelle auf „online“, `films/belegung/116.json` löschen.
-3. **31.12., 17:00 Uhr:** Klickrate lesen.
-4. **Kopie der Originaldatei:** noch nicht in Drive „1 Film“ und nicht auf „Jakob - 6A“. Die Datei liegt vollständig in Teilen mit Prüfsummen im Projektordner von Konto B (`film-116/drive-teile/`) und auf dem MacBook.
+1. ~~Kurs-Kommentar~~ angepinnt, ~~Release-Check~~, ~~Klickrate nach 24 Stunden~~: erledigt, siehe [nach-dem-start.md](nach-dem-start.md). Filmtabelle steht auf „online“.
+2. **Kopie der Originaldatei:** noch nicht in Drive „1 Film“ und nicht auf „Jakob - 6A“. Die Datei liegt vollständig in Teilen mit Prüfsummen im Projektordner von Konto B (`film-116/drive-teile/`) und auf dem MacBook.
