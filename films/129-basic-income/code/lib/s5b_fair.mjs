@@ -1,5 +1,5 @@
 // Who pays, and why (5.56). Fair does not pay the rent (5.57). And the hole is still there (5.58, 5.59).
-import { form, lin, mix, orb, P, personS, q4, rgba, s2, sh, stage, STRIDE, trace, type, W, H, xo } from '../../../../bausatz/index.mjs';
+import { art, form, halo, lin, mix, orb, P, personS, q4, rgba, s2, sh, stage, STRIDE, trace, type, W, H, xo } from '../../../../bausatz/index.mjs';
 import { hand, mixPose, POSE, turnTo } from '../../../../bausatz/hands.mjs';
 import { chances, CLIP, clipboard, clipPoint, floorEye, pillar, placed, WHO, writingHand } from './signs.mjs';
 import { floorWords } from './s2_parts.mjs';
@@ -7,8 +7,8 @@ import { filmed, rect, settle, track } from './s4_parts.mjs';
 import { night, PRINT, SEA, sheet, smallPrint } from './s5b_parts.mjs';
 
 // ── 5.56 · the clipboard ──
-const PAD = { x: 900, y: 640, w: 1050, rot: -0.06 };
-export const clipShot = filmed(track((s) => [[s.a - 0.7, 860, 600, 0.94], [s.w('who should') + 0.2, 850, 600, 1.08, (u) => u], [s.w('and why') + 0.1, 860, 640, 1.12], [s.b + 0.8, 870, 660, 1.17, (u) => u]]), (ctx, t, s) => {
+const PAD = { x: 960, y: 566, w: 900, rot: -0.06 };
+export const clipShot = filmed(track((s) => [[s.a - 0.7, 1010, 510, 0.9], [s.w('who should') + 0.2, 980, 506, 0.95, (u) => u], [s.w('and why') + 0.1, 960, 514, 0.97], [s.b + 0.8, 950, 518, 0.985, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(night('desk by night', 2700, 1500, [[1240, 760, 620, 1.3, 0.62]], { stops: [[0, '#120f1c'], [0.3, '#2c2230'], [0.6, '#6b4632'], [0.85, '#b9814a'], [1, '#efc07a']], seed: 556 }), -360, -160);
   for (let i = 0; i < 7; i++) form(ctx, rect(-360, 40 + i * 190, 2700, 5), rgba('#120f1c', 0.4));
   const first = lin(s.w('who should') + 0.1, s.w('should pay') + 0.55, t);
@@ -32,11 +32,22 @@ export const clipShot = filmed(track((s) => [[s.a - 0.7, 860, 600, 0.94], [s.w('
 });
 
 // ── 5.57 · the landlord ──
-export const rentShot = filmed(track((s) => [[s.a - 0.7, 1010, 520, 1.0], [s.w('being fair') + 0.2, 960, 540, 1.06, (u) => u], [s.w('cover') + 0.3, 1040, 520, 1.12], [s.b + 0.8, 1080, 510, 1.18, (u) => u]]), (ctx, t, s) => {
-  ctx.drawImage(night('at the door', 2700, 1500, [[1700, 420, 560, 1.1, 0.42], [900, 1000, 480, 1.4, 0.24]], { seed: 557 }), -390, -210);
+/** What stands still at the door: lamp, banister, the door itself. Painted once */
+const doorway = () => art('129f doorway', 2720, 1500, (ctx) => {
+  ctx.translate(400, 210);
+  form(ctx, rect(312, 296, 36, 70), '#6b4632', sh(306, 0, 340, 0, '#ffd9a0', 0.8));
+  form(ctx, [[250, 300], [410, 300], [376, 190], [284, 190]], '#c98f3f', sh(0, 306, 0, 200, P.g0, 0.95));
+  for (let i = 0; i < 9; i++) form(ctx, rect(-60 + i * 130, 760 + i * 34, 16, 700), '#17324a', sh(-66 + i * 130, 0, -46 + i * 130, 0, '#d8a878', 0.5));
+  form(ctx, [[-400, 652], [1140, 1055], [1140, 1095], [-400, 692]], '#4a3440', sh(300, 780, 260, 860, '#f0c088', 0.7));
   // the bill for the flat, on the door behind
   form(ctx, rect(1130, -210, 860, 1500), '#5a3a34', sh(2000, -200, 1300, 500, '#d8a070', 0.6), sh(1100, 0, 1260, 0, SEA.ink, 0.6));
   for (const y of [-120, 700]) form(ctx, rect(1220, y, 680, 700), null, sh(1210, y - 10, 1400, y + 200, SEA.ink, 0.45), sh(1920, y + 720, 1740, y + 520, '#e8b480', 0.35));
+}, 1.1);
+export const rentShot = filmed(track((s) => [[s.a - 0.7, 1010, 520, 1.0], [s.w('being fair') + 0.2, 960, 540, 1.06, (u) => u], [s.w('cover') + 0.3, 1010, 510, 1.08], [s.b + 0.8, 1030, 505, 1.12, (u) => u]]), (ctx, t, s) => {
+  ctx.drawImage(night('at the door', 2700, 1500, [[1700, 420, 560, 1.1, 0.42], [900, 1000, 480, 1.4, 0.24]], { seed: 557 }), -390, -210);
+  // the stairwell: a lamp on the wall, a banister that goes down
+  halo(ctx, 330, 250, 620, P.amber, 0.42 + 0.03 * Math.sin(t * 2.3));
+  ctx.drawImage(doorway(), -400, -210, 2720, 1500);
   placed(ctx, 1560, 60, 1, 0.03 + 0.012 * Math.sin(t * 1.9), (c) => { sheet(c, -290, 0, 580, 560, { off: 18 }); type(c, 'RENT', 0, 190, { size: 190, align: 'center', color: PRINT }); smallPrint(c, -220, 260, 440, 6, { step: 42, thick: 12, a: 0.4, seed: 5 }); });
   form(ctx, (q) => q.arc(1580, 84, 15, 0, 7), P.g3, orb(1574, 78, 16, P.g0, 0.9));
   // his open hand waits
@@ -95,12 +106,12 @@ export const holeShot = (ctx, t, s) => {
     ctx.save(); ctx.globalAlpha *= mark;
     Object.assign(ctx, { strokeStyle: SEA.foam, lineWidth: 6, lineCap: 'round' }); ctx.setLineDash([26, 22]); ctx.lineDashOffset = -t * 40;
     ctx.beginPath(); trace(ctx, Array.from({ length: 60 }, (_, i) => S.pt(HOLE.x + mix(4.9, 3.35, tight) * Math.cos((i / 60) * 6.2832), 0, HOLE.z + mix(3.1, 1.75, tight) * Math.sin((i / 60) * 6.2832)))); ctx.stroke(); ctx.restore();
-    floorWords(ctx, S, 'TRILLIONS', HOLE.x, HOLE.z - 0.95 + 0.06 * Math.sin(t * 2), 1.34, { color: SEA.foam, align: 'center', a: mark, long: 1.7 });
+    floorWords(ctx, S, 'TRILLIONS', HOLE.x + 0.1 * tight, HOLE.z - 0.95 + 0.06 * Math.sin(t * 2), mix(1.34, 0.98, settle(0, 0.45, build)), { color: SEA.foam, align: 'center', a: mark, long: 1.7 });
   }
   // you stand at the edge and lift a foot
   const foot = settle(s.w('is this') + 0.1, s.w('enough') + 0.3, t);
   const go = lin(s.w('is this') - 0.4, s.w('is this') + 0.55, t);
-  const at = mix(-6.2, -2.95, mix(go, s2(go), 0.6));
+  const at = mix(-5.3, -2.95, mix(go, s2(go), 0.6));
   const [x, y] = S.pt(at, 0, 6.5);
   const k = S.k(6.5);
   const h = 2.7 * k;

@@ -27,3 +27,7 @@
 **Nach Kritik C** 3.15 Laterne an 5:44,6 · 3.18 Schritte zur Kante 5:53,3 bis 5:54,4 · 3.42 alte Ringe fallen ab „cancels“, Schild kippt 7:32,6 · 3.46 drei Einkäufe 7:43,1 / 7:43,3 / 7:43,5, Zettel 7:43,7 · 3.47 zwei Federstriche 7:46,9 / 7:47,1 · 3.50 Hupe 7:56,2 (nicht 7:49,6)
 
 **Nach Kritik E** 4.21 Pappe klappt hoch 11:32,7 · 5.12 Rollladen 12:53,4 bis 12:54,4 · 5.14 Finger trommeln ab 13:04,3 · 5.15 Drehung 13:06,2 bis 13:07,6, Hände auf den Tisch 13:07,9
+
+**Nach Kritik D** 3.64 Drehung endet auf „quit“ · 3.65 Drehung um „nobody“, Schritte 0,36 s später · 3.72 Lampe, dann Stühle alle 0,15 s ab 9:04,5 · 3.77 Hand geht 0,35 s nach „everyone“ · 3.77 auf 3.78 dauert 1,8 s · 3.87 Schritte auf „Then“ (9:48,6 bis 9:49,9) · 3.88 Sofadrehung 9:50,0 bis 9:51,3 · 3.92 ab 9:59,2 alle 0,62 s jemand durch die Tür · 3.95 Schritte 10:11 bis 10:14
+
+**Nach Kritik F** (Sekunden) 797,0 bis 797,9 Türen wachsen · 802,6 bis 803,3 Stück fliegt weg · 804,1 bis 805,0 Brief fällt · 822,1 bis 823,2 Figuren klappen auf · 901,1 bis 901,9 und 902,3 bis 903,0 Handschrift · 905,1 bis 907,5 Zettel beschreiben · 907,7 bis 908,2 Hand lässt los · Schwenk 5.56 auf 5.57 dauert 1,4 s

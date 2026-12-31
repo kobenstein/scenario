@@ -1,5 +1,5 @@
 // A whole country in bed (3.67), a line without a number (3.68), an envelope at night (3.69).
-import { art, blob, circlePts, dress, flatLook, form, H, halo, lin, mix, orb, osc, P, personF, plate, q4, rgba, s2, sh, stage, type, W, words } from '../../../../bausatz/index.mjs';
+import { art, blob, form, H, halo, lin, mix, orb, osc, P, personF, plate, q4, rgba, s2, sh, stage, type, W, words } from '../../../../bausatz/index.mjs';
 import { chances, clipboard, clipPoint, dusk, envelope, lay, placed, TONE, WHO, writingHand } from './signs.mjs';
 import { INK, line, rect, settle } from './s3b_parts.mjs';
 
