@@ -249,7 +249,7 @@ export function hikingBoard(ctx, t, { away = 0, map }) {
   ctx.save();
   ctx.translate(960, 540);
   ctx.scale(k, k);
-  ctx.translate(-960 - 1500 * s2(away) / k, -540 + 160 * s2(away));
+  ctx.translate(-960 - 1180 * s2(away), -540 + 160 * s2(away));
   const wood = ['#b87d50', '#4f2a48', '#ffe2a6'];
   for (const px of [x + 70, x + w - 70]) form(ctx, [[px - 24, y - 60], [px + 24, y - 60], [px + 28, 1200], [px - 28, 1200]], wood[0], sh(px + 30, 0, px - 10, 0, wood[1], 0.9), sh(px - 30, 0, px, 0, wood[2], 0.7));
   form(ctx, [[x - 90, y - 74], [x + w / 2, y - 190], [x + w + 90, y - 74], [x + w + 80, y - 44], [x + w / 2, y - 156], [x - 80, y - 44]], wood[0], sh(0, y - 40, 0, y - 150, wood[1], 0.8), sh(0, y - 196, 0, y - 120, wood[2], 0.9));

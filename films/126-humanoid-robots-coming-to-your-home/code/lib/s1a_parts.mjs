@@ -158,11 +158,10 @@ export function humanInside(ctx, t, { open = 0, seam = 0, light = 0, down = 0, h
     const bx = 960;
     const base = 640 + LOW - (spot.chest.y * BODY) / 1000;
     const body = (key, only, more = {}) => c.drawImage(still(`bust ${key}`, (q) => giant(q, bx, base + (key === 'torso' ? 0 : SHRUG), BODY, { ...BUST, left: HANG, right: HANG, only, ...more })), 0, breath);
-    body('left', ['left']);
     const arm = { ...BUST, right: { mix: [HANG, RAISED, his] }, left: HANG };
-    if (his <= 0) body('right', ['right']);
     body('torso', ['torso']);
-    if (his > 0) giant(c, bx, base + SHRUG + breath, BODY, { ...arm, right: { mix: [HANG, { ...RAISED, at: [306 + 16 * wave, -716, 210] }, his] }, only: ['right'] });
+    body('left', ['left']);
+    if (his <= 0) body('right', ['right']); else giant(c, bx, base + SHRUG + breath, BODY, { ...arm, right: { mix: [HANG, { ...RAISED, at: [306 + 16 * wave, -716, 210] }, his] }, only: ['right'] });
     const [hx, hy] = [960 - (spot.head.x * HEAD) / 1000, 222 - (spot.head.y * HEAD) / 1000];
     const nod = 1.5 * breath + 7 * light;
     form(c, (q) => q.ellipse(960, 388 + breath, 190, 26, 0, 0, 7), rgba('#101a5a', 0.75));
@@ -436,7 +435,7 @@ export function heatPicture(ctx, t, { machine = 1, felt = 0, pan = 0, zoom = 1, 
   const figure = (c, name, x, h, share, turn) => {
     const [cx, cy] = [x, 866 - 0.66 * h];
     if (share > 0) halo(c, cx, cy, 0.75 * h * share, '#ffb84a', 0.5 * share, { grain: 0.5 });
-    const reach = h * mix(0.05, 0.98, share);
+    const reach = h * 0.98 * share;
     heated(c, name, (q) => personF(q, x, 866, h, { t, look: flatLook('#ffffff'), hair: 'bob', arms: 'down', turn, lean: osc(t, 4, x), nod: 0.35 * share, l: 0, r: 0, shade: 0 }), (q) => {
       q.fillStyle = warmth(q, x, cy, 0.7 * h, cold);
       q.fillRect(x - h, 866 - 1.2 * h, 2 * h, 1.3 * h);
@@ -809,7 +808,7 @@ export function onTheTiles(ctx, t, { roll = 1, wob = 0, him, poke = null, stroke
 export const REST = 0.6; // radians: the head lies with its socket up to the left
 
 // ── 1.15, 1.16: the wet stone ──
-const ARC = { x: 960, y: 1560, from: Math.PI * 1.17, to: Math.PI * 1.83, far: 1150, near: 830, half: 185 };
+const ARC = { x: 960, y: 1560, from: Math.PI * 1.215, to: Math.PI * 1.83, far: 1150, near: 830, half: 185 };
 /** Where the cloth is on its two sweeps: u 0..1 the far one from left to right, 1..2 the near one back */
 export function sweepAt(u) {
   const second = u > 1;
@@ -820,7 +819,7 @@ export function sweepAt(u) {
 }
 const wetPath = (u) => (q) => {
   const band = (r, a0, a1) => { q.moveTo(ARC.x + (r + ARC.half) * Math.cos(a0), ARC.y + (r + ARC.half) * Math.sin(a0)); q.arc(ARC.x, ARC.y, r + ARC.half, a0, a1); q.arc(ARC.x, ARC.y, r - ARC.half, a1, a0, true); q.closePath(); };
-  if (u > 0) band(ARC.far, ARC.from - 0.05, mix(ARC.from, ARC.to, clamp(u)));
+  if (u > 0) band(ARC.far, ARC.from - 0.25, mix(ARC.from, ARC.to, clamp(u)));
   if (u > 1) band(ARC.near, mix(ARC.to, ARC.from, clamp(u - 1)), ARC.to + 0.05);
 };
 const EDGE_Y = 168;
@@ -888,8 +887,11 @@ export function wetSlab(ctx, t, { clench = 1, gush = -1, u = 0, wet = u, place =
     const at = place ?? sweepAt(u);
     const [x, y] = [at.x, at.y];
     const size = 430;
+    c.save();
+    c.globalAlpha *= clamp(1.6 * clench);
     if (gush > -0.5) form(c, (q) => q.ellipse(x - 30, y + 330, 60 + 330 * xo(lin(0, 1.4, gush)), 12 + 50 * xo(lin(0, 1.4, gush)), 0, 0, 7), gush > 0 ? '#5f7ce0' : rgba('#0b1250', 0.5), sh(x - 300, 0, x + 60, 0, '#ffd79a', 0.6));
-    const turn = place ? 0 : (at.a - Math.PI * 1.5) * 0.8;
+    c.restore();
+    const turn = place ? place.turn ?? 0 : (at.a - Math.PI * 1.5) * 0.8;
     wipingCloth(c, x, y, size, clench, turn, t, false);
     if (gush > 0) water(c, x, y, size, gush);
     const bite = clamp(clench);
@@ -954,7 +956,7 @@ export function hugAndHill(ctx, t, { let: gone = 0, beep = 0, ooze = 0, strokes 
     // the machine and you
     const [mx, my, mh] = [560, 902, 480];
     form(c, (q) => q.ellipse(mx + 70, my + 2, 270, 22, 0, 0, 7), rgba('#0b1650', 0.6));
-    dishwasher(c, mx, my, mh, { yaw: 0.16, l: 1, r: warmed, screen: (q) => type(q, 'END', 0, 14, { size: 40, font: 'sans', weight: 700, sp: 3, align: 'center', color: mixHex('#2f63b8', P.c1, step16(0.35 + 0.65 * beep)) }) });
+    dishwasher(c, mx, my, mh, { yaw: 0.16, l: 1, r: warmed, screen: (q) => type(q, 'END', 0, 15, { size: 45, font: 'sans', weight: 700, sp: 3, align: 'center', color: mixHex('#2f63b8', P.c1, step16(0.35 + 0.65 * beep)) }) });
     const crawl = lin(0.25, 1, ooze);
     foam(c, mx - 28, my - 338, 60 + 120 * lin(0, 0.5, ooze), { n: 34, grown: lin(0, 0.5, ooze), t, flat: 0.17, seed: 7, colours: ['#7f97e0', '#dfe7ff', '#ffffff'] });
     if (crawl > 0) {
@@ -967,7 +969,8 @@ export function hugAndHill(ctx, t, { let: gone = 0, beep = 0, ooze = 0, strokes 
     if (gone < 0.5) personS(c, px, py, ph, { ...me, arms: 'open', act: mix(0.42, 0.1, gone * 2), bow: 0.44 * (1 - gone * 2), nod: -0.3 * (1 - gone * 2), sit: 0 });
     else personS(c, px, py, ph, { ...me, arms: 'down', bow: 0, nod: 0.25 * lin(0.5, 1, gone) });
     // foam on the wall, then the one who tries
-    slope(c, slopes, warmed > 0.4);
+    slope(c, slopes, false);
+    if (warmed > 0) inside(c, (q) => q.arc(1330, 560, 1500 * warmed, 0, 7), (q) => slope(q, slopes, true));
     strokes.forEach((u, i) => { if (rise < 0.98) scaled(c, 1160 + i * 90, 640, 1, (q) => { q.scale(1, 1 - rise); tally(q, 0, -210, 210, u, { t, seed: i + 1 }); }); });
     if (rise > 0) {
       const x = mix(1210, 1420, way);
@@ -1007,7 +1010,7 @@ function sockPrint(c, x, y, size, angle, u) {
   if (u <= 0) return;
   scaled(c, x, y, size / 100, (q) => {
     const sole = (e) => { e.moveTo(-50, 0); e.bezierCurveTo(-52, -24, -30, -27, -10, -21); e.bezierCurveTo(12, -17, 20, -29, 36, -25); e.bezierCurveTo(56, -18, 56, 18, 36, 25); e.bezierCurveTo(20, 29, 12, 17, -10, 21); e.bezierCurveTo(-30, 27, -52, 24, -50, 0); e.closePath(); };
-    q.globalAlpha *= lin(0, 0.35, u);
+    q.globalAlpha *= lin(0, 0.95, u);
     q.save(); q.translate(1.6, 2.6); form(q, sole, rgba(SEA.dark, 0.5)); q.restore();
     form(q, sole, '#0d5265', (e) => { for (let i = 0; i < 7; i++) form(e, rect(-46 + i * 15, -40, -39 + i * 15, 40), '#d9f2ee'); }, sh(-50, -30, 10, 10, '#ffffff', 0.2));
   }, angle);
@@ -1165,7 +1168,7 @@ export function coneOfLight(ctx, t, { wide = 0, near = 0, grown = 1, cam }) {
       const seen = i ? s2(lin((one.from ?? 0) - 0.95, (one.from ?? 0) - 0.55, wide * 1.2)) : 1;
       if (seen <= 0) return;
       const { x, y, h, yaw, pose, sit = 0, to } = one;
-      const tint = mixHex('#141f63', '#ffffff', 0);
+      c.save(); c.globalAlpha *= lin(0, 0.45, seen); // the light finds them
       form(c, [[x - 40, y], [x + 40, y], [x + (x - 960) * 0.5 + 60, y + 70 + (y - 760) * 0.3], [x + (x - 960) * 0.5 - 60, y + 70 + (y - 760) * 0.3]], rgba('#0a1244', 0.7 * seen));
       if (sit) stool(c, x, y, h);
       const o = { pose, yaw, sit, t, glow: 0.35 + 0.65 * seen, glasses: 1 };
@@ -1173,7 +1176,7 @@ export function coneOfLight(ctx, t, { wide = 0, near = 0, grown = 1, cam }) {
       const p = pilotAt(x, y, h, o);
       const grip = gripOf(p, 'right');
       thread(c, grip, to, { t: t + i, slack: 0.06, sway: 12, width: 4.6, grown: i ? seen : grown, pulse: seen < 1 ? null : (t * 0.5 + i * 0.21) % 1 });
-      void tint;
+      c.restore();
     });
   });
 }
@@ -1303,7 +1306,7 @@ export function theVan(ctx, t, { gone = 0, dip = 0, driver = 0, door = 0, helper
     label(c, 'LAUNDRY', 134, 738, names[3], 22);
     if (driver > 0) {
       const path = (q) => { q.moveTo(1288, 352); q.lineTo(1376, 352); q.bezierCurveTo(1440, 372, 1490, 452, 1528, 520); q.lineTo(1288, 520); q.closePath(); };
-      inside(c, path, (q) => { form(q, rect(1280, 340, 1540, 530), mixHex('#12205f', '#ffc86a', step16(driver)), orb(1330, 380, 200, '#fff0c0', 0.9 * driver)); personS(q, 1372, 806, 430, { t, look: DARKBLUE, arms: 'desk', hair: 'short', l: 0.8 * driver, r: 0.4, shade: 0.7, nod: 0.12 * Math.sin(t * 2.6) }); form(q, limb([[1470, 536], [1492, 470]], [7, 7], 12), '#141d58'); });
+      inside(c, path, (q) => { q.globalAlpha *= lin(0, 0.4, driver); form(q, rect(1280, 340, 1540, 530), mixHex('#12205f', '#ffc86a', step16(driver)), orb(1330, 380, 200, '#fff0c0', 0.9 * driver)); personS(q, 1372, 806, 430, { t, look: DARKBLUE, arms: 'desk', hair: 'short', l: 0.8 * driver, r: 0.4, shade: 0.7, nod: 0.12 * Math.sin(t * 2.6) }); form(q, limb([[1470, 536], [1492, 470]], [7, 7], 12), '#141d58'); });
       halo(c, 1400, 440, 260, '#ffc86a', 0.35 * driver);
     }
     // the sliding door, warm behind it
@@ -1311,6 +1314,7 @@ export function theVan(ctx, t, { gone = 0, dip = 0, driver = 0, door = 0, helper
       inside(c, rect(694, 332, 1128, 768), (q) => {
         form(q, rect(692, 330, 1130, 770), '#ffcf7a', orb(910, 440, 330, '#fff3cf', 0.95), sh(0, 770, 0, 600, '#c98a3e', 0.7));
         for (const y of [470, 600]) { form(q, rect(692, y, 1130, y + 12), '#a8662c'); for (let i = 0; i < 5; i++) form(q, (e) => e.roundRect(712 + i * 84, y - 66 + 10 * (i % 2), 66, 66 - 10 * (i % 2), 6), ['#2f55c4', '#5f86ea', '#7a5cc8'][(i + (y > 500 ? 1 : 0)) % 3], sh(712 + i * 84, y - 60, 750 + i * 84, y, '#cfe0ff', 0.6)); }
+        if (helper <= 0) roller(q, t, 0); // the helper waits behind it
         const x = 692 - 400 * door;
         form(q, rect(x, 330, x + 438, 770), '#cfd8f6', sh(x + 438, 0, x + 300, 0, '#ffe3a0', 0.7), sh(x, 0, x + 200, 0, '#ffffff', 0.5));
       });
@@ -1318,6 +1322,7 @@ export function theVan(ctx, t, { gone = 0, dip = 0, driver = 0, door = 0, helper
     }
     // the rear window
     if (texts > 0) inside(c, (q) => q.roundRect(188, 352, 392, 220, 18), (q) => {
+      q.globalAlpha *= lin(0, 0.3, texts);
       form(q, rect(180, 340, 590, 580), mixHex('#12205f', '#4f7dea', step16(texts)), orb(400, 470, 260, '#dfeaff', 0.8 * texts));
       const press = Math.max(0, Math.sin(t * 11)) * (Math.sin(t * 2.3) > -0.55 ? 1 : 0);
       hand(q, 408, 540 + 190 * (1 - xo(texts)), 250, { look: TEXTER, pose: mixPose(ROBOT.phone, ROBOT.relaxed, 0.12 * press), yaw: 8, roll: 8, elbow: [430, 1100], l: 0.9, r: 0.5, shade: 0.7, holds: phone.held({ screen: (e) => { form(e, rect(-175, -373, 175, 373), '#eef4ff'); for (let i = 0; i < 5; i++) form(e, (k) => k.roundRect(i % 2 ? -20 : -150, -320 + i * 100, 170, 64, 30), i % 2 ? '#2f63e0' : '#c3cff0'); } }) });
@@ -1341,15 +1346,17 @@ export function theVan(ctx, t, { gone = 0, dip = 0, driver = 0, door = 0, helper
     }
     c.restore();
     // the helper rolls the box onto your mat
-    if (helper > 0) {
-      const u = s2(helper);
-      const [x, y] = [mix(905, 1010, u), mix(800, 990, u)];
-      const h = mix(330, 440, u);
-      form(c, (q) => q.ellipse(x - 20, y + 2, 0.5 * h, 0.03 * h, 0, 0, 7), rgba('#0a1250', 0.55));
-      personS(c, x, y, h, { t, look: HELPER, hair: 'bun', flip: true, arms: 'pull', ph: (u * 200) / (0.6 * 440), amp: Math.sin(Math.PI * clamp(helper)) , l: 0.9, r: 0.8, shade: 0.55 });
-      rollBox(c, x - 0.47 * h, y + 0.012 * h, 0.52 * h, u * 5);
-    }
+    if (helper > 0) roller(c, t, helper);
   });
+}
+/** The helper with the box: helper 0 = stands in the door of the van … 1 = the box stands on your mat */
+function roller(c, t, helper) {
+  const u = s2(helper);
+  const [x, y] = [mix(905, 1010, u), mix(762, 990, u)];
+  const h = mix(330, 440, u);
+  form(c, (q) => q.ellipse(x - 20, y + 2, 0.5 * h, 0.03 * h, 0, 0, 7), rgba('#0a1250', 0.55));
+  personS(c, x, y, h, { t, look: HELPER, hair: 'bun', flip: true, arms: 'pull', ph: (u * 200) / (0.6 * 440), amp: Math.sin(Math.PI * clamp(helper)) , l: 0.9, r: 0.8, shade: 0.55 });
+  rollBox(c, x - 0.47 * h, y + 0.012 * h, 0.52 * h, u * 5);
 }
 /** A word on the paint of the van, comes up from behind its own baseline */
 function label(c, text, x, y, u, size = 62, color = '#16246e') {
@@ -1361,7 +1368,7 @@ function rollBox(c, x, y, w, turn) {
   form(c, (q) => q.roundRect(x - 0.5 * w, y - 0.86 * w, w, 0.76 * w, 0.05 * w), '#2f63e0', sh(x - 0.5 * w, y - 0.86 * w, x + 0.2 * w, y - 0.4 * w, '#9db8ff', 0.8), sh(x + 0.5 * w, y, x, y - 0.3 * w, '#16308a', 0.8));
   form(c, (q) => q.roundRect(x - 0.53 * w, y - 0.92 * w, 1.06 * w, 0.13 * w, 0.04 * w), '#4f7dea', sh(0, y - 0.92 * w, 0, y - 0.8 * w, '#cfe0ff', 0.7));
   for (const one of [-1, 1]) { const [cx, cy, r] = [x + one * 0.34 * w, y - 0.09 * w, 0.09 * w]; form(c, (q) => q.arc(cx, cy, r, 0, 7), '#0b1244'); form(c, (q) => q.arc(cx + 0.4 * r * Math.cos(turn), cy + 0.4 * r * Math.sin(turn), 0.22 * r, 0, 7), '#9db0ff'); }
-  type(c, 'HELPER', x, y - 0.38 * w, { size: 0.2 * w, font: 'sans', weight: 800, sp: 0.01 * w, align: 'center', color: P.cream });
+  type(c, 'HELPER', x, y - 0.6 * w, { size: 0.2 * w, font: 'sans', weight: 800, sp: 0.01 * w, align: 'center', color: P.cream });
 }
 /** The crew: dark coats of their own, nobody wears yellow */
 const DARKBLUE = dress('slate', 'light', { hair: '#2a1d3e' });

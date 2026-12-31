@@ -11,7 +11,7 @@ import * as home from './home.mjs';
 import { ridge, ridgeAt } from './ridge.mjs';
 import { page } from './home_stage.mjs';
 import { DOOR, PERSON, SHELL, WHO } from './look.mjs';
-import { chestDoor, giant, giantAt, pilot, pilotAt, POSE, RUNG, thread } from './robot.mjs';
+import { chestDoor, giant, giantAt, pilot, pilotAt, POSE, RUNG, thread, threadAt } from './robot.mjs';
 
 const box = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 const full = box(-60, -60, W + 60, H + 60);
@@ -25,7 +25,7 @@ function slab(c, x0, y0, x1, y1, r, [base, dark, lit], { rim = [1, 1, 1], deep =
 }
 
 /** Everything outside the light sinks into the dark, like darkness() of the hook, with flat pools: spots = [[x, y, rx, ry, how much], …] */
-export function veil(ctx, spots, { dark = 0.7, colour = '#0a0a30' } = {}) {
+function veil(ctx, spots, { dark = 0.7, colour = '#0a0a30' } = {}) {
   if (dark <= 0) return;
   const [picture, c] = page('s1b veil');
   c.fillStyle = colour;
@@ -51,7 +51,7 @@ const CROWD = [
 ];
 const HAT_COLOURS = [['#5b4a7c', '#2a1c48', '#ffe2a0'], ['#7a5a52', '#38203a', '#ffe2a0'], ['#3f5490', '#1a2350', '#ffe2a0'], ['#8a6a86', '#432a50', '#ffe2a0'], ['#4a3a66', '#1e1438', '#ffe2a0']];
 /** Hats of 1959, origin in the middle of the head, in the units of personF: 'felt' with a brim, 'scarf' tied under the chin, 'fur' with flaps, 'cap' */
-export function hat(c, kind, [base, dark, lit], { l = 0.6, r = 0.6, behind = true } = {}) {
+function hat(c, kind, [base, dark, lit], { l = 0.6, r = 0.6, behind = true } = {}) {
   const light = (x0, x1, y0, y1) => [sh(0, y1 + 8, 0, mix(y1, y0, 0.7), dark, 0.85), sh(x0 - 3, 0, x0 + 0.3 * (x1 - x0), 0, lit, l), sh(x1 + 3, 0, x1 - 0.3 * (x1 - x0), 0, lit, r)];
   if (kind === 'felt') {
     form(c, (q) => blob(q, [[-58, -18], [-55, -66], [-44, -98], [-16, -90], [0, -84], [16, -90], [44, -98], [55, -66], [58, -18]]), base, ...light(-58, 58, -98, -18));
@@ -76,7 +76,7 @@ const CARD = ['#b08a66', '#4a2c4e', RIM];
 const TIN = ['#7079b0', '#2a2560', RIM];
 const CHROME = ['#8d98d4', '#2b2c70', '#fff6d8'];
 /** The four on the show stage from behind, feet at 0, 530 high. twitch 0..1 = the right arm jerks up to the head. Every back has a hole for an arm at HOLE */
-export const HOLE = [0, -306];
+const HOLE = [0, -306];
 const hole = (c) => {
   form(c, (q) => q.ellipse(...HOLE, 47, 41, 0, 0, 7), '#120b30', sh(0, HOLE[1] + 44, 0, HOLE[1] + 8, '#4a3a7a', 0.7));
   c.strokeStyle = rgba(RIM, 0.55);
@@ -164,7 +164,7 @@ const SHOW = [
   },
 ];
 /** The golden sheet collar of the last one: it becomes the dome. Middle at COLLAR, in his units */
-export const COLLAR = [0, -404];
+const COLLAR = [0, -404];
 const collar = (c) => {
   const ribs = 9;
   for (let i = 0; i < ribs; i++) {
@@ -270,7 +270,7 @@ export function backstage(ctx, t, { scratch = 0, twitch = 0, near = 0 } = {}) {
 // ── 1.36, 1.37 · the golden dome ──
 /** The hall in metres. yh = where the horizon lies: 900 = we look up into the dome, 430 = down onto the floor. Everything moves with it */
 const HALL = { x: 0, h: 2.1, d: 9, f: 1500 };
-export const MIRROR = { x: 1.9, wide: 8.2, high: 4.6, y: 0.35, Z: 12 };
+const MIRROR = { x: 1.9, wide: 8.2, high: 4.6, y: 0.35, Z: 12 };
 const hallStage = (yh) => stage({ ...HALL, yh });
 /** The places of its panels: a net of triangles on a ball, [a, b, c] in metres */
 const panels = () => memo('s1b dome panels', () => {
@@ -366,7 +366,7 @@ export function mirror(ctx, [x0, y0, x1, y1], inside, { gold = 1, wide = 0.055, 
 }
 
 /** The mechanical maid: low, chrome, a slot of light in front, a brush roll under her. (x, y) = floor under her middle, w = her width, way −1..1 = the side she moves to, 0 = she turns */
-export function maid(ctx, x, y, w, t, { way = 1 } = {}) {
+function maid(ctx, x, y, w, t, { way = 1 } = {}) {
   scaled(ctx, x, y, w / 400, (c) => {
     form(c, (q) => q.ellipse(-16 * way, 4, 226, 22, 0, 0, 7), rgba('#150c33', 0.7));
     form(c, (q) => q.roundRect(-190, -40, 380, 34, 12), '#34306e', sh(0, -4, 0, -30, '#17123f', 0.9));
@@ -416,14 +416,14 @@ const showFloor = () => art('s1b show floor 1', W, H, (c) => {
   }
 });
 /** The show as a picture of its own: machine at u −1..1 across the floor. tint 0..1 = the grey of the glass */
-export function theShow(ctx, t, { u = 0, way = 1, glass = 0 } = {}) {
+function theShow(ctx, t, { u = 0, way = 1, glass = 0 } = {}) {
   ctx.drawImage(showFloor(), 0, 0, W, H);
   form(ctx, (q) => q.ellipse(960 + 420 * u, 860, 560, 150, 0, 0, 7), null, orb(960 + 420 * u, 860, 560, '#fff0bc', 0.35));
   maid(ctx, 960 + 420 * u, 880, 420, t, { way });
   if (glass > 0) form(ctx, full, rgba('#2a1f5e', 0.3 * glass));
 }
 /** Paints a 1920 × 1080 picture into a rectangle so that it covers it. zoom > 1 = nearer, about its middle */
-export function cover(ctx, [x0, y0, x1, y1], draw, zoom = 1) {
+function cover(ctx, [x0, y0, x1, y1], draw, zoom = 1) {
   const k = Math.max((x1 - x0) / W, (y1 - y0) / H) * zoom;
   scaled(ctx, (x0 + x1) / 2 - (W / 2) * k, (y0 + y1) / 2 - (H / 2) * k, k, draw);
 }
@@ -478,7 +478,7 @@ export function dome(ctx, t, { look = 0, open = 1, from = [960, 400], rise = 1, 
       const hang = s2(lin(0.5, 1, open));
       const [bx, by] = [960 - 14, 560 + dy];
       c.save();
-      c.translate(bx, by - 700 * (1 - hang));
+      c.translate(bx, by - 700 * (1 - hang) - 260 * look);
       c.rotate(0.006 * Math.sin(0.9 * t));
       banner(c);
       c.restore();
@@ -785,7 +785,7 @@ const alongTube = (at, u) => {
   return at[i].map((v, k) => mix(v, at[i + 1][k], e));
 };
 /** Somebody nobody sees: only tape with the words of the contract, wound round him from the feet up. (x, y) = feet, wound 0..1. Returns the end of the tape in px */
-export function wrapped(ctx, x, y, h, wound, t, { loose = 0 } = {}) {
+function wrapped(ctx, x, y, h, wound, t, { loose = 0 } = {}) {
   const k = h / 1000;
   const text = 'A PERSON IS CONTROLLING IT · ';
   scaled(ctx, x, y, k, (c) => {
@@ -1044,7 +1044,7 @@ export function doormat(ctx, t, { cam, edge = null, shoes = [1, 1], tools = [1, 
     form(ctx, [[at(x, 1), y0], [at(x + 30, 1), y0], [X(x + 30), y1], [X(x), y1]], mixHex('#7a5a92', '#2f2a6c', clamp((x - 900) / 1900)), sh(0, y1, 0, y0, '#fff0c8', 0.12));
   }
   form(ctx, box(X(MAT_ENDS[0]), y1, X(end), y2), '#e6cfae', sh(0, y2 + 4, 0, y1, '#8a6a8e', 0.7), sh(0, y1 - 3, 0, y1 + 9 * k, '#fff8e2', 0.9), night(1500, 3100, '#3b3278', 0.94));
-  for (const [text, x, on] of [['PLUMBER', 14, tools[0]], ['BABYSITTER', 440, tools[1]]]) type(ctx, text, X(x), mix(y1, y2, 0.5) + 9.4 * k, { size: 27 * k, font: 'sans', weight: 700, sp: 2.4 * k, color: INK, align: 'center', a: s2(on) });
+  for (const [text, x, on] of [['PLUMBER', 14, tools[0]], ['BABYSITTER', 440, tools[1]]]) type(ctx, text, X(x), mix(y1, y2, 0.5) + 9.4 * k, { size: 27 * k, font: 'sans', weight: 700, sp: 2.4 * k, color: INK, align: 'center', a: s2(on) * (1 - s2(there)) });
   scaled(ctx, X(0), floor, k, (c) => {
     visitors(c, t, there);
     if (shoes[0] > 0) pair(c, 'boot', -20, shoes[0]);
@@ -1176,7 +1176,7 @@ const DEEP = ['#2f6f78', '#bfeee0', '#123448'];
  * hands = [[x, y], [x, y]] in its units (1000 = height, origin at the floor) · way = px rolled (turns the wheels) · look −1..1 = where the head looks · lean in radians
  * door 0..1 = the small door in its chest, inside(c, { w, h }) · lamp 0..1 = a human is inside · before(c) = what it holds, between the arms · l, r = light on its edges
  */
-export function helper(ctx, x, y, h, { hands = [[-150, -380], [150, -380]], way = 0, look = 0, lean = 0, door = 0, inside, lamp = 0, before, l = 1, r = 0.35, shade = 0.75, t = 0, sill = null } = {}) {
+function helper(ctx, x, y, h, { hands = [[-150, -380], [150, -380]], way = 0, look = 0, lean = 0, door = 0, inside, lamp = 0, before, l = 1, r = 0.35, shade = 0.75, t = 0, sill = null } = {}) {
   scaled(ctx, x, y, h / 1000, (c) => {
     c.rotate(lean);
     const turn = way / ((h / 1000) * 44);
@@ -1449,6 +1449,10 @@ export function minutes(ctx, t, { built = 1, lit = 0, label = [0, 0], walk = 0, 
       ctx.drawImage(wall, x * sharp, y * sharp, WALL.w * sharp, WALL.h * sharp, x, y + drop, WALL.w, WALL.h);
       ctx.restore();
     }
+    ctx.save();
+    ctx.globalAlpha *= lin(0.9, 1, built);
+    ctx.drawImage(wall, 0, 0, W, H);
+    ctx.restore();
   }
   if (sweep > -1 && sweep < 1.2) { // eight hours go by: light runs over the eight shelves
     const x = mix(-300, W + 300, sweep);
@@ -1500,10 +1504,10 @@ export function minutes(ctx, t, { built = 1, lit = 0, label = [0, 0], walk = 0, 
 
 // ── 1.55, 1.56 · with one foot out of the door, and behind it the hall ──
 export const CHEST_DOOR = [742, 118, 1118, 838]; // the opening in px
-const folders = () => memo('s1b folders', () => Array.from({ length: 10 }, (_, i) => freezeSprite(i / 10)));
+const folders = () => memo('s1b folders', () => Array.from({ length: 25 }, (_, i) => freezeSprite(i / 48)));
 /** Somebody of the hall in one moment of the fold, 150 × 190, standing at a bench */
 function freezeSprite(u) {
-  return art(`s1b folder ${u.toFixed(2)}`, 300, 380, (c) => withUnit(2, () => {
+  return art(`s1b folder ${u.toFixed(3)}`, 300, 380, (c) => withUnit(2, () => {
     c.scale(2, 2);
     const fold = 0.5 - 0.5 * Math.cos(2 * Math.PI * u);
     const reach = mix(150, 40, fold);
@@ -1528,7 +1532,7 @@ export function teachingHall(ctx, t, { text = [0, 0], near = 0 }) {
   }), 0, 0);
   const sprites = folders();
   const phase = ((t * 0.62) % 1 + 1) % 1;
-  const sprite = sprites[Math.floor(phase * 10) % 10];
+  const sprite = sprites[Math.round(24 * (1 - Math.abs(1 - 2 * phase)))];
   for (let row = 25; row >= 0; row--) { // 26 rows, more than 1,000 people
     const k = (1.75 / (1 + row * 0.3)) * (1 + 0.06 * near);
     const y = horizon + 14 + (H + 120 - horizon) * k * 0.6;
@@ -1729,10 +1733,11 @@ export function disc(ctx, { x, y, w, h }, { open = 0, inside = null, eye = 1, gl
   form(ctx, circlePts(x + 26, y + 10, w * 0.52, 60).map(([px, py]) => [px, y + 10 + (py - y - 10) * 0.16]), rgba('#080c30', 0.75));
   if (open > 0) { // the lid, hinged at the back
     const up = bk(open, 1.1);
+    const rim = lin(0, 0.25, open);
     const tall = mix(flat, 0.33 * w, up);
     const middle = top - up * tall * 0.94;
     const lid = circlePts(x, middle, w / 2, 70).map(([px, py]) => [px, middle + ((py - middle) / (w / 2)) * tall]);
-    form(ctx, lid.map(([px, py]) => [px + 6, py - 13]), metal[1], sh(x + w / 2, 0, x, 0, metal[2], 0.7));
+    form(ctx, lid.map(([px, py]) => [px + 6 * rim, py - 13 * rim]), metal[1], sh(x + w / 2, 0, x, 0, metal[2], 0.7));
     form(ctx, lid, '#26337e', sh(x, middle + tall, x, middle - tall * 0.4, P.c2, 0.55 * glow), sh(x - w / 2, 0, x - w * 0.2, 0, metal[1], 0.8));
     form(ctx, circlePts(x, middle, w * 0.36, 60).map(([px, py]) => [px, middle + ((py - middle) / (w / 2)) * tall]), null, orbIn(x, middle, w * 0.38, '#101850', 0.55, 1.4));
   }
@@ -1749,7 +1754,14 @@ export function disc(ctx, { x, y, w, h }, { open = 0, inside = null, eye = 1, gl
     ctx.translate(x, top + 8);
     inside?.(ctx);
     ctx.restore();
-  } else form(ctx, mouth, '#6b79c6', sh(x - w / 2, 0, x + 0.1 * w, 0, metal[2], 0.9), sh(x + w / 2, 0, x, 0, metal[0], 0.9));
+  }
+  const shut = 1 - s2(lin(0, 0.3, open)); // the last bit of the way the lid lies over the mouth
+  if (shut > 0) {
+    ctx.save();
+    ctx.globalAlpha *= shut;
+    form(ctx, mouth, '#6b79c6', sh(x - w / 2, 0, x + 0.1 * w, 0, metal[2], 0.9), sh(x + w / 2, 0, x, 0, metal[0], 0.9));
+    ctx.restore();
+  }
   if (eye) form(ctx, (q) => q.roundRect(x - 0.1 * w, top + flat + 26, 0.2 * w, 13, 6), mixHex('#1c2a72', P.c1, eye));
 }
 /** Fluff: a soft grey knot with loose threads */
@@ -1769,15 +1781,15 @@ function coin(c, x, y, r, spin, flat) {
   form(c, (q) => q.ellipse(x, y, r * wide, r * tall, 0, 0, 2 * Math.PI), P.g2, sh(x - r, y - r, x + 0.3 * r, y, P.g0, 0.95), sh(x + r, y + r, x, y, P.g4, 0.7));
   form(c, (q) => q.ellipse(x, y, 0.72 * r * wide, 0.72 * r * tall, 0, 0, 2 * Math.PI), null, sh(x + 0.7 * r, y + 0.6 * r, x - 0.3 * r, y - 0.4 * r, P.g4, 0.55));
 }
-/** 1.61. open 0..1 = the lid · hums 0..1 = it is still at work · near 0..1 · stone = [x, y, r, turn] rolls in, or null · machine false = without the disc */
-export function underTheSofa(ctx, t, { open = 0, hums = 1, near = 0, stone = null, machine = true, since = -1 }) {
+/** 1.61. open 0..1 = the lid · hums 0..1 = it is still at work · near 0..1 · stone = [x, y, r, turn] rolls in, or null · machine false = without the disc · glow 0..1 = its light on the floor */
+export function underTheSofa(ctx, t, { open = 0, hums = 1, near = 0, stone = null, machine = true, glow = 1, since = -1 }) {
   const room = under();
   scaled(ctx, 960, 540, 1.2 + 0.05 * near, (c) => {
     c.translate(-960 + 30, -540 - 50);
     room.back(c, t);
     room.front(c, t);
   });
-  halo(ctx, DISC.x, DISC.y - 100, 640, P.c3, (0.22 + 0.3 * open) * (machine ? 1 : 0), { grain: 0.3 });
+  halo(ctx, DISC.x, DISC.y - 100, 640, P.c3, (0.22 + 0.3 * open) * glow, { grain: 0.3 });
   if (stone) form(ctx, stoneAt(...stone), '#8a5a82', sh(stone[0] - stone[2], stone[1] - stone[2], stone[0], stone[1], '#ffcf96', 0.9), sh(stone[0] + stone[2], stone[1] + stone[2], stone[0], stone[1], '#2c1a55', 0.8));
   if (machine) {
     const shake = 1.6 * hums * Math.sin(43 * t);
@@ -1785,16 +1797,16 @@ export function underTheSofa(ctx, t, { open = 0, hums = 1, near = 0, stone = nul
       open, eye: 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(5 * t)) * hums,
       inside: (c) => { fluff(c, -170, 4, 58, 3); fluff(c, -70, -14, 40, 8); fluff(c, 190, 0, 48, 5); fluff(c, 105, 20, 30, 6); coin(c, 22, 8, 38, 1.6 * (since - 0.2) * Math.exp(-0.8 * Math.max(0, since)), s2(lin(1, 1.5, since))); },
     });
-    for (let i = 0; i < 22; i++) { // dust climbs out of it into the light
-      const life = lin(0.1 + 0.03 * i, 2.6 + 0.05 * i, since);
-      if (life <= 0 || life >= 1) continue;
-      const x = DISC.x + 300 * Math.sin(i * 2.4) + 60 * life * Math.sin(i + 2 * t);
-      const y = DISC.y - DISC.h - 30 - (200 + 60 * Math.sin(i * 5)) * (1 - (1 - life) ** 2);
-      ctx.save();
-      ctx.globalAlpha *= 0.9 * Math.sin(Math.PI * life);
-      form(ctx, circlePts(x, y, 3 + 3 * ((i * 7) % 4) / 3, 10), i % 3 ? '#bdeaf2' : '#e8e2ff');
-      ctx.restore();
-    }
+  }
+  for (let i = 0; i < 22; i++) { // dust climbs out of it into the light
+    const life = lin(0.1 + 0.03 * i, 2.6 + 0.05 * i, since);
+    if (life <= 0 || life >= 1) continue;
+    const x = DISC.x + 300 * Math.sin(i * 2.4) + 60 * life * Math.sin(i + 2 * t);
+    const y = DISC.y - DISC.h - 30 - (200 + 60 * Math.sin(i * 5)) * (1 - (1 - life) ** 2);
+    ctx.save();
+    ctx.globalAlpha *= 0.9 * Math.sin(Math.PI * life);
+    form(ctx, circlePts(x, y, 3 + 3 * ((i * 7) % 4) / 3, 10), i % 3 ? '#bdeaf2' : '#e8e2ff');
+    ctx.restore();
   }
 }
 /** A rough stone of radius r, turned */
@@ -1909,13 +1921,22 @@ export function aTopOfTowels(ctx, t, { lit = 1, near = 0, look = 0, sign = null,
   if (curtain) home.drape(ctx, ...RAIL, -40, 1150, { closed: 1, folds: 6, t, light: 'evening', cloth: CURTAIN });
 }
 const giantOnTop = (t, look, near) => [1330, 1590 + 20 * near, 1560 * (1 + 0.03 * near), { yaw: 204, turn: 1, nod: 0.1 - 0.35 * look, eyes: 1, l: 1, r: 0.35, shade: 0.75, light: '#ffcf82', t, left: { mix: [null, { at: [170, -800, 220], fingers: [0.1, -1, 0.3], palm: [0, 0, 1], elbow: [1, 0.7, 0], hand: 'open' }, look] } }];
+/** A light that runs along a thread and fades at both ends. u = place 0..1 */
+function runner(ctx, from, to, u, lit, how) {
+  const { x, y } = threadAt(from, to, u, how);
+  const a = lit * s2(clamp(5 * u)) * s2(clamp(5 * (1 - u)));
+  halo(ctx, x, y, 70, '#ffe2a0', 0.9 * a, { grain: 0.15 });
+  form(ctx, circlePts(x, y, 7, 16), rgba('#fffbe6', a));
+}
 /** The amber thread with a light that runs along it to him */
 function threadLine(ctx, from, to, t, lit, width) {
-  thread(ctx, from, to, { t, sway: 9, slack: 0.05, width, glow: lit, pulse: lit > 0.5 ? [1 - ((0.6 * t) % 1), 1 - ((0.6 * t + 0.5) % 1)] : null });
+  const how = { t, sway: 9, slack: 0.05 };
+  thread(ctx, from, to, { ...how, width, glow: lit });
+  for (const start of [0, 0.5]) runner(ctx, from, to, 1 - ((0.6 * t + start) % 1), lit, how);
 }
 
 /** The tub of 1.64 and what lies in it. The duck: [x, y, width] */
-export const TUB = { x: -60, y: -30, zoom: 1.22 };
+const TUB = { x: -60, y: -30, zoom: 1.22 };
 export const DUCK_AT = [690, 700, 170];
 /** 1.64. ear = when it twitches · hover 0..1 = the hand has come · doubt px · dots 0..1..3 = the cyan points in the visor, 0 dark · grab 0..1 = the hand goes to the duck, up = px it is lifted, duck false = drawn elsewhere */
 export function catInTheTub(ctx, t, { hover = 1, dots = 0, grab = 0, near = 0, ear = 0, withDuck = true }) {
@@ -1928,7 +1949,7 @@ export function catInTheTub(ctx, t, { hover = 1, dots = 0, grab = 0, near = 0, e
   // the shadow of the hand comes first, then the hand
   const wander = [26 * Math.sin(1.1 * t) + 14 * Math.sin(2.3 * t), 12 * Math.sin(1.7 * t)];
   const e = s2(grab);
-  const place = [mix(1470 + wander[0] + 700 * (1 - hover), DUCK_AT[0] + 262, e), mix(370 + wander[1], DUCK_AT[1] - 150, e)];
+  const place = [mix(1470 + wander[0] + 1100 * (1 - hover), DUCK_AT[0] + 262, e), mix(370 + wander[1], DUCK_AT[1] - 150, e)];
   const pose = mixPose(mixPose(HAND.open, HAND.relaxed, 0.4 + 0.25 * Math.sin(2.1 * t)), HAND.pinch, e);
   const options = { kind: 'robot', pose, yaw: mix(20, 0, e), roll: mix(250, 246, e) + 3 * Math.sin(1.3 * t), elbow: [2300, 60], l: 0.9, r: 0.2, shade: 0.6 };
   ctx.save();
@@ -1955,7 +1976,12 @@ export const SHIRT = (() => { const h = LEDGE.h * LEDGE.cam.z; const [x, y] = on
 export function onTheSlope(ctx, t, { somebody = 0, machine = 1, shirtThere = true, sign = null, near = 0 }) {
   const y = ledgeFoot();
   ridge(ctx, t, { ...LEDGE, cam: { ...LEDGE.cam, z: LEDGE.cam.z * (1 + 0.03 * near) }, hikers: false, over: (c) => {
-    if (somebody > 0) pilot(c, LEDGE.x + 86 + 90 * (1 - s2(somebody)), y + 2, 300, { pose: 'lean', yaw: -70, t, glow: 0 });
+    if (somebody > 0) {
+      c.save();
+      c.globalAlpha *= lin(0, 0.35, somebody);
+      pilot(c, LEDGE.x + 86 + 120 * (1 - s2(somebody)), y + 2, 300, { pose: 'lean', yaw: -70, t, glow: 0 });
+      c.restore();
+    }
     if (machine <= 0) return;
     c.save();
     c.globalAlpha *= machine;
@@ -1978,10 +2004,10 @@ const DUSK = () => art('s1b dusk', W + 900, H, (c) => {
   c.drawImage(plate(W + 900, H, (x, y) => clamp(0.04 + 0.5 * (y / 900) ** 1.4 + 0.5 * Math.exp(-(((x - 1500) / 640) ** 2) - ((y - 760) / 460) ** 2)), [[0, '#1a1440'], [0.25, '#3b2a70'], [0.5, '#7a4a8c'], [0.72, '#d4706e'], [0.9, '#f6a65e'], [1, '#ffd98a']], { grain: 0.17, seed: 61 }), 0, 0);
 });
 /** The floor he stands on, px. Below it the dark begins */
-export const STAGE = 880;
+const STAGE = 880;
 const GIANT65 = [1230, STAGE + 4, 800];
 /** The bathtub from the side with the cat in it. (x, y) = the floor under it, w = its width. ears = the cat looks up 0..1 */
-export function tubWithCat(ctx, x, y, w, { t = 0, ears = 0, tilt = 0 } = {}) {
+function tubWithCat(ctx, x, y, w, { t = 0, ears = 0, tilt = 0 } = {}) {
   scaled(ctx, x, y, w / 400, (c) => {
     const white = ['#b9b4e0', '#3c3a86', '#ffe2b4'];
     c.save();
@@ -2057,7 +2083,9 @@ export function harp(ctx, t, { reach = 0, lift = 0, sag = 0, harp: many = 0, onl
   // the one thread
   const handOf = pilotAt(seat[0] - 40, STAGE, 260, SITTING(t));
   const end = [mix(seat[0], handOf.hands.right[0], s2(only)), mix(STAGE, handOf.hands.right[1], s2(only))];
-  thread(ctx, from, end, { t, sway: 3 * (1 - many), slack: 0, width: 4 + 2.5 * only, glow: 1, pulse: 1 - ((0.8 * t) % 1) });
+  const taut = { t, sway: 3 * (1 - many), slack: 0 };
+  thread(ctx, from, end, { ...taut, width: 4 + 2.5 * only });
+  runner(ctx, from, end, 1 - ((0.8 * t) % 1), 1, taut);
   if (only > 0) {
     ctx.save();
     ctx.globalAlpha *= s2(lin(0.1, 0.7, only));
@@ -2090,7 +2118,7 @@ const small = (who, step, left) => art(`s1b wheel ${who} ${step} ${left}`, 240, 
   hand(c, 120, 236, 205, { look: dress([coat, '#fff0c8', mixHex(coat, '#15103f', 0.72)], skin), pose: mixPose(HAND.open, HAND.pinch, step / (STEPS - 1)), yaw: 180, side: left ? 'left' : 'right', l: 0.9, r: 0.2, elbow: [120, 620], shade: 0.5 });
 }, 1);
 /** Where the two last hands lie: [x, y] of their middle, px. Each about 360 wide */
-export const TWO = [[690, 600], [1230, 600]];
+const TWO = [[690, 600], [1230, 600]];
 /** One of the two open hands, left = its thumb looks to the outside. u 0 = still in the wheel … 1 = it lies there */
 function openHand(ctx, side, u, t, light) {
   const start = WHEEL.filter(({ ring }) => ring === 0)[side ? 10 : 4];
@@ -2173,7 +2201,7 @@ export function wheel(ctx, t, { fold = 0, grown = 1, beat = () => 0, out = 0, tw
     for (const one of WHEEL) {
       if (one.ring !== ring) continue;
       place++;
-      if (two > 0 && ring === 0 && (place === 4 || place === 10)) continue;
+      if (two > 0.16 && ring === 0 && (place === 4 || place === 10)) continue;
       const [x, y, turn] = spot(one);
       ctx.save();
       ctx.translate(x, y);
@@ -2204,7 +2232,10 @@ export function wheel(ctx, t, { fold = 0, grown = 1, beat = () => 0, out = 0, tw
     ctx.globalAlpha *= s2(lin(0.1, 0.8, two));
     ctx.drawImage(lastLight(), -40, 0);
     ctx.restore();
+    ctx.save();
+    ctx.globalAlpha *= s2(lin(0, 0.16, two));
     openHand(ctx, 0, two, t, two);
     openHand(ctx, 1, two, t, two);
+    ctx.restore();
   }
 }

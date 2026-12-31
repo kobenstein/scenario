@@ -77,7 +77,7 @@ const brochureOpens = {
 const turntable = (t, s) => glide(t, [[s.r('1.04') - 0.5, 1.35], [said(s, '1.04', 'dishwasher') + 0.05, 0.36], [s.r('1.06') + 1, 0.2]]);
 function show(ctx, t, s) {
   const [hear, home, dish, know] = [said(s, '1.04', 'hear'), said(s, '1.04', 'home robot'), said(s, '1.04', 'dishwasher'), said(s, '1.05', 'know')];
-  const on = t < home ? 0.12 : t < home + 0.08 ? 0.8 : t < home + 0.14 ? 0.3 : 1;
+  const on = 0.12 + 0.88 * s2(lin(home - 0.06, home + 0.24, t));
   const near = q4(lin(s.r('1.05') - 0.25, know + 0.65, t));
   theShow(ctx, t, {
     lampOn: s2(lin(hear - 0.3, hear + 0.2, t)), letters: on,
@@ -96,11 +96,14 @@ const barsToScale = {
     const to = scaleParts();
     const [open, close] = [q4(lin(0, 0.5, u)), q4(lin(0.46, 1, u))];
     if (u < 0.5) before(ctx); else after(ctx);
+    ctx.save();
+    ctx.globalAlpha *= lin(0, 0.12, u); // they lie on the printed ones
     [0, 2, 1].forEach((i) => {
       const line = u < 0.48 ? morph(from[i], full[i], open) : morph(full[i], to[i], close);
       const end = [heat(0.33), heat(0.6), heat(0.86)][i];
       form(ctx, line, mixHex(['#2450b8', '#7a5cc8', '#f2a63a'][i], end, Math.round(close * 16) / 16), sh(0, line[0][1], 0, mix(line[0][1], line[3][1], 0.7), '#ffffff', 0.3 * (1 - close)));
     });
+    ctx.restore();
     if (close > 0.9) { ctx.save(); ctx.globalAlpha *= lin(0.9, 1, close); heatScale(ctx); ctx.restore(); }
   },
 };
@@ -127,6 +130,9 @@ function later(ctx, t, s) {
   });
 }
 const lin01 = (x) => x;
+const pushes = (x) => x ** 1.5;
+/** How crooked the head sits, v = seconds since it was put on again */
+const settles = (v) => s2(lin(0, 0.2, v)) * (1 + 0.6 * ring(v, 3.2, 4));
 
 /** Where the brush is on the bowl while he scrubs, m = seconds of it, force 0..1 */
 const scrubbed = (m, force) => [NEAR.tip[0] + 16 * force * Math.sin(m * 21), NEAR.tip[1] + 62 * force * Math.sin(m * 15)];
@@ -157,7 +163,7 @@ function scrubbing(t, s) {
   let [tip, angle, loose] = [scrubbed(Math.max(0, m), force), NEAR.angle, 0];
   if (off) {
     const still_ = [end[0] + 62 * force * Math.sin(m * 15) * 0.2, end[1] + 62 * force * Math.sin(m * 15)];
-    const way = kf(t, [[falls, still_, lin01], [gone + 0.35, [end[0] + 60, end[1] - 70]], [pokes - 0.1, [neck[0] - 130, neck[1] - 170]], [pokes + 0.1, [neck[0] - 86, neck[1] + 6], xo], [back - 0.06, [neck[0] - 74, neck[1] - 120], s2], [on, neck, c3i]]);
+    const way = kf(t, [[falls, still_, lin01], [gone + 0.35, [end[0] + 60, end[1] - 70]], [pokes - 0.1, [neck[0] - 130, neck[1] - 170]], [pokes + 0.1, [neck[0] - 86, neck[1] + 6], xo], [back - 0.06, [neck[0] - 74, neck[1] - 120], s2], [on, neck, pushes]]);
     tip = t < gone ? still_ : way;
     angle = kf(t, [[gone, NEAR.angle], [pokes - 0.1, NEAR.angle - 1.2], [on - 0.04, REST_ANGLE, s2]]);
   } else if (t >= on) {
@@ -165,7 +171,7 @@ function scrubbing(t, s) {
     const shake = ring(t - on, 5, 7);
     tip = [mix(NEAR.floor[0], NEAR.tip[0] + 90, up), mix(NEAR.floor[1], NEAR.tip[1] - 40, up) + 8 * shake];
     angle = mix(REST_ANGLE, NEAR.angle, up);
-    loose = 1 + 0.6 * ring(t - on, 3.2, 4);
+    loose = settles(t - on);
   }
   const reach = 1 - s2(lin(takes - 0.35, takes + 0.02, t));
   return {
@@ -199,13 +205,13 @@ function bowl(ctx, t, s) {
   let [tip, angle, loose] = [at_, ANGLE, 0.5];
   const off = drop > 0 && t < on;
   if (off) {
-    tip = kf(t, [[falls, end, lin01], [gone + 0.3, [end[0] + 40, end[1] - 60]], [pokes - 0.25, [neck[0] - 110 * dx, neck[1] - 170 * dy], s2], [back + 0.02, [neck[0] - 90 * dx, neck[1] - 120 * dy], s2], [on, neck, c3i]]);
+    tip = kf(t, [[falls, end, lin01], [gone + 0.3, [end[0] + 40, end[1] - 60]], [pokes - 0.25, [neck[0] - 110 * dx, neck[1] - 170 * dy], s2], [back + 0.02, [neck[0] - 90 * dx, neck[1] - 120 * dy], s2], [on, neck, pushes]]);
     angle = kf(t, [[gone, ANGLE], [pokes, 1.7, s2], [on - 0.05, lying.angle, s2]]);
   } else if (t >= on) {
     const up = q4(lin(on + 0.12, on + 0.8, t));
     tip = [mix(lie[0], 690, up), mix(lie[1], 700, up) + 8 * ring(t - on, 5, 7)];
     angle = mix(lying.angle, 1.9, up);
-    loose = 1 + 0.6 * ring(t - on, 3.2, 4);
+    loose = settles(t - on);
   }
   fromTheBowl(ctx, t, { tip, angle, yaw: 126, size: SIZE, off, loose, head, strokes: [1, lin(again - 0.05, again + 0.22, t)], cam: { x: mix(-12, 12, lin(s.a, s.b, t)), y: 5 * ring(t - gone, 7, 9), z: mix(1.08, 1.03, s2(lin(s.a, falls, t))) } });
 }
@@ -228,10 +234,10 @@ function tilesAndHead(ctx, t, s) {
   const neck = [lie.x - 0.235 * size * ax, lie.y - 0.235 * size * ay];
   let poke = null;
   const elbow = [-560, 330];
-  if (t > pokes - 0.5 && t < on) poke = { size, elbow, off: true, angle: kf(t, [[pokes - 0.5, REST - 0.5], [on - 0.05, REST, s2]]), tip: kf(t, [[pokes - 0.5, [neck[0] - 760, neck[1] - 420]], [pokes + 0.02, [neck[0] - 60, neck[1] - 70], xo], [back - 0.08, [neck[0] - 120 * ax, neck[1] - 120 * ay], s2], [on, neck, c3i]]) };
+  if (t > pokes - 0.5 && t < on) poke = { size, elbow, off: true, angle: kf(t, [[pokes - 0.5, REST - 0.5], [on - 0.05, REST, s2]]), tip: kf(t, [[pokes - 0.5, [neck[0] - 760, neck[1] - 420]], [pokes + 0.02, [neck[0] - 60, neck[1] - 70], xo], [back - 0.08, [neck[0] - 120 * ax, neck[1] - 120 * ay], s2], [on, neck, pushes]]) };
   if (t >= on) {
     const up = q4(lin(on + 0.1, on + 1.0, t));
-    poke = { size, elbow, off: false, loose: 1 + 0.6 * ring(t - on, 3.2, 4), angle: mix(REST, 0.1, up), tip: [mix(lie.x, 1400, up), mix(lie.y, 430, up) + 8 * ring(t - on, 5, 7)] };
+    poke = { size, elbow, off: false, loose: settles(t - on), angle: mix(REST, 0.1, up), tip: [mix(lie.x, 1400, up), mix(lie.y, 430, up) + 8 * ring(t - on, 5, 7)] };
   }
   onTheTiles(ctx, t, {
     roll: t < falls + 0.1 ? null : t < on ? roll : null, wob: 0.05 * ring(t - time - 0.1, 2.2, 3), him, poke, strokes: [1, 1, lin(time - 0.1, time + 0.18, t)],
@@ -240,6 +246,7 @@ function tilesAndHead(ctx, t, s) {
 }
 
 // ── 1.15, 1.16: annoyance, and the hand that wipes ──
+const wrist = (at) => (at.a - Math.PI * 1.5) * 0.8;
 const line = (x) => x;
 const fistCam = (s, t) => { const but = s.r('1.16') - 0.05; const u = s2(lin(but, but + 0.75, t)); return { x: mix(mix(-60, -40, lin(s.a, but, t)), 0, u), y: mix(30, 0, u), z: mix(mix(1.42, 1.56, lin(s.a, but, t)), 1.03, u) }; };
 function slab(ctx, t, s) {
@@ -252,7 +259,7 @@ function slab(ctx, t, s) {
   const clench = 0.12 + 0.62 * s2(lin(some - 0.22, rage - 0.02, t)) + 0.3 * bk(lin(rage - 0.05, rage + 0.25, t), 1.8) + 0.05 * Math.sin((t - rage) * 9) * lin(rage + 0.2, rage + 0.4, t);
   wetSlab(ctx, t, {
     clench: mix(clench, 0, come), gush: t - rage, u, wet: Math.max(0, u),
-    place: away > 0 ? { x: last.x + 2100 * away, y: last.y - 1000 * away } : t < wipe - 0.1 ? { ...first, x: mix(900 + shiver * Math.sin(t * 61), first.x, come), y: mix(560 + shiver * Math.sin(t * 47), first.y, come) } : null,
+    place: away > 0 ? { x: last.x + 2100 * away, y: last.y - 1000 * away, turn: wrist(last) } : t < wipe - 0.1 ? { turn: come * wrist(first), x: mix(900 + shiver * Math.sin(t * 61), first.x, come), y: mix(560 + shiver * Math.sin(t * 47), first.y, come) } : null,
     cam: fistCam(s, t),
     quote: (c) => ['fond', 'gratitude'].forEach((word, i) => { const v = lin([fond, thanks][i] - 0.05, [fond, thanks][i] + 0.4, t); if (v > 0) { c.save(); c.globalAlpha *= lin(0, 0.5, v); type(c, i ? 'gratitude”' : '“fond', i ? 850 : 440, 790 + 26 * (1 - xo(v)), { size: 196, italic: true, color: '#fff6df' }); c.restore(); } }),
     small: (c) => { const v = lin(thanks + 0.15, thanks + 0.7, t); if (v > 0) { c.save(); c.globalAlpha *= v; type(c, 'A CUSTOMER · MIT TECHNOLOGY REVIEW, 2026', 470, 868, { size: 27, font: 'sans', weight: 700, sp: 2.2, color: '#dfe7ff' }); c.restore(); } },
@@ -267,7 +274,7 @@ function tries(ctx, t, s) {
     beep: t < dish ? 0 : 0.5 + 0.5 * Math.cos((t - dish) * 7), ooze: lin(dish + 0.1, was, t), let: s2(lin(feel - 0.35, feel + 0.35, t)),
     strokes: [feel, feel + 0.25, someone].map((at_) => lin(at_ - 0.04, at_ + 0.2, t)), slopes: s2(lin(someone, trying + 0.1, t)), rise: s2(lin(trying - 0.12, trying + 0.35, t)),
     way: 0.02 + 0.98 * s2(lin(trying + 0.2, s.b + 0.6, t)) - slip, warm: s2(lin(was - 0.05, was + 0.75, t)),
-    cam: { x: mix(-70, 60, s2(lin(dish + 0.4, was, t))), y: 0, z: mix(1.1, 1.07, lin(s.a, s.b, t)) },
+    cam: ((u) => ({ x: mix(-222, 40, u), y: mix(112, 0, u), z: mix(1.34, 1.07, u) }))(s2(lin(feel - 0.5, trying + 0.1, t))),
   });
 }
 
@@ -380,17 +387,20 @@ const GOES = {
   // 1.22: a joint glows and the wall opens along it
   joint: { k: 'fn', lead: 0.42, dur: 0.95, fn: (ctx, u, before, after) => splitAt(ctx, u, before, after, 960) },
   // 1.23: the cone of light opens until it is the whole picture
-  cone: { k: 'fn', lead: 0.42, dur: 0.95, fn: (ctx, u, before, after) => { if (u >= 1) return after(ctx); before(ctx); if (u <= 0) return; const [w, top] = [mix(20, 1500, s2(u)), mix(8, 1500, c3i(u))]; const beam = [[960 - top, -20], [960 + top, -20], [960 + w, H + 20], [960 - w, H + 20]]; inside(ctx, beam, after); ctx.save(); ctx.strokeStyle = '#ffe6b0'; ctx.lineWidth = 7 * (1 - u) + 0.01; ctx.beginPath(); ctx.moveTo(...beam[0]); ctx.lineTo(...beam[3]); ctx.moveTo(...beam[1]); ctx.lineTo(...beam[2]); ctx.stroke(); ctx.restore(); } },
+  cone: { k: 'fn', lead: 0.42, dur: 0.95, fn: (ctx, u, before, after) => { if (u >= 1) return after(ctx); before(ctx); if (u <= 0) return; const [w, top] = [1500 * s2(u), 1500 * c3i(u)]; const beam = [[960 - top, -20], [960 + top, -20], [960 + w, H + 20], [960 - w, H + 20]]; inside(ctx, beam, after); ctx.save(); ctx.strokeStyle = '#ffe6b0'; ctx.lineWidth = 7 * (1 - u) * lin(0, 0.1, u) + 0.01; ctx.beginPath(); ctx.moveTo(...beam[0]); ctx.lineTo(...beam[3]); ctx.moveTo(...beam[1]); ctx.lineTo(...beam[2]); ctx.stroke(); ctx.restore(); } },
   // 1.24: headlights sweep over the hill, behind them the van pulls the street along
   van: { k: 'fn', lead: 0.48, dur: 1.0, fn: (ctx, u, before, after, t, s) => {
     if (u <= 0) return before(ctx);
     if (u >= 1) return after(ctx);
     before(ctx);
-    const nose = 1870 - rolls(s, t) + 900 * c3i(lin(0.55, 1, u));
+    const nose = 1870 - rolls(s, t) + 900 * c3i(lin(0.55, 1, u)) - 260 * (1 - lin(0, 0.15, u));
     const edge = [[nose - 150, -20], [nose - 60, 300], [nose + 30, 632], [nose - 40, 830], [nose - 130, H + 20]];
+    ctx.save();
+    ctx.globalAlpha *= lin(0, 0.15, u);
     form(ctx, [[nose, 600], [nose, 660], [nose + 1300, H + 60], [nose + 1300, 220]], null, sh(nose, 0, nose + 1100, 0, '#ffe9b0', 0.7, 1.5));
+    ctx.restore();
     inside(ctx, (q) => { q.moveTo(-60, -20); q.lineTo(...edge[0]); for (let i = 1; i < edge.length; i++) q.quadraticCurveTo(edge[i - 1][0] + (i === 2 ? 60 : 20), (edge[i - 1][1] + edge[i][1]) / 2, ...edge[i]); q.lineTo(-60, H + 20); q.closePath(); }, after);
-    halo(ctx, nose - 40, 632, 420, '#ffe9b0', 0.75 * (1 - lin(0.55, 0.95, u)), { grain: 0.3 });
+    halo(ctx, nose - 40, 632, 420, '#ffe9b0', 0.75 * lin(0, 0.15, u) * (1 - lin(0.55, 0.95, u)), { grain: 0.3 });
   } },
   // 1.28: drum to drum
   drum: { k: 'fn', lead: 0.42, dur: 1.0, fn: (ctx, u, before, after, t, s) => through(ctx, u, before, after, { from: [...DRUM, 259], to: [...DRUM, 260], edge: null, fill: 0.4 }) },

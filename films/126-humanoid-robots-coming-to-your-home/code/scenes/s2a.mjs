@@ -7,7 +7,7 @@ import { flame } from '../lib/hands_props.mjs';
 import { joins } from '../lib/joins.mjs';
 import { WHO } from '../lib/look.mjs';
 import {
-  BATH_FIELD, bathTowel, bellHands, bellsOnHand, besideTheWindow, BLOOM, CHALK_FIELD, DIAL, drawingTable, emptyHand, eveningGlass, glowDot, hatOnYou, hourOfMango, HOUSE, houseWall, knobAt, LAST_WINDOW, leaflet, LIFTED, mangoBoard, matchHouse, mirroredGiant,
+  BATH_FIELD, bathTowel, bellHands, bellsOnHand, besideTheWindow, BLOOM, CHALK_FIELD, DIAL, drawingTable, emptyHand, eveningGlass, glowDot, hatOnYou, hourOfMango, HOUSE, houseWall, knobAt, LAST_WINDOW, leaflet, LIFTED, mangoBoard, matchHouse, mirroredGiant, NIGHT_LIGHT,
   ON_FUR, ONE_SLICE, ownHands, paperHat, paperWall, patAndDial, REC, ringSpot, sharpEyes, slice, striker, strokingHand, TABLE_TOWEL, TERRY, TESTED, testNote, throughFan, towelClass, twoRows, warmRings, watchedBy, wristLights, YOURS,
 } from '../lib/s2a_parts.mjs';
 
@@ -33,9 +33,12 @@ function folding(t, s) {
   const start = said(s, '2.13', 'hands') + 0.12 - FOLD.touch[0];
   const change = start + FOLD.done - 0.3;
   const open = change + 0.45;
-  const again = open + 0.95;
-  const sec = t < open ? Math.min(FOLD.done, t - start) : t < again ? mix(FOLD.over, 0.25, s2(lin(open + 0.1, again, t))) : Math.min(FOLD.over, 0.25 + (t - again) * 1.02);
-  return { sec, relax: lin(open, open + 0.22, t), robot: lin(change, change + 0.9, t), later: lin(change, change + 1.1, t) };
+  const taken = open + 0.28; // the hand dips and has the cloth: from here the time of the gesture runs back
+  const again = taken + 0.85;
+  const [from, to] = [3.75, 2.6]; // two moments with the hand at the same height, the towel pressed and not yet pressed
+  const pressed = t < open ? Math.min(FOLD.done, t - start) : mix(FOLD.done, from, s2(lin(open, taken, t)));
+  const sec = t < taken ? pressed : t < again ? mix(to, 0.25, s2(lin(taken + 0.12, again, t))) : Math.min(FOLD.over, 0.25 + (t - again) * 1.02);
+  return { sec, pressed: t < taken + 0.16 ? pressed : null, relax: lin(taken, taken + 0.16, t), robot: lin(change, change + 0.9, t), later: lin(change, change + 1.1, t) };
 }
 
 /** 2.15 and 2.16: he pats it on "a little pat", and once more when nobody programmed it */
@@ -160,16 +163,18 @@ export default (T) => [
     out: { // the strip comes loose at the top, folds over, and its end is the towel on her table
       k: 'fn', lead: 0.5, dur: 1.1,
       fn(ctx, u, before, after) {
-        const down = clamp(u / 0.94) ** 1.5;
-        const edge = mix(-30, TABLE_TOWEL[1][1], down);
+        const down = clamp(u / 0.84) ** 1.5;
+        const edge = mix(-190, TABLE_TOWEL[1][1], down);
         after(ctx);
-        within(ctx, (c) => c.rect(-10, edge, W + 20, H), before);
-        const long = mix(90, TABLE_TOWEL[0][1] - TABLE_TOWEL[1][1], s2(clamp(u * 1.4))) + 90 * Math.sin(Math.PI * clamp(u));
-        const side = s2(lin(0.3, 0.94, u));
+        const wall = mix(edge, H + 60, s2(lin(0.5, 0.84, u))); // the rest of the strip slides down behind the table
+        if (wall < H) within(ctx, (c) => c.rect(-10, wall, W + 20, H + 300), before);
+        const long = mix(90, TABLE_TOWEL[0][1] - TABLE_TOWEL[1][1], s2(clamp(u * 1.4))) + 90 * Math.sin(Math.PI * clamp(u / 0.84));
+        const side = s2(lin(0.3, 0.84, u));
         const flap = [[mix(-60, TABLE_TOWEL[0][0], side), edge + long], [mix(-20, TABLE_TOWEL[1][0], side), edge], [mix(W + 20, TABLE_TOWEL[2][0], side), edge], [mix(W + 60, TABLE_TOWEL[3][0], side), edge + long]];
-        if (u > 0.985) return;
-        form(ctx, flap.map(([x, y]) => [x + 10, y + 46 * (1 - down) + 12]), rgba('#241748', 0.5));
-        form(ctx, flap, TERRY[0], sh(0, edge, 0, edge + long, TERRY[1], 0.7), sh(0, edge + 60 * (1 - side) + 4, 0, edge - 4, TERRY[2], 0.7 * (1 - side)));
+        faded(ctx, 1 - lin(0.84, 1, u), (c) => {
+          form(c, flap.map(([x, y]) => [x + 10, y + 46 * (1 - down) + 12]), rgba('#241748', 0.5 * (1 - side)));
+          form(c, flap, TERRY[0], sh(0, edge, 0, edge + long, TERRY[1], 0.7), sh(0, edge + 60 * (1 - side) + 4, 0, edge - 4, TERRY[2], 0.7 * (1 - side)));
+        });
       },
     },
   },
@@ -183,7 +188,7 @@ export default (T) => [
       drawingTable(ctx, t, { drawn: lin(s.w('engineering') - 0.04, s.w('degree') + 0.5, t), over, wave: shake > 0 ? 0.13 * Math.exp(-5 * shake) * Math.sin(9 * shake) : 0 });
     },
     out: { // a blade of the ceiling fan sweeps close past us, behind it we are under the ceiling
-      k: 'fn', lead: 0.5, dur: 1.05,
+      k: 'fn', lead: 0.55, dur: 1,
       fn(ctx, u, before, after) {
         const at = s2(u);
         const pivot = [2050, -520];
@@ -206,7 +211,7 @@ export default (T) => [
       throughFan(ctx, t, { clicks, turn: ((t - first) / every) * ((2 * Math.PI) / 3) + 2.55, say: 1 });
     },
     out: { // it gets dark, only the light of the recording stays. It becomes many, and they are on their wrists
-      k: 'fn', lead: 0.5, dur: 1.25,
+      k: 'fn', lead: 0.36, dur: 1.15,
       fn(ctx, u, before, after, t, s) {
         if (u < 0.5) before(ctx);
         else after(ctx);
@@ -216,7 +221,7 @@ export default (T) => [
         wristLights(up).forEach(([x, y, r], i) => {
           const go = s2(lin(0.2 + 0.012 * (i % 9), 0.72 + 0.012 * (i % 9), u));
           const [px, py] = [mix(REC[0], x, go), mix(REC[1], y, go) - 130 * Math.sin(Math.PI * go)];
-          if (go > 0.05 || i === 0) glowDot(ctx, px, py, mix(24, r, go), machine, (i ? s2(lin(0.05, 0.6, go)) : 1) * (1 - lin(0.8, 1, u)) + 0.001);
+          if (go > 0.05 || i === 0) glowDot(ctx, px, py, mix(24, r, go), machine, (i ? s2(lin(0.05, 0.6, go)) : lin(0, 0.25, u)) * (1 - lin(0.8, 1, u)) + 0.001);
         });
       },
     },
@@ -253,7 +258,7 @@ export default (T) => [
     draw(ctx, t, s) {
       const [learn, home, looks] = [s.w('learn'), s.w('home'), s.w('looks')];
       const gaze = (i) => Math.round(mix(mix(-14, 0, s2(lin(learn + 0.1, learn + 0.7, t - 0.08 * i))), 14, s2(lin(home, home + 0.6, t - 0.08 * i))));
-      paperWall(ctx, t, { lit: [1, s2(lin(learn - 0.1, learn + 0.4, t)), s2(lin(home - 0.1, home + 0.4, t))].map((on) => mix(0.25, 1, on)), turned: [0, 1, 2, 3].map(gaze), stroke: mix(-1, 0, lin(home + 0.1, looks + 0.05, t)) + lin(looks + 0.1, s.b + 0.2, t), bloom: t < s.b - 0.52 ? 1 : 0 });
+      paperWall(ctx, t, { lit: [1, s2(lin(learn - 0.1, learn + 0.4, t)), s2(lin(home - 0.1, home + 0.4, t))].map((on) => mix(0.25, 1, on)), turned: [0, 1, 2, 3].map(gaze), stroke: mix(-1, 0, lin(home + 0.1, looks + 0.05, t)) + lin(looks + 0.1, s.b + 0.2, t), bloom: t < s.b - 0.34 ? 1 : 0 });
     },
     out: { // the big flower comes off the wall, the fruit grows out of its middle
       k: 'fn', lead: 0.52, dur: 1.2,
@@ -263,7 +268,7 @@ export default (T) => [
         before(ctx);
         veil(ctx, '#1a1040', 0.86 * s2(lin(0.02, 0.5, u)));
         const size = BLOOM.r * (1 + 0.55 * Math.sin(Math.PI * clamp(u / 0.8)));
-        flower(ctx, ...at, size, 0.35 + 1.5 * go);
+        faded(ctx, lin(0, 0.14, u), (c) => flower(c, ...at, size, 0.5 + 1.35 * go));
         const grown = lin(0.4, 1, u);
         if (grown <= 0) return;
         const r = 40 + 1500 * grown ** 2.2;
@@ -292,14 +297,14 @@ export default (T) => [
         const go = s2(lin(0.08, 0.86, u));
         const [tx, ty, turn] = ringSpot(0);
         const [x, y] = [mix(ONE_SLICE.x, tx, go), mix(ONE_SLICE.y, ty, go) - 60 * Math.sin(Math.PI * go)];
-        const r = 170 + 1500 * s2(lin(0.05, 0.95, u)) ** 1.5;
+        const r = 100 + 1570 * s2(lin(0.05, 0.95, u)) ** 1.5;
         before(ctx);
         halo(ctx, x, y, r * 1.35, '#ffd77a', 0.9 * (1 - u) * lin(0, 0.15, u), { grain: 0.3 });
-        faded(ctx, lin(0, 0.12, u), (c) => within(c, (q) => q.arc(x, y, r, 0, 7), (q) => {
+        faded(ctx, s2(lin(0, 0.3, u)), (c) => within(c, (q) => q.arc(x, y, r, 0, 7), (q) => {
           after(q);
           halo(q, x, y, 1.3 * r, '#ffd77a', 0.95 * (1 - lin(0.1, 0.8, u)), { grain: 0.25 });
         }));
-        if (u < 0.97) slice(ctx, x, y, mix(ONE_SLICE.size, 0.54, go), mix(ONE_SLICE.turn, turn, go));
+        faded(ctx, lin(0, 0.2, u) * (1 - lin(0.9, 1, u)), (c) => slice(c, x, y, mix(ONE_SLICE.size, 0.54, go), mix(ONE_SLICE.turn, turn, go)));
       },
     },
   },
@@ -324,7 +329,7 @@ export default (T) => [
       const pop = spring(t - towel + 0.12, 1.7, 5.5);
       bathTowel(ctx, t, { over: lin(strange + 0.35, strange + 1.35, t), up: lin(remember + 0.05, remember + 1.0, t), near: s2(lin(remember - 0.3, fold, t)), hood: t > towel - 0.12 ? Math.max(0.01, pop) : 0 });
       const [gave, manual] = [said(s, '2.12', 'gave'), said(s, '2.12', 'manual')];
-      leaflet(ctx, t, { out: lin(s.b - 0.12, gave + 0.05, t), open: s2(lin(gave - 0.1, gave + 0.3, t)), hat: lin(manual + 0.06, manual + 0.48, t), there: t < s.b - 0.55 });
+      leaflet(ctx, t, { out: lin(s.r('2.12') - 0.12, gave + 0.05, t), open: s2(lin(gave - 0.1, gave + 0.3, t)), hat: lin(manual + 0.06, manual + 0.48, t), there: t < s.b - 0.4 });
     },
     out: { // the paper hat slides past us, huge, and lands on your head. Behind it the window gets bright
       k: 'fn', lead: 0.55, dur: HAT_LANDS + 0.55,
@@ -334,9 +339,9 @@ export default (T) => [
         if (light < 1) placed(ctx, [960, 540], 1 + 0.12 * light, [960, 540], before);
         faded(ctx, light, after);
         halo(ctx, 1000, 300, 900, '#ffd98a', 0.5 * Math.sin(Math.PI * light), { grain: 0.3 });
-        const big = Math.sin(Math.PI * lin(0, 1, u)) ** 1.3;
+        const big = Math.sin(Math.PI * lin(0.12, 1, u)) ** 1.3;
         const go = s2(lin(0.12, 1, u));
-        paperHat(ctx, mix(960, to.x, go) + 330 * big, mix(620, to.y, go) + 560 * big, mix(620, to.w, go) + 1500 * big, { tilt: -0.05 * go - 0.3 * big, l: 1, r: 0.25 });
+        faded(ctx, lin(0, 0.11, u), (c) => paperHat(c, mix(960, to.x, go) + 330 * big, mix(620, to.y, go) + 560 * big, mix(620, to.w, go) + 1500 * big, { tilt: go * (0.03 * Math.sin(0.9 * t) - 0.05) - 0.3 * big, l: 1, r: 0.25 }));
       },
     },
   },
@@ -421,16 +426,17 @@ export default (T) => [
     },
     out: { // the reflection steps out of the glass and grows, it takes over her work
       k: 'fn', lead: 0.55, dur: 1.35,
-      fn(ctx, u, before, after) {
-        const go = s2(lin(0, 0.6, u));
+      fn(ctx, u, before, after, t) {
+        const go = s2(lin(0.12, 0.66, u)); // first he gets clear, then he comes
         const k = mix(1, 2.6, go ** 1.3) * 6 ** (lin(0.42, 1, u) ** 1.7);
-        const [x, y] = [mix(1536, 960, go), mix(320, 440, go)]; // the middle of his visor
-        placed(ctx, [960, 540], 1 + 0.1 * go, [960, 540], before);
+        const [x, y] = [mix(1536, 960, go), mix(320 + 5 * Math.sin(0.9 * t), 440, go)]; // the middle of his visor
+        const lift = lin(0, 0.16, u);
+        placed(ctx, [960, 540], 1 + 0.1 * go, [960, 540], lift < 1 ? before : (c) => eveningGlass(c, t, { himself: false }));
         veil(ctx, '#20164e', 0.75 * go);
-        const out = s2(lin(0, 0.3, u)); // the glass no longer holds him
-        within(ctx, (c) => c.rect(mix(1010, -10, out), mix(108, -10, out), mix(702, W + 20, out), mix(738, H + 20, out)), (c) => c.drawImage(mirroredGiant(), x - 406 * k, y - 170 * k, 900 * k, 1100 * k));
+        const out = s2(lin(0.1, 0.36, u)); // the glass no longer holds him
+        faded(ctx, lift, (d) => within(d, (c) => c.rect(mix(1010, -10, out), mix(108, -10, out), mix(702, W + 20, out), mix(738, H + 20, out)), (c) => c.drawImage(mirroredGiant(), x - 406 * k, y - 170 * k, 900 * k, 1100 * k)));
         const seen = s2(lin(0.36, 0.62, u));
-        faded(ctx, seen, (c) => within(c, (q) => q.roundRect(x - 88 * k, y - 71 * k, 176 * k, 142 * k, 58 * k), (q) => placed(q, [x, y], clamp(0.15 * k, 0.3, 1), [960, 440], after)));
+        faded(ctx, seen, (c) => within(c, (q) => q.roundRect(x - 88 * k, y - 71 * k, 176 * k, 142 * k, 58 * k * (1 - lin(0.75, 0.95, u))), (q) => placed(q, [x, y], clamp(0.15 * k, 0.3, 1), [960, 440], after)));
       },
     },
   },
@@ -448,7 +454,7 @@ export default (T) => [
       falling(ctx, t, s);
     },
     out: { // the strip of light gets rough: it is the side of the matchbox
-      k: 'fn', lead: 0.52, dur: 1.15,
+      k: 'fn', lead: 0.56, dur: 1.1,
       fn(ctx, u, before, after) {
         const go = s2(lin(0.08, 0.7, u));
         before(ctx);
@@ -456,7 +462,7 @@ export default (T) => [
         faded(ctx, s2(lin(0.42, 0.82, u)), after);
         const quad = quadBetween(PALM_STRIP, ROUGH_SIDE, go);
         const step = Math.round(go * 16) / 16;
-        faded(ctx, 1 - lin(0.84, 1, u), (c) => {
+        faded(ctx, lin(0, 0.12, u) * (1 - lin(0.84, 1, u)), (c) => {
           halo(c, ...pointBetween(quad[0], quad[2], 0.5), 420, '#ffcf52', 0.5 * (1 - go), { grain: 0.2 });
           form(c, quad, mixHex('#ffcf52', '#4a2a34', step), sh(quad[0][0], 0, quad[1][0], 0, mixHex('#fff3b0', '#a8705c', step), 0.7));
         });
@@ -480,8 +486,9 @@ export default (T) => [
           twoRows(c, t, { since: -1, hands: false, note: lin(s.b, s.b + 0.4, t) });
         });
         for (const row of [540, 0]) {
-          const [x, y] = pointBetween([1178, 236], [STRIKE_FROM.x, STRIKE_FROM.y + row], go);
-          within(ctx, (c) => c.rect(0, row ? mix(0, 545, go) : 0, W, row ? H : mix(H, 535, go)), (c) => striker(c, t, x, y, { roll: mix(-22, STRIKE_FROM.roll, go), size: mix(560, 330, go), elbow: pointBetween([2650, -420], [STRIKE_FROM.x + 990, STRIKE_FROM.y + 578 + row], s2(lin(0, 0.7, u))) }));
+          const lands = [STRIKE_FROM.x, row ? row + 356 : STRIKE_FROM.y];
+          const [x, y] = pointBetween([1217, 225.4 + 4 * Math.sin(1.7 * t)], lands, go);
+          within(ctx, (c) => c.rect(0, row ? mix(0, 545, go) : 0, W, row ? H : mix(H, 535, go)), (c) => striker(c, t, x, y, { roll: mix(-22, STRIKE_FROM.roll, go), size: mix(560, 330, go), numb: row ? lin(said(s, '2.23', 'numb'), said(s, '2.23', 'fingertips'), t) : 0, elbow: pointBetween([2650, -420], [lands[0] + 990, lands[1] + 578], s2(lin(0, 0.7, u))), big: mix(2.3, 2.55, go), light: go < 0.5 ? NIGHT_LIGHT : undefined }));
         }
       },
     },
@@ -502,7 +509,7 @@ export default (T) => [
         veil(ctx, '#0c0f38', s2(lin(0, 0.45, u)));
         faded(ctx, s2(lin(0.55, 0.95, u)), after);
         if (u > 0.96) return;
-        [[640, 222, 88], [566, 706, 88]].forEach(([x, y, h], i) => flame(ctx, mix(x, 840 + (i ? 1 : -1) * 346, go), mix(y, 557, go) - 60 * Math.sin(Math.PI * go) * (i ? 0.6 : 1), mix(h, 198, go), { t: t + mix(x, 0.02 * i, s2(lin(0.1, 0.8, u))), glow: lin(0, 0.3, u) * (1 - s2(lin(0.6, 0.94, u))) }));
+        [[640, 222, 88], [566, 706, 88]].forEach(([x, y, h], i) => faded(ctx, lin(0, 0.12, u), (c) => flame(c, mix(x, 840 + (i ? 1 : -1) * 346, go), mix(y, 557, go) - 60 * Math.sin(Math.PI * go) * (i ? 0.6 : 1), mix(h, 198, go) * mix(0.8, 1, lin(0, 0.2, u)), { t: t + mix(i ? 0 : x, 0.02 * i, s2(lin(0.1, 0.8, u))), glow: lin(0, 0.3, u) * (1 - s2(lin(0.6, 0.94, u))) })));
       },
     },
   },
@@ -521,12 +528,13 @@ export default (T) => [
     out: { // the smoke clears. It is your hand, and something shiny sits on the fingertips
       k: 'fn', lead: 0.5, dur: 1.3,
       fn(ctx, u, before, after, t, s) {
-        const go = s2(lin(0, 0.74, u));
+        const go = s2(lin(0.12, 0.8, u));
         const light = s2(lin(0.18, 0.62, u));
-        if (light < 1) sharpEyes(ctx, t, { rise: 1, up: 760 * go });
+        if (go <= 0) before(ctx);
+        else if (light < 1) sharpEyes(ctx, t, { rise: 1, up: 760 * go });
         faded(ctx, light, (c) => ringing(c, t, s, false));
         const [x, y, size] = [mix(1250, YOURS.x, go), mix(800 + 4 * Math.sin(1.3 * t), YOURS.y + 5 * Math.sin(1.2 * t), go), mix(520, YOURS.size, go)];
-        changeHand(ctx, x, y, size, s2(lin(0.1, 0.72, u)), {
+        if (go > 0) changeHand(ctx, x, y, size, s2(lin(0.12, 0.76, u)), {
           from: { look: TESTED }, to: { look: WHO.you.look }, edge: null, side: 'right', pose: POSE.open, yaw: mix(8, YOURS.yaw, go), roll: mix(8, YOURS.roll, go), elbow: [mix(1420, 330, go), 1900],
           l: mix(0.7, 0.05, go), r: mix(0.15, 1, go), top: mix(0.3, 0.45, go), shade: mix(0.85, 0.9, go),
         });
@@ -571,7 +579,7 @@ export default (T) => [
   {
     id: '2.28',
     draw(ctx, t, s) {
-      warmRings(ctx, t, { purr: t - s.a - 0.62, near: lin(s.w('no') - 0.55, s.w('camera') + 0.1, t) });
+      warmRings(ctx, t, { purr: t - s.a - 0.76, near: lin(s.w('no') - 0.55, s.w('camera') + 0.1, t) });
     },
     out: joins['2.28'],
   },
