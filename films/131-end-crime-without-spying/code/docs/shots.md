@@ -241,7 +241,7 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 6.09 | 10:59.2 | 2.5 | E | In nine out of ten cases, they had. | neun leuchten auf, YES. Die zehnte bleibt dunkel · 9 OF 10 | B* |
 | 6.10 | 11:01.8 | 1.9 | M | On average, six times. | ⇐ eine Mappe klappt zur Haustür auf. Sechsmal fährt ein Streifenwagenlicht über dieselbe Tür, vom Sommer bis in den Winter, 1 · 2 · 3 · 4 · 5 · 6 | N* |
 | 6.11 | 11:03.7 | 3.6 | M | Six times, somebody outside that home had known. | sechs Paar Stiefelabdrücke im Schnee führen zur Tür, und alle sechs führen wieder weg | B |
-| 6.12 | 11:07.3 | 3.2 | E | It's one city, and I can't tell you it's the same in yours. | ⇐ die Abdrücke werden Punkte auf einer Karte. Die USA als dunkle Fläche, eine einzige Stadt leuchtet, ONE CITY, um deinen Ort liegt ein Fragezeichen | N |
+| 6.12 | 11:07.3 | 3.2 | E | It's one city, and I can't tell you it's the same in yours. | ⇐ die Abdrücke werden Punkte auf einer Karte. Die USA als dunkle Fläche, darüber schwebt auf einem Teller das Modell einer Stadt (kein echter Ort), ONE CITY, um deinen Ort liegt ein Fragezeichen | N |
 | 6.13 | 11:10.4 | 3.3 | E | But in that city, these deaths were hardly a mystery. | in der einen Stadt gehen die Dächer auf wie Pappschachteln, unter jedem liegt ein Aktenzeichen | B |
 | 6.14 | 11:13.8 | 2.2 | M | What would a microphone have added? | ⇐ das Aktenzeichen steckt im Drahtkäfig eines Mikrofons. Riesiges Mikrofon hängt über der Tür mit den sechs Spuren, es ist überflüssig wie ein Regenschirm in der Wüste, Staub rieselt davon ab | N |
 | 6.15 | 11:15.9 | 1.7 | M | I showed this to the machines. | ⇐ das Mikrofon kippt zur Seite, dahinter die drei Scheiben. Du hältst die neun Mappen hoch, ihr Licht fällt den Scheiben ins Gesicht | N |
@@ -266,7 +266,7 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 6.34 | 12:45.5 | 4.5 | E | When he had to give a reason, he put down things like a missing child. | ⇐ der Streifenstapel hat ein Feld REASON. Darin steht missing child, die Buchstaben klappen um, dahinter steht nur sein eigener Schatten mit Blumen | N |
 | 6.35 | 12:50.0 | 2.0 | M | I gave Astra both facts. | ⇐ zwei Karteikarten in deinen Händen. Du legst sie vor die Astra-Scheibe | N |
 | 6.36 | 12:52.0 | 3.8 | E | The police had known about most of the women who were killed in that city. | Karte links: die Tür mit den sechs Spuren, THEY KNEW | B |
-| 6.37 | 12:55.7 | 4.0 | E | And officers had been accused of using the cameras to follow women. | Karte rechts: der Ärmel mit dem Faden, THEY WATCHED. Zwischen beiden Karten bleibt eine Lücke, so breit wie eine Tür | B |
+| 6.37 | 12:55.7 | 4.0 | E | And officers had been accused of using the cameras to follow women. | Karte rechts: der Ärmel mit dem Faden, ACCUSED. Zwischen beiden Karten bleibt eine Lücke, so breit wie eine Tür | B |
 | 6.38 | 12:59.8 | 3.3 | E | Astra wrote: “Those two facts change my mind. | ⇐ die Astra-Scheibe dreht sich einmal um sich selbst, auf der Rückseite steht der neue Satz. ASTRA: “Those two facts change my mind. | N* |
 | 6.39 | 13:03.1 | 2.5 | E | I previously put more detectives first. | auf ihrer Liste steht oben 1 MORE DETECTIVES. I previously put more detectives first. | B |
 | 6.40 | 13:05.6 | 2.4 | E | Now I put protection first.” | die Zeilen tauschen den Platz, 1 PROTECTION schiebt sich nach oben wie eine Hand unter einen Ellbogen. Now I put protection first.” | B* |

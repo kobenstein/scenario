@@ -449,20 +449,23 @@ const nach610 = wird(null, (ctx, u, A, B, t, s) => {
 // ══ 6.12 · die USA als dunkle Fläche auf dem Boden, eine Stadt leuchtet ══
 const karte12 = ([u, v]) => { const y = 150 + 640 * (v / 0.62) ** 1.12; const k = mix(0.8, 1.16, v / 0.62); return [960 + (u - 0.5) * 1480 * k, y]; };
 const USA12 = USA.map(karte12);
-const STADT12 = karte12([0.56, 0.235]);
+const STADT12 = [930, 318]; // ein Modell auf einem Teller, der über dem Land schwebt: kein echter Ort, die Stadt darf man nicht verorten
 const DU12 = karte12([0.2, 0.42]);
 function h612(ctx, t, s) {
   standbild(ctx, 's6 612 meer', (c) => {
     flaeche(c, '612 meer', -40, -40, W + 80, H + 80, (x, y) => 0.05 + 0.26 * fall(x, y, 1100, 420, 900, 0.6), NACHT_SCHIEFER, { grain: 0.4 });
   });
-  if (traeger !== 'land') land12(ctx);
+  if (traeger === 'land') return; // die Stadt und ihre Schrift kommen erst, wenn das Land liegt
+  land12(ctx);
   // die eine Stadt
   const [cx, cy] = STADT12;
   const an = s2(lin(s.r('6.12') - 0.35, s.w('one city') + 0.35, t));
-  halo(ctx, cx, cy, 430, '#ffcb70', 0.95 * an, { flat: 0.5 }); halo(ctx, cx, cy - 40, 210, OCK.licht, 0.8 * an);
-  strahl(ctx, [cx, cy], 16, [cx - 74, -40], [cx + 74, -40], { t, kraft: 0.55 * an, staub: 10, seed: 12 });
-  ctx.drawImage(stadt12(), cx - 80, cy - 78, 160, 100);
-  words(ctx, t, spoken(s.T, 'one city', 'city', s.a, { 'city,': 'CITY' }), cx + 110, cy + 24, { size: 104, color: '#ffe9b8' });
+  const hebt = 5 * Math.sin(t * 1.3);
+  form(ctx, (q) => q.ellipse(960, 590, 330, 84, 0, 0, 7), 'rgba(4,7,12,.4)'); // sein Schatten liegt mitten auf dem Land
+  halo(ctx, cx, cy, 560, '#ffcb70', 0.8 * an, { flat: 0.6 });
+  strahl(ctx, [cx, cy], 60, [cx - 190, -40], [cx + 190, -40], { t, kraft: 0.45 * an, staub: 10, seed: 12 });
+  ctx.drawImage(teller12(), cx - 260, cy - 210 + hebt, 520, 340);
+  words(ctx, t, spoken(s.T, 'one city', 'city', s.a, { 'city,': 'CITY' }), cx + 290, cy + 50, { size: 104, color: '#ffe9b8' });
   // du irgendwo sonst, um dich ein Fragezeichen
   const frage = s2(lin(s.w("can't") - 0.1, s.w("can't") + 0.5, t));
   const [dx, dy] = DU12;
@@ -481,14 +484,18 @@ const land12 = (ctx) => standbild(ctx, 's6 612 land', (c) => {
   for (let i = 1; i < 6; i++) strich(c, [karte12([0, i * 0.105]), karte12([1, i * 0.105 + 0.006])], 'rgba(8,12,18,.4)', 3);
   c.restore();
 });
+const teller12 = () => art('s6 612 teller', 520, 340, (c) => {
+  form(c, (q) => { q.ellipse(260, 240, 236, 62, 0, 0, Math.PI); q.lineTo(24, 214); q.ellipse(260, 214, 236, 62, 0, Math.PI, 0, true); q.closePath(); }, '#5a3d20', sh(24, 0, 300, 0, '#d19a4c', 0.6), sh(0, 310, 0, 250, '#23180f', 0.6));
+  form(c, (q) => q.ellipse(260, 212, 236, 62, 0, 0, 7), '#8d6433', orb(260, 200, 240, '#ffe0a0', 0.85));
+  c.drawImage(stadt12(), 60, 6, 400, 250);
+}, 1.4);
 const stadt12 = () => art('s6 612 stadt', 160, 100, (c) => { const random = prng(12); for (let i = 0; i < 26; i++) { const x = 16 + 124 * random(); const w = 9 + 9 * random(); const h = (18 + 46 * random()) * Math.exp(-(((x - 80) / 52) ** 2)) + 8; const y = 74 + 16 * random(); form(c, rect(x, y - h, w, h), '#c98a3a', sh(x, y - h, x + w, y, '#fff0b8', 0.8), sh(x + w, 0, x, 0, '#6b3f18', 0.6)); } }, 3);
 // 6.10 ⇒ 6.12: das Schneefeld zieht sich zum Umriss des Landes zusammen, die Tür wird die eine Stadt, die Spuren vergehen darin
 const nach612 = wird('land', (ctx, u, A, B, t, s) => {
-  const von = resample(rect(-60, -40, W + 120, H + 100), 160);
-  const ziel = passt(von, resample(orte('6.12', USA12, t, s), 160));
   const a = ort('6.10', [960, 300], t, s); const b = ort('6.12', STADT12, t, s);
   const e = q4(u);
-  const outline = von.map(([x, y], i) => [mix(x, ziel[i][0], e), mix(y, ziel[i][1], e)]);
+  const nah = Math.exp(mix(Math.log(4.4), 0, e)); const m0 = ort('6.12', [960, 440], t, s); // das Land ist erst so groß, dass es das ganze Bild füllt, dann fährt die Kamera weg: kein Verformen, keine Splitter an den Großen Seen
+  const outline = orte('6.12', USA12, t, s).map(([x, y]) => [m0[0] + (x - m0[0]) * nah, m0[1] + (y - m0[1]) * nah]);
   legt(ctx, B, [0, 0], [0, 0]);
   form(ctx, outline.map(([x, y]) => [x + 6 * e, y + 24 * e]), '#04070c');
   const deckt = s2(lin(0.16, 0.66, u));
@@ -497,7 +504,7 @@ const nach612 = wird('land', (ctx, u, A, B, t, s) => {
     if (u > 0.2) { const kk = Math.exp(mix(0, Math.log(0.86), e)); const m = [mix(a[0], b[0], e), mix(a[1], b[1], e)]; const [l, r2, o, un] = [m[0] - a[0] * kk, m[0] + (W - a[0]) * kk, m[1] - a[1] * kk, m[1] + (H - a[1]) * kk]; for (const [x, y, w, h] of [[-80, -80, l + 80, 1300], [r2, -80, W + 100 - r2, 1300], [l - 1, -80, r2 - l + 2, o + 80], [l - 1, un, r2 - l + 2, 1300]]) if (w > 0 && h > 0) box(c, x, y, w, h, y === un || x < 0 ? '#5d7383' : '#4b6172'); }
     if (deckt > 0) blass(c, deckt, (q) => { q.save(); const { k, f, d } = FAHRT['6.12'](t, s); q.translate(f[0] + d[0], f[1] + d[1]); q.scale(k, k); q.translate(-f[0], -f[1]); q.drawImage(land12Voll(), 0, 0); q.restore(); });
   });
-}, { lead: 0.5, dur: 1.15, an: 0.04, aus: 0.16 });
+}, { lead: 0.5, dur: 1.15, an: 0.04, aus: 0.24 });
 const land12Voll = () => art('s6 612 landvoll', W, H, (c) => { form(c, rect(0, 0, W, H), '#2f3f4e', orb(...STADT12, 620, '#8d6f45', 0.9), sh(140, 900, 700, 500, SCH.nacht, 0.75), sh(1800, 200, 1400, 400, SCH.nacht, 0.5)); });
 /** Punkte von `nach` so drehen, dass sie zu `von` passen */
 function passt(von, nach) {
@@ -545,7 +552,7 @@ function h613(ctx, t, s) {
 }
 const nach613 = wird(null, (ctx, u, A, B, t, s) => {
   const [x, y] = STADT12;
-  hinein(ctx, u, (c) => legt(c, A, [0, 0], [0, 0]), (c) => legt(c, B, [0, 0], [0, 0]), { von: circlePts(...ort('6.12', [x, y - 20], t, s), 86, 48), nach: [960, 520, 1500], rand: '#ffe0a0', rein: 0.22, auf: [0.06, 0.86] });
+  hinein(ctx, u, (c) => legt(c, A, [0, 0], [0, 0]), (c) => legt(c, B, [0, 0], [0, 0]), { von: circlePts(...ort('6.12', [x, y - 30], t, s), 150, 48), nach: [960, 520, 1500], rand: '#ffe0a0', rein: 0.22, auf: [0.06, 0.86] });
 }, { lead: 0.5, dur: 1.05, an: 0.03 });
 
 // ══ 6.14 · das Mikrofon über der Tür, überflüssig ══
@@ -594,7 +601,7 @@ function h615(ctx, t, s) {
   });
   const hoch = s2(lin(s.r('6.15') - 0.1, s.w('machines') + 0.1, t));
   const spricht = s2(lin(s.w('Claude') - 0.1, s.w('Claude') + 0.3, t));
-  const H15 = 590; const [fx, fy] = [1000, 968];
+  const H15 = 590; const [fx, fy] = [980, 968];
   const [hx, hy] = [fx + 0.3 * H15, fy - (0.56 + 0.2 * hoch) * H15];
   // das Licht der Mappen fällt den Scheiben ins Gesicht
   ki(ctx, 'chatgpt', 1420, 700, 74, { t, wach: 0.35 + 0.3 * hoch, name: 'unten', schrift: 30, licht: 0.5, dreh: -0.5 });
@@ -603,7 +610,7 @@ function h615(ctx, t, s) {
   halo(ctx, hx + 60, hy - 130, 520, '#ffc861', 0.75 * hoch);
   wurf(ctx, fx, fy, H15, [-250, -30], (c) => personS(c, 0, 0, 1000, { look: flatLook('#0a0e15'), hair: du.hair, t }), 0.45);
   // der Fächer aus neun Mappen steht in seinen erhobenen Händen
-  for (let i = 0; i < 9; i++) { ctx.save(); ctx.translate(hx - 6, hy - 0.16 * H15 * hoch + 8); ctx.rotate((i * mix(4, 11.4, hoch) - 30 * hoch) * RAD); ctx.drawImage(akte('ja', 0), -122, -330, 252, 203); ctx.restore(); }
+  for (let i = 0; i < 9; i++) { ctx.save(); ctx.translate(hx - 6, hy - 0.16 * H15 * hoch + 8); ctx.rotate(((i - 4) * mix(3, 8.4, hoch) - 8 * hoch) * RAD); ctx.drawImage(akte('ja', 0), -122, -216, 252, 203); ctx.restore(); }
   personS(ctx, fx, fy, H15, { ...du, t, arms: 'open', act: 0.4 + 0.6 * hoch, hold: 1, l: 0.15, r: 1, front: 0.6, shade: 0.75, nod: 0.25 * hoch });
   if (traeger === 'satz') return;
   type(ctx, 'CLAUDE:', 134, 196, { size: 40, font: 'sans', weight: 700, sp: 8, color: OCK.hell, a: spricht });
@@ -725,11 +732,11 @@ const nach619 = wird('rape', (ctx, u, A, B, t, s) => {
   const von = orte('6.17', rect(BLOCK17[1].x, BY17, 560, BH17), t, s); const nach = orte('6.19', rect(TOR19.x, TOR19.y, TOR19.w, TOR19.h), t, s);
   const R = von.map(([x, y], i) => [mix(x, nach[i][0], e), mix(y, nach[i][1], e)]);
   const g = (nach[1][0] - nach[0][0]) / (R[1][0] - R[0][0]);
-  const da = s2(lin(0.12, 0.62, u));
+  const da = s2(lin(0.4, 0.86, u)); // erst ist RAPE weg, dann erst kommt DETROIT: die zwei Wörter dürfen nie zusammen dastehen
   legt(ctx, A, [1310, 516], [mix(1310, 960, e), 516], 1 + 0.8 * e);
   if (da > 0) blass(ctx, da, (c) => { const [w, h] = [R[1][0] - R[0][0], R[2][1] - R[1][1]]; const [nw, nh] = [nach[1][0] - nach[0][0], nach[2][1] - nach[1][1]]; c.save(); c.translate(R[0][0], R[0][1]); c.scale(w / nw, h / nh); c.translate(-nach[0][0], -nach[0][1]); c.drawImage(B, 0, 0); c.restore(); });
-  const alt = 1 - s2(lin(0.2, 0.66, u));
-  if (alt > 0) blass(ctx, alt, (c) => { const [gx, gy] = [(R[1][0] - R[0][0]) / 560, (R[2][1] - R[1][1]) / BH17]; c.drawImage(kreideblock(1, ['RAPE']), R[0][0] - 40 * gx, R[0][1] - 40 * gy, 640 * gx, 720 * gy); form(c, [[R[0][0] - 36 * gx, R[0][1]], R[1], R[2], [R[3][0] - 36 * gx, R[3][1]]], 'rgba(8,12,19,.5)', sh(980, 0, 1580, 0, '#070a11', 0.6)); });
+  const alt = 1 - s2(lin(0.42, 0.88, u)); const wort = 1 - s2(lin(0.02, 0.26, u));
+  if (alt > 0) blass(ctx, alt, (c) => { const [gx, gy] = [(R[1][0] - R[0][0]) / 560, (R[2][1] - R[1][1]) / BH17]; for (const [z, k] of [[[], 1], [['RAPE'], wort]]) if (k > 0) blass(c, k, (q) => q.drawImage(kreideblock(1, z), R[0][0] - 40 * gx, R[0][1] - 40 * gy, 640 * gx, 720 * gy)); form(c, [[R[0][0] - 36 * gx, R[0][1]], R[1], R[2], [R[3][0] - 36 * gx, R[3][1]]], 'rgba(8,12,19,.5)', sh(980, 0, 1580, 0, '#070a11', 0.6)); });
   void g;
 }, { lead: 0.45, dur: 0.95, an: 0.13, aus: 0.08 });
 
@@ -879,11 +886,11 @@ const RAHMEN23 = [['CALL', 420], ['REPORT', 930], ['EXAM', 1440], ['WAIT', 1970]
 const [B23, H23, F23] = [330, 640, 870]; // Rahmen: Breite, Höhe, Boden
 const weg23 = (t, s) => { const [a, b] = [s.r('6.23') + 0.05, s.w('evidence') + 0.1]; const u = lin(a, b, t); const v = u < 0.9 ? u * 1.07 : 0.963 + 0.037 * Math.sin(((u - 0.9) / 0.1) * 1.5708); return mix(420, 1970, clamp(v)); };
 const kamera23 = (t, s) => { const x = weg23(t, s); const e = s2(lin(s.w('evidence') - 0.5, s.w('shelf') + 0.6, t)); return { x: mix(Math.max(840, x + 190), 1985, e), z: mix(1.2, 0.78, e), e }; };
-const welt23 = () => art('s6 623 welt', 3400, 1500, (c) => {
-  c.translate(100, 200);
-  flaeche(c, '623 wand', -100, -200, 3400, 1090, (x, y) => 0.12 + 0.3 * fall(x, y, 420, 560, 520) + 0.26 * fall(x, y, 930, 560, 460) + 0.2 * fall(x, y, 1440, 560, 420), NACHT_OCKER, { grain: 0.42 });
-  flaeche(c, '623 boden', -100, F23, 3400, 440, (x, y) => 0.14 + 0.5 * fall(x, y, 420, 900, 420, 0.4) + 0.42 * fall(x, y, 930, 900, 400, 0.4) + 0.32 * fall(x, y, 1440, 900, 380, 0.4), NACHT_OCKER, { grain: 0.45 });
-  form(c, rect(-100, F23 - 6, 1790, 8), '#0a0f16', sh(0, F23 - 7, 0, F23 + 3, '#8d7550', 0.5));
+const welt23 = () => art('s6 623 welt', 4400, 1500, (c) => {
+  c.translate(1100, 200);
+  flaeche(c, '623 wand', -1100, -200, 4400, 1090, (x, y) => 0.12 + 0.3 * fall(x, y, 420, 560, 520) + 0.26 * fall(x, y, 930, 560, 460) + 0.2 * fall(x, y, 1440, 560, 420), NACHT_OCKER, { grain: 0.42 });
+  flaeche(c, '623 boden', -1100, F23, 4400, 440, (x, y) => 0.14 + 0.5 * fall(x, y, 420, 900, 420, 0.4) + 0.42 * fall(x, y, 930, 900, 400, 0.4) + 0.32 * fall(x, y, 1440, 900, 380, 0.4), NACHT_OCKER, { grain: 0.45 });
+  form(c, rect(-1100, F23 - 6, 2790, 8), '#0a0f16', sh(0, F23 - 7, 0, F23 + 3, '#8d7550', 0.5));
   // die Regalwand rechts: Fach an Fach, das von WAIT ist leer
   form(c, rect(1690, -200, 1700, 1500), '#0d141d');
   for (let r = -2; r < 2; r++) for (let k = -1; k < 4; k++) {
@@ -915,7 +922,7 @@ const teil23 = (ctx, i, vorn) => {
 function h623(ctx, t, s) {
   const { x, z, e } = kamera23(t, s);
   ctx.save(); ctx.translate(960, 520); ctx.scale(z, z); ctx.translate(-x, -520);
-  ctx.drawImage(welt23(), -100, -200, 3400, 1500);
+  ctx.drawImage(welt23(), -1100, -200, 4400, 1500);
   for (let i = 0; i < 3; i++) teil23(ctx, i, false);
   form(ctx, rect(1783, F23 - H23, 374, H23), '#1b1612', orb(1970, F23 - 300, 420, '#c88a3e', 0.85 * (1 - 0.55 * e)));
   const px = weg23(t, s);
@@ -937,9 +944,18 @@ function h623(ctx, t, s) {
 // 6.22 ⇒ 6.23: durch die mittlere Schachtel hindurch, die Person darin dreht sich um und geht los
 const nach623 = wird(null, (ctx, u, A, B, t, s) => {
   const { z } = kamera21(t, s); const { x, z: z3 } = kamera23(t, s);
-  const [bx, by] = [960, 500]; const [w, h] = [WAND21.w * z, 0.52 * WAND21.w * z];
-  hinein(ctx, u, (c) => legt(c, A, [0, 0], [0, 0]), (c) => legt(c, B, [0, 0], [0, 0]), { von: rect(bx - w / 2, by + 0.31 * WAND21.w * z - h, w, h), nach: [960 + (weg23(t, s) - x) * z3, 520 + (F23 - 300 - 520) * z3, 1130], rand: '#ffe0a0', rein: 0.3, auf: [0.06, 0.85] });
-}, { lead: 0.5, dur: 1.05, an: 0.03 });
+  const [w, h] = [WAND21.w * z, 0.52 * WAND21.w * z]; const [ax, ay] = [960, 500 + 0.31 * WAND21.w * z - h / 2];
+  const [bx, by] = [960 + (weg23(t, s) - x) * z3, 520 + (F23 - 290 - 520) * z3];
+  const e = s2(u); const [cx, cy] = [mix(ax, bx, e), mix(ay, by, e)];
+  const klein = (0.8 * h) / (590 * z3); // sie ist so groß wie der Mensch in der Schachtel und bleibt immer ganz in der Öffnung
+  const kB = Math.exp(mix(Math.log(klein), 0, e)); const kA = kB / klein;
+  const voll = Math.max(1, (2 * Math.max(cx, W - cx) + 40) / (w * kA), (2 * Math.max(cy, H - cy) + 40) / (h * kA));
+  const g = kA * Math.exp(Math.log(voll) * s2(lin(0.1, 0.78, u)));
+  legt(ctx, A, [ax, ay], [cx, cy], kA);
+  const loch = rect(cx - (w * g) / 2, cy - (h * g) / 2, w * g, h * g);
+  blass(ctx, s2(lin(0, 0.24, u)), (o) => drin(o, loch, (c) => { c.translate(cx, cy); c.scale(kB, kB); c.translate(-bx, -by); h623(c, t, s); }));
+  blass(ctx, s2(lin(0, 0.1, u)) * (1 - s2(lin(0.5, 0.78, u))), (c) => strich(c, [...loch, loch[0]], '#ffe0a0', 5 + 5 * u));
+}, { lead: 0.5, dur: 1.05, an: 0.03, aus: 0.02, abB: 0.97 });
 
 // ══ 6.24 · die Forscherin geht hinein, zieht eine Karte, darauf steht ein einziger Strich ══
 const S24 = stage({ x: -0.5, h: 1.75, d: 5, yh: 400, f: 1500 });
@@ -975,14 +991,14 @@ function h624(ctx, t, s) {
     ctx.save(); ctx.translate(mix(1990, kx + kw / 2, raus), mix(300, ky + kh / 2, raus)); ctx.rotate(0.16 * (1 - raus)); ctx.transform(mix(0.3, 1, raus), 0, 0, 1, 0, 0);
     halo(ctx, 0, 0, 640, '#ffe0a0', 0.45 * raus);
     form(ctx, rect(-kw / 2 + 16, -kh / 2 + 20, kw, kh), 'rgba(4,7,11,.55)');
-    ctx.drawImage(art('s6 624 karte', kw, Math.round(kh), (c) => { form(c, rect(0, 0, kw, kh), '#e9dcba', sh(0, 0, kw * 0.7, kh * 0.6, '#fff9e6', 0.9), sh(kw, kh, kw * 0.5, kh * 0.5, '#a08a68', 0.6)); form(c, rect(0, 58, kw, 4), 'rgba(150,84,60,.55)'); for (let y = 108; y < kh - 10; y += 46) form(c, rect(0, y, kw, 3), 'rgba(80,110,130,.4)'); form(c, (q) => q.arc(kw / 2, 30, 13, 0, 7), '#1b232d'); }), -kw / 2, -kh / 2, kw, kh);
+    ctx.drawImage(art('s6 624 karte', kw, Math.round(kh), (c) => { form(c, rect(0, 0, kw, kh), '#e9dcba', sh(0, 0, kw * 0.7, kh * 0.6, '#fff9e6', 0.9), sh(kw, kh, kw * 0.5, kh * 0.5, '#a08a68', 0.6)); form(c, rect(0, 58, kw, 4), 'rgba(150,84,60,.55)'); for (let y = 108; y < kh - 10; y += 46) form(c, rect(0, y, kw, 3), 'rgba(80,110,130,.4)'); for (const x of [40, kw - 40]) form(c, (q) => q.arc(x, 30, 11, 0, 7), '#1b232d'); }), -kw / 2, -kh / 2, kw, kh);
     const zug = lin(s.w('why') - 0.12, s.w('why') + 0.2, t);
-    if (zug > 0) { const line = [[-14, -92], [-4, -20], [-10, 50], [4, 132]]; const l2 = spline(line, 12); strich(ctx, l2.slice(0, Math.max(2, Math.ceil(l2.length * zug))), '#2a2230', 15); }
-    const O = { pose: POSE.fold, side: 'right', yaw: 160, pitch: 0, roll: -58, look: CAMPBELLS.look, l: 0.9, r: 0.2, top: 0.3, shade: 0.8 };
-    void O;
+    if (zug > 0) { const line = [[34, -96], [16, -26], [-2, 46], [-30, 128]]; const l2 = spline(line, 12); strich(ctx, l2.slice(0, Math.max(2, Math.ceil(l2.length * zug))), '#2a2230', 15); }
+    ctx.drawImage(hand24(), kw / 2 - 40 - 500, kh / 2 - 74 - 420, 1100, 1000); // ihre Hand hält die Karte an der Ecke
     ctx.restore();
   }
 }
+const hand24 = () => art('s6 624 hand', 1100, 1000, (c) => { const o = { pose: POSE.pinch3, side: 'right', yaw: 176, pitch: 24, roll: -40, look: CAMPBELLS.look, l: 0.85, r: 0.2, top: 0.5, shade: 0.8, sleeve: 30 }; const g = handAt(500, 420, 400, o).grip; hand(c, 1000 - g.x, 840 - g.y, 400, { ...o, elbow: [1000, 1300] }); });
 const FAHRT24 = (t, s) => { const u = lin(s.r('6.24') - 1, s.r('6.25') + 0.5, t); return { k: mix(1.02, 1.22, u), d: [0, 0] }; };
 // 6.23 ⇒ 6.24: die Kamera fährt durch die dunkle Regalwand in den Gang dahinter
 const nach624 = wird(null, (ctx, u, A, B, t, s) => {
@@ -1022,16 +1038,6 @@ function h626(ctx, t, s) {
     for (const y of [150, 420, 690]) form(c, rect(1500, y, 470, 5), 'rgba(7,10,16,.45)');
   });
   papiersturm(ctx, t, AUGE26, { n: 120, tempo: 0.4, tief: [0, 0.6], seed: 5 });
-  // der Zettel am Pfeiler, seine Ecke flattert
-  const flap = Math.sin(t * 13) * 10 + Math.sin(t * 7.3) * 6;
-  form(ctx, [[1536, 214], [1892, 206], [1896 + flap, 430], [1540, 440]], 'rgba(8,10,16,.5)');
-  form(ctx, [[1528, 204], [1884, 196], [1886 + flap * 0.4, 380], [1846 + flap, 432 + flap * 0.5], [1532, 430]], '#ecdfc0', sh(1520, 200, 1800, 380, '#fffaea', 0.85), sh(1890, 440, 1760, 340, '#a08a68', 0.6));
-  form(ctx, [[1886 + flap * 0.4, 380], [1846 + flap, 432 + flap * 0.5], [1838, 378]], '#b7a37e');
-  for (const [x, y] of [[1522, 192], [1858, 184]]) form(ctx, [[x, y], [x + 46, y + 4], [x + 40, y + 28], [x - 6, y + 24]], 'rgba(214,190,130,.9)');
-  ctx.save(); ctx.translate(1552, 296); ctx.rotate(-0.022);
-  const wort = s2(lin(s.w('Kym') - 0.15, s.w('Kym') + 0.25, t));
-  type(ctx, 'KYM WORTHY', 0, 6, { size: 58, weight: 700, color: '#1d2530', a: wort }); type(ctx, 'PROSECUTOR', 2, 74, { size: 32, font: 'sans', weight: 700, sp: 6, color: '#5a4630', a: wort });
-  ctx.restore();
   // sie
   const ph = (t - s.r('6.26')) * 0.62;
   halo(ctx, 1110, 520, 520, '#ffdc96', 0.5);
@@ -1046,6 +1052,16 @@ function h626(ctx, t, s) {
     traegt26(ctx, xx, yy, h, { ...crowd(wer), l: x > 1400 ? 1 : 0.15, r: x > 1400 ? 0.1 : 1 }, t, p, x > 1400 ? -1 : 1, 0.38 * h, '');
   });
   papiersturm(ctx, t, AUGE26, { n: 22, tempo: 0.4, tief: [0.8, 1], seed: 41, gross: 1.25 });
+  // der Zettel am Pfeiler, seine Ecke flattert. Er liegt vor allen Blättern: ihr Name bleibt frei
+  const flap = Math.sin(t * 13) * 10 + Math.sin(t * 7.3) * 6;
+  form(ctx, [[1536, 214], [1892, 206], [1896 + flap, 430], [1540, 440]], 'rgba(8,10,16,.5)');
+  form(ctx, [[1528, 204], [1884, 196], [1886 + flap * 0.4, 380], [1846 + flap, 432 + flap * 0.5], [1532, 430]], '#ecdfc0', sh(1520, 200, 1800, 380, '#fffaea', 0.85), sh(1890, 440, 1760, 340, '#a08a68', 0.6));
+  form(ctx, [[1886 + flap * 0.4, 380], [1846 + flap, 432 + flap * 0.5], [1838, 378]], '#b7a37e');
+  for (const [x, y] of [[1522, 192], [1858, 184]]) form(ctx, [[x, y], [x + 46, y + 4], [x + 40, y + 28], [x - 6, y + 24]], 'rgba(214,190,130,.9)');
+  ctx.save(); ctx.translate(1552, 296); ctx.rotate(-0.022);
+  const wort = s2(lin(s.w('Kym') - 0.15, s.w('Kym') + 0.25, t));
+  type(ctx, 'KYM WORTHY', 0, 6, { size: 58, weight: 700, color: '#1d2530', a: wort }); type(ctx, 'PROSECUTOR', 2, 74, { size: 32, font: 'sans', weight: 700, sp: 6, color: '#5a4630', a: wort });
+  ctx.restore();
 }
 /** Clip ⇒ 6.26: das Bild schließt sich genau in das Etikettfeld der Schachtel auf ihrer Schulter */
 const ausClip = {
@@ -1144,9 +1160,13 @@ const nach627 = wird(null, (ctx, u, A, B, t, s) => {
   const [bx, by] = ort('6.26', [KARTON26.x, KARTON26.y + 20], t, s);
   const q = q4(u);
   const f = c3i(lin(0, 0.62, u));
-  const neu = s2(lin(0.28, 0.62, u));
   legt(ctx, A, [bx, by], [mix(bx, DET27[0], q), mix(by, DET27[1], q)], 1 + 1.3 * q);
-  if (neu > 0) legt(ctx, B, DET27, DET27, mix(1.5, 1, c3o(lin(0.28, 1, u))), neu);
+  const y0 = mix(H + 160, -200, q4(lin(0.08, 0.86, u))); // die Karte schiebt sich als Blatt von unten herauf, niemand scheint durch
+  if (y0 < H + 150) {
+    form(ctx, [[-20, y0 - 60], [W + 20, y0 - 150], [W + 20, y0 - 10], [-20, y0 + 80]], null, sh(960, y0 + 40, 960, y0 - 100, '#04070b', 0.7));
+    drin(ctx, [[-20, y0 + 70], [W + 20, y0 - 20], [W + 20, H + 20], [-20, H + 20]], (c) => legt(c, B, DET27, DET27, mix(1.25, 1, c3o(lin(0.08, 1, u)))));
+    strich(ctx, [[-20, y0 + 70], [W + 20, y0 - 20]], '#e0b46e', 7);
+  }
   // die Schachtel fliegt
   const auf = lin(0.5, 0.7, u); const klein = 1 - s2(lin(0.72, 0.98, u));
   if (klein > 0) { ctx.save(); ctx.translate(mix(bx, DET27[0], q), mix(by, DET27[1] + 30, f) - 170 * Math.sin(Math.PI * clamp(u / 0.62))); ctx.rotate(0.5 * Math.sin(Math.PI * clamp(u / 0.62))); schachtel(ctx, 0, 0, mix(KARTON26.w, 150, q) * (0.3 + 0.7 * klein), { etikett: '', tiefe: 0.16, dach: 0.1 + 0.4 * q, auf, glimm: auf, t, ton: ['#cfc0a0', '#fff0cc', '#7d7468', '#3f3a3c'] }); ctx.restore(); }
@@ -1485,7 +1505,7 @@ const SCHEIBE35 = { x: 960, y: 300, r: 168 };
 const papier35 = (c, w, h) => { form(c, rect(12, 16, w, h), 'rgba(4,7,12,.5)'); form(c, rect(0, 0, w, h), '#dccfae', sh(0, 0, w * 0.7, h * 0.6, '#fff6dc', 0.85), sh(w, h, w * 0.4, h * 0.5, '#9a8768', 0.65)); form(c, rect(0, 0, w, 14), SCH.grund); };
 const karte35 = (i) => art(`s6 635 karte ${i}`, 680, 600, (c) => {
   c.translate(24, 24); const { w, h } = KARTE35[i]; papier35(c, w, h);
-  type(c, i ? 'THEY WATCHED' : 'THEY KNEW', w / 2, h - 44, { size: 74, align: 'center', color: '#1f2733' });
+  type(c, i ? 'ACCUSED' : 'THEY KNEW', w / 2, h - 44, { size: 74, align: 'center', color: '#1f2733' });
   c.save(); c.beginPath(); c.rect(30, 42, w - 60, 366); c.clip(); c.translate(30, 42);
   if (!i) { // die Tür mit den sechs Spuren
     form(c, rect(0, 0, 560, 366), '#2c3c4b', orb(280, 160, 330, '#7d6a4c', 0.7)); for (let y = 6; y < 190; y += 20) box(c, 0, y, 560, 3, 'rgba(7,10,16,.45)');
@@ -1502,7 +1522,7 @@ const karte35 = (i) => art(`s6 635 karte ${i}`, 680, 600, (c) => {
   }
   c.restore();
 }, 1.25);
-const legt35 = (i, t, s) => { const a = i ? s.w('facts') - 0.62 : s.r('6.35') - 0.42; return c3o(lin(a, a + 0.62, t)); };
+const schub35 = (t, s) => 46 * (1 - q4(lin(s.r('6.35') + 0.72, s.r('6.35') + 1.3, t))); // die Karten liegen schon da, du schiebst sie Astra hin
 const HAND35 = (i) => ({ pose: POSE.flat, side: i ? 'right' : 'left', yaw: 180, pitch: -6, roll: i ? -26 : 26, look: WHO.du.look, l: i ? 0.9 : 0.3, r: i ? 0.3 : 0.9, top: 0.5, shade: 0.8, sleeve: 46 });
 const hand35 = (i) => art(`s6 635 hand ${i}`, 1000, 1100, (c) => hand(c, 500, 480, 430, { ...HAND35(i), elbow: i ? [800, 1300] : [200, 1300] }), 1);
 function h635(ctx, t, s) {
@@ -1515,19 +1535,18 @@ function h635(ctx, t, s) {
   if (traeger !== 'scheibe') ki(ctx, 'chatgpt', SCHEIBE35.x, SCHEIBE35.y, SCHEIBE35.r, { t, wach: 0.4 + 0.6 * da, denkt: 0.8 * liest, name: 'unten', schrift: 46, dreh: mix(0, -0.35, s2(lin(s.r('6.36') - 0.1, s.r('6.36') + 0.4, t))) + 0.7 * s2(lin(s.r('6.37') - 0.1, s.r('6.37') + 0.5, t)) });
   [0, 1].forEach((i) => {
     if (traeger === 'karten' || traeger === 'scheibe') return;
-    const u = legt35(i, t, s); if (u <= 0) return;
     const { x, y, w, h } = KARTE35[i]; const seite = i ? 1 : -1;
     const hell = i ? s2(lin(s.r('6.37') - 0.1, s.r('6.37') + 0.4, t)) : s2(lin(s.r('6.36') - 0.1, s.r('6.36') + 0.4, t));
-    const [cx, cy] = [x + w / 2 + seite * 260 * (1 - u), y + h / 2 + 860 * (1 - u)];
+    const [cx, cy] = [x + w / 2, y + h / 2 + schub35(t, s)];
     if (hell > 0) halo(ctx, cx, cy, 560, i ? '#4fc8e6' : '#ffd591', 0.42 * hell * (i ? 1 : 1 - 0.65 * s2(lin(s.r('6.37') - 0.1, s.r('6.37') + 0.4, t))));
     const ruhe = i ? s2(lin(s.r('6.36') - 0.1, s.r('6.36') + 0.4, t)) * (1 - hell) : s2(lin(s.r('6.37') - 0.1, s.r('6.37') + 0.4, t));
     const vor = 1 + 0.06 * hell * (1 - ruhe) - 0.05 * ruhe;
-    ctx.save(); ctx.translate(cx, cy - 10 * (vor - 1) * 10); ctx.rotate(seite * (0.2 * (1 - u) + 0.012 * (2 - vor))); ctx.scale(vor, vor); ctx.drawImage(karte35(i), -w / 2 - 24, -h / 2 - 24, 680, 600);
+    ctx.save(); ctx.translate(cx, cy - 10 * (vor - 1) * 10); ctx.rotate(seite * 0.012 * (2 - vor)); ctx.scale(vor, vor); ctx.drawImage(karte35(i), -w / 2 - 24, -h / 2 - 24, 680, 600);
     if (ruhe > 0) form(ctx, rect(-w / 2, -h / 2, w, h), `rgba(10,15,23,${(Math.round(ruhe * 10) / 10) * 0.42})`);
     ctx.restore();
-    // deine Hand legt sie hin und lässt los
-    const los = c3i(lin(0, 1, (t - (i ? s.w('facts') : s.r('6.35') + 0.25)) / 0.75));
-    if (los < 1) ctx.drawImage(hand35(i), cx + seite * 218 - 500 + seite * 240 * los, cy + 210 - 480 + 640 * los, 1000, 1100);
+    // deine Hände schieben beide zugleich vor und ziehen sich zurück
+    const los = Math.max(1 - c3o(lin(s.r('6.35') + 0.34, s.r('6.35') + 0.78, t)), c3i(lin(s.r('6.35') + 1.34, s.r('6.35') + 2, t)));
+    if (los < 1) ctx.drawImage(hand35(i), cx + seite * 268 - 500 + seite * 200 * los, cy + 262 - 480 + 640 * los, 1000, 1100);
   });
 }
 // 6.34 ⇒ 6.35: das Formular reißt nicht, es teilt sich: links und rechts bleibt je eine Karte, dazwischen taucht die Scheibe auf
@@ -1538,12 +1557,12 @@ const nach635 = wird('karten', (ctx, u, A, B, t, s) => {
   const dunkel = 1 - s2(lin(0.05, 0.6, u));
   if (dunkel > 0) blass(ctx, dunkel, (c) => { c.save(); c.beginPath(); c.rect(-10, -10, W + 20, H + 20); c.rect(Z[0][0], Z[0][1], Z[1][0] - Z[0][0], Z[2][1] - Z[1][1]); c.clip('evenodd'); c.drawImage(A, 0, 0); c.restore(); });
   [0, 1].forEach((i) => {
-    const { x, y, w, h } = KARTE35[i]; const [a, b] = orte('6.35', [[x, y], [x + w, y + h]], t, s);
+    const { x, y, w, h } = KARTE35[i]; const [a, b] = orte('6.35', [[x, y + schub35(t, s)], [x + w, y + h + schub35(t, s)]], t, s);
     const m = (Z[0][0] + Z[1][0]) / 2; const [p, q] = i ? [[m, Z[0][1]], Z[2]] : [Z[0], [m, Z[2][1]]];
     const R = [mix(p[0], a[0], e), mix(p[1], a[1], e), mix(q[0], b[0], e), mix(q[1], b[1], e)];
     const [rw, rh] = [R[2] - R[0], R[3] - R[1]];
     form(ctx, rect(R[0] + 12 * e, R[1] + 16 * e, rw, rh), 'rgba(4,7,12,.5)');
-    drin(ctx, rect(R[0], R[1], rw, rh), (c) => { c.save(); c.translate(R[0], R[1]); c.scale(rw / (q[0] - p[0]), rh / (q[1] - p[1])); c.translate(-p[0], -p[1]); c.drawImage(A, 0, 0); c.restore(); const f = s2(lin(0.4, 0.62, u)); if (f > 0) blass(c, f, (z) => z.drawImage(karte35(i), R[0] - (24 * rw) / w, R[1] - (24 * rh) / h, (680 * rw) / w, (600 * rh) / h)); });
+    drin(ctx, rect(R[0], R[1], rw, rh), (c) => { c.save(); c.translate(R[0], R[1]); c.scale(rw / (q[0] - p[0]), rh / (q[1] - p[1])); c.translate(-p[0], -p[1]); c.drawImage(A, 0, 0); c.restore(); const f = q4(lin(0.3, 0.72, u)); if (f > 0) drin(c, rect(R[0] - 4, R[1] - 4, rw + 8, (rh + 8) * f), (z) => z.drawImage(karte35(i), R[0] - (24 * rw) / w, R[1] - (24 * rh) / h, (680 * rw) / w, (600 * rh) / h)); });
   });
 }, { lead: 0.45, dur: 1.0, an: 0.03, aus: 0.06 });
 
@@ -1582,7 +1601,9 @@ function planken38(ctx, t, s) {
 }
 const satz38 = (ctx, t, s) => {
   const { x, y, r } = RUECK38; const L = x - 0.645 * r; const size = 64;
-  type(ctx, 'ASTRA:', L + 4, y - 0.6 * r + 8, { size: 38, font: 'sans', weight: 700, sp: 7, color: CY.licht, a: lin(s.w('Those') - 0.45, s.w('Those') - 0.2, t) });
+  const da = lin(s.w('Those') - 0.45, s.w('Those') - 0.2, t);
+  if (da > 0) blass(ctx, da, (c) => ki(c, 'chatgpt', L + 44, y - 0.6 * r - 22, 42, { t, wach: 1 }));
+  type(ctx, 'ASTRA', L + 104, y - 0.6 * r - 24, { size: 38, font: 'sans', weight: 700, sp: 6, color: CY.licht, a: da }); type(ctx, 'CHATGPT', L + 104, y - 0.6 * r + 10, { size: 25, font: 'sans', weight: 700, sp: 4, color: '#bfe6f0', a: da });
   const T = (a, b, nach, W_) => { const list = spoken(s.T, a, b, nach); return W_.map((w, i) => ({ w, t: list[i].t })); };
   const z = (list, k, color) => words(ctx, t, list, L - (k === 0 ? widthOf(ctx, '“', { size }) : 0), y - 0.6 * r + 92 + k * 78, { size, color, gap: 0.23 });
   z(T('Those', 'facts', s.a - 0.3, ['“Those', 'two', 'facts']), 0, P.cream); z(T('change', 'mind', s.w('Those'), ['change', 'my', 'mind.']), 1, P.cream);
@@ -1658,7 +1679,7 @@ function h641(ctx, t, s) {
   if (traeger !== 'planken') { pfosten41(ctx, -1); pfosten41(ctx, 1); }
   // sie steht auf der Schwelle, eine Hand am Rahmen, und schaut hinaus
   const h = 566; const [px, py] = [960, y1 + 4];
-  wurf(ctx, px, py, h, [40, 190], (c) => personF(c, 0, 0, 1000, { look: flatLook('#0c0f15'), hair: 'bun', back: 1 }), 0.6);
+  form(ctx, [[px - 78, py - 2], [px + 78, py - 2], [px + 176, 1130], [px - 156, 1130]], null, sh(0, py - 40, 0, 1120, '#0c0f15', 0.85)); // ihr Schatten fällt weich auf uns zu
   const sucht = 0.5 * Math.sin(clamp((t - s.r('6.41')) / 3.2) * 6.283);
   personF(ctx, px, py, h, { ...WHO.doorwoman, t, back: 1, away: 0.86, turn: 0.55 * sucht, l: 0.85, r: 1, shade: 0.85 });
   // die Kamera an der Decke glotzt auf sie herunter

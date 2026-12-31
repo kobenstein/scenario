@@ -378,3 +378,137 @@ Knoten in 4.09 · gebückte Figur in 4.12 · Zettel steht vor dem Wort (7:42) ·
 Fingerschrift im Staub · Papierberg · LESS CRIME auf der Schnittkante · Straße im Schuhkarton · ND CRIME · Balkentafel · Blase und Tür in 4.18 · home. als Kulisse · DANGER endet an der Tür · zehn Frauen · Haus als Festung · Schloss mit zwölf Riegeln · Kuverts im Schnee · Tür mit Tuch.
 
 **Danach:** kein Muss offen. Station 5 sollte ihre Stellen mit der Klinke (5.01 und 5.25) kurz ansehen. Ehrlich geschätzt knapp 8. Teuerste Stelle ist 7:26 mit rund 520 ms je Bild in 1080p, 4.02 → 4.03 und 4.10 → 4.11 brauchen rund 375 ms. `pruefen.mjs` ist nach den Änderungen nicht gelaufen. Die Note muss jemand anderer geben.
+
+## Station 3, Runde 2
+Geprüft: frischer Bogen der ganzen Station und die sechs geänderten Stellen, erst ohne Ton, dann gegen MOTIVE.md, dann gegen die Referenzbilder. Die Noten standen, bevor Runde 1 gelesen wurde.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil | 8 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 8 |
+| Übergänge | 8 |
+| Abwechslung | 7,5 |
+| **Gesamt** | **8** |
+
+### Muss
+Keines gefunden. Die 14 Punkte aus Runde 1 sind an den angesehenen Stellen erledigt.
+
+### Kann (offen)
+Viel Orange am Stück, das ist die schwächste Eigenschaft der Station · die Verwandlungen kosten 260 bis 310 ms je Bild in 1080p.
+
+### Bleibt so
+Alles aus Runde 1, dazu die Hausecke in 3.09 → 3.10 und der Kreis, aus dem die fünf aufstehen.
+
+**Danach:** nichts geändert. Gemessen mit `pruefen.py` über Station 3 und 4 zusammen: Bewegung 0,71 (Soll 0,8 bis 1,8), Helligkeit 90, zwei harte Schnitte. Es bleibt bei 8.
+
+## Station 4, Runde 2
+Geprüft: frischer Bogen und die fünf geänderten Stellen, gleiche Reihenfolge.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil | 8 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 8 |
+| Übergänge | 7,5 |
+| Abwechslung | 8 |
+| **Gesamt** | **8** |
+
+### Muss
+Keines gefunden. Die gemeldeten Sprünge 7:22.5, 7:57.4 und 8:23.2 sind Kanten, die schnell durchs Bild ziehen.
+
+### Kann (offen)
+7:50.4 kurz doppelter Staub und Kreidezeilen beim Tafelwechsel · 8:05.5 die Blase ist beim Hineinfahren halb durchsichtig · Zaunpfähle im Schnee kurz wirr · 7:26 mit rund 520 ms je Bild die teuerste Stelle.
+
+### Bleibt so
+Alles aus Runde 1, dazu Himmelsband (7:22), Tuchbahn (7:26), Bordstein (8:15) und Schneewehe (8:31).
+
+**Danach:** nichts geändert. Es bleibt bei 8.
+
+## Station 5, Runde 1
+Geprüft: Vorschau 8:47 bis 10:34, erst ohne Ton, dann gegen MOTIVE.md, dann gegen die Referenzbilder.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil | 8 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 7 |
+| Abwechslung | 8 |
+| **Gesamt** | **7,5** |
+
+### Die fünf schwächsten Szenen
+1. **5.04 → 5.06 · 9:01.3:** Zwei Bilder liegen durchsichtig übereinander.
+2. **5.17 → 5.18 · 9:38.1:** Durchsichtige Leute, das Claude-Zeichen liegt über der Astra-Stube.
+3. **5.25 · 10:03.6:** Ein Bett im dunklen Kinderzimmer, bei diesem Thema falsch.
+4. **5.30, 5.31 · 10:17:** Leere Wand mit Text.
+5. **5.35 · 10:31:** Gelbes Tuch vor gelbem Mantel.
+
+### Muss
+| | Stelle | Status |
+|---|---|---|
+| 1 | Naht 4.30 → 5.01: Tuch anders gebunden, die Umschläge wirken wie Finger (8:47) | behoben: Klinke und Tuch liegen deckungsgleich, du ziehst das Tuch auf, dann liest man die vier Wörter |
+| 2 | 5.03 → 5.04: Scheiben scheinen durch (8:56.2) | behoben: die Hallenwand senkt sich als Kulisse |
+| 3 | 5.04 → 5.06: Doppelbild (9:01.3 bis 9:01.7) | behoben: die Tischkante steigt durchs Bild |
+| 4 | 5.17 → 5.18: durchsichtige Leute (9:38.1 bis 9:38.8) | behoben: Hauswand mit Pfosten wischt durch |
+| 5 | 5.20 → 5.21: Rahmen springt (9:48.6), Überblendung mit NO. | behoben: die Flurwand schiebt sich vom Rahmen aus vor |
+| 6 | 5.25: Bett im dunklen Kinderzimmer (10:03.6) | behoben: Hocker mit Ball und Klötzen, derselbe wie in 5.27 |
+| 7 | 5.29 → 5.30: Tür über Tür mit Text (10:16.8) | behoben |
+| 8 | 5.32 → 5.33: durchsichtiges Etikett und Laden (10:24.2) | behoben |
+| 9 | 5.15, 5.18, 5.19: grüner Ärmel, Manteltöne bekannter Figuren | behoben: Pflaume, Leute aus `crowd()` |
+| 10 | 5.35: gelb auf gelb (10:31 bis 10:34) | behoben: die vier Wörter auf dem Tuch, dunkler Rand, Mantel dunkler |
+| 11 | Zu ruhig (Prüfer 0,56) | teilweise: größere Fahrten in 5.15, 5.17, 5.30, jetzt 0,67. Soll wäre 0,8, die stillen Zeilen 5.21 bis 5.23 und 5.34 ziehen den Wert gewollt herunter |
+
+### Kann (offen)
+Winziger Mantelruck beim Aufstehen (9:41.0) · die Klinke in 5.28 drückt sich selbst, das Kind wird bewusst nicht gezeigt · die Schnur zum Haken aus 4.30 fehlt nach dem Schnitt · das Haus im Schnitt kommt mehrfach vor (5.07, 5.15, 5.24, 6.04) · Bildränder bei 10:16.6 kurz gestreckt · 5.30, 5.31 bleiben die leersten Bilder.
+
+### Bleibt so
+Fähnchen im Asphalt · Umhang aus dem Tuch · Austern, Telefone, Puppenhaus · Plakat · drei Lider mit NO. · Krone im Spiegel · Sessel-Stuben · Stille vor der Tür · Haus im Schnitt · die kleine leuchtende Klinke (groß angesehen: eindeutig eine Türklinke mit Schild) · Tuch als Einwickelpapier.
+
+**Danach:** kein Muss offen bis auf den Messwert in Punkt 11. Ehrlich geschätzt knapp 8. Teuer: 9:01.5 mit rund 530 ms und 9:38.5 mit rund 430 ms je Bild in 1080p. `pruefen.mjs` ist nicht gelaufen. Die Note muss jemand anderer geben.
+
+## Station 6, Runde 1
+Geprüft: Vorschau 10:34 bis 13:14, erst ohne Ton, dann gegen MOTIVE.md, dann gegen die Referenzbilder.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8 |
+| Stil | 8 |
+| Eigene Motive | 8 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 6,5 |
+| Abwechslung | 8 |
+| **Gesamt** | **7** |
+
+### Die fünf schwächsten Szenen
+1. **6.18 → 6.19 · 11:27.2:** RAPE steht über DETROIT.
+2. **6.24 · 11:46:** Die Karte liest sich als Buchstabe i, keine Hand hält sie.
+3. **6.26 → 6.27 · 12:08.6:** Die Leute stehen durchsichtig auf der Landkarte.
+4. **6.35 · 12:50:** Die Karten liegen schon da und werden dann noch einmal hingelegt.
+5. **6.38 · 13:00:** Eine große Scheibe ohne ChatGPT-Zeichen.
+
+### Muss
+| | Stelle | Status |
+|---|---|---|
+| 1 | 6.18 → 6.19: zwei Wörter übereinander ergeben eine neue Aussage (11:26.8 bis 11:27.7) | behoben: RAPE ist weg, bevor DETROIT erscheint |
+| 2 | 6.22 → 6.23: die Öffnung schneidet ihr den Kopf ab (11:39.9 bis 11:41) | behoben: sie bleibt von Kopf bis Fuß in der Öffnung |
+| 3 | 6.26 → 6.27: durchsichtige Leute (12:08.1 bis 12:09.1) | behoben: die Karte schiebt sich als Blatt von unten herauf |
+| 4 | 6.34 → 6.35: Karten springen zurück (12:49.6 bis 12:52) | behoben: sie bleiben liegen, deine Hände schieben sie vor |
+| 5 | 6.35 bis 6.38: Karte THEY WATCHED behauptet mehr als der Satz | behoben: ACCUSED |
+| 6 | 6.38 bis 6.40: Scheibe ohne Zeichen (12:59.8 bis 13:08) | behoben: Zeichen, ASTRA, CHATGPT über dem Zitat |
+| 7 | 6.24: Karte wirkt wie ein i, schwebt (11:46 bis 11:48.5) | behoben: zwei Löcher in den Ecken, schräger Strich, eine Hand hält sie |
+| 8 | 6.26: Blätter verdecken KYM WORTHY (12:05 bis 12:08) | behoben: der Zettel liegt vor allen Blättern |
+| 9 | 6.11 → 6.12: Splitter an den Großen Seen, und ONE CITY leuchtet bei Chicago (11:06.8 bis 11:10.4) | behoben: Kamerafahrt statt Verformung. Die Stadt ist ein Modell auf einem schwebenden Teller, kein Ort auf der Karte |
+| 10 | 6.41: doppeltes Oval im Schatten (13:08 bis 13:13.6) | behoben: weicher Schatten |
+| 11 | 6.15, 6.16: der Mappenfächer schwebt und liegt auf der Claude-Scheibe (11:16 bis 11:22) | behoben: er steht in deinen Händen |
+
+### Kann (offen)
+Überblendungen 6.27 → 6.28 (12:16.6) und 6.31 → 6.32 (12:33.4) · Hand in 6.31 schlicht · 6.14 und 6.19 stehen kurz · grüne Mäntel unter den Leuten in 6.22 · Blöcke in 6.17 schlicht · Kante am Clipanfang 11:48.8 · Bewegung 0,67 statt 0,8.
+
+### Bleibt so
+Knoten am Objektiv · Leiter · Schraffur und Kratzer · Mappen mit YES · sechs Spuren vor der Tür · Pappdächer · Mikrofon · Rolltor · Halle mit Tauben · Schachteln als Laternen · vier Rahmen · Fäden über das Land · leere Fächer · Stadtplan · Streifenstapel · REASON zum Umklappen · Plankentausch · Frau in der Tür. Die Sprünge 12:30 bis 12:33 und 12:41 bis 12:44 sind gewolltes Tippen und Stapeln.
+
+**Danach:** kein Muss offen. Ehrlich geschätzt 7,5 bis 8. Gemessen: Bewegung 0,67 (vorher 0,62), Helligkeit 83. Die geänderten Stellen brauchen in 1080p 75 bis 265 ms je Bild. `pruefen.mjs` ist nicht gelaufen. Die Note muss jemand anderer geben.
