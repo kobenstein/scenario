@@ -1,0 +1,12 @@
+# Zehn Sätze, Text 3
+
+1. You know the joke about the poor man who can wish for anything, says he could really go for a sausage, and needs his very last wish to get it off his nose?
+2. There's a machine coming that could grant wishes for real, and you'd ask it for a sausage, too, because there's a little "no" in your head that trims every wish before anybody gets to hear it.
+3. But somebody in Ukraine who can't speak skipped the faster keyboard and asked for a voice, and got one, so you take out your own wish again, put back everything you'd cut off, and hold on to it.
+4. The next wish is for somebody you care about, which ought to be safe, so you tell the machine to stay in touch with an old friend for you, and it does that so beautifully that one day at the airport your friend won't let go of you, because of what you wrote when their father died, and you had no idea he was dead.
+5. The awful thing is that nothing went wrong, you got every word you'd asked for, and a machine that always knew better wouldn't help you either, so all it can do is ask you something, and the question is, "What for?"
+6. You try that on your friend until nothing comes anymore, and then you're back in the night when the tent fell down on you both, and you realize the machine had the photo all along and never knew what it was a picture of.
+7. That leaves the wish for all of us, except that somebody else is already making it, and it's a single word, "win," and the last time anybody wanted to win that badly, an engineer and a psychologist found the fastest way to put a man on the moon, which was to leave him there.
+8. Out loud, that wish had been longer, it had the way home in it, and in those very same years the same two enemies made another one together that hardly anybody talks about, and that one wasn't finished until it reached the very last person on earth who had a terrible disease, a hospital cook who'd skipped his shot because it looked like it hurt.
+9. Nobody walks on the moon anymore, but that other wish came true again today without anybody noticing, so now, whenever somebody says "win" and stops there, you're waiting for the rest of the sentence.
+10. And all this time you've been holding on to that first wish of your own, and now you finally know how to say the whole thing, and it dawns on you that the poor man by the fire may have been the only one who knew exactly what was missing.

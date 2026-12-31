@@ -1,4 +1,4 @@
-# Verbrauch #120 (Konto B)
+# Verbrauch #120 (Text Konto B, Produktion Konto A)
 
 | Schritt | Agent | Modell | Denkstufe | Tokens |
 |---|---|---|---|---|
@@ -39,3 +39,22 @@ Für diesen Film gilt keine Grenze, die 20 Euro betreffen nur Filme mit KI-Befra
 fal-Kosten bleiben 0 €. Hörfassung v16 mit Kokoro im Container, kostenlos.
 
 Hörfassung v17 (30.12.) ebenfalls mit Kokoro, kostenlos. Summe weiter 0 €.
+
+## Produktion Konto A (ab 30.12.2026)
+| Schritt | Agent | Modell | Denkstufe | Tokens |
+|---|---|---|---|---|
+| Geänderte Sätze v18 prüfen | frischer Leser | Opus 5.6 | max | 189.985 |
+| Kritik Runde 1, Stationen 1 und 4 | Motion-Kritiker | Opus 5.6 | max | 367.614 |
+| Kritik Runde 1, Station 6 und Schluss | Motion-Kritiker | Opus 5.6 | max | 330.471 |
+| Kritik Runde 2, Hook, 2, 3, 5 | Motion-Kritiker | Opus 5.6 | max | 248.886 |
+| Kritik Runde 2, 1, 4, 6, Schluss | Motion-Kritiker | Opus 5.6 | max | 384.324 |
+| H.29 neu zeichnen | Bau-Agent | Opus 5.6 | high | 357.064 |
+| Geräusche per Code | Ton-Agent | Opus 5.6 | high | 370.511 |
+| Geräusche nachziehen | Ton-Agent | Opus 5.6 | high | 354.321 |
+
+Nicht einzeln notiert: die Bau-Agenten der acht Stationen (high) und die übrigen Kritiken der Runde 1 (max).
+
+| Datum | Wofür | Kosten | Summe |
+|---|---|---|---|
+| 30.12. | Stimme ElevenLabs v4 über fal: 33 Aufnahmen und 39 Neuaufnahmen, rund 36.000 Zeichen zu 0,08 $ je 1.000 | 2,90 $ | 2,90 $ |
+| 30.12. | Musik: 8 Stücke Lyria 3.5 zu 0,10 $ (M6 im zweiten Anlauf, der erste wurde vom Inhaltsfilter abgelehnt), dazu 8 Läufe Demucs zur Prüfung auf Stimmen, zusammen höchstens 1,60 $ | 1,60 $ | 4,50 $ |

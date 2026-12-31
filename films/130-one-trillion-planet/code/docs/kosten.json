@@ -1,6 +1,4 @@
 {
- "grenze_usd": 20,
- "reserve_stimme_usd": 5,
  "posten": [
   {
    "schritt": "Zugangstest, drei Modelle",
@@ -105,6 +103,22 @@
   {
    "schritt": "Stimme, 2 Wiederholungen t30",
    "usd": 0.08
+  },
+  {
+   "schritt": "Überleitungen zu den Clips, 7 Aufnahmen",
+   "usd": 0.09
+  },
+  {
+   "schritt": "Stimme, 5 geänderte Takes",
+   "usd": 0.15
+  },
+  {
+   "schritt": "Whisper-Prüfung, 11 Aufnahmen",
+   "usd": 0.02
+  },
+  {
+   "schritt": "Thumbnails A/B/C, GPT Image 2.5 high (geschätzt)",
+   "usd": 0.75
   }
  ]
 }

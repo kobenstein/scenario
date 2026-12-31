@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
-"""Film 117 'AI Will Make Your Body Age Backwards' · lay the 44 VO takes and the five interview-clip slots on one timeline -> vo_master.wav (VO + clip audio)
+"""Film 130 'I Gave 3 AIs $1 Trillion a Year to Fix the Planet' (aus Film 117) · lay the 49 VO takes and the interview-clip slots on one timeline -> vo_master.wav (VO + clip audio)
 + vo_only.wav (VO alone, for mix.py) + timing.json + slots.json. Template: Film 105 build_vo.py (segments.json from make_segments.py, word times from align_ps.py =
 pocketsphinx forced alignment; ElevenLabs v4 takes via fal, voice akQnlreIUIoJxrTrosJj, stability 0.3, similarity 0.75, seed 4301; retakes see make_segments.py).
-CLIP SLOTS (vo-v13.txt [CLIP Cn]): C7 Zhavoronkov (after t05) · C4 Harvard Medical School (after t09) · C3 Yamanaka (after t11) · C6 Zhavoronkov (after t25) ·
-C14 Kaeberlein (after t30). The lead take always runs: its last sentence frames the clip. Per slot, decided by what exists:
+CLIP SLOTS: [CLIP Cn] in skript/vo-v11.txt, Angaben in clips_cfg.json. Per slot, decided by what exists:
   <clipwav_dir>/<id>.wav exists -> CLIP: slot of kind 'clip' (the clip's own sound and length), CLIP_IN s of air before, CLIP_OUT after.
   no wav                        -> PLACEHOLDER: SILENT slot of kind 'clip', placeholder true, of the estimated length (segments est_dur from clips_cfg.json:
                                    the real cuts: 8.6 / 15.0 / 13.3 / 11.4 / 14.2 s). Same air around it; clips_json.py spreads the clip subtitles over it.
 Everything after a slot moves with it (mid-rolls, subscribe calls, course line, end screen, lines: all recomputed here).
-LINES: one entry per sentence, ids 'H.01' … 'S.nn' numbered per chapter (H hook, 1 reading the clock, 2 the blood map, 3 the book and the switches,
-4 the invented molecule, 5 what comes back first [LÖSUNG], 6 the critic, S close), plus the slot rows C7 / C4 / C3 / C6 / C14 and END.
+LINES: one entry per sentence, ids 'H.01' … 'S.nn' numbered per chapter (names in LEVELS), plus the slot rows Cn and END.
 Every word carries its take ('sec' = take id) and its line ('line').
 The five mid-roll lines end their takes: the next take starts MIDROLL_GAP s later (picture cut). The hook runs into chapter 1 with the normal
 paragraph gap (REGELN §4: no pause and no music break at the end of the hook).
@@ -27,14 +25,15 @@ PAUSE, GAP_SUB, GAP_SECTION = 1.5, 0.75, 1.3   # [pause] = a real beat after a r
 CLIP_IN, CLIP_OUT = 0.9, 0.9   # air before / after a clip slot (real clip or silent placeholder)
 LEADS = {s['lead']: s['id'] for s in SEG0 if s.get('lead')}
 SEG = [{**s, 'clip': True, 'mode': 'clip', 'dur': float(s['est_dur'])} if s.get('slot') else s for s in SEG0]   # film 105: a missing clip = silent placeholder of est_dur
-LEVELS = {'H': 'HOOK: reverse aging; the morning you turn sixty (cut, cold, suitcase); the cells still remember (skin cells ~30 years younger); what would come back first?',
-          '1': 'READING THE CLOCK: Dunedin, about a thousand people, at 38 bodies read under 30 / over 60',
-          '2': 'THE BLOOD MAP: one tube, thousands of proteins, 11 organ ages; one in five has a racing organ; C7 Zhavoronkov; a clock can move; MID-ROLL 1',
-          '3': 'THE BOOK AND THE SWITCHES: DNA as a book, marks drift; Harvard mice, C4; Simon / Life Unlimited; C3 Yamanaka, the four switches; MID-ROLL 2; 200 candidates',
-          '4': 'THE INVENTED MOLECULE: Insilico, rentosertib, four of six clocks; the honest limit; the loop; subscribe 1; course; MID-ROLL 3',
-          '5': 'WHAT COMES BACK FIRST [LOESUNG]: eye, skin, thymus, muscle; C6 Zhavoronkov; the realistic range; the late 2030s checkup; MID-ROLL 4',
-          '6': 'THE CRITIC: Matt Kaeberlein, statistically meaningless; C14 the same-day test (43 to 61); seven teams with public money',
-          'S': 'CLOSE: the verdict; blood pressure (China); capsules vs food and exercise; the nursing home; muscle first; start this week; Simon; back to the mirror; core line; subscribe 2; course; the staircase'}
+LEVELS = {'H': 'HOOK: heat, failing harvests, two billion; three rivals, a trillion a year; one chance in ten; why, if they all agree?',
+          '1': 'THE PLAN: protect people, stop the leaks, shut the tap, catch the last drips; the bathtub; the coal plant; MID-ROLL 1',
+          '2': 'ATTACKING THE PLAN: three trillion, the furnace, the gas pump; MID-ROLL 2; three dates, the bet; mostly it is us',
+          '3': 'THE SKEPTIC: is it us or the sun, the fingerprint; MID-ROLL 3; who pays, guilt fails',
+          '4': 'NO SAINTS NEEDED [LOESUNG]: the letter on the fridge; subscribe 1; course; free power at noon; MID-ROLL 4',
+          '5': 'A WHOLE TOWN, A WHOLE COUNTRY: Weirton and Dot Gilliam; China, the quiet car and the smokestack',
+          '6': 'WHAT DO I GET: two worlds, one bedroom; MID-ROLL 5; an end to it getting worse',
+          '7': 'HALF: the bike in the garage; the age on the date; the refrigerator and the shared pot',
+          'S': 'CLOSE: the window, the fiftieth birthday, we know where the tap is; subscribe 2; course'}
 SAME_BLOCK = {('H', '1')}   # no section gap between the hook and act 1
 YEAR_BREATH = 0.3
 YEARW = {'still', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seven', 'eight', 'nine', 'one', 'two', 'five', 'six', 'three', 'four'}
@@ -59,7 +58,7 @@ def word_fix(tid, W):
         W[k][1], W[k][2] = a, b
     return W
 # breaths cut into a take: (take, 'last word before|first word after', seconds of silence)
-BREATH = {'t19': [('made?|I', 0.25), ('soon.|The', 0.2)], 't42': [('made?|I', 0.25), ('soon.|The', 0.2)]}   # the course line runs at 215-224 wpm on every seed: a beat after each sentence
+BREATH = {'t29': [('made?|I', 0.25), ('soon.|The', 0.2)], 't48': [('made?|I', 0.25), ('soon.|The', 0.2)]}   # the course line runs fast: a beat after each sentence
 def year_breaths(W):
     """bare year markers ('Twenty thirty.', 'Twenty twenty-seven,', 'Twenty fifty.') get YEAR_BREATH of air after them (a short breath after every year)"""
     out, st = [], 0
@@ -69,6 +68,15 @@ def year_breaths(W):
             if 1 <= len(sent) <= 4 and sent[-1].split('-')[0] in YEARW and all(p in YEARW for x in sent for p in x.split('-')) and any(x.startswith('twenty') for x in sent):
                 if W[i + 1][1] - b < .6: out.append((f'{w}|{W[i + 1][0]}', YEAR_BREATH))
         if w.endswith(('.', '?', '!', ':')): st = i + 1
+    return out
+NVOICED = [(r'CO2', 3), (r'20\d\ds?', 2)]   # script word -> number of voiced words ('C O two', 'twenty sixty-three')
+def display(sw, W, tid):
+    """the script's words on the voiced words' times (CO2, 2063, 2050 and 2060s are several voiced words)"""
+    out, k = [], 0
+    for w in sw:
+        n = next((n for p, n in NVOICED if re.fullmatch(p, re.sub(r'[^A-Za-z0-9]', '', w))), 1)
+        out.append([w, W[k][1], W[k + n - 1][2]]); k += n
+    assert k == len(W), (tid, k, len(W))
     return out
 def breathe(x, W, ins):
     ins = sorted({next(i for i in range(1, len(W)) if W[i - 1][0] == k.split('|')[0] and W[i][0] == k.split('|')[1]): g for k, g in ins if g > 0}.items())
@@ -102,7 +110,7 @@ for s in SEG:
         br = BREATH.get(s['id'], []) + year_breaths(W)
         if br: x, W = breathe(x, W, br); breaths += [(s['id'], k, g) for k, g in br]
         sw = re.sub(r'\[[^\]]*\]', ' ', s.get('script', '')).split()
-        if sw and len(sw) == len(W): W = [[a2, w[1], w[2]] for a2, w in zip(sw, W)]   # display = script words
+        if sw: W = display(sw, W, s['id'])
         first, last = W[0][1], W[-1][2]
         secs[s['id']] = {'start': round(float(t + first), 3), 'end': round(float(t + last), 3), 'sec': s['sec'], **({'cta': True} if s.get('cta') else {}),
                          **({'course': True} if s.get('course') else {}), **({'lead_for': s['lead']} if s.get('lead') else {}), **({'pause_after': True} if s.get('pause') else {}),
@@ -180,10 +188,10 @@ for s in SEG:
 course = [s for s in SEG if s.get('course')]
 nreal = sum(1 for e in slots if not e['placeholder'])
 sol = [s for s in SEG if s.get('solution')]
-out = {'film': '117 AI Will Make Your Body Age Backwards', 'version': 'CLIP PLACEHOLDER (silent clip slots of the estimated length)' if nreal == 0 else ('CLIPS' if nreal == len(slots) else f'CLIPS {nreal}/{len(slots)} (rest silent placeholders)'),
-       'format': 'sections = VO takes t00…t43 (.sec = chapter H,1,2,3,4,5,6,S); words[].sec = take, words[].line = sentence row id; lines = one row per sentence (ids per chapter H.01…, 1.01…, …, S.nn) '
-                 '+ slot rows C7/C4/C3/C6/C14 + END; clips = the five interview slots (kind clip; placeholder true = silent, not cut yet); slots = the same with wording, lower third, source; '
-                 'midrolls = the [MID-ROLL] questions (studio_time = question end + 0.3 s, studio_tc = m:ss:frames at 30 fps); solution = the [LÖSUNG] take; partner = the two Life Unlimited mentions.',
+out = {'film': '130 I Gave 3 AIs $1 Trillion a Year to Fix the Planet', 'version': 'CLIP PLACEHOLDER (silent clip slots of the estimated length)' if nreal == 0 else ('CLIPS' if nreal == len(slots) else f'CLIPS {nreal}/{len(slots)} (rest silent placeholders)'),
+       'format': 'sections = VO takes t00…t48 (.sec = chapter H,1,2,3,4,5,6,7,S); words[].sec = take, words[].line = sentence row id; lines = one row per sentence (ids per chapter H.01…, 1.01…, …, S.nn) '
+                 '+ slot rows Cn + END; clips = the interview slots (kind clip; placeholder true = silent, not cut yet); slots = the same with wording, lower third, source; '
+                 'midrolls = the [MID-ROLL] questions (studio_time = question end + 0.3 s, studio_tc = m:ss:frames at 30 fps); solution = the [LÖSUNG] take.',
        'duration': total, 'midrolls': midrolls, 'course_line': {'take': course[0]['id'], 'start': secs[course[0]['id']]['start'], 'end': secs[course[0]['id']]['end']} if course else None,
        'course_lines': {s['id']: {'start': secs[s['id']]['start'], 'end': secs[s['id']]['end']} for s in course},   # film 117: the course line runs twice (after subscribe 1 and 2)
        'solution': {'take': sol[0]['id'], 'start': secs[sol[0]['id']]['start'], 'end': secs[sol[0]['id']]['end']} if sol else None,

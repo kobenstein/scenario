@@ -1,14 +1,16 @@
-# #126 Titel und Bildtexte (23.12.2026, autonom gewählt)
+# Film #126, Thumbnails Runde 2 (30.12.2026)
 
-| | Titel (Test & Compare) | Bildtext | Motiv | Ohne Titel versteht man |
+Neu, weil Runde 1 dem Film #116 (30.12.) zu ähnlich war: gleicher Aufbau (Text links in zwei Zeilen, Roboter rechts), gleicher Anfang „ROBOTS …“, putzender Roboter wie der kochende. Runde 2 ist symmetrisch, der Text steht oben oder links und rechts vom Roboter, kein Text beginnt mit ROBOTS.
+
+| Variante | Bildtext | Titel | Bild | Original |
 |---|---|---|---|---|
-| A | Humanoid Robots Coming to Your Home in 2027 | ROBOTS AT YOUR DOOR | riesiger Humanoid im leuchtenden Türrahmen, davor winzige Figur | Roboter stehen jetzt vor meiner Haustür |
-| B | The Robots Coming Into Your Home in 2027 | WHO'S INSIDE THE ROBOT? | riesiger Roboter, in seiner Brust steht eine kleine Haustür offen, Licht fällt heraus | In den Robotern steckt jemand |
-| C | Humanoid Robots Are Cleaning Homes Now | HOME ROBOTS ARE HERE | Haus im Schnitt, Humanoid mit Mopp füllt das Zimmer | Haushaltsroboter gibt es jetzt wirklich |
+| A (beim Upload) | HUMAN INSIDE | Humanoid Robots Coming to Your Home in 2027 | Riesenroboter von vorn, in der Brust geht eine Haustür auf, darin ein Mensch mit Headset, eine Leiter führt hinauf | `originale-ohne-text/f126-r2-human-inside-ohne-text-2560.png` |
+| B | AT YOUR DOOR IN 2027 | Your New Home Robot Has a Human Inside | Roboter winkt in deiner Haustür | `originale-ohne-text/f126-a-tuer-ohne-text-2560.png` (Bild aus Runde 1) |
+| C | YOUR NEW ROOMMATE | A Stranger Is Steering Your Home Robot | Roboter steht mit zwei Koffern vor deinem Haus | `originale-ohne-text/f126-r2-roommate-ohne-text-2560.png` |
 
-Der frühere Titel C „… for $30 an Hour“ ist gestrichen: Der Listenpreis liegt seit 24.11. bei 50 $ pro Roboterstunde.
+Ohne Titel versteht man:
+- A: In diesem Roboter steckt ein Mensch.
+- B: 2027 steht ein Roboter vor deiner Tür.
+- C: Ein Roboter zieht bei dir ein.
 
-## Dateien (Runde 1, 23.12.2026)
-Upload-Thumbnail ist A, B und C kommen in Test & Compare. Ablage: Projektordner thumbnails/film-126/.
-Jede Variante stammt direkt vom ersten Original ohne Text (originale-ohne-text/), Schrift gesetzt mit tools/thumbnails/typeset.py. A ist ein Ausschnitt des Originals.
-B: Das erste Motiv (Mensch im Visier) hat der Inhaltsfilter des Bildmodells abgelehnt, daher ein neues Motiv.
+Roboter in A und C leicht aufgehellt (`heller.py`, nur helle Flächen, der Himmel bleibt dunkel), Schrift mit `tools/thumbnails/typeset.py` gesetzt. Runde 1 liegt in `alt-v1/`.

@@ -1,0 +1,49 @@
+{
+ "film": "131",
+ "stand": "2026-12-30, Kandidaten, nichts angehört oder angesehen",
+ "hinweis": "Wortlaut und Rechte an jedem Clip vor dem Einbau prüfen. Adressen im privaten Repo good-takeoff-intern, uebergabe/131/README.md.",
+ "kandidaten": [
+  {
+   "id": "C1",
+   "wer": "Garrett Langley, Chef von Flock",
+   "inhalt": "Kameras und Drohnen beenden fast alles Verbrechen in unter zehn Jahren; „We can have it all“",
+   "stelle": "nach „The head of America's biggest license plate camera company“"
+  },
+  {
+   "id": "C2",
+   "wer": "Polizeistopp in Sherwood, Arkansas, 11.2.2026",
+   "inhalt": "Aufnahme der Kontrolle",
+   "stelle": "Sherwood-Absatz"
+  },
+  {
+   "id": "C3",
+   "wer": "Larry Ellison, September 2024",
+   "inhalt": "„Citizens will be on their best behavior…“",
+   "stelle": "nach „somebody gets to run it“"
+  },
+  {
+   "id": "C4",
+   "wer": "Carter, CBS Baltimore",
+   "inhalt": "Mann erzählt, wie ihm nach einem Schuss geholfen wurde",
+   "stelle": "West-Baltimore"
+  },
+  {
+   "id": "C5",
+   "wer": "Kym Worthy, CBS Detroit",
+   "inhalt": "über die ungetesteten Kits",
+   "stelle": "Detroit"
+  },
+  {
+   "id": "E1",
+   "wer": "Susanne Post, Sendung von Senatorin Blackburn, Oktober 2024",
+   "inhalt": "Friseurin aus Nashville, Überlebende",
+   "stelle": "Ersatz, nach Maryland"
+  },
+  {
+   "id": "E2",
+   "wer": "Democracy Now!, Januar 2014, „Private Violence“",
+   "inhalt": "Kit Gruelle",
+   "stelle": "Ersatz"
+  }
+ ]
+}

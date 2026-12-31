@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Film 111 · voice, clips, music and effects become the finished sound: <work>/mix.wav and mix.m4a, -14 LUFS, true peak at most -1 dBTP.
+"""Film 129 · voice, clips, music and effects become the finished sound: <work>/mix.wav and mix.m4a, -14 LUFS, true peak at most -1 dBTP.
 
 <work>/vo_only.wav, vo_master.wav   the voice alone and with the clips (timeline.py)
-<work>/music/M0.mp3 …               one track per chapter (music/prompts.json)
+<work>/music/M0.mp3 …               the tracks, each begins on the row it names (music/prompts.json)
 <work>/effects.wav                  the effects (sfx/render.py), if there are any yet
 
 The voice is the yardstick. Music lies 12 dB below it, 7 dB lower while somebody speaks and another 8 dB lower under an interview clip.
@@ -137,15 +137,17 @@ def long_enough(x, need, usual):
 
 # At an ad break a track dies away under the last words and is silent at the cut, the next one begins there, with the new picture: nobody comes back from an ad into the middle of a chord.
 # Between two other chapters they cross.
-chapters = list(T['levels'].items())
+starts = [track['from'] for track in json.load(open(f'{HERE}/music/prompts.json', encoding='utf8'))['tracks'].values()]
+rows_at = {row['id']: i for i, row in enumerate(T['lines'])}
 spans = [{'start': 0.0, 'rise': 2.0}]      # seconds: where a track begins and ends, how long it takes to rise and to die away
-for (_, before), (_, chapter) in zip(chapters, chapters[1:]):
-    cut = [m['studio_time'] for m in T['midrolls'] if before['end'] - .1 <= m['studio_time'] <= chapter['start']]
+for name in starts[1:]:
+    before, here = T['lines'][rows_at[name] - 1], T['lines'][rows_at[name]]
+    cut = [m['studio_time'] for m in T['midrolls'] if before['end'] - .1 <= m['studio_time'] <= here['start']]
     if cut:
         spans[-1].update(end=cut[0], fall=1.8)
         spans.append({'start': cut[0], 'rise': .35})
     else:
-        begin = chapter['start'] - .6
+        begin = here['start'] - .6
         spans[-1].update(end=begin + 3, fall=3.0)
         spans.append({'start': begin, 'rise': 3.0})
 spans[-1].update(end=T['duration'], fall=6.0)
@@ -218,8 +220,8 @@ for _ in range(5):
 
 print('how far music and effects lie below the voice, dB: middle sentence, closest sentence')
 under = [distance(heard, in_blocks(weighted, x)) for x in (music, effects)]
-for (key, _), track in zip(chapters, spans):
-    rows = np.array([i for i, row in enumerate(T['lines']) if row['sec'] == key])
+for key, track in zip(starts, spans):
+    rows = np.array([i for i, row in enumerate(T['lines']) if track['start'] <= row['start'] < track['end'] - 3])
     close = [(np.median(d[rows]), d[rows].min(), T['lines'][rows[d[rows].argmin()]]['id']) for d in under]
     print(f'{key}  music from {track["start"]:6.1f} s  ' + '   '.join(f'{m:5.1f} {c:5.1f} at {name}' for m, c, name in close))
 print(f"mix.wav {loud} LUFS, true peak {peak} dBTP, range {span} LU · mix.m4a true peak {measure(f'{WORK}/mix.m4a')[1]} dBTP")

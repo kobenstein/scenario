@@ -1,0 +1,54 @@
+{
+ "_comment": "Film 120 Lyria 3.5 prompts (google/lyria-3.5 über fal, 30.12.2026), Rezept der Filme 98/113: gesendet wird style + ' A <len> track. ' + mood. Ausnahme M6: Der erste Prompt wurde vom Inhaltsfilter abgelehnt, darum steht dort unter 'prompt' der vollständige, rein musikalische Text. Ein Stück je Kapitel, harte Wechsel an den vier MID-ROLL-Schnitten, sonst Überblendung. Mystisch, kein Schlagzeug, kein Chor (REGELN §14.2). Stimmen geprüft mit fal-ai/demucs: überall leiser als -22 dB gegen die Musik, der Stem ist trotzdem abgezogen. 'got' = Länge, die herauskam. Tondateien: privates Repo good-takeoff-intern/uebergabe/120/musik.",
+ "style": "Instrumental underscore for a calm, mystical documentary: deep slow evolving drones, wide soft pads in long chords, sparse felt piano notes with long decay and gentle reverb, glass harmonica and bowed glass tones, faint airy shimmer. Slow, patient, mysterious, thoughtful. No drums, no percussion, no beat, no pulse, no ticking, no impacts, no risers, no drops. Purely instrumental: absolutely no choir, no choral pads, no humming, no wordless vocals, no 'ooh' or 'aah' voices, no lyrics, no singing, no spoken voice. Not epic, not trailer music, not triumphant, not uplifting pop, not cheesy. Quiet, narrow dynamic range, made to sit under a speaking voice.",
+ "tracks": {
+  "M0": {
+   "chapter": "H",
+   "len": "2:00",
+   "mood": "the opening: late evening at a front door, a soft lamp in the hallway, an impossible offer made in a very friendly tone; a low drone from the first second, single clear piano notes falling into reverb, high glass tones that are a little too beautiful; curious, tempting, slightly uncanny, steady, no build-up, ends on a held unresolved tone",
+   "got": 114.3
+  },
+  "M1": {
+   "chapter": "1 (to MID-ROLL 1)",
+   "len": "1:30",
+   "mood": "an island where everything is in order, straight paths, identical white houses, a long fence that never ends; beautiful and cold, one slowly turning pad chord that refuses to change, cool bowed glass, very sparse low piano, a quiet unease under a perfect surface; even for the whole length",
+   "got": 89.9
+  },
+  "M2": {
+   "chapter": "2 (MID-ROLL 1 to 2)",
+   "len": "3:15",
+   "mood": "small pencil marks on a wooden door frame, seasons passing outside a window, something growing so slowly that nobody sees it; warm and curious, soft pads with a gentle three-note piano figure that comes back slightly changed each time, faint glass harmonica, a feeling of quiet wonder and patience; even for the whole length",
+   "got": 175.0
+  },
+  "M3": {
+   "chapter": "3 (MID-ROLL 2 to 3)",
+   "len": "3:15",
+   "mood": "an ordinary evening many years from now: a clear river through a city, stars returned above dark streets, something very large singing far out in the deep sea; light and full of wonder, a playful slow plucked harp and celesta motif with long gaps over deep soft pads, distant whale-like glissandi made by bowed glass and cello harmonics, a smile in the harmony; calm, never busy, even for the whole length",
+   "got": 179.0
+  },
+  "M4": {
+   "chapter": "4 (MID-ROLL 3 to the section change)",
+   "len": "2:15",
+   "mood": "a wide river at the end of summer, then the same water at dusk when the current grows faster than expected; reflective at first, low pads, soft felt piano with a searching melody that comes and goes, then slowly darker, a drone with open fifths, a thin thread of suspense that never resolves; restrained, never loud",
+   "got": 134.0
+  },
+  "M5": {
+   "chapter": "5 (to MID-ROLL 4)",
+   "len": "2:30",
+   "mood": "a hotel room at night with one lamp, clouds passing in front of a mountain, an empty office where a small door stands open; grave, focused and tender, deep drone, cold air, measured low piano intervals with long gaps, a single high glass tone that returns; serious suspense held very quietly, no menace, even for the whole length",
+   "got": 146.9
+  },
+  "M6": {
+   "chapter": "6 (MID-ROLL 4 to the section change)",
+   "len": "1:50",
+   "got": 109.6,
+   "prompt": "Instrumental ambient piece for a calm documentary, 1:50 long. Warm low string pad and a soft drone hold slow open chords. A felt piano plays single, unhurried notes with long decay and gentle reverb, steady and quietly determined. Faint bowed glass shimmer above. Very slow, no fixed beat, no drums, no percussion, no build-up, no climax. Clear, sober, warm, a little brighter towards the end. Quiet, even level for the whole length. Instruments only."
+  },
+  "M7": {
+   "chapter": "S + end screen",
+   "len": "2:45",
+   "mood": "back at the front door late at night, one shoe on, a long friendly silence, then many years later the same door and a new pencil mark; intimate and warm, a very soft drone, felt piano with a simple open melody, long pauses in which almost nothing happens, glowing glass shimmer; tender, a little wistful, only slightly hopeful, ends on one long decaying open chord into silence",
+   "got": 152.0
+  }
+ }
+}

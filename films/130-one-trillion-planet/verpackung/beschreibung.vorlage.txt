@@ -1,0 +1,46 @@
+Climate change, one trillion dollars a year, and three AIs that compete with each other: Claude, Gemini and GPT Astra, from the makers of ChatGPT. I gave them one job: fix the planet. Their plans were almost the same. So why does Claude give its own climate plan at most one chance in ten?
+
+✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff
+
+✨ 🎬 Want to learn how these films are made? I'll share everything I know soon: https://aistronauts.at/film-course
+
+In this film: how AI would fight global warming with a trillion dollars a year, when the Earth could stop getting hotter, and what two versions of the same summer night look like, one with the plan and one without. And what a refrigerator says about our chances.
+
+This was an experiment on paper. All three got the same task, planned alone, then read and attacked each other's plans over nine rounds. Every quote from an AI is real.
+
+Every animation in this film was built from scratch for it, in code. Clips marked ORIGINAL FOOTAGE are real recordings, credited below. The narration uses a synthetic voice. Spotted an error? Mention it in the comments.
+
+CHAPTERS
+{{KAPITEL}}
+
+SOURCES
+
+What is at stake
+• 50,000 heat deaths in Europe's cities, LSHTM 2026: https://www.lshtm.ac.uk/newsevents/news/2026/more-50000-heat-related-deaths-estimated-european-urban-areas-during-summer
+• Two billion people in dangerous heat, Nature Sustainability 2023: https://www.eurekalert.org/news-releases/989473
+• Climate migration, World Bank: https://www.worldbank.org/en/news/press-release/2021/09/13/climate-change-could-force-216-million-people-to-migrate-within-their-own-countries-by-2050
+
+The plan
+• Early warning systems, WMO: https://wmo.int/media/news/early-warning-protection-expands-worldwide
+• Methane, IEA: https://iea.org/reports/global-methane-tracker-2022/methane-and-climate-change
+• Does warming stop at net zero? Carbon Brief: https://www.carbonbrief.org/explainer-will-global-warming-stop-as-soon-as-net-zero-emissions-are-reached/
+• Fossil fuel subsidies 2026, UNDP: https://www.undp.org/press-releases/middle-east-conflict-fallout-pushes-countries-toward-us1-trillion-fossil-fuel-subsidy-bill-warns-un-development-programme
+
+The skeptic
+• The fingerprint in the atmosphere, WHOI 2023: https://www.whoi.edu/press-room/news-release/atmospheric-research-provides-clear-evidence-of-human-caused-climate-change-signal-associated-with-co2-increases
+• Green power as the default, Nature Human Behaviour 2021: https://www.nature.com/articles/s41562-021-01070-3.pdf
+• Free midday power in Australia: https://www.pv-tech.org/australia-launches-solar-sharer-offer-giving-households-three-hours-of-free-midday-electricity/
+
+Weirton and China
+• Dot Gilliam, West Virginia Public Broadcasting: https://wvpublic.org/it-feels-like-home-steels-heritage-lives-at-form-energy-weirton-site
+• China's CO2 in 2026, Carbon Brief: https://www.carbonbrief.org/analysis-chinas-co2-emissions-fall-in-q2-2026-due-to-plummeting-oil-use
+
+The hole in the sky
+• The Montreal Protocol, UNEP: https://unep.org/ozonaction/who-we-are/about-montreal-protocol
+
+ORIGINAL FOOTAGE
+{{CLIPS}}
+
+Dates and odds are the AIs' own estimates, not forecasts.
+
+Disclosure: Researched and written with the help of Claude, an AI model made by Anthropic, and also one of the three AIs in this film. Facts as of Dec 30, 2026.

@@ -1,8 +1,8 @@
 {
   "film": "I Asked 3 AIs to End Crime Without Spying",
-  "konto": "B",
+  "konto": "A",
   "stand": "baut",
-  "branch": "claude/project-thread-c7s8vu",
+  "branch": "claude/film-131-bau-179864900315149",
   "seit": "2026-12-30",
-  "hinweis": "Nur Gespräche mit den drei KIs, Skript und Hörfassung entstehen in Konto B (Auftrag Lino, 30.12.). Bild noch nicht begonnen. Sobald Lino das Skript freigibt, geht der Film auf „frei“ und Konto A baut ihn. Bis dahin nichts daran ändern."
+  "hinweis": "Fertig, hochgeladen und eingeplant: _-JdH8M6fbU, So 3.1.2027, 17:00 Wien. Studio-Schritte am 31.12. erledigt. Offen: Kurs-Kommentar nach dem Erscheinen und Sicherung in Drive, sobald dort Platz ist. Lino bekommt die Vorschau im privaten Repo, uebergabe/131/vorschau. Stand: films/131-end-crime-without-spying/code/docs/STAND.md."
 }

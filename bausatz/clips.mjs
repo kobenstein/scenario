@@ -15,7 +15,8 @@ const NEAR = 1.5; // seconds before and after the clip in which a transition may
 /**
  * The shots for all clips of a film, prepare(t) that loads the frame for t, and missing(from, to).
  * slots = { C2: { row: '3.18', crop: [x, y, w, h], first: 1, name: 'right', source: 'right' } }. row = row of the shot list, crop = cut out of the source (to lose a burnt-in label),
- *   first = first frame that may be seen, name and source = where the two labels stand when a face is on the left (see caption)
+ *   first = first frame that may be seen, name and source = where the two labels stand when a face is on the left (see caption),
+ *   named = [from, to] in seconds after the start of the clip: the name stands only then (the source cuts to the interviewer, or shows both). Several windows: [[from, to], …]
  * about = { C2: { speaker, role, year, src } } from audio/clips_cfg.json, folder = where the frames are
  */
 export function interviewClips({ T, slots, about, folder }) {
@@ -54,7 +55,11 @@ export function interviewClips({ T, slots, about, folder }) {
       ctx.fillRect(-W, -H, 3 * W, 3 * H);
       if (picture) ctx.drawImage(picture, ...crop, 0, 0, W, H);
       else type(ctx, `${id} · ${about[id].speaker} (frames missing)`, W / 2, H / 2, { size: 60, align: 'center' });
-      caption(ctx, about[id], places, xo(lin(T.clip(id).start + 0.2, T.clip(id).start + 0.9, t)));
+      const since = t - T.clip(id).start;
+      const shown = xo(lin(0.2, 0.9, since));
+      const windows = !places.named ? null : Array.isArray(places.named[0]) ? places.named : [places.named];
+      const named = windows ? Math.max(0, ...windows.map(([from, to = 1e9]) => xo(lin(from, from + 0.4, since)) * (1 - lin(to - 0.2, to, since)))) : shown;
+      caption(ctx, about[id], places, shown, named);
     },
   }));
   /** The clips without frames that would be seen between two seconds of the film */
@@ -66,25 +71,25 @@ export function interviewClips({ T, slots, about, folder }) {
  * Name, role and year at the bottom, source at the top. All of it stays above the subtitles (y 885).
  * Both boxes stand on the left. Where a face or a hand is there: name and source = 'right', or the left edge of the box in px.
  */
-function caption(ctx, { speaker, role, year, src }, places, shown) {
+function caption(ctx, { speaker, role, year, src }, places, shown, named = shown) {
   const name = { size: 58 };
   const label = { size: 27, font: 'sans', weight: 500 };
   const tag = { size: 26, font: 'sans', weight: 600, sp: 3 };
   const line = `${role}, ${year}`;
   /** Dark box behind the type. Returns its left edge */
-  const box = (place, margin, y, width, height) => {
+  const box = (place, margin, y, width, height, a = shown) => {
     const x = place === 'right' ? W - margin - width : place ?? margin;
-    ctx.fillStyle = rgba(P.ink, 0.72 * shown);
+    ctx.fillStyle = rgba(P.ink, 0.72 * a);
     ctx.beginPath();
     ctx.roundRect(x, y, width, height, 8);
     ctx.fill();
     return x;
   };
-  const below = box(places.name, 84, 706, Math.max(widthOf(ctx, speaker, name), widthOf(ctx, line, label)) + 92, 142);
-  ctx.fillStyle = rgba(P.amber, shown);
-  ctx.fillRect(below + 18, 725, 5, 104 * shown);
-  type(ctx, speaker, below + 46, 773 + (1 - shown) * 14, { ...name, a: shown });
-  type(ctx, line, below + 46, 820, { ...label, a: shown });
+  const below = box(places.name, 84, 706, Math.max(widthOf(ctx, speaker, name), widthOf(ctx, line, label)) + 92, 142, named);
+  ctx.fillStyle = rgba(P.amber, named);
+  ctx.fillRect(below + 18, 725, 5, 104 * named);
+  type(ctx, speaker, below + 46, 773 + (1 - named) * 14, { ...name, a: named });
+  type(ctx, line, below + 46, 820, { ...label, a: named });
   const above = box(places.source, 80, 54, Math.max(widthOf(ctx, 'ORIGINAL FOOTAGE', tag), widthOf(ctx, src, label)) + 44, 98);
   type(ctx, 'ORIGINAL FOOTAGE', above + 22, 94, { ...tag, color: P.amber, a: shown });
   type(ctx, src, above + 22, 134, { ...label, a: shown });

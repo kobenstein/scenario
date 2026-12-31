@@ -134,3 +134,26 @@ Jakobs Skript- und Hörfassungs-Feedback kommt ab jetzt wieder hierher: Datum ·
 - 30.12. · #130 One Trillion Planet · Lino zum Einstieg: „das klingt irgendwie so als wär der klimawandel eh nicht dramatisch wenn das schlimmste was dir passieren kann is das deine stromrechnung 3 mal höher wird“ · Regel: Der Einsatz am Anfang ist so ernst wie belegt (Leben, Heimat), nie eine Geldfolge als größte Gefahr.
 - 30.12. · #130 One Trillion Planet · Lino zur Hörprobe des neuen Einstiegs: „viiiel besser“, „der stil von den ersten 5 minuten gefällt mir sehr gut“, dazu Ernährung, Wasser und Flucht „in einen satz nebenbei … um das ausmaß kurz zu umreissen“ · Regel: Der Plan als kleine Szenen mit dir und einem einzigen Bild (Badewanne) trägt; weitere Folgen am Anfang in einem Satz bündeln.
 - 30.12. · #120 Better, Not Perfect · Lino: „ich find das witzig wie claude immer schreibt kitchen table etc. so sachen die sich immer wiederholen! bitte festhalten das das nicht sein soll“ · Regel: keine Standardbilder (Küchentisch, Wasserkessel, kalter Tee), die schon in anderen Filmen vorkommen; jede Szene bekommt einen eigenen Ort und Gegenstand, der zur Geschichte gehört.
+
+## 2026-12-30 · Drei-KI-Filme (#129, #130, #131, #132): die KIs müssen erkennbar sein
+- Lino: „was wichtig is bei den ki filmen die 3 KIs sollen erkennbar sein als die die sie sind? vl mit gezeichneten logos in unserem stil aber so das man ihre logos klar erkennt?“
+  → Vorgabe: Claude, ChatGPT (Astra) und Gemini sind im Bild sofort als sie selbst zu erkennen, am besten mit ihren Logos, gezeichnet in unserem Stil.
+  → Ein gemeinsamer Logo-Satz für alle vier Filme. Er entsteht bei #129 in Konto B und kommt auf main. #131 und #132 verwenden genau diesen Satz und zeichnen keinen eigenen.
+- Lino, kurz danach: „oder alle 3 als männchen? die gegeneinander argumentiern usw?“
+  → **Offen:** Reine Logos oder Männchen mit Logo als Kopf entscheidet Lino nach einer Probe aus #129. Szenen mit den KIs erst zeichnen, wenn der gemeinsame Satz auf main liegt. Alles andere kann vorher laufen.
+
+## 2026-12-30 · #131 I Asked 3 AIs to End Crime Without Spying (Jakob)
+- Zur wahren Familiengeschichte im Skript: „die frau mit dem baseballschläger haben wir die rechte über sie zu erzähllen“, danach „ok vl können wir das anonymisieren?“ und auf der Karte „Milder erzählen“ · Regel: Eine Privatperson, der oder deren Angehörigen etwas Schlimmes vorgeworfen wird oder zugestoßen ist, bleibt anonym (kein Name, Ort, Alter, kein auffälliges Detail), auch in Quellenliste und Beschreibung. Gewalt in einem Satz andeuten, nie ausmalen. Das Stimmprogramm lehnt ausgemalte Gewalt außerdem ab.
+- Zu den Thumbnails: „wärs auch cool wenn ich bei 1-2 thumbnails klar mach das es der test war zwischen den modellen“ · Regel: Testet ein Film mehrere KIs gegeneinander, zeigen das ein bis zwei der drei Thumbnails (Logos oder „3 AIs“), nicht alle drei.
+- „jetzt nur statt der kamera das 3te symbol bei einem“, dann „die kamera ohne die logos sonst passt alles“ · Regel: A, B und C haben drei verschiedene Motive. Eine Textvariante auf demselben Bild zählt nicht als eigenes Thumbnail.
+- „can ai end crime is super - safe without ai watching is etwas wage“ · Regel: Der Bildtext nennt das große Ergebnis in Alltagsworten (END CRIME), nicht die Nebenbedingung. Gut angekommen: „HOW AI WOULD END CRIME“, „I ASKED AI TO END CRIME“, „3 AIs PLAN TO END CRIME“.
+
+## 2026-12-30 · #132 3 AIs Invented the Perfect Political Party (Jakob)
+- Zur Liste der Probleme im Skript v8: „das sind nur sehr wenige konkrete sachen auf die die kis da draufgekommen sind - kluft zwischen arm und reich klimawandel etc standen nicht auf der liste?“ · Regel: Fragt ein Film KIs nach den größten Problemen, ist die Frage offen (jetzt und in Zukunft, keine feste Zahl), und das Skript sagt einmal hörbar, wie breit die Antworten waren.
+- Zu „zwölf Gesetze für alle“: „ich find jeder sollte ein wahlprogramm schreiben“ · Regel: Treten mehrere KIs an, macht jede zuerst ihren eigenen Vorschlag, danach streiten und stimmen sie ab.
+- Zu einem vorgegebenen Ziel in der Frage („möglichst allen gut gehen“): „denken sich dann manche wenn das vorgegeben ist klar das es links wird?“ · Regel: Bei politischen Themen kein Ziel in die Frage an die KIs schreiben, das nach einer Seite klingt.
+- Zum Grundeinkommen, das keine der drei wollte: Stelle als eigene Meinung nach dem Ergebnis, dazu „ma oder is das zu sehr beeinflussung?“ · Regel: Eigene Haltung klar als Meinung kennzeichnen, kurz, erst nach dem Ergebnis, mit einer offenen Frage an die Zuschauer.
+- Zu einer vierten Frage über KI selbst: „KI entwickelt sich selbst weitger hatten wir schon lass den weg“ · Regel: schon erzählte KI-Themen nicht als Nebenschauplatz wiederholen.
+- Zum Ablauf: „wichtig, dass du mir zuerst das Skript gibst, weil das ist ein wichtiger Film, den möchte ich abnehmen zuerst“ · Regel: Politische Filme nimmt Jakob am Skript selbst ab, vor Stimme und Bau.
+- Thumbnails A, B und C ohne KI-Logos freigegeben: „geil alle thumbs die du gezeigt hast sind freigegeben“.
+

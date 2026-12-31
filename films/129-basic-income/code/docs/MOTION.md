@@ -30,7 +30,8 @@ Zustände: H.19 leer → 1.06 OUT länger als IN → 2.22 bis 2.28 deine eigene 
 **Was darauf steht, stimmt auf den Dollar mit dem gesprochenen Satz überein. Keine erfundenen Zwischensummen.**
 
 ## Feste Zeichen (lib/signs.mjs)
-- **Drei Wahlkabinen mit Vorhang**, in jeder eine Maschine. Claude = Cyan-Scheibe mit einem Ring. Astra = Cyan-Scheibe mit vierzackigem Schlitz. Gemini = zwei sich berührende Cyan-Scheiben. Beim ersten Auftritt je Station mit Namen als Text. Keine Logos, nichts, was an echte Logos erinnert.
+- **Die drei KIs** (Wunsch von Lino, 30.12.): kleine Figuren in unseren Mänteln mit ihrem Logo als Kopf, `aiFigure` in `lib/signs/ais.mjs`. Claude = orangefarbener Strahlenkranz, Mantel Terrakotta. ChatGPT = weißer runder Kopf mit dem Knoten, Mantel Weißgrau (gesprochen und beschriftet wird „Astra“, das Modell). Gemini = blauer Viererstern, Mantel Blau. Man erkennt sie auf den ersten Blick, und sie dürfen miteinander streiten: zeigen, den Kopf schütteln, dazwischenrufen. Nur für diese drei gilt die Ausnahme vom Logo-Verbot. Eine beliebige Maschine ohne Namen bleibt die Cyan-Scheibe `machine`.
+- **Drei Wahlkabinen mit Vorhang**, in jeder eine der drei KIs.
 - **Der Topf** (THE POT): großer Emailletopf, in den zurückgezahlt wird.
 - **Der Umschlag**: das monatliche Geld, creme mit goldenem Futter.
 - **Die Glastür** mit Kartenleser (4.01, 5.04, S.46 bis S.51). Das Lämpchen ist bernsteinorange, nie rot, und wird nur bei „offen“ cyan.
@@ -51,7 +52,7 @@ Zustände: H.19 leer → 1.06 OUT länger als IN → 2.22 bis 2.28 deine eigene 
 | Kamera | atmet immer. Der Film handelt von oben und unten, also steigt und sinkt sie am häufigsten. Endbild 15 s fast still |
 
 ## Farben
-Nachtblau und Indigo = Welt · Gold und Amber = Mensch, Geld, Boden · Cyan = Maschine · Creme = Papier und Schrift. **Kein Rot.**
+Nachtblau und Indigo = Welt · Gold und Amber = Mensch, Geld, Boden · Cyan = Maschine · Creme = Papier und Schrift. **Kein Rot.** Terrakotta und Blau der KI-Figuren sind ihre Farben und kommen sonst nicht vor.
 
 | Kapitel | Farbwelt |
 |---|---|

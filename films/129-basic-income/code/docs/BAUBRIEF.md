@@ -13,7 +13,7 @@ Aufruf jedes Agenten mit den Parametern `model: "opus"` und `effort: "high"`. De
 Ein echter Motion-Design-Film, keine animierte Illustration und keine Diashow. Jeder Satz hat sein eigenes, für diesen Film komponiertes Bild, das **wörtlich zeigt, was gesagt wird**.
 Ein Fremder ohne Ton muss das Standbild verstehen.
 
-- **Verboten:** Symbol mit Schlagwort in der Mitte, Text auf leerem Verlauf, immer gleiche Bildaufteilung, wiederkehrende fliegende Punkte, Gesichter, Rot, Logos, Porträts.
+- **Verboten:** Symbol mit Schlagwort in der Mitte, Text auf leerem Verlauf, immer gleiche Bildaufteilung, wiederkehrende fliegende Punkte, Gesichter, Rot, Porträts, Logos (einzige Ausnahme: die drei KI-Figuren `aiFigure`).
 - **Gewollt:** große gestaltete Formen, ein Licht, das zur Geschichte gehört, echte Tiefe (3 bis 6 Ebenen), extreme Maßstäbe, Anschnitt, wechselnde Perspektiven (Schnitt, Draufsicht, ganz nah, Untersicht, über die Schulter), Material und Korn.
 - **Daran sind andere Filme hängen geblieben:** ein Bild, das nur aus Dingen auf einem Verlauf besteht · drei Bilder hintereinander mit dem Ding in der Mitte · Figuren, die schweben oder deren Hände neben dem Gegenstand greifen · eine Wand ohne Material · Übergänge, die am Ende um ein paar Pixel springen · ein großer Moment, der nach einer halben Sekunde vorbei ist.
 
@@ -42,6 +42,23 @@ und melde die Zeile bei der Abgabe. `docs/pictures.tsv` ändert nur die Hauptsit
 5. Abgeben, wenn du jedes Standbild als Plakat aufhängen würdest.
 
 **Abgabe:** Dateien, Pfad von Bogen und Vorschau, Messwerte, bekannte Schwächen, geänderte Bilder mit Zeile, was in den Bausatz gehört, neue starke Bilder für die Motivliste. Keine Selbstbenotung, das macht der Kritiker.
+
+## Gelernt an Station A
+- Großes helles Blatt: `dusk(ctx, x, y, r, a)` aus `lib/signs/base.mjs` legt Dämmerung um den Lichtkreis. Mittlere Helligkeit 79 bis 90.
+- `dive` und `comeOut` brauchen ein `rect`, das die ganze Form bedeckt, auch in der Höhe. Sonst ragt das neue Bild eckig heraus.
+- Ein Ding, das ins nächste Bild mitreist, zeichnet nur der Übergang, beide Bilder lassen es so lange weg (`alongWith` in `lib/s1_bill.mjs`).
+- `push()` schiebt Text unter y 885: Zielpunkt tief legen, danach `pruefen.mjs`.
+- Nichts ist von einem Bild zum nächsten in voller Größe da. Es wächst, klappt auf oder kommt herein.
+- Zahlen nur, wenn der Satz sie sagt. Gestrichelt heißt „fehlt“. Ein gerissenes Loch gibt es nur in 1.12.
+- Die Kritik fand vor allem zu wenig Bewegung (Median unter 0,8), frontale, symmetrische Bilder hintereinander und Hände, die neben dem Ding greifen.
+- `pruefen.mjs` nur in Stücken von rund 30 s laufen lassen (Speicher), höchstens zwei Prozesse gleichzeitig.
+
+## Gelernt an B, D und E
+- Fertige Hilfen, bitte importieren statt neu schreiben: `lib/s4_parts.mjs` (`filmed`/`track` Kamera, `masked` Ausschnitt über eigene Ebene, `sleeveArm`, `handOver`, `barsWander`), `lib/s2_parts.mjs` (`above`, `morning`), `lib/s2_ways.mjs` (`through`/`outOf`), `lib/s3b_parts.mjs` (`live`, `onWall`, `along`, `extra`, `roundIt`), `boothFigure` in `lib/signs/booths.mjs`.
+- E hat Bewegung 1,19 im Median erreicht, weil jede Einstellung mit `filmed` eine langsame, durchgehende Kamerafahrt hat. D blieb bei 0,57 ohne sie.
+- `hand()` mit `elbow` und `pitch: 0` kann flackern, `pitch: 2` behebt es.
+- Viele kleine Leute einmal malen (`extra`), nicht in jedem Bild neu. `clip()` über viele Formen ist langsam, `masked` nicht.
+- Köpfe und Schriften nie am Rand anschneiden, auch nicht für eine halbe Sekunde.
 
 ## Die Stationen
 Tabelle „Bau-Stationen“ und „Nähte“ in `docs/MOTION.md`. Dazu gilt:

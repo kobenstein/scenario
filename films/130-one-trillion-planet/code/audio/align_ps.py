@@ -9,7 +9,7 @@ import json, re, subprocess, sys
 import numpy as np
 from pocketsphinx import Decoder, Config, get_model_path
 A, DL = sys.argv[1].rstrip('/'), sys.argv[2].rstrip('/'); only = set(sys.argv[3:])
-EXTRA = {"claude's": 'K L AO D Z', 'waitlist': 'W EY T L IH S T', 'superintelligence': 'S UW P ER IH N T EH L AH JH AH N S', 'chatgpt': 'CH AE T JH IY P IY T IY', 'gpt': 'JH IY P IY T IY', 'weirton': 'W IH R T AH N', "weirton's": 'W IH R T AH N Z', 'gilliam': 'G IH L IY AH M', 'cooktop': 'K UH K T AA P'}
+EXTRA = {"claude's": 'K L AO D Z', 'waitlist': 'W EY T L IH S T', 'superintelligence': 'S UW P ER IH N T EH L AH JH AH N S', 'chatgpt': 'CH AE T JH IY P IY T IY', 'gpt': 'JH IY P IY T IY', 'weirton': 'W IH R T AH N', "weirton's": 'W IH R T AH N Z', 'gilliam': 'G IH L IY AH M', 'cooktop': 'K UH K T AA P', 'vivek': 'V IH V EH K', 'shandas': 'SH AA N D AH S', 'santer': 'S AE N T ER', 'katharine': 'K AE TH R IH N', 'hayhoe': 'HH EY HH OW', 'hille': 'HH IH L IY', 'appalachia': 'AE P AH L AE CH AH'}
 SUBST = {}
 norm = lambda w: re.sub(r"[^a-z0-9']", '', w.lower().replace('’', "'")).strip("'")   # digits kept: 'G7'
 import os

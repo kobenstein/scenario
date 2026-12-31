@@ -752,7 +752,7 @@
  {
   "nr": 96,
   "ordner": "96-your-money-in-2050",
-  "titel": "Your Money in 2050 If We Get AI Right",
+  "titel": "Who Pays You When AI Does the Work?",
   "video": "_ZClCHKgW2w",
   "veroeffentlicht": "2026-12-13",
   "skript_quellen": [
@@ -800,7 +800,7 @@
  {
   "nr": 123,
   "ordner": "123-ai-insiders-are-quitting",
-  "titel": "AI Insiders Are Quitting to Warn You",
+  "titel": "He Gave Up $1M to Warn You About AI",
   "video": "D3zu9Y29Qcw",
   "veroeffentlicht": "2026-12-26T16:00:00Z",
   "skript_quellen": [
@@ -868,5 +868,17 @@
   ],
   "thumbnail_quelle": "films/117-ai-will-make-your-body-age-backwards/verpackung/thumbs (b-rewind-koerper = Upload, c-schatten, 1-koffer)",
   "code_herkunft": "films/117-ai-will-make-your-body-age-backwards/code"
+ },
+ {
+  "nr": 131,
+  "ordner": "131-end-crime-without-spying",
+  "titel": "I Asked 3 AIs to End Crime Without Spying",
+  "video": "_-JdH8M6fbU",
+  "veroeffentlicht": "2027-01-03T16:00:00Z",
+  "skript_quellen": [
+   "films/131-end-crime-without-spying/skript"
+  ],
+  "thumbnail_quelle": "films/131-end-crime-without-spying/verpackung (f131-a-kamera = Upload, f131-b-handschellen, f131-c-auge)",
+  "code_herkunft": "films/131-end-crime-without-spying/code"
  }
 ]
