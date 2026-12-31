@@ -195,12 +195,18 @@ export default (T) => [
         const [x, top, foot] = ladderAt(t);
         const pillar = [proofX(t, s), FLOOR52 - 560, FLOOR52 - 40];
         const [px, y0, y1] = [mix(x, pillar[0], e), mix(top, pillar[1], e), mix(foot, pillar[2], e)];
-        const there = s2(lin(0.18, 0.62, u));
-        if (there < 1) scaled(ctx, px - x, 0, 1, before);
-        ctx.save();
-        ctx.globalAlpha *= there;
-        theProof(ctx, t, s, { robot: s2(lin(0.55, 0.8, u)) });
-        ctx.restore();
+        // the room opens out of the pillar to both sides, like a sliding door
+        const [left, right] = [mix(px, -60, s2(lin(0.2, 0.72, u))), mix(px, W + 60, s2(lin(0.2, 0.72, u)))];
+        if (u < 0.72) scaled(ctx, px - x, 0, 1, before);
+        if (u > 0.2) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(left, 0, right - left, H);
+          ctx.clip();
+          theProof(ctx, t, s, { robot: s2(lin(0.55, 0.8, u)) });
+          ctx.restore();
+          for (const edge of [left, right]) form(ctx, [[edge - 16, -20], [edge + 16, -20], [edge + 16, H + 20], [edge - 16, H + 20]], '#d9b48e', sh(edge + 18, 0, edge - 4, 0, '#4a3a7a', 0.8), sh(edge - 18, 0, edge - 2, 0, '#fff2cc', 0.9));
+        }
         const solid = s2(lin(0.2, 0.55, u));
         ctx.save();
         ctx.globalAlpha *= s2(lin(0, 0.15, u)) * (1 - s2(lin(0.68, 0.95, u)));
@@ -250,6 +256,7 @@ export default (T) => [
         ctx.save();
         ctx.globalAlpha *= there;
         flyInto(ctx, pile, 1 - s2(lin(0.26, 1, u)), (c) => theWall(c, t, s, 1, { built: 0.34 + 0.66 * lin(0.42, 1, u) }));
+        form(ctx, [[0, 0], [W, 0], [W, H], [0, H]], rgba('#d9c3cf', 0.42 * (1 - s2(lin(0.55, 0.95, u))))); // a haze that clears: the piles rush by without flicker
         ctx.restore();
       },
     },

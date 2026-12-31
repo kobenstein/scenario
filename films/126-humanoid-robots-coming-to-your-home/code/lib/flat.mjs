@@ -7,7 +7,7 @@
 //   fan(ctx, x, y, r, turn, { squash }) · gecko(ctx, x, y, size, { way, step }) · tripod(ctx, x, y, k, { dot })
 //
 // paper = 'plain' | 'dots' | 'stripes' | 'flowers', always in this order: that is how often the wall was changed. PAPERS has their colours [dark, base, lit].
-import { art, blob, clamp, dress, form, halo, limb, mix, osc, P, personF, plate, prng, rgba, scaled, sh, stage, trace, W, H } from '../../../../bausatz/index.mjs';
+import { art, blob, clamp, dress, form, halo, limb, mix, osc, P, personF, plate, rgba, scaled, sh, stage, trace, W, H } from '../../../../bausatz/index.mjs';
 
 /** Colours of each wallpaper: ground in the shade, ground, ground in the light, and what is printed on it */
 export const PAPERS = {

@@ -7,7 +7,7 @@ import { flame } from '../lib/hands_props.mjs';
 import { joins } from '../lib/joins.mjs';
 import { WHO } from '../lib/look.mjs';
 import {
-  BATH_FIELD, bathTowel, bellHands, bellsOnHand, besideTheWindow, BLOOM, CHALK_FIELD, DIAL, drawingTable, emptyHand, eveningGlass, glowDot, hatOnYou, hourOfMango, HOUSE, houseWall, knobAt, LAST_WINDOW, leaflet, LIFTED, mangoBoard, matchHouse, mirroredGiant, NIGHT_LIGHT,
+  BATH_FIELD, bathTowel, bellHands, bellsOnHand, besideTheWindow, BLOOM, CHALK_FIELD, DIAL, drawingTable, emptyHand, eveningGlass, glowDot, hatOnYou, hourOfMango, HOUSE, houseWall, knobAt, LAST_WINDOW, leaflet, LIFTED, mangoBoard, matchHouse, mirroredGiant, NIGHT_LIGHT, ROW_LIGHT,
   ON_FUR, ONE_SLICE, ownHands, paperHat, paperWall, patAndDial, REC, ringSpot, sharpEyes, slice, striker, strokingHand, TABLE_TOWEL, TERRY, TESTED, testNote, throughFan, towelClass, twoRows, warmRings, watchedBy, wristLights, YOURS,
 } from '../lib/s2a_parts.mjs';
 
@@ -329,7 +329,7 @@ export default (T) => [
       const pop = spring(t - towel + 0.12, 1.7, 5.5);
       bathTowel(ctx, t, { over: lin(strange + 0.35, strange + 1.35, t), up: lin(remember + 0.05, remember + 1.0, t), near: s2(lin(remember - 0.3, fold, t)), hood: t > towel - 0.12 ? Math.max(0.01, pop) : 0 });
       const [gave, manual] = [said(s, '2.12', 'gave'), said(s, '2.12', 'manual')];
-      leaflet(ctx, t, { out: lin(s.r('2.12') - 0.12, gave + 0.05, t), open: s2(lin(gave - 0.1, gave + 0.3, t)), hat: lin(manual + 0.06, manual + 0.48, t), there: t < s.b - 0.4 });
+      leaflet(ctx, t, { out: lin(s.r('2.12') - 0.2, gave + 0.05, t), open: s2(lin(gave - 0.1, gave + 0.3, t)), hat: lin(manual + 0.06, manual + 0.48, t), there: t < s.b - 0.4 });
     },
     out: { // the paper hat slides past us, huge, and lands on your head. Behind it the window gets bright
       k: 'fn', lead: 0.55, dur: HAT_LANDS + 0.55,
@@ -486,9 +486,10 @@ export default (T) => [
           twoRows(c, t, { since: -1, hands: false, note: lin(s.b, s.b + 0.4, t) });
         });
         for (const row of [540, 0]) {
-          const lands = [STRIKE_FROM.x, row ? row + 356 : STRIKE_FROM.y];
+          const numb = row ? lin(said(s, '2.23', 'numb'), said(s, '2.23', 'fingertips'), t) : 0;
+          const lands = [STRIKE_FROM.x, row ? row + 356 + 5 * numb * Math.sin(23 * t) : STRIKE_FROM.y];
           const [x, y] = pointBetween([1217, 225.4 + 4 * Math.sin(1.7 * t)], lands, go);
-          within(ctx, (c) => c.rect(0, row ? mix(0, 545, go) : 0, W, row ? H : mix(H, 535, go)), (c) => striker(c, t, x, y, { roll: mix(-22, STRIKE_FROM.roll, go), size: mix(560, 330, go), numb: row ? lin(said(s, '2.23', 'numb'), said(s, '2.23', 'fingertips'), t) : 0, elbow: pointBetween([2650, -420], [lands[0] + 990, lands[1] + 578], s2(lin(0, 0.7, u))), big: mix(2.3, 2.55, go), light: go < 0.5 ? NIGHT_LIGHT : undefined }));
+          within(ctx, (c) => c.rect(0, row ? mix(0, 545, go) : 0, W, row ? H : mix(H, 535, go)), (c) => striker(c, t, x, y, { roll: mix(-22, STRIKE_FROM.roll, go), size: mix(560, 330, go), numb, elbow: pointBetween([2650, -420], [lands[0] + 990, lands[1] + 578], s2(lin(0, 0.7, u))), big: mix(2.3, 2.55, go), light: Object.fromEntries(Object.keys(ROW_LIGHT).map((side) => [side, mix(NIGHT_LIGHT[side], ROW_LIGHT[side], go)])) }));
         }
       },
     },

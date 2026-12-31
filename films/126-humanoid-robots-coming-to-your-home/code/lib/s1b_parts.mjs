@@ -678,7 +678,7 @@ export function contract(c, [x0, y0, x1, y1], { lines = 1, said = [1, 1, 1, 1, 1
 export const SHEET = [1012, 66, 1772, 842];
 /** 1.40: at your door. held 0..1 = the arm has it · the paper itself comes from contract() */
 export function atTheDoor(ctx, t, { near = 0, paper, rect = SHEET, held = 1, dark = 1, look = 0, sheet = true }) {
-  const D = home.frontDoor({ view: 'front', light: 'day', open: 1, glow: 'gold', cam: { x: 0.75 + 0.12 * near, d: -0.25 * near } });
+  const D = home.frontDoor({ view: 'front', light: 'day', open: 1, glow: 'gold', cam: { x: 0.75 + 0.16 * near, d: -0.7 * near } });
   D.back(ctx, t);
   const You = { h: 0.86 * D.at.you.h, x: D.at.giant.x + 40, y: D.at.giant.y - 2 };
   castShadow(ctx, D.S, D.S.fl(You.x, You.y)?.[0] ?? 0, 0, { tip: [You.x - 330, You.y + 96], light: 'left', fig: (c) => personF(c, 0, 0, 1000, { look: flatLook('#1c2358'), hair: 'short' }), col: '#2b2f78' });
@@ -761,7 +761,7 @@ export function inYourHand(ctx, t, { scroll = 0, tick = 0, agreed = 0, near = 0,
 }
 export function yourPhone(ctx, t, { press = 0, near = 0, dx = 0, dy = 0, size = 1, turn = 0, wide = 1, screen, ...state }) {
   const sway = 5 * Math.sin(1.2 * t);
-  scaled(ctx, PHONE.x + dx, PHONE.y + sway + dy, size * (1 + 0.03 * near), (c) => {
+  scaled(ctx, PHONE.x + dx, PHONE.y + sway + dy, size * (1 + 0.055 * near), (c) => {
     if (wide !== 1) { c.rotate(PHONE.tilt); c.scale(wide, 1); c.rotate(-PHONE.tilt); }
     hand(c, 168, 211, 1150, { side: 'right', look: WHO.you.look, pose: mixPose(HAND.phoneUp, HAND.phoneFar, 0.22 * press), yaw: 0, roll: -42, elbow: [-240, 1240], holds: phone.held({ screen: screen ?? ((q) => page1(q, state)) }), l: 0.2, r: 0.9, top: 0.3, shade: 0.7 });
   }, turn);
@@ -1111,9 +1111,9 @@ function yearLight(ctx, u) {
   const a = Math.sin(Math.PI * u);
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
-  for (const [dx, w] of [[0, 520], [90, 340]]) { // one broad window, its middle a little brighter: no flicker
-    form(ctx, [[x + dx, 40], [x + dx + w, 20], [x + dx + w - 170, 846], [x + dx - 170, 846]], rgba('#ffcf8a', 0.15 * a));
-    form(ctx, [[x + dx - 170, 846], [x + dx + w - 170, 846], [x + dx + w - 330, 1120], [x + dx - 330, 1120]], rgba('#ffdfa0', 0.14 * a));
+  for (const [dx, w] of [[-80, 760], [90, 420]]) { // one broad window, its middle a little brighter: no flicker
+    form(ctx, [[x + dx, 40], [x + dx + w, 20], [x + dx + w - 170, 846], [x + dx - 170, 846]], rgba('#ffcf8a', 0.085 * a));
+    form(ctx, [[x + dx - 170, 846], [x + dx + w - 170, 846], [x + dx + w - 330, 1120], [x + dx - 330, 1120]], rgba('#ffdfa0', 0.08 * a));
   }
   ctx.restore();
 }
@@ -1155,8 +1155,16 @@ export function madeOfGlass(ctx, t, { years = [], mended = 0, level = 0, think =
     chestDoor(ctx, dx, dy, dw, { seam: Math.min(1, door * 3), open: lin(0.3, 1, door), light: 1, hinge: 'left', inside: (c, { w, h: high }) => {
       form(c, box(-w / 2, -high, w / 2, 0), '#ffe7a6', orb(0, -0.5 * high, 0.8 * high, '#fffbe6', 1), sh(-w / 2, 0, -0.1 * w, 0, '#e8a94a', 0.7));
       form(c, limb([[0.32 * w, -0.86 * high], [0.32 * w, -0.8 * high]], [2, 2]), '#8a5522');
-      if (jacket < 0.5) form(c, (q) => blob(q, [[0.32 * w, -0.83 * high], [0.45 * w, -0.72 * high], [0.42 * w, -0.4 * high], [0.2 * w, -0.4 * high], [0.2 * w, -0.72 * high]]), '#6a4fae', sh(0.18 * w, 0, 0.34 * w, 0, '#ffe08a', 0.6));
-      if (climb === null) pilot(c, mix(-0.05, 0.02, jacket) * w, -2, tall * (high / (1.73 * dw)), { pose: { mix: ['stand', 'wave', Math.sin(Math.PI * clamp(jacket))] }, yaw: 25, glasses: false, glow: 0.2, t });
+      const px = mix(-0.05, 0.02, jacket) * w;
+      if (climb === null) pilot(c, px, -2, tall * (high / (1.73 * dw)), { pose: { mix: ['stand', 'wave', Math.sin(Math.PI * clamp(jacket))] }, yaw: 25, glasses: false, glow: 0.2, t });
+      if (climb === null) { // off the hook and over his shoulders
+        const k = (tall * high) / (1.73 * dw);
+        const onHook = [[0.32, -0.83], [0.45, -0.72], [0.42, -0.4], [0.2, -0.4], [0.2, -0.72]].map(([fx, fy]) => [fx * w, fy * high]);
+        const onHim = [[0, -0.8], [0.13, -0.76], [0.15, -0.42], [-0.15, -0.42], [-0.13, -0.76]].map(([fx, fy]) => [px + fx * k, fy * k]);
+        const put = s2(lin(0.35, 0.95, jacket));
+        const cloth = onHook.map(([hx, hy], i) => [mix(hx, onHim[i][0], put), mix(hy, onHim[i][1], put)]);
+        form(c, (q) => blob(q, cloth), '#6a4fae', sh(cloth[4][0], 0, mix(cloth[4][0], cloth[1][0], 0.6), 0, '#ffe08a', 0.6));
+      }
     } });
     rungs(ctx, dx, sill, LADDER_FOOT, 25, down);
     if (climb !== null) {

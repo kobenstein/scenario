@@ -1,17 +1,17 @@
 // Part 1a, 1.01 to 1.34: the tag on his chest, the stage, the other bath, the van, the laundromat and the people of paper.
 import {
-  art, at, bk, blob, castShadow, circlePts, clamp, dress, even, flatLook, form, freeze, glide, H, halo, layer, limb, lin, memo, mix, mixHex, morph, orb, orbIn, osc, P, personF, personS, personT, plate, prng, q4, rgba, ring, rrPts, s2, scaled, sh, soft, spline, spoken, spring, stage, trace, type, vignette, W, widthOf, withUnit, words, xo,
+  art, at, bk, blob, clamp, dress, even, flatLook, form, H, halo, layer, limb, lin, memo, mix, mixHex, orb, orbIn, osc, P, personF, personS, personT, plate, prng, q4, rgba, s2, scaled, sh, soft, spline, spring, stage, trace, type, W, widthOf, withUnit, words, xo,
 } from '../../../../bausatz/index.mjs';
 import { hand, handAt, mixPose, POSE as ROBOT } from './hands.mjs';
 import { phone } from './hands_props.mjs';
 import * as home from './home.mjs';
-const { house } = home;
-import { ARM, giant, giantAt } from './robot.mjs';
-import { pilot, pilotAt, thread, threadAt } from './robot.mjs';
+import { ARM, giant, giantAt, pilot, pilotAt, thread, threadAt } from './robot.mjs';
 import { chestDoor } from './robot_door.mjs';
 import { brush, brushHead, goggles, sock, socks, bucket } from './things.mjs';
-import { DOOR, PERSON, SHELL, SOCK, WHO } from './look.mjs';
+import { WHO } from './look.mjs';
 import { page } from './home_stage.mjs';
+
+const { house } = home;
 
 /** A picture that is painted once: name, size, density are in the key */
 export const still = (name, draw, w = W, h = H, density = 1) => art(`s1a ${name} ${w}x${h}@${density}`, w, h, (c) => withUnit(density, () => draw(c)), density);
@@ -623,8 +623,8 @@ function brushHand([x, y], angle, size, { yaw = 180, end = false }) {
 export function armBrush(ctx, tip, angle, size, { yaw = 180, loose = 0, off = false, bare = off, elbow = [900, -520], open = 0, only, ...light } = {}) {
   const at = brushHand(tip, angle, size, { yaw, end: bare });
   if (open > 0) { // it still stands there by itself, the hand comes and closes round it
-    const back = 0.831 * size;
-    brush(ctx, tip[0] - back * Math.cos(angle), tip[1] - back * Math.sin(angle), 2.24 * size, { roll: angle / D, tilt: 8.7, shade: 0.6, l: 1, r: 0.35, ...light });
+    const back = 0.8056 * size; // exactly where the closed hand will hold it
+    brush(ctx, tip[0] - back * Math.cos(angle), tip[1] - back * Math.sin(angle), 2.29 * size, { roll: angle / D, tilt: 8.713, turn: -180, shade: 0.6, l: 1, r: 0.35, ...light });
     hand(ctx, at.x + 0.75 * size * open, at.y - 0.3 * size * open, size, { kind: 'robot', pose: mixPose(ROBOT.grip, ROBOT.reach, s2(lin(0.05, 0.7, open))), yaw, roll: at.roll, elbow: [at.x + elbow[0], at.y + elbow[1]], shade: 0.6, l: 1, r: 0.35, ...light });
     return at;
   }
@@ -660,7 +660,6 @@ export function tally(c, x, y, h, u, { t = 0, seed = 1, lean = 0.05 } = {}) {
       else form(c, (q) => q.arc(px, py, r, 0, 7), '#dff1f2', sh(px - r, py - r, px + 0.4 * r, py + 0.4 * r, '#ffffff', 0.95));
     }
   }
-  void random;
   if (u >= 1) { const run = h * 0.05 * (1 + 0.6 * Math.sin(t * 0.5 + seed)); form(c, limb([[x + h * lean, y + h * 0.95], [x + h * lean, y + h * 1.02 + run]], [0.018 * h, 0.03 * h], 20), '#eefaf8'); }
 }
 
@@ -682,7 +681,7 @@ const nearBowl = () => still('near bowl', (c) => {
 /**
  * 1.09, 1.10. tip, angle = where the brush is · off = without head · loose · head = { x, y, angle, squash } the head on its own or null · heap 0..1 foam on the bowl · strokes = [0..1, …] tally on the wall · open 0..1 = the hand has not closed yet
  */
-export function nearScrub(ctx, t, { tip = NEAR.tip, angle = NEAR.angle, off = false, loose = 0, head = null, heap = 0, strokes = [], open = 0, cam = { x: 0, y: 0, z: 1 }, aside = 0, bare = false }) {
+export function nearScrub(ctx, t, { tip = NEAR.tip, angle = NEAR.angle, off = false, loose = 0, head = null, heap = 0, strokes = [], open = 0, cam = { x: 0, y: 0, z: 1 }, bare = off }) {
   layer(ctx, cam, 0.8, (c) => {
     c.drawImage(nearRoom(), 0, 0);
     strokes.forEach((u, i) => tally(c, 1500 + i * 96, 420, 250, u, { t, seed: i + 1 }));
@@ -692,7 +691,8 @@ export function nearScrub(ctx, t, { tip = NEAR.tip, angle = NEAR.angle, off = fa
     c.drawImage(nearBowl(), 0, 0);
     foam(c, 556, 590, 120, { n: 34, grown: heap, t, flat: 1.15, seed: 5 });
     const drip = (t * 0.35) % 1;
-    if (heap > 0.4) form(c, limb([[520, 690 + 150 * drip ** 2], [512, 716 + 170 * drip ** 2]], [7, 13 * (1 - 0.4 * drip)], 20), '#f2fbfa');
+    const drop = s2(lin(0, 0.2, drip)) * (1 - s2(lin(0.8, 1, drip)));
+    if (heap > 0.4 && drop > 0.02) form(c, limb([[520, 690 + 150 * drip ** 2], [512, 716 + 170 * drip ** 2]], [7 * drop, 13 * drop * (1 - 0.4 * drip)], 20), '#f2fbfa');
     const free = () => {
       form(c, (q) => q.ellipse(head.x + 10, NEAR.floor[1] + 74, 116 * head.near, 15 * head.near, 0, 0, 7), rgba(SEA.dark, 0.6 * head.near));
       looseHead(c, head.x, head.y, NEAR.size, head.angle);
@@ -716,7 +716,7 @@ const ceiling = () => still('ceiling', (c) => {
   form(c, [[768, 44], [780, 44], [788, 316], [776, 316]], SEA.deep);
 });
 /** tip, angle, off, loose as in nearScrub · head = { x, y, size, angle } or null · him = how far he leans in 0..1 · strokes as before */
-export function fromTheBowl(ctx, t, { tip, angle, yaw = 118, off = false, bare = false, loose = 0, head = null, strokes = [], him = 1, cam = { x: 0, y: 0, z: 1 }, size = 430 }) {
+export function fromTheBowl(ctx, t, { tip, angle, yaw = 118, off = false, bare = off, loose = 0, head = null, strokes = [], him = 1, cam = { x: 0, y: 0, z: 1 }, size = 430 }) {
   const { x, y, r } = HOLE;
   layer(ctx, cam, 0.9, (c) => {
     inside(c, (q) => q.arc(x, y, r + 4, 0, 7), (q) => {
@@ -808,7 +808,7 @@ export function onTheTiles(ctx, t, { roll = 1, wob = 0, him, poke = null, stroke
 export const REST = 0.6; // radians: the head lies with its socket up to the left
 
 // ── 1.15, 1.16: the wet stone ──
-const ARC = { x: 960, y: 1560, from: Math.PI * 1.215, to: Math.PI * 1.83, far: 1150, near: 830, half: 185 };
+const ARC = { x: 960, y: 1560, from: Math.PI * 1.26, to: Math.PI * 1.83, far: 1150, near: 830, half: 185 };
 /** Where the cloth is on its two sweeps: u 0..1 the far one from left to right, 1..2 the near one back */
 export function sweepAt(u) {
   const second = u > 1;
@@ -976,14 +976,12 @@ export function hugAndHill(ctx, t, { let: gone = 0, beep = 0, ooze = 0, strokes 
       const x = mix(1210, 1420, way);
       const h = 300 * xo(rise);
       const r = 176 * xo(rise);
-      const angle = Math.atan2(-398, 710);
       const bx = x + 0.34 * h + r * 0.86;
       const [cx, cy] = [bx, slopeAt(bx) - r * 0.93];
       const amber = step16(warmed);
       if (warmed > 0) halo(c, x + 20, slopeAt(x) - 0.55 * h, 560 * warmed, P.amber, 0.75 * warmed, { grain: 0.4 });
       looseHead(c, cx, cy, (2 * r) / 0.4, way * 5.2 + 0.6, warmed > 0 ? { l: 1, r: 0.2 } : {});
       personS(c, x - 6, slopeAt(x) + 4, h, { t, look: flatLook(mixHex('#eef4ff', '#ffc65c', amber)), hair: 'short', short: 1, arms: 'open', act: 0.62, bow: 0.62, nod: -0.2, ph: (way * 210) / (0.6 * 300), amp: 0.8, l: 0, r: 0, shade: 0 });
-      void cy; void angle;
       if (warmed > 0) halo(c, x + 34, slopeAt(x) - 0.6 * h, 120, '#fff3cf', 0.9 * warmed, { grain: 0 });
     }
   });
@@ -1352,7 +1350,7 @@ export function theVan(ctx, t, { gone = 0, dip = 0, driver = 0, door = 0, helper
 /** The helper with the box: helper 0 = stands in the door of the van … 1 = the box stands on your mat */
 function roller(c, t, helper) {
   const u = s2(helper);
-  const [x, y] = [mix(905, 1010, u), mix(762, 990, u)];
+  const [x, y] = [mix(985, 1010, u), mix(762, 990, u)];
   const h = mix(330, 440, u);
   form(c, (q) => q.ellipse(x - 20, y + 2, 0.5 * h, 0.03 * h, 0, 0, 7), rgba('#0a1250', 0.55));
   personS(c, x, y, h, { t, look: HELPER, hair: 'bun', flip: true, arms: 'pull', ph: (u * 200) / (0.6 * 440), amp: Math.sin(Math.PI * clamp(helper)) , l: 0.9, r: 0.8, shade: 0.55 });
@@ -1513,7 +1511,6 @@ export function heap(c, t, u, seed = 5) {
 // ── 1.33, 1.34: the people of paper ──
 /** What each of them carries. The order from the left, he stands between the third and the fourth. */
 export const CREW_OF_PAPER = ['wheel', 'box', 'goggles', 'goggles', 'phone', 'sock'];
-const PAPER = { width: 0.5, ratio: 1 };
 /** One of them, 1000 units high, feet at y = 0, 500 wide, cut out of folded paper: the left half lies in the light, the right half in the shadow of the fold. open 0..1 */
 function paperPerson(c, thing, tone) {
   const cut = (one) => (q) => { // half a figure, one = side

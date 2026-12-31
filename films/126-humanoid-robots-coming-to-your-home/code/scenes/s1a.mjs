@@ -1,9 +1,11 @@
 // Part 1a, 1.01 to 1.34: Turing is the person inside. What a robot at your door really brings along.
-import { at, bk, c3i, c3o, clamp, form, glide, H, halo, kf, lin, mix, mixHex, morph, osc, P, personF, personT, q4, ring, s2, scaled, sh, spring, type, W, xo } from '../../../../bausatz/index.mjs';
-import { barsOnScreen, bathhouse, brochureAt, brochureCover, CHEST, coneOfLight, footprints, fortyHatches, fromTheBowl, heap, heat, heatPicture, heatScale, HOLE, hugAndHill, humanInside, inside, laterVisit, laundromat, LOO, nameTag, NEAR, nearScrub, onPage, onScreen, onThePath, onTheTiles, PORT, reader, REARWHEEL, rect, REST, rolling, scaleParts, splitAt, sweepAt, theShow, theVan, through, tilesTurn, tipOver, twoAndTwo, VISITORS, washOver, wetSlab } from '../lib/s1a_parts.mjs';
+import { at, bk, c3i, c3o, clamp, form, glide, H, halo, kf, lin, mix, mixHex, morph, P, q4, ring, s2, scaled, sh, spring, type, W, xo } from '../../../../bausatz/index.mjs';
+import {
+  barsOnScreen, bathhouse, brochureAt, brochureCover, CHEST, coneOfLight, footprints, fortyHatches, fromTheBowl, heap, heat, heatPicture, heatScale, HOLE, hugAndHill, humanInside, inside, laterVisit, laundromat, LOO, nameTag, NEAR, nearScrub, onPage, onScreen, onThePath, onTheTiles, PORT, reader, rect, REST, rolling, scaleParts, splitAt, sweepAt, theShow, theVan, through, tilesTurn, tipOver, twoAndTwo, washOver, wetSlab,
+} from '../lib/s1a_parts.mjs';
 import { ARM } from '../lib/robot.mjs';
 import { brush } from '../lib/things.mjs';
-import { WHO } from '../lib/look.mjs';
+
 
 /** When a word is said, the first time from the start of a row on. The same whoever asks, so two shots can paint one picture. */
 const said = (s, row, word) => s.T.G(word, undefined, s.r(row) - 0.3);
@@ -45,7 +47,7 @@ const brochureOpens = {
   k: 'fn', lead: 0.35, dur: 1.15,
   fn(ctx, u, before, after) {
     const [bx, by, bw, bh] = brochureAt(960, 1000, 170);
-    const grow = q4(lin(0, 0.92, u));
+    const grow = s2(lin(0, 0.96, u));
     const k = Math.exp(mix(Math.log(bh), Math.log(H), grow)); // height of the brochure now
     const flip = s2(lin(0.3, 0.95, u)) * Math.PI;
     const [w, x0] = [k * (W / 2 / H), mix(bx + bw / 2 - bh * (W / 4 / H), W / 2, grow)];
@@ -313,7 +315,7 @@ function twoTwo(ctx, t, s) {
 
 // ── 1.24 to 1.27: the van ──
 /** In the end the drum in the wheel stands exactly where the big glass of the laundromat will be */
-const vanCam = (s, t) => { const down = q4(lin(s.r('1.27') - 0.5, said(s, '1.27', 'washes') + 0.02, t)); return { x: mix(mix(-24, 16, lin(s.a, s.r('1.27'), t)), -613.9, down), y: mix(0, 291.7, down), z: mix(1.035, 3.54, down) }; };
+const vanCam = (s, t) => { const down = s2(lin(s.r('1.27') - 0.45, said(s, '1.27', 'washes') + 0.1, t)); return { x: mix(mix(-24, 16, lin(s.a, s.r('1.27'), t)), -613.9, down), y: mix(0, 291.7, down), z: mix(1.035, 3.54, down) }; };
 /** How far the van still has to roll */
 const rolls = (s, t) => 1950 * (1 - lin(s.r('1.24') - 0.5, said(s, '1.24', 'driver') + 0.1, t)) ** 2.1;
 function van(ctx, t, s) {
@@ -321,7 +323,7 @@ function van(ctx, t, s) {
   const stop = driver + 0.1;
   theVan(ctx, t, {
     gone: rolls(s, t), dip: ring(t - stop, 1.6, 4) + 0.7 * lin(stop - 0.5, stop, t) * (t < stop ? 1 : 0),
-    driver: s2(lin(driver - 0.12, driver + 0.3, t)), door: xo(lin(helper - 0.3, helper + 0.35, t)), helper: lin(helper - 0.05, door + 0.45, t), texts: s2(lin(answers - 0.25, answers + 0.35, t)), bubbles: t - texts + 0.08,
+    driver: s2(lin(driver - 0.12, driver + 0.3, t)), door: xo(lin(helper - 0.3, helper + 0.35, t)), helper: lin(helper + 0.05, door + 0.5, t), texts: s2(lin(answers - 0.25, answers + 0.35, t)), bubbles: t - texts + 0.08,
     drum: s2(lin(washes - 0.45, washes + 0.15, t)), names: [lin(driver - 0.05, driver + 0.4, t), 1, lin(answers - 0.05, answers + 0.4, t), lin(washes - 0.1, washes + 0.35, t)],
     cam: vanCam(s, t),
   });
@@ -332,7 +334,6 @@ const washCam = (s, t) => ({ x: mix(-10, 26, lin(s.a, s.b, t)), y: 0, z: mix(1.0
 function laundryNight(ctx, t, s) {
   const [wear, socks, many, visits, week] = [said(s, '1.28', 'wear'), said(s, '1.28', 'socks'), said(s, '1.29', 'twenty-five'), said(s, '1.29', 'visits'), said(s, '1.29', 'week')];
   const go = s.r('1.29') - 0.05;
-  void wear;
   laundromat(ctx, t, {
     land: lin(s.a - 0.1, socks + 0.02, t), leave: lin(go, go + 0.85, t), pairs: 25 * lin(go + 0.45, many + 0.35, t) ** 0.9,
     letters: (c) => {

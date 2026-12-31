@@ -1,6 +1,5 @@
 // Everything that part 2a (2.01 to 2.28) shows and that does not come from a library. The flat itself is in lib/flat.mjs.
-import { art, bk, blob, circlePts, clamp, dress, flatLook, form, halo, limb, lin, mix, mixHex, orb, P, plate, prng, rgba, s2, scaled, sh, stage, trace, type, W, H, widthOf } from '../../../../bausatz/index.mjs';
-import { personF } from '../../../../bausatz/index.mjs';
+import { art, bk, blob, clamp, dress, flatLook, form, halo, limb, lin, mix, mixHex, orb, P, personF, plate, prng, rgba, s2, scaled, sh, stage, trace, type, W, H, widthOf } from '../../../../bausatz/index.mjs';
 import { aim, hand, handAt, handPath, mixPose, pat, POSE } from './hands.mjs';
 import { darkness } from './hook2_parts.mjs';
 import { fan, flower, tripod, wallpaper } from './flat.mjs';
@@ -18,17 +17,8 @@ export const TERRY = ['#efe5d0', '#fffdf0', '#8f7fb2'];
  * over 0..1 = its right half goes over to the left · up 0..1 = then its near half goes over to the far one · wave = metres its middle bulges (shaking) · curl = how far the free edge drags behind
  * Returns at(u, v) → screen point: u −1..1 across, v 0 near … 1 far, wherever this place of the cloth is right now
  */
-export function clothOn(S, { x = 0, half, z0, z1, y = 0, over = 0, up = 0, wave = 0, curl = 0.6 }) {
+function clothOn(S, { x = 0, half, z0, z1, y = 0, over = 0, up = 0, wave = 0, curl = 0.6 }) {
   const angle = (share, along) => Math.PI * s2(clamp(share * (1 + curl) - curl * along));
-  const bend = (share, length) => { // the way along a flap of this length: [on the table, up from it]
-    let [a, h] = [0, 0];
-    for (let i = 0; i < 12; i++) {
-      const way = angle(share, (i + 0.5) / 12);
-      a += (Math.cos(way) * length) / 12;
-      h += (Math.sin(way) * length) / 12;
-    }
-    return [a, h];
-  };
   const walk = (share, along, whole) => (share <= 0 ? [along * whole, 0] : share >= 1 ? [-along * whole, 0.004] : (() => {
     let [a, h] = [0, 0];
     const steps = 12;
@@ -51,11 +41,11 @@ export function clothOn(S, { x = 0, half, z0, z1, y = 0, over = 0, up = 0, wave 
     h += wave * (0.5 + 0.5 * Math.cos(Math.PI * u)) * (1 - (2 * v - 1) ** 2) * (1 + 0.6 * Math.sin(7 * u + 3 * v));
     return S.pt(x + ax, y + h, z);
   };
-  return { at, bend, over, up };
+  return { at, over, up };
 }
 const line = (at, from, to, steps = 14) => Array.from({ length: steps + 1 }, (_, i) => at(mix(from[0], to[0], i / steps), mix(from[1], to[1], i / steps)));
 /** Paints it. face, back = its three colours on both sides · print(c, at, [u0, u1]) prints on its upper side, through() shows on its back · between(c) = what lies on it under the flap, a hand for example */
-export function paintCloth(ctx, cloth, { face = TERRY, back = ['#dccfca', '#fff3da', '#7d6ca6'], print = null, through = null, between = null } = {}) {
+function paintCloth(ctx, cloth, { face = TERRY, back = ['#dccfca', '#fff3da', '#7d6ca6'], print = null, through = null, between = null } = {}) {
   const { at, over, up } = cloth;
   const box = (points) => points.reduce(([x0, y0, x1, y1], [px, py]) => [Math.min(x0, px), Math.min(y0, py), Math.max(x1, px), Math.max(y1, py)], [1e9, 1e9, -1e9, -1e9]);
   const part = ([u0, v0], [u1, v1], turned, colours, strips, along, before = null) => {
@@ -125,7 +115,7 @@ function lyingOn(ctx, at, [u, v], draw) {
   ctx.restore();
 }
 /** The drawing on her towel. on 0..1 = how much of it is there */
-export const technical = (on, faint = 1) => (ctx, at, [from, to]) => {
+const technical = (on, faint = 1) => (ctx, at, [from, to]) => {
   const has = (u) => u >= from - 0.001 && u <= to + 0.001;
   const step = (i) => s2(lin(i * 0.12, i * 0.12 + 0.42, on));
   const span = (u0, u1) => [Math.max(from, u0), Math.min(to, u1)];
@@ -756,9 +746,9 @@ export function leaflet(ctx, t, { out = 0, open = 0, hat = 0, there = true } = {
   const [w, h] = [900, 610];
   const half = mix(0.5, 1, open);
   const paper = ['#f6ecd9', '#fffdf2', '#a48dbb'];
-  if (hat < 0.62) {
+  if (hat < 0.78) {
     const fold = s2(lin(0, 0.62, hat));
-    const size = mix(0.42, 1, s2(out)) * mix(1, 0.72, fold);
+    const size = mix(0.04, 1, s2(out)) * mix(1, 0.72, fold);
     scaled(ctx, cx, cy, size, (c) => {
       const [x0, x1, y0, y1] = [-w / 2, w / 2, -h / 2, mix(-h / 2 + h * half, 30, fold)];
       const roof = (q, dx = 0, dy = 0) => trace(q, [[mix(x0, -30, fold) + dx, y0 + dy], [mix(x1, 30, fold) + dx, y0 + dy], [x1 + dx, mix(y0 + 1, y1 - 40, fold) + dy], [x1 + dx, y1 + dy], [x0 + dx, y1 + dy], [x0 + dx, mix(y0 + 1, y1 - 40, fold) + dy]]);
@@ -779,7 +769,12 @@ export function leaflet(ctx, t, { out = 0, open = 0, hat = 0, there = true } = {
       if (open < 1) form(c, (q) => q.rect(x0, y1 - 60, w, 60), null, sh(0, y1, 0, y1 - 60, paper[2], 0.6 * (1 - open)));
     });
   }
-  if (hat >= 0.62 && there) paperHat(ctx, cx, cy + 60, mix(560, 620, lin(0.62, 1, hat)), { l: 1, r: 0.3 });
+  if (hat >= 0.62 && there) {
+    ctx.save();
+    ctx.globalAlpha *= lin(0.6, 0.78, hat);
+    paperHat(ctx, cx, cy + 60, mix(560, 620, lin(0.62, 1, hat)), { l: 1, r: 0.3 });
+    ctx.restore();
+  }
   const near = s2(lin(0, 0.3, hat));
   if (near > 0) {
     for (const s of [-1, 1]) {
@@ -917,7 +912,7 @@ function watcher(ctx, t, later, hat) {
   if (!hat || later >= 1) return;
   const on = hatOnYou(t);
   const off = lin(0.1, 0.7, later); // it is too small now, slides off and falls
-  paperHat(ctx, mix(on.x, x, grow) + 170 * off * off, y - 0.9 * h + 720 * off * off - 60 * Math.sin(Math.PI * Math.min(1, 2 * off)), on.w, { tilt: -0.05 + 0.03 * Math.sin(0.9 * t) + 1.5 * off, l: 1, r: 0.25 });
+  paperHat(ctx, mix(on.x, x, grow) + 170 * off * off, y - 0.9 * h + 2 * Math.sin(1.1 * t) + 720 * off * off - 60 * Math.sin(Math.PI * Math.min(1, 2 * off)), on.w, { tilt: -0.05 + 0.03 * Math.sin(0.9 * t) + 1.5 * off, l: 1, r: 0.25 });
 }
 
 // ── 2.15, 2.16: the pat from close up, and the dial on his wrist that knows nothing of it ──
@@ -1048,9 +1043,9 @@ const overlay = {
     form(c, (q) => q.arc(296, 0, 9, 0, 7), P.g2);
   },
 };
-export const KINDS_OF_WINDOW = ['round', 'shutters', 'paper', 'screen'];
+const KINDS_OF_WINDOW = ['round', 'shutters', 'paper', 'screen'];
 /** One foreign window with somebody's hands in it. sec = seconds of their pat, null = no hands yet */
-export function foreignWindow(ctx, t, kind, x, y, k, sec) {
+function foreignWindow(ctx, t, kind, x, y, k, sec) {
   scaled(ctx, x, y, k, (c) => {
     halo(c, 0, 0, 640, { round: '#ffb75c', shutters: '#ff9f6c', paper: '#ffcf7c', screen: '#ffd898' }[kind], 0.5, { grain: 0.3 });
     form(c, OPENING[kind], '#ffcf7c', (q) => q.drawImage(inside(kind), -380, -330, 760, 720), (q) => {
@@ -1187,7 +1182,7 @@ export function ownHands(ctx, t, { cuts = 0, slide = 0, slip = null, pan = 0, gr
     const breath = 6 * Math.sin(1.4 * t);
     // his left hand holds the fruit
     const open = s2(clamp(gone * 3));
-    const left = { ...lamps, side: 'left', pose: mixPose(POSE.clasp, POSE.relaxed, open), yaw: 150, roll: 62 - 10 * open, elbow: [-900, 640] };
+    const left = { ...lamps, side: 'left', pose: mixPose(POSE.clasp, POSE.relaxed, open), yaw: 150, roll: 62 - 10 * open, pitch: -3, elbow: [-900, 640] };
     const [lx, ly] = [560 - 40 * open - back, 420 + breath];
     if (slip === null) mango(ctx, 790, 440 + breath, 900, { cut: 0.12 + 0.09 * (Math.floor(cuts + 0.7) + s2(lin(0, 0.4, (cuts + 0.7) % 1))), l: 0.4, r: 0.4, top: 1, under: 0, shade: 0.75 });
     if (slip !== null) { ctx.restore(); escape(ctx, gone, pan, grab); ctx.save(); ctx.translate(-pan, 0); } // it falls behind his hand
@@ -1199,7 +1194,7 @@ export function ownHands(ctx, t, { cuts = 0, slide = 0, slip = null, pan = 0, gr
       if (u > gone && y < 1200) tipping(ctx, 1110 + 110 * u, y, 1.9, 1.2 - 1.6 * u, u * 5);
     }
     const stroke = slip === null ? Math.sin(Math.PI * clamp((cuts % 1) * 1.1)) : 1;
-    const right = { ...lamps, side: 'right', pose: POSE.knife, yaw: 118, roll: -92 + 10 * stroke + 40 * open, pitch: 0, elbow: [3300, -760] };
+    const right = { ...lamps, side: 'right', pose: POSE.knife, yaw: 118, roll: -92 + 10 * stroke + 40 * open, pitch: -3, elbow: [3300, -760] };
     const [rx, ry] = [1450 + 60 * open + back, 120 + 150 * stroke + 60 * open];
     const { wrist } = handAt(rx, ry, 640, right);
     const angle = Math.atan2(-760 - wrist[1], 3300 - wrist[0]);
@@ -1241,7 +1236,7 @@ function escape(ctx, gone, pan, grab) {
   }
 }
 /** 2.21: his hand grabs for the mango and has nothing but a strip of light. reach, close, turn 0..1 one after the other */
-export const LIGHT_STRIP = [[700, 610], [1236, 452], [1262, 520], [724, 684]];
+const LIGHT_STRIP = [[700, 610], [1236, 452], [1262, 520], [724, 684]];
 export function emptyHand(ctx, t, { reach = 1, close = 0, turn = 0 } = {}) {
   const pose = turn > 0 ? mixPose(POSE.fist, POSE.open, s2(lin(0.15, 1, turn))) : mixPose(POSE.reach, POSE.fist, s2(close));
   const u = s2(turn);
@@ -1262,7 +1257,7 @@ export function emptyHand(ctx, t, { reach = 1, close = 0, turn = 0 } = {}) {
 
 // ── 2.22: something as small as a match, seen from below ──
 /** The rough side of the matchbox as we see it. The strip of light on his palm lands here */
-export const ROUGH = { x: 800, y: 622, size: 1130, tilt: -60, turn: -36 };
+const ROUGH = { x: 800, y: 622, size: 1130, tilt: -60, turn: -36 };
 /** A match k times as thick and long as usual in this hand */
 const bigMatch = (k, options = {}) => (c, seen) => {
   c.save();
@@ -1273,7 +1268,9 @@ const bigMatch = (k, options = {}) => (c, seen) => {
 };
 export const TESTED = dress(['#6a4fae', '#ffe08a', '#33235f'], 'brown'); // the one who lights matches
 const smoothShadow = [[150, 640], [790, 872], [1360, 858], [1600, 800], [1500, 700], [900, 640]];
+/** The light on the hand in 2.22 and in 2.23 */
 export const NIGHT_LIGHT = { l: 0.8, r: 0.25, top: 0.4, shade: 0.75 };
+export const ROW_LIGHT = { l: 0.9, r: 0.2, top: 0.3, shade: 0.75 };
 /** open 0..1 = the drawer comes out · hold: 0 the fingers pull at the drawer … 1 they have a match · up 0..1 = the match leaves the box · here 0..1 = the hand has come down into the picture, 0 = no hand */
 export function matchHouse(ctx, t, { open = 0, hold = 0, up = 0, here = 1 } = {}) {
   ctx.drawImage(art('s2a match night', W, H, (c) => {
@@ -1289,6 +1286,7 @@ export function matchHouse(ctx, t, { open = 0, hold = 0, up = 0, here = 1 } = {}
     }
     form(c, smoothShadow, '#0c0f3a', sh(400, 0, 1700, 0, '#23296e', 0.6)); // the shadow of the box
   }), 0, 0);
+  halo(ctx, 900 + 130 * Math.sin(1.1 * t), 560, 820, '#8f8ce0', 0.3, { grain: 0.3 }); // thin clouds drift before the moon
   for (const x of [96, 1660]) { // two street lamps
     form(ctx, (c) => c.rect(x - 3, 520, 6, 170), '#0d1040');
     halo(ctx, x, 512, 120, '#ffd98a', 0.75 + 0.05 * Math.sin(5 * t + x), { grain: 0.3 });
@@ -1395,7 +1393,7 @@ export function twoRows(ctx, t, { since = 0, lit = null, numb = 0, hands = true,
   }
 }
 /** The hand with its match. x, y = where it holds the match. open 0..1 = the fingers open · numb 0..1 = grey fingertips · size = of the hand, big = of the match in it · light = as for hand() */
-export function striker(ctx, t, x, y, { roll, open = 0, stick = true, lit = 0, numb = 0, size = 330, elbow = [x + 3 * size, y + 1.75 * size], big = 2.55, light = { l: 0.9, r: 0.2, top: 0.3, shade: 0.75 } }) {
+export function striker(ctx, t, x, y, { roll, open = 0, stick = true, lit = 0, numb = 0, size = 330, elbow = [x + 3 * size, y + 1.75 * size], big = 2.55, light = ROW_LIGHT }) {
   const grey = Math.round(numb * 12) / 12;
   const options = { look: TESTED, side: 'right', pose: mixPose(POSE.pinch, POSE.relaxed, 0.75 * open), yaw: 45, roll, elbow, ...light,
     tips: grey > 0 ? { colour: '#b9bfd6', thumb: grey, index: grey, middle: grey, ring: grey, little: grey } : null, holds: stick ? bigMatch(big, { lit, t }) : null };
@@ -1407,7 +1405,7 @@ export const testNote = (ctx, a) => type(ctx, 'ONE PERSON, ONE LAB TEST', 104, 8
 
 // ── 2.24, 2.25: the eyes see it sharply, the fingertips go out ──
 /** Reading glasses, x, y = the bridge, k = 1 → 1000 px wide. lens(c, i) paints into a glass, round its middle, r = 190 */
-export function readingGlasses(ctx, x, y, k, lens) {
+function readingGlasses(ctx, x, y, k, lens) {
   scaled(ctx, x, y, k, (c) => {
     for (const s of [-1, 1]) { // the sides run back into the dark
       form(c, [[s * 470, -70], [s * 486, -28], [s * 640, -150], [s * 632, -172]], P.g4, sh(s * 470, 0, s * 640, 0, '#0b0e36', 0.95));
@@ -1585,7 +1583,7 @@ export function bellHands(ctx, t, { strokes = [-1, -1], his = 0, poses = [{}, {}
   ctx.drawImage(art('s2a bell room', W, H, (c) => c.drawImage(plate(W, H, (x, y) => 0.12 + 0.95 * Math.exp(-(((x - 1330) / 860) ** 2) - ((y - 160) / 560) ** 2), [[0, '#15174c'], [0.35, '#3b2f6e'], [0.65, '#8a5590'], [0.88, '#e0a060'], [1, '#ffdf9a']], { grain: 0.38, seed: 96 }), 0, 0)), 0, 0);
   if (his > 0) {
     const { pose = POSE.open, roll = 0, yaw = 0 } = poses[1];
-    const o = { kind: 'robot', side: 'left', pose, yaw: HIS.yaw + yaw, roll: HIS.roll + roll, elbow: [HIS.x + 130, 1900], l: 0.75, r: 0.2, top: 0.4, shade: 0.9 };
+    const o = { kind: 'robot', side: 'left', pose, yaw: HIS.yaw + yaw, roll: HIS.roll + roll, pitch: -3, elbow: [HIS.x + 130, 1900], l: 0.75, r: 0.2, top: 0.4, shade: 0.9 };
     const y = HIS.y + 900 * (1 - bk(clamp(his), 0.7)) + 4 * Math.sin(1.1 * t);
     hand(ctx, HIS.x, y, HIS.size, o);
     form(ctx, handPath(HIS.x, y, HIS.size, o), null, (c) => { c.globalAlpha *= 0.34; c.fillStyle = '#15174c'; c.fillRect(0, 0, W, H); });
@@ -1638,11 +1636,11 @@ export function warmRings(ctx, t, { purr = 0, near = 1, lies = true, room = 1, r
     for (let i = 0; i < 6; i++) {
       const age = purr - 0.86 * i;
       if (age <= 0 || age > 2.4) continue;
-      lightRing(f, hx + 90, hy + 60, 60 + 400 * age, { width: 120, colour: '#ffbf57', edge: '#ffe9a8', alpha: 0.95 * (1 - age / 2.4), squash: 0.72 });
+      lightRing(f, hx + 90, hy + 60, 60 + 400 * age, { width: 120, colour: '#ffbf57', edge: '#ffe9a8', alpha: 0.95 * clamp(3 * age) * (1 - age / 2.4), squash: 0.72 });
     }
   }
   ctx.drawImage(fur, 0, 0, W, H, 0, 0, W, H);
-  if (purr > 0) halo(ctx, hx + 70, hy + 40, 330, '#ffcf70', 0.35 + 0.15 * beat, { grain: 0.3 });
+  if (purr > 0) halo(ctx, hx + 70, hy + 40, 330, '#ffcf70', (0.35 + 0.15 * beat) * clamp(3 * purr), { grain: 0.3 });
   if (lies) hand(ctx, hx, hy, ON_FUR.size, { ...o, elbow: ON_FUR.elbow });
   if (near <= 0) return;
   ctx.save();
