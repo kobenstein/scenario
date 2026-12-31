@@ -96,75 +96,80 @@ Jakob will den Film so schnell wie möglich veröffentlichen, weil die Nachricht
 ## Fundament
 - **(a) Fokussatz:** This is a story about a machine that may soon grant almost any wish. What's interesting is that the hard part was never the machine. It's the wish.
 - **(b) Grundfrage:** You get three wishes from a machine that can do almost anything. What do you ask for, so that the last one isn't wasted on cleaning up after the others?
-- **(c) Erkenntnis:** Every wish has two halves. The first says what you want. The second says what you won't give up to get it. „We have to be first“ ist ein halber Satz, und wer das einmal gehört hat, hört in jeder Schlagzeile über das Rennen die Lücke dahinter.
+- **(c) Erkenntnis:** Every wish has two halves. The first says what you want. The second says what you won't give up to get it. „We have to win“ ist ein halber Satz, und wer das einmal gehört hat, hört in jeder Schlagzeile über das Rennen die Lücke dahinter.
 - **(d) Missverständnis:** Es gibt einen Trick, die richtigen Zauberwörter. Und: Eine Superintelligenz weiß doch, was ich meine.
 - **(e) Kernsatz:** It will give you what you ask for. So what do you really want?
 
 **Leitgedanke:** Sag, was du wirklich willst. Dazu gehört Ehrgeiz, darum geht es dem Auftraggeber am meisten: groß wünschen, ohne sich vorher selbst Nein zu sagen. Und der größte Wunsch ist fast nie der teuerste, sondern der ehrlichste.
 
-**Was der Zuschauer erwartet:** Er hat auf eine Anleitung geklickt und will wissen, wie man so etwas bedient. Er bekommt sie, nur ist sie einen Satz lang, und der Film braucht drei Wünsche, bis dieser Satz stimmt. Schon nach vier Minuten hat er etwas, das er heute ausprobieren kann. Am Ende kann er die ganze Anleitung einem Freund in einem Atemzug weitersagen: Say what you really want, and what you won't give up to get it.
+**Was der Zuschauer erwartet:** Er hat auf eine Anleitung geklickt und will wissen, wie man so etwas bedient. Er bekommt sie, nur ist sie einen Satz lang, und der Film braucht drei Wünsche, bis dieser Satz stimmt. Schon nach vier Minuten hat er etwas, das er heute ausprobieren kann. Am Ende kann er die ganze Anleitung einem Freund in einem Atemzug weitersagen: Say what you really want, what for, and what you won't give up to get it. Er soll am Schluss Lust haben, sich etwas Größeres zu wünschen als am Anfang, und er hat dafür noch einen eigenen Wunsch in der Hand.
 
 ---
 
 # Gerüst
 
 ## Das eine Bild des Films
-Der alte Witz von den drei Wünschen. Ein armer Mann bekommt drei Wünsche. Abends sitzt er müde neben seiner Frau am Feuer, bis zum Essen dauert es noch, und er murmelt, er hätte jetzt gern eine Wurst. Er meint das gar nicht als Wunsch. Plumps, sie rutscht den Kamin herunter. Seine Frau ist außer sich: ein Schloss, ein Königreich, und du nimmst eine Wurst? Hinge sie dir doch an der Nase! Und da hängt sie. Beide ziehen, sie sitzt fest. Ein Wunsch ist noch übrig, die ganze Welt steht zur Wahl, und er geht dafür drauf, die Wurst wieder herunterzubekommen. (In der alten Fassung bleibt sie ihnen wenigstens zum Abendessen. Das ist für den Schluss wichtig, im Einstieg wird es nicht verraten.)
+Der alte Witz von den drei Wünschen: der arme Mann am Feuer, seine Frau neben ihm, das Abendessen dauert noch, die Wurst kommt den Kamin herunter, hängt an der Nase, und der letzte Wunsch geht dafür drauf, sie wieder loszuwerden. In einer alten Fassung dürfen sie die Wurst wenigstens zum Abendessen behalten. Das wird im Einstieg nicht verraten, es ist die Schlusspointe. Keine zweite Metapher daneben.
 
-Der Witz ist der Motor: Jede Station verbraucht einen deiner drei Wünsche, und man hört, wie viele noch übrig sind. Keine zweite Metapher daneben, keine Lampe, kein Flaschengeist.
+**Die drei Wünsche gehören dir.** Der erste ist für dich selbst. Der zweite ist für jemanden, den du gern hast. Der dritte ist für uns alle, und den macht gerade schon jemand anders. Man hört immer, welcher dran ist und welcher noch offen ist. Den ersten machst du im Einstieg, er wird in Station 1 größer, du behältst ihn bis zum Schluss, und dort bekommt er alle Regeln.
 
 ## Der Mensch im Film bist du
-Keine erfundene Figur, kein Name. In Station 2 denkt der Zuschauer an jemanden, der ihm einmal nahe war und von dem er zu lange nichts gehört hat. You already have a name in your head. Keep it. Dieser Name trägt den Film bis zum Schluss. Im Text heißt die Person „your friend“ und „they“.
+Keine erfundene Figur, kein Name. In Station 2 denkt der Zuschauer an jemanden, der ihm einmal nahe war und von dem er zu lange nichts gehört hat. You already have a name in your head. Keep it. Im Text heißt die Person „your friend“ und „they“.
+
+Dazu kommen wahre Stimmen: Eine Maschine von heute hat in einer einzigen Woche achtzigtausend Menschen befragt, jeden einzeln, in siebzig Sprachen. Was sie ihr gesagt haben, taucht im Film an vier oder fünf Stellen auf, jedes Mal ein Mensch mit einem Satz. Sie haben es nicht einem Reporter erzählt, sondern der Maschine selbst.
 
 ## Die Kette der Fragen
 
-**Einstieg (60 Sekunden).** Erst der Titel, sofort: Wie bedient man so etwas? Wie drei Wünsche. Der Witz in schnellen, komischen Strichen. Jeder denkt, er wäre klüger als der Mann am Feuer. Dann der echte Fakt: Achtzigtausend Menschen wurden schon gefragt, was sie sich mit einem Zauberstab von so einer Maschine wünschen würden. Viele nannten etwas, und nach einer Nachfrage wollten sie etwas ganz anderes. Was war das für eine Nachfrage? Das bleibt offen. Dann bist du dran: Mach deinen ersten Wunsch, leise, jetzt.
+**Einstieg (höchstens 75 Sekunden).** Erster Satz wie in der letzten Fassung (nie auf leeren Magen). Der Witz in schnellen, komischen Strichen. Dann die harte Wendung mit etwas, das wirklich passiert ist, aber nur halb verraten: 1962 fanden ein Ingenieur und ein Psychologe den schnellsten Weg, einen Mann auf den Mond zu bringen, mehr als vier Jahre früher. Der Plan hatte einen einzigen Haken, und der betraf vor allem den Mann. (Welchen, bleibt offen bis zum Lösungsteil. Nicht behaupten, der Präsident habe es so verlangt.) Dann die Maschine, die in wenigen Jahren fast jeden Wunsch erfüllen könnte: In einem Satz spüren, was da auf dem Tisch liegt. Zum ersten Mal in der Geschichte könntest du mehr bekommen, als du dir zu wünschen weißt. Was verlangst du? Du hast drei: einen für dich, einen für jemanden, den du gern hast, und einen für uns alle. Den ersten machst du jetzt, leise. Die Umfrage kommt im Einstieg nicht vor.
 
-**Station 1. Warum wünschen wir uns eine Wurst? (der Wunsch, der zu klein ist)**
-- War es eine Wurst? Oder „mehr Wünsche“, das probiert jeder. Hier geht das sogar. Eine Superintelligenz gibt es noch nicht, aber ihre kleinen Vorfahren hat über eine Milliarde Menschen schon in der Hand. Und worum bitten wir sie? Zum Beispiel darum, unsere eigenen Sätze ein bisschen schöner zu machen. Der Mann am Feuer war nicht dumm, er war hungrig. Wir wünschen uns immer von dem Platz aus, an dem wir gerade sitzen.
-- Das Missverständnis brechen: Es gibt keine Zauberwörter. Der Maschine zu sagen, sie sei ein Weltklasse-Experte, macht ihre Antworten nicht richtiger. Was hilft dann?
-- Jemand, der sich etwas gewünscht hat, das er für unmöglich hielt: Eine Person in der Ukraine kann nicht sprechen. Freunde mussten immer warten und lesen. Was wünscht man sich da? (Diese Person kommt ganz am Ende zurück. Nicht rührselig, ein paar klare Sätze.)
-- Der Ingenieur, der wie ein Fließband einen Absturz nach dem anderen beheben ließ, bis ihm auffiel, was er eigentlich will. [C1] Und dann wünscht sich die Maschine etwas von ihm.
-- Warum wünschen wir überhaupt so klein? Nicht aus Bescheidenheit. Wir hören im Kopf schon das Nein und schneiden den Wunsch zurecht, bevor ihn jemand gehört hat. Dieses Nein stammt aus einer Welt, in der jeder große Wunsch Geld, Leute oder Jahre gekostet hat. Und genau diese Welt endet gerade. (Das ist der Kern für alle, die wissen wollen, mit welcher Haltung man so etwas bedient: Ehrgeiz ist hier keine Prahlerei, sondern der Verzicht auf das vorauseilende Nein.)
-- Der Rat des Ingenieurs dazu klingt verrückt: Verlange etwas Unvernünftiges. Willst du es ein bisschen besser, poliert die Maschine das Alte. Verlangst du etwas, das auf dem alten Weg gar nicht geht, muss sie einen neuen suchen.
-- Kleine Auflösung und erste brauchbare Regel: Ein kleiner Wunsch bekommt eine Antwort, ein großer kommt mit einer Frage zurück. Also größer wünschen, bis die Maschine zurückfragt und es dir ein bisschen peinlich ist. Zwei, drei Beispiele, die nach einem echten Leben klingen und zum Schmunzeln sind.
-- Zieht weiter: Wenn größer besser ist, warum hängt dann die Wurst an der Nase? Noch zwei Wünsche.
+**Station 1. Der Wunsch für dich: Warum wünschen wir uns eine Wurst?**
+- War es eine? Oder „mehr Wünsche“, das probiert jeder. Es bleiben drei.
+- Eine Superintelligenz gibt es noch nicht, aber ihre kleinen Verwandten, ChatGPT und die anderen, benutzt schon über eine Milliarde Menschen. Und worum bitten wir sie? Gezählt wurde es auch: Meistens bringen wir beim Schreiben den eigenen Text mit und wollen ihn nur ein bisschen netter. Man wünscht sich immer von dem Platz aus, an dem man gerade sitzt.
+- Das Missverständnis brechen: Es gibt keine Zauberwörter. Der Maschine zu sagen, sie sei ein Weltklasse-Experte, macht ihre Antworten nicht richtiger.
+- Dann das Staunen: Eine dieser Maschinen hat selbst gefragt. Achtzigtausend Menschen, einzeln, siebzig Sprachen, eine Woche. Wenn du einen Zauberstab hättest, was sollte ich für dich tun? Nach dem Wunsch kam noch eine zweite Frage, und danach klangen viele Wünsche ganz anders. Welche, bleibt offen bis Station 3.
+- Der Mensch in der Ukraine, der nicht sprechen kann. Hier Zeit lassen, das ist der große Wunsch, der gut ausgeht, und er soll dem Zuschauer Lust auf den eigenen machen. Ein Büroangestellter, kein Techniker. Schreiben heißt: Bis die anderen es gelesen haben, ist das Gespräch schon weiter. Eine schnellere Tastatur wäre der alte Weg gewesen, nur poliert. Diese Person wollte mitreden, solange der Witz noch lustig ist, und dafür brauchte es einen neuen Weg: eine Stimme. Ihr eigener Satz dazu. (Dass ihr Witz lustig war, wissen wir nicht. Das Bild gilt für jeden, der einmal schriftlich mitreden wollte.)
+- Der Ingenieur und der Absturz, kurz und mit einem Ende: ein Absturz nach dem anderen, bis ihm auffällt, was er sich eigentlich wünscht. [C1] Darauf wünscht sich die Maschine etwas von ihm, einen Windows-Computer, um die App selbst abstürzen zu sehen, bevor es jemand anders passiert. Seitdem ist das ihre Aufgabe. Woran man es merkt: Ein kleiner Wunsch kommt mit einer Antwort zurück, ein großer will erst etwas von dir.
+- Warum wünschen wir überhaupt so klein? Wir hören im Kopf schon das Nein und schneiden den Wunsch zurecht, bevor ihn jemand gehört hat. Dieses Nein stammt aus einer Welt, in der jeder große Wunsch Geld, Leute oder Jahre gekostet hat. Diese Welt endet gerade.
+- Also: den ganzen Wunsch hinauslassen, bevor du Nein sagst. Bis die Maschine dich etwas zurückfragt und es dir ein bisschen peinlich ist. Erst höchstens zwei komische Beispiele, die nach einem echten Leben klingen (Taxifahrer in Neapel, die Band der Nachbarn und „Can you sing?“).
+- Dann einer, der wirklich groß ist und trotzdem aus einem echten Leben kommt: Du könntest fragen, wo man im Urlaub gut schwimmen kann. Oder du willst den Fluss zurück, in dem du schwimmen gelernt hast. Mit den Fischen. Klingt unvernünftig. Zwischen Kalifornien und Oregon haben Menschen genau das verlangt, zwanzig Jahre lang. Dann fielen vier Staudämme, und wenige Wochen später schwammen Hunderte Lachse dort, wo über hundert Jahre lang keiner mehr war. Das schafften Menschen allein. Hier einmal die schiere Größe spüren lassen: derselbe Satz, und auf der anderen Seite sitzt etwas, das klüger ist als wir alle zusammen. Ein Bild, keine Aufzählung. Das ist der Moment, in dem der Zuschauer Lust bekommt.
+- Kleine Auflösung: Nimm deinen ersten Wunsch noch einmal heraus und lass ihn wachsen. Behalt ihn. Er gehört dir. Zwei hast du noch.
 
-**Station 2. Warum geht der große Wunsch schief? (Wort für Wort erfüllt)**
-- Dein zweiter Wunsch ist lieb und groß genug: „Stay in touch with my friend for me.“ Ein paar Jahre weiter, die Maschine kann es wirklich, und es ist wunderbar. Erst wird es komisch: Der Freund hat auch so eine, die beiden verstehen sich prächtig, auf dem Papier wart ihr euch nie so nah. Dann trefft ihr euch zufällig an einem Gepäckband. Die Umarmung dauert einen Moment zu lang. „What you wrote when my father died.“ Du nickst. Du wusstest nicht, dass er tot ist. Diese Szene ist das Herz des Films, sie braucht Ruhe und danach keinen Kommentar.
-- Ist das weit hergeholt? Assistenten, die in deinem Namen schreiben und anrufen, gibt es schon. Und die Gründerin von Bumble hat für die Partnersuche etwas ganz Ähnliches auf einer Bühne beschrieben. [C2]
-- Was ist schiefgegangen? Nichts. Das ist ja das Unheimliche. Ein kleines Boot zeigt es: möglichst viele Punkte, brennend, im Kreis. Vom Ziel hatte niemand etwas gesagt.
-- Und etwas viel Größeres als ein Spielzeugboot, in dem du gerade sitzt: YouTube hatte einmal einen Wunsch, und er ging in Erfüllung, auch an dir. Kein Bösewicht: Der Mann, der die Empfehlungen verantwortete, blieb selbst zu lange wach und schrieb es auf.
-- Der stärkste Einwand, fair: Eine echte Superintelligenz weiß doch, was ich meine. Wahrscheinlich. Aber willst du eine Maschine, die deine Worte überstimmt, weil sie es besser weiß? Das wäre kein erfüllter Wunsch mehr, das wäre Erziehung. Also zählen deine Worte.
-- Noch ein Wunsch. Im Witz geht er immer fürs Aufräumen drauf.
+**Station 2. Der Wunsch für jemanden, den du gern hast: Wort für Wort erfüllt**
+- Wenn größer besser ist, wie kam dann die Wurst an die Nase? Die Frau hat sich nichts Kleines gewünscht. Der zweite Wunsch ist darum ein lieber. Das müsste sicher sein.
+- „Stay in touch with my friend for me.“ Assistenten, die in deinem Namen schreiben und anrufen, gibt es schon. Ein paar Jahre weiter können sie es wunderbar. Es fragt nach der neuen Hüfte des Vaters. Es findet das Foto vom Zeltplatz, auf dem das Zelt auf euch beiden liegt, und schickt es an genau dem richtigen Tag. Dein Freund hat auch so eine Maschine. Hier passt der Clip der Dating-Gründerin [C2], mit einem halben Satz davor, damit man „concierge“ versteht: Programme, die miteinander ausgehen. Dann die zwei Maschinen, die sich prächtig verstehen.
+- Das Gepäckband. „What you wrote me when my father died.“ Du nickst. Du wusstest nicht, dass er tot ist. Die Szene läuft ohne Unterbrechung und ohne Kommentar.
+- Was ist schiefgegangen? Nichts. Jedes Wort ist in Erfüllung gegangen. Und es ist weniger Zukunft, als es klingt: Unter den Achtzigtausend war jemand aus Südkorea, der Streit mit einem Freund hatte und lieber mit der Maschine redete, weil sie ihn so gut verstand. Was dieser Mensch dann zu ihr sagte, wörtlich, ist härter als jede Studie.
+- Das Boot, ganz kurz oder gar nicht: möglichst viele Punkte, brennend, im Kreis. Und etwas viel Größeres, in dem du gerade sitzt: YouTube und die Milliarde Stunden. Der Mann, der es verantwortete, blieb selbst zu lange wach.
+- Der stärkste Einwand, fair: Eine echte Superintelligenz weiß doch, was ich meine. Wahrscheinlich, und sie hat sogar recht, jedes Mal. Irgendwann erfüllt dir niemand mehr Wünsche, du wirst erzogen. Dazu der Satz des Studenten aus Japan. Dein Wort wörtlich zu nehmen geht schief, es besser zu wissen geht auch schief. Bleibt eins: Sie kann fragen.
 
-**Station 3. Was willst du wirklich? (die eine Nachfrage)**
-- Zurück zu den Achtzigtausend: Jetzt kommt die Nachfrage, die alles drehte. Die Maschine wollte wissen, was ihnen das ermöglichen würde. In zwei Wörtern: What for? Es gibt die Zauberwörter also doch. Sie waren nur nie für die Maschine gedacht, sondern für dich.
-- Dieselbe Frage auf deinen zweiten Wunsch: Warum in Kontakt bleiben? Und wozu das? Beim dritten Mal wird es still, und dann ist da ein bestimmter Abend, den es nur mit diesem Menschen gab. Davon stand kein Wort in deinem Wunsch.
-- Aber etwas zu wissen heißt noch nicht, es zu sagen: das Experiment mit der fertig geschriebenen Nachricht an einen alten Freund. Alle wollten, die Worte standen da. Wie viele haben sie abgeschickt? Keine Maschine der Welt hat dabei gefehlt.
-- Kleine Auflösung: It can do almost anything. It can't want for you.
-- Zieht weiter: Bevor du deinen letzten Wunsch ausgibst: Gerade wird einer für uns alle gemacht.
+**Station 3. What for?**
+- Zurück zu den Achtzigtausend und der zweiten Frage. In zwei Wörtern: What for? Die Wendung an einem Menschen, der zum Witz passt: jemand aus Chile, über zwanzig Jahre lang eine eigene Metzgerei, hatte in seinem Leben zwei- oder dreimal einen Computer angefasst. Am Anfang ging es ums Geld. Und dann? Es gibt die Zauberwörter also doch, sie waren nur nie für die Maschine.
+- Dieselbe Frage auf deinen zweiten Wunsch. Warum in Kontakt bleiben? Und wozu das? Beim dritten Mal kommt eine Weile nichts, und dann ist da die Nacht zu dem Foto: der Zeltplatz. Die Maschine hatte das Bild, sie hat es am richtigen Tag geschickt, und sie wusste nie, was darauf zu sehen ist. (Der Zuschauer darf seine eigene Nacht einsetzen, auch ohne Zelt.) Der zarteste Moment des Films, danach kein Witz.
+- Aber etwas zu wissen heißt noch nicht, es zu sagen: die fertig geschriebene Nachricht an einen alten Freund. Etwa jeder Dritte schickt sie ab. Eine Maschine hat den anderen nicht gefehlt.
+- Kleine Auflösung, ein einziger Merksatz: It can do almost anything. It can't want for you.
+- Zieht weiter: Der dritte Wunsch ist für uns alle. Den machst du nicht allein. Den macht gerade schon jemand.
 
-**[LÖSUNG, ab etwa 60 %] Wie sagt man einen Wunsch zu Ende?**
-- Der Wunsch von heute heißt: gewinnen. Der amerikanische Präsident sagt, wer hier gewinnt, gewinnt alles, und China hat im Plan stehen, bis 2030 vorn zu sein. Das stärkste Argument dafür, fair, in einem Satz: Kommt die andere Seite zuerst an, zählen deine übrigen Wünsche vielleicht nicht mehr. Klingt fertig. Ist es das?
-- Kurzer Spiegel, keine Geschichtsstunde, höchstens ein Dutzend kurze Sätze: Schon einmal hat sich ein Präsident etwas so Großes gewünscht, und auch er wollte vor allem gewinnen. Auf einem heimlichen Tonband sagt er, wie egal ihm der Rest war. [C3] Sie haben gewonnen, sind noch ein paarmal hingeflogen, und seit 1972 war niemand mehr dort. A wish to be first is over the moment you are.
-- Aber sein Satz hatte etwas, das unserem fehlt: eine zweite Hälfte. „…and returning him safely to the earth.“ Ohne sie wäre es schneller gegangen, und zwei Ingenieure haben das wirklich ausgerechnet: hinfliegen, ihn dort lassen, Vorräte nachschicken, bis ihn irgendwann jemand holen kann. Die erste Hälfte sagt, was du willst. Die zweite sagt, was du dafür nicht hergibst.
-- Jetzt laufen die Wünsche des Films noch einmal, zu Ende gesprochen: das Boot, die Milliarde Stunden (YouTube fragt inzwischen wirklich, ob ein Video die Zeit wert war, und perfekt ist es trotzdem nicht), dein Freund („and let it be me“).
-- Und der große? Win, and what? Die zwei Rivalen haben damit schon angefangen. Im November, sagt die amerikanische Seite, waren sie sich einig, dass bei Entscheidungen über Krieg immer Menschen dabei bleiben. Aufgeschrieben ist es noch nicht. Aber es geht, sogar zwischen denen. (C4 gehört hierher, falls er die Geschichte trägt: Schon Kennedy hat seinen Rivalen zweimal gefragt, ob sie nicht zusammen fliegen. Sonst weglassen.)
-- Dann das Schönste, das ist der Ehrgeiz des Films: Wünsche für uns alle, unverschämt groß und jeder mit zweiter Hälfte. Vier, fünf kurze Sätze, die sich steigern.
-- Etwas für heute Abend, das man wirklich eintippen kann: was ich will, was ich nicht hergebe, und frag mich, bis du beides verstanden hast.
+**[LÖSUNG, ab etwa 60 %] Der Wunsch für uns alle: Wie sagt man einen Wunsch zu Ende?**
+- Er ist ein Wort lang. Win. Klingt fertig. What for? Es gibt ein Tonband, auf dem ein Präsident genau das beantwortet. [C3] Die Amerikaner waren zuerst da, flogen noch ein paarmal hin, und seit 1972 hat niemand mehr den Mond betreten. A wish to be first is over the moment you are.
+- Aber laut gesagt hat er mehr. [C4, sein eigener Satz, mit „and returning him safely to the earth“] Und jetzt die Auflösung aus dem Einstieg: Der Ingenieur und der Psychologe hätten den Mann Jahre früher hinaufgebracht und oben gelassen, mit einer Versorgungsrakete im Monat, bis ihn irgendwann jemand holen kann. Es hätte gezählt. Nur war es nicht der ganze Wunsch. Die erste Hälfte sagt, was du willst. Die zweite sagt, was du dafür nicht hergibst.
+- Und jetzt das Schönste, das kaum jemand weiß: In denselben Jahren haben dieselben zwei Rivalen sich noch etwas gewünscht, gemeinsam. Diesmal ging es nicht um den Ersten, sondern um den Letzten. Pocken: im zwanzigsten Jahrhundert bis zu dreihundert Millionen Tote. Die Sowjets schlugen es vor und lieferten Jahr für Jahr Impfstoff, die Amerikaner wurden der größte Geldgeber, und ein Amerikaner leitete es. Nicht „fast alle“, sondern bis zum letzten Menschen auf der Erde. Oktober 1977, eine Hafenstadt in Somalia: Ein Krankenhauskoch steigt für ein paar Minuten in ein Auto, um den Weg zu zeigen. Ali Maow Maalin, dreiundzwanzig. Er hatte sogar beim Impfen geholfen, war aber selbst nie geimpft. Die Spritze sah aus, als ob sie wehtut, sagte er später. Wegen dieses einen Kochs impften sie in zwei Wochen über fünfzigtausend Menschen. [C5, der Leiter: das letzte Glied einer Kette von 3.500 Jahren] Dann ein Telegramm: Search complete. No cases discovered. Er wurde gesund.
+- Der Vergleich trägt den ganzen Film: Den Mond hat seit 1972 niemand mehr betreten. An Pocken ist da draußen seit 1977 niemand mehr erkrankt. Der eine Wunsch war in dem Moment vorbei, in dem sie gewonnen hatten. Der andere erfüllt sich bis heute, jeden Tag.
+- Zurück ins Jetzt, und jetzt hört der Zuschauer die Lücke selbst: [C6, der amerikanische Präsident vor den Vereinten Nationen: whoever wins super intelligence wins] China will bis 2030 vorn sein. Fair, in einem Satz: Dahinter steckt ein ernster Grund, wer das Rennen verliert, bestimmt die Regeln nicht mit. Aber: Win, and what? Ein Anfang ist gemacht: Im November waren sich beide Präsidenten nach amerikanischer Darstellung einig, dass bei Entscheidungen über Krieg immer Menschen dabei bleiben. Bisher nur mündlich. Höchstens 25 Sekunden.
+- Dann ein einziger großer Wunsch als Bild, nicht als Liste: gewinnen, und zwar bis es beim letzten Menschen angekommen ist. Irgendwo lebt jemand, der als Letzter dran wäre. Ohne die zweite Hälfte wartet dieser Mensch für immer. Mit ihr geht eines Tages noch einmal so ein Telegramm hinaus: Search complete. (Dass niemand mehr fehlt, sagt das Bild.) Und als letzter Satz dieses Teils: Take us to the stars. And bring us home.
+- Was der Zuschauer damit anfängt: Er kann diesen Wunsch nicht allein aussprechen, aber er hört ab jetzt, wenn die zweite Hälfte fehlt, und kann nach ihr fragen.
 
-**Schluss. Dein dritter Wunsch.**
-- Er ist noch frei. Den Namen hast du noch im Kopf. Was eine Superintelligenz dafür alles kann: das eine Wochenende finden, die Schicht tauschen, den Weg freiräumen, trockenes Holz hinlegen. Die letzten paar Meter gehören dir.
-- Die Person in der Ukraine musste sich eine Stimme wünschen. Du hast eine. Nicht „we should get together sometime“, das sagt ihr euch seit Jahren. Sag, was du wirklich willst.
-- Und dann sitzt ihr an einem Feuer, und dein Freund hält dir einen Stock hin. Darauf steckt eine Wurst. Vielleicht war der Mann im Witz gar nicht so dumm: Er hatte ein Feuer und jemanden neben sich. Es fehlte wirklich nur noch die Wurst.
-- Letzter Satz: der Kernsatz.
+**Schluss. Dein eigener Wunsch.**
+- Der erste gehört noch dir. Hol ihn heraus und gib ihm alles, was der Film gelernt hat, mit kurzen Fragen an dich: Ist er groß genug, dass er dir ein bisschen peinlich ist? What for? Was gibst du dafür nicht her? Dann lass sie fragen. Das lässt sich heute Abend eintippen: „Here's what I want. Here's what for. Here's what I won't give up to get it. Now ask me questions until you understand all three.“ Das ist die ganze Anleitung.
+- Und der zweite? Der war nie ein Wunsch, der war ein Anruf. Das Gepäckband ist noch nicht passiert. Du kannst noch fragen, wie es dem Vater geht, und es selbst fragen. Die Person in der Ukraine musste sich eine Stimme wünschen, du hast eine. Das Nein im Kopf meldet sich wieder (zu spät, nach all der Zeit), und diesmal wissen wir, dass es falsch liegt: Menschen unterschätzen, wie sehr sich der andere freut. Keine Terminplanung, keine Logistik.
+- Dann ist es dunkel, derselbe Zeltplatz, und diesmal steht das Zelt. Dein Freund hält dir einen Stock hin. Darauf steckt eine Wurst.
+- In einer alten Fassung des Witzes essen sie sie am Ende doch. Niemand hat den Mann je gefragt: What for? Vielleicht war er gar nicht so dumm. Er hatte das Feuer, er hatte sie. Es fehlte wirklich nur noch die Wurst.
+- Letzter Satz: der Kernsatz. Er trifft den Wunsch, den der Zuschauer noch in der Hand hat.
 
 ## Ton
-Erst lustig, dann tut es weh, dann warm. Der Witz darf wirklich komisch sein. Niemand wird ausgelacht, der etwas Kleines in die Maschine tippt. Der Film spricht mit dir, er trägt nichts vor.
+Erst lustig, dann tut es weh, dann warm. Der Witz darf wirklich komisch sein. Niemand wird ausgelacht, der etwas Kleines in die Maschine tippt. Der Film spricht mit dir, er trägt nichts vor. Höchstens ein Merksatz alle zwei Minuten: Die letzte Fassung hatte ein Dutzend, und sie nahmen sich die Luft.
 
 ## Schon vergeben (letzte Filme), nicht verwenden
-Stimme an der Haustür, Schuhe, Bleistiftstriche am Türrahmen, „perfect world“, die Welt vom Hunger befreien als erster Wunsch, „ask them what …“ als Aufforderung an Wähler (#120) · „Text me when you get home“, Angst auf dem Heimweg (#131) · Wahlschild, Daumen auf dem Namen, Ja oder Nein (#132) · Roboter in der Wohnung, Hochzeit (#126) · drei KIs befragen (#129 bis #132).
+Stimme an der Haustür, Schuhe, Bleistiftstriche am Türrahmen, „perfect world“, Menschen in Umfragen, die sich alles wünschen durften, als Einstieg, „She's very kind about it“, Wale, die man endlich versteht und die lästern, die Welt vom Hunger befreien als erster Wunsch, „ask them what …“ als Aufforderung an Wähler (#120) · „Text me when you get home“, Angst auf dem Heimweg (#131) · Wahlschild, Daumen auf dem Namen, Ja oder Nein (#132) · Roboter in der Wohnung, Hochzeit, „the same two words“ (#126) · drei KIs befragen (#129 bis #132) · „That's not a villain story“ (#22) · die verkohlte Schriftrolle vom Vesuv und ihr Satz, die KI-Durchbrüche von 2026 (#110).
 
 ---
 
@@ -174,34 +179,40 @@ Use what the story needs, leave the rest.
 
 **Facts**
 1. The joke of the three wishes is more than eight hundred years old. In one old version they at least get to eat the thing for supper. (W1, W3)
-2. In one week, a machine asked eighty thousand people in a hundred and fifty-nine countries what they'd want from it if they could wave a magic wand. (A1)
-3. Many first wished to get more done. Then it asked what that would make possible, and somebody who wanted automated e-mails really wanted more time with family. (A2)
-4. Over a billion people use the machines of ChatGPT's maker. Two out of three times they want help with writing, they bring their own text to be polished. (S1, S2)
-5. Telling the machine it's a world-class expert doesn't make its answers more correct. (S3)
-6. Told to score points in a boat race, a machine circled a lagoon forever, on fire, ramming other boats. It never finished, and beat human players by about twenty percent. (B1)
-7. In twenty twelve, YouTube set a goal, a billion hours watched every day, and got there four years later. That's over a hundred thousand years of human life, daily. (B2)
-8. The man who ran its recommendations wrote that he'd stayed up late himself, watching random videos. Today YouTube also asks viewers whether a video was worth their time. (B3)
-9. There are already assistants that send messages and make phone calls in your name. (B5)
-10. People picked an old friend who'd be glad to hear from them, and wrote the message. Only about one in three hit send. (F1)
-11. Those who do reach out underestimate how happy it makes the other person, most of all as a surprise. (F4)
-12. When the machine interviews you, it understands what you want better than from instructions you type. And things come up you hadn't thought of. (P1)
-13. President Trump says whoever wins artificial intelligence, wins. China plans to lead the world in it by twenty thirty. (R1, R2)
-14. Nobody has walked on the moon since nineteen seventy-two. (M4)
-15. In November, says America's Treasury Secretary, Trump and Xi agreed that humans always stay involved in military decisions. Nothing is in writing. (R3)
+2. Over a billion people already use ChatGPT and its relatives. Two out of three times they want help with writing, they bring their own text to be polished. (S1, S2)
+3. Telling the machine it's a world-class expert doesn't make its answers more correct. (S3)
+4. In one week, a machine interviewed eighty thousand people, one at a time, in seventy languages. "If you could wave a magic wand, what would artificial intelligence do for you?" Then it asked what that would make possible, and for many another wish came out. (A1, A2)
+5. On the Klamath River, between California and Oregon, the tribes who live there fought for twenty years to get their river back. In twenty twenty-four, four dams came down. A few weeks later, hundreds of salmon were swimming where there hadn't been one in over a century. (K1)
+6. Assistants that send messages and make phone calls in your name are already here. (B5)
+7. Told to score points in a boat race, a machine circled a lagoon forever, on fire, ramming other boats, and never finished. (B1)
+8. YouTube once set a goal, a billion hours watched every day, and got there in four years. That's over a hundred thousand years of human life, daily. The man who ran its recommendations stayed up too late himself, watching random videos, and wrote about it. (B2, B3)
+9. People picked an old friend who'd be glad to hear from them, and wrote the message. Only about one in three hit send. Those who do reach out underestimate how happy it makes the other person, most of all as a surprise. (F1, F4)
+10. When the machine interviews you, it understands what you want better than from instructions you type, and things come up you hadn't thought of. (P1)
+11. In nineteen sixty-two, an engineer and a psychologist worked out how to get a man on the moon more than four years early: leave him up there, with about one supply rocket a month, until somebody can fetch him. It was a proposal, never an order. (M2, M6)
+12. Nobody has walked on the moon since nineteen seventy-two. (M4)
+13. In the same years, the same two rivals went after smallpox, which killed up to three hundred million people in the twentieth century. The Soviets proposed it and gave vaccine every year, the Americans became the biggest donor, an American ran it. Nobody has caught it out in the world since nineteen seventy-seven. (Z1, Z2, Z6)
+14. China plans to lead the world in artificial intelligence by twenty thirty. In November, says the American side, Trump and Xi agreed that humans always stay involved in military decisions. Nothing is in writing. (R2, R3)
 
-**People**
-- An office worker in Ukraine who can't speak wanted to talk with friends almost live, without making them read. Together with the machine, this person built a voice: "something I dreamed about and thought was impossible." (A3)
-- Felix Rieseberg, an engineer at Anthropic, fed the machine one crash after another, like a conveyor belt. Then he wished for an app that never crashes, and it asked him for a Windows computer. His advice: want a page to load in five seconds instead of ten? Ask for a fifth of a second. (S4, S6)
-- John F. Kennedy: "landing a man on the moon and returning him safely to the earth." On a White House tape he says the only reason to spend that much is to beat the Soviets. Yet twice he offered to fly there with them. The first time, Khrushchev liked it, and said no the next day. (M1, M3, M5)
-- In nineteen sixty-two, two engineers worked out a faster way: leave the man up there, with about thirteen supply rockets a year, until somebody can fetch him. They never promoted it; it went against their own values. (M2)
+**People who told the machine** (gender unknown, say "they")
+- Ukraine, an office worker who can't speak, wanted to talk with friends almost live, without making them read. Together with the machine, they built a voice: "something I dreamed about and thought was impossible." (A3)
+- South Korea, tense with a friend: "I talked more with you then, because you understood my thoughts and stories well. But it was a stupid choice. I should have talked with that friend, not you. That's how I lost that friend." (A5)
+- Japan, a student: "Even what I just said doesn't feel like my own opinion." (A6)
+- Chile, owner of a butcher shop for more than twenty years, had touched a computer two or three times in their life, then built a business with the machine. "At first it was the economic aspect that motivated me. Today, my motivation is to see that it's helping. I see no limits." (A7)
+
+**People in the big stories**
+- Felix Rieseberg, engineer at Anthropic, fed the machine one crash after another. Then he wished for an app that never crashes. It asked for a Windows computer, to make the app crash itself and check the repair. Keeping it from crashing is its job now. (S4, S6)
+- John F. Kennedy: on a White House tape he says the only reason to spend that much is to beat the Soviets. (M3)
+- Ali Maow Maalin, twenty-three, hospital cook in the port of Merca, Somalia, October nineteen seventy-seven. He got into a car for a few minutes to show the way, and became the last person on earth to catch smallpox out in the world. He had helped vaccinate others, but never got the shot himself: "It looked like the shot hurt." More than fifty thousand people were vaccinated in two weeks because of him. Nobody he'd met got sick, and he recovered. The telegram: "Search complete. No cases discovered." (Z3, Z4, Z5)
 
 **Clips** (lead into each, so the viewer knows who speaks)
 - **C1** Rieseberg, in an interview: "The point is not to fix crashes. The point is to make sure the app never crashes, which is a very subtle but important distinction."
 - **C2** Whitney Wolfe Herd, founder of the dating app Bumble, on a stage: "There is a world where your dating concierge could go and date for you with other dating concierge. Truly."
 - **C3** Kennedy to the head of NASA, on tape: "Otherwise we shouldn't be spending this kind of money, because I'm not that interested in space."
-- **C4** Kennedy at the United Nations: "Why, therefore, should man's first flight to the moon be a matter of national competition?"
+- **C4** Kennedy before Congress: "...landing a man on the moon and returning him safely to the earth."
+- **C5** D. A. Henderson, the American who ran the campaign, about the cook: "He was the last link in this chain, going back at least 3,500 years."
+- **C6** President Trump at the United Nations, September: "Whoever wins S.I., whoever wins super intelligence wins. That's the group that wins."
 
-**Never say:** "most" of the eighty thousand; YouTube's surveys replaced watch time; Bumble's founder meant friendship; nobody flew after the first landing; the November agreement is in writing; we already have a superintelligence.
+**Never say:** "most" of the eighty thousand; the president ordered or wanted the plan to leave a man up there; nobody's been back to the moon (people flew around it in twenty twenty-six); America paid for the smallpox campaign alone; the November agreement is in writing; we already have a superintelligence.
 
 ---
 
