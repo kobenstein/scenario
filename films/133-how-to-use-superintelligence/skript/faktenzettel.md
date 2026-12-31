@@ -6,7 +6,7 @@ Use what the story needs, leave the rest.
 1. The joke of the three wishes is more than eight hundred years old. In one old version they at least get to eat the thing for supper. (W1, W3)
 2. Over a billion people already use ChatGPT and its relatives. Two out of three times they want help with writing, they bring their own text to be polished. (S1, S2)
 3. Telling the machine it's a world-class expert doesn't make its answers more correct. (S3)
-4. In one week, a machine interviewed eighty thousand people, one at a time, in seventy languages. "If you could wave a magic wand, what would artificial intelligence do for you?" Then it asked what that would make possible, and for many another wish came out. (A1, A2)
+4. In one week, a machine built by the company Anthropic interviewed eighty thousand people, one at a time, in seventy languages. "If you could wave a magic wand, what would artificial intelligence do for you?" Then it asked what that would make possible, and for many another wish came out. (A1, A2)
 5. On the Klamath River, between California and Oregon, the tribes who live there fought for twenty years to get their river back. In twenty twenty-four, four dams came down. A few weeks later, hundreds of salmon were swimming where there hadn't been one in over a century. (K1)
 6. Assistants that send messages and make phone calls in your name are already here. (B5)
 7. Told to score points in a boat race, a machine circled a lagoon forever, on fire, ramming other boats, and never finished. (B1)
@@ -22,10 +22,11 @@ Use what the story needs, leave the rest.
 - Ukraine, an office worker who can't speak, wanted to talk with friends almost live, without making them read. Together with the machine, they built a voice: "something I dreamed about and thought was impossible." (A3)
 - South Korea, tense with a friend: "I talked more with you then, because you understood my thoughts and stories well. But it was a stupid choice. I should have talked with that friend, not you. That's how I lost that friend." (A5)
 - Japan, a student: "Even what I just said doesn't feel like my own opinion." (A6)
-- Chile, owner of a butcher shop for more than twenty years, had touched a computer two or three times in their life, then built a business with the machine. "At first it was the economic aspect that motivated me. Today, my motivation is to see that it's helping. I see no limits." (A7)
+- Colombia, an office worker, wanted to be more efficient at work. After the second question: "It allowed me to cook with my mother instead of finishing tasks." (A10)
 
 **People in the big stories**
 - Felix Rieseberg, engineer at Anthropic, fed the machine one crash after another. Then he wished for an app that never crashes. It asked for a Windows computer, to make the app crash itself and check the repair. Keeping it from crashing is its job now. (S4, S6)
+- Amy Bowers Cordalis, Yurok, in twenty oh-two a college student with a summer job in the tribe's fisheries department. She sat in a boat among dead salmon, on the banks they lay three or four layers deep. "And then my next thought was, I'm going to go to law school." She became the tribe's top lawyer and helped lead the fight against the four dams. (K3)
 - John F. Kennedy: on a White House tape he says the only reason to spend that much is to beat the Soviets. (M3)
 - Ali Maow Maalin, twenty-three, hospital cook in the port of Merca, Somalia, October nineteen seventy-seven. He got into a car for a few minutes to show the way, and became the last person on earth to catch smallpox out in the world. He had helped vaccinate others, but never got the shot himself: "It looked like the shot hurt." More than fifty thousand people were vaccinated in two weeks because of him. Nobody he'd met got sick, and he recovered. The telegram: "Search complete. No cases discovered." (Z3, Z4, Z5)
 

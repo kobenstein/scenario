@@ -33,7 +33,9 @@ Drei Noten von 1–10, je mit einem Satz Begründung: **Bindung** („Würde ich
   - **C1** Felix Rieseberg, Ingenieur bei Anthropic: "The point is not to fix crashes. The point is to make sure the app never crashes, which is a very subtle but important distinction."
   - **C2** Whitney Wolfe Herd, Gründerin der Dating-App Bumble: "There is a world where your dating concierge could go and date for you with other dating concierge. Truly."
   - **C3** John F. Kennedy zum NASA-Chef, Tonband: "Otherwise we shouldn't be spending this kind of money, because I'm not that interested in space."
-  - **C4** John F. Kennedy vor den Vereinten Nationen: "Why, therefore, should man's first flight to the moon be a matter of national competition?"
+  - **C4** John F. Kennedy vor dem Kongress, 1961: "...landing a man on the moon and returning him safely to the earth."
+  - **C5** D. A. Henderson, Leiter des Programms gegen die Pocken, über den Koch: "He was the last link in this chain, going back at least 3,500 years."
+  - **C6** Präsident Trump vor den Vereinten Nationen, September 2026: "Whoever wins S.I., whoever wins super intelligence wins. That's the group that wins."
 - Sprechtexte der letzten fünf Filme (Pfade ab `/tmp/f133/repo/`): `films/120-better-not-perfect/skript/vo-v18.txt`, `films/131-end-crime-without-spying/skript/vo-v9.txt`, `films/130-one-trillion-planet/skript/vo-v11.txt`, `films/126-humanoid-robots-coming-to-your-home/skript/vo-v8.txt`, `films/132-perfect-political-party/skript/vo-v9.txt`
 - Pflichtteile (Abo-Aufruf, Kurs-Hinweis) fehlen mit Absicht, sie kommen später dazu.
 - Zeitstellen rechnest du mit 150 Wörtern pro Minute.
@@ -41,6 +43,8 @@ Drei Noten von 1–10, je mit einem Satz Begründung: **Bindung** („Würde ich
 ## Zusatz für diesen Film
 - Der Titel klingt nach Anleitung. Was genau kannst du nach dem Film anders machen, und ab wann im Film weißt du es zum ersten Mal? Fühlst du dich als jemand, der eine Anleitung wollte, betrogen oder beschenkt?
 - Hast du nach dem Film Lust, dir etwas Größeres zu wünschen als vorher? Wo entsteht diese Lust, wo verliert sie sich?
+- Weißt du an jeder Stelle, welcher der drei Wünsche dran ist und welcher dir noch gehört?
+- Welche 100 bis 200 Wörter würdest du streichen, damit der Film leichter wird? Nenne die genauen Sätze.
 - Wo ist ein Witz einer zu viel?
 
 ## Abgabe

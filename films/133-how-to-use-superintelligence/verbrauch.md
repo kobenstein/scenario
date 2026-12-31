@@ -6,6 +6,8 @@
 | Text 1 | Texter | Opus 5.6 | max | 295.558 |
 | Hooks (3) | Hook-Schreiber | Opus 5.6 | max | 275.614 |
 | Kritik Runde 1 | Zuschauer-Kritiker | Opus 5.6 | max | 266.708 |
+| Text 3 | Texter (neu) | Opus 5.6 | max | 174.688 |
+| Kritik Runde 2 | Zuschauer-Kritiker (neu) | Opus 5.6 | max | 243.792 |
 
 Denkstufe max für Skript und Kritik nach Jakobs Projektanweisung vom 30.12.2026.
 
