@@ -1,6 +1,11 @@
 # Film #131 „I Asked 3 AIs to End Crime Without Spying“
 
-Stand 31.12.2026, **Konto A.** Alle Stationen, Musik, Geräusche und Mischung sind fertig, der Motion-Kritiker hat frei gegeben ([motion-kritik.md](motion-kritik.md)). Geplant für Sonntag, 3.1.2027, 17:00 Wien.
+Stand 31.12.2026, **Konto A.** Alle Stationen, Musik, Geräusche und Mischung sind fertig, der Motion-Kritiker hat frei gegeben ([motion-kritik.md](motion-kritik.md)). **Fertig, privat hochgeladen und eingeplant: `_-JdH8M6fbU`, Sonntag, 3.1.2027, 17:00 Wien**, 18:28 Minuten, Thumbnail A und Playlist gesetzt.
+
+**Offen**
+- Studio am Mac: Werbung und Werbepausen (`verpackung/anzeigen.md`, `playlist.md`), Thumbnail-Test A/B/C, Abspann, Untertitel (`verpackung/untertitel-en.srt`, mit Zeitangaben).
+- Kopie des Masters in Drive und auf 6A: 3.228.189.276 Bytes, sha256 `f06f8f2142887e81bea5900ae1169d0b3e2f9d3b3954f6ae7e852a7b40fe7a32`.
+- Nach dem Erscheinen: Kurs-Kommentar posten und anpinnen, nach 24 Stunden die Klickrate prüfen.
 
 **Freigaben (Jakob, 30.12.)**
 - Skript: „wenn das feedback eingearbeitet ist kannst du ganzen kriminalfilm bauen bitte“. Eingearbeitet: Die Familiengeschichte in Kapitel 7 ist anonym und milder erzählt.
