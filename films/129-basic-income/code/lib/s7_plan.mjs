@@ -16,7 +16,7 @@ const flat = ([lon, lat]) => { const [n, rad] = [0.616, Math.PI / 180]; const rh
 
 // ── 7.36, 7.37 · the bill is full, and it is pushed over to you ──
 const FAR = 6.3; // the far edge of the table in metres
-const tableStage = (t, s) => { const u = lin(s.a - 0.8, s.w('fixed'), t); const p = settle(s.r('7.37') - 0.2, s.w('please') + 0.3, t); return stage({ x: mix(-0.35, 0.05, u) - 0.1 * p, h: mix(5.2, 4.6, u) - 0.5 * p, d: mix(5.0, 4.5, u), yh: mix(-420, -340, u) + 190 * p, f: 1250 }); };
+const tableStage = (t, s) => { const u = lin(s.a - 0.8, s.w('fixed'), t); const p = settle(s.r('7.37') - 0.45, s.r('7.37') + 0.75, t); return stage({ x: mix(-0.35, 0.05, u) - 0.1 * p, h: mix(5.2, 4.6, u) - 0.5 * p, d: mix(5.0, 4.5, u), yh: mix(-420, -340, u) + 190 * p, f: 1250 }); };
 const roomArt = () => ground('room of the plan', 1920, 1080, [[1000, 200, 620, 1.7, 0.62]], { seed: 780 });
 const topArt = () => art('129i plan table', 1600, 1100, (c) => {
   c.drawImage(ground('plan table', 1600, 1100, [[820, 640, 560, 1.4, 0.72]], { seed: 781, stops: [[0, '#120f22'], [0.4, '#3a2a34'], [0.75, '#8a5f45'], [1, '#ecc48a']] }), 0, 0);
@@ -48,7 +48,7 @@ export const planShot = (ctx, t, s) => {
   const k = S.k(FAR);
   const push = settle(please - 0.3, please + 0.35, t);
   [['claude', -2.5, 0.2], ['astra', 0.0, 1.6], ['gemini', 2.5, 2.9]].forEach(([who, x, d], i) => {
-    const up = xo(lin(comes - 0.3 + 0.12 * i, comes + 0.25 + 0.12 * i, t));
+    const up = xo(lin(comes + 0.1 + 0.14 * i, comes + 0.7 + 0.14 * i, t));
     ai(ctx, who, S.X(x, FAR), edge + mix(4.6, 1.5, up) * k, 3.7 * k, { t: t + d, arms: 'hold', raise: 0.1 + 0.2 * push, lean: 0, nod: -0.25 * push + 0.1 * Math.sin(t * 3 + d), turn: [0.4, 0, -0.4][i] * (1 - push), l: 0.8, r: 0.8 });
   });
   form(ctx, [[-20, edge], [W + 20, edge], [W + 20, H + 20], [-20, H + 20]], '#3a2a34');
@@ -192,7 +192,8 @@ const siteArt = () => art('129i site', 2700, 1400, (c) => {
   ridge(c, [[-20, 860], [500, 800], [1200, 850], [2000, 780], [2720, 840]], 1000, '#8a5c84', sh(620, 780, 1300, 900, '#ffd08a', 0.7));
   ridge(c, [[-20, 930], [800, 890], [1700, 930], [2720, 880]], 1100, '#4a3a6e', sh(620, 860, 1500, 1000, '#e8a070', 0.55));
 }, 0.8);
-const CARRIERS = [[-640, 2, 430], [-210, 9, 440], [250, 5, 425], [640, 16, 440]];
+/** Who carries it: [place under the plank, who, height, arms longer or shorter by, steps ahead] */
+const CARRIERS = [[-735, 2, 372, 0], [-520, 9, 408, 0.3], [-60, 16, 346, 0.55], [330, 13, 414, 0.1], [700, 4, 384, 0.72]];
 const hipAt = (t, s) => mix(600, 1240, lin(s.a - 0.9, s.r('7.41') - 0.2, t) ** 0.9) + 26 * lin(s.r('7.41') - 0.2, s.b, t);
 export const plankShot = filmed(track((s) => [[s.a - 0.8, 760, 570, 0.94], [s.w('now'), 1050, 590, 0.94, (u) => u], [s.r('7.41') - 0.35, 1190, 600, 0.98, (u) => u], [s.w('wrote') + 0.35, 1370, 470, 1.62], [s.b + 0.8, 1410, 470, 1.74, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(siteArt(), -400, -260, 2900, 1400);
@@ -206,25 +207,34 @@ export const plankShot = filmed(track((s) => [[s.a - 0.8, 760, 570, 0.94], [s.w(
   const stop = lin(s.r('7.41') - 0.6, s.r('7.41') - 0.1, t);
   const y = 408 + 7 * Math.sin(((x / (STRIDE * 440)) * 4 * Math.PI) % 628) * (1 - stop);
   const feet = 1010;
-  for (const [dx, who, h] of CARRIERS) {
+  for (const [dx, who, h, step] of CARRIERS) {
     const at = x + dx;
     longShadow(ctx, at, feet, h, 1.0, 0.2, '#3a2340', 0.4);
-    personS(ctx, at, feet, h, { t: t + dx, ...crowd(who), arms: 'none', ph: (at - 200) / (STRIDE * h), amp: 1 - stop, l: 1, r: 0.25, shade: 0.7, nod: 0.05 });
+    personS(ctx, at, feet, h, { t: t + dx, ...crowd(who), arms: 'none', ph: (at - 200) / (STRIDE * h) + step, amp: 1 - stop, l: 1, r: 0.25, shade: 0.7, nod: 0.05 + 0.1 * Math.sin(t * 1.7 + dx), turn: [1, 0.7, 1, 0.55, 1][CARRIERS.findIndex(([place]) => place === dx)] });
   }
   form(ctx, [[x - 820, feet - 6], [x + 860, feet - 6], [x + 1250, feet + 60], [x - 420, feet + 60]], rgba('#3a2340', 0.3));
   ctx.drawImage(plankArt(), x - PLANK.w / 2, y, PLANK.w, PLANK.h);
-  for (const [dx, who, h] of CARRIERS) for (const side of [-1, 1]) sleeveArm(ctx, [[x + dx + side * 0.03 * h, feet - 0.755 * h], [x + dx + side * 0.17 * h, feet - 0.86 * h], [x + dx + side * 0.13 * h, y + PLANK.h + 4]], h, crowd(who).look, { lit: side < 0 ? 0.5 : 0.2 });
-  // Claude sits on it with a pencil; the short version is still small
-
-  const wrote = lin(s.w('wrote') - 0.3, s.b + 0.3, t);
-  const rows = 4;
-  const [tx, ty] = [x - 100, y + 30];
-  for (let row = 0; row < rows; row++) { const u = lin(row / rows, (row + 1) / rows, wrote); for (let i = 0; i < 9; i++) { const wx = i * 48; if (wx + 40 < 430 * u) form(ctx, rect(tx + wx, ty + row * 32, [38, 26, 40, 20, 36, 30, 40, 24, 34][i], 9), '#4a2a30'); } }
+  for (const [dx, who, h] of CARRIERS) for (const side of [-1, 1]) {
+    const [shoulder, palm] = [[x + dx + side * 0.045 * h, feet - 0.765 * h], [x + dx + side * 0.2 * h, y + PLANK.h + 2]];
+    sleeveArm(ctx, [shoulder, [x + dx + side * 0.215 * h, mix(shoulder[1], palm[1], 0.42)], palm], h, crowd(who).look, { lit: side < 0 ? 0.3 : 0.08 });
+  }
+  // Claude sits on it and writes with a pencil as long as he is tall. The short version is still small
+  const wrote = lin(s.w('wrote') - 0.3, s.b + 0.35, t);
+  const rows = 3;
+  const [tx, ty, long] = [x - 130, y + 40, 430];
+  for (let row = 0; row < rows; row++) { const u = lin((row + (row ? 0.22 : 0)) / rows, (row + 1) / rows, wrote); for (let i = 0; i < 9; i++) { const wx = i * 48; if (wx + 40 < long * u) form(ctx, rect(tx + wx, ty + row * 40, [38, 26, 40, 20, 36, 30, 40, 24, 34][i], 10), '#4a2a30'); } }
   const line = Math.min(rows - 1, Math.floor(wrote * rows));
-  const tip = [tx + 430 * lin(line / rows, (line + 1) / rows, wrote) + 6 * Math.sin(t * 30), ty + line * 32 + 4];
-  const show = settle(s.r('7.41') - 0.7, s.r('7.41') - 0.2, t);
-  ai(ctx, 'claude', x + 470, y + 62 + 3 * Math.sin(t * 5) * (1 - stop), 260, { t, sit: 1, flip: true, arms: 'hold', raise: 0.1 + 0.1 * Math.abs(Math.sin(t * 7)) * show, turn: -0.5 * show, nod: -0.1 + 0.1 * Math.sin(t * 6) * show, l: 1, r: 0.4 });
-  if (show > 0) placed(ctx, ...tip, show, -0.62, (c) => { form(c, [[0, 0], [30, -9], [30, 9]], '#e8cf9a'); form(c, [[0, 0], [11, -3.5], [11, 3.5]], '#2a2146'); form(c, rect(30, -10, 220, 20), '#3a8a6a', sh(0, -12, 0, 6, '#c4f0c8', 0.9)); form(c, rect(250, -10, 24, 20), '#d8a0a0'); });
+  const share = lin(line / rows, (line + 1) / rows, wrote);
+  const back = line > 0 ? 1 - s2(lin(0, 0.22, share)) : 0; // on its way to the next line it is lifted off the wood
+  const tip = [tx + mix(long * (line > 0 ? lin(0.22, 1, share) : share), long, back) + 5 * Math.sin(t * 30) * (1 - back), ty + line * 40 + 4 - 40 * back - 46 * Math.sin(Math.PI * back)];
+  const show = settle(s.r('7.41') - 0.75, s.r('7.41') - 0.2, t);
+  const him = { x: x + 470, y: y + 74 + 3 * Math.sin(t * 5) * (1 - stop), h: 320 };
+  const grip = [him.x - 0.2 * him.h, him.y - 0.285 * him.h];
+  const rest = [grip[0] - 120, grip[1] + 96]; // until then it leans on his shoulder
+  const at = [mix(rest[0], tip[0], show), mix(rest[1], tip[1], show)];
+  const angle = Math.atan2(grip[1] - at[1], grip[0] - at[0]);
+  placed(ctx, ...at, 1, angle, (c) => { form(c, [[0, 0], [38, -12], [38, 12]], '#e8cf9a'); form(c, [[0, 0], [14, -4.5], [14, 4.5]], '#2a2146'); form(c, rect(38, -13, 470, 26), '#3a8a6a', sh(0, -15, 0, 8, '#c4f0c8', 0.9)); form(c, rect(508, -13, 30, 26), '#d8a0a0'); });
+  ai(ctx, 'claude', him.x, him.y, him.h, { t, sit: 1, flip: true, arms: 'hold', raise: 0.12, lean: 14 * (1 - share) * show, turn: -0.5 * show, nod: -0.12 * show + 0.08 * Math.sin(t * 6) * show, l: 1, r: 0.4 });
 }, () => [860, 520, 1600, 0.3]);
 /** Ground of fresh boards at eye level */
 function golden(ctx, S) { form(ctx, [[-20, S.yh + 90], [1940, S.yh + 90], [1940, 1200], [-20, 1200]], '#7a4a3a', sh(700, S.yh + 60, 900, 1150, '#f0b060', 0.85)); for (let i = -14; i < 16; i++) { ctx.strokeStyle = rgba('#3a2036', 0.4); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(960 + i * 52, S.yh + 90); ctx.lineTo(960 + i * 330, 1200); ctx.stroke(); } form(ctx, rect(-20, S.yh + 84, 1960, 8), '#ffe0a0'); }

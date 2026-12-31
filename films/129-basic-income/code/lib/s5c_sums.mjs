@@ -1,11 +1,11 @@
 // The sums: every AI rolls out its bill over the floor of the hall (5.60), somebody else goes over every line again (5.61), and then both columns are equally long (5.62, 5.63).
-import { art, form, halo, lin, mix, orb, P, personS, rgba, s2, sh, stage, type, W, H, widthOf, words, xo } from '../../../../bausatz/index.mjs';
+import { art, form, halo, lin, mix, mixHex, orb, P, personS, rgba, s2, sh, stage, type, W, H, widthOf, words, xo } from '../../../../bausatz/index.mjs';
 import { aiFigure, chances, crowd, figureOf, lay, machine, placed, TONE, WHO } from './signs.mjs';
 import { filmed, rect, settle, track } from './s4_parts.mjs';
 import { INK, lit, pencilHand, PRINT, turnInto } from './s5c_parts.mjs';
 
 // ── 5.60, 5.61 · three bills across the hall ──
-const LANES = [{ who: 'claude', name: 'CLAUDE', x: -3.5, late: 0 }, { who: 'astra', name: 'ASTRA', x: 0, late: 0.22 }, { who: 'gemini', name: 'GEMINI', x: 3.5, late: 0.1 }];
+const LANES = [{ who: 'claude', name: 'CLAUDE', x: -3.05, late: 0 }, { who: 'astra', name: 'ASTRA', x: 0, late: 0.22 }, { who: 'gemini', name: 'GEMINI', x: 3.05, late: 0.1 }];
 const LANE = { w: 2.7, z: -5.6, d: 27, rows: 24, head: 3.3 }; // metres
 const PX = 150; // px per metre of the paper
 const rowZ = (row) => LANE.z + LANE.head + 0.55 + row * 0.95;
@@ -30,15 +30,31 @@ const paperArt = (name, seed) => art(`129g lane ${name}`, LANE.w * PX, LANE.d * 
 const hallArt = () => lit('hall of the sums', 2200, 1300, [[1100, 330, 520, 2.4, 0.5]], { seed: 601 });
 const sumsStage = (t, s) => {
   const far = lin(s.a - 0.1, s.r('5.61') - 0.3, t);
-  const down = settle(s.r('5.61') - 0.55, s.w('every sum') + 0.3, t);
-  return stage({ x: mix(mix(-2.6, 0.7, far), 1.5, down), h: mix(mix(3.1, 4.6, s2(far)), 3.1, down), d: mix(mix(10.4, 11.6, far), 10.6, down) - 1.5 * lin(s.w('every sum'), s.b + 0.6, t), yh: mix(mix(300, 150, s2(far)), 130, down), f: 1700 });
+  const down = settle(s.w('dollar out') + 0.1, s.w('pay gone') + 0.1, t);
+  return stage({ x: mix(mix(-2.4, 0.5, far), 0.0, down), h: mix(mix(2.7, 4.3, s2(far)), 3.5, down), d: mix(mix(10.4, 12.6, far), 13.7, down) - 0.35 * lin(s.w('every sum'), s.b + 0.6, t), yh: mix(mix(330, 215, s2(far)), 175, down), f: 1700 });
 };
 const rolledTo = (lane, t, s) => LANE.z + 1.4 + (LANE.d - 1.5) * lin(s.a - 0.5 + lane.late, s.b - 0.5 + lane.late, t) ** 1.12;
+/** Two rows of iron posts with lamps, back to the far wall */
+const hallPosts = (ctx, S, t) => {
+  for (const z of [40, 31, 24, 18]) for (const side of [-1, 1]) {
+    const k = S.k(z);
+    const [x, foot] = S.pt(side * 7.4, 0, z);
+    const top = Math.min(-20, S.Y(9, z));
+    form(ctx, rect(x - 0.2 * k, top, 0.4 * k, foot - top), mixHex('#1a2358', '#2c3a80', (40 - z) / 22), sh(x - side * 0.24 * k, 0, x + side * 0.1 * k, 0, '#c99a72', 0.55));
+    form(ctx, rect(x - 0.34 * k, foot - 0.3 * k, 0.68 * k, 0.3 * k), '#161d4c');
+    const [lx, ly] = [x - side * 1.5 * k, S.Y(4.6, z) + 0.05 * k * Math.sin(t * 1.3 + z)];
+    form(ctx, rect(Math.min(x, lx), ly - 0.36 * k, Math.abs(x - lx), 0.09 * k), '#1a2358');
+    halo(ctx, lx, ly, 2.2 * k, P.g1, 0.5);
+    form(ctx, [[lx - 0.12 * k, ly - 0.36 * k], [lx + 0.12 * k, ly - 0.36 * k], [lx + 0.42 * k, ly], [lx - 0.42 * k, ly]], '#33457f', sh(lx - 0.4 * k, ly - 0.3 * k, lx + 0.2 * k, ly, '#e9b783', 0.7));
+    form(ctx, (c) => c.ellipse(lx, ly, 0.36 * k, 0.07 * k, 0, 0, 7), P.g0);
+  }
+};
 export function sumsShot(ctx, t, s) {
   const S = sumsStage(t, s);
   ctx.fillStyle = INK;
   ctx.fillRect(0, 0, W, H);
   ctx.drawImage(hallArt(), -140, S.yh - 560, 2200, 1300);
+  hallPosts(ctx, S, t);
   // the boards of the hall
   form(ctx, rect(-20, S.yh, W + 40, H - S.yh + 20), '#141c48', sh(0, S.yh - 30, 0, S.yh + 330, '#5b4a6c', 0.65), sh(0, H + 40, 0, H - 380, INK, 0.7));
   ctx.save();
@@ -112,7 +128,7 @@ export function sumsShot(ctx, t, s) {
 }
 const headArt = (text) => art(`129g lane head ${text}`, 420, 170, (c) => { const size = Math.min(150, (404 / widthOf(c, text, { size: 100 })) * 100); type(c, text, 210, 126, { size, align: 'center', color: '#a8501f' }); }, 1.5);
 /** The three sheets on the screen */
-const laneQuads = (t, s) => { const S = sumsStage(t, s); return LANES.map(({ x }) => { const z0 = 0.6 - S.d; const z1 = 12; return [S.pt(x - LANE.w / 2, 0, z1), S.pt(x + LANE.w / 2, 0, z1), S.pt(x + LANE.w / 2, 0, z0), S.pt(x - LANE.w / 2, 0, z0)].map(([px, py]) => [px, Math.min(H + 60, py)]); }); };
+const laneQuads = (t, s) => { const S = sumsStage(t, s); return LANES.map(({ x }) => { const [z0, z1] = [LANE.z, LANE.z + LANE.d]; return [S.pt(x - LANE.w / 2, 0, z1), S.pt(x + LANE.w / 2, 0, z1), S.pt(x + LANE.w / 2, 0, z0), S.pt(x - LANE.w / 2, 0, z0)].map(([px, py]) => [px, Math.min(H + 60, py)]); }); };
 
 // ── 5.62, 5.63 · it is enough ──
 const BELT = { y: 300, thick: 44, end: 1230 };
@@ -122,7 +138,7 @@ const FOOT = 1010;
 const FULL = 470; // where the stack of envelopes ends
 const plantArt = () => lit('plant', 2700, 1500, [[1650, 520, 620, 1.2, 0.72], [700, 460, 420, 1.8, 0.34]], { seed: 602 });
 const levelAt = (t, s) => mix(FOOT - 60, FULL, s2(lin(s.w('owners pay') - 0.1, s.w('enough') + 0.05, t)) ** 0.9);
-export const enoughShot = filmed(track((s) => [[s.a - 0.7, 720, 480, 0.86], [s.a + 0.5, 700, 470, 0.92, (u) => u], [s.w('owners pay') + 0.1, 1080, 500, 0.98], [s.w('enough') + 0.1, 960, 520, 1.12], [s.b + 0.7, 940, 500, 1.22, (u) => u]]), (ctx, t, s) => {
+export const enoughShot = filmed(track((s) => [[s.a - 0.7, 720, 480, 0.86], [s.a + 0.5, 700, 470, 0.92, (u) => u], [s.w('owners pay') + 0.1, 1080, 500, 0.98], [s.w('enough') + 0.1, 960, 505, 1.05], [s.b + 0.7, 945, 490, 1.09, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(plantArt(), -400, -240, 2700, 1500);
   for (let i = 0; i < 9; i++) form(ctx, rect(-300 + i * 330, -300, 34, 1700), rgba(INK, 0.35)); // the posts of the hall
   form(ctx, rect(-400, FOOT, 2700, 400), '#10173f', sh(1200, FOOT - 20, 1200, FOOT + 160, '#8a6256', 0.7));
@@ -162,11 +178,15 @@ export const enoughShot = filmed(track((s) => [[s.a - 0.7, 720, 480, 0.86], [s.a
     const step = settle(s.w('and their') - 0.4 + 0.08 * i, s.w('owners pay') + 0.1 + 0.06 * i, t);
     const at = x + 300 * (1 - step);
     const who = i === 0 ? WHO.you : crowd(i * 4 + 1);
-    personS(ctx, at, BELT.y + 3, 330 + 12 * (i % 2), { t: t + i, look: who.look, hair: who.hair, flip: true, ph: (300 * step) / 200, amp: step < 1 ? 0.9 : 0, arms: 'carry', load: bagOf(i === 0 ? 0.95 * settle(s.w('owners pay') - 0.35, s.w('owners pay') + 0.05, t) : 0), loadH: 150, l: 0.4, r: 1, shade: 0.6 });
+    personS(ctx, at, BELT.y + 3, [262, 250, 270, 244][i], { t: t + i, look: who.look, hair: who.hair, flip: true, ph: (300 * step) / 200, amp: step < 1 ? 0.9 : 0, arms: 'carry', load: bagOf(i === 0 ? 0.95 * settle(s.w('owners pay') - 0.35, s.w('owners pay') + 0.05, t) : 0), loadH: 150, l: 0.4, r: 1, shade: 0.6 });
   }
-  const label = (text, x, y, color, list) => words(ctx, t, text.map((w, i) => ({ w, t: list[i] })), x, y, { size: 62, align: 'center', color });
+  for (const [x, wide, when] of [[OUT.x, 268, s.a - 0.3], [IN.x, 268, s.w('pay in') - 0.2]]) { // what they are called, on a slip of paper
+    const on = xo(lin(when, when + 0.35, t));
+    if (on > 0) { form(ctx, rect(x - (wide / 2) * on + 6, 748, wide * on, 84), rgba(INK, 0.35)); form(ctx, rect(x - (wide / 2) * on, 738, wide * on, 84), TONE.paper[0], sh(x - wide / 2, 730, x + 60, 800, TONE.paper[1], 0.9)); }
+  }
+  const label = (text, x, y, color, list) => words(ctx, t, text.map((w, i) => ({ w, t: list[i] })), x, y, { size: 58, align: 'center', color });
   label(['GOES', 'OUT'], OUT.x, 800, PRINT, [s.a - 0.2, s.a - 0.1]);
-  label(['COMES', 'IN'], IN.x, 800, '#5a3312', [s.w('pay in') - 0.1, s.w('in') + 0.02]);
+  label(['COMES', 'IN'], IN.x, 800, PRINT, [s.w('pay in') - 0.1, s.w('in') + 0.02]);
   // both end at the same line
   const even = xo(lin(s.w('enough') - 0.04, s.w('enough') + 0.5, t));
   if (even > 0) { const [l, r] = [mix(925, 470, even), mix(925, 1380, even)]; halo(ctx, 925, FULL, 700 * even, P.g1, 0.45 * even, { flat: 0.25 }); form(ctx, rect(l, FULL - 5, r - l, 10), P.g0); for (const [x, dir] of [[l, -1], [r, 1]]) form(ctx, [[x, FULL - 5], [x + dir * 34, FULL - 24], [x + dir * 34, FULL + 24], [x, FULL + 5]], P.g0); }
@@ -181,10 +201,10 @@ const entries = (ctx, [a, b, c, d], alpha) => {
   for (let i = 0; i < 9; i++) for (const [from, to, colour] of [[0.1, 0.45, P.g3], [0.56, 0.9, '#5a72c4']]) { const v = 0.06 + i * 0.1; form(ctx, [spot(from, v), spot(to, v), spot(to, v + 0.028), spot(from, v + 0.028)], colour); }
   ctx.restore();
 };
-/** The three sheets stand up: two are the columns, the third is the belt */
+/** Two of the sheets stand up: they are the columns. The third stays where it is */
 export const lanesStandUp = turnInto({
-  from: laneQuads, to: columnBoxes, lead: 0.5, dur: 1.15, fade: [0.05, 0.85],
-  paint: (ctx, outline, i, share) => { const xs = outline.map(([x]) => x); form(ctx, outline, ['#e6d8b8', '#d9c9a4', '#8c8aa8'][i], sh(Math.min(...xs) - 20, 0, mix(Math.min(...xs), Math.max(...xs), 0.6), 0, i === 1 ? P.g1 : '#fff7e0', 0.8), sh(Math.max(...xs) + 20, 0, mix(Math.min(...xs), Math.max(...xs), 0.5), 0, '#8d7a94', 0.5 + 0.2 * share)); if (outline.length === 4) entries(ctx, outline, 1 - share); },
+  from: (t, s) => laneQuads(t, s).slice(0, 2), to: (t, s) => columnBoxes(t, s).slice(0, 2), lead: 0.5, dur: 1.15, fade: [0.12, 0.7], most: 1,
+  paint: (ctx, outline, i, share) => { const xs = outline.map(([x]) => x); form(ctx, outline, ['#e6d8b8', '#d9c9a4'][i], sh(Math.min(...xs) - 20, 0, mix(Math.min(...xs), Math.max(...xs), 0.6), 0, i === 1 ? P.g1 : '#fff7e0', 0.8), sh(Math.max(...xs) + 20, 0, mix(Math.min(...xs), Math.max(...xs), 0.5), 0, '#8d7a94', 0.5 + 0.2 * share)); if (outline.length === 4) entries(ctx, outline, 1 - share); },
 });
 /** Both columns on the screen, for the way on */
 export const bothColumns = (t, s) => [rect(OUT.x - OUT.w / 2, FULL, OUT.w, FOOT - FULL), rect(IN.x - IN.w / 2, FULL, IN.w, FOOT - FULL)].map((outline) => enoughShot.on(outline)(t, s));

@@ -243,7 +243,7 @@ H.27	S	⇐ der Schieber des Schalters ist die Klappe einer Filmkamera im Profil;
 5.23	S	Du wartest auf den Knacks, die Hand an der Säule	B	I expected the plan to break right there.
 5.24	E	⇐ Lohnbuch: Die Lohnzeilen wandern von WAGES YOU USED TO PAY auf die Seite NOW	N	But you used to pay those wages, and now you don't.
 5.25	E	Der ganze Brief THE WHOLE BILL legt sich auf diese Löhne, unten schaut Gold heraus: OWNERS KEEP MORE THAN TODAY	B*	Even after the whole bill, owners keep more than they do today.
-5.26	E	⇐ Die Seite blättert zurück, Papierleute klappen an ihren Tischen auf, ein Platz ist gestrichelt leer: YOU KEEP LESS	N	As long as nearly everyone still has a job, though, you keep less.
+5.26	E	⇐ Die Seite blättert zurück, eine Werkstatt klappt als Pop-up auf, ein Platz ist gestrichelt leer: YOU KEEP LESS	N	As long as nearly everyone still has a job, though, you keep less.
 5.27	S	Du stapelst Sandsäcke in der Sonne, an der Mauer hängt die Quittung FLOOD WALL PAID	B	You'd be paying for a disaster that hasn't happened.
 5.28	S	⇐ Die Worte stehen draußen auf den Telefondrähten und hüpfen, als du auflegst	N	If I were you, I'd tell them, fine, call me when the jobs are gone.
 5.29	S	⇐ das Telefon klingelt in einem leeren Flur des Kapitols	N	Then I tried to picture that call.
@@ -300,12 +300,12 @@ H.27	S	⇐ der Schieber des Schalters ist die Klappe einer Filmkamera im Profil;
 5.80	S	Die Lampe geht aus, danach steht am selben Ort der goldene Boden mit allen	B	Great.
 5.81	W	LEITBILD, das erste hässliche Loch: Unter der Gartenbank der beiden fehlen genau zwei Dielen, sie sitzen mit den Füßen über der Nacht	N*	The plan that was going to catch everybody just sent these two a bill.
 5.82	S	⇐ Wahlkampfbühne: Alle Plätze sind mit Großeltern besetzt, die Handtaschen auf dem Schoß, keiner klatscht	N	Try winning an election against everybody's grandparents.
-5.83	E	⇐ Drei Zettel gehen durch die Schlitze unter den Vorhängen der drei KIs	N	I went back to all three with it.
-5.84	E	Zwischen den Kabinen gehen Trennwände herunter	B	Separately, so they couldn't copy from each other.
+5.83	E	⇐ drei Kabinen in die Tiefe gestaffelt, du wirfst jeder einen Zettel hin	N	I went back to all three with it.
+5.84	E	Wände krachen zwischen die Kabinen herunter	B	Separately, so they couldn't copy from each other.
 5.85	E	Stille, drei gleiche Lichtspalte	B	Would they even see the problem?
-5.86	E	Dreimal kommt ein Zettel: YOU'RE RIGHT	B*	All three said I was right.
-5.87	E	⇐ von oben: In jeder Kabine wird an einer eigenen Diele gesägt, keine sieht die andere	N	Then each of them fixed it, alone.
-5.88	E	Drei Dielen fahren heraus und sind Stück für Stück dieselbe	B*	They came back with the same repair, and it's almost stupid how simple it is.
+5.86	E	Drei Antworten kommen heraus: YOU'RE RIGHT, drei Mal, in drei Größen	B*	All three said I was right.
+5.87	E	⇐ ein Haus im Schnitt: drei verschiedene Werkstätten, jede KI arbeitet allein an ihrem Brett	N	Then each of them fixed it, alone.
+5.88	E	Drei gleiche Bretter fallen aufeinander	B*	They came back with the same repair, and it's almost stupid how simple it is.
 5.89	E	⇐ Goldene Treppe: Der Einkaufswagen PRICES steigt voraus, die zwei mit SOCIAL SECURITY stehen unten	N*	Social Security already goes up when prices go up.
 5.90	E	Zwischen beiden liegt UP TO A YEAR	B	It just takes up to a year to catch up.
 5.91	E	Die Lücke wird zugeschoben	B	So don't wait.
@@ -318,15 +318,15 @@ H.27	S	⇐ der Schieber des Schalters ist die Klappe einer Filmkamera im Profil;
 5.98	E	⇐ die drei Kabinen im Kreis, die Vorhänge offen, jede hält das Blatt der anderen	N	I'd even had them check each other's work.
 5.99	E	Unter jeder Lampe liegen zwei fremde Rechnungen: PLEASE BE MERCILESS	B	Here's your plan, here are the other two, please be merciless.
 5.100	E	Claudes Licht hält auf seiner eigenen Zeile an	B*	Claude had caught a mistake in its own that way.
-5.101	E	⇐ Eine Waage: Der Geldsack verliert Luft, sein Arm steigt	N	It had counted on far more money than people would ever pay in.
-5.102	E	Claude verschiebt das Gewicht, die Waage steht gerade	B*	"It did not balance," it admitted, and fixed it.
-5.103	E	⇐ drei Stimmzettel, auf jedem ist der eigene Name geschwärzt; die Urne zählt, der reparierte Plan liegt oben	N*	Then they voted, nobody could pick itself, and that repaired plan won.
+5.101	E	⇐ eine Goldene Diele liegt auf zwei Säulen, GOES OUT und COMES IN; die Barren platzen weg, sie kippt	N	It had counted on far more money than people would ever pay in.
+5.102	E	Claude schiebt eine Säule darunter: “It did not balance”	B*	"It did not balance," it admitted, and fixed it.
+5.103	E	⇐ Drei Wähler in drei Größen an der Urne: VOTE	N*	Then they voted, nobody could pick itself, and that repaired plan won.
 5.104	S	⇐ Die drei KIs gehen mit Taschenlampen an der Bank vorbei	N	And after all that, three very clever machines had still walked right past two retired people.
 5.105	S	⇐ du nimmst selbst eine Lampe und gehst den Rand des goldenen Bodens ab	N	I want superintelligence to go well for everybody, so I'm going to keep looking for whoever got left out.
 5.106	E	Hinter dir, wo du schon warst, bleiben zwei leere Umrisse	B	And I'm going to miss people, too.
 5.107	E	Auf der letzten Diele steht SUBSCRIBE, daneben ein Kästchen WHO'S MISSING?	B*	How about you subscribe, and tell me who?
-5.108	E	⇐ die Diele klappt hoch und zeigt darunter die Werkstatt dieses Films: Skizze, Form, Licht	N	Want to learn how films like this are made?
-5.109	E	Skizze, Form und Licht schieben sich zu einem Brett zusammen	B	I will share my knowledge soon.
+5.108	E	⇐ Ein Brett entsteht: Stift, dann Pinsel. SKETCH / SHAPE	N	Want to learn how films like this are made?
+5.109	E	Die Lampe geht an: LIGHT	B	I will share my knowledge soon.
 5.110	E	Zettel mit Nadel: WAITLIST · PINNED COMMENT	B	The waitlist is in the pinned comment.
 5.111	E	⇐ die Nadel wird die Abrissbirne am Seil: CAN YOU STILL BREAK IT?	N	Can you still break the plan?
 5.112	S	Du nickst und ziehst den Helm auf	B	Sure.
@@ -402,7 +402,7 @@ H.27	S	⇐ der Schieber des Schalters ist die Klappe einer Filmkamera im Profil;
 7.15	E	⇐ Ein Teller von oben, ein 2-%-Splitter Torte im gestrichelten Kreis, Gabel, ONLY 2%?	N	Then why only two percent?
 7.16	E	⇐ du blätterst im Durchschlag der Rechnung zurück, Blatt um Blatt wird das Papier blauer	N	It turned out they'd told me.
 7.17	E	Eine Zeile ganz unten auf der ersten Seite leuchtet	B	Claude had said it early on.
-7.18	E	Zitat Wort für Wort, mit dem Durchschlag unterlegt: “must pass before most people see why they need them” · CLAUDE	B*	The biggest risk is politics, because the new taxes "must pass before most people see why they need them."
+7.18	E	THE BIGGEST RISK POLITICS als eine Kopfzeile, darunter das Zitat, groß CLAUDE	B*	The biggest risk is politics, because the new taxes "must pass before most people see why they need them."
 7.19	E	⇐ Eine Riesenschere kürzt ein langes Blatt, Gemini daneben, Claude schaut zu	N	Gemini puts it shorter.
 7.20	E	“Very unlikely before a shock.” · GEMINI	B*	"Very unlikely before a shock."
 7.21	E	⇐ aus beiden Zetteln heben sich die gleichen Buchstaben: BEFORE	N*	Before.

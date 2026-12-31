@@ -31,3 +31,7 @@
 **Nach Kritik D** 3.64 Drehung endet auf „quit“ · 3.65 Drehung um „nobody“, Schritte 0,36 s später · 3.72 Lampe, dann Stühle alle 0,15 s ab 9:04,5 · 3.77 Hand geht 0,35 s nach „everyone“ · 3.77 auf 3.78 dauert 1,8 s · 3.87 Schritte auf „Then“ (9:48,6 bis 9:49,9) · 3.88 Sofadrehung 9:50,0 bis 9:51,3 · 3.92 ab 9:59,2 alle 0,62 s jemand durch die Tür · 3.95 Schritte 10:11 bis 10:14
 
 **Nach Kritik F** (Sekunden) 797,0 bis 797,9 Türen wachsen · 802,6 bis 803,3 Stück fliegt weg · 804,1 bis 805,0 Brief fällt · 822,1 bis 823,2 Figuren klappen auf · 901,1 bis 901,9 und 902,3 bis 903,0 Handschrift · 905,1 bis 907,5 Zettel beschreiben · 907,7 bis 908,2 Hand lässt los · Schwenk 5.56 auf 5.57 dauert 1,4 s
+
+**Nach Kritik G** (Sekunden) 1003,2 / 1003,5 / 1003,9 Zettel landen · 1004,7 / 1005,1 Wände · 1009,0 / 1009,5 / 1009,8 Antworten · 1010,7 bis 1013 Säge, Zollstock, Hammer · 1013,8 / 1014,0 / 1014,3 Bretter · 1057,1 bis 1057,6 Barren platzen · 1057,7 bis 1058,0 Diele kippt · 1061,0 bis 1061,7 Säule wird geschoben · 1064,3 bis 1065,2 Zettel in die Urne · 1083,9 bis 1084,9 Stift · 1084,8 bis 1085,8 Pinsel · 1085,8 Lampe
+
+**Nach Kritik I** 7.05 Papier herabgezogen 20:55,5 · 7.14 sechs Schüsseln ab 21:22,7 alle 0,13 s · 7.19 Schere von „puts“ bis „shorter“, 21:38,4 zurück · 7.25 zehn Türen rollen heran 21:52 bis 21:56 · 7.37 die drei tauchen auf 22:27,9 · 7.41 Bleistift schreibt drei Zeilen mit Absetzen

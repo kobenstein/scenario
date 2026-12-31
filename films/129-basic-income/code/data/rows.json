@@ -2210,7 +2210,7 @@
 "dur": 3.79,
 "text": "As long as nearly everyone still has a job, though, you keep less.",
 "type": "E",
-"picture": "⇐ Die Seite blättert zurück, Papierleute klappen an ihren Tischen auf, ein Platz ist gestrichelt leer: YOU KEEP LESS",
+"picture": "⇐ Die Seite blättert zurück, eine Werkstatt klappt als Pop-up auf, ein Platz ist gestrichelt leer: YOU KEEP LESS",
 "mark": "N"
 },
 {
@@ -2723,7 +2723,7 @@
 "dur": 1.93,
 "text": "I went back to all three with it.",
 "type": "E",
-"picture": "⇐ Drei Zettel gehen durch die Schlitze unter den Vorhängen der drei KIs",
+"picture": "⇐ drei Kabinen in die Tiefe gestaffelt, du wirfst jeder einen Zettel hin",
 "mark": "N"
 },
 {
@@ -2732,7 +2732,7 @@
 "dur": 2.77,
 "text": "Separately, so they couldn't copy from each other.",
 "type": "E",
-"picture": "Zwischen den Kabinen gehen Trennwände herunter",
+"picture": "Wände krachen zwischen die Kabinen herunter",
 "mark": "B"
 },
 {
@@ -2750,7 +2750,7 @@
 "dur": 1.78,
 "text": "All three said I was right.",
 "type": "E",
-"picture": "Dreimal kommt ein Zettel: YOU'RE RIGHT",
+"picture": "Drei Antworten kommen heraus: YOU'RE RIGHT, drei Mal, in drei Größen",
 "mark": "B*"
 },
 {
@@ -2759,7 +2759,7 @@
 "dur": 2.45,
 "text": "Then each of them fixed it, alone.",
 "type": "E",
-"picture": "⇐ von oben: In jeder Kabine wird an einer eigenen Diele gesägt, keine sieht die andere",
+"picture": "⇐ ein Haus im Schnitt: drei verschiedene Werkstätten, jede KI arbeitet allein an ihrem Brett",
 "mark": "N"
 },
 {
@@ -2768,7 +2768,7 @@
 "dur": 4.61,
 "text": "They came back with the same repair, and it's almost stupid how simple it is.",
 "type": "E",
-"picture": "Drei Dielen fahren heraus und sind Stück für Stück dieselbe",
+"picture": "Drei gleiche Bretter fallen aufeinander",
 "mark": "B*"
 },
 {
@@ -2885,7 +2885,7 @@
 "dur": 3.63,
 "text": "It had counted on far more money than people would ever pay in.",
 "type": "E",
-"picture": "⇐ Eine Waage: Der Geldsack verliert Luft, sein Arm steigt",
+"picture": "⇐ eine Goldene Diele liegt auf zwei Säulen, GOES OUT und COMES IN; die Barren platzen weg, sie kippt",
 "mark": "N"
 },
 {
@@ -2894,7 +2894,7 @@
 "dur": 3.12,
 "text": "\"It did not balance,\" it admitted, and fixed it.",
 "type": "E",
-"picture": "Claude verschiebt das Gewicht, die Waage steht gerade",
+"picture": "Claude schiebt eine Säule darunter: “It did not balance”",
 "mark": "B*"
 },
 {
@@ -2903,7 +2903,7 @@
 "dur": 4.77,
 "text": "Then they voted, nobody could pick itself, and that repaired plan won.",
 "type": "E",
-"picture": "⇐ drei Stimmzettel, auf jedem ist der eigene Name geschwärzt; die Urne zählt, der reparierte Plan liegt oben",
+"picture": "⇐ Drei Wähler in drei Größen an der Urne: VOTE",
 "mark": "N*"
 },
 {
@@ -2948,7 +2948,7 @@
 "dur": 2.31,
 "text": "Want to learn how films like this are made?",
 "type": "E",
-"picture": "⇐ die Diele klappt hoch und zeigt darunter die Werkstatt dieses Films: Skizze, Form, Licht",
+"picture": "⇐ Ein Brett entsteht: Stift, dann Pinsel. SKETCH / SHAPE",
 "mark": "N"
 },
 {
@@ -2957,7 +2957,7 @@
 "dur": 1.75,
 "text": "I will share my knowledge soon.",
 "type": "E",
-"picture": "Skizze, Form und Licht schieben sich zu einem Brett zusammen",
+"picture": "Die Lampe geht an: LIGHT",
 "mark": "B"
 },
 {
@@ -3641,7 +3641,7 @@
 "dur": 6.5,
 "text": "The biggest risk is politics, because the new taxes \"must pass before most people see why they need them.\"",
 "type": "E",
-"picture": "Zitat Wort für Wort, mit dem Durchschlag unterlegt: “must pass before most people see why they need them” · CLAUDE",
+"picture": "THE BIGGEST RISK POLITICS als eine Kopfzeile, darunter das Zitat, groß CLAUDE",
 "mark": "B*"
 },
 {

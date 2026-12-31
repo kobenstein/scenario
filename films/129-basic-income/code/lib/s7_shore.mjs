@@ -52,7 +52,7 @@ function walker(ctx, t, { x, y, h, who, dir, pace = 90, bag = true, wind = 0, bo
   ctx.translate(at, y);
   held(ctx, `walker ${who} ${wind}`, t, h, (c, now) => personS(c, 0, 0, h, { t: now, ...crowd(who), flip: dir < 0, ph: Math.abs(pace * now) / (STRIDE * h), amp: 1, l: dir > 0 ? 1 : 0.2, r: dir > 0 ? 0.2 : 1, shade: 0.75, wind, bow }), wind && t < 0.8 ? 1e6 : 15);
   ctx.restore();
-  if (bag) placed(ctx, at + dir * 0.07 * h, y - 0.42 * h, h / 520, 0.05 * Math.sin(ph * 6.3), (c) => stamp(c, 'briefcase', 100, 90, caseArt, -50, -8, 1, 1.5));
+  if (bag) placed(ctx, at + dir * 0.07 * h, y - 0.42 * h, h / 520, 0.05 * Math.sin(ph * 6.3), (c) => stamp(c, 'shore walker briefcase', 100, 90, caseArt, -50, -8, 1, 1.5));
 }
 const kioskArt = (c) => {
   form(c, rect(40, 150, 520, 430), '#2c5a50', sh(0, 200, 260, 380, '#ffcf98', 0.7), sh(600, 560, 330, 420, '#0f2030', 0.7));
@@ -64,7 +64,7 @@ const kioskArt = (c) => {
 const bagArt = (c) => form(c, (q) => { q.moveTo(12, 14); q.quadraticCurveTo(70, 2, 128, 14); q.quadraticCurveTo(142, 36, 128, 58); q.quadraticCurveTo(70, 68, 12, 58); q.quadraticCurveTo(-2, 36, 12, 14); q.closePath(); }, '#b39a74', sh(10, 0, 70, 50, '#ffe6b8', 0.85), sh(140, 70, 70, 30, '#4a3a4c', 0.7));
 const KIOSK = { x: 2230, y: 470 };
 export const shoreShot = filmed(track((s) => { const [out, tax] = [s.r('7.23'), s.r('7.24')]; return [
-  [s.a - 0.6, 1010, 660, 0.98], [s.w('they both') - 0.1, 1030, 640, 0.93, (u) => u], [out - 0.25, 1030, 630, 0.88, (u) => u], [s.w('people') + 0.2, 1660, 520, 0.6], [tax - 0.15, 1720, 520, 0.61, (u) => u], [s.w('new tax') + 0.1, 2390, 730, 1.18], [s.w('against') + 0.4, 2440, 725, 1.2, (u) => u], [s.b + 0.8, 2690, 610, 0.95]]; }), (ctx, t, s) => {
+  [s.a - 0.6, 1022, 650, 0.9], [s.w('they both') - 0.1, 1026, 640, 0.875, (u) => u], [out - 0.25, 1030, 630, 0.85, (u) => u], [s.w('people') + 0.2, 1660, 520, 0.6], [tax - 0.15, 1720, 520, 0.61, (u) => u], [s.w('new tax') + 0.1, 2390, 730, 1.18], [s.w('against') + 0.4, 2440, 725, 1.2, (u) => u], [s.b + 0.8, 2690, 610, 0.95]]; }), (ctx, t, s) => {
   ctx.drawImage(landArt(false), WORLD[0], WORLD[1], WORLD[2], WORLD[3]);
   const [out, tax] = [s.r('7.23'), s.r('7.24')];
   // heat lightning inside the cloud, too far away to be heard
@@ -84,7 +84,7 @@ export const shoreShot = filmed(track((s) => { const [out, tax] = [s.r('7.23'), 
   if (leave < 1) {
     const g = xo(lin(s.a - 0.1, s.a + 0.4, t));
     const jump = 40 * Math.max(0, Math.sin(Math.PI * lin(land + 0.05, land + 0.4, t)));
-    ai(ctx, 'gemini', LETTERS[1][0] + 150 + 700 * (1 - g), WALK + 60 - jump, 420, { t, flip: true, arms: 'hold', raise: 0.55, turn: -0.4, l: 1, r: 0.3 });
+    ai(ctx, 'gemini', LETTERS[1][0] + 124 + 700 * (1 - g), WALK + 60 - jump, 420, { t, flip: true, arms: 'hold', raise: 0.55, turn: -0.4, l: 1, r: 0.3 });
     if (slide > 0) { const x = LETTERS[0][0] - 130 + off; ai(ctx, 'claude', x, WALK + 60, 420, { t, arms: 'reach', raise: 0.25, lean: 40 * (1 - lin(land, land + 0.2, t)), ph: x / (STRIDE * 420), amp: 1 - lin(land - 0.15, land, t), turn: 0.6, l: 0.3, r: 1 }); }
   }
   const v = chances(8, 60);
@@ -104,12 +104,12 @@ export const shoreShot = filmed(track((s) => { const [out, tax] = [s.r('7.23'), 
   for (let row = 0; row < 4; row++) for (let i = 0; i < 5 - row; i++) stamp(ctx, 'sandbag', 140, 68, bagArt, KIOSK.x + 600 + i * 116 + row * 58, WALK + 60 - row * 50, 1, 1.25);
   // everybody has work and walks by
   const wt = t - out;
-  if (t > out - 0.6) for (const one of [
+  for (const one of [
     { x: 2230, y: 1010, h: 300, who: 4, dir: -1, pace: 190 }, { x: 2440, y: 1065, h: 330, who: 9, dir: -1, pace: 175 }, { x: 2760, y: 1000, h: 295, who: 2, dir: -1, pace: 185 }, { x: 4250, y: 1070, h: 335, who: 15, dir: -1, pace: 185 },
-    { x: 2100, y: 1090, h: 345, who: 7, dir: 1, pace: 118 }, { x: 3150, y: 1080, h: 340, who: 12, dir: -1, pace: 112 }, { x: 3560, y: 1020, h: 310, who: 18, dir: -1, pace: 125 }]) walker(ctx, wt, one);
+    { x: 2400, y: 1090, h: 345, who: 7, dir: 1, pace: 88 }, { x: 3150, y: 1080, h: 340, who: 12, dir: -1, pace: 112 }, { x: 3560, y: 1020, h: 310, who: 18, dir: -1, pace: 125 }]) walker(ctx, wt, one);
   // they have only heard about it: a small cloud in a bubble
   const heard = xo(lin(s.w('heard') - 0.25, s.w('heard') + 0.15, t)) * lin(tax, tax + 0.1, t);
-  if (heard > 0) placed(ctx, 2100 + 118 * wt + 90, 640 + 8 * Math.sin(t * 2), heard * 0.95, 0.03 * Math.sin(t * 3), (c) => {
+  if (heard > 0) placed(ctx, 2400 + 88 * wt + 90, 640 + 8 * Math.sin(t * 2), heard * 0.95, 0.03 * Math.sin(t * 3), (c) => {
     form(c, (q) => { q.moveTo(-50, 70); q.lineTo(-78, 128); q.lineTo(0, 86); q.closePath(); }, '#f0e8cf');
     form(c, (q) => q.arc(0, 0, 98, 0, 7), '#f0e8cf', orb(-30, -40, 120, '#ffffff', 0.9), sh(100, 110, 10, 10, '#a99fb8', 0.6));
     cloud(c, [[-34, 8, 26], [0, -14, 34], [36, 6, 28], [0, 14, 26]], '#33427c', '#8fa4dc', '#141c44');
@@ -153,8 +153,9 @@ export const stormShot = filmed(track((s) => [[s.a - 0.8, 1780, 640, 0.92], [s.w
   for (let i = 0; i < 5; i++) { const fall = lin(s.w('nobody') + 0.12 * i, s.w('nobody') + 0.5 + 0.12 * i, t) ** 2; placed(ctx, TABLE.x + 130 + i * 220 + 60, 1050, 0.95, (i % 2 ? 1 : -1) * 1.35 * fall * (i === 2 ? 0 : 1), (c) => { c.translate(-60, -254); stamp(c, 'meeting chair', 120, 270, chair, 0, 0, 1, 1.25); }); }
   stamp(ctx, 'meeting table', 1240, 400, tableArt, TABLE.x, 800, 1, 1.25);
   // the calendar for one whole year loses its leaves
-  const cal = [TABLE.x + 660, 900];
-  placed(ctx, cal[0], cal[1], 1.15, 0.03 * Math.sin(t * 9), (c) => {
+  const cal = [TABLE.x + 560, 742];
+  form(ctx, [[cal[0] - 9, cal[1]], [cal[0] + 9, cal[1]], [cal[0] + 12, 960], [cal[0] - 12, 960]], '#1c2a4a', sh(cal[0] - 14, 0, cal[0] + 6, 0, '#8fa6c4', 0.6));
+  placed(ctx, cal[0], cal[1], 1.4, 0.03 * Math.sin(t * 9), (c) => {
     form(c, [[-120, 34], [120, 34], [96, -190], [-96, -190]], '#24386a', sh(-130, -190, 40, 0, '#a9bcd8', 0.6));
     form(c, [[-108, 22], [108, 22], [90, -176], [-90, -176]], '#efe6d0', sh(-110, -190, 60, 0, '#ffffff', 0.9), sh(110, 60, 20, -60, '#8f9bc0', 0.6));
     type(c, 'A YEAR', 0, -58, { size: 72, align: 'center', color: '#22307e' });

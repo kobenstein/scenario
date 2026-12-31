@@ -75,15 +75,15 @@ const TOOLS = [
   (c) => { form(c, (q) => q.roundRect(-110, 50, 220, 170, 26), '#7a4c46', sh(-120, 40, 40, 160, '#f0b98a', 0.8)); c.strokeStyle = '#4a2c3a'; c.lineWidth = 15; c.beginPath(); c.arc(0, 54, 54, Math.PI, 0); c.stroke(); },
   (c) => { form(c, (q) => q.ellipse(40, -34, 190, 26, 0, 0, 7), metal[0], sh(0, -66, 0, -24, metal[1], 0.9)); for (const x of [-60, 50, 140]) form(c, rect(x, -110, 50, 78), '#bfe4ee', sh(x - 4, 0, x + 34, 0, '#ffffff', 0.9)); },
 ];
-const FOLK = [[-3.4, 5.4, 0], [-1.7, 8.4, 3], [-0.2, 5.6, 1], [1.4, 9.6, 2], [2.3, 6.1, 4], [3.9, 8.2, 0], [4.9, 5.5, 3], [6.5, 7.5, 1], [7.6, 5.7, 2], [8.9, 9, 0], [9.9, 6.3, 4], [-4.8, 9.4, 2], [0.3, 13, 1], [3.1, 13.4, 3], [6.2, 12.6, 2], [9.3, 13.6, 1], [11.4, 8, 3]];
+const FOLK = [[-5.6, 11.2, 0], [-1.7, 9.4, 3], [0.1, 5.8, 1], [1.4, 9.6, 2], [2.3, 6.1, 4], [3.9, 8.2, 0], [4.9, 5.5, 3], [6.5, 7.5, 1], [7.6, 5.7, 2], [8.9, 9, 0], [9.9, 6.3, 4], [-4.8, 9.4, 2], [0.3, 13, 1], [3.1, 13.4, 3], [6.2, 12.6, 2], [9.3, 13.6, 1], [11.4, 8, 3]];
 const BENCH = { x: 18.2, z: 5.2 };
 const folkStage = (t, s) => {
   const over = settle(s.w('want to') + 0.05, s.w('two') + 0.15, t);
   const on = lin(s.a - 0.7, s.b + 0.7, t);
   const near = lin(s.r('5.67') + 0.2, s.b + 0.7, t);
-  return stage({ x: mix(1.9 + 1.4 * on, BENCH.x - 0.35, over), h: mix(2.5, 2.1, over), d: mix(1.9 - 0.4 * on, 1.1, over) - 1.5 * near, yh: mix(300, 290, over), f: 1700 });
+  return stage({ x: mix(1.9 + 0.5 * on, BENCH.x - 0.35, over), h: mix(2.5, 2.1, over), d: mix(1.9 - 0.4 * on, 1.1, over) - 1.5 * near, yh: mix(300, 290, over), f: 1700 });
 };
-const WATCHER = { x: 1.05, z: 0.35 };
+const WATCHER = { x: 0.62, z: 2.3 };
 const watcherAt = (t, s) => { const S = folkStage(t, s); return [S.X(WATCHER.x, WATCHER.z), S.Y(0, WATCHER.z), 1.8 * S.k(WATCHER.z)]; };
 const drawBench = (ctx, S, t, bare = false) => {
   const k = S.k(BENCH.z);

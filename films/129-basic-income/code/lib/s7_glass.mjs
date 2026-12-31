@@ -1,5 +1,5 @@
 // Ten shower doors (7.25 to 7.28): I say it into the telephone, and every pane says it again. In the last one stand the three who have listened.
-import { art, canvas, form, H, halo, lin, mix, orb, osc, P, personF, q4, rgba, ring, sh, spoken, type, W, withUnit, words } from '../../../../bausatz/index.mjs';
+import { art, canvas, form, H, halo, lin, mix, orb, osc, P, personF, q4, rgba, ring, s2, sh, spoken, type, W, withUnit, words } from '../../../../bausatz/index.mjs';
 import { SHOWER, showerDoor, WHO } from './signs.mjs';
 import { filmed, longShadow, rect, sleeveArm, track } from './s4_parts.mjs';
 import { cord, receiver } from './s5b_parts.mjs';
@@ -11,6 +11,8 @@ const SQUASH = 0.4;
 const slim = 1 - 0.92 * SQUASH;
 const DOORS = (() => { let x = 700; let w = 450; return Array.from({ length: 10 }, () => { const door = { x, w }; const next = w * SHRINK; x += ((w + next) / 2) * slim * 1.12; w = next; return door; }); })();
 const LAST = DOORS.at(-1);
+/** A door on its way along the rail: n = its place, the whole numbers are DOORS, larger ones lie further off */
+const doorAt = (n) => { const w = 450 * SHRINK ** n; return { x: 700 + ((450 + 450 * SHRINK) / 2) * slim * 1.12 * ((1 - SHRINK ** n) / (1 - SHRINK)), w }; };
 const END = LAST.x + 26; // everything in the hall runs to this point
 const hallArt = () => art('129i shower hall', 2700, 1400, (c) => {
   c.drawImage(ground('shower hall', 2700, 1400, [[END + 300, EYE + 160, 520, 1.3, 0.62], [700, 500, 700, 1, 0.2]], { seed: 760, stops: [[0, '#050b1c'], [0.35, '#0e2736'], [0.7, '#2a6a6a'], [1, '#c9f0cc']] }), 0, 0);
@@ -31,7 +33,7 @@ function caller(ctx, x, y, h, t, { nod = 0, turn = 0.5 } = {}) {
   sleeveArm(ctx, [[x - 0.108 * h, y - 0.765 * h], [x - 0.142 * h, y - 0.6 * h], [x - 0.13 * h, y - 0.45 * h]], h, WHO.you.look, { lit: 0.4 });
   personF(ctx, x, y, h, { t, look: WHO.you.look, arms: 'none', turn, nod, l: 0.3, r: 1, shade: 0.7 });
   receiver(ctx, ...hold, 0.21 * h, Math.PI / 2 - 0.12);
-  sleeveArm(ctx, [[x + 0.108 * h, y - 0.765 * h], [x + 0.205 * h, y - 0.66 * h], [hold[0] + 0.012 * h, hold[1] + 0.03 * h]], h, WHO.you.look, { lit: 1 });
+  sleeveArm(ctx, [[x + 0.108 * h, y - 0.765 * h], [x + 0.205 * h, y - 0.66 * h], [hold[0] + 0.012 * h, hold[1] + 0.03 * h]], h, WHO.you.look, { lit: 0.18 });
 }
 const FRAMES = 10; // the reflections move in ten pictures
 const mirrorArt = (k) => art(`129i mirror ${k}`, SHOWER.w, SHOWER.h, (c) => {
@@ -55,7 +57,7 @@ function breath(ctx, door, i, t, s) {
     if (share <= 0) return;
     ctx.save();
     ctx.globalAlpha *= share * (1 - lin(s.r('7.27') - 0.25, s.r('7.27') + 0.1, t));
-    type(ctx, text, 0, -210 + row * 122 + 26 * (1 - share), { size: 112, align: 'center', color: i % 2 ? '#d8fff0' : P.cream });
+    type(ctx, text, -24, -190 + row * 112 + 26 * (1 - share), { size: 86, align: 'center', color: i % 2 ? '#d8fff0' : P.cream });
     ctx.restore();
   });
   ctx.restore();
@@ -65,7 +67,7 @@ export const CRACK = [[0.36, -0.03], [0.335, 0.13], [0.385, 0.25], [0.315, 0.43]
 const BIG = 7.6;
 export const glassShot = filmed(track((s) => { const call = s.r('7.26'); const know = s.r('7.27'); return [
   [s.a - 0.7, 1010, 540, 0.86], [s.w('myself'), 960, 540, 0.96, (u) => u], [call - 0.2, 930, 535, 1.02, (u) => u], [call + 0.15, 1000, 530, 1.16], [know - 0.35, 1090, 525, 1.2, (u) => u],
-  [s.w('us') + 0.15, LAST.x + 36, EYE, BIG], [s.b + 0.8, LAST.x + 36, EYE - 1, BIG * 1.05, (u) => u]]; }), (ctx, t, s) => {
+  [s.w('us') + 0.1, LAST.x + 6, EYE, BIG * 0.97], [s.r('7.28') - 0.3, LAST.x + 7, EYE, BIG * 0.985, (u) => u], [s.r('7.28') + 0.25, LAST.x + 36, EYE, BIG], [s.b + 0.8, LAST.x + 36, EYE - 1, BIG * 1.05, (u) => u]]; }), (ctx, t, s) => {
   const know = s.r('7.27');
   const near = lin(know - 0.3, s.w('us'), t);
   const view = glassShot.cam(t, s);
@@ -81,10 +83,11 @@ export const glassShot = filmed(track((s) => { const call = s.r('7.26'); const k
     ctx.restore();
   }
   for (let i = 9; i >= 0; i--) {
-    const door = DOORS[i];
+    const rolls = lin(s.a - 1.2 + 0.16 * i, s.a + 1.5 + 0.22 * i, t); // they come rolling out of the depth, one after the other
+    const door = i === 9 ? DOORS[9] : doorAt(i + (9.4 - i) * (1 - s2(rolls)));
     if ((door.x + 0.5 * door.w * slim - view.at[0]) * view.z < -W / 2 - 20) continue;
     const last = i === 9;
-    const swing = 0.012 * Math.sin(t * 1.3 + i);
+    const swing = 0.012 * Math.sin(t * 1.3 + i) + 0.03 * ring(t - (s.a + 1.5 + 0.22 * i), 1.4, 2.5) * (rolls >= 1 ? 1 : 0);
     const h = (door.w * SHOWER.h) / SHOWER.w;
     form(ctx, rect(door.x - 0.1 * door.w, EYE - h / 2 - 0.09 * door.w, 0.03 * door.w, 0.1 * door.w), '#a9c4cc'); // hooks
     form(ctx, rect(door.x + 0.07 * door.w, EYE - h / 2 - 0.09 * door.w, 0.03 * door.w, 0.1 * door.w), '#a9c4cc');
@@ -114,16 +117,21 @@ export const glassShot = filmed(track((s) => { const call = s.r('7.26'); const k
   }
 }, (t, s) => [mix(820, 640, lin(s.r('7.27'), s.w('us'), t)), 500, 1450, 0.45]);
 /** Whoever stands behind the last pane */
-let sheet = null; // painted once a frame, the ribs show it nineteen times
+let sheet = null; // painted fifteen times a second, the ribs show it nineteen times
+let painted = null;
 function listeners(t, s, near) {
   const den = 1.5;
   const [picture, c] = (sheet ??= canvas(SHOWER.w * den, SHOWER.h * den));
+  const now = Math.floor(t * 15) / 15;
+  const key = `${now} ${near.toFixed(3)}`;
+  if (painted === key) return picture;
+  painted = key;
   c.reset();
   c.scale(den, den);
   c.drawImage(listenersArt(), 0, 0, SHOWER.w, SHOWER.h);
-  const flinch = ring(t - s.w('hurt'), 3, 5);
-  const nodding = 0.1 * Math.sin(t * 5) * near;
-  for (const [who, x, y, h, d] of [['gemini', 306, 770, 560, 1.5], ['claude', 104, 770, 560, 0], ['astra', 208, 850, 590, 0.7]]) ai(c, who, x + 10 * flinch * (x < 200 ? -1 : 1), y, h, { t: t + d, arms: 'pocket', nod: nodding, turn: 0.25 * Math.sin(t * 1.1 + d), tilt: 0.06 * osc(t, 1, d), l: 0.8, r: 0.8, glow: 0.7 });
+  const flinch = ring(now - s.w('hurt'), 3, 5);
+  const nodding = 0.1 * Math.sin(now * 5) * near;
+  for (const [who, x, y, h, d] of [['claude', 106, 640, 440, 0], ['gemini', 314, 640, 440, 1.5], ['astra', 212, 812, 480, 0.7]]) ai(c, who, x + 8 * flinch * Math.sign(x - 212), y, h, { t: now + d, arms: 'pocket', nod: nodding, turn: 0.25 * Math.sin(now * 1.1 + d), tilt: 0.06 * osc(now, 1, d), l: 0.8, r: 0.8, glow: 0.7 });
   return picture;
 }
 export function drawCrack(ctx, share, a = 1, wide = 1) {

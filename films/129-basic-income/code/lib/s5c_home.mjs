@@ -61,8 +61,8 @@ const load = (ctx, x, foot, rot = 0) => {
 /** Where the locomotive is */
 const locoAt = (t, s) => kf(t, [[s.a - 0.7, 330], [s.r('5.69') - 0.1, 830, (u) => u], [s.w('together') - 0.2, 1450], [s.w('a month') + 0.2, 1540, (u) => u], [s.r('5.70') + 0.9, 1860], [s.w('counts') + 0.1, 2150, (u) => u], [s.w('so they get') - 0.1, 2390], [s.b + 0.8, 2410, (u) => u]]);
 const homeCam = track((s) => [
-  [s.a - 0.7, 610, 690, 1.2], [s.r('5.69') + 0.2, 720, 672, 1.1, (u) => u], [s.w('together') + 0.1, 1060, 590, 0.94], [s.w('a month'), 1110, 590, 0.96, (u) => u], [s.r('5.70') + 1.1, 2150, 640, 1.04], [s.w('so they get'), 2170, 610, 1.12, (u) => u],
-  [s.w('on top') + 0.35, 2170, 600, 1.15, (u) => u], [s.r('5.72') + 0.12, 1100, 620, 0.86], [s.r('5.73') - 0.1, 1080, 620, 0.88, (u) => u], [s.w('to me') + 0.3, 2760, 600, 0.98], [s.b + 0.7, 2900, 600, 1.04, (u) => u]]);
+  [s.a - 0.7, 610, 726, 1.2], [s.r('5.69') + 0.2, 720, 700, 1.1, (u) => u], [s.w('together') + 0.1, 1060, 628, 0.94], [s.w('a month'), 1110, 628, 0.95, (u) => u], [s.r('5.70') + 1.1, 2050, 606, 1.03], [s.w('so they get'), 2047, 592, 1.09, (u) => u],
+  [s.w('on top') + 0.35, 2045, 586, 1.115, (u) => u], [s.r('5.72') + 0.12, 1100, 620, 0.86], [s.r('5.73') - 0.1, 1080, 620, 0.88, (u) => u], [s.w('to me') + 0.3, 2760, 600, 0.98], [s.b + 0.7, 2900, 600, 1.04, (u) => u]]);
 export const homeShot = filmed(homeCam, (ctx, t, s) => {
   ctx.drawImage(roomArt(), ROOM.x, 0, ROOM.w, ROOM.h);
   // the lamp over the two
@@ -126,8 +126,8 @@ export const homeShot = filmed(homeCam, (ctx, t, s) => {
   placed(ctx, POST.x, POST.y, 1, 0, (c) => {
     c.save();
     c.rotate(lift);
-    form(c, rect(-POST.reach, -13, POST.reach + 20, 26), '#d9573a', sh(0, -16, 0, 8, '#ffd0a0', 0.85));
-    for (let i = 0; i < 4; i++) form(c, [[-440 + i * 116, -13], [-396 + i * 116, -13], [-412 + i * 116, 13], [-456 + i * 116, 13]], P.cream);
+    form(c, rect(-POST.reach, -13, POST.reach + 20, 26), '#e0a236', sh(0, -16, 0, 8, '#fff0b8', 0.85));
+    for (let i = 0; i < 4; i++) form(c, [[-440 + i * 116, -13], [-396 + i * 116, -13], [-412 + i * 116, 13], [-456 + i * 116, 13]], '#26306a');
     c.restore();
     form(c, (q) => q.arc(0, 0, 22, 0, 7), TONE.brass[0], orb(-7, -8, 20, TONE.brass[1], 1));
   });
@@ -135,7 +135,7 @@ export const homeShot = filmed(homeCam, (ctx, t, s) => {
   const none = settle(s.w('nothing on') - 0.12, s.w('nothing on') + 0.3, t) * (1 - settle(s.r('5.72') + 0.4, s.r('5.72') + 0.9, t));
   if (none > 0) {
     const y = top - 18 - 20 * (1 - none);
-    dashed(ctx, rect(a - 170, y - 128, 340, 124), { a: none, t, color: '#fff3dc', width: 6 });
+    dashed(ctx, rect(a - 146, y - 128, 292, 124), { a: none, t, color: '#fff3dc', width: 6 });
     type(ctx, '+ $0', a, y - 34, { size: 100, align: 'center', a: none, color: '#fff3dc' });
   }
 }, () => [960, 560, 1600, 0.5, '#1c0f22']);
