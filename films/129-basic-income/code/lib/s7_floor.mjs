@@ -81,5 +81,5 @@ export function floorShot(ctx, t, s) {
   }
   nightfall(ctx, 960, 520, 1450, 0.42 * (1 - 0.7 * down), '#1a0f2c');
 }
-/** Both pictures show the same floor by now: the evening light gives way to the morning */
-export const toMorning = { k: 'fn', lead: 0.45, dur: 0.75, fn(ctx, u, before, after) { if (u < 1) before(ctx); if (u <= 0) return; ctx.save(); ctx.globalAlpha *= s2(u); after(ctx); ctx.restore(); } };
+/** Both pictures show the same floor by now: the evening light gives way to the morning, but only once you stand in the same place in both, else your head is there twice */
+export const toMorning = { k: 'fn', lead: 0.45, dur: 0.75, fn(ctx, u, before, after) { if (u < 1) before(ctx); const dawn = lin(0.5, 1, u); if (dawn <= 0) return; ctx.save(); ctx.globalAlpha *= s2(dawn); after(ctx); ctx.restore(); } };

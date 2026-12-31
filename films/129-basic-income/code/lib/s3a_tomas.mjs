@@ -168,7 +168,7 @@ export const gapShot = filmed(gapCam, (ctx, t, s) => {
   ctx.restore();
   // what the day would cost, on the far wall of the gap
   ctx.save();
-  ctx.globalAlpha *= 1 - settle(s.w('went') - 0.2, s.w('went') + 0.25, t);
+  ctx.globalAlpha *= 1 - settle(s.w('first') - 0.1, s.w('first') + 0.35, t); // gone before the camera brings it down to the subtitles
   words(ctx, t, [{ w: 'ONE', t: s.w('the day') - 0.1 }, { w: 'DAY', t: s.w('day off') }, { w: 'OFF', t: s.w('off for') }], 1075, 726, { size: 86, align: 'center', color: P.cream });
   words(ctx, t, [{ w: '=', t: s.w('cost') }, { w: '−$200', t: s.w('two hundred') }], 1075, 828, { size: 106, align: 'center', color: P.g1 });
   ctx.restore();

@@ -120,10 +120,10 @@ export const edgeShot = (ctx, t, s) => {
   const [px, py] = S.p(x - 0.3 * calling, 0.35 + 0.1 * calling, 0);
   const going = 1 - lin(s.w('subscribe') + 0.1, s.w('subscribe') + 0.35, t);
   form(ctx, (c) => c.ellipse(px, py, 0.17 * h, 0.05 * h, 0, 0, 7), rgba(INK, 0.45));
-  if (calling < 1) cone(ctx, [px + 0.16 * h, py - 0.44 * h], [lx, ly], 0.62 * S.k, { a: 0.6, flat: 0.6 });
+  const [hx, hy] = [px + 0.205 * h, py - 0.678 * h]; // the torch lies in the hand of the 'pull' pose
+  if (calling < 1) cone(ctx, [hx + 0.055 * h, hy + 0.01 * h], [lx, ly], 0.62 * S.k, { a: 0.6, flat: 0.6 });
   halo(ctx, lx, ly, mix(1.1, 1.7, calling) * S.k, P.g0, 0.5, { flat: 0.6 });
   personS(ctx, px, py, h, { t, look: WHO.you.look, ph: x / (STRIDE * 1.8), amp: 0.95 * going, arms: 'pull', nod: -0.3 + 0.2 * calling, turn: mix(0.9, 0.55, settle(s.w('and tell'), s.w('me who'), t)) - 1.3 * settle(s.r('5.106') - 0.1, s.w('miss people'), t) * (1 - calling), l: 0.5, r: 0.9, shade: 0.6 });
-  const [hx, hy] = [px + 0.2 * h, py - 0.55 * h];
   placed(ctx, hx, hy, h / 1000, 1.75, torch);
 };
 const nightAt = (S, lx, ly, calling) => (ctx) => { nightfall(ctx, mix(lx - 0.7 * S.k, 960, calling), mix(ly - 0.35 * S.k, 540, calling), mix(1050, 1500, calling), mix(0.8, 0.5, calling), INK); };

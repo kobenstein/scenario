@@ -146,7 +146,11 @@ export function landShot(ctx, t, s) {
   const up = plankAt(t, s);
   if (up > 0 && !landShot.gone) {
     const { x, y, w, h: ph } = PLANK;
-    placed(ctx, x, y + 620 * (1 - up), 1, -0.012 + 0.006 * Math.sin(t * 1.6), (c) => {
+    // it lies flat in the floor, tips up on its lower edge, leans over a little and stands
+    placed(ctx, x, y + ph / 2 + 70 * (1 - up), 1, -0.012 + 0.006 * Math.sin(t * 1.6), (c) => {
+      c.globalAlpha *= lin(0, 0.12, up);
+      c.scale(mix(0.9, 1, Math.min(1, up)), mix(0.05, 1, up));
+      c.translate(0, -ph / 2);
       form(c, rect(-w / 2 - 26, -ph / 2 + 34, w, ph + 6), rgba('#1c1030', 0.45));
       form(c, rect(-w / 2, ph / 2 - 2, w, 24), '#6a3a1c');
       c.translate(-w / 2, -ph / 2);
