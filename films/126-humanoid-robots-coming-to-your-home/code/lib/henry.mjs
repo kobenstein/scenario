@@ -115,7 +115,7 @@ function henryInBed(c, t, L, { nod = 0, lit = 1, him = true } = {}) {
 }
 
 /**
- * henryRoom({ view, hour, lamp, door, him, nod, inDoor, sun, hang })
+ * henryRoom({ view, hour, lamp, door, him, nod, inDoor, sun })
  * view: 'side' (default) the bed from the side, lens low · 'room' the whole room · 'floor' from the carpet · { x, h, d, yh, f } any camera, see lampCamera([930, 425, 60]) and betweenViews(a, b, u)
  *       The two looks out of his own eyes are henryPillow() and henryCeiling().
  * hour: 0 night … 0.25 dusk … 1 bright day · lamp: 0..1, burns (it always does in this film) · door: 0 shut … 1 wide open, inDoor(ctx, { x, y, k }) paints who stands in it: origin of px as in the picture, x, y = middle of the threshold, k = px per metre

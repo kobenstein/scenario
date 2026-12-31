@@ -2362,19 +2362,27 @@ export function shadowClimbs(ctx, u, before, after) {
     c.fillRect(0, 0, W, H);
   });
 }
-/** 3.47 → 3.48: the dark behind his visor comes over the lens, and in the dark there is first only the ray of your peephole. visor = [x, y] */
+/** 3.47 → 3.48: the dark behind his visor comes over the lens, a spark in it is the peephole of your door, and its light finds the rest. visor = [x, y] */
 export function blackIsTheDoor(ctx, u, before, after, visor) {
   if (u >= 1) return after(ctx);
-  if (u < 0.45) {
-    const near = lin(0, 0.42, u) ** 1.6;
-    putDown(ctx, before, visor, [mix(visor[0], 960, near), mix(visor[1], 540, near)], 5 ** near, true);
-    return faded(ctx, lin(0.22, 0.42, u), (c) => { c.fillStyle = '#04051a'; c.fillRect(0, 0, W, H); });
+  const far = 60 * lin(0.18, 0.45, u) ** 2 + 2300 * s2(lin(0.45, 1, u));
+  const light = (c, near, away) => {
+    const g = c.createRadialGradient(SPY.x, SPY.y, 0.35 * far, SPY.x, SPY.y, far);
+    g.addColorStop(0, near);
+    g.addColorStop(1, away);
+    c.fillStyle = g;
+    c.fillRect(-W, -H, 3 * W, 3 * H);
+  };
+  if (u >= 0.45) {
+    after(ctx);
+    return light(ctx, rgba('#04051a', 0), rgba('#04051a', 1 - lin(0.8, 1, u)));
   }
-  after(ctx);
-  const far = 60 + 2300 * s2(lin(0.45, 1, u));
-  const g = ctx.createRadialGradient(SPY.x, SPY.y, 0.35 * far, SPY.x, SPY.y, far); // the light finds the door from the peephole on
-  g.addColorStop(0, rgba('#04051a', 0));
-  g.addColorStop(1, rgba('#04051a', 1 - lin(0.8, 1, u)));
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, W, H);
+  const near = lin(0, 0.42, u) ** 1.6;
+  putDown(ctx, before, visor, [mix(visor[0], 960, near), mix(visor[1], 540, near)], 5 ** near, true);
+  faded(ctx, lin(0.22, 0.42, u), (c) => { c.fillStyle = '#04051a'; c.fillRect(0, 0, W, H); });
+  if (far > 1) onItsPage(ctx, (c) => {
+    after(c);
+    c.globalCompositeOperation = 'destination-in';
+    light(c, '#000000', rgba('#000000', 0));
+  });
 }
