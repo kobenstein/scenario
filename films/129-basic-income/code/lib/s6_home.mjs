@@ -1,8 +1,8 @@
 // The hours that are yours again: sleep (6.15, 6.16), the tent (6.17), the recorders (6.18), the remote control (6.19), your father's hair (6.20), friends (6.21, 6.22).
-import { art, form, halo, lin, mix, orb, P, personF, rgba, ring, s2, sh, type } from '../../../../bausatz/index.mjs';
+import { art, form, halo, lin, mix, orb, P, personF, personS, rgba, ring, s2, sh, type } from '../../../../bausatz/index.mjs';
 import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
 import { chances, envelope, placed, WHO } from './signs.mjs';
-import { filmed, rect, settle, track } from './s4_parts.mjs';
+import { filmed, gripArm, rect, settle, track } from './s4_parts.mjs';
 import { air, APRICOT, blob, elder, folk, INK, LAGOON, LILAC, little, mixHex, shade, SPRING, under } from './s6_parts.mjs';
 
 const wool = (c, bumps, base, lit, dark, [x0, y0, x1, y1]) => form(c, (q) => bumps.forEach(([x, y, r]) => { q.moveTo(x + r, y); q.arc(x, y, r, 0, 7); }), base, sh(x0, y0, (x0 + x1) / 2, (y0 + y1) / 2, lit, 0.9), sh(x1, y1, (x0 + x1) / 2, (y0 + y1) / 2, dark, 0.8));
@@ -63,7 +63,7 @@ export const bedShot = filmed(track((s) => [[s.a - 0.6, 860, 590, 1.1], [s.w('no
     const size = mix(0.5, 1.05, s2(lin(0, 0.22, u))) * mix(1, 0.42, s2(lin(0.6, 1, u)));
     ctx.save(); ctx.globalAlpha *= lin(0, 0.08, u) * (1 - lin(0.93, 1, u)); placed(ctx, sx, sy, size, mix(-0.5, 0.45, u), (c) => c.drawImage(sheepArt(i % 4), -150, -130, 300, 260)); ctx.restore();
   }
-}, () => [900, 560, 1450, 0.40, '#231d57']);
+}, () => [900, 560, 1360, 0.49, '#231d57']);
 export const bedOutline = bedShot.on(() => rect(BED.x - BED.w / 2, BED.y - BED.h, BED.w, BED.h));
 export const blanketOutline = bedShot.on(() => { const l = BED.x - BED.w / 2; return rect(l + 320, BED.y - BED.h * 0.42 - 176, BED.w - 360, 270); });
 
@@ -93,7 +93,7 @@ export const tentShot = filmed(track((s) => [[s.a - 0.6, 900, 580, 1.02], [s.b +
   ctx.save(); ctx.beginPath(); tentShape(box, 1, t)(ctx); ctx.clip();
   ctx.globalAlpha *= settle(s.a + 0.22, s.a + 0.5, t);
   const hop = (i) => 26 * Math.abs(Math.sin(t * 5.5 + i * 1.4));
-  shadowKid(ctx, T.x - 220, T.y + 50 - hop(0), 370, t, 0); shadowKid(ctx, T.x + 230, T.y + 46 - hop(1), 335, t, 1);
+  shadowKid(ctx, T.x - 236, T.y + 20 - 1.5 * hop(0), 292, t, 0); shadowKid(ctx, T.x + 222, T.y + 18 - 1.5 * hop(1), 250, t, 1);
   personF(ctx, T.x - 20, T.y + 190, 480, { t, look: SHADOW, arms: 'reach', raise: 0.9, shade: 0 });
   // your hands make a rabbit, large on the cloth
   const nib = 0.18 * Math.sin(t * 8);
@@ -104,7 +104,7 @@ export const tentShot = filmed(track((s) => [[s.a - 0.6, 900, 580, 1.02], [s.b +
   for (const dx of [-60, 40]) placed(ctx, T.x + dx, T.y - T.h + 26 + Math.abs(dx) * 0.3, 1, dx * 0.006, (c) => form(c, (q) => q.roundRect(-9, -34, 18, 62, 6), '#ffe0b0', sh(-10, 0, 8, 0, '#ffffff', 0.7)));
   // somebody's feet stick out
   for (const [i, dx] of [[0, 330], [1, 386]]) placed(ctx, T.x + dx, T.y + 14, 1, 0.3 * Math.sin(t * 6 + i * 2.6), (c) => { form(c, (q) => q.ellipse(0, -30, 19, 40, 0.05, 0, 7), SPRING.lav[2], sh(-20, 0, 14, 0, '#ffffff', 0.8), sh(0, 14, 0, -20, SPRING.lav[0], 0.6)); });
-}, () => [900, 620, 1300, 0.40, '#1c1748']);
+}, () => [900, 620, 1220, 0.49, '#1c1748']);
 export const tentOutline = tentShot.on(() => rect(TENT.x - TENT.w / 2, TENT.y - TENT.h, TENT.w, TENT.h));
 /** Its slit: the way into the school hall */
 export const tentSlit = tentShot.on(() => [[TENT.x - 12, TENT.y - TENT.h + 20], [TENT.x + 170, TENT.y - 40], [TENT.x - 190, TENT.y - 40]]);
@@ -122,8 +122,8 @@ export const recorder = (ctx, x, y, long, rot = 0) => placed(ctx, x, y, long / 3
   for (const at of [52, 238]) form(c, rect(-19, at, 38, 11), '#7a4d6a');
   for (let i = 0; i < 6; i++) form(c, (q) => q.arc(0, 92 + i * 24, 5, 0, 7), '#5a3350');
 });
-const KIDS = Array.from({ length: 12 }, (_, i) => { const row = i < 6 ? 0 : 1; return { x: 960 + ((i % 6) - 2.5) * (row ? 178 : 160) + (row ? 0 : 14), y: row ? 700 : 590, h: row ? 330 : 310, i }; });
-const LOUD = KIDS[8];
+const KIDS = Array.from({ length: 12 }, (_, i) => { const row = i < 6 ? 0 : 1; return { x: 960 + ((i % 6) - 2.5) * (row ? 178 : 160) + (row ? 0 : 14), y: row ? 700 : 590, h: (row ? 330 : 310) * [1, 0.88, 1.05, 0.94, 1.08, 0.86, 1, 1.06, 0.9, 1.04, 0.87, 1.02][i], i }; });
+const LOUD = KIDS[6];
 export const concertShot = filmed(track((s) => [[s.a - 0.6, 960, 520, 1.14], [s.w('concert') - 0.1, 975, 530, 1.04], [s.b + 0.6, 985, 535, 1.08, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(hallArt(), -190, -110, 2300, 1300);
   const squeak = s.w('recorder') + 0.12;
@@ -136,13 +136,17 @@ export const concertShot = filmed(track((s) => [[s.a - 0.6, 960, 520, 1.14], [s.
     little(ctx, `pupil ${i % 5}`, x, y, h, sway, { ...folk(i % 5 + 9), arms: 'carry', loadW: 90, l: 0.6, r: 0.6 });
     placed(ctx, x, y, h / 1000, sway, (c) => recorder(c, 0, -872, 330 * (i === LOUD.i ? 1 + 0.06 * loud * Math.sin(t * 30) : 1), 0.05 * Math.sin(t * 5 + i)));
   }
-  // the one that squeaks
-  if (loud > 0.01) { ctx.save(); ctx.globalAlpha *= loud; Object.assign(ctx, { strokeStyle: '#fff3c8', lineJoin: 'miter', lineCap: 'round' }); for (const [a, long, wide] of [[-1.1, 210, 10], [-0.35, 260, 12], [0.4, 200, 9], [-1.9, 190, 9], [-2.7, 230, 10]]) { ctx.lineWidth = wide; ctx.beginPath(); for (let k = 0; k <= 7; k++) { const r = 70 + (long * k) / 7 + 14 * Math.sin(t * 40 + k); const off = (k % 2 ? 1 : -1) * (6 + 3 * k); ctx.lineTo(LOUD.x + r * Math.cos(a) - off * Math.sin(a), LOUD.y - 250 + r * Math.sin(a) + off * Math.cos(a)); } ctx.stroke(); } ctx.restore(); }
+  // the one that squeaks: it goes over the heads of all the others
+  if (loud > 0.01) {
+    ctx.save(); ctx.globalAlpha *= loud; Object.assign(ctx, { strokeStyle: '#fff3c8', lineJoin: 'miter', lineCap: 'round' });
+    for (const [a, long, wide] of [[-1.62, 250, 11], [-2.1, 250, 12], [-2.6, 210, 10], [-3.1, 170, 9]]) { ctx.lineWidth = wide; ctx.beginPath(); for (let k = 0; k <= 7; k++) { const r = 74 + (long * k) / 7 + 14 * Math.sin(t * 40 + k); const off = (k % 2 ? 1 : -1) * (6 + 3 * k); ctx.lineTo(LOUD.x - 14 + r * Math.cos(a) - off * Math.sin(a), LOUD.y - 300 + r * Math.sin(a) + off * Math.cos(a)); } ctx.stroke(); }
+    ctx.restore();
+  }
   // the parents: one sinks, one holds an ear, you sit straight up to the end and clap
   for (let i = 0; i < 7; i++) { const x = 120 + i * 285 + (i > 2 ? 60 : 0); if (i === 3) continue; const down = [0, 60, 20, 0, 50, 0, 34][i] * settle(s.a + 0.2, squeak + 0.6, t) + 24 * loud; personF(ctx, x, 1420 + down, 760, { t: t + i, look: folk(i + 17).look, hair: folk(i + 17).hair, back: 1, arms: 'none', nod: -0.3, turn: 0.4 * Math.sin(i * 3), l: 0.3, r: 0.3, shade: 0.8 }); }
   const clap = settle(s.w('concert') + 0.12, s.w('concert') + 0.34, t);
   personF(ctx, 1035, 1405, 840, { t, ...WHO.you, back: 1, arms: 'reach', raise: 0.72 * clap + 0.1 * clap * Math.sin(t * 26), l: 0.75, r: 0.75, lean: 0 });
-}, () => [960, 520, 1300, 0.40, '#1c1748']);
+}, () => [960, 520, 1220, 0.49, '#1c1748']);
 export const recorderOutline = concertShot.on((t) => rect(KIDS[9].x - 26, KIDS[9].y - 290, 52, 112));
 
 // ── 6.19 · the remote control ──
@@ -191,12 +195,14 @@ export const remoteShot = filmed(track((s) => [[s.a - 0.6, 930, 540, 1.12], [s.w
   const a = -Math.PI / 2 + 0.5 - 0.9 * turn;
   const [ex, ey] = [R.x + 250 * Math.cos(a) - 60 - 1150 * (1 - come) - 420 * leave, R.y + 235 * Math.sin(a) + 260 * (1 - come) + 160 * leave];
   if (come > 0) { const how = { pose: POSE.pinch3, yaw: 90, pitch: 2, roll: 74, look: WHO.you.look, t, l: 0.5, r: 0.8 }; const at = handAt(0, 0, 450, how); const tip = at.middle; hand(ctx, ex - tip[0] + 60, ey - tip[1] + 40, 450, { ...how, elbow: [ex - 1050, ey + 480] }); }
-}, () => [960, 500, 1400, 0.40, '#0f2a48']);
+}, () => [960, 500, 1320, 0.49, '#0f2a48']);
 export const remoteOutline = remoteShot.on(() => rect(REMOTE.x - 95, REMOTE.y - 280, 190, 560));
 
 // ── 6.20 · you wash his hair ──
-const SINK = { x: 830, y: 640 };
-const HEAD = { x: 800, y: 470 };
+const SINK = { x: 770, y: 628 };
+/** Your father lies back in the chair, his head over the basin: feet, height, how far he leans back, and where that puts his head */
+const LYING = { x: 1096, y: 1052, h: 940, back: 0.86 };
+const HEAD = { x: 806, y: 500 };
 const washArt = () => art('129h wash room', 2500, 1400, (c) => {
   c.drawImage(air('wash', 2500, 1400, [[620, 360, 760, 1.2, 0.66], [2000, 600, 380, 1, 0.3]], { stops: APRICOT, low: 0.16, seed: 1495 }), 0, 0, 2500, 1400);
   // a window with morning in it
@@ -204,7 +210,7 @@ const washArt = () => art('129h wash room', 2500, 1400, (c) => {
   form(c, rect(0, 1120, 2500, 300), '#7a4f86', sh(0, 1110, 0, 1300, '#ffc4a0', 0.6));
 }, 0.75);
 const DOOR = { x: 1590, y: 160, w: 330, h: 790 };
-export const washShot = filmed(track((s) => [[s.a - 0.6, 800, 520, 1.22], [s.w('hair'), 860, 510, 1.1], [s.w('money') - 0.2, 1080, 545, 1.0], [s.b - 0.1, 1130, 560, 1.03, (u) => u], [s.b + 0.6, 1040, 540, 1.1]]), (ctx, t, s) => {
+export const washShot = filmed(track((s) => [[s.a - 0.6, 830, 560, 1.16], [s.w('hair'), 850, 550, 1.12], [s.w('money') - 0.2, 1070, 560, 1.0], [s.b - 0.1, 1110, 565, 1.02, (u) => u], [s.b + 0.6, 1020, 550, 1.1]]), (ctx, t, s) => {
   ctx.drawImage(washArt(), -250, -150, 2500, 1400);
   // the front door at the end of the room, its slot, the mat
   const D = DOOR;
@@ -218,33 +224,42 @@ export const washShot = filmed(track((s) => [[s.a - 0.6, 800, 520, 1.22], [s.w('
   form(ctx, [[D.x - 30, D.y + D.h + 6], [D.x + D.w + 30, D.y + D.h + 6], [D.x + D.w + 80, D.y + D.h + 92], [D.x - 80, D.y + D.h + 92]], SPRING.rose[0], sh(0, D.y + D.h, 0, D.y + D.h + 90, SPRING.rose[1], 0.8));
   const fall = lin(land - 0.42, land, t);
   if (t > land - 0.62) { const slide = settle(land - 0.62, land - 0.42, t); const y = fall > 0 ? mix(D.y + 520, D.y + D.h + 34, fall ** 1.8) : D.y + 470 + 50 * slide; if (fall >= 1) halo(ctx, D.x + 165, D.y + D.h + 30, 300, P.g1, 0.55 * Math.exp(-1.2 * (t - land)) + 0.25); ctx.save(); ctx.translate(D.x + 165 - 10 * fall, y); ctx.scale(1, mix(Math.max(0.05, slide), 0.55, fall)); envelope(ctx, 0, 0, 230, { rot: 0.16 * fall + 0.05 * ring(t - land, 3, 6), glow: 0.4 }); ctx.restore(); }
-  // your father bends over the basin
   const S = SINK;
-  form(ctx, rect(S.x - 70, S.y + 100, 140, 420), '#b9a7dc', sh(S.x - 80, 0, S.x + 20, 0, '#f6eeff', 0.8));
-  const nodding = 0.012 * Math.sin(t * 5.2);
-  placed(ctx, HEAD.x, HEAD.y + 60, 1, nodding, (c) => {
-    c.translate(-HEAD.x, -HEAD.y - 60);
-    form(c, (q) => blob(q, [[HEAD.x + 40, HEAD.y + 30], [HEAD.x + 150, HEAD.y - 60], [HEAD.x + 330, HEAD.y - 90], [HEAD.x + 560, HEAD.y + 10], [HEAD.x + 640, HEAD.y + 260], [HEAD.x + 600, HEAD.y + 620], [HEAD.x + 270, HEAD.y + 620], [HEAD.x + 230, HEAD.y + 330], [HEAD.x + 120, HEAD.y + 180]]), DAD.look.coat[0], sh(HEAD.x + 60, HEAD.y - 160, HEAD.x + 330, HEAD.y + 160, DAD.look.coat[1], 0.85), sh(HEAD.x + 680, HEAD.y + 520, HEAD.x + 360, HEAD.y + 260, DAD.look.coat[2], 0.8));
-    form(c, (q) => blob(q, [[HEAD.x + 60, HEAD.y + 96], [HEAD.x + 80, HEAD.y - 30], [HEAD.x + 170, HEAD.y - 56], [HEAD.x + 210, HEAD.y + 20], [HEAD.x + 170, HEAD.y + 150]]), '#f4eefc', sh(HEAD.x + 60, HEAD.y - 60, HEAD.x + 170, HEAD.y + 60, '#ffffff', 0.8), sh(0, HEAD.y + 170, 0, HEAD.y + 40, '#a48fd0', 0.7));
-    form(c, (q) => q.ellipse(HEAD.x - 10, HEAD.y + 30, 128, 116, 0.35, 0, 7), DAD.look.skin[0], sh(HEAD.x - 150, HEAD.y - 60, HEAD.x, HEAD.y + 60, DAD.look.skin[1], 0.8), sh(HEAD.x + 60, HEAD.y + 170, HEAD.x, HEAD.y + 50, DAD.look.skin[2] ?? '#8a5a4a', 0.6));
-    form(c, (q) => blob(q, [[HEAD.x + 20, HEAD.y - 60], [HEAD.x + 118, HEAD.y - 40], [HEAD.x + 122, HEAD.y + 60], [HEAD.x + 86, HEAD.y + 88], [HEAD.x + 60, HEAD.y + 20]]), '#e2dcec', sh(HEAD.x, HEAD.y - 60, HEAD.x + 110, HEAD.y + 40, '#ffffff', 0.7));
-    form(c, (q) => q.ellipse(HEAD.x + 58, HEAD.y + 62, 25, 36, 0.5, 0, 7), DAD.look.skin[1], sh(HEAD.x + 90, HEAD.y + 100, HEAD.x + 50, HEAD.y + 50, '#7a4a48', 0.9));
-  });
-  // foam that glows and grows
-  const more = 0.5 + 0.5 * settle(s.a, s.w('hair') + 0.4, t);
-  halo(ctx, HEAD.x - 30, HEAD.y - 60, 330, '#fff0cc', 0.5);
-  const v = chances(1496, 90);
-  if (!washShot.gone) wool(ctx, Array.from({ length: 24 }, (_, i) => { const a = -Math.PI * (0.02 + 0.98 * v[i]); const r = (70 + 66 * v[i + 30]) * (0.86 + 0.14 * more); return [HEAD.x - 20 + r * 1.12 * Math.cos(a) + 5 * Math.sin(t * 6 + i), HEAD.y - 4 + r * Math.sin(a) * 1.02 + 4 * Math.cos(t * 5 + i), (24 + 26 * v[i + 60]) * more]; }), '#ece4fa', '#ffffff', '#b2a0de', [HEAD.x - 190, HEAD.y - 210, HEAD.x + 150, HEAD.y + 90]);
-  // your two hands in it
   const rub = t * 7;
-  for (const i of [0, 1]) { const [px, py] = [HEAD.x - 120 + i * 176 + 20 * Math.sin(rub + i * Math.PI), HEAD.y - 104 - i * 14 + 12 * Math.cos(rub + i * 1.8)]; const how = { pose: POSE.hover, side: i ? 'left' : 'right', yaw: 176, pitch: 8, roll: i ? 196 : 164, look: WHO.you.look, t, l: 0.8, r: 0.3 }; hand(ctx, px, py, 270, { ...how, elbow: [px - 330 + i * 420, py - 760] }); }
-  wool(ctx, Array.from({ length: 13 }, (_, i) => [HEAD.x - 176 + i * 25 + 8 * Math.sin(rub + i), HEAD.y - 26 - 54 * Math.sin((Math.PI * (i + 0.5)) / 13) * v[i + 40] + 6 * Math.cos(rub * 0.8 + i), (30 + 22 * v[i + 50]) * more]), '#ece4fa', '#ffffff', '#b2a0de', [HEAD.x - 160, HEAD.y - 130, HEAD.x + 110, HEAD.y + 70]);
+  const more = 0.5 + 0.5 * settle(s.a, s.w('hair') + 0.4, t);
+  const v = chances(1496, 90);
+  const L = LYING;
+  // you stand behind the basin and lean over him
+  const you = { x: 470, y: 1064, h: 930, bow: 0.3 + 0.02 * Math.sin(rub * 0.5) };
+  const reachTo = (i) => [HEAD.x - 84 + i * 62 + 15 * Math.sin(rub + i * Math.PI), HEAD.y - 22 - i * 50 + 11 * Math.cos(rub + i * 1.8)];
+  const shoulder = [you.x + 0.26 * you.h * Math.sin(you.bow), you.y - 0.755 * you.h + 0.05 * you.h * you.bow];
+  const arm = (i) => { const palm = reachTo(i); gripArm(ctx, [shoulder, [mix(shoulder[0], palm[0], 0.42) - 6, shoulder[1] + 118 - 46 * i], palm], you.h, WHO.you.look, { l: 0.3, r: 1, way: 0.7 + 0.3 * i, size: 1.1 }); };
+  under(ctx, you.x, you.y + 4, 170, 0.4);
+  // the basin on its foot
+  form(ctx, rect(S.x - 56, S.y + 100, 112, 420), '#b9a7dc', sh(S.x - 70, 0, S.x + 20, 0, '#f6eeff', 0.8));
+  // the chair
+  under(ctx, L.x + 40, L.y + 10, 330, 0.4);
+  placed(ctx, L.x - 46, L.y - 250, 1, -L.back, (c) => form(c, (q) => q.roundRect(-104, -300, 96, 360, 44), SPRING.lav[0], sh(-110, -300, 0, -200, SPRING.lav[2], 0.6)));
+  form(ctx, (c) => c.roundRect(L.x - 150, L.y - 246, 330, 78, 34), SPRING.lav[0], sh(0, L.y - 250, 0, L.y - 170, SPRING.lav[2], 0.6));
+  form(ctx, rect(L.x - 12, L.y - 176, 40, 170), '#4a3a86', sh(L.x - 20, 0, L.x + 20, 0, SPRING.lav[2], 0.6)); form(ctx, (c) => c.ellipse(L.x + 8, L.y - 4, 130, 20, 0, 0, 7), '#4a3a86', sh(0, L.y - 24, 0, L.y + 8, SPRING.lav[2], 0.6));
+  arm(1);
+  halo(ctx, HEAD.x - 20, HEAD.y - 40, 330, '#fff0cc', 0.45);
+  const easy = 0.5 + 0.5 * Math.sin(t * 2.2); // his foot keeps time
+  personS(ctx, L.x, L.y, L.h, { t, ...DAD, sit: 1, bow: -L.back, arms: 'none', nod: 0.55, turn: 1, l: 0.8, r: 0.7, front: 0.4 });
+  // a towel round his neck, his hand on the arm rest
+  gripArm(ctx, [[HEAD.x + 140, HEAD.y + 128], [L.x - 90, L.y - 236], [L.x + 14, L.y - 268 - 6 * easy]], L.h, DAD.look, { l: 0.7, r: 0.6, way: 0 });
+  // the foam: under his head, in his hair, over your fingers
+  const cloud = (list) => wool(ctx, list, '#ece4fa', '#ffffff', '#b2a0de', [HEAD.x - 170, HEAD.y - 170, HEAD.x + 60, HEAD.y + 110]);
+  if (!washShot.gone) cloud(Array.from({ length: 22 }, (_, i) => { const a = Math.PI * (0.62 + 0.86 * v[i]); const q = 50 + 46 * v[i + 30]; return [HEAD.x - 26 + q * Math.cos(a) + 4 * Math.sin(t * 6 + i), HEAD.y - 14 + q * Math.sin(a) + 4 * Math.cos(t * 5 + i), (25 + 22 * v[i + 60]) * more]; }));
+  personS(ctx, you.x, you.y, you.h, { t, ...WHO.you, arms: 'none', bow: you.bow, nod: -0.35, l: 0.3, r: 1, front: 0.6 });
+  arm(0);
+  if (!washShot.gone) cloud(Array.from({ length: 12 }, (_, i) => { const a = Math.PI * (0.86 + 0.056 * i); return [HEAD.x - 22 + 84 * Math.cos(a) + 6 * Math.sin(rub + i), HEAD.y - 4 + 80 * Math.sin(a) + 6 * Math.cos(rub * 0.8 + i), (20 + 15 * v[i + 50]) * more]; }));
   // the basin in front, and bubbles that rise
-  form(ctx, (c) => { c.moveTo(S.x - 330, S.y - 14); c.lineTo(S.x + 300, S.y - 14); c.bezierCurveTo(S.x + 290, S.y + 120, S.x + 160, S.y + 170, S.x - 10, S.y + 170); c.bezierCurveTo(S.x - 190, S.y + 170, S.x - 320, S.y + 110, S.x - 330, S.y - 14); }, '#d9cdf0', sh(S.x - 340, S.y - 20, S.x - 60, S.y + 120, '#ffffff', 0.9), sh(S.x + 320, S.y + 190, S.x + 60, S.y + 60, '#8f80c4', 0.8));
-  form(ctx, (c) => c.roundRect(S.x - 350, S.y - 36, 670, 34, 16), '#f3ecff', sh(0, S.y - 40, 0, S.y - 4, '#a895d8', 0.4));
-  for (let i = 0; i < 10; i++) { const u = (t * 0.32 + v[i + 70]) % 1; const [bx, by, r] = [HEAD.x - 200 + 400 * v[i + 10] + 40 * Math.sin(t + i), HEAD.y - 60 - 420 * u, 9 + 18 * v[i + 20]]; ctx.strokeStyle = rgba('#fff8ff', 0.8 * Math.sin(Math.PI * u)); ctx.lineWidth = 3.5; ctx.beginPath(); ctx.arc(bx, by, r, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(bx, by, r * 0.6, 3.6, 4.6); ctx.stroke(); }
-}, () => [960, 480, 1500, 0.38, '#3a2660']);
-export const foamOutline = washShot.on(() => rect(HEAD.x - 190, HEAD.y - 165, 350, 210));
+  form(ctx, (c) => { c.moveTo(S.x - 200, S.y - 14); c.lineTo(S.x + 170, S.y - 14); c.bezierCurveTo(S.x + 166, S.y + 110, S.x + 90, S.y + 150, S.x - 14, S.y + 150); c.bezierCurveTo(S.x - 120, S.y + 150, S.x - 196, S.y + 104, S.x - 200, S.y - 14); }, '#d9cdf0', sh(S.x - 210, S.y - 20, S.x - 30, S.y + 110, '#ffffff', 0.9), sh(S.x + 190, S.y + 170, S.x + 40, S.y + 50, '#8f80c4', 0.8));
+  form(ctx, (c) => c.roundRect(S.x - 214, S.y - 34, 398, 30, 15), '#f3ecff', sh(0, S.y - 38, 0, S.y - 4, '#a895d8', 0.4));
+  for (let i = 0; i < 12; i++) { const u = (t * 0.32 + v[i + 70]) % 1; const [bx, by, q] = [HEAD.x - 60 + 380 * v[i + 10] + 40 * Math.sin(t + i), HEAD.y - 90 - 400 * u, 9 + 18 * v[i + 20]]; ctx.strokeStyle = rgba('#fff8ff', 0.8 * Math.sin(Math.PI * u)); ctx.lineWidth = 3.5; ctx.beginPath(); ctx.arc(bx, by, q, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(bx, by, q * 0.6, 3.6, 4.6); ctx.stroke(); }
+}, () => [960, 480, 1410, 0.47, '#3a2660']);
+export const foamOutline = washShot.on(() => rect(HEAD.x - 150, HEAD.y - 140, 230, 160));
 
 // ── 6.21 · four mugs ──
 const beerArt = () => art('129h beer', 420, 520, (c) => {
@@ -279,25 +294,28 @@ export const friendsShot = filmed(track((s) => [[s.a - 0.6, 900, 560, 1.12], [s.
   });
   // foam flies when they meet
   if (t > hit) { const v = chances(1499, 120); for (let i = 0; i < 34; i++) { const u = t - hit; const a = -Math.PI * v[i]; const speed = 420 + 620 * v[i + 34]; const [x, y] = [985 + speed * Math.cos(a) * u, 400 + speed * Math.sin(a) * u + 900 * u * u]; form(ctx, (c) => c.arc(x, y, 7 + 13 * v[i + 68], 0, 7), i % 3 ? '#f8f2ff' : '#ffd98a'); } }
-}, () => [960, 540, 1450, 0.40, '#0f2a48']);
+}, () => [960, 540, 1360, 0.49, '#0f2a48']);
 export const beerFoam = friendsShot.on((t, s) => { const [x, y] = mugAt(0, t, s); return rect(x - 117, y - 185, 234, 117); });
 
 // ── 6.22 · two years of „soon“ ──
-const tableArt = () => art('129h round table', 2700, 2000, (c) => {
-  c.drawImage(air('table floor', 2700, 2000, [[2050, 900, 700, 1, 0.4]], { stops: LILAC, low: 0.12, seed: 1501 }), 0, 0, 2700, 2000);
-  form(c, (q) => q.arc(730, 900, 1010, 0, 7), rgba(INK, 0.45)); form(c, (q) => q.arc(700, 860, 1000, 0, 7), '#a8605c'); form(c, (q) => q.arc(700, 850, 984, 0, 7), '#f0ae80', orb(520, 560, 1100, '#ffe6b4', 0.9), sh(1700, 1700, 1000, 1000, '#b06a74', 0.7));
-  c.strokeStyle = rgba('#b06a5c', 0.35); c.lineWidth = 6; for (const y of [240, 520, 860, 1190, 1480]) { const half = Math.sqrt(984 ** 2 - (y - 850) ** 2); c.beginPath(); c.moveTo(700 - half + 10, y); c.lineTo(700 + half - 10, y); c.stroke(); }
-}, 0.75);
-const TOP = { x: 1190, y: 520 }; // the phone near the edge
-const phoneAt = (t, s) => { const go = s.w('soon') + 0.02; const u = lin(go, go + 0.62, t); const nudge = 46 * settle(s.w('two') - 0.1, s.w('two') + 0.2, t) + 60 * settle(s.w('texting') - 0.1, s.w('texting') + 0.15, t); return { x: TOP.x + nudge + 760 * u ** 1.5, y: TOP.y + 260 * u ** 2, rot: 0.1 + 0.0016 * nudge + 1.5 * u ** 1.6, size: 1 - 0.5 * u ** 1.5, u }; };
-export const soonShot = filmed(track((s) => [[s.a - 0.6, 930, 540, 1.08], [s.w('two'), 1000, 540, 1.02], [s.b + 0.6, 1080, 545, 1.08, (u) => u]]), (ctx, t, s) => {
-  ctx.drawImage(tableArt(), -330, -320, 2700, 2000);
+const TABLE = { x: 470, y: 520, r: 520 };
+const tableArt = () => art('129h round table', 3600, 2100, (c) => {
+  const { x, y, r } = TABLE;
+  c.translate(1000, 480);
+  c.drawImage(air('table floor', 3600, 2100, [[1500, 1000, 1000, 1.2, 0.5]], { stops: LILAC, low: 0.1, seed: 1501 }), -1000, -480, 3600, 2100);
+  form(c, (q) => q.arc(x + 30, y + 50, r, 0, 7), rgba(INK, 0.45)); form(c, (q) => q.arc(x, y + 10, r, 0, 7), '#a8605c'); form(c, (q) => q.arc(x, y, r - 12, 0, 7), '#e39a70', orb(x - 90, y - 150, 620, '#ffdca4', 0.9), sh(x + 520, y + 440, x + 150, y + 80, '#a85e6e', 0.7));
+  c.strokeStyle = rgba('#b06a5c', 0.35); c.lineWidth = 5; for (const dy of [-330, -170, 0, 170, 330]) { const half = Math.sqrt((r - 12) ** 2 - dy ** 2); c.beginPath(); c.moveTo(x - half + 8, y + dy); c.lineTo(x + half - 8, y + dy); c.stroke(); }
+}, 1);
+const PHONE = { x: 846, y: 500, size: 0.6 }; // near the edge
+const phoneAt = (t, s) => { const go = s.w('soon') + 0.02; const u = lin(go, go + 0.62, t); const nudge = 26 * settle(s.w('texting') - 0.1, s.w('texting') + 0.15, t); return { x: PHONE.x + nudge + 560 * u ** 1.5, y: PHONE.y + 190 * u ** 2, rot: 0.1 + 0.004 * nudge + 1.5 * u ** 1.6, size: PHONE.size * (1 - 0.5 * u ** 1.5), u }; };
+export const soonShot = filmed(track((s) => [[s.a - 0.6, 500, 478, 0.86], [s.w('after') + 0.05, 530, 490, 0.92, (u) => u], [s.w('years') + 0.1, 820, 500, 1.74], [s.w('soon') + 0.05, 850, 505, 1.8, (u) => u], [s.b + 0.6, 700, 510, 1.1]]), (ctx, t, s) => {
+  ctx.drawImage(tableArt(), -1000, -480, 3600, 2100);
   // three friends and you around the table, seen from above
-  const top = (x, y, aim, look, hair, reach, lift) => { placed(ctx, x, y, 1, aim, (c) => { form(c, (q) => q.ellipse(0, 0, 118, 232, 0, 0, 7), look.coat[0], sh(-120, -200, 40, 60, look.coat[1], 0.8), sh(130, 220, 0, 40, look.coat[2], 0.7)); for (const side of [-1, 1]) { Object.assign(c, { strokeStyle: look.coat[0], lineWidth: 84, lineCap: 'round', lineJoin: 'round' }); c.beginPath(); c.moveTo(10, side * 170); c.quadraticCurveTo(170, side * 220, reach + (side > 0 ? lift : 0), side * 96); c.stroke(); form(c, (q) => q.arc(reach + 46 + (side > 0 ? lift : 0), side * 86, 40, 0, 7), look.skin[0], sh(reach, -60, reach + 90, 60, look.skin[1], 0.6)); } form(c, (q) => q.arc(20, 0, 92, 0, 7), look.hair, orb(-10, -40, 110, '#6d66b4', 0.6)); if (hair === 'bun') form(c, (q) => q.arc(-60, 0, 42, 0, 7), look.hair, orb(-74, -14, 44, '#6d66b4', 0.6)); }); };
+  const top = (x, y, aim, look, hair, reach, lift) => { under(ctx, x + 20, y + 30, 210, 0.3, 0.8); placed(ctx, x, y, 0.94, aim, (c) => { form(c, (q) => q.ellipse(0, 0, 112, 214, 0, 0, 7), look.coat[0], sh(-120, -200, 40, 60, look.coat[1], 0.8), sh(130, 220, 0, 40, look.coat[2], 0.7)); for (const side of [-1, 1]) { const dx = side > 0 ? lift : -0.5 * lift; form(c, (q) => q.arc(reach + 46 + dx, side * 84, 36, 0, 7), look.skin[0], orb(reach + 34 + dx, side * 84 - 12, 40, look.skin[1], 0.45)); form(c, (q) => blob(q, [[-20, side * 200], [70, side * 222], [reach + dx, side * 120], [reach + 26 + dx, side * 84], [reach - 4 + dx, side * 50], [60, side * 120], [-10, side * 110]]), look.coat[0], sh(-40, side * 240, 90, side * 140, look.coat[1], 0.75)); } form(c, (q) => q.ellipse(66, 0, 30, 22, 0, 0, 7), look.skin[0]); form(c, (q) => q.ellipse(14, 0, 84, 76, 0, 0, 7), look.hair, orb(-20, -36, 100, '#7a72c4', 0.7)); if (hair === 'bun') form(c, (q) => q.arc(-62, 0, 38, 0, 7), look.hair, orb(-74, -14, 44, '#7a72c4', 0.7)); }); };
   const laugh = (i) => 12 * Math.sin(t * 6 + i * 1.7);
-  const cheers = [[300, 420], [470, 300], [520, 640]];
-  cheers.forEach(([x, y], i) => { form(ctx, (c) => c.arc(x + 12, y + 16, 70, 0, 7), rgba('#7a3f50', 0.35)); form(ctx, (c) => c.arc(x, y, 68, 0, 7), '#e8a63c', sh(x - 70, y - 70, x + 20, y + 20, '#ffe9a0', 0.9)); wool(ctx, [[x - 20, y - 14, 25], [x + 20, y - 8, 24], [x, y + 20, 24]], '#fffaf0', '#ffffff', '#d9c4ea', [x - 60, y - 60, x + 60, y + 60]); });
-  top(-20 + laugh(0) * 0.4, 450, 0.05, folk(8).look, 'short', 190, laugh(3)); top(540, -90 + laugh(1) * 0.4, Math.PI / 2, folk(3).look, 'bun', 190, laugh(4)); top(360, 1130 - laugh(2) * 0.4, -Math.PI / 2 + 0.1, folk(13).look, 'short', 230, laugh(5));
+  const cheers = [[330, 420], [470, 330], [600, 460], [420, 610]];
+  cheers.forEach(([x, y], i) => { form(ctx, (c) => c.arc(x + 10, y + 14, 56, 0, 7), rgba('#7a3f50', 0.35)); form(ctx, (c) => c.arc(x, y, 54, 0, 7), '#e8a63c', sh(x - 60, y - 60, x + 16, y + 16, '#ffe9a0', 0.9)); wool(ctx, [[x - 20, y - 14, 25], [x + 20, y - 8, 24], [x, y + 20, 24]], '#fffaf0', '#ffffff', '#d9c4ea', [x - 60, y - 60, x + 60, y + 60]); });
+  top(-70 + laugh(0) * 0.5, 470, 0.05 + 0.02 * Math.sin(t * 3), folk(8).look, 'short', 236, 2 * laugh(3)); top(480, 10 + laugh(1) * 0.5, Math.PI / 2 + 0.03 * Math.sin(t * 2.6), folk(3).look, 'bun', 176, 2 * laugh(4)); top(330, 1030 - laugh(2) * 0.5, -Math.PI / 2 + 0.14, folk(13).look, 'short', 240, 2 * laugh(5));
   const elbow = settle(s.w('texting') - 0.25, s.w('texting') + 0.15, t);
   // the phone: a list without an end
   const { x, y, rot, size, u } = phoneAt(t, s);
@@ -317,5 +335,5 @@ export const soonShot = filmed(track((s) => [[s.a - 0.6, 930, 540, 1.08], [s.w('
   }
   // your elbow has no time for it
   const how = WHO.you.look;
-  top(1010, 1130 - laugh(6) * 0.5, -Math.PI / 2 - 0.42 + 0.16 * elbow, how, 'short', 250, 60 + laugh(1));
-}, () => [900, 520, 1450, 0.36, '#231d57']);
+  top(800, 990 - laugh(6) * 0.5, -Math.PI / 2 - 0.36 + 0.24 * elbow, how, 'short', 204, 26 + 40 * elbow + laugh(1));
+}, () => [960, 540, 1360, 0.51, '#231d57']);

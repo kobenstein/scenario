@@ -107,7 +107,7 @@ const planeAt = (t, s) => kf(t, [[s.a - 0.7, 760], [s.w('found'), 860], [s.w('wo
 const mouth = (x) => [x + 34, BOARD - 72];
 
 export const shavingShot = filmed(track((s) => [
-  [s.a - 0.7, 980, 850, 1.5], [s.w('found') + 0.1, 1080, 830, 1.32, (u) => u], [s.w('wood') + 0.2, 1330, 740, 0.98], [s.w('carpenter') + 0.3, 1520, 650, 0.83], [s.b + 0.6, 1640, 650, 0.9],
+  [s.a - 0.7, 960, 815, 1.32], [s.w('found') + 0.1, 1070, 805, 1.24, (u) => u], [s.w('wood') + 0.2, 1330, 740, 0.98], [s.w('carpenter') + 0.3, 1520, 650, 0.83], [s.b + 0.6, 1640, 650, 0.9],
 ]), (ctx, t, s) => {
   ctx.drawImage(roomArt(), 0, 0, WIDE, HIGH);
   glow(ctx, 1960, 520, 900, '#ffd98c', 0.55 + 0.04 * Math.sin(t * 1.7));
@@ -115,7 +115,7 @@ export const shavingShot = filmed(track((s) => [
   const x = planeAt(t, s);
   const push = 0.5 + 0.5 * Math.sin((t - s.a) * 6);
   // she stands behind the bench and leans into it
-  const [bx, by, h] = [x - 285, BOARD + 330, 960];
+  const [bx, by, h] = [x - 285 - 46 * s2(lin(1300, 2600, sizeAt(t, s))), BOARD + 330, 960];
   const long = sizeAt(t, s);
   personS(ctx, bx, by, h, { t, ...WHO.carpenter, arms: 'none', bow: 0.3 + 0.05 * push, ph: (x - 760) / (STRIDE * h) , amp: 0.35, nod: mix(-0.35, 0.55, s2(lin(1100, 2600, long))), l: 0.25, r: 1, front: 0.6, shade: 0.6 });
   const shoulder = [bx + 118, by - 762 + 8 * push];

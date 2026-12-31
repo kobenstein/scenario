@@ -333,10 +333,10 @@ H.27	S	⇐ der Schieber des Schalters ist die Klappe einer Filmkamera im Profil;
 5.113	E	Die Abrissbirne ist selbst das erste von drei Gewichten	B	I took Claude's, and threw everything at it at once.
 5.114	E	Sie fallen auf ihr Wort: HALF THE WAGES GONE · PROFITS SLIP AWAY · A TENTH LESS IS MADE	B*	Half the wages gone, some of the profits slip away after all, and the country produces a tenth less.
 5.115	E	⇐ der Boden zieht sich zusammen wie nasses Leder: $2,300 → ABOUT $1,300	N*	Then your twenty-three hundred shrinks to about thirteen hundred.
-5.116	E	⇐ Die Worte stehen wie Kisten auf den Brettern eines leeren Lagerregals, daneben Claude, du zuckst mit den Schultern	N	"No tax rate replaces goods that were never made," says Claude, and I can't argue with that.
-5.117	E	⇐ Sockel auf dem goldenen Boden sinken, gestrichelt die Höhe von heute	N	And even when it holds, some people lose.
-5.118	E	Das Paar mit den Aktentaschen	B	That couple with the good salaries does.
-5.119	E	Eine alte Frau mit Sparbuch, ein Mann mit PRIVATE PENSION	B	If you're old and live mostly on savings, or on a private pension, you can, too.
+5.116	E	⇐ Die Worte stehen wie Kisten auf den Brettern eines leeren Lagerregals, daneben Claude; du drehst dich um und zuckst mit den Schultern	N	"No tax rate replaces goods that were never made," says Claude, and I can't argue with that.
+5.117	E	⇐ Leute stehen auf großen beschrifteten Stapeln, die sinken; gestrichelt die Höhe von heute	N	And even when it holds, some people lose.
+5.118	E	GOOD SALARIES groß auf dem Stapel	B	That couple with the good salaries does.
+5.119	E	SAVINGS und PRIVATE PENSION groß auf den Stapeln	B	If you're old and live mostly on savings, or on a private pension, you can, too.
 5.120	S	Sie stampfen auf, der Boden dröhnt	B	They're allowed to be angry about that.
 5.121	E	Eine Aktentasche fällt auf, ein Sparbuch wird leer: Der Boden ist auch unter ihnen	B*	But if the good job goes, or the savings run out, the money is there for them, too.
 6.01	W	⇐ LEITBILD bei Sonnenaufgang: Du legst Klemmbrett und Stift auf den Boden und setzt dich daneben	N	And somewhere in there I noticed that I wanted this to exist.
@@ -374,10 +374,10 @@ H.27	S	⇐ der Schieber des Schalters ist die Klappe einer Filmkamera im Profil;
 6.33	E	⇐ Neugeborenenstation: jedes Bettchen steht auf einem kleinen Stück goldenen Bodens, RENT PAID	N*	Every kid starts out with the rent paid.
 6.34	E	Hinter der Scheibe rollen Schalter, Formular und Wartezimmerstühle aus dem Bild	B	No office, no form, no waiting room.
 6.35	S	⇐ Ein Fläschchen mit dem Schild RARE im Labor	N	Somebody finally spends ten years on a disease that's too rare to make anyone a dime.
-6.36	S	⇐ Fluss im Morgenlicht: Leute ziehen Einkaufswagen heraus, tropfend, in einer Reihe	N	The shopping carts come out of the river.
+6.36	S	⇐ Vier ziehen große Einkaufswagen aus dem Fluss, in einem sitzt eine Ente	N	The shopping carts come out of the river.
 6.37	S	⇐ Vier Leinwände mit Pferden, das echte Pferd steht gelangweilt Modell	N	Somebody paints the same horse for four years.
 6.38	S	⇐ Zwei am Tisch unter Tischlampe und Lichterkette	N	You take your sister out to dinner, and she asks what's wrong.
-6.39	S	⇐ Eine Gabel zersticht die Sprechblase mit dem Rednerpult	N*	Thanksgiving makes it all the way to the pie without politics.
+6.39	S	⇐ Ein Redner am Pult in der Sprechblase, eine Gabel zersticht sie	N*	Thanksgiving makes it all the way to the pie without politics.
 6.40	S	⇐ die Kleinstadt: zweite Band gegenüber, beide spielen gegeneinander, Fenster gehen zu	N	The little town gets a second band, sadly.
 6.41	E	⇐ Die Straße feiert, die Maschine bekommt für die neue Arbeit eine Kochmütze	N*	And when a machine learns a new job, everybody gets a cut, so the whole street opens a beer.
 6.42	S	Einer der Leute hält inne: du, mit der Flasche in der Luft	B	And right about there, I heard myself.
@@ -454,20 +454,20 @@ S.24	E	Alle Punkte werden cyan umrandet; am Rand eine leere Kiste	B*	This time, 
 S.25	S	Notizbuch FRITHJOF BERGMANN auf der Kiste, darauf 2021	B	He died in twenty twenty-one.
 S.26	S	⇐ die Landkarte wird deine Windschutzscheibe: du am Steuer eines Lkw	N	You drive a truck, for example.
 S.27	S	⇐ derselbe Hof von außen am Morgen: Der Lkw rollt ohne dich los	N*	One morning, the truck leaves without you.
-S.28	S	Der Lkw frontal, rückwärts genau durch das enge Hoftor	B	It backs out of the yard on its own, a little better than you do it.
+S.28	S	Du winkst den Lkw ein, er klappt im engen Tor die Spiegel an, du kratzt dich am Hinterkopf	B	It backs out of the yard on its own, a little better than you do it.
 S.29	E	Der Umschlag liegt schon im Kasten am Hoftor	B	Your money comes anyway.
 S.30	S	⇐ dein Zimmer mittags, Vorhang halb zu, deine Stiefel stehen auf einem Kissen	N	So you sleep.
 S.31	S	⇐ eine lange Fahrt durch das aufgeklappte Haus, drei Beats: Wasserhahn, Gartentor, dann alles andere; hinter dir wird jedes Ding heil	N	Then you fix the faucet, and the gate, and everything else in the house that's been broken for years.
-S.32	S	Am Ende der Fahrt der Flur: du, der Schraubenzieher, alles gerade	B*	At some point you're standing in the hallway with a screwdriver, and there's nothing left to fix.
+S.32	S	⇐ Du trittst im Flur aus dem letzten Zimmer, die Tür fällt hinter dir zu	B*	At some point you're standing in the hallway with a screwdriver, and there's nothing left to fix.
 S.33	S	⇐ der Flur wird länger und länger, du kleiner	N*	That scares me more than the taxes do.
-S.34	S	⇐ am hinteren Ende die Laderampe von früher: ein Telefonhörer, aus dem Zacken kommen	N	When you didn't show up at the loading dock, somebody called and yelled at you.
+S.34	S	⇐ Gezackte Schallwellen laufen aus dem Hörer über die Rampe, die gestrichelte Gestalt zuckt	N	When you didn't show up at the loading dock, somebody called and yelled at you.
 S.35	S	Der Hörer hängt still am Kabel	B	Now nobody yells.
 S.36	E	⇐ Letzte Zeile der Rechnung in Handschrift: someone who asks	N	So whatever Bergmann was doing in Flint, I'd want that in the plan.
 S.37	S	⇐ zurück im Flur: Jemand (Petrol-Grau) stellt zwei Kisten hin und setzt sich	N*	Somebody who finds you in that hallway, and has time, and asks.
 S.38	S	Du setzt dich, der Schraubenzieher liegt auf dem Boden	B	My guess is, you'd come up with something.
 S.39	S	⇐ Aus zwei vollen Sprechblasen werden die zwei Fenster um 1 AM	N	I had to think of those two strangers at one in the morning, fighting about a shower door.
 S.40	E	Neben jedem Fenster ein leeres Lohntütchen	B	Nobody paid them for that.
-S.41	S	Ein Tropfen fällt von einer Duschtür, beide zeigen darauf	B*	It just drove them nuts that the thing leaks.
+S.41	S	Beide schieben ihr Fenster auf, lehnen sich heraus und zeigen auf den Tropfen	B*	It just drove them nuts that the thing leaks.
 S.42	S	⇐ der Tropfen wird die Glaskuppel, darunter arbeiten viele Paare an verschiedenen Dingen	N	Now imagine a company full of those two.
 S.43	S	⇐ die Frau am Nachbartisch (Türkisgrau) hält dir ein Dichtungsgummi wie einen Fund hin, die Sonne steht noch tief: SINCE 7:00	N	The woman at the next desk had an idea about the seal last night, and she's been waiting since seven to show you.
 S.44	W	⇐ das Gebäude von außen im Morgenlicht: Leute strömen von überall hinein, jeder aus eigener Richtung, keine Stechuhr; du trittst über die Schwelle	N*	Everybody in the building is there because they want to be, and you get to walk into that on a Monday morning.

@@ -83,6 +83,21 @@ export const glideOn = ({ dir = [1, 0], edge = 620, lead = 0.5, dur = 1.1, over 
     return undefined;
   },
 });
+/** For through(): close to the opening the wall round it is huge and its grain coarse. This lays a fine painted wall over it, with a bright edge to the opening */
+export const fineRim = (stops, { from = 0.34, edge = '#ffe6c4' } = {}) => (ctx, open, share) => {
+  const a = s2(lin(from, from + 0.26, share)) * (1 - lin(0.93, 0.995, share));
+  if (a <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= a;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(-10, -10, W + 20, H + 20); trace(ctx, open); ctx.closePath();
+  ctx.clip('evenodd');
+  ctx.drawImage(air(`rim ${stops.map(([, tone]) => tone).join('')}`, W, H, [[W / 2, H / 2, 900, 1.3, 0.62]], { stops, low: 0.2, seed: 1701 }), 0, 0, W, H);
+  ctx.restore();
+  Object.assign(ctx, { strokeStyle: edge, lineWidth: 10 + 26 * share, lineJoin: 'round' });
+  ctx.beginPath(); trace(ctx, open); ctx.closePath(); ctx.stroke();
+  ctx.restore();
+};
 const boxOf = (points) => { const [xs, ys] = [0, 1].map((axis) => points.map((point) => point[axis])); const [l, r, a, b] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]; return { x: (l + r) / 2, y: (a + b) / 2, w: r - l, h: b - a }; };
 /**
  * One thing becomes another one, outline into outline, and the new picture opens out of it. Both pictures travel along.

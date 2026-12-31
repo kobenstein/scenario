@@ -378,10 +378,10 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 5.113 | 18:13.0 | 3.3 | E | I took Claude's, and threw everything at it at once. | Die Abrissbirne ist selbst das erste von drei Gewichten | B |
 | 5.114 | 18:16.3 | 6.0 | E | Half the wages gone, some of the profits slip away after all, and the country produces a tenth less. | Sie fallen auf ihr Wort: HALF THE WAGES GONE · PROFITS SLIP AWAY · A TENTH LESS IS MADE | B* |
 | 5.115 | 18:22.3 | 3.5 | E | Then your twenty-three hundred shrinks to about thirteen hundred. | ⇐ der Boden zieht sich zusammen wie nasses Leder: $2,300 → ABOUT $1,300 | N* |
-| 5.116 | 18:25.8 | 5.9 | E | "No tax rate replaces goods that were never made," says Claude, and I can't argue with that. | ⇐ Die Worte stehen wie Kisten auf den Brettern eines leeren Lagerregals, daneben Claude, du zuckst mit den Schultern | N |
-| 5.117 | 18:31.7 | 3.1 | E | And even when it holds, some people lose. | ⇐ Sockel auf dem goldenen Boden sinken, gestrichelt die Höhe von heute | N |
-| 5.118 | 18:34.8 | 2.4 | E | That couple with the good salaries does. | Das Paar mit den Aktentaschen | B |
-| 5.119 | 18:37.3 | 5.2 | E | If you're old and live mostly on savings, or on a private pension, you can, too. | Eine alte Frau mit Sparbuch, ein Mann mit PRIVATE PENSION | B |
+| 5.116 | 18:25.8 | 5.9 | E | "No tax rate replaces goods that were never made," says Claude, and I can't argue with that. | ⇐ Die Worte stehen wie Kisten auf den Brettern eines leeren Lagerregals, daneben Claude; du drehst dich um und zuckst mit den Schultern | N |
+| 5.117 | 18:31.7 | 3.1 | E | And even when it holds, some people lose. | ⇐ Leute stehen auf großen beschrifteten Stapeln, die sinken; gestrichelt die Höhe von heute | N |
+| 5.118 | 18:34.8 | 2.4 | E | That couple with the good salaries does. | GOOD SALARIES groß auf dem Stapel | B |
+| 5.119 | 18:37.3 | 5.2 | E | If you're old and live mostly on savings, or on a private pension, you can, too. | SAVINGS und PRIVATE PENSION groß auf den Stapeln | B |
 | 5.120 | 18:42.5 | 2.0 | S | They're allowed to be angry about that. | Sie stampfen auf, der Boden dröhnt | B |
 | 5.121 | 18:44.5 | 5.8 | E | But if the good job goes, or the savings run out, the money is there for them, too. | Eine Aktentasche fällt auf, ein Sparbuch wird leer: Der Boden ist auch unter ihnen | B* |
 
@@ -424,10 +424,10 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 6.33 | 19:59.5 | 2.3 | E | Every kid starts out with the rent paid. | ⇐ Neugeborenenstation: jedes Bettchen steht auf einem kleinen Stück goldenen Bodens, RENT PAID | N* |
 | 6.34 | 20:01.8 | 3.0 | E | No office, no form, no waiting room. | Hinter der Scheibe rollen Schalter, Formular und Wartezimmerstühle aus dem Bild | B |
 | 6.35 | 20:04.8 | 5.4 | S | Somebody finally spends ten years on a disease that's too rare to make anyone a dime. | ⇐ Ein Fläschchen mit dem Schild RARE im Labor | N |
-| 6.36 | 20:10.1 | 2.1 | S | The shopping carts come out of the river. | ⇐ Fluss im Morgenlicht: Leute ziehen Einkaufswagen heraus, tropfend, in einer Reihe | N |
+| 6.36 | 20:10.1 | 2.1 | S | The shopping carts come out of the river. | ⇐ Vier ziehen große Einkaufswagen aus dem Fluss, in einem sitzt eine Ente | N |
 | 6.37 | 20:12.2 | 3.2 | S | Somebody paints the same horse for four years. | ⇐ Vier Leinwände mit Pferden, das echte Pferd steht gelangweilt Modell | N |
 | 6.38 | 20:15.4 | 3.4 | S | You take your sister out to dinner, and she asks what's wrong. | ⇐ Zwei am Tisch unter Tischlampe und Lichterkette | N |
-| 6.39 | 20:18.8 | 3.8 | S | Thanksgiving makes it all the way to the pie without politics. | ⇐ Eine Gabel zersticht die Sprechblase mit dem Rednerpult | N* |
+| 6.39 | 20:18.8 | 3.8 | S | Thanksgiving makes it all the way to the pie without politics. | ⇐ Ein Redner am Pult in der Sprechblase, eine Gabel zersticht sie | N* |
 | 6.40 | 20:22.6 | 2.9 | S | The little town gets a second band, sadly. | ⇐ die Kleinstadt: zweite Band gegenüber, beide spielen gegeneinander, Fenster gehen zu | N |
 | 6.41 | 20:25.5 | 5.5 | E | And when a machine learns a new job, everybody gets a cut, so the whole street opens a beer. | ⇐ Die Straße feiert, die Maschine bekommt für die neue Arbeit eine Kochmütze | N* |
 | 6.42 | 20:31.0 | 3.0 | S | And right about there, I heard myself. | Einer der Leute hält inne: du, mit der Flasche in der Luft | B |
@@ -514,20 +514,20 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | S.25 | 24:02.2 | 2.1 | S | He died in twenty twenty-one. | Notizbuch FRITHJOF BERGMANN auf der Kiste, darauf 2021 | B |
 | S.26 | 24:04.4 | 2.1 | S | You drive a truck, for example. | ⇐ die Landkarte wird deine Windschutzscheibe: du am Steuer eines Lkw | N |
 | S.27 | 24:06.5 | 2.5 | S | One morning, the truck leaves without you. | ⇐ derselbe Hof von außen am Morgen: Der Lkw rollt ohne dich los | N* |
-| S.28 | 24:09.1 | 3.7 | S | It backs out of the yard on its own, a little better than you do it. | Der Lkw frontal, rückwärts genau durch das enge Hoftor | B |
+| S.28 | 24:09.1 | 3.7 | S | It backs out of the yard on its own, a little better than you do it. | Du winkst den Lkw ein, er klappt im engen Tor die Spiegel an, du kratzt dich am Hinterkopf | B |
 | S.29 | 24:12.8 | 1.5 | E | Your money comes anyway. | Der Umschlag liegt schon im Kasten am Hoftor | B |
 | S.30 | 24:14.2 | 1.6 | S | So you sleep. | ⇐ dein Zimmer mittags, Vorhang halb zu, deine Stiefel stehen auf einem Kissen | N |
 | S.31 | 24:15.8 | 5.8 | S | Then you fix the faucet, and the gate, and everything else in the house that's been broken for years. | ⇐ eine lange Fahrt durch das aufgeklappte Haus, drei Beats: Wasserhahn, Gartentor, dann alles andere; hinter dir wird jedes Ding heil | N |
-| S.32 | 24:21.7 | 5.2 | S | At some point you're standing in the hallway with a screwdriver, and there's nothing left to fix. | Am Ende der Fahrt der Flur: du, der Schraubenzieher, alles gerade | B* |
+| S.32 | 24:21.7 | 5.2 | S | At some point you're standing in the hallway with a screwdriver, and there's nothing left to fix. | ⇐ Du trittst im Flur aus dem letzten Zimmer, die Tür fällt hinter dir zu | B* |
 | S.33 | 24:26.8 | 2.7 | S | That scares me more than the taxes do. | ⇐ der Flur wird länger und länger, du kleiner | N* |
-| S.34 | 24:29.5 | 4.1 | S | When you didn't show up at the loading dock, somebody called and yelled at you. | ⇐ am hinteren Ende die Laderampe von früher: ein Telefonhörer, aus dem Zacken kommen | N |
+| S.34 | 24:29.5 | 4.1 | S | When you didn't show up at the loading dock, somebody called and yelled at you. | ⇐ Gezackte Schallwellen laufen aus dem Hörer über die Rampe, die gestrichelte Gestalt zuckt | N |
 | S.35 | 24:33.6 | 1.5 | S | Now nobody yells. | Der Hörer hängt still am Kabel | B |
 | S.36 | 24:35.0 | 3.9 | E | So whatever Bergmann was doing in Flint, I'd want that in the plan. | ⇐ Letzte Zeile der Rechnung in Handschrift: someone who asks | N |
 | S.37 | 24:39.0 | 4.5 | S | Somebody who finds you in that hallway, and has time, and asks. | ⇐ zurück im Flur: Jemand (Petrol-Grau) stellt zwei Kisten hin und setzt sich | N* |
 | S.38 | 24:43.4 | 2.8 | S | My guess is, you'd come up with something. | Du setzt dich, der Schraubenzieher liegt auf dem Boden | B |
 | S.39 | 24:46.2 | 4.6 | S | I had to think of those two strangers at one in the morning, fighting about a shower door. | ⇐ Aus zwei vollen Sprechblasen werden die zwei Fenster um 1 AM | N |
 | S.40 | 24:50.8 | 1.6 | E | Nobody paid them for that. | Neben jedem Fenster ein leeres Lohntütchen | B |
-| S.41 | 24:52.5 | 3.0 | S | It just drove them nuts that the thing leaks. | Ein Tropfen fällt von einer Duschtür, beide zeigen darauf | B* |
+| S.41 | 24:52.5 | 3.0 | S | It just drove them nuts that the thing leaks. | Beide schieben ihr Fenster auf, lehnen sich heraus und zeigen auf den Tropfen | B* |
 | S.42 | 24:55.4 | 2.9 | S | Now imagine a company full of those two. | ⇐ der Tropfen wird die Glaskuppel, darunter arbeiten viele Paare an verschiedenen Dingen | N |
 | S.43 | 24:58.4 | 5.9 | S | The woman at the next desk had an idea about the seal last night, and she's been waiting since seven to show you. | ⇐ die Frau am Nachbartisch (Türkisgrau) hält dir ein Dichtungsgummi wie einen Fund hin, die Sonne steht noch tief: SINCE 7:00 | N |
 | S.44 | 25:04.3 | 5.8 | W | Everybody in the building is there because they want to be, and you get to walk into that on a Monday morning. | ⇐ das Gebäude von außen im Morgenlicht: Leute strömen von überall hinein, jeder aus eigener Richtung, keine Stechuhr; du trittst über die Schwelle | N* |

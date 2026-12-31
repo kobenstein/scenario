@@ -35,3 +35,7 @@
 **Nach Kritik G** (Sekunden) 1003,2 / 1003,5 / 1003,9 Zettel landen · 1004,7 / 1005,1 Wände · 1009,0 / 1009,5 / 1009,8 Antworten · 1010,7 bis 1013 Säge, Zollstock, Hammer · 1013,8 / 1014,0 / 1014,3 Bretter · 1057,1 bis 1057,6 Barren platzen · 1057,7 bis 1058,0 Diele kippt · 1061,0 bis 1061,7 Säule wird geschoben · 1064,3 bis 1065,2 Zettel in die Urne · 1083,9 bis 1084,9 Stift · 1084,8 bis 1085,8 Pinsel · 1085,8 Lampe
 
 **Nach Kritik I** 7.05 Papier herabgezogen 20:55,5 · 7.14 sechs Schüsseln ab 21:22,7 alle 0,13 s · 7.19 Schere von „puts“ bis „shorter“, 21:38,4 zurück · 7.25 zehn Türen rollen heran 21:52 bis 21:56 · 7.37 die drei tauchen auf 22:27,9 · 7.41 Bleistift schreibt drei Zeilen mit Absetzen
+
+**Nach Kritik H** (Sekunden) 5.116 Schritte 1107,6 bis 1109,7, Schulterzucken 1110,0 · 5.120 Fäuste 1122,7, Stampfen bis 1123,8 · 5.121 Taschen fallen 1125,2 und 1125,35 (Aufprall je 0,4 später), Münzen 1126,5 bis 1127,9 · 6.14 F vom Haken 1160,85 · 6.23 Schlüssel hält 1182,8, Tasche 1183,3, Tuch ab 1183,5, Glanz 1184,1 · 6.31 Schild fällt 1197,6 · 6.32 Auftauchen 1198,1, Bisse 1198,66 / 1199,08 / 1199,5 · 6.36 Wasser und Seil 1210,1 bis 1212, Ente · 6.39 Blase platzt 1221,13 · 6.41 Türen und Schritte ab 1228,0
+
+**Nach Kritik J** S.28 Spiegel ein 24:09,7 und aus 24:10,7 · S.32 Zimmertür zu 24:22,4 · S.41 Laptop und Scheibe 24:52,4 bis 24:52,9
