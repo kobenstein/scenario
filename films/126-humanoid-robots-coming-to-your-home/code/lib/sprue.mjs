@@ -109,7 +109,7 @@ export function sprueAt(x, y, w, parts = FOUR) {
   const cells = Object.fromEntries(parts.map((name, i) => [name, [x + k * (-wide / 2 + BAR + CELL.w / 2 + i * (CELL.w + BAR)), y + k * (-high / 2 + HEAD + CELL.h / 2)]]));
   return { k, w, h: k * high, wide, high, cells };
 }
-const rod = (c, x0, y0, x1, y1, thick = BAR, grown = 1) => { // a round rod, light from the upper left
+export const rod = (c, x0, y0, x1, y1, thick = BAR, grown = 1) => { // a round rod, light from the upper left
   if (grown <= 0) return;
   const [ex, ey] = [mix(x0, x1, grown), mix(y0, y1, grown)];
   const lying = Math.abs(x1 - x0) > Math.abs(y1 - y0);

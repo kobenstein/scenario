@@ -1,7 +1,7 @@
 // Part 3, 3.01 to 3.48: who may look. The board that turns in the rain, the door you open or don't, seven thousand strangers, and a thing on two legs that can fall.
 import { bk, lin, mix, s2, spring, xo } from '../../../../bausatz/index.mjs';
 import { endlessWall } from '../lib/doorwall.mjs';
-import { backstage, between, chainDoor, chestLook, dispenser, faded, homeInChest, placed, quietVacuum, READ_THIS, ringer, sandwichMan, sendAway, steering, strangers, subscribe, youInside } from '../lib/s3_parts.mjs';
+import { atTheFoot, backstage, besideHim, between, chainDoor, chestLook, dispenser, faded, fullOfStrangers, gravity, heHangs, homeInChest, legsCanWait, LEGGED, oneDoor, placed, pushPuppets, quietVacuum, READ_THIS, ringer, sameCeiling, sandwichMan, sendAway, stateLine, steering, strangers, subscribe, vault, whyOpen, youHang, youInside } from '../lib/s3_parts.mjs';
 
 const TAU = 2 * Math.PI;
 /** When a word is said, counted from the start of a row on */
@@ -147,5 +147,106 @@ export default () => [
       const [homes, cameras, mics, four, land] = [said(s, '3.25', 'homes'), said(s, '3.25', 'cameras'), said(s, '3.25', 'microphones'), said(s, '3.26', 'twenty-four'), said(s, '3.26', 'countries')];
       strangers(ctx, t, { rise: 0.06 * lin(s.a, four, t) + 0.94 * lin(four - 0.55, four + 0.45, t), there: lin(s.a - 0.1, homes, t), live: lin(cameras - 0.1, cameras + 0.8, t), hears: t - mics, count: lin(four + 0.2, land + 0.1, t) });
     },
+  },
+  {
+    id: '3.27',
+    draw(ctx, t, s) {
+      const [broken, just, wide, shut, since] = [said(s, '3.27', 'broken'), said(s, '3.28', 'just'), said(s, '3.28', 'open'), said(s, '3.29', 'shut'), said(s, '3.29', 'since')];
+      const gives = s.r('3.28') - 0.02; // the wood gives way under the first touch
+      const slam = shut + 0.06;
+      const tap = (at, back, deep) => { const u = lin(at - 0.16, at, t); const v = lin(at, at + 0.2, t); return u < 1 ? (back + deep) * (u * u) : (back + deep) * (1 - s2(v)); };
+      const out = s2(lin(slam - 0.5, slam - 0.12, t));
+      const dx = -130 + tap(gives, 130, 0) + tap(just + 0.12, 60, 160) + tap(wide + 0.12, 60, 160) - 60 * out + (t > slam ? tap(since - 0.02, 190, 0) + tap(since + 0.3, 190, 0) : 0);
+      const [inn, knocked] = [lin(gives, gives + 0.62, t), t - slam];
+      oneDoor(ctx, t, {
+        open: t < slam ? (bk(inn, 0.9)) * (1 - lin(slam - 0.17, slam, t) ** 2) : 0,
+        fist: [dx, 14 * Math.sin(1.6 * t) * 0.3], lift: s2(lin(s.a - 0.15, broken - 0.1, t)),
+        leaves: t - gives - 0.05, fallen: knocked >= 0 ? knocked : -1, jolt: knocked >= 0 ? Math.exp(-7 * knocked) * Math.cos(46 * knocked) : 0, zoom: 1.02,
+      });
+    },
+  },
+  {
+    id: '3.30',
+    draw(ctx, t, s) {
+      const [locked, law] = [said(s, '3.30', 'locked'), said(s, '3.30', 'law')];
+      const turn = -((5 * TAU) / 12) * (1 - s2(lin(s.a - 0.3, locked - 0.12, t)));
+      const shot = (i) => xo(lin(locked - 0.06 + 0.018 * i, locked + 0.12 + 0.018 * i, t));
+      const since = t - locked - 0.1;
+      vault(ctx, t, { turn, shot, law: s2(lin(law - 0.1, law + 0.35, t)), jolt: since > 0 ? Math.exp(-9 * since) * Math.cos(50 * since) : 0, near: lin(s.a, s.b, t) });
+    },
+  },
+  {
+    id: '3.31',
+    draw(ctx, t, s) {
+      const [depends, state] = [said(s, '3.31', 'depends'), said(s, '3.31', 'state')];
+      stateLine(ctx, t, { roll: s2(lin(s.a - 0.35, state - 0.12, t)), open: lin(state - 0.02, state + 0.3, t), near: lin(s.a, s.b, t), depends });
+    },
+  },
+  {
+    id: '3.32',
+    draw(ctx, t, s) {
+      const [law, grav, tile, feet, go, out] = [said(s, '3.32', 'law'), said(s, '3.32', 'gravity'), said(s, '3.33', 'tile'), said(s, '3.33', 'feet'), said(s, '3.33', 'go'), said(s, '3.33', 'out')];
+      const lets = grav - 0.32;
+      const lands = tile - 0.12;
+      gravity(ctx, t, { heavy: lin(law, lets, t), fall: lin(lets, lands, t) ** 1.75, hit: t - lands, step: lin(feet - 0.3, go - 0.12, t), slip: t - out + 0.12 });
+    },
+  },
+  {
+    id: '3.34',
+    draw(ctx, t, s) { const [half, second] = [said(s, '3.34', 'half'), said(s, '3.34', 'second')]; youHang(ctx, t, { words: lin(half - 0.1, second, t), near: lin(s.a, s.b, t) }); },
+  },
+  {
+    id: '3.35',
+    draw(ctx, t, s) { const half = said(s, '3.35', 'half'); heHangs(ctx, t, { grow: s2(lin(half - 0.6, s.b, t)), near: lin(s.a, s.b, t) }); },
+  },
+  {
+    id: '3.36',
+    draw(ctx, t, s) { const [name, who] = [said(s, '3.36', 'Evans'), said(s, '3.36', 'underneath')]; atTheFoot(ctx, t, { sway: (0.025 + 0.03 * lin(who - 0.6, who + 0.5, t)) * Math.sin(2.1 * (t - s.a)), name: lin(name - 0.2, name + 0.15, t), near: lin(s.a, s.b, t) }); },
+  },
+  {
+    id: '3.37',
+    draw(ctx, t, s) {
+      const [press, stop, wheels, freezes] = [said(s, '3.37', 'Press'), said(s, '3.37', 'stop'), said(s, '3.37', 'wheels'), said(s, '3.37', 'freezes')];
+      const [again, walks, falls, on, patient] = [s.r('3.38'), said(s, '3.38', 'walks'), said(s, '3.38', 'collapses'), s.T.G('on', undefined, said(s, '3.38', 'collapses')), said(s, '3.38', 'patient')];
+      const go = s2(lin(wheels - 0.5, again + 0.4, t));
+      const slack = (at, dur) => { const u = lin(at, at + dur, t); return u * u * (1 + 0.12 * Math.sin(9 * Math.max(0, t - at - dur)) * Math.exp(-5 * Math.max(0, t - at - dur))); };
+      const still = 1 - lin(freezes - 0.55, freezes - 0.4, t);
+      pushPuppets(ctx, t, {
+        cam: mix(mix(960, 890, lin(s.a, wheels, t)), 1640, s2(lin(walks + 0.15, falls - 0.15, t))), zoom: mix(1, 1.04, go),
+        first: { way: lin(s.a - 0.1, press + 0.35, t) * (1 - lin(again - 0.5, again - 0.05, t)), pressed: s2(lin(stop - 0.05, stop + 0.12, t)) },
+        roll: 40 * Math.sin(3.4 * (t - s.a)) * still,
+        second: { way: lin(again - 0.1, walks - 0.25, t), pressed: s2(lin(walks - 0.05, walks + 0.1, t)) },
+        fold: [slack(falls - 0.05, 0.3), slack(falls + 0.1, 0.36), slack(on - 0.22, 0.42), slack(on + 0.1, 0.45)],
+        wobble: 0.03 * Math.sin(3.1 * t) * (1 - lin(falls - 0.1, falls + 0.3, t)) + 0.05 * Math.sin(7 * (t - walks)) * lin(walks, falls, t) * (1 - lin(falls - 0.1, falls + 0.2, t)),
+        quote: lin(falls - 0.75, falls - 0.1, t), lines: [falls, said(s, '3.38', 'anything'), said(s, '3.38', 'including'), patient - 0.1].map((at) => lin(at - 0.1, at + 0.15, t)), signed: lin(patient + 0.05, patient + 0.35, t),
+      });
+    },
+  },
+  { id: '3.39', draw(ctx, t, s) { const [w, p] = [said(s, '3.39', 'Henry'), said(s, '3.39', 'patient')]; const up = s2(lin(w - 0.1, p + 0.1, t)); atTheFoot(ctx, t, { there: 0, shadow: 0.02 + 0.98 * up, dim: up, near: lin(s.a, s.b, t) }); } },
+  { id: '3.40', draw(ctx, t, s) { const [more, twenty] = [said(s, '3.40', 'more'), said(s, '3.40', 'twenty')]; const turns = [s.a + 0.35, more - 0.12, twenty + 0.05]; sameCeiling(ctx, t, { which: turns.reduce((sum, at) => sum + lin(at, at + 0.52, t), 0), words: lin(more - 0.1, more + 0.3, t), near: lin(s.a, s.b, t) }); } },
+  {
+    id: '3.41',
+    draw(ctx, t, s) {
+      const [step, aside, robot, wheels] = [said(s, '3.41', 'step'), said(s, '3.41', 'aside'), s.r('3.42'), said(s, '3.42', 'wheels')];
+      const off = (at) => 3.6 * lin(at, at + 0.75, t) ** 1.8;
+      besideHim(ctx, t, { gone: { slippers: off(step - 0.35), table: off(step - 0.1), stool: off(aside - 0.2) }, come: lin(robot + 0.05, wheels - 0.1, t), reach: s2(lin(wheels - 0.35, wheels + 0.35, t)), near: s2(lin(robot - 0.4, wheels, t)) });
+    },
+  },
+  { id: '3.43', draw(ctx, t, s) { const wait = said(s, '3.43', 'wait'); legsCanWait(ctx, t, { sag: bk(lin(wait - 0.1, wait + 0.35, t), 2), near: lin(s.a, s.b, t) }); } },
+  {
+    id: '3.44',
+    draw(ctx, t, s) {
+      const [controls, hands, full, dark, behind, falls, second, you] = [said(s, '3.44', 'controls'), said(s, '3.45', 'strangers'), said(s, '3.45', 'hands'), said(s, '3.46', 'one'), said(s, '3.46', 'behind'), said(s, '3.47', 'falls'), said(s, '3.47', 'on'), said(s, '3.47', 'you')];
+      const away = s.r('3.47');
+      fullOfStrangers(ctx, t, {
+        near: 0.06 * lin(s.a, hands, t) + 0.94 * s2(lin(hands - 0.75, full - 0.1, t)) + s2(lin(dark - 0.75, behind - 0.15, t)) + 0.05 * lin(behind, away, t),
+        steer: xo(lin(s.a + 0.95, controls + 0.1, t)), hands: lin(hands - 0.55, full - 0.05, t), full: lin(hands - 0.05, full + 0.6, t),
+        leans: s2(lin(dark, away, t)), back: s2(lin(away - 0.1, falls + 0.05, t)), tip: 1.32 * lin(falls - 0.05, you + 0.45, t) ** 1.7,
+      });
+    },
+  },
+  {
+    id: '3.48',
+    draw(ctx, t, s) { const [open, door] = [said(s, '3.48', 'open'), said(s, '3.48', 'door')]; whyOpen(ctx, t, { up: s2(lin(s.a + 0.3, open - 0.05, t)), out: lin(door + 0.55, door + 1.15, t), dark: s2(lin(door + 0.9, s.a + 3.3, t)) }); },
   },
 ];
