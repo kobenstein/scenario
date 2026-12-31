@@ -519,9 +519,9 @@ export function halbebilanz(ctx, t, cam, { pegel, strahl = 0.5, m = [0, 0, 0], d
 }
 
 // ════ 7.14 bis 7.17 · dieselbe Person auf vier Fotos ════
-export const FOTO7 = [[340, 1], [980, 1], [1720, 1], [2340, 1]].map(([x]) => ({ x, y: 420, w: 480, h: 600 }));
+export const FOTO7 = [[340, 1], [980, 1], [1720, 1], [2470, 1]].map(([x]) => ({ x, y: 420, w: 480, h: 600 }));
 const ALT7 = [
-  { h: 500, look: KIND, hair: 'short', y: 0 },
+  { h: 420, look: KIND, hair: 'short', y: 120 },
   { h: 640, look: { ...KIND, coat: LOOK.slate.coat }, hair: 'short', grau: 0.12 },
   { h: 640, look: { ...KIND, coat: ['#2f6a78', '#a4e0dc', '#14304c'], hair: '#8a86a8' }, hair: 'short', grau: 0.6 },
   { h: 610, look: { ...KIND, coat: ['#6a4a86', '#dcb8f0', '#2a1c4a'], hair: '#e4e0ee' }, hair: 'short', grau: 1 },
@@ -534,7 +534,7 @@ const fotobild = (i) => art(`G foto ${i}`, 480, 600, (c) => {
   if (i === 2) { form(c, rund(40, 60, 150, 200, 6), '#5a7a88', sh(40, 60, 190, 260, '#c4d8d0', 0.6)); form(c, kasten(330, 0, 90, 600), '#6a8a90', sh(330, 0, 420, 0, '#c8dcd0', 0.6)); }
   if (i === 3) { form(c, kreis(380, 130, 70), '#ffe8c0'); form(c, (q) => blob(q, [[-20, 520], [200, 470], [500, 510], [520, 620, 1], [-20, 620, 1]]), '#6a4a86'); }
   const p = ALT7[i];
-  personF(c, 240, p.h * 1.62 + 46, p.h * 1.62, { t: 0, look: p.look, hair: p.hair, arms: 'down', nod: 0.05, turn: [0.15, -0.1, 0.12, -0.12][i], l: 1, r: 0.35 });
+  personF(c, 240, p.h * 1.62 + 46 + (p.y ?? 0), p.h * 1.62, { t: 0, look: p.look, hair: p.hair, arms: 'down', nod: 0.05, turn: [0.15, -0.1, 0.12, -0.12][i], l: 1, r: 0.35 });
 }, 1.3);
 const fotorueck = () => art('G fotorueck', 480, 600, (c) => { form(c, kasten(0, 0, 480, 600), '#d9c2a0', sh(480, 600, 100, 100, '#9a7a7c', 0.7), sh(0, 0, 200, 200, '#f4e4c4', 0.7)); for (let k = 0; k < 3; k++) strich(c, [[60, 420 + k * 44], [420 - 60 * k, 420 + k * 44]], rgba('#7a5a6a', 0.4), 4); }, 1);
 const flurwand = () => memo('G flurwand', () => plate(2500, 1500, (x, y) => clamp(0.14 + 0.8 * Math.exp(-(((x - 1000) / 900) ** 2 + ((y - 520) / 520) ** 2)) + 0.05 * (Math.floor(x / 62) % 2)), [[0, '#1e1c54'], [0.35, '#463c86'], [0.7, '#8a6a9c'], [1, '#e2b49c']], { grain: 0.3, seed: 840 }));
@@ -582,7 +582,7 @@ export function fotowand(ctx, t, cam, { dreh = 1, da = [1, 1, 1, 1], schild = [1
       }
     }
     // Hähne an der Wand: ganz zu, halb zu
-    for (const [i, hx, auf] of [[1, 1330, 0], [3, 2030, 0.5]]) { const b = plan[i]; if (b > 0) hahn(c, hx, mix(-300, 640, bk(clamp(b), 1.2)), 300, { ansicht: 'vorn', auf, t, fall: 330, licht: -1, dreh: i === 1 ? 1.5 * s2(b) : 0.6, tropfen: 0 }); }
+    for (const [i, hx, auf] of [[1, 1330, 0], [3, 2095, 0.5]]) { const b = plan[i]; if (b > 0) hahn(c, hx, mix(-300, 640, bk(clamp(b), 1.2)), 300, { ansicht: 'vorn', auf: auf * s2(lin(0.75, 1, b)), t, fall: 330, licht: -1, dreh: i === 1 ? 1.5 * s2(b) : 0.6, tropfen: 0 }); }
   });
 }
 
@@ -647,7 +647,7 @@ export function griffwand(ctx, t, cam, { fahrt = 0, auf = 0, weg = 0 }) {
 }
 
 // ════ 7.19 · hinter dem Kühlschrank, dann mit dem Gas hinauf bis zum Schirm am Himmel ════
-export const HIMMEL7 = { schirm: -1760, loch: 1090, sonne: [1090, -2560, 180], dach: -770, du: [1120, -792] };
+export const HIMMEL7 = { schirm: -1760, loch: 1090, sonne: [1090, -2095, 150], dach: -770, du: [1120, -750] };
 const schlange = () => { const p = []; for (let i = 0; i < 9; i++) { const y = 190 + i * 74; const [von, bis] = i % 2 ? [520, 1330] : [1330, 520]; p.push([von, y], [bis, y]); if (i < 8) for (let k = 1; k < 9; k++) { const a = -Math.PI / 2 + (Math.PI * k) / 9; p.push([bis + (i % 2 ? 1 : -1) * 37 * Math.cos(a), y + 37 + 37 * Math.sin(a)]); } } return p; };
 const rohrweg = () => memo('G rohrweg', () => resample(schlange(), 800).slice(0, 711));
 const nachthimmel = () => memo('G nachthimmel', () => plate(1000, 1100, (x, y) => clamp(1 - y / 1000 + 0.08 * Math.sin(x * 0.01)), [[0, '#2a2b70'], [0.35, '#1a2066'], [0.62, '#24409a'], [0.72, '#6a6ab8'], [0.86, '#e09a70'], [1, '#ffd890']], { grain: 0.3, seed: 860 }));
@@ -665,7 +665,13 @@ export function kuehlwelt(ctx, t, cam, { gas = 0, loch = 0, strahl = 0, duckt = 
     const hoch = (x) => HIMMEL7.schirm + ((x - 1000) / 2300) ** 2 * 260 + 6 * Math.sin(x * 0.004 + t);
     const halb = 330 * loch;
     for (let i = 0; i < 13; i++) { const x = -500 + i * 265; if (Math.abs(x - HIMMEL7.loch) < halb + 30) continue; const y = hoch(x); const v = (t * 0.8 + i * 0.37) % 1; const a = [mix(sx, x, 0.18), mix(sy, y, 0.18)]; const p = (q) => [mix(a[0], x, q), mix(a[1], y - 30, q)]; strich(c, [p(v * 0.8), p(v * 0.8 + 0.2)], rgba('#ffe9a8', 0.75 * Math.sin(Math.PI * v)), 9); if (v > 0.7) halo(c, x, y - 20, 110, '#fff2c4', 0.8 * Math.sin((Math.PI * (v - 0.7)) / 0.3)); }
-    if (strahl > 0 && halb > 20) { form(c, [[HIMMEL7.loch - halb * 0.9, HIMMEL7.schirm], [HIMMEL7.loch + halb * 0.9, HIMMEL7.schirm], [HIMMEL7.loch + halb * 1.25, 400], [HIMMEL7.loch - halb * 1.05, 400]], rgba('#ffd98a', 0.5 * strahl), sh(0, HIMMEL7.schirm, 0, -500, '#fff4cc', 0.7 * strahl)); }
+    if (strahl > 0 && halb > 20) { // der Kegel kommt aus der Sonne, geht durch das Loch und wird nach unten breiter und weicher
+      const kegel = soft('G sonnenkegel', 2000, 2320, (k) => {
+        const g = k.createLinearGradient(0, 0, 0, 2300); for (const [q, v] of [[0, 0.9], [0.16, 0.8], [0.55, 0.55], [0.8, 0.3], [1, 0]]) g.addColorStop(q, `rgba(255,214,130,${v})`);
+        k.fillStyle = g; k.beginPath(); k.moveTo(890, 0); k.lineTo(1110, 0); k.lineTo(1290, 335); k.lineTo(1800, 2300); k.lineTo(200, 2300); k.lineTo(710, 335); k.closePath(); k.fill();
+      }, 22);
+      c.save(); c.globalCompositeOperation = 'screen'; c.globalAlpha *= strahl; const kb = 2000 * loch; c.drawImage(kegel, HIMMEL7.loch - kb / 2, sy, kb, 2320); c.restore();
+    }
     for (const s of [-1, 1]) {
       const kante = HIMMEL7.loch + s * halb;
       const biss = Array.from({ length: 9 }, (_, i) => [kante + s * (halb > 4 ? 26 + 30 * Math.sin(i * 2.4 + s + t * 0.7) : 0), hoch(kante) - 40 + i * 10]);
@@ -764,7 +770,7 @@ export function sprungtuch(ctx, t, cam, { offen = 1, zug = 0, da = { china: 0, i
       strich(c, circlePts(0, 0, 118 * v, 60)  .map(([x, y]) => [x, y * 0.17 - 6]), '#a8623c', 4, { zu: true });
       c.restore();
     }
-    if (schild > 0) for (const [n, name] of [[LUECKE.china, 'CHINA'], [LUECKE.indien, 'INDIA']]) { const v = s2(clamp(schild * 2 - (name === 'INDIA' ? 1 : 0))); const o = ort(n); type(c, name, o.x, 864 + 18 * (1 - v), { size: 66, align: 'center', color: '#fff0cc', a: v }); }
+    if (schild > 0) for (const [n, name] of [[LUECKE.china, 'CHINA'], [LUECKE.indien, 'INDIA']]) { const v = s2(clamp(schild * 2 - (name === 'INDIA' ? 1 : 0))); const o = ort(n); type(c, name, o.x, 864 + 18 * (1 - v), { size: 74, align: 'center', color: '#fffaf0', a: v }); }
   });
 }
 
@@ -841,7 +847,7 @@ const HAENDE7 = [
 ];
 const muenze = (c, x, y, r, w) => { c.save(); c.translate(x, y); c.rotate(w * 0.4); const f = Math.max(0.25, Math.abs(Math.cos(w))); form(c, oval(3, 4, r * f, r), '#8a4f1e'); form(c, oval(0, 0, r * f, r), P.g2, sh(-r, -r, r * 0.3, r * 0.3, '#fff8d0', 0.95), sh(r, r, 0, 0, '#a8621e', 0.7)); c.restore(); };
 /** gibt 0..1 = die Hände legen hinein · fuell · an(i) 0..1 = Kühlschrank i leuchtet · kelle 0..1 */
-export function topftisch(ctx, t, cam, { gibt = 0, fuell = 0.2, an = () => 0, kelle: ke = 0 }) {
+export function topftisch(ctx, t, cam, { gibt = 0, fuell = 0.2, an = () => 0, kelle: ke = 0, rinnt = 0 }) {
   layer(ctx, cam, 0.7, (c) => {
     legt(c, saal());
     form(c, kasten(-400, 560, 2800, 60), '#2a2360');
@@ -849,13 +855,18 @@ export function topftisch(ctx, t, cam, { gibt = 0, fuell = 0.2, an = () => 0, ke
       const x = 90 + i * 230; const u = an(i);
       form(c, rund(x, 210, 170, 360, 12), stufe('#3f3a7c', '#e8f2fa', u), sh(x - 5, 200, x + 100, 380, stufe('#7a6aa8', '#ffffff', u), 0.7), sh(x + 175, 575, x + 70, 400, stufe('#16154a', '#7fa4d4', u), 0.7));
       strich(c, [[x + 8, 330], [x + 162, 330]], rgba('#16154a', 0.6), 5); strich(c, [[x + 24, 360], [x + 24, 450]], stufe('#8a84b8', '#5a6aa8', u), 9); strich(c, [[x + 24, 255], [x + 24, 305]], stufe('#8a84b8', '#5a6aa8', u), 9);
-      if (u > 0) { halo(c, x + 85, 390, 240, '#cfeaff', 0.55 * u); strich(c, [[x + 85, 575], [x + 85, 640], [mix(x + 85, 960, 0.5), 690]], rgba('#ffd070', 0.8 * u), 8); }
+      if (u > 0) { halo(c, x + 85, 390, 240, '#cfeaff', 0.55 * u); }
     }
   });
   layer(ctx, cam, 1, (c) => {
     // der Boden des Saals, Dielen laufen auf uns zu, die Kühlschränke stehen darauf
     form(c, [[-500, 604], [2420, 604], [2900, 1300], [-900, 1300]], '#6a4468', sh(960, 660, 960, 900, '#ffcf8c', 0.85), sh(960, 1240, 960, 960, '#241a50', 0.75));
     for (let i = 0; i < 13; i++) { const v = i / 12; strich(c, [[mix(-300, 2220, v), 604], [mix(-2600, 4520, v), 1300]], rgba('#241a50', 0.4), 5); }
+    if (rinnt > 0) { // was die Kelle ausgießt, läuft als goldene Bahn an der Wand entlang, von ihr geht zu jedem Schrank ein Zweig
+      const q = s2(clamp(rinnt)); const [li, re] = [mix(1240, -80, q), mix(1240, 2000, q)]; halo(c, 1240, 648, 420, '#ffcf70', 0.6 * q, { flat: 0.2 });
+      for (const [f, b, d] of [['#8a4f1e', 26, 5], [P.g2, 20, 0], ['#fff4c0', 6, -4]]) { strich(c, [[li, 646 + d], [re, 646 + d]], f, b); for (let i = 0; i < 8; i++) { const x = 960 + (175 + i * 230 - 960) * 1.02; if (x > li && x < re) strich(c, [[x, 646 + d], [x, 600]], f, b * 0.8); } }
+      form(c, oval(1240, 648, 96 * q, 17 * q), P.g2, sh(1160, 630, 1240, 656, '#fff4c0', 0.9));
+    }
     form(c, oval(960, 760, 330, 34), rgba('#241a50', 0.55));
     halo(c, 960, 520, 620, '#ffcf70', 0.4 + 0.45 * fuell);
     const vorne = [];
@@ -1315,6 +1326,7 @@ export function rueckfahrt(ctx, t, u, opt) {
   const fensterY = HAUS7.y - 1020 * (HAUS7.w / HAUS7.je);
   const v = clamp((z - 1) / (1 / (HAUS7.w / HAUS7.je) - 1)) ** 0.16;
   const [px, py] = [mix(HAUS7.x, 960, s2(v)), mix(fensterY, 560, s2(v))];
+  opt = { ...opt, gras: 1 - s2(lin(1.15, 1.9, z)) };
   const cam = { x: (HAUS7.x - W / 2 - (px - W / 2) / z) / 1.34, y: (fensterY - H / 2 - (py - H / 2) / z) / 1.34, z: camz };
   if (z < 1.8) wannenbild(ctx, t, cam, opt);
   else { // im schnellen Teil der Fahrt in halber Auflösung: 45fach vergrößert kostet das Bild sonst Sekunden, und bei dem Tempo sieht es niemand
@@ -1322,7 +1334,11 @@ export function rueckfahrt(ctx, t, u, opt) {
   }
   const k = z * HAUS7.w / HAUS7.je;
   const a = s2(lin(1.25, 2.4, z));
-  if (a > 0) { ctx.save(); ctx.globalAlpha *= a; scaled(ctx, px, py, k, (c) => hausaussen(c, t, { morgen: opt.morgen })); ctx.restore(); }
+  if (a > 0) { ctx.save(); ctx.globalAlpha *= a; scaled(ctx, px, py, k, (c) => {
+    hausaussen(c, t, { morgen: opt.morgen });
+const m = Math.round(opt.morgen * 32) / 32; const f = stufe('#0b1140', '#453868', m); const g = c.createLinearGradient(0, 985, 0, 3700); g.addColorStop(0, f); g.addColorStop(0.5, f); g.addColorStop(1, rgba(f, 0)); // der Hügel unter dem Haus läuft nach unten in den nächsten aus
+    c.fillStyle = g; c.beginPath(); blob(c, [[-7000, 3700], [-4200, 2050], [-2200, 1190], [-1200, 990], [1300, 990], [2400, 1190], [4400, 2050], [7200, 3700]]); c.fill();
+  }); ctx.restore(); }
 }
 
 // ════ S.08, S.09 · die drei legen ihren Plan auf den Wannenrand, ihr Licht wird die Leiter ════
@@ -1389,15 +1405,24 @@ export function handrad(ctx, t, cam, { kind = 1, dreh = 0, greift = 0, schaut = 
     const [a, b] = [leiter10(0), leiter10(1)]; const n = [62, 38];
     for (const s of [-1, 1]) { const p = [[a[0] + s * n[0], a[1] + s * n[1]], [b[0] + s * n[0], b[1] + s * n[1]]]; strich(c, p, '#e8a83c', 21); strich(c, p, '#ffe9a4', 12); }
     for (let i = 0; i < 19; i++) { const m = leiter10(i / 18.5); strich(c, [[m[0] - n[0], m[1] - n[1]], [m[0] + n[0], m[1] + n[1]]], '#e8a83c', 17); strich(c, [[m[0] - n[0], m[1] - n[1] - 3], [m[0] + n[0], m[1] + n[1] - 3]], '#fff4cc', 8); }
-    const folge = [[0.34, LOOK.yellow, 'short'], [0.58, LOOK.plum, 'bob'], [0.82, MENGE[2].look, MENGE[2].hair], [1.06, MENGE[5].look, MENGE[5].hair]];
-    for (const [i, [ab, look, hair]] of folge.entries()) { const [x, y] = leiter10(kind * 0.9 - ab); const s = Math.sin(t * 4 + i * 2); mensch(c, look, x + 10, y + 70, 330, { t: t + i, hair, back: 1, amp: 0.5 * (1 - greift * 0.6), ph: t * 0.6 + i * 0.4, links: [[190, -800], [120 + 10 * s, -930 - 40 * s], -1.5], rechts: [[190, -800], [120, -930 + 40 * s], -1.5], l: 1, r: 0.4 }); }
-    const [kx, ky] = leiter10(kind * 0.9); const s = Math.sin(t * 4); const h = 380;
-    const [gx, gy] = [rx + r * 0.97 * Math.cos(Math.PI + 0.1 + dreh), ry + r * 0.97 * Math.sin(Math.PI + 0.1 + dreh)];
-    const lok = ([x, y]) => [(x - kx - 10) / h * 1000, (y - ky - 60) / h * 1000];
-    const ziel = lok([gx, gy]);
-    const klett = [[190, -790], [104, -960 + 46 * s]];
-    const rechts = [[mix(klett[0][0], (96 + ziel[0]) / 2 + 40, greift), mix(klett[0][1], (-770 + ziel[1]) / 2 + 50, greift)], [mix(klett[1][0], ziel[0] - 20, greift), mix(klett[1][1], ziel[1] + 10, greift)]];
-    kindHinten(c, kx + 10, ky + 60, h, { t, vorn: schaut, nod: -2.2 * schaut, amp: 0.7 * (1 - greift), ph: t * 0.64, arme: [[[-186, -780], [-108, -950 - 46 * s * (1 - greift)]], rechts], l: 1, r: 0.6 });
+    // jeder lehnt mit der Leiter und hält beide Holme: u = Fuß auf der Leiter, phi = Neigung, Hände in Tausendsteln der Größe
+    const holm = (u, side) => { const m = leiter10(u); return [m[0] + side * n[0], m[1] + side * n[1]]; }; const lang = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const steiger = (u, h, phi, mal) => {
+      const F = leiter10(u); F[1] += 0.07 * h;
+      const lok = ([x, y]) => { const [dx, dy] = [x - F[0], y - F[1]]; return [((dx * Math.cos(phi) + dy * Math.sin(phi)) / h) * 1000, ((-dx * Math.sin(phi) + dy * Math.cos(phi)) / h) * 1000]; };
+      const arm = (side, hub) => { const H7 = lok(holm(Math.min(1, u + ((0.9 + 0.06 * hub) * h) / lang), side)); return [[(side * 98 + H7[0]) / 2 + side * 74, (-760 + H7[1]) / 2 + 40], H7]; };
+      c.save(); c.translate(...F); c.rotate(phi); mal(arm, lok); c.restore();
+    };
+    const folge = [[0.43, LOOK.yellow, 'short'], [0.77, LOOK.plum, 'bob'], [1.1, MENGE[2].look, MENGE[2].hair]];
+    for (const [i, [ab, look, hair]] of folge.entries()) { const s = Math.sin(t * 3 + i * 2); steiger(kind * 0.9 - ab, 340, 0.43, (arm) => {
+      const [L, R7] = [arm(-1, s), arm(1, -s)]; mensch(c, look, 0, 0, 340, { t: t + i, hair, back: 1, amp: 0.5 * (1 - greift * 0.6), ph: t * 0.6 + i * 0.4, links: [[-L[0][0], L[0][1]], [-L[1][0], L[1][1]], -1.5], rechts: [...R7, -1.5], l: 1, r: 0.4 });
+    }); }
+    const s = Math.sin(t * 3.4); const wink = Math.sin(t * 5.2) * schaut;
+    steiger(kind * 0.82, 440, mix(0.43, 0.14, greift), (arm, lok) => {
+      const w = Math.PI + 0.5 + dreh; const ziel = lok([rx + r * Math.cos(w), ry + r * Math.sin(w)]); const mitte = (p, q, u) => p.map((e, i) => e.map((v, j) => mix(v, q[i][j], u)));
+      const amRad = [[(96 + ziel[0]) / 2 + 60, (-770 + ziel[1]) / 2 + 60], ziel]; const winkt = [[-214, -800], [-226 + 34 * wink, -985]];
+      kindHinten(c, 0, 0, 440, { t, vorn: schaut, nod: -2.2 * schaut, amp: 0.7 * (1 - greift), ph: t * 0.55, arme: [mitte(arm(-1, s), winkt, greift), mitte(arm(1, -s), amRad, greift)], l: 1, r: 0.6 });
+    });
   });
 }
 

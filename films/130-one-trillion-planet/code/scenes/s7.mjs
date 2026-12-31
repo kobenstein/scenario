@@ -74,7 +74,7 @@ export default (T) => {
   };
 
   // ── 7.14 bis 7.17 · Licht: warmer Flur · ohne Ton: dieselbe Person wird älter, je nachdem, wie weit der Hahn zu ist ──
-  const fotoCam = (t, s) => { const [w, h, a] = [s.w('around fifty'), s.r(R('With half of it')), s.w('almost eighty')]; return { x: glide(t, [[s.a - 0.6, -620], [s.a + 1.2, -590], [w + 0.1, -130], [h - 0.35, 60], [h + 1.3, 940], [a + 0.1, 1120], [s.b + 1, 1160]]), y: glide(t, [[s.a - 0.6, 6], [s.b + 1, -4]]), z: glide(t, [[s.a - 0.6, 1.02], [s.a + 1.2, 1.05], [w + 0.1, 1], [h + 1.3, 1], [s.b + 1, 1.03]]) }; };
+  const fotoCam = (t, s) => { const [w, h, a] = [s.w('around fifty'), s.r(R('With half of it')), s.w('almost eighty')]; return { x: glide(t, [[s.a - 0.6, -620], [s.a + 1.2, -590], [w + 0.1, -130], [h - 0.35, 60], [h + 1.3, 940], [a + 0.1, 1170], [s.b + 1, 1200]]), y: glide(t, [[s.a - 0.6, 6], [s.b + 1, -4]]), z: glide(t, [[s.a - 0.6, 1.02], [s.a + 1.2, 1.05], [w + 0.1, 1], [h + 1.3, 1], [s.b + 1, 1.03]]) }; };
   let fliegt = false; // im Übergang fehlt das erste Foto an der Wand
   const fotos = (ctx, t, s) => {
     const dreht = q4(lin(s.a + 0.8, s.a + 1.5, t)); const [w, g, u6, u8] = [s.w('around fifty'), s.r(R("That's with")), s.w('over sixty'), s.w('almost eighty')];
@@ -105,7 +105,7 @@ export default (T) => {
 
   // ── 7.24 · Licht: der Topf · ohne Ton: viele legen hinein, daraus gehen neue Kühlschränke an ──
   const topfCam = (t, s) => ({ x: 0, y: glide(t, [[s.a - 0.6, 60], [s.w('pot paid'), 10], [s.b + 1, 20]]), z: glide(t, [[s.a - 0.6, 1.26], [s.w('money and'), 1.06], [s.b + 1, 1.0]]) });
-  const topf7 = (ctx, t, s) => { const p = s.w('pot paid'); topftisch(ctx, t, topfCam(t, s), { gibt: lin(s.a - 0.1, s.a + 2.6, t), fuell: mix(0.12, 0.92, s2(lin(s.a + 0.6, s.a + 2.4, t))), an: (i) => s2(lin(p + 0.42 + 0.1 * i, p + 0.7 + 0.1 * i, t)), kelle: lin(p - 0.75, p + 1.0, t) }); };
+  const topf7 = (ctx, t, s) => { const p = s.w('pot paid'); topftisch(ctx, t, topfCam(t, s), { gibt: lin(s.a - 0.1, s.a + 2.6, t), fuell: mix(0.12, 0.92, s2(lin(s.a + 0.6, s.a + 2.4, t))), an: (i) => { const d = p + 0.4 + 0.55 * Math.abs(175 + 230 * i - 1240) / 1240; return s2(lin(d, d + 0.25, t)); }, kelle: lin(p - 0.95, p + 0.7, t), rinnt: lin(p + 0.2, p + 0.95, t) }); };
 
   const ringT = (ctx, t, s) => erdring(ctx, t, { x: 0, y: 0, z: mix(1.12, 1, s2(lin(s.a - 0.7, s.b + 0.6, t))) }, { zu: mix(0.12, 1, q4(lin(s.a - 0.3, s.w('country on') + 0.1, t))), hell: 0.7 + 0.3 * s2(lin(s.w('on Earth') - 0.1, s.w('on Earth') + 0.4, t)) });
 
@@ -134,16 +134,16 @@ export default (T) => {
     { id: R('Put an age'), draw: saum(fotos, 0.35), out: felderklapp({ lead: 0.45, dur: 1.15 }) },
     { id: R("But there's one"), draw: wand, out: (next, s) => portal({ A: (t) => feld(wandCam(t, s), 1, [KS.x + KS.w / 2, KS.y + 520, 400, 200]), B: (t) => feld(kuehlCam(t, next.s), 1, [935, 480, 1022, 640]), lead: 0.5, dur: 1.15, rad: 0.05 }) },
     { id: R('Refrigerators used'), draw: kuehl, fast: (s) => [[s.w('chemicals that'), s.w('ate a hole')]], out: (next, s) => schwenk({ dy: 1, lead: 0.55, dur: 1.3, saum: 560, bruecke: null }) },
-    { id: R('To heal it'), draw: saum(tuch, 0.65, 960, 420), out: (next, s) => portal({ A: () => [960, 540, 1920, 1350], B: (t) => { const [x, y, z] = imBild(tvCam(t, next.s), 0.9, TVFELD[0] - 22, TVFELD[1] - 5); return [x, y, 332 * z, 246 * z]; }, lead: 0.5, dur: 1.2, rad: 0.26 }) },
+    { id: R('To heal it'), draw: saum(tuch, 0.5, 960, 540), out: (next, s) => portal({ A: () => [960, 540, 1920, 1350], B: (t) => { const [x, y, z] = imBild(tvCam(t, next.s), 0.9, TVFELD[0] - 22, TVFELD[1] - 5); return [x, y, 332 * z, 246 * z]; }, lead: 0.5, dur: 1.2, rad: 0.26 }) },
     { id: R('If somebody had'), draw: saum(tv, 0.4), out: (next) => roehreaus({ ziel: (t) => imBild(topfCam(t, next.s), 1, TOPF7.x, 610), lead: 0.42, dur: 1.2 }) },
     { id: R('Then came a'), draw: saum(topf7, 0.3, 960, 620), out: (next, s) => ringwird({ A: (t) => { const [x, y, z] = imBild(topfCam(t, s), 1, TOPF7.x, 606); return [x, y, 150 * z, 24 * z]; }, B: () => [TUCH.bx, TUCH.by + 6, TUCH.brx, TUCH.bry], lead: 0.72, dur: 1.0 }) },
-    { id: R('China and India came'), draw: saum(voll, 0.65, 960, 420), out: planet({ boden: 850, lead: 0.22, dur: 1.35 }) },
+    { id: R('China and India came'), draw: saum(voll, 0.5, 960, 540), out: planet({ boden: 850, lead: 0.22, dur: 1.35 }) },
     { id: R('In the end, so did'), draw: ringT, out: schwenk({ dy: 1, lead: 0.12, dur: 1.1, saum: 480 }) },
     { id: R('Today, the world'), draw: saum(kellerbild, 0.35), out: tuerwisch({ lead: 0.45, dur: 1.1 }) },
     { id: R('And you still'), draw: saum(milch, 0.85, 900, 460), out: milchflut({ lead: 0.3, dur: 1.1 }) },
     { id: R('Susan Solomon'), draw: saum(eis, 0.65), out: schwenk({ dx: 1, lead: 0.5, dur: 1.15, saum: 620 }) },
     { id: R('She gives'), draw: saum(baenke, 0.2), out: openInto(rahmen7()) },
-    { id: R("This time it's"), draw: riese, screen: SCHIRM32, out: feuerwisch({ lead: 0.3, dur: 0.9 }) },
+    { id: R("This time it's"), draw: riese, screen: SCHIRM32, out: feuerwisch({ lead: 0.22, dur: 0.85 }) },
     { id: R("It's nearly"), draw: brand, out: pfeilerwisch({ lead: 0.22, dur: 1.0 }) },
     { id: R("But it didn't"), draw: dom, out: (next) => schaftwirdspalt({ spalt: (t) => { const [x, y, z] = imBild(next.cam(t, next.s), 1, VH.x + VH.w * 0.705, VH.y); return [x, y, 16 * z, VH.h * z]; }, lead: 0.55, dur: 1.35 }) },
   ];

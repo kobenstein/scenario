@@ -23,6 +23,7 @@
 | 30.12. | Kritik Station C | 1 | Opus 5.6, high | 342.610 |
 | 30.12. | Figuren Hook und 5.31 bis 5.33 | 1 | Opus 5.6, high | 286.876 |
 | 30.12. | Ton, Musik, Untertitel | 1 | Opus 5.6 | 328.648 |
+| 31.12. | Kritik Station G | 1 | Opus 5.6, high | 385.591 |
 
 ## fal
 Siehe [kosten.json](code/docs/kosten.json). Die Grenze von 20 Euro gilt nur für die Befragung der KIs (Lino, 30.12.).

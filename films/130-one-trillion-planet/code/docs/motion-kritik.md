@@ -750,3 +750,75 @@ Dateien: `scenes/s2.mjs`, `lib/s2_teile.mjs`. Nichts an anderen Stationen geänd
 | 2.48 | Winzige Maschine vor einem Berg aus CO₂ | trifft, Rauch etwas fest |
 | 2.49, 2.50 | Fast alle Fächer leuchten, im Spiegel stehen wir | trifft genau |
 | 2.51 | Einer nach dem anderen lässt das Seil los, eine verschränkt die Arme | trifft genau |
+
+## Station G, Runde 1
+
+Geprüft: 16:43 bis 19:28, Zeilen 7.01 bis 7.35, S.01 bis S.15 und das Endbild, dazu die Naht 6.36 → 7.01. Der Clip in 7.31 ist ein Platzhalter und nicht benotet. Grundlage: Vorschau in halber Größe ohne Ton, Bogen alle 0,5 s, alle 28 Übergänge als Streifen (jedes 3. Bild, S.06 Bild für Bild), Standbilder, zwei davon in 1080p.
+Werkzeuge vorher: `pruefen.mjs` 5 KANTE, 2 SCHRIFT, 5 KURZ · `pruefen.py` 6 Sprünge, 0 Blitze, 0 harte Schnitte, Bewegung Median 0,80 und p90 4,15, Stillstand 5,4 %, Helligkeit 91.
+Werkzeuge nachher: `pruefen.mjs` 4 KANTE, 0 SCHRIFT, 5 KURZ (Erklärung unten) · `pruefen.py` 3 Sprünge (alle harmlos: Kühlschranktür, Clip-Platzhalter, Blende um das Handrad), Bewegung 0,78 und 4,10, Stillstand 6,1 %, Helligkeit 92,7 (#123: 79 bis 90, der Morgen am Schluss ist hell).
+
+Die Noten standen fest, bevor etwas geändert wurde. Die zweite Spalte vergibt derselbe Kritiker nach seiner eigenen Ausbesserung, sie ist also nicht unabhängig.
+
+| | Note | nach der Ausbesserung |
+|---|---|---|
+| Bild zeigt den Satz | 8 | 8,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 7,5 | 8,5 |
+| Eigene Motive | 8,5 | 8,5 |
+| Bewegung und Kamera | 7,5 | 8 |
+| Übergänge | 8,5 | 8,5 |
+| Abwechslung | 8 | 8 |
+| **Gesamt** | **7,5** | **8** |
+
+**Nach der Ausbesserung Gesamt 8, kein Muss-Punkt offen.** Es trägt: die gestrickte Decke HALF über der Erde, das halbe Rad, das zum Handrad wird, die Menge mit dem Himmel als Sprungtuch, das Fenster, um das ein Zimmer altert, die Leiter zum Handrad.
+
+### Motiv-Abgleich
+Kein Treffer. Nahe dran: #126 hat eine endlose Wand aus Haustüren (hier Schranktüren mit Griffen, eine ist ein Kühlschrank), #120 ein Strickstück mit falscher Masche (hier eine Decke für die Erde), #129 einen Emailletopf THE POT (hier das feste goldene Zeichen dieses Films).
+
+### Die fünf schwächsten Szenen
+**1. S.10 bis S.12 Das Kind am Handrad · 18:59**
+Was stört: Alle auf der Leiter halten die Hände neben die Ohren, keiner hält sich fest. Das Kind steht neben dem Rad, statt es zu drehen. Das ist der Moment, der um das Abo bittet.
+Stattdessen: Jeder lehnt mit der Leiter und greift beide Holme. Das Kind ist größer, kommt auf „the window“ oben an, hat die rechte Hand am Radkranz, winkt mit der linken herunter und zieht das Rad auf „Subscribe“ mit. **Umgesetzt.**
+Code: `lib/s7_teile.mjs`, `handrad`; `scenes/ss.mjs`, `rad`
+
+**2. Endbild · 19:14 bis 19:28**
+Was stört: Die Wanne füllt das ganze Bild, zwei Kacheln hätten keinen Platz. Die Leute auf der Leiter sind Staubkörner.
+Stattdessen: Kamera weiter weg, ganze Wanne unten, oben freier Himmel für zwei Kacheln: links x 150 bis 690, rechts x 1230 bis 1770, je y 40 bis 344. Die Leute sind anderthalbmal so groß und stehen auf der Leiter. **Umgesetzt.**
+Code: `scenes/ss.mjs`, `endCam`, `ALLE`
+
+**3. 7.19 Das Loch im Himmel · 17:36**
+Was stört: Der Strahl ist ein beiger Block mit gerader Oberkante, er liest sich wie eine offene Tür. Die Sonne ist nicht zu sehen, du schwebst über dem Dach.
+Stattdessen: Die Sonne steht im Bild, ihr Lichtkegel geht durch das Loch bis aufs Dach, du stehst auf der Schräge. **Umgesetzt.**
+Code: `lib/s7_teile.mjs`, `kuehlwelt`, `HIMMEL7`
+
+**4. 7.24 Der gemeinsame Topf · 17:53**
+Was stört: Die Kelle gießt neben den Topf auf den Boden, dahinter gehen ohne Grund Kühlschränke an.
+Stattdessen: Was sie ausgießt, läuft als goldene Bahn an der Wand entlang, die Schränke gehen von dort nach außen an. **Umgesetzt.**
+Code: `lib/s7_teile.mjs`, `topftisch`, `rinnt`
+
+**5. S.06 Die Rückfahrt · 18:49**
+Was stört: Gras wird zu dicken Balken, das Haus schwebt.
+Stattdessen: keine Halme in der Nähe, das Haus steht auf einem Hügel. **Umgesetzt.**
+Code: `lib/s7_teile.mjs`, `rueckfahrt`; `lib/wanne.mjs`, neue Angabe `gras` (ohne Angabe wie bisher)
+
+### Muss
+Alle erledigt. Außer den fünf Szenen:
+- S.03 → S.04: Die Figur sprang im ersten Bild heller. Behoben, die KANTE ist weg.
+- 7.17: Der halbe Hahn lag auf zwei Fotos. Er hängt jetzt dazwischen, das Wasser läuft erst, wenn er hängt.
+- 7.14, 7.15: Mit 14 war die Person so groß wie mit 50. Jetzt ist sie kleiner.
+- 7.21: CHINA und INDIA waren zu dunkel. Größer und heller.
+- S.02: Beim Vorhang hielt sich das Kind die Ohren zu. Es greift jetzt über dem Kopf in die Bahnen.
+- S.07: Der blasse Mond blieb in der Morgensonne stehen. Bei „tap“ ist es jetzt ganz Morgen.
+
+### Bleibt von den Werkzeugen, angesehen und harmlos
+- KANTE 7.18 → 7.19 (19 Felder) und 7.19 → 7.20 (2 Felder): das ziehende Gas. Die Bewegung davor und danach ist gleich groß. 7.32 → 7.33 und S.06 → S.08: je ein Feld am unteren Rand.
+- KURZ 7.25, 7.26, 7.28, 7.32, 7.33: kurze Sätze, jedes Bild hat nur einen Gedanken. 7.32 hat durch einen kürzeren Übergang 0,1 s mehr.
+- Stillstand: nur der Clip-Platzhalter und der dunkle Anfang der Naht mit dem Zettel.
+
+### Kann
+- 7.19 → 7.20 und 7.25 → 7.26 rechnen langsam (gut 1 s je Bild), im Bild sieht man davon nichts.
+- 7.08: Der dunkle weiche Klotz unten rechts sagt nichts, er könnte weg.
+- 7.35: Der Topf steht schon bei „saints“ da. Erst auf „pot“ wäre er stärker.
+- Nach dem Einsetzen des echten Clips 7.30 → 7.31 → 7.32 noch einmal ansehen.
+
+### Bleibt so
+Decke und Knäuel · Rad mit Spinnennetz und der Zeiger zum Handrad · Fliesen als Zeitachse mit +10 und +20 YEARS · Fernsehladen HALF · Röhre, deren letzter Punkt in den Topf fällt · der Ring um die Erde · Milch wird Schnee · Kathedrale mit dem leuchtenden Topf · Vorhang, Fenster und das alternde Zimmer · die Leiter aus Licht · SUBSCRIBE, das zum Rad am Papiermodell wird.
