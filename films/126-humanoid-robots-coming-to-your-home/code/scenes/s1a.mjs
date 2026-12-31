@@ -1,7 +1,7 @@
 // Part 1a, 1.01 to 1.34: Turing is the person inside. What a robot at your door really brings along.
 import { at, bk, c3i, c3o, clamp, form, glide, H, halo, kf, lin, mix, mixHex, morph, P, q4, ring, s2, scaled, sh, spring, type, W, xo } from '../../../../bausatz/index.mjs';
 import {
-  barsOnScreen, bathhouse, brochureAt, brochureCover, CHEST, coneOfLight, footprints, fortyHatches, fromTheBowl, heap, heat, heatPicture, heatScale, HOLE, hugAndHill, humanInside, inside, laterVisit, laundromat, LOO, nameTag, NEAR, nearScrub, onPage, onScreen, onThePath, onTheTiles, PORT, reader, rect, REST, rolling, scaleParts, splitAt, sweepAt, theShow, theVan, through, tilesTurn, tipOver, twoAndTwo, washOver, wetSlab,
+  barsOnScreen, bathhouse, betweenThem, brochureAt, brochureCover, CHEST, CLOSE, coneOfLight, footprints, fortyHatches, fromTheBowl, frontTwo, headPast, headRadius, heap, heat, heatPicture, heatScale, HOLE, hugAndHill, humanInside, inside, laterVisit, laundromat, lightSweep, looseHead, nameTag, NEAR, nearScrub, onPage, onScreen, onThePath, onTheTiles, overTheRim, PORT, reader, rect, REST, rolling, scaleParts, splitAt, sweepAt, theShow, theVan, through, tilesTurn, tipOver, twoAndTwo, washOver, wetSlab, YOU,
 } from '../lib/s1a_parts.mjs';
 import { ARM } from '../lib/robot.mjs';
 import { brush } from '../lib/things.mjs';
@@ -13,32 +13,25 @@ const said = (s, row, word) => s.T.G(word, undefined, s.r(row) - 0.3);
 // ── 1.01 to 1.03: the thumbnail ──
 function person(ctx, t, s) {
   const [isnt, person, steering, think] = [said(s, '1.01', "isn't"), said(s, '1.02', 'person'), said(s, '1.02', 'steering'), said(s, '1.03', 'think')];
-  const open = spring(t - person + 0.05, 1.5, 5.5);
-  const light = s2(lin(person, person + 0.5, t));
+  const read = s.r('1.03');
+  const v = t - isnt;
+  const off = v - 0.42; // from here on the tag falls
+  const back = s2(lin(isnt + 0.36, person - 0.02, t)); // the way back, until the picture of the thumbnail stands
   const hand = s2(lin(steering, steering + 0.32, t));
   const his = s2(lin(steering + 4 / 30, steering + 4 / 30 + 0.62, t));
-  const wave = t > s.r('1.03') ? Math.sin((t - s.r('1.03')) * 7) * s2(lin(s.r('1.03'), s.r('1.03') + 0.4, t)) : 0;
-  const push = s2(lin(s.r('1.03') - 0.2, s.r('1.04') + 0.3, t));
-  const turned = s2(lin(s.r('1.03') + 0.02, think + 0.05, t));
-  const v = t - isnt;
-  const off = v - 0.42;
+  const swing = (late) => Math.sin((t - read - late) * 7) * s2(lin(read + late, read + late + 0.4, t));
+  const fall = Math.max(0, off);
+  // he looks after the tag, then down to you, and when the man waves at you he glances at his own hand
+  const eyes = glide(t, [[isnt - 0.1, [0, 0]], [isnt + 0.3, [0, 5]], [isnt + 1.15, [3, 12]], [person - 0.2, [0, 10]], [person + 0.35, [0, 0]], [steering + 0.1, [0, 0]], [steering + 0.5, [9, 6]], [read, [2, 3]], [read + 0.5, [0, 7]]]);
+  const blink = Math.max(...[s.a + 0.55, person - 0.42, read + 0.95].map((at_) => Math.max(0, 1 - Math.abs(t - at_) / 0.1)));
   humanInside(ctx, t, {
-    cam: { x: 0, y: 0, z: mix(1.03, 1, s2(lin(s.a, person, t))) },
-    seam: s2(lin(isnt + 0.35, person - 0.15, t)), open, light, down: s2(lin(person + 0.12, person + 0.95, t)),
-    hand: hand, his, wave, text: [xo(lin(person - 0.05, person + 0.75, t)), xo(lin(steering - 0.05, steering + 0.75, t))],
-    tag: (c) => {
-      if (off > 1.25) return;
-      const fall = Math.max(0, off);
-      c.save();
-      c.beginPath();
-      c.rect(0, 0, W, 905);
-      c.clip();
-      nameTag(c, CHEST.x + 150 * Math.sin(fall * 4.4) * lin(0, 0.3, fall) + 60 * fall, CHEST.y + 30 * fall + 250 * fall ** 1.7, 420, {
-        curl: s2(lin(0, 0.5, v)), tilt: 0.42 * Math.sin(fall * 4.4), flat: 1 - 0.55 * Math.sin(fall * 5.2) ** 2, lift: 14 * s2(lin(0.1, 0.42, v)) + 90 * fall,
-      });
-      c.restore();
-    },
-    you: (c) => reader(c, 960, 1000, 170, t, { turned, l: 0.7 + 0.3 * light, r: 0.7 + 0.3 * light, shade: 0.35 }),
+    cam: { x: 0, y: mix(CLOSE.y, 0, back), z: Math.exp(mix(Math.log(CLOSE.z), 0, back)) },
+    seam: s2(lin(isnt + 0.35, person - 0.15, t)), open: spring(t - person + 0.05, 1.5, 5.5), light: s2(lin(person, person + 0.4, t)), down: s2(lin(person + 0.12, person + 0.85, t)),
+    hand, his, wave: swing(0), sway: swing(4 / 30), eyes, blink, text: [xo(lin(person - 0.05, person + 0.6, t)), xo(lin(steering - 0.05, steering + 0.6, t))],
+    tag: off > 1.42 ? null : (c) => nameTag(c, CHEST.x + (150 * Math.sin(fall * 4.4) * lin(0, 0.3, fall) + 60 * fall) / CLOSE.z, CHEST.y + (30 * fall + 336 * fall ** 1.95) / CLOSE.z, CHEST.w, { // by then it lies behind the edge
+      curl: s2(lin(0, 0.5, v)), tilt: 0.42 * Math.sin(fall * 4.4), flat: 1 - 0.55 * Math.sin(fall * 5.2) ** 2, lift: (14 * s2(lin(0.1, 0.42, v)) + 60 * fall) / CLOSE.z,
+    }),
+    you: (c) => reader(c, ...YOU, t, { turned: s2(lin(read + 0.02, think + 0.05, t)), l: 0.8, r: 0.8, shade: 0.35 }),
   });
 }
 
@@ -46,7 +39,7 @@ function person(ctx, t, s) {
 const brochureOpens = {
   k: 'fn', lead: 0.35, dur: 1.15,
   fn(ctx, u, before, after) {
-    const [bx, by, bw, bh] = brochureAt(960, 1000, 170);
+    const [bx, by, bw, bh] = brochureAt(...YOU);
     const grow = s2(lin(0, 0.96, u));
     const k = Math.exp(mix(Math.log(bh), Math.log(H), grow)); // height of the brochure now
     const flip = s2(lin(0.3, 0.95, u)) * Math.PI;
@@ -115,21 +108,18 @@ function warm(ctx, t, s) {
   const [dish, anyone, robot, felt] = [said(s, '1.06', 'dishwasher'), said(s, '1.06', 'anyone'), said(s, '1.06', 'customer'), said(s, '1.06', 'felt')];
   heatPicture(ctx, t, {
     machine: s2(lin(dish - 0.1, dish + 0.9, t)), place: lin(robot - 0.5, robot + 0.4, t), felt: s2(lin(felt - 0.25, felt + 1.15, t)),
-    ...((p) => ({ pan: p[0], zoom: p[1] }))(glide(t, [[s.a - 0.5, [-390, 1.3]], [anyone, [-330, 1.32]], [robot + 0.15, [330, 1.08]], [felt, [330, 1.1]], [s.b + 0.5, [300, 1.15]]])),
+    ...((p) => ({ pan: p[0], zoom: p[1] }))(glide(t, [[s.a - 0.5, [-515, 1.3]], [anyone, [-490, 1.32]], [robot + 0.15, [350, 1.03]], [felt, [350, 1.05]], [s.b + 0.5, [330, 1.09]]])), // the second pair only comes into the picture with the pan
   });
 }
 
 // ── 1.07 to 1.14: it scrubs, and three times the head falls off ──
 const work = (t, from, to) => s2(lin(from, from + 0.25, t)) * (1 - s2(lin(to - 0.12, to, t)));
-/** The patch of sun on the rim, in units of the toilet, and the camera */
-const sunAt = (t, s) => { const [slow, e] = [said(s, '1.08', 'slow'), s.r('1.09')]; return kf(t, [[s.r('1.07'), [640, -604]], [slow - 0.3, [410, -604], lin01], [slow + 0.75, [190, -604], s2], [e + 1, [120, -604], lin01]]); };
 const laterCam = (t, s) => { const [slow, e] = [said(s, '1.08', 'slow'), s.r('1.09')]; return { x: mix(-14, 26, lin(s.r('1.07'), e, t)), y: mix(6, 0, lin(s.r('1.07'), e, t)), z: mix(1.03, 1.07, s2(lin(slow - 0.5, e + 0.5, t))) }; };
+/** "It's slow work": he scrubs on and on in the same beat, and meanwhile the sun wanders through the whole bath */
 function later(ctx, t, s) {
-  const [visit, e] = [said(s, '1.07', 'later visit'), s.r('1.09')];
-  laterVisit(ctx, t, {
-    cam: laterCam(t, s),
-    clean: 0.05 + 0.3 * lin(s.a, e + 0.4, t) + 0.006 * Math.sin((t - s.a) * 9.4), spot: sunAt(t, s), rub: t - s.a, letters: lin(visit - 0.05, visit + 0.95, t),
-  });
+  const [visit, slow, e] = [said(s, '1.07', 'later visit'), said(s, '1.08', 'slow'), s.r('1.09')];
+  const sun = kf(t, [[s.a - 0.5, 0], [s.r('1.08') - 0.1, 0.13, lin01], [e + 0.35, 0.94, s2]]);
+  laterVisit(ctx, t, { cam: laterCam(t, s), suds: lin(s.a + 0.2, e + 0.3, t) ** 0.8, sun, late: s2(lin(slow - 0.1, e + 0.3, t)), rub: t - s.a, letters: lin(visit - 0.05, visit + 0.95, t) });
 }
 const lin01 = (x) => x;
 const pushes = (x) => x ** 1.5;
@@ -143,7 +133,6 @@ const near = (ctx, t, s) => nearScrub(ctx, t, scrubbing(t, s));
 function scrubbing(t, s) {
   const [takes, starts, scrub, falls, gone] = [said(s, '1.09', 'toilet brush'), said(s, '1.09', 'starts'), said(s, '1.09', 'scrub'), said(s, '1.09', 'falls'), said(s, '1.09', 'off')];
   const [pokes, back, on] = [said(s, '1.10', 'pokes'), said(s, '1.10', 'back'), said(s, '1.10', 'on')];
-  const wait = [NEAR.tip[0] + 40, NEAR.tip[1] - 6];
   const m = t - starts;
   const force = 0.8 * work(t, starts - 0.1, falls + 0.22) * (1 + 0.35 * lin(scrub, falls, t));
   const drop = t - falls;
@@ -165,7 +154,7 @@ function scrubbing(t, s) {
   let [tip, angle, loose] = [scrubbed(Math.max(0, m), force), NEAR.angle, 0];
   if (off) {
     const still_ = [end[0] + 62 * force * Math.sin(m * 15) * 0.2, end[1] + 62 * force * Math.sin(m * 15)];
-    const way = kf(t, [[falls, still_, lin01], [gone + 0.35, [end[0] + 60, end[1] - 70]], [pokes - 0.1, [neck[0] - 130, neck[1] - 170]], [pokes + 0.1, [neck[0] - 86, neck[1] + 6], xo], [back - 0.06, [neck[0] - 74, neck[1] - 120], s2], [on, neck, pushes]]);
+    const way = kf(t, [[falls, still_, lin01], [gone + 0.35, [end[0] + 60, end[1] - 70]], [pokes - 0.14, [neck[0] - 130, neck[1] - 170]], [pokes + 0.13, [neck[0] - 86, neck[1] + 6], s2], [back - 0.04, [neck[0] - 74, neck[1] - 120], s2], [on, neck, pushes]]);
     tip = t < gone ? still_ : way;
     angle = kf(t, [[gone, NEAR.angle], [pokes - 0.1, NEAR.angle - 1.2], [on - 0.04, REST_ANGLE, s2]]);
   } else if (t >= on) {
@@ -175,21 +164,28 @@ function scrubbing(t, s) {
     angle = mix(REST_ANGLE, NEAR.angle, up);
     loose = settles(t - on);
   }
-  const reach = 1 - s2(lin(takes - 0.35, takes + 0.02, t));
+  // it stands in its holder next to the toilet, the hand closes round it and lifts it out
+  const reach = 1 - s2(lin(takes - 0.36, takes + 0.02, t));
+  const lifting = t < starts - 0.08 && t < falls;
+  if (lifting) {
+    tip = kf(t, [[takes + 0.06, NEAR.cup], [takes + 0.18, [NEAR.cup[0], NEAR.cup[1] + 9], s2], [takes + 0.62, [NEAR.cup[0] + 8, 552], s2], [starts - 0.08, scrubbed(Math.max(0, m), force), s2]]);
+    angle = kf(t, [[takes + 0.5, Math.PI / 2], [starts - 0.08, NEAR.angle, s2]]);
+  }
+  const upright = lifting ? 1 - (angle - Math.PI / 2) / (NEAR.angle - Math.PI / 2) : 0;
   return {
-    tip: t < starts - 0.1 && t < falls ? [mix(wait[0], tip[0], s2(lin(takes + 0.1, starts, t))), mix(wait[1], tip[1], s2(lin(takes + 0.1, starts, t)))] : tip,
+    tip, elbow: [900, mix(-470, -210, upright)],
     angle, off, loose, head, heap: s2(lin(starts, falls, t)) * 0.95, open: reach, strokes: [lin(clack - 0.02, clack + 0.26, t)],
-    cam: { x: mix(-20, 14, lin(s.r('1.09'), s.r('1.11'), t)), y: 5 * ring(t - clack, 7, 12) + 40 * s2(lin(falls, pokes, t)), z: mix(1.1, 1.06, s2(lin(starts, falls, t))) + 0.05 * s2(lin(falls + 0.1, pokes, t)) },
+    cam: { x: mix(-20, 14, lin(s.r('1.09'), s.r('1.11'), t)), y: 5 * ring(t - clack, 7, 12) + 40 * s2(lin(falls, pokes, t)) - 130 * s2(lin(takes + 0.1, takes + 0.6, t)) * (1 - s2(lin(takes + 0.75, starts + 0.15, t))), z: mix(1.1, 1.06, s2(lin(starts, falls, t))) + 0.05 * s2(lin(falls + 0.1, pokes, t)) },
   };
 }
 
 function bowl(ctx, t, s) {
   const [scrubs, falls, gone, again] = [said(s, '1.11', 'scrubs'), said(s, '1.11', 'falls'), said(s, '1.11', 'off'), said(s, '1.11', 'again')];
   const [pokes, back, on] = [said(s, '1.12', 'pokes'), said(s, '1.12', 'back'), said(s, '1.12', 'on')];
-  const [SIZE, ANGLE] = [520, 2.28];
+  const [SIZE, ANGLE] = [520, 1.0]; // the hand comes from the upper left, so his face stays free
   const m = t - scrubs;
   const force = work(t, scrubs - 0.35, falls + 0.18);
-  const at_ = [640 + 170 * force * Math.sin(m * 11), 770 + 60 * force * Math.cos(m * 11)];
+  const at_ = [990 + 128 * force * Math.sin(m * 11), 792 + 55 * force * Math.cos(m * 11)];
   const lie = [770, 838];
   const pressed = s2(lin(back, on, t)); // under the push it turns the way the hand holds it
   const lying = { x: lie[0], y: lie[1], size: SIZE * mix(1.16, 1, pressed), angle: 1.15, tilt: mix(34, 58.76, pressed) };
@@ -199,73 +195,89 @@ function bowl(ctx, t, s) {
     const f = clamp(drop / (gone + 0.02 - falls));
     const back_ = xo(lin(gone + 0.02, gone + 0.55, t));
     const big = Math.exp(mix(0, Math.log(5.4), f * f)); // right onto the lens
-    head = f < 1 ? { x: mix(at_[0], 900, f), y: mix(at_[1], 560, f), size: SIZE * big, angle: ANGLE - 2.6 * f, tilt: mix(20, 84, f), front: true }
-      : { x: mix(900, lying.x, back_), y: mix(560, lying.y, back_) - 60 * Math.sin(Math.PI * back_), size: mix(SIZE * 5.4, lying.size, back_), angle: mix(ANGLE - 2.6, lying.angle, back_), tilt: mix(84, lying.tilt, back_), front: true };
+    head = f < 1 ? { x: mix(at_[0], 900, f), y: mix(at_[1], 560, f), size: SIZE * big, angle: ANGLE + 2.6 * f, tilt: mix(58.76, 84, f), front: true }
+      : { x: mix(900, lying.x, back_), y: mix(560, lying.y, back_) - 60 * Math.sin(Math.PI * back_), size: mix(SIZE * 5.4, lying.size, back_), angle: mix(ANGLE + 2.6, lying.angle, back_), tilt: mix(84, lying.tilt, back_), front: true };
   }
   const [dx, dy] = [Math.cos(lying.angle), Math.sin(lying.angle)];
   const neck = [lie[0] - 0.22 * SIZE * dx, lie[1] - 0.22 * SIZE * dy];
-  const end = [at_[0] - 0.2 * SIZE * Math.cos(ANGLE), at_[1] - 0.2 * SIZE * Math.sin(ANGLE)];
+  const SHORT = 0.122 * SIZE; // the handle points at us: so far from the middle of the head it ends in the picture
+  const plug = [lie[0] - SHORT * dx, lie[1] - SHORT * dy];
+  const end = [at_[0] - SHORT * Math.cos(ANGLE), at_[1] - SHORT * Math.sin(ANGLE)];
   let [tip, angle, loose] = [at_, ANGLE, 0.5];
   const off = drop > 0 && t < on;
   if (off) {
-    tip = kf(t, [[falls, end, lin01], [gone + 0.3, [end[0] + 40, end[1] - 60]], [pokes - 0.25, [neck[0] - 110 * dx, neck[1] - 170 * dy], s2], [back + 0.02, [neck[0] - 90 * dx, neck[1] - 120 * dy], s2], [on, neck, pushes]]);
-    angle = kf(t, [[gone, ANGLE], [pokes, 1.7, s2], [on - 0.05, lying.angle, s2]]);
+    tip = kf(t, [[falls, end, lin01], [gone + 0.3, [end[0] - 40, end[1] - 70]], [pokes - 0.25, [neck[0] - 110 * dx, neck[1] - 170 * dy], s2], [back + 0.02, [neck[0] - 90 * dx, neck[1] - 120 * dy], s2], [on, plug, pushes]]);
+    angle = kf(t, [[gone, ANGLE], [pokes, 1.42, s2], [on - 0.05, lying.angle, s2]]);
   } else if (t >= on) {
     const up = q4(lin(on + 0.12, on + 0.8, t));
-    tip = [mix(lie[0], 690, up), mix(lie[1], 700, up) + 8 * ring(t - on, 5, 7)];
-    angle = mix(lying.angle, 1.9, up);
+    tip = [mix(lie[0], 960, up), mix(lie[1], 742, up) + 8 * ring(t - on, 5, 7)];
+    angle = mix(lying.angle, 0.98, up);
     loose = settles(t - on);
   }
   fromTheBowl(ctx, t, { tip, angle, yaw: 126, size: SIZE, off, loose, head, strokes: [1, lin(again - 0.05, again + 0.22, t)], cam: { x: mix(-12, 12, lin(s.a, s.b, t)), y: 5 * ring(t - gone, 7, 9), z: mix(1.08, 1.03, s2(lin(s.a, falls, t))) } });
 }
 
+const tilesCam = (s, t) => ({ x: mix(-10, 16, lin(s.a, s.b, t)), y: 0, z: mix(1.035, 1.06, s2(lin(s.a, s.b, t))) });
+const elbow = [-560, 330];
+/** From the word "on" on the brush is whole again and he holds it up */
+const whole = (t, s) => {
+  const on = said(s, '1.14', 'on');
+  const [lie, up] = [rolling(1), q4(lin(on + 0.1, on + 1.0, t))];
+  return { size: lie.size, elbow, off: false, loose: settles(t - on), angle: mix(REST, 0.1, up), tip: [mix(lie.x, 1400, up), mix(lie.y, 430, up) + 8 * ring(t - on, 5, 7)] };
+};
 function tilesAndHead(ctx, t, s) {
   const [falls, gone, time] = [said(s, '1.13', 'falls'), said(s, '1.13', 'off'), said(s, '1.13', 'time')];
   const [pokes, back, on] = [said(s, '1.14', 'pokes'), said(s, '1.14', 'back'), said(s, '1.14', 'on')];
-  const roll = 1 - (1 - lin(falls + 0.1, time + 0.16, t)) ** 1.9;
+  const roll = 1 - (1 - lin(gone - 0.05, time + 0.3, t)) ** 1.9; // it comes off on "falls", hits the floor on "off" and rolls to us
+  const hop = t < gone + 0.2 ? 0.26 * Math.sin(Math.PI * lin(gone, gone + 0.2, t)) : 0.08 * Math.sin(Math.PI * lin(gone + 0.2, gone + 0.33, t));
   const lie = rolling(1);
   const crawl = s2(lin(gone + 0.35, pokes - 0.02, t));
   const pace = Math.sin((t - gone) * 13) * Math.sin(Math.PI * crawl);
   const [x0, y0, h0] = [560, 742, 560];
   const him = {
-    x: mix(x0, -330, crawl), y: mix(y0, 838, crawl) - 14 * Math.abs(pace), h: mix(h0, 1050, crawl), near: crawl, yaw: mix(38, 20, crawl), far: mix(3400, 1200, crawl), eye: mix(430, 260, crawl),
-    fours: s2(lin(0, 0.42, crawl)), bow: 0.5 * (1 - s2(lin(0, 0.3, crawl))) * s2(lin(falls - 0.4, falls, t)) + 0.35 * (1 - crawl) * (t < falls ? 1 : 0), nod: mix(-0.3, 0.3, crawl), turn: 0.25, lean: 0.05 * pace,
-    ...(crawl < 0.3 ? { right: { ...ARM.show, holds: (c) => brush(c, 0, -92, 318, { roll: -90, off: t > falls + 0.06, loose: 1 }) } } : {}),
+    x: mix(x0, -306, crawl), y: mix(y0, 838, crawl) - 14 * Math.abs(pace), h: mix(h0, 1050, crawl), near: crawl, yaw: mix(38, 26, crawl), far: mix(3400, 1500, crawl), eye: mix(430, 260, crawl),
+    fours: s2(lin(0, 0.42, crawl)), bow: 0.5 * (1 - s2(lin(0, 0.3, crawl))) * s2(lin(falls - 0.4, falls, t)) + 0.35 * (1 - crawl) * (1 - s2(lin(falls - 0.03, falls + 0.27, t))), nod: mix(-0.3, 1.2, crawl), turn: mix(0.25, -0.3, crawl), tilt: 0.3 * crawl, lean: 0.05 * pace, // on all fours he looks up at the brush head, both eyes in the visor
+    // the bare handle goes down to the floor with his hand, then the other hand, which is out of the picture by now, pulls it away to poke with it
+    right: ((holds) => ({ mix: [{ ...ARM.show, holds }, { floor: [172, 34], fingers: [-0.15, 0, 1], palm: [0, 1, 0], elbow: [0.6, -0.2, -1], hand: 'fist', holds }, s2(lin(0.03, 0.4, crawl))] }))((c) => { const pulled = lin(pokes - 0.72, pokes - 0.48, t) ** 2; if (pulled < 1) brush(c, 0, -92 - 1100 * pulled, 318, { roll: -90, off: t >= falls, loose: 1 }); }),
   };
   const size = lie.size;
   const [ax, ay] = [Math.cos(REST), Math.sin(REST)];
   const neck = [lie.x - 0.235 * size * ax, lie.y - 0.235 * size * ay];
   let poke = null;
-  const elbow = [-560, 330];
-  if (t > pokes - 0.5 && t < on) poke = { size, elbow, off: true, angle: kf(t, [[pokes - 0.5, REST - 0.5], [on - 0.05, REST, s2]]), tip: kf(t, [[pokes - 0.5, [neck[0] - 760, neck[1] - 420]], [pokes + 0.02, [neck[0] - 60, neck[1] - 70], xo], [back - 0.08, [neck[0] - 120 * ax, neck[1] - 120 * ay], s2], [on, neck, pushes]]) };
-  if (t >= on) {
-    const up = q4(lin(on + 0.1, on + 1.0, t));
-    poke = { size, elbow, off: false, loose: settles(t - on), angle: mix(REST, 0.1, up), tip: [mix(lie.x, 1400, up), mix(lie.y, 430, up) + 8 * ring(t - on, 5, 7)] };
-  }
+  if (t > pokes - 0.66 && t < on) poke = { size, elbow, off: true, angle: kf(t, [[pokes - 0.66, REST - 0.72], [on - 0.05, REST, s2]]), tip: kf(t, [[pokes - 0.66, [neck[0] - 1960, neck[1] - 560]], [pokes + 0.04, [neck[0] - 60, neck[1] - 70], s2], [back - 0.08, [neck[0] - 120 * ax, neck[1] - 120 * ay], s2], [on, neck, pushes]]) };
+  if (t >= on) poke = whole(t, s);
   onTheTiles(ctx, t, {
-    roll: t < falls + 0.1 ? null : t < on ? roll : null, wob: 0.05 * ring(t - time - 0.1, 2.2, 3), him, poke, strokes: [1, 1, lin(time - 0.1, time + 0.18, t)],
-    cam: { x: mix(-10, 16, lin(s.a, s.b, t)), y: 0, z: mix(1.035, 1.06, s2(lin(s.a, s.b, t))) },
+    roll: t < falls ? null : t < on ? roll : null, drop: t < gone ? { from: [865, 351, 83, 11.97], u: lin(falls, gone, t) } : null, hop, wob: 0.05 * ring(t - time - 0.24, 2.2, 3), him, poke, strokes: [1, 1, lin(time - 0.1, time + 0.18, t)],
+    cam: tilesCam(s, t),
   });
 }
 
 // ── 1.15, 1.16: annoyance, and the hand that wipes ──
-const wrist = (at) => (at.a - Math.PI * 1.5) * 0.8;
 const line = (x) => x;
-const fistCam = (s, t) => { const but = s.r('1.16') - 0.05; const u = s2(lin(but, but + 0.5, t)); return { x: mix(mix(-60, -40, lin(s.a, but, t)), 0, u), y: mix(30, 0, u), z: mix(mix(1.42, 1.56, lin(s.a, but, t)), 1.03, u) }; };
+const fistCam = (s, t) => { const but = said(s, '1.16', 'But') - 0.1; const u = s2(lin(but, but + 0.75, t)); return { x: mix(mix(-40, -24, lin(s.a, but, t)), 0, u), y: 0, z: mix(mix(1.2, 1.29, lin(s.a - 0.4, but, t)), 1.03, u) }; };
 function slab(ctx, t, s) {
-  const [some, rage, but, wipe, fond, thanks] = [said(s, '1.15', 'some'), said(s, '1.15', 'annoyance'), said(s, '1.16', 'But'), said(s, '1.16', 'wipe'), said(s, '1.16', 'fond'), said(s, '1.16', 'gratitude')];
-  const u = kf(t, [[wipe - 0.12, 0], [said(s, '1.16', 'surfaces') + 0.1, 1, s2], [said(s, '1.16', 'what') - 0.25, 1.06, line], [said(s, '1.16', 'felt') + 0.3, 2, s2]]);
-  const first = sweepAt(0);
-  const come = s2(lin(but, wipe - 0.1, t));
-  const [last, away] = [sweepAt(2), c3i(lin(said(s, '1.16', 'felt') + 0.3, fond + 0.02, t))]; // the arm goes back the way it came
-  const shiver = 5 * s2(lin(some, rage, t)) * (1 - come);
-  const clench = 0.12 + 0.62 * s2(lin(some - 0.22, rage - 0.02, t)) + 0.3 * bk(lin(rage - 0.05, rage + 0.25, t), 1.8) + 0.05 * Math.sin((t - rage) * 9) * lin(rage + 0.2, rage + 0.4, t);
+  const [some, rage, but, wipe, felt, fond, thanks] = [said(s, '1.15', 'some'), said(s, '1.15', 'annoyance'), said(s, '1.16', 'But'), said(s, '1.16', 'wipe'), said(s, '1.16', 'felt'), said(s, '1.16', 'fond'), said(s, '1.16', 'gratitude')];
+  const far = [wipe + 0.08, wipe + 1.3]; // the far stroke
+  const near = [fond - 0.72, thanks + 0.5]; // the near one, it leaves the quote behind it
+  const u = s2(lin(...far, t)) + s2(lin(far[1] - 0.02, far[1] + 0.42, t)) + s2(lin(...near, t));
+  const lies = s2(lin(but - 0.02, but + 0.34, t));
+  const shiver = 5 * s2(lin(some, rage, t)) * (1 - lin(but - 0.1, but + 0.1, t));
+  const over = s2(lin(but + 0.18, far[0], t)); // it lifts the cloth over to the right
+  const start = sweepAt(0);
+  const rub = s2(lin(far[1] + 0.45, far[1] + 0.6, t)) * (1 - s2(lin(near[0] - 0.12, near[0], t))); // one place he rubs twice
+  const wiping = sweepAt(u);
+  const place = u > 0 ? [wiping.x + 20 * rub * Math.sin((t - far[1]) * 11), wiping.y + 13 * rub * Math.cos((t - far[1]) * 11)]
+    : [mix(mix(880, 900, lies), start.x, over) + shiver * Math.sin(t * 61), mix(mix(410, 640, lies), start.y, over) + shiver * Math.sin(t * 47)];
+  const speed = (sweepAt(u).x - sweepAt(Math.max(0, u - 0.02)).x) / 40;
   wetSlab(ctx, t, {
-    clench: mix(clench, 0, come), gush: t - rage, u, wet: Math.max(0, u - 0.06 * lin(0, 0.06, u % 1) * (1 - lin(0.9, 1, u % 1))), // it ends under the cloth
-    place: away > 0 ? { x: last.x + 2100 * away, y: last.y - 1000 * away, turn: wrist(last) } : t < wipe - 0.1 ? { turn: come * wrist(first), x: mix(900 + shiver * Math.sin(t * 61), first.x, come), y: mix(560 + shiver * Math.sin(t * 47), first.y, come) } : null,
+    clench: mix(0.62 + 0.38 * bk(lin(rage - 0.16, rage + 0.2, t), 1.8) + 0.04 * Math.sin((t - rage) * 9) * lin(rage + 0.2, rage + 0.4, t), 0, lies), lies, gush: t - rage, u, place,
+    drag: clamp(speed, -1, 1), lift: Math.sin(Math.PI * over) * (u > 0 ? 0 : 1), heart: s2(lin(felt - 0.2, felt + 0.4, t)), stir: 1 - xo(lin(wipe + 0.2, wipe + 1.9, t)),
+    quote: (c) => {
+      type(c, '“fond', 250, 792, { size: 196, italic: true, color: '#fff6df' });
+      type(c, 'gratitude”', 660, 792, { size: 196, italic: true, color: '#fff6df' });
+      type(c, 'A CUSTOMER · MIT TECHNOLOGY REVIEW, 2026', 280, 870, { size: 27, font: 'sans', weight: 700, sp: 2.2, color: '#dfe7ff' });
+    },
     cam: fistCam(s, t),
-    quote: (c) => ['fond', 'gratitude'].forEach((word, i) => { const v = lin([fond, thanks][i] - 0.05, [fond, thanks][i] + 0.4, t); if (v > 0) { c.save(); c.globalAlpha *= lin(0, 0.5, v); type(c, i ? 'gratitude”' : '“fond', i ? 850 : 440, 790 + 26 * (1 - xo(v)), { size: 196, italic: true, color: '#fff6df' }); c.restore(); } }),
-    small: (c) => { const v = lin(thanks + 0.15, thanks + 0.7, t); if (v > 0) { c.save(); c.globalAlpha *= v; type(c, 'A CUSTOMER · MIT TECHNOLOGY REVIEW, 2026', 470, 868, { size: 27, font: 'sans', weight: 700, sp: 2.2, color: '#dfe7ff' }); c.restore(); } },
   });
 }
 
@@ -277,7 +289,7 @@ function tries(ctx, t, s) {
     beep: t < dish ? 0 : 0.5 + 0.5 * Math.cos((t - dish) * 7), ooze: lin(dish + 0.1, was, t), let: s2(lin(feel - 0.35, feel + 0.35, t)),
     strokes: [feel, feel + 0.25, someone].map((at_) => lin(at_ - 0.04, at_ + 0.2, t)), slopes: s2(lin(someone, trying + 0.1, t)), rise: s2(lin(trying - 0.12, trying + 0.35, t)),
     way: 0.02 + 0.98 * s2(lin(trying + 0.2, s.b + 0.6, t)) - slip, warm: s2(lin(was - 0.05, was + 0.75, t)),
-    cam: ((u) => ({ x: mix(-222, 40, u), y: mix(112, 0, u), z: mix(1.34, 1.07, u) }))(s2(lin(feel - 0.5, trying + 0.1, t))),
+    cam: ((u) => ({ x: mix(mix(-300, -262, lin(s.a, feel, t)), 40, u), y: mix(70, 0, u), z: mix(1.5, 1.07, u) }))(s2(lin(feel - 0.5, trying + 0.1, t))),
   });
 }
 
@@ -304,14 +316,24 @@ function longAgo(ctx, t, s) {
 }
 
 // ── 1.22, 1.23: they are more than one ──
+/** The cone opens from "doesn't" on, at "work" all five are in it */
+const opening = (s) => [said(s, '1.22', "doesn't") - 0.35, said(s, '1.22', 'work') + 0.15];
+const crewCam = (s, t) => { const open = s2(lin(...opening(s), t)); return { x: 0, y: mix(10, 0, open), z: mix(1.14, 1.03, open) }; };
+const houseCam = (s, t) => ({ x: 0, y: 0, z: mix(1.03, 1.075, s2(lin(s.r('1.23'), s.r('1.24') + 0.4, t))) });
+const bothCams = (s, t) => [crewCam(s, t), houseCam(s, t)];
 function cone(ctx, t, s) {
-  const [work, alone] = [said(s, '1.22', 'work'), said(s, '1.22', 'alone')];
-  coneOfLight(ctx, t, { wide: s2(lin(work - 0.42, alone + 0.3, t)), grown: 1, cam: { x: 0, y: mix(10, 0, lin(s.a, s.b, t)), z: mix(1.14, 1.03, s2(lin(work - 0.5, alone + 0.4, t))) } });
+  const opens = opening(s);
+  const wide = s2(lin(...opens, t));
+  coneOfLight(ctx, t, { wide, opens, cam: crewCam(s, t) });
+  frontTwo(ctx, t, { near: 0, cams: bothCams(s, t), opens, wide });
 }
-const houseCam = (s, t) => ({ x: 0, y: 0, z: mix(1.03, 1.075, s2(lin(s.a, s.b + 0.4, t))) });
-function twoTwo(ctx, t, s) {
+function hill(ctx, t, s) {
   const [robots, people] = [said(s, '1.23', 'robots'), said(s, '1.23', 'two people')];
-  twoAndTwo(ctx, t, { slide: xo(lin(s.a - 0.35, s.a + 0.75, t)), letters: [lin(robots - 0.1, robots + 0.5, t), lin(people - 0.05, people + 0.6, t)], cam: houseCam(s, t) });
+  twoAndTwo(ctx, t, { letters: [lin(robots - 0.1, robots + 0.5, t), lin(people - 0.12, people + 0.5, t)], cam: houseCam(s, t) });
+}
+function twoTwo(ctx, t, s) {
+  hill(ctx, t, s);
+  frontTwo(ctx, t, { cams: bothCams(s, t), opens: opening(s) });
 }
 
 // ── 1.24 to 1.27: the van ──
@@ -324,7 +346,7 @@ function van(ctx, t, s) {
   const stop = driver + 0.1;
   theVan(ctx, t, {
     gone: rolls(s, t), dip: ring(t - stop, 1.6, 4) + 0.7 * lin(stop - 0.5, stop, t) * (t < stop ? 1 : 0),
-    driver: s2(lin(driver - 0.12, driver + 0.3, t)), door: xo(lin(helper - 0.3, helper + 0.35, t)), helper: lin(helper + 0.05, door + 0.5, t), texts: s2(lin(answers - 0.25, answers + 0.35, t)), bubbles: t - texts + 0.08,
+    driver: s2(lin(driver - 0.12, driver + 0.3, t)), door: xo(lin(helper - 0.3, helper + 0.35, t)), ramp: lin(helper - 0.1, helper + 0.18, t) ** 2 * (1 - 0.05 * Math.abs(ring(t - helper - 0.18, 4, 9))), helper: lin(helper + 0.2, door + 0.72, t), texts: s2(lin(answers - 0.25, answers + 0.35, t)), bubbles: t - texts + 0.08,
     drum: s2(lin(washes - 0.45, washes + 0.15, t)), names: [lin(driver - 0.05, driver + 0.4, t), 1, lin(answers - 0.05, answers + 0.4, t), lin(washes - 0.1, washes + 0.35, t)],
     cam: vanCam(s, t),
   });
@@ -332,30 +354,40 @@ function van(ctx, t, s) {
 
 // ── 1.28 to 1.31: socks ──
 const washCam = (s, t) => ({ x: mix(-10, 26, lin(s.a, s.b, t)), y: 0, z: mix(1.03, 1.07, s2(lin(s.a, s.b, t))) });
+/** How many pairs of the 25 sit round the glass. Below 0 the first ones are on their way */
+const pairsBy = (s, t) => { const [a, b] = [s.r('1.29') + 0.4, said(s, '1.29', 'twenty-five') + 0.35]; return t < a ? (25 * (t - a)) / (b - a) : 25 * lin(a, b, t) ** 0.9; };
+/** "25 VISITS A WEEK" on the machine to the left, out 0..1 = it goes down again behind its own lines */
+function visitsAWeek(c, t, s, out = 0) {
+  const [visits, week] = [said(s, '1.29', 'visits'), said(s, '1.29', 'week')];
+  const down = (late) => c3i(lin(late, late + 0.6, out));
+  const first = s.r('1.29') + 0.42;
+  const n = lin(first, first + 0.4, t); // it counts with the pairs that sit down, and on its word it is full
+  if (n > 0) inside(c, rect(0, 180, 800, 610), (q) => type(q, String(Math.max(1, Math.min(25, Math.floor(pairsBy(s, t) + 0.4)))), 176, 590 + 440 * (1 - xo(n) + down(0.15)), { size: 440, color: P.g1 }));
+  const v = lin(visits - 0.05, week + 0.2, t);
+  if (v > 0) inside(c, rect(0, 620, 800, 750), (q) => type(q, 'VISITS A WEEK', 186, 722 + 120 * (1 - xo(v) + down(0)), { size: 92, color: P.cream }));
+  const w = lin(first + 0.2, first + 0.6, t) * (1 - lin(0, 0.3, out)); // whose figure it is stands above it for as long as the figure does
+  if (w > 0) { c.save(); c.globalAlpha *= w; type(c, 'COMPANY FIGURE', 190, 236, { size: 32, font: 'sans', weight: 700, sp: 3, color: '#dbe5ff' }); c.restore(); }
+}
 function laundryNight(ctx, t, s) {
-  const [wear, socks, many, visits, week] = [said(s, '1.28', 'wear'), said(s, '1.28', 'socks'), said(s, '1.29', 'twenty-five'), said(s, '1.29', 'visits'), said(s, '1.29', 'week')];
+  const [wear, socks] = [said(s, '1.28', 'wear'), said(s, '1.28', 'socks')];
+  const step_ = (when) => 1 - (1 - lin(when - 0.55, when, t)) ** 2.6; // the feet slow down before they touch the tiles
+  const tap = Math.sin(Math.PI * lin(socks + 0.5, socks + 0.82, t)) ** 2;
   const go = s.r('1.29') - 0.05;
   laundromat(ctx, t, {
-    land: lin(s.a - 0.1, socks + 0.02, t), leave: lin(go, go + 0.85, t), pairs: 25 * lin(go + 0.45, many + 0.35, t) ** 0.9,
-    letters: (c) => {
-      const n = lin(many - 0.1, many + 0.45, t);
-      if (n > 0) inside(c, rect(0, 180, 800, 610), (q) => type(q, '25', 176, 590 + 440 * (1 - xo(n)), { size: 440, color: P.g1 }));
-      const v = lin(visits - 0.05, week + 0.2, t);
-      if (v > 0) inside(c, rect(0, 620, 800, 750), (q) => type(q, 'VISITS A WEEK', 186, 722 + 120 * (1 - xo(v)), { size: 92, color: P.cream }));
-      const w = lin(week, week + 0.5, t);
-      if (w > 0) { c.save(); c.globalAlpha *= w; type(c, 'COMPANY FIGURE', 190, 780, { size: 28, font: 'sans', weight: 700, sp: 3, color: '#cfdcff' }); c.restore(); }
-    },
+    feet: [step_(wear + 0.02) - 0.045 * tap, step_(socks + 0.02)], leave: lin(go, go + 0.85, t), pairs: pairsBy(s, t),
+    letters: (c) => visitsAWeek(c, t, s),
     cam: washCam(s, t),
   });
 }
-const wallCam = (s, t) => { const lot = said(s, '1.31', 'lot'); return { x: 0, y: 8 * ring(t - lot, 5, 6), z: mix(1.02, 1.045, s2(lin(s.a, s.b, t))) }; };
-function goal(ctx, t, s) {
+const wallCam = (s, t) => { const lot = said(s, '1.31', 'lot'); return { x: 0, y: 8 * ring(t - lot, 5, 6), z: mix(1.02, 1.045, s2(lin(s.r('1.30'), s.r('1.32'), t))) }; };
+/** more = away, from, one: on the way back to the wall */
+function goal(ctx, t, s, more = {}) {
   const [aim, thousand, lot] = [said(s, '1.30', 'aiming'), said(s, '1.30', 'thousand'), said(s, '1.31', 'lot')];
   const burst = t - lot + 0.1;
   fortyHatches(ctx, t, {
-    rim: 1 - q4(lin(aim - 0.35, thousand - 0.1, t)), burst: burst > 0 ? burst : -1,
-    letters: (c) => { const [a, b] = [lin(aim - 0.05, aim + 0.4, t), lin(thousand - 0.08, thousand + 0.45, t)]; inside(c, rect(60, 34, W - 60, 154), (q) => { if (a > 0) type(q, 'GOAL:', 592, 143 + 130 * (1 - xo(a)), { size: 100, color: P.cream }); if (b > 0) type(q, '1,000 A WEEK', 837, 143 + 130 * (1 - xo(b)), { size: 100, color: P.g1 }); }); },
-    cam: wallCam(s, t),
+    lamp: (far) => s2(lin(0, 0.24, t - aim + 0.1 - 0.62 * far)), burst: burst > 0 ? burst : -1, // from hers on they start to run, the last ones on "thousand"
+    letters: (c) => { const [a, b] = [lin(aim - 0.05, aim + 0.4, t), lin(thousand - 0.08, thousand + 0.45, t)]; inside(c, rect(74, 48, W - 74, 164), (q) => { if (a > 0) type(q, 'GOAL:', 592, 143 + 130 * (1 - xo(a)), { size: 100, color: P.cream }); if (b > 0) type(q, '1,000 A WEEK', 837, 143 + 130 * (1 - xo(b)), { size: 100, color: P.g1 }); }); },
+    cam: wallCam(s, t), ...more,
   });
 }
 
@@ -363,23 +395,26 @@ function goal(ctx, t, s) {
 const foldsOut = (t, s) => { const crew = said(s, '1.33', 'crew'); return (k) => s2(lin([crew - 0.3, crew - 0.08, s.r('1.34') - 0.15][k], [crew + 0.3, crew + 0.5, s.r('1.34') + 0.75][k], t)); };
 function atTheDoor(ctx, t, s, out = 0) {
   const machine = said(s, '1.32', 'letting');
-  onThePath(ctx, t, { out, step: s2(lin(machine - 0.1, machine + 0.9, t)), greets: greeting(t, s), open: foldsOut(t, s), wind: 0.35 + 0.65 * out, cam: doorCam(s, t) });
+  onThePath(ctx, t, { out, gust: gustOf(t, s), rest: Math.max(0, t - s.r('1.32') - 0.35), step: s2(lin(machine - 0.1, machine + 0.9, t)), greets: greeting(t, s), open: foldsOut(t, s), wind: 0.35 + 0.65 * out, cam: doorCam(s, t) });
 }
 const greeting = (t, s) => { const [a, b] = [said(s, '1.32', 'machine') - 0.35, said(s, '1.33', 'crew') - 0.4]; return s2(lin(a, a + 0.5, t)) * (1 - s2(lin(b, b + 0.4, t))); };
 const doorCam = (s, t) => ({ x: 0, y: 0, z: mix(1.03, 1.055, lin(s.a, s.r('1.34') + 3.2, t)) });
 
 const DRUM = [1257, 449];
 const GOES = {
-  // 1.07: the warm fields turn over and are tiles
-  tiles: { k: 'fn', lead: 0.45, dur: 1.05, fn: (ctx, u, before, after) => tilesTurn(ctx, u, before, after, { from: [1500, 620], size: 120, wave: 0.24 }) },
-  // 1.09: the round patch of sun becomes the head of the brush
-  sunToBrush: { k: 'fn', lead: 0.5, dur: 1.1, fn: (ctx, u, before, after, t, s) => through(ctx, u, before, after, { from: onScreen([LOO.x + sunAt(t, s)[0] * LOO.k, LOO.y - 604 * LOO.k, 94], laterCam(t, s)), to: [...NEAR.tip, 150], edge: '#ffe9b0' }) },
+  // 1.07: from her warm chest on the fields turn over and are tiles
+  tiles: { k: 'fn', lead: 0.45, dur: 1.05, fn: (ctx, u, before, after) => tilesTurn(ctx, u, before, after, { from: [920, 480], size: 120, wave: 0.24 }) },
+  // 1.09: the light runs over the whole picture, behind it we are very near
+  sunSweep: { k: 'fn', lead: 0.45, dur: 1.0, fn: (ctx, u, before, after) => lightSweep(ctx, u, before, after) },
   // 1.11: the head of the brush becomes the rim of the bowl
   brushToRim: { k: 'fn', lead: 0.42, dur: 1.05, fn: (ctx, u, before, after, t, s) => through(ctx, u, before, after, { from: ((n) => onScreen([...n.tip, 125], n.cam))(scrubbing(t, s)), to: [HOLE.x, HOLE.y, HOLE.r], edge: '#eef7f6' }) },
-  // 1.13: the rim lies down on the tiles as a round spot of light
-  rimToTiles: { k: 'fn', lead: 0.42, dur: 1.05, fn: (ctx, u, before, after) => through(ctx, u, before, after, { from: [HOLE.x, HOLE.y, HOLE.r], to: [960, 700, 470], flat: 0.45, edge: '#eef7f6' }) },
-  // 1.15: into the hand that put the head on, it closes
-  toTheFist: { k: 'fn', lead: 0.4, dur: 0.95, fn: (ctx, u, before, after) => through(ctx, u, before, after, { from: [650, 222, 120], to: [900, 540, 330], edge: '#dfe7ff' }) },
+  // 1.13: the lens climbs over the rim of the bowl, down to the tiles
+  rimToTiles: { k: 'fn', lead: 0.4, dur: 1.05, fn: (ctx, u, before, after) => overTheRim(ctx, u, before, after) },
+  // 1.15: he holds up the brush that is whole again, its head comes right up to the lens and passes it
+  brushPast: { k: 'fn', lead: 0.45, dur: 1.05, fn: (ctx, u, before, after, t, s) => {
+    const { tip, size, angle, loose } = whole(t, s);
+    headPast(ctx, u, before, after, { from: onScreen([...tip, headRadius(size)], tilesCam(s, t)), head: (c, x, y, r) => looseHead(c, x, y, size * (r / headRadius(size)), angle + 0.471 * loose, { light: '#fff3cf', l: 1, r: 0.3 }) });
+  } },
   // 1.17: the wet runs on
   wash: { k: 'fn', lead: 0.42, dur: 1.0, fn: (ctx, u, before, after) => washOver(ctx, u, before, after) },
   // 1.20: we tip from the slope to the floor
@@ -388,8 +423,12 @@ const GOES = {
   letters: { k: 'fn', lead: 0.4, dur: 1.1, fn: (ctx, u, before, after) => tilesTurn(ctx, u, before, after, { from: [1600, 812], size: 60, wave: 0.2 }) },
   // 1.22: a joint glows and the wall opens along it
   joint: { k: 'fn', lead: 0.42, dur: 0.95, fn: (ctx, u, before, after) => splitAt(ctx, u, before, after, 960) },
-  // 1.23: the cone of light opens until it is the whole picture
-  cone: { k: 'fn', lead: 0.42, dur: 0.95, fn: (ctx, u, before, after) => { if (u >= 1) return after(ctx); before(ctx); if (u <= 0) return; const [w, top] = [1500 * s2(u), 1500 * c3i(u)]; const beam = [[960 - top, -20], [960 + top, -20], [960 + w, H + 20], [960 - w, H + 20]]; inside(ctx, beam, after); ctx.save(); ctx.strokeStyle = '#ffe6b0'; ctx.lineWidth = 7 * (1 - u) * lin(0, 0.1, u) + 0.01; ctx.beginPath(); ctx.moveTo(...beam[0]); ctx.lineTo(...beam[3]); ctx.moveTo(...beam[1]); ctx.lineTo(...beam[2]); ctx.stroke(); ctx.restore(); } },
+  // 1.23: the lens goes forward between the two in front, the last light of the cone is the door of the house
+  forward: { k: 'fn', lead: 0.45, dur: 1.15, fn: (ctx, u, before, after, t, s) => betweenThem(ctx, u, before, after, {
+    crew: (c, wide, near) => { const cam = crewCam(s, t); coneOfLight(c, t, { wide, opens: opening(s), cam: { ...cam, z: cam.z * mix(1, 1.9, near) }, night: s2(lin(0.25, 0.6, u)), threads: 1 - s2(lin(0.1, 0.5, u)) }); },
+    night: (c) => hill(c, t, s),
+    two: (c, near) => frontTwo(c, t, { near, cams: bothCams(s, t), opens: opening(s) }),
+  }) },
   // 1.24: headlights sweep over the hill, behind them the van pulls the street along
   van: { k: 'fn', lead: 0.48, dur: 1.0, fn: (ctx, u, before, after, t, s) => {
     if (u <= 0) return before(ctx);
@@ -406,8 +445,12 @@ const GOES = {
   } },
   // 1.28: drum to drum
   drum: { k: 'fn', lead: 0.42, dur: 1.0, fn: (ctx, u, before, after, t, s) => through(ctx, u, before, after, { from: [...DRUM, 259], to: [...DRUM, 260], edge: null, fill: 0.4 }) },
-  // 1.30: through the round glass, and round
-  glass: { k: 'fn', lead: 0.45, dur: 1.05, fn: (ctx, u, before, after, t, s) => through(ctx, u, before, after, { from: onScreen([PORT.x, PORT.y, PORT.r], washCam(s, t), 0.9), to: [960, 540, 548], edge: null }) },
+  // 1.30: the lens goes back and back, until her machine is one of forty
+  back: { k: 'fn', lead: 0.45, dur: 1.25, fn: (ctx, u, before, after, t, s) => {
+    if (u <= 0) return before(ctx);
+    if (u >= 1) return after(ctx);
+    goal(ctx, t, s, { away: s2(u), from: onScreen([PORT.x, PORT.y, PORT.r], washCam(s, t), 0.9), one: { letters: (c) => visitsAWeek(c, t, s, lin(0, 0.36, u)), eye: bk(lin(0.33, 0.56, u), 1.4), tuck: s2(lin(0.1, 1, u)) } });
+  } },
   // 1.32: the wave of socks breaks at your door and runs off
   wave: { k: 'fn', lead: 0.5, dur: 1.15, fn: (ctx, u, before, after, t) => {
     if (u >= 1) return after(ctx);
@@ -417,24 +460,26 @@ const GOES = {
   // 1.34: the wall goes, the row stands there
   wall: { k: 'fn', lead: 0.45, dur: 1.4, fn: (ctx, u, before, after, t, s) => { if (u >= 1) after(ctx); else if (u <= 0) before(ctx); else atTheDoor(ctx, t, s, u); } },
 };
-const row = (ctx, t, s) => onThePath(ctx, t, { out: 1, step: 1, open: foldsOut(t, s), wind: 1, cam: { x: 0, y: 0, z: mix(1.03, 1.055, lin(s.r('1.32'), s.a + 3.2, t)) } });
+/** One gust of wind goes through the row, from the left to the right, and is over before the picture ends */
+const gustOf = (t, s) => { const know = said(s, '1.34', 'know'); return (i) => { const v = (t - know - 0.2 - 0.13 * i) / 0.34; return -0.085 * Math.exp(-v * v) + 0.035 * Math.exp(-((v - 1.7) ** 2)); }; };
+const row = (ctx, t, s) => onThePath(ctx, t, { gust: gustOf(t, s), out: 1, step: 1, open: foldsOut(t, s), wind: 1, cam: { x: 0, y: 0, z: mix(1.03, 1.055, lin(s.r('1.32'), s.a + 3.2, t)) } });
 
 export default (T) => [
   { id: '1.01', screen: [750, 522, 420], draw: person, out: brochureOpens },
   { id: '1.04', draw: show, out: barsToScale },
   { id: '1.06', draw: warm, out: GOES.tiles },
-  { id: '1.07', draw: later, out: GOES.sunToBrush },
+  { id: '1.07', draw: later, out: GOES.sunSweep },
   { id: '1.09', draw: near, out: GOES.brushToRim },
   { id: '1.11', draw: bowl, out: GOES.rimToTiles },
-  { id: '1.13', draw: tilesAndHead, out: GOES.toTheFist },
+  { id: '1.13', draw: tilesAndHead, out: GOES.brushPast },
   { id: '1.15', draw: slab, out: GOES.wash },
   { id: '1.17', draw: tries, out: GOES.tip },
   { id: '1.20', draw: noFeet, out: GOES.letters },
   { id: '1.21', draw: longAgo, out: GOES.joint },
-  { id: '1.22', draw: cone, out: GOES.cone },
+  { id: '1.22', draw: cone, out: GOES.forward },
   { id: '1.23', draw: twoTwo, out: GOES.van },
   { id: '1.24', draw: van, out: GOES.drum },
-  { id: '1.28', draw: laundryNight, out: GOES.glass },
+  { id: '1.28', draw: laundryNight, out: GOES.back },
   { id: '1.30', draw: goal, out: GOES.wave },
   { id: '1.32', draw: atTheDoor, out: GOES.wall },
   { id: '1.34', draw: row },

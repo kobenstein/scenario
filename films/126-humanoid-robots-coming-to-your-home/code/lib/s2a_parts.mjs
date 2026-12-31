@@ -1,6 +1,7 @@
 // Everything that part 2a (2.01 to 2.28) shows and that does not come from a library. The flat itself is in lib/flat.mjs.
-import { art, bk, blob, clamp, dress, flatLook, form, halo, limb, lin, mix, mixHex, orb, P, personF, plate, prng, rgba, s2, scaled, sh, stage, trace, type, W, H, widthOf } from '../../../../bausatz/index.mjs';
-import { aim, hand, handAt, handPath, mixPose, pat, POSE } from './hands.mjs';
+import { art, bk, blob, clamp, dress, even, flatLook, form, halo, limb, lin, mix, mixHex, morph, orb, P, personF, plate, prng, rgba, s2, scaled, sh, soft, stage, trace, type, W, H, widthOf } from '../../../../bausatz/index.mjs';
+import { mixPose, pat, POSE } from './hands.mjs';
+import * as hands from './hands.mjs';
 import { darkness } from './hook2_parts.mjs';
 import { fan, flower, tripod, wallpaper } from './flat.mjs';
 import { bell, cat, lightRing } from './home.mjs';
@@ -9,6 +10,15 @@ import { giant, giantHead } from './robot.mjs';
 import { FOLD, foldAndPat, patTowel } from './hands_fold.mjs';
 import { flame, knife, mango, match, matchbox } from './hands_props.mjs';
 import { SOCK, WHO } from './look.mjs';
+
+// ── hands whose cuff keeps still ──
+/** A hand with a straight wrist and an elbow in the picture has its arm exactly across our view. Then a rounding error decides in every frame anew whether we look into its cuff, and the hem twitches. This hair of pitch decides it: we see the cuff from outside */
+export const steady = (options) => (options?.elbow && !options.pitch ? { ...options, pitch: -0.02 } : options);
+/** The same four as in hands.mjs */
+export const hand = (ctx, x, y, size, options) => hands.hand(ctx, x, y, size, steady(options));
+const handPath = (x, y, size, options) => hands.handPath(x, y, size, steady(options));
+const handAt = (x, y, size, options) => hands.handAt(x, y, size, steady(options));
+const aim = (point, place, size, options) => hands.aim(point, place, size, steady(options));
 
 // ── cloth that lies on a table or floor and folds there, in a real camera (2.03, 2.11) ──
 export const TERRY = ['#efe5d0', '#fffdf0', '#8f7fb2'];
@@ -82,7 +92,9 @@ function paintCloth(ctx, cloth, { face = TERRY, back = ['#dccfca', '#fff3da', '#
   const whole = [[Math.min(half[0], end[0]), end[1], Math.max(half[2], end[2]), half[3] + 1.25 * (half[3] - end[1])], up];
   part([0, 0.5], [1, 1], () => 0, back, 1, 'v', whole);
   if (through) through(ctx, at, [0, 1], [0.5, 1]);
-  return part([0, 0.5], [1, 0], moving(up), up > 0.45 ? face : back, up < 1 ? 16 : 1, 'v', whole);
+  const flap = part([0, 0.5], [1, 0], moving(up), up > 0.45 ? face : back, up < 1 ? 16 : 1, 'v', whole);
+  if (through && up <= 0.45) through(ctx, at, [0, 1], [0, 0.5]); // until it has turned over, the half that goes up still shows the same side
+  return flap;
 }
 
 // ── 2.03: a towel becomes a technical drawing ──
@@ -144,7 +156,7 @@ const technical = (on, faint = 1) => (ctx, at, [from, to]) => {
 };
 
 /** An arm of somebody who stands behind a table and faces us: from the shoulder over the elbow to a hand that is at `to`. part = 'upper' | 'hand' | both */
-function armTo(ctx, shoulder, to, { look, side, size, bend = 1, pose = POSE.fold, roll = 180, yaw = 100, part = null }) {
+function armTo(ctx, shoulder, to, { look, side, size, bend = 1, pose = POSE.fold, roll = 180, yaw = 100, part = null, bangle = null }) {
   const [dx, dy] = [to[0] - shoulder[0], to[1] - shoulder[1]];
   const elbow = [shoulder[0] + 0.46 * dx + bend * 0.5 * size, shoulder[1] + 0.6 * dy];
   const [coat, lit, dark] = look.coat;
@@ -156,16 +168,17 @@ function armTo(ctx, shoulder, to, { look, side, size, bend = 1, pose = POSE.fold
     form(ctx, (c) => blob(c, limb([shoulder, elbow], [r, 0.9 * r], 10)), coat, sh(...line(1.1, 0.1), lit, bend < 0 ? 0.75 : 0.4), sh(...line(-1.2, 0.2), dark, 0.85));
   }
   if (part === 'upper') return;
-  const options = { look, side, pose, yaw, roll, pitch: -10, elbow, l: 1, r: 0.25, top: 0.5, shade: 0.7 };
+  const options = { look, side, pose, yaw, roll, pitch: -10, elbow, l: 1, r: 0.25, top: 0.5, shade: 0.7, ...(bangle ? { bangle } : {}) };
   const [hx, hy] = aim(to, 'grip', size, options);
   hand(ctx, hx, hy, size, options);
 }
 
 const TABLE = stage({ x: 0, h: 0.62, d: 2.35, yh: 262, f: 1560 });
-/** The corners of the towel on her table while it lies open */
-export const TABLE_TOWEL = [[146, 1026], [483, 688], [1469, 688], [1785, 1026]];
-/** 2.03: low over the table top, the towel is as big as a bed, she stands behind it and the camera watches her. drawn 0..1 = the technical drawing on it · over, wave as in clothOn() */
-export function drawingTable(ctx, t, { drawn = 0, over = 0, wave = 0 } = {}) {
+/** The corners of the towel on her table while it lies open. No wider, or her arms get too long */
+const SPREAD = { half: 0.55, z0: -1.06, z1: -0.08 };
+export const TABLE_TOWEL = [[-1, SPREAD.z0], [-1, SPREAD.z1], [1, SPREAD.z1], [1, SPREAD.z0]].map(([side, z]) => TABLE.pt(side * SPREAD.half, 0, z)); // near left, far left, far right, near right
+/** 2.03: low over the table top, the towel covers half of it, she stands behind it and the camera watches her. drawn 0..1 = the technical drawing on it · over, wave as in clothOn() */
+export function drawingTable(ctx, t, { drawn = 0, over = 0, wave = 0, bare = false } = {}) {
   ctx.drawImage(art('s2a table wall', W, H, (c) => {
     c.drawImage(plate(W, H, (x, y) => 0.3 + 0.62 * Math.exp(-(((x - 420) / 660) ** 2) - ((y - 300) / 560) ** 2), [[0, '#2f2466'], [0.4, '#6a55a8'], [0.75, '#c99ac0'], [1, '#ffd9a0']], { grain: 0.32, seed: 31 }), 0, 0);
     for (const x of [130, 470]) form(c, [[x, -10], [x + 270, -10], [x + 330, 470], [x + 60, 470]], null, sh(x, 0, x + 60, 560, '#ffeab0', 0.72)); // the sun comes through a window that we do not see
@@ -183,15 +196,16 @@ export function drawingTable(ctx, t, { drawn = 0, over = 0, wave = 0 } = {}) {
     for (let x = -1.5; x < 1.5; x += 0.3) form(c, [TABLE.pt(x, 0, 0.06), TABLE.pt(x + 0.005, 0, 0.06), TABLE.pt(x + 0.005, 0, -1.6), TABLE.pt(x, 0, -1.6)], rgba('#5a2f3c', 0.6));
     form(c, (q) => q.rect(0, edge - 4, W, 5), '#ffe3a4');
   }), 0, 0);
-  const cloth = clothOn(TABLE, { half: 0.66, z0: -1.06, z1: -0.08, over, wave });
+  const cloth = clothOn(TABLE, { ...SPREAD, over, wave });
   const lying = [cloth.at(-1, 0), cloth.at(over > 0 ? 0 : 1, 0), cloth.at(over > 0 ? 0 : 1, 1), cloth.at(-1, 1)].map(([x, y]) => [x + 14, y + 13]);
-  form(ctx, lying, rgba('#3a2050', 0.7));
+  if (!bare) form(ctx, lying, rgba('#3a2050', 0.7));
   const shoulder = (s) => [px + ((s * 92 + lean) * h) / 1000, py - 0.748 * h];
   const left = { look, side: 'right', size: 128, bend: -1, roll: 172 };
   const right = { look, side: 'left', size: 128, bend: mix(1, 0.6, over), roll: 188 };
   const corner = cloth.at(0.95, 0.97);
   armTo(ctx, shoulder(1), corner, { ...right, part: 'upper' });
-  paintCloth(ctx, cloth, { print: drawn > 0 ? technical(drawn) : null, through: drawn > 0 ? technical(drawn, 0.22) : null, between: (c) => armTo(c, shoulder(-1), cloth.at(-0.93, 0.97), left) });
+  if (bare) armTo(ctx, shoulder(-1), cloth.at(-0.93, 0.97), left);
+  else paintCloth(ctx, cloth, { print: drawn > 0 ? technical(drawn) : null, through: drawn > 0 ? technical(drawn, 0.22) : null, between: (c) => armTo(c, shoulder(-1), cloth.at(-0.93, 0.97), left) });
   armTo(ctx, shoulder(1), corner, { ...right, part: 'hand' });
 }
 
@@ -211,10 +225,15 @@ function fromAbove(c, { look }, reach) {
 /** The light that shows that it records */
 export const REC = [700, 625];
 const SPOTS = [[0, 0], [1, 0], [-1, 0], [0, 1], [1, 1], [-1, 1], [2, 0], [-2, 0], [2, 1], [-2, 1], [1, -1], [-1, -1], [2, -1], [-2, -1], [0, 2], [1, 2], [-1, 2], [2, 2], [-2, 2]];
+const HUB = [1840, -240];
+export const AT_CLICK = 2.55; // the direction of the blade on a click
 /**
  * clicks = seconds at which a blade passes, every time more folded towels lie round her · say 0..1 = the line on the floor
+ * pace = seconds a blade needs for one radian. With it every towel, she and the lamp change just while the blade hides them, and nothing pops up in plain sight
  */
-export function throughFan(ctx, t, { clicks, say = 1, turn = 0 }) {
+export function throughFan(ctx, t, { clicks, say = 1, turn = 0, pace = 0 }) {
+  const covered = (x, y) => pace * (Math.atan2(y - HUB[1], x - HUB[0]) - AT_CLICK); // seconds from the click until the blade is over this place
+  const passedOver = (x, y) => clicks.filter((click) => t >= click + covered(x, y)).length;
   ctx.drawImage(art('s2a from above', W, H, (c) => {
     c.drawImage(plate(W, H, (x, y) => 0.4 + 0.5 * Math.exp(-(((x - 1060) / 700) ** 2) - ((y - 480) / 460) ** 2) - 0.00007 * x, [[0, '#2c1f55'], [0.4, '#5d4488'], [0.7, '#a5738c'], [1, '#e8ae7c']], { grain: 0.32, seed: 33 }), 0, 0);
     c.save();
@@ -223,7 +242,6 @@ export function throughFan(ctx, t, { clicks, say = 1, turn = 0 }) {
     for (let y = 90; y < H; y += 300) form(c, (q) => q.rect(0, y, W, 4), '#2c1f55');
     c.restore();
   }), 0, 0);
-  const passed = clicks.filter((click) => t >= click).length;
   const [cx, cy] = [1250, 560];
   type(ctx, '90', 124, 560, { size: 520, font: 'serif', color: P.cream, a: say });
   type(ctx, 'VIDEOS A DAY', 140, 650, { size: 58, font: 'sans', weight: 600, sp: 4, color: P.g1, a: say });
@@ -233,22 +251,21 @@ export function throughFan(ctx, t, { clicks, say = 1, turn = 0 }) {
     for (const [x, w] of [[176, 5], [186, 14], [205, 5]]) form(c, (q) => q.rect(x, 14, w, 154), SOCK.blue, sh(0, 0, 0, 200, '#8fb0ff', 0.4));
     form(c, (q) => q.rect(14, 92, 218, 3), rgba(TERRY[2], 0.8));
   }, 1.5);
-  const count = Math.min(SPOTS.length, passed * 6);
-  for (let i = 0; i < count; i++) {
-    const [i1, j1] = SPOTS[i];
+  for (const [i, [i1, j1]] of SPOTS.entries()) {
     if (i1 < -1 && say) continue; // the type stays free
     const [x, y] = [cx + i1 * 262, cy + 130 + (j1 - 0.35) * 206 + (j1 < 0 ? -96 : 0)];
-    if (i1 === 0 && j1 <= 0) continue;
+    if ((i1 === 0 && j1 <= 0) || i >= 6 * passedOver(x, y)) continue;
     ctx.drawImage(one, x - 130, y - 100, 260, 200);
   }
-  const since = t - (clicks[passed - 1] ?? t);
+  const click = clicks[passedOver(cx, cy) - 1];
+  const since = click === undefined ? 0 : t - click - covered(cx, cy);
   form(ctx, (c) => c.ellipse(cx + 40, cy - 70, 250, 160, 0.3, 0, 7), null, orb(cx + 40, cy - 60, 250, '#241748', 0.7));
   ctx.drawImage(one, cx - 160, cy + 10, 320, 246);
   scaled(ctx, cx, cy - 130, 0.62, (c) => fromAbove(c, WHO.engineer, 1 - s2(lin(0.05, 0.4, since))));
-  const dot = passed % 2;
+  const dot = passedOver(...REC) % 2;
   form(ctx, (c) => c.arc(...REC, 24, 0, 7), dot ? P.amber : '#5a3a4c');
   if (dot) halo(ctx, ...REC, 110, P.amber, 0.8, { grain: 0.2 });
-  fan(ctx, 1840, -240, 2300, turn, { squash: 1, colours: ['#150f3a', '#2a1f58', '#6a55a8'] });
+  fan(ctx, ...HUB, 2300, turn, { squash: 1, colours: ['#150f3a', '#2a1f58', '#6a55a8'] });
 }
 
 // ── 2.05: rows of robot arms lift a towel at the same moment as she does ──
@@ -271,15 +288,15 @@ const pair = (far) => art(`s2a pair ${far}`, PAIR.w, PAIR.h, (c) => {
 }, 1);
 /** Where the rows stand: [size, how much dark, y of their hands, how far apart, shift] */
 const ROWS = [[0.3, 0.5, 556, 262, 0], [0.46, 0.34, 640, 404, 202], [0.74, 0.14, 740, 650, 0], [1.22, 0, 905, 1010, 505]];
-/** The little lights on their wrists, [x, y, radius] for each arm. up 0..1 = how high they hold the towels */
+/** The little lights on the backs of their hands, [x, y, radius, row] for each arm. up 0..1 = how high they hold the towels */
 export function wristLights(up) {
   const all = [];
-  for (const [k, , y, wide, shift] of ROWS) {
+  ROWS.forEach(([k, , y, wide, shift], row) => {
     for (let i = -4; i <= 4; i++) {
       const x = 960 + i * wide + shift;
-      for (const px of [146, 754]) if (x + (px - 450) * k > -20 && x + (px - 450) * k < W + 20) all.push([x + (px - 450) * k, y + 330 * k + (1 - up) * 260 * k, 13 * k]);
+      for (const px of [200, 758]) if (x + (px - 450) * k > -20 && x + (px - 450) * k < W + 20) all.push([x + (px - 450) * k, y + 76 * k + (1 - up) * 260 * k, 13 * k, row]);
     }
-  }
+  });
   return all;
 }
 /** One lifted towel in the third row, its corners. In 2.06 it is the wall */
@@ -301,18 +318,24 @@ export function towelClass(ctx, t, { up = 1, rows = 1, lights = 1 } = {}) {
   form(ctx, sail, null, (q) => { q.fillStyle = SOCK.blue; for (const [dy, tall] of [[126, 3], [133, 10], [147, 3]]) q.fillRect(0, ay + dy, W, tall); });
   personF(ctx, x, y, h, { t, look, hair, arms: 'none', nod: 0.5 * up, l: 0.8, r: 0.8, shade: 0.55 });
   for (const s of [-1, 1]) armTo(ctx, shoulder(s), hands[s < 0 ? 0 : 1], { look, side: s < 0 ? 'right' : 'left', size: 46, bend: s, roll: s < 0 ? -12 : 12, yaw: s < 0 ? 40 : -40, pose: POSE.fold });
+  const lamps = lights > 0 ? wristLights(up) : [];
   ROWS.forEach(([k, far, handsAt, wide, shift], row) => {
     const grown = s2(lin(row * 0.16, row * 0.16 + 0.5, rows));
-    if (grown <= 0) return;
-    const sprite = pair(far);
-    const dy = (1 - up) * 260 * k + (1 - grown) * 900 * k + 4 * k * Math.sin(1.7 * t + row);
-    for (let i = -4; i <= 4; i++) {
-      const px = 960 + i * wide + shift - 450 * k;
-      if (px > W || px + 900 * k < 0) continue;
-      ctx.drawImage(sprite, px, handsAt - 250 * k + dy, 900 * k, 1500 * k);
+    const breath = 4 * k * Math.sin(1.7 * t + row);
+    if (grown > 0) {
+      const sprite = pair(far);
+      const dy = (1 - up) * 260 * k + (1 - grown) * 900 * k + breath;
+      ctx.save();
+      ctx.globalAlpha *= lin(0, 0.35, grown); // out of the dark, the rows at the back begin inside the picture
+      for (let i = -4; i <= 4; i++) {
+        const px = 960 + i * wide + shift - 450 * k;
+        if (px > W || px + 900 * k < 0) continue;
+        ctx.drawImage(sprite, px, handsAt - 250 * k + dy, 900 * k, 1500 * k);
+      }
+      ctx.restore();
     }
+    for (const [px, py, r, of] of lamps) if (of === row) glowDot(ctx, px, py + breath * grown, r, 1, lights); // before the next row comes in front of them
   });
-  if (lights > 0) for (const [px, py, r] of wristLights(up)) glowDot(ctx, px, py, r, 1, lights);
 }
 /** A small lamp: machine 0 = amber (the camera records) … 1 = cyan (software learns) */
 export function glowDot(ctx, x, y, r, machine, on = 1) {
@@ -379,7 +402,8 @@ export const slice = (ctx, x, y, size, turn = 0) => {
   }, 1.5);
   scaled(ctx, x, y, size, (c) => c.drawImage(sprite, -105, -72, 210, 150), turn);
 };
-const BOARD = { mango: [800, 560], size: 860 };
+/** The fruit on the board: its middle and its length. MANGO_AT in the scene is the same place */
+export const BOARD = { mango: [850, 560], size: 580 };
 /** Where the slices fall, one after the other */
 const FALLEN = [[1218, 742, 0.35], [1300, 480, 0.9], [1440, 760, 0.1], [1400, 610, 0.5]];
 /** A slice that tips off the cut: first seen from its edge. open 0..1 */
@@ -402,17 +426,17 @@ export function mangoBoard(ctx, t, { cuts = 0, ask = 0 } = {}) {
     const [x0, x1] = [150, 1010];
     form(c, [[x0 - 30, -40], [x1 + 30, -40], [x1 + 60, 236], [x0 - 60, 236]], rgba('#160c34', 0.6));
     form(c, [[x0, -40], [x1, -40], [x1 + 14, 122], [x0 - 14, 122]], '#3a2140');
-    for (let i = 0; i < 7; i++) mango(c, x0 + 66 + i * 122, 34 + 22 * (i % 2), 250, { roll: [20, -35, 60, 5, -50, 30, -10][i], l: 1, r: 0.2, top: 0.6, shade: 0.8 });
+    for (let i = 0; i < 7; i++) mango(c, x0 + 66 + i * 122, 34 + 22 * (i % 2), 230, { roll: [20, -35, 60, 5, -50, 30, -10][i], l: 1, r: 0.2, top: 0.6, shade: 0.8, ripe: true });
     form(c, [[x0 - 14, 106], [x1 + 14, 106], [x1 + 18, 208], [x0 - 18, 208]], '#b57a44', sh(x0, 90, x0 + 700, 200, '#ffd58a', 0.75), sh(x1 + 60, 220, x1 - 300, 130, '#5c3040', 0.8));
     type(c, 'CHENNAI, INDIA', (x0 + x1) / 2, 178, { size: 58, font: 'sans', weight: 800, sp: 14, color: '#4a2438', align: 'center' });
     for (const x of [x0 + 8, x1 - 8]) form(c, (q) => q.arc(x, 157, 7, 0, 7), '#5c3040');
     // the board
     form(c, [[318, 306], [1556, 306], [1648, 902], [226, 902]], rgba('#160c34', 0.6));
-    form(c, (q) => blob(q, [[330, 282, 1], [1544, 282, 1], [1628, 872, 1], [244, 872, 1]]), '#c98246', sh(240, 200, 1000, 660, '#ffd890', 0.9), sh(1700, 900, 1000, 560, '#7a4038', 0.7));
-    form(c, [[244, 872], [1628, 872], [1622, 896], [250, 896]], '#6b3a38');
+    form(c, (q) => blob(q, [[330, 282, 1], [1544, 282, 1], [1628, 872, 1], [244, 872, 1]]), '#b3a0d2', sh(240, 200, 1100, 700, '#fff0d2', 0.95), sh(1700, 900, 1000, 560, '#6a5799', 0.75)); // pale, so that everything gold on it shines
+    form(c, [[244, 872], [1628, 872], [1622, 896], [250, 896]], '#54427f');
     c.save();
-    c.globalAlpha = 0.3;
-    for (let i = 0; i < 7; i++) form(c, (q) => blob(q, limb([[300, 350 + i * 78], [800, 338 + i * 80 + 12 * Math.sin(i)], [1580, 352 + i * 78]], [2, 3, 2], 8)), '#7a4038');
+    c.globalAlpha = 0.28;
+    for (const [x, y, long, lean] of [[620, 372, 210, 0.1], [700, 802, 260, -0.06], [980, 420, 180, 0.16], [1040, 800, 150, -0.12], [1180, 380, 230, 0.05], [1240, 836, 260, 0.08], [1470, 420, 90, -0.2], [420, 560, 120, 0.12]]) form(c, (q) => blob(q, limb([[x, y], [x + long, y + lean * long]], [1.4, 2.4], 6)), '#5b4a8c'); // the marks of all the cuts before
     c.restore();
   }), 0, 0);
   const { look } = WHO.chennai;
@@ -420,24 +444,25 @@ export function mangoBoard(ctx, t, { cuts = 0, ask = 0 } = {}) {
   const [done, part] = [Math.min(4, Math.floor(cuts)), cuts % 1];
   const off = Math.min(4, Math.floor(cuts) + s2(lin(0.5, 0.95, part))); // the face draws back while the slice tips off it
   const [mx, my] = BOARD.mango;
-  const share = 0.1 + 0.13 * cuts;
-  form(ctx, (c) => c.ellipse(mx + 24, my + 74, 262 - 90 * share, 126, 0, 0, 7), null, orb(mx + 20, my + 90, 330, '#4a2038', 0.75));
-  mango(ctx, mx, my, BOARD.size, { cut: 0.1 + 0.13 * off, ...light });
+  const scale = BOARD.size / 640;
+  const face = (share) => mx + (330 - 370 * share) * scale; // where the cut is
+  const right = face(0.1 + 0.13 * off);
+  form(ctx, (c) => c.ellipse((mx - 300 * scale + right) / 2 + 26, my + 78 * scale + 24, (right - mx + 300 * scale) / 2, 122 * scale, 0, 0, 7), null, orb(mx + 20, my + 90 * scale, 400 * scale, '#4a3a86', 0.8));
+  mango(ctx, mx, my, BOARD.size, { cut: 0.1 + 0.13 * off, ripe: true, ...light });
   for (let i = 0; i < 4 && cuts > i + 0.5; i++) {
     const [x, y, turn] = FALLEN[i];
     const since = s2(clamp((cuts - i - 0.5) * 1.7));
-    const edge = mx + (330 - 370 * (0.1 + 0.13 * i)) * 0.86;
-    tipping(ctx, mix(edge, x, since), mix(my, y, since) - 50 * Math.sin(Math.PI * since), ONE_SLICE.size, mix(1.57, turn, since), (cuts - i - 0.5) * 3.4);
+    tipping(ctx, mix(face(0.1 + 0.13 * i), x, since), mix(my, y, since) - 50 * Math.sin(Math.PI * since), ONE_SLICE.size, mix(1.57, turn, since), (cuts - i - 0.5) * 3.4);
   }
   // her left hand holds the fruit, and later it asks
-  const holds = { look, side: 'left', pose: mixPose(POSE.hover, POSE.open, ask), yaw: mix(196, 358, ask), roll: mix(52, 8, ask), pitch: mix(0, 14, ask), elbow: [mix(330, 250, ask), 1420], ...light, t, bangle: BANGLE };
-  const [lx, ly] = [mix(560, 545, ask) + 3 * Math.sin(1.7 * t), mix(640, 700, ask)];
+  const holds = { look, side: 'left', pose: mixPose(POSE.hover, POSE.open, ask), yaw: mix(196, 358, ask), roll: mix(52, -44 + 5 * Math.sin(2.6 * t), ask), pitch: mix(0, 14, ask), elbow: [mix(300, 420, ask), 1420], ...light, t, bangle: BANGLE };
+  const [lx, ly] = [mix(530, 440, ask) + 3 * Math.sin(1.7 * t), mix(660, 668, ask)];
   form(ctx, handPath(lx + mix(14, 40, ask), ly + mix(22, 60, ask), 430, holds), rgba('#3a1830', mix(0.55, 0.3, ask)));
   hand(ctx, lx, ly, 430, holds);
   // the right one cuts
   const down = done < 4 ? part : 0;
   const high = Math.max(ask, 1 - Math.sin(Math.PI * clamp(down * 1.25)));
-  const cutX = mx + (330 - 370 * (0.23 + 0.13 * Math.min(3, Math.floor(cuts) + s2(lin(0.72, 1, part))))) * 0.86 + 6;
+  const cutX = face(0.23 + 0.13 * Math.min(3, Math.floor(cuts) + s2(lin(0.72, 1, part)))) + 6;
   const grip = { look, side: 'right', pose: POSE.knife, yaw: 128, roll: mix(33, 20, high), pitch: 0, elbow: [1560, 1460], ...light, t };
   const [gx, gy] = [cutX + 78 + 60 * ask + 34 * high, 800 - 96 * high - 70 * ask + 4 * Math.sin(1.3 * t) * ask];
   hand(ctx, gx, gy, 430, { ...grip, holds: knife.held({}) });
@@ -525,8 +550,8 @@ export const ringSpot = (i) => {
   const angle = -Math.PI / 2 + (i / 60) * 2 * Math.PI;
   return [RING.x + RING.rx * Math.cos(angle), RING.y + RING.ry * Math.sin(angle), angle + Math.PI / 2];
 };
-/** laid = 0..60 slices, one a minute · pay 0..1, hour 0..1 = the two lines in the middle · wipe 0..1 = her hand pushes everything away · written 0..1 = what she writes then */
-export function hourOfMango(ctx, t, { laid = 60, pay = 1, hour = 1, wipe = 0, written = 0 } = {}) {
+/** laid = 0..60 slices, one a minute · pay 0..1, hour 0..1 = the two lines in the middle · wipe 0..1 = her hand pushes everything away · come 0..1 = it comes back with the chalk · written 0..1 = what she writes then · leave 0..1 = it goes again · rubbed 0..1 = the writing goes too */
+export function hourOfMango(ctx, t, { laid = 60, pay = 1, hour = 1, wipe = 0, come = 0, written = 0, leave = 0, rubbed = 0 } = {}) {
   ctx.drawImage(art('s2a slate', W, H, (c) => {
     c.drawImage(plate(W, H, (x, y) => 0.72 - 0.6 * Math.hypot((x - 900) / 1100, (y - 460) / 700), [[0, '#1c1546'], [0.4, '#372d6b'], [0.75, '#5f4d8c'], [1, '#806ba4']], { grain: 0.36, seed: 45 }), 0, 0);
     for (let i = 0; i < 9; i++) form(c, (q) => q.ellipse(300 + i * 170, 520 + 130 * Math.sin(i * 2.1), 260, 60, -0.5, 0, 7), null, orb(300 + i * 170, 520 + 130 * Math.sin(i * 2.1), 240, '#8a7ab0', 0.16));
@@ -573,18 +598,20 @@ export function hourOfMango(ctx, t, { laid = 60, pay = 1, hour = 1, wipe = 0, wr
     }
     slice(ctx, sx, sy, 0.54 * bk(down, 1.2), st);
   }
-  if (written > 0) {
+  if (come > 0) {
     halo(ctx, 960, 500, 620, '#ffca70', 0.35 * lin(0, 0.3, written), { flat: 0.6, grain: 0.3 });
     const [first, second] = [clamp(written / 0.4), clamp((written - 0.42) / 0.58)];
+    ctx.save();
+    ctx.globalAlpha *= 1 - rubbed;
     const x1 = chalk(ctx, '1 HOUR =', 960, 470, 150, first);
     const x2 = chalk(ctx, '250 RUPEES', 960, 650, 170, second, P.g1);
-    const gone = s2(lin(0.97, 1.15, written));
+    ctx.restore();
     const tip = first < 1 ? [x1, 420 + 34 * Math.sin(written * 70)] : [second > 0 ? x2 : mix(x1, 560, lin(0.4, 0.42, written)), 590 + 38 * Math.sin(written * 70)];
-    chalkHand(ctx, tip[0] + 600 * gone, tip[1] + 700 * gone);
+    if (leave < 1) chalkHand(ctx, tip[0] + 560 * (1 - come) + 600 * leave, tip[1] + 860 * (1 - come) + 700 * leave);
   }
   if (wipe > 0 && wipe < 1) {
     const { look } = WHO.chennai;
-    const options = { look, side: 'right', pose: POSE.flat, yaw: 118, roll: 18, elbow: [front - 420, 1500], l: 0.9, r: 0.3, top: 0.6, shade: 0.75, bangle: BANGLE };
+    const options = { look, side: 'right', pose: POSE.flat, yaw: 118, roll: 18, elbow: [front - 420, 1500], l: 0.9, r: 0.3, top: 0.6, shade: 0.75 };
     form(ctx, handPath(front - 30, 640, 720, options), rgba('#0c0828', 0.5));
     hand(ctx, front - 50, 610, 720, options);
   }
@@ -693,8 +720,8 @@ const overFloor = (near) => {
 export const BATH_FIELD = [560, 318, 800];
 export const CHILD_AT = { x: 960, y: 590, w: 830 };
 const OLDER = ['#c6b4e2', '#fff0e0', '#6c5a9e'];
-/** over, up = the two folds, near = the camera, hood 0..1 = the child towel is there and its ears come up */
-export function bathTowel(ctx, t, { over = 0, up = 0, near = 0, hood = 0 } = {}) {
+/** over, up = the two folds, near = the camera, flat 0..1 = the folded towel turns from the floor towards us, hood 0..1 = then it is the child towel and its ears come up */
+export function bathTowel(ctx, t, { over = 0, up = 0, near = 0, flat = 0, hood = 0 } = {}) {
   const S = overFloor(near);
   ctx.drawImage(art('s2a warm floor', W, H, (c) => c.drawImage(plate(W, H, (x, y) => 0.95 - Math.hypot((x - 700) / 1300, (y - 380) / 900), [[0, '#2a1c54'], [0.35, '#5f4080'], [0.7, '#b8746e'], [1, '#ffce86']], { grain: 0.34, seed: 51 }), 0, 0)), 0, 0);
   ctx.save();
@@ -702,15 +729,34 @@ export function bathTowel(ctx, t, { over = 0, up = 0, near = 0, hood = 0 } = {})
   for (let i = -5; i <= 5; i++) form(ctx, [S.pt(i * 0.36 - 0.006, 0, -1), S.pt(i * 0.36 + 0.006, 0, -1), S.pt(i * 0.36 + 0.006, 0, 2.6), S.pt(i * 0.36 - 0.006, 0, 2.6)], '#3a2260');
   for (let i = -3; i <= 7; i++) form(ctx, [S.pt(-3, 0, i * 0.36), S.pt(3, 0, i * 0.36), S.pt(3, 0, i * 0.36 + 0.012), S.pt(-3, 0, i * 0.36 + 0.012)], '#3a2260');
   ctx.restore();
-  if (hood > 0) {
-    ctx.save();
-    if (hood < 0.4) folded(ctx, S, over, up);
-    ctx.globalAlpha *= clamp(hood / 0.4);
-    childTowel(ctx, CHILD_AT.x, CHILD_AT.y, CHILD_AT.w * mix(1.02, 1, hood), { hood });
-    ctx.restore();
-    return;
-  }
-  folded(ctx, S, over, up);
+  if (hood > 0) childTowel(ctx, CHILD_AT.x, CHILD_AT.y, CHILD_AT.w * mix(1.02, 1, hood), { hood });
+  else if (flat > 0) turning(ctx, S, flat);
+  else folded(ctx, S, over, up);
+}
+/** The outline of childTowel() in shares of its width and height, and the same points on a rectangle with sharp corners */
+const SOFT_SHEET = even([[0.05, 0], [0.5, -0.0121], [0.95, 0], [1, 0.0758], [1.006, 0.5], [1, 0.9242], [0.95, 1], [0.5, 1.0121], [0.05, 1], [0, 0.9242], [-0.006, 0.5], [0, 0.0758]], 240);
+const SHARP_SHEET = SOFT_SHEET.map((point) => { const far = 2 * Math.max(...point.map((v) => Math.abs(v - 0.5))); return point.map((v) => 0.5 + (v - 0.5) / far); });
+/** From the last picture of folded() to the first one of childTowel(): the same cloth, its corners go from the floor's perspective to its flat outline */
+function turning(ctx, S, flat) {
+  const { at } = clothOn(S, { half: 0.8, z0: 0.06, z1: 0.94, over: 1, up: 1, curl: 0.5 });
+  const [base, lit, dark] = CHILD_TOWEL;
+  const w = 1.02 * CHILD_AT.w;
+  const [x0, x1, y0, y1] = [CHILD_AT.x - w / 2, CHILD_AT.x + w / 2, CHILD_AT.y - 0.33 * w, CHILD_AT.y + 0.33 * w];
+  const [a, b, c, d] = [[at(1, 0), [x0, y0]], [at(0, 0), [x1, y0]], [at(0, 0.5), [x1, y1]], [at(1, 0.5), [x0, y1]]].map(([from, to]) => from.map((value, i) => mix(value, to[i], flat)));
+  const on = (u, v) => [0, 1].map((i) => mix(mix(a[i], b[i], u), mix(d[i], c[i], u), v)); // u from left to right, v from far to near
+  const outline = morph(SHARP_SHEET, SOFT_SHEET, flat).map(([u, v]) => on(u, v));
+  const sheet = (q, dx = 0, dy = 0) => trace(q, outline.map(([px, py]) => [px + dx, py + dy]));
+  const light = (from, to, colour, alpha) => sh(...on(...from.map(([u, v]) => mix(u, v, flat))), ...on(...to.map(([u, v]) => mix(u, v, flat))), colour, alpha);
+  form(ctx, (q) => sheet(q, mix(20, 0.028 * w, flat), mix(22, 0.034 * w, flat)), rgba('#2a1746', 0.6));
+  form(ctx, (q) => sheet(q), base, light([[-0.1, -0.05], [0, 0]], [[0.62, 0.6], [0.4, 0.5]], lit, mix(0.85, 0.9, flat)), light([[1.12, 1.05], [1, 1]], [[0.55, 0.5], [0.45, 0.576]], dark, mix(0.5, 0.65, flat)));
+  ctx.save();
+  ctx.strokeStyle = rgba('#fff6e4', 0.85);
+  ctx.lineWidth = 5.8;
+  ctx.setLineDash([21.6, 13.3]);
+  ctx.beginPath();
+  trace(ctx, [[0.04, 0.055], [0.96, 0.055], [0.96, 0.945], [0.04, 0.945]].map(([u, v]) => on(u, v)));
+  ctx.stroke();
+  ctx.restore();
 }
 function folded(ctx, S, over, up) {
   const cloth = clothOn(S, { half: 0.8, z0: 0.06, z1: 0.94, over, up, curl: 0.5 });
@@ -723,10 +769,23 @@ function folded(ctx, S, over, up) {
     for (let i = 0; i < 6; i++) for (let j = 0; j < 7; j++) {
       const [u, v] = [(i + 0.5 + 0.25 * (j % 2 ? 1 : -1)) / 6, (j + 0.5) / 7];
       if (u < u0 || u > u1 || v < v0 || v > v1) continue;
+      if (v1 <= 0.5 && at(u, v - 0.01)[1] <= at(u, v + 0.005)[1]) continue; // here the half that goes up rises away from us, we do not see this side
       form(c, Array.from({ length: 14 }, (_, k) => at(u + 0.035 * Math.cos((k / 14) * 2 * Math.PI), v + 0.026 * Math.sin((k / 14) * 2 * Math.PI))), '#fff4dc');
     }
   };
   paintCloth(ctx, cloth, up > 0 ? { back: OLDER, face: CHILD_TOWEL, through: dots } : { back: OLDER, print: bands, through: over > 0.45 ? dots : null });
+  if (up > 0.5) { // the last side is the child's: the same stitched hem as on childTowel()
+    const [a, b, c, d] = [[0.04, 0.03], [0.96, 0.03], [0.96, 0.47], [0.04, 0.47]];
+    ctx.save();
+    ctx.globalAlpha *= lin(0.5, 0.62, up);
+    ctx.strokeStyle = rgba('#fff6e4', 0.85);
+    ctx.lineWidth = 5.8;
+    ctx.setLineDash([21.6, 13.3]);
+    ctx.beginPath();
+    trace(ctx, [...line(cloth.at, a, b), ...line(cloth.at, b, c), ...line(cloth.at, c, d), ...line(cloth.at, d, a)]);
+    ctx.stroke();
+    ctx.restore();
+  }
 }
 
 /** The hat you wore: folded from a sheet of paper. x, y = the middle of its brim, w = the width of the brim */
@@ -897,9 +956,10 @@ export function besideTheWindow(ctx, t, { sec, robot = 0, later = 0, hat = true,
     ctx.drawImage(picture, 0, 0, W, H, 0, 0, W, H);
     ctx.restore();
   }
-  dust(ctx, t, { from: [250, 20, 1600, 700], count: 34, stir: [sec - FOLD.touch[0], sec - FOLD.touch[1]], at: [FOLD_AT[0] - 245, 640], alpha: 0.8 });
+  dustByTheWindow(ctx, t, sec);
   watcher(ctx, t, later, hat);
 }
+const dustByTheWindow = (ctx, t, sec) => dust(ctx, t, { from: [250, 20, 1600, 700], count: 34, stir: [sec - FOLD.touch[0], sec - FOLD.touch[1]], at: [FOLD_AT[0] - 245, 640], alpha: 0.8 });
 /** Whose hands they are. Nobody says it, she has no face: only this sleeve, and the way she pats */
 export const MOTHER = dress(['#3f63a8', '#ffe0a0', '#26306e'], 'tan');
 /** Where your head is, as a child and grown up: { x, top of the head, h } */
@@ -917,18 +977,22 @@ function watcher(ctx, t, later, hat) {
 
 // ── 2.15, 2.16: the pat from close up, and the dial on his wrist that knows nothing of it ──
 const CLOSE = { x: 800, y: 716, w: 1480 };
-const patSize = 0.61 * CLOSE.w;
-/** Where his wrist is in the close picture and which way his arm runs, the same numbers as patTowel() */
-function wristOf(sec) {
+const CLOSE_LIGHT = { l: 0.1, r: 1, top: 0.7, shade: 0.8 };
+/** His hand in the close picture, the same numbers as patTowel() */
+function closeHand(sec) {
   const { x, y, w } = CLOSE;
   const { high, dent } = pat(sec);
-  const elbow = [x + 0.96 * w, y - 0.46 * w - 0.04 * w * high];
-  const [hx, hy] = [x - 0.013 * w, y - 0.199 * w + 0.036 * w * Math.max(0, dent) - 0.122 * w * high];
-  const { wrist } = handAt(hx, hy, patSize, { kind: 'robot', side: 'right', pose: mixPose(POSE.pat, POSE.relaxed, 0.3 * high), yaw: 112, pitch: -4, roll: -92 + 9 * high, elbow });
-  return { x: wrist[0], y: wrist[1], angle: Math.atan2(elbow[1] - wrist[1], elbow[0] - wrist[0]) };
+  const options = { kind: 'robot', side: 'right', pose: mixPose(POSE.pat, POSE.relaxed, 0.3 * high), yaw: 112, pitch: -4, roll: -92 + 9 * high, elbow: [x + 0.96 * w, y - 0.46 * w - 0.04 * w * high], ...CLOSE_LIGHT, under: 0 };
+  return { x: x - 0.013 * w, y: y - 0.199 * w + 0.036 * w * Math.max(0, dent) - 0.122 * w * high, size: 0.61 * w, options };
 }
-/** The towel lies in the raking light of the golden window. sec = seconds since the hand starts to fall · draw(ctx) = more things in the same camera · options as for patTowel() */
-export function closeTowel(ctx, t, sec, { stir = [sec - 0.22, sec - 0.8], ...options } = {}) {
+/** Where the wrist of a hand is and which way its arm runs */
+function wristOn({ x, y, size, options }) {
+  const { wrist } = handAt(x, y, size, options);
+  return { x: wrist[0], y: wrist[1], angle: Math.atan2(options.elbow[1] - wrist[1], options.elbow[0] - wrist[0]) };
+}
+const wristOf = (sec) => wristOn(closeHand(sec));
+/** The raking light of the golden window on the counter, from close up */
+function closeLight(ctx, t) {
   ctx.drawImage(art('s2a close light', 2900, H + 640, (c) => {
     c.translate(400, 420);
     c.drawImage(plate(2900, H + 640, (x, y) => 1.05 - Math.hypot((x - 1960) / 1500, (y - 480) / 900), [[0, '#241a52'], [0.3, '#54346a'], [0.55, '#a8603f'], [0.78, '#eeb04c'], [1, '#ffedb0']], { grain: 0.36, seed: 65 }), -400, -420);
@@ -937,8 +1001,16 @@ export function closeTowel(ctx, t, sec, { stir = [sec - 0.22, sec - 0.8], ...opt
     form(c, (q) => q.rect(-400, 604, 2900, 8), '#ffe9b0');
   }), -400, -420);
   halo(ctx, 1560, 120, 900 + 12 * Math.sin(0.8 * t), '#ffd070', 0.35, { grain: 0.2 });
+}
+/** The towel in it with its shadow on the stone, options as for patTowel() */
+function closeCloth(ctx, sec, options) {
   form(ctx, (c) => c.ellipse(CLOSE.x - 60, CLOSE.y + 0.24 * CLOSE.w, 0.62 * CLOSE.w, 0.07 * CLOSE.w, 0, 0, 7), null, orb(CLOSE.x - 60, CLOSE.y + 0.24 * CLOSE.w, 0.6 * CLOSE.w, '#2a1c54', 0.75));
-  patTowel(ctx, CLOSE.x, CLOSE.y, CLOSE.w, sec, { robot: 1, l: 0.1, r: 1, top: 0.7, shade: 0.8, ...options });
+  patTowel(ctx, CLOSE.x, CLOSE.y, CLOSE.w, sec, { robot: 1, ...CLOSE_LIGHT, ...options });
+}
+/** The towel lies in the raking light of the golden window. sec = seconds since the hand starts to fall · draw(ctx) = more things in the same camera · options as for patTowel() */
+export function closeTowel(ctx, t, sec, { stir = [sec - 0.22, sec - 0.8], ...options } = {}) {
+  closeLight(ctx, t);
+  closeCloth(ctx, sec, options);
   dust(ctx, t, { from: [-100, 0, 2400, 900], count: 74, stir, at: [CLOSE.x - 120, CLOSE.y - 150] });
 }
 const PROGRAM = [['PICK UP', -72], ['FOLD', -24], ['FOLD', 24], ['OFF', 72]];
@@ -964,7 +1036,7 @@ function dial(c, step) {
   c.restore();
 }
 /** Where the dial stands in the picture when the camera has come to it: { x, y, r } of the knob. 2.17 makes a window of it */
-export const DIAL = { x: 1040, y: 470, zoom: 1.5 };
+export const DIAL = { x: 1500, y: 370, zoom: 1.2 };
 /** Where the knob is on the picture when the camera is with his wrist. It moves with the pat */
 export function knobAt(sec) {
   const [now, rest] = [wristOf(sec), wristOf(9)];
@@ -987,6 +1059,60 @@ export function patAndDial(ctx, t, sec, { look = 0, step = 2, stir } = {}) {
     const [x, y] = spot(wrist);
     scaled(c, x, y, 0.78, (q) => dial(q, step), wrist.angle * 0.35);
   });
+}
+
+/** The same spot of his hand in the wide and in the close picture, and how much bigger it is there · the middle under the towel in both, and how wide it is in the wide one, measured in the close one */
+const WAY_IN = { from: [739, 557], to: [648, 250], zoom: 1.62, foot: [[700, 812], [805, 1058]], towel: 0.36 };
+/**
+ * 2.14 → 2.15: the camera goes in on his hand. There is one hand all the way: it is painted once, between its place in besideTheWindow() and the one in closeTowel(), and only the room and the cloth change under it. You stand closer to us than the towel, so you leave the picture faster than it grows.
+ * go 0..1, 0 = the picture of besideTheWindow() to the pixel · sec, close = the seconds of the gesture in the two pictures
+ */
+export function towardsHisHand(ctx, t, go, sec, close) {
+  const at = [mix(WAY_IN.from[0], WAY_IN.to[0], go), mix(WAY_IN.from[1], WAY_IN.to[1], go)];
+  const [wide, near] = [WAY_IN.zoom ** go, WAY_IN.zoom ** (go - 1)];
+  const seen = (c, zoom, from, draw) => scaled(c, at[0] - from[0] * zoom, at[1] - from[1] * zoom, zoom, draw);
+  const moved = ([x, y], zoom, from) => [at[0] + (x - from[0]) * zoom, at[1] + (y - from[1]) * zoom];
+  let his = null;
+  seen(ctx, wide, WAY_IN.from, (c) => {
+    goldenWindow(c, t);
+    counter(c);
+    foldAndPat(c, ...FOLD_AT, sec, { robot: 1, look: MOTHER, freeHand: (x, y, size, options) => { his = { x, y, size, options }; } });
+  });
+  const through = (alpha, draw, put) => { // on a page: as one picture it can come up without its layers shimmering through
+    if (alpha <= 0) return;
+    const [picture, c] = page('s2a close picture');
+    draw(c);
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    put(picture);
+    ctx.restore();
+  };
+  const light = s2(lin(0.24, 0.56, go));
+  through(light, (c) => seen(c, near, WAY_IN.to, (q) => closeLight(q, t)), (picture) => ctx.drawImage(picture, 0, 0, W, H, 0, 0, W, H));
+  // the close towel comes up in the place and size of the small one and grows from there
+  const [foot, end] = [moved(WAY_IN.foot[0], wide, WAY_IN.from), moved(WAY_IN.foot[1], near, WAY_IN.to)];
+  const k = (WAY_IN.towel * wide) ** (1 - go) * near ** go;
+  through(lin(0.16, 0.3, go), (c) => closeCloth(c, close, { alone: 'shadow' }), (picture) => ctx.drawImage(picture, 0, 0, W, H, mix(foot[0], end[0], go) - WAY_IN.foot[1][0] * k, mix(foot[1], end[1], go) - WAY_IN.foot[1][1] * k, W * k, H * k));
+  const there = closeHand(close);
+  const [a, b] = [moved([his.x, his.y], wide, WAY_IN.from), moved([there.x, there.y], near, WAY_IN.to)];
+  const [ea, eb] = [moved(his.options.elbow, wide, WAY_IN.from), moved(there.options.elbow, near, WAY_IN.to)];
+  const between = (key) => mix(his.options[key], there.options[key], go);
+  const one = {
+    x: mix(a[0], b[0], go), y: mix(a[1], b[1], go), size: mix(his.size * wide, there.size * near, go),
+    options: { kind: 'robot', side: 'right', t: mix(sec, close, go), pose: mixPose(his.options.pose, there.options.pose, go), elbow: [mix(ea[0], eb[0], go), mix(ea[1], eb[1], go)], ...Object.fromEntries(['yaw', 'pitch', 'roll', 'l', 'r', 'top', 'under', 'shade'].map((key) => [key, between(key)])) },
+  };
+  hand(ctx, one.x, one.y, one.size, one.options);
+  const wrist = wristOn(one);
+  const up = mix(1500, TO_DIAL, s2(lin(0.15, 0.96, go))) * (one.size / there.size); // the dial sits higher up the arm than we could see until now
+  scaled(ctx, wrist.x + up * Math.cos(wrist.angle), wrist.y + up * Math.sin(wrist.angle), 0.78 * (one.size / there.size), (q) => dial(q, 2), wrist.angle * 0.35);
+  if (light < 1) {
+    ctx.save();
+    ctx.globalAlpha *= 1 - light;
+    seen(ctx, wide, WAY_IN.from, (c) => dustByTheWindow(c, t, sec));
+    ctx.restore();
+  }
+  const step = 1 + 1.3 * go;
+  if (go < 0.86) scaled(ctx, 1570 + 1000 * go - 1570 * step, 1080 + 330 * go - 1080 * step, step, (c) => watcher(c, t, 1, false));
 }
 
 // ── 2.17: a long house wall in the evening, foreign windows, and somebody who folds towels like that ──
@@ -1098,8 +1224,42 @@ function birds(ctx, t) {
     form(ctx, [[x - wide, y - 8 * flap], [x - 0.4 * wide, y - 5 * flap - 3], [x, y], [x + 0.4 * wide, y - 5 * flap - 3], [x + wide, y - 8 * flap], [x + 0.3 * wide, y - 2 * flap + 2], [x, y + 5], [x - 0.3 * wide, y - 2 * flap + 2]], '#2a2464');
   }
 }
-/** come 0..1 = how far he has come into the mirror of the window · himself: false = the glass without him */
-export function eveningGlass(ctx, t, { come = 1, himself = true } = {}) {
+/** Her arms, drawn from the place between her feet for a height of 1080: the left one hangs, the right hand holds a mango. lift = px the hand breathes */
+function withFruit(ctx, look, lift, { bangle = null, ...options }) {
+  armTo(ctx, [-98, -808], [-128, -450], { look, side: 'left', size: 130, bend: -0.2, pose: POSE.relaxed, roll: 186, yaw: 90, bangle }); // it is on her left wrist in every picture
+  const [coat, lit, dark] = look.coat;
+  form(ctx, (c) => blob(c, limb([[98, -808], [176, -640], [208, -512 + lift]], [48, 45, 42], 12)), coat, sh(270, 0, 150, 0, lit, 0.8), sh(60, 0, 170, 0, dark, 0.8));
+  mango(ctx, 352, -600 + lift, 205, { ripe: true, roll: 200, l: 0.2, r: 1, top: 0.6, shade: 0.8 });
+  hand(ctx, 300, -550 + lift, 150, { look, side: 'right', pose: POSE.clasp, yaw: 200, roll: 60, elbow: [205, -505 + lift], l: 0.1, r: 1, top: 0.4, shade: 0.8, ...options });
+}
+/** What lies behind the wall while it turns round: the evening over the roofs, out of focus, 120 px bigger than the picture on every side */
+export const duskOutside = () => soft('s2a dusk outside', W + 240, H + 240, (c) => {
+  c.drawImage(plate(W + 240, H + 240, (x, y) => 1 - 0.95 * clamp(y / 1010) ** 0.8, [[0, '#d98a5c'], [0.18, '#b0688a'], [0.45, '#5a4a9c'], [1, '#1d2468']], { grain: 0.2, seed: 83 }), 0, 0);
+  const random = prng(21);
+  for (let x = -20; x < W + 240;) {
+    const [w, h] = [130 + 150 * random(), 170 + 260 * random()];
+    form(c, (q) => q.rect(x, 1060 - h, w + 4, h + 300), '#2a2260');
+    for (let i = 0; i < 4; i++) if (random() > 0.35) form(c, (q) => q.rect(x + 20 + (w - 60) * random(), 1060 - h + 40 + (h - 90) * random(), 22, 32), '#ffcf7c');
+    x += w;
+  }
+}, 16, 4);
+/** The camera walks up to the window: how much that grows, and how much she grows, who stands closer to us. Both from the middle of the window */
+const WALK = { at: [1360, 470], window: 0.06, her: 0.13 };
+/** A point of the glass as the camera sees it, and the scale there: [x, y, scale]. near as in eveningGlass() */
+export const onGlass = (x, y, near) => { const k = 1 + WALK.window * near; return [mix(WALK.at[0], x, k), mix(WALK.at[1], y, k), k]; };
+/** come 0..1 = how far he has come into the mirror of the window · himself: false = the glass without him · near 0..1 = how far the camera has walked up to it */
+export function eveningGlass(ctx, t, { come = 1, himself = true, near = 0 } = {}) {
+  const closer = (much, draw) => scaled(ctx, ...WALK.at.map((v) => -v * much * near), 1 + much * near, draw);
+  const lift = 5 * Math.sin(1.3 * t);
+  closer(WALK.window, (c) => windowAtNight(c, t, { come, himself, lift }));
+  // she stands before it, a mango in her hand
+  const { look, hair } = WHO.chennai;
+  closer(WALK.her, (c) => {
+    personF(c, 560, 1240, 1080, { t, back: 1, look, hair, arms: 'none', turn: 0.4 + 0.12 * s2(come), nod: 0.15, away: 0.8, l: 0, r: 1, shade: 0.9 });
+    scaled(c, 560, 1240, 1, (q) => withFruit(q, look, lift, { bangle: BANGLE, t }));
+  });
+}
+function windowAtNight(ctx, t, { come, himself, lift }) {
   ctx.drawImage(art('s2a evening room', W, H, (c) => {
     c.drawImage(plate(W, H, (x, y) => 0.88 * Math.exp(-(((x - 1300) / 860) ** 2) - ((y - 470) / 620) ** 2), [[0, '#17113f'], [0.3, '#2a2060'], [0.65, '#54418c'], [1, '#8a68a8']], { grain: 0.4, seed: 81 }), 0, 0);
     form(c, (q) => q.rect(0, 902, W, 180), '#1c1448', sh(1360, 890, 1360, 1040, '#5d4690', 0.7));
@@ -1125,7 +1285,9 @@ export function eveningGlass(ctx, t, { come = 1, himself = true } = {}) {
     birds(c, t);
     // the mirror: paler than the night behind it, in its colours. He is behind her in the glass, but nobody stands behind her in the room
     if (himself) c.drawImage(mirroredGiant(), mix(1760, 1130, s2(come)), 150 + 5 * Math.sin(0.9 * t), 900, 1100);
-    personF(c, 1190, 1010, 560, { t, look: dress(['#3f7f8c', '#d9d0f4', '#2a4470'], 'deep', { hair: '#2a2458' }), hair: 'bun', arms: 'down', turn: 0.3, l: 0.5, r: 0.3, shade: 0.8 });
+    const mirrored = dress(['#3f7f8c', '#d9d0f4', '#2a4470'], 'deep', { hair: '#2a2458' });
+    personF(c, 1132, 1010, 560, { t, look: mirrored, hair: 'bun', arms: 'none', turn: 0.3, l: 0.5, r: 0.3, shade: 0.8 });
+    scaled(c, 1132, 1010, 560 / 1080, (q) => withFruit(q, mirrored, lift, {})); // the same gesture on the same side, as in any mirror
     const slide = 46 * Math.sin(0.9 * t); // the reflections move with whoever looks
     form(c, [[960, 108], [1230 + slide, 108], [1010 + slide, 560], [960, 640]], rgba('#ffffff', 0.05 + 0.03 * shine));
     form(c, [[1300 + slide, 108], [1390 + slide, 108], [1010 + slide, 846], [1010 + slide, 720]], rgba('#ffffff', 0.05 + 0.03 * shine));
@@ -1135,17 +1297,6 @@ export function eveningGlass(ctx, t, { come = 1, himself = true } = {}) {
     form(c, (q) => q.rect(944, 854, 834, 34), '#7a5c9c', sh(0, 850, 0, 884, '#eab6b0', 0.8));
   }), 0, 0);
   halo(ctx, 1360, 470, 760, '#c48ac0', 0.26 + 0.03 * shine, { grain: 0.3 });
-  // she stands before it, half a mango in her hand
-  const { look, hair } = WHO.chennai;
-  const [x, y, h] = [560, 1240, 1080];
-  personF(ctx, x, y, h, { t, back: 1, look, hair, arms: 'none', turn: 0.4 + 0.12 * s2(come), nod: 0.15, away: 0.8, l: 0, r: 1, shade: 0.9 });
-  const lift = 5 * Math.sin(1.3 * t);
-  armTo(ctx, [x - 98, y - 0.748 * h], [x - 128, 790], { look, side: 'left', size: 130, bend: -0.2, pose: POSE.relaxed, roll: 186, yaw: 90 });
-  const options = { look, side: 'right', pose: POSE.bowl, yaw: 20, roll: 62, pitch: -20, elbow: [x + 210, 730], l: 0.1, r: 1, top: 0.4, shade: 0.8, bangle: BANGLE, t };
-  const [coat, lit, dark] = look.coat;
-  form(ctx, (c) => blob(c, limb([[x + 98, y - 0.748 * h], [x + 176, 600], [x + 208, 728 + lift]], [48, 45, 42], 12)), coat, sh(x + 270, 0, x + 150, 0, lit, 0.8), sh(x + 60, 0, x + 170, 0, dark, 0.8));
-  hand(ctx, x + 300, 690 + lift, 150, { ...options, elbow: [x + 205, 735 + lift] });
-  mango(ctx, x + 350, 642 + lift, 190, { cut: 0.46, roll: -52, l: 0.2, r: 1, top: 0.6, shade: 0.75 });
 }
 
 // ── 2.19 to 2.21: he cuts, and she could be watching her own hands ──
@@ -1164,53 +1315,128 @@ function ringOnArm(ctx, [x, y], angle, r, front) {
   ctx.restore();
 }
 const YELLOW_ROOM = [[0, '#24174c'], [0.25, '#5a2f5c'], [0.5, '#b06a3c'], [0.75, '#f0b040'], [1, '#fff0b0']];
+const DEGREE = Math.PI / 180;
+/** The fruit stands upright in his left hand and leans to the side of the knife, so the slices slide off there */
+const FRUIT = { x: 672, y: 392, size: 530, roll: -82 };
+const FRUIT_LIGHT = { l: 0.7, r: 0, top: 0.6, under: 0, shade: 1 }; // its shadow side stands against the gold behind it
+const CUT = 1.25; // seconds from one slice to the next
+const shareAfter = (n) => 0.12 + 0.1 * n;
+/** The cut face after n slices: its middle in the picture, half its width */
+function faceAfter(n) {
+  const k = FRUIT.size / 640;
+  const [along, across] = [330 - 370 * shareAfter(n), -14];
+  const [c, s] = [Math.cos(FRUIT.roll * DEGREE), Math.sin(FRUIT.roll * DEGREE)];
+  return { x: FRUIT.x + k * (along * c - across * s), y: FRUIT.y + k * (along * s + across * c), half: 176 * k * Math.sqrt(1 - (along / 322) ** 2) };
+}
+const ALONG_FACE = [-Math.sin(FRUIT.roll * DEGREE), Math.cos(FRUIT.roll * DEGREE)];
+const THROUGH = 0.34; // of one cut: the blade is through, then it lifts the slice, draws back and goes down to the next place
+/** The point of the blade while cut number `cuts` is going on, how far it has drawn back 0..1, and how much it lifts the slice */
+function bladeAt(cuts) {
+  const [n, f] = [Math.floor(cuts), cuts % 1];
+  const [here, next] = [faceAfter(n + 1), faceAfter(n + 2)];
+  const down = s2(lin(0.8, 1, f));
+  const back = f < 0.47 ? 1 - s2(lin(0, THROUGH, f)) : s2(lin(0.47, 0.8, f));
+  const lift = 18 * s2(lin(THROUGH, 0.47, f)) * (1 - down);
+  const along = mix(-here.half - 46, mix(here.half, next.half, down) + 8, back);
+  return { point: [mix(here.x, next.x, down) + along * ALONG_FACE[0], mix(here.y, next.y, down) + along * ALONG_FACE[1] - lift], back, lift };
+}
+const KNIFE_HAND = 540;
+const LOOSE = 0.66; // of one cut: here the slice slips off the blade
+const SLIDES = 118; // so far it has gone with the blade by then
+const PLATE = { x: 1316, y: 992 };
+const LANDS = [[-92, -6], [86, 2], [-4, -20]]; // where each slice comes to lie on her plate
+const TUMBLE = 0.76; // seconds a slice falls
+/** Slice i, `since` seconds after it slipped off the blade. It turns once in the air and lies flat on the plate */
+function fallingSlice(ctx, i, since) {
+  const face = faceAfter(i + 0.5);
+  const [x0, y0] = [face.x + SLIDES, face.y - 18];
+  const [x1, y1] = [PLATE.x + LANDS[i][0], PLATE.y + LANDS[i][1]];
+  const u = clamp(since / TUMBLE);
+  const after = Math.max(0, since - TUMBLE);
+  const hop = after > 0 && after < 0.2 ? 16 * Math.sin((Math.PI * after) / 0.2) : 0;
+  ctx.save();
+  ctx.translate(mix(x0, x1, u), y0 + (y1 - y0) * (0.16 * u + 0.84 * u * u) - hop);
+  ctx.rotate(mix(0.14, 0, u) + 0.5 * Math.sin(2 * Math.PI * u));
+  ctx.scale(1, 0.3 + 0.7 * Math.sin(Math.PI * u));
+  slice(ctx, 0, 0, mix((1.06 * face.half) / 92, 1.42, s2(u)));
+  ctx.restore();
+}
+/** The steel plate beside her, it takes the slices */
+const steelPlate = (ctx) => ctx.drawImage(art('s2a steel plate', 620, 150, (c) => {
+  form(c, (q) => q.ellipse(316, 84, 268, 48, 0, 0, 7), rgba('#1c0f2c', 0.5));
+  form(c, (q) => q.ellipse(310, 72, 256, 50, 0, 0, 7), '#8e93bd', sh(120, 20, 330, 90, '#fff0cf', 0.95), sh(560, 110, 330, 60, '#4b4782', 0.85));
+  form(c, (q) => q.ellipse(310, 68, 214, 36, 0, 0, 7), '#6c70a6', sh(500, 96, 260, 60, '#e8dcf0', 0.75), sh(110, 40, 300, 66, '#3d3a78', 0.7));
+}, 1.5), PLATE.x - 310, PLATE.y - 70, 620, 150);
+
+/** Both his hands at work, in the picture's own space. work = seconds since the first cut began, gone = seconds since the knife slipped, 0 = not yet */
+function atWork(t, work, gone) {
+  const lamps = { kind: 'robot', l: 0.45, r: 0.45, top: 1, under: 0, shade: 0.85 };
+  const open = s2(clamp(gone * 3.4));
+  const start = Math.max(0, gone - 0.08) ** 1.6; // both jerk away from it
+  const breath = 5 * Math.sin(1.4 * t);
+  const { point, lift } = bladeAt((work - gone) / CUT);
+  const right = { ...lamps, side: 'right', pose: mixPose(POSE.knife, POSE.relaxed, open), yaw: 60, roll: -81 + 26 * open, pitch: -3, elbow: [3300 + 420 * start, 60 - 1750 * start], grip: { ...POSE.knife.grip, front: [0, -0.94, 0.34] } };
+  const here = handAt(0, 0, KNIFE_HAND, right);
+  const held = handAt(0, 0, KNIFE_HAND, { ...right, pose: POSE.knife, roll: -81 });
+  const tip = held.along(1228);
+  const at = [point[0] - tip[0], point[1] - tip[1] + breath];
+  const middle = held.along(480);
+  return {
+    open, lift, breath,
+    left: { x: 342 - 40 * open - 2100 * start, y: 428 + breath + 60 * start, options: { ...lamps, side: 'left', pose: mixPose(POSE.clasp, POSE.relaxed, open), yaw: 150, roll: 62 - 14 * open, pitch: -3, elbow: [-900, 640] } },
+    right: { x: at[0] + 50 * open + 420 * start, y: at[1] - 1750 * start, options: right },
+    wrist: [at[0] + 50 * open + 420 * start + here.wrist[0], at[1] - 1750 * start + here.wrist[1]],
+    knife: { x: at[0] + middle[0], y: at[1] + middle[1], roll: held.grip.angle / DEGREE, turn: held.grip.turn, tilt: held.grip.tilt },
+  };
+}
 /**
- * cuts 0..n = the knife goes down and up · slide 0..1 = the bangle comes down to his wrist · slip = seconds since the knife slipped, null = not yet · pan = px the camera has gone after the mango
+ * work = seconds since the first cut began · slide 0..1 = the bangle comes down to his wrist · slip = seconds since the knife slipped, null = not yet · pan = px the camera has gone after the mango
  * grab = seconds since his hand closes on it, null = not there yet
  */
-export function ownHands(ctx, t, { cuts = 0, slide = 0, slip = null, pan = 0, grab = null } = {}) {
+export function ownHands(ctx, t, { work = 0, slide = 0, slip = null, pan = 0, grab = null } = {}) {
   const gone = slip === null ? 0 : slip;
   ctx.drawImage(art('s2a yellow room', W * 2, H, (c) => {
     c.drawImage(plate(W * 2, H, (x, y) => Math.max(1.02 - Math.hypot((x - 960) / 1000, (y - 330) / 640), 0.5 - Math.hypot((x - 2700) / 1500, (y - 500) / 900)), YELLOW_ROOM, { grain: 0.38, seed: 85 }), 0, 0);
     form(c, (q) => q.rect(0, 930, W * 2, 160), '#4a2850', sh(0, 926, 0, 1000, '#e79a4c', 0.75));
   }), -pan * 1, 0);
-  if (pan < W) {
-    ctx.save();
-    ctx.translate(-pan, 0);
-    const lamps = { kind: 'robot', l: 0.45, r: 0.45, top: 1, under: 0, shade: 0.85 };
-    const back = 1900 * Math.max(0, gone - 0.15) ** 1.7; // his hands draw back
-    const breath = 6 * Math.sin(1.4 * t);
-    // his left hand holds the fruit
-    const open = s2(clamp(gone * 3));
-    const left = { ...lamps, side: 'left', pose: mixPose(POSE.clasp, POSE.relaxed, open), yaw: 150, roll: 62 - 10 * open, pitch: -3, elbow: [-900, 640] };
-    const [lx, ly] = [560 - 40 * open - back, 420 + breath];
-    if (slip === null) mango(ctx, 790, 440 + breath, 900, { cut: 0.12 + 0.09 * (Math.floor(cuts + 0.7) + s2(lin(0, 0.4, (cuts + 0.7) % 1))), l: 0.4, r: 0.4, top: 1, under: 0, shade: 0.75 });
-    if (slip !== null) { ctx.restore(); escape(ctx, gone, pan, grab); ctx.save(); ctx.translate(-pan, 0); } // it falls behind his hand
-    hand(ctx, lx, ly, 700, left);
-    // every cut lets a slice fall
-    for (let i = 0; i < Math.floor(cuts + 0.55); i++) {
-      const u = (cuts + 0.55 - 1 - i) * 0.92;
-      const y = 470 + 1500 * u * u;
-      if (u > gone && y < 1200) tipping(ctx, 1110 + 110 * u, y, 1.9, 1.2 - 1.6 * u, u * 5);
-    }
-    const stroke = slip === null ? Math.sin(Math.PI * clamp((cuts % 1) * 1.1)) : 1;
-    const right = { ...lamps, side: 'right', pose: POSE.knife, yaw: 118, roll: -92 + 10 * stroke + 40 * open, pitch: -3, elbow: [3300, -760] };
-    const [rx, ry] = [1450 + 60 * open + back, 120 + 150 * stroke + 60 * open];
-    const { wrist } = handAt(rx, ry, 640, right);
-    const angle = Math.atan2(-760 - wrist[1], 3300 - wrist[0]);
-    const along = mix(620, 66, bk(clamp(slide), 1.1));
-    const at = [wrist[0] + along * Math.cos(angle), wrist[1] + along * Math.sin(angle)];
-    const worn = slide > 0 && gone < 0.1;
-    if (worn) ringOnArm(ctx, at, angle, mix(150, 118, slide), false);
-    hand(ctx, rx, ry, 640, { ...right, holds: gone < 0.12 ? knife.held({}) : null });
-    if (worn) ringOnArm(ctx, at, angle, mix(150, 118, slide), true);
-    if (gone >= 0.12) knife(ctx, 1160 - 60 * gone, 420 + 1500 * (gone - 0.1) ** 2 + 60 * gone, 640, { roll: 130 + 260 * gone, l: 0.4, r: 0.4, top: 1, shade: 0.7 });
-    ctx.restore();
-  }
-  if (pan >= W) escape(ctx, gone, pan, grab);
-  if (pan >= W) return;
+  if (pan >= W) { escape(ctx, gone, pan, grab); return; }
+  const cuts = (work - gone) / CUT;
+  const hands = atWork(t, work, gone);
   ctx.save();
   ctx.translate(-pan, 0);
+  const lamps = FRUIT_LIGHT;
+  const [n, f] = [Math.floor(cuts), cuts % 1];
+  const off = n + (f >= THROUGH ? 1 : 0); // so many slices are loose
+  const { left, right, wrist, lift, breath } = hands;
+  if (slip === null) mango(ctx, FRUIT.x, FRUIT.y + breath, FRUIT.size, { ripe: true, cut: shareAfter(off), roll: FRUIT.roll, ...lamps });
+  if (slip !== null) { ctx.restore(); escape(ctx, gone, pan, grab); ctx.save(); ctx.translate(-pan, 0); } // it falls behind his hand
+  if (gone < 0.9) hand(ctx, left.x, left.y, 600, left.options);
+  if (off > n && f < LOOSE) { // the slice lies on the blade, and the blade draws back under it
+    const slides = SLIDES * lin(0.47, LOOSE, f) ** 1.6;
+    const [a, b] = [330 - 370 * shareAfter(n + 1), 330 - 370 * shareAfter(n)];
+    ctx.save();
+    ctx.translate(FRUIT.x + slides, FRUIT.y + breath - lift);
+    ctx.rotate(FRUIT.roll * DEGREE);
+    ctx.scale(FRUIT.size / 640, FRUIT.size / 640);
+    ctx.beginPath();
+    ctx.rect(a, -300, b - a + 60, 600);
+    ctx.clip();
+    mango(ctx, 0, 0, 640, { ripe: true, leaf: false, cut: shareAfter(n), ...lamps });
+    ctx.restore();
+  }
+  // the bangle of hers comes down his arm
+  const angle = Math.atan2(right.options.elbow[1] - wrist[1], right.options.elbow[0] - wrist[0]);
+  const along = mix(560, 58, bk(clamp(slide), 1.1));
+  const at = [wrist[0] + along * Math.cos(angle), wrist[1] + along * Math.sin(angle)];
+  const worn = slide > 0 && gone < 0.1;
+  if (slip !== null) knife(ctx, hands.knife.x + 880 * gone, hands.knife.y + 1700 * gone * gone, 1.5 * KNIFE_HAND, { roll: hands.knife.roll + 170 * gone, turn: mix(hands.knife.turn, 10, s2(clamp(gone * 2.4))), tilt: hands.knife.tilt * (1 - clamp(gone * 2)), l: 0.4, r: 0.4, top: 1, shade: 0.7 });
+  if (worn) ringOnArm(ctx, at, angle, mix(126, 99, slide), false);
+  if (gone < 0.9) hand(ctx, right.x, right.y, KNIFE_HAND, { ...right.options, holds: slip === null ? knife.held({}) : null });
+  if (worn) ringOnArm(ctx, at, angle, mix(126, 99, slide), true);
+  // her plate, and every slice falls into it
+  steelPlate(ctx);
+  const falls = [0, 1, 2].map((i) => work - (i + LOOSE) * CUT).map((since, i) => ({ since, i })).filter(({ since, i }) => since > 0 && i + LOOSE <= cuts);
+  for (const { since, i } of falls.sort((a, b) => b.since - a.since)) fallingSlice(ctx, i, since);
   // she sits below, her hands in her lap
   const { look, hair } = WHO.chennai;
   form(ctx, (c) => c.ellipse(930, 958, 170, 24, 0, 0, 7), null, orb(930, 958, 170, '#24123c', 0.85));
@@ -1220,38 +1446,70 @@ export function ownHands(ctx, t, { cuts = 0, slide = 0, slip = null, pan = 0, gr
   form(ctx, (c) => c.ellipse(985, 867, 9, 3.6, 0.35, 0, 7), P.g2, sh(980, 0, 992, 0, P.g0)); // the same bangle, so small
   ctx.restore();
 }
-/** The fruit falls, jumps once and rolls away, and the bangle goes after it */
+/** The fruit slips out of his hand, flies over her head, jumps once and rolls away. The bangle falls too and rolls slowly after it */
 function escape(ctx, gone, pan, grab) {
-
-  const fall = (from, floor, delay) => { const u = Math.max(0, gone - delay); const hit = Math.sqrt((2 * (floor - from)) / 3400); if (u < hit) return from + 1700 * u * u; const v = u - hit; const hop = 560 * v - 1700 * v * v; return floor - Math.max(0, hop); };
-  const run = (delay, speed) => { const u = Math.max(0, gone - delay); return speed * u ** 1.25; };
+  const G = 1700; // half of what pulls everything down, px per second²
+  const fall = (from, up, floor, u) => { // up = px per second it starts with
+    const hit = (up + Math.sqrt(up * up + 4 * G * (floor - from))) / (2 * G);
+    return u < hit ? from - up * u + G * u * u : floor - Math.max(0, 560 * (u - hit) - G * (u - hit) ** 2);
+  };
   const caught = grab === null ? 0 : grab;
-  const mx = 790 + run(0.05, 1130) + (caught > 0 ? 1500 * caught ** 1.3 : 0) - pan;
-  if (mx < W + 700) mango(ctx, mx, fall(440, 846, 0), mix(900, 480, s2(clamp(gone / 0.42))), { cut: 0.5, roll: 230 * gone, l: 0.4, r: 0.4, top: 1, shade: 0.75 });
-  const bx = 1640 + run(0.12, 560) - pan;
-  const by = fall(150, 880, 0.12);
-  if (gone > 0.1) {
+  const mx = FRUIT.x + 1400 * gone - 98.6 * gone * gone + (caught > 0 ? 1500 * caught ** 1.3 : 0) - pan;
+  if (mx < W + 700) mango(ctx, mx, fall(FRUIT.y, 300, 846, gone), mix(FRUIT.size, 480, s2(clamp(gone / 0.42))), { ripe: true, cut: shareAfter(3), roll: FRUIT.roll + 230 * gone, ...FRUIT_LIGHT });
+  const rolls = Math.max(0, gone - 0.12);
+  if (rolls > 0) {
+    const [bx, by] = [1700 + 930 * (1 - Math.exp(-0.36 * rolls)) - pan, fall(330, 0, 880, rolls)];
     const spin = Math.abs(Math.cos(5 * gone)) * 0.75 + 0.15;
     for (const [colour, wide, dy] of [[P.g4, 15, 4], [P.g2, 12, 0], [P.g0, 4, -3]]) { ctx.strokeStyle = colour; ctx.lineWidth = wide; ctx.beginPath(); ctx.ellipse(bx, by + dy, 52, 52 * spin, 3 * gone, 0, 7); ctx.stroke(); }
   }
 }
-/** 2.21: his hand grabs for the mango and has nothing but a strip of light. reach, close, turn 0..1 one after the other */
-const LIGHT_STRIP = [[700, 610], [1236, 452], [1262, 520], [724, 684]];
+/** The strip of light that falls through a door ajar, somewhere on the right: its upper and its lower edge at x */
+const strip = (x) => [[x, mix(610, 452, (x - 700) / 536)], [x, mix(684, 520, (x - 724) / 538)]];
+/** A band of light with soft edges from x0 to x1. wide 0..1 = how far the door is open */
+function lightBand(ctx, x0, x1, wide, colour, alpha) {
+  const [[, a0], [, b0]] = strip(x0);
+  const [[, a1], [, b1]] = strip(x1);
+  const [m0, m1] = [(a0 + b0) / 2, (a1 + b1) / 2];
+  const long = Math.hypot(x1 - x0, m1 - m0);
+  const [nx, ny] = [-(m1 - m0) / long, (x1 - x0) / long];
+  const half = 0.62 * (b0 - a0) * wide;
+  const [sheet, c] = page('s2a light band'); // painted solid and faded as one, otherwise its seams show as hairlines
+  for (const side of [-1, 1]) {
+    const [ox, oy] = [side * nx * half, side * ny * half];
+    form(c, [[x0, m0], [x1, m1], [x1 + ox, m1 + oy], [x0 + ox, m0 + oy]], null, sh(x0 + 0.35 * ox, m0 + 0.35 * oy, x0 + ox, m0 + oy, colour, 1));
+  }
+  const [cx, cy] = [nx, ny].map((v) => v * (0.35 * half + 1.5));
+  form(c, [[x0 - cx, m0 - cy], [x1 - cx, m1 - cy], [x1 + cx, m1 + cy], [x0 + cx, m0 + cy]], colour);
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.drawImage(sheet, 0, 0, W, H, 0, 0, W, H);
+  ctx.restore();
+}
+/** 2.21: his hand grabs for the mango and has nothing but that strip of light. reach, close, turn 0..1 one after the other */
 export function emptyHand(ctx, t, { reach = 1, close = 0, turn = 0 } = {}) {
   const pose = turn > 0 ? mixPose(POSE.fist, POSE.open, s2(lin(0.15, 1, turn))) : mixPose(POSE.reach, POSE.fist, s2(close));
   const u = s2(turn);
   const options = { kind: 'robot', side: 'right', pose, yaw: mix(80, 14, u), roll: mix(-104, -14, u), pitch: mix(0, 8, u), elbow: [mix(2300, 1560, u), mix(-160, 1700, u)], l: 0.4, r: 0.8, top: 0.7, shade: 0.8 };
-  const [x, y] = [mix(mix(2100, 1120, s2(reach)), 1010, u), mix(mix(160, 690, s2(reach)), 700, u) + 4 * Math.sin(1.5 * t)];
+  const [x, y] = [mix(mix(2300, 1120, s2(reach)), 1010, u), mix(mix(90, 690, s2(reach)), 700, u) + 4 * Math.sin(1.5 * t)];
+  const lit = s2(lin(0.45, 1, turn));
+  if (lit > 0) { // it comes through the dusty air
+    lightBand(ctx, 860, 1980, lit, '#ffd873', 0.62);
+    halo(ctx, 1990, 268, 430, '#ffcf52', 0.6 * lit, { grain: 0.3 });
+  }
   form(ctx, handPath(x + 30, y + 70, 780, options), rgba('#24123c', 0.45));
   hand(ctx, x, y, 780, options);
-  const lit = lin(0.55, 0.95, turn);
   if (lit > 0) {
     form(ctx, handPath(x, y, 780, options), null, (c) => {
-      const [a, b, d, e] = LIGHT_STRIP;
-      const cut = (p, q) => [mix(p[0], q[0], lit), mix(p[1], q[1], lit)];
-      form(c, [a, cut(a, b), cut(e, d), e], '#ffcf52', sh(600, 640, 1100, 500, '#fff3b0', 0.8));
+      lightBand(c, 690, 1290, lit, '#ffb93c', 0.75);
+      lightBand(c, 690, 1290, 0.72 * lit, '#fff0a8', 1);
     });
-    halo(ctx, 980, 566, 420, '#ffcf52', 0.5 * lit, { grain: 0.2 });
+    halo(ctx, 980, 566, 360, '#ffcf52', 0.3 * lit, { grain: 0.2 });
+    for (let i = 0; i < 18; i++) { // dust in the beam
+      const go = (0.0619 * i * 7 + 0.035 * t * (1 + (i % 3) / 2)) % 1;
+      const dx = mix(1940, 1270, go);
+      const [[, top], [, bottom]] = strip(dx);
+      form(ctx, (c) => c.arc(dx, mix(top, bottom, 0.5 + 0.42 * Math.sin(2.1 * i + 0.8 * t)), 2 + (i % 3), 0, 7), rgba('#fff6d0', 0.9 * lit * Math.sin(Math.PI * go)));
+    }
   }
 }
 
@@ -1307,8 +1565,10 @@ export function matchHouse(ctx, t, { open = 0, hold = 0, up = 0, here = 1 } = {}
 }
 
 // ── 2.23: the same match with fingers that feel and with numb ones ──
-const STICKS = [640, 930, 1220, 1510];
+/** Where the matches stand. Left of the first one is room for the words */
+export const STICKS = [900, 1145, 1390, 1635];
 const STRIKE = 0.6; // seconds a hand that feels needs from match to match
+const SET = 0.5; // … and at which part of that time the match stands
 /** A match that stands in the ground of a row. since = seconds it burns, null = not lit */
 function standing(ctx, x, y, since, t) {
   const burnt = since === null ? 0 : clamp(since / 7);
@@ -1343,21 +1603,22 @@ export function twoRows(ctx, t, { since = 0, lit = null, numb = 0, hands = true,
     for (let i = 0; i < 4; i++) if (since > i * STRIKE + 0.1 && i < done) { scratch(c, STICKS[i], 474, 1); }
     for (let i = 0; i < 4; i++) {
       const start = i * STRIKE;
-      const planted = since > start + 0.26;
-      if (planted) standing(c, STICKS[i], 474, since - start - 0.14, t);
+      if (since > start + SET * STRIKE) standing(c, STICKS[i], 474, since - start - 0.14, t);
     }
-    // the hand strikes, lets the match stand and is already at the next one
+    // the hand strikes, turns the match upright, sets its foot on the ground, lets go and is already at the next one
     const at = clamp(since / STRIKE, 0, 4);
     const i = Math.min(3, Math.floor(at));
     const u = since < 0 ? 0 : at >= 4 ? 1 : at - i;
     const swing = s2(clamp(u / 0.32));
-    const go = i === 3 ? s2(clamp((since - 3 * STRIKE - 0.4) / 0.7)) : s2(clamp((u - 0.45) / 0.55));
+    const put = s2(clamp((u - 0.3) / (SET - 0.3)));
+    const go = i === 3 ? s2(clamp((since - 3 * STRIKE - 0.4) / 0.7)) : s2(clamp((u - SET) / (1 - SET)));
     const next = i === 3 ? 230 : STICKS[i + 1] - STICKS[i];
     const x = STICKS[i] + mix(mix(-118, 0, swing), next - 118 * (i < 3), go);
-    const y = 356 + mix(mix(26, 0, swing), 26 * (i < 3), go) - 60 * Math.sin(Math.PI * go);
-    if (since > i * STRIKE && u < 0.45) scratch(c, STICKS[i], 474, swing);
-    const empty = u > 0.42 && (i === 3 || go < 0.45);
-    if (hands) striker(c, t, x, y, { roll: mix(mix(-34, 36, swing), i === 3 ? 10 : -34, go), open: empty ? Math.sin(Math.PI * clamp(go / (i === 3 ? 1 : 0.45))) : 0, stick: !empty, lit: u > 0.22 && u <= 0.42 ? bk((u - 0.22) / 0.2, 2) : 0 });
+    const y = 356 + mix(mix(mix(26, 0, swing), 73, put), 26 * (i < 3), go) - 24 * Math.sin(Math.PI * go);
+    if (since > i * STRIKE && u < SET) scratch(c, STICKS[i], 474, swing);
+    const empty = u > SET && (i === 3 || go < 0.45);
+    const big = 2.55 * (u > SET ? mix(0.35, 1, clamp((go - 0.45) / 0.25)) : 1); // the next match slides out between the fingers
+    if (hands) striker(c, t, x, y, { big, roll: mix(mix(mix(-34, 36, swing), 57, put), i === 3 ? 10 : -34, go), open: empty ? Math.sin(Math.PI * clamp(go / (i === 3 ? 1 : 0.45))) : 0, stick: !empty, lit: u > 0.22 && u <= SET ? bk(clamp((u - 0.22) / 0.2), 2) : 0 });
   });
   rowOf(ctx, cut, 540, (c) => {
     c.drawImage(wall('cold', [[0, '#141848'], [0.4, '#27337c'], [0.75, '#4a5aa6'], [1, '#7d8cc8']], 93), 0, 0);
@@ -1433,82 +1694,140 @@ function smoke(ctx, x, y, since, seed) {
   const line = Array.from({ length: 9 }, (_, i) => i / 8).map((u) => [x + (8 + 26 * u) * Math.sin(6 * u - 2.1 * since + seed) - 8 * Math.sin(seed - 2.1 * since) * (1 - u), y - high * u]);
   form(ctx, (c) => blob(c, limb(line, line.map((_, i) => 1.5 + 4.5 * Math.sin((Math.PI * i) / 8.6)), 8)), rgba('#c3c6ea', 0.4 * clamp(since * 4) * (1 - lin(1.4, 2.6, since))));
 }
-/** hand5 0..1 = the hand has come from below · out = seconds since the first fingertip went out · rise 0..1 = the glasses make room · up = px they have gone out of the picture */
-export function sharpEyes(ctx, t, { hand5 = 0, out = -1, rise = 0, up = 0 } = {}) {
-  ctx.drawImage(art('s2a dark room', W, H, (c) => c.drawImage(plate(W, H, (x, y) => 0.9 * Math.exp(-(((x - 860) / 760) ** 2) - ((y - 420) / 460) ** 2), [[0, '#0a0d34'], [0.4, '#1b2060'], [0.75, '#453a86'], [1, '#7a5a94']], { grain: 0.4, seed: 94 }), 0, 0)), 0, 0);
+/** The table of the test, on which the two last matches burn. It lies at 1 : 1 behind the glasses as they are in the beginning, and it is larger than the picture: x −140 … 2560, y −20 … 1520 */
+const BENCH = { x: -140, y: -20, w: 2700, h: 1540, from: [840, 470, 1.32], sticks: [494, 1186] };
+function testBench(c) {
+  c.translate(-BENCH.x, -BENCH.y);
+  c.drawImage(plate(BENCH.w, BENCH.h, (x, y) => 0.9 * Math.exp(-(((x - 980) / 950) ** 2) - ((y - 460) / 540) ** 2), [[0, '#0c0f3c'], [0.35, '#1f2268'], [0.72, '#46398a'], [1, '#86609a']], { grain: 0.4, seed: 94 }), BENCH.x, BENCH.y);
+  // the window: the cold night against the warm table
+  form(c, (q) => q.rect(1318, -40, 740, 512), '#5a539e', sh(1310, 0, 1640, 0, '#c9a6c4', 0.8));
+  for (const [x, y] of [[1346, -40], [1702, -40], [1346, 226], [1702, 226]]) form(c, (q) => q.rect(x, y, 328, 214), '#17246e', orb(1690, 60, 520, '#6d8ae0', 0.95), sh(0, 460, 0, 200, '#2c2a78', 0.7));
+  form(c, (q) => q.arc(1590, 96, 40, 0, 7), '#e8ecff', orb(1590, 96, 46, '#ffffff', 0.8));
+  form(c, (q) => q.rect(1290, 466, 800, 30), '#6a5f9e', sh(1290, 0, 1680, 0, '#e8b8b0', 0.85));
+  // the table, warm where the flames are
+  form(c, [[-160, 604], [2580, 604], [2580, 1540], [-160, 1540]], '#33214f', orb(494, 700, 640, '#c9743e', 0.95), orb(1186, 700, 700, '#d88446', 0.95), sh(0, 1540, 0, 900, '#1c1440', 0.9));
+  form(c, (q) => q.rect(-160, 598, 2740, 12), '#8a5a68', sh(494, 0, -100, 0, '#ffc98a', 0.6), sh(1186, 0, 2300, 0, '#ffc98a', 0.8));
+  c.save();
+  c.globalAlpha = 0.4;
+  for (const [y, lean, from, to] of [[668, 0, -160, 2580], [742, 2, -160, 1500], [836, -3, 620, 2580], [956, 4, -160, 2100], [1110, -4, 240, 2580], [1290, 5, -160, 1800]]) form(c, (q) => blob(q, limb([[from, y], [mix(from, to, 0.5), y + lean], [to, y]], [2, 3.4, 2], 8)), '#241540');
+  c.restore();
+  // the board with the holes in which the matches stand
+  form(c, [[292, 742], [1420, 742], [1472, 812], [240, 812]], rgba('#120a30', 0.55));
+  form(c, [[300, 668], [1390, 668], [1418, 706], [272, 706]], '#a5684a', orb(494, 680, 330, '#ffd290', 1), orb(1186, 680, 330, '#ffd290', 1));
+  form(c, [[272, 706], [1418, 706], [1418, 778], [272, 778]], '#6b3f45', sh(494, 0, 300, 0, '#c98052', 0.5), sh(1186, 0, 900, 0, '#d08a58', 0.6), sh(0, 780, 0, 730, '#3a2140', 0.8));
+  for (const x of [380, 608, 722, 836, 950, 1064, 1300]) form(c, (q) => q.ellipse(x, 686, 13, 5, 0, 0, 7), '#3a1f35');
+  for (const x of BENCH.sticks) form(c, (q) => q.ellipse(x, 686, 17, 6.5, 0, 0, 7), '#3a1f35');
+  // the box they came from, and two that are burnt
+  matchbox(c, 930, 1010, 520, { tilt: -58, turn: -24, open: 0, l: 0.4, r: 0.6, top: 0.6, shade: 0.8 });
+  for (const [x, y, roll] of [[1300, 960, -12], [1420, 1040, 24]]) match(c, x, y, 190, { roll, burnt: 0.6, l: 0.8, top: 0.5, shade: 0.7 });
+}
+const sharpBench = () => art('s2a test bench', BENCH.w, BENCH.h, testBench);
+const blurredBench = () => soft('s2a test bench far', BENCH.w, BENCH.h, testBench, 30, 3);
+const TIPS = ['thumb', 'index', 'middle', 'ring', 'little'];
+/** Every fingertip smokes after it has gone out, one after the other. out as in sharpEyes() */
+export function tipSmoke(ctx, x, y, size, options, out) {
+  const tips = handAt(x, y, size, options);
+  TIPS.forEach((name, i) => smoke(ctx, tips[name][0], tips[name][1] - 0.05 * size, out - 0.15 * i - 0.1, i));
+}
+const HOLDS_GLASSES = { side: 'left', pose: POSE.pinch, yaw: 20, roll: 40, l: 0.15, r: 1, top: 0.35, shade: 0.8 };
+/** We look at the test table through reading glasses: outside the glasses all is a blur, inside every match is sharp. hand5 0..1 = the other hand has come from below · out = seconds since the first fingertip went out · rise 0..1 = the camera goes back · up = px the glasses have gone out of the picture · dark 0..1 = how dark the room is without the light of the fingertips · flames false = without the two flames, while they are still on their way */
+export function sharpEyes(ctx, t, { hand5 = 0, out = -1, rise = 0, up = 0, dark = null, flames = true } = {}) {
   const u = s2(rise);
-  const [x, y, k] = [mix(840, 700, u), mix(470, 330, u) - up, mix(1.32, 0.96, u)];
-  const at = [-1, 1].map((s) => [x + s * 262 * k, y + 70 * k]);
-  for (const [i, [fx, fy]] of at.entries()) halo(ctx, fx, fy - 60 * k, (430 + 14 * Math.sin(6 * t + i)) * k, '#ffb45c', 0.75, { grain: 0.45 }); // without the glass only a blur
+  const [cx, cy, k] = [mix(BENCH.from[0], 700, u), mix(BENCH.from[1], 330, u), mix(BENCH.from[2], 0.96, u)];
+  const zoom = k / BENCH.from[2];
+  const glow = TIPS.map((_, i) => 1 - lin(0.02, 0.2, out - 0.15 * i));
+  const light = glow.reduce((sum, one) => sum + one, 0) / 5;
+  const night = dark ?? (hand5 > 0 ? 1 - light : 0);
+  ctx.drawImage(blurredBench(), cx + (BENCH.x - BENCH.from[0]) * zoom, cy + (BENCH.y - BENCH.from[1]) * zoom, BENCH.w * zoom, BENCH.h * zoom);
+  for (const [i, wx] of BENCH.sticks.entries()) { // without the glass a flame is only a blur
+    const [fx, fy] = [cx + (wx - BENCH.from[0]) * zoom, cy + 24 * zoom];
+    halo(ctx, fx, fy, (540 + 16 * Math.sin(6 * t + i)) * zoom, '#ffb45c', 0.72, { grain: 0.45 });
+  }
+  halo(ctx, 1240, 900, 620, '#ffb84a', 0.5 * light * s2(hand5), { grain: 0.4, flat: 0.6 }); // the fingertips light the table as candles do
+  if (night > 0) {
+    ctx.fillStyle = rgba('#0b0d36', 0.42 * night);
+    ctx.fillRect(0, 0, W, H);
+  }
+  const [x, y] = [cx - 0.6 * up, cy - up + 3 * Math.sin(1.1 * t)];
+  const holds = { ...HOLDS_GLASSES, look: TESTED, elbow: [x - 760 * k, y + 1220 * k] };
+  const [px, py] = aim([x - 462 * k, y + 104 * k], 'grip', 540 * k, holds);
+  hand(ctx, px, py, 540 * k, { ...holds, only: 'behind' });
   readingGlasses(ctx, x, y, k, (c, i) => {
-    c.fillStyle = '#1a1c5a';
-    c.fillRect(-210, -190, 420, 380);
-    halo(c, 0, 10, 190, '#ff9d4a', 0.7, { grain: 0.25 });
-    form(c, (q) => q.rect(-7, 62, 14, 130), '#4a3450', sh(8, 0, -8, 0, '#ffcf8a', 0.7));
-    flame(c, 0, 66, 150, { t: t + 0.02 * i, glow: 0 });
+    const near = 1.05 / BENCH.from[2]; // reading glasses make things a little larger
+    const at = BENCH.sticks[i];
+    c.drawImage(sharpBench(), (BENCH.x - at) * near, (BENCH.y - 470) * near, BENCH.w * near, BENCH.h * near);
+    halo(c, 0, 10, 190, '#ff9d4a', 0.55, { grain: 0.25 });
+    form(c, (q) => q.rect(-7, 62, 14, 112), '#4a3450', sh(8, 0, -8, 0, '#ffcf8a', 0.7));
+    if (flames) flame(c, 0, 66, 150, { t: t + 0.02 * i, glow: 0 });
   });
+  hand(ctx, px, py, 540 * k, { ...holds, only: 'before' });
   if (hand5 <= 0) return;
-  const names = ['thumb', 'index', 'middle', 'ring', 'little'];
-  const glow = names.map((_, i) => 1 - lin(0.02, 0.2, out - 0.15 * i));
   const options = { look: TESTED, side: 'right', pose: POSE.open, yaw: 8, roll: 8, elbow: [1420, 1900], l: 0.7, r: 0.15, top: 0.3, shade: 0.85 };
   const [hx, hy] = [1250, 800 + 620 * (1 - bk(clamp(hand5), 0.8)) + 4 * Math.sin(1.3 * t)];
-  hand(ctx, hx, hy, 520, { ...options, tips: { colour: '#ffd36b', ...Object.fromEntries(names.map((name, i) => [name, Math.round(16 * glow[i]) / 16])) } });
+  hand(ctx, hx, hy, 520, { ...options, tips: { colour: '#ffd36b', ...Object.fromEntries(TIPS.map((name, i) => [name, Math.round(16 * glow[i]) / 16])) } });
   const tips = handAt(hx, hy, 520, options);
-  names.forEach((name, i) => {
-    const [tx, ty] = tips[name];
-    if (glow[i] > 0) halo(ctx, tx, ty, 120, '#ffc45a', 0.9 * glow[i], { grain: 0.2 });
-    smoke(ctx, tx, ty - 26, out - 0.15 * i - 0.1, i);
-  });
+  TIPS.forEach((name, i) => { if (glow[i] > 0) halo(ctx, tips[name][0], tips[name][1], 120, '#ffc45a', 0.9 * glow[i], { grain: 0.2 }); });
+  tipSmoke(ctx, hx, hy, 520, options, out);
 }
 
 // ── 2.26, 2.27: your hand is full of bells, his has five ──
-const FINGERS = ['thumb', 'index', 'middle', 'ring', 'little'];
-/** Places on a hand, by finger and palm: [finger, along 0..1 from the knuckle to the tip, across −1..1] or ['palm', u 0..1 from the knuckles to the wrist, v 0..1 from the forefinger to the little one]. Scattered, but never two on one spot */
-const PLACES = (() => {
-  const random = prng(77);
-  const scatter = (count, room, spot) => {
-    const list = [];
-    for (let tries = 0; tries < 6000 && list.length < count; tries++) {
-      const one = spot();
-      if (list.every(([, x, y]) => Math.hypot((x - one[1]) * one[3], (y - one[2]) * one[4]) > room(one))) list.push(one);
-    }
-    return list.map((one) => one.slice(0, 3));
-  };
-  return [
-    ...FINGERS.flatMap((name) => scatter(90, ([, u]) => mix(1.5, 0.66, u), () => [name, 0.12 + 0.94 * random() ** 0.7, 2 * random() - 1, 14, 1.55])),
-    ...scatter(170, () => 1.75, () => ['palm', random(), 1.3 * random() - 0.15, 24, 21]),
-  ];
-})();
-/** Where they are on this hand right now: [x, y, r, name], only those that lie on the hand. path = its outline */
-function placesOn(at, path, size) {
-  const spots = [];
+const FINGERS = TIPS;
+/** Where a place of the hand is right now: [x, y, r, name]. A place = [finger, along 0..1 from the knuckle to the tip, across −1..1] or ['palm', u 0..1 from the knuckles to the wrist, v 0..1 from the forefinger to the little one] · straight = { thumb: 0..1 … }, on a finger that curls up the places turn away from us */
+function placeAt([name, u, v], at, size, straight = {}) {
   const [k, w] = [at.knuckles, at.wrist];
-  const slide = [at.palm[0] * 0.12 + w[0] * 0.88, at.palm[1] * 0.12 + w[1] * 0.88];
-  for (const [name, u, v] of PLACES) {
-    let x, y, r;
-    if (name === 'palm') {
-      const top = [mix(k.index[0], k.little[0], v), mix(k.index[1], k.little[1], v)];
-      const foot = [slide[0] + (v - 0.5) * 0.7 * (k.little[0] - k.index[0]), slide[1] + (v - 0.5) * 0.7 * (k.little[1] - k.index[1])];
-      [x, y, r] = [mix(top[0], foot[0], u), mix(top[1], foot[1], u), 0.0136 * size];
-    } else {
-      const [a, b] = [k[name], at[name]];
-      const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
-      const long = Math.hypot(dx, dy) || 1;
-      const wide = 0.04 * size;
-      [x, y, r] = [a[0] + dx * u - (dy / long) * v * wide, a[1] + dy * u + (dx / long) * v * wide, (0.0135 - 0.0045 * u) * size];
-    }
-    spots.push([x, y, r, name]);
+  if (name === 'palm') {
+    const slide = [at.palm[0] * 0.12 + w[0] * 0.88, at.palm[1] * 0.12 + w[1] * 0.88];
+    const top = [mix(k.index[0], k.little[0], v), mix(k.index[1], k.little[1], v)];
+    const foot = [slide[0] + (v - 0.5) * 0.7 * (k.little[0] - k.index[0]), slide[1] + (v - 0.5) * 0.7 * (k.little[1] - k.index[1])];
+    return [mix(top[0], foot[0], u), mix(top[1], foot[1], u), 0.02 * size, name];
   }
+  const [a, b] = [k[name], at[name]];
+  const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+  const long = Math.hypot(dx, dy) || 1;
+  const wide = 0.04 * size;
+  return [a[0] + dx * u - (dy / long) * v * wide, a[1] + dy * u + (dx / long) * v * wide, (0.0195 - 0.0055 * u) * size * (straight[name] ?? 1), name];
+}
+const fingerLengths = (at, size) => Object.fromEntries(FINGERS.map((name) => [name, Math.hypot(at[name][0] - at.knuckles[name][0], at[name][1] - at.knuckles[name][1]) / size]));
+/** The places of all bells: as many as fit on the open hand side by side. packed.long = how long its fingers are */
+let packed = null;
+function places() {
+  if (packed) return packed;
+  const random = prng(77);
+  const { x: hx, y: hy, size, roll, yaw } = YOURS;
+  const options = { side: 'right', pose: POSE.open, yaw, roll, elbow: [330, 1900] };
+  const open = handAt(hx, hy, size, options);
+  const on = onTheHand(handPath(hx, hy, size, options));
+  const taken = [];
+  packed = Object.assign([], { long: fingerLengths(open, size) });
+  for (let tries = 0; tries < 16000; tries++) {
+    const name = FINGERS[Math.floor(8 * random())] ?? 'palm';
+    const place = name === 'palm' ? [name, random(), 1.3 * random() - 0.15] : [name, 0.1 + 0.96 * random(), 2 * random() - 1];
+    const spot = placeAt(place, open, size);
+    const [x, y, r] = spot;
+    if (taken.some(([px, py, pr]) => Math.hypot(px - x, py - y) < 1.25 * (r + pr)) || !on(spot)) continue;
+    taken.push(spot);
+    packed.push(place);
+  }
+  return packed;
+}
+/** Tells whether a spot [x, y, r] lies on the hand with this outline */
+function onTheHand(path) {
   const [, test] = page('s2a places'); // it is never drawn on: a point is tested without the camera of the picture
   test.beginPath();
   path(test);
-  return spots.filter(([x, y, r]) => [[r, 0], [-r, 0], [0, r], [0, -r]].every(([dx, dy]) => test.isPointInPath(x + dx, y + dy)));
+  return ([x, y, r]) => r > 2 && [[r, 0], [-r, 0], [0, r], [0, -r]].every(([dx, dy]) => test.isPointInPath(x + dx, y + dy));
 }
-const smallBell = (on) => art(`s2a small bell ${on}`, 72, 72, (c) => bell(c, 36, 37, 30, { light: -0.7, brass: on ? [P.g3, P.g2, '#fffbe0'] : [P.g5, P.g3, P.g1] }));
+/** Where they are on this hand right now: [x, y, r, name], only those that lie on the hand. path = its outline */
+const placesOn = (at, path, size) => {
+  const long = fingerLengths(at, size);
+  const straight = Object.fromEntries(FINGERS.map((name) => [name, lin(0.45, 0.8, long[name] / places().long[name])]));
+  return places().map((place) => placeAt(place, at, size, straight)).filter(onTheHand(path));
+};
+const smallBell = (on) => art(`s2a small bell ${on}`, 72, 72, (c) => bell(c, 36, 37, 30, { light: -0.7, brass: on ? [P.g3, P.g1, '#fffbe0'] : [P.g4, P.g2, P.g0] }));
 /**
- * Bells on a hand, struck by something. since(x, y, name) = seconds since a bell there was struck, negative = not yet. Struck bells shine and send out small rings
+ * Bells on a hand, struck by something. since(x, y, name) = seconds since a bell there was struck, negative = not yet. Struck bells shine and send out small rings, loud 0..1 = how bright and wide these are
  */
-function bellsOn(ctx, spots, since) {
+function bellsOn(ctx, spots, since, loud = 1) {
   const waves = new Map();
   for (const [x, y, r, name] of spots) {
     const age = since(x, y, name);
@@ -1521,16 +1840,16 @@ function bellsOn(ctx, spots, since) {
       ctx.drawImage(smallBell(true), x - d / 2, y - d / 2, d, d);
       ctx.restore();
     }
-    if (age < 0 || age > 0.85) continue;
+    if (age < 0 || age > 0.85 || !loud) continue;
     const step = Math.floor(age * 14);
     if (!waves.has(step)) waves.set(step, []);
-    waves.get(step).push([x, y, r * (1 + 8.5 * age), age]);
+    waves.get(step).push([x, y, r * (1.25 + 3.6 * loud * age), age]);
   }
   for (const [step, list] of waves) {
     ctx.save();
-    ctx.globalAlpha *= 0.85 * (1 - step / 12) ** 1.3;
+    ctx.globalAlpha *= 0.6 * loud * (1 - step / 12) ** 1.3;
     ctx.strokeStyle = step < 5 ? P.g0 : P.g2;
-    ctx.lineWidth = 2.6;
+    ctx.lineWidth = 3;
     ctx.beginPath();
     for (const [x, y, r] of list) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 7); }
     ctx.stroke();
@@ -1575,12 +1894,26 @@ function yourBells(ctx, t, move, strokes, shaken) {
     feather(ctx, fx, fy, 0.92, 52 - 14 * cross + 9 * Math.sin(5 * t), Math.sin(5 * t));
   }
 }
+/** Your living room in the evening, far behind the two hands and out of focus: window, paper lamp, the door to the hall, the sofa. 120 px larger than the picture on every side */
+const eveningAtHome = () => soft('s2a evening at home', W + 240, H + 240, (c) => {
+  c.translate(120, 120);
+  c.drawImage(plate(W + 240, H + 240, (x, y) => 0.12 + 0.86 * Math.exp(-(((x - 1470) / 860) ** 2) - ((y - 280) / 580) ** 2), [[0, '#15174c'], [0.35, '#3b2f6e'], [0.65, '#8a5590'], [0.88, '#d9965c'], [1, '#f7c47c']], { grain: 0.38, seed: 96 }), -120, -120);
+  form(c, (q) => q.rect(-120, 60, 440, 640), '#54498e', sh(330, 0, 100, 0, '#a98ab4', 0.7)); // the window, blue against the lamp
+  for (const [x, y] of [[-120, 90], [118, 90], [-120, 398], [118, 398]]) form(c, (q) => q.rect(x, y, 176 + (x < 0 ? 32 : 0), 278), '#1f2f86', orb(90, 330, 420, '#5f7fe0', 0.9));
+  form(c, [[320, 20], [420, 20], [452, 880], [330, 880]], '#6a4a86', sh(450, 0, 330, 0, '#c98f86', 0.8)); // its curtain
+  form(c, [[1690, 210], [2000, 210], [2000, 1200], [1690, 1200]], '#b9743f', sh(1690, 0, 1960, 0, '#ffd08a', 0.9)); // light in the hall
+  form(c, [[1640, 170], [1700, 170], [1700, 1200], [1640, 1200]], '#5b3f78', sh(1640, 0, 1700, 0, '#c98a86', 0.7));
+  form(c, (q) => q.roundRect(700, 838, 860, 420, 90), '#4b3f8e', sh(0, 830, 0, 980, '#b98a9c', 0.85)); // the back of the sofa
+  form(c, (q) => q.roundRect(1010, 780, 250, 200, 44), '#c9823e', sh(1010, 780, 1160, 940, '#ffd28a', 0.8));
+  form(c, (q) => q.rect(1412, -130, 10, 60), '#2a1f52');
+  form(c, (q) => q.ellipse(1418, 116, 440, 226, 0, 0, 7), '#ffe0a0', orb(1418, 150, 400, '#fff0c8', 0.9), sh(0, 350, 0, 230, '#f2b566', 0.7)); // the paper lamp
+}, 24, 3);
 /**
  * strokes = [seconds since the feather set out over your hand, … over his] · his 0..1 = his hand has risen · pose = [yours, his], each { pose, roll, yaw } · ring(x, y) = seconds since your bells were moved, null = only the feather rings
  * say 0..1 = the words · yours: false leaves your hand out
  */
 export function bellHands(ctx, t, { strokes = [-1, -1], his = 0, poses = [{}, {}], shaken = null, say = 0, yours = true } = {}) {
-  ctx.drawImage(art('s2a bell room', W, H, (c) => c.drawImage(plate(W, H, (x, y) => 0.12 + 0.95 * Math.exp(-(((x - 1330) / 860) ** 2) - ((y - 160) / 560) ** 2), [[0, '#15174c'], [0.35, '#3b2f6e'], [0.65, '#8a5590'], [0.88, '#e0a060'], [1, '#ffdf9a']], { grain: 0.38, seed: 96 }), 0, 0)), 0, 0);
+  ctx.drawImage(eveningAtHome(), -120, -120, W + 240, H + 240);
   if (his > 0) {
     const { pose = POSE.open, roll = 0, yaw = 0 } = poses[1];
     const o = { kind: 'robot', side: 'left', pose, yaw: HIS.yaw + yaw, roll: HIS.roll + roll, pitch: -3, elbow: [HIS.x + 130, 1900], l: 0.75, r: 0.2, top: 0.4, shade: 0.9 };
@@ -1589,7 +1922,7 @@ export function bellHands(ctx, t, { strokes = [-1, -1], his = 0, poses = [{}, {}
     form(ctx, handPath(HIS.x, y, HIS.size, o), null, (c) => { c.globalAlpha *= 0.34; c.fillStyle = '#15174c'; c.fillRect(0, 0, W, H); });
     const at = handAt(HIS.x, y, HIS.size, o);
     const tips = FINGERS.map((name) => [at[name][0], at[name][1] + 4, 21, name]).filter(([, , , name]) => at[name][2] > -40);
-    bellsOn(ctx, tips, (x) => (strokes[1] < 0 ? -1 : strokes[1] - (HIS.x + 210 - x) / 900));
+    bellsOn(ctx, tips, (x) => (strokes[1] < 0 ? -1 : strokes[1] - (HIS.x + 210 - x) / 900), 0); // five short glints, no ringing
   }
   if (yours) yourBells(ctx, t, poses[0], strokes, shaken);
   if (say > 0) {

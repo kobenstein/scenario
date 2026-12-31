@@ -5,7 +5,7 @@ import { createFilm } from '../../../bausatz/index.mjs';
 const CLIPS = {
   C5: { row: 'H.23' },
   C4: { row: '1.58' },
-  C7: { row: '2.10' },
+  C7: { row: '2.10', named: [6.85] }, // until then the broadcaster's own tag says who she is, and its first subtitle reaches up to ours
   C3: { row: '4.17' },
   C2: { row: '4.47' },
   C8: { row: '4.63' },

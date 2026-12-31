@@ -1,5 +1,5 @@
 // What the second half of the hook needs and nobody else has: the room round the giant with a camera that walks round him, and the light of a phone in the dark.
-import { art, canvas, clamp, form, freeze, H, halo, lin, memo, mix, mixHex, orb, P, plate, prng, rgba, s2, scaled, sh, soft, spline, trace, type, W, withUnit } from '../../../../bausatz/index.mjs';
+import { art, canvas, clamp, form, H, halo, lin, memo, mix, mixHex, orb, orbIn, P, plate, prng, rgba, s2, scaled, sh, soft, spline, trace, type, W, withUnit } from '../../../../bausatz/index.mjs';
 import { hull } from '../../../../bausatz/hands-shape.mjs';
 import { hand, handAt, handPath, POSE } from './hands.mjs';
 import { page } from './home_stage.mjs';
@@ -154,8 +154,8 @@ function facePts(cam, points) {
 const GOAL = { z: 150, x: 0, y: 20, w: 44, h: 46 }; // the dark house without a window, x and y = the hole for the cable
 const AIR = '#8d84c9'; // what the distance turns into
 const far = (colour, z, share = 1) => mixHex(colour, AIR, Math.round(clamp((z - 12) / 190) ** 0.8 * share * 16) / 16);
-/** The thread hangs from roof to roof on short masts */
-const HOLDERS = [[-5.6, 20.4, -5.4], [-1.6, 18.5, 16], [-1.1, 18.7, 46], [-1.3, 18.5, 78], [-0.8, 18.9, 110], [GOAL.x, GOAL.y - 0.16, GOAL.z + 1.4]];
+/** The thread hangs from roof to roof on short masts. Far away it is pulled tighter and goes one way only: seen from the front, every bow there would become a kink */
+const HOLDERS = [[-5.6, 20.4, -5.4], [-1.6, 18.5, 16], [-1.25, 18.75, 46], [-1, 18.95, 78], [-0.75, 19.1, 110], [GOAL.x, GOAL.y - 0.16, GOAL.z + 1.4]];
 const TOWN = memo('hook2 town', () => {
   const random = prng(126);
   const things = [];
@@ -186,7 +186,7 @@ export function lineAt(u) { // 0..1 → a place on it
   const i = Math.min(HOLDERS.length - 2, Math.floor(long));
   const v = long - i;
   const [a, b] = [HOLDERS[i], HOLDERS[i + 1]];
-  return [mix(a[0], b[0], v), mix(a[1], b[1], v) - [1.5, 1.4, 1, 0.7, 0.4][i] * 4 * v * (1 - v), mix(a[2], b[2], v)];
+  return [mix(a[0], b[0], v), mix(a[1], b[1], v) - [1.5, 1.4, 0.5, 0.25, 0.1][i] * 4 * v * (1 - v), mix(a[2], b[2], v)];
 }
 
 const SKY = [[0, '#141f63'], [0.3, '#2b3c96'], [0.52, '#6d62b8'], [0.7, '#d98a9a'], [0.84, '#ffbd84'], [1, '#ffe3a6']];
@@ -320,13 +320,21 @@ export function gap(ctx, cam, inside) {
   if (!rear) return inside(ctx);
   const [x, y, k] = cam.at(GOAL.x, GOAL.y, GOAL.z + (front ? 0 : 0.35));
   if (front) halo(ctx, x, y, 2.4 * k, '#ff9a4a', mix(0.75, 0.3, lin(150, 900, k)));
-  form(ctx, front ?? [[0, 0], [W, 0], [W, H], [0, H]], '#c4622f');
+  const close = front ? lin(500, 1500, k) : 1; // what passes the lens is dark: its light comes from the room
+  form(ctx, front ?? [[0, 0], [W, 0], [W, H], [0, H]], mixHex('#c4622f', '#5a2440', close), orbIn(960, 540, 1150, '#1d0f36', 0.9 * close));
   if (k <= 60) return;
   if (front?.length === rear.length) front.forEach((p, i) => { // each side of the hole has its own light
     const j = (i + 1) % front.length;
     const [ux, uy] = [front[j][0] - p[0], front[j][1] - p[1]];
     const tone = Math.abs(ux) > Math.abs(uy) ? (ux > 0 ? '#ffd58c' : '#a3482f') : uy > 0 ? '#e58440' : '#ffb35c';
-    form(ctx, [p, front[j], rear[j], rear[i]], tone, sh((p[0] + front[j][0]) / 2, (p[1] + front[j][1]) / 2, (rear[i][0] + rear[j][0]) / 2, (rear[i][1] + rear[j][1]) / 2, '#6b2c3c', 0.55));
+    const [near, back] = [[p, front[j]], [rear[i], rear[j]]].map((ends) => [(ends[0][0] + ends[1][0]) / 2, (ends[0][1] + ends[1][1]) / 2]);
+    const [dx, dy] = [near[0] - back[0], near[1] - back[1]];
+    const wide = Math.hypot(rear[j][0] - rear[i][0], rear[j][1] - rear[i][1]) || 1;
+    const [nx, ny] = [(rear[j][1] - rear[i][1]) / wide, (rear[i][0] - rear[j][0]) / wide];
+    const deep = dx * nx + dy * ny; // straight away from the edge
+    const reach = Math.sign(deep) * Math.min(Math.abs(deep), 260); // as we pass, the dark comes into the picture
+    const from = close > 0 ? [back[0] + mix(dx, reach * nx, close), back[1] + mix(dy, reach * ny, close)] : near;
+    form(ctx, [p, front[j], rear[j], rear[i]], tone, sh(...from, ...back, mixHex('#6b2c3c', '#2a1238', close), mix(0.55, 0.96, close)));
   });
   ctx.save();
   ctx.beginPath();
@@ -647,11 +655,17 @@ export function dollHouse(ctx, lens, { walls = 1, wood = 0, him, you }) {
   // walls: the two behind stand high, the two in front are cut off low
   if (walls > 0) {
     const run = [[floor[0], floor[1]], [floor[1], floor[2]], [floor[2], floor[3]], [floor[3], floor[0]]].map(([a, b]) => ({ a, b, away: lens.depth((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) })).sort((p, q) => p.away - q.away);
-    const out = (point) => point.map((value) => value * (1 + thick / side));
+    const outer = (point) => point.map((value) => value * (1 + thick / side));
     const wallOf = ({ a, b, away }, behind) => {
       if (behind !== away < 0) return;
       const top = -(behind ? high : sill) * walls;
+      const free = (point) => behind && run.some((other) => other.away >= 0 && (other.a === point || other.b === point)); // here only a low wall goes on
+      const out = (point) => (free(point) ? point.map((value, i) => value + (a[i] === b[i] ? Math.sign(value) * thick : 0)) : outer(point)); // cut off square
       const [face, lid] = [[at(a[0], 0, a[1]), at(b[0], 0, b[1]), at(b[0], top, b[1]), at(a[0], top, a[1])], [at(a[0], top, a[1]), at(b[0], top, b[1]), at(out(b)[0], top, out(b)[1]), at(out(a)[0], top, out(a)[1])]];
+      for (const point of [a, b]) if (free(point)) { // … and there we see how thick it is
+        const [px, pz, qx, qz] = [...point, ...out(point)];
+        form(ctx, [at(px, 0, pz), at(px, top, pz), at(qx, top, qz), at(qx, 0, qz)], '#a9a5d6', sh(...at(px, 0, pz), ...at(px, top * 0.9, pz), '#4c5cb4', 0.85));
+      }
       if (behind) {
         const warm = a[0] === b[0];
         form(ctx, face, warm ? '#6e88dc' : '#8ba4ec', sh(...face[0], ...at(a[0], top * 0.8, a[1]), '#3f5cbb', 0.7), sh(...face[2], ...at((a[0] + b[0]) / 2, top * 0.5, (a[1] + b[1]) / 2), '#ffe2a8', warm ? 0.25 : 0.7));
@@ -726,8 +740,8 @@ const fillet = (a, b, k) => Math.max(a, b) + (k > 0 ? (Math.max(k - Math.abs(a -
 export function openingPath(c, x, y, size, joined) {
   const [cy, w, rx, ry] = [y + LENS.down * size, LENS.off * size, LENS.rx * size, LENS.ry * size];
   for (const side of [-1, 1]) {
-    trace(c, Array.from({ length: 64 }, (_, i) => {
-      const angle = (i / 64) * 2 * Math.PI;
+    trace(c, Array.from({ length: 240 }, (_, i) => {
+      const angle = (i / 240) * 2 * Math.PI;
       const soft = (value) => Math.sign(value) * Math.abs(value) ** 0.8;
       return [x + side * w + rx * soft(Math.cos(angle)), cy + ry * soft(Math.sin(angle))];
     }));
@@ -735,11 +749,11 @@ export function openingPath(c, x, y, size, joined) {
   if (joined <= 0) return;
   const k = 0.4 * Math.min(1, 5 * joined);
   const column = (i) => {
-    const across = i / 20 - 1; // −1..1 from the middle of one glass to the middle of the other
+    const across = i / 120 - 1; // −1..1 from the middle of one glass to the middle of the other, in steps so small that the bridge is round when it fills the picture
     const glass = Math.max(0, 1 - Math.abs(((1 - Math.abs(across)) * w) / rx) ** 2.5) ** 0.4;
     return [x + across * w, fillet(glass, 0.998 * joined, k * (1 - joined)), fillet(glass, mix(0.58, 0.9, s2(lin(0, 0.8, Math.abs(across)))) * joined, k * (1 - 0.3 * joined))];
   };
-  const columns = Array.from({ length: 41 }, (_, i) => column(i));
+  const columns = Array.from({ length: 241 }, (_, i) => column(i));
   trace(c, [...columns.map(([a, up]) => [a, cy - Math.min(0.998, up) * ry]), ...columns.map(([a, , low]) => [a, cy + Math.min(0.998, low) * ry]).reverse()]);
 }
 /** The dark rim round that opening, everywhere equally wide */
@@ -862,4 +876,34 @@ export function sanFrancisco(ctx, { t, fog = 1, inside, words }) {
   drift(banks[0]);
   drift(banks[1]);
   drift(banks[2]);
+}
+
+// ── the fog that passes ──
+/** Its front lies at x = front and still has the light of the evening. Towards night it gets dark, behind that it thins out in grain. */
+export const PASSING = { w: 2500, h: 1300, front: 330, night: 1120 };
+const passing = () => art('hook2 fog that passes', PASSING.w, PASSING.h, (c) => {
+  const { w, h, front, night } = PASSING;
+  const random = prng(126);
+  const DARK = '#423c8e';
+  for (const [offset, big, colour, lit] of [[0, 150, '#807cc2', '#cdc1e6'], [170, 180, '#8a83c8', '#dccde6'], [370, 215, '#8079c0', '#cfc0e2']]) {
+    const billows = Array.from({ length: 11 }, (_, k) => [front + offset + 70 * Math.sin(k * 2.4 + offset) + 40 * (random() - 0.5), (k * (h + 160)) / 10 - 80 + 50 * (random() - 0.5), big * (0.72 + 0.5 * random())]);
+    form(c, (q) => {
+      for (const [x, y, r] of billows) { q.moveTo(x + r, y); q.arc(x, y, r, 0, 7); }
+      q.rect(front + offset, -10, night - front - offset, h + 20);
+    }, colour, sh(front + offset - 1.5 * big, 0, front + offset + 1.1 * big, 0, lit, 0.9));
+    for (const [x, y, r] of billows) if (random() < 0.6) form(c, (q) => q.arc(x, y, r, 0, 7), null, sh(x - 0.8 * r, y - r, x + 0.1 * r, y + 0.1 * r, lit, 0.7)); // each billow bulges
+  }
+  form(c, [[front + 430, 0], [night, 0], [night, h], [front + 430, h]], null, sh(night - 40, 0, front + 440, 0, DARK));
+  form(c, [[night - 1, 0], [w, 0], [w, h], [night - 1, h]], null, sh(night - 1, 0, night + 260, 0, DARK));
+  for (let k = 0; k < 34; k++) { // it does not end in a line, it tears into wisps
+    const u = k / 33;
+    const [x, y] = [mix(night - 120, w - 560, u ** 1.15), ((k * 0.618) % 1) * h];
+    const [r, long] = [mix(250, 120, u) * (0.75 + 0.5 * random()), mix(420, 560, random())];
+    const colour = mixHex(DARK, '#5f58ae', Math.round(6 * random()) / 6);
+    for (let j = 0; j < 7; j++) orb(x + (j / 6) * long, y + 30 * Math.sin(j * 0.9 + k), r * (0.45 + 0.55 * Math.sin((Math.PI * (j + 0.6)) / 7)), colour, mix(1, 0.6, u))(c);
+  }
+});
+/** The fog bank whose front stands at x = edge */
+export function fogThatPasses(ctx, edge) {
+  ctx.drawImage(passing(), edge - PASSING.front, (H - PASSING.h) / 2);
 }

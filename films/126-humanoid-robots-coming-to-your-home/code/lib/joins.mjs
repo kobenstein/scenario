@@ -1,8 +1,9 @@
 // The ways across the borders between two build parts. joins['2.28'] is the `out` of shot 2.28 into the first shot of the next part.
 // They live here because the part that is built second writes them, without touching the scenes of the other one.
 // A border without an entry is a hard cut. That is right for the five ad breaks and for the clips.
-import { H, halo, lin, mix, s2, W } from '../../../../bausatz/index.mjs';
+import { H, halo, lin, mix, orb, s2, W } from '../../../../bausatz/index.mjs';
 import { cat } from './home.mjs';
+import { page } from './home_stage.mjs';
 import { darkness } from './hook2_parts.mjs';
 import { stillThere, waving, yourHand } from './hook_parts.mjs';
 import { FINDER } from './s2a_parts.mjs';
@@ -34,12 +35,18 @@ export const joins = {
       const at = [mix(from[0], THERE[0], way), mix(from[1], THERE[1], way) - 70 * Math.sin(Math.PI * way)];
       const dark = s2(lin(0.06, 0.46, u)) * (1 - s2(lin(0.56, 0.96, u)));
       const on = s2(lin(0.2, 0.4, u));
-      if (u < 0.6) placed(ctx, at, from, W, (c) => stillThere(c, t, { ...you, glow: 1 - sink }));
-      if (u > 0.47) {
-        ctx.save();
-        ctx.globalAlpha *= lin(0.47, 0.6, u); // both lie in the dark, only what the phone lights is to be seen
-        placed(ctx, at, THERE, 0, after);
-        ctx.restore();
+      if (u < 0.68) placed(ctx, at, from, W, (c) => stillThere(c, t, { ...you, glow: 1 - sink }));
+      if (u > 0.47) { // the light of the phone opens, and in it you already kneel at his heel: never two of you in one spot
+        const open = lin(0.47, 0.65, u) ** 1.4;
+        const [picture, c] = page('hook at his heel');
+        placed(c, at, THERE, 0, after);
+        if (open < 1) {
+          const [light, q] = page('hook light of the phone');
+          orb(...at, mix(120, 2100, open), '#000000', 1, 0.42)(q);
+          c.globalCompositeOperation = 'destination-in';
+          c.drawImage(light, 0, 0);
+        }
+        ctx.drawImage(picture, 0, 0);
       }
       darkness(ctx, on > 0 ? [[...at, mix(80, 620, on), on]] : [], { dark: 0.94 * dark, colour: '#4c2c6c', by: 'multiply' }); // the gold in the window goes through red into the evening of H.11
       const glow = on * (1 - s2(lin(0.72, 1, u)));

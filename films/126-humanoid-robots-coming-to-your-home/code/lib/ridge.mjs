@@ -156,7 +156,7 @@ const places = Array.from({ length: HIKERS }, (_, i) => {
 /** 26 px high pictures of the walkers, drawn large once and then used small */
 const walker = (i, step) => art(`ridge walker ${i} ${step}`, 150, 260, (c) => {
   personF(c, 75, 250, 236, { t: 0, look: COATS[i], hair: ['short', 'bun', 'bob', 'short', 'curl'][i], back: 1, ph: step / 6, amp: 0.8, arms: 'down', l: 0.4, r: 1, shade: 0.6 });
-  form(c, (q) => blob(q, [[48, 64], [75, 56], [102, 64], [106, 128], [75, 138], [44, 128]]), ['#c9743c', '#e0b060', '#5fa79b', '#d98aa8', '#c9743c'][i], sh(110, 0, 70, 0, '#ffe9b0', 0.8), sh(40, 140, 70, 90, '#3a1c44', 0.7));
+  form(c, (q) => blob(q, [[48, 64], [75, 56], [102, 64], [106, 128], [75, 138], [44, 128]]), ['#b0688f', '#8fb7d8', '#5fa79b', '#d98aa8', '#c9bfe6'][i], sh(110, 0, 70, 0, '#ffe9b0', 0.8), sh(40, 140, 70, 90, '#3a1c44', 0.7));
 });
 function walkers(ctx, t, o) {
   const { tilt = -1, hikers = 1 } = o;
@@ -166,7 +166,8 @@ function walkers(ctx, t, o) {
     // they set out one after the other, the farther the later
     const e = s2(clamp((rise - 0.18 - 0.22 * (1 - i / HIKERS)) / 0.6));
     const x = mix(place.falls + 26 * Math.sin(0.12 * t + i) * (1 - rise), place.rises, e);
-    const { y, angle } = ridgeAt(x, o);
+    const { y } = ridgeAt(x, o);
+    const angle = Math.atan2(ridgeAt(x + 34, o).y - ridgeAt(x - 34, o).y, 68); // over the length of a step, or the walker flips at every corner of the line
     const sliding = Math.sin(Math.PI * e);
     const size = 104 + 10 * ((i * 7) % 5) / 5;
     const step = sliding > 0.05 ? 1 : Math.floor((0.9 * t + i * 0.37) * 6) % 6;

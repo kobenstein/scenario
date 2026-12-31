@@ -1,7 +1,7 @@
 // His hands in the size of the figure, about 110 units long: a padded palm, four fingers with two pads each, a thumb, thin dark joints.
 // Hands that fill the picture: hands.mjs.
 import { form, mixHex, trace } from '../../../../bausatz/index.mjs';
-import { boxOf, LEFT, RIGHT, side } from './robot_skin.mjs';
+import { boxOf, LEFT, lit, RIGHT, side } from './robot_skin.mjs';
 import { add, mix3, norm, outlineOf, RAD } from './robot_solid.mjs';
 
 /**
@@ -87,8 +87,8 @@ export function drawHeld(c, arm, see, more) {
   c.restore();
 }
 
-/** Pads one over the other in one colour, with a thin dark joint where one lies on another. Round the whole there is no outline. */
-export function layPads(c, lines, colour, joint, width) {
+/** Pads one over the other in one colour, with a thin dark joint where one lies on another. Round the whole there is no outline. each(c, line, i) = shading of one pad, before the next one covers it */
+export function layPads(c, lines, colour, joint, width, each = null) {
   c.save();
   c.lineWidth = 2 * width;
   c.strokeStyle = joint;
@@ -107,6 +107,7 @@ export function layPads(c, lines, colour, joint, width) {
     c.beginPath();
     trace(c, line);
     c.fill();
+    each?.(c, line, i);
   });
   c.restore();
 }
@@ -119,7 +120,10 @@ export function drawPads(c, lines, tone, far) {
   const { x, y, wide, high } = boxOf(all);
   const [dx, dy] = tone.l < tone.r ? [-0.8, 0.6] : [0.8, 0.6];
   const steps = [side(all, [dx, dy], 66, tone.dark, Math.min(1, 1.6 * tone.shade)), side(all, LEFT, 22, tone.light, tone.l), side(all, RIGHT, 22, tone.light, tone.r, tone.r > 0.4 ? 1 : 0)];
-  layPads(c, lines, base, tone.joint, 1.8);
+  const round = tone.close ? (q, line, i) => { // from near by every pad is a body of its own
+    if (i) lit(q, line, null, side(line, [dx, dy], 24, tone.dark, 0.9), side(line, [-dx, -dy], 9, tone.light, 0.5));
+  } : null;
+  layPads(c, lines, base, round ? mixHex(tone.joint, base, 0.35) : tone.joint, round ? 1.2 : 1.8, round);
   form(c, (q) => lines.forEach((line) => trace(q, line)), null, (q) => {
     for (const { plain, grain } of steps) {
       q.fillStyle = plain(q);

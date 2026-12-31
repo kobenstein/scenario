@@ -90,7 +90,7 @@ export default (T) => [
 /** The sun goes out of the slits one after another, and while it goes the metal gets its own light. The camera draws back, the last screw pulls tight */
 function blind(ctx, t, s) {
   const [see, gone, machine] = [s.w('see'), s.we('it'), s.w('machine')];
-  const away = q4(lin(gone - 0.2, machine + 0.3, t));
+  const away = mix(q4(lin(gone - 0.2, machine + 0.3, t)), s2(lin(gone - 0.25, machine + 0.4, t)), 0.8);
   slits(ctx, {
     light: (i) => 1 - s2(lin(0, 0.3, t - see - ((gone - see - 0.3) * i) / 6)),
     away, dark: 1 - s2(lin(gone - 0.45, machine + 0.05, t)), rattle: t - s.a - 0.12,
@@ -110,6 +110,8 @@ function ringing(ctx, t, s, options) {
   atTheBell(ctx, t, { press, finger, rung: t > rang ? t - rang : null, lean: s2(lin(s.a + 0.3, s.a + 1, t)), reach: finger, near: s2(lin(s.a - 0.5, s.b + 0.4, t)), ...options });
 }
 
+/** One blow against the doors: v = seconds after it */
+const blow = (v) => (v <= 0 ? 0 : v < 0.07 ? s2(v / 0.07) : Math.exp(-(v - 0.07) * 8));
 /** You press the doors shut, they burst, the bed flies open, you shrug */
 function bedrooms(ctx, t, s, options) {
   const [split, burst, make] = [s.r('H.05') - 0.04, s.w('robot') + 0.08, s.w('make') - 0.05];
@@ -119,7 +121,7 @@ function bedrooms(ctx, t, s, options) {
     human: lin(s.w('human') - 0.05, s.w('human') + 0.6, t), robot: lin(split + 0.12, split + 0.75, t),
     shade: q4(lin(split - 0.1, split + 0.42, t)),
     push: 0.12 + 0.88 * s2(lin(press - 0.1, press + 0.4, t)) + 0.1 * ring(t - press - 0.3, 2.6, 3),
-    since: t > burst ? t - burst : null, thrown: c3o(lin(burst, burst + 0.42, t)),
+    thump: [0.36, 0.76, 1.08].reduce((sum, at) => sum + blow(t - press - at), 0), since: t > burst ? t - burst : null, thrown: c3o(lin(burst, burst + 0.42, t)),
     made: wild <= 0 ? 1 : 1 - bk(lin(0, 0.72, wild) ** 1.3, 1.1),
     shrug: bk(lin(make + 0.5, make + 0.84, t), 1.3), ...options,
   });
@@ -132,7 +134,7 @@ function dropNow(t, s) {
   return {
     turn: Math.PI * (1 - s2(lin(0.04, 0.96, since)) - 0.06 * ring(since - 0.82, 1.1, 3)),
     wob: 0.2 + 0.8 * lin(0, 0.3, since) * (1 - lin(0.9, 1.8, since)),
-    working: since, bright: lin(s.w('cleaning') - 0.3, s.we('homes') + 0.1, t),
+    working: since, bright: (t - s.w('cleaning') + 0.3) / (s.we('homes') + 0.4 - s.w('cleaning')),
     swell: 1 + 0.03 * s2(lin(arrived, s.b, t)),
   };
 }
