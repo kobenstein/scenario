@@ -18,7 +18,7 @@ function lamp(t, s) {
     near: lin(not - 0.35, robot + 0.8, t),
     off: [0, 0.1, 0.2, 0.32, 0.42].map((late) => lin(robot - 0.12 + late, robot + 0.5 + late, t)),
     room: s2(lin(he - 0.18, he + 0.56, t)),
-    way: s2(lin(time - 0.45, took + 0.35, t)),
+    way: s2(lin(he, took + 0.35, t)),
     open: s2(lin(took - 0.05, took + 0.55, t)),
     roll: s2(lin(took + 0.1, inside, t)),
     warm: s2(lin(let_ - 0.02, inside + 0.2, t)),
@@ -79,6 +79,7 @@ function answer(t, s) {
     count, ten: lin(0.2, 1.2, count), points: lin(tells - 0.12, tells + 0.4, t), name: s2(lin(name - 0.08, name + 0.18, t)), signs,
     near: 0.17 * lin(good - 0.4, steering - 0.3, t) + 0.71 * s2(lin(steering - 0.45, steering + 0.4, t)) + 0.12 * lin(steering + 0.2, steering + 5, t), away: lin(steering - 0.35, steering + 0.2, t), landed: t - s.r('5.26') - 0.36,
     light: 0.35 * lin(name, name + 0.3, t) + 0.21 * signs.reduce((sum, sign) => sum + clamp(sign), 0),
+    open: glide(t, [[steering, 0], [steering + 0.8, 0.44], [breaks, 0.47], [breaks + 0.7, 0.52]]), greets: s2(lin(breaks + 0.35, breaks + 0.95, t)),
   };
 }
 
@@ -141,7 +142,7 @@ export default () => [
   },
   {
     id: '5.21', out: way(0.1, 1.15, (ctx, u, a, b, t, s) => letterIsFinger(ctx, u, a, b, t, s.T.G('in', undefined, 937.5) + 0.04 - t, lin(s.a, s.b, t))),
-    draw(ctx, t, s) { const [one, word, into_] = [said(s, '5.21', 'one'), said(s, '5.21', 'word'), said(s, '5.22', 'in')]; twoWords(ctx, t, { apart: bk(lin(one - 0.05, word + 0.12, t)), fall: into_ + 0.04 - t, near: lin(s.a, s.b, t) }); },
+    draw(ctx, t, s) { const [one, word, into_] = [said(s, '5.21', 'one'), said(s, '5.21', 'word'), said(s, '5.22', 'in')]; twoWords(ctx, t, { apart: glide(t, [[one - 0.22, 0], [one - 0.06, -0.05], [word + 0.1, 1.04], [word + 0.3, 1]]), fall: into_ + 0.04 - t, near: lin(s.a, s.b, t) }); },
   },
   {
     id: '5.23', out: way(0.35, 1.05, (ctx, u, a, b) => gaze(ctx, u, a, b, -1)),
@@ -150,8 +151,8 @@ export default () => [
   {
     id: '5.24', out: way(0.6, 1.0, (ctx, u, a, b, t, s) => mothLeads(ctx, u, a, b, t, t - s.r('5.25') + 0.25)),
     draw(ctx, t, s) {
-      const [then, wait] = [s.r('5.25'), said(s, '5.25', 'wait')];
-      smallChange(ctx, t, { rise: s2(lin(s.a - 0.5, s.a + 0.25, t)) * (1 - s2(lin(then + 0.05, then + 0.65, t))), open: s2(lin(s.a - 0.05, s.a + 0.5, t)), fly: t - then + 0.25, until: s.b - then - 0.35, sharp: s2(lin(then + 0.15, then + 0.75, t)), wiggle: Math.sin(13 * (t - wait)) * Math.sin(Math.PI * lin(wait - 0.1, wait + 0.5, t)), near: lin(s.a, s.b, t) });
+      const [costs, then, wait] = [said(s, '5.24', 'costs'), s.r('5.25'), said(s, '5.25', 'wait')];
+      smallChange(ctx, t, { rise: s2(lin(s.a - 0.5, s.a + 0.25, t)) * (1 - s2(lin(then + 0.05, then + 0.65, t))), open: s2(lin(s.a - 0.05, s.a + 0.5, t)), toss: t - costs - 0.06, fly: t - then + 0.25, until: s.b - then - 0.35, sharp: s2(lin(then + 0.15, then + 0.75, t)), wiggle: Math.sin(13 * (t - wait)) * Math.sin(Math.PI * lin(wait - 0.1, wait + 0.5, t)), near: lin(s.a, s.b, t) });
     },
   },
   {

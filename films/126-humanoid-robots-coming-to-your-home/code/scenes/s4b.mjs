@@ -3,7 +3,7 @@ import { bk, clamp, form, lin, mix, openInto, q4, rgba, s2, sh, spoken, stage, W
 import { ayaAtWindow, BALL_R, behindTheBall, besideTheLight, BIG_SCREEN, blindGoesUp, cardToWindow, CARPET_D, coneOfEyes, EYES_CLOSE, FACE_FAR, FACE_NEAR, fallingLetter, fighterHand, HENRY_VIEWS, HUB_AT, henryDay, hisLight, inRoom, letterBoard, lightToPool, nameOnTheMast, onCounter, onItsPage, onOneShoulder, ontoTheScreen, overTheRoofs, ownDoor, pastThePost, playedBack, rideAt, RIGHT_EYES, RING, saltToSign, saltWord, SCREWED, screwToWheel, SHELF, SHOULDER_VIEW, sideBySide, signTurnsOver, SUN_FALL, someoneYouKnow, STAYS, sumoHall, threadToHisBack, throughTheGap, throughThePane, ticketAndCard, toyShelf, underLantern, underTheHem, underTheTowel, upTheMast } from '../lib/s4b_parts.mjs';
 import { betweenViews } from '../lib/henry.mjs';
 import { stillThere } from '../lib/hook_parts.mjs';
-import { box, faded, placed, within } from '../lib/s4a_parts.mjs';
+import { box, faded, within } from '../lib/s4a_parts.mjs';
 
 /** When a word is said, counted from the start of a row on */
 const said = (s, row, word) => s.T.G(word, undefined, s.r(row) - 0.3);
@@ -285,7 +285,7 @@ export default (T) => [
         const push = shelfPush(t, s);
         const [x, y, r] = SHELF.wheel;
         const z = 1 + 0.05 * push;
-        screwToWheel(ctx, u, before, (c) => toyShelf(c, t, { push, wheel: SCREWED * (1 - s2(lin(HUB_AT, 1, u))) }), [960 + (x - 960) * z, 460 + (y - 460) * z, 0.62 * r * z]);
+        screwToWheel(ctx, u, before, (c) => toyShelf(c, { push, wheel: SCREWED * (1 - s2(lin(HUB_AT, 1, u))) }), [960 + (x - 960) * z, 460 + (y - 460) * z, 0.62 * r * z]);
       },
     },
   },
@@ -293,7 +293,7 @@ export default (T) => [
   {
     id: '4.56',
     draw(ctx, t, s) {
-      toyShelf(ctx, t, shelfAt(t, s));
+      toyShelf(ctx, shelfAt(t, s));
     },
   },
   // ── 4.57 to 4.62 · dark eyes, bright eyes ── one place, the camera goes back and comes near again

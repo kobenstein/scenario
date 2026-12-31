@@ -1,9 +1,8 @@
 // Part 5b, 5.30 to 5.61 and the end picture: nobody at the controls, somebody in there, your door, and who you open it for.
 import { lin, mix, s2, type } from '../../../../bausatz/index.mjs';
-import { into, SHAPES } from '../lib/s3_parts.mjs';
-import { placed, veil, within } from '../lib/s2b_parts.mjs';
+import { placed, veil } from '../lib/s2b_parts.mjs';
 import {
-  asOne, atHisSock, bellCam, besideYou, bothPress, bucketAt, COAT_BACK, COAT_FRONT, crossing, DESK_LAMP, DOOR_SHELF, DOOR_THERE, DOOR_UP, doorIsYours, everybodysDoor, fifthPart, forFree, FRONT_DOOR, gateAt, glassCloses, HOME_DOOR, homeAtLast, howItIsMade, itsMe, mountains, nobodyNow, nobodyThere, onlyHisBucket, onThePhone, outwards, PLATE_AT, SHELF_LINE, signAt, strangersRing, TAG_FIELD, thatShelf, throughField, toTheBell, underTheSign, upYourStairs, wearsIt, whoForDoor, whoIsInHim, windowsAreBells, yourBirthday,
+  asOne, atHisSock, bellCam, besideYou, bothPress, bucketAt, COAT_BACK, COAT_FRONT, crossing, doorIsHome, doorIsYours, doorOverThere, everybodysDoor, fifthPart, forFree, glassCloses, homeAtLast, howItIsMade, itsMe, LAMP_LIGHT, LIT_BUTTON, mountains, nobodyNow, nobodyThere, onlyHisBucket, onThePhone, outwards, signAt, strangersRing, TAG_FIELD, throughField, toTheBell, underTheSign, wearsIt, whoForDoor, whoIsInHim, windowsAreBells, yourBirthday, yourFatherIsIn,
 } from '../lib/s5b_parts.mjs';
 
 const way = (lead, dur, fn) => ({ k: 'fn', lead, dur, fn });
@@ -96,7 +95,7 @@ function shutDoor(ctx, t, s) {
   const [how] = [said(s, '5.44', 'ask')];
   onThePhone(ctx, t, {
     back: run(t, s.a - 0.35, s.a + 0.75), rays: run(t, s.a + 0.35, s.a + 0.85), tips: (i) => lin(how + 0.1 + 0.07 * i, how + 0.4 + 0.07 * i, t), wide: lin(s.r('5.45') - 0.35, s.r('5.45') + 0.15, t), picture: (c) => mountains(c, t, 9),
-    say: (c) => type(c, 'HOW ARE YOU?', 960, 922, { size: 112, align: 'center', color: '#2a1a5c', a: run(t, how - 0.15, how + 0.15) }),
+    say: (c) => type(c, 'HOW ARE YOU?', 960, 884, { size: 100, align: 'center', color: '#2a1a5c', a: run(t, how - 0.15, how + 0.15) }),
   });
 }
 
@@ -108,28 +107,13 @@ function secondPair(ctx, t, s) {
 }
 
 /** 5.47: your father comes up in him, and has plenty to say about the shelf */
-function upStairs(ctx, t, s) { upYourStairs(ctx, t, { climbed: lin(s.a + 0.1, said(s, '5.47', 'plenty'), t) }); }
-function badShelf(ctx, t, s) {
+const aboutTheShelf = (t, s) => {
   const shelf = said(s, '5.47', 'shelf');
-  thatShelf(ctx, t, { slide: run(t, shelf - 0.45, shelf + 0.15), no: run(t, shelf - 0.1, shelf + 0.1) * Math.sin(5.4 * (t - shelf + 0.1)) * (1 - run(t, shelf + 1.2, shelf + 1.6)), falls: run(t, shelf - 0.9, shelf + 1.2) });
-}
-/** 5.47, both halves: the little door with your father in it stays, the stairs become the wall with the shelf */
+  return { falls: run(t, shelf - 0.9, shelf + 1.2), slide: run(t, shelf - 0.45, shelf + 0.15), no: run(t, shelf - 0.1, shelf + 0.1) * Math.sin(5.4 * (t - shelf + 0.1)) * (1 - run(t, shelf + 1.2, shelf + 1.6)) };
+};
 function yourFather(ctx, t, s) {
-  const to = said(s, '5.47', 'plenty');
-  const u = lin(to - 0.1, to + 0.95, t);
-  into(ctx, u, (c) => upStairs(c, t, s), (c) => badShelf(c, t, s), { from: DOOR_UP(), to: DOOR_SHELF(), shape: SHAPES.box(1, 1.73), open: [0.1, 0.97] });
-}
-/** 5.48: the crooked shelf opens along its edge, and what hangs there now is the garland */
-function shelfOpens(ctx, u, before, after) {
-  if (u <= 0 || u >= 1) return (u <= 0 ? before : after)(ctx);
-  before(ctx);
-  const { x0, y0, x1, y1 } = SHELF_LINE;
-  const wide = mix(0, 1, s2(lin(0, 0.4, u)));
-  const tall = 8 + 1500 * s2(lin(0.25, 1, u)) ** 1.6;
-  const slope = ((y1 - y0) / (x1 - x0)) * (1 - 0.6 * u);
-  const [a, b] = [mix(x0, -60, s2(lin(0.3, 0.75, u))), mix(mix(x0, x1, wide), 1980, s2(lin(0.3, 0.75, u)))];
-  const y = (x) => y0 + 18 + (x - x0) * slope;
-  within(ctx, [[a, y(a) - tall * 0.5], [b, y(b) - tall * 0.5], [b, y(b) + tall], [a, y(a) + tall]], (c) => { c.save(); c.translate(0, 60 * (1 - s2(u))); after(c); c.restore(); });
+  const plenty = said(s, '5.47', 'plenty');
+  yourFatherIsIn(ctx, t, { climbed: lin(s.r('5.47') + 0.1, plenty, t), there: lin(plenty - 0.05, plenty + 1.05, t), ...aboutTheShelf(t, s) });
 }
 /** 5.48 */
 function party(ctx, t, s, more = {}) {
@@ -187,13 +171,13 @@ function together(ctx, t, s) {
 }
 /** 5.59 to 5.61 and the end: you draw in his chest, turn the sheet, pin the note; and the little door is yours */
 const HOME_FROM = 1.7; // seconds after the start of 5.61 at which the little door starts to grow: when the voice ends, you are home
+const atDesk = (t, s) => 0.8 + 0.36 * lin(s.r('5.59') + 0.4, s.r('5.61') + HOME_FROM + 1.2, t); // the camera never quite stops
 function theEnd(ctx, t, s) {
   const [share, wait] = [said(s, '5.60', 'share'), said(s, '5.61', 'waitlist')];
-  const u = lin(s.r('5.61') + HOME_FROM, s.r('5.61') + HOME_FROM + 1.2, t);
-  const near = run(t, s.a - 0.5, s.a + 1.4) + 0.16 * lin(s.a + 1.0, s.r('5.61') + HOME_FROM + 1.2, t); // it never quite stops
-  into(ctx, u, (c) => howItIsMade(c, t, {
+  const near = atDesk(t, s);
+  doorIsHome(ctx, lin(s.r('5.61') + HOME_FROM, s.r('5.61') + HOME_FROM + 1.2, t), (c) => howItIsMade(c, t, {
     near, turned: lin(share - 0.45, share + 0.25, t) * (1 - run(t, wait - 0.32, wait + 0.08)), pinned: lin(wait - 0.05, wait + 0.4, t),
-  }), (c) => homeAtLast(c, t), { from: gateAt(near), to: HOME_DOOR, shape: SHAPES.box(1, 1.66), open: [0.1, 0.97] });
+  }), (c) => homeAtLast(c, t), near);
 }
 
 export default () => [
@@ -201,16 +185,16 @@ export default () => [
   { id: '5.34', draw: decided, out: way(0.5, 1.0, (ctx, u, before, after, t, s) => glassCloses(ctx, u, before, after, t, kitIn(t, s))) },
   { id: '5.36', draw: answerIn, out: way(0.45, 1.3, (ctx, u, before, after, t, s) => throughField(ctx, u, before, after, { from: TAG_FIELD, to: signAt(...himAt(t, s)), turn: 0.42 })) },
   { id: '5.38', draw: atNoon, out: way(0.4, 1.2, (ctx, u, before, after, t, s) => onlyHisBucket(ctx, u, before, after, bucketAt(...himAt(t, s)))) },
-  { id: '5.40', draw: onTheKerb, out: way(0.35, 1.0, (ctx, u, before, after) => into(ctx, u, (c) => { before(c); veil(c, '#1a2673', s2(lin(0.12, 0.5, u))); }, after, { from: DOOR_THERE, to: FRONT_DOOR, shape: SHAPES.box(1, 1.73), open: [0.25, 0.97] })) }, // all of it sinks into the night but the door
+  { id: '5.40', draw: onTheKerb, out: way(0.35, 1.0, doorOverThere) },
   { id: '5.41', draw: openForWhom, out: way(0.35, 0.4, (ctx, u, before, after) => (u > 0 ? after : before)(ctx)) },
   { id: '5.44', draw: shutDoor, out: way(0.4, 0.85, (ctx, u, before, after, t, s) => { if (u < 1) before(ctx); asOne(ctx, lin(0.45, 1, u), after); }) },
   { id: '5.45', draw: secondPair, out: way(0, 1.2, (ctx, u, before, after) => throughField(ctx, lin(0.12, 1, u), before, after, { from: [760, 918, 620], to: [960, 930, 620] })) },
-  { id: '5.47', draw: yourFather, out: way(0.35, 1.05, shelfOpens) },
+  { id: '5.47', draw: yourFather, out: way(0.35, 1.15, (ctx, u, before, after, t, s) => (u > 0 && u < 1 ? party(ctx, t, s, { come: u, was: aboutTheShelf(t, s) }) : (u > 0 ? after : before)(ctx))) },
   { id: '5.48', draw: party, out: way(0.45, 1.05, (ctx, u, before, after, t, s) => windowsAreBells(ctx, u, before, after, (c, near) => party(c, t, s, { near }))) },
   { id: '5.49', draw: whoRings, out: way(0.35, 1.0, wearsIt) },
   { id: '5.50', draw: whatItLetsIn, out: way(0.22, 0.95, doorIsYours) },
   { id: '5.52', draw: atYourDoor, out: way(0.3, 1.1, (ctx, u, before, after) => throughField(ctx, u, before, after, { from: COAT_BACK, to: COAT_FRONT() })) },
   { id: '5.54', draw: forEverybody, out: way(0.1, 0.95, closeToBell) },
-  { id: '5.57', draw: together, out: way(0.3, 1.0, (ctx, u, before, after) => into(ctx, u, before, after, { from: PLATE_AT, to: DESK_LAMP, shape: SHAPES.oval(1), open: [0.12, 0.97] })) },
+  { id: '5.57', draw: together, out: way(0.12, 1.0, (ctx, u, before, after, t, s) => { throughField(ctx, u, before, after, { from: LIT_BUTTON, to: LAMP_LIGHT(atDesk(t, s)) }); veil(ctx, '#e3a245', 0.45 * s2(lin(0.3, 0, Math.abs(u - 0.47)))); }) },
   { id: '5.59', draw: theEnd },
 ];

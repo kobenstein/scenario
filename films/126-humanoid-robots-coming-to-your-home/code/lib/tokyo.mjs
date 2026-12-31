@@ -6,7 +6,6 @@
 //   littleAt(x, y, h, { yaw: 30 })                              where its eyes, its chest and its flippers are
 //   twoEyes(ctx, 960, 460, 680, { glow: 1, inside })            only the two eyes, very large
 import { blob, clamp, form, halo, lin, mix, mixHex, orb, P, rgba, s2, scaled, sh } from '../../../../bausatz/index.mjs';
-import { page } from './home_stage.mjs';
 import { nameTag } from './s1a_parts.mjs';
 
 /** Its shell, the dark behind its eyes, and the light in them */
@@ -63,8 +62,6 @@ export function littleAt(x, y, h, options = {}) {
     hands: p.flippers.map(({ to }) => px(to)),
   };
 }
-/** The height at which the eyes of little() stand `w` px apart: from a close picture of its eyes back to the whole robot */
-export const heightForEyes = (w) => (1000 * w) / APART;
 
 const share = (u) => s2(clamp(u));
 const EGG = [[0, -1], [0.62, -0.79], [0.97, -0.24], [0.94, 0.34], [0.58, 0.85], [0, 1], [-0.58, 0.85], [-0.94, 0.34], [-0.97, -0.24], [-0.62, -0.79]];
@@ -182,19 +179,4 @@ export function little(ctx, x, y, h, options = {}) {
     }
     before.forEach((f) => (Math.abs(f.depth) >= 0.9 ? flipper(f) : null));
   });
-}
-
-/** Its silhouette as a figure for castShadow() and floorShadow(): 1000 units high, feet at 0 */
-export const littleShadow = (colour, options = {}) => (ctx) => little(ctx, 0, 0, 1000, { ...options, flat: colour });
-/** The robot on a page of its own, so that it can fade or lie behind an edge as one piece */
-export function littleOnPage(ctx, x, y, h, options, alpha = 1) {
-  if (alpha <= 0) return;
-  const [picture, c] = page('s4b little', ctx.canvas.width, ctx.canvas.height);
-  c.setTransform(ctx.getTransform());
-  little(c, x, y, h, options);
-  ctx.save();
-  ctx.globalAlpha *= alpha;
-  ctx.resetTransform();
-  ctx.drawImage(picture, 0, 0);
-  ctx.restore();
 }

@@ -9,7 +9,7 @@ import { WHO } from './look.mjs';
 import { CHILD_TOWEL, childHood } from './s2a_parts.mjs';
 import { box, faded, placed, rr, within } from './s4a_parts.mjs';
 import { giant, giantAt, pole, poleAt, thread } from './robot.mjs';
-import { nameTag, TAG_RATIO } from './s1a_parts.mjs';
+import { nameTag } from './s1a_parts.mjs';
 import { LITTLE, little, littleAt, twoEyes } from './tokyo.mjs';
 
 // ── things that other parts use as well: the little girl, her three soft toys, her ball ──────────────────────────────
@@ -250,7 +250,7 @@ const PLUSH = {
   elephant: ['#6f86c0', '#d3e0fa', '#36447e', '#b9b3dc'],
   dino: ['#4f9a86', '#c4ecc8', '#1f4f5c', '#cfe3b4'],
 };
-export const TOYS = ['bear', 'dino', 'elephant'];
+const TOYS = ['bear', 'dino', 'elephant'];
 /** One soft toy, sitting, legs towards us. Units: 1000 = its height, origin on the floor. back = from behind */
 function plush(c, kind, { t, l, r, shade, flat, back, nod, tone }) {
   const [base, lit, dark, pale] = flatten(tone ?? PLUSH[kind], flat);
@@ -380,7 +380,7 @@ const ground = (key, draw) => (ctx, dx = 0, dy = 0) => ctx.drawImage(art(`s4b ${
 const wash = (c, value, stops, seed = 1, grain = 0.3) => c.drawImage(plate(W + 120, H + 120, (x, y) => value(x - 60, y - 60), stops, { grain, seed }), -60, -60);
 
 // ── 4.48, 4.49 · a ticket in the sun, on its back a visiting card ────────────────────────────────────────────────────
-export const TICKET = { x: 380, y: 170, w: 1160, h: 610, field: [560, 250, 800], corner: 236 };
+const TICKET = { x: 380, y: 170, w: 1160, h: 610, field: [560, 250, 800], corner: 236 };
 const CARD = { w: 1010, h: 566 };
 const NAME_GAP = -13; // between AYA and KAJI, px beside the middle of the card
 const sunnyTable = ground('sunny table', (c) => {
@@ -509,7 +509,7 @@ function tearOff(c, u) {
 }
 
 // ── 4.50 · Aya at her window, far below the lane with the rickshaws ──────────────────────────────────────────────────
-export const PANE = { x: 520, y: 62, w: 1290, h: 800, bar: 46 };
+const PANE = { x: 520, y: 62, w: 1290, h: 800, bar: 46 };
 const LANE = { from: [1020, 1010], to: [1370, -160], wide: 520 }; // its middle line in the picture
 const LANE_TURN = Math.atan2(LANE.to[1] - LANE.from[1], LANE.to[0] - LANE.from[0]) + Math.PI / 2;
 const laneAt = (way, aside) => { const [dx, dy] = [LANE.to[0] - LANE.from[0], LANE.to[1] - LANE.from[1]]; const long = Math.hypot(dx, dy); return [LANE.from[0] + dx * way - (dy / long) * aside, LANE.from[1] + dy * way + (dx / long) * aside]; };
@@ -532,7 +532,7 @@ const laneGround = ground('lane from above', (c) => {
 });
 const HOODS = [['#e2923a', '#ffdf9a', '#94482c'], ['#8a5fc0', '#dcc0f0', '#4a2a80'], ['#2f8f8a', '#b8ecd2', '#14505c'], ['#f0dcc0', '#fff8ea', '#b08aa8'], ['#c8689a', '#ffd0d8', '#7a3068']];
 /** A rickshaw from right above, heading up. Units: px of the picture, origin on its axle. The hood hangs on two hinges, its hoops lie behind one another like the ribs of a fan */
-function rickshaw(c, t, tone, run, flat = null) {
+function rickshaw(c, tone, run, flat = null) {
   const [base, lit, dark] = HOODS[tone % HOODS.length];
   const col = (colour) => flat ?? colour;
   const add = (...steps) => (flat ? [] : steps);
@@ -556,13 +556,13 @@ const hoop = (u) => limb([[-60, -14 + 8 * u], [-61 * (1 - 0.12 * (1 - u)), 26 * 
 /** All of them: how fast, on which side, which colour. The first one is the one the camera goes to at the end */
 const RIDES = [[0.095, 96, 0, 0.09], [0.095, 96, 3, 0.57], [0.095, 104, 2, -0.35], [-0.075, -112, 1, 1.02], [-0.075, -104, 4, 0.56], [-0.075, -112, 2, 1.48]];
 export const rideAt = (i, sec) => { const [speed, aside, , start] = RIDES[i]; const [x, y] = laneAt(start + speed * sec, aside); return { x, y, turn: LANE_TURN + (speed < 0 ? Math.PI : 0) }; };
-export function laneFromAbove(ctx, t, sec) {
+function laneFromAbove(ctx, sec) {
   laneGround(ctx);
   for (const flat of ['#3a1650', null]) RIDES.forEach(([speed, , tone], i) => {
     const { x, y, turn } = rideAt(i, sec);
     ctx.save();
     if (flat) ctx.globalAlpha *= 0.5;
-    scaled(ctx, x + (flat ? 58 : 0), y + (flat ? 34 : 0), 1.12, (c) => rickshaw(c, t, tone, 9 * sec + 2 * i + (speed < 0 ? 1 : 0), flat), turn);
+    scaled(ctx, x + (flat ? 58 : 0), y + (flat ? 34 : 0), 1.12, (c) => rickshaw(c, tone, 9 * sec + 2 * i + (speed < 0 ? 1 : 0), flat), turn);
     ctx.restore();
   });
 }
@@ -570,11 +570,11 @@ const cosyWall = ground('her wall', (c) => {
   wash(c, (x, y) => 0.16 + 0.3 * lin(1200, 200, x) * lin(1100, 300, y) + 0.1 * lin(700, 1080, y), [[0, '#2a1746'], [0.4, '#523070'], [1, '#8a4f8a']], 31);
 });
 /** The frame of her window: r = its opening [x, y, w, h], cream like the card it was */
-export function paneFrame(ctx, [x, y, w, h], bar) {
+function paneFrame(ctx, [x, y, w, h], bar) {
   form(ctx, (q) => { q.rect(x - bar, y - bar, w + 2 * bar, h + 2 * bar); q.rect(x + w, y, -w, h); }, CREAM[0], sh(x - bar, y - bar, x + 0.5 * w, y + 0.5 * h, CREAM[1], 0.7), sh(x + w + bar, y + h + bar, x + 0.45 * w, y + 0.4 * h, '#d09a96', 0.7));
 }
 /** Aya from behind, sitting at her window. (x, y) = the floor under her, h = her height if she stood */
-export function ayaSeated(ctx, x, y, h, { t = 0, turn = 0, nod = 0, l = 0.3, r = 1, shade = 0.75, blow = 0.1, back = true, look = WHO.aya.look, arms = 'down' } = {}) {
+function ayaSeated(ctx, x, y, h, { t = 0, turn = 0, nod = 0, l = 0.3, r = 1, shade = 0.75, blow = 0.1, back = true, look = WHO.aya.look, arms = 'down' } = {}) {
   personF(ctx, x, y, h, { t, back: 1, sit: 1, hair: 'bob', look, turn, nod, away: 1, arms, l, r, shade });
   scaled(ctx, x, y, h / 1000, (c) => {
     c.translate(0, 214 - 1.6 * Math.sin(1.85 * t));
@@ -594,7 +594,7 @@ export function ayaSeated(ctx, x, y, h, { t = 0, turn = 0, nod = 0, l = 0.3, r =
 /** frame 0..1 = the room round the window is there, she 0..1 = she comes in from below */
 export function ayaAtWindow(ctx, t, sec, { she = 1, look: glance = 0 } = {}) {
   cosyWall(ctx);
-  within(ctx, box(PANE.x, PANE.y, PANE.w, PANE.h), (c) => laneFromAbove(c, t, sec));
+  within(ctx, box(PANE.x, PANE.y, PANE.w, PANE.h), (c) => laneFromAbove(c, sec));
   halo(ctx, PANE.x + 0.5 * PANE.w, PANE.y + 0.5 * PANE.h, 1100, '#ff9f4a', 0.26, { grain: 0.4 });
   paneFrame(ctx, [PANE.x, PANE.y, PANE.w, PANE.h], PANE.bar);
   form(ctx, [[PANE.x - 90, 896], [PANE.x + PANE.w + 90, 896], [PANE.x + PANE.w + 140, 960], [PANE.x - 140, 960]], '#a8647c', sh(0, 880, 0, 966, '#ffd79a', 0.95));
@@ -603,7 +603,7 @@ export function ayaAtWindow(ctx, t, sec, { she = 1, look: glance = 0 } = {}) {
 }
 
 // ── 4.51 · evening in the old part of town, under a lantern as large as a house ──────────────────────────────────────
-export const LANTERN = { x: 760, y: -400, rx: 830, ry: 880, foot: 452 }; // its middle, its size, its lower ring
+const LANTERN = { x: 760, y: -400, rx: 830, ry: 880, foot: 452 }; // its middle, its size, its lower ring
 const lanternArt = () => art('s4b lantern', 1900, 1960, (c) => {
   c.translate(950, 980);
   const { rx, ry } = LANTERN;
@@ -679,7 +679,7 @@ function leavesFall(ctx, t, seed, n = 9) {
   }
 }
 /** Where the small robot sits on a visitor seen from behind: x, y = feet, h = height → [x, y, its height] */
-export const perchOf = (x, y, h) => [x + 0.118 * h, y - 0.785 * h, 0.2 * h];
+const perchOf = (x, y, h) => [x + 0.118 * h, y - 0.785 * h, 0.2 * h];
 /** The shadow of something, drawn once: 1000 units high, its foot in the middle. Dark at the foot, thin at the tip. draw(c, colour) = the flat thing */
 const shadeOf = (key, draw, blur = 16) => soft(`s4b shade ${key}`, 1300, 1200, (c) => {
   c.translate(650, 1100);
@@ -700,7 +700,7 @@ function lies(c, foot, tip, wide, picture, a = 0.62) {
   c.restore();
 }
 /** The visitor from behind, walking away from us, on one shoulder the small robot. (x, y) = feet, h = height, ph = walk */
-export function guestWalks(ctx, x, y, h, t, { ph = 0, amp = 1, turn = 0, l = 1, r = 0.7, shadow = 1, robot = {} } = {}) {
+function guestWalks(ctx, x, y, h, t, { ph = 0, amp = 1, turn = 0, l = 1, r = 0.7, shadow = 1, robot = {} } = {}) {
   if (shadow) { // the sun is down behind the houses, what it leaves is long
     const step = amp > 0 ? Math.round((((ph % 1) + 1) % 1) * 8) % 8 : 0;
     lies(ctx, [x, y], [x + 0.42 * h, y + 0.62 * h], h, shadeOf(`visitor ${step}`, (c, colour) => {
@@ -758,7 +758,7 @@ function arched(c, text, x, y, half, sag, { size, a = 1, color = '#ffe2a0', sp =
 
 // ── 4.52 · on one shoulder ───────────────────────────────────────────────────────────────────────────────────────────
 export const SHOULDER_VIEW = { x: 560, y: 2068, h: 1760 };
-export const LIONS = { y: 802, h: 446, left: 1142, right: 1716 };
+const LIONS = { y: 802, h: 446, left: 1142, right: 1716 };
 const STONE = ['#8d7fae', '#ffdca4', '#43306e'];
 /** A stone lion, sitting, looking to the right. Units: 1000 = its height, origin on its plinth */
 const LION = [[300, 0, 1], [336, -46], [262, -104], [236, -330], [280, -450], [380, -520], [440, -640], [424, -790], [312, -900], [120, -962], [-60, -900], [-150, -740], [-214, -560], [-318, -380], [-366, -190], [-330, 0, 1]];
@@ -815,7 +815,7 @@ const templeYard = ground('temple yard', (c) => {
     form(c, box(x - 200, LIONS.y + 30, 400, 122), '#7d6ca2', sh(x - 260, 0, x + 40, 0, '#ffc98c', 0.75), sh(0, LIONS.y + 170, 0, LIONS.y + 60, '#3d2a66', 0.7));
   }
 });
-export const HOME_LIGHT = { x: 1506, y: 142, w: 208, h: 172 };
+const HOME_LIGHT = { x: 1506, y: 142, w: 208, h: 172 };
 /** The one bright window above the town: she sits in it and points with the same arm as the robot */
 function farWindow(ctx, t, on, point) {
   const { x, y, w, h } = HOME_LIGHT;
@@ -868,8 +868,8 @@ const FIGHTERS = [
   { skin: ['#b8764f', '#ffc988', '#552a4c'], belt: ['#2f8f7a', '#a8efd0', '#12494c'], hair: '#1c1030' },
 ];
 /** The outline of his body, looking to the right, as many hard corners as the lion has. Units: 1000 = his height as he leans, origin on the ground */
-export const FIGHTER_BODY = [[-170, -300, 1], [60, -320], [220, -420], [330, -590], [360, -760], [280, -890], [120, -960], [-60, -950], [-220, -880], [-340, -750], [-410, -580], [-400, -430], [-330, -330], [-280, -305], [-230, -300], [-200, -300, 1]];
-export function fighter(c, who, { t = 0, push = 0, arm = 0, breath: big = 1 } = {}) {
+const FIGHTER_BODY = [[-170, -300, 1], [60, -320], [220, -420], [330, -590], [360, -760], [280, -890], [120, -960], [-60, -950], [-220, -880], [-340, -750], [-410, -580], [-400, -430], [-330, -330], [-280, -305], [-230, -300], [-200, -300, 1]];
+function fighter(c, who, { t = 0, push = 0, breath: big = 1 } = {}) {
   const { skin, belt, hair } = FIGHTERS[who];
   const back = [sh(-460, -760, -170, -600, skin[1], 0.9), sh(-100, -1040, -60, -760, skin[1], 0.75)];
   const swell = 8 * big * Math.sin(2.4 * t + 2 * who);
@@ -1053,7 +1053,7 @@ function vineShadow(c, t) {
   }
 }
 /** A screw with a cross in its head. Units: px, origin in its middle */
-export function screwHead(c, r, turn, { brass = ['#d8a24a', '#fff2c4', '#7a4238'] } = {}) {
+function screwHead(c, r, turn, { brass = ['#d8a24a', '#fff2c4', '#7a4238'] } = {}) {
   form(c, (q) => q.arc(0, 0, r, 0, 7), brass[0], sh(-r, -r, 0.2 * r, 0, brass[1], 0.9), sh(r, r, 0, 0.1 * r, brass[2], 0.85));
   c.save();
   c.rotate(turn);
@@ -1154,7 +1154,7 @@ function tinCar(c, turn, { l = 0.5, r = 0.4, flat = null } = {}) {
   for (const x of [-275, 285]) { c.save(); c.translate(x, -148); tyre(c, 148, turn, l, r); c.restore(); }
 }
 /** Its wheel: rubber round a screw head */
-export function tyre(c, r, turn, l = 0.5, light = 0.4) {
+function tyre(c, r, turn, l = 0.5, light = 0.4) {
   form(c, (q) => q.arc(0, 0, r, 0, 7), '#2c1a4c', sh(-r, -r, -0.3 * r, -0.3 * r, '#b48acb', 0.6 * l), sh(r, -r, 0.3 * r, -0.3 * r, '#ffd9a0', 0.7 * light), sh(0, r * 1.1, 0, 0.3 * r, '#12082a', 0.8));
   screwHead(c, 0.62 * r, turn);
 }
@@ -1179,7 +1179,7 @@ const shelfBoards = ground('toy shelf boards', (c) => {
   form(c, box(-60, 14, W + 120, 14), '#8a5470', sh(0, 34, 0, 16, '#2a1650', 0.6));
 });
 /** sweep = where the light of a passing car is, 0 = left of the picture, 1 = right of it (null: none), wheel = how far the car's wheels have turned */
-export function toyShelf(ctx, t, { sweep = null, wheel = 0, push = 0, robot = true, car = true } = {}) {
+export function toyShelf(ctx, { sweep = null, wheel = 0, push = 0 } = {}) {
   const lx = sweep === null ? -4000 : mix(-700, W + 700, sweep);
   const light = (x) => Math.exp(-(((x - lx) / 620) ** 2));
   const strong = sweep === null ? 0 : clamp(3 * sweep) * clamp(3 * (1 - sweep));
@@ -1197,7 +1197,7 @@ export function toyShelf(ctx, t, { sweep = null, wheel = 0, push = 0, robot = tr
       [TOY_SPOTS.bear[0], (q, flat) => toys(q, TOY_SPOTS.bear[0], SHELF.y, TOY_SPOTS.bear[1], { which: 'bear', flat, tone: BEAR_TONE, l: 0.42 + 0.55 * light(TOY_SPOTS.bear[0] - 400) * strong, r: 0.1 + 0.9 * light(TOY_SPOTS.bear[0] + 420) * strong, shade: 0.85 })],
       [TOY_SPOTS.top[0], (q, flat) => scaled(q, TOY_SPOTS.top[0], SHELF.y, TOY_SPOTS.top[1] / 1000, (k) => spinningTop(k, { flat, l: 0.4 + 0.6 * light(TOY_SPOTS.top[0] - 400) * strong, r: 0.1 + 0.9 * light(TOY_SPOTS.top[0] + 380) * strong }), 0.0)],
       [960, (q, flat) => little(q, 960, SHELF.y, SHELF.robot, { flat, l: 0.5 + 0.5 * light(560) * strong, r: 0.16 + 0.84 * light(1380) * strong, shade: 0.8 - 0.35 * light(960) * strong })],
-    ].filter((_, i) => (i !== 0 || car) && (i !== 3 || robot));
+    ];
     if (strong > 0) for (const [x, draw] of things) { // their shadows run over the wall, away from the light
       const near = light(x) * strong;
       if (near < 0.03) continue;
@@ -1206,7 +1206,7 @@ export function toyShelf(ctx, t, { sweep = null, wheel = 0, push = 0, robot = tr
     shelfBoards(c);
     for (const [x] of things) form(c, (q) => q.ellipse(x + 20, SHELF.y - 2, 230 * (x === 1770 ? 0.5 : 1), 15, 0, 0, 7), rgba('#22103e', 0.55));
     for (const [, draw] of things) draw(c, null);
-    if (robot && strong > 0) { // the light runs once over its two dark eyes, that is all
+    if (strong > 0) { // the light runs once over its two dark eyes, that is all
       const at = littleAt(960, SHELF.y, SHELF.robot);
       at.eyes.forEach(([x, y]) => within(c, (q) => q.ellipse(x, y, at.eyeSize[0], at.eyeSize[1], 0, 0, 7), (q) => { const g = light(960) * strong; form(q, limb([[x + 0.5 * (lx - 960) * 0.2 - 30, y - 70], [x + 0.5 * (lx - 960) * 0.2 + 10, y + 70]], [9, 9], 8), rgba('#ffe6b4', 0.55 * g)); }));
     }
@@ -1228,7 +1228,7 @@ export function onItsPage(ctx, alpha, draw) {
 }
 
 // ── 4.57 to 4.62 · two on a counter ──────────────────────────────────────────────────────────────────────────────────
-export const PAIR = { y: 776, h: 560, left: 470, right: 1350 };
+const PAIR = { y: 776, h: 560, left: 470, right: 1350 };
 /** Between the eyes of the right one, and one of its eyes, as the counter stands in the picture without a camera */
 export const RIGHT_EYES = (() => { const { eyes } = littleAt(PAIR.right, PAIR.y, PAIR.h); return [(eyes[0][0] + eyes[1][0]) / 2, eyes[0][1]]; })();
 const APART = (() => { const { eyes } = littleAt(PAIR.right, PAIR.y, PAIR.h); return eyes[1][0] - eyes[0][0]; })();
@@ -1407,7 +1407,7 @@ export function coneOfEyes(ctx, t, { list, eye: [x, y], reach = 1, a = 1, credit
 
 // ── 4.64 · one long line over the roofs ──────────────────────────────────────────────────────────────────────────────
 /** The lit window under the roof in the picture without a camera: its middle and its width, 16 : 9 */
-export const ATTIC = { x: 1420, y: 270, w: 160 };
+const ATTIC = { x: 1420, y: 270, w: 160 };
 const ATTIC_UNIT = ATTIC.w / 800; // the room behind it is drawn 800 wide
 const townDusk = ground('town at dusk', (c) => {
   wash(c, (x, y) => 0.04 + y / 900 + 0.05 * Math.sin(x / 330 + y / 90) + 0.18 * Math.exp(-(((x - 1250) / 700) ** 2) - ((y - 560) / 200) ** 2), [[0, '#241a5c'], [0.32, '#54358c'], [0.56, '#a8558e'], [0.74, '#ec9a62'], [1, '#ffd58e']], 83, 0.26);
@@ -1526,7 +1526,7 @@ export function threadToHisBack(ctx, t, u, pulse) {
 }
 
 // ── 4.66 to 4.68 · the same two, and one of them says hello ──────────────────────────────────────────────────────────
-export const TWO = { left: 500, right: 1420, y: 876, h: 640 };
+const TWO = { left: 500, right: 1420, y: 876, h: 640 };
 const goldWall = ground('gold wall', (c) => {
   wash(c, (x, y) => 0.3 + 0.62 * Math.exp(-(((x - 1150) / 1000) ** 2) - ((y - 330) / 560) ** 2), [[0, '#d98a5c'], [0.35, '#f0b468'], [0.7, '#ffe08e'], [1, '#fff3c0']], 91, 0.24);
   c.drawImage(plate(W + 120, 330, (x, y) => 0.15 + 0.75 * Math.exp(-(((x - 1210) / 900) ** 2)) - y / 900, [[0, '#8a4a72'], [0.45, '#cf7f62'], [0.8, '#f3b970'], [1, '#ffd98c']], { grain: 0.3, seed: 92 }), -60, 842);
@@ -1536,7 +1536,7 @@ const goldWall = ground('gold wall', (c) => {
  * The giant on the left, the small one on the right, in front of light. same 0..1 = both become as large as the other, word 0..1 = HELLO, letter by letter,
  * greet 0..1 = the flipper goes up and it leans forward, eyes, tags 0..1 = the two signs come out, dusk 0..1 = the wall goes dark and the light of its eyes is left
  */
-export function sideBySide(ctx, t, { same = 1, word = 0, greet = 0, wave = 0, eyes = 0, tags = 0, dusk = 0, near = 0 } = {}) {
+export function sideBySide(ctx, t, { same = 1, word = 0, greet = 0, eyes = 0, tags = 0, dusk = 0, near = 0 } = {}) {
   const [tall, small] = [mix(850, TWO.h, same), mix(250, TWO.h, same)];
   placed(ctx, [960, 540], 1 + 0.035 * near + 0.27 * s2(dusk), [960 + 40 * s2(dusk), 505], (c) => {
     goldWall(c);
@@ -1621,7 +1621,7 @@ export function besideTheLight(ctx, t, { step = 0, warm = 0, on = 1, near = 0, b
 // ── 4.71 · a warm gap ────────────────────────────────────────────────────────────────────────────────────────────────
 /** The giant's chest as large as the picture. open 0..1 = the little door, tilt −1..1 = how the one inside lays the head to the side, known 0..1 = the shape gets the colours of the man it is, gone 0..1 = has stepped behind the door */
 const CHEST = (() => { const h = 4500; const { chest } = giantAt(0, 0, h, { yaw: 0 }); return { x: 1050 - chest.x, y: 520 - chest.y, h }; })();
-export const chestGap = () => { const { chest } = giantAt(CHEST.x, CHEST.y, CHEST.h, { yaw: 0 }); return chest; };
+const chestGap = () => { const { chest } = giantAt(CHEST.x, CHEST.y, CHEST.h, { yaw: 0 }); return chest; };
 export function someoneYouKnow(ctx, t, { open = 0.2, tilt = 0, near = 0, light = 1, known = 0, gone = 0 } = {}) {
   const tone = (colour) => mixHex('#5c2450', colour, Math.round(16 * known) / 16);
   placed(ctx, [1050, 520], 1 + 0.07 * near, [1050, 520], (c) => {
@@ -1843,7 +1843,7 @@ export function underTheTowel(ctx, t, { x = 1240, lean = 0, up = 0, she = true, 
 
 // ── 4.77 to 4.79 · a pole, a screen, a face ──────────────────────────────────────────────────────────────────────────
 /** He, drawn on its screen: an outline with glasses, no portrait. on 0..1 */
-export const himDrawn = (on, tilt = 0) => (c, { w, h }) => {
+const himDrawn = (on, tilt = 0) => (c, { w, h }) => {
   form(c, box(-w / 2, -h / 2, w, h), mixHex('#141a48', '#5a2c4e', Math.round(12 * on) / 12), orb(0, 0.1 * h, 0.75 * w, '#e8893a', 0.7 * on));
   if (on <= 0) return;
   c.save();
@@ -1892,7 +1892,7 @@ export function upTheMast(ctx, t, { up = 0, bend = 0, face = 0, near = 0, hem = 
 }
 /** 4.78 and 4.79: on the carpet again. The pole stands on the left, she sits in the middle, his bed is on the right */
 const BEHIND_LETTERS = { x: 0.3, h: 0.95, d: 2.3, yh: 520, f: 1500 };
-export const PLAYMATE = { X: -1.92, Z: 0.1, tall: 1.42 };
+const PLAYMATE = { X: -1.92, Z: 0.1, tall: 1.42 };
 const PLAY_CAM = { ...HENRY_VIEWS.carpet, x: -0.62 };
 const playCam = (near, away) => betweenViews({ ...PLAY_CAM, d: 2.6 - 0.12 * near }, BEHIND_LETTERS, away);
 /** way = { X, Z, turn, roll } of the ball · reach 0..1 = the gripper comes down to it, nudge 0..1 = it gives it a push · glow 0..1 = the thread from the screen to him, him 0..1 = the light at his end · away 0..1 = the camera on its way to the letters */
@@ -1924,14 +1924,14 @@ export function playedBack(ctx, t, { way, reach = 0, nudge = 0, glow = 0, him = 
 export const hisLight = (near, away) => { const { at } = henryRoom({ view: playCam(near, away), hour: 1 }); return [at.head.x - 34, at.head.y + 96]; };
 
 // ── 4.80 · letter by letter ──────────────────────────────────────────────────────────────────────────────────────────
-const BOARD = { x: 210, y: 116, w: 1090, h: 700, columns: 7 };
+const BOARD = { x: 210, y: 116, w: 1090, h: 700, columns: 7, lean: [-0.03, 0.018] }; // it stands a little askew
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const cell = (letter) => { const i = ALPHABET.indexOf(letter); const [col, row] = [i % BOARD.columns, Math.floor(i / BOARD.columns)]; return [BOARD.x + 118 + col * 142, BOARD.y + 142 + row * 130]; };
 /** Where the ball lies in the end */
 export const STAYS = { X: -0.86, Z: -0.62, turn: 0, roll: 0 };
 const LETTER = { size: 104, align: 'center' };
 /** Where the last letter lets go: x, y = its foot, size */
-export const LAST_LETTER = { letter: 'T', at: cell('T'), size: 104 };
+const LAST_LETTER = { letter: 'T', at: cell('T'), size: 104 };
 /**
  * A board of glass with letters, and the light that jumps from one to the next. word = what it spells, step = how many letters it has reached (2.4 = on the way from the second to the third)
  * from = where the light comes from in px, voice = seconds since the small speaker began, null = silent, warm 0..1 = its rings, board 0..1 = it is there, up = px it has gone up (less than 0: it still comes from below), the speaker goes down meanwhile, lost > 0: the last letter has let go, its light goes out, room 0..1 = the room behind it is out of focus
@@ -1970,7 +1970,7 @@ export function letterBoard(ctx, t, { word = 'THEREST', step = 0, from = [1500, 
   if (board <= 0) return;
   onItsPage(ctx, 1, (c) => {
     c.translate(BOARD.x, BOARD.y + 60 * (1 - board) - up);
-    c.transform(1, 0.018, -0.03, 1, 0, 0);
+    c.transform(1, BOARD.lean[1], BOARD.lean[0], 1, 0, 0);
     c.translate(-BOARD.x, -BOARD.y);
     c.globalAlpha *= board;
     form(c, rr(BOARD.x, BOARD.y, BOARD.w, BOARD.h, 34), rgba('#fff4e4', 0.2), sh(BOARD.x + BOARD.w, BOARD.y - 100, BOARD.x + 500, BOARD.y + 420, '#fffbe8', 0.3), sh(BOARD.x, BOARD.y + BOARD.h, BOARD.x + 300, BOARD.y + 300, '#d8b8f0', 0.22));
@@ -2272,8 +2272,10 @@ export function fallingLetter(ctx, u, { swing, near }) {
   const goal = onNote(1, swing, near);
   const flip = Math.cos(Math.PI * lin(0.2, 0.7, u));
   ctx.save();
-  ctx.translate(mix(at[0], goal.x, e), mix(at[1], goal.y, e ** 1.5) - 90 * Math.sin(Math.PI * e));
+  const [skewX, skewY] = BOARD.lean;
+  ctx.translate(mix(at[0] + skewX * (at[1] - BOARD.y), goal.x, e), mix(at[1] + skewY * (at[0] - BOARD.x), goal.y, e ** 1.5) - 90 * Math.sin(Math.PI * e));
   ctx.rotate(goal.turn * e + 0.3 * Math.sin(Math.PI * e));
+  ctx.transform(1, skewY * (1 - e), skewX * (1 - e), 1, 0, 0);
   const k = mix(size, 158 * goal.zoom, e) / 158;
   ctx.scale(Math.max(0.04, Math.abs(flip)) * k, k);
   type(ctx, letter, 0, 0, flip > 0 ? { size: 158, align: 'center', color: '#ffd06a' } : { size: 158, font: 'sans', weight: 800, align: 'center', color: CRAYON[1] });
