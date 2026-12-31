@@ -1,0 +1,17 @@
+{"part": "hook", "from": 0, "length": 55.6, "out": 0.25, "about": "The bathroom, the bell, the wardrobe, the blind, the thread, the front door.",
+ "cues": [
+  {"on": "H.01 -0.70", "play": "scrub", "with": {"strokes": 8, "rate": 2.35, "on": "glass", "wet": 0.6}, "db": -8, "pan": 0.35, "room": "bath", "see": "he scrubs the big window, on froze he stops in the middle of a stroke"},
+  {"on": "H.01 $ 0.10", "use": "drop", "pan": 0.1, "see": "one drop hangs in the air, the camera flies into it"},
+  {"on": "H.03 rang 0.02", "use": "bell", "db": -4, "room": "room", "see": "a padded finger presses the brass button, golden rings run over the wall"},
+  {"on": "H.04 $ 0.16", "play": "knock", "with": {"material": "wood", "pitch": 118, "hard": 0.25, "ring": 1.4}, "db": -9, "pan": 0.55, "room": "room", "hits": [0, 0.28], "gain": [0, -2], "see": "you press the wardrobe shut with your back, something knocks from inside"},
+  {"on": "H.05 robot 0.08", "play": "crowd", "with": {"dur": 0.75, "peak": 0.2, "many": 14, "spread": 0.3}, "db": -7, "pan": 0, "room": "room", "see": "the doors fly open, pillows, laundry and a guitar tumble out"},
+  {"on": "H.06 $ 0.05", "play": "shutter", "with": {"dur": 0.62, "peak": 0.3}, "db": -10, "pan": 0, "room": "room", "see": "a blind rattles down in front of bed, pills and door"},
+  {"on": "H.08 $ 0.00", "play": "creak", "with": {"dur": 0.24, "pitch": 740, "tight": 0.8}, "db": -13, "pan": 0.2, "see": "the last screw in his back is pulled tight"},
+  {"on": "H.09 $ 0.07", "use": "drop", "pan": 0.05, "see": "the drop still hangs there and trembles"},
+  {"on": "H.13 $ -0.02", "play": "thread", "with": {"dur": 0.5, "pulls": 1, "low": 900}, "db": -11, "pan": [0.1, 0.6], "see": "the light in his chest is out, a loose thread sags out of it"},
+  {"on": "H.14 $ 0.02", "play": "cloth", "with": {"dur": 0.45, "peak": 0.16, "size": 0.7, "stiff": 0.2}, "db": -11, "pan": [-0.4, 0.4], "see": "the empty gloves on the hot table fill with light and rise"},
+  {"on": "H.19 $ -0.02", "play": "horn", "with": {"dur": 1.0, "note": "D3"}, "db": -8, "pan": -0.6, "room": "sea", "see": "fog from the bay closes over the house in San Francisco"},
+  {"on": "H.20 $ 0.02", "use": "bell", "room": "street", "see": "the picture of the film: he stands at your front door, golden rings run out from the bell"},
+  {"on": "H.21 $ 0.02", "play": "latch", "with": {"size": 0.8}, "db": -10, "pan": 0.05, "see": "the handle of the small door in his chest has gone down, from inside"},
+  {"on": "H.22 $ 0.04", "play": "lamp", "with": {"dur": 0.35, "note": "B2", "on": 1, "flicker": 0.5}, "db": -15, "pan": 0.05, "see": "the holes of the intercom glow and wait for an answer"}
+]}

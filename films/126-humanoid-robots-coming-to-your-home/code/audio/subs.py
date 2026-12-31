@@ -25,10 +25,118 @@ DIGITS = [('twenty twenty-seven', '2027'), ('nineteen fifty-nine', '1959'), ('a 
 
 # breaks by hand, ' | ' between the lines, figures already as digits
 BREAKS = '''
+For a human cleaner, | you'd have tidied up.
+You left the pills on the counter, | and your daughter asleep | down the hall.
+Somewhere else, | in a room you'll never see, | somebody's equipment | has overheated.
+In 2027, | your doorbell could be next.
+So when a robot | comes through your door, | who are you really letting in?
+You hear "home robot," | and you picture | a better dishwasher.
+But no dishwasher has ever made | anyone feel what that customer | in San Francisco felt.
+The robot takes a toilet brush, | starts to scrub, and the head | of the brush falls off.
+But watching it | wipe down the surfaces, | what that customer felt | was "fond gratitude."
+You feel it for someone | who's trying.
+Somebody had scrubbed that toilet | without ever | setting foot in the home.
+Not long ago, that sentence | would have made no sense.
+When two of these robots | come to clean, | two people are steering.
+You thought you were | letting in a machine.
+People have been hiding | behind robots for a long time.
+Back then, | the person inside was a secret.
+The humanoid robots | in San Francisco | come with a contract, | and the contract | says it straight out: | "A person is controlling it."
+You've let strangers in before, | of course.
+The next one | may not even have that.
+But give it a few years, | you think.
+By the company's own count, | a person was in control | for about 1 minute | in every 8 hours.
+But that same company says | it has more than 1,000 people | just to teach the robot.
+A reporter | who tried the cleaning robots | has a word for that.
+You'd think | the more a robot can do, | the fewer people it needs.
+The one in the bathroom has to | deal with whatever it finds there, | and a person is steering it.
+Because sooner or later, | there's a cat asleep | in the bathtub, | and the machine | runs out of answers.
+When a robot folds a shirt | on its own, | it's because human hands | showed it how.
+A woman with an engineering degree | folds a towel there, | and then she folds it again.
+The new wallpaper is for them, | so they learn that not every home | looks the same.
+Another woman, | in the city of Chennai, | films herself slicing mangoes, | so that a robot can learn it | by watching.
+It sounds strange, | until you remember how you learned | to fold a towel.
+Not many years from now, | a robot is folding a towel | in your bathroom.
+The woman with the mangoes | says she may get a robot | herself one day.
+If all this works, | she could be watching | her own hands.
+Numb somebody's fingertips, | and it takes them | 4 times as long.
+Your hand is packed | with thousands | of sensors for touch, | and no robot hand comes close.
+If you get an invite, | two humanoids | will do the bathroom, | for up to $50 an hour each.
+For $20,000, | a humanoid called Neo | is supposed to come in one piece.
+It sent the first ones out | in December, | to friends and family.
+At launch, the maker counted | more than 13,000 orders, | for a hand | that can't do a single chore.
+And you'll have to | answer it yourself.
+So most people who build one | would love to see yours.
+That makes a look inside | worth money.
+And it means the door you open | swings both ways.
+Last summer, the cleaning service | in San Francisco | had a policy that said | it doesn't sell your data.
+Now the company | "may also sell or license" it.
+What happens to the rest | is in the part you scrolled past.
+This channel wants that | to be a good day | behind every door.
+Want to learn how films | like this are made?
+The waitlist | is in the pinned comment.
+And suddenly he could reach | about 7,000 others.
+Strangers' vacuums, | in strangers' homes, | with the cameras | and the microphones live.
+In Europe, a device like that | has to be locked by law.
+In America, | that depends on your state.
+But no law | can do anything about gravity.
+One wet tile, and your feet | go out from under you.
+A robot on two legs | can have that half second, too.
+And Henry Evans | worries about who's underneath.
+Press the emergency stop | on a robot with wheels, | and it freezes.
+Press it on one that walks, | he says, and it "collapses | on anything under it, | including the patient."
+The robot he uses at home | has wheels.
+Why on earth | would you open the door?
+She gets around in a wheelchair, | and her husband Brian lives with | a brain injury and dementia.
+They both need care, | and on paper, they get it: | 112 hours a week.
+That's about every | waking hour there is.
+The best thing it does for her | happens at the front door.
+If you've ever cared for someone | at home, you know what | a few hours like that are worth.
+But a robot can also be the reason | somebody gets to go out.
+And if it's your own body | that keeps you in?
+If you wanted to hold | somebody's hand, | you had to go there.
+Then the telephone | let your voice go out alone.
+Even her wife | gets a turn at the controls.
+For Aya Kaji, in Tokyo, | it's a job.
+She's 39, and she hasn't been able | to walk for years.
+They carry her on one shoulder, | as a robot the size of a parrot, | and she shows them around | from home.
+Their eyes light up | only when somebody is inside.
+And then, | that someone speaks to you.
+It's exactly | what stood in your bathroom.
+Why does this one | feel so different?
+And sometimes, | the one inside | isn't a stranger at all.
+A plain thing on wheels, | with a tablet, and on the tablet | was a face she knew.
+He tells the rest himself, | in the voice his computer | gives him.
+When the robot froze, that was | the thought that made you wish | you'd made the bed.
+And it turns out to be | the best thing | about these machines.
+There's no bigger job in a home | than being there for someone, | and no machine can do it for you.
+There it is again on your mat, | socks on, ready to work.
+That was enough, | because whoever knocked | was whoever stood there.
+Now the body can be on your mat, | and the person | somewhere else entirely.
+They're steering, | nobody else is watching, | and if they break something, | the company pays.
+But a robot | that can't tell you who's inside | doesn't come inside.
+One day, there may really | be nobody at the controls, | only an artificial intelligence | that's smarter | than anyone you know.
+Any company | can build that answer in.
+One in Tokyo did it | with a pair of eyes.
+Any government | can make it the law.
+A home robot | that nobody lets into a home | is worth nothing.
+In there, she could stand | next to you again | and fold a towel.
+Your father, who can't | climb your stairs anymore, | and who'd have plenty to say | about that shelf you put up.
+The one you love, | stuck in a hospital bed | on your birthday.
+At first, it'll mostly | be strangers who ring.
+And a voice you've known | all your life will say, | "It's me."
 '''
 
 # seconds after the clip begins, and what is said from there on; the last number is where the last line ends
-CLIPS = {}
+CLIPS = {
+    'C5': [(.05, 'I am a remote operator'), (1.52, 'in a different room'), (2.52, 'in the building.'), (3.50, "And what's your name?"), (5.10, 'Turing.'), (5.83, '')],
+    'C4': [(.05, 'Even if we someday'), (.86, 'achieve full autonomy,'), (2.40, 'it will be thanks to the oodles'), (3.96, 'and oodles of human labor'), (5.38, 'that got us there.'), (6.50, '')],
+    # between 2.6 s and 4.7 s he mumbles an aside nobody could make out, it stays without a subtitle
+    'C3': [(.30, 'I was never into technology,'), (2.40, None), (4.74, 'and then I realized'), (5.94, "I can't remember to wash"), (7.04, 'my face and my armpits.'), (9.10, 'And so it just really kind of'), (12.60, 'set me free, almost.'), (13.80, '')],
+    'C2': [(.15, 'I knew that life is not over'), (3.60, 'when you have a disability.'), (5.30, 'You just got to be'), (6.00, 'a little more clever.'), (7.90, '')],
+    'C8': [(.30, 'I have a camera on my forehead,'), (4.00, 'so I can see you very well.'), (6.10, "I'm operating this robot"), (7.48, 'using a laptop PC at home.'), (9.95, '')],
+    'C1': [(.05, 'She started playing with Stretch'), (1.82, 'and talking directly to me.'), (3.76, 'And ever since then'), (4.76, 'she has been more cognizant of me,'), (6.98, 'and has even started'), (8.14, 'hugging me goodbye.'), (9.25, '')],
+}
 
 
 def figures(words):
@@ -92,7 +200,8 @@ for row in F.rows.values():
 for start, _, name in F.clips:
     lines = CLIPS.get(name, [])
     for (t, line), (after, _) in zip(lines, lines[1:]):
-        cues.append([start + t, start + after, line])
+        if line:
+            cues.append([start + t, start + after, line])
 cues.sort()
 for k, c in enumerate(cues):         # a line stays a little longer, but never into the next one, and never into a clip
     later = cues[k + 1][0] if k + 1 < len(cues) else c[1] + 2

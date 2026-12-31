@@ -31,8 +31,8 @@ TARGET, CEILING, PEAK = -14.0, -1.5, -1.0             # LUFS, dBTP of the limite
 SPIKES = -10                                          # dBFS: above this the voice rises only half as far, so that the limiter has little left to do
 
 # Where each track begins. M4 has 105 s, so M3 goes on until the butler comes in parts. M8 has 175 s, so M7 stays at Henry's bed until somebody knocks (5.07).
-# (track, begins, seconds to rise)
-PLAN = [('M0', 'film', .05), ('M1', '1.01', .8), ('M2', '1.35', .03), ('M3', '2.01', .03), ('M4', '2.32', 2.0), ('M5', '3.01', .03), ('M6', '4.01', .03), ('M7', '4.57', .03), ('M8', '5.08', 1.2)]
+# (track, begins, seconds to rise, seconds before it in which the last one has gone)
+PLAN = [('M0', 'film', .05, 0), ('M1', '1.01', .8, 0), ('M2', '1.35', .03, 0), ('M3', '2.01', .03, 0), ('M4', '2.32', 2.0, -1.2), ('M5', '3.01', .03, 0), ('M6', '4.01', .03, 0), ('M7', '4.57', .03, 0), ('M8', '5.08', 1.2, 1.0)]
 
 # (from, to, dB, seconds to go down, seconds to come back): the moments that need silence
 HUSH = [
@@ -56,6 +56,7 @@ HUSH = [
 # sentences about people who need care, about falling and saying goodbye: here the effects are hardly there
 TENDER = [('2.15', '2.17'), ('2.55', '2.57'), ('3.38', '3.41'), ('4.02', '4.03'), ('4.16', '4.16'), ('4.28', '4.30'), ('4.35', '4.36'), ('4.71', '4.80'), ('5.01', '5.07'), ('5.42', '5.48'), ('5.53', '5.53')]
 
+VOICES, TRACKS, WORK = (Path(a) for a in (sys.argv[1:4] + ['.'] * 3)[:3])
 F = Film()
 N = int(round(F.length * SR))
 BLOCK, EDGE, TICKS = 30 * SR, SR, int(round(F.length * 100)) + 1
@@ -155,9 +156,9 @@ def even(x):
 
 def playing():
     """[{track, rise, pieces: [(from, to, fall, rise)]}] : the stretches of the film in which a track is heard, it stands still between two of them"""
-    begin = {name: 0.0 if where == 'film' else F.rows[where]['start'] for name, where, _ in PLAN}
+    begin = {name: 0.0 if where == 'film' else F.rows[where]['start'] for name, where, *_ in PLAN}
     plan = []
-    for k, (name, where, rise) in enumerate(PLAN):
+    for k, (name, where, rise, _) in enumerate(PLAN):
         a = begin[name]
         clip_before = next((c for c in F.clips if where != 'film' and c[1] < a < c[1] + 2), None)
         cut_before = any(abs(a - picture) < .01 for _, picture in F.cuts)
@@ -169,7 +170,7 @@ def playing():
             after = begin[PLAN[k + 1][0]]
             cut = next((said for said, picture in F.cuts if abs(after - picture) < .01), None)
             clip = next((c for c in F.clips if c[1] < after < c[1] + 2), None)
-            end, fall = (cut + 1.5, 1.5) if cut else (clip[0] - .04, .75) if clip else (after + 1.2, 1.8)
+            end, fall = (cut + 1.5, 1.5) if cut else (clip[0] - .04, .75) if clip else (after - PLAN[k + 1][3], 1.8)
         else:
             end, fall = F.length, 6.0
         pieces, here, up = [], a, rise
@@ -303,7 +304,6 @@ def master_step():
 
 
 if __name__ == '__main__':
-    VOICES, TRACKS, WORK = (Path(a) for a in sys.argv[1:4])
     steps = sys.argv[4:] or ['music', 'effects', 'master']
     if 'music' in steps:
         VOICE = voice_stem()

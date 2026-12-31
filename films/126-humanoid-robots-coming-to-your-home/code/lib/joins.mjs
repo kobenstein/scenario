@@ -8,6 +8,7 @@ import { darkness } from './hook2_parts.mjs';
 import { stillThere, waving, yourHand } from './hook_parts.mjs';
 import { FINDER } from './s2a_parts.mjs';
 import { atYourTub, CAT_SEAT, asPicture } from './s2b_parts.mjs';
+import { chainToThread } from './s5b_parts.mjs';
 
 /** Where your phone is in H.11 */
 const THERE = [664, 878];
@@ -75,4 +76,6 @@ export const joins = {
       ctx.restore();
     },
   },
+  /** The chain comes off the casing and swings over. The door gives way, and the chain is the thread in the back of the giant, with nobody at its end */
+  '5.29': { k: 'fn', lead: 0.4, dur: 1.4, fn: (ctx, u, before, after, t, s) => (u >= 1 ? after(ctx) : chainToThread(ctx, u, before, t, s)) },
 };
