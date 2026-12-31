@@ -879,8 +879,9 @@ export function zitatwand(ctx, t, cam, { still = 0, laternen = 0.6, dunkel = 0, 
     halo(c, 960, 420, 900, P.g3, 0.35 * laternen);
     if (text) text(c);
     if (astra > 0) { // sie steht vor der Wand, angeschnitten, und sagt den Satz
-      ki(c, 'astra', 214, 1216, 760, { t, talk: astra, turn: 0.45, nod: 0.3, arms: 'hold', raise: 0.42 + 0.06 * Math.sin(t * 1.9), l: 0.3, r: 1, on: 1 });
-      kiSchild(c, 'astra', 214, 1216, 760, 1, 34);
+      const x = 214 - 620 * (1 - astra); // zum Schluss geht sie links aus dem Bild
+      ki(c, 'astra', x, 1216, 760, { t, talk: astra, turn: 0.45, nod: 0.3, arms: 'hold', raise: 0.42 + 0.06 * Math.sin(t * 1.9), l: 0.3, r: 1, on: 1 });
+      kiSchild(c, 'astra', x, 1216, 760, 1, 34);
     }
   });
   if (dunkel > 0) flaeche(ctx, '#14183f', dunkel);
