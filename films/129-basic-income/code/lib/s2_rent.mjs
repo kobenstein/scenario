@@ -49,7 +49,7 @@ const plateArt = (c) => { // the golden plate the house stands on, 2200 units lo
   for (let i = 0; i < 12; i++) form(c, rect(i * 190 + 40, 26, 4, 128), rgba('#7a4632', 0.45));
 };
 /** x of the outer wall: it goes out and in with what rents are outside */
-const outerWall = (t, s) => glide(t, [[s.a - 1, 430], [s.w('follows'), 430], [s.w('rents'), 560], [s.w('where you'), 505], [s.w('live') + 0.35, 262], [s.b + 1.2, 250]]);
+const outerWall = (t, s) => glide(t, [[s.a - 1, 372], [s.w('follows'), 372], [s.w('rents'), 470], [s.w('where you'), 430], [s.w('live') + 0.35, 262], [s.b + 1.2, 250]]);
 export function houseShot(ctx, t, s) {
   const wall = outerWall(t, s);
   const size = glide(t, [[s.a - 0.6, 1.07], [s.w('rent and') + 0.2, 1.02], [s.b + 1, 1.0]]);
@@ -74,7 +74,7 @@ export function houseShot(ctx, t, s) {
   ctx.restore();
   form(ctx, rect(wx + 76, 316, 8, 190), '#dfe5f7'); form(ctx, rect(wx, 404, 160, 8), '#dfe5f7');
   form(ctx, [[wx + 10, FLOOR_Y], [wx + 170, FLOOR_Y], [wx + 420, FLOOR_Y + 24], [wx + 230, FLOOR_Y + 24]], rgba('#fff6d8', 0.8));
-  stamp(ctx, 'house bed', 430, 190, bedArt, wall + 26, FLOOR_Y - 182, 0.86);
+  stamp(ctx, 'house bed', 430, 190, bedArt, wall + 22, FLOOR_Y - 152, 0.76);
   // utilities come on one after the other
   const said = [s.w('rent and'), s.w('utilities')];
   const on = (late) => bk(lin(said[1] - 0.15 + late, said[1] + 0.3 + late, t), 1.2);
@@ -84,9 +84,9 @@ export function houseShot(ctx, t, s) {
   stamp(ctx, 'house sink', 340, 250, (c) => { c.translate(8, 10); sinkArt(c); }, INNER - 330, FLOOR_Y - 232, 0.9);
   const water = on(0.14);
   if (water > 0) form(ctx, rect(INNER - 330 + 8 + 132 * 0.9, FLOOR_Y - 232 + 34, 9, 46 * Math.min(1, water)), '#dff3ff');
-  stamp(ctx, 'house radiator', 184, 130, radiatorArt, INNER - 330 - 200, FLOOR_Y - 124, 0.86);
+  stamp(ctx, 'house radiator', 184, 130, radiatorArt, INNER - 330 - 142, FLOOR_Y - 96, 0.7);
   const warm = on(0.28);
-  if (warm > 0) { ctx.strokeStyle = rgba('#fff0c8', 0.8 * Math.min(1, warm)); ctx.lineWidth = 5; ctx.lineCap = 'round'; for (let i = 0; i < 3; i++) { ctx.beginPath(); for (let n = 0; n < 9; n++) ctx.lineTo(INNER - 500 + i * 46 + 8 * Math.sin(n * 0.9 + t * 4 + i), FLOOR_Y - 140 - n * 8); ctx.stroke(); } }
+  if (warm > 0) { ctx.strokeStyle = rgba('#fff0c8', 0.8 * Math.min(1, warm)); ctx.lineWidth = 5; ctx.lineCap = 'round'; for (let i = 0; i < 3; i++) { ctx.beginPath(); for (let n = 0; n < 9; n++) ctx.lineTo(INNER - 452 + i * 42 + 8 * Math.sin(n * 0.9 + t * 4 + i), FLOOR_Y - 112 - n * 8); ctx.stroke(); } }
   // walls and roof
   const beam = (x, y, w, h) => form(ctx, rect(x, y, w, h), '#dfe5f7', sh(x + w + 10, 0, x, 0, '#ffffff', 0.8), sh(x - 6, 0, x + w * 0.7, 0, '#8292cc', 0.8));
   beam(INNER - 9, ROOM_TOP, 18, FLOOR_Y - ROOM_TOP);
@@ -102,7 +102,7 @@ export function houseShot(ctx, t, s) {
   const cut = q4(lin(s.w('about half') - 0.1, s.w('half') + 0.35, t));
   if (cut > 0) { form(ctx, rect(INNER - 5, FLOOR_Y, 10, 154 * cut), '#4a2436'); }
   form(ctx, [[wall - 60, FLOOR_Y + 154], [RIGHT + 60, FLOOR_Y + 154], [RIGHT - 180, 1010], [wall - 420, 1010]], rgba('#33285c', 0.4));
-  words(ctx, t, [{ w: 'RENT', t: said[0] }, { w: '+', t: said[0] + 0.25 }, { w: 'UTILITIES', t: said[1] }], INNER - 40, FLOOR_Y + 102, { size: 78, align: 'right', color: '#4a2436' });
+  words(ctx, t, [{ w: 'RENT', t: said[0] }, { w: '+', t: said[0] + 0.25 }, { w: 'UTILITIES', t: said[1] }], INNER - 40, FLOOR_Y + 102, { size: 70, align: 'right', color: '#4a2436' });
   // you, in the empty half
   const [px, py] = [mix(1330, 1290, s2(lin(s.a, s.b, t))), FLOOR_Y + 14];
   form(ctx, [[px - 40, py - 4], [px + 40, py + 2], [px - 210, py + 10], [px - 260, py]], rgba('#33285c', 0.4));
@@ -187,14 +187,14 @@ export function homesShot(ctx, t, s) {
   const share = lin(s.w('about') - 0.1, s.w('homes a year') + 0.2, t);
   floorWords(ctx, S, 'ABOUT 1 MILLION', -4.2, 10.7, 2.75, { long: 2.15, share: Math.min(1, share * 2), color: '#fffaf0' });
   floorWords(ctx, S, 'EXTRA HOMES A YEAR', -3.7, 7.3, 1.75, { long: 2, share: Math.max(0, share * 2 - 1), color: '#fffaf0' });
-  // you walk over to them, your plant under your arm
+  // you come in from the right and walk around the lettering to one of the doors, your plant under your arm
   const walk = lin(s.w('somewhere') - 1.6, s.b + 0.7, t);
   if (walk > 0) {
-    const [X, Z] = [mix(-3.4, 12.6, walk), mix(0.4, 17.6, walk ** 0.8)];
+    const [X, Z] = glide(walk, [[0, [13.4, 2]], [0.3, [12.6, 6.4]], [0.62, [12, 11.4]], [0.84, [10.6, 15.6]], [1, [7.7, 18.2]]]);
     const [x, y] = S.pt(X, 0, Z);
     const tall = 2.9 * S.k(Z);
-    castShadow(ctx, S, X, Z, { h: 2.8, light: [X + 7, 6, Z + 9], col: '#4b3a78', a: 0.75, step: walk * 9 });
-    personS(ctx, x, y, tall, { t, ph: (walk * 21) / (STRIDE * 2.9), amp: 1, arms: 'carry', load: (c, lx, ly) => plantLoad(c, lx, ly), l: 0.3, r: 1, front: 0.4 });
+    castShadow(ctx, S, X, Z, { h: 2.8, light: [X - 5, 7.5, Z + 9], col: '#4b3a78', a: 0.75, step: walk * 9 });
+    personS(ctx, x, y, tall, { t, flip: true, ph: (walk * 21) / (STRIDE * 2.9), amp: 1, arms: 'carry', load: (c, lx, ly) => plantLoad(c, lx, ly), l: 0.3, r: 1, front: 0.4 });
   }
   // the landlord at his wheel, close to us
   const crank = s.w('landlord');

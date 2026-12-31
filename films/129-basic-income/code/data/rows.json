@@ -608,7 +608,7 @@
 "dur": 5.72,
 "text": "There's also a new sales tax, ten percent, for everyone, and people with high incomes pay extra.",
 "type": "E",
-"picture": "⇐ Alte Messingkasse, aus ihr kommt der Zettel: 10 % FOR EVERYONE, HIGH INCOMES PAY EXTRA",
+"picture": "⇐ Kasse mit laufendem Band, Zettel +10 % an den Waren, Anzeige: TAX, +10 %, + EXTRA",
 "mark": "N"
 },
 {
@@ -617,7 +617,7 @@
 "dur": 4.44,
 "text": "When all of that is paid, you're still about eleven thousand dollars ahead.",
 "type": "E",
-"picture": "Aus der Kasse springt die Fahne STILL ABOUT $11,000",
+"picture": "Anzeige: PAID",
 "mark": "B*"
 },
 {
@@ -4235,7 +4235,7 @@
 "dur": 2.94,
 "text": "Now imagine a company full of those two.",
 "type": "S",
-"picture": "⇐ der Tropfen wird die Glaskuppel einer Werkhalle voller Leute, alle beugen sich über etwas",
+"picture": "⇐ der Tropfen wird die Glaskuppel, darunter arbeiten viele Paare an verschiedenen Dingen",
 "mark": "N"
 },
 {
@@ -4262,7 +4262,7 @@
 "dur": 2.65,
 "text": "I'd apply tomorrow.",
 "type": "S",
-"picture": "Du ziehst eine Wartenummer: 1",
+"picture": "Automat TAKE A NUMBER, Zettel NUMBER 1 TOMORROW; im Schwenk wird er zum Ausweis",
 "mark": "B"
 },
 {
@@ -4307,7 +4307,7 @@
 "dur": 2.66,
 "text": "It's a horrible moment, even now.",
 "type": "S",
-"picture": "Dein Atem beschlägt das Glas",
+"picture": "Von innen gesehen: Dein Atem beschlägt das Glas",
 "mark": "B"
 },
 {
@@ -4325,7 +4325,7 @@
 "dur": 3.16,
 "text": "But you don't sit in the car and count how many months you've got.",
 "type": "E",
-"picture": "⇐ dein Auto auf dem Parkplatz, die Finger zählen am Lenkrad; auf „don't“ sind die Finger wieder ruhig und der goldene Boden liegt unter den Reifen",
+"picture": "⇐ Auto von vorn, MAY JUNE JULY im Beschlag, die Wischer nehmen sie weg; goldene Dielen schieben sich darunter",
 "mark": "N"
 },
 {
@@ -4334,7 +4334,7 @@
 "dur": 1.11,
 "text": "You drive home.",
 "type": "S",
-"picture": "⇐ die Heimfahrt im Seitenspiegel, der Büroturm wird klein",
+"picture": "⇐ Das Büro schrumpft hinter dem Auto, die Scheinwerfer gehen an",
 "mark": "N"
 },
 {
@@ -4343,7 +4343,7 @@
 "dur": 1.58,
 "text": "Your key still fits.",
 "type": "S",
-"picture": "Der Schlüssel dreht sich",
+"picture": "Der Schlüssel ganz nah im Schloss, dann schwingt die Tür auf",
 "mark": "B*"
 },
 {
@@ -4352,7 +4352,7 @@
 "dur": 5.3,
 "text": "It's twenty past ten on a Monday, you've got your jacket on, and there's nothing you have to do.",
 "type": "S",
-"picture": "⇐ deine Küche, 10:20 MONDAY, Sonne auf dem Tisch, die Jacke noch an, die Tasse aus dem Karton daneben; nichts wartet",
+"picture": "⇐ deine Küche, Uhr 10:20, Tagesblatt MONDAY mit leeren Zeilen, die Jacke noch an, die Tasse aus dem Karton auf dem Tisch",
 "mark": "N*"
 },
 {
@@ -4388,7 +4388,7 @@
 "dur": 1.92,
 "text": "You can do that part with a calculator.",
 "type": "E",
-"picture": "⇐ die goldene Hälfte liegt als Tasten eines Taschenrechners da",
+"picture": "⇐ die sieben goldenen Wörter sind die Tasten eines Taschenrechners, die Anzeige hakt sie ab",
 "mark": "N"
 },
 {
@@ -4397,7 +4397,7 @@
 "dur": 2.0,
 "text": "The first half, you can't.",
 "type": "E",
-"picture": "Die Umrisse der ersten Hälfte: What would you do; keine Taste passt",
+"picture": "WHAT WOULD YOU DO nur als Umriss, prallt am Rechner ab, der Cursor blinkt",
 "mark": "B*"
 },
 {
@@ -4442,7 +4442,7 @@
 "dur": 1.91,
 "text": "I get about eighty years here.",
 "type": "E",
-"picture": "⇐ aus dem Lichtspalt wird eine Wiese mit achtzig Bäumen in einer Reihe, einer je Jahr: ABOUT 80 YEARS",
+"picture": "⇐ eine Allee aus achtzig Bäumen in den Farben der Lebensalter: ABOUT 80 YEARS",
 "mark": "N*"
 },
 {
@@ -4451,7 +4451,7 @@
 "dur": 2.61,
 "text": "I'd hate to find the answer in the last one.",
 "type": "E",
-"picture": "Unter dem letzten liegt ein ungeöffneter Zettel",
+"picture": "Der letzte Baum, Schild 80, daneben ein ungeöffneter Brief",
 "mark": "B"
 },
 {
@@ -4460,7 +4460,7 @@
 "dur": 0.89,
 "text": "And you?",
 "type": "S",
-"picture": "⇐ die Kamera dreht sich um und schaut zum Zuschauer: ein leerer Platz auf dem goldenen Boden im Morgenlicht",
+"picture": "⇐ der Schatten des Zuschauers fällt auf den goldenen Boden, ein Blatt RENT weht heran",
 "mark": "N"
 },
 {
@@ -4487,7 +4487,7 @@
 "dur": 1.62,
 "text": "It's twenty past ten.",
 "type": "S",
-"picture": "Küchenlicht, 10:20",
+"picture": "Der Schatten wird der Zeiger einer Uhr: 10:20",
 "mark": "B"
 },
 {
@@ -4496,7 +4496,7 @@
 "dur": 2.21,
 "text": "What would you do?",
 "type": "E",
-"picture": "⇐ die Frage als Plakat auf dem Boden, dieses Mal ganz in Gold: What would you do?",
+"picture": "⇐ die Frage in goldenen Buchstaben in der Wiese: What would you do?",
 "mark": "N*"
 },
 {
@@ -4514,7 +4514,7 @@
 "dur": 1.04,
 "text": "No rush.",
 "type": "S",
-"picture": "Du legst dich daneben ins Gras",
+"picture": "Du legst dich daneben ins Gras, die Drachenschnur in der Hand",
 "mark": "B"
 },
 {
@@ -4532,7 +4532,7 @@
 "dur": 2.54,
 "text": "Could you subscribe while you think it over?",
 "type": "E",
-"picture": "Eine Diele vorn: SUBSCRIBE · WHILE YOU THINK IT OVER",
+"picture": "Eine Diele kommt hoch: SUBSCRIBE · WHILE YOU THINK IT OVER",
 "mark": "B*"
 },
 {

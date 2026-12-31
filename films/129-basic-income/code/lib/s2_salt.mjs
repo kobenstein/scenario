@@ -145,15 +145,24 @@ const pencilArt = (c) => {
 export const pencil = (ctx, x, y, long, rot = 0, squash = 1) => placed(ctx, x, y, 1, rot, (c) => { c.scale(1, squash); stamp(c, 'pencil', PENCIL.w, PENCIL.h, pencilArt, (-PENCIL.w / 2) * (long / PENCIL.h), -long, long / PENCIL.h); });
 const YOU = { x: 470, y: 846, h: 300 };
 const saltCam = (t, s) => glide(t, [
-  [s.a - 0.8, [1.0, 960, 540]], [s.r('2.39') - 0.3, [1.02, 1000, 540]], [s.w('machines'), [1.1, 1080, 540]], [s.r('2.40') - 0.35, [1.13, 1080, 545]], [s.w('make up') - 0.1, [2.35, 640, 720]], [s.b + 0.8, [2.5, 640, 715]],
+  [s.a - 0.8, [1.0, 960, 540]], [s.r('2.39') - 0.3, [1.02, 1000, 540]], [s.w('machines'), [1.1, 1080, 540]], [s.r('2.40') - 0.35, [1.13, 1080, 545]], [s.w('make up') - 0.1, [2.02, 690, 712]], [s.b + 0.8, [2.18, 676, 712]],
 ]);
-/** Where the pencil is that you hold out to us: [tip x, tip y, length, turn, squash] on the screen */
+/** You pick the pencil up: 0 it lies on the paper at your feet, 1 you carry it in front of you with both hands */
+const lifts = (t, s) => q4(lin(s.r('2.40') - 0.05, s.r('2.40') + 0.5, t));
+const crouch = (t, s) => 0.85 * Math.sin(Math.PI * lin(s.r('2.40') - 0.42, s.r('2.40') + 0.62, t));
+/** Where the pencil is, on the ground and then in your hands, held out to us: [tip x, tip y, length, turn, squash] on the screen */
 const heldPencil = (t, s) => {
   const [size, cx, cy] = saltCam(t, s);
-  const out = q4(lin(s.w('check') - 0.15, s.w('check') + 0.7, t));
-  const [x, y] = [960 + (YOU.x + 78 - cx) * size, 540 + (YOU.y - 214 - cy) * size];
-  return [x + mix(0, 150, out) + 5 * Math.sin(t * 1.7), y + mix(20, 250, out) + 5 * Math.sin(t * 1.3), mix(60, 640, out) * (0.6 + 0.4 * out), mix(0.3, -0.5, out), 1];
+  const up = lifts(t, s);
+  const out = s2(lin(s.w('check') + 0.2, s.w('make up') + 0.5, t));
+  const long = mix(238, 292, out) * size;
+  const rot = mix(-1.5, -1.62 + 0.03 * Math.sin(t * 1.9), up) + 0.3 * Math.sin(Math.PI * up);
+  const hop = after(t, s);
+  const [x, y] = [960 + (YOU.x + mix(34, 0, up) - cx) * size, 540 + (YOU.y + mix(30 - hop, -160 + 0.214 * YOU.h * crouch(t, s) + 12 * out, up) - cy) * size];
+  return [x - (Math.sin(rot) * long) / 2, y + (Math.cos(rot) * long) / 2, long, rot, 1];
 };
+/** The blow of the grain makes the pencil hop too */
+const after = (t, s) => { const u = lin(0.03, 0.34, t - s.w('grain') + 0.05); return 22 * Math.sin(Math.PI * u); };
 /** The pencil in your hand once more, above the light of the picture: it brightens until it leaves with the way */
 export function pencilShines(ctx, t, s) {
   const share = s2(lin(s.b - postOfPencil.lead - 0.7, s.b - postOfPencil.lead, t));
@@ -163,7 +172,7 @@ export function pencilShines(ctx, t, s) {
 /** And as a post, until the light of the new picture has it */
 export function postShines(ctx, t, s) {
   const from = s.a - postOfPencil.lead + postOfPencil.dur;
-  const share = 1 - s2(lin(from, from + 0.7, t));
+  const share = 1 - s2(lin(from, from + 0.25, t));
   if (t < from - 1e-4 || share <= 0) return;
   ctx.save(); ctx.globalAlpha *= share; pencil(ctx, POST.x, POST.y, POST.long); ctx.restore();
 }
@@ -202,13 +211,14 @@ export function saltShot(ctx, t, s) {
   const toUs = s2(lin(s.r('2.40') - 0.25, s.r('2.40') + 0.35, t));
   form(ctx, [[YOU.x - 26, YOU.y - 3], [YOU.x + 26, YOU.y + 3], [YOU.x - 200, YOU.y + 44], [YOU.x - 260, YOU.y + 34]], rgba('#5b4a90', 0.5));
   const look = after > 0 ? 1 : 0.7;
-  personF(ctx, YOU.x, YOU.y - jump, YOU.h, { t, turn: mix(0.9, 0.05, toUs), nod: mix(0.55 * look, 0, toUs), arms: toUs > 0.4 ? 'hold' : 'pocket', raise: 0.45, l: 0.4, r: 1 });
+  form(ctx, [[YOU.x - 84, YOU.y + 34], [YOU.x + 150, YOU.y + 28], [YOU.x + 40, YOU.y + 52], [YOU.x - 190, YOU.y + 58]], rgba('#5b4a90', 0.5 * (1 - 0.6 * lifts(t, s))));
+  personF(ctx, YOU.x, YOU.y - jump, YOU.h, { t, turn: mix(0.9, 0.05, toUs), nod: mix(0.55 * look, 0, toUs), sit: crouch(t, s), arms: 'carry', loadW: 400, hold: s2(lin(s.r('2.40') - 0.4, s.r('2.40') + 0.1, t)), l: 0.4, r: 1 });
   // over the edge of the table
   const lines = [[{ w: 'THEY', t: s.w('they can') }, { w: 'CAN', t: s.w('can be') }], [{ w: 'BE', t: s.w('can be') + 0.12 }, { w: 'WRONG', t: s.w('wrong') }]];
   ctx.save(); ctx.globalAlpha *= 1 - s2(lin(s.r('2.40') - 0.25, s.r('2.40') + 0.1, t)); lines.forEach((line, i) => words(ctx, t, line, 346, 238 + 124 * i, { size: 128, color: '#fff8e8' })); ctx.restore();
   ctx.restore();
   dusk(ctx, 1050, 500, 1400, 0.25);
-  if (toUs > 0.3 && t < s.b - postOfPencil.lead) pencil(ctx, ...heldPencil(t, s));
+  if (t < s.b - postOfPencil.lead) pencil(ctx, ...heldPencil(t, s));
 }
 /** Where the pencil stands as a post in the next picture: x, foot, length on the screen */
 export const POST = { x: 1010, y: 852, long: 640 };

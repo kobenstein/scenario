@@ -66,11 +66,11 @@ export function sourceShot(ctx, t, s) {
   inflow(ctx, [[1500, STREET + 30], [1500, 480], [1340, 480], [1340, 610]], 30, 0.9, t, open);
   inflow(ctx, [[1790, STREET + 30], [1790, 540], [1410, 540], [1410, 610]], 22, 0.9, t, open);
   const [wide, full] = [124, s.w('pot') + 0.1];
-  inflow(ctx, [[330, STREET + 30], [330, 534], [1062, 534], [1062, 622]], wide, mix(1, 0.05, thin), t, q4(lin(s.a - 0.35, full, t)), s2(lin(full, full + 0.35, t)));
+  inflow(ctx, [[330, STREET + 30], [330, 534], [1036, 534], [1036, 622]], wide, mix(1, 0.05, thin), t, q4(lin(s.a - 0.35, full, t)), s2(lin(full, full + 0.35, t)));
   // what falls into the pot
   const falls = (x, y, w, from) => { const foot = mix(y, surface + 8, lin(from, from + 0.25, t) ** 2); if (w > 3 && foot > y + 1) form(ctx, [[x - w / 2, y], [x + w / 2, y], [x + w * 0.4 + 3 * Math.sin(t * 9), foot], [x - w * 0.4 + 3 * Math.sin(t * 8), foot]], '#e0a838', sh(x - w, 0, x + w * 0.2, 0, '#fff0b0', 0.9)); };
-  falls(1340, 610, 24, s.a + 0.3); falls(1410, 610, 17, s.a + 0.35); falls(1062, 622, wide * mix(0.9, 0, thin), full - 0.12);
-  if (thin > 0.8) for (let i = 0; i < 2; i++) { const age = (t * 0.75 + i * 0.5) % 1; form(ctx, (q) => blob(q, [[1062, 624 + (surface - 624) * age * age - 24, 1], [1074, 630 + (surface - 624) * age * age], [1062, 644 + (surface - 624) * age * age], [1050, 630 + (surface - 624) * age * age]]), '#e6b34c', sh(1040, 0, 1064, 0, '#fff6d0', 0.9)); }
+  falls(1340, 610, 24, s.a + 0.3); falls(1410, 610, 17, s.a + 0.35); falls(1036, 622, wide * mix(0.9, 0, thin), full - 0.12);
+  if (thin > 0.8) for (let i = 0; i < 2; i++) { const age = (t * 0.75 + i * 0.5) % 1; form(ctx, (q) => blob(q, [[1036, 624 + (surface - 624) * age * age - 24, 1], [1048, 630 + (surface - 624) * age * age], [1036, 644 + (surface - 624) * age * age], [1024, 630 + (surface - 624) * age * age]]), '#e6b34c', sh(1014, 0, 1038, 0, '#fff6d0', 0.9)); }
   // the name on the thick pipe
   const named = lin(checks - 0.15, checks + 0.3, t);
   if (named > 0) { ctx.save(); ctx.beginPath(); ctx.rect(400, 470, 640 * named, 130); ctx.clip(); type(ctx, 'PAYCHECKS', 424, 571, { size: 108, color: mixInk(thin) }); ctx.restore(); }
@@ -117,33 +117,67 @@ const roomArt = (c) => { // 2000 × 1140
   form(c, [[1240, 30], [1330, 30], [1350, 610], [1226, 610]], '#6d6ab4', sh(1360, 0, 1270, 0, '#f0c0b0', 0.8)); form(c, [[1720, 30], [1822, 30], [1840, 610], [1702, 610]], '#6d6ab4', sh(1690, 0, 1770, 0, '#f0c0b0', 0.8));
   form(c, rect(0, 900, 2000, 240), '#5a4a88');
 };
-const bigBed = (c) => { // 1300 × 620
-  form(c, (q) => q.roundRect(1190, 40, 60, 560, 20), '#7a4f78', sh(1260, 40, 1200, 200, '#f0b8a4', 0.7));
-  form(c, rect(0, 420, 1210, 180), '#6a4674', sh(1100, 380, 700, 600, '#c98a94', 0.6));
-  form(c, (q) => q.roundRect(20, 270, 1180, 190, 50), '#cfd8f2', sh(1200, 240, 800, 420, '#ffffff', 0.9), sh(0, 480, 300, 330, '#5b66ac', 0.8));
-  form(c, (q) => blob(q, [[830, 290], [850, 214], [980, 190], [1130, 206], [1180, 270], [1150, 330], [980, 350], [860, 340]]), '#eef1fb', sh(1190, 180, 1000, 320, '#ffffff', 0.9), sh(830, 360, 960, 280, '#7f8fd0', 0.7));
+const bigBed = (c) => { // 1700 × 700: the pillow behind the clock, the mattress runs out of the picture
+  form(c, rect(90, 480, 1610, 220), '#6a4674', sh(1500, 440, 900, 660, '#c98a94', 0.6));
+  form(c, (q) => q.roundRect(80, 330, 1640, 210, 54), '#cfd8f2', sh(1500, 290, 900, 480, '#ffffff', 0.9), sh(60, 560, 420, 380, '#5b66ac', 0.8));
+  form(c, (q) => blob(q, [[110, 350], [130, 262], [250, 226], [440, 236], [560, 268], [600, 340], [560, 402], [360, 424], [170, 410]]), '#eef1fb', sh(620, 220, 330, 380, '#ffffff', 0.9), sh(90, 440, 260, 320, '#7f8fd0', 0.7));
 };
-const duvet = (t) => (q) => { const b = 8 * Math.sin(t * 1.5); blob(q, [[-30, 470, 1], [-20, 330], [120, 262 - b], [330, 250 - b], [560, 190 - b], [760, 206 - b], [880, 262], [900, 340], [870, 440], [820, 500, 1]]); };
+/** The blanket over you: shoulder, waist, hip, knees. It breathes */
+const duvet = (t) => (q) => { const b = 9 * Math.sin(t * 1.5); blob(q, [[560, 560, 1], [512, 470], [520, 360], [560, 236 - b], [660, 158 - b], [800, 170 - b], [960, 222 - b], [1130, 196 - b * 0.6], [1290, 210], [1460, 292], [1760, 330, 1], [1760, 600, 1]]); };
+const foldOf = (t) => (q) => { const b = 9 * Math.sin(t * 1.5); blob(q, [[560, 560, 1], [512, 470], [520, 360], [560, 236 - b], [620, 178 - b], [668, 196 - b], [622, 280 - b], [596, 380], [600, 480], [640, 566, 1]]); };
 const clockArt = (c) => { // 760 × 640, foot at y 620
   for (const x of [190, 570]) form(c, [[x - 24, 540], [x + 24, 540], [x + (x < 380 ? -40 : 40) + 16, 622], [x + (x < 380 ? -40 : 40) - 16, 622]], '#7a4632', sh(x + 40, 0, x - 10, 0, '#ffe3b0', 0.7));
   form(c, (q) => q.roundRect(40, 150, 680, 420, 90), '#d79f38', sh(760, 100, 430, 360, '#fff3c0', 0.9), sh(0, 620, 260, 380, '#7a3f4c', 0.9));
   form(c, (q) => q.roundRect(86, 194, 588, 332, 54), '#26275c', sh(690, 180, 440, 360, '#4b4a90', 0.7));
 };
+const BED = [490, 360];
 export function mondayShot(ctx, t, s) {
   const [comes, whos, work, monday] = [s.w('comes'), s.w("who's"), s.w('work'), s.w('monday')];
-  const cam = glide(t, [[s.a - 0.7, [1.12, 1300, 500]], [comes + 0.4, [1.04, 1200, 520]], [whos + 0.2, [1.02, 700, 560]], [monday, [1.07, 560, 420]], [301.5, [1.15, 540, 400]]]);
+  const cam = glide(t, [[s.a - 0.7, [1.02, 300, 560]], [comes + 0.4, [1.06, 240, 540]], [whos + 0.2, [1.08, 160, 500]], [monday, [1.12, 60, 440]], [301.5, [1.2, 0, 420]]]);
   const rings = t > monday ? Math.min(1, (t - monday) * 8) : 0;
   ctx.save();
   ctx.translate(cam[1], cam[2]); ctx.scale(cam[0], cam[0]); ctx.translate(-cam[1], -cam[2]);
   stamp(ctx, 'monday room', 2000, 1140, roomArt, -40, -30, 1, 1);
   halo(ctx, 1525, 330, 760, '#ffd9b8', 0.45);
-  // you in bed: hair on the pillow, the yellow blanket breathes
+  // you in bed, your head beside the clock: the hair on the pillow, the yellow blanket breathes, and at six it stirs
+  const stirs = 10 * rings * Math.sin(t * 5.2) * Math.exp(-(t - monday) * 0.5);
   ctx.save();
-  ctx.translate(690, 420);
-  stamp(ctx, 'big bed', 1300, 620, bigBed, 0, 0, 1);
-  form(ctx, (q) => q.ellipse(930, 236, 74, 60, -0.15, 0, 7), LOOK.yellow.skin[0], sh(1010, 190, 940, 250, LOOK.yellow.skin[1], 0.7));
-  form(ctx, (q) => blob(q, [[872, 214], [890, 160], [960, 144], [1016, 178], [1018, 240], [990, 264], [980, 214], [930, 196]]), LOOK.yellow.hair, sh(1030, 140, 960, 210, '#6d6ab4', 0.6));
-  form(ctx, duvet(t), '#e0a030', sh(940, 160, 480, 380, '#ffe9a4', 0.8), sh(-40, 540, 300, 330, '#7a3f5c', 0.85));
+  ctx.translate(...BED);
+  stamp(ctx, 'big bed', 1700, 700, bigBed, 0, 0, 1);
+  ctx.save();
+  ctx.translate(0, -3 * Math.sin(t * 1.5) - 0.6 * Math.abs(stirs)); ctx.translate(420, 290); ctx.rotate(0.012 * stirs); ctx.translate(-420, -290);
+  form(ctx, (q) => q.ellipse(430, 284, 108, 88, 0.12, 0, 7), LOOK.yellow.skin[0], sh(540, 200, 410, 300, LOOK.yellow.skin[1], 0.8));
+  form(ctx, (q) => q.ellipse(462, 300, 17, 25, 0.2, 0, 7), LOOK.yellow.skin[0], sh(484, 270, 456, 310, LOOK.yellow.skin[1], 0.9)); // the ear
+  form(ctx, (q) => blob(q, [[498, 300], [480, 262], [440, 268], [400, 236], [342, 262], [322, 300], [310, 262], [330, 196], [404, 164], [486, 180], [536, 232], [534, 300], [512, 330]]), LOOK.yellow.hair, sh(560, 150, 430, 260, '#6d6ab4', 0.75));
+  ctx.restore();
+  ctx.restore();
+  if (rings > 0) { // it rings
+     halo(ctx, 400, 520, 620, P.g1, 0.32 * rings * (0.7 + 0.3 * Math.sin(t * 24)));
+    ctx.strokeStyle = '#ffe3a4'; ctx.lineCap = 'round'; ctx.lineWidth = 11; for (const side of [-1, 1]) for (let i = 0; i < 3; i++) { const a = -Math.PI / 2 + side * (0.75 + i * 0.27); const r = 372 + 26 * ((t * 7 + i * 0.4) % 1); ctx.beginPath(); ctx.moveTo(400 + Math.cos(a) * r, 520 + Math.sin(a) * r); ctx.lineTo(400 + Math.cos(a) * (r + 54), 520 + Math.sin(a) * (r + 54)); ctx.stroke(); }
+  }
+  // a hand over the button: it hovers, and does not come down. The sleeve comes out from under the blanket
+  const out = s2(lin(whos - 0.55, work + 0.1, t));
+  if (out > 0) {
+    const rise = s2(lin(0, 0.7, out));
+    const waver = 13 * Math.sin(t * 2.3) + 12 * rings * Math.sin(t * 7);
+    hand(ctx, mix(1190, 560, out), mix(790, 246, rise) + waver, 262, { pose: mixPose(POSE.relaxed, POSE.hover, out), side: 'left', yaw: 170, pitch: 2, roll: -112, look: LOOK.yellow, elbow: [1190, mix(900, 596, rise)], t, l: 0.2, r: 1, top: 0.5 });
+  }
+  ctx.save();
+  ctx.translate(...BED);
+  form(ctx, duvet(t), '#f0ab38', sh(1400, 40, 760, 420, '#fff0b0', 0.95), sh(480, 640, 760, 430, '#8a4660', 0.7));
+  ctx.save();
+  ctx.beginPath(); duvet(t)(ctx); ctx.clip();
+  for (const [x, y, w, lean] of [[700, 300, 330, 0.5], [930, 330, 300, 0.28], [1180, 330, 280, -0.2], [1390, 400, 260, 0.35]]) { // folds
+    ctx.save(); ctx.translate(x, y + 0.5 * stirs); ctx.rotate(lean + 0.004 * stirs);
+    form(ctx, (q) => q.ellipse(0, 0, w * 0.62, 34, 0, 0, 7), null, sh(0, 34, 0, -30, '#7a3f5c', 0.5, 1.3));
+    ctx.restore();
+  }
+  // the first sun comes in over the bed
+  const sun = s2(lin(s.a + 0.6, 301.2, t));
+  ctx.globalCompositeOperation = 'screen';
+  for (const i of [0, 1]) { const x = mix(1500, 860, sun) + i * 250; form(ctx, [[x, 60], [x + 180, 60], [x - 120, 640], [x - 330, 640]], null, sh(0, 640, 0, 60, '#ffb070', 0.75, 1.3)); }
+  ctx.restore();
+  form(ctx, foldOf(t), '#dfe5f7', sh(680, 170, 560, 420, '#ffffff', 0.9), sh(500, 600, 600, 380, '#7f8fd0', 0.7)); // the sheet, turned over its edge
   ctx.restore();
   // the bedside table close to us
   form(ctx, rect(-80, 836, 860, 400), '#8a5a72', sh(800, 830, 300, 1000, '#f0b8a4', 0.7), sh(-80, 1100, 200, 900, '#33285c', 0.8));
@@ -161,17 +195,6 @@ export function mondayShot(ctx, t, s) {
     const minute = t < monday ? '5:59' : '6:00';
     type(c, minute, 0, -138, { size: 236, align: 'center', color: '#fff3dc', a: 0.94 + 0.06 * osc(t * 2) });
   });
-  if (rings > 0) { halo(ctx, 400, 520, 620, P.g1, 0.32 * rings * (0.7 + 0.3 * Math.sin(t * 24))); ctx.strokeStyle = '#ffe3a4'; ctx.lineCap = 'round'; ctx.lineWidth = 11; for (const side of [-1, 1]) for (let i = 0; i < 3; i++) { const a = -Math.PI / 2 + side * (0.75 + i * 0.27); const r = 372 + 26 * ((t * 7 + i * 0.4) % 1); ctx.beginPath(); ctx.moveTo(400 + Math.cos(a) * r, 520 + Math.sin(a) * r); ctx.lineTo(400 + Math.cos(a) * (r + 54), 520 + Math.sin(a) * (r + 54)); ctx.stroke(); } }
-  // a hand over the button: it hovers, and does not come down
-  const out = q4(lin(whos - 0.55, work + 0.1, t));
-  if (out > 0) {
-    const waver = 16 * Math.sin(t * 2.3) + 10 * rings * Math.sin(t * 9);
-    ctx.save(); // it comes out from under the blanket
-    ctx.beginPath(); ctx.rect(-400, -400, 3000, 1270); ctx.clip();
-    ctx.beginPath(); ctx.rect(-400, -400, 3000, 2400); ctx.translate(690, 420); duvet(t)(ctx); ctx.translate(-690, -420); ctx.clip('evenodd');
-    hand(ctx, mix(1330, 560, out), mix(800, 226, s2(lin(0, 0.8, out))) + waver, 430, { pose: mixPose(POSE.relaxed, POSE.hover, out), side: 'left', yaw: 170, roll: -112, look: LOOK.yellow, elbow: [1500, mix(900, 590, s2(lin(0, 0.8, out)))], t, l: 0.2, r: 1, top: 0.5 });
-    ctx.restore();
-  }
   ctx.restore();
   edges(ctx, 0.35);
 }

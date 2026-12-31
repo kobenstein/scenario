@@ -56,7 +56,7 @@ function givers(c, t, s) {
     }
     const look = coat === null ? LOOK.yellow : crowd(coat).look;
     const roll = (a * 180) / Math.PI - 90; // the fingers point at the middle of the pot
-    hand(c, x, y, 430, { pose: POSE[pose === 'pinch' ? 'pinch3' : 'pat'], side: i % 2 ? 'left' : 'right', yaw: 180, roll, look, elbow: [POT.x + Math.cos(a) * (r + 900), POT.y + Math.sin(a) * (r + 900)], t: t + i, l: 0.7, r: 0.3, top: 0.4 });
+    hand(c, x, y, 430, { pose: POSE[pose === 'pinch' ? 'pinch3' : 'pat'], side: i % 2 ? 'left' : 'right', yaw: 180, pitch: 2, roll, look, elbow: [POT.x + Math.cos(a) * (r + 900), POT.y + Math.sin(a) * (r + 900)], t: t + i, l: 0.7, r: 0.3, top: 0.4 });
   });
 }
 
@@ -82,8 +82,8 @@ const knifeArt = (c) => { // 160 × 1100, edge to the left, tip above
 };
 /** From the units of the counter to the camera: x of the middle of the picture, size */
 const ride = (t, s) => glide(t, [
-  [s.a - 0.8, [960, 1.1]], [s.r('2.23') - 0.42, [985, 1.0]], [s.w('alone') + 0.15, [3400, 1.0]], [s.r('2.25') - 0.12, [3420, 1.05]],
-  [s.w('third') - 0.45, [2010, 1.0]], [s.w('back') + 0.25, [1640, 1.0]], [s.r('2.26') - 0.42, [1660, 1.0]], [s.w('about thirteen') + 0.1, [3400, 1.04]], [s.b + 0.8, [3410, 1.1]],
+  [s.a - 0.8, [960, 1.1]], [s.r('2.23') - 0.42, [985, 1.0]], [s.w('alone') + 0.15, [3400, 1.0]], [s.r('2.25') + 0.05, [3420, 1.05]],
+  [s.w('third') - 0.45, [2010, 1.0]], [s.w('back') + 0.25, [1640, 1.0]], [s.r('2.26') - 0.26, [1660, 1.0]], [s.w('about thirteen') + 0.1, [3400, 1.04]], [s.b + 0.8, [3410, 1.1]],
 ]);
 export function counterShot(ctx, t, s) {
   const [x, size] = ride(t, s);
@@ -129,7 +129,7 @@ export function counterShot(ctx, t, s) {
     const ky = 340 + 900 * (1 - come) + 1500 * away - 40 * press;
     form(ctx, rect(kx + 20, ky - 200, 100, 1000), rgba('#33306c', 0.3 * (1 - 0.7 * press)));
     placed(ctx, kx, ky, 1, 0.02, (c) => stamp(c, 'knife', 160, 1100, knifeArt, -28, -300, 1, 1));
-    hand(ctx, kx + 62, ky + 560, 420, { pose: POSE.fist, side: 'right', yaw: 180, roll: -12, look: LOOK.yellow, elbow: [kx + 330, ky + 1500], t, l: 0.8, r: 0.3, top: 0.4 });
+    hand(ctx, kx + 62, ky + 560, 420, { pose: POSE.fist, side: 'right', yaw: 180, pitch: 2, roll: -12, look: LOOK.yellow, elbow: [kx + 330, ky + 1500], t, l: 0.8, r: 0.3, top: 0.4 });
   }
   words(ctx, t, [{ w: 'ON TOP OF', t: s.w('on top') }, { w: "TODAY'S", t: s.w('the taxes') }, { w: 'TAXES', t: s.w('the taxes') + 0.12 }], BOARD.x - 44, BOARD.y + 262, { size: 80, align: 'center', color: '#3a1c38' });
 

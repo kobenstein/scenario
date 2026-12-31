@@ -1,5 +1,5 @@
 // A flat on the golden floor, seen from above: what the plan sends to one person (2.06, 2.07), to two (2.08, 2.09), and with two kids (2.10). Then you go to work (2.11).
-import { form, glide, H, halo, lin, mix, P, personF, q4, rgba, s2, sh, spoken, type, W, words, bk } from '../../../../bausatz/index.mjs';
+import { form, glide, H, halo, lin, mix, P, personF, q4, rgba, s2, sh, spoken, type, W, withUnit, words, bk } from '../../../../bausatz/index.mjs';
 import { crowd, floorTop } from './signs.mjs';
 import { above, chalk, DAY, flatOn, INK, lettered, rect, rollText } from './s2_parts.mjs';
 
@@ -64,16 +64,41 @@ export function shoes(ctx, S, x, y, long = 0.4, tones = ['#3b4b8a', '#a7b6dc'], 
     }
   });
 }
+/** A person from straight above, k px to the metre, looking down the picture: feet, sleeves with open hands, shoulders with the hood on them, hair, nose. gives 0..1 = how far the hands are held out · step = metres walked */
+function fromAbove(ctx, x, y, k, { t, coat, hair, gives = 0, step = 0, face = 0, stride = 0 }) {
+  const [cloth, bright, dark] = coat;
+  const swing = stride * Math.sin(step * 4.4);
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(face); ctx.scale(k, k);
+  withUnit(k, () => {
+  for (const side of [-1, 1]) { const toe = 0.12 + 0.24 * side * swing; form(ctx, (q) => q.ellipse(side * 0.1, toe, 0.055, 0.15, -side * 0.12, 0, 7), INK, sh(side * 0.1 - 0.07, 0, side * 0.1 + 0.03, 0, '#6d6aa8', 0.7)); }
+  for (const side of [-1, 1]) { // the arms come forward from the shoulders
+    const [hx, hy] = [side * mix(0.27, 0.2, gives), mix(0.16 - 0.14 * side * swing, 0.43 + 0.012 * Math.sin(t * 1.9 + side), gives)];
+    const [ex, ey] = [side * mix(0.31, 0.37, gives), mix(0.06 - 0.06 * side * swing, 0.17, gives)];
+    form(ctx, (q) => q.ellipse(hx - side * 0.015, hy + 0.045, 0.05, 0.065, side * 0.25, 0, 7), '#a8664a', sh(hx - 0.06, 0, hx + 0.03, 0, '#f0b48c', 0.8));
+    form(ctx, (q) => { q.moveTo(side * 0.14, -0.07); q.quadraticCurveTo(side * 0.34, -0.1, ex + side * 0.045, ey); q.quadraticCurveTo(ex + side * 0.02, mix(ey, hy, 0.7), hx + side * 0.045, hy + 0.02); q.lineTo(hx - side * 0.05, hy + 0.01); q.quadraticCurveTo(ex - side * 0.09, ey + 0.05, side * 0.1, 0.08); q.closePath(); }, cloth, sh(ex - 0.12, 0, ex + 0.06, 0, bright, side < 0 ? 0.95 : 0.4), sh(ex + 0.1, 0, ex - 0.03, 0, dark, side < 0 ? 0.35 : 0.8));
+  }
+  form(ctx, (q) => q.ellipse(0, 0, 0.27, 0.145, 0, 0, 7), cloth, sh(-0.3, 0, 0.04, 0, bright, 0.9), sh(0.32, 0, 0.02, 0, dark, 0.8));
+  form(ctx, (q) => q.ellipse(0, -0.07, 0.17, 0.125, 0, 0, 7), dark, sh(-0.2, -0.16, 0.05, 0, cloth, 0.95)); // the hood hangs down his back
+  form(ctx, (q) => q.ellipse(0, 0.06, 0.088, 0.105, 0, 0, 7), '#a8664a', sh(-0.1, 0, 0.04, 0, '#f0b48c', 0.8)); // forehead and nose
+  form(ctx, (q) => q.ellipse(0, 0.166, 0.02, 0.03, 0, 0, 7), '#c98560');
+  for (const side of [-1, 1]) form(ctx, (q) => q.ellipse(side * 0.112, 0.03, 0.02, 0.038, 0, 0, 7), '#8a5040');
+  form(ctx, (q) => { q.ellipse(0, 0, 0.115, 0.13, 0, 2.75, 6.68); q.quadraticCurveTo(0.03, 0.085, -0.03, 0.075); q.closePath(); }, hair, sh(-0.14, -0.1, 0, 0, '#5a5596', 0.6));
+  });
+  ctx.restore();
+}
 /** Somebody in the flat. Seen from straight above only head and shoulders are left */
-function somebody(ctx, S, x, y, tall, { look, hair = 'short', t = 0, coat, ...pose }) {
+function somebody(ctx, S, x, y, tall, { look, hair = 'short', t = 0, coat, above, ...pose }) {
   const [px, py] = S.p(x, y);
   const up = Math.min(1, S.up * 1.22);
   form(ctx, flatOn(S, [[x - 0.2, y - 0.1], [x + 0.2, y + 0.12], [x + 1.5, y + 0.62], [x + 1.4, y + 0.3]]), rgba(SHADOW, 0.36));
   if (up < 0.35) { // shoulders and hair
     const k = S.k * tall / 1.75;
     const lift = tall * S.k * S.up;
-    form(ctx, (q) => q.ellipse(px, py - lift * 0.8, 0.29 * k, 0.19 * k, 0, 0, 7), coat[0], sh(px - 0.3 * k, 0, px + 0.1 * k, 0, coat[1], 0.9), sh(px + 0.34 * k, 0, px, 0, coat[2], 0.8));
-    form(ctx, (q) => q.ellipse(px, py - lift - 0.02 * k, 0.125 * k, 0.15 * k, 0, 0, 7), look?.hair ?? INK, sh(px - 0.14 * k, py - 0.1 * k, px + 0.04 * k, py, '#6d6aa8', 0.6));
+    ctx.save();
+    ctx.globalAlpha *= 1 - s2(lin(0.2, 0.35, up));
+    fromAbove(ctx, px, py - lift * 0.8, 1.12 * k, { t, coat, hair: look?.hair ?? INK, ...above });
+    ctx.restore();
   }
   if (up > 0.12) {
     ctx.save();
@@ -114,7 +139,7 @@ const cam = (t, s) => {
   const [two, share, kids] = [s.r('2.08'), s.r('2.09'), s.r('2.10')];
   const [k, tilt, rot, ax, ay, px, py] = glide(t, [
     [s.a - 0.6, [292, 1.5707, -0.05, 3.0, 2.0, 940, 452]], [s.w('close'), [262, 1.5707, 0, 3.1, 2.02, 960, 452]], [two - 0.42, [270, 1.5707, 0.012, 3.35, 2.1, 960, 462]],
-    [two + 1.0, [133, 0.7, 0.3, 6.28, 3.0, 960, 506]], [share - 0.1, [137, 0.68, 0.27, 6.33, 3.0, 960, 502]], [share + 1.5, [176, 0.7, 0.2, 3.7, 3.1, 960, 530]], [kids - 0.1, [179, 0.72, 0.18, 3.8, 3.1, 960, 528]], [kids + 1.1, [160, 0.74, 0.16, 4.5, 3.0, 960, 530]], [s.b + 0.8, [168, 0.74, 0.13, 4.5, 3.0, 960, 534]],
+    [two + 1.0, [133, 0.7, 0.3, 6.28, 3.0, 960, 506]], [share + 0.02, [137, 0.68, 0.27, 6.33, 3.0, 960, 502]], [share + 0.95, [176, 0.7, 0.2, 3.7, 3.1, 960, 530]], [kids - 0.1, [179, 0.72, 0.18, 3.8, 3.1, 960, 528]], [kids + 1.1, [160, 0.74, 0.16, 4.5, 3.0, 960, 530]], [s.b + 0.8, [168, 0.74, 0.13, 4.5, 3.0, 960, 534]],
   ]);
   return above({ k, tilt: Math.min(1.5707, tilt), rot, at: [ax, ay], px: [px, py] });
 };
@@ -191,7 +216,9 @@ export function flatShot(ctx, t, s) {
     const L = 0.4;
     for (const [grow, tone] of [[0.05, rgba(SHADOW, 0.45)], [0, '#c9742e']]) form(c, (q) => { q.ellipse(-grow, L * 0.24 + grow, L * 0.2, L * 0.27, 0, 0, 7); q.ellipse(-grow, -L * 0.22 + grow, L * 0.16, L * 0.27, 0, 0, 7); }, tone, grow ? null : sh(-0.1, 0, 0.06, 0, '#ffe0a8', 0.8));
   });
-  somebody(ctx, S, mix(2.55, 2.5, up), mix(1.85, 2.4, up), 1.75, { t, coat: YELLOW, turn: 0.4 });
+  const strolls = s2(lin(s.a - 0.5, pay[0] + 0.1, t)); // from the bed to the middle, and hold out both hands for the money
+  const gives = s2(lin(pay[0] - 0.35, pay[0] + 0.25, t));
+  somebody(ctx, S, mix(mix(2.42, 2.66, strolls), 2.5, up), mix(mix(0.75, 1.66, strolls), 2.4, up), 1.75, { t, coat: YELLOW, turn: 0.4, above: { gives, step: 1.1 * strolls, stride: 1 - gives, face: mix(-0.25, 0.05, strolls) + 0.03 * Math.sin(t * 0.9) } });
 
   // ── the other one ──
   const other = crowd(8);
@@ -203,8 +230,8 @@ export function flatShot(ctx, t, s) {
       if (off > 3) plant(ctx, S, off + 2.35, 0.2);
       kitchen(ctx, S, off + cook, 0.12, 1 - lin(0.15, 0.6, back));
       if (off > 1.2) table(ctx, S, off + 3.2, 1.55, [[0.35, -0.5]]);
-      shoes(ctx, S, off + 5.55, 3.75, 0.42, ['#6a4674', '#d9b6d8'], -0.1);
-    } else shoes(ctx, S, 4.95, 3.8, 0.42, ['#6a4674', '#d9b6d8'], -0.1);
+    }
+    shoes(ctx, S, off + mix(5.55, 5.96, s2(lin(0, 0.8, back))), 3.77, 0.42, ['#6a4674', '#d9b6d8'], -0.1); // they end up next to yours
     const ox = mix(off + 2.5, 1.65, back) + 0;
     somebody(ctx, S, ox, 2.75, 1.68, { t: t + 3, ...other, coat: other.look.coat, turn: -0.4 });
   }
@@ -243,10 +270,13 @@ export function flatShot(ctx, t, s) {
   });
   if (t > share) S.floor(ctx, 0.004, (c) => {
     const now = [['$3,400', s.w('thirty-four') - 0.05], ['$4,800', s.w('forty-eight') - 0.05]];
-    lettered(c, 0.1, 5.94, (q) => rollText(q, t, now, 0, 0, { size: 142, color: P.g1 }));
+    lettered(c, 0.1, 5.94, (q) => rollText(q, t, now, 0, 0, { size: 142, color: '#ffeaa8' }));
     const list = spoken(s.T, 'they share', 'the rent', share).map((word) => ({ ...word, w: word.w.replace('.', '') }));
-    const label = { size: 42, font: 'sans', weight: 700, sp: 4, color: P.cream };
-    if (t < kids + 0.1) [list.slice(0, 2), list.slice(2)].forEach((line, i) => lettered(c, 3.5, 4.98 + 0.48 * i, (q) => words(q, t, line, 0, 0, label)));
-    else lettered(c, 3.5, 5.36, (q) => words(q, t, [{ w: 'WITH', t: kids }, { w: 'TWO', t: s.w('two kids') }, { w: 'KIDS', t: s.w('kids') }], 0, 0, label));
+    const label = { size: 48, font: 'sans', weight: 700, sp: 4, color: P.cream };
+    const swept = s2(lin(kids - 0.3, kids + 0.06, t));
+    c.save(); c.beginPath(); c.rect(3.4 + 4.6 * swept, 4.3, 9, 2); c.clip();
+    if (swept < 1) [list.slice(0, 2), list.slice(2)].forEach((line, i) => lettered(c, 3.5, 4.98 + 0.48 * i, (q) => words(q, t, line, 0, 0, label)));
+    c.restore();
+    if (t > kids - 0.1) lettered(c, 3.5, 5.36, (q) => words(q, t, [{ w: 'WITH', t: kids + 0.02 }, { w: 'TWO', t: s.w('two kids') }, { w: 'KIDS', t: s.w('kids') }], 0, 0, label));
   });
 }

@@ -103,6 +103,12 @@ const heapArt = (c) => {
     for (let n = 0; n < 2; n++) c.fillRect(-92, 20 + n * 20, 184 - n * 50, 6);
   });
 };
+const ballArt = (c) => {
+  const edge = [[-54, -10], [-34, -46], [6, -56], [44, -36], [56, 4], [38, 42], [0, 54], [-40, 40]];
+  form(c, edge, '#cdb9a6', sh(60, -60, -10, 10, DAY.white, 0.95), sh(-60, 60, 10, 0, '#5b5590', 0.9));
+  c.strokeStyle = rgba('#5b5590', 0.5); c.lineWidth = 3;
+  c.beginPath(); c.moveTo(-34, -46); c.lineTo(4, -4); c.lineTo(56, 4); c.moveTo(4, -4); c.lineTo(0, 54); c.stroke();
+};
 const broomArt = (c) => {
   form(c, rect(88, 0, 24, 640), '#a87850', sh(118, 0, 96, 0, DAY.white, 0.9), sh(82, 0, 102, 0, '#4a3568', 0.7));
   form(c, [[40, 632], [160, 632], [172, 690], [28, 690]], '#6d4a5c', sh(180, 640, 90, 660, DAY.peach, 0.8));
@@ -126,13 +132,13 @@ const easelArt = (c) => { // units of the sheet, with 90 units margin around it
   type(c, 'AMOUNT', 48, 96, { size: 50, font: 'sans', weight: 700, sp: 9, color: INK });
 };
 
-const walkers = [[-2.6, 1.05, 0], [-0.35, 0.35, 0.12], [1.85, -0.4, 0.24]]; // booth, place beside the easel, delay
+const walkers = [[1.42, 1.02, 0], [-0.06, 0.02, 0.12], [-1.54, -0.98, 0.24]]; // booth, place beside the easel, delay: each comes straight out, so nobody stands under another name
 /** Zoom of the camera onto the sheet */
-const nearness = (t, s) => s2(lin(s.w('and this time') - 0.5, s.w('I left') + 1.1, t));
+const nearness = (t, s) => s2(lin(s.w('and this time') - 0.4, s.w('I left') + 0.45, t));
 const camera = (t, s) => {
   const near = nearness(t, s);
   const late = lin(s.w('I left') + 1, s.b, t);
-  return { size: mix(1.02 + 0.05 * lin(s.a, s.w('and this time'), t), 1.56 + 0.05 * late, near), at: [1420, 470], to: [mix(1420, 1010, near), mix(470, 500, near)], rot: mix(0, -0.012, near) };
+  return { size: mix(1.0 + 0.05 * lin(s.a, s.w('and this time'), t), 1.5 + 0.05 * late, near), at: [1420, 470], to: [mix(1420, 1118, near), mix(470, 500, near)], rot: mix(0, -0.012, near) };
 };
 /** The chalk line that leaves the sheet and runs over the edge of the picture: it comes in at the top of the next one, at the same x */
 const LINE_X = 1392;
@@ -157,9 +163,9 @@ export function hallShot(ctx, t, s) {
       freshBooth(c, x, HALL.Y(0, 3.4), tall, ['CLAUDE', 'ASTRA', 'GEMINI'][i], open, t, u <= 0 ? (q) => ai(q, 210, 742, 560, who, { t: t + i, l: 0.2, r: 0.4 }) : null);
     });
     // you come in from the right with the pen
-    const arrive = lin(s.a - 0.9, s.w('in fresh') + 0.2, t);
+    const arrive = lin(s.a - 0.95, s.w('in fresh') + 0.2, t);
     const way = arrive < 0.8 ? arrive * 1.12 : 0.896 + 0.104 * Math.sin(((arrive - 0.8) / 0.2) * Math.PI / 2);
-    const you = { X: mix(6.6, 3.45, way), Z: -0.75 };
+    const you = { X: mix(5.3, 3.45, way), Z: -0.75 };
     const yk = HALL.k(you.Z);
     const tall = 1.75 * yk;
     const [yx, yy] = HALL.pt(you.X, 0, you.Z);
@@ -170,7 +176,7 @@ export function hallShot(ctx, t, s) {
       if (u <= 0) continue;
       const h = 1.74 * k;
       const catches = i === 0 ? s2(lin(toss + 0.1, toss + 0.42, t)) : 0;
-      castShadow(c, HALL, (fx - 960) / k, walkers[i].place.Z, { h: 1.7, light: [(fx - 960) / k + 2.2, 3.6, 7], col: DAY.ink, a: 0.75 });
+      castShadow(c, HALL, (fx - 960) / k, walkers[i].place.Z, { h: 1.7, light: [(fx - 960) / k + 2.2, 3.6, 7], col: DAY.ink, a: 0.75 * s2(lin(0, 0.28, u)) });
       ai(c, fx, fy, h, THREE[i], {
         t: t + i * 1.7, ph: u * 2.6 + i * 0.3, amp: u < 1 ? 1 - s2(lin(0.86, 1, u)) : 0, turn: 0.75 * lin(0.6, 1, u), nod: 0.15, l: 0.3, r: 0.95,
         tilt: 0.1 * Math.sin(t * 1.2 + i * 2) * lin(0.9, 1, u), arms: i === 0 ? 'hold' : 'down', raise: 0.1 + 0.75 * catches,
@@ -200,7 +206,7 @@ export function hallShot(ctx, t, s) {
     // you, and the pen on its way over the sheet
     const out = s2(lin(toss - 0.75, toss - 0.3, t)) * (1 - s2(lin(toss + 0.35, toss + 0.95, t)));
     castShadow(c, HALL, you.X, you.Z, { h: 1.75, light: [you.X + 2.6, 3.4, 6.4], col: DAY.ink, a: 0.75, step: arrive * 20 });
-    personS(c, yx, yy, tall, { t, flip: true, ph: ((6.6 - you.X) * yk) / (0.6 * tall), amp: 1 - s2(lin(0.86, 1, arrive)), arms: out > 0.02 || t > toss ? 'open' : 'down', act: 0.35 + 0.65 * out, nod: 0.12, l: 0.95, r: 0.5 });
+    personS(c, yx, yy, tall, { t, flip: true, ph: ((5.3 - you.X) * yk) / (0.6 * tall), amp: 1 - s2(lin(0.86, 1, arrive)), arms: 'carry', hold: s2(lin(toss - 0.8, toss - 0.35, t)), low: -0.85 * out, nod: 0.12, l: 0.95, r: 0.5 });
     const hand = [yx - 0.33 * tall, yy - 0.72 * tall];
     const goal = [walkers[0].place.fx + 0.17 * 1.74 * walkers[0].place.k, walkers[0].place.fy - 0.66 * 1.74 * walkers[0].place.k];
     const fly = lin(toss, toss + 0.42, t);
@@ -208,7 +214,16 @@ export function hallShot(ctx, t, s) {
     // in front of everything: the first try, swept up
     view(c, { size: 1.12, at: [0, 0], to: [-70 - 26 * lin(s.a, s.b, t) * 4, 520] }, (q) => {
       stamp(q, 'old bills', 760, 620, (p) => { p.translate(60, 20); heapArt(p); }, -60, -20, 1, 1.5);
-      placed(q, 250, 60, 1, 0.34 + 0.01 * Math.sin(t), (p) => stamp(p, 'broom', 260, 880, (r) => { r.translate(20, 0); broomArt(r); }, -120, -420, 1, 1.5));
+      const tips = t - s.a - 0.1; // just let go: it tips over onto the heap and rocks to rest, and a ball of paper rolls off
+      const lean = tips < 0.6 ? mix(-0.3, 0.34, lin(0, 0.6, tips) ** 2) : 0.34 - 0.1 * Math.exp(-3.4 * (tips - 0.6)) * Math.abs(Math.sin(7.5 * (tips - 0.6)));
+      placed(q, 250, 60, 1, lean + 0.01 * Math.sin(t), (p) => stamp(p, 'broom', 260, 880, (r) => { r.translate(20, 0); broomArt(r); }, -120, -420, 1, 1.5));
+      const rolls = lin(s.a + 0.66, s.a + 2.1, t);
+      const far = 1 - (1 - rolls) ** 2;
+      if (rolls > 0) {
+        const [bx, by] = [mix(470, 960, far), 100 + 330 * Math.min(1, rolls * 3.4) ** 2 - 60 * Math.max(0, Math.sin(Math.PI * lin(0.3, 0.56, rolls)))];
+        form(q, (p) => p.ellipse(bx - 20, 484, 66, 13, 0, 0, 7), rgba(DAY.ink, 0.5));
+        placed(q, bx, by, 1, 7 * far, (p) => stamp(p, 'loose ball', 130, 130, (r) => { r.translate(65, 65); ballArt(r); }, -65, -65, 1, 1.5));
+      }
     });
   });
   // the line under the words leaves the sheet
@@ -226,7 +241,7 @@ const PLAN = { x0: -3.1, x1: 3.1, z0: -0.95, z1: 2.45 };
 const DOOR = { x0: 0.5, x1: 3.3, z: 9.5, h: 3.3 };
 const floorCam = (t, s) => {
   const leave = s.r('2.04');
-  const [k, tilt, px, py, x, z] = glide(t, [[s.a - 0.5, [186, 0.7, 960, 500, 0, 0.75]], [leave - 0.35, [198, 0.62, 960, 500, 0.05, 0.75]], [leave + 0.75, [160, 0.17, 985, 700, 0.6, 1.6]], [s.b + 0.6, [186, 0.14, 985, 720, 0.9, 2.6]]]);
+  const [k, tilt, px, py, x, z] = glide(t, [[s.a - 0.5, [186, 0.7, 960, 500, 0, 0.75]], [leave - 0.3, [198, 0.62, 960, 500, 0.05, 0.75]], [leave + 0.6, [160, 0.17, 985, 700, 0.6, 1.6]], [s.b + 0.6, [186, 0.14, 985, 720, 0.9, 2.6]]]);
   return orbitStage({ at: [x, z], px: [px, py], k, tilt, f: 3000 });
 };
 export const doorOutline = (t, s) => {
