@@ -18,7 +18,7 @@ export function sleeve(seen, { look, light, shade, cuff = 42 }) {
   const { bones, ball, facing } = seen;
   const [base, , dark] = look.coat;
   const way = facing(bones.arm);
-  const open = way[2] < -1e-6; // the arm leads away from us, so we look into the cuff. Not < 0: an arm that lies exactly across has ±1e-17 there, and the hem would jump from picture to picture
+  const open = way[2] < 0; // the arm leads away from us, so we look into the cuff
   const elbow = Math.max(bones.reach, cuff + 200);
   const opening = armRing(seen, cuff, ...CUFF.opening);
   const outline = hull([...opening, ...armRing(seen, elbow, ...CUFF.opening.map((size, i) => size + CUFF.widening[i] * (elbow / 1500)))]);
