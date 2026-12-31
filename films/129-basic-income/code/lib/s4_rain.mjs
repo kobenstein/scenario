@@ -1,8 +1,8 @@
 // The umbrellas that are there while it is dry (4.18), and the sign everybody holds up (4.19 to 4.21).
-import { art, blob, form, H, lin, mix, osc, personF, personS, rgba, ring, sh, STRIDE, type, W } from '../../../../bausatz/index.mjs';
+import { art, blob, form, H, lin, mix, osc, personF, personS, q4, rgba, ring, sh, STRIDE, type, W } from '../../../../bausatz/index.mjs';
 import { chances, crowd, placed, stamp, WHO } from './signs.mjs';
 import { enamelSign } from './s3b_parts.mjs';
-import { COLD, filmed, ground, INK, inside, longShadow, pool, rect, settle, sleeveArm, track } from './s4_parts.mjs';
+import { COLD, filmed, ground, INK, inside, longShadow, pool, rect, settle, elbowOf, gripArm, track } from './s4_parts.mjs';
 
 // ── 4.18 ──
 const streetArt = () => ground('dry street', (x, y) => (y < 780 ? 0.3 + 0.62 * pool(1500, 240, 760, 1.4)(x, y) : 0.22 + 0.5 * pool(1500, 860, 300, 3)(x, y)), [[0, COLD.deep], [0.3, '#40597b'], [0.65, '#8ba0b6'], [1, '#e2e7e4']], { w: 2300, h: 1300, seed: 418 });
@@ -44,7 +44,7 @@ export function rain(ctx, t, how, { slant = -0.16, seed = 5, count = 220, colour
   ctx.restore();
 }
 const WALKERS = [[1330, 930, 560, 2, -1], [1560, 900, 500, 7, -1], [1770, 940, 590, 11, -1], [2010, 910, 520, 14, -1]];
-export const cartShot = filmed(track((s) => [[s.a - 0.8, 700, 500, 1.24], [s.w('income') + 0.2, 900, 540, 1.02], [s.w('long') + 0.2, 960, 540, 1.0, (u) => u], [s.b + 0.8, 1130, 560, 1.12]]), (ctx, t, s) => {
+export const cartShot = filmed(track((s) => [[s.a - 0.8, 700, 500, 1.24], [s.w('income') + 0.2, 900, 540, 1.02], [s.w('long') + 0.2, 960, 540, 1.0, (u) => u], [s.b + 0.8, 1010, 556, 1.06]]), (ctx, t, s) => {
   ctx.drawImage(streetArt(), -190, -100);
   ctx.drawImage(housesArt(), -190, 20);
   form(ctx, rect(-190, 800, 2300, 500), '#5a718f', sh(1500, 790, 1200, 1000, '#d3dce0', 0.75), sh(0, 1200, 0, 930, COLD.deep, 0.8));
@@ -106,32 +106,43 @@ const boardArt = () => art('129e cardboard sign', 1240, 520, (c) => {
   type(c, 'TAX THE', 620, 214, { size: 210, align: 'center', color: '#1d2036' });
   type(c, 'BILLIONAIRES', 620, 430, { size: 210, align: 'center', color: '#1d2036' });
 }, 1.5);
+const backArt = () => art('129e cardboard back', 1240, 520, (c) => { // where a parcel was taped shut
+  form(c, [[14, 24], [1222, 8], [1232, 500], [6, 510]], '#98754c', sh(0, 0, 500, 330, '#d9bb8b', 0.85), sh(1260, 540, 800, 260, '#4f3a3a', 0.8));
+  for (let i = 0; i < 40; i++) form(c, rect(20 + i * 30.4, 14, 3, 490), rgba('#5d4334', 0.16));
+  form(c, rect(560, 14, 120, 488), rgba('#e9d9b4', 0.45));
+}, 1);
 const DARK = { coat: ['#1c2946', '#7f98b8', '#090f20'], legs: ['#141c34', '#4b5f80', '#070b18'], shoe: '#090d1a', skin: ['#5a4450', '#c9a58a', '#1f1a30'], hair: '#0a1022' };
 const SIGN = { x: 1190, y: 196, w: 1130 };
 const signPose = (t, s) => { const yell = s.w('yelling'); return { rot: -0.045 + 0.025 * Math.sin(t * 1.9) + 0.11 * ring(t - yell + 0.05, 2.6, 3) + 0.05 * ring(t - s.w('billionaires') + 0.05, 3, 4), up: 30 - 44 * Math.max(0, ring(t - yell + 0.08, 1.5, 2.6)) + 8 * osc(t, 1) }; };
-const yours = (c) => { c.drawImage(boardArt(), -310, -130, 620, 260); };
-export const signShot = filmed(track((s) => [[s.a - 0.7, 1080, 420, 1.12], [s.w('Maybe'), 1060, 452, 1.05, (u) => u], [s.w('yelling') + 0.25, 1090, 430, 1.13], [s.w('started') - 0.6, 1040, 450, 1.08, (u) => u], [s.w('started') + 0.25, 830, 500, 1.0], [s.b + 0.7, 800, 500, 1.04, (u) => u]]), (ctx, t, s) => {
+export const signShot = filmed(track((s) => [[s.a - 0.7, 1050, 410, 1.06], [s.w('Maybe'), 1050, 416, 1.04, (u) => u], [s.w('yelling') + 0.25, 1060, 408, 1.08], [s.w('started') - 0.6, 1040, 420, 1.04, (u) => u], [s.w('started') + 0.25, 850, 480, 0.98], [s.b + 0.7, 830, 480, 1.01, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(skyArt(), -240, -110);
   const yell = lin(s.w('yelling') - 0.1, s.w('yelling') + 0.4, t) * (1 - 0.6 * lin(s.w('yelling') + 0.6, s.b, t));
   strips(ctx, t, 0, 20, 433, 0.8);
   // the others, far in front, hold the same one
   const v = chances(434, 40);
   for (let i = 0; i < 15; i++) { const [x, h] = [-160 + i * 160 + 60 * v[i], 250 + 90 * v[i + 15]]; const hop = 14 * Math.abs(Math.sin(t * 3 + i * 2)) * (0.4 + yell); placed(ctx, x, 1130 - hop, h / 340, 0, (q) => stamp(q, `from behind ${i % 8}`, 260, 400, (c) => personF(c, 130, 385, 340, { back: 1, look: { ...crowd(i % 8).look, ...DARK, coat: ['#3f5878', '#a9bccf', '#1f3150'] }, hair: crowd(i % 8).hair, l: 0.6, r: 0.6, shade: 0.8 }), -130, -385, 1, 1.25)); }
-  // you, with the same sign under your arm
-  const me = { x: 330, y: 1240, h: 860 };
-  personS(ctx, me.x, me.y, me.h, { t, arms: 'none', nod: 0.25, turn: 1, l: 0.35, r: 0.95, shade: 0.7 });
-  placed(ctx, me.x + 40, me.y - 0.56 * me.h, 1, 0.1 + 0.012 * Math.sin(t * 1.7), yours);
-  sleeveArm(ctx, [[me.x - 26, me.y - 0.79 * me.h], [me.x - 76, me.y - 0.62 * me.h], [me.x + 30, me.y - 0.44 * me.h + 34]], me.h, WHO.you.look);
+  // you: a piece of cardboard with its back to us, and then up it goes, the same sign
+  const me = { x: 424, y: 1190, h: 720 };
+  const lift = q4(lin(s.w('started') - 0.35, s.w('started') + 0.3, t));
+  const wag = lift >= 1 ? 0.05 * ring(t - s.w('started') - 0.3, 2.4, 3.4) + 0.012 * Math.sin(t * 2.3) : 0.012 * Math.sin(t * 1.7);
+  const flip = Math.cos(Math.PI * lift); // 1 = hangs from the hands, −1 = stands on them
+  const hands = [-1, 1].map((side) => [me.x + side * mix(168, 150, lift) - 150 * wag * lift * 0.4, mix(me.y - 0.555 * me.h, me.y - 1.03 * me.h, lift) + side * 150 * wag + 5 * Math.sin(t * 1.6)]);
+  personF(ctx, me.x, me.y, me.h, { t, arms: 'none', nod: mix(-0.15, 0.55, lift), turn: mix(0.75, 0.15, lift), l: 0.35, r: 0.95, shade: 0.7 });
+  placed(ctx, (hands[0][0] + hands[1][0]) / 2, (hands[0][1] + hands[1][1]) / 2, 1, wag, (c) => {
+    c.scale(1, Math.abs(flip) < 0.02 ? 0.02 : Math.abs(flip));
+    if (flip > 0) c.drawImage(backArt(), -215, -16, 430, 180); else c.drawImage(boardArt(), -215, -168, 430, 180);
+  });
+  hands.forEach((palm, i) => { const side = i ? 1 : -1; const shoulder = [me.x + side * 0.098 * me.h, me.y - 0.768 * me.h]; gripArm(ctx, [shoulder, elbowOf(shoulder, palm, me.h, side), palm], me.h, WHO.you.look, { l: 0.3, r: 0.8, way: mix(-side * 0.5 + (side < 0 ? 0 : Math.PI), -Math.PI / 2, lift), thumb: -side }); });
   // the one who yells it: a dark back, close to us
   const { rot, up } = signPose(t, s);
-  const man = { x: 1190, y: 1560 + up * 0.3, h: 980 };
+  const man = { x: 1190, y: 1596 + up * 0.3, h: 980 };
   const grip = [SIGN.x - 230 * Math.sin(rot), SIGN.y + 300 + up];
   placed(ctx, SIGN.x, SIGN.y + up, 1, rot, (c) => {
     form(c, rect(-15, 120, 30, 420), '#6d5a45', sh(-16, 0, 6, 0, '#d8c09a', 0.8));
     if (!signShot.gone) c.drawImage(boardArt(), -SIGN.w / 2, -SIGN.w * 0.21, SIGN.w, SIGN.w * 0.4194);
   });
   personF(ctx, man.x, man.y, man.h, { t, back: 1, arms: 'none', look: DARK, nod: 0.2 + 0.7 * yell, lean: 10 * Math.sin(t * 2.1), l: 0.7, r: 0.7, shade: 0.8 });
-  for (const side of [-1, 1]) sleeveArm(ctx, [[man.x + side * 128, man.y - 0.775 * man.h], [man.x + side * 196, man.y - 0.9 * man.h + up * 0.3], [grip[0] + side * 12, grip[1] + (side > 0 ? 0 : 50)]], man.h, DARK);
+  for (const side of [-1, 1]) { const [shoulder, palm] = [[man.x + side * 0.1 * man.h, man.y - 0.77 * man.h], [grip[0] + side * 6, grip[1] + (side > 0 ? 0 : 54)]]; gripArm(ctx, [shoulder, elbowOf(shoulder, palm, man.h, side), palm], man.h, DARK, { l: 0.35, r: 0.35, way: -Math.PI / 2 - side * 0.9, thumb: side }); }
   strips(ctx, t, 20, 40, 433, 1.35, (x, y) => lin(860, 1060, x) * Math.max(lin(700, 860, y), lin(1900, 2000, x))); // never over the signs
 }, (t, s) => [1060, 480, 1450, 0.42]);
 const signFrame = signShot.on((t, s) => { const { rot, up } = signPose(t, s); const [w, h] = [SIGN.w * 0.985, SIGN.w * 0.4]; return rect(-w / 2, -h / 2, w, h).map(([x, y]) => [SIGN.x + x * Math.cos(rot) - y * Math.sin(rot), SIGN.y + up + x * Math.sin(rot) + y * Math.cos(rot)]); });

@@ -60,12 +60,15 @@ export function rainStreaks(ctx, w, h, t, seed, count = 46, colour = '#e3ecfb') 
     form(ctx, [[x - 1.6, y - long], [x + 1.6, y - long], [x + 2.6, y], [x, y + 4], [x - 2.6, y]], rgba(colour, 0.32 + 0.3 * v[i]));
   }
 }
-/** Late light over a whole picture: bright paper and sky keep their colours but do not glare */
-export const calm = (draw, colour = '#cdc6e4') => (ctx, t, s) => {
+/** Late light over a whole picture: nearly white round `light` = [x, y] on the screen (or fn(t, s)), violet far from it. Bright paper does not glare, and still one side of the picture is lit */
+export const calm = (draw, light = [960, 460], { reach = 1300, veil = '#a49bd0' } = {}) => (ctx, t, s) => {
   draw(ctx, t, s);
+  const [x, y] = typeof light === 'function' ? light(t, s) : light;
+  const tint = ctx.createRadialGradient(x, y, reach * 0.08, x, y, reach);
+  for (const [at, colour] of [[0, '#fdefe2'], [0.4, '#d7cbdf'], [1, veil]]) tint.addColorStop(at, colour);
   ctx.save();
   ctx.globalCompositeOperation = 'multiply';
-  ctx.fillStyle = colour;
+  ctx.fillStyle = tint;
   ctx.fillRect(0, 0, 1920, 1080);
   ctx.restore();
 };
