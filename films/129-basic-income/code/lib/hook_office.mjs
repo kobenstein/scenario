@@ -182,6 +182,7 @@ const cellArt = (state) => (c) => {
   form(c, rect(-78, -67, 156, 36), base, sh(0, -72, 0, -30, dark, 0.7));
   for (const x of [-78, 70]) form(c, rect(x, -40, 8, 40), dark);
   form(c, rect(-44, -128, 88, 50), dark, sh(-50, -140, 20, -90, base, 0.7));
+  if (state !== 'warm') for (let i = 0; i < 4; i++) form(c, rect(-34, -120 + i * 10, [52, 38, 60, 30][i], 4), rgba(state === 'cyan' ? P.c0 : '#5f7fd0', 0.75));
   if (state === 'cyan') placed(c, 0, -214, 1, 0, (q) => machine(q, 0, 0, 62, { glow: 0.7 }));
   if (state === 'dark') placed(c, 0, -214, 1, 0, (q) => machine(q, 0, 0, 62, { on: 0.05, glow: 0 }));
 };
@@ -305,13 +306,18 @@ function drawOffices(ctx, t, T, when, up) {
       const x = mix(S.X(n * GRID.x, Z), TOWER.middle + (n + 0.5) * TOWER.step, m);
       const y = mix(y0, inTower ? y1 : row < 0 ? 1500 : y1 + 0, m);
       const k = Math.exp(mix(Math.log(k0), Math.log(TOWER.k), m));
-      const shown = stays ? 1 : 1 - s2(lin(0.05, 0.6, m));
+      const mine = row === 0 && n === 0;
+      const shown = (stays ? 1 : 1 - s2(lin(0.05, 0.6, m))) * (mine ? 1 : 1 - s2(lin(330, 470, k0))); // whoever would pass right in front of the lens is not there yet
       if (shown <= 0.01 || x < -k * 2 || x > W + k * 2) continue;
       const far = Math.hypot(n * GRID.x, Z);
-      const mine = row === 0 && n === 0;
       const lit = mine ? s2(lin(when.once5, when.once5 + 0.4, t)) : s2(lin(0, 0.35, t - when.everywhere - far * 0.0105));
       const warm = s2(lin(0.45, 0.95, m));
       const aside = mix(1.35 * lit + (mine ? 0 : 0.2), 0.62, m) * (n % 2 ? -1 : 1);
+      if (mine && m < 0.5) { // its light falls on the floor in front of your desk, and your shadow into the room
+        const fresh = lit * (1 - lin(0.1, 0.5, m));
+        halo(ctx, x, y + 0.35 * k, 3.1 * k, P.c2, 0.75 * fresh, { flat: 0.3 });
+        form(ctx, [[x - 1.86 * k, y - 0.02 * k], [x - 1.54 * k, y - 0.02 * k], [x - 3.1 * k, y + 0.95 * k], [x - 4.1 * k, y + 0.95 * k]], rgba('#050822', 0.6 * fresh));
+      }
       ctx.save();
       ctx.globalAlpha *= shown;
       cell(ctx, 'dark', x, y, k, Math.max(1 - warm, gone));
@@ -346,23 +352,45 @@ function drawOffices(ctx, t, T, when, up) {
     say('warns', undefined, 48, 292, { size: 70, map: { 0: 'WARNS:' } });
     say('half', undefined, 42, 478, { size: 210, color: P.g1 });
     say('entry-level', 'jobs', 50, 540, { size: 31, font: 'sans', weight: 700, sp: 2, map: { 0: 'OF ALL ENTRY-LEVEL' } });
-    say('could be gone', undefined, 48, 646, { size: 88 }); // Claude's head needs its place
+    say('could be gone', undefined, 48, 646, { size: 88 });
     say('by twenty thirty', undefined, 48, 762, { size: 100, color: P.g1, map: { 1: '2030', 2: '' } });
   }
   halo(ctx, wx + 700, wy + 330, 620, P.amber, 0.22 * slab);
   builtClaude(ctx, t, when);
+  machineComes(ctx, t, when);
 }
-/** What his company built: Claude comes up in front of the tower and points at the floors, from the top one down. Where he points, the jobs go. */
+/** What his company built: Claude comes up beside the name on "built", looks up at it, and is gone again before the numbers. It has no part in what happens in the tower. */
 function builtClaude(ctx, t, when) {
-  const comes = bk(lin(when.built - 0.12, when.built + 0.42, t), 1.3);
+  const comes = bk(lin(when.built - 0.12, when.built + 0.42, t), 1.3) * (1 - q4(lin(when.half - 0.62, when.half - 0.12, t)));
   if (comes <= 0) return;
-  const floors = [0, 1, 2].map((i) => when.half + i * 0.42);
-  const points = s2(lin(floors[0] - 0.42, floors[0] - 0.02, t));
-  const sinks = (s2(lin(floors[1] - 0.2, floors[1] + 0.12, t)) + s2(lin(floors[2] - 0.2, floors[2] + 0.12, t))) / 2;
-  const done = s2(lin(floors[2] + 0.75, floors[2] + 1.25, t));
-  const raise = mix(points * mix(1, 0.26, sinks), 0, done);
-  const flick = floors.reduce((sum, at) => sum + Math.sin(Math.PI * lin(at - 0.1, at + 0.25, t)), 0);
-  const [x, y] = [722, 1030 + 520 * (1 - comes)];
-  form(ctx, (q) => q.ellipse(x, 1028, 78 * comes, 12, 0, 0, 7), rgba('#070d33', 0.6 * lin(0.4, 1, comes)));
-  aiFigure(ctx, x, y, 364, { who: 'claude', t, arms: 'reach', raise: raise + 0.05 * flick, lean: 24 * points * (1 - done) + 10 * flick, turn: mix(0, 0.75, points) * (1 - 0.7 * done), nod: mix(0, mix(0.7, -0.5, sinks), points) - 0.45 * done, tilt: 0.05 * flick - 0.05 * done, talk: 0.6 * flick, glow: 0.7, l: 0.6, r: 1 });
+  const greets = Math.sin(Math.PI * lin(when.built + 0.25, when.built + 0.95, t));
+  const [x, y] = [600, 1030 + 560 * (1 - comes)];
+  form(ctx, (q) => q.ellipse(x, 1028, 78 * clamp(comes), 12, 0, 0, 7), rgba('#070d33', 0.6 * lin(0.4, 1, comes)));
+  aiFigure(ctx, x, y, 420, { who: 'claude', t, arms: 'hold', raise: 0.62 * greets + 0.05 * greets * Math.sin(t * 16), turn: -0.25, nod: 0.3, tilt: -0.07, glow: 0.7, l: 0.6, r: 1 });
+}
+const SHAFT = 848; // where the machine hangs, half in front of the tower
+/** Any machine, on a cable from the roof: it stops at one floor after the other, shines into it, and nobody sits there any more */
+function machineComes(ctx, t, when) {
+  const levels = [2, 1, 0].map((i) => TOWER.ground - i * TOWER.floor - 72);
+  const stops = levels.map((_, i) => when.half + i * 0.42);
+  const start = stops[0] - 1.05;
+  if (t < start) return;
+  let y = mix(-190, levels[0], q4(lin(start, stops[0] + 0.04, t)));
+  for (const i of [1, 2]) y = mix(y, levels[i], s2(lin(stops[i] - 0.26, stops[i] + 0.04, t)));
+  y += 5 * Math.sin(Math.max(0, t - stops[2]) * 2.1);
+  const x = SHAFT + 7 * Math.sin((t - start) * 2.3) * Math.exp(-0.5 * (t - start));
+  form(ctx, rect(x - 5, -120, 10, y + 60), '#0d3a5c', sh(x + 8, 0, x - 4, 0, P.c3, 0.85));
+  // the light it throws into the floor it is at
+  levels.forEach((level, i) => {
+    const shines = s2(lin(stops[i] - 0.14, stops[i] + 0.1, t)) * (1 - s2(lin(stops[i] + 0.34, stops[i] + 0.95, t)));
+    if (shines <= 0) return;
+    const reach = mix(x, TOWER.right, q4(lin(stops[i] - 0.14, stops[i] + 0.4, t)));
+    const [top, bottom] = [level - 68, level + 70];
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    form(ctx, [[x + 20, level - 44], [reach, top], [reach, bottom], [x + 20, level + 44]], rgba(P.c4, 0.5 * shines), sh(x, 0, x + 620, 0, P.c2, 0.5 * shines));
+    ctx.restore();
+  });
+  const works = Math.max(...stops.map((at) => Math.sin(Math.PI * lin(at - 0.12, at + 0.34, t))));
+  machine(ctx, x, y, 80 + 7 * works, { t, glow: 0.8 + 0.5 * works });
 }

@@ -5,7 +5,7 @@ import { held } from './s7_parts.mjs';
 import { clod, floorEye, mug, paycheck, pinNote, placed, thread, WHO } from './signs.mjs';
 import { glow, ground, motes, nightfall, rect, settle, stroke } from './sb_parts.mjs';
 
-const F = 1500;
+export const F = 1500;
 const skyArt = () => art('129k land sky', 2700, 1100, (c) => {
   c.drawImage(ground('k land sky', 2700, 1100, [[1700, 960, 520, 2.6, 0.72]], { stops: [[0, '#1e2456'], [0.28, '#43467e'], [0.54, '#86699a'], [0.74, '#da967c'], [0.9, '#fac98c'], [1, '#fff0c4']], low: 0.2, seed: 1401 }), 0, 0);
   form(c, (q) => q.arc(1700, 905, 62, 0, 7), '#fffbe8');
@@ -25,7 +25,7 @@ const PEOPLE = [
   { x: 0.4, z: 22, i: 3, o: { back: 1, away: 0.9, arms: 'pocket' } }, { x: -13, z: 27, i: 14, o: { arms: 'carry' } }, { x: 9.8, z: 20, i: 5, o: { back: 1, away: 0.8 } }, { x: -5.8, z: 25, i: 8, o: { arms: 'pocket', turn: 0.4 } }, { x: 3.2, z: 28, i: 11, o: { turn: -0.4 } }, { x: 18, z: 31, i: 2, o: { arms: 'hold', raise: 0.8 } }, { x: 2.4, z: 28.3, i: 17, o: { turn: 0.5, arms: 'carry' } },
 ];
 /** The land. down(i) = 0..1 how far clod i has come down, lights = 0..1 how many of the machines work, out(i) = 0..1 person i has come out */
-function land(ctx, t, S, { down = () => 1, landedAt = () => -9, lights = 1, out = () => 1 } = {}) {
+export function land(ctx, t, S, { down = () => 1, landedAt = () => -9, lights = 1, out = () => 1 } = {}) {
   const shift = -S.x * 12;
   ctx.drawImage(skyArt(), -390 + shift, S.yh - 940, 2700, 1100);
   glow(ctx, 1310 + shift, S.yh - 30, 760, '#ffe0a0', 0.34);
@@ -76,7 +76,7 @@ function land(ctx, t, S, { down = () => 1, landedAt = () => -9, lights = 1, out 
   [...LANDED.map((item, i) => ({ z: item.z, draw: () => thing(item, i) })), ...PEOPLE.map((item, i) => ({ z: item.z, draw: () => person(item, i) }))].sort((a, b) => b.z - a.z).forEach(({ draw }) => draw());
 }
 /** The kite: the torn paycheck with two cords and a tail. Returns the point where the string is tied */
-function kite(ctx, x, y, w, t, { rot = -0.16, sway = 1, tail: tail0 = 0.5 } = {}) {
+export function kite(ctx, x, y, w, t, { rot = -0.16, sway = 1, tail: tail0 = 0.5 } = {}) {
   const turn = rot + 0.06 * sway * Math.sin(t * 1.3);
   const C = paycheck({ x: x + 14 * sway * Math.sin(t * 0.9), y: y + 11 * sway * Math.sin(t * 1.7), w, rot: turn, wave: 0.02 * w, t: t * 2.6, torn: true, glow: 0.55, den: 1.3 });
   const tie = [C.x - 0.06 * w, C.y + 0.44 * w];
@@ -90,7 +90,7 @@ function kite(ctx, x, y, w, t, { rot = -0.16, sway = 1, tail: tail0 = 0.5 } = {}
   return tie;
 }
 /** You sit on the box from the office, the string in your hand, the mug beside you. Feet at x, y, h = your height if you stood */
-function sitting(ctx, x, y, h, t, { steam = 1, look = 0 } = {}) {
+export function sitting(ctx, x, y, h, t, { steam = 1, look = 0 } = {}) {
   form(ctx, [[x - h * 0.3, y], [x + h * 0.42, y], [x - h * 0.2, y + h * 0.2], [x - h * 0.8, y + h * 0.17]], rgba('#2a1438', 0.42));
   officeSeat(ctx, x - 0.075 * h, y + 0.012 * h, 0.4 * h);
   held(ctx, '129k you at the end', t, h, (c, at) => personS(c, 0, 0, h, { t: at, ...WHO.you, sit: 1, arms: 'open', act: 0.75 + 0.05 * Math.sin(at * 1.3), nod: 0.45 + 0.08 * Math.sin(at * 0.8) + look, l: 0.5, r: 1, front: 0.5 }), 20, [-0.8 * h, -1.2 * h, 1.7 * h, 1.35 * h]);
