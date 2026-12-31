@@ -191,7 +191,8 @@ function bowl(ctx, t, s) {
   const force = work(t, scrubs - 0.35, falls + 0.18);
   const at_ = [640 + 170 * force * Math.sin(m * 11), 770 + 60 * force * Math.cos(m * 11)];
   const lie = [770, 838];
-  const lying = { x: lie[0], y: lie[1], size: SIZE * 1.16, angle: 1.15, tilt: 34 };
+  const pressed = s2(lin(back, on, t)); // under the push it turns the way the hand holds it
+  const lying = { x: lie[0], y: lie[1], size: SIZE * mix(1.16, 1, pressed), angle: 1.15, tilt: mix(34, 58.76, pressed) };
   let head = null;
   const drop = t - falls;
   if (drop > 0 && t < on) {
@@ -199,7 +200,7 @@ function bowl(ctx, t, s) {
     const back_ = xo(lin(gone + 0.02, gone + 0.55, t));
     const big = Math.exp(mix(0, Math.log(5.4), f * f)); // right onto the lens
     head = f < 1 ? { x: mix(at_[0], 900, f), y: mix(at_[1], 560, f), size: SIZE * big, angle: ANGLE - 2.6 * f, tilt: mix(20, 84, f), front: true }
-      : { x: mix(900, lying.x, back_), y: mix(560, lying.y, back_) - 60 * Math.sin(Math.PI * back_), size: SIZE * mix(5.4, 1.16, back_), angle: mix(ANGLE - 2.6, lying.angle, back_), tilt: mix(84, lying.tilt, back_), front: true };
+      : { x: mix(900, lying.x, back_), y: mix(560, lying.y, back_) - 60 * Math.sin(Math.PI * back_), size: mix(SIZE * 5.4, lying.size, back_), angle: mix(ANGLE - 2.6, lying.angle, back_), tilt: mix(84, lying.tilt, back_), front: true };
   }
   const [dx, dy] = [Math.cos(lying.angle), Math.sin(lying.angle)];
   const neck = [lie[0] - 0.22 * SIZE * dx, lie[1] - 0.22 * SIZE * dy];
@@ -250,7 +251,7 @@ function tilesAndHead(ctx, t, s) {
 // ── 1.15, 1.16: annoyance, and the hand that wipes ──
 const wrist = (at) => (at.a - Math.PI * 1.5) * 0.8;
 const line = (x) => x;
-const fistCam = (s, t) => { const but = s.r('1.16') - 0.05; const u = s2(lin(but, but + 0.75, t)); return { x: mix(mix(-60, -40, lin(s.a, but, t)), 0, u), y: mix(30, 0, u), z: mix(mix(1.42, 1.56, lin(s.a, but, t)), 1.03, u) }; };
+const fistCam = (s, t) => { const but = s.r('1.16') - 0.05; const u = s2(lin(but, but + 0.5, t)); return { x: mix(mix(-60, -40, lin(s.a, but, t)), 0, u), y: mix(30, 0, u), z: mix(mix(1.42, 1.56, lin(s.a, but, t)), 1.03, u) }; };
 function slab(ctx, t, s) {
   const [some, rage, but, wipe, fond, thanks] = [said(s, '1.15', 'some'), said(s, '1.15', 'annoyance'), said(s, '1.16', 'But'), said(s, '1.16', 'wipe'), said(s, '1.16', 'fond'), said(s, '1.16', 'gratitude')];
   const u = kf(t, [[wipe - 0.12, 0], [said(s, '1.16', 'surfaces') + 0.1, 1, s2], [said(s, '1.16', 'what') - 0.25, 1.06, line], [said(s, '1.16', 'felt') + 0.3, 2, s2]]);
@@ -260,7 +261,7 @@ function slab(ctx, t, s) {
   const shiver = 5 * s2(lin(some, rage, t)) * (1 - come);
   const clench = 0.12 + 0.62 * s2(lin(some - 0.22, rage - 0.02, t)) + 0.3 * bk(lin(rage - 0.05, rage + 0.25, t), 1.8) + 0.05 * Math.sin((t - rage) * 9) * lin(rage + 0.2, rage + 0.4, t);
   wetSlab(ctx, t, {
-    clench: mix(clench, 0, come), gush: t - rage, u, wet: Math.max(0, u),
+    clench: mix(clench, 0, come), gush: t - rage, u, wet: Math.max(0, u - 0.06 * lin(0, 0.06, u % 1) * (1 - lin(0.9, 1, u % 1))), // it ends under the cloth
     place: away > 0 ? { x: last.x + 2100 * away, y: last.y - 1000 * away, turn: wrist(last) } : t < wipe - 0.1 ? { turn: come * wrist(first), x: mix(900 + shiver * Math.sin(t * 61), first.x, come), y: mix(560 + shiver * Math.sin(t * 47), first.y, come) } : null,
     cam: fistCam(s, t),
     quote: (c) => ['fond', 'gratitude'].forEach((word, i) => { const v = lin([fond, thanks][i] - 0.05, [fond, thanks][i] + 0.4, t); if (v > 0) { c.save(); c.globalAlpha *= lin(0, 0.5, v); type(c, i ? 'gratitude”' : '“fond', i ? 850 : 440, 790 + 26 * (1 - xo(v)), { size: 196, italic: true, color: '#fff6df' }); c.restore(); } }),
@@ -353,7 +354,7 @@ function goal(ctx, t, s) {
   const burst = t - lot + 0.1;
   fortyHatches(ctx, t, {
     rim: 1 - q4(lin(aim - 0.35, thousand - 0.1, t)), burst: burst > 0 ? burst : -1,
-    letters: (c) => { const [a, b] = [lin(aim - 0.05, aim + 0.4, t), lin(thousand - 0.08, thousand + 0.45, t)]; inside(c, rect(60, 34, W - 60, 154), (q) => { if (a > 0) type(q, 'GOAL:', 548, 134 + 130 * (1 - xo(a)), { size: 112, color: P.cream }); if (b > 0) type(q, '1,000 A WEEK', 822, 134 + 130 * (1 - xo(b)), { size: 112, color: P.g1 }); }); },
+    letters: (c) => { const [a, b] = [lin(aim - 0.05, aim + 0.4, t), lin(thousand - 0.08, thousand + 0.45, t)]; inside(c, rect(60, 34, W - 60, 154), (q) => { if (a > 0) type(q, 'GOAL:', 592, 143 + 130 * (1 - xo(a)), { size: 100, color: P.cream }); if (b > 0) type(q, '1,000 A WEEK', 837, 143 + 130 * (1 - xo(b)), { size: 100, color: P.g1 }); }); },
     cam: wallCam(s, t),
   });
 }

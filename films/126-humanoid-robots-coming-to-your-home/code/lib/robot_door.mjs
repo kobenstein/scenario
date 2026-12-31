@@ -14,7 +14,7 @@ const GAP = 4; // the gap under the leaf, high enough for two shoes
 /**
  * The little door, also as large as the picture. (x, y) = its middle, w = width of the leaf, the leaf is w * DOOR_RATIO high.
  * seam 0..1 = it comes out of the smooth chest: first the joint runs round it, then the panels rise, then come its blue and its brass
- * open 0..1 · hinge = 'right' | 'left' · handle 0..1 = the lever is pressed
+ * open 0..1 · hinge = 'right' | 'left' · handle 0..1 = the lever is pressed · lever = its size, 1 as on a real door
  * light 0..1 = how much light burns behind it · shoes 0..1 = the shadows of two shoes in the gap under the leaf
  * inside(ctx, { w, h }) draws what is behind it, origin = middle of the threshold, only the opening shows it. Without it: a warm small room.
  * sign = text, or up to three of them [[text, share], …] on enamel strips, share 0..1 = the strip snaps in · label = name on a brass plate beside the door, with a small lamp over it
@@ -25,7 +25,7 @@ export function chestDoor(ctx, x, y, w, options = {}) {
 }
 
 /** The same door on a body that turns: at(x, y, out) → where a point of the door lies in the picture, out = towards the viewer. giant() uses it for `chest`. */
-export function doorOn(c, at, { seam = 1, open = 0, hinge = 'right', handle = 0, light = 0, shoes = 0, inside = null, sign = null, label = null, intercom = null, tone = tones() } = {}) {
+export function doorOn(c, at, { seam = 1, open = 0, hinge = 'right', handle = 0, light = 0, shoes = 0, inside = null, sign = null, label = null, intercom = null, lever = 1, tone = tones() } = {}) {
   const [joint, relief, blue, brass] = [[0, 0.45], [0.35, 0.62], [0.55, 0.9], [0.82, 1]].map(([from, to]) => Math.round(s2(lin(from, to, seam)) * 16) / 16);
   /** What stands out of the chest comes nearer to us and grows */
   const near = (x, y, out = 0) => at((x * 560) / (560 - out), (y * 560) / (560 - out), out).slice(0, 2);
@@ -41,6 +41,8 @@ export function doorOn(c, at, { seam = 1, open = 0, hinge = 'right', handle = 0,
 
   if (light > 0) flat(0, 0, (q) => halo(q, 0, 20 * (1 - open), 150, PERSON.base, light * mix(0.3, 0.55, open) * blue));
   if (relief > 0) {
+    c.save();
+    c.globalAlpha *= lin(0, 0.3, relief); // it grows out of the shell, it does not lie on it from one picture to the next
     const frame = mixHex(tone.base, tone.dark, 0.9 * relief);
     form(c, box(-HALF - RIM, -HIGH - RIM, HALF + RIM, HIGH + GAP), mixHex(frame, SHELL.joint, 0.75 * blue));
     form(c, box(-HALF, -HIGH, HALF, HIGH + GAP), mixHex(tone.dark, SHELL.visor, relief));
@@ -50,8 +52,9 @@ export function doorOn(c, at, { seam = 1, open = 0, hinge = 'right', handle = 0,
     const outer = angle < Math.PI / 2 ? 1 : -1; // beyond a right angle we see the back of the leaf
     const onLeaf = (u, v, out = 0) => near(side * (HALF - u * cos + outer * out * sin), HIGH - v, u * sin + outer * out * cos);
     const toned = (dark, base, lit, share) => [dark, base, lit].map((colour, i) => mixHex(mixHex(tone.base, [tone.dark, tone.base, tone.light][i], 0.8 * relief), colour, share));
-    leaf(c, onLeaf, { blue: toned(DOOR.dark, DOOR.base, DOOR.lit, blue), brass: toned(P.g4, P.g3, P.g1, brass), handle, lamp: open > 0.05 ? light : 0 });
+    leaf(c, onLeaf, { blue: toned(DOOR.dark, DOOR.base, DOOR.lit, blue), brass: toned(P.g4, P.g3, P.g1, brass), handle, lever, lamp: open > 0.05 ? light : 0 });
     if (light > 0) gap(c, flat, near, { light: light * blue, shoes, open });
+    c.restore();
   }
   if (joint > 0 && blue < 1) seamLine(c, near, joint, tone, 1 - blue);
   if (label) namePlate(flat, -side * (HALF + 34), -42, label, light, tone);
@@ -60,7 +63,7 @@ export function doorOn(c, at, { seam = 1, open = 0, hinge = 'right', handle = 0,
 }
 
 /** The leaf: at(u, v, out) = u from the hinge, v above the threshold. lamp = warm light that falls on it from the room when it stands open */
-function leaf(c, at, { blue: [dark, base, lit], brass, handle, lamp }) {
+function leaf(c, at, { blue: [dark, base, lit], brass, handle, lever = 1, lamp }) {
   const quad = (u0, v0, u1, v1) => [at(u0, v1), at(u1, v1), at(u1, v0), at(u0, v0)];
   const across = (from, to, colour, alpha) => sh(...at(W * from, TALL / 2), ...at(W * to, TALL / 2), colour, alpha);
   const fromLeft = at(0, 0)[0] < at(W, 0)[0];
@@ -82,13 +85,13 @@ function leaf(c, at, { blue: [dark, base, lit], brass, handle, lamp }) {
   for (const v of [20, 88, 154]) form(c, quad(-1.4, v - 4.5, 1.6, v + 4.5), metal, sh(...at(1.6, v), ...at(-1.4, v), shade, 0.7));
   form(c, quad(W, 0, W + 2.4, TALL), lit); // the edge of the lock side
   // lever on its plate
-  const [u, v] = [W - 7, 77];
-  form(c, quad(u - 2.4, v - 12, u + 2.4, v + 7), metal, sh(...at(u, v + 7), ...at(u, v - 3), shine, 0.8), sh(...at(u, v - 12), ...at(u, v - 5), shade, 0.8));
+  const [u, v, k] = [W - 7, 77, lever];
+  form(c, quad(u - 2.4 * k, v - 12 * k, u + 2.4 * k, v + 7 * k), metal, sh(...at(u, v + 7 * k), ...at(u, v - 3 * k), shine, 0.8), sh(...at(u, v - 12 * k), ...at(u, v - 5 * k), shade, 0.8));
   const drop = 0.55 * handle;
-  const arm = (reach, high) => at(u - reach * Math.cos(drop) - high * Math.sin(drop), v - reach * Math.sin(drop) + high * Math.cos(drop), 3);
+  const arm = (reach, high) => at(u - k * (reach * Math.cos(drop) + high * Math.sin(drop)), v + k * (high * Math.cos(drop) - reach * Math.sin(drop)), 3);
   form(c, [arm(-1.8, 1.7), arm(12, 1.3), arm(13.6, 0.4), arm(13.4, -1), arm(12, -1.4), arm(-1.8, -1.7)], metal, sh(...arm(6, 1.8), ...arm(6, -0.6), shine, 0.9), sh(...arm(6, -1.8), ...arm(6, 0.2), shade, 0.8));
-  round(c, at, u, v, 2.9, metal, [shine, shade], 3);
-  form(c, quad(u - 0.7, v - 9.4, u + 0.7, v - 6.6), P.ink);
+  round(c, at, u, v, 2.9 * k, metal, [shine, shade], 3);
+  form(c, quad(u - 0.7 * k, v - 9.4 * k, u + 0.7 * k, v - 6.6 * k), P.ink);
   // spyhole
   round(c, at, W / 2, 124, 3.1, metal, [shine, shade]);
   round(c, at, W / 2, 124, 1.9, P.ink, [P.ultra, P.ink]);

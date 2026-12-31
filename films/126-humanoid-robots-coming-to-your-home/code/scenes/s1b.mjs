@@ -400,9 +400,9 @@ export default (T) => [
       k: 'fn', lead: 0.75, dur: 1.55, fn(ctx, u, before, after, t, s) {
         if (u <= 0) return before(ctx);
         if (u >= 1) return after(ctx);
-        const grow = q4(lin(0, 0.46, u));
-        const away = q4(lin(0.5, 1, u));
-        if (u < 0.48) theHelper(ctx, t, s, { shirtThere: u < 0.12 });
+        const grow = q4(lin(0, 0.45, u));
+        const away = q4(lin(0.36, 0.98, u));
+        if (u < 0.44) theHelper(ctx, t, s, { shirtThere: u < 0.12 });
         else bathroomTop(ctx, t, { ...s, a: s.r('1.63'), b: s.r('1.64') }, { curtain: 0 });
         const w = SHIRT.w * 0.92;
         const from = [SHIRT.x - w / 2, SHIRT.x + w / 2, SHIRT.y - 10, SHIRT.y + 1.4 * SHIRT.w];
@@ -426,9 +426,9 @@ export default (T) => [
     // the curtain runs across the picture and opens on the tub
     out: {
       k: 'fn', lead: 0.75, dur: 1.55, fn(ctx, u, before, after) {
-        const shut = q4(lin(0, 0.45, u));
-        const open = q4(lin(0.5, 1, u));
-        if (u < 0.48) before(ctx);
+        const shut = q4(lin(0, 0.44, u));
+        const open = q4(lin(0.32, 0.96, u));
+        if (u < 0.41) before(ctx);
         else after(ctx);
         if (u <= 0 || u >= 1) return;
         drape(ctx, mix(RAIL[0], -60, shut) - 140 * open, mix(RAIL[1], -80, open), -40, 1150, { closed: 1, folds: 6, t: 0, light: 'evening', cloth: CURTAIN, sway: 22 * Math.sin(Math.PI * u) });
@@ -564,10 +564,19 @@ function behindTheMirror(ctx, t, s) {
 function throughTheGlass(before, from, to) {
   return {
     k: 'fn', lead: 0.6, dur: 1.2, fn(ctx, u, _, b, t, s) {
-      if (u < 0.5) flyInto(ctx, from, s2(u * 2), (c) => before(c, t, s, u));
-      else flyInto(ctx, to, 1 - s2(u * 2 - 1), b);
-      const flash = Math.max(0, 1 - Math.abs(u - 0.5) / 0.22);
       const x = -700 + 3300 * lin(0.28, 0.72, u);
+      if (u < 0.65) flyInto(ctx, from, s2(lin(0, 0.5, u)), (c) => before(c, t, s, u));
+      if (u > 0.35) { // the light on the glass wipes the other side into the picture
+        ctx.save();
+        if (u < 0.65) {
+          ctx.beginPath();
+          for (const [px, py] of [[-60, -60], [x + 210, -60], [x - 150, H + 60], [-60, H + 60]]) ctx.lineTo(px, py);
+          ctx.clip();
+        }
+        flyInto(ctx, to, 1 - s2(lin(0.5, 1, u)), b);
+        ctx.restore();
+      }
+      const flash = Math.max(0, 1 - Math.abs(u - 0.5) / 0.22);
       form(ctx, [[x, -60], [x + 420, -60], [x + 60, H + 60], [x - 360, H + 60]], rgba('#fff6e0', 0.5 * flash));
     },
   };

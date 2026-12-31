@@ -1,6 +1,6 @@
 // The first half of the hook: H.01 to H.10. The things in it are drawn in lib/hook_parts.mjs.
 import { bk, c3o, kf, lin, mix, P, q4, ring, s2, spoken, type, words } from '../../../../bausatz/index.mjs';
-import { atTheBell, bathroom, bedroom, dive, hourBack, inTheDrop, pillsAndDoor, quietStreet, slits, stillThere, throughTheScrew, throughTheWardrobe, toTheBell, toTheBlind, toTheWardrobe } from '../lib/hook_parts.mjs';
+import { atTheBell, bathroom, bedroom, dive, hourBack, inTheDrop, pillsAndDoor, quietStreet, slits, stillThere, throughTheScrew, throughTheWardrobe, toTheBell, toTheBlind, toTheWardrobe, waving } from '../lib/hook_parts.mjs';
 import { joins } from '../lib/joins.mjs';
 
 // ── H.01 · he scrubs your bathroom window, and stops ──
@@ -63,7 +63,7 @@ export default (T) => [
   // ── H.06 · the pills in front of our nose, your daughter far behind them ──
   {
     id: 'H.06',
-    draw(ctx, t, s) { pillsAndDoor(ctx, t, { focus: down(t, s) }); },
+    draw(ctx, t, s) { pillsAndDoor(ctx, t, { focus: down(t, s), creep: onwards(t - s.a - 0.85) }); },
     out: {
       k: 'fn', lead: 0.72, dur: 1.15,
       fn(ctx, u, before, after, t, s) { toTheBlind(ctx, u, before, { rattle: t - s.b - 0.12 }); },
@@ -82,22 +82,23 @@ export default (T) => [
   {
     id: 'H.09',
     draw(ctx, t, s) {
-      const up = t - s.w('wave') + 0.12;
-      stillThere(ctx, t, { wave: bk(lin(0, 0.42, up), 1.4), sway: ring(up - 0.3, 1.9, 1.6), near: s2(lin(s.a, s.b + 1, t)) });
+      stillThere(ctx, t, { ...waving(t, s.w('wave')), near: s2(lin(s.a, s.b + 1, t)) });
     },
     out: joins['H.10'],
   },
 ];
-/** The sun goes out of the slits one after another, the camera draws back, the last screw pulls tight */
+/** The sun goes out of the slits one after another, and while it goes the metal gets its own light. The camera draws back, the last screw pulls tight */
 function blind(ctx, t, s) {
   const [see, gone, machine] = [s.w('see'), s.we('it'), s.w('machine')];
   const away = q4(lin(gone - 0.2, machine + 0.3, t));
   slits(ctx, {
     light: (i) => 1 - s2(lin(0, 0.3, t - see - ((gone - see - 0.3) * i) / 6)),
-    away, dark: 1 - s2(lin(gone - 0.1, machine + 0.2, t)), rattle: t - s.a - 0.12,
+    away, dark: 1 - s2(lin(gone - 0.45, machine + 0.05, t)), rattle: t - s.a - 0.12,
     screw: 0.12 + 0.88 * lin(machine - 0.1, machine + 0.45, t), sweep: mix(-1, 0.7, s2(lin(gone, s.b, t))),
   });
 }
+/** Seconds that a slow movement has run: starts softly, then goes on evenly */
+const onwards = (x, soft = 0.2) => (x <= 0 ? 0 : x < soft ? (x * x) / (2 * soft) : x - soft / 2);
 /** From the pills to the door at the end of the corridor, 0..1 */
 const down = (t, s) => 0.94 * q4(lin(s.w('daughter') - 0.3, s.w('daughter') + 0.7, t)) + 0.06 * lin(s.w('daughter'), s.b + 0.5, t);
 
@@ -106,7 +107,7 @@ function ringing(ctx, t, s, options) {
   const rang = s.w('rang');
   const press = s2(lin(rang - 0.06, rang + 0.05, t)) * (1 - 0.8 * s2(lin(rang + 0.42, rang + 0.65, t)));
   const finger = kf(t, [[s.a + 0.35, 0], [rang - 0.28, 0.93, q4], [rang - 0.12, 0.9, s2], [rang + 0.02, 1, s2], [rang + 0.42, 1, s2], [rang + 1, 0.9, s2]]);
-  atTheBell(ctx, t, { press, finger, rung: t > rang ? t - rang : null, lean: s2(lin(s.a - 0.35, s.a + 0.85, t)), reach: finger, near: s2(lin(s.a - 0.5, s.b + 0.4, t)), ...options });
+  atTheBell(ctx, t, { press, finger, rung: t > rang ? t - rang : null, lean: s2(lin(s.a + 0.3, s.a + 1, t)), reach: finger, near: s2(lin(s.a - 0.5, s.b + 0.4, t)), ...options });
 }
 
 /** You press the doors shut, they burst, the bed flies open, you shrug */

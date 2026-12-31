@@ -1312,11 +1312,11 @@ export function theVan(ctx, t, { gone = 0, dip = 0, driver = 0, door = 0, helper
       inside(c, rect(694, 332, 1128, 768), (q) => {
         form(q, rect(692, 330, 1130, 770), '#ffcf7a', orb(910, 440, 330, '#fff3cf', 0.95), sh(0, 770, 0, 600, '#c98a3e', 0.7));
         for (const y of [470, 600]) { form(q, rect(692, y, 1130, y + 12), '#a8662c'); for (let i = 0; i < 5; i++) form(q, (e) => e.roundRect(712 + i * 84, y - 66 + 10 * (i % 2), 66, 66 - 10 * (i % 2), 6), ['#2f55c4', '#5f86ea', '#7a5cc8'][(i + (y > 500 ? 1 : 0)) % 3], sh(712 + i * 84, y - 60, 750 + i * 84, y, '#cfe0ff', 0.6)); }
-        if (helper <= 0) roller(q, t, 0); // the helper waits behind it
         const x = 692 - 400 * door;
         form(q, rect(x, 330, x + 438, 770), '#cfd8f6', sh(x + 438, 0, x + 300, 0, '#ffe3a0', 0.7), sh(x, 0, x + 200, 0, '#ffffff', 0.5));
       });
       halo(c, 910, 640, 480, '#ffcf7a', 0.4 * door, { flat: 0.7 });
+      if (helper <= 0) inside(c, rect(Math.min(1128, 1130 - 400 * door), 332, 1128, 790), (q) => roller(q, t, 0)); // the helper waits behind the leaf
     }
     // the rear window
     if (texts > 0) inside(c, (q) => q.roundRect(188, 352, 392, 220, 18), (q) => {

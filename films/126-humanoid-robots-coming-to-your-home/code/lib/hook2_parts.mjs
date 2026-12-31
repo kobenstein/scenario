@@ -1,7 +1,11 @@
 // What the second half of the hook needs and nobody else has: the room round the giant with a camera that walks round him, and the light of a phone in the dark.
-import { art, canvas, clamp, form, H, halo, lin, memo, mix, mixHex, orb, P, plate, prng, rgba, s2, scaled, sh, soft, trace, type, W, withUnit } from '../../../../bausatz/index.mjs';
+import { art, canvas, clamp, form, freeze, H, halo, lin, memo, mix, mixHex, orb, P, plate, prng, rgba, s2, scaled, sh, soft, spline, trace, type, W, withUnit } from '../../../../bausatz/index.mjs';
 import { hull } from '../../../../bausatz/hands-shape.mjs';
+import { hand, handAt, handPath, POSE } from './hands.mjs';
+import { page } from './home_stage.mjs';
 import { PERSON } from './look.mjs';
+import { thread } from './robot_thread.mjs';
+import { goggles } from './things.mjs';
 
 // ── one lens for him and for the room he stands in ──
 /** The lens of giant() for everything else in his room. X to the right as he faces us, Y up is negative, Z in front of him, in his units. at(X, Y, Z) → [x, y, pixels per unit] */
@@ -64,6 +68,8 @@ export function towerRoom(ctx, lens, { pane = ['#1b3a9a', '#6f74c8'], glow = 1 }
   form(ctx, (c) => trace(c, corners), '#3c57a4', sh(0, away, 0, mix(away, near, 0.5), '#1d3276', 0.8));
 }
 
+/** The glass of the window, for darkness(): it keeps its own light */
+export const windowAt = (lens) => { const [a, b] = WALLS[0].window; const at = (X, Y) => lens.at(X, Y, WALLS[0].from[1]).slice(0, 2); return lens.depth(0, WALLS[0].from[1]) > -60 ? null : [at(a, -412), at(b, -412), at(b, -1214), at(a, -1214)]; };
 /** Where the empty socket is, for the light of the phone */
 export const socketAt = (lens) => lens.at(ROOM.side, -86, mix(-ROOM.side, ROOM.side, WALLS[1].socket));
 /** A socket as in the USA, both places empty */
@@ -84,16 +90,19 @@ function socket(ctx, lens, [X, Z], [X1, Z1]) {
 const [veilPicture, veil] = canvas();
 /**
  * Everything outside the light sinks into the dark: spots = [[x, y, r, how much 0..1], …], dark 0..1. The edge of the light is grain.
+ * by = 'source-over' lays the colour over the picture like a veil, 'multiply' takes light away: black stays black, and edges stay clear · except = [outline, share]: a window that keeps this much of its own light
  */
-export function darkness(ctx, spots, { dark = 0.86, colour = '#0a1038' } = {}) {
+export function darkness(ctx, spots, { dark = 0.86, colour = '#0a1038', by = 'source-over', except = null } = {}) {
   if (dark <= 0) return;
   veil.reset();
   veil.fillStyle = colour;
   veil.fillRect(0, 0, W, H);
   veil.globalCompositeOperation = 'destination-out';
+  if (except) form(veil, except[0], rgba('#000000', except[1]));
   for (const [x, y, r, much = 1] of spots) orb(x, y, r, '#000000', much, 0.42)(veil); // no translate here: the canvas library then cuts away what lies left of and above the origin
   ctx.save();
   ctx.globalAlpha *= dark;
+  ctx.globalCompositeOperation = by;
   ctx.drawImage(veilPicture, 0, 0);
   ctx.restore();
 }
@@ -415,7 +424,7 @@ function fan(c, x, y) {
   for (let i = 0; i < 4; i++) {
     c.save();
     c.translate(x, y);
-    c.rotate(0.35 + (i * Math.PI) / 2);
+    c.rotate(0.35 + (i * Math.PI) / 2 + 0.42);
     form(c, (q) => { q.moveTo(10, -16); q.bezierCurveTo(60, -96, 150, -92, 162, -40); q.bezierCurveTo(166, 4, 90, 26, 10, 16); q.closePath(); }, '#6b3350', sh(170, 0, 30, 0, '#ff9f52', i < 1 || i > 2 ? 0.9 : 0.35));
     c.restore();
   }
@@ -433,7 +442,10 @@ function fan(c, x, y) {
   c.stroke();
   c.restore();
   form(c, (q) => q.arc(x, y, 32, 0, 7), '#45204c', sh(x + 32, 0, x - 10, 0, '#ff9f52', 0.9));
-  form(c, [[x - 5, y + 30], [x + 7, y + 30], [x + 10, y + 178], [x - 2, y + 172]], '#ffd48a');
+  for (const [dx, long, colour] of [[-34, 176, '#c2563a'], [-8, 218, '#ffd48a']]) { // two ribbons, tied to the grille, limp
+    const line = spline([[x + dx, y + 150], [x + dx - 9, y + 150 + 0.4 * long], [x + dx + 6, y + 150 + 0.75 * long], [x + dx - 2, y + 150 + long]], 24, false);
+    form(c, [...line.map(([a, b]) => [a - 7, b]), ...line.map(([a, b]) => [a + 7, b + 5]).reverse()], colour);
+  }
 }
 /** A sign with a lamp in it */
 function lightBox(c, x, y, on) {
@@ -444,6 +456,118 @@ function lightBox(c, x, y, on) {
   form(c, (q) => q.roundRect(x - w / 2, y - h / 2, w, h, 20), '#1c0f3c');
   form(c, (q) => q.roundRect(x - w / 2 + 15, y - h / 2 + 15, w - 30, h - 30, 10), mixHex('#743a48', '#ffbd62', lit), orb(x, y, 520, '#ffe9b0', 0.9 * on), sh(0, y + h / 2, 0, y - 10, '#d8702f', 0.6 * on));
   type(c, 'OVERHEATED', x + 6, y + 37, { size: 102, font: 'sans', weight: 800, sp: 11, align: 'center', color: mixHex('#2f1138', '#3a0f2e', lit) });
+}
+
+// ── what lies on the table of the hot room ──
+/** Goggles and gloves as somebody dropped them. The gloves lie flat, their cuffs stand open towards us: nobody is in them. The rising hands of light start from the same places. */
+export const LAID = {
+  goggles: { x: 520, y: 738, size: 460, roll: -9 },
+  size: 384,
+  cuff: 0.76, // from the middle of the palm to the open end
+  gloves: [
+    { side: 'left', x: 1035, y: 772, yaw: 172, pitch: -20, roll: -52, pose: { ...POSE.relaxed, thumb: [30, 16, 10, 20, 16], index: [9, 3, 14, 10], middle: [2, 0, 9, 8], ring: [-4, 8, 30, 18], little: [-15, 3, 16, 12] } },
+    { side: 'right', x: 1478, y: 748, yaw: 188, pitch: -20, roll: 22, pose: { ...POSE.relaxed, thumb: [18, 26, 10, 26, 20], index: [5, 10, 34, 20], middle: [1, 2, 12, 10], ring: [-6, 1, 8, 8], little: [-17, 8, 24, 16] } },
+  ],
+};
+const CLOTH = ['#343f96', '#ffb377', '#1a1650']; // night blue in the light of the hot room
+const SHADE = '#1c0f3c';
+/** Where the open end of a glove lies */
+export const cuffOf = ({ x, y, roll }) => { const down = (roll * Math.PI) / 180; return [x - LAID.cuff * LAID.size * Math.sin(down), y + LAID.cuff * LAID.size * Math.cos(down), down]; };
+/** Smoke in one slow ribbon */
+function smoke(c, x, y, t, { high = 500, much = 1 } = {}) {
+  if (much <= 0) return;
+  for (let i = 0; i < 16; i++) {
+    const v = (i / 16 + t * 0.21) % 1;
+    halo(c, x + (8 + 62 * v) * Math.sin(5.2 * v - t * 1.6) + 40 * v, y - high * v ** 0.9, 20 + 80 * v, '#f0c9b0', 0.36 * much * Math.sin(Math.PI * v) ** 0.8, { grain: 0.5 });
+  }
+}
+/** gone 0..1 = everything slides out of the picture below us · fill 0..1 = light runs into the gloves from the fingertips, the hands of light rise out of them · heat 0..1 = smoke over the goggles */
+export function onTheTable(c, t, { gone = 0, fill = 0, heat = 1 } = {}) {
+  const g = LAID.goggles;
+  const away = 700 * gone;
+  const [x, y, turned] = [g.x, g.y + away, (g.roll * Math.PI) / 180];
+  if (y < H + 0.5 * g.size) {
+    const [sheet, q] = page('hook2 goggles on the table');
+    const loop = spline([[-440, -20], [-640, -110], [-600, -290], [-260, -370], [200, -372], [560, -300], [640, -130], [440, -30]], 80, false);
+    const band = (colour, width, dx, dy) => { q.save(); q.translate(dx, dy); q.strokeStyle = colour; q.lineWidth = width; q.beginPath(); trace(q, loop, false); q.stroke(); q.restore(); };
+    form(q, (e) => e.ellipse(x - 0.055 * g.size, y + 0.235 * g.size, 0.55 * g.size, 0.085 * g.size, turned, 0, 7), rgba(SHADE, 0.55));
+    q.save(); // the strap lies in a loop behind the frame
+    q.translate(x, y);
+    q.rotate(turned);
+    q.scale(g.size / 960, g.size / 960);
+    q.lineCap = 'round';
+    band(rgba(SHADE, 0.5), 66, -22, 30);
+    band('#171747', 70, 0, 0);
+    band(CLOTH[0], 52, 3, -8);
+    q.restore();
+    c.drawImage(sheet, 0, 0);
+    const [frame, e] = page('hook2 goggles in warm light');
+    goggles(e, x, y, g.size, { strap: 'none', l: 0.1, r: 1, top: 0.4, shade: 0.9, roll: g.roll });
+    e.globalCompositeOperation = 'source-atop';
+    form(e, [[0, 0], [W, 0], [W, H], [0, H]], null, sh(x + 0.56 * g.size, y - 60, x + 0.24 * g.size, y + 10, '#ffae6a', 0.8), sh(x - 0.5 * g.size, y + 40, x - 0.1 * g.size, y, '#1a1246', 0.55));
+    c.drawImage(frame, 0, 0);
+    smoke(c, x + 60, y - 0.2 * g.size, t, { much: heat * (1 - lin(0, 0.4, gone)) });
+  }
+  if (away > 420) return;
+  const laid = LAID.gloves.map((lying) => {
+    const glove = { ...lying, y: lying.y + away };
+    const [cx, cy, down] = cuffOf(glove);
+    return { ...glove, cx, cy, down, options: { kind: 'human', plain: true, girth: 1.14, look: { skin: CLOTH, coat: CLOTH }, sleeve: 30, side: glove.side, yaw: glove.yaw, pitch: glove.pitch, roll: glove.roll, pose: glove.pose, elbow: [cx, cy], l: 0.1, r: 1, top: 0.35, shade: 0.9 } };
+  });
+  const tip = handAt(laid[0].x, laid[0].y, LAID.size, laid[0].options).index;
+  if (gone < 0.3) thread(c, [760, 1200], tip, { t, slack: 0.2, sway: 2, width: 4.6, glow: mix(0.45, 1, fill) * (1 - gone / 0.3) }); // the end of the thread we came along
+  for (const { x: px, y: py, cx, cy, down, options } of laid) {
+    c.save();
+    c.globalAlpha *= 0.55;
+    form(c, handPath(px - 0.05 * LAID.size, py + 0.045 * LAID.size, LAID.size, options), SHADE);
+    c.restore();
+    hand(c, px, py, LAID.size, options);
+    const mouth = (grow) => (e) => e.ellipse(cx, cy, (0.196 + grow) * LAID.size, (0.07 + grow) * LAID.size, down, 0, 7);
+    form(c, mouth(0), '#6a5fb4');
+    form(c, mouth(-0.017), '#0b0e30');
+  }
+  if (fill > 0 && !gone) lightHands(c, laid.map(({ x: px, y: py, options }) => ({ x: px, y: py, size: LAID.size, options })), { run: fill, glow: fill });
+}
+
+// ── hands of light ──
+const SHINE = ['#ffab45', '#ffe9ae', '#e0692a'];
+/** A soft light inside a shape, smooth, with a little grain in it */
+const warm = (x, y, r, colour, alpha) => (q) => {
+  const g = q.createRadialGradient(x, y, 0, x, y, r);
+  for (const [at, share] of [[0, 1], [0.35, 0.82], [0.7, 0.3], [1, 0]]) g.addColorStop(at, rgba(colour, alpha * share));
+  q.fillStyle = g;
+  q.fillRect(x - r, y - r, 2 * r, 2 * r);
+  orb(x, y, 0.9 * r, colour, 0.35 * alpha)(q);
+};
+/**
+ * Hands made of light: white-hot in the palm and in the fingertips, towards the arm they come apart in grain, their shine lies on what is round them.
+ * list = [{ x, y, size, options, fade }], options of hand(), fade = [from, to] in hand lengths below the wrist where they end · run 0..1 = how far the light has come from the fingertips to the arm · glow = how far it shines
+ */
+export function lightHands(ctx, list, { run = 1, glow = 1 } = {}) {
+  if (run <= 0) return;
+  list.forEach(({ x, y, size, options, fade = [-0.06, 0.62] }, i) => {
+    const [sheet, q] = page(`hook2 hand of light ${i}`);
+    const look = { ...options, kind: 'human', plain: true, girth: 1.06, sleeve: false, look: { skin: SHINE, coat: SHINE } };
+    const place = handAt(x, y, size, look);
+    const tips = ['thumb', 'index', 'middle', 'ring', 'little'].map((name) => place[name]);
+    const [px, py] = place.palm;
+    hand(q, x, y, size, look);
+    q.globalCompositeOperation = 'source-atop';
+    const all = [[0, 0], [W, 0], [W, H], [0, H]];
+    form(q, all, null, warm(px, py, 0.6 * size, '#fff0c2', 0.85), ...tips.map(([a, b]) => warm(a, b, 0.21 * size, '#fffaea', 1)));
+    const [wx, wy] = place.wrist;
+    const [ex, ey] = options.elbow;
+    const long = Math.hypot(ex - wx, ey - wy) || 1;
+    const along = (far) => [wx + ((ex - wx) / long) * far * size, wy + ((ey - wy) / long) * far * size];
+    const front = run < 1 ? mix(-1.3, fade[1], run) : fade[1]; // so far the light has come
+    const [gone, m] = page('hook2 hand of light, gone'); // painted apart: the canvas cuts off a turned shading that erases
+    form(m, all, null, sh(...along(front), ...along(Math.min(fade[0], front - 0.16)), '#000000', 1));
+    q.globalCompositeOperation = 'destination-out';
+    q.drawImage(gone, 0, 0);
+    halo(ctx, px, py - 0.1 * size, 1.05 * size, P.amber, 0.34 * glow);
+    for (const [a, b] of tips) halo(ctx, a, b, 0.26 * size, '#ffcf7a', 0.32 * glow * lin(0, 0.3, run));
+    ctx.drawImage(sheet, 0, 0);
+  });
 }
 
 // ── your bath as a doll's house, far below ──
@@ -488,7 +612,12 @@ export function dollHouse(ctx, lens, { walls = 1, wood = 0, him, you }) {
     const lid = ['#34489f', '#40479c', '#2d4092'][Math.floor(tone * 3)];
     box(X, Z, w, d, -top, 0, ['#1b2a78', '#152267', lid], sh(...at(X - w, -top, Z + d), ...at(X + w * 0.4, -top, Z - d * 0.4), '#8a78c8', 0.7));
     box(X + w * 0.3, Z - d * 0.2, 90, 90, -top - 160, -top, ['#1b2a78', '#152267', '#5a62b8']);
-    if (tone > 0.62) halo(ctx, ...at(X - w * 0.4, -top, Z + d * 0.2), 260 * lens.k, P.amber, 0.7);
+    if (tone > 0.62 && lens.depth(X, Z) < 500) { // somebody is still up there: a window in the roof, none of them close to us
+      const [a, b] = [X - w * 0.4, Z + d * 0.2];
+      form(ctx, flatOn([[a - 96, b - 70], [a + 96, b - 70], [a + 96, b + 70], [a - 96, b + 70]], -top), '#ffd88a');
+      form(ctx, flatOn([[a - 5, b - 70], [a + 5, b - 70], [a + 5, b + 70], [a - 5, b + 70]], -top), '#a8643c');
+      halo(ctx, ...at(a, -top, b), 250 * lens.k, P.amber, 0.5);
+    }
   }
   // the floor
   const { side, high, sill, thick } = DOLL;
@@ -591,26 +720,42 @@ export function wallCut(ctx, x, hole, w = 460) {
 
 // ── the goggles, from inside ──
 const LENS = { off: 0.2432, down: -0.0148, rx: 0.1977, ry: 0.1658 }; // where goggles() has its two glasses, as a share of its size
-/** Outline of the opening of goggles() at (x, y, size): two glasses, joined 0..1 = the bridge between them is gone, only a notch for the nose stays */
+/** The larger of two heights, and where they meet the corner is filled like the neck between two drops */
+const fillet = (a, b, k) => Math.max(a, b) + (k > 0 ? (Math.max(k - Math.abs(a - b), 0) / k) ** 2 * (k / 4) : 0);
+/** Outline of the opening of goggles() at (x, y, size): two glasses, joined 0..1 = they run into each other like two drops, only a notch for the nose stays */
 export function openingPath(c, x, y, size, joined) {
-  const cy = y + LENS.down * size;
+  const [cy, w, rx, ry] = [y + LENS.down * size, LENS.off * size, LENS.rx * size, LENS.ry * size];
   for (const side of [-1, 1]) {
-    const cx = x + side * LENS.off * size;
-    const line = Array.from({ length: 64 }, (_, i) => {
+    trace(c, Array.from({ length: 64 }, (_, i) => {
       const angle = (i / 64) * 2 * Math.PI;
       const soft = (value) => Math.sign(value) * Math.abs(value) ** 0.8;
-      return [cx + LENS.rx * size * soft(Math.cos(angle)), cy + LENS.ry * size * soft(Math.sin(angle))];
-    });
-    trace(c, line);
+      return [x + side * w + rx * soft(Math.cos(angle)), cy + ry * soft(Math.sin(angle))];
+    }));
   }
   if (joined <= 0) return;
-  const [up, low, w] = [cy - 0.998 * LENS.ry * size * joined, cy + 0.6 * LENS.ry * size * joined, LENS.off * size];
-  c.moveTo(x - w, up);
-  c.lineTo(x + w, up);
-  c.lineTo(x + w, cy + 0.9 * LENS.ry * size * joined);
-  c.bezierCurveTo(x + 0.3 * w, cy + 0.9 * LENS.ry * size * joined, x + 0.2 * w, low, x, low);
-  c.bezierCurveTo(x - 0.2 * w, low, x - 0.3 * w, cy + 0.9 * LENS.ry * size * joined, x - w, cy + 0.9 * LENS.ry * size * joined);
-  c.closePath();
+  const k = 0.4 * Math.min(1, 5 * joined);
+  const column = (i) => {
+    const across = i / 20 - 1; // −1..1 from the middle of one glass to the middle of the other
+    const glass = Math.max(0, 1 - Math.abs(((1 - Math.abs(across)) * w) / rx) ** 2.5) ** 0.4;
+    return [x + across * w, fillet(glass, 0.998 * joined, k * (1 - joined)), fillet(glass, mix(0.58, 0.9, s2(lin(0, 0.8, Math.abs(across)))) * joined, k * (1 - 0.3 * joined))];
+  };
+  const columns = Array.from({ length: 41 }, (_, i) => column(i));
+  trace(c, [...columns.map(([a, up]) => [a, cy - Math.min(0.998, up) * ry]), ...columns.map(([a, , low]) => [a, cy + Math.min(0.998, low) * ry]).reverse()]);
+}
+/** The dark rim round that opening, everywhere equally wide */
+export function openingRim(ctx, x, y, size, joined) {
+  const [ring, c] = page('hook2 rim of the opening');
+  c.strokeStyle = '#0c1238';
+  c.lineWidth = 0.0354 * size;
+  c.lineJoin = 'round';
+  c.beginPath();
+  openingPath(c, x, y, size, joined);
+  c.stroke();
+  c.globalCompositeOperation = 'destination-out';
+  c.beginPath();
+  openingPath(c, x, y, size * 0.9995, joined);
+  c.fill();
+  ctx.drawImage(ring, 0, 0);
 }
 
 // ── a house in San Francisco, straight from the front ──
@@ -676,7 +821,7 @@ const fogBank = (i) => art(`sf fog ${i}`, 1900, 620, (c) => {
   for (const [row, colour, lit] of [[0, '#8f8bcb', '#c9bce2'], [1, '#aaa2d6', '#e6d3e4'], [2, '#c3b7df', '#f6e4e2']]) {
     const billows = Array.from({ length: 17 }, (_, k) => {
       const u = (k + 0.5 * random()) / 16.5;
-      return [130 + 1640 * u, 300 + 90 * row - 120 * Math.sin(Math.PI * u) * (0.6 + 0.4 * random()), (70 + 62 * random()) * (0.35 + 0.65 * Math.sin(Math.PI * clamp(u, 0.04, 0.96)))];
+      return [130 + 1640 * u, 300 + 90 * row - 120 * Math.sin(Math.PI * u) * (0.6 + 0.4 * random()), (74 + 58 * random()) * (0.72 + 0.28 * Math.sin(Math.PI * clamp(u, 0.04, 0.96)))]; // never so small that one floats alone
     });
     form(c, (q) => {
       for (const [x, y, r] of billows) { q.moveTo(x + r, y); q.arc(x, y, r, 0, 7); }
@@ -685,14 +830,14 @@ const fogBank = (i) => art(`sf fog ${i}`, 1900, 620, (c) => {
       q.lineTo(1640, 600);
       q.lineTo(260, 600);
       q.closePath();
-    }, colour, sh(0, 130 + 90 * row, 0, 360 + 90 * row, lit, 0.9));
+    }, colour, sh(0, 44 + 90 * row, 0, 420 + 90 * row, lit)); // it begins above the highest billow: where a shading begins inside a shape, a hairline runs through it
   }
 });
 /** window(ctx, { w, h }) paints into the bright window, origin in its middle · fog 0..1 · words(ctx) paints on the blind wall */
 export function sanFrancisco(ctx, { t, fog = 1, inside, words }) {
   ctx.drawImage(sfPicture(), -SF.shift[0], -SF.shift[1], ...SF.size);
   const { x, y, w, h } = BAY;
-  const banks = [[1, 2350, 1020, -30, 1, 1], [0, 1330, 1075, 24, 1, 1.15], [2, 1900, 1140, 46, 1, 1.35], [0, 1540, 210, 26, 0.75, 0.62]];
+  const banks = [[1, 2350, 1020, -30, 1, 1], [0, 1330, 1075, 24, 1, 1.15], [2, 1900, 1140, 46, 1, 1.35], [0, 1540, 210, 26, 0.92, 0.62]];
   const drift = ([i, x0, y0, speed, alpha, size]) => {
     ctx.save();
     ctx.globalAlpha *= alpha * fog;
