@@ -1,14 +1,15 @@
 // Hook, 0:00 to 1:29: everything hangs on a paycheck, three machines get one task, and it might end in a no.
 import { form, H, lin, mix, q4, rgba, sh, W } from '../../../../bausatz/index.mjs';
-import { comeOut, dive, push } from '../lib/signs.mjs';
+import { comeOut, dive, push, pushed } from '../lib/signs.mjs';
 import { carried as hallCarries, hallShot, offices, stripOutline, towerHalf } from '../lib/hook_office.mjs';
 import { bandShot, domeOutline, lecternShot, mathField } from '../lib/hook_money.mjs';
 import { boardsOpen, gymShot, peepholeShot, sheetOutline } from '../lib/hook_trial.mjs';
-import { benchShot, essayOutline, essayRect, streetShot } from '../lib/hook_task.mjs';
-import { clapper, counterShot, droppedOutline, droppedRect, excusesShot, lensShot, noShot, ribbonsClose, SET_LAMP, threadsToBars } from '../lib/hook_no.mjs';
+import { benchShot, boardOutline, essayOutline, essayRect, streetShot } from '../lib/hook_task.mjs';
+import { boardFalls, clapper, counterShot, excusesShot, lensShot, noShot, ribbonsClose, SET_LAMP, threadsToBlind } from '../lib/hook_no.mjs';
 import { lampAlong } from '../lib/s1_bill.mjs';
 import { abyssShot, amountBox, carried as skyCarries, checkShot, firstCheck, highCheck } from '../lib/hook_sky.mjs';
 
+const BENCH_PUSH = [0.155, [1000, 400]];
 export default (T) => {
   const G = (phrase, after) => T.G(phrase, 0, after);
   const learn = { once5: G('learned', 14), learned: T.GE('learned yours', 0, 14), everywhere: G('everywhere', 14), once: G('once.', 17), half: G('half', 21), a6: G('Dario', 18), built: G('built', 18) };
@@ -22,10 +23,10 @@ export default (T) => {
     { id: 'H.12', draw: peepholeShot, out: { k: 'fn', lead: 0.5, dur: 1.25, fn: boardsOpen } },
     { id: 'H.13', draw: gymShot, out: dive({ shape: (t, s) => sheetOutline(t, s), rect: (t, s) => { const [[x, y], [x1], [, y2]] = sheetOutline(t, s); const w = ((y2 - y) * 16.4) / 9; return [(x + x1) / 2 - w / 2, (y + y2) / 2 - w * 0.28125, w]; }, lead: 0.65, dur: 1.4 }) },
     { id: 'H.16', draw: streetShot, out: comeOut({ shape: essayOutline, rect: essayRect, lead: 0.4, dur: 0.95 }) },
-    { id: 'H.18', draw: push(benchShot, 0.155, [1000, 400]), out: comeOut({ shape: droppedOutline, rect: droppedRect, lead: 0.6, dur: 1.15 }) },
+    { id: 'H.18', draw: push(benchShot, ...BENCH_PUSH), out: { k: 'fn', lead: 0.6, dur: 1.15, fn: boardFalls((t, s) => pushed(boardOutline, ...BENCH_PUSH, t, s)) } },
     { id: 'H.21', draw: excusesShot, out: { k: 'fn', lead: 0.55, dur: 1.25, fn: ribbonsClose } },
     { id: 'H.23', draw: push(noShot, 0.11, [960, 420]), out: (to) => comeOut({ shape: (t) => highCheck(t, to.s), rect: (t) => { const [[x, y], [x1], [, y2]] = highCheck(t, to.s); const w = (x1 - x) * 1.5; return [(x + x1) / 2 - w / 2, (y + y2) / 2 - w * 0.215, w]; }, lead: 0.5, dur: 1.2 }) },
-    { id: 'H.24', draw: abyssShot, out: { k: 'fn', lead: 0.75, dur: 0.85, fn: threadsToBars } },
+    { id: 'H.24', draw: abyssShot, out: { k: 'fn', lead: 0.75, dur: 0.85, fn: threadsToBlind } },
     { id: 'H.26', draw: counterShot, out: { k: 'fn', lead: 0.1, dur: 0.85, fn: clapper } },
     { id: 'H.27', draw: lensShot, out: { k: 'fn', lead: 0.65, dur: 1.45, fn: lampAlong(SET_LAMP) } },
   ];

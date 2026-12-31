@@ -1,6 +1,6 @@
 // S.44: everybody comes on their own accord: the hall from outside in the morning light, people stream towards the open gate from all sides, and you walk in with them. S.45: you pull a number, and it is the first one.
 import { art, form, halo, LOOK, orb, P, personF, personS, prng, rgba, sh, stage, STRIDE, type } from '../../../../bausatz/index.mjs';
-import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
+import { hand, handAt, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { folk } from './s6_parts.mjs';
 import { crowd, WHO } from './signs.mjs';
 import { DAWN, DAWN_STOPS, filmed, glow, ground, inside, lin, mix, motes, placed, PRINT, rect, settle, stroke, track, WARM_STOPS } from './sb_parts.mjs';
@@ -72,7 +72,7 @@ const CROWD = (() => {
 })();
 const STEPS = 12;
 /** Somebody small who walks, one of STEPS pictures. way 'away' | 'left' | 'right' */
-function walker(ctx, x, y, h, who, way, phase) {
+function walker(ctx, x, y, h, who, way, phase, seen = 1) {
   const step = Math.floor((((phase % 1) + 1) % 1) * STEPS);
   const den = h > 230 ? 0.55 : 0.3;
   const picture = art(`129k walker ${who} ${way} ${step} ${den}`, 640, 1080, (c) => {
@@ -80,7 +80,15 @@ function walker(ctx, x, y, h, who, way, phase) {
     const how = { t: 0, ...(who % 2 ? folk(who) : crowd(who)), ph: step / STEPS, amp: 0.9, shade: 0.6 };
     if (way === 'away') personF(c, 0, 0, 1000, { ...how, back: 1, l: 0.15, r: 1 }); else personS(c, 0, 0, 1000, { ...how, flip: way === 'left', l: way === 'left' ? 1 : 0.1, r: way === 'left' ? 0.1 : 1, front: way === 'left' ? 0 : 1 });
   }, den);
-  ctx.drawImage(picture, x - 0.32 * h, y - 1.04 * h, 0.64 * h, 1.08 * h);
+  const place = [x - 0.32 * h, y - 1.04 * h, 0.64 * h, 1.08 * h];
+  if (seen < 1) { // in the gate they take on the colour of the light, nobody ever shines through them
+    const lit = art(`129k lit ${who} ${way} ${step} ${den}`, 640, 1080, (c) => { c.drawImage(picture, 0, 0, 640, 1080); c.globalCompositeOperation = 'source-in'; c.fillStyle = '#fbe0a4'; c.fillRect(0, 0, 640, 1080); }, den);
+    ctx.globalAlpha = Math.min(1, seen * 3);
+    ctx.drawImage(lit, ...place);
+    ctx.globalAlpha = Math.min(1, seen * 1.2);
+  }
+  ctx.drawImage(picture, ...place);
+  ctx.globalAlpha = 1;
 }
 const shadowOf = (ctx, x, y, h, a = 0.4) => form(ctx, [[x - 0.08 * h, y], [x + 0.09 * h, y], [x - 0.75 * h, y + 0.42 * h], [x - 1.0 * h, y + 0.4 * h]], rgba('#2a1f4c', a));
 /** You come from the front and are over the threshold on „morning“ */
@@ -117,9 +125,8 @@ export const gateShot = filmed(track((s) => [
     const h = 1.72 * S.k(Z);
     const side = Math.abs(from[0] - end) > 1.35 * Math.abs(from[1]);
     shadowOf(ctx, x, y, h);
-    ctx.globalAlpha = lin(0.45, -0.1, Z); // they melt into the light of the hall
-    walker(ctx, x, y, h, who, side ? (from[0] > 0 ? 'left' : 'right') : 'away', walked / (STRIDE * 1.72) + phase);
-    ctx.globalAlpha = 1;
+    const seen = lin(0.29, -0.75, Z); // they melt into the light of the hall
+    walker(ctx, x, y, h, who, side ? (from[0] > 0 ? 'left' : 'right') : 'away', walked / (STRIDE * 1.72) + phase, seen);
   }
   if (!drawn) you();
   motes(ctx, t, { x: 1200, y: 500, w: 1300, h: 700, count: 26, seed: 61, a: 0.5, r: 4 });
@@ -160,11 +167,12 @@ export const ticketShot = filmed(track((s) => [[s.a - 0.8, 960, 470, 1.0], [s.w(
   for (const [a, b] of [[[250, 690], [560, 736]], [[560, 736], [820, 770]], [[-190, 660], [250, 690]]]) stroke(ctx, [a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 84 + 5 * Math.sin(t * 1.6)], b], '#6a3a5c', 15, { smooth: 24 });
   form(ctx, rect(SLOT.x - 40, SLOT.y - 40, 80, 460), '#4a2f40', sh(SLOT.x + 50, 0, SLOT.x - 30, 0, '#e6a870', 0.7));
   const { x, y, w } = strip(t, s);
-  form(ctx, rect(x - w / 2 - 16, Math.max(SLOT.y, y) + 18, w, Math.max(0, y + w * 1.22 - SLOT.y)), rgba('#120d22', 0.4));
+  const lets = settle(s.b - 0.52, s.b - 0.05, t); // your hand lets go of it and sinks out of the picture
+  form(ctx, rect(x - w / 2 - 16, Math.max(SLOT.y, y) + 18, w, Math.max(0, y + w * 1.22 - SLOT.y)), rgba('#120d22', 0.4 * (1 - lin(0, 0.35, lets))));
   const size = 520;
-  const how = { look: LOOK.yellow, pose: POSE.pinch, yaw: 42, pitch: 2, roll: -58, l: 0.25, r: 1, top: 0.5, shade: 0.75 };
-  const own = handAt(0, 0, size, how);
-  const at = [x + 0.44 * w - (own.index[0] + own.thumb[0]) / 2, y + TICKET.h * 0.8 - (own.index[1] + own.thumb[1]) / 2];
+  const how = { look: LOOK.yellow, pose: mixPose(POSE.pinch, POSE.relaxed, lin(0, 0.4, lets)), yaw: 42, pitch: 2, roll: -58, l: 0.25, r: 1, top: 0.5, shade: 0.75 };
+  const own = handAt(0, 0, size, { ...how, pose: POSE.pinch });
+  const at = [x + 0.44 * w - (own.index[0] + own.thumb[0]) / 2 + 420 * lets, y + TICKET.h * 0.8 - (own.index[1] + own.thumb[1]) / 2 + 560 * lets];
   const arm = { ...how, elbow: [at[0] + 900, at[1] + 760] };
   hand(ctx, ...at, size, { ...arm, only: 'behind' });
   if (!ticketShot.gone) inside(ctx, rect(0, SLOT.y - 2, 2300, 1400), (c) => ticket(c, x, y, w));

@@ -97,10 +97,10 @@ export function yearsShot(ctx, t, s) {
   // the number in the sky
   const go = settle(s.r('S.66') - 0.15, s.r('S.66') + 0.35, t);
   if (go < 1) {
-    ctx.save(); ctx.translate(0, -420 * go);
-    const list = [['ABOUT', s.w('about') - 0.08], ['80', s.w('eighty') - 0.08], ['YEARS', s.w('years') - 0.08]];
-    ctx.save(); ctx.translate(520, 170); ctx.scale(1, 0.34); glow(ctx, 0, 0, 760, '#2a2458', 0.75 * settle(list[0][1] - 0.1, list[0][1] + 0.5, t)); ctx.restore(); // the sky is calmer behind the words
-    let x = 120;
+    ctx.save(); ctx.globalAlpha *= 1 - settle(0, 0.75, go); ctx.translate(0, -70 * go);
+    const list = [['ABOUT', Math.max(s.a + 0.3, s.w('about') - 0.08)], ['80', s.w('eighty') - 0.08], ['YEARS', s.w('years') - 0.08]];
+    ctx.save(); ctx.translate(600, 170); ctx.scale(1, 0.34); glow(ctx, 0, 0, 760, '#2a2458', 0.75 * settle(list[0][1] - 0.1, list[0][1] + 0.5, t)); ctx.restore(); // the sky is calmer behind the words
+    let x = 200; // clear of the door frame it is seen through at first
     for (const [text, from] of list) { const size = text === '80' ? 230 : 104; const share = lin(from, from + 0.3, t); if (share > 0) type(ctx, text, x, 226 + 26 * (1 - share) ** 3, { size, color: text === '80' ? '#ffe9b0' : '#fff6e0', a: Math.min(1, share * 1.6) }); x += text === '80' ? 226 : 294; }
     ctx.restore();
   }

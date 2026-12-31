@@ -39,3 +39,7 @@
 **Nach Kritik H** (Sekunden) 5.116 Schritte 1107,6 bis 1109,7, Schulterzucken 1110,0 · 5.120 Fäuste 1122,7, Stampfen bis 1123,8 · 5.121 Taschen fallen 1125,2 und 1125,35 (Aufprall je 0,4 später), Münzen 1126,5 bis 1127,9 · 6.14 F vom Haken 1160,85 · 6.23 Schlüssel hält 1182,8, Tasche 1183,3, Tuch ab 1183,5, Glanz 1184,1 · 6.31 Schild fällt 1197,6 · 6.32 Auftauchen 1198,1, Bisse 1198,66 / 1199,08 / 1199,5 · 6.36 Wasser und Seil 1210,1 bis 1212, Ente · 6.39 Blase platzt 1221,13 · 6.41 Türen und Schritte ab 1228,0
 
 **Nach Kritik J** S.28 Spiegel ein 24:09,7 und aus 24:10,7 · S.32 Zimmertür zu 24:22,4 · S.41 Laptop und Scheibe 24:52,4 bis 24:52,9
+
+**Nach Kritik A (Runde 2)** H.06 ab „half“ drei Halte einer Maschine am Seil, je 0,42 s · H.12 Klopfen 0,42 s vor dem Satz, dann „start“, „building“, „week“ · H.13 Lampen „So I ran“, 0,12 s vor und 0,36 s nach „experiment“ · H.19 „mechanic“ Hand auf Papier · H.20 auf H.21 Werkbank weg, Klemmbrett landet · H.25 auf H.26 Lamellen, Klingel; „checked“ Ducken · 1.04 „starts“ Motor · 1.04 auf 1.05 drei Fronten fallen · 1.10 auf 1.11 Bühne sinkt, Gold steigt
+
+**Nach Kritik K** Dichtung fällt in die Hand 25:01,5 · Lämpchen sinkt zweimal 25:17,9 bis 25:18,7 · Laternen 25:29 bis 25:30,3 · Haustür ab 25:31,8 · Messingbogen 26:11,5 bis 26:12 · Bleistift 26:30,1 bis 26:31,3, Farbe bis 26:32,5, Licht bis 26:33,3

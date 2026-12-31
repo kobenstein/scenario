@@ -41,7 +41,7 @@
 "dur": 4.45,
 "text": "But once a machine has learned yours, it could be doing it everywhere at once.",
 "type": "E",
-"picture": "⇐ die Schrift auf dem Scheck wird ein Raster aus Bürofenstern: Eine Cyan-Scheibe lernt an deinem Tisch, auf „everywhere at once“ leuchtet dieselbe Scheibe an tausend Tischen bis zum Horizont, die gelben Punkte davor gehen beiseite",
+"picture": "⇐ die Schrift auf dem Scheck wird ein Raster aus Bürofenstern: Eine Cyan-Scheibe lernt an deinem Tisch, auf „everywhere at once“ leuchtet sie an tausend Tischen bis zum Horizont; ihr Licht liegt auf dem Boden, dein Schatten fällt nach vorn",
 "mark": "N*"
 },
 {
@@ -50,7 +50,7 @@
 "dur": 7.67,
 "text": "Dario Amodei, whose company built Claude, warns that half of all entry-level office jobs could be gone by twenty thirty.",
 "type": "E",
-"picture": "⇐ Die Tischreihen kippen hoch und sind die Etagen eines Bürohochhauses im Schnitt. Text: DARIO AMODEI · ANTHROPIC, WHICH BUILT CLAUDE. Auf „built“ kommt die Claude-Figur davor, ab „half“ wird unten Etage um Etage dunkel; Marke: ENTRY-LEVEL OFFICE JOBS · COULD BE GONE · BY 2030",
+"picture": "⇐ Die Tischreihen kippen hoch und sind die Etagen eines Bürohochhauses im Schnitt. Text: DARIO AMODEI · ANTHROPIC, WHICH BUILT CLAUDE. Auf „built“ kommt die Claude-Figur kurz neben den Namen und geht wieder. Ab „half“ fährt eine namenlose Cyan-Maschine am Seil hinunter und leert drei Etagen; Marke: ENTRY-LEVEL OFFICE JOBS · COULD BE GONE · BY 2030",
 "mark": "N"
 },
 {
@@ -113,7 +113,7 @@
 "dur": 1.92,
 "text": "So I ran an experiment.",
 "type": "E",
-"picture": "⇐ die Bretter legen sich zum VERSUCHSAUFBAU: dunkle Turnhalle, drei Wahlkabinen mit Vorhang nebeneinander, unter jedem Vorhang schimmert Cyan",
+"picture": "⇐ die Bretter legen sich zum VERSUCHSAUFBAU: dunkle Turnhalle, drei Wahlkabinen mit Vorhang nebeneinander, über ihnen geht eine Lampe nach der anderen an",
 "mark": "N*"
 },
 {
@@ -167,7 +167,7 @@
 "dur": 2.85,
 "text": "I wanted a bill, like the one you get from a mechanic.",
 "type": "E",
-"picture": "Darunter liegt das ZWEITE HAUPTBILD: ein Klemmbrett aus der Autowerkstatt mit Ölfingern, Durchschlagpapier, Kugelschreiber an der Kette",
+"picture": "Darunter liegt das ZWEITE HAUPTBILD: ein Klemmbrett aus der Autowerkstatt, die Hand des Mechanikers lässt vier Ölfinger zurück, Kugelschreiber an der Kette",
 "mark": "B*"
 },
 {
@@ -230,7 +230,7 @@
 "dur": 1.73,
 "text": "\"Sorry, we checked\"?",
 "type": "S",
-"picture": "⇐ Ein Schalter mit Gitter, dahinter die drei KIs; Astra schiebt den Zettel durch: „Sorry, we checked“",
+"picture": "⇐ die Fäden werden Lamellen eines Vorhangs: Schalter INFORMATION mit Klingel, Zettel „Sorry, we checked“, die drei ducken sich hinter die Theke",
 "mark": "N"
 },
 {
@@ -284,7 +284,7 @@
 "dur": 1.87,
 "text": "Then I had my answer.",
 "type": "E",
-"picture": "⇐ Die Schubladen werden drei Kabinen, die drei KIs knallen ihre Rechnungen auf einen langen Tisch",
+"picture": "⇐ die Schubladenfronten fallen wie Rollläden, dahinter die drei KIs; sie knallen ihre Rechnungen auf einen Tisch, der schräg in die Tiefe läuft",
 "mark": "N*"
 },
 {
@@ -338,7 +338,7 @@
 "dur": 3.87,
 "text": "We never even got there, because more money went out than came in.",
 "type": "E",
-"picture": "⇐ beide Pulte sinken ein, denn der Bühnenboden ist eine Badewanne im Schnitt: Der Hahn oben tropft (IN), der Abfluss unten ist rohrweit (OUT), der Pegel fällt sichtbar",
+"picture": "⇐ die Bühne sinkt als Kulisse in steigendes Gold, die Kamera fährt zurück: eine Badewanne im Schnitt, der Hahn oben tropft (IN), der Abfluss unten ist rohrweit (OUT), der Pegel fällt sichtbar",
 "mark": "N*"
 },
 {
@@ -4244,7 +4244,7 @@
 "dur": 5.93,
 "text": "The woman at the next desk had an idea about the seal last night, and she's been waiting since seven to show you.",
 "type": "S",
-"picture": "⇐ die Frau am Nachbartisch (Türkisgrau) hält dir ein Dichtungsgummi wie einen Fund hin, die Sonne steht noch tief: SINCE 7:00",
+"picture": "⇐ eine Duschtür tropft in der Gedankenblase der Frau am Nachbartisch (Türkisgrau), sie hält dir die Dichtung hin, die das beendet: SINCE 7:00",
 "mark": "N"
 },
 {
@@ -4298,7 +4298,7 @@
 "dur": 1.69,
 "text": "The light stays red.",
 "type": "S",
-"picture": "Das Lämpchen bleibt orange, sein Licht liegt auf deinen Fingern",
+"picture": "Das geschlossene Schloss leuchtet in Bernstein, das offene bleibt dunkel",
 "mark": "B*"
 },
 {
@@ -4487,7 +4487,7 @@
 "dur": 1.62,
 "text": "It's twenty past ten.",
 "type": "S",
-"picture": "Der Schatten wird der Zeiger einer Uhr: 10:20",
+"picture": "Eine Sonnenuhr aus Messing um deine Füße, dein Schatten zeigt kurz hinter X: 10:20",
 "mark": "B"
 },
 {
@@ -4514,7 +4514,7 @@
 "dur": 1.04,
 "text": "No rush.",
 "type": "S",
-"picture": "Du legst dich daneben ins Gras, die Drachenschnur in der Hand",
+"picture": "Du liegst neben DO? im Gras, ein Arm unter dem Kopf, die Drachenschnur in der Hand",
 "mark": "B"
 },
 {
@@ -4541,7 +4541,7 @@
 "dur": 2.31,
 "text": "Want to learn how films like this are made?",
 "type": "E",
-"picture": "⇐ die Diele dreht sich, auf der Unterseite sind die Bleistiftlinien dieses Films",
+"picture": "⇐ die Diele dreht sich: Auf dem Brett entsteht das Schlussbild des Films als Bleistiftzeichnung",
 "mark": "N"
 },
 {
@@ -4550,7 +4550,7 @@
 "dur": 1.75,
 "text": "I will share my knowledge soon.",
 "type": "E",
-"picture": "Die Linien werden Form, die Form bekommt Licht",
+"picture": "Die Zeichnung bekommt Farbe, dann Licht",
 "mark": "B"
 },
 {

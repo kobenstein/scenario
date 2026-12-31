@@ -85,7 +85,7 @@ export function debateShot(ctx, t, s) {
   const left = PILE.count - lit.reduce((sum, when) => sum + Math.round(5 * lin(when - 0.55, when - 0.3, t)), 0);
   halo(ctx, x, 520, 420, P.amber, 0.26);
   ctx.save();
-  ctx.transform(1, 0, 0.12, -0.075, x, WALK.y); // it falls towards us, like those of the lecterns
+  ctx.transform(1, 0, 0.62, -0.12, x - 4, WALK.y - 10); // it falls towards us, like those of the lecterns
   ctx.globalAlpha *= 0.55;
   personS(ctx, 0, 0, WALK.h, { ...body, look: flatLook('#1a1238') });
   ctx.restore();
@@ -158,9 +158,10 @@ export function tubShot(ctx, t, s) {
   ctx.clip();
   form(ctx, [...surface, [TUB.right + 40, 1100], [TUB.left - 40, 1100]], P.g3, sh(960, y - 20, 960, y + 170, P.g0, 0.9), sh(960, 860, 960, 560, P.g4, 0.8));
   // the gold turns as it goes down: only the near half of each ring is to be seen
+  const dip = y + (620 - 0.5 * y) * 0.42 * wild; // the lowest point of the surface, over the drain
   for (let i = 0; i < 5; i++) {
     const v = (i / 5 + t * 0.6) % 1;
-    const fy = mix(y + 44, 770, v);
+    const fy = mix(dip + 16, 780, v);
     const half = mix(196, 80, v ** 0.55) * (0.6 + 0.4 * wild);
     form(ctx, (q) => { q.ellipse(DRAIN.x, fy, half, half * 0.26, 0, 0.06, Math.PI - 0.06); q.ellipse(DRAIN.x, fy - 3, half, half * 0.26 - 15 * (1 - 0.4 * v), 0, Math.PI - 0.06, 0.06, true); q.closePath(); }, rgba(i % 2 ? '#fff0c0' : '#a8662f', 0.7 * Math.sin(Math.PI * v)));
   }
@@ -178,39 +179,42 @@ export function tubShot(ctx, t, s) {
     form(ctx, (q) => { q.moveTo(457, dy - 20 * grown); q.quadraticCurveTo(472, dy + 6, 457, dy + 14 * grown); q.quadraticCurveTo(442, dy + 6, 457, dy - 20 * grown); }, P.g2, orb(452, dy, 12, '#fff8e0', 0.9));
   }
   words(ctx, t, [{ w: 'IN', t: s.w('because') }], 520, 176, { size: 120, color: P.g1 });
-  words(ctx, t, [{ w: 'OUT', t: s.w('went') }], 1506, 858, { size: 164, color: P.g1 });
+  words(ctx, t, [{ w: 'OUT', t: s.w('went') }], 1530, 812, { size: 146, color: P.g1 });
   // you sit on the rim and look at it
   personS(ctx, 1632, 396, 336, { t, flip: true, sit: 1, nod: -0.55, l: 0.3, r: 1, front: 1 });
 }
-/** 1.10 → 1.11: gold rises over the stage, the lecterns sink in it, and it is the water in the tub */
+/** 1.10 → 1.11: gold rises over the stage, the whole stage sinks into it, and above it we already see where we are: in a tub. Then the camera goes back until the tub is in the picture. */
 export function stageFloods(ctx, u, before, after, t) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
-  const rise = q4(lin(0, 0.56, u));
-  const away = q4(lin(0.42, 1, u));
-  if (away <= 0) {
-    ctx.save();
-    ctx.translate(0, 190 * rise);
-    before(ctx);
-    ctx.restore();
-  } else after(ctx);
-  // the gold: first the whole picture, then only what is in the tub
-  const top = mix(1120, -40, rise);
-  const wave = (x) => 16 * Math.sin(x * 0.008 + t * 4) + 9 * Math.sin(x * 0.019 - t * 5);
-  const calm = mix(1, 0.3, away);
-  const box = [mix(-20, TUB.left + 6, away), mix(W + 20, TUB.right - 6, away), mix(top, 374, away), mix(H + 30, TUB.bottom, away)];
-  const bend = 270 * away;
-  const line = Array.from({ length: 41 }, (_, i) => { const x = mix(box[0], box[1], i / 40); return [x, box[2] + wave(x) * calm]; });
+  const back = q4(lin(0.36, 1, u));
+  const near = mix(1.72, 1, back);
+  const [px, py] = [930, 520]; // the camera goes back from here
   ctx.save();
-  ctx.globalAlpha *= 1 - s2(lin(0.8, 1, u));
-  form(ctx, (q) => {
-    line.forEach(([x, y]) => q.lineTo(x, y));
-    q.bezierCurveTo(box[1] - bend * 0.1, mix(H, 640, away), box[1] - bend * 0.5, box[3], box[1] - bend, box[3]);
-    q.lineTo(box[0] + bend, box[3]);
-    q.bezierCurveTo(box[0] + bend * 0.5, box[3], box[0] + bend * 0.1, mix(H, 640, away), box[0], box[2]);
-    q.closePath();
-  }, P.g3, sh(960, box[2] - 20, 960, box[2] + 210, P.g0, 0.9), sh(960, box[3] + 60, 960, mix(box[2], box[3], 0.5), P.g4, 0.8));
+  ctx.translate(px * (1 - near), py * (1 - near));
+  ctx.scale(near, near);
+  after(ctx);
   ctx.restore();
+  // the stage in front of it, like a piece of scenery that is let down
+  const sinks = (H + 60) * s2(lin(0.1, 0.46, u)) ** 1.4;
+  if (sinks < H) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, sinks, W, H - sinks);
+    ctx.clip();
+    ctx.translate(0, sinks);
+    before(ctx);
+    form(ctx, rect(0, 0, W, 26), rgba('#6b4327', lin(0, 0.1, u)), sh(0, -4, 0, 16, '#e2a263', 0.9 * lin(0, 0.1, u)));
+    ctx.restore();
+    // the gold rises in front of it, up to where it stands in the tub
+    const level = mix(1130, py + (378 - py) * near, s2(lin(-0.02, 0.28, u)));
+    const wave = (x) => 14 * Math.sin(x * 0.008 + t * 4) + 8 * Math.sin(x * 0.019 - t * 5);
+    const line = Array.from({ length: 41 }, (_, i) => [mix(-20, W + 20, i / 40), level + wave(mix(-20, W + 20, i / 40))]);
+    ctx.save();
+    ctx.globalAlpha *= 1 - s2(lin(0.38, 0.45, u));
+    form(ctx, [...line, [W + 20, H + 20], [-20, H + 20]], P.g3, sh(960, level - 20, 960, level + 210, P.g0, 0.9), sh(960, H + 260, 960, H - 200, P.g4, 0.8));
+    ctx.restore();
+  }
   return undefined;
 }
 
@@ -373,7 +377,7 @@ export function wallShot(ctx, t, s) {
   ctx.drawImage(houseArt(), 0, WALL.top);
   // the question is written beside the way up, and the plank passes it
   const next = s.w('Is there');
-  for (const [text, word, share, gone] of [['CAN IT', 'can it', 0.3, s.w('at all') + 0.1], ['BE DONE', 'done', 0.64, s.w('at all') - 0.12], ['AT ALL?', 'at all', 0.98, next + 0.1]]) {
+  for (const [text, word, share, gone] of [['CAN IT', 'can it', 0.3, s.w('at all') + 0.1], ['BE DONE', 'done', 0.68, s.w('at all') - 0.12], ['AT ALL?', 'at all', 0.98, next + 0.1]]) {
     const stays = 1 - s2(lin(gone, gone + 0.25, t));
     if (stays <= 0) continue;
     ctx.save();
@@ -386,8 +390,8 @@ export function wallShot(ctx, t, s) {
   const x = 1080;
   words(ctx, t, [{ w: 'ENOUGH', t: live - 0.35 }, { w: 'TO', t: live - 0.1 }], x, amountY(HIGH) - 172, { size: 118, color: INK });
   words(ctx, t, [{ w: 'LIVE', t: live }, { w: 'ON', t: s.w('on') }], x, amountY(HIGH) - 52, { size: 118, color: INK });
-  words(ctx, t, [{ w: 'WHAT', t: pay - 0.2 }, { w: 'A', t: pay - 0.1 }, { w: 'COUNTRY', t: pay }], x - 60, amountY(LOW) + 100, { size: 96, color: '#eef2ff' });
-  words(ctx, t, [{ w: 'CAN', t: s.w('can keep') }, { w: 'KEEP', t: s.w('keep') }, { w: 'PAYING', t: s.w('paying') }], x - 60, amountY(LOW) + 196, { size: 96, color: '#eef2ff' });
+  words(ctx, t, [{ w: 'WHAT', t: pay - 0.2 }, { w: 'A', t: pay - 0.1 }, { w: 'COUNTRY', t: pay }], x - 4, amountY(LOW) + 80, { size: 84, color: '#eef2ff' });
+  words(ctx, t, [{ w: 'CAN', t: s.w('can keep') }, { w: 'KEEP', t: s.w('keep') }, { w: 'PAYING', t: s.w('paying') }], x - 4, amountY(LOW) + 160, { size: 84, color: '#eef2ff' });
   // the plank carries you up while you ask, then it finds no place between the two
   const share = kf(t, [[s.w('So can') - 0.25, 0], [top, 1, s2], [top + 0.4, 0.985, s2], [live + 0.35, 0.47, s2]]);
   const loose = s2(lin(live + 0.1, live + 0.7, t));

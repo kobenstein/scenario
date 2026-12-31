@@ -1,6 +1,7 @@
-// What could come back: three long excuses (H.21, H.22), a clear no (H.23), a note through a grille (H.26), and the film you do not want to make (H.27).
+// What could come back: three long excuses (H.21, H.22), a clear no (H.23), a note over a counter (H.26), and the film you do not want to make (H.27).
 import { art, bk, form, H, halo, limb, lin, LOOK, mix, orb, orbitStage, osc, P, personF, personS, plate, q4, rgba, s2, sh, type, W, words, xo } from '../../../../bausatz/index.mjs';
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
+import { bench } from './hook_task.mjs';
 import { alongWith, workLamp } from './s1_bill.mjs';
 import { aiFigure, booth, chances, clipboard, lay, MACHINES, placed, stamp, TONE } from './signs.mjs';
 
@@ -101,7 +102,7 @@ function thrower(i, t, s) {
 const LONG = 8.45;
 export const ribbonEnds = () => LANES.map((x) => { const [z0, z1] = [BOOTH_Z - LONG, BOOTH_Z - 0.3]; return [TOP.pt(x - 1.3, 0, z1), TOP.pt(x + 1.3, 0, z1), TOP.pt(x + 1.3, 0, Math.max(z0, -4.6)), TOP.pt(x - 1.3, 0, Math.max(z0, -4.6))]; });
 /** What the way into H.23 carries itself */
-export const carried = { ribbons: false, you: false };
+export const carried = { ribbons: false, you: false, board: false };
 function ribbon(ctx, i, t, s) {
   const reach = out(i, t, s);
   if (reach <= 0.02) return;
@@ -129,7 +130,57 @@ function you(ctx, t, nod = 0.2) {
 /** The outline of your bill on the floor of the gym, and the rect of the picture before in it */
 const DROPPED = { x: 632, y: 842, w: 118, rot: -0.14 };
 export const droppedOutline = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => [DROPPED.x + x * 59 * Math.cos(DROPPED.rot) - y * 76 * Math.sin(DROPPED.rot), DROPPED.y + x * 59 * Math.sin(DROPPED.rot) + y * 76 * Math.cos(DROPPED.rot)]);
-export const droppedRect = [DROPPED.x - 118, DROPPED.y - 72, 236];
+/** H.20 → H.21: the bench is pulled away, and the clipboard alone falls away from us and lies on the floor of the gym. edge = its outline in the picture before, push = the camera of that picture */
+export const boardFalls = (edge) => (ctx, u, before, after, t, s) => {
+  if (u <= 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const outline = edge(t, s);
+  const [[ax, ay], [bx, by]] = outline;
+  const [[cx, cy], [dx, dy]] = droppedOutline;
+  const [long, goal] = [Math.hypot(bx - ax, by - ay), Math.hypot(dx - cx, dy - cy)];
+  const share = q4(u);
+  const size = Math.exp(mix(0, Math.log(goal / long), share));
+  const turn = (Math.atan2(dy - cy, dx - cx) - Math.atan2(by - ay, bx - ax)) * share;
+  const middle = (points) => [0, 1].map((axis) => points.reduce((sum, point) => sum + point[axis], 0) / points.length);
+  const [from, to] = [middle(outline), middle(droppedOutline)];
+  const way = (1 - size) / (1 - goal / long); // it runs towards one point, like something that falls
+  const [mx, my] = [mix(from[0], to[0], way), mix(from[1], to[1], way)];
+  // the floor comes out of the dark, a little too close at first
+  const near = 1 + 0.5 * (1 - share);
+  carried.board = true;
+  ctx.save();
+  ctx.translate(to[0], to[1]);
+  ctx.scale(near, near);
+  ctx.translate(-to[0], -to[1]);
+  after(ctx);
+  ctx.restore();
+  carried.board = false;
+  const pulled = 2060 * q4(lin(0, 0.62, u));
+  if (pulled < W) { // the bench is pulled away from under it, to the right, with your hand
+    bench.board = false;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(pulled, 0, W, H);
+    ctx.clip();
+    ctx.translate(pulled, 0);
+    before(ctx);
+    ctx.restore();
+    bench.board = true;
+    form(ctx, rect(pulled - 60, -10, 60, H + 20), null, sh(pulled + 4, 0, pulled - 60, 0, '#050822', 0.7 * lin(0, 0.1, u)));
+  }
+  const landed = s2(lin(0.82, 0.95, u));
+  placed(ctx, mx + mix(33, 5, share) + 50 * Math.sin(Math.PI * share), my + mix(43, 6, share) + 60 * Math.sin(Math.PI * share), size, turn, (c) => { c.translate(-from[0], -from[1]); form(c, outline, rgba('#050822', 0.5 * lin(0.1, 0.4, u) * (1 - landed))); });
+  if (landed < 1) placed(ctx, mx, my, size, turn, (c) => {
+    c.translate(-from[0], -from[1]);
+    c.beginPath();
+    outline.forEach(([x, y]) => c.lineTo(x, y));
+    c.clip();
+    before(c);
+  });
+  if (landed > 0) { ctx.save(); ctx.globalAlpha *= landed; dropped(ctx, t); ctx.restore(); }
+  return undefined;
+};
+const dropped = (ctx, t) => clipboard(ctx, DROPPED.x, DROPPED.y, DROPPED.w, { rot: DROPPED.rot, heads: [0, 0, 0], den: 0.5, t, pen: false });
 export function excusesShot(ctx, t, s) {
   ctx.drawImage(topArt(), 0, 0);
   const swell = s2(lin(s.w('excuses') - 0.4, s.w('excuses') + 0.2, t));
@@ -146,7 +197,7 @@ export function excusesShot(ctx, t, s) {
   });
   excuses(ctx, t, s, false);
   if (!carried.ribbons) LANES.forEach((_, i) => out(i, t, s) <= 1.2 && ribbon(ctx, i, t, s));
-  clipboard(ctx, DROPPED.x, DROPPED.y, DROPPED.w, { rot: DROPPED.rot, heads: [0, 0, 0], den: 0.5, t, pen: false });
+  if (!carried.board) dropped(ctx, t);
   if (carried.ribbons || carried.you) return;
   form(ctx, (q) => q.ellipse(ME.x + 6, ME.y + 2, 74, 26, 0, 0, 7), rgba('#050822', 0.6));
   you(ctx, t);
@@ -230,50 +281,70 @@ export function ribbonsClose(ctx, u, before, after, t) {
 }
 
 // ── H.26 · the counter ──
-const GRILLE = { x0: 330, x1: 1590, top: 46, bottom: 640, count: 13 };
-export const barX = (i) => mix(GRILLE.x0 + 45, GRILLE.x1 - 45, i / (GRILLE.count - 1));
+const PANE = { x0: 250, x1: 1670, top: 150, bottom: 640, slats: 14 }; // the window of the counter, and the blind that can hang in it
 const RAIL = { y: 634, h: 46 };
 const counterArt = () => art('129 bank counter', W, H, (c) => {
   c.drawImage(plate(W, H, (x, y) => 0.14 + 0.5 * Math.exp(-((Math.hypot((x - 960) * 0.8, y - 330) / 430) ** 1.8)), [[0, '#070a28'], [0.35, '#101c5c'], [0.7, '#1c5a8c'], [1, '#48b4cc']], { grain: 0.28, seed: 101 }), 0, 0);
   const wood = ['#3a2f6c', '#c98a56', '#141546'];
-  const side = (x, w, lit) => form(c, rect(x, -10, w, 720), wood[0], sh(lit, 0, lit + (x < 960 ? -150 : 150), 0, '#4f86b8', 0.55), sh(0, 740, 0, 420, wood[2], 0.8));
-  side(-10, 340, 330);
-  side(1590, 340, 1590);
-  form(c, rect(-10, -10, W + 20, 58), wood[0], sh(960, 60, 960, 6, '#4f86b8', 0.7));
+  // the wall round the window, with a warm lamp on our side of it
+  form(c, (q) => { q.rect(-10, -10, W + 20, 720); q.moveTo(PANE.x0, PANE.top); q.lineTo(PANE.x0, 720); q.lineTo(PANE.x1, 720); q.lineTo(PANE.x1, PANE.top); q.closePath(); }, wood[0], sh(-60, 720, 420, 300, wood[1], 0.55), sh(1960, 0, 1300, 420, wood[2], 0.9));
+  form(c, (q) => { q.rect(PANE.x0 - 22, PANE.top - 22, PANE.x1 - PANE.x0 + 44, 640); q.moveTo(PANE.x0, PANE.top); q.lineTo(PANE.x0, 740); q.lineTo(PANE.x1, 740); q.lineTo(PANE.x1, PANE.top); q.closePath(); }, '#7a4a3c', sh(0, PANE.top - 26, 0, PANE.top, '#ffd9a0', 0.75), sh(PANE.x0 - 30, 0, PANE.x0, 0, '#ffd9a0', 0.6), sh(PANE.x1 + 26, 0, PANE.x1 - 4, 0, wood[2], 0.8));
+  type(c, 'INFORMATION', 960, 108, { size: 54, font: 'sans', weight: 700, sp: 16, align: 'center', color: '#ffe3a8' });
   // the top of the counter, lit by a warm lamp on our side
   form(c, [[-10, 676], [W + 10, 676], [W + 10, H + 10], [-10, H + 10]], '#5a3a5c', sh(700, 1130, 800, 720, wood[1], 0.9), sh(960, 660, 960, 740, '#2f7a9c', 0.75), sh(1980, 900, 1300, 850, wood[2], 0.85));
-  form(c, rect(560, 676, 800, 26), '#0b0f38'); // the tray under the grille
+  form(c, rect(560, 676, 800, 26), '#0b0f38'); // the tray under the glass
 }, 1);
-function brassBar(ctx, x, y, w, h, a = 1) {
-  if (a <= 0) return;
-  ctx.save();
-  ctx.globalAlpha *= a;
-  form(ctx, rect(x - w / 2, y, w, h), TONE.brass[0], sh(x - w * 0.6, 0, x + w * 0.1, 0, TONE.brass[1], 0.95), sh(x + w * 0.6, 0, x, 0, TONE.brass[2], 0.95));
-  ctx.restore();
-}
 const railArt = (ctx) => {
-  form(ctx, rect(GRILLE.x0, RAIL.y, GRILLE.x1 - GRILLE.x0, RAIL.h), TONE.brass[0], sh(0, RAIL.y - 6, 0, RAIL.y + 26, TONE.brass[1], 0.95), sh(0, RAIL.y + RAIL.h + 8, 0, RAIL.y + 22, TONE.brass[2], 0.95));
+  form(ctx, rect(PANE.x0, RAIL.y, PANE.x1 - PANE.x0, RAIL.h), TONE.brass[0], sh(0, RAIL.y - 6, 0, RAIL.y + 26, TONE.brass[1], 0.95), sh(0, RAIL.y + RAIL.h + 8, 0, RAIL.y + 22, TONE.brass[2], 0.95));
   form(ctx, (q) => q.roundRect(890, RAIL.y + 12, 140, 20, 10), TONE.brass[2], sh(0, RAIL.y + 8, 0, RAIL.y + 26, '#2a1834', 0.8));
 };
-const CLERKS = [{ who: 'claude', x: 618, h: 690, turn: 0.45 }, { who: 'chatgpt', x: 911, h: 700, turn: 0 }, { who: 'gemini', x: 1204, h: 690, turn: 0.45 }];
-/** What the ways carry themselves: bars from the threads, the rail into the camera */
-export const held = { bars: false, rail: false };
+const CLERKS = [{ who: 'claude', x: 560, h: 676, turn: 0.45 }, { who: 'chatgpt', x: 900, h: 686, turn: 0 }, { who: 'gemini', x: 1240, h: 676, turn: 0.45 }];
+/** What the ways carry themselves: the slats from the threads, the rail into the camera */
+export const held = { slats: null, rail: false, you: false, rises: 0 }; // slats = the function that draws them on the way, rises = how far below their place the things on our side still are
+const SLAT = (PANE.x1 - PANE.x0) / PANE.slats;
+/** One slat of the blind, cloth with a golden cord in it. wide = how much of its face we see */
+const slat = (ctx, x, y0, y1, wide) => {
+  if (y1 <= y0) return;
+  form(ctx, rect(x - wide / 2, y0, wide, y1 - y0), '#8f7f9e', sh(x - wide * 0.7, 0, x + wide * 0.2, 0, '#ffe6b8', 0.9), sh(x + wide * 0.7, 0, x, 0, '#2c2560', 0.85));
+  form(ctx, rect(x - 1.5, y0, 3, y1 - y0), TONE.thread);
+};
+/** Where slat i hangs: closed 1 = the blind covers the window, 0 = it is drawn to both sides and stands there edge on */
+const slatAt = (i, closed) => {
+  const half = PANE.slats / 2;
+  const parked = i < half ? PANE.x0 + 10 + i * 12 : PANE.x1 - 10 - (PANE.slats - 1 - i) * 12;
+  return [mix(parked, PANE.x0 + (i + 0.5) * SLAT, closed), mix(13, SLAT * 0.9, closed)];
+};
+const BELL = { x: 262, y: 800 };
+/** The bell on the counter. You have rung it, it still trembles */
+const bell = (ctx, tremble) => placed(ctx, BELL.x + 3 * tremble, BELL.y, 1, 0.03 * tremble, (c) => {
+  form(c, (q) => q.ellipse(16, 30, 124, 24, 0, 0, 7), rgba('#1d1030', 0.55));
+  form(c, (q) => q.roundRect(-104, 8, 208, 24, 12), TONE.steel[2], sh(-110, 0, 20, 0, TONE.steel[1], 0.6));
+  form(c, (q) => { q.arc(0, 10, 88, Math.PI, 0); q.closePath(); }, TONE.brass[0], orb(-34, -40, 90, TONE.brass[1], 0.95), sh(96, 20, 20, -20, TONE.brass[2], 0.85));
+  form(c, rect(-6, -94, 12, 20), TONE.brass[2]);
+  form(c, (q) => q.ellipse(0, -96, 20, 11, 0, 0, 7), TONE.brass[1]);
+});
 export function counterShot(ctx, t, s) {
   ctx.drawImage(counterArt(), 0, 0);
-  // the three who looked: they stand close together, and the one in the middle passes the note
+  // the three who looked: the one in the middle passes the note, then all of them would rather not be seen
   const [sorry, checked] = [s.w('Sorry'), s.w('checked')];
-  halo(ctx, 911, 330, 620, P.c2, 0.5, { flat: 0.6 });
+  halo(ctx, 900, 380, 640, P.c2, 0.45, { flat: 0.6 });
   ctx.save();
   ctx.beginPath();
-  ctx.rect(GRILLE.x0 - 16, GRILLE.top - 16, GRILLE.x1 - GRILLE.x0 + 32, RAIL.y + RAIL.h - GRILLE.top + 10);
+  ctx.rect(PANE.x0, PANE.top, PANE.x1 - PANE.x0, RAIL.y + 10 - PANE.top);
   ctx.clip();
   CLERKS.forEach(({ who, x, h, turn }, i) => {
-    const sinks = s2(lin(checked - 0.2 + 0.1 * i, checked + 0.35 + 0.1 * i, t));
-    const passes = i === 1 ? lin(sorry - 0.5, sorry - 0.1, t) * (1 - s2(lin(sorry + 0.15, sorry + 0.5, t))) : 0;
-    aiFigure(ctx, x + osc(t, 3, i), 790 - 14 * passes, h, { who, t: t + i, flip: i === 2, arms: 'pocket', turn: turn * (1 - sinks) + 0.4 * Math.sin(t * 9) * sinks * (1 - sinks), nod: 0.15 - 0.85 * Math.max(sinks, 0.7 * passes), tilt: (i - 1) * 0.12 * sinks, talk: i === 1 ? 0.8 * lin(sorry - 0.1, sorry + 0.1, t) * (1 - lin(checked + 0.3, checked + 0.6, t)) : 0, glow: 0.5 });
+    const away = s2(lin(checked - 0.1 + 0.07 * i, checked + 0.7 + 0.07 * i, t));
+    const passes = i === 1 ? lin(sorry - 0.5, sorry - 0.1, t) * (1 - s2(lin(sorry + 0.15, sorry + 0.45, t))) : 0;
+    const side = [1, 0, -1][i];
+    aiFigure(ctx, x + osc(t, 3, i), 850 - 14 * passes + 235 * away, h, { who, t: t + i, flip: i === 2, arms: 'pocket', turn: turn * (1 - away) + 0.5 * Math.sin(t * 10 + i) * away * (1 - away), nod: 0.15 - 0.85 * Math.max(0.8 * away, 0.7 * passes), tilt: 0.1 * side * (1 - away) + 0.13 * (i - 1) * away, talk: i === 1 ? 0.8 * lin(sorry - 0.1, sorry + 0.1, t) * (1 - lin(checked + 0.2, checked + 0.5, t)) : 0, glow: 0.5 });
   });
+  // the glass: two pale stripes that wander as you move your head
+  ctx.globalCompositeOperation = 'screen';
+  for (const [x, wide, a] of [[430, 150, 0.1], [640, 46, 0.13], [1390, 90, 0.08]]) { const dx = x + 26 * Math.sin(t * 0.9); form(ctx, [[dx + 240, PANE.top], [dx + 240 + wide, PANE.top], [dx - 60 + wide, 660], [dx - 60, 660]], rgba('#bfe8ff', a)); }
   ctx.restore();
-  if (!held.bars) for (let i = 0; i < GRILLE.count; i++) brassBar(ctx, barX(i), GRILLE.top, 20, GRILLE.bottom - GRILLE.top);
+  if (held.slats) held.slats(ctx); else for (let i = 0; i < PANE.slats; i++) { const [x, wide] = slatAt(i, 0); slat(ctx, x, PANE.top, PANE.bottom, wide); }
+  ctx.save();
+  ctx.translate(0, 760 * held.rises);
   const pushed = xo(lin(s.w('Sorry') - 0.42, s.w('Sorry') + 0.25, t));
   ctx.save();
   ctx.beginPath();
@@ -286,34 +357,38 @@ export function counterShot(ctx, t, s) {
   });
   ctx.restore();
   if (!held.rail) railArt(ctx);
-  // you, close to the glass
-  personF(ctx, 1690, 2010, 1560, { t, back: 1, away: 0.7, turn: -0.5, nod: 0.05, l: 1, r: 0.05, shade: 0.8 });
+  bell(ctx, Math.sin(t * 52) * Math.exp(-3.4 * Math.max(0, t - s.a + 0.1)));
+  if (!held.you) youAtCounter(ctx, t, checked);
+  ctx.restore();
 }
-/** H.25 → H.26: the threads fall past us, get heavy and are the bars of a counter. Between them the new picture opens. */
-export function threadsToBars(ctx, u, before, after) {
+/** You, close to the glass. checked = when the last word is said */
+const youAtCounter = (ctx, t, checked) => personF(ctx, 1690, 2010, 1560, { t, back: 1, away: 0.7, turn: -0.5, nod: 0.05 - 0.2 * s2(lin(checked, checked + 0.5, t)), l: 1, r: 0.05, shade: 0.8 });
+/** H.25 → H.26: the threads fall past us, each one becomes the cord in a slat of a blind. The blind is drawn, and behind it is the counter. */
+export function threadsToBlind(ctx, u, before, after) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
-  before(ctx);
-  const open = s2(lin(0.34, 0.95, u));
-  const gap = (barX(1) - barX(0));
-  const strips = Math.ceil(W / gap) + 2;
-  held.bars = u < 0.86;
-  if (open > 0) {
-    ctx.save();
-    ctx.beginPath();
-    for (let i = -strips; i <= strips; i++) { const x = barX(0) + i * gap; ctx.rect(x - (gap / 2) * open - 0.5, 0, gap * open + 1, H); }
-    ctx.clip();
+  const covers = u > 0.46; // the slats stand close, nothing of the sky is to be seen between them
+  const closed = 1 - q4(lin(0.44, 1, u));
+  const land = s2(lin(0.45, 0.62, u)); // from the full height of the picture to that of the window
+  const spread = mix(W / (PANE.x1 - PANE.x0) * 1.04, 1, land);
+  const slats = (c) => {
+    for (let i = 0; i < PANE.slats; i++) {
+      const fall = q4(lin(0.012 * ((i * 5) % 14), 0.24 + 0.012 * ((i * 5) % 14), u));
+      const [x, wide] = slatAt(i, closed);
+      const grown = s2(lin(0.24, 0.45, u));
+      const [y0, y1] = [mix(-20, PANE.top, land), mix(H + 20, PANE.bottom, land)];
+      slat(c, 960 + (x - 960) * spread, y0, mix(y0, y1, fall), Math.max(3, mix(3, wide * spread * mix(1, 1.14, 1 - land), grown)));
+    }
+  };
+  if (covers) {
+    held.slats = slats;
+    held.rises = 1 - s2(lin(0.46, 0.74, u));
     after(ctx);
-    ctx.restore();
-  }
-  held.bars = false;
-  for (let i = 0; i < GRILLE.count; i++) {
-    const fall = q4(lin(0.012 * ((i * 5) % 13), 0.3 + 0.012 * ((i * 5) % 13), u));
-    const width = mix(3, 20, s2(lin(0.2, 0.7, u)));
-    const land = s2(lin(0.5, 0.95, u));
-    const end = mix(H + 30, GRILLE.bottom, land) * fall;
-    const top = mix(-20, GRILLE.top, land);
-    if (end > top) brassBar(ctx, barX(i), top, width, end - top, 1 - lin(0.86, 1, u));
+    held.slats = null;
+    held.rises = 0;
+  } else {
+    before(ctx);
+    slats(ctx);
   }
   return undefined;
 }
@@ -393,15 +468,16 @@ export function lensShot(ctx, t, s) {
   if (!alongWith.lamp) workLamp(ctx, SET_LAMP.x, SET_LAMP.y, t);
 }
 /** H.26 → H.27: the rail of the counter is hinged at its left end and swings up like a clapper. Under it lies the picture of the camera. */
-export function clapper(ctx, u, before, after) {
+export function clapper(ctx, u, before, after, t) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const swing = -1.4 * q4(lin(0.06, 1, u));
   const drop = q4(lin(0.02, 0.8, u));
-  const [hx, hy] = [mix(GRILLE.x0, -60, q4(lin(0, 0.3, u))) - 300 * q4(lin(0.5, 1, u)), RAIL.y + RAIL.h / 2];
+  const [hx, hy] = [mix(PANE.x0, -60, q4(lin(0, 0.3, u))) - 300 * q4(lin(0.5, 1, u)), RAIL.y + RAIL.h / 2];
   held.rail = true;
+  held.you = true;
   after(ctx);
-  // the counter sinks, the grille above the rail goes with it
+  // the counter sinks, the window above the rail goes with it
   const far = 3200;
   ctx.save();
   ctx.beginPath();
@@ -417,19 +493,22 @@ export function clapper(ctx, u, before, after) {
   before(ctx);
   ctx.restore();
   held.rail = false;
+  held.you = false;
   placed(ctx, hx, hy, 1, swing, (c) => {
-    const long = mix(GRILLE.x1 - GRILLE.x0, 2300, q4(lin(0, 0.4, u)));
+    const long = mix(PANE.x1 - PANE.x0, 2300, q4(lin(0, 0.4, u)));
     const thick = mix(RAIL.h, 120, q4(lin(0, 0.5, u)));
     const outline = rect(0, -thick / 2, long, thick);
     form(c, outline, TONE.brass[0], sh(0, -thick * 0.62, 0, thick * 0.06, TONE.brass[1], 0.95), sh(0, thick * 0.65, 0, 0, TONE.brass[2], 0.95), (q) => {
       q.fillStyle = rgba(TONE.brass[2], 1 - lin(0, 0.2, u));
       q.beginPath();
-      q.roundRect(560, 12 - RAIL.h / 2, 140, 20, 10);
+      q.roundRect(890 - PANE.x0, 12 - RAIL.h / 2, 140, 20, 10);
       q.fill();
       q.globalAlpha *= s2(lin(0.08, 0.4, u));
       q.fillStyle = '#141546';
       for (let i = 0; i < 14; i++) { q.beginPath(); for (const [x, y] of [[i * 190, thick], [i * 190 + 95, thick], [i * 190 + 215, -thick], [i * 190 + 120, -thick]]) q.lineTo(x, y); q.fill(); }
     });
   });
+  const gone = 1400 * q4(lin(0, 0.7, u)); // you leave the picture as a whole, downwards, in front of it
+  if (gone < 1300) placed(ctx, 0, gone, 1, 0, (c) => youAtCounter(c, t, t - 1));
   return undefined;
 }

@@ -25,3 +25,5 @@
 | 31.12. | Kritik Runde 1, Station I | Agent | claude-opus-5-6 | high | 116.062 |
 | 31.12. | Kritik Runde 1, Station H | Agent | claude-opus-5-6 | high | 289.775 |
 | 31.12. | Kritik Runde 1, Station J | Agent | claude-opus-5-6 | high | 174.842 |
+| 31.12. | Kritik Runde 1, Station K | Agent | claude-opus-5-6 | high | 299.358 |
+| 31.12. | Kritik Runde 2, Station A | Agent | claude-opus-5-6 | high | 152.797 |

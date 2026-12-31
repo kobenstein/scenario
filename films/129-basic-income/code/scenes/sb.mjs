@@ -3,7 +3,7 @@ import { form, H, lin, rgba, W } from '../../../../bausatz/index.mjs';
 import { deskShot, hallShot } from '../lib/sb_hall.mjs';
 import { frontWindow, gateShot, openGate, ticket, ticketBox, ticketShot } from '../lib/sb_gate.mjs';
 import { badgeBox, cardTurns, carriedBox, doorShot, insideShot, lampBox, readerBox, readerShot } from '../lib/sb_door.mjs';
-import { doorOpens, driveShot, keyShot, lightBox, lightToLock, lockBox, seatBox } from '../lib/sb_drive.mjs';
+import { doorOpens, driveShot, headlights, keyShot, lightBox, lightToLock, lockBox, seatBox } from '../lib/sb_drive.mjs';
 import { goldWords, homeShot } from '../lib/sb_home.mjs';
 import { calcShot, holeOfO, wordsToKeys } from '../lib/sb_calc.mjs';
 import { brochureBox, brochureToDoor, doorBox, gapBox, reallyShot, selfShot } from '../lib/sb_self.mjs';
@@ -18,7 +18,7 @@ import { along } from '../lib/s3b_parts.mjs';
 import { pan } from '../lib/signs.mjs';
 
 /** The card stays in the picture while everything round it moves on */
-const cardStays = (next) => staysOn({ dir: [1, 0], lead: 0.7, dur: 1.6, flags: [[ticketShot, 'gone'], [doorShot, 'gone']], carry: (ctx, u, share, t, s) => cardTurns(ticket, ticketBox, badgeBox)(ctx, u, share, t, s, next.s) });
+const cardStays = (next) => staysOn({ dir: [1, 0], lead: 0.5, dur: 1.35, flags: [[ticketShot, 'gone'], [doorShot, 'gone']], carry: (ctx, u, share, t, s) => cardTurns(ticket, ticketBox, badgeBox)(ctx, u, share, t, s, next.s) });
 
 /** The golden half leaves the poster and becomes the keys */
 const goldStays = (next) => {
@@ -52,7 +52,7 @@ const boardStays = (next, s) => {
 };
 
 /** Every picture a little deeper into the morning, so that the eye can rest: share = how much of its light stays, more in the middle and less towards the edges */
-const calm = (shot, share) => (ctx, t, s) => {
+const calm = (shot, share, lights) => (ctx, t, s) => {
   shot(ctx, t, s);
   const dusk = ctx.createRadialGradient(W / 2, 500, 240, W / 2, 500, 1180);
   for (const [at, less] of [[0, 0.35], [0.45, 0.8], [1, 1.5]]) dusk.addColorStop(at, rgba('#191340', (1 - share) * less));
@@ -60,6 +60,7 @@ const calm = (shot, share) => (ctx, t, s) => {
   Object.assign(ctx, { globalCompositeOperation: 'source-atop', fillStyle: dusk });
   ctx.fillRect(-W, -H, 3 * W, 3 * H); // wide, for the ways on which the picture is seen smaller
   ctx.restore();
+  lights?.(ctx, t, s); // what shines through the dusk
 };
 
 export default () => [
@@ -69,9 +70,9 @@ export default () => [
   { id: 'S.45', draw: calm(ticketShot, 0.76), out: cardStays },
   { id: 'S.46', draw: calm(doorShot, 0.95), out: through(readerBox, { lead: 0.5, dur: 1.35, ease: softly }) },
   { id: 'S.48', draw: readerShot, out: through(lampBox, { lead: 0.45, dur: 1.25, fade: [0.02, 0.5] }) },
-  { id: 'S.50', draw: calm(insideShot, 0.64), out: unfolds({ from: carriedBox, to: seatBox, paint: boxOnItsWay, lead: 0.4, dur: 1.0 }) },
-  { id: 'S.52', draw: calm(driveShot, 0.64), out: unfolds({ from: lightBox, to: lockBox, paint: lightToLock, lead: 0.3, dur: 0.95 }) },
-  { id: 'S.54', draw: keyShot, out: doorOpens({ lead: 0.5, dur: 1.3 }) },
+  { id: 'S.50', draw: calm(insideShot, 0.6), out: unfolds({ from: carriedBox, to: seatBox, paint: boxOnItsWay, lead: 0.4, dur: 1.0 }) },
+  { id: 'S.52', draw: calm(driveShot, 0.62, headlights), out: unfolds({ from: lightBox, to: lockBox, paint: lightToLock, lead: 0.42, dur: 0.78 }) },
+  { id: 'S.54', draw: keyShot, out: doorOpens({ lead: 0.32, dur: 1.2 }) },
   { id: 'S.55', draw: calm(homeShot, 0.8), out: goldStays },
   { id: 'S.59', draw: calcShot, out: through(holeOfO, { lead: 0.35, dur: 0.95 }) },
   { id: 'S.61', draw: calm(selfShot, 0.95), out: unfolds({ from: brochureBox, to: doorBox, paint: brochureToDoor, lead: 0.3, dur: 0.95 }) },
@@ -79,7 +80,7 @@ export default () => [
   { id: 'S.65', draw: calm(yearsShot, 0.7), out: pan({ to: 'right', lead: 0.45, dur: 0.95 }) },
   { id: 'S.67', draw: calm(youShot, 0.62), out: pan({ to: 'down', lead: 0.45, dur: 0.95 }) },
   { id: 'S.71', draw: calm(questionShot, 0.95), out: pan({ to: 'up', lead: 0.4, dur: 1.0 }) },
-  { id: 'S.74', draw: calm(landShot, 0.62), out: boardStays },
-  { id: 'S.76', draw: calm(makingShot, 0.66), out: staysOn({ dir: [0, -1], lead: 0.45, dur: 1.2, flags: [[makingShot, 'note'], [endShot, 'gone']], carry: noteOnItsWay(endNote) }) },
-  { id: 'S.78', pre: -2.75, draw: calm(endShot, 0.93) },
+  { id: 'S.74', draw: calm(landShot, 0.54), out: boardStays },
+  { id: 'S.76', draw: calm(makingShot, 0.6), out: staysOn({ dir: [0, -1], lead: 0.45, dur: 1.2, flags: [[makingShot, 'note'], [endShot, 'gone']], carry: noteOnItsWay(endNote) }) },
+  { id: 'S.78', pre: -2.75, draw: calm(endShot, 0.72) },
 ];

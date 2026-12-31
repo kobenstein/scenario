@@ -58,7 +58,7 @@ export const calcShot = filmed(track((s) => [
     if (key.text === '=') for (const y of [66, 104]) form(ctx, (c) => c.roundRect(key.x + key.w / 2 - 50, key.y + y + down + bump - 8, 100, 20, 8), '#3a1d12');
     else type(ctx, key.text, key.x + key.w / 2, key.y + 124 + down + bump, { size: SIZE, align: 'center', color: '#3a1d12', a: calcShot.words ?? 1 });
   });
-  if (dim > 0) form(ctx, (c) => { c.rect(-300, -300, 2600, 1800); c.roundRect(SCREEN.x, SCREEN.y, SCREEN.w, SCREEN.h, 20); }, null, (c) => { c.fillStyle = rgba('#141234', 0.74 * dim); c.fill('evenodd'); });
+  if (dim > 0) form(ctx, (c) => { c.rect(-300, -300, 2600, 1800); c.roundRect(SCREEN.x, SCREEN.y, SCREEN.w, SCREEN.h, 20); }, null, (c) => { c.fillStyle = rgba('#141234', 0.87 * dim); c.fill('evenodd'); });
   // a finger takes the equals sign
   const comes = settle(s.w('do that') - 0.3, s.w('calculator') + 0.1, t) * (1 - settle(second - 0.12, second + 0.3, t));
   if (comes > 0) {
@@ -80,10 +80,14 @@ export const calcShot = filmed(track((s) => [
     const hop = u > 0 ? -96 * Math.abs(Math.sin(Math.min(u, 0.9) / 0.3 * Math.PI)) * Math.exp(-3.4 * u) : 0;
     const float = 9 * Math.sin(t * 2.1 + i * 1.7);
     const swing = rot + 0.07 * Math.sin(u * 13 + i) * Math.exp(-3 * u) * (u > 0 ? 1 : 0);
-    placed(ctx, x, y - 900 * (1 - xo(fall)) + hop + float, 1, swing, (c) => {
+    const near = 1 + 0.55 * (1 - xo(fall)); // out of our own hand onto the keys, so none crosses another
+    const [cx, cy] = [x + widthOf(ctx, text, { size: BIG }) / 2, y - 0.35 * BIG];
+    ctx.save(); ctx.globalAlpha *= Math.min(1, fall * 3); ctx.translate(cx, cy); ctx.scale(near, near); ctx.translate(-cx, -cy);
+    placed(ctx, x, y + hop + float, 1, swing, (c) => {
       outlined(c, text, 10, 14, { size: BIG, width: 12, colour: '#0c0a24', a: 0.6 });
       outlined(c, text, 0, 0, { size: BIG, width: 7, colour: '#fff0d0' });
     });
+    ctx.restore();
   });
 }, () => [980, 520, 1420, 0.42, '#141234']);
 /** The hole of the O in DO */

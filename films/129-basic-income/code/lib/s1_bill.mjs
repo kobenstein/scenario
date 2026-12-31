@@ -192,6 +192,11 @@ const THINGS = {
 };
 const LABELS = ['RENT', 'GROCERIES', 'A CAR'];
 export function drawersShot(ctx, t, s) {
+  const visit = s2(lin(s.w('a car') + 0.1, s.w('starts') - 0.1, t)) * (1 - s2(lin(s.b - 0.95, s.b - 0.3, t))); // we lean towards the car, will it?
+  ctx.save();
+  ctx.translate(1500, 330);
+  ctx.scale(1 + 0.1 * visit, 1 + 0.1 * visit);
+  ctx.translate(-1500, -330);
   ctx.drawImage(kitchenArt(), 0, 0);
   if (!alongWith.line) amountStrip(ctx, 960, PANEL[1] + PANEL[3] / 2, 1, 0);
   const opens = [s.w('rent'), s.w('groceries'), s.w('a car')];
@@ -208,11 +213,15 @@ export function drawersShot(ctx, t, s) {
       form(ctx, [[x - DRAWER.w / 2 + 4, top], [x + DRAWER.w / 2 - 4, top], [x + (DRAWER.w / 2) * size - 8, bottom], [x - (DRAWER.w / 2) * size + 8, bottom]], '#5a3a5c', sh(0, top - 10, 0, bottom, '#1a1850', 0.7), orb(x, bottom, 260, '#e2a263', 0.8));
       ctx.save();
       ctx.beginPath();
-      ctx.rect(x - 290, DRAWER.y - 90, 580, slide + 128);
+      ctx.rect(x - 290, DRAWER.y - 90, i === 2 ? 900 : 580, slide + (i === 2 ? 420 : 128)); // the light of the car falls on the wall beside it
       ctx.clip();
       const y = DRAWER.y + slide + 66 + 260 * (1 - open);
       halo(ctx, x, y - 130, 300, P.amber, 0.4 * open);
-      if (i < 2) stamp(ctx, `drawer ${i}`, 480, 360, (c) => { c.translate(240, 330); THINGS[i ? 'groceries' : 'rent'](c); }, x - 240, y - 330, 1, 1.5);
+      if (i < 2) {
+        const hop = ring(t - when - 0.24, 2.6, 4.2); // it is thrown forward with the drawer and rocks
+        placed(ctx, x, y - 12 * Math.abs(hop), 1, 0.05 * hop, (c) => stamp(c, `drawer ${i}`, 480, 360, (q) => { q.translate(240, 330); THINGS[i ? 'groceries' : 'rent'](q); }, -240, -330, 1, 1.5));
+        if (i === 0) [[-102, -136], [-24, -136], [-102, -68]].forEach(([dx, dy], n) => halo(ctx, x + dx, y + dy, 70, P.g1, 0.75 * lin(0, 0.12, t - when - 0.4 - 0.16 * n))); // one light after the other goes on at home
+      }
       else {
         const cough = t < starts ? 5 * Math.max(0, Math.sin((t - when) * 9)) * Math.sin(t * 60) : 1.6 * Math.sin(t * 46);
         const runs = s2(lin(starts - 0.05, starts + 0.12, t));
@@ -220,8 +229,9 @@ export function drawersShot(ctx, t, s) {
           const age = (t - when - 0.12 - n * 0.23) / 0.8;
           if (age > 0 && age < 1) form(ctx, (q) => q.arc(x - 178 - 56 * age, y - 58 - 70 * age, 14 + 30 * age, 0, 7), rgba('#c9c3e2', 0.55 * (1 - age)));
         }
-        if (runs > 0) halo(ctx, x + 190, y - 62, 230 * runs, P.g0, 0.9);
-        car(ctx, x - 4, y - 16 + cough, 1.62, { lights: runs > 0.4 });
+        if (runs > 0) halo(ctx, x + 205, y - 62, 230 * runs * open, P.g0, 0.9);
+        const eager = 34 * q4(lin(starts, starts + 0.5, t)); // it runs, and wants to be off
+        placed(ctx, x - 22 + eager, y - 16 + cough, 1, -0.045 * Math.sin(Math.PI * lin(starts - 0.02, starts + 0.4, t)), (c) => car(c, 0, 0, 1.62, { lights: runs > 0.4 }));
       }
       ctx.restore();
     }
@@ -230,67 +240,96 @@ export function drawersShot(ctx, t, s) {
       stamp(c, `drawer front ${i}`, DRAWER.w, DRAWER.h, frontArt(LABELS[i]), -DRAWER.w / 2, 0, 1, 1.5);
     });
   });
+  ctx.restore();
 }
-/** 1.04 → 1.05: the drawers are shut, each front grows and is the booth of one of the three. Their heads are what we see first in it. */
+/** 1.04 → 1.05: the fronts of the three drawers drop like shutters, in each opening sits one of the three, and the openings grow together to one room. */
 export function frontsToBooths(ctx, u, before, after) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   before(ctx);
   const grow = q4(lin(0.18, 1, u));
-  const show = s2(lin(0.12, 0.42, u));
-  if (show <= 0) return undefined;
+  const drops = [0, 1, 2].map((i) => q4(lin(0.02 + 0.05 * i, 0.36 + 0.05 * i, u))); // share of the opening that is free
   const lower = 235 * (1 - grow) ** 1.3;
-  const outer = [[-10, 675], [675, 1245], [1245, W + 10]];
-  ctx.save();
-  ctx.beginPath();
-  DRAWER.xs.forEach((x, i) => {
+  const outer = [[-10, 690], [690, 1290], [1290, W + 10]];
+  const holes = DRAWER.xs.map((x, i) => {
     const [x0, x1] = [mix(x - DRAWER.w / 2, outer[i][0], grow), mix(x + DRAWER.w / 2, outer[i][1], grow)];
     const [y0, y1] = [Math.max(lower - 1, mix(DRAWER.y, -10, grow)), mix(DRAWER.y + DRAWER.h, H + 10, grow)];
-    ctx.rect(x0, y0, x1 - x0 + 0.5, y1 - y0);
+    return [x0 - grow, y0, x1 - x0 + 2 * grow, y1 - y0];
   });
+  ctx.save();
+  ctx.beginPath();
+  holes.forEach(([x, y, w, h], i) => ctx.rect(x, y, w, h * drops[i]));
   ctx.clip();
-  ctx.globalAlpha *= show;
   ctx.translate(0, lower);
   after(ctx);
   ctx.restore();
+  holes.forEach(([x, y, w, h], i) => {
+    if (drops[i] <= 0 || drops[i] >= 1) return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+    stamp(ctx, `drawer front ${i}`, DRAWER.w, DRAWER.h, frontArt(LABELS[i]), x, y + h * drops[i], 1, 1.5);
+    form(ctx, rect(x, y, w, h * drops[i]), null, sh(0, y + h * drops[i] + 4, 0, y + h * drops[i] - 70, '#050822', 0.6));
+    ctx.restore();
+  });
   return undefined;
 }
 
 // ── 1.05 to 1.07 · the three hold out their bills, and they do not add up ──
+// The table runs away from us to the right. Everything is measured as if it stood straight in front of us, then every place takes its own size.
 const EDGE = 596; // the front edge of the table, BACK = the one on their side
 const BACK = 476;
-const ROOM = { xs: [390, 960, 1530], booth: 676, high: 640, feet: 702, h: 590 }; // three booths in the gym, and who stands in front of them
+const LEVEL = 250; // the height of our eyes: all lines of the room run together there
+const SEATS = [372, 1010, 1538]; // where the three sit on the screen
+const near = (x) => 1.1 - 0.000257 * (x - SEATS[0]); // the size at this place of the picture
+const SLOPE = -0.000257 * (EDGE - LEVEL); // of the edge of the table
+const down = (x, y) => LEVEL + (y - LEVEL) * near(x);
+/** Draws a thing at place x of the table, in the measures above. along: true = it lies on the edge and follows its slope */
+const at = (ctx, x, along, draw) => {
+  const k = near(x);
+  ctx.save();
+  ctx.transform(k, along ? k * SLOPE : 0, 0, k, x, down(x, EDGE));
+  ctx.translate(0, -EDGE);
+  draw(ctx);
+  ctx.restore();
+};
+const ROOM = { booth: 676, high: 640, feet: 702, h: 590 }; // the booths in the gym, and who stands in front of them
 const STRIP = { w: 206, gap: 12 };
-const FULL = [258, 240, 262]; // how far GOES OUT hangs over the edge
-const SHORT = [112, 84, 98];
+const FULL = [196, 226, 262]; // how far GOES OUT hangs over the edge
+const SHORT = [76, 80, 98];
 const roomArt = () => art('129 bill room', W, H, (c) => {
-  c.drawImage(plate(W, H, (x, y) => (y < 640 ? 0.12 + 0.24 * Math.exp(-((Math.hypot((x - 960) * 0.45, y - 420) / 330) ** 2)) : 0.14 + 0.52 * Math.exp(-((Math.hypot((x - 1010) * 0.5, (y - 830) * 1.5) / 330) ** 2))), [[0, '#070a28'], [0.25, '#111a58'], [0.6, '#1f4c86'], [1, '#3a9ab8']], { grain: 0.28, seed: 161 }), 0, 0);
-  form(c, rect(-10, 632, W + 20, 8), '#0b1140');
+  const wall = (x) => down(x, 640);
+  c.drawImage(plate(W, H, (x, y) => (y < wall(x) ? 0.12 + 0.24 * Math.exp(-((Math.hypot((x - 960) * 0.45, y - 420) / 330) ** 2)) : 0.14 + 0.56 * Math.exp(-((Math.hypot((x - 860) * 0.45, (y - 860) * 1.4) / 330) ** 2))), [[0, '#070a28'], [0.25, '#111a58'], [0.6, '#1f4c86'], [1, '#3a9ab8']], { grain: 0.28, seed: 161 }), 0, 0);
+  const band = (y, thick, colour) => form(c, [[-10, down(-10, y)], [W + 10, down(W + 10, y)], [W + 10, down(W + 10, y + thick)], [-10, down(-10, y + thick)]], colour);
+  band(632, 8, '#0b1140');
   // the lines of the court, and the shadow of the table on them
   c.save();
   c.globalAlpha *= 0.5;
-  form(c, [[-10, 716], [W + 10, 716], [W + 10, 723], [-10, 723]], '#8fb6dc');
+  band(722, 7, '#8fb6dc');
   c.strokeStyle = '#8fb6dc';
   c.lineWidth = 9;
   c.beginPath();
-  c.ellipse(960, 1190, 760, 260, 0, 3.3, 6.13);
+  c.ellipse(860, 1210, 860, 280, -0.07, 3.3, 6.13);
   c.stroke();
   c.restore();
-  form(c, [[60, 760], [1860, 760], [2010, 880], [-90, 880]], null, sh(0, 742, 0, 830, '#050822', 0.75), sh(0, 900, 0, 830, '#050822', 0.5));
+  form(c, [[-20, down(-20, 756)], [1760, down(1760, 756)], [1900, down(1900, 880)], [-20, down(-20, 880)]], null, sh(0, 720, 0, 860, '#050822', 0.7), sh(0, 1000, 0, 880, '#050822', 0.45));
 }, 1);
-/** The long table with two trestles, open underneath: there we see their legs and the floor of the gym */
+const END = 1786; // the far end of the table
+/** The long table with its trestles, open underneath: there we see their legs and the floor of the gym */
 const tableArt = () => art('129 bill table', W, H, (c) => {
   const [wood, lit, dark] = ['#7a4a34', '#e2a263', '#331d2d'];
-  for (const x of [675, 1245]) {
-    form(c, rect(x - 13, EDGE + 40, 26, 30), dark);
-    for (const side of [-1, 1]) form(c, [[x + side * 6, EDGE + 40], [x + side * 34, EDGE + 40], [x + side * 104, 1006], [x + side * 72, 1006]], '#5a3536', sh(x + side * 20 - 40, 700, x + side * 60, 720, '#b97a52', 0.75), sh(0, 1040, 0, 780, '#1b1440', 0.8));
-    form(c, rect(x - 62, 838, 124, 20), '#5a3536', sh(0, 832, 0, 850, '#b97a52', 0.7));
-  }
-  form(c, [[24, BACK], [W - 24, BACK], [W + 60, EDGE], [-60, EDGE]], wood, sh(960, BACK - 10, 960, BACK + 60, '#2c6b8c', 0.7), sh(960, EDGE + 20, 960, BACK + 54, lit, 0.85));
+  for (const x of [60, 691, 1290, 1716]) at(c, x, false, (q) => {
+    form(q, rect(-13, EDGE + 40, 26, 30), dark);
+    for (const side of [-1, 1]) form(q, [[side * 6, EDGE + 40], [side * 34, EDGE + 40], [side * 104, 1006], [side * 72, 1006]], '#5a3536', sh(side * 20 - 40, 700, side * 60, 720, '#b97a52', 0.75), sh(0, 1040, 0, 780, '#1b1440', 0.8));
+    form(q, rect(-62, 838, 124, 20), '#5a3536', sh(0, 832, 0, 850, '#b97a52', 0.7));
+  });
+  const line = (x, y) => [x, down(x, y)];
+  form(c, [line(-60, BACK), line(END - 70, BACK), line(END, EDGE), line(-60, EDGE)], wood, sh(960, down(960, BACK) - 10, 960, down(960, BACK) + 60, '#2c6b8c', 0.7), sh(500, down(500, EDGE) + 30, 480, down(500, BACK) + 60, lit, 0.85));
   c.strokeStyle = rgba(dark, 0.4);
   c.lineWidth = 3;
-  for (const y of [510, 552]) { c.beginPath(); c.moveTo(-10, y); c.lineTo(W + 10, y); c.stroke(); }
-  form(c, rect(-60, EDGE, W + 120, 42), '#a86a42', sh(960, EDGE - 6, 960, EDGE + 20, '#ffd9a0', 0.9), sh(960, EDGE + 48, 960, EDGE + 22, dark, 0.8));
+  for (const y of [510, 552]) { c.beginPath(); c.moveTo(...line(-10, y)); c.lineTo(...line(END - 70 + ((y - BACK) / (EDGE - BACK)) * 70, y)); c.stroke(); }
+  form(c, [line(-60, EDGE), line(END, EDGE), line(END, EDGE + 42), line(-60, EDGE + 42)], '#a86a42', sh(700, down(700, EDGE) - 6, 702, down(700, EDGE) + 20, '#ffd9a0', 0.9), sh(700, down(700, EDGE) + 50, 698, down(700, EDGE) + 24, dark, 0.8), sh(END + 60, 0, 1200, 0, dark, 0.5));
 }, 1);
 const stripArt = (seed) => (c) => {
   form(c, rect(0, 0, STRIP.w, 700), TONE.paper[0], sh(-14, 0, 80, 0, TONE.paper[1], 0.9), sh(STRIP.w + 14, 0, STRIP.w - 60, 0, TONE.paper[2], 0.65));
@@ -364,27 +403,28 @@ function quarrel(i, t, s, boom) {
 export function billsShot(ctx, t, s) {
   const answer = s.w('had');
   const bet = s.w('betting');
-  const near = s2(lin(s.w('Not without') - 0.2, bet + 0.1, t));
-  const zoom = 1 + 0.06 * near; // together with push() just so much that the names above and the ends of the bills stay in the picture
+  const closer = s2(lin(s.w('Not without') - 0.2, bet + 0.1, t));
+  const zoom = 1 + 0.035 * closer; // just so much that the names above and the ends of the bills stay in the picture
   ctx.save();
-  ctx.translate(960, 470);
+  ctx.translate(960, 60);
   ctx.scale(zoom, zoom);
-  ctx.translate(-960, -470);
+  ctx.translate(-960, -60);
   ctx.drawImage(roomArt(), 0, 0);
   const boom = s.we('boom') + 0.12;
-  MACHINES.forEach((who, i) => {
-    const x = ROOM.xs[i];
-    halo(ctx, x, ROOM.booth + 10, 360, P.c2, 0.45 + osc(t, 0.04, i), { flat: 0.2 });
-    booth(ctx, x, ROOM.booth, ROOM.high, { who, open: 1, gate: 1, seep: 0, name: 1, empty: true, t: t + i, den: 1.5 });
+  for (const i of [2, 1, 0]) at(ctx, SEATS[i], false, (c) => { // from the far end to us
+    halo(c, 0, ROOM.booth + 10, 360, P.c2, 0.45 + osc(t, 0.04, i), { flat: 0.2 });
+    booth(c, 0, ROOM.booth, ROOM.high, { who: MACHINES[i], open: 1, gate: 1, seep: 0, name: 1, empty: true, t: t + i, den: 1.5 });
   });
-  MACHINES.forEach((who, i) => {
-    form(ctx, (q) => q.ellipse(ROOM.xs[i], ROOM.feet - 2, 92, 13, 0, 0, 7), rgba('#050822', 0.6));
-    aiFigure(ctx, ROOM.xs[i], ROOM.feet, ROOM.h * (i === 2 ? 0.95 : 1), { who: figureOf(who), t: t + 2 * i, ...quarrel(i, t, s, boom) });
+  for (const i of [2, 1, 0]) at(ctx, SEATS[i], false, (c) => {
+    form(c, (q) => q.ellipse(0, ROOM.feet - 2, 92, 13, 0, 0, 7), rgba('#050822', 0.6));
+    aiFigure(c, 0, ROOM.feet, ROOM.h * (i === 2 ? 0.95 : 1), { who: figureOf(MACHINES[i]), t: t + 2 * i, ...quarrel(i, t, s, boom) });
   });
   ctx.drawImage(tableArt(), 0, 0);
   const sums = s.w('add up');
-  MACHINES.forEach((who, i) => {
-    const x = ROOM.xs[i];
+  for (const i of [2, 1, 0]) at(ctx, SEATS[i], true, (c) => billsOf(c, i));
+  ctx.restore();
+  function billsOf(ctx, i) {
+    const x = 0;
     const come = xo(lin(answer - 0.1 + i * 0.17, answer + 1.15 + i * 0.17, t));
     const pull = i === 1 ? spring(t - bet, 1.5, 4.5) * (t < boom ? 1 : 1 - spring(t - boom - 0.12, 2.1, 5)) : 0;
     const long = mix(-160, FULL[i], come) + 5 * ring(t - sums, 2, 3);
@@ -413,7 +453,7 @@ export function billsShot(ctx, t, s) {
     const drop = lin(bet - 0.3, bet, t) ** 2;
     if (drop <= 0) return;
     const taken = q4(lin(boom, boom + 0.75, t));
-    const [cx, cy] = [x + STRIP.w / 2 + 6 + 560 * taken, mix(330, EDGE + (t < boom ? short : FULL[1]) - 8, drop) + 380 * taken];
+    const [cx, cy] = [x + STRIP.w / 2 + 6 + 560 * taken, mix(330, EDGE + (t < boom ? short : FULL[1]) - 8, drop) + 640 * taken];
     const size = 0.98;
     const reach = q4(lin(boom - 0.62, boom - 0.02, t));
     const how = { look: WHO.you.look, pose: mixPose(POSE.reach, POSE.mug, reach), yaw: 40, pitch: 10, roll: -62, l: 0.7, r: 0.2, top: 0.9, shade: 0.8 };
@@ -424,6 +464,5 @@ export function billsShot(ctx, t, s) {
     if (reach > 0) hand(ctx, hx, hy, 430, { ...arm, only: 'behind' });
     placed(ctx, cx, cy, size, 0.1 * ring(t - bet, 1.4, 3), chip);
     if (reach > 0) hand(ctx, hx, hy, 430, { ...arm, only: 'before' });
-  });
-  ctx.restore();
+  }
 }
