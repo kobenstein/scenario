@@ -211,11 +211,14 @@ function wach(c, t) {
   form(c, limb([[-190, -70], [-216, -150], [-296, -140]], [30, 25, 20]), '#eca426', sh(-200, -190, -230, -130, '#ffe89c', 0.8), sh(-190, -60, -210, -120, '#874713', 0.6));
   form(c, oval(-322, -132, 27, 16, 0.35), '#d9a077');
 }
+/** Regen vor allem, schräg. a 0..1 */
+export function regen(c, t, a, { n = 110, von = 0, bis = H, schraeg = 0.16 } = {}) { if (a <= 0) return; for (let i = 0; i < n; i++) { const v = (t * (1.7 + 0.5 * ((i * 7) % 5) / 5) + i * 0.137) % 1; const x = ((i * 211.7) % 2300) - 60 - 320 * v; const y = mix(von - 90, bis, v); if (i / n < a) strich(c, [[x, y], [x - 74 * schraeg, y + 74]], rgba('#d9e6ff', 0.42), 3); } }
+const wolke = (c, x, y, k, farbe, hell) => form(c, (q) => blob(q, [[x - 300 * k, y + 40 * k], [x - 250 * k, y - 50 * k], [x - 120 * k, y - 70 * k], [x - 40 * k, y - 140 * k], [x + 110 * k, y - 110 * k], [x + 190 * k, y - 40 * k], [x + 320 * k, y - 20 * k], [x + 330 * k, y + 60 * k], [x, y + 86 * k]]), farbe, sh(x, y - 170 * k, x - 20 * k, y + 20 * k, hell, 0.7));
 export const NACHTTISCH = [1262, 742, 150, 84.4];
 export function haus(ctx, t, cam, { heiss = 1, summt = 0, ohneDach = false } = {}) {
   layer(ctx, cam, 0.5, (c) => {
-    legt(c, grund('haus himmel', [1500, 300, 900], [[0, '#1a1a55'], [0.3, '#3a2f78'], [0.6, '#8a4f78'], [0.85, '#d98a5c'], [1, '#ffcf8c']], { kraft: 0.7, tief: 0.14 }));
-    halo(c, 1760, 190, 320, P.amber, 0.7); form(c, kreis(1760, 190, 74), '#ffe3ae', sh(1700, 130, 1790, 220, '#fff7e0', 0.8));
+    legt(c, grund('haus himmel', [1500, 300, 900], [[0, '#0d1442'], [0.3, '#1c2a68'], [0.6, '#33488c'], [0.85, '#5f7cb8'], [1, '#93add8']], { kraft: 0.7, tief: 0.14 }));
+    for (const [x, y, k, f, h] of [[1640, 150, 1.15, '#1a2560', '#6f88c4'], [260, 210, 1.2, '#1a2560', '#5b74b4'], [1820, 330, 0.9, '#22306e', '#7f98cc'], [60, 420, 0.8, '#22306e', '#6680bc']]) wolke(c, x - 26 * heiss * k + 8 * Math.sin(t * 0.4 + x), y, k, f, h);
   });
   layer(ctx, cam, 1, (c) => {
     const { x, wand } = HAUS;
@@ -237,26 +240,11 @@ export function haus(ctx, t, cam, { heiss = 1, summt = 0, ohneDach = false } = {
     c.restore();
     strich(c, [[fx + fw / 2, fy], [fx + fw / 2, fy + fh]], '#c9b9c6', 13); strich(c, [[fx, fy + 84], [fx + fw, fy + 84]], '#c9b9c6', 9);
     form(c, kasten(fx - 44, fy + fh + 24, fw + 88, 22), '#d5c3c4', sh(0, fy + fh + 50, 0, fy + fh + 24, '#4a3f74', 0.7));
-    // Thermometer an der Hauswand, die Säule steigt
-    form(c, rund(406, 556, 58, 300, 29), '#ece4dc', sh(400, 560, 470, 700, '#ffffff', 0.7), sh(470, 860, 420, 700, '#8a7aa8', 0.7));
-    for (let i = 0; i < 9; i++) strich(c, [[448, 590 + i * 24], [458, 590 + i * 24]], '#4a4080', 3);
-    const hoch = mix(120, 214, heiss);
-    form(c, kreis(435, 822, 21), P.g3, sh(420, 800, 440, 830, P.amber, 0.9)); form(c, rund(428, 822 - hoch, 14, hoch, 7), P.g3); halo(c, 435, 822 - hoch, 70, P.amber, 0.7 * heiss);
+    // Regenrinne an der Hauswand, sie läuft
+    form(c, kasten(420, 470, 26, 520), '#59679c', sh(416, 0, 440, 0, '#c4d2f4', 0.75)); form(c, (q) => blob(q, [[418, 986], [450, 980], [480 + 5 * Math.sin(t * 9), 1010], [500, 1040], [400, 1040]]), rgba('#cfe0ff', 0.7 * heiss));
     if (!ohneDach) dach(c, x, HAUS.dach, HAUS.k, { ziegel: 1 });
   });
-  flirren(ctx, t, cam, heiss);
-}
-/** Heiße Luft steigt vom Dach auf */
-function flirren(ctx, t, cam, a) {
-  layer(ctx, cam, 1, (c) => {
-    for (let i = 0; i < 13; i++) {
-      const x0 = 380 + i * 98;
-      const v = ((t * 0.32 + i * 0.37) % 1);
-      const y = 90 - 60 * v + (i % 3) * 14;
-      const p = Array.from({ length: 9 }, (_, k) => [x0 + 16 * Math.sin(k * 0.9 + t * 2 + i), y + 30 - k * 16]);
-      strich(c, p, rgba('#ffd9a0', 0.42 * a * Math.sin(Math.PI * v)), 5);
-    }
-  });
+  regen(ctx, t, heiss);
 }
 /** 1.04 → 1.05: das Dach bleibt genau stehen und wächst, alles um es herum wird zu deinem Haus */
 export const dachfahrt = (camA, camB, ohneA, ohneB) => ({
@@ -297,14 +285,12 @@ function bildschirm(c, t, { grad = 0, karte = 0, weg = 0, punkte = true }) {
   form(c, rund(22, 22, 596, 1186, 58), '#0f2358', sh(0, 0, 400, 500, '#2a63b8', 0.85), sh(640, 1230, 300, 800, '#0a1440', 0.8));
   c.save(); c.beginPath(); rund(22, 22, 596, 1186, 58)(c); c.clip();
   c.save(); c.translate(0, -1100 * karte);
-  type(c, 'TOMORROW', 320, 300, { size: 44, font: 'sans', weight: 700, sp: 12, align: 'center', color: '#cfe6ff' });
-  const zahl = Math.round(mix(28, 41, grad));
-  type(c, `${zahl}°C`, 320, 520, { size: 236, align: 'center', color: stufe('#ffe9b0', P.amber, grad) });
-  for (let i = 0; i < 9; i++) { // die Skala, von Gelb zu Amber
-    const an = clamp(grad * 9.2 - i);
-    form(c, rund(76 + i * 55, 600 + (1 - an) * 0, 46, 92, 10), '#233a7c', (q) => { if (an > 0) form(q, kasten(76 + i * 55, 692 - 92 * an, 46, 92 * an), mixHex('#ffe9a8', '#e8802e', i / 8)); });
-  }
-  type(c, 'HEAT WARNING', 320, 796, { size: 64, font: 'sans', weight: 700, sp: 2, align: 'center', color: P.amber });
+  type(c, 'TONIGHT', 320, 170, { size: 44, font: 'sans', weight: 700, sp: 12, align: 'center', color: '#cfe6ff' });
+  type(c, 'FLOOD WARNING', 320, 256, { size: 60, font: 'sans', weight: 700, sp: 1, align: 'center', color: P.amber });
+  form(c, kasten(190, 500, 260, 230), '#dfe7fb', sh(460, 0, 260, 0, '#8fa4dc', 0.7)); form(c, [[150, 508], [320, 372], [490, 508]], '#f0b45a', sh(320, 380, 440, 520, '#b06a34', 0.6)); form(c, rund(282, 612, 76, 118, 5), '#24397e'); form(c, rund(214, 556, 54, 54, 4), '#24397e'); form(c, rund(372, 556, 54, 54, 4), '#24397e');
+  const wy = mix(742, 560, grad); const welle = Array.from({ length: 34 }, (_, i) => [10 + i * 19, wy + 7 * Math.sin(i * 0.9 + t * 4)]);
+  form(c, [...welle, [640, 800], [0, 800]], rgba('#3f8be0', 0.86), sh(0, wy, 0, wy + 120, '#a9dcff', 0.6)); strich(c, welle, '#ecfcff', 8);
+  type(c, `${Math.max(1, Math.round(mix(0, 6, grad)))} FT`, 262, 960, { size: 190, align: 'center', color: '#ecfcff' });
   c.restore();
   if (karte > 0) {
     c.save(); c.translate(0, 1230 * (1 - karte));
@@ -314,8 +300,8 @@ function bildschirm(c, t, { grad = 0, karte = 0, weg = 0, punkte = true }) {
     halo(c, 478, 430, 220, P.c1, 0.8 * weg);
     form(c, rund(408, 350, 150, 118, 10), '#8fe6ff', sh(400, 340, 520, 460, '#ffffff', 0.9));
     form(c, rund(462, 410, 42, 58, 4), '#14306e');
-    type(c, 'COOL ROOM', 320, 258, { size: 72, align: 'center', color: '#ecfcff' });
-    type(c, '300 M', 382, 446, { size: 60, align: 'right', color: '#8fe6ff', a: lin(0.6, 0.9, weg) });
+    type(c, 'SCHOOL', 320, 258, { size: 72, align: 'center', color: '#ecfcff' });
+    type(c, '5 MIN', 386, 446, { size: 60, align: 'right', color: '#8fe6ff', a: lin(0.6, 0.9, weg) });
     if (punkte) wegpunkte(c, weg, (v) => wegpunkt(v), 11);
     form(c, kreis(120, 1010, 26), P.g2, sh(100, 990, 130, 1020, P.g0, 0.8));
     c.restore();
@@ -329,13 +315,13 @@ export const TISCHORT = [1040, 742];
 const handHaelt = (teil) => art(`A hand telefon ${teil}`, 1500, 1500, (c) => hand(c, 800, 620, 1080, { look: LOOK.yellow, pose: POSE.phone, yaw: 0, roll: -34, elbow: [1250, 1700], l: 0.25, r: 0.5, top: 0.5, only: teil, shade: 0.8 }), 1);
 export function nachttisch(ctx, t, cam, { liegt = 0, x = 1210, zittert = 0, wellen = 0, an = 1, grad = 0, karte = 0, weg = 0, punkte = true, ohneTelefon = false } = {}) {
   layer(ctx, cam, 0.35, (c) => {
-    legt(c, grund('nachttisch', [1500, 260, 900], [[0, '#1b1850'], [0.3, '#3b2f78'], [0.6, '#7a4c7c'], [0.85, '#cf8a68'], [1, '#ffd29a']], { kraft: 0.75, tief: 0.1 }));
-    c.drawImage(soft('A nachtfenster', 640, 620, (q) => { form(q, kasten(40, 40, 520, 520), '#2a2f86', sh(560, 40, 200, 400, '#e0946a', 0.8)); form(q, kreis(420, 170, 66), '#ffe6b4'); form(q, kasten(290, 40, 18, 520), '#151544'); form(q, kasten(40, 300, 520, 16), '#151544'); for (const k of [0, 1]) form(q, kasten(40 + 520 * k - 8, 30, 18, 540), '#151544'); }, 10), 1330, -60, 640, 620);
+    legt(c, grund('nachttisch', [1500, 260, 900], [[0, '#11174a'], [0.3, '#1f2c6c'], [0.6, '#3a4c90'], [0.85, '#6d86c0'], [1, '#a4b8e0']], { kraft: 0.75, tief: 0.1 }));
+    c.drawImage(soft('A nachtfenster', 640, 620, (q) => { form(q, kasten(40, 40, 520, 520), '#1a2566', sh(560, 40, 200, 400, '#5f7cc0', 0.8)); for (let i = 0; i < 26; i++) strich(q, [[60 + ((i * 97) % 480), 50 + ((i * 61) % 420)], [48 + ((i * 97) % 480), 130 + ((i * 61) % 420)]], '#c9d9ff', 5); form(q, kasten(290, 40, 18, 520), '#151544'); form(q, kasten(40, 300, 520, 16), '#151544'); for (const k of [0, 1]) form(q, kasten(40 + 520 * k - 8, 30, 18, 540), '#151544'); }, 10), 1330, -60, 640, 620);
     c.drawImage(soft('A kissen', 1000, 620, (q) => { form(q, (z) => blob(z, [[-60, 620], [-40, 330], [240, 250], [600, 300], [800, 470], [860, 620]]), '#8d92d2', sh(800, 250, 300, 420, '#ffd9ac', 0.7), sh(0, 620, 200, 400, '#393a86', 0.8)); }, 14), -150, 110, 1000, 620);
   });
   layer(ctx, cam, 1, (c) => {
     // Tischplatte
-    c.drawImage(memo('A nachttischplatte', () => plate(2500, 700, (px, py) => clamp(0.16 + 0.5 * Math.exp(-(((px - 1500) / 760) ** 2) - ((py - 60) / 330) ** 2)), [[0, '#1c1a50'], [0.35, '#4a3468'], [0.7, '#9a6464'], [1, '#e8a878']], { grain: 0.28, seed: 517 })), -290, 610);
+    c.drawImage(memo('A nachttischplatte', () => plate(2500, 700, (px, py) => clamp(0.16 + 0.5 * Math.exp(-(((px - 1500) / 760) ** 2) - ((py - 60) / 330) ** 2)), [[0, '#151a4c'], [0.35, '#2f3470'], [0.7, '#6a6494'], [1, '#a89cc0']], { grain: 0.28, seed: 517 })), -290, 610);
     form(c, kasten(-290, 604, 2500, 10), '#e0a27c', sh(-290, 604, 900, 604, '#4a3468', 0.8));
     for (const [y, a] of [[668, 0.3], [752, 0.32], [872, 0.34], [1030, 0.34]]) strich(c, [[-290, y], [2210, y]], rgba('#1c1a50', a), 4);
     if (!ohneTelefon && liegt < 1) halo(c, x, 700, 520, P.c1, 0.5 * an * (1 - liegt), { flat: 0.5 });
@@ -393,45 +379,45 @@ function liege(c, x, y, k, look, t, kind = false) {
 /** ich = x von dir, geht = Laufstrecke px, amp, licht 0..1 = das kühle Licht läuft heraus, hilft = x der Helferin, becher 0..1 = von ihrer Hand in deine */
 export function halle(ctx, t, cam, { ich = 560, geht = 0, amp = 0, licht = 1, hilft = 1150, hgeht = 0, hamp = 0, becher = -1, punkte = 0 } = {}) {
   layer(ctx, cam, 0.35, (c) => {
-    legt(c, grund('halle himmel', [1330, 520, 1150], [[0, '#0b123f'], [0.3, '#1a2a70'], [0.6, '#30529c'], [0.85, '#5f92cc'], [1, '#a5d2ee']], { kraft: 0.7, tief: 0.1 }));
+    legt(c, grund('halle himmel', [1330, 520, 1150], [[0, '#0a103a'], [0.3, '#152058'], [0.6, '#26397a'], [0.85, '#445c9c'], [1, '#6f88bc']], { kraft: 0.7, tief: 0.1 }));
     const w = wuerfel('A sterne halle', 71, 120);
-    for (let i = 0; i < 30; i++) { c.fillStyle = rgba('#e6ecff', 0.25 + 0.5 * w[i]); c.fillRect(-60 + 1000 * w[30 + i], 20 + 420 * w[60 + i], 3, 3); }
+    for (const [x, y, k] of [[180, 140, 1.1], [760, 90, 1.0], [430, 300, 0.8]]) wolke(c, x + 10 * Math.sin(t * 0.4 + x), y, k, '#141e58', '#4a62a4');
     for (let i = 0; i < 6; i++) { const x = -160 + i * 190; const h = 250 + 90 * w[i + 9]; form(c, [[x, 900], [x, 780 - h], [x + 85, 700 - h], [x + 170, 780 - h], [x + 170, 900]], '#101a52', sh(x + 200, 600, x + 60, 700, '#2c4a94', 0.6)); if (i === 1) form(c, kasten(x + 66, 830 - h, 36, 46), rgba(P.amber, 0.7)); }
   });
   layer(ctx, cam, 1, (c) => {
     const { x, b, oben, unten } = TOR;
     // Gehweg und Straße
-    c.drawImage(memo('A halle boden', () => plate(2600, 560, (px, py) => clamp(0.1 + 0.62 * Math.exp(-(((px - 1400) / 700) ** 2) - ((py - 30) / 210) ** 2)), [[0, '#0b123f'], [0.35, '#1d3278'], [0.7, '#4f86c4'], [1, '#c6ecfa']], { grain: 0.28, seed: 521 })), -340, 780);
+    c.drawImage(memo('A halle boden', () => plate(2600, 560, (px, py) => clamp(0.1 + 0.62 * Math.exp(-(((px - 1400) / 700) ** 2) - ((py - 30) / 210) ** 2)), [[0, '#0b123f'], [0.35, '#232c70'], [0.7, '#7a6a90'], [1, '#e8b880']], { grain: 0.28, seed: 521 })), -340, 780);
     // Fassade
-    c.drawImage(memo('A halle wand', () => plate(1420, 800, (px, py) => clamp(0.2 + 0.5 * Math.exp(-(((px - 660) / 430) ** 2) - ((py - 470) / 330) ** 2)), [[0, '#141d5a'], [0.4, '#33479c'], [0.75, '#7da4d6'], [1, '#c6e6f6']], { grain: 0.28, seed: 522 })), 670, 40, 1420, 760);
+    c.drawImage(memo('A halle wand', () => plate(1420, 800, (px, py) => clamp(0.2 + 0.5 * Math.exp(-(((px - 660) / 430) ** 2) - ((py - 470) / 330) ** 2)), [[0, '#141d5a'], [0.4, '#35408c'], [0.75, '#8a7aa4'], [1, '#e8c090']], { grain: 0.28, seed: 522 })), 670, 40, 1420, 760);
     form(c, kasten(650, 24, 1460, 30), '#5a72bc', sh(0, 54, 0, 34, '#18225e', 0.8));
     for (let i = 0; i < 5; i++) { const fx = 716 + (i > 0 ? (i > 1 ? 940 + (i - 2) * 130 : 130) : 0); form(c, kasten(fx, 330, 92, 210), '#0f1a55', sh(fx + 100, 560, fx, 330, '#3a63b0', 0.7)); }
     // Schrift über dem Tor
     form(c, rund(x - 330, 92, 660, 158, 12), '#101a55', sh(x, 260, x, 150, '#3f6cb8', 0.7));
-    halo(c, x, 180, 460, P.c1, 0.4, { flat: 0.45 });
-    type(c, 'COOL ROOM', x, 190, { size: 100, align: 'center', color: '#ecfcff', sp: 3 });
-    type(c, 'OPEN ALL NIGHT', x, 232, { size: 29, font: 'sans', weight: 700, sp: 9, align: 'center', color: '#a9ecff' });
+    halo(c, x, 180, 460, P.amber, 0.45, { flat: 0.45 });
+    type(c, 'SCHOOL', x, 190, { size: 108, align: 'center', color: '#ecfcff', sp: 3 });
+    type(c, 'OPEN ALL NIGHT', x, 232, { size: 29, font: 'sans', weight: 700, sp: 9, align: 'center', color: '#ffdf9a' });
     // drinnen
     c.save(); c.beginPath(); c.rect(x - b / 2, oben, b, unten - oben); c.clip();
-    form(c, kasten(x - b / 2, oben, b, 440), '#a9d8ee', sh(x, oben, x, oben + 260, '#e9fbff', 0.9), sh(x - b / 2, 0, x - 60, 0, '#6fa6d4', 0.6), sh(x + b / 2, 0, x + 60, 0, '#6fa6d4', 0.6));
-    form(c, kasten(x - b / 2, 560, b, 200), '#86c4e4', sh(x, 740, x, 580, '#d9f5ff', 0.85));
-    form(c, kasten(x - 54, 340, 108, 74), '#eefaff', sh(x + 60, 420, x - 40, 340, '#8fb8dc', 0.6)); strich(c, [[x - 22, 372], [x + 22, 372], [x + 22, 402], [x - 22, 402]], '#5a8fc4', 4, { zu: true });
+    form(c, kasten(x - b / 2, oben, b, 440), '#f0c587', sh(x, oben, x, oben + 260, '#fff0c8', 0.9), sh(x - b / 2, 0, x - 60, 0, '#b0744e', 0.6), sh(x + b / 2, 0, x + 60, 0, '#b0744e', 0.6));
+    form(c, kasten(x - b / 2, 560, b, 200), '#d79a5c', sh(x, 740, x, 580, '#ffe2a4', 0.85));
+    form(c, kasten(x - 54, 340, 108, 74), '#fff6e0', sh(x + 60, 420, x - 40, 340, '#d9a878', 0.6)); strich(c, [[x - 22, 372], [x + 22, 372], [x + 22, 402], [x - 22, 402]], '#a8643c', 4, { zu: true });
     strich(c, [[x - 24, 418], [x + 24, 418]], '#e0945a', 6); for (let i = 0; i < 5; i++) strich(c, [[x - 22 + i * 11, 420], [x - 13 + i * 6.5, 450]], '#ffffff', 2); // Korb: es ist eine Turnhalle
     for (const [i, [lx, ly, k]] of [[-150, 596, 0.42], [0, 594, 0.42], [150, 596, 0.42], [-90, 644, 0.6], [110, 646, 0.6]].entries()) liege(c, x + lx, ly, k, LEUTE[i % 5], t + i);
     liege(c, x + 60, 712, 0.86, { ...LEUTE[2], coat: ['#8d6fc0', '#e6d8ff', '#4a3a80'] }, t, true); // das Kind
     c.restore();
     // Flügeltüren, nach außen offen
-    for (const s of [-1, 1]) { const px = x + (s * b) / 2; form(c, [[px, oben - 8], [px + s * 120, oben - 34], [px + s * 120, unten + 40], [px, unten]], '#3c5aa8', sh(px, 0, px + s * 90, 0, '#c6f0ff', 0.75)); form(c, [[px + s * 34, 360], [px + s * 88, 350], [px + s * 88, 500], [px + s * 34, 496]], '#8fd0ec'); }
+    for (const s of [-1, 1]) { const px = x + (s * b) / 2; form(c, [[px, oben - 8], [px + s * 120, oben - 34], [px + s * 120, unten + 40], [px, unten]], '#3c5aa8', sh(px, 0, px + s * 90, 0, '#ffdc9a', 0.75)); form(c, [[px + s * 34, 360], [px + s * 88, 350], [px + s * 88, 500], [px + s * 34, 496]], '#f0bd74'); }
     // Stufen
-    for (let i = 0; i < 3; i++) form(c, kasten(x - b / 2 - 20 - 46 * i, unten + 26 * i, b + 40 + 92 * i, 28), '#6f9fd0', sh(x, unten + 26 * i, x, unten + 26 * i + 22, '#eafbff', 0.95 * licht), sh(0, unten + 30 + 26 * i, 0, unten + 14 + 26 * i, '#2a4590', 0.7));
+    for (let i = 0; i < 3; i++) form(c, kasten(x - b / 2 - 20 - 46 * i, unten + 26 * i, b + 40 + 92 * i, 28), '#6f9fd0', sh(x, unten + 26 * i, x, unten + 26 * i + 22, '#ffe9b4', 0.95 * licht), sh(0, unten + 30 + 26 * i, 0, unten + 14 + 26 * i, '#2a4590', 0.7));
     // das Licht läuft wie Wasser über die Stufen und den Gehweg
     if (licht > 0) for (let i = 0; i < 3; i++) {
       const v = clamp(licht * 1.25 - i * 0.1);
       const g = mix(0.25, 1 - i * 0.2, v);
       const pts = [[x - b / 2, unten + 74], [x + b / 2, unten + 74], [x + 470 * g + 20 * Math.sin(t * 1.4 + i), unten + 74 + 90 * g], [x + 260 * g, unten + 74 + 190 * g], [x - 280 * g + 18 * Math.sin(t * 1.1 + i), unten + 74 + 232 * g], [x - 700 * g, unten + 74 + 196 * g + 10 * Math.sin(t * 1.7 + i)], [x - 860 * g + 24 * Math.sin(t * 0.9 + i), unten + 74 + 116 * g]];
-      form(c, (q) => blob(q, pts, { k: 0.8 }), rgba(['#6fb4dc', '#9ad6ee', '#d4f4ff'][i], 0.34));
+      form(c, (q) => blob(q, pts, { k: 0.8 }), rgba(['#c98a4c', '#eab668', '#ffe2a0'][i], 0.34));
     }
-    for (let i = 0; i < 9; i++) { const v = ((t * 0.16 + i / 9) % 1); const px = x - 60 - 640 * v; strich(c, Array.from({ length: 7 }, (_, n) => [px - n * 15, unten + 90 + 130 * v + 8 * Math.sin(n * 0.9 + t * 2 + i) + i % 3 * 12]), rgba('#f4fdff', 0.55 * Math.sin(Math.PI * v) * licht), 4); }
+    for (let i = 0; i < 9; i++) { const v = ((t * 0.16 + i / 9) % 1); const px = x - 60 - 640 * v; strich(c, Array.from({ length: 7 }, (_, n) => [px - n * 15, unten + 90 + 130 * v + 8 * Math.sin(n * 0.9 + t * 2 + i) + i % 3 * 12]), rgba('#fff2c8', 0.55 * Math.sin(Math.PI * v) * licht), 4); }
     if (punkte > 0) wegpunkte(c, 1, hallenweg, 11, '#ecfcff', punkte);
     // jemand sitzt auf den Stufen
     personF(c, x + 250, unten + 78, 330, { t, sit: 1, look: LEUTE[3], hair: 'curl', l: 1, r: 0.2, turn: -0.4 });
@@ -446,6 +432,7 @@ export function halle(ctx, t, cam, { ich = 560, geht = 0, amp = 0, licht = 1, hi
     void meins;
     if (becher > -1.01) { const [a, y] = becherOrt(hilft, ich, becher, HH); cup(c, a, y); }
   });
+  regen(ctx, t, 0.9);
 }
 export const becherOrt = (hilft, ich, u, h = 440) => [mix(hilft - 0.186 * h, ich + 0.186 * h, s2(clamp(u))), mix(870 - 0.545 * h, 882 - 0.545 * h, s2(clamp(u))) - 14 * Math.sin(Math.PI * clamp(u))];
 /** 1.07 → 1.08: wir fahren in die Karte, sie füllt das Bild und klappt nach hinten auf den Gehweg. Die Punkte des Wegs bleiben die ganze Zeit zu sehen. vorn(ctx, t, punkte) gibt Bildschirmpunkt → Bild */

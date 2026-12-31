@@ -1,5 +1,5 @@
 [
-{"f": "M4", "from": "start", "to": "end:H.15", "in": 0.0, "fin": 0.4, "fout": 1.6, "note": "Hook: klar, kühl, entschlossen, ab dem ersten Bild da"},
+{"f": "M4", "from": "start", "to": "end:H.18", "in": 0.0, "fin": 0.4, "fout": 1.6, "note": "Hook: klar, kühl, entschlossen, ab dem ersten Bild da"},
 {"f": "M2", "from": "line:1.01", "to": "end:1.12", "in": 0.0, "fin": 2.0, "fout": 1.2, "note": "Kapitel 1, Menschen schützen. Danach STILLE unter Vivek Shandas (C1): „We knew who was going to die.“"},
 {"f": "M2", "from": "line:1.13", "to": "midroll:1", "in": 0.0, "fin": 1.6, "fout": 1.3, "note": "Lecks, Wanne, Hahn, dein Arbeitsplatz, bis Werbepause 1"},
 {"f": "M2", "from": "midroll:1", "to": "end:1.78", "in": 60.0, "fin": 0.35, "fout": 2.0, "note": "nach der Werbepause: die Regel, die letzten Tropfen, der ganze Plan"},

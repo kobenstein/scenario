@@ -7,7 +7,7 @@ import json, re, sys
 A, OUT = sys.argv[1].rstrip('/') + '/', sys.argv[2].rstrip('/') + '/'
 W = json.load(open(A + 'timing.json'))['words']; sys.setrecursionlimit(5000)
 # spoken numbers -> digits (longest patterns first: merge() takes the first pattern that matches at a word)
-NUM = [('about six times fewer', 'about 6 times fewer'), ('twenty twenty-one', '2021'), ('twenty twenty-six', '2026'), ('twenty fifty', '2050'), ('fifty thousand', '50,000'),
+NUM = [('about six times fewer', 'about 6 times fewer'), ('twenty twenty-one', '2021'), ('twenty twenty-six', '2026'), ('twenty fifty', '2050'), ('fifty thousand', '50,000'), ('sixteen thousand', '16,000'), ('twenty-six feet', '26 feet'), ('forty-five minutes', '45 minutes'), ('two hundred million', '200 million'), ('three degrees', '3 degrees'),
        ('twelve thousand', '12,000'), ('two billion', '2 billion'), ('five hundred', '500'), ('one percent', '1%'), ('about three', 'about $3 trillion'),
        ('a trillion dollars', '$1 trillion'), ('an extra trillion dollars', 'an extra $1 trillion'), ('twelve years', '12 years'), ('ten years', '10 years'), ('five years', '5 years'),
        ('two years', '2 years'), ('three hours', '3 hours'), ('ten or twenty years', '10 or 20 years'), ('one chance in ten', '1 chance in 10'), ('one in ten', '1 in 10'),
@@ -33,9 +33,9 @@ def split(ws):
     return split(ws[:bi]) + split(ws[bi:])
 # hand-made breaks where the balanced split would cut a phrase: sentence text -> cue texts, same words in order
 BREAKS = {   # Film 130: Stellen, die der ausgewogene Umbruch zerreißen würde (Satz mit zusammengefassten Zahlen -> Zeilen)
-    'Today, very few people live in places where even the average day is dangerously hot.': ['Today, very few people', 'live in places', 'where even the average day', 'is dangerously hot.'],
+    'I gave three rival artificial intelligences an extra trillion dollars a year, on paper, and one job: fix climate change.': ['I gave three rival', 'artificial intelligences', 'an extra trillion dollars a year,', 'on paper, and one job:', 'fix climate change.'],
+    'In Los Angeles, fire took more than 16,000 buildings, in winter.': ['In Los Angeles, fire took', 'more than 16,000 buildings,', 'in winter.'],
     'And still, Claude gives the full plan at most 1 chance in 10.': ['And still,', 'Claude gives the full plan', 'at most 1 chance in 10.'],
-    'I gave them an extra trillion dollars a year, on paper, to keep the Earth a place we can live.': ['I gave them', 'an extra trillion dollars a year,', 'on paper, to keep the Earth', 'a place we can live.'],
     'So this is where the biggest share goes, about half of the money.': ['So this is where', 'the biggest share goes,', 'about half of the money.'],
     'Later, machines join in that pull CO2 straight out of the air, even what came out of the very first cars.': ['Later, machines join in', 'that pull CO2', 'straight out of the air,', 'even what came out', 'of the very first cars.'],
     'In 2026, governments were on track to spend about $1 trillion making oil, gas and coal cheaper.': ['In 2026,', 'governments were on track', 'to spend about $1 trillion', 'making oil, gas and coal cheaper.'],

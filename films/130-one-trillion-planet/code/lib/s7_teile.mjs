@@ -1198,6 +1198,13 @@ export function kindHinten(c, x, y, h, { t = 0, arme = [[[-132, -640], [-128, -5
     void wi;
   });
 }
+/** Der nahe Arm liegt über dem Laken auf der Matratze */
+function kindArm(c, t) {
+  const [haut, hl, hd] = KIND.skin; const [hemd, ml, md] = KIND.coat; const a = 5 * Math.sin(t * 1.5); 
+  const L = (p, r, f = haut) => form(c, limb(p, r), f, sh(0, Math.min(...p.map((q) => q[1])) - 60, 0, Math.max(...p.map((q) => q[1])) - 6, hl, 0.65), sh(0, Math.max(...p.map((q) => q[1])) + 60, 0, Math.min(...p.map((q) => q[1])) + 30, hd, 0.6));
+  L([[400, 700], [448, 750], [556, 748]], [34, 28, 20]); handShape(c, KIND, 578, 746, 0.02, 1, 1.35, -1); // der Arm liegt auf der Matratze, Handfläche unten, Daumen zum Körper
+  form(c, limb([[396, 692 - a * 0.5], [434, 738]], [44, 38]), hemd, sh(0, 650, 0, 730, ml, 0.6), sh(0, 810, 0, 750, md, 0.7));
+}
 /** Wach auf dem Bett: der eine Arm unter dem Kopf, ein Knie steht */
 export function kindLiegt(c, t) {
   const [haut, hl, hd] = KIND.skin; const [hemd, ml, md] = KIND.coat; const a = 5 * Math.sin(t * 1.5); const w = 6 * Math.sin(t * 0.7);
@@ -1208,8 +1215,6 @@ export function kindLiegt(c, t) {
   form(c, (q) => blob(q, [[262, 616], [302, 616], [326, 644], [320, 684], [288, 706], [256, 692]]), haut, sh(330, 600, 280, 660, hl, 0.7), sh(270, 716, 280, 670, hd, 0.5)); form(c, limb([[300, 690], [344, 700]], [28, 34]), haut);
   form(c, (q) => blob(q, [[330, 724], [336, 662 - a * 0.4], [420, 640 - a], [520, 650 - a * 0.7], [622, 660], [650, 700], [630, 744], [480, 752], [360, 750]]), hemd, sh(0, 620, 0, 720, ml, 0.85), sh(0, 770, 0, 700, md, 0.8), sh(300, 0, 400, 0, md, 0.4));
   L([[606, 706], [748, 566 + w], [822, 722]], [50, 40, 26]); form(c, (q) => blob(q, [[796, 742], [806, 706], [840, 700], [892, 726], [900, 742]]), haut, sh(900, 690, 830, 740, hl, 0.7));
-  L([[400, 700], [452, 806], [430 + w, 906]], [34, 29, 21]); handShape(c, KIND, 432 + w, 926, Math.PI / 2, 1, 1.35, 1);
-  form(c, limb([[396, 694 - a * 0.5], [432, 764]], [44, 40]), hemd, sh(0, 650, 0, 730, ml, 0.6), sh(0, 810, 0, 750, md, 0.7));
 }
 const POSTER = [[44, 150, 250, 330, 0], [1596, 130, 254, 380, 1], [96, 520, 190, 150, 2]];
 /** alter 0..1 · spalt px · wo · offen 0..1 Fensterflügel · figur(c) steht am Fenster · liegt 0..1 · wurf 0..1 = das Laken fliegt · licht 0..1 = der Streif · worte 0..1 je Wort des Plakats */
@@ -1267,7 +1272,7 @@ export function jugendzimmer(ctx, t, cam, { alter = 0, spalt = 14, wo = 0.705, o
     laken();
     form(c, [[104, 800], [breit + 10, 800], [breit + 6, 1010], [110, 1010]], stufe('#3f3678', '#38506a', alter), sh(breit + 20, 0, 640, 0, '#c08078', 0.6), sh(0, 1040, 0, 850, '#0c0d34', 0.75));
     form(c, rund(breit - 6, 640, 40, 440, 16), stufe('#1d1848', '#4a3040', alter), sh(breit + 40, 660, breit, 670, '#ffc48a', 0.9));
-    if (liegt > 0) { c.save(); c.beginPath(); c.rect(380, 760, 130, 260); c.clip(); kindLiegt(c, t); c.restore(); } // der Arm hängt über die Kante
+    if (liegt > 0) kindArm(c, t);
     // Kopfhörer am Bettpfosten
     const k = clamp((alter - 0.2) / 0.3); if (k < 1) { c.save(); c.translate(breit + 14, 640 + 700 * k * k); c.rotate(0.08 * Math.sin(t * 1.3) + k); c.beginPath(); c.arc(0, 60, 58, Math.PI * 1.02, Math.PI * 1.98); c.strokeStyle = '#14123c'; c.lineWidth = 15; c.stroke(); for (const s of [-1, 1]) form(c, rund(s * 58 - 17, 50, 34, 66, 15), '#c8546a', sh(s * 58 + 20, 50, s * 58 - 10, 90, '#ffc4a4', 0.8), sh(s * 58 - 18, 120, s * 58, 80, '#4a1f50', 0.7)); c.restore(); }
     { const tief = s2(lin(0.05, 0.26, l)) * (1 - s2(lin(0.56, 0.8, l))); if (tief > 0) { c.save(); c.beginPath(); c.rect(-900, -900, 3400, 1700 + 330 * tief); c.clip(); laken(); c.restore(); } } // im Wurf fliegt es vor allem anderen
