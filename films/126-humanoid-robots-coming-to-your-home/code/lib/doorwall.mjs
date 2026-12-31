@@ -114,7 +114,7 @@ export function endlessWall({ cam = {}, hour = 'dusk', open = 0, bell = 0, rung 
               c.globalAlpha = base;
               continue;
             }
-            put(name, Math.round(wide * 8), 0, alpha);
+            if (rings < 1) put(name, Math.round(wide * 8), 0, alpha);
             if (rings > 0) put(name, Math.round(wide * 8), 1, alpha * Math.min(1, rings));
           }
         });
