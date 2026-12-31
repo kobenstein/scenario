@@ -1046,12 +1046,12 @@ function sS12(ctx, t, s) {
   if (lauf > 0) for (let i = 0; i < AESTE12.length; i++) { const [L, R] = memo(`s8 ast12 ${i}`, () => ast12(i, 0.34)); const n = Math.max(2, Math.round(L.length * (i > 4 && i < 7 ? clamp(lauf * 2 - 1) : lauf))); if (lauf < 0.5 && i > 4 && i < 7) continue; blass(ctx, 0.85, (c) => form(c, [...L.slice(0, n), ...R.slice(0, n).toReversed()], '#ffc868', sh(0, 1080, 0, 760, '#fff0b8', 0.8))); halo(ctx, (L[n - 1][0] + R[n - 1][0]) / 2, (L[n - 1][1] + R[n - 1][1]) / 2, 60, P.g1, 0.7 * (1 - lauf)); }
   const atem = 1 + 0.012 * Math.sin(t * 1.5); halo(ctx, MOND.x, MOND.y + 40, 900 * atem, '#ffb860', 0.42); form(ctx, rect(-40, 640, W + 80, 460), null, orb(960, 660, 640, '#ffb86a', 0.2 + 0.03 * Math.sin(t * 1.5)));
   kamera(ctx, ...KAM12, { yaw: 58, pitch: 4, von: 14, tuch: 1, wind: 0.5, warm: 0.9, halter: { art: 'mast', nach: [-300, 420] }, t });
-  if (!traegt('blase')) blase(ctx, MOND.x, MOND.y + 6 * Math.sin(t * 0.9), MOND.w * atem, { licht: 1.35, spitze: 'links', worte: ['Text', 'me', 'when', 'you', 'get', 'home'].map((w) => at(t, s.w(w) - 0.1, 0.18, s2)), t });
+  if (!traegt('blase')) blase(ctx, MOND.x, MOND.y + 6 * Math.sin(t * 0.9), MOND.w * atem, { licht: 1.35, spitze: 'links', t });
 }
-/** S.11 ⇒ S.12: das Licht steigt auf und ist der Mond */
+/** S.11 ⇒ S.12: das Licht steigt auf und ist der Mond. Die Nachricht bleibt dabei stehen, kein Wort geht weg und kommt wieder */
 const nachS12 = wird('blase', (ctx, u, A, B, t, s) => {
-  schwenk(ctx, u, A, B, [0, -1], '#141d58'); const e = c3io(u); const a = [...ort('S.11', [BLASE11.x, BLASE11.y], t, s), BLASE11.w * ortK('S.11', t, s)]; const b = [...ort('S.12', [MOND.x, MOND.y], t, s), MOND.w * ortK('S.12', t, s)];
-  blase(ctx, mix(a[0], b[0], e) + 90 * Math.sin(Math.PI * e), mix(a[1], b[1], e) - 40 * Math.sin(Math.PI * e), mix(a[2], b[2], e), { licht: mix(1.1, 1.35, e), spitze: 'links', worte: ['Text', 'me', 'when', 'you', 'get', 'home'].map((w) => Math.max(1 - lin(0.05, 0.4, u), at(t, s.w(w, 0) - 0.1, 0.18, s2))), t });
+  schwenk(ctx, u, A, B, [0, -1], '#141d58'); const e = c3io(u); const a = [...ort('S.11', [BLASE11.x, BLASE11.y], t, s), BLASE11.w * ortK('S.11', t, s)]; const b = [...ort('S.12', [MOND.x, MOND.y + 6 * Math.sin(t * 0.9)], t, s), MOND.w * (1 + 0.012 * Math.sin(t * 1.5)) * ortK('S.12', t, s)];
+  blase(ctx, mix(a[0], b[0], e) + 90 * Math.sin(Math.PI * e), mix(a[1], b[1], e) - 40 * Math.sin(Math.PI * e), mix(a[2], b[2], e), { licht: mix(1.1, 1.35, e), spitze: 'links', t });
 }, { lead: 0.55, dur: 0.95, an: 0.1, aus: 0.1 });
 
 // ══ S.14, S.15 · jemand bleibt wach, und die Straße vor dem Fenster wird fünfzig Jahre älter ══
@@ -1131,9 +1131,9 @@ function sS16(ctx, t, s) {
 /** S.15 ⇒ S.16: die Kronen wachsen vor das Fenster und geben die Straße frei */
 const nachS16 = wird(null, (ctx, u, A, B) => {
   const [zu, auf] = [1 - (1 - lin(0, 0.5, u)) ** 1.2 * (1 - lin(0, 0.5, u) ** 2), lin(0.5, 1, u) ** 1.5 * (2 - lin(0.5, 1, u))]; const krone = memo('s8 krone16', () => { const [p, c] = canvasS(1500, 1500); baumS(c, 750, 2150, 2200, { seed: 77, farbe: '#4a2f52', licht: '#ff9f68', nach: 1 }); return p; });
-  const halb = u < 0.5; const neu = s2(lin(0.36, 0.56, u)); if (neu < 1) legt(ctx, A, [1110, 430], [mix(1110, 960, zu), 430], mix(1, 1.25, zu)); if (neu > 0) legt(ctx, B, [900, 500], [900, 500], mix(1.18, 1, auf), neu);
+  const halb = u < 0.5; if (halb) legt(ctx, A, [1110, 430], [mix(1110, 960, zu), 430], mix(1, 1.25, zu)); else legt(ctx, B, [900, 500], [900, 500], mix(1.18, 1, auf)); // erst wenn die Kronen zu sind, steht dahinter die neue Straße
   const weg = halb ? 1 - zu : auf; const k = mix(1, 1.35, u);
-  for (const [side, dy, g, d] of [[-1, 160, 1.25, 0], [1, 60, 1.3, 0.04], [-1, 700, 1.15, 0.05], [1, 740, 1.2, 0]]) { const x = 960 + side * (900 + 1400 * clamp(weg + d * weg)); ctx.save(); ctx.translate(x, dy + 60); ctx.scale(-side * g * k, g * k); ctx.drawImage(krone, -750, -750); ctx.restore(); }
+  for (const [side, dy, g, d] of [[-1, 160, 1.25, 0], [1, 60, 1.3, 0.04], [-1, 700, 1.15, 0.05], [1, 740, 1.2, 0]]) { const x = 960 + side * (740 + 1560 * clamp(weg + d * weg)); ctx.save(); ctx.translate(x, dy + 60); ctx.scale(-side * g * k, g * k); ctx.drawImage(krone, -750, -750); ctx.restore(); }
 }, { lead: 0.55, dur: 1.15 });
 
 // ══ S.17 · home is the problem: die Hilfe ist schon unterwegs ══

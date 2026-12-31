@@ -650,3 +650,81 @@ Tauben in 8.13 wirken aus der Ferne wie Enten · 8.07 wirkt ein wenig gefesselt 
 Lichter über dem ganzen Land · Astras Bühne · sieben Perlen · Schachteln Amerikas · zugemauertes Suchfeld · Gericht mit einem Hebel · Berg MORE THAN HALF · fehlende Stufe · zwei Eimer · Blase als Mond · Fenster über fünfzig Jahre · Heimweg ohne Angst · Endbild (Kachelflächen und Abo-Knopf frei).
 
 **Danach:** kein Muss offen bis auf die Messwerte in 9 und 10. `pruefen.mjs` lief über 15:41 bis 18:23. Einzige Meldung war SUBSCRIBE mit 0 px im ersten Bild des Aufklappens, behoben. Ehrlich geschätzt 7,5 bis 8. Die Note muss jemand anderer geben.
+
+## Station 7, Runde 2
+Geprüft: ganzer Film in halber Größe, Bogen 13:13.6 bis 15:39.9 (alle 3 s), die geänderten Stellen alle 0,1 bis 0,6 s. Die Noten standen fest, bevor die Runde 1 gelesen wurde. Sie gelten für den Stand vor den Ausbesserungen unten.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil | 8,5 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 8 |
+| Übergänge | 8 |
+| Abwechslung | 8,5 |
+| **Gesamt** | **8** |
+
+Die umgebauten Stellen tragen: Papierboote und geschlossene Tür statt Kinderbett, zwei leere Mäntel statt Riesenschatten, die Mutter richtet sich im Lampenlicht auf, bunte Kreidekinder, Boote mit Laternen. Nichts davon ist bedrohlich oder unwürdig.
+
+### Muss
+| | Stelle | Status |
+|---|---|---|
+| 1 | 7.16 (14:09.3 bis 14:11.5): NO PROOF IT WAS THE UNIT ALONE viel kleiner als die Zahl daneben, mit Loch in der Mitte. Die Einschränkung muss so lesbar sein wie die Behauptung | behoben: 52 statt 38 px, eine durchgehende Zeile |
+| 2 | 7.16 (14:09.0): drei Leute standen von einem Bild aufs andere auf der Treppe, der vierte war durchsichtig | behoben: die drei kommen von links die Treppe herunter, der vierte aus der Kellertür |
+| 3 | 7.28, 7.29 (14:52.9 bis 14:58.0): ein Finger verdeckte das E von HELPLINE | behoben: Schrift kleiner und nach links gerückt, ganz frei |
+
+### Kann (offen)
+7.29 → 7.30 (14:58.2): rund 0,2 s fast dunkel, nur die Lichtlinie · 7.35: NOT PROVEN TO STOP IT dürfte größer sein (46 px, lesbar) · 7.31 und 7.37 stehen nur 1,4 s ohne Übergang.
+
+### Bleibt so
+Papierboote im Zimmer und auf dem See · zwei leere Mäntel · Haus im Schnitt mit sinkender Treppe · Oberlicht mit elf Scheiben · Telefon über der Schwelle · Kreidekinder.
+
+**Danach:** kein Muss offen, Station 7 ist frei. `pruefen.mjs` und `pruefen.py` über die geänderten Stellen ohne Fund.
+
+## Station 8 und Schluss, Runde 2
+Geprüft: Bogen 15:40 bis 18:28 (alle 3,4 s), die geänderten Stellen alle 0,07 bis 0,6 s. Noten vor dem Lesen der Runde 1 und vor den Ausbesserungen.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil | 8,5 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 8 |
+| Übergänge | 7,5 vor, 8 nach der Ausbesserung |
+| Abwechslung | 8,5 |
+| **Gesamt** | **8** |
+
+### Muss
+| | Stelle | Status |
+|---|---|---|
+| 1 | S.11 → S.12 (17:26.5 bis 17:27.7): Die wichtigste Nachricht des Films zerfiel. Zuerst blieben nur „me“ und „you“ stehen, dann verschwand „you“ und kam wieder. Grund: Im Übergang wurden die Wörter in einem früheren Satz gefunden | behoben: Dieselbe Blase steigt mit ganzem Text auf und wird zum Mond |
+
+### Kann
+S.15 → S.16 (17:38.7 bis 17:38.9): Die Person in Orange war kurz durchsichtig, darüber stand noch Text der Blase. Behoben: Die Kronen schließen sich für etwa 0,1 s ganz, erst dahinter wechselt das Bild. Bewusst kürzer als die 0,3 s aus Runde 1, oben bleibt ein Einschnitt.
+Offen: 8.13 Tauben fliegen kurz vor TEXAS und MAINE · Eimer FREE ist orange (ein Ding, keine Person) · Rechenzeit einzelner Verwandlungen wie in Runde 1.
+
+### Bleibt so
+Lichter über dem ganzen Land · Astras Bühne · sieben Perlen · zugemauertes Suchfeld · Tal mit Türpfosten · fehlende Stufe · zwei Eimer · Blase als Mond · Heimweg ohne Angst · Endbild: rechts frei für die Kacheln, die Blase steht oben links, der Platz für den Abo-Knopf ist frei.
+
+**Danach:** kein Muss offen, Station 8 und Schluss sind frei.
+
+## Ganzer Film, Durchsicht
+Geprüft: ganzer Film als Bogen alle 4 s, alle neun Nähte in Streifen, alle 137 SPRUNG-Meldungen als Streifen aus je vier Bildern, `pruefen.mjs` über den ganzen Film in Abschnitten von 20 s.
+
+**Nähte:** Hook → 1 läuft durch das Tuch ohne Sprung. Die acht geplanten harten Schnitte sitzen auf ihrem Bild, das erste Bild steht jedes Mal fertig da. Dazu kommt der geplante Schnitt in der Werbepause bei 10:49.0. Der zehnte gemeldete Schnitt (8:06.0, die Kamera geht um das Wort home. herum) ist keiner.
+**Messwerte:** keine Blitze, 0,5 harte Schnitte je Minute, Stillstand 1,5 %, Helligkeit 88 (Soll 79 bis 90). Bewegung im Median 0,62, Soll 0,8 bis 1,8: Der Film ist ruhiger als #123, das passt zum Thema und ist kein Muss.
+**Sprünge:** 132 sind gewollte schnelle Bewegung, Zähler, Schreibstriche und Clips. Fünf gehörten zu echten Fehlern: 4:20.30, 4:20.40 und 4:20.47 (Muss 1), 14:09.03 (Station 7), 17:38.53 (Station 8, Kann). Die Meldungen um 4:20.3 und 17:38.5 bleiben nach der Ausbesserung zum Teil, jetzt nur noch wegen der schnellen Kanten.
+**KANTE:** fünf Meldungen, alle harmlos. 3:50.1 und 11:48.8 sind Clips, die das Bild ganz füllen, 1:39.2, 2:32.2 und 3:40.9 liegen bei höchstens 9 von 255.
+
+### Muss
+| | Stelle | Status |
+|---|---|---|
+| 1 | 2.18 → 2.19 (4:20.2 bis 4:20.7): Der Dieb lief ganz nach rechts, war weg und stand links noch einmal da | behoben: eine Person, ein Weg |
+| 2 | 3.10 bis 3.13 (5:56 bis 6:01): WE KNOW. IT HAS TO STOP. HERE IS HELP. lag in den Untertiteln | behoben: höher und etwas kleiner, unter der Kante der Stufe |
+| 3 | 5.31 (10:18.7 bis 10:21): MY NO auf dem Kassenzettel lag in den Untertiteln | behoben: höher auf dem Zettel |
+
+**Sonst nichts gefunden:** kein Text abgeschnitten außer bei Kamerafahrten, Claude, ChatGPT und Gemini überall erkennbar, kein Rot in den gezeichneten Bildern, gelber Mantel nur bei „du“, orange Mantel nur auf dem Heimweg, keine Löcher oder weißen Flächen. Die Waffe gibt es nur als Schatten (5:10 bis 5:16), kein Kind in Gefahr, keine Verletzten, die Familie bleibt ohne Namen, der Polizeichef aus Kansas ebenso. Die Kamerafirma wird nicht genannt. Der Name ihres Chefs steht im Bauchband des Clips (1:39 bis 1:53), wie im Plan.
+
+**Geändert, im Vorab-Video noch alt:** 4:20.0 bis 4:23 · 5:55 bis 6:02 · 10:18.5 bis 10:21.5 · 14:09 bis 14:12 · 14:52 bis 14:58.4 · 17:26.4 bis 17:28.7 · 17:38.2 bis 17:39.5.
+
+Motion-Kritik ✓ – frei zum Render

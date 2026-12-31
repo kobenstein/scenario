@@ -1034,7 +1034,7 @@ const ort219 = (ctx) => standbild(ctx, 's2 219 ort', (c) => {
   flaeche(c, '219 gehsteig', -40, 850, W + 80, 260, (x, y) => 0.12 + 0.95 * fall(x, y, 555, 860, 560, 0.5) + 0.1 * fall(x, y, 1435, 860, 300, 0.5), [[0, '#120a26'], [0.5, '#8a5a3e'], [1, '#ffd98a']], { grain: 0.4 });
   form(c, rect(-40, 850, W + 80, 9), '#2a1a38'); for (let x = 40; x < W; x += 190) strich(c, [[x, 862], [x + (x - 960) * 0.22, 1090]], 'rgba(14,7,30,.35)', 4);
 });
-const geht19 = (t, s) => mix(470, 1500, lin(s.a + 0.35, s.b + 0.35, t));
+const geht19 = (t, s) => mix(470, 1500, lin(s.r('2.19') + 0.35, s.r('2.20') + 0.35, t)); // feste Zeilen: im Übergang gehört s noch zum Bild davor
 function h219(ctx, t, s) {
   ort219(ctx);
   if (traeger === 'dieb') return;

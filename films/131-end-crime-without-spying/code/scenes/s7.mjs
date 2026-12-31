@@ -627,8 +627,9 @@ function h714(ctx, t, s) {
   // Leute: die Treppe sinkt, wo sie gehen. Zuerst geht nur die Einheit hinunter, dann sieht man, wer noch alles auf den Stufen steht
   const alle = lin(s.r('7.16') - 0.1, s.r('7.16') + 0.9, t); const h = 236; const vorn = mix(392, 1090, s2(lin(s.w('home fell') - 0.35, s.w('half') + 0.55, t))) + 70 * s2(lin(s.r('7.16'), s.r('7.17'), t)); const tempo = 4 * (() => { const u = lin(s.w('home fell') - 0.35, s.w('half') + 0.55, t); return u * (1 - u); })();
   const wer = [[0, null, null, 0], [-190, dress(['#6d4a86', '#ffdca4', '#33213f'], 'brown', { hair: '#17131f' }), 'bun', 1], [-380, dress(['#5d7038', '#ffe3a0', '#2c3a22'], 'deep', { hair: '#0c0f22' }), 'short', 1], [-560, dress(['#2f7a80', '#ffe6b0', '#174b57'], 'tan', { hair: '#6b4326' }), 'bob', 1]];
-  for (const [dx, look, hair, spaet] of wer.toReversed()) { const e = spaet ? s2(lin(0, 0.85, alle)) : 1; if (e <= 0) continue; const x = vorn + dx - (1 - e) * 420; if (x < X14[0] + 40) continue; const y = stand14(x, d); const o = { t, arms: 'down', nod: 0.12, ph: schritt(x, h), amp: 0.75 * (spaet ? 1 - e : clamp(tempo)), l: 0.4, r: 0.9, shade: 0.7 }; drin(ctx, rect(X14[0] + 6, 0, X14[1] - X14[0], H), (c) => { if (look) personS(c, x, y, h, { look, hair, ...o }); else polizist(c, x, y, h, 'seite', o); }); }
-  if (alle > 0) { const e = s2(alle); const x = 1420 + (1 - e) * 60; blass(ctx, s2(lin(0, 0.45, alle)), (c) => { const y = stand14(1380, d); haende14(c, x, y, h * 1.04, e, t); }); }
+  for (const [dx, look, hair, spaet] of wer.toReversed()) { const e = spaet ? c3o(lin(s.r('7.16') - 0.1, s.r('7.16') + 1.3, t)) : 1; if (e <= 0) continue; const x = spaet ? mix(X14[0] - 80 + dx * 0.4, vorn + dx, e) : vorn + dx; if (x < X14[0] - 90) continue; const y = stand14(Math.max(x, X14[0] + 40), d); const o = { t, arms: 'down', nod: 0.12, ph: schritt(x, h), amp: 0.75 * (spaet ? 1 - e : clamp(tempo)), l: 0.4, r: 0.9, shade: 0.7 }; drin(ctx, rect(X14[0] + 6, 0, X14[1] - X14[0], H), (c) => { if (look) personS(c, x, y, h, { look, hair, ...o }); else polizist(c, x, y, h, 'seite', o); }); }
+  if (alle > 0) { const e = s2(alle); const x = 1420 + (1 - e) * 290; drin(ctx, rect(0, 0, 1606, H), (c) => { // er kommt aus der Kellertür
+      const y = stand14(1380, d); haende14(c, x, y, h * 1.04, e, t); }); }
 }
 const GAST14 = dress(['#a8703e', '#ffe6b0', '#5a3622'], 'light', { hair: '#6b4326' });
 /** Einer steht daneben und hebt die Hände: ich weiß es nicht */
@@ -640,7 +641,7 @@ const worte714 = (ctx, t, s) => {
   steigt(ctx, 'NASHVILLE', 262, 140, 92, lin(s.w('Nashville') - 0.2, s.w('Nashville') + 0.4, t), { color: P.cream, sp: 4 }); void o;
   steigt(ctx, 'ALL MURDERS: RECORD', 262, 236, 72, lin(s.w('murders') - 0.1, s.w('murders') + 0.6, t), { color: '#bff0f0', sp: 2 });
   const k = lin(s.w('killings') - 0.05, s.w('killings') + 0.55, t); steigt(ctx, 'KILLINGS AT HOME:', 372, 782, 64, k, { color: P.cream, sp: 2 }); steigt(ctx, 'DOWN BY ABOUT HALF', 372, 850, 64, lin(s.w('home fell') + 0.2, s.w('half') + 0.1, t), { color: '#ffd98c', sp: 2 });
-  const n = lin(s.w('prove') - 0.15, s.w('prove') + 0.5, t); if (n > 0) { const v = '#cfeef0'; steigt(ctx, 'NO PROOF IT WAS', 976, 866, 38, n, { color: v, sp: 2 }); steigt(ctx, 'THE UNIT ALONE', 1264, 866, 38, lin(s.w('did that') - 0.1, s.w('alone') + 0.1, t), { color: v, sp: 2 }); }
+  const n = lin(s.w('prove') - 0.15, s.w('prove') + 0.5, t); if (n > 0) { const v = '#cfeef0'; const g = 52; const x = 968; steigt(ctx, 'NO PROOF IT WAS', x, 870, g, n, { color: v, sp: 1 }); steigt(ctx, 'THE UNIT ALONE', x + widthOf(ctx, 'NO PROOF IT WAS', { size: g, sp: 1 }) + 15, 870, g, lin(s.w('did that') - 0.1, s.w('alone') + 0.1, t), { color: v, sp: 1 }); }
 };
 // 7.13 ⇒ 7.14: wir folgen den zwei Schnüren nach unten, dabei strecken sie sich: Dach und Treppe
 const nach714 = wird(['kabel', 'linien', 'worte', 'leute'], (ctx, u, A, B, t, s) => {
@@ -912,7 +913,7 @@ const schirm28Q = (x, y) => { const Q = memo('s7 728 schirm', () => { const [, c
 const schirm28 = (t, an = 1) => (q) => {
   form(q, (c) => c.roundRect(-180, -396, 360, 792, 34), '#d9f4ea', orb(0, -60, 520, '#ffffff', 0.95), sh(0, 400, 0, 60, '#5fc4c4', 0.75)); if (an <= 0) return;
   q.save(); q.translate(0, 256); form(q, circlePts(0, -196, 78, 40), '#17606c', sh(60, -270, -30, -170, '#5fc4c4', 0.7)); form(q, (c) => blob(c, [[-40, -232, 1], [-22, -240], [-10, -212], [-20, -196], [18, -160], [34, -170], [46, -158], [38, -136, 1], [10, -136], [-42, -192]]), '#ffffff'); for (let i = 0; i < 3; i++) { const v = (((t * 0.8 + i / 3) % 1) + 1) % 1; q.save(); q.globalAlpha *= 0.5 * (1 - v); q.strokeStyle = '#17606c'; q.lineWidth = 6; q.beginPath(); q.arc(0, -196, 78 + 80 * v, 0, 7); q.stroke(); q.restore(); } q.restore();
-  type(q, 'HELPLINE', 0, -262, { size: 80, align: 'center', color: '#103d47', sp: 2 }); type(q, 'CALLING', 0, -206, { size: 32, font: 'sans', weight: 700, align: 'center', color: '#17606c', sp: 6 }); form(q, circlePts(0, 300, 46, 30), '#d08a32', sh(40, 230, -20, 300, '#ffe0a0', 0.8)); form(q, (c) => c.roundRect(-24, 291, 48, 18, 9), '#fff6dc');
+  type(q, 'HELPLINE', -52, -262, { size: 64, align: 'center', color: '#103d47', sp: 1 }); type(q, 'CALLING', -52, -210, { size: 30, font: 'sans', weight: 700, align: 'center', color: '#17606c', sp: 6 }); form(q, circlePts(0, 300, 46, 30), '#d08a32', sh(40, 230, -20, 300, '#ffe0a0', 0.8)); form(q, (c) => c.roundRect(-24, 291, 48, 18, 9), '#fff6dc');
 };
 function h728(ctx, t, s) {
   steht(ctx, '728 ort', (c) => {

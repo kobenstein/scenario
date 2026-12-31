@@ -1,1 +1,1 @@
-{"args":["--scale",".5"],"note":"Vorabrender ganzer Film, halbe Größe"}
+{"args":["--blur"],"patience":45,"note":"Endrender 1"}

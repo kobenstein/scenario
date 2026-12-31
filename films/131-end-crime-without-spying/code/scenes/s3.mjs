@@ -562,8 +562,8 @@ function h310(ctx, t, s) {
   // die drei Sätze stehen auf der Stufe
   let px = 78;
   for (const [text, w] of [['WE KNOW.', 'we know'], ['IT HAS TO STOP.', 'it has'], ['HERE IS HELP.', 'here is']]) {
-    const e = at(t, s.w(w) - 0.1, 0.4, s2); const style = { size: 65, weight: 700, sp: 0 }; const x = px; px += widthOf(ctx, text, style) + 38;
-    if (e > 0) drin(ctx, rect(0, 830, W, 62), (c) => type(c, text, x, 880 + 62 * (1 - e), { ...style, color: '#4a2142' }));
+    const e = at(t, s.w(w) - 0.1, 0.4, s2); const style = { size: 54, weight: 700, sp: 0 }; const x = px; px += widthOf(ctx, text, style) + 38;
+    if (e > 0) drin(ctx, rect(0, 829, W, 54), (c) => type(c, text, x, 870 + 54 * (1 - e), { ...style, color: '#4a2142' }));
   }
   if (traeger !== 'leute') er10(ctx, t);
 }

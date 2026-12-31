@@ -1062,7 +1062,7 @@ const nach529 = (ctx, u, before, after, t, s) => {
 const TUER30 = { x: 430, y: 780, h: 540 };
 const cam530 = (t, s) => { const v = lin(s.r('5.30') - 0.5, s.r('5.32') + 0.4, t); return { x: mix(-36, 36, v), y: 0, z: mix(1, 1.13, v) }; };
 const ZETTEL31 = { x: 430, w: 250, h: 186 };
-const text31 = (c, a = 1) => { c.globalAlpha *= a; type(c, 'MY NO', 125, 152, { size: 64, font: 'sans', weight: 800, sp: 3, align: 'center', color: '#2b1a3c' }); };
+const text31 = (c, a = 1) => { c.globalAlpha *= a; type(c, 'MY NO', 125, 124, { size: 64, font: 'sans', weight: 800, sp: 3, align: 'center', color: '#2b1a3c' }); };
 function h530(ctx, t, s) {
   const cam = cam530(t, s);
   ebene(ctx, cam, 1, '530 haus', (c) => {
