@@ -5,7 +5,7 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { hand, handAt, handPath, POSE } from '../../../../bausatz/hands.mjs';
 import { hanging } from '../../../../bausatz/person-arms.mjs';
-import { joint } from '../../../../bausatz/person-parts.mjs';
+import { breath, joint } from '../../../../bausatz/person-parts.mjs';
 import { holz, kindF, NACHT, perle, schuh, SCHUH, WHO } from '../lib/f120_teile.mjs';
 import * as B from '../lib/s5_teile.mjs';
 
@@ -2216,13 +2216,16 @@ function zweiLabore(ctx, t, s, { linie = 1, halb = null } = {}) {
     form(ctx, poly(1010, 930, 110, 14), '#0a0e30');
     form(ctx, [[1040, 720], [1092, 720], [1100, 934], [1030, 934]], '#2a3468', sh(1102, 0, 1050, 0, mixHex('#e0b48a', '#5a5f8a', dim), 0.6));
     form(ctx, rrPts(1016, 652, 100, 78, 12, 50), '#39457e', sh(1120, 0, 1040, 0, mixHex('#ffe0b0', '#6a6f9a', dim), 0.7));
-    const [hx, hy] = [1106 + 3 * test, 574 + 6 * test];
+    const [hx, hy] = [1098 + 3 * test, 562 + 6 * test];
     form(ctx, limb([[px + 6, py + 12], [hx, hy]], [7, 6], 10), '#c4cfee', sh(hx + 10, 0, hx - 10, 0, '#ffffff', 0.7));
     form(ctx, circlePts(hx, hy, 17, 30), P.g3, orb(hx + 5, hy - 6, 16, P.g0, 0.9));
     const [wx, wy, wh] = [1212, 944, 590];
     form(ctx, (q) => q.ellipse(wx, wy + 2, 130, 11, 0, 0, 7), rgba('#050820', 0.6));
+    // furled, it hangs from her forearm: the bow goes over the sleeve, its short end is behind the arm
+    const ueberDemArm = () => B.schirmZu(ctx, 1148, 531 - 0.001 * wh * breath(t), 290, { rot: 0.03 * Math.sin(t * 1.6) + 0.05 * ring(t - s.w('hers'), 1.4, 2.4), l: 0.7 - 0.4 * dim, r: 0.9 });
+    ueberDemArm();
     personS(ctx, wx, wy, wh, { ...WHO.rival, t, flip: true, arms: 'pull', nod: -0.12 + nervous, bow: 0.03, l: 0.35 * (1 - dim), r: mix(0.9, 1, open) });
-    B.schirmZu(ctx, 1152, 624, 290, { rot: 0.03 * Math.sin(t * 1.6) + 0.05 * ring(t - s.w('hers'), 1.4, 2.4), l: 0.7 - 0.4 * dim, r: 0.9 });
+    ctx.save(); ctx.beginPath(); ctx.rect(1136, 480, 140, 400); ctx.clip(); ueberDemArm(); ctx.restore();
   }
   if (linie) mitte(ctx);
   ctx.restore();

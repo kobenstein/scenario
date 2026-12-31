@@ -1,4 +1,4 @@
-# Verbrauch #120 (Konto B)
+# Verbrauch #120 (Text Konto B, Produktion Konto A)
 
 | Schritt | Agent | Modell | Denkstufe | Tokens |
 |---|---|---|---|---|
@@ -44,6 +44,15 @@ Hörfassung v17 (30.12.) ebenfalls mit Kokoro, kostenlos. Summe weiter 0 €.
 | Schritt | Agent | Modell | Denkstufe | Tokens |
 |---|---|---|---|---|
 | Geänderte Sätze v18 prüfen | frischer Leser | Opus 5.6 | max | 189.985 |
+| Kritik Runde 1, Stationen 1 und 4 | Motion-Kritiker | Opus 5.6 | max | 367.614 |
+| Kritik Runde 1, Station 6 und Schluss | Motion-Kritiker | Opus 5.6 | max | 330.471 |
+| Kritik Runde 2, Hook, 2, 3, 5 | Motion-Kritiker | Opus 5.6 | max | 248.886 |
+| Kritik Runde 2, 1, 4, 6, Schluss | Motion-Kritiker | Opus 5.6 | max | 384.324 |
+| H.29 neu zeichnen | Bau-Agent | Opus 5.6 | high | 357.064 |
+| Geräusche per Code | Ton-Agent | Opus 5.6 | high | 370.511 |
+| Geräusche nachziehen | Ton-Agent | Opus 5.6 | high | 354.321 |
+
+Nicht einzeln notiert: die Bau-Agenten der acht Stationen (high) und die übrigen Kritiken der Runde 1 (max).
 
 | Datum | Wofür | Kosten | Summe |
 |---|---|---|---|

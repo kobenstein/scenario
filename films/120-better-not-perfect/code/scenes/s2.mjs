@@ -1888,6 +1888,9 @@ const teil4 = (T) => {
             c.save();
             c.beginPath();
             c.roundRect(x, y, w, h, 42);
+            c.clip(); // the ice never leaves the glass, not even at the rounded corners
+            c.beginPath();
+            c.rect(x - w, y - h, 3 * w, 3 * h);
             const frei = 210 * eis - 150 * (1 - lin(0, 0.15, eis)); // starts outside the rounded corners
             const loch = Array.from({ length: 72 }, (_, i) => { const a = (i / 72) * 2 * Math.PI; const rand = 1 + 0.09 * Math.sin(a * 7 + 1) + 0.06 * Math.sin(a * 13); return [x + w / 2 + (w / 2 + 40 - frei) * rand * Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** 0.55, y + h / 2 + (h / 2 + 40 - frei) * rand * Math.sign(Math.sin(a)) * Math.abs(Math.sin(a)) ** 0.55]; });
             loch.forEach(([px, py], i) => (i ? c.lineTo(px, py) : c.moveTo(px, py)));

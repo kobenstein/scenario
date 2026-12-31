@@ -2,7 +2,7 @@
 import { art, at, bk, blob, canvas, circlePts, clamp, form, H, halo, kf, layer, limb, lin, mix, mixHex, orb, orbIn, osc, P, personS, spline, q4, rgba, s2, scaled, sh, type, W, xi, xo, zoomTo } from '../../../../bausatz/index.mjs';
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { anlage, FLUR, LOCH, pfosten, lichtkreis, matte, MUSTER, NACHT, perle, senkel, WHO } from '../lib/f120_teile.mjs';
-import { cursor, dieleAbends, du, acker, box, halme, schlafende, blase, GASSE, markise, strasse, strassenBild, bleistift, bodenWeich, dieleOben, duOben, flocke, handSchuh, kanteOben, lack, lichtkind, makro, MAKRO, marke, pfostenWeich, ACKER, abendHimmel, HUEGEL, aehrenband, blattPille, makroHintenBild, saat, stufe, GLAS, glaeser, morgenStreifen, saft, wandHinten, spiegelbild, tuerrahmen, TOR, sterneTor, saftSpiegel, banane, haeuschen, insel, goldmeer, kamera, schildkroete, strahl, land, landKamera, KREUZ, palme, palmZoom, daumenVorn, bogenFliegt, LETZTE_FALTE, PILLE, RUND, amSchuh, kreisWeich, SCHUHBILD, stimmeGross, SUCHE, simsNacht, garderobe, gelaender, HUT, leitbild, LUECKE, schuhAus, tal } from '../lib/hook_teile.mjs';
+import { cursor, dieleAbends, du, acker, box, halme, schlafende, blase, GASSE, markise, strasse, strassenBild, bleistift, bodenWeich, dieleOben, duOben, flocke, handSchuh, kanteOben, lack, lichtkind, makro, MAKRO, marke, pfostenWeich, ACKER, abendHimmel, HUEGEL, aehrenband, blattPille, makroHintenBild, saat, stufe, GLAS, glaeser, morgenStreifen, saft, wandHinten, saftSpiegel, banane, haeuschen, insel, goldmeer, kamera, schildkroete, strahl, land, landKamera, KREUZ, palme, palmZoom, daumenVorn, bogenFliegt, LETZTE_FALTE, PILLE, RUND, amSchuh, kreisWeich, SCHUHBILD, stimmeGross, SUCHE, simsNacht, garderobe, gelaender, HUT, leitbild, LUECKE, schuhAus, tal, PFORTE, pforte, brettNacht, bodenSchatten, duZoegerst, maschinenhand, strasseInPerle, streifenRing } from '../lib/hook_teile.mjs';
 
 /** How loud the voice is at t: a hill over every word */
 const stimme = (T, t) => T.words.reduce((loud, { s, e }) => (t < s - 0.1 || t > e + 0.15 ? loud : Math.max(loud, lin(s - 0.1, s + 0.06, t) * (1 - lin(e - 0.05, e + 0.15, t)))), 0);
@@ -377,8 +377,7 @@ function h26(ctx, t, s, { wand = true } = {}) {
 
 // ── H.29 ──
 const NAHT = { x: 960, y: 430, r: 400 };
-const durch = (t, s) => at(t, s.r('1.01') - 0.98, 0.92, s2); // through the door
-const torNah = (t, s) => 1 + 2.4 * durch(t, s) + 0.07 * lin(s.a, s.w('would you take it'), t);
+const durch = (t, s) => at(t, s.r('1.01') - 0.94, 0.9, s2); // the camera glides up to the pearl
 /** The bare pearl, as far as the gloss has already run round the ball. u 0..1 */
 const blank = (ctx, u) => {
   if (u <= 0 || u >= 1) return;
@@ -399,30 +398,64 @@ const blank = (ctx, u) => {
   for (const [col, dick] of [[rgba('#8fe6ff', 0.3 * hell), 60], [rgba('#ffffff', 0.55 * hell), 26], [rgba('#ffffff', hell), 9]]) form(ctx, limb(vorn, winkel.map((a) => 2 + dick * Math.cos(a))), col);
   ctx.restore();
 };
-/** teil: '' = all of it · 'draussen' = night, mat and pearl · 'ich' = only you, for the way into this picture */
-function h29(ctx, t, s, { teil = '' } = {}) {
-  const frage = s.w('would you take it');
+const BRETT = 792; // the back edge of the board: the shelf of the glasses, then the ledge you stand on
+const WARTET = 280; // where you stop
+const reicht = (t, s) => at(t, s.w('superintelligence') + 0.24, 1.75, s2); // the hand glides: no start you could feel, no stop
+const gang = (t, s) => { const [von, bis] = [s.a - 0.6, s.a + 0.95]; const u = clamp((t - von) / (bis - von)); return { x: mix(-90, WARTET, u < 0.8 ? u / 0.9 : (0.8 + (u - 0.8) - ((u - 0.8) ** 2) / 0.4) / 0.9), amp: 1 - s2(lin(0.8, 1, u)) }; };
+const ich29 = (ctx, t, s) => {
+  const h = 306;
+  const y = 852;
+  const { x, amp } = gang(t, s);
+  const nah = reicht(t, s);
+  const halt = at(t, s.w('would you') - 0.34, 0.95, (u) => bk(s2(u), 0.5));
+  form(ctx, [[x - 24, y - 4], [x + 24, y - 4], [x - 100, y + 25], [x - 220, y + 25]], rgba('#0a0b2c', 0.25 + 0.4 * nah)); // the light comes from the hand
+  duZoegerst(ctx, x, y, h, { t, halt, ph: (x - WARTET) / (0.6 * h) + 0.2, amp, l: 0.15, r: stufe(mix(0.35, 1, nah)), nod: 0.75 * at(t, s.w('superintelligence') + 0.3, 0.9, bk), turn: 0.92, lean: 0.35 * at(t, s.w('hand you'), 0.8, bk) + 0.25 * halt, shade: 0.6, swing: osc(t, 0.05, 1, 2) + 0.16 * Math.sin((t - s.w('hand you')) * 6) * Math.exp(-Math.max(0, t - s.w('hand you')) * 1.8) * lin(0, 0.3, t - s.w('hand you')) });
+};
+const offen29 = (t, s) => at(t, s.a + 0.42, 0.75, s2);
+/** The hole in the middle of the voice, black until the light of the pearl comes. a = how black */
+const schwarz29 = (ctx, auf, a) => { if (a > 0 && auf > 0) form(ctx, circlePts(PFORTE.x, PFORTE.y, auf * PFORTE.loch), rgba('#04061c', a)); };
+const ort29 = (ctx, t, { auf = 0, an = 1 } = {}) => { pforte(ctx, t, { auf, an }); ctx.drawImage(brettNacht(), -120, BRETT); };
+/** The hand of the machine comes out of the round voice and offers you the pearl. You lift your palm: wait. Then the camera glides up to the pearl, until it is alone */
+function h29(ctx, t, s) {
   const u = durch(t, s);
-  const k = torNah(t, s);
-  if (teil !== 'ich') {
-    form(ctx, box(0, 0, W, H), NACHT);
-    const da = 1 - s2(lin(0.0, 0.75, u));
-    if (da > 0) { ctx.save(); ctx.globalAlpha *= da; ctx.drawImage(sterneTor(), 0, 0, W, H); ctx.restore(); }
-    const unten = 640 * u;
-    if (u < 0.999) {
-      form(ctx, box(-60, 800 + unten, W + 120, 400), '#141c56', sh(0, 796 + unten, 0, 900 + unten, '#4a6ac0', 0.6));
-      matte(ctx, 960, 836 + unten, 760, 62, { taper: 0.92 });
-      ctx.save(); ctx.globalAlpha *= 0.55; form(ctx, (q) => q.ellipse(960, 832 + unten, 210, 14, 0, 0, 7), '#0a0c2c'); ctx.restore();
-    }
-    const glanz = s2(lin(0.1, 0.94, u)); // the gloss runs round the ball and takes the mirrored street with it, what stays is the bare pearl
-    perle(ctx, NAHT.x, NAHT.y, NAHT.r, { innen: glanz < 1 ? spiegelbild(t, { arm: at(t, frage - 0.2, 0.85, s2) }) : null });
-    blank(ctx, glanz);
+  const g = reicht(t, s);
+  const auf = offen29(t, s);
+  const size = 860 * mix(0.3, 1, g);
+  const [hx, hy] = [mix(PFORTE.x + 84, 1036, g), mix(PFORTE.y + 40, 584, g)];
+  const kommt = lin(0.015, 0.2, g); // out of the dark
+  const arm = [mix(PFORTE.x + 250, PFORTE.x + 24, s2(g)), mix(PFORTE.y - 60, PFORTE.y + 4, g)];
+  const griff = { auf: s2(lin(0.3, 1, g)), arm, schein: stufe(kommt), licht: stufe(kommt) };
+  const ruhig = maschinenhand(null, 1036, 584, 860, { nurOrt: true }); // where the pearl lies when the hand has come
+  const sanft = 1 + 0.045 * lin(s.a + 0.6, s.r('1.01') - 0.94, t);
+  const nah = zoomTo({ s: sanft, x: ruhig.x * (1 - sanft), y: ruhig.y * (1 - sanft) }, { s: NAHT.r / ruhig.r, x: NAHT.x - (ruhig.x * NAHT.r) / ruhig.r, y: NAHT.y - (ruhig.y * NAHT.r) / ruhig.r }, u);
+  form(ctx, box(0, 0, W, H), NACHT);
+  const welt = (c, draw) => scaled(c, nah.x, nah.y, nah.s, draw);
+  if (u < 0.999) {
+    welt(ctx, (c) => {
+      ort29(c, t, { auf });
+      const [lx, ly] = [mix(PFORTE.x, ruhig.x, g), BRETT + 44];
+      halo(c, lx - 40, ly, 760, '#a9d8f4', 0.5 * kommt, { flat: 0.1 });
+      bodenSchatten(c, lx + 40, ly + 8, 380 * mix(0.5, 1, g), 24, 0.85 * lin(0.2, 0.8, g));
+    });
+    const dunkel = s2(lin(0.1, 0.85, u));
+    if (dunkel > 0) form(ctx, box(0, 0, W, H), rgba(NACHT, dunkel));
   }
-  if (u >= 0.999 || teil === 'draussen') return;
-  if (k < 3 && !teil) tuerrahmen(ctx, k);
-  const [x, y, h] = [960 + (640 - 960) * k - 700 * u ** 3, 470 + (1010 - 470) * k, 560 * k];
-  ctx.save(); ctx.globalAlpha *= 0.55; form(ctx, [[x - 0.09 * h, y - 4], [x + 0.09 * h, y - 4], [x - 0.02 * h, y + 0.3 * h], [x - 0.34 * h, y + 0.3 * h]], '#0a0826'); ctx.restore();
-  du(ctx, x, y, h, { t, back: 1, l: 0.05, r: 1, shade: 0.8, turn: 0.55, nod: 0.25, swing: osc(t, 0.05, 1, 2) });
+  // the hand sinks away below the pearl and lets it float
+  const weg = 2.1 * u ** 2.4;
+  const glanz = s2(lin(0.12, 0.96, u)); // the gloss runs round the ball and takes the street with it, what stays is the bare pearl
+  const kugel = (c, x, y, r) => {
+    if (u >= 1) return perle(ctx, NAHT.x, NAHT.y, NAHT.r);
+    return scaled(c, x, y, r / NAHT.r, (q) => { q.translate(-NAHT.x, -NAHT.y); perle(q, NAHT.x, NAHT.y, NAHT.r, { glow: mix(0.55 * kommt, 1, u), innen: glanz < 1 ? strasseInPerle : null }); blank(q, glanz); });
+  };
+  if (u >= 1) { kugel(ctx); return; }
+  welt(ctx, (c) => {
+    c.save();
+    if (g < 1) { c.beginPath(); if (auf >= 1) c.rect(-W, -H, W + PFORTE.x, 3 * H); c.arc(PFORTE.x, PFORTE.y, Math.max(1, auf * PFORTE.loch), 0, 7); c.clip(); }
+    maschinenhand(c, hx, hy, size, { ...griff, kugel, weg });
+    c.restore();
+    schwarz29(c, auf, 1 - s2(kommt));
+  });
+  if (u < 0.95) { ctx.save(); ctx.translate(-420 * weg, 160 * weg); welt(ctx, (c) => ich29(c, t, s)); ctx.restore(); }
 }
 
 // ── the ways from one picture into the next ──
@@ -631,7 +664,7 @@ const uebergang = {
     ctx.save(); ctx.translate(0, 1000 * xi3(u)); h22(ctx, t, strich2, { himmel: false, huegel: false, zahlen: 3 * (1 - lin(0, 0.3, u)), glanz: 1 - lin(0, 0.25, u) }); ctx.restore();
   } },
   // where the banana is, the evening sea turns to honey. The land goes down with everybody on it, ten glasses rise out of the sea and each takes its share along
-  h25: { lead: 0.65, dur: 1.35, fn(ctx, u, before, after, t, s) {
+  h25: { lead: 0.65, dur: 1.27, fn(ctx, u, before, after, t, s) {
     if (u <= 0) return before(ctx);
     const s26 = { a: s.r('H.26'), b: s.r('H.29'), r: s.r, w: s.w };
     insel(ctx, t, { land: false });
@@ -648,47 +681,43 @@ const uebergang = {
     const sinkt = 940 * lin(0.14, 0.8, u) ** 2.2;
     if (sinkt < 900) { ctx.save(); ctx.translate(0, sinkt); h25(ctx, t, s, { himmel: false, meer: false }); ctx.restore(); }
   } },
-  // the strip of empty room is the light of an open door: it gets narrow and high, the hall closes round it, and the morning in it makes room for the night outside
-  h28: { lead: 0.6, dur: 1.4, fn(ctx, u, before, after, t, s) {
+  // the strip of empty room bends and closes: it is the circle of light round the voice. The glasses sink behind their shelf, the shelf is the ledge on which you come
+  h28: { lead: 0.65, dur: 1.35, fn(ctx, u, before, after, t, s) {
     if (u <= 0) return before(ctx);
-    const e = s2(clamp(u / 0.96));
+    const s26 = { a: s.r('H.26'), b: s.r('H.29'), r: s.r, w: s.w };
     const s29 = { a: s.r('H.29'), b: s.r('1.01'), r: s.r, w: s.w };
-    const k = torNah(t, s29);
-    const [X, Y] = [(x) => 960 + (x - 960) * k, (y) => 470 + (y - 470) * k];
-    const [s0, s1] = [GLAS.oben + 8, GLAS.saft]; // the strip
-    const [l, r, o, d] = [mix(-30, X(472), e), mix(W + 30, X(1464), e), mix(s0, -30, e), mix(s1, Y(856), e)]; // the opening
-    // what was above the strip goes up, what was below it goes down; the shelf is painted once and put down in pieces
     regalSeite ??= canvas(W, H);
     const [regal, rc] = regalSeite;
-    rc.reset();
-    before(rc);
-    ctx.save(); ctx.beginPath(); ctx.rect(l - 4, -10, r - l + 8, o + 11); ctx.clip(); ctx.drawImage(regal, 0, o - s0); ctx.restore();
-    ctx.save(); ctx.beginPath(); ctx.rect(l - 4, d - 1, r - l + 8, H - d + 10); ctx.clip(); ctx.drawImage(regal, 0, d - s1); ctx.restore();
-    // in the opening: the pearl comes up like a moon and pushes the morning out at the top
-    const kante = mix(d + 6 * lin(0, 0.08, u), o - 12, s2(lin(0.08, 0.72, u)));
+    vor26(ctx, t, s26, 0.35, wandHinten);
+    const an = s2(lin(0.86, 1, u));
+    const dunkel = s2(lin(0.12, 0.66, u));
+    if (dunkel >= 1) { pforte(ctx, t, { an, auf: offen29(t, s29) }); schwarz29(ctx, offen29(t, s29), 1); }
+    else if (dunkel > 0) { ctx.save(); ctx.globalAlpha *= dunkel; pforte(ctx, t, { an: 0, auf: 0 }); ctx.restore(); }
+    const e = s2(lin(0.08, 0.9, u));
     ctx.save();
-    ctx.beginPath(); ctx.rect(l, o, r - l, d - o); ctx.clip();
-    form(ctx, box(0, 0, W, H), NACHT);
-    ctx.save(); ctx.translate(0, 470 * (1 - s2(lin(0.1, 0.9, u)))); h29(ctx, t, s29, { teil: 'draussen' }); ctx.restore();
-    if (kante > o) {
-      ctx.save(); ctx.beginPath(); ctx.rect(l, o - 1, r - l, Math.min(d, kante) - o + 1); ctx.clip();
-      ctx.translate(0, kante); ctx.scale(1, Math.max(1, (kante - o) / (s1 - s0))); ctx.drawImage(regal, 0, -s1); ctx.restore();
-      form(ctx, box(0, kante - 4, W, 8), rgba('#fff6dc', lin(2, 16, d - kante)));
-    }
+    ctx.beginPath(); ctx.rect(-10, -10, W + 20, BRETT + 10);
+    const luecke = 83 * (1 - s2(lin(0, 0.16, u))); // behind the full glass the strip has a gap, it closes first
+    if (luecke > 0) ctx.rect(GLAS.x(GLAS.voll) - luecke, 0, 2 * luecke, 600);
+    ctx.clip('evenodd');
+    const { mitte } = streifenRing(ctx, e, { x0: -40, x1: W + 60, y: (GLAS.oben + 8 + GLAS.saft) / 2, d: GLAS.saft - GLAS.oben - 8, ring: { x: PFORTE.x, y: PFORTE.y, r: PFORTE.ring, d: 46 }, pic: { bild: morgenStreifen(), x: ((t * 6) % 40) * 0.95, y: 65, w: W - 38, h: 138 }, a: 1 - an });
+    halo(ctx, mitte[0], mitte[1] + 60, 700, mixHex('#fff3cf', P.c1, stufe(e)), 0.3 * Math.sin(Math.PI * clamp(u)));
     ctx.restore();
-    // the hall: the walls come from the sides, the floor from below, and you on it
-    for (const [seite, dx] of [[-1, l - X(472)], [1, r - X(1464)]]) {
-      ctx.save(); ctx.translate(dx, 0);
-      ctx.beginPath(); ctx.rect(seite < 0 ? -W : X(1464), -10, seite < 0 ? W + X(472) : W, H + 20); ctx.clip();
-      form(ctx, box(-W, Y(856), 3 * W, H), '#17103a');
-      ctx.beginPath(); ctx.rect(-W, -10, 3 * W, Y(856) + 11); ctx.clip();
-      tuerrahmen(ctx, k);
-      ctx.restore();
+    if (u < 0.74) {
+      rc.reset();
+      glaeser(rc, t, { wand: false, stand: fuell(t, s26), dreh: wende(t, s26), leer: 1 });
+      for (let i = 0; i < 10; i += 1) { // each on its own, the outer ones first
+        const v = lin(0.08 + 0.028 * (4.5 - Math.abs(i - 4.5)), 0.54 + 0.028 * (4.5 - Math.abs(i - 4.5)), u);
+        const tief = 640 * v * v * (1.6 * v - 0.6 * v * v) - 12 * Math.sin(Math.PI * clamp(v * 3)) * (v < 0.34 ? 1 : 0);
+        const [l, r] = [i ? GLAS.x(i) - 87 : 0, i < 9 ? GLAS.x(i) + 87 : W];
+        if (tief < 640) ctx.drawImage(regal, l, 0, r - l, BRETT - Math.max(0, tief), l, tief, r - l, BRETT - Math.max(0, tief));
+      }
+      ctx.drawImage(regal, 0, BRETT, W, H - BRETT, 0, BRETT, W, H - BRETT);
     }
-    ctx.save(); ctx.translate(0, 680 * (1 - s2(clamp(u / 0.84))));
-    ctx.save(); ctx.beginPath(); ctx.rect(-10, Y(856), W + 20, H); ctx.clip(); tuerrahmen(ctx, k); ctx.restore();
-    h29(ctx, t, s29, { teil: 'ich' });
-    ctx.restore();
+    halo(ctx, 960, 262, 1000, '#fff3cf', 0.35 * (1 - s2(lin(0, 0.4, u))), { flat: 0.28 }); // the light of the strip on the glasses
+    const brett = s2(lin(0.14, 0.6, u));
+    if (brett > 0) { ctx.save(); ctx.globalAlpha *= brett; ctx.drawImage(brettNacht(), -120, BRETT); ctx.restore(); }
+    ich29(ctx, t, s29);
+    if (u < 0.08) { ctx.save(); ctx.globalAlpha *= 1 - s2(u / 0.08); before(ctx); ctx.restore(); } // nothing moves yet
   } },
 };
 /** Which hole of the plate goes to which hole of the field: rows stay rows, left stays left */
