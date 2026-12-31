@@ -375,11 +375,11 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 5.110 | 18:07.9 | 2.4 | E | The waitlist is in the pinned comment. | Zettel mit Nadel: WAITLIST · PINNED COMMENT | B |
 | 5.111 | 18:10.4 | 1.9 | E | Can you still break the plan? | ⇐ die Nadel wird die Abrissbirne am Seil: CAN YOU STILL BREAK IT? | N |
 | 5.112 | 18:12.2 | 0.8 | S | Sure. | Du nickst und ziehst den Helm auf | B |
-| 5.113 | 18:13.0 | 3.3 | E | I took Claude's, and threw everything at it at once. | Drei Gewichte hängen über dem Boden | B |
+| 5.113 | 18:13.0 | 3.3 | E | I took Claude's, and threw everything at it at once. | Die Abrissbirne ist selbst das erste von drei Gewichten | B |
 | 5.114 | 18:16.3 | 6.0 | E | Half the wages gone, some of the profits slip away after all, and the country produces a tenth less. | Sie fallen auf ihr Wort: HALF THE WAGES GONE · PROFITS SLIP AWAY · A TENTH LESS IS MADE | B* |
 | 5.115 | 18:22.3 | 3.5 | E | Then your twenty-three hundred shrinks to about thirteen hundred. | ⇐ der Boden zieht sich zusammen wie nasses Leder: $2,300 → ABOUT $1,300 | N* |
-| 5.116 | 18:25.8 | 5.9 | E | "No tax rate replaces goods that were never made," says Claude, and I can't argue with that. | ⇐ ein leeres Lagerregal, darauf das Zitat Wort für Wort: “No tax rate replaces goods that were never made” · CLAUDE | N |
-| 5.117 | 18:31.7 | 3.1 | E | And even when it holds, some people lose. | ⇐ das Regal wird die Treppe: Auch wenn der Boden hält, stehen einige tiefer als heute | N |
+| 5.116 | 18:25.8 | 5.9 | E | "No tax rate replaces goods that were never made," says Claude, and I can't argue with that. | ⇐ Die Worte stehen wie Kisten auf den Brettern eines leeren Lagerregals, daneben Claude, du zuckst mit den Schultern | N |
+| 5.117 | 18:31.7 | 3.1 | E | And even when it holds, some people lose. | ⇐ Sockel auf dem goldenen Boden sinken, gestrichelt die Höhe von heute | N |
 | 5.118 | 18:34.8 | 2.4 | E | That couple with the good salaries does. | Das Paar mit den Aktentaschen | B |
 | 5.119 | 18:37.3 | 5.2 | E | If you're old and live mostly on savings, or on a private pension, you can, too. | Eine alte Frau mit Sparbuch, ein Mann mit PRIVATE PENSION | B |
 | 5.120 | 18:42.5 | 2.0 | S | They're allowed to be angry about that. | Sie stampfen auf, der Boden dröhnt | B |
@@ -391,28 +391,28 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 |---|---|---|---|---|---|---|
 | 6.01 | 18:50.3 | 3.9 | W | And somewhere in there I noticed that I wanted this to exist. | ⇐ LEITBILD bei Sonnenaufgang: Du legst Klemmbrett und Stift auf den Boden und setzt dich daneben | N |
 | 6.02 | 18:54.2 | 1.4 | E | It isn't perfect. | Man sieht Flicken, Nägel und eine schiefe Diele | B |
-| 6.03 | 18:55.6 | 3.3 | E | But half the paychecks were gone, and the money still came. | Über der dunklen Hälfte des Landes fallen trotzdem die Umschläge | B* |
+| 6.03 | 18:55.6 | 3.3 | E | But half the paychecks were gone, and the money still came. | Landkarte von oben als ein durchgehendes Bild bis 6.06, die Hälfte der Lichter geht aus | B* |
 | 6.04 | 18:58.9 | 4.0 | S | So for a minute, I stopped checking and just let it run. | Du drehst die Stoppuhr um, mit dem Glas nach unten | B |
 | 6.05 | 19:02.9 | 2.6 | W | What could happen, if that money really came? | ⇐ aus den Umschlägen wird ein Frühlingswind, der über die ganze Landkarte läuft und in jede Straße Farbe bringt | N* |
 | 6.06 | 19:05.5 | 2.3 | E | Every month, to everyone? | In jedem Haus klappt der Briefschlitz im selben Takt | B |
 | 6.07 | 19:07.8 | 1.8 | S | Bosses have to be nice. | FEUERWERK, schnelle gemalte Bilder, jedes gleitet ins nächste: ein Chef hält seinen Leuten die Tür auf, verbeugt sich | N |
 | 6.08 | 19:09.6 | 2.8 | S | Really nice, a fruit basket won't do it. | Ein Obstkorb mit Schleife wird zurückgeschoben | B |
-| 6.09 | 19:12.4 | 0.9 | S | Rotten boss? | ⇐ der Korb wird der Kopf eines brüllenden Schattens über einem Schreibtisch | N |
+| 6.09 | 19:12.4 | 0.9 | S | Rotten boss? | ⇐ Der Schatten des Chefs brüllt als Wolfskopf an der Wand | N |
 | 6.10 | 19:13.3 | 1.1 | S | Bye. | Eine Hand winkt, die Tür schwingt | B* |
 | 6.11 | 19:14.4 | 2.5 | S | Same for the boyfriend you only kept for the rent. | ⇐ dieselbe Tür von außen: Sein Kram steht in Mülltüten davor, obenauf eine Spielkonsole | N |
-| 6.12 | 19:16.9 | 3.1 | E | Scrubbing toilets pays better, or a machine does it. | ⇐ die Tüte wird ein Putzeimer: Der Lohn auf dem Eimer steigt, oder eine Cyan-Scheibe nimmt die Bürste | N |
-| 6.13 | 19:20.0 | 0.9 | E | Four-day week? | ⇐ die Bürste wischt eine Woche an die Wand: M T W T, das F wischt sie weg | N |
+| 6.12 | 19:16.9 | 3.1 | E | Scrubbing toilets pays better, or a machine does it. | ⇐ Ein Müllsack wird der Eimer PAY, Gold quillt heraus, die Cyan-Scheibe übernimmt die Bürste | N |
+| 6.13 | 19:20.0 | 0.9 | E | Four-day week? | ⇐ M T W T als Wandschrift, das F ist ein festes Brett, du hängst es ab und trägst es fort | N |
 | 6.14 | 19:20.9 | 1.0 | S | Just take it. | Du nimmst das F unter den Arm und gehst | B |
 | 6.15 | 19:21.9 | 0.9 | S | Sleep! | ⇐ das F kippt und ist ein Bett: Schlaf | N* |
-| 6.16 | 19:22.8 | 1.7 | E | No more math in bed. | Zahlen steigen wie Schafe aus dem Kissen und fliegen davon | B |
+| 6.16 | 19:22.8 | 1.7 | E | No more math in bed. | Rechenzeichen springen als Schafe aus dem Kissen zum Fenster hinaus | B |
 | 6.17 | 19:24.5 | 1.2 | S | Time for the kids. | ⇐ die Decke wird ein Zelt im Wohnzimmer, zwei Kinder und du | N |
 | 6.18 | 19:25.7 | 2.4 | S | The entire recorder concert. | ⇐ Schulaula: zwölf Blockflöten, eine quietscht, du sitzt bis zum Schluss | N |
 | 6.19 | 19:28.1 | 2.7 | S | Time for your father and his remote control. | ⇐ die Flöte wird die Fernbedienung deines Vaters, er hält sie verkehrt herum | N |
 | 6.20 | 19:30.8 | 4.4 | S | And if he needs help washing his hair, you do it, and the money still comes. | Du wäschst ihm am Waschbecken die Haare, der Schaum leuchtet; auf der Matte landet der Umschlag | B* |
 | 6.21 | 19:35.2 | 1.5 | S | Oh, and friends! | ⇐ der Schaum ist Bierschaum: vier Freunde | N |
-| 6.22 | 19:36.7 | 4.3 | E | Actually seeing them, after two years of texting "soon." | Am Rand eine Chatliste aus lauter “soon”, zwei Jahre lang, sie fällt vom Tisch | B |
+| 6.22 | 19:36.7 | 4.3 | E | Actually seeing them, after two years of texting "soon." | Tisch von oben, das Handy mit lauter „soon“ rutscht über die Kante | B |
 | 6.23 | 19:41.1 | 3.8 | S | A company buys a machine, and nobody keys the boss's car. | ⇐ Firmenparkplatz: Die Maschine wird geliefert, das Auto des Chefs glänzt ohne Kratzer | N |
-| 6.24 | 19:44.9 | 2.5 | E | The customers still have money, which is handy. | Die Ladenkasse klingelt, davor eine Schlange von Kunden | B |
+| 6.24 | 19:44.9 | 2.5 | E | The customers still have money, which is handy. | Die Maschine sitzt hinter der Kasse, eine Münze springt heraus und wird der Mond über der Bar | B |
 | 6.25 | 19:47.4 | 2.1 | S | The little town gets its bar back. | ⇐ dunkle Kleinstadtstraße, ein Leuchtschild BAR stottert und bleibt an | N |
 | 6.26 | 19:49.5 | 1.3 | S | Then a band. | Kontrabass durch die Tür, er passt nicht | B |
 | 6.27 | 19:50.9 | 1.8 | S | Back to school at fifty. | ⇐ Hörsaal: du mit fünfzig, Rucksack | N |
@@ -423,16 +423,16 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 6.32 | 19:58.2 | 1.3 | S | You still eat. | Du isst Taco mit der letzten Flasche | B |
 | 6.33 | 19:59.5 | 2.3 | E | Every kid starts out with the rent paid. | ⇐ Neugeborenenstation: jedes Bettchen steht auf einem kleinen Stück goldenen Bodens, RENT PAID | N* |
 | 6.34 | 20:01.8 | 3.0 | E | No office, no form, no waiting room. | Hinter der Scheibe rollen Schalter, Formular und Wartezimmerstühle aus dem Bild | B |
-| 6.35 | 20:04.8 | 5.4 | S | Somebody finally spends ten years on a disease that's too rare to make anyone a dime. | ⇐ ein Labor bei Nacht über zehn Jahreszeiten im Fenster: Eine Forscherin an derselben Bank, für ein Fläschchen mit einem einzigen Namen | N |
+| 6.35 | 20:04.8 | 5.4 | S | Somebody finally spends ten years on a disease that's too rare to make anyone a dime. | ⇐ Ein Fläschchen mit dem Schild RARE im Labor | N |
 | 6.36 | 20:10.1 | 2.1 | S | The shopping carts come out of the river. | ⇐ Fluss im Morgenlicht: Leute ziehen Einkaufswagen heraus, tropfend, in einer Reihe | N |
-| 6.37 | 20:12.2 | 3.2 | S | Somebody paints the same horse for four years. | ⇐ eine Leinwand am Ufer: dasselbe Pferd, hundertmal, es wird besser | N |
-| 6.38 | 20:15.4 | 3.4 | S | You take your sister out to dinner, and she asks what's wrong. | ⇐ Restaurant, Kerzenlicht: Deine Schwester beugt sich vor | N |
-| 6.39 | 20:18.8 | 3.8 | S | Thanksgiving makes it all the way to the pie without politics. | ⇐ die Tafel wird länger, Thanksgiving, alle Generationen, der Kuchen kommt herein wie ein Mond | N* |
+| 6.37 | 20:12.2 | 3.2 | S | Somebody paints the same horse for four years. | ⇐ Vier Leinwände mit Pferden, das echte Pferd steht gelangweilt Modell | N |
+| 6.38 | 20:15.4 | 3.4 | S | You take your sister out to dinner, and she asks what's wrong. | ⇐ Zwei am Tisch unter Tischlampe und Lichterkette | N |
+| 6.39 | 20:18.8 | 3.8 | S | Thanksgiving makes it all the way to the pie without politics. | ⇐ Eine Gabel zersticht die Sprechblase mit dem Rednerpult | N* |
 | 6.40 | 20:22.6 | 2.9 | S | The little town gets a second band, sadly. | ⇐ die Kleinstadt: zweite Band gegenüber, beide spielen gegeneinander, Fenster gehen zu | N |
-| 6.41 | 20:25.5 | 5.5 | E | And when a machine learns a new job, everybody gets a cut, so the whole street opens a beer. | ⇐ die Straße von oben: Eine Cyan-Scheibe lernt etwas Neues, von ihr laufen goldene Streifen in jedes Haus, alle treten heraus, Kronkorken fliegen | N* |
+| 6.41 | 20:25.5 | 5.5 | E | And when a machine learns a new job, everybody gets a cut, so the whole street opens a beer. | ⇐ Die Straße feiert, die Maschine bekommt für die neue Arbeit eine Kochmütze | N* |
 | 6.42 | 20:31.0 | 3.0 | S | And right about there, I heard myself. | Einer der Leute hält inne: du, mit der Flasche in der Luft | B |
 | 6.43 | 20:33.9 | 4.6 | E | A whole street, drinking to a law that nobody has passed. | ⇐ das Straßenfest wird ein Entwurf auf Papier, die Farbe weicht: A LAW NOBODY HAS PASSED | N |
-| 6.44 | 20:38.5 | 2.6 | E | There's one question I haven't told you about yet. | ⇐ das Blatt hat eine Rückseite, dort steht noch eine Frage | N |
+| 6.44 | 20:38.5 | 2.6 | E | There's one question I haven't told you about yet. | ⇐ Rückseite des Blatts mit einem großen Fragezeichen, das in 6.46 ans Ende der Frage rückt | N |
 | 6.45 | 20:41.1 | 1.9 | E | I'd asked all three of them. | Drei Kabinen, drei Zettel liegen schon verdeckt bereit | B |
 | 6.46 | 20:43.1 | 3.9 | E | Will America really do it by twenty thirty? | Die Frage groß auf der Rückseite: WILL AMERICA REALLY DO IT BY 2030?, der erste Zettel hebt sich an einer Ecke | N* MR |
 
@@ -490,31 +490,31 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | S.01 | 22:51.8 | 0.9 | S | Okay. | ⇐ der Boden bekommt Morgenlicht, du stehst allein darauf | N |
 | S.02 | 22:52.7 | 1.2 | E | Say it's there. | Er ist da | B |
 | S.03 | 22:53.9 | 2.8 | S | The job is gone, and the rent is paid. | ⇐ dein Wohnzimmer: an der Tür hängt die alte Zugangskarte, auf dem Tisch RENT · PAID | N |
-| S.04 | 22:56.7 | 2.3 | S | What do you do on the day after that? | Du sitzt auf der Bettkante, beide Hände auf den Knien, der Tag ist weit | B* |
+| S.04 | 22:56.7 | 2.3 | S | What do you do on the day after that? | Du sitzt auf der Bettkante, das Fensterlicht wandert über die Wand | B* |
 | S.05 | 22:59.0 | 5.1 | S | One man took that question seriously long before anybody printed it on a poster. | ⇐ die Bettkante wird die Kante des Plakats in Genf, sie wird aufgerollt, darunter liegt ein altes Notizbuch | N |
 | S.06 | 23:04.1 | 5.0 | E | His name was Frithjof Bergmann, and he taught philosophy at the University of Michigan. | ⇐ das Notizbuch schlägt einen Seminarraum auf: ein Mann (Petrol) von hinten, FRITHJOF BERGMANN · PHILOSOPHER · UNIVERSITY OF MICHIGAN | N |
 | S.07 | 23:09.1 | 6.2 | E | In the nineteen eighties, General Motors wanted machines to take over much of the work in its plants in Flint. | ⇐ seine Tafel wird ein Werkstor: FLINT, MICHIGAN · 1980s · GENERAL MOTORS; eine Montagelinie im Schnitt, Greifarme übernehmen Platz um Platz | N* |
-| S.08 | 23:15.3 | 3.0 | E | Normally that means half the people go home. | Schichtende: Von zwei Reihen Spinden wird eine geleert | B |
-| S.09 | 23:18.3 | 2.4 | E | Bergmann said, keep all of them. | Bergmann hängt die Mäntel wieder auf | B* |
-| S.10 | 23:20.7 | 2.7 | E | For six months of the year, they work in the plant. | ⇐ die Mäntel werden ein Jahr als Rad aus zwölf Speichen: sechs davon 6 MONTHS · THE PLANT | N* |
-| S.11 | 23:23.4 | 5.3 | E | In the other six, they find out what they, in his words, "really, really want." | Die anderen sechs öffnen sich als Garten: “really, really want” · BERGMANN | B* |
+| S.08 | 23:15.3 | 3.0 | E | Normally that means half the people go home. | Garderobe unter der Montagelinie: Jeder zweite Mantel geht mit seinem Menschen nach Hause | B |
+| S.09 | 23:18.3 | 2.4 | E | Bergmann said, keep all of them. | Bergmann hängt die Mäntel einen nach dem anderen zurück an die Haken | B* |
+| S.10 | 23:20.7 | 2.7 | E | For six months of the year, they work in the plant. | ⇐ Das Jahr als Band aus zwölf Platten, JAN bis JUN in der Werkhalle: 6 MONTHS, THE PLANT | N* |
+| S.11 | 23:23.4 | 5.3 | E | In the other six, they find out what they, in his words, "really, really want." | Das Band läuft aus dem Werk in eine Wiese: malen, Fernrohr, dasitzen; am Himmel “REALLY, REALLY WANT.” BERGMANN | B* |
 | S.12 | 23:28.6 | 1.8 | E | He said "really" twice. | ⇐ REALLY, und noch einmal REALLY, zwei Türen hintereinander: Hinter der ersten eine Bühnenkulisse | N |
 | S.13 | 23:30.4 | 4.0 | S | If you only say it once, I think you get the answer people give at parties. | In der Kulisse eine Party, Sektglas, jemand sagt TRAVEL MORE; die zweite Tür ist zu | B |
-| S.14 | 23:34.3 | 1.8 | E | The plants never did it. | ⇐ das Werkstor bleibt geschlossen, der Entwurf klemmt im Zaun | N |
+| S.14 | 23:34.3 | 1.8 | E | The plants never did it. | ⇐ Ein Tor mit Kette, der Entwurf (6 MONTHS / 6 MONTHS) klemmt im Zaun | N |
 | S.15 | 23:36.2 | 2.3 | S | Bergmann asked people in Flint anyway. | Bergmann sitzt daneben auf zwei umgedrehten Kisten und fragt | B |
 | S.16 | 23:38.5 | 1.8 | S | Many of them had no idea. | Männer und Frauen schauen auf ihre Hände, leere Sprechblasen | B* |
 | S.17 | 23:40.3 | 2.1 | S | Well, who'd ever asked them? | Eine ganze Reihe solcher Kisten verschwindet im Dunst, nie benutzt | B |
 | S.18 | 23:42.3 | 2.6 | S | But with some help, they found things. | ⇐ eine leere Blase füllt sich mit warmem Licht | N |
-| S.19 | 23:45.0 | 2.0 | S | Some opened small businesses. | Ein Rollladen in Flint geht hoch, noch einer | B |
+| S.19 | 23:45.0 | 2.0 | S | Some opened small businesses. | Die Blase wird ein Ladenschild ohne Namen, drei Rollläden gehen hoch | B |
 | S.20 | 23:47.0 | 4.6 | S | One woman he worked with found out that she liked working with wood, and became a carpenter. | ⇐ der Rollladen wird ein Hobelspan, der sich von einem Brett rollt, so groß wie eine Welle; die Tischlerin (Kupferbraun) dahinter | N* |
-| S.21 | 23:51.6 | 2.8 | S | And a man from the assembly line opened a yoga studio. | ⇐ das Brett ist ein Yogaboden: zehn Leute in Latzhosen im herabschauenden Hund | N |
+| S.21 | 23:51.6 | 2.8 | S | And a man from the assembly line opened a yoga studio. | ⇐ Der Flug geht durch die Rolle des Hobelspans, vorn rollt sich eine Matte aus; zehn Leute in Latzhosen im herabschauenden Hund | N |
 | S.22 | 23:54.4 | 1.5 | S | In Flint, Michigan. | Draußen vor dem Fenster die Schornsteine von Flint | B* |
-| S.23 | 23:55.9 | 1.3 | E | That was one town. | ⇐ das Fenster ist ein Punkt auf der Landkarte | N |
+| S.23 | 23:55.9 | 1.3 | E | That was one town. | ⇐ Nächtliches Land von oben, das Fenster schrumpft auf ein Licht: FLINT | N |
 | S.24 | 23:57.2 | 5.0 | E | This time, the machines could be coming to all of them, and Bergmann isn't around to ask. | Alle Punkte werden cyan umrandet; am Rand eine leere Kiste | B* |
-| S.25 | 24:02.2 | 2.1 | S | He died in twenty twenty-one. | Auf der Kiste liegt das Notizbuch: FRITHJOF BERGMANN 1930–2021 | B |
+| S.25 | 24:02.2 | 2.1 | S | He died in twenty twenty-one. | Notizbuch FRITHJOF BERGMANN auf der Kiste, darauf 2021 | B |
 | S.26 | 24:04.4 | 2.1 | S | You drive a truck, for example. | ⇐ die Landkarte wird deine Windschutzscheibe: du am Steuer eines Lkw | N |
 | S.27 | 24:06.5 | 2.5 | S | One morning, the truck leaves without you. | ⇐ derselbe Hof von außen am Morgen: Der Lkw rollt ohne dich los | N* |
-| S.28 | 24:09.1 | 3.7 | S | It backs out of the yard on its own, a little better than you do it. | Er setzt in einem Zug zurück, millimetergenau, du klatschst fast | B |
+| S.28 | 24:09.1 | 3.7 | S | It backs out of the yard on its own, a little better than you do it. | Der Lkw frontal, rückwärts genau durch das enge Hoftor | B |
 | S.29 | 24:12.8 | 1.5 | E | Your money comes anyway. | Der Umschlag liegt schon im Kasten am Hoftor | B |
 | S.30 | 24:14.2 | 1.6 | S | So you sleep. | ⇐ dein Zimmer mittags, Vorhang halb zu, deine Stiefel stehen auf einem Kissen | N |
 | S.31 | 24:15.8 | 5.8 | S | Then you fix the faucet, and the gate, and everything else in the house that's been broken for years. | ⇐ eine lange Fahrt durch das aufgeklappte Haus, drei Beats: Wasserhahn, Gartentor, dann alles andere; hinter dir wird jedes Ding heil | N |
@@ -522,10 +522,10 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | S.33 | 24:26.8 | 2.7 | S | That scares me more than the taxes do. | ⇐ der Flur wird länger und länger, du kleiner | N* |
 | S.34 | 24:29.5 | 4.1 | S | When you didn't show up at the loading dock, somebody called and yelled at you. | ⇐ am hinteren Ende die Laderampe von früher: ein Telefonhörer, aus dem Zacken kommen | N |
 | S.35 | 24:33.6 | 1.5 | S | Now nobody yells. | Der Hörer hängt still am Kabel | B |
-| S.36 | 24:35.0 | 3.9 | E | So whatever Bergmann was doing in Flint, I'd want that in the plan. | ⇐ das Klemmbrett bekommt eine letzte Zeile, mit der Hand: SOMEONE WHO ASKS | N |
+| S.36 | 24:35.0 | 3.9 | E | So whatever Bergmann was doing in Flint, I'd want that in the plan. | ⇐ Letzte Zeile der Rechnung in Handschrift: someone who asks | N |
 | S.37 | 24:39.0 | 4.5 | S | Somebody who finds you in that hallway, and has time, and asks. | ⇐ zurück im Flur: Jemand (Petrol-Grau) stellt zwei Kisten hin und setzt sich | N* |
 | S.38 | 24:43.4 | 2.8 | S | My guess is, you'd come up with something. | Du setzt dich, der Schraubenzieher liegt auf dem Boden | B |
-| S.39 | 24:46.2 | 4.6 | S | I had to think of those two strangers at one in the morning, fighting about a shower door. | ⇐ aus dem Licht unter der Haustür werden die zwei Fenster von 1:07 AM | N |
+| S.39 | 24:46.2 | 4.6 | S | I had to think of those two strangers at one in the morning, fighting about a shower door. | ⇐ Aus zwei vollen Sprechblasen werden die zwei Fenster um 1 AM | N |
 | S.40 | 24:50.8 | 1.6 | E | Nobody paid them for that. | Neben jedem Fenster ein leeres Lohntütchen | B |
 | S.41 | 24:52.5 | 3.0 | S | It just drove them nuts that the thing leaks. | Ein Tropfen fällt von einer Duschtür, beide zeigen darauf | B* |
 | S.42 | 24:55.4 | 2.9 | S | Now imagine a company full of those two. | ⇐ der Tropfen wird die Glaskuppel einer Werkhalle voller Leute, alle beugen sich über etwas | N |

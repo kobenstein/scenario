@@ -2993,7 +2993,7 @@
 "dur": 3.3,
 "text": "I took Claude's, and threw everything at it at once.",
 "type": "E",
-"picture": "Drei Gewichte hängen über dem Boden",
+"picture": "Die Abrissbirne ist selbst das erste von drei Gewichten",
 "mark": "B"
 },
 {
@@ -3020,7 +3020,7 @@
 "dur": 5.91,
 "text": "\"No tax rate replaces goods that were never made,\" says Claude, and I can't argue with that.",
 "type": "E",
-"picture": "⇐ ein leeres Lagerregal, darauf das Zitat Wort für Wort: “No tax rate replaces goods that were never made” · CLAUDE",
+"picture": "⇐ Die Worte stehen wie Kisten auf den Brettern eines leeren Lagerregals, daneben Claude, du zuckst mit den Schultern",
 "mark": "N"
 },
 {
@@ -3029,7 +3029,7 @@
 "dur": 3.11,
 "text": "And even when it holds, some people lose.",
 "type": "E",
-"picture": "⇐ das Regal wird die Treppe: Auch wenn der Boden hält, stehen einige tiefer als heute",
+"picture": "⇐ Sockel auf dem goldenen Boden sinken, gestrichelt die Höhe von heute",
 "mark": "N"
 },
 {
@@ -3092,7 +3092,7 @@
 "dur": 3.33,
 "text": "But half the paychecks were gone, and the money still came.",
 "type": "E",
-"picture": "Über der dunklen Hälfte des Landes fallen trotzdem die Umschläge",
+"picture": "Landkarte von oben als ein durchgehendes Bild bis 6.06, die Hälfte der Lichter geht aus",
 "mark": "B*"
 },
 {
@@ -3146,7 +3146,7 @@
 "dur": 0.92,
 "text": "Rotten boss?",
 "type": "S",
-"picture": "⇐ der Korb wird der Kopf eines brüllenden Schattens über einem Schreibtisch",
+"picture": "⇐ Der Schatten des Chefs brüllt als Wolfskopf an der Wand",
 "mark": "N"
 },
 {
@@ -3173,7 +3173,7 @@
 "dur": 3.15,
 "text": "Scrubbing toilets pays better, or a machine does it.",
 "type": "E",
-"picture": "⇐ die Tüte wird ein Putzeimer: Der Lohn auf dem Eimer steigt, oder eine Cyan-Scheibe nimmt die Bürste",
+"picture": "⇐ Ein Müllsack wird der Eimer PAY, Gold quillt heraus, die Cyan-Scheibe übernimmt die Bürste",
 "mark": "N"
 },
 {
@@ -3182,7 +3182,7 @@
 "dur": 0.91,
 "text": "Four-day week?",
 "type": "E",
-"picture": "⇐ die Bürste wischt eine Woche an die Wand: M T W T, das F wischt sie weg",
+"picture": "⇐ M T W T als Wandschrift, das F ist ein festes Brett, du hängst es ab und trägst es fort",
 "mark": "N"
 },
 {
@@ -3209,7 +3209,7 @@
 "dur": 1.72,
 "text": "No more math in bed.",
 "type": "E",
-"picture": "Zahlen steigen wie Schafe aus dem Kissen und fliegen davon",
+"picture": "Rechenzeichen springen als Schafe aus dem Kissen zum Fenster hinaus",
 "mark": "B"
 },
 {
@@ -3263,7 +3263,7 @@
 "dur": 4.35,
 "text": "Actually seeing them, after two years of texting \"soon.\"",
 "type": "E",
-"picture": "Am Rand eine Chatliste aus lauter “soon”, zwei Jahre lang, sie fällt vom Tisch",
+"picture": "Tisch von oben, das Handy mit lauter „soon“ rutscht über die Kante",
 "mark": "B"
 },
 {
@@ -3281,7 +3281,7 @@
 "dur": 2.47,
 "text": "The customers still have money, which is handy.",
 "type": "E",
-"picture": "Die Ladenkasse klingelt, davor eine Schlange von Kunden",
+"picture": "Die Maschine sitzt hinter der Kasse, eine Münze springt heraus und wird der Mond über der Bar",
 "mark": "B"
 },
 {
@@ -3380,7 +3380,7 @@
 "dur": 5.37,
 "text": "Somebody finally spends ten years on a disease that's too rare to make anyone a dime.",
 "type": "S",
-"picture": "⇐ ein Labor bei Nacht über zehn Jahreszeiten im Fenster: Eine Forscherin an derselben Bank, für ein Fläschchen mit einem einzigen Namen",
+"picture": "⇐ Ein Fläschchen mit dem Schild RARE im Labor",
 "mark": "N"
 },
 {
@@ -3398,7 +3398,7 @@
 "dur": 3.18,
 "text": "Somebody paints the same horse for four years.",
 "type": "S",
-"picture": "⇐ eine Leinwand am Ufer: dasselbe Pferd, hundertmal, es wird besser",
+"picture": "⇐ Vier Leinwände mit Pferden, das echte Pferd steht gelangweilt Modell",
 "mark": "N"
 },
 {
@@ -3407,7 +3407,7 @@
 "dur": 3.41,
 "text": "You take your sister out to dinner, and she asks what's wrong.",
 "type": "S",
-"picture": "⇐ Restaurant, Kerzenlicht: Deine Schwester beugt sich vor",
+"picture": "⇐ Zwei am Tisch unter Tischlampe und Lichterkette",
 "mark": "N"
 },
 {
@@ -3416,7 +3416,7 @@
 "dur": 3.8,
 "text": "Thanksgiving makes it all the way to the pie without politics.",
 "type": "S",
-"picture": "⇐ die Tafel wird länger, Thanksgiving, alle Generationen, der Kuchen kommt herein wie ein Mond",
+"picture": "⇐ Eine Gabel zersticht die Sprechblase mit dem Rednerpult",
 "mark": "N*"
 },
 {
@@ -3434,7 +3434,7 @@
 "dur": 5.45,
 "text": "And when a machine learns a new job, everybody gets a cut, so the whole street opens a beer.",
 "type": "E",
-"picture": "⇐ die Straße von oben: Eine Cyan-Scheibe lernt etwas Neues, von ihr laufen goldene Streifen in jedes Haus, alle treten heraus, Kronkorken fliegen",
+"picture": "⇐ Die Straße feiert, die Maschine bekommt für die neue Arbeit eine Kochmütze",
 "mark": "N*"
 },
 {
@@ -3461,7 +3461,7 @@
 "dur": 2.57,
 "text": "There's one question I haven't told you about yet.",
 "type": "E",
-"picture": "⇐ das Blatt hat eine Rückseite, dort steht noch eine Frage",
+"picture": "⇐ Rückseite des Blatts mit einem großen Fragezeichen, das in 6.46 ans Ende der Frage rückt",
 "mark": "N"
 },
 {
@@ -3893,7 +3893,7 @@
 "dur": 2.33,
 "text": "What do you do on the day after that?",
 "type": "S",
-"picture": "Du sitzt auf der Bettkante, beide Hände auf den Knien, der Tag ist weit",
+"picture": "Du sitzt auf der Bettkante, das Fensterlicht wandert über die Wand",
 "mark": "B*"
 },
 {
@@ -3929,7 +3929,7 @@
 "dur": 2.99,
 "text": "Normally that means half the people go home.",
 "type": "E",
-"picture": "Schichtende: Von zwei Reihen Spinden wird eine geleert",
+"picture": "Garderobe unter der Montagelinie: Jeder zweite Mantel geht mit seinem Menschen nach Hause",
 "mark": "B"
 },
 {
@@ -3938,7 +3938,7 @@
 "dur": 2.39,
 "text": "Bergmann said, keep all of them.",
 "type": "E",
-"picture": "Bergmann hängt die Mäntel wieder auf",
+"picture": "Bergmann hängt die Mäntel einen nach dem anderen zurück an die Haken",
 "mark": "B*"
 },
 {
@@ -3947,7 +3947,7 @@
 "dur": 2.66,
 "text": "For six months of the year, they work in the plant.",
 "type": "E",
-"picture": "⇐ die Mäntel werden ein Jahr als Rad aus zwölf Speichen: sechs davon 6 MONTHS · THE PLANT",
+"picture": "⇐ Das Jahr als Band aus zwölf Platten, JAN bis JUN in der Werkhalle: 6 MONTHS, THE PLANT",
 "mark": "N*"
 },
 {
@@ -3956,7 +3956,7 @@
 "dur": 5.26,
 "text": "In the other six, they find out what they, in his words, \"really, really want.\"",
 "type": "E",
-"picture": "Die anderen sechs öffnen sich als Garten: “really, really want” · BERGMANN",
+"picture": "Das Band läuft aus dem Werk in eine Wiese: malen, Fernrohr, dasitzen; am Himmel “REALLY, REALLY WANT.” BERGMANN",
 "mark": "B*"
 },
 {
@@ -3983,7 +3983,7 @@
 "dur": 1.83,
 "text": "The plants never did it.",
 "type": "E",
-"picture": "⇐ das Werkstor bleibt geschlossen, der Entwurf klemmt im Zaun",
+"picture": "⇐ Ein Tor mit Kette, der Entwurf (6 MONTHS / 6 MONTHS) klemmt im Zaun",
 "mark": "N"
 },
 {
@@ -4028,7 +4028,7 @@
 "dur": 2.02,
 "text": "Some opened small businesses.",
 "type": "S",
-"picture": "Ein Rollladen in Flint geht hoch, noch einer",
+"picture": "Die Blase wird ein Ladenschild ohne Namen, drei Rollläden gehen hoch",
 "mark": "B"
 },
 {
@@ -4046,7 +4046,7 @@
 "dur": 2.81,
 "text": "And a man from the assembly line opened a yoga studio.",
 "type": "S",
-"picture": "⇐ das Brett ist ein Yogaboden: zehn Leute in Latzhosen im herabschauenden Hund",
+"picture": "⇐ Der Flug geht durch die Rolle des Hobelspans, vorn rollt sich eine Matte aus; zehn Leute in Latzhosen im herabschauenden Hund",
 "mark": "N"
 },
 {
@@ -4064,7 +4064,7 @@
 "dur": 1.33,
 "text": "That was one town.",
 "type": "E",
-"picture": "⇐ das Fenster ist ein Punkt auf der Landkarte",
+"picture": "⇐ Nächtliches Land von oben, das Fenster schrumpft auf ein Licht: FLINT",
 "mark": "N"
 },
 {
@@ -4082,7 +4082,7 @@
 "dur": 2.14,
 "text": "He died in twenty twenty-one.",
 "type": "S",
-"picture": "Auf der Kiste liegt das Notizbuch: FRITHJOF BERGMANN 1930–2021",
+"picture": "Notizbuch FRITHJOF BERGMANN auf der Kiste, darauf 2021",
 "mark": "B"
 },
 {
@@ -4109,7 +4109,7 @@
 "dur": 3.72,
 "text": "It backs out of the yard on its own, a little better than you do it.",
 "type": "S",
-"picture": "Er setzt in einem Zug zurück, millimetergenau, du klatschst fast",
+"picture": "Der Lkw frontal, rückwärts genau durch das enge Hoftor",
 "mark": "B"
 },
 {
@@ -4181,7 +4181,7 @@
 "dur": 3.9,
 "text": "So whatever Bergmann was doing in Flint, I'd want that in the plan.",
 "type": "E",
-"picture": "⇐ das Klemmbrett bekommt eine letzte Zeile, mit der Hand: SOMEONE WHO ASKS",
+"picture": "⇐ Letzte Zeile der Rechnung in Handschrift: someone who asks",
 "mark": "N"
 },
 {
@@ -4208,7 +4208,7 @@
 "dur": 4.64,
 "text": "I had to think of those two strangers at one in the morning, fighting about a shower door.",
 "type": "S",
-"picture": "⇐ aus dem Licht unter der Haustür werden die zwei Fenster von 1:07 AM",
+"picture": "⇐ Aus zwei vollen Sprechblasen werden die zwei Fenster um 1 AM",
 "mark": "N"
 },
 {
