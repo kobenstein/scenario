@@ -1,5 +1,5 @@
 // Part 1a, 1.01 to 1.34: Turing is the person inside. What a robot at your door really brings along.
-import { at, bk, c3i, c3o, clamp, form, glide, H, halo, kf, lin, mix, mixHex, morph, P, q4, ring, s2, scaled, sh, spring, type, W, xo } from '../../../../bausatz/index.mjs';
+import { at, bk, c3i, c3o, clamp, closeInto, form, glide, H, halo, kf, lin, mix, mixHex, morph, P, q4, ring, s2, scaled, sh, spring, type, W, xo } from '../../../../bausatz/index.mjs';
 import {
   barsOnScreen, bathhouse, betweenThem, brochureAt, brochureCover, CHEST, CLOSE, coneOfLight, footprints, fortyHatches, fromTheBowl, frontTwo, headPast, headRadius, heap, heat, heatPicture, heatScale, HOLE, hugAndHill, humanInside, inside, laterVisit, laundromat, lightSweep, looseHead, nameTag, NEAR, nearScrub, onPage, onScreen, onThePath, onTheTiles, overTheRim, PORT, reader, rect, REST, rolling, scaleParts, splitAt, sweepAt, theShow, theVan, through, tilesTurn, tipOver, twoAndTwo, washOver, wetSlab, YOU,
 } from '../lib/s1a_parts.mjs';
@@ -465,7 +465,7 @@ const gustOf = (t, s) => { const know = said(s, '1.34', 'know'); return (i) => {
 const row = (ctx, t, s) => onThePath(ctx, t, { gust: gustOf(t, s), out: 1, step: 1, open: foldsOut(t, s), wind: 1, cam: { x: 0, y: 0, z: mix(1.03, 1.055, lin(s.r('1.32'), s.a + 3.2, t)) } });
 
 export default (T) => [
-  { id: '1.01', screen: [750, 522, 420], draw: person, out: brochureOpens },
+  { id: '1.01', fromClip: { ...closeInto({ screen: [750, 522, 420] }), lead: 0.98, dur: 1.2 }, draw: person, out: brochureOpens },
   { id: '1.04', draw: show, out: barsToScale },
   { id: '1.06', draw: warm, out: GOES.tiles },
   { id: '1.07', draw: later, out: GOES.sunSweep },

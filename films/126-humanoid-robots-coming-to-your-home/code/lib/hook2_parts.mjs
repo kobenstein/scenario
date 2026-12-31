@@ -151,7 +151,7 @@ function facePts(cam, points) {
   return out.length > 2 ? out : null;
 }
 
-const GOAL = { z: 150, x: 0, y: 20, w: 44, h: 46 }; // the dark house without a window, x and y = the hole for the cable
+const GOAL = { z: 150, x: 0, y: 20, w: 44, h: 46 }; // the dark house, all its windows bricked up, x and y = the hole for the cable
 const AIR = '#8d84c9'; // what the distance turns into
 const far = (colour, z, share = 1) => mixHex(colour, AIR, Math.round(clamp((z - 12) / 190) ** 0.8 * share * 16) / 16);
 /** The thread hangs from roof to roof on short masts. Far away it is pulled tighter and goes one way only: seen from the front, every bow there would become a kink */
@@ -289,28 +289,62 @@ const PAINT = {
     const k = cam.at(x, y, z)[2];
     const [top, low] = [cam.at(x, h, z)[1], cam.at(x, y - 16, z)[1]];
     form(ctx, face, far('#2a2360', away, 0.45), sh(0, low, 0, mix(low, top, 0.6), far('#11153f', away, 0.35), 0.9), sh(cam.at(x + w / 2, y, z)[0], 0, cam.at(x + w / 2 - 2.4, y, z)[0], 0, '#ffab84', 0.8));
-    if (k > 26) { // bricks, as soon as one can see them
-      const show = Math.round(s2(lin(26, 70, k)) * 16) / 16;
+    walledUp(ctx, cam, k, away);
+    if (k > 26) { // bricks, as soon as one can see them, the upright joints a little later
       const [wide, high] = [0.62, 0.24];
-      const [c0, r0] = [Math.ceil(Math.min(12, W / 2 / k + 1) / wide), Math.ceil(Math.min(12, H / 2 / k + 1) / high)];
       const [mx, my] = [Math.round((cam.x - x) / wide), Math.round((cam.y - y) / high)];
+      const [c0, r0] = [Math.ceil((W / 2 / k + 1) / wide), Math.ceil((H / 2 / k + 1) / high)];
+      const [left, right] = [Math.max(mx - c0, Math.ceil(-w / 2 / wide)), Math.min(mx + c0, Math.floor(w / 2 / wide))];
+      const [down, up] = [Math.max(my - r0, Math.ceil(-y / high)), Math.min(my + r0, Math.floor((h - 2.7 - y) / high))];
       ctx.save();
-      ctx.strokeStyle = rgba('#120f3a', 0.8 * show);
       ctx.lineWidth = Math.max(1, 0.028 * k);
-      ctx.beginPath();
-      for (let row = my - r0; row <= my + r0; row++) {
-        const [a, b] = [cam.at(x + (mx - c0) * wide, y + (row + 0.5) * high, z), cam.at(x + (mx + c0) * wide, y + (row + 0.5) * high, z)];
-        trace(ctx, [a, b], false);
-        if (k > 60) for (let column = mx - c0; column <= mx + c0; column++) {
-          const at = x + (column + (row & 1 ? 0.5 : 0)) * wide;
-          trace(ctx, [cam.at(at, y + (row - 0.5) * high, z), cam.at(at, y + (row + 0.5) * high, z)], false);
+      for (const [upright, from, to] of [[false, 26, 70], [true, 46, 84]]) {
+        const show = Math.round(s2(lin(from, to, k)) * 16) / 16;
+        if (show <= 0) continue;
+        ctx.strokeStyle = rgba('#120f3a', 0.8 * show);
+        ctx.beginPath();
+        for (let row = down; row <= up; row++) {
+          if (!upright) {
+            trace(ctx, [cam.at(x + left * wide, y + (row + 0.5) * high, z), cam.at(x + right * wide, y + (row + 0.5) * high, z)], false);
+            continue;
+          }
+          for (let column = left; column <= right; column++) {
+            const at = x + (column + (row & 1 ? 0.5 : 0)) * wide;
+            trace(ctx, [cam.at(at, y + (row - 0.5) * high, z), cam.at(at, y + (row + 0.5) * high, z)], false);
+          }
         }
+        ctx.stroke();
       }
-      ctx.stroke();
       ctx.restore();
     }
   },
 };
+/** The windows of the dark house were bricked up long ago: only their arches and sills are left, round the hole in the middle. Over them the cornice, in the last light */
+function walledUp(ctx, cam, k, away) {
+  const { x, y, z, w, h } = GOAL;
+  const flat = (points) => facePts(cam, points.map(([a, b]) => [x + a, b, z]));
+  const shut = (colour, share = 0.45) => far(colour, away, share);
+  const fine = Math.round(16 * lin(8, 20, k)) / 16; // shadow and light in them, as soon as they are more than a line
+  for (let floor = -3; floor <= 3; floor++) for (const column of [-15.5, -9.3, -3.1, 3.1, 9.3, 15.5]) {
+    const b = y + 1.5 + 5.8 * floor;
+    const [sx, sy] = cam.at(x + column, b + 1.5, z);
+    if (sx < -2 * k || sx > W + 2 * k || sy < -3 * k || sy > H + 3 * k) continue;
+    const arch = (r, up = 0) => Array.from({ length: 11 }, (_, i) => 1 - i / 5).map((a) => [column + a * r, b + 3.12 - 0.4 * a * a - up]);
+    const pane = flat([[column - 1.25, b], [column + 1.25, b], ...arch(1.25)]);
+    if (!pane) continue;
+    form(ctx, pane, shut('#3a3178'));
+    if (fine <= 0) continue;
+    ctx.save();
+    ctx.globalAlpha *= fine;
+    form(ctx, flat([...arch(1.25), ...arch(1.25, 0.42).reverse()]), shut('#17123f')); // the arch throws its shadow
+    form(ctx, flat([[column - 1.25, b], [column - 1.02, b], [column - 1.02, b + 2.5], [column - 1.25, b + 2.72]]), shut('#8c6a9c')); // the side that looks towards the morning
+    form(ctx, flat([[column - 1.5, b - 0.3], [column + 1.5, b - 0.3], [column + 1.5, b], [column - 1.5, b]]), shut('#5d4f9a'));
+    ctx.restore();
+  }
+  const band = (from, to, out, colour, ...light) => { const face = flat([[-w / 2 - out, from], [w / 2 + out, from], [w / 2 + out, to], [-w / 2 - out, to]]); if (face && face.some((point) => point[1] > -20)) form(ctx, face, colour, ...light); };
+  band(h - 2.6, h - 1.9, 0, shut('#17123f'));
+  band(h - 1.9, h, 0.7, shut('#4c4090'), sh(cam.at(x + w / 2 + 0.7, y, z)[0], 0, cam.at(x - w / 4, y, z)[0], 0, '#ffab84', 0.75));
+}
 /** Outline of the hole in the wall, z = depth in the wall: a few bricks are gone, the cable goes in there */
 const GAP = [[-0.31, -0.36], [0.62, -0.36], [0.62, -0.12], [0.93, -0.12], [0.93, 0.12], [0.62, 0.12], [0.62, 0.36], [0, 0.36], [0, 0.12], [-0.62, 0.12], [-0.62, -0.12], [-0.31, -0.12]].map(([u, v]) => [u - 0.15, v]);
 const gapPts = (cam, deep = 0) => facePts(cam, GAP.map(([u, v]) => [GOAL.x + u, GOAL.y + v, GOAL.z + deep]));
@@ -344,23 +378,40 @@ export function gap(ctx, cam, inside) {
   ctx.restore();
 }
 
+/** The outline of a line that gets wider and narrower: points = [[x, y, half its width], …] */
+const ribbon = (points) => {
+  const side = (sign) => points.map(([x, y, r], i) => {
+    const [a, b] = [points[Math.max(0, i - 1)], points[Math.min(points.length - 1, i + 1)]];
+    const long = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [x - (sign * r * (b[1] - a[1])) / long, y + (sign * r * (b[0] - a[0])) / long];
+  });
+  return [...side(1), ...side(-1).reverse()];
+};
 function strung(ctx, cam, spark, glow) {
   const count = 160;
   const seen = Array.from({ length: count + 1 }, (_, i) => cam.see(...lineAt(i / count)));
   ctx.save();
   ctx.lineCap = 'round';
-  for (const [wide, colour, share] of [[7, PERSON.base, 0.14], [3.4, PERSON.base, 0.3], [1, mixHex(PERSON.base, PERSON.lit, 0.4), 1]]) {
+  for (const [wide, colour, share] of [[7, PERSON.base, 0.17], [3.4, PERSON.base, 0.36], [1, mixHex(PERSON.base, PERSON.lit, 0.4), 1]]) {
     ctx.strokeStyle = rgba(colour, share * glow);
+    const shine = [];
     for (let i = count; i > 0; i--) {
       const [a, b] = [seen[i], seen[i - 1]];
       if (a[2] < 0.4) break;
       const from = cam.put(a);
       const to = b[2] >= 0.4 ? cam.put(b) : cam.put(a.map((value, k) => mix(value, b[k], (0.4 - a[2]) / (b[2] - a[2]))));
-      ctx.lineWidth = wide * clamp(0.03 * from[2], 1.6, 7);
+      const across = wide * clamp(0.03 * from[2], 1.6, 7);
+      if (share < 1) { // its shine is one shape: stroke by stroke it would lie twice over every joint
+        if (!shine.length) shine.push([from[0], from[1], across / 2]);
+        shine.push([to[0], to[1], (wide * clamp(0.03 * to[2], 1.6, 7)) / 2]);
+        continue;
+      }
+      ctx.lineWidth = across;
       ctx.beginPath();
       trace(ctx, [from, to], false);
       ctx.stroke();
     }
+    if (shine.length > 1) form(ctx, ribbon(shine), rgba(colour, share * glow));
   }
   ctx.restore();
   if (spark !== null) {
@@ -550,15 +601,17 @@ const warm = (x, y, r, colour, alpha) => (q) => {
 /**
  * Hands made of light: white-hot in the palm and in the fingertips, towards the arm they come apart in grain, their shine lies on what is round them.
  * list = [{ x, y, size, options, fade }], options of hand(), fade = [from, to] in hand lengths below the wrist where they end · run 0..1 = how far the light has come from the fingertips to the arm · glow = how far it shines
+ * only: 'behind' | 'before' = what lies behind or in front of a thing that both hold, as in hand()
  */
-export function lightHands(ctx, list, { run = 1, glow = 1 } = {}) {
+export function lightHands(ctx, list, { run = 1, glow = 1, only = null } = {}) {
   if (run <= 0) return;
   list.forEach(({ x, y, size, options, fade = [-0.06, 0.62] }, i) => {
     const [sheet, q] = page(`hook2 hand of light ${i}`);
-    const look = { ...options, kind: 'human', plain: true, girth: 1.06, sleeve: false, look: { skin: SHINE, coat: SHINE } };
+    const look = { ...options, kind: 'human', plain: true, girth: 1.06, sleeve: false, look: { skin: SHINE, coat: SHINE }, only };
     const place = handAt(x, y, size, look);
     const tips = ['thumb', 'index', 'middle', 'ring', 'little'].map((name) => place[name]);
     const [px, py] = place.palm;
+    if (only === 'behind') form(q, [place.knuckles.thumb, place.thumb, place.little, place.knuckles.little].map((p) => p.slice(0, 2)), SHINE[0]); // no gap between the thumb and the fingers
     hand(q, x, y, size, look);
     q.globalCompositeOperation = 'source-atop';
     const all = [[0, 0], [W, 0], [W, H], [0, H]];
@@ -572,8 +625,8 @@ export function lightHands(ctx, list, { run = 1, glow = 1 } = {}) {
     form(m, all, null, sh(...along(front), ...along(Math.min(fade[0], front - 0.16)), '#000000', 1));
     q.globalCompositeOperation = 'destination-out';
     q.drawImage(gone, 0, 0);
-    halo(ctx, px, py - 0.1 * size, 1.05 * size, P.amber, 0.34 * glow);
-    for (const [a, b] of tips) halo(ctx, a, b, 0.26 * size, '#ffcf7a', 0.32 * glow * lin(0, 0.3, run));
+    if (only !== 'before') halo(ctx, px, py - 0.1 * size, 1.05 * size, P.amber, 0.34 * glow);
+    for (const [a, b] of only === 'before' ? tips.slice(0, 1) : tips) halo(ctx, a, b, 0.26 * size, '#ffcf7a', 0.32 * glow * lin(0, 0.3, run)); // in front lies only the thumb
     ctx.drawImage(sheet, 0, 0);
   });
 }

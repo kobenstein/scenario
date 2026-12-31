@@ -1782,20 +1782,6 @@ function motes(c, t, S) {
 }
 /** What makes him the same man in his bed and on the screen: the colours henry.mjs gives him, and his glasses */
 const HIM = { skin: ['#d39b70', '#ffe0b0', '#8a5040'], hair: ['#8d86a0', '#fff0d8', '#4f4870'], shirt: ['#5a70a8', '#d8e2fa', '#28325e'], glasses: '#3a2146' };
-function hisGlasses(ctx, { at }, nod) {
-  scaled(ctx, at.head.x, at.head.y, at.head.k / 100, (c) => {
-    c.rotate(-0.24 - 0.16 * nod); // as his head lies in henry.mjs
-    c.strokeStyle = HIM.glasses;
-    c.lineWidth = 1.2;
-    c.beginPath();
-    c.ellipse(-7, -1.6, 4.2, 4.6, 0, 0, TAU);
-    c.moveTo(-11.9, -1.8);
-    c.ellipse(-13.4, -1.8, 1.5, 4.2, 0, 0, TAU);
-    c.moveTo(-2.8, -2.4);
-    c.lineTo(3, -1.6);
-    c.stroke();
-  });
-}
 /** The sun is low, behind the room on the right: as far over the floor, in X and Z, one metre of height throws its shadow */
 export const SUN_FALL = [-1, -1.15]; // along the light of the window on the floor, see henry.mjs
 /** The shadow of something `size` metres high at X, Z on the floor of the room. high 0..1 = how much of it still stands */
@@ -1829,7 +1815,6 @@ export function henryDay(ctx, t, { cam, door = 0, nod = 0, title = 0, sun = null
   sorted.filter(({ Z }) => Z > 1.2).forEach(put);
   bedShade(ctx, S, fall);
   room.bed(ctx, t);
-  hisGlasses(ctx, room, nod);
   if (sun) sunPatch(ctx, S, sun.X, sun.Z, sun.a);
   sorted.filter(({ Z }) => Z <= 1.2).forEach(put);
   if (sun?.a > 0) { // the beam from the window down to the patch: everything it passes becomes bright

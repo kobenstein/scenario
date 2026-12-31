@@ -91,7 +91,7 @@ function gap(t, s) {
 }
 
 export default () => [
-  { id: '5.01', screen: [930, 425, 60], out: way(0.4, 1.15, (ctx, u, a, b) => intoTheCave(ctx, u, a, b)), draw: (ctx, t, s) => bedside(ctx, t, lamp(t, s)) },
+  { id: '5.01', pre: 0.98, screen: [930, 425, 60], out: way(0.4, 1.15, (ctx, u, a, b) => intoTheCave(ctx, u, a, b)), draw: (ctx, t, s) => bedside(ctx, t, lamp(t, s)) },
   { id: '5.05', draw: (ctx, t, s) => family(ctx, t, wall(t, s)), out: way(0.12, 0.85, (ctx, u, a, b, t, s) => (u < 1 ? fromYourBed(ctx, t, { ...bed(t, s.T), drop: u, wall: a }) : b(ctx))) },
   { id: '5.08', out: way(0.2, 0.95, settles((ctx, u, a, b) => stripesAreSlats(ctx, u, a, b))), draw: (ctx, t, s) => fromYourBed(ctx, t, bed(t, s.T)) },
   {

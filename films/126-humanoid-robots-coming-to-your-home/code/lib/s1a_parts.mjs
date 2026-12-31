@@ -30,9 +30,10 @@ export const step16 = (u) => Math.round(clamp(u) * 16) / 16;
  * The name tag: white, HELLO, MY NAME IS, under it the name. (x, y) = its middle, w = its width, it is TAG_RATIO * w high.
  * name = '' leaves the white field empty · curl 0..1 = all four corners roll up · tilt = radians · flat −1..1 = how much of its width is left when it tumbles, below 0 we see its back
  * lift = px it hangs away from what it sticks on, its shadow shows it · l, r = light from the left and right
+ * hello = the small line in the band, '' = only the band: for a tag so small that nobody could read it
  */
 export const TAG_RATIO = 9 / 16;
-export function nameTag(ctx, x, y, w, { name = 'TURING', curl = 0, tilt = 0, flat = 1, lift = 0, l = 1, r = 0.3 } = {}) {
+export function nameTag(ctx, x, y, w, { name = 'TURING', hello = 'HELLO, MY NAME IS', curl = 0, tilt = 0, flat = 1, lift = 0, l = 1, r = 0.3 } = {}) {
   const [hw, hh] = [50, 50 * TAG_RATIO];
   const turn = 3.4 + 2.9 * curl; // how far the fold is from the corner: the words stay free
   const corner = (sx, sy, share) => {
@@ -48,7 +49,7 @@ export function nameTag(ctx, x, y, w, { name = 'TURING', curl = 0, tilt = 0, fla
     if (flat < 0) return void form(c, paper, '#cfd3ea', sh(-hw, -hh, 10, hh, '#ffffff', 0.7), sh(hw, hh, 0, 0, '#8089c4', 0.7));
     form(c, paper, P.cream, sh(-hw, -hh, 0, 10, '#ffffff', 0.5 * l), sh(hw, hh, 5, 0, '#c4c9e6', 0.75), (q) => {
       form(q, rect(-hw, -hh, hw, -hh + 17.5), '#2450b8', sh(-hw, 0, 6, 0, '#4f7be0', 0.8 * l), sh(hw, 0, 10, 0, '#16308a', 0.8));
-      type(q, 'HELLO, MY NAME IS', 0, -hh + 11.6, { size: 7.4, font: 'sans', weight: 700, sp: 0.45, align: 'center', color: P.cream });
+      if (hello) type(q, hello, 0, -hh + 11.6, { size: 7.4, font: 'sans', weight: 700, sp: 0.45, align: 'center', color: P.cream });
       const size = Math.min(29, 84 / Math.max(1, 0.64 * name.length));
       if (name) type(q, name, 0, 10.4 + 0.33 * size, { size, align: 'center', color: P.g5 });
     });

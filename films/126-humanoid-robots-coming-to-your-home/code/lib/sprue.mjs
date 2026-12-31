@@ -1,5 +1,5 @@
 // The model kit: a butler in parts on a sprue, the frame that toy parts hang in until they are snipped off. Comes in 2.34, 2.39, 2.52 and with a fifth part in 5.36.
-import { art, blob, clamp, form, halo, mix, P, prng, scaled, sh, spring, type, withUnit } from '../../../../bausatz/index.mjs';
+import { art, blob, clamp, even, form, halo, mix, P, prng, scaled, sh, spring, type, withUnit } from '../../../../bausatz/index.mjs';
 import { giant } from './robot.mjs';
 import { hand, POSE } from './hands.mjs';
 
@@ -23,33 +23,65 @@ const PLASTIC = { base: '#5a78e8', lit: '#cfdcff', dark: '#26389c', deep: '#1a26
 // ── the sponge: California ──
 const COAST = [[-124.2, 42, 1], [-120, 42, 1], [-120, 39, 1], [-114.6, 35], [-114.15, 34.3], [-114.5, 33.4], [-114.72, 32.72, 1], [-117.12, 32.53, 1], [-117.35, 33.15], [-118, 33.65], [-118.45, 33.78], [-118.6, 34.04], [-119.2, 34.15], [-119.6, 34.42], [-120.5, 34.45, 1], [-120.65, 34.95], [-121.3, 35.65], [-121.92, 36.35], [-121.82, 36.8], [-122.1, 36.98], [-122.5, 37.5], [-122.55, 37.85], [-123, 38.05], [-123.4, 38.6], [-123.8, 39.3], [-123.85, 39.95], [-124.38, 40.42], [-124.1, 41]]
   .map(([lon, lat, corner]) => [(lon + 119.3) * 0.8 * 105.3, (37.27 - lat) * 105.3, corner]);
+/** How narrow it gets at a height when a hand presses it together in the middle. squeeze 0..1 */
+const waist = (squeeze, y) => 1 - 0.34 * squeeze * Math.exp(-(((y - 40) / 260) ** 2));
 /** The outline of the sponge, 1000 high, origin in its middle. squeeze 0..1 presses it together in the middle */
-export const coast = (squeeze = 0) => COAST.map(([x, y, corner]) => [x * (1 - 0.34 * squeeze * Math.exp(-(((y - 40) / 260) ** 2))), y * (1 + 0.05 * squeeze), corner]);
-const pores = (() => {
+export const coast = (squeeze = 0) => COAST.map(([x, y, corner]) => [x * waist(squeeze, y), y * (1 + 0.05 * squeeze), corner]);
+/** What makes it a sponge from the sink and not a piece of cheese: hundreds of small uneven holes, none of them big or round, and the green scouring side behind */
+const FOAM = { base: '#f8d765', lit: '#fff8d2', dark: '#d3a03f', hole: '#dcae47', deep: '#a9752c', side: '#dcb650', sideDark: '#866433', pad: '#2f9a78', padLit: '#a8efc9', padDark: '#0f4a49' };
+const holes = (() => {
   const random = prng(21);
   const inside = ([x, y]) => COAST.reduce((hit, [ax, ay], i) => { const [bx, by] = COAST[(i + 1) % COAST.length]; return (ay > y) !== (by > y) && x < ((bx - ax) * (y - ay)) / (by - ay) + ax ? !hit : hit; }, false);
   const list = [];
-  for (let i = 0; i < 1400 && list.length < 74; i++) {
-    const [x, y, r] = [mix(-410, 430, random()), mix(-490, 490, random()), mix(7, 30, random() ** 2.2)];
-    if ([[r + 14, 0], [-r - 14, 0], [0, r + 14], [0, -r - 14]].every(([dx, dy]) => inside([x + dx, y + dy])) && list.every((p) => Math.hypot(p[0] - x, p[1] - y) > p[2] + r + 16)) list.push([x, y, r]);
+  for (const [count, least, most] of [[34, 8.5, 13], [170, 4.6, 8], [430, 2, 4.2]]) {
+    for (let i = 0, found = 0; i < 9000 && found < count; i++) {
+      const [x, y, r] = [mix(-410, 430, random()), mix(-490, 490, random()), mix(least, most, random())];
+      if (!inside([x, y]) || list.some((p) => Math.hypot(p.x - x, p.y - y) < p.r + r + 2.4)) continue;
+      list.push({ x, y, r, thin: mix(0.5, 0.95, random()), turn: Math.PI * random() });
+      found++;
+    }
   }
   return list;
 })();
-/** A sponge in the shape of California, h = its height, light from the left. squeeze 0..1 · wet 0..1 = darker and glossy · thick = how far the green side stands out behind, in units of 1000 */
+const hair = (() => { const random = prng(33); return even([...COAST, COAST[0]].map(([x, y]) => [x, y]), 1300).map(([x, y]) => [x + 64 * (random() - 0.5), y + 64 * (random() - 0.5), 6.3 * random(), 5 + 8 * random(), random()]); })();
+const SPONGE_PAGE = 1240;
+/** The sponge as a picture. thick = how far the scouring side stands out behind, wet 0..1 */
+const sponge = (thick, wet) => art(`s2b sponge ${thick.join()} ${wet}`, SPONGE_PAGE, SPONGE_PAGE, (c) => {
+  c.translate(SPONGE_PAGE / 2, SPONGE_PAGE / 2);
+  const copies = (...shares) => (q) => { for (const share of shares) blob(q, COAST.map(([px, py, corner]) => [px + thick[0] * share, py + thick[1] * share, corner]), { k: 0.4 }); };
+  const strokes = (q, which, colour, width) => {
+    q.beginPath();
+    for (const [x, y, turn, long, luck] of hair) if (which(luck)) { q.moveTo(x + thick[0] * 0.86, y + thick[1] * 0.86); q.lineTo(x + thick[0] * 0.86 + long * Math.cos(turn), y + thick[1] * 0.86 + long * Math.sin(turn)); }
+    q.strokeStyle = colour; q.lineWidth = width; q.lineCap = 'round'; q.stroke();
+  };
+  form(c, copies(1, 0.9, 0.8, 0.7, 0.6), FOAM.pad, sh(620, 260, 60, 0, FOAM.padDark, 0.9), sh(-640, -200, -150, 0, FOAM.padLit, 0.55), (q) => { strokes(q, (luck) => luck < 0.55, FOAM.padDark, 2.4); strokes(q, (luck) => luck >= 0.7, FOAM.padLit, 1.9); });
+  form(c, copies(0.52, 0.42, 0.32, 0.22, 0.12), FOAM.side, sh(640, 420, 40, 40, FOAM.sideDark, 0.85), (q) => {
+    form(q, (z) => { for (const [x, y, turn, long, luck] of hair) if (luck < 0.24) { z.moveTo(x, y); z.ellipse(x + thick[0] * 0.34, y + thick[1] * 0.34, 1.4 + 0.3 * long, 1.2 + 0.16 * long, turn, 0, 7); } }, FOAM.sideDark);
+  });
+  form(c, copies(0), FOAM.base, sh(640, 560, -40, 0, FOAM.dark, 0.8), sh(-620, -560, -60, 40, FOAM.lit, 0.95), (q) => {
+    const all = (grow, dx, dy) => (z) => { for (const { x, y, r, thin, turn } of holes) { const at = [x + dx * r, y + dy * r]; const long = r * grow; z.moveTo(at[0] + long * Math.cos(turn), at[1] + long * Math.sin(turn)); z.ellipse(at[0], at[1], long, long * thin, turn, 0, 2 * Math.PI); } };
+    form(q, all(1.06, 0.2, 0.22), FOAM.lit); // the lower right rim of every hole catches the light
+    form(q, all(1, 0, 0), FOAM.hole, sh(640, 560, 0, 0, FOAM.deep, 0.8));
+    form(q, all(0.68, -0.14, -0.16), FOAM.deep, sh(-620, -560, 0, 0, FOAM.dark, 0.7));
+    if (wet > 0) for (const [px, py, r, k] of [[-300, -330, 90, 1], [-240, -150, 60, 0.7], [-110, 100, 70, 0.8], [60, 260, 66, 0.8]]) halo(q, px, py, r * 1.6, '#fffdf0', 0.5 * wet * k, { op: 'source-over', rot: 0.8, flat: 0.45 });
+  });
+}, 1);
+/** A sponge in the shape of California, h = its height, light from the left. squeeze 0..1 · wet 0..1 = glossier · thick = how far the green side stands out behind, in units of 1000 */
 export function coastSponge(ctx, x, y, h, { squeeze = 0, wet = 0, thick = [46, 34], rot = 0, flat = null } = {}) {
   scaled(ctx, x, y, h / 1000, (c) => {
-    const outline = coast(squeeze);
-    const moved = (dx, dy) => (q) => blob(q, outline.map(([px, py, corner]) => [px + dx, py + dy, corner]), { k: 0.4 });
-    if (flat) { form(c, moved(...thick), flat); form(c, moved(0, 0), flat); return; }
-    form(c, moved(...thick), '#1f6f7c', sh(420, 0, -200, 0, '#0f4657', 0.9));
-    form(c, moved(thick[0] * 0.55, thick[1] * 0.55), '#a8692c', sh(460, 200, 0, 0, '#6b3a2c', 0.8));
-    form(c, moved(0, 0), '#f3bf45', sh(460, 420, -120, -60, '#b9682f', 0.85), sh(-430, -300, -60, 60, '#fff0a6', 0.95), (q) => {
-      for (const [px, py, r] of pores) {
-        const sx = px * (1 - 0.34 * squeeze * Math.exp(-(((py - 40) / 260) ** 2)));
-        form(q, (z) => z.ellipse(sx, py, r, r * 0.86, 0.3, 0, 7), '#b46f2b', sh(sx - r, py - r, sx + r * 0.5, py + r * 0.4, '#70401f', 0.9), sh(sx + r, py + r, sx + r * 0.2, py + r * 0.2, '#ffd978', 0.7));
-      }
-      if (wet > 0) for (const [px, py, r, k] of [[-300, -330, 90, 1], [-240, -150, 60, 0.7], [-110, 100, 70, 0.8], [60, 260, 66, 0.8]]) halo(q, px, py, r * 1.6, '#fffbe8', 0.55 * wet * k, { op: 'source-over', rot: 0.8, flat: 0.45 });
-    });
+    if (flat) {
+      const outline = coast(squeeze);
+      for (const [dx, dy] of [thick, [0, 0]]) form(c, (q) => blob(q, outline.map(([px, py, corner]) => [px + dx, py + dy, corner]), { k: 0.4 }), flat);
+      return;
+    }
+    const page = sponge(thick, Math.round(wet * 8) / 8);
+    const half = SPONGE_PAGE / 2;
+    if (!squeeze) { c.drawImage(page, -half, -half, SPONGE_PAGE, SPONGE_PAGE); return; }
+    const row = 2.5; // pressed together row by row
+    for (let y0 = -540; y0 < 560; y0 += row) {
+      const wide = half * waist(squeeze, y0 + row / 2);
+      c.drawImage(page, 0, y0 + half, SPONGE_PAGE, row + 1, -wide, y0 * (1 + 0.05 * squeeze), 2 * wide, (row + 1) * (1 + 0.05 * squeeze));
+    }
   }, rot);
 }
 
@@ -62,7 +94,7 @@ const DRAW = {
     form(c, (q) => q.arc(0, 18, 47, 0, 7), '#20285f', sh(-50, 0, 10, 0, '#4b58a8', 0.8));
     hand(c, 0, 168, 172, { kind: 'robot', side: 'right', pose: POSE.rest, yaw: 160, roll: 180, elbow: [0, 40], ...light });
   },
-  cleaning: (c) => coastSponge(c, -8, 0, 430),
+  cleaning: (c) => coastSponge(c, -12, -6, 424, { thick: [72, 48] }),
   hand: (c, light) => hand(c, 0, 4, 268, { kind: 'soft', side: 'right', pose: POSE.rest, yaw: 0, roll: 0, elbow: [0, 262], ...light, shade: 0.7 }),
   answer: (c) => scaled(c, 0, 0, 1, (q) => { // a name tag nobody has filled in
     form(q, (z) => z.roundRect(-150, -96, 300, 192, 22), P.g2, sh(150, 96, -60, -40, P.g3, 0.9), sh(-150, -96, 0, 0, P.g0, 0.9));

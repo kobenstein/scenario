@@ -86,13 +86,18 @@ export const phone = makeThing({ long: 790, upright: true }, (c, { tilt, turn, l
   return outline;
 });
 
-/** A reporter's microphone, its head at +x. foam = its colours */
-export const microphone = makeThing({ long: 1240, hold: [-250, 0], middle: [0, 0] }, (c, { tilt, turn, light, shade, flat, foam = ['#39408c', '#8fa3f5', '#151a4a'] }) => {
+/** The foam on its head without corners, as rings of turnedBody() */
+const ROUND = Array.from({ length: 26 }, (_, i) => {
+  const angle = ((147 - 5.6 * i) * Math.PI) / 180;
+  return [405 + 201 * Math.cos(angle), 180 * Math.sin(angle)];
+});
+/** A reporter's microphone, its head at +x. foam = its colours · round = true: the foam without corners, for a picture that it fills */
+export const microphone = makeThing({ long: 1240, hold: [-250, 0], middle: [0, 0] }, (c, { tilt, turn, light, shade, flat, foam = ['#39408c', '#8fa3f5', '#151a4a'], round = false }) => {
   const view = space({ tilt, turn });
   const more = { light, shade, flatColour: flat };
   const handle = () => turnedBody(c, view, [[-620, 42], [-612, 54], [-590, 62], [-300, 72], [100, 88], [190, 96]], { colours: DARK, end: DARK, ...more });
   const collar = () => turnedBody(c, view, [[176, 96], [186, 108], [238, 114], [250, 104]], { colours: STEEL, end: STEEL, ...more });
-  const head = () => turnedBody(c, view, [[244, 98], [270, 138], [320, 168], [400, 180], [480, 168], [550, 128], [592, 74], [606, 28]], { colours: foam, end: null, ...more });
+  const head = () => turnedBody(c, view, round ? ROUND : [[244, 98], [270, 138], [320, 168], [400, 180], [480, 168], [550, 128], [592, 74], [606, 28]], { colours: foam, end: null, ...more });
   if (tilt < 0) {
     head();
     collar();

@@ -1,8 +1,8 @@
 // Part 3, 3.01 to 3.48: who may look. The board that turns in the rain, the door you open or don't, seven thousand strangers, and a thing on two legs that can fall.
-import { bk, H, lin, mix, s2, W, xo } from '../../../../bausatz/index.mjs';
+import { bk, lin, mix, s2, xo } from '../../../../bausatz/index.mjs';
 import { endlessWall } from '../lib/doorwall.mjs';
 import {
-  aroundTheCloth, atTheFoot, backstage, besideHim, between, blackIsTheDoor, boardFalls, chainDoor, chestLook, dispenser, DROP, firstCloth, fullOfStrangers, gaze, gravity, heHangs, homeInChest, into, KNOB, lampToMoon, legsCanWait, lightsOpen, LOW_SUN, oneDoor, outlineGrows, outOf, placed, pushPuppets, quietVacuum, READ_THIS, ringer, ringerInLight, roundTheEdge, sameCeiling, sandwichMan, sendAway, shadowClimbs, SHAPES, SLOT, STAND, starAt, starsBurst, stateLine, steering, strangers, subscribe, throughTheWood, vault, whyOpen, youHang, youInside,
+  aroundTheCloth, atTheFoot, backstage, besideHim, between, blackIsTheDoor, boardFalls, chainDoor, chestLook, dispenser, DROP, firstCloth, fullOfStrangers, gaze, gravity, heHangs, heShrinks, homeInChest, into, KNOB, lampToMoon, legsCanWait, lightsOpen, LOW_SUN, nightFalls, oneDoor, onVault, outlineGrows, outOfHisChest, placed, pushPuppets, quietVacuum, READ_THIS, ringer, ringerInLight, roundTheEdge, sameCeiling, sandwichMan, sendAway, shadowClimbs, SHAPES, SLOT, starAt, starsBurst, stateLine, steering, strangers, subscribe, throughTheWood, toHisDoor, vault, whyOpen, youHang, youInside,
 } from '../lib/s3_parts.mjs';
 
 const TAU = 2 * Math.PI;
@@ -30,6 +30,17 @@ const HIS_SLOT = [1210.6, 167.3, 44.3];
 const OPENS = [0.46, 0.97];
 const [LEAD, RIDE] = [0.5, 1.2];
 
+/** 3.08, 3.09: on "send" your arm goes out, on "away" you shove after it and he turns to the door. It stays up until the photo sticks, then it sinks: outside they lie already */
+function sentAway(t, s) {
+  const [send, away, stops, next] = [said(s, '3.08', 'send'), said(s, '3.08', 'away'), said(s, '3.09', 'stops'), said(s, '3.09', 'next')];
+  const shut = s.r('3.08') + 0.72;
+  return {
+    point: bk(lin(send - 0.3, send + 0.18, t), 1.3) * (1 - 0.72 * s2(lin(stops + 0.1, next + 0.35, t))), push: Math.sin(Math.PI * lin(away - 0.1, away + 0.42, t)) ** 0.8,
+    turn: s2(lin(away - 0.05, away + 0.95, t)), lit: lin(away + 0.1, stops + 0.3, t), chest: 1 - s2(lin(shut, shut + 0.42, t)),
+    out: 0.55 * lin(away + 0.35, stops, t), jam: 2.4 * lin(stops, stops + 0.05, t) * Math.exp(-2.5 * Math.max(0, t - stops)),
+  };
+}
+
 /** 3.10, 3.11: two short tugs, then the whole roll comes, and on "read" it stands still at the paragraph */
 function unrolled(t, s) {
   const [rest, next, read] = [said(s, '3.10', 'rest'), said(s, '3.11', 'Next'), said(s, '3.11', 'read')];
@@ -49,7 +60,7 @@ function doorPlay(t, s) {
   const back = lin(dont + 0.28, dont + 0.9, t);
   const chain = back > 0 ? (back < 0.4 ? 0.35 * s2(back / 0.4) : mix(0.35, 1, s2(lin(0.45, 1, back)))) : drop > 0 ? 0.35 * (1 - drop) : mix(1, 0.35, slide);
   return {
-    chain, open: 0.34 * wide, handle: s2(lin(door - 0.32, door - 0.05, t)) * (1 - s2(lin(dont - 0.05, dont + 0.2, t))), swing: Math.exp(-2 * Math.max(0, t - open - 0.3)) * Math.sin(8 * (t - open - 0.3)) * lin(open + 0.3, open + 0.4, t) * (1 - back),
+    chain, open: 0.25 * wide, handle: s2(lin(door - 0.32, door - 0.05, t)) * (1 - s2(lin(dont - 0.05, dont + 0.2, t))), swing: Math.exp(-2 * Math.max(0, t - open - 0.3)) * Math.sin(8 * (t - open - 0.3)) * lin(open + 0.3, open + 0.4, t) * (1 - back),
     hold: lin(s.a + 0.1, door - 0.35, t),
   };
 }
@@ -62,6 +73,56 @@ function drives(t, s) {
   const busy = s2(lin(he - 0.35, he - 0.1, t));
   const others = lin(sud + 0.1, seven + 0.35, t);
   return { rounds, close: lin(s.a, sud, t) * (1 - s2(others)), push: [busy * Math.cos(a), busy * 0.8 * Math.cos(2 * a)], twitch: busy, others, count: lin(seven - 0.15, seven + 0.6, t) };
+}
+
+/** 3.36: he sways at the end of the bed, and on "underneath" he leans out over us and we lie in his visor */
+function overTheBed(t, s) {
+  const [a, name, who] = [s.r('3.36'), said(s, '3.36', 'Evans'), said(s, '3.36', 'underneath')];
+  const over = s2(lin(who - 0.95, who + 0.2, t));
+  return { sway: (0.034 + 0.02 * over) * Math.sin(2.7 * (t - a) + 0.5), over, seen: s2(lin(who - 0.5, who, t)), name: lin(name - 0.2, name + 0.15, t), near: lin(a, s.r('3.37'), t), up: 0.8 + 0.2 * over };
+}
+
+/** 3.37, 3.38: the one on wheels rolls to and fro until the thumb pushes, then it stands. The other one falls into itself */
+function twoPuppets(t, s) {
+  const [a, stop, wheels, freezes] = [s.r('3.37'), said(s, '3.37', 'stop'), said(s, '3.37', 'wheels'), said(s, '3.37', 'freezes')];
+  const [again, walks, falls, on, patient] = [s.r('3.38'), said(s, '3.38', 'walks'), said(s, '3.38', 'collapses'), s.T.G('on', undefined, said(s, '3.38', 'collapses')), said(s, '3.38', 'patient')];
+  const go = s2(lin(wheels - 0.5, again + 0.4, t));
+  const slack = (at, dur) => { const u = lin(at, at + dur, t); return u * u * (1 + 0.12 * Math.sin(9 * Math.max(0, t - at - dur)) * Math.exp(-5 * Math.max(0, t - at - dur))); };
+  const halt = freezes - 0.02; // here it stops dead, in the middle of its way
+  const beat = 5.2 * (Math.min(t, halt) - halt) + 0.35;
+  const jerk = t > halt ? 0.09 * Math.exp(-9 * (t - halt)) * Math.sin(26 * (t - halt)) : 0;
+  return {
+    cam: mix(mix(960, 890, lin(a, wheels, t)), 1640, s2(lin(walks + 0.15, falls - 0.15, t))), zoom: mix(1, 1.04, go),
+    first: { way: lin(stop - 0.45, stop + 0.08, t) * (1 - lin(again - 0.5, again - 0.05, t)), pressed: s2(lin(freezes - 0.12, freezes, t)) },
+    roll: 56 * Math.sin(beat), tilt: t < halt ? 0.05 * Math.sin(beat) : 0.05 * Math.sin(0.35) * Math.exp(-7 * (t - halt)) + jerk,
+    second: { way: lin(again - 0.1, walks - 0.25, t), pressed: s2(lin(walks - 0.05, walks + 0.1, t)) },
+    fold: [slack(falls - 0.05, 0.3), slack(falls + 0.1, 0.36), slack(on - 0.22, 0.42), slack(on + 0.1, 0.45)],
+    wobble: 0.03 * Math.sin(3.1 * t) * (1 - lin(falls - 0.1, falls + 0.3, t)) + 0.05 * Math.sin(7 * (t - walks)) * lin(walks, falls, t) * (1 - lin(falls - 0.1, falls + 0.2, t)),
+    quote: lin(falls - 0.75, falls - 0.1, t), lines: [falls, said(s, '3.38', 'anything'), said(s, '3.38', 'including'), patient - 0.1].map((at) => lin(at - 0.1, at + 0.15, t)), signed: lin(patient + 0.05, patient + 0.35, t),
+  };
+}
+
+/** 3.41, 3.42: on "step aside" the things step aside, one after the other, he doesn't. Then the pole rolls into the gap they left */
+function atHisBed(t, s) {
+  const [step, aside, robot, wheels] = [said(s, '3.41', 'step'), said(s, '3.41', 'aside'), s.r('3.42'), said(s, '3.42', 'wheels')];
+  const off = (at) => 3.6 * lin(at, at + 0.75, t) ** 1.8;
+  return { gone: { slippers: off(step + 0.12), table: off(aside + 0.12), stool: off(aside + 0.36) }, come: lin(robot + 0.05, wheels - 0.1, t), reach: s2(lin(wheels - 0.35, wheels + 0.25, t)), near: s2(lin(robot - 0.4, wheels, t)) };
+}
+/** 3.43 */
+function atHisDoor(t, s) { const wait = said(s, '3.43', 'wait'); return { sag: bk(lin(wait - 0.1, wait + 0.35, t), 2), near: lin(s.r('3.43'), s.r('3.44'), t) }; }
+
+/** 3.44 to 3.47 in one breath: his chest, his hands, his visor. Then we fall back into your garden, and he comes down on it, you in his visor */
+function byNight(t, s) {
+  const [a, controls, hands, full] = [s.r('3.44'), said(s, '3.44', 'controls'), said(s, '3.45', 'strangers'), said(s, '3.45', 'hands')];
+  const [dark, behind, away, falls, you] = [said(s, '3.46', 'one'), said(s, '3.46', 'behind'), s.r('3.47'), said(s, '3.47', 'falls'), said(s, '3.47', 'you')];
+  const tip = 1.42 * Math.sin((Math.PI / 2) * lin(falls + 0.12, you + 0.66, t) ** 1.6); // he comes to rest only when the dark has us
+  return {
+    near: 0.06 * lin(a, hands, t) + 0.94 * s2(lin(hands - 0.75, full - 0.1, t)) + s2(lin(dark - 0.75, behind - 0.15, t)) + 0.05 * lin(behind, away, t),
+    steer: xo(lin(a + 0.95, controls + 0.1, t)), arms: s2(lin(controls + 0.25, hands - 0.15, t)), hands: lin(hands - 0.3, full - 0.05, t), full: lin(hands + 0.1, full + 0.7, t),
+    legs: { amp: 0.5 * (1 - s2(lin(a + 0.2, a + 0.9, t))), ph: 0.5 + 0.5 * lin(a - 0.5, a + 0.9, t) }, leans: s2(lin(dark, away - 0.3, t)),
+    back: s2(lin(away - 0.38, falls + 0.2, t)), lose: s2(lin(falls + 0.03, falls + 0.5, t)), rock: 0.13 * Math.sin(5.6 * (t - falls + 0.1)) * (1 - s2(lin(falls + 0.45, falls + 1.05, t))),
+    tip, seen: s2(lin(you - 0.25, you + 0.15, t)),
+  };
 }
 
 /** 3.14 to 3.18 in one breath: one bell, all bells, all doors, your door */
@@ -93,7 +154,7 @@ function theWall(ctx, t, s) {
   wall.draw(ctx, t);
   if (home > 0.3) {
     const sub = s.r('3.18');
-    youInside(ctx, t, wall.at(0, 0), 1 - lin(sub + 0.2, sub + 0.5, t));
+    youInside(ctx, t, wall.at(0, 0), 1 - lin(sub + 0.2, sub + 0.5, t), s2(lin(0.36, 0.86, home)), wall.at(0, 0, 0.21, 0).x);
     const plate = wall.at(0, 0, 0.6, 0.56);
     subscribe(ctx, t, { x: plate.x, y: plate.y, w: 0.54 * plate.h }, { grow: lin(you - 0.05, you + 0.4, t), near: lin(sub - 0.45, sub + 0.2, t), since: t - sub - 0.24 });
   }
@@ -113,18 +174,12 @@ export default () => [
     },
   },
   {
-    id: '3.04', out: way(0.5, 1.3, (ctx, u, a, b) => outOf(ctx, u, a, b, { from: [960, 540, 540], to: [1328, 322, 74], shape: SHAPES.box(0.578, 1), open: [0, 0.8] })),
+    id: '3.04', out: way(0.5, 1.25, (ctx, u, a, b, t, s) => outOfHisChest(ctx, u, a, b, t, sentAway(t, s))),
     draw(ctx, t, s) { homeInChest(ctx, t, { look: walkIn(t, s), way: 150 * Math.max(0, t - s.a + 1), open: 0.82 }); },
   },
   {
     id: '3.08', out: way(LEAD, RIDE, (ctx, u, a, b) => into(ctx, u, a, b, { from: HIS_SLOT, to: SLOT, open: OPENS, mask: aroundTheCloth })),
-    draw(ctx, t, s) {
-      const [send, away, only, stops] = [said(s, '3.08', 'send'), said(s, '3.08', 'away'), said(s, '3.09', 'only'), said(s, '3.09', 'stops')];
-      sendAway(ctx, t, {
-        point: bk(lin(send - 0.35, send + 0.15, t), 1.3), turn: s2(lin(away - 0.25, away + 0.85, t)), lit: lin(away + 0.1, stops + 0.3, t),
-        chest: 1 - s2(lin(s.a + 0.45, s.a + 0.95, t)), out: 0.55 * lin(away + 0.35, stops, t), jam: 2.4 * lin(stops, stops + 0.05, t) * Math.exp(-2.5 * Math.max(0, t - stops)),
-      });
-    },
+    draw(ctx, t, s) { sendAway(ctx, t, sentAway(t, s)); },
   },
   {
     id: '3.10', out: way(0.5, 1.2, (ctx, u, a, b) => into(ctx, u, a, b, { from: [925, 806, 500], to: [1190, 636, 160], shape: SHAPES.box(9, 0.3), glow: '#ffd08a' })),
@@ -183,7 +238,7 @@ export default () => [
     },
   },
   {
-    id: '3.30', out: way(0.45, 0.95, (ctx, u, a, b) => into(ctx, u, a, b, { from: starAt(3, 0, 1).slice(0, 3), to: LOW_SUN, shape: SHAPES.star, turn: 0.2 * (1 - u), glow: '#ffd97a' })),
+    id: '3.30', out: way(0.45, 0.95, (ctx, u, a, b, t, s) => into(ctx, u, a, b, { from: onVault(starAt(3, 0, 1), lin(s.a, s.b, t)), to: LOW_SUN, shape: SHAPES.star, glow: '#ffd97a' })),
     draw(ctx, t, s) {
       const [locked, law] = [said(s, '3.30', 'locked'), said(s, '3.30', 'law')];
       const turn = wheel(t, s);
@@ -217,51 +272,18 @@ export default () => [
     draw(ctx, t, s) { const half = said(s, '3.35', 'half'); heHangs(ctx, t, { grow: s2(lin(half - 0.6, s.b, t)), near: lin(s.a, s.b, t) }); },
   },
   {
-    id: '3.36', out: way(0.45, 1.2, (ctx, u, a, b) => into(ctx, u, a, b, { from: [914, 154, 97], to: [1192, 178, 62], shape: SHAPES.box(1.7, 20), ride: [0.3, 0.98] })),
-    draw(ctx, t, s) { const [name, who] = [said(s, '3.36', 'Evans'), said(s, '3.36', 'underneath')]; atTheFoot(ctx, t, { sway: (0.025 + 0.03 * lin(who - 0.6, who + 0.5, t)) * Math.sin(2.1 * (t - s.a)), name: lin(name - 0.2, name + 0.15, t), near: lin(s.a, s.b, t) }); },
+    id: '3.36', out: way(0.45, 1.25, (ctx, u, a, b, t, s) => heShrinks(ctx, u, a, b, t, { bed: overTheBed(t, s), puppets: twoPuppets(t, s) })),
+    draw(ctx, t, s) { atTheFoot(ctx, t, overTheBed(t, s)); },
   },
   {
-    id: '3.37', out: way(0.55, 1.1, (ctx, u, a, b) => into(ctx, u, a, b, { from: [850, 800, 125], to: [960, 800, 940], shape: SHAPES.blanket, open: [0.45, 1] })),
-    draw(ctx, t, s) {
-      const [press, stop, wheels, freezes] = [said(s, '3.37', 'Press'), said(s, '3.37', 'stop'), said(s, '3.37', 'wheels'), said(s, '3.37', 'freezes')];
-      const [again, walks, falls, on, patient] = [s.r('3.38'), said(s, '3.38', 'walks'), said(s, '3.38', 'collapses'), s.T.G('on', undefined, said(s, '3.38', 'collapses')), said(s, '3.38', 'patient')];
-      const go = s2(lin(wheels - 0.5, again + 0.4, t));
-      const slack = (at, dur) => { const u = lin(at, at + dur, t); return u * u * (1 + 0.12 * Math.sin(9 * Math.max(0, t - at - dur)) * Math.exp(-5 * Math.max(0, t - at - dur))); };
-      const still = 1 - lin(freezes - 0.55, freezes - 0.4, t);
-      pushPuppets(ctx, t, {
-        cam: mix(mix(960, 890, lin(s.a, wheels, t)), 1640, s2(lin(walks + 0.15, falls - 0.15, t))), zoom: mix(1, 1.04, go),
-        first: { way: lin(s.a - 0.1, press + 0.35, t) * (1 - lin(again - 0.5, again - 0.05, t)), pressed: s2(lin(stop - 0.05, stop + 0.12, t)) },
-        roll: 40 * Math.sin(3.4 * (t - s.a)) * still,
-        second: { way: lin(again - 0.1, walks - 0.25, t), pressed: s2(lin(walks - 0.05, walks + 0.1, t)) },
-        fold: [slack(falls - 0.05, 0.3), slack(falls + 0.1, 0.36), slack(on - 0.22, 0.42), slack(on + 0.1, 0.45)],
-        wobble: 0.03 * Math.sin(3.1 * t) * (1 - lin(falls - 0.1, falls + 0.3, t)) + 0.05 * Math.sin(7 * (t - walks)) * lin(walks, falls, t) * (1 - lin(falls - 0.1, falls + 0.2, t)),
-        quote: lin(falls - 0.75, falls - 0.1, t), lines: [falls, said(s, '3.38', 'anything'), said(s, '3.38', 'including'), patient - 0.1].map((at) => lin(at - 0.1, at + 0.15, t)), signed: lin(patient + 0.05, patient + 0.35, t),
-      });
-    },
+    id: '3.37', out: way(0.6, 0.95, (ctx, u, a, b) => into(ctx, u, a, b, { from: [850, 800, 125], to: [960, 800, 940], shape: SHAPES.blanket, open: [0.45, 1] })),
+    draw(ctx, t, s) { pushPuppets(ctx, t, twoPuppets(t, s)); },
   },
-  { id: '3.39', out: way(0.3, 0.9, (ctx, u, a, b) => gaze(ctx, u, a, b, 1, -0.05)), draw(ctx, t, s) { const [w, p] = [said(s, '3.39', 'Henry'), said(s, '3.39', 'patient')]; const up = s2(lin(w - 0.1, p + 0.1, t)); atTheFoot(ctx, t, { there: 0, shadow: 0.02 + 0.98 * up, dim: up, near: lin(s.a, s.b, t) }); } },
-  { id: '3.40', out: way(0.45, 1.1, (ctx, u, a, b) => gaze(ctx, u, a, b, -1, -0.03)), draw(ctx, t, s) { const [more, twenty] = [said(s, '3.40', 'more'), said(s, '3.40', 'twenty')]; const turns = [s.a + 0.35, more - 0.12, twenty + 0.05]; sameCeiling(ctx, t, { which: turns.reduce((sum, at) => sum + lin(at, at + 0.52, t), 0), words: lin(more - 0.1, more + 0.3, t), near: lin(s.a, s.b, t) }); } },
-  {
-    id: '3.41', out: way(0.62, 1.0, (ctx, u, a, b) => into(ctx, u, a, b, { from: [240, 440, 165], to: [850, 440, 390], shape: SHAPES.box(1, 1.7) })),
-    draw(ctx, t, s) {
-      const [step, aside, robot, wheels] = [said(s, '3.41', 'step'), said(s, '3.41', 'aside'), s.r('3.42'), said(s, '3.42', 'wheels')];
-      const off = (at) => 3.6 * lin(at, at + 0.75, t) ** 1.8;
-      besideHim(ctx, t, { gone: { slippers: off(step - 0.35), table: off(step - 0.1), stool: off(aside - 0.2) }, come: lin(robot + 0.05, wheels - 0.1, t), reach: s2(lin(wheels - 0.35, wheels + 0.35, t)), near: s2(lin(robot - 0.4, wheels, t)) });
-    },
-  },
-  { id: '3.43', out: way(0.3, 1.1, (ctx, u, a, b) => into(ctx, u, a, b, { from: [STAND.x, 460, 330], to: [690, 760, 150], open: [0.12, 0.9], mask: (g, o) => g.rect(-40, -40, W + 80, (H + 80) * s2(o)) })), draw(ctx, t, s) { const wait = said(s, '3.43', 'wait'); legsCanWait(ctx, t, { sag: bk(lin(wait - 0.1, wait + 0.35, t), 2), near: lin(s.a, s.b, t) }); } },
-  {
-    id: '3.44', out: way(0.3, 1.1, (ctx, u, a, b) => blackIsTheDoor(ctx, u, a, b, [880, 470])),
-    draw(ctx, t, s) {
-      const [controls, hands, full, dark, behind, falls, second, you] = [said(s, '3.44', 'controls'), said(s, '3.45', 'strangers'), said(s, '3.45', 'hands'), said(s, '3.46', 'one'), said(s, '3.46', 'behind'), said(s, '3.47', 'falls'), said(s, '3.47', 'on'), said(s, '3.47', 'you')];
-      const away = s.r('3.47');
-      fullOfStrangers(ctx, t, {
-        near: 0.06 * lin(s.a, hands, t) + 0.94 * s2(lin(hands - 0.75, full - 0.1, t)) + s2(lin(dark - 0.75, behind - 0.15, t)) + 0.05 * lin(behind, away, t),
-        steer: xo(lin(s.a + 0.95, controls + 0.1, t)), arms: s2(lin(controls + 0.25, hands - 0.15, t)), hands: lin(hands - 0.3, full - 0.05, t), full: lin(hands + 0.1, full + 0.7, t),
-        legs: { amp: 0.5 * (1 - s2(lin(s.a + 0.2, s.a + 0.9, t))), ph: 0.5 + 0.5 * lin(s.a - 0.5, s.a + 0.9, t) }, leans: s2(lin(dark, away, t)), back: s2(lin(away - 0.1, falls + 0.05, t)), tip: 1.335 * Math.sin((Math.PI / 2) * lin(falls - 0.05, you + 0.72, t) ** 1.85), // he comes to rest only when the dark has us
-      });
-    },
-  },
+  { id: '3.39', out: way(0.2, 0.9, (ctx, u, a, b) => gaze(ctx, u, a, b, 1, -0.05)), draw(ctx, t, s) { const [w, p] = [said(s, '3.39', 'Henry'), said(s, '3.39', 'patient')]; const up = lin(w - 0.1, p + 0.04, t) ** 2; atTheFoot(ctx, t, { there: false, shadow: 0.02 + 0.98 * up, dim: up, near: lin(s.a, s.b, t) }); } },
+  { id: '3.40', out: way(0.5, 1.0, (ctx, u, a, b) => gaze(ctx, u, a, b, -1, -0.03)), draw(ctx, t, s) { const [more, twenty] = [said(s, '3.40', 'more'), said(s, '3.40', 'twenty')]; const turns = [s.a + 0.45, more - 0.03, twenty + 0.13]; sameCeiling(ctx, t, { which: turns.reduce((sum, at) => sum + lin(at, at + 0.47, t), 0), words: lin(more - 0.1, more + 0.3, t), near: lin(s.a, s.b, t) }); } },
+  { id: '3.41', out: way(0.7, 0.95, (ctx, u, a, b, t, s) => toHisDoor(ctx, u, a, b, t, { bed: atHisBed(t, s), door: atHisDoor(t, s) })), draw(ctx, t, s) { besideHim(ctx, t, atHisBed(t, s)); } },
+  { id: '3.43', out: way(0.3, 1.1, (ctx, u, a, b, t, s) => nightFalls(ctx, u, a, b, t, { door: atHisDoor(t, s), night: byNight(t, s) })), draw(ctx, t, s) { legsCanWait(ctx, t, atHisDoor(t, s)); } },
+  { id: '3.44', out: way(0.3, 1.1, (ctx, u, a, b) => blackIsTheDoor(ctx, u, a, b, [995, 544])), draw(ctx, t, s) { fullOfStrangers(ctx, t, byNight(t, s)); } },
   {
     id: '3.48',
     draw(ctx, t, s) { const [open, door] = [said(s, '3.48', 'open'), said(s, '3.48', 'door')]; whyOpen(ctx, t, { up: s2(lin(s.a + 0.3, open - 0.05, t)), out: lin(door + 0.95, door + 1.65, t), dark: s2(lin(door + 1.35, s.a + 3.6, t)) }); },

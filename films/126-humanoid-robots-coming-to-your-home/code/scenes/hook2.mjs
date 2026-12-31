@@ -1,6 +1,6 @@
 // Hook, second half: H.11 to H.22. He is not broken, he lost his human, and that human has seen your home.
 import { art, at, clamp, dress, flatLook, form, glide, H, halo, limb, lin, mix, mixHex, openInto, orb, orbIn, osc, P, personF, personS, rgba, s2, scaled, sh, spring, type, vignette, W, withUnit } from '../../../../bausatz/index.mjs';
-import { hand, handAt, mixPose, POSE as POSE_OF } from '../lib/hands.mjs';
+import { aim, hand, handAt, mixPose, POSE as POSE_OF } from '../lib/hands.mjs';
 import { microphone } from '../lib/hands_props.mjs';
 import { corridor, frontDoor } from '../lib/home.mjs';
 import { messyBed } from '../lib/hook_bed.mjs';
@@ -227,8 +227,8 @@ function below(ctx, t, s, { fall = 1, walls = 1, wood = 0 } = {}) {
   };
   dollHouse(ctx, world, {
     walls, wood,
-    you: (c) => { const [px, py, k] = world.at(-196, 0, 170); personF(c, px, py, 215 * k * mix(0.05, 1, walls), { t, ...WHO.you, arms: 'down', l: 0.4, r: 1 }); },
-    him: (c) => giant(c, x, y, h * mix(0.05, 1, walls), him),
+    you: walls < 1 ? null : (c) => { const [px, py, k] = world.at(-196, 0, 170); personF(c, px, py, 215 * k, { t, ...WHO.you, arms: 'down', l: 0.4, r: 1 }); }, // behind him, so he may not flit across the floor before
+    him: (c) => { if (walls > 0.012) giant(c, x, y, h * walls, him); }, // he grows out of the floor with the walls
   });
   return giantAt(x, y, h, him).back;
 }
@@ -361,7 +361,18 @@ function corridorAt(ctx, t) {
   halo(ctx, 420, 430, 330, '#6f95ff', 0.2);
   halo(ctx, SLIT.x + 130, SLIT.y1 + 60, 260, P.amber, 0.2 + 0.14 * breath, { flat: 0.4 });
 }
-/** The two hands bring the goggles up and put them on us */
+/** How a hand of light holds one end of the goggles, sign −1 left, 1 right: the thumb on the rim in front, the fingers behind it, both glasses stay free */
+const HOLDS = { ...POSE_OF.grip, index: [2, 40, 50, 30], middle: [0, 50, 60, 30], ring: [-2, 54, 64, 34], little: [-4, 54, 66, 34], thumb: [23, 47, 10, 16, 12] };
+const holding = (x, y, size, apart) => [-1, 1].map((sign) => {
+  const long = 0.86 * size;
+  const options = {
+    side: sign < 0 ? 'left' : 'right', pose: HOLDS, yaw: 70, pitch: -55, roll: -25 * sign, elbow: [x + sign * 1.05 * size, y + 2.1 * size],
+    grip: { at: [30, -110, 120], pinch: 0, flat: 1, way: [1, 0, 0], front: [0, 0, 1], casts: [] }, l: sign < 0 ? 0.2 : 1, r: sign < 0 ? 1 : 0.2, top: 0.6, shade: 0.8,
+  };
+  const [px, py] = aim([x + sign * apart * size, y + 0.05 * size], 'grip', long, options);
+  return { sign, x: px, y: py, size: long, fade: [-0.1, 0.6], options };
+});
+/** The hands sink out of the picture and come back with the goggles, up to our eyes */
 const putThemOn = {
   k: 'fn', lead: 0.2, dur: 0.92,
   fn(ctx, u, before, after, t, s) {
@@ -369,21 +380,21 @@ const putThemOn = {
     const near = s2(u) ** 1.25;
     const size = Math.exp(mix(Math.log(760), Math.log(2060), near));
     const [x, y] = [960, mix(1480, GOGGLES.y, s2(lin(0, 0.86, u)))];
-    const away = lin(0.62, 1, u);
     const back = below(ctx, t, s);
-    const reach = s2(lin(0, 0.3, u));
-    const list = gloves(t, s, 1).map((one, i) => {
-      const side = i ? 1 : -1;
-      const held = { x: x + side * (0.5 * size + 60) + side * 900 * away ** 2, y: y + 0.24 * size + 500 * away ** 2, size: one.size * (1 + 0.55 * near) };
-      return { x: mix(one.x, held.x, reach), y: mix(one.y, held.y, reach), size: mix(one.size, held.size, reach), fade: one.fade, options: { ...one.options, pose: mixPose(one.options.pose, POSE_OF.relaxed, reach), roll: mix(one.options.roll, -side * 34, reach), elbow: one.options.elbow.map((value, k) => mix(value, k ? 2300 : held.x + side * 660, reach)) } };
-    });
-    if (u < 0.3) strings(ctx, t, s, list, back, 1 - s2(lin(0, 0.28, u)));
-    if (u <= 0.12) lightHands(ctx, list);
-    // your bath goes dark behind them: the frame is a thing in the light of these hands, nothing shows through its notch
-    halo(ctx, x, y, 1.25 * size, '#0b1136', 0.97 * s2(lin(0.04, 0.42, u)), { op: 'source-over', grain: 0.5 });
-    if (u > 0.3) form(ctx, [[0, 0], [W, 0], [W, H], [0, H]], rgba('#0b1136', s2(lin(0.3, 0.75, u))));
-    goggles(ctx, x, y, size, { ...WORN, hands: 1 - s2(lin(0.05, 0.75, away)), turn: -26 * (1 - lin(0, 0.8, u)) });
-    if (u > 0.12 && away < 1) lightHands(ctx, list, { glow: 1 - 0.6 * lin(0.12, 0.6, u) }); // their fingers lie over the frame
+    const sunk = s2(lin(0, 0.3, u));
+    if (sunk < 1) {
+      const list = gloves(t, s, 1).map((one, i) => ({ ...one, x: mix(one.x, 960 + (i ? 1 : -1) * 470, sunk), y: mix(one.y, 1720, sunk) }));
+      strings(ctx, t, s, list, back, 1 - s2(lin(0, 0.28, u)));
+      lightHands(ctx, list);
+    }
+    const night = s2(lin(0.08, 0.68, u)); // the light goes out over your bath while the frame comes up in front of it
+    if (night > 0) form(ctx, [[0, 0], [W, 0], [W, H], [0, H]], rgba('#0b1136', night));
+    const far = 1 - lin(0.55, 0.95, u); // their shine stays outside when it lies before our eyes
+    const held = u > 0.2 && u < 0.97 ? holding(x, y, size, 0.62 + 0.3 * s2(lin(0.66, 0.96, u))) : [];
+    lightHands(ctx, held, { glow: 0.45 * far, only: 'behind' });
+    goggles(ctx, x, y, size, { ...WORN, turn: -26 * (1 - lin(0, 0.8, u)) });
+    for (const { sign } of held) halo(ctx, x + sign * 0.5 * size, y - 0.02 * size, 0.24 * size, '#f0a878', 0.4 * far); // and lies on both ends of the frame
+    lightHands(ctx, held, { glow: 0.6 * far, only: 'before' });
   },
 };
 
@@ -557,7 +568,7 @@ function reporter(ctx, t, s) {
   const near = h / 7600; // the hand is nearer to us than the wall
   // from the foam of the microphone to the grille it is a hand's breadth, on "asked" half of it
   const [x, y] = [x0 + (-502 + 32 * lean) * near + mix(-820, 0, came) + osc(t, 5, 2), middle + (168 - 14 * lean) * near + mix(900, 0, came) + osc(t, 5, 5)];
-  hand(ctx, x, y, 600 * near, { side: 'left', look: SLATE, pose: POSE_OF.mic, holds: microphone.held(), yaw: 20, roll: 112, elbow: [x - 900 * near, y + 640 * near], l: 0.15, r: 1, shade: 0.8, t });
+  hand(ctx, x, y, 600 * near, { side: 'left', look: SLATE, pose: POSE_OF.mic, holds: microphone.held({ round: true }), yaw: 20, roll: 112, elbow: [x - 900 * near, y + 640 * near], l: 0.15, r: 1, shade: 0.8, t });
   halo(ctx, (x0 + x1) / 2, middle, 330 * near, P.amber, 0.38 * waiting(t, s)); // the waiting loudspeaker shines on the foam
 }
 /** Where the fog clings to him longest: his body in billows, in his units */

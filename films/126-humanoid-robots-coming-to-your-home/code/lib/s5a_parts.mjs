@@ -186,36 +186,20 @@ function lampOnTheWalls(ctx, S) {
   wall(0.6, [[curtain, skirting, back], [curtain, ceiling, back], [right, ceiling, back], [right, skirting, back]]);
   wall(1, [[right, 0, back], [right, ceiling, back], [right, ceiling, near], [right, 0, near]]);
 }
-/** The same man in his bed and on the screen: he wears his glasses here too, as in part 4b. head = at.head of the room */
-function hisGlasses(ctx, { x, y, k }, nod) {
-  scaled(ctx, x, y, k / 100, (c) => {
-    c.rotate(-0.24 - 0.16 * nod); // as his head lies in henry.mjs
-    c.strokeStyle = '#2a1c4a';
-    c.lineWidth = 1.2;
-    c.beginPath();
-    c.ellipse(-7, -1.6, 4.2, 4.6, 0, 0, 7);
-    c.moveTo(-11.9, -1.8);
-    c.ellipse(-13.4, -1.8, 1.5, 4.2, 0, 0, 7);
-    c.moveTo(-2.8, -2.4);
-    c.lineTo(3, -1.6);
-    c.stroke();
-  });
-}
 /**
  * 5.01 to 5.04, one room. seen 0..1 = the light reaches the shell of a robot, near 0..1 = he comes closer · off = five shares, how far each piece is pulled away · room 0..1 = the room comes out of the dark
  * way 0..1 = the camera goes to the cave · open = the curtain, roll 0..1 = the pole rolls in, warm = light in the cave
  */
 export function bedside(ctx, t, { seen = 0, near = 0, off = [0, 0, 0, 0, 0], room = 0, way = 0, open = 0, roll = 0, warm = 0 } = {}) {
   const cam = betweenViews(AT_LAMP, AT_CAVE, way);
-  const place = henryRoom({ view: cam, hour: 0.32, nod: 0.5 * way });
-  const { cave: spot, lamp, hand, head } = place.at;
+  const place = henryRoom({ view: cam, hour: 0.32, nod: 0.5 * way, neat: true });
+  const { cave: spot, lamp, hand } = place.at;
   const k = spot.k / 100;
   const door = { x: (spot.x0 + spot.x1) / 2, y: spot.y };
   if (room > 0) {
     place.back(ctx, t);
     lampOnTheWalls(ctx, place.S);
     place.bed(ctx, t);
-    hisGlasses(ctx, head, 0.5 * way);
     const tall = 142 * k; // the pole, then the girl in front of it at the curtain
     const at = { x: mix(door.x + 330 * k, door.x + 2 * k, roll), y: mix(door.y + 46 * k, door.y - 1 * k, s2(lin(0, 0.7, roll))) };
     const rolling = Math.sin(Math.PI * clamp(roll));

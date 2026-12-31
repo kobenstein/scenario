@@ -52,7 +52,7 @@ export function doorOn(c, at, { seam = 1, open = 0, hinge = 'right', handle = 0,
     const outer = angle < Math.PI / 2 ? 1 : -1; // beyond a right angle we see the back of the leaf
     const onLeaf = (u, v, out = 0) => near(side * (HALF - u * cos + outer * out * sin), HIGH - v, u * sin + outer * out * cos);
     const toned = (dark, base, lit, share) => [dark, base, lit].map((colour, i) => mixHex(mixHex(tone.base, [tone.dark, tone.base, tone.light][i], 0.8 * relief), colour, share));
-    leaf(c, onLeaf, { blue: toned(DOOR.dark, DOOR.base, DOOR.lit, blue), brass: toned(P.g4, P.g3, P.g1, brass), handle, lever, lamp: open > 0.05 ? light : 0 });
+    leaf(c, onLeaf, { blue: toned(DOOR.dark, DOOR.base, DOOR.lit, blue), brass: toned(P.g4, P.g3, P.g1, brass), handle, lever, lamp: light * s2(lin(0.02, 0.3, open)) });
     if (light > 0) gap(c, flat, near, { light: light * blue, shoes, open });
     c.restore();
   }
@@ -134,6 +134,7 @@ function opening(flat, { light, inside, open }) {
     const [w, h] = [W, 2 * HIGH + GAP];
     form(c, [[-w / 2, -h], [w / 2, -h], [w / 2, 0], [-w / 2, 0]], mixHex('#0b1030', P.g1, light), sh(0, 0, 0, -0.7 * h, P.g0, 0.9 * light), (q) => {
       if (open <= 0) return;
+      q.globalAlpha *= s2(lin(0, 0.12, open)); // behind the first gap the room comes out of the dark
       if (inside) inside(q, { w, h });
       else room(q, w, h, light);
     });
@@ -141,7 +142,7 @@ function opening(flat, { light, inside, open }) {
 }
 /** A small warm room: ceiling, back wall, the first steps of a staircase */
 function room(c, w, h, light) {
-  const shade = (colour, share) => mixHex(P.g1, colour, share * light);
+  const shade = (colour, share) => mixHex('#0b1030', mixHex(P.g1, colour, share), light); // without light it is as dark as the ground of the opening
   form(c, [[-w / 2, -h], [w / 2, -h], [w / 2, -0.62 * h], [-w / 2, -0.84 * h]], shade(P.g2, 1), sh(w / 2, 0, -w * 0.2, 0, P.g3, 0.35 * light));
   form(c, [[w * 0.06, -0.12 * h], [w / 2, -0.12 * h], [w / 2, -0.06 * h], [w * 0.06, -0.06 * h]], shade(P.g2, 0.75));
   form(c, [[-w * 0.08, -0.06 * h], [w / 2, -0.06 * h], [w / 2, 0], [-w * 0.08, 0]], shade(P.g2, 1), sh(w / 2, 0, 0, 0, P.g3, 0.5 * light));

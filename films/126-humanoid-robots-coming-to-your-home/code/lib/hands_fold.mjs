@@ -49,9 +49,9 @@ export function foldAndPat(ctx, x, y, w, t, { robot = 0, look = WHO.brian.look, 
   const holding = free < 0.02;
   if (holding) either(ctx, rx, ry, size, { ...right, only: 'behind' }, robot);
   towelFold(ctx, x, y, w, u, lying);
-  const shadow = (hx, hy, options, gap) => {
+  const shadow = (hx, hy, options, gap, there = 1) => {
     ctx.save();
-    ctx.globalAlpha *= mix(0.42, 0.16, clamp(gap)) * (shade / 0.8);
+    ctx.globalAlpha *= mix(0.42, 0.16, clamp(gap)) * (shade / 0.8) * there;
     form(ctx, at.face, null, (c) => form(c, handPath(hx - 0.02 * w, hy + (0.022 + 0.1 * gap) * w, size, { ...options, ...(robot >= 0.5 ? { kind: 'robot' } : {}) }), '#7a4a6c'));
     ctx.restore();
   };
@@ -59,7 +59,7 @@ export function foldAndPat(ctx, x, y, w, t, { robot = 0, look = WHO.brian.look, 
     shadow(lx, ly, left, 0.6 * away);
     either(ctx, lx, ly, size, left, robot);
   }
-  if (!holding) shadow(rx, ry, right, high * free);
+  if (!holding) shadow(rx, ry, right, high * free, s2(lin(0.02, 0.3, free))); // it grows with the way of the hand: it must not be there from one picture to the next
   if (freeHand && !holding) freeHand(rx, ry, size, robot >= 1 ? { ...right, kind: 'robot' } : right);
   else either(ctx, rx, ry, size, holding ? { ...right, only: 'before' } : right, robot);
 }
