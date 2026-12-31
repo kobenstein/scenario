@@ -123,6 +123,10 @@ Neu heißt hier immer: eine Option, ohne die alles aussieht wie vorher.
 - Die Zeichenfläche verliert manchmal für ein einziges Bild den inneren von zwei verschachtelten `clip()`, dann ist eine Fläche falsch gefüllt. Figuren in Rahmen, Fenstern und Spiegeln zuerst auf eine eigene Seite (`framed`, `onItsPage`). Suchen mit `/tmp/claude-0/f126/s3/blitz.py film.mp4 <Start>`.
 - Der häufigste Grund für einen Helligkeitssprung an der Naht ist die fehlende Vignette in einem der beiden Bilder (`cornered`).
 - Kleines, das in einem Bild da ist und im nächsten fehlt, finden `pruefen.mjs` und `pruefen.py` nicht. Dafür `plopp.py`, `plopp3.py` in `/tmp/claude-0/f126/kritik/s2a-r1/` und `zurueck.py`, `einmal.py` in `/tmp/claude-0/f126/kritik/s1a-r1/ansicht/`.
+- `z.rect()` und danach `z.arc()` ohne `moveTo` zieht einen Keil. Durchsichtige Striche aus Einzelstücken bekommen Perlen, wo sie sich überdecken: `ribbon()` in `lib/hook2_parts.mjs`.
+- Was wegfliegt und wieder ansetzt, muss in Ort und Größe genau zum festen Teil passen. `film.mjs` vergrößert jedes Bild ein wenig: Koordinaten aus `at` nehmen, nicht aus einem Standbild ablesen. Eine Kamerafahrt gehört in `asOne`.
+- Eine Option, die erst ab einem Schwellenwert etwas zeichnet (`open > 0.05 ? light : 0`, `if (!holding) shadow(…)`), lässt es aufblitzen. Immer über eine kurze Strecke einblenden.
+- Vorschauen nur mit gleich kodierten Vorschauen vergleichen. Stückweise gerenderte Vorschauen an ganzen Bildnummern schneiden, sonst laufen sie um einige Bilder weg.
 
 **Im Bild: Das haben die Kritiker in jedem Teil beanstandet. Geh deine Bilder damit durch, bevor du abgibst.**
 1. **Übergang als Doppelbild.** Zwei Räume liegen durchsichtig übereinander, ein Mensch oder der Riese steht als Geist da. Richtig: Ein Ding aus dem alten Bild wächst, klappt, dreht sich oder wird weggezogen und deckt dabei immer. Oder die Kamera fährt wirklich dorthin.

@@ -40,8 +40,16 @@ Was davor nicht mitgeschrieben wurde, steht als „nicht erfasst“. Die ersten 
 | Station 2b (2.29 bis 2.69) | Bau-Agent | Opus 5.6 | high | 356.632 |
 | Station 3 (3.01 bis 3.48) | Bau-Agent | Opus 5.6 | high | 248.681 |
 | Station 4a (4.01 bis 4.47) | Bau-Agent | Opus 5.6 | high | 335.699 |
+| Hook, Kritik Runde 3, mit Ausbessern | Kritiker | Opus 5.6 | max | 291.736 |
+| Station 2b, Kritik Runde 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 232.136 |
+| Station 3, Kritik Runde 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 324.732 |
+| Station 4a, Kritik Runde 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 322.633 |
+| Station 4b (4.48 bis 4.82) | Bau-Agent | Opus 5.6 | high | 330.333 |
+| Station 5a (5.01 bis 5.29) | Bau-Agent | Opus 5.6 | high | 329.919 |
+| Station 5b mit Endbild (5.30 bis Schluss) | Bau-Agent | Opus 5.6 | high | 352.077 |
+| Ton: Mischung, Untertitel, Geräusche bis 4a | Ton-Agent | Opus 5.6 | high | 253.759 |
 
-Hauptsitzung seit 24.12., etwa 11:47 Wien auf Denkstufe max. Die Agenten vom 30. und 31.12. haben ihr Modell im Bericht genannt: claude-opus-5-6.
+Hauptsitzung seit 24.12., etwa 11:47 Wien auf Denkstufe max. Die Agenten vom 30. und 31.12. haben ihr Modell im Bericht genannt: claude-opus-5-6. Bei den acht Agenten vom Nachmittag des 31.12. zählt der Verbrauch nur ab dem letzten Neustart der Umgebung, tatsächlich war es mehr.
 
 ## Übernommener Code
 

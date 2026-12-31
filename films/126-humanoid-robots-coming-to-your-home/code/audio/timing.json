@@ -4,41 +4,41 @@
 {
 "take": "t03",
 "question_end": 149.29,
-"studio_time": 149.59,
+"studio_time": 151.1,
 "air_after": 1.79,
-"studio_tc": "2:29:18",
+"studio_tc": "2:31:03",
 "question": "How come you didn't know?"
 },
 {
 "take": "t06",
 "question_end": 272.74,
-"studio_time": 273.04,
+"studio_time": 274.567,
 "air_after": 1.8,
-"studio_tc": "4:33:01",
+"studio_tc": "4:34:17",
 "question": "So whose hands are they?"
 },
 {
 "take": "t09",
 "question_end": 483.41,
-"studio_time": 483.71,
+"studio_time": 485.233,
 "air_after": 1.82,
-"studio_tc": "8:03:21",
+"studio_tc": "8:05:07",
 "question": "What leaves with the robot?"
 },
 {
 "take": "t13",
 "question_end": 609.77,
-"studio_time": 610.07,
+"studio_time": 611.6,
 "air_after": 1.81,
-"studio_tc": "10:10:02",
+"studio_tc": "10:11:18",
 "question": "Why on earth would you open the door?"
 },
 {
 "take": "t17",
 "question_end": 785.57,
-"studio_time": 785.87,
+"studio_time": 787.4,
 "air_after": 1.83,
-"studio_tc": "13:05:26",
+"studio_tc": "13:07:12",
 "question": "But how would you know there's a person in there, and not just a clever toy?"
 }
 ],

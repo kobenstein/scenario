@@ -56,7 +56,7 @@ Immer über `"use"`, dann klingen sie jedes Mal gleich (`SIGNS` in `render.py`):
 
 ## Werbemarken
 
-Vor dem Bildschnitt ist es wirklich still. Die Marke gehört in diese Fenster, `studio_time` aus `timing.json` fällt noch in die ausklingende Musik:
+Vor dem Bildschnitt ist es wirklich still. `studio_time` in `timing.json` ist von Hand auf das erste Bild nach dem Schnitt gesetzt (2:31:03 · 4:34:17 · 8:05:07 · 10:11:18 · 13:07:12), denn die alte Rechnung aus `build_vo.py` (Ende der Frage + 0,3 s) fiel noch in die ausklingende Musik. Still ist es hier:
 
 | vor | still von | bis |
 |---|---|---|
