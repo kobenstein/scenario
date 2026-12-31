@@ -1,6 +1,6 @@
 # Film #130 „I Gave 3 AIs $1 Trillion a Year to Fix the Planet“
 
-**Stand 31.12.2026, Konto B: fertig, hochgeladen und eingeplant.** Video `gdw8_MwWLrk`, Fr 1.1.2027, 17:00 Uhr Wien, 19:32 lang. Studio ist eingestellt ([studio-auftrag.md](../../verpackung/studio-auftrag.md)). Offen: Kurs-Kommentar und Prüfung nach dem Start. Master `f130-one-trillion-planet-master-2026-12-31.mp4`, 4.276.226.036 Bytes, sha256 `19c684fcd468a5e4f8e7970d105a9bb131a3000a7df821c4ed5fcda0390196ab`.
+**Stand 31.12.2026, Konto B: fertig, hochgeladen und eingeplant.** Video `gdw8_MwWLrk`, Fr 1.1.2027, 17:00 Uhr Wien, 19:32 lang. Studio ist eingestellt ([studio-auftrag.md](../../verpackung/studio-auftrag.md)). Offen: Kurs-Kommentar und Prüfung nach dem Start. Master `f130-one-trillion-planet-master-2026-12-31.mp4`, 4.276.226.036 Bytes, sha256 `19c684fcd468a5e4f8e7970d105a9bb131a3000a7df821c4ed5fcda0390196ab`. Sicherung: Der Film liegt im Drive-Ordner „#130 …/1 Film“ am MacBook, wird aber nicht hochgeladen, weil der Google-Speicher voll ist (31.12., 20:20 Uhr). Zweite Kopie in Stücken im Projektordner von Konto B, `film-130/drive-teile/`.
 
 **Gelernt beim Endrender:** Liegt der Vorlauf eines Clips (`NEAR`) über dem Rand in `tools/cloud_render.mjs`, bricht der Render mit „no frames of clip“ ab. Nach dem Einsetzen von Clips immer zuerst `python3 bausatz/shotliste.py`, sonst laufen die Bilder bis zu 2,8 Sekunden zu früh.
 
