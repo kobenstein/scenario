@@ -264,7 +264,7 @@ export default (T) => [
       ownDoor(ctx, t, doorAt(t, s));
     },
     out: {
-      k: 'fn', lead: 0.85, dur: 2,
+      k: 'fn', lead: 0.95, dur: 2.6,
       fn(ctx, u, before, after, t, s) { // the cross of the screw stands as it stood, then the wheel rolls back
         const push = shelfPush(t, s);
         const [x, y, r] = SHELF.wheel;
@@ -367,10 +367,10 @@ export default (T) => [
       carpet(ctx, t, s);
     },
     out: { // the towel falls over us, the sun is still on it
-      k: 'fn', lead: 0.45, dur: 1.15,
+      k: 'fn', lead: 0.45, dur: 1.6,
       fn(ctx, u, before, after, t, s) {
         before(ctx);
-        underTheTowel(ctx, t, { x: 2400, up: (H + 60) * (1 - s2(lin(0, 0.8, u))) + 40 * Math.sin(Math.PI * lin(0.7, 1, u)), she: s2(lin(0.45, 1, u)) });
+        underTheTowel(ctx, t, { x: 3400, up: (H + 60) * (1 - s2(lin(0, 0.58, u))) + 40 * Math.sin(Math.PI * lin(0.5, 0.75, u)), pan: 900 * (1 - s2(lin(0.24, 1, u))) });
       },
     },
   },
@@ -389,7 +389,7 @@ export default (T) => [
       k: 'fn', lead: 0.4, dur: 1.05,
       fn(ctx, u, before, after, t, s) {
         after(ctx);
-        underTheTowel(ctx, t, { x: 1330, look: 0.5, up: (H + 60 - 150) * s2(lin(0.04, 1, u)), she: 1 - s2(lin(0.1, 0.8, u)) });
+        underTheTowel(ctx, t, { x: 1330, look: 0.5, up: (H + 60 - 150) * s2(lin(0.04, 1, u)), past: lin(0, 0.85, u) ** 1.7 });
       },
     },
   },

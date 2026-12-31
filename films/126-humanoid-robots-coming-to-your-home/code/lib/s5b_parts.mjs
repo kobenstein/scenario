@@ -53,15 +53,18 @@ const nightSky = () => still('night sky', (c) => {
   const chance = prng(8);
   for (let i = 0; i < 90; i++) form(c, (q) => q.arc(W * chance(), 620 * chance() ** 1.4, mix(0.9, 2.4, chance() ** 3), 0, 7), rgba('#e4e6ff', 0.25 + 0.65 * chance()));
 });
-/** What hung on the hands of somebody: goggles and two gloves, empty. at = the nail, size = width of the goggles, swing in radians */
-function leftBehind(ctx, at, size, swing, light) {
-  ctx.save();
-  ctx.translate(...at);
-  ctx.rotate(swing);
-  worn(ctx, 0, 1.46 * size, 0.95 * size, { way: 'nail', sway: swing * 46, ...light });
-  goggles(ctx, 0, 0.95 * size, size, { big: true, strap: 'hung', ...light });
-  ctx.restore();
-}
+/** What hung on the hands of somebody: goggles and two gloves, empty. at = the nail, size = width of the goggles, swing in radians, warm 0..1 = the light of your window falls on them */
+const leftBehind = (ctx, at, size, swing, warm, light) => onItsPage(ctx, (c) => {
+  c.save();
+  c.translate(...at);
+  c.rotate(swing);
+  worn(c, 0, 1.46 * size, 0.95 * size, { way: 'nail', sway: swing * 46, ...light });
+  goggles(c, 0, 0.95 * size, size, { big: true, strap: 'hung', ...light });
+  c.restore();
+  c.globalCompositeOperation = 'source-atop';
+  const x = at[0] - (Math.sin(swing) + 0.5) * size;
+  for (const [reach, share] of [[0.12, 0.75], [0.46, 0.4]]) sh(x, 0, x + reach * size, 0, '#ffdfa6', share * warm)(c);
+});
 /**
  * level 0..1 = the cyan stands so high in him · grown 0..1 = the land falls away under him: roof, hill, stars · dive 0..1 = the camera falls down to his sock (5.31), a true way through the same land
  * swing = radians · line 0..1 = the thread: at first it is still a chain, and somebody else draws it · things = what hangs on it
@@ -124,7 +127,7 @@ function nobodyThread(ctx, t, { level = 0, grown = 0, dive = 0, swing = 0, line 
     form(c, (q) => q.arc(...top, 9 * small, 0, 7), '#10143f', sh(top[0] - 9, top[1] - 9, top[0] + 4, top[1] + 4, '#8d92d6', 0.9));
     thread(c, top, [x, y], { glow: 0.25, slack: 0, width: 4.4 * small });
   });
-  if (things) leftBehind(ctx, [x, y], 216 * small, swing * 1.25, { ...HUNG, r: mix(0.4, 1, level) });
+  if (things) leftBehind(ctx, [x, y], 216 * small, swing * 1.25, 1 - 0.6 * grown, { ...HUNG, r: mix(0.4, 1, level) });
 }
 /** The things on the thread swing on for a while, seconds since they came down */
 export const pendulum = (since) => (since < 0 ? 0 : 0.2 * Math.exp(-0.16 * since) * Math.sin(2.35 * since) + 0.02 * Math.sin(0.9 * since));
@@ -372,18 +375,18 @@ const KIT = { x: 1120, y: 600, w: 1560 };
 const BUILT = { x: 520, h: 3050, door: 632 }; // he stands on the left, the middle of his little door lies at (x, door)
 const TAG = { x: BUILT.x, y: BUILT.door + 6, k: 0.98 };
 const builtHim = (t) => ({ t, l: 1, r: 0.45, shade: 0.6, light: '#ffe2b0', only: ['torso', 'head', 'left', 'right'], chest: { seam: 1, light: 0.75 } });
-/** Where he stands so that his little door is at BUILT, and the spot of the empty tag in the frame */
-const doorOnHim = () => memo('s5b door on him', () => { const at = giantAt(0, 0, BUILT.h, { ...builtHim(0), only: undefined }).chest; return [BUILT.x - at.x, BUILT.door - at.y]; });
+/** Where he stands if he is h high and his little door is at [x, y] */
+const standsAt = ([x, y], h) => { const { chest } = giantAt(0, 0, h, builtHim(0)); return [x - chest.x, y - chest.y]; };
 /**
  * come 0..1 = the camera has gone over to his chest and the frame has slid in · snip 0..1 = the tag comes off its rods · fly 0..1 = it goes over to the door · away 0..1 = the frame drops out of the picture · since = seconds since it clicked in
- * eyes = [seconds since the left, the right one sat down], glow 0..1 · back(c) = what stands behind him
+ * eyes = [seconds since the left, the right one sat down], glow 0..1 · door = where his little door is, h = how high he is
  */
-export function fifthPart(ctx, t, { frame = 1, snip = 0, fly = 0, away = 0, since = -1, eyes = [-1, -1], glow = 0, near = 0 }) {
-  placed(ctx, [mix(960, 960, near), 540], 1 + 0.06 * near, [960, 540], (c) => {
+export function fifthPart(ctx, t, { frame = 1, snip = 0, fly = 0, away = 0, since = -1, eyes = [-1, -1], glow = 0, near = 0, door = [BUILT.x, BUILT.door], h = BUILT.h }) {
+  placed(ctx, [960, 540], 1 + 0.06 * near, [960, 540], (c) => {
     c.drawImage(still('workshop light', (q) => q.drawImage(plate(W + 160, H + 120, (x, y) => clamp(0.95 - Math.hypot((x - 420) / 1700, (y - 260) / 1150)), [[0, '#1a1c62'], [0.4, '#3a3a9c'], [0.72, '#8468b4'], [1, '#f0b49a']], { grain: 0.34, seed: 71 }), 0, 0), W + 160, H + 120), -80, -60);
-    const [x, y] = doorOnHim();
+    const [x, y] = standsAt(door, h);
     const nudge = since >= 0 ? 5 * Math.exp(-7 * since) * Math.sin(34 * since) : 0;
-    onItsPage(c, (q) => giant(q, x + nudge, y, BUILT.h, builtHim(t)));
+    onItsPage(c, (q) => giant(q, x + nudge, y, h, { ...builtHim(t), ...(h < 2600 ? { only: undefined } : {}) }));
     if (since >= 0 && since < 0.7) halo(c, TAG.x, TAG.y, 430 * since ** 0.5, '#ffe9b0', 0.8 * (1 - since / 0.7), { grain: 0.3 });
     const at = sprueAt(KIT.x, KIT.y, KIT.w, FIVE);
     const shift = [mix(1900, 0, frame) + 260 * away, 1150 * away * away];
@@ -416,8 +419,18 @@ export function fifthPart(ctx, t, { frame = 1, snip = 0, fly = 0, away = 0, sinc
     });
   });
 }
-/** His little door in the picture as it comes: [middle x, y, half its width] */
-export const LITTLE_DOOR = [BUILT.x, BUILT.door, 165];
+/** 5.35 → 5.36, one way in on his chest: the glass closes over all of them, and there is his little door. frame 0..1 = the kit slides in at the end */
+export function glassCloses(ctx, u, before, after, t, frame) {
+  if (u <= 0 || u >= 1) return (u <= 0 ? before : after)(ctx);
+  const zoom = (BUILT.h / WHOLE.h) ** s2(u);
+  const go = (zoom - 1) / (BUILT.h / WHOLE.h - 1);
+  const [x, y] = standsAt([0, 0], WHOLE.h);
+  const from = [W / 2 - x, WHOLE.y - y]; // the spot of his chest where the door will be
+  const door = [mix(from[0], BUILT.x, go), mix(from[1], BUILT.door, go)];
+  const closed = lin(0.14, 0.56, u);
+  if (closed < 1) placed(ctx, door, zoom, from, before);
+  asOne(ctx, closed, (c) => fifthPart(c, t, { frame: closed < 1 ? 0 : frame, door, h: WHOLE.h * zoom }));
+}
 /** The field of the tag in the picture, there the camera goes in, once near = 1: [middle x, y, width] */
 export const TAG_FIELD = [960 + (TAG.x - 960) * 1.06, 540 + (TAG.y + 20 * TAG.k - 540) * 1.06, 256 * TAG.k * 1.06];
 
@@ -631,7 +644,7 @@ export function chainToThread(ctx, u, before, t, s) {
   const end = [knob[0] + Math.cos(angle) * long, knob[1] + Math.sin(angle) * long];
   faded(ctx, 1 - thread, (c) => looseChain(c, knob, end, { thin, slack: 7 * (1 - lin(0, 0.1, u)), bend: 60 * Math.sin(Math.PI * lin(0.05, 0.42, u)) }));
   if (thread > 0) nobodyThread(ctx, t, { ...now, swing, end, line: thread, things: false });
-  if (u > 0.5) leftBehind(ctx, end, 216, 1.25 * (Math.PI / 2 - angle), { ...HUNG, r: mix(0.4, 1, now.level) });
+  if (u > 0.5) leftBehind(ctx, end, 216, 1.25 * (Math.PI / 2 - angle), 1, { ...HUNG, r: mix(0.4, 1, now.level) });
 }
 
 // ═════════════════════════ 5.40 · free ═════════════════════════
@@ -1301,17 +1314,23 @@ export const outwards = (i, j) => { const n = prng(Math.abs(i * 53 + j * 131) + 
 export const bellOnWall = (far) => { const { x, y, h } = endlessWall({ cam: wallCam(far) }).at(0, 0); const [bx, by] = bellOf(0, 0); return [x + bx * h, y - by * h, 0.05 * h]; };
 
 // ═════════════════════════ 5.57, 5.58 · two fingers ═════════════════════════
-const PLATE = { x: 960, y: 470, w: 820 }; // the button on it is as large as the bell of a door four times as high as the plate is wide
+const PLATE = { x: 960, y: 470, w: 820, wall: 5600 }; // wall = how high your door is when the camera has arrived, then the plate hangs clear of its frame
 /** The plate in the picture: [middle x, y, half its width] */
 export const PLATE_AT = [PLATE.x, PLATE.y + 0.13 * PLATE.w, 0.2 * PLATE.w];
 /** The camera of endlessWall() between the whole wall (0) and the bell by your door (1) */
 export const bellCam = (near) => {
   const [bx, by] = bellOf(0, 0);
   const from = bellOnWall(1);
-  return { x: bx / 1.12, y: (0.5 - by) / 1.72, size: Math.exp(mix(Math.log(wallCam(1).size), Math.log(4 * PLATE.w), near)), px: [0, 1].map((n) => mix(from[n], PLATE_AT[n], near)) };
+  return { x: bx / 1.12, y: (0.5 - by) / 1.72, size: Math.exp(mix(Math.log(wallCam(1).size), Math.log(PLATE.wall), near)), px: [0, 1].map((n) => mix(from[n], PLATE_AT[n], near)) };
 };
-/** The light comes out of your door on the left, so the wall gets darker to the right */
-const awayFromDoor = (ctx, near) => form(ctx, rect(-10, -10, W + 10, H + 10), null, sh(W + 260, 0, 700, 0, '#6b3f86', 0.8 * near), sh(W + 100, H + 200, 1100, 500, '#3a2a74', 0.45 * near));
+/** The light comes out of your door on the left: it catches the inner edge of the frame, and the wall gets darker to the right */
+function awayFromDoor(ctx, near) {
+  const { size, px } = bellCam(near);
+  const [inner, outer, shade] = [-0.1436, -0.0814, -0.0085].map((dx) => px[0] + dx * size); // the frame, and how far its shadow falls
+  form(ctx, rect(-10, -10, W + 10, H + 10), null, sh(W + 260, 0, 700, 0, '#6b3f86', 0.8 * near), sh(W + 100, H + 200, 1100, 500, '#3a2a74', 0.45 * near));
+  form(ctx, rect(inner, -10, outer, H + 10), null, sh(inner, 0, mix(inner, outer, 0.7), 0, '#ffe9b8', 0.75 * near), sh(outer + 10, 0, mix(outer, inner, 0.6), 0, '#16206e', 0.8 * near));
+  form(ctx, rect(outer, -10, shade, H + 10), rgba('#7a3a80', 0.26 * near));
+}
 /** On the way there, over the wall as bellCam(near) shows it: its plate, and the two fingers that come */
 export function toTheBell(ctx, t, near, come) {
   awayFromDoor(ctx, near);
@@ -1323,7 +1342,7 @@ export function toTheBell(ctx, t, near, come) {
 /** come [his, yours] 0..1 = the fingers are a finger's breadth before the bell · push 0..1 = both press · since = seconds since then */
 export function bothPress(ctx, t, { come = [1, 1], push = 0, since = -1 }) {
   ctx.drawImage(still('wall by your door', (c) => {
-    endlessWall({ cam: bellCam(1), hour: 1, open: 0.874 }).draw(c, 0); // a hair off the eighth, so it is painted at this size
+    endlessWall({ cam: bellCam(1), hour: 1, open: 0.874 }).draw(c, 0); // a hair off an eighth, so it is painted at this size
     awayFromDoor(c, 1);
   }), 0, 0);
   const lit = since < 0 ? 0 : lin(0, 0.14, since);

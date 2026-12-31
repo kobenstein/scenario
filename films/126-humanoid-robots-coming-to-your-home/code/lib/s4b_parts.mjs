@@ -1598,23 +1598,24 @@ export const HENRY_VIEWS = {
   carpet: { x: -0.7, h: 0.34, d: 2.6, yh: 640, f: 1300 },
 };
 export const CARPET_D = 2.5; // where the camera on the carpet stops
-const tint = (c, mode, alpha, [x0, y0, x1, y1], stops) => {
+/** Colour over the whole picture. way = [x0, y0, x1, y1] a line, [x, y, r] a circle */
+const tint = (c, mode, alpha, way, stops) => {
   c.save();
   c.globalCompositeOperation = mode;
   c.globalAlpha *= alpha;
-  const g = c.createLinearGradient(x0, y0, x1, y1);
+  const g = way.length === 4 ? c.createLinearGradient(...way) : c.createRadialGradient(way[0], way[1], 0.2 * way[2], ...way);
   for (const [u, colour] of stops) g.addColorStop(u, colour);
   c.fillStyle = g;
   c.fillRect(-W, -H, 3 * W, 3 * H); // also when a camera moves the picture
   c.restore();
 };
-/** The low sun comes in through the window and turns the blue room gold and plum */
+/** The low sun comes in through the window: gold around it, plum in the corners it does not reach */
 function afternoon(c, S) {
   const [x, y] = S.pt(0.9, 3, 3.4);
-  const way = [x, y, x - 1300, y + 900];
-  tint(c, 'color', 0.34, way, [[0, '#ffc05a'], [1, '#c0508a']]);
-  tint(c, 'multiply', 1, way, [[0, '#ffdca6'], [1, '#ee9a86']]);
-  tint(c, 'overlay', 0.72, way, [[0, '#ffd880'], [1, '#a8507a']]);
+  const way = [x, y, 6.6 * S.k(3.4)];
+  tint(c, 'color', 0.66, way, [[0, '#ffb054'], [0.42, '#f0985a'], [1, '#a04a9c']]);
+  tint(c, 'multiply', 1, way, [[0, '#ffdca6'], [0.5, '#f6b490'], [1, '#e0909c']]);
+  tint(c, 'overlay', 0.72, way, [[0, '#ffd880'], [0.5, '#e09a7a'], [1, '#9a4c84']]);
   halo(c, x, y, 3.6 * S.k(3.4), '#ffe09a', 0.5, { grain: 0.3 });
 }
 /** A patch of sun on the floor in the shape of the window, its middle at X, Z */
@@ -1633,6 +1634,22 @@ function motes(c, t, S) {
     const shine = 0.5 + 0.5 * Math.sin(0.9 * t + 3 * late);
     form(c, (q) => q.arc(x, y, Math.min(5.5, size * S.k(Z)), 0, 7), rgba('#fff6cc', 0.16 + 0.5 * shine));
   }
+}
+/** What makes him the same man in his bed and on the screen: the colours henry.mjs gives him, and his glasses */
+const HIM = { skin: ['#d39b70', '#ffe0b0', '#8a5040'], hair: ['#8d86a0', '#fff0d8', '#4f4870'], shirt: ['#5a70a8', '#d8e2fa', '#28325e'], glasses: '#3a2146' };
+function hisGlasses(ctx, { at }, nod) {
+  scaled(ctx, at.head.x, at.head.y, at.head.k / 100, (c) => {
+    c.rotate(-0.24 - 0.16 * nod); // as his head lies in henry.mjs
+    c.strokeStyle = HIM.glasses;
+    c.lineWidth = 1.2;
+    c.beginPath();
+    c.ellipse(-7, -1.6, 4.2, 4.6, 0, 0, TAU);
+    c.moveTo(-11.9, -1.8);
+    c.ellipse(-13.4, -1.8, 1.5, 4.2, 0, 0, TAU);
+    c.moveTo(-2.8, -2.4);
+    c.lineTo(3, -1.6);
+    c.stroke();
+  });
 }
 /** The shadow of something on the floor, its light comes from behind on the right */
 const floorPool = (c, x, y, w, a = 0.5) => form(c, (q) => q.ellipse(x - 0.22 * w, y + 0.02 * w, 0.72 * w, 0.13 * w, 0, 0, 7), rgba('#3a1244', a));
@@ -1656,6 +1673,7 @@ export function henryDay(ctx, t, { cam, door = 0, nod = 0, title = 0, sun = null
   const put = ({ X, Z, draw }) => { const [x, y] = S.pt(X, 0, Z); draw(ctx, { x, y, k: S.k(Z) }); };
   sorted.filter(({ Z }) => Z > 1.2).forEach(put);
   room.bed(ctx, t);
+  hisGlasses(ctx, room, nod);
   if (sun) sunPatch(ctx, S, sun.X, sun.Z, sun.a);
   sorted.filter(({ Z }) => Z <= 1.2).forEach(put);
   if (sun?.a > 0) { // the beam from the window down to the patch: everything it passes becomes bright
@@ -1701,14 +1719,16 @@ const hemLine = (x, up, t) => 1012 - up + 13 * Math.sin(x / 96 + 0.5 * t) + 9 * 
 /** The outline of the towel from its upper end down to the hem, `up` px lifted */
 const clothShape = (up, t) => { const edge = Array.from({ length: 41 }, (_, i) => { const x = -80 + (i / 40) * (W + 160); return [x, hemLine(x, up, t)]; }); return [[-80, -2400], [W + 80, -2400], ...edge.toReversed()]; };
 /**
- * We sit with her under the towel, the light comes through it. x = where the thin shadow stands, px, lean = how it tips when it brakes, up = px the hem is lifted, she = 0..1 she has come in from the left, look = turn of her head
+ * We sit with her under the towel, the light comes through it. x = where the thin shadow stands, px, lean = how it tips when it brakes, up = px the hem is lifted, look = turn of her head
+ * pan = px the camera still has to go to the left until it finds her beside us, past 0..1 = it goes on past her, she = false: without her
  * Under the hem the picture that lies there already can be seen.
  */
-export function underTheTowel(ctx, t, { x = 1240, lean = 0, up = 0, she = 1, look = 0 } = {}) {
+export function underTheTowel(ctx, t, { x = 1240, lean = 0, up = 0, she = true, look = 0, pan = 0, past = 0 } = {}) {
   within(ctx, clothShape(up, t), (c) => {
     c.save();
-    c.translate(0, -0.55 * up);
+    c.translate(-pan, -0.55 * up);
     clothInside(c);
+    if (pan > 0) { c.save(); c.translate(2 * W + 120, 0); c.scale(-1, 1); clothInside(c); c.restore(); } // it goes on to the right
     if (up > 0) { c.fillStyle = '#8a3a72'; c.fillRect(-60, H + 40, W + 120, 900); }
     // the shadow on the cloth: a base, a pole as thin as a finger, a small screen on top. It goes on far above us
     onItsPage(c, 0.62, (q) => {
@@ -1722,13 +1742,13 @@ export function underTheTowel(ctx, t, { x = 1240, lean = 0, up = 0, she = 1, loo
       form(q, limb([[-150, -430], [-186, -462], [-214, -448]], [8, 7, 6], 20), '#6a2a5e');
       form(q, limb([[-150, -430], [-186, -402], [-212, -412]], [8, 7, 6], 20), '#6a2a5e');
     });
+    c.translate(pan, 0);
     form(c, limb(Array.from({ length: 24 }, (_, i) => { const px = -80 + i * 92; return [px, hemLine(px, up, t) + 0.55 * up - 15]; }), Array.from({ length: 24 }, () => 11), 130), '#ffe6cf', sh(0, 1070 - 0.45 * up, 0, 990 - 0.45 * up, '#b05f86', 0.7));
     c.restore();
-    if (she > 0) {
-      const gx = 560 - 1000 * (1 - she);
-      form(c, (q) => q.ellipse(gx, 1016, 330, 34, 0, 0, 7), rgba('#6a2358', 0.6));
-      girl(c, gx, 1052, 1010, { t, pose: 'sit', yaw: 78, hood: 0, turn: look, nod: 0.1 + 0.25 * look, l: 0, r: 1, shade: 1 });
-    }
+    if (she && past < 1) placed(c, [1330 - pan, 620], 1 + 1.7 * past, [1330, 620], (q) => {
+      form(q, (e) => e.ellipse(560, 1016, 330, 34, 0, 0, 7), rgba('#6a2358', 0.6));
+      girl(q, 560, 1052, 1010, { t, pose: 'sit', yaw: 78, hood: 0, turn: look, nod: 0.1 + 0.25 * look, l: 0, r: 1, shade: 1 });
+    });
   });
 }
 
@@ -1742,11 +1762,11 @@ export const himDrawn = (on, tilt = 0) => (c, { w, h }) => {
   c.translate(0, 0.5 * h);
   c.rotate(0.12 * tilt);
   c.translate(0, -0.5 * h);
-  form(c, (q) => blob(q, [[-0.42 * w, 0.7 * h, 1], [-0.36 * w, 0.4 * h], [-0.12 * w, 0.27 * h], [0.12 * w, 0.27 * h], [0.36 * w, 0.4 * h], [0.42 * w, 0.7 * h, 1]]), '#c9622c', sh(0.4 * w, 0.2 * h, 0, 0.5 * h, '#ffb050', 0.8));
-  form(c, box(-0.055 * w, 0.14 * h, 0.11 * w, 0.18 * h), '#eda04a');
-  form(c, (q) => blob(q, [[0, -0.37 * h], [0.14 * w, -0.29 * h], [0.17 * w, -0.04 * h], [0.11 * w, 0.17 * h], [0, 0.25 * h], [-0.11 * w, 0.17 * h], [-0.17 * w, -0.04 * h], [-0.14 * w, -0.29 * h]]), '#ffc566', sh(0.2 * w, -0.3 * h, -0.02 * w, 0, '#fff0bc', 0.9), sh(-0.2 * w, 0.2 * h, 0, 0, '#d9702e', 0.6));
-  form(c, (q) => blob(q, [[-0.165 * w, -0.1 * h], [-0.175 * w, -0.28 * h], [-0.08 * w, -0.41 * h], [0.08 * w, -0.41 * h], [0.175 * w, -0.28 * h], [0.165 * w, -0.1 * h], [0.12 * w, -0.23 * h], [-0.12 * w, -0.23 * h]]), '#6a3024');
-  c.strokeStyle = '#4a1f34';
+  form(c, (q) => blob(q, [[-0.42 * w, 0.7 * h, 1], [-0.36 * w, 0.4 * h], [-0.12 * w, 0.27 * h], [0.12 * w, 0.27 * h], [0.36 * w, 0.4 * h], [0.42 * w, 0.7 * h, 1]]), HIM.shirt[0], sh(0.4 * w, 0.2 * h, 0, 0.5 * h, HIM.shirt[1], 0.8), sh(-0.44 * w, 0.4 * h, -0.1 * w, 0.5 * h, HIM.shirt[2], 0.6));
+  form(c, box(-0.055 * w, 0.14 * h, 0.11 * w, 0.18 * h), HIM.skin[2]);
+  form(c, (q) => blob(q, [[0, -0.37 * h], [0.14 * w, -0.29 * h], [0.17 * w, -0.04 * h], [0.11 * w, 0.17 * h], [0, 0.25 * h], [-0.11 * w, 0.17 * h], [-0.17 * w, -0.04 * h], [-0.14 * w, -0.29 * h]]), HIM.skin[0], sh(0.2 * w, -0.3 * h, -0.04 * w, 0, HIM.skin[1], 0.9), sh(-0.2 * w, 0.2 * h, 0, 0, HIM.skin[2], 0.5));
+  form(c, (q) => blob(q, [[-0.165 * w, -0.1 * h], [-0.175 * w, -0.28 * h], [-0.08 * w, -0.41 * h], [0.08 * w, -0.41 * h], [0.175 * w, -0.28 * h], [0.165 * w, -0.1 * h], [0.12 * w, -0.23 * h], [-0.12 * w, -0.23 * h]]), HIM.hair[0], sh(0.22 * w, -0.4 * h, 0.04 * w, -0.24 * h, HIM.hair[1], 0.55), sh(-0.2 * w, -0.1 * h, -0.06 * w, -0.3 * h, HIM.hair[2], 0.6));
+  c.strokeStyle = HIM.glasses;
   c.lineWidth = 0.02 * w;
   c.beginPath();
   for (const s of [-1, 1]) { c.moveTo(s * 0.076 * w + 0.058 * w, -0.05 * h); c.arc(s * 0.076 * w, -0.05 * h, 0.058 * w, 0, 7); c.moveTo(s * 0.134 * w, -0.06 * h); c.lineTo(s * 0.168 * w, -0.09 * h); }
@@ -1779,7 +1799,7 @@ export function upTheMast(ctx, t, { up = 0, bend = 0, face = 0, near = 0, hem = 
   placed(ctx, [mix(sx, 960, near), mix(sy, 520, near)], zoom, [sx, sy], (c) => henryDay(c, t, {
     cam, things: [{ X: TOWER.X, Z: TOWER.Z, draw: (q) => { floorPool(q, S.x, S.y, 210); pole(q, S.x, S.y, S.h, options); if (face > 0) halo(q, sx, sy + 30, 340, '#ffc060', 0.24 * face, { grain: 0.4 }); } }],
   }));
-  if (hem > 0) underTheTowel(ctx, t, { x: -900, up: H + 60 - hem, she: 0 });
+  if (hem > 0) underTheTowel(ctx, t, { x: -900, up: H + 60 - hem, she: false });
 }
 /** 4.78 and 4.79: on the carpet again. The pole stands on the left, she sits in the middle, his bed is on the right */
 const BEHIND_LETTERS = { x: 0.3, h: 0.95, d: 2.3, yh: 520, f: 1500 };
@@ -1850,8 +1870,12 @@ export function letterBoard(ctx, t, { word = 'THEREST', step = 0, from = [1500, 
   form(ctx, box(1370, 836, 700, 16), '#9a5a62', sh(1920, 830, 1500, 840, '#ffd08a', 0.9));
   form(ctx, rr(vx - 98, vy - 118, 196, 212, 40), '#d8cdea', sh(vx - 110, vy, vx + 10, vy, '#fff3da', 0.9), sh(vx + 120, vy + 100, vx + 10, vy, '#6a559c', 0.85));
   const beat = voice === null ? 0 : 0.5 + 0.5 * Math.sin(16 * t) * Math.sin(5.3 * t);
-  form(ctx, (q) => q.arc(vx, vy - 14, 68, 0, 7), '#3a2a6c', orb(vx, vy - 6, 68, mixHex('#6a5aa8', '#ffb648', Math.round(10 * warm) / 10), 0.8));
-  form(ctx, (q) => q.arc(vx, vy - 14, 26 + 5 * beat, 0, 7), '#241a4c', sh(vx - 30, vy - 50, vx, vy - 10, '#8a7ac8', 0.6));
+  const inner = mixHex('#8a7ac8', '#ffc870', Math.round(10 * warm) / 10);
+  for (let row = 0; row < 7; row++) for (let i = 0; i < 7; i++) { // the holes in its front, the voice makes them swell
+    const [dx, dy] = [(i - 3) * 22, (row - 3) * 22];
+    const far = Math.hypot(dx, dy);
+    if (far < 74) form(ctx, (q) => q.arc(vx + dx, vy - 14 + dy, 5.5 + 2.6 * beat * (1 - far / 90), 0, 7), mixHex('#3a2a6c', inner, 0.25 + 0.6 * beat * (1 - far / 90)));
+  }
   ctx.restore();
   // the board
   if (board <= 0) return;
@@ -2031,7 +2055,7 @@ export function blindGoesUp(ctx, u, yard, after) {
   }
 }
 /** When the screw has become the hub, as share of the way */
-export const HUB_AT = 0.42;
+export const HUB_AT = 0.36;
 /** 4.55 → 4.56: we go up to the screw, straight in front of it, until its cross is all there is. It is the hub of a wheel, and we go back from it. wheel = [x, y, r] of the hub in the second picture */
 export function screwToWheel(ctx, u, before, after, wheel) {
   const FULL = 1240;

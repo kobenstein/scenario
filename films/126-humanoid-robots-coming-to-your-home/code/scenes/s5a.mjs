@@ -1,9 +1,9 @@
 // Part 5a, 5.01 to 5.29: who it lets in. The lamp that was always on, the first minute from the other side, two words through every closed door, and one word more.
-import { bk, clamp, glide, lin, mix, s2, trace } from '../../../../bausatz/index.mjs';
+import { bk, clamp, glide, lin, mix, s2 } from '../../../../bausatz/index.mjs';
 import { joins } from '../lib/joins.mjs';
 import { gaze, into, SHAPES } from '../lib/s3_parts.mjs';
 import {
-  atTheFence, bedside, blindOpens, bothSides, boxTips, closedDoors, doorBetween, family, FAR_POINT, foldsAreHills, fromYourBed, goodAnswer, intoTheCave, LEAP, letterIsFinger, lightRings, noBiggerJob, onTheChain, onTheMat, outToTheMat, PEEP, personLeaves, settles, smallChange, squeezesBack, stripesAreSlats, twoWords, wallTurns,
+  atTheFence, bedside, blindOpens, bothSides, boxTips, closedDoors, doorBetween, family, FAR_POINT, foldsAreHills, fromYourBed, goodAnswer, intoTheCave, LEAP, letterIsFinger, lightRings, mothLeads, noBiggerJob, onTheChain, onTheMat, outToTheMat, PEEP, personLeaves, settles, smallChange, squeezesBack, stripesAreSlats, sunStrip, twoWords, wallTurns,
 } from '../lib/s5a_parts.mjs';
 
 const way = (lead, dur, fn) => ({ k: 'fn', lead, dur, fn });
@@ -15,8 +15,9 @@ function lamp(t, s) {
   const [not, robot, he, time, took, let_, inside] = [said(s, '5.02', 'Not'), said(s, '5.02', 'robot'), s.r('5.03'), said(s, '5.03', 'time'), s.r('5.04'), said(s, '5.04', 'let'), said(s, '5.04', 'in')];
   return {
     seen: s2(lin(not - 0.35, not + 0.12, t)),
+    near: lin(not - 0.35, robot + 0.8, t),
     off: [0, 0.1, 0.2, 0.32, 0.42].map((late) => lin(robot - 0.12 + late, robot + 0.5 + late, t)),
-    room: s2(lin(he - 0.02, he + 0.6, t)),
+    room: s2(lin(he - 0.18, he + 0.56, t)),
     way: s2(lin(time - 0.45, took + 0.35, t)),
     open: s2(lin(took - 0.05, took + 0.55, t)),
     roll: s2(lin(took + 0.1, inside, t)),
@@ -29,7 +30,7 @@ function wall(t, s) {
   const [like, still, out, reach, knock, inside, there] = [said(s, '5.05', 'like'), s.r('5.06'), said(s, '5.06', 'out'), said(s, '5.06', 'reach'), s.r('5.07'), said(s, '5.07', 'in'), said(s, '5.07', 'there')];
   return {
     sun: lin(s.a - 0.5, like + 0.75, t),
-    up: s2(lin(like + 0.5, still + 0.2, t)),
+    up: mix(0.07 * lin(s.a - 0.3, still + 0.2, t), 1, s2(lin(like + 0.5, still + 0.2, t))),
     take: lin(still - 0.05, still + 0.32, t),
     off: lin(still + 0.32, still + 0.9, t),
     glow: s2(lin(still + 0.3, still + 0.8, t)),
@@ -68,14 +69,14 @@ function doors(t, { T }) {
 }
 
 /** 5.26 to 5.28: ten fingers, a name, three answers */
-function answer(t, { G }) {
-  const at = (word, after) => G(word, undefined, after);
+function answer(t, s) {
+  const at = (word, after) => s.T.G(word, undefined, after);
   const [good, tells, name, steering, nobody, breaks] = [at('good', 946.3), at('tells', 948.9), at('name', 949.3), at('steering', 950.2), at('nobody', 951.2), at('break', 953)];
   const count = 10 * lin(good + 0.25, tells - 0.62, t);
   const signs = [steering + 0.1, nobody, breaks].map((time) => bk(lin(time - 0.06, time + 0.26, t)));
   return {
     count, ten: lin(0.2, 1.2, count), points: lin(tells - 0.12, tells + 0.4, t), name: s2(lin(name - 0.08, name + 0.18, t)), signs,
-    near: 0.1 * lin(good, steering - 0.45, t) + 0.82 * s2(lin(steering - 0.45, steering + 0.4, t)) + 0.08 * lin(steering + 0.3, steering + 5, t), away: lin(steering - 0.35, steering + 0.2, t), moth: good + 0.1 - t,
+    near: 0.1 * lin(good, steering - 0.45, t) + 0.82 * s2(lin(steering - 0.45, steering + 0.4, t)) + 0.08 * lin(steering + 0.3, steering + 5, t), away: lin(steering - 0.35, steering + 0.2, t), landed: t - s.r('5.26') - 0.36,
     light: 0.35 * lin(name, name + 0.3, t) + 0.21 * signs.reduce((sum, sign) => sum + clamp(sign), 0),
   };
 }
@@ -92,7 +93,7 @@ export default () => [
   { id: '5.05', draw: (ctx, t, s) => family(ctx, t, wall(t, s)), out: way(0.12, 0.85, (ctx, u, a, b, t, s) => (u < 1 ? fromYourBed(ctx, t, { ...bed(t, s.T), drop: u, wall: a }) : b(ctx))) },
   { id: '5.08', out: way(0.2, 0.95, settles((ctx, u, a, b) => stripesAreSlats(ctx, u, a, b))), draw: (ctx, t, s) => fromYourBed(ctx, t, bed(t, s.T)) },
   {
-    id: '5.09', out: way(0.35, 1.0, (ctx, u, a, b) => into(ctx, u, a, b, { from: [560, 700, 420], to: [960, 610, 1000], open: [0.1, 0.98], mask: (q, o) => { const [w, h] = [mix(420, 1300, s2(lin(0, 0.5, o))), mix(3, 760, s2(lin(0.12, 1, o)))]; const [x, y] = [mix(560, 960, s2(lin(0, 0.7, o))), mix(700, 610, s2(lin(0, 0.7, o)))]; trace(q, [[x - w, y + 0.16 * w - h], [x + w, y - 0.16 * w - h], [x + w, y - 0.16 * w + h], [x - w, y + 0.16 * w + h]]); } })),
+    id: '5.09', out: way(0.35, 1.0, (ctx, u, a, b) => sunStrip(ctx, u, a, b)),
     draw(ctx, t, s) {
       const [best, machines] = [said(s, '5.09', 'best'), said(s, '5.09', 'machines')];
       blindOpens(ctx, t, { tilt: (i) => lin(s.a + 0.62 + 0.09 * i, s.a + 0.98 + 0.09 * i, t), up: lin(best + 0.4, best + 1, t), him: s2(lin(best + 0.75, machines + 0.05, t)), wake: s2(lin(machines, machines + 0.4, t)), near: lin(s.a, s.b, t) });
@@ -146,15 +147,15 @@ export default () => [
     draw(ctx, t, s) { const saying = said(s, '5.23', 'saying'); atTheFence(ctx, t, { wag: s2(lin(s.a + 0.95, s.a + 1.5, t)), curl: s2(lin(s.b - 0.75, s.b - 0.35, t)), tilt: lin(saying - 0.15, saying + 0.4, t), near: lin(s.a, s.b, t) }); },
   },
   {
-    id: '5.24', out: way(0.6, 1.0, (ctx, u, a, b) => gaze(ctx, u, a, b, 1)),
+    id: '5.24', out: way(0.6, 1.0, (ctx, u, a, b, t, s) => mothLeads(ctx, u, a, b, t, t - s.r('5.25') + 0.25)),
     draw(ctx, t, s) {
       const [then, wait] = [s.r('5.25'), said(s, '5.25', 'wait')];
-      smallChange(ctx, t, { rise: s2(lin(s.a - 0.5, s.a + 0.25, t)) * (1 - s2(lin(then + 0.05, then + 0.65, t))), open: s2(lin(s.a - 0.05, s.a + 0.5, t)), fly: t - then + 0.25, sharp: s2(lin(then + 0.15, then + 0.75, t)), wiggle: Math.sin(13 * (t - wait)) * Math.sin(Math.PI * lin(wait - 0.1, wait + 0.5, t)), near: lin(s.a, s.b, t) });
+      smallChange(ctx, t, { rise: s2(lin(s.a - 0.5, s.a + 0.25, t)) * (1 - s2(lin(then + 0.05, then + 0.65, t))), open: s2(lin(s.a - 0.05, s.a + 0.5, t)), fly: t - then + 0.25, until: s.b - then - 0.35, sharp: s2(lin(then + 0.15, then + 0.75, t)), wiggle: Math.sin(13 * (t - wait)) * Math.sin(Math.PI * lin(wait - 0.1, wait + 0.5, t)), near: lin(s.a, s.b, t) });
     },
   },
   {
-    id: '5.26', draw: (ctx, t, s) => goodAnswer(ctx, t, answer(t, s.T)),
-    out: way(0.6, 1.7, (ctx, u, a, b, t, s) => doorBetween(ctx, u, b, t, { now: answer(t, s.T), still: s.r('5.29'), near: gap(t, s).near })),
+    id: '5.26', draw: (ctx, t, s) => goodAnswer(ctx, t, answer(t, s)),
+    out: way(0.6, 1.7, (ctx, u, a, b, t, s) => doorBetween(ctx, u, b, t, { now: answer(t, s), still: s.r('5.29'), near: gap(t, s).near })),
   },
   { id: '5.29', out: joins['5.29'], draw: (ctx, t, s) => onTheChain(ctx, t, gap(t, s)) },
 ];
