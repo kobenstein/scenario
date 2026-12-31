@@ -247,7 +247,7 @@ export default () => [
       const away = s.r('3.47');
       fullOfStrangers(ctx, t, {
         near: 0.06 * lin(s.a, hands, t) + 0.94 * s2(lin(hands - 0.75, full - 0.1, t)) + s2(lin(dark - 0.75, behind - 0.15, t)) + 0.05 * lin(behind, away, t),
-        steer: xo(lin(s.a + 0.95, controls + 0.1, t)), hands: lin(hands - 0.55, full - 0.05, t), full: lin(hands - 0.05, full + 0.6, t),
+        steer: xo(lin(s.a + 0.95, controls + 0.1, t)), arms: s2(lin(controls + 0.25, hands - 0.15, t)), hands: lin(hands - 0.3, full - 0.05, t), full: lin(hands + 0.1, full + 0.7, t),
         legs: { amp: 0.5 * (1 - s2(lin(s.a + 0.2, s.a + 0.9, t))), ph: 0.5 + 0.5 * lin(s.a - 0.5, s.a + 0.9, t) }, leans: s2(lin(dark, away, t)), back: s2(lin(away - 0.1, falls + 0.05, t)), tip: 1.32 * lin(falls - 0.05, you + 0.45, t) ** 1.7,
       });
     },

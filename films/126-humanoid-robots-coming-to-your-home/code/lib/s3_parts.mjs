@@ -1633,7 +1633,7 @@ export function youHang(ctx, t, { words = 1, near = 0 }) {
   placed(ctx, [960, 540], airZoom.you(near), [960, 560], (c) => {
     const room = flyingRoom();
     room.back(c);
-    if (words > 0) room.onWall(c, (q) => { faded(q, s2(words), (g) => type(g, 'HALF A SECOND', 92, 164, { size: 132, color: '#dfe6ff' })); });
+    if (words > 0) room.onWall(c, (q) => { faded(q, s2(words), (g) => type(g, 'HALF A SECOND', 112, 194, { size: 114, color: '#dfe6ff' })); });
     room.front(c, t);
     halo(c, 1560, 330, 900, '#ffd97a', 0.2, { grain: 0.3 });
     floorShadow(c, YOUR_SHADOW, 0.9); // small and sharp, straight below you
@@ -1932,6 +1932,7 @@ const crowdIn = (side) => memo(`s3 crowd ${side}`, () => {
   return list;
 });
 const BIG_HAND = 790;
+const OWN_HAND = 800; // from its wrist to the tip of the middle finger
 const WRIST = 262; // below it he is only a machine again
 const bigHand = (side) => ({ kind: 'robot', side, pose: HAND.open, elbow: [side === 'right' ? -200 : 200, 1150], l: side === 'right' ? 0.8 : 0.15, r: side === 'right' ? 0.15 : 0.5, shade: 0.95 });
 /** [head, coat] from dim to bright, in twelve small steps: they glow and fade, nobody blinks */
@@ -1939,9 +1940,19 @@ const EMBERS = (() => {
   const main = [['#d9822e', '#8a4426'], ['#f2a843', '#a8562a'], ['#ffd27a', '#c9762e'], ['#fff0c0', '#e09a48']];
   return Array.from({ length: 12 }, (_, i) => { const at = (i / 11) * 3; const low = Math.min(2, Math.floor(at)); return [0, 1].map((part) => mixHex(main[low][part], main[low + 1][part], at - low)); });
 })();
-/** One hand full of strangers; on 0..1 = their light runs from the wrist to the fingertips. Origin = middle of the palm */
-function handFull(ctx, side, on, t) {
-  ctx.drawImage(still(`dark hand ${side}`, (c) => { c.translate(520, 620); hand(c, 0, 0, BIG_HAND, bigHand(side)); }, 1040, 1500, 1.5), -520, -620, 1040, 1500);
+/** One hand full of strangers; on 0..1 = their light runs from the wrist to the fingertips, arm 0..1 = the forearm below it is there too. Origin = middle of the palm */
+function handFull(ctx, side, on, arm, t) {
+  const whole = still(`dark hand ${side}`, (c) => { c.translate(520, 620); hand(c, 0, 0, BIG_HAND, bigHand(side)); }, 1040, 1500, 1.5);
+  if (arm < 1) ctx.drawImage(still(`dark hand alone ${side}`, (c) => {
+    c.drawImage(whole, 0, 0, 1040, 1500);
+    c.globalCompositeOperation = 'destination-in';
+    const g = c.createLinearGradient(0, 620 + WRIST - 20, 0, 620 + WRIST + 160);
+    g.addColorStop(0, '#000');
+    g.addColorStop(1, rgba('#000000', 0));
+    c.fillStyle = g;
+    c.fillRect(0, 0, 1040, 1500);
+  }, 1040, 1500), -520, -620, 1040, 1500);
+  faded(ctx, arm, (c) => c.drawImage(whole, -520, -620, 1040, 1500));
   if (on <= 0) return;
   const path = handPath(0, 0, BIG_HAND, bigHand(side));
   within(ctx, path, (c) => {
@@ -1990,10 +2001,10 @@ const darkOne = (leans, t) => (c, { w, h }) => {
   pilot(c, -0.02 * w, h * mix(1.22, 2.02, leans), k, { pose: 'steer', yaw: 8, nod: mix(0.05, 0.42, leans), bow: 0.1 + 0.4 * leans, tint: '#04051a', glow: 0, t });
 };
 /**
- * 3.44 to 3.47: near 0 = he and your house, 1 = his chest and his hands, 2 = his visor · steer 0..1 = the light in his chest · hands 0..1 = he lifts them to us · full 0..1 = the strangers in them light up
+ * 3.44 to 3.47: near 0 = he and your house, 1 = his chest and his hands, 2 = his visor · steer 0..1 = the light in his chest · arms 0..1 = he lifts them · hands 0..1 = then his hands come close to us · full 0..1 = the strangers in them light up
  * leans 0..1 = the dark one behind the visor bends forward · back 0..1 = the camera falls back to your garden · tip = how far he falls, radians · legs = { amp, ph } of giant(), the last steps out of the umbrella stand
  */
-export function fullOfStrangers(ctx, t, { near = 0, steer = 0, hands = 0, full = 0, leans = 0, back = 0, tip = 0, legs = {} }) {
+export function fullOfStrangers(ctx, t, { near = 0, steer = 0, arms = 0, hands = 0, full = 0, leans = 0, back = 0, tip = 0, legs = {} }) {
   const lens = { eye: mix(430, 170, back), far: mix(3400, 1250, back) };
   const him = { yaw: 0, l: 1, r: 0.2, shade: 0.8, light: '#dccfff', ...lens, t };
   const unit1 = giantAt(0, 0, 1000, him);
@@ -2026,27 +2037,34 @@ export function fullOfStrangers(ctx, t, { near = 0, steer = 0, hands = 0, full =
     ctx.fillRect(0, 0, W, H);
   }
   halo(ctx, at.x, at.y - 0.62 * at.h, 0.62 * at.h, '#8f78e0', 0.34 * (1 - lin(1, 1.6, near)));
-  const arm = back > 0 ? { mix: [LIFTED, FALLING, back] } : { mix: [null, LIFTED, hands] };
+  const arm = back > 0 ? { mix: [LIFTED, FALLING, back] } : { mix: [null, LIFTED, arms] };
   const chest = { seam: 1, open: 0.92 * s2(steer), light: steer, inside: (c, { w, h }) => atTheControls(c, w, h, steer, t) };
   const body = { ...him, tip, left: arm, right: arm, chest, ...legs };
   const closeHead = near > 1 && tip === 0;
-  giant(ctx, at.x, at.y, at.h, { ...body, only: z > 3 ? ['torso'] : closeHead ? ['torso', 'legs', 'left', 'right'] : null });
+  giant(ctx, at.x, at.y, at.h, { ...body, only: z > 2.4 ? ['torso', 'left', 'right'] : closeHead ? ['torso', 'legs', 'left', 'right'] : null });
   if (closeHead) {
     const head = giantAt(at.x, at.y, at.h, him).head;
     giantHead(ctx, head.x, head.y, 0.208 * at.h, { ...him, reflect: (c, size) => faded(c, lin(1.02, 1.5, near) * (1 - lin(0.5, 0.95, back)), () => darkOne(leans, t)(c, size)) });
   }
   if (tip > 0 || back > 0.4) for (const which of ['left', 'right']) { const p = giantAt(at.x, at.y, at.h, body).hands[which]; if (p) halo(ctx, ...p.palm, 0.15 * at.h, P.amber, 0.7 * lin(0.4, 0.9, back)); }
-  if (hands > 0 && back < 0.6) { // held up to us, much nearer than he is; they stay at both sides of the visor until the camera falls back
-    const away = lin(1.1, 1.9, near) + 1.6 * lin(0, 0.6, back);
+  if (hands > 0 && back < 0.9) { // his own hands, held up to us until they are much nearer than he is. When the camera falls back they are his again
+    const own = giantAt(at.x, at.y, at.h, body).hands;
+    const reach = s2(hands) * (1 - s2(lin(0, 0.62, back)));
+    const wide = lin(1.1, 1.9, near); // they make room for the visor
     for (const side of ['right', 'left']) {
       const s = side === 'right' ? -1 : 1;
-      const k = 1 + 0.9 * away;
-      ctx.save();
-      ctx.translate(960 + s * (560 + 520 * away), 655 + 1050 * (1 - s2(hands)) + 760 * away + 7 * Math.sin(1.1 * t + s));
-      ctx.scale(k, k);
-      if (full > 0) halo(ctx, 0, -40, 620, P.amber, 0.3 * full);
-      handFull(ctx, side, full, t);
-      ctx.restore();
+      const mine = own[s < 0 ? 'left' : 'right'];
+      const small = Math.hypot(mine.tips[2][0] - mine.wrist[0], mine.tips[2][1] - mine.wrist[1]) / OWN_HAND;
+      const big = 1 + 0.9 * wide;
+      const k = small * (big / small) ** reach;
+      const way = (k - small) / (big - small); // straight for the eye
+      faded(ctx, 1 - lin(0.62, 0.9, back), (c) => {
+        c.translate(mix(mine.palm[0], 960 + s * (560 + 520 * wide), way), mix(mine.palm[1], 655 + 760 * wide + 7 * Math.sin(1.1 * t + s), way));
+        c.rotate((mine.angle + Math.PI / 2) * (1 - reach));
+        c.scale(k, k);
+        if (full > 0) halo(c, 0, -40, 620, P.amber, 0.3 * full);
+        handFull(c, side, full, lin(0.35, 0.65, reach), t);
+      });
     }
   }
 }

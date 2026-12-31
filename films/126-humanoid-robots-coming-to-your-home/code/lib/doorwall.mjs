@@ -17,13 +17,23 @@ export const styleAt = (i, j) => (i === 0 && j === 0 ? YOURS : doorStyle(number(
 /** Where its bell is: [x, y] from the middle of the threshold, in heights of the door */
 export const bellOf = (i, j) => { const { shape, wide } = styleAt(i, j); return [((shape === 'double' ? 31 : 23) * wide + 14) / 100, 0.52]; };
 
-const BOX = { left: 0.8, right: 0.8, top: 1.4, foot: 0.34 }; // what one picture of a door holds, in heights of the door
-/** One door from memory: size in px, open in eighths, its bell dark or lit */
-const picture = (i, j, size, hour, open, bell) => art(`s3 doorwall ${i === 0 && j === 0 ? 'yours' : number(i, j)} ${size} ${hour} ${open} ${bell}`, (BOX.left + BOX.right) * size, (BOX.top + BOX.foot) * size,
-  (c) => withUnit(1, () => {
-    smallDoor(c, BOX.left * size, BOX.top * size, size, { style: styleAt(i, j), light: HOURS[hour].light, open: open / 8, bell: bell || 1e-6, glow: 'gold' }); // with a bell of nothing it is painted live, in fine grain
-    if (!bell) { const [x, y] = bellOf(i, j); const [px, py] = [(BOX.left + x) * size, (BOX.top - y) * size]; form(c, (q) => q.arc(px, py, 0.028 * size, 0, 7), P.g4, sh(px - 0.03 * size, py - 0.03 * size, px + 0.01 * size, py, P.g2, 0.9)); }
-  }));
+const BOX = { left: 0.47, right: 0.55, top: 1.3, foot: 0.26 }; // what one picture of a door holds, in heights of the door
+/** One door with a dark bell, live. (x, y) = its threshold, h = its height in px, open 0..1 */
+const door = (c, x, y, h, i, j, hour, open) => {
+  smallDoor(c, x, y, h, { style: styleAt(i, j), light: HOURS[hour].light, open, bell: 1e-6, glow: 'gold' }); // with a bell of nothing it is never one of the kit's own pictures
+  const [bx, by] = bellOf(i, j);
+  form(c, (q) => q.arc(x + bx * h, y - by * h, 0.028 * h, 0, 7), P.g4, sh(x + (bx - 0.03) * h, y - (by + 0.03) * h, x + (bx + 0.01) * h, y - by * h, P.g2, 0.9));
+};
+/** The same from memory: size in px, open in eighths */
+const picture = (i, j, size, hour, open) => art(`s3 doorwall ${i === 0 && j === 0 ? 'yours' : number(i, j)} ${size} ${hour} ${open}`, (BOX.left + BOX.right) * size, (BOX.top + BOX.foot) * size,
+  (c) => withUnit(1, () => door(c, BOX.left * size, BOX.top * size, size, i, j, hour, open / 8)));
+const SHINE = 0.42; // how far a lit bell shines, in heights of the door
+/** A lit bell, the same for every door. It lies over the dark one */
+const shining = (size) => art(`s3 doorwall bell ${size}`, 2 * SHINE * size, 2 * SHINE * size, (c) => withUnit(1, () => {
+  const r = SHINE * size;
+  form(c, (q) => q.arc(r, r, 0.028 * size, 0, 7), P.g0);
+  form(c, (q) => q.arc(r, r, r, 0, 7), null, orb(r, r, r, P.g2, 0.75, 1.5));
+}));
 
 /**
  * endlessWall({ cam, hour, open, bell, rung, who })
@@ -106,24 +116,29 @@ export function endlessWall({ cam = {}, hour = 'dusk', open = 0, bell = 0, rung 
         const big = [120, 200, 330].find((size) => spot.h <= size) ?? 680; // the size it is painted in, one picture for all doors of the same look
         flat(ctx, i, j, 0, 0, (c) => {
           const swings = (wide * 8) % 1 > 0;
-          const parts = i === 0 && j === 0 ? 8 : 4; // yours in finer steps, because it may rest half open
+          const parts = i === 0 && j === 0 ? 8 : { 120: 1, 200: 2 }[big] ?? 4; // yours in finer steps, because it may rest half open, the far ones in fewer: every step is a picture that costs memory
           const step = Math.floor(wide * parts);
           const swing = [[(step * 8) / parts, 1], [((step + 1) * 8) / parts, wide * parts - step]]; // the next step fades in over the last one, so it moves without a jerk
+          const base = c.globalAlpha;
           for (const [n, [name, alpha]] of hours.entries()) {
-            const base = c.globalAlpha;
             if (big === 680 && swings) { // close to us it is painted live
               c.globalAlpha = base * alpha;
-              c.save(); smallDoor(c, 0, 0, 1, { style: styleAt(i, j), light: HOURS[name].light, open: wide, bell: rings, glow: 'gold' }); c.restore();
-            } else {
-              const steps = !swings ? [[wide * 8, 1]] : n ? [[0, 1 - wide], [8, wide]] : swing; // the second hour only needs the door shut and open: every step is a picture that costs memory
-              for (const [eighth, share] of steps) for (const [lit, on] of [[0, rings < 1 ? 1 : 0], [1, Math.min(1, rings)]]) {
-                if (share * on <= 0) continue;
-                c.globalAlpha = base * alpha * share * on;
-                c.drawImage(picture(i, j, big, name, eighth, lit), -BOX.left, -BOX.top, BOX.left + BOX.right, BOX.top + BOX.foot);
-              }
+              door(c, 0, 0, 1, i, j, name, wide);
+              continue;
             }
-            c.globalAlpha = base;
+            const steps = !swings ? [[wide * 8, 1]] : n ? [[0, 1 - wide], [8, wide]] : swing; // the second hour only needs the door shut and open
+            for (const [eighth, share] of steps) {
+              if (share <= 0) continue;
+              c.globalAlpha = base * alpha * share;
+              c.drawImage(picture(i, j, big, name, eighth), -BOX.left, -BOX.top, BOX.left + BOX.right, BOX.top + BOX.foot);
+            }
           }
+          if (rings > 0) {
+            const [bx, by] = bellOf(i, j);
+            c.globalAlpha = base * Math.min(1, rings);
+            c.drawImage(shining(big), bx - SHINE, -by - SHINE, 2 * SHINE, 2 * SHINE);
+          }
+          c.globalAlpha = base;
         });
         if (wide > 0 && spot.h > 24) halo(ctx, spot.x, spot.y - 0.45 * spot.h, 0.85 * spot.h, '#ffd98a', 0.34 * wide, { grain: spot.h > 330 ? 0 : 0.3, flat: 1 });
       }
