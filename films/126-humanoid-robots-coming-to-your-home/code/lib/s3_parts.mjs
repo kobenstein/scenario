@@ -2100,7 +2100,7 @@ export function into(ctx, u, before, after, { from, to, shape = SHAPES.box(), op
   ctx.beginPath();
   path(ctx);
   ctx.strokeStyle = rgba('#05051e', 0.3 * (1 - o));
-  ctx.lineWidth = 34;
+  ctx.lineWidth = Math.min(34, 0.3 * grown);
   ctx.stroke();
   ctx.restore();
   within(ctx, path, (c) => putDown(c, after, to, p, size / to[2]));
@@ -2208,12 +2208,12 @@ export function lightsOpen(ctx, u, before, after, { from, to }) {
       const far = 0.055 + 0.945 * (row / 8) ** 1.6;
       const [x, y] = [960 + (i + 0.5 * (row % 2)) * 460 * far, 400 + 760 * far];
       const open = xo(lin(0.12 + 0.3 * (1 - far) + 0.012 * Math.abs(i), 0.86, u));
-      const [w, h] = [520 * far * open, 330 * far * open];
+      const [w, h] = [520 * far * open, 330 * far * open * (1 + 1.2 * lin(0.55, 0.9, u))];
       if (open <= 0) continue;
       q.moveTo(x - w, y); q.lineTo(x, y - h); q.lineTo(x + w, y); q.lineTo(x, y + h); q.closePath();
     }
     const sky = 470 * s2(lin(0.45, 0.95, u)); // and the dark over them
-    q.rect(0, 440 - sky, W, sky);
+    q.rect(0, 440 - sky, W, sky + 110 * s2(lin(0.6, 0.85, u)));
   };
   within(ctx, path, (c) => putDown(c, after, to, to, 1.25 - 0.25 * e, true));
 }
@@ -2229,7 +2229,7 @@ export function starsBurst(ctx, u, before, after, { from, star }) {
   const middle = [mix(from[0], VAULT.x, fly), mix(from[1], VAULT.y, fly)];
   if (open > 0) within(ctx, ring.map(([x, y]) => { const s = 0.4 + 4.2 * open ** 1.4; return [middle[0] + (x - middle[0]) * s * lin(0, 0.12, open), middle[1] + (y - middle[1]) * s * lin(0, 0.12, open)]; }), after);
   halo(ctx, ...from, 620 * xo(lin(0, 0.3, u)), '#ffe08a', 0.95 * (1 - lin(0.2, 0.6, u)));
-  const gold = 1 - lin(0.8, 0.97, u);
+  const gold = lin(0, 0.1, u) * (1 - lin(0.8, 0.97, u));
   faded(ctx, gold, (c) => { for (const [x, y, r] of ring) { halo(c, x, y, 2.4 * r, '#ffd97a', 0.5); scaled(c, x, y, r, (q) => form(q, (g) => SHAPES.star(g), '#ffd36a', sh(1, 1, -0.6, -0.6, '#c98a34', 0.7)), 1.2 * (1 - fly)); } });
 }
 /** 3.34 → 3.35: only you turn into a dark outline, the outline grows into his, then the light finds him. The bath stays where it is */

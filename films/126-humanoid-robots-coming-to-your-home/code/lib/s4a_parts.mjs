@@ -372,7 +372,7 @@ export function houseInSnow(ctx, t, { white = 0, warm = 1, ploughAt = 0 } = {}) 
     form(ctx, (c) => { c.moveTo(80, 1140); c.bezierCurveTo(400, 1010, 900, 930, 1990, 902); c.lineTo(1990, 936); c.bezierCurveTo(1000, 970, 520, 1060, 330, 1140); }, '#8297da');
     form(ctx, (c) => { c.moveTo(760, 968); c.bezierCurveTo(1100, 900, 1300, 862, 1500, 848); c.lineTo(1506, 854); c.bezierCurveTo(1310, 876, 1130, 920, 850, 962); }, '#8297da');
   });
-  stampedInSnow(ctx, 'NEW HAMPSHIRE', 330, 882, { size: 128, a: sun });
+  stampedInSnow(ctx, 'NEW HAMPSHIRE', 330, 844, { size: 128, a: sun });
   bareTree(ctx);
   snowfall(ctx, t, { n: 90, size: 7 });
   veil(ctx, '#fdfdff', white);
@@ -478,9 +478,9 @@ export const sheetRect = (S) => { const k = S.k(3.02); const [x, y] = S.pt(-1.55
 /** Where helper i stands: [x, y of the feet, scale] */
 export const helperAt = (S, i) => { const X = (i % PER_DAY - (PER_DAY - 1) / 2) * 0.176; const Z = 0.45 + (DAYS - 1 - Math.floor(i / PER_DAY)) * 0.36; return [...S.fl(X, Z), (S.k(Z) * 0.24) / 100]; };
 /**
- * The sill. S = the camera (stage) · risen(i) 0..1 = helper i has unfolded · fallen(i) 0..1 = it lies down again · day = row that is lit on its own (null = all) · dusk 0..1 = the strip of night at the end of a row
+ * The sill. S = the camera (stage) · risen(i) 0..1 = helper i has unfolded · fallen(i) 0..1 = it lies down again · night 0..1 = every row has the light of its hour · people 0..1 = the two in front of it · taken = the helper that has left, left 1..0 = its shadow goes too
  */
-export function paperHours(ctx, t, S, { risen = () => 1, fallen = () => 0, hours = 0, sheet: paper = 1, night = 0, title = 'ON PAPER', titled = 1, written = 1, swing = 0, people = 1 } = {}) {
+export function paperHours(ctx, t, S, { risen = () => 1, fallen = () => 0, hours = 0, sheet: paper = 1, night = 0, title = 'ON PAPER', titled = 1, written = 1, swing = 0, people = 1, taken = -1, left = 0 } = {}) {
   const place = (i) => [(i % PER_DAY - (PER_DAY - 1) / 2) * 0.176, 0.45 + (DAYS - 1 - Math.floor(i / PER_DAY)) * 0.36];
   // outside, out of focus, the sun stands low
   form(ctx, all(), '#cfe0ff', sh(960, -300, 960, 260, '#a9c5fa', 0.6), orb(1360, 210, 900, '#fff6dc', 1));
@@ -516,20 +516,20 @@ export function paperHours(ctx, t, S, { risen = () => 1, fallen = () => 0, hours
   }
   { // the rest of the day: eight dark hours at the end of the row that we go along
     const [z0, z1] = [0.82, 1.66];
-    const [a, b, c, d] = [S.fl(1.52, z0), S.fl(2.46, z0), S.fl(2.46, z1), S.fl(1.52, z1)];
+    const [a, b, c, d] = [S.fl(1.52, z0), S.fl(2.65, z0), S.fl(2.65, z1), S.fl(1.52, z1)];
     if (night > 0 && a[0] < W + 100) {
       form(ctx, [a, b, c, d], '#3a3f8c', sh(d[0] - 200, d[1] - 60, d[0] + 300, a[1], '#a99be6', 0.8), sh(b[0], b[1], a[0] + 300, a[1], '#1d2260', 0.8));
       const k = S.k(1.1);
       ctx.save();
-      ctx.transform(1, 0, -0.1, 0.8, ...S.fl(1.99, 1.08));
-      type(ctx, 'SLEEP', 0, 0, { align: 'center', size: k * 0.2, font: 'sans', weight: 800, sp: k * 0.03, color: '#dfe5ff' });
+      ctx.transform(1, 0, -0.1, 0.8, ...S.fl(1.86, 1.02));
+      type(ctx, 'SLEEP', 0, 0, { align: 'center', size: k * 0.16, font: 'sans', weight: 800, sp: k * 0.02, color: '#dfe5ff' });
       ctx.restore();
     }
   }
   // shadows first: every one points away from the sun
   asOne(ctx, 0.62, (c) => {
     for (let i = 0; i < DAYS * PER_DAY; i++) {
-      const up = risen(i) * (1 - fallen(i));
+      const up = i === taken ? left : risen(i) * (1 - fallen(i));
       if (up < 0.03) continue;
       const [X, Z] = place(i);
       const [fx, fy] = S.fl(X, Z);
@@ -539,6 +539,7 @@ export function paperHours(ctx, t, S, { risen = () => 1, fallen = () => 0, hours
       const [tx, ty] = S.fl(X + (X - sun[0]) * reach * 0.55, Math.max(0.08, Z + (Z - sun[2]) * reach * 0.3 * up));
       c.save();
       c.transform((k * 0.24) / 100, 0, -(tx - fx) / 100, -(ty - fy) / 100, fx, fy);
+      if (i === taken) c.scale(left, left);
       cutOut(c, '#7d92dc');
       c.restore();
     }
@@ -548,6 +549,7 @@ export function paperHours(ctx, t, S, { risen = () => 1, fallen = () => 0, hours
     const [fx, fy] = S.fl(X, Z);
     const k = S.k(Z);
     if (fx < -200 || fx > W + 200 || fy > H + 400) continue;
+    if (i === taken) continue;
     const [r, f] = [risen(i), fallen(i)];
     const up = r * (1 - f);
     if (r <= 0) continue;
@@ -574,7 +576,7 @@ export function reachingHelper(c, reach, flat = null) {
   const steps = flat ? [] : [sh(-40, -70, 0, -44, '#ffffff', 1), sh(40, 0, 2, -40, '#93a5e4', 0.85)];
   form(c, limb(arm, [6, 6, 5]), flat ?? '#fbfaff', ...steps);
   form(c, (q) => { q.moveTo(-15, 0); q.lineTo(-17, -46); q.lineTo(-31, -38); q.quadraticCurveTo(-37, -44, -31, -51); q.lineTo(-13, -72); q.quadraticCurveTo(-6, -76, -5, -78); q.arc(0, -88, 12, 2.2, 7.22); q.quadraticCurveTo(6, -76, 13, -72); q.lineTo(20, -60); q.lineTo(16, -46); q.lineTo(15, 0); q.lineTo(4, 0); q.lineTo(0, -30); q.lineTo(-4, 0); q.closePath(); }, flat ?? '#fbfaff', ...steps);
-  if (!flat) { type(c, '1', 0, -46, { size: 25, font: 'serif', color: SNOW.ink, align: 'center' }); type(c, 'HOUR', 0, -37, { size: 8.2, font: 'sans', weight: 800, color: SNOW.ink, align: 'center' }); }
+  if (!flat) { type(c, '1', 0, -44, { size: 25, font: 'serif', color: SNOW.ink, align: 'center' }); }
 }
 /** The wall outside, seen from the mat upwards. fall 0..1 = the draught lays her flat, helper false = without her */
 export const BELL_DOOR = [110, 150, 420, 700];
@@ -703,7 +705,7 @@ function steelHero(ctx, x, y, h, t) {
 }
 /** 4.08: his poster. u 0..1 = how far the pole has rolled along below it · brian 0..1 = how far he has come · hung 0..1 = the hat's way from his head to the hook · swing = radians the hat swings */
 export const POSTER_POLE = { x: 1010, y: 912, h: 212 };
-export function posterWall(ctx, t, { u = 1, brian = 0, hung = 0, swing = 0, robot = true, light = 1 } = {}) {
+export function posterWall(ctx, t, { u = 1, brian = 0, hung = 0, swing = 0, robot = true, shade = robot ? 1 : 0, light = 1 } = {}) {
   const A = POSTER;
   // a white wall in the sun, the sun stands left
   form(ctx, all(), '#dde5fb', sh(-100, 0, 900, 500, '#fffdf2', 1), sh(2000, 900, 1300, 400, '#94a7e6', 0.9));
@@ -732,8 +734,8 @@ export function posterWall(ctx, t, { u = 1, brian = 0, hung = 0, swing = 0, robo
   form(ctx, (c) => { c.moveTo(-60, 1000); c.quadraticCurveTo(700, 958, 1980, 1010); c.lineTo(1980, 1140); c.lineTo(-60, 1140); }, '#f3f5ff', sh(-60, 940, 700, 1080, '#ffffff', 1), sh(1980, 1130, 1200, 1030, SNOW.shade, 0.9));
   const px = mix(330, POSTER_POLE.x, u);
   const P0 = POSTER_POLE;
-  if (robot) {
-    asOne(ctx, 0.62, (c) => { // its shadow lies on the pavement, then climbs the wall as far as his knee
+  if (shade > 0) {
+    asOne(ctx, 0.62 * shade, (c) => { // its shadow lies on the pavement, then climbs the wall as far as his knee
       form(c, [[px - 6, P0.y], [px + 6, P0.y], [px + 116, 838], [px + 104, 838]], '#24327c');
       pole(c, px + 110, 842, P0.h * 1.04, { yaw: 70, lift: 0.6, out: 0.5, tint: '#24327c' });
     });

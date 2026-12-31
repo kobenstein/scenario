@@ -173,7 +173,7 @@ export default () => [
     },
   },
   {
-    id: '3.30', out: way(0.45, 1.2, (ctx, u, a, b) => into(ctx, u, a, b, { from: starAt(3, 0, 1).slice(0, 3), to: LOW_SUN, shape: SHAPES.star, turn: 0.2 * (1 - u), glow: '#ffd97a' })),
+    id: '3.30', out: way(0.45, 0.95, (ctx, u, a, b) => into(ctx, u, a, b, { from: starAt(3, 0, 1).slice(0, 3), to: LOW_SUN, shape: SHAPES.star, turn: 0.2 * (1 - u), glow: '#ffd97a' })),
     draw(ctx, t, s) {
       const [locked, law] = [said(s, '3.30', 'locked'), said(s, '3.30', 'law')];
       const turn = wheel(t, s);
@@ -183,7 +183,7 @@ export default () => [
     },
   },
   {
-    id: '3.31', out: way(0.4, 1.1, (ctx, u, a, b) => into(ctx, u, a, b, { from: [1030, 778, 70], to: [DROP.x, DROP.y, DROP.r], shape: SHAPES.drop, glow: '#fff0b8' })),
+    id: '3.31', out: way(0.34, 1.05, (ctx, u, a, b) => into(ctx, u, a, b, { from: [1030, 778, 70], to: [DROP.x, DROP.y, DROP.r], shape: SHAPES.drop, glow: '#fff0b8' })),
     draw(ctx, t, s) {
       const state = said(s, '3.31', 'state');
       stateLine(ctx, t, { roll: s2(lin(s.a - 0.35, state - 0.12, t)), open: lin(state - 0.02, state + 0.3, t), near: lin(s.a, s.b, t) });
@@ -211,7 +211,7 @@ export default () => [
     draw(ctx, t, s) { const [name, who] = [said(s, '3.36', 'Evans'), said(s, '3.36', 'underneath')]; atTheFoot(ctx, t, { sway: (0.025 + 0.03 * lin(who - 0.6, who + 0.5, t)) * Math.sin(2.1 * (t - s.a)), name: lin(name - 0.2, name + 0.15, t), near: lin(s.a, s.b, t) }); },
   },
   {
-    id: '3.37', out: way(0.45, 1.2, (ctx, u, a, b) => into(ctx, u, a, b, { from: [850, 800, 125], to: [960, 800, 940], shape: SHAPES.blanket, open: [0.46, 0.98] })),
+    id: '3.37', out: way(0.55, 1.1, (ctx, u, a, b) => into(ctx, u, a, b, { from: [850, 800, 125], to: [960, 800, 940], shape: SHAPES.blanket, open: [0.46, 0.98] })),
     draw(ctx, t, s) {
       const [press, stop, wheels, freezes] = [said(s, '3.37', 'Press'), said(s, '3.37', 'stop'), said(s, '3.37', 'wheels'), said(s, '3.37', 'freezes')];
       const [again, walks, falls, on, patient] = [s.r('3.38'), said(s, '3.38', 'walks'), said(s, '3.38', 'collapses'), s.T.G('on', undefined, said(s, '3.38', 'collapses')), said(s, '3.38', 'patient')];
@@ -229,17 +229,17 @@ export default () => [
       });
     },
   },
-  { id: '3.39', out: way(0.4, 1.0, (ctx, u, a, b) => gaze(ctx, u, a, b, 1, -0.05)), draw(ctx, t, s) { const [w, p] = [said(s, '3.39', 'Henry'), said(s, '3.39', 'patient')]; const up = s2(lin(w - 0.1, p + 0.1, t)); atTheFoot(ctx, t, { there: 0, shadow: 0.02 + 0.98 * up, dim: up, near: lin(s.a, s.b, t) }); } },
+  { id: '3.39', out: way(0.3, 0.9, (ctx, u, a, b) => gaze(ctx, u, a, b, 1, -0.05)), draw(ctx, t, s) { const [w, p] = [said(s, '3.39', 'Henry'), said(s, '3.39', 'patient')]; const up = s2(lin(w - 0.1, p + 0.1, t)); atTheFoot(ctx, t, { there: 0, shadow: 0.02 + 0.98 * up, dim: up, near: lin(s.a, s.b, t) }); } },
   { id: '3.40', out: way(0.45, 1.1, (ctx, u, a, b) => gaze(ctx, u, a, b, -1, -0.03)), draw(ctx, t, s) { const [more, twenty] = [said(s, '3.40', 'more'), said(s, '3.40', 'twenty')]; const turns = [s.a + 0.35, more - 0.12, twenty + 0.05]; sameCeiling(ctx, t, { which: turns.reduce((sum, at) => sum + lin(at, at + 0.52, t), 0), words: lin(more - 0.1, more + 0.3, t), near: lin(s.a, s.b, t) }); } },
   {
-    id: '3.41', out: way(0.45, 1.2, (ctx, u, a, b) => into(ctx, u, a, b, { from: [240, 440, 165], to: [850, 440, 390], shape: SHAPES.box(1, 1.7) })),
+    id: '3.41', out: way(0.62, 1.0, (ctx, u, a, b) => into(ctx, u, a, b, { from: [240, 440, 165], to: [850, 440, 390], shape: SHAPES.box(1, 1.7) })),
     draw(ctx, t, s) {
       const [step, aside, robot, wheels] = [said(s, '3.41', 'step'), said(s, '3.41', 'aside'), s.r('3.42'), said(s, '3.42', 'wheels')];
       const off = (at) => 3.6 * lin(at, at + 0.75, t) ** 1.8;
       besideHim(ctx, t, { gone: { slippers: off(step - 0.35), table: off(step - 0.1), stool: off(aside - 0.2) }, come: lin(robot + 0.05, wheels - 0.1, t), reach: s2(lin(wheels - 0.35, wheels + 0.35, t)), near: s2(lin(robot - 0.4, wheels, t)) });
     },
   },
-  { id: '3.43', out: way(0.5, 1.3, (ctx, u, a, b) => into(ctx, u, a, b, { from: [STAND.x, 460, 330], to: [690, 760, 150], open: [0.12, 0.9], mask: (g, o) => g.rect(-40, -40, W + 80, (H + 80) * s2(o)) })), draw(ctx, t, s) { const wait = said(s, '3.43', 'wait'); legsCanWait(ctx, t, { sag: bk(lin(wait - 0.1, wait + 0.35, t), 2), near: lin(s.a, s.b, t) }); } },
+  { id: '3.43', out: way(0.3, 1.1, (ctx, u, a, b) => into(ctx, u, a, b, { from: [STAND.x, 460, 330], to: [690, 760, 150], open: [0.12, 0.9], mask: (g, o) => g.rect(-40, -40, W + 80, (H + 80) * s2(o)) })), draw(ctx, t, s) { const wait = said(s, '3.43', 'wait'); legsCanWait(ctx, t, { sag: bk(lin(wait - 0.1, wait + 0.35, t), 2), near: lin(s.a, s.b, t) }); } },
   {
     id: '3.44', out: way(0.3, 1.1, (ctx, u, a, b) => blackIsTheDoor(ctx, u, a, b, [860, 330])),
     draw(ctx, t, s) {

@@ -201,7 +201,7 @@ export default () => [
       houseInSnow(ctx, t, { white: 1 - s2(lin(s.a + 0.25, s.a + 1.05, t)), ploughAt: 0.16 + 0.2 * (t - s.a) });
     },
     out: { // into the window: its cross becomes the cross of the window inside
-      k: 'fn', lead: 0.62, dur: 1.25,
+      k: 'fn', lead: 0.45, dur: 1.25,
       fn(ctx, u, before, after, t) {
         const seam = 0.52;
         const zoom = 26 ** s2(lin(0, seam, u));
@@ -223,7 +223,7 @@ export default () => [
     draw(ctx, t, s) {
       const [chair, husband] = [s.w('wheelchair'), s.w('Brian')];
       const near = s2(lin(s.a, s.b, t));
-      placed(ctx, [960, 560], 1 + 0.045 * near, [960, 560], (c) => atTheWindow(c, t, { names: [s2(lin(Math.max(chair - 0.3, s.a + 0.62), Math.max(chair + 0.1, s.a + 1.02), t)), s2(lin(husband - 0.2, husband + 0.15, t))], hand: s2(lin(husband - 0.45, husband + 0.2, t)), turn: [0.45 * s2(lin(husband - 0.1, husband + 0.5, t)) * (1 - s2(lin(s.b - 1.1, s.b - 0.4, t))), -0.4 * s2(lin(husband + 0.3, husband + 0.9, t))] }));
+      placed(ctx, [960, 560], 1 + 0.045 * near, [960, 560], (c) => atTheWindow(c, t, { names: [s2(lin(Math.max(chair - 0.3, s.a + 0.8), Math.max(chair + 0.1, s.a + 1.2), t)), s2(lin(husband - 0.2, husband + 0.15, t))], hand: s2(lin(husband - 0.45, husband + 0.2, t)), turn: [0.45 * s2(lin(husband - 0.1, husband + 0.5, t)) * (1 - s2(lin(s.b - 1.1, s.b - 0.4, t))), -0.4 * s2(lin(husband + 0.3, husband + 0.9, t))] }));
     },
     out: { // the sheet with their hours falls through the picture and stands up on the window sill
       k: 'fn', lead: 0.6, dur: 1.2,
@@ -265,7 +265,7 @@ export default () => [
         const [bx, by, bs] = BELL_HELPER;
         const at = [mix(hx, bx, go), mix(hy, by, go) - 90 * Math.sin(Math.PI * go)];
         const x = mix(W + 60, -60, s2(lin(0.06, 0.92, u)));
-        paperHours(ctx, t, S, { ...paperOf(t, s), risen: (i) => (i === LAST_HELPER ? 0 : 1) });
+        paperHours(ctx, t, S, { ...paperOf(t, s), taken: LAST_HELPER, left: 1 - lin(0, 0.3, u) });
         within(ctx, box(x, -10, W + 200, H + 20), (c) => { c.translate(Math.max(0, x + 60) * 0.55, 0); bellWall(c, t, { helper: false }); });
         if (x > -60) form(ctx, box(x - 34, -20, 68, H + 40), '#fbfcff', sh(x - 50, 0, x + 10, 0, '#ffffff', 1), sh(x + 44, 0, x - 10, 0, '#8fa3e4', 0.9));
         const size = mix(hs, bs, go);
@@ -311,7 +311,7 @@ export default () => [
       fn(ctx, u, before, after, t, s) {
         const e = s2(u);
         const E = ENTRANCE;
-        through(ctx, e, [E.x, E.y, E.w, E.h], (c) => entrance(c, t, { ...enterAt(t, s), robot: false, shade: 1 - lin(0, 0.24, u) }), (c) => faded(c, lin(0, 0.24, u), () => posterWall(c, t, { u: 0, robot: false })));
+        through(ctx, e, [E.x, E.y, E.w, E.h], (c) => entrance(c, t, { ...enterAt(t, s), robot: false, shade: 1 - lin(0, 0.24, u) }), (c) => faded(c, lin(0, 0.24, u), () => posterWall(c, t, { u: posterAt(t, following(s, '4.10')).u, robot: false, shade: s2(lin(0.55, 1, u)) })));
         const [from, to] = [entranceAt(1), { x: mix(330, POSTER_POLE.x, s2(lin(s.b - 0.2, s.b + 2.05, t))), y: POSTER_POLE.y, h: POSTER_POLE.h }];
         const k = s2(lin(0.02, 0.96, u));
         const h = from.h * (to.h / from.h) ** k;
@@ -327,7 +327,7 @@ export default () => [
       posterPicture(ctx, t, s);
     },
     out: { // the hat comes close, slips up, and under its brim is a tiny door
-      k: 'fn', lead: 0.45, dur: 1.05,
+      k: 'fn', lead: 0.45, dur: 0.95,
       fn(ctx, u, before, after) {
         const up = s2(lin(0.5, 1, u));
         const hatAt = [960 + (POSTER_POLE.x - 16 - HOOK[0]) * 2.35, 600 + (POSTER_POLE.y - 172 - HOOK[1]) * 2.35];
@@ -351,7 +351,7 @@ export default () => [
       mastDoor(ctx, t, { hand: s2(lin(s.a + 0.35, Math.max(behind - 0.12, s.a + 0.75), t)) * (1 - s2(lin(one - 0.12, one + 0.3, t))), knock: knocks, open: 0.94 * s2(lin(one - 0.2, one + 0.18, t)), note: s2(lin(one + 0.15, s.b - 0.32, t)), brim: 0 });
     },
     out: { // the note folds open to both sides, runs across the whole picture, and is the strip on their wall
-      k: 'fn', lead: 0.3, dur: 1.15,
+      k: 'fn', lead: 0.15, dur: 1.1,
       fn(ctx, u, before, after, t, s) {
         const wide = s2(lin(0, 0.42, u));
         const small = s2(lin(0.44, 1, u));
@@ -383,10 +383,11 @@ export default () => [
         const at = pointBetween(spot, [960, 180], e);
         placed(ctx, at, z, spot, before);
         const r = mix(FIRST_STOP[2], 2050, e ** 2.2);
-        form(ctx, (c) => c.arc(...at, r + 26 * Math.sin(Math.PI * u), 0, 7), '#ffcf6b');
-        within(ctx, (c) => c.arc(...at, r, 0, 7), (c) => {
+        const shown = lin(0, 0.1, u);
+        form(ctx, (c) => c.arc(...at, r + 26 * Math.sin(Math.PI * u), 0, 7), rgba('#ffcf6b', shown));
+        if (shown === 1) within(ctx, (c) => c.arc(...at, r, 0, 7), (c) => {
           placed(c, at, mix(r > 0 ? 1.7 : 1, 1, e), [960, 180], after);
-          veil(c, '#ffcf6b', 1 - lin(0.08, 0.5, u));
+          veil(c, '#ffcf6b', 1 - lin(0.1, 0.5, u));
         });
       },
     },
@@ -408,6 +409,7 @@ export default () => [
         if (u < 0.45) gripperRide(ctx, t, { ...ride, own: 1 - s2(lin(0, 0.45, u)), only: true, food: false });
         washBasin(ctx, t, { E, tap: s2(lin(0.6, 1, u)), plate: 1 - e });
         if (u < 0.6) placed(ctx, [PLATE[0] - W * s2(u) * 1.02, PLATE[1] - 90 * s2(lin(0, 0.3, u))], 1.15, [0, 0], sandwich); // lunch stays with Brian
+        if (u < 0.08) faded(ctx, 1 - lin(0, 0.08, u), () => before(ctx));
       },
     },
     fast: (s) => [[said(s, '4.14', 'nudges') - 0.36, said(s, '4.14', 'nudges') + 0.24]],

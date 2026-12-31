@@ -367,7 +367,7 @@ export default (T) => [
           const h = u < 0.5 ? Math.exp(mix(Math.log(150), Math.log(8200), swell)) : Math.exp(mix(Math.log(8200), Math.log(SPONGE.h), back));
           const [x, y] = u < 0.5 ? [mix(start[0], 1500, swell), mix(start[1], 440, swell)] : [mix(1500, SPONGE.x, back), mix(440, SPONGE.y, back)];
           const itself = (c, pressed = 0) => coastSponge(c, x, y, h, { squeeze: pressed + 0.5 * Math.sin(Math.PI * lin(0.86, 1, u)), wet: u < 0.5 ? 0.3 : 1, thick: [66, 40], rot: 0.5 * (1 - swell) });
-          if (u < 0.5) itself(ctx); else sponge(ctx, t, s, { bare: itself });
+          if (u < 0.5) cornered(ctx, (c) => itself(c), 0.25); else sponge(ctx, t, s, { bare: itself });
         }
       },
     },
@@ -390,11 +390,11 @@ export default (T) => [
         const [turn, open] = [s2(lin(0, 0.45, u)), s2(lin(0.36, 1, u))];
         for (const side of [-1, 1]) framed(ctx, (c) => c.rect(side < 0 ? -10 : 960 + open * 980, -10, side < 0 ? 970 - open * 980 : 980, H + 20), (c) => { c.translate(side * open * 980, 0); invited(c, t, s, u > 0 ? { sign: 0 } : {}); });
         if (open > 0) framed(ctx, (c) => c.rect(960 - 980 * open, -10, 1960 * open, H + 20), (c) => after(c));
-        if (u > 0 && u < 0.98) cornered(ctx, (page) => scaled(page, 960, mix(635, 621, turn), 1, (c) => {
+        if (u > 0 && u < 1) cornered(ctx, (page) => faded(page, 1 - lin(0.88, 1, u), (wall) => scaled(wall, 960, mix(635, 621, turn), 1, (c) => {
           const [w, h] = [mix(900, 830, turn), mix(150, 60, turn)];
           form(c, (q) => q.roundRect(-w / 2, -h / 2, w, h, 22 * (1 - turn)), mixHex('#fff3d2', '#6f7fd8', turn), sh(0, h / 2, 0, h / 2 - 26, mixHex('#d1a9bc', '#c9d4ff', turn), 0.8), sh(-w / 2, 0, -w / 2 + 40, 0, mixHex('#d1a9bc', '#26348c', turn), 0.7));
           faded(c, 1 - lin(0.02, 0.6, turn), (q) => foldingSign(q, 0, -75, 900, 'PEOPLE INCLUDED', { size: 78, chains: 0, swing: signSwing(t, s) })); // the sign itself, until it is a wall
-        }, -Math.PI / 2 * turn), 0.24);
+        }, -Math.PI / 2 * turn)), 0.24);
       },
     },
   },
