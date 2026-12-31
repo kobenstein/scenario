@@ -1,6 +1,6 @@
-# Stand Film #117 · 30.12.2026, 13:00 (Konto B)
+# Stand Film #117 · 31.12.2026, 17:10 (Konto B)
 
-**Fertig, hochgeladen (`92h4tLWvMJ4`) und für Do 31.12., 17:00 Wien eingeplant.** Studio-Schritte und was zum Release noch kommt: `verpackung/studio-auftrag.md`. Die Tabelle und die Liste unten sind der Bauverlauf davor.
+**Seit 31.12., 17:00 Wien online (`92h4tLWvMJ4`).** Studio-Schritte, Release-Check und was noch offen ist: `verpackung/studio-auftrag.md`. Die Tabelle und die Liste unten sind der Bauverlauf davor.
 
 **Gültiges Skript: `skript/vo-v13.txt`**, freigegeben von Lino am 29.12. (v12, v13 = v12 mit fünf Korrekturen aus dem dritten Faktencheck und fünfter Werbepause).
 
