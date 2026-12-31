@@ -1,0 +1,14 @@
+# Verbrauch #133 (Konto A)
+
+| Schritt | Agent | Modell | Denkstufe | Tokens |
+|---|---|---|---|---|
+| Fakten verdichten | Faktenschreiber | Opus 5.6 | max | 243.646 |
+| Text 1 | Texter | Opus 5.6 | max | 295.558 |
+| Hooks (3) | Hook-Schreiber | Opus 5.6 | max | 275.614 |
+
+Denkstufe max für Skript und Kritik nach Jakobs Projektanweisung vom 30.12.2026.
+
+## Kosten außerhalb
+| Datum | Wofür | Kosten |
+|---|---|---|
+| 30./31.12. | Videoauswertung Gespräch und Kennedy-Band (Higgsfield-Guthaben) | rund 7 Credits |
